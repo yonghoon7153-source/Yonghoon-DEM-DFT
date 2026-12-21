@@ -1012,7 +1012,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "CPRT": {
     "code": "CPRT",
@@ -2022,7 +2022,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "FISV": {
     "code": "FISV",
@@ -2875,7 +2875,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "QNT": {
     "code": "QNT",
@@ -3837,7 +3837,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "APPF": {
     "code": "APPF",
@@ -4690,7 +4690,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "AVT": {
     "code": "AVT",
@@ -5543,7 +5543,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "CPB": {
     "code": "CPB",
@@ -6396,7 +6396,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "WFRD": {
     "code": "WFRD",
@@ -7249,7 +7249,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "OCTV": {
     "code": "OCTV",
@@ -8102,7 +8102,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "MGNI": {
     "code": "MGNI",
@@ -8955,7 +8955,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "FLY": {
     "code": "FLY",
@@ -9605,7 +9605,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "RGC": {
     "code": "RGC",
@@ -10458,7 +10458,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "INTR": {
     "code": "INTR",
@@ -11311,7 +11311,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "KO": {
     "code": "KO",
@@ -12326,7 +12326,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "BNY": {
     "code": "BNY",
@@ -13341,7 +13341,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "TFC": {
     "code": "TFC",
@@ -14194,7 +14194,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "CPNG": {
     "code": "CPNG",
@@ -15047,7 +15047,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "IP": {
     "code": "IP",
@@ -15900,7 +15900,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "PAYC": {
     "code": "PAYC",
@@ -16753,7 +16753,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "WEX": {
     "code": "WEX",
@@ -17606,7 +17606,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "ENX": {
     "code": "ENX",
@@ -18459,7 +18459,7 @@
       }
     ],
     "is_stale": true,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   },
   "SOXL": {
     "code": "SOXL",
@@ -19069,6 +19069,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run15_20261221124009"
+    "release_tag": "run16_20261221124934"
   }
 }

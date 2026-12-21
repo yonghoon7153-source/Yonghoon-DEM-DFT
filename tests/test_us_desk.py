@@ -1002,6 +1002,30 @@ $refreshSucceeded = $true; $krMacroRefreshed = $true
 if (-not $krBlocked) {{ throw "Case B: expected krBlocked=True after 1 fail + 1 success still stale" }}
 if ($shouldPublishNow) {{ throw "Case B: expected shouldPublishNow=False after 1 fail + 1 success still stale" }}
 
+# Case B2 (Date rollover): Yesterday had stale_macro_successes=1 or 2 -> today's first FAILURE resets stale_macro_successes to 0!
+foreach ($prevSucc in @(1, 2)) {{
+  $todayStr = "2026-12-22"
+  $stRoll = [pscustomobject]@{{ stale_macro_date = "2026-12-21"; stale_macro_attempts = $prevSucc; stale_macro_successes = $prevSucc; stale_macro_last_epoch = 0; stale_macro_last_failed = $false }}
+  $attemptsToday = if ($stRoll.stale_macro_date -eq $todayStr) {{ [int]$stRoll.stale_macro_attempts }} else {{ 0 }}
+  $successesToday = if ($stRoll.stale_macro_date -eq $todayStr) {{ [int]$stRoll.stale_macro_successes }} else {{ 0 }}
+  # Extract exact failure-branch update from scripts/auto_sync_and_publish_ready.ps1!
+  if ($src -notmatch '\\$st\\.stale_macro_successes\\s*=\\s*\\$successesToday') {{ throw "Missing rollover reset of stale_macro_successes in failure branch" }}
+  $stRoll.stale_macro_date = $todayStr; $stRoll.stale_macro_attempts = $attemptsToday + 1; $stRoll.stale_macro_successes = $successesToday; $stRoll.stale_macro_last_failed = $true
+  if ($stRoll.stale_macro_successes -ne 0) {{ throw "Expected rollover stale_macro_successes=0 after prev=$prevSucc" }}
+  # Next cycle (09:30): today's 1st success (still stale) -> $successesToday is 0, $effStaleSuccesses is 1 < 2 -> MUST BLOCK!
+  $script:mockStillStale = $true; $Force = $false; $isStaleOpening = $true; $minsSinceStale = 15
+  $attemptsToday = [int]$stRoll.stale_macro_attempts; $successesToday = [int]$stRoll.stale_macro_successes
+  $staleLastFailedToday = $false; $needPromoteBriefing = $false; $needCloseRefresh = $false
+  $needUsDailyRefresh = $false; $needUsPromoteBriefing = $false; $usRefreshSucceeded = $false
+  $usLockedWait = $false; $readyValid = $false; $needClosePublish = $false; $needUnpushedPush = $false
+  $needUsContentPublish = $true; $fp = ""; $usActiveRunId = 15
+  $st = [pscustomobject]@{{ published_fingerprint = ""; us_published_run_id = 15; publish_pending = $false }}
+  $refreshSucceeded = $true; $krMacroRefreshed = $true
+  . $evalBlock
+  if (-not $needStaleMacroRefresh) {{ throw "Case B2 (prev=$prevSucc): expected retry to be allowed" }}
+  if (-not $krBlocked -or $shouldPublishNow) {{ throw "Case B2 (prev=$prevSucc): expected deploy blocked after rollover fail+success" }}
+}}
+
 # Case C (Positive control — MUST allow deploy!): Healthy snapshot + failed prior publish OR unpublished US run 14
 $script:mockStillStale = $false
 $Force = $false; $isStaleOpening = $false; $attemptsToday = 0; $successesToday = 0; $minsSinceStale = 999
@@ -1289,6 +1313,8 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
         ([4.00, 4.125, None], None, 4.13, 0.13, 3.13),
         ([4000.0, 4009.0, None], None, 4009.0, 9.0, 0.23),
         ([800.0, 829.0, None], None, 829.0, 29.0, 3.63),
+        ([1749.82, 1749.907491, None], None, 1749.91, 0.09, 0.0),
+        ([3187.14, 3187.299357, None], None, 3187.3, 0.16, 0.0),
         ([4.974, 4.971, None], None, 4.97, 0.0, -0.06),
         ([4.96, 4.974, None], 4.973, 4.97, 0.0, -0.02),
     ):

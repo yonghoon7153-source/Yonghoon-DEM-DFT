@@ -474,6 +474,8 @@ try {
       if ($needStaleMacroRefresh) {
         $st.stale_macro_date = $todayStr
         $st.stale_macro_attempts = $attemptsToday + 1
+        # P0-F: 날짜 변경 후 최초 실패 시 이전 날짜의 stale_macro_successes가 오늘로 이월되지 않도록 반드시 당일 값($successesToday=0)으로 기록!
+        $st.stale_macro_successes = $successesToday
         $st.stale_macro_last_epoch = $nowEpoch
         $st.stale_macro_last_failed = $true
         $staleLastFailedToday = $true

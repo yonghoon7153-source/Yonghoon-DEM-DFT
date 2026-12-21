@@ -1057,13 +1057,19 @@ def _fetch_yahoo_macro_item(
         elif meta_prev is not None and meta_prev > 0:
             prev_close = meta_prev
 
-        # P1-G: Exact IEEE-754 operation order + ECMA-262 Math.round parity with functions/api/us/live-macro.js!
+        # P1-G: Exact ECMA-262 §21.3.2.28 Math.round(x) using exact rational Fraction(x) + 1/2
+        # (handles 0.49999999999999994 -> 0 identically to V8/Edge live-macro.js across all IEEE-754 floats!)
+        from fractions import Fraction
+
+        def _ecma_round(x: float) -> float:
+            return float(math.floor(Fraction(x) + Fraction(1, 2)))
+
         def _js_round2(v: float) -> float:
-            return math.floor(v * 100.0 + 0.5) / 100.0
+            return _ecma_round(v * 100.0) / 100.0
 
         chg = _js_round2(reg_price - prev_close) if (reg_price is not None and prev_close) else None
         chg_pct = (
-            math.floor(((reg_price - prev_close) / prev_close) * 10000.0 + 0.5) / 100.0
+            _ecma_round(((reg_price - prev_close) / prev_close) * 10000.0) / 100.0
             if (reg_price is not None and prev_close and prev_close > 0)
             else None
         )
