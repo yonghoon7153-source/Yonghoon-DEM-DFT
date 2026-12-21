@@ -14,7 +14,7 @@ const item = (group: Group, label: string, initial: string, when: string, help: 
 
 // Names here are independent of the user's values. Search never indexes a name, draft, URL or history.
 export const PREFS = {
-  voiceOn: item("sound","용순이 목소리 (Typecast 하은)",yes(D.voiceOn),"즉시","발표 중에는 조용히 들어요.","타입캐스트 Typecast 음성 소리 듣기 미리듣기 음량 볼륨 목소리 서버 연결 대사 음소거"),
+  voiceOn: item("sound","용순이 목소리 (Typecast 하은)",yes(D.voiceOn),"즉시","발표 중에는 조용히 들어요. ‘멈추고 듣기’를 누르거나 자동 듣기를 켠 연습에서만 읽어요.","타입캐스트 Typecast 음성 소리 듣기 미리듣기 음량 볼륨 목소리 서버 연결 대사 음소거"),
   voiceVolume: item("sound","목소리 크기",Math.round(D.voiceVolume*100)+"%","다음 재생","0%는 음소거예요.","볼륨 음성 소리 하은 읽기 음량 시끄러워 소리 크기"),
   reduceMotion: item("display","움직임 줄이기","기기 설정","즉시","줄이면 용순이가 멈춰 있고 말풍선이 바로 떠요.","모션 눈 깜빡임 애니메이션 효과 화면 정지 동작 가만히 고정 멈춤 저전력"),
   fastTyping: item("display","말풍선 빠르게",yes(D.fastTyping),"다음 대사","음성 없이 읽을 때 글자가 더 빨리 나타나요.","자막 속도 타자 글씨 글자 텍스트 대사"),

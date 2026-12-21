@@ -8,7 +8,7 @@ import { everyLine, LINE_VARS } from "./lineVars.ts";
 
 const KINDS = Object.keys(COACHING) as CueKind[];
 const LIVE = KINDS.map((k) => `live_${k}` as const);
-const OFTEN: Situation[] = ["mission_intro", "praise_improved", "praise_met", "praise_effort", "critique", "done_today", ...LIVE];
+const OFTEN: Situation[] = ["mission_intro", "praise_improved", "praise_met", "praise_effort", "critique", "before_question", "done_today", ...LIVE];
 const STAGES = [1, 2, 3, 4, 5] as const;
 const tables = [...Object.values(DIALOGUE), ...Object.values(CLOSE_POLITE)];
 

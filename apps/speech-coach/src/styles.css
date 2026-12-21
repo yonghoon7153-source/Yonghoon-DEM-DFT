@@ -663,6 +663,7 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--mint-da
   margin: 6px;
   text-align: center;
 }
+.off-note small { display: block; }
 .live-info {
   min-height: 0;
   max-height: 38vh;

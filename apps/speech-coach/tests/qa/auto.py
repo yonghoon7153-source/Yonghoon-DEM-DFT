@@ -10,7 +10,7 @@ with sync_playwright() as w:
  def tap(t):p.get_by_text(t,exact=True).first.tap()
  tap('연습')
  p.get_by_placeholder('예: 동네',exact=False).fill('작은 도서관의 미래')
- tap('가볍게');tap('학회 리뷰어');opt=p.get_by_label('이번 연습에서 코칭 자동으로 듣기',exact=True)
+ tap('가볍게');tap('학회 리뷰어');opt=p.get_by_label('이번 연습에서 코칭과 질문 자동으로 듣기',exact=True)
  assert not opt.is_checked()
  opt.check();tap('측정 시작')
  p.get_by_text('잠시 멈췄어요',exact=True).wait_for()

@@ -6,7 +6,7 @@ import type { Situation } from "../src/data/yongsuni.ts";
 export const LINE_VARS = {
   title: "말 속도", value: "분당 300", before: "분당 380", unit: "음절", fix: "숫자를 말하기 전에 한 박자만 쉬어 볼까요?",
   topic: "황화물 전해질", lastIssue: "말 속도", dday: 5, meetDays: 3, mission: "군말 줄이기", next: "시선 맞추기", done: "군말 줄이기",
-  keyword: "운영 시간", qn: 3, stage: "신뢰", streak: 2,
+  keyword: "운영 시간", role: "학회 리뷰어", qn: 3, stage: "신뢰", streak: 2,
 };
 
 /** 무작위로 고르는 say()를 '아직 안 쓴 줄 먼저' 규칙으로 돌려 그 상황의 줄을 빠짐없이 모은다. */

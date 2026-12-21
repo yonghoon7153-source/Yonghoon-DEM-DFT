@@ -5,7 +5,8 @@ import ReviewDialog from "../components/ReviewDialog.tsx";
 import { missingNotice, usable, type Measurement } from "../lib/coachingChoice.ts";
 import { forAudience, wardrobeFor } from "../lib/wardrobe.ts";
 import { reviewerCue, openingCue, speechOptions, type Opening } from "../lib/relationship.ts";
-import { dialogueTurn, speaksCasually } from "../lib/dialogue.ts";
+import { dialogueTurn, say, speaksCasually } from "../lib/dialogue.ts";
+import { opened } from "../lib/deviceGates.ts";
 // 라이브 — 전문가 청중 모드(1순위) + 실시간 지표 + 용순이 넛지 (30초에 1번 이하 · 질문 카드 중엔 숨김).
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -20,6 +21,7 @@ import { paceState } from "../lib/pace.ts";
 import { axisScores, ruleFindings } from "../lib/score.ts";
 import { coach, coachingText, liveLine, type Cue } from "../data/coaching.ts";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
+import type { VoiceLine } from "../lib/voicePacing.ts";
 import { unlockAudio } from "../lib/voice.ts";
 import { liveJudge, liveMetrics, type ChipKey, type LampKey } from "../lib/loop.ts";
 import { requestScreenLock, releaseScreenLock } from "../lib/media.ts";
@@ -58,13 +60,15 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const [lastCue,setLastCue]=useState<Cue|null>(null);
   const nextCue=useRef(coach());
   const liveKeys=useRef<string[]>([]);
+  const mute=useRef(false); // 이번 연습에서 목소리가 안 나왔다
   const [autoVoice,setAutoVoice]=useState(false);
   const [topic,setTopic]=useState(reprise?.topic??"");
   const [difficulty,setDifficulty]=useState(reprise?.difficulty??"normal");
   const level=LEVELS.find(x=>x.id===difficulty)??LEVELS[1];
   const research=talkId==="research";
   const [emotion, setEmotion] = useState<Emotion>("listening");
-  const [question, setQuestion] = useState<{ q: Question; at: number } | null>(null);
+  // waiting = 목소리로 읽는 동안. 측정을 멈춰 두고 ‘답변 시작’을 눌러 다시 이어지면 사라진다.
+  const [question, setQuestion] = useState<{ q: Question; at: number; waiting?: { intro: string; lines: VoiceLine[] } } | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const sensor = useRef<Sensor | null>(null);
   const lastNudge = useRef(-99);
@@ -109,6 +113,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   // 말투는 연습마다 한 번만 정한다. 화면의 짧은 말과 멈추고 듣는 문장의 높임말이 어긋나지 않는다.
   const [turn] = useState(() => dialogueTurn({ stage, blendPrev: speechBlend(data.habit.affinity), name: s.name, ...speechOptions(data) }));
   const casual = speaksCasually(turn);
+  const speaker = `용순이 · ${persona.name} 역할`;
   const prepOutfit = wardrobeFor(stage, forAudience(personaId));
   const [sessionOutfit, setSessionOutfit] = useState(prepOutfit);
   const baseCue = (personaId==="reviewer"?reviewerCue:openingCue)(data,stage,opening);
@@ -230,6 +235,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
       if (!current() || status === "cancelled") return;
       if (status === "failed") return failed(warnings);
       setWarnings((prev) => [...new Set([...warnings, ...prev])]);
+      setQuestion((asking) => asking?.waiting ? { q: asking.q, at: asking.at } : asking);
       setPhase("live");
       const lock = await requestScreenLock();
       if (current()) wake.current = lock;
@@ -250,6 +256,30 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
        !manual && sensor.current?.running && sensor.current.micOk && snap && !snap.speaking &&
        snap.silenceSec>=1.2 && !document.hidden) listenTo(nudge);
   },[autoVoice,phase,nudge,question,snap?.speaking,Math.floor((snap?.silenceSec??0)*5)]);
+  // 자동 듣기를 켠 연습에서는 질문도 코칭처럼 멈추고 읽는다. 안 나오는 목소리 때문에 두 번 멈추지는 않는다.
+  const readsQuestions = opened("spokenQuestions");
+  const aloud = () => readsQuestions && autoVoice && s.voiceOn && s.voiceVolume>0 && !mute.current;
+  const ask = (q: Question) => {
+    const sn = sensor.current;
+    if (!sn) return;
+    asked.current.add(q.id);
+    lastQ.current = sn.now();
+    setNudge(null);
+    const intro = aloud() ? say("before_question", { ...turn, recent: liveKeys.current, vars: { role: persona.name } }) : null;
+    if (!intro) return setQuestion({ q, at: lastQ.current });
+    liveKeys.current.push(intro.key);
+    setLastCue(null);
+    interrupt("질문을 듣는 동안 측정을 멈췄어요. ‘답변 시작’을 누르면 그때부터 답변 시간을 재요.");
+    const lines = [...intro.lines, { text: q.text, emotion: "question" }];
+    setQuestion({ q, at: sn.now(), waiting: { intro: intro.bubbles.join(" "), lines } });
+    unlockAudio();
+    preparation.playLines(lines, stage);
+  };
+  useEffect(() => {
+    if (!question?.waiting) return;
+    if (preparation.unavailable || preparation.source === "text") mute.current = true;
+    else if (preparation.speaking) mute.current = false;
+  }, [question, preparation.unavailable, preparation.source, preparation.speaking]);
   // 발화가 재개되면 침묵 안내를 즉시 걷는다.
   useEffect(() => {
     if (snap?.speaking && nudge?.kind==="pause") setNudge(null);
@@ -269,23 +299,19 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
       return;
     }
     setEmotion(snap.speaking && snap.level > 0.5 ? "nod" : "listening");
-    // 자동 질문은 난이도에 따라 발화 사이에만 표시한다.
-    if (!manual && !nudge && t-lastNudge.current>=15 && t<plannedSec-25 && t >= plannedSec * level.first && t - lastQ.current >= level.gap && (level.id!=="easy"||asked.current.size===0) && !snap.speaking && snap.silenceSec > 0.8) {
+    // 자동 질문은 난이도에 따라 발화 사이에만 낸다. 멈추고 읽을 때는 마지막 말의 글자가 도착하도록 코칭처럼 1.2초를 기다린다.
+    if (!manual && !nudge && t-lastNudge.current>=15 && t<plannedSec-25 && t >= plannedSec * level.first && t - lastQ.current >= level.gap && (level.id!=="easy"||asked.current.size===0) && !snap.speaking && snap.silenceSec > (aloud() ? 1.2 : 0.8)) {
       const text = sensor.current!.reliableTranscript().toLowerCase();
       const pool = persona.questions.filter((q) => !asked.current.has(q.id));
       const hit = pool.find((q) => q.triggers.some((w) => text.includes(w.toLowerCase())));
       const q = hit ?? pool[0];
       if (q) {
-        asked.current.add(q.id);
-        lastQ.current = t;
-        setNudge(null);
-        setQuestion({ q, at: t });
         timeline.current.push({ t: Math.round(t), kind: "question", text: q.text, ref: q.links[0] });
         if (s.sendFrames) {
           const f = sensor.current!.grabFrame();
           if (f && frames.current.length < 4) frames.current.push(f);
         }
-        return;
+        return ask(q);
       }
     }
     if (t-lastQ.current<15) return;
@@ -304,11 +330,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
   const askNow = () => {
     const pool = persona.questions.filter((q) => !asked.current.has(q.id));
     const q = pool[Math.floor(Math.random() * pool.length)];
-    if (!q || !sensor.current) return;
-    setNudge(null);
-    asked.current.add(q.id);
-    lastQ.current = sensor.current.now();
-    setQuestion({ q, at: lastQ.current });
+    if (q) ask(q);
   };
 
   const endAnswer = () => {
@@ -328,7 +350,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
       discard();
       return go({ name: "home" });
     }
-    if (question) endAnswer();
+    if (question && !question.waiting) endAnswer(); // 듣기만 하고 끝낸 질문은 답변으로 남기지 않는다
     if (manual) {
       setManualSeconds(Math.floor(sensor.current.now()));
       discard();
@@ -538,8 +560,10 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
         </section>
         {(!data.flags["local-only:v1"]||cam||stt) && s.voiceOn && s.voiceVolume>0 && <section className="card">
           <label className="switch"><input type="checkbox" checked={autoVoice} onChange={e=>setAutoVoice(e.target.checked)} aria-describedby="auto-explain"/>
-            <span>이번 연습에서 코칭 자동으로 듣기</span></label>
-          <p className="small muted" id="auto-explain">마이크로 연습하다 1.2초 이상 쉬면 안내가 있을 때만 측정과 녹화를 멈추고 읽어요. ‘이어서 하기’로 다시 시작하세요. 꺼 두면 자막만 나와요.</p>
+            <span>이번 연습에서 {readsQuestions ? "코칭과 질문" : "코칭"} 자동으로 듣기</span></label>
+          <p className="small muted" id="auto-explain">{readsQuestions
+            ? "말을 1.2초 이상 쉴 때 안내나 질문이 있으면 측정과 녹화를 멈추고 읽어요. ‘이어서 하기’나 ‘답변 시작’으로 다시 시작하세요. 꺼 두면 자막만 나와요."
+            : "마이크로 연습하다 1.2초 이상 쉬면 안내가 있을 때만 측정과 녹화를 멈추고 읽어요. ‘이어서 하기’로 다시 시작하세요. iPhone과 iPad에서는 질문이 글자로만 나와요. 꺼 두면 자막만 나와요."}</p>
         </section>}
         <section className="card device-notes">
           <label className="switch">
@@ -610,11 +634,24 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
       <button className="btn ghost" onClick={() => go({ name: "home" })}>저장하지 않고 홈으로</button>
     </section>;
 
-  if (phase === "failed" || paused)
+  if (phase === "failed" || paused) {
+    const waiting = question?.waiting;
     return (
       <section className="card session-status">
-        <h1>{paused ? "잠시 멈췄어요" : "측정을 시작할 수 없어요"}</h1>
+        <h1>{waiting ? "질문이 들어왔어요" : paused ? "잠시 멈췄어요" : "측정을 시작할 수 없어요"}</h1>
         {paused && <p role="status">{pauseReason}</p>}
+        {waiting && <div className="opening-cue asking">
+          {!s.mascotHidden && <Mascot immediateOutfit outfit={sessionOutfit} emotion={(waiting.lines[preparation.index]?.emotion ?? "question") as Emotion} afterLine={preparation.visible!==null&&!preparation.speaking&&!preparation.pending} voiceLevel={preparation.voiceLevel} size={108} reduced={reduced}/>}
+          <div className="cue-copy">
+            <p className="meta">{speaker}</p>
+            <p>{waiting.intro}</p>
+            <h2>{question.q.text}</h2>
+            {(preparation.unavailable || preparation.source==="text") && <p className="small" role="status">목소리를 불러오지 못했어요. 다음 질문부터는 멈추지 않고 글자로 보여 드릴게요.</p>}
+            <button className="btn" onClick={()=>{
+              if(preparation.pending||preparation.speaking)return preparation.halt();
+              unlockAudio();preparation.playLines(waiting.lines,stage);
+            }}>{preparation.pending||preparation.speaking?"읽기 멈추기":"다시 듣기"}</button>
+          </div></div>}
         {paused && lastCue && <div className="opening-cue">
           {!s.mascotHidden && <Mascot immediateOutfit outfit={sessionOutfit} emotion={lastCue.face} afterLine={preparation.visible!==null&&!preparation.speaking&&!preparation.pending} voiceLevel={preparation.voiceLevel} size={108} reduced={reduced}/>}
           <div className="cue-copy"><p role="status">{coachingText(lastCue.kind,casual)}</p>
@@ -625,12 +662,13 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
           }}>{preparation.pending||preparation.speaking?"읽기 멈추기":"다시 듣기"}</button></div></div>}
         {paused && !manual && s.saveVideo && <p className="muted small">이어서 녹화하면 같은 기록 안에 구간별로 저장돼요.</p>}
         {warnings.length > 0 && <p role="alert" className="warn-box">{warnings.join(" ")}</p>}
-        {!manual && <PermissionHelp camera={cam} mic />}
-        <button className="btn primary big" onClick={() => start(manual)}>{paused ? "이어서 하기" : "다시 시도"}</button>
+        {!manual && (!waiting || warnings.length > 0) && <PermissionHelp camera={cam} mic />}
+        <button className="btn primary big" onClick={() => start(manual)}>{waiting ? "답변 시작" : paused ? "이어서 하기" : "다시 시도"}</button>
         {!paused && <button className="btn" onClick={() => start(true)}>수동 연습</button>}
         <button className="btn ghost" onClick={finish}>{paused ? "여기까지 끝내기" : "기록 없이 나가기"}</button>
       </section>
     );
+  }
 
   if (phase === "starting")
     return (
@@ -687,7 +725,7 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
       <div className="live-stage">
         <div className={`camera-panel${hasCamera ? "" : " audio-mode"}`}>
           {hasCamera && <video ref={video} className="preview" playsInline muted autoPlay aria-label="내 카메라 미리보기" />}
-          {!hasCamera && <span className="off-note">{topic.trim()||persona.name} · {manual ? "질문 연습" : "듣는 중"}</span>}
+          {!hasCamera && <span className="off-note">{speaker}{topic.trim() && <small>{topic.trim()}</small>}</span>}
           {!hasCamera && mascot}
         </div>
         <div className="live-info" ref={info} role="region" aria-label="연습 안내와 지표" tabIndex={0}>
@@ -696,8 +734,8 @@ export default function Live({ app, missionId, reprise, script, devices }: { app
             {s.voiceOn && s.voiceVolume>0 && <button className="btn" onClick={()=>listenTo(nudge)}>멈추고 듣기</button>}</p>}
           {question && (
             <section className="qcard" role="region" aria-label="전문가 질문" aria-live="polite">
+              <p className="meta">{speaker}</p>
               <h2>{question.q.text}</h2>
-              <p className="meta">{persona.name}의 질문</p>
               <p className="muted small">결론 한 문장 → 근거 → 한계. 답변을 마치면 아래의 ‘답변 끝’을 눌러 주세요.</p>
             </section>
           )}

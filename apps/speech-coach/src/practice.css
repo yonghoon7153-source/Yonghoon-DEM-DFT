@@ -27,6 +27,7 @@
 .opening-cue { margin: 8px 0 -4px; padding: 8px 9px 0; gap: 8px; border-radius: 15px; background: #e0f6f0; }
 .opening-cue .mascot { align-self: end; max-width: 33%; }
 .cue-copy { min-width:0; padding-bottom:8px; }
+.asking h2 { margin: 6px 0 2px; font-size: 1.14rem; line-height: 1.4; }
 .cue-copy .btn { margin-top: 7px; border:1px solid var(--frame); border-radius:20px; background:#fffdf5; padding-inline:10px; }
 .screen-live .talk-options details { margin-bottom: 4px; }
 .screen-live .talk-options .seg[aria-label="첫 문장 방식"] { margin-top: 10px; }
