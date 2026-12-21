@@ -1,0 +1,88 @@
+probe v24rc_exc_place_probe on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe_v25.txt
+probe v24rc_exc_place_probe2 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe2_v25.txt
+probe v24rc_exc_place_probe3 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe3_v25.txt
+probe v24rc_exc_place_probe4 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe4_v25.txt
+probe v24rc_env_key_probe on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/env_key_probe_v25.txt
+probe v24rc_honest_runs on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/honest_runs_v25.txt
+probe v24rc_honest_inf2 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/honest_inf2_v25.txt
+probe v24rc_cuts_any on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/cuts_any_v25.txt
+probe v24rc_cuts_pos on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/cuts_pos_v25.txt
+probe v24rc_probes_items on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/probes_items_v25.txt
+probe place_attacks_v25 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/place_attacks_v25.txt
+probe key_attacks_v25 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/key_attacks_v25.txt
+probe counter_attacks_v25 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/counter_attacks_v25.txt
+probe mem_honest_v25 on v25 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/mem_honest_v25.txt
+probe v24rc_exc_place_probe on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe_v26.txt
+probe v24rc_exc_place_probe2 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe2_v26.txt
+probe v24rc_exc_place_probe3 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe3_v26.txt
+probe v24rc_exc_place_probe4 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/exc_place_probe4_v26.txt
+probe v24rc_env_key_probe on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/env_key_probe_v26.txt
+probe v24rc_honest_runs on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/honest_runs_v26.txt
+probe v24rc_honest_inf2 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/honest_inf2_v26.txt
+probe v24rc_cuts_any on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/cuts_any_v26.txt
+probe v24rc_cuts_pos on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/cuts_pos_v26.txt
+probe v24rc_probes_items on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/probes_items_v26.txt
+probe place_attacks_v25 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/place_attacks_v26.txt
+probe key_attacks_v25 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/key_attacks_v26.txt
+probe counter_attacks_v25 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/counter_attacks_v26.txt
+probe mem_honest_v25 on v26 rc=0
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes/mem_honest_v26.txt
+stderr SAME (copy root replaced) v24rc_exc_place_probe
+stderr SAME (copy root replaced) v24rc_exc_place_probe2
+stderr SAME (copy root replaced) v24rc_exc_place_probe3
+stderr SAME (copy root replaced) v24rc_exc_place_probe4
+stderr SAME (copy root replaced) v24rc_env_key_probe
+stderr SAME (copy root replaced) v24rc_honest_runs
+stderr SAME (copy root replaced) v24rc_honest_inf2
+stderr SAME (copy root replaced) v24rc_cuts_any
+stderr SAME (copy root replaced) v24rc_cuts_pos
+stderr SAME (copy root replaced) v24rc_probes_items
+stderr SAME (copy root replaced) place_attacks_v25
+stderr SAME (copy root replaced) key_attacks_v25
+stderr SAME (copy root replaced) counter_attacks_v25
+stderr SAME (copy root replaced) mem_honest_v25
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probe_verdicts_v25_v26.txt
+# coating r3 v2.6 evidence - the 14 probes on git archive 91e34a43f (final code commit: tool cd40cfbb2a60b910,
+# test e69fb6dab460acca) compared byte for byte with probes/<probe>_v26.txt (git archive 6f7d9692e, test 26ce0704d2cb09cc)
+SAME  rc=0  probes/exc_place_probe_v26.txt  (25 lines)
+SAME  rc=0  probes/exc_place_probe2_v26.txt  (10 lines)
+SAME  rc=0  probes/exc_place_probe3_v26.txt  (7 lines)
+SAME  rc=0  probes/exc_place_probe4_v26.txt  (5 lines)
+SAME  rc=0  probes/env_key_probe_v26.txt  (7 lines)
+SAME  rc=0  probes/honest_runs_v26.txt  (10 lines)
+SAME  rc=0  probes/honest_inf2_v26.txt  (7 lines)
+SAME  rc=0  probes/cuts_any_v26.txt  (22 lines)
+SAME  rc=0  probes/cuts_pos_v26.txt  (22 lines)
+SAME  rc=0  probes/probes_items_v26.txt  (46 lines)
+SAME  rc=0  probes/place_attacks_v26.txt  (154 lines)
+SAME  rc=0  probes/key_attacks_v26.txt  (43 lines)
+SAME  rc=0  probes/counter_attacks_v26.txt  (22 lines)
+SAME  rc=0  probes/mem_honest_v26.txt  (18 lines)
+SAME  docs/reviews/coating_stage3b0_r3_run_20261216/v26/evidence/probes_final_copy_v26.txt

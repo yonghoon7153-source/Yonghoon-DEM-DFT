@@ -1,0 +1,14 @@
+4002af75c3b0c448afa3faba6a3c660bdbb6b37bde60233ba7b908179d1a0aa2  scripts/coating_mpm_stage3b0_r3.py
+26ce0704d2cb09cc53436f401b2219b284d837a858d930aa1b248a5f4bbefd90  scripts/test_coating_mpm_stage3b0_r3.py
+exit=1
+      1 ERROR: test_122_exception_frame_cause_and_locked_core_forms
+      1 ERROR: test_125_record_form_rules_cite_their_writer_lines
+      1 ERROR: test_126_record_form_problems_unit
+      2 FAIL: test_117_signal_and_writer_forms_without_records
+     36 FAIL: test_120_observer_counters_of_the_writer_form
+     24 FAIL: test_121_one_counter_check_at_the_three_readers
+     27 FAIL: test_122_exception_frame_cause_and_locked_core_forms
+     21 FAIL: test_123_env_change_key_of_the_writer_form
+      4 FAIL: test_124_runner_guards_refuse_a_key_of_another_form
+Ran 8 tests in 9.595s
+FAILED (failures=114, errors=3)

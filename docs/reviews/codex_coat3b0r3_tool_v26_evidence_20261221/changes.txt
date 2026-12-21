@@ -1,0 +1,98 @@
+ .../coating_stage3b0_r3_run_20261216/r3_block.txt  |   60 +-
+ .../coating_stage3b0_r3_run_20261216/r3_run.sh     |   58 +-
+ scripts/coating_mpm_stage3b0_r3.py                 | 1258 +++++++-
+ scripts/test_coating_mpm_stage3b0_r3.py            | 3402 +++++++++++++++++++-
+ 4 files changed, 4530 insertions(+), 248 deletions(-)
+b029f4fd7
+
+scripts/test_coating_mpm_stage3b0_r3.py
+6a0e89dad
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+scripts/test_coating_mpm_stage3b0_r3.py
+37db5ed10
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/test_coating_mpm_stage3b0_r3.py
+a12dd87c4
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+baf3914f5
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+ac09aaa02
+
+scripts/test_coating_mpm_stage3b0_r3.py
+19250be2e
+
+scripts/test_coating_mpm_stage3b0_r3.py
+fbc310f89
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+59b26291f
+
+scripts/test_coating_mpm_stage3b0_r3.py
+a8718938d
+
+scripts/test_coating_mpm_stage3b0_r3.py
+b6372caf4
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+15c4e0a93
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+d72e5a2d6
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+3ab341c85
+
+scripts/test_coating_mpm_stage3b0_r3.py
+385e6d34e
+
+scripts/test_coating_mpm_stage3b0_r3.py
+dcbf7ec24
+
+scripts/test_coating_mpm_stage3b0_r3.py
+5da001b89
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+397e58124
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+f92c33dcc
+
+scripts/test_coating_mpm_stage3b0_r3.py
+ea9af8a7d
+
+scripts/test_coating_mpm_stage3b0_r3.py
+6f7d9692e
+
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+scripts/coating_mpm_stage3b0_r3.py
+91e34a43f
+
+scripts/test_coating_mpm_stage3b0_r3.py
+cd40cfbb2a60b9103f06db85ab9029df84b426b8dfaac3c664fea3a9c5375b27  scripts/coating_mpm_stage3b0_r3.py
+e69fb6dab460acca1437c69b964e34566a5bbb6d69d4f2e6a7cbb03f81bb7eda  scripts/test_coating_mpm_stage3b0_r3.py
+0f6c693d2e644334608fd17b1d7e9ded0e22bd74833d16b8970be497134f1bee  docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+09b728b0b0455335ca1b770a88bb83914cf6342d29f1378bbf37d91b7462428c  docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
