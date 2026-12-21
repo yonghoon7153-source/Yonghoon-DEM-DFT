@@ -952,6 +952,12 @@ def la_a_check(ledger: Any, *, nonfinite_paths: Any = frozenset()) -> dict[str, 
     for k in _LA_A_KEYS:
         if k in vals and vals[k] < 0.0:
             tool.append(f"LA_A_PARTIAL_NEGATIVE:{k}")
+    # v2.4 bundle 2 (R3R2-P203 subcase F5, Codex Q4): the kernel's total is ((se + st1) + blade) + st2 of the stored
+    # partials (3B L1808) - a NaN / +inf partial makes it non-finite, so a finite total next to one is a record defect
+    if "sum_pos_subproj" in vals:
+        for k in _LA_A_KEYS:
+            if f"ledger_summary.{k}" in nfp:
+                tool.append(f"LA_A_PARTIAL_NONFINITE_BUT_SUM_FINITE:{k}")
     if all(k in vals for k in (*_LA_A_KEYS, "sum_pos_subproj")):
         s4 = ((vals["sum_pos_se_se"] + vals["sum_pos_st1"]) + vals["sum_pos_blade"]) + vals["sum_pos_st2"]
         if s4.hex() != vals["sum_pos_subproj"].hex():
@@ -1004,6 +1010,7 @@ class R3Observer:
         self.pos_rows_dropped = 0
         self.nonfinite_records: list[dict[str, Any]] = []
         self.nonfinite_dropped = 0
+        self.nonfinite_first_dropped: dict[str, Any] | None = None   # v2.4 bundle 2 (R3R2-P203 record only)
         self.ke_ratio: float | None = None
         self.ke_status = "NOT_REACHED"
         self.test_hook = test_hook
@@ -1085,6 +1092,8 @@ class R3Observer:
                                            "phase_step": int(s_ph), "step": int(step), "kind": _kind(value)})
         else:
             self.nonfinite_dropped += 1
+            if self.nonfinite_first_dropped is None:   # v2.4 bundle 2 (R3R2-P203): where the step source's cap began
+                self.nonfinite_first_dropped = {"phase": phase, "phase_step": int(s_ph), "step": int(step), "path": field}
 
     def on_step(self, ret: Any, k_before: Any, k_after: Any, mass: Any, vxb: Any, vyb: Any, dt_ph: Any) -> None:
         step = self.real_calls
@@ -1287,6 +1296,7 @@ class SanitizeRecorder:
         self.depth = 0
         self.records: list[dict[str, Any]] = []
         self.dropped = 0
+        self.first_dropped: dict[str, Any] | None = None   # v2.4 bundle 2 (R3R2-P203 record only)
         self.sites: list[str] = []
 
     @staticmethod
@@ -1310,6 +1320,8 @@ class SanitizeRecorder:
                         rec.records.append(r)
                     else:
                         rec.dropped += 1
+                        if rec.first_dropped is None:
+                            rec.first_dropped = {"site": site, "path": r.get("path")}
             rec.depth += 1
             try:
                 return real(obj)
@@ -1552,9 +1564,14 @@ def _receipt_arm_block(spec: dict[str, Any]) -> dict[str, Any]:
 
 def build_receipt(spec: dict[str, Any], core: Any, report: Any, *, attempt: int, env: dict[str, Any], code: dict[str, Any],
                   nonfinite_records: list[dict[str, Any]], exception: Any, smoke: bool,
-                  postloop_inputs: list[dict[str, Any]] | None = None, lock_check: Any = None) -> dict[str, Any]:
+                  postloop_inputs: list[dict[str, Any]] | None = None, lock_check: Any = None,
+                  dropped_by_source: Any = None) -> dict[str, Any]:
     core = core if isinstance(core, dict) else None
     recs = list(nonfinite_records or [])
+    # v2.4 bundle 2 (R3R2-P203 subcase, Codex Q4 - record only, no judgment): each source's drop count and its first
+    # dropped record (the observer's step records · the sanitizer recorder · this receipt's own cap)
+    by = dropped_by_source if isinstance(dropped_by_source, dict) else {}
+    cut = recs[NONFINITE_CAP] if len(recs) > NONFINITE_CAP else None
     if core is not None:
         status = core.get("status")
     elif isinstance(exception, dict):
@@ -1581,6 +1598,13 @@ def build_receipt(spec: dict[str, Any], core: Any, report: Any, *, attempt: int,
         "observer": report,
         "nonfinite_records": recs[:NONFINITE_CAP],
         "nonfinite_dropped": max(0, len(recs) - NONFINITE_CAP),
+        "nonfinite_dropped_by_source": {
+            "step": by.get("step"),
+            "sanitizer": by.get("sanitizer"),
+            "receipt_cap": {"dropped": max(0, len(recs) - NONFINITE_CAP),
+                            "first": ({"site": cut.get("site"), "path": cut.get("path"), "step": cut.get("step")}
+                                      if isinstance(cut, dict) else None)},
+        },
         "postloop_inputs": list(postloop_inputs or []),
         "lock_check": lock_check,
         "exception": exception,
@@ -1662,9 +1686,11 @@ def run_r3_arm(
     if y_blade0_override is not None:
         spec_r["y_blade0"] = float(y_blade0_override)
     lock_rec = {"called": lock.called, "cause": lock.cause}
+    by_src = {"step": {"dropped": obs.nonfinite_dropped, "first": obs.nonfinite_first_dropped},
+              "sanitizer": {"dropped": san.dropped, "first": san.first_dropped}}
     return build_receipt(spec_r, core, rep, attempt=attempt, env=env_record(), code=code_sha256_record(),
                          nonfinite_records=records, exception=exc_rec, smoke=smoke, postloop_inputs=post.calls,
-                         lock_check=lock_rec)
+                         lock_check=lock_rec, dropped_by_source=by_src)
 
 
 def run_smoke(
@@ -2962,6 +2988,29 @@ def observer_twin_problems(obs: dict[str, Any], recs: list[dict[str, Any]], rece
     return out
 
 
+def stored_sum_problems(receipt: dict[str, Any], recs: list[dict[str, Any]], xf_ok: bool, xf: list[Any]) -> list[str]:
+    """v2.4 bundle 2 (R3R2-P203 subcase, Codex Q4 · sums.py): with no counted observer error the observer adds the kernel's
+    own w_blade at every call in the kernel's order (on_step's sum_pos_blade += max(w, 0.0) = 3B L1497), so its stored sum
+    and the kernel's sum_pos_blade share null-ness (F3 · F4 · F5) and, both null, the kinds of their records.  An observer
+    error (it may skip a step's addition) or a missing record (cap) leaves the pair unread; F6 (cum_D_c alone) is not this."""
+    obs = receipt.get("observer") if isinstance(receipt.get("observer"), dict) else None
+    core = receipt.get("core_result_raw") if isinstance(receipt.get("core_result_raw"), dict) else None
+    ls = core.get("ledger_summary") if (core is not None and isinstance(core.get("ledger_summary"), dict)) else None
+    if obs is None or ls is None or "sum_pos_blade" not in ls or "sum_pos_blade_observed" not in obs:
+        return []
+    if not (_counter(obs.get("memory_errors")) == 0 and _counter(obs.get("internal_errors")) == 0 and xf_ok and not xf):
+        return []
+    a, b = obs.get("sum_pos_blade_observed"), ls.get("sum_pos_blade")
+    if (a is None) != (b is None):
+        return ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_NULL_MISMATCH"]
+    if a is None:
+        ka = {r.get("kind") for r in recs if r.get("site") == "observer" and r.get("path") == "sum_pos_blade_observed"}
+        kb = {r.get("kind") for r in recs if r.get("site") == "core_return" and r.get("path") == "ledger_summary.sum_pos_blade"}
+        if ka and kb and ka != kb:
+            return ["STORED_VALUES_CONTRADICT:SUM_POS_BLADE_KIND_MISMATCH"]
+    return []
+
+
 def _load_value_ok(core: dict[str, Any], lo: dict[str, Any], q: str, nf_top: set[str], obs_nf: set[str], early: Any) -> bool:
     """A load cell may be excused as derived only when it is present and a number, or null with its cause on record
     (pre-sanitize record or a confirmed early stop) - a missing key, a string or a bool is a record defect (R3T-P101)."""
@@ -3217,6 +3266,7 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
                         tool.append(f"CROSSCHECK:positive_rows_consistent:{p}")
                 else:
                     tool.append(f"CROSSCHECK:{k}")
+        tool.extend(stored_sum_problems(rec, ok_recs, xf_ok, xf))   # v2.4 bundle 2 (R3R2-P203 subcase)
 
     # 6. L-A and the frozen GL conditions (sum_pos_subproj == 0 replaced by L-A)
     ls = core.get("ledger_summary")
