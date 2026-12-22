@@ -1,0 +1,24 @@
+== the launch: v2.9 cut in sbatch; lock ['s3b0r3', 'jobid.txt'], marker 700001 (over), the new job 700002 waits
+   release (v2.9.1) rc 0 RELEASED the open submission was made: job 700001 | marker 700001
+   the same command rc 2 CHECK_STOP failures=1 - nothing launched | marker 700001
+   then: ends in 3B0_R3_PASS | ["RECORDS OF JOB ['700002'] BUT THE MARKERS HOLD ['700001']"]
+== the launch: v2.9 cut in sbatch; lock ['s3b0r3', 'jobid.txt'], marker 700001 (over), the new job 700002 is cut
+   release (v2.9.1) rc 0 RELEASED the open submission was made: job 700001 | marker 700001
+   the same command rc 2 STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun | marker 700001
+   then: rerun R1 is allowed by the rules, but: STOP evaluator refused the rerun: RERUN_REFUSED reason=LAUNCH_JOB_NOT_OVER guide=the accounting must name the end of the launch's job: ask again when it does (rc=2) - judged on the answers above; if they do not name the end of the | ["RECORDS OF JOB ['700002'] BUT THE MARKERS HOLD ['700001']"]
+== the launch: v2.9 cut in sbatch; lock ['s3b0r3', 'jobid.txt'], marker 700001 (over), the new job 700002 is done
+   release (v2.9.1) rc 0 RELEASED the open submission was made: job 700001 | marker 700001
+   the same command rc 2 STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun | marker 700001
+   then: ends in 3B0_R3_PASS | ["RECORDS OF JOB ['700002'] BUT THE MARKERS HOLD ['700001']"]
+== one arm: v2.9 cut in sbatch; lock ['s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2', 'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid'], marker 700001 (over), the new job 700002 waits
+   release (v2.9.1) rc 0 RELEASED the open submission was made: job 700001 | marker 700001
+   the same command rc 2 STOP this submission is already in the queue (job 700002) | marker 700002
+   then: ends in 3B0_R3_PASS | []
+== one arm: v2.9 cut in sbatch; lock ['s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2', 'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid'], marker 700001 (over), the new job 700002 is cut
+   release (v2.9.1) rc 0 RELEASED the open submission was made: job 700001 | marker 700001
+   the same command rc 2 STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_CLOSED_TECH_HOLD (rc=2) - judged on the answers above; if they do not nam | marker 700001
+   then: classes differ from the truth: [('3_C18_MU50_DT36_S404', ('TECH_TOOL', 'CLOSED_TECH_HOLD'), ('TECH_RESOURCE', 'CLOSED_TECH_HOLD'))] | ["RECORDS OF JOB ['700002'] BUT THE MARKERS HOLD ['700001', '999123']"]
+== one arm: v2.9 cut in sbatch; lock ['s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2', 'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid'], marker 700001 (over), the new job 700002 is done
+   release (v2.9.1) rc 0 RELEASED the open submission was made: job 700001 | marker 700001
+   the same command rc 2 STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of | marker 700001
+   then: ends in 3B0_R3_PASS | ["RECORDS OF JOB ['700002'] BUT THE MARKERS HOLD ['700001', '999123']"]

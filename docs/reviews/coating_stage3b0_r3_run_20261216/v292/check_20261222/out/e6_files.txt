@@ -1,0 +1,32 @@
+== finished launch, jobid.txt empty, launched.txt there
+   status rc 0 | STATUS state=NOT_STARTED job=none arms_done=9/9 reruns=0 summary=no probe=none
+   bundle rc 0 | BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 summary_written_again=yes sha256=7518fc1cef092d16a58254278b56e9acf92f46f7e4c5c65aaa42beae2332da92
+   bundle-partial rc 0 | BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=9/9 record_faults=0 sha256=47806736e607947b35e60defa8c5a6cd0cacb52acf8fd1e4f68f5311f40c948d
+   summary rc 0 | SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   start rc 2 | STOP one launch per folder: arms have started in this folder, but jobid.txt holds no job number: it stands in their run records (job_id in <scratch>/check291/tmp6wifqrng/run/out/<arm>/attempt_1/run_re
+   rerun rc 2 | STOP arms have started in this folder, but jobid.txt holds no job number: it stands in their run records (job_id in <scratch>/check291/tmp6wifqrng/run/out/<arm>/attempt_1/run_record.json) and belongs 
+   release rc 0 | OK no submission is open in this folder
+== finished launch, jobid.txt there, launched.txt missing
+   status rc 0 | STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=999123 arms_done=9/9 reruns=0 summary=no probe=none
+   bundle rc 0 | BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 summary_written_again=yes sha256=9a598b411f8c9f9fc1ac92d0ddd10212fa5518fbe2aff0c1653624a6970e9ba0
+   bundle-partial rc 0 | BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=9/9 record_faults=0 sha256=bd871d74ebe3a53e1f7cbab4ac910b9673c3673ab31051f2332bcbf0efd60c5e
+   summary rc 0 | SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   start rc 2 | STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+   rerun rc 2 | STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they d
+   release rc 0 | OK no submission is open in this folder
+== finished launch, neither
+   status rc 0 | STATUS state=NOT_STARTED job=none arms_done=9/9 reruns=0 summary=no probe=none
+   bundle rc 0 | BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 summary_written_again=yes sha256=7518fc1cef092d16a58254278b56e9acf92f46f7e4c5c65aaa42beae2332da92
+   bundle-partial rc 0 | BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=9/9 record_faults=0 sha256=47806736e607947b35e60defa8c5a6cd0cacb52acf8fd1e4f68f5311f40c948d
+   summary rc 0 | SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   start rc 2 | STOP one launch per folder: arms have started in this folder, but jobid.txt holds no job number: it stands in their run records (job_id in <scratch>/check291/tmpga3r_g25/run/out/<arm>/attempt_1/run_re
+   rerun rc 2 | STOP arms have started in this folder, but jobid.txt holds no job number: it stands in their run records (job_id in <scratch>/check291/tmpga3r_g25/run/out/<arm>/attempt_1/run_record.json) and belongs 
+   release rc 0 | OK no submission is open in this folder
+== nothing started, launched.txt there, jobid.txt empty
+   bundle rc 2 STOP nothing was launched from this folder
+   start rc 0 | marker 700001 ['700001']
+   then: ends in 3B0_R3_PASS []
+== nothing started, launched.txt there, no jobid.txt
+   bundle rc 2 STOP nothing was launched from this folder
+   start rc 0 | marker 700001 ['700001']
+   then: ends in 3B0_R3_PASS []

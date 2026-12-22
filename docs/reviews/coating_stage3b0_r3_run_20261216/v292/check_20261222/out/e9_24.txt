@@ -1,0 +1,1 @@
+seed 24: 5 walks of 12 actions: {'commands': 21, 'ended 3B0_R3_PASS': 4, 'ended 3B0_R3_TECH_HOLD': 1, 'jobs': 29}

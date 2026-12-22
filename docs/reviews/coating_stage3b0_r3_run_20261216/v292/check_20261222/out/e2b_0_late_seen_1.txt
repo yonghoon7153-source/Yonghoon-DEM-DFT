@@ -1,0 +1,1 @@
+the launch, base late, seen: 7 places, wrong 0 | {(2, 'CHECK_STOP failures=# - nothing launched'): 6, (2, 'STOP this submission is already in the queue (job #)'): 1} | 12 s

@@ -1,0 +1,5 @@
+   (time is up at step 32 )
+the launch, base old, cut: 3 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 3} | 114 s
+   (time is up at step 33 )
+the launch, base late, cut: 6 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 6} | 122 s
+the launch, base old, done: 4 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 4} | 4 s

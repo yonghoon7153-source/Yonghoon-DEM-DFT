@@ -1,0 +1,1 @@
+one arm, seed 5: 15 rounds, {'ends 3B0_R3_PASS': 13, 'ends 3B0_R3_TECH_HOLD': 2, 'job rc 0': 13, 'job rc 66': 2, 'jobs': 30, 'killed': 20, 'rounds': 15}, wrong 0 | 82 s

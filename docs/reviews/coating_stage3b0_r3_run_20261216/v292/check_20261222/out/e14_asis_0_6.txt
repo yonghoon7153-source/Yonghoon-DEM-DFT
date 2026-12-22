@@ -1,0 +1,1 @@
+the launch, seed 6: 25 rounds, {'cut': 1, 'done': 5, 'ended by commands': 9, 'hangs': 33, 'jobs': 61, 'killed': 7, 'rounds': 25, 'runs': 5, 'runs, then cut': 11, 'steps': 4072}, wrong 0 | 80 s

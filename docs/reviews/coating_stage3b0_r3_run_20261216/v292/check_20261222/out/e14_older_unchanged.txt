@@ -1,0 +1,38 @@
+  round 13: jobs ['700001', '700002', '700003'], marker 700003: ["RECORDS OF JOB ['700002'] BUT THE MARKERS HOLD ['700003', '999123']", "RECORDS OF JOB ['700002'] BUT THE MARKERS HOLD ['700003', '999123']"]
+      [cmd1@2 given]
+      cmd1@2 .. set_marker_aside: [ -n "$LOCK_HAD" ]
+      [release2@2 given]
+      release2@2 .. do_release: LOCK_HAD="$(printf '%s\n' "$LOCK_NOTE" | sed -n 5p | tr -c
+      [release3@2 given]
+      release2@2 .. settle_submission: exit $?
+      release3@2 main: do_release
+      release2@2 .. on_exit: exit $?
+      [release2@2 ends rc 0: RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the sa]
+      release3@2 .. require_marker: return 0
+      [cmd4@2 given]
+      cmd4@2 .. take_submission: LOCK_HELD=1
+      release3@2 do_release: [ -d "$SUBMIT_LOCK" ]
+      cmd4@2 .. take_submission: LOCK_NOTE="$(printf '%s\n%s\n%s\n%s\n%s' "$LOCK_JOB" 
+      release3@2 do_release: :
+      cmd4@2 .. submission_over: submission_over "$RUN/$LOCK_MARK" "$3"
+      release3@2 do_release: LOCK_NOTE="$(cat "$SUBMIT_LOCK/what" 2> /dev/null)"
+      cmd4@2 submission_over: local mark="$1" what="$2" jid st
+      release3@2 do_release: LOCK_JOB="$(printf '%s\n' "$LOCK_NOTE" | sed -n 1p)"
+      cmd4@2 .. submission_over: st="$(awk -v j="$jid" '$1 == j {print $2}' "$SUBMIT_A
+      release3@2 do_release: LOCK_MARK="$(printf '%s\n' "$LOCK_NOTE" | sed -n 2p)"
+      cmd4@2 submission_over: case "$st" in 
+      release3@2 do_release: pid="$(printf '%s\n' "$LOCK_NOTE" | sed -n 3p | tr -cd '0-
+      cmd4@2 .. submission_over: return 0
+      [release3@2 killed before do_release: LOCK_HAD="$(printf '%s\n' "$LOCK_NOTE" | sed -n ]
+      cmd4@2 .. send_submission: SENT_ID="$(clean_job_id "$raw" || true)"
+      [job 700002 done: over rc 0]
+      cmd4@2 .. on_exit: exit $?
+      [cmd4@2 ends rc 0: SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it]
+      [cmd1@2 goes on, before set_marker_aside: mv -fT "$mark" "${mark}.over_${LOCK_HAD}" 2> /dev/nu]
+      cmd1@2 .. record_submission: [ -z "$now" ]
+      [job 700003 runs, then cut]
+      cmd1@2 record_submission: printf '%s\n' "$jid" 2> /dev/null > "$new"
+      [job 700003 over rc 2]
+      cmd1@2 .. on_exit: exit $?
+      [cmd1@2 ends rc 0: SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it]
+one arm, older marker, seed 2: 20 rounds, {'cut': 4, 'done': 4, 'ended by commands': 8, 'hangs': 22, 'jobs': 40, 'killed': 5, 'rounds': 20, 'runs': 3, 'runs, then cut': 6, 'steps': 3128}, wrong 1 | 46 s

@@ -31896,6 +31896,36 @@
    ]
   },
   {
+   "id": "CK291-01",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "짧은 확인 (고치지 않은 다른 조수 · v2.9.1 `0e14e2afa`)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v292/check_20261222/REPORT.md",
+   "title": "start 가 디스크를 먼저 보고 대기열에 나중에 물어, 그 사이 시작했다가 끊긴 발사의 번호를 치움 — 아홉 팔이 재실행을 잃음 (기록은 온전)",
+   "note": "12-22 우리 재현 = 같은 출력 · 12-22 v2.9.2 에서 고침 (실행기만 · 시험 먼저 `9bd8a814d` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v292/notes.md) · 세션이 재현 스크립트를 고친 실행기에서 다시 돌림",
+   "claimed_fixed_sha": "56d93e07f",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v292/mutants_v292.py"
+   ]
+  },
+  {
+   "id": "CK291-02",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "짧은 확인 (고치지 않은 다른 조수 · v2.9.1 `0e14e2afa`)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v292/check_20261222/REPORT.md",
+   "title": "다른 로그인 노드에서 늦게 돌아온 명령이 표지에 지금 있는 번호 (돌고 있는 작업의 것) 를 치움 — 그 작업이 끊기면 재실행을 잃음 (기록은 온전)",
+   "note": "12-22 우리 재현 = 같은 출력 · 12-22 v2.9.2 에서 고침 (실행기만 · 시험 먼저 `9bd8a814d` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v292/notes.md) · 세션이 재현 스크립트를 고친 실행기에서 다시 돌림",
+   "claimed_fixed_sha": "56d93e07f",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v292/mutants_v292.py"
+   ]
+  },
+  {
    "id": "SELF-262",
    "severity": "P1",
    "status": "open",

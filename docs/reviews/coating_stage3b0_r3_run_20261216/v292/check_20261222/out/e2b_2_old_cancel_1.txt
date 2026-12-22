@@ -1,0 +1,1 @@
+the nine-arm change, base old, cancel: 8 places, wrong 0 | {(0, 'SUBMITTED_ENV_CHANGE job_id=# arms=# attempt=# reason=synthe'): 5, (2, 'STOP the nine-arm environment change (once) was already subm'): 3} | 31 s

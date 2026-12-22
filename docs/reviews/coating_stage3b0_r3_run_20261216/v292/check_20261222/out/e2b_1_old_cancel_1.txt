@@ -1,0 +1,1 @@
+one arm, base old, cancel: 9 places, wrong 0 | {(0, 'SUBMITTED_RERUN job_id=# arm=S#B#R#_C#_MU#_DT#_S# attempt=# '): 6, (2, 'STOP attempt # of this arm was already submitted as job #, a'): 3} | 17 s

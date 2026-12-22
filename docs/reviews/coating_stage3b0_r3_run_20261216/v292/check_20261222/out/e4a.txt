@@ -1,0 +1,6 @@
+  none: runner '' rc 1, tool None
+  dir: runner '' rc 2, tool 'IsADirectoryError'
+  dead: runner '' rc 1, tool None
+  loop: runner '' rc 1, tool 'OSError'
+  good: runner '700001' rc 0, tool '700001'
+(a) 910 readings of 455 files (82 of them a number), different: 0

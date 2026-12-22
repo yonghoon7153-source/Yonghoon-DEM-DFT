@@ -1,0 +1,3 @@
+A hangs | release rc 2 STOP the command that is submitting is still at work (process N) - wait for it | same command rc 2 STOP a submission from this folder is open: another command is making  | jobs ['700001']
+A is stopped | release rc 2 STOP the command that is submitting is still at work (process N) - wait for it | same command rc 2 STOP a submission from this folder is open: another command is making  | jobs ['700001']
+A goes on: rc 0 | marker 700002 | jobs ['700001', '700002'] | ends in 3B0_R3_PASS []

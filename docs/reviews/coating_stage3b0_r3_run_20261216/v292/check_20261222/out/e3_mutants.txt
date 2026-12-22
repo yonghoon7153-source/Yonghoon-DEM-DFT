@@ -1,0 +1,8 @@
+== no_turn
+seed 11, faults 0.0, kills 0.0, links 1: {'GO, runner 0': 648, 'GO, runner 1': 19, 'GO, runner 3': 682, 'nobody, runner 0': 21, 'rounds': 1370} | longest 304 operations | WRONG 19 | 16 s
+    (21, ' \n', ['the runner recorded 700001, the marker holds 700002'], [('job700001', "this submission (jobid.txt) is job 700002's, not job 700001's"), ('job700002', 'GO'), ('job700003', "this submission (jobid.txt) is job 700002's, not job 700003's"), ('runner', 0)])
+== not_first
+seed 12, faults 0.1, kills 0.0, links 1: {'GO, runner 0': 1027, 'GO, runner 1': 75, 'GO, runner 3': 889, 'nobody, runner 0': 172, 'nobody, runner 1': 213, 'nobody, runner 3': 32, 'nobody, runner STOP not renamed': 25, 'rounds': 2433} | longest 351 operations | WRONG 0 | 16 s
+== not_first, every second link fails
+seed 14, faults 0.0, kills 0.0, links 2: {'GO, runner 0': 1736, 'GO, runner 1': 284, 'GO, runner 3': 1709, 'nobody, runner 0': 324, 'nobody, runner 1': 308, 'rounds': 4361} | longest 473 operations | WRONG 1 | 25 s
+    (1585, None, ['TWO GO ON', "['700001', '700002'] goes on, the marker holds 700002"], [('job700001', 'GO'), ('job700002', 'GO'), ('runner', 3)])

@@ -1,0 +1,1 @@
+one arm, older marker, seed 3: 72 rounds, {'cut': 9, 'done': 12, 'ended by commands': 24, 'hangs': 77, 'jobs': 137, 'killed': 31, 'rounds': 72, 'runs': 13, 'runs, then cut': 23, 'steps': 12756}, wrong 0 | 78 s

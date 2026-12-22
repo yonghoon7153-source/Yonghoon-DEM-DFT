@@ -1,0 +1,1 @@
+the launch, base old, cancel: 8 places, wrong 0 | {(0, 'SUBMITTED job_id=# arms=# workers=# cpus=# time=#:#:# qos=cp'): 6, (2, 'STOP the launch (one per folder) was already submitted as jo'): 2} | 15 s

@@ -1,0 +1,1 @@
+the launch, older marker, seed 11: 28 rounds, {'cut': 8, 'done': 7, 'ended by commands': 10, 'hangs': 23, 'jobs': 100, 'killed': 13, 'rounds': 28, 'runs': 4, 'runs, then cut': 7, 'steps': 4399}, wrong 0 | 211 s

@@ -1,0 +1,1 @@
+one arm, seed 6: 82 rounds, {'cut': 15, 'done': 12, 'ended by commands': 28, 'hangs': 84, 'jobs': 81, 'killed': 33, 'rounds': 82, 'runs': 14, 'runs, then cut': 33, 'steps': 12629}, wrong 0 | 78 s

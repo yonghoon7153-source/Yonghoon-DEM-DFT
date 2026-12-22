@@ -1,0 +1,34 @@
+start (an earlier submission): rc 0
+      SUBMITTED job_id=700001 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+   job 700001 is cancelled while it waits | marker ('700001', {})
+   login node 1: start (A) waits for the queue's answer; the connection to node 1 is lost
+   login node 2: start: rc 2
+      STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash <scratch>/check291/<tmp>/run/r3_run.sh release
+   login node 2: release: rc 0
+      RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again
+   login node 2: start: rc 0
+      NOTE the launch (one per folder) was submitted as job 700001: that job is over (CANCELLED) and recorded no attempt - submitting again
+      SUBMITTED job_id=700002 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+   marker ('700002', {'.over_700001': '700001'})
+   job 700002 starts, writes its number, computes: 9 run records in the folder | marker ('700002', {'.over_700001': '700001'})
+   login node 1: A gets its answer and goes on: rc 0
+      NOTE the launch (one per folder) was submitted as job 700001: that job is over (CANCELLED) and recorded no attempt - submitting again
+      SUBMITTED job_id=700003 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+   marker ('700003', {'.over_700001': '700002'}) | submitted ['700001', '700002', '700003']
+   job 700003 starts: rc 2 | STOP attempt refused before any work: S3B0R3_C48_MU50_DT48H_S404:ATTEMPT_NOT_NEXT; S3B0R3_C36_MU50_DT36Q_S404:ATTEMPT_NOT_NEXT; S3B0R3_C36_MU50_DT36H_
+   job 700002 is cut by its time limit
+status: rc 0
+      STATUS state=LEFT_QUEUE_ACCOUNTING_FAILED squeue_error=Invalid job id specified job=700003 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   arm R1 (cut by TIMEOUT, one rerun is allowed) reads: TECH_TOOL FIX_TOOL_NEW_PIN ['NO_RECEIPT_STARTED_UNRESOLVED']
+rerun R1: rc 2
+      STATUS state=LEFT_QUEUE_ACCOUNTING_FAILED squeue_error=Invalid job id specified job=700003 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+      STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+release: rc 0
+      OK no submission is open in this folder
+start: rc 2
+      STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+-- by hand: 700002 into jobid.txt
+rerun R1: rc 0
+      STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=700002 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+      SUBMITTED_RERUN job_id=700004 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+rc 0

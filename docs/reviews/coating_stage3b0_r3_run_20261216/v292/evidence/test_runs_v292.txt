@@ -1,0 +1,13 @@
+# 가벼운 묶음 180 (S3R3_SKIP_HEAVY=1) · 커밋 56d93e07f · 세 조각으로 나눠 따로 돌림 (한 조각 60 · run_part.py)
+PART 0/3 python 3.10.20 numpy 1.26.4 listed 180 run 60 fail 0 error 0 skip 0 385s
+PART 1/3 python 3.10.20 numpy 1.26.4 listed 180 run 60 fail 0 error 0 skip 0 365s
+PART 2/3 python 3.10.20 numpy 1.26.4 listed 180 run 60 fail 0 error 0 skip 1 402s
+PART 0/3 python 3.14.6 numpy 2.5.3 listed 180 run 60 fail 0 error 0 skip 0 385s
+PART 1/3 python 3.14.6 numpy 2.5.3 listed 180 run 60 fail 0 error 0 skip 0 356s
+PART 2/3 python 3.14.6 numpy 2.5.3 listed 180 run 60 fail 0 error 0 skip 1 347s
+
+# 앞서 돌린 3.14 조각 2 (고친 도구 탓 아님): run_part.py 에 __main__ 보호가 없어 forkserver 의 자식이 이 파일을 다시 읽었다 → test_51b 오류 하나.
+# 보호를 넣고 그 조각 전체를 다시 돌린 것이 위의 3.14 'PART 2/3' 줄이다.  아래 첫 줄 = 그때의 본 프로세스 · 셋째 줄 = 그 자식이 따로 끝까지 돈 것.
+PART 2/3 python 3.14.6 numpy 2.5.3 listed 180 run 60 fail 0 error 1 skip 1 384s
+BAD scripts.test_coating_mpm_stage3b0_r3.TestR3RunPath.test_51b_run_path_real_tiny_control_seeds_only
+PART 2/3 python 3.14.6 numpy 2.5.3 listed 180 run 60 fail 0 error 0 skip 1 730s

@@ -1,0 +1,25 @@
+tool: tree291b
+start: rc 0
+      SUBMITTED job_id=700001 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+   jobid.txt: 700001 - the job waits in the queue
+   ... start is given again; while it asks the queue for job 700001 that job starts, lands the start records of 9 arms and is gone (NODE_FAIL)
+start (again): rc 2
+      STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+      STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+   jobid.txt: 700001 | set aside: [] | submitted: ['700001']
+status: rc 0
+      STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   arm R1 reads: TECH_RESOURCE RERUN_ONCE ['ACCOUNTING:NODE_FAIL']
+rerun R1: rc 0
+      STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+      SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+start (third): rc 2
+      STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+release: rc 0
+      OK no submission is open in this folder
+-- by hand: 700001 into jobid.txt
+status: rc 0
+      STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=1 rerun_state=PENDING summary=no probe=LAUNCH_OK
+rerun R1: rc 2
+      STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=1 rerun_state=PENDING summary=no probe=LAUNCH_OK
+      STOP attempt 2 of this arm was already submitted as job 700002, and this command got no end state for that job (no line) - when the accounting names its end, run the same command again (it submits again only if the job recorded no attempt)

@@ -1,0 +1,5 @@
+the launch, base late, cut: 4 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 3, (2, 'STOP the launch (one per folder) was already submitted as jo'): 1} | 34 s
+the launch, base old, done: 5 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 5} | 12 s
+the launch, base late, done: 4 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 3, (2, 'STOP the launch (one per folder) was already submitted as jo'): 1} | 10 s
+the launch, base old, cut: 3 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 3} | 29 s
+the launch, base old, cut: 2 places, wrong 0 | {(2, 'STOP a job id is already recorded in this folder and arms ha'): 2} | 22 s

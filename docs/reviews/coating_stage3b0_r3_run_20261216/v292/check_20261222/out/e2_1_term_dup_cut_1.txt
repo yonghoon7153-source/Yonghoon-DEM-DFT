@@ -1,0 +1,1 @@
+one arm, term_dup_cut: 10 places, wrong 0 | {(-15, '(nothing)'): 9, (-15, 'STOP the open submission in this folder is ano'): 1} | 48 s

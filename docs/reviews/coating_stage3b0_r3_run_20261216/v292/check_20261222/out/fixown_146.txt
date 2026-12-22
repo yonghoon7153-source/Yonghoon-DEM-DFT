@@ -1,0 +1,6 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 86.411s
+
+OK
+runner: runner_fixed.sh tests 4 failures 0 errors 0
