@@ -881,3 +881,13 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣 · 12-22] Bryantsev, V. S.; Diallo, M. S.; Goddard, W. A., III. J. Phys. Chem. B 2008, 112, 9709–19 — 물 덩어리 고리 · 표준 상태 보정의 직접 출처 — 없음
 - [듀엣 · 12-22] Rao, L.; Cui, Q.; Xu, X. J. Am. Chem. Soc. 2010, 132, 18092–102 — 같은 틀을 Zn²⁺ 포함 금속–리간드 결합에 쓴 예 (물 여섯 덩어리 기준) — 없음
 - [듀엣 · 12-22] (낮음) Marenich, A. V.; Cramer, C. J.; Truhlar, D. G. J. Phys. Chem. B 2009, 113, 6378–96 — SMD 원전 (이온 오차 크기) — 없음
+- [듀엣 · 12-22] Amin, E. A. & Truhlar, D. G. J. Chem. Theor. Comput. 4, 75–85 (2008) — Zn 착물 범함수 벤치마크 (r2SCAN-3c 점검 기준 후보) — 없음
+- [듀엣 · 12-22] Asthagiri, D., Pratt, L. R., Paulaitis, M. E. & Rempe, S. B. J. Am. Chem. Soc. 126, 1285–1289 (2004) — Zn²⁺ 수화 자유 에너지 기준 −471.1 · −458.1 kcal/mol 의 출처 — 없음
+- [듀엣 · 12-22] S. J. Zhang, J. Hao, H. Wu, Q. Chen, C. Ye and S.-Z. Qiao, Adv. Mater., 2024, 36, 2404011 — 폴리요오드를 젤 침전으로 바꾸는 첨가제 (침전 갈래의 짝) · 없음
+- [듀엣 · 12-22] G. Chen, Y. Kang, H. Yang, M. Zhang, J. Yang, Z. Lv, Q. Wu, P. Lin, Y. Yang and J. Zhao, Adv. Funct. Mater., 2023, 33, 2300656 — I₃⁻ 를 붙드는 첨가제 · 없음
+- [듀엣 · 12-22] J. Hu, Z. Zhang, T. Deng, et al., “Porous Aromatic Frameworks Enabling Polyiodide Confinement Toward High Capacity and Long Lifespan Zinc–Iodine Batteries,” Advanced Materials 36 (2024): 2401091. — 다공체 폴리요오드 가둠 전지 (④ · ⑤) · 없음
+- [듀엣 · 12-22] P. H. Svensson and L. Kloo, “Synthesis, Structure, and Bonding in Polyiodide and Metal Iodide-Iodine Systems,” Chemical Reviews 103 (2003): 1649–1684. — 폴리요오드 결합 길이 기준 (④ 시작 구조) · 없음
+- [듀엣 · 12-22] L.Y. Wang, et al. Porous MOF-808@PVDF beads for removal of iodine from gas streams. RSC Adv. 2020, 10, 44679-44687. — MOF-808 + PVDF 요오드 흡착 (④ · ⑤ · 바인더 몫) · 없음
+- [듀엣 · 12-22] S. Chibani, F. Chiter, L. Cantrel, and J. F. Paul, “Capture of Iodine Species in MIL-53(Al), MIL-120(Al), and HKUST-1(Cu) Periodic DFT and Ab-Initio Molecular Dynamics Studies,” Journal of Physical Chemistry C 121 (2017): 25283–25291. — MOF 안 요오드종 DFT · AIMD (④) · 없음
+- [듀엣 · 12-22] Y. Kang, G. Chen, H. Hua, M. Zhang, J. Yang, P. Lin, H. Yang, Z. Lv, Q. Wu, J. Zhao, Y. Yang, Angew. Chem. Int. Ed. 2023, 62, e202300418 — 양극 쪽 · 음극 쪽 층을 나눈 야누스 분리막의 앞선 논문 (li2025_tandem [44] · di2025 [27]) · 없음
+- [듀엣 · 12-22] J. Wu, J.-L. Yang, B. Zhang, H. J. Fan, Adv. Energy Mater. 2024, 14, 2302738 — 이온 선택 분리막 EI-ZrP (li2025_tandem [49]) · 없음

@@ -6420,5 +6420,37 @@
    "D5. Cluster-continuum calculations of hydration free energies of anions and group 12 divalent cations.pdf",
    "D5. Sup2) Cluster-continuum calculations of hydration free energies of anions and group 12 divalent cations.pdf"
   ]
+ },
+ "wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode": {
+  "figures": 46,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "D6. Highly reversible zinc metal anode for aqueous batteries.pdf",
+   "D6. Sup) Highly reversible zinc metal anode for aqueous batteries.pdf"
+  ]
+ },
+ "kang2025_dynamic_cathode_interlayer_self_discharge_zn_i2": {
+  "figures": 65,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "E1. A dynamic cathode interlayer for ultralow self-discharge and high iodide utilization in zinc-iodine batter.pdf",
+   "E1. Sup) A dynamic cathode interlayer for ultralow self-discharge and high iodide utilization in zinc-iodine b.pdf"
+  ]
+ },
+ "chen2025_pore_partitioned_mof_i13_polyiodide_capture": {
+  "figures": 80,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf"
+  ]
+ },
+ "li2025_tandem_structured_separator_zn_i2": {
+  "figures": 81,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "E3. An Integrated Tandem-Structured Separator Enables Dual-Enhanced Stable Interfaces for Long-Cycle-Life and.pdf",
+   "E3. Sup) An Integrated Tandem-Structured Separator Enables Dual-Enhanced Stable Interfaces for Long-Cycle-Life.pdf"
+  ]
  }
 }

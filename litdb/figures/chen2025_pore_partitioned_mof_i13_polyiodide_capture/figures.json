@@ -1,0 +1,1931 @@
+{
+ "slug": "chen2025_pore_partitioned_mof_i13_polyiodide_capture",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+  "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Structural characterizations of MOFs. (a) and (b) show the distorted octahedron and trigonal bipyramid cages in JOU-20(Fe3), respectively. (c) PXRD patterns of the as-prepared JOU-20(Fe3), JOU-20(Fe2Co), and JOU-20(FeCo2). (d) SEM image of as-synthesized JOU-20(FeCo2). (e) N2 adsorption/desorption isotherms of JOU-20(Fe3), JOU-20(Fe2Co), and JOU-20(FeCo2). (f) Plots of pore-size distributions of JOU-20(Fe3), JOU-20(Fe2Co), and JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.7,
+    555.8,
+    307.3
+   ],
+   "w": 2153,
+   "h": 1170,
+   "dpi": 300,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "blank": 0.693,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Vapor I2 adsorption in pore-partitioned MOFs. (a) and (b) represent the gravimetric measurements of I2 uptake of different MOFs at 80◦C. (c) Correlation between static vapor I2 adsorption capacity and BET surface area for JOU-20(FeCo2) and other reported MOFs. (d) Gravimetric measurements of I2 uptake of JOU-20(FeCo2) under dry and humid conditions at 80◦C. (e) Iodine desorption behavior of I2@JOU-20(FeCo2) at room temperature. (f) I2 breakthrough curves of JOU-20(FeCo2) under dry and humid conditions. (g) Schematic diagram of the synthesis path of JOU-20@PES. (h) Picture of the JOU-20@PES beads. (i) and (j) show the N2 adsorption/desorption isotherms and gravimetric I2 uptake of JOU-20@PES beads with different loading amounts of the MOF, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.7,
+    555.8,
+    450.3
+   ],
+   "w": 2153,
+   "h": 1766,
+   "dpi": 300,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "blank": 0.838,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Aqueous I2 adsorption and desorption in JOU-20(FeCo2). (a) Time-dependent I3−(120 ppm) adsorption studies of JOU-20(FeCo2). (b) Adsorption kinetics curve of I3−(120 ppm). Inset: Variation of the color of the filtrate over time. (c) Adsorption isotherms of JOU-20(FeCo2) for iodine in aqueous solutions. (d) Effects of competitive anions on the removal rate of iodine (Mixed means the simultaneous presence of SO42−, CO32−, Br−, and Cl−ions). (e) Cyclic adsorption of I3−(120 ppm) on JOU-20(FeCo2) in aqueous solution. (f) Breakthrough curves of JOU-20(FeCo2) and ACs in I3− (120 ppm) solution. (g) Desorption kinetics of I2@JOU-20(FeCo2) in ethanol. Inset: The pictures of the iodine release process in ethanol. (h) Desorption kinetics of I2@JOU-20(FeCo2) at 120◦C. (i) PXRD patterns of JOU-20(FeCo2) after adsorption and desorption of iodine.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.7,
+    555.8,
+    451.3
+   ],
+   "w": 2153,
+   "h": 1770,
+   "dpi": 300,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "blank": 0.808,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Atomic structure of adsorbed iodine in I2-loaded JOU- 20(FeCo2). (a) The pore in the distorted octahedron cage shows trigonal antiprismatic symmetry. (b) View of the structural configuration of the encapsulated polyiodide anion [I13]−. Average distances between I1⋅⋅⋅I2, I1⋅⋅⋅I3, and I1⋅⋅⋅N2 are 2.581 Å (purple solid lines), 3.312 Å (purple dashed lines), and 3.764 Å (orange dashed lines), respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.5,
+    295.0,
+    466.3
+   ],
+   "w": 1067,
+   "h": 1833,
+   "dpi": 300,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "blank": 0.734,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Iodine adsorption mechanism by JOU-20(FeCo2). (a) Raman spectra of JOU-20(FeCo2) and I2@JOU-20(FeCo2). (b) The FT-IR spectra of JOU-20(FeCo2) and I2@JOU-20(FeCo2). (c) High-resolution XPS spectra of I 3d for JOU-20(FeCo2) and I2@JOU-20(FeCo2). (d) DFT calculated structures of the I2 molecules adsorbed on TPT and DMTDC in JOU-20(Fe3). The unit of atomic distances is angstrom.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.5,
+    26.3,
+    483.5,
+    333.3
+   ],
+   "w": 1551,
+   "h": 1280,
+   "dpi": 300,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "blank": 0.865,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. (a) and (b) show the 3D structures of JOU-10(Fe3) and JOU-20(Fe3), respectively. (c) View of the window size of JOU-20(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    101.9000015258789,
+    462.0699462890625,
+    504.6999816894531,
+    570.0699462890625
+   ],
+   "w": 1719,
+   "h": 491,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 위 이웃 본문 한 줄을 뺌",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Coordination mode of DMTDC2- ligand in JOU-20(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    183.6,
+    630.1,
+    423.6,
+    724.5
+   ],
+   "w": 1001,
+   "h": 394,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.81,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 6,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. SEM images of as-synthesized MOFs.",
+   "rotated_deg": 0,
+   "bbox": [
+    89.1500015258789,
+    91.0999755859375,
+    506.1399841308594,
+    396.3499755859375
+   ],
+   "w": 1778,
+   "h": 1313,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. The PXRD patterns of JOU-10(FeCo2) under different conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    477.3,
+    417.0,
+    663.1
+   ],
+   "w": 996,
+   "h": 776,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.891,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. The PXRD patterns of JOU-18(Fe3), JOU-19(Fe3) and JOU-20(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    181.27999877929688,
+    91.09999084472656,
+    414.0299987792969,
+    270.79998779296875
+   ],
+   "w": 1011,
+   "h": 790,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. The PXRD patterns of JOU-21(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    175.9,
+    310.1,
+    422.4,
+    500.3
+   ],
+   "w": 1027,
+   "h": 793,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.912,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. The PXRD patterns of JOU-20(M3) (M = Ni, Co, Zn, and Mn).",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    537.1,
+    417.0,
+    727.3
+   ],
+   "w": 996,
+   "h": 793,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.885,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. The PXRD patterns of JOU-20(Fe2M) (M = Co, Mn, Ni, and Zn).",
+   "rotated_deg": 0,
+   "bbox": [
+    181.27999877929688,
+    91.10000610351562,
+    414.0299987792969,
+    271.70001220703125
+   ],
+   "w": 1011,
+   "h": 794,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. The FT-IR spectra of JOU-21(Fe3), JOU-20(Fe3), JOU-19(Fe3), and JOU-18(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    323.4,
+    417.0,
+    502.8
+   ],
+   "w": 996,
+   "h": 748,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.892,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 8,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. The FT-IR spectra of JOU-20(M3) (M = Ni, Co, Zn, and Fe).",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    545.7,
+    417.0,
+    724.2
+   ],
+   "w": 996,
+   "h": 745,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.888,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 9,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. The FT-IR spectra of JOU-20(Fe2M) (M = Co, Mn, Ni, and Zn).",
+   "rotated_deg": 0,
+   "bbox": [
+    181.27999877929688,
+    71.39996337890625,
+    414.0299987792969,
+    241.39996337890625
+   ],
+   "w": 1011,
+   "h": 749,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름 · 검토 때 다시 자름: 로고 가림을 그림 위 테두리 바로 위에서 멈춤 (지워졌던 테두리 되살림)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 9,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Nitrogen adsorption-desorption isotherms of JOU-21(Fe3), JOU-20(Fe3), JOU- 19(Fe3), and JOU-18(Fe3) and their pore size distributions (Inset).",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    286.7,
+    417.0,
+    483.3
+   ],
+   "w": 996,
+   "h": 820,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.823,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 9,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Nitrogen adsorption-desorption isotherms of JOU-20(M3) (M = Ni, Co, Zn, and Fe) and their pore size distributions (Inset).",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    540.9,
+    417.0,
+    738.4
+   ],
+   "w": 996,
+   "h": 824,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.827,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 10,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Nitrogen adsorption-desorption isotherms of JOU-20(Fe2M) (M = Co, Ni, and Zn) and their pore size distributions (Inset).",
+   "rotated_deg": 0,
+   "bbox": [
+    181.27999877929688,
+    71.40000915527344,
+    414.0299987792969,
+    258.44000244140625
+   ],
+   "w": 1011,
+   "h": 820,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름 · 검토 때 다시 자름: 로고 가림을 그림 위 테두리 바로 위에서 멈춤 (지워졌던 테두리 되살림)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 10,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Nitrogen adsorption-desorption isotherms of JOU-10(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    312.0,
+    417.0,
+    513.8
+   ],
+   "w": 996,
+   "h": 842,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.916,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 10,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. The PXRD patterns of JOU-20(M3) (M = Ni, Co, Zn, and Mn) after iodine adsorption.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    543.9,
+    417.0,
+    732.2
+   ],
+   "w": 996,
+   "h": 785,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.83,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 11,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. TGA curve of JOU-20(FeCo2) before and after iodine capture.",
+   "rotated_deg": 0,
+   "bbox": [
+    181.27999877929688,
+    91.09999084472656,
+    414.0299987792969,
+    273.79998779296875
+   ],
+   "w": 1011,
+   "h": 802,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 11,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. The contact angle of JOU-20(FeCo2) towards H2O.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    478.7,
+    417.0,
+    660.2
+   ],
+   "w": 996,
+   "h": 758,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.11,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 13,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Fitting of pseudo-first-order model and pseudo-second-order model for the adsorption kinetic curves of JOU-20(FeCo2) at 80 oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    365.8,
+    417.0,
+    556.2
+   ],
+   "w": 996,
+   "h": 794,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.911,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 14,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. SEM images of JOU-20(FeCo2) (left) and I2@JOU-20(FeCo2) (right).",
+   "rotated_deg": 0,
+   "bbox": [
+    95.9000015258789,
+    91.09996032714844,
+    498.739990234375,
+    243.89996337890625
+   ],
+   "w": 1720,
+   "h": 678,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 14,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Cyclic iodine adsorption and desorption processes of JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    303.9,
+    417.0,
+    501.3
+   ],
+   "w": 996,
+   "h": 823,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.874,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 14,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. PXRD pattern of JOU-20(FeCo2) after iodine adsorption under conditions of 130 °C and 18%RH.",
+   "rotated_deg": 0,
+   "bbox": [
+    187.1,
+    538.2,
+    426.0,
+    728.1
+   ],
+   "w": 997,
+   "h": 792,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.922,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 15,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. The PXRD patterns of JOU-20@PES and bare PES.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    303.6,
+    417.0,
+    492.3
+   ],
+   "w": 996,
+   "h": 788,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.851,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 15,
+   "file": "fig_S24.png",
+   "caption": "Figure S24. SEM images of 70%JOU-20@PES bead.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.3,
+    529.3,
+    417.0,
+    748.3
+   ],
+   "w": 996,
+   "h": 914,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.122,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 16,
+   "file": "fig_S25.png",
+   "caption": "Figure S25. UV-Vis spectra of iodine released from I2@JOU-20(FeCo2) in ethanol.",
+   "rotated_deg": 0,
+   "bbox": [
+    181.27999877929688,
+    91.09999084472656,
+    414.0299987792969,
+    281.489990234375
+   ],
+   "w": 1011,
+   "h": 834,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 16,
+   "file": "fig_S26.png",
+   "caption": "Figure S26. N2 adsorption/desorption isotherms of JOU-20(FeCo2) before and after iodine adsorption.",
+   "rotated_deg": 0,
+   "bbox": [
+    178.2,
+    320.8,
+    417.0,
+    513.7
+   ],
+   "w": 996,
+   "h": 805,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.888,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 17,
+   "file": "fig_S27.png",
+   "caption": "Figure S27. (a) Schematic view of the void space in distorted octahedron cage of JOU- 20(FeCo2). Inset: Photo-image of Chinese-red-drum. (b) View of the egg-shaped space in trigonal bipyramidal cage of JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    512.0,
+    509.3,
+    706.0
+   ],
+   "w": 1893,
+   "h": 849,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 위 표 S7 을 뺌",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 18,
+   "file": "fig_S28.png",
+   "caption": "Figure S28. (a) The adsorbed iodine (I4) at the corner of the trigonal bipyramid cage. (b) The distance between I4 and the MOF skeleton.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.9000015258789,
+    91.10000610351562,
+    498.6999816894531,
+    242.70001220703125
+   ],
+   "w": 1719,
+   "h": 673,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 18,
+   "file": "fig_S29.png",
+   "caption": "Figure S29. (a) and (b) The location of adsorbed iodine in the cage of JOU-20(FeCo2). The MOF skeleton is omitted in (b) for clarify. The distances of I1···I2 (solid orange line), I1···I3 (dashed blue line), and I2···I4 (dashed black line) are 2.581, 3.312, and 4.672 Å , respectively. Iodine atom located at I3 position is disordered, thus the position of I3 is shown in average position before splitting.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.3,
+    323.4,
+    502.0,
+    480.3
+   ],
+   "w": 1704,
+   "h": 655,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.713,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 18,
+   "file": "fig_S30.png",
+   "caption": "Figure S30. High-resolution XPS spectra of S 2p (a), N 1s (b), and C 1s (c) for JOU- 20(FeCo2) and I2@JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    600.0,
+    505.4,
+    721.0
+   ],
+   "w": 1719,
+   "h": 506,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.879,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 19,
+   "file": "fig_S31.png",
+   "caption": "Figure S31. High-resolution XPS spectra of Fe 2p (a) and Co 2p (b) for JOU-20(FeCo2) and I2@JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    95.9000015258789,
+    71.39997863769531,
+    498.6999816894531,
+    236.0999755859375
+   ],
+   "w": 1719,
+   "h": 727,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 도구 크롭의 쪽 머리 로고를 흰색으로 가리고 그림 몫만 다시 자름 · 검토 때 다시 자름: 로고 가림을 그림 위 테두리 바로 위에서 멈춤 (지워졌던 테두리 되살림)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "fS32",
+   "kind": "figure",
+   "label": "S32",
+   "page": 19,
+   "file": "fig_S32.png",
+   "caption": "Figure S32. (a) The structural model used for DFT calculations. (b) and (c) represent the DFT calculated structures of the I2 molecules adsorbed on TPB of JOU-18(Fe3) and TPY of JOU- 19(Fe3), respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    296.4,
+    501.9,
+    490.8
+   ],
+   "w": 1705,
+   "h": 811,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "blank": 0.762,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "s1",
+   "kind": "scheme",
+   "label": "1",
+   "page": 3,
+   "file": "sch_1.png",
+   "caption": "SCHEME 1 Illustration of pore-partitioned MOFs for iodine capture. (a) Iodine molecules are encapsulated in interconnected small compartments. (b) View of the structure of pacs network. Modules I, II, and III represent trinuclear cluster ([M3O(COO)6]), dicarboxylate ligand, and N-containing ligand, respectively. (c) Synthetic routines of the pore-partitioned MOFs in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.1,
+    555.9,
+    506.3
+   ],
+   "w": 2154,
+   "h": 2002,
+   "dpi": 300,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "blank": 0.457,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "TABLE 1 Pore parameters and iodine adsorption capacities of selected MOFs.",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    371.2491760253906,
+    297.0,
+    613.09619140625
+   ],
+   "w": 1112,
+   "h": 1049,
+   "dpi": 284,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 3,
+   "file": "tab_S1.png",
+   "caption": "Table S1. The starting reagents for preparing JOU-20 with different metal centers.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    344.0,
+    527.0,
+    704.0
+   ],
+   "w": 1953,
+   "h": 1541,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 12,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Static vapor iodine adsorption capacities of selected MOFs.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    90.0,
+    530.0,
+    738.0
+   ],
+   "w": 1966,
+   "h": 2740,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 13,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Comparison of K80% with other reported materials.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    90.0,
+    527.0,
+    352.0
+   ],
+   "w": 1953,
+   "h": 1132,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 13,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Results from fitting of the adsorption kinetics of JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    617.0,
+    527.0,
+    744.0
+   ],
+   "w": 1953,
+   "h": 570,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 15,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Dynamic I2 vapor capture capacities of different adsorbents.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    78.0,
+    527.0,
+    289.0
+   ],
+   "w": 1953,
+   "h": 920,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 16,
+   "file": "tab_S6.png",
+   "caption": "Table S6. The parameters of Langmuir and Freundlich model for adsorbing iodine onto JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    575.0,
+    527.0,
+    729.0
+   ],
+   "w": 1953,
+   "h": 683,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 17,
+   "file": "tab_S7.png",
+   "caption": "Table S7. Comparison of iodine adsorption capacities in aqueous solution.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    90.0,
+    527.0,
+    512.0
+   ],
+   "w": 1953,
+   "h": 1799,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 19,
+   "file": "tab_S8.png",
+   "caption": "Table S8. Crystallographic data and structure refinements of JOU-10(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    573.0,
+    527.0,
+    776.0
+   ],
+   "w": 1953,
+   "h": 1659,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름 · 두 쪽에 걸친 것을 위아래로 이음 · 쪽 머리 로고 가림",
+   "parts": [
+    {
+     "page": 19,
+     "bbox": [
+      68,
+      573,
+      527,
+      776
+     ]
+    },
+    {
+     "page": 20,
+     "bbox": [
+      68,
+      70,
+      527,
+      255
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 20,
+   "file": "tab_S9.png",
+   "caption": "Table S9. Selected bond lengths (Å ) and angels (o) for JOU-10(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    287.0,
+    527.0,
+    552.0
+   ],
+   "w": 1953,
+   "h": 1145,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS10",
+   "kind": "table",
+   "label": "S10",
+   "page": 20,
+   "file": "tab_S10.png",
+   "caption": "Table S10. Crystallographic data and structure refinements of JOU-18(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    565.0,
+    527.0,
+    773.0
+   ],
+   "w": 1953,
+   "h": 1679,
+   "dpi": 290,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름 · 두 쪽에 걸친 것을 위아래로 이음 · 쪽 머리 로고 가림",
+   "parts": [
+    {
+     "page": 20,
+     "bbox": [
+      68,
+      565,
+      527,
+      773
+     ]
+    },
+    {
+     "page": 21,
+     "bbox": [
+      68,
+      70,
+      527,
+      255
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS11",
+   "kind": "table",
+   "label": "S11",
+   "page": 21,
+   "file": "tab_S11.png",
+   "caption": "Table S11. Selected bond lengths (Å ) and angels (o) for JOU-18(Fe3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    278.0,
+    527.0,
+    532.0
+   ],
+   "w": 1953,
+   "h": 1099,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS12",
+   "kind": "table",
+   "label": "S12",
+   "page": 21,
+   "file": "tab_S12.png",
+   "caption": "Table S12. Crystallographic data and structure refinements of JOU-20(Co3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    559.0,
+    527.0,
+    770.0
+   ],
+   "w": 1953,
+   "h": 1692,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름 · 두 쪽에 걸친 것을 위아래로 이음 · 쪽 머리 로고 가림",
+   "parts": [
+    {
+     "page": 21,
+     "bbox": [
+      68,
+      559,
+      527,
+      770
+     ]
+    },
+    {
+     "page": 22,
+     "bbox": [
+      68,
+      70,
+      527,
+      255
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS13",
+   "kind": "table",
+   "label": "S13",
+   "page": 22,
+   "file": "tab_S13.png",
+   "caption": "Table S13. Selected bond lengths (Å ) and angels (o) for JOU-20(Co3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    282.0,
+    527.0,
+    531.0
+   ],
+   "w": 1953,
+   "h": 1078,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS14",
+   "kind": "table",
+   "label": "S14",
+   "page": 22,
+   "file": "tab_S14.png",
+   "caption": "Table S14. Crystallographic data and structure refinements of JOU-20(Mn3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    558.0,
+    527.0,
+    770.0
+   ],
+   "w": 1953,
+   "h": 1696,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름 · 두 쪽에 걸친 것을 위아래로 이음 · 쪽 머리 로고 가림",
+   "parts": [
+    {
+     "page": 22,
+     "bbox": [
+      68,
+      558,
+      527,
+      770
+     ]
+    },
+    {
+     "page": 23,
+     "bbox": [
+      68,
+      70,
+      527,
+      255
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS15",
+   "kind": "table",
+   "label": "S15",
+   "page": 23,
+   "file": "tab_S15.png",
+   "caption": "Table S15. Selected bond lengths (Å ) and angels (o) for JOU-20 (Mn3).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    282.0,
+    527.0,
+    531.0
+   ],
+   "w": 1953,
+   "h": 1078,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "duplicate_label": "S15",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS16",
+   "kind": "table",
+   "label": "S16",
+   "page": 23,
+   "file": "tab_S16.png",
+   "caption": "Table S16. Crystallographic data and structure refinements of JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    551.0,
+    527.0,
+    776.0
+   ],
+   "w": 1953,
+   "h": 1663,
+   "dpi": 290,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름 · 두 쪽에 걸친 것을 위아래로 이음 · 쪽 머리 로고 가림",
+   "parts": [
+    {
+     "page": 23,
+     "bbox": [
+      68,
+      551,
+      527,
+      776
+     ]
+    },
+    {
+     "page": 24,
+     "bbox": [
+      68,
+      70,
+      527,
+      234
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS17",
+   "kind": "table",
+   "label": "S17",
+   "page": 24,
+   "file": "tab_S17.png",
+   "caption": "Table S17. Selected bond lengths (Å ) and angels (o) for JOU-20 (FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    282.0,
+    527.0,
+    754.0
+   ],
+   "w": 1953,
+   "h": 2007,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS18",
+   "kind": "table",
+   "label": "S18",
+   "page": 25,
+   "file": "tab_S18.png",
+   "caption": "Table S18. Crystallographic data and structure refinements of I2@JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    70.0,
+    527.0,
+    458.0
+   ],
+   "w": 1953,
+   "h": 1658,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름 · 쪽 머리 로고 가림",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "tS19",
+   "kind": "table",
+   "label": "S19",
+   "page": 25,
+   "file": "tab_S19.png",
+   "caption": "Table S19. Selected bond lengths (Å ) and angels (o) for I2@JOU-20(FeCo2).",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    478.0,
+    527.0,
+    765.0
+   ],
+   "w": 1953,
+   "h": 2013,
+   "dpi": 300,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 크롭 — 표가 쪽 전체 · 이웃 표까지 잘려 캡션 + 표 몫만 다시 자름 · 두 쪽에 걸친 것을 위아래로 이음 · 쪽 머리 로고 가림",
+   "parts": [
+    {
+     "page": 25,
+     "bbox": [
+      68,
+      478,
+      527,
+      765
+     ]
+    },
+    {
+     "page": 26,
+     "bbox": [
+      68,
+      70,
+      527,
+      256
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp1_abstract_i13_metal_nodes",
+   "kind": "text",
+   "label": "p1_abstract_i13_metal_nodes",
+   "page": 1,
+   "file": "txt_p1_abstract_i13_metal_nodes.png",
+   "caption": "Evidence paragraph quoted by the card — main p.1",
+   "rotated_deg": 0,
+   "bbox": [
+    53.0,
+    452.0,
+    543.0,
+    541.0
+   ],
+   "w": 2789,
+   "h": 561,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "초록 — [I13]⁻ 첫 결정 구조 · N/S 자리와 금속 마디가 안정화에 중요하다는 주장",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp2_window_87_cages_10_14A",
+   "kind": "text",
+   "label": "p2_window_87_cages_10_14A",
+   "page": 2,
+   "file": "txt_p2_window_87_cages_10_14A.png",
+   "caption": "Evidence paragraph quoted by the card — main p.2",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    627.0,
+    552.0,
+    729.5
+   ],
+   "w": 1445,
+   "h": 767,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi · 단/쪽이 갈린 두 토막을 위아래로 이음",
+   "mpm_note_ko": "열린 창 8.7 × 8.7 Å · 팔면체 우리 ≈10 Å · 삼각쌍뿔 우리 ≈14 Å",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp5_storage_density_469",
+   "kind": "text",
+   "label": "p5_storage_density_469",
+   "page": 5,
+   "file": "txt_p5_storage_density_469.png",
+   "caption": "Evidence paragraph quoted by the card — main p.5",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    590.5,
+    291.0,
+    680.5
+   ],
+   "w": 1442,
+   "h": 567,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "저장 밀도 = 용량 ÷ 기공 부피 = 3.08 ÷ 0.6567 = 4.69 g/cm³ (고체 요오드 4.93)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp6_aqueous_120ppm_963",
+   "kind": "text",
+   "label": "p6_aqueous_120ppm_963",
+   "page": 6,
+   "file": "txt_p6_aqueous_120ppm_963.png",
+   "caption": "Evidence paragraph quoted by the card — main p.6",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    673.7,
+    291.0,
+    731.5
+   ],
+   "w": 1445,
+   "h": 575,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi · 단/쪽이 갈린 두 토막을 위아래로 이음",
+   "mpm_note_ko": "물속 I₃⁻ 120 ppm · 30 s 0.49 · 240 s 0.69 g/g · 제거 96.3 %",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp6_langmuir_230_single_layer",
+   "kind": "text",
+   "label": "p6_langmuir_230_single_layer",
+   "page": 6,
+   "file": "txt_p6_langmuir_230_single_layer.png",
+   "caption": "Evidence paragraph quoted by the card — main p.6",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    53.3,
+    552.0,
+    225.0
+   ],
+   "w": 1445,
+   "h": 1020,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "등온선 · R² 0.995 ↔ 0.965 · 최대 2.30 g/g · 단일 균일층 주장",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp6_selectivity_60ppm_so4",
+   "kind": "text",
+   "label": "p6_selectivity_60ppm_so4",
+   "page": 6,
+   "file": "txt_p6_selectivity_60ppm_so4.png",
+   "caption": "Evidence paragraph quoted by the card — main p.6",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    213.8,
+    552.0,
+    294.3
+   ],
+   "w": 1445,
+   "h": 514,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "선택성 시험 — 60 ppm · 같은 몰수의 SO₄²⁻ 등",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp7_scxrd_loading_60min",
+   "kind": "text",
+   "label": "p7_scxrd_loading_60min",
+   "page": 7,
+   "file": "txt_p7_scxrd_loading_60min.png",
+   "caption": "Evidence paragraph quoted by the card — main p.7",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    671.0,
+    291.0,
+    729.0
+   ],
+   "w": 1445,
+   "h": 508,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi · 단/쪽이 갈린 두 토막을 위아래로 이음",
+   "mpm_note_ko": "단결정 요오드 넣기 — 80 °C 60 분 · 바셀린 속 며칠",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp7_occupancy_035_distances",
+   "kind": "text",
+   "label": "p7_occupancy_035_distances",
+   "page": 7,
+   "file": "txt_p7_occupancy_035_distances.png",
+   "caption": "Evidence paragraph quoted by the card — main p.7",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    602.0,
+    552.0,
+    727.0
+   ],
+   "w": 1445,
+   "h": 887,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi · 단/쪽이 갈린 두 토막을 위아래로 이음",
+   "mpm_note_ko": "I1 · I2 · I3 점유율 0.35 · I1–I2 2.581 · I1–I3 3.312 Å → [I13]⁻ 판단",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp8_i13_n_3764_i4_4672",
+   "kind": "text",
+   "label": "p8_i13_n_3764_i4_4672",
+   "page": 8,
+   "file": "txt_p8_i13_n_3764_i4_4672.png",
+   "caption": "Evidence paragraph quoted by the card — main p.8",
+   "rotated_deg": 0,
+   "bbox": [
+    43.5,
+    582.0,
+    291.0,
+    696.0
+   ],
+   "w": 1442,
+   "h": 700,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "I1···N2 3.764 Å · I4 점유율 0.15 · I2···I4 4.672 Å · 우리를 꿰뚫는다",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp8_raman_107_140_166",
+   "kind": "text",
+   "label": "p8_raman_107_140_166",
+   "page": 8,
+   "file": "txt_p8_raman_107_140_166.png",
+   "caption": "Evidence paragraph quoted by the card — main p.8",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    159.5,
+    552.0,
+    249.0
+   ],
+   "w": 1445,
+   "h": 564,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "Raman 107 · 140 = I₃⁻ · 166 = Iₙ⁻ (n > 3)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp8_ftir_shift_triazine_thiophene",
+   "kind": "text",
+   "label": "p8_ftir_shift_triazine_thiophene",
+   "page": 8,
+   "file": "txt_p8_ftir_shift_triazine_thiophene.png",
+   "caption": "Evidence paragraph quoted by the card — main p.8",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    239.5,
+    552.0,
+    352.2
+   ],
+   "w": 1445,
+   "h": 693,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "FT-IR 1515 · 1373 → 1510 · 1369 · 1629 → 1575 cm⁻¹",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp8_xps_i3d_heated_120C",
+   "kind": "text",
+   "label": "p8_xps_i3d_heated_120C",
+   "page": 8,
+   "file": "txt_p8_xps_i3d_heated_120C.png",
+   "caption": "Evidence paragraph quoted by the card — main p.8",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    342.8,
+    552.0,
+    433.5
+   ],
+   "w": 1445,
+   "h": 571,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "XPS I 3d — 120 °C 3 시간 데운 뒤 · 620.93/632.38 · 619.18/630.63 eV",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp8_xps_no_metal_charge_transfer",
+   "kind": "text",
+   "label": "p8_xps_no_metal_charge_transfer",
+   "page": 8,
+   "file": "txt_p8_xps_no_metal_charge_transfer.png",
+   "caption": "Evidence paragraph quoted by the card — main p.8",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    526.0,
+    552.0,
+    570.0
+   ],
+   "w": 1445,
+   "h": 311,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "Fe 2p · Co 2p 변화 없음 → 요오드–금속 전하 이동 없음",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp8_dft_eads_i2_ligands",
+   "kind": "text",
+   "label": "p8_dft_eads_i2_ligands",
+   "page": 8,
+   "file": "txt_p8_dft_eads_i2_ligands.png",
+   "caption": "Evidence paragraph quoted by the card — main p.8",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    560.3,
+    552.0,
+    720.0
+   ],
+   "w": 1445,
+   "h": 954,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "I₂ 흡착 에너지 TPT −1.07 · TPY −0.63 · TPB −0.36 · DMTDC²⁻ −0.50 eV · I–I > 2.9 Å",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xp10_i3_solution_equimolar_q",
+   "kind": "text",
+   "label": "p10_i3_solution_equimolar_q",
+   "page": 10,
+   "file": "txt_p10_i3_solution_equimolar_q.png",
+   "caption": "Evidence paragraph quoted by the card — main p.10",
+   "rotated_deg": 0,
+   "bbox": [
+    304.0,
+    159.3,
+    552.0,
+    306.5
+   ],
+   "w": 1445,
+   "h": 884,
+   "dpi": 400,
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "물속 흡착 시험 — I₂ : KI 같은 몰 · 5 mg / 30 mL · 30 분 · q 식",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xpS4_scxrd_squeeze_conditions",
+   "kind": "text",
+   "label": "pS4_scxrd_squeeze_conditions",
+   "page": 4,
+   "file": "txt_pS4_scxrd_squeeze_conditions.png",
+   "caption": "Evidence paragraph quoted by the card — SI p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    133.5,
+    530.0,
+    355.0
+   ],
+   "w": 2634,
+   "h": 1298,
+   "dpi": 400,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "단결정 측정 · 풀이 · SQUEEZE · 298 또는 150 K",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xpS5_dft_vasp_pbe_d3_eads",
+   "kind": "text",
+   "label": "pS5_dft_vasp_pbe_d3_eads",
+   "page": 5,
+   "file": "txt_pS5_dft_vasp_pbe_d3_eads.png",
+   "caption": "Evidence paragraph quoted by the card — SI p.5",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    133.5,
+    530.0,
+    417.0
+   ],
+   "w": 2634,
+   "h": 1642,
+   "dpi": 400,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "DFT 방법 전문 — VASP 6.3.2 · PBE · 400 eV · D3 · E_ads 식",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "xpS11_tga_296",
+   "kind": "text",
+   "label": "pS11_tga_296",
+   "page": 11,
+   "file": "txt_pS11_tga_296.png",
+   "caption": "Evidence paragraph quoted by the card — SI p.11",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    319.3,
+    530.0,
+    437.0
+   ],
+   "w": 2634,
+   "h": 721,
+   "dpi": 400,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 근거 문단 크롭 — 인용 첫 줄~끝 줄 · 단 폭 · 사방 흰 여백 · 400 dpi",
+   "mpm_note_ko": "TGA 로 다시 낸 용량 2.96 g/g",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "e_SIp4_pseudo_first_order",
+   "kind": "equation",
+   "label": "SIp4_pseudo_first_order",
+   "page": 4,
+   "file": "eq_SIp4_pseudo_first_order.png",
+   "caption": "SI p.4 — 유사 1차 ln(q_e − q_t) = ln q_e − k₁t (번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    546.5,
+    530.0,
+    564.0
+   ],
+   "w": 2634,
+   "h": 164,
+   "dpi": 400,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 식 크롭 — 원문에 식 번호가 없어 쪽 번호로 이름 붙임 · 400 dpi",
+   "mpm_note_ko": "유사 1차 ln(q_e − q_t) = ln q_e − k₁t",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "e_SIp4_pseudo_second_order",
+   "kind": "equation",
+   "label": "SIp4_pseudo_second_order",
+   "page": 4,
+   "file": "eq_SIp4_pseudo_second_order.png",
+   "caption": "SI p.4 — 유사 2차 t/q_t = t/q_e + 1/(k₂q_e²) (번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    567.0,
+    530.0,
+    593.0
+   ],
+   "w": 2634,
+   "h": 211,
+   "dpi": 400,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 식 크롭 — 원문에 식 번호가 없어 쪽 번호로 이름 붙임 · 400 dpi",
+   "mpm_note_ko": "유사 2차 t/q_t = t/q_e + 1/(k₂q_e²)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "e_SIp4_langmuir",
+   "kind": "equation",
+   "label": "SIp4_langmuir",
+   "page": 4,
+   "file": "eq_SIp4_langmuir.png",
+   "caption": "SI p.4 — Langmuir c_e/q_e = c_e/q_m + 1/(q_m k_l) (번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    659.5,
+    530.0,
+    685.0
+   ],
+   "w": 2634,
+   "h": 209,
+   "dpi": 400,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 식 크롭 — 원문에 식 번호가 없어 쪽 번호로 이름 붙임 · 400 dpi",
+   "mpm_note_ko": "Langmuir c_e/q_e = c_e/q_m + 1/(q_m k_l)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  },
+  {
+   "key": "e_SIp4_freundlich",
+   "kind": "equation",
+   "label": "SIp4_freundlich",
+   "page": 4,
+   "file": "eq_SIp4_freundlich.png",
+   "caption": "SI p.4 — Freundlich ln q_e = ln k_f + (1/n) ln c_e (번호 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    688.5,
+    530.0,
+    712.5
+   ],
+   "w": 2634,
+   "h": 200,
+   "dpi": 400,
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "manual_crop": "2026-12-22 듀엣 Zn-26 손 식 크롭 — 원문에 식 번호가 없어 쪽 번호로 이름 붙임 · 400 dpi",
+   "mpm_note_ko": "Freundlich ln q_e = ln k_f + (1/n) ln c_e",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 줄을 눈으로 확인 (작은 그림 · 표 · 문단은 이어 붙인 판으로)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "E2. Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Efficie.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "E2. Sup) Formation of the Most Iodine-Rich Polyiodide I13  in Pore-Partitioned Metal-Organic Frameworks for Ef.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 4,
+   "caption_below": false
+  }
+ ]
+}
