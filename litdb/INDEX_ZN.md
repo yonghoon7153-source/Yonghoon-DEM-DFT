@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 19편 · 생성 2026-12-22
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 23편 · 생성 2026-12-22
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
@@ -9,11 +9,12 @@
 용매화 · 폴리요오드 · 바인더 문헌은 두 축 어디의 분모에도 맞지 않는다 (사용자 2026-12-21 — 새 축).
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-## 용매화 · 탈용매화 · 리간드 교환 (DFT 방법) (2편)
+## 용매화 · 탈용매화 · 리간드 교환 (DFT 방법) (3편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` | Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc–iodine batteries — Cao et al. (Energy & Environmental Science, 2025) | mixed | 2026-12-21 | 🖼 68 |
+| `qu2026_stepwise_desolvation_porous_carbon_zn_edlc` | Stepwise De-solvation and Diffusion Kinetics of Hydrated Zn-ion in Hierarchical Porous Carbon Anode for Improved EDLC Behavior — Qu (Qiang) et al. (Advanced Science 2026 · 13 · e19 | mixed | 2026-12-22 | 🖼 70 |
 | `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | Enhanced lifetime of the zinc–iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes — Wei, Schibli, Chen, Holdcroft (Energy Advances 2022) | mixed | 2026-12-21 | 🖼 39 |
 
 ## 폴리요오드 · 요오드종 흡착 · 투과 (9편)
@@ -30,7 +31,7 @@
 | `zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2` | EDTA-Functionalized Metal-Organic Framework With Synergistic Adsorption and Facilitated Iodine Conversion for High-Performance Zinc-Iodine Batteries — Zhang (Yifan), Feng, Luo, Wan | mixed | 2026-12-22 | 🖼 66 |
 | `zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2` | Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc–Iodine Batteries — Zhu, Guan, Zhang, … Ma, Sun (Small 2025) | mixed | 2026-12-21 | 🖼 45 |
 
-## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (6편)
+## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (9편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -40,6 +41,9 @@
 | `hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode` | Self-assembled polyelectrolytes with ion-separation accelerating channels for highly stable Zn-ion batteries — Hu (Xueying) et al. (Nat. Commun. 2025 · 16 · 2316) — Zn 박에 양이온 고분자 P | mixed | 2026-12-22 | 🖼 57 |
 | `li2025_paa_functionalized_glass_fiber_separator_zn_anode` | Enhanced reversibility and electrochemical stability of Zn anode in aqueous zinc-ion batteries utilizing zincophilic polyacrylic acid-functionalized glass fiber separators — Li (Su | exp | 2026-12-22 | 🖼 54 |
 | `li2025_paa_modified_zn_anode_002_facet` | Bi-Functional Interfacial Modification Enables Highly-Exposed Zn(002) Crystal Facet Towards Durable Zn Metal Batteries — Li (Jingyi) · Zeng (Li) (공동 1저자), Luo (Dan), Du (Dayue), Yu | mixed | 2026-12-22 | 🖼 29 |
+| `liu2025_paa_binder_v2o5_cathode_zn` | Polyacrylic Acid Binder Enabling High Areal Capacity V₂O₅·nH₂O Cathode for Aqueous Zinc-Ion Batteries — Liu (Han), Sun (Jie), Sun (Peiyan), Zhao, Ma, Shi, Wang (Yizhan), Wei (Yingj | mixed | 2026-12-22 | 🖼 49 |
+| `xu2026_hydroxyl_regulated_cellulose_binder_zn` | Hydroxyl chemistry regulation of cellulose biopolymers for aqueous zinc battery binders — Xu (Rongfu · 공동 1저자), Chen (Ningxin · 공동 1저자), Yuan, Guo, Deng, Chen (En), Yan (교신), Wang  | mixed | 2026-12-22 | 🖼 93 |
+| `zhao2026_biomass_polymer_binder_review_zn` | 수계 Zn 금속 전지용 바인더 리뷰 — PVDF · PTFE · PAA 와 바이오 고분자 (카라기난 · CMC · 알지네이트 · 갈롤) — Zhao (Yangyi), Chen, Ke, Xu, Zheng (교신), Yuan (교신), Zhao (Weiwei · 교신), Lin (교신) (Int. J. Smart Nano M | review | 2026-12-22 | 🖼 29 |
 
 ## 기타 (2편)
 

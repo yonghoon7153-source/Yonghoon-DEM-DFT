@@ -1,0 +1,642 @@
+{
+ "slug": "zhao2026_biomass_polymer_binder_review_zn",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Evolutionary trajectory of binders for AZBs [36,41–48].",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    452
+   ],
+   "w": 2045,
+   "h": 1792,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.68,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Classification of commonly utilized binders for AZBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    376
+   ],
+   "w": 2045,
+   "h": 1455,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.307,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Schematic structure of electrodes with (a) PEO and (b) PTFE;78 (c) Rate performance of PQDO/DPA/PTFE and PQDO/PTFE electrodes; (d) Comparison of the capacities and energy densities with recently reported organic positive electrode; (e) Long-term cycling stability at 1A g−1 [70]. Reprinted with permission from Springer Nature.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    455
+   ],
+   "w": 2045,
+   "h": 1806,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.678,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 10,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) CV profiles of the V2O5·nH2O-PAA and V2O5·nH2O-PVDF electrode at 0.1 mV s−1; (b) Rate performance of the V2O5·nH2O-PAA and V2O5·nH2O-PVDF [37]; reprinted with permission from Wiley‑Blackwell Wiley-VCH (c) Schematic illustration of the potential bonding characteristics between PAA and hydrated V2O5 active materials; (d) CV curves recorded at a scan rate of 0.1 mV s−1; (e) Galvanostatic charge-discharge profiles at 1 A g−1; (f) Cycling performance over 1000 cycles [79]. Reprinted with permission from Elsevier.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    635
+   ],
+   "w": 2045,
+   "h": 2606,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.787,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 12,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) Function of CAG binder within the Zn2+-mediated interface; (b) Fabrication process of the CAG@MVO cathode; (c) Rate capability of the cells; (d) Long-term cycling performance at 3 A g−1; (e, f) in situ UV-Vis spectra of the electrolyte in Zn||CAG@MVO cells at 0.1 A g−1; (g) Ionic diffusion behavior of CAG and (h) PVDF binders at the electrolyte-cathode interface [71]. Reprinted with permission from Wiley–VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    47,
+    528,
+    558
+   ],
+   "w": 2045,
+   "h": 2272,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.718,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 14,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Electrochemical performance of electrolytic manganese dioxide (Emd)/zn cells with different binders. (a) Cycling performance of EMD with polyvinylidene fluoride binder (B1, black), carboxymethyl cellulose (CMC) binder (B2, red), alginic acid with Na salt (B3, blue), and CMC+ polyvinyl alcohol 1:1 wt% (B4, pink) in 1 M ZnSO4 for 300 cycles at 5C. The inset data shows the capacity of the first three conditioning cycles at C/3 (0.1 A/g). (b) The 50th galvanostatic voltage profiles of the cells [76]; reprinted with permission from Wiley. (c) Working principle of Zn-graphite DIB (d) galvanostatic charge-discharge curves of CMC binders at a current density of 2C; (e) Cycling stability of CMC binders at a current density of 2C; (f) Corresponding long-term cycling performance under a high rate of 5 C.75 reprinted with permission from the Nonferrous Metals Society of China.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    547
+   ],
+   "w": 2045,
+   "h": 2215,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.774,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 15,
+   "file": "fig_7.png",
+   "caption": "Figure 7. (a) FTIR spectra of PVDF and SA containing active materials [72]; reprinted with permission from Elsevier; (b) Electrochemical performance of SA binder in LiFePO4 cathodes [44]; reprinted with permission from American Chemical Society (c) SA binder for iodine-loaded cathodes and Zn-metal anodes in Zn-metal batteries; (d) Cycling performance of batteries using SA and PTFE as binders at 1 A g−1; (e) Long-term cycling stability of batteries with SA and PTFE as binders is presented at a high current density of 5 A g−1 [73]. Reprinted with permission from Elsevier.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    256,
+    528,
+    742
+   ],
+   "w": 2045,
+   "h": 2161,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.767,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 17,
+   "file": "fig_8.png",
+   "caption": "Figure 8. (a) Galvanostatic charge-discharge curves of the cathodes at 0.01 A g−1. (b) DQ/dV curves of the cathodes. (c) Rate performance of the cathodes. Schematic diagrams of the cathode characteristics with (d) POxaPG and (e) PVDF binders.[47] reprinted with permission from Royal Society of Chemistry.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    366
+   ],
+   "w": 2045,
+   "h": 1410,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.769,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 19,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Outlooks of binders in AZBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    481,
+    528,
+    742
+   ],
+   "w": 2045,
+   "h": 1161,
+   "dpi": 320,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.205,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1. Comparison of key physicochemical parameters of different binders applied to AZBs electrodes.",
+   "rotated_deg": 90,
+   "bbox": [
+    219,
+    53,
+    379,
+    737
+   ],
+   "w": 2851,
+   "h": 668,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.976,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구가 쪽 전체 (본문 · 쪽 머리 섞임) 를 잘라 표 영역만 다시 자름 · 옆으로 누운 표라 90° 돌려 세움"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 7,
+   "file": "tab_2.png",
+   "caption": "Table 2. Comparison of the electrochemical performance of various binders applied to AZBs in electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    501,
+    528,
+    731
+   ],
+   "w": 1917,
+   "h": 959,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.87,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구가 쪽 전체 (본문 · 쪽 머리 섞임) 를 잘라 표 영역만 다시 자름"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 11,
+   "file": "tab_3.png",
+   "caption": "Table 3. Comprehensive evaluation of various binder systems for AZBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    49,
+    528,
+    422
+   ],
+   "w": 1917,
+   "h": 1555,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "blank": 0.895,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 도구가 쪽 전체 (본문 · 쪽 머리 섞임) 를 잘라 표 영역만 다시 자름"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p3-functional-groups-anchor-zn",
+   "page": 3,
+   "file": "txt_p3_functional_groups_anchor_zn.png",
+   "caption": "PDF p.3: 극성 작용기 (–OH · –COOH · –NH₂) 가 Zn²⁺ 를 붙잡고 무극성 바인더는 반데르발스뿐이라는 리뷰의 기본 틀",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    375,
+    530,
+    467.5
+   ],
+   "w": 1926,
+   "h": 386,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p4-pvdf-limits-aqueous",
+   "page": 4,
+   "file": "txt_p4_pvdf_limits_aqueous.png",
+   "caption": "PDF p.4: PVDF 가 수계에서 갖는 약점 (소수성 · 두꺼운 전극 균열 · 계면 박리)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    467,
+    530,
+    598.5
+   ],
+   "w": 1926,
+   "h": 549,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p7-comparison-needs-same-conditions",
+   "page": 7,
+   "file": "txt_p7_comparison_needs_same_conditions.png",
+   "caption": "PDF p.7: 전류 · 로딩 · 바인더 양 · 전해질이 달라 견줄 때 조심하라는 리뷰 스스로의 단서",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    102,
+    530,
+    246.5
+   ],
+   "w": 1926,
+   "h": 603,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p7-ptfe-cf-desolvation-claim",
+   "page": 7,
+   "file": "txt_p7_ptfe_cf_desolvation_claim.png",
+   "caption": "PDF p.7: PTFE 의 –CF 기가 Zn²⁺ 탈용매화를 조절한다는 주장 [77]",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    245,
+    530,
+    363.5
+   ],
+   "w": 1926,
+   "h": 495,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p8-ptfe-dpa-proton-network",
+   "page": 8,
+   "file": "txt_p8_ptfe_dpa_proton_network.png",
+   "caption": "PDF p.8: PTFE · DPA · PQDO 수소결합망 · 양성자 전도도 1.47 × 10⁻³ S cm⁻¹ · 482.5 mAh g⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    549,
+    530,
+    732.5
+   ],
+   "w": 1926,
+   "h": 766,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p9-paa-cooh-coo-zn-mechanism",
+   "page": 9,
+   "file": "txt_p9_paa_cooh_coo_zn_mechanism.png",
+   "caption": "PDF p.9: PAA –COOH 1700 cm⁻¹ · 충전 때 COO⁻ 로 풀려 Zn²⁺ 배위 · 방전 때 되돌아온다는 기구",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    115,
+    530,
+    260.0
+   ],
+   "w": 1926,
+   "h": 605,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p9-paa-vs-pvdf-v2o5-liu2025",
+   "page": 9,
+   "file": "txt_p9_paa_vs_pvdf_v2o5_liu2025.png",
+   "caption": "PDF p.9: Liu 2025 [37] — PAA 바인더 V₂O₅·nH₂O 2000 회 84.1 % · 375.6 → 360.6 mAh g⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    259,
+    530,
+    455.0
+   ],
+   "w": 1926,
+   "h": 817,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p9-paa-vs-pvdf-v2o5-tran2024",
+   "page": 9,
+   "file": "txt_p9_paa_vs_pvdf_v2o5_tran2024.png",
+   "caption": "PDF p.9: Tran 2024 [79] — PAA 250 ↔ PVDF 134 mAh g⁻¹ (1000 회) · 2500 회 80.8 %",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    454,
+    530,
+    702.0
+   ],
+   "w": 1926,
+   "h": 1034,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p11-cag-breaks-zn-solvation",
+   "page": 11,
+   "file": "txt_p11_cag_breaks_zn_solvation.png",
+   "caption": "PDF p.11: CAG 의 –OSO₃⁻ · –OH 가 [Zn(H₂O)₆]²⁺ 껍질을 흩뜨린다는 주장 · 94 % (750 회)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    541.5,
+    530,
+    741.5
+   ],
+   "w": 1926,
+   "h": 834,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p12-cag-zn-anode-uvvis-otf",
+   "page": 12,
+   "file": "txt_p12_cag_zn_anode_uvvis_otf.png",
+   "caption": "PDF p.12: CAG@Zn ↔ PVDF@Zn 대칭 셀 · in situ UV–vis 를 OTf⁻ 로 배정 · 260 mAh g⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    574,
+    530,
+    742.5
+   ],
+   "w": 1926,
+   "h": 703,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p13-cmc-mno2-chang2020",
+   "page": 13,
+   "file": "txt_p13_cmc_mno2_chang2020.png",
+   "caption": "PDF p.13: Chang 2020 [76] — CMC 5C 108 · C/3 288 mAh g⁻¹ · 50 회 과전압 170 mV",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    297.8,
+    530,
+    545.8
+   ],
+   "w": 1926,
+   "h": 1035,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p15-sa-carboxyl-esp-zn-crosslink",
+   "page": 15,
+   "file": "txt_p15_sa_carboxyl_esp_zn_crosslink.png",
+   "caption": "PDF p.15: 카복실 O 의 음의 정전 퍼텐셜이 Zn²⁺ 를 끈다는 말 (값 없음) · α-MnO₂ CE 99 %",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    115,
+    530,
+    246.5
+   ],
+   "w": 1926,
+   "h": 549,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p16-sa-zn-crosslink-lfp-ding2021",
+   "page": 16,
+   "file": "txt_p16_sa_zn_crosslink_lfp_ding2021.png",
+   "caption": "PDF p.16: Ding 2021 [44] — SA 가 Zn²⁺ 와 현장 겔 · Zn‖LFP 100 회 93.7 %",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    50,
+    530,
+    298.5
+   ],
+   "w": 1926,
+   "h": 1036,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p16-sa-iodine-chemisorption-zhang2025",
+   "page": 16,
+   "file": "txt_p16_sa_iodine_chemisorption_zhang2025.png",
+   "caption": "PDF p.16: Zhang 2025 [73] — SA 가 I⁻ · I₂ · I₃⁻ 를 화학흡착 · 0.054 % (감쇠율 오기)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    297,
+    530,
+    480.5
+   ],
+   "w": 1926,
+   "h": 766,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p18-binder-failure-modes",
+   "page": 18,
+   "file": "txt_p18_binder_failure_modes.png",
+   "caption": "PDF p.18: 고장 갈래 — 비바이오 = 화학 열화 · 박리 / 바이오 = 지나친 팽윤",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    50,
+    530,
+    259.5
+   ],
+   "w": 1926,
+   "h": 874,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p19-zn-powder-anode-binder-a",
+   "page": 19,
+   "file": "txt_p19_zn_powder_anode_binder_a.png",
+   "caption": "PDF p.19: Zn 가루 음극 바인더의 역할 (뒤 문장은 p.20)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    388,
+    530,
+    454.5
+   ],
+   "w": 1926,
+   "h": 278,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p20-zn-anode-binder-studies-limited",
+   "page": 20,
+   "file": "txt_p20_zn_anode_binder_studies_limited.png",
+   "caption": "PDF p.20: Zn 음극 쪽 바이오 바인더 연구가 적고 체계적 연구가 필요하다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    50,
+    530,
+    181.5
+   ],
+   "w": 1926,
+   "h": 549,
+   "dpi": 300,
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-16: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

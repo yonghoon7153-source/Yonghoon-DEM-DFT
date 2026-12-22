@@ -6358,5 +6358,36 @@
    "AG8_choi2022.pdf",
    "AG8_choi2022_SI.pdf"
   ]
+ },
+ "zhao2026_biomass_polymer_binder_review_zn": {
+  "figures": 29,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "B4. Recent progress in biomass-derived and functional polymer binders for aqueous zinc metal batteries.pdf"
+  ]
+ },
+ "liu2025_paa_binder_v2o5_cathode_zn": {
+  "figures": 49,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "C1. Polyacrylic Acid Binder Enabling High Areal Capacity V2O5 nH2O Cathode for Aqueous Zinc-Ion Batteries.pdf",
+   "C1. Sup) Polyacrylic Acid Binder Enabling High Areal Capacity V2O5 nH2O Cathode for Aqueous Zinc-Ion Batteries.pdf"
+  ]
+ },
+ "xu2026_hydroxyl_regulated_cellulose_binder_zn": {
+  "figures": 93,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "C2. Hydroxyl chemistry regulation of cellulose biopolymers for aqueous zinc battery binders.pdf",
+   "C2. Sup2) Hydroxyl chemistry regulation of cellulose biopolymers for aqueous zinc battery binders.pdf"
+  ]
+ },
+ "qu2026_stepwise_desolvation_porous_carbon_zn_edlc": {
+  "figures": 70,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "D1. Stepwise De-solvation and Diffusion Kinetics of Hydrated Zn-ion in Hierarchical Porous Carbon Anode for Im.pdf",
+   "D1. Sup) Stepwise De-solvation and Diffusion Kinetics of Hydrated Zn-ion in Hierarchical Porous Carbon Anode f.pdf"
+  ]
  }
 }
