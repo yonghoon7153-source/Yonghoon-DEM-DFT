@@ -31493,6 +31493,116 @@
    "evidence_tests": [
     "docs/reviews/suyoung_3d_s202_grain_load_20261222/plan.md"
    ]
+  },
+  {
+   "id": "R4V7C-P101",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "R04V7-101",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "W 점검에서 다른 결합 하나의 결측이 이미 확인된 초과를 지워 넘기면 안 되는 침대가 GO 가 됨",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P102",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "R04V7-102",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "결과 문장의 미결합 몫 백분율이 소수 한 자리 반올림이라 작은 양수가 0.0 % 로 나감",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P103",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "R04V7-103",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "외부 판정 목록의 사유별 개수로 HOLD 칸의 누적 파단 수와 φ 를 복원할 수 있음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R04V7-201",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "결합 0 검사가 세는 결합의 범위가 글에서 하나로 정해지지 않음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R04V7-202",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "압력 기록의 첫 줄 누락을 알지 못해 대역 진입을 늦게 잡음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R04V7-203",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "면적 벡터가 상쇄되는 면 여럿의 누락을 닫힘 검사가 알지 못함",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P204",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R04V7-204",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "1 로 자른 보조값이 마지막 자리에서 1 을 넘음 (판정 무관)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "R04V7-301",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "MDR 접촉 면적과 결합 면적의 등식이 두 곳에 남음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "R04V7-302",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "12 자리 중심에서 이상식의 하한 · 이동 방향 설명이 정확하지 않음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7C-P303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "R04V7-303",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
+   "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
+   "title": "법선이 초과로 실패한 짝에 normal_only 표지가 붙음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
   }
  ]
 }
