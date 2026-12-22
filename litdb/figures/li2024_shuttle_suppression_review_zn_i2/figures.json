@@ -1,0 +1,987 @@
+{
+ "slug": "li2024_shuttle_suppression_review_zn_i2",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Schematic diagram of a zinc–iodide battery with I2 as iodine source. Reproduced with permission [37]. Copyright 2017, American Chemical Society. (b) Schematic diagram of a zinc–iodide battery with I−as iodine source. Reproduced with permission [41]. Copyright 2017, American Chemical Society. Copyright 2022, John Wiley and Sons.",
+   "rotated_deg": 0,
+   "bbox": [
+    152.6,
+    285.2,
+    571,
+    524.2
+   ],
+   "w": 1666,
+   "h": 987,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Schematic diagram of preparation of HCNS. (b) Structural comparison of CNTs and HCNS and schematic diagram of charge storage mechanism. Reproduced with permission [57]. Copy- right 2022, Wiley-VCH. (c) Nitrogen adsorption–desorption isotherms of PTCC900 and PTCC900@I2 and (d) pore size distribution curve. Reproduced with permission [82]. Copyright 2023, Elsevier. (e) Schematic diagram of ZIDMB operating mechanism. Reproduced with permission [83]. Copyright 2022, Wiley-VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    156.1,
+    342.0,
+    571,
+    777.9
+   ],
+   "w": 1670,
+   "h": 1803,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 9,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) Schematic illustration of the preparation of PBAs/I2 and the electrochemical process of electrocatalytically active sites with Co and Fe species. (b) Tafel diagram of Co[Co1/4Fe3/4(CN)6], Co[Co(CN)6], Co[Fe(CN)]6 and (c) EIS in IRR. Reproduced with permission [58]. Copyright 2020, Wiley-VCH. (d) Schematic diagram of the design and fabrication of electrodeposited eIM electrodes. (e) Long-term cycling performance of aIM and eIM electrodes at 6 A g−1. Reproduced with permis- sion [40]. Copyright 2021, Wiley-VCH. (f) Schematic diagram of the synthesis of Mo4/3B2T2@I2. (g) Long cycle performance at 25 A g−1. Reproduced with permission [61]. Copyright 2023, Wiley-VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    159.8,
+    192.4,
+    571,
+    508.9
+   ],
+   "w": 1673,
+   "h": 1303,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 11,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Schematic representation of the synthesis of NCCs/I2. (b) Long cycling performance of NCCs/I2 electrodes at 5 A g−1. Reproduced with permission [63]. Copyright 2022, American Chemical Society. (c) Binding energy between I2 and different nitrogen. (d) CV curves of zinc– iodine battery with different catalysts at 0.1 mV s−1 scan rate. (e) Tafel range in the initial discharge stage. (f) EIS of zinc–iodine batteries with different electrodes. (g) Arrhenius diagrams of the I2 reduction process on different electrodes. Reproduced with permission [39]. Copyright 2022, Elsevier. (h) Thermogravimetric analysis curves of pure iodine and iodine–carbon composites. Reproduced with permission [104]. Copyright 2017, The Author (s).",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    210.8,
+    571,
+    589.2
+   ],
+   "w": 1674,
+   "h": 1576,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 13,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) Redox mechanism of PANI-I2 cathodes. Reproduced with permission [66]. Copyright 2020, American Chemical Society. (b) Schematic of the synthesis process of GC-PAN/I and its advantages as a cathode. (c) Calculation of the energy of the oxidation process of iodine at active centers 1, 2 and 3. (d) Long-term cycling performance of GC-PAN/I cathodes at 10 C and 20 C. Reproduced with permission [47]. Copyright 2022, Wiley-VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    114.2,
+    571,
+    383.0
+   ],
+   "w": 1669,
+   "h": 1092,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 15,
+   "file": "fig_6.png",
+   "caption": "Figure 6. (a) Cycling performance of zinc–iodine battery at 10 C. (b) Corresponding constant current discharge/charge curves at 10,000th cycle at 20 C. Reproduced with permission [69]. Copyright 2020, American Chemical Society. (c) Schematic diagram of iodine redox reaction in aqueous zinc– iodine battery. (d) “Restriction + Catalytic” strategy. (e) Schematic of the reduction of conversion energy barriers by embedding Fe SACs. Reproduced with permission [38]. Copyright 2023, the authors. (f) Schematic diagram of zinc–iodine battery mechanism. Reproduced with permission [70]. Copyright 2023, Elsevier.",
+   "rotated_deg": 0,
+   "bbox": [
+    156.2,
+    239.9,
+    571,
+    628.5
+   ],
+   "w": 1670,
+   "h": 1587,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 17,
+   "file": "fig_7.png",
+   "caption": "Figure 7. In situ Raman spectra in (a,c) 1 M ZnSO4 and (b,d) VS electrolytes. In situ UV-visible spectra of (e) 1M ZnSO4 and (f) VS electrolyte during charge and discharge processes. (g) Long cycle performance of zinc–iodine battery in 1 M ZnSO4 and VS electrolytes. Reproduced with permission [116]. Copyright 2023, Wiley-VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    367.1,
+    571,
+    691.8
+   ],
+   "w": 1666,
+   "h": 1331,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 19,
+   "file": "fig_8.png",
+   "caption": "Figure 8. In situ UV-vis spectra of electrolytes in (a) ZnSO4 and (b) HEE aqueous media; inset is an optical image of in situ batteries. In situ Raman spectra of the electrode surface in (c) aqueous ZnSO4 and (d) HEE solutions. (e) DFT simulations to compare the diffusion energy of I−in ZnSO4 and HEE. (f) Energy barriers for I3−formation in two electrolytes. Reproduced with permission [118]. Copyright 2023, Wiley-VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    114.2,
+    571,
+    578.0
+   ],
+   "w": 1669,
+   "h": 1913,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 20,
+   "file": "fig_9.png",
+   "caption": "Figure 9. (a) LSV of I2 solution and MOG-I gel. Reproduced with permission [31]. Copyright 2021, American Chemical Society. (b) Schematic diagram of the working mechanism of zinc–iodine battery. (c) Long cycle performance of zinc–iodine batteries based on gel electrolytes. (d) Long cycle performance of zinc–iodine batteries based on liquid electrolyte. Reproduced with permission [123]. Copyright 2020, Wiley-VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    77.3,
+    571,
+    408.5
+   ],
+   "w": 1671,
+   "h": 1364,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 22,
+   "file": "fig_10.png",
+   "caption": "Figure 10. (a) Schematic of a zinc–iodine battery with glass fiber (GF) separator and Zn–BTC membrane. (b) Optical images of V-glass using GF separator (top) and Zn–BTC film (bottom). Raman spectra of separators collected from zinc–iodine batteries after aging of (c) GF separator and (d) Zn– BTC film for 1 h. (e) Raman spectra of electrolyte configurations in aqueous ZnSO4 solutions (different solution concentrations) and Zn–BTC channels. Reproduced with permission [144]. Copyright 2020, Wiley–VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    405.5,
+    571,
+    767.9
+   ],
+   "w": 1671,
+   "h": 1494,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 24,
+   "file": "fig_11.png",
+   "caption": "Figure 11. Corrosion process of zinc foil in (a) polyiodide solution and (b) aqueous solution observed by in situ optical microscopy. Cross-sectional image of zinc foil after 3 days of immersion in (c) polyio- dide solution and (d) deionized water. (e) Schematic representation of the synthesis process of SC-PPS and its role in zinc batteries. (f) XPS spectra of Zn-I comparing cells with SC-PPS@Zn (SC-PPS layer torn off and bare Zn after 21,000 cycles). (g) SEM images of bare Zn plate anode and (h) SC-PPS@Zn surface after 1000 cycles. Reproduced with permission [33]. Copyright 2023, Wiley-VCH.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    208.6,
+    571,
+    741.2
+   ],
+   "w": 1672,
+   "h": 2219,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구 크롭에 캡션이 빠짐 → 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1. Performance comparison of zinc–iodine batteries based on cathode material design. (Spatial confinement 9 행)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    426,
+    562,
+    737
+   ],
+   "w": 2210,
+   "h": 1306,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구가 쪽 전체 폭으로 잘라 본문이 섞이거나 왼쪽 칸이 잘렸음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "t1p6",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1_p6.png",
+   "caption": "Table 1. Cont. (Heteroatom Doping 5 행 · Electrostatic Interactions 3 행 · Introduction of Electrocatalysts 5 행)",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    86,
+    562,
+    512
+   ],
+   "w": 2210,
+   "h": 1783,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구가 쪽 전체 폭으로 잘라 본문이 섞이거나 왼쪽 칸이 잘렸음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 16,
+   "file": "tab_2.png",
+   "caption": "Table 2. Performance comparison of zinc–iodine batteries based on electrolyte optimization.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    86,
+    562,
+    700
+   ],
+   "w": 2210,
+   "h": 2569,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구가 쪽 전체 폭으로 잘라 본문이 섞이거나 왼쪽 칸이 잘렸음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 21,
+   "file": "tab_3.png",
+   "caption": "Table 3. Performance comparison of zinc–iodine batteries based on diaphragm modification.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    313,
+    562,
+    559
+   ],
+   "w": 2210,
+   "h": 1033,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구가 쪽 전체 폭으로 잘라 본문이 섞이거나 왼쪽 칸이 잘렸음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 23,
+   "file": "tab_4.png",
+   "caption": "Table 4. Performance comparison of zinc–iodine batteries based on zinc anode modification.",
+   "rotated_deg": 0,
+   "bbox": [
+    34,
+    376,
+    562,
+    578
+   ],
+   "w": 2210,
+   "h": 852,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 도구가 쪽 전체 폭으로 잘라 본문이 섞이거나 왼쪽 칸이 잘렸음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "1",
+   "page": 4,
+   "file": "eq_1.png",
+   "caption": "식 (1) — 양극 (방전) I2 + 2e- <-> 2I- · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    97.5,
+    565,
+    115
+   ],
+   "w": 1302,
+   "h": 81,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "2",
+   "page": 4,
+   "file": "eq_2.png",
+   "caption": "식 (2) — I- + I2 <-> I3- · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    116.5,
+    565,
+    134
+   ],
+   "w": 1290,
+   "h": 81,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "3",
+   "page": 4,
+   "file": "eq_3.png",
+   "caption": "식 (3) — I3- + 2e- <-> 3I- · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    135.5,
+    565,
+    153
+   ],
+   "w": 1328,
+   "h": 81,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "4",
+   "page": 4,
+   "file": "eq_4.png",
+   "caption": "식 (4) — 음극 — 'Zn2 + 2e-' 로 인쇄 (전하 표기 빠짐) · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    164.5,
+    565,
+    183
+   ],
+   "w": 1328,
+   "h": 91,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "5",
+   "page": 4,
+   "file": "eq_5.png",
+   "caption": "식 (5) — 전체 — 'Zn2+2I-' 로 인쇄 (더하기 하나로 이어 붙음) · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    197.5,
+    565,
+    215
+   ],
+   "w": 1363,
+   "h": 92,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "6",
+   "page": 4,
+   "file": "eq_6.png",
+   "caption": "식 (6) — 전체 Zn + I3- <-> Zn2+ + 3I- · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    215.5,
+    565,
+    234
+   ],
+   "w": 1416,
+   "h": 92,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "7",
+   "page": 4,
+   "file": "eq_7.png",
+   "caption": "식 (7) — 둘째 유형 양극 (충전) 3I- <-> I3- + 2e- · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    373.5,
+    565,
+    391
+   ],
+   "w": 1329,
+   "h": 81,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "8",
+   "page": 4,
+   "file": "eq_8.png",
+   "caption": "식 (8) — 둘째 유형 음극 Zn2+ + 2e- <-> Zn · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    405.5,
+    565,
+    423
+   ],
+   "w": 1312,
+   "h": 91,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "9",
+   "page": 4,
+   "file": "eq_9.png",
+   "caption": "식 (9) — 둘째 유형 전체 — 계수가 안 맞음 (I 1 개 대 3 개) · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    435,
+    565,
+    454
+   ],
+   "w": 1401,
+   "h": 92,
+   "dpi": 400,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 번호 식 손 크롭"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p2-4e-theory",
+   "page": 2,
+   "file": "txt_p2_4e_theory.png",
+   "caption": "PDF p.2: I-→I0→I+ 2 전자 이론 용량 422 mAh g-1 · I0→I+ 1.83 V vs Zn",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    111.3,
+    563,
+    151.1
+   ],
+   "w": 1667,
+   "h": 191,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭 · 2026-12-22 검토: 첫 줄 위첨자가 잘려 위로 2.2 pt 넓힘 · 이웃 줄 꼬리는 지우고 흰 여백 더함"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p4-higher-polyiodide",
+   "page": 4,
+   "file": "txt_p4_higher_polyiodide.png",
+   "caption": "PDF p.4: I2 가 남으면 I5- · I7- · I9- 까지 간다 · 이들은 가역성이 나쁘다",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    458.9,
+    563,
+    496.3
+   ],
+   "w": 1671,
+   "h": 175,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p8-ptcc900-micropore",
+   "page": 8,
+   "file": "txt_p8_ptcc900_micropore.png",
+   "caption": "PDF p.8: 비표면적 422.85 → 153.72 m2 g-1 · 2 nm 아래 기공이 사라짐 → I2 가 미세 기공에 먼저 든다 [82]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    239.1,
+    563,
+    301.7
+   ],
+   "w": 1664,
+   "h": 280,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p9-pba-barrier",
+   "page": 9,
+   "file": "txt_p9_pba_barrier.png",
+   "caption": "PDF p.9: PBA 장벽 0.47 kJ mol-1 · Tafel 76.74 mV dec-1 [58]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    113.5,
+    563,
+    150.0
+   ],
+   "w": 1666,
+   "h": 176,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p10-starch-i5",
+   "page": 10,
+   "file": "txt_p10_starch_i5.png",
+   "caption": "PDF p.10: 녹말: I5- 가 이끄는 I-/I2 변환 (in situ Raman) · I5- 가 I3- 보다 훨씬 세게 붙는다 (UV-Vis) [60]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    465.2,
+    563,
+    527.7
+   ],
+   "w": 1665,
+   "h": 280,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p10-vdw-halogen-bond",
+   "page": 10,
+   "file": "txt_p10_vdw_halogen_bond.png",
+   "caption": "PDF p.10: 판데르발스 ~20 meV 대 할로겐 결합 약 102 meV [98,99]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    653.6,
+    563,
+    716.2
+   ],
+   "w": 1666,
+   "h": 281,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p11-graphitic-n",
+   "page": 11,
+   "file": "txt_p11_graphitic_n.png",
+   "caption": "PDF p.11: graphitic-N 의 I2 결합 에너지 -1.28 eV [39]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    687.6,
+    563,
+    750.2
+   ],
+   "w": 1674,
+   "h": 280,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p12-pani-nh",
+   "page": 12,
+   "file": "txt_p12_pani_nh.png",
+   "caption": "PDF p.12: PANI 의 -NH+= 가 I3- · I5- 를 끌어 전하를 맞춘다 [52]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    590.9,
+    563,
+    629.5
+   ],
+   "w": 1668,
+   "h": 186,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p13-gcpan-barrier",
+   "page": 13,
+   "file": "txt_p13_gcpan_barrier.png",
+   "caption": "PDF p.13: GC-PAN: I3- 와 I2 사이 장벽을 키워 I-/I3- 에 묶음 · 20,000 회 (표와 그림은 2000 회) [47]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    519.1,
+    563,
+    569.1
+   ],
+   "w": 1667,
+   "h": 228,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p14-sac-i-poison",
+   "page": 14,
+   "file": "txt_p14_sac_i_poison.png",
+   "caption": "PDF p.14: 단원자 촉매 여덟 비교 · I- 가 너무 세게 붙으면 자리가 막힌다 [68]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    314.4,
+    563,
+    414.7
+   ],
+   "w": 1671,
+   "h": 437,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p17-vs-raman",
+   "page": 17,
+   "file": "txt_p17_vs_raman.png",
+   "caption": "PDF p.17: 1 M ZnSO4 에서 I5- 띠가 I3- 보다 훨씬 세다 → I5- 가 주 중간체 · 질석 현탁액에서는 신호 없음 [116]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    226.5,
+    563,
+    326.8
+   ],
+   "w": 1666,
+   "h": 437,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p18-eutectic-shell",
+   "page": 18,
+   "file": "txt_p18_eutectic_shell.png",
+   "caption": "PDF p.18: NMA 공융: 안 껍질 I- · Zn(CF3SO3)2 / 바깥 H2O · C3H7NO · I2→I3- 자유 에너지를 올린다 [117]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    237.0,
+    563,
+    340.5
+   ],
+   "w": 1667,
+   "h": 456,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭 · 2026-12-22 검토: 첫 줄 위첨자가 잘려 위로 2.2 pt 넓힘 · 이웃 줄 꼬리는 지우고 흰 여백 더함"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p18-hee-barrier",
+   "page": 18,
+   "file": "txt_p18_hee_barrier.png",
+   "caption": "PDF p.18: HEE: I- 확산 에너지가 가장 크고 'I3- 형성 에너지가 가장 작다' (그림과 반대) [118]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    615.8,
+    563,
+    703.4
+   ],
+   "w": 1668,
+   "h": 385,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p19-mogi-diffusion",
+   "page": 19,
+   "file": "txt_p19_mogi_diffusion.png",
+   "caption": "PDF p.19: MOG-I 의 I3- 계열 확산 계수 3.68e-7 cm2 s-1 = 수용액의 천분의 일 [31]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    701.8,
+    563,
+    776.8
+   ],
+   "w": 1672,
+   "h": 332,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p20-alginate-coo",
+   "page": 20,
+   "file": "txt_p20_alginate_coo.png",
+   "caption": "PDF p.20: 알긴산 겔의 음전하 카복실기가 I3- 를 정전기로 밀어낸다 [122]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    732.7,
+    563,
+    770.3
+   ],
+   "w": 1667,
+   "h": 176,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p21-same-charge-principle",
+   "page": 21,
+   "file": "txt_p21_same_charge_principle.png",
+   "caption": "PDF p.21: 분리막에 음전하 작용기를 넣으면 폴리요오드가 음극 쪽으로 못 간다는 원리 [141,142]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    612.9,
+    563,
+    674.4
+   ],
+   "w": 1666,
+   "h": 280,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p22-znbtc-vtube",
+   "page": 22,
+   "file": "txt_p22_znbtc_vtube.png",
+   "caption": "PDF p.22: V 관: GF 5 분에 노랑 · 8 시간에 짙은 노랑 / Zn-BTC 7 일 뒤도 무색 [144]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    101.0,
+    563,
+    176.2
+   ],
+   "w": 1668,
+   "h": 332,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p22-zeolite-pore",
+   "page": 22,
+   "file": "txt_p22_zeolite_pore.png",
+   "caption": "PDF p.22: Zn-BTC 84.6 % 60,000 회 (표는 6000) · 제올라이트 기공 약 4 Å 대 I3- 5.14 Å [140]",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    301.9,
+    563,
+    377.0
+   ],
+   "w": 1669,
+   "h": 332,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "p26-mof-polar-ligand",
+   "page": 26,
+   "file": "txt_p26_mof_polar_ligand.png",
+   "caption": "PDF p.26: 전망: MOF 에 극성 작용기 리간드를 넣어 폴리요오드 흡착을 키우자",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    339.5,
+    563,
+    389.6
+   ],
+   "w": 1569,
+   "h": 228,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "p26-anode-negative",
+   "page": 26,
+   "file": "txt_p26_anode_negative.png",
+   "caption": "PDF p.26: 전망: 음극 보호층을 음전하로 채워 폴리요오드를 밀고 Zn2+ 전착을 고르게",
+   "rotated_deg": 0,
+   "bbox": [
+    163,
+    728.7,
+    563,
+    766.1
+   ],
+   "w": 1575,
+   "h": 176,
+   "dpi": 300,
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-29: 카드가 숫자 · 단정의 근거로 인용한 문장 손 크롭"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [
+  {
+   "kind": "table",
+   "label": "1",
+   "keys": [
+    "t1",
+    "t1p6"
+   ],
+   "pages": [
+    5,
+    6
+   ],
+   "files": [
+    "tab_1.png",
+    "tab_1_p6.png"
+   ],
+   "src": [
+    "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}
