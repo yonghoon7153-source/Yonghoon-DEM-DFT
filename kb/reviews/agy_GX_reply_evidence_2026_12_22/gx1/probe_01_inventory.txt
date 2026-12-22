@@ -1,0 +1,163 @@
+=== FILE SHA256 ===
+card: fe0faf67e13803c6221f93cd25e0d5c512868aa2386e932a3e0b068f5f14214d
+designs: a91445921112c0a5381015db6af6389a96db2f0e6d17ef87df2f0721b07aeb2a
+htcs_designs.py: 821a45c51ffc72fef5dacfe0bbffa46800d864d958a33cd95d576a894fd68087
+cif: 1ef12658d2c64346485da32038caf6503b037faa9b1355c03ed1a5b7961b3aa1
+Duplicate JSON keys in card/designs: []
+
+=== FULL DECISION ENTRY ===
+{
+  "id": "D-2026-12-22-space-htcs-solubility-map",
+  "schema_version": 2,
+  "kind": "estimand",
+  "record_kind": "prereg",
+  "scope": "space_battery.htcs.solubility_map",
+  "slot": "space_htcs_dopant_solubility_map",
+  "applies_to": {
+    "systems": [
+      "S · Cl 이 정렬된 Li₆PS₅Cl (comp1_V0_k444 · 52 원자) 에 넣은 도펀트 (원소 · 산화수) 76 줄 · 셀 122 개 (S6 규칙 목록 · MP 2026.09.28)"
+    ],
+    "tasks": [
+      "dopant_solubility_ranking",
+      "candidate_funnel"
+    ],
+    "methods": [
+      "UMA-s-1p1 omat 이완 · 600 K 어닐 (녹는 에너지 ⑧ · 0 K 열 · 등급만)",
+      "MP 계면 반응 (금속 몫 — 기록만 · 거르지 않는다)",
+      "DFT 몇 개 (4 단 · 3 단 전에 개정으로만)"
+    ],
+    "use_cases": [
+      "screening"
+    ]
+  },
+  "title": "우주 HTCS 1호 (우주배터리 · HTCS 하위 가지 · 1저자 = 사용자) — 규칙으로 뽑은 도펀트가 '논문에서 단상으로 보고된 도펀트' 쪽인가 · 실험 보고로 먼저 시험한 녹는 에너지 등급 · 결과 전 규칙",
+  "statement": "카드 db/properties/space_htcs_estimand_2026_12_22.json (개정 2) 가 내용이다 — 차례: 0 단 규칙 목록 (끝 · 화합물 731 → (원소 · 산화수) 76 → 셀 122) → 1 단 MP 계면 반응은 기록만 → 2 단 도구 시험 (실험 보고가 있는 원소 10 · 뒤집힌 짝 ≤ 3/25 · 산화수가 같은 짝 3 개와 원자번호가 라벨과 반대인 짝 1 개가 모두 제 순서 · 두 묶음 평균과 묶음마다 · 우연히 넘을 확률 0.020 (원소가 따로 움직인다고 볼 때) · 단순한 규칙 둘도 넘으므로 떨어지면 멈추는 문으로만) → 3 단 지도 (104 셀 · 후보가 될 수 있는 27 줄 43 셀 먼저 · 녹는 쪽 / 애매 / 안 녹는 쪽 / 보류 / 미판정 등급만 · 이름의 뜻은 '논문에서 단상으로 보고된 도펀트들 쪽' 까지이고 격자에 들어간다는 판정이 아니다 (카드 §1a 갈래 발동) · 0 K 열로 · 섞임은 표지 · eV 값 비인용) → 후보 (산화수 묶음마다 · 전체 1등 없음) → 4 단 DFT 몇 개는 3 단을 시작하기 전 개정 + 사용자 비준. G1 · G4 · G5 · G6 에 걸리면 멈추고 닫는다. 라벨 논문 다섯은 읽었고 (12-22) 라벨 표를 다시 냈다 · 2 단은 재확인 (GX) 처분 뒤에만. 상한 UMA 90 GPU-h (2 단 30 · 3 단 60) 는 전체 어림보다 작아 속도 시험 뒤 에너지를 보기 전에 사용자가 한 번만 다시 정한다. 실행은 이 결정이 active 이고 card_sha256 이 같을 때만.",
+  "rationale": "사용자 2026-12-16 's6을 먼저해보고 … 이걸로 가볼까' → S6 닫힘 (12-22) → 12-22 'HTCS 카드 초안 시작' → 반박 GW (Codex · agy 두 곳 다 NO-GO) → 12-22 '모두 권고대로 진행' (엇갈린 여덟 칸 · 일치한 처분 · 대조표 kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md) → 라벨 논문 다섯을 읽고 개정 2 (12-22). 지금까지 축 ① · ③ 은 도핑 조성을 상 섞임으로 넣어 계산해 도펀트가 격자에 들어가는지를 안 봤고, 봉인된 91 줄을 조성 꼴로 묶으면 값의 분산 96.3 % · 94.3 % (자유도 보정 92.8 % · 88.8 %) 가 꼴 사이에 있다 — 그래서 첫 거름을 녹는 에너지로 두고 실험 라벨에 먼저 댄다. 10-14 데모가 정의되지 않은 이유 (구성과 다른 호스트 · 배치 훑기 미확인) 는 카드 §3 · G1 로 받았다.",
+  "decision_state": "proposed",
+  "results_seen": false,
+  "results_seen_note": "녹는 에너지 ⑧ 0 건 (UMA 이완 0 · MP 새 조회 0). 본 것은 카드 results_seen_note 의 여덟 (후보 목록 · 봉인 91 설계 재분석 · 실험 라벨 · 10-14 데모 · muy2025 DFT · 호스트 기하 · 반박 GW 와 우리 재현 · 라벨 논문 다섯과 볼밀 논문 둘) · 결과 전 예상은 카드 '솔직한_예상'",
+  "card": "db/properties/space_htcs_estimand_2026_12_22.json",
+  "card_sha256": "fe0faf67e13803c6221f93cd25e0d5c512868aa2386e932a3e0b068f5f14214d",
+  "evidence": [
+    "db/properties/space_htcs_designs.json",
+    "db/properties/dopant_pool_audit.json",
+    "db/properties/cascade_dissolution_energy_demo_readout_2026_10_14.json",
+    "db/properties/argyrodite_canonical_cif_4d_halide_2026_11_17.json",
+    "db/properties/cascade_axes_bundle2_closed_2026_11_11.json",
+    "db/properties/cascade_axes_bundle3c_closed_2026_12_01.json",
+    "kb/concepts/htcs.md",
+    "kb/projects/space_battery_track_2026_11_29.md",
+    "tools/space/htcs_designs.py",
+    "kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md",
+    "kb/reviews/claude_GW_repro_2026_12_22/README.md",
+    "litdb/papers/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite.md",
+    "litdb/papers/choi2022_cl_al_codoping_li6ps5cl_argyrodite.md",
+    "litdb/papers/choi2025_silver_exsolution_argyrodite_anode_free.md",
+    "litdb/papers/jang2023_zno_cosubstitution_argyrodite.md",
+    "litdb/papers/jung2026_sio2_cosubstitution_mechanical_argyrodite.md",
+    "litdb/papers/li2024_inf3_argyrodite_ultrathin_film.md",
+    "litdb/papers/liyaru_gaf3_codoping_argyrodite.md",
+    "litdb/papers/ma2024_sb_doping_lpsc_conductivity.md",
+    "litdb/papers/muy2025_li7ps6_dopant_engineering_conductivity.md",
+    "litdb/papers/shanbhag2026_zn_incorporation_li6ps5x_argyrodite.md",
+    "litdb/papers/taklu2021_cucl_dualdoping_air_stability_argyrodite.md",
+    "litdb/papers/wang2025_electronic_localization_yo_argyrodite.md",
+    "litdb/papers/wu2026_ta_argyrodite_selfpassivating.md",
+    "litdb/papers/xu2026_ndo_codoping_argyrodite.md",
+    "litdb/papers/yang2025_lao_dualdoping_argyrodite_lacl3.md",
+    "litdb/papers/zhang2020_al_substitution_li6ps5br_argyrodite.md"
+  ],
+  "reopen_criteria": [
+    "판독 도구나 러너의 결함 — 고친 도구로 카드 전체를 다시 재현한 뒤",
+    "4 단 DFT 가 대조의 순서 (Ag · Al · Si 가 Y 보다 낮다) 를 뒤집을 때",
+    "대조 원소 · 문턱 · 동률 폭 · 어닐 온도 · 모델을 바꿔 보는 것 · 상한을 넘겨 더 돌리는 것은 재개 사유가 아니다 — 새 카드"
+  ],
+  "track": {
+    "name": "우주배터리 · HTCS 하위 가지 (우주 HTCS 1호)",
+    "first_author": "사용자"
+  },
+  "proposed_by": [
+    {
+      "actor_type": "agent",
+      "actor_id": "claude",
+      "date": "2026-12-22",
+      "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+  ],
+  "status": "proposed",
+  "status_history": [
+    {
+      "at": "2026-12-22",
+      "state": "proposed",
+      "by": "claude",
+      "note": "초안 · 에너지 계산 0 건 · 사용자 결정 여덟 칸 (카드 §10) · 반박 (Codex · agy) 전 · 비준 대기 · 비준 전에 돌리는 것 없음"
+    },
+    {
+      "at": "2026-12-22",
+      "state": "proposed",
+      "by": "claude",
+      "note": "개정 1 — 반박 GW 처분 30 줄과 사용자 답 여덟 ('모두 권고대로 진행') 반영 · 라벨 표 다시 (Zn · In 미정 · Al 녹음 · W 뺌) · 에너지 계산 0 건 · 라벨 논문 읽기 → 재확인 GX → 사용자 결정 칸 (카드 §10) → 비준 대기"
+    },
+    {
+      "at": "2026-12-22",
+      "state": "proposed",
+      "by": "claude",
+      "note": "개정 2 — 라벨 논문 다섯을 읽고 라벨 표를 규칙대로 다시 냄 (Ca 녹음 · Ga 미정 · Al 확인 · 5 대 5) · 미리 정한 갈래 발동 (질문을 '논문 조건에서 단상으로 보고됐는가' 로 좁힘) · 규칙과 문턱은 그대로 · 에너지 계산 0 건 · 재확인 GX → 사용자 결정 칸 (카드 §10) → 비준 대기"
+    }
+  ],
+  "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다."
+}
+
+=== CONTROLS BREAKDOWN ===
+  녹음 (5 ids, 7 cells): [('Ag1', 1, 1, True, 1, []), ('Mg2', 2, 1, True, 1, []), ('Si4', 4, 2, True, 1, []), ('Al3', 3, 2, True, 1, []), ('Ca2', 2, 1, True, 1, [])]
+  거의 안 녹음 (5 ids, 8 cells): [('Y3', 3, 2, True, 1, []), ('La3', 3, 2, True, 1, []), ('Nd3', 3, 2, True, 1, ['4f']), ('Sb5', 5, 1, True, 1, []), ('Ta5', 5, 1, True, 1, [])]
+  미정 (3 ids, 5 cells): [('Ga3', 3, 2, True, 1, []), ('Zn2', 2, 1, True, 1, []), ('In3', 3, 2, True, 1, [])]
+  기록만 (2 ids, 3 cells): [('Cu1', 1, 1, True, 1, []), ('Ge4', 4, 2, True, 1, [])]
+
+Sampled judgment control cells (9): ['Si4@Li', 'Al3@Li', 'Al3@P', 'Y3@Li', 'Y3@P', 'La3@Li', 'La3@P', 'Nd3@Li', 'Nd3@P']
+
+Pick-eligible pool: 27 rows, 43 cells
+  q=1 (4 ids, 4 cells): [('Cs1', 1, 2, None, []), ('K1', 1, 2, None, []), ('Na1', 1, 1, None, []), ('Rb1', 1, 2, None, [])]
+  q=2 (5 ids, 5 cells): [('Ba2', 1, 1, None, []), ('Ge2', 1, 2, None, []), ('Sn2', 1, 2, None, []), ('Sr2', 1, 1, None, []), ('Zn2', 1, 1, '미정', [])]
+  q=3 (11 ids, 22 cells): [('B3', 2, 1, None, []), ('Bi3', 2, 2, None, []), ('Dy3', 2, 2, None, ['4f']), ('Er3', 2, 2, None, ['4f']), ('Ga3', 2, 1, '미정', []), ('Gd3', 2, 1, None, ['4f']), ('Ho3', 2, 2, None, ['4f']), ('In3', 2, 1, '미정', []), ('Lu3', 2, 2, None, ['4f']), ('Sb3', 2, 1, None, []), ('Sc3', 2, 1, None, [])]
+  q=4 (5 ids, 10 cells): [('Hf4', 2, 1, None, []), ('Sn4', 2, 1, None, []), ('Te4', 2, 2, None, ['환원 쉬움']), ('Ti4', 2, 1, None, []), ('Zr4', 2, 1, None, [])]
+  q=5 (2 ids, 2 cells): [('Nb5', 1, 1, None, []), ('V5', 1, 1, None, ['+U 원소', '환원 쉬움'])]
+
+Multi-q elements in 76: {'Ce': [('Ce3', False, None), ('Ce4', False, None)], 'Co': [('Co2', False, None), ('Co3', False, None)], 'Cr': [('Cr3', False, None), ('Cr6', False, None)], 'Cu': [('Cu1', True, '기록만'), ('Cu2', False, None)], 'Eu': [('Eu2', False, None), ('Eu3', False, None)], 'Fe': [('Fe2', False, None), ('Fe3', False, None)], 'Ge': [('Ge2', True, None), ('Ge4', True, '기록만')], 'Ir': [('Ir3', False, None), ('Ir4', False, None)], 'Mn': [('Mn2', False, None), ('Mn4', False, None)], 'Mo': [('Mo4', False, None), ('Mo6', False, None)], 'Pd': [('Pd2', False, None), ('Pd4', False, None)], 'Pt': [('Pt2', False, None), ('Pt4', False, None)], 'Re': [('Re4', False, None), ('Re7', False, None)], 'Ru': [('Ru3', False, None), ('Ru4', False, None)], 'Sb': [('Sb3', True, None), ('Sb5', True, '거의 안 녹음')], 'Sn': [('Sn2', True, None), ('Sn4', True, None)], 'Te': [('Te4', True, None), ('Te6', False, None)], 'W': [('W4', False, None), ('W6', False, None)]}
+Multi-q elements in 27 pool: {'Sn': ['Sn2', 'Sn4']}
+
+Stage 3 total: 64 rows, 104 cells
+  Stage 3 first: 27 rows, 43 cells
+  Stage 3 rest: 37 rows, 61 cells
+  Any ctl/note with shortlist_ok=False: []
+
+New (not in 91): 39 rows; shortlist_ok: 11 -> [('Bi3', []), ('Cs1', []), ('Dy3', ['4f']), ('Er3', ['4f']), ('Ge2', []), ('Ho3', ['4f']), ('K1', []), ('Lu3', ['4f']), ('Rb1', []), ('Sn2', []), ('Te4', ['환원 쉬움'])]
+Known (in 91): 37 rows; shortlist_ok: 28
+4f remaining in shortlist_ok: ['Dy3', 'Er3', 'Gd3', 'Ho3', 'Lu3', 'Nd3']
+4f remaining in 27 pool: ['Dy3', 'Er3', 'Gd3', 'Ho3', 'Lu3']
+
+=== PROSE §2-3 VS MACHINE.CONTROLS DIFF ===
+ID order identical? True
+
+=== G5 SUPERCELL & SYMMETRY CHECK ===
+H2 cellpar: [10.05509564 10.05509564 10.05509564 90.         90.         90.        ] natoms: 52
+G5 cell vectors:
+ [[10.05509564 10.05509564  0.        ]
+ [ 0.         10.05509564 10.05509564]
+ [10.05509564  0.         10.05509564]]
+G5 cellpar: [14.22005262 14.22005262 14.22005262 60.         60.         60.        ] natoms: 104 vol ratio: 2.0000000000000004
+G5 shortest M-M image distances (A): [14.220053, 20.110191, 24.629854, 28.440105, 31.797004]
+  shift (0, 0, 0) in G5 frac = [0. 0. 0.], mod 1 = [0. 0. 0.]
+  shift (1, 0, 0) in G5 frac = [ 0.5 -0.5  0.5], mod 1 = [0.5 0.5 0.5]
+  shift (0, 1, 0) in G5 frac = [ 0.5  0.5 -0.5], mod 1 = [0.5 0.5 0.5]
+  shift (0, 0, 1) in G5 frac = [-0.5  0.5  0.5], mod 1 = [0.5 0.5 0.5]
+  shift (1, 1, 1) in G5 frac = [0.5 0.5 0.5], mod 1 = [0.5 0.5 0.5]
+  spglib error: No module named 'spglib'
+Does FCC P preserve ALL 48 cubic signed-permutation operations (hence ALL Imm2 ops)? True
+
+=== ASE FRICTION CONVERSION ===
+1 ASE time unit = 10.180506 fs; friction=0.02 ASE = 0.001965 fs^-1 = 1.9645 ps^-1
+
+=== 10-14 DEMO KEYS === ['schema', 'kind', 'date', 'track', 'card', 'raw', 'results_seen', 'citable', '⛔', '실행', '게이트', '셈', '찾은_것', '판정', '남는_것']
+
+Local JSONs mentioning Li6PS5Cl/Ag6PS5Cl/Cu6PS5Cl + hull: [('db/governance/decisions.json', 'Li6PS5Cl'), ('db/literature/refs.json', 'Li6PS5Cl'), ('db/properties/oxidation_stability.json', 'Li6PS5Cl'), ('db/properties/oxidation_matched_factorial_nolis4.json', 'Li6PS5Cl'), ('db/properties/cascade_axes_bundle2_readout_2026_11_11.json', 'Li6PS5Cl'), ('db/properties/cathode_cei_x002_amendment_2026_09_28.json', 'Li6PS5Cl'), ('db/properties/esw_e2b_li2s_correction_2026_10_03.json', 'Li6PS5Cl'), ('db/properties/cascade_axis_ncm_interface_estimand_2026_11_04.json', 'Li6PS5Cl'), ('db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json', 'Li6PS5Cl'), ('db/properties/sdi_agc_ag2s_window_card_2026_11_16.json', 'Li6PS5Cl'), ('db/properties/cascade_axes_bundle2_readout_2026_11_11_g2_stop.json', 'Li6PS5Cl'), ('db/properties/ndo_passivation_argument_2026_09_14.json', 'Li6PS5Cl'), ('db/properties/cei_interface_V_2026_09_16.json', 'Li6PS5Cl'), ('db/properties/cascade_axis_li_anode_estimand_2026_11_04.json', 'Li6PS5Cl'), ('db/properties/external_benchmarks_symposium_2026.json', 'Li6PS5Cl'), ('db/properties/cei_nd_novelty_audit_2026_09_18.json', 'Li6PS5Cl'), ('db/properties/b2o3_esw.json', 'Li6PS5Cl'), ('db/properties/cei_interface_V_2026_09_19.json', 'Li6PS5Cl'), ('db/properties/cascade_axes_bundle2_estimand_2026_11_10.json', 'Li6PS5Cl'), ('db/properties/cei_esw_Li_2026_09_16.json', 'Li6PS5Cl'), ('db/properties/constrained_esw_cl_scan_hybrid.json', 'Li6PS5Cl'), ('db/properties/cathode_cei_decomposition_estimand_2026_09_16.json', 'Li6PS5Cl'), ('db/properties/y_site_preference.json', 'Li6PS5Cl'), ('db/properties/trivalent_dopant_phosphate_screen_card_2026_09_16.json', 'Li6PS5Cl'), ('db/properties/cascade_product_gaps.json', 'Li6PS5Cl'), ('db/properties/interface_reactivity_results.json', 'Li6PS5Cl'), ('db/properties/cei_x002_result_2026_09_28.json', 'Li6PS5Cl'), ('db/properties/esw_lpscl_hull.json', 'Li6PS5Cl'), ('db/properties/oxidation_matched_factorial.json', 'Li6PS5Cl'), ('db/properties/cei_interface_V_x002_2026_09_28.json', 'Li6PS5Cl')]

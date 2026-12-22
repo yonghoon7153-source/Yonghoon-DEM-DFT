@@ -1,0 +1,16 @@
+{"block": "stage2", "cat_rc": 0, "display": "ok", "display_line": 769, "entered_next_step": true, "last_line_shown": true, "shown_code": true}
+{"block": "stage2", "cat_rc": 0, "display": "wrong", "display_line": 769, "entered_next_step": false, "last_line_shown": true, "shown_code": true}
+{"block": "stage2", "cat_rc": 0, "display": "no_input", "display_line": 769, "entered_next_step": false, "last_line_shown": true, "shown_code": true}
+{"block": "stage2", "cat_rc": 7, "display": "partial", "display_line": 769, "entered_next_step": true, "last_line_shown": false, "shown_code": true}
+{"block": "stage2", "cat_rc": 7, "display": "fail", "display_line": 769, "entered_next_step": true, "last_line_shown": false, "shown_code": true}
+{"block": "stage2", "gv_rc": 0, "input": "valid", "parser": "GV json.loads"}
+{"block": "stage2", "gv_rc": 1, "input": "broken", "parser": "GV json.loads"}
+{"block": "stage2", "gv_rc": 0, "input": "nonfinite", "parser": "GV json.loads"}
+{"block": "theta", "cat_rc": 0, "display": "ok", "display_line": 695, "entered_next_step": true, "last_line_shown": true, "shown_code": true}
+{"block": "theta", "cat_rc": 0, "display": "wrong", "display_line": 695, "entered_next_step": false, "last_line_shown": true, "shown_code": true}
+{"block": "theta", "cat_rc": 0, "display": "no_input", "display_line": 695, "entered_next_step": false, "last_line_shown": true, "shown_code": true}
+{"block": "theta", "cat_rc": 7, "display": "partial", "display_line": 695, "entered_next_step": true, "last_line_shown": false, "shown_code": true}
+{"block": "theta", "cat_rc": 7, "display": "fail", "display_line": 695, "entered_next_step": true, "last_line_shown": false, "shown_code": true}
+{"block": "theta", "gv_rc": 0, "input": "valid", "parser": "GV json.loads"}
+{"block": "theta", "gv_rc": 1, "input": "broken", "parser": "GV json.loads"}
+{"block": "theta", "gv_rc": 0, "input": "nonfinite", "parser": "GV json.loads"}

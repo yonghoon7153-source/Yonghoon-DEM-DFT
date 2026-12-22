@@ -1,0 +1,51 @@
+litdb/INDEX.md:L141: | `papers/hikima2022_operando_band_structure_assb.md` | **[외부]** Hikima/Shimizu/Kiuchi/Hinuma/Suzuki/**Hirayama/Matsubara/Ryoji Kanno** (Tokyo Tech·Toyohashi·Kyoto·AIST·Waseda), **
+litdb/_curation/reading/batch_256_findings.md:L65: - [n] H. Gamo, T. Maeda, K. Hikima, M. Deguchi, Y. Fujita, Y. Kawasaki, A. Sakuda, H. Muto, N. H. H. Phuc and A. Hayashi, Mater. Adv., 2022, 3, 2488–2494 | 95Li₂S–5AlI₃ 4.5×10⁻⁶ S 
+litdb/_curation/reading/batch_308_findings.md:L66: - [n] Hikima, K.; Phuc, N. H. H.; Tsukasaki, H.; Mori, S.; Muto, H.; Matsuda, A. High Ionic Conductivity of Multivalent Cation Doped Li6PS5Cl Solid Electrolytes Synthesized by Mech
+litdb/_curation/reading/batch_311_findings.md:L64: - [n] Hikima, K.; Huy Phuc, N.H.H.; Tsukasaki, H.; Mori, S.; Muto, H.; Matsuda, A. High Ionic Conductivity of Multivalent Cation Doped Li6PS5Cl Solid Electrolytes Synthesized by Me
+litdb/comparison_vs_ours.md:L165: | **[Hikima]** | Hikima/Shimizu/Kiuchi/Hinuma/Suzuki/Hirayama/Matsubara/**Ryoji Kanno** 2022 Commun. Chem. (5:52, DOI 10.1038/s42004-022-00664-w) — **박막 ASSB(Al\|Li₂MnO₃\|LASGTP\|L
+litdb/comparison_vs_ours.md:L859: | **B① 밴드엣지는 *band-alignment 관측량*이고 *작동 중 움직인다* (operando)** | (방법·차원 확장; 우리 밖) | **[Hikima]** 박막 ASSB를 *반도체 소자*로 보고 **operando HAXPES+UPS+LEIPS**로 *전체 밴드구조*(진공준위 절대)를 작동 중 측정 → 충전
+litdb/comparison_vs_ours.md:L1222: | **Li₃PO₄ Eg = 5.77 eV** (UPS IP 8.48 − VBM, *실측*; 실셀 buffer로 LASGTP 환원 보호) + **operando 밴드정렬**(진공준위 절대 VBM/CBM/E_F, 충전 중 운동) | **[Hikima]** Fig 2·3·4 | sei_products.json **Li₃PO₄
+litdb/figures/_sources.json:L1631: "hikima2022_operando_band_structure_assb": {
+litdb/figures/gao2024_cu_i_codoped_li2s_redox_kinetics/figures.json:L564: "caption": "Figure S21 Cycling performance of the prototype pouch cell at 0.1 C and 25 ℃. Reference [1] T. Hakari, A. Hayashi, and M. Tatsumisago, Adv. Sustainable Syst., 1 2017, 1
+litdb/figures/hikima2022_operando_band_structure_assb/figures.json:L2: "slug": "hikima2022_operando_band_structure_assb",
+litdb/papers/choi2022_cl_al_codoping_li6ps5cl_argyrodite.md:L418: - 카드 없음 (이 논문 주제와 가까운 것): ref 27 Hikima 외 *RSC Adv.* 2020, 10, 22304 (Li₆PS₅Cl 에 여러 다가 양이온 · 볼밀) · ref 26 Yu 외 *Nano Energy* 2020, 69, 104396 (Cl 조절) · ref 38 Auvergniot 외 *Solid S
+litdb/papers/hikima2022_operando_band_structure_assb.md:L1: # Operando analysis of electronic band structure in an all-solid-state thin-film battery — Hikima et al. (Commun. Chem. 2022)
+litdb/papers/hikima2022_operando_band_structure_assb.md:L3: > slug `hikima2022_operando_band_structure_assb` · DOI `10.1038/s42004-022-00664-w` · type `exp (operando HAXPES; 보조 first-principles 인용)` · PDF `da3c1e4d-25._Operando…thinfilm…pdf
+litdb/papers/hikima2022_operando_band_structure_assb.md:L4: > **저자**: Kazuhiro Hikima, Keisuke Shimizu, Hisao Kiuchi, Yoyo Hinuma, Kota Suzuki, **Masaaki Hirayama, Eiichiro Matsubara, Ryoji Kanno** (Tokyo Institute of Technology / Toyohashi
+litdb/papers/hikima2022_operando_band_structure_assb.md:L113: | 항목 | Hikima (이 논문) | 우리 (comp1/modelc; oxidation report) | 일치/차이 + 이유 |
+litdb/papers/hikima2022_operando_band_structure_assb.md:L160: 1. **우리 oxidation 보고서 §6의 *operando 실험 선례* 확보**: 보고서가 "**UPS↔CV↔DFT 위계** + 밴드엣지는 band alignment용"을 *정적*으로 논했다면, 이 논문은 **그 밴드엣지가 *작동 중*에 어떻게 움직이는지(E_F drop·n→p·band bending)를 operan
+litdb/papers/hikima2022_operando_band_structure_assb.md:L164: 5. **정직한 한계 = 우리 차별화 명확화**: 이 논문은 (a) *oxide* SE(LASGTP)·(b) *양극*(Li₂MnO₃) 전자구조 중심·(c) DFT 없음·(d) *분해 onset 아님*. **우리 기여 = sulfide argyrodite의 (i) grand-potential 분해 onset(이 논문이 안 
+litdb/papers/hikima2022_operando_band_structure_assb.md:L168: - "Hikima et al. (Kanno group) treat an all-solid-state thin-film battery as a semiconductor heterojunction and measure its *entire* band structure (VBM/CBM/E_F/Φ on an absolute va
+litdb/papers/hikima2022_operando_band_structure_assb.md:L169: - "This is the *operando* counterpart to our static band edges: it confirms that the valence-band edge is a band-alignment / electronic-interface observable (consistent with our ox
+litdb/papers/hikima2022_operando_band_structure_assb.md:L170: - "Their UPS-measured Li₃PO₄ band gap (5.77 eV) matches our DFT value (5.73 eV) to 0.04 eV, providing an external experimental anchor for the wide-gap insulating buffer/SEI product
+litdb/papers/hikima2022_operando_band_structure_assb.md:L171: - "Because the band edges are used for band alignment, potential windows and band bending — not for a grand-potential decomposition onset — this work reinforces our rule that oxida
+litdb/papers/hikima2022_operando_band_structure_assb.md:L174: Hikima = **박막 ASSB를 반도체 소자로 보고 *전체 밴드구조*(진공준위 절대)·계면 band bending·전해질 전위창·과전압을 operando HAXPES로 작동 중 실측한 외부(Kanno) 논문** — 우리 oxidation 보고서 §6(밴드엣지=band alignment 관측량)·[Whitten](기법)
+litdb/papers/kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode.md:L446: | [5] · [9] · [11] · [2] · [17] · [22] · [50] · [51] · [54] | Kang 2023 ESM · Kang 2026 Chem. Commun. · Kang 2025 ACS AMI · Yun 2023 ESM · Lei 2026 EER · Kim 2021 AEM · Lee 2025 Na
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L19: > - **이 논문 (Kang 2023, ESM)** = **음극이 양극 균열을 *가속***. driver = **고-strain 음극(Li-In, ±3.8 MPa)
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L262: | 항목 | 이 논문(Kang 2023, ESM) | 우리 | 차이 / 이유 |
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L265: | **vs Kang 2025 균열 driver** | **음극(외부)이 미는 응력** | (Kang 2025 = **양극 내부 Li-gradient, 큰 입자**) | ★ **두 cracking driver 의 쌍**: Kang 2023=*외부 음극* / Kang 2025=*내부 Li구배* → 우리 fracture 모델
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L282: (큰 입자 ~10× 심함)**, **이 논문(Kang 2023) = *외부* 음극 strain → dynamic contact → 계면 불균일**.  우리
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L298: → `our_dem_baseline.md §0` 에 **"E_LPSCl 22.1 GPa 출처 = Kang 2023 ESM(원조)·Kang 2025·Bazzoun 2026 일치"**
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L305: → R_w↑; 계면 분해 → R_int↑).  → backlog B6 에 *사이클-Warburg* 축(Kang 2023+2025 공통 앵커).
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L314: **Kang 2023(이 논문) = 응력장(σ_Mises) + Li 분포까지** → **Kang 2025 = 거기에 cohesive-zone damage scalar
+litdb/papers/kim2023_chemomech_failure_highstrain_anode.md:L333: particles; Kang 2025) and an *external* one (anode-strain-induced dynamic contacts; Kang 2023) — both of
+litdb/papers/lee2026_microcrack_tolerant_bilayer_cathode_chemomech_fastcharging.md:L106: - **남은 누락(본문·SI 둘 다 수신 후)**: 데이터셋 "available on request"(원시 필드·SEM 세트 없음); 참고문헌 PDF 미보유 — 특히 **[S3]/[49] Yuan, Lu, Xu ESM 60 (2023) 102834 (ASSB 복합양극 electrochemical-mechanical cou
+litdb/papers/moradi2025_cathode_chemomechanics_textured_lco_li_metal_voiding_low_stack_pressure.md:L16: > **이웃 카드 (링크만)**: [`koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb`](koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb
+litdb/papers/song2025_porous_argyrodite_modulus_fracture_toughness.md:L200: 1. **서론** — Li 필라멘트 침투는 균열 매개 → Griffith: 인성이 핵심. 나노압입은 표면·국소 값(압입자 반경 ≈ 거칠기·입경일 때 불확도 큼, 재료 불균질·깊이 의존). 거시 시험은 드물고 초음파–압입–압축 값이 서로 어긋난다(Baranowski · Sakuda · Hikima). LPSCl 은 **≈1
+litdb/papers/wang2026_lirich_mn_cathode_solid_state_review.md:L288: | **Hikima/Kanno 2019** (ref 60) | `Li₂MnO₃` 박막(`SrTiO₃`(111) 기판 + `SrRuO₃` 버퍼) / 비정질 `Li₃PO₄` | 박막증착 | **1차 방전 279 mAh g⁻¹**(vs `Li₂RuO₃` 의 101.7) · 0.2C 5사이클 후 **270 mAh g⁻¹** · 
+litdb/surveys/md_structure_setup_halogen_rich_2026-07.md:L73: - **계산 0(실험)**: taklu2021 · yang2025 · hikima2022 · wang2022 · lee2026 · liu2022_hbn · kang2025_highvoltage ·
+kb/results/argyrodite_literature_review_2026_06_26.md:L97: - **#25 Hikima 2022**[외] (operando band, →§7): 박막 ASSB 충전 중 **E_F 1.1 eV↓ → n→p → Schottky/inversion → charge 차단**. **[Whitten]UPS기법 → [Banik]정적 VBM불변 → [Hikima]operando VBM운동** 3단
+kb/results/argyrodite_review_comprehensive_2026_06_26.md:L13: Bai 등[Bai20]의 argyrodite 전용 리뷰가 구조·튜닝·합성·계면·대기안정·셀의 6토픽 field-map을 제시했고, Rupp 그룹[Kim21]은 oxide–sulfide 계면의 광역 비교를 주었다. 두 리뷰 이후 5년간 (i) 다중치환(Cu/Sn/Sb+anion), (ii) S-pin 산화 명제의 정량화[B
+kb/results/argyrodite_review_comprehensive_2026_06_26.md:L125: ### 8.2 정적·operando 밴드엣지 [Banik22, Hikima22]
+kb/results/argyrodite_review_comprehensive_2026_06_26.md:L126: [Banik22]는 HAXPES로 **치환 무관 VBM 불변**(정적)을 보이고, [Hikima22]는 박막 ASSB operando HAXPES로 **충전 중 Fermi level 1.1 eV 하강 → n→p 전이 → Schottky/inversion → 고전압 충전 차단**(동적)을 보인다. 따라서 **[Whitten
+kb/results/argyrodite_review_comprehensive_2026_06_26.md:L144: 4. SEI gap 순서·Li₃PO₄ 5.7 eV ← [Sundar25]·[Hikima22].
+kb/results/argyrodite_review_comprehensive_2026_06_26.md:L166: 4. **slab-IP 절대 VBM** ↔ UPS/HAXPES 정렬([Whitten]/[Hikima]).
+kb/results/argyrodite_review_comprehensive_2026_06_26.md:L183: - 슬라이드: cathode 3-레버(4V급) + 5V 물질군 교체(Son) / "lever=interphase, not σ" 4중증거 / 이론 백본(blocking 2모드, Nd=connectivity) / S-pin 산화 + 예외 6 M³⁺ / vacancy paradox 외부 판정 / UPS→Banik→Hikima 
+kb/results/argyrodite_review_comprehensive_2026_06_26.md:L209: - **[Hikima22]** Hikima, …, Kanno, *Commun. Chem.* 5, 52 (2022). 10.1038/s42004-022-00664-w
+kb/results/cascade_v23_literature_grounding_2026_06_25.md:L72: | Ko et al. Bull. Korean Chem. Soc. (2025) | 10.1002/bkcs.70185 | ZrCl₄ co-doping (P-site+halide 이중역할) |
+db/properties/space_htcs_estimand_2026_12_22.json:L36: "다섯_밖에서_찾은_것": "볼밀만 하고 열처리를 안 한 논문 둘 (Hikima 2020 · Toan 2024) 은 Li₆PS₅Cl 에 Y 를 같은 양 (0.02) 넣고 반대로 적었다 — 격자 밖 (입계) 대 격자 안. 둘 다 실온 볼밀이라 550 °C 에서의 한계로 읽지 않고, '금속만 안 들어간 예' 로 세지 않는다.
+db/properties/space_htcs_estimand_2026_12_22.json:L347: "뺀_것": "W (계산만 한 논문이고 합성 보고가 없다) · Sn (Kang 2023 원문은 x ≤ 0.10 까지이고 Li₂S · LiCl · Li₃PO₄ 가 같이 는다) · Zr (Adeli 2021 의 한 줄 — 농도도 자료도 없다) · B (Zhang 2020 의 Li₅.₄B₀.₂PS₅Cl — 본문이 염화물 쪽을 
+db/properties/space_htcs_estimand_2026_12_22.json:L405: "논문": "Hikima 외 · RSC Adv. 10, 22304 (2020) · 10.1039/d0ra02545c (공개본)",
+db/properties/space_htcs_estimand_2026_12_22.json:L411: "논문": "Toan 외 · RSC Adv. 14, 16240 (2024) · 10.1039/d4ra02621g (공개본)",
+db/properties/space_htcs_estimand_2026_12_22.json:L417: "안_읽은_것": "Ko 외 · Bull. Korean Chem. Soc. (2026) · 10.1002/bkcs.70185 (ZrCl₄ 로 넣은 것이 x = 0.04 까지 · 초록만 봄 · Cl 도 같이 는다) — 산화수 4 에 짝을 만들 수 있지만 읽기 전이라 라벨에 안 넣는다. 첫 UMA 값 뒤에는 넣지 않는다",
+db/properties/space_htcs_estimand_2026_12_22.json:L999: "litdb/papers 의 라벨 digest (machine 칸 controls 의 digest · also) · 10.1039/d0ra02545c · 10.1039/d4ra02621g (공개본 원문)",

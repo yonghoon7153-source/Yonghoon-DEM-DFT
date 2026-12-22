@@ -1,0 +1,515 @@
+## adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite (52 pngs)
+  - fig_1.png (p.3): Figure 1. TOF neutron powder diﬀraction pattern of the targeted Li5.7Ca0.15PS5Cl after heat treatment at 550 °C for 5 h. Ticks for the minority Li3PO4 phase (<1.5 wt %) are in purple.
+  - fig_2.png (p.3): Figure 2. TOF neutron powder diﬀraction pattern of Li5.55Ca0.1PS4.75Cl1.25. Bragg reﬂections are shown in green; ticks for the minority Li3PO4 phase (0.63 wt %) are in purple.
+  - fig_3.png (p.3): Figure 3. TOF neutron powder diﬀraction pattern of Li5.35Ca0.1PS4.5Cl1.55 after heat treatment at 550 °C for 5 h. Ticks for the minority LiCl phase (0.6 wt %) are in purple.
+  - fig_4.png (p.5): Figure 4. Stack plots of 7Li MAS spectra for the y-series and dual- modiﬁed series, demonstrating the strong chlorine-enrichment shift trend, and no major change in the chemical shift associated with Ca2+ doping. The ins
+  - fig_5.png (p.6): Figure 5. SEM images of (a) y = 0.1 x = 0, (550 °C, 5 h) and (b) y = 0.15 x = 0, (550 °C, 5 h).
+  - fig_6.png (p.6): Figure 6. (a) Cyclic voltammogram of the SS/y = 0.1 (x = 0)/Li cell with a scan rate of 1 mV s−1 in the voltage window of 5.0 to −0.1 V; the inset shows the magniﬁed view in the voltage range of 0.4 to −0.1 V. (b) DC pol
+  - fig_7.png (p.6): Figure 7. (a) Nyquist plots for y = 0, 0.1, 0.15, (x = 0) and y = 0.1, x = 0.5 at 298 K. The ﬁgure inset illustrates the enlarged view at high frequencies. For the sake of easy comparison, the impedance was normalized to
+  - fig_8.png (p.7): Figure 8. Site disorder and lattice parameter vs x for Li6−x−2yCayPS5−xCl1+x.
+  - fig_9.png (p.8): Figure 9. Correlation of activation energies from both EIS and PFG- NMR, as well as 7Li isotropic chemical shift, with lithium vacancy concentration (x + 2y).
+  - fig_10.png (p.8): Figure 10. (a) Diﬀusivity Arrhenius plot from variable-temperature 7Li PFG-NMR measurements on powdered and pressed-pellet versions of the super Cl-rich Li5.35Ca0.10PS4.50Cl1.55 material, showing nonideal Arrhenius behav
+  - fig_11.png (p.9): Figure 11. Two-component activation energy ﬁts to the Arrhenius plots for the 7Li PFG NMR data for the powdered (a) and pellet (b) versions of Li5.35Ca0.10PS4.50Cl1.55. The nonideal Arrhenius behavior is indicative of co
+  - fig_12.png (p.9): Figure 12. Comparison of the powder and pellet activation energies in the “low”- and “high-temperature” regions of the 7Li PFG-NMR diﬀusivity Arrhenius plots for Li5.35Ca0.10PS4.50Cl1.55. (See Figure 11 for explicit deli
+  - fig_S1.png (p.5): Figure S1. XRD (capillary) patterns of Li6-x-2yCayPS5-xCl1+x compositions (𝑦= 0, 0.1, 0.15) and (𝑥= 0.25, 𝑦= 0.1; 𝑥= 0.375, 𝑦= 0.1). Vertical tick marks in green represent the calculated positions of the Bragg reflection
+  - fig_S2.png (p.6): Figure S2. Rietveld refinement of XRD patterns of a) Li5.8Ca0.1PS5Cl, GOF = 3.39, Rwp = 5.95 (minority Li3PS4 phase: 0.9 wt%) b) Li5.425Ca0.1PS4.625Cl1.375, GOF = 5.77, Rwp = 7.59 (minority Li3PO4 phase: 2.7 wt%). Experi
+  - fig_S3.png (p.6): Figure S3. XRD pattern of 𝑦= 0.2 with impurity peaks marked.
+  - fig_S4.png (p.8): Figure S4. Rietveld refinement of XRD pattern of Li5.3Ca0.1PS4.5Cl1.5, GOF = 1.51, Rwp = 8.88 (minority LiCl: 1.35 wt%)
+  - fig_S5.png (p.9): Figure S5. Raman spectra for (a) Li5.3Ca0.1PS4.5Cl1.5 and (b) Li5.55Ga0.15PS5Cl showing the peaks corresponding to the PS43- moiety.
+  - fig_S6.png (p.10): Figure S6. XRD pattern of Li5.45Al0.1PS4.75Cl1.25 heat treated at 550 ℃ for 5 h.
+  - fig_S7.png (p.10): Figure S7. XRD pattern of Li5.7Ga0.1PS5Cl, a = 9.8374(1) Å with the corresponding LeBail fit. Red circular markers correspond to the data points; the black line shows the fit; and the blue line is the difference map. Gre
+  - fig_S8.png (p.12): Figure S8. Secondary peak deconvolutions of 7Li MAS spectra at 850 MHz and 30 kHz MAS rate, for the compositions where the halide-enrichment shift trend did not obscure them. In all cases, the blue lineshape is the spect
+  - fig_S9.png (p.13): Figure S9. Selected 7Li 2D NOESY spectra for 𝑦= 0.10 at 20℃, at 850 MHz field strength and 30 kHz MAS rate. Red brackets indicate cross-peak regions for secondary signals associated with the presence of Ca2+ dopants in t
+  - fig_S10.png (p.14): Figure S10. 7Li MAS NMR spectrum for the super Cl-rich sample, Li5.35Ca0.10PS4.50Cl1.55, at 20℃, 850 MHz field strength and 30 kHz MAS rate. The resonance at 0.98 ppm is consistent with 𝑥= 0.5, as determined in a prior s
+  - fig_S11.png (p.15): Figure S11. 31P MAS NMR spectrum for the super Cl-rich sample, Li5.35Ca0.10PS4.50Cl1.55, at 20℃, 850 MHz field strength and 30 kHz MAS rate. The cascading pattern of nearly evenly-spaced resonances is indicative of a dis
+  - fig_S12.png (p.16): Figure S12. Temperature dependence of the ionic conductivity for 𝑦= 0.1 and 𝑦= 0.15.
+  - fig_S13.png (p.16): Figure S13. Temperature dependence of the ionic conductivity for 𝑥= 0.25, 0.375, 0.5 (𝑦= 0.1).
+  - fig_S14.png (p.17): Figure S14. Nyquist plot of 𝑦= 0.15 at 195 K. The apex frequency is 1.11 x 104 Hz, which corresponds to a capacitance of 1.78 x 10-9 F; the -value is almost 0.9, indicating the ideality of the CPE.
+  - fig_S15.png (p.20): Figure S15. Comparison of PFG-NMR Arrhenius plots for the main 𝑦-series and ሺ𝑥, 𝑦ሻ- series of compositions. Evident is the small amount of non-ideal behaviour – the slight curvature – even over the relatively restricted 
+  - tab_1.png (p.4): Table 1. Atomic Coordinates, Occupation Factors, and Isotropic Displacement Parameters of Li5.7Ca0.15PS5Cl Obtained from the Rietveld Reﬁnement of Neutron TOF Data at Room Temperature [Space Group F4̅3m; a = 9.8414(1) Å 
+  - tab_2.png (p.4): Table 2. Atomic Coordinates, Occupation Factors, and Isotropic Displacement Parameters of Li5.55Ca0.1PS4.75Cl1.25 Obtained from Rietveld Reﬁnement of Neutron TOF Data (Space Group F4̅3m) a = 9.8222(1) AÅ and Volume = 947
+  - tab_3.png (p.4): Table 3. Atomic Coordinates, Occupation Factors, and Isotropic Displacement Parameters of Li5.35Ca0.1PS4.5Cl1.55 Obtained from Rietveld Reﬁnement of Neutron TOF Data (Space Group F4̅3m) a = 9.7898(1) AÅ and Volume = 938.
+  - tab_4.png (p.7): Table 4. Conductivity (σ at 298 K, for Cold-Pressed Pellets at 2 t) and Activation Energy (Ea) Values Obtained from EIS and PFG Arrhenius Plots for the Ca-Doped Argyroditesa
+  - tab_S1.png (p.7): Table S1. EDX analysis of Li5.8Ca0.1PS5Cl, Li5.7Ca0.15PS5Cl and Li5.3Ca0.1PS4.5Cl1.5. Given the slight amount of hydrolysis that takes place during the material transfer into the SEM chamber, the sulfur content could not
+  - tab_S2.png (p.8): Table S2. Atomic coordinates, occupation factor and isotropic displacement parameters of the targeted Li5.3Ca0.1PS4.5Cl1.5 obtained from Rietveld refinement against X-ray diffraction data (space group F4̅3𝑚 ) a = 9.8132(
+  - tab_S3.png (p.11): Table S3. EDX analysis of the Li5.7Ga0.1PS5Cl and Li5.45Al0.1PS4.75Cl1.25. Given the slight amount of hydrolysis that takes place during the material transfer into the SEM chamber, the sulfur content could not be accurat
+  - tab_S4.png (p.15): Table S4. The relative density of the cold-pressed pellets. This value was calculated using the sample geometry and mass compared to the theoretical density of the argyrodite. Composition Li5.7Ca0.15PS5Cl Li5.55Ca0.1PS4.
+  - tab_S5.png (p.17): Table S5. Fitted EIS parameters for 𝑦= 0.15 at 195 K (relectrode = 5 mm, delectrode = 1.28 mm). Equivalent circuit= R1/Q1+Q2 R1 50724 ohm Q1 1.108e-9 F.s(a - 1) a1 0.8987 Q2 38.14e-6 F.s(a - 1) a2 0.2965
+  - tab_S6.png (p.18): Table S6. Room temperature resistance values for Li6-x-2yCayPS5-xCl1+x (cold-pressed pellets at 2 ton,10 mm diameter) obtained from the fit of the real-axis impedance intercept in the Nyquist plot. R, d and σ denote resi
+  - tab_S7.png (p.19): Table S7. Room temperature resistance values for Li6-x-3yMyPS5-xCl1+x (cold-pressed pellets at 2 ton,10 mm diameter) obtained from the fit of the real-axis impedance intercept in the Nyquist plot. R, d and σ denote resis
+  - txt_p1_abstract_102_powder_mix.png (p.1): 초록 — σ 10.2 mS/cm (냉간 가압) 과 D 1.21×10⁻¹¹ 을 한 문장에 · Ca · Al 이 공공을 만든다
+  - txt_p2_min_grind_550C_5h.png (p.2): 합성 — 시리즈 정의 (Li6.1−x−2y…S5.05−x 포함) · 유발 15 분 · 550 °C 5 h
+  - txt_p3_eis_2ton_In.png (p.3): EIS — 2 t 냉간 가압 · 두께 0.5–1.1 mm · In 박 · 100 mV · 298 K · 온도 의존 298–338 K
+  - txt_p3_ca_limit_y015_uiso.png (p.3): Ca 한계 y = 0.15 (y 0.2 에서 Li3PS4 · CaP4O11) · Ca Uiso 고정 0.05 Å² · 정련 점유의 약점 · Li · Ca 는 48h 만, 24g 없음 · 무질서 62.8 % (모체 61.5 %)
+  - txt_p4_cl_rich_less_ca.png (p.4): Cl 과잉에서는 Ca 를 덜 받는다 (x 0.25 · y 0.15 에서 둘째 상)
+  - txt_p5_al_ga_limit_y010.png (p.5): Al · Ga — 작은 양이온 (y = 0.1) · y > 0.15 에서 Li3PS4 · LiGaS2 · Si · Zr 불가
+  - txt_p5_super_cl_biphasic.png (p.5): super Cl-rich — 회절은 단상 · ⁷Li MAS 는 두 봉우리 (0.98 · 0.83 ppm · 1 : 2 · x ≈ 0.63)
+  - txt_p7_D_lower_than_cl_only.png (p.7): D — y 0 · 0.1 · 0.15 = 3.85 · 4.15 · 4.44×10⁻¹² · x 0.5 y 0.1 = 9.10×10⁻¹² 는 Cl 만 늘린 상보다 낮다 · 1.21×10⁻¹¹
+  - txt_p7_ca_Ea_same_al57.png (p.7): Ca 만 넣은 상의 Ea 는 Li6PS5Cl 과 같다 · Al x 0.25 y 0.1 = 5.7 mS/cm
+  - txt_p8_grain_gb_026_038.png (p.8): 저온 · 고온 두 기울기 = 입계 · 입내 해석 (분말 0.26 / 0.38 eV) · 압축이 저온 기울기를 낮춘다 · PFG 는 두 몫을 못 가른다
+  - txt_p9_pellet_D_smaller.png (p.9): 펠릿의 D 가 더 작다 (격자 눌림 또는 입자 안 갇힌 확산) · 확산 길이 수 µm · 압력 변화는 앞으로의 일
+  - txt_S3_pellet_2ton_243_358K.png (p.3): PFG 펠릿 — 2 t · 10 mm 다이 · 두께 ≈2 mm · 잘라 관에 쌓음 · 243.2–358.2 K
+  - eq_arrhenius_sigmaT.png (p.7): 본문 식 (번호 없음 · p.7) — σT = σ₀ exp(−Ea/kbT) · 수정 Arrhenius
+  - eq_pfg_b_value.png (p.4): SI 식 (번호 없음 · p.4) — b = γ²g²δ²(Δ − δ/3 − τ/2) · Stejskal–Tanner
+## choi2022_cl_al_codoping_li6ps5cl_argyrodite (22 pngs)
+  - fig_1.png (p.4): Figure 1. (a) XRD patterns of Li6−xPS5−xCl1+x (0 ≤ x ≤ 0.7) electrolytes. (b) Nyquist plots of Li6−xPS5−xCl1+x (0 ≤ x ≤ 0.7) electrolytes measured at 25 °C. (c) Arrhenius plots of Li6−xPS5−xCl1+x (0 ≤ x ≤ 0.7) electrolyt
+  - fig_2.png (p.6): Figure 2. (a) XRD patterns of Li6−3yAlyPS5Cl (0 ≤ y ≤ 0.2) electrolytes. (b) Nyquist plots of Li6−3yAlyPS5Cl (0 ≤ y ≤ 0.2) electrolytes measured at 25 °C. (c) Arrhenius plots of Li6−3yAlyPS5Cl (0 ≤ y ≤ 0.2) electrolytes 
+  - fig_3.png (p.7): Figure 3. (a) XRD patterns of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes. (b) Raman spectra of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes.
+  - fig_4.png (p.9): Figure 4. (a) Nyquist plots of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes measured at 25 ◦C. (b) Arrhenius plots of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4
+  - fig_S1.png (p.1): Figure S1. FE-SEM images of Li5.4Al0.1PS4.7Cl1.3 electrolytes.
+  - fig_S2.png (p.1): Figure S2. XRD pattern of and the corresponding Rietveld refinement of Li5.4Al0.1PS4.7Cl1.3 electro- lyte.
+  - fig_S3.png (p.2): Figure S3. XPS spectra of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes for (a) Survey, and (b) Li 1s.
+  - fig_S4.png (p.2): Figure S4. (a) Schematic diagram of cell geometry for impedance measurement. (b) Equivalent cir- cuit for modeling the EIS data. Nyquist plots of (c) Li6PS5Cl, (d) Li5.5PS4.5Cl1.5, (e) Li5.55Al0.15PS5Cl, and (f) Li5.4Al0
+  - fig_S5.png (p.3): Figure S5. Nyquist plots of the (a) Li6PS5Cl, (b) Li5.5PS4.5Cl1.5, (c) Li5.55Al0.15PS5Cl, and (d) Li5.4Al0.1PS4.7Cl1.3 electrolytes measured from 25 to 100 °C, respectively.
+  - tab_1.png (p.8): Table 1. Ionic conductivity of Li6−x−3yAlyPS5−xCl1+x (0 ≤x ≤0.2, 0 ≤y ≤0.7) electrolytes as a function of Cl and Al contents.
+  - tab_S1.png (p.3): Table S1. Rietveld refinements data of Li5.4Al0.1PS4.7Cl1.3 electrolyte.
+  - txt_p2_synthesis_550rpm_5h_550c_10h.png (p.2): 합성 — 전구체 (Li2S · P2S5 · LiCl · Al2S3) · HDPE + ZrO2 10 mm 볼 · 550 rpm 5 h · 석영관 550 °C 10 h (3.5 °C/min)
+  - txt_p3_eis_15mpa_1hz_7mhz_ea.png (p.3): 전기화학 측정 — 펠릿 10 mm · 0.5–0.7 mm · 15 MPa · SUS 블로킹 · 1 Hz–7 MHz · 50 mV · σ = L/RS · Ea 25–100 °C
+  - txt_p3_cl_series_xrd_licl_limit.png (p.3): Cl 만 계열 XRD — Li2S 흔적 · 잔류 LiCl · x = 0.7 미지 상 · "solubility limit of Cl … at x = 0.7"
+  - txt_p3_cl_series_sigma_ea.png (p.3): Cl 만 계열 σ · Ea — 0.22 / 0.18 / 0.17 / 0.21 eV · 5.05 mS/cm · 3.2 배 · σ = A exp(−Ea/kT)
+  - txt_p4_cl_solvation_limit.png (p.4): Cl 만 계열 해석 — 무질서 · 공공 · LiCl 석출 · x = 0.7 한계
+  - txt_p4_al_series_xrd_start.png (p.4): Al 만 계열 XRD 앞부분 — "None of the Al-doped electrolytes showed a clear phase change"
+  - txt_p5_al_solubility_limit_y02.png (p.5): ★ Al 만 계열 (문단 전체 · y = 0.2 미지 상과 σ 하락까지) — "This means that the solubility limit was at y = 0.2" · Ea 0.18 / 0.16 / 0.10 / 0.20 eV · 5.67 mS/cm · 3.6 배
+  - txt_p5_codoped_xrd_raman.png (p.5): 둘 다 넣은 계열 — 입자 0.5–1 µm · "all peaks were well matched" · Rietveld · Raman 420 cm−1
+  - txt_p6_xps_p2p_s2p.png (p.6): XPS P 2p · S 2p 배정과 면적비
+  - txt_p7_xps_cl2p_al2p.png (p.7): XPS Cl 2p · Al 2p (74.5 eV)
+  - txt_p8_rct_sigma_codoped.png (p.8): ★ 등가회로 정의 (Rs · Rct) · Rct 53 / 13.87 / 12.36 / 9.6 Ω · 7.29 mS/cm · 0.09 eV · 4.7 배
+## shanbhag2026_zn_incorporation_li6ps5x_argyrodite (40 pngs)
+  - fig_1.png (p.4): Figure 1. (a) XRD patterns of Li6−2xZnxPS5Br with increasing x and (b) an enlarged section. (c) Variation of lattice constant “a” with increasing x in Li6−2xZnxPS5Br and Li6−2xZnxPS5Cl. (Standard deviations are smaller t
+  - fig_2.png (p.5): Figure 2. (a) XRD patterns of Li6−2xZnxPS5Cl with increasing x. (b) Enlarged region between 43.5 and 48.5 degrees showing a peak shift towards higher 2θ with increasing x in Li6−2xZnxPS5Cl. (c, d) NPD pattern with the co
+  - fig_3.png (p.6): Figure 3. (a) Raman spectra of Li6−2xZnxPS5Br with increasing x. (b) Raman spectra showing shift and broadening of the peaks with increasing x. (c) Table with peak attribution of different vibrational modes of PS4 3−in L
+  - fig_4.png (p.7): Figure 4. (a) Raman spectra of Li6−2xZnxPS5Cl with increasing x. (b) Raman spectra showing shift and broadening of the peaks with increasing x. (c) and (d) 31P MAS NMR spectrum of Li6PS5Cl and Li5.8Zn0.1PS5Cl, respective
+  - fig_5.png (p.8): Figure 5. (a) Nyquist plots at RT for Li6−2xZnxPS5Br. (b) Variation of ionic conductivity and activation energy as a function of increasing x in Li6−2xZnxPS5Br. (c) Nyquist plots at RT for Li6−2xZnxPS5Cl. (d) Variation o
+  - fig_6.png (p.9): Figure 6. Atomistic simulations on structural and dynamical effects of Zn2+ incorporation in Li6−2xZnxPS5Br (x = 0, 0.1, and 0.2) using machine-learning interatomic potential (MLIP)-based molecular dynamics validated aga
+  - fig_7.png (p.11): Figure 7. Moisture stability test under ambient conditions. Amount of H2S released as a function of time for three representative compositions in (a) Li6−2xZnxPS5Br and (b) Li6−2xZnxPS5Cl series. (c) Moisture stability t
+  - fig_8.png (p.12): Figure 8. SSB electrochemical cycling results of NMC622 using Li6PS5Br or Li5.8Zn0.1PS5Br as solid electrolytes (a) First charge/ discharge cycle at C/30. (b) Discharge capacity at different C rates and long-term charge/
+  - fig_S1.png (p.7): Figure S1: Ionic conductivity as a function of the degree of X–/S2– site disorder in Li6PS5X (X = Cl, Br, I) and related solid solutions. The optimal ionic conductivity is achieved at 50% site disorder. Reproduced from r
+  - fig_S2.png (p.8): Figure S2. XRD patterns of Li6PS5I and Li5.8Zn0.1PS5I. Peaks corresponding to Li4PS4I and ZnS impurities are observed in Li5.8Zn0.1PS5I
+  - fig_S3.png (p.9): Figure S3: Fits of the 31P spectra and evolution of the fitting parameters for each of the four peaks as a function of Zn substitution.
+  - fig_S4.png (p.10): Figure S4: Time controlled Li plating/stripping profiles of symmetric Li | SE | Li cells under constant stack pressure of 25 MPa for (a) Li6PS5Br, (b) Li5.8Zn0.1PS5Br, (c) Li6PS5Cl, (d) Li5.8Zn0.1PS5Cl. A constant curren
+  - fig_S5.png (p.11): Figure S5: DFT vs MLIP alignment plots for initial model validation. Panels (a,b) show alignment for energy and force magnitude, respectively, on 62 out‑of‑distribution structures randomly sampled from the Li6−2xZnxPS5Br
+  - fig_S6.png (p.12): Figure S6: (a) Two-dimensional 31P-31P correlation spectrum for the main broad 31P peak (FWHH 1490 Hz) of Li5.6Zn0.2PS5Br showing the distribution of 31P environments, and (b) two examples of 31P spectra constitutive of 
+  - fig_S7.png (p.13): Figure S7: Zinc pairwise radial distribution functions (RDFs) for 4d sites - separated by site central species annotated with first-to-second coordination peak distances.
+  - fig_S8.png (p.14): Figure S8: Lithium RDFs of cage-center anions not containing Zn2+ to Li+: (i) 4a(Br), (iii) 4d(Br); and, separated by proximity to Zn2+ to Li+: (ii) 4a(Br), (iv) 4d(Br).
+  - fig_S9.png (p.15): Figure S9: Percent-change form of isolated effects (disorder, Zn, and vacancies) against the baseline experimental Li6PS5Br argyrodite with 87/13 site disorder at each lag. Panels: (a) disorder (no Zn) (fractions equival
+  - fig_S10.png (p.15): Figure S10: Nyquist plots of Li6-2xZnxPS5Br (x=0-0.2) in the temperature range of -10 oC - 50 oC
+  - tab_1.png (p.5): Table 1. Lattice Constant “a” and Unit Cell Volume of Li6−2xZnxPS5Br and Li6−2xZnxPS5Cl sample lattice constant “a” (Å) V/Z (Å3/f.u.) Li6−2xZnxPS5Br Li6PS5Br 9.9921(7) 249.40 Li5.9Zn0.05PS5Br 9.9806(8) 248.54 Li5.8Zn0.1P
+  - tab_S1.png (p.1): Table S1: Resulting structural parameters from the Rietveld refinements of neutron diffractograms of Li5.8Zn0.1PS5Br. Reliability parameters: Rp = 3.31%, Rwp = 4.30%, Rexp = 3.23%, χ2 = 1.77, Space group: 𝐹43𝑚. (λ = 1.59
+  - tab_S2.png (p.1): Table S2: Resulting structural parameters from the Rietveld refinements of neutron diffractograms of Li5.6Zn0.2PS5Br. Reliability parameters: Rp = 3.46%, Rwp = 4.46%, Rexp = 3.64%, χ2 = 1.50, Space group: 𝐹43𝑚. (λ = 1.59
+  - tab_S3.png (p.2): Table S3: Resulting structural parameters from the Rietveld refinements of neutron diffractograms of Li6PS5Cl. Reliability parameters: Rp = 2.84%, Rwp = 3.73%, Rexp = 3.20%, χ2 = 1.36, Space group: 𝐹43𝑚. (λ = 1.594 Å).
+  - tab_S4.png (p.2): Table S4: Resulting structural parameters from the Rietveld refinements of neutron diffractograms of Li5.8Zn0.1PS5Cl. Reliability parameters: Rp = 2.54%, Rwp = 3.67%, Rexp = 2.32%, χ2 = 2.50, Space group: 𝐹43𝑚. (λ = 1.59
+  - tab_S5.png (p.3): Table S5: The number of moles of H2S released by different samples and the ratio of sulfur reacted to form the H2S in the sample.
+  - tab_S6.png (p.4): Table S6: Characteristics of the individual peaks in the 31P NMR fits for Zn- substituted Li6-2xZnxPS5Br argyrodites. Areas are obtained by integration of the central spinning sideband, neglecting chemical shift anisotro
+  - tab_S7.png (p.5): Table S7: Characteristics of the Gaussian peaks used for the 31P NMR fits for Zn- substituted Li6-2xZnxPS5Cl. Areas are obtained by integration of the central spinning sideband, neglecting chemical shift anisotropy (no n
+  - tab_S8.png (p.6): Table S8: Per-atom force uncertainty (eV Å-1) across all candidate frames in the final active-learning generation, broken down by species. Reported as mean, max, 95th and 99th percentiles over N atomic environments.
+  - eq_1_dc_electronic_resistance.png (p.3): (1) V_DC = I_DC × R_e — DC 분극으로 전자 저항을 얻는 식
+  - txt_p1_abstract.png (p.1): 초록 — 녹는 한계 x = 0.2 (Cl · Br) · I 는 안 됨 · 자리 뒤바뀜은 Br 만 · σ 최대 x = 0.1 · 전지 이득 없음 · 수분은 조금
+  - txt_p3_eis_ccd_methods.png (p.3): EIS (625 MPa · 상대밀도 85–87 % · In 박 · 30 MHz–1 Hz · −20–50 °C · 펠릿 셋) 와 CCD (375 MPa · 25 MPa) 방법
+  - txt_p3_dft_mlip_methods.png (p.3): DFT (SCAN+rVV10 · 600 eV · 0.25 Å⁻¹) · 훈련 자료 · allegro · 능동학습 방법
+  - txt_p4_md_methods.png (p.4): 검증 묶음 (62 + 32) 과 MD 방법 (LAMMPS · 3×3×3 · 5 fs · 20–60 ns) — 온도가 적혀 있지 않다
+  - txt_p4_npd_br_site_disorder.png (p.4): Br 계 NPD — Li 한 자리 모형 · 정련 조성 · Br 자리 뒤바뀜 12.65 → 33.5 → 39.7 %
+  - txt_p5_cl_npd_iodide_failure.png (p.5): Cl 계 NPD (Li · Zn 이 48h 둘) 와 I 계 치환 실패 (Li4PS4I 꼴 상 + ZnS)
+  - txt_p7_sigma_ea_br_cl.png (p.7): σ · Ea 두 계열 — 전체 전도도 (입계 안 갈림) · Br 0.25 → 1.1 · Cl 최대 2.55 mS/cm
+  - txt_p9_hartel_baseline_disorder.png (p.9): Hartel 외와의 비교 — 급랭 바탕 무질서 ~36 % 대 서랭 12.65 % (원문 해석)
+  - txt_p10_md_isolated_effects.png (p.10): MD 분해 — 무질서는 긴 시간 MSD 를 키우고 Li 빈자리는 모든 시간에서 낮춘다 · Zn 0.2 는 0.1 보다 ~20 % 낮다
+  - txt_p11_moisture_results.png (p.11): 수분 시험 — 습도 39–42 % · 15 분 값 · 이슬점 −45 °C
+  - txt_p12_ssb_capacity.png (p.12): NMC622 전지 — 첫 충방전 · 1C 41 mAh/g · C/5 유지율 100 % 대 90 %
+  - txt_p15_note_after_asap.png (p.15): ASAP 뒤 주석 — 10-07 판은 교정이 안 들어갔고 10-09 에 다시 올림
+## hartel2024_transition_metal_substitution_argyrodite_structure_transport (48 pngs)
+  - fig_1.png (p.2): Figure 1. Illustration of a potential CEI design hypothesis. Using a substituted solid electrolyte as the catholyte leads to the formation of a CEI with a different composition which may have more favorable properties su
+  - fig_2.png (p.5): Figure 2. a) The lattice parameter decreases along with an increasing degree of Zn2+ substitution. b) The refined Zn2+ content x(Zn2+)refined agrees well with the nominal value x(Zn2+)nominal. c) Increase of the mean dis
+  - fig_3.png (p.7): Figure 3. Impedance spectra of a) Li5.5−2xZnxPS4.5Cl1.5 and of b) Li6−2xZnxPS5Br at room temperature including the fit and the corresponding equivalent circuit model, showing the increase of resistance due to Zn2+ substi
+  - fig_4.png (p.8): Figure 4. Charge capacities of a) In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5−2xZnxPS4.5Cl1.5 (x = 0, 0.1) half-cells and b) In/InLi|Li6PS5Br|NCM- 83:Li6−2xZnxPS5Br (x = 0, 0.1) half-cells as a function of the cycle number. The
+  - fig_5.png (p.9): Figure 5. a) Illustration of the protocol used for the potential dependent investigation of the kinetics for CEI formation. b) Linear fits of the average R2 + R3 obtained from the impedance data as a function of t0.5 of 
+  - fig_6.png (p.11): Figure 6. XPS spectra and relative intensities of species identified from the fit of a) S-2p and b) P-2p signals of cathode composites including Li5.5PS4.5Cl1.5 and Li5.3Zn0.1PS4.5Cl1.5 as catholytes before cycling and a
+  - fig_S1.png (p.2): Figure S1: Unit cell of lithium argyrodites Li6PS5X (X = Cl, Br, I) in the anion-ordered configuration. The halide anions form a face-centered cubic lattice with the sulfide occupying half of the tetrahedral voids. The P
+  - fig_S2.png (p.2): Figure S2: Rietveld refinements of neutron and x-ray powder diffraction data collected at room temperature for Li5.5-2xZnxPS4.5Cl1.5. Rwp and GOF were used for indication of fit quality. The Q-spacings of the main phase 
+  - fig_S3.png (p.3): Figure S3: Rietveld refinements of neutron and x-ray powder diffraction data collected at room temperature for Li6-2xZnxPS5Br. Rwp and GOF were used for indication of fit quality. The Q-spacings of the main phase as well
+  - fig_S4.png (p.8): Figure S4: Evolution of halide site occupancy on a) Wyckoff 4a and b) Wyckoff 4d position with increasing degree of substitution. Error bars correspond to one standard deviation based on the co- refinement.
+  - fig_S5.png (p.8): Figure S5: Distance of the T5 position to the center of Li+ cages (Wyckoff 4d) as a function of the degree of substitution. Error bars correspond to one standard deviation based on the co-refinement.
+  - fig_S6.png (p.8): Figure S6: Nyquist plots of the temperature-dependent impedance data of Li5.2Zn0.15PS4.5Cl1.5 including the fitting curves and the employed equivalent circuit model.
+  - fig_S7.png (p.9): Figure S7: Nyquist plots of the temperature-dependent impedance data of Li5.7Zn0.15PS5Br including the fitting curves and the employed equivalent circuit model.
+  - fig_S8.png (p.9): Figure S8: Arrhenius plots for each composition of the Li5.5-2xZnxPS4.5Cl1.5 and Li6-2xZnxPS5Br substitution series showing the compositions follow Arrhenius behavior and the ionic conductivities decrease upon introducti
+  - fig_S9.png (p.10): Figure S9: Charge and discharge curves of cells using a) Li5.5PS4.5Cl1.5, b) Li5.3Zn0.1PS4.5Cl1.5, c) Li6PS5Br and d) Li5.8Zn0.1PS5Br as catholyte. The 1st, 2nd, 10th, 20th, 40th, 60th, 80thand 100th cycle are shown in e
+  - fig_S10.png (p.11): Figure S10: Nyquist plots including the corresponding fit and equivalent circuit model of the impedance data of a) a In/InLi|Li6PS5Br|NCM-83:Li6PS5Br, b) a In/InLi|Li6PS5Br|NCM-83:Li5.8Zn0.1PS5Br and c) a In/InLi|Li5.5PS
+  - fig_S11.png (p.11): Figure S11: Voltage hysteresis calculated from the difference in average charge and discharge voltages.
+  - fig_S12.png (p.12): Figure S12: a) Similar volume-weighted particle size distribution of the Li5.5PS4.5Cl1.5 and the Li5.3Zn0.1PS4.5Cl1.5 catholytes before cathode composite preparation as obtained by laser diffraction. b) The porosity of t
+  - fig_S13.png (p.13): Figure S13: Linear fits of R2+R3 obtained from the impedance data as a function of t0.5 for all cells tested at a) 3.5 V, b) 3.6 V, c) 3.8 V and d) 3.9 V vs. In/InLi. The error bars correspond to the standard deviation f
+  - fig_S14.png (p.13): Figure S14: Linear fits of R2+R3 obtained from the impedance data as a function of t for all cells tested a) 3.8 V and b) 3.9 V vs. In/InLi. The error bars correspond to the standard deviation from triplicate measurement
+  - fig_S15.png (p.14): Figure S15: Charge capacity of the fifth charge cycle for a) In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5PS4.5Cl1.5 half-cells and b) In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 half-cells. All half-cells have previous b
+  - fig_S16.png (p.14): Figure S16: Charge and discharge curves of In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5PS4.5Cl1.5 half-cells in the a) first cycle and b) 50th cycle and of In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 half-cells in the c)
+  - fig_S17.png (p.15): Figure S17: The evolution of R2+R3 as measure of the CEI resistance after charging extracted from impedance data is given for all cycling conditions in for In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5PS4.5Cl1.5 half- cells and f
+  - fig_S18.png (p.15): Figure S18: XPS spectra of the O 1s signals of cathode composites including Li5.5PS4.5Cl1.5 and Li5.3Zn0.1PS4.5Cl1.5 as catholyte before cycling and after cycling to a cutoff potential of 3.7 V or 3.8 V.
+  - fig_S19.png (p.16): Figure S19: XPS spectra of the Cl 2p signals of cathode composites including Li5.5PS4.5Cl1.5 and Li5.3Zn0.1PS4.5Cl1.5 as catholyte before cycling and after cycling to a cutoff potential of 3.7 V or 3.8 V.
+  - tab_S1.png (p.4): Table S1: Constraints used in the Rietveld refinements of Li5.5-2xZnxPS4.5Cl1.5. As the coordination geometry of lithium is similar for all Li+ positions, the displacement parameters were constrained to the same value. A
+  - tab_S2.png (p.4): Table S2: Constraints used in the Rietveld refinements of Li6-2xZnxPS5Br. As the coordination geometry of lithium is similar for all Li+ positions, the displacement parameters were constrained to the same value. Addition
+  - tab_S3.png (p.5): Table S3: Structural data of the nominal composition Li5.5PS4.5Cl1.5 at 297 K. Li5.5PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.81291(6) Å; LiCl 1.2 wt.% Rwp = 5.17%; GOF = 2.98; space group = F4!3m (No. 216) Atom Wycko
+  - tab_S4.png (p.5): Table S4: Structural data of the nominal composition Li5.4Zn0.05PS4.5Cl1.5 at 297 K. Li5.4Zn0.05PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.80568(5) Å; LiCl 1.2 wt.% Rwp = 5.12%; GOF = 3.58; space group = F4!3m (No. 216
+  - tab_S5.png (p.5): Table S5: Structural data of the nominal composition Li5.3Zn0.1PS4.5Cl1.5 at 297 K. Li5.3Zn0.1PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.79770(5) Å; LiCl 1.3 wt.% Rwp = 5.06%; GOF = 3.62; space group = F4!3m (No. 216) 
+  - tab_S6.png (p.6): Table S6: Structural data of the nominal composition Li5.2Zn0.15PS4.5Cl1.5 at 297 K. Li5.2Zn0.15PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.79237(5) Å; LiCl 0.9 wt.%; ZnS 1.1 wt% Rwp = 4.96%; GOF = 3.31; space group = F
+  - tab_S7.png (p.6): Table S7: Structural data for the nominal composition Li6PS5Br at 297 K. Li6PS5Br at 297 K Lattice parameter: a = 9.96572(5) Å; LiBr 0.7 wt.% Rwp = 4.53%; GOF = 2.91; space group = F4!3m (No. 216) Atom Wyckoff position X
+  - tab_S8.png (p.6): Table S8: Structural data for the nominal composition Li5.9Zn0.05PS5Br at 297 K. Li5.9Zn0.05PS5Br at 297 K Lattice parameter: a = 9.95641(6) Å; LiBr 1.5 wt.% Rwp = 4.65%; GOF = 2.99; space group = F4!3m (No. 216) Atom Wy
+  - tab_S9.png (p.7): Table S9: Structural data for the nominal composition Li5.8Zn0.1PS5Br at 297 K. Li5.8Zn0.1PS5Br at 297 K Lattice parameter: a = 9.95005(5) Å; LiBr 1.5 wt.% Rwp = 4.90%; GOF = 3.13; space group = F4!3m (No. 216) Atom Wyck
+  - tab_S10.png (p.7): Table S10: Structural data for the nominal composition Li5.7Zn0.15PS5Br at 297 K. Li5.7Zn0.15PS5Br at 297 K Lattice parameter: a = 9.94682(5) Å; LiBr 0.4 wt.% Rwp = 4.55%; GOF = 3.06; space group = F4!3m (No. 216) Atom W
+  - eq_1.png (p.10): Eq. (1), p.10740: R_CEI = (1/(S·σ̄_CEI))·sqrt[(V_m/(x·F²))·(σ̄_Li+·σ̄_e−/(σ̄_Li+ + σ̄_e−))·Δμ_Li]·√t = (1/(S·σ̄_CEI))·k·√t = k*·√t — Wagner 꼴 확산 지배 CEI 저항 성장 (이온이 전자보다 훨씬 빠르다는 가정).
+  - txt_p1_abstract.png (p.1): 초록 — 두 계열 · Zn 은 Li 자리 · σ 감소 · Ea 증가 · CEI 분해가 빨라짐
+  - txt_p3_synthesis_two_heat_routes.png (p.3): 합성 — Cl 계 450 °C 3 일 두 번 · 자연 냉각 / Br 계 550 °C 14 일 · 액체 질소 급랭
+  - txt_p4_pellet_eis_413mpa.png (p.4): 펠릿 — 300 mg · 등방 413 MPa 30 분 · 상대밀도 87–89 % · Au · 173–298 K
+  - txt_p4_cell_assembly_60mpa.png (p.4): 셀 — 70:30 / 65:35 · 등방 400 kN 기공률 시료 · 3 t 3 분 · ∼60 MPa
+  - txt_p6_solubility_zns_x015.png (p.6): 격자 선형 감소 · Cl 계 x 0.15 에서 ZnS → 녹는 한계 · Br 계는 한계 못 봄
+  - txt_p6_zn_only_on_t5.png (p.6): Li 자리 (T5 · T2 · T5a) · Zn 은 T5 에만 · P 자리 증거 없음 · R_mean
+  - txt_p7_sigma_ea_values.png (p.7): σ_RT 7.4(3) → 6.0(3) · 1.7(1) → 0.8(1) mS/cm · Ea 406 → 415 · 386 → 426 meV
+  - txt_p8_cycling_br_fading.png (p.8): 사이클 — Cl 계 Zn 이 조금 나쁨 · Br 계는 30 사이클 전부터 감소 (Zn 과 무치환을 견주지 않음)
+  - txt_p11_kstar_comparison.png (p.11): k*mean 3.5–3.7 V 에서 Zn 이 조금 큼 · ZnS 전자 전도 추측 · 3.8 · 3.9 V 는 오차 안
+  - txt_p12_zn2p_no_signal_zns_guess.png (p.12): Zn 2p 신호가 배정하기에 모자람 · ZnS 기반 산물은 '있을 수 있음' (추측)
+  - txt_p12_xps_38v_more_degradation.png (p.12): '두 양극액 모두 3.8 V 에서 산화 산물이 더 많다' — 무치환 막대 그림과 맞지 않는 문장
+  - txt_p12_conclusions.png (p.12): 결론 — '치환체를 쓰면 용량이 더 빨리 준다' (두 계열 묶음) · 의도한 개선은 없음
+## zhang2020_al_substitution_li6ps5br_argyrodite (30 pngs)
+  - fig_1.png (p.3): Fig. 1. (a) Schematic diagram of varies element substitution in argyrodite Li7PS6. (b) schematic of cations substituted Li on halogen-containing argyrodites. (The orange solid line is the attempt of this paper.).
+  - fig_2.png (p.3): Fig. 2. (a) X-ray diffraction patterns of Li6PS5Br, Li5.4M0.2PS5X (M = Al, B; X = Cl, Br) and Li5.2N0.2PS5X (N = Si, Ge; X = Cl, Br). (b) X-ray diffraction patterns of Li6–3xAlxPS5Br (x = 0.1, 0.15, 0.2, 0.25, 0.3) and L
+  - fig_3.png (p.4): Fig. 3. Rietveld refinement pattern of Li5.4Al0.2PS5Br at 298 K. The black points are experimentally measured data; the red part is the calculated intensities; the blue line is difference curve. The structure shown in th
+  - fig_4.png (p.4): Fig. 4. Jumps distance between the lithium positions (48h–24g–48h, doublet jump), intra-cage jumps (48h–48h), and inter-cage jumps in Li5.4Al0.2PS5Br.
+  - fig_5.png (p.5): Fig. 5. (a) Ionic conductivities at room temperature and the activation energy for the series samples of Li6–3xAlxPS5Br (x = 0, 0.1, 0.15, 0.2, 0.25, 0.3). (b) Arrhenius plot of the conductivities of Li6–3xAlxPS5Br (x = 
+  - fig_6.png (p.5): Fig. 6. (a) Cyclic voltammetry curve of Au/Li5.4Al0.2PS5Br/Li cell with a scan rate of 1 mV s−1 in the voltage window of −0.5 to 5 V. (b) Li/Li5.4Al0.2PS5Br/Li symmetric cell showing lithium cyclability at a current dens
+  - tab_1.png (p.4): Table 1. Crystallographic data for Li5.4Al0.2PS5Br from X-ray diffraction. Refined parameters are shown with uncertainty in brackets.
+  - fig_S1.png (p.2): Fig. S1. The Li5.55Al0.15PS5Br and Li5.25Al0.25PS5Br samples sintered at different temperatures.
+  - fig_S2.png (p.2): Fig. S2. Nyquist plots and Arrhenius plot of cold-pressed Li6PS5Br measured from 293 K to 373 K.
+  - fig_S3.png (p.3): Fig. S3. Nyquist plots of cold-pressed Li5.4Al0.2PS5Br powders measured between 301 K to 343 K.
+  - fig_S4.png (p.3): Fig. S4. Cyclic voltammogram for an Au/Li5.4Al0.2PS5Br/Li battery; voltage range from 2 to 4.5 V at a scan rate of 1 mV s–1.
+  - fig_S5.png (p.4): Fig. S5. Variation in discharge capacity versus charge–discharge cycle number at different C-rates
+  - tab_S1.png (p.4): Table S1. Ionic conductivities of the samples Li5.4M0.2PS5X (M = Al, B; X = Cl, Br) and Li5.2N0.2PS5X (N = Si, Ge; X = Cl, Br) were cold pressed at room temperature. Values obtained from fitting of impedance spectra.
+  - tab_S2.png (p.4): Table S2. Ionic conductivities of the samples Li6–3xAlxPS5Br (x = 0, 0.10, 0.15, 0.20, 0.25, 0.30) were cold pressed at room temperature. Values obtained from fitting of impedance spectra.
+  - tab_S3.png (p.5): Table S3. Activation energy of Li6–3xAlxPS5Br (x = 0, 0.1, 0.15, 0.2, 0.25, 0.3).
+  - tab_S4.png (p.5): Table S4. Ionic conductivity of samples Li5.55Al0.15PS5Br and Li5.25Al0.25PS5Br at different sintering temperatures.
+  - tab_S5.png (p.5): Table S5. Parameters of the fit for the impedance data of TiS2/Li5.4Al0.2PS5Br/Li all-solid-state cell before and after cycling.
+  - tab_S6.png (p.5): Table S6. Some related researches on Li-Argyrodite.
+  - txt_p1_abstract_three_times.png (p.1): 초록 — Al³⁺ 치환 Rietveld 확인 · 2.4×10⁻³ S cm⁻¹ · 거의 세 배 · inter-cage 단축
+  - txt_p2_synthesis_823k_10h.png (p.2): 합성 — 전구체 · ZrO₂ 볼 360 rpm 18 h · 300 MPa 펠릿 · 진공 봉입 · 823 K 10 h · x 목록
+  - txt_p2_xrd_rietveld_method.png (p.2): XRD · Rietveld 방법 — Cu Kα1 · 10–60° / 10–120° · GSAS
+  - txt_p2_electrochem_method.png (p.2): 전기화학 방법 — EIS 10 Hz–10 MHz 20 mV · 301–353 K · CV · 대칭 셀 · TiS₂ 셀
+  - txt_p3_si_ge_impurity.png (p.3): Cl 계 불순물 많음 · Si · Ge 는 Li 자리에 쉽게 못 들어간다
+  - txt_p3_al_solubility_limit.png (p.3): Al 고용 한계 — x > 0.2 에서 결정성 저하 · Al₂S₃ · x ≤ 0.2 는 거의 불순물 없음
+  - txt_p4_lattice_9978_10181.png (p.4): 격자 9.978 ↔ 10.181 Å · Al 자리 · 자리 무질서 안 바뀜
+  - txt_p4_jump_distance_mechanism.png (p.4): 도약 거리 기전 — doublet 길어짐 · intra · inter-cage 짧아짐
+  - txt_p4_sigma_wshape_450c.png (p.4): σ · Ea · W 꼴 · 450 °C 소결 1.41×10⁻³ · SI 그림 번호 어긋남
+  - txt_p5_li6ps5br_lit_cv_li.png (p.5): Li₆PS₅Br 0.9×10⁻³ · 0.20 eV 는 인용 [27] · CV · 대칭 셀 0.04 V
+  - txt_p6_cell_conclusion.png (p.6): TiS₂ 셀 235 → 210 mAh g⁻¹ · 결론 세 배
+  - txt_sip1_title_author.png (p.1): SI 표지 — 제목이 본문과 다름 · 저자 Fenglin Peng 표기
+## jung2026_sio2_cosubstitution_mechanical_argyrodite (6 pngs)
+  - fig_1.png (p.3): FIGURE 1 Structural analysis of solid electrolyte Li6 + x P1-x Six S5-2x O2x Cl. (a) Schematic illustration of the structure of Li6 + x P1-x Six S5-2x O2x Cl, (b) X-ray diffraction (XRD) patterns and (c) Nyquist plots of
+  - fig_2.png (p.4): FIGURE 2 Mechanical properties of solid electrolyte Li6 + x P1-x Six S5-2x O2x Cl. (a) Density functional theory-derived bulk modulus values for the Li6 PS5 Cl, Li6 Si0.25 P0.75 S5 Cl, Li6 PS4.75 O0.25 Cl, and Li6 Si0.25
+  - fig_3.png (p.5): FIGURE 3 Electrochemical performance of the cathodes with LPSCl and LPSiSOCl. Voltage profiles of the (a) 1st, (b) 200th, and (c) 500th cycles. (d) Cycling performance from the 2nd to the 500th cycles. Electrochemical im
+  - fig_4.png (p.6): FIGURE 4 Electrochemical performance of the cathodes under a low stack pressure of 7 MPa. Voltage profiles of the cathodes with (a) LPSCl and (b) LPSiSOCl, and (c) cycling performance for 100 cycles.
+  - fig_5.png (p.7): FIGURE 5 Ex situ SEM-EDS analysis of composite cathodes. Cross-sectional SEM images and EDS elemental maps of composite cathodes with (a) LPSCl and (b) LPSiSOCl before cycling, and after 500 cycles for (c) LPSCl and (d) 
+  - fig_6.png (p.8): FIGURE 6 Visualization of pore evolution and proposed cycling mechanism. 3D XRM images and corresponding pore-segmented reconstructions of the cathodes with (a) LPSCl and (b) LPSiSOCl after 50 cycles. (c,d) Schematic ill
+## liyaru_gaf3_codoping_argyrodite (35 pngs)
+  - fig_1.png (p.3): Fig. 1. Structural analysis of electrolytes. (A) XRD patterns of the synthesized Li5.5+2xP1−xGaxS4.5Cl1.5−3xF3x electrolytes (x = 0%, 2%, 4%, 6%, 8%, 10%). (B) XRD profiles and Rietveld refinement outcomes for the LPSC-4
+  - fig_2.png (p.4): Fig. 2. Electrochemical performance evaluation of LPSC and Li5.5+2xP1−xGaxS4.5Cl1.5−3xF3x electrolytes. (A) Arrhenius plots illustrating the temperature-dependent ionic conductivities of Li5.5+2xP1−xGaxS4.5Cl1.5−3xF3x wi
+  - fig_3.png (p.6): Fig. 3. Stability properties of electrolytes. CCD measurements for Li5.5+2xP1−xGaxS4.5Cl1.5−3xF3x of (A) x = 0 and (B) x = 4%. (C) EIS profiles during cycling of Li/LPSC-4%GaF/ Li symmetric cell. (D) Galvanostatic lithiu
+  - fig_4.png (p.7): Fig. 4. Pre- and post-cycling characterization and analysis of Li anode interface. The XPS spectra of (A) S 2p and (B) P 2p at the surface of Li/LPSC were collected after 200 h of cycling. The XPS spectra of (C) F 1s, (D
+  - fig_5.png (p.8): Fig. 5. Air stabilization properties of electrolytes. (A) Quantity of H2S gas generated from Li5.5+2xP1−xGaxS4.5Cl1.5−3xF3x electrolyte (x = 0%, 2%, 4%, 6%, 8%, 10%) SE after exposure to moisture air (30% relative humidi
+  - fig_6.png (p.9): Fig. 6. All-solid-state battery performances. (A) Diagram of the all-solid-state battery. Charge–discharge profiles of (B) NCM811/LPSC/Li and (C) NCM811/LPSC-4%GaF/Li cells at 0.2 C under 25 °C. (D) Cycling performances 
+  - fig_S1.png (p.7): Figure S1. XRD patterns and the corresponding Rietveld refinement results of LPSC.
+  - fig_S2.png (p.7): Figure S2. a) Raman spectra of as-prepared Li5.5+2xP1−xGaxS4.5Cl1.5−3xF3x (x = 2%, 4%, 6%,
+  - fig_S3.png (p.8): Figure S3. XPS spectra of a) Li 1s, b) Ga 3d, c) P 2p, d) Cl 2p for the LPSC-4%GaF SE.
+  - fig_S4.png (p.8): Figure S4. SEM images and corresponding EDS (P, S, and Cl) element mappings of LPSC.
+  - fig_S5.png (p.9): Figure S5. Nyquist plots of Li5.5+2xP1−xGaxS4.5Cl1.5−3xF3x electrolytes (x = 0%, 2%, 4%, 6%,
+  - fig_S6.png (p.9): Figure S6. Nyquist plots of a) Li5.5PS4.5Cl1.46F0.04 electrolyte and b) Li5.5P0.96Ga0.04S4.5Cl1.5
+  - fig_S7.png (p.10): Figure S7. a) The hopping pathways of 48h to 48h site for Li atom on LPSC SE (010) surface.
+  - fig_S8.png (p.10): Figure S8. Direct-current polarization curves of pristine LPSC, Ga-doped, F-doped and Ga-F
+  - fig_S10.png (p.11): Figure S10. The relation of critical current density (CCD) and electronic conductivity as a
+  - fig_S11.png (p.12): Figure S11. EIS profiles during cycling of Li/LPSC/Li symmetric cell.
+  - fig_S12.png (p.12): Figure S12. a) Li plating and stripping in Li/LPSC-4%GaF/Li symmetric cell at 1.0 mA cm−2
+  - fig_S13.png (p.13): Figure S13. The XPS spectra of a) Li 1s and b) Cl 2p at the surface of Li/LPSC were
+  - fig_S14.png (p.13): Figure S14. The XPS spectra of a) Li 1s and b) Cl 2p at the surface of Li/LPSC-4%GaF were
+  - fig_S15.png (p.14): Figure S15. The density of states (DOS) for a) Li2S, b) Li3P, c) LiCl, d) LiF.
+  - fig_S16.png (p.14): Figure S16. a) SEM images of pristine Li metal. b) SEM images of the Li metal surface of
+  - fig_S17.png (p.15): Figure S17. Rest time-resolved EIS profiles of a) Li/LPSC/Li and b) Li/LPSC-4%GaF/Li
+  - fig_S18.png (p.15): Figure S18. Adsorption free energies (∆Eads) of H2O on two Li sites (Li1−24g site, Li2−48h
+  - fig_S19.png (p.16): Figure S19. a) SEM images of the surface morphology of LiNi0.8Co0.1Mn0.1O2 particles, and
+  - fig_S20.png (p.16): Figure S20. The impedance spectra of a) NCM811/LPSC/Li and b) NCM811/LPSC-
+  - fig_S21.png (p.17): Figure. S21. SEM images of the Li/LPSC interface after a) 100 cycles, b) 200 cycles, and c)
+  - fig_S22.png (p.17): Figure S22. Charge–discharge profiles of NCM811/LPSC-4%GaF/Li cell at various rates.
+  - fig_S23.png (p.18): Figure S23. a) SEM images of the surface morphology of LiCoO2 particles. The
+  - fig_S24.png (p.18): Figure 24. Galvanostatic charge/discharge curves of a) LCO/LPSC/Li and b) LCO/LPSC-
+  - fig_S25.png (p.18): Figure S25. Cycling performances of LCO/LPSC/Li cell at 0.2 C under 25 °C.
+  - fig_S26.png (p.19): Figure S26. Rate performances of LCO/LPSC/Li and LCO/LPSC-4%GaF/Li cells with
+  - fig_S27.png (p.19): Figure S27. The initial charging/discharging curves of LCO/LPSC/Li ASSLMBs before and
+  - tab_S1.png (p.20): Table S1. Crystallographic data of LPSC and LPSC-4%GaF SEs. Compound Li6PS5Cl Li5.58P0.96Ga0.04S4.5Cl1.38F0.12
+  - tab_S2.png (p.21): Table S2. Rietveld analysis results for the XRD pattern of LPSC-4%GaF. Wyckoff
+  - tab_S3.png (p.22): Table S3. Electrochemical properties of Li5.58P0.96Ga0.04S4.5Cl1.38F0.12 compared with other
+## jang2023_zno_cosubstitution_argyrodite (15 pngs)
+  - fig_1.png (p.3): Fig. 1. (a, b) XRD patterns, (c) Laser-Raman spectra and (d) 7Li solid-state NMR analysis of prepared solid electrolyte (x = 0, 0.025, 0.05, 0.075, 0.1).
+  - fig_2.png (p.4): Fig. 2. XPS spectra of (a) P 2p, (b) S 2p region of Li6–2xZnxPS5−xOxCl (x = 0, 0.025) solid electrolyte. 3- derived from γ-Li3PS4. In­ terestingly, the peak at 82.0 ppm corresponds to a peak in which both PS4 Further, it
+  - fig_3.png (p.4): Fig. 3. FE-SEM images of (a) x = 0, (b) x = 0.025 for Li6–2xZnxPS5−xOxCl solid electrolyte. 4
+  - fig_4.png (p.5): Fig. 4. (a) Nyquist plots, (b) calculated ionic conductivity, (c) activation energy plot and (d) cyclic voltammetry for Li6–2xZnxPS5−xOxCl (x = 0, 0.025, 0.05, 0.075, 0.1) solid electrolytes.
+  - fig_5.png (p.6): Fig. 5. DC profiles of (a) x = 0, (b) x = 0.025 and (c) calculated critical current density for Li6–2xZnxPS5−xOxCl (x = 0, 0.025, 0.05, 0.075, 0.1) solid electrolytes.
+  - fig_6.png (p.7): Fig. 6. Long-term DC profiles of (a) x = 0 and (b) x = 0.025 with a fixed stripping/plating current density of 0.4 mA·cm−2 at room temperature for Li6–2xZnxPS5−xOxCl solid electrolytes.
+  - fig_7.png (p.7): Fig. 7. (a) Initial specific capacity charge/discharge curve, (b) cycle stability over 40 cycles, (c, d) Nyquist plots of (c) fresh cells and (d) cells after 40 cycles of Li/LPSCl/LNO- NCM811 and Li/LPSCl-0.025ZnO/LNO-NC
+  - fig_8.png (p.8): Fig. 8. (a) H2S gas generation, (b) Nyquist plots, (c) calculated ionic conductivity, (d) XRD patterns after expose to humid air for 30 min from the prepared solid electrolyte (0 ≤ x ≤ 0.1).
+  - fig_S1.png (p.None): Figure S1. 31P Solid-state NMR analysis of Li6-2xZnxPS5-xOxCl solid electrolyte.
+  - fig_S2.png (p.None): Figure S2. XPS spectra of (a) Li 1s, (b) Cl 2p, (c) Zn 2p region for Li6-2xZnxPS5-xOxCl (x = 0, 0.025) solid electrolyte.
+  - fig_S3.png (p.None): Figure S3. FE-SEM images of (a) & (b) Li6.8Zn0.1P2S7.9O0.1I (x = 0.1), (c) & (d) Li6.7Zn0.15P2S7.85O0.15I (x = 0.15), (e) & (f) Li6.6Zn0.2P2S7.8O0.2I (x = 0.2) solid electrolyte.  [⚠ 원문 캡션 그대로 — 조성이 본 논문 계열이 아니다]
+  - fig_S4.png (p.None): Figure S4. EDS mapping for (a) x = 0, (b) x = 0.025, (c) x = 0.05, (d) x = 0.075, and (e) x = 0.1 for Li6-2xZnxPS5-xOxCl solid electrolyte.
+  - fig_S5.png (p.None): Figure S5. Cyclic voltammetry of (a) x = 0.05, (b) x = 0.075, and (c) x = 0.1 for Li6-2xZnxPS5-xOxCl solid electrolyte.
+  - fig_S6.png (p.None): Figure S6. DC profiles of (a) x = 0.05, (b) x = 0.075 and (c) x = 0.1 for Li6-2xZnxPS5-xOxCl solid electrolyte at room temperature.
+  - fig_S7.png (p.None): Figure S7. XRD patterns after exposure to humid air for Li6-2xZnxPS5-xOxCl (x = 0.05, 0.075, 0.1) solid electrolyte.
+## li2024_inf3_argyrodite_ultrathin_film (40 pngs)
+  - fig_1.png (p.3): Figure 1. a) X-ray diﬀraction patterns of the as-prepared Li5.7+2xP1−xInxS4.7Cl1.3−3xF3x samples. b) XRD patterns and the corresponding Rietveld reﬁne- ment results of Li5.7+2xP1−xInxS4.7Cl1.3−3xF3x (x = 0.06). c) Crysta
+  - fig_2.png (p.4): Figure 2. a) Arrhenius plots as a function of temperature for diﬀerent dopant levels. b) Ionic conductivity and activation energy as a function of In and F concentration x at 25 °C. c) Direct-current polarization curves 
+  - fig_3.png (p.6): Figure 3. CCD tests for Li5.7+2xP1−xInxS4.7Cl1.3−3xF3x of a) x = 0 and b) x = 0.06. c) Comparison of the CCD value with other reported sulﬁde SEs. d) Galvanostatic Li plating/stripping on a Li symmetric cell using Li5.7+
+  - fig_4.png (p.7): Figure 4. a) Ionic conductivities of LPSC and LPSCInF before/after being soaked in various solvents. Simulation models of the b) LPSC and c) LPSCInF SE surface adsorbed toluene molecules. d) Raman patterns of LPSCInF and
+  - fig_5.png (p.9): Figure 5. Electrochemical characterization of the LCO/LPSCInF ﬁlm/Li ASSLBs at 25 °C. a) Schematic of the LPSCInF ﬁlm fabrication process. b) Galvanostatic charge/discharge curves at 0.1 C with diﬀerent cycles. c) Charge
+  - fig_6.png (p.10): Figure 6. Electrochemical characterization of the FeS2/LPSCInF ﬁlm/Li ASSLBs. a) Galvanostatic charge/discharge curves with diﬀerent cycles at 0.1 C and 60 °C with a mass loading of 5.0 mg cm−2. b) Rate capabilities and 
+  - fig_S1.png (p.None): Figure S1. Lattice parameters as a function of the InF3 concentration x for Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.02, 0.04, 0.06, 0.08, 0.1).
+  - fig_S2.png (p.None): Figure S2. XRD patterns of as-prepared Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.15).
+  - fig_S3.png (p.None): Figure S3. DFT models of the possibility of doping In and F on different sites. a) The atomic structure for the LPSC (100) surface model is constructed. b) All the possible doping sites for In (P-4b, Li-24g, and Li-48h s
+  - fig_S4.png (p.None): Figure S4. The calculated 𝐸𝑓 values for the a) In dopants located at different sites in the bulk LPSC and b) F dopants located at different sites in the optimized In doped LPSC.
+  - fig_S5.png (p.None): Figure S5. a-b) Raman spectra of Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.02, 0.04, 0.06, 0.08, 0.1). c) Raman In-S band at 310 cm−1 for Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.06) doping level.
+  - fig_S6.png (p.None): Figure S6. XPS spectra of a) Li 1s, b) In 3d, c) P 2p, and d) Cl 2p for the Li5.82P0.94In0.06S4.7Cl1.12F0.18 SEs.
+  - fig_S7.png (p.None): Figure S7. The Nyquist plots of Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.02, 0.04, 0.06, 0.08, 0.1, 0.15) at 25 ℃.
+  - fig_S8.png (p.None): Figure S8. The Nyquist plots of a) Li5.7PS4.7Cl1.24F0.06 and b) Li5.74P0.98In0.02S4.7Cl1.3 at 25 ℃.
+  - fig_S9.png (p.None): Figure S9. a) The hopping pathways of 48h to 48h site for Li atom on LPSC SE (010) surface. b) Diffusion energy barriers of Li atom on LPSC SE (010) surface.
+  - fig_S10.png (p.None): Figure S10. Critical current density (CCD) tests for Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.02, 0.04, 0.08, 0.1, 0.15). The Li/Li symmetric cell started at 0.1 mA cm−2 with a step-increased current density of 0.1 mA cm−2 
+  - fig_S11.png (p.None): Figure S11. The relation of critical current density (CCD) and electronic conductivity as a function of various InF3 co-substitution concentrations.
+  - fig_S12.png (p.None): Figure S12. Galvanostatic Li plating/stripping on a Li symmetric cell using Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0) SEs at 0.5 mA cm-2 and 25 ℃.
+  - fig_S13.png (p.None): Figure S13. Galvanostatic Li plating/stripping on a Li symmetric cell using Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.02) SEs at 0.5 mA cm−2 and 25 ℃.
+  - fig_S14.png (p.None): Figure S14. Galvanostatic Li plating/stripping on a Li symmetric cell using Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0.06) SEs at 1 mA cm−2 and 25 ℃.
+  - fig_S15.png (p.None): Figure S15. The impedance spectra of the a) Li/LPSC/Li and b) Li/LPSCInF/Li symmetric cell were measured at 25 ℃ with different times.
+  - fig_S16.png (p.None): Figure S16. a) SEM images of pristine Li metal. b) SEM images of Li metal surface after 50 h of cycling at 0.5 mA cm−2 in the Li/LPSCInF/Li and c) Li/LPSC/Li symmetric cell.
+  - fig_S17.png (p.None): Figure S17. The XPS spectra of a) Li 1s, b) P 2p, c) S 2p, and d) Cl 2p at the surface of Li5.82P0.94In0.06S4.7Cl1.12F0.18 were collected after 50 h of cycling with Li metal.
+  - fig_S18.png (p.None): Figure S18. The PDOS plots for a) Li2S, b) Li3P, c) LiCl, and d) LiF. The Fermi levels are set to be 0 eV (dark dash lines).
+  - fig_S19.png (p.None): Figure S19. a) The surface energies of Li-In alloy (100), (110) and (111) directions. b) Diffusion barriers on Li-In alloy (100) surface.
+  - fig_S20.png (p.None): Figure S20. The quantity of H2S gas generated from Li5.7+2xP1-xInxS4.7Cl1.3-3xF3x (x = 0, 0.02, 0.06, 0.10, 0.15) SEs after exposure to moisture air (30% relative humidity).
+  - fig_S21.png (p.None): Figure S21. The Arrhenius curves of LPSC and LPSCInF electrolytes before and after exposure to moisture air (30% relative humidity) for 10 min.
+  - fig_S22.png (p.None): Figure S22. Adsorption free energies () of H2O on two Li sites (Li1-24g site, Li2-48h site) of pristine LPSC, In-doped, F-doped, and In-F co-doped LPSC (001) surfaces.
+  - fig_S23.png (p.None): Figure S23. Nyquist plots of a) LPSCInF and b) LPSC before/after being soaked in various solvents at 25 ℃.
+  - fig_S24.png (p.None): Figure S24. a) Ead for various sites in the LPSC electrolyte with the representative O atom in ethyl acetate. b) The Ead values for representative P site in LPSC and LPSCInF with dichloromethane and ethyl acetate.
+  - fig_S25.png (p.None): Figure S25. a) XRD patterns and b) FT-IR spectra of LPSCInF powders and LPSCInF film.
+  - fig_S26.png (p.None): Figure S26. Optical photograph of LPSCInF film.
+  - fig_S27.png (p.None): Figure S27. a) Cross-sectional SEM image of LPSCInF film. b) Magnified cross-sectional SEM image of LPSCInF film, and the corresponding EDS element mappings of c) In and d) F.
+  - fig_S28.png (p.None): Figure S28. a) Nyquist plots of LPSCInF film at 25 ℃. b) Arrhenius plots of LPSCInF film.
+  - fig_S29.png (p.None): Figure S29. Galvanostatic Li plating/stripping on a Li symmetric cell using LPSCInF film at 0.5 mA cm−2 and 25 ℃.
+  - fig_S30.png (p.None): Figure S30. a) Direct-current polarization curves and b) current response at different voltages for LPSCInF-PIB film.
+  - fig_S31.png (p.None): Figure S31. a) SEM images of the surface morphology of LiCoO2 particles, and b) the corresponding EDS element mappings of Co. c) Magnified SEM image of the surface morphology of LiCoO2 particles.
+  - fig_S32.png (p.None): Figure S32. Long-term cycling performance at a rate of 0.5C and 25 ℃ for the ASSLBs with silicon anode (LCO loading: 1.8 mg·cm−2, N/P ratio = 1.2)
+  - fig_S33.png (p.None): Figure S33. a) SEM images of the surface morphology of FeS2 particles. The corresponding EDS element mappings of b) Fe and c) S elements.
+  - fig_S34.png (p.None): Figure S34. Electrochemical impedance spectroscopy of FeS2/LPSCInF film/Li cell at 2nd and 100th cycles at 25 ℃.
+## muy2025_li7ps6_dopant_engineering_conductivity (14 pngs)
+  - fig_1.png (p.2): Figure 1. Crystal structure of the cubic argyrodite of Li6PS5X, with the halide X sites forming a closed packed host lattice in which PS4 3 tetrahedra occupy the octahedral voids and half of the tetrahedral voids are fil
+  - fig_2.png (p.4): Figure 2. Concentrations of native defects in Li7PS6. The dominant defects in thermodynamic equilibrium are Li vacancies and interstitials. There is also a comparable concentration of electrons, suggesting that stoichiom
+  - fig_3.png (p.4): Figure 3. Concentrations of isovalent and aliovalent substitutions on the Li, P, and S sublattices in the Li7PS6 argyrodite. Chem. Mater. 2025, 37, 2395−2403 2398 https://doi.org/10.1021/acs.chemmater.4c01049
+  - fig_4.png (p.5): Figure 4. (a) Concentration of anion substitutions on S sites as a function of cation codopants. Generally speaking, the presence of cations as dopants does not affect the concentration of anion dopants in any significan
+  - fig_5.png (p.5): Figure 5. Ionic conductivity and activation energy landscape of Mg−Cl and Si−Cl codoped Li7PS6 argyrodite as computed using the DeePMD potential.60,63 The dashed lines correspond to the compositions with the same Li cont
+  - fig_6.png (p.6): Figure 6. Experimental ionic conductivity of Li in Mg-doped Argyrodite Li7−2x−yMgxPS6−yCly measured between −20 and 60 °C, showing good agreement with the computed results.
+  - fig_S1.png (p.2): FIG. S1. An example of the provenance graph generated by AiiDA-defects for a typical series of defect calculations showing the inputs (green box) and outputs of the calculations along all the intermediate steps. All the 
+  - fig_S2.png (p.2): FIG. S2. The benchmark of the accuracy of DeePMD models based on variations in the size of the embedding and fitting networks.
+  - fig_S3.png (p.3): FIG. S3. Comparison the forces and energies predicted by the DeePMD model with reference DFT calculations. The low RMSE of the DeePMD models make it reliable for large-scale molecular dynamics simulations with near-DFT a
+  - fig_S4.png (p.3): FIG. S4. Ionic conductivity landscape obtained from 3 DeePMD potentials which were trained on 3, 6 and 9 compositions respectively (shown as the blue dots in the upper panels). .
+  - fig_S5.png (p.4): FIG. S5. Comparison between the measured values of Cl occupancy on the octahedral and tetra- hedral sites (green) [1], and those used in the structural models in the MD simulations (red) .
+  - fig_S6.png (p.5): FIG. S6. Concentration of halide substitutions on various sulfur sites in cubic argyrodite Li7PS6. The concentration of F at equilibrium is very low compared to other halide substitutions, consistent with the absence of 
+  - fig_S7.png (p.5): FIG. S7. a) Lattice constant of Li6PS5Cl obtained from MD simulations in the NPT ensemble using DeePMD models trained on DFT data with various dispersion corrections and exchange- correlation functionals. b) The relative
+  - fig_S8.png (p.6): (SI 원문에 캡션이 없다 — 이 항목의 설명은 우리 digest 의 판독이다) FIG. S8. 두 조성(a),(b)의 확산계수 아레니우스: 파란 점 5개 = 생산 온도 1250/1000/833/714/625 K, 주황 점 2개 = 직접 계산한 400 K·300 K 검증점, 점선 = 파란 5점 아레니우스 적합의 외삽. ⚠ 조성이 명시돼 있지 않고 y축(Diffusivity)에 단위가 없다.
+## choi2025_silver_exsolution_argyrodite_anode_free (31 pngs)
+  - fig_1.png (p.2): Fig. 1 | Ag exsolution-induced Li plating mechanism and Li6-xAgxPS5Cl SEs. a Schematic of the proposed Li plating mechanism involving Ag exsolution along grain boundaries and in pores. b Crystal structure in which the Li
+  - fig_2.png (p.4): Fig. 2 | Ag exsolution from the Ag-doped Li-argyrodite SE. a Schematic illustration of the two half-cell configurations paired with Li metal. b Initial galvanostatic discharge profiles of the cells shown in (a) when scan
+  - fig_3.png (p.5): Fig. 3 | Cell performance with the SE bilayer. a Coulombic efficiency (CE) of Li|Li6PS5Cl0.5Br0.5 | Li6-xAgxPS5Cl | SUS half-cells at 60 °C (x = 0, 0.2, 0.4, and 0.6). b Critical current density measurement of the Li|Li6
+  - fig_4.png (p.6): Fig. 4 | Computational simulations of Ag exsolution. a AIMD-simulated Li ion distribution map (gray) of the equal probability density over 400 ps, along with the Ag+ diffusion trajectory (blue) spotted at every 100 fs fo
+  - fig_S1.png (p.2): Supplementary Fig. 1. Synthesis of the solid electrolytes. a) Schematic of the synthesis process and digital photographs of the synthesized b) Li6PS5Cl and c) Li5.4Ag0.6PS5Cl powders.
+  - fig_S2.png (p.3): Supplementary Fig. 2. Morphologies of the solid electrolytes. Scanning electron microscopy (SEM) images and elemental mapping of the Li6-xAgxPS5Cl powders. a) x = 0, b) x = 0.2, c) x = 0.4, d) x =0.6. Scale bar = 10 μm.
+  - fig_S3.png (p.4): Supplementary Fig. 3. Crystal structure of Li5.25Ag0.75PS5Cl. The (311) and (222) planes are highlighted.
+  - fig_S4.png (p.5): Supplementary Fig. 4. XRD patterns of Li3PS4 and Li2.9Ag0.1PS4 solid electrolytes. a) Full-range and b) magnified view in the 2θ = 28 – 30° region.
+  - fig_S5.png (p.6): Supplementary Fig. 5. Structural Analysis of Li6-xAgxPS5Cl via Rietveld Refinement. a) Li6PS5Cl, b) Li5.8Ag0.2PS5Cl, c) Li5.6Ag0.4PS5Cl, and d) Li5.4Ag0.6PS5Cl. Measured data = red circles, calculated pattern = black lin
+  - fig_S6.png (p.7): Supplementary Fig. 6. XPS analysis of Li6-xAgxPS5Cl (x = 0, 0.2, 0.4, 0.6). a) Ag 3d, b) S 2p, and c) P 2p.
+  - fig_S7.png (p.8): Supplementary Fig. 7. Electrochemical characterization of Li6-xAgxPS5Cl (x = 0, 0.2, 0.4, 0.6). a) Nyquist plots of the AC-impedance spectra and b) DC polarization curves. The cells were rested at open-circuit voltage fo
+  - fig_S8.png (p.9): Supplementary Fig. 8. Arrhenius plots of Li6-xAgxPS5Cl (x = 0, 0.2, 0.4, 0.6). The temperature range was from 288 to 353 K.
+  - fig_S9.png (p.11): Supplementary Fig. 9. Electrochemical stability calculation. Thermodynamically preferred decomposition reactions of the Li6PS5Cl, Li5.75Ag0.25PS5Cl, Li5.5Ag0.5PS5Cl, Li5.25Ag0.75PS5Cl, and Ag6PS5Cl solid electrolytes wit
+  - fig_S10.png (p.12): Supplementary Fig. 10. Electrochemical analysis of the Li6-xAgxPS5Cl (x = 0.2, 0.4, 0.6) electrodes. a) DC polarization measurements after discharging to 1.2 V and b) AC impedance measurements in the Li|Li6PS5Cl0.5Br0.5|
+  - fig_S11.png (p.14): Supplementary Fig. 11. DC polarization measurements of the Li6-xAgxPS5Cl (x = 0.2, 0.4, 0.6) layers. The purpose of the measurements was to evaluate the electronic conductivity after discharging to 1.2 V. The electronic 
+  - fig_S12.png (p.15): Supplementary Fig. 12. Reversibility of Li plating over cycling. Potential profiles of the Li| Li6PS5Cl0.5Br0.5|Li5.4Ag0.6PS5Cl |SUS half-cells. The current density and areal capacity are 1.0 mA cm−2 and 1.0 mAh cm−2, re
+  - fig_S13.png (p.16): Supplementary Fig. 13. Li|Li6PS5Cl0.5Br0.5|Li5.4Ag0.6PS5Cl|SUS half-cell test. a) CEs and b) potential profiles at 1.0 mA cm–2 with a plating capacity of 5.0 mAh cm–2. The operating temperature was 60 °C.
+  - fig_S14.png (p.17): Supplementary Fig. 14. Li|Li6PS5Cl0.5Br0.5| Li5.4Ag0.6PS5Cl|SUS half-cell test. a) CEs and b) initial potential profile at 1.0 mA cm–1 with a plating capacity of 1.0 mAh cm–1. The evaluation temperature was 30 °C.
+  - fig_S15.png (p.18): Supplementary Fig. 15. Comparison of Li6PS5Cl-Ag composite and Li5.4Ag0.6PS5Cl electrodes. SEM-EDS images of the a) Li6PS5Cl-Ag composite and b) Li5.4Ag0.6PS5Cl electrodes prepared using the slurry-based coating process.
+  - fig_S16.png (p.19): Supplementary Fig. 16. Cross-sectional analysis. SEM-EDS images of the cell with the Li5.4Ag0.6PS5Cl layer after discharging for 1 minute (0.016 mAh cm–2). The current density was fixed at 1.0 mA cm–2 and the operation t
+  - fig_S17.png (p.20): Supplementary Fig. 17. Cross-sectional analysis. SEM-EDS images of the cell with the Li6PS5Cl0.5Br0.5|Li6PS5Cl bilayer after Li plating at 5.0 mAh cm–2. The current density was fixed at 1.0 mA cm–2 and the operation temp
+  - fig_S18.png (p.21): Supplementary Fig. 18. Cross-sectional analysis. Cross-sectional SEM images of the cells with a) Li6PS5Cl0.5Br0.5|Li6PS5Cl and b) Li6PS5Cl0.5Br0.5|Li5.4Ag0.6PS5Cl bilayers after Li plating of 5.0 mAh cm–2. The current de
+  - fig_S19.png (p.22): Supplementary Fig. 19. Cross-sectional SEM image of the pouch-type full-cell before cycling. Scale bar = 20 μm.
+  - fig_S20.png (p.23): Supplementary Fig. 20. Electrochemical performance of pouch-type initially anode-free ASSB cell with the Li5.4Ag0.6PS5Cl layer when operated at 0.7 mA cm–2 (0.1 C) and 30 °C under 2.0 MPa. a) Initial potential profile an
+  - fig_S21.png (p.24): Supplementary Fig. 21. Ex situ analysis of the pouch-type initially anode-free ASSB cell. a) Digital photograph of the disassembled cell and b) SEM-EDS image of the plated Li metal in the 50% state of discharge in the fi
+  - fig_S22.png (p.25): Supplementary Fig. 22. Atomic diffusion properties in the Li5.25Ag0.75PS5Cl. Mean squared displacement plots of Li, Ag, P, S, and Cl in the Li5.25Ag0.75PS5Cl over a 400 ps AIMD simulation at 1000 K.
+  - fig_S23.png (p.26): Supplementary Fig. 23. Atomic structures of simulated grain boundaries. Relaxed structures of tilt grain boundaries (a) Σ3[110]/(111) and (b) Σ5[100]/(210), the grain boundary systems investigated in this study.
+  - tab_S1.png (p.27): Supplementary Table 1. Energy above the convex hull of Cu, K, Na, Mg, and Zn substituted Li6PS5Cl solid electrolytes.
+  - tab_S2.png (p.28): Supplementary Table 2. Specification and performance comparison of Li₆PS₅Cl-based initially anode-free all-solid-state battery (ASSB) pouch cells.
+  - tab_S3.png (p.29): Supplementary Table 3. Energy density evaluation. Cell specifications for calculating the energy density of the fabricated pouch cell (excluding the packing materials).
+  - fig_S9_p10.png (p.10): Supplementary Fig. 9 (first half, SI p.10 — the caption is on p.11) — thermodynamically preferred decomposition reactions vs voltage (V vs Li/Li+) for Li6PS5Cl, Li5.75Ag0.25PS5Cl and Li5.5Ag0.5PS5Cl; blue-shaded rows = p
+## wang2025_electronic_localization_yo_argyrodite (35 pngs)
+  - fig_1.png (p.3): Figure 1. Structural properties of LPSC and LPSC-YO electrolytes. a) XRD Rietveld reﬁnement results of LPSC-YO. b) Neutron reﬁnement results of LPSC-YO. c) Crystal structure model of LPSC-YO electrolyte. d) XRD and e) Ra
+  - fig_2.png (p.4): Figure 2. a) Nyquist plots of Li6+2xP1-xYxS5-1.5xO1.5xCl (x = 0, 0.02, 0.05, 0.08, 0.1). b) Arrhenius plots of the temperature-dependent ionic conductivities of Li6+2xP1-xYxS5-1.5xO1.5xCl electrolytes with diﬀerent dopin
+  - fig_3.png (p.6): Figure 3. Interfacial stability of LPSC and LPSC-YO with Li metal. Critical current density of a) Li/LPSC/Li and b) Li/LPSC-YO/Li. c) Galvanostatic cycling performance of Li/LPSC/Li and Li/LPSC-YO/Li at 0.1 mA cm−2. d) G
+  - fig_4.png (p.7): Figure 4. Analysis of interfacial reaction. XPS depth proﬁling measurement for the Li/LPSC interface and Li/LPSC-YO interface after cycles: a) S 2p, b) P 2p, and c) O 1s. d–f) Time-of-ﬂight secondary ion mass spectrometr
+  - fig_5.png (p.8): Figure 5. Mechanisms of interface stability based on DFT calculations. Atomic structure of a) Li/LPSC and b) Li/LPSC-YO after interfacial reaction. The electron localization function of c) LPSC and d) LPSC-YO. e) Partial
+  - fig_6.png (p.9): Figure 6. Electrochemical performances of ASSLBs. a) Cycling performance comparison of the LCO/Li cells with LPSC and LPSC-YO electrolytes at 0.1 C. b) Rate performance of LCO/Li-In cells at various rates. c) Charging/di
+  - fig_S1.png (p.5): Figure S1. The refinement results of the XRD of LPSC electrolyte.
+  - fig_S2.png (p.6): Figure S2. The refinement results of the neutron powder diffraction (NPD) of LPSC electrolyte.
+  - fig_S3.png (p.7): Figure S3. DFT models of the possibility of doping Y on different sites and corresponding formation energies. a) The optimized structure of Y and O substitution of P and S in the LPSC cell. b) The optimized structure of 
+  - fig_S4.png (p.8): Figure S4. XPS spectra of a) Li 1s, b) P 2p, c) S 2p, and d) Cl 2p in LPSC.
+  - fig_S5.png (p.9): Figure S5. XPS spectra of a) Li 1s and b) Cl 2p.
+  - fig_S6.png (p.10): Figure S6. SEM image and the corresponding elemental EDS mappings of LPSC and LPSC-YO electrolytes.
+  - fig_S7.png (p.11): Figure S7. HRTEM dark-field image and elemental EDS (P, Y, S, Cl and O) mappings of LPSC- YO.
+  - fig_S8.png (p.12): Figure S8. Nyquist plots of Li6+2xP1-xYxS5-1.5xO1.5xCl (x = 0, 0.02, 0.05, 0.08, 0.1) as a function of with temperature (25 oC - 60 oC).
+  - fig_S9.png (p.13): Figure S9. Chronoamperometric measurement of LPSC at different voltages.
+  - fig_S10.png (p.14): Figure S10. Chronoamperometric measurement of LPSC-YO at different voltages.
+  - fig_S11.png (p.15): Figure S11. BVSE analysis of a) LPSC and b) LPSC-YO.
+  - fig_S12.png (p.16): Figure S12. The adsorption energy of water molecules on different units. The ΔEad calculation of the PS4 unit end surface as an example: ΔEPS4 ad = EPS3O+H2O – Esurface – EH2O Where Esurface is the energy of surface stru
+  - fig_S13.png (p.17): Figure S13. Illustration of the difficulty of the reaction between PS4, PS3O and YS4 tetrahedron with H2O based on DFT calculation. ΔEhy of the end surfaces of PS4, PS3O and YS4 units are calculated by the following reac
+  - fig_S14.png (p.18): Figure S14. Nyquist plots of the Li symmetric cell with LPSC-YO electrolyte as a function of storage time at room temperature.
+  - fig_S15.png (p.19): Figure S15. Galvanostatic cycling performance of Li/LPSC/Li at 0.5 mA cm-2.
+  - fig_S16.png (p.20): Figure S16. Cycling performance of a) Cu/LPSC-YO/Li and b) Cu/LPSC/Li cells.
+  - fig_S17.png (p.21): Figure S17. The relative proportions of Li3P on the surfaces of a) Li/LPSC-YO, b) Li/LPSC and Li2S at the surfaces of c) Li/LPSC-YO, d) Li/LPSC after cycles.
+  - fig_S18.png (p.22): Figure S18. a-b) Time-of-flight secondary ion mass spectrometry (TOF-SIMS) analysis of LiS-, Li2P- second ion fragments on the cycled Li/LPSC surface.
+  - fig_S19.png (p.23): Figure S19. Atomic structure of a) Li/LPSC and b) Li/LPSC-YO before interfacial reaction.
+  - fig_S20.png (p.24): Figure S20. Cycling performance of the cell with LPSC-YO at 0.1 C.
+  - fig_S21.png (p.25): Figure S21. Cycling performance of the cell with LPSC-YO at 0.2 C.
+  - fig_S22.png (p.26): Figure S22. Shear and puncture tests of pouch battery with LPSC-YO based on the dry process.
+  - tab_S1.png (p.27): Table S1. Crystallographic data (lattice parameters, atomic coordinates, and occupancy) of Li6.1P0.95Y0.05S4.925O0.075Cl (x = 0, space group = F-43m) obtained from Rietveld refinement of X-ray diffraction data.
+  - tab_S2.png (p.28): Table S2. Crystallographic data (lattice parameters, atomic coordinates, and occupancy) of Li6.1P0.95Y0.05S4.925O0.075Cl (space group = F-43m) obtained from Rietveld refinement of X-ray diffraction data.
+  - tab_S3.png (p.29): Table S3. Crystallographic parameters of Li6PS5Cl obtained from refinement results of the neutron powder diffraction (NPD).
+  - tab_S4.png (p.30): Table S4. Crystallographic parameters of Li6.1P0.95Y0.05S4.925O0.075Cl obtained from refinement results of the neutron powder diffraction (NPD).
+  - tab_S5.png (p.31): Table S5. Quantitative data of ICP tests for Li6.1P0.95Y0.05S4.925O0.075Cl.
+  - tab_S6.png (p.32): Table S6. Comparison of critical current density (CCD) and cycling stability of Li-Li symmetrical cells between our work and recent publications. Cycling current Critical current density (mA cm- Name of SSE Reference den
+  - tab_S7.png (p.33): Table S7. Summary of the sulfide electrolyte-based all-solid-state Li metal batteries performance. Cycling stability (current density/cycle Battery configuration (anode/electrolyte/cathode) Reference number/ capacity ret
+## yang2025_lao_dualdoping_argyrodite_lacl3 (5 pngs)
+  - fig_1.png (p.3): Fig. 1. (a) XRD patterns of the prepared Li5.5+2xP1-xLaxS4.5-1.5xO1.5xCl1.5 electrolytes (x = 0.02, 0.04, 0.05, and 0.10). (b) XRD refinement and (c) crystal structural of the LPSC-La0.04 material. SEM images of the prep
+  - fig_2.png (p.4): Fig. 2. (a) The quantity of H2S produced by the obtained materials at a testing humidity of 50–55 % and ambient temperature within 30 min. (b) XRD patterns of LPSC and LPSC-La0.04 after 30 min at RH = 50–55 %. (c) Electr
+  - fig_3.png (p.6): Fig. 3. Critical current densities (CCD) of (a) Li/LPSC/Li, (b) Li/LPSC-La0.02/Li, (c) Li/LPSC-La0.04/Li, (d) Li/LPSC-La0.05/Li and (e) Li/LPSC-La0.10/Li. (f) CCD summary of these electrolytes. (g) Galvanostatic lithium 
+  - fig_4.png (p.7): Fig. 4. (a) Cycling performances of the ZrO2@NCM955/LPSC/Li-In and ZrO2@NCM955/LPSC-La0.04/Li-In ASSLMBs at C. (b) Nyquist plots of ZrO2@NCM955/ LPSC/Li-In and ZrO2@NCM955/LPSC-La0.04/Li-In after 100 cycles at 1C. (c) Th
+  - fig_5.png (p.9): Fig. 5. Distribution of relaxation time (DRT) analysis conducted for the assembled batteries, including (a, b) ZrO2@NCM955/LPSC/Li-In and (c, d) ZrO2@NCM955/ LPSC-La0.04/Li-In, under various states of charge (SOC) and di
+## xu2026_ndo_codoping_argyrodite (12 pngs)
+  - fig_1.png (p.2): Fig. 1. Synthesis and electrochemical characterizations of Li5.3+2xP1-xNdxS4.3–1.5xO1.5xCl1.7 (x = 0, 0.025, 0.05, 0.075, 0.1) SSEs. a) Schematic synthesis of sulfide SSEs by conventional solid-phase reaction methods. b)
+  - fig_2.png (p.3): Fig. 2. a) XRD patterns of Li5.3+2xP1-xNdxS4.3–1.5xO1.5xCl1.7 electrolytes with detail comparison graph. b) Raman spectra of Li5.3+2xP1-xNdxS4.3–1.5xO1.5xCl1.7 elec­ trolytes with detail comparison. c)The XPS spectra of 
+  - fig_3.png (p.5): Fig. 3. Interfacial stability of LPSC and LPSC-NdO with Li metal. CCD of a) Li/LPSC/Li and b) Li/LPSC-NdO/Li. c) Galvanostatic cycling performance of Li/LPSC/Li and Li/LPSC-NdO/Li at 1 mA cm−2. e) and f) Enlarged view of
+  - fig_4.png (p.6): Fig. 4. Air Stability of LPSC and LPSC-NdO. a) H2S evolution curves of LPSC and LPSC-NdO upon exposure to air with 30% relative humidity for various durations. b) Electrochemical impedance spectra of the two electrolytes
+  - fig_5.png (p.7): Fig. 5. Electrochemical performance of all-solid-state batteries. a–c) Rate capability and corresponding charge–discharge profiles of LCO/LPSC-NdO/Li and LCO/ LPSC/Li cells. d–g) Long-term cycling performance and evoluti
+  - fig_6.png (p.8): Fig. 6. Electrochemical performance of all-solid-state batteries. a) Rate capability of Ni90/LPSC-NdO/Li and Ni90/LPSC/Li cells at various C-rates. b) Charge- discharge voltage profiles of the Ni90/LPSC-NdO/Li cell. c) C
+  - fig_7.png (p.9): Fig. 7. Analysis of interfacial reaction. XPS spectra of the cycled interfaces between lithium anodes and LPSC/LPSC-NdO electrolytes: a) S 2p, b) P 2p, c) Cl 2p, and d) O 1 s and Nd 3d. e) Morphologies of lithium anodes 
+  - fig_S1.png (p.3): Figure S1. SEM images for a) x=0.05,b) x=0.075 and c) x=0.1 electrolytes with corresponding EDS mappings of P, S, Cl, Nd, O.
+  - fig_S2.png (p.4): Figure S2. The XPS spectra of the LPSC electrolyte prior to cycling:a) S 2p, b) P 2p and c) Cl 2p
+  - fig_S3.png (p.4): Figure S3. CCD of a) Li/x=0.05/Li , b)Li/x=0.075/Li and c) Li/ x=0.1/Li.
+  - fig_S4.png (p.5): Figure S4. Comparison of the ionic conductivities of the two electrolytes before and after 12 hours of exposure in a dry room (dew point: -30 °C)
+  - tab_S1.png (p.1): Table S1. Comparison of the sulfide solid-state electrolyte performance
+## ma2024_sb_doping_lpsc_conductivity (6 pngs)
+  - fig_1.png (p.3): Fig. 1 (a) Schematic diagram of the optimized synthesis process of LPSC-x (0 # x # 0.1) electrolytes; (b) X-ray diﬀraction patterns of LPSC-x (0 # x # 0.1) electrolytes; (c) is the enlarged view of (b) in the 2q range of
+  - fig_2.png (p.4): Fig. 2 (a) Arrhenius plots of the measured Li-ion conductivity of LPSC-x (0.0 # x # 0.1) electrolytes; (b) ionic conductivities (30 °C) and activation energies against various substitution percentages; the Li+ diﬀusion b
+  - fig_3.png (p.5): Fig. 3 The electrochemical performance of Li/SSEs/Li symmetric cells at 30 °C. Critical current density tests of the (a) Li/LPSC-0/Li cell and (b) Li/ LPSC-0.05/Li cell at ambient temperature; (c) voltage proﬁles and (d)
+  - fig_4.png (p.7): Fig. 4 The comparative (a) Li 1s and (b) S 2p XPS spectra of Li symmetric cells at Li/LPSC-0 and Li/LPSC-0.05 interfaces before and after galvanostatic cycling for 96 h at 0.1 mA cm−2; (c) illustration of the deteriorati
+  - fig_5.png (p.8): Fig. 5 Electrochemical performance of the NCM811@Li2O/LPSC-0.05/Li batteries cycling in the range of 2.6 to 4.4 V (vs. Li/Li+) at 30 °C (1C = 170 mA g−1). (a) Galvanostatic charge/discharge proﬁles at 0.1C; (b) cycling p
+  - fig_6.png (p.9): Fig. 6 (a) The quantity of H2S produced from LPSC-0, LPSC-0.05 and LSSSI samples when exposed in humid air (∼28% RH, 25 °C); the comparison of the overall performance of LPSC-0 and LPSC-0.05 electrolytes after air exposu
+## wu2026_ta_argyrodite_selfpassivating (39 pngs)
+  - fig_1.png (p.2): Figure 1. Design of solid-state electrolytes (SSEs) with high conductivity and self-passivating stability. a) Schematic of anionic and cationic frameworks in the crystal structure of Li7PS6 and enhanced Li-ion conductivi
+  - fig_2.png (p.4): Figure 2. Composition screening of Li5.5P1−xTaxS4.5Cl0.75Br0.75. a) Band gaps of Li5.5PS4.5Cl0.75Br0.75 and LiyP0.9M0.1S4.5Cl0.75Br0.75 (M represents substituted metal element) electrolytes with diﬀerent cation substitut
+  - fig_3.png (p.5): Figure 3. Exploration of crystal structure and ionic transport in Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75. a) Rietveld reﬁnement pattern of Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75. b) Wavelet-transformed EXAFS contour plots of Li5.5P0
+  - fig_4.png (p.7): Figure 4. Interfacial stabilization between Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 and electrodes. a) CV curves for the ﬁrst three cycles of Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 with a scanning rate of 0.1 mV s−1. b) Schematic of 
+  - fig_5.png (p.9): Figure 5. Investigation of Li/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 interfacial stability. a) Galvanostatic Li+ plating/stripping proﬁles of the symmetric Li/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75/Li cell at 0.5 mA cm−2 and 0.5 mAh
+  - fig_6.png (p.10): Figure 6. Electrochemical performances of all-solid-state batteries. a) Cycling performance of the NCM811/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75/Li battery at 0.2C and b) corresponding charge/discharge curves at diﬀerent cycle
+  - fig_S1.png (p.5): Figure S1. Schematic preparation of Li5.5PS4.5Cl1.5-xBrx electrolyte.
+  - fig_S2.png (p.6): Figure S2. (a) XRD pattern and (b) Raman shift of Li5.5PS4.5Cl1.5-xBrx electrolytes. (c) Schematic of crystal structure and atomic occupation of Li5.5PS4.5Cl1.5-xBrx electrolytes.
+  - fig_S3.png (p.7): Figure S3. (a) Nyquist plots of Li5.5PS4.5Cl1.5-xBrx electrolytes. (b) Correlation between ionic conductivity and configurational entropy of Li5.5PS4.5Cl1.5-xBrx.
+  - fig_S4.png (p.8): Figure S4. SEM image and corresponding EDS mappings of the optimal Li5.5PS4.5Cl0.75Br0.75 electrolyte.
+  - fig_S5.png (p.9): Figure S5. DFT-calculated energy band structures of LiyP0.9M0.1S4.5Cl0.75Br0.75 (where M denotes the substituted metal element) electrolytes.
+  - fig_S6.png (p.10): Figure S6. Nyquist plots of the Li5.5P1-xTaxS4.5Cl0.75Br0.75 electrolytes.
+  - fig_S7.png (p.11): Figure S7. (a-f) Nyquist plots of the Li5.5P1-xTaxS4.5Cl0.75Br0.75 electrolytes with x values of 0 (a), 0.02 (b), 0.04 (c), 0.06 (d), 0.08 (e) and 0.1 (f) at the temperatures ranging from 30 oC to 80 oC.
+  - fig_S8.png (p.12): Figure S8. Rietveld refinement pattern of the Li5.5PS4.5Cl0.75Br0.75 electrolyte.
+  - fig_S9.png (p.13): Figure S9. (a) Normalized Ta L3-edge XANES spectra of Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 and reference samples (Ta foil and TaCl5). The inset is an enlarged view of the prepeak. (b) FT of the EXAFS spectra in R-space.
+  - fig_S10.png (p.14): Figure S10. Electrostatic potential between P and S in Li5.5PS4.5Cl0.75Br0.75 electrolyte, and between Ta and S in Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 electrolyte.
+  - fig_S11.png (p.15): Figure S11. COHP analysis of P-S (a), Ta-S (b), Li-S (P) (c), and Li-S (Ta) (d) bonds.
+  - fig_S12.png (p.16): Figure S12. Crystal structures of (a) Li5.5PS4.5Cl0.75Br0.75 and (b) Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 optimized by DFT calculations. (c) Comparison of unit-cell volume between Li5.5PS4.5Cl0.75Br0.75 and Li5.5P0.94Ta0.06S
+  - fig_S13.png (p.17): Figure S13. (a) Direct-current polarization curves of Li5.5PS4.5Cl0.75Br0.75 and Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75. (b) Comparison of band gap and electronic conductivity between Li5.5PS4.5Cl0.75Br0.75 and Li5.5P0.94Ta0.0
+  - fig_S14.png (p.18): Figure S14. XPS spectra showing the binding energies of Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 at the pristine state and after cycling. (a) Cl 2p region. (b) Br 3d region.
+  - fig_S17.png (p.21): Figure S17. (a) Galvanostatic Li+ plating/stripping profiles of the symmetric Li/Li5.5PS4.5Cl0.75Br0.75/Li cell at 0.5 mA cm-2 and 0.5 mAh cm-2. (b-d) Nyquist plots and corresponding DRT analyses of Li/Li5.5PS4.5Cl0.75Br
+  - fig_S18.png (p.22): Figure S18. Critical current density (CCD) of the Li/Li5.5PS4.5Cl0.75Br0.75/Li cell. The charge/discharge time at each current density was set to 1h.
+  - fig_S19.png (p.23): Figure S19. 3D XR-CT reconstructed images of the symmetric Li/Li5.5PS4.5Cl0.75Br0.75/Li cell after cycling.
+  - fig_S20.png (p.24): Figure S20. Cross-sectional SEM images and corresponding EDS images of Li-Li5.5PS4.5Cl0.75Br0.75 at the pristine state and after cycling.
+  - fig_S22.png (p.26): Figure S22. COMSOL Multiphysics simulation of electric potential and Li concentration at the Li/Li5.5PS4.5Cl0.75Br0.75 interface over time evolution in working batteries.
+  - fig_S23.png (p.27): Figure S23. (a) Rate performance and (b) corresponding charge/discharge curves of the NCM811/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75/Li battery at various rates ranging from 0.1 to 2.0C.
+  - fig_S24.png (p.28): Figure S24. Schematic diagram of dry film preparation process.
+  - fig_S25.png (p.29): Figure S25. Optical and corresponding SEM images of the self-supporting cathode, electrolyte, and anode films prepared via dry-process technology.
+  - fig_S26.png (p.30): Figure S26. Cross-sectional SEM image and corresponding EDS mappings of the NCM811/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75/Graphite pouch cell.
+  - tab_S1.png (p.31): Table S1. Rietveld refinement data of the Li5.5PS4.5Cl1.5 electrolyte. Atom Fractional Coordinates Wyckoff site Occ. Uiso (Å2) x y z Li1 0.18265 0.18265 -0.01383 48h 0.3769 0.01453 Li2 0.02561 0.25 0.25 24g 0.17 0.0308 P
+  - tab_S2.png (p.31): Table S2. Rietveld refinement data of the Li5.5PS4.5Cl1.25Br0.25 electrolyte. Atom Fractional Coordinates Wyckoff site Occ. Uiso (Å2) x y z Li1 0.13725 0.13725 0.00485 48h 0.375 0.04214 Li2 -0.01505 0.25 0.25 24g 0.166 0
+  - tab_S3.png (p.31): Table S3. Rietveld refinement data of the Li5.5PS4.5Cl1.0Br0.5 electrolyte. Atom Fractional Coordinates Wyckoff site Occ. Uiso (Å2) x y z Li1 0.17871 0.17871 -0.00008 48h 0.38 0.08747 Li2 -0.02495 0.25 0.25 24g 0.1648 0.
+  - tab_S4.png (p.31): Table S4. Rietveld refinement data of the Li5.5PS4.5Cl0.75Br0.75 electrolyte. Atom Fractional Coordinates Wyckoff site Occ. Uiso (Å2) x y z Li1 0.13011 0.13011 -0.00784 48h 0.48 1.37502 Li2 0.02 0.25 0.25 24g 0.018 0.01 
+  - tab_S6.png (p.32): Table S6. Rietveld refinement data of the Li5.5PS4.5Cl0.25Br1.25 electrolyte. Atom Fractional Coordinates Wyckoff site Occ. Uiso (Å2) x y z Li1 0.18637 0.18637 -0.00358 48h 0.3537 0.08137 Li2 -0.02353 0.25 0.25 24g 0.217
+  - tab_S7.png (p.32): Table S7. Rietveld refinement data of the Li5.5PS4.5Br1.5 electrolyte. Atom Fractional Coordinates Wyckoff site Occ. Uiso (Å2) x y z Li1 0.17156 0.17156 -0.00024 48h 0.3612 0.04009 Li2 0.02 0.25 0.25 24g 0.1563 0.03488 P
+  - tab_S8.png (p.32): Table S8. Calculated configurational entropy for the different Li5.5PS4.5Cl1.5-xBrx samples. Material ΔSconf / R Li5.5PS4.5Cl1.5 1.12 Li5.5PS4.5Cl1.25Br0.25 1.77 Li5.5PS4.5Cl1.0Br0.5 2.04 Li5.5PS4.5Cl0.75Br0.75 2.08 Li5.
+  - tab_S9.png (p.32): Table S9. Rietveld refinement data of the Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75 electrolyte. Atom Fractional coordinates Wyckoff site Occ. Uiso (Å2) x y z Li1 0.2047 0.2047 -0.00223 48h 0.47 0.12 Li2 0.02 0.25 0.25 24g 0.026 
+  - tab_S11.png (p.33): Table S11. Performance comparison between the previous works and this study. Specific capacity (mAh g-1)
+  - tab_S12.png (p.35): Table S12. Coefficients of correlation equations used in COMSOL simulations. Symbol Real value Interfacial mobility Li 2.5×10-6m3J-1s-1
+## taklu2021_cucl_dualdoping_air_stability_argyrodite (8 pngs)
+  - fig_1.png (p.3): Fig. 1. Synthesized Li argyrodite sulfide solid electrolyte, Li6+3xP1−xCuxS5−xCl1+x (0.1 ≤x ≤0.5) a) X-ray diffraction patterns at different dopant levels; b) Raman measurement of solid electrolyte at different CuCl dopi
+  - fig_2.png (p.4): Fig. 2. The Li argyrodite sulfide solid electrolytes with different dopant amount, Li6+3xP1−xCuxS5−xCl1+x (0 ≤x ≤0.5) at RT. a) ionic conductivity alteration with varied sintering temperature (brown) and reaction duratio
+  - fig_3.png (p.5): Fig. 3. CV voltage profile of composite sulfide-carbon with sulfide electrolyte (LPSC-P and/or LPSC-1) with Li or In-metal anode. Composite electrode C-LPSC-P and C-LPSC-1 with a) and b) In-metal anode and composite elec
+  - fig_4.png (p.6): Fig. 4. Galvanostatic symmetric voltage profile and electronic conductivity of SE with varied dopant levels. a) Symmetric cell Li | SE | Li configuration for pristine (LPSC-P, black) and 0.1 CuCl doped (LPSC-1, red) at 0
+  - fig_5.png (p.7): Fig. 5. Galvanostatic symmetric cell, Li | SE | Li voltage profiles at 50 ◦C. a) and b) Critical current density, CCD with increased step size current density c) and d) Li plating and stripping performance of LPSC-P and 
+  - fig_6.png (p.7): Fig. 6. Morphological alteration of Li metal before and after cycling in the symmetric cells. a) SEM images of the Li metal surface before cycling, after the fifth cycle, and after being short-circuited for pristine, LPS
+  - fig_7.png (p.8): Fig. 7. XPS interfacial compatibility test before and after cycling over a) Li (1s) and b) S (2p) XPS spectra at Li | SE interface; c) the resistance developed (R/Ro) at Li | SE interface as a function of aging time. d) 
+  - fig_8.png (p.9): Fig. 8. The chemical stability synthesized and commercial (LPS) solid sulfide electrolyte as a function of humid air and H2S gas generation. a) H2S amount under controlled humidity of 55–60%; b) XRD patterns of LPSC-1 be
+## liu2023_electron_redistribution_redox_resistible_mgf2 (38 pngs)
+  - fig_1.png (p.2): Figure 1. Structural properties of Li6PS5Cl (LPSC) and Li6PS5Cl-MgF2 (LPSC-MF) electrolytes. XRD patterns and the corresponding Rietveld refinement results of a) LPSC and b) LPSC-MF electrolytes. c) Crystal structural di
+  - fig_2.png (p.4): Figure 2. Electrochemical characterizations of LPSC and LPSC-MF electrolytes. a) Nyquist plots of Li6+3xP1 xMgxS5Cl1 2xF2x electrolytes (x=0, 0.1, 0.2 and 0.3) at 25°C. b) Arrhenius plots of the temperature-dependent ion
+  - fig_3.png (p.5): Figure 3. Stability properties of LPSC and LPSC-MF electrolytes. Critical current density of a) the Li/LPSC/Li symmetric cell and the Li/LPSC-MF/Li symmetric cell at 25°C. b) Li plating and stripping in Li/LPSC/Li and Li
+  - fig_4.png (p.6): Figure 4. Analysis of interfacial reaction and products. a) Cyclic voltammetry profile of Li/LPSC/LPSC+C and Li/LPSC-MF/LPSC-MF+C semi- blocking cell at 0.1 mVs 1. Ex situ Raman spectra results of b) LPSC and c) LPSC-MF 
+  - fig_5.png (p.8): Figure 5. Inhibition mechanism of redox reaction based on First-principle calculations. Atomic structure of a) Li/LPSC system and b) Li/LPSC-MF system in initial and after reaction. The local electronic structure of c) L
+  - fig_6.png (p.9): Figure 6. All-solid-state battery performances. a) Schematic diagram of LiCoO2/LPSC-MF/Li cell. b) Charge-discharge profiles of the LCO/Li cells with LPSC and LPSC-MF electrolytes at 0.1 C and 25°C. c) Cycling and d) rat
+  - fig_S1.png (p.5): Figure S1. 7Li MAS NMR spectra of LPSC and LPSC-MF electrolyte.
+  - fig_S2.png (p.6): Figure S2. DFT models of the possibility of doping Mg on different sites and corresponding formation energies. a) The initial constructed structures and b) The optimized structure of Mg and F substitution of Li and Cl in
+  - fig_S3.png (p.8): Figure S3. SEM image and the corresponding elemental EDS (P, S, and Cl) mappings of LPSC electrolyte.
+  - fig_S4.png (p.9): Figure S4. Elemental quantitative analysis of the synthesized LPSC-MF electrolyte.
+  - fig_S5.png (p.10): Figure S5. XRD patterns of as-prepared Li6+3xP1-xMgxS5Cl1-2xF2x electrolytes (x = 0, 0.1, 0.2, 0.3).
+  - fig_S6.png (p.11): Figure S6. XRD patterns of as-prepared Li6+3xP1-xMgxS5Cl1-2xF2x electrolytes (x = 0.2, 0.3).
+  - fig_S7.png (p.12): Figure S7. Raman spectra of as-prepared Li6+3xP1-xMgxS5Cl1-2xF2x electrolytes (x = 0, 0.1, 0.2 and 0.3).
+  - fig_S8.png (p.13): Figure S8. Nyquist plots of Li6+3xP1-xMgxS5Cl1-2xF2x electrolytes (x = 0, 0.1, 0.2 and 0.3) as a function of with temperature (25 oC - 70 oC).
+  - fig_S9.png (p.14): Figure S9. Nyquist plots of a) LPSC-0.1MgCl2 electrolyte and b) LPSC-0.2LiF electrolyte at 25 oC.
+  - fig_S10.png (p.15): Figure S10. a) Chronoamperometric measurement of LPSC and LPSC-MF electrolytes at different voltages.
+  - fig_S11.png (p.16): Figure S11. Critical current density of the Li/Li symmetric cell with different doping contents at 50 oC: a) x = 0.2; b) x = 0.3.
+  - fig_S12.png (p.17): Figure S12. Critical current density of the Li/LPSC/Li symmetric cell and the Li/LPSC-MF/Li symmetric cell at 50 oC.
+  - fig_S13.png (p.18): Figure S13. Long-term Li plating/stripping cycling at 0.1 mA cm-2 for a) LPSC-MF (x = 0.2) and b) LPSC-MF (x = 0.3).
+  - fig_S14.png (p.19): Figure S14. Galvanostatic cycling of the Li symmetric cells with LPSC and LPSC-MF electrolytes at 1 mA cm-2/2 mAh cm-2 under 50 oC.
+  - fig_S15.png (p.20): Figure S15. Rest time-resolved EIS profiles of Li/LPSC-MF/Li symmetric cell.
+  - fig_S16.png (p.21): Figure S16. Galvanostatic cycling of the Li symmetric cells with LPSC-MF electrolyte at 0.5 mA cm-2/1 mAh cm-2 under 25 oC.
+  - fig_S17.png (p.22): Figure S17. Galvanostatic cycling of the Li symmetric cells with LPSC-MF electrolyte at 1 mA cm-2/1 mAh cm-2 under 25 oC.
+  - fig_S18.png (p.23): Figure S18. Interfacial compostional alteration by XPS before and after cycling over a) Li 1s; b) P 2p; c) S 2p; and d) Cl 2p spectra at Li/LPSC interface.
+  - fig_S19.png (p.24): Figure S19. XPS depth profiling analysis of the Li anode/electrolye interface. Overall spectra evolution of a) Li 1s, c) P 2p, e) S 2p, g) Cl 1s and i) Mg 1s with different etch level at the Li/LPSC-MF interface. XPS spe
+  - fig_S20.png (p.25): Figure S20. SEM images of lithium metal surface of Li symmetric cells assembled with LPSC after short circuit.
+  - fig_S21.png (p.26): Figure S21. SEM image and EDS mapping of lithium metal after cycling a) LPSC and b) LPSC-MF electrolytes.
+  - fig_S22.png (p.27): Figure S22. The PDOS of P in the a) LPSC and b) LPSC-MF.
+  - fig_S23.png (p.28): Figure S23. Charge–discharge profiles of LCO/LPSC/Li cell at 0.1C and 25 oC. Inset is the enlarged charging curve with burr, indicating growth of lithium dendrites.
+  - fig_S24.png (p.29): Figure S24. Charge–discharge profiles of LCO/liquid electrolyte/Li cell at 0.1C under 25 oC.
+  - fig_S25.png (p.30): Figure S25. Charge–discharge profiles of LCO/LPSC-MF/Li cell at 0.1C and 25 oC.
+  - fig_S26.png (p.31): Figure S26. The impedance spectra of the LCO/LPSC-MF/Li cell at different 100 cycles.
+  - fig_S27.png (p.32): Figure S27. Cycling performances of batteries assembled with LPSC-MF electrolyte at 25 oC and 0.5C.
+  - fig_S28.png (p.33): Figure S28. Cycling performances of the LiCoO2/Li cells with LPSC and LPSC-MF electrolytes at 50 oC.
+  - fig_1.png (p.2): Scheme 1. The schematic diagram showing the mechanism for sup- pression redox reaction.
+  - tab_S1.png (p.34): Table S1. Crystallographic data (atomic coordinates and occupancy) of Li6PS5Cl (space group = F-43m) obtained from Rietveld refinement of X-ray diffraction data.
+  - tab_S2.png (p.35): Table S2. Crystallographic data (atomic coordinates and occupancy) of Li6+3xP1-xMgxS5Cl1-2xF2x (x = 0.1, space group = F-43m) obtained from Rietveld refinement of X-ray diffraction data.
+  - tab_S3.png (p.36): Table S3. Comparison of critical current density (CCD) and cycling stability between our work and recent publications.
+  - tab_S4.png (p.37): Table S4. Summary of the sulfide electrolyte-based all-solid-state Li metal batteries performance (LCO cathode material).
+## lee2024_multicomponent_argyrodite_mixed_oxidation_mtp (19 pngs)
+  - fig_1.png (p.3): Fig. 1 (a) The crystal structure of fully ordered argyrodite (Li6PS5I). Single S2−and I−anions occupied the Wyckoﬀ4c and 4a sites, respectively with PS4 3−polyanions in the Wyckoﬀ4b site. Li ions are partially occupied a
+  - fig_2.png (p.4): Fig. 2 Calculated ionic conductivity at room temperature (sRT) of Li5+2x+y[A]x
+  - fig_3.png (p.5): Fig. 3 (a) Li-ion diﬀusion trajectories during MTP-based MD calculations based on MTP for representative ionic conductors of group (1)–(3). The purple line represents the Li-ion diﬀusion path in (b) the Li-ion network st
+  - fig_4.png (p.6): Fig. 4 Calculated ionic conductivity of Cl and Br substituted multicomponent Li-argyrodite structures (Li5+2x+y[A]x 4+[B]y 5+[C]1−x−y 6+S6−zDz (D1.5 = Cl1.0Br0.5 or Cl0.5Br1.0, and D1.75 = Cl1.25Br0.5)).
+  - fig_S1.png (p.3): Figure S1. (a) Crystal structure and Wyckoff position of halogenated Li-argyrodite (Li6PS5D [D = Cl, Br, I]). (b) Six configurations of argyrodite according to site occupancy D− at the 4c site. Each percentage indicates 
+  - fig_S2.png (p.4): Figure S2. Machine-learned moment tensor potential (MTP) development workflow for evaluating ionic conductivity (𝜎*+).
+  - fig_S3.png (p.7): Figure S3. Correlation between MTP- and DFT-based energy and force evaluations for the
+  - fig_S4.png (p.8): Figure S4. Arrhenius plots of diffusivities calculated by MTP_optB88-vdw of the
+  - fig_S5.png (p.9): Figure S5. MSD plots of Li ion calculated by MTP_optB88-vdw of the representative
+  - fig_S6.png (p.11): Figure S6. Ionic conductivities calculated from AIMD and MTP_optB88-vdw at 300 K (𝜎*+) compared to experimental values.
+  - fig_S7.png (p.16): Figure S7. Crystal structures of representative Li-argyrodite (a) Li6.5Si0.5Sb0.5S5I, (b)
+  - fig_S8.png (p.18): Figure S8. Schematic of a 3 × 3 × 3 supercell structure composed of 27 unit-cells considering
+  - fig_S9.png (p.21): Figure S9. Heatmap plot of calculated interface reaction energy (∆𝐸2K.EGLM,E
+  - fig_S10.png (p.22): Figure S10. Heatmap plot illustrating the significantly improved chemical stability of Sn4+ and Ge4+ in [A]4+
+  - tab_1.png (p.4): Table 1 Superior ionic conductor candidates proposed in group (2) and (3) and their calculated ionic conductivities at room temperature (sRT), activation energies (Ea) and energy above the convex hull (Ehull) Index Compo
+  - tab_S1.png (p.10): Table S1. Ionic conductivities calculated from AIMD and MTP_optB88-vdw at 300 K (𝜎*+) compared to experimental values.
+  - tab_S2.png (p.13): Table S2. Chemical formula and indices of all simulated structures, and ionic conductivities at 300 K (𝜎*+) calculated from MTP_optB88-vdw
+  - tab_S3.png (p.23): Table S3. The calculated interface reaction energy (∆𝐸#$%&'()*&
+  - tab_S4.png (p.26): Table S4. The calculated H2S formation energy (∆𝐸,!-

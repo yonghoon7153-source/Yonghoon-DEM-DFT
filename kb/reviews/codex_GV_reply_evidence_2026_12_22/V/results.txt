@@ -1,0 +1,11 @@
+old 13 files | closed stdin refused | advanced parent | identical subtree | reached local interception
+old new push on newer revoked card: refused
+§5 both active rc, mock_called, output_count = (0, True, 1)
+§5 malformed fixture, missing rc, mock_called, output_count = (1, False, 0)
+sha256sum missing digest: rc normal, --strict = [0, 1]
+§5 malformed fixture, bare_filename rc, mock_called, output_count = (0, True, 1)
+§5 HEAD clean, remote folder changed rc, mock_called, output_count = (0, True, 1)
+§5 HEAD and remote folder changed rc, mock_called, output_count = (1, False, 0)
+§5 local active, fresh fetch revoked rc, mock_called, output_count = (0, True, 1)
+§5 both revoked rc, mock_called, output_count = (1, False, 0)
+current 13 files | closed stdin refused | advanced parent | identical subtree | reached local interception

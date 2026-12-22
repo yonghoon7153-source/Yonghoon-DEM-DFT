@@ -1,0 +1,130 @@
+=== 1. VERIFY ALL PROSE PROBABILITIES IN §2-3 ===
+  Current Rev 2 (5v5): 5v5, u_max=3, same_q=3, heavy=1, p_pairs=[7, 252]=0.0278, p_joint=[49, 2400]=0.02042
+  L348 Drop weak Mg/Nd/Sb (4v3): 4v3, u_max=1, same_q=2, heavy=1, p_pairs=[2, 35]=0.0571, p_joint=[1, 20]=0.05000
+  L358 Only Y/Sb in POOR (5v2): 5v2, u_max=1, same_q=1, heavy=1, p_pairs=[2, 21]=0.0952, p_joint=[3, 35]=0.08571
+  L359 Ga3=POOR (5v6): 5v6, u_max=3, same_q=4, heavy=2, p_pairs=[7, 462]=0.0152, p_joint=[4, 385]=0.01039
+  L359 Ca2=OPEN (4v5): 4v5, u_max=2, same_q=3, heavy=1, p_pairs=[4, 126]=0.0317, p_joint=[373, 15120]=0.02467
+  L364 M-only priority Zn/Ga=GOOD, Si=OPEN (6v5): 6v5, u_max=3, same_q=6, heavy=1, p_pairs=[7, 462]=0.0152, p_joint=[151, 15400]=0.00981
+
+=== 2. VERIFY §3 L448 MISS PROBABILITIES (0.03, 0.21, 0.71, 0.96) ===
+  Li3 (tot=386, near=44, far=342): near_1b=0.1528, near_2b=0.0234 | far_1b=0.8342, far_2b=0.6958
+  Li4 (tot=2672, near=87, far=2585): near_1b=0.4520, near_2b=0.2043 | far_1b=0.9770, far_2b=0.9544
+  P3 (tot=106, near=34, far=72): near_1b=0.0608, near_2b=0.0037 | far_1b=0.3706, far_2b=0.1373
+  P7 (tot=79, near=21, far=58): near_1b=0.0000, near_2b=0.0000 | far_1b=0.2734, far_2b=0.0747
+
+=== 3. VERIFY G7 14 ROWS -> 12 COMPOSITIONS ===
+  14 rows -> 12 unique compositions; duplicates: [['CaCl2', 'CaS'], ['MgCl2', 'MgS']]
+
+=== 4. INSPECT lpscl_li2s_hull_layer0_2026_09_11.json ===
+{
+ "schema": "campaign_result/v1",
+ "date": "2026-09-11",
+ "카드": "db/properties/lpscl_li2s_interphase_prereg_2026_09_11.json (0층)",
+ "제목": "0층 결과 — **대조 잡 게이트 불통과.** 봉인된 판정을 내지 않는다. 그리고 산술이 별개로 말해 주는 것이 있다.",
+ "실행": {
+  "도구": "tools/doping/convex_hull_ehull.py --mode uma --device cpu --tieline 0 1",
+  "기계": "gabia",
+  "MP_엔트리": 110,
+  "건너뜀": "0 (0.0%)",
+  "hull_is_complete": true,
+  "출력": "/data/work/runs/lpscl_li2s_hull/tieline_*.json"
+ },
+ "1_게이트_판정_먼저": {
+  "카드가_요구한_것": "우리 조성을 보기 전에 — ① 건너뜀 5% 미만 ② Li₂S 안정상 ③ **Li₆PS₅Cl 의 E_above_hull ≲ 25 meV/atom**",
+  "①_건너뜀": "✅ 0.0% (110/110 계산)",
+  "②_Li₂S": "✅ E_above_hull = **0.0 meV/atom** (on hull)",
+  "③_Li₆PS₅Cl": "⛔ **48.2 meV/atom — 불통과.** 문턱 25 의 약 두 배다.",
+  "⇒": "카드 §4: *'불통과시 0층 결과를 쓰지 않는다.'* **봉인된 A/B/C 판정을 내지 않는다.**"
+ },
+ "2_그러나_산술은_별개로_말한다": {
+  "관측": {
+   "x=0.10": -43.4,
+   "x=0.25": -36.1,
+   "x=0.50": -24.1,
+   "x=0.778": -10.7,
+   "x=0.90": -4.8,
+   "단위": "meV/atom"
+  },
+  "⚠_ΔE_는_끝점_희석일_뿐이다": {
+   "식": "ΔE_rxn(x) = −(1−x) × E_above_hull(Li₆PS₅Cl) = −(1−x) × 48.2",
+   "대조": [
+    [
+     0.1,
+     -43.4,
+     -43.38
+    ],
+    [
+     0.25,
+     -36.1,
+     -36.15
+    ],
+    [
+     0.5,
+     -24.1,
+     -24.1
+    ],
+    [
+     0.778,
+     -10.7,
+     -10.7
+    ],
+    [
+     0.9,
+     -4.8,
+     -4.82
+    ]
+   ],
+   "잔차": "±0.05 meV/atom (출력 자릿수 한계). **완전한 선형 희석이다.**",
+   "뜻": "tie-line 에 LPSCl 끝점의 hull 거리 말고 **아무 정보도 없다**. 사이에 중간상이 있으면 선형에서 벗어나야 하는데 벗어나지 않는다."
+  },
+  "분해_생성물이_전_x_에서_같다": {
+   "목록": "{Li₃PS₄, LiCl, Li₂S} — 다섯 x 전부 동일. 비율만 바뀐다.",
+   "그리고_그것은_LPSCl_자신의_분해다": "Li₆PS₅Cl → Li₃PS₄ + LiCl + Li₂S (화학량론 정확히 맞는다: P 1 · Cl 1 · Li 3+1+2=6 · S 4+1=5). 보고된 0.6154 : 0.1538 : 0.2308 = 8 : 2 : 3 /13 = **원자 분율**이고 13 은 Li₆PS₅Cl 의 원자수다.",
+   "뜻": "Li₂S 를 더해도 **새로운 상이 나타나지 않는다**. Li₂S–LPSCl 은 Li₃PS₄–LiCl–Li₂S **삼상 영역 안**에 있다."
+  },
+  "⛔_이것은_봉인된_판정이_아니다": "게이트가 불통과했으므로 카드의 A/B/C 로 기록하지 않는다. 위 두 항목은 **산술과 화학량론**이고 해석이 아니다 — 그래서 적어 둔다."
+ },
+ "3_내_갈래_논리의_구멍_이번에_드러났다": {
+  "무엇을_놓쳤나": "카드 §4 는 '끝점이 둘 다 hull 위(on)면 볼록성 때문에 ΔE ≤ 0 이 보장된다' 까지만 봤다. **끝점이 hull 보다 위(above)에 있으면 ΔE 가 그 이유만으로 음수가 된다** — 그리고 그 음수는 '새 중간상이 있다' 를 뜻하지 않는다.",
+  "결과": "갈래 A(ΔE ≤ −25 → 새 상 생성)가 **애매하다**. 이번 값들은 전부 A 에 해당하지만 실제로는 중간상이 없다.",
+  "올바른_보고량은": "우리 구조 에너지가 아니라 **끝점의 hull 에너지**를 기준선으로 잡은 편차, 또는 동등하게 **분해 생성물 집합이 x 를 따라 바뀌는가**. 후자는 이번 데이터에 이미 있고 답은 '안 바뀐다' 다.",
+  "⚠": "이것은 결과를 보고 문턱을 움직이는 것이 아니라 **보고량 정의가 잘못됐음을 발견한 것**이다. 개정 대상은 문턱이 아니라 §2 의 식이다."
+ },
+ "4_48.2_는_UMA_결함인가_실제_물리인가_미결": {
+  "가설_A_실제_물리": "아지로다이트 Li₆PS₅X 는 S²⁻/X⁻ 자리 무질서로 **엔트로피 안정화**되는 상이다. 0 K 정적 hull 은 배치 엔트로피를 담지 못하므로 아지로다이트가 hull 위에 뜨는 것은 DFT 에서도 알려진 거동이다. 게다가 우리 `comp1_V0_k444` 는 **질서 배열 52원자 셀**이라 배치 엔트로피가 0 이고, 가능한 S/Cl 배열 중 하나일 뿐이다.",
+  "가설_B_UMA_결함": "UMA 가 이 화학공간의 상대 안정성을 과장한다.",
+  "⛔_가르는_방법_다음_할_일": "**MP 자신의 DFT `energy_above_hull`** 을 Li₆PS₅Cl 에 대해 읽어 48.2 와 비교한다. 비슷하면 UMA 무죄이고 **게이트 문안이 틀린 것**이다(‘합성되니까 hull 근처’ 라는 전제가 엔트로피 안정화 상에는 성립하지 않는다). 크게 다르면 UMA 쪽이다.",
+  "보조": "MP 의 Li₆PS₅Cl 구조를 UMA 로 단일점 계산해 comp1 과 원자당 에너지를 비교 — 우리 **배열**이 나쁜 것인지도 같이 갈린다.",
+  "✅_해소_2026_09_11": {
+   "MP_DFT": "mp-985592 (F-43m, n=13, theoretical=True) **E_above_hull = 82.9 meV/atom** — DFT 가 UMA(48.2)보다 더 위에 놓는다.",
+   "분해_생성물_교차확인": "MP 를 **단일 범함수**(GGA_GGA+U, 107 엔트리)로 받아 지은 hull: Li₆PS₅Cl → {Li₃PS₄ 0.6154, Li₂S 0.2308, LiCl 0.1538}. **UMA 와 상·분율이 동일하다.**",
+   "⛔_주의_혼합_범함수_함정": "기본값(GGA_GGA+U_R2SCAN) 엔트리를 그대로 `PhaseDiagram()` 에 넣으면 척도가 섞여 Li₆PS₅Cl → {Li₃P, **Li 금속**, **단체 S**, LiCl} 이라는 화학적으로 불가능한 답이 나온다(리튬과 황은 만나면 Li₂S 가 된다). 단일 범함수로 받아야 한다. MP 가 저장한 `energ
+
+=== 5. INSPECT li2s_stage0 structures_summary_shell.json ===
+  type: <class 'dict'> len: 1
+
+=== 6. CHECK In3 IN POOL & ORDER_GROUP ===
+  Zn2: class=미정, shortlist_ok=True, order_group=1, in_91=['ZnO'], cells=['Li']
+  Ga3: class=미정, shortlist_ok=True, order_group=1, in_91=['Ga2O3', 'Ga2S3', 'GaCl3', 'GaN'], cells=['Li', 'P']
+  In3: class=미정, shortlist_ok=True, order_group=1, in_91=['In2O3'], cells=['Li', 'P']
+  Cu1: class=기록만, shortlist_ok=True, order_group=1, in_91=['Cu2O'], cells=['Li']
+  Ge4: class=기록만, shortlist_ok=True, order_group=1, in_91=['GeO2', 'GeS2'], cells=['Li', 'P']
+  Ca2: class=녹음, shortlist_ok=True, order_group=1, in_91=['Ca3N2', 'CaBr2', 'CaCl2', 'CaF2', 'CaO', 'CaS'], cells=['Li']
+  Al3: class=녹음, shortlist_ok=True, order_group=1, in_91=['Al2O3', 'Al2S3', 'AlBr3', 'AlCl3', 'AlF3', 'AlI3', 'AlN'], cells=['Li', 'P']
+  Si4: class=녹음, shortlist_ok=True, order_group=1, in_91=['SiO2', 'SiS2'], cells=['Li', 'P']
+
+=== 7. CHECK G4 WEAK-LABEL SENSITIVITY & SIMPLE RULERS ON ALL SCENARIOS ===
+  Rev2 (5v5): u_charge_gap=10.5, u_best_q=1.5, u_Z=1.0, rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]}
+  Drop weak (4v3): u_charge_gap=4.5, u_best_q=1.0, u_Z=1.0, rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [0.0, True]}
+  Ga=POOR (5v6): u_charge_gap=11.0, u_best_q=2.0, u_Z=2.0, rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]}
+  Ca=OPEN (4v5): u_charge_gap=8.5, u_best_q=1.5, u_Z=1.0, rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]}
+
+=== 8. CHECK L581 / L347 / L93 / L109 / L117 / L429 / L464 / L538 NUMBERS ===
+  G5 doped cells: 5 [('Ag1', 1), ('Si4', 2), ('Y3', 2)]
+  keyword "20261222": ['L135', 'L934']
+  keyword "20261223": ['L135', 'L935']
+  keyword "묶음 시드": ['L135']
+  keyword "시드": ['L135', 'L138', 'L514']
+  keyword "한쪽 반": ['L475']
+  keyword "40 가지": ['L475']
+  keyword "45 가지": ['L22', 'L464']

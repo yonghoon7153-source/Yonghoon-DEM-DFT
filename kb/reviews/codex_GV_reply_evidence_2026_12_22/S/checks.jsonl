@@ -1,0 +1,14 @@
+{"case": "old_same", "collect_rc": 0, "direct_parent": true, "injected": false, "lists_pseudo_dir": true, "local_ref": true, "reached_push_stub": true, "tree_identical": true, "worktree_remains": false}
+{"case": "old_advanced", "collect_rc": 0, "direct_parent": true, "injected": false, "lists_pseudo_dir": true, "local_ref": true, "reached_push_stub": true, "tree_identical": true, "worktree_remains": false}
+{"case": "old_seal_changed", "collect_rc": 0, "injected": false, "lists_pseudo_dir": true, "local_ref": true, "reached_push_stub": false, "worktree_remains": false}
+{"case": "old_folder_exists", "collect_rc": 0, "injected": false, "lists_pseudo_dir": true, "local_ref": true, "reached_push_stub": false, "worktree_remains": false}
+{"case": "old_bad_char", "collect_rc": 0, "injected": false, "lists_pseudo_dir": true, "local_ref": true, "reason": "U+00E9", "worktree_remains": false}
+{"case": "new_advanced", "collect_rc": 0, "direct_parent": true, "injected": false, "lists_pseudo_dir": true, "local_ref": true, "reached_push_stub": true, "tree_identical": true, "worktree_remains": false}
+{"case": "raw_error", "collect_rc": 1, "injected": true, "local_ref": false, "worktree_remains": true}
+{"case": "nonjson", "collect_rc": 1, "injected": false, "local_ref": false, "worktree_remains": false}
+{"case": "size_control", "collect_rc": 1, "injected": false, "local_ref": false, "worktree_remains": false}
+{"cap": 4096, "case": "size_error", "collect_rc": 0, "committed_bytes": 4097, "direct_parent": true, "injected": true, "lists_pseudo_dir": true, "local_ref": true, "reached_push_stub": true, "tree_identical": true, "worktree_remains": false}
+{"case": "skipped_error", "collect_rc": 0, "direct_parent": true, "injected": true, "lists_pseudo_dir": false, "local_ref": true, "reached_push_stub": true, "tree_identical": true, "worktree_remains": false}
+{"case": "list_error", "collect_rc": 0, "direct_parent": true, "injected": true, "lists_pseudo_dir": true, "local_ref": true, "reached_push_stub": true, "tree_identical": true, "worktree_remains": false}
+{"bytes": 52428801, "cap": 52428800, "case": "unscaled_size_line_none", "line_rc": 1}
+{"bytes": 52428801, "cap": 52428800, "case": "unscaled_size_line_size_error", "line_rc": 0}

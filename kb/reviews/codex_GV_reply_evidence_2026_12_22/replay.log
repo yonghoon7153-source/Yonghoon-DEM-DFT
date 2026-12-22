@@ -1,0 +1,10 @@
+source dem_req03_stage2_fetch_block_v2_2026_12_15.md 31e07e2d44790a0e f8f44d03466603b7
+source dem_req03_theta_v1_kgy_blocks_2026_12_16.md 801c2c20fc9261da 3653a2b472a84b68 0d22dd450a64a2eb fd6ab14db1e8c64b
+old dem_req03_stage2_fetch_block_v2_2026_12_15.md b940f561ac8b974b b0903319a929267e
+old dem_req03_theta_v1_kgy_blocks_2026_12_16.md 801c2c20fc9261da 2f4e2bc8dea73e93 c0e6cc973a3afdec 86ec08ab97ef187c
+A/literal.py matches A/literal.jsonl (19 lines)
+A/view.py matches A/view.jsonl (16 lines)
+S/stage2_checks.py matches S/checks.jsonl (14 lines)
+V/theta_flow.py matches V/results.txt (11 lines)
+T/transport.py matches T/transport.jsonl (21 lines)
+REPRODUCED. Matching output includes expected fault cases. Not a release approval.

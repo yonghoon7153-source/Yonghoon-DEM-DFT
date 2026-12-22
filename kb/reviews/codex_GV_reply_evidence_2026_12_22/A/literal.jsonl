@@ -1,0 +1,19 @@
+{"four_identical_gv_scripts": true, "gv_sha256_excluding_final_lf": "f7afb7e737691588b9f20e49127d4ac3603126fedb63e495b92fc53096969d7f"}
+{"collection": "stage2", "test": "normal", "rc": 0, "expected_rc": 0}
+{"collection": "stage2", "test": "home", "rc": 1, "expected_rc": 1}
+{"collection": "stage2", "test": "account", "rc": 1, "expected_rc": 1}
+{"collection": "stage2", "test": "host", "rc": 1, "expected_rc": 1}
+{"collection": "stage2", "test": "ipv4", "rc": 1, "expected_rc": 1}
+{"collection": "stage2", "test": "ipv6", "rc": 1, "expected_rc": 1}
+{"collection": "stage2", "test": "cr_ipv4", "rc": 1, "expected_rc": 1}
+{"collection": "stage2", "test": "filename_stage2", "rc": 1, "expected_rc": 1}
+{"collection": "stage2", "test": "filename_stage2_2", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "normal", "rc": 0, "expected_rc": 0}
+{"collection": "theta", "test": "home", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "account", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "host", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "ipv4", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "ipv6", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "cr_ipv4", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "json_theta", "rc": 1, "expected_rc": 1}
+{"collection": "theta", "test": "json_theta_host", "rc": 1, "expected_rc": 1}

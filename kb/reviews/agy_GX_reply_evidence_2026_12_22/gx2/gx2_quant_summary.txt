@@ -1,0 +1,152 @@
+=== Q2 SCENARIOS ===
+  rev2_pooled_5v5              | 5/5 u=3 sq=3 hv=1 | p_U=1/36 = 0.027778 | p_joint=49/2400 = 0.020417 | open=True
+      u_Z=1.0 u_best_q=1.5 rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]} | good 3/5 vs poor 0/5 (Fisher p=0.1667) | good Li-site 4/5 vs poor Li-site 0/5 (Fisher p=0.0476)
+  ga_as_010_poor_5v6           | 5/6 u=3 sq=4 hv=2 | p_U=1/66 = 0.015152 | p_joint=4/385 = 0.010390 | open=True
+      u_Z=2.0 u_best_q=2.0 rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]} | good 3/5 vs poor 1/6 (Fisher p=0.2424) | good Li-site 4/5 vs poor Li-site 1/6 (Fisher p=0.0801)
+  ca_undecided_4v5             | 4/5 u=2 sq=3 hv=1 | p_U=2/63 = 0.031746 | p_joint=373/15120 = 0.024669 | open=True
+      u_Z=1.0 u_best_q=1.5 rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]} | good 2/4 vs poor 0/5 (Fisher p=0.1667) | good Li-site 3/4 vs poor Li-site 0/5 (Fisher p=0.0476)
+  m_only_priority_6v5          | 6/5 u=3 sq=6 hv=1 | p_U=1/66 = 0.015152 | p_joint=151/15400 = 0.009805 | open=True
+      u_Z=1.0 u_best_q=3.0 rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [4.0, False]} | good 5/6 vs poor 0/5 (Fisher p=0.0152) | good Li-site 6/6 vs poor Li-site 0/5 (Fisher p=0.0022)
+  m_in_second_phase_only_5v2   | 5/2 u=1 sq=1 hv=1 | p_U=2/21 = 0.095238 | p_joint=3/35 = 0.085714 | open=False
+      u_Z=1.0 u_best_q=0.5 rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]} | good 3/5 vs poor 0/2 (Fisher p=0.4286) | good Li-site 4/5 vs poor Li-site 0/2 (Fisher p=0.1429)
+  drop_weak_labels_4v3         | 4/3 u=1 sq=2 hv=1 | p_U=2/35 = 0.057143 | p_joint=1/20 = 0.050000 | open=False
+      u_Z=1.0 u_best_q=1.0 rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [0.0, True]} | good 3/4 vs poor 0/3 (Fisher p=0.1429) | good Li-site 3/4 vs poor Li-site 0/3 (Fisher p=0.1429)
+  ca_undec_and_ga_poor_4v6     | 4/6 u=3 sq=4 hv=2 | p_U=1/30 = 0.033333 | p_joint=389/18900 = 0.020582 | open=True
+      u_Z=2.0 u_best_q=2.0 rulers={'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]} | good 2/4 vs poor 1/6 (Fisher p=0.5000) | good Li-site 3/4 vs poor Li-site 1/6 (Fisher p=0.1905)
+
+=== Q3 EXACT BLOCK & CHARGE NULLS ===
+  [rev2_pooled_5v5]
+    IID                             : 49/2400 = 0.020417
+    8_blocks_RE3                    : 29/420 = 0.069048 (3.38x)
+    7_blocks_RE3_Q5                 : 3/35 = 0.085714 (4.20x)
+    6_blocks_RE3_Q5_AE2             : 1/10 = 0.100000 (4.90x)
+    random_charge_order_plus_noise  : 7/240 = 0.029167 (1.43x)
+    n_passing_q_orders              : 14
+  [ga_as_010_poor_5v6]
+    IID                             : 4/385 = 0.010390
+    9_blocks_RE3                    : 4/135 = 0.029630 (2.85x)
+    8_blocks_RE3_Q5                 : 31/840 = 0.036905 (3.55x)
+    7_blocks_RE3_Q5_AE2             : 59/1260 = 0.046825 (4.51x)
+    random_charge_order_plus_noise  : 1/50 = 0.020000 (1.93x)
+    n_passing_q_orders              : 12
+  [ca_undecided_4v5]
+    IID                             : 373/15120 = 0.024669
+    7_blocks_RE3                    : 8/105 = 0.076190 (3.09x)
+    6_blocks_RE3_Q5                 : 1/10 = 0.100000 (4.05x)
+    random_charge_order_plus_noise  : 1/40 = 0.025000 (1.01x)
+    n_passing_q_orders              : 12
+  [m_only_priority_6v5]
+    IID                             : 151/15400 = 0.009805
+    9_blocks_RE3                    : 23/504 = 0.045635 (4.65x)
+    8_blocks_RE3_Q5                 : 1/16 = 0.062500 (6.37x)
+    6_blocks_RE3_Q5_AE2_G13         : 11/120 = 0.091667 (9.35x)
+    random_charge_order_plus_noise  : 1/120 = 0.008333 (0.85x)
+    n_passing_q_orders              : 2
+
+=== Q3 GAUSSIAN MC (Rev-2 5/5, N=500k) ===
+  chem_families_RE3_Q5:
+    rho=0.0: 0.02033 ± 0.00020 (1.00x IID)
+    rho=0.3: 0.03391 ± 0.00026 (1.66x IID)
+    rho=0.5: 0.04439 ± 0.00029 (2.17x IID)
+    rho=0.7: 0.05732 ± 0.00033 (2.81x IID)
+    rho=0.85: 0.06841 ± 0.00036 (3.35x IID)
+  chem_families_RE3_Q5_AE2:
+    rho=0.0: 0.02045 ± 0.00020 (1.00x IID)
+    rho=0.3: 0.03582 ± 0.00026 (1.75x IID)
+    rho=0.5: 0.04879 ± 0.00030 (2.39x IID)
+    rho=0.7: 0.06399 ± 0.00035 (3.13x IID)
+    rho=0.85: 0.07816 ± 0.00038 (3.83x IID)
+  same_charge_blocks:
+    rho=0.0: 0.02053 ± 0.00020 (1.01x IID)
+    rho=0.3: 0.02453 ± 0.00022 (1.20x IID)
+    rho=0.5: 0.02692 ± 0.00023 (1.32x IID)
+    rho=0.7: 0.02878 ± 0.00024 (1.41x IID)
+    rho=0.85: 0.02970 ± 0.00024 (1.45x IID)
+
+=== Q3 87-DESCRIPTOR + COMPOSITE BATTERY ===
+  [rev2_pooled_5v5] 1D tested=87 -> PASSING 1D (3): ['thermal_conductivity_W_mK(higher=sol,U=0.0)', 'thermal_diffusivity(higher=sol,U=0.0)', 'specific_bulk_B_over_rho(higher=sol,U=2.0)']
+      |q-q_site|+cZ pass intervals: [(0.027027, 0.028571, 3.0), (0.028571, 0.030303, 3.0), (0.030303, 0.032258, 3.0), (0.032258, 0.033333, 2.0), (0.033333, 0.037037, 1.0), (0.037037, 0.052632, 1.0), (0.052632, 0.058824, 0.0), (0.058824, 0.125, 0.0), (0.125, 0.142857, 0.0), (0.142857, 0.153846, 0.0), (0.153846, 0.166667, 0.0), (0.166667, 0.25, 0.0)]
+      q+cZ pass intervals:          [(0.0, 1e-06, 3.0), (1e-06, 0.021739, 3.0), (0.021739, 0.023256, 2.0), (0.023256, 0.028571, 1.0), (0.028571, 0.037037, 1.0), (0.037037, 0.04, 1.0), (0.04, 0.058824, 0.0), (0.058824, 0.090909, 0.0), (0.090909, 0.142857, 0.0), (0.142857, 0.222222, 0.0), (0.222222, 0.25, 0.0)]
+      P(rand linear q,Z,r6,chiP):   0.12012
+      PASSING COMPOSITES (9): ['q * Z(lower=sol,U=0.0)', 'q * mass(lower=sol,U=0.0)', 'q^2 * Z(lower=sol,U=0.0)', '1.5*charge_gap + 0.05*Z(lower=sol,U=1.0)', 'q + 0.05*Z(lower=sol,U=0.0)', 'q * r6(lower=sol,U=0.0)', 'q * R_met(lower=sol,U=0.0)', 'Z / k_th(lower=sol,U=0.0)', 'q / chi_P(lower=sol,U=0.0)']
+  [ga_as_010_poor_5v6] 1D tested=87 -> PASSING 1D (3): ['thermal_conductivity_W_mK(higher=sol,U=0.0)', 'thermal_diffusivity(higher=sol,U=0.0)', 'specific_bulk_B_over_rho(higher=sol,U=2.0)']
+      |q-q_site|+cZ pass intervals: [(0.027027, 0.028571, 3.0), (0.028571, 0.030303, 3.0), (0.030303, 0.032258, 3.0), (0.032258, 0.033333, 2.0), (0.033333, 0.037037, 1.0), (0.037037, 0.047619, 1.0), (0.047619, 0.052632, 1.0), (0.052632, 0.058824, 0.0), (0.058824, 0.1, 0.0), (0.1, 0.125, 0.0)]
+      q+cZ pass intervals:          [(0.021739, 0.023256, 3.0), (0.023256, 0.028571, 2.0), (0.028571, 0.037037, 2.0), (0.037037, 0.04, 2.0), (0.04, 0.058824, 1.0), (0.058824, 0.090909, 0.0), (0.090909, 0.125, 0.0)]
+      P(rand linear q,Z,r6,chiP):   0.04708
+      PASSING COMPOSITES (8): ['q * Z(lower=sol,U=0.0)', 'q * mass(lower=sol,U=0.0)', 'q^2 * Z(lower=sol,U=0.0)', '1.5*charge_gap + 0.05*Z(lower=sol,U=1.0)', 'q + 0.05*Z(lower=sol,U=1.0)', 'q * r6(lower=sol,U=1.0)', 'q * R_met(lower=sol,U=1.0)', 'Z / k_th(lower=sol,U=0.0)']
+  [ca_undecided_4v5] 1D tested=87 -> PASSING 1D (6): ['covalent_radius(lower=sol,U=2.0)', 'metallic_radius(lower=sol,U=2.0)', 'molar_volume_cm3(lower=sol,U=2.0)', 'thermal_conductivity_W_mK(higher=sol,U=0.0)', 'thermal_diffusivity(higher=sol,U=0.0)', 'specific_bulk_B_over_rho(higher=sol,U=1.0)']
+      |q-q_site|+cZ pass intervals: [(0.027027, 0.028571, 2.0), (0.028571, 0.030303, 2.0), (0.030303, 0.033333, 2.0), (0.033333, 0.052632, 1.0), (0.052632, 0.058824, 0.0), (0.058824, 0.125, 0.0), (0.125, 0.153846, 0.0), (0.153846, 0.166667, 0.0), (0.166667, 0.25, 0.0)]
+      q+cZ pass intervals:          [(0.021739, 0.023256, 2.0), (0.023256, 0.028571, 1.0), (0.028571, 0.04, 1.0), (0.04, 0.058824, 0.0), (0.058824, 0.090909, 0.0), (0.090909, 0.222222, 0.0), (0.222222, 0.25, 0.0)]
+      P(rand linear q,Z,r6,chiP):   0.12142
+      PASSING COMPOSITES (9): ['q * Z(lower=sol,U=0.0)', 'q * mass(lower=sol,U=0.0)', 'q^2 * Z(lower=sol,U=0.0)', '1.5*charge_gap + 0.05*Z(lower=sol,U=1.0)', 'q + 0.05*Z(lower=sol,U=0.0)', 'q * r6(lower=sol,U=0.0)', 'q * R_met(lower=sol,U=0.0)', 'Z / k_th(lower=sol,U=0.0)', 'q / chi_P(lower=sol,U=0.0)']
+  [m_only_priority_6v5] 1D tested=87 -> PASSING 1D (7): ['boiling_point_K(lower=sol,U=3.0)', 'cohesive_energy_eV(lower=sol,U=3.0)', 'thermal_conductivity_W_mK(higher=sol,U=1.0)', 'electrical_conductivity_MSm(higher=sol,U=1.0)', 'thermal_diffusivity(higher=sol,U=1.0)', 'D0_MS_bond_kJmol(lower=sol,U=1.0)', 'thermal_expansion_ppmK(higher=sol,U=0.0)']
+      |q-q_site|+cZ pass intervals: [(0.047619, 0.052632, 2.0), (0.052632, 0.058824, 1.0), (0.058824, 0.1, 1.0), (0.1, 0.125, 0.0), (0.125, 0.142857, 0.0), (0.142857, 0.153846, 0.0), (0.153846, 0.166667, 0.0), (0.166667, 0.25, 0.0)]
+      q+cZ pass intervals:          [(0.0, 1e-06, 0.0), (1e-06, 0.028571, 0.0), (0.028571, 0.037037, 0.0), (0.037037, 0.058824, 0.0), (0.058824, 0.125, 0.0), (0.125, 0.142857, 0.0), (0.142857, 0.222222, 0.0), (0.222222, 0.25, 0.0)]
+      P(rand linear q,Z,r6,chiP):   0.0978
+      PASSING COMPOSITES (8): ['q * Z(lower=sol,U=0.0)', 'q * mass(lower=sol,U=0.0)', 'q^2 * Z(lower=sol,U=0.0)', 'q + 0.05*Z(lower=sol,U=0.0)', 'q * r6(lower=sol,U=0.0)', 'q * R_met(lower=sol,U=0.0)', 'Z / k_th(lower=sol,U=0.0)', 'q / chi_P(lower=sol,U=0.0)']
+
+=== Q3 TRIVIAL RULERS ON 76-MAP (27 pick-eligible) ===
+  q * Z (scaled 0.01): G4_U=0.0 G6_pass=True (IQR=1.370, SD=0.605) cuts=(0.56, 1.71)
+      grades={'녹는 쪽': ['B3', 'Cs1', 'K1', 'Na1', 'Rb1'], '애매': ['Ba2', 'Ga3', 'Ge2', 'In3', 'Sb3', 'Sc3', 'Sn2', 'Sr2', 'Ti4', 'V5', 'Zn2', 'Zr4'], '안 녹는 쪽': ['Bi3', 'Dy3', 'Er3', 'Gd3', 'Hf4', 'Ho3', 'Lu3', 'Nb5', 'Sn4', 'Te4']}
+      picks={1: ['Na1', 'K1'], 2: [], 3: ['B3'], 4: [], 5: []} (n_el=3, confirmed=True)
+  1.5*gap + 0.05*Z: G4_U=1.0 G6_pass=True (IQR=2.625, SD=1.007) cuts=(3.65, 3.6500000000000004)
+      grades={'녹는 쪽': ['B3', 'Cs1', 'Ge2', 'K1', 'Na1', 'Nb5', 'Rb1', 'Sr2', 'Ti4', 'V5', 'Zn2', 'Zr4'], '안 녹는 쪽': ['Ba2', 'Bi3', 'Dy3', 'Er3', 'Ga3', 'Gd3', 'Hf4', 'Ho3', 'In3', 'Lu3', 'Sb3', 'Sc3', 'Sn2', 'Sn4', 'Te4']}
+      picks={1: ['Na1'], 2: ['Zn2'], 3: ['B3'], 4: ['Ti4'], 5: ['V5']} (n_el=5, confirmed=True)
+  -k_th (scaled 0.01): G4_U=0.0 G6_pass=True (IQR=0.429, SD=0.295) cuts=(-1.49, -0.244)
+      grades={'애매': ['B3', 'Cs1', 'Ga3', 'Ge2', 'In3', 'K1', 'Na1', 'Nb5', 'Rb1', 'Sn2', 'Sn4', 'Sr2', 'V5', 'Zn2'], '안 녹는 쪽': ['Ba2', 'Bi3', 'Dy3', 'Er3', 'Gd3', 'Hf4', 'Ho3', 'Lu3', 'Sb3', 'Sc3', 'Te4', 'Ti4', 'Zr4']}
+      picks={1: [], 2: [], 3: [], 4: [], 5: []} (n_el=0, confirmed=True)
+
+=== Q3 POWER & GRADES (Rev-2 5/5, N=100k) ===
+  ideal_d0.50_sm0.10_sb0.05         : mean=0.9985 all3=0.9953 (pen=+0.0033) G1=0.9927 G1&all3=0.9880 G1_max>0.25=0.0037
+      T_sol>=T_ins=0.0002 good_sol=0.832->0.8128(hold=0.0413,LOO_flag=0.1653,clean=0.6662) poor_insol=0.6236(hold=0.0996)
+  ideal_d0.50_sm0.15_sb0.05         : mean=0.9601 all3=0.9367 (pen=+0.0234) G1=0.9929 G1&all3=0.9301 G1_max>0.25=0.0035
+      T_sol>=T_ins=0.0183 good_sol=0.8211->0.8056(hold=0.0335,LOO_flag=0.1737,clean=0.6562) poor_insol=0.6129(hold=0.0756)
+  real_d0.50_sm0.15_sb0.08          : mean=0.9505 all3=0.9026 (pen=+0.0479) G1=0.7788 G1&all3=0.7029 G1_max>0.25=0.1863
+      T_sol>=T_ins=0.0172 good_sol=0.8049->0.7808(hold=0.0499,LOO_flag=0.1757,clean=0.6442) poor_insol=0.5774(hold=0.0999)
+  real_d0.50_sm0.20_sb0.08          : mean=0.8248 all3=0.7514 (pen=+0.0734) G1=0.7799 G1&all3=0.5859 G1_max>0.25=0.1871
+      T_sol>=T_ins=0.0696 good_sol=0.7693->0.7461(hold=0.0508,LOO_flag=0.1882,clean=0.6231) poor_insol=0.5376(hold=0.0864)
+  noisy_d0.50_sm0.20_sb0.12         : mean=0.8080 all3=0.6875 (pen=+0.1205) G1=0.3634 G1&all3=0.2497 G1_max>0.25=0.6187
+      T_sol>=T_ins=0.0638 good_sol=0.7077->0.6649(hold=0.0826,LOO_flag=0.1898,clean=0.5719) poor_insol=0.4653(hold=0.0946)
+  mod_d0.30_sm0.15_sb0.08           : mean=0.6473 all3=0.5187 (pen=+0.1286) G1=0.7808 G1&all3=0.4057 G1_max>0.25=0.1859
+      T_sol>=T_ins=0.1107 good_sol=0.6541->0.6087(hold=0.0904,LOO_flag=0.204,clean=0.5316) poor_insol=0.4133(hold=0.0945)
+  muy2025_Ca(+0.40)_sm0.15_sb0.05   : mean=0.7927 all3=0.7478 (pen=+0.0448) G1=0.9932 G1&all3=0.7428 G1_max>0.25=0.0038
+      T_sol>=T_ins=0.2962 good_sol=0.9528->0.9447(hold=0.015,LOO_flag=0.1949,clean=0.7759) poor_insol=0.4495(hold=0.0714)
+  muy2025_Al(+0.30)_sm0.15_sb0.05   : mean=0.6407 all3=0.5549 (pen=+0.0858) G1=0.9933 G1&all3=0.5511 G1_max>0.25=0.0035
+      T_sol>=T_ins=0.022 good_sol=0.9154->0.8986(hold=0.0323,LOO_flag=0.1597,clean=0.7625) poor_insol=0.554(hold=0.1037)
+  muy2025_Al(+0.50)_sm0.15_sb0.05   : mean=0.2471 all3=0.1837 (pen=+0.0633) G1=0.9926 G1&all3=0.1825 G1_max>0.25=0.0033
+      T_sol>=T_ins=0.0545 good_sol=0.9649->0.9532(hold=0.019,LOO_flag=0.1763,clean=0.7952) poor_insol=0.4586(hold=0.1283)
+
+=== Q3 DETERMINISTIC U=3 CASES ===
+  1_bad_poor_Sb5_U3: pass=True U=3.0 cuts=(0.25,0.6) sol_cut=0.25 ins_cut=0.6
+      good={'Ag1': '녹는 쪽', 'Mg2': '녹는 쪽', 'Si4': '녹는 쪽', 'Al3': '녹는 쪽', 'Ca2': '녹는 쪽'}
+      poor={'Y3': '안 녹는 쪽', 'La3': '안 녹는 쪽', 'Nd3': '안 녹는 쪽', 'Sb5': '녹는 쪽', 'Ta5': '안 녹는 쪽'}
+  1_bad_good_Ca2_U3: pass=True U=3.0 cuts=(0.85,0.6) sol_cut=0.5 ins_cut=0.95
+      good={'Ag1': '녹는 쪽', 'Mg2': '녹는 쪽', 'Si4': '녹는 쪽', 'Al3': '녹는 쪽', 'Ca2': '애매'}
+      poor={'Y3': '녹는 쪽', 'La3': '애매', 'Nd3': '애매', 'Sb5': '애매', 'Ta5': '안 녹는 쪽'}
+  2_bad_poors_Sb5_Ta5_U3: pass=True U=3.0 cuts=(0.25,0.22) sol_cut=0.12 ins_cut=0.35
+      good={'Ag1': '녹는 쪽', 'Mg2': '녹는 쪽', 'Si4': '애매', 'Al3': '애매', 'Ca2': '애매'}
+      poor={'Y3': '안 녹는 쪽', 'La3': '안 녹는 쪽', 'Nd3': '안 녹는 쪽', 'Sb5': '애매', 'Ta5': '애매'}
+
+=== Q3 MINIMAL NEW LABELS ===
+  baseline_5v5                              : 5/5 u=3 sq=3 hv=1 | IID=49/2400 = 0.02042 | BLK=3/35 = 0.08571 | qZ=True(U=0.0) | gap+cZ=True | 1D=3 ['-thermal_conductivity_W_mK', '-thermal_diffusivity', '-specific_bulk_B_over_rho']
+  +1_Zr4_poor_(5v6)                         : 5/6 u=3 sq=4 hv=2 | IID=697/69300 = 0.01006 | BLK=31/840 = 0.03690 | qZ=True(U=0.0) | gap+cZ=True | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +1_Ti4_poor_(5v6)                         : 5/6 u=3 sq=4 hv=2 | IID=697/69300 = 0.01006 | BLK=31/840 = 0.03690 | qZ=True(U=0.0) | gap+cZ=True | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +1_Sc3_poor_(5v6)                         : 5/6 u=3 sq=4 hv=2 | IID=4/385 = 0.01039 | BLK=31/840 = 0.03690 | qZ=True(U=0.0) | gap+cZ=True | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +1_B3_poor_(5v6)                          : 5/6 u=3 sq=4 hv=6 | IID=1201/138600 = 0.00867 | BLK=23/840 = 0.02738 | qZ=False(U=5.0) | gap+cZ=False | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +1_Sn4_good_(6v5)                         : 6/5 u=3 sq=3 hv=2 | IID=139/12600 = 0.01103 | BLK=1/16 = 0.06250 | qZ=False(U=3.0) | gap+cZ=True | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +1_Ba2_good_(6v5)                         : 6/5 u=3 sq=3 hv=3 | IID=1417/138600 = 0.01022 | BLK=5/84 = 0.05952 | qZ=True(U=0.0) | gap+cZ=False | 1D=1 ['-thermal_diffusivity']
+  +2_Sn4_good+Zr4_poor_(6v6)                : 6/6 u=4 sq=5 hv=4 | IID=11713/1663200 = 0.00704 | BLK=431/15120 = 0.02851 | qZ=False(U=4.0) | gap+cZ=False | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +2_Sn4_good+Ti4_poor_(6v6)                : 6/6 u=4 sq=5 hv=4 | IID=11713/1663200 = 0.00704 | BLK=431/15120 = 0.02851 | qZ=False(U=4.0) | gap+cZ=False | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +2_Sn4_good+Sc3_poor_(6v6)                : 6/6 u=4 sq=4 hv=4 | IID=439/59400 = 0.00739 | BLK=7/240 = 0.02917 | qZ=False(U=4.0) | gap+cZ=True | 1D=2 ['-thermal_conductivity_W_mK', '-thermal_diffusivity']
+  +2_Ba2_good+Zr4_poor_(6v6)                : 6/6 u=4 sq=4 hv=5 | IID=10691/1663200 = 0.00643 | BLK=401/15120 = 0.02652 | qZ=True(U=0.0) | gap+cZ=False | 1D=1 ['-thermal_diffusivity']
+  +2_Zr4+Sc3_poor_(5v7)                     : 5/7 u=4 sq=5 hv=3 | IID=6697/831600 = 0.00805 | BLK=503/22680 = 0.02218 | qZ=True(U=0.0) | gap+cZ=True | 1D=3 ['-thermal_conductivity_W_mK', '-dHf_chloride_per_M', '-thermal_diffusivity']
+  +3_Sn4_good+Zr4+Sc3_poor_(6v7)            : 6/7 u=5 sq=6 hv=6 | IID=2297/491400 = 0.00467 | BLK=509/37800 = 0.01347 | qZ=False(U=5.0) | gap+cZ=False | 1D=3 ['-thermal_conductivity_W_mK', '-dHf_chloride_per_M', '-thermal_diffusivity']
+  pure_Monly_4v4(Ag,Al,Ca,Zn_vs_Sc,Y,Zr,Ta) : 4/4 u=2 sq=2 hv=4 | IID=59/1680 = 0.03512 | BLK=29/420 = 0.06905 | qZ=True(U=0.0) | gap+cZ=True | 1D=14 ['-chi_Sanderson', '+melting_point_K', '+boiling_point_K', '+cohesive_energy_eV', '-thermal_conductivity_W_mK', '-electrical_conductivity_MSm', '-dHf_sulfide_per_M', '-dHf_chloride_per_M', '-dHf_oxide_per_M', '-thermal_diffusivity', '+D0_MS_bond_kJmol', '+heat_of_fusion_kJmol', '+heat_of_vaporization', '-thermal_expansion_ppmK']
+
+=== Q5 MILLING IMPACT ===
+  Y3: old=(0.05, 0.08, '거의 안 녹음') -> new=(0.1, 0.08, '거의 안 녹음') changed=False
+  Ca2: old=(0.15, 0.2, '녹음') -> new=(0.15, 0.2, '녹음') changed=False
+  Mg2: old=(0.125, 0.25, '녹음') -> new=(0.125, 0.25, '녹음') changed=False
+  Al3: old=(0.15, 0.2, '녹음') -> new=(0.15, 0.2, '녹음') changed=False
+  Zn2: old=(0.2, 0.075, '미정') -> new=(0.2, 0.075, '미정') changed=False
+  Ba2: old=(None, None, 'not_in_table') -> new=(0.1, None, '미정') changed=False

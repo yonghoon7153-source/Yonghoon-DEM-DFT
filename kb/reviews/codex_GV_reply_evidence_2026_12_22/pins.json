@@ -1,0 +1,71 @@
+{
+  "revisions": {
+    "source": "1957613ef222c36d6bb527d26259e782a9e34abe",
+    "old": "39c993af304118fe7f011b4ce2821dc808cd8a2d"
+  },
+  "documents": [
+    {
+      "rev": "source",
+      "file": "kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md",
+      "sha256": "4055c7c3131f8c5f71512f6e1b1e63b943a5dabb69acc82fd5ee9c14757561e6",
+      "git_blob": "f53f13c1598c1dcfa36d46ee4bde6cbc8e11933c",
+      "bash_blocks": [
+        "31e07e2d44790a0e5ca03c64017ff587eaf0cfd1d842ecdec9782f82a6511b25",
+        "f8f44d03466603b7ab79a770aa1ac558f3c5331fb1c964cdf86146795b6b6f7b"
+      ]
+    },
+    {
+      "rev": "source",
+      "file": "kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md",
+      "sha256": "e1c80ffc6ca20cacb4bc0ac9d37ad39c571f48db860b0c642349b16be2680f38",
+      "git_blob": "55d1dc7c97506748ca083e90e3887d52e79a6d24",
+      "bash_blocks": [
+        "801c2c20fc9261dac048cf259a3878f37366e574968c87cd20b9913a211ae354",
+        "3653a2b472a84b68faf5c40eff4dea2a8807fecad93685935c1f3b9fb589038c",
+        "0d22dd450a64a2eb8335da8d5e15fc42fee93cffd21caa3f78313767626ad828",
+        "fd6ab14db1e8c64b7963c519102ff36384d4c7a63226d544576fed2ab77b6c0e"
+      ]
+    },
+    {
+      "rev": "old",
+      "file": "kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md",
+      "sha256": "1a803f3674ac78d9d55c45da8fd1b2e4d66f97a43652ed3c443f9f45b482e33e",
+      "git_blob": "83ac1c6068603a7a7db3db796cb8bc87ea24eaa7",
+      "bash_blocks": [
+        "b940f561ac8b974be49b3a174d5e223b803a8f312f485f2f554766bf80821f13",
+        "b0903319a929267eb4249d93f53c50ab87a6d29106d53456f3a61b1ea990de84"
+      ]
+    },
+    {
+      "rev": "old",
+      "file": "kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md",
+      "sha256": "81a2dd3081bc05e8475d071d6c794ca092e72235dfd8e89652b5fcde04859431",
+      "git_blob": "42b441813b77e1afbf5368e47be506e30eedec16",
+      "bash_blocks": [
+        "801c2c20fc9261dac048cf259a3878f37366e574968c87cd20b9913a211ae354",
+        "2f4e2bc8dea73e93a7695aaeb7399b0d53024164172285ea2b1504847fe0ac42",
+        "c0e6cc973a3afdecb170c7e761cda7fb3f4c6e64a5df656e6808558e0a9af875",
+        "86ec08ab97ef187c1ea02902ec2c61367423b447b26130caef4963d0ff6bc8c1"
+      ]
+    }
+  ],
+  "other_sha256": {
+    "tools/wad/run_gb_relax_ibb.sbatch": "a2c302fdae8c3c436003d6e0a587763b05f3c9c079e309bc1f8814563b9fd0f3",
+    "tools/wad/run_gb_theta_uma_kgy.sh": "e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651",
+    "tools/wad/test_stage2_fetch_block_v2.sh": "2b3a8eaa988b1012860b3eca741747067a001f226bbef017cca3557ed9dce3f0",
+    "tools/wad/test_theta_v1_kgy_block.sh": "c0036531ed4d8f38923fb2da7389d7c18fbe53dad982f7df9290427a3dbdd216",
+    "db/inputs/dem_req03_gb_relax_2026_12_08/110_0.47/SHA256SUMS": "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5",
+    "db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45/SHA256SUMS": "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2",
+    "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/SHA256SUMS": "035ad11242b22c899ec6e319ca334e3b6ede6a2359d1aa3ff492663605aa0835"
+  },
+  "reported_parent_111": {
+    "base": "220390aeb23476227c0c86df8cc9e170413b95c6",
+    "comparison_to_source": {
+      "ahead_by": 51,
+      "behind_by": 0,
+      "base_is_merge_base": true
+    },
+    "SHA256SUMS_blob_at_both_revs": "f37526f10540dbca8176e04330dff7c3513bf9be",
+    "real_collection_not_accessed": true
+  }
+}

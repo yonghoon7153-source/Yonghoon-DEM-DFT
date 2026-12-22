@@ -1,0 +1,238 @@
+{
+  "baseline_commit": "3b889b39f8ee37c7c7afe1439129b54f2ae7e327",
+  "total_cataloged": 33,
+  "total_visually_inspected": 24,
+  "pages": [
+    {
+      "label": "adeli2021_fig_1_Ca015_NPD.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/fig_1.png",
+      "bytes": 190428,
+      "sha256": "e1740ebf3c7655f1541db4bb2113b5a2e065f18e929166e6a79ca9e4664a0c14",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "adeli2021_fig_S1_Ca_series_XRD.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/fig_S1.png",
+      "bytes": 425176,
+      "sha256": "771f42d9498fadfd2ca5f1671c70d0c2f000fbfe46add6e057bfe5a1362bc875",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "adeli2021_fig_S3_Ca020_imp_XRD.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/fig_S3.png",
+      "bytes": 169962,
+      "sha256": "55bc978fa65fa3979ba7db0b9d545c33a951b01ef658f655a1d71da652e26919",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "adeli2021_txt_p3_Ca_limit_y015.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/txt_p3_ca_limit_y015_uiso.png",
+      "bytes": 393523,
+      "sha256": "591bb9201bcd2b031b8ed3c1d513a9191d4a8828feab3a40a558f3c2efbd324d",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "adeli2021_txt_p4_Cl_rich_less_Ca.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/txt_p4_cl_rich_less_ca.png",
+      "bytes": 90825,
+      "sha256": "984554e6d0073e10f0d3372ba68ffb40dd533a71677d7f251e3c87fdb9e5dd08",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "adeli2021_txt_p5_Al_Ga_limit.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/txt_p5_al_ga_limit_y010.png",
+      "bytes": 134348,
+      "sha256": "3833a6174c060e3aeefd0ab6513ac13d65f7a090cce1b7ba8e2a8b56fe9538b7",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "adeli2021_fig_S6_Al01_Cl125_XRD.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/fig_S6.png",
+      "bytes": 458608,
+      "sha256": "2f4d6a05dffaad18955aa854973e99612246c957560f1a51668c9cfb55bbdd82",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "adeli2021_fig_S7_Ga01_LeBail_XRD.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/fig_S7.png",
+      "bytes": 577875,
+      "sha256": "f7a4817fc201e34c5cb94569bd47e3383b9fb6b39c6ea135ea580263c1b32606",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "adeli2021_tab_S7_Al_Ga_sigma_caption.png",
+      "repo_path": "litdb/figures/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite/tab_S7.png",
+      "bytes": 254818,
+      "sha256": "474d1bd58923c7de4ddefcd9e2eb7b99373acd10944baebd94045ece10f1b09c",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "choi2022_fig_2_Al_only_XRD.png",
+      "repo_path": "litdb/figures/choi2022_cl_al_codoping_li6ps5cl_argyrodite/fig_2.png",
+      "bytes": 731086,
+      "sha256": "fbb96115bd26830de22090d29b24b07adbee3bbfcdfa7dd1b6742fdb3adbda90",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "choi2022_txt_p4_Al_series_XRD_start.png",
+      "repo_path": "litdb/figures/choi2022_cl_al_codoping_li6ps5cl_argyrodite/txt_p4_al_series_xrd_start.png",
+      "bytes": 99638,
+      "sha256": "ab7a7f72fad457e1feeb2315ab517614b2d6dc4da222983806a2802d09becb88",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "choi2022_txt_p5_Al_solubility_limit_y02.png",
+      "repo_path": "litdb/figures/choi2022_cl_al_codoping_li6ps5cl_argyrodite/txt_p5_al_solubility_limit_y02.png",
+      "bytes": 363574,
+      "sha256": "5f6d2c27cbbb757b4bc079be7c60052596d3ea29bad811b18ec80376ca36ff0d",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "zhang2020_fig_2_Al_B_Si_Ge_XRD.png",
+      "repo_path": "litdb/figures/zhang2020_al_substitution_li6ps5br_argyrodite/fig_2.png",
+      "bytes": 750867,
+      "sha256": "60f75d9ae1295d834bf4a0261faece3c23810b3037b64baf89a2a3f01dee47ba",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "zhang2020_txt_p3_Si_Ge_Cl_impurity.png",
+      "repo_path": "litdb/figures/zhang2020_al_substitution_li6ps5br_argyrodite/txt_p3_si_ge_impurity.png",
+      "bytes": 92782,
+      "sha256": "7ee160d9b2b99749f215a302615d850bbc1bcfc99f502ea59e93f893f8d8199e",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "zhang2020_txt_p3_Al_Br_limit.png",
+      "repo_path": "litdb/figures/zhang2020_al_substitution_li6ps5br_argyrodite/txt_p3_al_solubility_limit.png",
+      "bytes": 145590,
+      "sha256": "67155d006eb52a412488ac6bfa6fb087613e843fe46659926a41bca99c2f2a87",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "shanbhag2026_fig_1_Zn_Br_XRD_a.png",
+      "repo_path": "litdb/figures/shanbhag2026_zn_incorporation_li6ps5x_argyrodite/fig_1.png",
+      "bytes": 713926,
+      "sha256": "6e2c7ca11c5bbbc1619e3158e410c91414d5cd0bfc7fed567f52e74ce09e43b2",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "shanbhag2026_fig_2_Zn_Cl_XRD_NPD.png",
+      "repo_path": "litdb/figures/shanbhag2026_zn_incorporation_li6ps5x_argyrodite/fig_2.png",
+      "bytes": 613769,
+      "sha256": "8aff256866bf6894bfd0f8b40a429a16f901c0a7ab290cf5be3aa696bf7376f4",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "shanbhag2026_fig_S2_Zn_I_fail_XRD.png",
+      "repo_path": "litdb/figures/shanbhag2026_zn_incorporation_li6ps5x_argyrodite/fig_S2.png",
+      "bytes": 305575,
+      "sha256": "2c3bd6ab7db5b0361de89bac81d01a06d4253e7bdc74a0dd1e8e3e6d5537d9cb",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "shanbhag2026_txt_p5_Cl_NPD_I_fail.png",
+      "repo_path": "litdb/figures/shanbhag2026_zn_incorporation_li6ps5x_argyrodite/txt_p5_cl_npd_iodide_failure.png",
+      "bytes": 367899,
+      "sha256": "b3e060dcb215874321e9bbd6120db4b828d60f5fb816e297b0f67c47ffe31941",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "hartel2024_txt_p6_Zn_ZnS_x015.png",
+      "repo_path": "litdb/figures/hartel2024_transition_metal_substitution_argyrodite_structure_transport/txt_p6_solubility_zns_x015.png",
+      "bytes": 259046,
+      "sha256": "31a2ce7cd518c3f16d0091b3876dab2e9a9f848b219992342c634e1101f8ff4f",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "hartel2024_tab_S6_Zn015_ZnS11wt.png",
+      "repo_path": "litdb/figures/hartel2024_transition_metal_substitution_argyrodite_structure_transport/tab_S6.png",
+      "bytes": 93469,
+      "sha256": "c23af7f16a067c14f6e7ea81fc44e988be1bdca4b21a9f5b7b97e02b18e05fe1",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "jung2026_fig_1_SiO2_XRD.png",
+      "repo_path": "litdb/figures/jung2026_sio2_cosubstitution_mechanical_argyrodite/fig_1.png",
+      "bytes": 1588653,
+      "sha256": "181d466e8e7be35413d33595f3fd8f79c3619be64eb6f638aafbec371fc007b7",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "liyaru_gaf3_fig_1_GaF3_XRD.png",
+      "repo_path": "litdb/figures/liyaru_gaf3_codoping_argyrodite/fig_1.png",
+      "bytes": 429647,
+      "sha256": "7800c4496cf344231cfc06d976f9c759b90c79d6ba450b4afda66a33b77b82f5",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "jang2023_fig_1_ZnO_XRD.png",
+      "repo_path": "litdb/figures/jang2023_zno_cosubstitution_argyrodite/fig_1.png",
+      "bytes": 896105,
+      "sha256": "8841e82ec51d33f4e1e1961ca1785a169798f341694f1442b9dcc2cd85f37a54",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "li2024_fig_1_InF3_XRD.png",
+      "repo_path": "litdb/figures/li2024_inf3_argyrodite_ultrathin_film/fig_1.png",
+      "bytes": 620580,
+      "sha256": "304819de0a9daf95a494546339dded6fab61b1f3aeccfd957d2ea3427f06ba50",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "muy2025_fig_3_DFT_defect_conc.png",
+      "repo_path": "litdb/figures/muy2025_li7ps6_dopant_engineering_conductivity/fig_3.png",
+      "bytes": 344263,
+      "sha256": "fcdeca9e5be2977272925693dc3890a3394cede8039b000be8de22c563a7f634",
+      "visually_inspected_by_reviewer": false
+    },
+    {
+      "label": "muy2025_fig_6_Mg_exp.png",
+      "repo_path": "litdb/figures/muy2025_li7ps6_dopant_engineering_conductivity/fig_6.png",
+      "bytes": 129740,
+      "sha256": "1a9181a2ec27b78020ab321ac14d900fa136b42040ae6c58f3c1afbeb5b30b1e",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "choi2025_fig_1_Ag_XRD.png",
+      "repo_path": "litdb/figures/choi2025_silver_exsolution_argyrodite_anode_free/fig_1.png",
+      "bytes": 1703051,
+      "sha256": "a906eff278a02d882a361010eb87995bfa9e127c5eaa366032758f8b9a236110",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "wang2025_fig_1_YO_XRD.png",
+      "repo_path": "litdb/figures/wang2025_electronic_localization_yo_argyrodite/fig_1.png",
+      "bytes": 663648,
+      "sha256": "88bdbd5bf7d3c90886c6e91fe5ef67adf1cbf23e5837ab11d79447fac3f24126",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "yang2025_fig_1_LaO_XRD.png",
+      "repo_path": "litdb/figures/yang2025_lao_dualdoping_argyrodite_lacl3/fig_1.png",
+      "bytes": 759257,
+      "sha256": "cdad8f0ec1fe4e80d6bb714dfbbe759fa6d3f8c3d0329ceec67966d249f29d15",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "xu2026_fig_2_NdO_XRD.png",
+      "repo_path": "litdb/figures/xu2026_ndo_codoping_argyrodite/fig_2.png",
+      "bytes": 873595,
+      "sha256": "d3cbba5d7324ca977f2b67589a01ba8971640a3afbdb3efe4045dab34d1c5a95",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "ma2024_fig_1_Sb_XRD.png",
+      "repo_path": "litdb/figures/ma2024_sb_doping_lpsc_conductivity/fig_1.png",
+      "bytes": 565182,
+      "sha256": "40ae795dd7ad0ec81793b4e0d32301779402f3ea25f8e45132c52827a72b34e0",
+      "visually_inspected_by_reviewer": true
+    },
+    {
+      "label": "wu2026_fig_2_Ta_XRD.png",
+      "repo_path": "litdb/figures/wu2026_ta_argyrodite_selfpassivating/fig_2.png",
+      "bytes": 199664,
+      "sha256": "a0a08ef9fadd4695b8e332d2a008f84d37be7864ea3279288b496449d52b6bff",
+      "visually_inspected_by_reviewer": true
+    }
+  ]
+}

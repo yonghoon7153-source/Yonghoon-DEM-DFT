@@ -1,0 +1,61 @@
+=== 1. MUTATION PROBES AGAINST htcs_designs.py check() ===
+  [PASS(HOLE!)] baseline clean: []
+  [PASS(HOLE!)] mutate designs.inputs sha256: []
+  [PASS(HOLE!)] mutate designs.host_cell: []
+  [PASS(HOLE!)] mutate designs.mp_database_version: []
+  [PASS(HOLE!)] mutate prose §2-3 Ag1 class to 거의 안 녹음: []
+  [PASS(HOLE!)] mutate prose §4 G4 u_max to 20: []
+  [PASS(HOLE!)] mutate prose §8 caps to 9999: []
+  [PASS(HOLE!)] mutate card results_seen=True: []
+  [PASS(HOLE!)] mutate card citable=True: []
+  [PASS(HOLE!)] quote="0" (1-char trivial quote on Ag1): []
+  [PASS(HOLE!)] quote=" " (whitespace quote on Ag1): []
+  [PASS(HOLE!)] duplicate identical quote in also: []
+  [CRASH!] also = "bad_type" (string instead of list): TypeError: can only concatenate list (not "str") to list
+  [PASS(HOLE!)] NOTE row with x_single_max=0.99 (unvalidated): []
+  [PASS(HOLE!)] x_single_max=0.2, x_second_min=0.2 (both equal > 0.1, Si4 actual!): []
+  [PASS(HOLE!)] x_single_max=True (boolean masquerading as float>0.1!): []
+  [PASS(HOLE!)] path traversal digest=../properties/space_htcs_estimand_2026_12_22.json: []
+  [CRASH!] controls[0] missing id key (crash?): KeyError: 'id'
+  [CAUGHT] G4 extra key in simple_rulers: ["G4: simple_rulers 가 다르다 — 카드 {'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True], 'fake': [0, True]} · 계산 {'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]}"]
+  [HOLE!] read_json duplicate keys {"a":1,"a":2} -> {'a': 2} (no error!)
+  check_decision on proposed card: [] (note: does not verify decision_state or results_seen)
+
+=== 2. JUDGE() EDGE CASES & BUG PROBES ===
+Probe 2A (Ca2=1.25 high outlier, U=3):
+  멈춤: None G4 평균: {'뒤집힌_짝': 3.0, '한도': 3, '어긋난_꼭_짝': [], '통과': True}
+  기준 (T_good, T_poor): (1.25, 0.9) w8: 0.1
+  틀린_대조: ['Ta5']
+  Na1(0.75) grade: 녹는 쪽 | Sr2(0.79) grade: 녹는 쪽 | Ba2(1.30) grade: 애매
+  NOTE: All 4 normal solubles are <=0.15, poor Ta5=0.80, yet Sr2=0.79 is graded 녹는 쪽 and Ba2=1.30 (>Y3,La3,Ta5!) is 애매, while 틀린_대조==[]!!
+Probe 2B (Ca2=2.0, U=3): 기준= (2.0, 0.9) 틀린_대조= ['Ta5'] Sr2(0.79)= 녹는 쪽 Ba2(1.30)= 애매
+Probe 2C (4/9 sampled cells blow up by 1.50 eV):
+  멈춤: None G1: {'셀': 9, '중앙값': 0.010000000000000009, '최대': 1.5} w8: 0.1
+Probe 2D (Si4@Li fails G2 -> ZERO Li4 cells in G1!):
+  멈춤: None G1: {'셀': 8, '중앙값': 0.010000000000000009, '최대': 0.010000000000000009} w8: 0.1
+Probe 2E (6-way q=3 tie + 4 clean single winners -> global >8 cap):
+  후보: {1: ['Na1'], 2: ['Sr2'], 3: ['B3', 'Sc3', 'Ga3', 'In3', 'Gd3', 'Dy3'], 4: ['Sn4'], 5: ['Nb5']} 후보_원소_수: 10 후보_확정: False
+
+=== 3. G4 POWER & NULL ANALYSIS (MEAN-ONLY vs MEAN + BATCH1 + BATCH2) ===
+Rev 2 G4 table: {'n_good': 5, 'n_poor': 5, 'u_max': 3, 'p_pairs_only': [7, 252], 'same_q_pairs': [['Al3', 'Y3'], ['Al3', 'La3'], ['Al3', 'Nd3']], 'heavy_pairs': [['Ag1', 'Y3']], 'p_joint': [49, 2400], 'u_charge_gap': 10.5, 'u_best_charge_only': 1.5, 'u_Z': 1.0, 'simple_rulers': {'q × Z': [0.0, True], '자리 전하 차 + Z': [1.0, True]}}
+6-block correlated null {AE2, RE3, Q5, Ag, Si, Al}: 72/720 = 0.10000 (4.90x IID)
+7-block correlated null {AE2, RE3}: 432/5040 = 0.08571 (4.20x IID)
+8-block correlated null {RE3 only}: 2784/40320 = 0.06905 (3.38x IID)
+Favorable charge-order (1<2<4<3<5) + tiny noise: P(pass) = 1/4 = 0.25000 (12.24x IID!)
+
+MC Power (N=30,000): (delta, sigma_sys, sigma_batch) -> P(mean), P(b1), P(mean & b1 & b2)
+  delta=0.50, s_sys=0.15, s_b=0.08 -> mean=0.9513, b1=0.9342, all3=0.9009 (loss=+5.0 pp)
+  delta=0.40, s_sys=0.15, s_b=0.10 -> mean=0.8379, b1=0.7991, all3=0.7053 (loss=+13.3 pp)
+  delta=0.30, s_sys=0.10, s_b=0.10 -> mean=0.8613, b1=0.7936, all3=0.6721 (loss=+18.9 pp)
+  delta=0.30, s_sys=0.15, s_b=0.10 -> mean=0.6215, b1=0.5837, all3=0.4567 (loss=+16.5 pp)
+  delta=0.25, s_sys=0.10, s_b=0.12 -> mean=0.7110, b1=0.6180, all3=0.4370 (loss=+27.4 pp)
+  delta=0.50, s_sys=0.20, s_b=0.10 -> mean=0.8150, b1=0.7919, all3=0.7147 (loss=+10.0 pp)
+  delta=0.00, s_sys=0.10, s_b=0.10 -> mean=0.0207, b1=0.0222, all3=0.0051 (loss=+1.6 pp)
+  delta=0.00, s_sys=0.10, s_b=0.00 -> mean=0.0219, b1=0.0219, all3=0.0219 (loss=+0.0 pp)
+
+=== 4. DILUTE-LIMIT LP (K=1000 vs K=10) PRECISION TEST ===
+52-atom doped E_LP=-200.00000000, x=[4. 2. 4. 0. 0. 1.], res=0.00e+00
+  K=   2: E_LP(bK)-K*E_LP(h) = -8.0000000000, resid = 0.00e+00, Li3YCl6 coeff = 0.000000
+  K=  10: E_LP(bK)-K*E_LP(h) = -8.0000000000, resid = 0.00e+00, Li3YCl6 coeff = 0.000000
+  K= 100: E_LP(bK)-K*E_LP(h) = -8.0000000000, resid = 0.00e+00, Li3YCl6 coeff = 0.000000
+  K=1000: E_LP(bK)-K*E_LP(h) = -8.0000000000, resid = 0.00e+00, Li3YCl6 coeff = 0.000000

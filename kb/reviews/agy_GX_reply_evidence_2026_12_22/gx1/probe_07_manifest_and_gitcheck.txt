@@ -1,0 +1,4 @@
+3-element 27-M li2s_stage0 unique phases: total=1325, within_window=0, lowest_observed_out=0
+top formulas within_window: []
+within_window nsites >= 100 (0): []
+git status --porcelain: ''

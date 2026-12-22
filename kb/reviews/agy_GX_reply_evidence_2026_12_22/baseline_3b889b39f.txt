@@ -1,0 +1,72 @@
+BASELINE_COMMIT: 3b889b39f8ee37c7c7afe1439129b54f2ae7e327
+GIT_STATUS_PORCELAIN: ''
+
+=== PRIMARY FILE SHA-256 ===
+fe0faf67e13803c6221f93cd25e0d5c512868aa2386e932a3e0b068f5f14214d     77155  db/properties/space_htcs_estimand_2026_12_22.json
+a91445921112c0a5381015db6af6389a96db2f0e6d17ef87df2f0721b07aeb2a     48240  db/properties/space_htcs_designs.json
+821a45c51ffc72fef5dacfe0bbffa46800d864d958a33cd95d576a894fd68087     76485  tools/space/htcs_designs.py
+1ef12658d2c64346485da32038caf6503b037faa9b1355c03ed1a5b7961b3aa1      5227  db/structures/comp1_V0_k444.cif
+59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa     64271  tools/cascade/dissolution_energy.py
+
+=== htcs_designs.py --selftest ===
+selftest 185/185 통과
+
+=== htcs_designs.py check ===
+✅ 카드 = 봉인 표 = 다시 만든 목록 = digest 인용 = 결정 원장의 해시
+
+=== htcs_designs.py shape ===
+① {'n': 91, '꼴_수': 45, '꼴_사이_몫_pct': 96.3, '꼴_안_SD': 7.4, '자유도': 46, '전체_SD': 27.6}
+   할로겐만 다른 같은 셀 8 묶음 · 최대 폭 0.0000 meV/atom: AlCl3=AlF3=AlI3 · CaBr2=CaCl2=CaF2=CaS · Li2S=LiBr=LiF=LiI · MgCl2=MgF2=MgI2=MgS · NdCl3=NdF3 · ScCl3=ScF3 · YCl3=YF3 · ZrBr4=ZrF4
+   봉인된 황화물 · 할로겐화물 설계 44 가운데 우리 셀 규칙과 조성이 같은 것 28 (할로겐은 한 종류로) · S · Cl 만으로 똑같은 것 14: AlCl3 BaCl2 CaCl2 CaS FeCl3 GeS2 HfCl4 MgCl2 MgS NdCl3 ScCl3 SmCl3 SnS2 YCl3
+③ {'n': 91, '꼴_수': 45, '꼴_사이_몫_pct': 94.3, '꼴_안_SD': 17.2, '자유도': 46, '전체_SD': 51.3}
+   할로겐만 다른 같은 셀 8 묶음 · 최대 폭 0.0000 meV/atom: AlCl3=AlF3=AlI3 · CaBr2=CaCl2=CaF2=CaS · Li2S=LiBr=LiF=LiI · MgCl2=MgF2=MgI2=MgS · NdCl3=NdF3 · ScCl3=ScF3 · YCl3=YF3 · ZrBr4=ZrF4
+   봉인된 황화물 · 할로겐화물 설계 44 가운데 우리 셀 규칙과 조성이 같은 것 28 (할로겐은 한 종류로) · S · Cl 만으로 똑같은 것 14: AlCl3 BaCl2 CaCl2 CaS FeCl3 GeS2 HfCl4 MgCl2 MgS NdCl3 ScCl3 SmCl3 SnS2 YCl3
+
+=== htcs_designs.py geometry ===
+{
+ "구멍": 136,
+ "빈_자리": 28,
+ "대칭_연산": 16,
+ "서로_다른_배치": {
+  "Li1": 2,
+  "Li2": 36,
+  "Li3": 386,
+  "Li4": 2672,
+  "P3": 106,
+  "P4": 11,
+  "P5": 1,
+  "P6": 7,
+  "P7": 79,
+  "호스트_Li_하나_옮김": 45
+ },
+ "모두_4.5_A_안인_배치": {
+  "Li3": 44,
+  "Li4": 87,
+  "P3": 34,
+  "P7": 21
+ },
+ "두_배_셀": {
+  "행렬": [
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  "부피_배수": 2,
+  "M_사이_A": 14.2,
+  "한_축만_두_배면_A": 10.1
+ }
+}
+T·S (eV / M · 823 K) · 다 퍼짐: {'Li1': 0.295, 'Li2': 0.278, 'Li3': 0.256, 'Li4': 0.227, 'P3': 0.17, 'P4': 0.168, 'P5': 0.16, 'P6': 0.146, 'P7': 0.127}
+T·S (eV / M · 823 K) · 자리 짝마다 하나: {'Li1': 0.295, 'Li2': 0.537, 'Li3': 0.678, 'Li4': 0.779, 'P3': 0.671, 'P4': 0.465, 'P5': 0.16, 'P6': 0.405, 'P7': 0.549}

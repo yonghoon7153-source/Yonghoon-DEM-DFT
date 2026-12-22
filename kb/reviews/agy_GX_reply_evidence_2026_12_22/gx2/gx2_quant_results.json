@@ -1,0 +1,3661 @@
+{
+  "n_1d_descriptors": 87,
+  "Q2_scenarios": {
+    "rev2_pooled_5v5": {
+      "n_good": 5,
+      "n_poor": 5,
+      "n_pairs": 25,
+      "u_max": 3,
+      "n_same_q": 3,
+      "same_q_pairs": [
+        [
+          "Al3",
+          "Y3"
+        ],
+        [
+          "Al3",
+          "La3"
+        ],
+        [
+          "Al3",
+          "Nd3"
+        ]
+      ],
+      "n_heavy": 1,
+      "heavy_pairs": [
+        [
+          "Ag1",
+          "Y3"
+        ]
+      ],
+      "p_pairs_only": "1/36 = 0.027778",
+      "p_joint": "49/2400 = 0.020417",
+      "u_Z": 1.0,
+      "u_best_charge_only": 1.5,
+      "u_charge_gap": 10.5,
+      "simple_rulers": {
+        "q × Z": [
+          0.0,
+          true
+        ],
+        "자리 전하 차 + Z": [
+          1.0,
+          true
+        ]
+      },
+      "m_only_confound": "good 3/5 vs poor 0/5 (Fisher p=0.1667)",
+      "site_confound": "good Li-site 4/5 vs poor Li-site 0/5 (Fisher p=0.0476)",
+      "meets_open_cond": true
+    },
+    "ga_as_010_poor_5v6": {
+      "n_good": 5,
+      "n_poor": 6,
+      "n_pairs": 30,
+      "u_max": 3,
+      "n_same_q": 4,
+      "same_q_pairs": [
+        [
+          "Al3",
+          "Y3"
+        ],
+        [
+          "Al3",
+          "La3"
+        ],
+        [
+          "Al3",
+          "Nd3"
+        ],
+        [
+          "Al3",
+          "Ga3"
+        ]
+      ],
+      "n_heavy": 2,
+      "heavy_pairs": [
+        [
+          "Ag1",
+          "Y3"
+        ],
+        [
+          "Ag1",
+          "Ga3"
+        ]
+      ],
+      "p_pairs_only": "1/66 = 0.015152",
+      "p_joint": "4/385 = 0.010390",
+      "u_Z": 2.0,
+      "u_best_charge_only": 2.0,
+      "u_charge_gap": 11.0,
+      "simple_rulers": {
+        "q × Z": [
+          0.0,
+          true
+        ],
+        "자리 전하 차 + Z": [
+          1.0,
+          true
+        ]
+      },
+      "m_only_confound": "good 3/5 vs poor 1/6 (Fisher p=0.2424)",
+      "site_confound": "good Li-site 4/5 vs poor Li-site 1/6 (Fisher p=0.0801)",
+      "meets_open_cond": true
+    },
+    "ca_undecided_4v5": {
+      "n_good": 4,
+      "n_poor": 5,
+      "n_pairs": 20,
+      "u_max": 2,
+      "n_same_q": 3,
+      "same_q_pairs": [
+        [
+          "Al3",
+          "Y3"
+        ],
+        [
+          "Al3",
+          "La3"
+        ],
+        [
+          "Al3",
+          "Nd3"
+        ]
+      ],
+      "n_heavy": 1,
+      "heavy_pairs": [
+        [
+          "Ag1",
+          "Y3"
+        ]
+      ],
+      "p_pairs_only": "2/63 = 0.031746",
+      "p_joint": "373/15120 = 0.024669",
+      "u_Z": 1.0,
+      "u_best_charge_only": 1.5,
+      "u_charge_gap": 8.5,
+      "simple_rulers": {
+        "q × Z": [
+          0.0,
+          true
+        ],
+        "자리 전하 차 + Z": [
+          1.0,
+          true
+        ]
+      },
+      "m_only_confound": "good 2/4 vs poor 0/5 (Fisher p=0.1667)",
+      "site_confound": "good Li-site 3/4 vs poor Li-site 0/5 (Fisher p=0.0476)",
+      "meets_open_cond": true
+    },
+    "m_only_priority_6v5": {
+      "n_good": 6,
+      "n_poor": 5,
+      "n_pairs": 30,
+      "u_max": 3,
+      "n_same_q": 6,
+      "same_q_pairs": [
+        [
+          "Al3",
+          "Y3"
+        ],
+        [
+          "Al3",
+          "La3"
+        ],
+        [
+          "Al3",
+          "Nd3"
+        ],
+        [
+          "Ga3",
+          "Y3"
+        ],
+        [
+          "Ga3",
+          "La3"
+        ],
+        [
+          "Ga3",
+          "Nd3"
+        ]
+      ],
+      "n_heavy": 1,
+      "heavy_pairs": [
+        [
+          "Ag1",
+          "Y3"
+        ]
+      ],
+      "p_pairs_only": "1/66 = 0.015152",
+      "p_joint": "151/15400 = 0.009805",
+      "u_Z": 1.0,
+      "u_best_charge_only": 3.0,
+      "u_charge_gap": 14.0,
+      "simple_rulers": {
+        "q × Z": [
+          0.0,
+          true
+        ],
+        "자리 전하 차 + Z": [
+          4.0,
+          false
+        ]
+      },
+      "m_only_confound": "good 5/6 vs poor 0/5 (Fisher p=0.0152)",
+      "site_confound": "good Li-site 6/6 vs poor Li-site 0/5 (Fisher p=0.0022)",
+      "meets_open_cond": true
+    },
+    "m_in_second_phase_only_5v2": {
+      "n_good": 5,
+      "n_poor": 2,
+      "n_pairs": 10,
+      "u_max": 1,
+      "n_same_q": 1,
+      "same_q_pairs": [
+        [
+          "Al3",
+          "Y3"
+        ]
+      ],
+      "n_heavy": 1,
+      "heavy_pairs": [
+        [
+          "Ag1",
+          "Y3"
+        ]
+      ],
+      "p_pairs_only": "2/21 = 0.095238",
+      "p_joint": "3/35 = 0.085714",
+      "u_Z": 1.0,
+      "u_best_charge_only": 0.5,
+      "u_charge_gap": 5.0,
+      "simple_rulers": {
+        "q × Z": [
+          0.0,
+          true
+        ],
+        "자리 전하 차 + Z": [
+          1.0,
+          true
+        ]
+      },
+      "m_only_confound": "good 3/5 vs poor 0/2 (Fisher p=0.4286)",
+      "site_confound": "good Li-site 4/5 vs poor Li-site 0/2 (Fisher p=0.1429)",
+      "meets_open_cond": false
+    },
+    "drop_weak_labels_4v3": {
+      "n_good": 4,
+      "n_poor": 3,
+      "n_pairs": 12,
+      "u_max": 1,
+      "n_same_q": 2,
+      "same_q_pairs": [
+        [
+          "Al3",
+          "Y3"
+        ],
+        [
+          "Al3",
+          "La3"
+        ]
+      ],
+      "n_heavy": 1,
+      "heavy_pairs": [
+        [
+          "Ag1",
+          "Y3"
+        ]
+      ],
+      "p_pairs_only": "2/35 = 0.057143",
+      "p_joint": "1/20 = 0.050000",
+      "u_Z": 1.0,
+      "u_best_charge_only": 1.0,
+      "u_charge_gap": 4.5,
+      "simple_rulers": {
+        "q × Z": [
+          0.0,
+          true
+        ],
+        "자리 전하 차 + Z": [
+          0.0,
+          true
+        ]
+      },
+      "m_only_confound": "good 3/4 vs poor 0/3 (Fisher p=0.1429)",
+      "site_confound": "good Li-site 3/4 vs poor Li-site 0/3 (Fisher p=0.1429)",
+      "meets_open_cond": false
+    },
+    "ca_undec_and_ga_poor_4v6": {
+      "n_good": 4,
+      "n_poor": 6,
+      "n_pairs": 24,
+      "u_max": 3,
+      "n_same_q": 4,
+      "same_q_pairs": [
+        [
+          "Al3",
+          "Y3"
+        ],
+        [
+          "Al3",
+          "La3"
+        ],
+        [
+          "Al3",
+          "Nd3"
+        ],
+        [
+          "Al3",
+          "Ga3"
+        ]
+      ],
+      "n_heavy": 2,
+      "heavy_pairs": [
+        [
+          "Ag1",
+          "Y3"
+        ],
+        [
+          "Ag1",
+          "Ga3"
+        ]
+      ],
+      "p_pairs_only": "1/30 = 0.033333",
+      "p_joint": "389/18900 = 0.020582",
+      "u_Z": 2.0,
+      "u_best_charge_only": 2.0,
+      "u_charge_gap": 9.0,
+      "simple_rulers": {
+        "q × Z": [
+          0.0,
+          true
+        ],
+        "자리 전하 차 + Z": [
+          1.0,
+          true
+        ]
+      },
+      "m_only_confound": "good 2/4 vs poor 1/6 (Fisher p=0.5000)",
+      "site_confound": "good Li-site 3/4 vs poor Li-site 1/6 (Fisher p=0.1905)",
+      "meets_open_cond": true
+    }
+  },
+  "Q3_exact_block_and_charge_nulls": {
+    "rev2_pooled_5v5": {
+      "IID": "49/2400 = 0.020417",
+      "8_blocks_RE3": "29/420 = 0.069048 (3.38x)",
+      "7_blocks_RE3_Q5": "3/35 = 0.085714 (4.20x)",
+      "6_blocks_RE3_Q5_AE2": "1/10 = 0.100000 (4.90x)",
+      "random_charge_order_plus_noise": "7/240 = 0.029167 (1.43x)",
+      "n_passing_q_orders": 14,
+      "passing_q_orders": [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            1,
+            2,
+            4,
+            5,
+            3
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            1,
+            4,
+            2,
+            5,
+            3
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            2,
+            1,
+            4,
+            5,
+            3
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            2,
+            4,
+            1,
+            5,
+            3
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            4,
+            1,
+            2,
+            5,
+            3
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "24/96 = 0.2500"
+        ],
+        [
+          [
+            4,
+            2,
+            1,
+            5,
+            3
+          ],
+          "24/96 = 0.2500"
+        ]
+      ]
+    },
+    "ga_as_010_poor_5v6": {
+      "IID": "4/385 = 0.010390",
+      "9_blocks_RE3": "4/135 = 0.029630 (2.85x)",
+      "8_blocks_RE3_Q5": "31/840 = 0.036905 (3.55x)",
+      "7_blocks_RE3_Q5_AE2": "59/1260 = 0.046825 (4.51x)",
+      "random_charge_order_plus_noise": "1/50 = 0.020000 (1.93x)",
+      "n_passing_q_orders": 12,
+      "passing_q_orders": [
+        [
+          [
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            1,
+            2,
+            4,
+            5,
+            3
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            1,
+            4,
+            2,
+            5,
+            3
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            2,
+            1,
+            4,
+            5,
+            3
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            2,
+            4,
+            1,
+            5,
+            3
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            4,
+            1,
+            2,
+            5,
+            3
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "96/480 = 0.2000"
+        ],
+        [
+          [
+            4,
+            2,
+            1,
+            5,
+            3
+          ],
+          "96/480 = 0.2000"
+        ]
+      ]
+    },
+    "ca_undecided_4v5": {
+      "IID": "373/15120 = 0.024669",
+      "7_blocks_RE3": "8/105 = 0.076190 (3.09x)",
+      "6_blocks_RE3_Q5": "1/10 = 0.100000 (4.05x)",
+      "random_charge_order_plus_noise": "1/40 = 0.025000 (1.01x)",
+      "n_passing_q_orders": 12,
+      "passing_q_orders": [
+        [
+          [
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            1,
+            2,
+            4,
+            5,
+            3
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            1,
+            4,
+            2,
+            5,
+            3
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            2,
+            1,
+            4,
+            5,
+            3
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            2,
+            4,
+            1,
+            5,
+            3
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            4,
+            1,
+            2,
+            5,
+            3
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "12/48 = 0.2500"
+        ],
+        [
+          [
+            4,
+            2,
+            1,
+            5,
+            3
+          ],
+          "12/48 = 0.2500"
+        ]
+      ]
+    },
+    "m_only_priority_6v5": {
+      "IID": "151/15400 = 0.009805",
+      "9_blocks_RE3": "23/504 = 0.045635 (4.65x)",
+      "8_blocks_RE3_Q5": "1/16 = 0.062500 (6.37x)",
+      "6_blocks_RE3_Q5_AE2_G13": "11/120 = 0.091667 (9.35x)",
+      "random_charge_order_plus_noise": "1/120 = 0.008333 (0.85x)",
+      "n_passing_q_orders": 2,
+      "passing_q_orders": [
+        [
+          [
+            1,
+            2,
+            3,
+            5
+          ],
+          "144/1440 = 0.1000"
+        ],
+        [
+          [
+            2,
+            1,
+            3,
+            5
+          ],
+          "144/1440 = 0.1000"
+        ]
+      ]
+    }
+  },
+  "Q3_gaussian_mc_5v5": {
+    "chem_families_RE3_Q5": {
+      "0.0": "0.02033 ± 0.00020 (1.00x IID)",
+      "0.3": "0.03391 ± 0.00026 (1.66x IID)",
+      "0.5": "0.04439 ± 0.00029 (2.17x IID)",
+      "0.7": "0.05732 ± 0.00033 (2.81x IID)",
+      "0.85": "0.06841 ± 0.00036 (3.35x IID)"
+    },
+    "chem_families_RE3_Q5_AE2": {
+      "0.0": "0.02045 ± 0.00020 (1.00x IID)",
+      "0.3": "0.03582 ± 0.00026 (1.75x IID)",
+      "0.5": "0.04879 ± 0.00030 (2.39x IID)",
+      "0.7": "0.06399 ± 0.00035 (3.13x IID)",
+      "0.85": "0.07816 ± 0.00038 (3.83x IID)"
+    },
+    "same_charge_blocks": {
+      "0.0": "0.02053 ± 0.00020 (1.01x IID)",
+      "0.3": "0.02453 ± 0.00022 (1.20x IID)",
+      "0.5": "0.02692 ± 0.00023 (1.32x IID)",
+      "0.7": "0.02878 ± 0.00024 (1.41x IID)",
+      "0.85": "0.02970 ± 0.00024 (1.45x IID)"
+    }
+  },
+  "Q3_descriptors": {
+    "rev2_pooled_5v5": {
+      "n_1d_tested": 87,
+      "n_1d_passing": 3,
+      "passing_1d": [
+        {
+          "descriptor": "thermal_conductivity_W_mK",
+          "dir": "higher=sol",
+          "U": 0.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 429.0,
+            "Mg2": 156.0,
+            "Si4": 149.0,
+            "Al3": 237.0,
+            "Ca2": 201.0,
+            "Y3": 17.2,
+            "La3": 13.4,
+            "Nd3": 16.5,
+            "Sb5": 24.4,
+            "Ta5": 57.5
+          }
+        },
+        {
+          "descriptor": "thermal_diffusivity",
+          "dir": "higher=sol",
+          "U": 0.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 0.174,
+            "Mg2": 0.0877,
+            "Si4": 0.0907,
+            "Al3": 0.0979,
+            "Ca2": 0.2004,
+            "Y3": 0.0129,
+            "La3": 0.0112,
+            "Nd3": 0.0124,
+            "Sb5": 0.0176,
+            "Ta5": 0.0246
+          }
+        },
+        {
+          "descriptor": "specific_bulk_B_over_rho",
+          "dir": "higher=sol",
+          "U": 2.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 9.5329,
+            "Mg2": 25.8918,
+            "Si4": 42.0781,
+            "Al3": 28.1481,
+            "Ca2": 10.9677,
+            "Y3": 9.1682,
+            "La3": 4.544,
+            "Nd3": 4.5649,
+            "Sb5": 6.2715,
+            "Ta5": 11.9832
+          }
+        }
+      ],
+      "near_1d_count": 5,
+      "composites": {
+        "q * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * mass": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q^2 * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "1.5*charge_gap + 0.05*Z": {
+          "lower=sol": {
+            "U": 1.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 24.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q + 0.05*Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * r6": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * R_met": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "Z / k_th": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q / chi_P": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 25.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        }
+      },
+      "passing_c_gap_plus_cZ": [
+        [
+          0.027027,
+          0.028571,
+          3.0
+        ],
+        [
+          0.028571,
+          0.030303,
+          3.0
+        ],
+        [
+          0.030303,
+          0.032258,
+          3.0
+        ],
+        [
+          0.032258,
+          0.033333,
+          2.0
+        ],
+        [
+          0.033333,
+          0.037037,
+          1.0
+        ],
+        [
+          0.037037,
+          0.052632,
+          1.0
+        ],
+        [
+          0.052632,
+          0.058824,
+          0.0
+        ],
+        [
+          0.058824,
+          0.125,
+          0.0
+        ],
+        [
+          0.125,
+          0.142857,
+          0.0
+        ],
+        [
+          0.142857,
+          0.153846,
+          0.0
+        ],
+        [
+          0.153846,
+          0.166667,
+          0.0
+        ],
+        [
+          0.166667,
+          0.25,
+          0.0
+        ]
+      ],
+      "passing_c_q_plus_cZ": [
+        [
+          0.0,
+          1e-06,
+          3.0
+        ],
+        [
+          1e-06,
+          0.021739,
+          3.0
+        ],
+        [
+          0.021739,
+          0.023256,
+          2.0
+        ],
+        [
+          0.023256,
+          0.028571,
+          1.0
+        ],
+        [
+          0.028571,
+          0.037037,
+          1.0
+        ],
+        [
+          0.037037,
+          0.04,
+          1.0
+        ],
+        [
+          0.04,
+          0.058824,
+          0.0
+        ],
+        [
+          0.058824,
+          0.090909,
+          0.0
+        ],
+        [
+          0.090909,
+          0.142857,
+          0.0
+        ],
+        [
+          0.142857,
+          0.222222,
+          0.0
+        ],
+        [
+          0.222222,
+          0.25,
+          0.0
+        ]
+      ],
+      "p_random_linear_q_Z_r6_chiP": 0.12012
+    },
+    "ga_as_010_poor_5v6": {
+      "n_1d_tested": 87,
+      "n_1d_passing": 3,
+      "passing_1d": [
+        {
+          "descriptor": "thermal_conductivity_W_mK",
+          "dir": "higher=sol",
+          "U": 0.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 429.0,
+            "Mg2": 156.0,
+            "Si4": 149.0,
+            "Al3": 237.0,
+            "Ca2": 201.0,
+            "Y3": 17.2,
+            "La3": 13.4,
+            "Nd3": 16.5,
+            "Sb5": 24.4,
+            "Ta5": 57.5,
+            "Ga3": 40.6
+          }
+        },
+        {
+          "descriptor": "thermal_diffusivity",
+          "dir": "higher=sol",
+          "U": 0.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 0.174,
+            "Mg2": 0.0877,
+            "Si4": 0.0907,
+            "Al3": 0.0979,
+            "Ca2": 0.2004,
+            "Y3": 0.0129,
+            "La3": 0.0112,
+            "Nd3": 0.0124,
+            "Sb5": 0.0176,
+            "Ta5": 0.0246,
+            "Ga3": 0.0185
+          }
+        },
+        {
+          "descriptor": "specific_bulk_B_over_rho",
+          "dir": "higher=sol",
+          "U": 2.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 9.5329,
+            "Mg2": 25.8918,
+            "Si4": 42.0781,
+            "Al3": 28.1481,
+            "Ca2": 10.9677,
+            "Y3": 9.1682,
+            "La3": 4.544,
+            "Nd3": 4.5649,
+            "Sb5": 6.2715,
+            "Ta5": 11.9832,
+            "Ga3": 9.4755
+          }
+        }
+      ],
+      "near_1d_count": 0,
+      "composites": {
+        "q * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * mass": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q^2 * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "1.5*charge_gap + 0.05*Z": {
+          "lower=sol": {
+            "U": 1.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 29.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q + 0.05*Z": {
+          "lower=sol": {
+            "U": 1.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 29.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * r6": {
+          "lower=sol": {
+            "U": 1.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 29.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * R_met": {
+          "lower=sol": {
+            "U": 1.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 29.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "Z / k_th": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Al3",
+                "Ga3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q / chi_P": {
+          "lower=sol": {
+            "U": 3.0,
+            "wrong": [
+              [
+                "Al3",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          },
+          "higher=sol": {
+            "U": 27.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ],
+              [
+                "Ag1",
+                "Ga3"
+              ]
+            ],
+            "pass": false
+          }
+        }
+      },
+      "passing_c_gap_plus_cZ": [
+        [
+          0.027027,
+          0.028571,
+          3.0
+        ],
+        [
+          0.028571,
+          0.030303,
+          3.0
+        ],
+        [
+          0.030303,
+          0.032258,
+          3.0
+        ],
+        [
+          0.032258,
+          0.033333,
+          2.0
+        ],
+        [
+          0.033333,
+          0.037037,
+          1.0
+        ],
+        [
+          0.037037,
+          0.047619,
+          1.0
+        ],
+        [
+          0.047619,
+          0.052632,
+          1.0
+        ],
+        [
+          0.052632,
+          0.058824,
+          0.0
+        ],
+        [
+          0.058824,
+          0.1,
+          0.0
+        ],
+        [
+          0.1,
+          0.125,
+          0.0
+        ]
+      ],
+      "passing_c_q_plus_cZ": [
+        [
+          0.021739,
+          0.023256,
+          3.0
+        ],
+        [
+          0.023256,
+          0.028571,
+          2.0
+        ],
+        [
+          0.028571,
+          0.037037,
+          2.0
+        ],
+        [
+          0.037037,
+          0.04,
+          2.0
+        ],
+        [
+          0.04,
+          0.058824,
+          1.0
+        ],
+        [
+          0.058824,
+          0.090909,
+          0.0
+        ],
+        [
+          0.090909,
+          0.125,
+          0.0
+        ]
+      ],
+      "p_random_linear_q_Z_r6_chiP": 0.04708
+    },
+    "ca_undecided_4v5": {
+      "n_1d_tested": 87,
+      "n_1d_passing": 6,
+      "passing_1d": [
+        {
+          "descriptor": "covalent_radius",
+          "dir": "lower=sol",
+          "U": 2.0,
+          "u_max": 2,
+          "values": {
+            "Ag1": 1.45,
+            "Mg2": 1.41,
+            "Si4": 1.11,
+            "Al3": 1.21,
+            "Y3": 1.9,
+            "La3": 2.07,
+            "Nd3": 2.01,
+            "Sb5": 1.39,
+            "Ta5": 1.7
+          }
+        },
+        {
+          "descriptor": "metallic_radius",
+          "dir": "lower=sol",
+          "U": 2.0,
+          "u_max": 2,
+          "values": {
+            "Ag1": 1.445,
+            "Mg2": 1.602,
+            "Si4": 1.319,
+            "Al3": 1.432,
+            "Y3": 1.801,
+            "La3": 1.877,
+            "Nd3": 1.821,
+            "Sb5": 1.59,
+            "Ta5": 1.467
+          }
+        },
+        {
+          "descriptor": "molar_volume_cm3",
+          "dir": "lower=sol",
+          "U": 2.0,
+          "u_max": 2,
+          "values": {
+            "Ag1": 10.283,
+            "Mg2": 13.9845,
+            "Si4": 12.0588,
+            "Al3": 9.9932,
+            "Y3": 19.8806,
+            "La3": 22.5423,
+            "Nd3": 20.5766,
+            "Sb5": 18.1813,
+            "Ta5": 10.8417
+          }
+        },
+        {
+          "descriptor": "thermal_conductivity_W_mK",
+          "dir": "higher=sol",
+          "U": 0.0,
+          "u_max": 2,
+          "values": {
+            "Ag1": 429.0,
+            "Mg2": 156.0,
+            "Si4": 149.0,
+            "Al3": 237.0,
+            "Y3": 17.2,
+            "La3": 13.4,
+            "Nd3": 16.5,
+            "Sb5": 24.4,
+            "Ta5": 57.5
+          }
+        },
+        {
+          "descriptor": "thermal_diffusivity",
+          "dir": "higher=sol",
+          "U": 0.0,
+          "u_max": 2,
+          "values": {
+            "Ag1": 0.174,
+            "Mg2": 0.0877,
+            "Si4": 0.0907,
+            "Al3": 0.0979,
+            "Y3": 0.0129,
+            "La3": 0.0112,
+            "Nd3": 0.0124,
+            "Sb5": 0.0176,
+            "Ta5": 0.0246
+          }
+        },
+        {
+          "descriptor": "specific_bulk_B_over_rho",
+          "dir": "higher=sol",
+          "U": 1.0,
+          "u_max": 2,
+          "values": {
+            "Ag1": 9.5329,
+            "Mg2": 25.8918,
+            "Si4": 42.0781,
+            "Al3": 28.1481,
+            "Y3": 9.1682,
+            "La3": 4.544,
+            "Nd3": 4.5649,
+            "Sb5": 6.2715,
+            "Ta5": 11.9832
+          }
+        }
+      ],
+      "near_1d_count": 5,
+      "composites": {
+        "q * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * mass": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q^2 * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "1.5*charge_gap + 0.05*Z": {
+          "lower=sol": {
+            "U": 1.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 19.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q + 0.05*Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * r6": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * R_met": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "Z / k_th": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q / chi_P": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 20.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        }
+      },
+      "passing_c_gap_plus_cZ": [
+        [
+          0.027027,
+          0.028571,
+          2.0
+        ],
+        [
+          0.028571,
+          0.030303,
+          2.0
+        ],
+        [
+          0.030303,
+          0.033333,
+          2.0
+        ],
+        [
+          0.033333,
+          0.052632,
+          1.0
+        ],
+        [
+          0.052632,
+          0.058824,
+          0.0
+        ],
+        [
+          0.058824,
+          0.125,
+          0.0
+        ],
+        [
+          0.125,
+          0.153846,
+          0.0
+        ],
+        [
+          0.153846,
+          0.166667,
+          0.0
+        ],
+        [
+          0.166667,
+          0.25,
+          0.0
+        ]
+      ],
+      "passing_c_q_plus_cZ": [
+        [
+          0.021739,
+          0.023256,
+          2.0
+        ],
+        [
+          0.023256,
+          0.028571,
+          1.0
+        ],
+        [
+          0.028571,
+          0.04,
+          1.0
+        ],
+        [
+          0.04,
+          0.058824,
+          0.0
+        ],
+        [
+          0.058824,
+          0.090909,
+          0.0
+        ],
+        [
+          0.090909,
+          0.222222,
+          0.0
+        ],
+        [
+          0.222222,
+          0.25,
+          0.0
+        ]
+      ],
+      "p_random_linear_q_Z_r6_chiP": 0.12142
+    },
+    "m_only_priority_6v5": {
+      "n_1d_tested": 87,
+      "n_1d_passing": 7,
+      "passing_1d": [
+        {
+          "descriptor": "boiling_point_K",
+          "dir": "lower=sol",
+          "U": 3.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 2435.0,
+            "Mg2": 1363.0,
+            "Al3": 2743.0,
+            "Ca2": 1757.0,
+            "Zn2": 1180.0,
+            "Ga3": 2477.0,
+            "Y3": 3609.0,
+            "La3": 3737.0,
+            "Nd3": 3347.0,
+            "Sb5": 1860.0,
+            "Ta5": 5731.0
+          }
+        },
+        {
+          "descriptor": "cohesive_energy_eV",
+          "dir": "lower=sol",
+          "U": 3.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 2.95,
+            "Mg2": 1.51,
+            "Al3": 3.39,
+            "Ca2": 1.84,
+            "Zn2": 1.35,
+            "Ga3": 2.81,
+            "Y3": 4.37,
+            "La3": 4.47,
+            "Nd3": 3.4,
+            "Sb5": 2.75,
+            "Ta5": 8.1
+          }
+        },
+        {
+          "descriptor": "thermal_conductivity_W_mK",
+          "dir": "higher=sol",
+          "U": 1.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 429.0,
+            "Mg2": 156.0,
+            "Al3": 237.0,
+            "Ca2": 201.0,
+            "Zn2": 116.0,
+            "Ga3": 40.6,
+            "Y3": 17.2,
+            "La3": 13.4,
+            "Nd3": 16.5,
+            "Sb5": 24.4,
+            "Ta5": 57.5
+          }
+        },
+        {
+          "descriptor": "electrical_conductivity_MSm",
+          "dir": "higher=sol",
+          "U": 1.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 63.0,
+            "Mg2": 22.6,
+            "Al3": 37.7,
+            "Ca2": 29.8,
+            "Zn2": 16.9,
+            "Ga3": 7.1,
+            "Y3": 1.68,
+            "La3": 1.63,
+            "Nd3": 1.57,
+            "Sb5": 2.5,
+            "Ta5": 7.6
+          }
+        },
+        {
+          "descriptor": "thermal_diffusivity",
+          "dir": "higher=sol",
+          "U": 1.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 0.174,
+            "Mg2": 0.0877,
+            "Al3": 0.0979,
+            "Ca2": 0.2004,
+            "Zn2": 0.0419,
+            "Ga3": 0.0185,
+            "Y3": 0.0129,
+            "La3": 0.0112,
+            "Nd3": 0.0124,
+            "Sb5": 0.0176,
+            "Ta5": 0.0246
+          }
+        },
+        {
+          "descriptor": "D0_MS_bond_kJmol",
+          "dir": "lower=sol",
+          "U": 1.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 217.0,
+            "Mg2": 234.0,
+            "Al3": 374.0,
+            "Ca2": 334.0,
+            "Zn2": 224.8,
+            "Ga3": 398.0,
+            "Y3": 528.4,
+            "La3": 573.0,
+            "Nd3": 474.0,
+            "Sb5": 379.0,
+            "Ta5": 600.0
+          }
+        },
+        {
+          "descriptor": "thermal_expansion_ppmK",
+          "dir": "higher=sol",
+          "U": 0.0,
+          "u_max": 3,
+          "values": {
+            "Ag1": 18.9,
+            "Mg2": 24.8,
+            "Al3": 23.1,
+            "Ca2": 22.3,
+            "Zn2": 30.2,
+            "Ga3": 18.0,
+            "Y3": 10.6,
+            "La3": 12.1,
+            "Nd3": 9.6,
+            "Sb5": 11.0,
+            "Ta5": 6.3
+          }
+        }
+      ],
+      "near_1d_count": 4,
+      "composites": {
+        "q * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * mass": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q^2 * Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "1.5*charge_gap + 0.05*Z": {
+          "lower=sol": {
+            "U": 4.0,
+            "wrong": [],
+            "pass": false
+          },
+          "higher=sol": {
+            "U": 26.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q + 0.05*Z": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * r6": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q * R_met": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "Z / k_th": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        },
+        "q / chi_P": {
+          "lower=sol": {
+            "U": 0.0,
+            "wrong": [],
+            "pass": true
+          },
+          "higher=sol": {
+            "U": 30.0,
+            "wrong": [
+              [
+                "Al3",
+                "Y3"
+              ],
+              [
+                "Al3",
+                "La3"
+              ],
+              [
+                "Al3",
+                "Nd3"
+              ],
+              [
+                "Ga3",
+                "Y3"
+              ],
+              [
+                "Ga3",
+                "La3"
+              ],
+              [
+                "Ga3",
+                "Nd3"
+              ],
+              [
+                "Ag1",
+                "Y3"
+              ]
+            ],
+            "pass": false
+          }
+        }
+      },
+      "passing_c_gap_plus_cZ": [
+        [
+          0.047619,
+          0.052632,
+          2.0
+        ],
+        [
+          0.052632,
+          0.058824,
+          1.0
+        ],
+        [
+          0.058824,
+          0.1,
+          1.0
+        ],
+        [
+          0.1,
+          0.125,
+          0.0
+        ],
+        [
+          0.125,
+          0.142857,
+          0.0
+        ],
+        [
+          0.142857,
+          0.153846,
+          0.0
+        ],
+        [
+          0.153846,
+          0.166667,
+          0.0
+        ],
+        [
+          0.166667,
+          0.25,
+          0.0
+        ]
+      ],
+      "passing_c_q_plus_cZ": [
+        [
+          0.0,
+          1e-06,
+          0.0
+        ],
+        [
+          1e-06,
+          0.028571,
+          0.0
+        ],
+        [
+          0.028571,
+          0.037037,
+          0.0
+        ],
+        [
+          0.037037,
+          0.058824,
+          0.0
+        ],
+        [
+          0.058824,
+          0.125,
+          0.0
+        ],
+        [
+          0.125,
+          0.142857,
+          0.0
+        ],
+        [
+          0.142857,
+          0.222222,
+          0.0
+        ],
+        [
+          0.222222,
+          0.25,
+          0.0
+        ]
+      ],
+      "p_random_linear_q_Z_r6_chiP": 0.0978
+    }
+  },
+  "Q3_trivial_ruler_76_map": {
+    "q * Z (scaled 0.01)": {
+      "G4_mean": {
+        "뒤집힌_짝": 0.0,
+        "한도": 3,
+        "어긋난_꼭_짝": [],
+        "통과": true
+      },
+      "G6": {
+        "통과": true,
+        "사분위_범위": 1.3699999999999999,
+        "묶음_안_SD": 0.6047535527007115,
+        "n": 27,
+        "자유도": 22
+      },
+      "cuts": [
+        0.56,
+        1.71
+      ],
+      "pick_pool_grades": {
+        "녹는 쪽": [
+          "B3",
+          "Cs1",
+          "K1",
+          "Na1",
+          "Rb1"
+        ],
+        "애매": [
+          "Ba2",
+          "Ga3",
+          "Ge2",
+          "In3",
+          "Sb3",
+          "Sc3",
+          "Sn2",
+          "Sr2",
+          "Ti4",
+          "V5",
+          "Zn2",
+          "Zr4"
+        ],
+        "안 녹는 쪽": [
+          "Bi3",
+          "Dy3",
+          "Er3",
+          "Gd3",
+          "Hf4",
+          "Ho3",
+          "Lu3",
+          "Nb5",
+          "Sn4",
+          "Te4"
+        ]
+      },
+      "picks": {
+        "1": [
+          "Na1",
+          "K1"
+        ],
+        "2": [],
+        "3": [
+          "B3"
+        ],
+        "4": [],
+        "5": []
+      },
+      "n_pick_elements": 3,
+      "picks_confirmed": true
+    },
+    "1.5*gap + 0.05*Z": {
+      "G4_mean": {
+        "뒤집힌_짝": 1.0,
+        "한도": 3,
+        "어긋난_꼭_짝": [],
+        "통과": true
+      },
+      "G6": {
+        "통과": true,
+        "사분위_범위": 2.625,
+        "묶음_안_SD": 1.0073110839431436,
+        "n": 27,
+        "자유도": 22
+      },
+      "cuts": [
+        3.65,
+        3.6500000000000004
+      ],
+      "pick_pool_grades": {
+        "녹는 쪽": [
+          "B3",
+          "Cs1",
+          "Ge2",
+          "K1",
+          "Na1",
+          "Nb5",
+          "Rb1",
+          "Sr2",
+          "Ti4",
+          "V5",
+          "Zn2",
+          "Zr4"
+        ],
+        "안 녹는 쪽": [
+          "Ba2",
+          "Bi3",
+          "Dy3",
+          "Er3",
+          "Ga3",
+          "Gd3",
+          "Hf4",
+          "Ho3",
+          "In3",
+          "Lu3",
+          "Sb3",
+          "Sc3",
+          "Sn2",
+          "Sn4",
+          "Te4"
+        ]
+      },
+      "picks": {
+        "1": [
+          "Na1"
+        ],
+        "2": [
+          "Zn2"
+        ],
+        "3": [
+          "B3"
+        ],
+        "4": [
+          "Ti4"
+        ],
+        "5": [
+          "V5"
+        ]
+      },
+      "n_pick_elements": 5,
+      "picks_confirmed": true
+    },
+    "-k_th (scaled 0.01)": {
+      "G4_mean": {
+        "뒤집힌_짝": 0.0,
+        "한도": 3,
+        "어긋난_꼭_짝": [],
+        "통과": true
+      },
+      "G6": {
+        "통과": true,
+        "사분위_범위": 0.4290000000000001,
+        "묶음_안_SD": 0.2954697667407805,
+        "n": 27,
+        "자유도": 22
+      },
+      "cuts": [
+        -1.49,
+        -0.244
+      ],
+      "pick_pool_grades": {
+        "애매": [
+          "B3",
+          "Cs1",
+          "Ga3",
+          "Ge2",
+          "In3",
+          "K1",
+          "Na1",
+          "Nb5",
+          "Rb1",
+          "Sn2",
+          "Sn4",
+          "Sr2",
+          "V5",
+          "Zn2"
+        ],
+        "안 녹는 쪽": [
+          "Ba2",
+          "Bi3",
+          "Dy3",
+          "Er3",
+          "Gd3",
+          "Hf4",
+          "Ho3",
+          "Lu3",
+          "Sb3",
+          "Sc3",
+          "Te4",
+          "Ti4",
+          "Zr4"
+        ]
+      },
+      "picks": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": []
+      },
+      "n_pick_elements": 0,
+      "picks_confirmed": true
+    }
+  },
+  "Q3_power_and_grades": {
+    "ideal_d0.50_sm0.10_sb0.05": {
+      "P_G4_mean": 0.9985,
+      "P_G4_all3": 0.9953,
+      "per_batch_penalty": 0.0033,
+      "P_G1": 0.9927,
+      "P_G1_and_G4_all3": 0.988,
+      "G1_max_gt_0.25_given_pass": 0.0037,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.0002,
+        "good_sol_before_hold": 0.832,
+        "good_sol_after_hold": 0.8128,
+        "good_hold_rate": 0.0413,
+        "good_LOO_flag_rate": 0.1653,
+        "good_sol_AND_LOO_clean": 0.6662,
+        "poor_insol_after_hold": 0.6236,
+        "poor_hold_rate": 0.0996
+      }
+    },
+    "ideal_d0.50_sm0.15_sb0.05": {
+      "P_G4_mean": 0.9601,
+      "P_G4_all3": 0.9367,
+      "per_batch_penalty": 0.0234,
+      "P_G1": 0.9929,
+      "P_G1_and_G4_all3": 0.9301,
+      "G1_max_gt_0.25_given_pass": 0.0035,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.0183,
+        "good_sol_before_hold": 0.8211,
+        "good_sol_after_hold": 0.8056,
+        "good_hold_rate": 0.0335,
+        "good_LOO_flag_rate": 0.1737,
+        "good_sol_AND_LOO_clean": 0.6562,
+        "poor_insol_after_hold": 0.6129,
+        "poor_hold_rate": 0.0756
+      }
+    },
+    "real_d0.50_sm0.15_sb0.08": {
+      "P_G4_mean": 0.9505,
+      "P_G4_all3": 0.9026,
+      "per_batch_penalty": 0.0479,
+      "P_G1": 0.7788,
+      "P_G1_and_G4_all3": 0.7029,
+      "G1_max_gt_0.25_given_pass": 0.1863,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.0172,
+        "good_sol_before_hold": 0.8049,
+        "good_sol_after_hold": 0.7808,
+        "good_hold_rate": 0.0499,
+        "good_LOO_flag_rate": 0.1757,
+        "good_sol_AND_LOO_clean": 0.6442,
+        "poor_insol_after_hold": 0.5774,
+        "poor_hold_rate": 0.0999
+      }
+    },
+    "real_d0.50_sm0.20_sb0.08": {
+      "P_G4_mean": 0.8248,
+      "P_G4_all3": 0.7514,
+      "per_batch_penalty": 0.0734,
+      "P_G1": 0.7799,
+      "P_G1_and_G4_all3": 0.5859,
+      "G1_max_gt_0.25_given_pass": 0.1871,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.0696,
+        "good_sol_before_hold": 0.7693,
+        "good_sol_after_hold": 0.7461,
+        "good_hold_rate": 0.0508,
+        "good_LOO_flag_rate": 0.1882,
+        "good_sol_AND_LOO_clean": 0.6231,
+        "poor_insol_after_hold": 0.5376,
+        "poor_hold_rate": 0.0864
+      }
+    },
+    "noisy_d0.50_sm0.20_sb0.12": {
+      "P_G4_mean": 0.808,
+      "P_G4_all3": 0.6875,
+      "per_batch_penalty": 0.1205,
+      "P_G1": 0.3634,
+      "P_G1_and_G4_all3": 0.2497,
+      "G1_max_gt_0.25_given_pass": 0.6187,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.0638,
+        "good_sol_before_hold": 0.7077,
+        "good_sol_after_hold": 0.6649,
+        "good_hold_rate": 0.0826,
+        "good_LOO_flag_rate": 0.1898,
+        "good_sol_AND_LOO_clean": 0.5719,
+        "poor_insol_after_hold": 0.4653,
+        "poor_hold_rate": 0.0946
+      }
+    },
+    "mod_d0.30_sm0.15_sb0.08": {
+      "P_G4_mean": 0.6473,
+      "P_G4_all3": 0.5187,
+      "per_batch_penalty": 0.1286,
+      "P_G1": 0.7808,
+      "P_G1_and_G4_all3": 0.4057,
+      "G1_max_gt_0.25_given_pass": 0.1859,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.1107,
+        "good_sol_before_hold": 0.6541,
+        "good_sol_after_hold": 0.6087,
+        "good_hold_rate": 0.0904,
+        "good_LOO_flag_rate": 0.204,
+        "good_sol_AND_LOO_clean": 0.5316,
+        "poor_insol_after_hold": 0.4133,
+        "poor_hold_rate": 0.0945
+      }
+    },
+    "muy2025_Ca(+0.40)_sm0.15_sb0.05": {
+      "P_G4_mean": 0.7927,
+      "P_G4_all3": 0.7478,
+      "per_batch_penalty": 0.0448,
+      "P_G1": 0.9932,
+      "P_G1_and_G4_all3": 0.7428,
+      "G1_max_gt_0.25_given_pass": 0.0038,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.2962,
+        "good_sol_before_hold": 0.9528,
+        "good_sol_after_hold": 0.9447,
+        "good_hold_rate": 0.015,
+        "good_LOO_flag_rate": 0.1949,
+        "good_sol_AND_LOO_clean": 0.7759,
+        "poor_insol_after_hold": 0.4495,
+        "poor_hold_rate": 0.0714
+      }
+    },
+    "muy2025_Al(+0.30)_sm0.15_sb0.05": {
+      "P_G4_mean": 0.6407,
+      "P_G4_all3": 0.5549,
+      "per_batch_penalty": 0.0858,
+      "P_G1": 0.9933,
+      "P_G1_and_G4_all3": 0.5511,
+      "G1_max_gt_0.25_given_pass": 0.0035,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.022,
+        "good_sol_before_hold": 0.9154,
+        "good_sol_after_hold": 0.8986,
+        "good_hold_rate": 0.0323,
+        "good_LOO_flag_rate": 0.1597,
+        "good_sol_AND_LOO_clean": 0.7625,
+        "poor_insol_after_hold": 0.554,
+        "poor_hold_rate": 0.1037
+      }
+    },
+    "muy2025_Al(+0.50)_sm0.15_sb0.05": {
+      "P_G4_mean": 0.2471,
+      "P_G4_all3": 0.1837,
+      "per_batch_penalty": 0.0633,
+      "P_G1": 0.9926,
+      "P_G1_and_G4_all3": 0.1825,
+      "G1_max_gt_0.25_given_pass": 0.0033,
+      "grade_stats": {
+        "P(T_sol >= T_insol | pass)": 0.0545,
+        "good_sol_before_hold": 0.9649,
+        "good_sol_after_hold": 0.9532,
+        "good_hold_rate": 0.019,
+        "good_LOO_flag_rate": 0.1763,
+        "good_sol_AND_LOO_clean": 0.7952,
+        "poor_insol_after_hold": 0.4586,
+        "poor_hold_rate": 0.1283
+      }
+    }
+  },
+  "Q3_deterministic_U3_cases": {
+    "1_bad_poor_Sb5_U3": {
+      "G4": {
+        "뒤집힌_짝": 3.0,
+        "한도": 3,
+        "어긋난_꼭_짝": [],
+        "통과": true
+      },
+      "T_sol": 0.25,
+      "T_insol": 0.6,
+      "sol_cut": 0.25,
+      "insol_cut": 0.6,
+      "good_grades": {
+        "Ag1": "녹는 쪽",
+        "Mg2": "녹는 쪽",
+        "Si4": "녹는 쪽",
+        "Al3": "녹는 쪽",
+        "Ca2": "녹는 쪽"
+      },
+      "poor_grades": {
+        "Y3": "안 녹는 쪽",
+        "La3": "안 녹는 쪽",
+        "Nd3": "안 녹는 쪽",
+        "Sb5": "녹는 쪽",
+        "Ta5": "안 녹는 쪽"
+      }
+    },
+    "1_bad_good_Ca2_U3": {
+      "G4": {
+        "뒤집힌_짝": 3.0,
+        "한도": 3,
+        "어긋난_꼭_짝": [],
+        "통과": true
+      },
+      "T_sol": 0.85,
+      "T_insol": 0.6,
+      "sol_cut": 0.5,
+      "insol_cut": 0.95,
+      "good_grades": {
+        "Ag1": "녹는 쪽",
+        "Mg2": "녹는 쪽",
+        "Si4": "녹는 쪽",
+        "Al3": "녹는 쪽",
+        "Ca2": "애매"
+      },
+      "poor_grades": {
+        "Y3": "녹는 쪽",
+        "La3": "애매",
+        "Nd3": "애매",
+        "Sb5": "애매",
+        "Ta5": "안 녹는 쪽"
+      }
+    },
+    "2_bad_poors_Sb5_Ta5_U3": {
+      "G4": {
+        "뒤집힌_짝": 3.0,
+        "한도": 3,
+        "어긋난_꼭_짝": [],
+        "통과": true
+      },
+      "T_sol": 0.25,
+      "T_insol": 0.22,
+      "sol_cut": 0.12,
+      "insol_cut": 0.35,
+      "good_grades": {
+        "Ag1": "녹는 쪽",
+        "Mg2": "녹는 쪽",
+        "Si4": "애매",
+        "Al3": "애매",
+        "Ca2": "애매"
+      },
+      "poor_grades": {
+        "Y3": "안 녹는 쪽",
+        "La3": "안 녹는 쪽",
+        "Nd3": "안 녹는 쪽",
+        "Sb5": "애매",
+        "Ta5": "애매"
+      }
+    }
+  },
+  "Q3_minimal_new_labels": {
+    "baseline_5v5": {
+      "shape": "5/5",
+      "u_max": 3,
+      "n_same_q": 3,
+      "n_heavy": 1,
+      "p_IID": "49/2400 = 0.02042",
+      "p_block": "3/35 = 0.08571",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 3,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity",
+        "-specific_bulk_B_over_rho"
+      ]
+    },
+    "+1_Zr4_poor_(5v6)": {
+      "shape": "5/6",
+      "u_max": 3,
+      "n_same_q": 4,
+      "n_heavy": 2,
+      "p_IID": "697/69300 = 0.01006",
+      "p_block": "31/840 = 0.03690",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+1_Ti4_poor_(5v6)": {
+      "shape": "5/6",
+      "u_max": 3,
+      "n_same_q": 4,
+      "n_heavy": 2,
+      "p_IID": "697/69300 = 0.01006",
+      "p_block": "31/840 = 0.03690",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+1_Sc3_poor_(5v6)": {
+      "shape": "5/6",
+      "u_max": 3,
+      "n_same_q": 4,
+      "n_heavy": 2,
+      "p_IID": "4/385 = 0.01039",
+      "p_block": "31/840 = 0.03690",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+1_B3_poor_(5v6)": {
+      "shape": "5/6",
+      "u_max": 3,
+      "n_same_q": 4,
+      "n_heavy": 6,
+      "p_IID": "1201/138600 = 0.00867",
+      "p_block": "23/840 = 0.02738",
+      "qZ_pass": false,
+      "qZ_U": 5.0,
+      "qZ_wrong": [
+        [
+          "Al3",
+          "B3"
+        ],
+        [
+          "Ag1",
+          "B3"
+        ],
+        [
+          "Mg2",
+          "B3"
+        ],
+        [
+          "Si4",
+          "B3"
+        ],
+        [
+          "Al3",
+          "B3"
+        ],
+        [
+          "Ca2",
+          "B3"
+        ]
+      ],
+      "gap_cZ_pass": false,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+1_Sn4_good_(6v5)": {
+      "shape": "6/5",
+      "u_max": 3,
+      "n_same_q": 3,
+      "n_heavy": 2,
+      "p_IID": "139/12600 = 0.01103",
+      "p_block": "1/16 = 0.06250",
+      "qZ_pass": false,
+      "qZ_U": 3.0,
+      "qZ_wrong": [
+        [
+          "Sn4",
+          "Y3"
+        ]
+      ],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+1_Ba2_good_(6v5)": {
+      "shape": "6/5",
+      "u_max": 3,
+      "n_same_q": 3,
+      "n_heavy": 3,
+      "p_IID": "1417/138600 = 0.01022",
+      "p_block": "5/84 = 0.05952",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": false,
+      "n_1d_pass": 1,
+      "pass_1d": [
+        "-thermal_diffusivity"
+      ]
+    },
+    "+2_Sn4_good+Zr4_poor_(6v6)": {
+      "shape": "6/6",
+      "u_max": 4,
+      "n_same_q": 5,
+      "n_heavy": 4,
+      "p_IID": "11713/1663200 = 0.00704",
+      "p_block": "431/15120 = 0.02851",
+      "qZ_pass": false,
+      "qZ_U": 4.0,
+      "qZ_wrong": [
+        [
+          "Sn4",
+          "Zr4"
+        ],
+        [
+          "Sn4",
+          "Y3"
+        ],
+        [
+          "Sn4",
+          "Zr4"
+        ]
+      ],
+      "gap_cZ_pass": false,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+2_Sn4_good+Ti4_poor_(6v6)": {
+      "shape": "6/6",
+      "u_max": 4,
+      "n_same_q": 5,
+      "n_heavy": 4,
+      "p_IID": "11713/1663200 = 0.00704",
+      "p_block": "431/15120 = 0.02851",
+      "qZ_pass": false,
+      "qZ_U": 4.0,
+      "qZ_wrong": [
+        [
+          "Sn4",
+          "Ti4"
+        ],
+        [
+          "Sn4",
+          "Y3"
+        ],
+        [
+          "Sn4",
+          "Ti4"
+        ]
+      ],
+      "gap_cZ_pass": false,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+2_Sn4_good+Sc3_poor_(6v6)": {
+      "shape": "6/6",
+      "u_max": 4,
+      "n_same_q": 4,
+      "n_heavy": 4,
+      "p_IID": "439/59400 = 0.00739",
+      "p_block": "7/240 = 0.02917",
+      "qZ_pass": false,
+      "qZ_U": 4.0,
+      "qZ_wrong": [
+        [
+          "Sn4",
+          "Y3"
+        ],
+        [
+          "Sn4",
+          "Sc3"
+        ]
+      ],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 2,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+2_Ba2_good+Zr4_poor_(6v6)": {
+      "shape": "6/6",
+      "u_max": 4,
+      "n_same_q": 4,
+      "n_heavy": 5,
+      "p_IID": "10691/1663200 = 0.00643",
+      "p_block": "401/15120 = 0.02652",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": false,
+      "n_1d_pass": 1,
+      "pass_1d": [
+        "-thermal_diffusivity"
+      ]
+    },
+    "+2_Zr4+Sc3_poor_(5v7)": {
+      "shape": "5/7",
+      "u_max": 4,
+      "n_same_q": 5,
+      "n_heavy": 3,
+      "p_IID": "6697/831600 = 0.00805",
+      "p_block": "503/22680 = 0.02218",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 3,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-dHf_chloride_per_M",
+        "-thermal_diffusivity"
+      ]
+    },
+    "+3_Sn4_good+Zr4+Sc3_poor_(6v7)": {
+      "shape": "6/7",
+      "u_max": 5,
+      "n_same_q": 6,
+      "n_heavy": 6,
+      "p_IID": "2297/491400 = 0.00467",
+      "p_block": "509/37800 = 0.01347",
+      "qZ_pass": false,
+      "qZ_U": 5.0,
+      "qZ_wrong": [
+        [
+          "Sn4",
+          "Zr4"
+        ],
+        [
+          "Sn4",
+          "Y3"
+        ],
+        [
+          "Sn4",
+          "Zr4"
+        ],
+        [
+          "Sn4",
+          "Sc3"
+        ]
+      ],
+      "gap_cZ_pass": false,
+      "n_1d_pass": 3,
+      "pass_1d": [
+        "-thermal_conductivity_W_mK",
+        "-dHf_chloride_per_M",
+        "-thermal_diffusivity"
+      ]
+    },
+    "pure_Monly_4v4(Ag,Al,Ca,Zn_vs_Sc,Y,Zr,Ta)": {
+      "shape": "4/4",
+      "u_max": 2,
+      "n_same_q": 2,
+      "n_heavy": 4,
+      "p_IID": "59/1680 = 0.03512",
+      "p_block": "29/420 = 0.06905",
+      "qZ_pass": true,
+      "qZ_U": 0.0,
+      "qZ_wrong": [],
+      "gap_cZ_pass": true,
+      "n_1d_pass": 14,
+      "pass_1d": [
+        "-chi_Sanderson",
+        "+melting_point_K",
+        "+boiling_point_K",
+        "+cohesive_energy_eV",
+        "-thermal_conductivity_W_mK",
+        "-electrical_conductivity_MSm",
+        "-dHf_sulfide_per_M",
+        "-dHf_chloride_per_M",
+        "-dHf_oxide_per_M",
+        "-thermal_diffusivity",
+        "+D0_MS_bond_kJmol",
+        "+heat_of_fusion_kJmol",
+        "+heat_of_vaporization",
+        "-thermal_expansion_ppmK"
+      ]
+    }
+  },
+  "Q5_milling_label_impact": {
+    "Y3": {
+      "old": [
+        0.05,
+        0.08,
+        "거의 안 녹음"
+      ],
+      "new": [
+        0.1,
+        0.08,
+        "거의 안 녹음"
+      ],
+      "changed": false,
+      "note": "Toan 2024 x_s=0.10 (NOT >0.10); Hikima 2020 YCl3 at x=0.10 (NOT <0.10) -> Y3 stays poor"
+    },
+    "Ca2": {
+      "old": [
+        0.15,
+        0.2,
+        "녹음"
+      ],
+      "new": [
+        0.15,
+        0.2,
+        "녹음"
+      ],
+      "changed": false,
+      "note": "Hikima 2020 x_s=0.11/fu, x_2=0.20; Toan 2024 x_s=0.10 -> Ca2 stays good"
+    },
+    "Mg2": {
+      "old": [
+        0.125,
+        0.25,
+        "녹음"
+      ],
+      "new": [
+        0.125,
+        0.25,
+        "녹음"
+      ],
+      "changed": false,
+      "note": "Toan 2024 x_s=0.10 -> Mg2 stays good"
+    },
+    "Al3": {
+      "old": [
+        0.15,
+        0.2,
+        "녹음"
+      ],
+      "new": [
+        0.15,
+        0.2,
+        "녹음"
+      ],
+      "changed": false,
+      "note": "Toan 2024 x_s=0.10 -> Al3 stays good"
+    },
+    "Zn2": {
+      "old": [
+        0.2,
+        0.075,
+        "미정"
+      ],
+      "new": [
+        0.2,
+        0.075,
+        "미정"
+      ],
+      "changed": false,
+      "note": "Toan 2024 x_s=0.10 -> Zn2 stays undecided"
+    },
+    "Ba2": {
+      "old": [
+        null,
+        null,
+        "not_in_table"
+      ],
+      "new": [
+        0.1,
+        null,
+        "미정"
+      ],
+      "changed": false,
+      "note": "Toan 2024 x_s=0.10 (NOT >0.10); Hikima 2020 BaS -> Ba2 stays undecided"
+    }
+  }
+}

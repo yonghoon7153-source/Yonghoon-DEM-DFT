@@ -7,7 +7,7 @@ letter: GX
 track: space-battery
 channel: codex
 kind: reply
-status: "수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 ZIP 33 파일 반입 → kb/reviews/codex_GX_reply_evidence_2026_12_22/ · ZIP 안 SHA256SUMS 32 일치) · 우리 재현 → kb/reviews/claude_GX_repro_2026_12_22/ · 카드는 안 고침 (agy 회신 뒤 대조표 → 개정 3) · 비준 아님"
+status: "수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 ZIP 33 파일 반입 → kb/reviews/codex_GX_reply_evidence_2026_12_22/ · ZIP 안 SHA256SUMS 32 일치) · 우리 재현 → kb/reviews/claude_GX_repro_2026_12_22/ · 대조표 claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md (12-22) · 카드는 안 고침 · 비준 아님"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -17,9 +17,9 @@ claimType: mixed
 evidenceScope: multi-source-primary
 ---
 
-요청: `kb/reviews/codex_GX_prompt_space_htcs_card_rev2_2026_12_22.md` · 증거 `kb/reviews/codex_GX_reply_evidence_2026_12_22/` (ZIP sha256 `02034050460ac98a…`) · 우리 재현 `kb/reviews/claude_GX_repro_2026_12_22/README.md` · 대조표는 agy 회신이 온 뒤 `claude_GX_reconcile_…` 로 (아직 없음)
+요청: `kb/reviews/codex_GX_prompt_space_htcs_card_rev2_2026_12_22.md` · 증거 `kb/reviews/codex_GX_reply_evidence_2026_12_22/` (ZIP sha256 `02034050460ac98a…`) · 우리 재현 `kb/reviews/claude_GX_repro_2026_12_22/README.md` · 대조표 `kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md`
 
-> ⛔ **같은 요청 (GX) 을 받은 다른 리뷰어는 자기 회신을 내기 전에 이 파일 · 증거 · 우리 재현을 열지 않는다** (서로의 판정을 안 보는 규칙).
+> 같은 요청의 다른 회신 (agy · ⚑보조) 도 12-22 에 왔다 — 둘 다 서로의 판정을 안 보고 냈다.
 > 아래는 증거 ZIP 의 `GX_reply_codex.md` 원문 그대로. 본문의 `L/` · `P/` · `T/` 링크는 증거 폴더 기준이다. 맨 아래 부록은 사용자가 같이 붙여 넣은 Codex 창 요약 (첨부 경로 · 로컬 경로 줄만 뺌).
 > 증거 폴더에는 ZIP 의 `source/` 열두 파일 (우리 카드 · 목록 · 도구 · 원자료 사본) 을 안 넣었다 — `3b889b39f` 의 우리 파일과 바이트까지 같다. 그래서 `SHA256SUMS` 의 `source/` 열두 줄은 이 폴더에서 안 맞는다.
 > 회신의 '비준하세요' 는 리뷰어의 권고다. 결정 `D-2026-12-22-space-htcs-solubility-map` 은 그대로 proposed 다.
