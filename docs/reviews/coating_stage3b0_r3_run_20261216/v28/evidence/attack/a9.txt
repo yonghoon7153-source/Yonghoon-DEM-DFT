@@ -1,0 +1,6 @@
+left after a stopped status: ['.job_accounting_round.<pid>'] 999123 TIMEOUT
+later status, same pid: STATUS state=RUNNING job=999123 arms_done=0/9 reruns=1 rerun_state=RUN | accounting file: {}
+rerun-check: (2, 'RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN\n')
+control, a fresh pid : STATUS state=RUNNING job=999123 arms_done=0/9 reruns=1 rerun_state=RUN | accounting file: {}
+overlap: after the newer round: {'999123': 'TIMEOUT', '999555': 'COMPLETED'} | after the older round landed last: {'999555': 'COMPLETED'}
+every mv refused: rc 0 | {'999123': 'TIMEOUT'}

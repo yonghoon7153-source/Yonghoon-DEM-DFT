@@ -7,6 +7,10 @@
 # status separates 'left the queue' from a squeue error through the error text and accounting (SELF-241); an
 # accounting query is recorded only when it succeeds with exactly one known state (tool v2, R3T-P109).  Every status
 # round replaces the recorded accounting as a whole and rerun / rerun-env ask first (tool v2.7, R3V6C-P107).
+# Tool v2.8 (CA27-01 / 02 / 03 / 07 / 10): a submission is judged on the answers its own command got and takes them along for
+# the job's guard; a submission whose job is over and that recorded no attempt can be made again with the same command;
+# rerun --arm also makes the first run of an arm that never started; Slurm never runs a job again by itself; summary
+# writes r3_summary.json again from the stored records.
 # Tool v2 (R3T-P108 / P302): start re-applies the probe rule with this launch's workers and job memory (200 probe steps,
 # s202, this registration); rerun passes the same pre-submit checks as start; the driver runs in isolated mode (-I);
 # only the job number of a multi-cluster sbatch answer is kept.
@@ -18,6 +22,7 @@
 #   bash ~/coating_r3_20261216/r3_run.sh status
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun --arm <ARM_ID> --confirm-first-author-go --confirm-dft-notified
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun-env --reason <WORD> --confirm-first-author-go --confirm-dft-notified --confirm-env-change
+#   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh summary
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh bundle            (or bundle-partial)
 
 set -u
@@ -52,7 +57,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-19029f336ef8e63f07ab68c58b27f2f3c755fe5c62714e4c93baf53ba08d9502  scripts/coating_mpm_stage3b0_r3.py
+3340f15cac9aabd5e58e9f5d3678563fabeb7be7e081e3bc39c22bd5543c878e  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -424,10 +429,13 @@ do_probe() {
 }
 
 write_sbatch() {
-    local sb="$1" cpus="$2" workers="$3" arms_arg="$4" attempt="$5" jname="$6" env_reason="${7:-}"
-    local env_arg=""
+    local sb="$1" cpus="$2" workers="$3" arms_arg="$4" attempt="$5" jname="$6" env_reason="${7:-}" acc="${8:-}"
+    local env_arg="" acc_arg=""
     if [ -n "$env_reason" ]; then
         env_arg=" --env-change-reason ${env_reason}"
+    fi
+    if [ -n "$acc" ]; then
+        acc_arg=" --accounting \"${acc}\""
     fi
     printf '#\041/bin/bash\n' > "$sb"
     cat >> "$sb" <<SBATCH_EOF
@@ -439,6 +447,7 @@ write_sbatch() {
 #SBATCH --cpus-per-task=${cpus}
 #SBATCH --mem=${SLURM_MEM_GB}G
 #SBATCH --time=${SLURM_TIME}
+#SBATCH --no-requeue
 #SBATCH --output=${OUT}/slurm_%j.out
 #SBATCH --error=${OUT}/slurm_%j.err
 
@@ -450,8 +459,53 @@ export VECLIB_MAXIMUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 export BLIS_NUM_THREADS=1
 
-"${PY}" -I "${DRIVER}" --run --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}${env_arg}
+"${PY}" -I "${DRIVER}" --run --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}${env_arg}${acc_arg}
 SBATCH_EOF
+}
+
+# v2.8 (CA27-01): the answers this very command got from the queue and the accounting (do_status writes them here as well).
+# The shared file can be replaced by any other status call at any time; a submission is judged on this copy, and its
+# job's guard reads the copy kept beside the marker.
+SUBMIT_ACC="$RUN/.s3r3_submit_accounting.$$"
+
+# A marker file holds the job number of one submission.  0 = there is none, or its job is over by this command's own
+# answers (the caller has made sure that no attempt was recorded): the submission may be made (again).  2 = not yet.
+submission_over() {
+    local mark="$1" what="$2" jid st
+    if [ -f "$mark" ]; then
+        :
+    else
+        return 0
+    fi
+    jid="$(head -n 1 "$mark" 2>/dev/null | tr -cd '0-9')"
+    st="$(awk -v j="$jid" '$1 == j {print $2}' "$SUBMIT_ACC" 2>/dev/null)"
+    case "$st" in
+        COMPLETED|FAILED|TIMEOUT|CANCELLED|OUT_OF_MEMORY|NODE_FAIL|PREEMPTED|BOOT_FAIL|DEADLINE)
+            echo "  NOTE ${what} was submitted as job ${jid}: that job is over (${st}) and recorded no attempt - submitting again"
+            return 0
+            ;;
+    esac
+    echo "STOP ${what} was already submitted as job ${jid}, and this command got no end state for that job (${st:-no line}) - when the accounting names its end, run the same command again (it submits again only if the job recorded no attempt)"
+    return 2
+}
+
+# The new job number under the marker's name; the marker of a job that is over is kept as <marker>.over_<job number>.
+record_submission() {
+    local mark="$1" jid="$2"
+    if [ -f "$mark" ]; then
+        mv -f "$mark" "${mark}.over_$(head -n 1 "$mark" 2>/dev/null | tr -cd '0-9')"
+    fi
+    printf '%s\n' "$jid" > "$mark"
+}
+
+any_attempt() {
+    local f
+    for f in "$OUT"/*/attempt_*; do
+        if [ -e "$f" ]; then
+            return 0
+        fi
+    done
+    return 1
 }
 
 do_start() {
@@ -476,8 +530,14 @@ do_start() {
     require_marker || return 2
     require_py || return 2
     if [ -f "$RUN/jobid.txt" ]; then
-        echo "STOP a job id is already recorded in this folder (one launch per folder) - use status / rerun"
-        return 2
+        if any_attempt; then
+            echo "STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun"
+            return 2
+        fi
+        local now
+        now="$(do_status "$SUBMIT_ACC")" || { echo "STOP status"; return 2; }
+        printf '%s\n' "$now" | tail -n 1
+        submission_over "$RUN/jobid.txt" "the launch (one per folder)" || return 2
     fi
     local mk dec
     if [ -f "$RUN/.s3r3_probe_status" ]; then
@@ -508,7 +568,7 @@ do_start() {
     sb_rc=$?
     jid="$(clean_job_id "$jid_raw" || true)"
     if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
-        printf '%s\n' "$jid" > "$RUN/jobid.txt"
+        record_submission "$RUN/jobid.txt" "$jid"
         printf 'all\n' > "$RUN/launched.txt"
         echo "SUBMITTED job_id=${jid} arms=9 workers=${WORKERS} cpus=${CPUS} time=${SLURM_TIME} qos=${SLURM_QOS} (largest arms first)"
         echo "watch: watch -n 30 'squeue -u \"\$USER\"; bash ${RUN}/r3_run.sh status'"
@@ -558,36 +618,35 @@ do_rerun() {
     slurm_checks 1 1 || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
     local now
-    now="$(do_status)" || { echo "STOP status"; return 2; }
+    now="$(do_status "$SUBMIT_ACC")" || { echo "STOP status"; return 2; }
     printf '%s\n' "$now" | tail -n 1
     local chk chk_rc att
-    chk="$("$PY" -I "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" 2>/dev/null | head -n 1)"
+    chk="$("$PY" -I "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" --accounting "$SUBMIT_ACC" 2>/dev/null | head -n 1)"
     chk_rc=$?
     case "$chk" in
-        RERUN_ALLOWED*) att="$(printf '%s\n' "$chk" | sed 's/.*attempt=//' | tr -cd '0-9')" ;;
+        RERUN_ALLOWED*|FIRST_RUN_ALLOWED*) att="$(printf '%s\n' "$chk" | sed 's/.*attempt=//' | tr -cd '0-9')" ;;
         *)
-            echo "STOP evaluator refused the rerun: ${chk} (rc=${chk_rc})"
+            echo "STOP evaluator refused the rerun: ${chk} (rc=${chk_rc}) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do"
             return 2
             ;;
     esac
-    if is_safe_uint "$att" 9 && [ "$att" -ge 2 ]; then
+    if is_safe_uint "$att" 9 && [ "$att" -ge 1 ]; then
         :
     else
         echo "STOP unexpected attempt number from the evaluator"
         return 2
     fi
-    if [ -f "$RUN/rerun_${arm}_attempt_${att}.jobid" ]; then
-        echo "STOP attempt ${att} of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)"
-        return 2
-    fi
+    local mark="$RUN/rerun_${arm}_attempt_${att}.jobid" acc="$RUN/rerun_${arm}_attempt_${att}.accounting.txt"
+    submission_over "$mark" "attempt ${att} of this arm" || return 2
     local sb="$RUN/r3_rerun_${arm}_attempt_${att}.sbatch"
-    write_sbatch "$sb" 1 1 "$arm" "$att" "${JOB_NAME}r"
+    mv -f "$SUBMIT_ACC" "$acc" || { echo "STOP the answers of this submission could not be stored"; return 2; }
+    write_sbatch "$sb" 1 1 "$arm" "$att" "${JOB_NAME}r" "" "$acc"
     local jid jid_raw sb_rc
     jid_raw="$(sbatch --parsable "$sb")"
     sb_rc=$?
     jid="$(clean_job_id "$jid_raw" || true)"
     if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
-        printf '%s\n' "$jid" > "$RUN/rerun_${arm}_attempt_${att}.jobid"
+        record_submission "$mark" "$jid"
         echo "SUBMITTED_RERUN job_id=${jid} arm=${arm} attempt=${att} (this arm only; the evaluator allowed it)"
         return 0
     fi
@@ -637,33 +696,32 @@ do_rerun_env() {
         echo "STOP nothing was launched from this folder"
         return 2
     fi
-    if [ -f "$RUN/rerun_env.jobid" ]; then
-        echo "STOP the nine-arm environment change was already submitted (once)"
-        return 2
-    fi
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks "$CPUS" "$WORKERS" || { echo "STOP slurm checks"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
     local now
-    now="$(do_status)" || { echo "STOP status"; return 2; }
+    now="$(do_status "$SUBMIT_ACC")" || { echo "STOP status"; return 2; }
     printf '%s\n' "$now" | tail -n 1
     local chk
-    chk="$("$PY" -I "$DRIVER" --env-change-check --out "$OUT" 2>/dev/null | head -n 1)"
+    chk="$("$PY" -I "$DRIVER" --env-change-check --out "$OUT" --accounting "$SUBMIT_ACC" 2>/dev/null | head -n 1)"
     case "$chk" in
         ENV_CHANGE_ALLOWED*) : ;;
         *)
-            echo "STOP evaluator refused the environment change: ${chk}"
+            echo "STOP evaluator refused the environment change: ${chk} - judged on the answers above; if they do not name the end of the first runs' job, run the same command again when they do"
             return 2
             ;;
     esac
+    local mark="$RUN/rerun_env.jobid" acc="$RUN/rerun_env.accounting.txt"
+    submission_over "$mark" "the nine-arm environment change (once)" || return 2
     local sb="$RUN/r3_rerun_env.sbatch"
-    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 2 "${JOB_NAME}e" "$clean"
+    mv -f "$SUBMIT_ACC" "$acc" || { echo "STOP the answers of this submission could not be stored"; return 2; }
+    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 2 "${JOB_NAME}e" "$clean" "$acc"
     local jid jid_raw sb_rc
     jid_raw="$(sbatch --parsable "$sb")"
     sb_rc=$?
     jid="$(clean_job_id "$jid_raw" || true)"
     if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
-        printf '%s\n' "$jid" > "$RUN/rerun_env.jobid"
+        record_submission "$mark" "$jid"
         echo "SUBMITTED_ENV_CHANGE job_id=${jid} arms=9 attempt=2 reason=${clean} (judged by the new runs; first-run receipts kept)"
         return 0
     fi
@@ -681,8 +739,11 @@ SQ_ERR="$RUN/.s3r3_squeue_err.$$"
 SACCT_OUT="$RUN/.s3r3_sacct_out.$$"
 
 accounting_round_end() {
-    local cur="$OUT/job_accounting.txt" now
+    local cur="$OUT/job_accounting.txt" copy="${1:-}" now
     rm -f "$SQ_ERR" "$SACCT_OUT"
+    if [ -n "$copy" ] && [ -f "$ACC_ROUND" ]; then
+        cat "$ACC_ROUND" > "$copy"
+    fi
     if [ -d "$OUT" ]; then
         :
     else
@@ -772,8 +833,9 @@ job_state() {
     return 0
 }
 
+# do_status [FILE]: this round's own answers go to FILE as well (v2.8: rerun / rerun-env / start judge on them)
 do_status() {
-    local st
+    local st copy="${1:-}"
     st="$(marker_state)"
     if [ "$st" = "OK" ]; then
         :
@@ -782,6 +844,11 @@ do_status() {
         return 2
     fi
     echo "ACTIVE run_dir=${RUN} code_dir=${CODE} out_dir=${OUT} marker=OK"
+    # v2.8 (CA27-10): a round starts empty - a stopped status call may have left its file under this process number
+    rm -f "$ACC_ROUND"
+    if [ -n "$copy" ]; then
+        : > "$copy"
+    fi
     local state="state=NOT_STARTED" id_tag="job=none" jid f asked=0
     if [ -f "$RUN/jobid.txt" ]; then
         jid="$(head -n 1 "$RUN/jobid.txt" 2>/dev/null | tr -cd '0-9')"
@@ -803,7 +870,7 @@ do_status() {
         fi
     done
     if [ "$asked" -eq 1 ]; then
-        accounting_round_end
+        accounting_round_end "$copy"
     fi
     local done_cnt=0 a
     for a in $ARMS; do
@@ -821,6 +888,21 @@ do_status() {
     fi
     echo "STATUS ${state} ${id_tag} arms_done=${done_cnt}/9 reruns=${reruns}${rr_states} summary=${summ} probe=${pr}"
     return 0
+}
+
+# v2.8 (CA27-07): the summary again from the stored records (nothing is run, no record is touched, no verdict is printed)
+do_summary() {
+    require_marker || return 2
+    require_py || return 2
+    verify_code_pins || { echo "STOP code pins"; return 2; }
+    if [ -f "$RUN/launched.txt" ]; then
+        :
+    else
+        echo "STOP nothing was launched from this folder"
+        return 2
+    fi
+    "$PY" -I "$DRIVER" --rewrite-summary --out "$OUT"
+    return $?
 }
 
 do_bundle() {
@@ -856,10 +938,14 @@ case "$cmd" in
     rerun) do_rerun "$@" ;;
     rerun-env) do_rerun_env "$@" ;;
     status) do_status ;;
+    summary) do_summary ;;
     bundle) do_bundle "full" ;;
     bundle-partial) do_bundle "partial" ;;
     *)
-        echo "Usage: r3_run.sh <check|probe|start|rerun|rerun-env|status|bundle|bundle-partial>"
+        echo "Usage: r3_run.sh <check|probe|start|rerun|rerun-env|status|summary|bundle|bundle-partial>"
         exit 2
         ;;
 esac
+rc=$?
+rm -f "$SUBMIT_ACC"
+exit "$rc"

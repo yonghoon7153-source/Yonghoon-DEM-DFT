@@ -8772,8 +8772,8 @@ class TestR3V27PinBoundary(unittest.TestCase):
         def expected(h, pin, env) -> bool:
             """The rule in words (L342 · L357 · L363), apart from the tool's code: a run in the last pin only as the one
             rerun of a single TECH-arm / TECH-resource run in its environment; a run in a pin never used only when every
-            older pin's first run was TECH-tool (a second run there does not count), all its runs prove the pin and the
-            next run keeps their environment."""
+            older pin holds one single run, a TECH-tool (v2.8, CA27-06: a second run there closes the arm), it proves the
+            pin and the next run keeps its environment."""
             blocks: list = []
             for a in h:
                 if blocks and blocks[-1][0][1] == a[1]:
@@ -8782,7 +8782,7 @@ class TestR3V27PinBoundary(unittest.TestCase):
                     blocks.append([a])
 
             def fix_open(b, e) -> bool:
-                return len(b) < 3 and b[0][0] == "TECH_TOOL" and all(a[3] and a[2] == e for a in b)
+                return len(b) == 1 and b[0][0] == "TECH_TOOL" and b[0][3] and b[0][2] == e
             pins = [b[0][1] for b in blocks]
             if len(set(pins)) != len(pins) or not all(fix_open(b, nx[0][2]) for b, nx in zip(blocks, blocks[1:])):
                 return False
@@ -8818,7 +8818,7 @@ class TestR3V27PinBoundary(unittest.TestCase):
                                 wrong.append((h, pin, e, bool(others), pre.get("reason"), fin["class"],
                                               (fin.get("tech_reasons") or [])[:2]))
             self.assertGreater(n, 10000)
-            self.assertGreater(n_allowed, 100)
+            self.assertGreater(n_allowed, 25)   # v2.8 (CA27-06): no longer after a second run in a TECH-tool's pin
             self.assertEqual(wrong[:6], [], f"{len(wrong)} of {n} histories where the two disagree")
             self.assertEqual(off[:6], [], f"{len(off)} histories where the permission is not the written rule")
             with self.subTest("an older FAIL stands only with its pin proven"):
@@ -9380,6 +9380,7 @@ class TestR3V27HonestCuts(unittest.TestCase):
                         drv._run_one_worker((spec, str(out), 1, None))
                 self.assertEqual(_v27_child(work), 9)
                 rest = ",".join(sp["arm_id"] for sp in drv.arm_specs() if sp["tag"] != "R4")
+                (out / drv.ACCOUNTING_NAME).write_text(f"{_V27_JOB} TIMEOUT\n", encoding="utf-8")   # v2.8: first runs made later
                 with _v27_arm(drv):
                     self.assertEqual(drv.main(["--run", "--out", str(out), "--workers", "1", "--arms", rest]), 0)
                 summ = json.loads((out / drv.SUMMARY_NAME).read_text(encoding="utf-8"))
@@ -9905,6 +9906,7 @@ class TestR3V27SummaryAndForms(unittest.TestCase):
         """R3V6C-P202 (Codex summary.py; the rest of R3T-P110): a summary is verified type by type (physics_result 0 is
         not false, 1.0 is not 1), carries its three run fields, and its code hashes are the verifying tool's own -
         another driver hash, a missing hash record or a missing label is refused by --verify-out and the formal bundle.
+        v2.8 (CA27-07): the formal bundle writes a summary with other code hashes again from the records and goes on.
         The tool hash inside an attempt's receipt is that attempt's (an older pin stays history, never compared here)."""
         drv = _drv()
         vals = s202_values()
@@ -9944,7 +9946,8 @@ class TestR3V27SummaryAndForms(unittest.TestCase):
                     self.assertEqual(_v27_cli(drv, "--verify-out", "--out", str(out))[0], 0 if want else 2, label)
                     rc, line = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "b.tgz", partial=False, extra_paths=[],
                                                deny_tokens=[])
-                    self.assertEqual(rc, 0 if want else 2, (label, line))
+                    again = label in ("another driver hash", "a frozen file's hash null", "frozen_pins_ok false")
+                    self.assertEqual(rc, 0 if want or again else 2, (label, line))
                     (root / "b.tgz").unlink(missing_ok=True)
         with self.subTest("control: an older-pin attempt beside a summary of this tool"):
             old = _v2_att(drv, "R1", 1, vals=vals)
@@ -9982,6 +9985,805 @@ class TestR3V27SummaryAndForms(unittest.TestCase):
                 self.assertIs(drv._name_form(name), want)
         ex = dict(_v23_kernel_ex(), python_cause_type="None")
         self.assertEqual(drv.record_form_problems("exception", ex), ["python_cause_type"])
+
+
+# ---------------------------------------------------------------------------
+# Tool v2.8 (2026-12-22): the independent attack review of v2.7 (docs/reviews/coating_stage3b0_r3_run_20261216/v27/
+# preattack_20261222/REPORT.md, ledger CA27-*).  Honest runs that were thrown away: a permitted run refused because a later
+# query had no answer (CA27-01), a start that one failed storage operation burnt (CA27-02), a job Slurm runs again by
+# itself (CA27-03), a finished set whose summary could not be written again (CA27-07).  And three holes: a refused run
+# that a new pin wiped (CA27-06), the answers a stopped status call left behind (CA27-10), the gate seed on the smoke path
+# (CA27-13).  Tests first.  None of them runs an MPM step: the arm function (or the locked core) is a stand-in.
+# ---------------------------------------------------------------------------
+
+_V28_LAUNCH = "999123"
+_V28_GO = ("--confirm-first-author-go", "--confirm-dft-notified")
+_V28_START = ("start", *_V28_GO, "--confirm-r2-hold-sealed")
+_V28_CHANGE = ("rerun-env", "--reason", "synthetic_change", *_V28_GO, "--confirm-env-change")
+_V28_OVER = ("COMPLETED", "FAILED", "TIMEOUT", "CANCELLED", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED", "BOOT_FAIL", "DEADLINE")
+
+
+class _V28Slurm:
+    """Fake Slurm with one state per job: the queue and the accounting answer job by job, and every submission gets its
+    own number (700001, 700002, ...) and keeps its script."""
+
+    def __init__(self, root: Path) -> None:
+        self.fake = _FakeSlurm(root)
+        self.d = root / "jobs"
+        self.d.mkdir()
+        (self.d / "next").write_text("700001\n", encoding="utf-8")
+        job = 'j=$(printf "%s" "$*" | sed "s/.*-j //; s/ .*//")\n'
+        _mkexe(self.fake.bin / "squeue", 'case "$*" in\n  *"-n "*) exit 0 ;;\n  *"%q %C"*) echo "cpu-60 20"; exit 0 ;;\nesac\n' + job
+               + f'if [ -f "{self.d}/queue_$j" ]; then cat "{self.d}/queue_$j"; exit 0; fi\n'
+               'echo "slurm_load_jobs error: Invalid job id specified" >&2\nexit 1\n')
+        _mkexe(self.fake.bin / "sacct", f'if [ -f "{self.d}/down" ]; then exit 1; fi\n' + job
+               + f'if [ -f "{self.d}/state_$j" ]; then cat "{self.d}/state_$j"; fi\nexit 0\n')
+        _mkexe(self.fake.bin / "sbatch", f'for a in "$@"; do last="$a"; done\nn=$(cat "{self.d}/next")\n'
+               f'cp "$last" "{self.d}/script_$n"\necho $((n + 1)) > "{self.d}/next"\necho "$n"\n')
+
+    def queued(self, jid: str, state: str = "PENDING") -> None:
+        (self.d / f"queue_{jid}").write_text(state + "\n", encoding="utf-8")
+
+    def over(self, jid: str, state: str) -> None:
+        """The job is gone from the queue; the accounting answers `state` ('' = it has no line for the job)."""
+        (self.d / f"queue_{jid}").unlink(missing_ok=True)
+        (self.d / f"state_{jid}").write_text(f"{state}|\n" if state else "", encoding="utf-8")
+
+    def down(self, on: bool = True) -> None:
+        """sacct ends with an error for every job (the accounting service does not answer)."""
+        (self.d / "down").write_text("", encoding="utf-8") if on else (self.d / "down").unlink(missing_ok=True)
+
+    def submitted(self) -> list[str]:
+        return sorted(p.name.split("_")[1] for p in self.d.glob("script_*"))
+
+    def script(self, jid: str) -> str:
+        return (self.d / f"script_{jid}").read_text(encoding="utf-8")
+
+
+def _v28_folder(drv, root: Path, suite: dict | None, *, launch: str | None = _V28_LAUNCH) -> tuple:
+    """A run folder after its launch: the marker, the launch's job number and the records of `suite` (tag -> attempts)."""
+    slurm = _V28Slurm(root)
+    run = root / "run"
+    run.mkdir()
+    (run / ".s3r3_stage_marker").write_text(REGISTRATION + "\n", encoding="utf-8")
+    if launch is not None:
+        (run / "jobid.txt").write_text(launch + "\n", encoding="utf-8")
+        (run / "launched.txt").write_text("all\n", encoding="utf-8")
+    if suite is not None:
+        _v2_write(drv, run / "out", suite)
+    return slurm, run, run / "out", _renv(root, slurm.fake, run)
+
+
+def _v28_job(drv, slurm: _V28Slurm, jid: str, make=None) -> tuple[int, str]:
+    """The submitted job starts: the driver's arguments exactly as its script has them (one worker, so that the stand-in
+    arm function reaches it whatever the start method) -> (exit code, what it printed)."""
+    import shlex
+    line = next(ln for ln in slurm.script(jid).splitlines() if " --run " in ln)
+    argv = shlex.split(line)
+    argv = argv[argv.index("--run"):]
+    argv[argv.index("--workers") + 1] = "1"
+    said = io.StringIO()
+    with _v27_arm(drv, make, job=jid), contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+        rc = drv.main(argv)
+    return rc, said.getvalue()
+
+
+def _v28_done(drv, tags, *, env=None, job: str | None = _V28_LAUNCH, vals=None) -> dict:
+    """Clean first runs of these arms by one job."""
+    s = {t: [_v2_att(drv, t, 1, vals=vals, env=env if env is not None else drv.env_record())] for t in tags}
+    for atts in s.values():
+        atts[0]["run_record"]["job_id"] = job
+    return s
+
+
+def _v28_cut(drv, tags, *, env=None, job: str = _V28_LAUNCH) -> dict:
+    """First runs cut with their job: the start record only."""
+    return {t: [{"attempt": 1, "receipt": None,
+                 "run_record": run_record(drv, t, env=env, cause="STARTED", job_id=job)}] for t in tags}
+
+
+def _v28_cli(drv, *argv) -> tuple[int, str]:
+    """_v27_cli; an option the tool does not know is an exit code too."""
+    try:
+        return _v27_cli(drv, *argv)
+    except SystemExit as exc:
+        return int(exc.code or 0), ""
+
+
+def _v28_snap(d: Path) -> dict:
+    """Every name under d, hidden ones included: the sha256 of a file, None for a folder."""
+    return {p.relative_to(d).as_posix(): _sha256(p) if p.is_file() else None for p in sorted(d.rglob("*"))} if d.is_dir() else {}
+
+
+def _v28_verdict(drv, out: Path) -> str:
+    return drv.evaluate_r3(drv.load_out(out), accounting=drv.load_accounting(out))["verdict"]
+
+
+class TestR3V28Submission(unittest.TestCase):
+    """CA27-01 · CA27-03: a submission is judged on the answers its own command received, takes them along for the job's
+    own guard, and can be made again when its job is over and recorded no attempt."""
+
+    @staticmethod
+    def _kinds(drv) -> tuple:
+        """(label, the records after a launch cut by the wall time, the runner command, the arms it runs)"""
+        vals, cur = s202_values(), drv.env_record()
+        return (("one arm", {**_v28_done(drv, [t for t in TAGS if t != "R1"], vals=vals), **_v28_cut(drv, ["R1"], env=cur)},
+                 ("rerun", "--arm", drv.spec_by_tag()["R1"]["arm_id"], *_V28_GO), ("R1",)),
+                ("the nine-arm change", _v28_cut(drv, TAGS, env=_V2_OLD_ENV), _V28_CHANGE, TAGS))
+
+    def test_144_an_allowed_run_starts_whatever_a_later_query_answers(self) -> None:
+        """CA27-01 (a3 · a4; new in v2.7): the rerun was allowed on the launch's TIMEOUT and submitted; one later status
+        round without that answer emptied the shared accounting file, and the job's own --run guard refused the work
+        (RERUN_NOT_ALLOWED; the nine-arm change, once only: OLD_RUN_TECH_TOOL).  Expected: the job runs, its attempt keeps
+        the state it was allowed on, and the finished run is judged the same while the accounting is away and back."""
+        drv = _drv()
+        for label, suite, cmd, arms in self._kinds(drv):
+            for later, act in (("the accounting does not answer", lambda s: s.down()),
+                               ("the launch is shown in the queue", lambda s: s.queued(_V28_LAUNCH, "RUNNING")),
+                               ("the accounting has no line for it", lambda s: s.over(_V28_LAUNCH, ""))):
+                with self.subTest(f"{label}: {later}"), tempfile.TemporaryDirectory() as td:
+                    slurm, _run, out, env = _v28_folder(drv, Path(td), suite)
+                    slurm.over(_V28_LAUNCH, "TIMEOUT")
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+                    act(slurm)
+                    self.assertEqual(_rsh(env, "status").returncode, 0)
+                    self.assertIsNone(drv.load_accounting(out).get(_V28_LAUNCH), "the shared file follows the last round")
+                    rc, said = _v28_job(drv, slurm, "700001")
+                    self.assertEqual(rc, 0, said)
+                    for t in arms:
+                        rr = json.loads((out / drv.spec_by_tag()[t]["arm_id"] / "attempt_2" / drv.RUN_RECORD_NAME).read_text(encoding="utf-8"))
+                        self.assertEqual(rr["earlier_job_states"], {_V28_LAUNCH: "TIMEOUT"}, t)
+                    self.assertEqual(_v28_verdict(drv, out), drv.VERDICT_PASS)
+                    slurm.down(False)
+                    slurm.over(_V28_LAUNCH, "TIMEOUT")
+                    self.assertEqual(_rsh(env, "status").returncode, 0)
+                    self.assertEqual(_v28_verdict(drv, out), drv.VERDICT_PASS)
+
+    def test_145_a_permission_is_judged_on_its_own_commands_answers(self) -> None:
+        """CA27-01 · CA27-10: between the command's own queries and the evaluator's answer another status round may land in
+        the shared accounting file (an older one last).  Expected: an older TIMEOUT gives no permission while the job runs
+        again, and an emptied file takes none away from a job the accounting has just called TIMEOUT."""
+        drv = _drv()
+        for label, suite, cmd, _arms in self._kinds(drv):
+            for late, text, running, allowed in (("an older TIMEOUT lands while the launch runs again", f"{_V28_LAUNCH} TIMEOUT\n", True, False),
+                                                 ("an empty round lands, the launch is over", "", False, True)):
+                with self.subTest(f"{label}: {late}"), tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    slurm, _run, out, env = _v28_folder(drv, root, suite)
+                    slurm.over(_V28_LAUNCH, "TIMEOUT")
+                    if running:
+                        slurm.queued(_V28_LAUNCH, "RUNNING")
+                    (root / "late.txt").write_text(text, encoding="utf-8")
+                    _mkexe(root / "py", f'case "$*" in *--rerun-check*|*--env-change-check*) cp "{root}/late.txt" "{out}/job_accounting.txt" ;; '
+                                        f'esac\nexec "{env["S3R3_PY"]}" "$@"\n')
+                    p = _rsh(dict(env, S3R3_PY=str(root / "py")), *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]) if allowed else (2, []), p.stdout[-600:])
+                    if allowed:
+                        rc, said = _v28_job(drv, slurm, "700001")
+                        self.assertEqual((rc, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), said)
+                    else:
+                        self.assertIn("run the same command again", p.stdout, "what unlocks it")
+
+    def test_146_a_submission_that_recorded_no_attempt_is_made_again(self) -> None:
+        """CA27-01 (e2e second case): a rerun cancelled while it waited, or refused by its own guard, left its marker; the
+        evaluator allowed the arm and the runner refused for good ('already submitted') - for the nine-arm change, which is
+        made once, this was the end of the stage.  Expected: while the accounting of the command's own round does not
+        call the job over, no second submission and a sentence that says what is missing; once it does, the same command
+        submits again, and the old marker is kept under another name.  A recorded attempt is never made again."""
+        drv = _drv()
+        for label, suite, cmd, _arms in self._kinds(drv):
+            with tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v28_folder(drv, Path(td), suite)
+                slurm.over(_V28_LAUNCH, "TIMEOUT")
+                self.assertEqual(_rsh(env, *cmd).returncode, 0)
+                for waits, act in (("it waits in the queue", lambda s: s.queued("700001")),
+                                   ("it runs", lambda s: s.queued("700001", "RUNNING")),
+                                   ("it left the queue, the accounting has no line yet", lambda s: s.over("700001", "")),
+                                   ("the accounting says it is put back into the queue", lambda s: s.over("700001", "REQUEUED"))):
+                    with self.subTest(f"{label}: {waits}"):
+                        act(slurm)
+                        p = _rsh(env, *cmd)
+                        self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-600:])
+                        self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP .*already submitted as job 700001.*run the same command again")
+                with self.subTest(f"{label}: cancelled while it waited - submitted again"):
+                    slurm.over("700001", "CANCELLED by 1000")
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001", "700002"]), p.stdout[-600:])
+                    marks = {f.name: f.read_text(encoding="utf-8").strip() for f in run.iterdir() if ".jobid" in f.name}
+                    self.assertEqual(sorted(marks.values()), ["700001", "700002"], marks)
+                    self.assertEqual([v for k, v in marks.items() if k.endswith(".jobid")], ["700002"], marks)
+                    self.assertIn(" reruns=1 ", _rsh(env, "status").stdout)
+                with self.subTest(f"{label}: the second submission runs, then the arm is done"):
+                    self.assertIn("700002", slurm.submitted(), "there is no second submission")
+                    rc, said = _v28_job(drv, slurm, "700002")
+                    self.assertEqual((rc, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), said)
+                    slurm.over("700002", "COMPLETED")
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001", "700002"]), p.stdout[-600:])
+                    self.assertIn("evaluator refused", p.stdout)
+                with self.subTest(f"{label}: nothing half-written is left"):
+                    self.assertEqual([f.name for f in run.iterdir() if f.name.startswith((".s3r3_submit", ".s3r3_sacct", ".s3r3_squeue"))], [])
+        with self.subTest("one arm, refused by its own guard: nothing is run, then submitted again"), tempfile.TemporaryDirectory() as td:
+            _label, suite, cmd, _arms = self._kinds(drv)[0]
+            slurm, run, out, env = _v28_folder(drv, Path(td), suite)
+            slurm.over(_V28_LAUNCH, "TIMEOUT")
+            self.assertEqual(_rsh(env, *cmd).returncode, 0)
+            kept = list(run.glob("*.accounting.txt"))
+            self.assertEqual([p.read_text(encoding="utf-8") for p in kept], [f"{_V28_LAUNCH} TIMEOUT\n"], "the answers this submission was allowed on")
+            kept[0].unlink()
+            before = _v28_snap(out)
+            rc, said = _v28_job(drv, slurm, "700001")
+            self.assertEqual((rc, _v28_snap(out)), (2, before), said)
+            self.assertRegex(said, r"RERUN_NOT_ALLOWED.*nothing was computed.*same command")
+            slurm.over("700001", "FAILED")
+            self.assertEqual((_rsh(env, *cmd).returncode, slurm.submitted()), (0, ["700001", "700002"]))
+            self.assertEqual((_v28_job(drv, slurm, "700002")[0], _v28_verdict(drv, out)), (0, drv.VERDICT_PASS))
+        with self.subTest("the states after which a job does nothing more are the same in the tool and in the runner"):
+            self.assertEqual(sorted(getattr(drv, "JOB_END_STATES", ())), sorted(_V28_OVER))
+            self.assertIn("|".join(getattr(drv, "JOB_END_STATES", ("?",))) + ")", RUNNER.read_text(encoding="utf-8"))
+
+    def test_147_a_launch_that_started_no_arm_is_made_again(self) -> None:
+        """CA27-01 · CA27-02 for the launch itself: a launch cancelled while it waited (or whose nine starts could not be
+        recorded) left jobid.txt, and start refused the folder for good.  Expected: the same rule - its job over by this
+        command's own round and no attempt of any arm on disk; all three confirmations again; one attempt (or only its
+        hash note) = no second launch."""
+        drv = _drv()
+        with tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v28_folder(drv, Path(td), None, launch=None)
+            st = drv.prelaunch_rule(_probe_rec(36, drv.C0_PROBE_MS[36]), _probe_rec(48, drv.C0_PROBE_MS[48]), workers=9,
+                                    slurm_mem_gb=32, steps=200)
+            self.assertEqual(st["decision"], "LAUNCH_OK")
+            (run / drv.PROBE_NAME).write_text(json.dumps(st), encoding="utf-8")
+            (run / ".s3r3_probe_status").write_text("LAUNCH_OK\n", encoding="utf-8")
+            p = _rsh(env, *_V28_START)
+            self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+            with self.subTest("the launch waits, or the accounting does not answer: no second launch"):
+                slurm.queued("700001")
+                self.assertEqual((_rsh(env, *_V28_START).returncode, slurm.submitted()), (2, ["700001"]))
+                slurm.over("700001", "CANCELLED")
+                slurm.down()
+                p = _rsh(env, *_V28_START)
+                self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-600:])
+                self.assertIn("run the same command again", p.stdout)
+                slurm.down(False)
+            for what in ("a recorded first run", "only its hash note"):
+                with self.subTest(f"{what} of one arm: no second launch"):
+                    arm = out / drv.spec_by_tag()["R5"]["arm_id"]
+                    shutil.rmtree(arm, ignore_errors=True)
+                    _v2_write(drv, out, _v28_cut(drv, ["R5"], job="700001"))
+                    if what.startswith("only"):
+                        shutil.rmtree(arm / "attempt_1")
+                    p = _rsh(env, *_V28_START)
+                    self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-600:])
+                    self.assertIn("one launch per folder", p.stdout)
+            shutil.rmtree(out, ignore_errors=True)
+            with self.subTest("cancelled, nothing recorded: launched again with all three confirmations"):
+                self.assertEqual((_rsh(env, *_V28_START[:-1]).returncode, slurm.submitted()), (2, ["700001"]))
+                p = _rsh(env, *_V28_START)
+                self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001", "700002"]), p.stdout[-600:])
+                self.assertEqual((run / "jobid.txt").read_text(encoding="utf-8"), "700002\n")
+                self.assertEqual([f.read_text(encoding="utf-8") for f in run.glob("jobid.txt.*")], ["700001\n"])
+                rc, said = _v28_job(drv, slurm, "700002")
+                self.assertEqual((rc, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), said)
+
+    def test_148_no_submission_is_run_again_by_slurm_itself(self) -> None:
+        """CA27-03 (a6; conditional on the cluster's setting): after a node failure Slurm may run the same job again; its
+        guard refuses (the attempts are there), so the job's last state is FAILED and the nine arms cut by the node read
+        TECH-tool instead of TECH-resource.  Expected: every batch script asks for no requeue before its first command."""
+        drv = _drv()
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, _v28_cut(drv, TAGS))
+            aid = drv.spec_by_tag()["R1"]["arm_id"]
+            with self.subTest("what a requeued job would do to the nine arms"):
+                with _v27_arm(drv, job=_V28_LAUNCH):
+                    self.assertEqual(drv.main(["--run", "--out", str(out), "--workers", "1", "--arms", "all"]), 2)
+                got = {st: drv.rerun_allowed(drv.load_out(out), aid, accounting={_V28_LAUNCH: st})["allowed"] for st in ("NODE_FAIL", "FAILED")}
+                self.assertEqual(got, {"NODE_FAIL": True, "FAILED": False})
+        scripts = {}
+        with tempfile.TemporaryDirectory() as td:
+            slurm, run, _out, env = _v28_folder(drv, Path(td), None, launch=None)
+            st = drv.prelaunch_rule(_probe_rec(36, drv.C0_PROBE_MS[36]), _probe_rec(48, drv.C0_PROBE_MS[48]), workers=9,
+                                    slurm_mem_gb=32, steps=200)
+            (run / drv.PROBE_NAME).write_text(json.dumps(st), encoding="utf-8")
+            (run / ".s3r3_probe_status").write_text("LAUNCH_OK\n", encoding="utf-8")
+            self.assertEqual(_rsh(env, *_V28_START).returncode, 0)
+            scripts["start"] = slurm.script("700001")
+        for label, suite, cmd, _arms in self._kinds(drv):
+            with tempfile.TemporaryDirectory() as td:
+                slurm, _run, _out, env = _v28_folder(drv, Path(td), suite)
+                slurm.over(_V28_LAUNCH, "TIMEOUT")
+                self.assertEqual(_rsh(env, *cmd).returncode, 0)
+                scripts[label] = slurm.script("700001")
+        self.assertEqual(len(scripts), 3)
+        for label, txt in scripts.items():
+            with self.subTest(label):
+                head = []
+                for ln in txt.splitlines()[1:]:
+                    if not ln.startswith("#SBATCH "):
+                        break
+                    head.append(ln)
+                self.assertIn("#SBATCH --no-requeue", head)
+
+
+class TestR3V28Start(unittest.TestCase):
+    """CA27-02: a start that could not be recorded computed nothing, so it leaves nothing; an arm that never started gets
+    its first run later."""
+
+    @staticmethod
+    def _failing(drv, k: int, exc: BaseException) -> list:
+        """The k-th storage operation of the tool raises exc (a folder made, a file opened for writing, written, synced to
+        the storage, renamed) - one operation, everything after it works again."""
+        n = [0]
+        real_open, real_sync, real_replace, real_mkdir = open, os.fsync, os.replace, Path.mkdir
+
+        def hit():
+            n[0] += 1
+            if n[0] == k:
+                raise exc
+
+        class File:
+            def __init__(self, fh):
+                self.fh = fh
+
+            def write(self, data):
+                hit()
+                return self.fh.write(data)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_a):
+                self.fh.close()
+
+            def __getattr__(self, name):
+                return getattr(self.fh, name)
+
+        def op(p, mode="r", *a, **kw):
+            if "w" not in mode:
+                return real_open(p, mode, *a, **kw)
+            hit()
+            return File(real_open(p, mode, *a, **kw))
+        return [mock.patch.object(drv, "open", op, create=True),
+                mock.patch.object(os, "fsync", lambda fd: (hit(), real_sync(fd))[1]),
+                mock.patch.object(os, "replace", lambda a, b, *x, **y: (hit(), real_replace(a, b, *x, **y))[1]),
+                mock.patch.object(Path, "mkdir", lambda self, *a, **kw: (hit(), real_mkdir(self, *a, **kw))[1])]
+
+    @staticmethod
+    def _work(drv, out: Path, tag: str, attempt: int, patches=(), returned: Path | None = None, log=None) -> tuple[str, str]:
+        log = log if log is not None else io.StringIO()
+        with _v27_arm(drv, returned=returned), contextlib.redirect_stdout(log), contextlib.ExitStack() as st:
+            for p in patches:
+                st.enter_context(p)
+            try:
+                res = drv._run_one_worker((drv.spec_by_tag()[tag], str(out), attempt, None))[1]
+            except OSError as exc:
+                res = f"RAISED:{type(exc).__name__}"
+        return res, log.getvalue()
+
+    def test_149_a_start_that_cannot_be_recorded_leaves_nothing(self) -> None:
+        """CA27-02 (a11 · a8): one storage operation fails between the attempt's folder and its start record; the tool says
+        'nothing computed' and left an empty attempt folder: CLOSED_TECH_HOLD, attempts 2 and 3 refused, and the returned
+        copy of the same data read 'rerun once'.  Expected, for every single operation of the start: no folder, no hash
+        note, no reserve and no temporary file; the arm reads as before; the same attempt number starts later."""
+        import errno
+        drv = _drv()
+        aid = drv.spec_by_tag()["R9"]["arm_id"]
+        limit = _v2_att(drv, "R9", 1, vals=s202_values(), env=drv.env_record(), cause="TIME_LIMIT",
+                        core_mut=lambda c: c.update(status="TIME_LIMIT", pinch_dwell_completed=False))
+        for attempt, first in ((1, {}), (2, {"R9": [limit]})):
+            for exc in (OSError(errno.EIO, "synthetic"), OSError(errno.ENOSPC, "synthetic"), MemoryError("synthetic")):
+                name = errno.errorcode[exc.errno] if isinstance(exc, OSError) else "MemoryError"
+                swept = 0
+                for k in range(1, 60):
+                    with tempfile.TemporaryDirectory() as td:
+                        out, back = Path(td) / "out", Path(td) / "returned"
+                        _v2_write(drv, out, first)
+                        before = _v28_snap(out / aid)
+                        res, log = self._work(drv, out, "R9", attempt, self._failing(drv, k, exc), back)
+                        if res != "NOT_STARTED":
+                            break
+                        swept += 1
+                        with self.subTest(f"attempt {attempt}, {name} at storage operation {k}"):
+                            self.assertFalse(back.is_file(), "the arm function was not reached")
+                            self.assertIn("nothing computed", log)
+                            self.assertEqual(_v28_snap(out / aid), before)
+                            ra = drv.rerun_allowed(drv.load_out(out), aid)
+                            self.assertEqual((ra["allowed"], ra.get("next_attempt")), (True, 2) if attempt == 2 else (False, None), ra)
+                            self.assertEqual(self._work(drv, out, "R9", attempt)[0], "COMPLETE")
+                            self.assertEqual(drv.resolve_suite(drv.load_out(out))["per_arm"][aid]["class"], drv.CLASS_OK)
+                self.assertGreaterEqual(swept, 12, (attempt, name))
+
+        class FullLog(io.StringIO):
+            """The job's output file is in the same folder: it refuses the line that says the arm starts."""
+
+            def write(self, text):
+                if text.startswith("[START]"):
+                    raise OSError(errno.ENOSPC, "No space left on device")
+                return super().write(text)
+        with self.subTest("the start cannot be written into the job's log either: the same"), tempfile.TemporaryDirectory() as td:
+            out, back = Path(td) / "out", Path(td) / "returned"
+            _v2_write(drv, out, {"R9": [limit]})
+            before = _v28_snap(out / aid)
+            res, log = self._work(drv, out, "R9", 2, returned=back, log=FullLog())
+            self.assertEqual((res, back.is_file(), _v28_snap(out / aid)), ("NOT_STARTED", False, before), log)
+            self.assertEqual(self._work(drv, out, "R9", 2)[0], "COMPLETE")
+
+        def refuse(*_a, **_k):
+            raise OSError(errno.EIO, "synthetic")
+        with self.subTest("what cannot be removed either: the log names it, and the arm stays closed"):
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                _v2_write(drv, out, {"R9": [limit]})
+                real = os.replace
+
+                def rep(a, b, *x, **y):
+                    if str(b).endswith(drv.RUN_RECORD_NAME):
+                        raise OSError(errno.EIO, "synthetic")
+                    return real(a, b, *x, **y)
+                stuck = [mock.patch.object(os, "replace", rep), mock.patch.object(shutil, "rmtree", refuse),
+                         *(mock.patch.object(Path, f, refuse) for f in ("unlink", "rmdir")),
+                         *(mock.patch.object(os, f, refuse) for f in ("unlink", "remove", "rmdir"))]
+                res, log = self._work(drv, out, "R9", 2, stuck)
+                self.assertEqual(res, "NOT_STARTED")
+                self.assertTrue((out / aid / "attempt_2").is_dir())
+                said = [ln for ln in log.splitlines() if ln.startswith("[NOT_STARTED]")]
+                for what in ("attempt_2 ", "attempt_2.record_hashes.json ", ".attempt_2.reserve "):
+                    self.assertTrue(any(f" {what}" in ln for ln in said), (what, said))
+                self.assertIs(drv.rerun_allowed(drv.load_out(out), aid)["allowed"], False)
+        with self.subTest("control: an attempt another process has started in the meantime is left alone"):
+            with tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                _v2_write(drv, out, {"R9": [limit]})
+                other = out / aid / "attempt_2"
+                real, seen = os.replace, []
+
+                def rep(a, b, *x, **y):
+                    r = real(a, b, *x, **y)
+                    if not seen:   # right after this worker's first write
+                        seen.append(1)
+                        other.mkdir(parents=True)
+                        _tool_write(drv, other, [(drv.RUN_RECORD_NAME, run_record(drv, "R9", attempt=2, cause="STARTED", job_id="900009"))])
+                        seen.append(_v28_snap(other))
+                    return r
+                res, _log = self._work(drv, out, "R9", 2, [mock.patch.object(os, "replace", rep)])
+                self.assertEqual(res, "NOT_STARTED")
+                self.assertEqual(_v28_snap(other), seen[1])
+                self.assertTrue(_v27_hashes(other).is_file())
+                self.assertEqual(drv.resolve_suite(drv.load_out(out), accounting={"900009": "TIMEOUT"})["per_arm"][aid]["class"],
+                                 drv.CLASS_TECH_RESOURCE)
+
+    def test_150_the_first_run_of_an_arm_that_never_started(self) -> None:
+        """CA27-02 · CA27-12 (a16): an arm whose start could not be recorded has no attempt at all, and no command could start
+        it (rerun: NO_FIRST_ATTEMPT, start: one launch per folder).  Expected: rerun --arm makes its first run when the
+        launch's job is over by the command's own round, in the launch's pin and in the software environment of the other
+        arms; the permission, the job's own guard and --rerun-check give one answer; the set without the arm is TECH as
+        before; the launch itself (nothing on disk) asks for none of this."""
+        import errno
+        drv = _drv()
+        vals, cur = s202_values(), drv.env_record()
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+        rest = [t for t in TAGS if t != "R4"]
+
+        def old_pin(s, tags):
+            for t in tags:
+                _make_old_pin(drv, s[t][0]["receipt"], s[t][0]["run_record"])
+            return s
+
+        def later(tag, job, states):   # a first run made after the launch, by its own job
+            a = _v2_att(drv, tag, 1, vals=vals, env=cur)
+            a["run_record"].update(job_id=job, earlier_job_states=states)
+            return {tag: [a]}
+        eight = lambda **kw: _v28_done(drv, rest, vals=vals, **kw)  # noqa: E731
+        J = _V28_LAUNCH
+        over = {J: "COMPLETED"}
+        # label, the other arms' records, the accounting, why the first run is refused (None = allowed)
+        cases = [(f"the launch is over ({st})", eight(), {J: st}, None) for st in _V28_OVER]
+        cases += [("no answer for the launch", eight(), {}, "LAUNCH_JOB_NOT_OVER"),
+                  ("the launch runs (accounting)", eight(), {J: "RUNNING"}, "LAUNCH_JOB_NOT_OVER"),
+                  ("the launch is put back into the queue", eight(), {J: "REQUEUED"}, "LAUNCH_JOB_NOT_OVER"),
+                  ("the other arms ran in another pin", old_pin(eight(), rest), over, "FIRST_RUN_PIN_DIFFERS"),
+                  ("one other arm's first run in another pin", old_pin(eight(), ["R9"]), over, "FIRST_RUN_PIN_DIFFERS"),
+                  ("the other arms ran in another software environment", eight(env=_V2_OLD_ENV), over, "FIRST_RUN_ENV_DIFFERS"),
+                  ("one other arm's rerun in another software environment",
+                   {**eight(), "R9": [*eight()["R9"], _v2_att(drv, "R9", 2, vals=vals, env=_V2_OLD_ENV)]}, over, "FIRST_RUN_ENV_DIFFERS"),
+                  ("records without a job number", eight(job=None), over, "LAUNCH_JOB_NOT_OVER"),
+                  ("a nine-arm change is recorded", {t: [*a, _v24_new(drv, t, vals=vals, env=cur)] for t, a in eight().items()},
+                   over, "ENVIRONMENT_CHANGE_RECORDED"),
+                  ("another late first run, its own job still running", {**{t: a for t, a in eight().items() if t != "R1"},
+                                                                         **later("R1", "700001", over)}, over, None),
+                  ("no arm has started", {}, over, "NO_FIRST_ATTEMPT")]
+        for label, suite, acc, why in cases:
+            allowed = why is None
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                out.mkdir()
+                _v2_write(drv, out, suite)
+                (out / drv.ACCOUNTING_NAME).write_text("".join(f"{j} {s}\n" for j, s in acc.items()), encoding="utf-8")
+                inp = drv.load_out(out)
+                fin = drv.resolve_suite(inp, accounting=acc)["per_arm"][ids["R4"]]
+                self.assertEqual((fin["class"], fin["tech_reasons"][:1]), (drv.CLASS_TECH_TOOL, ["ARM_ABSENT"]))
+                self.assertEqual(_v28_verdict(drv, out), drv.VERDICT_TECH)
+                ra = drv.rerun_allowed(inp, ids["R4"], accounting=acc)
+                self.assertEqual((ra["allowed"], ra.get("next_attempt"), ra.get("reason")), (allowed, 1 if allowed else None, why), ra)
+                rc, line = _v27_cli(drv, "--rerun-check", "--out", str(out), "--arm", ids["R4"])
+                self.assertEqual((rc, line.split(" guide=")[0].strip()),
+                                 (0, "FIRST_RUN_ALLOWED attempt=1") if allowed else (2, f"RERUN_REFUSED reason={why}"), line)
+                if suite:
+                    with _v27_arm(drv, job="700002"):
+                        rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--attempt", "1", "--arms", ids["R4"]])
+                    self.assertEqual((rc, (out / ids["R4"]).exists()), (0, True) if allowed else (2, False))
+                if allowed:
+                    rr = json.loads((out / ids["R4"] / "attempt_1" / drv.RUN_RECORD_NAME).read_text(encoding="utf-8"))
+                    self.assertEqual((rr["job_id"], rr["earlier_job_states"]), ("700002", {J: acc[J]}), "what the permission was given on")
+                    self.assertEqual(_v28_verdict(drv, out), drv.VERDICT_PASS)
+        with self.subTest("an arm whose attempt folder is gone but not its hash note has started"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, _v28_done(drv, TAGS, vals=vals))
+            shutil.rmtree(out / ids["R4"] / "attempt_1")
+            self.assertIs(drv.rerun_allowed(drv.load_out(out), ids["R4"], accounting={J: "COMPLETED"})["allowed"], False)
+        with self.subTest("two arms that never started, one job"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, {t: a for t, a in eight().items() if t != "R1"})
+            (out / drv.ACCOUNTING_NAME).write_text(f"{J} COMPLETED\n", encoding="utf-8")
+            with _v27_arm(drv, job="700002"):
+                self.assertEqual(drv.main(["--run", "--out", str(out), "--workers", "1", "--arms", f"{ids['R1']},{ids['R4']}"]), 0)
+            self.assertEqual(_v28_verdict(drv, out), drv.VERDICT_PASS)
+        with self.subTest("from the launch to the formal bundle through the runner"), tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v28_folder(drv, Path(td), None)
+            real, hits = os.replace, []
+
+            def rep(a, b, *x, **y):
+                if f"/{ids['R4']}/" in str(b) and not hits and str(b).endswith(drv.RUN_RECORD_NAME):
+                    hits.append(1)
+                    raise OSError(errno.EIO, "synthetic")
+                return real(a, b, *x, **y)
+            with _v27_arm(drv, job=J), mock.patch.object(os, "replace", rep):
+                self.assertEqual(drv.main(["--run", "--out", str(out), "--workers", "1", "--arms", "all"]), 0)
+            self.assertEqual((hits, _v28_verdict(drv, out)), ([1], drv.VERDICT_TECH))
+            cmd = ("rerun", "--arm", ids["R4"], *_V28_GO)
+            slurm.queued(J, "RUNNING")
+            p = _rsh(env, *cmd)
+            self.assertEqual((p.returncode, slurm.submitted()), (2, []), p.stdout[-600:])
+            self.assertIn("run the same command again", p.stdout)
+            slurm.over(J, "COMPLETED")
+            p = _rsh(env, *cmd)
+            self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+            self.assertIn("attempt=1", p.stdout.strip().splitlines()[-1])
+            slurm.down()
+            self.assertEqual(_rsh(env, "status").returncode, 0)
+            rc, said = _v28_job(drv, slurm, "700001")
+            self.assertEqual((rc, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), said)
+            p = _rsh(env, "bundle")
+            self.assertEqual(p.returncode, 0, p.stdout[-600:])
+            slurm.down(False)
+            slurm.over("700001", "COMPLETED")
+            p = _rsh(env, *cmd)
+            self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-600:])
+
+
+class TestR3V28Rules(unittest.TestCase):
+    def test_151_a_second_run_after_a_tool_fault_closes_the_arm(self) -> None:
+        """CA27-06 (c1 · c2): after a TECH-tool the same pin gives no second run (the tool is fixed first, L342 · L357); a run
+        made anyway - a FAIL among them - left no trace once the arm ran clean in a new pin: PASS, verified, formally
+        bundled.  Expected: such a history closes the arm (first author) before and after the work, whatever the second
+        run holds; control: the single TECH-tool stays open for the fixed pin."""
+        drv = _drv()
+        vals, env = s202_values(), _V2_OLD_ENV
+        aid = drv.spec_by_tag()["R1"]["arm_id"]
+        others = {t: _v2_att(drv, t, 1, vals=vals, env=env) for t in TAGS if t != "R1"}
+
+        def fault(i):
+            a = _v2_att(drv, "R1", i, vals=vals, env=env)
+            a["receipt"]["physics_result"] = True
+            return a
+        seconds = (("nothing (control)", None), ("a FAIL", _v24_fail(drv, "R1", 2, vals=vals, env=env)),
+                   ("a clean run", _v2_att(drv, "R1", 2, vals=vals, env=env)), ("a non-finite load", _v2_nan_load(drv, "R1", 2, vals=vals, env=env)),
+                   ("another tool fault", fault(2)),
+                   ("a wall limit", _v2_att(drv, "R1", 2, vals=vals, env=env, cause="TIME_LIMIT",
+                                            core_mut=lambda c: c.update(status="TIME_LIMIT", pinch_dwell_completed=False))))
+        for label, second in seconds:
+            hist = [fault(1)] + ([copy.deepcopy(second)] if second is not None else [])
+            with self.subTest(f"{label} in the same pin: the arm as it stands"), tempfile.TemporaryDirectory() as td:
+                _v2_write(drv, Path(td), {**{t: [a] for t, a in others.items()}, "R1": hist})
+                fin = drv.resolve_suite(drv.load_out(Path(td)))["per_arm"][aid]
+                self.assertEqual((fin["class"], fin["next_action"]),
+                                 (drv.CLASS_TECH_TOOL, "FIX_TOOL_NEW_PIN" if second is None else "CLOSED_TECH_HOLD"), fin["tech_reasons"][:2])
+            for a in hist:
+                _make_old_pin(drv, a["receipt"], a["run_record"])
+            with self.subTest(f"{label}, then the fixed pin: before the work"), tempfile.TemporaryDirectory() as td, \
+                    mock.patch.object(drv, "env_record", lambda: dict(env)):
+                _v2_write(drv, Path(td), {**{t: [a] for t, a in others.items()}, "R1": hist})
+                ra = drv.rerun_allowed(drv.load_out(Path(td)), aid)
+                self.assertEqual((ra["allowed"], ra.get("reason")), (True, None) if second is None else (False, "NEW_PIN_AFTER_CLOSED_HOLD"))
+            with self.subTest(f"{label}, then the fixed pin: after the work, at every stage"):
+                r = _v24_flow(drv, {**others, "R1": hist}, {"R1": _v2_att(drv, "R1", len(hist) + 1, vals=vals, env=env)})
+                want = drv.VERDICT_PASS if second is None else drv.VERDICT_TECH
+                self.assertEqual((r["verdict"], r["evaluate_only"][1]["verdict"], r["archive_summary"]["verdict"]), (want,) * 3)
+                self.assertEqual(r["cls"]["R1"], drv.CLASS_OK if second is None else drv.CLASS_TECH_TOOL)
+
+    def test_152_the_summary_is_written_again_from_the_records(self) -> None:
+        """CA27-07 (a13 · a14): only the last write (r3_summary.json) was lost, or a new tool version was installed after the
+        nine arms had finished: no command could write the summary again, so no formal bundle.  Expected: one command
+        writes it from the stored records (the old one kept under another name, no record touched), and the formal bundle
+        does so by itself when the summary is missing or another tool version's - and only when the records are complete
+        and undamaged.  A summary of this tool that says something else than its records is still refused."""
+        drv = _drv()
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+
+        def other_tool(s):
+            s["code_sha256"]["files"][DRIVER_REL] = "a" * 64
+            s["verdict"] = drv.VERDICT_HOLD   # what the other version thought
+
+        def records(out):
+            return {k: v for k, v in _v28_snap(out).items() if "/" in k}
+
+        def olds(out):
+            return sorted(_sha256(p) for p in out.iterdir() if p.name.startswith(drv.SUMMARY_NAME) and p.name != drv.SUMMARY_NAME)
+
+        @contextlib.contextmanager
+        def finished():
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                out = root / "out"
+                _v2_write(drv, out, _v28_done(drv, TAGS))
+                drv.make_summary(out, wall_s=7)
+                yield root, out, out / drv.SUMMARY_NAME
+
+        def formal(root, out, partial=False):
+            (root / "b.tgz").unlink(missing_ok=True)
+            rc, line = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "b.tgz", partial=partial, extra_paths=[], deny_tokens=[])
+            got = None
+            if rc == 0:
+                with tarfile.open(root / "b.tgz", "r:gz") as tf:
+                    m = next((x for x in tf.getmembers() if x.name == drv.SUMMARY_NAME), None)
+                    got = json.loads(tf.extractfile(m).read()) if m is not None else None
+            return rc, line, got
+        for label, change in (("missing", None), ("another tool version's", other_tool)):
+            for by in ("the command", "the formal bundle"):
+                with self.subTest(f"the summary is {label}, written again by {by}"), finished() as (root, out, p):
+                    if change is None:
+                        p.unlink()
+                    else:
+                        _v27_edit(p, change)
+                    was, recs = _sha256(p) if p.is_file() else None, records(out)
+                    self.assertEqual(_v27_cli(drv, "--verify-out", "--out", str(out))[0], 2)
+                    if by == "the command":
+                        self.assertEqual(_v28_cli(drv, "--rewrite-summary", "--out", str(out))[0], 0)
+                    else:
+                        rc, line, got = formal(root, out)
+                        self.assertEqual((rc, (got or {}).get("verdict")), (0, drv.VERDICT_PASS), line)
+                        self.assertIn("summary_written_again=yes", line)
+                    self.assertEqual(json.loads(p.read_text(encoding="utf-8"))["verdict"], drv.VERDICT_PASS)
+                    self.assertEqual(_v27_cli(drv, "--verify-out", "--out", str(out))[0], 0)
+                    self.assertEqual(olds(out), [] if was is None else [was])
+                    self.assertEqual(records(out), recs, "no record is touched")
+        with self.subTest("a second time: both old ones are kept"), finished() as (root, out, p):
+            for _ in range(2):
+                _v27_edit(p, other_tool)
+                self.assertEqual(_v28_cli(drv, "--rewrite-summary", "--out", str(out))[0], 0)
+            self.assertEqual(len(olds(out)), 2)
+        for label, change in (("another verdict", _v27_set(("verdict",), drv.VERDICT_HOLD)), ("no hash record", lambda s: s.pop("code_sha256")),
+                              ("no JSON", None)):
+            with self.subTest(f"control: this tool's summary with {label}: the formal bundle refuses and names the way out"), \
+                    finished() as (root, out, p):
+                if change is None:
+                    p.write_text("{", encoding="utf-8")
+                else:
+                    _v27_edit(p, change)
+                was = _sha256(p)
+                rc, line, _got = formal(root, out)
+                self.assertEqual((rc, _sha256(p), olds(out)), (2, was, []), line)
+                self.assertIn("--rewrite-summary", line)
+                self.assertEqual(_v28_cli(drv, "--rewrite-summary", "--out", str(out))[0], 0)
+                self.assertEqual((formal(root, out)[0], olds(out)), (0, [was]))
+        for label in ("a damaged record", "an arm without its receipt"):
+            with self.subTest(f"control: {label}: no formal bundle, the summary is not touched"), finished() as (root, out, p):
+                _v27_edit(p, other_tool)
+                was = _sha256(p)
+                rec = out / ids["R5"] / "attempt_1" / drv.RECEIPT_NAME
+                if label.startswith("a damaged"):
+                    _v27_edit(rec, _v27_set(("elapsed_s",), 1.0))
+                else:
+                    shutil.rmtree(rec.parent)
+                    _v27_hashes(rec.parent).unlink()
+                rc, line, _got = formal(root, out)
+                self.assertEqual((rc, _sha256(p), olds(out)), (2, was, []), line)
+        with self.subTest("control: the partial bundle carries what is there"), finished() as (root, out, p):
+            p.unlink()
+            rc, line, got = formal(root, out, partial=True)
+            self.assertEqual((rc, got, p.exists()), (0, None, False), line)
+        with self.subTest("a storage error while it is written again: refused, nothing lost, then it works"), finished() as (root, out, p):
+            _v27_edit(p, other_tool)
+            was, real = _sha256(p), drv._atomic_write_json
+
+            def no_space(path, obj):
+                if Path(path).name == drv.SUMMARY_NAME:
+                    raise OSError(28, "No space left on device")
+                return real(path, obj)
+            with mock.patch.object(drv, "_atomic_write_json", no_space):
+                self.assertEqual(formal(root, out)[0], 2)
+                self.assertNotEqual(_v28_cli(drv, "--rewrite-summary", "--out", str(out))[0], 0)
+            self.assertIn(was, [*olds(out), _sha256(p) if p.is_file() else ""])
+            self.assertEqual(formal(root, out)[0], 0)
+        with self.subTest("the runner's command: the same, and it prints no verdict"), tempfile.TemporaryDirectory() as td:
+            _slurm, run, out, env = _v28_folder(drv, Path(td), _v28_done(drv, TAGS))
+            self.assertEqual(_rsh(env, "summary").returncode, 0)
+            self.assertEqual(json.loads((out / drv.SUMMARY_NAME).read_text(encoding="utf-8"))["verdict"], drv.VERDICT_PASS)
+            _v27_edit(out / drv.SUMMARY_NAME, other_tool)
+            p = _rsh(env, "summary")
+            self.assertEqual((p.returncode, len(olds(out))), (0, 1), p.stdout[-600:])
+            self.assertNotIn("3B0_R3_", p.stdout)
+            self.assertIsNone(re.search(r"\d\.\d{4,}", p.stdout))
+            self.assertEqual(_rsh(env, "bundle").returncode, 0)
+            (out / drv.SUMMARY_NAME).unlink()
+            with self.subTest("a changed code folder, nothing launched, no stage marker: refused, nothing written"):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(_maker().main(["--make-code-tgz", str(Path(td) / "code.tgz")]), 0)
+                with tarfile.open(Path(td) / "code.tgz", "r:gz") as tf:
+                    tf.extractall(Path(td) / "code", filter="data")
+                ref = Path(td) / "code" / drv.REPLAY_REFS["R7"][0]   # only the runner's pins cover this file
+                ref.write_bytes(ref.read_bytes() + b" ")
+                self.assertEqual(_rsh(dict(env, S3R3_CODE_DIR=str(Path(td) / "code")), "summary").returncode, 2)
+                for name in ("launched.txt", ".s3r3_stage_marker"):
+                    text = (run / name).read_text(encoding="utf-8")
+                    (run / name).unlink()
+                    self.assertEqual(_rsh(env, "summary").returncode, 2, name)
+                    (run / name).write_text(text, encoding="utf-8")
+                self.assertFalse((out / drv.SUMMARY_NAME).exists())
+        with self.subTest("a folder that is not there is not made"), tempfile.TemporaryDirectory() as td:
+            self.assertNotEqual(_v28_cli(drv, "--rewrite-summary", "--out", str(Path(td) / "none"))[0], 0)
+            self.assertFalse((Path(td) / "none").exists())
+
+    def test_153_a_stopped_status_leaves_no_answer_for_a_later_one(self) -> None:
+        """CA27-10 (a9): a status call stopped in the middle (the recommended watch, Ctrl-C) left its round file with the
+        launch's TIMEOUT; a later call that happened to get the same process number went on writing into it, and the old
+        TIMEOUT gave a rerun permission while the job ran again.  Expected: every round starts empty."""
+        drv = _drv()
+        aid = drv.spec_by_tag()["R1"]["arm_id"]
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            slurm, run, out, env = _v28_folder(drv, root, _v28_cut(drv, ["R1"]))
+            slurm.queued(_V28_LAUNCH, "RUNNING")
+            same = root / "same_number.sh"   # exec keeps the process number, so the runner's own file has this name
+            _mkexe(same, f'printf "%s\\n" "{_V28_LAUNCH} TIMEOUT" | tee "{out}/.job_accounting_round.$$" > "{run}/.s3r3_submit_accounting.$$"\n'
+                         f'exec bash "{RUNNER}" "$@"\n')
+            for cmd in (("status",), ("rerun", "--arm", aid, *_V28_GO)):
+                with self.subTest(cmd[0]):
+                    p = subprocess.run(["bash", str(same), *cmd], env=env, capture_output=True, text=True, timeout=600)
+                    self.assertIn("STATUS state=RUNNING", p.stdout)
+                    self.assertEqual(drv.load_accounting(out), {})
+                    self.assertEqual(_v27_cli(drv, "--rerun-check", "--out", str(out), "--arm", aid)[0], 2)
+                    self.assertEqual((slurm.submitted(), [f.name for f in out.iterdir() if f.name.startswith(".job_accounting_round")]), ([], []))
+            slurm.over(_V28_LAUNCH, "TIMEOUT")
+            with self.subTest("control: the launch is over now"):
+                self.assertEqual(_rsh(env, "status").returncode, 0)
+                self.assertEqual(drv.load_accounting(out), {_V28_LAUNCH: "TIMEOUT"})
+
+    def test_154_a_smoke_run_refuses_the_gate_seed(self) -> None:
+        """CA27-13: the guard of this test module is on only under unittest; an evidence script that imported the module ran
+        the s404 gate seed on the real locked core (first author 12-16 Q1: never).  Expected: the tool's own smoke path
+        refuses that seed before anything is built.  The locked core is a counter here: nothing is integrated."""
+        drv = _drv()
+        smoke = _S404_GUARD["real_smoke"]   # the tool's function itself, without this module's guard around it
+        gate = drv.spec_by_tag()["R1"]["seed"]
+        eng, calls, dt = cm.load_engine(REPO), [], cm.dt_cfl(12)
+
+        def core(*_a, **_k):
+            calls.append(1)
+            raise RuntimeError("stand-in core: nothing is integrated")
+        kw = {"cells": 12, "phases": [("PINCH", 1, dt, 0.0, -cm.V_B)], "y_blade0": r2.Y_BLADE0_R2, "y_b_end_snap": None}
+        with mock.patch.object(s3b, "_run_multifield_7disk_core", core):
+            for seed in (gate, np.int64(gate), float(gate), str(gate)):
+                with self.subTest(seed=repr(seed)):
+                    with self.assertRaises(ValueError) as got:
+                        smoke(eng, seed=seed, **kw)
+                    self.assertIn("gate seed", str(got.exception))
+            self.assertEqual(calls, [])
+            with self.subTest("control: a control seed reaches the core's entry"):
+                self.assertEqual(smoke(eng, seed=202, **kw)["status"], "EXCEPTION:RuntimeError")
+                self.assertEqual(calls, [1])
 
 
 class TestR3Readme(unittest.TestCase):

@@ -1,0 +1,6 @@
+v2.8 1 status            0 {'999123': 'TIMEOUT'}
+v2.8 2 rerun-env         (0, 'SUBMITTED_ENV_CHANGE job_id=999777 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)')
+v2.8 3 status, no sacct  0 {}
+v2.8 4 the job's --run   0 R3_RUN_DONE arms=9 attempt=2 receipts=9 workers_done=9
+v2.8 5 status, sacct ok  0 {'999123': 'TIMEOUT', '999777': 'TIMEOUT'}
+v2.8 6 rerun-env again   (2, "STOP evaluator refused the environment change: ENV_CHANGE_REFUSED max_attempts_in_pin=2 reasons=AN_ARM_ALREADY_RAN_TWICE_IN_THIS_PIN (아홉 팔 환경 교체 불가 · 남은 TECH = 3B0_R3_TECH_HOLD),NOT_ONLY_FIRST_RUN:R1,NOT_ONLY_FIRST_RUN:R2,NOT_ONLY_FIRST_RUN:R3 - judged on the answers above; if they do not name the end of the first runs' job, run the same command again when they do")

@@ -1,0 +1,9 @@
+# operator_walk.py <walks> <steps> <seed> (Python 3.10.20, NumPy 1.26.4; fake Slurm, stand-in arm function)
+## v2.8 (d7b1ee7fa)
+25 walks x 25 steps, seed 7: checks {'done or used up at the end': 36, 'live': 39, 'one': 218, 'refused with a cause': 150, 'starts': 94, 'verdict': 25} | broken 0
+## the same walks on the v2.7 tool with the v2.8 tests (8cfe1ae0b), the first eight
+8 walks x 25 steps, seed 7: checks {'done or used up at the end': 7, 'live': 48, 'one': 27, 'refused with a cause': 42, 'starts': 11, 'verdict': 8} | broken {'live': 45, 'starts': 1}
+  live: ('R4', 'TECH_TOOL', 'STOP evaluator refused the rerun: RERUN_REFUSED reason=NO_FIRST_ATTEMPT (rc=0)')
+    after: rerun R2: rc 0, 1 submitted · rerun R2: rc 2, 0 submitted · rerun R1: rc 0, 1 submitted · job R2 (storage): rc 0, 1 recorded · status · status · rerun R1: rc 2, 0 submitted · rerun R4: rc 2, 0 submitted
+  live: ('R1', 'TECH_RESOURCE', 'STOP attempt 2 of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)')
+    after: accounting away · rerun R4: rc 2, 0 submitted · accounting back · rerun R2: rc 2, 0 submitted · accounting away · rerun R1: rc 2, 0 submitted · status · rerun R1: rc 2, 0 submitted

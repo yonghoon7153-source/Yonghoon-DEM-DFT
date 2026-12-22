@@ -1,0 +1,2 @@
+v2.8 histories 23100 | a refused run without a trace (final class OK): 0 in 0 patterns
+   allowed at every step but closed after a clean last run: {}

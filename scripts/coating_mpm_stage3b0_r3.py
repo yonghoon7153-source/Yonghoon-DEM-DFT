@@ -35,6 +35,11 @@ land (AttemptWriter, section 5b) and every path compares the files with it - a r
 TECH-tool; an interruption of the writing is not.  One rule for a run in a new pin before and after the work, P_dwell's
 window by phase step, a summary verified with its types and its tool.  Reading rules added while no registered run
 exists: docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md.
+
+Tool v2.8 (12-22, attack review of v2.7, ledger CA27-*, docs/reviews/coating_stage3b0_r3_run_20261216/v28/notes.md): a
+submission's guard judges on the accounting it was allowed on (--accounting), a start that could not be recorded leaves
+nothing, an arm that never started gets its first run (first_run_refusal), a run after a TECH-tool in the same pin closes
+the arm, the summary can be written again from the records (--rewrite-summary), a smoke run refuses the gate seed.
 """
 from __future__ import annotations
 
@@ -183,6 +188,8 @@ EARLY_EXIT_STATUSES = ("DOMAIN_EXIT_PINCH", "DOMAIN_EXIT_DWELL")
 RUN_CAUSES = ("STARTED", "NORMAL", "TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CANCEL", "EXCEPTION", "STORAGE")
 RESOURCE_CAUSES = ("TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CANCEL", "STORAGE")
 ACCOUNTING_RESOURCE_STATES = ("TIMEOUT", "CANCELLED", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED", "BOOT_FAIL", "DEADLINE")
+JOB_END_STATES = ("COMPLETED", "FAILED", *ACCOUNTING_RESOURCE_STATES)   # v2.8: the job does nothing more (runner: submission_over)
+GATE_SEED = 404   # s404, the gate arms' seed: no coating path may run it before them (registration L98), a smoke run least of all
 NEUTRAL_MTIME = calendar.timegm((2026, 12, 16, 0, 0, 0))
 # v2 constants (R3T-P1xx): attempt folder range for --run, the probe steps the launch rule is fixed at, record forms.
 ATTEMPT_MAX = 9
@@ -1630,43 +1637,43 @@ def classify_exception(ex: Any) -> str:
 # line's text after strip()); test_125 re-reads each citation, so a moved or changed writer line fails a test.
 
 RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
-    "observer.real.init": (1059, "R3Observer.__init__", "self.real_calls = 0"),
-    "observer.real.count": (1131, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
-    "observer.extra.init": (1060, "R3Observer.__init__", "self.extra_calls = 0"),
-    "observer.extra.count": (1112, "R3Observer._extra", "self.extra_calls += 1"),
-    "observer.phase.init": (1154, "R3Observer._stats",
+    "observer.real.init": (1066, "R3Observer.__init__", "self.real_calls = 0"),
+    "observer.real.count": (1138, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
+    "observer.extra.init": (1067, "R3Observer.__init__", "self.extra_calls = 0"),
+    "observer.extra.count": (1119, "R3Observer._extra", "self.extra_calls += 1"),
+    "observer.phase.init": (1161, "R3Observer._stats",
                             'st = {"calls": 0, "n_jbn_positive": 0, "max_jbn": 0.0, "n_w_blade_positive": 0, '
                             '"sum_w_blade_positive": 0.0,'),
-    "observer.phase.count": (1183, "R3Observer.on_step", 'st["calls"] += 1'),
-    "observer.phase.table": (1319, "R3Observer.report",
+    "observer.phase.count": (1190, "R3Observer.on_step", 'st["calls"] += 1'),
+    "observer.phase.table": (1326, "R3Observer.report",
                              'calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}'),
-    "observer.report.real": (1321, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
-    "observer.report.extra": (1322, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
-    "observer.report.phase": (1323, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
-    "observer.report.call": (1987, "run_r3_arm", "rep = obs.report(core)"),
-    "observer.receipt": (1904, "build_receipt", '"observer": report,'),
-    "observer.no_report": (5652, "_run_one_worker",
+    "observer.report.real": (1328, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
+    "observer.report.extra": (1329, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
+    "observer.report.phase": (1330, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
+    "observer.report.call": (1994, "run_r3_arm", "rep = obs.report(core)"),
+    "observer.receipt": (1911, "build_receipt", '"observer": report,'),
+    "observer.no_report": (5766, "_run_one_worker",
                            "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
                            "code=code_sha256_record(),"),
-    "exception.frame": (1467, "_first_repo_frame",
+    "exception.frame": (1474, "_first_repo_frame",
                         'return {"first_repo_module": rel, "first_repo_line": int(ln), '
                         '"first_repo_function": fr.f_code.co_name}'),
-    "exception.no_frame": (1468, "_first_repo_frame",
+    "exception.no_frame": (1475, "_first_repo_frame",
                            'return {"first_repo_module": None, "first_repo_line": None, "first_repo_function": None}'),
-    "exception.locked_core": (1596, "attribute_exception",
+    "exception.locked_core": (1603, "attribute_exception",
                               '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
-    "exception.cause_type": (1597, "attribute_exception",
+    "exception.cause_type": (1604, "attribute_exception",
                              '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
-    "exception.bare_memory": (5615, "_run_one_worker",
+    "exception.bare_memory": (5725, "_run_one_worker",
                               'bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
-    "key.blas_version": (810, "env_record", 'ver = str(ent.get("version", ""))'),
-    "key.blas": (811, "env_record",
+    "key.blas_version": (817, "env_record", 'ver = str(ent.get("version", ""))'),
+    "key.blas": (818, "env_record",
                  'blas[key] = {"name": str(ent.get("name", "")), "version_parts": [p for p in re.split(r"[.+-]", ver) '
                  'if p]}'),
-    "key.python": (816, "env_record", '"python_version": platform.python_version(),'),
-    "key.numpy": (818, "env_record", '"numpy_version": str(np.__version__),'),
-    "key.env_key.blas_name": (838, "env_key", '"blas_name": b.get("name") or None,'),
-    "key.env_key.blas_version": (839, "env_key",
+    "key.python": (823, "env_record", '"python_version": platform.python_version(),'),
+    "key.numpy": (825, "env_record", '"numpy_version": str(np.__version__),'),
+    "key.env_key.blas_name": (845, "env_key", '"blas_name": b.get("name") or None,'),
+    "key.env_key.blas_version": (846, "env_key",
                                  '"blas_version": list(b.get("version_parts")) if isinstance(b.get("version_parts"), '
                                  'list) and b.get("version_parts") else None,'),
 }
@@ -2013,7 +2020,11 @@ def run_smoke(
     dt_nominal: float | None = None,
 ) -> dict[str, Any]:
     """Short labelled smoke run (never a registered arm, never a cell).  dt_nominal = the nominal dt echoed by the
-    frozen arm function (default: the first phase dt); the phases themselves set the step dt."""
+    frozen arm function (default: the first phase dt); the phases themselves set the step dt.
+    v2.8 (CA27-13; first author 12-16 Q1): the gate seed is refused here - a guard in the tests alone does not reach a
+    script that calls this function."""
+    if int(seed) == GATE_SEED:
+        raise ValueError("run_smoke refuses the gate seed: it runs in its registered arms only")
     dt = float(dt_nominal) if dt_nominal is not None else float(phases[0][2])
     ph = [tuple(p) for p in phases]
     spec = {
@@ -4049,7 +4060,9 @@ def _resolve_pin_block(group: list[dict[str, Any]]) -> dict[str, Any]:
     a2 = group[1]
     first = {"first_attempt_receipt_sha256": a1.get("receipt_sha256")}
     if a1.get("class") == CLASS_TECH_TOOL:
-        return _as_tool(a2, "TECH_TOOL_RERUN_IN_SAME_PIN", "FIX_TOOL_NEW_PIN")
+        # v2.8 (CA27-06): a TECH-tool is followed by a fixed tool, never by a run in the same pin (L342 · L357).  What such a
+        # run left - a FAIL among it - does not vanish behind a new pin: the arm is closed (first author)
+        return _as_tool(a2, "TECH_TOOL_RERUN_IN_SAME_PIN")
     if a1.get("class") not in (CLASS_TECH_ARM, CLASS_TECH_RESOURCE):
         return _as_tool(a2, "RERUN_WITHOUT_TECH")
     if software_key(a1.get("env_key")) != software_key(a2.get("env_key")):
@@ -4423,6 +4436,46 @@ RERUN_ENV_GUIDE = ("(가) 마지막으로 돈 소프트웨어 환경 (Python · 
 ENV_CHANGE_TOOL_GUIDE = "TECH-도구 = 환경 교체가 아니라 도구를 고친 새 핀이 먼저 · 그 뒤 " + RERUN_ENV_GUIDE
 
 
+def launch_runs(arms_input: Any) -> list[dict[str, Any]]:
+    """v2.8: the attempts 1 the launch made - those whose run record names no accounting state they were allowed on (a
+    first run made later names the launch's, first_run_refusal)."""
+    inp = arms_input if isinstance(arms_input, dict) else {}
+    return [a for atts in inp.values() for a in atts or []
+            if _int(a.get("attempt")) == 1 and _att_rr(a) and not _att_rr(a).get("earlier_job_states")]
+
+
+FIRST_RUN_GUIDES = {
+    "NO_FIRST_ATTEMPT": "no arm has started in this folder: the runner's start",
+    "LAUNCH_JOB_NOT_OVER": "the accounting must name the end of the launch's job: ask again when it does",
+    "FIRST_RUN_PIN_DIFFERS": "a first run is made with the tool version the other arms' first runs were made with",
+    "FIRST_RUN_ENV_DIFFERS": "a first run is made in the software environment (Python, NumPy, BLAS) of the other arms",
+}
+
+
+def first_run_refusal(arms_input: Any, *, accounting: Any = None, pin: str | None = None) -> str | None:
+    """v2.8 (CA27-02): why an arm without any attempt (its start could not be recorded, so nothing was computed) may not
+    make its first run now, or None.  The launch must be over by the accounting (a job still running could start the arm
+    itself); the run is made in the pin of the other arms' first runs and in the software environment of all their
+    runs; never beside a nine-arm environment change.  Until then the set stays TECH (ARM_ABSENT)."""
+    inp = arms_input if isinstance(arms_input, dict) else {}
+    runs = [a for atts in inp.values() for a in atts or []]
+    if not runs:
+        return "NO_FIRST_ATTEMPT"
+    if any(_att_rr(a).get("env_change_reason") not in (None, "") for a in runs):
+        return "ENVIRONMENT_CHANGE_RECORDED"
+    acc = accounting if isinstance(accounting, dict) else {}
+    jobs = {str(_att_rr(a).get("job_id")) for a in launch_runs(inp)}
+    if not jobs or any(acc.get(j) not in JOB_END_STATES for j in jobs):
+        return "LAUNCH_JOB_NOT_OVER"
+    cur = pin or code_pin()
+    if any(_int(a.get("attempt")) == 1 and _att_pin(a) not in (None, cur) for a in runs):
+        return "FIRST_RUN_PIN_DIFFERS"
+    now = software_key(env_key(env_record()))
+    if any(_att_key(a) is not None and software_key(_att_key(a)) != now for a in runs):
+        return "FIRST_RUN_ENV_DIFFERS"
+    return None
+
+
 def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = None, pin: str | None = None) -> dict[str, Any]:
     """Single-arm rerun permission from the same suite resolution the verdict uses (R3T-P107 · agy ④).
 
@@ -4430,13 +4483,17 @@ def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = 
     are all in an older pin that resolved TECH-tool may make its first run in the current (fixed) pin.
 
     v2.2 (N2): another software key points to the nine-arm environment change only when that change is allowed now;
-    otherwise to the arm's last software environment with RERUN_ENV_GUIDE."""
+    otherwise to the arm's last software environment with RERUN_ENV_GUIDE.
+    v2.8 (CA27-02): an arm without any attempt = its first run after the launch (next_attempt 1, first_run_refusal)."""
     specs = spec_by_id()
     if arm_id not in specs:
         return {"allowed": False, "reason": "NOT_A_REGISTERED_ARM"}
     atts = (arms_input or {}).get(arm_id) or []
     if not atts:
-        return {"allowed": False, "reason": "NO_FIRST_ATTEMPT"}
+        why = first_run_refusal(arms_input, accounting=accounting, pin=pin)
+        if why is None:
+            return {"allowed": True, "next_attempt": 1}
+        return {"allowed": False, "reason": why, **({"guide": FIRST_RUN_GUIDES[why]} if why in FIRST_RUN_GUIDES else {})}
     suite = resolve_suite(arms_input, accounting=accounting)
     fin = suite["per_arm"][arm_id]
     nums = [n for n in (_int(a.get("attempt")) for a in atts) if n is not None]
@@ -4484,8 +4541,9 @@ def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None
 
 
 def job_states_of(atts: Any, accounting: Any) -> dict[str, str]:
-    """v2.7: the accounting states this guard read for the jobs of an arm's earlier attempts.  They are noted with the
-    attempt it allows: a later query without an answer then changes no verdict of finished work (_classify_stored)."""
+    """v2.7: the accounting states this guard read for the jobs of an arm's earlier attempts (v2.8: for a first run made
+    later, of the launch).  They are noted with the attempt it allows: a later query without an answer then changes no
+    verdict of finished work (_classify_stored)."""
     acc = accounting if isinstance(accounting, dict) else {}
     jobs = sorted({str(_att_rr(a).get("job_id")) for a in atts or []})
     return {j: acc[j] for j in jobs if j in acc}
@@ -4494,7 +4552,8 @@ def job_states_of(atts: Any, accounting: Any) -> dict[str, str]:
 def run_attempt_problems(arms_input: dict[str, Any], specs: list[dict[str, Any]], attempt: int, env_reason: Any, *,
                          accounting: Any = None) -> list[str]:
     """--run guard (R3T-P107): the attempt number = the arm's next folder number, and a rerun is one the evaluator
-    allows (the same function the runner asks), before any folder is created."""
+    allows (the same function the runner asks), before any folder is created.  v2.8: so is a first run beside other arms'
+    attempts; the launch itself (nothing on disk) asks for nothing."""
     errs: list[str] = []
     inp = arms_input or {}
     if env_reason is not None:
@@ -4512,10 +4571,10 @@ def run_attempt_problems(arms_input: dict[str, Any], specs: list[dict[str, Any]]
         want = (nums[-1] + 1) if nums else 1
         if int(attempt) != want:
             errs.append(f"{sp['arm_id']}:ATTEMPT_NOT_NEXT")
-        elif int(attempt) > 1:
+        elif int(attempt) > 1 or any(inp.values()):
             ra = rerun_allowed(inp, sp["arm_id"], accounting=accounting)
             if not ra.get("allowed") or ra.get("next_attempt") != int(attempt):
-                errs.append(f"{sp['arm_id']}:RERUN_NOT_ALLOWED")
+                errs.append(f"{sp['arm_id']}:{'RERUN' if atts else 'FIRST_RUN'}_NOT_ALLOWED")
     return errs
 
 
@@ -5080,10 +5139,11 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
     return s3b._sanitize_json(out)
 
 
-def load_accounting(out_dir: Path) -> dict[str, str]:
+def load_accounting(out_dir: Path, file: Path | None = None) -> dict[str, str]:
     """Job accounting lines '<job id> <STATE>'.  v2 (R3T-P109): two different states for one job = 'CONFLICT'
-    (unresolved: never a resource state, so never a rerun permission)."""
-    p = Path(out_dir) / ACCOUNTING_NAME
+    (unresolved: never a resource state, so never a rerun permission).  v2.8 (CA27-01): file = the answers one submission
+    was allowed on (kept by the runner beside its marker) instead of the folder's current ones."""
+    p = Path(file) if file is not None else Path(out_dir) / ACCOUNTING_NAME
     acc: dict[str, str] = {}
     if p.is_file():
         for ln in p.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -5140,6 +5200,31 @@ def make_summary(out_dir: Path, *, wall_s: float) -> dict[str, Any]:
     summ = s3b._sanitize_json({**ev, "wall_s": int(round(float(wall_s))), "env": env_record(), "code_sha256": code_sha256_record()})
     _atomic_write_json(p, summ)
     return summ
+
+
+def rewrite_summary(out_dir: Path) -> str | None:
+    """v2.8 (CA27-07): the summary again from the stored records: nothing is run (wall_s 0), no record is touched.  A
+    summary that is there keeps its bytes under another name, which is returned."""
+    p = Path(out_dir) / SUMMARY_NAME
+    kept = None
+    if p.is_file():
+        n = 1
+        while p.with_name(f"{SUMMARY_NAME}.old_{n}").exists():
+            n += 1
+        kept = f"{SUMMARY_NAME}.old_{n}"
+        os.replace(p, p.with_name(kept))
+    make_summary(out_dir, wall_s=0)
+    return kept
+
+
+def _summary_of_another_tool(p: Path) -> bool:
+    """A summary whose code hashes have their written form and are not this tool's: another version wrote it."""
+    try:
+        s = _load_json_strict(p)
+    except Exception:  # noqa: BLE001 - unreadable: not known to be another version's
+        return False
+    return (isinstance(s, dict) and "code_sha256" in s and "summary_run_field:code_sha256" not in summary_run_field_problems(s)
+            and _jdump(s["code_sha256"]) != _jdump(code_sha256_record()))
 
 
 SUMMARY_RUN_FIELDS = ("wall_s", "env", "code_sha256")
@@ -5476,7 +5561,9 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
                 deny_tokens: list[str]) -> tuple[int, str]:
     """v2.7: every attempt goes in with its hash note, as the bytes that were compared with it.  Formal: a set with any
     damaged record is refused.  Partial (recovery): carried as it is, the faults counted in the answer line and in
-    env_host.json.  Both: the staged copy gives the same bindings and the archive holds the staged bytes."""
+    env_host.json.  Both: the staged copy gives the same bindings and the archive holds the staged bytes.
+    v2.8 (CA27-07): formal, the records complete and undamaged, the summary missing or another tool version's = it is
+    written again from the records first (rewrite_summary); any other disagreement is refused."""
     out_dir = Path(out_dir)
     run_dir = Path(run_dir)
     inp = load_out(out_dir)
@@ -5498,6 +5585,7 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
                     found = found or name == RECEIPT_NAME
         present += int(found)
     damaged = [f"{aid}:attempt_{n}:{c}" for (aid, n), b in bindings.items() for c in b["faults"]]
+    again = way_out = ""
     if not partial:
         errs: list[str] = [f"record_damage:{x}" for x in damaged]
         for sp in specs:
@@ -5507,6 +5595,14 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
             if not atts or not isinstance(atts[-1].get("receipt"), dict) \
                     or not all(isinstance(a.get("run_record"), dict) for a in atts):
                 errs.append(f"incomplete:{sp['arm_id']}")
+        if not errs:
+            way_out = "; the records are complete: the runner's summary command (--rewrite-summary) writes the summary again from them"
+            if not summary_p.is_file() or _summary_of_another_tool(summary_p):
+                try:
+                    rewrite_summary(out_dir)
+                    again = " summary_written_again=yes"
+                except Exception as exc:  # noqa: BLE001
+                    errs.append(f"summary_not_written_again:{type(exc).__name__}")
         if not summary_p.is_file():
             errs.append("summary_missing")
         else:
@@ -5516,7 +5612,7 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
             except Exception as exc:  # noqa: BLE001
                 errs.append(f"summary_unreadable:{type(exc).__name__}")
         if errs:
-            return 2, "STOP bundle content validation failed (" + "; ".join(errs[:6]) + ") - use bundle-partial for recovery"
+            return 2, "STOP bundle content validation failed (" + "; ".join(errs[:6]) + ") - use bundle-partial for recovery" + way_out
     for extra_name, src in ((SUMMARY_NAME, summary_p), (ACCOUNTING_NAME, out_dir / ACCOUNTING_NAME),
                             (ACCOUNTING_HISTORY_NAME, out_dir / ACCOUNTING_HISTORY_NAME), (PROBE_NAME, run_dir / PROBE_NAME)):
         if src.is_file():
@@ -5580,7 +5676,7 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
         digest = _sha256_file(dest)
         tag = "BUNDLED_PARTIAL" if partial else "BUNDLED"
         cls = "partial_or_unverified" if partial else "verified_complete"
-        return 0, f"{tag} file={Path(dest).name} class={cls} arms={present}/{len(specs)} record_faults={len(damaged)} sha256={digest}"
+        return 0, f"{tag} file={Path(dest).name} class={cls} arms={present}/{len(specs)} record_faults={len(damaged)}{again} sha256={digest}"
     except Exception as exc:  # noqa: BLE001
         return 2, f"STOP bundle failed ({type(exc).__name__})"
     finally:
@@ -5600,6 +5696,20 @@ def _raise_term(_signum: int, _frame: Any) -> None:
 def _on_sigterm(action: Any) -> None:
     with contextlib.suppress(ValueError):   # not in the main thread
         signal.signal(signal.SIGTERM, action)
+
+
+def _undo_start(at_dir: Path, reserve: Path) -> list[str]:
+    """v2.8 (CA27-02): a start that could not be recorded computed nothing and leaves nothing, so that the same attempt
+    number starts later: the reserve, the attempt folder this worker made and its hash note.  Returns what stays."""
+    left = []
+    for p, remove in ((reserve, Path.unlink), (at_dir, shutil.rmtree), (record_hashes_path(at_dir), Path.unlink)):
+        try:
+            remove(p)
+        except FileNotFoundError:
+            pass
+        except (OSError, MemoryError) as exc:
+            left.append(f"{p.name} ({type(exc).__name__})")
+    return left
 
 
 def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
@@ -5628,11 +5738,15 @@ def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
         _atomic_write_bytes(reserve, os.urandom(WRITE_RESERVE_BYTES))
         at_dir.mkdir(parents=True)
         writer.write(RUN_RECORD_NAME, run_record("STARTED"))
+        print(f"[START] {aid} attempt={attempt} cells={spec['cells']} seed={spec['seed']} nu={spec['nu_exact']} steps={spec['planned_steps']}", flush=True)
     except (OSError, MemoryError) as exc:
+        # FileExistsError = another process has made this attempt's folder since the check above: nothing here is ours to remove
+        left = [] if isinstance(exc, FileExistsError) else _undo_start(at_dir, reserve)
         print(f"[NOT_STARTED] {aid} attempt={attempt} the start could not be recorded ({type(exc).__name__}) - nothing computed", flush=True)
+        if left:
+            print(f"[NOT_STARTED] {aid} attempt={attempt} these could not be removed: {', '.join(left)} - the arm stays closed (first author)", flush=True)
         return aid, "NOT_STARTED"
     _on_sigterm(_raise_term)
-    print(f"[START] {aid} attempt={attempt} cells={spec['cells']} seed={spec['seed']} nu={spec['nu_exact']} steps={spec['planned_steps']}", flush=True)
     rec: dict[str, Any] | None = None
     cause = "EXCEPTION"
     exc_rec = None
@@ -5755,9 +5869,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--env-change-reason", type=str, default=None, help="written before opening values (environment change)")
     ap.add_argument("--evaluate-only", action="store_true", help="print the evaluation of --out")
     ap.add_argument("--verify-out", action="store_true", help="verify receipts and summary in --out")
+    ap.add_argument("--rewrite-summary", action="store_true", help="the run folder's summary again from its records (an old one is kept beside it)")
     ap.add_argument("--rerun-check", action="store_true", help="is a single rerun of --arm allowed (evaluator decides)")
     ap.add_argument("--env-change-check", action="store_true", help="is a nine-arm environment-change rerun allowed")
     ap.add_argument("--arm", type=str, default=None, help="arm id for --rerun-check")
+    ap.add_argument("--accounting", type=Path, default=None, help="with --run / --rerun-check / --env-change-check: the accounting "
+                    "answers of this submission instead of --out/job_accounting.txt")
     ap.add_argument("--make-bundle", action="store_true", help="build the return archive (use --partial for recovery)")
     ap.add_argument("--partial", action="store_true", help="partial recovery archive")
     ap.add_argument("--hygiene-scan", type=Path, default=None, help="scan a folder for identity or address text")
@@ -5810,7 +5927,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if res["pass"] else 2
 
     if a.out is None:
-        raise SystemExit("ERROR: --run / --evaluate-only / --verify-out / --rerun-check / --make-bundle need --out")
+        raise SystemExit("ERROR: --run / --evaluate-only / --verify-out / --rewrite-summary / --rerun-check / --make-bundle need --out")
     if a.evaluate_only:
         print(json.dumps(evaluate_r3(load_out(a.out), accounting=load_accounting(a.out)), indent=2, ensure_ascii=False))
         return 0
@@ -5841,17 +5958,28 @@ def main(argv: list[str] | None = None) -> int:
             errs.append("summary_missing")
         print(json.dumps({"pass": not errs, "errors": [_norm_reason(e) for e in errs[:20]]}, indent=2))
         return 0 if not errs else 2
+    if a.rewrite_summary:
+        if not a.out.is_dir():
+            print("STOP there is no such folder")
+            return 2
+        try:
+            kept = rewrite_summary(a.out)
+        except (OSError, MemoryError) as exc:
+            print(f"STOP the summary could not be written ({type(exc).__name__}); an earlier one keeps the name {SUMMARY_NAME}.old_<n>")
+            return 2
+        print(f"SUMMARY_WRITTEN file={SUMMARY_NAME} earlier_one={kept or 'none'}")
+        return 0
     if a.rerun_check:
-        res = rerun_allowed(load_out(a.out), str(a.arm or ""), accounting=load_accounting(a.out))
+        res = rerun_allowed(load_out(a.out), str(a.arm or ""), accounting=load_accounting(a.out, a.accounting))
         if res.get("allowed"):
-            print(f"RERUN_ALLOWED attempt={res['next_attempt']}")
+            print(f"{'FIRST_RUN' if res['next_attempt'] == 1 else 'RERUN'}_ALLOWED attempt={res['next_attempt']}")
             return 0
         hint = f" hint={res['hint']}" if res.get("hint") else ""   # v2.1 (R3PA-P202): one line (the runner reads line 1)
         guide = f" guide={res['guide']}" if res.get("guide") else ""   # v2.2 (N2): still one line
         print(f"RERUN_REFUSED reason={res.get('reason')}{hint}{guide}")
         return 2
     if a.env_change_check:
-        res = env_change_allowed_now(load_out(a.out), accounting=load_accounting(a.out))
+        res = env_change_allowed_now(load_out(a.out), accounting=load_accounting(a.out, a.accounting))
         print(f"ENV_CHANGE_{'ALLOWED' if res['allowed'] else 'REFUSED'} max_attempts_in_pin={res['max_attempts_in_pin']}"
               + ("" if res["allowed"] else f" reasons={','.join(_norm_reason(e) for e in res['errors'][:4])}")
               + (f" guide={res['guide']}" if res.get("guide") else ""))
@@ -5869,7 +5997,8 @@ def main(argv: list[str] | None = None) -> int:
         print(line, flush=True)
         return rc
     if not a.run:
-        raise SystemExit("ERROR: pass one of --plan --check --geom-check --dry-bench --run --evaluate-only --verify-out --make-bundle")
+        raise SystemExit("ERROR: pass one of --plan --check --geom-check --dry-bench --run --evaluate-only --verify-out "
+                         "--rewrite-summary --make-bundle")
 
     ok, errs = verify_frozen_pins(REPO)
     if not ok:
@@ -5895,14 +6024,16 @@ def main(argv: list[str] | None = None) -> int:
     specs = sorted(specs, key=_arm_order_cost, reverse=True)
     # v2 (R3T-P107): the attempt number is each arm's next folder number and a rerun is one the evaluator allows
     # (the same rule as rerun_allowed / the runner), checked before any folder is created
-    inp, acc = load_out(a.out), load_accounting(a.out)
+    # v2.8 (CA27-01): judged on the accounting this submission was allowed on, whatever a later query stored in the folder
+    inp, acc = load_out(a.out), load_accounting(a.out, a.accounting)
     probs = run_attempt_problems(inp, specs, int(a.attempt), a.env_change_reason, accounting=acc)
     if probs:
-        print(f"STOP attempt refused before any work: {'; '.join(_norm_reason(p) for p in probs[:4])}", file=sys.stderr)
+        print(f"STOP attempt refused before any work: {'; '.join(_norm_reason(p) for p in probs[:4])} - nothing was computed; "
+              "when this job is over, the runner's same command asks the evaluator again", file=sys.stderr)
         return 2
     a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    tasks = [(sp, str(a.out), int(a.attempt), a.env_change_reason, job_states_of(inp.get(sp["arm_id"]), acc)) for sp in specs]
+    tasks = [(sp, str(a.out), int(a.attempt), a.env_change_reason, job_states_of(inp.get(sp["arm_id"]) or launch_runs(inp), acc)) for sp in specs]
     w = max(1, min(n_workers, len(tasks)))
     if w == 1:
         statuses = [_run_one_worker(t) for t in tasks]
