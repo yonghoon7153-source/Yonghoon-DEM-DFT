@@ -1194,6 +1194,12 @@ def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
       try { await tWrong.loadRegionDetail("1135000000", null, false); } catch (e) { wrongKbErr = e.message; }
       const arrayRunIdParsed = tWrong.parseStrictRunId([8]);
       const idxOk = await tNoGen.loadRegionsIndex(false);
+      // R18 (R17-P2-06): 이미 확인된 색인(regionsReady=true) 상태에서 pre-aborted 신호로 loadRegionsIndex 호출 시 무조건 false 반환 + 요청/세대 변동 0!
+      let preAbFetchC = 0;
+      const preAbState = { regionsReady: true, regionsReqGen: 1, releaseTag: "re_run_0017", runId: 17, maxConfirmedRunId: 17, regionsList: new Array(67), regionsByCode: {}, shardCache: {}, detailCache: {}, detailCacheMeta: {} };
+      const tPreAb = tools(preAbState, async () => { preAbFetchC++; return { ok: true, json: async () => ({}) }; }, fakeDocMap, fakeWinMap, () => "07", () => {}, () => {});
+      const preAbRet = await tPreAb.loadRegionsIndex(true, { aborted: true });
+      const preAbOk = preAbRet === false && preAbFetchC === 0 && preAbState.regionsReqGen === 1 && preAbState.regionsReady === true;
       await runRates();
       const live5y = el5y.textContent;
       await runRates();
@@ -1201,7 +1207,7 @@ def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
       const restoredTk5y = tkVal.textContent;
       console.log(JSON.stringify({
         wrongKbErr, arrayRunIdParsed,
-        idxOk, regionsReady: state.regionsReady, releaseTag: state.releaseTag, runId: state.runId,
+        idxOk, preAbOk, regionsReady: state.regionsReady, releaseTag: state.releaseTag, runId: state.runId,
         seoulTotal, seoulExactOk, closePairs, minPairD: Number(minPairD.toFixed(3)),
         live5y, restored5y, restoredTk5y, status: statusEl.textContent,
       }));
@@ -1213,6 +1219,7 @@ def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
     assert res["wrongKbErr"] == "REGION_CODE_MISMATCH"
     assert res["arrayRunIdParsed"] is None
     assert res["idxOk"] is False
+    assert res["preAbOk"] is True
     assert res["regionsReady"] is False
     assert res["releaseTag"] == "" and res["runId"] is None
     assert res["seoulTotal"] == 130 and res["seoulExactOk"] == 130
@@ -2609,10 +2616,18 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             parseBtnsAndLinks(tabsM[2], dTabs);
             this.appendChild(dTabs);
           }
+          const slotM = this._ih.match(/<div([^>]*id="re-dongs-fallback-slot"[^>]*)>([\s\S]*?)<\/div>\s*(?=<div[^>]*id="re-drawer-minimap")/);
+          if (slotM) {
+            const dSlot = new N("div", "re-dongs-fallback-slot");
+            for(const am of slotM[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) dSlot.setAttribute(am[1], am[2]);
+            parseBtnsAndLinks(slotM[2], dSlot);
+            this.appendChild(dSlot);
+          }
           for(const dm of this._ih.matchAll(/<div([^>]*id="(re-drawer-minimap|re-drawer-complex-cards)"[^>]*)>/g)){
             if(!this.querySelector("#"+dm[2])){ const d=new N("div",dm[2]); for(const am of dm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) d.setAttribute(am[1],am[2]); this.appendChild(d); }
           }
-          const stripped = tabsM ? this._ih.replace(tabsM[0], "") : this._ih;
+          let stripped = tabsM ? this._ih.replace(tabsM[0], "") : this._ih;
+          if (slotM) stripped = stripped.replace(slotM[0], "");
           parseBtnsAndLinks(stripped, this);
         }
         setAttribute(k,v){ this.attrs[k]=String(v); if(k==="id") this.id=String(v); if(k==="class") this._c=new Set(String(v).split(/\s+/).filter(Boolean)); }
@@ -4640,6 +4655,343 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             !emIncProxy.doc.getElementById("re-map-retry-btn")
           );
           if (!incKeptPrev) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P1-01): 성동구(1120000000) 드로어가 run 16 상세 수령 후 seoul_dongs 대기 도중 색인이 run 17로 승급하면 run 16 상세를 절대 발행하지 않고 run 17로 재동기화!
+        {
+          const sdBkt18 = allDetails["1120000000"].detail_bucket;
+          const idx16R18 = JSON.parse(JSON.stringify(regionsIdx));
+          idx16R18.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
+          idx16R18.release_tag = "re_run_prev_16";
+          const sdShard16 = JSON.parse(JSON.stringify(detailsByBkt[sdBkt18]));
+          Object.values(sdShard16).forEach((d) => { d.run_id = idx16R18.run_id; d.release_tag = idx16R18.release_tag; });
+          let relIdx17, relSdDongs, p101IdxC = 0, p101GeoC = 0;
+          const idx17Gate = new Promise(r => { relIdx17 = r; });
+          const sdDongsGate = new Promise(r => { relSdDongs = r; });
+          const selEvents = [];
+          const emStaleDet = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) {
+                p101IdxC++;
+                if (p101IdxC === 1) return { ok: true, status: 200, json: async () => idx16R18 };
+                await idx17Gate;
+                return { ok: true, status: 200, json: async () => regionsIdx };
+              }
+              if (u.includes("capital_re.json")) {
+                p101GeoC++;
+                if (p101GeoC === 1) return { ok: false, status: 503 };
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              if (u.includes(`/api/re/details/${sdBkt18}.json`)) {
+                const isV17 = u.includes(encodeURIComponent(regionsIdx.release_tag));
+                return { ok: true, status: 200, json: async () => (isV17 ? detailsByBkt[sdBkt18] : sdShard16) };
+              }
+              if (u.includes("seoul_dongs.json")) {
+                await sdDongsGate;
+                return { ok: true, status: 200, json: async () => seoulDongs };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          emStaleDet.win.addEventListener("re-region-selected", (ev) => { if (ev && ev.detail) selEvents.push(ev.detail); });
+          const rb18 = emStaleDet.doc.getElementById("re-map-retry-btn");
+          if (rb18) rb18.dispatch("click");
+          await new Promise(r => setTimeout(r, 10));
+          const pOpenSd = emStaleDet.win.openReRegionDrawer("1120000000", null, null, null);
+          await new Promise(r => setTimeout(r, 20));
+          relIdx17();
+          await new Promise(r => setTimeout(r, 20));
+          relSdDongs();
+          await pOpenSd;
+          const sdDongCnt = emStaleDet.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const p101Ok = Boolean(
+            emStaleDet.win.__RE_STATE.runId === Number(regionsIdx.run_id) &&
+            selEvents.length === 1 &&
+            Number(selEvents[0].run_id) === Number(regionsIdx.run_id) &&
+            selEvents[0].release_tag === regionsIdx.release_tag &&
+            sdDongCnt === 17
+          );
+          if (!p101Ok) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P1-02): 활성 성동구 드로어의 지오 요청(geo 2)이 색인 재시도(geo 3)로 대체되어도 최신 지오 3을 이어받아 17/17 행정동 폴리곤을 정상 렌더!
+        {
+          let relIdx2, relGeo2, relGeo3, sIdxC = 0, sGeoC = 0, sDongC = 0;
+          const idx2G = new Promise(r => { relIdx2 = r; });
+          const geo2G = new Promise(r => { relGeo2 = r; });
+          const geo3G = new Promise(r => { relGeo3 = r; });
+          const emSupLive = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) {
+                sIdxC++;
+                if (sIdxC === 1) return { ok: true, status: 200, json: async () => regionsIdx };
+                await idx2G;
+                return { ok: true, status: 200, json: async () => regionsIdx };
+              }
+              if (u.includes("capital_re.json")) {
+                sGeoC++;
+                if (sGeoC === 1) return { ok: false, status: 503 };
+                if (sGeoC === 2) { await geo2G; return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) }; }
+                await geo3G;
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              if (u.includes("seoul_dongs.json")) {
+                sDongC++;
+                return { ok: true, status: 200, json: async () => seoulDongs };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          const mrb = emSupLive.doc.getElementById("re-map-retry-btn");
+          if (mrb) mrb.dispatch("click");
+          await new Promise(r => setTimeout(r, 10));
+          const pOpenLive = emSupLive.win.openReRegionDrawer("1120000000", null, null, null);
+          await new Promise(r => setTimeout(r, 20));
+          relIdx2();
+          await new Promise(r => setTimeout(r, 20));
+          relGeo3();
+          await pOpenLive;
+          relGeo2();
+          await new Promise(r => setTimeout(r, 20));
+          const sdLiveDongs = emSupLive.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const p102Ok = Boolean(
+            emSupLive.svg.querySelectorAll("path.re-region-path").length === 67 &&
+            sDongC === 1 &&
+            sdLiveDongs === 17 &&
+            !emSupLive.doc.getElementById("re-dongs-retry-btn")
+          );
+          if (!p102Ok) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P2-01): 취소된 분당구 동 재시도 응답이 뒤늦게 도착해도 캐시 병합·강제 지오 재조회(geo 3)를 일으켜 강남구 지오 갱신을 대체하지 않음!
+        {
+          const badHashGeo = JSON.parse(JSON.stringify(geoMain));
+          badHashGeo.meta.dong_manifest["4113500000"].geom_hash = "deadbeef";
+          badHashGeo.meta.dong_manifest["1168000000"].geom_hash = "cafebabe";
+          let relBdRetryJson, relGnGeo2, drGeoC = 0, drGgC = 0;
+          const bdRetryGate = new Promise(r => { relBdRetryJson = r; });
+          const gnGeo2Gate = new Promise(r => { relGnGeo2 = r; });
+          const emCanDong = runEnv({
+            fetch: async (u) => {
+              if (u.includes("capital_re.json")) {
+                drGeoC++;
+                if (drGeoC === 1) return { ok: true, status: 200, json: async () => badHashGeo };
+                await gnGeo2Gate;
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              if (u.includes("gyeonggi_dongs.json")) {
+                drGgC++;
+                if (drGgC === 1) return { ok: true, status: 200, json: async () => gyeonggiDongs };
+                return { ok: true, status: 200, json: async () => { await bdRetryGate; return gyeonggiDongs; } };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await emCanDong.win.openReRegionDrawer("4113500000", null, null, null);
+          const bdRetryBtn = emCanDong.doc.getElementById("re-dongs-retry-btn");
+          if (bdRetryBtn) bdRetryBtn.dispatch("click");
+          await new Promise(r => setTimeout(r, 15));
+          emCanDong.win.closeReRegionDrawer();
+          await emCanDong.win.openReRegionDrawer("1168000000", null, null, null);
+          const gnRetryBtn = emCanDong.doc.getElementById("re-dongs-retry-btn");
+          if (gnRetryBtn) gnRetryBtn.dispatch("click");
+          await new Promise(r => setTimeout(r, 15));
+          relBdRetryJson();
+          await new Promise(r => setTimeout(r, 15));
+          relGnGeo2();
+          await new Promise(r => setTimeout(r, 35));
+          const gnPolyCnt = emCanDong.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          if (drGeoC !== 2 || gnPolyCnt !== 22 || emCanDong.doc.getElementById("re-dongs-retry-btn")) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P2-02): 분당구 불일치 샤드가 색인 3·지오 3을 시작한 직후 드로어를 닫아도 지오 3 완료 시 전역 re-regions-loaded(ok:true)가 정상 발행!
+        {
+          const altP202b = JSON.parse(JSON.stringify(geoMain));
+          altP202b.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
+          const bdBkt202 = allDetails["4113500000"].detail_bucket;
+          const staleBd202 = JSON.parse(JSON.stringify(detailsByBkt[bdBkt202]));
+          Object.values(staleBd202).forEach((d) => { d.run_id = Math.max(1, Number(regionsIdx.run_id) - 1); d.release_tag = "re_run_prev_16"; });
+          let relG2, relG3, cIdx202 = 0, cGeo202 = 0, cBd202 = 0;
+          const g2Gate = new Promise(r => { relG2 = r; });
+          const g3Gate = new Promise(r => { relG3 = r; });
+          const evLog202 = [];
+          const emClosePub = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { cIdx202++; return cIdx202 === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) {
+                cGeo202++;
+                if (cGeo202 === 1) return { ok: true, status: 200, json: async () => altP202b };
+                if (cGeo202 === 2) { await g2Gate; return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) }; }
+                await g3Gate;
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              if (u.includes(`/api/re/details/${bdBkt202}.json`)) {
+                cBd202++;
+                return { ok: true, status: 200, json: async () => (cBd202 === 1 ? staleBd202 : detailsByBkt[bdBkt202]) };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          emClosePub.win.addEventListener("re-regions-loaded", (ev) => { evLog202.push(Boolean(ev && ev.detail && ev.detail.ok)); });
+          emClosePub.win.retryLoadReRegions();
+          await new Promise(r => setTimeout(r, 15));
+          emClosePub.win.openReRegionDrawer("4113500000", null, null, null);
+          await new Promise(r => setTimeout(r, 15));
+          emClosePub.win.closeReRegionDrawer();
+          relG3();
+          await new Promise(r => setTimeout(r, 35));
+          relG2();
+          await new Promise(r => setTimeout(r, 15));
+          if (emClosePub.svg.querySelectorAll("path.re-region-path").length !== 67 || !evLog202.includes(true)) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P2-03): 지오 전용 대체(색인 세대 유지, geo 2 -> geo 3 보류) 중 대체 지도 위 조기 성공 이벤트·규제 윤곽선 0건 + geo 3 완료 후 정상 발행·윤곽선 복구!
+        {
+          const altNoDm = JSON.parse(JSON.stringify(histBaseGeo));
+          altNoDm.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
+          let relGeo2Only, relGeo3Only, goIdxC = 0, goGeoC = 0;
+          const goG2 = new Promise(r => { relGeo2Only = r; });
+          const goG3 = new Promise(r => { relGeo3Only = r; });
+          let goOkEvents = 0;
+          const emGeoOnlySup = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { goIdxC++; return goIdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) {
+                goGeoC++;
+                if (goGeoC === 1) return { ok: true, status: 200, json: async () => altNoDm };
+                if (goGeoC === 2) { await goG2; return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) }; }
+                await goG3;
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          emGeoOnlySup.win.__RE_STATE.layers.regulation = true;
+          emGeoOnlySup.win.addEventListener("re-regions-loaded", (ev) => { if (ev && ev.detail && ev.detail.ok) goOkEvents++; });
+          emGeoOnlySup.win.retryLoadReRegions();
+          await new Promise(r => setTimeout(r, 15));
+          const pOpenBdGeo3 = emGeoOnlySup.win.openReRegionDrawer("4113500000", null, null, null);
+          await new Promise(r => setTimeout(r, 20));
+          const outlinesWhileHeld = emGeoOnlySup.svg.querySelectorAll(".re-reg-outline").length;
+          const okEventsWhileHeld = goOkEvents;
+          relGeo3Only();
+          await pOpenBdGeo3;
+          relGeo2Only();
+          await new Promise(r => setTimeout(r, 25));
+          const outlinesAfter = emGeoOnlySup.svg.querySelectorAll(".re-reg-outline").length;
+          if (outlinesWhileHeld !== 0 || okEventsWhileHeld !== 0 || outlinesAfter <= 0 || goOkEvents !== 1) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P2-04): 실제 행정동 미니맵 폴리곤(gyeonggiDongs[4113500000][1].polys / polys[0]) 3회차 상태변이 Proxy -> 강제변환 0회 + 22/22 가시 렌더 후 3회차 실패 시 캐시 해제·재시도 버튼 노출 및 복구!
+        for (const dongFaultTarget of ["polys", "ring"]) {
+          const emDongProxy = runEnv({});
+          await new Promise(r => setTimeout(r, 25));
+          await emDongProxy.win.openReRegionDrawer("4113500000", null, null, null);
+          let dCoerce = 0, dReads = 0;
+          const zeroLenObj = { toString() { dCoerce++; return "0"; }, valueOf() { dCoerce++; return 0; } };
+          const targetDong = emDongProxy.win.__RE_STATE.gyeonggiDongs["4113500000"][1];
+          if (dongFaultTarget === "polys") {
+            const rl = targetDong.polys.length;
+            targetDong.polys = new Proxy(targetDong.polys, { get(tg, k) { if (k === "length") { dReads++; return dReads <= 2 ? rl : zeroLenObj; } return tg[k]; } });
+          } else {
+            const rl = targetDong.polys[0].length;
+            targetDong.polys[0] = new Proxy(targetDong.polys[0], { get(tg, k) { if (k === "length") { dReads++; return dReads <= 2 ? rl : zeroLenObj; } return tg[k]; } });
+          }
+          const tabBtns = Array.from(emDongProxy.doc.querySelectorAll("#re-drawer-dong-tabs .re-dong-tab"));
+          const tabJj = tabBtns.find(b => (b.getAttribute("data-dong") || "").includes("정자")) || tabBtns[1];
+          const tabAll = tabBtns[0];
+          tabJj.dispatch("click"); // read 1 -> 22/22 drawable, 0 coercions
+          const p1Paths = emDongProxy.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]");
+          const p1Drawable = Array.from(p1Paths).filter(p => /^M-?\d/.test(p.getAttribute("d") || "")).length;
+          tabAll.dispatch("click"); // read 2 -> 22/22 drawable, 0 coercions
+          tabJj.dispatch("click"); // read 3 -> zeroLenObj -> 0 coercions, 0 broken paths, #re-dongs-retry-btn shown!
+          const p3Broken = emDongProxy.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const retryDongBtn = emDongProxy.doc.getElementById("re-dongs-retry-btn");
+          if (retryDongBtn) retryDongBtn.dispatch("click");
+          await new Promise(r => setTimeout(r, 30));
+          const pRecDrawable = Array.from(emDongProxy.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]")).filter(p => /^M-?\d/.test(p.getAttribute("d") || "")).length;
+          if (dCoerce !== 0 || p1Drawable !== 22 || p3Broken !== 0 || !retryDongBtn || pRecDrawable !== 22) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P2-05): 원시 길이 변이(분당구 46정점 링이 강제갱신 5회차·롤백 3회차에만 primitive 4 반환 후 46 복귀) 시 손상 스냅샷(57자 경로) 절대 설치 금지!
+        {
+          let primGeoC = 0, primHistRef = null;
+          const emPrimMut = runEnv({
+            fetch: async (u) => {
+              if (!u.includes("capital_re.json")) return undefined;
+              primGeoC++;
+              if (primGeoC === 1) { primHistRef = JSON.parse(JSON.stringify(histBaseGeo)); return { ok: true, status: 200, json: async () => primHistRef }; }
+              const cand = JSON.parse(JSON.stringify(geoMain));
+              const bdP = cand.regions.find(r => r.kb_code === "4113500000");
+              const realL = bdP.polys[0].length;
+              let reads = 0;
+              bdP.polys[0] = new Proxy(bdP.polys[0], { get(tg, k) { if (k === "length") { reads++; return reads === 5 ? 4 : realL; } return tg[k]; } });
+              return { ok: true, status: 200, json: async () => cand };
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          const origBdD = emPrimMut.svg.querySelector('path[data-kb="4113500000"]').getAttribute("d") || "";
+          await emPrimMut.win.openReRegionDrawer("4113500000", null, null, null);
+          const afterBdD = emPrimMut.svg.querySelector('path[data-kb="4113500000"]')?.getAttribute("d") || "";
+          if (emPrimMut.win.__RE_STATE.geo !== primHistRef || afterBdD.length !== origBdD.length || origBdD.length < 200) r5P101AMalformedSafe = false;
+        }
+        {
+          let rbHits = 0, rbGeoC = 0, rbPrevRef = null;
+          const emPrimRb = runEnv({
+            onWinAddListener: (t) => {
+              if (t === "krx:themechange" && ++rbHits === 2 && rbPrevRef) {
+                const bdP = rbPrevRef.regions.find(r => r.kb_code === "4113500000");
+                const realL = bdP.polys[0].length;
+                let reads = 0;
+                bdP.polys[0] = new Proxy(bdP.polys[0], { get(tg, k) { if (k === "length") { reads++; return reads === 3 ? 4 : realL; } return tg[k]; } });
+                throw new Error("prim-len-rollback-fault");
+              }
+            },
+            fetch: async (u) => {
+              if (!u.includes("capital_re.json")) return undefined;
+              rbGeoC++;
+              if (rbGeoC === 1) { rbPrevRef = JSON.parse(JSON.stringify(histBaseGeo)); return { ok: true, status: 200, json: async () => rbPrevRef }; }
+              return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await emPrimRb.win.openReRegionDrawer("4113500000", null, null, null);
+          if (emPrimRb.svg.querySelectorAll("path.re-region-path").length !== 0 || emPrimRb.win.__RE_STATE.geo !== null || !emPrimRb.doc.getElementById("re-map-retry-btn")) r5P101AMalformedSafe = false;
+        }
+
+        // R18 (R17-P2-07): 비표준 양평 드로어 닫힘 후 대체 지오 503 실패 시 (a) 지도 경로 포커스 중이면 #re-map-retry-btn으로 안전 이관, (b) 검색창 포커스 중이면 검색창 포커스 보존!
+        for (const focusSearchBeforeFail of [false, true]) {
+          const altF207 = JSON.parse(JSON.stringify(geoMain));
+          altF207.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
+          let relGeoFail, fIdxC = 0, fGeoC = 0;
+          const fGeoGate = new Promise(r => { relGeoFail = r; });
+          const emFailFocus = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { fIdxC++; return fIdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) {
+                fGeoC++;
+                if (fGeoC === 1) return { ok: true, status: 200, json: async () => altF207 };
+                await fGeoGate;
+                return { ok: false, status: 503 };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          const staleP = emFailFocus.svg.querySelector('path[data-kb="4199999999"]');
+          if (staleP) { staleP.focus(); staleP.dispatch("click", { stopPropagation() {} }); }
+          await new Promise(r => setTimeout(r, 15));
+          emFailFocus.win.closeReRegionDrawer();
+          if (focusSearchBeforeFail) emFailFocus.si.focus();
+          relGeoFail();
+          await new Promise(r => setTimeout(r, 30));
+          const expectedEl = focusSearchBeforeFail ? emFailFocus.si : emFailFocus.doc.getElementById("re-map-retry-btn");
+          if (!expectedEl || emFailFocus.doc.activeElement !== expectedEl) r5P101AMalformedSafe = false;
         }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
