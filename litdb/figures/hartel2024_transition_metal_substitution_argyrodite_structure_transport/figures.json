@@ -1,0 +1,1320 @@
+{
+ "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "AG6_hartel2024.pdf",
+  "AG6_hartel2024_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Illustration of a potential CEI design hypothesis. Using a substituted solid electrolyte as the catholyte leads to the formation of a CEI with a different composition which may have more favorable properties such as higher ionic conductivity, lower electronic conductivity, higher oxidative stability, or decreased porosity to enable stable cycling performance.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    54.4,
+    558.5,
+    206.0
+   ],
+   "w": 2126,
+   "h": 633,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.82,
+   "bbox_tool": [
+    145.5,
+    54.4,
+    461.4,
+    171.5
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. a) The lattice parameter decreases along with an increasing degree of Zn2+ substitution. b) The refined Zn2+ content x(Zn2+)refined agrees well with the nominal value x(Zn2+)nominal. c) Increase of the mean distance of Li+ (Rmean) to the center of Li+ cages (Wyckoff 4d) along with increasing degree of substitution. d) A scheme depicting intra- and intercage jumps in the Li5.5−2xZnxPS4.5Cl1.5 substitution series, which illustrates that the occupation of T5 positions by Zn2+ leads to blocking of intracage Li+ diffusion pathways. e) and f) show that the distribution of Li+ across the Li+ positions remains almost unaffected by the degree of substitution in Li5.5−2xZnxPS4.5Cl1.5 and Li6−2xZnxPS5Br. All error bars correspond to one standard deviation based on the corefinement.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    55.4,
+    558.5,
+    635.6
+   ],
+   "w": 2126,
+   "h": 2419,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.855,
+   "bbox_tool": [
+    127.4,
+    54.4,
+    479.4,
+    569.5
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Impedance spectra of a) Li5.5−2xZnxPS4.5Cl1.5 and of b) Li6−2xZnxPS5Br at room temperature including the fit and the corresponding equivalent circuit model, showing the increase of resistance due to Zn2+ substitution. c) Ionic conductivities σRT at room temperature decrease with x(Zn2+)nominal. d) Activation energies Ea increase along with x(Zn2+)nominal. The error bars resemble errors from fitting of the data. Data points that were not fit due to the Kramers−Kronig relation are shown in gray.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    54.4,
+    558.5,
+    436.8
+   ],
+   "w": 2126,
+   "h": 1594,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.938,
+   "bbox_tool": [
+    132.6,
+    54.4,
+    474.3,
+    392.3
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Charge capacities of a) In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5−2xZnxPS4.5Cl1.5 (x = 0, 0.1) half-cells and b) In/InLi|Li6PS5Br|NCM- 83:Li6−2xZnxPS5Br (x = 0, 0.1) half-cells as a function of the cycle number. The error bars correspond to the standard deviation from triplicate cell cycling. c) Nyquist plots of the impedance data of an In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 cell after the 1st and 100th charge cycle, including the corresponding fit and equivalent circuit model. d) Evolution of R2 + R3 after charging as a measure of the CEI resistance as a function of the cycle number. The dashed lines are added as a guide for the eye to indicate the increase of R2 + R3 in the first ten charge cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    54.4,
+    558.5,
+    447.4
+   ],
+   "w": 2126,
+   "h": 1639,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.906,
+   "bbox_tool": [
+    132.7,
+    54.4,
+    474.2,
+    391.1
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) Illustration of the protocol used for the potential dependent investigation of the kinetics for CEI formation. b) Linear fits of the average R2 + R3 obtained from the impedance data as a function of t0.5 of cells tested at 3.7 V vs In/InLi. Error bars correspond to the standard deviation from triplicate measurements. c) Comparison of the average slopes extracted from the R2 + R3 vs t0.5 plots as a measure of the mean growth rate k*mean for each cell setup and potential. Charge capacities of d) In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5PS4.5Cl1.5 half-cells and e) In/InLi| Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 half-cells as a function of the cycle number. All half-cells except for the comparison in gray have previously been held at a certain potential for 24 h and are then cycled using the same potential as cutoff potential. The error bars correspond to the standard deviation from duplicate measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    54.9,
+    558.5,
+    627.8
+   ],
+   "w": 2126,
+   "h": 2388,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.841,
+   "bbox_tool": [
+    111.9,
+    54.4,
+    494.9,
+    553.4
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 11,
+   "file": "fig_6.png",
+   "caption": "Figure 6. XPS spectra and relative intensities of species identified from the fit of a) S-2p and b) P-2p signals of cathode composites including Li5.5PS4.5Cl1.5 and Li5.3Zn0.1PS4.5Cl1.5 as catholytes before cycling and after cycling to a cutoff potential of 3.7 or 3.8 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    54.4,
+    558.5,
+    448.8
+   ],
+   "w": 2126,
+   "h": 1645,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.822,
+   "bbox_tool": [
+    128.1,
+    54.4,
+    478.8,
+    422.6
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Unit cell of lithium argyrodites Li6PS5X (X = Cl, Br, I) in the anion-ordered configuration. The halide anions form a face-centered cubic lattice with the sulfide occupying half of the tetrahedral voids. The PS43- tetrahedra occupy the octahedral interstices. The Li+ cages are arranged around the sulfide position (Wyckoff 4d) and are excluded to provide better readability. For X= Cl, Br there is site-disorder between the Wyckoff 4a and 4d position, due to the similarities of the ionic radii.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    65.3,
+    529.9,
+    304.5
+   ],
+   "w": 1927,
+   "h": 997,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.847,
+   "bbox_tool": [
+    0.0,
+    26.0,
+    595.2,
+    229.4
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Rietveld refinements of neutron and x-ray powder diffraction data collected at room temperature for Li5.5-2xZnxPS4.5Cl1.5. Rwp and GOF were used for indication of fit quality. The Q-spacings of the main phase as well as the side phases LiCl and ZnS are marked by different colors.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.0,
+    340.8,
+    530.2,
+    750.9
+   ],
+   "w": 1938,
+   "h": 1709,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.885,
+   "bbox_tool": [
+    64.8,
+    328.8,
+    532.9,
+    703.3
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: Rietveld refinements of neutron and x-ray powder diffraction data collected at room temperature for Li6-2xZnxPS5Br. Rwp and GOF were used for indication of fit quality. The Q-spacings of the main phase as well as the side phases LiCl and ZnS are marked by different colors.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.0,
+    77.1,
+    530.2,
+    486.9
+   ],
+   "w": 1938,
+   "h": 1708,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.885,
+   "bbox_tool": [
+    64.8,
+    64.9,
+    532.9,
+    439.4
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 8,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Evolution of halide site occupancy on a) Wyckoff 4a and b) Wyckoff 4d position with increasing degree of substitution. Error bars correspond to one standard deviation based on the co- refinement.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    79.1,
+    529.9,
+    311.4
+   ],
+   "w": 1926,
+   "h": 969,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.943,
+   "bbox_tool": [
+    104.1,
+    64.9,
+    491.2,
+    264.0
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 8,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Distance of the T5 position to the center of Li+ cages (Wyckoff 4d) as a function of the degree of substitution. Error bars correspond to one standard deviation based on the co-refinement.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    328.0,
+    529.9,
+    552.6
+   ],
+   "w": 1926,
+   "h": 937,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.96,
+   "bbox_tool": [
+    195.3,
+    312.9,
+    402.4,
+    520.0
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Nyquist plots of the temperature-dependent impedance data of Li5.2Zn0.15PS4.5Cl1.5 including the fitting curves and the employed equivalent circuit model.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.0,
+    588.5,
+    530.2,
+    772.9
+   ],
+   "w": 1938,
+   "h": 769,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.925,
+   "bbox_tool": [
+    64.8,
+    577.0,
+    532.9,
+    740.2
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 9,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: Nyquist plots of the temperature-dependent impedance data of Li5.7Zn0.15PS5Br including the fitting curves and the employed equivalent circuit model.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    76.7,
+    530.2,
+    261.0
+   ],
+   "w": 1939,
+   "h": 769,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.921,
+   "bbox_tool": [
+    64.8,
+    64.9,
+    532.9,
+    228.1
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: Arrhenius plots for each composition of the Li5.5-2xZnxPS4.5Cl1.5 and Li6-2xZnxPS5Br substitution series showing the compositions follow Arrhenius behavior and the ionic conductivities decrease upon introduction of Zn2+.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    279.0,
+    529.9,
+    533.2
+   ],
+   "w": 1926,
+   "h": 1060,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.94,
+   "bbox_tool": [
+    185.8,
+    262.4,
+    409.5,
+    486.1
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9: Charge and discharge curves of cells using a) Li5.5PS4.5Cl1.5, b) Li5.3Zn0.1PS4.5Cl1.5, c) Li6PS5Br and d) Li5.8Zn0.1PS5Br as catholyte. The 1st, 2nd, 10th, 20th, 40th, 60th, 80thand 100th cycle are shown in each figure with lighter colors denoting an increasing cycle number.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    74.0,
+    515.7,
+    520.7
+   ],
+   "w": 1867,
+   "h": 1862,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.914,
+   "bbox_tool": [
+    93.3,
+    64.9,
+    502.0,
+    473.6
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10: Nyquist plots including the corresponding fit and equivalent circuit model of the impedance data of a) a In/InLi|Li6PS5Br|NCM-83:Li6PS5Br, b) a In/InLi|Li6PS5Br|NCM-83:Li5.8Zn0.1PS5Br and c) a In/InLi|Li5.5PS4.5Cl1.5|NCM-83: Li5.5PS4.5Cl1.5 and d) a In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 half- cell after the 1st and 100th charge cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    77.4,
+    530.0,
+    534.4
+   ],
+   "w": 1927,
+   "h": 1905,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.893,
+   "bbox_tool": [
+    93.7,
+    64.9,
+    500.9,
+    472.1
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11: Voltage hysteresis calculated from the difference in average charge and discharge voltages.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    552.5,
+    529.3,
+    780.6
+   ],
+   "w": 1923,
+   "h": 952,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.945,
+   "bbox_tool": [
+    184.4,
+    535.9,
+    410.2,
+    761.7
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 12,
+   "file": "fig_S12.png",
+   "caption": "Figure S12: a) Similar volume-weighted particle size distribution of the Li5.5PS4.5Cl1.5 and the Li5.3Zn0.1PS4.5Cl1.5 catholytes before cathode composite preparation as obtained by laser diffraction. b) The porosity of the cathode composite after identical pressing procedure is similar when using Li5.5PS4.5Cl1.5 and Li5.3Zn0.1PS4.5Cl1.5 as catholytes. The error bars are based on the uncertainties resulting from the measurement of the thickness and diameter of prepared composite pellets. The similar particle size distribution and porosity of the composite for both catholytes suggests that these effects are not related to the observed differences in the cycling behavior.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    64.9,
+    529.9,
+    390.4
+   ],
+   "w": 1927,
+   "h": 1357,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.895,
+   "bbox_tool": [
+    85.3,
+    64.9,
+    509.9,
+    285.4
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 13,
+   "file": "fig_S13.png",
+   "caption": "Figure S13: Linear fits of R2+R3 obtained from the impedance data as a function of t0.5 for all cells tested at a) 3.5 V, b) 3.6 V, c) 3.8 V and d) 3.9 V vs. In/InLi. The error bars correspond to the standard deviation from triplicate measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    69.2,
+    529.9,
+    518.5
+   ],
+   "w": 1927,
+   "h": 1873,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.927,
+   "bbox_tool": [
+    94.4,
+    64.9,
+    500.9,
+    471.4
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 13,
+   "file": "fig_S14.png",
+   "caption": "Figure S14: Linear fits of R2+R3 obtained from the impedance data as a function of t for all cells tested a) 3.8 V and b) 3.9 V vs. In/InLi. The error bars correspond to the standard deviation from triplicate measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    524.1,
+    529.9,
+    777.0
+   ],
+   "w": 1926,
+   "h": 1055,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.927,
+   "bbox_tool": [
+    94.4,
+    520.0,
+    500.9,
+    729.2
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 14,
+   "file": "fig_S15.png",
+   "caption": "Figure S15: Charge capacity of the fifth charge cycle for a) In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5PS4.5Cl1.5 half-cells and b) In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 half-cells. All half-cells have previous been held at a certain potential for 24 h and are then cycled using the same potential as cutoff potential. The error bars correspond to the standard deviation from triplicate measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    77.6,
+    529.9,
+    331.8
+   ],
+   "w": 1926,
+   "h": 1060,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.924,
+   "bbox_tool": [
+    98.2,
+    64.9,
+    496.8,
+    269.8
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 14,
+   "file": "fig_S16.png",
+   "caption": "Figure S16: Charge and discharge curves of In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5PS4.5Cl1.5 half-cells in the a) first cycle and b) 50th cycle and of In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 half-cells in the c) first cycle and d) 50th cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    341.8,
+    529.9,
+    768.9
+   ],
+   "w": 1926,
+   "h": 1780,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.919,
+   "bbox_tool": [
+    103.4,
+    333.4,
+    491.2,
+    721.2
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 15,
+   "file": "fig_S17.png",
+   "caption": "Figure S17: The evolution of R2+R3 as measure of the CEI resistance after charging extracted from impedance data is given for all cycling conditions in for In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.5PS4.5Cl1.5 half- cells and for In/InLi|Li5.5PS4.5Cl1.5|NCM-83:Li5.3Zn0.1PS4.5Cl1.5 half-cells. Additionally, R2+R3 after the 24 h decomposition period (“before cycling”) is given for all cell setups and cycling conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    102.3,
+    529.9,
+    338.5
+   ],
+   "w": 1926,
+   "h": 985,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.903,
+   "bbox_tool": [
+    112.8,
+    100.6,
+    483.9,
+    273.9
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 15,
+   "file": "fig_S18.png",
+   "caption": "Figure S18: XPS spectra of the O 1s signals of cathode composites including Li5.5PS4.5Cl1.5 and Li5.3Zn0.1PS4.5Cl1.5 as catholyte before cycling and after cycling to a cutoff potential of 3.7 V or 3.8 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    385.0,
+    529.9,
+    758.5
+   ],
+   "w": 1926,
+   "h": 1557,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.816,
+   "bbox_tool": [
+    113.8,
+    384.0,
+    481.5,
+    725.8
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 16,
+   "file": "fig_S19.png",
+   "caption": "Figure S19: XPS spectra of the Cl 2p signals of cathode composites including Li5.5PS4.5Cl1.5 and Li5.3Zn0.1PS4.5Cl1.5 as catholyte before cycling and after cycling to a cutoff potential of 3.7 V or 3.8 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    65.9,
+    529.9,
+    439.3
+   ],
+   "w": 1926,
+   "h": 1557,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.815,
+   "bbox_tool": [
+    113.8,
+    64.9,
+    481.5,
+    406.6
+   ],
+   "recrop": "2026-12-22 듀엣 litdb-curator: 도구 크롭에 캡션이 없어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi · 바깥 흰 여백 다듬음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 4,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Constraints used in the Rietveld refinements of Li5.5-2xZnxPS4.5Cl1.5. As the coordination geometry of lithium is similar for all Li+ positions, the displacement parameters were constrained to the same value. Additionally, Li+ and Zn2+ as well as S2- and Cl- share the same positions. Thus, both occupancy and displacement parameters were constrained as stated below. Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h Pos1 Pos2 1-Pos1 Occ1 Th1 LiT2 48h Pos3 Pos4 0.5+Pos4 (7-(Occ4+(1-Occ3))*4- 48*(Occ1+2*Occ2))/48 Th1 ZnT5 48h Pos1 Pos2 1-Pos1 Occ2 Th1 S(1) 4d 0.25 0.25 0.75 Occ3 Th2 S(2) 16e Pos6 -Pos6 0.5+Pos6 1 Th3 S(3) 4a 0 0 1 1-Occ4 Th4 P(1) 4b 0 0 0.5 1 Th3 Cl(1) 4a 0 0 1 Occ4 Th4 Cl(2) 4d 0.25 0.25 0.75 1-Occ3 Th2",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    65.8,
+    531.9,
+    322.2
+   ],
+   "w": 1943,
+   "h": 1069,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.811,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 4,
+   "file": "tab_S2.png",
+   "caption": "Table S2: Constraints used in the Rietveld refinements of Li6-2xZnxPS5Br. As the coordination geometry of lithium is similar for all Li+ positions, the displacement parameters were constrained to the same value. Additionally, Li+ and Zn2+ as well as S2- and Br- share the same positions. Thus, both occupancy and displacement parameters were constrained as stated below. X y z Occ. Beq / Å2 Atom Wyckoff position LiT5 48h Pos1 Pos2 1-Pos1 Occ1 Th1 LiT2 48h Pos3 Pos4 0.5+Pos4 Occ2 Th1 LiT5a 24g 0.25 Pos5 0.75 (6·4- 48·(Occ1+Occ2+ 2·Occ3))/24 Th1 ZnT5 48h Pos1 Pos2 1-Pos1 Occ3 Th1 S(1) 4d 0.25 0.25 0.75 Occ4 Th2 S(2) 16e Pos6 -Pos6 0.5+Pos6 1 Th3 S(3) 4a 0 0 1 1-Occ4 Th4 P(1) 4b 0 0 0.5 1 Th3 Br(1) 4a 0 0 1 Occ4 Th4 Br(2) 4d 0.25 0.25 0.75 1-Occ4 Th2",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    346.6,
+    531.9,
+    630.6
+   ],
+   "w": 1943,
+   "h": 1184,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.819,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 5,
+   "file": "tab_S3.png",
+   "caption": "Table S3: Structural data of the nominal composition Li5.5PS4.5Cl1.5 at 297 K. Li5.5PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.81291(6) Å; LiCl 1.2 wt.% Rwp = 5.17%; GOF = 2.98; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3201(7) 0.0228(10) 0.6799(7) 0.375(7) 5.1(2) LiT2 48h 0.254(7) 0.044(2) 0.544(2) 0.081(7) 5.1(2) S(1) 4d 0.25 0.25 0.75 0.182(11) 2.82(5) S(2) 16e 0.1193(2) -0.1193(2) 0.6193(2) 1 3.40(4) S(3) 4a 0 0 1 0.29(2) 1.88(6) P(1) 4b 0 0 0.5 1 3.40(4) Cl(1) 4a 0 0 1 0.71(2) 1.88(6) Cl(2) 4d 0.25 0.25 0.75 0.818(11) 2.82(5)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    65.8,
+    514.7,
+    292.2
+   ],
+   "w": 1871,
+   "h": 944,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.636,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 5,
+   "file": "tab_S4.png",
+   "caption": "Table S4: Structural data of the nominal composition Li5.4Zn0.05PS4.5Cl1.5 at 297 K. Li5.4Zn0.05PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.80568(5) Å; LiCl 1.2 wt.% Rwp = 5.12%; GOF = 3.58; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3214(7) 0.0205(10) 0.6786(7) 0.388(7) 5.3(2) LiT2 48h 0.253(8) 0.040(3) 0.540(3) 0.058(8) 5.3(2) ZnT5 48h 0.3214(7) 0.0205(10) 0.6786(7) 0.0049(7) 5.3(2) S(1) 4d 0.25 0.25 0.75 0.189(11) 2.87(5) S(2) 16e 0.11972(13) -0.11972(13) 0.61972(13) 1 3.50(4) S(3) 4a 0 0 1 0.28(2) 1.97(6) P(1) 4b 0 0 0.5 1 3.50(4) Cl(1) 4a 0 0 1 0.72(2) 1.97(6) Cl(2) 4d 0.25 0.25 0.75 0.811(12) 2.87(5)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    291.4,
+    514.7,
+    531.8
+   ],
+   "w": 1871,
+   "h": 1002,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.642,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 5,
+   "file": "tab_S5.png",
+   "caption": "Table S5: Structural data of the nominal composition Li5.3Zn0.1PS4.5Cl1.5 at 297 K. Li5.3Zn0.1PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.79770(5) Å; LiCl 1.3 wt.% Rwp = 5.06%; GOF = 3.62; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3216(7) 0.0201(10) 0.6784(7) 0.375(7) 5.2(2) LiT2 48h 0.253(8) 0.041(3) 0.541(3) 0.062(7) 5.2(2) ZnT5 48h 0.3216(7) 0.0201(10) 0.6784(7) 0.0102(7) 5.2(2) S(1) 4d 0.25 0.25 0.75 0.197(11) 2.89(5) S(2) 16e 0.11972(13) -0.11972(13) 0.61972(13) 1 3.54(4) S(3) 4a 0 0 1 0.28(2) 1.95(6) P(1) 4b 0 0 0.5 1 3.54(4) Cl(1) 4a 0 0 1 0.72(2) 1.95(6) Cl(2) 4d 0.25 0.25 0.75 0.803(11) 2.89(5)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    530.7,
+    514.7,
+    770.7
+   ],
+   "w": 1871,
+   "h": 1001,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.641,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 6,
+   "file": "tab_S6.png",
+   "caption": "Table S6: Structural data of the nominal composition Li5.2Zn0.15PS4.5Cl1.5 at 297 K. Li5.2Zn0.15PS4.5Cl1.5 at 297 K Lattice parameter: a = 9.79237(5) Å; LiCl 0.9 wt.%; ZnS 1.1 wt% Rwp = 4.96%; GOF = 3.31; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3211(7) 0.0204(11) 0.6788(7) 0.362(7) 5.3(2) LiT2 48h 0.252(7) 0.045(3) 0.545(3) 0.069(7) 5.3(2) ZnT5 48h 0.3211(7) 0.0205(11) 0.6789(7) 0.0120(8) 5.3(2) S(1) 4d 0.25 0.25 0.75 0.188(11) 2.92(5) S(2) 16e 0.11978(14) -0.11978(14) 0.61978(14) 1 3.58(4) S(3) 4a 0 0 1 0.27(2) 1.86(6) P(1) 4b 0 0 0.5 1 3.58(4) Cl(1) 4a 0 0 1 0.73(2) 1.86(6) Cl(2) 4d 0.25 0.25 0.75 0.812(11) 2.92(5)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    65.8,
+    514.7,
+    306.2
+   ],
+   "w": 1871,
+   "h": 1002,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.646,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 6,
+   "file": "tab_S7.png",
+   "caption": "Table S7: Structural data for the nominal composition Li6PS5Br at 297 K. Li6PS5Br at 297 K Lattice parameter: a = 9.96572(5) Å; LiBr 0.7 wt.% Rwp = 4.53%; GOF = 2.91; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3140(4) 0.0215(5) 0.6860(4) 0.350(3) 3.73(7) LiT2 48h 0.259(3) 0.0542(12) 0.5540(12) 0.081(3) 3.73(7) LiT5a 24g 0.25 0.005(3) 0.75 0.138(9) 3.73(7) S(1) 4d 0.25 0.25 0.75 0.640(5) 2.15(4) S(2) 16e 0.1179(1) -0.11790(1) 0.61790 1 1.99(2) S(3) 4a 0 0 1 0.360(5) 2.65(3) P(1) 4b 0 0 0.5 1 1.99(2) Br(1) 4a 0 0 1 0.640(5) 2.65(3) Br(2) 4d 0.25 0.25 0.75 0.360(5) 2.15(4)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    305.4,
+    514.7,
+    545.3
+   ],
+   "w": 1871,
+   "h": 1001,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.641,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 6,
+   "file": "tab_S8.png",
+   "caption": "Table S8: Structural data for the nominal composition Li5.9Zn0.05PS5Br at 297 K. Li5.9Zn0.05PS5Br at 297 K Lattice parameter: a = 9.95641(6) Å; LiBr 1.5 wt.% Rwp = 4.65%; GOF = 2.99; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3149(4) 0.0212(6) 0.6851(4) 0.343(4) 3.72(8) LiT2 48h 0.258(3) 0.0537(13) 0.5537(13) 0.084(3) 3.72(8) LiT5a 24g 0.25 0.005(3) 0.75 0.133(11) 3.72(8) ZnT5 48h 0.3149(4) 0.02120(6) 0.68510(4) 0.0042(11) 3.72(8) S(1) 4d 0.25 0.25 0.75 0.622(5) 2.26(3) S(2) 16e 0.11796(11) -0.11796(11) 0.61796(11) 1 2.038(14) S(3) 4a 0 0 1 0.378(5) 2.68(3) P(1) 4b 0 0 0.5 1 2.038(14) Br(1) 4a 0 0 1 0.622(5) 2.68(3) Br(2) 4d 0.25 0.25 0.75 0.378(5) 2.26(3) S6",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    544.0,
+    532.0,
+    790.0
+   ],
+   "w": 1943,
+   "h": 1026,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.651,
+   "recrop": "2026-12-22 듀엣 litdb-curator: 아래 쪽 번호 'S6' 이 들어 있어 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 접촉 시트로 열어 봄 (본문 Fig. 2–6 은 단독) — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 7,
+   "file": "tab_S9.png",
+   "caption": "Table S9: Structural data for the nominal composition Li5.8Zn0.1PS5Br at 297 K. Li5.8Zn0.1PS5Br at 297 K Lattice parameter: a = 9.95005(5) Å; LiBr 1.5 wt.% Rwp = 4.90%; GOF = 3.13; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3144(5) 0.0199(7) 0.6856(5) 0.342(4) 3.88(10) LiT2 48h 0.258(3) 0.0591(15) 0.5591(15) 0.079(4) 3.88(10) LiT5a 24g 0.25 0.000(4) 0.75 0.121(11) 3.88(10) ZnT5 48h 0.3144(5) 0.0199(7) 0.6856(5) 0.0094(9) 3.88(10) S(1) 4d 0.25 0.25 0.75 0.605(4) 2.21(4) S(2) 16e 0.11803(11) -0.11803(11) 0.61803(11) 1 2.09(2) S(3) 4a 0 0 1 0.395(4) 2.69(4) P(1) 4b 0 0 0.5 1 2.09(2) Br(1) 4a 0 0 1 0.605(4) 2.69(4) Br(2) 4d 0.25 0.25 0.75 0.395(4) 2.21(4)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    65.7,
+    514.7,
+    320.1
+   ],
+   "w": 1871,
+   "h": 1061,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.654,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "tS10",
+   "kind": "table",
+   "label": "S10",
+   "page": 7,
+   "file": "tab_S10.png",
+   "caption": "Table S10: Structural data for the nominal composition Li5.7Zn0.15PS5Br at 297 K. Li5.7Zn0.15PS5Br at 297 K Lattice parameter: a = 9.94682(5) Å; LiBr 0.4 wt.% Rwp = 4.55%; GOF = 3.06; space group = F4!3m (No. 216) Atom Wyckoff position X y z Occ. Beq / Å2 LiT5 48h 0.3160(5) 0.0203(7) 0.6840(5) 0.334(4) 3.83(10) LiT2 48h 0.259(3) 0.054(2) 0.554(2) 0.076(4) 3.83(10) LiT5a 24g 0.25 0.004(4) 0.75 0.126(11) 3.83(10) ZnT5 48h 0.3160(5) 0.0203(7) 0.6840(5) 0.0136(7) 3.83(10) S(1) 4d 0.25 0.25 0.75 0.597(3) 2.26(3) S(2) 16e 0.11835(9) -0.11835(9) 0.61835(9) 1 2.21(2) S(3) 4a 0 0 1 0.403(3) 2.71(4) P(1) 4b 0 0 0.5 1 2.21(2) Br(1) 4a 0 0 1 0.597(3) 2.71(4) Br(2) 4d 0.25 0.25 0.75 0.403(3) 2.26(3)",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    319.1,
+    514.7,
+    573.5
+   ],
+   "w": 1871,
+   "h": 1061,
+   "dpi": 300,
+   "src": "AG6_hartel2024_SI.pdf",
+   "blank": 0.655,
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 · 값은 PDF 글과 맞춤"
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 10,
+   "file": "eq_1.png",
+   "caption": "Eq. (1), p.10740: R_CEI = (1/(S·σ̄_CEI))·sqrt[(V_m/(x·F²))·(σ̄_Li+·σ̄_e−/(σ̄_Li+ + σ̄_e−))·Δμ_Li]·√t = (1/(S·σ̄_CEI))·k·√t = k*·√t — Wagner 꼴 확산 지배 CEI 저항 성장 (이온이 전자보다 훨씬 빠르다는 가정).",
+   "rotated_deg": 0,
+   "bbox": [
+    325,
+    382,
+    558,
+    466
+   ],
+   "w": 971,
+   "h": 351,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.964,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 번호 붙은 식 하나 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 — 두 계열 · Zn 은 Li 자리 · σ 감소 · Ea 증가 · CEI 분해가 빨라짐",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    267,
+    558,
+    498
+   ],
+   "w": 2121,
+   "h": 963,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.123,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p3_synthesis_two_heat_routes",
+   "page": 3,
+   "file": "txt_p3_synthesis_two_heat_routes.png",
+   "caption": "합성 — Cl 계 450 °C 3 일 두 번 · 자연 냉각 / Br 계 550 °C 14 일 · 액체 질소 급랭",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     565,
+     293.5,
+     756
+    ],
+    [
+     313,
+     59,
+     557.5,
+     236.5
+    ]
+   ],
+   "w": 1019,
+   "h": 1537,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.824,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p4_pellet_eis_413mpa",
+   "page": 4,
+   "file": "txt_p4_pellet_eis_413mpa.png",
+   "caption": "펠릿 — 300 mg · 등방 413 MPa 30 분 · 상대밀도 87–89 % · Au · 173–298 K",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    325,
+    293.5,
+    601
+   ],
+   "w": 1019,
+   "h": 1193,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.829,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 고침 담당: 다시 자른 뒤 한 장씩 열어 첫 줄 · 끝 줄 · 이은 자리 확인",
+   "recrop": "2026-12-22 듀엣 고침 담당: 위 여백 0 → 흰 여백 5 pt 를 둘러 다시 자름 (PyMuPDF clip, 300 dpi)"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p4_cell_assembly_60mpa",
+   "page": 4,
+   "file": "txt_p4_cell_assembly_60mpa.png",
+   "caption": "셀 — 70:30 / 65:35 · 등방 400 kN 기공률 시료 · 3 t 3 분 · ∼60 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     601.2,
+     293.5,
+     756
+    ],
+    [
+     313,
+     59,
+     557.5,
+     280
+    ]
+   ],
+   "w": 1019,
+   "h": 1630,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.833,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 고침 담당: 다시 자른 뒤 한 장씩 열어 첫 줄 · 끝 줄 · 이은 자리 확인",
+   "recrop": "2026-12-22 듀엣 고침 담당: 위 여백 0 → 흰 여백 5 pt 를 둘러 다시 자름 (PyMuPDF clip, 300 dpi)"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p6_solubility_zns_x015",
+   "page": 6,
+   "file": "txt_p6_solubility_zns_x015.png",
+   "caption": "격자 선형 감소 · Cl 계 x 0.15 에서 ZnS → 녹는 한계 · Br 계는 한계 못 봄",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    513.5,
+    293.5,
+    722.5
+   ],
+   "w": 1019,
+   "h": 872,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.823,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p6_zn_only_on_t5",
+   "page": 6,
+   "file": "txt_p6_zn_only_on_t5.png",
+   "caption": "Li 자리 (T5 · T2 · T5a) · Zn 은 T5 에만 · P 자리 증거 없음 · R_mean",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    148.5,
+    557.5,
+    556.5
+   ],
+   "w": 1019,
+   "h": 1701,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.824,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p7_sigma_ea_values",
+   "page": 7,
+   "file": "txt_p7_sigma_ea_values.png",
+   "caption": "σ_RT 7.4(3) → 6.0(3) · 1.7(1) → 0.8(1) mS/cm · Ea 406 → 415 · 386 → 426 meV",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     538.5,
+     293.5,
+     756
+    ],
+    [
+     313,
+     443,
+     557.5,
+     467.8
+    ]
+   ],
+   "w": 1019,
+   "h": 1012,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.837,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p8_cycling_br_fading",
+   "page": 8,
+   "file": "txt_p8_cycling_br_fading.png",
+   "caption": "사이클 — Cl 계 Zn 이 조금 나쁨 · Br 계는 30 사이클 전부터 감소 (Zn 과 무치환을 견주지 않음)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    455.5,
+    557.5,
+    611.5
+   ],
+   "w": 1019,
+   "h": 651,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.828,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p11_kstar_comparison",
+   "page": 11,
+   "file": "txt_p11_kstar_comparison.png",
+   "caption": "k*mean 3.5–3.7 V 에서 Zn 이 조금 큼 · ZnS 전자 전도 추측 · 3.8 · 3.9 V 는 오차 안",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     657,
+     293.5,
+     756
+    ],
+    [
+     313,
+     457,
+     557.5,
+     556
+    ]
+   ],
+   "w": 1019,
+   "h": 889,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.839,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 고침 담당: 다시 자른 뒤 한 장씩 열어 첫 줄 · 끝 줄 · 이은 자리 확인",
+   "recrop": "2026-12-22 듀엣 고침 담당: 위 여백 0 → 흰 여백 5 pt 를 둘러 다시 자름 (PyMuPDF clip, 300 dpi)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p12_zn2p_no_signal_zns_guess",
+   "page": 12,
+   "file": "txt_p12_zn2p_no_signal_zns_guess.png",
+   "caption": "Zn 2p 신호가 배정하기에 모자람 · ZnS 기반 산물은 '있을 수 있음' (추측)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    632.5,
+    293.5,
+    756
+   ],
+   "w": 1019,
+   "h": 515,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.828,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p12_xps_38v_more_degradation",
+   "page": 12,
+   "file": "txt_p12_xps_38v_more_degradation.png",
+   "caption": "'두 양극액 모두 3.8 V 에서 산화 산물이 더 많다' — 무치환 막대 그림과 맞지 않는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    191.5,
+    557.5,
+    499.5
+   ],
+   "w": 1019,
+   "h": 1285,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.823,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p12_conclusions",
+   "page": 12,
+   "file": "txt_p12_conclusions.png",
+   "caption": "결론 — '치환체를 쓰면 용량이 더 빨리 준다' (두 계열 묶음) · 의도한 개선은 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     509,
+     557.5,
+     756
+    ],
+    [
+     49,
+     59,
+     293.5,
+     197
+    ]
+   ],
+   "w": 1019,
+   "h": 1606,
+   "dpi": 300,
+   "src": "AG6_hartel2024.pdf",
+   "blank": 0.828,
+   "manual_crop": "2026-12-22 듀엣 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음",
+   "pages": [
+    12,
+    13
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "AG6_hartel2024.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "AG6_hartel2024_SI.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 10,
+   "caption_below": false
+  }
+ ]
+}
