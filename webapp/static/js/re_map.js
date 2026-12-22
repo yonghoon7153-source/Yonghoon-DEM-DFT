@@ -4476,6 +4476,7 @@
       cancelTipSwitch();
       if (!tipHoverPopup) scheduleTipHide(180);
     };
+    const MIN_STEP_PX = 0.2 - 1e-9;
     const onStageTipMove = (ev) => {
       if (!ev || ev.__reTipMoveHandled) return;
       ev.__reTipMoveHandled = true;
@@ -4489,7 +4490,7 @@
       if (tipHoverRegionKb && tipHoverRegionKb === tipShownKb) {
         if (tipLastPt) {
           const stepDist = Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]);
-          if (stepDist >= 0.2) {
+          if (stepDist >= MIN_STEP_PX) {
             const prevD = tipApproachMetric(tipLastPt[0], tipLastPt[1]);
             const dd = curDist - prevD;
             if (Math.abs(dd) > 1e-6) tipLastMoveDeltaDist = dd;
@@ -4607,7 +4608,7 @@
             inCorr = isInTooltipCorridor(rx, ry);
             const prevD = tipLastDistToBox;
             const notFarther = !Number.isFinite(prevD) || d0 <= prevD + 1e-6;
-            const stepAway = tipLastPt && Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) >= 0.2
+            const stepAway = tipLastPt && Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) >= MIN_STEP_PX
               ? (d0 > tipApproachMetric(tipLastPt[0], tipLastPt[1]) + 1e-6)
               : false;
             towardTip = Boolean(!tipLeaveAway && inCorr && notFarther && !stepAway);
@@ -4651,8 +4652,8 @@
             const prevDist = prevPt ? tipApproachMetric(prevPt[0], prevPt[1]) : tipLastDistToBox;
             const nextDist = tipApproachMetric(rx, ry);
             const movedLen = prevPt ? Math.hypot(rx - prevPt[0], ry - prevPt[1]) : 0;
-            const dd = movedLen >= 0.2 ? (nextDist - prevDist) : tipLastMoveDeltaDist;
-            const movingAway = dd > 1e-6 || (movedLen >= 3 && dd >= -1e-6);
+            const dd = movedLen >= MIN_STEP_PX ? (nextDist - prevDist) : tipLastMoveDeltaDist;
+            const movingAway = dd > 1e-6 || (movedLen >= 3 - 1e-9 && dd >= -1e-6);
             tipLeaveAway = movingAway;
             if (!movingAway) {
               tipOriginPt = [rx, ry];
@@ -4664,7 +4665,7 @@
           } else if (tipShownByHover && tipBoxRel) {
             const movedLen = tipLastPt ? Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) : 0;
             const nextDist = tipApproachMetric(rx, ry);
-            const movingAway = movedLen >= 0.2 && Number.isFinite(tipLastDistToBox) && nextDist > tipLastDistToBox + 1e-6;
+            const movingAway = movedLen >= MIN_STEP_PX && Number.isFinite(tipLastDistToBox) && nextDist > tipLastDistToBox + 1e-6;
             if (movingAway) tipLeaveAway = true;
             const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== tipShownKb);
             leaveInCorr = Boolean(!tipLeaveAway && !movingAway && !hasOtherFocus && isInTooltipCorridor(rx, ry));

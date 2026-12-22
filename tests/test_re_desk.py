@@ -3150,8 +3150,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         cSvg.setAttribute("viewBox","0 0 1000 740"); cTip.hidden=true; cWh.hidden=true; cStage.appendChild(cSvg); cStage.appendChild(cTip); cStage.appendChild(cWh); cBody.appendChild(cStage);
         const cDoc={ readyState:"complete", documentElement:cRoot, body:cBody, activeElement:cBody, getElementById:id=>cRoot.querySelector("#"+id), querySelectorAll:s=>cRoot.querySelectorAll(s), querySelector:s=>cRoot.querySelector(s), createElement:t=>cMk(t), createElementNS:(ns,t)=>cMk(t), addEventListener:(t,f)=>{if(!cDocL.has(t))cDocL.set(t,new Set());cDocL.get(t).add(f);}, removeEventListener:(t,f)=>{cDocL.get(t)?.delete(f);} };
         cDocRef = cDoc;
-        let cRoDisconnected = false, cMoDisconnected = false, cMqRemoved = false;
-        const cWin={ innerWidth:360, innerHeight:800, location:{search:""}, addEventListener:(t,f)=>{if(!cWinL.has(t))cWinL.set(t,new Set());cWinL.get(t).add(f);}, removeEventListener:(t,f)=>{cWinL.get(t)?.delete(f);}, dispatchEvent(){}, matchMedia:()=>({matches:true,addEventListener(){},removeEventListener(){ cMqRemoved = true; }}) };
+        let cRoDisconnected = false, cMoDisconnected = false;
+        const cMqL = new Map();
+        const cMqObj = {
+          matches: true,
+          addEventListener(t, f){ if (!cMqL.has(t)) cMqL.set(t, new Set()); cMqL.get(t).add(f); },
+          removeEventListener(t, f){ cMqL.get(t)?.delete(f); },
+        };
+        const cWin={ innerWidth:360, innerHeight:800, location:{search:""}, addEventListener:(t,f)=>{if(!cWinL.has(t))cWinL.set(t,new Set());cWinL.get(t).add(f);}, removeEventListener:(t,f)=>{cWinL.get(t)?.delete(f);}, dispatchEvent(){}, matchMedia:()=>cMqObj };
         const cFetch=async(u)=>{ if(u.includes("capital_re.json")) return {ok:true,status:200,json:async()=>geoMain}; if(u.includes("/api/re/regions.json")) return {ok:true,status:200,json:async()=>regionsIdx}; return {ok:false,status:404}; };
         vm.runInNewContext(mapSrc, { window:cWin, document:cDoc, fetch:cFetch, console, CustomEvent:class{}, AbortController, URLSearchParams, Map, Set, Number, Math, String, Array, Object, Boolean, Error, Int32Array, Date:FakeDate, MutationObserver:class{observe(){}disconnect(){ cMoDisconnected = true; }}, ResizeObserver:class{observe(){}disconnect(){ cRoDisconnected = true; }}, setTimeout:fakeSetTimeout, clearTimeout:fakeClearTimeout });
         await new Promise(r=>setTimeout(r,20));
@@ -3190,11 +3196,11 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         advanceMs(600);
         tipCorridorMultiRegion = !cTip.hidden && cTip.innerHTML.includes("용산구") && !cTip.innerHTML.includes("영등포구");
         cTip.dispatch("mouseleave"); advanceMs(220);
-        // Path C: Out-of-corridor dwell switches cleanly to neighbor within 180ms
+        // Path C: Out-of-corridor dwell switches cleanly to neighbor in exact 180ms
         ysC.dispatch("mouseenter", { clientX: 158, clientY: 208 });
         ysC.dispatch("mouseleave", { clientX: 158, clientY: 160 });
         djC.dispatch("mouseenter", { clientX: 158, clientY: 40 });
-        advanceMs(185);
+        advanceMs(180);
         tipOutsideSwitched = !cTip.hidden && cTip.innerHTML.includes("동작구");
         cTip.dispatch("mouseleave"); djC.dispatch("mouseleave"); advanceMs(200);
         // Path D (Round 8): 김포시(4157000000) 공백 구간 통과 (48,156)->(50,171) 50ms/px — 350ms 공백 진입 후 530ms 숨김 없이 750ms 툴팁 도착 유지!
@@ -3251,15 +3257,24 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         tipDiagUltraSlow = !cTip.hidden && cTip.innerHTML.includes("용산구") && !cTip.innerHTML.includes("동작구");
         cTip.dispatch("mouseleave"); advanceMs(220);
 
-        // Path E (Round 9): 공백 통로 진입 후 stage mouseleave 시 180ms 내 정상 숨김!
+        // Path E (Round 9+12): 공백 통로 진입 후 stage mouseleave 및 공백 0.25px 미세 반대 이탈 시 정확히 180ms 내 정상 숨김!
         gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
         gpC.dispatch("mousemove", { clientX: 48, clientY: 156 });
         gpC.dispatch("mouseleave", { clientX: 48.9, clientY: 163 });
         cStage.dispatch("mouseleave");
-        advanceMs(185);
-        tipStageLeaveHid = cTip.hidden === true;
+        advanceMs(180);
+        const stageLeave180 = cTip.hidden === true;
+        // 공백 통로 진입 후 0.25px 반대 방향 이동(구 0.5px 슬랙 회귀 차단!) -> 180ms 숨김!
+        gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
+        gpC.dispatch("mousemove", { clientX: 48, clientY: 156 });
+        gpC.dispatch("mousemove", { clientX: 48.9, clientY: 163 });
+        gpC.dispatch("mouseleave", { clientX: 48.9, clientY: 163 });
+        cSvg.dispatch("mousemove", { clientX: 48.9, clientY: 162.75 });
+        advanceMs(180);
+        const wsMicroAway180 = cTip.hidden === true;
+        tipStageLeaveHid = stageLeave180 && wsMicroAway180;
 
-        // Path F1+F2 (Round 10+11 P1-01): 기본(235x118)·대형(258x418) 툴팁 모두에서 정지·연속 반대방향 이동(동작→용산·하남→광주·영등포→마포) 185ms 내 정확 전환!
+        // Path F1+F2 (Round 10+11+12 P1-01): 기본(235x118)·대형(258x418) 툴팁 모두에서 정지·연속·0.2px 경계(부동소수점 1e-9)·0.25px 경유 반대 이동 정확히 180ms 전환!
         tipAwayStopSwitched = true;
         tipAwayContinuousSwitched = true;
         const hnC = cSvg.querySelector('path[data-kb="4145000000"]');
@@ -3275,21 +3290,21 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             }
             djC.dispatch("mouseleave", { clientX: 158, clientY: 204 });
             ysC.dispatch("mouseenter", { clientX: 158, clientY: 204 });
-            advanceMs(185);
+            advanceMs(180);
             if (cTip.hidden || !cTip.innerHTML.includes("용산구") || cTip.innerHTML.includes("동작구")) tipAwayStopSwitched = false;
             ysC.dispatch("mouseleave"); advanceMs(200);
           }
-          // 연속 반대방향 이동 (기본 + 대형 258x418 모두 185ms 내 전환!)
+          // 연속 반대방향 이동 (기본 + 대형 258x418 모두 정확히 180ms 전환!)
           djC.dispatch("mouseenter", { clientX: 158, clientY: 213 });
           for (let y = 212; y >= 204; y--) { advanceMs(20); djC.dispatch("mousemove", { clientX: 158, clientY: y }); }
           djC.dispatch("mouseleave", { clientX: 158, clientY: 204 });
           ysC.dispatch("mouseenter", { clientX: 158, clientY: 204 });
           for (let s = 1; s <= 4; s++) { advanceMs(40); ysC.dispatch("mousemove", { clientX: 158, clientY: 204 - s }); }
-          advanceMs(25);
+          advanceMs(20);
           if (cTip.hidden || !cTip.innerHTML.includes("용산구") || cTip.innerHTML.includes("동작구")) tipAwayContinuousSwitched = false;
           cTip.dispatch("mouseleave"); ysC.dispatch("mouseleave"); advanceMs(200);
         }
-        // Round 11 P1 회귀 차단: 대형 258x418 툴팁에서 하남(252,218)->광주(252,227) & 영등포(135,198)->마포(144,198) 20ms/px 단계 이동 180ms 내 전환!
+        // Round 11+12 P1 회귀 차단: 대형 258x418에서 하남→광주·영등포→마포 1px 단계 + 하남(252,220)→광주(252,220.2) 0.2px 부동소수점 경계(정지 & 4ms 연속) + 통로 0.25px 반대 이탈 모두 정확히 180ms 전환!
         cTip.getBoundingClientRect = () => ({ left: 0, top: 0, width: 258, height: 418 });
         for (const rc of [
           { a: hnC, b: gjC, name: "광주시", x0: 252, y0: 218, dx: 0, dy: 1, split: 2 },
@@ -3306,9 +3321,50 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           if (cTip.hidden || !cTip.innerHTML.includes(rc.name)) tipAwayContinuousSwitched = false;
           rc.b.dispatch("mouseleave"); advanceMs(200);
         }
+        // 0.2px 최소 보폭 부동소수점 경계(0.19999999999998863): 정지 180ms 전환 + 4ms 연속 180ms 전환!
+        const origStageRect = cStage.getBoundingClientRect;
+        cStage.getBoundingClientRect = () => ({ left: 13.7, top: 27.3, width: cStageW, height: cStageH });
+        hnC.dispatch("mouseenter", { clientX: 252 + 13.7, clientY: 220 + 27.3 });
+        hnC.dispatch("mouseleave", { clientX: 252 + 13.7, clientY: 220.2 + 27.3 });
+        gjC.dispatch("mouseenter", { clientX: 252 + 13.7, clientY: 220.2 + 27.3 });
+        advanceMs(180);
+        if (cTip.hidden || !cTip.innerHTML.includes("광주시")) tipAwayStopSwitched = false;
+        gjC.dispatch("mouseleave"); advanceMs(200);
+        hnC.dispatch("mouseenter", { clientX: 252 + 13.7, clientY: 220 + 27.3 });
+        hnC.dispatch("mouseleave", { clientX: 252 + 13.7, clientY: 220.2 + 27.3 });
+        gjC.dispatch("mouseenter", { clientX: 252 + 13.7, clientY: 220.2 + 27.3 });
+        for (let s = 2; s <= 45; s++) { advanceMs(4); gjC.dispatch("mousemove", { clientX: 252 + 13.7, clientY: 220 + 27.3 + s * 0.2 }); }
+        advanceMs(4);
+        if (cTip.hidden || !cTip.innerHTML.includes("광주시")) tipAwayContinuousSwitched = false;
+        gjC.dispatch("mouseleave"); advanceMs(200);
+        cStage.getBoundingClientRect = origStageRect;
+        // 통로 진입 후 인접 지역에서 0.25px 반대 이탈(onStageTipMove·onPathLeave 0.5px 슬랙 회귀 차단!) -> 180ms 전환!
         cTip.getBoundingClientRect = origTipRect;
+        ysC.dispatch("mouseenter", { clientX: 158, clientY: 210 });
+        ysC.dispatch("mouseleave", { clientX: 157, clientY: 210.1 });
+        djC.dispatch("mouseenter", { clientX: 156, clientY: 210.3 });
+        djC.dispatch("mousemove", { clientX: 156, clientY: 210.05 });
+        advanceMs(180);
+        if (cTip.hidden || !cTip.innerHTML.includes("동작구")) tipAwayContinuousSwitched = false;
+        djC.dispatch("mouseleave"); advanceMs(200);
+        // 인접 지역 경유 중 공백으로 0.25px 반대 이탈(leave05 회귀 차단!) -> 180ms 숨김!
+        ysC.dispatch("mouseenter", { clientX: 158, clientY: 210 });
+        ysC.dispatch("mouseleave", { clientX: 157, clientY: 210.1 });
+        djC.dispatch("mouseenter", { clientX: 156, clientY: 210.3 });
+        djC.dispatch("mouseleave", { clientX: 156, clientY: 210.05 });
+        advanceMs(180);
+        if (!cTip.hidden) tipAwayContinuousSwitched = false;
+        // 인접 지역 경유 중 타 지역으로 0.25px 반대 이탈 -> 180ms 전환!
+        ysC.dispatch("mouseenter", { clientX: 158, clientY: 210 });
+        ysC.dispatch("mouseleave", { clientX: 157, clientY: 210.1 });
+        djC.dispatch("mouseenter", { clientX: 156, clientY: 210.3 });
+        djC.dispatch("mouseleave", { clientX: 156, clientY: 210.05 });
+        ydC.dispatch("mouseenter", { clientX: 156, clientY: 210.05 });
+        advanceMs(180);
+        if (cTip.hidden || !cTip.innerHTML.includes("영등포구")) tipAwayContinuousSwitched = false;
+        ydC.dispatch("mouseleave"); advanceMs(200);
 
-        // Path G (Round 10+11 P1-01): 강남구 키보드 포커스 유지 중 서초구 경유(기본·대형 툴팁 모두) 185ms 내 강남구 복구 및 서초구 aria-describedby 원복!
+        // Path G (Round 10+11+12 P1-01): 강남구 키보드 포커스 유지 중 서초구 경유(기본·대형 툴팁 모두) 정확히 180ms 내 강남구 복구 및 서초구 aria-describedby 원복!
         const gnC = cSvg.querySelector('path[data-kb="1168000000"]');
         const scC = cSvg.querySelector('path[data-kb="1165000000"]');
         tipFocusSeochoRestored = true;
@@ -3320,7 +3376,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             if (scMode === "closer") scC.dispatch("mouseleave", { clientX: 91, clientY: 91 });
             else if (scMode === "whitespace") { scC.dispatch("mouseleave", { clientX: 91, clientY: 91 }); advanceMs(40); cSvg.dispatch("mousemove", { clientX: 91.5, clientY: 91.5 }); }
             else scC.dispatch("mouseleave", { clientX: 90, clientY: 90 });
-            advanceMs(185);
+            advanceMs(180);
             if (cTip.hidden || !cTip.innerHTML.includes("강남구") || cTip.innerHTML.includes("서초구") || gnC.getAttribute("aria-describedby") !== "re-map-tooltip" || scC.getAttribute("aria-describedby") !== "re-reg-desc-1165000000") {
               tipFocusSeochoRestored = false;
             }
@@ -3329,7 +3385,13 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         }
         cTip.getBoundingClientRect = origTipRect;
 
-        // P2 (Round 8~11): 단독 mapCleanup() 시 활성 툴팁·휠 안내·3종 활성 타이머(tq.size===0)·window 6종·matchMedia·MutationObserver·ResizeObserver·stage/svg/doc/경로/랜드마크 전수 제거 검증!
+        // P2 (Round 8~12): 단독 mapCleanup() 시 활성 툴팁·휠 안내·활성 타이머(wheelHintTimer·dragResetTimer·tipSwitchTimer·tipHideTimer 모두 tq.size===0)·window 6종·matchMedia(정확 이벤트+콜백)·MO·RO·stage/svg/doc/경로/랜드마크 전수 제거 검증!
+        // 먼저 Escape로 tipHideTimer 취소(1->0) 검증 후, wheelHintTimer + dragResetTimer + tipSwitchTimer 3종 동시 활성 상태에서 mapCleanup()으로 tq.size===0 검증!
+        gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
+        gpC.dispatch("mouseleave");
+        const hideTidBeforeEsc = tq.size;
+        (cDocL.get("keydown") || []).forEach(f => f({ key: "Escape" }));
+        const hideTidAfterEsc = tq.size;
         cSvg.dispatch("wheel", { ctrlKey: false, metaKey: false, deltaY: 100 });
         const whShownBefore = !cWh.hidden && cWh.classList.contains("is-show");
         cSvg.dispatch("pointerdown", { button: 0, pointerId: 7, clientX: 100, clientY: 100 });
@@ -3340,12 +3402,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         const stageKeyWorkedBefore = cWin.__RE_STATE.tx < txPreClean;
         gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
         const gpDescBefore = gpC.getAttribute("aria-describedby");
-        gpC.dispatch("mouseleave");
+        djC.dispatch("mouseenter", { clientX: 158, clientY: 40 });
         const timersBeforeClean = tq.size;
         const docKeyBefore = cDocL.get("keydown")?.size || 0;
+        const mqBeforeClean = cMqL.get("change")?.size || 0;
         cWin.__RE_STATE.mapCleanup();
         const timersAfterClean = tq.size;
-        mapCleanupClearedTip = cTip.hidden === true && gpDescBefore === "re-map-tooltip" && gpC.getAttribute("aria-describedby") === "re-reg-desc-4157000000" && whShownBefore && cWh.hidden === true && !cWh.classList.contains("is-show") && timersBeforeClean >= 3 && timersAfterClean === 0;
+        const mqAfterClean = Array.from(cMqL.values()).reduce((a, s) => a + s.size, 0);
+        mapCleanupClearedTip = hideTidBeforeEsc >= 1 && hideTidAfterEsc === 0 && cTip.hidden === true && gpDescBefore === "re-map-tooltip" && gpC.getAttribute("aria-describedby") === "re-reg-desc-4157000000" && whShownBefore && cWh.hidden === true && !cWh.classList.contains("is-show") && timersBeforeClean >= 3 && timersAfterClean === 0;
         const txAfterClean = cWin.__RE_STATE.tx, kAfterClean = cWin.__RE_STATE.k;
         cStage.dispatch("keydown", { key: "ArrowRight" });
         cStage.dispatch("keydown", { key: "+" });
@@ -3361,7 +3425,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         const remStageSvgListeners = (cSvg.listeners.get("mousemove")?.size || 0) + (cSvg.listeners.get("pointerdown")?.size || 0) + (cSvg.listeners.get("dblclick")?.size || 0) + (cSvg.listeners.get("wheel")?.size || 0) + (cStage.listeners.get("mousemove")?.size || 0) + (cStage.listeners.get("mouseleave")?.size || 0) + (cStage.listeners.get("keydown")?.size || 0) + (cTip.listeners.get("mouseenter")?.size || 0) + (cTip.listeners.get("mouseleave")?.size || 0) + remWinAll;
         gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
         gpC.dispatch("focus");
-        mapCleanupAllListenersZero = allPathsC.length === 67 && remPathListeners === 0 && remLmListeners === 0 && remStageSvgListeners === 0 && docKeyAfter === docKeyBefore - 1 && cRoDisconnected && cMoDisconnected && cMqRemoved && stageKeyDeadAfter && cTip.hidden === true;
+        mapCleanupAllListenersZero = allPathsC.length === 67 && remPathListeners === 0 && remLmListeners === 0 && remStageSvgListeners === 0 && docKeyAfter === docKeyBefore - 1 && cRoDisconnected && cMoDisconnected && mqBeforeClean === 1 && mqAfterClean === 0 && stageKeyDeadAfter && cTip.hidden === true;
       }
       const tipCorridorPreserved = tipCorridorSlowDiag && tipCorridorMultiRegion && tipOutsideSwitched && tipWhitespacePreserved && tipWhitespaceUltraSlow && tipDiagUltraSlow && tipStageLeaveHid && tipAwayStopSwitched && tipAwayContinuousSwitched && tipFocusSeochoRestored;
 
@@ -3693,23 +3757,25 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         const comicKws = ["4억대", "강남 20.2억", "강북", "강북 낮음", "서울 중간", "강남 높음", "비교", "막대그래프", "16.42억", "COFIX 3.74%", "기준금리 3.25%", "현금 4억", "연봉 1억", "5.8억", "9.5억", "노원", "도봉", "김포", "파주", "지하철 20분"];
         const checkLbOpenState = () => !lb.hidden && lbImg.getAttribute("aria-describedby") === "lightbox-desc" && comicKws.every(k => String(lbImg.alt || "").includes(k) && String(lbDesc.textContent || "").includes(k));
         const fireDocKey = (key, extra={}) => { const ev = { key, preventDefault(){}, stopImmediatePropagation(){}, ...extra }; for (const f of lbL.get("keydown") || []) f(ev); };
-        // Enter 열기 + 설명/alt/aria-describedby + Esc 정리 검증
+        // Round 12 (P2-04): Enter·Space·click 각각 직전 lbImg.alt="" 초기화로 최초 열기 alt 할당 누락(coldSpaceAlt·coldClickAlt) 100% 차단!
+        lbImg.alt = "";
         comicImg.dispatch("keydown", { key: "Enter" });
         const lbEnterOk = checkLbOpenState();
         fireDocKey("Escape");
         const lbEnterEscOk = lb.hidden && lbImg.getAttribute("aria-describedby") === null && lbDesc.textContent === "";
-        // Space 열기 + 설명/alt/aria-describedby + Esc 정리 검증
+        lbImg.alt = "";
         comicImg.dispatch("keydown", { key: " " });
         const lbSpaceOk = checkLbOpenState();
         fireDocKey("Escape");
         const lbSpaceEscOk = lb.hidden && lbImg.getAttribute("aria-describedby") === null && lbDesc.textContent === "";
-        // Click 열기 + Tab 순환 + 확대 + 스크롤 + Esc 복귀 검증
+        lbImg.alt = "";
         comicImg.dispatch("click");
+        const lbClickColdOk = checkLbOpenState();
         const visited = [lbDoc.activeElement.id];
         fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
         fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
         fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
-        lbTabOk = lbEnterOk && lbEnterEscOk && lbSpaceOk && lbSpaceEscOk && visited.includes("lightbox-stage") && visited.includes("lightbox-zoom") && visited.includes("lightbox-close");
+        lbTabOk = lbEnterOk && lbEnterEscOk && lbSpaceOk && lbSpaceEscOk && lbClickColdOk && visited.includes("lightbox-stage") && visited.includes("lightbox-zoom") && visited.includes("lightbox-close");
         lbZoom.dispatch("click");
         const w832 = parseInt(lbImg.style.width, 10);
         const lblAfter = lbZoomLbl.textContent;
