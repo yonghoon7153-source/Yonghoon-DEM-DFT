@@ -8,15 +8,17 @@
 | `gvfix.patch` | 고침 한 커밋 (부모 `342512976` · 파일 다섯 · +875 / −164) — 문서 두 개 + 시험틀 셋. 실행기 · 핀 생성기 · `tools/wad/*.py` 는 안 바뀐다. 지금 가지 끝 (`282288879`) 에 그대로 얹힌다 (임시 색인으로 확인 · 파일 다섯이 시험한 판과 같은 blob) |
 | `gv_push_after.sh` · `.txt` | 우리 쪽에서 따로 만든 확인 ③ — push 블록 둘 × 열네 칸 (진짜 git + 가짜 ssh · 고친 사람의 시험 도구를 안 쓴다) → **28/28** (옛 판 `1957613ef` 은 2/28) |
 | `gv_lists_after.sh` · `.txt` | 확인 ④ — 2 단계 회수 블록의 목록 줄 넷이 조회 실패에서 멈추나 → **12/12** (옛 판은 실패해도 이어 간다) |
+| `line_111.txt` · `line_theta.txt` | 합친 뒤 사용자에게 줄 push 두 줄 (111 = ibb · θ V1 = kgy) — `@COMMIT@` 를 합친 커밋 40 자로 바꾼다 · 저장소에서 블록을 꺼내 지문이 맞을 때만 돌고, 기록을 다 보여 준 뒤 여덟 글자를 묻는다. 블록이 더 바뀌면 줄 안의 지문도 바꾼다 |
+| `gv_lines.sh` · `.txt` | 확인 ⑤ — 그 두 줄을 가짜 기계의 대화형 창에 붙여 넣어 끝까지: 맞는 글자 · 틀린 글자 · 블록이 다름 · 못 받음 → **10/10** (진짜 GitHub 로는 안 나가게 막고 돌린다) |
 | `reconcile_draft.md` | 대조표 틀 — 우리 재현 · 처분 칸은 채웠고 agy 칸은 비었다 |
 
 ## 합치는 차례
 
 1. agy GV 회신 반입 → 항목별 재현 → 대조표 `claude_GV_reconcile_…` (agy ⚑보조 · 엇갈린 칸은 사용자에게).
 2. 더 고칠 것이 있으면 여기에 더해 고치고, 고친 자리의 시험 · 변이를 다시 돌린다.
-3. `git am kb/reviews/claude_GV_fix_draft_2026_12_22/gvfix.patch` → `python3 tools/wad/theta_v1_kgy_pins.py --check` → 시험틀 셋 + 확인 ③ ④ → lint · 웹앱 시험 → push.
-4. 허브 · open_items 의 옛 지문을 새 지문으로 · ③ ④ 는 `kb/reviews/claude_GV_repro_2026_12_22/` 로 옮기고 patch 는 지운다.
-5. 사용자에게 111 (ibb) · θ V1 (kgy) push 한 줄씩.
+3. `git am kb/reviews/claude_GV_fix_draft_2026_12_22/gvfix.patch` → `python3 tools/wad/theta_v1_kgy_pins.py --check` → 시험틀 셋 + 확인 ③ ④ ⑤ → lint · 웹앱 시험 → push.
+4. 허브 · open_items 의 옛 지문을 새 지문으로 · ③ ④ ⑤ 와 두 줄은 `kb/reviews/claude_GV_repro_2026_12_22/` 로 옮기고 patch 는 지운다.
+5. 사용자에게 111 (ibb) · θ V1 (kgy) push 한 줄씩 — `line_111.txt` · `line_theta.txt` 의 `@COMMIT@` 만 채운다 (차례 111 → θ V1 · 둘 다 인증을 물으니 줄마다 따로).
 
 ## 블록 지문 (sha256 앞 16 자)
 
