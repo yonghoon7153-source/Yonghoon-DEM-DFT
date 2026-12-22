@@ -40,6 +40,11 @@ Tool v2.8 (12-22, attack review of v2.7, ledger CA27-*, docs/reviews/coating_sta
 submission's guard judges on the accounting it was allowed on (--accounting), a start that could not be recorded leaves
 nothing, an arm that never started gets its first run (first_run_refusal), a run after a TECH-tool in the same pin closes
 the arm, the summary can be written again from the records (--rewrite-summary), a smoke run refuses the gate seed.
+
+Tool v2.9 (12-22, Codex verdict COAT3B0R3-TOOL-V28-1222, ledger R3V8C-*; docs/reviews/coating_stage3b0_r3_run_20261216/
+v29/notes.md) and Antigravity verdict of the same request (R3V8A-*): a worker removes only what it made itself, a partial
+archive keeps an attempt without records, a first run stands on whole records of registered arms only (_record_whole), a
+number no float holds makes a record unreadable, a damaged record says nothing about the attempts before it.
 """
 from __future__ import annotations
 
@@ -132,6 +137,9 @@ RECORD_HASHES_HEAD = {"schema": "coating_stage3b0_r3_record_hashes_v1", "label":
 RECORD_HASHES_SUFFIX = ".record_hashes.json"
 ATTEMPT_HASHES_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})\.record_hashes\.json\Z")
 BOUND_RECORDS = (RECEIPT_NAME, RUN_RECORD_NAME)
+# v2.9 (R3V8C-P102): what an archive holds for an attempt folder without any record; no reader of an attempt opens it
+NO_RECORD_NAME = "no_record.txt"
+NO_RECORD_TEXT = b"this attempt folder held no record when the archive was made\n"
 WRITE_RESERVE_BYTES = 262144   # disk space held while an arm runs, given back before its records are written (a receipt of
 #                                C-0's size is about 60 kB)
 
@@ -621,13 +629,29 @@ def _atomic_write_json(path: Path, obj: Any) -> None:
     _atomic_write_bytes(path, _json_bytes(obj))
 
 
+def _json_float(text: str) -> float:
+    v = float(text)
+    if not math.isfinite(v):
+        raise ValueError("a number outside the range of a float")
+    return v
+
+
+def _json_int(text: str) -> int:
+    v = int(text)
+    if not -(2 ** 63) <= v < 2 ** 63:
+        raise ValueError("a whole number of more than 64 bits")
+    return v
+
+
 def _load_json_strict(path: Path) -> Any:
-    return r2._load_json_strict(Path(path))
+    return _loads_json_strict(Path(path).read_bytes())
 
 
 def _loads_json_strict(data: bytes) -> Any:
-    """The same strict reading (no duplicate key, no NaN / Infinity) of bytes already read."""
-    return json.loads(data.decode("utf-8"), object_pairs_hook=r2._reject_dup_keys, parse_constant=r2._reject_nonfinite_json)
+    """Strict reading of bytes already read: no duplicate key, no NaN / Infinity; v2.9 (R3V8C-P201): also no number that
+    is written in digits and reads as infinity (1e400), and none no 64-bit counter holds - no writer here gives one."""
+    return json.loads(data.decode("utf-8"), object_pairs_hook=r2._reject_dup_keys, parse_constant=r2._reject_nonfinite_json,
+                      parse_float=_json_float, parse_int=_json_int)
 
 
 def _bytes_or_none(path: Path) -> bytes | None:
@@ -1637,43 +1661,43 @@ def classify_exception(ex: Any) -> str:
 # line's text after strip()); test_125 re-reads each citation, so a moved or changed writer line fails a test.
 
 RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
-    "observer.real.init": (1066, "R3Observer.__init__", "self.real_calls = 0"),
-    "observer.real.count": (1138, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
-    "observer.extra.init": (1067, "R3Observer.__init__", "self.extra_calls = 0"),
-    "observer.extra.count": (1119, "R3Observer._extra", "self.extra_calls += 1"),
-    "observer.phase.init": (1161, "R3Observer._stats",
+    "observer.real.init": (1090, "R3Observer.__init__", "self.real_calls = 0"),
+    "observer.real.count": (1162, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
+    "observer.extra.init": (1091, "R3Observer.__init__", "self.extra_calls = 0"),
+    "observer.extra.count": (1143, "R3Observer._extra", "self.extra_calls += 1"),
+    "observer.phase.init": (1185, "R3Observer._stats",
                             'st = {"calls": 0, "n_jbn_positive": 0, "max_jbn": 0.0, "n_w_blade_positive": 0, '
                             '"sum_w_blade_positive": 0.0,'),
-    "observer.phase.count": (1190, "R3Observer.on_step", 'st["calls"] += 1'),
-    "observer.phase.table": (1326, "R3Observer.report",
+    "observer.phase.count": (1214, "R3Observer.on_step", 'st["calls"] += 1'),
+    "observer.phase.table": (1350, "R3Observer.report",
                              'calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}'),
-    "observer.report.real": (1328, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
-    "observer.report.extra": (1329, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
-    "observer.report.phase": (1330, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
-    "observer.report.call": (1994, "run_r3_arm", "rep = obs.report(core)"),
-    "observer.receipt": (1911, "build_receipt", '"observer": report,'),
-    "observer.no_report": (5766, "_run_one_worker",
+    "observer.report.real": (1352, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
+    "observer.report.extra": (1353, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
+    "observer.report.phase": (1354, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
+    "observer.report.call": (2018, "run_r3_arm", "rep = obs.report(core)"),
+    "observer.receipt": (1935, "build_receipt", '"observer": report,'),
+    "observer.no_report": (5822, "_run_one_worker",
                            "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
                            "code=code_sha256_record(),"),
-    "exception.frame": (1474, "_first_repo_frame",
+    "exception.frame": (1498, "_first_repo_frame",
                         'return {"first_repo_module": rel, "first_repo_line": int(ln), '
                         '"first_repo_function": fr.f_code.co_name}'),
-    "exception.no_frame": (1475, "_first_repo_frame",
+    "exception.no_frame": (1499, "_first_repo_frame",
                            'return {"first_repo_module": None, "first_repo_line": None, "first_repo_function": None}'),
-    "exception.locked_core": (1603, "attribute_exception",
+    "exception.locked_core": (1627, "attribute_exception",
                               '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
-    "exception.cause_type": (1604, "attribute_exception",
+    "exception.cause_type": (1628, "attribute_exception",
                              '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
-    "exception.bare_memory": (5725, "_run_one_worker",
+    "exception.bare_memory": (5780, "_run_one_worker",
                               'bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
-    "key.blas_version": (817, "env_record", 'ver = str(ent.get("version", ""))'),
-    "key.blas": (818, "env_record",
+    "key.blas_version": (841, "env_record", 'ver = str(ent.get("version", ""))'),
+    "key.blas": (842, "env_record",
                  'blas[key] = {"name": str(ent.get("name", "")), "version_parts": [p for p in re.split(r"[.+-]", ver) '
                  'if p]}'),
-    "key.python": (823, "env_record", '"python_version": platform.python_version(),'),
-    "key.numpy": (825, "env_record", '"numpy_version": str(np.__version__),'),
-    "key.env_key.blas_name": (845, "env_key", '"blas_name": b.get("name") or None,'),
-    "key.env_key.blas_version": (846, "env_key",
+    "key.python": (847, "env_record", '"python_version": platform.python_version(),'),
+    "key.numpy": (849, "env_record", '"numpy_version": str(np.__version__),'),
+    "key.env_key.blas_name": (869, "env_key", '"blas_name": b.get("name") or None,'),
+    "key.env_key.blas_version": (870, "env_key",
                                  '"blas_version": list(b.get("version_parts")) if isinstance(b.get("version_parts"), '
                                  'list) and b.get("version_parts") else None,'),
 }
@@ -4444,8 +4468,17 @@ def launch_runs(arms_input: Any) -> list[dict[str, Any]]:
             if _int(a.get("attempt")) == 1 and _att_rr(a) and not _att_rr(a).get("earlier_job_states")]
 
 
+def _record_whole(a: Any) -> bool:
+    """v2.9 (R3V8C-P103): an attempt another arm's permission can stand on - undamaged by its hash note, with a run record,
+    a pin and a complete software key."""
+    return (not _record_faults(a) and bool(_att_rr(a)) and _is_hex64(_att_pin(a))
+            and software_key_complete(software_key(_att_key(a))))
+
+
 FIRST_RUN_GUIDES = {
     "NO_FIRST_ATTEMPT": "no arm has started in this folder: the runner's start",
+    "UNEXPECTED_ARM_FOLDER": "the results folder also holds what is no arm of the registration: ask the first author",
+    "OTHER_ARM_RECORDS_NOT_CLEAN": "another arm's records are damaged or incomplete, so they allow nothing: ask the first author",
     "LAUNCH_JOB_NOT_OVER": "the accounting must name the end of the launch's job: ask again when it does",
     "FIRST_RUN_PIN_DIFFERS": "a first run is made with the tool version the other arms' first runs were made with",
     "FIRST_RUN_ENV_DIFFERS": "a first run is made in the software environment (Python, NumPy, BLAS) of the other arms",
@@ -4456,11 +4489,17 @@ def first_run_refusal(arms_input: Any, *, accounting: Any = None, pin: str | Non
     """v2.8 (CA27-02): why an arm without any attempt (its start could not be recorded, so nothing was computed) may not
     make its first run now, or None.  The launch must be over by the accounting (a job still running could start the arm
     itself); the run is made in the pin of the other arms' first runs and in the software environment of all their
-    runs; never beside a nine-arm environment change.  Until then the set stays TECH (ARM_ABSENT)."""
+    runs; never beside a nine-arm environment change.  Until then the set stays TECH (ARM_ABSENT).
+    v2.9 (R3V8C-P103 · R3V8A-P101): all of this is read from the other arms' records, so every attempt in the folder is
+    one of a registered arm and whole first (_record_whole); one that is not allows nothing, however clean the rest is."""
     inp = arms_input if isinstance(arms_input, dict) else {}
+    if set(inp) - set(spec_by_id()):
+        return "UNEXPECTED_ARM_FOLDER"
     runs = [a for atts in inp.values() for a in atts or []]
     if not runs:
         return "NO_FIRST_ATTEMPT"
+    if any(not _record_whole(a) for a in runs):
+        return "OTHER_ARM_RECORDS_NOT_CLEAN"
     if any(_att_rr(a).get("env_change_reason") not in (None, "") for a in runs):
         return "ENVIRONMENT_CHANGE_RECORDED"
     acc = accounting if isinstance(accounting, dict) else {}
@@ -4468,10 +4507,10 @@ def first_run_refusal(arms_input: Any, *, accounting: Any = None, pin: str | Non
     if not jobs or any(acc.get(j) not in JOB_END_STATES for j in jobs):
         return "LAUNCH_JOB_NOT_OVER"
     cur = pin or code_pin()
-    if any(_int(a.get("attempt")) == 1 and _att_pin(a) not in (None, cur) for a in runs):
+    if any(_int(a.get("attempt")) == 1 and _att_pin(a) != cur for a in runs):
         return "FIRST_RUN_PIN_DIFFERS"
     now = software_key(env_key(env_record()))
-    if any(_att_key(a) is not None and software_key(_att_key(a)) != now for a in runs):
+    if any(software_key(_att_key(a)) != now for a in runs):
         return "FIRST_RUN_ENV_DIFFERS"
     return None
 
@@ -5181,8 +5220,9 @@ def load_out(out_dir: Path) -> dict[str, Any]:
                 except Exception:  # noqa: BLE001
                     ent["run_record"] = None
             # what the --run guard of a later attempt read about the jobs of the earlier ones (its run record, as written)
+            # (v2.9, R3V8A-P201: a damaged record says nothing about them)
             states = ent["run_record"].get("earlier_job_states") if isinstance(ent["run_record"], dict) else None
-            if _job_states_ok(states):
+            if not ent["binding"]["faults"] and _job_states_ok(states):
                 for earlier in atts:
                     earlier["job_states"].update(states)
             atts.append(ent)
@@ -5563,7 +5603,10 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
     damaged record is refused.  Partial (recovery): carried as it is, the faults counted in the answer line and in
     env_host.json.  Both: the staged copy gives the same bindings and the archive holds the staged bytes.
     v2.8 (CA27-07): formal, the records complete and undamaged, the summary missing or another tool version's = it is
-    written again from the records first (rewrite_summary); any other disagreement is refused."""
+    written again from the records first (rewrite_summary); any other disagreement is refused.
+    v2.9 (R3V8C-P102): a restored folder has the same attempts as this one, so that it answers every question alike: an
+    attempt folder without any record goes in with a note (NO_RECORD_NAME), a folder that is no registered arm is
+    refused (the archive has no place for it), and the staged copy is counted before it is packed."""
     out_dir = Path(out_dir)
     run_dir = Path(run_dir)
     inp = load_out(out_dir)
@@ -5572,6 +5615,10 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
     files: list[tuple[str, bytes]] = []
     bindings: dict[tuple[str, int], dict[str, Any]] = {}
     present = 0
+    others = sorted(set(inp) - {sp["arm_id"] for sp in specs})
+    if others:
+        return 2, ("STOP this folder also holds what is no arm of the registration (" + ", ".join(_norm_reason(x) for x in others[:4])
+                   + "); the archive would not show it - move it out of the folder first")
     for sp in specs:
         arm_dir = out_dir / sp["arm_id"]
         found = False
@@ -5583,6 +5630,8 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
                 if got[name] is not None:
                     files.append((f"{sp['arm_id']}/{rel}", got[name] or b""))
                     found = found or name == RECEIPT_NAME
+            if all(v is None for v in got.values()):
+                files.append((f"{sp['arm_id']}/attempt_{n}/{NO_RECORD_NAME}", NO_RECORD_TEXT))
         present += int(found)
     damaged = [f"{aid}:attempt_{n}:{c}" for (aid, n), b in bindings.items() for c in b["faults"]]
     again = way_out = ""
@@ -5648,6 +5697,8 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
             return 2, f"STOP HYGIENE scan found identity or address text ({cats}) in {len(hy['files_with_hits'])} file(s)"
         if any(record_binding(read_attempt_files(stage / aid, n)) != b for (aid, n), b in bindings.items()):
             return 2, "STOP bundle restore check failed (a staged record no longer matches its write-time hash)"
+        if {(p.name, n) for p in stage.iterdir() if p.is_dir() for n in attempt_numbers(p)} != set(bindings):
+            return 2, "STOP bundle restore check failed (the archive would not hold the attempts this folder has)"
         if not partial:
             # v2 (R3T-P110): the staged copy (what the archive restores) re-evaluates to the stored summary, field by
             # field and with no extra field - else the archive would restore to another verdict or exposure
@@ -5698,11 +5749,15 @@ def _on_sigterm(action: Any) -> None:
         signal.signal(signal.SIGTERM, action)
 
 
-def _undo_start(at_dir: Path, reserve: Path) -> list[str]:
+def _undo_start(at_dir: Path | None, reserve: Path) -> list[str]:
     """v2.8 (CA27-02): a start that could not be recorded computed nothing and leaves nothing, so that the same attempt
-    number starts later: the reserve, the attempt folder this worker made and its hash note.  Returns what stays."""
+    number starts later: the reserve, the attempt folder this worker made and its hash note.  Returns what stays.
+    v2.9 (R3V8C-P101): at_dir None = this worker made no folder; whatever is there is another process's attempt."""
     left = []
-    for p, remove in ((reserve, Path.unlink), (at_dir, shutil.rmtree), (record_hashes_path(at_dir), Path.unlink)):
+    mine: list[tuple[Path, Any]] = [(reserve, Path.unlink)]
+    if at_dir is not None:
+        mine += [(at_dir, shutil.rmtree), (record_hashes_path(at_dir), Path.unlink)]
+    for p, remove in mine:
         try:
             remove(p)
         except FileNotFoundError:
@@ -5724,7 +5779,8 @@ def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
         return aid, "REFUSED_EXISTS"
     bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}
     writer = AttemptWriter(at_dir)
-    reserve = at_dir.with_name(f".{at_dir.name}.reserve")
+    reserve = at_dir.with_name(f".{at_dir.name}.reserve.{os.urandom(8).hex()}")   # v2.9: a name no other process uses
+    made = False
     key = env_key(env_record())
     pin = code_pin()
     job = os.environ.get("SLURM_JOB_ID")
@@ -5736,12 +5792,12 @@ def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
     try:
         # v2.7: space for this attempt's records is held first (random bytes: no file system can store them smaller)
         _atomic_write_bytes(reserve, os.urandom(WRITE_RESERVE_BYTES))
-        at_dir.mkdir(parents=True)
+        at_dir.mkdir(parents=True)   # one process can make it: from here on the attempt, its folder and its note are ours
+        made = True
         writer.write(RUN_RECORD_NAME, run_record("STARTED"))
         print(f"[START] {aid} attempt={attempt} cells={spec['cells']} seed={spec['seed']} nu={spec['nu_exact']} steps={spec['planned_steps']}", flush=True)
     except (OSError, MemoryError) as exc:
-        # FileExistsError = another process has made this attempt's folder since the check above: nothing here is ours to remove
-        left = [] if isinstance(exc, FileExistsError) else _undo_start(at_dir, reserve)
+        left = _undo_start(at_dir if made else None, reserve)
         print(f"[NOT_STARTED] {aid} attempt={attempt} the start could not be recorded ({type(exc).__name__}) - nothing computed", flush=True)
         if left:
             print(f"[NOT_STARTED] {aid} attempt={attempt} these could not be removed: {', '.join(left)} - the arm stays closed (first author)", flush=True)
@@ -5953,7 +6009,12 @@ def main(argv: list[str] | None = None) -> int:
             errs.append(f"unexpected_folder:{name}")
         sp_p = Path(a.out) / SUMMARY_NAME
         if sp_p.is_file():
-            errs.extend(verify_summary(_load_json_strict(sp_p), inp, accounting=acc)["errors"])
+            try:
+                summ = _load_json_strict(sp_p)
+            except Exception as exc:  # noqa: BLE001 - v2.9: said like every other defect of the folder
+                errs.append(f"summary_unreadable:{type(exc).__name__}")
+            else:
+                errs.extend(verify_summary(summ, inp, accounting=acc)["errors"])
         else:
             errs.append("summary_missing")
         print(json.dumps({"pass": not errs, "errors": [_norm_reason(e) for e in errs[:20]]}, indent=2))
