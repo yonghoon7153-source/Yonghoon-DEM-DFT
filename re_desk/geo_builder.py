@@ -444,21 +444,18 @@ def _build_clip_seams(regions: list[dict[str, Any]], rivers: list[dict[str, Any]
 
 
 def _dong_geom_sig(d: dict[str, Any]) -> str:
-    """Deterministic integer-quantized polygon geometry signature (identical in Python & JS)."""
+    """Deterministic full-vertex integer-quantized polygon geometry signature (identical in Python & JS)."""
     nm = str(d["name"]).strip()
     cd = str(d.get("code") or "").strip()
     polys = d.get("polys") or []
-    q = lambda v: int(math.floor(float(v) * 10000.0 + 0.5))
+    q5 = lambda v: int(math.floor(float(v) * 100000.0 + 0.5))
     rsigs: list[str] = []
     for ring in polys:
         n = len(ring)
         if n < 4:
             continue
-        xs = [float(p[0]) for p in ring]
-        ys = [float(p[1]) for p in ring]
-        p0 = ring[0]
-        pm = ring[n // 2]
-        rsigs.append(f"{n}:{q(p0[0])},{q(p0[1])}:{q(pm[0])},{q(pm[1])}:{q(min(xs))},{q(min(ys))},{q(max(xs))},{q(max(ys))}")
+        rh = _fnv1a_hex(";".join(f"{q5(p[0])},{q5(p[1])}" for p in ring))
+        rsigs.append(f"{n}:{rh}")
     return f"{cd}:{nm}:{len(polys)}:{','.join(rsigs)}"
 
 
@@ -799,38 +796,37 @@ LANDMARKS: list[dict[str, Any]] = [
 ]
 
 
-def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
-    """2026-10-01 행정동 GeoJSON에서 경기 42시·구 602개 행정동을 공유 아크 위상 보존 단순화(0겹침·0자체교차)로 생성."""
-    prefix_map = {kb[:5]: kb for kb, _, _ in GG_NAME_TO_KB.values()}
-    for p in ("41192", "41194", "41196"):
-        prefix_map[p] = "4119000000"
-    for p in ("41591", "41593", "41595", "41597"):
-        prefix_map[p] = "4159000000"
+def _clean_topo_ring(coords: list[list[float]], prec: int = 5) -> list[tuple[float, float]]:
+    pts = [(round(float(c[0]), prec), round(float(c[1]), prec)) for c in coords]
+    out: list[tuple[float, float]] = []
+    for pt in pts:
+        if not out or out[-1] != pt:
+            out.append(pt)
+    if len(out) >= 2 and out[0] == out[-1]:
+        out.pop()
+    changed = True
+    while changed and len(out) >= 3:
+        changed = False
+        nxt: list[tuple[float, float]] = []
+        n = len(out)
+        for i in range(n):
+            if out[(i - 1) % n] == out[(i + 1) % n]:
+                changed = True
+                continue
+            nxt.append(out[i])
+        out = nxt
+    if len(out) < 3:
+        return []
+    out.append(out[0])
+    return out
 
-    def _clean(coords: list[list[float]], prec: int = 5) -> list[tuple[float, float]]:
-        pts = [(round(float(c[0]), prec), round(float(c[1]), prec)) for c in coords]
-        out: list[tuple[float, float]] = []
-        for pt in pts:
-            if not out or out[-1] != pt:
-                out.append(pt)
-        if len(out) >= 2 and out[0] == out[-1]:
-            out.pop()
-        changed = True
-        while changed and len(out) >= 3:
-            changed = False
-            nxt: list[tuple[float, float]] = []
-            n = len(out)
-            for i in range(n):
-                if out[(i - 1) % n] == out[(i + 1) % n]:
-                    changed = True
-                    continue
-                nxt.append(out[i])
-            out = nxt
-        if len(out) < 3:
-            return []
-        out.append(out[0])
-        return out
 
+def _simplify_dongs_topology(
+    by_gu_raw: dict[str, list[dict[str, Any]]],
+    default_eps: float = 0.0006,
+    min_ring_area: float = 1e-6 * (1 + 1e-6),
+) -> dict[str, list[dict[str, Any]]]:
+    """행정동 경계 전체를 단일 전역 공유-아크 위상 그래프로 단순화해 구·동 간 겹침·자체교차·되돌림 엣지 0건 보장."""
     def _orient(a: tuple[float, float], b: tuple[float, float], c: tuple[float, float]) -> float:
         return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
@@ -881,31 +877,11 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
             return _dp_pts(pts[: idx + 1], eps)[:-1] + _dp_pts(pts[idx:], eps)
         return [a, b]
 
-    by_gu_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for feat in admdong_raw.get("features") or []:
-        props = feat.get("properties") or {}
-        cd2 = str(props.get("adm_cd2") or "").strip()
-        if not cd2.startswith("41"):
-            continue
-        kb = prefix_map.get(cd2[:5])
-        if not kb:
-            continue
-        adm_nm = str(props.get("adm_nm") or "").strip().split()[-1]
-        geom = feat.get("geometry") or {}
-        raw_polys = [geom.get("coordinates")] if geom.get("type") == "Polygon" else (geom.get("coordinates") or [])
-        rings = [r for poly in raw_polys if poly for r in (_clean(poly[0]),) if r and _ring_area([[p[0], p[1]] for p in r]) > 1.1e-6]
-        if not rings:
-            cands = [_clean(p[0]) for p in raw_polys if p]
-            best = max(cands, key=lambda r: _ring_area([[p[0], p[1]] for p in r]) if r else 0.0, default=[])
-            if best and _ring_area([[p[0], p[1]] for p in best]) > 1e-6 * (1 + 1e-6):
-                rings = [best]
-        by_gu_raw[kb].append({"code": cd2, "name": adm_nm, "rings": rings})
-
-    # P1-A: 경기 42시·구 602개 행정동 전체를 단일 전역 위상 그래프로 통합 처리해 구·시 경계 교차 겹침·되돌림 엣지 0건 보장!
     all_dongs: list[dict[str, Any]] = []
     for kb in sorted(by_gu_raw.keys()):
         for d in by_gu_raw[kb]:
-            all_dongs.append({"kb": kb, "code": d["code"], "name": d["name"], "rings": d["rings"]})
+            if d["rings"]:
+                all_dongs.append({"kb": kb, "code": d["code"], "name": d["name"], "rings": d["rings"]})
 
     all_verts = {p for d in all_dongs for r in d["rings"] for p in r[:-1]}
     vgrid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
@@ -938,7 +914,7 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
                     if nr[-1] != v:
                         nr.append(v)
             nr.append(nr[0])
-            cleaned = _clean([[p[0], p[1]] for p in nr])
+            cleaned = _clean_topo_ring([[p[0], p[1]] for p in nr])
             if cleaned:
                 snapped.append(cleaned)
         d["rings"] = snapped
@@ -987,7 +963,7 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
             dr.append(refs)
         ring_refs.append(dr)
 
-    aeps = {k: 0.0006 for k in arcs}
+    aeps = {k: default_eps for k in arcs}
     for _ in range(14):
         asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
         bad: set[tuple[tuple[float, float], ...]] = set()
@@ -1020,14 +996,12 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
                     if mxx1 < mnx2 - 1e-12 or mxx2 < mnx1 - 1e-12 or mxy1 < mny2 - 1e-12 or mxy2 < mny1 - 1e-12:
                         continue
                     if ak1 == ak2 and abs(i1 - i2) == 1:
-                        # Adjacent segments on the same arc must still fail if they fold back 180 deg (retraced spur)
                         if _segs_bad(a1, b1, a2, b2):
                             bad.add(ak1)
                         continue
                     if _segs_bad(a1, b1, a2, b2):
                         bad.add(ak1)
                         bad.add(ak2)
-        # Also verify no reconstructed ring folds back (A->B->A) across arc boundaries or collapses area
         for di in range(len(all_dongs)):
             for refs in ring_refs[di]:
                 rr: list[tuple[float, float]] = []
@@ -1036,7 +1010,7 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
                     rr.extend(sg[1:] if rr else sg)
                 pts_r = rr[:-1] if len(rr) > 1 and rr[0] == rr[-1] else rr
                 nr_len = len(pts_r)
-                if nr_len < 3 or _ring_area([[p[0], p[1]] for p in pts_r + [pts_r[0]]]) <= 1e-6 * (1 + 1e-6):
+                if nr_len < 3 or _ring_area([[p[0], p[1]] for p in pts_r + [pts_r[0]]]) <= min_ring_area:
                     for ak, _ in refs:
                         bad.add(ak)
                     continue
@@ -1066,16 +1040,81 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
                 rr.extend([[p[0], p[1]] for p in (sg[1:] if rr else sg)])
             if rr and rr[0] != rr[-1]:
                 rr.append(rr[0])
-            cleaned_rr = _clean(rr)
+            cleaned_rr = _clean_topo_ring(rr)
             if cleaned_rr:
                 polys.append([[p[0], p[1]] for p in cleaned_rr])
-        by_gu_out[d["kb"]].append({
-            "code": d["code"],
-            "name": d["name"],
-            "centroid": _ring_centroid(polys[0]),
-            "polys": polys,
-        })
+        if polys:
+            by_gu_out[d["kb"]].append({
+                "code": d["code"],
+                "name": d["name"],
+                "centroid": _ring_centroid(polys[0]),
+                "polys": polys,
+            })
     return {kb: by_gu_out[kb] for kb in sorted(by_gu_out.keys())}
+
+
+def build_seoul_dongs_from_geojson(
+    dongs_raw: dict[str, Any],
+    seoul_gu_by_kostat_prefix: dict[str, str],
+) -> dict[str, list[dict[str, Any]]]:
+    """KOSTAT 서울 423개 행정동을 전역 공유-아크 위상 보존 단순화(0겹침·0자체교차)로 생성."""
+    by_gu_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for feat in dongs_raw.get("features") or []:
+        props = feat.get("properties") or {}
+        d_code = str(props.get("code") or "").strip()
+        d_name = str(props.get("name") or "").strip()
+        kb_code = seoul_gu_by_kostat_prefix.get(d_code[:5])
+        if not kb_code:
+            continue
+        geom = feat.get("geometry") or {}
+        raw_polys = [geom.get("coordinates")] if geom.get("type") == "Polygon" else (geom.get("coordinates") or [])
+        rings = [
+            r for poly in raw_polys if poly
+            for r in (_clean_topo_ring(poly[0]),)
+            if r and _ring_area([[p[0], p[1]] for p in r]) > 1.1e-6
+        ]
+        if not rings:
+            cands = [_clean_topo_ring(p[0]) for p in raw_polys if p]
+            best = max(cands, key=lambda r: _ring_area([[p[0], p[1]] for p in r]) if r else 0.0, default=[])
+            if best and _ring_area([[p[0], p[1]] for p in best]) > 1e-6 * (1 + 1e-6):
+                rings = [best]
+        if rings:
+            by_gu_raw[kb_code].append({"code": d_code, "name": d_name, "rings": rings})
+    return _simplify_dongs_topology(by_gu_raw, default_eps=0.0005, min_ring_area=1e-6 * (1 + 1e-6))
+
+
+def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """2026-10-01 행정동 GeoJSON에서 경기 42시·구 602개 행정동을 공유 아크 위상 보존 단순화(0겹침·0자체교차)로 생성."""
+    prefix_map = {kb[:5]: kb for kb, _, _ in GG_NAME_TO_KB.values()}
+    for p in ("41192", "41194", "41196"):
+        prefix_map[p] = "4119000000"
+    for p in ("41591", "41593", "41595", "41597"):
+        prefix_map[p] = "4159000000"
+
+    by_gu_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for feat in admdong_raw.get("features") or []:
+        props = feat.get("properties") or {}
+        cd2 = str(props.get("adm_cd2") or "").strip()
+        if not cd2.startswith("41"):
+            continue
+        kb = prefix_map.get(cd2[:5])
+        if not kb:
+            continue
+        adm_nm = str(props.get("adm_nm") or "").strip().split()[-1]
+        geom = feat.get("geometry") or {}
+        raw_polys = [geom.get("coordinates")] if geom.get("type") == "Polygon" else (geom.get("coordinates") or [])
+        rings = [
+            r for poly in raw_polys if poly
+            for r in (_clean_topo_ring(poly[0]),)
+            if r and _ring_area([[p[0], p[1]] for p in r]) > 1.1e-6
+        ]
+        if not rings:
+            cands = [_clean_topo_ring(p[0]) for p in raw_polys if p]
+            best = max(cands, key=lambda r: _ring_area([[p[0], p[1]] for p in r]) if r else 0.0, default=[])
+            if best and _ring_area([[p[0], p[1]] for p in best]) > 1e-6 * (1 + 1e-6):
+                rings = [best]
+        by_gu_raw[kb].append({"code": cd2, "name": adm_nm, "rings": rings})
+    return _simplify_dongs_topology(by_gu_raw, default_eps=0.0006, min_ring_area=1e-6 * (1 + 1e-6))
 
 
 def assemble_capital_geo(
@@ -1203,26 +1242,8 @@ def build_geo_assets(admdong_path: Path | None = None) -> tuple[Path, Path, Path
     s_xs = [r["bbox"][0] for r in seoul_only] + [r["bbox"][2] for r in seoul_only]
     s_ys = [r["bbox"][1] for r in seoul_only] + [r["bbox"][3] for r in seoul_only]
 
-    # 3. 서울 25개구별 동 경계 & 경기 42시·구별 602개 동 경계 (미니맵용)
-    dongs_by_gu: dict[str, list[dict[str, Any]]] = {}
-    for feat in dongs_raw.get("features") or []:
-        props = feat.get("properties") or {}
-        d_code = str(props.get("code") or "").strip()
-        d_name = str(props.get("name") or "").strip()
-        gu_prefix = d_code[:5]
-        kb_code = seoul_gu_by_kostat_prefix.get(gu_prefix)
-        if not kb_code:
-            continue
-        polys = _extract_polygons(feat.get("geometry") or {}, eps=0.0005, min_area=5e-7)
-        if not polys:
-            continue
-        dongs_by_gu.setdefault(kb_code, []).append({
-            "code": d_code,
-            "name": d_name,
-            "centroid": _ring_centroid(polys[0]),
-            "polys": polys,
-        })
-
+    # 3. 서울 25개구별 423개 동 경계 & 경기 42시·구별 602개 동 경계 (전역 공유-아크 위상 보존, 0겹침!)
+    dongs_by_gu = build_seoul_dongs_from_geojson(dongs_raw, seoul_gu_by_kostat_prefix)
     gg_dongs_by_gu = build_gyeonggi_dongs_from_geojson(gg_admdong_raw)
     main_payload = assemble_capital_geo(regions, dongs_by_gu, gg_dongs_by_gu)
     rivers = main_payload["rivers"]

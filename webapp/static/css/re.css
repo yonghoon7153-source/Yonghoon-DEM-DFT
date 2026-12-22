@@ -1397,7 +1397,7 @@ body.re-drawer-locked {
 }
 .re-mm-station-dot {
   fill: #ffffff;
-  stroke-width: 1.0px;
+  stroke-width: 0.9px;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
   outline: none;
@@ -1408,7 +1408,7 @@ body.re-drawer-locked {
 .re-mm-station-dot.is-peek {
   outline: none;
   fill: #FEF08A;
-  stroke-width: 2.3px;
+  stroke-width: 1.7px;
 }
 .re-mm-dong-lbl {
   font-size: 12px;
