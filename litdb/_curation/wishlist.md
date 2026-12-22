@@ -903,3 +903,8 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣 · 12-22] P. Li, K. M. Merz, J. Chem. Theory Comput. 2014, 10(1), 289 — 12-6-4 꼴 원전 (C₄ · 분극률 옮기기) — 없음
 - [듀엣 · 12-22] E. Duboué-Dijon, P. E. Mason, H. E. Fischer, P. Jungwirth, J. Phys. Chem. B 2018, 122(13), 3296 — 전하 줄인 Zn²⁺ 매개변수 원전 — 없음
 - [듀엣 · 12-22] (낮음) Y. Zhang, Y. Jiang, J. Peng, H. Zhang, J. Chem. Inf. Model. 2021, 61(8), 4031 — 우물을 깊게 한 12-6 (코드 수정 없이 거리 · 수화 에너지 동시) — 없음
+- [듀엣 · 12-22] D'Angelo P, Barone V, Chillemi G, Sanna N, Meyer-Klaucke W, Pavel NV, J Am Chem Soc 2002;124:1958–1967 — 물속 Zn²⁺ 의 XAFS (Zn–O 2.07 Å) · MD 첫 점검의 실험 기준 — 없음
+- [듀엣 · 12-22] Helm L, Merbach AE, Coord Chem Rev 1999;187:151–181 — 금속 이온의 물 교환 속도 정리 · 체류 시간 기준 — 없음
+- [듀엣 · 12-22] (낮음) Tiraboschi G, Gresh N, Giessner-Prettre C, Pedersen LG, Deerfield DW, J Comput Chem 2000;21:1011–1039 — 물 여섯 세 배치와 전하 띤 리간드의 Zn²⁺ 덩어리 에너지 — 없음
+- [듀엣 · 12-22] D. Brahma, N. V. S. Avula, S. Balasubramanian, J. Phys. Chem. B 130, 6412 (2026) — ZnCl₂ 수용액 착물의 수화 · 동역학 MD (심사 거친 같은 주제) — 없음
+- [듀엣 · 12-22] (낮음) Z. Xu et al., J. Phys. Chem. B 129, 2259 (2025) — ZnCl₂ 용액의 미세구조와 물성 · 전도도 꼭대기 농도 확인 — 없음
