@@ -89,6 +89,8 @@
     geo: null,
     geoPromise: null,
     geoReqGen: 0,
+    validatedGeo: null,
+    validatedPrevGeo: null,
     seoulDongs: null,
     gyeonggiDongs: null,
     releaseTag: "",
@@ -1639,29 +1641,46 @@
     if (gLabels) updateProgressiveDetails();
   }
 
-  // R10-P1-01 + R10-P2-02: 완전 단순 조르당 폐곡선 검증 (인접 180° 되돌림 + 적응형 X/Y 스위프라인 비인접 변 교차·접촉·중복정점·중첩권선 100% 차단)!
+  // R10-P1-01 + R12-P2-01: 완전 단순 조르당 폐곡선 O(n log n) Shamos-Hoey 평면 스위프(부모 포인터 Treap 활성 집합)!
+  // 수평·수직·대각(45°·임의 각도) 고밀도 톱니바퀴 포함 모든 단순 다각형을 O(n log n)(비교 ≤ 4n~6n)에 검증하고,
+  // 인접 180° 되돌림·교차·꼭짓점 접촉·T자 접촉·공선 중첩·다중 권선을 100% 차단!
   function ringHasProperSelfCrossing(ring) {
     const n = Array.isArray(ring) ? ring.length - 1 : 0;
     if (n < 3) return true;
+    const touchEps = 1e-11;
     const segs = new Array(n);
-    let gMinX = 1e9, gMaxX = -1e9, gMinY = 1e9, gMaxY = -1e9;
-    let sumWx = 0, sumWy = 0;
     for (let i = 0; i < n; i++) {
       const a = ring[i], b = ring[i + 1];
       const vx = b[0] - a[0], vy = b[1] - a[1];
       const len = Math.hypot(vx, vy);
       if (len <= 1e-12) return true;
-      const minX = a[0] < b[0] ? a[0] : b[0];
-      const maxX = a[0] > b[0] ? a[0] : b[0];
-      const minY = a[1] < b[1] ? a[1] : b[1];
-      const maxY = a[1] > b[1] ? a[1] : b[1];
-      if (minX < gMinX) gMinX = minX;
-      if (maxX > gMaxX) gMaxX = maxX;
-      if (minY < gMinY) gMinY = minY;
-      if (maxY > gMaxY) gMaxY = maxY;
-      sumWx += maxX - minX;
-      sumWy += maxY - minY;
-      segs[i] = { idx: i, ax: a[0], ay: a[1], bx: b[0], by: b[1], vx, vy, len, minX, maxX, minY, maxY };
+      const rev = a[0] > b[0] || (a[0] === b[0] && a[1] > b[1]);
+      const lx = rev ? b[0] : a[0];
+      const ly = rev ? b[1] : a[1];
+      const rx = rev ? a[0] : b[0];
+      const ry = rev ? a[1] : b[1];
+      const dx = rx - lx;
+      segs[i] = {
+        idx: i,
+        ax: a[0],
+        ay: a[1],
+        bx: b[0],
+        by: b[1],
+        vx,
+        vy,
+        len,
+        lx,
+        ly,
+        rx,
+        ry,
+        dx,
+        slope: dx > 1e-12 ? (ry - ly) / dx : 0,
+        isVert: dx <= 1e-12,
+        minX: lx,
+        maxX: rx,
+        minY: ly < ry ? ly : ry,
+        maxY: ly > ry ? ly : ry,
+      };
     }
     // 1) 인접 변 180° 역방향 중첩(접힘 스파이크·왕복 중첩) 차단 (전진 일직선 분할 dot > 0 은 허용)
     for (let i = 0; i < n; i++) {
@@ -1670,7 +1689,6 @@
       const dot = s1.vx * s2.vx + s1.vy * s2.vy;
       if (cross <= 1e-12 * s1.len * s2.len && dot <= 0) return true;
     }
-    const touchEps = 1e-11;
     const distPtSeg = (px, py, ax, ay, bx, by) => {
       const dx = bx - ax, dy = by - ay;
       const dd = dx * dx + dy * dy;
@@ -1699,20 +1717,221 @@
       if (distPtSeg(s1.bx, s1.by, s2.ax, s2.ay, s2.bx, s2.by) <= touchEps) return true;
       return false;
     };
-    // 2) 정규화 구간 밀도가 낮은 축(X 또는 Y)으로 스위프라인 정렬해 수평·수직 고밀도 톱니바퀴 모두 O(m log m) 검증!
-    const normX = sumWx / Math.max(1e-12, gMaxX - gMinX);
-    const normY = sumWy / Math.max(1e-12, gMaxY - gMinY);
-    const useY = normY < normX;
-    const order = segs.slice().sort((a, b) => (useY ? a.minY - b.minY : a.minX - b.minX));
+    if (n <= 24) {
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 2; j < n; j++) {
+          if (i === 0 && j === n - 1) continue;
+          if (segsTouchOrCross(segs[i], segs[j])) return true;
+        }
+      }
+      return false;
+    }
+    const isAdj = (i, j) => {
+      const diff = Math.abs(i - j);
+      return diff <= 1 || diff === n - 1;
+    };
+    // 2) 이벤트 정렬: INSERT(0) → VERTICAL(1) → DELETE(2, rx + touchEps)
+    const events = [];
+    const vertSegs = [];
     for (let i = 0; i < n; i++) {
-      const s1 = order[i];
-      const limit = (useY ? s1.maxY : s1.maxX) + touchEps;
-      for (let j = i + 1; j < n; j++) {
-        const s2 = order[j];
-        if ((useY ? s2.minY : s2.minX) > limit) break;
-        const diff = Math.abs(s1.idx - s2.idx);
-        if (diff <= 1 || diff === n - 1) continue;
-        if (segsTouchOrCross(s1, s2)) return true;
+      const s = segs[i];
+      if (s.isVert) {
+        vertSegs.push(s);
+        events.push({ x: (s.lx + s.rx) * 0.5, type: 1, y: s.minY, idx: i });
+      } else {
+        events.push({ x: s.lx, type: 0, y: s.ly, idx: i });
+        events.push({ x: s.rx + touchEps, type: 2, y: s.ry, idx: i });
+      }
+    }
+    events.sort((a, b) => (a.x - b.x) || (a.type - b.type) || (a.y - b.y) || (a.idx - b.idx));
+
+    // 수직/준수직 변끼리의 X-근접 클러스터 Y-스위프 O(k log k) 검증
+    if (vertSegs.length > 1) {
+      vertSegs.sort((a, b) => (a.minX - b.minX) || (a.minY - b.minY));
+      let cs = 0;
+      while (cs < vertSegs.length) {
+        let ce = cs + 1;
+        let clusterMaxX = vertSegs[cs].maxX;
+        while (ce < vertSegs.length && vertSegs[ce].minX <= clusterMaxX + touchEps) {
+          if (vertSegs[ce].maxX > clusterMaxX) clusterMaxX = vertSegs[ce].maxX;
+          ce++;
+        }
+        if (ce - cs > 1) {
+          const cluster = vertSegs.slice(cs, ce).sort((a, b) => a.minY - b.minY);
+          for (let a = 0; a < cluster.length; a++) {
+            const v1 = cluster[a];
+            for (let b = a + 1; b < cluster.length; b++) {
+              const v2 = cluster[b];
+              if (v2.minY > v1.maxY + touchEps) break;
+              if (!isAdj(v1.idx, v2.idx) && segsTouchOrCross(v1, v2)) return true;
+            }
+          }
+        }
+        cs = ce;
+      }
+    }
+
+    // 결정론적 Xorshift32 우선순위 Treap (삭제 시 포인터 기반 회전으로 부동소수점 키 역전 영향 0건!)
+    let rng = 0x9e3779b9;
+    const nextPrio = () => {
+      rng = (rng ^ (rng << 13)) >>> 0;
+      rng = (rng ^ (rng >>> 17)) >>> 0;
+      rng = (rng ^ (rng << 5)) >>> 0;
+      return rng;
+    };
+    let root = null;
+    let sweepX = -1e18;
+    const nodeOf = new Array(n);
+    const yAt = (s, x) => {
+      const cx = x <= s.lx ? s.lx : (x >= s.rx ? s.rx : x);
+      return s.ly + (s.ry - s.ly) * ((cx - s.lx) / s.dx);
+    };
+    const cmpSeg = (a, b) => {
+      const ya = yAt(a, sweepX);
+      const yb = yAt(b, sweepX);
+      if (Math.abs(ya - yb) > 1e-13) return ya < yb ? -1 : 1;
+      if (a.slope !== b.slope) return a.slope < b.slope ? -1 : 1;
+      return a.idx - b.idx;
+    };
+    const rotLeft = (x) => {
+      const y = x.right;
+      x.right = y.left;
+      if (y.left) y.left.parent = x;
+      y.parent = x.parent;
+      if (!x.parent) root = y;
+      else if (x === x.parent.left) x.parent.left = y;
+      else x.parent.right = y;
+      y.left = x;
+      x.parent = y;
+    };
+    const rotRight = (y) => {
+      const x = y.left;
+      y.left = x.right;
+      if (x.right) x.right.parent = y;
+      x.parent = y.parent;
+      if (!y.parent) root = x;
+      else if (y === y.parent.left) y.parent.left = x;
+      else y.parent.right = x;
+      x.right = y;
+      y.parent = x;
+    };
+    const prevNode = (u) => {
+      if (!u) return null;
+      if (u.left) {
+        let c = u.left;
+        while (c.right) c = c.right;
+        return c;
+      }
+      let c = u, p = u.parent;
+      while (p && c === p.left) { c = p; p = p.parent; }
+      return p;
+    };
+    const nextNode = (u) => {
+      if (!u) return null;
+      if (u.right) {
+        let c = u.right;
+        while (c.left) c = c.left;
+        return c;
+      }
+      let c = u, p = u.parent;
+      while (p && c === p.right) { c = p; p = p.parent; }
+      return p;
+    };
+    const insertSeg = (s) => {
+      const nd = { seg: s, prio: nextPrio(), left: null, right: null, parent: null };
+      nodeOf[s.idx] = nd;
+      if (!root) {
+        root = nd;
+        return nd;
+      }
+      let cur = root, par = null, goLeft = false;
+      while (cur) {
+        par = cur;
+        if (cmpSeg(s, cur.seg) < 0) { cur = cur.left; goLeft = true; }
+        else { cur = cur.right; goLeft = false; }
+      }
+      nd.parent = par;
+      if (goLeft) par.left = nd;
+      else par.right = nd;
+      while (nd.parent && nd.prio < nd.parent.prio) {
+        if (nd === nd.parent.left) rotRight(nd.parent);
+        else rotLeft(nd.parent);
+      }
+      return nd;
+    };
+    const deleteNode = (nd) => {
+      if (!nd) return;
+      while (nd.left || nd.right) {
+        if (!nd.left) rotLeft(nd);
+        else if (!nd.right) rotRight(nd);
+        else if (nd.left.prio < nd.right.prio) rotRight(nd);
+        else rotLeft(nd);
+      }
+      if (!nd.parent) root = null;
+      else if (nd === nd.parent.left) nd.parent.left = null;
+      else nd.parent.right = null;
+      nd.parent = null;
+    };
+    const lowerBoundY = (yVal) => {
+      let cur = root, ans = null;
+      while (cur) {
+        if (yAt(cur.seg, sweepX) >= yVal) { ans = cur; cur = cur.left; }
+        else cur = cur.right;
+      }
+      return ans;
+    };
+    const checkNeighbors = (s, startPrev, startNext) => {
+      let p = startPrev;
+      for (let step = 0; step < 3 && p; step++) {
+        if (!isAdj(s.idx, p.seg.idx)) {
+          if (segsTouchOrCross(s, p.seg)) return true;
+          break;
+        }
+        p = prevNode(p);
+      }
+      let nx = startNext;
+      for (let step = 0; step < 3 && nx; step++) {
+        if (!isAdj(s.idx, nx.seg.idx)) {
+          if (segsTouchOrCross(s, nx.seg)) return true;
+          break;
+        }
+        nx = nextNode(nx);
+      }
+      return false;
+    };
+
+    for (let ei = 0; ei < events.length; ei++) {
+      const ev = events[ei];
+      sweepX = ev.x;
+      const s = segs[ev.idx];
+      if (ev.type === 0) {
+        const nd = insertSeg(s);
+        if (checkNeighbors(s, prevNode(nd), nextNode(nd))) return true;
+      } else if (ev.type === 1) {
+        let cur = lowerBoundY(s.minY - touchEps);
+        if (cur) {
+          const before = prevNode(cur);
+          if (before && !isAdj(s.idx, before.seg.idx) && segsTouchOrCross(s, before.seg)) return true;
+        }
+        while (cur) {
+          if (yAt(cur.seg, sweepX) > s.maxY + touchEps) {
+            if (!isAdj(s.idx, cur.seg.idx) && segsTouchOrCross(s, cur.seg)) return true;
+            break;
+          }
+          if (!isAdj(s.idx, cur.seg.idx) && segsTouchOrCross(s, cur.seg)) return true;
+          cur = nextNode(cur);
+        }
+      } else {
+        const nd = nodeOf[ev.idx];
+        if (!nd) continue;
+        const p = prevNode(nd);
+        const nx = nextNode(nd);
+        deleteNode(nd);
+        nodeOf[ev.idx] = null;
+        if (p && nx) {
+          if (checkNeighbors(p.seg, prevNode(p), nx)) return true;
+          if (checkNeighbors(nx.seg, p, nextNode(nx))) return true;
+        }
       }
     }
     return false;
@@ -1997,10 +2216,23 @@
     if (subBar) subBar.innerHTML = "";
     if (clearGeo) {
       state.geo = null;
+      state.validatedGeo = null;
+      state.validatedPrevGeo = null;
       state.geoPromise = null;
       state.proj = null;
       state.regionSvgGeom = {};
     }
+  }
+
+  // R12-P2-01: 이미 검증 통과한 동일 세대 geo 객체의 중복 재검증 방지(isValidCapitalGeo 자체는 순수 무상태 유지)!
+  function isActiveGeoValidated(d, expectPrevGeo) {
+    if (!d || typeof d !== "object") return false;
+    if (d === state.geo && d === state.validatedGeo) {
+      if (!expectPrevGeo || expectPrevGeo === state.validatedPrevGeo || expectPrevGeo === d) {
+        return true;
+      }
+    }
+    return isValidCapitalGeo(d, expectPrevGeo);
   }
 
   function isValidCapitalGeo(d, expectPrevGeo) {
@@ -2259,7 +2491,7 @@
 
   function refreshMountedMapAfterGeoUpdate(prevGeo) {
     const mapSvg = document.getElementById("re-map-svg");
-    if (!mapSvg || !isValidCapitalGeo(state.geo, prevGeo) || !gRegions) return false;
+    if (!mapSvg || !isActiveGeoValidated(state.geo, prevGeo) || !gRegions) return false;
     const savedK = state.k;
     const savedTx = state.tx;
     const savedTy = state.ty;
@@ -2320,8 +2552,10 @@
       state.activeHighwaysInitialized = savedHwInit;
       state.activeHighways = new Set(savedHwSet);
       state.activeLines = new Set(savedSubSet);
-      if (isValidCapitalGeo(prevGeo)) {
+      if (prevGeo && (prevGeo === state.validatedPrevGeo || isValidCapitalGeo(prevGeo))) {
         state.geo = prevGeo;
+        state.validatedGeo = prevGeo;
+        state.validatedPrevGeo = null;
         try {
           renderMap();
           renderTransportControlBars();
@@ -2345,7 +2579,7 @@
   }
 
   async function ensureGeoLoaded(forceReload) {
-    if (!forceReload && isValidCapitalGeo(state.geo)) return state.geo;
+    if (!forceReload && isActiveGeoValidated(state.geo)) return state.geo;
     if (forceReload) {
       state.geoPromise = null;
     }
@@ -2363,11 +2597,13 @@
           if (reqGen !== state.geoReqGen) {
             return state.geoPromise && state.geoPromise !== myPromise ? state.geoPromise : state.geo;
           }
-          const prevGeo = isValidCapitalGeo(state.geo) ? state.geo : null;
+          const prevGeo = isActiveGeoValidated(state.geo) ? state.geo : null;
           if (!isValidCapitalGeo(d, prevGeo)) {
             if (state.geoPromise === myPromise) state.geoPromise = null;
             return null;
           }
+          state.validatedPrevGeo = prevGeo;
+          state.validatedGeo = d;
           state.geo = d;
           if (forceReload && hadMounted) {
             const ok = refreshMountedMapAfterGeoUpdate(prevGeo);
@@ -6014,7 +6250,7 @@
 
   function renderMap() {
     const svg = document.getElementById("re-map-svg");
-    if (!svg || !isValidCapitalGeo(state.geo)) return;
+    if (!svg || !isActiveGeoValidated(state.geo)) return;
     // P1-01A: 기존 SVG·window·ResizeObserver 리스너 완전 정리 후, 새 리스너 등록 이전부터 즉시 정리 소유권(cleanups) 확보 → 예외 발생 시 누수 0건!
     if (typeof state.mapCleanup === "function") {
       try { state.mapCleanup(); } catch (_) {}
@@ -7341,7 +7577,7 @@
 
   function mountOrUpdateMap() {
     const mapSvg = document.getElementById("re-map-svg");
-    if (!mapSvg || !isValidCapitalGeo(state.geo)) return;
+    if (!mapSvg || !isActiveGeoValidated(state.geo)) return;
     const errBox = document.getElementById("re-map-load-error");
     const errBtn = document.getElementById("re-map-retry-btn");
     const ae = typeof document !== "undefined" ? document.activeElement : null;
@@ -7478,7 +7714,7 @@
     if (mapSvg) {
       const geo = await ensureGeoLoaded();
       if (geo) {
-        mountOrUpdateMap();
+        if (!gRegions) mountOrUpdateMap();
       } else {
         showMapLoadErrorUi();
       }

@@ -2726,7 +2726,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       };
       const roCbs = [], moCbs = [];
       let activeRO = 0, activeMO = 0;
-      vm.runInNewContext(mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(){this._on=true;activeMO++;moCbs.push(this.cb);}disconnect(){if(this._on){this._on=false;activeMO--;}}},ResizeObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(t){this._on=true;activeRO++;roCbs.push(this.cb);if(opts.onRoObservePost) opts.onRoObservePost(t);}disconnect(){if(this._on){this._on=false;activeRO--;}}},setTimeout,clearTimeout});
+      vm.runInNewContext(opts.mapSrcOverride || mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(){this._on=true;activeMO++;moCbs.push(this.cb);}disconnect(){if(this._on){this._on=false;activeMO--;}}},ResizeObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(t){this._on=true;activeRO++;roCbs.push(this.cb);if(opts.onRoObservePost) opts.onRoObservePost(t);}disconnect(){if(this._on){this._on=false;activeRO--;}}},setTimeout,clearTimeout});
       const resizeStage = (newViewW, newStageW, newStageH) => {
         win.innerWidth = newViewW; stageW = newStageW; stageH = newStageH;
         roCbs.forEach(cb => cb([]));
@@ -3907,6 +3907,78 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         await new Promise(r => setTimeout(r, 35));
         const sawElapsed = Date.now() - tSaw0;
         if (emSaw.svg.querySelectorAll("path.re-region-path").length !== 67 || sawElapsed > 1500) r5P101AMalformedSafe = false;
+      }
+      // R12-P2-01: 45° 대각선(8,192개 톱니) 및 22.5° 회전(4,096개 톱니) 톱니바퀴 Shamos-Hoey O(n log n) 비교 횟수 상한(≤ 80,000 / ≤ 45,000) + 초기 마운트 단일 검증(=== 1) + 대각선 자체교차 거부 검증!
+      {
+        const instSrc = mapSrc
+          .replace("function isValidCapitalGeo(d, expectPrevGeo) {", () => "function isValidCapitalGeo(d, expectPrevGeo) { window.__R12_VALID_CALLS = (window.__R12_VALID_CALLS || 0) + 1;")
+          .replace("const segsTouchOrCross = (s1, s2) => {", () => "const segsTouchOrCross = (s1, s2) => { window.__R12_SEG_CHECKS = (window.__R12_SEG_CHECKS || 0) + 1;");
+        const bboxOfRing = (rg) => {
+          let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+          for (const p of rg) { if (p[0] < a) a = p[0]; if (p[1] < b) b = p[1]; if (p[0] > c) c = p[0]; if (p[1] > d) d = p[1]; }
+          return [a, b, c, d];
+        };
+        const mkDiagRing = (N) => {
+          const p = Array.from({ length: N + 1 }, (_, i) => [i * (8192 / N), i % 2 ? 3800 : 200]);
+          p.push([8192, 0], [0, 0], p[0]);
+          return p.map(([x, y]) => [(12707000 + x - y) / 1e5, (3734000 + x + y) / 1e5]);
+        };
+        const diag8192 = mkDiagRing(8192);
+        const gDiag = JSON.parse(JSON.stringify(geoMain));
+        const rDiag = gDiag.regions.find(r => r.kb_code === "4113500000");
+        rDiag.polys = [diag8192];
+        rDiag.bbox = bboxOfRing(diag8192);
+        rDiag.centroid = [(rDiag.bbox[0] + rDiag.bbox[2]) / 2, (rDiag.bbox[1] + rDiag.bbox[3]) / 2];
+        const tD0 = Date.now();
+        const emDiag = runEnv({
+          mapSrcOverride: instSrc,
+          fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => gDiag } : undefined,
+        });
+        await new Promise(r => setTimeout(r, 45));
+        const dElapsed = Date.now() - tD0;
+        const dPaths = emDiag.svg.querySelectorAll("path.re-region-path").length;
+        const dValidCalls = emDiag.win.__R12_VALID_CALLS || 0;
+        const dSegChecks = emDiag.win.__R12_SEG_CHECKS || 0;
+        if (dPaths !== 67 || dValidCalls !== 1 || dSegChecks > 80000 || dElapsed > 1500) r5P101AMalformedSafe = false;
+
+        // 22.5° 회전 4,096 톱니바퀴도 O(n log n) 비교 횟수 및 단일 검증 충족!
+        const rad225 = 22.5 * Math.PI / 180, ca = Math.cos(rad225), sa = Math.sin(rad225);
+        const p225 = Array.from({ length: 4097 }, (_, i) => [i * 2, i % 2 ? 3800 : 200]);
+        p225.push([8192, 0], [0, 0], p225[0]);
+        const r225Ring = p225.map(([x, y]) => [127.0 + (x * ca - y * sa) / 1e5, 37.3 + (x * sa + y * ca) / 1e5]);
+        const g225 = JSON.parse(JSON.stringify(geoMain));
+        const r225 = g225.regions.find(r => r.kb_code === "4113500000");
+        r225.polys = [r225Ring];
+        r225.bbox = bboxOfRing(r225Ring);
+        r225.centroid = [(r225.bbox[0] + r225.bbox[2]) / 2, (r225.bbox[1] + r225.bbox[3]) / 2];
+        const em225 = runEnv({
+          mapSrcOverride: instSrc,
+          fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => g225 } : undefined,
+        });
+        await new Promise(r => setTimeout(r, 40));
+        if (
+          em225.svg.querySelectorAll("path.re-region-path").length !== 67 ||
+          (em225.win.__R12_VALID_CALLS || 0) !== 1 ||
+          (em225.win.__R12_SEG_CHECKS || 0) > 45000
+        ) {
+          r5P101AMalformedSafe = false;
+        }
+
+        // 대각선 톱니바퀴 자체교차(50번·52번 톱니 교환)는 즉시 거부!
+        const badDiag = diag8192.map(pt => [...pt]);
+        const tmpD = badDiag[50]; badDiag[50] = badDiag[52]; badDiag[52] = tmpD;
+        const gBadDiag = JSON.parse(JSON.stringify(geoMain));
+        const rBadDiag = gBadDiag.regions.find(r => r.kb_code === "4113500000");
+        rBadDiag.polys = [badDiag];
+        rBadDiag.bbox = bboxOfRing(badDiag);
+        rBadDiag.centroid = [(rBadDiag.bbox[0] + rBadDiag.bbox[2]) / 2, (rBadDiag.bbox[1] + rBadDiag.bbox[3]) / 2];
+        const emBadDiag = runEnv({
+          fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => gBadDiag } : undefined,
+        });
+        await new Promise(r => setTimeout(r, 30));
+        if (emBadDiag.svg.querySelectorAll("path.re-region-path").length !== 0 || !emBadDiag.doc.getElementById("re-map-retry-btn")) {
+          r5P101AMalformedSafe = false;
+        }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
       let thCalls = 0, thThemeHits = 0;
