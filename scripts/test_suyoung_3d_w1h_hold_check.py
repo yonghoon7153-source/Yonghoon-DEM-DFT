@@ -137,8 +137,15 @@ class Run(unittest.TestCase):
             self.assertEqual(doc["rows_e4"]["14c_s202"], [*mid, 5881])
 
     def test_control_only_adds_a_tag(self):
-        rc, _out, doc = self.go(recs(c14s202=flat(14, 202), c14s101=[8078, 8078, 7000, 8078]))
-        self.assertEqual((rc, doc["answer"], doc["tags"]), (0, "THROUGHOUT", ["CONTROL_MOVES_TOO"]))
+        """s101: a spread of the gate, or a difference of the gate at one time (its end is -0.0020, so the spread may be less)."""
+        for mid, tags in (([8078, 8078, 7000, 8078], ["CONTROL_OVER_GATE"]), ([8078, 8078, 7590, 8078], ["CONTROL_OVER_GATE"]),
+                          ([8078, 8078, 7800, 8078], [])):
+            rc, _out, doc = self.go(recs(c14s202=flat(14, 202), c14s101=mid))
+            self.assertEqual((rc, doc["answer"], doc["tags"]), (0, "THROUGHOUT", tags), mid)
+
+    def test_throughout_says_when_it_moved_as_well(self):
+        rc, _out, doc = self.go(recs(c14s202=[6900, 6900, 6900, 6900]))
+        self.assertEqual((rc, doc["answer"], doc["tags"]), (0, "THROUGHOUT", ["MOVES_ABOVE_GATE"]))
 
     def test_first_row_does_not_count(self):
         """The first row (2 % of the hold) is before the first common time."""
@@ -162,6 +169,15 @@ class Run(unittest.TestCase):
         for code, r in rows.items():
             rc, out, _ = self.go(r)
             self.assertEqual((rc, out), (2, f"TECH_ERROR {code.strip()}\n"))
+        for odd in ("1e400", "-1e400", "-0.1", "1.5", '"0.5881"', "null", "[0.5]"):
+            r = recs()
+            r[14, 202] = json.dumps(edit((14, 202), lambda x: x["trace"][2].update(f_am_top="odd"))[14, 202]).replace('"odd"', odd).encode()
+            self.assertEqual(self.go(r)[:2], (2, "TECH_ERROR ROW_VALUE\n"), odd)
+        for odd in (b"[]", b"3", b"\xff"):                                       # not a receipt at all
+            r = recs()
+            r[14, 202] = odd
+            rc, out, _ = self.go(r)
+            self.assertEqual((rc, out.split()[0], len(out.split())), (2, "TECH_ERROR", 2), odd)
         bad = recs()
         bad[14, 202] = json.dumps(bad[14, 202]).replace("0.5881}", "NaN}").encode()
         self.assertEqual(self.go(bad)[1], "TECH_ERROR RECEIPT_JSON\n")
@@ -191,7 +207,7 @@ class Text(unittest.TestCase):
     def test_registration_says_what_the_tool_does(self):
         doc = (REPO / m.REGISTRATION).read_text(encoding="utf-8")
         for needle in ("0.05", "300/990", "600/1155", "600/990", "900/1155", "900/990", "THROUGHOUT", "MOVES", "UNDECIDED", "KNIFE_EDGE",
-                       "CONTROL_MOVES_TOO", "SCIENTIFIC_HOLD", "DEVELOPMENT_DATA_ONLY", "scripts/suyoung_3d_w1h_hold_check.py"):
+                       "MOVES_ABOVE_GATE", "CONTROL_OVER_GATE", "SCIENTIFIC_HOLD", "DEVELOPMENT_DATA_ONLY", "scripts/suyoung_3d_w1h_hold_check.py"):
             self.assertIn(needle, doc)
 
 

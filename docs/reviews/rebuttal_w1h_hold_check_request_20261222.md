@@ -2,7 +2,7 @@
 
 - **리뷰 핀** = 이 요청서를 담은 커밋 (가지 `claude/stoic-knuth-NObVQ-backup` · sha 는 프롬프트에).  발송 = 1저자.
 - **요청 ID** = W1HHC-1222 · 두 창은 서로의 판정문을 보지 않는다 · agy 판정 = Antigravity 표지.
-- **대상** = 등록 `docs/reviews/suyoung_3d_w1h_hold_check_20261222/registration.md` (한 쪽) · 도구 `scripts/suyoung_3d_w1h_hold_check.py` · 시험 `scripts/test_suyoung_3d_w1h_hold_check.py` (11).
+- **대상** = 등록 `docs/reviews/suyoung_3d_w1h_hold_check_20261222/registration.md` (한 쪽) · 도구 `scripts/suyoung_3d_w1h_hold_check.py` · 시험 `scripts/test_suyoung_3d_w1h_hold_check.py` (12).
 - **계기** = 지난 회차 W1HFD-V1-1221 (두 창 HOLD) → 진단 v2 → 독립 공격 검토 '돌릴 값어치가 없다' (`docs/reviews/suyoung_3d_w1h_fam_diag_20261221/v2_preattack/REPORT.md`) → 1저자 12-22 = 원인 진단을 멈추고 작은 확인 하나만.  지난 회차 지적 `WFD1C-*` · `WFD1A-*` 의 닫힘은 묻지 않는다 (그 설계를 쓰지 않는다).
 
 | 닫는 것 | 닫지 않는 것 |
@@ -30,4 +30,4 @@
 - 판정문 (결론 · Q1–Q5 · 새 지적 (번호 · 등급 · 반례 · 재현 명령) · 돌린 명령) — 아직 없는 파일 (이름만): docs/reviews/codex_review_w1hhc_20261222.md · docs/reviews/agy_review_w1hhc_20261222.md · 증거 = docs/reviews/<리뷰어>_w1hhc_evidence_20261222/.
 - ZIP (relay 꼴) = `CODEX_W1HHC-1222_review.zip` · `AGY_W1HHC-1222_review.zip` · REVIEW.md 첫 줄 = [CODEX 독립 리뷰] W1HHC-1222 — <판정> (agy = [AGY 독립 리뷰] …) · 둘째 줄 = 요청: `docs/reviews/rebuttal_w1h_hold_check_request_20261222.md`.
 
-요청자가 돌린 것: 시험 11 통과 (Python 3.8.20 · 3.11.18 · 3.13.18) · 규칙을 시험에서 따로 써서 문턱 옆 38,416 + 무작위 4,000 입력에서 도구와 같음 · 진짜 영수증에는 돌리지 않음.
+요청자가 돌린 것: 시험 12 통과 (Python 3.8.20 · 3.11.18 · 3.13.18) · 규칙을 시험에서 따로 써서 문턱 옆 38,416 + 무작위 4,000 입력에서 도구와 같음 · 진짜 영수증에는 돌리지 않음.

@@ -53,10 +53,10 @@ def _strict(data: bytes):
 
 def digits(x) -> int:
     """A stored four-digit number as an integer of 10^-4; anything else is refused."""
-    if isinstance(x, bool) or not isinstance(x, (int, float)):
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 <= x <= 1:      # also refuses 1e400 (inf)
         raise Gate("ROW_VALUE")
     n = F(repr(x)) * 10000
-    if n.denominator != 1 or not 0 <= n <= 10000:
+    if n.denominator != 1:
         raise Gate("ROW_VALUE")
     return int(n)
 
@@ -110,8 +110,10 @@ def evaluate(rows: dict) -> dict:
     tags = []
     if knife(d202):
         tags.append("KNIFE_EDGE")
-    if max(d101) - min(d101) >= GATE:
-        tags.append("CONTROL_MOVES_TOO")
+    if answer(d202) == "THROUGHOUT" and max(d202) - min(d202) >= GATE:
+        tags.append("MOVES_ABOVE_GATE")
+    if max(d101) - min(d101) >= GATE or max(abs(x) for x in d101) >= GATE:
+        tags.append("CONTROL_OVER_GATE")
     return {"answer": answer(d202), "tags": tags, "d_s202": d202, "d_s101": d101}
 
 
@@ -167,7 +169,7 @@ def main(argv=None) -> int:
     except Gate as exc:
         print(f"TECH_ERROR {exc}")
         return 2
-    except (OSError, IndexError, UnicodeDecodeError, TypeError) as exc:
+    except Exception as exc:  # noqa: BLE001 - anything else stops as well: the type's name only, never its text
         print(f"TECH_ERROR {type(exc).__name__}")
         return 2
     a.out.mkdir(parents=True)
