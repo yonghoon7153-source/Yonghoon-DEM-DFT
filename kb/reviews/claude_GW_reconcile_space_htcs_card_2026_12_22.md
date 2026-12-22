@@ -7,7 +7,7 @@ letter: GW
 track: space-battery
 channel: claude
 kind: reconcile
-status: "대조 끝 · 사용자 답 기다림 (엇갈린 일곱 칸 + agy 만 낸 한 칸 · 다 권고 있음) — 두 회신 다 NO-GO · 0 단 목록은 그대로 쓴다 · 카드 · 결정 안 고침"
+status: "대조 끝 · 사용자 답 12-22 (여덟 칸 다 권고대로) · 카드 초안 개정으로 넘어감 — 두 회신 다 NO-GO · 0 단 목록은 그대로 쓴다"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -99,3 +99,20 @@ evidenceScope: multi-source-primary
 1. 사용자 답 → 카드 초안 개정 (위 처분 + 답 · Codex `J/choices.md` 13 묶음을 빈칸 없이) → `card_sha256` 다시 → `check` 강화.
 2. 라벨 논문 넷을 digest 로 → 라벨 표 · 시험 짝 · 확률 다시.
 3. 여덟 결정 칸 (카드 §10) → 비준. 그 전에는 1 단도 돌리지 않는다.
+
+## 6. 사용자 답 (2026-12-22 · *'모두 권고대로 진행'*)
+
+여덟 칸 다 3 절의 권고대로다.
+
+1. 섞임 보정 — 등급은 0 K 열로만. 섞임은 두 모형으로 내서 등급이 바뀌는 원소에 표지만.
+2. 한쪽 자리가 망가졌을 때 — 남은 자리로 '녹는 쪽' 은 줄 수 있고 (표지), '안 녹는 쪽' 은 못 준다 (미판정).
+3. 크기 점검 셀 — Codex 의 면심 꼴 두 배 셀 (도펀트 사이 14.2 Å).
+4. 1 단 금속 석출 — 기록만. 거르지 않는다.
+5. 라벨 하나 빼기 — 표지만. 등급 기준은 '거의 안 녹음' 대조 가운데 둘째로 낮은 값 · 틀린 대조 이름은 지도에 적는다.
+6. 묶음 2 순위표 옆 칸 — 지운다.
+7. 경쟁상 — 창 0.10 eV/원자 안 전부 · 선형계획으로 푼다.
+8. 산화수가 여럿인 희토류 아홉 — 후보에서 뺀다 (지도에는 남긴다). V⁵⁺ · Te⁴⁺ 는 표지만.
+
+- 2 절 표에서 두 곳이 일치한 처분도 같이 반영한다. 2 단은 라벨 논문을 읽기 전에는 시작하지 않는다 (4 절).
+- 라벨 논문 넷은 12-22 에 사용자가 논문 에이전트에 넘길 이름을 다시 받았다 — `shanbhag2026_zn_incorporation_li6ps5x_argyrodite` · `adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite` · `hartel2024_transition_metal_substitution_argyrodite_structure_transport` · `zhang2020_al_substitution_li6ps5br_argyrodite`.
+- 카드 §10 의 여덟 결정 칸과 비준은 이 답에 들어 있지 않다. 개정한 초안을 보고 따로 정한다.
