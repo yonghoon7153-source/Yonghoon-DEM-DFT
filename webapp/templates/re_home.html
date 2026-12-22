@@ -367,7 +367,7 @@
     </div>
     {% if briefing.comic and briefing.comic.sheet_image %}
     <a class="re-home-comic-banner" href="/re/comic" aria-label="오늘의 부동산 6컷 웹툰 크게 보기">
-      <img src="{{ briefing.comic.sheet_image }}" alt="{{ briefing.comic.title or '오늘의 부동산 6컷 웹툰' }}" loading="lazy">
+      <img src="{{ briefing.comic.sheet_image }}" alt="{{ briefing.comic.title or '오늘의 부동산 6컷 웹툰' }}{% if briefing.comic.storyline_summary %} — {{ briefing.comic.storyline_summary }}{% endif %}" loading="lazy">
       <div class="re-home-comic-meta">
         <span class="re-badge re-badge-inbox" style="margin-bottom:4px;">🎬 오늘의 6컷 웹툰</span>
         <strong>{{ briefing.comic.title or '한강뷰 꿈꾸다 DSR 3단계에 한강 건넌 날' }}</strong>

@@ -1841,10 +1841,12 @@
       for (let ri = 0; ri < dp.polys.length; ri++) {
         const ring = dp.polys[ri];
         if (!Array.isArray(ring) || ring.length < 3) return false;
+        const x0 = Array.isArray(ring[0]) ? ring[0][0] : NaN;
+        const y0 = Array.isArray(ring[0]) ? ring[0][1] : NaN;
         let area2 = 0;
         for (let pi = 0; pi < ring.length; pi++) {
           const pt = ring[pi];
-          // P2-03 + P2-01 (Round 7): 순수 유한 number + 한반도 좌표 범위 + 면적 > 0(동일좌표 반복 퇴화 폴리곤 차단) 엄격 검증!
+          // P2-03 + P2-01 (Round 8): 순수 유한 number + 한반도 좌표 범위 + 원점 이동 외적 면적(>1e-7 deg², 부동소수점 오차·미세 퇴화 폴리곤 완전 차단)!
           if (
             !Array.isArray(pt) ||
             pt.length < 2 ||
@@ -1861,10 +1863,10 @@
           }
           const nxt = ring[(pi + 1) % ring.length];
           if (Array.isArray(nxt) && typeof nxt[0] === "number" && typeof nxt[1] === "number") {
-            area2 += pt[0] * nxt[1] - nxt[0] * pt[1];
+            area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
           }
         }
-        if (Math.abs(area2) * 0.5 <= 1e-9) {
+        if (Math.abs(area2) * 0.5 <= 1e-7) {
           return false;
         }
       }
@@ -3736,7 +3738,12 @@
           }
         } else {
           dongsRetryBtn.disabled = false;
-          if (triggeredFromRetry && typeof dongsRetryBtn.focus === "function") {
+          const aeFail = typeof document !== "undefined" ? document.activeElement : null;
+          const canRefocusFail = Boolean(
+            triggeredFromRetry &&
+            (!aeFail || aeFail === document.body || aeFail === document.documentElement || aeFail === dongsRetryBtn || aeFail.isConnected === false)
+          );
+          if (canRefocusFail && typeof dongsRetryBtn.focus === "function") {
             try { dongsRetryBtn.focus({ preventScroll: true }); } catch (_) { try { dongsRetryBtn.focus(); } catch (__) {} }
           }
         }
@@ -4149,8 +4156,9 @@
       if (tooltip) tooltip.hidden = true;
       syncTipDescribedBy(null);
     };
-    const scheduleTipHide = () => {
+    const scheduleTipHide = (delayMs) => {
       cancelTipHide();
+      const d = Number.isFinite(delayMs) ? delayMs : 180;
       tipHideTimer = setTimeout(() => {
         tipHideTimer = null;
         if (tipHoverPopup || tipHoverRegionKb || tipPendingSwitchKb) return;
@@ -4165,7 +4173,7 @@
         tipLastDistToBox = Infinity;
         if (tooltip) tooltip.hidden = true;
         syncTipDescribedBy(null);
-      }, 180);
+      }, d);
     };
     const distToTipBox = (rx, ry) => {
       if (!tipBoxRel) return Infinity;
@@ -4345,20 +4353,34 @@
     const onStageTipMove = (ev) => {
       if (!ev || ev.__reTipMoveHandled) return;
       ev.__reTipMoveHandled = true;
-      if (!tipPendingSwitchKb || !tooltip || tooltip.hidden || tipHoverPopup || !stage) return;
+      if (!tooltip || tooltip.hidden || tipHoverPopup || !stage) return;
       if (!Number.isFinite(ev.clientX) || !Number.isFinite(ev.clientY)) return;
       const rect = stage.getBoundingClientRect();
       const rx = ev.clientX - rect.left;
       const ry = ev.clientY - rect.top;
+      const inCorr = isInTooltipCorridor(rx, ry);
       const curDist = distToTipBox(rx, ry);
-      if (isInTooltipCorridor(rx, ry) && curDist <= tipLastDistToBox + 3) {
-        if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
-        // P1-01 (Round 7): 통로 내부에서 툴팁을 향해 이동하는 동안 시간 상한 없이 전환 타이머 발화 차단!
-        scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 450);
-      } else {
-        tipPendingSwitchPt = [ev.clientX, ev.clientY];
-        if (!isInTooltipCorridor(rx, ry)) {
-          scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 180);
+      if (tipPendingSwitchKb) {
+        if (inCorr && curDist <= tipLastDistToBox + 3) {
+          if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
+          cancelTipHide();
+          // P1-01 (Round 7+8): 통로 내부에서 툴팁을 향해 이동하는 동안 시간 상한 없이 전환 타이머 발화 차단!
+          scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 450);
+        } else {
+          tipPendingSwitchPt = [ev.clientX, ev.clientY];
+          if (!inCorr) {
+            scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 180);
+          }
+        }
+        return;
+      }
+      // P1-01 (Round 8): 인접 지역이 없는 지도 공백 구간(예: 김포시 외곽)을 지나 툴팁으로 이동하는 동안에도 180ms 조기 숨김 차단!
+      if (!tipHoverRegionKb && tipShownByHover) {
+        if (inCorr && curDist <= tipLastDistToBox + 3) {
+          if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
+          scheduleTipHide(450);
+        } else if (!inCorr && tipHideTimer) {
+          scheduleTipHide(180);
         }
       }
     };
@@ -4374,6 +4396,7 @@
     if (stage) {
       stage.addEventListener("mousemove", onStageTipMove);
     }
+    svg.addEventListener("mousemove", onStageTipMove);
     document.addEventListener("keydown", onDocTipEsc);
 
     sortedRegions.forEach((r) => {
@@ -4773,8 +4796,8 @@
     state.mapCleanup = () => {
       if (dragResetTimer) clearTimeout(dragResetTimer);
       if (wheelHintTimer) clearTimeout(wheelHintTimer);
-      cancelTipHide();
-      cancelTipSwitch();
+      // P2 (Round 8): 강제 재렌더링·정리 시 활성 툴팁 숨김 및 aria-describedby 원복까지 완전 초기화!
+      hideTipImmediate();
       state.syncActiveTooltip = null;
       state.hideActiveTooltip = null;
       if (tooltip) {
@@ -4784,6 +4807,7 @@
       if (stage) {
         stage.removeEventListener("mousemove", onStageTipMove);
       }
+      svg.removeEventListener("mousemove", onStageTipMove);
       document.removeEventListener("keydown", onDocTipEsc);
       svg.removeEventListener("pointerdown", onSvgPointerDown);
       window.removeEventListener("pointermove", onWinPointerMove);
@@ -5251,11 +5275,20 @@
     const errBox = document.getElementById("re-map-load-error");
     const errBtn = document.getElementById("re-map-retry-btn");
     const ae = typeof document !== "undefined" ? document.activeElement : null;
+    const mapStillOnRetry = Boolean(
+      !ae ||
+      (typeof document !== "undefined" && (ae === document.body || ae === document.documentElement)) ||
+      (errBtn && ae === errBtn) ||
+      (errBox && ae && (ae === errBox || (typeof errBox.contains === "function" && errBox.contains(ae)))) ||
+      ae.isConnected === false
+    );
     const hadErrFocus = Boolean(
-      state.restoreMapFocusAfterRetry ||
+      (state.restoreMapFocusAfterRetry && mapStillOnRetry) ||
       (errBtn && ae === errBtn) ||
       (errBox && ae && (ae === errBox || (typeof errBox.contains === "function" && errBox.contains(ae))))
     );
+    // P1-04 (WCAG 3.2.2): 지도 재시도 대기 중 다른 컨트롤로 포커스를 옮겼다면 대기 플래그 해제(포커스 탈취 0건)!
+    state.restoreMapFocusAfterRetry = false;
     if (errBox) errBox.remove();
     if (!gRegions) {
       renderMap();
@@ -5268,7 +5301,6 @@
       repaintChoropleth();
     }
     if (hadErrFocus) {
-      state.restoreMapFocusAfterRetry = false;
       const stageEl = document.getElementById("re-map-stage");
       const firstRegion = gRegions ? gRegions.querySelector('path.re-region-path[tabindex="0"]') : null;
       const target = firstRegion || stageEl;
@@ -5293,7 +5325,17 @@
       const mapSvg = document.getElementById("re-map-svg");
       if (mapSvg) {
         if (!state.geo) await ensureGeoLoaded();
-        if (state.geo) mountOrUpdateMap();
+        if (state.geo) {
+          mountOrUpdateMap();
+        } else if (state.restoreMapFocusAfterRetry) {
+          const errBtn = document.getElementById("re-map-retry-btn");
+          const aeNow = typeof document !== "undefined" ? document.activeElement : null;
+          const stillOnRetry = Boolean(!aeNow || aeNow === document.body || aeNow === document.documentElement || (errBtn && aeNow === errBtn) || aeNow.isConnected === false);
+          state.restoreMapFocusAfterRetry = false;
+          if (stillOnRetry && errBtn && typeof errBtn.focus === "function") {
+            try { errBtn.focus({ preventScroll: true }); } catch (_) { try { errBtn.focus(); } catch (__) {} }
+          }
+        }
       }
       return state.regionsReady;
     })().finally(() => {

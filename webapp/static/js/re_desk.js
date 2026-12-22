@@ -271,6 +271,13 @@
 
     let lastSelectedRegionDetail = null;
     let restoreSimFocusAfterRetry = false;
+    const canRestoreSimFocus = (ae, retryBtn) => {
+      if (!ae) return true;
+      if (typeof document !== "undefined" && (ae === document.body || ae === document.documentElement)) return true;
+      if (retryBtn && ae === retryBtn) return true;
+      if (ae.isConnected === false) return true;
+      return false;
+    };
     const focusSimSafely = (el) => {
       if (!el || typeof el.focus !== "function") return false;
       try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) { return false; } }
@@ -418,11 +425,13 @@
       if (matchBox) {
         const curRetryBtn = document.getElementById("sim-match-retry");
         const aeSim = typeof document !== "undefined" ? document.activeElement : null;
+        const simStillOnRetry = canRestoreSimFocus(aeSim, curRetryBtn);
         const hadSimRetryFocus = Boolean(
-          restoreSimFocusAfterRetry ||
-          (curRetryBtn && aeSim === curRetryBtn) ||
-          (aeSim && typeof matchBox.contains === "function" && matchBox.contains(aeSim) && st.regionsError)
+          (restoreSimFocusAfterRetry && simStillOnRetry) ||
+          (curRetryBtn && aeSim === curRetryBtn)
         );
+        // P1-04 (WCAG 3.2.2): 비동기 응답 대기 중 사용자가 다른 입력란으로 이동했다면 대기 플래그 즉시 해제(포커스 탈취 0건)!
+        if (!simStillOnRetry) restoreSimFocusAfterRetry = false;
         if (st.regionsError) {
           matchBox.innerHTML = '<span class="muted" style="font-size:12px;">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="sim-match-retry" style="min-height:26px;padding:2px 10px;font-size:11.5px;">다시 시도</button>';
           const rb = document.getElementById("sim-match-retry");
@@ -703,11 +712,18 @@
 
       const prevRetryBtn = document.getElementById("re-scr-retry");
       const curAe = typeof document !== "undefined" ? document.activeElement : null;
-      const hadScrRetryFocus = Boolean(
-        restoreFocusAfterRetry ||
+      const scrStillOnRetry = Boolean(
+        !curAe ||
+        (typeof document !== "undefined" && (curAe === document.body || curAe === document.documentElement)) ||
         (prevRetryBtn && curAe === prevRetryBtn) ||
-        (prevRetryBtn && curAe && typeof tbody.contains === "function" && tbody.contains(curAe))
+        curAe.isConnected === false
       );
+      const hadScrRetryFocus = Boolean(
+        (restoreFocusAfterRetry && scrStillOnRetry) ||
+        (prevRetryBtn && curAe === prevRetryBtn)
+      );
+      // P1-04 (WCAG 3.2.2): 재시도 대기 중 다른 입력란(예: 검색창 '서' 입력) 이동 시 즉시 플래그 해제 — 입력 중 포커스 탈취 0건!
+      if (!scrStillOnRetry) restoreFocusAfterRetry = false;
 
       if (loadError) {
         if (countEl) countEl.textContent = "불러오기 실패";

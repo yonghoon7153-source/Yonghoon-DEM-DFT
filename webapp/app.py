@@ -1553,6 +1553,8 @@ def _re_sanitize_briefing(b: dict | None) -> dict:
         for k in ("date", "title", "subtitle", "storyline_summary", "sheet_image", "sheet_v", "episode_date")
         if k in raw_comic
     }
+    if isinstance(raw_comic.get("panels"), list):
+        safe_comic["panels"] = [p.strip() for p in raw_comic["panels"] if isinstance(p, str) and p.strip()]
     safe_stories = []
     if isinstance(b.get("stories"), list):
         for st in b["stories"]:

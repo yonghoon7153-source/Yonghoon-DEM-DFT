@@ -3145,9 +3145,12 @@
           else lbZoomBtn.textContent = on ? "🔍 화면 맞춤" : "🔍 확대 보기";
         }
       };
+      var lbDesc = document.getElementById("lightbox-desc");
       var closeLightbox = function () {
         if (lb.hidden) return;
         lb.hidden = true;
+        if (lbImg) lbImg.removeAttribute("aria-describedby");
+        if (lbDesc) lbDesc.textContent = "";
         syncLightboxZoomUi(false);
         setLightboxInert(false);
         if (lbTrigger && typeof lbTrigger.focus === "function") {
@@ -3162,7 +3165,19 @@
         var openLb = function () {
           lbTrigger = img;
           lbImg.src = img.src;
-          lbImg.alt = img.alt;
+          lbImg.alt = img.alt || "";
+          if (lbDesc) {
+            var srcDescId = img.getAttribute("aria-describedby");
+            var srcDescEl = srcDescId ? document.getElementById(srcDescId) : null;
+            var descTxt = (srcDescEl && srcDescEl.textContent) ? srcDescEl.textContent.trim() : (img.alt || "");
+            if (descTxt) {
+              lbDesc.textContent = descTxt;
+              lbImg.setAttribute("aria-describedby", "lightbox-desc");
+            } else {
+              lbDesc.textContent = "";
+              lbImg.removeAttribute("aria-describedby");
+            }
+          }
           syncLightboxZoomUi(false);
           if (lbStage) { lbStage.scrollTop = 0; lbStage.scrollLeft = 0; }
           lb.hidden = false;

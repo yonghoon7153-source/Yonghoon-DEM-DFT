@@ -1336,10 +1336,14 @@ def list_comic_archive(rel_dir: Path | None = None) -> list[dict[str, Any]]:
             stat = (day_dir / sheet_name).stat()
         except OSError:
             continue
+        raw_panels = comic_obj.get("panels")
+        panels_clean = [p.strip() for p in raw_panels if isinstance(p, str) and p.strip()] if isinstance(raw_panels, list) else []
         items.append({
             "date": dt,
             "title": comic_obj.get("title") or b.get("headline") or f"{dt} 수도권 부동산 6컷",
             "subtitle": comic_obj.get("subtitle") or "",
+            "storyline_summary": comic_obj.get("storyline_summary") or "",
+            "panels": panels_clean,
             "sheet_image": f"/re/comics/{dt}/{sheet_name}",
             "sheet_v": str(int(stat.st_mtime)),
         })
@@ -1375,6 +1379,10 @@ def build_briefing_view(base: dict[str, Any], *, rel_dir: Path | None = None) ->
         comic["sheet_v"] = matched["sheet_v"]
         comic.setdefault("title", matched["title"])
         comic.setdefault("subtitle", matched["subtitle"])
+        if not comic.get("storyline_summary") and matched.get("storyline_summary"):
+            comic["storyline_summary"] = matched["storyline_summary"]
+        if not comic.get("panels") and matched.get("panels"):
+            comic["panels"] = list(matched["panels"])
     else:
         comic.pop("sheet_image", None)
         comic.pop("sheet_v", None)
@@ -1455,6 +1463,10 @@ def load_briefing(target_date: str | None = None, rel_dir: Path | None = None) -
             comic["sheet_v"] = matched["sheet_v"]
             comic.setdefault("title", matched["title"])
             comic.setdefault("subtitle", matched["subtitle"])
+            if not comic.get("storyline_summary") and matched.get("storyline_summary"):
+                comic["storyline_summary"] = matched["storyline_summary"]
+            if not comic.get("panels") and matched.get("panels"):
+                comic["panels"] = list(matched["panels"])
         else:
             comic.pop("sheet_image", None)
             comic.pop("sheet_v", None)

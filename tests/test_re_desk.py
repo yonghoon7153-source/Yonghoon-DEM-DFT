@@ -2702,6 +2702,28 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       );
       const retryCounts = listenerTuple(e503);
 
+      // P1-04 (Round 8 WCAG 3.2.2): 지도 재시도 대기 중 사용자가 다른 컨트롤(#re-map-search)로 이동하면 포커스 탈취 0건!
+      let resolveDelayedGeo = null;
+      let delayedGeoCalls = 0;
+      const e503Hijack = runEnv({
+        viewW: 1366,
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          delayedGeoCalls++;
+          if (delayedGeoCalls === 1) return { ok: false, status: 503 };
+          await new Promise(r => { resolveDelayedGeo = r; });
+          return { ok: true, status: 200, json: async () => geoMain };
+        },
+      });
+      await new Promise(r=>setTimeout(r,25));
+      const hMapBtn = e503Hijack.doc.getElementById("re-map-retry-btn");
+      if (hMapBtn) { hMapBtn.focus(); hMapBtn.dispatch("click"); }
+      await new Promise(r=>setTimeout(r,10));
+      e503Hijack.si.focus();
+      if (resolveDelayedGeo) resolveDelayedGeo();
+      await new Promise(r=>setTimeout(r,25));
+      const p104MapNoHijack = Boolean(hMapBtn && !e503Hijack.doc.getElementById("re-map-load-error") && e503Hijack.doc.activeElement === e503Hijack.si);
+
       // 2) P1-06: ALL 579/579 unique display names rank #1!
       const allNames = new Set();
       for (const r of regionsIdx.items) allNames.add(r.name);
@@ -2978,7 +3000,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       );
 
       // P1-01 (Round 7 WCAG 1.4.13 변이 검출): 360px 용산구 느린 사선 경로(160ms/px·2400ms & 120ms/px·동작구→영등포구 3000ms) + 통로 밖 체류 전환!
-      let tipCorridorSlowDiag = false, tipCorridorMultiRegion = false, tipOutsideSwitched = false;
+      let tipCorridorSlowDiag = false, tipCorridorMultiRegion = false, tipOutsideSwitched = false, tipWhitespacePreserved = false, mapCleanupClearedTip = false;
       {
         let nowMs = 1000, nextTid = 1;
         const tq = new Map();
@@ -3028,7 +3050,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         cDocRef = cDoc;
         const cWin={ innerWidth:360, innerHeight:800, location:{search:""}, addEventListener:(t,f)=>{if(!cWinL.has(t))cWinL.set(t,new Set());cWinL.get(t).add(f);}, removeEventListener(){}, dispatchEvent(){}, matchMedia:()=>({matches:true,addEventListener(){}}) };
         const cFetch=async(u)=>{ if(u.includes("capital_re.json")) return {ok:true,status:200,json:async()=>geoMain}; if(u.includes("/api/re/regions.json")) return {ok:true,status:200,json:async()=>regionsIdx}; return {ok:false,status:404}; };
-        vm.runInNewContext(mapSrc, { window:cWin, document:cDoc, fetch:cFetch, console, CustomEvent:class{}, AbortController, URLSearchParams, Map, Set, Number, Math, String, Array, Object, Boolean, Error, Int32Array, Date:FakeDate, MutationObserver:class{observe(){}}, ResizeObserver:class{observe(){}}, setTimeout:fakeSetTimeout, clearTimeout:fakeClearTimeout });
+        vm.runInNewContext(mapSrc, { window:cWin, document:cDoc, fetch:cFetch, console, CustomEvent:class{}, AbortController, URLSearchParams, Map, Set, Number, Math, String, Array, Object, Boolean, Error, Int32Array, Date:FakeDate, MutationObserver:class{observe(){}disconnect(){}}, ResizeObserver:class{observe(){}disconnect(){}}, setTimeout:fakeSetTimeout, clearTimeout:fakeClearTimeout });
         await new Promise(r=>setTimeout(r,20));
         const ysC = cSvg.querySelector('path[data-kb="1117000000"]');
         const djC = cSvg.querySelector('path[data-kb="1159000000"]');
@@ -3071,8 +3093,27 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         djC.dispatch("mouseenter", { clientX: 158, clientY: 40 });
         advanceMs(220);
         tipOutsideSwitched = !cTip.hidden && cTip.innerHTML.includes("동작구");
+        cTip.dispatch("mouseleave"); djC.dispatch("mouseleave"); advanceMs(220);
+        // Path D (Round 8): 김포시(4157000000) 공백 구간 통과 (48,156)->(50,171) 50ms/px — 350ms 공백 진입 후 530ms 숨김 없이 750ms 툴팁 도착 유지!
+        const gpC = cSvg.querySelector('path[data-kb="4157000000"]');
+        gpC.dispatch("mouseenter", { clientX: 48, clientY: 156 });
+        cTip.style.left = "50.00px"; cTip.style.top = "171.00px";
+        // Simulate real pointer moving down across Gimpo edge (0..350ms) then empty whitespace (350..750ms) toward tooltip at top=171
+        gpC.dispatch("mouseleave", { clientX: 48, clientY: 156 });
+        advanceMs(50);
+        for (let step = 1; step <= 14; step++) {
+          cSvg.dispatch("mousemove", { clientX: 48 + (step * 2) / 15, clientY: 156 + step });
+          advanceMs(50);
+        }
+        cTip.dispatch("mouseenter");
+        advanceMs(300);
+        tipWhitespacePreserved = !cTip.hidden && cTip.innerHTML.includes("김포시");
+        // P2 (Round 8): mapCleanup() 실행 시 활성 툴팁 숨김 및 aria-describedby 원복까지 완전 초기화!
+        const gpDescBefore = gpC.getAttribute("aria-describedby");
+        cWin.__RE_STATE.mapCleanup();
+        mapCleanupClearedTip = cTip.hidden === true && gpDescBefore === "re-map-tooltip" && gpC.getAttribute("aria-describedby") === "re-reg-desc-4157000000";
       }
-      const tipCorridorPreserved = tipCorridorSlowDiag && tipCorridorMultiRegion && tipOutsideSwitched;
+      const tipCorridorPreserved = tipCorridorSlowDiag && tipCorridorMultiRegion && tipOutsideSwitched && tipWhitespacePreserved;
 
       // P1-02 + P2-05 (Round 5+6+7): 360px 광운대역→광주시(258x172) + 32px 기본글꼴+큰글자(443px 높이) maxHeight<=418px 클램핑!
       e360.si.value = "광운대역"; e360.si.dispatch("input");
@@ -3084,13 +3125,15 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const tipTop360 = parseFloat(e360.tip.style.top || "999");
       const tipLeft360 = parseFloat(e360.tip.style.left || "999");
       const tipClampedInStage360 = !e360.tip.hidden && e360.tip.innerHTML.includes("광주시") && tipTop360 >= 6 && (tipTop360 + 172) <= 430 - 5.5 && tipLeft360 >= 6 && (tipLeft360 + 258) <= 334 - 5.5;
-      // P2-05: 수원시 권선구 443px 초고확대 툴팁도 style.maxHeight<=418 + CSS overflow-y:auto로 스테이지 내부 구속!
+      // P2-05 + P2-04 (Round 8): 단일 .re-map-tooltip { ... } 블록 내부에서만 max-height/overflow-y/box-sizing 엄격 검증(타 규칙 교차 탐색 차단)!
       const swPath = e360.svg.querySelector('path[data-kb="4111300000"]');
       e360.tip._tipW = 258; e360.tip._tipH = 443;
       if (swPath) swPath.dispatch("focus");
       const p205MaxH = parseFloat(e360.tip.style.maxHeight || "999");
       const p205Top = parseFloat(e360.tip.style.top || "999");
-      const p205CssScroll = /re-map-tooltip[\s\S]*?max-height:\s*calc\(100%\s*-\s*12px\)[\s\S]*?overflow-y:\s*auto/.test(cssSrc);
+      const tipRuleMatch = cssSrc.match(/(?:^|\n)\.re-map-tooltip\s*\{([^}]*)\}/);
+      const tipRuleBody = tipRuleMatch ? tipRuleMatch[1] : "";
+      const p205CssScroll = /max-height\s*:\s*calc\(100%\s*-\s*12px\)/.test(tipRuleBody) && /overflow-y\s*:\s*auto/.test(tipRuleBody) && /box-sizing\s*:\s*border-box/.test(tipRuleBody);
       const p205OverflowGuarded = !e360.tip.hidden && p205MaxH <= 418 && p205Top >= 6 && (p205Top + p205MaxH) <= 430 - 5.5 && p205CssScroll;
       e360.tip._tipW = 224; e360.tip._tipH = 112;
 
@@ -3138,7 +3181,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         p209Ok[mode] = (calls === 2 && sawReload && before === 0 && afterRetry === 22 && tabFound && selectedChanged && afterTab === 22);
       }
 
-      // P2-01 (Round 6+7): 정상 구(강남구) + 면적 0 퇴화 폴리곤 구(서초구) 혼합 응답에서 손상 구 캐시 유입 0건 + 서초구 열기/재시도 복구!
+      // P2-01 (Round 6+7+8): 정상 구(강남구) + 미세 면적(9.9995e-10 deg², 부동소수점 오차 취약) 퇴화 폴리곤 구(서초구) 혼합 응답 차단 + 복구!
       let mixedCalls = 0, mixedReloadSeen = false;
       const emMix = runEnv({
         fetch: async (u, init) => {
@@ -3151,7 +3194,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
               json: async () => ({
                 by_gu: {
                   "1168000000": seoulDongs.by_gu["1168000000"],
-                  "1165000000": [{ name: "방배4동", polys: [[[126.99, 37.49], [126.99, 37.49], [126.99, 37.49], [126.99, 37.49]]] }],
+                  "1165000000": [{ name: "방배4동", polys: [[[126.99, 37.49], [126.99 + 5e-5, 37.49], [126.99 + 5e-5, 37.49 + 5e-5], [126.99, 37.49 + 5e-5], [126.99, 37.49]]] }],
                 },
               }),
             };
@@ -3169,6 +3212,28 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       if (mixRetryBtn) { mixRetryBtn.dispatch("click"); await new Promise(r => setTimeout(r, 25)); }
       const mixScAfter = emMix.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
       const p201MixedClean = Boolean(mixGnOk && mixScNotCached && mixScBefore === 0 && mixRetryBtn && mixedCalls === 3 && mixedReloadSeen && mixScAfter === 18);
+
+      // P1-04 (Round 8): 동 경계 재시도 대기 중 다른 컨트롤(#re-drawer-close)로 포커스를 옮겼을 때 성공·재실패 모두 포커스 탈취 0건!
+      let resolveDongDelay = null, dongDelayCalls = 0;
+      const emDongH = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("seoul_dongs.json")) return undefined;
+          dongDelayCalls++;
+          if (dongDelayCalls === 1) return { ok: false, status: 503 };
+          await new Promise(r => { resolveDongDelay = r; });
+          return { ok: true, status: 200, json: async () => seoulDongs };
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emDongH.win.openReRegionDrawer("1168000000", null, null, null);
+      const dHBtn = emDongH.doc.getElementById("re-dongs-retry-btn");
+      const dHClose = emDongH.doc.getElementById("re-drawer-close");
+      if (dHBtn) { dHBtn.focus(); dHBtn.dispatch("click"); }
+      await new Promise(r => setTimeout(r, 10));
+      if (dHClose) dHClose.focus();
+      if (resolveDongDelay) resolveDongDelay();
+      await new Promise(r => setTimeout(r, 25));
+      const p104DongNoHijack = Boolean(dHBtn && dHClose && emDongH.doc.activeElement === dHClose);
 
       // 7) P2-14: initial SSR click while regions.json is pending (both orders -> 1 idx, 1 det, 0 errors!)
       const p214Ok = {};
@@ -3229,12 +3294,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const lbClose = mk("button", "lightbox-close");
         const lbStage = mk("div", "lightbox-stage"); lbStage.setAttribute("tabindex", "0");
         const lbImg = mk("img", "lightbox-img"); lbStage.appendChild(lbImg);
-        lb.appendChild(lbZoom); lb.appendChild(lbClose); lb.appendChild(lbStage);
-        const comicImg = mk("img"); comicImg._c.add("zoomable-comic"); comicImg.src = "/static/kr.png"; comicImg.alt = "test";
-        lbBody.appendChild(comicImg); lbBody.appendChild(lb);
+        const lbDesc = mk("div", "lightbox-desc");
+        lb.appendChild(lbZoom); lb.appendChild(lbClose); lb.appendChild(lbStage); lb.appendChild(lbDesc);
+        const comicDesc = mk("details", "re-comic-transcript"); comicDesc.textContent = "현금 4억·연봉 1억·한도 5.8억·예산 9.5억 6컷 대사";
+        const comicImg = mk("img"); comicImg._c.add("zoomable-comic"); comicImg.src = "/static/kr.png"; comicImg.alt = "test alt 5.8억"; comicImg.setAttribute("aria-describedby", "re-comic-transcript");
+        lbBody.appendChild(comicImg); lbBody.appendChild(comicDesc); lbBody.appendChild(lb);
         const lbDoc = {
           readyState: "complete", documentElement: lbRoot, body: lbBody, activeElement: lbBody,
-          getElementById: id => [lb, lbZoom, lbClose, lbStage, lbImg].find(x => x.id === id) || null,
+          getElementById: id => [lb, lbZoom, lbClose, lbStage, lbImg, lbDesc, comicDesc].find(x => x.id === id) || null,
           querySelectorAll: s => s.includes(".zoomable-comic") ? [comicImg] : [],
           querySelector: () => null,
           addEventListener: (t, f) => { if (!lbL.has(t)) lbL.set(t, new Set()); lbL.get(t).add(f); },
@@ -3257,9 +3324,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const w1728 = parseInt(lbImg.style.width, 10);
         lbZoomOk = (w832 > 1040 && w1728 >= 1728 && lblAfter === "화면 맞춤" && lbZoom.getAttribute("aria-label") === null);
         fireDocKey("ArrowDown"); fireDocKey("PageDown");
-        lbScrollOk = lbStage.scrollTop >= 440;
+        lbScrollOk = lbStage.scrollTop >= 440 && lbImg.getAttribute("aria-describedby") === "lightbox-desc" && lbDesc.textContent.includes("5.8억");
         fireDocKey("Escape");
-        lbEscOk = lb.hidden && lbDoc.activeElement === comicImg;
+        lbEscOk = lb.hidden && lbDoc.activeElement === comicImg && lbImg.getAttribute("aria-describedby") === null;
       }
 
       // 실제 re_desk.js 스크리너 VM 실행: 67/67 aria-label + 모바일/데스크톱 리사이즈 6정렬 버튼 tabindex 실동작 검증!
@@ -3453,12 +3520,44 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const simRb = rd2.rById["sim-match-retry"];
         if (simRb) { simRb.focus(); simRb.dispatch("click"); }
         const simRetryFocusOk = Boolean(simRb && rd2.rDoc.activeElement && rd2.rDoc.activeElement !== simRb && (rd2.rMatch.contains(rd2.rDoc.activeElement) || rd2.rDoc.activeElement === rd2.rById["sim-apply-map"]));
+        // P1-04 (Round 8 WCAG 3.2.2): 비동기 응답 대기 중 다른 입력란(#re-f-q '서' 입력 / #sim-cash 입력) 이동 시 포커스 탈취 0건!
+        const mkAsyncRetryDesk = () => {
+          const a = mkRetryDesk();
+          let finishFn = null;
+          a.rWin.retryLoadReRegions = () => { finishFn = () => { a.rWin.__RE_STATE.regionsError = false; a.rWin.__RE_STATE.regionsReady = true; a.rWin.__RE_STATE.regionsList = regionsIdx.items; }; };
+          return { ...a, finish: (ok) => { if (ok && finishFn) finishFn(); } };
+        };
+        const rdH1 = mkRetryDesk();
+        let pendingScr = null;
+        rdH1.rWin.retryLoadReRegions = () => { pendingScr = () => { rdH1.rWin.__RE_STATE.regionsError = false; rdH1.rWin.__RE_STATE.regionsReady = true; rdH1.rWin.__RE_STATE.regionsList = regionsIdx.items; }; };
+        const sRbH = rdH1.rById["re-scr-retry"];
+        if (sRbH) { sRbH.focus(); sRbH.dispatch("click"); }
+        // 응답 대기 중 검색창에 '서' 입력!
+        rdH1.rById["re-f-q"].focus();
+        rdH1.rById["re-f-q"].value = "서";
+        rdH1.rById["re-f-q"].dispatch("input");
+        const scrNoHijackOnInput = rdH1.rDoc.activeElement === rdH1.rById["re-f-q"];
+        if (pendingScr) pendingScr();
+        rdH1.rById["re-f-q"].dispatch("input");
+        const scrNoHijackAfterResolve = rdH1.rDoc.activeElement === rdH1.rById["re-f-q"];
+        const rdH2 = mkRetryDesk();
+        let pendingSim = null;
+        rdH2.rWin.retryLoadReRegions = () => { pendingSim = () => { rdH2.rWin.__RE_STATE.regionsError = false; rdH2.rWin.__RE_STATE.regionsReady = true; rdH2.rWin.__RE_STATE.regionsList = regionsIdx.items; }; };
+        const simRbH = rdH2.rById["sim-match-retry"];
+        if (simRbH) { simRbH.focus(); simRbH.dispatch("click"); }
+        rdH2.rById["sim-cash"].focus();
+        rdH2.rById["sim-cash"].value = "5.0";
+        rdH2.rById["sim-cash"].dispatch("input");
+        const simNoHijackOnInput = rdH2.rDoc.activeElement === rdH2.rById["sim-cash"];
+        if (pendingSim) pendingSim();
+        rdH2.rById["sim-cash"].dispatch("input");
+        const simNoHijackAfterResolve = rdH2.rDoc.activeElement === rdH2.rById["sim-cash"];
 
-        return { n01Ok: mob360 && mob640 && desk641 && desk1366 && all6SortMigrated && all7AdvMigrated && moreMigratedOnDesktop && resetMigratedToQ, all67HaveReg, scrRetryFocusOk, simRetryFocusOk };
+        return { n01Ok: mob360 && mob640 && desk641 && desk1366 && all6SortMigrated && all7AdvMigrated && moreMigratedOnDesktop && resetMigratedToQ, all67HaveReg, scrRetryFocusOk, simRetryFocusOk, p104DeskNoHijack: scrNoHijackOnInput && scrNoHijackAfterResolve && simNoHijackOnInput && simNoHijackAfterResolve };
       })();
 
       console.log(JSON.stringify({
-        initCounts, retryCounts, p104MapRetryFocus,
+        initCounts, retryCounts, p104MapRetryFocus, p104MapNoHijack, p104DongNoHijack, mapCleanupClearedTip,
         totalUniqueNames: allNames.size, exact579Ok,
         danglingAfterZzzz, imeBlocked,
         mainPanBtnMoved, tipShownHover, tipStationaryOnMove, tipPersistedOnTipHover, tipDismissedEsc, tipShownFocus, tipKeptWhileFocused, tipReclampedOnResize, tipReclampedOnFont, tipCorridorPreserved, tipClampedInStage360, p205OverflowGuarded, all67Described, tipHasRole, tipDescribedActive, tipDescribedRestored,
@@ -3467,7 +3566,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         mmArrowMoved, mmPanBtnMoved, p2dOk, p101FocusVisible, p104DongRetryFocus,
         p209Ok, p201MixedClean, p214Ok,
         lbTabOk, lbScrollOk, lbZoomOk, lbEscOk,
-        n01Ok: scrRowsHtml.n01Ok, n04All67Ok: scrRowsHtml.all67HaveReg, p104ScrRetryFocus: scrRowsHtml.scrRetryFocusOk, p104SimRetryFocus: scrRowsHtml.simRetryFocusOk,
+        n01Ok: scrRowsHtml.n01Ok, n04All67Ok: scrRowsHtml.all67HaveReg, p104ScrRetryFocus: scrRowsHtml.scrRetryFocusOk, p104SimRetryFocus: scrRowsHtml.simRetryFocusOk, p104DeskNoHijack: scrRowsHtml.p104DeskNoHijack,
       }));
     })();
     """
@@ -3478,6 +3577,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert res["retryCounts"] == [1, 1, 1, 1, 1]
     assert res["p104MapRetryFocus"] is True and res["p104DongRetryFocus"] is True
     assert res["p104ScrRetryFocus"] is True and res["p104SimRetryFocus"] is True
+    assert res["p104MapNoHijack"] is True and res["p104DongNoHijack"] is True and res["p104DeskNoHijack"] is True
+    assert res["mapCleanupClearedTip"] is True
     assert res["totalUniqueNames"] == 579 and res["exact579Ok"] == 579
     assert res["danglingAfterZzzz"] is None
     assert res["imeBlocked"] is True
@@ -3521,3 +3622,15 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert res["p214Ok"] == {"indexFirst": True, "detailFirst": True}
     assert res["lbTabOk"] is True and res["lbScrollOk"] is True and res["lbZoomOk"] is True and res["lbEscOk"] is True
     assert res["n01Ok"] is True and res["n04All67Ok"] is True
+
+    # Round 8 (WCAG 1.1.1 & 320px layout): /re/comic/2026-12-21/ 6컷 웹툰 동등 대체 텍스트(alt + #re-comic-transcript) 및 320px 무넘침 grid 확인!
+    client = web_app.app.test_client()
+    r_c21 = client.get("/re/comic/2026-12-21/")
+    assert r_c21.status_code == 200
+    c21_html = r_c21.get_data(as_text=True)
+    assert 'aria-describedby="re-comic-transcript"' in c21_html
+    assert 'id="re-comic-transcript"' in c21_html
+    assert 'id="lightbox-desc"' in c21_html
+    for kw in ("현금 4억", "연봉 1억", "5.8억", "9.5억"):
+        assert kw in c21_html, f"6컷 만화 동등 대체 텍스트에 핵심 수치 누락: {kw}"
+    assert "minmax(320px" not in c21_html and "minmax(min(320px,100%),1fr)" in c21_html

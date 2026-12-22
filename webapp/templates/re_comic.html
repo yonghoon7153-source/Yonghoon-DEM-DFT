@@ -37,8 +37,24 @@
     {% endif %}
   </div>
   {% if comic.sheet_image %}
+  {% set comic_alt_full = (comic.title or '오늘의 부동산 6컷 만화') ~ ((' — ' ~ comic.storyline_summary) if comic.storyline_summary else '') ~ ((' | ' ~ (comic.panels | join(' / '))) if comic.panels else '') %}
   <div style="max-width:760px;margin:0 auto;">
-    <img src="{{ comic.sheet_image }}?v={{ comic.sheet_v or asset_version }}" alt="{{ comic.title or '오늘의 부동산 6컷 만화' }}" class="comic-sheet-img" data-lightbox style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;display:block;">
+    <img src="{{ comic.sheet_image }}?v={{ comic.sheet_v or asset_version }}" alt="{{ comic_alt_full }}"{% if comic.panels or comic.storyline_summary %} aria-describedby="re-comic-transcript"{% endif %} class="comic-sheet-img" data-lightbox style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;display:block;">
+    {% if comic.panels or comic.storyline_summary %}
+    <details id="re-comic-transcript" class="re-comic-transcript" style="margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface-2);">
+      <summary style="cursor:pointer;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);">📝 6컷 만화 대사 전문 보기 (접근성 텍스트 대안)</summary>
+      {% if comic.storyline_summary %}
+      <p style="margin:8px 0 6px;font-size:var(--fs-xs);line-height:1.5;color:var(--ink-2);">{{ comic.storyline_summary }}</p>
+      {% endif %}
+      {% if comic.panels %}
+      <ol style="margin:6px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:var(--fs-xs);line-height:1.5;">
+        {% for pl in comic.panels %}
+        <li>{{ pl }}</li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </details>
+    {% endif %}
   </div>
   {% else %}
   <div class="muted" style="padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px;">
@@ -80,7 +96,7 @@
 {# ── 2단 매거진 부동산 스토리 TOP 5 ── #}
 <section style="margin-bottom:20px;" aria-label="오늘의 부동산 스토리 TOP 5">
   <h2 style="margin:0 0 12px;font-size:1.18rem;">📖 오늘의 부동산 스토리 TOP 5</h2>
-  <div class="story-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+  <div class="story-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;">
     {% for st in briefing.stories %}
     <article class="re-panel" style="display:flex;flex-direction:column;gap:9px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
