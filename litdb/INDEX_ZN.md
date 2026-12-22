@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 15편 · 생성 2026-12-22
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 19편 · 생성 2026-12-22
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
@@ -16,7 +16,7 @@
 | `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` | Skin-like quasi-solid-state electrolytes for spontaneous zinc-ion dehydration toward ultra-stable zinc–iodine batteries — Cao et al. (Energy & Environmental Science, 2025) | mixed | 2026-12-21 | 🖼 68 |
 | `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` | Enhanced lifetime of the zinc–iodine batteries using hydrocarbon cation-exchange polymer-protected zinc anodes — Wei, Schibli, Chen, Holdcroft (Energy Advances 2022) | mixed | 2026-12-21 | 🖼 39 |
 
-## 폴리요오드 · 요오드종 흡착 · 투과 (8편)
+## 폴리요오드 · 요오드종 흡착 · 투과 (9편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -26,16 +26,20 @@
 | `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | 상전환 (phase inversion) 으로 만든 1.5 mm 자립 후막 활성탄 양극 (PES–PVP 바인더) + ZnI₂ 전해질 — 양극에 I₂ 를 미리 넣지 않는 Zn–I₂ 전지: 7.5 mAh cm⁻² · 1000 사이클 (38 mA cm⁻²) · −20 °C 에서 7.5 mAh cm⁻² · 3000 사이클 · ≈1 | exp (상전환 phase-inversion 습식 전극 제조 · PES–PVP binder · slurry  | 2026-10-27 | 🖼 44 |
 | `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` | Electrostatic Confinement of Polyiodides by Cationic Biomass-Binder Toward High-Performance and Sustainable Aqueous Zinc–Iodine Batteries — Wei, Zhang, Liu, Liang, Hou, Du, Huang,  | mixed · exp + 분자 DFT (기체상 덩어리 · Gaussian16 · ESP · 흡착 에너지 ·  | 2026-12-21 | 🖼 52 |
 | `yang2020_mof_ionic_sieve_membrane_zn_iodide` | A Metal–Organic Framework as a Multifunctional Ionic Sieve Membrane for Long-Life Aqueous Zinc–Iodide Batteries — Yang (Huijun), Qiao (Yu · 교신), Chang (Zhi), Deng (Han), He (Ping), | exp | 2026-12-22 | 🖼 47 |
+| `yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2` | Ionic Selective Separator Design Enables Long-Life Zinc–Iodine Batteries via Synergistic Anode Stabilization and Polyiodide Shuttle Suppression — Yang (Peng), Zhang (Kai), Liu (Shi | mixed | 2026-12-22 | 🖼 66 |
 | `zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2` | EDTA-Functionalized Metal-Organic Framework With Synergistic Adsorption and Facilitated Iodine Conversion for High-Performance Zinc-Iodine Batteries — Zhang (Yifan), Feng, Luo, Wan | mixed | 2026-12-22 | 🖼 66 |
 | `zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2` | Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc–Iodine Batteries — Zhu, Guan, Zhang, … Ma, Sun (Small 2025) | mixed | 2026-12-21 | 🖼 45 |
 
-## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (3편)
+## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (6편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `arif2026_mof_zn_halogen_battery_review` | 금속-유기 골격체 (MOF) 를 Zn–할로겐 전지에 쓰는 법 리뷰 — 양극 호스트 · Zn 음극 보호 · 분리막 세 자리 + 특성 분석 · DFT 요약 — Arif, Yan, Mansoor, … Najam (교신), Nazir (교신), Zai (교신), Shah (교신) (Nano-Micro Lett. 2026 · Re | review | 2026-12-22 | 🖼 72 |
 | `cho2026_eipc_zn_anode_azib` | Cho 2026 (Energy Storage Materials 89 (2026) 105186, DOI 10.1016/j.ensm.2026.105186) — 전자-이온 폴리머 복합막(EIPC=GO+PAA) + PCET 반응으로 Zn 음극 안정화 (수계 Zn-ion, AZIB) | mixed | 2026-07-28 | — |
 | `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` | 3D Interconnected Zn-Ion Pathways Through Anionic Nanochannels Surrounding Bacterial Cellulose Nanofibers by Repetitive Interfacial Assembly for Aqueous Zn-Ion Battery Separators — | mixed | 2026-12-21 | 🖼 53 |
+| `hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode` | Self-assembled polyelectrolytes with ion-separation accelerating channels for highly stable Zn-ion batteries — Hu (Xueying) et al. (Nat. Commun. 2025 · 16 · 2316) — Zn 박에 양이온 고분자 P | mixed | 2026-12-22 | 🖼 57 |
+| `li2025_paa_functionalized_glass_fiber_separator_zn_anode` | Enhanced reversibility and electrochemical stability of Zn anode in aqueous zinc-ion batteries utilizing zincophilic polyacrylic acid-functionalized glass fiber separators — Li (Su | exp | 2026-12-22 | 🖼 54 |
+| `li2025_paa_modified_zn_anode_002_facet` | Bi-Functional Interfacial Modification Enables Highly-Exposed Zn(002) Crystal Facet Towards Durable Zn Metal Batteries — Li (Jingyi) · Zeng (Li) (공동 1저자), Luo (Dan), Du (Dayue), Yu | mixed | 2026-12-22 | 🖼 29 |
 
 ## 기타 (2편)
 

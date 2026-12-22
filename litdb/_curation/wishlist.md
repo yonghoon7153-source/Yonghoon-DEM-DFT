@@ -848,3 +848,12 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣 · 12-22] C.-Y. Liu, Y.-D. Wang, H. Liu, Q. Chen, X. Jiang et al., Channel engineering strategy of precisely modified MOF/nanofiber composite separator for advanced aqueous zinc ion batteries. Compos. Part B Eng. 272, 111227 (2024) — MOF + 나노섬유 복합 분리막 (ref 145) · 없음
 - [듀엣 · 12-22] W. W. Rudolph, M. H. Brooker, P. R. Tremaine, J. Solution Chem. 1999, 28, 621 — Zn–OH₂ ≈390 · Zn–OSO₃ ≈260 cm⁻¹ 배정과 ZnSO₄ 이온쌍의 출처 (① 곁 눈금 · 첫 검증 잡의 진동 대조) · 없음
 - [듀엣 · 12-22] W. W. Rudolph, C. C. Pye, Phys. Chem. Chem. Phys. 1999, 1, 4583 — 같은 띠 배정 · 첫 검증 잡 대조 후보 · 없음
+- [듀엣 · 12-22] Y. Song, P. Ruan, C. Mao, Y. Chang, L. Wang, L. Dai, P. Zhou, B. Lu, J. Zhou, Z. He, Nano Micro Lett. 2022, 14, 218 — UiO-66 코팅 유리섬유 분리막 (Zr-MOF 의 Zn 전착 · 카복실기 없는 쪽 기준) · 없음
+- [듀엣 · 12-22] X. Ge, W. Zhang, F. Song, B. Xie, J. Li, J. Wang, X. Wang, J. Zhao, G. Cui, Adv. Funct. Mater. 2022, 32, 2200429 — CNF-SO₃Zn 분리막 (음이온 작용기 · 셀룰로스 기재로 보임 · 확인 필요) · 없음
+- [듀엣 · 12-22] Cai, X. et al. Polymer coating with balanced coordination strength and ion conductivity for dendrite‐free zinc anode. Adv. Mater. 36, 2307727 (2024) — 고분자 배위 세기와 전도의 균형 (① 해석) — 없음
+- [듀엣 · 12-22] (낮음) Dong, H. et al. Bio‐inspired polyanionic electrolytes for highly stable zinc‐ion batteries. Angew. Chem. 135, e202311268 (2023) — 같은 그룹의 음이온 고분자 — 없음
+- [듀엣 · 12-22] (낮음) Yao, R. et al. A versatile cation additive enabled highly reversible zinc metal anode. Adv. Energy Mater. 12, 2102780 (2022) — 확산 장벽 ↔ 2D 확산 논리의 출처 — 없음
+- [듀엣 · 12-22] Shen F, H Du, H Qin, et al. (2024) Mediating triple ions migration behavior via a fluorinated separator interface toward highly reversible aqueous Zn batteries. Small 20: 2305119. doi 10.1002/smll.202305119 — PVDF 를 입힌 유리섬유 (PVDF ↔ PAA 비교의 PVDF 쪽 · Zn-14 표 S3 이 인용) · 없음
+- [듀엣 · 12-22] Roy K, Rana A, Ghosh TK et al (2024) How solvation energetics dampen the hydrogen evolution reaction to maximize zinc anode stability. Adv Energy Mater 14:2303998. doi 10.1002/aenm.202303998 — 용매화 에너지와 수소 발생 (계획 §2 ②) · 없음
+- [듀엣 · 12-22] F. Tao, Y. Liu, X. Ren, J. Wang, Y. Zhou, Y. Miao, F. Ren, S. Wei, J. Ma, J. Energy Chem. 2022, 66, 397–412 — Zn 위 고분자 막의 COO⁻ 띠 배정 출처 (분광) · 없음
+- [듀엣 · 12-22] L. Chen, F. Liu, Y. Dong, Y. Pei, X. Wang, X. Wu, X. Zheng, W. He, B. Long, J. Storage Mater. 2024, 87, 111529 — 산으로 Zn (100) · (101) 을 골라 녹이는 앞선 예 · 없음

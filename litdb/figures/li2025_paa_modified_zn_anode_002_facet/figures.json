@@ -1,0 +1,682 @@
+{
+ "slug": "li2025_paa_modified_zn_anode_002_facet",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+  "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Dissolution energy for Zn atom stripping from (a) Zn(002), (b) Zn(100) and (c) Zn(101) crystal facets; (d) Schematic illustration of the preparation process of Zn-PAA electrode; SEM images of (e) Bare Zn and (f) PAA–Zn electrode; inset: digital pictures of corresponding electrodes. (g) Elements distribution in the cross-section of Zn-PAA electrode; (h) XRD patterns of Zn electrodes under different reaction time with PAA.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    64.0,
+    552.0,
+    552.0
+   ],
+   "w": 2117,
+   "h": 2034,
+   "dpi": 300,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "blank": 0.661,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 머리줄 · 오른쪽 내려받기 글이 섞이고 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) FTIR spectra of Zn-PAA and PAA; (b) High-resolution XPS spectra of Zn 2p of the Bare Zn and Zn-PAA electrodes; (c) Chronoamperometry curves of Bare Zn and Zn-PAA electrodes; (d) Nyquist plots of Zn-PAA//Zn-PAA cell before and after polarization and (e) the corresponding I-t curve; (f) Hydrogen revolution reaction curves of Bare Zn and Zn-PAA electrodes; Snapshots of the MD simulation and corresponding radial distribution functions of (g, h) bare Zn and (i, j) PAA–Zn electrode. (k) Linear polarization curves of Bare Zn and Zn-PAA electrodes; (l) The voltage profiles of the Cu//Zn half-cells and (m) corresponding Coulombic efficiencies at a current density of 1 mA cm⁻² and a capacity of 1 mAh cm⁻².",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    64.0,
+    552.0,
+    538.0
+   ],
+   "w": 2117,
+   "h": 1976,
+   "dpi": 300,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "blank": 0.861,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 머리줄 · 오른쪽 내려받기 글이 섞이고 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. In situ optical microscopy observation of the Zn deposition behavior within (a) Bare Zn electrode and (b) Zn-PAA electrode under a current of 10 mA cm⁻². (c) Cycling performance of Zn-PAA//Zn-PAA and Bare Zn//Bare Zn symmetrical cells at 1 mA cm⁻² and 1 mAh cm⁻²; (d) Rate performance of Zn- PAA//Zn-PAA and Bare Zn//Bare Zn symmetrical cells under a limited capacity of 1 mAh cm⁻²; (e) Cycling performance of Zn-PAA//Zn-PAA with a DOD of 60%.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    64.0,
+    552.0,
+    472.0
+   ],
+   "w": 2117,
+   "h": 1701,
+   "dpi": 300,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "blank": 0.756,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 머리줄 · 오른쪽 내려받기 글이 섞이고 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. The digital images and corresponding SEM images of (a) Zn-PAA and (b) Bare Zn after 100 cycles at 1 mA cm⁻² and 1 mAh cm⁻²; (c) XRD pattern of Bare Zn and Zn-PAA electrodes after 50 plating/stripping cycles; (d) Surface energy of three different Zn crystal facets after coating with PAA layer; Schematics of the Zn deposition process on (e) Bare Zn and (f) PAA–Zn electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    64.0,
+    552.0,
+    546.0
+   ],
+   "w": 2117,
+   "h": 2009,
+   "dpi": 300,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "blank": 0.531,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 머리줄 · 오른쪽 내려받기 글이 섞이고 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) Schematic illustration of the full cell configuration; (b) CV curves of KVO//Bare Zn and KVO//Zn-PAA full cells; (c) Charge/discharge profiles of KVO//Zn-PAA full cell with current density varying from 0.1 to 2.0 A g⁻¹;(d) Rate performance of KVO//Bare Zn and KVO//Zn-PAA full cells; (e) Long cycling performance of KVO//Bare Zn and KVO//Zn-PAA full cells at 2 A g⁻¹. Topography images of cycled (f) Bare Zn and (g) Zn-PAA anodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    64.0,
+    552.0,
+    435.0
+   ],
+   "w": 2117,
+   "h": 1547,
+   "dpi": 300,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "blank": 0.769,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 머리줄 · 오른쪽 내려받기 글이 섞이고 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. SEM of Zn foil with an etching time of (a) Bare Zn, (b) 10 s, (c) 30 s, (d) 1 min, (e) 2 min, (f) 5 min, (g) 10 min.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    74.0,
+    512.0,
+    594.0
+   ],
+   "w": 1776,
+   "h": 2167,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.55,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. (a) Nyquist plots of Bare Zn//Bare Zn cells before and after polarization at an applied voltage of 10 mV; (b) The corresponding I-t curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    74.0,
+    512.0,
+    297.0
+   ],
+   "w": 1776,
+   "h": 930,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.824,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. SEM images of Bare Zn and Zn-PAA electrodes after immersing in the electrolyte for 48 hours.",
+   "rotated_deg": 0,
+   "bbox": [
+    96.0,
+    336.0,
+    502.0,
+    640.0
+   ],
+   "w": 1692,
+   "h": 1267,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.286,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Free energy of hydrogen revolution reactions with different crystal facets.",
+   "rotated_deg": 0,
+   "bbox": [
+    88.0,
+    74.0,
+    512.0,
+    273.0
+   ],
+   "w": 1768,
+   "h": 830,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.916,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. XRD results of Cu and Zn collectors with/without PAA protective layer after Zn deposition for 1mAh cm-2.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.0,
+    304.0,
+    506.0,
+    530.0
+   ],
+   "w": 1726,
+   "h": 943,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.882,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Voltage-time curves of Bare Zn//Bare Zn symmetrical cell and Zn-PAA// Zn-PAA symmetrical cell at the 245th cycles and 750th cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    78.0,
+    516.0,
+    288.0
+   ],
+   "w": 1792,
+   "h": 875,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.862,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. The XRD result of KVO cathode.",
+   "rotated_deg": 0,
+   "bbox": [
+    174.0,
+    332.0,
+    424.0,
+    562.0
+   ],
+   "w": 1042,
+   "h": 959,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.875,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 7,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. The SEM image of KVO cathode.",
+   "rotated_deg": 0,
+   "bbox": [
+    184.0,
+    76.0,
+    414.0,
+    266.0
+   ],
+   "w": 959,
+   "h": 793,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.191,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 7,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Charge/discharge profiles of KVO//Bare Zn full cell with current density varies form 0.1 A g-1 to 2.0 A g-2.",
+   "rotated_deg": 0,
+   "bbox": [
+    90.0,
+    303.0,
+    508.0,
+    546.0
+   ],
+   "w": 1742,
+   "h": 1013,
+   "dpi": 300,
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "blank": 0.849,
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 300 dpi) · 도구 크롭에 캡션이 빠져 그림 + 캡션으로 다시 자름",
+   "viewed": true
+  },
+  {
+   "key": "p1_abstract_bifuncti",
+   "kind": "text",
+   "label": "txt_p1_abstract_bifunctional_paa_claims",
+   "page": 1,
+   "file": "txt_p1_abstract_bifunctional_paa_claims.png",
+   "caption": "초록 — PAA 의 두 구실 (활성 면 식각 → (002) 노출 · 작용기의 Zn2+ 배위) · 1600 h · 1500 회 (본문 p.1 두 단 이음)",
+   "bbox": [
+    [
+     44.0,
+     209.0,
+     294.0,
+     366.0
+    ],
+    [
+     302.0,
+     209.0,
+     552.0,
+     354.0
+    ]
+   ],
+   "w": 1390,
+   "h": 1679,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 2 조각 세로 이음 (쪽 [1, 1]) · 초록 — PAA 의 두 구실 (활성 면 식각 → (002) 노출 · 작용기의 Zn2+ 배위) · 1600 h · 1500 회 (본문 p.1 두 단 이음)",
+   "viewed": true
+  },
+  {
+   "key": "p2_dissolution_energ",
+   "kind": "text",
+   "label": "txt_p2_dissolution_energy_099_073_067",
+   "page": 2,
+   "file": "txt_p2_dissolution_energy_099_073_067.png",
+   "caption": "용해 에너지 0.99 (002) · 0.73 (100) · 0.67 eV (101) — DFT 라고만 적음 · PAA 가 (101) (100) 을 먼저 먹는다는 논리 (본문 p.2)",
+   "bbox": [
+    44.0,
+    580.0,
+    294.0,
+    749.0
+   ],
+   "w": 1390,
+   "h": 940,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 용해 에너지 0.99 (002) · 0.73 (100) · 0.67 eV (101) — DFT 라고만 적음 · PAA 가 (101) (100) 을 먼저 먹는다는 논리 (본문 p.2)",
+   "viewed": true
+  },
+  {
+   "key": "p2_thickness_xrd_rat",
+   "kind": "text",
+   "label": "txt_p2_thickness_xrd_ratio_etch_time",
+   "page": 2,
+   "file": "txt_p2_thickness_xrd_ratio_etch_time.png",
+   "caption": "식각 시간별 층 두께 ~3.4 · ~7.2 · ~9.3 · ~14.6 µm · I(002)/I(100+101) 1.21 → 3.92 · 1 min 선택 이유 (본문 p.2)",
+   "bbox": [
+    302.0,
+    184.0,
+    552.0,
+    641.0
+   ],
+   "w": 1390,
+   "h": 2540,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 식각 시간별 층 두께 ~3.4 · ~7.2 · ~9.3 · ~14.6 µm · I(002)/I(100+101) 1.21 → 3.92 · 1 min 선택 이유 (본문 p.2)",
+   "viewed": true
+  },
+  {
+   "key": "p2_ftir_1697_1247_co",
+   "kind": "text",
+   "label": "txt_p2_ftir_1697_1247_coo_assignment",
+   "page": 2,
+   "file": "txt_p2_ftir_1697_1247_coo_assignment.png",
+   "caption": "FTIR 1697 · 1247 cm-1 을 새 –COO 띠라고 적은 문장 (그림 2a 와 어긋남 · 본문 p.2)",
+   "bbox": [
+    302.0,
+    640.0,
+    552.0,
+    749.0
+   ],
+   "w": 1390,
+   "h": 607,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · FTIR 1697 · 1247 cm-1 을 새 –COO 띠라고 적은 문장 (그림 2a 와 어긋남 · 본문 p.2)",
+   "viewed": true
+  },
+  {
+   "key": "p3_xps_zn2p_ca_diffu",
+   "kind": "text",
+   "label": "txt_p3_xps_zn2p_ca_diffusion_modes",
+   "page": 3,
+   "file": "txt_p3_xps_zn2p_ca_diffusion_modes.png",
+   "caption": "XPS Zn 2p 두 쌍 (격자 Zn · 배위 Zn2+) · CA −150 mV 의 2D / 3D 확산 해석 (본문 p.3)",
+   "bbox": [
+    44.0,
+    579.0,
+    294.0,
+    749.0
+   ],
+   "w": 1390,
+   "h": 946,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · XPS Zn 2p 두 쌍 (격자 Zn · 배위 Zn2+) · CA −150 mV 의 2D / 3D 확산 해석 (본문 p.3)",
+   "viewed": true
+  },
+  {
+   "key": "p3p4_transference_08",
+   "kind": "text",
+   "label": "txt_p3p4_transference_088_vs_071",
+   "page": 3,
+   "file": "txt_p3p4_transference_088_vs_071.png",
+   "caption": "Zn2+ 수송수 0.88 (Zn-PAA) ↔ 0.71 (Bare Zn) (본문 p.3 끝 + p.4 처음 이음)",
+   "bbox": [
+    [
+     302.0,
+     578.0,
+     552.0,
+     749.0
+    ],
+    [
+     44.0,
+     568.0,
+     294.0,
+     593.0
+    ]
+   ],
+   "w": 1390,
+   "h": 1091,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 2 조각 세로 이음 (쪽 [3, 4]) · Zn2+ 수송수 0.88 (Zn-PAA) ↔ 0.71 (Bare Zn) (본문 p.3 끝 + p.4 처음 이음)",
+   "viewed": true
+  },
+  {
+   "key": "p4_md_solvation_firs",
+   "kind": "text",
+   "label": "txt_p4_md_solvation_first_shell",
+   "page": 4,
+   "file": "txt_p4_md_solvation_first_shell.png",
+   "caption": "MD — 첫 껍질 (약 0.2 nm) 에 PAA 가 들어오고 물이 준다는 서술 · 역장 · 상자 · 시간 없음 (본문 p.4)",
+   "bbox": [
+    44.0,
+    580.0,
+    294.0,
+    725.0
+   ],
+   "w": 1390,
+   "h": 806,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · MD — 첫 껍질 (약 0.2 nm) 에 PAA 가 들어오고 물이 준다는 서술 · 역장 · 상자 · 시간 없음 (본문 p.4)",
+   "viewed": true
+  },
+  {
+   "key": "p4p5_h_adsorption_fr",
+   "kind": "text",
+   "label": "txt_p4p5_h_adsorption_free_energy",
+   "page": 4,
+   "file": "txt_p4p5_h_adsorption_free_energy.png",
+   "caption": "HER 곡선 서술 + H+ 흡착 자유 에너지 0.385 (100) · 0.474 (101) · 0.624 eV (002) (본문 p.4 끝 + p.5 처음 이음)",
+   "bbox": [
+    [
+     302.0,
+     676.0,
+     552.0,
+     749.0
+    ],
+    [
+     44.0,
+     64.0,
+     294.0,
+     137.0
+    ]
+   ],
+   "w": 1390,
+   "h": 814,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 2 조각 세로 이음 (쪽 [4, 5]) · HER 곡선 서술 + H+ 흡착 자유 에너지 0.385 (100) · 0.474 (101) · 0.624 eV (002) (본문 p.4 끝 + p.5 처음 이음)",
+   "viewed": true
+  },
+  {
+   "key": "p5_corrosion_cu_half",
+   "kind": "text",
+   "label": "txt_p5_corrosion_cu_halfcell_ce",
+   "page": 5,
+   "file": "txt_p5_corrosion_cu_halfcell_ce.png",
+   "caption": "부식 전위 −1.051 ↔ −1.065 V (1 M ZnSO4) · Cu 반쪽 전지 403.1 ↔ 80.4 mV · CE 99.6 % 1000 회 라는 글 (본문 p.5)",
+   "bbox": [
+    44.0,
+    136.0,
+    294.0,
+    353.0
+   ],
+   "w": 1390,
+   "h": 1207,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 부식 전위 −1.051 ↔ −1.065 V (1 M ZnSO4) · Cu 반쪽 전지 403.1 ↔ 80.4 mV · CE 99.6 % 1000 회 라는 글 (본문 p.5)",
+   "viewed": true
+  },
+  {
+   "key": "p5_symmetric_cell_16",
+   "kind": "text",
+   "label": "txt_p5_symmetric_cell_1600h_rate_dod60",
+   "page": 5,
+   "file": "txt_p5_symmetric_cell_1600h_rate_dod60.png",
+   "caption": "대칭 전지 1600 h ↔ 590 h · 10 mA cm-2 에서 78 mV · DOD 60 % 400 h 73 mV (본문 p.5 두 단 이음)",
+   "bbox": [
+    [
+     44.0,
+     676.0,
+     294.0,
+     749.0
+    ],
+    [
+     302.0,
+     64.0,
+     552.0,
+     341.0
+    ]
+   ],
+   "w": 1390,
+   "h": 1947,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 2 조각 세로 이음 (쪽 [5, 5]) · 대칭 전지 1600 h ↔ 590 h · 10 mA cm-2 에서 78 mV · DOD 60 % 400 h 73 mV (본문 p.5 두 단 이음)",
+   "viewed": true
+  },
+  {
+   "key": "p5_xrd_after_cycles_",
+   "kind": "text",
+   "label": "txt_p5_xrd_after_cycles_surface_energy",
+   "page": 5,
+   "file": "txt_p5_xrd_after_cycles_surface_energy.png",
+   "caption": "50 회 뒤 XRD 비 3.17 · PAA 덮인 면의 표면 에너지 (002) 가 가장 낮다는 서술 · 그림 번호 4c/4d 뒤바뀜 (본문 p.5)",
+   "bbox": [
+    302.0,
+    532.0,
+    552.0,
+    749.0
+   ],
+   "w": 1390,
+   "h": 1207,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 50 회 뒤 XRD 비 3.17 · PAA 덮인 면의 표면 에너지 (002) 가 가장 낮다는 서술 · 그림 번호 4c/4d 뒤바뀜 (본문 p.5)",
+   "viewed": true
+  },
+  {
+   "key": "p7_fullcell_rate_150",
+   "kind": "text",
+   "label": "txt_p7_fullcell_rate_1500_cycles",
+   "page": 7,
+   "file": "txt_p7_fullcell_rate_1500_cycles.png",
+   "caption": "KVO 전셀 율속 394.5–265.7 mAh g-1 · 맨 Zn 189.8 (52.0 %) · 1500 회 231.0 mAh g-1 (본문 p.7)",
+   "bbox": [
+    44.0,
+    564.0,
+    294.0,
+    749.0
+   ],
+   "w": 1390,
+   "h": 1029,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · KVO 전셀 율속 394.5–265.7 mAh g-1 · 맨 Zn 189.8 (52.0 %) · 1500 회 231.0 mAh g-1 (본문 p.7)",
+   "viewed": true
+  },
+  {
+   "key": "p8_materials_zn_anod",
+   "kind": "text",
+   "label": "txt_p8_materials_zn_anode_preparation",
+   "page": 8,
+   "file": "txt_p8_materials_zn_anode_preparation.png",
+   "caption": "재료 (Zn 박 100 µm · PAA 50 % 수용액) · 음극 만들기 (5 % PAA 수용액에 30 s–10 min 담금) (본문 p.8 세 조각 이음)",
+   "bbox": [
+    [
+     44.0,
+     700.0,
+     294.0,
+     749.0
+    ],
+    [
+     302.0,
+     460.0,
+     552.0,
+     509.0
+    ],
+    [
+     302.0,
+     532.0,
+     552.0,
+     629.0
+    ]
+   ],
+   "w": 1390,
+   "h": 1087,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 3 조각 세로 이음 (쪽 [8, 8, 8]) · 재료 (Zn 박 100 µm · PAA 50 % 수용액) · 음극 만들기 (5 % PAA 수용액에 30 s–10 min 담금) (본문 p.8 세 조각 이음)",
+   "viewed": true
+  },
+  {
+   "key": "p8_kvo_cathode_prepa",
+   "kind": "text",
+   "label": "txt_p8_kvo_cathode_preparation",
+   "page": 8,
+   "file": "txt_p8_kvo_cathode_preparation.png",
+   "caption": "KVO 양극 수열 합성 200 °C 24 h · 동결 건조 24 h · 담지량 ~2 mg/cm2 (본문 p.8)",
+   "bbox": [
+    302.0,
+    652.0,
+    552.0,
+    749.0
+   ],
+   "w": 1390,
+   "h": 540,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · KVO 양극 수열 합성 200 °C 24 h · 동결 건조 24 h · 담지량 ~2 mg/cm2 (본문 p.8)",
+   "viewed": true
+  },
+  {
+   "key": "p9_characterization_",
+   "kind": "text",
+   "label": "txt_p9_characterization_electrochem_methods",
+   "page": 9,
+   "file": "txt_p9_characterization_electrochem_methods.png",
+   "caption": "측정 장비 · 코인 셀 (N/P 40:1 · 유리 분리막 · 3 M (CF3SO3)2Zn) · 3 전극 (1 M Na2SO4 · 1 M ZnSO4) (본문 p.9)",
+   "bbox": [
+    44.0,
+    64.0,
+    294.0,
+    425.0
+   ],
+   "w": 1390,
+   "h": 2007,
+   "dpi": 400,
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "manual_crop": "recrop · 2026-12-22 litdb-curator (듀엣 Zn-15): 수동 크롭 (PyMuPDF clip, 400 dpi) · 측정 장비 · 코인 셀 (N/P 40:1 · 유리 분리막 · 3 M (CF3SO3)2Zn) · 3 전극 (1 M Na2SO4 · 1 M ZnSO4) (본문 p.9)",
+   "viewed": true
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "B3. Bi-Functional Interfacial Modification Zn(002) PAA (받은 이름은 A5 제목).pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "B3. Sup) Bi-Functional Interfacial Modification Zn(002).pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

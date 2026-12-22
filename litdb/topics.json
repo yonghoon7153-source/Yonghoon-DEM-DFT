@@ -245,5 +245,33 @@
     ],
     "gloss": "① 계산 없음 — Zn-BTC : PVDF 3 : 1 코팅 유리섬유 분리막의 I₃⁻ 차단 (V 자 유리관 · 자가방전 · Raman) 과 기공 안 ZnSO₄ 용매화 (SSIP ↔ CIP) 를 측정 ② 정의: SSIP = [Zn(H₂O)₆]·SO₄ · CIP = [Zn(H₂O)₅·OSO₃] · 비율 = ν(SO₄) Raman 넓이비 (포화 56 : 44) ③ 우리 계획 §2 의 ⑤ 투과 (정성 선례 · 바인더 대조 공백) · 분광 (I₃⁻ 122 · Zn–OSO₃ 260 · Zn–OH₂ 390 cm⁻¹) · ① 교환의 L = SO₄²⁻ 실험 눈금",
     "caution": "실험 전용 · 기공 · 창 크기와 투과량 숫자가 없어 '이온 체' 는 정성 주장 · Zn-BTC 상 확인과 MOF 빈 스펙트럼 없음 · 겉보기 ΔG ≈ +0.006 eV 는 카드 산술 (가정 셋) · 본문 O–H 3861 cm⁻¹ 은 그림에서 ≈3681 · 비용량이 적힌 반응의 이론값을 넘음 · yang2024 (P. Yang) 와 다른 1저자"
+  },
+  "yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① 실험 주 — 카복실기 달린 Zr-MOF (UiO-66-(COOH)₂) : PVDF 8 : 1 코팅 유리섬유 분리막의 I₃⁻ 차단 · 자가방전 · Zn 전착을 카복실기 없는 UiO-66 과 견줌 · 보조 DFT = Zn²⁺ · H₂O · SO₄²⁻ · I₃⁻ 결합 8 개 ② 정의: E = E_ab − E_a − E_b (PBE · 310 eV · ultrasoft · 진공 · 맨 이온 · E) · '탈용매화 Ea' = 20 회 돌린 대칭 셀 R_ct 의 온도 기울기 ③ 우리 계획 §2 의 ④ 요오드종 (밀어냄 ↔ 붙잡음) · ⑤ 투과 (카복실기 유무 대조) · 모형 (COOH ↔ COO⁻ · 알짜 전하 맞추기) · ① 곁 칸",
+    "caution": "DFT 값은 옮기지 않는다 — '(COOH)₂' 모형이 그림에서는 –COOH 하나 + –COO 하나라 두 MOF 의 알짜 전하가 1 다르고 용매 · 분산 · 코드 · 전하 숫자가 없음 · I₃⁻ 농도는 보정선 절편 때문에 순서만 · t_Zn 재현 안 됨 · 1 C 146.1 mAh g⁻¹ 은 72.3 % 와 충돌 · 1저자 P. Yang ≠ yang2020 (H. Yang)"
+  },
+  "hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① Zn 박에 PAH/PAA 를 번갈아 입힌 음극 코팅의 대칭 · CE · 파우치 수명을 재고, Zn(002) 흡착 · 확산 장벽 · Zn²⁺–PAA · SO₄²⁻–PAH 덩어리 결합을 DFT 로 냈다 ② VASP PBE-D3 500 eV · 진공 · 전하 처리와 기준 화학 퍼텐셜 미기재 (음수 = 안정) ③ 우리 계획 §2 의 ① (두자리 킬레이트 시작 구조 · COOH/COO⁻ 상태 선언 · SO₄²⁻ 곁 계산) · 분광 (–COOH 띠) · 채정 Fig 2 의 Ea · 수송수 점검",
+    "caution": "슬랩의 'PAH⁺/PAA⁻' 는 공개 구조 파일에서 중성 단량체 쌍 (COO⁻ 없음) · 인쇄 Ea 는 ln 10 이 빠짐 (다시 셈 39.9 → 15.8 kJ/mol) · 수송수는 두 항이 음수라 못 쓴다 · 덩어리 결합은 기준 미기재라 값을 옮기지 않는다 · 요오드 · PVDF 비교 없음 · PAA 는 분리막 바인더가 아니라 Zn 코팅"
+  },
+  "li2025_paa_functionalized_glass_fiber_separator_zn_anode": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① 계산 0 (실험만) — 유리섬유 분리막에 PAA 0.2 mg/cm² 를 입혀 구운 막 (PAA-GF) 의 Zn 전착 · 부반응 · 전셀을 2 M ZnSO₄ 에서 쟀다 ② 이온전도도 σ = L/(RA) (두께 미기재) · 수명 = 전압이 꺼지는 시간 · IR 은 ATR 측정 ③ 우리 계획 §2 의 모형 (COOH · COO⁻ 둘 다) 과 분광 (순환 뒤 COO⁻ 1550/1410) 의 실험 근거 · ① 교환은 정성 근거만",
+    "caution": "에너지 · 수송수 · 배위수 없음 — '카복실기가 용매화를 바꾼다' 는 가설로만 · 이온전도도 81.5/95.1 mS/cm 은 두께가 없어 절대값으로 쓰지 않는다 · 대조가 맨 유리섬유뿐이라 PVDF ↔ PAA 비교 근거가 아니다 · 1550/1410 의 COO⁻ 배정은 카드 해석 (원문은 '카보닐 봉우리') 이고 1410 은 유리섬유 골 ≈1400 과 겹친다 · 요오드 없음 (NaV₃O₈ 양극)"
+  },
+  "li2025_paa_modified_zn_anode_002_facet": {
+    "topics": [
+      "Zn-battery"
+    ],
+    "gloss": "① Zn 박을 PAA 수용액에 담가 만든 Zn–PAA 막 음극의 (002) 면 조직 · 대칭 / 반쪽 / KVO 전셀 (실험 주) + 면별 용해 · H 흡착 · 표면 에너지 DFT + Zn–O(물) RDF MD ② 계산의 코드 · 기준 상태 · 역장이 전부 미기재 ③ 우리 계획 §2 의 분광 (COO⁻ Δν 측정점) · 모형 (COOH ↔ COO⁻) · MD 보고 꼴의 반면교사",
+    "caution": "DFT · MD 값은 옮기지 않는다 (방법 없음 · H 흡착 ΔG 와 표면 에너지의 세 숫자가 같음) · 수송수 0.88 은 음수/음수라 쓰지 않는다 · FTIR 글 숫자 1697 · 1247 은 그림과 어긋남 (COO⁻ 는 figure-read ≈ 1552 · 1409) · 바인더 · 분리막 · PVDF · 요오드 없음 · 전해질은 Zn(CF₃SO₃)₂"
   }
 }
