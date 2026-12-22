@@ -1,0 +1,45 @@
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "녹는 쪽", "q3_picks": ["Ga3"], "stop": null, "tag": "Ga3", "test": "complete"}
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "안 돌림", "q3_picks": "보류 (다 못 돌았다)", "stop": null, "tag": "Ga3", "test": "whole_row_unrun"}
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": ["한 자리만"], "grade": "녹는 쪽", "q3_picks": ["Ga3"], "stop": null, "tag": "Ga3", "test": "site_unrun"}
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": ["한 자리만"], "grade": "녹는 쪽", "q3_picks": ["Ga3"], "stop": null, "tag": "Ga3", "test": "site_attempt_failed"}
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "애매", "q3_picks": [], "stop": null, "tag": "Ga3", "test": "two_map_batches"}
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": ["라벨 하나에 기댐"], "grade": "녹는 쪽", "q3_picks": ["Ga3"], "stop": null, "tag": "Ga3", "test": "NaN_control"}
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "녹는 쪽", "q3_picks": ["Ga3"], "stop": null, "tag": "Ga3", "test": "infinite_control"}
+{"G1_n": 9, "G4": [true, true, true], "G6": true, "final": true, "flags": ["한 자리만"], "grade": "녹는 쪽", "q3_picks": ["Ga3"], "stop": null, "tag": "Ga3", "test": "misspelled_site"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "녹는 쪽", "q3_picks": ["In3"], "stop": null, "tag": "In3", "test": "complete"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "안 돌림", "q3_picks": "보류 (다 못 돌았다)", "stop": null, "tag": "In3", "test": "whole_row_unrun"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": ["한 자리만"], "grade": "녹는 쪽", "q3_picks": ["In3"], "stop": null, "tag": "In3", "test": "site_unrun"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": ["한 자리만"], "grade": "녹는 쪽", "q3_picks": ["In3"], "stop": null, "tag": "In3", "test": "site_attempt_failed"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "애매", "q3_picks": [], "stop": null, "tag": "In3", "test": "two_map_batches"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": ["라벨 하나에 기댐"], "grade": "녹는 쪽", "q3_picks": ["In3"], "stop": null, "tag": "In3", "test": "NaN_control"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": [], "grade": "녹는 쪽", "q3_picks": ["In3"], "stop": null, "tag": "In3", "test": "infinite_control"}
+{"G1_n": 11, "G4": [true, true, true], "G6": true, "final": true, "flags": ["한 자리만"], "grade": "녹는 쪽", "q3_picks": ["In3"], "stop": null, "tag": "In3", "test": "misspelled_site"}
+{"check_pass": true, "existing_ledger_hash_matches": true, "test": "original"}
+{"check_pass": true, "existing_ledger_hash_matches": false, "test": "remove_secondary_citation"}
+{"check_pass": true, "existing_ledger_hash_matches": false, "test": "unsupported_point_same_label"}
+{"check_pass": false, "existing_ledger_hash_matches": false, "test": "typo_in_citation"}
+{"check_pass": false, "existing_ledger_hash_matches": false, "test": "wrong_class"}
+{"check_pass": true, "existing_ledger_hash_matches": false, "test": "prose_only"}
+{"check_pass": true, "existing_ledger_hash_matches": false, "test": "Ag_uses_Zn"}
+{"check_pass": false, "existing_ledger_hash_matches": true, "test": "Ag_count_999"}
+{"check_pass": false, "existing_ledger_hash_matches": false, "test": "drop_budget"}
+{"digest": "choi2025_silver_exsolution_argyrodite_anode_free.md", "line": 69, "occurrences": 1, "quote_sha256": "21dce9f6809676fcd5fb0175d14ba0c69bf7a121250010437be246b692ac6a00", "row": "Ag1", "test": "quote"}
+{"digest": "muy2025_li7ps6_dopant_engineering_conductivity.md", "line": 284, "occurrences": 1, "quote_sha256": "2d586536fcee52ef99fd123e9ac1e1c5e6bbb1fc9c6a5b777b04868d24443efc", "row": "Mg2", "test": "quote"}
+{"digest": "jung2026_sio2_cosubstitution_mechanical_argyrodite.md", "line": 111, "occurrences": 1, "quote_sha256": "049f57f40ed22f8711624c0c395d2129f72f88e9ece9bdf2235c3815979578b5", "row": "Si4", "test": "quote"}
+{"digest": "zhang2020_al_substitution_li6ps5br_argyrodite.md", "line": 186, "occurrences": 1, "quote_sha256": "8b9d633460c5bd0d22f68aee2cb5c6c38ada18c5e7d08f5ec8ac3ae62a78d6f9", "row": "Si4", "test": "quote"}
+{"digest": "choi2022_cl_al_codoping_li6ps5cl_argyrodite.md", "line": 41, "occurrences": 4, "quote_sha256": "09e65d409cbf2f886d13d02a3917e895dcd4bbfb6d6a25314ca46a33a0d87330", "row": "Al3", "test": "quote"}
+{"digest": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite.md", "line": 179, "occurrences": 1, "quote_sha256": "995e46932bcce2a086c2ce34789b1dfbe6506c8455d927381a44d2c10245c2cc", "row": "Al3", "test": "quote"}
+{"digest": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite.md", "line": 173, "occurrences": 1, "quote_sha256": "914fddf369e38e2ce557a2820e4c1ac35eb2606c6b7e7e6252d5a1cb6ecde76a", "row": "Ca2", "test": "quote"}
+{"digest": "wang2025_electronic_localization_yo_argyrodite.md", "line": 66, "occurrences": 1, "quote_sha256": "5aa969e7bb651afc4d6bfb28574cc4e841e51fc1e7440a7ae10d281ed9eb869b", "row": "Y3", "test": "quote"}
+{"digest": "yang2025_lao_dualdoping_argyrodite_lacl3.md", "line": 70, "occurrences": 1, "quote_sha256": "444cf61619091223ae742360a9332d347eb017b0914a92143de694bf6bd99593", "row": "La3", "test": "quote"}
+{"digest": "xu2026_ndo_codoping_argyrodite.md", "line": 51, "occurrences": 1, "quote_sha256": "c5f15f9003e0efa83c2dfbb8fcee71c085e471e35acf50c27584ea22005e97a9", "row": "Nd3", "test": "quote"}
+{"digest": "ma2024_sb_doping_lpsc_conductivity.md", "line": 98, "occurrences": 1, "quote_sha256": "5a80224fbada0a3df5cbe248cc8e5c17d603724874cd404ea28767c4a4fde82f", "row": "Sb5", "test": "quote"}
+{"digest": "wu2026_ta_argyrodite_selfpassivating.md", "line": 365, "occurrences": 1, "quote_sha256": "879dd2f811d20ccacb6ea91c1dfe18652f18d00e48eef94230472cea428a2b68", "row": "Ta5", "test": "quote"}
+{"digest": "liyaru_gaf3_codoping_argyrodite.md", "line": 367, "occurrences": 1, "quote_sha256": "501552b3ab69e4f686f25dc1b4034181e454e6dc4904d84c8d8941ef449732df", "row": "Ga3", "test": "quote"}
+{"digest": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite.md", "line": 179, "occurrences": 1, "quote_sha256": "12828d2547375d29f740b769177dde6d5ac6bfea2aee68841c9b748e98392fd2", "row": "Ga3", "test": "quote"}
+{"digest": "jang2023_zno_cosubstitution_argyrodite.md", "line": 248, "occurrences": 1, "quote_sha256": "fd5d21d2d50517167961b0b113bb784bb0f83f970a7d0ab27937384c9e392cfc", "row": "Zn2", "test": "quote"}
+{"digest": "shanbhag2026_zn_incorporation_li6ps5x_argyrodite.md", "line": 364, "occurrences": 1, "quote_sha256": "a4aa6412df19a3196d2d60af6ae2a18f8519b209aeb61da524af7a92db1054f7", "row": "Zn2", "test": "quote"}
+{"digest": "li2024_inf3_argyrodite_ultrathin_film.md", "line": 90, "occurrences": 1, "quote_sha256": "52710da7827586b6c6b34b7b48a3db19fe35b86422fe0b83a904f13adac3a076", "row": "In3", "test": "quote"}
+{"digest": "taklu2021_cucl_dualdoping_air_stability_argyrodite.md", "line": 83, "occurrences": 1, "quote_sha256": "808e47a0e9decb28b6988d8143af8630986b649fc907dfcdf0af868616b07953", "row": "Cu1", "test": "quote"}
+{"digest": "muy2025_li7ps6_dopant_engineering_conductivity.md", "line": 155, "occurrences": 1, "quote_sha256": "0e9fdcccfb14735b09108a2d57e9b5334f58667d2569a7a75434006c8759eec2", "row": "Ge4", "test": "quote"}
+{"digest": "zhang2020_al_substitution_li6ps5br_argyrodite.md", "line": 188, "occurrences": 1, "quote_sha256": "e928a2d29124f79043a3f3f11dbd7d9fd00f18e6eba2b87c2ed03b5459fa7bb8", "row": "Ge4", "test": "quote"}

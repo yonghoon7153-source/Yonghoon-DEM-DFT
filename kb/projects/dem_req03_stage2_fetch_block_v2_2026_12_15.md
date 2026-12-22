@@ -3,7 +3,7 @@ title: "DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · g
 date: 2026-12-15
 updated: 2026-12-22
 tags: [dem, w_ad, grain-boundary, ibb, block, fetch]
-status: ⛔ GV 고치는 중 (12-22 · 두 블록 다 새 판 · 가짜 HOME 시험 끝 · 두 곳 재확인 전에는 붙이지 않는다) · 아직 안 냄 · 옛 판 리뷰 이력 (GL–GU) 은 git 이력 (커밋 39c993af3)
+status: ⏳ GV 재확인 기다림 (12-22 · 두 블록 다 새 판 · 가짜 HOME 시험 끝 · push 블록은 진짜 111 커밋에서 보기까지 통과 · Codex · agy GO 전에는 붙이지 않는다) · 아직 안 냄 · 옛 판 리뷰 이력 (GL–GU) 은 git 이력 (커밋 39c993af3)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -15,7 +15,8 @@ evidenceScope: multi-source-primary
 
 # DEM 03 2 단계 회수 블록 v2 (현행 실행기 잡)
 
-⛔ **GV 고치는 중 (12-22)** — 두 블록 다 아래 '회수 검사 계약' 을 따르는 새 판이에요 (가짜 홈 시험 끝 · 두 곳 재확인 전). 재확인 (GV) 전에는 이 문서의 블록을 붙이지 않아요.
+⏳ **GV 재확인 기다림 (12-22)** — 두 블록 다 아래 '회수 검사 계약' 을 따르는 새 판이에요 (가짜 홈 시험 끝). Codex · agy 가 GO 하기 전에는 이 문서의 블록을 붙이지 않아요.
+   push 블록은 12-22 에 ibb 에서 진짜 111 로컬 커밋으로 '보기' 까지만 돌려 봤어요 (입력 없이 — 마지막 문 통과 · 로그 95 줄 · 파일 12 개 · push 0 번). 새 회수 블록은 아직 진짜 기계에서 안 돌았어요.
 111 · θ V1 의 기계 안 회수는 12-22 에 옛 블록 (커밋 39c993af3) 으로 끝났어요. 111 의 로컬 커밋 (부모 `220390aeb` · 파일 29 개 · 영수증 4 · 사후 검사 0 · 증명 4 줄) 은 재확인 뒤 이 문서의 새 push 블록이 그대로 보내요 (시험 `gv12` · `pc02` 가 그 꼴).
 
 트랙 = W_ad (DEM-DFT) · DEM 요청 03 · 1저자 = 사용자. 허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §21 **발견 ②** 를 막는 회수 쪽 절반이에요.

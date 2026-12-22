@@ -1,0 +1,16 @@
+Si · LiCl 34.9° — jung2026_sio2_cosubstitution_mechanical_argyrodite fig_1.png
+    0: 0.0 px = (422) 의 0 % · 0.1: 2.0 px = (422) 의 14 % · 0.2: 2.0 px = (422) 의 15 % · 0.3 *: 5.6 px = (422) 의 48 %
+Ta · LiCl 34.6° — wu2026_ta_argyrodite_selfpassivating fig_2.png
+    0: 0.0 px = (422) 의 0 % · 0.02: 0.0 px = (422) 의 0 % · 0.04: 1.0 px = (422) 의 5 % · 0.06: 0.0 px = (422) 의 0 % · 0.08 (본문 *): 7.0 px = (422) 의 37 % · 0.10 *: 13.6 px = (422) 의 73 %
+La · 모르는 상 34.8° — yang2025_lao_dualdoping_argyrodite_lacl3 fig_1.png
+    0: 1.9 px = (422) 의 5 % · 0.02: 1.0 px = (422) 의 11 % · 0.04: 2.4 px = (422) 의 17 % · 0.05 (본문 *): 2.7 px = (422) 의 15 % · 0.10 *: 4.5 px = (422) 의 32 %
+In · LiCl 34.9° — li2024_inf3_argyrodite_ultrathin_film fig_1.png
+    0: 4.2 px = (422) 의 11 % · 0.02: 7.1 px = (422) 의 18 % · 0.04: 6.0 px = (422) 의 13 % · 0.06: 6.0 px = (422) 의 15 % · 0.08: 14.4 px = (422) 의 35 % · 0.10 *: 32.5 px = (422) 의 89 %
+Zn (ZnO) · LiCl 34.9° — jang2023_zno_cosubstitution_argyrodite fig_1.png
+    0.025: 1.0 px = (422) 의 3 % · 0.05: 0.5 px = (422) 의 3 % · 0.075 *: 1.5 px = (422) 의 4 % · 0.1 *: 0.9 px = (422) 의 4 %
+Ga (GaF₃) · LiCl 34.9° — liyaru_gaf3_codoping_argyrodite fig_1.png
+    0.02: 3.0 px = (422) 의 6 % · 0.04: 2.6 px = (422) 의 5 % · 0.06: 2.0 px = (422) 의 4 % · 0.08 *: 9.5 px = (422) 의 23 % · 0.10 *: 9.5 px = (422) 의 31 %
+Al (Cl 고정) · 모르는 상 33.6° — choi2022_cl_al_codoping_li6ps5cl_argyrodite fig_2.png
+    0.05: 1.0 px = (422) 의 5 % · 0.10: 1.0 px = (422) 의 5 % · 0.15: 0.3 px = (422) 의 2 % · 0.20 *: 6.0 px = (422) 의 32 %
+Y · Li₂S 26.9° — wang2025_electronic_localization_yo_argyrodite fig_1.png
+    0.02: 7.8 px = (422) 의 17 % · 0.05: 2.7 px = (422) 의 6 % · 0.08 *: 9.0 px = (422) 의 19 %

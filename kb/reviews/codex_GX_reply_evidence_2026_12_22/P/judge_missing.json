@@ -1,0 +1,57 @@
+{
+  "scope": "Synthetic test only, arbitrary scores, no physical results. Na1 is a test key, not a candidate recommendation.",
+  "cases": [
+    {
+      "Al_Si_Li_missing": [],
+      "n_g1": 9,
+      "G4_each_pass": true,
+      "G6_pass": true,
+      "mean_cutoffs_synthetic_only": [
+        1.0,
+        20.0
+      ],
+      "Na1_grade": "애매",
+      "Na1_flags": [],
+      "Na1_selected": false,
+      "distinct_picks": 0,
+      "picks_valid": true
+    },
+    {
+      "Al_Si_Li_missing": [
+        "Si4"
+      ],
+      "n_g1": 8,
+      "G4_each_pass": true,
+      "G6_pass": true,
+      "mean_cutoffs_synthetic_only": [
+        10.0,
+        20.0
+      ],
+      "Na1_grade": "녹는 쪽",
+      "Na1_flags": [
+        "라벨 하나에 기댐"
+      ],
+      "Na1_selected": true,
+      "distinct_picks": 1,
+      "picks_valid": true
+    },
+    {
+      "Al_Si_Li_missing": [
+        "Si4",
+        "Al3"
+      ],
+      "n_g1": 7,
+      "G4_each_pass": true,
+      "G6_pass": true,
+      "mean_cutoffs_synthetic_only": [
+        10.0,
+        20.0
+      ],
+      "Na1_grade": "녹는 쪽",
+      "Na1_flags": [],
+      "Na1_selected": true,
+      "distinct_picks": 1,
+      "picks_valid": true
+    }
+  ]
+}

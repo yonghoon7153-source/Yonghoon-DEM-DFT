@@ -3,7 +3,7 @@ title: "DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) �
 date: 2026-12-16
 updated: 2026-12-22
 tags: [dem, w_ad, grain-boundary, theta, uma, kgy, block]
-status: ⛔ GV 고치는 중 (12-22 · 두 곳 재확인 전에는 붙이지 않는다) — 회수 · push · 판정 블록 다 GV 판 (회수 검사 계약 · 사용자 12-22 — 글자 그대로 검사 + 정한 글자 · 이름 + 사람이 기록을 읽고 확인 여덟 글자 · 서식 풀이와 서식 목록은 뺌 · 가지 claude/friendly-meitner-lldvar) · 제출 블록 (§2) 은 얼림 · 핀 · 실행기 · CODE_SHA 그대로 · 지문 · 시험 §7 · V1 런 gbthv1_20261221_063048 (RC 0 · 15/15 · 봉인 · 값 안 봄) 은 §2 c382d2de11c1db4e 로 돌았다 · 앞 판 (GL – GU-C) 이력은 git 커밋 39c993af3 의 이 문서
+status: ⏳ GV 재확인 기다림 (12-22 · Codex · agy GO 전에는 붙이지 않는다) — 회수 · push · 판정 블록 다 GV 판 (회수 검사 계약 · 사용자 12-22 — 글자 그대로 검사 + 정한 글자 · 이름 + 사람이 기록을 읽고 확인 여덟 글자 · 서식 풀이와 서식 목록은 뺌 · 가지 claude/friendly-meitner-lldvar) · 제출 블록 (§2) 은 얼림 · 핀 · 실행기 · CODE_SHA 그대로 · 지문 · 시험 §7 · V1 런 gbthv1_20261221_063048 (RC 0 · 15/15 · 봉인 · 값 안 봄) 은 §2 c382d2de11c1db4e 로 돌았다 · 앞 판 (GL – GU-C) 이력은 git 커밋 39c993af3 의 이 문서
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -15,7 +15,7 @@ evidenceScope: multi-source-primary
 
 # DEM 03 θ 카드 V1 단독 — kgy 블록과 클라우드 판정
 
-⛔ **GV 고치는 중 (12-22)** — 회수 (§4) · push (§4-1) · 판정 (§5) 블록이 다 새 판이에요 (회수 검사 계약 = `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` · 가짜 홈 시험 §7). 두 곳 재확인 (GV) 전에는 이 문서의 블록을 붙이지 않아요.
+⏳ **GV 재확인 기다림 (12-22)** — 회수 (§4) · push (§4-1) · 판정 (§5) 블록이 다 새 판이에요 (회수 검사 계약 = `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` · 가짜 홈 시험 §7). Codex · agy 가 GO 하기 전에는 이 문서의 블록을 붙이지 않아요.
 111 · θ V1 의 이 기계 안 회수는 사용자에게 준 한 줄 명령 — 커밋 39c993af3 의 옛 블록 — 으로 해요. 그렇게 만든 로컬 회수 커밋도 새 push 블록이 그대로 올려요 (정한 글자 밖 글자가 있으면 멈춰요 · §7 p16).
 
 트랙 = W_ad (DEM-DFT) · DEM 요청 03 갈래 A (θ UMA 길) · 1저자 = 사용자.

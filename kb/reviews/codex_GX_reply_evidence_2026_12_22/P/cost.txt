@@ -1,0 +1,30 @@
+R2
+  control cells, G1 cells, record cells excluding four co-doping variants, map cells: 15 9 3 104
+  candidate eligible rows, map cells first, rest: 27 43 61
+  equivalent batches gate, gate+size, all: 31 43 154
+  hours excluding LP at assumed 0.10 s/step: gate, gate+size, all: 20.322 28.189 100.956
+  map-first eligible among Ca,Ga,Zn: ['Ga3', 'Zn2']
+Ca undecided
+  control cells, G1 cells, record cells excluding four co-doping variants, map cells: 14 9 3 105
+  candidate eligible rows, map cells first, rest: 28 44 61
+  equivalent batches gate, gate+size, all: 29 41 153
+  hours excluding LP at assumed 0.10 s/step: gate, gate+size, all: 19.011 26.878 100.3
+  map-first eligible among Ca,Ga,Zn: ['Ca2', 'Ga3', 'Zn2']
+Ga as 0.10
+  control cells, G1 cells, record cells excluding four co-doping variants, map cells: 17 11 3 102
+  candidate eligible rows, map cells first, rest: 26 41 61
+  equivalent batches gate, gate+size, all: 35 47 156
+  hours excluding LP at assumed 0.10 s/step: gate, gate+size, all: 22.944 30.811 102.267
+  map-first eligible among Ca,Ga,Zn: ['Zn2']
+Ca undecided and Ga as 0.10
+  control cells, G1 cells, record cells excluding four co-doping variants, map cells: 16 11 3 103
+  candidate eligible rows, map cells first, rest: 27 42 61
+  equivalent batches gate, gate+size, all: 33 45 155
+  hours excluding LP at assumed 0.10 s/step: gate, gate+size, all: 21.633 29.5 101.611
+  map-first eligible among Ca,Ga,Zn: ['Ca2', 'Zn2']
+Ca poor and Ga as 0.10
+  control cells, G1 cells, record cells excluding four co-doping variants, map cells: 17 11 3 102
+  candidate eligible rows, map cells first, rest: 26 41 61
+  equivalent batches gate, gate+size, all: 35 47 156
+  hours excluding LP at assumed 0.10 s/step: gate, gate+size, all: 22.944 30.811 102.267
+  map-first eligible among Ca,Ga,Zn: ['Zn2']
