@@ -1,0 +1,22 @@
+git version 2.43.0
+
+== A 접붙임 · 대체 ref (agy CG-N1)
+  조상 아닌 x 의 판정 rc — 기준 1 · GIT_GRAFT_FILE 로 부모를 x 로 꾸밈 0
+  z:a 읽기 — 기준 z · refs/other/ + GIT_REPLACE_REF_BASE two
+  refs/replace/ (env 0) two · GIT_NO_REPLACE_OBJECTS=1 z
+
+== B 고정한 git 환경 (추적 env + trace2 설정 셋 + 훅 둘 + fsmonitor + 대체 커밋을 한 저장소에 모두 켬)
+  v4 꼴 (재지정 7 만 뺌)       출력 파일 66357 B · 읽은 tree = 원래 H False · = 대체 H′ True · 서명 True · commit-tree rc 0 · update-ref rc 0
+  고정 (GIT_* 0 + 끄는 값)     출력 파일 0 B · 읽은 tree = 원래 H True · = 대체 H′ False · 서명 True · commit-tree rc 0 · update-ref rc 0
+
+== C .git/info/grafts
+  고정 환경 그대로: 꾸민 부모 x rc 0 · 진짜 부모 y rc 1 · stderr 309 B
+  + GIT_GRAFT_FILE=/dev/null: 꾸민 부모 x rc 1 · 진짜 부모 y rc 0 · stderr 309 B
+
+== D SSLKEYLOGFILE (git 아님 · 같은 갈래)
+  실행기 child_env 를 지나 자식에 남는 이름: ['GIT_TRACE', 'PATH', 'PIP_CERT', 'SSLKEYLOGFILE'] · 빠진 이름: ['PIP_LOG', 'PYTHONPATH', 'SSL_CERT_FILE']
+  TLS 문맥 생성만 (-I · pip 24.0 · python 3.13.18) rc 0 · 그 파일 54 B
+
+== E 서명 임시 파일의 자리 (TMPDIR 을 없는 폴더로)
+  TMPDIR = 있는 폴더: rc 0
+  TMPDIR = 없는 폴더: rc 1

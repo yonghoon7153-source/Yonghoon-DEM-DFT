@@ -364,3 +364,5 @@ evidence/reil_c4_env_rebuild_selftest_v4_20261221/** -text
 evidence/reil_c4_env_rebuild_send_v4_20261221/** -text
 # 2026-12-21: REIL-C4ENV-REBUILD-v4 검토 회신 — <창>/ = ZIP 원본 + originals/ (안전 풀기) · 회신이 오기 전에 미리 둔다 — bytes 그대로
 reviews/review_reil_c4_env_rebuild_v4_20261221/** -text
+# 2026-12-22: REIL-C4ENV-REBUILD-v4 회신 지적의 주 세션 재현 (임시 샌드박스 · 스크립트 둘 · 출력 · 앞뒤 상태 · 재구축 실행 아님 · 원장 §197) — bytes 그대로
+evidence/reil_c4_env_rebuild_review_v4_repro_20261222/** -text

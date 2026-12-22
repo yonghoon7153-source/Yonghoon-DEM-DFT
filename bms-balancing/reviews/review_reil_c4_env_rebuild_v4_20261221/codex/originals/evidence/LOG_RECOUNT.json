@@ -1,0 +1,1291 @@
+{
+  "folder": "evidence/reil_c4_env_rebuild_selftest_v4_20261221/",
+  "folder_count": 77,
+  "bytes": 1280285,
+  "README_main_size_sha": 38,
+  "README_sub_size_prefix": 31,
+  "meta_groups": {
+    "green_repro_new": {
+      "rc": 0,
+      "head": "c8ad40c9",
+      "stdout_sha256": "98c4464ef634d83674294f3d76320c667c26e9db4516ab5c73cea0e956f65dca",
+      "selected": 25,
+      "counts": {
+        "PASS": 25
+      },
+      "outside_selection": []
+    },
+    "main_green_repro_new": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "067e8873f7e078a1a32f555dd77a99b32c53e4890c61173fe000f233f6e95df3",
+      "selected": 25,
+      "counts": {
+        "PASS": 25
+      },
+      "outside_selection": []
+    },
+    "main_probe_git_env": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "c395bececc8e2592e7dd068e983e84c4aaaa230f7dde28f16af856bf20ab5722"
+    },
+    "main_red_ms4_prev": {
+      "rc": 1,
+      "head": "bd7bb839",
+      "stdout_sha256": "3d256a24e5ea570cbe56c1c60e2e9b512c761edd82f2eb0ff5530ba07e803805",
+      "selected": 6,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 4
+      },
+      "outside_selection": [
+        "T1b",
+        "T1c",
+        "T1d",
+        "T1e",
+        "T1f",
+        "T1g",
+        "T1h",
+        "T1i",
+        "T71",
+        "T14"
+      ],
+      "selected_cases": {
+        "T1a": "PASS",
+        "T27": "FAIL",
+        "T115": "FAIL",
+        "T116": "FAIL",
+        "T117": "FAIL",
+        "T118": "PASS"
+      }
+    },
+    "main_red_ms4_prev_mirror": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "54392cf802a9cbeb8307d9d5ecb8574f13f9735a062238a88b6344778fd5dae3"
+    },
+    "main_red_ms_prev": {
+      "rc": 1,
+      "head": "bd7bb839",
+      "stdout_sha256": "b31784e95bdab6ffb55a6aa8a607bd877382d76333d6d09a33d9d378eb42a7ad",
+      "selected": 9,
+      "counts": {
+        "FAIL": 7,
+        "PASS": 2
+      },
+      "outside_selection": [],
+      "selected_cases": {
+        "T94": "FAIL",
+        "T107": "FAIL",
+        "T108": "FAIL",
+        "T109": "FAIL",
+        "T110": "FAIL",
+        "T111": "FAIL",
+        "T112": "FAIL",
+        "T113": "PASS",
+        "T114": "PASS"
+      }
+    },
+    "main_red_ms_prev_mirror": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "2dcd25f1c801b41eaf5f6a99284ddc4e51728ecb69f932d1c5e43c1510ab3b95"
+    },
+    "main_red_repro_v3": {
+      "rc": 1,
+      "head": "bd7bb839",
+      "stdout_sha256": "aa37f33fe4969959c0fb378963b12d90defa7fb0ad8f49b921ccd9a6d182316c",
+      "selected": 25,
+      "counts": {
+        "FAIL": 25
+      },
+      "outside_selection": []
+    },
+    "main_selftest_runner": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "fecb39d793e4a07909a3cfbde4da22368630a2f350c90fddf4a33dc914c3e248",
+      "selected": 228,
+      "counts": {
+        "PASS": 228
+      },
+      "outside_selection": []
+    },
+    "mutation_proof_r4_1": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "887e1202d8917a771c6a9cd1ace0cbd0d5c10085882c3db40377fa9bd6fb147b"
+    },
+    "mutation_proof_r4_2": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "aed531c5f2d3b68e466df0e10a46ef4e9cf1cf37ee7c17d8aa9aed694eaf705d"
+    },
+    "mutation_proof_r4_3": {
+      "rc": 0,
+      "head": "bd7bb839",
+      "stdout_sha256": "fb52b8a25a0ead99826e4da5973f1899708ea3c31dd649d5e44e0de59091491d"
+    },
+    "red_ms4_prev": {
+      "rc": 1,
+      "head": "c8ad40c9",
+      "stdout_sha256": "2953a65ce40a8695eec643b8b8452cc1dd908bb20560fa2a35f14714442a75ad",
+      "selected": 6,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 4
+      },
+      "outside_selection": [
+        "T1b",
+        "T1c",
+        "T1d",
+        "T1e",
+        "T1f",
+        "T1g",
+        "T1h",
+        "T1i",
+        "T71",
+        "T14"
+      ],
+      "selected_cases": {
+        "T1a": "PASS",
+        "T27": "FAIL",
+        "T115": "FAIL",
+        "T116": "FAIL",
+        "T117": "FAIL",
+        "T118": "PASS"
+      }
+    },
+    "red_ms4_prev_mirror": {
+      "rc": 0,
+      "head": "c8ad40c9",
+      "stdout_sha256": "01ce099ee511aa910a763d46ea7740695c708f687d7405be9cfec14acf3ed96e"
+    },
+    "red_ms_prev": {
+      "rc": 1,
+      "head": "c8ad40c9",
+      "stdout_sha256": "5d4fb5c5d364ce05d7e165da9f18c527a23c1a730851824b907e83f4c3761f4e",
+      "selected": 9,
+      "counts": {
+        "FAIL": 7,
+        "PASS": 2
+      },
+      "outside_selection": [],
+      "selected_cases": {
+        "T94": "FAIL",
+        "T107": "FAIL",
+        "T108": "FAIL",
+        "T109": "FAIL",
+        "T110": "FAIL",
+        "T111": "FAIL",
+        "T112": "FAIL",
+        "T113": "PASS",
+        "T114": "PASS"
+      }
+    },
+    "red_ms_prev_mirror": {
+      "rc": 0,
+      "head": "c8ad40c9",
+      "stdout_sha256": "555c489728fa8de73376cc1b8a5b3f92f9f1277bdfd77f6392a151cf9cd2ab46"
+    },
+    "red_repro_v3": {
+      "rc": 1,
+      "head": "c8ad40c9",
+      "stdout_sha256": "623a55ae5d7c20ac47ec345f77a2bad61a15928f4333fd30c52f2b59201d4cbe",
+      "selected": 25,
+      "counts": {
+        "FAIL": 25
+      },
+      "outside_selection": []
+    },
+    "selftest_runner": {
+      "rc": 0,
+      "head": "c8ad40c9",
+      "stdout_sha256": "6d26244fa0fc66ba6f224cc7305ccf0bac5ee40a4a69f72d31254003b9e87d4a",
+      "selected": 228,
+      "counts": {
+        "PASS": 228
+      },
+      "outside_selection": []
+    }
+  },
+  "repo_start_equals_end": [
+    {
+      "head": "c8ad40c9fd7b8c72a91a1e4f9122cdcf99784508",
+      "index_and_status_lines": ".git/index sha256 1d0462488302b472d8c5b521a8e0efb5e0dd763872c77b7976553e876a6095ea · status 줄 1",
+      "records": 7
+    },
+    {
+      "head": "bd7bb83971e4f75627bafb0161229fd8c8864469",
+      "index_and_status_lines": ".git/index sha256 9158929df8ee5fc19a69a985036045bd87aefb2f5522b14f5cd3223e5cf9dd78 · status 줄 0",
+      "records": 11
+    }
+  ],
+  "matched_inputs_per_meta": 18,
+  "stderr_empty": true,
+  "sub_main_five_vote_maps_equal": true,
+  "prior_ids_retained": 150,
+  "new_ids_other_than_repro": 53,
+  "RED_fail_GREEN_pass": [
+    "R4-B1a",
+    "R4-B1b",
+    "R4-B1c",
+    "R4-B1d",
+    "R4-B1e",
+    "R4-B2a",
+    "R4-B2b",
+    "R4-B2c",
+    "R4-B2d",
+    "R4-B2e",
+    "R4-IF2a",
+    "R4-IF2b",
+    "R4-IF2c",
+    "R4-IF2d",
+    "R4-IF3a",
+    "R4-IF3b",
+    "R4-IF3c",
+    "R4-IF3d",
+    "R4-IF4a",
+    "R4-IF4b",
+    "R4-N2a",
+    "R4-N2b",
+    "R4-N2c",
+    "R4-N2d",
+    "R4-N2e"
+  ],
+  "source": "Recount from submitted stdout, stderr, metadata, mutation tables and descriptions only. No rerun. Status-line counts are not raw status content.",
+  "mutation": {
+    "totals_by_family": {
+      "M": {
+        "mutations": 27,
+        "expected_FAIL": 33
+      },
+      "N": {
+        "mutations": 38,
+        "expected_FAIL": 53
+      },
+      "X": {
+        "mutations": 80,
+        "expected_FAIL": 171
+      },
+      "F": {
+        "mutations": 71,
+        "expected_FAIL": 108
+      },
+      "G": {
+        "mutations": 16,
+        "expected_FAIL": 23
+      }
+    },
+    "shards": [
+      {
+        "shard": 1,
+        "mutations": 78,
+        "expected_FAIL": 110,
+        "control_passed": 228
+      },
+      {
+        "shard": 2,
+        "mutations": 78,
+        "expected_FAIL": 161,
+        "control_passed": 228
+      },
+      {
+        "shard": 3,
+        "mutations": 76,
+        "expected_FAIL": 117,
+        "control_passed": 228
+      }
+    ],
+    "matched_change_literals": {
+      "HAR": 32,
+      "RUN": 206
+    },
+    "mutants": 232,
+    "expected": 388,
+    "distinct_expected_ids": 202,
+    "unexpected_nonpass_pairs": 1155,
+    "with_extras": 51,
+    "unreached": 0,
+    "extra_or_separate_R4": [
+      "R4-B1d",
+      "R4-IF3a",
+      "R4-IF3b",
+      "R4-IF3c",
+      "R4-IF3d"
+    ],
+    "expected_ids_by_mutant": {
+      "M01": [
+        "T1a"
+      ],
+      "M02": [
+        "T1f"
+      ],
+      "M03": [
+        "T7"
+      ],
+      "M04": [
+        "T9"
+      ],
+      "M05": [
+        "T12",
+        "R-B5a",
+        "T75a"
+      ],
+      "M06": [
+        "T2"
+      ],
+      "M07": [
+        "T4",
+        "T34"
+      ],
+      "M08": [
+        "T8"
+      ],
+      "M09": [
+        "T15"
+      ],
+      "M10": [
+        "T11",
+        "T11b",
+        "T11c"
+      ],
+      "M11": [
+        "T11c"
+      ],
+      "M12": [
+        "T11c"
+      ],
+      "M13": [
+        "T16"
+      ],
+      "M14": [
+        "T19"
+      ],
+      "M15": [
+        "T18",
+        "T96d"
+      ],
+      "M15b": [
+        "T18b"
+      ],
+      "M16": [
+        "T20"
+      ],
+      "M17": [
+        "T21"
+      ],
+      "M18": [
+        "T21"
+      ],
+      "M19": [
+        "T9b"
+      ],
+      "M20": [
+        "T1f"
+      ],
+      "M21": [
+        "T23"
+      ],
+      "M22": [
+        "T25"
+      ],
+      "M23": [
+        "T25b"
+      ],
+      "M24": [
+        "T24"
+      ],
+      "M25": [
+        "T26"
+      ],
+      "M27": [
+        "T28"
+      ],
+      "N01": [
+        "T30",
+        "T1a"
+      ],
+      "N02": [
+        "T32"
+      ],
+      "N03": [
+        "T33"
+      ],
+      "N04": [
+        "T34"
+      ],
+      "N05": [
+        "T40"
+      ],
+      "N06": [
+        "T41",
+        "T42"
+      ],
+      "N07": [
+        "T2a"
+      ],
+      "N08": [
+        "T44"
+      ],
+      "N09": [
+        "T45",
+        "R-B2c",
+        "R-B2f",
+        "R-B2h"
+      ],
+      "N10": [
+        "T50"
+      ],
+      "N11": [
+        "T52"
+      ],
+      "N12": [
+        "T53"
+      ],
+      "N13": [
+        "T54"
+      ],
+      "N14": [
+        "T65",
+        "T66"
+      ],
+      "N15": [
+        "T62"
+      ],
+      "N16": [
+        "T63",
+        "T64",
+        "R-N1c"
+      ],
+      "N17": [
+        "T60",
+        "T61"
+      ],
+      "N18": [
+        "T68",
+        "T69"
+      ],
+      "N19": [
+        "T20"
+      ],
+      "N20": [
+        "R-N2a",
+        "R-N2d"
+      ],
+      "N21": [
+        "R-N2b"
+      ],
+      "N22": [
+        "R-N2b"
+      ],
+      "N23": [
+        "T74"
+      ],
+      "N24": [
+        "R-N2d"
+      ],
+      "N25": [
+        "R-N3a"
+      ],
+      "N26": [
+        "R-N3b"
+      ],
+      "N27": [
+        "R-N1"
+      ],
+      "N28": [
+        "R-W1",
+        "T45",
+        "R-IF1g"
+      ],
+      "N29": [
+        "T27"
+      ],
+      "N30": [
+        "T27"
+      ],
+      "N31": [
+        "T27"
+      ],
+      "N32": [
+        "T27"
+      ],
+      "N33": [
+        "T27"
+      ],
+      "N34": [
+        "T27b"
+      ],
+      "N35": [
+        "T27",
+        "T1g"
+      ],
+      "N36": [
+        "T9",
+        "T23"
+      ],
+      "N37": [
+        "T27"
+      ],
+      "N38": [
+        "T27"
+      ],
+      "X01": [
+        "R-B1b"
+      ],
+      "X02": [
+        "R-B1a",
+        "R-B1b"
+      ],
+      "X03": [
+        "R-B1c",
+        "R-B1d",
+        "R-B2j"
+      ],
+      "X04": [
+        "R-B2j"
+      ],
+      "X05": [
+        "R-B2a",
+        "R-B2b",
+        "R-B2d",
+        "R-B2e",
+        "R-B2g",
+        "T40"
+      ],
+      "X06": [
+        "R-B2a",
+        "R-B2b",
+        "R-B2d"
+      ],
+      "X07": [
+        "R-B2g"
+      ],
+      "X08": [
+        "R-B2e"
+      ],
+      "X09": [
+        "R-B2i"
+      ],
+      "X10": [
+        "R-B2c"
+      ],
+      "X11": [
+        "R-B2h"
+      ],
+      "X12": [
+        "R-B2f"
+      ],
+      "X13": [
+        "R-B3a",
+        "R-B3b"
+      ],
+      "X14": [
+        "R-B3c",
+        "R-B3g",
+        "R-B3j"
+      ],
+      "X15": [
+        "R-B3g"
+      ],
+      "X16": [
+        "T72"
+      ],
+      "X17": [
+        "R-B3d",
+        "T73f"
+      ],
+      "X18": [
+        "T73a"
+      ],
+      "X19": [
+        "T73b"
+      ],
+      "X20": [
+        "T73c"
+      ],
+      "X21": [
+        "T73d"
+      ],
+      "X22": [
+        "T73e"
+      ],
+      "X23": [
+        "R-B3e"
+      ],
+      "X24": [
+        "R-B3h"
+      ],
+      "X25": [
+        "R-B3f"
+      ],
+      "X26": [
+        "R-B3i"
+      ],
+      "X27": [
+        "T71",
+        "R-B4a",
+        "R-B4b",
+        "R-B4c",
+        "R-B4d",
+        "R-B4e",
+        "R-B4f",
+        "R-B4g",
+        "R-B4h",
+        "R-B4i"
+      ],
+      "X28": [
+        "T71",
+        "R-B4a",
+        "R-B4b",
+        "R-B4c",
+        "R-B4d",
+        "R-B4f",
+        "R-B4g",
+        "R-B4h",
+        "R-B4i"
+      ],
+      "X29": [
+        "T71",
+        "R-B4e"
+      ],
+      "X30": [
+        "T27",
+        "T71",
+        "R-B4e"
+      ],
+      "X31": [
+        "T71",
+        "R-B4i"
+      ],
+      "X32": [
+        "R-B4a",
+        "R-B4b",
+        "R-B4c",
+        "R-B4e"
+      ],
+      "X33": [
+        "R-B4f"
+      ],
+      "X34": [
+        "R-B4g"
+      ],
+      "X35": [
+        "R-B4h"
+      ],
+      "X36": [
+        "R-B5a",
+        "T75a"
+      ],
+      "X37": [
+        "R-B5b",
+        "T91b"
+      ],
+      "X38": [
+        "R-B5c"
+      ],
+      "X39": [
+        "R4-B1c",
+        "T105"
+      ],
+      "X40": [
+        "T9c"
+      ],
+      "X41": [
+        "T26c"
+      ],
+      "X42": [
+        "R-B5b",
+        "T75b",
+        "T76a",
+        "T76b",
+        "T77a",
+        "T77b",
+        "T78",
+        "T79a",
+        "T79b",
+        "T81b"
+      ],
+      "X43": [
+        "R-IF1a"
+      ],
+      "X44": [
+        "R-IF1b"
+      ],
+      "X45": [
+        "R-IF1c",
+        "R-N2d"
+      ],
+      "X46": [
+        "R-IF1d"
+      ],
+      "X47": [
+        "R-IF1e"
+      ],
+      "X48": [
+        "R-IF1f"
+      ],
+      "X49": [
+        "R-IF1g"
+      ],
+      "X50": [
+        "R-IF2a"
+      ],
+      "X51": [
+        "R-IF2a"
+      ],
+      "X52": [
+        "R-IF2b"
+      ],
+      "X53": [
+        "R-IF2c"
+      ],
+      "X54": [
+        "R-N1b",
+        "R-B2i"
+      ],
+      "X55": [
+        "R-N1c"
+      ],
+      "X56": [
+        "T27"
+      ],
+      "X57": [
+        "T27"
+      ],
+      "X58": [
+        "T27"
+      ],
+      "X59": [
+        "T75a"
+      ],
+      "X60": [
+        "T75b",
+        "T76a",
+        "T76b",
+        "T77a",
+        "T77b",
+        "T78"
+      ],
+      "X61": [
+        "T75b",
+        "T76a",
+        "T76b",
+        "T78"
+      ],
+      "X62": [
+        "T76a",
+        "T76b",
+        "T77a",
+        "T77b"
+      ],
+      "X63": [
+        "T76a"
+      ],
+      "X64": [
+        "T76a",
+        "T77a",
+        "T77b",
+        "T77d"
+      ],
+      "X65": [
+        "T27c",
+        "T76a",
+        "T77a",
+        "T77b",
+        "T77d"
+      ],
+      "X66": [
+        "T77a",
+        "T77b",
+        "T77c",
+        "T77d",
+        "T77e",
+        "T83"
+      ],
+      "X67": [
+        "R-B5c",
+        "T77c",
+        "T77d",
+        "T77e",
+        "T104"
+      ],
+      "X68": [
+        "T77a",
+        "T77b",
+        "T101"
+      ],
+      "X69": [
+        "T77a",
+        "T77b",
+        "T77c",
+        "T77d",
+        "T81b",
+        "T83"
+      ],
+      "X70": [
+        "T78"
+      ],
+      "X71": [
+        "T78",
+        "T77e"
+      ],
+      "X72": [
+        "T78"
+      ],
+      "X73": [
+        "T78"
+      ],
+      "X74": [
+        "T79a",
+        "T79b",
+        "T79c"
+      ],
+      "X75": [
+        "T79a",
+        "T79b"
+      ],
+      "X76": [
+        "T79b"
+      ],
+      "X77": [
+        "T80a"
+      ],
+      "X78": [
+        "T80b"
+      ],
+      "X80": [
+        "T77d",
+        "T94"
+      ],
+      "X81": [
+        "T88"
+      ],
+      "F01": [
+        "T81a"
+      ],
+      "F02": [
+        "T118"
+      ],
+      "F03": [
+        "R4-B1e"
+      ],
+      "F04": [
+        "T90"
+      ],
+      "F05": [
+        "R4-B2d",
+        "R4-B2e"
+      ],
+      "F06": [
+        "R4-B2e",
+        "T92"
+      ],
+      "F07": [
+        "T89"
+      ],
+      "F08": [
+        "T93"
+      ],
+      "F09": [
+        "R4-B1b"
+      ],
+      "F10": [
+        "R4-B1a",
+        "T82"
+      ],
+      "F11": [
+        "R4-B1a"
+      ],
+      "F12": [
+        "T105"
+      ],
+      "F13": [
+        "T84",
+        "T85",
+        "T86"
+      ],
+      "F14": [
+        "T85"
+      ],
+      "F15": [
+        "T84"
+      ],
+      "F16": [
+        "T86"
+      ],
+      "F17": [
+        "R4-B2a",
+        "R4-B2b"
+      ],
+      "F18": [
+        "R4-B2c",
+        "T103a"
+      ],
+      "F19": [
+        "T103a"
+      ],
+      "F20": [
+        "T91a"
+      ],
+      "F21": [
+        "T27d",
+        "R4-B2c"
+      ],
+      "F22": [
+        "T27d",
+        "R4-B2b"
+      ],
+      "F23": [
+        "T81a",
+        "T81b"
+      ],
+      "F24": [
+        "T29b"
+      ],
+      "F25": [
+        "R4-IF2b"
+      ],
+      "F26": [
+        "R4-IF2b"
+      ],
+      "F27": [
+        "R4-IF2b"
+      ],
+      "F28": [
+        "R4-IF2b"
+      ],
+      "F29": [
+        "R4-IF2a",
+        "T100",
+        "T81b"
+      ],
+      "F30": [
+        "T100",
+        "T81b"
+      ],
+      "F31": [
+        "R4-IF2d",
+        "T95c",
+        "T95b"
+      ],
+      "F32": [
+        "T95b"
+      ],
+      "F33": [
+        "T95a"
+      ],
+      "F34": [
+        "R4-IF2c",
+        "T97a",
+        "T97b",
+        "T97c"
+      ],
+      "F35": [
+        "R4-IF2c",
+        "T97a",
+        "T97b",
+        "T97c"
+      ],
+      "F36": [
+        "T97d"
+      ],
+      "F37": [
+        "T97b"
+      ],
+      "F38": [
+        "T76a"
+      ],
+      "F39": [
+        "T101"
+      ],
+      "F40": [
+        "T106"
+      ],
+      "F41": [
+        "T77b"
+      ],
+      "F42": [
+        "T83",
+        "T88"
+      ],
+      "F43": [
+        "T83"
+      ],
+      "F44": [
+        "T94",
+        "T27d"
+      ],
+      "F45": [
+        "T94"
+      ],
+      "F46": [
+        "T87"
+      ],
+      "F47": [
+        "T77e",
+        "T104"
+      ],
+      "F48": [
+        "T104"
+      ],
+      "F49": [
+        "T79c"
+      ],
+      "F50": [
+        "R4-IF4a",
+        "R4-IF4b",
+        "T95d"
+      ],
+      "F51": [
+        "R4-IF4b",
+        "T95d"
+      ],
+      "F52": [
+        "T95a"
+      ],
+      "F53": [
+        "R4-IF2d",
+        "R4-IF4a",
+        "R4-IF4b"
+      ],
+      "F54": [
+        "R4-N2a",
+        "T96d"
+      ],
+      "F55": [
+        "R4-N2b",
+        "T96d"
+      ],
+      "F56": [
+        "R4-N2c"
+      ],
+      "F57": [
+        "R4-N2d",
+        "T96c"
+      ],
+      "F58": [
+        "R4-N2e",
+        "T96c"
+      ],
+      "F59": [
+        "T96b"
+      ],
+      "F60": [
+        "T96b"
+      ],
+      "F61": [
+        "T96b"
+      ],
+      "F62": [
+        "T27d"
+      ],
+      "F63": [
+        "T27"
+      ],
+      "F64": [
+        "T27"
+      ],
+      "F65": [
+        "T27",
+        "T27c"
+      ],
+      "F66": [
+        "T27",
+        "T27c"
+      ],
+      "F67": [
+        "T27",
+        "T27c"
+      ],
+      "F68": [
+        "T27",
+        "T81e"
+      ],
+      "F69": [
+        "T81e"
+      ],
+      "F70": [
+        "T81c"
+      ],
+      "F71": [
+        "T81c"
+      ],
+      "G01": [
+        "T107"
+      ],
+      "G02": [
+        "T108"
+      ],
+      "G03": [
+        "T109"
+      ],
+      "G04": [
+        "T110"
+      ],
+      "G05": [
+        "T111",
+        "T112"
+      ],
+      "G06": [
+        "T113"
+      ],
+      "G07": [
+        "T114"
+      ],
+      "G08": [
+        "T94"
+      ],
+      "G09": [
+        "T81b",
+        "T109",
+        "T110"
+      ],
+      "G10": [
+        "T115",
+        "T116",
+        "T117"
+      ],
+      "G11": [
+        "T27"
+      ],
+      "G12": [
+        "T27"
+      ],
+      "G13": [
+        "T117"
+      ],
+      "G14": [
+        "T115",
+        "T116"
+      ],
+      "G15": [
+        "T116"
+      ],
+      "G16": [
+        "T115",
+        "T117"
+      ]
+    },
+    "IF3_extra": {
+      "M01": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ],
+      "N01": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ],
+      "N03": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ],
+      "N32": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c"
+      ],
+      "X03": [
+        "R4-IF3d"
+      ],
+      "X37": [
+        "R4-IF3b",
+        "R4-IF3c"
+      ],
+      "X41": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ],
+      "X42": [
+        "R4-IF3a"
+      ],
+      "X61": [
+        "R4-IF3d"
+      ],
+      "X66": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ],
+      "X67": [
+        "R4-IF3b",
+        "R4-IF3c"
+      ],
+      "X68": [
+        "R4-IF3a"
+      ],
+      "X69": [
+        "R4-IF3a"
+      ],
+      "X71": [
+        "R4-IF3d"
+      ],
+      "X72": [
+        "R4-IF3d"
+      ],
+      "F01": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ],
+      "F23": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ],
+      "F42": [
+        "R4-IF3b",
+        "R4-IF3c"
+      ],
+      "F62": [
+        "R4-IF3a",
+        "R4-IF3b",
+        "R4-IF3c",
+        "R4-IF3d"
+      ]
+    }
+  },
+  "README_sub_empty_stderr": [
+    "green_repro_new.stderr.log",
+    "red_ms4_prev.stderr.log",
+    "red_ms4_prev_mirror.stderr.log",
+    "red_ms_prev.stderr.log",
+    "red_ms_prev_mirror.stderr.log",
+    "red_repro_v3.stderr.log",
+    "selftest_runner.stderr.log"
+  ],
+  "method": "Parallel mutation stdout joined to summary by mutant ID. Each registered old substring matched once, no changes applied. Selected result IDs only for --only runs. Logged failures include extra cases, excluded from expected total.",
+  "probe_log_only": {
+    "git": "2.43.0",
+    "nine": [
+      "GIT_CONFIG",
+      "GIT_CONFIG_PARAMETERS",
+      "GIT_CONFIG_COUNT",
+      "GIT_IMPLICIT_WORK_TREE",
+      "GIT_GRAFT_FILE",
+      "GIT_NO_REPLACE_OBJECTS",
+      "GIT_REPLACE_REF_BASE",
+      "GIT_PREFIX",
+      "GIT_SHALLOW_FILE"
+    ],
+    "ancestor_only": [
+      "GIT_GRAFT_FILE",
+      "GIT_SHALLOW_FILE"
+    ],
+    "file": "main_probe_git_env.stdout.log",
+    "scope": "rev-parse, empty cached diff, merge-base. No S10 publication, file trace or nonempty replacement case observed in that probe."
+  }
+}

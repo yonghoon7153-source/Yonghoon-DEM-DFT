@@ -1,0 +1,42 @@
+runner e6a43431959192dd harness c9e7219eafce5a86 git version 2.43.0
+
+== CG-B1 (a) 파일을 가리키는 추적 env — 하네스 precheck 한 번 (대상 = 저장소/.git/cg.log · 미리 'seed' 5 B)
+  GIT_TRACE · rc=0 · bytes=3041 · changed=True
+  GIT_TRACE_SETUP · rc=0 · bytes=8895 · changed=True
+  GIT_TRACE_PERFORMANCE · rc=0 · bytes=8571 · changed=True
+  GIT_TRACE_REFS · rc=0 · bytes=29662 · changed=True
+  GIT_TRACE_PACK_ACCESS · rc=0 · bytes=5 · changed=False
+  GIT_TRACE_SHALLOW · rc=0 · bytes=5 · changed=False
+  GIT_TRACE_PACKET · rc=0 · bytes=5 · changed=False
+  GIT_TRACE_PACKFILE · rc=0 · bytes=5 · changed=False
+  GIT_TRACE_CURL · rc=0 · bytes=5 · changed=False
+  GIT_TRACE_FSMONITOR · rc=0 · bytes=5 · changed=False
+  GIT_TRACE2 · rc=0 · bytes=20617 · changed=True
+  GIT_TRACE2_EVENT · rc=0 · bytes=62924 · changed=True
+  GIT_TRACE2_PERF · rc=0 · bytes=50330 · changed=True
+
+== CG-B1 (b) 설정으로 같은 출력 — trace2.*Target (전역 설정 · env 이름은 추적 이름이 아님)
+  GIT_CONFIG_GLOBAL → trace2.normalTarget · rc=0 · bytes=20709 · changed=True
+  GIT_CONFIG_GLOBAL → trace2.perfTarget · rc=0 · bytes=50100 · changed=True
+  GIT_CONFIG_GLOBAL → trace2.eventTarget · rc=0 · bytes=62694 · changed=True
+  ~/.gitconfig 의 trace2.normalTarget (GIT_* env 0) · rc=0 · bytes=20341 · changed=True
+
+== CG-B1 (c) 프로그램을 부르는 길 — fsmonitor · 훅
+  core.fsmonitor = 프로그램 → precheck · rc=0 · bytes=47 · changed=True
+  reference-transaction (hooks) · rc_p=0 · precheck_changed=False · rc_run=0 · run_changed=True · calls=2
+  reference-transaction (hooksPath) · rc_p=0 · precheck_changed=False · rc_run=0 · run_changed=True · calls=2
+  post-index-change (hooks) · rc_p=0 · precheck_changed=False · rc_run=0 · run_changed=True · calls=4
+  post-index-change (hooksPath) · rc_p=0 · precheck_changed=False · rc_run=0 · run_changed=True · calls=4
+
+== CG-B2 대체 객체 — H 를 H′ (원장 한 줄 더) 로 바꿔 읽음 · 작업트리 · index 도 H′
+  대체 있음 · rc_p=0 · rc_run=0 · ok=True · parent_is_H=True · changed_files_match=True · diff_seen=61 · diff_true=62 · outside_E2_seen=[] · outside_E2_true=['bms-balancing/docs/LEDGER.md']
+  대체 없음 (대조) · rc_p=0 · rc_run=0 · ok=True · parent_is_H=True · changed_files_match=True · diff_seen=61 · diff_true=61 · outside_E2_seen=[] · outside_E2_true=[]
+
+== CG-IF1 (a) 게시 · reset 성공 + 관측 실패 (rc 1) + 11_after_commit.json 쓰기 실패 → stderr 의 게시 상태 줄
+  관측 실패 + 기록 실패 · rc_p=0 · rc_run=1 · line='S10 의 기록 쓰기가 예외로 끝났다 — 11_after_commit.json 이 없거나 불완전할 수 있다 (STOP.json 도 · 다시 쓰지 않는다 · rc 1) · 커밋 405fac9e7b66895983ed78164458f54888bdc9d2 은 가지 refs/heads/master 에 게시됐다 · 실제 index 의 E2 맞춤 끝남: OSError: [Errno 28] No space left on device'
+    STOP.json (E2 · 미추적) · step=S10 · reason='RuntimeError: 게시 뒤 기본 index 를 관측하지 못함 (rc 1) — 정상으로 보지 않는다 · 커밋 405fac9e7b66895983ed78164458f54888bdc9d2 은 가지 refs/heads/master 에 게시됐고 실제 index 맞춤은 끝났다 · 손으로 확인'
+
+== CG-IF1 (b) 하네스: run 이 상한에서 끊김 (rc 124 쪽) + outer_return.json 쓰기 실패
+  쓰기 실패 없음 (대조) · rc=124 · manual_check_on_stderr=True · stderr_bytes=450
+  쓰기 실패 있음 · rc=예외 OSError: [Errno 28] No space left on device · manual_check_on_stderr=False · stderr_bytes=0
+SP0 absent: True

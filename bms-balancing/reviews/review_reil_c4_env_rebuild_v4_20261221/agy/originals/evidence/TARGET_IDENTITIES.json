@@ -1,0 +1,258 @@
+{
+  "request_id": "REIL-C4ENV-REBUILD-v4",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "90a915c87419289774d5a79e3773c11f6db5f4b6",
+  "identities": {
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md": {
+      "bytes": 35622,
+      "lines": 177,
+      "sha256": "b1e7cf18ae4493dda88d78ef24119508f5d9ce6c407bfbdf3038f423f0543634"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": {
+      "bytes": 30419,
+      "lines": 143,
+      "sha256": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": {
+      "bytes": 8072,
+      "lines": 54,
+      "sha256": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": {
+      "bytes": 61931,
+      "lines": 424,
+      "sha256": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7"
+    },
+    "bms-balancing/scripts/reil_c4_env_rebuild_run.py": {
+      "bytes": 152222,
+      "lines": 1934,
+      "sha256": "e6a43431959192dd02c75ef14caac45d5ea5816646b2a289110230fcf5da87a4"
+    },
+    "bms-balancing/scripts/reil_c4_env_rebuild_harness.py": {
+      "bytes": 27297,
+      "lines": 435,
+      "sha256": "c9e7219eafce5a86438995e531ed07f3db2266ef072994624dfac2487499a528"
+    },
+    "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md": {
+      "bytes": 776892,
+      "lines": 5181,
+      "sha256": "352ff9dec08218a27619c66c041f77cda1d5416d18e4d80c1b0786e034664a3c"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": {
+      "bytes": 35438,
+      "lines": 583,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787"
+    },
+    "bms-balancing/scripts/reil_c6_profile.py": {
+      "bytes": 15915,
+      "lines": 260,
+      "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    },
+    "bms-balancing/scripts/reil_c4a_env_gate.py": {
+      "bytes": 21268,
+      "lines": 450,
+      "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+    },
+    "degradation-degeneracy/tools/env_profile.py": {
+      "bytes": 22333,
+      "lines": 417,
+      "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+    },
+    "bms-balancing/.gitattributes": {
+      "bytes": 53412,
+      "lines": 366,
+      "sha256": "e41b62f5f44d5e4616c66871938f5f6de6b07c76b8c4fd4d543f3ace664a9261"
+    }
+  },
+  "protected_trees_checked": 19,
+  "protected_trees_mismatches": [],
+  "protected_files_checked": 17,
+  "protected_files_mismatches": [],
+  "protected_diff_v2_v4": [],
+  "protected_diff_v3_v4": [],
+  "v3_diffs": {
+    "run": {
+      "exact_byte_match": true,
+      "recorded_bytes": 78702,
+      "recorded_sha256": "d6494e204453a563a15006495a1117a518bc29170f76a2b5d3a3bd0937c60329",
+      "plus_lines_incl_hdr": 478,
+      "minus_lines_incl_hdr": 127,
+      "headers": [
+        "--- b447eb7e:bms-balancing/scripts/reil_c4_env_rebuild_run.py",
+        "+++ 작업트리:bms-balancing/scripts/reil_c4_env_rebuild_run.py"
+      ]
+    },
+    "harness": {
+      "exact_byte_match": true,
+      "recorded_bytes": 8890,
+      "recorded_sha256": "ec135cb20f38379fb63c3db11f79a7e1d9e1f1d943a59beafc8751f6a240fd92",
+      "plus_lines_incl_hdr": 30,
+      "minus_lines_incl_hdr": 5,
+      "headers": [
+        "--- b447eb7e:bms-balancing/scripts/reil_c4_env_rebuild_harness.py",
+        "+++ 작업트리:bms-balancing/scripts/reil_c4_env_rebuild_harness.py"
+      ]
+    }
+  },
+  "selftest_v4": {
+    "tracked_count": 77,
+    "disk_count": 77,
+    "symlinks": [],
+    "total_bytes": 1280285,
+    "tree_sha": "29c7bea323a2e480624cbfc2efb261c9cc4cc1a9"
+  },
+  "readme_s15_verified": {
+    "main_files": 38,
+    "sub_files": 38,
+    "mismatches": [],
+    "missing": [],
+    "extra": []
+  },
+  "mutation_exact_recount": {
+    "chunks": [
+      {
+        "chunk": 1,
+        "quick": false,
+        "muts": 78,
+        "caught": 78,
+        "exp_fail": 110,
+        "exp_unreached": 0,
+        "exp_other": 0,
+        "bonus_muts": 17,
+        "bonus_cases": 574
+      },
+      {
+        "chunk": 2,
+        "quick": false,
+        "muts": 78,
+        "caught": 78,
+        "exp_fail": 161,
+        "exp_unreached": 0,
+        "exp_other": 0,
+        "bonus_muts": 20,
+        "bonus_cases": 253
+      },
+      {
+        "chunk": 3,
+        "quick": false,
+        "muts": 76,
+        "caught": 76,
+        "exp_fail": 117,
+        "exp_unreached": 0,
+        "exp_other": 0,
+        "bonus_muts": 14,
+        "bonus_cases": 328
+      }
+    ],
+    "controls": [
+      {
+        "chunk": 1,
+        "name": "RM0 변이 없음 (대조군)",
+        "ok": true,
+        "rc": 0,
+        "counts": {
+          "PASS": 228,
+          "FAIL": 0,
+          "UNREACHED": 0
+        }
+      },
+      {
+        "chunk": 2,
+        "name": "RM0 변이 없음 (대조군)",
+        "ok": true,
+        "rc": 0,
+        "counts": {
+          "PASS": 228,
+          "FAIL": 0,
+          "UNREACHED": 0
+        }
+      },
+      {
+        "chunk": 3,
+        "name": "RM0 변이 없음 (대조군)",
+        "ok": true,
+        "rc": 0,
+        "counts": {
+          "PASS": 228,
+          "FAIL": 0,
+          "UNREACHED": 0
+        }
+      }
+    ],
+    "total_muts": 232,
+    "unique_muts": 232,
+    "caught": 232,
+    "exp_total": 388,
+    "exp_fail": 388,
+    "exp_unreached": 0,
+    "exp_other": 0,
+    "bonus_muts": 51,
+    "bonus_cases": 1155,
+    "bonus_unreached": 0,
+    "errors_total": 0,
+    "markers_total": 0,
+    "stderr_total": 0
+  },
+  "sub_vs_main_parity": {
+    "red_repro_v3": {
+      "sub_n": 25,
+      "main_n": 25,
+      "exact_status_match": true
+    },
+    "green_repro_new": {
+      "sub_n": 25,
+      "main_n": 25,
+      "exact_status_match": true
+    },
+    "red_ms_prev": {
+      "sub_n": 9,
+      "main_n": 9,
+      "exact_status_match": true
+    },
+    "red_ms4_prev": {
+      "sub_n": 16,
+      "main_n": 16,
+      "exact_status_match": true
+    },
+    "selftest_runner": {
+      "sub_n": 228,
+      "main_n": 228,
+      "exact_status_match": true
+    }
+  },
+  "main_meta_invariance_11_of_11": true,
+  "nov_34_records_s9e_check": {
+    "files": 34,
+    "rows_total": 13398,
+    "rows_bad_cols": 0,
+    "rows_hashless": 5741,
+    "hashless_self_record": 34,
+    "hashless_pyc": 5707,
+    "hashless_other": [],
+    "hashless_outside_or_bad": []
+  },
+  "ledger_fence_a13": {
+    "exact_line_count": 0,
+    "substr_count": 0,
+    "git_log_S_commits": []
+  },
+  "fixed_tools_ast_env_refs": {
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": [],
+    "bms-balancing/scripts/reil_c6_profile.py": [],
+    "bms-balancing/scripts/reil_c4a_env_gate.py": [],
+    "degradation-degeneracy/tools/env_profile.py": []
+  },
+  "v4_e2_template_check": {
+    "keys_exact_11": true,
+    "request_keys_exact_2": true,
+    "request_path_match": true,
+    "runner_sha_match": true,
+    "harness_sha_match": true,
+    "checker_sha_match": true,
+    "profile_sha_match": true,
+    "gate_sha_match": true,
+    "env_profile_sha_match": true
+  },
+  "v4_e1_approved_target_match": true,
+  "trailer_sha256": "ef5050210b595c7fbe202524da3443b1e3744b115ad3a8f8712436b9e2c3a2fb"
+}

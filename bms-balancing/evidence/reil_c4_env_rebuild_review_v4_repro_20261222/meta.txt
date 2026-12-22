@@ -1,0 +1,12 @@
+start 2026-12-22T06:35:11Z
+HEAD a12b873385c3edb2e7d8748652fd53dc58cd61b7 · index 2d9774ac24796fc7 · status 줄 1 · SP0 없음
+repro_cg rc 0 · stdout 3656 B · stderr 0 B
+git_env_probe rc 0 · stdout 1370 B · stderr 0 B
+HEAD a12b873385c3edb2e7d8748652fd53dc58cd61b7 · index 2d9774ac24796fc7 · status 줄 1 · SP0 없음
+end 2026-12-22T06:35:31Z
+work 폴더에 남은 것 0
+00edeff437738bd68b00b2f974f7b6f9ac6ba63e6ce32f10e02232ddc614e8a6  repro_cg.py
+4a567893a363417f98724c976920fc7e7d4f6e9fe55f2050bc8802122d97ea96  git_env_probe.py
+e6a43431959192dd02c75ef14caac45d5ea5816646b2a289110230fcf5da87a4  bms-balancing/scripts/reil_c4_env_rebuild_run.py
+c9e7219eafce5a86438995e531ed07f3db2266ef072994624dfac2487499a528  bms-balancing/scripts/reil_c4_env_rebuild_harness.py
+a05edb10ad1be44087ebea6838080f37778bdca2df8f573f3cb794bd53b14445  bms-balancing/evidence/reil_c4_env_rebuild_selftest_v4_20261221/sandbox_lib.py
