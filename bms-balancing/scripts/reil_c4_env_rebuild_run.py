@@ -141,15 +141,17 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
     내용도 적지 않음). 하네스도 같은 함수로 첫 쓰기 전에 본다. v4 의 재지정 일곱 이름은 이 안에 든다. 새 컨테이너가 모르는 이름을 넣으면 코드를 고치지
     않고 1저자에게 묻는다 (AA2).
   - CG-B1 git: `Run.git` 은 물려받은 GIT_* 를 하나도 넘기지 않고 (알려진 것도) `GIT_FLAGS` · `GIT_ENV` 를 늘 붙인다 — 훅 · fsmonitor · 추적 · 대체 객체 · 없는
-    객체의 자동 내려받기 (부분 복제) 끔. 시스템 · 사용자 설정은 읽지 않는다 (`GIT_ENV_CLOSED`). 서명 · 이름이 필요한 셋 (`config commit.gpgsign` ·
-    `commit-tree` · `update-ref`) 만 읽고 (`user=True`), 그 셋의 TMPDIR 은 소유한 `R/tmp` 다 (서명 임시 파일의 자리). 저장소 자신의 설정이 파일 내용을 거르게
-    하는 프로그램 (필터 · textconv) 은 인자로 끌 수 없어 `checks` 가 이름을 보고 (status 앞에서) 거부한다. 남는 바깥 프로그램은 서명 도구 하나다.
+    객체의 자동 내려받기 (부분 복제) 끔 · status 의 비교 규칙 고정 (저장소 설정이 느슨하게 하지 못한다). 시스템 · 사용자 설정은 읽지 않는다
+    (`GIT_ENV_CLOSED`). 서명 · 이름이 필요한 셋 (`config commit.gpgsign` · `commit-tree` · `update-ref`) 만 읽고 (`user=True`), 그 셋의 TMPDIR 은 소유한
+    `R/tmp` 다 (서명 임시 파일의 자리). 인자로 끌 수 없는 셋 — 저장소 자신의 설정이 파일 내용을 거르게 하는 프로그램 (필터 · textconv) · 서브모듈 (status 가
+    안쪽 저장소의 git 을 부르고 그쪽 필터가 돈다) · index 의 숨김 표시 (status 가 그 파일의 변경을 말하지 않는다) — 은 `require_plain_repo` 가 이름과 수를
+    보고 첫 status 앞에서 막는다 (precheck · S0 거부 rc 2 · S10 은 게시 없이 멈춤). 남는 바깥 프로그램은 서명 도구 하나다.
   - CG-B2: 모든 git 이 원본 객체를 본다 (`--no-replace-objects`) — 게시 전 대조의 부모도 진짜 부모다. precheck · S0 은 대체 ref (`refs/replace/`) 나 접붙임
     파일 (`.git/info/grafts`) 이 있으면 거부한다.
   - CG-IF1: 게시 뒤 '맞춤 명령' (`Run.index_reset`) 과 '관측한 E2 차이 수' (`Run.index_e2_left`) 를 따로 둔다 (기록 = commit.real_index_reset ·
     real_index_e2_left). 관측에서 차이 0 을 본 때만 '맞춤 끝남' 이라 적고, 나머지는 '끝난 것으로 보지 않는다 · 손으로 확인 · push 보류' 다.
   - 검토 발견이 아닌 것 (주 세션): 자식 env 에서 `SSLKEYLOGFILE` (TLS 키를 파일에 쓰게 하는 이름) 도 뺀다 · 훅 설명 정정 (위 CE-B5) · 서명 임시 파일의 자리
-    (위 `R/tmp`) · 저장소 자신의 필터 · textconv 거부 (위).
+    (위 `R/tmp`) · 저장소 자신의 필터 · textconv · 서브모듈 · 숨김 표시를 막음 (위 `require_plain_repo`) · status 의 비교 규칙 고정 (위 `GIT_FLAGS`).
 """
 from __future__ import annotations
 
@@ -195,6 +197,7 @@ GIT_FLAGS = ("--no-optional-locks", "--no-replace-objects",                     
              "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",                     # v5 · CG-B1 — 훅 · fsmonitor 프로그램 0
              "-c", "core.attributesFile=/dev/null", "-c", "core.excludesFile=/dev/null",         # 설정을 닫아도 ~/.config/git/{attributes,ignore} 는 읽으므로
              "-c", "core.checkStat=minimal", "-c", "core.trustctime=false",                      # v4 때 사용자 설정이 주던 값 (status 가 전체를 다시 해시하지 않게)
+             "-c", "core.ignoreCase=false", "-c", "core.fileMode=true", "-c", "core.symlinks=true",   # 저장소 설정이 status 의 비교를 느슨하게 하지 못하게
              "-c", "log.showSignature=false")                                                    # 저장소 설정이 켜도 log 가 서명 확인 도구를 부르지 않게
 GIT_ENV = {"GIT_NO_LAZY_FETCH": "1", "GIT_ATTR_NOSYSTEM": "1", "GIT_TRACE2": "0", "GIT_TRACE2_PERF": "0", "GIT_TRACE2_EVENT": "0"}
 GIT_ENV_CLOSED = {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"}                  # 시스템 · 사용자 설정을 읽지 않는다 (user=True 셋만 뺀다)
@@ -917,11 +920,26 @@ def bound_branch(run: "Run") -> tuple[str | None, str | None]:
     return out[:-1], None
 
 
+def require_plain_repo(run: "Run") -> None:
+    """v5 (CG-B1 · 주 세션) — 첫 `status` 앞의 문 (checks · S10): status 가 남의 프로그램을 돌리거나 변경을 말하지 않게 하는 저장소 상태 셋이 있으면 예외.
+    ① 저장소 자신의 설정이 파일 내용을 거르게 하는 프로그램 (필터 · textconv) ② 서브모듈 (gitlink 160000 — status 가 안쪽 저장소의 git 을 따로 부르고 그쪽
+    필터가 돈다) ③ index 의 보통 (H) 이 아닌 표시 — 숨김 (assume-unchanged · skip-worktree: 그 파일의 작업트리 변경을 status 가 말하지 않는다) · 병합 중.
+    셋 다 인자로 끌 수 없다. 적는 것 = 수와 이름 앞 셋 (설정 값은 적지 않는다)."""
+    names = run.git_ok("config", "--name-only", "--list", "-z", what="config --list (이름만)").split("\0")
+    rows = [r.partition("\t") for r in run.git_ok("ls-files", "-s", "-v", "-z", what="ls-files -s -v").split("\0") if r]    # '<표시> <모드> <sha> <단>\t<경로>'
+    found = {"파일 내용을 거르는 프로그램을 부르는 저장소 설정": sorted({n for n in names if RUNS_PROGRAM.fullmatch(n)}),
+             "서브모듈": [path for meta, _, path in rows if meta.split()[1] == "160000"],
+             "index 의 숨김 · 병합 중 표시 (assume-unchanged · skip-worktree)": [path for meta, _, path in rows if meta[0] != "H"]}
+    bad = [f"{what} {len(v)} ({' · '.join(ascii(x)[1:-1] for x in v[:3])})" for what, v in found.items() if v]
+    if bad:
+        raise RuntimeError(f"git status 를 믿을 수 없는 저장소 — {' · '.join(bad)} — 인자로 끌 수 없어 멈춘다 (CG-B1)")
+
+
 def checks(run: Run) -> tuple[dict, list, str]:
     """S0 와 precheck 가 같이 쓰는 읽기 전용 대조 — 만들거나 쓰지 않는다.
     v4 판: 하네스 종료 시각 (CF-IF2) · git 의 실제 대상 (CF-B2) · 묶을 가지 · HEAD (CF-B1) 를 보고, identity 에 작업트리 · 가지 · HEAD 를 더한다.
     v4 판 3 차 (MS-4): 읽은 작업트리 (toplevel) · 가지 = 계획의 approved_target 일 때만 (못 읽음도 다름) — 승인된 대상은 info 에 (identity 밖).
-    v5 판: 저장소 자신의 설정이 파일 내용을 거르는 프로그램 (필터 · textconv) 을 부르면 그것을 돌릴 git (status · log -S) 앞에서 예외로 멈춘다 (PC-1 의
+    v5 판: 필터 · textconv 설정 · 서브모듈 · 숨김 표시가 있으면 그것에 걸리는 git (status · log -S) 앞에서 예외로 멈춘다 (`require_plain_repo` · PC-1 의
     통제된 거부 · rc 2) · 대체 ref · 접붙임 파일이 있으면 문제 (CG-B2)."""
     plan, P, info = run.plan, [], {}
     t = time.monotonic()
@@ -943,10 +961,7 @@ def checks(run: Run) -> tuple[dict, list, str]:
     head_ok = bool(re.fullmatch(r"[0-9a-f]{40}", head))
     if not head_ok:                                                                  # v4 · CF-B1 — 묶을 HEAD (40 자 소문자 hex)
         P.append(f"HEAD 가 40 자 sha 가 아님 ({head[:60]!r}) — 묶을 HEAD 가 없다 (CF-B1)")
-    names = run.git_ok("config", "--name-only", "--list", "-z", what="config --list (이름만)").split("\0")    # v5 · CG-B1 — 저장소 자신의 설정 (이름만)
-    runs = sorted({ascii(n)[1:-1] for n in names if RUNS_PROGRAM.fullmatch(n)})
-    if runs:
-        raise RuntimeError(f"저장소 자신의 git 설정이 파일 내용을 거르는 프로그램을 부른다 ({' · '.join(runs)}) — 인자로 끌 수 없어 시작하지 않는다 (CG-B1)")
+    require_plain_repo(run)                                                          # v5 · CG-B1 — 필터 설정 · 서브모듈 · 숨김 표시 (status · log -S 앞)
     repl = need("for-each-ref", "--format=%(refname)", "refs/replace/", what="for-each-ref refs/replace/")   # v5 · CG-B2
     if repl:
         P.append(f"대체 객체 ref 가 있다 ({len(repl.split())} · {repl.split()[:3]}) — 시작하지 않는다 (사람이 보는 git 과 실행기가 보는 원본이 다르다 · CG-B2)")
@@ -1835,6 +1850,7 @@ def s10(run: Run, stopped: bool) -> int:
             protected_end[p] = g.stdout.strip() if g.returncode == 0 else None      # CE-IF1 — 못 읽으면 None (고정값과 달라 문제로)
         problems = [p for p, w in plan["protected_trees"].items() if protected_end[p] != w]
         problems += [p for p, w in plan["protected_files"].items() if not (plan["repo"] / p).is_file() or sha_file(plan["repo"] / p) != w]
+        require_plain_repo(run)                                      # v5 · CG-B1 — 실행 중 생긴 필터 설정 · 서브모듈 · 숨김 표시 (status 앞 · 첫 원인)
         st = run.git("status", "--porcelain=v1", "--untracked-files=all", "--", *plan["guarded"], *plan["protected_trees"])
         dirty_end = st.stdout.splitlines()
         if st.returncode != 0:                                       # V3-N2 (같은 꼴) — 작업트리를 못 읽으면 '변경 0' 으로 보지 않는다
