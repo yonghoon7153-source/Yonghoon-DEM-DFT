@@ -1,0 +1,18 @@
+== number recorded (control) | SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36H_S404 attempt=1 (this arm only; the evaluator allowed it)
+--- release  rc=0
+    OK no submission is open in this folder
+--- the same command  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL summary=no probe=none
+    SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36H_S404 attempt=2 (this arm only; the evaluator allowed it)
+submitted: ['700001', '700002']
+R4 reads: TECH_RESOURCE RERUN_ONCE ['ACCOUNTING:NODE_FAIL'] | accounting file: {'999123': 'COMPLETED', '700001': 'NODE_FAIL'}
+== number lost | submitted: ['700001']
+--- release  rc=0
+    RELEASED the queue has no such job - the same command may be given again
+--- the same command  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+    STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+submitted: ['700001']
+R4 reads: TECH_TOOL FIX_TOOL_NEW_PIN ['NO_RECEIPT_STARTED_UNRESOLVED'] | accounting file: {'999123': 'COMPLETED'}

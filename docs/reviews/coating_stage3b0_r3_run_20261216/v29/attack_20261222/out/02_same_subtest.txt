@@ -1,0 +1,12 @@
+=== the launch
+  refused by the scheduler: rc 2 [] False False
+  later: rc 0
+  ok   refused, later submitted: marker 700001, lock False, again rc 2 submitted ['700001'] | STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for th
+  lost + silent: rc 2 | again rc 2 names release: False | CHECK_STOP failures=1 - nothing launched
+  release rc 0
+  ok   lost + silent, released: marker 700001, lock False, again rc 2 submitted ['700001'] | STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for th
+  the number cannot be written: rc 2 2 2 ['700001'] | STOP job 700001 was submitted, but its number could not be recorded in jobid.txt.  Nothing
+  release rc 0
+  ok   number not written, released: marker 700001, lock False, again rc 2 submitted ['700001'] | STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for th
+  lock removed by hand: rc 2 ['700001'] | CHECK_STOP failures=1 - nothing launched
+  FAIL lock removed by hand: marker None, lock False, again rc 2 submitted ['700001'] | CHECK_STOP failures=1 - nothing launched

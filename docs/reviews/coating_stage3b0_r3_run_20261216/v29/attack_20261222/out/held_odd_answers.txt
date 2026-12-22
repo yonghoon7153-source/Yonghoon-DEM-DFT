@@ -1,0 +1,18 @@
+'700001'                     release rc 0 marker 700001 lock False | RELEASED the open submission was made: job 700001
+                             the same command rc 2 jobs ['700001'] | STOP attempt 2 of this arm was already submitted as job 700001, and this command got no end state for that job (no line)
+'700001;c1'                  release rc 0 marker 700001 lock False | RELEASED the open submission was made: job 700001
+                             the same command rc 2 jobs ['700001'] | STOP attempt 2 of this arm was already submitted as job 700001, and this command got no end state for that job (no line)
+'  700001  '                 release rc 2 marker None lock True | STOP the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2 as   700001  , but its number could not be recorded in rerun_S3B0R3_C18_MU50_DT36_S404_
+                             the same command rc 2 jobs ['700001'] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When
+'700001\\n700002'            release rc 2 marker None lock True | STOP the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2 as 700001 700002, but its number could not be recorded in rerun_S3B0R3_C18_MU50_DT36_S4
+                             the same command rc 2 jobs ['700001'] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When
+'700001_3'                   release rc 2 marker None lock True | STOP the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2 as 700001_3, but its number could not be recorded in rerun_S3B0R3_C18_MU50_DT36_S404_at
+                             the same command rc 2 jobs ['700001'] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When
+'700001_[0-3]'               release rc 2 marker None lock True | STOP the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2 as 700001_03, but its number could not be recorded in rerun_S3B0R3_C18_MU50_DT36_S404_a
+                             the same command rc 2 jobs ['700001'] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When
+'CLUSTER: c1\\n700001'       release rc 2 marker None lock True | STOP the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2 as  1 700001, but its number could not be recorded in rerun_S3B0R3_C18_MU50_DT36_S404_a
+                             the same command rc 2 jobs ['700001'] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When
+'\\n'                        release rc 0 marker 700002 lock False | RELEASED the queue has no such job - the same command may be given again
+                             the same command rc 0 jobs ['700001', '700002'] | SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+'700001+0'                   release rc 2 marker None lock True | STOP the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2 as 7000010, but its number could not be recorded in rerun_S3B0R3_C18_MU50_DT36_S404_att
+                             the same command rc 2 jobs ['700001'] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When

@@ -1,0 +1,5 @@
+tool tree/scripts/coating_mpm_stage3b0_r3.py
+  attempt 1: k=7 ['mkdir attempt_1']: NOT_STARTED, left ['attempt_1'], the arm may run again: False | the log names it: False
+  attempt 1: k=15 -> COMPLETE (['rename to run_record.json'])
+  attempt 2: k=5 ['mkdir attempt_2']: NOT_STARTED, left ['attempt_2'], the arm may run again: False | the log names it: False
+  attempt 2: k=13 -> COMPLETE (['rename to run_record.json'])

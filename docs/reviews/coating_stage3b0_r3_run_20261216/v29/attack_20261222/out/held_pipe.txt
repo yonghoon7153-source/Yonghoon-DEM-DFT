@@ -1,0 +1,5 @@
+=== one arm SIGHUP | submitted: ['700001'] | marker: 700001 | lock left: True | left: ['.s3r3_submitting']
+    log: STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+    same command -> rc 2 | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash <SCRATCH>/attack29/tmp2_o8zc0z/run/r3_run.sh release
+    release -> rc 0 | RELEASED the open submission was made: job 700001
+    marks: {'jobid.txt': '999123', 'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid': '700001', 'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid.over_700001': '700001'}

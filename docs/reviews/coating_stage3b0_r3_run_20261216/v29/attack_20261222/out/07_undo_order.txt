@@ -1,0 +1,8 @@
+attempt 1: worker 2 is cut by the wall time later | worker 1: NOT_STARTED | while worker 2 computes: ['attempt_1'] ['RECORD_HASH_ABSENT:run_record.json']
+  worker 2 ended 66 | the arm reads: TECH_TOOL CLOSED_TECH_HOLD ['RECORD_HASH_ABSENT:run_record.json@attempt_1']
+  the same cut without worker 1: TECH_RESOURCE RERUN_ONCE
+attempt 2: worker 2 is cut by the wall time later | worker 1: NOT_STARTED | while worker 2 computes: ['attempt_1', 'attempt_1.record_hashes.json', 'attempt_2'] ['RECORD_HASH_ABSENT:run_record.json']
+  worker 2 ended 66 | the arm reads: TECH_TOOL CLOSED_TECH_HOLD ['RECORD_HASH_ABSENT:run_record.json@attempt_2']
+  the same cut without worker 1: TECH_RESOURCE CLOSED_TECH_HOLD
+attempt 2: worker 2 finishes later | worker 1: NOT_STARTED | while worker 2 computes: ['attempt_1', 'attempt_1.record_hashes.json', 'attempt_2'] ['RECORD_HASH_ABSENT:run_record.json']
+  worker 2 ended 0 | the arm reads: OK None []

@@ -1,0 +1,43 @@
+submitted so far: ['700001'] | lock: True | jobid.txt: False
+verdict of the records on disk: 3B0_R3_TECH_HOLD
+what the records say about their job: {'700001'}
+--- status  rc=0
+    NOTE a submission from this folder is open (rerun / start wait for it; release looks for its job)
+    STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+--- bundle  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP nothing was launched from this folder
+--- release  rc=0
+    RELEASED the queue has no such job - the same command may be given again
+--- status after release  rc=0
+    STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+--- summary  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP nothing was launched from this folder
+--- bundle  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP nothing was launched from this folder
+--- bundle-partial  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP nothing was launched from this folder
+--- rerun --arm S3B0R3_C18_MU50_DT36_S404  rc=2
+    STOP nothing was launched from this folder
+--- start again, as release says  rc=0
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    SUBMITTED job_id=700002 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+    watch: watch -n 30 'squeue -u "$USER"; bash <SCRATCH>/attack29/tmpuenchv_g/run/r3_run.sh status'
+submitted now: ['700001', '700002']
+job 700002 (nine arms asked for again): rc 2
+records untouched: True
+--- status  rc=0
+    STATUS state=LEFT_QUEUE_ACCOUNTING_FAILED squeue_error=Invalid job id specified job=700002 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+--- rerun R1  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_FAILED squeue_error=Invalid job id specified job=700002 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+    STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+--- bundle  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP bundle content validation failed (incomplete:S3B0R3_C18_MU50_DT36_S404; incomplete:S3B0R3_C24_MU50_DT24H_S404; incomplete:S3B0R3_C36_MU50_DT36H_S404; incomplete:S3B0R3_C18_MU50_DT36H_S404; incomplete:S3B0R3_C24_MU50_DT24Q_S404; incomplete:S3B0R3_C36_MU50_DT36Q_S404) - use bundle-partial for recovery
+verdict: 3B0_R3_TECH_HOLD
+R1: TECH_TOOL FIX_TOOL_NEW_PIN ['NO_RECEIPT_STARTED_UNRESOLVED']
+R1 if the number of the launch were asked: (True, None, 2)

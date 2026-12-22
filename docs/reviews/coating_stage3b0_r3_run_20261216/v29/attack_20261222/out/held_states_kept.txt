@@ -1,0 +1,16 @@
+killed before rename 1: attempts 1 | attempt 1 with the accounting away: state {} TECH_TOOL | attempt 2 faults None
+killed after  rename 1: attempts 1 | attempt 1 with the accounting away: state {} TECH_TOOL | attempt 2 faults None
+killed before rename 2: attempts 2 | attempt 1 with the accounting away: state {} TECH_TOOL | attempt 2 faults []
+killed after  rename 2: attempts 2 | attempt 1 with the accounting away: state {} TECH_TOOL | attempt 2 faults []
+killed before rename 3: attempts 2 | attempt 1 with the accounting away: state {} TECH_TOOL | attempt 2 faults []
+killed after  rename 3: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed before rename 4: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed after  rename 4: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed before rename 5: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed after  rename 5: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed before rename 6: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed after  rename 6: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed before rename 7: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed after  rename 7: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed before rename 8: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []
+killed after  rename 8: attempts 2 | attempt 1 with the accounting away: state {'999123': 'TIMEOUT'} TECH_RESOURCE | attempt 2 faults []

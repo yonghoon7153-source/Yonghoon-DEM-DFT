@@ -1,0 +1,15 @@
+=== the launch | late
+--- the command  rc=2
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    STOP sbatch submission failed (rc=1)
+    [stderr] sbatch: error: Batch job submission failed: Socket timed out on send/recv operation
+queue has: ['700001'] | lock: False | marker: False
+--- the same command again (job waits)  rc=2
+      FAIL queue: 1 job(s) named s3b0r3 already queued or running
+    CHECK_STOP failures=1 - nothing launched
+--- release  rc=0
+    OK no submission is open in this folder
+--- status  rc=0
+    STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+submitted: ['700001'] marker: None
+the same command while it runs -> rc 2 | CHECK_STOP failures=1 - nothing launched

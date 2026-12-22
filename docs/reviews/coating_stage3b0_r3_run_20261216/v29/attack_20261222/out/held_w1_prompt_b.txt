@@ -1,0 +1,6 @@
+seed 41: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 8}
+seed 42: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 26}
+seed 43: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 26}
+seed 44: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 4}
+seed 45: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 5}
+seed 46: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 3, 'ended 3B0_R3_TECH_HOLD': 1, 'jobs run': 13}

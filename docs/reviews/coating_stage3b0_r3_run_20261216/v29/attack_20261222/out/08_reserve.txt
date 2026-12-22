@@ -1,0 +1,7 @@
+said: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 these could not be removed: .attempt_2.reserve.56e8c0848d4179f4 (OSError) - the arm stays closed (first author)
+the arm may run now: True 2
+killed after reserve: exit -9 | left ['.attempt_2.reserve.b49026c'] | attempts [1] TECH_RESOURCE RERUN_ONCE | next True 2 | partial bundle rc 0
+killed after mkdir  : exit -9 | left ['.attempt_2.reserve.e0aac43', 'attempt_2'] | attempts [1, 2] TECH_TOOL CLOSED_TECH_HOLD | next False None | partial bundle rc 0
+killed after note   : exit -9 | left ['.attempt_2.reserve.d759076', 'attempt_2', 'attempt_2.record_hashes.js'] | attempts [1, 2] TECH_TOOL CLOSED_TECH_HOLD | next False None | partial bundle rc 0
+killed after record : exit -9 | left ['.attempt_2.reserve.aeb6cca', 'attempt_2', 'attempt_2.record_hashes.js'] | attempts [1, 2] TECH_RESOURCE CLOSED_TECH_HOLD | next False None | partial bundle rc 0
+killed after arm    : exit -9 | left ['.attempt_2.reserve.00dbd44', 'attempt_2', 'attempt_2.record_hashes.js'] | attempts [1, 2] TECH_RESOURCE CLOSED_TECH_HOLD | next False None | partial bundle rc 0

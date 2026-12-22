@@ -1,0 +1,20 @@
+verdict with the copy in the folder: 3B0_R3_TECH_HOLD
+--- bundle  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP this folder also holds what is no arm of the registration (copy_#.22_of_R1); the archive would not show it - move it out of the folder first
+--- bundle-partial  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP this folder also holds what is no arm of the registration (copy_#.22_of_R1); the archive would not show it - move it out of the folder first
+moved out of the folder: verdict 3B0_R3_PASS
+--- bundle  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP bundle content validation failed (summary_field:verdict; summary_field:reasons; summary_field:gates; summary_field:arms; summary_field:details; summary_field:replay) - use bundle-partial for recovery; the records are complete: the runner's summary command (--rewrite-summary) writes the summary again from them
+--- summary  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+--- bundle  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=7ddd845b02ae370a7f7086d4448ca55b7172fb47d9cb2350d61ab3d2a9c66940
+--- bundle with hidden folder, stray files, a reserve left behind  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=7ddd845b02ae370a7f7086d4448ca55b7172fb47d9cb2350d61ab3d2a9c66940

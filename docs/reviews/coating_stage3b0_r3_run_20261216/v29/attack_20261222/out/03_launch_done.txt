@@ -1,0 +1,27 @@
+=== the launch | release is given while the job is over
+--- the command (disk fills up during sbatch)  rc=2
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    STOP job 700001 was submitted, but its number could not be recorded in jobid.txt.  Nothing more is submitted from this folder until it is: bash <SCRATCH>/attack29/tmp93a9dh1q/run/r3_run.sh release   (job 700001)
+marker: True bytes 0 | lock: True | submitted: ['700001']
+job 700001 ran: rc 0 verdict 3B0_R3_PASS
+--- release (space is there again)  rc=0
+    RELEASED the queue has no such job - the same command may be given again
+marker: True bytes 0 | lock: False
+--- the same command again  rc=2
+    STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+--- status  rc=0
+    STATUS state=NOT_STARTED job= arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+--- release  rc=0
+    OK no submission is open in this folder
+the same command, third time -> rc 2 | STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+--- bundle  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP nothing was launched from this folder
+--- summary  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP nothing was launched from this folder
+--- rerun R1  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=NOT_STARTED job= arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+    STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+submitted: ['700001']

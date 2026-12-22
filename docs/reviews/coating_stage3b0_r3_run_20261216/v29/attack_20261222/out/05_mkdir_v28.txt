@@ -1,0 +1,13 @@
+tool tree28/scripts/coating_mpm_stage3b0_r3.py
+attempt 1 EIO      : NOT_STARTED | said: '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=1 the start could not be recorded (OSError) - nothing computed'
+      left in the arm folder: [] | R9 may run: True 1 None | the never-started R4 may run: True None
+attempt 1 ETIMEDOUT: NOT_STARTED | said: '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=1 the start could not be recorded (TimeoutError) - nothing computed'
+      left in the arm folder: [] | R9 may run: True 1 None | the never-started R4 may run: True None
+attempt 1 EEXIST   : NOT_STARTED | said: '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=1 the start could not be recorded (FileExistsError) - nothing computed'
+      left in the arm folder: ['.attempt_1.reserve', 'attempt_1'] | R9 may run: False None OLDER_PIN_NOT_VERIFIED | the never-started R4 may run: True None
+attempt 2 EIO      : NOT_STARTED | said: '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed'
+      left in the arm folder: ['attempt_1', 'attempt_1.record_hashes.json'] | R9 may run: True 2 None | the never-started R4 may run: False LAUNCH_JOB_NOT_OVER
+attempt 2 ETIMEDOUT: NOT_STARTED | said: '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (TimeoutError) - nothing computed'
+      left in the arm folder: ['attempt_1', 'attempt_1.record_hashes.json'] | R9 may run: True 2 None | the never-started R4 may run: False LAUNCH_JOB_NOT_OVER
+attempt 2 EEXIST   : NOT_STARTED | said: '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (FileExistsError) - nothing computed'
+      left in the arm folder: ['.attempt_2.reserve', 'attempt_1', 'attempt_1.record_hashes.json', 'attempt_2'] | R9 may run: False None PIN_SEQUENCE_INTERLEAVED | the never-started R4 may run: False LAUNCH_JOB_NOT_OVER

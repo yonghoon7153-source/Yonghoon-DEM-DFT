@@ -1,0 +1,4 @@
+first case: exit codes {'R1': 0, 'R2': 0, 'R3': 0, 'R4': 2} | arms without any attempt afterwards: ['R4'] | asked again when the others run or are over: {'R4': True}
+4 first runs starting together: 5 of 30 trials had a permitted job refuse itself
+    4 x STOP attempt refused before any work: <arm>:FIRST_RUN_NOT_ALLOWED - nothing was
+    2 x STOP attempt refused before any work: <arm>:FIRST_RUN_NOT_ALLOWED - nothing was 

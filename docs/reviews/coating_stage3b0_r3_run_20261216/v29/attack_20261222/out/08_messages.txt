@@ -1,0 +1,14 @@
+no room for another name after 59 files: No space left on device
+--- start  rc=2
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash <SCRATCH>/attack29/tmpxnz5ekmw/run/r3_run.sh release
+--- release  rc=0
+    OK no submission is open in this folder
+start again -> rc 2 | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash <SCRATCH>/attac
+submitted [] lock False
+--- status, results folder read-only, the launch runs again  rc=2
+    STOP the accounting answers could not be stored in the results folder (renaming fails there); the older ones no longer count
+    STATUS state=RUNNING job=999123 arms_done=0/9 reruns=0 summary=no probe=none
+    [stderr] mv: cannot move '<SCRATCH>/attack29/tmp8gq_lotg/run/out/job_accounting.txt' to '<SCRATCH>/attack29/tmp8gq_lotg/run/out/job_accounting_set_aside.txt': Read-only file system
+the folder's current answer: {'999123': 'TIMEOUT'} | --rerun-check: (0, 'RERUN_ALLOWED attempt=2\n')
+rerun -> rc 2 | ['STOP the accounting answers could not be stored in the results folder (renaming fails there); the older ones no longer count', 'STOP status'] submitted []

@@ -1,0 +1,9 @@
+=== the launch | free names
+  k=0: rc 2 submitted 0 | STOP a submission from this folder is open: another command is making it, or was cut before it  || release rc 0 again rc 0 watch: watch -n 30 'squeue -u "$USER"; bash /tmp/claude-0/s/ || 3B0_R3_PASS bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_fa
+  k=1: rc 2 submitted 0 | STOP this submission could not be noted in the run folder - nothing was submitted || release rc 0 again rc 0 watch: watch -n 30 'squeue -u "$USER"; bash /tmp/claude-0/s/ || 3B0_R3_PASS bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_fa
+  k=2: rc 2 submitted 0 | STOP job 700001 was submitted, but its number could not be recorded in jobid.txt.  Nothing more || release rc 0 again rc 0 watch: watch -n 30 'squeue -u "$USER"; bash /tmp/claude-0/s/ || 3B0_R3_PASS bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_fa
+  k=3: rc 2 submitted 1 | STOP job 700001 was submitted, but its number could not be recorded in jobid.txt.  Nothing more || release rc 0  || 3B0_R3_PASS bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_fa
+  k=4: rc 0 submitted 1 | watch: watch -n 30 'squeue -u "$USER"; bash <SCRATCH>/attack29/tm || release rc 0  || 3B0_R3_PASS bundle rc 2 STOP nothing was launched from this folder
+  k=5: rc 0 submitted 1 | watch: watch -n 30 'squeue -u "$USER"; bash <SCRATCH>/attack29/tm || release rc 0  || 3B0_R3_PASS bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_fa
+  k=6: rc 0 submitted 1 | watch: watch -n 30 'squeue -u "$USER"; bash <SCRATCH>/attack29/tm || release rc 0  || 3B0_R3_PASS bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_fa
+  k=7: rc 0 submitted 1 | watch: watch -n 30 'squeue -u "$USER"; bash <SCRATCH>/attack29/tm || release rc 0  || 3B0_R3_PASS bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_fa

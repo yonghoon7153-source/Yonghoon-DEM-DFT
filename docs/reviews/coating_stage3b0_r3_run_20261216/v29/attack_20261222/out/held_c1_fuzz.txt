@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<SCRATCH>/attack29/s/c1_bundle_fuzz.py", line 57, in <module>
+    t, w = rnd.choice(TAGS), rnd.choice(ACTS); did.append((t, w)); act(out, t, w, i)
+  File "<SCRATCH>/attack29/s/c1_bundle_fuzz.py", line 27, in act
+    elif what == "empty note": at.mkdir(); drv.record_hashes_path(at).write_text("")
+  File "<PY>/lib/python3.10/pathlib.py", line 1175, in mkdir
+    self._accessor.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '<SCRATCH>/attack29/tmpndek2wan/out/S3B0R3_C48_MU50_DT48H_S404/attempt_2'
+seed 3: 28 random folders | restored = source and second bundle = first: 28 | different: 0 | partial bundle refused: 0
+  states used: {'receipt removed': 7, 'empty arm folder maybe': 5, 'hidden folder': 5, 'stray file in attempt': 3, 'temp only': 7, 'empty attempt': 4, 'empty note': 4, 'record is a folder': 4, 'note not readable': 1, 'attempt is a file': 5, 'reserve left': 5, 'note only': 4, 'empty records': 4, 'note removed': 3, 'note is a folder': 4, 'stray file in arm': 3, 'stray folder in attempt': 4, 'edited': 1, 'gap': 2}
+seed 4: 28 random folders | restored = source and second bundle = first: 28 | different: 0 | partial bundle refused: 0
+  states used: {'stray file in arm': 5, 'empty note': 4, 'note is a folder': 3, 'empty arm folder maybe': 10, 'edited': 2, 'hidden folder': 2, 'note not readable': 5, 'record is a folder': 6, 'stray folder in attempt': 1, 'attempt is a file': 9, 'note only': 6, 'gap': 6, 'empty records': 3, 'temp only': 2, 'reserve left': 4, 'receipt removed': 4, 'empty attempt': 4, 'stray file in attempt': 4, 'note removed': 1}
+seed 5: 28 random folders | restored = source and second bundle = first: 28 | different: 0 | partial bundle refused: 0
+  states used: {'empty records': 5, 'reserve left': 5, 'gap': 4, 'empty arm folder maybe': 9, 'hidden folder': 6, 'attempt is a file': 3, 'empty note': 7, 'stray file in attempt': 5, 'empty attempt': 4, 'record is a folder': 5, 'stray folder in attempt': 4, 'stray file in arm': 5, 'note not readable': 2, 'temp only': 4, 'receipt removed': 8, 'note only': 4, 'edited': 5, 'note removed': 4, 'note is a folder': 3}
+seed 6: 28 random folders | restored = source and second bundle = first: 28 | different: 0 | partial bundle refused: 0
+  states used: {'note is a folder': 4, 'empty attempt': 4, 'empty arm folder maybe': 9, 'attempt is a file': 3, 'empty note': 3, 'stray file in arm': 3, 'stray folder in attempt': 3, 'hidden folder': 8, 'note not readable': 4, 'gap': 3, 'edited': 3, 'stray file in attempt': 2, 'reserve left': 6, 'receipt removed': 8, 'record is a folder': 3, 'note removed': 2, 'temp only': 4, 'note only': 7}

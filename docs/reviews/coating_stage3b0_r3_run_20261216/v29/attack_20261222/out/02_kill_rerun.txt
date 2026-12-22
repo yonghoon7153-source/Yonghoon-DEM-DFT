@@ -1,0 +1,12 @@
+=== one arm | runner ended by SIGTERM rc -15 | lock: False | submitted at that moment: []
+sbatch went on: queue has ['700001'] | lock: False | marker: False
+--- the same command  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+      NOTE sbatch gave no job number, but the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2: recorded as job 700001
+    STOP this submission is already in the queue (job 700001)
+--- release  rc=0
+    OK no submission is open in this folder
+--- status  rc=0
+    STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=PENDING summary=no probe=none
+marker: 700001 | submitted: ['700001']

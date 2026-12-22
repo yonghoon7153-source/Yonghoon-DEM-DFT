@@ -1,0 +1,15 @@
+one arm, KILL: stopped at 32 places (k 31..62), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(0, False, True): 4, (1, False, True): 9, (1, True, True): 13, (1, True, False): 6}
+  k=68: the command ends before that (0, SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 )
+one arm, KILL: stopped at 5 places (k 63..67), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(1, True, False): 5}
+the launch, KILL: stopped at 32 places (k 1..32), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(0, False, False): 1, (0, False, True): 31}
+the launch, KILL: stopped at 32 places (k 33..64), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(1, False, True): 9, (1, True, True): 14, (1, True, False): 9}
+  k=68: the command ends before that (0, watch: watch -n 30 'squeue -u "$USER"; bash /tmp/claude-0/s/)
+the launch, KILL: stopped at 3 places (k 65..67), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(1, True, False): 3}
+the nine-arm change, KILL: stopped at 32 places (k 1..32), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(0, False, False): 1, (0, False, True): 31}
+the nine-arm change, KILL: stopped at 32 places (k 33..64), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(0, False, True): 3, (1, False, True): 9, (1, True, True): 13, (1, True, False): 7}
+  k=69: the command ends before that (0, SUBMITTED_ENV_CHANGE job_id=700001 arms=9 attempt=2 reason=s)
+the nine-arm change, KILL: stopped at 4 places (k 65..68), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(1, True, False): 4}
+one arm, TERM: stopped at 32 places (k 1..32), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(0, False, False): 30, (0, False, True): 2}
+one arm, TERM: stopped at 32 places (k 33..64), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(0, False, False): 2, (1, True, False): 28, (1, True, True): 2}
+  k=68: the command ends before that (0, SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 )
+one arm, TERM: stopped at 3 places (k 65..67), not settled afterwards: 0 | states after the stop (jobs, marker, lock): {(1, True, False): 3}

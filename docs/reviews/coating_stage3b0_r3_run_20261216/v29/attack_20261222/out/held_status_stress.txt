@@ -1,0 +1,4 @@
+213 calls, 0 with rc != 0 or a message on stderr
+214 calls, 0 with rc != 0 or a message on stderr
+contents seen of job_accounting.txt: {'(no file)': 9, '700001 RUNNING;': 260, '999123 TIMEOUT;700001 FAILED;': 306, '999123 TIMEOUT;': 318, '700001 FAILED;': 378, '': 275, '999123 COMPLETED;700001 RUNNING;': 323, '999123 COMPLETED;700001 FAILED;': 273, '999123 TIMEOUT;700001 RUNNING;': 218, '999123 COMPLETED;': 238}
+left over: []

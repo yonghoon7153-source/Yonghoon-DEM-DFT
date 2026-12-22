@@ -1,0 +1,10 @@
+=== the launch | runner ended by SIGTERM rc -15 | lock: False | submitted at that moment: []
+sbatch went on: queue has ['700001'] | lock: False | marker: False
+--- the same command  rc=2
+      FAIL queue: 1 job(s) named s3b0r3 already queued or running
+    CHECK_STOP failures=1 - nothing launched
+--- release  rc=0
+    OK no submission is open in this folder
+--- status  rc=0
+    STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+marker: None | submitted: ['700001']
