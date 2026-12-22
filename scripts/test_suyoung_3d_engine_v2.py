@@ -1090,7 +1090,9 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--drive-old":
         return drive_old(sys.argv[2])
     try:
-        unittest.main(argv=[sys.argv[0]] + [a for a in sys.argv[1:] if a not in ("--selftest", "--slow")])
+        if "--selftest" in sys.argv:
+            sys.argv.remove("--selftest")
+        unittest.main(argv=[a for a in sys.argv if a != "--slow"])
     finally:
         print("seconds (first run: with compilation):", ", ".join(f"{n} {s:.1f}" for s, n in sorted(SECONDS, reverse=True)[:12]), f"; all {sum(s for s, _ in SECONDS):.0f}")
 

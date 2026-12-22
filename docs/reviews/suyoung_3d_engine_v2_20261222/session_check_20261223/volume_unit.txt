@@ -1,0 +1,3 @@
+volume_unit.py 4000 22.06 0.36 0.30 (CPU, float32, 4,000 points, strain step 1e-5, then 1e-6)
+E 22.06 nu 0.36 sy 0.3 | points 3999 yielding steps/point 3997 | drift of ln det F per yielding step -5.92e-07 (spread between points 1.3e-07) | after 10000: volume -0.59 %, pressure believed 156 MPa (K 26.3 GPa)
+E 22.06 nu 0.36 sy 0.3 | points 3986 yielding steps/point 3998 | drift of ln det F per yielding step -6.00e-07 (spread between points 1.4e-07) | after 10000: volume -0.60 %, pressure believed 158 MPa (K 26.3 GPa)

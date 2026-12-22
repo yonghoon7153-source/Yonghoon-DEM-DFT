@@ -31933,7 +31933,7 @@
    "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
    "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
    "title": "수영 3D 접촉 = 셋 이상이 한 격자점에서 만나면 장 번호 차례로 한 쌍씩 푼다 — 2D 에서 번호만 뒤집어도 판 힘이 8.2 % 달라져 버린 방식 (2D 는 한꺼번에 푸는 방식으로 고침) · 3D 등록 (Phase 1 §1-2) 이 약속한 2D 방식과의 교차 검증 기록 없음 · Wave 1B–1H 전부 이 규칙",
-   "note": "코드 scripts/suyoung_3d_am_benchmark.py L4247–4289 · 2D = docs/reviews/suyoung_u6c_order_return_20261122/README.md · docs/reviews/suyoung_u6c_f8_pair_readback_20261122/README.md · 복합 침대에서의 크기 = [미확인] · 셈 docs/reviews/suyoung_3d_foundation_20261222/calc/node_order_session.py"
+   "note": "코드 scripts/suyoung_3d_am_benchmark.py L4247–4289 · 2D = docs/reviews/suyoung_u6c_order_return_20261122/README.md · docs/reviews/suyoung_u6c_f8_pair_readback_20261122/README.md · 복합 침대에서의 크기 = [미확인] · 셈 docs/reviews/suyoung_3d_foundation_20261222/calc/node_order_session.py · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지"
   },
   {
    "id": "SELF-263",
@@ -31943,7 +31943,7 @@
    "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
    "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
    "title": "수영 3D 알갱이 색 (속도장) 을 누르기 전 배치로 한 번만 정함 — 눌린 뒤 같은 색끼리 만나면 접촉 법칙 없이 한 덩어리로 움직인다 · 방향 메모 (memo_v3_2 L330) 가 조건으로 건 걸음마다 검사와 다시 칠하기가 코드에 없음",
-   "note": "고르게 눌린다고 치면 겹치는 AM 쌍 가운데 같은 색 = s101 15 중 5 · s202 14 중 2 [산술] · 실제 침대의 수 = [미확인]"
+   "note": "고르게 눌린다고 치면 겹치는 AM 쌍 가운데 같은 색 = s101 15 중 5 · s202 14 중 2 [산술] · 실제 침대의 수 = [미확인] · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지"
   },
   {
    "id": "SELF-264",
@@ -31953,7 +31953,7 @@
    "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
    "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
    "title": "수영 3D 접촉을 답을 아는 문제 (공 둘 · Hertz) 와 견준 기록이 없고, 2D 가 고른 틈 보정도 3D 에 없다 — 시험 이름 U10 은 Hertz 를 검증한다고 적었으나 GPU 배열 네 칸만 본다 · 2D 원판 하나 시험도 5 % 선을 못 넘음 (14.9 · 18.0 %)",
-   "note": "2D 기록 docs/reviews/suyoung_contact_mini_return_20261126/README.md (그때 3D 적용 = 보류) · 3D 는 12-02 1저자 개발 예외로 열림"
+   "note": "2D 기록 docs/reviews/suyoung_contact_mini_return_20261126/README.md (그때 3D 적용 = 보류) · 3D 는 12-02 1저자 개발 예외로 열림 · 12-23 새 엔진 scripts/suyoung_3d_engine_v2.py 반입 (`30f88f97a` · 한꺼번에 풀기 · 다시 칠하기 · 겉면 거리) — 공격 검토와 GPU 시험 전이라 open 유지"
   },
   {
    "id": "SELF-265",
@@ -32197,6 +32197,16 @@
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/one_bed_two_names.py"
    ]
+  },
+  {
+   "id": "SELF-268",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "조수 (3D 엔진 v2 를 지으며 · 12-22) · 본 세션이 따로 재현 (12-23)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_20261222/notes.md",
+   "title": "3D MPM 두 프로그램 (scripts/suyoung_3d_am_benchmark.py L4342–4371 · scripts/mpm3d_compaction.py L3019–3028) 이 항복하는 걸음마다 부피를 조금 잃음 — float32 특이값으로 변형을 다시 짓는 자리 · 한 걸음 −6…−7×10⁻⁷ · 1 만 걸음이면 0.6–0.7 % · 압력 156–185 MPa 만큼 더 눌렸다고 믿음",
+   "note": "등록 침대에서의 크기 = [미확인] (걸음이 많을수록 큼 · 격자와 속도 비교에 섞임) · GPU 반올림 = [미확인] · 주 MPM 의 위쪽 한계 하나: 끝까지 누른 런의 기공이 1.13 % 이므로 그 런에서 이 손실이 기공에 준 몫은 1.1 %p 를 넘을 수 없다 [산술] · 잠긴 옛 프로그램은 고치지 않는다 · 새 엔진은 다른 식 (한 걸음 10⁻¹¹ 아래) · mpm3d 는 FAM 봉인이 풀린 뒤 고침 후보 · 2D 옛 코드도 같은 꼴 · 세션 확인 docs/reviews/suyoung_3d_engine_v2_20261222/session_check_20261223/README.md"
   }
  ]
 }
