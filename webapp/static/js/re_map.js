@@ -104,6 +104,7 @@
     activeDrawerDongRetrySeq: null,
     activeDrawerPendingRefresh: null,
     invalidateRetainedDrawerGeo: null,
+    getActiveDrawerDongs: null,
     onReleaseAdvanced: null,
     onGeoInstalled: null,
     _preserveExactMmView: false,
@@ -3440,14 +3441,27 @@
   }
 
   function evictInvalidDongCaches() {
+    // R21-P2-01: 캐시 항목별 예외를 완전 격리해 변이 게터가 축출·지오 설치 알림을 중단시키지 못하게 차단!
     if (state.seoulDongs && typeof state.seoulDongs === "object") {
       Object.keys(state.seoulDongs).forEach((k) => {
-        if (!isValidSeoulDongList(state.seoulDongs[k], k)) delete state.seoulDongs[k];
+        let ok = false;
+        try {
+          ok = isValidSeoulDongList(state.seoulDongs[k], k);
+        } catch (_) {
+          ok = false;
+        }
+        if (!ok) delete state.seoulDongs[k];
       });
     }
     if (state.gyeonggiDongs && typeof state.gyeonggiDongs === "object") {
       Object.keys(state.gyeonggiDongs).forEach((k) => {
-        if (!isValidSeoulDongList(state.gyeonggiDongs[k], k)) delete state.gyeonggiDongs[k];
+        let ok = false;
+        try {
+          ok = isValidSeoulDongList(state.gyeonggiDongs[k], k);
+        } catch (_) {
+          ok = false;
+        }
+        if (!ok) delete state.gyeonggiDongs[k];
       });
     }
   }
@@ -3543,7 +3557,7 @@
             state.geo = d;
           }
           if (state.geoPromise === myPromise) state.geoPromise = null;
-          evictInvalidDongCaches();
+          try { evictInvalidDongCaches(); } catch (_) {}
           if (typeof state.onGeoInstalled === "function") {
             try { state.onGeoInstalled(); } catch (_) {}
           }
@@ -3705,20 +3719,27 @@
       if (seLen > 0) {
         for (let si = 0; si < seLen; si++) {
           const se = seRaw[si];
-          // R19-P2-05 + R20-P2-01: 검색 표시·선택 전 필드를 수신 시점부터 엄격 타입 정규화해 비정상 JSON 객체({toString:null})의 예외 차단!
+          // R19-P2-05 + R20-P2-01 + R21-P2-03: 검색 표시·선택 전 필드를 수신 시점부터 엄격 타입 정규화하고 목적지(유효 kb 또는 유효 좌표) 없는 불활성 항목을 원천 제외!
           if (se && typeof se === "object" && !Array.isArray(se) && typeof se.label === "string" && se.label.trim()) {
+            const validKb = typeof se.kb === "string" && Boolean(nextByCode[se.kb]) ? se.kb : null;
+            const hasCoords =
+              typeof se.lon === "number" && Number.isFinite(se.lon) && se.lon >= 124 && se.lon <= 132 &&
+              typeof se.lat === "number" && Number.isFinite(se.lat) && se.lat >= 33 && se.lat <= 40;
+            if (!validKb && !hasCoords) continue;
             const normItem = {
               label: se.label,
               sub: typeof se.sub === "string" ? se.sub : "",
               kind: typeof se.kind === "string" ? se.kind : "",
-              kb: typeof se.kb === "string" ? se.kb : null,
-              dong: typeof se.dong === "string" ? se.dong : null,
-              complex: typeof se.complex === "string" ? se.complex : null,
+              kb: validKb,
+              dong: validKb && typeof se.dong === "string" ? se.dong : null,
+              complex: validKb && typeof se.complex === "string" ? se.complex : null,
             };
             if (typeof se.rawName === "string") normItem.rawName = se.rawName;
             if (Array.isArray(se.aliases)) normItem.aliases = se.aliases.filter((a) => typeof a === "string");
-            if (typeof se.lon === "number" && Number.isFinite(se.lon)) normItem.lon = se.lon;
-            if (typeof se.lat === "number" && Number.isFinite(se.lat)) normItem.lat = se.lat;
+            if (hasCoords) {
+              normItem.lon = se.lon;
+              normItem.lat = se.lat;
+            }
             if (typeof se.lineId === "string") normItem.lineId = se.lineId;
             if (Array.isArray(se.lineIds)) normItem.lineIds = se.lineIds.filter((x) => typeof x === "string");
             cleanSearch.push(normItem);
@@ -3741,7 +3762,7 @@
       }
       return true;
     } catch (err) {
-      const wasAborted = Boolean((signal && signal.aborted) || (signal && err && err.name === "AbortError"));
+      const wasAborted = Boolean(signal && signal.aborted);
       if (reqGen !== state.regionsReqGen || wasAborted) {
         return wasAborted ? false : Boolean(state.regionsReady);
       }
@@ -3848,6 +3869,12 @@
     let reqTag = state.releaseTag;
     let reqRunId = state.runId;
     let fromDynamic = false;
+    const hasGenChangedInFlight = () => Boolean(
+      state.regionsReady &&
+      state.releaseTag &&
+      state.runId != null &&
+      ((reqTag && reqTag !== state.releaseTag) || (reqRunId != null && reqRunId !== state.runId))
+    );
     if (!isStatic) {
       try {
         const dynOpts = shardBusts[expectedBucket] ? { signal, cache: "no-store" } : { signal };
@@ -3861,19 +3888,25 @@
           throwIfAborted();
           fromDynamic = true;
         } else {
+          if (hasGenChangedInFlight() && genHops < 4) {
+            return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+          }
           invalidateBucket(expectedBucket);
         }
       } catch (err) {
-        if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+        if (signal && signal.aborted) {
           throwIfAborted();
           throw err;
+        }
+        if (hasGenChangedInFlight() && genHops < 4) {
+          return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
         }
         invalidateBucket(expectedBucket);
       }
     }
     let fetchedShard = null;
     if (!detail) {
-      // P0-01 + R2-P1-05 + R8-P1-05 + R16-P1-02: 취소 신호는 어떤 무효화·세대 할당도 수행하지 않고 즉시 중단!
+      // P0-01 + R2-P1-05 + R8-P1-05 + R16-P1-02 + R21-P2-04/P2-05: 실제 취소 신호와 스트림 오류를 엄격 구분하고, 구세대 요청 실패 시 이미 확정된 신규 세대로 즉시 승급 재시도!
       const bkt = expectedBucket;
       let shardObj = !shardBusts[bkt] ? state.shardCache[bkt] : null;
       if (!shardObj) {
@@ -3897,9 +3930,12 @@
           }
           fetchedShard = shardObj;
         } catch (err) {
-          if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+          if (signal && signal.aborted) {
             throwIfAborted();
             throw err;
+          }
+          if (hasGenChangedInFlight() && genHops < 4) {
+            return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
           }
           if ((shardEpochs[bkt] || 0) === fetchEpoch) {
             invalidateBucket(bkt);
@@ -3911,6 +3947,9 @@
       }
       detail = shardObj && typeof shardObj === "object" && !Array.isArray(shardObj) ? shardObj[kbCode] : null;
       if (!detail) {
+        if (hasGenChangedInFlight() && genHops < 4) {
+          return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+        }
         if ((shardEpochs[bkt] || 0) === fetchEpoch) invalidateBucket(bkt);
         throw new Error("MISSING_REGION_DETAIL");
       }
@@ -3918,12 +3957,18 @@
     if (detail) {
       throwIfAborted();
       if (typeof detail !== "object" || Array.isArray(detail)) {
+        if (hasGenChangedInFlight() && genHops < 4) {
+          return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+        }
         if ((shardEpochs[expectedBucket] || 0) === fetchEpoch) invalidateBucket(expectedBucket);
         throw new Error("INVALID_DETAIL_PAYLOAD");
       }
       const detKb = typeof detail.kb_code === "string" ? detail.kb_code.trim() : "";
       const detBucket = typeof detail.detail_bucket === "string" ? detail.detail_bucket.trim() : "";
       if (detKb !== String(kbCode) || detBucket !== String(expectedBucket)) {
+        if (hasGenChangedInFlight() && genHops < 4) {
+          return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+        }
         if ((shardEpochs[expectedBucket] || 0) === fetchEpoch) invalidateBucket(expectedBucket);
         throw new Error("REGION_CODE_MISMATCH");
       }
@@ -3935,13 +3980,7 @@
       if (missingGen || tagMismatch || runMismatch) {
         throwIfAborted();
         // R18-P2-01 + R19-P2-02: 요청 진행 중 전역 색인이 새 세대로 연속 확정(예: 15→16→17)되면 별도 genHops 예산으로 최신 세대 샤드 재시도!
-        const genChangedInFlight = Boolean(
-          state.regionsReady &&
-          state.releaseTag &&
-          state.runId != null &&
-          ((reqTag && reqTag !== state.releaseTag) || (reqRunId != null && reqRunId !== state.runId))
-        );
-        if (genChangedInFlight && genHops < 4) {
+        if (hasGenChangedInFlight() && genHops < 4) {
           return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
         }
         invalidateBucket(expectedBucket);
@@ -4000,6 +4039,9 @@
         const keys = Object.keys(fetchedShard);
         const allValid = keys.length > 0 && keys.every((k) => isValidShardEntry(k, fetchedShard[k], expectedBucket, state.releaseTag, state.runId));
         if (!allValid) {
+          if (hasGenChangedInFlight() && genHops < 4) {
+            return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+          }
           if (!epochStale) invalidateBucket(expectedBucket);
           if (epochStale && state.shardCache[expectedBucket] && isValidShardEntry(kbCode, state.shardCache[expectedBucket][kbCode], expectedBucket, state.releaseTag, state.runId)) {
             const cleanDet = state.shardCache[expectedBucket][kbCode];
@@ -4014,6 +4056,9 @@
             storeDetailCache(kbCode, cleanDet, expectedBucket, shardEpochs[expectedBucket] || 0, state.releaseTag, state.runId);
             return cleanDet;
           }
+          if (hasGenChangedInFlight() && genHops < 4) {
+            return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+          }
           throw new Error("STALE_SHARD_RESPONSE");
         }
         state.shardCache[expectedBucket] = fetchedShard;
@@ -4021,12 +4066,18 @@
         storeDetailCache(kbCode, detail, expectedBucket, shardEpochs[expectedBucket] || 0, state.releaseTag, state.runId);
       } else if (fromDynamic) {
         if (epochStale) {
+          if (hasGenChangedInFlight() && genHops < 4) {
+            return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+          }
           throw new Error("STALE_DETAIL_RESPONSE");
         }
         delete shardBusts[expectedBucket];
         storeDetailCache(kbCode, detail, expectedBucket, shardEpochs[expectedBucket] || 0, state.releaseTag, state.runId);
       } else {
         if (epochStale || genStale) {
+          if (hasGenChangedInFlight() && genHops < 4) {
+            return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
+          }
           throw new Error("STALE_SHARD_RESPONSE");
         }
         storeDetailCache(kbCode, detail, expectedBucket, shardEpochs[expectedBucket] || 0, state.releaseTag, state.runId);
@@ -4071,144 +4122,162 @@
     return (h >>> 0).toString(16).padStart(8, "0");
   }
 
+  // R21-P2-02: 4개 매니페스트 필드(count·names_hash·codes_hash·geom_hash) 모두 완전 구비 필수!
+  function isCompleteManifestEntry(m) {
+    return Boolean(
+      m &&
+      typeof m === "object" &&
+      !Array.isArray(m) &&
+      typeof m.count === "number" &&
+      Number.isSafeInteger(m.count) &&
+      m.count > 0 &&
+      typeof m.names_hash === "string" && m.names_hash.trim() &&
+      typeof m.codes_hash === "string" && m.codes_hash.trim() &&
+      typeof m.geom_hash === "string" && m.geom_hash.trim()
+    );
+  }
+
   function snapshotAndValidateDongList(arr, kbCode) {
-    const arrLen = readStrictArrayLen(arr);
-    if (arrLen <= 0) return null;
-    // P1-B + R17-P2-04: 구·시별 매니페스트 필수 + 단일 패스 원시정수 길이 검증·순수 복사본 위에서 전수 검증(강제변환 0회)!
-    const manifestMap = state.geo && state.geo.meta && state.geo.meta.dong_manifest
-      ? state.geo.meta.dong_manifest
-      : null;
-    const manifest = kbCode && manifestMap ? manifestMap[kbCode] : null;
-    if (kbCode && (!manifest || !manifest.geom_hash)) return null;
+    try {
+      const arrLen = readStrictArrayLen(arr);
+      if (arrLen <= 0) return null;
+      // P1-B + R17-P2-04 + R21-P2-01/P2-02: 완전한 4필드 매니페스트 필수 + dp.polys 1회 캡처 + 단일 패스 전수 검증!
+      const manifestMap = state.geo && state.geo.meta && state.geo.meta.dong_manifest
+        ? state.geo.meta.dong_manifest
+        : null;
+      const manifest = kbCode && manifestMap ? manifestMap[kbCode] : null;
+      if (kbCode && !isCompleteManifestEntry(manifest)) return null;
 
-    const seenNames = new Set();
-    const seenCodes = new Set();
-    const seenShapes = new Set();
-    const names = [];
-    const codes = [];
-    const geoms = [];
-    const cleanList = new Array(arrLen);
-    const geoRegion = safeFindGeoRegion(kbCode);
-    const regBbox = geoRegion && readStrictArrayLen(geoRegion.bbox) >= 4 ? geoRegion.bbox : null;
-    const bbPad = 0.045;
-    const q1e5 = (v) => Math.floor(v * 100000 + 0.5);
+      const seenNames = new Set();
+      const seenCodes = new Set();
+      const seenShapes = new Set();
+      const names = [];
+      const codes = [];
+      const geoms = [];
+      const cleanList = new Array(arrLen);
+      const geoRegion = safeFindGeoRegion(kbCode);
+      const regBbox = geoRegion && readStrictArrayLen(geoRegion.bbox) >= 4 ? geoRegion.bbox : null;
+      const bbPad = 0.045;
+      const q1e5 = (v) => Math.floor(v * 100000 + 0.5);
 
-    for (let i = 0; i < arrLen; i++) {
-      const dp = arr[i];
-      if (!dp || typeof dp !== "object" || Array.isArray(dp)) return null;
-      const rawName = dp.name;
-      if (typeof rawName !== "string" || !rawName.trim()) return null;
-      const nm = rawName.trim();
-      if (seenNames.has(nm)) return null;
-      seenNames.add(nm);
-      names.push(nm);
-      let cd = "";
-      const rawCode = dp.code;
-      if (rawCode !== undefined && rawCode !== null) {
-        // R19-P2-03: JSON 배열(["41135520"])·객체 등의 문자열 강제변환 차단 — 원시 문자열 또는 안전 정수만 허용!
-        if (typeof rawCode === "string") {
-          cd = rawCode.trim();
-        } else if (typeof rawCode === "number" && Number.isSafeInteger(rawCode) && rawCode >= 0) {
-          cd = String(rawCode);
-        } else {
-          return null;
-        }
-        if (cd) {
-          if (seenCodes.has(cd)) return null;
-          seenCodes.add(cd);
-          codes.push(cd);
-        }
-      }
-      const pLen = readStrictArrayLen(dp.polys);
-      if (pLen <= 0) return null;
-      const cleanPolys = new Array(pLen);
-      const rsigs = [];
-      for (let ri = 0; ri < pLen; ri++) {
-        const ring = dp.polys[ri];
-        const rLen = readStrictArrayLen(ring);
-        if (rLen < 4) return null;
-        const cleanRing = new Array(rLen);
-        const rParts = new Array(rLen);
-        for (let pi = 0; pi < rLen; pi++) {
-          const pt = ring[pi];
-          // P2-03 + P2-01 + P1-02 + P2-06 + R17-P2-04 + R18-P2-02: 원시정수 길이·스칼라 1회 캡처·순수 유한 number·바운딩박스·폐합 링·전 정점 FNV-1a·자체교차 검증!
-          if (readStrictArrayLen(pt) < 2) return null;
-          const px = pt[0];
-          const py = pt[1];
-          if (
-            typeof px !== "number" ||
-            typeof py !== "number" ||
-            !Number.isFinite(px) ||
-            !Number.isFinite(py) ||
-            px < 124 ||
-            px > 132 ||
-            py < 33 ||
-            py > 40
-          ) {
+      for (let i = 0; i < arrLen; i++) {
+        const dp = arr[i];
+        if (!dp || typeof dp !== "object" || Array.isArray(dp)) return null;
+        const rawName = dp.name;
+        if (typeof rawName !== "string" || !rawName.trim()) return null;
+        const nm = rawName.trim();
+        if (seenNames.has(nm)) return null;
+        seenNames.add(nm);
+        names.push(nm);
+        let cd = "";
+        const rawCode = dp.code;
+        if (rawCode !== undefined && rawCode !== null) {
+          // R19-P2-03: JSON 배열(["41135520"])·객체 등의 문자열 강제변환 차단 — 원시 문자열 또는 안전 정수만 허용!
+          if (typeof rawCode === "string") {
+            cd = rawCode.trim();
+          } else if (typeof rawCode === "number" && Number.isSafeInteger(rawCode) && rawCode >= 0) {
+            cd = String(rawCode);
+          } else {
             return null;
           }
-          if (regBbox && (px < regBbox[0] - bbPad || px > regBbox[2] + bbPad || py < regBbox[1] - bbPad || py > regBbox[3] + bbPad)) {
+          if (cd) {
+            if (seenCodes.has(cd)) return null;
+            seenCodes.add(cd);
+            codes.push(cd);
+          }
+        }
+        const rawPolys = dp.polys;
+        const pLen = readStrictArrayLen(rawPolys);
+        if (pLen <= 0) return null;
+        const cleanPolys = new Array(pLen);
+        const rsigs = [];
+        for (let ri = 0; ri < pLen; ri++) {
+          const ring = rawPolys[ri];
+          const rLen = readStrictArrayLen(ring);
+          if (rLen < 4) return null;
+          const cleanRing = new Array(rLen);
+          const rParts = new Array(rLen);
+          for (let pi = 0; pi < rLen; pi++) {
+            const pt = ring[pi];
+            // P2-03 + P2-01 + P1-02 + P2-06 + R17-P2-04 + R18-P2-02: 원시정수 길이·스칼라 1회 캡처·순수 유한 number·바운딩박스·폐합 링·전 정점 FNV-1a·자체교차 검증!
+            if (readStrictArrayLen(pt) < 2) return null;
+            const px = pt[0];
+            const py = pt[1];
+            if (
+              typeof px !== "number" ||
+              typeof py !== "number" ||
+              !Number.isFinite(px) ||
+              !Number.isFinite(py) ||
+              px < 124 ||
+              px > 132 ||
+              py < 33 ||
+              py > 40
+            ) {
+              return null;
+            }
+            if (regBbox && (px < regBbox[0] - bbPad || px > regBbox[2] + bbPad || py < regBbox[1] - bbPad || py > regBbox[3] + bbPad)) {
+              return null;
+            }
+            cleanRing[pi] = [px, py];
+            rParts[pi] = `${q1e5(px)},${q1e5(py)}`;
+          }
+          const first = cleanRing[0];
+          const last = cleanRing[rLen - 1];
+          if (first[0] !== last[0] || first[1] !== last[1]) return null;
+          const x0 = first[0];
+          const y0 = first[1];
+          let area2 = 0;
+          for (let pi = 0; pi < rLen; pi++) {
+            const pt = cleanRing[pi];
+            const nxt = cleanRing[(pi + 1) % rLen];
+            area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
+          }
+          if (Math.abs(area2) * 0.5 <= 1e-6 * (1 + 1e-6)) {
             return null;
           }
-          cleanRing[pi] = [px, py];
-          rParts[pi] = `${q1e5(px)},${q1e5(py)}`;
+          if (ringHasProperSelfCrossing(cleanRing)) {
+            return null;
+          }
+          cleanPolys[ri] = cleanRing;
+          rsigs.push(`${rLen}:${fnv1aHex(rParts.join(";"))}`);
         }
-        const first = cleanRing[0];
-        const last = cleanRing[rLen - 1];
-        if (first[0] !== last[0] || first[1] !== last[1]) return null;
-        const x0 = first[0];
-        const y0 = first[1];
-        let area2 = 0;
-        for (let pi = 0; pi < rLen; pi++) {
-          const pt = cleanRing[pi];
-          const nxt = cleanRing[(pi + 1) % rLen];
-          area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
-        }
-        if (Math.abs(area2) * 0.5 <= 1e-6 * (1 + 1e-6)) {
-          return null;
-        }
-        if (ringHasProperSelfCrossing(cleanRing)) {
-          return null;
-        }
-        cleanPolys[ri] = cleanRing;
-        rsigs.push(`${rLen}:${fnv1aHex(rParts.join(";"))}`);
-      }
-      const shapeOnly = `${pLen}:${rsigs.join(",")}`;
-      if (seenShapes.has(shapeOnly)) return null;
-      seenShapes.add(shapeOnly);
-      geoms.push(`${cd}:${nm}:${shapeOnly}`);
-      let cleanCentroid;
-      const rawCen = dp.centroid;
-      if (rawCen !== undefined) {
-        if (readStrictArrayLen(rawCen) >= 2) {
-          const cx = rawCen[0];
-          const cy = rawCen[1];
-          if (typeof cx === "number" && Number.isFinite(cx) && typeof cy === "number" && Number.isFinite(cy)) {
-            cleanCentroid = [cx, cy];
+        const shapeOnly = `${pLen}:${rsigs.join(",")}`;
+        if (seenShapes.has(shapeOnly)) return null;
+        seenShapes.add(shapeOnly);
+        geoms.push(`${cd}:${nm}:${shapeOnly}`);
+        let cleanCentroid;
+        const rawCen = dp.centroid;
+        if (rawCen !== undefined) {
+          if (readStrictArrayLen(rawCen) >= 2) {
+            const cx = rawCen[0];
+            const cy = rawCen[1];
+            if (typeof cx === "number" && Number.isFinite(cx) && typeof cy === "number" && Number.isFinite(cy)) {
+              cleanCentroid = [cx, cy];
+            }
           }
         }
+        cleanList[i] = {
+          name: rawName,
+          code: cd || undefined,
+          centroid: cleanCentroid,
+          polys: cleanPolys,
+        };
       }
-      cleanList[i] = {
-        name: rawName,
-        code: cd || undefined,
-        centroid: cleanCentroid,
-        polys: cleanPolys,
-      };
-    }
-    // P1-02 + P1-B: capital_re.json meta.dong_manifest 기준 동 개수·동명·행정코드·지오메트리 해시 완전 일치 검증!
-    if (manifest) {
-      if (arrLen !== manifest.count) return null;
-      names.sort();
-      if (manifest.names_hash && fnv1aHex(names.join("|")) !== manifest.names_hash) return null;
-      if (manifest.codes_hash) {
+      // P1-02 + P1-B + R21-P2-02: capital_re.json meta.dong_manifest 4필드(동 개수·동명·행정코드·지오메트리 해시) 모두 필수 완전 일치 검증!
+      if (manifest) {
+        if (arrLen !== manifest.count) return null;
+        names.sort();
+        if (fnv1aHex(names.join("|")) !== manifest.names_hash) return null;
         if (codes.length !== arrLen) return null;
         codes.sort();
         if (fnv1aHex(codes.join("|")) !== manifest.codes_hash) return null;
+        geoms.sort();
+        if (fnv1aHex(geoms.join("|")) !== manifest.geom_hash) return null;
       }
-      geoms.sort();
-      if (fnv1aHex(geoms.join("|")) !== manifest.geom_hash) return null;
+      return cleanList;
+    } catch (_) {
+      return null;
     }
-    return cleanList;
   }
 
   function isValidSeoulDongList(arr, kbCode) {
@@ -4218,20 +4287,18 @@
   function hasFreshDongManifest(kbCode) {
     const mm = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
     if (!mm) return false;
-    if (kbCode) return Boolean(mm[kbCode] && mm[kbCode].geom_hash);
-    return Object.keys(mm).length >= 67;
+    if (kbCode) return isCompleteManifestEntry(mm[kbCode]);
+    const keys = Object.keys(mm);
+    return keys.length >= 67 && keys.every((k) => isCompleteManifestEntry(mm[k]));
   }
 
-  // R20-P2-03: geom_hash 단독 비교 대신 count·names_hash·codes_hash·geom_hash 전체 매니페스트 서명으로 즉시 무효화!
+  // R20-P2-03 + R21-P2-02: 4필드(count·names_hash·codes_hash·geom_hash) 완비된 전체 매니페스트 서명만 허용(누락·빈 해시는 즉시 무효)!
   function getDongManifestSig(kbCode) {
     if (!kbCode || !isActiveGeoValidated(state.geo)) return "";
     const mm = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
-    const m = mm && mm[kbCode] && typeof mm[kbCode] === "object" && !Array.isArray(mm[kbCode]) ? mm[kbCode] : null;
-    if (!m || typeof m.count !== "number" || !Number.isSafeInteger(m.count) || m.count <= 0) return "";
-    const nh = typeof m.names_hash === "string" ? m.names_hash : "";
-    const ch = typeof m.codes_hash === "string" ? m.codes_hash : "";
-    const gh = typeof m.geom_hash === "string" ? m.geom_hash : "";
-    return `${m.count}|${nh}|${ch}|${gh}`;
+    const m = mm ? mm[kbCode] : null;
+    if (!isCompleteManifestEntry(m)) return "";
+    return `${m.count}|${m.names_hash.trim()}|${m.codes_hash.trim()}|${m.geom_hash.trim()}`;
   }
 
   async function ensureSeoulDongs(signal, expectKb, forceReload) {
@@ -4305,7 +4372,7 @@
       }
       return null;
     } catch (err) {
-      if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+      if (signal && signal.aborted) {
         throwIfAborted();
         throw err;
       }
@@ -4381,7 +4448,7 @@
       }
       return null;
     } catch (err) {
-      if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+      if (signal && signal.aborted) {
         throwIfAborted();
         throw err;
       }
@@ -4733,23 +4800,31 @@
           }
           cleanDongPolys[di] = { name: dName, code: dCd || undefined, centroid: cCentroid, polys: cPolys };
         }
+        const hasDmMap = Boolean(_mmGeoSrc && _mmGeoSrc.meta && _mmGeoSrc.meta.dong_manifest && typeof _mmGeoSrc.meta.dong_manifest === "object" && !Array.isArray(_mmGeoSrc.meta.dong_manifest));
+        if (hasDmMap && (!mmMan || typeof mmMan !== "object" || Array.isArray(mmMan))) {
+          throw new Error("INVALID_DONG_MANIFEST_MISSING");
+        }
         if (mmMan) {
+          if (
+            typeof mmMan.count !== "number" || !Number.isSafeInteger(mmMan.count) || mmMan.count !== dLen ||
+            typeof mmMan.names_hash !== "string" || !mmMan.names_hash.trim() ||
+            typeof mmMan.codes_hash !== "string" || !mmMan.codes_hash.trim() ||
+            typeof mmMan.geom_hash !== "string" || !mmMan.geom_hash.trim()
+          ) {
+            throw new Error("INVALID_DONG_MANIFEST_INCOMPLETE");
+          }
           mmNames.sort();
-          if (mmMan.names_hash && _mmFnv1a(mmNames.join("|")) !== mmMan.names_hash) {
+          if (_mmFnv1a(mmNames.join("|")) !== mmMan.names_hash.trim()) {
             throw new Error("INVALID_DONG_MANIFEST_NAMES");
           }
-          if (mmMan.codes_hash) {
-            if (mmCodes.length !== dLen) throw new Error("INVALID_DONG_MANIFEST_CODES");
-            mmCodes.sort();
-            if (_mmFnv1a(mmCodes.join("|")) !== mmMan.codes_hash) {
-              throw new Error("INVALID_DONG_MANIFEST_CODES");
-            }
+          if (mmCodes.length !== dLen) throw new Error("INVALID_DONG_MANIFEST_CODES");
+          mmCodes.sort();
+          if (_mmFnv1a(mmCodes.join("|")) !== mmMan.codes_hash.trim()) {
+            throw new Error("INVALID_DONG_MANIFEST_CODES");
           }
-          if (mmMan.geom_hash) {
-            mmGeoms.sort();
-            if (_mmFnv1a(mmGeoms.join("|")) !== mmMan.geom_hash) {
-              throw new Error("INVALID_DONG_MANIFEST_GEOM");
-            }
+          mmGeoms.sort();
+          if (_mmFnv1a(mmGeoms.join("|")) !== mmMan.geom_hash.trim()) {
+            throw new Error("INVALID_DONG_MANIFEST_GEOM");
           }
         }
       }
@@ -5191,7 +5266,8 @@
           const onPick = () => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
             clearPeekState();
-            selectDongInDrawer(detail, seoulDongPolys, matchedName, null, false, { type: "dongPoly", name: dp.name });
+            const livePolys = state && typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(detail.kb_code) : seoulDongPolys;
+            selectDongInDrawer(detail, livePolys, matchedName, null, false, { type: "dongPoly", name: dp.name });
           };
           p.addEventListener("click", onPick);
           p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(); } });
@@ -5945,7 +6021,8 @@
         if (svg.getAttribute("data-mm-dragging") === "1") return;
         if (ev && ev.stopPropagation) ev.stopPropagation();
         clearPeekState();
-        selectDongInDrawer(detail, seoulDongPolys, item.dongName, cx.name, true, { type: "pin", name: cx.name });
+        const livePolys = state && typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(detail.kb_code) : seoulDongPolys;
+        selectDongInDrawer(detail, livePolys, item.dongName, cx.name, true, { type: "pin", name: cx.name });
       };
       g.addEventListener("click", onPickCx);
       g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPickCx(ev); } });
@@ -5969,7 +6046,8 @@
       mmK = Math.max(1, Math.min(5.0, state.mmView.k));
       const prevH = state.mmView.h || H;
       mmTx = Number.isFinite(state.mmView.tx) ? state.mmView.tx : 0;
-      mmTy = Number.isFinite(state.mmView.ty) ? (state.mmView.ty * H) / prevH : 0;
+      // R21-P2-06: 뷰포트 높이 불변(prevH === H) 시 불필요한 *H/prevH 부동소수점 오차(1 ULP) 없이 원본 mmTy 비트 일치 보존!
+      mmTy = Number.isFinite(state.mmView.ty) ? (prevH === H ? state.mmView.ty : (state.mmView.ty * H) / prevH) : 0;
       // R20-P2-02: 자동 세대 승급 보존 새로고침 중에는 사용자의 확대·이동 위치(mmTx, mmTy)와 포커스된 핀 가시성을 강제 리센터링으로 덮어쓰지 않고 그대로 유지!
       if (mmK > 1.01 && !(state && state._preserveExactMmView)) {
         const initVis = mmVisibleViewBoxRect();
@@ -6604,15 +6682,24 @@
       expBtn.textContent = isExp ? "✕ 작게" : "⛶ 크게";
       expBtn.title = isExp ? "동 지도 기본 크기로 축소" : "동 지도 크게 확대해 보기";
       expBtn.addEventListener("click", () => {
-        // R19-P1-01 + R20-P1-01/P2-03 + R18-P1-02: 확대 전환 전 전체 매니페스트 서명 및 세대 일치 여부를 먼저 재검증!
-        let expPolys = seoulDongPolys;
+        // R19-P1-01 + R20-P1-01/P2-03 + R21-P1-01/P2-02 + R18-P1-02: 라이브 드로어 폴리곤 참조 + 4필드 매니페스트 서명 완전 일치 재검증!
+        let expPolys = state && typeof state.getActiveDrawerDongs === "function" && detail && detail.kb_code
+          ? state.getActiveDrawerDongs(detail.kb_code)
+          : seoulDongPolys;
         if (expPolys != null && detail && detail.kb_code && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === detail.kb_code) {
           const mmNow = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
           const mEntry = mmNow && mmNow[detail.kb_code] && typeof mmNow[detail.kb_code] === "object" && !Array.isArray(mmNow[detail.kb_code]) ? mmNow[detail.kb_code] : null;
-          const curSigNow = (mEntry && typeof mEntry.count === "number" && Number.isSafeInteger(mEntry.count) && mEntry.count > 0)
-            ? `${mEntry.count}|${typeof mEntry.names_hash === "string" ? mEntry.names_hash : ""}|${typeof mEntry.codes_hash === "string" ? mEntry.codes_hash : ""}|${typeof mEntry.geom_hash === "string" ? mEntry.geom_hash : ""}`
+          const curSigNow = (
+            mEntry &&
+            typeof mEntry.count === "number" && Number.isSafeInteger(mEntry.count) && mEntry.count > 0 &&
+            typeof mEntry.names_hash === "string" && mEntry.names_hash.trim() &&
+            typeof mEntry.codes_hash === "string" && mEntry.codes_hash.trim() &&
+            typeof mEntry.geom_hash === "string" && mEntry.geom_hash.trim()
+          )
+            ? `${mEntry.count}|${mEntry.names_hash.trim()}|${mEntry.codes_hash.trim()}|${mEntry.geom_hash.trim()}`
             : "";
-          if (state.activeDrawerRelease.manifestSig && (!curSigNow || state.activeDrawerRelease.manifestSig !== curSigNow)) {
+          const boundSig = state.activeDrawerRelease.manifestSig;
+          if (!curSigNow || !boundSig || boundSig !== curSigNow) {
             expPolys = null;
             if (typeof state.onDrawerDongCorrupt === "function") {
               try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
@@ -6893,13 +6980,16 @@
     });
     cardsBox.innerHTML = html;
 
-    // P2-03 + WCAG 4.1.2 + P1-10: 중첩 인터랙티브 요소 없이 버튼/카드 클릭 모두 미니맵 핀 강조 + 포커스 복원!
+    // P2-03 + WCAG 4.1.2 + P1-10 + R21-P1-01: 잔존 카드 클릭도 항상 라이브 드로어 소유 폴리곤 참조로 해석해 무효화된 구 경계 재출현 원천 차단!
     cardsBox.querySelectorAll(".re-complex-card").forEach((card) => {
       const onSelectCard = (ev) => {
         if (ev.target && ev.target.closest("[data-ext-link]")) return;
         const cname = card.getAttribute("data-complex-name");
         const dname = card.getAttribute("data-complex-dong");
-        if (cname) selectDongInDrawer(detail, seoulDongPolys, activeDongName || dname, cname, false, { type: "card", name: cname });
+        if (cname) {
+          const livePolys = typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(detail.kb_code) : seoulDongPolys;
+          selectDongInDrawer(detail, livePolys, activeDongName || dname, cname, false, { type: "card", name: cname });
+        }
       };
       card.addEventListener("click", onSelectCard);
     });
@@ -6914,10 +7004,11 @@
   }
 
   function selectDongInDrawer(detail, seoulDongPolys, dongName, complexName, scrollToCard, focusTarget) {
-    // R18-P1-01 + R20-P1-01/P2-03: 구 매니페스트 경계는 세대 불일치 분기보다 먼저 즉시 무효화해 대기 중에도 구 경계 잔존 원천 차단!
+    // R18-P1-01 + R20-P1-01/P2-03 + R21-P1-01: 빈 서명(무효화 완료)이나 누락·불일치 매니페스트에서는 이전 캡처 폴리곤 통과를 무조건 차단!
     if (seoulDongPolys != null && detail && detail.kb_code && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === detail.kb_code) {
       const curSigNow = getDongManifestSig(detail.kb_code);
-      if (state.activeDrawerRelease.manifestSig && (!curSigNow || state.activeDrawerRelease.manifestSig !== curSigNow)) {
+      const boundSig = state.activeDrawerRelease.manifestSig;
+      if (!curSigNow || !boundSig || boundSig !== curSigNow) {
         seoulDongPolys = null;
         if (typeof state.onDrawerDongCorrupt === "function") {
           try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
@@ -7129,6 +7220,7 @@
       state.onDrawerDongCorrupt = null;
       state.activeDrawerRelease = null;
       state.invalidateRetainedDrawerGeo = null;
+      state.getActiveDrawerDongs = null;
       state.onGeoInstalled = null;
       if (state.mmCleanup) {
         try { state.mmCleanup(); } catch (_) {}
@@ -7365,12 +7457,13 @@
       if (state.activeDrawerPendingRefresh && state.activeDrawerPendingRefresh.seq === mySeq) {
         state.activeDrawerPendingRefresh = null;
       }
-      if (err && err.name === "AbortError") return;
-      if (mySeq !== state.drawerReqSeq) return;
+      // R21-P2-05: 실제 취소(ctrl.signal.aborted)·순번 대체만 무시하고, 라이브 소유자의 스트림 AbortError는 정상 복구 UI(다시 시도)로 연결!
+      if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
       state.onDrawerDongCorrupt = null;
       state.activeDrawerRelease = null;
       state.activeDrawerDongRetrySeq = null;
       state.invalidateRetainedDrawerGeo = null;
+      state.getActiveDrawerDongs = null;
       state.onReleaseAdvanced = null;
       state.onGeoInstalled = null;
       if (state.mmCleanup) {
@@ -7403,6 +7496,7 @@
       state.activeDrawerRelease = null;
       state.activeDrawerDongRetrySeq = null;
       state.invalidateRetainedDrawerGeo = null;
+      state.getActiveDrawerDongs = null;
       state.onReleaseAdvanced = null;
       state.onGeoInstalled = null;
       if (state.mmCleanup) {
@@ -7551,6 +7645,7 @@
     let activeSeoulPolysSig = seoulPolys ? getDongManifestSig(kbCode) : "";
     let lastAutoDongGeoRef = state.geo;
     state.activeDrawerDongRetrySeq = null;
+    state.getActiveDrawerDongs = (reqKb) => (reqKb === kbCode ? activeSeoulPolys : null);
     state.activeDrawerRelease = {
       kbCode,
       releaseTag: typeof detail.release_tag === "string" ? detail.release_tag.trim() : "",
@@ -7584,7 +7679,7 @@
         try {
           reloaded = await ensureDistrictDongs(ctrl.signal, kbCode, true);
         } catch (err) {
-          if (err && err.name === "AbortError") return;
+          if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
           reloaded = null;
         } finally {
           if (state.activeDrawerDongRetrySeq === mySeq) state.activeDrawerDongRetrySeq = null;
@@ -7897,6 +7992,7 @@
     state.activeDrawerDongRetrySeq = null;
     state.activeDrawerPendingRefresh = null;
     state.invalidateRetainedDrawerGeo = null;
+    state.getActiveDrawerDongs = null;
     state.onReleaseAdvanced = null;
     state.onGeoInstalled = null;
     if (state.drawerAbort) {
@@ -8024,20 +8120,25 @@
         complex: null,
       });
     });
-    // 2. P1-05 + R19-P2-05 + R20-P2-01: 117개 전체 동 + 212개 전체 아파트 단지 (비정상 항목·표시 필드 방어)
+    // 2. P1-05 + R19-P2-05 + R20-P2-01 + R21-P2-03: 117개 전체 동 + 212개 전체 아파트 단지 (유효 목적지·표시 필드 엄격 정규화)
     (state.searchEntriesFromApi || []).forEach((e) => {
       if (e && typeof e === "object" && !Array.isArray(e) && typeof e.label === "string" && e.label.trim()) {
+        const validKb = typeof e.kb === "string" && state.regionsByCode && Boolean(state.regionsByCode[e.kb]) ? e.kb : null;
+        const hasCoords =
+          typeof e.lon === "number" && Number.isFinite(e.lon) && e.lon >= 124 && e.lon <= 132 &&
+          typeof e.lat === "number" && Number.isFinite(e.lat) && e.lat >= 33 && e.lat <= 40;
+        if (!validKb && !hasCoords) return;
         entries.push({
           label: e.label,
           sub: typeof e.sub === "string" ? e.sub : "",
           kind: typeof e.kind === "string" ? e.kind : "",
-          kb: typeof e.kb === "string" ? e.kb : null,
-          dong: typeof e.dong === "string" ? e.dong : null,
-          complex: typeof e.complex === "string" ? e.complex : null,
+          kb: validKb,
+          dong: validKb && typeof e.dong === "string" ? e.dong : null,
+          complex: validKb && typeof e.complex === "string" ? e.complex : null,
           rawName: typeof e.rawName === "string" ? e.rawName : undefined,
           aliases: Array.isArray(e.aliases) ? e.aliases.filter((a) => typeof a === "string") : undefined,
-          lon: typeof e.lon === "number" && Number.isFinite(e.lon) ? e.lon : undefined,
-          lat: typeof e.lat === "number" && Number.isFinite(e.lat) ? e.lat : undefined,
+          lon: hasCoords ? e.lon : undefined,
+          lat: hasCoords ? e.lat : undefined,
           lineId: typeof e.lineId === "string" ? e.lineId : undefined,
           lineIds: Array.isArray(e.lineIds) ? e.lineIds.filter((x) => typeof x === "string") : undefined,
         });
