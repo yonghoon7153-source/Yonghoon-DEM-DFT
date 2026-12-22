@@ -1,0 +1,63 @@
+=== [0] ENVIRONMENT & FINGERPRINTS ===
+python=3.14.10 numpy=2.5.4 unicode=16.0.0 mp_start_method=forkserver
+FILE scripts/coating_mpm_stage3b0_r3.py sha256=3340f15cac9aabd5e58e9f5d3678563fabeb7be7e081e3bc39c22bd5543c878e
+FILE docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh sha256=39c8528bffab884fe0418e714763f6ff19130e14a5380e2b8b5fe4059765d769 md5=892a4088b845cba0ed49e81abda81a37
+FILE docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt sha256=13aa51baa83a7d96f51933d5d1e9d350c46819f621ab5231df15764ff396b474
+FILE scripts/test_coating_mpm_stage3b0_r3.py sha256=b1a5c5d85d25caf9f9b5b79752ebf091ed7a1b8b8772e2ae72448bb2ad7d361c
+FILE docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md sha256=e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+FILE docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md sha256=b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227
+FILE docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md sha256=e208fab461d733a877c5e13b5ed17960e136d850be169267a0f075281b3365e4
+BLOCK_CHECK rc=0 out=CHECK_OK r3_block.txt md5=892a4088b845cba0ed49e81abda81a37 pins=20
+FROZEN17_PLUS_V25 matched=18/18 bad=[]
+
+=== [1] Q1 CLOSURE CHECKS ===
+Q1_NINE_EDITS stopped=32/32
+Q1_P203_MODULE_CODE_NAMES locked_files=15 annotated_with_dunder=7 missing={}
+Q1_P301_NAME_FORM results={'ValueError': True, '_ok1': True, 'None': False, 'True': False, 'False': False, 'class': False, 'def': False, 'a\u200cb': False, 'a\u200db': False, 'a\u200bb': False, 'Value Error': False, '123': False}
+Q1_R3V27_P101_OPEN_END verdict=3B0_R3_PASS note=RUN_RECORD_ENDING_CUT_READ_FROM_THE_RECEIPT verify_rc=0 bundle_rc=0 bundle_tag=BUNDLED
+Q1_CA27_06_PIN_CLOSE verdict=3B0_R3_TECH_HOLD r1_reason=NEW_PIN_AFTER_CLOSED_HOLD bundle_rc=0
+Q1_CA27_07_SUMMARY auto_bundle_rc=0 has_written_again=True rewrite_rc=0 rewrite_out=SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1 old1_exists=True
+Q1_CA27_13_RUN_SMOKE_404=ValueError:run_smoke refuses the gate seed: it runs in its registered arms only honest_sets_has_control_assert=True
+
+=== [2] NEW P1 (R3V8A-P101): first_run_refusal HASH-CHECK BYPASS ===
+P101_2A_RUNNING_LAUNCH before_rc=2 before_out=RERUN_REFUSED -> after_rc=0 after_out='FIRST_RUN_ALLOWED attempt=1' faults=8 run_probs=[] eval=3B0_R3_TECH_HOLD
+P101_2B1_CLOSED_DELETE_RR before_rc=2 -> after_rc=0 after_out='FIRST_RUN_ALLOWED attempt=1' arm0_faults=['RECORD_MISSING_AFTER_WRITE:run_record.json'] run_probs=[]
+P101_2B2_UNCLOSED_DELETE_RR before_rc=2 -> after_rc=0 after_out='FIRST_RUN_ALLOWED attempt=1' arm0_faults=[] run_probs=[]
+P101_2C_E2E_RUNNER before_rc=2 -> after_rc=0 after_line='SUBMITTED_RERUN job_id=999123 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=1 (this arm only; the evaluator allowed it)' faults=16 sbatch_calls=1 run_probs=[]
+P101_2D_HASH_ABSENT cli_rc=0 cli_out='FIRST_RUN_ALLOWED attempt=1' arm0_faults=['RECORD_HASH_ABSENT:arm_receipt.json', 'RECORD_HASH_ABSENT:run_record.json'] run_probs=[]
+P101_2E_CORRUPT_OLD_PIN before_rc=2 -> after_rc=0 after_out='FIRST_RUN_ALLOWED attempt=1'
+P101_2F_UNEXPECTED_FOLDER_ONLY cli_rc=0 cli_out='FIRST_RUN_ALLOWED attempt=1' run_probs=[]
+
+=== [3] NEW P1 (R3V8A-P102): attack_replay.sh (a4) forkserver s404 RISK ===
+P102_FORKSERVER_MOCK_DROP start_method=forkserver parent=MOCKED workers=['ORIGINAL', 'ORIGINAL']
+P102_STATIC attack_replay_runs_a4=True a4_rewrites_workers=False a4_uses_fake_arm=True driver_uses_default_pool=True test_v28_job_forces_w1=True
+
+=== [4] Q3 READING-PATH MATRIX (9-ARM 1-BYTE TAMPER) ===
+Q3_CLEAN_BASELINE=3B0_R3_PASS
+  evaluate-only:     verdict=3B0_R3_TECH_HOLD arm0=RECORD_HASH_MISMATCH:arm_receipt.json@attempt_1
+  verify-out:        rc=2 pass=False
+  rerun-check(arm0): rc=2 out=RERUN_REFUSED reason=NEXT_ACTION_CLOSED_TECH_HOLD
+  env-change-check:  rc=2 token=ENV_CHANGE_REFUSED
+  rewrite-summary:   rc=0 new_verdict=3B0_R3_TECH_HOLD
+  bundle-full:       rc=2 tag=STOP
+  bundle-partial:    rc=0 tag=BUNDLED_PARTIAL faults_tok=record_faults=1
+  run-guard(arm0):   probs=['S3B0R3_C18_MU50_DT36_S404:RERUN_NOT_ALLOWED']
+
+=== [5] NEW P2 / P3 FINDINGS ===
+P201_TAMPERED_EARLIER_STATES before_eligible=False before_err=['OLD_RUN_TECH_TOOL'] -> after_eligible=True after_old_r1_class=TECH_RESOURCE after_verdict=3B0_R3_TECH_HOLD
+P202_VERIFY_OUT_CORRUPT_SUMMARY rc=1 stdout_empty=True err_type=json.decoder.JSONDecodeError
+P203_PARTIAL_EMPTY_DIR bundle_rc=0 server_reason=NO_RECEIPT_NO_RUN_RECORD server_rerun=False unpacked_reason=ARM_ABSENT unpacked_rerun=True
+P301_RERUN_PIPE_RC runner_rc=2 prints_rc_zero=True
+
+=== [6] Q4 ADDENDUM V27 REGISTRATION LINE VERIFICATION ===
+  L336 match=True needle='표에 없는 사유 = TECH-도구'
+  L341 match=True needle='같은 입력 · 같은 환경'
+  L342 match=True needle='TECH-도구'
+  L343 match=True needle='TECH-자원'
+  L346 match=True needle='실행 기록으로 중단 원인'
+  L350 match=True needle='독립 기록 훼손'
+  L351 match=True needle='예외 귀속'
+  L357 match=True needle='시도 한도'
+  L363 match=True needle='환경을 바꿔 아홉 팔'
+  L368 match=True needle='열쇠 = Python'
+Q4_LINES_MATCHED=10/10
