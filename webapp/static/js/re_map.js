@@ -4489,10 +4489,10 @@
       if (tipHoverRegionKb && tipHoverRegionKb === tipShownKb) {
         if (tipLastPt) {
           const stepDist = Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]);
-          if (stepDist >= 0.5) {
+          if (stepDist >= 0.2) {
             const prevD = tipApproachMetric(tipLastPt[0], tipLastPt[1]);
             const dd = curDist - prevD;
-            if (Math.abs(dd) >= 0.05) tipLastMoveDeltaDist = dd;
+            if (Math.abs(dd) > 1e-6) tipLastMoveDeltaDist = dd;
             tipLastPt = [rx, ry];
             tipLastDistToBox = curDist;
           }
@@ -4504,17 +4504,17 @@
       }
       const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== tipShownKb);
       if (tipPendingSwitchKb) {
-        if (inCorr && !tipLeaveAway && curDist <= tipLastDistToBox + 0.5) {
+        if (inCorr && !tipLeaveAway && curDist <= tipLastDistToBox + 1e-6) {
           if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
           tipLastPt = [rx, ry];
-          // P1-01 (Round 9+10): 통로 내부에서 툴팁 방향으로 이동하는 동안 전환·숨김 타이머 의존성 완전 제거(속도 무관)!
+          // P1-01 (Round 9+10+11): 통로 내부에서 툴팁 방향으로 이동하는 동안 전환·숨김 타이머 의존성 완전 제거(속도 무관)!
           cancelTipHide();
           if (tipSwitchTimer) {
             clearTimeout(tipSwitchTimer);
             tipSwitchTimer = null;
           }
           tipPendingSwitchPt = [ev.clientX, ev.clientY];
-        } else if (inCorr && curDist < tipLastDistToBox - 0.5) {
+        } else if (inCorr && curDist < tipLastDistToBox - 1e-6) {
           tipLeaveAway = false;
           tipLastDistToBox = curDist;
           tipLastPt = [rx, ry];
@@ -4533,9 +4533,9 @@
         }
         return;
       }
-      // P1-01 (Round 9+10): 인접 지역이 없는 지도 공백 구간 통로 내부에서도 타이머 없이 유지하되, 반대 방향 이동·타 지역 키보드 포커스 시 즉시 180ms 복구/숨김!
+      // P1-01 (Round 9+10+11): 인접 지역이 없는 지도 공백 구간 통로 내부에서도 타이머 없이 유지하되, 반대 방향 이동·타 지역 키보드 포커스 시 즉시 180ms 복구/숨김!
       if (!tipHoverRegionKb && tipShownByHover) {
-        if (!hasOtherFocus && inCorr && !tipLeaveAway && curDist <= tipLastDistToBox + 0.5) {
+        if (!hasOtherFocus && inCorr && !tipLeaveAway && curDist <= tipLastDistToBox + 1e-6) {
           if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
           tipLastPt = [rx, ry];
           cancelTipHide();
@@ -4606,9 +4606,9 @@
             const d0 = tipApproachMetric(rx, ry);
             inCorr = isInTooltipCorridor(rx, ry);
             const prevD = tipLastDistToBox;
-            const notFarther = !Number.isFinite(prevD) || d0 <= prevD + 0.5;
-            const stepAway = tipLastPt && Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) >= 0.5
-              ? (d0 > tipApproachMetric(tipLastPt[0], tipLastPt[1]) + 0.5)
+            const notFarther = !Number.isFinite(prevD) || d0 <= prevD + 1e-6;
+            const stepAway = tipLastPt && Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) >= 0.2
+              ? (d0 > tipApproachMetric(tipLastPt[0], tipLastPt[1]) + 1e-6)
               : false;
             towardTip = Boolean(!tipLeaveAway && inCorr && notFarther && !stepAway);
             if (towardTip && (!Number.isFinite(tipLastDistToBox) || d0 < tipLastDistToBox)) {
@@ -4651,8 +4651,8 @@
             const prevDist = prevPt ? tipApproachMetric(prevPt[0], prevPt[1]) : tipLastDistToBox;
             const nextDist = tipApproachMetric(rx, ry);
             const movedLen = prevPt ? Math.hypot(rx - prevPt[0], ry - prevPt[1]) : 0;
-            const dd = movedLen >= 0.5 ? (nextDist - prevDist) : tipLastMoveDeltaDist;
-            const movingAway = dd > 0.05 || (movedLen >= 3 && dd >= -0.05);
+            const dd = movedLen >= 0.2 ? (nextDist - prevDist) : tipLastMoveDeltaDist;
+            const movingAway = dd > 1e-6 || (movedLen >= 3 && dd >= -1e-6);
             tipLeaveAway = movingAway;
             if (!movingAway) {
               tipOriginPt = [rx, ry];
@@ -4662,8 +4662,9 @@
             const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== r.kb_code);
             leaveInCorr = Boolean(tipShownByHover && !movingAway && !hasOtherFocus && isInTooltipCorridor(rx, ry));
           } else if (tipShownByHover && tipBoxRel) {
+            const movedLen = tipLastPt ? Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) : 0;
             const nextDist = tipApproachMetric(rx, ry);
-            const movingAway = Number.isFinite(tipLastDistToBox) && nextDist > tipLastDistToBox + 0.5;
+            const movingAway = movedLen >= 0.2 && Number.isFinite(tipLastDistToBox) && nextDist > tipLastDistToBox + 1e-6;
             if (movingAway) tipLeaveAway = true;
             const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== tipShownKb);
             leaveInCorr = Boolean(!tipLeaveAway && !movingAway && !hasOtherFocus && isInTooltipCorridor(rx, ry));
@@ -5038,6 +5039,29 @@
       mapRo.observe(stage);
     }
 
+    // P2 (Round 11): 테마·글꼴·리사이즈 window/matchMedia/MutationObserver도 renderMap/mapCleanup 수명주기에 완전 결합!
+    const onWinThemeChange = () => repaintChoropleth();
+    const onWinFontChange = () => updateProgressiveDetails();
+    const onWinResize = () => updateProgressiveDetails();
+    const onMqDarkChange = () => repaintChoropleth();
+    let attrObs = null;
+    if (typeof MutationObserver === "function" && document && document.documentElement) {
+      attrObs = new MutationObserver((muts) => {
+        const themeChg = muts.some((m) => m.attributeName === "data-theme");
+        const fontChg = muts.some((m) => m.attributeName === "data-font");
+        if (themeChg) repaintChoropleth();
+        else if (fontChg) updateProgressiveDetails();
+      });
+      attrObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-font"] });
+    }
+    window.addEventListener("krx:themechange", onWinThemeChange);
+    window.addEventListener("krx:fontchange", onWinFontChange);
+    window.addEventListener("resize", onWinResize);
+    const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    if (mqDark && typeof mqDark.addEventListener === "function") {
+      mqDark.addEventListener("change", onMqDarkChange);
+    }
+
     state.mapCleanup = () => {
       if (dragResetTimer) { clearTimeout(dragResetTimer); dragResetTimer = null; }
       if (wheelHintTimer) { clearTimeout(wheelHintTimer); wheelHintTimer = null; }
@@ -5046,7 +5070,7 @@
         wheelHintEl.hidden = true;
       }
       svg.setAttribute("data-dragging", "0");
-      // P2 (Round 8+9+10): 단독 정리 시 활성 툴팁·휠 안내·aria-describedby·67개 지역 경로·랜드마크·stage(keydown 포함)/svg 리스너 전수 제거!
+      // P2 (Round 8+9+10+11): 단독 정리 시 활성 툴팁·휠 안내·타이머·aria-describedby·경로/랜드마크·stage/svg/doc/window/observer 전수 제거!
       hideTipImmediate();
       state.syncActiveTooltip = null;
       state.hideActiveTooltip = null;
@@ -5071,6 +5095,13 @@
       window.removeEventListener("pointermove", onWinPointerMove);
       window.removeEventListener("pointerup", onWinPointerEnd);
       window.removeEventListener("pointercancel", onWinPointerEnd);
+      window.removeEventListener("krx:themechange", onWinThemeChange);
+      window.removeEventListener("krx:fontchange", onWinFontChange);
+      window.removeEventListener("resize", onWinResize);
+      if (mqDark && typeof mqDark.removeEventListener === "function") {
+        mqDark.removeEventListener("change", onMqDarkChange);
+      }
+      if (attrObs) attrObs.disconnect();
       svg.removeEventListener("dblclick", onSvgDblClick);
       svg.removeEventListener("wheel", onSvgWheel);
       if (mapRo) mapRo.disconnect();
@@ -5452,23 +5483,6 @@
       veil.addEventListener("click", closeRegionDrawer);
       state.drawerVeilWired = true;
     }
-
-    const obs = new MutationObserver((muts) => {
-      const themeChg = muts.some((m) => m.attributeName === "data-theme");
-      const fontChg = muts.some((m) => m.attributeName === "data-font");
-      if (themeChg) repaintChoropleth();
-      else if (fontChg) updateProgressiveDetails();
-    });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-font"] });
-    window.addEventListener("krx:themechange", () => repaintChoropleth());
-    window.addEventListener("krx:fontchange", () => updateProgressiveDetails());
-    if (window.matchMedia) {
-      const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      if (mq && typeof mq.addEventListener === "function") {
-        mq.addEventListener("change", () => repaintChoropleth());
-      }
-    }
-    window.addEventListener("resize", () => updateProgressiveDetails());
   }
 
   function mountOrUpdateMap() {
