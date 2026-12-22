@@ -9,6 +9,8 @@ A bar (quadratic B-splines, two points per cell, log strain, constrained modulus
           more than the rest
   plane   an attempt to mend it: hold the interpolated speed at the wall plane instead, and give the reaction to the three nodes with the
           weights they have there
+  mirror  another attempt: the wall is the mirror image of the body.  The points near the wall are also carried to the grid mirrored at the wall
+          plane, and body and image meet at every node like two bodies (no closing beyond twice the measured gap)
 The engine's floor always lies on a layer of nodes; the lid passes through all positions.
 """
 import argparse
@@ -43,13 +45,22 @@ def press(rule, floor, height=16, mach=0.0005, to=0.04, e_gpa=22.06, nu=0.36):
         on = m > 1e-9
         inv = np.where(on, 1.0 / np.maximum(m, 1e-9), 0.0)
         g = (N * (half * v[:, None] + (half * C - dt * half * 4 * M * strain)[:, None] * d)).sum(0) * inv
-        force = []
+        force, P = [], half * C - dt * half * 4 * M * strain
         for z, sign, speed, gap in ((floor, 1.0, 0.0, skin[0] - floor), (lid, -1.0, -v0, lid - skin[1])):
             limit = speed - sign * max(gap, 0.0) / dt
             if rule == "node":
                 hold = on & ((k <= z + 1e-9) if sign > 0 else (k + 0.5 > z)) & (sign * (g - limit) < 0)
                 force.append(float((m * np.abs(limit - g))[hold].sum() / dt))
                 g = np.where(hold, limit, g)
+            elif rule == "mirror":
+                Ni, di = weight((2 * z - x)[:, None] - k), k - (2 * z - x)[:, None]
+                mi = (Ni * half).sum(0)
+                both = on & (mi > 1e-9)
+                gi = np.where(both, (Ni * (half * (2 * speed - v)[:, None] + P[:, None] * di)).sum(0) / np.maximum(mi, 1e-9), 0.0)
+                close = np.where(both, np.maximum(sign * (gi - g) - 2 * max(gap, 0.0) / dt, 0.0), 0.0)
+                J = close / (inv + 1.0 / np.maximum(mi, 1e-9)) * both
+                force.append(float(J.sum() / dt))
+                g = g + sign * J * inv
             else:
                 w = np.where(on, weight(z - k), 0.0)
                 R = max(0.0, sign * (limit * w.sum() - (w * g).sum())) / (w * w * inv).sum()
@@ -72,7 +83,7 @@ def main():
     ap.add_argument("--out", default=str(common.HERE / "out"))
     a = ap.parse_args()
     res = {}
-    for rule in ("node", "plane"):
+    for rule in ("node", "plane", "mirror"):
         for floor in (4.0, 4.3):
             r = press(rule, floor)
             res[f"{rule}, floor {floor - 4:g} cell above a node"] = {f"{q:g}": round(float(np.interp(q, r[:, 0], r[:, 1])), 4) for q in (0.01, 0.02, 0.04)}
