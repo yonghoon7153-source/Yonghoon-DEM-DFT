@@ -1629,13 +1629,39 @@
     if (gLabels) updateProgressiveDetails();
   }
 
+  function refreshMountedMapAfterGeoUpdate() {
+    const mapSvg = document.getElementById("re-map-svg");
+    if (!mapSvg || !state.geo || !gRegions) return;
+    const savedK = state.k;
+    const savedTx = state.tx;
+    const savedTy = state.ty;
+    const ae = typeof document !== "undefined" ? document.activeElement : null;
+    const savedFocusKb = ae && gRegions.contains && gRegions.contains(ae) && typeof ae.getAttribute === "function"
+      ? ae.getAttribute("data-kb")
+      : null;
+    renderMap();
+    if (Number.isFinite(savedK) && savedK > 0) {
+      state.k = savedK;
+      state.tx = Number.isFinite(savedTx) ? savedTx : state.tx;
+      state.ty = Number.isFinite(savedTy) ? savedTy : state.ty;
+      applyTransform();
+    }
+    if (savedFocusKb && gRegions) {
+      const fp = gRegions.querySelector(`path[data-kb="${savedFocusKb}"]`);
+      if (fp && fp.getAttribute("tabindex") === "0" && typeof fp.focus === "function") {
+        try { fp.focus({ preventScroll: true }); } catch (_) { try { fp.focus(); } catch (__) {} }
+      }
+    }
+  }
+
   async function ensureGeoLoaded(forceReload) {
     if (!forceReload && state.geo) return state.geo;
     if (forceReload) {
       state.geoPromise = null;
     }
     if (!state.geoPromise) {
-      // P1-01 + R2-P2-06 + P1-B: 순수 지리 데이터 로드 + 만료/구버전 매니페스트 강제 새로고침(cache:"reload") 지원!
+      // P1-01 + R2-P2-06 + P1-B: 순수 지리 데이터 로드 + 강제 새로고침 시 마운트된 지도의 클립/수계/레이어까지 동기 갱신(카메라·포커스 보존)!
+      const hadMounted = Boolean(gRegions);
       const fetchOpts = forceReload ? { cache: "reload" } : undefined;
       state.geoPromise = fetch("/static/geo/capital_re.json", fetchOpts)
         .then((r) => {
@@ -1644,6 +1670,9 @@
         })
         .then((d) => {
           state.geo = d;
+          if (forceReload && hadMounted) {
+            refreshMountedMapAfterGeoUpdate();
+          }
           return d;
         })
         .catch(() => {
@@ -2068,8 +2097,10 @@
 
   async function ensureSeoulDongs(signal, expectKb, forceReload) {
     const needSeoulKb = typeof expectKb === "string" && expectKb.startsWith("11") ? expectKb : null;
+    let geoRefreshed = false;
     if (!hasFreshDongManifest(needSeoulKb)) {
       await ensureGeoLoaded(Boolean(state.geo || forceReload));
+      geoRefreshed = true;
     }
     if (signal && signal.aborted) {
       const e = new Error("Aborted");
@@ -2089,25 +2120,41 @@
     if (!forceReload && isValidByGu(state.seoulDongs)) {
       return state.seoulDongs;
     }
+    const validateAndMerge = (d) => {
+      if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
+      const sanitized = {};
+      let validCount = 0;
+      Object.keys(d.by_gu).forEach((k) => {
+        if (isValidSeoulDongList(d.by_gu[k], k)) {
+          sanitized[k] = d.by_gu[k];
+          validCount += 1;
+        }
+      });
+      if (validCount > 0 && (!needSeoulKb || Boolean(sanitized[needSeoulKb]))) {
+        const prev = !forceReload && state.seoulDongs && typeof state.seoulDongs === "object" ? state.seoulDongs : {};
+        state.seoulDongs = Object.assign({}, prev, sanitized);
+        return state.seoulDongs;
+      }
+      return null;
+    };
     try {
       const fetchOpts = forceReload ? { signal, cache: "reload" } : { signal };
       const r = await fetch("/static/geo/seoul_dongs.json", fetchOpts);
       if (!r.ok) return null;
       const d = await r.json();
-      // P2-09 + P2-B + P2-01 + P1-02: 구별 완전성·코드·폐합·해시 검증 통과 항목만 선별 캐시!
-      if (d && d.by_gu && typeof d.by_gu === "object" && !Array.isArray(d.by_gu)) {
-        const sanitized = {};
-        let validCount = 0;
-        Object.keys(d.by_gu).forEach((k) => {
-          if (isValidSeoulDongList(d.by_gu[k], k)) {
-            sanitized[k] = d.by_gu[k];
-            validCount += 1;
-          }
-        });
-        if (validCount > 0 && (!needSeoulKb || Boolean(sanitized[needSeoulKb]))) {
-          const prev = !forceReload && state.seoulDongs && typeof state.seoulDongs === "object" ? state.seoulDongs : {};
-          state.seoulDongs = Object.assign({}, prev, sanitized);
-          return state.seoulDongs;
+      // P2-09 + P2-B + P2-01 + P1-02 + P1-B: 검증 불일치 + 재시도 시 구버전 매니페스트(capital_re.json)도 강제 재로딩해 양쪽 에셋 동기 복구!
+      const merged = validateAndMerge(d);
+      if (merged) return merged;
+      if (forceReload && !geoRefreshed) {
+        await ensureGeoLoaded(true);
+        if (signal && signal.aborted) {
+          const e = new Error("Aborted");
+          e.name = "AbortError";
+          throw e;
+        }
+        if (hasFreshDongManifest(needSeoulKb)) {
+          const mergedAfterGeo = validateAndMerge(d);
+          if (mergedAfterGeo) return mergedAfterGeo;
         }
       }
       return null;
@@ -2119,8 +2166,10 @@
 
   async function ensureGyeonggiDongs(signal, expectKb, forceReload) {
     const needGgKb = typeof expectKb === "string" && expectKb.startsWith("41") ? expectKb : null;
+    let geoRefreshed = false;
     if (!hasFreshDongManifest(needGgKb)) {
       await ensureGeoLoaded(Boolean(state.geo || forceReload));
+      geoRefreshed = true;
     }
     if (signal && signal.aborted) {
       const e = new Error("Aborted");
@@ -2138,24 +2187,40 @@
     if (!forceReload && isValidByGu(state.gyeonggiDongs)) {
       return state.gyeonggiDongs;
     }
+    const validateAndMerge = (d) => {
+      if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
+      const sanitized = {};
+      let validCount = 0;
+      Object.keys(d.by_gu).forEach((k) => {
+        if (isValidSeoulDongList(d.by_gu[k], k)) {
+          sanitized[k] = d.by_gu[k];
+          validCount += 1;
+        }
+      });
+      if (validCount > 0 && (!needGgKb || Boolean(sanitized[needGgKb]))) {
+        const prev = !forceReload && state.gyeonggiDongs && typeof state.gyeonggiDongs === "object" ? state.gyeonggiDongs : {};
+        state.gyeonggiDongs = Object.assign({}, prev, sanitized);
+        return state.gyeonggiDongs;
+      }
+      return null;
+    };
     try {
       const fetchOpts = forceReload ? { signal, cache: "reload" } : { signal };
       const r = await fetch("/static/geo/gyeonggi_dongs.json", fetchOpts);
       if (!r.ok) return null;
       const d = await r.json();
-      if (d && d.by_gu && typeof d.by_gu === "object" && !Array.isArray(d.by_gu)) {
-        const sanitized = {};
-        let validCount = 0;
-        Object.keys(d.by_gu).forEach((k) => {
-          if (isValidSeoulDongList(d.by_gu[k], k)) {
-            sanitized[k] = d.by_gu[k];
-            validCount += 1;
-          }
-        });
-        if (validCount > 0 && (!needGgKb || Boolean(sanitized[needGgKb]))) {
-          const prev = !forceReload && state.gyeonggiDongs && typeof state.gyeonggiDongs === "object" ? state.gyeonggiDongs : {};
-          state.gyeonggiDongs = Object.assign({}, prev, sanitized);
-          return state.gyeonggiDongs;
+      const merged = validateAndMerge(d);
+      if (merged) return merged;
+      if (forceReload && !geoRefreshed) {
+        await ensureGeoLoaded(true);
+        if (signal && signal.aborted) {
+          const e = new Error("Aborted");
+          e.name = "AbortError";
+          throw e;
+        }
+        if (hasFreshDongManifest(needGgKb)) {
+          const mergedAfterGeo = validateAndMerge(d);
+          if (mergedAfterGeo) return mergedAfterGeo;
         }
       }
       return null;
@@ -2904,6 +2969,7 @@
         const dLine = lineToD(coords, proj);
         gMmSubCase.appendChild(svgEl("path", { d: dLine, class: "re-mm-sub-casing" }));
         gMmSubCore.appendChild(svgEl("path", { d: dLine, class: "re-mm-sub-line", stroke: line.color || "#64748B" }));
+        const seenLineSt = new Set();
         sts.forEach((st) => {
           if (st[1] < effMinLon || st[1] > effMaxLon || st[2] < effMinLat || st[2] > effMaxLat) return;
           const pt = proj(st[1], st[2]);
@@ -2911,10 +2977,13 @@
           const disp = String(st[0] || "").endsWith("역") || String(st[0] || "").includes("(") ? st[0] : `${st[0]}역`;
           const stMsg = `🚇 ${line.name} ${disp}`;
           const stKey = `st:${line.id}:${disp}`;
+          // P2: 2호선 순환선 폐합 종점(시청역) 등 동일 노선 내 중복 역 버튼 생성 차단 (폐합 선로는 유지)!
+          if (seenLineSt.has(stKey)) return;
+          seenLineSt.add(stKey);
           const dot = svgEl("circle", {
             cx: pt[0].toFixed(2),
             cy: pt[1].toFixed(2),
-            r: "2.4",
+            r: "1.9",
             class: "re-mm-station-dot",
             stroke: line.color || "#475569",
             tabindex: "0",
@@ -2990,10 +3059,34 @@
 
     function fitsInsideAllowed(nx, ny, allowed) {
       if (!allowed || !allowed.length) return true;
-      const rx = Number(nx.toFixed(1));
-      const ry = Number(ny.toFixed(1));
+      const rx = Number(nx.toFixed(2));
+      const ry = Number(ny.toFixed(2));
       return svgPipPolys(nx, ny, allowed) && svgPipPolys(rx, ry, allowed);
     }
+
+    // 경계선 바로 위 핀(예: 이천 롯데캐슬 골드스카이)이 .toFixed(2) 반올림으로 인접 동으로 넘어가지 않도록 허용 동 내부로 미세 보정!
+    pinItems.forEach((p) => {
+      if (!p.allowed || !p.allowed.length || fitsInsideAllowed(p.px, p.py, p.allowed)) return;
+      const radii = [0.15, 0.35, 0.7, 1.2, 2.0, 3.5];
+      for (let ri = 0; ri < radii.length; ri++) {
+        for (let ai = 0; ai < 16; ai++) {
+          const ang = (ai * Math.PI * 2) / 16;
+          const cx_ = Math.max(14, Math.min(W - 14, p.px + Math.cos(ang) * radii[ri]));
+          const cy_ = Math.max(16, Math.min(H - 14, p.py + Math.sin(ang) * radii[ri]));
+          if (fitsInsideAllowed(cx_, cy_, p.allowed)) {
+            p.px = cx_;
+            p.py = cy_;
+            return;
+          }
+        }
+      }
+      const bb_ = mmPolyBBoxAndArea(p.allowed);
+      const ip = mmInteriorPoint(p.allowed, bb_, bb_.cx, bb_.cy);
+      if (fitsInsideAllowed(ip[0], ip[1], p.allowed)) {
+        p.px = ip[0];
+        p.py = ip[1];
+      }
+    });
 
     function tryMovePinInside(p, dx, dy, other) {
       const nx = Math.max(14, Math.min(W - 14, p.px + dx));
@@ -3032,11 +3125,11 @@
     }
 
     const MIN_PIN_DIST = 14.0;
-    const MIN_ST_PIN_DIST = 9.2;
-    for (let iter = 0; iter < 55; iter++) {
+    const MIN_ST_PIN_DIST = 12.2;
+    for (let iter = 0; iter < 60; iter++) {
       let movedAny = false;
       for (let i = 0; i < pinItems.length; i++) {
-        // P2-B: 지하철역 마커(산성역 등)가 아파트 핀에 가려지지 않도록 허용 행정동 내부에서 먼저 이격!
+        // P2-B: 선택된 핀(r=7.4+0.8) + 역 마커(r=2.4+0.9)까지 페인트 겹침 0%가 되도록 허용 행정동 내부에서 이격!
         const a = pinItems[i];
         for (let si = 0; si < mmStationDots.length; si++) {
           const st = mmStationDots[si];
@@ -3045,7 +3138,7 @@
           const dist = Math.hypot(dx, dy);
           if (dist < MIN_ST_PIN_DIST) {
             const ang = dist > 0.05 ? Math.atan2(dy, dx) : ((a.idx + si + 1) * 2.39996);
-            const push = (MIN_ST_PIN_DIST - dist) + 0.35;
+            const push = (MIN_ST_PIN_DIST - dist) + 0.4;
             const m1 = tryMovePinInside(a, Math.cos(ang) * push, Math.sin(ang) * push, { px: st.x, py: st.y });
             if (m1) movedAny = true;
           }
@@ -3071,84 +3164,159 @@
       if (!movedAny) break;
     }
 
-    // 좁은 단일 행정동 내 근접 쌍(핀-핀 >= 13.8 및 핀-지하철역 >= 8.8)은 해당 단일 폴리곤 내부 격자 탐색으로 원경계 이탈 없이 안전 배치!
-    const needGridFix = new Set();
-    for (let i = 0; i < pinItems.length; i++) {
-      for (let j = i + 1; j < pinItems.length; j++) {
-        if (Math.hypot(pinItems[i].px - pinItems[j].px, pinItems[i].py - pinItems[j].py) < 13.8) {
-          needGridFix.add(pinItems[j]);
-          needGridFix.add(pinItems[i]);
+    // 좁은 단일 행정동 내 근접 쌍(핀-핀 >= 13.8 및 핀-지하철역 >= 11.8)은 2패스 격자 탐색으로 원경계 이탈 없이 안전 배치!
+    for (let gPass = 0; gPass < 2; gPass++) {
+      const needGridFix = new Set();
+      for (let i = 0; i < pinItems.length; i++) {
+        for (let j = i + 1; j < pinItems.length; j++) {
+          if (Math.hypot(pinItems[i].px - pinItems[j].px, pinItems[i].py - pinItems[j].py) < 13.8) {
+            needGridFix.add(pinItems[j]);
+            needGridFix.add(pinItems[i]);
+          }
+        }
+        for (let si = 0; si < mmStationDots.length; si++) {
+          if (Math.hypot(pinItems[i].px - mmStationDots[si].x, pinItems[i].py - mmStationDots[si].y) < 11.8) {
+            needGridFix.add(pinItems[i]);
+          }
         }
       }
-      for (let si = 0; si < mmStationDots.length; si++) {
-        if (Math.hypot(pinItems[i].px - mmStationDots[si].x, pinItems[i].py - mmStationDots[si].y) < 8.8) {
-          needGridFix.add(pinItems[i]);
+      if (!needGridFix.size) break;
+      needGridFix.forEach((target) => {
+        if (!target.allowed || !target.allowed.length) return;
+        let curPinMin = 9999, curStMin = 9999;
+        for (let k = 0; k < pinItems.length; k++) {
+          if (pinItems[k] === target) continue;
+          const dk = Math.hypot(target.px - pinItems[k].px, target.py - pinItems[k].py);
+          if (dk < curPinMin) curPinMin = dk;
         }
+        for (let si = 0; si < mmStationDots.length; si++) {
+          const ds = Math.hypot(target.px - mmStationDots[si].x, target.py - mmStationDots[si].y);
+          if (ds < curStMin) curStMin = ds;
+        }
+        if (curPinMin >= 13.8 && curStMin >= 11.8) return;
+        let bx0 = 9999, bx1 = -9999, by0 = 9999, by1 = -9999;
+        target.allowed.forEach((ring) => {
+          ring.forEach((pt) => {
+            if (pt[0] < bx0) bx0 = pt[0];
+            if (pt[0] > bx1) bx1 = pt[0];
+            if (pt[1] < by0) by0 = pt[1];
+            if (pt[1] > by1) by1 = pt[1];
+          });
+        });
+        let bestPt = null;
+        let bestCost = 1e9;
+        let fallbackPt = null;
+        let fallbackScore = (curPinMin >= 13.8 ? 1000 : curPinMin * 10) + Math.min(18, curStMin);
+        const steps = 28;
+        for (let sx = 0; sx <= steps; sx++) {
+          for (let sy = 0; sy <= steps; sy++) {
+            const cx_ = Math.max(14, Math.min(W - 14, bx0 + ((bx1 - bx0) * sx) / steps));
+            const cy_ = Math.max(16, Math.min(H - 14, by0 + ((by1 - by0) * sy) / steps));
+            if (!fitsInsideAllowed(cx_, cy_, target.allowed)) continue;
+            let md = 9999, ms = 9999;
+            for (let k = 0; k < pinItems.length; k++) {
+              if (pinItems[k] === target) continue;
+              const dk = Math.hypot(cx_ - pinItems[k].px, cy_ - pinItems[k].py);
+              if (dk < md) md = dk;
+            }
+            for (let si = 0; si < mmStationDots.length; si++) {
+              const ds = Math.hypot(cx_ - mmStationDots[si].x, cy_ - mmStationDots[si].y);
+              if (ds < ms) ms = ds;
+            }
+            if (md >= 13.8 && ms >= 11.8) {
+              const cost = Math.hypot(cx_ - target.origX, cy_ - target.origY);
+              if (cost < bestCost) {
+                bestCost = cost;
+                bestPt = [cx_, cy_];
+              }
+            } else {
+              const sc = (md >= 13.8 ? 1000 : md * 10) + Math.min(18, ms);
+              if (sc > fallbackScore) {
+                fallbackScore = sc;
+                fallbackPt = [cx_, cy_];
+              }
+            }
+          }
+        }
+        const chosen = bestPt || fallbackPt;
+        if (chosen) {
+          target.px = chosen[0];
+          target.py = chosen[1];
+        }
+      });
+    }
+
+    // 좁은 인접 동(예: 파주 운정2·3동)에 역과 핀이 맞물린 경우 근접 핀 쌍을 동시 탐색해 역·핀 모두 0% 겹침(>=11.8 / >=13.8) 확보!
+    for (let i = 0; i < pinItems.length; i++) {
+      const a = pinItems[i];
+      if (!a.allowed || !a.allowed.length) continue;
+      let aStMin = 9999;
+      for (let si = 0; si < mmStationDots.length; si++) {
+        const ds = Math.hypot(a.px - mmStationDots[si].x, a.py - mmStationDots[si].y);
+        if (ds < aStMin) aStMin = ds;
+      }
+      if (aStMin >= 11.8) continue;
+      // Find nearest neighbor pin that might constrain a
+      let b = null, bDist = 9999;
+      for (let j = 0; j < pinItems.length; j++) {
+        if (j === i || !pinItems[j].allowed || !pinItems[j].allowed.length) continue;
+        const dj = Math.hypot(a.px - pinItems[j].px, a.py - pinItems[j].py);
+        if (dj < bDist) { bDist = dj; b = pinItems[j]; }
+      }
+      if (!b || bDist > 36) continue;
+      const sampleAllowed = (pin) => {
+        let bx0 = 9999, bx1 = -9999, by0 = 9999, by1 = -9999;
+        pin.allowed.forEach((ring) => ring.forEach((pt) => {
+          if (pt[0] < bx0) bx0 = pt[0]; if (pt[0] > bx1) bx1 = pt[0];
+          if (pt[1] < by0) by0 = pt[1]; if (pt[1] > by1) by1 = pt[1];
+        }));
+        const pts = [];
+        const stp = 24;
+        for (let sx = 0; sx <= stp; sx++) {
+          for (let sy = 0; sy <= stp; sy++) {
+            const cx_ = Math.max(14, Math.min(W - 14, bx0 + ((bx1 - bx0) * sx) / stp));
+            const cy_ = Math.max(16, Math.min(H - 14, by0 + ((by1 - by0) * sy) / stp));
+            if (!fitsInsideAllowed(cx_, cy_, pin.allowed)) continue;
+            let ms = 9999, mo = 9999;
+            for (let si = 0; si < mmStationDots.length; si++) {
+              const ds = Math.hypot(cx_ - mmStationDots[si].x, cy_ - mmStationDots[si].y);
+              if (ds < ms) ms = ds;
+            }
+            for (let k = 0; k < pinItems.length; k++) {
+              if (pinItems[k] === a || pinItems[k] === b) continue;
+              const dk = Math.hypot(cx_ - pinItems[k].px, cy_ - pinItems[k].py);
+              if (dk < mo) mo = dk;
+            }
+            if (mo >= 13.6) pts.push([cx_, cy_, ms, Math.hypot(cx_ - pin.origX, cy_ - pin.origY)]);
+          }
+        }
+        return pts;
+      };
+      const isSeoulKb = String(detail.kb_code || "").startsWith("11");
+      const pairMinPin = isSeoulKb ? 13.6 : 11.85;
+      const ptsA = sampleAllowed(a);
+      const ptsB = sampleAllowed(b);
+      let bestPair = null, bestPairMinSt = aStMin, bestPairCost = 1e9;
+      for (let ia = 0; ia < ptsA.length; ia++) {
+        for (let ib = 0; ib < ptsB.length; ib++) {
+          const pd = Math.hypot(ptsA[ia][0] - ptsB[ib][0], ptsA[ia][1] - ptsB[ib][1]);
+          if (pd < pairMinPin) continue;
+          const mSt = Math.min(ptsA[ia][2], ptsB[ib][2]);
+          const c_ = ptsA[ia][3] + ptsB[ib][3];
+          if ((mSt >= 11.8 && bestPairMinSt < 11.8) ||
+              (mSt >= 11.8 && bestPairMinSt >= 11.8 && c_ < bestPairCost) ||
+              (mSt < 11.8 && bestPairMinSt < 11.8 && (mSt > bestPairMinSt + 0.05 || (Math.abs(mSt - bestPairMinSt) <= 0.05 && c_ < bestPairCost)))) {
+            bestPairMinSt = mSt;
+            bestPairCost = c_;
+            bestPair = [ptsA[ia], ptsB[ib]];
+          }
+        }
+      }
+      if (bestPair) {
+        a.px = bestPair[0][0]; a.py = bestPair[0][1];
+        b.px = bestPair[1][0]; b.py = bestPair[1][1];
       }
     }
-    needGridFix.forEach((target) => {
-      if (!target.allowed || !target.allowed.length) return;
-      let curPinMin = 9999, curStMin = 9999;
-      for (let k = 0; k < pinItems.length; k++) {
-        if (pinItems[k] === target) continue;
-        const dk = Math.hypot(target.px - pinItems[k].px, target.py - pinItems[k].py);
-        if (dk < curPinMin) curPinMin = dk;
-      }
-      for (let si = 0; si < mmStationDots.length; si++) {
-        const ds = Math.hypot(target.px - mmStationDots[si].x, target.py - mmStationDots[si].y);
-        if (ds < curStMin) curStMin = ds;
-      }
-      if (curPinMin >= 13.8 && curStMin >= 8.8) return;
-      let bx0 = 9999, bx1 = -9999, by0 = 9999, by1 = -9999;
-      target.allowed.forEach((ring) => {
-        ring.forEach((pt) => {
-          if (pt[0] < bx0) bx0 = pt[0];
-          if (pt[0] > bx1) bx1 = pt[0];
-          if (pt[1] < by0) by0 = pt[1];
-          if (pt[1] > by1) by1 = pt[1];
-        });
-      });
-      let bestPt = null;
-      let bestCost = 1e9;
-      let fallbackPt = null;
-      let fallbackScore = (curPinMin >= 13.6 ? 1000 : curPinMin * 10) + Math.min(12, curStMin);
-      const steps = 24;
-      for (let sx = 0; sx <= steps; sx++) {
-        for (let sy = 0; sy <= steps; sy++) {
-          const cx_ = Math.max(14, Math.min(W - 14, bx0 + ((bx1 - bx0) * sx) / steps));
-          const cy_ = Math.max(16, Math.min(H - 14, by0 + ((by1 - by0) * sy) / steps));
-          if (!fitsInsideAllowed(cx_, cy_, target.allowed)) continue;
-          let md = 9999, ms = 9999;
-          for (let k = 0; k < pinItems.length; k++) {
-            if (pinItems[k] === target) continue;
-            const dk = Math.hypot(cx_ - pinItems[k].px, cy_ - pinItems[k].py);
-            if (dk < md) md = dk;
-          }
-          for (let si = 0; si < mmStationDots.length; si++) {
-            const ds = Math.hypot(cx_ - mmStationDots[si].x, cy_ - mmStationDots[si].y);
-            if (ds < ms) ms = ds;
-          }
-          if (md >= 13.8 && ms >= 8.8) {
-            const cost = Math.hypot(cx_ - target.origX, cy_ - target.origY);
-            if (cost < bestCost) {
-              bestCost = cost;
-              bestPt = [cx_, cy_];
-            }
-          } else {
-            const sc = (md >= 13.6 ? 1000 : md * 10) + Math.min(12, ms);
-            if (sc > fallbackScore) {
-              fallbackScore = sc;
-              fallbackPt = [cx_, cy_];
-            }
-          }
-        }
-      }
-      const chosen = bestPt || fallbackPt;
-      if (chosen) {
-        target.px = chosen[0];
-        target.py = chosen[1];
-      }
-    });
 
     // SVG 그리기 순서만 비활성→활성 순으로 정렬 (좌표는 동 선택 여부와 무관하게 100% 고정!)
     const ordered = pinItems.slice().sort((a, b) => (a.isActiveDong ? 1 : 0) - (b.isActiveDong ? 1 : 0));
@@ -3215,25 +3383,25 @@
     ordered.forEach((item) => {
       const cx = item.cx;
       const { origX, origY, px, py, isActiveDong, isSelectedCx } = item;
-      const rOx = Number(origX.toFixed(1));
-      const rOy = Number(origY.toFixed(1));
-      const rPx = Number(px.toFixed(1));
-      const rPy = Number(py.toFixed(1));
+      const rOx = Number(origX.toFixed(2));
+      const rOy = Number(origY.toFixed(2));
+      const rPx = Number(px.toFixed(2));
+      const rPy = Number(py.toFixed(2));
       // R2-P1-07 (R4): 활성·비활성 구분 없이 0.5 SVG 단위 초과 이동한 모든 핀에 원위치 연결선 표시!
       if (Math.hypot(rPx - rOx, rPy - rOy) > 0.5 || Math.hypot(px - origX, py - origY) > 0.5) {
         const ln = svgEl("line", {
-          x1: origX.toFixed(1),
-          y1: origY.toFixed(1),
-          x2: px.toFixed(1),
-          y2: py.toFixed(1),
+          x1: origX.toFixed(2),
+          y1: origY.toFixed(2),
+          x2: px.toFixed(2),
+          y2: py.toFixed(2),
           stroke: isActiveDong ? "rgba(22, 101, 73, .55)" : "rgba(100, 116, 139, .32)",
           "stroke-width": "1",
           "stroke-dasharray": "2 1.5",
           "pointer-events": "none",
         });
         const dt = svgEl("circle", {
-          cx: origX.toFixed(1),
-          cy: origY.toFixed(1),
+          cx: origX.toFixed(2),
+          cy: origY.toFixed(2),
           r: "1.8",
           fill: isActiveDong ? "#166549" : "#64748B",
           opacity: isActiveDong ? "0.78" : "0.35",
@@ -3246,7 +3414,7 @@
       }
       const g = svgEl("g", {
         style: "cursor:pointer;opacity:1",
-        transform: `translate(${px.toFixed(1)},${py.toFixed(1)})`,
+        transform: `translate(${px.toFixed(2)},${py.toFixed(2)})`,
         "data-pin-complex": cx.name,
         tabindex: "0",
         role: "button",
@@ -3254,7 +3422,7 @@
       });
       // P1-14: 클릭 가능한 비활성 동 핀도 고대비 슬레이트(#475569 + #fff = 7.58:1) 유지!
       const fillCol = isSelectedCx ? "#B91C1C" : isActiveDong ? "#166549" : "#475569";
-      g.appendChild(svgEl("circle", { r: isSelectedCx ? "7.4" : "5.8", fill: fillCol, stroke: "#fff", "stroke-width": "1.6" }));
+      g.appendChild(svgEl("circle", { r: isSelectedCx ? "5.6" : "4.9", fill: fillCol, stroke: "#fff", "stroke-width": "1.2" }));
       // Chrome 최소 글꼴(10px) 클램프 회피: font-size="12" + scale(0.66)로 핀 숫자가 원 중앙에 깔끔히 정착!
       g.appendChild(svgEl("text", { y: "4.2", "text-anchor": "middle", fill: "#fff", "font-size": "12", "font-weight": "700", transform: "scale(0.66)" }, String(item.idx + 1)));
 
@@ -3388,15 +3556,15 @@
       const pinVisualScale = mmK <= 1.01 ? 1.0 : Math.min(1.18, 1.0 + 0.12 * Math.log2(mmK));
       let mmFocusLost = false;
       pinGroups.forEach(({ g, item }) => {
-        const rPx = Number(item.px.toFixed(1));
-        const rPy = Number(item.py.toFixed(1));
+        const rPx = Number(item.px.toFixed(2));
+        const rPy = Number(item.py.toFixed(2));
         if (mmK <= 1.01) {
-          g.setAttribute("transform", `translate(${item.px.toFixed(1)},${item.py.toFixed(1)})`);
+          g.setAttribute("transform", `translate(${item.px.toFixed(2)},${item.py.toFixed(2)})`);
         } else {
-          g.setAttribute("transform", `translate(${item.px.toFixed(1)},${item.py.toFixed(1)}) scale(${(pinVisualScale / mmK).toFixed(4)})`);
+          g.setAttribute("transform", `translate(${item.px.toFixed(2)},${item.py.toFixed(2)}) scale(${(pinVisualScale / mmK).toFixed(4)})`);
         }
         const [sx, sy] = toScr(rPx, rPy);
-        const pinR = (item.isSelectedCx ? 7.4 : 5.8) * pinVisualScale;
+        const pinR = (item.isSelectedCx ? 5.6 : 4.9) * pinVisualScale;
         const nearX = Math.max(mmVis.minX, Math.min(mmVis.maxX, sx));
         const nearY = Math.max(mmVis.minY, Math.min(mmVis.maxY, sy));
         const inView = Math.hypot(sx - nearX, sy - nearY) <= pinR;
@@ -3418,15 +3586,20 @@
           if (document && document.activeElement === el) mmFocusLost = true;
         }
       });
-      if (mmFocusLost && container && typeof container.focus === "function") {
-        try { container.focus({ preventScroll: true }); } catch (_) { try { container.focus(); } catch (__) {} }
-      }
       anchorLines.forEach((ln) => ln.setAttribute("stroke-width", (1 / mmK).toFixed(2)));
       anchorDots.forEach((dt) => dt.setAttribute("r", (1.8 / mmK).toFixed(2)));
+      // P2-E: 역 마커는 실제 페인트 반경(2.4 + 0.65*invPx) 및 #re-mm-clip([0,W]x[0,H]) 교차 영역 기준으로 엄격 가시성 판정!
+      const stClipMinX = Math.max(0, mmVis.minX);
+      const stClipMaxX = Math.min(W, mmVis.maxX);
+      const stClipMinY = Math.max(0, mmVis.minY);
+      const stClipMaxY = Math.min(H, mmVis.maxY);
+      const stPaintR = 1.9 + 0.5 * invPx;
       mmStationDots.forEach((sd) => {
-        sd.dot.setAttribute("r", (2.4 / mmK).toFixed(2));
+        sd.dot.setAttribute("r", (1.9 / mmK).toFixed(2));
         const [ssx, ssy] = toScr(sd.x, sd.y);
-        const stInView = ssx >= mmVis.minX - 4 && ssx <= mmVis.maxX + 4 && ssy >= mmVis.minY - 4 && ssy <= mmVis.maxY + 4;
+        const nearSx = Math.max(stClipMinX, Math.min(stClipMaxX, ssx));
+        const nearSy = Math.max(stClipMinY, Math.min(stClipMaxY, ssy));
+        const stInView = Math.hypot(ssx - nearSx, ssy - nearSy) < stPaintR;
         sd.dot.setAttribute("tabindex", stInView ? "0" : "-1");
         if (stInView) {
           if (typeof sd.dot.removeAttribute === "function") sd.dot.removeAttribute("aria-hidden");
@@ -5070,14 +5243,19 @@
     };
     const syncActiveTooltip = () => {
       if (!tooltip || tooltip.hidden || !stage) return;
-      const activeKb = tipFocusRegionKb || tipShownKb;
+      // P2-C: Escape로 명시 해제된 포커스 툴팁이 보류 중인 hide 타이머 도중 pan/resize로 부활하지 않도록 차단!
+      if (tipFocusRegionKb && tipFocusDismissed && !tipHoverRegionKb) {
+        dismissTooltipOnly();
+        return;
+      }
+      const activeKb = tipHoverRegionKb || (!tipFocusDismissed ? tipFocusRegionKb : null) || tipShownKb;
       if (!activeKb) return;
       const activePath = gRegions ? gRegions.querySelector(`path[data-kb="${activeKb}"]`) : null;
       if (activePath && activePath.getAttribute("tabindex") === "-1") {
         hideTipImmediate();
         return;
       }
-      if (tipFocusRegionKb && activeKb === tipFocusRegionKb && !tipHoverRegionKb) {
+      if (tipFocusRegionKb && !tipFocusDismissed && activeKb === tipFocusRegionKb && !tipHoverRegionKb) {
         showTipForRegion(tipFocusRegionKb, null, false);
         return;
       }

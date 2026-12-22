@@ -159,8 +159,8 @@
   --re-hw-casing: rgba(15, 23, 42, .92);
   --re-hw-label-ink: #FDE68A;
   --re-sel-station-ink: #FCA5A5;
-  --re-dong-active-fill: #059669;
-  --re-dong-active-stroke: #A7F3D0;
+  --re-dong-active-fill: #047857;
+  --re-dong-active-stroke: #D1FAE5;
   --re-dong-hover-fill: #0F766E;
   --re-dong-lbl: #94A3B8;
   --re-dong-lbl-cat: #CBD5E1;
@@ -245,8 +245,8 @@
     --re-hw-casing: rgba(15, 23, 42, .92);
     --re-hw-label-ink: #FDE68A;
     --re-sel-station-ink: #FCA5A5;
-    --re-dong-active-fill: #059669;
-    --re-dong-active-stroke: #A7F3D0;
+    --re-dong-active-fill: #047857;
+    --re-dong-active-stroke: #D1FAE5;
     --re-dong-hover-fill: #0F766E;
     --re-dong-lbl: #94A3B8;
     --re-dong-lbl-cat: #CBD5E1;
@@ -1397,7 +1397,7 @@ body.re-drawer-locked {
 }
 .re-mm-station-dot {
   fill: #ffffff;
-  stroke-width: 1.3px;
+  stroke-width: 1.0px;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
   outline: none;

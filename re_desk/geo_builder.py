@@ -893,7 +893,7 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
         adm_nm = str(props.get("adm_nm") or "").strip().split()[-1]
         geom = feat.get("geometry") or {}
         raw_polys = [geom.get("coordinates")] if geom.get("type") == "Polygon" else (geom.get("coordinates") or [])
-        rings = [r for poly in raw_polys if poly for r in (_clean(poly[0]),) if r and _ring_area([[p[0], p[1]] for p in r]) > 1.5e-5]
+        rings = [r for poly in raw_polys if poly for r in (_clean(poly[0]),) if r and _ring_area([[p[0], p[1]] for p in r]) > 1.1e-6]
         if not rings:
             cands = [_clean(p[0]) for p in raw_polys if p]
             best = max(cands, key=lambda r: _ring_area([[p[0], p[1]] for p in r]) if r else 0.0, default=[])
