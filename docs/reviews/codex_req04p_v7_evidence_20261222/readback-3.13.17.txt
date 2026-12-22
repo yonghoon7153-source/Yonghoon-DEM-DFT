@@ -1,0 +1,27 @@
+Python 3.13.17 synthetic only
+cap > 1 P010_s211_W0.11_comp_fixed025__hold_2p5__faces.csv all inner bonded_faces [('104', '0.25', '1.5707963267948966'), ('107', '0.11', '1.7849958259032916'), ('113', '0.05', '3.9269908169872414')] expected 1 actual 1.0000000000000002
+clean file count 217 [('GO', 72), ('cap_above_one', 4), ('faces', 1080), ('q_including_na', 20736), ('rows', 1152)]
+cap > 1 P010_s211_W0.11_comp_fixed025__hold_2p5__faces.csv all inner bonded_faces [('104', '0.25', '1.5707963267948966'), ('107', '0.11', '1.7849958259032916'), ('113', '0.05', '3.9269908169872414')] expected 1 actual 1.0000000000000002
+mixed file count 214 [('GO', 71), ('N/A', 1), ('cap_above_one', 4), ('faces', 1065), ('q_including_na', 20448), ('rows', 1136)]
+missing cycle faces 0 GO -
+inner horizontal n, p10, area p10 36 0.0 0.0
+missing cycle faces 1 HOLD face_list_open
+missing cycle faces 3 GO -
+inner horizontal n, p10, area p10 33 0.21756181811563666 0.21756181811563666
+old digest face_list_hash_mismatch
+current digest read 96
+log bins 1800 max error 0.01998347593
+('0.1', '0.10404') ('0.102', '0.102') MDR area factors [1.0404, 0.9611687812379854] ideal lower violated False
+('0.096117', '0.1') ('0.0980392778431', '0.0980392778431') MDR area factors [1.0403986807741004, 0.9611699999996559] ideal lower violated False
+('0.1000000000001', '0.1000000000002') ('0.1', '0.1') MDR area factors [0.999999999998, 0.999999999996] ideal lower violated False
+('0.1', '0.104040000000001') ('0.102', '0.102') MDR area factors [1.0404, 0.9611687812379669] ideal lower violated True
+('0.05', '0.25') ('0.0509910586642', '0.245141017415') MDR area factors [1.0400352254783543, 0.9615058947081814] ideal lower violated False
+exact percentile ties [(10, 0.0), (50, 0.0), (90, 0.0)]
+p50 distinction [1.0, 0.0]
+pair counts for 0..3 broken [3, 1, 0, 0]
+v6_20261221 6fd30783887a4834c8f6a6dc4570726366297021ce6a86da3ca1abcd78f06a28 836
+H4 19 14
+H13 14 13
+v7_20261222 055119a729c525f6a58e378dee38520054d80a0853f08eaaffe6dc51a06a9a35 1027
+H4 20 15
+H13 16 14

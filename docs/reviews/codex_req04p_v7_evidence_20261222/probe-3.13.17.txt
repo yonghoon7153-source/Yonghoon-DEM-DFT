@@ -1,0 +1,36 @@
+Python 3.13.17 synthetic only, verdicts and number of exported files excluding verdicts.csv
+A export: positive area and count
+base ([('GO', 8)], 24) [('101', '0.31', '0'), ('113', '0.05', '1')] table 0.8611111111111112 expected area % 86.1 sentence 50.0 % · 넓이 86.1 %
+cycle ([('GO', 8)], 24) [('101', '1e-05', '0'), ('113', '0.05', '1')] table 0.0001999600079984003 expected area % 0.0200 sentence 50.0 % · 넓이 0.0 %
+1 unbonded out of 2112 faces: expected % 0.0473 actual 0.0
+B W check: known excess and unavailable component
+Fs36 0.9 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.0001100000000001 exceed_certain False actual pass four ([('GO', 8)], 24)
+Fs36 0.9 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.0001100000000001 exceed_certain False actual pass normal_only ([('GO', 8)], 24)
+Fs36 0.9040004 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.0040004 exceed_certain False actual pass four ([('GO', 8)], 24)
+Fs36 0.904000401 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual fail four ([('HOLD', 8)], 0)
+Fs36 0.904000401 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual pass normal_only ([('GO', 8)], 24)
+Fs36 1.0 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual fail four ([('HOLD', 8)], 0)
+Fs36 1.0 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual pass normal_only ([('GO', 8)], 24)
+setup wcheck_tech_hold comp HOLD ([('HOLD', 8)], 0)
+zero wcheck_normal_na comp GO ([('GO', 6), ('N/A', 2)], 18)
+control Fn exceeds and Fs n/a ('fail', 'normal_only')
+C external inference: one hold has no readable normal forces
+external sum S3 by face 7 boundary_bond:3;no_face:1 n_geom 3 frac 0.375
+break step 15400 2.5 HOLD exclusion_source/force_source:7 3.0 GO S3 8 external upper bound on 2.5 breaks 1
+external sum S3 by face 7 boundary_bond:3;no_face:1 n_geom 3 frac 0.375
+break step 15500 2.5 HOLD exclusion_source/force_source:8 3.0 GO S3 8 external upper bound on 2.5 breaks 0
+inner S3 5 area 13400000000000001/10000000000000000
+inferred 2.5 inner phi_area_total 0.7326475404826942 internal 0.7326475404826942
+3.0 three files identical True
+D no valid face for any bond, with and without one raw bond
+raw 0 verdict N/A no_S3_bond ([('N/A', 8)], 0)
+raw 1 verdict GO  ([('GO', 2), ('N/A', 6)], 6)
+comp covered S3 0 excluded boundary_bond:1;no_face:1
+E first sample: tamper control
+first 5100 prior 5000 end 15100 ([('N/A', 2)], 0) S4_not_settled;no_hold_end_dump
+first 5200 prior 5000 end 15400 ([('GO', 2)], 6) -
+F four readings
+extra (15400, ['(ㄱ)'])
+unreadable (15400, ['(ㄱ)'])
+missing setup HOLD wcheck_tech_hold ([('HOLD', 2)], 0)
+duplicate HOLD duplicate_run ([('HOLD', 2)], 0)
