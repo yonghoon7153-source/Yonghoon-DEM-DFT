@@ -11,6 +11,9 @@
 # the job's guard; a submission whose job is over and that recorded no attempt can be made again with the same command;
 # rerun --arm also makes the first run of an arm that never started; Slurm never runs a job again by itself; summary
 # writes r3_summary.json again from the stored records.
+# Tool v2.9 (R3V8C-P101 / P202): one submission at a time in this folder, each under a job name of its own; when sbatch gives no
+# answer the queue is asked by that name, and while that is open nothing more is submitted (release asks again); status fails
+# when it can store neither the new accounting round nor put the older one away.
 # Tool v2 (R3T-P108 / P302): start re-applies the probe rule with this launch's workers and job memory (200 probe steps,
 # s202, this registration); rerun passes the same pre-submit checks as start; the driver runs in isolated mode (-I);
 # only the job number of a multi-cluster sbatch answer is kept.
@@ -22,6 +25,7 @@
 #   bash ~/coating_r3_20261216/r3_run.sh status
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun --arm <ARM_ID> --confirm-first-author-go --confirm-dft-notified
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun-env --reason <WORD> --confirm-first-author-go --confirm-dft-notified --confirm-env-change
+#   bash ~/coating_r3_20261216/r3_run.sh release         (only when a STOP line names it: a submission was cut before its answer)
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh summary
 #   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh bundle            (or bundle-partial)
 
@@ -57,7 +61,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-3340f15cac9aabd5e58e9f5d3678563fabeb7be7e081e3bc39c22bd5543c878e  scripts/coating_mpm_stage3b0_r3.py
+a7c5ce461c4e938e17b6e4e5b72b899225dcbbed59e1b45765000efa3431775b  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -468,6 +472,18 @@ SBATCH_EOF
 # job's guard reads the copy kept beside the marker.
 SUBMIT_ACC="$RUN/.s3r3_submit_accounting.$$"
 
+# This command's own round of queries, into SUBMIT_ACC; its result line is shown, or why there is none.
+own_answers() {
+    local now
+    if now="$(do_status "$SUBMIT_ACC")"; then
+        printf '%s\n' "$now" | tail -n 1
+        return 0
+    fi
+    printf '%s\n' "$now" | awk '/^STOP/'
+    echo "STOP status"
+    return 2
+}
+
 # A marker file holds the job number of one submission.  0 = there is none, or its job is over by this command's own
 # answers (the caller has made sure that no attempt was recorded): the submission may be made (again).  2 = not yet.
 submission_over() {
@@ -490,12 +506,156 @@ submission_over() {
 }
 
 # The new job number under the marker's name; the marker of a job that is over is kept as <marker>.over_<job number>.
+# 0 = the number can be read back (v2.9).
 record_submission() {
     local mark="$1" jid="$2"
     if [ -f "$mark" ]; then
         mv -f "$mark" "${mark}.over_$(head -n 1 "$mark" 2>/dev/null | tr -cd '0-9')"
     fi
-    printf '%s\n' "$jid" > "$mark"
+    printf '%s\n' "$jid" 2>/dev/null > "$mark"
+    if [ "$(head -n 1 "$mark" 2>/dev/null)" = "$jid" ]; then
+        :
+    else
+        return 1
+    fi
+    if [ "$mark" = "$RUN/jobid.txt" ]; then
+        printf 'all\n' > "$RUN/launched.txt"
+    fi
+    return 0
+}
+
+# v2.9 (R3V8C-P101): one submission at a time.  The lock is a folder: mkdir makes it for exactly one command.  It is taken
+# before the marker is looked at and given back when the job number stands in the marker, or when it is certain that no job
+# was made.  sbatch may give no answer (an error after the job was accepted, Ctrl-C, a closed connection): then the queue is
+# asked by the job's own name, which no other submission of this folder has.  Only when the queue does not answer either,
+# or this command is killed at once, does the lock stay, and nothing is submitted until 'release' has asked the queue.
+SUBMIT_LOCK="$RUN/.s3r3_submitting"
+LOCK_HELD=0
+LOCK_SENT=0
+LOCK_JOB=""
+LOCK_MARK=""
+SENT_ID=""
+
+# The job number the queue has under LOCK_JOB, into the marker.  0 = settled (SENT_ID: the number, or empty = there is no such
+# job) and the lock is given back.  2 = open: the lock stays and nothing is known.
+settle_submission() {
+    local ids ids_rc
+    if [ "$LOCK_HELD" -eq 1 ]; then
+        :
+    else
+        return 0
+    fi
+    LOCK_HELD=0
+    if [ "$LOCK_SENT" -eq 1 ]; then
+        ids="$(squeue -h -u "$USER_NAME" -n "$LOCK_JOB" -o '%i' 2>/dev/null)"
+        ids_rc=$?
+        ids="$(printf '%s\n' "$ids" | awk 'NF')"
+        if [ "$ids_rc" -ne 0 ]; then
+            echo "STOP whether the job ${LOCK_JOB} was made is not known: the queue does not answer (rc=${ids_rc}).  Nothing more is submitted from this folder until this command finds out: bash ${RUN}/r3_run.sh release"
+            return 2
+        fi
+        if [ -n "$ids" ]; then
+            SENT_ID="$(clean_job_id "$ids" || true)"
+            if [ -n "$SENT_ID" ] && record_submission "$RUN/$LOCK_MARK" "$SENT_ID"; then
+                echo "  NOTE sbatch gave no job number, but the queue has the job ${LOCK_JOB}: recorded as job ${SENT_ID}"
+            else
+                echo "STOP the queue has the job ${LOCK_JOB} as $(printf '%s' "$ids" | tr '\n' ' ' | tr -cd '0-9_ ' | cut -c1-80), but its number could not be recorded in ${LOCK_MARK}.  Nothing more is submitted from this folder until it is: bash ${RUN}/r3_run.sh release"
+                return 2
+            fi
+        fi
+    fi
+    rm -rf "$SUBMIT_LOCK"
+    return 0
+}
+
+# $1 = the job's own name, $2 = the name of its marker in the run folder, $3 = what it is, for the messages.  0 = this command
+# holds the lock and the submission may be made: no job of it is recorded (or that job is over, submission_over) or queued.
+take_submission() {
+    local ids
+    if mkdir "$SUBMIT_LOCK" 2>/dev/null; then
+        :
+    else
+        echo "STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash ${RUN}/r3_run.sh release"
+        return 2
+    fi
+    LOCK_HELD=1
+    LOCK_SENT=0
+    LOCK_JOB="$1"
+    LOCK_MARK="$2"
+    SENT_ID=""
+    printf '%s\n%s\n%s\n' "$LOCK_JOB" "$LOCK_MARK" "$$" 2>/dev/null > "$SUBMIT_LOCK/what"
+    if [ "$(cat "$SUBMIT_LOCK/what" 2>/dev/null)" = "$(printf '%s\n%s\n%s\n' "$LOCK_JOB" "$LOCK_MARK" "$$")" ]; then
+        :
+    else
+        echo "STOP this submission could not be noted in the run folder - nothing was submitted"
+        return 2
+    fi
+    submission_over "$RUN/$LOCK_MARK" "$3" || return 2
+    ids="$(squeue -h -u "$USER_NAME" -n "$LOCK_JOB" -o '%i' 2>/dev/null)" || { echo "STOP the queue does not answer - nothing was submitted"; return 2; }
+    if [ -n "$ids" ]; then
+        LOCK_SENT=1
+        settle_submission || return 2
+        echo "STOP this submission is already in the queue (job ${SENT_ID})"
+        return 2
+    fi
+    return 0
+}
+
+# $1 = the batch file.  0 = submitted: SENT_ID is the job number and it stands in the marker.
+send_submission() {
+    local raw sb_rc
+    LOCK_SENT=1
+    raw="$(sbatch --parsable "$1")"
+    sb_rc=$?
+    SENT_ID="$(clean_job_id "$raw" || true)"
+    if [ "$sb_rc" -eq 0 ] && [ -n "$SENT_ID" ]; then
+        if record_submission "$RUN/$LOCK_MARK" "$SENT_ID"; then
+            LOCK_SENT=0
+            settle_submission
+            return 0
+        fi
+        LOCK_HELD=0
+        echo "STOP job ${SENT_ID} was submitted, but its number could not be recorded in ${LOCK_MARK}.  Nothing more is submitted from this folder until it is: bash ${RUN}/r3_run.sh release   (job ${SENT_ID})"
+        return 2
+    fi
+    SENT_ID=""
+    settle_submission || return 2
+    if [ -n "$SENT_ID" ]; then
+        return 0
+    fi
+    echo "STOP sbatch submission failed (rc=${sb_rc})"
+    return 2
+}
+
+do_release() {
+    local pid
+    require_marker || return 2
+    if [ -d "$SUBMIT_LOCK" ]; then
+        :
+    else
+        echo "OK no submission is open in this folder"
+        return 0
+    fi
+    LOCK_JOB="$(sed -n 1p "$SUBMIT_LOCK/what" 2>/dev/null)"
+    LOCK_MARK="$(sed -n 2p "$SUBMIT_LOCK/what" 2>/dev/null)"
+    pid="$(sed -n 3p "$SUBMIT_LOCK/what" 2>/dev/null | tr -cd '0-9')"
+    if [ -n "$pid" ] && ps -p "$pid" -o args= 2>/dev/null | grep -q 'r3_run'; then
+        echo "STOP the command that is submitting is still at work (process ${pid}) - wait for it"
+        return 2
+    fi
+    LOCK_HELD=1
+    LOCK_SENT=1
+    case "$LOCK_MARK" in
+        jobid.txt|rerun_env.jobid|rerun_S3B0R3_*_attempt_*.jobid) : ;;
+        *) LOCK_SENT=0 ;;    # cut before the note was whole: sbatch comes after it, so nothing was sent
+    esac
+    settle_submission || return 2
+    if [ -n "$SENT_ID" ]; then
+        echo "RELEASED the open submission was made: job ${SENT_ID}"
+    else
+        echo "RELEASED the queue has no such job - the same command may be given again"
+    fi
+    return 0
 }
 
 any_attempt() {
@@ -534,9 +694,7 @@ do_start() {
             echo "STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun"
             return 2
         fi
-        local now
-        now="$(do_status "$SUBMIT_ACC")" || { echo "STOP status"; return 2; }
-        printf '%s\n' "$now" | tail -n 1
+        own_answers || return 2
         submission_over "$RUN/jobid.txt" "the launch (one per folder)" || return 2
     fi
     local mk dec
@@ -561,21 +719,13 @@ do_start() {
     fi
     do_check "start" || return 2
     mkdir -p "$OUT"
+    take_submission "$JOB_NAME" "jobid.txt" "the launch (one per folder)" || return 2
     local sb="$RUN/r3_slurm.sbatch"
-    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 1 "$JOB_NAME"
-    local jid jid_raw sb_rc
-    jid_raw="$(sbatch --parsable "$sb")"
-    sb_rc=$?
-    jid="$(clean_job_id "$jid_raw" || true)"
-    if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
-        record_submission "$RUN/jobid.txt" "$jid"
-        printf 'all\n' > "$RUN/launched.txt"
-        echo "SUBMITTED job_id=${jid} arms=9 workers=${WORKERS} cpus=${CPUS} time=${SLURM_TIME} qos=${SLURM_QOS} (largest arms first)"
-        echo "watch: watch -n 30 'squeue -u \"\$USER\"; bash ${RUN}/r3_run.sh status'"
-        return 0
-    fi
-    echo "STOP sbatch submission failed (rc=${sb_rc})"
-    return 2
+    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 1 "$LOCK_JOB"
+    send_submission "$sb" || return 2
+    echo "SUBMITTED job_id=${SENT_ID} arms=9 workers=${WORKERS} cpus=${CPUS} time=${SLURM_TIME} qos=${SLURM_QOS} (largest arms first)"
+    echo "watch: watch -n 30 'squeue -u \"\$USER\"; bash ${RUN}/r3_run.sh status'"
+    return 0
 }
 
 do_rerun() {
@@ -617,12 +767,11 @@ do_rerun() {
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks 1 1 || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
-    local now
-    now="$(do_status "$SUBMIT_ACC")" || { echo "STOP status"; return 2; }
-    printf '%s\n' "$now" | tail -n 1
+    own_answers || return 2
     local chk chk_rc att
-    chk="$("$PY" -I "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" --accounting "$SUBMIT_ACC" 2>/dev/null | head -n 1)"
+    chk="$("$PY" -I "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" --accounting "$SUBMIT_ACC" 2>/dev/null)"
     chk_rc=$?
+    chk="$(printf '%s\n' "$chk" | head -n 1)"
     case "$chk" in
         RERUN_ALLOWED*|FIRST_RUN_ALLOWED*) att="$(printf '%s\n' "$chk" | sed 's/.*attempt=//' | tr -cd '0-9')" ;;
         *)
@@ -636,22 +785,14 @@ do_rerun() {
         echo "STOP unexpected attempt number from the evaluator"
         return 2
     fi
-    local mark="$RUN/rerun_${arm}_attempt_${att}.jobid" acc="$RUN/rerun_${arm}_attempt_${att}.accounting.txt"
-    submission_over "$mark" "attempt ${att} of this arm" || return 2
-    local sb="$RUN/r3_rerun_${arm}_attempt_${att}.sbatch"
+    local name="rerun_${arm}_attempt_${att}"
+    take_submission "${JOB_NAME}r_${arm}_${att}" "${name}.jobid" "attempt ${att} of this arm" || return 2
+    local sb="$RUN/r3_${name}.sbatch" acc="$RUN/${name}.$$.accounting.txt"
     mv -f "$SUBMIT_ACC" "$acc" || { echo "STOP the answers of this submission could not be stored"; return 2; }
-    write_sbatch "$sb" 1 1 "$arm" "$att" "${JOB_NAME}r" "" "$acc"
-    local jid jid_raw sb_rc
-    jid_raw="$(sbatch --parsable "$sb")"
-    sb_rc=$?
-    jid="$(clean_job_id "$jid_raw" || true)"
-    if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
-        record_submission "$mark" "$jid"
-        echo "SUBMITTED_RERUN job_id=${jid} arm=${arm} attempt=${att} (this arm only; the evaluator allowed it)"
-        return 0
-    fi
-    echo "STOP sbatch submission failed (rc=${sb_rc})"
-    return 2
+    write_sbatch "$sb" 1 1 "$arm" "$att" "$LOCK_JOB" "" "$acc"
+    send_submission "$sb" || return 2
+    echo "SUBMITTED_RERUN job_id=${SENT_ID} arm=${arm} attempt=${att} (this arm only; the evaluator allowed it)"
+    return 0
 }
 
 do_rerun_env() {
@@ -699,9 +840,7 @@ do_rerun_env() {
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks "$CPUS" "$WORKERS" || { echo "STOP slurm checks"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
-    local now
-    now="$(do_status "$SUBMIT_ACC")" || { echo "STOP status"; return 2; }
-    printf '%s\n' "$now" | tail -n 1
+    own_answers || return 2
     local chk
     chk="$("$PY" -I "$DRIVER" --env-change-check --out "$OUT" --accounting "$SUBMIT_ACC" 2>/dev/null | head -n 1)"
     case "$chk" in
@@ -711,22 +850,13 @@ do_rerun_env() {
             return 2
             ;;
     esac
-    local mark="$RUN/rerun_env.jobid" acc="$RUN/rerun_env.accounting.txt"
-    submission_over "$mark" "the nine-arm environment change (once)" || return 2
-    local sb="$RUN/r3_rerun_env.sbatch"
+    take_submission "${JOB_NAME}e" "rerun_env.jobid" "the nine-arm environment change (once)" || return 2
+    local sb="$RUN/r3_rerun_env.sbatch" acc="$RUN/rerun_env.$$.accounting.txt"
     mv -f "$SUBMIT_ACC" "$acc" || { echo "STOP the answers of this submission could not be stored"; return 2; }
-    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 2 "${JOB_NAME}e" "$clean" "$acc"
-    local jid jid_raw sb_rc
-    jid_raw="$(sbatch --parsable "$sb")"
-    sb_rc=$?
-    jid="$(clean_job_id "$jid_raw" || true)"
-    if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
-        record_submission "$mark" "$jid"
-        echo "SUBMITTED_ENV_CHANGE job_id=${jid} arms=9 attempt=2 reason=${clean} (judged by the new runs; first-run receipts kept)"
-        return 0
-    fi
-    echo "STOP sbatch submission failed (rc=${sb_rc})"
-    return 2
+    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 2 "$LOCK_JOB" "$clean" "$acc"
+    send_submission "$sb" || return 2
+    echo "SUBMITTED_ENV_CHANGE job_id=${SENT_ID} arms=9 attempt=2 reason=${clean} (judged by the new runs; first-run receipts kept)"
+    return 0
 }
 
 # v2.7 (R3V6C-P107): one round of queries = one new accounting file.  Every recorded job is asked again; only a state
@@ -769,7 +899,13 @@ accounting_round_end() {
     fi
     # this round could not be stored: the older states are set aside, never left as the current answer
     if [ -f "$cur" ]; then
-        mv -f "$cur" "$OUT/job_accounting_set_aside.txt"
+        if mv -f "$cur" "$OUT/job_accounting_set_aside.txt"; then
+            return 0
+        fi
+        # v2.9 (R3V8C-P202): not even that - the file is emptied, and the round has failed whatever it says now
+        : 2>/dev/null > "$cur"
+        echo "STOP the accounting answers could not be stored in the results folder (renaming fails there); the older ones no longer count"
+        return 2
     fi
     return 0
 }
@@ -869,8 +1005,9 @@ do_status() {
             fi
         fi
     done
+    local stored=0
     if [ "$asked" -eq 1 ]; then
-        accounting_round_end "$copy"
+        accounting_round_end "$copy" || stored=2
     fi
     local done_cnt=0 a
     for a in $ARMS; do
@@ -886,8 +1023,11 @@ do_status() {
         # display only: start compares the raw marker with the reproduced probe decision, exactly
         pr="$(head -n 1 "$RUN/.s3r3_probe_status" 2>/dev/null | tr -cd 'A-Z_')"
     fi
+    if [ -d "$SUBMIT_LOCK" ]; then
+        echo "NOTE a submission from this folder is open (rerun / start wait for it; release looks for its job)"
+    fi
     echo "STATUS ${state} ${id_tag} arms_done=${done_cnt}/9 reruns=${reruns}${rr_states} summary=${summ} probe=${pr}"
-    return 0
+    return "$stored"
 }
 
 # v2.8 (CA27-07): the summary again from the stored records (nothing is run, no record is touched, no verdict is printed)
@@ -930,6 +1070,7 @@ do_bundle() {
     return $?
 }
 
+trap 'settle_submission; rm -f "$SUBMIT_ACC"' EXIT
 cmd="${1:-check}"
 case "$cmd" in
     check) do_check "normal" ;;
@@ -937,15 +1078,14 @@ case "$cmd" in
     start) do_start "$@" ;;
     rerun) do_rerun "$@" ;;
     rerun-env) do_rerun_env "$@" ;;
+    release) do_release ;;
     status) do_status ;;
     summary) do_summary ;;
     bundle) do_bundle "full" ;;
     bundle-partial) do_bundle "partial" ;;
     *)
-        echo "Usage: r3_run.sh <check|probe|start|rerun|rerun-env|status|summary|bundle|bundle-partial>"
+        echo "Usage: r3_run.sh <check|probe|start|rerun|rerun-env|release|status|summary|bundle|bundle-partial>"
         exit 2
         ;;
 esac
-rc=$?
-rm -f "$SUBMIT_ACC"
-exit "$rc"
+exit $?

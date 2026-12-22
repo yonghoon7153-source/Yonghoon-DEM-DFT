@@ -24,6 +24,7 @@ Heavy grid smoke (18 / 24 / 36 / 48c x 200 steps) runs by default; set S3R3_SKIP
 from __future__ import annotations
 
 import ast
+import concurrent.futures
 import contextlib
 import copy
 import functools
@@ -33,6 +34,7 @@ import importlib
 import io
 import json
 import math
+import multiprocessing
 import os
 import re
 import shutil
@@ -41,6 +43,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
 from fractions import Fraction
 from pathlib import Path
@@ -8599,7 +8602,11 @@ def _v27_arm(drv, make=None, *, returned: Path | None = None, job: str | None = 
     env = {k: v for k, v in os.environ.items() if k != "SLURM_JOB_ID"}
     if job is not None:
         env["SLURM_JOB_ID"] = job
+    # v2.9 (R3V8A-P102): from Python 3.14 on a pool worker is not forked by default; it would import the tool anew, without
+    # the stand-in, and integrate the registered arms (the gate seed among them).  Fork is asked for by name.
+    pool = functools.partial(concurrent.futures.ProcessPoolExecutor, mp_context=multiprocessing.get_context("fork"))
     with mock.patch.object(drv, "run_r3_arm", arm), mock.patch.object(cm, "load_engine", lambda *_a, **_k: None), \
+            mock.patch.object(concurrent.futures, "ProcessPoolExecutor", pool), \
             mock.patch.dict(os.environ, env, clear=True), contextlib.redirect_stdout(io.StringIO()), \
             contextlib.redirect_stderr(io.StringIO()):
         yield
@@ -9633,7 +9640,6 @@ class TestR3V27HonestCuts(unittest.TestCase):
         --run on the finished set is refused before any work and changes no byte; evaluating it again gives the same;
         a rerun of one arm leaves the hash file of its first attempt alone; an attempt folder or a hash file left from
         an earlier run is never written over."""
-        import multiprocessing
         drv = _drv()
         ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
 
@@ -9648,9 +9654,8 @@ class TestR3V27HonestCuts(unittest.TestCase):
             return make_receipt(drv, "R9", vals=v, core_mut=lambda c: c.update(status="TIME_LIMIT", pinch_dwell_completed=False))
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "out"
-            workers = "3" if multiprocessing.get_start_method() == "fork" else "1"   # the stand-in arm is inherited by fork
-            with _v27_arm(drv, limit_r9):
-                self.assertEqual(drv.main(["--run", "--out", str(out), "--workers", workers, "--arms", "all"]), 0)
+            with _v27_arm(drv, limit_r9):   # its pool forks: the stand-in arm is in every worker (v2.9)
+                self.assertEqual(drv.main(["--run", "--out", str(out), "--workers", "3", "--arms", "all"]), 0)
             one = snap(out)
             with self.subTest("nine attempts, nine closed hash files, one arm stopped by the wall limit"):
                 for t in TAGS:
@@ -10312,16 +10317,19 @@ class TestR3V28Start(unittest.TestCase):
     its first run later."""
 
     @staticmethod
-    def _failing(drv, k: int, exc: BaseException) -> list:
+    def _failing(drv, k: int, exc: Any) -> list:
         """The k-th storage operation of the tool raises exc (a folder made, a file opened for writing, written, synced to
-        the storage, renamed) - one operation, everything after it works again."""
+        the storage, renamed) - one operation, everything after it works again.  A function exc is called instead (it may
+        raise)."""
         n = [0]
         real_open, real_sync, real_replace, real_mkdir = open, os.fsync, os.replace, Path.mkdir
 
         def hit():
             n[0] += 1
             if n[0] == k:
-                raise exc
+                if not callable(exc):
+                    raise exc
+                exc()
 
         class File:
             def __init__(self, fh):
@@ -10429,7 +10437,7 @@ class TestR3V28Start(unittest.TestCase):
                 self.assertEqual(res, "NOT_STARTED")
                 self.assertTrue((out / aid / "attempt_2").is_dir())
                 said = [ln for ln in log.splitlines() if ln.startswith("[NOT_STARTED]")]
-                for what in ("attempt_2 ", "attempt_2.record_hashes.json ", ".attempt_2.reserve "):
+                for what in ("attempt_2 ", "attempt_2.record_hashes.json ", ".attempt_2.reserve."):
                     self.assertTrue(any(f" {what}" in ln for ln in said), (what, said))
                 self.assertIs(drv.rerun_allowed(drv.load_out(out), aid)["allowed"], False)
         with self.subTest("control: an attempt another process has started in the meantime is left alone"):
@@ -10784,6 +10792,586 @@ class TestR3V28Rules(unittest.TestCase):
             with self.subTest("control: a control seed reaches the core's entry"):
                 self.assertEqual(smoke(eng, seed=202, **kw)["status"], "EXCEPTION:RuntimeError")
                 self.assertEqual(calls, [1])
+
+
+_V29_LOCK = ".s3r3_submitting"
+
+
+def _v29_slurm(slurm: _V28Slurm) -> None:
+    """The queue also answers by a job's own name and can be silent; a submission can be accepted without its number
+    reaching the command.  slurm.d/mode: hold = accepted, the answer waits for slurm.d/release; before = the same wait
+    before it is accepted; refuse = an error, nothing accepted; lost = accepted, then an error; lost_silent = the queue
+    stops answering as well."""
+    d, b = slurm.d, slurm.fake.bin
+    wait = f'touch "{d}/reached"; for i in $(seq 1 1200); do if [ -f "{d}/release" ]; then break; fi; sleep 0.05; done'
+    _mkexe(b / "squeue", f'if [ -f "{d}/silent" ]; then echo "slurm_load_jobs error: Unable to contact slurm controller" >&2; exit 1; fi\n'
+           'case "$*" in\n  *"%q %C"*) echo "cpu-60 20"; exit 0 ;;\n'
+           '  *"-n "*)\n    want=$(printf "%s" "$*" | sed "s/.*-n //; s/ .*//")\n'
+           f'    for f in "{d}"/script_*; do\n      n="${{f##*_}}"\n'
+           f'      if [ -f "{d}/queue_$n" ] && grep -qxF -- "#SBATCH --job-name=$want" "$f"; then echo "$n"; fi\n    done\n    exit 0 ;;\nesac\n'
+           'j=$(printf "%s" "$*" | sed "s/.*-j //; s/ .*//")\n'
+           f'if [ -f "{d}/queue_$j" ]; then cat "{d}/queue_$j"; exit 0; fi\n'
+           'echo "slurm_load_jobs error: Invalid job id specified" >&2\nexit 1\n')
+    _mkexe(b / "sbatch", f'for a in "$@"; do last="$a"; done\nm=$(cat "{d}/mode" 2>/dev/null)\n'
+           f'case "$m" in\n  refuse) echo "sbatch: error: Batch job submission failed: Invalid qos specification" >&2; exit 1 ;;\n'
+           f'  before) {wait} ;;\nesac\n'
+           f'n=$(cat "{d}/next")\necho $((n + 1)) > "{d}/next"\ncp "$last" "{d}/script_$n"\necho PENDING > "{d}/queue_$n"\n'
+           f'case "$m" in\n  hold) {wait} ;;\n'
+           f'  lost_silent) touch "{d}/silent" ;;\nesac\n'
+           'case "$m" in lost*) echo "sbatch: error: Batch job submission failed: Socket timed out on send/recv operation" >&2; exit 1 ;; esac\n'
+           'echo "$n"\n')
+
+
+def _v29_kinds(drv) -> tuple:
+    """(label, the records before it (None = nothing launched yet), the runner command) of the three submissions."""
+    return (("the launch", None, _V28_START), *((label, suite, cmd) for label, suite, cmd, _a in TestR3V28Submission._kinds(drv)))
+
+
+def _v29_folder(drv, root: Path, suite: dict | None) -> tuple:
+    slurm, run, out, env = _v28_folder(drv, root, suite, launch=None if suite is None else _V28_LAUNCH)
+    if suite is None:
+        st = drv.prelaunch_rule(_probe_rec(36, drv.C0_PROBE_MS[36]), _probe_rec(48, drv.C0_PROBE_MS[48]), workers=9,
+                                slurm_mem_gb=32, steps=200)
+        (run / drv.PROBE_NAME).write_text(json.dumps(st), encoding="utf-8")
+        (run / ".s3r3_probe_status").write_text("LAUNCH_OK\n", encoding="utf-8")
+    else:
+        slurm.over(_V28_LAUNCH, "TIMEOUT")
+    _v29_slurm(slurm)
+    return slurm, run, out, env
+
+
+def _v29_mark(run: Path, suite: dict | None, drv) -> Path:
+    if suite is None:
+        return run / "jobid.txt"
+    aid = drv.spec_by_tag()["R1"]["arm_id"]
+    cut = [t for t, atts in suite.items() if atts[0]["receipt"] is None]
+    return run / ("rerun_env.jobid" if len(cut) == 9 else f"rerun_{aid}_attempt_2.jobid")
+
+
+@contextlib.contextmanager
+def _v29_held(slurm: _V28Slurm, env: dict, cmd, mode: str = "hold"):
+    """The runner command in its own process group, stopped inside sbatch."""
+    for name in ("reached", "release"):
+        (slurm.d / name).unlink(missing_ok=True)
+    (slurm.d / "mode").write_text(mode + "\n", encoding="utf-8")
+    p = subprocess.Popen(["bash", str(RUNNER), *cmd], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                         start_new_session=True)
+    try:
+        for _ in range(1200):
+            if (slurm.d / "reached").exists() or p.poll() is not None:
+                break
+            time.sleep(0.05)
+        (slurm.d / "mode").unlink()
+        yield p
+    finally:
+        (slurm.d / "release").touch()
+        if p.poll() is None:
+            p.wait(timeout=120)
+        p.stdout.close()
+
+
+def _v29_state(drv, d: Path) -> dict:
+    """All a folder's records say: the verdict, and per arm the attempts, the class and whether it may run now."""
+    inp, acc = drv.load_out(d), drv.load_accounting(d)
+    res = drv.resolve_suite(inp, accounting=acc)
+    say = {"verdict": drv.evaluate_r3(inp, accounting=acc)["verdict"], "extra": res["extra"]}
+    for sp in drv.arm_specs():
+        aid = sp["arm_id"]
+        ask = drv.rerun_allowed(inp, aid, accounting=acc)
+        say[sp["tag"]] = ([a["attempt"] for a in inp.get(aid) or []], res["per_arm"][aid]["class"], res["per_arm"][aid].get("next_action"),
+                          ask["allowed"], ask.get("next_attempt"), ask.get("reason"))
+    return say
+
+
+class TestR3V29Submission(unittest.TestCase):
+    """R3V8C-P101, the runner's side: one attempt is submitted once, also when the same command is given again before the
+    first one has its answer, and when that answer never comes."""
+
+    def _once(self, slurm, run, mark, env, cmd, what: str) -> None:
+        """Job 700001 is this folder's one submission, whatever is asked now."""
+        self.assertEqual((mark.read_text(encoding="utf-8") if mark.is_file() else None, (run / _V29_LOCK).exists()), ("700001\n", False), what)
+        p = _rsh(env, *cmd)
+        self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), (what, p.stdout[-600:]))
+
+    def test_155_the_same_command_twice_at_once(self) -> None:
+        """Codex probes D: the marker was written only after sbatch had answered, so the same rerun given again in the
+        meantime was judged on the same records and submitted the same attempt a second time."""
+        drv = _drv()
+        for label, suite, cmd in _v29_kinds(drv):
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                with _v29_held(slurm, env, cmd) as first:
+                    p = _rsh(env, *cmd)
+                    r = _rsh(env, "release")
+                    during = slurm.submitted()
+                    (slurm.d / "release").touch()
+                    said = first.stdout.read()
+                    first.wait(timeout=120)
+                self.assertEqual((p.returncode, during), (2, ["700001"]), p.stdout[-600:])
+                self.assertEqual(r.returncode, 2, "the first command is still at work: " + r.stdout[-300:])
+                self.assertEqual(first.returncode, 0, said[-600:])
+                self.assertIn("job_id=700001", said)
+                self._once(slurm, run, _v29_mark(run, suite, drv), env, cmd, "after the first command")
+                rc, said = _v28_job(drv, slurm, "700001")
+                self.assertEqual((rc, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), said)
+
+    def test_156_a_submission_whose_answer_is_lost(self) -> None:
+        """sbatch answers with an error although the job was accepted, or the command is stopped while it waits (Ctrl-C, a
+        closed connection).  Expected: the queue is asked by the job's own name - the job is recorded as this
+        submission, or there is none and the same command submits; when that cannot be known now, nothing more is
+        submitted until 'release' has asked the queue."""
+        import signal as sg
+        drv = _drv()
+        for label, suite, cmd in _v29_kinds(drv):
+            one = label == "one arm"
+
+            def folder(td):
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                return slurm, run, out, env, _v29_mark(run, suite, drv)
+
+            for sig in (sg.SIGINT, sg.SIGTERM, sg.SIGHUP) if one else (sg.SIGINT,):
+                with self.subTest(f"{label}: accepted, then stopped by {sig.name}"), tempfile.TemporaryDirectory() as td:
+                    slurm, run, out, env, mark = folder(td)
+                    with _v29_held(slurm, env, cmd) as p:
+                        os.killpg(p.pid, sig)
+                        self.assertNotEqual(p.wait(timeout=120), 0)
+                    self._once(slurm, run, mark, env, cmd, sig.name)
+                    rc, said = _v28_job(drv, slurm, "700001")
+                    self.assertEqual((rc, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), said)
+                    if suite is None:
+                        self.assertEqual(_rsh(env, "summary").returncode, 0, "the folder is a launched one")
+            with self.subTest(f"{label}: accepted, sbatch says it failed"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env, mark = folder(td)
+                (slurm.d / "mode").write_text("lost\n", encoding="utf-8")
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, "job_id=700001" in p.stdout), (0, True), p.stdout[-600:])
+                self._once(slurm, run, mark, env, cmd, "lost")
+            with self.subTest(f"{label}: accepted, then the command is killed at once"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env, mark = folder(td)
+                with _v29_held(slurm, env, cmd) as p:
+                    os.killpg(p.pid, sg.SIGKILL)
+                    p.wait(timeout=120)
+                self.assertEqual((mark.exists(), (run / _V29_LOCK).is_dir()), (False, True))
+                q = _rsh(env, *cmd)
+                self.assertEqual((q.returncode, slurm.submitted()), (2, ["700001"]), q.stdout[-600:])
+                if suite is not None:
+                    self.assertIn("r3_run.sh release", q.stdout.strip().splitlines()[-1])
+                (slurm.d / "silent").touch()
+                q = _rsh(env, "release")
+                self.assertEqual((q.returncode, (run / _V29_LOCK).is_dir()), (2, True), q.stdout[-300:])
+                (slurm.d / "silent").unlink()
+                q = _rsh(env, "release")
+                self.assertEqual(q.returncode, 0, q.stdout[-300:])
+                self.assertIn("700001", q.stdout)
+                self._once(slurm, run, mark, env, cmd, "released")
+            for sig in (sg.SIGTERM, sg.SIGKILL) if one else (sg.SIGTERM,):
+                with self.subTest(f"{label}: stopped by {sig.name} before anything was accepted"), tempfile.TemporaryDirectory() as td:
+                    slurm, run, out, env, mark = folder(td)
+                    with _v29_held(slurm, env, cmd, "before") as p:
+                        os.killpg(p.pid, sig)
+                        p.wait(timeout=120)
+                    self.assertEqual((slurm.submitted(), mark.exists()), ([], False))
+                    if sig == sg.SIGKILL:
+                        self.assertEqual(_rsh(env, "release").returncode, 0)
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+                    self._once(slurm, run, mark, env, cmd, "submitted later")
+            if not one:
+                continue
+            with self.subTest("refused by the scheduler: nothing stays, the same command submits later"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env, mark = folder(td)
+                (slurm.d / "mode").write_text("refuse\n", encoding="utf-8")
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, slurm.submitted(), mark.exists(), (run / _V29_LOCK).exists()), (2, [], False, False), p.stdout[-600:])
+                self.assertIn("STOP sbatch submission failed (rc=1)", p.stdout)
+                (slurm.d / "mode").unlink()
+                self.assertEqual(_rsh(env, *cmd).returncode, 0)
+                self._once(slurm, run, mark, env, cmd, "later")
+            with self.subTest("accepted, an error, and the queue does not answer either"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env, mark = folder(td)
+                (slurm.d / "mode").write_text("lost_silent\n", encoding="utf-8")
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, mark.exists(), (run / _V29_LOCK).is_dir()), (2, False, True), p.stdout[-600:])
+                self.assertIn("r3_run.sh release", p.stdout.strip().splitlines()[-1])
+                (slurm.d / "silent").unlink()
+                self.assertEqual((_rsh(env, *cmd).returncode, slurm.submitted()), (2, ["700001"]))
+                self.assertEqual(_rsh(env, "release").returncode, 0)
+                self._once(slurm, run, mark, env, cmd, "released")
+            with self.subTest("the number cannot be written down: said, and nothing more is submitted until it is"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env, mark = folder(td)
+                mark.mkdir()
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, (run / _V29_LOCK).is_dir()), (2, True), p.stdout[-600:])
+                self.assertIn("700001", p.stdout.strip().splitlines()[-1])
+                self.assertEqual((_rsh(env, *cmd).returncode, _rsh(env, "release").returncode, slurm.submitted()), (2, 2, ["700001"]))
+                mark.rmdir()
+                self.assertEqual(_rsh(env, "release").returncode, 0)
+                self._once(slurm, run, mark, env, cmd, "released")
+            with self.subTest("a lock removed by hand: the queue still knows the job by its name"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env, mark = folder(td)
+                with _v29_held(slurm, env, cmd) as p:
+                    os.killpg(p.pid, sg.SIGKILL)
+                    p.wait(timeout=120)
+                shutil.rmtree(run / _V29_LOCK, ignore_errors=True)
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-600:])
+                self._once(slurm, run, mark, env, cmd, "found by its name")
+            with self.subTest("a command that is refused before it submits leaves nothing; release with nothing open"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env, mark = folder(td)
+                slurm.queued(_V28_LAUNCH, "RUNNING")
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, (run / _V29_LOCK).exists(), slurm.submitted()), (2, False, []))
+                self.assertIn("(rc=2)", p.stdout.strip().splitlines()[-1], "the evaluator's own exit code")
+                self.assertEqual(_rsh(env, "release").returncode, 0)
+
+    def test_161_status_says_that_the_accounting_could_not_be_stored(self) -> None:
+        """R3V8C-P202 (Codex status.py): neither the new round nor the older file could be renamed; status printed the new
+        state with rc 0, and the older TIMEOUT stayed as the current answer of the folder.  Expected: status fails and
+        says so, and the older state gives no permission."""
+        drv = _drv()
+        aid = drv.spec_by_tag()["R1"]["arm_id"]
+        with tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v28_folder(drv, Path(td), _v28_cut(drv, ["R1"]))
+            slurm.over(_V28_LAUNCH, "TIMEOUT")
+            self.assertEqual((_rsh(env, "status").returncode, drv.load_accounting(out)), (0, {_V28_LAUNCH: "TIMEOUT"}))
+            slurm.queued(_V28_LAUNCH, "RUNNING")
+            _mkexe(slurm.fake.bin / "mv", 'case "$*" in *job_accounting.txt*) exit 1 ;; esac\nexec /bin/mv "$@"\n')
+            p = _rsh(env, "status")
+            self.assertEqual(p.returncode, 2, p.stdout)
+            self.assertIn("STOP", p.stdout)
+            self.assertEqual(_v27_cli(drv, "--rerun-check", "--out", str(out), "--arm", aid)[0], 2)
+            p = _rsh(env, "rerun", "--arm", aid, *_V28_GO)
+            self.assertEqual((p.returncode, slurm.submitted(), (run / _V29_LOCK).exists()), (2, [], False), p.stdout[-600:])
+            (slurm.fake.bin / "mv").unlink()
+            slurm.over(_V28_LAUNCH, "TIMEOUT")
+            with self.subTest("control: stored again"):
+                self.assertEqual((_rsh(env, "status").returncode, drv.load_accounting(out)), (0, {_V28_LAUNCH: "TIMEOUT"}))
+
+
+def _v29_stand_in(_n: int) -> bool:
+    """In a pool worker: is the arm function the stand-in of the process that made the pool?  Nothing is run."""
+    return _drv().run_r3_arm.__qualname__ == "_v27_arm.<locals>.arm"
+
+
+class TestR3V29Records(unittest.TestCase):
+    """R3V8C-P101 (the worker's side) · P102 · P103 · P201."""
+
+    def test_157_a_worker_removes_only_what_it_made(self) -> None:
+        """Codex probes C: two jobs of one attempt; the start of the first fails at one storage operation while a second
+        process makes and finishes the same attempt, and the first removed the finished records.  Expected, for every
+        storage operation of a worker and whether it fails or not: a finished attempt keeps every byte, the worker
+        that did not make the folder computes nothing and leaves nothing of its own."""
+        import errno
+        drv = _drv()
+        aid, spec = drv.spec_by_tag()["R9"]["arm_id"], drv.spec_by_tag()["R9"]
+        limit = _v2_att(drv, "R9", 1, vals=s202_values(), env=drv.env_record(), cause="TIME_LIMIT",
+                        core_mut=lambda c: c.update(status="TIME_LIMIT", pinch_dwell_completed=False))
+        for exc in (None, OSError(errno.ENOSPC, "synthetic"), OSError(errno.EIO, "synthetic"), MemoryError("synthetic")):
+            name = "nothing fails" if exc is None else errno.errorcode[exc.errno] if isinstance(exc, OSError) else "MemoryError"
+            finished = 0
+            for k in range(1, 80):
+                with tempfile.TemporaryDirectory() as td:
+                    out, back = Path(td) / "out", Path(td) / "returned"
+                    _v2_write(drv, out, {"R9": [limit]})
+                    before, seen = _v28_snap(out / aid), []
+
+                    def other():
+                        rc = _v27_child(lambda: 0 if drv._run_one_worker((spec, str(out), 2, None))[1] == "COMPLETE" else 3)
+                        seen.append((rc, _v28_snap(out / aid), back.is_file()))
+                        back.unlink(missing_ok=True)
+                        if exc is not None:
+                            raise exc
+                    res, log = TestR3V28Start._work(drv, out, "R9", 2, TestR3V28Start._failing(drv, k, other), back)
+                    if not seen:
+                        break
+                    now = _v28_snap(out / aid)
+                    with self.subTest(f"{name} at storage operation {k}"):
+                        if seen[0][0] == 0:
+                            finished += 1
+                            done = {f: h for f, h in seen[0][1].items() if f.startswith("attempt_")}
+                            self.assertIn("attempt_2/" + drv.RECEIPT_NAME, done)
+                            self.assertEqual(now, done, "the finished attempt, and nothing else")
+                            self.assertEqual((res in ("NOT_STARTED", "REFUSED_EXISTS"), back.is_file()), (True, False), log)
+                        elif res == "NOT_STARTED":
+                            self.assertEqual((now, back.is_file()), (before, False), log)
+                        fin = drv.resolve_suite(drv.load_out(out), accounting={})["per_arm"][aid]
+                        if seen[0][0] == 0 or res == "COMPLETE":
+                            self.assertEqual(fin["class"], drv.CLASS_OK, (res, fin.get("tech_reasons")))
+            self.assertGreaterEqual(finished, 4, name)
+
+    def test_158_a_restored_folder_says_what_the_source_says(self) -> None:
+        """Codex probes B: a worker stopped after it had made the attempt folder and before its first record; the partial
+        bundle holds files only, so the restored folder had no attempt 2 and allowed the run the source refuses.
+        Expected: verdict, attempts, class and permission of all nine arms are the same in the restored folder; a
+        folder for which that cannot be is refused with its cause, never bundled as if it were whole."""
+        drv = _drv()
+        spec = drv.spec_by_tag()["R8"]
+        aid = spec["arm_id"]
+        cur = drv.env_record()
+
+        def cut(attempt):
+            def act(out):
+                with _v27_arm(drv), mock.patch.object(drv.AttemptWriter, "write", side_effect=SystemExit(67)):
+                    try:
+                        drv._run_one_worker((spec, str(out), attempt, None))
+                    except SystemExit:
+                        pass
+                self.assertEqual(list((out / aid / f"attempt_{attempt}").iterdir()), [])
+            return act
+
+        def temp_only(out):
+            (out / aid / "attempt_2").mkdir()
+            (out / aid / "attempt_2" / ".run_record.json.4242.tmp").write_text("{", encoding="utf-8")
+
+        def note_only(out):
+            _v2_write(drv, out, {"R8": [_v2_att(drv, "R8", 2, env=cur)]})
+            shutil.rmtree(out / aid / "attempt_2")
+
+        def edited(out):
+            p = out / aid / "attempt_1" / drv.RUN_RECORD_NAME
+            p.write_bytes(p.read_bytes() + b" ")
+
+        def odd_folder(out):
+            (out / "S3B0R3_OTHER").mkdir()
+
+        done = _v28_done(drv, [t for t in TAGS if t != "R8"])
+        cases = (("control: cut by the wall time", _v28_cut(drv, ["R8"], env=cur), lambda out: None, True),
+                 ("the second attempt has no record", _v28_cut(drv, ["R8"], env=cur), cut(2), False),
+                 ("the first attempt has no record", {}, cut(1), False),
+                 ("the second attempt holds a cut temporary file only", _v28_cut(drv, ["R8"], env=cur), temp_only, False),
+                 ("the hash note of a removed attempt", _v28_cut(drv, ["R8"], env=cur), note_only, False),
+                 ("an edited record", _v28_cut(drv, ["R8"], env=cur), edited, False))
+        for label, arm, act, allowed in cases:
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                out = root / "out"
+                _v2_write(drv, out, {**done, **arm})
+                (out / drv.ACCOUNTING_NAME).write_text(f"{_V28_LAUNCH} TIMEOUT\n", encoding="utf-8")
+                act(out)
+                kw = {"out_dir": out, "run_dir": root, "extra_paths": [], "deny_tokens": []}
+                self.assertEqual(drv.make_bundle(dest=root / "f.tgz", partial=False, **kw)[0], 2, "never a formal bundle")
+                rc, line = drv.make_bundle(dest=root / "p.tgz", partial=True, **kw)
+                self.assertEqual(rc, 0, line)
+                with tarfile.open(root / "p.tgz", "r:gz") as tf:
+                    tf.extractall(root / "back", filter="data")
+                here, there = _v29_state(drv, out), _v29_state(drv, root / "back")
+                self.assertEqual(there, here)
+                self.assertIs(here["R8"][3], allowed)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            out = root / "out"
+            _v2_write(drv, out, {**done, **_v28_done(drv, ["R8"])})
+            kw = {"out_dir": out, "run_dir": root, "extra_paths": [], "deny_tokens": [], "partial": True}
+            with self.subTest("a folder that is no arm of the registration: refused, not left out"):
+                odd_folder(out)
+                rc, line = drv.make_bundle(dest=root / "p.tgz", **kw)
+                self.assertEqual((rc, (root / "p.tgz").exists()), (2, False), line)
+                self.assertIn("S3B0R3_OTHER", line)
+                (out / "S3B0R3_OTHER").rmdir()
+                self.assertEqual(drv.make_bundle(dest=root / "p.tgz", **kw)[0], 0)
+                (root / "p.tgz").unlink()
+            with self.subTest("anything lost on the way into the archive is refused"):
+                cut(2)(out)
+                real = drv.hygiene_scan_dir
+
+                def lose(stage, **k):
+                    shutil.rmtree(Path(stage) / aid / "attempt_2", ignore_errors=True)
+                    return real(stage, **k)
+                with mock.patch.object(drv, "hygiene_scan_dir", lose):
+                    rc, line = drv.make_bundle(dest=root / "p.tgz", **kw)
+                self.assertEqual((rc, (root / "p.tgz").exists()), (2, False), line)
+
+    def test_159_a_first_run_needs_the_whole_record_of_the_others(self) -> None:
+        """Codex probes A: an arm that never started; the job number (or the environment key) in the run record of another
+        arm was edited, its hash note untouched - that arm is closed, and its edited record gave the first run its
+        permission.  Expected: one attempt of any arm whose records, pin or environment cannot be confirmed = no first
+        run, no submission, no folder.  An arm's own rerun does not depend on another arm's records."""
+        drv = _drv()
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+        cur = drv.env_record()
+        rest = [t for t in TAGS if t not in ("R7", "R8")]
+
+        def rec(out):
+            return out / ids["R8"] / "attempt_1" / drv.RUN_RECORD_NAME
+
+        def edit(mut):
+            def act(out):
+                o = json.loads(rec(out).read_text(encoding="utf-8"))
+                mut(o)
+                rec(out).write_text(json.dumps(o) + "\n", encoding="utf-8")
+            return act
+
+        def blank(out):   # recorded as unknown by the worker itself: nothing is edited
+            shutil.rmtree(out / ids["R8"])
+            _v2_write(drv, out, _v28_cut(drv, ["R8"], env={**cur, "numpy_version": None}, job="901112"))
+        same, old = _v28_cut(drv, ["R8"], env=cur, job="901111"), _v28_cut(drv, ["R8"], env=_V2_OLD_ENV, job="901112")
+        done = _v28_done(drv, ["R8"], env=cur, job="901112")
+        cases = (("the job number edited", same, edit(lambda o: o.update(job_id="901112"))),
+                 ("the environment key edited", old, edit(lambda o: o.update(env_key=drv.env_key(cur)))),
+                 ("the pin edited", done, edit(lambda o: o.update(input_pin="0" * 64))),
+                 ("one blank more at the end of a receipt", done, lambda out: (out / ids["R8"] / "attempt_1" / drv.RECEIPT_NAME).write_bytes(
+                     (out / ids["R8"] / "attempt_1" / drv.RECEIPT_NAME).read_bytes() + b" ")),
+                 ("a receipt removed", done, lambda out: (out / ids["R8"] / "attempt_1" / drv.RECEIPT_NAME).unlink()),
+                 ("the hash note removed", done, lambda out: _v27_hashes(out / ids["R8"] / "attempt_1").unlink()),
+                 ("the hash note unreadable", done, lambda out: _v27_hashes(out / ids["R8"] / "attempt_1").write_text("{", encoding="utf-8")),
+                 ("the attempt folder removed, its hash note left", done, lambda out: shutil.rmtree(out / ids["R8"] / "attempt_1")),
+                 ("an attempt without any record", {}, lambda out: (out / ids["R8"] / "attempt_1").mkdir(parents=True)),
+                 ("a software environment that was not recorded", done, blank),
+                 ("the start record of a cut run removed: its note reads as a write that never landed", same, lambda out: rec(out).unlink()),
+                 ("the start record of a run in another pin and environment made unreadable", old, lambda out: rec(out).write_text("{", encoding="utf-8")),
+                 ("a folder that is no arm of the registration", done, lambda out: shutil.copytree(out / ids["R8"], out / "S3B0R3_OTHER")))
+        for label, arm, act in cases:
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v28_folder(drv, Path(td), {**_v28_done(drv, rest, env=cur, job="901112"), **arm}, launch="901112")
+                slurm.over("901112", "COMPLETED")
+                act(out)
+                (out / drv.ACCOUNTING_NAME).write_text("901111 RUNNING\n901112 COMPLETED\n", encoding="utf-8")
+                ra = drv.rerun_allowed(drv.load_out(out), ids["R7"], accounting=drv.load_accounting(out))
+                why = "UNEXPECTED_ARM_FOLDER" if label.startswith("a folder that is no arm") else "OTHER_ARM_RECORDS_NOT_CLEAN"
+                self.assertEqual((ra["allowed"], ra.get("reason")), (False, why), ra)
+                self.assertEqual(_v27_cli(drv, "--rerun-check", "--out", str(out), "--arm", ids["R7"])[0], 2)
+                with _v27_arm(drv, job="901113"):
+                    rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--attempt", "1", "--arms", ids["R7"]])
+                self.assertEqual((rc, (out / ids["R7"]).exists()), (2, False))
+                if label in ("the job number edited", "the environment key edited"):
+                    p = _rsh(env, "rerun", "--arm", ids["R7"], *_V28_GO)
+                    self.assertEqual((p.returncode, slurm.submitted()), (2, []), p.stdout[-600:])
+        with tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v28_folder(drv, Path(td), {**_v28_done(drv, rest, env=cur, job="901112"), **done}, launch="901112")
+            slurm.over("901112", "COMPLETED")
+            with self.subTest("control: nothing edited"):
+                p = _rsh(env, "rerun", "--arm", ids["R7"], *_V28_GO)
+                self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+                rc, said = _v28_job(drv, slurm, "700001")
+                self.assertEqual((rc, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), said)
+        with self.subTest("only a folder that is no arm of the registration"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, done)
+            (out / ids["R8"]).rename(out / "S3B0R3_OTHER")
+            self.assertIs(drv.rerun_allowed(drv.load_out(out), ids["R7"], accounting={"901112": "COMPLETED"})["allowed"], False)
+        with self.subTest("an arm's own rerun stands on its own records"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, {**_v28_done(drv, rest, env=cur), **_v28_cut(drv, ["R7"], env=cur), **_v28_done(drv, ["R8"], env=cur)})
+            rec(out).write_bytes(rec(out).read_bytes() + b" ")
+            ra = drv.rerun_allowed(drv.load_out(out), ids["R7"], accounting={_V28_LAUNCH: "TIMEOUT"})
+            self.assertEqual((ra["allowed"], ra.get("next_attempt")), (True, 2), ra)
+
+    def test_163_the_stand_in_arm_reaches_every_worker(self) -> None:
+        """agy P102: with Python 3.14's default the nine workers of a replay script imported the tool anew and began to
+        integrate the registered arms, seven of them with the gate seed.  Expected: inside the stand-in a pool forks,
+        whatever the default of the interpreter is - in this module and in the loader of the attack scripts.  The
+        workers here only say which arm function they have."""
+        drv = _drv()
+
+        def ask(method):
+            multiprocessing.set_start_method(method, force=True)
+            with _v27_arm(drv):
+                with drv.concurrent.futures.ProcessPoolExecutor(max_workers=2) as ex:
+                    return 0 if list(ex.map(_v29_stand_in, range(4))) == [True] * 4 else 3
+        for method in ("fork", "forkserver", "spawn"):
+            with self.subTest(method):
+                self.assertEqual(_v27_child(lambda m=method: ask(m)), 0)
+        with self.subTest("the attack scripts' loader asks for it by name as well"):
+            txt = (README.parent / "v27/preattack_20261222/cx/common.py").read_text(encoding="utf-8")
+            self.assertIn('mp_context=multiprocessing.get_context("fork")', txt)
+            self.assertIn('mock.patch.object(concurrent.futures, "ProcessPoolExecutor", pool)', txt)
+
+    def test_162_a_damaged_record_says_nothing_about_other_attempts(self) -> None:
+        """agy P201: the accounting states a rerun was allowed on are noted in its run record and count for the attempts
+        before it; edited after it was written, that note changed the class of the first runs in the summary (a tool
+        fault read as a wall-time stop, the old run eligible for an environment change).  Expected: the damaged record
+        is named, and the first runs read as they do without it.  agy P202: a summary that is cut is named by
+        --verify-out like every other defect."""
+        drv = _drv()
+        aid = drv.spec_by_tag()["R1"]["arm_id"]
+
+        def told(out):
+            ev = drv.evaluate_r3(drv.load_out(out), accounting=drv.load_accounting(out))
+            ch = ev.get("environment_change") or {}
+            return ev["verdict"], ch.get("eligible"), (ch.get("errors") or [])[:1], ((ch.get("old_run") or {}).get("R1") or {}).get("class")
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            cut = _v28_cut(drv, TAGS, env=_V2_OLD_ENV)
+            _v2_write(drv, out, {t: [*a, _v24_new(drv, t, env=drv.env_record())] for t, a in cut.items()})
+            (out / drv.ACCOUNTING_NAME).write_text(f"{_V28_LAUNCH} COMPLETED\n", encoding="utf-8")   # a tool fault of the first runs
+            before = told(out)
+            self.assertEqual(before[0:2], (drv.VERDICT_TECH, False))
+            p = out / aid / "attempt_2" / drv.RUN_RECORD_NAME
+            o = json.loads(p.read_text(encoding="utf-8"))
+            o["earlier_job_states"] = {_V28_LAUNCH: "TIMEOUT"}
+            p.write_text(json.dumps(o) + "\n", encoding="utf-8")
+            a1, a2 = drv.load_out(out)[aid]
+            self.assertEqual((a1["job_states"], a2["binding"]["faults"]), ({}, [f"RECORD_HASH_MISMATCH:{drv.RUN_RECORD_NAME}"]))
+            self.assertEqual(told(out)[0:2], before[0:2])
+        with self.subTest("a summary that is cut"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, _v28_done(drv, TAGS))
+            drv.make_summary(out, wall_s=0)
+            self.assertEqual(_v27_cli(drv, "--verify-out", "--out", str(out))[0], 0)
+            p = out / drv.SUMMARY_NAME
+            p.write_bytes(p.read_bytes()[:200])
+            rc, said = _v27_cli(drv, "--verify-out", "--out", str(out))
+            self.assertEqual((rc, json.loads(said)), (2, {"pass": False, "errors": ["summary_unreadable:JSONDecodeError"]}))
+
+    def test_160_a_number_no_float_holds_is_a_damaged_record(self) -> None:
+        """Codex probes E · paths: 1e400 is read as infinity; every command that then wrote the value down ended with an
+        exception instead of its answer.  Expected: such a number makes the record unreadable, and every command gives
+        its ordinary answer.  Ordinary numbers are read as before."""
+        drv = _drv()
+        aid = drv.spec_by_tag()["R8"]["arm_id"]
+        big = "1" + "0" * 400
+
+        def put(path, keys, token):
+            o = json.loads(path.read_text(encoding="utf-8"))
+            at = o
+            for k in keys[:-1]:
+                at = at[k]
+            at[keys[-1]] = "\0here\0"
+            path.write_text(json.dumps(o).replace(json.dumps("\0here\0"), token), encoding="utf-8")
+        for token in ("1e400", "-1e400", big, "-" + big):
+            for label, name, keys in (("hash note", None, ("schema",)), ("run record", drv.RUN_RECORD_NAME, ("env_change_reason",)),
+                                      ("run record, a number", drv.RUN_RECORD_NAME, ("attempt",)), ("receipt", drv.RECEIPT_NAME, ("elapsed_s",)),
+                                      ("summary", drv.SUMMARY_NAME, ("wall_s",))):
+                with self.subTest(f"{label} {token[:8]}"), tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    out = root / "out"
+                    _v2_write(drv, out, _v28_done(drv, TAGS))
+                    drv.make_summary(out, wall_s=0)
+                    at = out / aid / "attempt_1"
+                    put(out / name if name == drv.SUMMARY_NAME else at / name if name else _v27_hashes(at), keys, token)
+                    whole = name == drv.SUMMARY_NAME
+                    got = {}
+                    for cmd in (("--verify-out",), ("--evaluate-only",), ("--rerun-check", "--arm", aid), ("--env-change-check",)):
+                        try:
+                            got[cmd[0]] = _v28_cli(drv, *cmd, "--out", str(out))
+                        except Exception as exc:  # noqa: BLE001 - the finding
+                            got[cmd[0]] = (type(exc).__name__, "")
+                    self.assertEqual({c: r[0] for c, r in got.items()},
+                                     {"--verify-out": 2, "--evaluate-only": 0, "--rerun-check": 2, "--env-change-check": 2})
+                    self.assertEqual(json.loads(got["--evaluate-only"][1])["verdict"], drv.VERDICT_PASS if whole else drv.VERDICT_TECH)
+                    kw = {"out_dir": out, "run_dir": root, "extra_paths": [], "deny_tokens": []}
+                    self.assertEqual(drv.make_bundle(dest=root / "p.tgz", partial=True, **kw)[0], 0)
+                    self.assertEqual(drv.make_bundle(dest=root / "f.tgz", partial=False, **kw)[0], 2)
+            with self.subTest(f"the reason of a nine-arm change {token[:8]}"), tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                cut = _v28_cut(drv, TAGS, env=_V2_OLD_ENV)
+                _v2_write(drv, out, {t: [*a, _v24_new(drv, t, env=drv.env_record())] for t, a in cut.items()})
+                (out / drv.ACCOUNTING_NAME).write_text(f"{_V28_LAUNCH} TIMEOUT\n", encoding="utf-8")
+                self.assertEqual(_v28_verdict(drv, out), drv.VERDICT_PASS)
+                put(out / aid / "attempt_2" / drv.RUN_RECORD_NAME, ("env_change_reason",), token)
+                got = {}
+                for cmd in (("--verify-out",), ("--evaluate-only",), ("--rerun-check", "--arm", aid), ("--env-change-check",)):
+                    try:
+                        got[cmd[0]] = _v28_cli(drv, *cmd, "--out", str(out))
+                    except Exception as exc:  # noqa: BLE001 - the finding
+                        got[cmd[0]] = (type(exc).__name__, "")
+                self.assertEqual({c: r[0] for c, r in got.items()},
+                                 {"--verify-out": 2, "--evaluate-only": 0, "--rerun-check": 2, "--env-change-check": 2})
+                self.assertEqual(json.loads(got["--evaluate-only"][1])["verdict"], drv.VERDICT_TECH)
+        with self.subTest("ordinary numbers are read as before"):
+            for v in (1.7976931348623157e308, -1.7976931348623157e308, 5e-324, 0.1, -0.0, 0, 2 ** 63 - 1, -(2 ** 63), 1e22, 123456789012345678):
+                raw = json.dumps({"x": v}).encode()
+                self.assertEqual(repr(drv._loads_json_strict(raw)), repr(json.loads(raw)))
 
 
 class TestR3Readme(unittest.TestCase):

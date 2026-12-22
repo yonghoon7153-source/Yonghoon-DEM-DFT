@@ -1,0 +1,16 @@
+light suite on commit 0c1e11ec4, every test in its own process, four at a time (12-22)
+Python 3.10.20 NumPy 1.26.4 threadpoolctl 3.5.0:  tests 164 rc0 164 not0 0 skipped 1
+Python 3.14.6 NumPy 2.5.5 threadpoolctl 3.8.0 (default start method forkserver):  tests 164 rc0 164 not0 0 skipped 1
+
+the nine new tests on the old tool and runner (bcd069816), Python 3.10.20:
+TestR3V29Records.test_158_a_restored_folder_says_what_the_source_says rc=1 4s FAILED (failures=5)
+TestR3V29Records.test_159_a_first_run_needs_the_whole_record_of_the_others rc=1 3s FAILED (failures=14)
+TestR3V29Records.test_157_a_worker_removes_only_what_it_made rc=1 7s FAILED (failures=23)
+TestR3V29Records.test_162_a_damaged_record_says_nothing_about_other_attempts rc=1 1s FAILED (failures=1)
+TestR3V29Records.test_163_the_stand_in_arm_reaches_every_worker rc=1 1s FAILED (failures=1)
+TestR3V29Submission.test_161_status_says_that_the_accounting_could_not_be_stored rc=1 1s FAILED (failures=1)
+TestR3V29Records.test_160_a_number_no_float_holds_is_a_damaged_record rc=1 7s FAILED (failures=5)
+TestR3V29Submission.test_155_the_same_command_twice_at_once rc=1 6s FAILED (failures=2)
+TestR3V29Submission.test_156_a_submission_whose_answer_is_lost rc=1 27s FAILED (failures=16)
+
+a4_rerunenv_guard_accounting.py on Python 3.14.6 with the corrected loader: rc 0, 4 s, output the same as committed for v2.8, no worker left
