@@ -1,0 +1,7 @@
+--- recalc.py (attack)
++++ recalc.py
+@@ -150,2 +150,4 @@
+     lab += [f"결합이 둘 이상인 면 {multi} 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽)"] * bool(multi) + [f"넓이 0 인 면 {zero} 개를 뺐다"] * bool(zero)
++    off = len(why.get("no_face", set()) | why.get("zero_area", set()))                                        # the twelfth label (7-5, after PA71-11): the only line that differs from the attacker's file
++    lab += [f"면이 없는 S3 결합 {off} 개는 φ · σ_face · G_face 와 줄마다의 결합 수 · 파단 수에 들지 않았다"] * bool(off)
+     run_const = dict(run_id=name.split("__")[0], arm=r.arm, P_fab_MPa=r.P_fab_MPa, seed=r.seed, W_Jm2=r.W_Jm2, a_b_rule="a_c" if r.arm == "main" else "fixed_0.25", state=s, P_op_MPa={"hold_2p5": "2.5", "hold_3p0": "3.0"}[s],

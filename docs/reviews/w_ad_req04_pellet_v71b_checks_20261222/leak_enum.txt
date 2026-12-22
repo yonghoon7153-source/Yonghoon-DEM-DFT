@@ -1,0 +1,22 @@
+leak_enum.py: 30 states of one run x 27 break histories; do the outgoing bytes say more than that run's own files and reasons?
+
+== final module
+== 0.28 · usual bed: 30 cases x 27 histories · cases where the outgoing bytes say more than the run's own files and reasons: 0
+== 0.28 · whole bed: 30 cases x 27 histories · cases where the outgoing bytes say more than the run's own files and reasons: 0
+== 0.56 · usual bed: 30 cases x 27 histories · cases where the outgoing bytes say more than the run's own files and reasons: 0
+== comp · usual bed: 30 cases x 27 histories · cases where the outgoing bytes say more than the run's own files and reasons: 0
+
+== attacked v7.1 (7d24b0bbc)
+== 0.28 · usual bed: 30 cases x 27 histories · cases where the outgoing bytes say more than the run's own files and reasons: 9
+## dump lists all bonds, normals unread 2.5: 27 histories -> 15 groups of outgoing bytes; by the run's own files alone 8
+## unsettled 2.5: 27 histories -> 3 groups of outgoing bytes; by the run's own files alone 1
+## dump lists all bonds, normals unread 3.0: 27 histories -> 9 groups of outgoing bytes; by the run's own files alone 8
+## unsettled 3.0: 27 histories -> 9 groups of outgoing bytes; by the run's own files alone 8
+## cut row 3.0: 27 histories -> 20 groups of outgoing bytes; by the run's own files alone 19
+## coefficient: 27 histories -> 3 groups of outgoing bytes; by the run's own files alone 1
+## history word: 27 histories -> 3 groups of outgoing bytes; by the run's own files alone 1
+## no S3 dump: 27 histories -> 3 groups of outgoing bytes; by the run's own files alone 1
+## bad event: 27 histories -> 3 groups of outgoing bytes; by the run's own files alone 1
+== comp · usual bed: 30 cases x 27 histories · cases where the outgoing bytes say more than the run's own files and reasons: 2
+## dump lists all bonds, normals unread 2.5: 27 histories -> 15 groups of outgoing bytes; by the run's own files alone 8
+## dump lists all bonds, normals unread 3.0: 27 histories -> 9 groups of outgoing bytes; by the run's own files alone 8

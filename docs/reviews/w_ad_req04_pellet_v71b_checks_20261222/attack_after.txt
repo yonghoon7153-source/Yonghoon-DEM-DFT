@@ -1,0 +1,235 @@
+The scripts of the attack on v7.1, unchanged, on the module after the fixes (rerun_attack.sh · Python 3.11.18).  Before = ../w_ad_req04_pellet_v71_attack_20261222/out.
+
+######## f1_excess_hidden
+one fault alone (all right):
+excess of F_s at 2.5                                                                     GO 0 HOLD 8 N/A 0 · files  0 · W0.28: wcheck_fail
+excess of F_s at 3.0                                                                     GO 0 HOLD 8 N/A 0 · files  0 · W0.28: wcheck_fail
+non-finite force at 3.0                                                                  GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_tech_hold
+another executable                                                                       GO 0 HOLD 8 N/A 0 · files  0 · W0.28: wcheck_tech_hold
+the same fault, and a second one in the same run:
+excess at 2.5 · the run is in the input twice                                            GO 0 HOLD 8 N/A 0 · files  0 · W0.28: duplicate_run+wcheck_fail+wcheck_tech_hold
+non-finite force at 3.0 · the run is in the input twice                                  GO 0 HOLD 8 N/A 0 · files  0 · W0.28: duplicate_run+wcheck_tech_hold
+another executable · the run is in the input twice                                       GO 0 HOLD 8 N/A 0 · files  0 · W0.28: duplicate_run+wcheck_tech_hold
+two results of the same run, old build (excess) and new build (clean), both handed in    GO 0 HOLD 8 N/A 0 · files  0 · W0.28: duplicate_run+wcheck_tech_hold
+excess at 3.0 · one row of the 2.5 dump cut short                                        GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_fail+wcheck_tech_hold
+non-finite force at 3.0 · one row of the 2.5 dump cut short                              GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_tech_hold
+excess at 2.5 · another row of the same dump cut short                                   GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_tech_hold
+excess at 2.5 · radius of particle 8 missing                                             GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_tech_hold
+non-finite force at 2.5 · radius of particle 8 missing                                   GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_tech_hold
+excess at 2.5 · S3 step missing (None)                                                   GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_tech_hold
+same second defect, order of the holds exchanged (shows that the order in the code decides):
+excess at 2.5 · one row of the 3.0 dump cut short                                        GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_fail+wcheck_tech_hold
+
+######## f1b_before_S3
+excess at 2.5 + an event of bond 37 dated before S3 (4000 < 5000): GO 0 of 8
+
+######## f2_nan_s3step
+complete records, S3 step 5000           2.5: GO   {}  3.0: GO   {} · files of this run 6
+first three rows lost, S3 step 5000      2.5: N/A  {'S4_not_settled': {'(ㄱ)': 1}}  3.0: N/A  {'prior_hold_unsettled': {'': 1}} · files of this run 0
+first three rows lost, S3 step None      2.5: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}}  3.0: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}} · files of this run 0
+first three rows lost, S3 step NaN       2.5: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}}  3.0: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}} · files of this run 0
+complete records, S3 step NaN            2.5: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}}  3.0: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}} · files of this run 0
+complete records, S3 step inf            2.5: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}}  3.0: HOLD {'input_defect': {'S3_step': 1}, 'wcheck_tech_hold': {'forces_not_compared': 2}} · files of this run 0
+
+######## f5_doubled_dump
+clean bed                                                                                          GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+W leaks into the forces (+10 % in W 0.56)                                                          GO 0/8 · W check 0.28@2.5 ('fail', 'exceed:Fn;exceed:Fs;exceed:taub;exceed:taut')
+same leak, but the two dumps of W 0.28 are read for W 0.56 as well (same two sha256)               GO 0/8 · W check 0.28@2.5 ('wcheck_tech_hold', 'na')
+the 2.5 dump is read again as the 3.0 dump of the same run (same sha256)                           GO 0/8 · W check 0.28@2.5 ('wcheck_tech_hold', 'na')
+the S3 dump is given as the 2.5 dump (same sha256)                                                 GO 0/8 · W check 0.28@2.5 ('wcheck_tech_hold', 'na')
+
+W 0.28 has the face list of seed 313 (areas differ, same pairs; own count and fingerprint)         GO 0/8 · W check 0.28@2.5 ('wcheck_tech_hold', 'four')
+[stops here: KeyError: '0.28' — a file that no longer leaves]
+
+######## f7_lost_event
+the break is in the event list                           GO 8 of 8 · {}
+the event line is lost (bond 36 is not in the dump)      GO 0 of 8 · {'W0.11@2.5': ['wcheck_tech_hold'], 'W0.11@3.0': ['wcheck_tech_hold'], 'W0.28@2.5': ['bond_missing_in_dump', 'wcheck_tech_hold'], 'W0.28@3.0': ['bond_missing_in_dump', 'wcheck_tech_hold'], 'W0.56@2.5': ['wcheck_tech_hold'], 'W0.56@3.0': ['wcheck_tech_hold'], 'cmp@2.5': ['wcheck_tech_hold'], 'cmp@3.0': ['wcheck_tech_hold']}
+row of 37 there, its F_n unread, excess on 36            GO 0 of 8
+
+######## f9_doubled_bonds
+clean              GO 8/8 · phi p50 0.1961 p90 2.3966 · sigma p50 49.46 MPa · phi_area_total 0.2105 · labels ['출력 (예비)', 'n = 1', '반발력을 뺀 결합망 값 (ρ 등급 qualified)', 'φ > 1 인 면 1 개 (런 전체 · 결합 넓이의 합이 면보', '결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · ', '면이 없는 S3 결합 1 개는 φ · σ_face · G_fa']
+[stops here: KeyError: 'P100_s311_W0.56_main__hold_2p5__table.csv' — a file that no longer leaves]
+
+######## f8_numpy
+('ids',) GO 8 of 8 · same bytes True · {}
+('reals',) GO 8 of 8 · same bytes True · {}
+('ids', 'reals') GO 8 of 8 · same bytes True · {}
+('flag',) GO 8 of 8 · same bytes True · {}
+
+######## f6_no_face
+right face list  : GO 8/8 · inner faces 6 · bonded 4 · phi p10/50/90 0.0 0.196 2.396 · phi_area_total 0.210 · exclusion_reasons boundary_bond:3;no_face:1 · frac 0.375
+   sentence: 결합 없는 면 = 수 33.3 % · 넓이 39.6 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 49.5 (수 기준) · 49.5 (넓이 가중) / 결합 있는 면 59.1 (수 기준) · 59.1 (넓이 가중) MPa (W 0.56 J/m² · 입력 × 기하 × 생존 · 상한 쪽) · S3 뒤 누적 파단 0 / S3 결합 5  ... 계수 구간 = 로그 2 % · 출력 (예비) · n = 1 · 반발력을 뺀 결합망 값 (ρ 등급 qualified) · φ > 1 인 면 1 개 (런 전체 · 결합 넓이의 합이 면보다 크다 · G_face > W · 자르지 않은 값) · 결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽) · 면이 없는 S3 결합 1 개는 φ · σ_face · G_face 와 줄마다의 결합 수 · 파단 수에 들지 않았다
+   labels: 출력 (예비);n = 1;반발력을 뺀 결합망 값 (ρ 등급 qualified);φ > 1 인 면 1 개 (런 전체 · 결합 넓이의 합이 면보다 크다 · G_face > W · 자르지 않은 값);결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽);면이 없는 S3 결합 1 개는 φ · σ_face · G_face 와 줄마다의 결합 수 · 파단 수에 들지 않았다
+   the words 'no_face' or '면이 없는' in sentences / labels / face copy: True
+shifted face list: GO 8/8 · inner faces 6 · bonded 4 · phi p10/50/90 0.0 0.115 0.980 · phi_area_total 0.210 · exclusion_reasons boundary_bond:3;no_face:1 · frac 0.375
+   sentence: 결합 없는 면 = 수 33.3 % · 넓이 38.1 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 35.4 (수 기준) · 35.4 (넓이 가중) / 결합 있는 면 63.8 (수 기준) · 63.8 (넓이 가중) MPa (W 0.56 J/m² · 입력 × 기하 × 생존 · 상한 쪽) · S3 뒤 누적 파단 0 / S3 결합 5  ... 계수 구간 = 로그 2 % · 출력 (예비) · n = 1 · 반발력을 뺀 결합망 값 (ρ 등급 qualified) · 결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽) · 면이 없는 S3 결합 1 개는 φ · σ_face · G_face 와 줄마다의 결합 수 · 파단 수에 들지 않았다
+   labels: 출력 (예비);n = 1;반발력을 뺀 결합망 값 (ρ 등급 qualified);결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽);면이 없는 S3 결합 1 개는 φ · σ_face · G_face 와 줄마다의 결합 수 · 파단 수에 들지 않았다
+   the words 'no_face' or '면이 없는' in sentences / labels / face copy: True
+only the face-less bond 38 breaks: n_break_cum in all 16 rows {'0'} · n_bond_S3 inner+boundary 7 of 8 · label: ['생존 결합 한정 (런 전체 S3 뒤 파단 1 건)', '면이 없는 S3 결합 1 개는 φ · σ_face · G_face 와 줄마다의 결합 수 · 파단 수에 들지 않았다']
+
+######## q1h_mix
+W 0.28 of seeds 311 and 313 exchanged            {'GO': 56, 'HOLD': 16} 
+W 0.28 of 10 and 400 MPa exchanged               {'HOLD': 16, 'GO': 56} 
+[stops here: KeyError: 'P100_s311_W0.11_comp_fixed025__hold_2p5__faces.csv' — a file that no longer leaves]
+
+######## q2b_exact
+X held at both holds (coefficient_mismatch), no break in X
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks: at least one break · phi of all 15 faces right to the last digit: False
+same, 3.0 MPa
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks: at least one break · phi of all 15 faces right to the last digit: False
+X held at both holds, no S3 reference dump, no break in X
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks: at least one break · phi of all 15 faces right to the last digit: False
+X held at 2.5 only (unknown rho word) · bond 36 broke in the 2.5 interval
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks: at least one break · phi of all 15 faces right to the last digit: False
+X held at 2.5 only (unknown rho word) · bond 36 broke in the 3.0 interval
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks: at least one break · phi of all 15 faces right to the last digit: False
+X held at 2.5 only (unknown rho word) · bond 34 broke in the 2.5 interval
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks: at least one break · phi of all 15 faces right to the last digit: False
+
+######## q2_leak
+===== ('main', '100', '311', '0.28')
+dump empty                                 | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump empty                                 | 33 then 31  /  31 then 33                    | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump empty                                 | 33+31 both early / both late                 | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / GO [] · 3.0: HOLD/GO
+dump lists all S3 bonds, 0 for the dead    | 33 then 31  /  31 then 33                    | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / HOLD ['survivor_mismatch', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / GO [] · 3.0: HOLD/GO
+unknown rho word at 2.5                    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+===== ('main', '100', '311', '0.56')
+dump empty                                 | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump empty                                 | 33 then 31  /  31 then 33                    | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump empty                                 | 33+31 both early / both late                 | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / GO [] · 3.0: HOLD/GO
+dump lists all S3 bonds, 0 for the dead    | 33 then 31  /  31 then 33                    | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / HOLD ['survivor_mismatch', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / GO [] · 3.0: HOLD/GO
+unknown rho word at 2.5                    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+===== ('main', '100', '311', '0.11')
+dump empty                                 | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump empty                                 | 33 then 31  /  31 then 33                    | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump empty                                 | 33+31 both early / both late                 | 2.5: HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] / HOLD ['bond_missing_in_dump', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / GO [] · 3.0: HOLD/GO
+dump lists all S3 bonds, 0 for the dead    | 33 then 31  /  31 then 33                    | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / HOLD ['survivor_mismatch', 'wcheck_tech_hold'] · 3.0: HOLD/HOLD
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch', 'wcheck_tech_hold'] / GO [] · 3.0: HOLD/GO
+unknown rho word at 2.5                    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+===== ('comp_fixed025', '100', '311', '0.11')
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+unknown rho word at 2.5                    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+unknown rho word at 2.5                    | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+S3 step after the first record             | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+non-finite force (comparison arm)          | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+non-finite force (comparison arm)          | 33 then 31  /  31 then 33                    | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+non-finite force (comparison arm)          | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: HOLD/HOLD
+pairs 123 · every outgoing byte the same 76
+
+(158 lines 'differs: …' left out)
+
+######## q3b_small
+one face only, both cells at a plate, bonded                             GO 2 ['wcheck_normal_na'] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 0 개 (결합 없는 면의 φ = 0) N/A · N/A · N/A (수 기준) · N/A · N/A · N/A (넓이 가중) / 결합 있는 면 0 개 N/A · N/A · N/A (수 기준) · N/A · N/A · N/A (넓이 가중) · 결합 없는 면 = 수 N/A · 넓이 N/A · 면 기준 결합 용량 σ_face 중앙 = 전 면 N/A (수 기준) · N/A (넓이 가중) / 결합 있는 면 N/A (수 기준) · N/A (넓이 가중) MPa
+one inner face (chain of four cells), bonded                             GO 8 [] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 1 개 (결합 없는 면의 φ = 0) 0.654 · 0.654 · 0.654 (수 기준) · 0.654 · 0.654 · 0.654 (넓이 가중) / 결합 있는 면 1 개 0.654 · 0.654 · 0.654 (수 기준) · 0.654 · 0.654 · 0.654 (넓이 가중) · 결합 없는 면 = 수 0 % · 넓이 0 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 55.1 (수 기준) · 55.1 (넓이 가중) / 결합 있는 면 55.1 (수 기준) · 55.1 (넓이 가중) MPa
+one inner face, its bond breaks at 2.5                                   GO 8 [] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 1 개 (결합 없는 면의 φ = 0) 0 · 0 · 0 (수 기준) · 0 · 0 · 0 (넓이 가중) / 결합 있는 면 0 개 N/A · N/A · N/A (수 기준) · N/A · N/A · N/A (넓이 가중) · 결합 없는 면 = 수 100 % · 넓이 100 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 0 (수 기준) · 0 (넓이 가중) / 결합 있는 면 N/A (수 기준) · N/A (넓이 가중) MPa
+one inner face, unbonded; bond only at the plate                         GO 2 ['wcheck_normal_na'] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 1 개 (결합 없는 면의 φ = 0) 0 · 0 · 0 (수 기준) · 0 · 0 · 0 (넓이 가중) / 결합 있는 면 0 개 N/A · N/A · N/A (수 기준) · N/A · N/A · N/A (넓이 가중) · 결합 없는 면 = 수 100 % · 넓이 100 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 0 (수 기준) · 0 (넓이 가중) / 결합 있는 면 N/A (수 기준) · N/A (넓이 가중) MPa
+all bonds gone at 2.5 (nothing alive)                                    GO 8 [] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 1 개 (결합 없는 면의 φ = 0) 0 · 0 · 0 (수 기준) · 0 · 0 · 0 (넓이 가중) / 결합 있는 면 0 개 N/A · N/A · N/A (수 기준) · N/A · N/A · N/A (넓이 가중) · 결합 없는 면 = 수 100 % · 넓이 100 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 0 (수 기준) · 0 (넓이 가중) / 결합 있는 면 N/A (수 기준) · N/A (넓이 가중) MPa
+equal phi from different radii and areas (0.1/0.1 and 0.2/0.4)           GO 8 [] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 1 개 (결합 없는 면의 φ = 0) 1.96 · 1.96 · 1.96 (수 기준) · 1.96 · 1.96 · 1.96 (넓이 가중) / 결합 있는 면 1 개 1.96 · 1.96 · 1.96 (수 기준) · 1.96 · 1.96 · 1.96 (넓이 가중) · 결합 없는 면 = 수 0 % · 넓이 0 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 165 (수 기준) · 165 (넓이 가중) / 결합 있는 면 165 (수 기준) · 165 (넓이 가중) MPa
+area 1e-30                                                               GO 8 [] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 1 개 (결합 없는 면의 φ = 0) 196000000000000000000000000000 · 196000000000000000000000000000 · 196000000000000000000000000000 (수 기준) · 196000000000000000000000000000 · 196000000000000000000000000000 · 196000000000000000000000000000 (넓이 가중) / 결합 있는 면 1 개 196000000000000000000000000000 · 196000000000000000000000000000 · 196000000000000000000000000000 (수 기준) · 196000000000000000000000000000 · 196000000000000000000000000000 · 196000000000000000000000000000 (넓이 가중) · 결합 없는 면 = 수 0 % · 넓이 0 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 16500000000000000000000000000000 (수 기준) · 16500000000000000000000000000000 (넓이 가중) / 결합 있는 면 16500000000000000000000000000000 (수 기준) · 16500000000000000000000000000000 (넓이 가중) MPa
+area 1e-290                                                              GO 0 ['input_defect'] · disagreements 0 []
+area 1e-300 (smallest number the module takes)                           GO 0 ['input_defect'] · disagreements 0 []
+area 1e300                                                               GO 0 ['input_defect'] · disagreements 0 []
+area 4e300 (their sum is above the largest number the module writes)     GO 0 ['input_defect'] · disagreements 0 []
+face number 10**18 (19 digits)                                           GO 0 ['input_defect', 'wcheck_tech_hold'] · disagreements 0 []
+face number 10**18 - 1 (18 digits)                                       GO 8 [] · disagreements 0 []
+       φ 의 p10 · 중앙 · p90 = 전 면 1 개 (결합 없는 면의 φ = 0) 0.654 · 0.654 · 0.654 (수 기준) · 0.654 · 0.654 · 0.654 (넓이 가중) / 결합 있는 면 1 개 0.654 · 0.654 · 0.654 (수 기준) · 0.654 · 0.654 · 0.654 (넓이 가중) · 결합 없는 면 = 수 0 % · 넓이 0 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 55.1 (수 기준) · 55.1 (넓이 가중) / 결합 있는 면 55.1 (수 기준) · 55.1 (넓이 가중) MPa
+bond number 2**63 (64-bit hash)                                          GO 0 ['input_defect', 'wcheck_tech_hold'] · disagreements 0 []
+particle number 10**18                                                   GO 0 ['input_defect', 'wcheck_tech_hold'] · disagreements 0 []
+
+######## q6_extras
+3.11.18 extras mixed 214 files ae0ff47d3055c093 inside 0397de6a29 5c8f723d15 | own 25 files 5761fbb6655bb0cb inside c58ad17eb5 c15954d263
+3.11.18 extras mixed 214 files ae0ff47d3055c093 inside 0397de6a29 5c8f723d15 | own 25 files 5761fbb6655bb0cb inside c58ad17eb5 c15954d263
+3.11.18 extras mixed 214 files ae0ff47d3055c093 inside 0397de6a29 5c8f723d15 | own 25 files 5761fbb6655bb0cb inside c58ad17eb5 c15954d263
+
+######## q2c_1
+{'same bytes': 287, 'not a pair of held cells': 13} pairs 287 61 s
+
+######## q2d
+packages 554 stopped {} neighbour bed changed its set of files 0 {}
+
+######## q3_0
+the module's own campaign: GO cells 72 disagreements 0 [] correctly rounded letters 2989 of 3240 3 s
+no GO: plain {'face_list_open'}
+no GO: all radii equal {'input_defect'}
+no GO: edges of the orientation bins {'face_list_open'}
+shape                              beds · GO cells · disagreements · letters correctly rounded / all · crashes
+plain                                12    80    0   3751 / 4224   0
+tiny and huge areas                  12    96    0   4273 / 4896   0
+very tiny areas                      12    96    0   4291 / 4848   0
+equal areas and radii                12    64    0   3057 / 3384   0
+all radii equal                      12    24    0   1074 / 1176   0
+no unbonded face                     12    88    0   3536 / 4560   0
+all faces unbonded                   12    84    0   4290 / 4290   0
+edges of the orientation bins        11    80    0   3503 / 3984   0
+many two- and three-bond faces       11    88    0   3422 / 4416   0
+wide radii                           11    88    0   3799 / 4392   0
+big cells                            11    88    0   10372 / 11712   0
+
+######## q3_101
+no GO: all radii equal {'input_defect'}
+no GO: all radii equal {'input_defect'}
+no GO: all radii equal {'input_defect'}
+shape                              beds · GO cells · disagreements · letters correctly rounded / all · crashes
+plain                                11    88    0   3883 / 4440   0
+tiny and huge areas                  11    88    0   3814 / 4464   0
+very tiny areas                      11    88    0   3890 / 4416   0
+equal areas and radii                11    48    0   2151 / 2472   0
+all radii equal                      11     8    0   357 / 408   0
+no unbonded face                     11    88    0   3703 / 4536   0
+all faces unbonded                   11    72    0   3534 / 3534   0
+edges of the orientation bins        11    88    0   3920 / 4560   0
+many two- and three-bond faces       11    88    0   3622 / 4584   0
+wide radii                           10    80    0   3582 / 4080   0
+big cells                            10    80    0   9832 / 11064   0
+
+######## q3_202
+no GO: all radii equal {'input_defect'}
+no GO: all radii equal {'input_defect'}
+no GO: all radii equal {'input_defect'}
+shape                              beds · GO cells · disagreements · letters correctly rounded / all · crashes
+plain                                11    88    0   4075 / 4584   0
+tiny and huge areas                  10    80    0   3474 / 3984   0
+very tiny areas                      10    80    0   3357 / 3888   0
+equal areas and radii                10    64    0   2919 / 3288   0
+all radii equal                      10    16    0   750 / 816   0
+no unbonded face                     10    80    0   3112 / 3960   0
+all faces unbonded                   10    69    0   3459 / 3459   0
+edges of the orientation bins        10    80    0   3662 / 4056   0
+many two- and three-bond faces       10    80    0   3270 / 4104   0
+wide radii                           10    80    0   3546 / 4056   0
+big cells                            10    80    0   9425 / 10800   0
+
+######## q3e
+points 120 faces 819 plate cells 44 smallest areas [1.0209676530523182e-06, 3.396089303292493e-05, 0.0001557423156565152] · tool's volume closure 0.0e+00
+bonds 311 · GO 8/8 · why [] · package 1.7 s · disagreements 0 [] · letters correctly rounded 18080/19656

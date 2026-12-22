@@ -1,0 +1,185 @@
+01 only the hold of 2.5 can be 'not compared' | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+01 a run given twice does not hold the bed | test_PA71_01_a_run_given_twice
+01 the own reasons of one of the two are taken over | test_PA71_01_a_run_given_twice
+01 no pair is looked at once the bed has a technical fault (as in v7.1) | test_PA71_01_a_run_given_twice
+01 a list with a wrong pair is compared | test_PA71_01_the_same_bad_list_in_every_run_does_not_stop_the_count
+01 an event before S3 is a break | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+01 half a step is a step | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+01 a hold that was not read is a defect | test_PA71_04_a_defect_of_the_input_holds_both_holds
+01 a source nobody knows was compared | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+02 only inside a bed | test_PA71_02_one_file_in_two_places
+02 the bed of the main arm is not held | test_PA71_01_all_pairs_of_a_small_set_of_defects
+02 internal runs count as well | test_PA71_02_one_file_in_two_places
+02 two missing fingerprints are the same | test_PA71_01_where_the_text_takes_a_run_out_of_the_pairs
+03 any number is a step | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+03 0 is no step | test_PA71_03_the_S3_step_is_a_whole_number
+04 the order of the records holds one cell (as in v7.1) | test_PA71_04_a_defect_of_the_input_holds_both_holds
+04 a text holds one cell | test_PA71_04_a_defect_of_the_input_holds_both_holds
+05 a held run is a partner (as in v7.1) | test_PA71_05_the_neighbours_say_nothing_about_a_held_run
+05 a reason at the other hold counts as well | test_PA71_05_a_pass_needs_a_partner_that_leaves
+06 17 digits | test_PA71_06_a_number_has_at_most_18_digits
+06 an area has to be of a real size | test_PA71_06_an_area_no_number_can_carry
+07 it does not hold the bed | test_PA71_01_all_pairs_of_a_small_set_of_defects
+07 the bond is not among the counted reasons | test_PA71_07_a_living_bond_that_is_not_in_the_dump
+08 a text is simply not read | test_PA71_04_a_defect_of_the_input_holds_both_holds
+08 1e-400 is not finite | test_PA71_08_text_that_is_not_a_number
+09 the particle tables are not compared (as in v7.1) | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+09 the records of the area tool are not compared | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 the comparison arm is left out: faces | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 the plate flag is not in the fingerprint | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 the order of the particles is in the fingerprint | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 the bonds of the comparison arm are not compared | test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm
+10 a bond may be written twice (as in v7.1) | test_PA71_10_a_bond_written_twice
+10 another spelling is another bond | test_PA71_10_a_bond_written_twice
+10 the comparison arm is not looked at | test_PA71_10_a_bond_written_twice
+10 the main arm need not have two radii | test_PA71_10_a_bond_written_twice
+11 those on a face without area are left out | test_PA71_11_bonds_without_a_face_are_named_on_every_file
+13 an empty row of a dead bond is in the dump (as in v7.1) | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+13 an empty row of a bond nobody made is not there | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+13 p_vir has to be there before the band as well (as in v7.1) | test_PA71_13_p_vir_is_read_inside_the_window_only
+13 only Python's own true and false (as in v7.1) | test_PA71_13_the_flags_of_the_area_tool
+01 a dump that could not be compared holds nothing | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+01 a run given twice is taken out of the bed (as in v7.1) | test_PA71_01_a_run_given_twice
+01 the reasons of the bed are not listed for a run given twice | test_PA71_01_a_run_given_twice
+01 numbers that are not finite count only in a dump with a fingerprint | test_PA71_01_where_the_text_takes_a_run_out_of_the_pairs
+01 an event of another form is a break all the same (as in v7.1) | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+01 the first of two breaks of one bond counts | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+01 malformed rows count only in a usable dump | test_PA71_04_a_defect_of_the_input_holds_both_holds
+01 where the hold ends is not known, and the dump is judged all the same | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+02 nobody looks (as in v7.1) | test_PA71_01_all_pairs_of_a_small_set_of_defects
+02 the S3 dumps are not looked at | test_PA71_02_one_file_in_two_places
+02 a second S3 dump holds nothing by itself | test_PA71_02_one_file_in_two_places
+02 runs without any bond count as well | test_PA71_02_one_file_in_two_places
+03 it is not looked at | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+03 True is a step | test_PA71_03_the_S3_step_is_a_whole_number
+04 an unknown word holds one cell (as in v7.1) | test_PA71_04_a_defect_of_the_input_holds_both_holds
+04 a number that is not finite holds one cell of the comparison arm | test_PA71_04_a_defect_of_the_input_holds_both_holds
+04 a short row holds one cell | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+05 one of the two without a reason is enough | test_PA71_05_the_neighbours_say_nothing_about_a_held_run
+06 a number of any size (as in v7.1) | test_PA71_06_a_number_has_at_most_18_digits
+06 an area of any size (as in v7.1) | test_PA71_06_an_area_no_number_can_carry
+07 not in the dump = not read (as in v7.1) | test_PA71_07_a_living_bond_that_is_not_in_the_dump
+07 a dead bond in the dump does not hold the bed | test_PA71_07_events_and_dump_have_to_agree
+08 a text is a number that is not finite (as in v7.1) | test_PA71_04_a_defect_of_the_input_holds_both_holds
+08 1e400 is a text | test_PA71_08_text_that_is_not_a_number
+08 rows of bonds nobody made are not read | test_PA71_08_text_that_is_not_a_number
+09 the face lists are not compared (as in v7.1) | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 the comparison arm is left out: particles | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+09 the comparison arm is left out: records | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 the radius is not in the fingerprint | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 a missing record is another record | test_PA71_09_the_runs_of_a_bed_have_one_bed
+09 only their numbers are compared | test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm
+10 a pair has one bond | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+10 the literal rule for the comparison arm too | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+10 alone it is let through | test_PA71_10_the_comparison_arm_has_one_radius
+11 no word about bonds without a face | test_PA71_11_bonds_without_a_face_are_named_on_every_file
+12 the order in which the runs came | test_PA71_12_the_order_of_the_runs_says_nothing
+13 a dead bond with one number left is empty | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+13 the inside table does not say what left (as in v7.1) | test_PA71_13_the_inside_table_has_what_left
+13 an unread p_vir inside the window breaks off | test_PA71_13_p_vir_is_read_inside_the_window_only
+13 an array of flags is a flag | test_PA71_13_the_flags_of_the_area_tool
+C101 one missing bond makes the component na (as in v7) | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+C101 the scale is taken from the inner bonds that could be read | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+C101 exactly the allowance counts as an excess | test_V71C101_an_excess_is_an_excess_whatever_else_is_missing
+C101 nothing beyond the allowance, a bond missing: pass | test_V71C101_an_excess_is_an_excess_whatever_else_is_missing
+C101 only inner bonds are looked at for the difference | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+C101 a run without one normal force is not looked at | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+C101 a dump with an unknown bond is not looked at | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+C101 a run without one normal force counts as a partner | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+C303 a failure keeps the words of a pass | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+C303 the cells of a failing bed keep their own words | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+C303 only what exceeded is named | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+C102 one decimal (as in v7) | test_V71C102_a_small_share_is_not_written_as_nothing
+C102 rounded twice | test_V71C102_a_small_share_is_not_written_as_nothing
+C102 through a double | test_V71C102_a_small_share_is_not_written_as_nothing
+C102 ties away from zero | test_V71C102_a_small_share_is_not_written_as_nothing
+C102 nearly all is written as 100 % | test_V71C102_a_small_share_is_not_written_as_nothing
+C102 two digits | test_V71C102_a_small_share_is_not_written_as_nothing
+C102 trailing zeros dropped | test_V71C102_a_small_share_is_not_written_as_nothing
+C102 the area share uses the number of faces | test_V71C102_the_sentence_of_the_bed_with_a_sliver_of_an_unbonded_face
+C103 the counts leave with the verdict list (as in v7) | test_V71C103_the_verdict_list_has_reasons_and_no_counts
+C103 the counts stand in the reasons | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+C103 the number of bonds of the list leaves | test_V71C103_the_verdict_list_has_reasons_and_no_counts
+C103 the counts are lost inside as well | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+C201 empty = no bond on a face | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+C201 bonds on a face = all bonds | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+C201 a pair without area counts as a face | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+C202 the start is not looked at (as in v7) | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+C202 one missing record is let through | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+C202 the record 100 steps after the start is refused | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+C202 only the 2.5 hold has a start | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+C202 the 3.0 stage is counted from the end of S3 | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+C203 closed cells are enough (as in v7) | test_V71A203_three_ways_to_spoil_a_copy
+C203 a list without a record of the original is let through | test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count
+C203 the module fills the record in from the list it was given | test_V71A203_three_ways_to_spoil_a_copy
+C203 only the number of faces is compared | test_V71A203_three_ways_to_spoil_a_copy
+C203 only the fingerprint is compared | test_V71A203_three_ways_to_spoil_a_copy
+C203 the fingerprint is of the numbers of the faces only | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+C203 the fingerprint depends on the order of the list | test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count
+C203 the reader does not compare the number of faces | test_V71A203_three_ways_to_spoil_a_copy
+C204 a sum of doubles over a double (as in v7) | test_V71C204_the_cut_share_is_never_above_one
+C204 the two columns differ where nothing was cut | test_V71C204_the_cut_share_is_never_above_one
+C204 the uncut share is cut too | test_V71C204_the_cut_share_is_never_above_one
+C204 phi itself is cut | test_V71A204_the_sentences_carry_the_two_conditions
+A201 the same bond id twice builds a table (as in v7) | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+A201 a bond id of -1 or 0 is an id | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+A201 True is an id | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+A201 the id of a face is not looked at | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+A201 the id of a particle is not looked at | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+A201 a name that is no text stops everything | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+A202 the setup of the comparison arm is not looked at (as in v7) | test_V71A202_the_setup_of_the_comparison_arm
+A202 only its form is looked at | test_V71A202_the_setup_of_the_comparison_arm
+A202 the comparison arm needs the dt of the main arm | test_V71A202_the_setup_of_the_comparison_arm
+A202 its setup holds the main arm too | test_V71A202_the_setup_of_the_comparison_arm
+A202 True processes | test_V71A202_the_setup_of_the_comparison_arm
+A202 whole numbers of numpy are refused | test_V71A202_the_setup_of_the_comparison_arm
+A203 a negative number of broken bonds is read | test_V71A203_three_ways_to_spoil_a_copy
+A203 signs, blanks and other digits are read | test_V71A203_three_ways_to_spoil_a_copy
+A203 a normal of any length is read | test_V71A203_three_ways_to_spoil_a_copy
+A203 lines of two cells are read | test_V71A203_three_ways_to_spoil_a_copy
+A203 one bond on two faces is read | test_V71A203_three_ways_to_spoil_a_copy
+A203 a header without lines is read | test_V71A203_three_ways_to_spoil_a_copy
+A203 i > j is read | test_V71A203_three_ways_to_spoil_a_copy
+A204 no word about the repulsion | test_V71A204_the_sentences_carry_the_two_conditions
+A204 only pure_bond_network gets the word | test_V71A204_the_sentences_carry_the_two_conditions
+A204 the word also where nothing was left out | test_V71A204_the_sentences_carry_the_two_conditions
+A204 no word about wide faces | test_V71A204_the_sentences_carry_the_two_conditions
+A204 wide faces are counted among the inner faces only | test_V71A204_the_sentences_carry_the_two_conditions
+A301 minus zero stays | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+A301 a tiny double passes where its text does not | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+A301 N/A is followed by % | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+A301 the label does not say that it speaks of the run | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+a sum of doubles with the built-in sum | test_V71_no_float_goes_through_the_built_in_sum
+P_op of the two holds swapped (2.5 <-> 3.0) | test_G1_settling
+face copy: seed and P_fab swapped | test_PA10_every_column_of_every_file_is_what_the_text_says
+table: seed and P_fab swapped | test_PA02_the_sentence_has_both_rows_and_both_weights
+table: W_Jm2 always 0.56 | test_PA02_the_sentence_has_both_rows_and_both_weights
+n_face_phi_gt1 counts phi <= 1 | test_PA10_every_column_of_every_file_is_what_the_text_says
+n_face_multi_bond counts <= 1 bond | test_PA10_every_column_of_every_file_is_what_the_text_says
+n_face_bonded always 0 | test_PA10_every_column_of_every_file_is_what_the_text_says
+q_flags always empty | test_PA10_every_column_of_every_file_is_what_the_text_says
+comparison arm is never handed over | test_PA02_every_sentence_says_what_its_table_says
+a clean run with nothing excluded is refused | test_G6_a_run_with_nothing_to_exclude
+bond list digest depends on bond order | test_PA16_one_number_has_one_text
+orientation edge 0.8652 instead of 0.866 | test_orientation_edges_are_the_written_numbers
+orientation edge 0.4995 instead of 0.5 | test_orientation_edges_are_the_written_numbers
+same bond id on two faces accepted | test_refuses_records_that_do_not_fit
+tie at a bin edge goes down | test_PA12_edges_of_the_rule
+2 % limit strict (<) | test_PA03_every_bad_radius_is_counted_in_any_order
+na_reason dropped from the table | test_C106_PA09_the_inside_table_keeps_both_pairs
+reader does not check the header | test_PA07_the_reader_misses_no_line
+boundary faces counted as inner in ub (row says boundary_row) | test_PA10_every_column_of_every_file_is_what_the_text_says
+phi_area_total from req radius | test_PA10_every_column_of_every_file_is_what_the_text_says
+sigma quantiles named wrongly (phi values under sigma) | test_PA02_the_sentence_has_both_rows_and_both_weights
+P_fab blank allowed | test_A101_every_required_column_and_the_sentence
+GO accepted when settled = prior_hold_unsettled | test_G1_settling
+GO accepted when force sign test = fail | test_G2_force_source_and_dumps
+GO accepted for D2 and aux_zeta0 | test_nothing_is_dropped_without_a_reason
+unknown W-check word accepted | test_C104_normal_only_needs_a_normal_that_was_compared
+n_excluded_source blank/other accepted | test_G6_exclusions_and_survivors
+01 an event before S3 is a break (as in v7.1) | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+01 an event of another form is no defect | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+01 the first of two breaks of one bond counts (as in v7.1) | test_PA71_01_one_break_reported_twice
+01 a break reported twice is no break | test_PA71_01_one_break_reported_twice
+01 a break reported twice is no defect | test_PA71_01_one_break_reported_twice
+01 two inputs of one run are a pair | test_PA71_01_a_run_given_twice

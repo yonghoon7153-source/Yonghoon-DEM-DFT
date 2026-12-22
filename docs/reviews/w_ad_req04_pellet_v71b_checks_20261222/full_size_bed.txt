@@ -1,0 +1,4 @@
+Python 3.11.18: 15878 faces, 10432 bonds | 8 cells GO in 58.8 s, peak 431 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a
+(before the fixes: the same sha256 of all files, ../w_ad_req04_pellet_v71_checks_20261222/full_size_bed_v71.txt)
