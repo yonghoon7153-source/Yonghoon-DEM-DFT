@@ -1,0 +1,100 @@
+{
+  "exit_newline_ip": {
+    "coll_rc": 0,
+    "fmt_empty": true,
+    "push_rc": 0,
+    "pushed_collect_lines": [
+      "JOB=510111 gbrlx111 · 회수 2026-12-21T11:48:44Z",
+      "RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)",
+      "DONE=RC=0 WALL_S=42",
+      "STOPPED=없음",
+      "SEAL=SHA256SUMS sha256 42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2 · sha256sum -c 통과",
+      "PP_LOCAL=ok (회수 시각의 참고 기록 — 실행 당시 증거 아님 · 잡 폴더 pseudo_local · PSEUDO_SHA256)",
+      "PP_SOURCE=가리기 전 확인 · PP 줄 8 개 = 잡 폴더 실제 경로/pseudo_local · 원소별 파일 = 입력 ATOMIC_SPECIES · PSEUDO_SHA256 목록",
+      "BOUND=2 (영수증 2 · 사후 검사 0 · 가리기 전 결속 확인 · redaction_proof.txt 2 줄 = 가림이 바꾼 출력 · 안 바뀐 출력은 OUT_SHA256 직접 일치)",
+      "TAINTED=없음",
+      "EXIT_LEFT=x",
+      "[192].0.2.8",
+      "",
+      "> [192]: https:/example.invalid",
+      ".EXIT ",
+      "SKIPPED= > [192]: https:(d) [192].0.2.8 pseudo_local(d) x "
+    ],
+    "coll_tail": [
+      "  커밋 4720db3e6786250b400a4fdfdf42fa658cb10de2 · 로컬 ref refs/gbrlx/collect/gbrlx111_510111",
+      "  회수 폴더 db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_510111 · 파일 17 개 · 합 57079 B",
+      "  내용 지문 (git ls-tree -r --full-tree <커밋> -- <회수 폴더> | sha256sum) 632123747b0f498dbbe9acc331a675bd3c1757d41925e8f46f9c31cc96f5aca7",
+      "  push 블록 셋째 줄: N=gbrlx111; J=510111; D=632123747b0f498dbbe9acc331a675bd3c1757d41925e8f46f9c31cc96f5aca7",
+      "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+      "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=632123747b0f498dbbe9acc331a675bd3c1757d41925e8f46f9c31cc96f5aca7 서식 0 줄' 이라고 알려 주세요"
+    ]
+  },
+  "exit_newline_user": {
+    "coll_rc": 0,
+    "fmt_empty": true,
+    "push_rc": 0,
+    "pushed_collect_lines": [
+      "JOB=510111 gbrlx111 · 회수 2026-12-21T11:48:45Z",
+      "RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)",
+      "DONE=RC=0 WALL_S=42",
+      "STOPPED=없음",
+      "SEAL=SHA256SUMS sha256 42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2 · sha256sum -c 통과",
+      "PP_LOCAL=ok (회수 시각의 참고 기록 — 실행 당시 증거 아님 · 잡 폴더 pseudo_local · PSEUDO_SHA256)",
+      "PP_SOURCE=가리기 전 확인 · PP 줄 8 개 = 잡 폴더 실제 경로/pseudo_local · 원소별 파일 = 입력 ATOMIC_SPECIES · PSEUDO_SHA256 목록",
+      "BOUND=2 (영수증 2 · 사후 검사 0 · 가리기 전 결속 확인 · redaction_proof.txt 2 줄 = 가림이 바꾼 출력 · 안 바뀐 출력은 OUT_SHA256 직접 일치)",
+      "TAINTED=없음",
+      "EXIT_LEFT=x",
+      "[al]ice",
+      "",
+      "> [al]: https:/example.invalid",
+      ".EXIT ",
+      "SKIPPED= > [al]: https:(d) [al]ice pseudo_local(d) x "
+    ],
+    "coll_tail": [
+      "  커밋 af1e352a33f0ec84546ed940b19fc78ea1a81c03 · 로컬 ref refs/gbrlx/collect/gbrlx111_510111",
+      "  회수 폴더 db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_510111 · 파일 17 개 · 합 57069 B",
+      "  내용 지문 (git ls-tree -r --full-tree <커밋> -- <회수 폴더> | sha256sum) bbf2d1a49dad9e8069e265b8ab6c0aff3169ae46c879fc20030c84d6dcfdc12b",
+      "  push 블록 셋째 줄: N=gbrlx111; J=510111; D=bbf2d1a49dad9e8069e265b8ab6c0aff3169ae46c879fc20030c84d6dcfdc12b",
+      "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+      "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=bbf2d1a49dad9e8069e265b8ab6c0aff3169ae46c879fc20030c84d6dcfdc12b 서식 0 줄' 이라고 알려 주세요"
+    ]
+  },
+  "subdir_exit_newline_ip": {
+    "coll_rc": 0,
+    "fmt_empty": true,
+    "push_rc": 0,
+    "pushed_collect_lines": [
+      "JOB=510111 gbrlx111 · 회수 2026-12-21T11:48:45Z",
+      "RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)",
+      "DONE=RC=0 WALL_S=42",
+      "STOPPED=없음",
+      "SEAL=SHA256SUMS sha256 42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2 · sha256sum -c 통과",
+      "PP_LOCAL=ok (회수 시각의 참고 기록 — 실행 당시 증거 아님 · 잡 폴더 pseudo_local · PSEUDO_SHA256)",
+      "PP_SOURCE=가리기 전 확인 · PP 줄 8 개 = 잡 폴더 실제 경로/pseudo_local · 원소별 파일 = 입력 ATOMIC_SPECIES · PSEUDO_SHA256 목록",
+      "BOUND=2 (영수증 2 · 사후 검사 0 · 가리기 전 결속 확인 · redaction_proof.txt 2 줄 = 가림이 바꾼 출력 · 안 바뀐 출력은 OUT_SHA256 직접 일치)",
+      "TAINTED=없음",
+      "EXIT_LEFT=없음",
+      "SKIPPED=pseudo_local(d) sub_dir(d) "
+    ],
+    "coll_tail": [
+      "  커밋 9b62f8ab78937d3ffcd02cbfff1a9ff2543cbda6 · 로컬 ref refs/gbrlx/collect/gbrlx111_510111",
+      "  회수 폴더 db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_510111 · 파일 17 개 · 합 57009 B",
+      "  내용 지문 (git ls-tree -r --full-tree <커밋> -- <회수 폴더> | sha256sum) cb13508d66cb9391542bd797facaf1042ae4bdc4ea2f743c2d5c460912a2eb5e",
+      "  push 블록 셋째 줄: N=gbrlx111; J=510111; D=cb13508d66cb9391542bd797facaf1042ae4bdc4ea2f743c2d5c460912a2eb5e",
+      "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+      "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=cb13508d66cb9391542bd797facaf1042ae4bdc4ea2f743c2d5c460912a2eb5e 서식 0 줄' 이라고 알려 주세요"
+    ]
+  },
+  "fbad_l1106_clean": {
+    "control_no_fbad_rc": 1,
+    "control_no_fbad_out": "⛔ 계정 이름이 남았다 (파일:줄 note.txt:2(서식 벗김))\n⛔ 호스트 이름이 남았다 (파일:줄 note.txt:2(서식 벗김))\n⛔ IP 주소 꼴이 있다 (파일:줄 note.txt:2(서식 벗김))\n⚠ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식 (정보 — 서식 목록에 넣음 · 사람이 본다) (파일:줄 note.txt:2)",
+    "with_single_cr_rc": 0,
+    "with_single_cr_out": "⚠ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식 (정보 — 서식 목록에 넣음 · 사람이 본다) (파일:줄 note.txt:2)\n⚠ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (정보 — 서식 목록에 넣음 · 그 파일은 서식 벗긴 검사본을 안 만든다) (파일:줄 note.txt:1)",
+    "with_205_cr_and_3_early_guards": {
+      "check_rc": 0,
+      "check_out": "⚠ 서식이 주소 꼴 · 이름 조각에 닿아 있다 — 다 못 푸는 서식 (정보 — 서식 목록에 넣음 · 사람이 본다) (파일:줄 note.txt:1 note.txt:2 note.txt:3)\n⚠ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (정보 — 서식 목록에 넣음 · 그 파일은 서식 벗긴 검사본을 안 만든다) (파일:줄 note.txt:1 note.txt:2 note.txt:3)",
+      "line_206_in_check_out": false,
+      "line_206_in_fmt_txt": true
+    }
+  }
+}

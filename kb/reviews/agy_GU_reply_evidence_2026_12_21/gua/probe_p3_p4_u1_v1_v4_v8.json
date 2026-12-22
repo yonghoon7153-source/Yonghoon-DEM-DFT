@@ -1,0 +1,359 @@
+{
+  "P3_U1": {
+    "find_partial_rc1": {
+      "rc": 1,
+      "out_tail": [
+        "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 · 목록 (끝 코드) = 스냅숏 · 가린 사본 (일대일) (아니면 멈춤 · 회수 안 함)",
+        "⛔ 영수증 · 사후 검사 목록을 못 읽었다 (find · sort 끝 코드) — 회수 안 함",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "find_partial_rc0_caught_by_one": {
+      "rc": 1,
+      "out_tail": [
+        "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 · 목록 (끝 코드) = 스냅숏 · 가린 사본 (일대일) (아니면 멈춤 · 회수 안 함)",
+        "⛔ 영수증 · 사후 검사가 결속 목록 · 스냅숏 · 가린 사본에서 일대일이 아니다 (결속 1 · 목록 1 · 스냅숏 2 · 가린 사본 2) — 회수 안 함 (목록을 못 읽었거나 빠지거나 겹침 · 이 세션에 붙여 주세요)",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "find_missing_nul_caught_by_one": {
+      "rc": 1,
+      "out_tail": [
+        "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 · 목록 (끝 코드) = 스냅숏 · 가린 사본 (일대일) (아니면 멈춤 · 회수 안 함)",
+        "⛔ 영수증 · 사후 검사가 결속 목록 · 스냅숏 · 가린 사본에서 일대일이 아니다 (결속 1 · 목록 1 · 스냅숏 2 · 가린 사본 2) — 회수 안 함 (목록을 못 읽었거나 빠지거나 겹침 · 이 세션에 붙여 주세요)",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "missing_out": {
+      "rc": 1,
+      "out_tail": [
+        "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 · 목록 (끝 코드) = 스냅숏 · 가린 사본 (일대일) (아니면 멈춤 · 회수 안 함)",
+        "⛔ 02_rigid_d10p00.receipt — 02_rigid_d10p00.in 또는 02_rigid_d10p00.out 이 없다 (결속을 못 세운다 · 회수 안 함)",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "weird_space_receipt": {
+      "rc": 1,
+      "out_tail": [
+        "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 · 목록 (끝 코드) = 스냅숏 · 가린 사본 (일대일) (아니면 멈춤 · 회수 안 함)",
+        "⛔ bad name.receipt — bad name.in 또는 bad name.out 이 없다 (결속을 못 세운다 · 회수 안 함)",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "dot_receipt": {
+      "rc": 1,
+      "out_tail": [
+        "== ③ 가리기 전 결속 — 영수증 · 사후 검사마다 STEP · RC · 입력 · PP 목록 · 출력 · 런타임 sha256 이 스냅숏 파일과 같은가 · 목록 (끝 코드) = 스냅숏 · 가린 사본 (일대일) (아니면 멈춤 · 회수 안 함)",
+        "⛔ .receipt 가 가리기 전 잡 폴더 파일과 안 묶인다 (다른 줄: ) — 회수 안 함 · 이 세션에 붙여 주세요",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "symlink_receipt_in_jd": {
+      "rc": 0,
+      "out_tail": [
+        "  push 블록 셋째 줄: N=gbrlx111; J=510111; D=dafcc3b1fbdb068102fad857a957995fbe4bc1f2dcac3e81ee730f4136df8186",
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=dafcc3b1fbdb068102fad857a957995fbe4bc1f2dcac3e81ee730f4136df8186 서식 0 줄' 이라고 알려 주세요"
+      ]
+    },
+    "subdir_named_receipt": {
+      "rc": 0,
+      "out_tail": [
+        "  push 블록 셋째 줄: N=gbrlx111; J=510111; D=f0cd243f283874c849e64cc950230300975c1fc39279bfabf304d3088f565593",
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=f0cd243f283874c849e64cc950230300975c1fc39279bfabf304d3088f565593 서식 0 줄' 이라고 알려 주세요"
+      ]
+    },
+    "rd_one_unit": {
+      "g_missing_rc": 3,
+      "g_symlink_rc": 3,
+      "dup_in_rl_bound_rc": 3
+    }
+  },
+  "P4_V1": {
+    "v1_mixed_one_changed_one_unchanged": {
+      "coll_rc": 0,
+      "push_rc": 0,
+      "has_proof_file": true,
+      "proof_lines": [
+        "SCHEMA=gb_relax redaction-proof v1",
+        "JOB=510111 gbrlx111",
+        "BOUND 01_rigid_d08p00.receipt OUT_SHA256 01_rigid_d08p00.out raw=c44e9e48158a936c64fc0df58a088737be112964781269e7acce908d686b35f9 red=8a28355725770a56ad2d7220f1ba6c0b29755704f81d34ded21f4a9fcc7a4250"
+      ],
+      "reader_check_redaction_folder": [
+        [
+          "01_rigid_d08p00.receipt",
+          "가림 증명"
+        ],
+        [
+          "02_rigid_d10p00.postcheck",
+          "직접 일치"
+        ]
+      ]
+    },
+    "v1_zero_changed_early_crash": {
+      "coll_rc": 0,
+      "push_rc": 0,
+      "has_proof_file": false,
+      "proof_lines": [],
+      "reader_check_redaction_folder": [
+        [
+          "01_rigid_d08p00.receipt",
+          "직접 일치"
+        ],
+        [
+          "02_rigid_d10p00.postcheck",
+          "직접 일치"
+        ]
+      ]
+    },
+    "v1_zero_receipts_immediate_crash": {
+      "coll_rc": 0,
+      "push_rc": 0,
+      "has_proof_file": false,
+      "proof_lines": [],
+      "reader_check_redaction_folder": []
+    }
+  },
+  "P4_V4": {
+    "readonly_GLOBIGNORE_nonempty": {
+      "coll_rc": 1,
+      "coll_err": "",
+      "coll_tail": [
+        "⛔ 부른 셸의 GLOBIGNORE 를 못 풀었다 (읽기 전용) — 새 셸에서 다시",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ],
+      "push_rc": 1,
+      "push_err": "",
+      "push_tail": [
+        "⛔ 부른 셸의 GLOBIGNORE 를 못 풀었다 (읽기 전용) — 새 셸에서 다시",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+      ]
+    },
+    "readonly_GLOBIGNORE_empty": {
+      "coll_rc": 1,
+      "coll_err": "",
+      "coll_tail": [
+        "⛔ 부른 셸의 GLOBIGNORE 를 못 풀었다 (읽기 전용) — 새 셸에서 다시",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ],
+      "push_rc": 1,
+      "push_err": "",
+      "push_tail": [
+        "⛔ 부른 셸의 GLOBIGNORE 를 못 풀었다 (읽기 전용) — 새 셸에서 다시",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+      ]
+    },
+    "writable_GLOBIGNORE": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=ffb0451b3a94b70b4ddf28681a95fdd5ff4123a8d441cf3afcb7096c1615fd93 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_writable_GLOBIGNORE__o47_y71/origin.git\n   ce6b032..78003df  78003dfceea54dfef63b7b55c09c5317ae28f3ee -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (78003dfceea54dfef63b7b55c09c5317ae28f3ee · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "set_e": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=caeeca869f06d973565f465842b7871b0f207916e7c781ddd7bd4a91a04c2198 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_set_e_c1fa564n/origin.git\n   efb55af..6c8f0a2  6c8f0a2624511179653e0d83b7c1b937a5befa4b -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (6c8f0a2624511179653e0d83b7c1b937a5befa4b · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "set_u": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=7bd626f8c50767f35d7e0bdfef023be3fa85d4b5b4a82b1cd35646c9550f0bed 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_set_u_0o5rms_u/origin.git\n   83340c4..9d8e689  9d8e689f47c539a925cffccde1d49237a5f217d5 -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (9d8e689f47c539a925cffccde1d49237a5f217d5 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "set_o_pipefail": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=374512d3847545081fb196ff9d4bbdc923f791b65c7a2f18bfef38bbaec10560 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_set_o_pipefail_8l_3rjn5/origin.git\n   52f1ce3..b4bf05f  b4bf05f52a625f9f87e2a3560ee33c74a0950785 -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (b4bf05f52a625f9f87e2a3560ee33c74a0950785 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "set_euo_pipefail": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=c135501993436971909c0209d3b5257a23f738aad004b43c4af5cd489189293c 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_set_euo_pipefail_w72jr9bv/origin.git\n   2774cc0..9748784  974878493ef484351a8776719338f7c058e6ea1b -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (974878493ef484351a8776719338f7c058e6ea1b · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "set_C_noclobber": {
+      "coll_rc": 1,
+      "coll_err": "bash: line 875: /tmp/tmp.jGl7vcpy8Z/want: cannot overwrite existing file",
+      "coll_tail": [
+        "⛔ 02_rigid_d10p00.receipt 가 가리기 전 잡 폴더 파일과 안 묶인다 (다른 줄: STEP IN_SHA256 ) — 회수 안 함 · 이 세션에 붙여 주세요",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ],
+      "push_rc": 1,
+      "push_err": "environment: line 7: /tmp/tmp.b4vhhQwbgC/dt: cannot overwrite existing file",
+      "push_tail": [
+        "⛔ 커밋 4e63c63a7a1d 이 회수 꼴이 아니다 (부모 2b3fe79e9425 하나 · 메시지 · 작성자 · 커미터 = ibb · 부모에 회수 폴더 없음 · 바뀐 것 = 회수 폴더에 더한 파일만 · 회수 폴더 = 내용 지문 D 의 목록) — push 안 함",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+      ]
+    },
+    "shopt_all_dangerous": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=9abaa686d32677a3da681865f1dbf092bd9bdd03e4aabdb08f464898a30669a1 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_shopt_all_dangerous_56z4o0fr/origin.git\n   9aaccb3..8f536e1  8f536e1410c4cddd7c835cd875e74bff56829aa5 -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (8f536e1410c4cddd7c835cd875e74bff56829aa5 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "IFS_colon": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=3a940c52d7a880f3b897dab6b7f6ff5490e9b5f14c42d323923434b55018dc75 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_IFS_colon__qa7226u/origin.git\n   5ae6268..0bb350e  0bb350e7063d74800bcab43459b6cde66ab8f224 -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (0bb350e7063d74800bcab43459b6cde66ab8f224 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "set_f_noglob": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=f87edb533bf588cf75dcb55cdb1cc380f85cbb8b09fe9b3153916a3069d614d4 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_set_f_noglob_qzt7otkh/origin.git\n   e8b3701..8c709c5  8c709c5eee84fbfb9d3aca084e98f05cea04b748 -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (8c709c5eee84fbfb9d3aca084e98f05cea04b748 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "combined_euo_shopt_IFS": {
+      "coll_rc": 0,
+      "coll_err": "",
+      "coll_tail": [
+        "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+        "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=6ba01b71451a51242d3871dcc7da4db37320c7a28db6e5e5b57126bfbb2d9747 서식 0 줄' 이라고 알려 주세요"
+      ],
+      "push_rc": 0,
+      "push_err": "To /tmp/gup4_v4p_combined_euo_shopt_IFS_p1e3cwbn/origin.git\n   cfee5f0..c610ca4  c610ca4cc02f329ccab4def27d3ac8a6182f233e -> claude/evac-2026-12-16",
+      "push_tail": [
+        "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+        "✅ 회수 push 끝 (c610ca4cc02f329ccab4def27d3ac8a6182f233e · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+      ]
+    },
+    "nocasematch_uppercase_N_L443": {
+      "coll_rc": 0,
+      "coll_created_uppercase_ref": true,
+      "push_rc": 1,
+      "push_tail": [
+        "⛔ 잡 이름 'GBRLX111' 은 이 블록 대상이 아니다 (gbrlx111 · gbrlx110 · gbrlx010r1 만)",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/GBRLX111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+      ]
+    }
+  },
+  "P4_V8": {
+    "proof_dup_receipt": [
+      3,
+      "⛔ 결속 목록에 같은 영수증이 둘이거나 영수증 · 사후 검사 줄기 ≠ 출력 줄기 (01_a.receipt) — 회수 안 함"
+    ],
+    "proof_stem_mismatch": [
+      3,
+      "⛔ 결속 목록에 같은 영수증이 둘이거나 영수증 · 사후 검사 줄기 ≠ 출력 줄기 (01_a.receipt) — 회수 안 함"
+    ],
+    "proof_leading_dash": [
+      3,
+      "⛔ 결속 목록 줄 꼴이 틀렸다 — 회수 안 함 (가린 회수 증명을 못 세운다)"
+    ],
+    "proof_leading_dot": [
+      3,
+      "⛔ 결속 목록 줄 꼴이 틀렸다 — 회수 안 함 (가린 회수 증명을 못 세운다)"
+    ],
+    "proof_spurious_file_when_0_changed": [
+      3,
+      "⛔ 가림이 바꾼 출력이 없는데 가린 회수 증명이 있다 — 회수 안 함"
+    ],
+    "NAMEOK_-note.txt": {
+      "rc": 1,
+      "out_tail": [
+        "  뺀 것 (d = 폴더): pseudo_local(d) ",
+        "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' · '.' 아님) 이 아니다 — 판독이 거부한다 (회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 -note.txt(파일 이름))",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "NAMEOK_.hidden": {
+      "rc": 1,
+      "out_tail": [
+        "  뺀 것 (d = 폴더): pseudo_local(d) ",
+        "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' · '.' 아님) 이 아니다 — 판독이 거부한다 (회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 .hidden(파일 이름))",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "NAMEOK_.env": {
+      "rc": 1,
+      "out_tail": [
+        "  뺀 것 (d = 폴더): pseudo_local(d) ",
+        "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' · '.' 아님) 이 아니다 — 판독이 거부한다 (회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 .env(파일 이름))",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "NAMEOK_.git": {
+      "rc": 1,
+      "out_tail": [
+        "  뺀 것 (d = 폴더): pseudo_local(d) ",
+        "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' · '.' 아님) 이 아니다 — 판독이 거부한다 (회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 .git(파일 이름))",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    },
+    "NAMEOK_notes(1).log": {
+      "rc": 1,
+      "out_tail": [
+        "  뺀 것 (d = 폴더): pseudo_local(d) ",
+        "⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' · '.' 아님) 이 아니다 — 판독이 거부한다 (회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 notes(1).log(파일 이름))",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+## (1) 회수한 QE 폴더 파일 135 · 확장자: out 33 · txt 27 · err 19 · in 19 · log 9 · SHA256SUMS 8 · json 7 · RAW_SHA256SUMS 6 · csv 6 · PSEUDO_SHA256 1
+- 화면이 서식으로 그리는 확장자 (md · markdown · html · htm · svg · rst · ipynb · adoc): 0
+## (2) GitHub 파일 화면 (contents API 의 HTML)
+- chain.log: 종료 0 · <pre> 1 · 표 줄 <tr> 0 · 마크다운이 만든 태그 (p · h · li · strong · em · blockquote) 0
+- node.txt: 종료 0 · <pre> 1 · 표 줄 <tr> 0 · 마크다운이 만든 태그 (p · h · li · strong · em · blockquote) 0
+- manifest.json: 종료 0 · <pre> 1 · 표 줄 <tr> 0 · 마크다운이 만든 태그 (p · h · li · strong · em · blockquote) 0
+- 01_d00p00.out: 종료 0 · <pre> 1 · 표 줄 <tr> 0 · 마크다운이 만든 태그 (p · h · li · strong · em · blockquote) 0
+- README.md: 종료 0 · <pre> 2 · 표 줄 <tr> 22 · 마크다운이 만든 태그 (p · h · li · strong · em · blockquote) 91
+## (3) 웹앱 /api/file
+- chain.log: 상태 200 · application/octet-stream · nosniff True
+- node.txt: 상태 200 · text/plain; charset=utf-8 · nosniff True
+- manifest.json: 상태 200 · application/json · nosniff True
+- 01_d00p00.out: 상태 200 · application/octet-stream · nosniff True

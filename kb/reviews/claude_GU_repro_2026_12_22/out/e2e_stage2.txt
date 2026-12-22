@@ -1,0 +1,14 @@
+x01 | 대조 (손 안 댐) | 회수 끝 (목록 10 줄) | push 됨
+x02 | 회수 블록만 — origin 이 그대로인가 | 회수 끝 (목록 10 줄) | 회수 뒤 origin 의 ref 목록 그대로 (보낸 것 없음) · 자 확인: push 블록 뒤에는 바뀜
+x41 | P1-4 ① .EXIT 이름에 줄바꿈 (하위 폴더 · '[198].51.100.4') | 회수 끝 (목록 10 줄) · 목록의 collect 줄: 없음 | push 됨 · origin 의 collect 에 그 줄 1
+x41b | P1-4 ① .EXIT 이름에 줄바꿈 (하위 폴더 · '[198.51.]100.4') | 회수 끝 (목록 11 줄) · 목록의 collect 줄: collect_510111.txt:13  | push 됨 · origin 의 collect 에 그 줄 1
+x42 | P1-4 ② EXIT_LEFT · SKIPPED 두 줄에 걸친 링크 | 회수 끝 (목록 11 줄) · 목록의 collect 줄: collect_510111.txt:10  (SKIPPED = 11 째 줄) | push 됨
+x51 | P1-5 앞 파일 205 줄 (줄 가운데 CR) + 뒤 파일 | 회수 끝 (목록 217 줄) · zz_note.txt 가 파일:줄에: 없음 · gbv 에: 없음 · 파일별 수에: zz_note.txt 2 | push 됨
+x52 | P1-5 대조 — CR 없는 같은 줄 | 멈춤 — ⛔ IP 주소 꼴이 있다 (파일:줄 zz_note.txt:1(서식 벗김)) | —
+x12b | Codex P1-2b 회수 뒤 로컬 ref 가 옮겨짐 | 회수 끝 (목록 10 줄) · gbv 가 보인 것: '1: other text' | push 안 됨 — ⛔ 로컬 회수 커밋의 내용 지문이 D 와 다르다 (회수 뒤 ref 가 옮겨졌거나 D 를 잘못 
+x21 | P2-1 물려받은 GIT_DIR (push 블록) | 회수 끝 (목록 10 줄) | push 됨 · 진짜 origin 에 회수 폴더 0 · 다른 저장소 origin 에: gbrlx111_510111 
+x22 | P2-2 부른 셸 set -C | 멈춤 — ⛔ 02_rigid_d10p00.receipt 가 가리기 전 잡 폴더 파일과 안 묶인다 (다른  | push 안 됨 — environment: line 6: /tmp/tmp.17DfTMhJqx/dt: cannot overwrite existing file
+x23 | P2-3 nocasematch + 대문자 이름 (그 이름 폴더도 있음) | 멈춤 — ⛔ PP 를 이 잡의 pseudo_local 밖에서 읽은 출력: 01_rigid_d08p00.out 02_rigid_d | —
+x2a | Codex P2-1 회수 뒤 원격 가지가 이력이 다른 커밋 · 다른 입력 봉인으로 | 회수 끝 (목록 10 줄) | push 됨
+x2b | Codex P2-2 RAW 목록 find 가 일부만 내고 실패 (고장 넣음) | 회수 끝 (목록 10 줄) | push 됨 · origin RAW_SHA256SUMS 1 줄 / 파일 29 개
+x2c | Codex P3 영수증 수 find 실패 (고장 넣음) | 회수 끝 (목록 10 줄) · 화면 '영수증 0 · 사후 검사 0' · 결속 '결속 4 개' | —

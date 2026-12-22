@@ -1,0 +1,523 @@
+{
+  "bypasses": {
+    "c01_fxd_dquote_v4": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "> [192.0.",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t01.log\n2\n> ]: /x \"a\\\"b\"\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c02_fxd_squote_v4": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "> [192.0.",
+        "> ]: /x 'a\\'b'",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t02.log\n2\n> ]: /x 'a\\'b'\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c03_fxd_paren_v4": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "> [192.0.",
+        "> ]: /x (a\\(b)",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t03.log\n2\n> ]: /x (a\\(b)\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c04_fxd_angle_v4": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "> [192.0.",
+        "> ]: <http://example.invalid/\\<>",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t04.log\n2\n> ]: <http://example.invalid/\\<>\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c05_fxd_dquote_user": {
+      "secret": "alice",
+      "lines": [
+        "> [ali",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [ali]ce"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t05.log\n2\n> ]: /x \"a\\\"b\"\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c06_fxd_dquote_host": {
+      "secret": "node01",
+      "lines": [
+        "> [nod",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [nod]e01"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t06.log\n2\n> ]: /x \"a\\\"b\"\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c07_fxd_dquote_home": {
+      "secret": "/home/alice",
+      "lines": [
+        "> [/home/a",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [/home/a]lice"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t07.log\n2\n> ]: /x \"a\\\"b\"\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c08_fxd_dquote_v6": {
+      "secret": "2001:db8::1",
+      "lines": [
+        "> [2001:db8::",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [2001:db8::]1"
+      ],
+      "theta_scan_rc": 1,
+      "theta_fmt_listed_nums": [
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "missing_secret_lines": [
+        1,
+        4
+      ],
+      "human_viewcmd_output": "== t08.log\n2\n> ]: /x \"a\\\"b\"\n",
+      "stage2_ip_hit": true,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c09_hspan_desync_v4": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "<a \" 192.<b y=\"",
+        ">",
+        "\">0.2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t09.log\n1\n<a \" 192.<b y=\"\n2\n>\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c10_hspan_desync_user": {
+      "secret": "alice",
+      "lines": [
+        "<a \" al<b y=\"",
+        ">",
+        "\">ice"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t10.log\n1\n<a \" al<b y=\"\n2\n>\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c11_hspan_desync_host": {
+      "secret": "node01",
+      "lines": [
+        "<a \" no<b y=\"",
+        ">",
+        "\">de01"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t11.log\n1\n<a \" no<b y=\"\n2\n>\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c12_hspan_desync_unquoted": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "<a x=a\"b> 192.<b y=\"",
+        ">",
+        "\">0.2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t12.log\n1\n<a x=a\"b> 192.<b y=\"\n2\n>\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c13_hspan_bogus_endtag": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "</1\" > 192.<b y=\"",
+        ">",
+        "\">0.2.1"
+      ],
+      "theta_scan_rc": 1,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t13.log\n1\n</1\" > 192.<b y=\"\n2\n>\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": []
+    },
+    "c14_lspan_bq_paren_v4": {
+      "secret": "192.0.2.1",
+      "lines": [
+        "> [192.](http://example.invalid",
+        "> \"a)b",
+        "> \")0.2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t14.log\n1\n> [192.](http://example.invalid\n2\n> \"a)b\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": [
+        1
+      ]
+    },
+    "c15_lspan_bq_paren_user": {
+      "secret": "alice",
+      "lines": [
+        "> [al](http://example.invalid",
+        "> \"a)b",
+        "> \")ice"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t15.log\n1\n> [al](http://example.invalid\n2\n> \"a)b\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": [
+        1
+      ]
+    },
+    "c16_lspan_bq_paren_host": {
+      "secret": "node01",
+      "lines": [
+        "> [no](http://example.invalid",
+        "> \"a)b",
+        "> \")de01"
+      ],
+      "theta_scan_rc": 0,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t16.log\n1\n> [no](http://example.invalid\n2\n> \"a)b\n",
+      "stage2_ip_hit": false,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": [
+        1
+      ]
+    },
+    "c17_lspan_bq_paren_v6": {
+      "secret": "2001:db8::1",
+      "lines": [
+        "> [2001:](http://example.invalid",
+        "> \"a)b",
+        "> \")db8::1"
+      ],
+      "theta_scan_rc": 1,
+      "theta_fmt_listed_nums": [
+        1,
+        2
+      ],
+      "theta_whole_listed": false,
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "missing_secret_lines": [
+        3
+      ],
+      "human_viewcmd_output": "== t17.log\n1\n> [2001:](http://example.invalid\n2\n> \"a)b\n",
+      "stage2_ip_hit": true,
+      "stage2_secret_hit": false,
+      "stage2_guard": [],
+      "stage2_bad": [
+        1
+      ]
+    }
+  },
+  "exclusions": {
+    "ok_name_masks_exact_filename": true,
+    "ok_name_does_not_mask_adjacent_word": true
+  },
+  "json_viewcmd_bug": {
+    "fmt_out": "서식 목록 — 2 줄 (progress.json 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 progress.json:1\n  서식 progress.json:json\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== progress.json' && git -C ~/work/wt_gbth show 9ea1ee189d9f177b1ab93ea82803d67b6ba73e8e:db/raw/r2/progress.json | grep -aoE '\"([^\"\\\\]|\\\\.)*\"' | awk 'n[$0]++ == 0' )",
+    "utf8_locale_stdout": "b'== progress.json\\n\"k\"\\n\", \"\\n\": \"\\n'",
+    "c_locale_stdout": "b'== progress.json\\n\"k\"\\n\"secret_with_bad_utf8_\\x80_tail\"\\n\"multi\"\\n'"
+  }
+}

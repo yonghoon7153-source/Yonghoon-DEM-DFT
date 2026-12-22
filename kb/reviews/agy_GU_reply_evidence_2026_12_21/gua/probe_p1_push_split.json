@@ -1,0 +1,224 @@
+{
+  "coll_zero_push": {
+    "rc": 0,
+    "total_git_calls": 28,
+    "push_calls": [],
+    "digest_present": true
+  },
+  "baseline_push": {
+    "rc": 0,
+    "cr_left": false,
+    "origin_equals_c": true
+  },
+  "forged_empty_tree_inside_dst_with_honest_D": {
+    "rc": 0,
+    "pushed_forged_c": true,
+    "forged_c_differs_from_c": true,
+    "out_tail": [
+      "  ✓ 보낼 커밋 6cc565e1da97 = origin 끝 bdd6715a44b3 + 회수 폴더 (내용 지문 D · 파일 17 개) · 메시지 · 작성자 = ibb",
+      "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+      "✅ 회수 push 끝 (6cc565e1da972d61ab5e2fcf00e56418312413ab · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+    ]
+  },
+  "forged_empty_tree_outside_dst_with_honest_D": {
+    "rc": 0,
+    "pushed_forged_c": true,
+    "forged_c_differs_from_c": true,
+    "out_tail": [
+      "  ✓ 보낼 커밋 0dfb4f7cde2d = origin 끝 51ebd2ef399c + 회수 폴더 (내용 지문 D · 파일 17 개) · 메시지 · 작성자 = ibb",
+      "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+      "✅ 회수 push 끝 (0dfb4f7cde2d00097711f53ca5753f5260f90eb3 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+    ]
+  },
+  "forged_exec_100755": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 회수 폴더에 보통 파일 (100644 blob) 이 아닌 것이 있다 — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "forged_symlink_120000": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 회수 폴더에 보통 파일 (100644 blob) 이 아닌 것이 있다 — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "forged_submodule_160000": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 회수 폴더에 보통 파일 (100644 blob) 이 아닌 것이 있다 — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "forged_outside_file": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 커밋 333c65401dda 이 회수 꼴이 아니다 (부모 3e177db2dc4d 하나 · 메시지 · 작성자 · 커미터 = ibb · 부모에 회수 폴더 없음 · 바뀐 것 = 회수 폴더에 더한 파일만 · 회수 폴더 = 내용 지문 D 의 목록) — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "forged_nested_subdir_honest_D": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 로컬 회수 커밋의 내용 지문이 D 와 다르다 (회수 뒤 ref 가 옮겨졌거나 D 를 잘못 옮김) — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "forged_nested_subdir_forged_D": {
+    "rc": 0,
+    "pushed": true,
+    "out_tail": [
+      "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+      "✅ 회수 push 끝 (3a20471b702e9f878ef0015e93d77dcd5925a518 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+    ]
+  },
+  "forged_two_parents": {
+    "rc": 0,
+    "pushed": true,
+    "out_tail": [
+      "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+      "✅ 회수 push 끝 (77743a015845128ecabd2fa1d6a31114e116e1bc · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+    ]
+  },
+  "forged_wrong_author": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 커밋 91ea4e2eec96 이 회수 꼴이 아니다 (부모 6b48653aec32 하나 · 메시지 · 작성자 · 커미터 = ibb · 부모에 회수 폴더 없음 · 바뀐 것 = 회수 폴더에 더한 파일만 · 회수 폴더 = 내용 지문 D 의 목록) — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "forged_wrong_msg": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 커밋 22c3f3bd7d2f 이 회수 꼴이 아니다 (부모 6b48653aec32 하나 · 메시지 · 작성자 · 커미터 = ibb · 부모에 회수 폴더 없음 · 바뀐 것 = 회수 폴더에 더한 파일만 · 회수 폴더 = 내용 지문 D 의 목록) — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "forged_proof_zero_bound": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "== ① 이름 · 번호 · 내용 지문 꼴 → 로컬 회수 커밋 (refs/gbrlx/collect/gbrlx111_510111) · 내용 지문 = D · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 메시지 · 작성자 = ibb · 보통 파일)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "moved_origin_dirty_autocrlf": {
+    "rc": 0,
+    "parent_is_new_tip": true,
+    "digest_preserved": true,
+    "dirty_leaked": false,
+    "tip_exec_preserved": true,
+    "tip_symlink_preserved": true,
+    "cr_deleted": true
+  },
+  "moved_origin_dst_collision": {
+    "rc": 1,
+    "cr_kept": true,
+    "out_tail": [
+      "⛔ db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_510111 가 origin 에 이미 있다 — 덮지 않는다 (push 안 함 · 로컬 회수 ref 는 남는다)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "retry_and_other_ref": {
+    "first_push_rc": 1,
+    "cr_kept_after_fail": true,
+    "recollect_blocked_rc": 1,
+    "retry_push_rc": 0,
+    "other_collect_ref_untouched": true
+  },
+  "env_GIT_DIR_hijacks_push": {
+    "rc": 0,
+    "pushed_to_evil_origin": true,
+    "real_origin_unchanged": true
+  },
+  "env_GIT_INDEX_FILE_coll": {
+    "rc": 0,
+    "wrote_external_index": true,
+    "out_tail": [
+      "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+      "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=90dfe606b6f002e16be89913ffc2e4d652698fa803434e2129aacc823e03deac 서식 0 줄' 이라고 알려 주세요"
+    ]
+  },
+  "gitconfig_color.ui_always": {
+    "coll_rc": 0,
+    "coll_tail": [
+      "  push 블록 셋째 줄: N=gbrlx111; J=510111; D=4c4782ea3495a74c02d2a2136bc51ce45d108a748f12df6cb47817af42b4382d",
+      "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+      "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=4c4782ea3495a74c02d2a2136bc51ce45d108a748f12df6cb47817af42b4382d 서식 0 줄' 이라고 알려 주세요"
+    ],
+    "push_rc": 0,
+    "push_tail": [
+      "  ✓ 보낼 커밋 b5ba4a1b2da3 = origin 끝 30dd15205fc0 + 회수 폴더 (내용 지문 D · 파일 17 개) · 메시지 · 작성자 = ibb",
+      "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+      "✅ 회수 push 끝 (b5ba4a1b2da35937874ed1b127947f53f5e3535d · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+    ]
+  },
+  "gitconfig_color.diff_always": {
+    "coll_rc": 0,
+    "coll_tail": [
+      "  push 블록 셋째 줄: N=gbrlx111; J=510111; D=e96a34bd73aacc4dc7c0c13515bb7056bb9bc029891d1241e992a78d82a00651",
+      "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+      "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=e96a34bd73aacc4dc7c0c13515bb7056bb9bc029891d1241e992a78d82a00651 서식 0 줄' 이라고 알려 주세요"
+    ],
+    "push_rc": 0,
+    "push_tail": [
+      "  ✓ 보낼 커밋 129db4dc46b4 = origin 끝 ab1c1a559c8e + 회수 폴더 (내용 지문 D · 파일 17 개) · 메시지 · 작성자 = ibb",
+      "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+      "✅ 회수 push 끝 (129db4dc46b45193fd7eb8ab644d121416d725a1 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 510111' 라고 알려 주세요"
+    ]
+  },
+  "gitconfig_commit_gpgsign_true": {
+    "coll_rc": 1,
+    "coll_tail": [
+      "== ⑥ 커밋 (claude/evac-2026-12-16 위 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 이 저장소 로컬 ref (refs/gbrlx/collect/gbrlx111_510111) 에 둠 — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+    ],
+    "err_tail": [
+      "",
+      "fatal: failed to write commit object"
+    ]
+  },
+  "multiline_J_D_grep_qxE": {
+    "coll_ml_J_rc": 1,
+    "coll_ml_J_bypassed_digit_check": true,
+    "coll_ml_J_out": [
+      "== ① 잡 gbrlx111 510111",
+      "extra 끝남 · 이름 · 번호 · 봉인 자리 · 큐 → 잡 폴더를 한 번만 복사 (스냅숏 · 아래는 다 이 사본) · 한 파일 ≤ 50 MiB · 홈 경로 가림 · done.txt · STOPPED.txt · 봉인 · PSEUDO_SHA256",
+      "⛔ 잡 폴더 없음: ~/work/ibb_jobs/gbrlx111_510111",
+      "extra"
+    ],
+    "push_ml_J_rc": 1,
+    "push_ml_J_bypassed_digit_check": true,
+    "push_ml_J_out": [
+      "== ① 이름 · 번호 · 내용 지문 꼴 → 로컬 회수 커밋 (refs/gbrlx/collect/gbrlx111_510111",
+      "extra) · 내용 지문 = D · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 메시지 · 작성자 = ibb · 보통 파일)",
+      "⛔ 로컬 회수 커밋이 없다 (refs/gbrlx/collect/gbrlx111_510111",
+      "extra) — 회수 블록을 먼저 (이미 push 했으면 ref 를 지웠다)"
+    ],
+    "push_ml_D_rc": 1,
+    "push_ml_D_bypassed_hex_check": true,
+    "push_ml_D_out": [
+      "== ① 이름 · 번호 · 내용 지문 꼴 → 로컬 회수 커밋 (refs/gbrlx/collect/gbrlx111_510111) · 내용 지문 = D · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 메시지 · 작성자 = ibb · 보통 파일)",
+      "⛔ 로컬 회수 커밋의 내용 지문이 D 와 다르다 (회수 뒤 ref 가 옮겨졌거나 D 를 잘못 옮김) — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "annotated_tag_at_CR": {
+    "rc": 1,
+    "pushed_c": true,
+    "cr_left_after_push": true,
+    "out_tail": [
+      "  ✓ 보낼 커밋 ced486e507a4 = origin 끝 4f7074d13c8d + 회수 폴더 (내용 지문 D · 파일 17 개) · 메시지 · 작성자 = ibb",
+      "== ③ push — 그 SHA 만 (claude/evac-2026-12-16 · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  }
+}

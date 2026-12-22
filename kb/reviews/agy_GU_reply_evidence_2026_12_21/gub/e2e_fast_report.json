@@ -1,0 +1,51 @@
+{
+  "venv_isolated_check": {
+    "rc": 0,
+    "out": "2.5.5 3.30.0",
+    "err": ""
+  },
+  "positive_e2e_full": {
+    "s4_rc": 0,
+    "s41_rc": 0,
+    "s5_rc": 0,
+    "s5_stderr": "",
+    "s5_stdout_sanitized": [
+      "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 claude/evac-2026-12-16 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin claude/evac-2026-12-16 (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)",
+      "== ② 기록 먼저 (카드 §9 ③) — HEAD 의 카드 V1_기록_봉인 (키 꼭 하나 · 런 · 봉인_sha256 을 직접 읽음) = 이 런 · 이 sha256 · 이 sha256 이 HEAD 의 kb/open_items.md 에도 · 게이트 표 폴더 없음",
+      "== ③ v1-judge (실행 판 4a09b2d70f96 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만",
+      "V1 ① 못 넘음 · ② 못 넘음 → V1 못 넘음 · 게이트 표 → db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000_judge_2026_12_21/v1_gates.json",
+      "  v1-judge 종료 1 (0 통과 · 1 못 넘음)",
+      "✅ 판정 끝 — db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000_judge_2026_12_21 (위 한 줄을 open_items · 카드에 적는다 · 못 넘음이면 카드 §6 · 값은 v1_gates.json 에만)"
+    ],
+    "judge_dir_count": 1,
+    "judge_files": [
+      "SHA256SUMS",
+      "v1_gates.json",
+      "v1_judge.log"
+    ],
+    "judge_sha256sums_ok": true,
+    "origin_moved": true
+  },
+  "status_void_e2e_full": {
+    "s4_rc": 0,
+    "s41_rc": 0,
+    "s5_rc": 0,
+    "s5_stderr": "",
+    "s5_stdout_sanitized": [
+      "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 claude/evac-2026-12-16 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin claude/evac-2026-12-16 (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)",
+      "== ② 기록 먼저 (카드 §9 ③) — HEAD 의 카드 V1_기록_봉인 (키 꼭 하나 · 런 · 봉인_sha256 을 직접 읽음) = 이 런 · 이 sha256 · 이 sha256 이 HEAD 의 kb/open_items.md 에도 · 게이트 표 폴더 없음",
+      "== ③ v1-judge (실행 판 4a09b2d70f96 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만",
+      "V1 ① 못 넘음 · ② 못 넘음 → V1 못 넘음 · 게이트 표 → db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000_judge_2026_12_21/v1_gates.json",
+      "  v1-judge 종료 1 (0 통과 · 1 못 넘음)",
+      "✅ 판정 끝 — db/raw/dem_req03_gb_theta_v1_kgy_20261221_120000_judge_2026_12_21 (위 한 줄을 open_items · 카드에 적는다 · 못 넘음이면 카드 §6 · 값은 v1_gates.json 에만)"
+    ],
+    "judge_dir_count": 1,
+    "judge_files": [
+      "SHA256SUMS",
+      "v1_gates.json",
+      "v1_judge.log"
+    ],
+    "judge_sha256sums_ok": true,
+    "origin_moved": true
+  }
+}

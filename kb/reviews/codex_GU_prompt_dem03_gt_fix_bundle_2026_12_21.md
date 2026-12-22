@@ -1,13 +1,13 @@
 ---
 title: "GU 프롬프트 — DEM 요청문 03 GT 고친 묶음 좁은 재확인: 회수는 push 안 함 · push 블록 따로 · 서식 목록 (두 회수기 같은 규칙) · 영수증 일대일 · 카드 V1 등록 쌍"
 date: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [review, wad, dem, grain-boundary, lpscl, uma, theta, codex, agy, prompt, letter]
 letter: GU
 track: wad
 channel: codex
 kind: prompt
-status: 보냄 12-21 (사용자가 Codex · agy 두 곳에 같은 글 — 본문 sha256 2054b839920820497459bde61dec30dae0c6f16c07ee88794737f5f3377d4caa · 리뷰 대상 7c8400ae7 · θ §4 2f4e2bc8dea73e93) · Codex 회신 수령 12-21 (codex_GU_reply_dem03_gt_fix_bundle_2026_12_21.md · 증거 27) · agy 회신 기다림 → 대조표
+status: 보냄 12-21 (사용자가 Codex · agy 두 곳에 같은 글 — 본문 sha256 2054b839920820497459bde61dec30dae0c6f16c07ee88794737f5f3377d4caa · 리뷰 대상 7c8400ae7 · θ §4 2f4e2bc8dea73e93) · Codex 회신 수령 12-21 (codex_GU_reply_dem03_gt_fix_bundle_2026_12_21.md · 증거 27) · agy 회신 수령 12-22 (⚑보조 · agy_GU_reply_dem03_gt_fix_bundle_2026_12_21.md · 증거 48) · 대조표 claude_GU_reconcile_dem03_gt_fix_bundle_2026_12_22.md → 사용자 답 대기
 confidence: medium
 verificationStatus: unverified
 explored: false

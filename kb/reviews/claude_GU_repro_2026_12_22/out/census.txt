@@ -1,0 +1,43 @@
+## 같은 실행기 (dem_req03_*) — 파일 148
+확장자: out 31 · txt 29 · err 19 · in 19 · json 14 · csv 11 · SHA256SUMS 9 · log 9 · RAW_SHA256SUMS 6 · PSEUDO_SHA256 1
+- ](: 0 곳 · 파일 0
+- ][: 0 곳 · 파일 0
+- 참조 정의 꼴: 0 곳 · 파일 0
+- 이메일 자동 링크 <x@y>: 0 곳 · 파일 0
+- '<' + 영문자·/·!·?: 0 곳 · 파일 0
+- 백틱: 0 곳 · 파일 0
+- 줄 가운데 CR: 0 곳 · 파일 0
+- 줄 끝 CRLF: 1600 곳 · 파일 5 — counts_candidates.csv (1408) · counts.csv (91) · counts.csv (79)
+- ESC: 0 곳 · 파일 0
+- NUL: 0 곳 · 파일 0
+- &…; 문자 참조: 0 곳 · 파일 0
+- UTF-8 아닌 바이트가 든 파일: 0
+- 서식 목록 규칙에 걸리는 줄: 합 2531 · 200 줄 넘는 파일 2 — counts_candidates.csv (1408) · counts.json (643)
+- ASCII 밖 글자 (파일 수): 한글 음절 1534 · 32 — 22 θ 11 Å 10 → 10 δ 7 ≡ 6 ≤ 6 ² 5 × 5 Σ 5 Δ 4 – 4 ⏩ 4 ② 4 σ 3 ↔ 3 − 3 ≥ 3 ⑨ 3 ± 2 α 2 ₄ 2
+
+## 그 밖 QE · UMA 원시 (db/raw 나머지 글 파일 ≤ 5 MB) — 파일 2321
+확장자: json 662 · in 524 · log 368 · out 299 · err 145 · sha256 118 · SHA256SUMS 86 · txt 82 · csv 37
+- ](: 0 곳 · 파일 0
+- ][: 0 곳 · 파일 0
+- 참조 정의 꼴: 0 곳 · 파일 0
+- 이메일 자동 링크 <x@y>: 0 곳 · 파일 0
+- '<' + 영문자·/·!·?: 3274 곳 · 파일 125 — run.log (547) · lane_gaps_vol.log (287) · lane_gaps_vol.log (287)
+- 백틱: 3066 곳 · 파일 28 — s6_screen.log (1350) · s8b_relax.log (540) · s8_anneal.log (540)
+- 줄 가운데 CR: 6833 곳 · 파일 50 — run.log (1096) · lane_vol.log (672) · lane_vol.log (672)
+- 줄 끝 CRLF: 7726 곳 · 파일 35 — dissolution_configs.csv (3661) · pack_cj_results.json (953) · pack_cj_results.json (923)
+- ESC: 0 곳 · 파일 0
+- NUL: 0 곳 · 파일 0
+- &…; 문자 참조: 288 곳 · 파일 69 — scf.out (12) · scf.out (10) · scf.out (10)
+  줄 가운데 CR 이 든 파일의 꼴: log · 진행 막대가 든 로그 50
+- UTF-8 아닌 바이트가 든 파일: 0
+- 서식 목록 규칙에 걸리는 줄: 합 38847 · 200 줄 넘는 파일 38 — dissolution_configs.csv (3663) · cascade_v7_main_1007.log (1261) · run.log (1133) · s3.log (1007) · s2.log (1007)
+- ASCII 밖 글자 (파일 수): 한글 음절 44287 — 637 · 594 ⛔ 310 → 243 ⚠ 177 Å 158 ≥ 112 − 97 ✓ 93 – 81 § 79 ≤ 76 × 70 β 68 ⭕ 65 ✅ 63 Δ 60 ③ 58 ═ 55 ① 52 █ 50 ▶ 50 ■ 46
+
+## 이미 회수한 잡 폴더마다 서식 목록 줄 합 (200 상한과 견줌)
+- dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147: 65 줄 (그 가운데 한글 · 우리 문장부호만 있는 줄 46) · 파일 22 — manifest.json 29 · legacy_parent_proof.json 13 · R0.txt 6 · collect_402147.txt 5 · chain.log 4
+- dem_req03_gb_sep_010_398866: 40 줄 (그 가운데 한글 · 우리 문장부호만 있는 줄 39) · 파일 58 — chain.log 34 · manifest.json 5 · node.txt 1
+- dem_req03_gb_relax_r0probe_2026_12_09/r0p111_401923: 15 줄 (그 가운데 한글 · 우리 문장부호만 있는 줄 14) · 파일 12 — chain.log 8 · r0_probe.txt 5 · node.txt 1 · r0_gate.txt 1
+- dem_req03_gb_relax_r0probe_2026_12_09/r0p110b_401925: 15 줄 (그 가운데 한글 · 우리 문장부호만 있는 줄 14) · 파일 12 — chain.log 8 · r0_probe.txt 5 · node.txt 1 · r0_gate.txt 1
+- dem_req03_gb_relax_r0probe_2026_12_09/r0p110a_401924: 15 줄 (그 가운데 한글 · 우리 문장부호만 있는 줄 14) · 파일 12 — chain.log 8 · r0_probe.txt 5 · node.txt 1 · r0_gate.txt 1
+- dem_req03_gb_relax_r0probe_2026_12_09/r0p010_401922: 9 줄 (그 가운데 한글 · 우리 문장부호만 있는 줄 8) · 파일 10 — chain.log 4 · r0_probe.txt 3 · node.txt 1 · r0_gate.txt 1
+잡 폴더 6 개 · 최대 65 줄 · 200 줄 넘는 폴더 0

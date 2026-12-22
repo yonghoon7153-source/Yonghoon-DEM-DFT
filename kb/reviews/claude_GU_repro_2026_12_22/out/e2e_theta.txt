@@ -1,0 +1,9 @@
+y01 | 대조 (손 안 댐) | 회수 끝 (서식 35 줄 · 0 비었음) · 자유 형식 로그 일곱 파일 빈 줄 뺀 45 줄 (LJ 템플릿) | push 됨 (진짜 origin 받은 push 1)
+y02 | §4 만 — origin 이 그대로인가 | 회수 끝 (서식 35 줄 · 0 비었음) | 회수 뒤 origin 의 ref 목록 그대로 (보낸 것 없음) · 자 확인: §4-1 뒤에는 바뀜
+y21 | Codex P2-1 §4 뒤 카드 등록 쌍이 다른 런 · 다른 봉인으로 | 회수 끝 (서식 35 줄 · 0 비었음) | push 됨 (진짜 origin 받은 push 1)
+y2r | Codex P2-1 대조 — 원격 가지가 이력이 다른 커밋으로 (θ 는 부모 검사 있음) | 회수 끝 (서식 35 줄 · 0 비었음) | push 안 됨 — ⛔ origin claude/evac-2026-12-16 끝이 로컬 회수 커밋의 부모 (§4 때 받은 판) 를 안 품는다
+y2g | agy P2-1 물려받은 GIT_DIR (§4-1) | 회수 끝 (서식 35 줄 · 0 비었음) | push 됨 (진짜 origin 받은 push 0) · 다른 저장소 origin 의 회수 폴더 파일 13
+y4g | agy P2-1 물려받은 GIT_DIR (§4) | 회수 끝 (서식 35 줄 · 0 비었음) | wt_gbth 의 저장소에 회수 ref 0 · 다른 저장소에 1
+y22 | agy P2-2 부른 셸 set -C (θ) | 회수 끝 (서식 35 줄 · 0 비었음) | push 안 됨 — environment: line 13: /tmp/tmp.uK4hcXn2ir/t: cannot overwrite existing file
+y27 | agy P2-7 부른 셸 nocasematch (보통 런) | 회수 끝 (서식 35 줄 · 0 비었음) | push 됨 (진짜 origin 받은 push 1)
+y28 | agy P2-8 done.txt 'RC=0' 뒤 못 푼 바이트 (이 런) | 멈춤 — ⛔ done.txt 가 종료 상태 한 줄 'RC=0 … PREFLIGHT_RC=0 DRIVER_RC=0' 이 아니다 (파일  | —

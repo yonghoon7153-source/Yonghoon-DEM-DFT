@@ -1,0 +1,8 @@
+  가짜 출력: 01 R1 통과 · 02 R1 못 넘음 ['bfgs converged 없음', '마지막 SCF 미수렴'] · 02 신원 통과 · 승계 블록 3
+── 실물 꼴 (옛 실행기 폴더 · 증명 없음) prepare --rerun 결과 (rc 2):
+   멈춤 — 02_open_relax: 실패 단계 사후 입력/PP 무결성 검증 미확보 (실패 단계 사후 입력/PP 검증 증명(02_open_relax.postcheck) 없음) — 실패 단계 좌표/첫 SCF 승계 보류 (파일 안 씀)
+── 실물 꼴 legacy --dir (PSEUDO_NOW=bad):
+   ⛔ 구 러너 부모 증명 거부 — collect PSEUDO_NOW=bad ≠ PSEUDO_NOW=ok (회수 시각 ~/work/pseudo 가 PSEUDO_SHA256 과 달랐다) (쓴 것 없음)
+── 사슬 B 가린 회수 증명 없음 prepare --rerun:
+   멈춤 — 02_open_relax: 실패 단계 사후 입력/PP 무결성 검증 미확보 (02_open_relax.postcheck OUT_SHA256 불일치) — 실패 단계 좌표/첫 SCF 승계 보류 (파일 안 씀)
+gbrlx010 끝-끝 시험 79/79

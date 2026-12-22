@@ -1,0 +1,30 @@
+{
+  "s4_run_pid_fifo": {
+    "timed_out": true,
+    "elapsed_s": 3.003,
+    "stdout_tail": "조회 (계정 · 호스트 · 짧은 이름 · 주소) · 봉인 안 경로\n  무효 런 ~/work/runs/gbthv1_20261218_091154 (봉인 d465e04b8c884721… · 카드 개정 5 · 사용자 12-18) — 회수하지 않는다 · 빼고 센다\n  런 20261221_063048 · ~/work/runs/gbthv1_20261221_063048\n"
+  },
+  "grep_invalid_utf8_fix_check": {
+    "rc0_0xff_under_C_UTF8_rc": 1,
+    "rc0_0xff_under_LC_ALL_C_rc": 0,
+    "verdict_utf8_under_LC_ALL_C_rc": 0
+  },
+  "s41_e2e_nocasematch_upper_h64": {
+    "default_passed_stage1": false,
+    "default_stop": "⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 DG 가 64 자 16 진이 아니다 (§4 끝 줄 그대로) — push 안 함",
+    "nocasematch_passed_stage1": true,
+    "nocasematch_stdout_lines": [
+      "  ✓ 로컬 회수 커밋 7c505c9dd014 (부모 594872462d25) · 회수 폴더 다이제스트 = DG",
+      "⛔ origin claude/evac-2026-12-16 를 못 받았다 (이 세션 전용 ref) — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)"
+    ]
+  },
+  "pins_gk_nested_int_traceback": {
+    "rc": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/tmp/gu_review_7c8400ae7/tools/wad/theta_v1_kgy_pins.py\", line 711, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/gu_review_7c8400ae7/tools/wad/theta_v1_kgy_pins.py\", line 707, in main\n    return check(a.repo, write=a.write)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gu_review_7c8400ae7/tools/wad/theta_v1_kgy_pins.py\", line 316, in check\n    want = regions(b)\n           ^^^^^^^^^^\n  File \"/tmp/gu_review_7c8400ae7/tools/wad/theta_v1_kgy_pins.py\", line 284, in regions\n    rows.append(f\"| `{r}` | `{b['code_sha'][r][:16]}…` | {classify(r, b['code_sha'][r], b['gk'])} |\")\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gu_review_7c8400ae7/tools/wad/theta_v1_kgy_pins.py\", line 264, in classify\n    return \"GK 그대로\" if gk[rel] == h else f\"새 핀 (GK 뒤 바뀜 · GK `{gk[rel][:16]}…`)\"\n                                                                       ~~~~~~~^^^^^\nTypeError: 'int' object is not subscriptable\n"
+  },
+  "pins_gk_dup_key": {
+    "rc": 1,
+    "stdout": "⚠ 핀 낡음: table — python3 tools/wad/theta_v1_kgy_pins.py --write"
+  }
+}

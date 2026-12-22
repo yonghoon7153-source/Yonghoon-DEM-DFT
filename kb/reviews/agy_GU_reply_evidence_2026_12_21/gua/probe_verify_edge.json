@@ -1,0 +1,105 @@
+{
+  "two_distinct_parents": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 커밋 e049cab664f4 이 회수 꼴이 아니다 (부모 dcd04ce53a4f 하나 · 메시지 · 작성자 · 커미터 = ibb · 부모에 회수 폴더 없음 · 바뀐 것 = 회수 폴더에 더한 파일만 · 회수 폴더 = 내용 지문 D 의 목록) — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "zero_parents": {
+    "rc": 1,
+    "pushed": false,
+    "out_tail": [
+      "⛔ 로컬 회수 커밋에 부모가 없다 — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 는 남는다 · 이 세션에 붙여 주세요)"
+    ]
+  },
+  "env_GIT_DIR_coll": {
+    "rc": 0,
+    "cr_in_evil": true,
+    "cr_in_real": false,
+    "out_tail": [
+      "  서식 목록 비었음 — 서식이 든 줄 · 이름이 없다 (가드 · 못 읽은 서식도 0) · 아래 push 블록을 붙여도 돼요",
+      "✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 510111 D=a7d7e7682919f48f70d67fb7cf80c1360bf46f8d34e7b13ded0fdc81df8e77b4 서식 0 줄' 이라고 알려 주세요"
+    ]
+  },
+  "env_GIT_WORK_TREE_coll": {
+    "rc": 1,
+    "out_tail": [
+      "== ⑥ 커밋 (claude/evac-2026-12-16 위 · 회수 폴더 하나만 더함 · 작성자 = ibb) → 보낼 커밋 다시 대조 (받은 판 + 커밋 하나 · 메시지 · 작성자 · 파일 집합 · blob = 가린 사본) → 이 저장소 로컬 ref (refs/gbrlx/collect/gbrlx111_510111) 에 둠 — push 안 함",
+      "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 — ⑥ 의 로컬 ref 전에 멈췄으면 대조한 커밋은 ~/work/wt_fetch510111 에 남는다 · 잡 폴더 · ~/work/wt_gbsep 는 그대로)"
+    ],
+    "err_tail": [
+      "fatal: pathspec 'db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_510111' did not match any files"
+    ]
+  },
+  "flat_exit_newline_ip": {
+    "coll_rc": 0,
+    "fmt_empty": true,
+    "push_rc": 0,
+    "collect_exit_and_skipped": [
+      "EXIT_LEFT=x",
+      "[192].0.2.8",
+      "",
+      "> [192]: example.invalid",
+      ".EXIT ",
+      "SKIPPED= .EXIT(f) > [192]: example.invalid [192].0.2.8 pseudo_local(d) x "
+    ]
+  },
+  "flat_exit_newline_user": {
+    "coll_rc": 0,
+    "fmt_empty": true,
+    "push_rc": 0,
+    "collect_exit_and_skipped": [
+      "EXIT_LEFT=x",
+      "[al]ice",
+      "",
+      "> [al]: example.invalid",
+      ".EXIT ",
+      "SKIPPED= .EXIT(f) > [al]: example.invalid [al]ice pseudo_local(d) x "
+    ]
+  },
+  "depth2_exit_newline_ip": {
+    "coll_rc": 0,
+    "fmt_empty": true,
+    "push_rc": 0,
+    "collect_exit_and_skipped": [
+      "EXIT_LEFT=sub_dir/x",
+      "[192].0.2.8",
+      "",
+      "> [192]: example.invalid",
+      ".EXIT ",
+      "SKIPPED=pseudo_local(d) sub_dir(d) "
+    ]
+  },
+  "zero_newline_collect_crossline_link": {
+    "coll_rc": 0,
+    "push_rc": 0,
+    "line10_listed": true,
+    "line11_listed": false,
+    "collect_tail": [
+      "EXIT_LEFT=s/[al](example.invalid \"a.EXIT ",
+      "SKIPPED=\")ice(d) pseudo_local(d) s(d) "
+    ],
+    "fmt_lines": [
+      "== ⑤ 가린 회수 증명 (가림이 바꾼 출력만 · 다시 대조) · sacct · 기록 · 누출 검사 (내용 · 파일 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 (대소문자 무시) · IPv4 · IPv6) · 파일 이름 꼴 · 서식 목록 (정보) · RAW_SHA256SUMS · 잡 폴더 = 스냅숏 (회수 중에 안 바뀜)",
+      "⚠ 못 읽은 서식이 있다 — 안 닫힌 이스케이프 · 여러 줄 주석 · 겹쳐 쓰기 · 안 풀리는 링크 · 안 닫힌 원시 HTML · 검사본 상한 (정보 — 서식 목록에 넣음 · 그 파일은 서식 벗긴 검사본을 안 만든다) (파일:줄 collect_510111.txt:10)",
+      "  ✓ 파일 13 개 (+ 증명 · sacct · collect · RAW_SHA256SUMS) · 합 0.1 MB · 홈 경로 가린 파일 2 개 · 가린 회수 증명 2 줄 (결속 2 · 안 바뀐 출력은 직접 일치 · 다시 대조) · 누출 0 · 이름 꼴 ok · 서식 목록 1 줄 (파일 1 개 · 정보 — ⑦ 에서 찍음) · RAW_SHA256SUMS 통과 · 잡 폴더 = 스냅숏 · pseudo_local ok",
+      "== ⑦ 회수 요약 · 서식 목록 — push 안 함 (서식 목록이 비었거나 ibb 에서 그 줄을 본 뒤 push 블록 (문서 '## push 블록') 에 아래 셋째 줄을 넣어 붙인다 · 내용 지문이 같을 때만 push)",
+      "  ⚠ 서식 목록 1 줄 (파일 1 개 · 가드 0 · 못 읽은 서식 1) — ibb 에서 아래 '보는 법' 으로 그 줄만 보고 괜찮을 때만 push 블록을 붙여요 (줄 내용은 이 세션에 붙이지 않아요)",
+      "    파일:줄 collect_510111.txt:10",
+      "      gbv collect_510111.txt 10"
+    ]
+  },
+  "fbad_l1106_plus_fcap200": {
+    "check_rc": 0,
+    "note_206_in_check_out": false,
+    "note_206_in_fmt_file_line": false,
+    "206_in_gbv_args": false,
+    "file_count_line": [
+      "    파일별 note.txt 206"
+    ]
+  },
+  "review_checkout_status": ""
+}

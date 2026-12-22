@@ -1,0 +1,227 @@
+{
+  "s4_static_git_push_cmds": [],
+  "t01_happy_same_origin": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "7746d5a3b66b791c62a68d0657c0d7420da18a30",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 7746d5a3b66b 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — 7746d5a3b66b (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_e1ckj5sb/origin.git\n   4cde965..7746d5a  7746d5a3b66b791c62a68d0657c0d7420da18a30 -> claude/evac-2026-12-16",
+    "origin_matches_col": true
+  },
+  "t02_same_line_prepend_no_semi": {
+    "rc": 127,
+    "pushed": false,
+    "origin_tip": "4cde965fe2cdc906223cbc376111bbafc331110f",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "",
+    "stderr_tail": "bash: line 3: ID: 런 ID (§4 끝 줄 ID=…)"
+  },
+  "t03_origin_advanced_dirty_autocrlf_env": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "4ae1443d823eaa69d0eb67b054381a5af584958c",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 4ae1443d823e 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — 4ae1443d823e (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_hqn0qrdn/origin.git\n   5dd3aea..4ae1443  4ae1443d823eaa69d0eb67b054381a5af584958c -> claude/evac-2026-12-16",
+    "recreated_on_moved_tip": true,
+    "other_file_preserved": true,
+    "dirty_not_leaked": true,
+    "author_committer": "gbthv1|gbthv1@localhost|gbthv1|gbthv1@localhost",
+    "same_tree_sha": true
+  },
+  "t04_origin_force_pushed": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "c07610415da47227750c5364cc05ae7163799e5d",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n  ✓ 로컬 회수 커밋 7746d5a3b66b (부모 4cde965fe2cd) · 회수 폴더 다이제스트 = DG\n== ② origin claude/evac-2026-12-16 받기 (이 세션 전용 ref) — 회수 폴더가 아직 없음 · 받은 끝이 로컬 커밋의 부모를 품음 (가지가 다시 쓰이지 않음) · 그새 앞섰으면 그 끝 위에 같은 회수 폴더로 커밋 하나를 다시 (같은 다이제스트 · 이름 · 메시지 · 회수 폴더만 더함)\n⛔ origin claude/evac-2026-12-16 끝이 로컬 회수 커밋의 부모 (§4 때 받은 판) 를 안 품는다 — 가지가 다시 쓰였다 · push 안 함 (이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t05a_origin_same_dst_same_dg": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "ad44e1796c3556d3579f84926fce24875aa07855",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n  ✓ 로컬 회수 커밋 7746d5a3b66b (부모 4cde965fe2cd) · 회수 폴더 다이제스트 = DG\n== ② origin claude/evac-2026-12-16 받기 (이 세션 전용 ref) — 회수 폴더가 아직 없음 · 받은 끝이 로컬 커밋의 부모를 품음 (가지가 다시 쓰이지 않음) · 그새 앞섰으면 그 끝 위에 같은 회수 폴더로 커밋 하나를 다시 (같은 다이제스트 · 이름 · 메시지 · 회수 폴더만 더함)\n⛔ origin claude/evac-2026-12-16 에 db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048 가 이미 있다 (같은 다이제스트 — 이미 올라간 것) — push 안 함 (두 번 안 올린다)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t05b_origin_same_dst_diff_dg": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "5b147132086a2f1c9ec64cf79e3a0902c55c12c0",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n  ✓ 로컬 회수 커밋 7746d5a3b66b (부모 4cde965fe2cd) · 회수 폴더 다이제스트 = DG\n== ② origin claude/evac-2026-12-16 받기 (이 세션 전용 ref) — 회수 폴더가 아직 없음 · 받은 끝이 로컬 커밋의 부모를 품음 (가지가 다시 쓰이지 않음) · 그새 앞섰으면 그 끝 위에 같은 회수 폴더로 커밋 하나를 다시 (같은 다이제스트 · 이름 · 메시지 · 회수 폴더만 더함)\n⛔ origin claude/evac-2026-12-16 에 db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048 가 이미 있다 (다른 내용) — push 안 함 · 덮지 않는다 (이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t06a_dst_is_blob_with_matching_dg": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "dfa621c24c7ef84b57b204b5ee9ee620b82670b9",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": "dfa621c DEM 03 theta V1 (kgy RTX 3090): UMA single-point seal and run records (run 20261221_063048, home path redacted)\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048 | 1 +\n 1 file changed, 1 insertion(+)\n== ③ push — 대조한 커밋 dfa621c24c7e 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — dfa621c24c7e (회수 폴더 다이제스트 e2c1369d1809c56d…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_s2etvx8m/origin.git\n   4cde965..dfa621c  dfa621c24c7ef84b57b204b5ee9ee620b82670b9 -> claude/evac-2026-12-16"
+  },
+  "t06b_msg_extra_trailing_newlines": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "c91f0e7779df2650ef4056f56ebbb812175f26e2",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 c91f0e7779df 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — c91f0e7779df (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_zzoxpczm/origin.git\n   d70b9c1..c91f0e7  c91f0e7779df2650ef4056f56ebbb812175f26e2 -> claude/evac-2026-12-16"
+  },
+  "t06c_symlink_in_dst": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "d70b9c1a25c1c38ee9de261b3aad00b0e1001fe7",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n⛔ 로컬 회수 커밋의 파일 모드가 다 100644 (일반 파일) 가 아니다 — push 안 함 (이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t06d_exec_mode_in_dst": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "d70b9c1a25c1c38ee9de261b3aad00b0e1001fe7",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n⛔ 로컬 회수 커밋의 파일 모드가 다 100644 (일반 파일) 가 아니다 — push 안 함 (이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t07a_nocasematch_upper_dg": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "d70b9c1a25c1c38ee9de261b3aad00b0e1001fe7",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n⛔ 로컬 회수 커밋의 회수 폴더 다이제스트가 DG (§4 끝 줄) 와 다르다 — push 안 함 (§4 가 찍은 값 그대로 · 이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t07b_set_e": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "0ca807dd419ae22e89893ba05a38a0f505acf79f",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 0ca807dd419a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — 0ca807dd419a (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_nla4eycw/origin.git\n   d70b9c1..0ca807d  0ca807dd419ae22e89893ba05a38a0f505acf79f -> claude/evac-2026-12-16"
+  },
+  "t07c_set_u": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "0ca807dd419ae22e89893ba05a38a0f505acf79f",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 0ca807dd419a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — 0ca807dd419a (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_4s0pmdem/origin.git\n   d70b9c1..0ca807d  0ca807dd419ae22e89893ba05a38a0f505acf79f -> claude/evac-2026-12-16"
+  },
+  "t07d_set_eu_pipefail": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "0ca807dd419ae22e89893ba05a38a0f505acf79f",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 0ca807dd419a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — 0ca807dd419a (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_cxyno490/origin.git\n   d70b9c1..0ca807d  0ca807dd419ae22e89893ba05a38a0f505acf79f -> claude/evac-2026-12-16"
+  },
+  "t07e_set_f_globs_ifs": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "0ca807dd419ae22e89893ba05a38a0f505acf79f",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 0ca807dd419a 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — 0ca807dd419a (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_h0rzc6kq/origin.git\n   d70b9c1..0ca807d  0ca807dd419ae22e89893ba05a38a0f505acf79f -> claude/evac-2026-12-16"
+  },
+  "t07f_readonly_globignore": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "17a3750c3eec0294dbce4c193c54f9c3656e8dc8",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": "bash: line 6: unset: GLOBIGNORE: cannot unset: readonly variable"
+  },
+  "t07g_id_injection": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "17a3750c3eec0294dbce4c193c54f9c3656e8dc8",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 DG 가 64 자 16 진이 아니다 (§4 끝 줄 그대로) — push 안 함\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t07h_id_trailing_nl": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "17a3750c3eec0294dbce4c193c54f9c3656e8dc8",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 DG 가 64 자 16 진이 아니다 (§4 끝 줄 그대로) — push 안 함\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t07i_dg_bad_len": {
+    "rc": 1,
+    "pushed": false,
+    "origin_tip": "17a3750c3eec0294dbce4c193c54f9c3656e8dc8",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG\n⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 DG 가 64 자 16 진이 아니다 (§4 끝 줄 그대로) — push 안 함\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": ""
+  },
+  "t08a_log_showSignature": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "b4634fef67addee8972dd3e8be8fab91fa542330",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 b4634fef67ad 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — b4634fef67ad (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_p6chyjo2/origin.git\n   17a3750..b4634fe  b4634fef67addee8972dd3e8be8fab91fa542330 -> claude/evac-2026-12-16"
+  },
+  "t08b_commit_gpgsign_on_recreate": {
+    "rc": 0,
+    "pushed": true,
+    "origin_tip": "9ce398c136239cbd94c1ef68f4ef523a6cc07070",
+    "lr_exists": false,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 9ce398c13623 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — 9ce398c13623 (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+    "stderr_tail": "To /tmp/gu_p1_08i94tvv/origin.git\n   b535ccb..9ce398c  9ce398c136239cbd94c1ef68f4ef523a6cc07070 -> claude/evac-2026-12-16"
+  },
+  "t09_push_fail_then_retry": {
+    "first_fail": {
+      "rc": 1,
+      "pushed": false,
+      "origin_tip": "17a3750c3eec0294dbce4c193c54f9c3656e8dc8",
+      "lr_exists": true,
+      "stale_fetch_refs": [],
+      "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 b4634fef67ad 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+      "stderr_tail": "To /tmp/gu_p1_8gwmurwe/origin.git\n ! [remote rejected] b4634fef67addee8972dd3e8be8fab91fa542330 -> claude/evac-2026-12-16 (pre-receive hook declined)\nerror: failed to push some refs to '/tmp/gu_p1_8gwmurwe/origin.git'"
+    },
+    "retry_ok": {
+      "rc": 0,
+      "pushed": true,
+      "origin_tip": "b4634fef67addee8972dd3e8be8fab91fa542330",
+      "lr_exists": false,
+      "stale_fetch_refs": [],
+      "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 b4634fef67ad 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n✅ 올렸다 — b4634fef67ad (회수 폴더 다이제스트 d3bfcdff774b5558…) · 로컬 회수 ref 지움",
+      "stderr_tail": "To /tmp/gu_p1_8gwmurwe/origin.git\n   17a3750..b4634fe  b4634fef67addee8972dd3e8be8fab91fa542330 -> claude/evac-2026-12-16"
+    }
+  },
+  "t10_annotated_tag_at_lr": {
+    "rc": 1,
+    "pushed": true,
+    "origin_tip": "b4634fef67addee8972dd3e8be8fab91fa542330",
+    "lr_exists": true,
+    "stale_fetch_refs": [],
+    "stdout_tail": " db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/done.txt             | 1 +\n db/raw/dem_req03_gb_theta_v1_kgy_20261221_063048/v1_uma_energies.json | 1 +\n 2 files changed, 2 insertions(+)\n== ③ push — 대조한 커밋 b4634fef67ad 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄) · 인증을 물으면 넣어 주세요\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+    "stderr_tail": "To /tmp/gu_p1_teo5vsu4/origin.git\n   17a3750..b4634fe  b4634fef67addee8972dd3e8be8fab91fa542330 -> claude/evac-2026-12-16\nerror: cannot lock ref 'refs/gbthv1/collect/20261221_063048': is at be676b094af1f5cd7a20c21128d75d08aa5fe7a4 but expected b4634fef67addee8972dd3e8be8fab91fa542330"
+  }
+}

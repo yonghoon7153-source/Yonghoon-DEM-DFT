@@ -1,0 +1,170 @@
+{
+  "cr_unit": {
+    "cr4_equals_cr5": true,
+    "cases": {
+      "u01_exact_match": {
+        "rc": 0,
+        "msg": ""
+      },
+      "u02_same_run_diff_seal": {
+        "rc": 1,
+        "msg": "⛔ 카드 V1_기록_봉인 과 다르다 (봉인_sha256)"
+      },
+      "u03_diff_run_same_seal": {
+        "rc": 1,
+        "msg": "⛔ 카드 V1_기록_봉인 과 다르다 (런)"
+      },
+      "u04_dup_top_key": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u05_dup_inner_key": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u06_dup_nested_unrelated": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u07_zero_keys": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u08_two_keys": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u09_nested_only": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u10_top_list": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u11_top_null": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u12_val_list": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u13_val_null": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u14_run_wrong_type_int": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u15_sha_wrong_type_null": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u16_sha_wrong_type_list": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u17_card_sha_upper": {
+        "rc": 1,
+        "msg": "⛔ 카드 V1_기록_봉인 과 다르다 (봉인_sha256)"
+      },
+      "u18_arg_sha_upper": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u19_card_sha_whitespace": {
+        "rc": 1,
+        "msg": "⛔ 카드 V1_기록_봉인 과 다르다 (봉인_sha256)"
+      },
+      "u20_card_sha_non64hex": {
+        "rc": 1,
+        "msg": "⛔ 카드 V1_기록_봉인 과 다르다 (봉인_sha256)"
+      },
+      "u21_arg_trailing_nl": {
+        "rc": 2,
+        "msg": "⛔ 카드 V1_기록_봉인 을 못 읽었다 (ValueError — 키가 꼭 하나 · 런 · 봉인_sha256 글 · 같은 키 두 번 없음)"
+      },
+      "u22_sha_elsewhere_only": {
+        "rc": 1,
+        "msg": "⛔ 카드 V1_기록_봉인 과 다르다 (봉인_sha256)"
+      },
+      "u23_status_void": {
+        "rc": 0,
+        "msg": ""
+      },
+      "u24_status_superseded": {
+        "rc": 0,
+        "msg": ""
+      },
+      "u25_status_draft": {
+        "rc": 0,
+        "msg": ""
+      }
+    }
+  },
+  "e2e": {
+    "positive_chain": {
+      "c4a_commit": "4a09b2d70f9667a23e5d5ff4ae57604d3714286f",
+      "s2_sha_at_4a09b2d70": "c382d2de11c1db4e",
+      "runner_sha_at_4a09b2d70": "e26c1da775374e9c",
+      "s4_rc": 0,
+      "s4_pushed_to_origin": false,
+      "s4_local_ref_created": true,
+      "s4_dg_emitted": true,
+      "s41_rc": 0,
+      "s41_pushed_to_origin": true,
+      "s41_local_ref_deleted": true,
+      "redacted_chain_has_tilde": true,
+      "s5_rc": 1,
+      "s5_judge_dir_count": 0,
+      "s5_judge_files": [],
+      "s5_judge_sha256sums_ok": false,
+      "s5_stdout_sanitized": [
+        "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 claude/evac-2026-12-16 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin claude/evac-2026-12-16 (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)",
+        "== ② 기록 먼저 (카드 §9 ③) — HEAD 의 카드 V1_기록_봉인 (키 꼭 하나 · 런 · 봉인_sha256 을 직접 읽음) = 이 런 · 이 sha256 · 이 sha256 이 HEAD 의 kb/open_items.md 에도 · 게이트 표 폴더 없음",
+        "== ③ v1-judge (실행 판 4a09b2d70f96 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만",
+        "  v1-judge 종료 1 (0 통과 · 1 못 넘음)",
+        "⛔ 게이트 표 (v1_gates.json) 가 없다 — 폴더 지움",
+        "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)"
+      ]
+    },
+    "neg1_s4_same_run_diff_seal": {
+      "s4_rc": 1,
+      "zero_commit": true,
+      "zero_local_ref": true,
+      "zero_push": true,
+      "stdout_tail": "== ② worktree ~/work/wt_gbth (진짜 worktree · 깨끗함) · 로컬 회수 ref refs/gbthv1/collect/<ID> 없음 · claude/evac-2026-12-16 끝으로 (이 세션 전용 ref · 받은 SHA 로만 · 남으면 끝날 때 그 값일 때만 지움) · node.txt 의 판 = origin 의 조상 · 카드 V1_기록_봉인 (origin 끝의 카드 · 런 · 봉인_sha256) = 이 런 · 이 봉인 · 목적 폴더 없음\n⛔ 카드 V1_기록_봉인 과 다르다 (봉인_sha256)\n⛔ 이 런 · 봉인이 카드 (origin claude/evac-2026-12-16 끝) 의 V1_기록_봉인 (런 · 봉인_sha256) 이 아니다 — 회수하지 않는다 (카드 값은 그대로 · 해시를 카드에 더해 통과시키지 않는다 · GU U4 · 이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · 로컬 회수 ref 는 ⑤ 끝에서만 적힌다 — 같은 블록을 처음부터 다시)"
+    },
+    "neg2_s4_diff_run_same_seal": {
+      "s4_rc": 1,
+      "zero_commit": true,
+      "zero_local_ref": true,
+      "zero_push": true,
+      "stdout_tail": "== ② worktree ~/work/wt_gbth (진짜 worktree · 깨끗함) · 로컬 회수 ref refs/gbthv1/collect/<ID> 없음 · claude/evac-2026-12-16 끝으로 (이 세션 전용 ref · 받은 SHA 로만 · 남으면 끝날 때 그 값일 때만 지움) · node.txt 의 판 = origin 의 조상 · 카드 V1_기록_봉인 (origin 끝의 카드 · 런 · 봉인_sha256) = 이 런 · 이 봉인 · 목적 폴더 없음\n⛔ 카드 V1_기록_봉인 과 다르다 (런)\n⛔ 이 런 · 봉인이 카드 (origin claude/evac-2026-12-16 끝) 의 V1_기록_봉인 (런 · 봉인_sha256) 이 아니다 — 회수하지 않는다 (카드 값은 그대로 · 해시를 카드에 더해 통과시키지 않는다 · GU U4 · 이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · 로컬 회수 ref 는 ⑤ 끝에서만 적힌다 — 같은 블록을 처음부터 다시)"
+    },
+    "neg3_s5_head_card_mismatch": {
+      "s5_rc": 1,
+      "zero_judge_dir": true,
+      "stdout_tail": "== ② 기록 먼저 (카드 §9 ③) — HEAD 의 카드 V1_기록_봉인 (키 꼭 하나 · 런 · 봉인_sha256 을 직접 읽음) = 이 런 · 이 sha256 · 이 sha256 이 HEAD 의 kb/open_items.md 에도 · 게이트 표 폴더 없음\n⛔ 카드 V1_기록_봉인 과 다르다 (봉인_sha256)\n⛔ HEAD 의 카드 V1_기록_봉인 (런 · 봉인_sha256) 이 이 런 · 이 sha256 이 아니다 — 판정하지 않는다 (카드의 다른 칸에 해시가 있어도 안 된다 · 카드 값은 고치지 않는다 · GU U4)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)"
+    },
+    "probe4_status_void_on_v1_record_key": {
+      "s4_rc": 0,
+      "s41_rc": 0,
+      "s5_rc": 1
+    },
+    "probe5_card_vs_void_conflict": {
+      "s5_void_rc": 1,
+      "s5_void_msg": "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 claude/evac-2026-12-16 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin claude/evac-2026-12-16 (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)\n⛔ 무효 런이다 (런 ID 또는 봉인 sha256 이 무효 목록 — 카드 개정 5 · 사용자 12-18) — 판정하지 않는다\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)",
+      "s4_void_seal_rc": 1,
+      "s4_void_seal_msg": "  사본 9 파일 — 이 뒤 검사 · 가림 · 커밋은 이 사본만\n⛔ 이 봉인 (a574dc3a9fa1f7ee…) 은 무효 런의 봉인이다 (카드 개정 5 · 사용자 12-18) — 회수하지 않는다 (이 화면을 보내 주세요)\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · 로컬 회수 ref 는 ⑤ 끝에서만 적힌다 — 같은 블록을 처음부터 다시)"
+    },
+    "probe6_shell_hygiene": {
+      "s5_nocasematch_upper_sha_rc": 1,
+      "s5_nocasematch_upper_sha_tail": "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 claude/evac-2026-12-16 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin claude/evac-2026-12-16 (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)\n⛔ 봉인 sha256 이 적은 값 · 옆 .sha256 과 다르다\n⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)",
+      "s5_hostile_globs_ro_globignore_rc": 1,
+      "h64_regex_under_nocasematch": "ACCEPTED_UPPER"
+    }
+  }
+}

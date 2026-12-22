@@ -1,0 +1,35 @@
+=== 1. File SHA-256 pins at 7c8400ae7 ===
+OK   tools/wad/test_stage2_fetch_block_v2.sh      0928da86f9e7c7aa (want 0928da86f9e7c7aa)
+OK   tools/wad/test_gbrlx010_rerun_e2e.sh         062e7f048d949e49 (want 062e7f048d949e49)
+OK   tools/wad/test_theta_v1_kgy_block.sh         1cb67ebc200b2f9a (want 1cb67ebc200b2f9a)
+OK   tools/wad/test_theta_v1_kgy_precheck.sh      5d7d9e6acc08f596 (want 5d7d9e6acc08f596)
+OK   tools/wad/theta_v1_kgy_pins.py               2c4539bbc1a5eb16 (want 2c4539bbc1a5eb16)
+OK   tools/wad/test_gbrlx111_preserve_block.sh    56fb76ba8f529fb1 (want 56fb76ba8f529fb1)
+OK   tools/wad/test_stage2_submit_blocks_v2.sh    8fa876b8fc00add1 (want 8fa876b8fc00add1)
+OK   tools/wad/run_gb_theta_uma_kgy.sh            e26c1da775374e9c (want e26c1da775374e9c)
+OK   tools/wad/gb_theta_uma.py                    453321564222ef76 (want 453321564222ef76)
+OK   tools/wad/gb_rigid_separation.py             03c1f8d5ef7ef907 (want 03c1f8d5ef7ef907)
+OK   tools/wad/gb_relax_mutations.py              01765c97ef59f6f4 (want 01765c97ef59f6f4)
+OK   tools/wad/gb_relax_parent_proofs.py          46d9eb58d1e2a730 (want 46d9eb58d1e2a730)
+OK   tools/wad/relax_uma_d3.py                    93e14c8bd9a4d5c4 (want 93e14c8bd9a4d5c4)
+OK   tools/wad/watch_gb_theta_uma_ibb.sh          cc692b017050b64a (want cc692b017050b64a)
+OK   tools/wad/stage2_submit_testkit.sh           aab823f638d21103 (want aab823f638d21103)
+OK   tools/wad/run_gb_relax_ibb.sbatch            a2c302fdae8c3c43 (want a2c302fdae8c3c43)
+OK   tools/electronic/watch_qe_chain_ibb.sh       6050a57238c227f5 (want 6050a57238c227f5)
+FILE_PINS: 17/17
+
+=== 2. Block bash-fence SHA-256 at 7c8400ae7 ===
+OK   stage2 collect  b940f561ac8b974b (want b940f561ac8b974b)
+OK   stage2 push     b0903319a929267e (want b0903319a929267e)
+OK   111 submit      cfc1197b98d7784b (want cfc1197b98d7784b)
+OK   110 submit      6a5695e56e9ca49c (want 6a5695e56e9ca49c)
+OK   010r1 submit    48255005215b2b79 (want 48255005215b2b79)
+OK   111 preserve    845c7f4960b92b87 (want 845c7f4960b92b87)
+OK   theta §2        801c2c20fc9261da (want 801c2c20fc9261da)
+OK   theta §4        2f4e2bc8dea73e93 (want 2f4e2bc8dea73e93)
+OK   theta §4-1      c0e6cc973a3afdec (want c0e6cc973a3afdec)
+OK   theta §5        86ec08ab97ef187c (want 86ec08ab97ef187c)
+OK   precheck        899dd027ce9b9245 (want 899dd027ce9b9245)
+BLOCK_PINS: 11/11
+
+UNCHANGED_DIFF (bd8e7d0cf..7c8400ae7): ''

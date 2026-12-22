@@ -1,13 +1,13 @@
 ---
 title: "Codex GU 회신 — DEM 요청문 03 GT 고친 묶음 좁은 재확인 (7c8400ae7) — M6 (i) 조건부 GO (로컬 회수 GO · 지금 목록만 보고 push 는 NO-GO) · (iv-a) 조건부 GO (같은 전송 조건 · 등록 쌍 유지) · (iv-b) 조건부 GO (원격 · 판독 HEAD 등록 쌍 같음 · 회수 파일 목록 완전) · P0 없음 · P1 2 (서식 목록이 비는 반례 · 보기 명령을 따라도 빠지는 줄) · P2 2 (원격 기준 · 목록 완전성) · P3 (영수증 집계 · VOID_RUNS)"
 date: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [review, wad, dem, grain-boundary, lpscl, uma, theta, codex, reply, letter]
 letter: GU
 track: wad
 channel: codex
 kind: reply
-status: "수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거 ZIP 27 항목 반입 → kb/reviews/codex_GU_reply_evidence_2026_12_21/ · ZIP 안 SHA256SUMS 26 일치 · 시험용 주소만) · agy 회신 기다림 → 대조표 claude_GU_reconcile_…"
+status: "수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거 ZIP 27 항목 반입 → kb/reviews/codex_GU_reply_evidence_2026_12_21/ · ZIP 안 SHA256SUMS 26 일치 · 시험용 주소만) · 대조표 claude_GU_reconcile_dem03_gt_fix_bundle_2026_12_22.md (12-22)"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -17,7 +17,7 @@ claimType: mixed
 evidenceScope: multi-source-primary
 ---
 
-요청: `kb/reviews/codex_GU_prompt_dem03_gt_fix_bundle_2026_12_21.md` · 증거 `kb/reviews/codex_GU_reply_evidence_2026_12_21/` (ZIP sha256 `2b96f68d302ebc0d…`) · 대조표 (agy 회신 뒤) `kb/reviews/claude_GU_reconcile_…`
+요청: `kb/reviews/codex_GU_prompt_dem03_gt_fix_bundle_2026_12_21.md` · 증거 `kb/reviews/codex_GU_reply_evidence_2026_12_21/` (ZIP sha256 `2b96f68d302ebc0d…`) · 대조표 `kb/reviews/claude_GU_reconcile_dem03_gt_fix_bundle_2026_12_22.md`
 
 > 아래는 증거 ZIP 의 `GU_reply.md` 원문 그대로 (Codex 상세 회신) · 맨 아래 부록은 사용자가 먼저 붙여 넣은 Codex 창 요약 (로컬 경로 줄만 뺌).
 

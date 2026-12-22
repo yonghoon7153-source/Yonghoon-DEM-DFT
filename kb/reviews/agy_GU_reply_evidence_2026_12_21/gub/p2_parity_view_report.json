@@ -1,0 +1,561 @@
+{
+  "cmark_module": null,
+  "ast_parity": {
+    "FXN": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "FXT": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "FXB": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "FXL": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "FXD": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "PCT": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "EMR": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "LCAP": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "cws": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "cpu": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "dest": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "empair": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "hspan": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "lspan": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    },
+    "flines": {
+      "equal": true,
+      "theta_unparse": null,
+      "stage2_unparse": null
+    }
+  },
+  "ast_all_equal": true,
+  "behavioral_parity_diffs": [],
+  "behavioral_parity_count": 33,
+  "bypass_tests": {
+    "fxd_bypass_escaped_dquote": {
+      "lines": [
+        "> [192.0.",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 1 줄 (fxd_bypass_escaped_dquote.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 fxd_bypass_escaped_dquote.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== fxd_bypass_escaped_dquote.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/fxd_bypass_escaped_dquote.log | sed -n '2{=;p}' )",
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "fxd_bypass_escaped_squote": {
+      "lines": [
+        "> [192.0.",
+        "> ]: /x 'a\\'b'",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 1 줄 (fxd_bypass_escaped_squote.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 fxd_bypass_escaped_squote.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== fxd_bypass_escaped_squote.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/fxd_bypass_escaped_squote.log | sed -n '2{=;p}' )",
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "fxd_bypass_escaped_paren": {
+      "lines": [
+        "> [192.0.",
+        "> ]: /x (a\\(b)",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 1 줄 (fxd_bypass_escaped_paren.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 fxd_bypass_escaped_paren.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== fxd_bypass_escaped_paren.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/fxd_bypass_escaped_paren.log | sed -n '2{=;p}' )",
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "fxd_bypass_escaped_angle": {
+      "lines": [
+        "> [192.0.",
+        "> ]: <http://example.invalid/\\<>",
+        ">",
+        "> [192.0.]2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 1 줄 (fxd_bypass_escaped_angle.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 fxd_bypass_escaped_angle.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== fxd_bypass_escaped_angle.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/fxd_bypass_escaped_angle.log | sed -n '2{=;p}' )",
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "fxd_bypass_user_alice": {
+      "lines": [
+        "> [ali",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [ali]ce"
+      ],
+      "theta_scan_rc": 1,
+      "theta_scan_out": "⛔ 계정 이름 남음 (fxd_bypass_user_alice.log)",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 1 줄 (fxd_bypass_user_alice.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 fxd_bypass_user_alice.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== fxd_bypass_user_alice.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/fxd_bypass_user_alice.log | sed -n '2{=;p}' )",
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "fxd_bypass_host_node01": {
+      "lines": [
+        "> [nod",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [nod]e01"
+      ],
+      "theta_scan_rc": 1,
+      "theta_scan_out": "⛔ 호스트 이름 남음 (fxd_bypass_host_node01.log)",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 1 줄 (fxd_bypass_host_node01.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 fxd_bypass_host_node01.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== fxd_bypass_host_node01.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/fxd_bypass_host_node01.log | sed -n '2{=;p}' )",
+      "theta_flines": [
+        2
+      ],
+      "stage2_flines": [
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "fxd_bypass_v6": {
+      "lines": [
+        "> [2001:db8",
+        "> ]: /x \"a\\\"b\"",
+        ">",
+        "> [2001:db8]::1"
+      ],
+      "theta_scan_rc": 1,
+      "theta_scan_out": "⛔ IP 주소 남음 (fxd_bypass_v6.log)",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 3 줄 (fxd_bypass_v6.log 3) · 파일:줄만 (내용은 안 찍는다)\n  서식 fxd_bypass_v6.log:1\n  서식 fxd_bypass_v6.log:2\n  서식 fxd_bypass_v6.log:4\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== fxd_bypass_v6.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/fxd_bypass_v6.log | sed -n '1,2{=;p};4{=;p}' )",
+      "theta_flines": [
+        1,
+        2,
+        4
+      ],
+      "stage2_flines": [
+        1,
+        2,
+        4
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [
+        4
+      ],
+      "stage2_any_view_ip_hit": true,
+      "stage2_any_view_secret_hit": false
+    },
+    "hspan_quote_desync_cm_html5": {
+      "lines": [
+        "<a \" 192.<b y=\"",
+        ">",
+        "\">0.2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (hspan_quote_desync_cm_html5.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 hspan_quote_desync_cm_html5.log:1\n  서식 hspan_quote_desync_cm_html5.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== hspan_quote_desync_cm_html5.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/hspan_quote_desync_cm_html5.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "hspan_quote_desync_unquoted_attr": {
+      "lines": [
+        "<a x=a\"b> 192.<b y=\"",
+        ">",
+        "\">0.2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (hspan_quote_desync_unquoted_attr.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 hspan_quote_desync_unquoted_attr.log:1\n  서식 hspan_quote_desync_unquoted_attr.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== hspan_quote_desync_unquoted_attr.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/hspan_quote_desync_unquoted_attr.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "hspan_quote_desync_user": {
+      "lines": [
+        "<a \" al<b y=\"",
+        ">",
+        "\">ice"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (hspan_quote_desync_user.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 hspan_quote_desync_user.log:1\n  서식 hspan_quote_desync_user.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== hspan_quote_desync_user.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/hspan_quote_desync_user.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "hspan_quote_desync_bogus_endtag": {
+      "lines": [
+        "</1\" > 192.<b y=\"",
+        ">",
+        "\">0.2.1"
+      ],
+      "theta_scan_rc": 1,
+      "theta_scan_out": "⛔ IP 주소 남음 (hspan_quote_desync_bogus_endtag.log)",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (hspan_quote_desync_bogus_endtag.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 hspan_quote_desync_bogus_endtag.log:1\n  서식 hspan_quote_desync_bogus_endtag.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== hspan_quote_desync_bogus_endtag.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/hspan_quote_desync_bogus_endtag.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "hspan_comment_bang_close": {
+      "lines": [
+        "192.<!--",
+        "--!>",
+        "-->0.2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (hspan_comment_bang_close.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 hspan_comment_bang_close.log:1\n  서식 hspan_comment_bang_close.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== hspan_comment_bang_close.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/hspan_comment_bang_close.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [
+        1
+      ],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "lspan_bq_paren_in_title": {
+      "lines": [
+        "> [192.](http://example.invalid",
+        "> \"a)b",
+        "> \")0.2.1"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (lspan_bq_paren_in_title.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 lspan_bq_paren_in_title.log:1\n  서식 lspan_bq_paren_in_title.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== lspan_bq_paren_in_title.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/lspan_bq_paren_in_title.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [
+        1
+      ],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "lspan_bq_paren_user": {
+      "lines": [
+        "> [al](http://example.invalid",
+        "> \"a)b",
+        "> \")ice"
+      ],
+      "theta_scan_rc": 0,
+      "theta_scan_out": "",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (lspan_bq_paren_user.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 lspan_bq_paren_user.log:1\n  서식 lspan_bq_paren_user.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== lspan_bq_paren_user.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/lspan_bq_paren_user.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [
+        1
+      ],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    },
+    "lspan_plain_paren_in_title": {
+      "lines": [
+        "[192.](http://example.invalid",
+        "\"a)b",
+        "\")0.2.1"
+      ],
+      "theta_scan_rc": 1,
+      "theta_scan_out": "⛔ IP 주소 남음 (lspan_plain_paren_in_title.log)",
+      "theta_fmt_rc": 0,
+      "theta_fmt_out": "서식 목록 — 2 줄 (lspan_plain_paren_in_title.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 lspan_plain_paren_in_title.log:1\n  서식 lspan_plain_paren_in_title.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== lspan_plain_paren_in_title.log' && git -C ~/work/wt_gbth show 0000000000000000000000000000000000000000:db/raw/test_run/lspan_plain_paren_in_title.log | sed -n '1,2{=;p}' )",
+      "theta_flines": [
+        1,
+        2
+      ],
+      "stage2_flines": [
+        1,
+        2
+      ],
+      "stage2_bad_lines": [
+        1
+      ],
+      "stage2_guard_lines": [],
+      "stage2_any_view_ip_hit": false,
+      "stage2_any_view_secret_hit": false
+    }
+  },
+  "viewcmd_tests": {
+    "ansi_hide.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 1 줄 (ansi_hide.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 ansi_hide.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== ansi_hide.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/ansi_hide.log | sed -n '2{=;p}' )",
+      "fmt_out_tail": "  서식 목록 — 1 줄 (ansi_hide.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 ansi_hide.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== ansi_hide.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/ansi_hide.log | sed -n '2{=;p}' )",
+      "viewcmd": "( echo '== ansi_hide.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/ansi_hide.log | sed -n '2{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== ansi_hide.log\\n2\\n\\x1b[8mhidden\\x1b[0m\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "bad_multiline.json": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 1 줄 (bad_multiline.json 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 bad_multiline.json:json\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== bad_multiline.json' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/bad_multiline.json | grep -aoE '\"([^\"\\\\]|\\\\.)*\"' | awk 'n[$0]++ == 0' )",
+      "fmt_out_tail": "  서식 목록 — 1 줄 (bad_multiline.json 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 bad_multiline.json:json\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== bad_multiline.json' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/bad_multiline.json | grep -aoE '\"([^\"\\\\]|\\\\.)*\"' | awk 'n[$0]++ == 0' )",
+      "viewcmd": "( echo '== bad_multiline.json' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/bad_multiline.json | grep -aoE '\"([^\"\\\\]|\\\\.)*\"' | awk 'n[$0]++ == 0' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== bad_multiline.json\\n\"note\"\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "bad_utf8.json": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 2 줄 (bad_utf8.json 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 bad_utf8.json:1\n  서식 bad_utf8.json:json\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== bad_utf8.json' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/bad_utf8.json | grep -aoE '\"([^\"\\\\]|\\\\.)*\"' | awk 'n[$0]++ == 0' )",
+      "fmt_out_tail": "  서식 목록 — 2 줄 (bad_utf8.json 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 bad_utf8.json:1\n  서식 bad_utf8.json:json\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== bad_utf8.json' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/bad_utf8.json | grep -aoE '\"([^\"\\\\]|\\\\.)*\"' | awk 'n[$0]++ == 0' )",
+      "viewcmd": "( echo '== bad_utf8.json' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/bad_utf8.json | grep -aoE '\"([^\"\\\\]|\\\\.)*\"' | awk 'n[$0]++ == 0' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== bad_utf8.json\\n\"k\"\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "cr_hide.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 1 줄 (cr_hide.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 cr_hide.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== cr_hide.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/cr_hide.log | sed -n '2{=;p}' )",
+      "fmt_out_tail": "  서식 목록 — 1 줄 (cr_hide.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 cr_hide.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== cr_hide.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/cr_hide.log | sed -n '2{=;p}' )",
+      "viewcmd": "( echo '== cr_hide.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/cr_hide.log | sed -n '2{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== cr_hide.log\\n2\\n192.0.2.1\\rharmless_overwrite\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "crlf.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 3 줄 (crlf.log 3) · 파일:줄만 (내용은 안 찍는다)\n  서식 crlf.log:1\n  서식 crlf.log:2\n  서식 crlf.log:3\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== crlf.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/crlf.log | sed -n '1,3{=;p}' )",
+      "fmt_out_tail": "  서식 목록 — 3 줄 (crlf.log 3) · 파일:줄만 (내용은 안 찍는다)\n  서식 crlf.log:1\n  서식 crlf.log:2\n  서식 crlf.log:3\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== crlf.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/crlf.log | sed -n '1,3{=;p}' )",
+      "viewcmd": "( echo '== crlf.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/crlf.log | sed -n '1,3{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== crlf.log\\n1\\nline1\\r\\n2\\n<b>line2</b>\\r\\n3\\nline3\\r\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "many_lines.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 214 줄 (many_lines.log 214) · 파일:줄만 (내용은 안 찍는다)\n  서식 many_lines.log:1\n  서식 many_lines.log:2\n  서식 many_lines.log:3\n  서식 many_lines.log:4\n  서식 many_lines.log:5\n  서식 many_lines.log:6\n  서식 many_lines.log:7\n  서식 many_lines.log:8\n  서식 many_lines.log:9\n  서식 many_lines.log:10\n  서식 many_lines.log:11\n  서식 many_lines.log:12\n  서식 many_lines.log:13\n  서식 many_lines.log:14",
+      "fmt_out_tail": "  서식 many_lines.log:198\n  서식 many_lines.log:199\n  서식 many_lines.log:200\n  서식 … +14 more\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== many_lines.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/many_lines.log | sed -n '1,214{=;p}' )",
+      "viewcmd": "( echo '== many_lines.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/many_lines.log | sed -n '1,214{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== many_lines.log\\n1\\n<b>line1</b>\\n2\\n<b>line2</b>\\n3\\n<b>line3</b>\\n4\\n<b>line4</b>\\n5\\n<b>line5</b>\\n6\\n<b>line6</b>\\n7\\n<b>line7</b>\\n8\\n<b>line8</b>\\n9\\n<b>line9</b>\\n10\\n<b>line10</b>\\n11\\n<b>line11</b>\\n12\\n<b>line12</b>\\n13\\n<b>line13</b>\\n14\\n<b>line14</b>\\n15\\n<b>line15</b>\\n16\\n<b>line16</b>\\n17\\n<b>line17</b>\\n18\\n<b>line18</b>\\n19\\n<b>line19</b>\\n20\\n<b>line20</b>\\n21\\n<b>line21</b>\\n22\\n<b>line22</b>\\n23\\n<b>line23</b>\\n24\\n<b>line24</b>\\n25\\n<b>line25</b>\\n26\\n<b>line26</b>\\n27\\n<b>line27</b>\\n28\\n<b>line28</b>\\n29\\n<b>line29</b>\\n30\\n<b>line30</b>\\n31\\n<b>line31</b>\\n32\\n<b>line32</b>\\n33\\n<b>line33</b>\\n34\\n<b>line34</b>\\n35\\n<b>line35</b>\\n36\\n<b>line36</b>\\n37\\n<b>line37</b>\\n38\\n<b>line38</b>\\n39\\n<b>line39</b>\\n40\\n<b>line40</b>\\n41\\n<b>line41</b>\\n42\\n<b>line42</b>\\n43\\n<b>line43</b>\\n44\\n<b>line44</b>\\n45\\n<b>line45</b>\\n46\\n<b>line46</b>\\n47\\n<b>line47</b>\\n48\\n<b>line48</b>\\n49\\n<b>line49</b>\\n50\\n<b>line50</b>\\n51\\n<b>line51</b>\\n52\\n<b>line52</b>\\n53\\n<b>line53</b>\\n54\\n<b>line54</b>\\n55\\n<b>line55</b>\\n56\\n<b>line56</b>\\n57\\n<b>line57</b>\\n58\\n<b>line58</b>\\n59\\n<b>line59</b>\\n60\\n<b>line60</b>\\n61\\n<b>line61</b>\\n62\\n<b>line62</b>\\n63\\n<b>line63</b>\\n64\\n<b>line64</b>\\n65\\n<b>line65</b>\\n66\\n<b>line66</b>\\n67\\n<b>line67</b>\\n68\\n<b>line68</b>\\n69\\n<b>line69</b>\\n70\\n<b>line70</b>\\n71\\n<b>line71</b>\\n72\\n<b>line72</b>\\n73\\n<b>line73</b>\\n74\\n<b>line74</b>\\n75\\n<b>line75</b>\\n76\\n<b>line76</b>\\n77\\n<b>line77</b>\\n78\\n<b>line78</b>\\n79\\n<b>line79</b>\\n80\\n<b>line80</b>\\n81\\n<b>line81</b>\\n82\\n<b>line82</b>\\n83\\n<b>line83</b>\\n84\\n<b>line84</b>\\n85\\n<b>line85</b>\\n86\\n<b>line86</b>\\n87\\n<b>line87</b>\\n88\\n<b>line88</b>\\n89\\n<b>line89</b>\\n90\\n<b>line90</b>\\n91\\n<b>line91</b>\\n92\\n<b>line92</b>\\n93\\n<b>line93</b>\\n94\\n<b>line94</b>\\n95\\n<b>line95</b>\\n96\\n<b>line96</b>\\n97\\n<b>line97</b>\\n98\\n<b>line98</b>\\n99\\n<b>line99</b>\\n100\\n<b>line100</b>\\n101\\n<b>line101</b>\\n102\\n<b>line102</b>\\n103\\n<b>line103</b>\\n104\\n<b>line104</b>\\n105\\n<b>line105</b>\\n106\\n<b>line106</b>\\n107\\n<b>line107</b>\\n108\\n<b>line108</b>\\n109\\n<b>line109</b>\\n110\\n<b>line110</b>\\n111\\n<b>line111</b>\\n112\\n<b>line112</b>\\n113\\n<b>line113</b>\\n114\\n<b>line114</b>\\n115\\n<b>line115</b>\\n116\\n<b>line116</b>\\n117\\n<b>line117</b>\\n118\\n<b>line118</b>\\n119\\n<b>line119</b>\\n120\\n<b>line120</b>\\n121\\n<b>line121</b>\\n122\\n<b>line122</b>\\n123\\n<b>line123</b>\\n124\\n<b>line124</b>\\n125\\n<b>line125</b>\\n126\\n<b>line126</b>\\n127\\n<b>line127</b>\\n128\\n<b>line128</b>\\n129\\n<b>line129</b>\\n130\\n<b>line130</b>\\n131\\n<b>line131</b>\\n132\\n<b>line132</b>\\n133\\n<b>line133</b>\\n134\\n<b>line134</b>\\n135\\n<b>line135</b>\\n136\\n<b>line136</b>\\n137\\n<b>line137</b>\\n138\\n<b>line138</b>\\n139\\n<b>line139</b>\\n140\\n<b>line140</b>\\n141\\n<b>line141</b>\\n142\\n<b>line142</b>\\n143\\n<b>line143</b>\\n144\\n<b>line144</b>\\n145\\n<b>line145</b>\\n146\\n<b>line146</b>\\n147\\n<b>line147</b>\\n148\\n<b>line148</b>\\n149\\n<b>line149</b>\\n150\\n<b>line150</b>\\n151\\n<b>line151</b>\\n152\\n<b>line152</b>\\n153\\n<b>line153</b>\\n154\\n<b>line154</b>\\n155\\n<b>line155</b>\\n156\\n<b>line156</b>\\n157\\n<b>line157</b>\\n158\\n<b>line158</b>\\n159\\n<b>line159</b>\\n160\\n<b>line160</b>\\n161\\n<b>line161</b>\\n162\\n<b>line162</b>\\n163\\n<b>line163</b>\\n164\\n<b>line164</b>\\n165\\n<b>line165</b>\\n166\\n<b>line166</b>\\n167\\n<b>line167</b>\\n168\\n<b>line168</b>\\n169\\n<b>line169</b>\\n170\\n<b>line170</b>\\n171\\n<b>line171</b>\\n172\\n<b>line172</b>\\n173\\n<b>line173</b>\\n174\\n<b>line174</b>\\n175\\n<b>line175</b>\\n176\\n<b>line176</b>\\n177\\n<b>line177</b>\\n178\\n<b>line178</b>\\n179\\n<b>line179</b>\\n180\\n<b>line180</b>\\n181\\n<b>line181</b>\\n182\\n<b>line182</b>\\n183\\n<b>line183</b>\\n184\\n<b>line184</b>\\n185\\n<b>line185</b>\\n186\\n<b>line186</b>\\n187\\n<b>line187</b>\\n188\\n<b>line188</b>\\n189\\n<b>line189</b>\\n190\\n<b>line190</b>\\n191\\n<b>line191</b>\\n192\\n<b>line192</b>\\n193\\n<b>line193</b>\\n194\\n<b>line194</b>\\n195\\n<b>line195</b>\\n196\\n<b>line196</b>\\n197\\n<b>line197</b>\\n198\\n<b>line198</b>\\n199\\n<b>line199</b>\\n200\\n<b>line200</b>\\n201\\n<b>line201</b>\\n202\\n<b>line202</b>\\n203\\n<b>line203</b>\\n204\\n<b>line204</b>\\n205\\n<b>line205</b>\\n206\\n<b>line206</b>\\n207\\n<b>line207</b>\\n208\\n<b>line208</b>\\n209\\n<b>line209</b>\\n210\\n<b>line210</b>\\n211\\n<b>line211</b>\\n212\\n<b>line212</b>\\n213\\n<b>line213</b>\\n214\\n<b>line214</b>\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "no_trail_nl.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 1 줄 (no_trail_nl.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 no_trail_nl.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== no_trail_nl.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/no_trail_nl.log | sed -n '2{=;p}' )",
+      "fmt_out_tail": "  서식 목록 — 1 줄 (no_trail_nl.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 no_trail_nl.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== no_trail_nl.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/no_trail_nl.log | sed -n '2{=;p}' )",
+      "viewcmd": "( echo '== no_trail_nl.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/no_trail_nl.log | sed -n '2{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== no_trail_nl.log\\n2\\n<b>last</b>'",
+        "stderr_repr": "b''"
+      }
+    },
+    "nul_bytes.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 1 줄 (nul_bytes.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 nul_bytes.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== nul_bytes.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/nul_bytes.log | sed -n '2{=;p}' )",
+      "fmt_out_tail": "  서식 목록 — 1 줄 (nul_bytes.log 1) · 파일:줄만 (내용은 안 찍는다)\n  서식 nul_bytes.log:2\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== nul_bytes.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/nul_bytes.log | sed -n '2{=;p}' )",
+      "viewcmd": "( echo '== nul_bytes.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/nul_bytes.log | sed -n '2{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== nul_bytes.log\\n2\\nbefore\\x00after\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "suppress_whole.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 2 줄 (suppress_whole.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 suppress_whole.log:1\n  서식 suppress_whole.log:3\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== suppress_whole.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/suppress_whole.log | sed -n '1{=;p};3{=;p}' )",
+      "fmt_out_tail": "  서식 목록 — 2 줄 (suppress_whole.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 suppress_whole.log:1\n  서식 suppress_whole.log:3\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== suppress_whole.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/suppress_whole.log | sed -n '1{=;p};3{=;p}' )",
+      "viewcmd": "( echo '== suppress_whole.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/suppress_whole.log | sed -n '1{=;p};3{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== suppress_whole.log\\n1\\n`ok`\\n3\\n[x]((((((((((((((((((((((((((((((((((((z))))))))))))))))))))))))))))))))))))\\n'",
+        "stderr_repr": "b''"
+      }
+    },
+    "u_linesep.log": {
+      "fmt_rc": 0,
+      "fmt_out_head": "  서식 목록 — 3 줄 (u_linesep.log 3) · 파일:줄만 (내용은 안 찍는다)\n  서식 u_linesep.log:2\n  서식 u_linesep.log:3\n  서식 u_linesep.log:4\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== u_linesep.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/u_linesep.log | sed -n '2,4{=;p}' )",
+      "fmt_out_tail": "  서식 목록 — 3 줄 (u_linesep.log 3) · 파일:줄만 (내용은 안 찍는다)\n  서식 u_linesep.log:2\n  서식 u_linesep.log:3\n  서식 u_linesep.log:4\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== u_linesep.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/u_linesep.log | sed -n '2,4{=;p}' )",
+      "viewcmd": "( echo '== u_linesep.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/u_linesep.log | sed -n '2,4{=;p}' )",
+      "viewcmd_exec": {
+        "rc": 0,
+        "stdout_repr": "b'== u_linesep.log\\n2\\na\\xc2\\x85b\\n3\\nc\\xe2\\x80\\xa8d\\n4\\ne\\xe2\\x80\\xa9f\\n'",
+        "stderr_repr": "b''"
+      }
+    }
+  },
+  "suppress_whole_test": {
+    "with_line1_fmt": {
+      "rc": 0,
+      "out": "서식 목록 — 3 줄 (with_line1_fmt.log 3) · 파일:줄만 (내용은 안 찍는다)\n  서식 with_line1_fmt.log:1\n  서식 with_line1_fmt.log:3\n  서식 with_line1_fmt.log:4\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== with_line1_fmt.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/with_line1_fmt.log | sed -n '1{=;p};3,4{=;p}' )",
+      "any_odd_vws": true
+    },
+    "without_line1_fmt": {
+      "rc": 0,
+      "out": "서식 목록 — 2 줄 (without_line1_fmt.log 2) · 파일:줄만 (내용은 안 찍는다)\n  서식 without_line1_fmt.log:3\n  서식 without_line1_fmt.log:4\n  보기 (이 기계에서만 · 아무 데도 안 보냄 · 봉인 · JSON 은 따옴표 안 글만 — 수는 안 보임): ( echo '== without_line1_fmt.log' && git -C ~/work/wt_gbth show e36a78a063a1c54ec93e2e47088123094274524b:db/raw/test_run/without_line1_fmt.log | sed -n '3,4{=;p}' )",
+      "any_odd_vws": true
+    }
+  }
+}

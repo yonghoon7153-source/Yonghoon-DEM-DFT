@@ -1,0 +1,246 @@
+{
+  "h64_audit": {
+    "all_4_blocks_identical_h64": true,
+    "h64_def": "h64() { local o; [ -f \"$1\" ] && [ ! -L \"$1\" ] && o=$(sha256sum < \"$1\") && o=${o%% *} && [[ $o =~ ^[0-9a-f]{64}$ ]] && printf '%s' \"$o\"; }",
+    "cases": [
+      {
+        "id": "h_normal",
+        "desc": "Normal regular file",
+        "expect_ok": true,
+        "actual_rc": 0,
+        "stdout": "a948904f2f0f479b8f8197694b30184b0d2ed1c1cd2a1ec0fb85d299a192a447",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_backslash_nl_fname",
+        "desc": "Regular file with backslash & newline in filename (stdin < avoids GNU \\ escape)",
+        "expect_ok": true,
+        "actual_rc": 0,
+        "stdout": "a948904f2f0f479b8f8197694b30184b0d2ed1c1cd2a1ec0fb85d299a192a447",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_symlink",
+        "desc": "Symlink to regular file -> reject",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_dir",
+        "desc": "Directory -> reject",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_fifo",
+        "desc": "FIFO -> reject without hanging",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_chmod000",
+        "desc": "Unreadable chmod 000 regular file -> reject",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "environment: line 2: /tmp/gu_h64_oy4ebgw9/noread.txt: Permission denied\n",
+        "ok": true
+      },
+      {
+        "id": "h_upper_default",
+        "desc": "Uppercase hex output (default shopt) -> reject",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_upper_nocasematch",
+        "desc": "BUG: Uppercase hex output under shopt -s nocasematch -> ACCEPTED!",
+        "expect_ok": false,
+        "actual_rc": 0,
+        "stdout": "A948904F2F0F479B8F8197694B30184B0D2ED1C1CD2A1EC0FB85D299A192A447",
+        "stderr": "",
+        "ok": false
+      },
+      {
+        "id": "h_len63",
+        "desc": "63-char hex output -> reject",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_len65",
+        "desc": "65-char hex output -> reject",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_rc7_valid_out",
+        "desc": "sha256sum prints valid 64-hex then exits 7 -> reject",
+        "expect_ok": false,
+        "actual_rc": 7,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      },
+      {
+        "id": "h_leading_backslash",
+        "desc": "Leading backslash in sha256sum stdout -> reject",
+        "expect_ok": false,
+        "actual_rc": 1,
+        "stdout": "",
+        "stderr": "",
+        "ok": true
+      }
+    ]
+  },
+  "shopt_v9_v11_e2e": [
+    {
+      "id": "s5_nocasematch_upper_sha",
+      "desc": "§5 under shopt -s nocasematch accepts UPPERCASE SHA past L1113 format check AND past L1114 VOID seal check",
+      "default_stop": "⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 SHA 가 64 자 sha256 이 아니다",
+      "nocasematch_stop": "⛔ 가지 claude/evac-2026-12-16 위가 아니다 (다른 가지 · 떨어진 HEAD) — 그 가지로 옮긴 뒤 다시",
+      "bypassed_l1113_and_l1114": true
+    },
+    {
+      "id": "s41_nocasematch_upper_dg",
+      "desc": "§4-1 under shopt -s nocasematch accepts UPPERCASE DG past L976 format guard",
+      "default_stop": "⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 DG 가 64 자 16 진이 아니다 (§4 끝 줄 그대로) — push 안 함",
+      "nocasematch_stop": "⛔ ~/work/wt_gbth 가 없거나 git worktree 가 아니다 — push 안 함",
+      "bypassed_l976": true
+    },
+    {
+      "id": "readonly_globignore_§2",
+      "desc": "§2 with readonly GLOBIGNORE='*'",
+      "rc": 1,
+      "failed_closed": true,
+      "stdout_last": "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (시작 안 함)",
+      "stderr_head": "bash: line 33: unset: GLOBIGNORE: cannot unset: readonly variable\n"
+    },
+    {
+      "id": "readonly_globignore_§4",
+      "desc": "§4 with readonly GLOBIGNORE='*'",
+      "rc": 1,
+      "failed_closed": true,
+      "stdout_last": "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · 로컬 회수 ref 는 ⑤ 끝에서만 적힌다 — 같은 블록을 처음부터 다시)",
+      "stderr_head": "bash: line 590: unset: GLOBIGNORE: cannot unset: readonly variable\n"
+    },
+    {
+      "id": "readonly_globignore_§4-1",
+      "desc": "§4-1 with readonly GLOBIGNORE='*'",
+      "rc": 1,
+      "failed_closed": true,
+      "stdout_last": "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (③ 앞에서 멈췄으면 push 안 함 · ③ 에서 멈췄으면 push 실패 — 같은 push 블록을 다시)",
+      "stderr_head": "bash: line 6: unset: GLOBIGNORE: cannot unset: readonly variable\n"
+    },
+    {
+      "id": "readonly_globignore_§5",
+      "desc": "§5 with readonly GLOBIGNORE='*'",
+      "rc": 1,
+      "failed_closed": true,
+      "stdout_last": "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)",
+      "stderr_head": "fatal: not a git repository (or any of the parent directories): .git\n"
+    },
+    {
+      "id": "precheck_readonly_globignore_bypass",
+      "desc": "Frozen precheck (899dd027) with readonly GLOBIGNORE pointing to live sealed folder -> FALSE PASS!",
+      "rc": 0,
+      "false_pass": true,
+      "stdout_tail": "  ✓ tmux gbthv1 없음\n== ⑤ 판정\n✅ 확인 끝 — 다음 = θ 문서 §2 제출 블록 · V1 끝난 뒤 S0-5 시작 블록을 다시",
+      "stderr_head": "bash: line 3: unset: GLOBIGNORE: cannot unset: readonly variable\n"
+    },
+    {
+      "id": "v9_s4_jd_symlink",
+      "desc": "§4 target with jd_symlink",
+      "rc": 1,
+      "stopped_at_link_guard": true,
+      "stop_line": "⛔ 회수할 런 폴더 · out · in 가운데 링크가 있다 (~/work/runs/gbthv1_20261221_063048 — 실행기는 링크를 안 만든다 · GT V9) — 회수하지 않는다 (이 화면을 보내 주세요)"
+    },
+    {
+      "id": "v9_s4_jd_out_symlink",
+      "desc": "§4 target with jd_out_symlink",
+      "rc": 1,
+      "stopped_at_link_guard": true,
+      "stop_line": "⛔ 회수할 런 폴더 · out · in 가운데 링크가 있다 (~/work/runs/gbthv1_20261221_063048 — 실행기는 링크를 안 만든다 · GT V9) — 회수하지 않는다 (이 화면을 보내 주세요)"
+    },
+    {
+      "id": "v9_s4_jd_in_symlink",
+      "desc": "§4 target with jd_in_symlink",
+      "rc": 1,
+      "stopped_at_link_guard": true,
+      "stop_line": "⛔ 회수할 런 폴더 · out · in 가운데 링크가 있다 (~/work/runs/gbthv1_20261221_063048 — 실행기는 링크를 안 만든다 · GT V9) — 회수하지 않는다 (이 화면을 보내 주세요)"
+    },
+    {
+      "id": "v9_s4_runs_symlink",
+      "desc": "§4 target with runs_symlink",
+      "rc": 1,
+      "stopped_at_link_guard": false,
+      "stop_line": "⛔ 파일 없음: out/v1_uma_energies.json.sha256"
+    },
+    {
+      "id": "caller_euo_ifs_unset_user_§2",
+      "desc": "§2 under unset USER + set -euo pipefail + IFS=:",
+      "rc": 1,
+      "unbound_var_err": false,
+      "stop_line": "⛔ ~/lldvar 가 git worktree 가 아니다 (없거나 · 그냥 폴더)",
+      "stderr_head": ""
+    },
+    {
+      "id": "caller_euo_ifs_unset_user_§4",
+      "desc": "§4 under unset USER + set -euo pipefail + IFS=:",
+      "rc": 1,
+      "unbound_var_err": false,
+      "stop_line": "⛔ 봉인된 gbthv1 폴더가 하나가 아니다 (무효 런은 빼고 센다 · 0 = 아직이거나 멈춤 — 감시 화면의 판정 · ⚠ 줄을 보내 주세요 · 2 이상 = 봉인이 둘)",
+      "stderr_head": ""
+    },
+    {
+      "id": "caller_euo_ifs_unset_user_§4-1",
+      "desc": "§4-1 under unset USER + set -euo pipefail + IFS=:",
+      "rc": 1,
+      "unbound_var_err": false,
+      "stop_line": "⛔ ~/work/wt_gbth 가 없거나 git worktree 가 아니다 — push 안 함",
+      "stderr_head": ""
+    },
+    {
+      "id": "caller_euo_ifs_unset_user_§5",
+      "desc": "§5 under unset USER + set -euo pipefail + IFS=:",
+      "rc": 1,
+      "unbound_var_err": false,
+      "stop_line": "⛔ 가지 claude/evac-2026-12-16 위가 아니다 (다른 가지 · 떨어진 HEAD) — 그 가지로 옮긴 뒤 다시",
+      "stderr_head": "fatal: not a git repository (or any of the parent directories): .git\n"
+    },
+    {
+      "id": "v9_pv_unset_user_set_u",
+      "desc": "§4 L912 PV expansion under set -u with unset USER",
+      "rc": 0,
+      "stdout": "alice",
+      "stderr": "",
+      "ok": true
+    },
+    {
+      "id": "s4_l937_pipefail_sigpipe_demo",
+      "desc": "Demonstrate grep -q early exit causes SIGPIPE (rc 141) under caller set -o pipefail when input >64KB (cf. §4 L937)",
+      "rc": 1,
+      "failed_under_pipefail": true
+    }
+  ]
+}
