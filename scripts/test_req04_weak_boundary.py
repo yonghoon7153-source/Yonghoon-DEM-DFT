@@ -804,6 +804,8 @@ class TestFaces(Case):
         self.assertEqual(wb.open_cells({**cells, 9: False}, text), [9])                     # a cell without any face
         up = [(1, 2, "1.0", ("0.0", "0.0", "1.0"))]                                               # the wall face of a cell at a plate is not in the list: z is not looked at
         self.assertEqual((wb.open_cells({1: True, 2: True}, up), wb.open_cells({1: False, 2: True}, up)), ([], [1]))
+        for n in (("1.0", "0.0", "0.0"), ("0.0", "1.0", "0.0")):                                       # at a plate x and y both have to close
+            self.assertEqual(wb.open_cells({1: True, 2: True}, [(1, 2, "1.0", n)]), [1, 2])
         tiny = [(1, 2, "1.0", ("1.0", "0.0", "0.0")), (1, 2, "1.0", ("-1.0", "0.0", "0.0")), (1, 2, "3e-12", ("0.0", "1.0", "0.0"))]
         self.assertEqual((wb.open_cells({1: False, 2: False}, tiny), wb.open_cells({1: False, 2: False}, tiny[:2] + [(1, 2, "1e-12", ("0.0", "1.0", "0.0"))])), ([1, 2], []))
 
@@ -1163,6 +1165,8 @@ class TestDecision(Case):
         for name, k, bad, n in (("a radius of 0", 7, {"R_um": "0.0"}, (4, 1)), ("a word where yes or no belongs", 0, {"boundary": "inner"}, (4, 5))):      # with its faces and bonds
             self.one(name, lambda r: r._replace(particles=r.particles[:k] + (r.particles[k]._replace(**bad),) + r.particles[k + 1:]),
                      {c: ("HOLD", {"input_defect": {"particle": 1, "face_pair": n[0], "bond_pair": n[1]}}) for c in both})
+        for grow, want in ((4e-13, {}), (7e-13, {k: ("HOLD", {"input_defect": {"normal_not_unit": 1}}) for k in both})):          # |n|^2 - 1 = 8e-13 and 1.4e-12
+            self.one("the length of a normal", lambda r: face(n=tuple(wb.canon(float(x) * (1 + grow)) for x in r.faces[0].n))(r), want)
         self.one("a particle too many", lambda r: r._replace(particles=r.particles + (wb.Particle(9, "0.5", True),)),
                  {k: ("HOLD", {"input_defect": {"particle_count": 1}, "face_list_open": {"": 1}}) for k in both})
         self.one("a particle twice", lambda r: r._replace(particles=r.particles + r.particles[-1:]), {k: ("HOLD", {"input_defect": {"particle": 1, "particle_count": 1}}) for k in both})
