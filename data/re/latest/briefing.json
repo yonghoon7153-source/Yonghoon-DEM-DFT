@@ -1,7 +1,7 @@
 {
-  "as_of_date": "2026-12-21",
-  "generated_at": "2026-12-21 21:43:11",
-  "headline": "서울 평균 16.42억 · 국고채 5년 3.60% — 수도권 입지·금리·규제 브리핑",
+  "as_of_date": "2026-12-22",
+  "generated_at": "2026-12-22 10:11:05",
+  "headline": "서울 평균 16.42억 · 국고채 5년 3.61% — 수도권 입지·금리·규제 브리핑",
   "summary_3lines": [
     "KB 월간(2026-11) 아파트 평균 매매가 서울 16.42억(+0.40%) · 경기 6.46억(+1.34%).",
     "KB 주간(2026-12-14) 서울 25구 중 19곳, 경기 42시·구 중 24곳 상승 — 서울 25구·경기 15개 규제지역 유지(2026-12-18).",
@@ -12,7 +12,7 @@
       "id": "story-rates-dsr",
       "tag": "금리·대출 규제",
       "headline": "수도권 스트레스 DSR 3.0%p·시가별 6·4·2억 한도 — 주담대 계산기가 달라졌다",
-      "hook": "기준금리 3.25%·신규 COFIX 3.74%·국고채 5년 3.60% 환경에 수도권 3.00%p 스트레스 금리와 집값 구간별 대출 상한(15억↓ 6억 · 25억↓ 4억 · 25억↑ 2억)이 함께 작동합니다.",
+      "hook": "기준금리 3.25%·신규 COFIX 3.74%·국고채 5년 3.61% 환경에 수도권 3.00%p 스트레스 금리와 집값 구간별 대출 상한(15억↓ 6억 · 25억↓ 4억 · 25억↑ 2억)이 함께 작동합니다.",
       "story_arc": [
         {
           "step": "발단",
@@ -119,7 +119,7 @@
       ],
       "bull_vs_bear": "강세론: 반도체 일자리·GTX-A 개통이 남부 핵심지 전세·매매를 동시 견인 / 신중론: 경기 15개 규제지역 확대 여파 및 일부 지역 공급 부담",
       "beginner_tip": "지도에서 '지하철 ON → 신분당선·GTX-A·수인분당선'을 켜고 규제/비규제 배지를 함께 비교해 보세요.",
-      "source_url": "https://www.mk.co.kr/news/realestate/12239431",
+      "source_url": "https://www.mk.co.kr/news/realestate/12239383",
       "source_name": "매일경제 부동산"
     },
     {
@@ -157,7 +157,7 @@
       ],
       "bull_vs_bear": "강세론: 전세 강세가 매매 하단을 받치는 전형적 흐름 / 신중론: 전세대출 DSR 확대 및 보증 심사 강화로 전세가 상단도 제약",
       "beginner_tip": "전세 계약 전 HUG 공식 기준(선순위채권·주택유형·KB시세/공시가 산정 순서)을 반드시 직접 조회하고 특약을 넣으세요.",
-      "source_url": "https://www.mk.co.kr/news/realestate/12239081",
+      "source_url": "https://www.mk.co.kr/news/realestate/12239122",
       "source_name": "매일경제 부동산"
     },
     {
@@ -200,21 +200,54 @@
     }
   ],
   "comic": {
-    "date": "2026-12-21",
-    "episode_date": "2026-12-21",
-    "title": "한강뷰 꿈꾸다 DSR 3단계에 한강 건넌 날",
-    "subtitle": "기준금리 3.25% · COFIX 3.74% · 수도권 스트레스 DSR +3.00%p · 5년 주기형 실전 편",
-    "storyline_summary": "한강변 신축을 꿈꾸던 신혼부부가 서울 평균 16.42억과 수도권 스트레스 DSR +3.00%p 벽 앞에서 5년 주기형 주담대(생애최초 LTV 70%)와 수도권 역세권 지도로 현실적인 내 집을 찾는 유쾌한 6컷 스토리",
-    "panels": [
-      "1컷(민수): 소장님! 올해 드디어 한강 근처 신축 84㎡로 내 집 마련 하려고요!",
-      "2컷(박 소장): 좋죠! 서울 평균 16.4억, 한강변은 20억대예요. 보유 현금은 얼마세요?",
-      "3컷(민수): 현금 4억에 연봉 1억인데 변동형 넣으니 스트레스 +3.00%p에 한도가 뚝 떨어졌어?!",
-      "4컷(박 소장): 잠깐! 30년 만기엔 '5년 주기형' 넣으면 가산 40%(+1.20%p)라 약 5.8억까지!",
-      "5컷(지연): 오! 부대비 빼고 9.5억 예산으로 노원·도봉·김포·파주 역세권 단지가 다 떠!",
-      "6컷(민수·지연): 집은 역세권 실속 단지로 가고… / 한강뷰는 지하철 20분 타고 커피 들고 보러 오면 되지!"
-    ]
+    "date": "2026-12-22",
+    "episode_date": "2026-12-22",
+    "title": "한강뷰 꿈꾸다 DSR 3.0%p에 한강 건넌 날",
+    "subtitle": "수도권 스트레스 DSR 3.0%p · 시가별 6·4·2억 한도 · 5년 주기형 실전 편",
+    "storyline_summary": "현금 4억·연봉 1억 신혼부부가 2026-12 수도권 3.0%p 스트레스 DSR과 규제지역 LTV를 계산하며 5년 주기형으로 예산 내 역세권 단지를 찾는 6컷 스토리",
+    "panels": []
   },
   "news": [
+    {
+      "title": "“2550억 현금 통 크게 쐈다”…애플 들어선 강남 빌딩, 주인 누구길래",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239993",
+      "published": "Tue, 22 Dec 2026 09:35:09",
+      "summary": "넥슨 창업주 故 김정주 회장 두 딸 신논현역 인근 빌딩 매입 나서 NXC 지분 현금화해 자금 마련 애플 장기 임대차·노후 설비 유지비 변수넥슨 창업주 고(故) 김정주 회장의 두 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "“지연 손실액만 1500억원”…국토부, 서울시에 ‘GTX 삼성역 구상권’ 청구",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/economy/12239979",
+      "published": "Tue, 22 Dec 2026 09:18:13",
+      "summary": "철근 누락으로 무정차 통과 목표 올해 8월→내년 5~6월 밀려 완전개통도 2028년 10월로 지연 구체적인 청구 규모 미정국토교통부가 수도권광역급행철도(GTX) A 삼성역 개통 지..",
+      "origin": "rss"
+    },
+    {
+      "title": "내년 1월 아파트 입주 ‘반토막’...1만가구 중 서울은 465가구",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239927",
+      "published": "Tue, 22 Dec 2026 07:48:47",
+      "summary": "연초 전국 1만가구 집들이 미분양 많은 평택에 집중내년 1월 전국 아파트 입주 물량이 1만가구 남짓으로 올해 1월의 절반에도 못 미칠 전망이다. 서울은 3개 단지, 465가구만 입..",
+      "origin": "rss"
+    },
+    {
+      "title": "서울 아파트 거래 3천건대로 뚝…강남 주춤·동북권은 나홀로 강세",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239873",
+      "published": "Tue, 22 Dec 2026 06:22:37",
+      "summary": "서울 아파트 매매 3287건 동북권 1.59% 올라 최고 강남권 상승폭 0.23% 그쳐11월 서울 아파트 매매와 전월세 거래가 일제히 감소하면서 주택시장 전반의 거래 위축이 심화한..",
+      "origin": "rss"
+    },
+    {
+      "title": "청담 21평 23억·광교 33평 21억 … 강남 소형·경기 국평 가격 붙었다 [손품브리핑]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12239383",
+      "published": "Tue, 22 Dec 2026 05:00:00",
+      "summary": "매주 화요일, 손품 브리핑한국부동산원 12월 둘째 주 동향에서 서울은 0.10% 내렸고 하락 지역은 10곳으로 늘었다. 서초·강남구는 19주째, 송파구는 15주째 하락했다. 서울 ..",
+      "origin": "rss"
+    },
     {
       "title": "내년 1기 신도시 10만가구 재건축 길 열린다",
       "source": "매일경제 부동산",
@@ -336,19 +369,19 @@
       "origin": "rss"
     },
     {
-      "title": "자녀에 매번 아쉬운 소리 하느니…주택연금 들고 월263만원씩 받는다",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/economy/12239173",
-      "published": "Mon, 21 Dec 2026 14:00:00",
-      "summary": "주금공, 주택연금 수요 실태조사 가입후 월수입 187만→263만원 주택연금 비중, 절반가량 차지해 이유 1순위는 노후생활자금재원주택연금에 가입자들의 월평균 수입이 가입 전 187만..",
-      "origin": "rss"
-    },
-    {
       "title": "주택연금 들자 월수입 187만→263만원…41% 껑충",
       "source": "매일경제 부동산",
       "url": "https://www.mk.co.kr/news/economy/12239172",
       "published": "Mon, 21 Dec 2026 14:00:00",
       "summary": "월수입 76만원 늘어…여가비 쑥 집주인 38% “주택연금 가입할 것” 자녀 76% “부모 가입 긍정적”주택연금에 가입한 고령층의 월평균 수입이 가입 전보다 40% 넘게 늘어난 것으..",
+      "origin": "rss"
+    },
+    {
+      "title": "자녀에 매번 아쉬운 소리 하느니…주택연금 들고 월263만원씩 받는다",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/economy/12239173",
+      "published": "Mon, 21 Dec 2026 14:00:00",
+      "summary": "주금공, 주택연금 수요 실태조사 가입후 월수입 187만→263만원 주택연금 비중, 절반가량 차지해 이유 1순위는 노후생활자금재원주택연금에 가입자들의 월평균 수입이 가입 전 187만..",
       "origin": "rss"
     },
     {
@@ -366,49 +399,36 @@
       "published": "Mon, 21 Dec 2026 11:34:02",
       "summary": "전체 매출 1.5% 증가…SW·정보서비스 4.7% ↑ 측량·엔지니어링 사업체·종사자는 감소 기업 절반 이상 수도권 집중지난해 국내 공간정보산업의 매출이 11조5000억원에 육박한 ..",
       "origin": "rss"
-    },
-    {
-      "title": "내년 1월 입주아파트 올해의 ‘반토막’…서울은 고작 465가구뿐",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12239113",
-      "published": "Mon, 21 Dec 2026 11:33:39",
-      "summary": "입주물량 19개 단지 1만가구 올해 1월보다 58.5% 감소해내년 1월 전국 아파트 입주 물량이 1만가구 남짓으로 올해 1월의 절반에도 못 미칠 전망이다. 서울은 3개 단지, 46..",
-      "origin": "rss"
-    },
-    {
-      "title": "매년 10만명 넘게 사라진다…빨라지는 지방소멸, 비수도권 3곳만 인구 늘어",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12239106",
-      "published": "Mon, 21 Dec 2026 11:32:26",
-      "summary": "5년새 비수도권 69만여명 감소 충남·세종·충북만 인구 증가세지방 인구 감소가 이어지는 가운데서도 산업단지와 행정기관 등 일자리 기반을 갖춘 일부 지역으로는 오히려 사람이 몰리고 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "GS건설, 창사이래 도시정비 최대 수주액 달성…11조 돌파",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12239103",
-      "published": "Mon, 21 Dec 2026 11:31:54",
-      "summary": "기존 기록 11년 만에 경신GS건설이 올해 도시정비사업에서 11조원이 넘는 시공권을 확보하면서 창사 이래 최대 수주 실적을 달성했다. 2015년 세운 종전 기록 8조810억 원을 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "“남한산성입구역 도보 이용”…한신공영, ‘한신더휴 아르크엘’ 21일 청약 돌입",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12239099",
-      "published": "Mon, 21 Dec 2026 11:21:53",
-      "summary": "21일 특공·22일 1순위 해당지역 청약 총 140가구 일반분양 대상 금광동 일대 정비사업 호재한신공영이 21일부터 경기 성남시 중원구 금광동에 공급 중인 ‘남한산성입구역 한신더휴..",
-      "origin": "rss"
-    },
-    {
-      "title": "“서울 전세 비상? 경기도는 전쟁”…매물 67% 증발하고 전셋값 2배 폭등",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12239081",
-      "published": "Mon, 21 Dec 2026 10:56:40",
-      "summary": "서울 아파트 매매가격이 하락세로 돌아서는 등 수도권 주택 매매시장이 숨 고르기에 들어간 가운데 임대차시장은 정반대의 흐름을 보이고 있다. 특히 전세 매물이 연초 수준을 회복한 서울..",
-      "origin": "rss"
     }
   ],
   "youtube": [
+    {
+      "channel": "땅집고",
+      "focus": "조선일보 현장·임장",
+      "title": "3기 신도시라더니 지하철이 없다… 집값 호재 기대했던 중개업소마저 울상 #shorts",
+      "video_id": "oL4GuU91dB4",
+      "url": "https://www.youtube.com/watch?v=oL4GuU91dB4",
+      "thumbnail": "https://i.ytimg.com/vi/oL4GuU91dB4/hqdefault.jpg",
+      "published": "2026-12-22"
+    },
+    {
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "반포 미분양 때 집 산 서민들이 결국 밀려나는 진짜 이유 [윤지해 평론가]",
+      "video_id": "Xeh5J2kHf68",
+      "url": "https://www.youtube.com/watch?v=Xeh5J2kHf68",
+      "thumbnail": "https://i.ytimg.com/vi/Xeh5J2kHf68/hqdefault.jpg",
+      "published": "2026-12-21"
+    },
+    {
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "월가에 싹 다 퍼져있는 엔비디아에 대한 충격적 소문 [빈센트 위원 3부]",
+      "video_id": "5_n3yov_i1Y",
+      "url": "https://www.youtube.com/watch?v=5_n3yov_i1Y",
+      "thumbnail": "https://i.ytimg.com/vi/5_n3yov_i1Y/hqdefault.jpg",
+      "published": "2026-12-21"
+    },
     {
       "channel": "부읽남TV",
       "focus": "거시·시장 분석",
@@ -416,24 +436,6 @@
       "video_id": "1UHxF5GjrE0",
       "url": "https://www.youtube.com/watch?v=1UHxF5GjrE0",
       "thumbnail": "https://i.ytimg.com/vi/1UHxF5GjrE0/hqdefault.jpg",
-      "published": "2026-12-21"
-    },
-    {
-      "channel": "부읽남TV",
-      "focus": "거시·시장 분석",
-      "title": "반토막 난 코스피, 저라면 '이때' 살 겁니다 [손진석 기자 1부]",
-      "video_id": "1-uqm9Z1ehQ",
-      "url": "https://www.youtube.com/watch?v=1-uqm9Z1ehQ",
-      "thumbnail": "https://i.ytimg.com/vi/1-uqm9Z1ehQ/hqdefault.jpg",
-      "published": "2026-12-21"
-    },
-    {
-      "channel": "부읽남TV",
-      "focus": "거시·시장 분석",
-      "title": "대주주들이 자기 회사 주가를 일부러 낮추는 진짜 이유 [김민수 대표]",
-      "video_id": "kpeHmsgy7jw",
-      "url": "https://www.youtube.com/watch?v=kpeHmsgy7jw",
-      "thumbnail": "https://i.ytimg.com/vi/kpeHmsgy7jw/hqdefault.jpg",
       "published": "2026-12-21"
     },
     {
@@ -479,15 +481,6 @@
       "video_id": "QiEJIe2i8NA",
       "url": "https://www.youtube.com/watch?v=QiEJIe2i8NA",
       "thumbnail": "https://i.ytimg.com/vi/QiEJIe2i8NA/hqdefault.jpg",
-      "published": "2026-12-19"
-    },
-    {
-      "channel": "땅집고",
-      "focus": "조선일보 현장·임장",
-      "title": "\"이렇게 지으면 무조건 적자?\" 경기남부광역철도 살릴 유일한 조건 #shorts",
-      "video_id": "NyGHTDIYlKA",
-      "url": "https://www.youtube.com/watch?v=NyGHTDIYlKA",
-      "thumbnail": "https://i.ytimg.com/vi/NyGHTDIYlKA/hqdefault.jpg",
       "published": "2026-12-19"
     },
     {
