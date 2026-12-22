@@ -1,0 +1,129 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v7_numbering_pair-local_gap_wall-local_gap",
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "bed": {
+   "cells_per_d_se": 6,
+   "seed": 101,
+   "lx_um": 4.0,
+   "ly_um": 4.0,
+   "lz_um": 5.5,
+   "d_am_um": 2.0,
+   "n_am_target": 4
+  },
+  "mach": 0.02,
+  "frames": 360,
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "local_gap"
+ },
+ "pass_line": "mean D(renumber) <= max D(shake)",
+ "passed": {
+  "V7": true
+ },
+ "result": {
+  "D_gpa": {
+   "renumber1": 0.0,
+   "renumber2": 0.0,
+   "renumber3": 0.0,
+   "shake1": 3.15526910460617e-07,
+   "shake2": 2.3143897760443134e-07,
+   "shake3": 3.7146230992827344e-07,
+   "old_recolour1": 0.00035807147220911497,
+   "old_shake1": 5.01659789136008e-07,
+   "old_volume": 0.00035674620330258263
+  },
+  "largest_difference_gpa": {
+   "renumber1": 0.0,
+   "renumber2": 0.0,
+   "renumber3": 0.0,
+   "shake1": 3.749999999969056e-06,
+   "shake2": 1.2000000000345068e-06,
+   "shake3": 2.179999999990523e-06,
+   "old_recolour1": 0.0012344599999999928,
+   "old_shake1": 2.129999999989085e-06,
+   "old_volume": 0.0017152400000000068
+  },
+  "p_lid_last40_gpa": {
+   "base": 0.507896634,
+   "renumber1": 0.507896634,
+   "renumber2": 0.507896634,
+   "renumber3": 0.507896634,
+   "shake1": 0.50789664325,
+   "shake2": 0.50789639825,
+   "shake3": 0.5078966235,
+   "old_base": 0.354809191,
+   "old_recolour1": 0.35558600674999996,
+   "old_shake1": 0.3548089185,
+   "old_volume": 0.35398884875
+  },
+  "when_lid_reaches_0_30_gpa": {
+   "base": {
+    "lid_height_um": 2.2454105,
+    "porosity": 0.18384825402749305
+   },
+   "renumber1": {
+    "lid_height_um": 2.2454105,
+    "porosity": 0.18384825402749305
+   },
+   "renumber2": {
+    "lid_height_um": 2.2454105,
+    "porosity": 0.18384825402749305
+   },
+   "renumber3": {
+    "lid_height_um": 2.2454105,
+    "porosity": 0.18384825402749305
+   },
+   "shake1": {
+    "lid_height_um": 2.2454105,
+    "porosity": 0.18384825402749305
+   },
+   "shake2": {
+    "lid_height_um": 2.2454105,
+    "porosity": 0.18384825402749305
+   },
+   "shake3": {
+    "lid_height_um": 2.2454105,
+    "porosity": 0.18384825402749305
+   },
+   "old_base": {
+    "lid_height_um": 3.0313262,
+    "porosity": 0.39544754371865365
+   },
+   "old_recolour1": {
+    "lid_height_um": 3.0313262,
+    "porosity": 0.39544754371865365
+   },
+   "old_shake1": {
+    "lid_height_um": 3.0313262,
+    "porosity": 0.39544754371865365
+   },
+   "old_volume": {
+    "lid_height_um": 3.0313262,
+    "porosity": 0.39544754371865365
+   }
+  },
+  "end": {
+   "lid_height_um": 1.9229836,
+   "p_lid_gpa": 0.666124622,
+   "p_floor_gpa": 0.6935226385000001
+  },
+  "am_share_last20": {
+   "base": 0.5056710405,
+   "renumber1": 0.5056710405,
+   "renumber2": 0.5056710405,
+   "renumber3": 0.5056710405,
+   "shake1": 0.5056712054999999,
+   "shake2": 0.5056713515,
+   "shake3": 0.505671058
+  },
+  "nodes_three_or_more_share": 0.542227369768332,
+  "unsolved_share": 7.310106625402676e-06,
+  "worst_unsolved_change": 0.00136079,
+  "sweeps_mean": 1.8498508199999997,
+  "recolourings": 69.0
+ },
+ "engine_sha256_note": "of the judging step; base, renumber1, shake1 and the old-rule runs used the engine before it, renumber2, renumber3, shake2, shake3 this one",
+ "engine_sha256_before": "8c173e09df6e4e704ea810dd944d42bd973e400dd8c544237da412418efd3da0"
+}

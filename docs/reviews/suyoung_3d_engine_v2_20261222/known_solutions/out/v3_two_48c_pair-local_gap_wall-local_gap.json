@@ -1,0 +1,92 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v3_two_48c_pair-local_gap_wall-local_gap",
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "e_gpa": 140.0,
+  "nu": 0.25,
+  "rho": 2.9573170731707314,
+  "friction": 0.25,
+  "cells_per_diameter": 48,
+  "box_diameters": 1.25,
+  "start_gap_cells": 1.0,
+  "mach": 0.01,
+  "depth_cells": 4.2,
+  "shift_cells": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "local_gap",
+  "guide": true,
+  "dt": 0.00044225530354828174
+ },
+ "pass_line": {
+  "hertz": "|F/F_hertz - 1| <= 0.05 for d >= 2.0 cells",
+  "fe": "|F/F_fe - 1| <= 0.05 for d >= 2.0 cells",
+  "v5": "work back >= 0.95, no pull"
+ },
+ "passed": {
+  "V3 against Hertz": false,
+  "V3 against finite elements": true
+ },
+ "result": {
+  "points": 926800,
+  "frames": 262,
+  "window_cells": [
+   2.0,
+   4.194
+  ],
+  "worst_against_hertz": 0.22403123552295368,
+  "mean_against_hertz": 0.18276545639539152,
+  "worst_against_fe": 0.01474892863624,
+  "mean_against_fe": -0.003811817915123595,
+  "hertz_own_error_in_window": [
+   0.13982597864919932,
+   0.23338788665740884
+  ],
+  "at_cells": {
+   "0.5": [
+    1.129,
+    1.0654
+   ],
+   "1": [
+    1.1301,
+    1.0372
+   ],
+   "1.5": [
+    1.1136,
+    0.998
+   ],
+   "2": [
+    1.139,
+    0.9995
+   ],
+   "2.5": [
+    1.1639,
+    1.0022
+   ],
+   "3": [
+    1.1817,
+    0.9983
+   ],
+   "3.5": [
+    1.2024,
+    0.998
+   ],
+   "4": [
+    1.2192,
+    0.9949
+   ]
+  },
+  "load_begins_at_d_cells": 0.05000043982121127,
+  "lid_floor_difference": 0.011735922121201718,
+  "sideways_cells": 3.732501903587558e-06,
+  "guide_takes_of_lid_work": -0.00659558951619952,
+  "stopped": ""
+ },
+ "engine_sha256_note": "written at the end of the run, when the file had already been replaced; the run itself used the engine before it",
+ "engine_sha256_before": "8c173e09df6e4e704ea810dd944d42bd973e400dd8c544237da412418efd3da0"
+}

@@ -1,0 +1,59 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v7_numbering_pair-local_gap_wall-mirror",
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "bed": {
+   "cells_per_d_se": 6,
+   "seed": 101,
+   "lx_um": 4.0,
+   "ly_um": 4.0,
+   "lz_um": 5.5,
+   "d_am_um": 2.0,
+   "n_am_target": 4
+  },
+  "mach": 0.02,
+  "frames": 360,
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "mirror"
+ },
+ "pass_line": "mean D(renumber) <= max D(shake)",
+ "passed": {},
+ "result": {
+  "D_gpa": {
+   "renumber1": 0.0
+  },
+  "largest_difference_gpa": {
+   "renumber1": 0.0
+  },
+  "p_lid_last40_gpa": {
+   "base": 0.49479521574999996,
+   "renumber1": 0.49479521574999996
+  },
+  "when_lid_reaches_0_30_gpa": {
+   "base": {
+    "lid_height_um": 2.2252588,
+    "porosity": 0.1764572731944708
+   },
+   "renumber1": {
+    "lid_height_um": 2.2252588,
+    "porosity": 0.1764572731944708
+   }
+  },
+  "end": {
+   "lid_height_um": 1.9229836,
+   "p_lid_gpa": 0.6501337685,
+   "p_floor_gpa": 0.6483828225000001
+  },
+  "am_share_last20": {
+   "base": 0.5120508050000001,
+   "renumber1": 0.5120508050000001
+  },
+  "nodes_three_or_more_share": 0.5457418854710948,
+  "unsolved_share": 4.18451037952009e-06,
+  "worst_unsolved_change": 0.0044373013,
+  "sweeps_mean": 1.987190725,
+  "recolourings": 69.0
+ }
+}

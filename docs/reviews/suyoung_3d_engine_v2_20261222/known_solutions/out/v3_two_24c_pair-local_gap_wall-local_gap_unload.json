@@ -1,0 +1,96 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v3_two_24c_pair-local_gap_wall-local_gap_unload",
+ "engine_sha256": "26fdf50a69797b04ba6206bab6de337d69b80ddeee5628ae785b56786866a8ac",
+ "inputs": {
+  "e_gpa": 140.0,
+  "nu": 0.25,
+  "rho": 2.9573170731707314,
+  "friction": 0.25,
+  "cells_per_diameter": 24,
+  "box_diameters": 1.25,
+  "start_gap_cells": 3.0,
+  "mach": 0.01,
+  "depth_cells": 4.2,
+  "shift_cells": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "local_gap",
+  "guide": true,
+  "dt": 0.0008845106070965635
+ },
+ "pass_line": {
+  "hertz": "|F/F_hertz - 1| <= 0.05 for d >= 2.0 cells",
+  "fe": "|F/F_fe - 1| <= 0.05 for d >= 2.0 cells",
+  "v5": "work back >= 0.95, no pull"
+ },
+ "passed": {
+  "V3 against Hertz": false,
+  "V3 against finite elements": true,
+  "V5": true
+ },
+ "result": {
+  "points": 115712,
+  "frames": 363,
+  "window_cells": [
+   2.0,
+   4.202
+  ],
+  "worst_against_hertz": 0.39127017769417183,
+  "mean_against_hertz": 0.30200958677156253,
+  "worst_against_fe": 0.026285398656430647,
+  "mean_against_fe": -0.012209756788441745,
+  "hertz_own_error_in_window": [
+   0.22558243255055044,
+   0.41500895035999186
+  ],
+  "at_cells": {
+   "0.5": [
+    1.2379,
+    1.1362
+   ],
+   "1": [
+    1.1933,
+    1.0471
+   ],
+   "1.5": [
+    1.1871,
+    1.0029
+   ],
+   "2": [
+    1.223,
+    0.998
+   ],
+   "2.5": [
+    1.2614,
+    0.9963
+   ],
+   "3": [
+    1.3006,
+    0.994
+   ],
+   "3.5": [
+    1.331,
+    0.985
+   ],
+   "4": [
+    1.3782,
+    0.9871
+   ]
+  },
+  "load_begins_at_d_cells": 0.06999102857541839,
+  "lid_floor_difference": 0.02237507440736884,
+  "sideways_cells": 5.807941865893881e-05,
+  "guide_takes_of_lid_work": -0.0027882052039037318,
+  "sideways_cells_unload": 6.644592366970998e-05,
+  "guide_takes_of_lid_work_all": 0.0100752896149805,
+  "work_back": 0.979457858847459,
+  "lowest_lid_load": 0.0,
+  "lid_load_at_end": 0.0,
+  "opens_at_d_cells": -0.06298018605078504
+ }
+}

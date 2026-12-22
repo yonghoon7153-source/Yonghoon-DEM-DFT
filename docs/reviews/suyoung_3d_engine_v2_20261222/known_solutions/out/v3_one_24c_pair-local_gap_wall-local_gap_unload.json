@@ -1,0 +1,96 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v3_one_24c_pair-local_gap_wall-local_gap_unload",
+ "engine_sha256": "26fdf50a69797b04ba6206bab6de337d69b80ddeee5628ae785b56786866a8ac",
+ "inputs": {
+  "e_gpa": 140.0,
+  "nu": 0.25,
+  "rho": 2.9573170731707314,
+  "friction": 0.25,
+  "cells_per_diameter": 24,
+  "box_diameters": 1.25,
+  "start_gap_cells": 3.0,
+  "mach": 0.01,
+  "depth_cells": 4.2,
+  "shift_cells": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "local_gap",
+  "guide": true,
+  "dt": 0.0008845106070965635
+ },
+ "pass_line": {
+  "hertz": "|F/F_hertz - 1| <= 0.05 for d >= 2.0 cells",
+  "fe": "|F/F_fe - 1| <= 0.05 for d >= 2.0 cells",
+  "v5": "work back >= 0.95, no pull"
+ },
+ "passed": {
+  "V3 against Hertz": false,
+  "V3 against finite elements": false,
+  "V5": true
+ },
+ "result": {
+  "points": 57856,
+  "frames": 256,
+  "window_cells": [
+   2.0,
+   4.22
+  ],
+  "worst_against_hertz": 0.3580459471994202,
+  "mean_against_hertz": 0.2660676893660057,
+  "worst_against_fe": 0.05103330710110787,
+  "mean_against_fe": -0.04055616927138276,
+  "hertz_own_error_in_window": [
+   0.22713332536454334,
+   0.4166671147254777
+  ],
+  "at_cells": {
+   "0.5": [
+    1.1765,
+    1.0798
+   ],
+   "1": [
+    1.1552,
+    1.0137
+   ],
+   "1.5": [
+    1.127,
+    0.9522
+   ],
+   "2": [
+    1.1874,
+    0.9689
+   ],
+   "2.5": [
+    1.2064,
+    0.9528
+   ],
+   "3": [
+    1.2625,
+    0.9649
+   ],
+   "3.5": [
+    1.2874,
+    0.9527
+   ],
+   "4": [
+    1.3478,
+    0.9653
+   ]
+  },
+  "load_begins_at_d_cells": 0.05999999999933259,
+  "lid_floor_difference": 0.022528880216416813,
+  "sideways_cells": 0.0,
+  "guide_takes_of_lid_work": -0.0007795401833694725,
+  "sideways_cells_unload": 0.0,
+  "guide_takes_of_lid_work_all": 0.010551596273784592,
+  "work_back": 0.9755217364653085,
+  "lowest_lid_load": 0.0,
+  "lid_load_at_end": 0.0,
+  "opens_at_d_cells": -0.0600000000006542
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v3_one_48c_pair-local_gap_wall-mirror",
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "e_gpa": 140.0,
+  "nu": 0.25,
+  "rho": 2.9573170731707314,
+  "friction": 0.25,
+  "cells_per_diameter": 48,
+  "box_diameters": 1.25,
+  "start_gap_cells": 1.0,
+  "mach": 0.01,
+  "depth_cells": 4.2,
+  "shift_cells": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "mirror",
+  "guide": true,
+  "dt": 0.00044225530354828174
+ },
+ "pass_line": {
+  "hertz": "|F/F_hertz - 1| <= 0.05 for d >= 2.0 cells",
+  "fe": "|F/F_fe - 1| <= 0.05 for d >= 2.0 cells",
+  "v5": "work back >= 0.95, no pull"
+ },
+ "passed": {
+  "V3 against Hertz": false,
+  "V3 against finite elements": true
+ },
+ "result": {
+  "points": 463400,
+  "frames": 156,
+  "window_cells": [
+   2.0,
+   4.22
+  ],
+  "worst_against_hertz": 0.22696693860820116,
+  "mean_against_hertz": 0.18812292506720668,
+  "worst_against_fe": 0.01313315133406412,
+  "mean_against_fe": 2.0318848572665827e-05,
+  "hertz_own_error_in_window": [
+   0.1404777575912206,
+   0.2344322428837493
+  ],
+  "at_cells": {
+   "0.5": [
+    1.2024,
+    1.1348
+   ],
+   "1": [
+    1.1625,
+    1.0669
+   ],
+   "1.5": [
+    1.1328,
+    1.0152
+   ],
+   "2": [
+    1.133,
+    0.9942
+   ],
+   "2.5": [
+    1.1637,
+    1.002
+   ],
+   "3": [
+    1.1886,
+    1.0042
+   ],
+   "3.5": [
+    1.1902,
+    0.9878
+   ],
+   "4": [
+    1.2245,
+    0.9992
+   ]
+  },
+  "load_begins_at_d_cells": 0.05999999999976957,
+  "lid_floor_difference": 0.0029021027794417743,
+  "sideways_cells": 0.0,
+  "guide_takes_of_lid_work": -6.137669139181675e-05,
+  "stopped": ""
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v1_nodes",
+ "engine_sha256": "8c173e09df6e4e704ea810dd944d42bd973e400dd8c544237da412418efd3da0",
+ "inputs": {
+  "seed": 20261222,
+  "max_sweeps": 200,
+  "tol": 1e-06
+ },
+ "pass_line": {
+  "A": 0.0001,
+  "B": 1e-05,
+  "C": 0.0001,
+  "D": 0.0001
+ },
+ "passed": {
+  "V1": false
+ },
+ "result": {
+  "A": {
+   "worst": 4.193346578678002e-06,
+   "nodes": 486,
+   "unsolved": 18,
+   "several_answers": 0,
+   "worst_of_unsolved": 0.00902195039408644
+  },
+  "B given order": {
+   "worst": 1.1195321568148693e-05,
+   "nodes": 600,
+   "unsolved": 153,
+   "several_answers": 11,
+   "worst_of_unsolved": 0.10514589408407311
+  },
+  "B heaviest first": {
+   "worst": 0.0,
+   "nodes": 600,
+   "unsolved": 118,
+   "several_answers": 0,
+   "worst_of_unsolved": 0.0
+  },
+  "C": {
+   "worst": 2.950914571408401e-06,
+   "nodes": 432,
+   "unsolved": 5,
+   "several_answers": 2,
+   "worst_of_unsolved": 0.3094141084137758
+  },
+  "D": {
+   "worst": 6.56261186726681e-07,
+   "nodes": 12,
+   "unsolved": 0,
+   "several_answers": 0,
+   "worst_of_unsolved": 0.0
+  }
+ }
+}
