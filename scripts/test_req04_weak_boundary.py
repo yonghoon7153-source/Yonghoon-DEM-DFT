@@ -2783,6 +2783,36 @@ class TestPA71(Cells):
                  {c: ("HOLD", {"input_defect": {"bond_id": 1}, "survivor_mismatch": {"unknown_bond_in_dump": 1}}) for c in cells_of(self.COMP)}, key=self.COMP)
 
     # ── 10 ──
+    def test_S267_one_bed_under_two_names(self):
+        """A bed is packed once for its pressure and seed.  The same saved bed read under another name would make three beds out of two, or carry the values of 10 MPa under the name 100 MPa."""
+        def again(r, P, seed):                                 # run once more under the other name: the dumps are other files, the area tool made the same list
+            r = r._replace(P_fab_MPa=P, seed=seed, S3_dump_sha256=sha(f"again S3 {r.arm} {P} {seed} {r.W_Jm2}"))
+            for s in wb.HOLDS:
+                r = with_hold(r, s, dump_sha256=sha(f"again {s} {r.arm} {P} {seed} {r.W_Jm2}"))
+            return r
+        A, HELD = ("10", "211"), ("HOLD", {"wcheck_tech_hold": {"bed_under_two_names": 2}})
+        for B in (("10", "223"), ("100", "307")):              # another seed of the same pressure · another pressure
+            runs = campaign()
+            runs.update({k: again(runs[k[0], A[0], A[1], k[3]], *B) for k in runs if k[1:3] == B})
+            self.expect(B, runs, {k + (s,): HELD for k in runs if k[1:3] in (A, B) for s in wb.HOLDS})
+            left = wb.package(PLAN, list(runs.values()), TESTS)
+            self.assertEqual({r["n_bed_GO"] for r in read_csv(left.files["verdicts.csv"])[1] if r["verdict"] == "GO" and r["P_fab_MPa"] == "10"}, {"1"} if B[0] == "10" else {"2"})
+            alone = {k: r for k, r in runs.items() if k[1:3] == A or k == ("comp_fixed025",) + B + ("0.11",)}                     # one run of the second name is enough
+            self.expect((B, "one run"), alone, {k + (s,): HELD for k in alone for s in wb.HOLDS})
+
+    def test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one(self):
+        """Only a list that a whole bed agrees on is a bed's list: one run with the list of the neighbour holds its own bed (PA71-09), not the neighbour.  No list at all is nobody's bed."""
+        near = ("main", "100", "313", "0.28")
+        runs = two_beds()
+        runs[RUN] = runs[RUN]._replace(faces=runs[near].faces, face_list=runs[near].face_list)
+        got = self.look(runs)
+        self.assertEqual({got[k][0][0] for k in cells_of(*WHOLE_BED)}, {"HOLD"})
+        self.assertEqual({str(got[k + (s,)]) for k in runs if k[1:3] == near[1:3] for s in wb.HOLDS}, {str([("GO", {})])})
+        runs = {k: r._replace(faces=(), face_list=None) for k, r in two_beds().items()}
+        self.assertEqual({"bed_under_two_names" in why.get("wcheck_tech_hold", {}) for v in self.look(runs).values() for _verdict, why in v}, {False})
+        runs = {k: r._replace(faces=(r.faces[0]._replace(face_id=0),) + r.faces[1:]) for k, r in two_beds().items()}               # a list that cannot be read is not a list two beds share
+        self.assertEqual({"bed_under_two_names" in why.get("wcheck_tech_hold", {}) for v in self.look(runs).values() for _verdict, why in v}, {False})
+
     def test_PA71_10_a_bond_written_twice(self):
         """Every bond twice in all four runs doubled phi, sigma and G and left as GO."""
         double = self.bonds(lambda bs: (bs + tuple(b._replace(bond_id=b.bond_id + 100) for b in bs), {b.bond_id + 100: b.bond_id for b in bs}))
@@ -3142,6 +3172,12 @@ class TestRegistrationText(Case):
                                                                               "④ 비교 팔의 `survivor_mismatch` = S3 목록에 없는 결합이 덤프에 있었거나, 사건으로는 끊긴 결합의 힘이 덤프에 남아 있었다"))):
             for piece in pieces:
                 self.assertEqual(where.count(piece), 1, piece)
+
+    def test_S267_the_rule_stands_in_the_text(self):
+        """One bed under two names, in the clause of the bed check; and what F_rc is compared with, in both places."""
+        self.assertEqual(self.line("  - G-S4-4 ").count("서로 다른 두 침대 (제작압 · 시드) 의 면 목록이 같으면 한 침대를 두 이름으로 읽은 것이다"), 1)
+        self.assertEqual(self.line("  - G-S4-3 ").count("그 W 와 §5 규칙의 계수 반경으로 다시 센 값과 다르면"), 1)
+        self.assertIn("§5 규칙의 계수 반경", dict((name, text) for name, _kind, text in wb.REASONS)["coefficient_mismatch"])
 
     def test_V71_the_new_numbers_in_the_text_are_what_the_module_gives(self):
         text, share = self.REG.read_text(encoding="utf-8"), lambda a, b: wb._percent(F(a), F(b))      # noqa: E731
