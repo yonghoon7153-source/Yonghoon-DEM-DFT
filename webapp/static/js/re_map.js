@@ -1639,68 +1639,163 @@
     if (gLabels) updateProgressiveDetails();
   }
 
+  // R10-P1-01 + R10-P2-02: 완전 단순 조르당 폐곡선 검증 (인접 180° 되돌림 + 적응형 X/Y 스위프라인 비인접 변 교차·접촉·중복정점·중첩권선 100% 차단)!
   function ringHasProperSelfCrossing(ring) {
-    const m = ring.length - 1;
-    if (m < 4) return false;
-    const orient = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-    const eps = 1e-13;
-    for (let i = 0; i < m; i++) {
+    const n = Array.isArray(ring) ? ring.length - 1 : 0;
+    if (n < 3) return true;
+    const segs = new Array(n);
+    let gMinX = 1e9, gMaxX = -1e9, gMinY = 1e9, gMaxY = -1e9;
+    let sumWx = 0, sumWy = 0;
+    for (let i = 0; i < n; i++) {
       const a = ring[i], b = ring[i + 1];
-      const mnx1 = a[0] < b[0] ? a[0] : b[0], mxx1 = a[0] > b[0] ? a[0] : b[0];
-      const mny1 = a[1] < b[1] ? a[1] : b[1], mxy1 = a[1] > b[1] ? a[1] : b[1];
-      for (let j = i + 2; j < m; j++) {
-        if (i === 0 && j === m - 1) continue;
-        const c = ring[j], d = ring[j + 1];
-        if (mxx1 < (c[0] < d[0] ? c[0] : d[0]) || (c[0] > d[0] ? c[0] : d[0]) < mnx1) continue;
-        if (mxy1 < (c[1] < d[1] ? c[1] : d[1]) || (c[1] > d[1] ? c[1] : d[1]) < mny1) continue;
-        const o1 = orient(a, b, c), o2 = orient(a, b, d);
-        const o3 = orient(c, d, a), o4 = orient(c, d, b);
-        if (((o1 > eps && o2 < -eps) || (o1 < -eps && o2 > eps)) && ((o3 > eps && o4 < -eps) || (o3 < -eps && o4 > eps))) {
-          return true;
-        }
+      const vx = b[0] - a[0], vy = b[1] - a[1];
+      const len = Math.hypot(vx, vy);
+      if (len <= 1e-12) return true;
+      const minX = a[0] < b[0] ? a[0] : b[0];
+      const maxX = a[0] > b[0] ? a[0] : b[0];
+      const minY = a[1] < b[1] ? a[1] : b[1];
+      const maxY = a[1] > b[1] ? a[1] : b[1];
+      if (minX < gMinX) gMinX = minX;
+      if (maxX > gMaxX) gMaxX = maxX;
+      if (minY < gMinY) gMinY = minY;
+      if (maxY > gMaxY) gMaxY = maxY;
+      sumWx += maxX - minX;
+      sumWy += maxY - minY;
+      segs[i] = { idx: i, ax: a[0], ay: a[1], bx: b[0], by: b[1], vx, vy, len, minX, maxX, minY, maxY };
+    }
+    // 1) 인접 변 180° 역방향 중첩(접힘 스파이크·왕복 중첩) 차단 (전진 일직선 분할 dot > 0 은 허용)
+    for (let i = 0; i < n; i++) {
+      const s1 = segs[i], s2 = segs[(i + 1) % n];
+      const cross = Math.abs(s1.vx * s2.vy - s1.vy * s2.vx);
+      const dot = s1.vx * s2.vx + s1.vy * s2.vy;
+      if (cross <= 1e-12 * s1.len * s2.len && dot <= 0) return true;
+    }
+    const touchEps = 1e-11;
+    const distPtSeg = (px, py, ax, ay, bx, by) => {
+      const dx = bx - ax, dy = by - ay;
+      const dd = dx * dx + dy * dy;
+      if (dd <= 1e-24) return Math.hypot(px - ax, py - ay);
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / dd));
+      return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+    };
+    const orient = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const segsTouchOrCross = (s1, s2) => {
+      if (
+        s2.minX > s1.maxX + touchEps ||
+        s1.minX > s2.maxX + touchEps ||
+        s2.minY > s1.maxY + touchEps ||
+        s1.minY > s2.maxY + touchEps
+      ) {
+        return false;
+      }
+      const o1 = orient(s1.ax, s1.ay, s1.bx, s1.by, s2.ax, s2.ay);
+      const o2 = orient(s1.ax, s1.ay, s1.bx, s1.by, s2.bx, s2.by);
+      const o3 = orient(s2.ax, s2.ay, s2.bx, s2.by, s1.ax, s1.ay);
+      const o4 = orient(s2.ax, s2.ay, s2.bx, s2.by, s1.bx, s1.by);
+      if (((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0)) && ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0))) return true;
+      if (distPtSeg(s2.ax, s2.ay, s1.ax, s1.ay, s1.bx, s1.by) <= touchEps) return true;
+      if (distPtSeg(s2.bx, s2.by, s1.ax, s1.ay, s1.bx, s1.by) <= touchEps) return true;
+      if (distPtSeg(s1.ax, s1.ay, s2.ax, s2.ay, s2.bx, s2.by) <= touchEps) return true;
+      if (distPtSeg(s1.bx, s1.by, s2.ax, s2.ay, s2.bx, s2.by) <= touchEps) return true;
+      return false;
+    };
+    // 2) 정규화 구간 밀도가 낮은 축(X 또는 Y)으로 스위프라인 정렬해 수평·수직 고밀도 톱니바퀴 모두 O(m log m) 검증!
+    const normX = sumWx / Math.max(1e-12, gMaxX - gMinX);
+    const normY = sumWy / Math.max(1e-12, gMaxY - gMinY);
+    const useY = normY < normX;
+    const order = segs.slice().sort((a, b) => (useY ? a.minY - b.minY : a.minX - b.minX));
+    for (let i = 0; i < n; i++) {
+      const s1 = order[i];
+      const limit = (useY ? s1.maxY : s1.maxX) + touchEps;
+      for (let j = i + 1; j < n; j++) {
+        const s2 = order[j];
+        if ((useY ? s2.minY : s2.minX) > limit) break;
+        const diff = Math.abs(s1.idx - s2.idx);
+        if (diff <= 1 || diff === n - 1) continue;
+        if (segsTouchOrCross(s1, s2)) return true;
       }
     }
     return false;
   }
 
-  // R8-P1-01 + R9-P1-01 + R10-P1-01: 정확 경계 하우스도르프 동등성 판정 (단순 폐곡선 ∂A ↔ ∂B 쌍방향 캡슐 피복 + 면적·BBox 일치)!
-  // 양자화·단순화 오차 없이 임의 밀도 일직선 분할(원시/5자리 반올림), 동시제거 함정, 회전/역권선, 반올림 경계 이동(2.8e-8) 모두 완전 차단!
+  // R8-P1-01 + R9-P1-01 + R10-P1-01 + R11-P2-02: 정확 경계 하우스도르프 동등성 판정 (단순 폐곡선 ∂A ↔ ∂B 쌍방향 캡슐 피복 + 면적·BBox 일치)!
+  // 양자화·단순화 오차 없이 임의 밀도 일직선 분할(원시/5자리 반올림), 동시제거 함정, 회전/역권선, 반올림 경계 이동, 다중 링 순서 변조 모두 완전 차단!
   const GEOM_EQ_EPS = 1.5e-5;
 
   function buildBoundarySegs(ring) {
     if (!Array.isArray(ring) || ring.length < 4) return null;
-    let pts = [];
+    const raw = [];
     for (let i = 0; i < ring.length - 1; i++) {
       const p = ring[i];
-      if (!pts.length || Math.hypot(p[0] - pts[pts.length - 1][0], p[1] - pts[pts.length - 1][1]) > 1e-12) {
-        pts.push([p[0], p[1]]);
+      if (!raw.length || Math.hypot(p[0] - raw[raw.length - 1][0], p[1] - raw[raw.length - 1][1]) > 1e-12) {
+        raw.push([p[0], p[1]]);
       }
     }
-    while (pts.length > 1 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) <= 1e-12) {
-      pts.pop();
+    while (raw.length > 1 && Math.hypot(raw[0][0] - raw[raw.length - 1][0], raw[0][1] - raw[raw.length - 1][1]) <= 1e-12) {
+      raw.pop();
     }
-    // O(m) 정확 전진-일직선 정점 축약(<= 1e-12): 고밀도 정확 분할을 실제 꼭짓점 훼손 없이 즉시 압축!
-    let exactChanged = true;
-    while (exactChanged && pts.length >= 3) {
-      exactChanged = false;
-      const keep = [];
-      for (let i = 0; i < pts.length; i++) {
-        const cur = pts[i];
-        const prev = keep.length ? keep[keep.length - 1] : pts[pts.length - 1];
-        const next = i === pts.length - 1 ? (keep.length ? keep[0] : pts[0]) : pts[i + 1];
-        const vx = next[0] - prev[0];
-        const vy = next[1] - prev[1];
-        const lv = Math.hypot(vx, vy);
-        const perp = lv <= 1e-12 ? 0 : Math.abs((cur[0] - prev[0]) * vy - (cur[1] - prev[1]) * vx) / lv;
-        const dot = (cur[0] - prev[0]) * (next[0] - cur[0]) + (cur[1] - prev[1]) * (next[1] - cur[1]);
-        if (perp <= 1e-12 && dot >= -1e-15) {
-          exactChanged = true;
-          continue;
+    const m = raw.length;
+    if (m < 3) return null;
+    // R11-P2-02: 순환 이중 연결 리스트 + 인접 작업큐로 엄격 O(m) 최악 선형 시간(방문 <= 3m) 정확 전진-일직선 정점 축약!
+    const prevIdx = new Int32Array(m);
+    const nextIdx = new Int32Array(m);
+    const alive = new Int32Array(m);
+    const inQ = new Int32Array(m);
+    const queue = new Array(m);
+    for (let i = 0; i < m; i++) {
+      prevIdx[i] = (i - 1 + m) % m;
+      nextIdx[i] = (i + 1) % m;
+      alive[i] = 1;
+      inQ[i] = 1;
+      queue[i] = i;
+    }
+    let aliveCount = m;
+    let qHead = 0;
+    while (qHead < queue.length && aliveCount > 3) {
+      const idx = queue[qHead++];
+      inQ[idx] = 0;
+      if (!alive[idx]) continue;
+      const pi = prevIdx[idx];
+      const ni = nextIdx[idx];
+      if (pi === ni) break;
+      const prev = raw[pi];
+      const cur = raw[idx];
+      const next = raw[ni];
+      const vx = next[0] - prev[0];
+      const vy = next[1] - prev[1];
+      const lv = Math.hypot(vx, vy);
+      const perp = lv <= 1e-12 ? 0 : Math.abs((cur[0] - prev[0]) * vy - (cur[1] - prev[1]) * vx) / lv;
+      const dot = (cur[0] - prev[0]) * (next[0] - cur[0]) + (cur[1] - prev[1]) * (next[1] - cur[1]);
+      if (perp <= 1e-12 && dot >= -1e-15) {
+        alive[idx] = 0;
+        aliveCount--;
+        nextIdx[pi] = ni;
+        prevIdx[ni] = pi;
+        if (!inQ[pi]) {
+          inQ[pi] = 1;
+          queue.push(pi);
         }
-        keep.push(cur);
+        if (!inQ[ni]) {
+          inQ[ni] = 1;
+          queue.push(ni);
+        }
       }
-      if (exactChanged) pts = keep;
     }
+    if (aliveCount < 3) return null;
+    let start = -1;
+    for (let i = 0; i < m; i++) {
+      if (alive[i]) {
+        start = i;
+        break;
+      }
+    }
+    if (start < 0) return null;
+    const pts = [];
+    let curI = start;
+    do {
+      pts.push(raw[curI]);
+      curI = nextIdx[curI];
+    } while (curI !== start && pts.length <= aliveCount);
     if (pts.length < 3) return null;
     let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, area2 = 0, perim = 0;
     const segs = [];
@@ -1830,8 +1925,10 @@
     return boundaryCoveredBy(ra, rb, eps) && boundaryCoveredBy(rb, ra, eps);
   }
 
+  // R11-P1-02: 완전 이분 매칭(Kuhn 증가 경로)으로 다중 링 순서에 완전히 무관한 일대일 기하 동등성 판정!
   function regionsGeometricallyEquivalent(ra, rb) {
-    if (ra.rings.length !== rb.rings.length) return false;
+    const n = ra.rings.length;
+    if (n !== rb.rings.length) return false;
     const eps = GEOM_EQ_EPS;
     if (
       Math.abs(ra.bbox[0] - rb.bbox[0]) > eps ||
@@ -1841,17 +1938,32 @@
     ) {
       return false;
     }
-    const used = new Array(rb.rings.length).fill(false);
-    for (let i = 0; i < ra.rings.length; i++) {
-      let matched = false;
-      for (let j = 0; j < rb.rings.length; j++) {
-        if (!used[j] && ringsGeometricallyEquivalent(ra.rings[i], rb.rings[j], eps)) {
-          used[j] = true;
-          matched = true;
-          break;
+    if (n === 1) return ringsGeometricallyEquivalent(ra.rings[0], rb.rings[0], eps);
+    const adj = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const row = [];
+      for (let j = 0; j < n; j++) {
+        if (ringsGeometricallyEquivalent(ra.rings[i], rb.rings[j], eps)) row.push(j);
+      }
+      if (!row.length) return false;
+      adj[i] = row;
+    }
+    const matchR = new Int32Array(n).fill(-1);
+    const tryMatch = (u, seen) => {
+      const row = adj[u];
+      for (let k = 0; k < row.length; k++) {
+        const v = row[k];
+        if (seen[v]) continue;
+        seen[v] = 1;
+        if (matchR[v] < 0 || tryMatch(matchR[v], seen)) {
+          matchR[v] = u;
+          return true;
         }
       }
-      if (!matched) return false;
+      return false;
+    };
+    for (let u = 0; u < n; u++) {
+      if (!tryMatch(u, new Int32Array(n))) return false;
     }
     return true;
   }
@@ -1860,6 +1972,7 @@
     const flag = Boolean(disabled);
     const sel = "#re-zoom-in, #re-zoom-out, #re-zoom-home, #re-pan-left, #re-pan-right, #re-pan-up, #re-pan-down, [data-re-scope], [data-re-layer], [data-re-preset], [data-re-mode], #re-highway-bar button, #re-subway-bar button";
     document.querySelectorAll(sel).forEach((el) => {
+      if (!flag && (el.hasAttribute("data-hw-all") || el.hasAttribute("data-sub-all"))) return;
       el.disabled = flag;
       if (flag) el.setAttribute("aria-disabled", "true");
       else if (typeof el.removeAttribute === "function") el.removeAttribute("aria-disabled");
@@ -6745,7 +6858,7 @@
       if (hwBar) {
         hwBar.innerHTML =
           '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">고속도로 선택:</span>' +
-          '<button type="button" class="re-line-chip active" data-hw-all="1">전체 끄기</button>' +
+          '<button type="button" class="re-line-chip active" data-hw-all="1" aria-disabled="true">전체 끄기</button>' +
           (state.geo.highways || [])
             .map((h) => {
               const act = state.activeHighways.has(h.id);
@@ -6780,7 +6893,7 @@
       if (subBar) {
         subBar.innerHTML =
           '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">지하철·GTX 선택:</span>' +
-          '<button type="button" class="re-line-chip active" data-sub-all="1">전체 켜기</button>' +
+          '<button type="button" class="re-line-chip active" data-sub-all="1" aria-disabled="true">전체 켜기</button>' +
           (state.geo.subway_lines || [])
             .map((l) => {
               const act = state.activeLines.has(l.id);
@@ -6956,7 +7069,22 @@
           }
         }
         scored.sort((a, b) => (a.tier - b.tier) || (a.len - b.len) || (a.kindRank - b.kindRank) || (a.origIdx - b.origIdx));
-        currentHits = scored.slice(0, 14).map((x) => x.e);
+        const rankedAll = scored.map((x) => x.e);
+        let topHits = rankedAll.slice(0, 14);
+        let preservedIdx = -1;
+        if (prevKey) {
+          const fullIdx = rankedAll.findIndex((h) => hitStableKey(h) === prevKey);
+          if (fullIdx >= 0) {
+            if (fullIdx < topHits.length) {
+              preservedIdx = fullIdx;
+            } else {
+              // R11-P2-01: 신규 결과 유입으로 기존 강조 항목이 14건 컷오프 밖으로 밀려도 표시 목록에 유지해 선택 유실·오진입 차단!
+              topHits = topHits.slice(0, 13).concat([rankedAll[fullIdx]]);
+              preservedIdx = topHits.length - 1;
+            }
+          }
+        }
+        currentHits = topHits;
         searchInput.setAttribute("aria-expanded", "true");
         if (!currentHits.length) {
           searchResults.innerHTML = '<div class="muted" style="padding:10px;font-size:12px;">일치하는 구·동·대표 단지·역이 없습니다.</div>';
@@ -6975,9 +7103,8 @@
           btn.addEventListener("mousedown", (ev) => ev.preventDefault());
           btn.addEventListener("click", () => selectHit(hitItem));
         });
-        if (prevKey) {
-          const nextIdx = currentHits.findIndex((h) => hitStableKey(h) === prevKey);
-          if (nextIdx >= 0) setActiveHit(nextIdx);
+        if (preservedIdx >= 0) {
+          setActiveHit(preservedIdx);
         }
       };
 

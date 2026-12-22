@@ -3837,16 +3837,23 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions[0].centroid = [g.regions[0].bbox[2] + 0.004, g.regions[0].centroid[1]]; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.highways[1].id = g.highways[0].id; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.subway_lines[1].id = g.subway_lines[0].id; return g; })(),
-        // R9-P1-01 + R10-P1-01 + R10-P2-04: 중복 종점·불변 서초 원본 분할·서초 28-29 정확 중점·4127100000 동시제거 함정·전 67개 구 (i+1) 정확/5자리 다중분할·2.83e-8 반올림 경계 이동·단일 구 내부 중복링·고유 윤곽 0길이/5e-10 변(지역·seam) 모두 독립 차단!
+        // R9-P1-01 + R10-P1-01 + R11-P1-01/P1-02/P2-03: 중복 종점·불변 서초 원본·서초 28-29 중점·4127100000→분당(경기 격리) 동시제거 함정·전 67개 구 (i+1) 분할·5자리 다중분할·4.99e-6 vs 5.01e-6 반올림 경계 이동·삼중권선(구간/구내)·비단순 8자 접촉·180° 접힘·다중링 이분매칭 순서함정·단일 구 내부 중복링·고유 윤곽 0길이/5e-10 변(지역·seam) 모두 독립 차단!
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); gn.polys[0].push([...gn.polys[0][0]]); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); const a = gn.polys[0][0], b = gn.polys[0][1]; gn.polys[0].splice(1, 0, [Number(((a[0] + b[0]) / 2).toFixed(5)), Number(((a[1] + b[1]) / 2).toFixed(5))]); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const scSrc = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "1165000000"))); g.regions.forEach((r, i) => { r.bbox = [...scSrc.bbox]; r.centroid = [...scSrc.centroid]; r.polys = JSON.parse(JSON.stringify(scSrc.polys)); const a = r.polys[0][0], b = r.polys[0][1]; const t = (i + 1) / 68; r.polys[0].splice(1, 0, [Number((a[0] + (b[0] - a[0]) * t).toFixed(5)), Number((a[1] + (b[1] - a[1]) * t).toFixed(5))]); }); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); const rg = gn.polys[0]; rg.splice(29, 0, rg[28].map((v, j) => (v + rg[29][j]) / 2)); return g; })(),
-        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const src = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "4127100000"))); const dst = g.regions.find(r => r.kb_code === "1168000000"); dst.bbox = [...src.bbox]; dst.centroid = [...src.centroid]; dst.polys = JSON.parse(JSON.stringify(src.polys)); dst.polys[0].splice(17, 0, [126.81602, 37.29764]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const src = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "4127100000"))); const dst = g.regions.find(r => r.kb_code === "4113500000"); dst.bbox = [...src.bbox]; dst.centroid = [...src.centroid]; dst.polys = JSON.parse(JSON.stringify(src.polys)); dst.polys[0].splice(17, 0, [126.81602, 37.29764]); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const scSrc = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "1165000000"))); g.regions.forEach((r, i) => { const segs = i + 1; r.bbox = [...scSrc.bbox]; r.centroid = [...scSrc.centroid]; r.polys = scSrc.polys.map(rg => { const out = []; for (let e = 0; e < rg.length - 1; e++) { const a = rg[e], b = rg[e + 1]; out.push([...a]); for (let s = 1; s < segs; s++) { const t = s / segs; out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } out.push([...out[0]]); return out; }); }); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const scSrc = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "1165000000"))); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...scSrc.bbox]; gn.centroid = [...scSrc.centroid]; gn.polys = scSrc.polys.map(rg => { const out = []; for (let e = 0; e < rg.length - 1; e++) { const a = rg[e], b = rg[e + 1]; out.push([...a]); for (let s = 1; s < 5; s++) { const t = s / 5; out.push([Number((a[0] + (b[0] - a[0]) * t).toFixed(5)), Number((a[1] + (b[1] - a[1]) * t).toFixed(5))]); } } out.push([...out[0]]); return out; }); return g; })(),
-        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = sc.polys.map(rg => { const o = rg.slice(0, -1).reverse().map(p => [p[0] + 2e-8, p[1] + 2e-8]); const rot = o.slice(7).concat(o.slice(0, 7)); rot.push([...rot[0]]); return rot; }); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); const base = JSON.parse(JSON.stringify(sc.polys)); sc.polys = base.map(rg => rg.map(p => [p[0] + 4.99e-6, p[1] + 4.99e-6])); sc.bbox = [sc.bbox[0] + 4.99e-6, sc.bbox[1] + 4.99e-6, sc.bbox[2] + 4.99e-6, sc.bbox[3] + 4.99e-6]; sc.centroid = [sc.centroid[0] + 4.99e-6, sc.centroid[1] + 4.99e-6]; gn.polys = base.map(rg => { const o = rg.slice(0, -1).reverse().map(p => [p[0] + 5.01e-6, p[1] + 5.01e-6]); const rot = o.slice(7).concat(o.slice(0, 7)); rot.push([...rot[0]]); return rot; }); gn.bbox = [sc.bbox[0] + 2e-8, sc.bbox[1] + 2e-8, sc.bbox[2] + 2e-8, sc.bbox[3] + 2e-8]; gn.centroid = [sc.centroid[0] + 2e-8, sc.centroid[1] + 2e-8]; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys.push(JSON.parse(JSON.stringify(sc.polys[0]))); return g; })(),
+        // R11-P1-01: 삼중 권선(교차 구 + 단일 구 내부) 및 고유 윤곽 비단순 링(꼭짓점 접촉 8자·인접 180° 접힘)!
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); const r = sc.polys[0]; gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = [r.concat(r.slice(1), r.slice(1))]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const r = sc.polys[0]; sc.polys.push(r.concat(r.slice(1), r.slice(1))); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); bd.polys = [[[127.10,37.35],[127.12,37.35],[127.12,37.37],[127.14,37.37],[127.14,37.39],[127.12,37.39],[127.12,37.37],[127.10,37.37],[127.10,37.35]]]; bd.bbox = [127.10,37.35,127.14,37.39]; bd.centroid = [127.12,37.37]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); bd.polys = [[[127.10,37.35],[127.14,37.35],[127.14,37.39],[127.12,37.39],[127.12,37.37],[127.12,37.39],[127.10,37.39],[127.10,37.35]]]; bd.bbox = [127.10,37.35,127.14,37.39]; bd.centroid = [127.12,37.37]; return g; })(),
+        // R11-P1-02: 다중 링 순서 의존 탐욕 매칭 함정 (sc=[r, T(126.97000), T(126.97002)], gn=[r, T(126.97001), T(126.96999)])!
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const T = (x) => [[x,37.44],[x+0.000017,37.44],[x+0.000017,37.51],[x,37.51],[x,37.44]]; const bboxOf = (ps) => { let a=1e9,b=1e9,c=-1e9,d=-1e9; ps.forEach(rg=>rg.forEach(p=>{ if(p[0]<a)a=p[0]; if(p[1]<b)b=p[1]; if(p[0]>c)c=p[0]; if(p[1]>d)d=p[1]; })); return [a,b,c,d]; }; const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); const r0 = JSON.parse(JSON.stringify(sc.polys[0])); sc.polys = [JSON.parse(JSON.stringify(r0)), T(126.97000), T(126.97002)]; sc.bbox = bboxOf(sc.polys); gn.polys = [JSON.parse(JSON.stringify(r0)), T(126.97001), T(126.96999)]; gn.bbox = bboxOf(gn.polys); gn.centroid = [...sc.centroid]; return g; })(),
         // 고유 윤곽(복제 없음) 0-길이 및 5e-10 변: 지역 링 가드와 clip_seams 가드를 각각 독립 격리 검증!
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys[0].splice(1, 0, [...sc.polys[0][0]]); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys[0].splice(1, 0, [sc.polys[0][0][0] + 5e-10, sc.polys[0][0][1]]); return g; })(),
@@ -3871,6 +3878,35 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         const mlCnt = emP1A.stage.listeners.get("mouseleave")?.size || 0;
         const dCnt = emP1A.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
         if (pCnt !== 67 || tabCnt < 60 || cCnt !== 67 || wCnt !== 1 || mlCnt !== 1 || dCnt !== 0) r5P101AMalformedSafe = false;
+      }
+      // R11-P2-03 + R11-P2-02 양성 대조군: (a) 동일 bbox·면적허용 범위 비대칭 슬릿 사각형 양방향 순서 모두 정상 수용(쌍방향 Hausdorff 피복 삭제 변이 3종 모두 살상!), (b) 4,096점 교대 톱니바퀴 O(m) 선형 시간 정상 수용!
+      const rectA = [[127.10, 37.35], [127.14, 37.35], [127.14, 37.39], [127.10, 37.39], [127.10, 37.35]];
+      const slitB = [[127.10, 37.35], [127.14, 37.35], [127.14, 37.36999], [127.12, 37.36999], [127.12, 37.37001], [127.14, 37.37001], [127.14, 37.39], [127.10, 37.39], [127.10, 37.35]];
+      for (const [p1, p2] of [[rectA, slitB], [slitB, rectA]]) {
+        const gAsym = JSON.parse(JSON.stringify(geoMain));
+        const rA = gAsym.regions.find(r => r.kb_code === "4113500000");
+        const rB = gAsym.regions.find(r => r.kb_code === "4127100000");
+        rA.polys = [p1]; rA.bbox = [127.10, 37.35, 127.14, 37.39]; rA.centroid = [127.12, 37.37];
+        rB.polys = [p2]; rB.bbox = [127.10, 37.35, 127.14, 37.39]; rB.centroid = [127.12, 37.37];
+        const emAsym = runEnv({ fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => gAsym } : undefined });
+        await new Promise(r => setTimeout(r, 25));
+        if (emAsym.svg.querySelectorAll("path.re-region-path").length !== 67) r5P101AMalformedSafe = false;
+      }
+      {
+        const gSaw = JSON.parse(JSON.stringify(geoMain));
+        const u = Math.pow(2, -47), h = Math.pow(2, -18), k = 542075855 * u, N = 4096;
+        const saw = [];
+        for (let i = 0; i < N; i++) saw.push([127 + i * h, 37.46 + i * k + (i % 2 ? -100 : 100) * u]);
+        saw.push([127 + N * h, 37.46 + N * k], [127 + N * h, 37.44], [127, 37.44], [...saw[0]]);
+        const rBd = gSaw.regions.find(r => r.kb_code === "4113500000");
+        rBd.polys = [saw];
+        rBd.bbox = [127, 37.44, 127 + N * h, 37.46 + N * k + 100 * u];
+        rBd.centroid = [127 + (N * h) / 2, 37.45];
+        const tSaw0 = Date.now();
+        const emSaw = runEnv({ fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => gSaw } : undefined });
+        await new Promise(r => setTimeout(r, 35));
+        const sawElapsed = Date.now() - tSaw0;
+        if (emSaw.svg.querySelectorAll("path.re-region-path").length !== 67 || sawElapsed > 1500) r5P101AMalformedSafe = false;
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
       let thCalls = 0, thThemeHits = 0;
@@ -4155,11 +4191,20 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       await pKbRef;
       await new Promise(r => setTimeout(r, 15));
       const kbRefAdAfter = emKbRef.si.getAttribute("aria-activedescendant");
+      const kbRefOptAfter = kbRefAdAfter ? emKbRef.sr.querySelector("#" + kbRefAdAfter) : null;
+      const kbRefSyncOk = Boolean(
+        kbRefOptAfter &&
+        kbRefOptAfter.classList.contains("is-active") &&
+        emKbRef.sr.querySelectorAll(".is-active").length === 1 &&
+        kbRefOptAfter.getAttribute("aria-selected") === "true" &&
+        emKbRef.sr.querySelectorAll('[aria-selected="true"]').length === 1
+      );
       emKbRef.si.dispatch("keydown", { key: "Enter" });
       await new Promise(r => setTimeout(r, 25));
       const r10KbRefreshPreservedOk = Boolean(
         kbRefAdBefore === "re-sr-opt-1" &&
         kbRefAdAfter === "re-sr-opt-1" &&
+        kbRefSyncOk &&
         !emKbRef.doc.getElementById("re-drawer").hidden &&
         emKbRef.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length === 13
       );
@@ -4172,18 +4217,69 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       });
       await new Promise(r => setTimeout(r, 25));
       emSlowInit.si.value = "강남"; emSlowInit.si.dispatch("input");
+      const preLoadGnBtn = emSlowInit.sr.querySelector("#re-sr-opt-0");
       emSlowInit.si.dispatch("keydown", { key: "ArrowDown" });
       const slowInitAdBefore = emSlowInit.si.getAttribute("aria-activedescendant");
       if (resSlowInit) resSlowInit();
       await new Promise(r => setTimeout(r, 30));
       const slowInitAdAfter = emSlowInit.si.getAttribute("aria-activedescendant");
-      emSlowInit.si.dispatch("keydown", { key: "Enter" });
+      const slowInitOptAfter = slowInitAdAfter ? emSlowInit.sr.querySelector("#" + slowInitAdAfter) : null;
+      const slowInitSyncOk = Boolean(
+        slowInitOptAfter &&
+        slowInitOptAfter.classList.contains("is-active") &&
+        emSlowInit.sr.querySelectorAll(".is-active").length === 1 &&
+        slowInitOptAfter.getAttribute("aria-selected") === "true" &&
+        emSlowInit.sr.querySelectorAll('[aria-selected="true"]').length === 1
+      );
+      // R11-P2-03: 느린 초기 로드 전 확보한 #re-sr-opt-0(강남구) DOM 버튼을 로드 완료(인덱스 0이 강남역으로 교체됨) 후 직접 클릭해도 강남구 13단지 드로어 오픈!
+      if (preLoadGnBtn) preLoadGnBtn.dispatch("click");
       await new Promise(r => setTimeout(r, 25));
+      const preLoadClickGnOk = Boolean(
+        preLoadGnBtn &&
+        !emSlowInit.doc.getElementById("re-drawer").hidden &&
+        emSlowInit.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length === 13
+      );
+      // R11-P2-01: 14건 컷오프 밖 밀림(강남 + ArrowUp → re-sr-opt-13 래미안 블레스티지 → 지오 로드 후 16위로 밀려도 표시·강조·ARIA·Enter 모두 보존!)
+      let resCut14 = null;
+      const emCut14 = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          return await new Promise(r => { resCut14 = () => r({ ok: true, status: 200, json: async () => geoMain }); });
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      emCut14.si.value = "강남"; emCut14.si.dispatch("input");
+      emCut14.si.dispatch("keydown", { key: "ArrowUp" });
+      const cut14BeforeId = emCut14.si.getAttribute("aria-activedescendant");
+      const cut14BeforeTxt = cut14BeforeId ? (emCut14.sr.querySelector("#" + cut14BeforeId)?.textContent || "") : "";
+      if (resCut14) resCut14();
+      await new Promise(r => setTimeout(r, 30));
+      const cut14AfterId = emCut14.si.getAttribute("aria-activedescendant");
+      const cut14AfterOpt = cut14AfterId ? emCut14.sr.querySelector("#" + cut14AfterId) : null;
+      const cut14PreservedUiOk = Boolean(
+        cut14BeforeId === "re-sr-opt-13" &&
+        cut14BeforeTxt.includes("래미안 블레스티지") &&
+        cut14AfterId === "re-sr-opt-13" &&
+        cut14AfterOpt &&
+        (cut14AfterOpt.textContent || "").includes("래미안 블레스티지") &&
+        cut14AfterOpt.classList.contains("is-active") &&
+        emCut14.sr.querySelectorAll(".is-active").length === 1 &&
+        cut14AfterOpt.getAttribute("aria-selected") === "true" &&
+        emCut14.sr.querySelectorAll('[aria-selected="true"]').length === 1
+      );
+      emCut14.si.dispatch("keydown", { key: "Enter" });
+      await new Promise(r => setTimeout(r, 25));
+      const r11Cutoff14Ok = Boolean(
+        cut14PreservedUiOk &&
+        !emCut14.doc.getElementById("re-drawer").hidden &&
+        emCut14.win.__RE_STATE.selectedComplexName === "래미안 블레스티지"
+      );
       const r10SlowInitKbPreservedOk = Boolean(
         slowInitAdBefore === "re-sr-opt-0" &&
         slowInitAdAfter === "re-sr-opt-1" &&
-        !emSlowInit.doc.getElementById("re-drawer").hidden &&
-        emSlowInit.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length === 13
+        slowInitSyncOk &&
+        preLoadClickGnOk &&
+        r11Cutoff14Ok
       );
       // R8-P2-02 + R9-P2-06: 미니맵 툴바·window.resize·ResizeObserver 장애 시 리스너/관찰자 누수 0건, mmView=null, 드로어 비거부 및 강남구 13/13 단지 카드 정상 렌더링!
       let mmPanDone = false;
