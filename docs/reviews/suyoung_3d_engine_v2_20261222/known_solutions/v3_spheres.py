@@ -121,7 +121,7 @@ def main():
         fr = frame(-v, "load")
     w_in, travel, aside_load, taken_load = fr["w_lid"], 0.0, aside, taken
     if a.unload:
-        while travel < a.depth_cells * n + 1.5:                              # opens 1.5 cells beyond the height at which all touched
+        while travel < a.depth_cells * n + 3.0:                              # opens 3 cells beyond the height at which all touched ('none' still pushes at 2)
             fr = frame(+v, "unload")
             travel += 20 * v * sim.dt * bed.nx
     r = np.array(rows)
