@@ -1,0 +1,4 @@
+submitted R1 0
+submitted R5 0
+R5's rerun while R1's is starting: rc 0 R3_RUN_DONE arms=1 attempt=2 receipts=1 workers_done=1
+R1's rerun: rc 0 | verdict 3B0_R3_PASS

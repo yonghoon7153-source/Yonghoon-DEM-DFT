@@ -1,0 +1,116 @@
+mutations on commit 0e14e2afa (v291/mutants_v291.py): one new guard removed or weakened at a time, the tests named for it run
+baseline (nothing changed): Ran 13 tests in 228.972s | OK; Ran 12 tests in 230.347s | OK; Ran 1 test in 3.522s | OK
+
+N20 SURVIVED 14.8 s    | neutral comment in the tool (control: must survive)
+N21 SURVIVED 18.4 s    | neutral comment in the runner (control: must survive)
+A01 KILLED   30.3 s  test_167 test_170  | a job that may not go on computes
+      AssertionError: Tuples differ: (0, {'S3B0R3_C18_MU50_DT36H_S404': None, '[4162 chars]80'}) != (2, {})
+A02 KILLED   21.4 s  test_167  | another job's number is as good as its own
+      AssertionError: Tuples differ: (0, {'S3B0R3_C18_MU50_DT36H_S404': None, '[4162 chars]4a'}) != (2, {})
+A03 KILLED   20.6 s  test_168  | the number is put over whatever stands there
+      AssertionError: Tuples differ: ('700002\n', {'700001'}) != ('700001\n', {'700001'})
+A04 KILLED   41.6 s  test_168 test_169  | a marker without a number / no hard links: no turn is taken
+      AssertionError: Tuples differ: ('700002\n', {'700001'}) != ('700001\n', {'700001'})
+A05 KILLED   20.1 s  test_168  | no second look inside the turn
+      AssertionError: Tuples differ: ('700002\n', {'700001'}) != ('700001\n', {'700001'})
+A06 KILLED   20.2 s  test_170  | a storage error of the writing is passed over
+      AssertionError: None != '700001\n' : what was computed has its job's number
+A07 KILLED   32.1 s  test_164 test_170  | the temporary file stays
+      AssertionError: Lists differ: ['.jobid.txt.965eb9901ebebe9d.new'] != []
+A08 KILLED   11.5 s  test_170  | any text is a job number
+      AssertionError: Tuples differ: (0, {'.s3r3_stage_marker': 'a39bd949af0842[5509 chars]41'}) != (2, {'.s3r3_stage_marker': 'a39bd949af0842[4865 chars]d5'})
+A09 KILLED   41.3 s  test_169  | any first line of a marker is a number
+      AssertionError: Tuples differ: (2, 'none\n') != (0, '700001\n')
+A10 KILLED   44.0 s  test_169 test_170  | a marker without a number is never replaced
+      AssertionError: Tuples differ: (2, None) != (0, '700001\n')
+A11 KILLED   29.8 s  test_168  | the marker is not made first: another job's link comes between the look and the rename
+      AssertionError: Tuples differ: ('700002\n', {'700001'}) != ('700001\n', {'700001'})
+A12 KILLED   6.9 s  test_170  | an empty marker stays after a storage error
+      AssertionError: '' not found in (None, '700001\n') : no new empty marker
+A20 KILLED   1.7 s  test_174  | no second look (v2.9)
+      AssertionError: Tuples differ: (2, 0) != (0, 2)
+A21 KILLED   245.2 s  test_174  | damaged records are waited for as well
+      AssertionError: Tuples differ: (2, [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2[123169 chars]2.0]) != (2, [])
+A22 KILLED   60.1 s    | the wait never ends
+A23 KILLED   3.7 s  test_174  | the wait is over at once
+      AssertionError: Tuples differ: (2, 0) != (0, 2)
+A24 KILLED   4.3 s  test_174  | the guide names damage only (v2.9)
+      AssertionError: Regex didn't match: 'reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm is just starting.*ask again in some minutes.*first author' not found in "RERUN_REFUSED rea
+A30 KILLED   2.7 s  test_175  | a folder that was made with an error stays (v2.9)
+      AssertionError: {'attempt_1': None} != {}
+A31 KILLED   2.8 s  test_175  | another worker's records are removed
+      AssertionError: Tuples differ: ('NOT[331 chars]mpt_2.record_hashes.json': '08738df1a5c12e67eb[44 chars]dd'}) != ('NOT[331 chars]mpt_2': None, 'attempt_2/run_record.json': 'ff[160 c
+A32 KILLED   2.6 s  test_175  | 'it exists' is taken for the worker's own folder
+      AssertionError: Tuples differ: ('NOT_STARTED', False) != ('NOT_STARTED', True)
+A33 KILLED   2.4 s  test_175  | a failure before the mkdir touches a folder
+      AssertionError: Tuples differ: ('NOT_STARTED', False) != ('NOT_STARTED', True)
+A34 KILLED   0.6 s  test_176  | the folder first, the note second (v2.9)
+      AssertionError: Tuples differ: (1, ['RECORD_HASH_ABSENT:run_record.json']) != (1, [])
+A35 KILLED   3.0 s  test_175  | another worker's folder is called one that could not be removed
+      AssertionError: 'could not be removed' unexpectedly found in '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed\n[NOT_
+A36 KILLED   2.5 s  test_175  | a folder that was there already is not named
+      AssertionError: Regex didn't match: '\\[NOT_STARTED\\] .* attempt_2 was there already and is left alone.*the arm stays closed' not found in '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S40
+A40 KILLED   1.0 s  test_177  | a reserve that stays closes the arm (v2.9)
+      AssertionError: Regex didn't match: '\\[NOT_STARTED\\] .*\\.attempt_2\\.reserve\\..*counts as nothing' not found in '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start co
+A41 KILLED   0.8 s  test_177  | the bundle's refusal mangles the name (v2.9)
+      AssertionError: '(copy_2026.12.22_of_R1)' not found in 'STOP this folder also holds what is no arm of the registration (copy_#.22_of_R1); the archive would not show it - move it ou
+A42 KILLED   0.8 s  test_177  | --verify-out mangles the name (v2.9)
+      AssertionError: 'unexpected_folder:copy_2026.12.22_of_R1' not found in ['unexpected_folder:copy_#.22_of_R1', 'summary_field:verdict', 'summary_field:reasons', 'summary_field:suite_
+A43 KILLED   0.8 s  test_177  | a line break in a name breaks the line
+      AssertionError: '(R1??1.5e-3??)' not found in 'STOP this folder also holds what is no arm of the registration (R1 (1.5e-3)\n); the archive would not show it - move it out of the fo
+B01 KILLED   5.8 s  test_164  | the job is not told its marker (v2.9)
+      AssertionError: Tuples differ: (0, None) != (0, '700001\n')
+B02 KILLED   43.8 s  test_169  | any digits of a first line are a number (v2.9)
+      AssertionError: Tuples differ: ('700001', '', None) != (None, '', None)
+B03 KILLED   22.6 s  test_169  | a number that did not fit is put in place
+      AssertionError: '' is not None : no marker without its number
+B04 KILLED   31.0 s  test_167  | the command's number goes over another job's
+      AssertionError: Tuples differ: (0, '700001\n', False) != (2, '654321\n', False)
+B05 KILLED   20.4 s  test_167  | 'ln, else mv' without a look: over another job's number
+      AssertionError: Tuples differ: (0, '700001\n', False) != (2, '654321\n', False)
+B06 KILLED   26.1 s  test_169  | the runner takes no turn
+      AssertionError: Tuples differ: (0, '700001\n', False) != (2, '', True)
+B07 KILLED   20.8 s  test_167  | another job's number passes for the submitted one
+      AssertionError: Tuples differ: (0, '700001\n') != (2, '700001\n')
+B08 KILLED   24.8 s  test_169  | a turn is taken away while a process may be in it
+      AssertionError: Tuples differ: (0, '700002\n', False) != (2, '', True)
+B09 KILLED   26.3 s  test_169  | a turn left by a killed process stays for good
+      AssertionError: Tuples differ: (2, '', True) != (0, '700003\n', False)
+B10 KILLED   28.4 s  test_171  | the new job finds the older job's number (v2.9)
+      AssertionError: Tuples differ: ('700001\n', None) != (None, '700001\n')
+B11 KILLED   11.9 s  test_171  | submitted although the older number still stands there
+      AssertionError: Tuples differ: (2, ['700001', '700002'], '700001\n') != (2, ['700001'], '700001\n')
+B12 KILLED   20.3 s  test_167  | the marker is not made first: a job's link comes between the look and the rename
+      AssertionError: Tuples differ: ('700001\n', 0) != ('654321\n', 2)
+B13 KILLED   28.2 s  test_169  | an empty marker stays when the rename fails
+      AssertionError: Lists differ: ['rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid'] != []
+B20 KILLED   5.5 s  test_164  | only the queue is asked (v2.9)
+      AssertionError: '700001' not found in 'RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again'
+B21 KILLED   11.1 s  test_171  | the older job's number settles the new submission
+      AssertionError: 'nothing was computed - the same command may be given again' not found in 'RELEASED the open submission was made: job 700001' : the older number is not this submiss
+B22 KILLED   13.1 s  test_164  | the marker is looked at before the queue is asked: a job may start and end in between
+      AssertionError: Tuples differ: (0, 'RELEASED no job of this submission is in the queue[86 chars]ain') != (0, 'RELEASED the open submission was made: job 700001')
+B24 KILLED   7.0 s  test_172  | an old answer is written into a new submission
+      AssertionError: '700001\n' is not None :   NOTE sbatch gave no job number, but the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2: recorded as job 700001
+B25 KILLED   6.7 s  test_172  | another submission's lock is removed (v2.9)
+      AssertionError: None != 'another\n'
+B27 KILLED   26.4 s  test_169  | a command that cannot note its submission leaves its lock
+      AssertionError: Tuples differ: (2, [], True) != (2, [], False)
+B30 KILLED   12.2 s  test_173  | start does not look at the lock first (v2.9)
+      AssertionError: 'r3_run.sh release' not found in 'CHECK_STOP failures=1 - nothing launched'
+B31 KILLED   9.4 s  test_173  | a lock that cannot be made is called an open submission (v2.9)
+      AssertionError: Regex didn't match: '^STOP .*could not be made.*nothing was submitted' not found in 'STOP a submission from this folder is open: release'
+B32 KILLED   11.0 s  test_173  | a second launch beside started arms when the number is missing (v2.9)
+      AssertionError: Tuples differ: (0, ['700001']) != (2, [])
+B33 KILLED   10.0 s  test_173  | summary / bundle refuse arms on disk without the launch's number (v2.9)
+      AssertionError: Tuples differ: (2, 2) != (0, 0)
+B34 KILLED   11.4 s  test_173  | older answers that still stand 'no longer count' (v2.9)
+      AssertionError: Regex didn't match: 'STOP the accounting answers could not be stored .*still stand there.* no rerun may be decided from this folder until it can be written' not fou
+B35 KILLED   11.3 s  test_166  | start does not say how the waiting launch gets its number
+      AssertionError: Regex didn't match: 'FAIL queue: 1 job\\(s\\) named .* writes its own number .* when it starts' not found in '=== Coating 3B-0 r3 runner check (DEVELOPMENT_DATA_ONL
+B36 KILLED   12.7 s  test_166  | a cut command does not say how it stands
+      AssertionError: 'nothing was computed - the same command may be given again' not found in '=== Coating 3B-0 r3 runner check (DEVELOPMENT_DATA_ONLY, launch = first author) ===\n  AC
+B37 KILLED   11.0 s  test_173  | a failed sbatch does not say that nothing was computed
+      AssertionError: Regex didn't match: '^STOP sbatch submission failed \\(rc=1\\).*nothing\\ was\\ computed\\ \\-\\ the\\ same\\ command\\ may\\ be\\ given\\ again' not found in 'STOP
+
+mutations 55, killed 55; controls 2, survived 2

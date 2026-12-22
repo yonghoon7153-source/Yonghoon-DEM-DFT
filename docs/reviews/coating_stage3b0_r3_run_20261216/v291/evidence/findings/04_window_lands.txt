@@ -1,0 +1,6 @@
+submitted R1 rc 0 SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=1 (this arm only; the
+submitted R2 rc 0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C24_MU50_DT24H_S404 attempt=1 (this arm only; the
+job 700001 (R1) is starting: ['attempt_1'] records: 0
+the operator asks for a third arm (R4) at that moment: rc 2 | STOP evaluator refused the rerun: RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm is just starting, or its records are damaged or incomplete: ask again in some minutes; if it stays, ask the first author (rc=2) - judged on the answers above;
+job 700002 (R2) starts now; R1's record lands 5 s later: rc 0 after 6 s | R3_RUN_DONE arms=1 attempt=1 receipts=1 workers_done=1
+R4 again, a moment later: rc 0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C18_MU50_DT36H_S404 attempt=1 (this arm only; the evaluator allowed i

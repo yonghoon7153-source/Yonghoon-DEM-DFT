@@ -1,0 +1,12 @@
+rerun           rc 2 | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work:
+status          rc 0 | STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=7/9 reruns=0 summary=no probe=none
+release         rc 2 | STOP the command that is submitting is still at work (process 16616) - wait for it
+summary         rc 0 | SUMMARY_WRITTEN file=r3_summary.json earlier_one=none
+bundle-partial  rc 0 | BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=7/9 record_faults=0 sha256=54aa87a857a5076fcb8e393a376940b6263c104a923d85
+start           rc 2 | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work:
+first command: 0 SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the
+the other arm afterwards: rc 0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C24_MU50_DT24Q_S404 attempt=2 (this arm | submitted ['700001', '700002'] | names ['job-name=s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2', 'job-name=s3b0r3r_S3B0R3_C24_MU50_DT24Q_S404_2']
+job 700001 rc 0
+job 700002 rc 0
+verdict 3B0_R3_PASS BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9
+launch under S3R3_JOB_NAME=mine, cut; release without the variable: rc 0 RELEASED the open submission was made: job 700001 | 700001

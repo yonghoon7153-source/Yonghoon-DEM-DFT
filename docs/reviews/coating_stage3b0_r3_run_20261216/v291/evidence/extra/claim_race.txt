@@ -1,0 +1,5 @@
+as_written, no marker: 200 rounds, 6 jobs and one runner: {"the marker holds a job's number": 166, "the marker holds the runner's": 34}
+as_written, a marker without a number: 200 rounds, 6 jobs and one runner: {"the marker holds the runner's": 19, "the marker holds a job's number": 181}
+as_written, no marker, no hard links: 200 rounds, 6 jobs and one runner: {"the marker holds a job's number": 196, "the marker holds the runner's": 4}
+as_written, a marker without a number, no hard links: 200 rounds, 6 jobs and one runner: {"the marker holds a job's number": 192, "the marker holds the runner's": 8}
+as_written, no marker, every second link fails: 200 rounds, 6 jobs and one runner: {"the marker holds a job's number": 196, "the marker holds the runner's": 4}

@@ -1,0 +1,6 @@
+submitted R1 rc 0 SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=1 (this arm only; the
+submitted R2 rc 0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C24_MU50_DT24H_S404 attempt=1 (this arm only; the
+job 700001 (R1) is starting: ['attempt_1'] records: 0
+job 700002 (R2) starts now: rc 2 | STOP attempt refused before any work: S3B0R3_C24_MU50_DT24H_S404:FIRST_RUN_NOT_ALLOWED - nothing was computed; when this job is over, the runner's same command asks the evaluator again
+the operator asks for the third arm (R4) at that moment: rc 2 | STOP evaluator refused the rerun: RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm is just starting, or its records are damaged or incomplete: ask again in some minutes; if it stays, ask the first author (rc=2) - judged on the answe
+R2 again, a moment later: rc 0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C24_MU50_DT24H_S404 attempt=1 (this arm only; the evaluator allowed i

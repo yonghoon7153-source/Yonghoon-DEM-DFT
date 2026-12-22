@@ -1,0 +1,5 @@
+=== SIGINT then SIGINT (accepted): rc -2 after 0.3 s | submitted ['700001'] | marker None | lock True
+    said: STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+    same command -> rc 2 | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other
+    release -> rc 0 | RELEASED the open submission was made: job 700001
+    same command -> rc 2 | STOP attempt 2 of this arm was already submitted as job 700001, and this command got no end state for that job (no line) - when th | submitted ['700001']

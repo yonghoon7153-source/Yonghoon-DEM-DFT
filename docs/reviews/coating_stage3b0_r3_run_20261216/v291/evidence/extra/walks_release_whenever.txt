@@ -1,0 +1,16 @@
+### walk_whenever_31
+seed 31: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 4}
+### walk_whenever_32
+seed 32: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 15}
+### walk_whenever_33
+seed 33: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 4}
+### walk_whenever_34
+seed 34: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 13}
+### walk_whenever_35
+seed 35: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 13}
+### walk_whenever_36
+seed 36: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 13}
+### walk_whenever_37
+seed 37: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 24}
+### walk_whenever_38
+seed 38: 4 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 4, 'jobs run': 4}

@@ -1,0 +1,28 @@
+== the launch, NODE_FAIL: jobid.txt holds 700001 | records of job {'700001'}
+   release -> rc 0 | RELEASED the open submission was made: job 700001
+   R1 reads: TECH_RESOURCE RERUN_ONCE ['ACCOUNTING:NODE_FAIL']
+   rerun -> rc 0 | SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it) | submitted ['700001', '700002']
+== the launch, TIMEOUT: jobid.txt holds 700001 | records of job {'700001'}
+   release -> rc 0 | RELEASED the open submission was made: job 700001
+   R1 reads: TECH_RESOURCE RERUN_ONCE ['ACCOUNTING:TIMEOUT']
+   rerun -> rc 0 | SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it) | submitted ['700001', '700002']
+== the launch, CANCELLED: jobid.txt holds 700001 | records of job {'700001'}
+   release -> rc 0 | RELEASED the open submission was made: job 700001
+   R1 reads: TECH_RESOURCE RERUN_ONCE ['ACCOUNTING:CANCELLED']
+   rerun -> rc 0 | SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it) | submitted ['700001', '700002']
+== the launch, OUT_OF_MEMORY: jobid.txt holds 700001 | records of job {'700001'}
+   release -> rc 0 | RELEASED the open submission was made: job 700001
+   R1 reads: TECH_RESOURCE RERUN_ONCE ['ACCOUNTING:OUT_OF_MEMORY']
+   rerun -> rc 0 | SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it) | submitted ['700001', '700002']
+== one arm, NODE_FAIL: rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid holds 700001 | records of job {'700001'}
+   release -> rc 0 | RELEASED the open submission was made: job 700001
+   R1 reads: TECH_RESOURCE CLOSED_TECH_HOLD ['ACCOUNTING:NODE_FAIL']
+   rerun -> rc 2 | STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_CLOSED_TECH_HOLD (rc=2) - judged on the answers above; if they do not name the end  | submitted ['700001']
+== the nine-arm change, NODE_FAIL: rerun_env.jobid holds 700001 | records of job {'700001'}
+   release -> rc 0 | RELEASED the open submission was made: job 700001
+   R1 reads: TECH_RESOURCE CLOSED_TECH_HOLD ['ACCOUNTING:NODE_FAIL']
+   rerun -> rc 2 | STOP evaluator refused the rerun: RERUN_REFUSED reason=ENVIRONMENT_CHANGE_RECORDED (rc=2) - judged on the answers above; if they do not name the end o | submitted ['700001']
+== a late first run, NODE_FAIL: rerun_S3B0R3_C18_MU50_DT36H_S404_attempt_1.jobid holds 700001 | records of job {'700001'}
+   release -> rc 0 | RELEASED the open submission was made: job 700001
+   R4 reads: TECH_RESOURCE RERUN_ONCE ['ACCOUNTING:NODE_FAIL']
+   rerun -> rc 0 | SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36H_S404 attempt=2 (this arm only; the evaluator allowed it) | submitted ['700001', '700002']

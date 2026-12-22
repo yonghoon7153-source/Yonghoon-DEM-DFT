@@ -1,0 +1,22 @@
+as written, up to 0 storage error(s), up to 3 jobs and a runner: 127442 states; nothing wrong
+as written, up to 1 storage error(s), up to 3 jobs and a runner: 362363 states; nothing wrong
+as written, up to 2 storage error(s), up to 3 jobs and a runner: 644683 states; nothing wrong
+as written, up to 3 storage error(s), up to 2 jobs and a runner: 86440 states; nothing wrong
+without the turn, up to 0 storage error(s), up to 2 jobs and a runner: 6328 states; FOUND: a job goes on without its number in the marker; a number in the marker was replaced or removed; two jobs go on
+    a number in the marker was replaced or removed | links True, marker None, turn False, jobs 2, runner of 1 (('read', 'back', 'place'), '2', False, 0, 2, 'place')
+    a job goes on without its number in the marker | links True, marker None, turn False, jobs 2, runner of 1 (('read', 'GO', 'END'), '1', False, 0)
+    two jobs go on | links True, marker None, turn False, jobs 2, runner of 1 (('GO', 'GO', 'END'), '1', False, 0)
+the turn taken away from a living owner, up to 0 storage error(s), up to 2 jobs and a runner: 66203 states; FOUND: a job goes on without its number in the marker; a number in the marker was replaced or removed; two jobs go on
+    a number in the marker was replaced or removed | links True, marker '', turn False, jobs 2, runner of None (('place', 'tidy'), '2', False, 0, 0, 'place')
+    a job goes on without its number in the marker | links True, marker '', turn False, jobs 2, runner of None (('tidy', 'GO'), '1', False, 0)
+    two jobs go on | links True, marker '', turn False, jobs 2, runner of None (('GO', 'GO'), '1', False, 0)
+the marker not made first, up to 0 storage error(s), up to 3 jobs and a runner: 106566 states; nothing wrong
+the marker not made first, up to 1 storage error(s), up to 2 jobs and a runner: 30260 states; FOUND: a job goes on without its number in the marker; a number in the marker was replaced or removed; two jobs go on
+    a number in the marker was replaced or removed | links True, marker None, turn False, jobs 2, runner of None (('back', 'place'), '1', True, 0, 1, 'place')
+    a job goes on without its number in the marker | links True, marker None, turn False, jobs 2, runner of None (('GO', 'tidy'), '2', True, 0)
+    two jobs go on | links True, marker None, turn False, jobs 2, runner of None (('GO', 'GO'), '2', False, 0)
+the runner goes on without a marker, up to 1 storage error(s), up to 2 jobs and a runner: 35943 states; nothing wrong
+the runner goes on without a marker, up to 2 storage error(s), up to 2 jobs and a runner: 62828 states; FOUND: a job goes on without its number in the marker; a number in the marker was replaced or removed; two jobs go on
+    a number in the marker was replaced or removed | links True, marker None, turn False, jobs 2, runner of 1 (('read', 'back', 'place'), '2', True, 0, 2, 'place')
+    a job goes on without its number in the marker | links True, marker None, turn False, jobs 2, runner of 1 (('read', 'GO', 'tidy'), '1', True, 0)
+    two jobs go on | links True, marker None, turn False, jobs 2, runner of 1 (('GO', 'GO', 'KILLED'), '1', True, 0)

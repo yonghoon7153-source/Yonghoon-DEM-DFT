@@ -1,0 +1,24 @@
+### kill_then_over_0_1
+the launch: killed at 24 places (k 1..24), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(0, False, False): 1, (0, False, True): 23}
+### kill_then_over_0_25
+the launch: killed at 24 places (k 25..48), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(0, False, True): 19, (1, False, True): 5}
+### kill_then_over_0_49
+the launch: killed at 24 places (k 49..72), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(1, False, True): 7, (1, True, True): 16, (1, True, False): 1}
+### kill_then_over_0_73
+the launch: killed at 15 places (k 73..87), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(1, True, False): 15}
+### kill_then_over_1_1
+one arm: killed at 24 places (k 1..24), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(0, False, False): 1, (0, False, True): 23}
+### kill_then_over_1_25
+one arm: killed at 24 places (k 25..48), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(0, False, True): 21, (1, False, True): 3}
+### kill_then_over_1_49
+one arm: killed at 24 places (k 49..72), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(1, False, True): 9, (1, True, True): 15}
+### kill_then_over_1_73
+one arm: killed at 16 places (k 73..88), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(1, True, True): 1, (1, True, False): 15}
+### kill_then_over_2_1
+the nine-arm change: killed at 24 places (k 1..24), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(0, False, False): 1, (0, False, True): 23}
+### kill_then_over_2_25
+the nine-arm change: killed at 24 places (k 25..48), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(0, False, True): 22, (1, False, True): 2}
+### kill_then_over_2_49
+the nine-arm change: killed at 24 places (k 49..72), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(1, False, True): 10, (1, True, True): 14}
+### kill_then_over_2_73
+the nine-arm change: killed at 17 places (k 73..89), the job over before 'release': wrong ends 0 | states after the kill (jobs, marker, lock): {(1, True, True): 2, (1, True, False): 15}

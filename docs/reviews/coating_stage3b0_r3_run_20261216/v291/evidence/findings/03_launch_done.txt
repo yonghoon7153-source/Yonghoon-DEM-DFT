@@ -1,0 +1,28 @@
+=== the launch | release is given while the job is over
+--- the command (disk fills up during sbatch)  rc=2
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    STOP job 700001 was submitted, but its number could not be recorded in jobid.txt: the job writes it there when it starts, or computes nothing.  Nothing more is submitted from this folder until then: bash <work>/<run>/run/r3_run.sh release   (job 700001)
+marker: False bytes None | lock: True | submitted: ['700001']
+job 700001 ran: rc 0 verdict 3B0_R3_PASS
+--- release (space is there again)  rc=0
+    NOTE jobid.txt holds a new number by now: this submission is job 700001
+    RELEASED the open submission was made: job 700001
+marker: True bytes 7 | lock: False
+--- the same command again  rc=2
+    STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+--- status  rc=0
+    STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+--- release  rc=0
+    OK no submission is open in this folder
+the same command, third time -> rc 2 | STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+--- bundle  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=63c2a80305eade8835854f81da1dd8745f1308bff380f853edb82f851f39adb5
+--- summary  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+--- rerun R1  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+    STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+submitted: ['700001']
