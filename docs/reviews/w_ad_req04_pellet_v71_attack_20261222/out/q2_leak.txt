@@ -1,0 +1,113 @@
+===== ('main', '100', '311', '0.28')
+dump lists all S3 bonds, no value          | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, no value          | 33+31 both early / both late                 | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: P100_s311_W0.28_main__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.28_main__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.28_main__hold_2p5__table.csv: only in one
+        differs: W0.56_main__hold_2p5__faces.csv: labels
+        differs: W0.56_main__hold_2p5__sentences.txt: text
+        differs: W0.56_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: P100_s311_W0.28_main__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.28_main__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.28_main__hold_2p5__table.csv: only in one
+        differs: W0.56_main__hold_2p5__faces.csv: labels
+        differs: W0.56_main__hold_2p5__sentences.txt: text
+        differs: W0.56_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+unknown rho word at 2.5                    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.56_main__hold_2p5__faces.csv: labels
+        differs: W0.56_main__hold_2p5__sentences.txt: text
+        differs: W0.56_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+unknown rho word at 2.5                    | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.56_main__hold_2p5__faces.csv: labels
+        differs: W0.56_main__hold_2p5__sentences.txt: text
+        differs: W0.56_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+S3 step after the first record             | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.56_main__hold_2p5__faces.csv: labels
+        differs: W0.56_main__hold_2p5__sentences.txt: text
+        differs: W0.56_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+S3 step after the first record             | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.56_main__hold_2p5__faces.csv: labels
+        differs: W0.56_main__hold_2p5__sentences.txt: text
+        differs: W0.56_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+===== ('main', '100', '311', '0.56')
+dump lists all S3 bonds, no value          | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, no value          | 33+31 both early / both late                 | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: W0.28_main__hold_2p5__faces.csv: labels
+        differs: W0.28_main__hold_2p5__sentences.txt: text
+        differs: W0.28_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: P100_s311_W0.56_main__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.56_main__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.56_main__hold_2p5__table.csv: only in one
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: W0.28_main__hold_2p5__faces.csv: labels
+        differs: W0.28_main__hold_2p5__sentences.txt: text
+        differs: W0.28_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: P100_s311_W0.56_main__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.56_main__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.56_main__hold_2p5__table.csv: only in one
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+unknown rho word at 2.5                    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.28_main__hold_2p5__faces.csv: labels
+        differs: W0.28_main__hold_2p5__sentences.txt: text
+        differs: W0.28_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+unknown rho word at 2.5                    | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.28_main__hold_2p5__faces.csv: labels
+        differs: W0.28_main__hold_2p5__sentences.txt: text
+        differs: W0.28_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+S3 step after the first record             | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.28_main__hold_2p5__faces.csv: labels
+        differs: W0.28_main__hold_2p5__sentences.txt: text
+        differs: W0.28_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+S3 step after the first record             | 33+31 both early / both late                 | 2.5: HOLD ['input_defect'] / HOLD ['input_defect'] · 3.0: GO/GO
+        differs: W0.28_main__hold_2p5__faces.csv: labels
+        differs: W0.28_main__hold_2p5__sentences.txt: text
+        differs: W0.28_main__hold_2p5__table.csv: face_list_ref,labels,s4_wcheck,s4_wcheck_components
+        differs: verdicts.csv: faces_sha256,sentences_sha256,table_sha256
+===== ('main', '100', '311', '0.11')
+dump lists all S3 bonds, no value          | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, no value          | 33+31 both early / both late                 | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: P100_s311_W0.11_main__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.11_main__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.11_main__hold_2p5__table.csv: only in one
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: P100_s311_W0.11_main__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.11_main__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.11_main__hold_2p5__table.csv: only in one
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+===== ('comp_fixed025', '100', '311', '0.11')
+dump lists all S3 bonds, no value          | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, no value          | 33+31 both early / both late                 | 2.5: HOLD ['exclusion_source', 'survivor_mismatch'] / HOLD ['exclusion_source'] · 3.0: GO/GO
+        differs: verdicts.csv: reasons
+dump lists all S3 bonds, 0 for the dead    | bond 36 broke before / after the end of 2.5  | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: P100_s311_W0.11_comp_fixed025__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.11_comp_fixed025__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.11_comp_fixed025__hold_2p5__table.csv: only in one
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+dump lists all S3 bonds, 0 for the dead    | 33+31 both early / both late                 | 2.5: HOLD ['survivor_mismatch'] / GO [] · 3.0: GO/GO
+        differs: P100_s311_W0.11_comp_fixed025__hold_2p5__faces.csv: only in one
+        differs: P100_s311_W0.11_comp_fixed025__hold_2p5__sentences.txt: only in one
+        differs: P100_s311_W0.11_comp_fixed025__hold_2p5__table.csv: only in one
+        differs: verdicts.csv: faces_file,faces_sha256,n_bed_GO,reasons,sentences_file,sentences_sha256,table_file,table_sha256,verdict
+pairs 123 · every outgoing byte the same 99

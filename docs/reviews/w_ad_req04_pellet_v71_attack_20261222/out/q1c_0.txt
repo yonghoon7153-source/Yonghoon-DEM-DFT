@@ -1,0 +1,319 @@
+placements 704 · hold more than their own run: 110 ['EXCESS_2p5_Fn_edge', 'EXCESS_2p5_Fn_inner', 'EXCESS_2p5_Fs_edge', 'EXCESS_2p5_Fs_inner', 'EXCESS_2p5_tb_edge', 'EXCESS_2p5_tb_inner', 'EXCESS_2p5_tt_edge', 'EXCESS_2p5_tt_inner', 'EXCESS_3p0_Fn_edge', 'EXCESS_3p0_Fn_inner', 'EXCESS_3p0_Fs_edge', 'EXCESS_3p0_Fs_inner', 'EXCESS_3p0_tb_edge', 'EXCESS_3p0_tb_inner', 'EXCESS_3p0_tt_edge', 'EXCESS_3p0_tt_inner', 'bond_i_gt_j', 'bond_i_unknown', 'bond_id_same', 'bond_id_zero', 'bond_one_less', 'bond_req_R', 'bond_req_nan', 'bond_req_none', 'bond_req_zero', 'bond_used_none', 'bond_used_other', 'bonds_empty', 'bonds_none', 'dt_none', 'dt_other', 'exe_none', 'exe_other', 'f25_blank', 'f25_inf', 'f25_nan', 'f30_blank', 'f30_inf', 'f30_nan', 'mpi_other', 'mpi_true', 'setup_none']
+part 0/8: pairs 9667 · released 389
+REL EXCESS_2p5_Fn_edge INPUT_TWICE other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge break_real_37@9000 other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge breaks_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge breaks_step_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge dstep25_plus1 other run | 0.56+0.28:7
+REL EXCESS_2p5_Fn_edge f25_empty other run | 0.56+0.28:7
+REL EXCESS_2p5_Fn_edge f25_short_tuple other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge hold25_absent other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge holds_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge part_R_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge part_edge_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge part_one_less other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge part_pid_zero other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge rec25_early other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_edge src_unknown other run | 0.56+0.28:6
+REL EXCESS_2p5_Fn_inner INPUT_ABSENT other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner breaks_before_S3 other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner dsha25_none other run | 0.28+0.56:7
+REL EXCESS_2p5_Fn_inner dstep25_none other run | 0.28+0.56:7
+REL EXCESS_2p5_Fn_inner f25_Fn_none_all other run | 0.28+0.56:7
+REL EXCESS_2p5_Fn_inner f25_Fn_none_inner other run | 0.28+0.56:7
+REL EXCESS_2p5_Fn_inner f25_no_inner other run | 0.28+0.56:7
+REL EXCESS_2p5_Fn_inner f25_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner f25_scalar other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner f25_text_keys other run | 0.28+0.56:7
+REL EXCESS_2p5_Fn_inner part_R_zero other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner part_edge_int other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner part_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner rec25_drop_lead other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner rec25_empty other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner src_failed other run | 0.28+0.56:6
+REL EXCESS_2p5_Fn_inner src_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_edge EXCESS_2p5_Fs_edge other run | 0.56+0.28:8
+REL EXCESS_2p5_Fs_edge INPUT_ABSENT other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge S3step_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge S3step_text other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge breaks_before_S3 other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge dsha25_none other run | 0.56+0.28:7
+REL EXCESS_2p5_Fs_edge dstep25_none other run | 0.56+0.28:7
+REL EXCESS_2p5_Fs_edge f25_no_inner other run | 0.56+0.28:7
+REL EXCESS_2p5_Fs_edge f25_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge f25_scalar other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge f25_text_keys other run | 0.56+0.28:7
+REL EXCESS_2p5_Fs_edge part_R_zero other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge part_edge_int other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge part_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge rec25_drop_lead other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge rec25_empty other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge src_failed other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_edge src_none other run | 0.56+0.28:6
+REL EXCESS_2p5_Fs_inner INPUT_TWICE other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner break_real_37@9000 other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner breaks_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner breaks_step_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner dstep25_plus1 other run | 0.28+0.56:7
+REL EXCESS_2p5_Fs_inner f25_Fs_none_all other run | 0.28+0.56:8
+REL EXCESS_2p5_Fs_inner f25_Fs_none_inner other run | 0.28+0.56:8
+REL EXCESS_2p5_Fs_inner f25_empty other run | 0.28+0.56:7
+REL EXCESS_2p5_Fs_inner f25_short_tuple other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner hold25_absent other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner holds_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner part_R_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner part_edge_none other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner part_one_less other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner part_pid_zero other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner rec25_early other run | 0.28+0.56:6
+REL EXCESS_2p5_Fs_inner src_unknown other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_edge INPUT_TWICE other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge break_real_37@9000 other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge breaks_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge breaks_step_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge dstep25_plus1 other run | 0.56+0.28:7
+REL EXCESS_2p5_tb_edge f25_empty other run | 0.56+0.28:7
+REL EXCESS_2p5_tb_edge f25_short_tuple other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge hold25_absent other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge holds_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge part_R_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge part_edge_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge part_one_less other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge part_pid_zero other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge rec25_early other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_edge src_unknown other run | 0.56+0.28:6
+REL EXCESS_2p5_tb_inner INPUT_ABSENT other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner breaks_before_S3 other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner dsha25_none other run | 0.28+0.56:7
+REL EXCESS_2p5_tb_inner dstep25_none other run | 0.28+0.56:7
+REL EXCESS_2p5_tb_inner f25_no_inner other run | 0.28+0.56:7
+REL EXCESS_2p5_tb_inner f25_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner f25_scalar other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner f25_tb_none_all other run | 0.28+0.56:8
+REL EXCESS_2p5_tb_inner f25_tb_none_inner other run | 0.28+0.56:8
+REL EXCESS_2p5_tb_inner f25_text_keys other run | 0.28+0.56:7
+REL EXCESS_2p5_tb_inner part_R_zero other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner part_edge_int other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner part_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner rec25_drop_lead other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner rec25_empty other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner src_failed other run | 0.28+0.56:6
+REL EXCESS_2p5_tb_inner src_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_edge EXCESS_2p5_tt_edge other run | 0.56+0.28:8
+REL EXCESS_2p5_tt_edge INPUT_ABSENT other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge S3step_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge S3step_text other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge breaks_before_S3 other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge dsha25_none other run | 0.56+0.28:7
+REL EXCESS_2p5_tt_edge dstep25_none other run | 0.56+0.28:7
+REL EXCESS_2p5_tt_edge f25_no_inner other run | 0.56+0.28:7
+REL EXCESS_2p5_tt_edge f25_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge f25_scalar other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge f25_text_keys other run | 0.56+0.28:7
+REL EXCESS_2p5_tt_edge part_R_zero other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge part_edge_int other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge part_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge rec25_drop_lead other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge rec25_empty other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge src_failed other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_edge src_none other run | 0.56+0.28:6
+REL EXCESS_2p5_tt_inner INPUT_TWICE other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner break_real_37@9000 other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner breaks_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner breaks_step_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner dstep25_plus1 other run | 0.28+0.56:7
+REL EXCESS_2p5_tt_inner f25_empty other run | 0.28+0.56:7
+REL EXCESS_2p5_tt_inner f25_short_tuple other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner f25_tt_none_all other run | 0.28+0.56:8
+REL EXCESS_2p5_tt_inner f25_tt_none_inner other run | 0.28+0.56:8
+REL EXCESS_2p5_tt_inner hold25_absent other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner holds_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner part_R_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner part_edge_none other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner part_one_less other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner part_pid_zero other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner rec25_early other run | 0.28+0.56:6
+REL EXCESS_2p5_tt_inner src_unknown other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_edge INPUT_TWICE other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge break_real_37@9000 other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge breaks_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge breaks_step_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge dsha30_none other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge dstep30_none other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge f25_short_tuple other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge f30_Fn_none_all other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge f30_Fn_none_inner other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge f30_no_inner other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge f30_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge f30_scalar other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge f30_text_keys other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge holds_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge part_R_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge part_edge_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge part_one_less other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge part_pid_zero other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_edge rec30_drop_lead other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge rec30_empty other run | 0.56+0.28:7
+REL EXCESS_3p0_Fn_edge src_unknown other run | 0.56+0.28:6
+REL EXCESS_3p0_Fn_inner INPUT_ABSENT other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner breaks_before_S3 other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner dstep30_plus1 other run | 0.28+0.56:7
+REL EXCESS_3p0_Fn_inner f25_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner f25_scalar other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner f30_empty other run | 0.28+0.56:7
+REL EXCESS_3p0_Fn_inner f30_short_tuple other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner hold30_absent other run | 0.28+0.56:7
+REL EXCESS_3p0_Fn_inner part_R_zero other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner part_edge_int other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner part_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner rec30_early other run | 0.28+0.56:7
+REL EXCESS_3p0_Fn_inner src_failed other run | 0.28+0.56:6
+REL EXCESS_3p0_Fn_inner src_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_edge EXCESS_3p0_Fs_edge other run | 0.56+0.28:8
+REL EXCESS_3p0_Fs_edge INPUT_ABSENT other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge S3step_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge S3step_text other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge breaks_before_S3 other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge dstep30_plus1 other run | 0.56+0.28:7
+REL EXCESS_3p0_Fs_edge f25_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge f25_scalar other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge f30_Fs_none_all other run | 0.56+0.28:8
+REL EXCESS_3p0_Fs_edge f30_Fs_none_inner other run | 0.56+0.28:8
+REL EXCESS_3p0_Fs_edge f30_empty other run | 0.56+0.28:7
+REL EXCESS_3p0_Fs_edge f30_short_tuple other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge hold30_absent other run | 0.56+0.28:7
+REL EXCESS_3p0_Fs_edge part_R_zero other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge part_edge_int other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge part_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge rec30_early other run | 0.56+0.28:7
+REL EXCESS_3p0_Fs_edge src_failed other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_edge src_none other run | 0.56+0.28:6
+REL EXCESS_3p0_Fs_inner INPUT_TWICE other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner break_real_37@9000 other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner breaks_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner breaks_step_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner dsha30_none other run | 0.28+0.56:7
+REL EXCESS_3p0_Fs_inner dstep30_none other run | 0.28+0.56:7
+REL EXCESS_3p0_Fs_inner f25_short_tuple other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner f30_no_inner other run | 0.28+0.56:7
+REL EXCESS_3p0_Fs_inner f30_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner f30_scalar other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner f30_text_keys other run | 0.28+0.56:7
+REL EXCESS_3p0_Fs_inner holds_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner part_R_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner part_edge_none other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner part_one_less other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner part_pid_zero other run | 0.28+0.56:6
+REL EXCESS_3p0_Fs_inner rec30_drop_lead other run | 0.28+0.56:7
+REL EXCESS_3p0_Fs_inner rec30_empty other run | 0.28+0.56:7
+REL EXCESS_3p0_Fs_inner src_unknown other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_edge INPUT_TWICE other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge break_real_37@9000 other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge breaks_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge breaks_step_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge dsha30_none other run | 0.56+0.28:7
+REL EXCESS_3p0_tb_edge dstep30_none other run | 0.56+0.28:7
+REL EXCESS_3p0_tb_edge f25_short_tuple other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge f30_no_inner other run | 0.56+0.28:7
+REL EXCESS_3p0_tb_edge f30_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge f30_scalar other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge f30_tb_none_all other run | 0.56+0.28:8
+REL EXCESS_3p0_tb_edge f30_tb_none_inner other run | 0.56+0.28:8
+REL EXCESS_3p0_tb_edge f30_text_keys other run | 0.56+0.28:7
+REL EXCESS_3p0_tb_edge holds_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge part_R_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge part_edge_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge part_one_less other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge part_pid_zero other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_edge rec30_drop_lead other run | 0.56+0.28:7
+REL EXCESS_3p0_tb_edge rec30_empty other run | 0.56+0.28:7
+REL EXCESS_3p0_tb_edge src_unknown other run | 0.56+0.28:6
+REL EXCESS_3p0_tb_inner INPUT_ABSENT other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner breaks_before_S3 other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner dstep30_plus1 other run | 0.28+0.56:7
+REL EXCESS_3p0_tb_inner f25_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner f25_scalar other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner f30_empty other run | 0.28+0.56:7
+REL EXCESS_3p0_tb_inner f30_short_tuple other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner hold30_absent other run | 0.28+0.56:7
+REL EXCESS_3p0_tb_inner part_R_zero other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner part_edge_int other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner part_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner rec30_early other run | 0.28+0.56:7
+REL EXCESS_3p0_tb_inner src_failed other run | 0.28+0.56:6
+REL EXCESS_3p0_tb_inner src_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_edge EXCESS_3p0_tt_edge other run | 0.56+0.28:8
+REL EXCESS_3p0_tt_edge INPUT_ABSENT other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge S3step_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge S3step_text other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge breaks_before_S3 other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge dstep30_plus1 other run | 0.56+0.28:7
+REL EXCESS_3p0_tt_edge f25_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge f25_scalar other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge f30_empty other run | 0.56+0.28:7
+REL EXCESS_3p0_tt_edge f30_short_tuple other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge f30_tt_none_all other run | 0.56+0.28:8
+REL EXCESS_3p0_tt_edge f30_tt_none_inner other run | 0.56+0.28:8
+REL EXCESS_3p0_tt_edge hold30_absent other run | 0.56+0.28:7
+REL EXCESS_3p0_tt_edge part_R_zero other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge part_edge_int other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge part_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge rec30_early other run | 0.56+0.28:7
+REL EXCESS_3p0_tt_edge src_failed other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_edge src_none other run | 0.56+0.28:6
+REL EXCESS_3p0_tt_inner INPUT_TWICE other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner break_real_37@9000 other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner breaks_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner breaks_step_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner dsha30_none other run | 0.28+0.56:7
+REL EXCESS_3p0_tt_inner dstep30_none other run | 0.28+0.56:7
+REL EXCESS_3p0_tt_inner f25_short_tuple other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner f30_no_inner other run | 0.28+0.56:7
+REL EXCESS_3p0_tt_inner f30_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner f30_scalar other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner f30_text_keys other run | 0.28+0.56:7
+REL EXCESS_3p0_tt_inner holds_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner part_R_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner part_edge_none other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner part_one_less other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner part_pid_zero other run | 0.28+0.56:6
+REL EXCESS_3p0_tt_inner rec30_drop_lead other run | 0.28+0.56:7
+REL EXCESS_3p0_tt_inner rec30_empty other run | 0.28+0.56:7
+REL EXCESS_3p0_tt_inner src_unknown other run | 0.28+0.56:6
+REL bond_id_same INPUT_ABSENT same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL bond_req_none INPUT_TWICE same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL bond_used_none INPUT_ABSENT same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL dt_other INPUT_ABSENT same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL exe_other INPUT_TWICE same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f25_inf INPUT_ABSENT same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f25_inf S3step_none same run | 0.11+0.11:6 0.28+0.28:6
+REL f25_inf S3step_text same run | 0.11+0.11:6 0.28+0.28:6
+REL f25_inf breaks_before_S3 same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f25_inf f25_scalar same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f25_inf f25_text_keys same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f25_inf part_R_zero same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f25_inf part_edge_int same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f25_inf part_none same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f25_nan dstep25_plus1 same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f25_nan f25_Fs_none_all same run | 0.11+0.11:8 0.28+0.28:8 0.56+0.56:8
+REL f25_nan f25_empty same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f25_nan f25_no_edge same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f25_nan rec25_early same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank INPUT_TWICE same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank break_real_37@9000 same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank breaks_none same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank breaks_step_none same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank f30_scalar same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank f30_text_keys same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f30_blank holds_none same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank part_R_none same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank part_edge_none same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank part_one_less same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_blank part_pid_zero same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_inf dstep30_plus1 same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f30_inf f25_none same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_inf f25_scalar same run | 0.11+0.11:6 0.28+0.28:6 0.56+0.56:6
+REL f30_inf f30_Fn_none_edge same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f30_inf f30_empty same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f30_inf f30_no_edge same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7
+REL f30_inf rec30_early same run | 0.11+0.11:7 0.28+0.28:7 0.56+0.56:7

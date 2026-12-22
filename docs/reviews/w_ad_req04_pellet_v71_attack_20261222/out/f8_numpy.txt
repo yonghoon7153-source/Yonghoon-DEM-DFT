@@ -1,0 +1,4 @@
+('ids',) GO 8 of 8 · same bytes True · {}
+('reals',) GO 8 of 8 · same bytes True · {}
+('ids', 'reals') GO 8 of 8 · same bytes True · {}
+('flag',) GO 0 of 8 · same bytes False · {'particle': 8, 'face_pair': 15, 'bond_pair': 8}

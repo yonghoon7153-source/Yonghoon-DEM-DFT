@@ -1,0 +1,56 @@
+same 2p5 last record 2.475                                          want yes          module GO/GO 
+same 2p5 last record 2.4749999999999996                             want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 last record 2.4750000000000005                             want yes          module GO/GO 
+same 2p5 last record 2.525                                          want yes          module GO/GO 
+same 2p5 last record 2.5250000000000004                             want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 last record 2.5249999999999995                             want yes          module GO/GO 
+same 2p5 all records at the upper limit 2.525                       want yes          module GO/GO 
+same 2p5 all at the limit, one an ulp above                         want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 all at the lower limit 2.475                               want yes          module GO/GO 
+same 2p5 all at the lower limit, one an ulp below                   want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 halves differ by exactly 1/1000                            want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 halves: middle record an ulp higher (mean a little larger) want yes          module GO/GO 
+same 2p5 halves: middle record an ulp lower                         want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 virial halves differ by exactly 1/1000                     want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 virial 0 once                                              want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 2p5 virial 5e-324 is refused as out of range                   want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same 3p0 last record 2.97                                           want yes          module GO/GO 
+same 3p0 last record 2.9699999999999998                             want no           module GO/N/A S4_not_settled
+same 3p0 last record 2.9700000000000006                             want yes          module GO/GO 
+same 3p0 last record 3.03                                           want yes          module GO/GO 
+same 3p0 last record 3.0300000000000002                             want no           module GO/N/A S4_not_settled
+same 3p0 last record 3.0299999999999994                             want yes          module GO/GO 
+same 3p0 all records at the upper limit 3.03                        want yes          module GO/GO 
+same 3p0 all at the limit, one an ulp above                         want no           module GO/N/A S4_not_settled
+same 3p0 all at the lower limit 2.97                                want yes          module GO/GO 
+same 3p0 all at the lower limit, one an ulp below                   want no           module GO/N/A S4_not_settled
+same 3p0 halves differ by exactly 1/1000                            want no           module GO/N/A S4_not_settled
+same 3p0 halves: middle record an ulp higher (mean a little larger) want yes          module GO/GO 
+same 3p0 halves: middle record an ulp lower                         want no           module GO/N/A S4_not_settled
+same 3p0 virial halves differ by exactly 1/1000                     want no           module GO/N/A S4_not_settled
+same 3p0 virial 0 once                                              want no           module GO/N/A S4_not_settled
+same 3p0 virial 5e-324 is refused as out of range                   want no           module GO/N/A S4_not_settled
+same first record at S3 + 100                                       want yes          module GO/GO 
+same first record at S3 + 101                                       want no           module N/A/N/A S4_not_settled+prior_hold_unsettled
+same first record at S3 + 99                                        want yes          module GO/GO 
+same first record at the S3 step itself                             want yes          module GO/GO 
+same break at step 15400                                            want gone at 2.5  module GO/GO 
+same break at step 15401                                            want there at 2.5 module GO/GO 
+same break at step 5001                                             want gone at 2.5  module GO/GO 
+same break at step 5000                                             want HOLD         module HOLD/HOLD input_defect+survivor_mismatch
+same force test 3.0 read 3.000003                                   want yes          module GO/GO 
+same force test 3.0 read 3.0000030000000003                         want no           module N/A/N/A force_source_unqualified
+same force test 3.0 read 2.999997                                   want yes          module GO/GO 
+same force test 3.0 read 2.9999969999999996                         want no           module N/A/N/A force_source_unqualified
+same area tool closure 1e-12 projected 1.0                          want yes          module GO/GO 
+same area tool closure 1.0000000000000002e-12 projected 1.0         want no           module N/A/N/A area_source_invalid
+same area tool closure 0.0 projected 1.00005                        want no           module N/A/N/A area_source_invalid
+same area tool closure 0.0 projected 1.0000499999999999             want yes          module GO/GO 
+same area tool closure 0.0 projected 0.99995                        want no           module N/A/N/A area_source_invalid
+same area tool closure 0.0 projected 0.9999500000000001             want yes          module GO/GO 
+same area tool closure -1e-13 projected 1.0                         want text: <= 1e-12 (a signed error) module N/A/N/A area_source_invalid
+same W check: 36 has 0.9040003999999999, limit 0.0040004            want yes          module GO/GO 
+same W check: 36 has 0.9040004, limit 0.0040004                     want yes          module GO/GO 
+same W check: 36 has 0.9040004000000001, limit 0.0040004            want no           module HOLD/HOLD wcheck_fail
+differences 0
+radius bins: 4000 random lists, different from the text 0

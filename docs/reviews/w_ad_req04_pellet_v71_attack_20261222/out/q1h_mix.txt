@@ -1,0 +1,10 @@
+W 0.28 of seeds 311 and 313 exchanged            {'GO': 56, 'HOLD': 16} 
+W 0.28 of 10 and 400 MPa exchanged               {'HOLD': 16, 'GO': 56} 
+comparison runs of seeds 311 and 313 exchanged   {'GO': 72} · faces of the comparison copy with the same area as the main copy of that bed: 0 of 15
+comparison runs of 10 and 400 MPa exchanged      {'GO': 72} · faces of the comparison copy with the same area as the main copy of that bed: 0 of 15
+
+a held 2.5 cell seen from the 3.0 copy of the same run (clean campaign, main + comparison, bed 100/311): faces without a break in the 3.0 copy = known exactly at 2.5
+   W0.11 faces 15 · fixed exactly 13 · right 13 · breaks at 3.0 2
+   W0.28 faces 15 · fixed exactly 15 · right 15 · breaks at 3.0 0
+   W0.56 faces 15 · fixed exactly 15 · right 15 · breaks at 3.0 0
+   cmp@2 faces 15 · fixed exactly 13 · right 13 · breaks at 3.0 2

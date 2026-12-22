@@ -1,0 +1,2 @@
+{'n': 728, 'STAYS': 21, 'LEAVES': 1} 80 s
+  1 breaks_before_S3 + rec25_none                 e.g. ('EXCESS_2p5_tb_inner', [('breaks_before_S3', 'same'), ('rec25_none', 'other')], 4, ['wcheck_fail'])

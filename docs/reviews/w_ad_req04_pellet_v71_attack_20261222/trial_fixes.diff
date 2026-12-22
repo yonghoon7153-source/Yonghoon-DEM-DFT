@@ -1,0 +1,44 @@
+744c744
+<     return isinstance(x, Integral) and not isinstance(x, bool) and x > 0
+---
+>     return isinstance(x, Integral) and not isinstance(x, bool) and 0 < x < 10 ** 18
+837a838,839
+>     if not isinstance(c.ri.S3_step, Integral) or isinstance(c.ri.S3_step, bool):
+>         c.defect("S3_step")
+940a943
+>             continue
+1051c1054
+< def _check_bed(main: Dict[str, Checked], comp: Optional[Checked]) -> None:
+---
+> def _check_bed(main: Dict[str, Checked], comp: Optional[Checked], doubled: int = 0) -> None:
+1060a1064,1068
+>     if doubled:
+>         tech["duplicate_run"] = doubled
+>     unread = sum(1 for c in main.values() for s in HOLDS if s not in c.forces and not {"no_hold_end_dump", "no_S3_bond"} & set(c.why[s]))
+>     if unread > wild:
+>         tech["forces_not_looked_at"] = unread - wild
+1065c1073
+<         whole = {W for W, c in clean.items() if not {"exclusion_source", "survivor_mismatch"} & set(c.why[s])}         # 짝에 들어 통과를 받을 수 있는 런 = 덤프가 생존 결합과 꼭 맞고 법선 힘이 빠짐없음
+---
+>         whole = {W for W, c in clean.items() if not c.why[s]}         # 짝에 들어 통과를 받을 수 있는 런 = 덤프가 생존 결합과 꼭 맞고 법선 힘이 빠짐없음
+1115a1124,1134
+>     owner: Dict[str, set] = {}
+>     for k, c in got.items():
+>         for where, sha in [("S3", c.ri.S3_dump_sha256)] + [(s, h.dump_sha256) for s, h in c.ri.holds.items() if s in HOLDS] if isinstance(c.ri.holds, dict) else []:
+>             if isinstance(sha, str):
+>                 owner.setdefault(sha, set()).add((k, where))
+>     for who in owner.values():
+>         if len(who) > 1:
+>             for k, where in who:
+>                 if where in HOLDS:
+>                     got[k].add("no_hold_end_dump", "same_file_twice", states=(where,))
+>                     got[k].forces.pop(where, None)
+1119c1138,1139
+<             _check_bed({k[3]: c for k, c in bed.items() if k[0] == "main"}, next((c for k, c in bed.items() if k[0] != "main"), None))
+---
+>             _check_bed({k[3]: c for k, c in bed.items() if k[0] == "main"}, next((c for k, c in bed.items() if k[0] != "main"), None),
+>                        sum(1 for k, v in found.items() if k[:3] == ("main", P, seed) and len(v) > 1))
+1126c1146
+<     for ri in extra:
+---
+>     for ri in sorted(extra, key=lambda r: tuple(map(str, (r.arm, r.P_fab_MPa, r.seed, r.W_Jm2)))):

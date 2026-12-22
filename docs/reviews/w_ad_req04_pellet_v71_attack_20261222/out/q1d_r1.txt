@@ -1,0 +1,12 @@
+{'n': 1158, 'STAYS': 43, 'word': 35} 80 s
+21 ('STAYS', (), ('wcheck_tech_hold',)) e.g. ['f25_blank@0.28', 'f30_empty@0.28'] ['f25_blank@0.11', 'breaks_step_nan@0.56', 'bond_id_same@cmp']
+17 ('STAYS', (), ('input_defect',)) e.g. ['dsha30_int@0.56', 'dstep25_plus1@cmp'] ['dsha30_int@0.56', 'rec25_drop_mid@cmp']
+5 ('STAYS', (), ('exclusion_source', 'input_defect')) e.g. ['dsha25_int@0.11', 'f30_tt_none_all@0.56'] ['f25_scalar@cmp', 'f30_Fn_none_edge@0.28', 'dsha25_int@0.11']
+24 ('word', ('no_hold_end_dump',), ('input_defect',)) e.g. ['dsha25_int@0.11', 'f30_tt_none_all@0.56'] ['dsha30_int@0.56', 'dstep25_plus1@cmp']
+3 ('word', ('S4_not_settled', 'no_hold_end_dump'), ('S4_not_settled', 'input_defect')) e.g. ['rec25_vir_none@cmp', 'dsha25_int@cmp'] ['rec25_vir_none@0.11', 'dsha25_int@0.11']
+2 ('word', ('no_hold_end_dump',), ('no_hold_end_dump', 'wcheck_tech_hold')) e.g. ['dstep25_none@0.56', 'f25_blank@0.11'] ['f25_blank@0.11', 'dstep25_plus1@cmp']
+2 ('word', ('S4_not_settled',), ('S4_not_settled', 'wcheck_tech_hold')) e.g. ['rec25_drop_last@0.28', 'f30_blank@0.11'] ['f25_blank@0.56', 'rec30_drop_first@0.11', 'rec30_nan@cmp']
+1 ('word', ('input_defect', 'no_S3_bond'), ('no_S3_bond',)) e.g. ['rec30_none@0.56', 'bonds_empty@cmp'] 
+1 ('word', ('S4_not_settled', 'no_hold_end_dump'), ('S4_not_settled', 'no_hold_end_dump', 'wcheck_tech_hold')) e.g. ['f30_blank@0.11', 'rec30_empty@0.56'] 
+1 ('word', ('S4_not_settled', 'input_defect', 'no_S3_bond', 'no_hold_end_dump'), ('S4_not_settled', 'no_S3_bond', 'no_hold_end_dump')) e.g. ['bonds_empty@cmp', 'breaks_step_none@0.56', 'rec25_drop_lead@cmp'] 
+1 ('word', ('input_defect', 'no_S3_bond', 'no_hold_end_dump'), ('no_S3_bond', 'no_hold_end_dump')) e.g. ['bonds_empty@cmp', 'dsha25_none@cmp'] 

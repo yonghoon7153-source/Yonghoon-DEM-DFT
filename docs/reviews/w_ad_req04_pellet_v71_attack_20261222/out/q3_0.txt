@@ -1,0 +1,16 @@
+the module's own campaign: GO cells 72 disagreements 0 [] correctly rounded letters 2989 of 3240 3 s
+no GO: plain {'face_list_open'}
+no GO: edges of the orientation bins {'face_list_open'}
+no GO: no unbonded face {'face_list_open'}
+shape                              beds · GO cells · disagreements · letters correctly rounded / all · crashes
+plain                                13    88    0   4141 / 4632   0
+tiny and huge areas                  13   104    0   4608 / 5256   0
+very tiny areas                      13   104    0   4648 / 5256   0
+equal areas and radii                13    96    0   4535 / 5064   0
+all radii equal                      13   104    0   4660 / 5232   0
+no unbonded face                     13    96    0   3890 / 5016   0
+all faces unbonded                   13    92    0   4746 / 4746   0
+edges of the orientation bins        13    96    0   4287 / 4848   0
+many two- and three-bond faces       12    96    0   3757 / 4872   0
+wide radii                           12    96    0   4123 / 4776   0
+big cells                            12    96    0   11359 / 12864   0

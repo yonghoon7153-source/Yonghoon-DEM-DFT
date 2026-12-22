@@ -1,0 +1,12 @@
+X held at both holds (coefficient_mismatch), no break in X
+    files of that cell that left: 0 · reader: W 0.56 says pass -> no break in X · phi of all 15 faces right to the last digit: True
+same, 3.0 MPa
+    files of that cell that left: 0 · reader: W 0.56 says pass -> no break in X · phi of all 15 faces right to the last digit: True
+X held at both holds, no S3 reference dump, no break in X
+    files of that cell that left: 0 · reader: W 0.56 says pass -> no break in X · phi of all 15 faces right to the last digit: True
+X held at 2.5 only (unknown rho word) · bond 36 broke in the 2.5 interval
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks; one break in all of X -> face ('1', '5') had already gone at 2.5 · phi of all 15 faces right to the last digit: True
+X held at 2.5 only (unknown rho word) · bond 36 broke in the 3.0 interval
+    files of that cell that left: 0 · reader: W 0.56 says pass -> no break in X · phi of all 15 faces right to the last digit: True
+X held at 2.5 only (unknown rho word) · bond 34 broke in the 2.5 interval
+    files of that cell that left: 0 · reader: W 0.56 says wcheck_na_breaks; one break in all of X -> face ('2', '3') had already gone at 2.5 · phi of all 15 faces right to the last digit: True

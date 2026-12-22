@@ -1,0 +1,20 @@
+(1) L480: words not known, records out of order, non-finite force ... '모두 input_defect = 그 런의 기술 HOLD'  -> both cells of the run
+   unknown rho word at 2.5                        2.5: HOLD ['input_defect']        3.0: GO []                        files of the run that leave: 3
+   rho word missing at 2.5                        2.5: HOLD ['input_defect']        3.0: GO []                        files of the run that leave: 3
+   3.0 records start before the 2.5 hold ends     2.5: GO []                        3.0: HOLD ['input_defect']        files of the run that leave: 3
+   S3 step after the first record of 2.5          2.5: HOLD ['input_defect']        3.0: GO []                        files of the run that leave: 3
+   non-finite F_s at 2.5, comparison arm          2.5: HOLD ['input_defect']        3.0: GO []                        files of the run that leave: 3
+   infinite F_n at 3.0, comparison arm            2.5: GO []                        3.0: HOLD ['input_defect']        files of the run that leave: 3
+(2) inside table, GO rows: labels / face_list_ref (7-3: 'labels = 그 칸의 표지 전부' · 'face_list_ref = 면 사본 이름 + sha256'; only the S3 rows are fixed to N/A)
+    {('S3', 'report_only', 'N/A', 'N/A'), ('hold_2p5', 'GO', 'N/A', 'N/A'), ('hold_3p0', 'GO', 'N/A', 'N/A')}
+(3) L482: a record before the band entry whose p_vir cannot be read (P_plate is there, so the entry is known)
+    first ramp record, p_vir nan -> N/A ['S4_not_settled'] / N/A ['prior_hold_unsettled']
+(4) L485 reasons 'all of them': an excess in a bed that is also held for another dt
+    HOLD ['wcheck_tech_hold']
+(5) 7-5: '2.5 의 세 파일은 3.0 구간에서 무엇이 끊겼든 바이트까지 같다'
+    random 3.0 histories 60 · a 2.5 file changed in 0
+    with an excess in the 3.0 dump of W 0.28: 2.5 files 0 · same input, one bond of that run breaks in the 3.0 interval: 12
+(6) blank or unreadable text in a force cell of a main run (L480 '빈칸 ... = 그 런의 기술 HOLD')
+    '': cells held 8 of 8 · other run: HOLD ['wcheck_tech_hold']
+    '-': cells held 8 of 8 · other run: HOLD ['wcheck_tech_hold']
+    'abc': cells held 8 of 8 · other run: HOLD ['wcheck_tech_hold']

@@ -1,0 +1,13 @@
+no GO: all radii equal {'face_list_open'}
+shape                              beds · GO cells · disagreements · letters correctly rounded / all · crashes
+plain                                13   104    0   4593 / 5280   0
+tiny and huge areas                  13   104    0   4527 / 5280   0
+very tiny areas                      13   104    0   4770 / 5376   0
+equal areas and radii                13   104    0   4638 / 5304   0
+all radii equal                      13    96    0   4280 / 4872   0
+no unbonded face                     13   104    0   4216 / 5352   0
+all faces unbonded                   13    91    0   4671 / 4671   0
+edges of the orientation bins        13   104    0   4798 / 5568   0
+many two- and three-bond faces       12    96    0   3917 / 4872   0
+wide radii                           12    96    0   4280 / 4872   0
+big cells                            12    96    0   11319 / 12864   0

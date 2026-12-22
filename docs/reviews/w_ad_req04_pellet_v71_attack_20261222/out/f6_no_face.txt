@@ -1,0 +1,9 @@
+right face list  : GO 8/8 · inner faces 6 · bonded 4 · phi p10/50/90 0.0 0.196 2.396 · phi_area_total 0.210 · exclusion_reasons boundary_bond:3;no_face:1 · frac 0.375
+   sentence: 결합 없는 면 = 수 33.3 % · 넓이 39.6 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 49.5 (수 기준) · 49.5 (넓이 가중) / 결합 있는 면 59.1 (수 기준) · 59.1 (넓이 가중) MPa (W 0.56 J/m² · 입력 × 기하 × 생존 · 상한 쪽) · S3 뒤 누적 파단 0 / S3 결합 5  ... 계수 구간 = 로그 2 % · 출력 (예비) · n = 1 · 반발력을 뺀 결합망 값 (ρ 등급 qualified) · φ > 1 인 면 1 개 (런 전체 · 결합 넓이의 합이 면보다 크다 · G_face > W · 자르지 않은 값) · 결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽)
+   labels: 출력 (예비);n = 1;반발력을 뺀 결합망 값 (ρ 등급 qualified);φ > 1 인 면 1 개 (런 전체 · 결합 넓이의 합이 면보다 크다 · G_face > W · 자르지 않은 값);결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽)
+   the words 'no_face' or '면이 없는' in sentences / labels / face copy: False
+shifted face list: GO 8/8 · inner faces 6 · bonded 4 · phi p10/50/90 0.0 0.115 0.980 · phi_area_total 0.210 · exclusion_reasons boundary_bond:3;no_face:1 · frac 0.375
+   sentence: 결합 없는 면 = 수 33.3 % · 넓이 38.1 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 35.4 (수 기준) · 35.4 (넓이 가중) / 결합 있는 면 63.8 (수 기준) · 63.8 (넓이 가중) MPa (W 0.56 J/m² · 입력 × 기하 × 생존 · 상한 쪽) · S3 뒤 누적 파단 0 / S3 결합 5  ... 계수 구간 = 로그 2 % · 출력 (예비) · n = 1 · 반발력을 뺀 결합망 값 (ρ 등급 qualified) · 결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽)
+   labels: 출력 (예비);n = 1;반발력을 뺀 결합망 값 (ρ 등급 qualified);결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽)
+   the words 'no_face' or '면이 없는' in sentences / labels / face copy: False
+only the face-less bond 38 breaks: n_break_cum in all 16 rows {'0'} · n_bond_S3 inner+boundary 7 of 8 · label: ['생존 결합 한정 (런 전체 S3 뒤 파단 1 건)']

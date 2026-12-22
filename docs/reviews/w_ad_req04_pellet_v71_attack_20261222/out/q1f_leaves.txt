@@ -1,0 +1,149 @@
+W0.56  S3_step                      GO at 2p5+3p0  with nan
+W0.56  S3_step                      GO at 3p0      with inf
+W0.56  breaks                       GO at 2p5+3p0  with '' ()
+W0.56  particles[0].boundary        GO at 2p5+3p0  with True False
+W0.56  particles[7].boundary        GO at 2p5+3p0  with True
+W0.56  hold_2p5.dump_step           GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_2p5.dump_sha256         GO at 3p0      with None 'nan' '' 'N/A' 0 '0.0' False () '-'
+W0.56  hold_2p5.rho_class           GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_2p5.records[0][1]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.56  hold_2p5.records[0][2]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.56  hold_2p5.forces[32][0]       GO at 3p0      with None
+W0.56  hold_2p5.forces[32][1]       GO at 2p5+3p0  with None
+W0.56  hold_2p5.forces[32][2]       GO at 2p5+3p0  with None
+W0.56  hold_2p5.forces[32][3]       GO at 2p5+3p0  with None
+W0.56  hold_2p5.forces[37][0]       GO at 3p0      with None
+W0.56  hold_2p5.forces[37][1]       GO at 2p5+3p0  with None
+W0.56  hold_2p5.forces[37][2]       GO at 2p5+3p0  with None
+W0.56  hold_2p5.forces[37][3]       GO at 2p5+3p0  with None
+W0.56  hold_3p0.records             GO at 2p5      with '' ()
+W0.56  hold_3p0.dump_step           GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.dump_sha256         GO at 2p5      with None 'nan' '' 'N/A' 0 '0.0' False () '-'
+W0.56  hold_3p0.rho_class           GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.records[0][0]       GO at 2p5      with nan inf -inf 0 -1 True False
+W0.56  hold_3p0.records[0][1]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+W0.56  hold_3p0.records[0][1]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.56  hold_3p0.records[0][2]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+W0.56  hold_3p0.records[0][2]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.56  hold_3p0.records[3][0]       GO at 2p5      with nan inf -inf 0 -1 True False
+W0.56  hold_3p0.records[3][1]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.records[3][2]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.records[50][0]      GO at 2p5      with nan inf -inf 0 -1 True False
+W0.56  hold_3p0.records[50][1]      GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.records[50][2]      GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.records[102][0]     GO at 2p5      with nan inf -inf 0 -1 True False
+W0.56  hold_3p0.records[102][1]     GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.records[102][2]     GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.56  hold_3p0.forces[32][0]       GO at 2p5      with None
+W0.56  hold_3p0.forces[32][1]       GO at 2p5+3p0  with None
+W0.56  hold_3p0.forces[32][2]       GO at 2p5+3p0  with None
+W0.56  hold_3p0.forces[32][3]       GO at 2p5+3p0  with None
+W0.56  hold_3p0.forces[37][0]       GO at 2p5      with None
+W0.56  hold_3p0.forces[37][1]       GO at 2p5+3p0  with None
+W0.56  hold_3p0.forces[37][2]       GO at 2p5+3p0  with None
+W0.56  hold_3p0.forces[37][3]       GO at 2p5+3p0  with None
+W0.11  breaks[1][1]                 GO at 2p5      with inf
+W0.11  particles[0].boundary        GO at 2p5+3p0  with True False
+W0.11  particles[7].boundary        GO at 2p5+3p0  with True
+W0.11  hold_2p5.dump_step           GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_2p5.dump_sha256         GO at 3p0      with None 'nan' '' 'N/A' 0 '0.0' False () '-'
+W0.11  hold_2p5.rho_class           GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_2p5.records[0][1]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_2p5.records[0][2]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_2p5.forces[32][0]       GO at 3p0      with None
+W0.11  hold_2p5.forces[32][0]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_2p5.forces[32][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_2p5.forces[32][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_2p5.forces[32][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_2p5.forces[37][0]       GO at 3p0      with None
+W0.11  hold_2p5.forces[37][0]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_2p5.forces[37][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_2p5.forces[37][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_2p5.forces[37][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_3p0.records             GO at 2p5      with '' ()
+W0.11  hold_3p0.dump_step           GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.dump_sha256         GO at 2p5      with None 'nan' '' 'N/A' 0 '0.0' False () '-'
+W0.11  hold_3p0.rho_class           GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.records[0][0]       GO at 2p5      with nan inf -inf 0 -1 True False
+W0.11  hold_3p0.records[0][1]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+W0.11  hold_3p0.records[0][1]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_3p0.records[0][2]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+W0.11  hold_3p0.records[0][2]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_3p0.records[3][0]       GO at 2p5      with nan inf -inf 0 -1 True False
+W0.11  hold_3p0.records[3][1]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.records[3][2]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.records[50][0]      GO at 2p5      with nan inf -inf 0 -1 True False
+W0.11  hold_3p0.records[50][1]      GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.records[50][2]      GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.records[102][0]     GO at 2p5      with nan inf -inf 0 -1 True False
+W0.11  hold_3p0.records[102][1]     GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.records[102][2]     GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+W0.11  hold_3p0.forces[32][0]       GO at 2p5      with None
+W0.11  hold_3p0.forces[32][0]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_3p0.forces[32][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_3p0.forces[32][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_3p0.forces[32][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_3p0.forces[37][0]       GO at 2p5      with None
+W0.11  hold_3p0.forces[37][0]       GO at 2p5+3p0  with 0 '0.0' -1
+W0.11  hold_3p0.forces[37][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_3p0.forces[37][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+W0.11  hold_3p0.forces[37][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    breaks[1][1]                 GO at 2p5      with inf
+cmp    particles[0].boundary        GO at 2p5+3p0  with True False
+cmp    particles[7].boundary        GO at 2p5+3p0  with True
+cmp    hold_2p5.dump_step           GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_2p5.dump_sha256         GO at 3p0      with None 'nan' '' 'N/A' 0 '0.0' False () '-'
+cmp    hold_2p5.rho_class           GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_2p5.records[0][1]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_2p5.records[0][2]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_2p5.forces[32][0]       GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_2p5.forces[32][0]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_2p5.forces[32][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_2p5.forces[32][1]       GO at 3p0      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_2p5.forces[32][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_2p5.forces[32][2]       GO at 3p0      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_2p5.forces[32][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_2p5.forces[32][3]       GO at 3p0      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_2p5.forces[37][0]       GO at 3p0      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_2p5.forces[37][0]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_2p5.forces[37][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_2p5.forces[37][1]       GO at 3p0      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_2p5.forces[37][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_2p5.forces[37][2]       GO at 3p0      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_2p5.forces[37][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_2p5.forces[37][3]       GO at 3p0      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.records             GO at 2p5      with '' ()
+cmp    hold_3p0.dump_step           GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.dump_sha256         GO at 2p5      with None 'nan' '' 'N/A' 0 '0.0' False () '-'
+cmp    hold_3p0.rho_class           GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.records[0][0]       GO at 2p5      with nan inf -inf 0 -1 True False
+cmp    hold_3p0.records[0][1]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.records[0][1]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_3p0.records[0][2]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.records[0][2]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_3p0.records[3][0]       GO at 2p5      with nan inf -inf 0 -1 True False
+cmp    hold_3p0.records[3][1]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.records[3][2]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.records[50][0]      GO at 2p5      with nan inf -inf 0 -1 True False
+cmp    hold_3p0.records[50][1]      GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.records[50][2]      GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.records[102][0]     GO at 2p5      with nan inf -inf 0 -1 True False
+cmp    hold_3p0.records[102][1]     GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.records[102][2]     GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf 0 '0.0' -1 True False () '-'
+cmp    hold_3p0.forces[32][0]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.forces[32][0]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_3p0.forces[32][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_3p0.forces[32][1]       GO at 2p5      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.forces[32][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_3p0.forces[32][2]       GO at 2p5      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.forces[32][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_3p0.forces[32][3]       GO at 2p5      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.forces[37][0]       GO at 2p5      with None nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.forces[37][0]       GO at 2p5+3p0  with 0 '0.0' -1
+cmp    hold_3p0.forces[37][1]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_3p0.forces[37][1]       GO at 2p5      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.forces[37][2]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_3p0.forces[37][2]       GO at 2p5      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+cmp    hold_3p0.forces[37][3]       GO at 2p5+3p0  with None 0 '0.0' -1
+cmp    hold_3p0.forces[37][3]       GO at 2p5      with nan 'nan' '' 'N/A' inf -inf True False () '-'
+inputs tried 5079

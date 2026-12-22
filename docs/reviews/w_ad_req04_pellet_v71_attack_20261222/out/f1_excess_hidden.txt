@@ -1,0 +1,18 @@
+one fault alone (all right):
+excess of F_s at 2.5                                                                     GO 0 HOLD 8 N/A 0 · files  0 · W0.28: wcheck_fail
+excess of F_s at 3.0                                                                     GO 0 HOLD 8 N/A 0 · files  0 · W0.28: wcheck_fail
+non-finite force at 3.0                                                                  GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_tech_hold
+another executable                                                                       GO 0 HOLD 8 N/A 0 · files  0 · W0.28: wcheck_tech_hold
+the same fault, and a second one in the same run:
+excess at 2.5 · the run is in the input twice                                            GO 6 HOLD 2 N/A 0 · files 18 · W0.28: duplicate_run
+non-finite force at 3.0 · the run is in the input twice                                  GO 6 HOLD 2 N/A 0 · files 18 · W0.28: duplicate_run
+another executable · the run is in the input twice                                       GO 6 HOLD 2 N/A 0 · files 18 · W0.28: duplicate_run
+two results of the same run, old build (excess) and new build (clean), both handed in    GO 6 HOLD 2 N/A 0 · files 18 · W0.28: duplicate_run
+excess at 3.0 · one row of the 2.5 dump cut short                                        GO 6 HOLD 2 N/A 0 · files 18 · W0.28: input_defect
+non-finite force at 3.0 · one row of the 2.5 dump cut short                              GO 6 HOLD 2 N/A 0 · files 18 · W0.28: input_defect
+excess at 2.5 · another row of the same dump cut short                                   GO 6 HOLD 2 N/A 0 · files 18 · W0.28: input_defect
+excess at 2.5 · radius of particle 8 missing                                             GO 6 HOLD 2 N/A 0 · files 18 · W0.28: input_defect
+non-finite force at 2.5 · radius of particle 8 missing                                   GO 6 HOLD 2 N/A 0 · files 18 · W0.28: input_defect
+excess at 2.5 · S3 step missing (None)                                                   GO 6 HOLD 2 N/A 0 · files 18 · W0.28: input_defect
+same second defect, order of the holds exchanged (shows that the order in the code decides):
+excess at 2.5 · one row of the 3.0 dump cut short                                        GO 0 HOLD 8 N/A 0 · files  0 · W0.28: input_defect+wcheck_fail

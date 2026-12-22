@@ -1,0 +1,3 @@
+the break is in the event list                           GO 8 of 8 · {}
+the event line is lost (bond 36 is not in the dump)      GO 0 of 8 · {'W0.11@2.5': ['wcheck_fail'], 'W0.11@3.0': ['wcheck_fail'], 'W0.28@2.5': ['exclusion_source', 'wcheck_fail'], 'W0.28@3.0': ['exclusion_source', 'wcheck_fail'], 'W0.56@2.5': ['wcheck_fail'], 'W0.56@3.0': ['wcheck_fail'], 'cmp@2.5': ['wcheck_fail'], 'cmp@3.0': ['wcheck_fail']}
+row of 37 there, its F_n unread, excess on 36            GO 0 of 8

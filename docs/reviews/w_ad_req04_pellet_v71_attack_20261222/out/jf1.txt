@@ -1,0 +1,1 @@
+1 {'judged': 554, 'text agrees': 538, 'text holds': 16} of 733 all 2933

@@ -1,0 +1,11 @@
+{'same bytes': 299, 'not a pair of held cells': 10, 'differs': 42} pairs 341 80 s
+2 ('2.5 held · S3 step after the first record', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((), (38, 36, 33), (36, 33), (38, 36, 33), ['input_defect'], ['input_defect'])
+1 ('2.5 held · dump lists all S3 bonds, no value', 'main', 'reasons') e.g. ((33,), (33,), (), (33,), ['exclusion_source', 'survivor_mismatch'], ['exclusion_source'])
+2 ('2.5 held · unknown rho word at 2.5', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((), (31,), (31,), (31,), ['input_defect'], ['input_defect'])
+4 ('run held · 2.5 not settled', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((32, 38, 36), (32, 38, 36), (), (), ['S4_not_settled'], ['S4_not_settled'])
+7 ('run held · 2.5 not settled (last out)', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((), (33,), (36,), (35, 36, 33, 31), ['S4_not_settled'], ['S4_not_settled'])
+3 ('run held · coefficient_mismatch', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((), (32, 36), (32,), (32, 37), ['coefficient_mismatch'], ['coefficient_mismatch'])
+4 ('run held · no S3 dump', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((), (37, 32, 31, 38), (36, 33, 37, 32, 38), (36, 33, 37, 32, 38), ['no_S3_reference_dump'], ['no_S3_reference_dump'])
+4 ('run held · no original face list', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((), (), (36,), (36,), ['face_list_open'], ['face_list_open'])
+7 ('run held · original count wrong', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((31,), (34, 32, 31, 36, 38), (), (36,), ['face_list_open'], ['face_list_open'])
+8 ('run held · unknown pressure word', 'main', 'labels,s4_wcheck,s4_wcheck_components') e.g. ((31, 35), (31, 32, 36, 35), (), (), ['input_defect'], ['input_defect'])

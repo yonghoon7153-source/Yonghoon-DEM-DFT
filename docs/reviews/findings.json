@@ -31944,6 +31944,136 @@
    "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
    "title": "세션이 접촉 규칙을 살펴보지 않은 채 s202 재계산 네 팔 (약 78 GPU-h) 을 첫 단계로 권함 — 규칙을 고치면 옛 규칙의 까닭만 밝히는 계산이 된다",
    "note": "12-22 점검 뒤 차례를 바꿔 1저자에게 다시 물음 (작은 시험과 규칙 고침 먼저)"
+  },
+  {
+   "id": "PA71-01",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "침대 전체를 막아야 할 결함 (W 초과 · 비유한 힘 · 다른 실행본) 이, 그 런에 둘째 결함이 있거나 같은 런이 두 번 들어오면 사라져 나머지 칸이 GO 로 나감 (v7 에도 있음)",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-02",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "같은 덤프 파일 (sha256 같음) 을 두 런이나 두 유지로 읽어도 GO 이고 W 점검이 통과로 적힘",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-03",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "S3 끝 걸음이 NaN 이면 첫 압력 기록 검사가 꺼져 지난 회차의 반례가 다시 GO",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-04",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "input_defect 가 등록 글 (L480) 은 그 런의 HOLD 인데 네 경우에 한 유지만 HOLD",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-05",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "막은 칸의 φ 전부를 이웃 런의 W 점검 낱말에서 정확히 되살릴 수 있음 (6/6)",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-06",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "19 자리 번호 하나가 decide 뒤에 package 를 멈춰 모든 침대의 파일이 안 나옴",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-07",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "파단 사건 한 줄이 빠지면 여덟 칸이 wcheck_fail 이라는 틀린 이름으로 HOLD (v7.1 에서 새로)",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-08",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "읽지 못한 힘 글자를 비유한 값으로 세어 침대 전체를 HOLD",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-09",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "한 침대의 런들이 같은 면 목록 · 입자 표를 쓰는지 견주지 않음 (비교 런을 바꿔 넣어도 GO)",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-10",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "결합 목록이 두 번씩 들어오면 φ · σ · G 가 두 배로 GO",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-11",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "면 없는 결합이 표의 열에만 있고 표지 · 문장에 없음",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-12",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "verdicts.csv 가 D2 · D3 런의 입력 차례를 따름",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
+  },
+  {
+   "id": "PA71-13",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
+   "title": "L497 의 바이트 같음 문장 · 글과 모듈의 작은 차이 · 표현 (보고서 13–15)",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림)"
   }
  ]
 }

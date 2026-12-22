@@ -1,0 +1,2 @@
+clean              GO 8/8 · phi p50 0.1961 p90 2.3966 · sigma p50 49.46 MPa · phi_area_total 0.2105 · labels ['출력 (예비)', 'n = 1', '반발력을 뺀 결합망 값 (ρ 등급 qualified)', 'φ > 1 인 면 1 개 (런 전체 · 결합 넓이의 합이 면보', '결합이 둘 이상인 면 1 개 (σ_face = 용량의 합 · ']
+every bond twice   GO 8/8 · phi p50 0.3922 p90 4.7932 · sigma p50 98.92 MPa · phi_area_total 0.4209 · labels ['출력 (예비)', 'n = 1', '반발력을 뺀 결합망 값 (ρ 등급 qualified)', 'φ > 1 인 면 1 개 (런 전체 · 결합 넓이의 합이 면보', '결합이 둘 이상인 면 6 개 (σ_face = 용량의 합 · ']

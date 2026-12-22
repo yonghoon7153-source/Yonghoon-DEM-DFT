@@ -1,0 +1,2 @@
+released pairs 2933 {'judged': 2933, 'text holds': 906, 'text agrees': 2027}
+{'INPUT_TWICE': 136, 'breaks_before_S3': 76, 'part_R_none': 76, 'part_R_zero': 76, 'f25_scalar': 70, 'f25_short_tuple': 70, 'part_pid_zero': 44, 'part_edge_int': 44, 'part_one_less': 44, 'part_none': 44, 'part_edge_none': 44, 'S3step_text': 40, 'S3step_none': 40, 'f25_none': 38, 'f30_short_tuple': 32, 'f30_scalar': 32}

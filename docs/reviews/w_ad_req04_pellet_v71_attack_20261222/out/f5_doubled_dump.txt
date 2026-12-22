@@ -1,0 +1,11 @@
+clean bed                                                                                          GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+W leaks into the forces (+10 % in W 0.56)                                                          GO 0/8 · W check 0.28@2.5 ('fail', 'exceed:Fn;exceed:Fs;exceed:taub;exceed:taut')
+same leak, but the two dumps of W 0.28 are read for W 0.56 as well (same two sha256)               GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+the 2.5 dump is read again as the 3.0 dump of the same run (same sha256)                           GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+the S3 dump is given as the 2.5 dump (same sha256)                                                 GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+
+W 0.28 has the face list of seed 313 (areas differ, same pairs; own count and fingerprint)         GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+      phi of the same unbroken bed, W 0.28 against W 0.56: largest ratio 0.9851 (text 6-3-4: without breaks phi does not depend on W)
+comparison arm of seed 313 named 311                                                               GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+W 0.28 has particle 1 marked as a plate cell, the other runs of the bed do not                     GO 8/8 · W check 0.28@2.5 ('pass', 'four')
+      inner faces:  {'P100_s311_W0.11_main__hold_2p5__table.csv': '6', 'P100_s311_W0.28_main__hold_2p5__table.csv': '3', 'P100_s311_W0.56_main__hold_2p5__table.csv': '6'}

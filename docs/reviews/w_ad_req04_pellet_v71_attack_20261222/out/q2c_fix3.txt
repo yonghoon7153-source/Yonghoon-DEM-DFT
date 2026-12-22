@@ -1,0 +1,3 @@
+{'same bytes': 289, 'differs': 6, 'not a pair of held cells': 13} pairs 295 80 s
+1 ('2.5 held · dump lists all S3 bonds, no value', 'comparison', 'reasons') e.g. ((), (37, 35), (37,), (37, 35), ['exclusion_source'], ['exclusion_source', 'survivor_mismatch'])
+5 ('2.5 held · dump lists all S3 bonds, no value', 'main', 'reasons') e.g. ((33,), (33,), (), (33,), ['exclusion_source', 'survivor_mismatch'], ['exclusion_source'])
