@@ -396,6 +396,8 @@ Quantum ESPRESSO 판 · k 점 · Zn 원자가 전자 수 · SCAN 에 분산을 �
 - `wu2026_dilute_electrolyte_zn_calendar_aging` — 이완 뒤 CN 이 4 로 떨어진 표면 계산.
 - `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` (Zn-4) — D(Zn²⁺) 1.19 Å²/ps. 이 논문의 1.05 m 값 ≈ 0.061 의 **20 배**다.
 - `ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn` (Zn-21) — 리뷰가 옮긴 D(Zn²⁺) 1.81 · 1.41 × 10⁻⁷ cm²/s 는 여기 값의 약 1/34 · 1/43 이다 (하이드로겔이라 느린 것이 자연스럽다. 다만 그 카드는 이 두 값을 6 으로 안 나눈 기울기로 본다 — 그렇다면 차이가 여섯 배쯤 더 벌어진다).
+- `ji2026_zncl2_effective_charge_scaling_force_field_md` (Zn-33 · 프리프린트) — 같은 ZnCl₂ 수용액을 전하 줄인 고전 역장으로 돌린 짝. 확산은 가깝지만 1 m 이온쌍 (47.5 ↔ 여기 21.3 %) 과 진한 쪽 Zn–Cl 거리 (0.212 ↔ 여기 0.227 nm) 가 다르다 (그 카드 §5-4).
+- `melse2023_zn2_force_field_benchmark_binding_site_md` (Zn-31) · `wu2010_amoeba_polarizable_force_field_md_zn_water` (Zn-32) — 고전 역장 비교와 분극 역장. Zn–O 는 wu2010 1.98 ↔ 여기 2.06 Å.
 - `meng2026_phase_inversion_binder_ultrathick_zn_iodine` · `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` — 우리 MD 길 (가) 의 고전 설정 선례.
 - `deklerk2018_diffusion_analysis_md_beta_li3ps4` — MD 에서 확산을 뽑을 때의 규약 (다른 물질). 거기서는 이온 상관을 안 셌고 (H_R = 1), 여기서는 식 S2 로 센다. 자기 확산은 이온 수만큼 평균하지만 식 S2 의 양은 상자마다 값이 하나라 훨씬 느리게 모인다 — σ · t₊ 의 막대가 D 보다 큰 까닭이다.
 
