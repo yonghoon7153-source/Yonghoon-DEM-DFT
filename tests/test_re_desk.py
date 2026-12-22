@@ -2736,7 +2736,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         if (val) root.setAttribute("data-font", val); else root.removeAttribute("data-font");
         moCbs.forEach(cb => cb([{ attributeName: "data-font" }]));
       };
-      return {win,doc,svg,stage,tip,panBtns,scopeBtns,zoomInBtn,si,sr,winL,resizeStage,toggleFontAttr,getDongsHits:()=>dongsHits,getRO:()=>activeRO,getMO:()=>activeMO};
+      return {win,doc,svg,stage,tip,panBtns,scopeBtns,zoomInBtn,si,sr,winL,docL,resizeStage,toggleFontAttr,getDongsHits:()=>dongsHits,getRO:()=>activeRO,getMO:()=>activeMO};
     }
 
     (async()=>{
@@ -3837,10 +3837,21 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions[0].centroid = [g.regions[0].bbox[2] + 0.004, g.regions[0].centroid[1]]; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.highways[1].id = g.highways[0].id; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.subway_lines[1].id = g.subway_lines[0].id; return g; })(),
-        // R9-P1-01: 중복 종점 추가·일직선 분할 정점 삽입·전 67개 구 중복정점 복제 차단!
+        // R9-P1-01 + R10-P1-01 + R10-P2-04: 중복 종점·불변 서초 원본 분할·서초 28-29 정확 중점·4127100000 동시제거 함정·전 67개 구 (i+1) 정확/5자리 다중분할·2.83e-8 반올림 경계 이동·단일 구 내부 중복링·고유 윤곽 0길이/5e-10 변(지역·seam) 모두 독립 차단!
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); gn.polys[0].push([...gn.polys[0][0]]); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); const a = gn.polys[0][0], b = gn.polys[0][1]; gn.polys[0].splice(1, 0, [Number(((a[0] + b[0]) / 2).toFixed(5)), Number(((a[1] + b[1]) / 2).toFixed(5))]); return g; })(),
-        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); g.regions.forEach((r, i) => { r.bbox = [...sc.bbox]; r.centroid = [...sc.centroid]; r.polys = JSON.parse(JSON.stringify(sc.polys)); const a = r.polys[0][0], b = r.polys[0][1]; const t = (i + 1) / 68; r.polys[0].splice(1, 0, [Number((a[0] + (b[0] - a[0]) * t).toFixed(5)), Number((a[1] + (b[1] - a[1]) * t).toFixed(5))]); }); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const scSrc = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "1165000000"))); g.regions.forEach((r, i) => { r.bbox = [...scSrc.bbox]; r.centroid = [...scSrc.centroid]; r.polys = JSON.parse(JSON.stringify(scSrc.polys)); const a = r.polys[0][0], b = r.polys[0][1]; const t = (i + 1) / 68; r.polys[0].splice(1, 0, [Number((a[0] + (b[0] - a[0]) * t).toFixed(5)), Number((a[1] + (b[1] - a[1]) * t).toFixed(5))]); }); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); const rg = gn.polys[0]; rg.splice(29, 0, rg[28].map((v, j) => (v + rg[29][j]) / 2)); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const src = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "4127100000"))); const dst = g.regions.find(r => r.kb_code === "1168000000"); dst.bbox = [...src.bbox]; dst.centroid = [...src.centroid]; dst.polys = JSON.parse(JSON.stringify(src.polys)); dst.polys[0].splice(17, 0, [126.81602, 37.29764]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const scSrc = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "1165000000"))); g.regions.forEach((r, i) => { const segs = i + 1; r.bbox = [...scSrc.bbox]; r.centroid = [...scSrc.centroid]; r.polys = scSrc.polys.map(rg => { const out = []; for (let e = 0; e < rg.length - 1; e++) { const a = rg[e], b = rg[e + 1]; out.push([...a]); for (let s = 1; s < segs; s++) { const t = s / segs; out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } out.push([...out[0]]); return out; }); }); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const scSrc = JSON.parse(JSON.stringify(g.regions.find(r => r.kb_code === "1165000000"))); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...scSrc.bbox]; gn.centroid = [...scSrc.centroid]; gn.polys = scSrc.polys.map(rg => { const out = []; for (let e = 0; e < rg.length - 1; e++) { const a = rg[e], b = rg[e + 1]; out.push([...a]); for (let s = 1; s < 5; s++) { const t = s / 5; out.push([Number((a[0] + (b[0] - a[0]) * t).toFixed(5)), Number((a[1] + (b[1] - a[1]) * t).toFixed(5))]); } } out.push([...out[0]]); return out; }); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = sc.polys.map(rg => { const o = rg.slice(0, -1).reverse().map(p => [p[0] + 2e-8, p[1] + 2e-8]); const rot = o.slice(7).concat(o.slice(0, 7)); rot.push([...rot[0]]); return rot; }); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys.push(JSON.parse(JSON.stringify(sc.polys[0]))); return g; })(),
+        // 고유 윤곽(복제 없음) 0-길이 및 5e-10 변: 지역 링 가드와 clip_seams 가드를 각각 독립 격리 검증!
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys[0].splice(1, 0, [...sc.polys[0][0]]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys[0].splice(1, 0, [sc.polys[0][0][0] + 5e-10, sc.polys[0][0][1]]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.clip_seams[0].poly.splice(1, 0, [...g.clip_seams[0].poly[0]]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.clip_seams[0].poly.splice(1, 0, [g.clip_seams[0].poly[0][0] + 5e-10, g.clip_seams[0].poly[0][1]]); return g; })(),
       ];
       let r5P101AMalformedSafe = true;
       for (const badGeo of badReplacements) {
@@ -4023,13 +4034,31 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       await emOmHw.win.openReRegionDrawer("4113500000", null, null, null);
       const omHwAllBtn = emOmHw.doc.getElementById("re-highway-bar").querySelector("[data-hw-all]");
       const omSubAllBtn = emOmHw.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]");
-      const emptyToggleDisabledOk = Boolean(omHwAllBtn?.disabled === true && omSubAllBtn?.disabled === true);
+      const emptyToggleDisabledOk = Boolean(
+        omHwAllBtn?.disabled === true &&
+        omHwAllBtn?.getAttribute("aria-disabled") === "true" &&
+        omSubAllBtn?.disabled === true &&
+        omSubAllBtn?.getAttribute("aria-disabled") === "true"
+      );
       if (omHwAllBtn) omHwAllBtn.dispatch("click");
       if (omSubAllBtn) omSubAllBtn.dispatch("click");
       await emOmHw.win.openReRegionDrawer("4113500000", null, null, null);
-      const tempOmitPreservedOk = emptyToggleDisabledOk && emOmHw.win.__RE_STATE.activeHighways.size === 12 && emOmHw.win.__RE_STATE.activeLines.size === 14 && emOmHw.doc.getElementById("re-highway-bar").querySelector("[data-hw-all]")?.textContent === "전체 끄기";
+      const omHwAllAfter = emOmHw.doc.getElementById("re-highway-bar").querySelector("[data-hw-all]");
+      const omSubAllAfter = emOmHw.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]");
+      const tempOmitPreservedOk = Boolean(
+        emptyToggleDisabledOk &&
+        emOmHw.win.__RE_STATE.activeHighways.size === 12 &&
+        emOmHw.win.__RE_STATE.activeLines.size === 14 &&
+        omHwAllAfter?.textContent === "전체 끄기" &&
+        omHwAllAfter?.disabled === false &&
+        omHwAllAfter?.getAttribute("aria-disabled") === null &&
+        omSubAllAfter?.disabled === false &&
+        omSubAllAfter?.getAttribute("aria-disabled") === null
+      );
       const renSubGeo = JSON.parse(JSON.stringify(geoMain));
-      renSubGeo.subway_lines.find(l => l.id === "L9").id = "L9X";
+      const l9Ren = renSubGeo.subway_lines.find(l => l.id === "L9");
+      l9Ren.id = "L9X";
+      l9Ren.name = "9호선(신규)";
       let renSubCalls = 0;
       const emRenSub = runEnv({
         fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => (++renSubCalls === 1 ? histBaseGeo : renSubGeo) } : undefined,
@@ -4085,11 +4114,77 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       await new Promise(r => setTimeout(r, 10));
       emStaleSt.win.closeReRegionDrawer();
       emStaleSt.si.value = "개화역"; emStaleSt.si.dispatch("input");
+      const openSrBeforeRefresh = emStaleSt.sr.innerHTML;
       if (resStaleSt) resStaleSt();
       await pStaleOp;
       await new Promise(r => setTimeout(r, 15));
+      const openSrAfterRefresh = emStaleSt.sr.innerHTML;
+      const r10OpenSearchLiveRefreshOk = !openSrBeforeRefresh.includes("9호선(신규)") && openSrAfterRefresh.includes("9호선(신규)");
       emStaleSt.si.dispatch("keydown", { key: "Enter" });
-      const r9StaleStationLiveLineOk = !emStaleSt.win.__RE_STATE.activeLines.has("L9") && emStaleSt.win.__RE_STATE.activeLines.has("L9X");
+      const r9StaleStationLiveLineOk = r10OpenSearchLiveRefreshOk && !emStaleSt.win.__RE_STATE.activeLines.has("L9") && emStaleSt.win.__RE_STATE.activeLines.has("L9X");
+      // R10-P2-04(#4): 이미 생성된 구 DOM 옵션 버튼을 geo 노선 ID 변경(L9→L9X) 후 직접 클릭해도 selectHit 실시간 노선 해석으로 L9X만 활성화!
+      const emStaleClick = runEnv({
+        fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) } : undefined,
+      });
+      await new Promise(r => setTimeout(r, 25));
+      emStaleClick.si.value = "개화역"; emStaleClick.si.dispatch("input");
+      const staleOptBtn = emStaleClick.sr.querySelector('[role="option"]');
+      emStaleClick.win.__RE_STATE.activeLines.clear();
+      emStaleClick.win.__RE_STATE.geo.subway_lines.find(l => l.id === "L9").id = "L9X";
+      if (staleOptBtn) staleOptBtn.dispatch("click");
+      const r10StaleBtnLiveResolveOk = Boolean(staleOptBtn && !emStaleClick.win.__RE_STATE.activeLines.has("L9") && emStaleClick.win.__RE_STATE.activeLines.has("L9X"));
+      // R10-P2-01(a+b): 지연 갱신 AND 느린 초기 로드 중 열린 검색 드롭다운 키보드 선택(강남구) 정확 보존!
+      let resKbRef = null, kbRefCalls = 0;
+      const emKbRef = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          kbRefCalls++;
+          if (kbRefCalls === 1) return { ok: true, status: 200, json: async () => histBaseGeo };
+          return await new Promise(r => { resKbRef = () => r({ ok: true, status: 200, json: async () => geoMain }); });
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      const pKbRef = emKbRef.win.openReRegionDrawer("4113500000", null, null, null);
+      await new Promise(r => setTimeout(r, 10));
+      emKbRef.win.closeReRegionDrawer();
+      emKbRef.si.value = "강남"; emKbRef.si.dispatch("input");
+      emKbRef.si.dispatch("keydown", { key: "ArrowDown" });
+      emKbRef.si.dispatch("keydown", { key: "ArrowDown" });
+      const kbRefAdBefore = emKbRef.si.getAttribute("aria-activedescendant");
+      if (resKbRef) resKbRef();
+      await pKbRef;
+      await new Promise(r => setTimeout(r, 15));
+      const kbRefAdAfter = emKbRef.si.getAttribute("aria-activedescendant");
+      emKbRef.si.dispatch("keydown", { key: "Enter" });
+      await new Promise(r => setTimeout(r, 25));
+      const r10KbRefreshPreservedOk = Boolean(
+        kbRefAdBefore === "re-sr-opt-1" &&
+        kbRefAdAfter === "re-sr-opt-1" &&
+        !emKbRef.doc.getElementById("re-drawer").hidden &&
+        emKbRef.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length === 13
+      );
+      let resSlowInit = null;
+      const emSlowInit = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          return await new Promise(r => { resSlowInit = () => r({ ok: true, status: 200, json: async () => geoMain }); });
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      emSlowInit.si.value = "강남"; emSlowInit.si.dispatch("input");
+      emSlowInit.si.dispatch("keydown", { key: "ArrowDown" });
+      const slowInitAdBefore = emSlowInit.si.getAttribute("aria-activedescendant");
+      if (resSlowInit) resSlowInit();
+      await new Promise(r => setTimeout(r, 30));
+      const slowInitAdAfter = emSlowInit.si.getAttribute("aria-activedescendant");
+      emSlowInit.si.dispatch("keydown", { key: "Enter" });
+      await new Promise(r => setTimeout(r, 25));
+      const r10SlowInitKbPreservedOk = Boolean(
+        slowInitAdBefore === "re-sr-opt-0" &&
+        slowInitAdAfter === "re-sr-opt-1" &&
+        !emSlowInit.doc.getElementById("re-drawer").hidden &&
+        emSlowInit.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length === 13
+      );
       // R8-P2-02 + R9-P2-06: 미니맵 툴바·window.resize·ResizeObserver 장애 시 리스너/관찰자 누수 0건, mmView=null, 드로어 비거부 및 강남구 13/13 단지 카드 정상 렌더링!
       let mmPanDone = false;
       const emMmPanFault = runEnv({
@@ -4119,7 +4214,56 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       const mmRoCards = emMmRoFault.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length;
       emMmRoFault.win.closeReRegionDrawer();
       const mmRoFaultCleanOk = mmRoCards === 13 && emMmRoFault.getRO() === 1 && (emMmRoFault.winL.get("resize")?.size || 0) === 1;
-      const r7TransportBarsRefreshedOk = trBeforeEmpty && trAfterFull && hwDfMidOk && hwDfRecOk && initHwMidOk && initHwRecOk && tempOmitPreservedOk && renSubReconciledOk && r9InitFailSearchOk && r9ProvisionalRollbackOk && r9RepeatFailFocusOk && r9StaleStationLiveLineOk && mmPanFaultCleanOk && mmResFaultCleanOk && mmRoFaultCleanOk;
+      // R10-P2-02 + R10-P2-03 + R10-P2-04(#2): 360px 강남구 삼성역 peek + 5× 확대 상태에서 '크게 보기' 리사이즈 등록 장애 시
+      // 무예외 폴백, peek/clearActivePeek 완전 해제, is-zoomed/is-expanded/tabindex/role/aria-label 제거, 드로어 컨트롤 포커스 복구, 1회 Escape 즉시 닫힘, 13/13 카드 보존!
+      let mmExpArmed = false, mmExpDone = false;
+      const emMmExpFail = runEnv({
+        viewW: 360,
+        onWinAddListenerPost: (t) => { if (mmExpArmed && !mmExpDone && t === "resize") { mmExpDone = true; throw new Error("mm expand resize fault"); } },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emMmExpFail.win.openReRegionDrawer("1168000000", null, null, null);
+      const mmExpBox = emMmExpFail.doc.getElementById("re-drawer-minimap");
+      const mmExpDrawer = emMmExpFail.doc.getElementById("re-drawer");
+      const samsungDot = mmExpBox.querySelector('circle.re-mm-station-dot[data-mm-station="삼성역"]');
+      if (samsungDot) samsungDot.dispatch("click");
+      const peekSetBeforeExp = Boolean(samsungDot && emMmExpFail.win.__RE_STATE.peekDongName === "st:L2:삼성역" && typeof emMmExpFail.win.__RE_STATE.clearActivePeek === "function");
+      const mmExpZIn = mmExpBox.querySelector('[aria-label="동 지도 확대"]');
+      for (let zi = 0; zi < 6; zi++) if (mmExpZIn) mmExpZIn.dispatch("click");
+      const zoomedBeforeExp = Boolean(mmExpBox.classList.contains("is-zoomed") && emMmExpFail.win.__RE_STATE.mmView && emMmExpFail.win.__RE_STATE.mmView.k >= 4.5);
+      const mmExpBtn = mmExpBox.querySelector(".re-mm-expand-btn");
+      if (mmExpBtn) mmExpBtn.focus();
+      mmExpArmed = true;
+      let mmExpNoThrow = true;
+      try { if (mmExpBtn) mmExpBtn.dispatch("click"); } catch (_) { mmExpNoThrow = false; }
+      const aeAfterExpFail = emMmExpFail.doc.activeElement;
+      const mmExpCards = emMmExpFail.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length;
+      const mmExpMidClean = Boolean(
+        peekSetBeforeExp &&
+        zoomedBeforeExp &&
+        mmExpBtn &&
+        mmExpDone &&
+        mmExpNoThrow &&
+        mmExpBox.innerHTML.includes("초기화하지 못했습니다") &&
+        emMmExpFail.win.__RE_STATE.mmView === null &&
+        emMmExpFail.win.__RE_STATE.minimapExpanded === false &&
+        emMmExpFail.win.__RE_STATE.peekDongKb === null &&
+        emMmExpFail.win.__RE_STATE.peekDongName === null &&
+        emMmExpFail.win.__RE_STATE.peekDongMsg === null &&
+        emMmExpFail.win.__RE_STATE.clearActivePeek === null &&
+        !mmExpBox.classList.contains("is-zoomed") &&
+        !mmExpBox.classList.contains("is-expanded") &&
+        mmExpBox.getAttribute("tabindex") === null &&
+        mmExpBox.getAttribute("role") === null &&
+        mmExpBox.getAttribute("aria-label") === null &&
+        aeAfterExpFail && aeAfterExpFail !== emMmExpFail.doc.body && aeAfterExpFail.isConnected && mmExpDrawer.contains(aeAfterExpFail) &&
+        mmExpCards === 13 &&
+        (emMmExpFail.winL.get("resize")?.size || 0) === 1 &&
+        emMmExpFail.getRO() === 1
+      );
+      (emMmExpFail.docL.get("keydown") || []).forEach(fn => fn({ key: "Escape", preventDefault(){}, stopPropagation(){} }));
+      const mmExpFailCleanOk = mmExpMidClean && mmExpDrawer.hidden === true;
+      const r7TransportBarsRefreshedOk = trBeforeEmpty && trAfterFull && hwDfMidOk && hwDfRecOk && initHwMidOk && initHwRecOk && tempOmitPreservedOk && renSubReconciledOk && r9InitFailSearchOk && r9ProvisionalRollbackOk && r9RepeatFailFocusOk && r9StaleStationLiveLineOk && r10StaleBtnLiveResolveOk && r10KbRefreshPreservedOk && r10SlowInitKbPreservedOk && mmPanFaultCleanOk && mmResFaultCleanOk && mmRoFaultCleanOk && mmExpFailCleanOk;
       const r6RollbackNoLeakOk = Boolean(
         emThRollback.svg.querySelectorAll("path.re-region-path").length === 67 &&
         (emThRollback.stage.listeners.get("keydown")?.size || 0) === 1 &&

@@ -1663,78 +1663,197 @@
     return false;
   }
 
-  // R8-P1-01 + R9-P1-01: 중복 정점·일직선 분할 정점 정규화 후 시작점 순환 회전 및 양방향 권선에 불변인 최소 링 서명!
-  function canonicalRingSignature(ring) {
-    if (!Array.isArray(ring) || ring.length < 4) return "";
+  // R8-P1-01 + R9-P1-01 + R10-P1-01: 정확 경계 하우스도르프 동등성 판정 (단순 폐곡선 ∂A ↔ ∂B 쌍방향 캡슐 피복 + 면적·BBox 일치)!
+  // 양자화·단순화 오차 없이 임의 밀도 일직선 분할(원시/5자리 반올림), 동시제거 함정, 회전/역권선, 반올림 경계 이동(2.8e-8) 모두 완전 차단!
+  const GEOM_EQ_EPS = 1.5e-5;
+
+  function buildBoundarySegs(ring) {
+    if (!Array.isArray(ring) || ring.length < 4) return null;
     let pts = [];
     for (let i = 0; i < ring.length - 1; i++) {
-      pts.push([Number(ring[i][0].toFixed(5)), Number(ring[i][1].toFixed(5))]);
+      const p = ring[i];
+      if (!pts.length || Math.hypot(p[0] - pts[pts.length - 1][0], p[1] - pts[pts.length - 1][1]) > 1e-12) {
+        pts.push([p[0], p[1]]);
+      }
     }
-    let changed = true;
-    while (changed && pts.length >= 3) {
-      changed = false;
-      const ded = [];
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        if (!ded.length || Math.hypot(p[0] - ded[ded.length - 1][0], p[1] - ded[ded.length - 1][1]) > 1e-7) {
-          ded.push(p);
-        }
-      }
-      while (ded.length > 1 && Math.hypot(ded[0][0] - ded[ded.length - 1][0], ded[0][1] - ded[ded.length - 1][1]) <= 1e-7) {
-        ded.pop();
-      }
-      if (ded.length !== pts.length) {
-        pts = ded;
-        changed = true;
-        continue;
-      }
+    while (pts.length > 1 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) <= 1e-12) {
+      pts.pop();
+    }
+    // O(m) 정확 전진-일직선 정점 축약(<= 1e-12): 고밀도 정확 분할을 실제 꼭짓점 훼손 없이 즉시 압축!
+    let exactChanged = true;
+    while (exactChanged && pts.length >= 3) {
+      exactChanged = false;
       const keep = [];
-      const m = pts.length;
-      for (let i = 0; i < m; i++) {
-        const prev = pts[(i - 1 + m) % m];
+      for (let i = 0; i < pts.length; i++) {
         const cur = pts[i];
-        const next = pts[(i + 1) % m];
+        const prev = keep.length ? keep[keep.length - 1] : pts[pts.length - 1];
+        const next = i === pts.length - 1 ? (keep.length ? keep[0] : pts[0]) : pts[i + 1];
         const vx = next[0] - prev[0];
         const vy = next[1] - prev[1];
         const lv = Math.hypot(vx, vy);
-        if (lv <= 1e-9) {
-          changed = true;
-          continue;
-        }
-        const perp = Math.abs((cur[0] - prev[0]) * vy - (cur[1] - prev[1]) * vx) / lv;
-        if (perp <= 6e-6) {
-          changed = true;
+        const perp = lv <= 1e-12 ? 0 : Math.abs((cur[0] - prev[0]) * vy - (cur[1] - prev[1]) * vx) / lv;
+        const dot = (cur[0] - prev[0]) * (next[0] - cur[0]) + (cur[1] - prev[1]) * (next[1] - cur[1]);
+        if (perp <= 1e-12 && dot >= -1e-15) {
+          exactChanged = true;
           continue;
         }
         keep.push(cur);
       }
-      if (keep.length !== pts.length) {
-        pts = keep;
-        changed = true;
-      }
+      if (exactChanged) pts = keep;
     }
-    if (pts.length < 3) return "";
-    const toks = pts.map((p) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`);
-    const minRotation = (arr) => {
-      const m = arr.length;
-      let bestStart = 0;
-      for (let i = 1; i < m; i++) {
-        for (let k = 0; k < m; k++) {
-          const a = arr[(bestStart + k) % m];
-          const b = arr[(i + k) % m];
-          if (a !== b) {
-            if (b < a) bestStart = i;
-            break;
-          }
+    if (pts.length < 3) return null;
+    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, area2 = 0, perim = 0;
+    const segs = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      area2 += a[0] * b[1] - b[0] * a[1];
+      if (a[0] < minX) minX = a[0];
+      if (a[0] > maxX) maxX = a[0];
+      if (a[1] < minY) minY = a[1];
+      if (a[1] > maxY) maxY = a[1];
+      const vx = b[0] - a[0];
+      const vy = b[1] - a[1];
+      const len = Math.hypot(vx, vy);
+      if (len <= 1e-12) continue;
+      perim += len;
+      segs.push({
+        ax: a[0],
+        ay: a[1],
+        bx: b[0],
+        by: b[1],
+        ux: vx / len,
+        uy: vy / len,
+        len,
+        minX: Math.min(a[0], b[0]),
+        maxX: Math.max(a[0], b[0]),
+        minY: Math.min(a[1], b[1]),
+        maxY: Math.max(a[1], b[1]),
+      });
+    }
+    return segs.length >= 3 ? { segs, bbox: [minX, minY, maxX, maxY], area: Math.abs(area2) * 0.5, perim } : null;
+  }
+
+  function segCapsuleInterval(e, f, eps) {
+    const dx = e.bx - e.ax;
+    const dy = e.by - e.ay;
+    const dd = dx * dx + dy * dy;
+    const eps2 = eps * eps;
+    let lo = 2;
+    let hi = -1;
+    const addInterval = (a, b) => {
+      const ca = Math.max(0, a);
+      const cb = Math.min(1, b);
+      if (ca <= cb + 1e-12) {
+        if (ca < lo) lo = ca;
+        if (cb > hi) hi = cb;
+      }
+    };
+    const addDisk = (cx, cy) => {
+      const ox = e.ax - cx;
+      const oy = e.ay - cy;
+      const B = ox * dx + oy * dy;
+      const C = ox * ox + oy * oy - eps2;
+      const disc = B * B - dd * C;
+      if (disc < 0) return;
+      const sd = Math.sqrt(Math.max(0, disc));
+      addInterval((-B - sd) / dd, (-B + sd) / dd);
+    };
+    addDisk(f.ax, f.ay);
+    addDisk(f.bx, f.by);
+    const clipLinear = (a0, a1, minV, maxV, tLo, tHi) => {
+      if (Math.abs(a1) <= 1e-15) {
+        return a0 >= minV - 1e-15 && a0 <= maxV + 1e-15 ? [tLo, tHi] : null;
+      }
+      let r0 = (minV - a0) / a1;
+      let r1 = (maxV - a0) / a1;
+      if (r0 > r1) {
+        const tmp = r0;
+        r0 = r1;
+        r1 = tmp;
+      }
+      const nl = Math.max(tLo, r0);
+      const nh = Math.min(tHi, r1);
+      return nl <= nh + 1e-12 ? [nl, nh] : null;
+    };
+    const rx = e.ax - f.ax;
+    const ry = e.ay - f.ay;
+    const u0 = rx * f.ux + ry * f.uy;
+    const u1 = dx * f.ux + dy * f.uy;
+    const rect1 = clipLinear(u0, u1, 0, f.len, 0, 1);
+    if (rect1) {
+      const n0 = -rx * f.uy + ry * f.ux;
+      const n1 = -dx * f.uy + dy * f.ux;
+      const rect2 = clipLinear(n0, n1, -eps, eps, rect1[0], rect1[1]);
+      if (rect2) addInterval(rect2[0], rect2[1]);
+    }
+    return lo <= hi ? [lo, hi] : null;
+  }
+
+  function boundaryCoveredBy(a, b, eps) {
+    for (let i = 0; i < a.segs.length; i++) {
+      const e = a.segs[i];
+      const intervals = [];
+      for (let j = 0; j < b.segs.length; j++) {
+        const f = b.segs[j];
+        if (f.maxX < e.minX - eps || f.minX > e.maxX + eps || f.maxY < e.minY - eps || f.minY > e.maxY + eps) continue;
+        const iv = segCapsuleInterval(e, f, eps);
+        if (iv) intervals.push(iv);
+      }
+      if (!intervals.length) return false;
+      intervals.sort((x, y) => x[0] - y[0]);
+      if (intervals[0][0] > 1e-9) return false;
+      let reach = intervals[0][1];
+      for (let k = 1; k < intervals.length; k++) {
+        if (intervals[k][0] > reach + 1e-9) return false;
+        if (intervals[k][1] > reach) reach = intervals[k][1];
+        if (reach >= 1 - 1e-9) break;
+      }
+      if (reach < 1 - 1e-9) return false;
+    }
+    return true;
+  }
+
+  function ringsGeometricallyEquivalent(ra, rb, eps) {
+    if (!ra || !rb) return false;
+    if (
+      Math.abs(ra.bbox[0] - rb.bbox[0]) > eps ||
+      Math.abs(ra.bbox[1] - rb.bbox[1]) > eps ||
+      Math.abs(ra.bbox[2] - rb.bbox[2]) > eps ||
+      Math.abs(ra.bbox[3] - rb.bbox[3]) > eps
+    ) {
+      return false;
+    }
+    if (Math.abs(ra.area - rb.area) > Math.max(ra.perim, rb.perim) * eps + Math.PI * eps * eps) {
+      return false;
+    }
+    return boundaryCoveredBy(ra, rb, eps) && boundaryCoveredBy(rb, ra, eps);
+  }
+
+  function regionsGeometricallyEquivalent(ra, rb) {
+    if (ra.rings.length !== rb.rings.length) return false;
+    const eps = GEOM_EQ_EPS;
+    if (
+      Math.abs(ra.bbox[0] - rb.bbox[0]) > eps ||
+      Math.abs(ra.bbox[1] - rb.bbox[1]) > eps ||
+      Math.abs(ra.bbox[2] - rb.bbox[2]) > eps ||
+      Math.abs(ra.bbox[3] - rb.bbox[3]) > eps
+    ) {
+      return false;
+    }
+    const used = new Array(rb.rings.length).fill(false);
+    for (let i = 0; i < ra.rings.length; i++) {
+      let matched = false;
+      for (let j = 0; j < rb.rings.length; j++) {
+        if (!used[j] && ringsGeometricallyEquivalent(ra.rings[i], rb.rings[j], eps)) {
+          used[j] = true;
+          matched = true;
+          break;
         }
       }
-      const out = new Array(m);
-      for (let k = 0; k < m; k++) out[k] = arr[(bestStart + k) % m];
-      return out.join(";");
-    };
-    const fwd = minRotation(toks);
-    const rev = minRotation(toks.slice().reverse());
-    return fwd < rev ? fwd : rev;
+      if (!matched) return false;
+    }
+    return true;
   }
 
   function setGeoControlsDisabled(disabled) {
@@ -1802,7 +1921,7 @@
     }
     if (!Array.isArray(d.regions) || d.regions.length !== 67) return false;
     const seenKb = new Set();
-    const seenRegionShapes = new Set();
+    const seenRegionGeoms = [];
     let seoulCnt = 0;
     let ggCnt = 0;
     for (let i = 0; i < d.regions.length; i++) {
@@ -1848,7 +1967,7 @@
       }
       if (!Array.isArray(r.polys) || !r.polys.length) return false;
       let pMinLon = 1e9, pMinLat = 1e9, pMaxLon = -1e9, pMaxLat = -1e9;
-      const ringSigs = [];
+      const normRings = [];
       for (let ri = 0; ri < r.polys.length; ri++) {
         const ring = r.polys[ri];
         if (!Array.isArray(ring) || ring.length < 4) return false;
@@ -1874,9 +1993,12 @@
         }
         if (Math.abs(area2) * 0.5 <= 1e-6) return false;
         if (ringHasProperSelfCrossing(ring)) return false;
-        const cSig = canonicalRingSignature(ring);
-        if (!cSig) return false;
-        ringSigs.push(cSig);
+        const normRing = buildBoundarySegs(ring);
+        if (!normRing) return false;
+        for (let pi = 0; pi < normRings.length; pi++) {
+          if (ringsGeometricallyEquivalent(normRings[pi], normRing, GEOM_EQ_EPS)) return false;
+        }
+        normRings.push(normRing);
       }
       if (
         Math.abs(r.bbox[0] - pMinLon) > BBOX_TOL ||
@@ -1886,10 +2008,11 @@
       ) {
         return false;
       }
-      ringSigs.sort();
-      const shapeSig = ringSigs.join("|");
-      if (seenRegionShapes.has(shapeSig)) return false;
-      seenRegionShapes.add(shapeSig);
+      const curGeom = { bbox: [pMinLon, pMinLat, pMaxLon, pMaxLat], rings: normRings };
+      for (let gi = 0; gi < seenRegionGeoms.length; gi++) {
+        if (regionsGeometricallyEquivalent(seenRegionGeoms[gi], curGeom)) return false;
+      }
+      seenRegionGeoms.push(curGeom);
     }
     if (seoulCnt !== 25 || ggCnt !== 42) return false;
     if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
@@ -4732,10 +4855,15 @@
       expBtn.addEventListener("click", () => {
         const next = !isExp;
         if (state) state.minimapExpanded = next;
-        safeRenderDongMinimap(container, detail, seoulDongPolys, activeDongName);
-        const nextBtn = container.querySelector(".re-mm-expand-btn");
-        if (nextBtn && typeof nextBtn.focus === "function") {
-          try { nextBtn.focus(); } catch (_) {}
+        const ok = safeRenderDongMinimap(container, detail, seoulDongPolys, activeDongName);
+        const nextBtn = ok ? container.querySelector(".re-mm-expand-btn") : null;
+        const fallbackFocus =
+          nextBtn ||
+          document.querySelector("#re-drawer-dong-tabs .re-dong-tab.active, #re-drawer-dong-tabs .re-dong-tab") ||
+          document.querySelector("#re-drawer-complex-cards .re-complex-pick-btn") ||
+          document.getElementById("re-drawer-close");
+        if (fallbackFocus && typeof fallbackFocus.focus === "function") {
+          try { fallbackFocus.focus(); } catch (_) {}
         }
       });
       ctrlRow.appendChild(expBtn);
@@ -4870,7 +4998,23 @@
         try { state.mmCleanup(); } catch (_) {}
         state.mmCleanup = null;
       }
-      if (state) state.mmView = null;
+      if (state) {
+        state.mmView = null;
+        state.minimapExpanded = false;
+        state.peekDongKb = null;
+        state.peekDongName = null;
+        state.peekDongMsg = null;
+        state.clearActivePeek = null;
+      }
+      if (container.classList) {
+        container.classList.remove("is-zoomed");
+        container.classList.remove("is-expanded");
+      }
+      if (typeof container.removeAttribute === "function") {
+        container.removeAttribute("tabindex");
+        container.removeAttribute("role");
+        container.removeAttribute("aria-label");
+      }
       container.innerHTML = "";
       throw mmErr;
     }
@@ -4886,7 +5030,23 @@
         try { state.mmCleanup(); } catch (__) {}
         state.mmCleanup = null;
       }
-      if (state) state.mmView = null;
+      if (state) {
+        state.mmView = null;
+        state.minimapExpanded = false;
+        state.peekDongKb = null;
+        state.peekDongName = null;
+        state.peekDongMsg = null;
+        state.clearActivePeek = null;
+      }
+      if (container.classList) {
+        container.classList.remove("is-zoomed");
+        container.classList.remove("is-expanded");
+      }
+      if (typeof container.removeAttribute === "function") {
+        container.removeAttribute("tabindex");
+        container.removeAttribute("role");
+        container.removeAttribute("aria-label");
+      }
       container.innerHTML = '<div class="muted" style="padding:14px;font-size:12.5px;">동별 확장 지도를 초기화하지 못했습니다. 아래 대표 단지 목록은 정상 확인할 수 있습니다.</div>';
       return false;
     }
@@ -5017,7 +5177,7 @@
       });
     }
     const mmBox = document.getElementById("re-drawer-minimap");
-    if (mmBox) safeRenderDongMinimap(mmBox, detail, seoulDongPolys, dongName);
+    const mmOk = mmBox ? safeRenderDongMinimap(mmBox, detail, seoulDongPolys, dongName) : false;
     const cardsBox = document.getElementById("re-drawer-complex-cards");
     if (cardsBox) renderDongComplexCards(cardsBox, detail, seoulDongPolys, dongName, complexName, Boolean(scrollToCard));
 
@@ -5032,11 +5192,15 @@
         if (typeof el.getAttribute === "function") {
           if (el.getAttribute("aria-hidden") === "true") return false;
           if (el.getAttribute("tabindex") === "-1") return false;
+          const tag = String(el.tagName || "").toLowerCase();
+          if (tag !== "button" && tag !== "a" && tag !== "input" && tag !== "select" && el.getAttribute("tabindex") == null) {
+            return false;
+          }
         }
         return true;
       };
       let restoreEl = null;
-      if (resolvedTarget.type === "pin" && mmBox && resolvedTarget.name) {
+      if (resolvedTarget.type === "pin" && mmOk && mmBox && resolvedTarget.name) {
         restoreEl = mmBox.querySelector(`[data-pin-complex="${cssEsc(resolvedTarget.name)}"]`);
       } else if (resolvedTarget.type === "card" && cardsBox && resolvedTarget.name) {
         restoreEl = cardsBox.querySelector(`[data-complex-name="${cssEsc(resolvedTarget.name)}"] .re-complex-pick-btn`);
@@ -5048,13 +5212,13 @@
             || links[resolvedTarget.index || 0]
             || cardNode.querySelector(".re-complex-pick-btn");
         }
-      } else if (resolvedTarget.type === "mmBtn" && mmBox && resolvedTarget.ariaLabel) {
+      } else if (resolvedTarget.type === "mmBtn" && mmOk && mmBox && resolvedTarget.ariaLabel) {
         restoreEl = mmBox.querySelector(`[aria-label="${cssEsc(resolvedTarget.ariaLabel)}"]`);
-      } else if (resolvedTarget.type === "mmExpand" && mmBox) {
+      } else if (resolvedTarget.type === "mmExpand" && mmOk && mmBox) {
         restoreEl = mmBox.querySelector(".re-mm-expand-btn");
-      } else if (resolvedTarget.type === "mmBox" && mmBox) {
+      } else if (resolvedTarget.type === "mmBox" && mmOk && mmBox) {
         restoreEl = mmBox;
-      } else if (resolvedTarget.type === "dongPoly" && mmBox && resolvedTarget.name) {
+      } else if (resolvedTarget.type === "dongPoly" && mmOk && mmBox && resolvedTarget.name) {
         restoreEl = mmBox.querySelector(`[data-admin-dong="${cssEsc(resolvedTarget.name)}"]`);
       } else if (resolvedTarget.type === "dongTab" && tabsBox) {
         restoreEl = tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(resolvedTarget.name || "")}"]`);
@@ -5062,7 +5226,7 @@
       if (!isVisibleFocusable(restoreEl) && cardsBox && complexName) {
         restoreEl = cardsBox.querySelector(`[data-complex-name="${cssEsc(complexName)}"] .re-complex-pick-btn`);
       }
-      if (!isVisibleFocusable(restoreEl) && mmBox) {
+      if (!isVisibleFocusable(restoreEl) && mmOk && mmBox) {
         // 자동 팬으로 동 폴리곤이 화면 밖으로 밀린 경우 가시화된 대표 단지 핀 → 동 탭 → 미니맵 컨테이너 순으로 안전 이전!
         const visPins = Array.from(mmBox.querySelectorAll('[data-pin-complex][tabindex="0"]'));
         const dongPin = dongName
@@ -5070,11 +5234,18 @@
           : null;
         restoreEl = dongPin || visPins[0] || null;
       }
-      if (!isVisibleFocusable(restoreEl) && tabsBox && dongName) {
-        restoreEl = tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(dongName)}"]`);
+      if (!isVisibleFocusable(restoreEl) && tabsBox) {
+        restoreEl = (dongName ? tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(dongName)}"]`) : null)
+          || tabsBox.querySelector(".re-dong-tab.active, .re-dong-tab");
       }
-      if (!isVisibleFocusable(restoreEl) && mmBox) {
+      if (!isVisibleFocusable(restoreEl) && mmOk && mmBox) {
         restoreEl = mmBox;
+      }
+      if (!isVisibleFocusable(restoreEl) && cardsBox) {
+        restoreEl = cardsBox.querySelector(".re-complex-pick-btn");
+      }
+      if (!isVisibleFocusable(restoreEl)) {
+        restoreEl = document.getElementById("re-drawer-close");
       }
       if (isVisibleFocusable(restoreEl)) {
         try { restoreEl.focus(); } catch (_) {}
@@ -5350,8 +5521,11 @@
           selectDongInDrawer(detail, activeSeoulPolys, state.selectedDongName, state.selectedComplexName, false, null);
           if (shouldRestore) {
             const mmBox = document.getElementById("re-drawer-minimap");
+            const mmFocusable = mmBox && mmBox.getAttribute("tabindex") === "0" ? mmBox : null;
             const target =
-              (mmBox && (mmBox.querySelector('path.re-dong-poly.has-data[tabindex="0"]') || mmBox.querySelector('path.re-dong-poly[tabindex="0"]') || mmBox.querySelector('[data-pin-complex][tabindex="0"]') || mmBox)) ||
+              (mmBox && (mmBox.querySelector('path.re-dong-poly.has-data[tabindex="0"]') || mmBox.querySelector('path.re-dong-poly[tabindex="0"]') || mmBox.querySelector('[data-pin-complex][tabindex="0"]') || mmFocusable)) ||
+              document.querySelector("#re-drawer-dong-tabs .re-dong-tab.active, #re-drawer-dong-tabs .re-dong-tab") ||
+              document.querySelector("#re-drawer-complex-cards .re-complex-pick-btn") ||
               document.getElementById("re-drawer-close");
             if (target && typeof target.focus === "function") {
               try { target.focus({ preventScroll: true }); } catch (_) { try { target.focus(); } catch (__) {} }
@@ -6757,8 +6931,14 @@
         return { e, tier, kindRank, len: nLabel.length };
       };
 
-      const renderHits = () => {
+      const hitStableKey = (h) => {
+        if (!h) return "";
+        return h.kb ? `kb:${h.kb}|${h.dong || ""}|${h.complex || ""}` : `st:${h.rawName || h.label || ""}`;
+      };
+
+      const renderHits = (preserveActive) => {
         syncClearBtn();
+        const prevKey = preserveActive && activeIdx >= 0 && currentHits[activeIdx] ? hitStableKey(currentHits[activeIdx]) : "";
         searchInput.removeAttribute("aria-activedescendant");
         activeIdx = -1;
         const q = norm(searchInput.value);
@@ -6791,22 +6971,27 @@
           .join("");
         searchResults.hidden = false;
         searchResults.querySelectorAll("[data-hit]").forEach((btn) => {
+          const hitItem = currentHits[Number(btn.getAttribute("data-hit"))];
           btn.addEventListener("mousedown", (ev) => ev.preventDefault());
-          btn.addEventListener("click", () => selectHit(currentHits[Number(btn.getAttribute("data-hit"))]));
+          btn.addEventListener("click", () => selectHit(hitItem));
         });
+        if (prevKey) {
+          const nextIdx = currentHits.findIndex((h) => hitStableKey(h) === prevKey);
+          if (nextIdx >= 0) setActiveHit(nextIdx);
+        }
       };
 
       state.refreshOpenSearchHits = () => {
-        if (!searchResults.hidden && searchInput.value.trim()) renderHits();
+        if (!searchResults.hidden && searchInput.value.trim()) renderHits(true);
       };
 
-      onSearch(searchInput, "input", renderHits);
+      onSearch(searchInput, "input", () => renderHits(false));
       onSearch(searchInput, "keydown", (ev) => {
         // P1-07: 한글 등 IME 조합 중에는 Enter·방향키·Escape가 검색 동작을 가로채지 않도록 방어!
         if (ev.isComposing || ev.keyCode === 229) return;
         if (ev.key === "ArrowDown") {
           if (!searchInput.value.trim()) return;
-          if (searchResults.hidden) renderHits();
+          if (searchResults.hidden) renderHits(false);
           if (currentHits.length) {
             ev.preventDefault();
             setActiveHit(activeIdx < 0 ? 0 : activeIdx + 1);
