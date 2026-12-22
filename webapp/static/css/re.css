@@ -9,9 +9,9 @@
   --re-stage-dot: rgba(168, 153, 143, .30);
   --re-aura: #D6E9F1;
   --re-sticker: #FFFDF9;
-  --re-region-stroke: #FFFDF9;
+  --re-region-stroke: rgba(74, 62, 54, .48);
   --re-river-halo: rgba(255, 253, 249, .92);
-  --re-river-core: #8BC4E6;
+  --re-river-core: #7EBEE6;
   --re-label-ink: #2C2521;
   --re-label-val-ink: #4A3E37;
   --re-label-halo: rgba(255, 253, 249, .97);
@@ -23,8 +23,12 @@
   --re-float-ink: #332B26;
   --re-float-border: rgba(74, 63, 58, .22);
   --re-mm-bg: #FAF6EE;
-  --re-dong-fill: #EDE7DA;
-  --re-dong-stroke: #ffffff;
+  --re-mm-status-bg: rgba(255, 253, 249, .96);
+  --re-dong-fill: #EAE4D7;
+  --re-dong-data-fill: #D5EDE1;
+  --re-dong-stroke: #FFFFFF;
+  --re-dong-peek-fill: #DFD7C6;
+  --re-dong-peek-stroke: #6B5E54;
   --re-accent: #166549;
   --re-accent-bg: rgba(30, 126, 92, .12);
   --re-accent-border: rgba(30, 126, 92, .28);
@@ -62,9 +66,9 @@
   --re-layer-reg-border: #B45309;
   --re-layer-sep: rgba(74, 63, 58, .16);
   --re-land-shadow: rgba(74, 63, 58, .10);
-  --re-region-hover-stroke: #4A3F3A;
-  --re-region-sel-stroke: #166549;
-  --re-seoul-border: rgba(74, 63, 58, .55);
+  --re-region-hover-stroke: #1F2937;
+  --re-region-sel-stroke: #0F5132;
+  --re-seoul-border: rgba(58, 46, 38, .72);
   --re-reg-stroke: #B45309;
   --re-river-name: #2B6CB0;
   --re-hw-casing: rgba(255, 253, 249, .94);
@@ -72,7 +76,7 @@
   --re-sel-station-ink: #B91C1C;
   --re-dong-active-fill: #6EE7B7;
   --re-dong-active-stroke: #065F46;
-  --re-dong-hover-fill: #D1FAE5;
+  --re-dong-hover-fill: #BCEAD5;
   --re-dong-lbl: #6B5E54;
   --re-dong-lbl-cat: #473D36;
   --re-dong-lbl-act: #14532D;
@@ -90,7 +94,7 @@
   --re-stage-dot: rgba(148, 163, 184, .18);
   --re-aura: #1E293B;
   --re-sticker: #0F172A;
-  --re-region-stroke: #1E293B;
+  --re-region-stroke: rgba(226, 232, 240, .32);
   --re-river-halo: rgba(15, 23, 42, .86);
   --re-river-core: #38BDF8;
   --re-label-ink: #F8FAFC;
@@ -104,8 +108,12 @@
   --re-float-ink: #E2E8F0;
   --re-float-border: rgba(148, 163, 184, .28);
   --re-mm-bg: #141921;
-  --re-dong-fill: #243041;
+  --re-mm-status-bg: rgba(18, 25, 36, .95);
+  --re-dong-fill: #202B3B;
+  --re-dong-data-fill: #1A3A35;
   --re-dong-stroke: #0F172A;
+  --re-dong-peek-fill: #2D3B4F;
+  --re-dong-peek-stroke: #94A3B8;
   --re-accent: #6EE7B7;
   --re-accent-bg: rgba(52, 211, 153, .16);
   --re-accent-border: rgba(52, 211, 153, .34);
@@ -145,7 +153,7 @@
   --re-land-shadow: rgba(0, 0, 0, .35);
   --re-region-hover-stroke: #F8FAFC;
   --re-region-sel-stroke: #34D399;
-  --re-seoul-border: rgba(148, 163, 184, .65);
+  --re-seoul-border: rgba(248, 250, 252, .72);
   --re-reg-stroke: #FBBF24;
   --re-river-name: #7DD3FC;
   --re-hw-casing: rgba(15, 23, 42, .92);
@@ -153,7 +161,7 @@
   --re-sel-station-ink: #FCA5A5;
   --re-dong-active-fill: #059669;
   --re-dong-active-stroke: #A7F3D0;
-  --re-dong-hover-fill: #1E3A32;
+  --re-dong-hover-fill: #1D4D42;
   --re-dong-lbl: #94A3B8;
   --re-dong-lbl-cat: #CBD5E1;
   --re-dong-lbl-act: #6EE7B7;
@@ -172,7 +180,7 @@
     --re-stage-dot: rgba(148, 163, 184, .18);
     --re-aura: #1E293B;
     --re-sticker: #0F172A;
-    --re-region-stroke: #1E293B;
+    --re-region-stroke: rgba(226, 232, 240, .32);
     --re-river-halo: rgba(15, 23, 42, .86);
     --re-river-core: #38BDF8;
     --re-label-ink: #F8FAFC;
@@ -186,8 +194,12 @@
     --re-float-ink: #E2E8F0;
     --re-float-border: rgba(148, 163, 184, .28);
     --re-mm-bg: #141921;
-    --re-dong-fill: #243041;
+    --re-mm-status-bg: rgba(18, 25, 36, .95);
+    --re-dong-fill: #202B3B;
+    --re-dong-data-fill: #1A3A35;
     --re-dong-stroke: #0F172A;
+    --re-dong-peek-fill: #2D3B4F;
+    --re-dong-peek-stroke: #94A3B8;
     --re-accent: #6EE7B7;
     --re-accent-bg: rgba(52, 211, 153, .16);
     --re-accent-border: rgba(52, 211, 153, .34);
@@ -227,7 +239,7 @@
     --re-land-shadow: rgba(0, 0, 0, .35);
     --re-region-hover-stroke: #F8FAFC;
     --re-region-sel-stroke: #34D399;
-    --re-seoul-border: rgba(148, 163, 184, .65);
+    --re-seoul-border: rgba(248, 250, 252, .72);
     --re-reg-stroke: #FBBF24;
     --re-river-name: #7DD3FC;
     --re-hw-casing: rgba(15, 23, 42, .92);
@@ -235,7 +247,7 @@
     --re-sel-station-ink: #FCA5A5;
     --re-dong-active-fill: #059669;
     --re-dong-active-stroke: #A7F3D0;
-    --re-dong-hover-fill: #1E3A32;
+    --re-dong-hover-fill: #1D4D42;
     --re-dong-lbl: #94A3B8;
     --re-dong-lbl-cat: #CBD5E1;
     --re-dong-lbl-act: #6EE7B7;
@@ -748,35 +760,70 @@ body[data-market="re"] .desk-tab.active {
 
 .re-region-path {
   stroke: var(--re-region-stroke);
-  stroke-width: 1.25px;
+  stroke-width: 1.15px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  transition: fill .18s ease, opacity .2s ease, filter .18s ease;
+  transition: fill .16s ease, opacity .18s ease, filter .16s ease;
   cursor: pointer;
   outline: none;
 }
 .re-region-path:hover {
-  filter: brightness(1.06) saturate(1.08);
-  stroke: var(--re-region-hover-stroke);
-  stroke-width: 2px;
+  filter: brightness(1.05) saturate(1.08);
 }
 .re-region-path.selected {
-  stroke: var(--re-region-sel-stroke);
-  stroke-width: 2.6px;
-  filter: brightness(1.03) saturate(1.1);
+  filter: brightness(1.03) saturate(1.10);
 }
-/* P1-C (WCAG 2.4.7): 선택된 지역 포함 키보드 포커스 시 명확한 이중/점선 포커스 표시 유지 */
+/* 사각 바운딩박스 outline 제거 — 실제 구·시 폴리곤 윤곽선을 그대로 따르는 고대비 이중 SVG 포커스 링(gActiveRings) 사용! */
+.re-region-path:focus,
 .re-region-path:focus-visible,
 .re-region-path.selected:focus-visible {
+  outline: none;
   stroke: var(--re-focus-ring-outer);
-  stroke-width: 3.6px;
-  stroke-dasharray: 6 3;
-  filter: drop-shadow(0 0 3px var(--re-focus-ring-inner)) brightness(1.08);
-  outline: 2.5px solid var(--re-focus-ring-outer);
-  outline-offset: 1px;
+  stroke-width: 2.8px;
+  filter: brightness(1.07);
 }
 .re-region-path.is-dim {
   opacity: .26;
+}
+.re-seoul-outer-casing {
+  fill: none;
+  stroke: var(--re-seoul-border);
+  stroke-width: 4.4px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.re-region-ring-hover {
+  fill: none;
+  stroke: var(--re-region-hover-stroke);
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.re-region-ring-selected {
+  fill: none;
+  stroke: var(--re-region-sel-stroke);
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.re-region-ring-focus-halo {
+  fill: none;
+  stroke: var(--re-focus-ring-inner);
+  stroke-width: 5.4px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.re-region-ring-focus {
+  fill: none;
+  stroke: var(--re-focus-ring-outer);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
 }
 .re-seoul-border {
   fill: none;
@@ -1105,7 +1152,7 @@ body[data-market="re"] .desk-tab.active {
   flex-shrink: 0;
 }
 
-/* P1-E (WCAG 1.4.13): 포인터 진입 유지 가능(pointer-events: auto), Escape 해제 지원 */
+/* 마우스 호버 시 커서를 실시간 추적(.is-following → pointer-events: none), 키보드 포커스 시 고정·Escape 해제 지원 */
 .re-map-tooltip {
   position: absolute;
   pointer-events: auto;
@@ -1125,7 +1172,17 @@ body[data-market="re"] .desk-tab.active {
   overflow-y: auto;
   overflow-wrap: anywhere;
 }
+.re-map-tooltip.is-following {
+  pointer-events: none;
+  will-change: left, top;
+}
 .re-map-tooltip[hidden] { display: none; }
+
+/* 드로어 열림 시 배경 스크롤 잠금 — 이중 스크롤바 원천 차단! */
+html.re-drawer-locked,
+body.re-drawer-locked {
+  overflow: hidden;
+}
 
 /* ── 구·시 상세 드로어 & 동 확장 + 주요 아파트 단지 핀 미니맵 ── */
 @keyframes reDrawerIn {
@@ -1197,10 +1254,21 @@ body[data-market="re"] .desk-tab.active {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 14px 18px 28px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 12px 16px 26px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+}
+.re-drawer-body .re-kpi-grid {
+  gap: 8px;
+}
+.re-drawer-body .re-kpi {
+  padding: 9px 11px;
+}
+.re-drawer-body .re-kpi-val {
+  font-size: 1.14rem;
 }
 .re-drawer-body > * { flex: 0 0 auto; }
 .re-dongs-fallback-note {
@@ -1220,6 +1288,8 @@ body[data-market="re"] .desk-tab.active {
 }
 .re-dong-minimap-box {
   position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--re-mm-bg);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -1231,9 +1301,57 @@ body[data-market="re"] .desk-tab.active {
 .re-dong-minimap-box.is-zoomed {
   touch-action: none;
 }
+.re-mm-status {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--re-mm-status-bg);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.re-mm-status-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.re-mm-status-text strong {
+  color: var(--ink);
+  font-weight: 740;
+}
+.re-mm-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.re-mm-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.re-mm-key-sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(74, 63, 58, .22);
+  display: inline-block;
+}
+.re-mm-key-sw--data { background: var(--re-dong-data-fill); }
+.re-mm-key-sw--other { background: var(--re-dong-fill); }
 .re-dong-minimap-svg {
   width: 100%;
-  height: 248px;
+  height: 256px;
   display: block;
   overflow: hidden;
 }
@@ -1243,10 +1361,45 @@ body[data-market="re"] .desk-tab.active {
 .re-dong-poly {
   fill: var(--re-dong-fill);
   stroke: var(--re-dong-stroke);
-  stroke-width: 1;
+  stroke-width: 1.3px;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
-  transition: fill .14s;
+  outline: none;
+  transition: fill .14s ease, stroke .14s ease;
+}
+.re-dong-poly.has-data {
+  fill: var(--re-dong-data-fill);
+}
+.re-dong-poly.is-peek {
+  fill: var(--re-dong-peek-fill);
+  stroke: var(--re-dong-peek-stroke);
+  stroke-width: 1.7px;
+}
+.re-mm-sub-casing {
+  fill: none;
+  stroke: var(--re-hw-casing);
+  stroke-width: 3.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: .8;
+  pointer-events: none;
+}
+.re-mm-sub-line {
+  fill: none;
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: .72;
+  pointer-events: none;
+}
+.re-mm-station-dot {
+  fill: #ffffff;
+  stroke-width: 1.3px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
 }
 .re-mm-dong-lbl {
   font-size: 12px;
@@ -1352,13 +1505,14 @@ body[data-market="re"] .desk-tab.active {
   outline-offset: -3px;
 }
 .re-dong-poly:hover { fill: var(--re-dong-hover-fill); }
-.re-dong-poly.active { fill: var(--re-dong-active-fill); stroke: var(--re-dong-active-stroke); stroke-width: 1.8; }
+.re-dong-poly.active { fill: var(--re-dong-active-fill); stroke: var(--re-dong-active-stroke); stroke-width: 1.9px; }
+.re-dong-poly:focus,
 .re-dong-poly:focus-visible,
 .re-dong-poly.active:focus-visible {
+  outline: none;
   stroke: var(--re-focus-ring-outer);
-  stroke-width: 3px;
-  stroke-dasharray: 5 2.5;
-  outline: 2px solid var(--re-focus-ring-outer);
+  stroke-width: 2.8px;
+  filter: drop-shadow(0 0 2px var(--re-focus-ring-inner));
 }
 
 .re-dong-tabs {
@@ -2019,6 +2173,7 @@ body[data-market="re"] .desk-tab.active {
   .re-dong-minimap-box.is-expanded .re-dong-minimap-svg { height: 360px; }
   .re-mm-expand-btn { min-height: 38px; padding: 4px 11px; font-size: 12px; }
   .re-mm-zbtn { width: 34px; height: 34px; font-size: 16px; }
+  .re-mm-key { display: none; }
 
   /* P2-12 + P2-13: 스크리너 모바일 카드 뷰 — 접근성 트리 헤더 유지 + 실제 DOM 레이블 + colspan 전체 폭! */
   .re-scr-primary-row { grid-template-columns: 1fr; }
