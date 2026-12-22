@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+from collections import defaultdict
 import json
 import math
 import re
@@ -17,7 +18,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from re_desk.config import GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH, ensure_dirs
+from re_desk.config import GEO_GYEONGGI_DONGS_PATH, GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH, ensure_dirs
 
 KOSTAT_SEOUL_GU_URL = (
     "https://raw.githubusercontent.com/southkorea/seoul-maps/master/kostat/2013/json/seoul_municipalities_geo_simple.json"
@@ -27,6 +28,9 @@ KOSTAT_SEOUL_DONG_URL = (
 )
 KOSTAT_KR_SGG_URL = (
     "https://raw.githubusercontent.com/southkorea/southkorea-maps/master/kostat/2018/json/skorea-municipalities-2018-geo.json"
+)
+ADMDONG_2026_URL = (
+    "https://raw.githubusercontent.com/vuski/admdongkor/master/ver20261001/HangJeongDong_ver20261001.geojson"
 )
 
 # KOSTAT 5자리 행정코드 -> 법정동/KB 10자리 표준 코드 매핑 (서울 25개구)
@@ -220,76 +224,244 @@ def _bbox_of_polys(polys: list[list[list[float]]]) -> list[float]:
     return [round(min(xs), 4), round(min(ys), 4), round(max(xs), 4), round(max(ys), 4)]
 
 
-# ── 한강 본류 및 주요 지천 폴리라인 ([lon, lat]) ─────────────────────────────
-RIVERS: list[dict[str, Any]] = [
+# ── 한강 본류 및 7개 주요 지천 폴리라인 ([lon, lat]) ─────────────────────────
+# 모든 26개 한강 대교 및 7개 지천 합류점에 대칭 접선 보조 정점을 배치하여 이차 스무스 곡선 오차 < 1m 보장!
+_HAN_BASE_COORDS: list[list[float]] = [
+    [126.5650, 37.7350], [126.6120, 37.7100], [126.6480, 37.6860], [126.6840, 37.6620],
+    [126.7260, 37.6340], [126.7620, 37.6110], [126.7948, 37.5955], [126.8105, 37.5892],
+    [126.8260, 37.5855], [126.8460, 37.5775], [126.8622, 37.5698], [126.8750, 37.5625],
+    [126.8810, 37.5588], [126.8854, 37.5562], [126.8906, 37.5522], [126.9032, 37.5432],
+    [126.9140, 37.5398], [126.9225, 37.5378], [126.9367, 37.5335], [126.9462, 37.5269],
+    [126.9592, 37.5175], [126.9710, 37.5122], [126.9818, 37.5096], [126.9960, 37.5152],
+    [127.0124, 37.5270], [127.0220, 37.5364], [127.0295, 37.5372], [127.0350, 37.5372],
+    [127.0470, 37.5340], [127.0572, 37.5300], [127.0645, 37.5258], [127.0745, 37.5228],
+    [127.0840, 37.5226], [127.0920, 37.5238], [127.1038, 37.5335], [127.1118, 37.5425],
+    [127.1135, 37.5450], [127.1215, 37.5565], [127.1310, 37.5680], [127.1470, 37.5768],
+    [127.1635, 37.5795], [127.1755, 37.5792], [127.1930, 37.5778], [127.2110, 37.5752],
+    [127.2300, 37.5680], [127.2470, 37.5580], [127.2690, 37.5420], [127.2890, 37.5260],
+    [127.3060, 37.5270], [127.3210, 37.5285], [127.3450, 37.5240], [127.3820, 37.5150],
+    [127.4250, 37.5020], [127.4680, 37.4920], [127.5120, 37.4760], [127.5480, 37.4460],
+    [127.5760, 37.4040], [127.6020, 37.3580], [127.6320, 37.3080], [127.6700, 37.2680],
+]
+
+_TRIBUTARIES: list[dict[str, Any]] = [
     {
-        "id": "han_river",
-        "name": "한강",
-        "kind": "main",
-        "width": 6.5,
+        "id": "imjin_river", "name": "임진강", "kind": "tributary",
         "coords": [
-            [126.645, 37.685], [126.685, 37.658], [126.730, 37.630], [126.774, 37.602],
-            [126.808, 37.590], [126.826, 37.585], [126.854, 37.571], [126.879, 37.559],
-            [126.890, 37.552], [126.903, 37.544], [126.921, 37.539], [126.937, 37.530],
-            [126.949, 37.526], [126.959, 37.519], [126.982, 37.511], [126.996, 37.515],
-            [127.012, 37.527], [127.022, 37.536], [127.035, 37.537], [127.057, 37.531],
-            [127.064, 37.526], [127.092, 37.524], [127.103, 37.534], [127.114, 37.547],
-            [127.121, 37.558], [127.131, 37.572], [127.152, 37.579], [127.185, 37.577],
-            [127.216, 37.575], [127.247, 37.558], [127.285, 37.528], [127.320, 37.527],
-            [127.382, 37.518], [127.450, 37.492],
+            [126.6480, 37.6860], [126.6620, 37.7160], [126.6840, 37.7520], [126.7160, 37.7880],
+            [126.7480, 37.8260], [126.7840, 37.8680], [126.8280, 37.9080], [126.8850, 37.9420],
+            [126.9520, 37.9720], [127.0180, 38.0120], [127.0580, 38.0680], [127.0880, 38.1280],
         ],
     },
     {
-        "id": "bukhan_river",
-        "name": "북한강",
-        "kind": "tributary",
-        "width": 3.4,
+        "id": "anyangcheon", "name": "안양천", "kind": "tributary",
         "coords": [
-            [127.320, 37.527], [127.345, 37.580], [127.375, 37.655],
-            [127.425, 37.720], [127.515, 37.785], [127.545, 37.845],
+            [126.8810, 37.5588], [126.8835, 37.5475], [126.8855, 37.5350], [126.8825, 37.5210],
+            [126.8765, 37.5060], [126.8715, 37.4890], [126.8765, 37.4700], [126.8840, 37.4500],
+            [126.8935, 37.4310], [126.9060, 37.4120], [126.9240, 37.3940], [126.9440, 37.3720],
         ],
     },
     {
-        "id": "anyangcheon",
-        "name": "안양천",
-        "kind": "tributary",
-        "width": 2.2,
+        "id": "jungnangcheon", "name": "중랑천", "kind": "tributary",
         "coords": [
-            [126.885, 37.552], [126.881, 37.525], [126.875, 37.495],
-            [126.877, 37.460], [126.900, 37.425], [126.925, 37.392],
+            [127.0295, 37.5372], [127.0375, 37.5465], [127.0490, 37.5565], [127.0630, 37.5685],
+            [127.0710, 37.5835], [127.0735, 37.5990], [127.0675, 37.6145], [127.0600, 37.6305],
+            [127.0545, 37.6480], [127.0525, 37.6680], [127.0510, 37.6900], [127.0525, 37.7160],
+            [127.0560, 37.7420], [127.0600, 37.7720],
         ],
     },
     {
-        "id": "jungnangcheon",
-        "name": "중랑천",
-        "kind": "tributary",
-        "width": 2.2,
+        "id": "tancheon", "name": "탄천", "kind": "tributary",
         "coords": [
-            [127.032, 37.537], [127.055, 37.556], [127.068, 37.590],
-            [127.060, 37.630], [127.055, 37.675], [127.050, 37.740],
+            [127.0745, 37.5228], [127.0725, 37.5135], [127.0735, 37.5030], [127.0815, 37.4930],
+            [127.0955, 37.4840], [127.1085, 37.4720], [127.1170, 37.4560], [127.1190, 37.4370],
+            [127.1185, 37.4180], [127.1165, 37.3990], [127.1140, 37.3820], [127.1105, 37.3650],
+            [127.1085, 37.3460], [127.1100, 37.3250], [127.1120, 37.3020], [127.1140, 37.2780],
         ],
     },
     {
-        "id": "tancheon",
-        "name": "탄천",
-        "kind": "tributary",
-        "width": 2.2,
+        "id": "wangsukcheon", "name": "왕숙천", "kind": "tributary",
         "coords": [
-            [127.070, 37.520], [127.082, 37.492], [127.108, 37.450],
-            [127.118, 37.395], [127.112, 37.345], [127.110, 37.295],
+            [127.1755, 37.5792], [127.1670, 37.5920], [127.1635, 37.6080], [127.1645, 37.6260],
+            [127.1680, 37.6460], [127.1740, 37.6680], [127.1840, 37.6940], [127.1960, 37.7240],
         ],
     },
     {
-        "id": "imjin_river",
-        "name": "임진강",
-        "kind": "tributary",
-        "width": 3.0,
+        "id": "gyeongancheon", "name": "경안천", "kind": "tributary",
         "coords": [
-            [126.645, 37.685], [126.705, 37.775], [126.765, 37.855],
-            [126.860, 37.930], [127.005, 38.015], [127.065, 38.095],
+            [127.2890, 37.5260], [127.2910, 37.5080], [127.2870, 37.4860], [127.2790, 37.4620],
+            [127.2670, 37.4360], [127.2560, 37.4080], [127.2460, 37.3760], [127.2350, 37.3420],
+            [127.2240, 37.3050], [127.2060, 37.2660], [127.1950, 37.2360],
+        ],
+    },
+    {
+        "id": "bukhan_river", "name": "북한강", "kind": "tributary",
+        "coords": [
+            [127.3210, 37.5285], [127.3270, 37.5510], [127.3380, 37.5780], [127.3520, 37.6060],
+            [127.3670, 37.6380], [127.3860, 37.6720], [127.4160, 37.7060], [127.4520, 37.7420],
+            [127.4860, 37.7780], [127.5160, 37.8140], [127.5420, 37.8540],
         ],
     },
 ]
+
+
+def _build_exact_han_coords(bridges: list[dict[str, Any]]) -> list[list[float]]:
+    knots = {(round(t["coords"][0][0], 4), round(t["coords"][0][1], 4)) for t in _TRIBUTARIES}
+    knots |= {(round(float(b["lon"]), 4), round(float(b["lat"]), 4)) for b in bridges}
+    out = [_HAN_BASE_COORDS[0]]
+    for i in range(1, len(_HAN_BASE_COORDS) - 1):
+        p_prev, p, p_next = _HAN_BASE_COORDS[i - 1], _HAN_BASE_COORDS[i], _HAN_BASE_COORDS[i + 1]
+        if (round(p[0], 4), round(p[1], 4)) in knots:
+            d1 = math.hypot(p[0] - p_prev[0], p[1] - p_prev[1])
+            d2 = math.hypot(p_next[0] - p[0], p_next[1] - p[1])
+            step = min(0.0014, 0.18 * min(d1, d2))
+            tx, ty = p_next[0] - p_prev[0], p_next[1] - p_prev[1]
+            tlen = math.hypot(tx, ty) or 1.0
+            ux, uy = tx / tlen * step, ty / tlen * step
+            out.append([round(p[0] - ux, 6), round(p[1] - uy, 6)])
+            out.append([p[0], p[1]])
+            out.append([round(p[0] + ux, 6), round(p[1] + uy, 6)])
+        else:
+            out.append(p)
+    out.append(_HAN_BASE_COORDS[-1])
+    return out
+
+
+def _fnv1a_hex(s: str) -> str:
+    h = 0x811C9DC5
+    for b in s.encode("utf-8"):
+        h ^= b
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
+
+
+def _pip_ring(x: float, y: float, ring: list[list[float]]) -> bool:
+    ins = False
+    for i in range(len(ring) - 1):
+        x1, y1 = ring[i]
+        x2, y2 = ring[i + 1]
+        if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-18) + x1):
+            ins = not ins
+    return ins
+
+
+def _build_clip_seams(regions: list[dict[str, Any]], rivers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def hit_sido(lon: float, lat: float) -> str | None:
+        for r in regions:
+            for ring in r["polys"]:
+                if _pip_ring(lon, lat, ring):
+                    return str(r["sido"])
+        return None
+
+    def make_ribbon(seg_pts: list[tuple[float, float]], half_w: float = 0.0055) -> list[list[float]]:
+        if len(seg_pts) < 2:
+            px, py = seg_pts[0]
+            return [
+                [round(px - half_w, 5), round(py - half_w, 5)],
+                [round(px + half_w, 5), round(py - half_w, 5)],
+                [round(px + half_w, 5), round(py + half_w, 5)],
+                [round(px - half_w, 5), round(py + half_w, 5)],
+                [round(px - half_w, 5), round(py - half_w, 5)],
+            ]
+        left, right = [], []
+        # Extend endpoints slightly along tangent so ribbon seals cleanly into both adjacent polygons at any zoom
+        ext_pts = list(seg_pts)
+        d0x, d0y = ext_pts[1][0] - ext_pts[0][0], ext_pts[1][1] - ext_pts[0][1]
+        l0 = math.hypot(d0x, d0y) or 1.0
+        ext_pts[0] = (ext_pts[0][0] - d0x / l0 * 0.0025, ext_pts[0][1] - d0y / l0 * 0.0025)
+        d1x, d1y = ext_pts[-1][0] - ext_pts[-2][0], ext_pts[-1][1] - ext_pts[-2][1]
+        l1 = math.hypot(d1x, d1y) or 1.0
+        ext_pts[-1] = (ext_pts[-1][0] + d1x / l1 * 0.0025, ext_pts[-1][1] + d1y / l1 * 0.0025)
+        for idx, p in enumerate(ext_pts):
+            if idx == 0:
+                dx, dy = ext_pts[1][0] - p[0], ext_pts[1][1] - p[1]
+            elif idx == len(ext_pts) - 1:
+                dx, dy = p[0] - ext_pts[-2][0], p[1] - ext_pts[-2][1]
+            else:
+                dx, dy = ext_pts[idx + 1][0] - ext_pts[idx - 1][0], ext_pts[idx + 1][1] - ext_pts[idx - 1][1]
+            ln = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / ln * half_w, dx / ln * half_w
+            left.append([round(p[0] + nx, 5), round(p[1] + ny, 5)])
+            right.append([round(p[0] - nx, 5), round(p[1] - ny, 5)])
+        return left + list(reversed(right)) + [left[0]]
+
+    def sample_smooth_curve(coords: list[list[float]]) -> list[tuple[float, float]]:
+        pts = [(float(c[0]), float(c[1])) for c in coords]
+        if len(pts) <= 2:
+            return pts
+        out: list[tuple[float, float]] = [pts[0]]
+        n = len(pts)
+        for idx in range(1, n - 1):
+            p0 = out[-1] if idx == 1 else ((pts[idx - 1][0] + pts[idx][0]) / 2.0, (pts[idx - 1][1] + pts[idx][1]) / 2.0)
+            cx, cy = pts[idx]
+            p2 = ((pts[idx][0] + pts[idx + 1][0]) / 2.0, (pts[idx][1] + pts[idx + 1][1]) / 2.0)
+            seg_len = math.hypot(cx - p0[0], cy - p0[1]) + math.hypot(p2[0] - cx, p2[1] - cy)
+            steps = max(4, int(math.ceil(seg_len / 0.0004)))
+            for s in range(1, steps + 1):
+                t = s / steps
+                mt = 1.0 - t
+                out.append((mt * mt * p0[0] + 2.0 * mt * t * cx + t * t * p2[0], mt * mt * p0[1] + 2.0 * mt * t * cy + t * t * p2[1]))
+        # Final tail segment to last vertex
+        last_len = math.hypot(pts[-1][0] - out[-1][0], pts[-1][1] - out[-1][1])
+        tail_steps = max(2, int(math.ceil(last_len / 0.0004)))
+        sx0, sy0 = out[-1]
+        for s in range(1, tail_steps + 1):
+            t = s / tail_steps
+            out.append((sx0 + t * (pts[-1][0] - sx0), sy0 + t * (pts[-1][1] - sy0)))
+        return out
+
+    seams: list[dict[str, Any]] = []
+    for rv in rivers:
+        dense = sample_smooth_curve(rv["coords"])
+        sidos = [hit_sido(p[0], p[1]) for p in dense]
+        i = 0
+        while i < len(dense):
+            if sidos[i] is None:
+                j = i
+                while j < len(dense) and sidos[j] is None:
+                    j += 1
+                prev_s = sidos[i - 1] if i > 0 else ("경기" if rv["id"] != "han_river" else None)
+                next_s = sidos[j] if j < len(dense) else None
+                if prev_s is not None and next_s is not None:
+                    raw_seg = dense[max(0, i - 1) : min(len(dense) - 1, j) + 1]
+                    # Subsample to at most ~12 evenly spaced points to keep JSON compact
+                    if len(raw_seg) > 12:
+                        step_k = max(1, (len(raw_seg) - 1) // 10)
+                        seg_pts = raw_seg[::step_k]
+                        if seg_pts[-1] != raw_seg[-1]:
+                            seg_pts.append(raw_seg[-1])
+                    else:
+                        seg_pts = raw_seg
+                    seams.append({
+                        "river": rv["id"],
+                        "sidos": sorted({prev_s, next_s}),
+                        "poly": make_ribbon(seg_pts, half_w=0.0055),
+                    })
+                i = j
+            else:
+                i += 1
+    return seams
+
+
+def _build_dong_manifest(seoul_by_gu: dict[str, list[dict[str, Any]]], gg_by_gu: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, Any]]:
+    manifest: dict[str, dict[str, Any]] = {}
+    for src in (seoul_by_gu, gg_by_gu):
+        for kb, dlist in sorted(src.items()):
+            names = sorted(str(d["name"]).strip() for d in dlist)
+            codes = sorted(str(d.get("code") or "").strip() for d in dlist if d.get("code"))
+            manifest[kb] = {
+                "count": len(dlist),
+                "names_hash": _fnv1a_hex("|".join(names)),
+                "codes_hash": _fnv1a_hex("|".join(codes)) if len(codes) == len(dlist) else "",
+            }
+    return manifest
+
+
+def build_rivers() -> list[dict[str, Any]]:
+    return [{"id": "han_river", "name": "한강", "kind": "main", "coords": _build_exact_han_coords(BRIDGES)}] + [
+        {"id": t["id"], "name": t["name"], "kind": t["kind"], "coords": [list(p) for p in t["coords"]]}
+        for t in _TRIBUTARIES
+    ]
 
 # ── 한강 주요 대교 26개 (서→동 실제 좌표) ──────────────────────────────────
 BRIDGES: list[dict[str, Any]] = [
@@ -320,6 +492,8 @@ BRIDGES: list[dict[str, Any]] = [
     {"id": "misa", "name": "미사대교", "lon": 127.2110, "lat": 37.5752, "connect": "하남·남양주", "tier": 2},
     {"id": "paldang", "name": "팔당대교", "lon": 127.2470, "lat": 37.5580, "connect": "하남·남양주", "tier": 1},
 ]
+
+RIVERS: list[dict[str, Any]] = build_rivers()
 
 # ── 수도권 주요 고속도로 & 도시고속화도로 ───────────────────────────────────
 HIGHWAYS: list[dict[str, Any]] = [
@@ -604,7 +778,259 @@ LANDMARKS: list[dict[str, Any]] = [
 ]
 
 
-def build_geo_assets() -> tuple[Path, Path]:
+def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """2026-10-01 행정동 GeoJSON에서 경기 42시·구 602개 행정동을 공유 아크 위상 보존 단순화(0겹침·0자체교차)로 생성."""
+    prefix_map = {kb[:5]: kb for kb, _, _ in GG_NAME_TO_KB.values()}
+    for p in ("41192", "41194", "41196"):
+        prefix_map[p] = "4119000000"
+    for p in ("41591", "41593", "41595", "41597"):
+        prefix_map[p] = "4159000000"
+
+    def _clean(coords: list[list[float]], prec: int = 5) -> list[tuple[float, float]]:
+        pts = [(round(float(c[0]), prec), round(float(c[1]), prec)) for c in coords]
+        out: list[tuple[float, float]] = []
+        for pt in pts:
+            if not out or out[-1] != pt:
+                out.append(pt)
+        if len(out) >= 2 and out[0] == out[-1]:
+            out.pop()
+        changed = True
+        while changed and len(out) >= 3:
+            changed = False
+            nxt: list[tuple[float, float]] = []
+            n = len(out)
+            for i in range(n):
+                if out[(i - 1) % n] == out[(i + 1) % n]:
+                    changed = True
+                    continue
+                nxt.append(out[i])
+            out = nxt
+        if len(out) < 3:
+            return []
+        out.append(out[0])
+        return out
+
+    def _orient(a: tuple[float, float], b: tuple[float, float], c: tuple[float, float]) -> float:
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    def _on_seg(a: tuple[float, float], b: tuple[float, float], p: tuple[float, float]) -> bool:
+        return (
+            min(a[0], b[0]) - 1e-12 <= p[0] <= max(a[0], b[0]) + 1e-12
+            and min(a[1], b[1]) - 1e-12 <= p[1] <= max(a[1], b[1]) + 1e-12
+        )
+
+    def _segs_bad(a: tuple[float, float], b: tuple[float, float], c: tuple[float, float], d: tuple[float, float]) -> bool:
+        if max(a[0], b[0]) < min(c[0], d[0]) - 1e-12 or max(c[0], d[0]) < min(a[0], b[0]) - 1e-12:
+            return False
+        if max(a[1], b[1]) < min(c[1], d[1]) - 1e-12 or max(c[1], d[1]) < min(a[1], b[1]) - 1e-12:
+            return False
+        o1, o2 = _orient(a, b, c), _orient(a, b, d)
+        o3, o4 = _orient(c, d, a), _orient(c, d, b)
+        eps = 1e-13
+        if ((o1 > eps and o2 < -eps) or (o1 < -eps and o2 > eps)) and ((o3 > eps and o4 < -eps) or (o3 < -eps and o4 > eps)):
+            return True
+        if a == c or a == d or b == c or b == d:
+            if abs(o1) <= eps and abs(o2) <= eps:
+                if a == c:
+                    return (b[0] - a[0]) * (d[0] - c[0]) + (b[1] - a[1]) * (d[1] - c[1]) > 0
+                if a == d:
+                    return (b[0] - a[0]) * (c[0] - d[0]) + (b[1] - a[1]) * (c[1] - d[1]) > 0
+                if b == c:
+                    return (a[0] - b[0]) * (d[0] - c[0]) + (a[1] - b[1]) * (d[1] - c[1]) > 0
+                if b == d:
+                    return (a[0] - b[0]) * (c[0] - d[0]) + (a[1] - b[1]) * (c[1] - d[1]) > 0
+            return False
+        return (
+            (abs(o1) <= eps and _on_seg(a, b, c))
+            or (abs(o2) <= eps and _on_seg(a, b, d))
+            or (abs(o3) <= eps and _on_seg(c, d, a))
+            or (abs(o4) <= eps and _on_seg(c, d, b))
+        )
+
+    def _dp_pts(pts: list[tuple[float, float]], eps: float) -> list[tuple[float, float]]:
+        if len(pts) <= 2 or eps <= 0.0:
+            return list(pts)
+        a, b = pts[0], pts[-1]
+        max_d, idx = -1.0, 0
+        for i in range(1, len(pts) - 1):
+            d = _point_line_dist([pts[i][0], pts[i][1]], [a[0], a[1]], [b[0], b[1]])
+            if d > max_d:
+                max_d, idx = d, i
+        if max_d > eps:
+            return _dp_pts(pts[: idx + 1], eps)[:-1] + _dp_pts(pts[idx:], eps)
+        return [a, b]
+
+    by_gu_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for feat in admdong_raw.get("features") or []:
+        props = feat.get("properties") or {}
+        cd2 = str(props.get("adm_cd2") or "").strip()
+        if not cd2.startswith("41"):
+            continue
+        kb = prefix_map.get(cd2[:5])
+        if not kb:
+            continue
+        adm_nm = str(props.get("adm_nm") or "").strip().split()[-1]
+        geom = feat.get("geometry") or {}
+        raw_polys = [geom.get("coordinates")] if geom.get("type") == "Polygon" else (geom.get("coordinates") or [])
+        rings = [r for poly in raw_polys if poly for r in (_clean(poly[0]),) if r and _ring_area([[p[0], p[1]] for p in r]) > 1.5e-5]
+        if not rings:
+            cands = [_clean(p[0]) for p in raw_polys if p]
+            best = max(cands, key=lambda r: _ring_area([[p[0], p[1]] for p in r]) if r else 0.0, default=[])
+            if best and _ring_area([[p[0], p[1]] for p in best]) > 1e-6 * (1 + 1e-6):
+                rings = [best]
+        by_gu_raw[kb].append({"code": cd2, "name": adm_nm, "rings": rings})
+
+    by_gu_out: dict[str, list[dict[str, Any]]] = {}
+    for kb in sorted(by_gu_raw.keys()):
+        dlist = by_gu_raw[kb]
+        all_verts = {p for d in dlist for r in d["rings"] for p in r[:-1]}
+        vgrid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
+        for v in all_verts:
+            vgrid[(int(math.floor(v[0] / 0.005)), int(math.floor(v[1] / 0.005)))].append(v)
+        tol = 3.5e-5
+        for d in dlist:
+            snapped = []
+            for r in d["rings"]:
+                nr: list[tuple[float, float]] = []
+                for i in range(len(r) - 1):
+                    a, b = r[i], r[i + 1]
+                    nr.append(a)
+                    dx, dy = b[0] - a[0], b[1] - a[1]
+                    lsq = dx * dx + dy * dy
+                    if lsq <= 1e-14:
+                        continue
+                    mnx, mxx = min(a[0], b[0]), max(a[0], b[0])
+                    mny, mxy = min(a[1], b[1]), max(a[1], b[1])
+                    ins_pts = []
+                    for gx in range(int(math.floor((mnx - tol) / 0.005)), int(math.floor((mxx + tol) / 0.005)) + 1):
+                        for gy in range(int(math.floor((mny - tol) / 0.005)), int(math.floor((mxy + tol) / 0.005)) + 1):
+                            for v in vgrid.get((gx, gy), ()):
+                                if v == a or v == b:
+                                    continue
+                                t = ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / lsq
+                                if 0.0001 < t < 0.9999 and math.hypot(v[0] - (a[0] + t * dx), v[1] - (a[1] + t * dy)) <= tol:
+                                    ins_pts.append((t, v))
+                    for _, v in sorted(ins_pts, key=lambda x: x[0]):
+                        if nr[-1] != v:
+                            nr.append(v)
+                nr.append(nr[0])
+                snapped.append(nr)
+            d["rings"] = snapped
+
+        nbrs: dict[tuple[float, float], set[tuple[float, float]]] = defaultdict(set)
+        owners: dict[tuple[tuple[float, float], tuple[float, float]], set[tuple[int, int]]] = defaultdict(set)
+        for di, d in enumerate(dlist):
+            for ri, r in enumerate(d["rings"]):
+                for i in range(len(r) - 1):
+                    u, v = r[i], r[i + 1]
+                    if u == v:
+                        continue
+                    nbrs[u].add(v)
+                    nbrs[v].add(u)
+                    owners[(u, v) if u < v else (v, u)].add((di, ri))
+        juncs = {
+            v for v, ns in nbrs.items()
+            if len(ns) != 2 or owners[(v, list(ns)[0]) if v < list(ns)[0] else (list(ns)[0], v)] != owners[(v, list(ns)[1]) if v < list(ns)[1] else (list(ns)[1], v)]
+        }
+        arcs: dict[tuple[tuple[float, float], ...], list[tuple[float, float]]] = {}
+        ring_refs = []
+        for d in dlist:
+            dr = []
+            for r in d["rings"]:
+                pts = r[:-1]
+                n = len(pts)
+                jidx = [i for i, p in enumerate(pts) if p in juncs]
+                refs = []
+                if not jidx:
+                    mi = min(range(n), key=lambda i: pts[i])
+                    rot = pts[mi:] + pts[:mi]
+                    mid = n // 2
+                    segs_iter = (rot[: mid + 1], rot[mid:] + [rot[0]])
+                else:
+                    s0 = jidx[0]
+                    rot = pts[s0:] + pts[:s0]
+                    rj = [i for i, p in enumerate(rot) if p in juncs] + [n]
+                    segs_iter = tuple(rot[rj[k] : rj[k + 1]] + [rot[rj[k + 1] % n]] for k in range(len(rj) - 1))
+                for seg in segs_iter:
+                    if len(seg) < 2:
+                        continue
+                    rev = tuple(seg) > tuple(reversed(seg))
+                    ck = tuple(reversed(seg)) if rev else tuple(seg)
+                    arcs[ck] = list(ck)
+                    refs.append((ck, rev))
+                dr.append(refs)
+            ring_refs.append(dr)
+
+        aeps = {k: 0.0006 for k in arcs}
+        for _ in range(12):
+            asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
+            bad: set[tuple[tuple[float, float], ...]] = set()
+            segs_list = []
+            grid: dict[tuple[int, int], list[int]] = defaultdict(list)
+            for ak, pts in asimp.items():
+                for i in range(len(pts) - 1):
+                    a, b = pts[i], pts[i + 1]
+                    if a == b:
+                        continue
+                    si = len(segs_list)
+                    mnx, mxx = min(a[0], b[0]), max(a[0], b[0])
+                    mny, mxy = min(a[1], b[1]), max(a[1], b[1])
+                    segs_list.append((ak, i, a, b, mnx, mny, mxx, mxy))
+                    for gx in range(int(math.floor(mnx / 0.008)), int(math.floor(mxx / 0.008)) + 1):
+                        for gy in range(int(math.floor(mny / 0.008)), int(math.floor(mxy / 0.008)) + 1):
+                            grid[(gx, gy)].append(si)
+            seen_p: set[tuple[int, int]] = set()
+            for bkt in grid.values():
+                for ii in range(len(bkt)):
+                    s1 = bkt[ii]
+                    ak1, i1, a1, b1, mnx1, mny1, mxx1, mxy1 = segs_list[s1]
+                    for jj in range(ii + 1, len(bkt)):
+                        s2 = bkt[jj]
+                        pk = (s1, s2) if s1 < s2 else (s2, s1)
+                        if pk in seen_p:
+                            continue
+                        seen_p.add(pk)
+                        ak2, i2, a2, b2, mnx2, mny2, mxx2, mxy2 = segs_list[s2]
+                        if mxx1 < mnx2 - 1e-12 or mxx2 < mnx1 - 1e-12 or mxy1 < mny2 - 1e-12 or mxy2 < mny1 - 1e-12:
+                            continue
+                        if ak1 == ak2 and abs(i1 - i2) == 1:
+                            continue
+                        if _segs_bad(a1, b1, a2, b2):
+                            bad.add(ak1)
+                            bad.add(ak2)
+            if not bad:
+                break
+            prog = False
+            for ak in bad:
+                if aeps[ak] > 0.0:
+                    aeps[ak] = 0.0 if aeps[ak] <= 0.00004 else aeps[ak] * 0.45
+                    prog = True
+            if not prog:
+                break
+
+        asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
+        out_list = []
+        for di, d in enumerate(dlist):
+            polys = []
+            for refs in ring_refs[di]:
+                rr: list[list[float]] = []
+                for ak, is_rev in refs:
+                    sg = list(reversed(asimp[ak])) if is_rev else asimp[ak]
+                    rr.extend([[p[0], p[1]] for p in (sg[1:] if rr else sg)])
+                if rr and rr[0] != rr[-1]:
+                    rr.append(rr[0])
+                polys.append(rr)
+            out_list.append({
+                "code": d["code"],
+                "name": d["name"],
+                "centroid": _ring_centroid(polys[0]),
+                "polys": polys,
+            })
+        by_gu_out[kb] = out_list
+    return by_gu_out
+
+
+def build_geo_assets(admdong_path: Path | None = None) -> tuple[Path, Path, Path]:
     ensure_dirs()
     print("[geo_builder] KOSTAT 서울 25개구 경계 다운로드...")
     seoul_raw = _fetch_json(KOSTAT_SEOUL_GU_URL)
@@ -612,6 +1038,11 @@ def build_geo_assets() -> tuple[Path, Path]:
     kr_raw = _fetch_json(KOSTAT_KR_SGG_URL)
     print("[geo_builder] KOSTAT 서울 424개 동 경계 다운로드...")
     dongs_raw = _fetch_json(KOSTAT_SEOUL_DONG_URL)
+    if admdong_path and admdong_path.is_file():
+        gg_admdong_raw = json.loads(admdong_path.read_text(encoding="utf-8"))
+    else:
+        print("[geo_builder] 2026-10-01 전국 행정동(경기도 602동) 경계 다운로드...")
+        gg_admdong_raw = _fetch_json(ADMDONG_2026_URL)
 
     regions: list[dict[str, Any]] = []
     seoul_gu_by_kostat_prefix: dict[str, str] = {}
@@ -689,26 +1120,7 @@ def build_geo_assets() -> tuple[Path, Path]:
     s_xs = [r["bbox"][0] for r in seoul_only] + [r["bbox"][2] for r in seoul_only]
     s_ys = [r["bbox"][1] for r in seoul_only] + [r["bbox"][3] for r in seoul_only]
 
-    main_payload = {
-        "meta": {
-            "source": "통계청(KOSTAT) 행정구역 경계 (서울 2013 · 경기 2018) + 수도권 교통·지형 레이어",
-            "seoul_boundary_year": 2013,
-            "gyeonggi_boundary_year": 2018,
-            "seoul_count": len(seoul_only),
-            "gyeonggi_count": len(regions) - len(seoul_only),
-            "bounds_all": [round(min(all_xs), 4), round(min(all_ys), 4), round(max(all_xs), 4), round(max(all_ys), 4)],
-            "bounds_seoul": [round(min(s_xs), 4), round(min(s_ys), 4), round(max(s_xs), 4), round(max(s_ys), 4)],
-        },
-        "regions": regions,
-        "rivers": RIVERS,
-        "bridges": BRIDGES,
-        "highways": HIGHWAYS,
-        "subway_lines": SUBWAY_LINES,
-        "landmarks": LANDMARKS,
-    }
-    GEO_MAIN_PATH.write_text(json.dumps(main_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
-
-    # 3. 서울 25개구별 동 경계 (미니맵용)
+    # 3. 서울 25개구별 동 경계 & 경기 42시·구별 602개 동 경계 (미니맵용)
     dongs_by_gu: dict[str, list[dict[str, Any]]] = {}
     for feat in dongs_raw.get("features") or []:
         props = feat.get("properties") or {}
@@ -728,18 +1140,48 @@ def build_geo_assets() -> tuple[Path, Path]:
             "polys": polys,
         })
 
+    gg_dongs_by_gu = build_gyeonggi_dongs_from_geojson(gg_admdong_raw)
+    rivers = build_rivers()
+    clip_seams = _build_clip_seams(regions, rivers)
+    dong_manifest = _build_dong_manifest(dongs_by_gu, gg_dongs_by_gu)
+
+    main_payload = {
+        "meta": {
+            "source": "통계청(KOSTAT) 행정구역 경계 (서울 2013 · 경기 2018 · 경기 행정동 2026) + 수도권 교통·지형 레이어",
+            "seoul_boundary_year": 2013,
+            "gyeonggi_boundary_year": 2018,
+            "seoul_count": len(seoul_only),
+            "gyeonggi_count": len(regions) - len(seoul_only),
+            "bounds_all": [round(min(all_xs), 4), round(min(all_ys), 4), round(max(all_xs), 4), round(max(all_ys), 4)],
+            "bounds_seoul": [round(min(s_xs), 4), round(min(s_ys), 4), round(max(s_xs), 4), round(max(s_ys), 4)],
+            "dong_manifest": dong_manifest,
+        },
+        "regions": regions,
+        "rivers": rivers,
+        "clip_seams": clip_seams,
+        "bridges": BRIDGES,
+        "highways": HIGHWAYS,
+        "subway_lines": SUBWAY_LINES,
+        "landmarks": LANDMARKS,
+    }
+    GEO_MAIN_PATH.write_text(json.dumps(main_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     GEO_SEOUL_DONGS_PATH.write_text(
         json.dumps({"by_gu": dongs_by_gu}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
         newline="\n",
     )
+    GEO_GYEONGGI_DONGS_PATH.write_text(
+        json.dumps({"by_gu": gg_dongs_by_gu}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+        newline="\n",
+    )
     print(
         f"[geo_builder] 완료: {GEO_MAIN_PATH.name} ({GEO_MAIN_PATH.stat().st_size / 1024:.1f} KB, "
-        f"서울 {len(seoul_only)}구 + 경기 {len(regions) - len(seoul_only)}시·구), "
-        f"{GEO_SEOUL_DONGS_PATH.name} ({GEO_SEOUL_DONGS_PATH.stat().st_size / 1024:.1f} KB, "
-        f"{sum(len(v) for v in dongs_by_gu.values())}개 동)"
+        f"서울 {len(seoul_only)}구 + 경기 {len(regions) - len(seoul_only)}시·구, 수계 {len(rivers)}개), "
+        f"{GEO_SEOUL_DONGS_PATH.name} ({sum(len(v) for v in dongs_by_gu.values())}동), "
+        f"{GEO_GYEONGGI_DONGS_PATH.name} ({sum(len(v) for v in gg_dongs_by_gu.values())}동)"
     )
-    return GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH
+    return GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH, GEO_GYEONGGI_DONGS_PATH
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ LOCK_PATH = DATA_DIR / "run_daily.lock"
 STATIC_GEO_DIR = ROOT_DIR / "webapp" / "static" / "geo"
 GEO_MAIN_PATH = STATIC_GEO_DIR / "capital_re.json"
 GEO_SEOUL_DONGS_PATH = STATIC_GEO_DIR / "seoul_dongs.json"
+GEO_GYEONGGI_DONGS_PATH = STATIC_GEO_DIR / "gyeonggi_dongs.json"
 
 DRIVE_INBOX_CANDIDATES = [
     Path(r"G:\내 드라이브\국장-반등데스크\RE\inbox"),

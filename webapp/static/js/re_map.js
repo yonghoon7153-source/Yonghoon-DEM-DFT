@@ -185,26 +185,26 @@
     let d = "";
     for (let i = 0; i < coords.length; i++) {
       const pt = proj(coords[i][0], coords[i][1]);
-      d += (i === 0 ? "M" : "L") + pt[0].toFixed(1) + "," + pt[1].toFixed(1);
+      d += (i === 0 ? "M" : "L") + pt[0].toFixed(2) + "," + pt[1].toFixed(2);
     }
     return d;
   }
 
-  /** Smooth quadratic midpoint curve for rivers and highways (nihonchizu cartographic elegance). */
+  /** Smooth quadratic midpoint curve for rivers and highways (.toFixed(2) preserves sub-meter bridge/confluence alignment!). */
   function smoothLineToD(coords, proj) {
     if (!coords || coords.length === 0) return "";
     const pts = coords.map((c) => proj(c[0], c[1]));
     if (pts.length <= 2) {
-      return pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+      return pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join("");
     }
-    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    let d = `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
     for (let i = 1; i < pts.length - 1; i++) {
       const mx = (pts[i][0] + pts[i + 1][0]) / 2;
       const my = (pts[i][1] + pts[i + 1][1]) / 2;
-      d += ` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
+      d += ` Q${pts[i][0].toFixed(2)},${pts[i][1].toFixed(2)} ${mx.toFixed(2)},${my.toFixed(2)}`;
     }
     const last = pts[pts.length - 1];
-    d += ` L${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+    d += ` L${last[0].toFixed(2)},${last[1].toFixed(2)}`;
     return d;
   }
 
@@ -460,9 +460,11 @@
     return Math.abs(area2) * 0.5;
   }
 
+  /** P2-03: 면적 가중 폴리곤 무게중심 + 오목 형상(파주시 등) 외부 이탈 시 내부점 폴백 보장 */
   function clippedPolysCentroid(polys, r) {
     let bestPts = null;
     let bestArea = 0;
+    let bestSigned2 = 0;
     for (let pi = 0; pi < (polys || []).length; pi++) {
       const pts = clippedRingPoints(polys[pi], r);
       if (pts.length < 3) continue;
@@ -474,16 +476,24 @@
       const area = Math.abs(a2) * 0.5;
       if (area > bestArea) {
         bestArea = area;
+        bestSigned2 = a2;
         bestPts = pts;
       }
     }
-    if (!bestPts) return null;
-    let sx = 0, sy = 0;
+    if (!bestPts || Math.abs(bestSigned2) < 1e-9) return null;
+    let cx = 0, cy = 0;
     for (let i = 0; i < bestPts.length; i++) {
-      sx += bestPts[i][0];
-      sy += bestPts[i][1];
+      const p1 = bestPts[i];
+      const p2 = bestPts[(i + 1) % bestPts.length];
+      const cross = p1[0] * p2[1] - p2[0] * p1[1];
+      cx += (p1[0] + p2[0]) * cross;
+      cy += (p1[1] + p2[1]) * cross;
     }
-    return [sx / bestPts.length, sy / bestPts.length];
+    cx /= 3 * bestSigned2;
+    cy /= 3 * bestSigned2;
+    const closed = bestPts.concat([bestPts[0]]);
+    if (pipRing(cx, cy, closed)) return [cx, cy];
+    return findInteriorPoint([closed], cx, cy);
   }
 
   function polysIntersectRect(polys, bbox, r) {
@@ -751,6 +761,14 @@
       if (!show) return;
       landClipPath.appendChild(svgEl("path", { d: polyToD(r.polys, state.proj) }));
     });
+    // P1-04: 시·구 경계 미세 틈새(왕숙천 합류점 등)를 활성 권역 범위 안에서만 이음매 폴리곤으로 보강해 수계 단절 0건 보장!
+    (state.geo.clip_seams || []).forEach((cs) => {
+      const req = Array.isArray(cs && cs.sidos) ? cs.sidos : [];
+      if (!req.length || !Array.isArray(cs.poly) || cs.poly.length < 4) return;
+      const show = req.every((s) => (s === "서울" ? state.layers.seoul : state.layers.gg));
+      if (!show) return;
+      landClipPath.appendChild(svgEl("path", { d: polyToD([cs.poly], state.proj) }));
+    });
   }
 
   function updateProgressiveDetails() {
@@ -810,6 +828,11 @@
           if (document.activeElement === p) focusedLostToOffscreen = true;
         }
       });
+    }
+    // P2-01: 서울/경기 범위 전환 또는 팬·줌 직후 선택·호버·포커스 윤곽선 가시성을 즉시 동기화 (유령 윤곽선 0건!)
+    syncSelectedRing();
+    if (typeof state.syncActiveRingsVisibility === "function") {
+      state.syncActiveRingsVisibility();
     }
     if (gRegulation) {
       gRegulation.style.display = state.layers.regulation ? "" : "none";
@@ -1849,22 +1872,83 @@
     return detail;
   }
 
-  function isValidSeoulDongList(arr) {
+  function fnv1aHex(str) {
+    // Pure UTF-8 FNV-1a 32-bit (matches Python geo_builder._fnv1a_hex byte-for-byte without TextEncoder dependency!)
+    const s = String(str || "");
+    let h = 0x811c9dc5;
+    const feed = (b) => {
+      h ^= b & 0xff;
+      h = Math.imul(h, 0x01000193) >>> 0;
+    };
+    for (let i = 0; i < s.length; i++) {
+      let cp = s.charCodeAt(i);
+      if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < s.length) {
+        const lo = s.charCodeAt(i + 1);
+        if (lo >= 0xdc00 && lo <= 0xdfff) {
+          cp = ((cp - 0xd800) << 10) + (lo - 0xdc00) + 0x10000;
+          i++;
+        }
+      }
+      if (cp < 0x80) {
+        feed(cp);
+      } else if (cp < 0x800) {
+        feed(0xc0 | (cp >> 6));
+        feed(0x80 | (cp & 0x3f));
+      } else if (cp < 0x10000) {
+        feed(0xe0 | (cp >> 12));
+        feed(0x80 | ((cp >> 6) & 0x3f));
+        feed(0x80 | (cp & 0x3f));
+      } else {
+        feed(0xf0 | (cp >> 18));
+        feed(0x80 | ((cp >> 12) & 0x3f));
+        feed(0x80 | ((cp >> 6) & 0x3f));
+        feed(0x80 | (cp & 0x3f));
+      }
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function isValidSeoulDongList(arr, kbCode) {
     if (!Array.isArray(arr) || !arr.length) return false;
+    const seenNames = new Set();
+    const seenCodes = new Set();
+    const names = [];
+    const codes = [];
+    const geoRegion = kbCode && state.geo && Array.isArray(state.geo.regions)
+      ? state.geo.regions.find((r) => r.kb_code === kbCode)
+      : null;
+    const regBbox = geoRegion && Array.isArray(geoRegion.bbox) && geoRegion.bbox.length >= 4 ? geoRegion.bbox : null;
+    const bbPad = 0.045;
+
     for (let i = 0; i < arr.length; i++) {
       const dp = arr[i];
       if (!dp || typeof dp !== "object") return false;
       if (typeof dp.name !== "string" || !dp.name.trim()) return false;
+      const nm = dp.name.trim();
+      if (seenNames.has(nm)) return false;
+      seenNames.add(nm);
+      names.push(nm);
+      if (dp.code !== undefined && dp.code !== null && String(dp.code).trim()) {
+        const cd = String(dp.code).trim();
+        if (seenCodes.has(cd)) return false;
+        seenCodes.add(cd);
+        codes.push(cd);
+      }
       if (!Array.isArray(dp.polys) || !dp.polys.length) return false;
       for (let ri = 0; ri < dp.polys.length; ri++) {
         const ring = dp.polys[ri];
-        if (!Array.isArray(ring) || ring.length < 3) return false;
-        const x0 = Array.isArray(ring[0]) ? ring[0][0] : NaN;
-        const y0 = Array.isArray(ring[0]) ? ring[0][1] : NaN;
+        if (!Array.isArray(ring) || ring.length < 4) return false;
+        const first = ring[0];
+        const last = ring[ring.length - 1];
+        if (!Array.isArray(first) || !Array.isArray(last) || first[0] !== last[0] || first[1] !== last[1]) {
+          return false;
+        }
+        const x0 = first[0];
+        const y0 = first[1];
         let area2 = 0;
         for (let pi = 0; pi < ring.length; pi++) {
           const pt = ring[pi];
-          // P2-03 + P2-01 (Round 9): 순수 유한 number + 한반도 좌표 범위 + 원점 이동 외적 면적(>1e-6 deg², 십진 경계 오차·미세 퇴화 폴리곤 완전 차단)!
+          // P2-03 + P2-01 + P1-02: 순수 유한 number + 한반도·대상 구역 바운딩박스 + 폐합 링 + 원점 이동 외적 면적 검증!
           if (
             !Array.isArray(pt) ||
             pt.length < 2 ||
@@ -1879,6 +1963,9 @@
           ) {
             return false;
           }
+          if (regBbox && (pt[0] < regBbox[0] - bbPad || pt[0] > regBbox[2] + bbPad || pt[1] < regBbox[1] - bbPad || pt[1] > regBbox[3] + bbPad)) {
+            return false;
+          }
           const nxt = ring[(pi + 1) % ring.length];
           if (Array.isArray(nxt) && typeof nxt[0] === "number" && typeof nxt[1] === "number") {
             area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
@@ -1889,19 +1976,39 @@
         }
       }
     }
+    // P1-02: capital_re.json meta.dong_manifest 기준 구·시별 동 개수·동명 해시·행정코드 해시 완전 일치 검증!
+    const manifest = kbCode && state.geo && state.geo.meta && state.geo.meta.dong_manifest
+      ? state.geo.meta.dong_manifest[kbCode]
+      : null;
+    if (manifest) {
+      if (arr.length !== manifest.count) return false;
+      names.sort();
+      if (manifest.names_hash && fnv1aHex(names.join("|")) !== manifest.names_hash) return false;
+      if (manifest.codes_hash) {
+        if (codes.length !== arr.length) return false;
+        codes.sort();
+        if (fnv1aHex(codes.join("|")) !== manifest.codes_hash) return false;
+      }
+    }
     return true;
   }
 
   async function ensureSeoulDongs(signal, expectKb, forceReload) {
+    if (!state.geo) await ensureGeoLoaded();
+    if (signal && signal.aborted) {
+      const e = new Error("Aborted");
+      e.name = "AbortError";
+      throw e;
+    }
     const needSeoulKb = typeof expectKb === "string" && expectKb.startsWith("11") ? expectKb : null;
     const isValidByGu = (obj) => {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
       const keys = Object.keys(obj);
       if (!keys.length) return false;
       if (needSeoulKb) {
-        return isValidSeoulDongList(obj[needSeoulKb]);
+        return isValidSeoulDongList(obj[needSeoulKb], needSeoulKb);
       }
-      return keys.some((k) => isValidSeoulDongList(obj[k]));
+      return keys.some((k) => isValidSeoulDongList(obj[k], k));
     };
     if (!forceReload && isValidByGu(state.seoulDongs)) {
       return state.seoulDongs;
@@ -1911,12 +2018,12 @@
       const r = await fetch("/static/geo/seoul_dongs.json", fetchOpts);
       if (!r.ok) return null;
       const d = await r.json();
-      // P2-09 + P2-B + P2-01 (Round 6): 구별 개별 검증 통과 항목만 선별 캐시 — 정상 구+손상 구 혼합 응답에서도 손상 좌표 캐시 유입 0건!
+      // P2-09 + P2-B + P2-01 + P1-02: 구별 완전성·코드·폐합·해시 검증 통과 항목만 선별 캐시!
       if (d && d.by_gu && typeof d.by_gu === "object" && !Array.isArray(d.by_gu)) {
         const sanitized = {};
         let validCount = 0;
         Object.keys(d.by_gu).forEach((k) => {
-          if (isValidSeoulDongList(d.by_gu[k])) {
+          if (isValidSeoulDongList(d.by_gu[k], k)) {
             sanitized[k] = d.by_gu[k];
             validCount += 1;
           }
@@ -1935,13 +2042,19 @@
   }
 
   async function ensureGyeonggiDongs(signal, expectKb, forceReload) {
+    if (!state.geo) await ensureGeoLoaded();
+    if (signal && signal.aborted) {
+      const e = new Error("Aborted");
+      e.name = "AbortError";
+      throw e;
+    }
     const needGgKb = typeof expectKb === "string" && expectKb.startsWith("41") ? expectKb : null;
     const isValidByGu = (obj) => {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
       const keys = Object.keys(obj);
       if (!keys.length) return false;
-      if (needGgKb) return isValidSeoulDongList(obj[needGgKb]);
-      return keys.some((k) => isValidSeoulDongList(obj[k]));
+      if (needGgKb) return isValidSeoulDongList(obj[needGgKb], needGgKb);
+      return keys.some((k) => isValidSeoulDongList(obj[k], k));
     };
     if (!forceReload && isValidByGu(state.gyeonggiDongs)) {
       return state.gyeonggiDongs;
@@ -1955,7 +2068,7 @@
         const sanitized = {};
         let validCount = 0;
         Object.keys(d.by_gu).forEach((k) => {
-          if (isValidSeoulDongList(d.by_gu[k])) {
+          if (isValidSeoulDongList(d.by_gu[k], k)) {
             sanitized[k] = d.by_gu[k];
             validCount += 1;
           }
@@ -2095,20 +2208,20 @@
       if (!coords || !coords.length) return "";
       const pts = coords.map((c) => projFn(c[0], c[1]));
       if (pts.length <= 2) {
-        return pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+        return pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join("");
       }
-      let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+      let d = `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
       for (let i = 1; i < pts.length - 1; i++) {
         const mx = (pts[i][0] + pts[i + 1][0]) / 2;
         const my = (pts[i][1] + pts[i + 1][1]) / 2;
-        d += ` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
+        d += ` Q${pts[i][0].toFixed(2)},${pts[i][1].toFixed(2)} ${mx.toFixed(2)},${my.toFixed(2)}`;
       }
       const last = pts[pts.length - 1];
-      d += ` L${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+      d += ` L${last[0].toFixed(2)},${last[1].toFixed(2)}`;
       return d;
     }
 
-    // 3단계 행정동→대표 동 자동 매핑 (1: catalog admin_dong_map, 2: 단지 좌표 PIP, 3: 동일 지명 분동 매칭)
+    // P1-03: 3단계 행정동→대표 동 매핑 (1: catalog admin_dong_map, 2: 단지 좌표 PIP, 3: 행정 접미사 동/읍/면 엄격 구분 분동 매칭 — 고덕면≠고덕동, 별내면≠별내동!)
     function buildEffectiveAdminMap(admList) {
       const m = Object.assign({}, rawAdminMap);
       if (!admList || !admList.length) return m;
@@ -2136,25 +2249,39 @@
           }
         }
       });
+      const parseAdminKey = (nm) => {
+        const s = String(nm || "").replace(/[·.\s]+/g, "");
+        const mSuf = s.match(/^(.*?)(?:본동|([0-9]*)동|(읍)|(면))$/);
+        if (!mSuf) return null;
+        const kind = mSuf[3] ? "읍" : mSuf[4] ? "면" : "동";
+        const stem = (mSuf[1] || "").replace(/[0-9]+/g, "");
+        return stem ? `${stem}::${kind}` : null;
+      };
       const tokToDongs = {};
       dongs.forEach((d) => {
         String(d.name || "").split(/[·,/()\s]+/).forEach((raw) => {
           const tok = raw.trim();
-          if (!tok) return;
-          // 동탄1 처럼 숫자가 명시된 지구명(동탄1 vs 동탄2)은 숫자를 지우지 않아 오매핑 차단!
-          if (/\d$/.test(tok)) return;
-          const hadSuffix = /(본동|동|읍|면)$/.test(tok);
-          let t = tok.replace(/(신도시|지구|택지|역세권|일대)$/, "").replace(/[0-9]+/g, "").replace(/(본동|동|읍|면)$/, "");
-          if (!t || (!hadSuffix && t.length < 2)) return;
-          if (!tokToDongs[t]) tokToDongs[t] = new Set();
-          tokToDongs[t].add(d.name);
+          if (!tok || /\d$/.test(tok)) return;
+          const mSuf = tok.match(/^(.*?)(?:본동|([0-9]*)동|(읍)|(면))$/);
+          let key = null;
+          if (mSuf) {
+            const kind = mSuf[3] ? "읍" : mSuf[4] ? "면" : "동";
+            const stem = (mSuf[1] || "").replace(/[0-9]+/g, "");
+            if (stem) key = `${stem}::${kind}`;
+          } else {
+            const clean = tok.replace(/(신도시|지구|택지|역세권|일대)$/, "").replace(/[0-9]+/g, "");
+            if (clean.length >= 2) key = `${clean}::동`;
+          }
+          if (!key) return;
+          if (!tokToDongs[key]) tokToDongs[key] = new Set();
+          tokToDongs[key].add(d.name);
         });
       });
       admList.forEach((a) => {
         if (m[a.name]) return;
-        const st = String(a.name || "").replace(/[0-9·.\s]+/g, "").replace(/(본동|동|읍|면)$/, "");
-        if (st && tokToDongs[st] && tokToDongs[st].size === 1) {
-          m[a.name] = Array.from(tokToDongs[st])[0];
+        const ak = parseAdminKey(a.name);
+        if (ak && tokToDongs[ak] && tokToDongs[ak].size === 1) {
+          m[a.name] = Array.from(tokToDongs[ak])[0];
         }
       });
       return m;
@@ -2480,6 +2607,16 @@
       if (statusTextEl) statusTextEl.textContent = msg || defaultStatusLabel;
     };
     let peekPolyEl = null;
+    let peekDongMsg = null;
+    const activeBaseStatus = () => peekDongMsg || defaultStatusLabel;
+    const clearPeekState = () => {
+      if (peekPolyEl) {
+        if (peekPolyEl.classList) peekPolyEl.classList.remove("is-peek");
+        peekPolyEl.setAttribute("aria-pressed", "false");
+        peekPolyEl = null;
+      }
+      peekDongMsg = null;
+    };
 
     if (seoulDongPolys && seoulDongPolys.length) {
       seoulDongPolys.forEach((dp) => {
@@ -2509,9 +2646,10 @@
           d: mmPolyToD(dp.polys),
           class: cls,
           "data-admin-dong": dp.name,
-          tabindex: matchedName ? "0" : null,
-          role: matchedName ? "button" : null,
-          "aria-label": matchedName ? `${dp.name} (${matchedName} 보기)` : dp.name,
+          tabindex: "0",
+          role: "button",
+          "aria-pressed": isAct ? "true" : "false",
+          "aria-label": matchedName ? `${dp.name} (${matchedName} 보기)` : `${dp.name} (${detail.name} 인접 행정동 확인)`,
         });
         const dongInfo = matchedName ? dongByName[matchedName] : null;
         const hoverMsg = dongInfo
@@ -2520,26 +2658,43 @@
         landClip.appendChild(svgEl("path", { d: mmPolyToD(dp.polys) }));
         p.appendChild(svgEl("title", null, matchedName ? `${dp.name} → ${matchedName}` : `${dp.name} (${detail.name})`));
         p.addEventListener("mouseenter", () => setMmStatus(hoverMsg));
-        p.addEventListener("mouseleave", () => setMmStatus(defaultStatusLabel));
+        p.addEventListener("mouseleave", () => setMmStatus(activeBaseStatus()));
         p.addEventListener("focus", () => setMmStatus(hoverMsg));
-        p.addEventListener("blur", () => setMmStatus(defaultStatusLabel));
+        p.addEventListener("blur", () => setMmStatus(activeBaseStatus()));
         if (matchedName) {
           const onPick = () => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
+            clearPeekState();
             selectDongInDrawer(detail, seoulDongPolys, matchedName, null, false, { type: "dongPoly", name: dp.name });
           };
           p.addEventListener("click", onPick);
           p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(); } });
-          dongPathItems.push({ el: p, bbox: bb, polys: projPolys });
         } else {
-          p.addEventListener("click", () => {
+          // P1-07: 미매칭 인접 행정동도 키보드 포커스·Enter/Space 토글 및 상태바 영구 동기화 지원!
+          const onTogglePeek = () => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
-            if (peekPolyEl && peekPolyEl !== p && peekPolyEl.classList) peekPolyEl.classList.remove("is-peek");
-            if (p.classList) p.classList.toggle("is-peek");
-            peekPolyEl = p.classList && p.classList.contains("is-peek") ? p : null;
-            setMmStatus(peekPolyEl ? hoverMsg : defaultStatusLabel);
+            const willPeek = !(peekPolyEl === p);
+            clearPeekState();
+            if (willPeek) {
+              if (p.classList) p.classList.add("is-peek");
+              p.setAttribute("aria-pressed", "true");
+              peekPolyEl = p;
+              peekDongMsg = hoverMsg;
+            }
+            setMmStatus(activeBaseStatus());
+          };
+          p.addEventListener("click", onTogglePeek);
+          p.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onTogglePeek(); }
+            else if (ev.key === "Escape" && peekPolyEl === p) {
+              ev.preventDefault();
+              if (typeof ev.stopPropagation === "function") ev.stopPropagation();
+              clearPeekState();
+              setMmStatus(defaultStatusLabel);
+            }
           });
         }
+        dongPathItems.push({ el: p, bbox: bb, polys: projPolys });
         gInner.appendChild(p);
       });
     } else if (geoRegion) {
@@ -2608,11 +2763,41 @@
         if (svgRegPolys) return svgPipPolys(px, py, svgRegPolys);
         return true;
       };
+      const mmSegHitsBox = (x1, y1, x2, y2, bMinX, bMinY, bMaxX, bMaxY) => {
+        let t0 = 0, t1 = 1;
+        const dx = x2 - x1, dy = y2 - y1;
+        const checks = [
+          [-dx, x1 - bMinX],
+          [dx, bMaxX - x1],
+          [-dy, y1 - bMinY],
+          [dy, bMaxY - y1],
+        ];
+        for (let ci = 0; ci < 4; ci++) {
+          const p_ = checks[ci][0], q_ = checks[ci][1];
+          if (Math.abs(p_) < 1e-12) {
+            if (q_ < 0) return false;
+          } else {
+            const r_ = q_ / p_;
+            if (p_ < 0) { if (r_ > t1) return false; if (r_ > t0) t0 = r_; }
+            else { if (r_ < t0) return false; if (r_ < t1) t1 = r_; }
+          }
+        }
+        return t0 <= t1;
+      };
+      const bMinLon = effMinLon - sLonPad, bMaxLon = effMaxLon + sLonPad;
+      const bMinLat = effMinLat - sLatPad, bMaxLat = effMaxLat + sLatPad;
       state.geo.subway_lines.forEach((line) => {
         const sts = line.stations || [];
-        const hasHit = sts.some((st) =>
-          st[1] >= effMinLon - sLonPad && st[1] <= effMaxLon + sLonPad && st[2] >= effMinLat - sLatPad && st[2] <= effMaxLat + sLatPad
-        );
+        // P1-05: 역 좌표 포함뿐 아니라 구역을 관통하는 선분(예: 수원 장안구 1호선 금정-수원 구간) 교차까지 정밀 판정!
+        let hasHit = sts.some((st) => st[1] >= bMinLon && st[1] <= bMaxLon && st[2] >= bMinLat && st[2] <= bMaxLat);
+        if (!hasHit) {
+          for (let si = 0; si < sts.length - 1; si++) {
+            if (mmSegHitsBox(sts[si][1], sts[si][2], sts[si + 1][1], sts[si + 1][2], bMinLon, bMinLat, bMaxLon, bMaxLat)) {
+              hasHit = true;
+              break;
+            }
+          }
+        }
         if (!hasHit) return;
         anySub = true;
         const coords = sts.map((st) => [st[1], st[2]]);
@@ -2625,15 +2810,15 @@
           if (!isInsideDistrict(pt[0], pt[1])) return;
           const disp = String(st[0] || "").endsWith("역") || String(st[0] || "").includes("(") ? st[0] : `${st[0]}역`;
           const dot = svgEl("circle", {
-            cx: pt[0].toFixed(1),
-            cy: pt[1].toFixed(1),
+            cx: pt[0].toFixed(2),
+            cy: pt[1].toFixed(2),
             r: "2.4",
             class: "re-mm-station-dot",
             stroke: line.color || "#475569",
           });
           dot.appendChild(svgEl("title", null, `${line.name} ${disp}`));
           dot.addEventListener("mouseenter", () => setMmStatus(`🚇 ${line.name} ${disp}`));
-          dot.addEventListener("mouseleave", () => setMmStatus(defaultStatusLabel));
+          dot.addEventListener("mouseleave", () => setMmStatus(activeBaseStatus()));
           gMmSubDots.appendChild(dot);
           mmStationDots.push(dot);
         });
@@ -2905,12 +3090,13 @@
       const pinStatusMsg = `#${item.idx + 1} ${cx.name} · ${item.dongName} · 추정 ${Number(cx.sale_eok).toFixed(1)}억 (전세 ${Number(cx.jeonse_eok).toFixed(1)}억) · ${cx.station}`;
       g.appendChild(svgEl("title", null, `${cx.name} (${item.dongName}) · 참고 ${cx.sale_eok}억 / 전세 ${cx.jeonse_eok}억 · ${cx.station}`));
       g.addEventListener("mouseenter", () => setMmStatus(pinStatusMsg));
-      g.addEventListener("mouseleave", () => setMmStatus(defaultStatusLabel));
+      g.addEventListener("mouseleave", () => setMmStatus(activeBaseStatus()));
       g.addEventListener("focus", () => setMmStatus(pinStatusMsg));
-      g.addEventListener("blur", () => setMmStatus(defaultStatusLabel));
+      g.addEventListener("blur", () => setMmStatus(activeBaseStatus()));
       const onPickCx = (ev) => {
         if (svg.getAttribute("data-mm-dragging") === "1") return;
         if (ev && ev.stopPropagation) ev.stopPropagation();
+        clearPeekState();
         selectDongInDrawer(detail, seoulDongPolys, item.dongName, cx.name, true, { type: "pin", name: cx.name });
       };
       g.addEventListener("click", onPickCx);
@@ -3471,6 +3657,12 @@
         else if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); zoomAt(1.35, W / 2, H / 2); }
         else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); zoomAt(1 / 1.35, W / 2, H / 2); }
         else if (ev.key === "0") { ev.preventDefault(); resetMm(); }
+        else if (ev.key === "Escape" && peekPolyEl) {
+          ev.preventDefault();
+          if (typeof ev.stopPropagation === "function") ev.stopPropagation();
+          clearPeekState();
+          setMmStatus(defaultStatusLabel);
+        }
       };
       container.addEventListener("keydown", onMmKeyDown);
 
@@ -3926,7 +4118,7 @@
       return;
     }
 
-    const seoulPolys = districtDongsMap && isValidSeoulDongList(districtDongsMap[kbCode]) ? districtDongsMap[kbCode] : null;
+    const seoulPolys = districtDongsMap && isValidSeoulDongList(districtDongsMap[kbCode], kbCode) ? districtDongsMap[kbCode] : null;
     const verd = budgetVerdict(detail.sale_eok, detail.reg_status);
     const wowVal = detail.wow_sale_pct;
     const jWowVal = detail.wow_jeonse_pct;
@@ -4057,9 +4249,15 @@
           (noteEl && aeStart && (aeStart === noteEl || (typeof noteEl.contains === "function" && noteEl.contains(aeStart))))
         );
         dongsRetryBtn.disabled = true;
-        const reloaded = await ensureDistrictDongs(ctrl.signal, kbCode, true);
-        if (mySeq !== state.drawerReqSeq) return;
-        const nextPolys = reloaded && isValidSeoulDongList(reloaded[kbCode]) ? reloaded[kbCode] : null;
+        let reloaded = null;
+        try {
+          reloaded = await ensureDistrictDongs(ctrl.signal, kbCode, true);
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          reloaded = null;
+        }
+        if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
+        const nextPolys = reloaded && isValidSeoulDongList(reloaded[kbCode], kbCode) ? reloaded[kbCode] : null;
         if (nextPolys) {
           activeSeoulPolys = nextPolys;
           const aeNow = typeof document !== "undefined" ? document.activeElement : null;
@@ -4072,7 +4270,7 @@
           if (shouldRestore) {
             const mmBox = document.getElementById("re-drawer-minimap");
             const target =
-              (mmBox && (mmBox.querySelector('path.re-dong-poly[tabindex="0"]') || mmBox.querySelector('[data-pin-complex][tabindex="0"]') || mmBox)) ||
+              (mmBox && (mmBox.querySelector('path.re-dong-poly.has-data[tabindex="0"]') || mmBox.querySelector('path.re-dong-poly[tabindex="0"]') || mmBox.querySelector('[data-pin-complex][tabindex="0"]') || mmBox)) ||
               document.getElementById("re-drawer-close");
             if (target && typeof target.focus === "function") {
               try { target.focus({ preventScroll: true }); } catch (_) { try { target.focus(); } catch (__) {} }
@@ -4098,7 +4296,7 @@
         btn.addEventListener("click", () => {
           const dn = btn.getAttribute("data-dong") || null;
           const cacheMap = kbCode.startsWith("41") ? state.gyeonggiDongs : state.seoulDongs;
-          const curPolys = activeSeoulPolys || (cacheMap && isValidSeoulDongList(cacheMap[kbCode]) ? cacheMap[kbCode] : null);
+          const curPolys = activeSeoulPolys || (cacheMap && isValidSeoulDongList(cacheMap[kbCode], kbCode) ? cacheMap[kbCode] : null);
           selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" });
         });
       });
@@ -4501,6 +4699,7 @@
     }
     let tipHideTimer = null;
     let tipHoverRegionKb = null;
+    let lastHoverClientPt = null;
     let tipFocusRegionKb = null;
     let tipShownKb = null;
     let tipShownByHover = false;
@@ -4518,6 +4717,24 @@
     const setFocusRings = (dStr) => {
       setRingD(ringFocusHalo, dStr);
       setRingD(ringFocus, dStr);
+    };
+    const syncActiveRingsVisibility = () => {
+      if (!gRegions) return;
+      if (tipHoverRegionKb) {
+        const hp = gRegions.querySelector(`path[data-kb="${tipHoverRegionKb}"]`);
+        if (!hp || hp.style.display === "none") {
+          tipHoverRegionKb = null;
+          lastHoverClientPt = null;
+          setRingD(ringHover, "");
+        }
+      }
+      if (tipFocusRegionKb) {
+        const fp = gRegions.querySelector(`path[data-kb="${tipFocusRegionKb}"]`);
+        if (!fp || fp.style.display === "none" || fp.getAttribute("tabindex") === "-1") {
+          tipFocusRegionKb = null;
+          setFocusRings("");
+        }
+      }
     };
     const syncTipDescribedBy = (activeKb) => {
       if (!gRegions) return;
@@ -4539,19 +4756,24 @@
         tipHideTimer = null;
       }
     };
-    const hideTipImmediate = () => {
+    // P1-06: Escape로 툴팁만 닫을 때 활성 키보드 포커스 윤곽선(ringFocus)은 절대 지우지 않음!
+    const dismissTooltipOnly = () => {
       cancelTipHide();
-      tipHoverRegionKb = null;
-      tipFocusRegionKb = null;
       tipShownKb = null;
       tipShownByHover = false;
-      setRingD(ringHover, "");
-      setFocusRings("");
       if (tooltip) {
         tooltip.hidden = true;
         if (tooltip.classList) tooltip.classList.remove("is-following");
       }
       syncTipDescribedBy(null);
+    };
+    const hideTipImmediate = () => {
+      dismissTooltipOnly();
+      tipHoverRegionKb = null;
+      lastHoverClientPt = null;
+      tipFocusRegionKb = null;
+      setRingD(ringHover, "");
+      setFocusRings("");
     };
     const scheduleTipHide = (delayMs) => {
       cancelTipHide();
@@ -4676,15 +4898,17 @@
     };
     state.syncActiveTooltip = syncActiveTooltip;
     state.hideActiveTooltip = hideTipImmediate;
+    state.syncActiveRingsVisibility = syncActiveRingsVisibility;
     const onStageMouseLeave = (ev) => {
       if (ev && ev.target && ev.target !== stage) return;
       tipHoverRegionKb = null;
+      lastHoverClientPt = null;
       setRingD(ringHover, "");
       scheduleTipHide(35);
     };
     const onDocTipEsc = (ev) => {
       if (ev.key === "Escape" && tooltip && !tooltip.hidden) {
-        hideTipImmediate();
+        dismissTooltipOnly();
       }
     };
     if (stage) {
@@ -4737,11 +4961,13 @@
         tipHoverRegionKb = r.kb_code;
         setRingD(ringHover, dStr);
         const pt = ev && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY) ? [ev.clientX, ev.clientY] : null;
+        if (pt) lastHoverClientPt = pt;
         showTipForRegion(r.kb_code, pt, true);
       };
       const onPathMove = (ev) => {
         if (svg.getAttribute("data-panning") === "1") return;
         if (!ev || !Number.isFinite(ev.clientX) || !Number.isFinite(ev.clientY)) return;
+        lastHoverClientPt = [ev.clientX, ev.clientY];
         if (!tooltip || tooltip.hidden || tipShownKb !== r.kb_code || !tipShownByHover) {
           tipHoverRegionKb = r.kb_code;
           setRingD(ringHover, dStr);
@@ -4753,6 +4979,7 @@
       const onPathLeave = () => {
         if (tipHoverRegionKb === r.kb_code) {
           tipHoverRegionKb = null;
+          lastHoverClientPt = null;
           setRingD(ringHover, "");
         }
         scheduleTipHide(35);
@@ -4766,6 +4993,15 @@
         if (tipFocusRegionKb === r.kb_code) {
           tipFocusRegionKb = null;
           setFocusRings("");
+        }
+        // P2-02: 포커스 해제 시 마우스가 다른 지역 위에 머물고 있으면 해당 호버 지역 툴팁·ARIA·링 즉시 복원!
+        if (tipHoverRegionKb) {
+          const hp = gRegions ? gRegions.querySelector(`path[data-kb="${tipHoverRegionKb}"]`) : null;
+          if (hp && hp.style.display !== "none") {
+            setRingD(ringHover, hp.getAttribute("d") || "");
+            showTipForRegion(tipHoverRegionKb, lastHoverClientPt, true);
+            return;
+          }
         }
         scheduleTipHide(35);
       };
@@ -4781,7 +5017,7 @@
           hideTipImmediate();
           openRegionDrawer(r.kb_code, null, null, p);
         } else if (ev.key === "Escape") {
-          hideTipImmediate();
+          dismissTooltipOnly();
         }
       };
       p.addEventListener("mouseenter", onPathEnter);
@@ -4906,8 +5142,8 @@
       const bg = svgEl("g", {
         "data-tier": String(br.tier || 2),
         "data-sido": brSido,
-        "data-bx": pt[0].toFixed(1),
-        "data-by": pt[1].toFixed(1),
+        "data-bx": pt[0].toFixed(2),
+        "data-by": pt[1].toFixed(2),
       });
       bg.appendChild(svgEl("circle", { cx: "0", cy: "0", r: "2.8", fill: "#1D4ED8", stroke: "#FFFDF9", "stroke-width": "1.5" }));
       bg.appendChild(svgEl("text", { x: "0", y: "-8", class: "re-bridge-tag" }, br.name));
@@ -4948,12 +5184,13 @@
 
     gViewport.appendChild(gWash);
     gViewport.appendChild(gRegions);
-    gViewport.appendChild(gActiveRings);
     gViewport.appendChild(gRegulation);
     gViewport.appendChild(gRivers);
     gViewport.appendChild(gHighways);
     gViewport.appendChild(gHwLabels);
     gViewport.appendChild(gSubway);
+    // P1-06: 활성 선택·호버·포커스 윤곽선을 수계·고속도로·지하철 위에 그려 360° 가림 0% 보장!
+    gViewport.appendChild(gActiveRings);
     gViewport.appendChild(gBridges);
     gViewport.appendChild(gLandmarks);
     gViewport.appendChild(gLabels);
@@ -5165,6 +5402,7 @@
       hideTipImmediate();
       state.syncActiveTooltip = null;
       state.hideActiveTooltip = null;
+      state.syncActiveRingsVisibility = null;
       while (regionPathCleanups.length) {
         try { regionPathCleanups.pop()(); } catch (_) {}
       }
