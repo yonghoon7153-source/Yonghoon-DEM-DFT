@@ -31479,6 +31479,20 @@
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
    ]
+  },
+  {
+   "id": "SELF-261",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "1저자 12-22 (\"지금의 결정이 발을 안잡냐고\" · \"왜이렇게 안일해\")",
+   "opened_in": "docs/reviews/suyoung_3d_s202_grain_load_20261222/plan.md",
+   "title": "W1H s202 하중 몫 어긋남을 까닭을 모르는 채 닫자고 권함 — W1H 판정이 바뀌는지만 보고 복합양극에서 하중 · SE 압력에 쓰인다는 것을 따지지 않음",
+   "note": "권고를 바꿈 (재계산 먼저) · CLAUDE.md 운영 규칙 한 줄 · 계획에 되풀이 폭 · 대조 s101 · 기반 점검표를 넣음",
+   "claimed_fixed_sha": "4f1bbe053",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_s202_grain_load_20261222/plan.md"
+   ]
   }
  ]
 }
