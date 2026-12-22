@@ -62,6 +62,21 @@ def rows(out):
     return add
 
 
+def side_by_side(out):
+    """V3: both touch rules next to each other, force / force of the finite elements."""
+    J = [json.loads(p.read_text()) for p in sorted(Path(out).glob("v3_*.json"))]
+    J.sort(key=lambda d: ("_two_" in d["problem"], d["inputs"]["cells_per_diameter"], -d["inputs"]["mach"], d["inputs"]["wall_touch_rule"] + d["inputs"]["touch_rule"]))
+    text = "| problem | cells | rule | lid Mach | load begins at d | F / F_fe at d = 1 | 2 | 3 | 4 cells | worst, d >= 2 | mean, d >= 2 | work back |\n|" + "---|" * 12 + "\n"
+    for d in J:
+        i, r = d["inputs"], d["result"]
+        one = "_one_" in d["problem"]
+        q = lambda k: f"{r['at_cells'][k][1]:.3f}" if k in r["at_cells"] else "-"
+        text += (f"| {'one sphere, walls' if one else 'two spheres'}{'' if i.get('guide', True) else ', no guide'} | {i['cells_per_diameter']} | {i['wall_touch_rule'] if one else i['touch_rule']} | {i['mach']:g} | "
+                 f"{r['load_begins_at_d_cells']:+.2f} | {q('1')} | {q('2')} | {q('3')} | {q('4')} | {pct(r['worst_against_fe'])[1:]} | {pct(r['mean_against_fe'])} | "
+                 + (f"{100 * r['work_back']:.1f} %" if "work_back" in r else "-") + " |\n")
+    return text
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out"
     r = rows(out)
@@ -70,6 +85,7 @@ def main():
         w.writeheader()
         w.writerows(r)
     text = "| problem | line | result | passed |\n|---|---|---|---|\n" + "\n".join("| " + " | ".join(str(q[k]).replace("|", "/") for k in ("problem", "line", "result", "passed")) + " |" for q in r) + "\n"
+    text += "\nV3, both touch rules side by side\n\n" + side_by_side(out)
     (out / "table.md").write_text("DEVELOPMENT_DATA_ONLY, physics_result false.\n\n" + text)
     print(text)
 
