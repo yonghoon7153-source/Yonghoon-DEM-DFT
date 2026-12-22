@@ -1,0 +1,156 @@
+# tests-first red run: the v2.7 tool (19029f336ef8e63f) with the tests-first test file (8cfe1ae0b, b1a5c5d85d25caf9) - one line per failing sub-test with its first exception line
+# copy = git archive 8cfe1ae0b (Python 3.10.20, NumPy 1.26.4, threads 1); table = ../tests_first_red_20261222.md
+FAIL  test_128 [] :: AssertionError: Lists differ: [([('TECH_TOOL', '1', 'A', True), ('OK', '[733 chars]L'})] != []
+FAIL  test_141 [a frozen file's hash null] :: AssertionError: 2 != 0 : ("a frozen file's hash null", 'STOP bundle content validation failed (summary_code_sha256:not_the_verifying_tool) - use bundle-partial for recovery')
+FAIL  test_141 [another driver hash] :: AssertionError: 2 != 0 : ('another driver hash', 'STOP bundle content validation failed (summary_code_sha256:not_the_verifying_tool) - use bundle-partial for recovery')
+FAIL  test_141 [frozen_pins_ok false] :: AssertionError: 2 != 0 : ('frozen_pins_ok false', 'STOP bundle content validation failed (summary_code_sha256:not_the_verifying_tool) - use bundle-partial for recovery')
+FAIL  test_144 [one arm: the accounting does not answer] :: AssertionError: 2 != 0 : STOP attempt refused before any work: S3B0R3_C18_MU50_DT36_S404:RERUN_NOT_ALLOWED
+FAIL  test_144 [one arm: the accounting has no line for it] :: AssertionError: 2 != 0 : STOP attempt refused before any work: S3B0R3_C18_MU50_DT36_S404:RERUN_NOT_ALLOWED
+FAIL  test_144 [one arm: the launch is shown in the queue] :: AssertionError: 2 != 0 : STOP attempt refused before any work: S3B0R3_C18_MU50_DT36_S404:RERUN_NOT_ALLOWED
+FAIL  test_144 [the nine-arm change: the accounting does not answer] :: AssertionError: 2 != 0 : STOP attempt refused before any work: OLD_RUN_TECH_TOOL
+FAIL  test_144 [the nine-arm change: the accounting has no line for it] :: AssertionError: 2 != 0 : STOP attempt refused before any work: OLD_RUN_TECH_TOOL
+FAIL  test_144 [the nine-arm change: the launch is shown in the queue] :: AssertionError: 2 != 0 : STOP attempt refused before any work: OLD_RUN_TECH_TOOL
+FAIL  test_145 [one arm: an empty round lands, the launch is over] :: AssertionError: Tuples differ: (2, []) != (0, ['700001'])
+FAIL  test_145 [one arm: an older TIMEOUT lands while the launch runs again] :: AssertionError: Tuples differ: (0, ['700001']) != (2, [])
+FAIL  test_145 [the nine-arm change: an empty round lands, the launch is over] :: AssertionError: Tuples differ: (2, []) != (0, ['700001'])
+FAIL  test_145 [the nine-arm change: an older TIMEOUT lands while the launch runs again] :: AssertionError: Tuples differ: (0, ['700001']) != (2, [])
+FAIL  test_146 [one arm, refused by its own guard: nothing is run, then submitted again] :: AssertionError: Lists differ: [] != ['999123 TIMEOUT\n']
+FAIL  test_146 [one arm: cancelled while it waited - submitted again] :: AssertionError: Tuples differ: (2, ['700001']) != (0, ['700001', '700002'])
+FAIL  test_146 [one arm: it left the queue, the accounting has no line yet] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP attempt 2 of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)'
+FAIL  test_146 [one arm: it runs] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP attempt 2 of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)'
+FAIL  test_146 [one arm: it waits in the queue] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP attempt 2 of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)'
+FAIL  test_146 [one arm: the accounting says it is put back into the queue] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP attempt 2 of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)'
+FAIL  test_146 [one arm: the second submission runs, then the arm is done] :: AssertionError: '700002' not found in ['700001'] : there is no second submission
+FAIL  test_146 [the nine-arm change: cancelled while it waited - submitted again] :: AssertionError: Tuples differ: (2, ['700001']) != (0, ['700001', '700002'])
+FAIL  test_146 [the nine-arm change: it left the queue, the accounting has no line yet] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP the nine-arm environment change was already submitted (once)'
+FAIL  test_146 [the nine-arm change: it runs] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP the nine-arm environment change was already submitted (once)'
+FAIL  test_146 [the nine-arm change: it waits in the queue] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP the nine-arm environment change was already submitted (once)'
+FAIL  test_146 [the nine-arm change: the accounting says it is put back into the queue] :: AssertionError: Regex didn't match: '^STOP .*already submitted as job 700001.*run the same command again' not found in 'STOP the nine-arm environment change was already submitted (once)'
+FAIL  test_146 [the nine-arm change: the second submission runs, then the arm is done] :: AssertionError: '700002' not found in ['700001'] : there is no second submission
+FAIL  test_146 [the states after which a job does nothing more are the same in the tool and in the runner] :: AssertionError: Lists differ: [] != ['BOOT_FAIL', 'CANCELLED', 'COMPLETED', 'D[68 chars]OUT']
+FAIL  test_147 [cancelled, nothing recorded: launched again with all three confirmations] :: AssertionError: Tuples differ: (2, ['700001']) != (0, ['700001', '700002'])
+FAIL  test_147 [the launch waits, or the accounting does not answer: no second launch] :: AssertionError: 'run the same command again' not found in 'STOP a job id is already recorded in this folder (one launch per folder) - use status / rerun\n'
+FAIL  test_148 [one arm] :: AssertionError: '#SBATCH --no-requeue' not found in ['#SBATCH --job-name=s3b0r3r', '#SBATCH --partition=cpu', '#SBATCH --qos=cpu-60', '#SBATCH --nodes=1', '#SBATCH --ntasks=1', '#SBATCH --cpus-per-task=1', '#SBATCH --mem=32G', '#SBATCH --time=36:00:00', '#SBATCH --outp...
+FAIL  test_148 [start] :: AssertionError: '#SBATCH --no-requeue' not found in ['#SBATCH --job-name=s3b0r3', '#SBATCH --partition=cpu', '#SBATCH --qos=cpu-60', '#SBATCH --nodes=1', '#SBATCH --ntasks=1', '#SBATCH --cpus-per-task=9', '#SBATCH --mem=32G', '#SBATCH --time=36:00:00', '#SBATCH --output=...
+FAIL  test_148 [the nine-arm change] :: AssertionError: '#SBATCH --no-requeue' not found in ['#SBATCH --job-name=s3b0r3e', '#SBATCH --partition=cpu', '#SBATCH --qos=cpu-60', '#SBATCH --nodes=1', '#SBATCH --ntasks=1', '#SBATCH --cpus-per-task=9', '#SBATCH --mem=32G', '#SBATCH --time=36:00:00', '#S...
+FAIL  test_149 [attempt 1, EIO at storage operation 10] :: AssertionError: {'.attempt_1.reserve': '199b64c4e7f8a1d2bc[62 chars]None} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 11] :: AssertionError: {'.attempt_1.reserve': 'bba16dabc58c2dc6f3[62 chars]None} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 12] :: AssertionError: {'.attempt_1.reserve': '1d5f52e355b4fe7c69[62 chars]None} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 13] :: AssertionError: {'.attempt_1.reserve': '4ae95209547dee5a26[62 chars]None} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 14] :: AssertionError: {'.attempt_1.reserve': 'acec38d72b16d9c725[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 15] :: AssertionError: {'.attempt_1.reserve': 'f679cc4acf90987b2c[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 16] :: AssertionError: {'.attempt_1.reserve': 'b1e8241cbe85713b7c[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 17] :: AssertionError: {'.attempt_1.reserve': 'b898e70b23e45db899[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 18] :: AssertionError: {'.attempt_1.reserve': '48fb6cb454db1d1c74[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 8] :: AssertionError: {'.attempt_1.reserve': 'a9d52302b2c9b5c4d4[43 chars]290'} != {}
+FAIL  test_149 [attempt 1, EIO at storage operation 9] :: AssertionError: {'.attempt_1.reserve': 'e0e96882ce0ef8a5aa[62 chars]None} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 10] :: AssertionError: {'.attempt_1.reserve': '75e49acd372f0882bd[62 chars]None} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 11] :: AssertionError: {'.attempt_1.reserve': 'd99cf8f65c285c67e5[62 chars]None} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 12] :: AssertionError: {'.attempt_1.reserve': 'ecf9232fc5632ed662[62 chars]None} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 13] :: AssertionError: {'.attempt_1.reserve': '3437ee5c74689e8d93[62 chars]None} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 14] :: AssertionError: {'.attempt_1.reserve': '8adabf85dbaa6771dc[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 15] :: AssertionError: {'.attempt_1.reserve': 'ba731dca74ed505dbf[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 16] :: AssertionError: {'.attempt_1.reserve': '879da8419ad8957896[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 17] :: AssertionError: {'.attempt_1.reserve': '99588176b871622dbd[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 18] :: AssertionError: {'.attempt_1.reserve': 'f2f798440df7f7eeeb[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 8] :: AssertionError: {'.attempt_1.reserve': 'c60c5a76cf425d5d7b[43 chars]3d4'} != {}
+FAIL  test_149 [attempt 1, ENOSPC at storage operation 9] :: AssertionError: {'.attempt_1.reserve': '4bc706e0d55ff35867[62 chars]None} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 10] :: AssertionError: {'.attempt_1.reserve': 'a83b9ff4fa0c40eca5[62 chars]None} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 11] :: AssertionError: {'.attempt_1.reserve': '839050dfe8fae40c58[62 chars]None} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 12] :: AssertionError: {'.attempt_1.reserve': 'e40d0de78415427747[62 chars]None} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 13] :: AssertionError: {'.attempt_1.reserve': '57e8f90462c24caf18[62 chars]None} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 14] :: AssertionError: {'.attempt_1.reserve': 'eb93f662417a208dde[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 15] :: AssertionError: {'.attempt_1.reserve': 'c70e3651eb7b140cde[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 16] :: AssertionError: {'.attempt_1.reserve': 'b908cbd11e0ecfc77c[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 17] :: AssertionError: {'.attempt_1.reserve': '68b4cdf22cfecf5082[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 18] :: AssertionError: {'.attempt_1.reserve': '3cb20b6896a4d9179c[162 chars]f6e'} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 8] :: AssertionError: {'.attempt_1.reserve': '400be1a87ab3a4707e[43 chars]603'} != {}
+FAIL  test_149 [attempt 1, MemoryError at storage operation 9] :: AssertionError: {'.attempt_1.reserve': '083c36ef5970b39ee3[62 chars]None} != {}
+FAIL  test_149 [attempt 2, EIO at storage operation 10] :: AssertionError: {'.attempt_2.reserve': 'e492e221638152bb1ca[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 11] :: AssertionError: {'.attempt_2.reserve': '940e5154fdb4c917591[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 12] :: AssertionError: {'.attempt_2.reserve': 'fb018f91346867db530[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 13] :: AssertionError: {'.attempt_2.reserve': '89054e4db044badd56d[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 14] :: AssertionError: {'.attempt_2.reserve': '1c797cc4a41d2fc627f[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 15] :: AssertionError: {'.attempt_2.reserve': '99ed89b08ba2d4b4e69[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 16] :: AssertionError: {'.attempt_2.reserve': 'd495ec6e267d79a0760[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 6] :: AssertionError: {'.attempt_2.reserve': 'b57a379fbfd8bbb76b9[356 chars]559'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 7] :: AssertionError: {'.attempt_2.reserve': 'c6e87b16d25ea72cec1[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 8] :: AssertionError: {'.attempt_2.reserve': '3198edbb32383a227c9[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, EIO at storage operation 9] :: AssertionError: {'.attempt_2.reserve': '1c1da5650c48b3fb717[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 10] :: AssertionError: {'.attempt_2.reserve': 'af192e909af19fd3155[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 11] :: AssertionError: {'.attempt_2.reserve': '5fc52c878165ee82702[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 12] :: AssertionError: {'.attempt_2.reserve': '9cd2a8ebef46dd5d467[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 13] :: AssertionError: {'.attempt_2.reserve': 'b1e3f8af658e3db67a1[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 14] :: AssertionError: {'.attempt_2.reserve': '57bc929b49a4bddab86[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 15] :: AssertionError: {'.attempt_2.reserve': '4796e2194ad0d7c56f3[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 16] :: AssertionError: {'.attempt_2.reserve': 'ba30283de09b515a9be[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 6] :: AssertionError: {'.attempt_2.reserve': 'cef29fba7283513c250[356 chars]559'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 7] :: AssertionError: {'.attempt_2.reserve': '4f21a428979b994df30[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 8] :: AssertionError: {'.attempt_2.reserve': '1efcbd365810ec061b6[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, ENOSPC at storage operation 9] :: AssertionError: {'.attempt_2.reserve': 'c67f2b9b0ebb033cc20[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 10] :: AssertionError: {'.attempt_2.reserve': 'ecc531626aa688831a0[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 11] :: AssertionError: {'.attempt_2.reserve': '28431bb17e3b852835e[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 12] :: AssertionError: {'.attempt_2.reserve': '7bf6f49503560914556[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 13] :: AssertionError: {'.attempt_2.reserve': '1b31f1aa0ba27badd1f[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 14] :: AssertionError: {'.attempt_2.reserve': 'a4597a8fb2ddb262ecb[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 15] :: AssertionError: {'.attempt_2.reserve': '555655be154639ee258[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 16] :: AssertionError: {'.attempt_2.reserve': 'b0766294fa9b3e19ef2[475 chars]1ee'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 6] :: AssertionError: {'.attempt_2.reserve': '2bd7abd5c9084d08927[356 chars]559'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 7] :: AssertionError: {'.attempt_2.reserve': 'd578afbed296fec0b92[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 8] :: AssertionError: {'.attempt_2.reserve': 'ada08d887559d9c0401[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [attempt 2, MemoryError at storage operation 9] :: AssertionError: {'.attempt_2.reserve': '44ecaef2aaa453a60a3[375 chars]None} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]559'}
+FAIL  test_149 [the start cannot be written into the job's log either: the same] :: AssertionError: Tuples differ: ('RAISED:OSError', False, {'.attempt_2.rese[599 chars]ee'}) != ('NOT_STARTED', False, {'attempt_1': None, [290 chars]59'})
+FAIL  test_149 [what cannot be removed either: the log names it, and the arm stays closed] :: AssertionError: False is not true : ('attempt_2 ', ['[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed'])
+FAIL  test_150 [a nine-arm change is recorded] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'ENVIRONMENT_CHANGE_RECORDED')
+FAIL  test_150 [another late first run, its own job still running] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [from the launch to the formal bundle through the runner] :: AssertionError: 'run the same command again' not found in '  OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)\n  OK sinfo (cpu): cpu*|up|14-00:00:00|4|mix|100/508/0/...
+FAIL  test_150 [no answer for the launch] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'LAUNCH_JOB_NOT_OVER')
+FAIL  test_150 [one other arm's first run in another pin] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'FIRST_RUN_PIN_DIFFERS')
+FAIL  test_150 [one other arm's rerun in another software environment] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'FIRST_RUN_ENV_DIFFERS')
+FAIL  test_150 [records without a job number] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'LAUNCH_JOB_NOT_OVER')
+FAIL  test_150 [the launch is over (BOOT_FAIL)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (CANCELLED)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (COMPLETED)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (DEADLINE)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (FAILED)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (NODE_FAIL)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (OUT_OF_MEMORY)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (PREEMPTED)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is over (TIMEOUT)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (True, 1, None)
+FAIL  test_150 [the launch is put back into the queue] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'LAUNCH_JOB_NOT_OVER')
+FAIL  test_150 [the launch runs (accounting)] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'LAUNCH_JOB_NOT_OVER')
+FAIL  test_150 [the other arms ran in another pin] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'FIRST_RUN_PIN_DIFFERS')
+FAIL  test_150 [the other arms ran in another software environment] :: AssertionError: Tuples differ: (False, None, 'NO_FIRST_ATTEMPT') != (False, None, 'FIRST_RUN_ENV_DIFFERS')
+FAIL  test_151 [a FAIL in the same pin: the arm as it stands] :: AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_TOOL', 'CLOSED_TECH_HOLD')
+FAIL  test_151 [a FAIL, then the fixed pin: after the work, at every stage] :: AssertionError: Tuples differ: ('3B0_R3_PASS', '3B0_R3_PASS', '3B0_R3_PASS') != ('3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD')
+FAIL  test_151 [a FAIL, then the fixed pin: before the work] :: AssertionError: Tuples differ: (True, None) != (False, 'NEW_PIN_AFTER_CLOSED_HOLD')
+FAIL  test_151 [a clean run in the same pin: the arm as it stands] :: AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_TOOL', 'CLOSED_TECH_HOLD')
+FAIL  test_151 [a clean run, then the fixed pin: after the work, at every stage] :: AssertionError: Tuples differ: ('3B0_R3_PASS', '3B0_R3_PASS', '3B0_R3_PASS') != ('3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD')
+FAIL  test_151 [a clean run, then the fixed pin: before the work] :: AssertionError: Tuples differ: (True, None) != (False, 'NEW_PIN_AFTER_CLOSED_HOLD')
+FAIL  test_151 [a non-finite load in the same pin: the arm as it stands] :: AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_TOOL', 'CLOSED_TECH_HOLD')
+FAIL  test_151 [a non-finite load, then the fixed pin: after the work, at every stage] :: AssertionError: Tuples differ: ('3B0_R3_PASS', '3B0_R3_PASS', '3B0_R3_PASS') != ('3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD')
+FAIL  test_151 [a non-finite load, then the fixed pin: before the work] :: AssertionError: Tuples differ: (True, None) != (False, 'NEW_PIN_AFTER_CLOSED_HOLD')
+FAIL  test_151 [a wall limit in the same pin: the arm as it stands] :: AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_TOOL', 'CLOSED_TECH_HOLD')
+FAIL  test_151 [a wall limit, then the fixed pin: after the work, at every stage] :: AssertionError: Tuples differ: ('3B0_R3_PASS', '3B0_R3_PASS', '3B0_R3_PASS') != ('3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD')
+FAIL  test_151 [a wall limit, then the fixed pin: before the work] :: AssertionError: Tuples differ: (True, None) != (False, 'NEW_PIN_AFTER_CLOSED_HOLD')
+FAIL  test_151 [another tool fault in the same pin: the arm as it stands] :: AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_TOOL', 'CLOSED_TECH_HOLD')
+FAIL  test_151 [another tool fault, then the fixed pin: after the work, at every stage] :: AssertionError: Tuples differ: ('3B0_R3_PASS', '3B0_R3_PASS', '3B0_R3_PASS') != ('3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD', '3B0_R3_TECH_HOLD')
+FAIL  test_151 [another tool fault, then the fixed pin: before the work] :: AssertionError: Tuples differ: (True, None) != (False, 'NEW_PIN_AFTER_CLOSED_HOLD')
+FAIL  test_152 [a second time: both old ones are kept] :: AssertionError: 2 != 0
+FAIL  test_152 [a storage error while it is written again: refused, nothing lost, then it works] :: AssertionError: 2 != 0
+FAIL  test_152 [control: this tool's summary with another verdict: the formal bundle refuses and names the way out] :: AssertionError: '--rewrite-summary' not found in 'STOP bundle content validation failed (summary_field:verdict) - use bundle-partial for recovery'
+FAIL  test_152 [control: this tool's summary with no JSON: the formal bundle refuses and names the way out] :: AssertionError: '--rewrite-summary' not found in 'STOP bundle content validation failed (summary_unreadable:JSONDecodeError) - use bundle-partial for recovery'
+FAIL  test_152 [control: this tool's summary with no hash record: the formal bundle refuses and names the way out] :: AssertionError: '--rewrite-summary' not found in 'STOP bundle content validation failed (summary_run_field_missing:code_sha256) - use bundle-partial for recovery'
+FAIL  test_152 [the runner's command: the same, and it prints no verdict] :: AssertionError: 2 != 0
+FAIL  test_152 [the summary is another tool version's, written again by the command] :: AssertionError: 2 != 0
+FAIL  test_152 [the summary is another tool version's, written again by the formal bundle] :: AssertionError: Tuples differ: (2, None) != (0, '3B0_R3_PASS')
+FAIL  test_152 [the summary is missing, written again by the command] :: AssertionError: 2 != 0
+FAIL  test_152 [the summary is missing, written again by the formal bundle] :: AssertionError: Tuples differ: (2, None) != (0, '3B0_R3_PASS')
+FAIL  test_153 [rerun] :: AssertionError: {'999123': 'TIMEOUT'} != {}
+FAIL  test_153 [status] :: AssertionError: {'999123': 'TIMEOUT'} != {}
+FAIL  test_154 [(seed="'404'")] :: AssertionError: ValueError not raised
+FAIL  test_154 [(seed='404')] :: AssertionError: ValueError not raised
+FAIL  test_154 [(seed='404')] :: AssertionError: ValueError not raised
+FAIL  test_154 [(seed='404.0')] :: AssertionError: ValueError not raised
+FAIL  test_154 [] :: AssertionError: Lists differ: [1, 1, 1, 1] != []
+# Ran 155 tests in 324.887s | FAILED (failures=153, skipped=1)
