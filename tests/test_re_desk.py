@@ -2560,37 +2560,67 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       let docRef = null;
       class N {
         constructor(t, id="") { this.tagName=t; this.id=id; this.attrs={}; if(id) this.attrs.id=id; this.children=[]; this.parentNode=null; this.textContent=""; this._ih=""; this.style={}; this.hidden=false; this.value=""; this.disabled=false; this.scrollTop=0; this.scrollLeft=0; this.scrollHeight=1600; this.listeners=new Map(); this._c=new Set(); this.classList={add:(...a)=>a.forEach(x=>this._c.add(x)),remove:(...a)=>a.forEach(x=>this._c.delete(x)),toggle:(x,f)=>{const o=f===undefined?!this._c.has(x):Boolean(f); o?this._c.add(x):this._c.delete(x); return o;},contains:x=>this._c.has(x)}; }
+        get className(){ return Array.from(this._c).join(" "); }
+        set className(v){ this.setAttribute("class", v); }
         get innerHTML(){ return this._ih; }
         set innerHTML(v){
+          const prevKids = this.children;
           this._ih=String(v); this.children=[];
-          // P2-C: 실제 중첩 컨테이너(#re-drawer-dong-tabs 등) 내부에 자식 버튼을 정확히 배치!
-          const parseBtns = (html, parent) => {
+          for (const ch of prevKids) ch.parentNode = null;
+          if (docRef && docRef.activeElement && docRef.activeElement !== docRef.body && !docRef.activeElement.isConnected) {
+            docRef.activeElement = docRef.body;
+          }
+          // P2-C + P1-04 (Round 9): 실제 중첩 컨테이너(#re-drawer-dong-tabs·#re-drawer-complex-cards 등) 내부에 자식 버튼·링크를 정확히 배치!
+          const parseBtnsAndLinks = (html, parent) => {
             for(const bm of html.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)){
               const b=new N("button");
               for(const am of bm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1],am[2]);
               b.textContent=bm[2].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
               parent.appendChild(b);
             }
+            for(const lm of html.matchAll(/<a([^>]*)>([\s\S]*?)<\/a>/g)){
+              const a=new N("a");
+              for(const am of lm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) a.setAttribute(am[1],am[2]);
+              a.textContent=lm[2].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
+              parent.appendChild(a);
+            }
           };
+          if (this.id === "re-drawer-complex-cards") {
+            for (const cm of this._ih.matchAll(/<article([^>]*data-complex-name="[^"]*"[^>]*)>([\s\S]*?)<\/article>/g)) {
+              const card = new N("article");
+              for (const am of cm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) card.setAttribute(am[1], am[2]);
+              parseBtnsAndLinks(cm[2], card);
+              this.appendChild(card);
+            }
+            return;
+          }
           const tabsM = this._ih.match(/<div([^>]*id="re-drawer-dong-tabs"[^>]*)>([\s\S]*?)<\/div>/);
           if (tabsM) {
             const dTabs = new N("div", "re-drawer-dong-tabs");
             for(const am of tabsM[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) dTabs.setAttribute(am[1], am[2]);
-            parseBtns(tabsM[2], dTabs);
+            parseBtnsAndLinks(tabsM[2], dTabs);
             this.appendChild(dTabs);
           }
           for(const dm of this._ih.matchAll(/<div([^>]*id="(re-drawer-minimap|re-drawer-complex-cards)"[^>]*)>/g)){
             if(!this.querySelector("#"+dm[2])){ const d=new N("div",dm[2]); for(const am of dm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) d.setAttribute(am[1],am[2]); this.appendChild(d); }
           }
           const stripped = tabsM ? this._ih.replace(tabsM[0], "") : this._ih;
-          parseBtns(stripped, this);
+          parseBtnsAndLinks(stripped, this);
         }
         setAttribute(k,v){ this.attrs[k]=String(v); if(k==="id") this.id=String(v); if(k==="class") this._c=new Set(String(v).split(/\s+/).filter(Boolean)); }
         getAttribute(k){ return k in this.attrs ? this.attrs[k] : null; }
         hasAttribute(k){ return k in this.attrs; }
         removeAttribute(k){ delete this.attrs[k]; }
         appendChild(c){ c.parentNode=this; this.children.push(c); return c; }
-        remove(){ if(this.parentNode) this.parentNode.children=this.parentNode.children.filter(x=>x!==this); }
+        remove(){
+          if(this.parentNode){
+            this.parentNode.children=this.parentNode.children.filter(x=>x!==this);
+            this.parentNode=null;
+          }
+          if (docRef && docRef.activeElement && docRef.activeElement !== docRef.body && !docRef.activeElement.isConnected) {
+            docRef.activeElement = docRef.body;
+          }
+        }
         focus(){ if(docRef) docRef.activeElement = this; }
         scrollIntoView(){}
         scrollBy(dx,dy){ this.scrollLeft=Math.max(0,(this.scrollLeft||0)+dx); this.scrollTop=Math.max(0,(this.scrollTop||0)+dy); }
@@ -2603,8 +2633,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
           ev.preventDefault=ev.preventDefault||(()=>{ev.defaultPrevented=true;});
           ev.stopPropagation=()=>{stopped=true;};
           ev.stopImmediatePropagation=()=>{stopped=true;};
-          let cur=this; while(cur && !stopped){ for(const f of Array.from(cur.listeners.get(t)||[])) f(ev); cur=cur.parentNode; }
-          if(!stopped && docRef){ for(const f of Array.from(docL.get(t)||[])) f(ev); }
+          const noBubble = (t === "mouseenter" || t === "mouseleave" || t === "focus" || t === "blur");
+          let cur=this; while(cur && !stopped){ for(const f of Array.from(cur.listeners.get(t)||[])) f(ev); cur=noBubble ? null : cur.parentNode; }
+          if(!stopped && !noBubble && docRef){ for(const f of Array.from(docL.get(t)||[])) f(ev); }
         }
         querySelectorAll(s){ const o=[]; const w=n=>{ for(const c of n.children){ if(matches(c,s)) o.push(c); w(c); } }; w(this); return o; }
         querySelector(s){ return this.querySelectorAll(s)[0]||null; }
@@ -2625,7 +2656,30 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         get offsetHeight(){ return this.getBoundingClientRect().height; }
       }
       const m1=(el,s)=>{ s=s.trim(); if(!s) return false; if(s.startsWith("#")) return el.id===s.slice(1); let r=s; const tm=r.match(/^([a-zA-Z0-9_-]+)/); if(tm){ if(el.tagName.toLowerCase()!==tm[1].toLowerCase()) return false; r=r.slice(tm[1].length); } for(const m of r.matchAll(/\.([a-zA-Z0-9_-]+)/g)) if(!el.classList.contains(m[1])) return false; for(const m of r.matchAll(/\[([a-zA-Z0-9_-]+)(?:="([^"]*)")?\]/g)){ if(m[2]!==undefined){ if(el.getAttribute(m[1])!==m[2]) return false; } else if(!el.hasAttribute(m[1])) return false; } return true; };
-      const matches=(el,s)=>s.split(",").some(p=>m1(el,p));
+      const splitDescSel = (part) => {
+        const toks = []; let cur = "", inQ = false;
+        for (let i = 0; i < part.length; i++) {
+          const ch = part[i];
+          if (ch === '"') { inQ = !inQ; cur += ch; }
+          else if (!inQ && /\s/.test(ch)) { if (cur) { toks.push(cur); cur = ""; } }
+          else cur += ch;
+        }
+        if (cur) toks.push(cur);
+        return toks;
+      };
+      const matchesPart = (el, part) => {
+        const toks = splitDescSel(part.trim());
+        if (!toks.length) return false;
+        if (!m1(el, toks[toks.length - 1])) return false;
+        let cur = el.parentNode;
+        for (let i = toks.length - 2; i >= 0; i--) {
+          while (cur && !m1(cur, toks[i])) cur = cur.parentNode;
+          if (!cur) return false;
+          cur = cur.parentNode;
+        }
+        return true;
+      };
+      const matches=(el,s)=>s.split(",").some(p=>matchesPart(el,p));
       const root=new N("html"), body=new N("body"); body.setAttribute("data-static-build","1"); root.appendChild(body);
       const stage=new N("div","re-map-stage"), svg=new N("svg","re-map-svg"), tip=new N("div","re-map-tooltip");
       svg.setAttribute("viewBox","0 0 1000 740"); tip.hidden=true; stage.appendChild(svg); stage.appendChild(tip);
@@ -2723,6 +2777,47 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       if (resolveDelayedGeo) resolveDelayedGeo();
       await new Promise(r=>setTimeout(r,25));
       const p104MapNoHijack = Boolean(hMapBtn && !e503Hijack.doc.getElementById("re-map-load-error") && e503Hijack.doc.activeElement === e503Hijack.si);
+
+      // P1-04 + P2-04 (Round 9): 지도 재시도 재실패 시 (a) 버튼 유지 시 버튼 재포커스, (b) 다른 입력란(#re-map-search) 이동 시 포커스 강제 탈취 0건!
+      let resolveMapRefailStay = null, mapRefailStayCalls = 0;
+      const e503RefailStay = runEnv({
+        viewW: 1366,
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          mapRefailStayCalls++;
+          if (mapRefailStayCalls === 1) return { ok: false, status: 503 };
+          await new Promise(r => { resolveMapRefailStay = r; });
+          return { ok: false, status: 503 };
+        },
+      });
+      await new Promise(r=>setTimeout(r,25));
+      const rfMapBtn1 = e503RefailStay.doc.getElementById("re-map-retry-btn");
+      if (rfMapBtn1) { rfMapBtn1.focus(); rfMapBtn1.dispatch("click"); }
+      await new Promise(r=>setTimeout(r,10));
+      e503RefailStay.doc.activeElement = e503RefailStay.doc.body;
+      if (resolveMapRefailStay) resolveMapRefailStay();
+      await new Promise(r=>setTimeout(r,25));
+      const p104MapRefailStay = Boolean(rfMapBtn1 && e503RefailStay.doc.activeElement === rfMapBtn1);
+
+      let resolveMapRefailMove = null, mapRefailMoveCalls = 0;
+      const e503RefailMove = runEnv({
+        viewW: 1366,
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          mapRefailMoveCalls++;
+          if (mapRefailMoveCalls === 1) return { ok: false, status: 503 };
+          await new Promise(r => { resolveMapRefailMove = r; });
+          return { ok: false, status: 503 };
+        },
+      });
+      await new Promise(r=>setTimeout(r,25));
+      const rfMapBtn2 = e503RefailMove.doc.getElementById("re-map-retry-btn");
+      if (rfMapBtn2) { rfMapBtn2.focus(); rfMapBtn2.dispatch("click"); }
+      await new Promise(r=>setTimeout(r,10));
+      e503RefailMove.si.focus();
+      if (resolveMapRefailMove) resolveMapRefailMove();
+      await new Promise(r=>setTimeout(r,25));
+      const p104MapRefailNoHijack = Boolean(rfMapBtn2 && e503RefailMove.doc.activeElement === e503RefailMove.si);
 
       // 2) P1-06: ALL 579/579 unique display names rank #1!
       const allNames = new Set();
@@ -2999,8 +3094,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         aeAfterSg1.getAttribute("aria-hidden") === null
       );
 
-      // P1-01 (Round 7 WCAG 1.4.13 변이 검출): 360px 용산구 느린 사선 경로(160ms/px·2400ms & 120ms/px·동작구→영등포구 3000ms) + 통로 밖 체류 전환!
-      let tipCorridorSlowDiag = false, tipCorridorMultiRegion = false, tipOutsideSwitched = false, tipWhitespacePreserved = false, mapCleanupClearedTip = false;
+      // P1-01 + P2 (Round 7+8+9 WCAG 1.4.13 변이 검출): 속도 무관 안전 통로(451ms/px·600ms/px·1000ms/px) + 스테이지 이탈 숨김 + 통로 밖 연속 이동 전환 + 단독 mapCleanup() 전수 리스너 해제!
+      let tipCorridorSlowDiag = false, tipCorridorMultiRegion = false, tipOutsideSwitched = false, tipWhitespacePreserved = false, tipWhitespaceUltraSlow = false, tipDiagUltraSlow = false, tipStageLeaveHid = false, tipAwayContinuousSwitched = false, mapCleanupClearedTip = false, mapCleanupAllListenersZero = false;
       {
         let nowMs = 1000, nextTid = 1;
         const tq = new Map();
@@ -3035,8 +3130,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
             appendChild(c){ c.parentNode=o; o.children.push(c); return c; }, remove(){ if(o.parentNode) o.parentNode.children=o.parentNode.children.filter(x=>x!==o); },
             focus(){ if(cDocRef) cDocRef.activeElement=o; }, contains(x){ let c=x; while(c){ if(c===o) return true; c=c.parentNode; } return false; }, closest(){ return null; },
             addEventListener(ev,f){ if(!o.listeners.has(ev)) o.listeners.set(ev,new Set()); o.listeners.get(ev).add(f); }, removeEventListener(ev,f){ o.listeners.get(ev)?.delete(f); },
-            dispatch(ev,e={}){ e.target=e.target||o; e.preventDefault=()=>{}; e.stopPropagation=()=>{}; let cur=o; while(cur){ for(const f of Array.from(cur.listeners.get(ev)||[])) f(e); cur=cur.parentNode; } },
-            querySelectorAll(s){ const out=[]; const w=n=>{ for(const c of n.children){ if((s.startsWith("#")&&c.id===s.slice(1))||(s.includes('data-kb="')&&c.getAttribute("data-kb")===s.match(/data-kb="([^"]+)"/)[1])||(s==="path.re-region-path"&&c.tagName==="path"&&c._c.has("re-region-path"))) out.push(c); w(c); } }; w(o); return out; },
+            dispatch(ev,e={}){ e.target=e.target||o; e.preventDefault=()=>{}; e.stopPropagation=()=>{}; const nb=(ev==="mouseenter"||ev==="mouseleave"||ev==="focus"||ev==="blur"); let cur=o; while(cur){ for(const f of Array.from(cur.listeners.get(ev)||[])) f(e); cur=nb?null:cur.parentNode; } },
+            querySelectorAll(s){ const out=[]; const w=n=>{ for(const c of n.children){ if((s.startsWith("#")&&c.id===s.slice(1))||(s.includes('data-kb="')&&c.getAttribute("data-kb")===s.match(/data-kb="([^"]+)"/)[1])||(s==="path.re-region-path"&&c.tagName==="path"&&c._c.has("re-region-path"))||(s===".re-lm-group"&&c._c.has("re-lm-group"))) out.push(c); w(c); } }; w(o); return out; },
             querySelector(s){ return o.querySelectorAll(s)[0]||null; },
             getBoundingClientRect(){ return o.id==="re-map-tooltip" ? {left:0,top:0,width:235,height:118} : {left:0,top:0,width:cStageW,height:cStageH}; },
             get offsetWidth(){ return o.getBoundingClientRect().width; }, get offsetHeight(){ return o.getBoundingClientRect().height; },
@@ -3048,9 +3143,10 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         cSvg.setAttribute("viewBox","0 0 1000 740"); cTip.hidden=true; cStage.appendChild(cSvg); cStage.appendChild(cTip); cBody.appendChild(cStage);
         const cDoc={ readyState:"complete", documentElement:cRoot, body:cBody, activeElement:cBody, getElementById:id=>cRoot.querySelector("#"+id), querySelectorAll:s=>cRoot.querySelectorAll(s), querySelector:s=>cRoot.querySelector(s), createElement:t=>cMk(t), createElementNS:(ns,t)=>cMk(t), addEventListener:(t,f)=>{if(!cDocL.has(t))cDocL.set(t,new Set());cDocL.get(t).add(f);}, removeEventListener:(t,f)=>{cDocL.get(t)?.delete(f);} };
         cDocRef = cDoc;
-        const cWin={ innerWidth:360, innerHeight:800, location:{search:""}, addEventListener:(t,f)=>{if(!cWinL.has(t))cWinL.set(t,new Set());cWinL.get(t).add(f);}, removeEventListener(){}, dispatchEvent(){}, matchMedia:()=>({matches:true,addEventListener(){}}) };
+        let cRoDisconnected = false;
+        const cWin={ innerWidth:360, innerHeight:800, location:{search:""}, addEventListener:(t,f)=>{if(!cWinL.has(t))cWinL.set(t,new Set());cWinL.get(t).add(f);}, removeEventListener:(t,f)=>{cWinL.get(t)?.delete(f);}, dispatchEvent(){}, matchMedia:()=>({matches:true,addEventListener(){}}) };
         const cFetch=async(u)=>{ if(u.includes("capital_re.json")) return {ok:true,status:200,json:async()=>geoMain}; if(u.includes("/api/re/regions.json")) return {ok:true,status:200,json:async()=>regionsIdx}; return {ok:false,status:404}; };
-        vm.runInNewContext(mapSrc, { window:cWin, document:cDoc, fetch:cFetch, console, CustomEvent:class{}, AbortController, URLSearchParams, Map, Set, Number, Math, String, Array, Object, Boolean, Error, Int32Array, Date:FakeDate, MutationObserver:class{observe(){}disconnect(){}}, ResizeObserver:class{observe(){}disconnect(){}}, setTimeout:fakeSetTimeout, clearTimeout:fakeClearTimeout });
+        vm.runInNewContext(mapSrc, { window:cWin, document:cDoc, fetch:cFetch, console, CustomEvent:class{}, AbortController, URLSearchParams, Map, Set, Number, Math, String, Array, Object, Boolean, Error, Int32Array, Date:FakeDate, MutationObserver:class{observe(){}disconnect(){}}, ResizeObserver:class{observe(){}disconnect(){ cRoDisconnected = true; }}, setTimeout:fakeSetTimeout, clearTimeout:fakeClearTimeout });
         await new Promise(r=>setTimeout(r,20));
         const ysC = cSvg.querySelector('path[data-kb="1117000000"]');
         const djC = cSvg.querySelector('path[data-kb="1159000000"]');
@@ -3096,24 +3192,96 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         cTip.dispatch("mouseleave"); djC.dispatch("mouseleave"); advanceMs(220);
         // Path D (Round 8): 김포시(4157000000) 공백 구간 통과 (48,156)->(50,171) 50ms/px — 350ms 공백 진입 후 530ms 숨김 없이 750ms 툴팁 도착 유지!
         const gpC = cSvg.querySelector('path[data-kb="4157000000"]');
-        gpC.dispatch("mouseenter", { clientX: 48, clientY: 156 });
-        cTip.style.left = "50.00px"; cTip.style.top = "171.00px";
-        // Simulate real pointer moving down across Gimpo edge (0..350ms) then empty whitespace (350..750ms) toward tooltip at top=171
-        gpC.dispatch("mouseleave", { clientX: 48, clientY: 156 });
-        advanceMs(50);
-        for (let step = 1; step <= 14; step++) {
-          cSvg.dispatch("mousemove", { clientX: 48 + (step * 2) / 15, clientY: 156 + step });
+        gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
+        gpC.dispatch("mousemove", { clientX: 48, clientY: 156 });
+        for (let step = 1; step <= 7; step++) {
           advanceMs(50);
+          gpC.dispatch("mousemove", { clientX: 48 + (step * 2) / 15, clientY: 156 + step });
         }
+        gpC.dispatch("mouseleave", { clientX: 48 + 14 / 15, clientY: 163 });
+        for (let step = 8; step <= 14; step++) {
+          advanceMs(50);
+          cSvg.dispatch("mousemove", { clientX: 48 + (step * 2) / 15, clientY: 156 + step });
+        }
+        advanceMs(50);
         cTip.dispatch("mouseenter");
         advanceMs(300);
         tipWhitespacePreserved = !cTip.hidden && cTip.innerHTML.includes("김포시");
-        // P2 (Round 8): mapCleanup() 실행 시 활성 툴팁 숨김 및 aria-describedby 원복까지 완전 초기화!
+        cTip.dispatch("mouseleave"); advanceMs(220);
+
+        // Path D-UltraSlow (Round 9 P1-01): 김포시 600ms/px & 1000ms/px(구 450ms 타이머 초과!) 공백 통과 유지!
+        tipWhitespaceUltraSlow = true;
+        for (const msPerPx of [600, 1000]) {
+          gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
+          gpC.dispatch("mousemove", { clientX: 48, clientY: 156 });
+          for (let step = 1; step <= 7; step++) {
+            advanceMs(msPerPx);
+            gpC.dispatch("mousemove", { clientX: 48 + (step * 2) / 15, clientY: 156 + step });
+          }
+          gpC.dispatch("mouseleave", { clientX: 48 + 14 / 15, clientY: 163 });
+          for (let step = 8; step <= 14; step++) {
+            advanceMs(msPerPx);
+            cSvg.dispatch("mousemove", { clientX: 48 + (step * 2) / 15, clientY: 156 + step });
+          }
+          advanceMs(msPerPx);
+          cTip.dispatch("mouseenter");
+          advanceMs(300);
+          if (cTip.hidden || !cTip.innerHTML.includes("김포시")) tipWhitespaceUltraSlow = false;
+          cTip.dispatch("mouseleave"); advanceMs(220);
+        }
+
+        // Path A-UltraSlow (Round 9 P1-01): 용산구→동작구 사선 경로 600ms/px(9000ms 총이동) 유지!
+        ysC.dispatch("mouseenter", { clientX: 158, clientY: 210 });
+        ysC.dispatch("mouseleave", { clientX: 157, clientY: 210.1 });
+        djC.dispatch("mouseenter", { clientX: 156, clientY: 210.3 });
+        for (let step = 1; step <= 14; step++) {
+          advanceMs(600);
+          djC.dispatch("mousemove", { clientX: 156 - step, clientY: 210.3 + (step * 1.7) / 14 });
+        }
+        djC.dispatch("mouseleave", { clientX: 143, clientY: 212 });
+        cTip.dispatch("mouseenter");
+        advanceMs(600);
+        tipDiagUltraSlow = !cTip.hidden && cTip.innerHTML.includes("용산구") && !cTip.innerHTML.includes("동작구");
+        cTip.dispatch("mouseleave"); advanceMs(220);
+
+        // Path E (Round 9): 공백 통로 진입 후 stage mouseleave 시 180ms 내 정상 숨김!
+        gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
+        gpC.dispatch("mousemove", { clientX: 48, clientY: 156 });
+        gpC.dispatch("mouseleave", { clientX: 48.9, clientY: 163 });
+        cStage.dispatch("mouseleave");
+        advanceMs(220);
+        tipStageLeaveHid = cTip.hidden === true;
+
+        // Path F (Round 9): 툴팁 반대 방향으로 인접 지역(18px 이내) 진입 후 연속 이동 시 타이머 기아 없이 220ms 내 전환!
+        ysC.dispatch("mouseenter", { clientX: 158, clientY: 208 });
+        ysC.dispatch("mouseleave", { clientX: 158, clientY: 206 });
+        djC.dispatch("mouseenter", { clientX: 158, clientY: 200 });
+        for (let s = 1; s <= 4; s++) {
+          advanceMs(50);
+          djC.dispatch("mousemove", { clientX: 158, clientY: 200 - s * 4 });
+        }
+        advanceMs(40);
+        tipAwayContinuousSwitched = !cTip.hidden && cTip.innerHTML.includes("동작구");
+        cTip.dispatch("mouseleave"); djC.dispatch("mouseleave"); advanceMs(220);
+
+        // P2 (Round 8+9): 단독 mapCleanup() 실행 시 활성 툴팁·aria-describedby·SVG/stage/tip/doc/win 리스너·67/67 지역 경로·랜드마크 리스너 전수 제거 및 재호버/포커스 무반응 검증!
+        gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
         const gpDescBefore = gpC.getAttribute("aria-describedby");
+        const docKeyBefore = cDocL.get("keydown")?.size || 0;
         cWin.__RE_STATE.mapCleanup();
         mapCleanupClearedTip = cTip.hidden === true && gpDescBefore === "re-map-tooltip" && gpC.getAttribute("aria-describedby") === "re-reg-desc-4157000000";
+        const allPathsC = cSvg.querySelectorAll("path.re-region-path");
+        const allLmsC = cSvg.querySelectorAll(".re-lm-group");
+        const pathEvs = ["mouseenter", "mousemove", "mouseleave", "focus", "blur", "click", "keydown"];
+        const remPathListeners = allPathsC.reduce((acc, p) => acc + pathEvs.reduce((a, ev) => a + (p.listeners.get(ev)?.size || 0), 0), 0);
+        const remLmListeners = allLmsC.reduce((acc, lg) => acc + (lg.listeners.get("click")?.size || 0) + (lg.listeners.get("keydown")?.size || 0), 0);
+        const docKeyAfter = cDocL.get("keydown")?.size || 0;
+        const remStageSvgListeners = (cSvg.listeners.get("mousemove")?.size || 0) + (cSvg.listeners.get("pointerdown")?.size || 0) + (cSvg.listeners.get("dblclick")?.size || 0) + (cSvg.listeners.get("wheel")?.size || 0) + (cStage.listeners.get("mousemove")?.size || 0) + (cStage.listeners.get("mouseleave")?.size || 0) + (cTip.listeners.get("mouseenter")?.size || 0) + (cTip.listeners.get("mouseleave")?.size || 0) + (cWinL.get("pointermove")?.size || 0) + (cWinL.get("pointerup")?.size || 0) + (cWinL.get("pointercancel")?.size || 0);
+        gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
+        gpC.dispatch("focus");
+        mapCleanupAllListenersZero = allPathsC.length === 67 && remPathListeners === 0 && remLmListeners === 0 && remStageSvgListeners === 0 && docKeyAfter === docKeyBefore - 1 && cRoDisconnected && cTip.hidden === true;
       }
-      const tipCorridorPreserved = tipCorridorSlowDiag && tipCorridorMultiRegion && tipOutsideSwitched && tipWhitespacePreserved;
+      const tipCorridorPreserved = tipCorridorSlowDiag && tipCorridorMultiRegion && tipOutsideSwitched && tipWhitespacePreserved && tipWhitespaceUltraSlow && tipDiagUltraSlow && tipStageLeaveHid && tipAwayContinuousSwitched;
 
       // P1-02 + P2-05 (Round 5+6+7): 360px 광운대역→광주시(258x172) + 32px 기본글꼴+큰글자(443px 높이) maxHeight<=418px 클램핑!
       e360.si.value = "광운대역"; e360.si.dispatch("input");
@@ -3137,10 +3305,10 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       const p205OverflowGuarded = !e360.tip.hidden && p205MaxH <= 418 && p205Top >= 6 && (p205Top + p205MaxH) <= 430 - 5.5 && p205CssScroll;
       e360.tip._tipW = 224; e360.tip._tipH = 112;
 
-      // 6) P2-09 + P2-B + P2-03 + P2-01 + P1-04(동 경계 재시도 포커스 복구): 모든 손상(면적 0 퇴화 폴리곤 포함) 비캐시 + cache:"reload" 검증!
+      // 6) P2-09 + P2-B + P2-03 + P2-01 + P1-04(동 경계 재시도 포커스 복구): 모든 손상(면적 0·십진 1e-7/1e-6·원점이동 경계 퇴화 폴리곤 포함) 비캐시 + cache:"reload" 검증!
       const p209Ok = {};
       let p104DongRetryFocus = true;
-      for (const mode of ["503", "emptyObj", "missingGu", "corruptObj", "corruptNull", "corruptCoordNull", "corruptCoordEmpty", "corruptCoordFalse", "corruptZeroArea"]) {
+      for (const mode of ["503", "emptyObj", "missingGu", "corruptObj", "corruptNull", "corruptCoordNull", "corruptCoordEmpty", "corruptCoordFalse", "corruptZeroArea", "corruptExact1e7", "corruptExact1e6", "corruptOriginShift"]) {
         let calls = 0, sawReload = false;
         const em = runEnv({
           fetch: async (u, init) => {
@@ -3156,6 +3324,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
               if (mode === "corruptCoordEmpty") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[["", 37.5], [127.03, 37.5], [127.04, 37.51]]] }] } }) };
               if (mode === "corruptCoordFalse") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[[false, 37.5], [127.03, 37.5], [127.04, 37.51]]] }] } }) };
               if (mode === "corruptZeroArea") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[[127.03, 37.5], [127.03, 37.5], [127.03, 37.5], [127.03, 37.5]]] }] } }) };
+              if (mode === "corruptExact1e7") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[[127, 37.5], [127.001, 37.5], [127.001, 37.5001], [127, 37.5001], [127, 37.5]]] }] } }) };
+              if (mode === "corruptExact1e6") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[[127, 37.5], [127.001, 37.5], [127.001, 37.501], [127, 37.501], [127, 37.5]]] }] } }) };
+              if (mode === "corruptOriginShift") return { ok: true, status: 200, json: async () => ({ by_gu: { "1168000000": [{ name: "역삼1동", polys: [[[127.013, 37.517], [127.014, 37.517], [127.014, 37.5180000005], [127.013, 37.5180000005], [127.013, 37.517]]] }] } }) };
               return { ok: true, status: 200, json: async () => ({ by_gu: { "1111000000": [{ name: "사직동", polys: [] }] } }) };
             }
             return { ok: true, status: 200, json: async () => seoulDongs };
@@ -3235,6 +3406,103 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       await new Promise(r => setTimeout(r, 25));
       const p104DongNoHijack = Boolean(dHBtn && dHClose && emDongH.doc.activeElement === dHClose);
 
+      // P1-04 (Round 9): 동 경계 재시도 대기 중 드로어 내부 교체 대상 5종(핀·확대버튼·크게보기버튼·단지선택버튼·네이버시세링크)으로 이동 후 성공 응답 시 body 이탈 0건·동일 요소 정확 복구!
+      const p104DongSubTargets = {};
+      for (const tgtKind of ["pin", "zoomBtn", "expandBtn", "cardBtn", "cardLink"]) {
+        let resSub = null, subCalls = 0;
+        const emSub = runEnv({
+          fetch: async (u) => {
+            if (!u.includes("seoul_dongs.json")) return undefined;
+            subCalls++;
+            if (subCalls === 1) return { ok: false, status: 503 };
+            await new Promise(r => { resSub = r; });
+            return { ok: true, status: 200, json: async () => seoulDongs };
+          },
+        });
+        await new Promise(r => setTimeout(r, 25));
+        await emSub.win.openReRegionDrawer("1168000000", null, null, null);
+        const rSubBtn = emSub.doc.getElementById("re-dongs-retry-btn");
+        if (rSubBtn) { rSubBtn.focus(); rSubBtn.dispatch("click"); }
+        await new Promise(r => setTimeout(r, 10));
+        const mmBefore = emSub.doc.getElementById("re-drawer-minimap");
+        const cardsBefore = emSub.doc.getElementById("re-drawer-complex-cards");
+        let movedEl = null, expectedVal = null;
+        if (tgtKind === "pin") {
+          movedEl = mmBefore.querySelector("[data-pin-complex]");
+          expectedVal = movedEl ? movedEl.getAttribute("data-pin-complex") : null;
+        } else if (tgtKind === "zoomBtn") {
+          movedEl = mmBefore.querySelector('[aria-label="동 지도 확대"]');
+          expectedVal = "동 지도 확대";
+        } else if (tgtKind === "expandBtn") {
+          movedEl = mmBefore.querySelector(".re-mm-expand-btn");
+          expectedVal = "re-mm-expand-btn";
+        } else if (tgtKind === "cardBtn") {
+          movedEl = cardsBefore.querySelector(".re-complex-pick-btn");
+          expectedVal = movedEl && movedEl.closest("[data-complex-name]") ? movedEl.closest("[data-complex-name]").getAttribute("data-complex-name") : null;
+        } else if (tgtKind === "cardLink") {
+          movedEl = cardsBefore.querySelector("a[data-ext-link]");
+          expectedVal = movedEl ? movedEl.getAttribute("href") : null;
+        }
+        if (movedEl) movedEl.focus();
+        if (resSub) resSub();
+        await new Promise(r => setTimeout(r, 25));
+        const aeAfter = emSub.doc.activeElement;
+        const mmAfter = emSub.doc.getElementById("re-drawer-minimap");
+        const cardsAfter = emSub.doc.getElementById("re-drawer-complex-cards");
+        const dongCountAfter = mmAfter ? mmAfter.querySelectorAll("path.re-dong-poly[data-admin-dong]").length : 0;
+        let matched = false;
+        if (movedEl && aeAfter && aeAfter !== movedEl && aeAfter !== emSub.doc.body && aeAfter.isConnected && dongCountAfter === 22) {
+          if (tgtKind === "pin") matched = mmAfter.contains(aeAfter) && aeAfter.getAttribute("data-pin-complex") === expectedVal;
+          else if (tgtKind === "zoomBtn") matched = mmAfter.contains(aeAfter) && aeAfter.getAttribute("aria-label") === expectedVal;
+          else if (tgtKind === "expandBtn") matched = mmAfter.contains(aeAfter) && aeAfter.classList.contains(expectedVal);
+          else if (tgtKind === "cardBtn") matched = cardsAfter.contains(aeAfter) && aeAfter.classList.contains("re-complex-pick-btn") && aeAfter.closest("[data-complex-name]")?.getAttribute("data-complex-name") === expectedVal;
+          else if (tgtKind === "cardLink") matched = cardsAfter.contains(aeAfter) && aeAfter.getAttribute("href") === expectedVal;
+        }
+        p104DongSubTargets[tgtKind] = matched;
+      }
+
+      // P1-04 + P2-04 (Round 9): 동 경계 재시도 재실패 시 버튼 유지→재포커스, 타 컨트롤(#re-drawer-close) 이동→포커스 탈취 0건!
+      let resDongRf1 = null, dRf1Calls = 0;
+      const emDongRf1 = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("seoul_dongs.json")) return undefined;
+          dRf1Calls++;
+          if (dRf1Calls === 1) return { ok: false, status: 503 };
+          await new Promise(r => { resDongRf1 = r; });
+          return { ok: false, status: 503 };
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emDongRf1.win.openReRegionDrawer("1168000000", null, null, null);
+      const dRfBtn1 = emDongRf1.doc.getElementById("re-dongs-retry-btn");
+      if (dRfBtn1) { dRfBtn1.focus(); dRfBtn1.dispatch("click"); }
+      await new Promise(r => setTimeout(r, 10));
+      emDongRf1.doc.activeElement = emDongRf1.doc.body;
+      if (resDongRf1) resDongRf1();
+      await new Promise(r => setTimeout(r, 25));
+      const p104DongRefailStay = Boolean(dRfBtn1 && !dRfBtn1.disabled && emDongRf1.doc.activeElement === dRfBtn1);
+
+      let resDongRf2 = null, dRf2Calls = 0;
+      const emDongRf2 = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("seoul_dongs.json")) return undefined;
+          dRf2Calls++;
+          if (dRf2Calls === 1) return { ok: false, status: 503 };
+          await new Promise(r => { resDongRf2 = r; });
+          return { ok: false, status: 503 };
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emDongRf2.win.openReRegionDrawer("1168000000", null, null, null);
+      const dRfBtn2 = emDongRf2.doc.getElementById("re-dongs-retry-btn");
+      const dRfClose2 = emDongRf2.doc.getElementById("re-drawer-close");
+      if (dRfBtn2) { dRfBtn2.focus(); dRfBtn2.dispatch("click"); }
+      await new Promise(r => setTimeout(r, 10));
+      if (dRfClose2) dRfClose2.focus();
+      if (resDongRf2) resDongRf2();
+      await new Promise(r => setTimeout(r, 25));
+      const p104DongRefailNoHijack = Boolean(dRfBtn2 && dRfClose2 && !dRfBtn2.disabled && emDongRf2.doc.activeElement === dRfClose2);
+
       // 7) P2-14: initial SSR click while regions.json is pending (both orders -> 1 idx, 1 det, 0 errors!)
       const p214Ok = {};
       for (const ord of ["indexFirst", "detailFirst"]) {
@@ -3296,8 +3564,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const lbImg = mk("img", "lightbox-img"); lbStage.appendChild(lbImg);
         const lbDesc = mk("div", "lightbox-desc");
         lb.appendChild(lbZoom); lb.appendChild(lbClose); lb.appendChild(lbStage); lb.appendChild(lbDesc);
-        const comicDesc = mk("details", "re-comic-transcript"); comicDesc.textContent = "현금 4억·연봉 1억·한도 5.8억·예산 9.5억 6컷 대사";
-        const comicImg = mk("img"); comicImg._c.add("zoomable-comic"); comicImg.src = "/static/kr.png"; comicImg.alt = "test alt 5.8억"; comicImg.setAttribute("aria-describedby", "re-comic-transcript");
+        const comicDesc = mk("details", "re-comic-transcript"); comicDesc.textContent = "서울 평균 16.42억·강남 20.2억↑·현금 4억·연봉 1억·변동형 한도 4억대·5년 주기형 5.8억·예산 9.5억 6컷 대사";
+        const comicImg = mk("img"); comicImg._c.add("zoomable-comic"); comicImg.src = "/static/kr.png"; comicImg.alt = "한강뷰 꿈꾸다 DSR 3단계 — 강남 20.2억↑·변동형 4억대·5년 주기형 5.8억·예산 9.5억"; comicImg.setAttribute("aria-describedby", "re-comic-transcript");
         lbBody.appendChild(comicImg); lbBody.appendChild(comicDesc); lbBody.appendChild(lb);
         const lbDoc = {
           readyState: "complete", documentElement: lbRoot, body: lbBody, activeElement: lbBody,
@@ -3324,7 +3592,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const w1728 = parseInt(lbImg.style.width, 10);
         lbZoomOk = (w832 > 1040 && w1728 >= 1728 && lblAfter === "화면 맞춤" && lbZoom.getAttribute("aria-label") === null);
         fireDocKey("ArrowDown"); fireDocKey("PageDown");
-        lbScrollOk = lbStage.scrollTop >= 440 && lbImg.getAttribute("aria-describedby") === "lightbox-desc" && lbDesc.textContent.includes("5.8억");
+        lbScrollOk = lbStage.scrollTop >= 440 && lbImg.getAttribute("aria-describedby") === "lightbox-desc" && lbImg.alt.includes("4억대") && lbImg.alt.includes("강남 20.2억") && lbImg.alt.includes("5.8억") && lbDesc.textContent.includes("4억대") && lbDesc.textContent.includes("강남 20.2억") && lbDesc.textContent.includes("5.8억");
         fireDocKey("Escape");
         lbEscOk = lb.hidden && lbDoc.activeElement === comicImg && lbImg.getAttribute("aria-describedby") === null;
       }
@@ -3510,7 +3778,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
             localStorage: { getItem(){ return null; }, setItem(){} }, URLSearchParams, CustomEvent: class {},
             setTimeout, clearTimeout, Array, Object, Number, String, Math, Boolean, Set, Map, Date,
           });
-          return { rDoc, rById, rTbody, rMatch, rWin };
+          return { rDoc, rById, rTbody, rMatch, rWin, fireLoaded: (ok) => (rWinL.get("re-regions-loaded") || []).forEach(f => f({ detail: { ok } })) };
         };
         const rd1 = mkRetryDesk();
         const scrRb = rd1.rById["re-scr-retry"];
@@ -3520,44 +3788,73 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const simRb = rd2.rById["sim-match-retry"];
         if (simRb) { simRb.focus(); simRb.dispatch("click"); }
         const simRetryFocusOk = Boolean(simRb && rd2.rDoc.activeElement && rd2.rDoc.activeElement !== simRb && (rd2.rMatch.contains(rd2.rDoc.activeElement) || rd2.rDoc.activeElement === rd2.rById["sim-apply-map"]));
-        // P1-04 (Round 8 WCAG 3.2.2): 비동기 응답 대기 중 다른 입력란(#re-f-q '서' 입력 / #sim-cash 입력) 이동 시 포커스 탈취 0건!
-        const mkAsyncRetryDesk = () => {
-          const a = mkRetryDesk();
-          let finishFn = null;
-          a.rWin.retryLoadReRegions = () => { finishFn = () => { a.rWin.__RE_STATE.regionsError = false; a.rWin.__RE_STATE.regionsReady = true; a.rWin.__RE_STATE.regionsList = regionsIdx.items; }; };
-          return { ...a, finish: (ok) => { if (ok && finishFn) finishFn(); } };
-        };
+        // P1-04 (Round 8+9 WCAG 3.2.2): 비동기 응답 대기 중 다른 입력란(#re-f-q '서' 입력 / #sim-cash 입력) 이동 시 성공·재실패 모두 포커스 탈취 0건 + 버튼 유지 재실패 시 버튼 재포커스!
         const rdH1 = mkRetryDesk();
-        let pendingScr = null;
-        rdH1.rWin.retryLoadReRegions = () => { pendingScr = () => { rdH1.rWin.__RE_STATE.regionsError = false; rdH1.rWin.__RE_STATE.regionsReady = true; rdH1.rWin.__RE_STATE.regionsList = regionsIdx.items; }; };
+        rdH1.rWin.retryLoadReRegions = () => {};
         const sRbH = rdH1.rById["re-scr-retry"];
         if (sRbH) { sRbH.focus(); sRbH.dispatch("click"); }
-        // 응답 대기 중 검색창에 '서' 입력!
         rdH1.rById["re-f-q"].focus();
         rdH1.rById["re-f-q"].value = "서";
         rdH1.rById["re-f-q"].dispatch("input");
         const scrNoHijackOnInput = rdH1.rDoc.activeElement === rdH1.rById["re-f-q"];
-        if (pendingScr) pendingScr();
-        rdH1.rById["re-f-q"].dispatch("input");
+        rdH1.rWin.__RE_STATE.regionsError = false;
+        rdH1.rWin.__RE_STATE.regionsReady = true;
+        rdH1.rWin.__RE_STATE.regionsList = regionsIdx.items;
+        rdH1.fireLoaded(true);
         const scrNoHijackAfterResolve = rdH1.rDoc.activeElement === rdH1.rById["re-f-q"];
+
         const rdH2 = mkRetryDesk();
-        let pendingSim = null;
-        rdH2.rWin.retryLoadReRegions = () => { pendingSim = () => { rdH2.rWin.__RE_STATE.regionsError = false; rdH2.rWin.__RE_STATE.regionsReady = true; rdH2.rWin.__RE_STATE.regionsList = regionsIdx.items; }; };
+        rdH2.rWin.retryLoadReRegions = () => {};
         const simRbH = rdH2.rById["sim-match-retry"];
         if (simRbH) { simRbH.focus(); simRbH.dispatch("click"); }
         rdH2.rById["sim-cash"].focus();
         rdH2.rById["sim-cash"].value = "5.0";
         rdH2.rById["sim-cash"].dispatch("input");
         const simNoHijackOnInput = rdH2.rDoc.activeElement === rdH2.rById["sim-cash"];
-        if (pendingSim) pendingSim();
-        rdH2.rById["sim-cash"].dispatch("input");
+        rdH2.rWin.__RE_STATE.regionsError = false;
+        rdH2.rWin.__RE_STATE.regionsReady = true;
+        rdH2.rWin.__RE_STATE.regionsList = regionsIdx.items;
+        rdH2.fireLoaded(true);
         const simNoHijackAfterResolve = rdH2.rDoc.activeElement === rdH2.rById["sim-cash"];
 
-        return { n01Ok: mob360 && mob640 && desk641 && desk1366 && all6SortMigrated && all7AdvMigrated && moreMigratedOnDesktop && resetMigratedToQ, all67HaveReg, scrRetryFocusOk, simRetryFocusOk, p104DeskNoHijack: scrNoHijackOnInput && scrNoHijackAfterResolve && simNoHijackOnInput && simNoHijackAfterResolve };
+        // 재실패(regionsError: true) 테스트: (a) 버튼 유지 시 새 재시도 버튼 재포커스, (b) 다른 입력란 이동 시 탈취 0건!
+        const rdRfScrStay = mkRetryDesk();
+        rdRfScrStay.rWin.retryLoadReRegions = () => {};
+        const sRf1 = rdRfScrStay.rById["re-scr-retry"];
+        if (sRf1) { sRf1.focus(); sRf1.dispatch("click"); }
+        rdRfScrStay.rDoc.activeElement = rdRfScrStay.rDoc.body;
+        rdRfScrStay.fireLoaded(false);
+        const scrRefailStayOk = Boolean(sRf1 && rdRfScrStay.rById["re-scr-retry"] && rdRfScrStay.rDoc.activeElement === rdRfScrStay.rById["re-scr-retry"]);
+
+        const rdRfScrMove = mkRetryDesk();
+        rdRfScrMove.rWin.retryLoadReRegions = () => {};
+        const sRf2 = rdRfScrMove.rById["re-scr-retry"];
+        if (sRf2) { sRf2.focus(); sRf2.dispatch("click"); }
+        rdRfScrMove.rById["re-f-q"].focus();
+        rdRfScrMove.fireLoaded(false);
+        const scrRefailNoHijack = Boolean(sRf2 && rdRfScrMove.rDoc.activeElement === rdRfScrMove.rById["re-f-q"]);
+
+        const rdRfSimStay = mkRetryDesk();
+        rdRfSimStay.rWin.retryLoadReRegions = () => {};
+        const simRf1 = rdRfSimStay.rById["sim-match-retry"];
+        if (simRf1) { simRf1.focus(); simRf1.dispatch("click"); }
+        rdRfSimStay.rDoc.activeElement = rdRfSimStay.rDoc.body;
+        rdRfSimStay.fireLoaded(false);
+        const simRefailStayOk = Boolean(simRf1 && rdRfSimStay.rById["sim-match-retry"] && rdRfSimStay.rDoc.activeElement === rdRfSimStay.rById["sim-match-retry"]);
+
+        const rdRfSimMove = mkRetryDesk();
+        rdRfSimMove.rWin.retryLoadReRegions = () => {};
+        const simRf2 = rdRfSimMove.rById["sim-match-retry"];
+        if (simRf2) { simRf2.focus(); simRf2.dispatch("click"); }
+        rdRfSimMove.rById["sim-cash"].focus();
+        rdRfSimMove.fireLoaded(false);
+        const simRefailNoHijack = Boolean(simRf2 && rdRfSimMove.rDoc.activeElement === rdRfSimMove.rById["sim-cash"]);
+
+        return { n01Ok: mob360 && mob640 && desk641 && desk1366 && all6SortMigrated && all7AdvMigrated && moreMigratedOnDesktop && resetMigratedToQ, all67HaveReg, scrRetryFocusOk, simRetryFocusOk, p104DeskNoHijack: scrNoHijackOnInput && scrNoHijackAfterResolve && simNoHijackOnInput && simNoHijackAfterResolve, p104DeskRefailOk: scrRefailStayOk && scrRefailNoHijack && simRefailStayOk && simRefailNoHijack };
       })();
 
       console.log(JSON.stringify({
-        initCounts, retryCounts, p104MapRetryFocus, p104MapNoHijack, p104DongNoHijack, mapCleanupClearedTip,
+        initCounts, retryCounts, p104MapRetryFocus, p104MapNoHijack, p104MapRefailStay, p104MapRefailNoHijack, p104DongNoHijack, p104DongSubTargets, p104DongRefailStay, p104DongRefailNoHijack, mapCleanupClearedTip, mapCleanupAllListenersZero,
         totalUniqueNames: allNames.size, exact579Ok,
         danglingAfterZzzz, imeBlocked,
         mainPanBtnMoved, tipShownHover, tipStationaryOnMove, tipPersistedOnTipHover, tipDismissedEsc, tipShownFocus, tipKeptWhileFocused, tipReclampedOnResize, tipReclampedOnFont, tipCorridorPreserved, tipClampedInStage360, p205OverflowGuarded, all67Described, tipHasRole, tipDescribedActive, tipDescribedRestored,
@@ -3566,7 +3863,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         mmArrowMoved, mmPanBtnMoved, p2dOk, p101FocusVisible, p104DongRetryFocus,
         p209Ok, p201MixedClean, p214Ok,
         lbTabOk, lbScrollOk, lbZoomOk, lbEscOk,
-        n01Ok: scrRowsHtml.n01Ok, n04All67Ok: scrRowsHtml.all67HaveReg, p104ScrRetryFocus: scrRowsHtml.scrRetryFocusOk, p104SimRetryFocus: scrRowsHtml.simRetryFocusOk, p104DeskNoHijack: scrRowsHtml.p104DeskNoHijack,
+        n01Ok: scrRowsHtml.n01Ok, n04All67Ok: scrRowsHtml.all67HaveReg, p104ScrRetryFocus: scrRowsHtml.scrRetryFocusOk, p104SimRetryFocus: scrRowsHtml.simRetryFocusOk, p104DeskNoHijack: scrRowsHtml.p104DeskNoHijack, p104DeskRefailOk: scrRowsHtml.p104DeskRefailOk,
       }));
     })();
     """
@@ -3578,7 +3875,17 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert res["p104MapRetryFocus"] is True and res["p104DongRetryFocus"] is True
     assert res["p104ScrRetryFocus"] is True and res["p104SimRetryFocus"] is True
     assert res["p104MapNoHijack"] is True and res["p104DongNoHijack"] is True and res["p104DeskNoHijack"] is True
-    assert res["mapCleanupClearedTip"] is True
+    assert res["p104MapRefailStay"] is True and res["p104MapRefailNoHijack"] is True
+    assert res["p104DongRefailStay"] is True and res["p104DongRefailNoHijack"] is True
+    assert res["p104DeskRefailOk"] is True
+    assert res["p104DongSubTargets"] == {
+        "pin": True,
+        "zoomBtn": True,
+        "expandBtn": True,
+        "cardBtn": True,
+        "cardLink": True,
+    }
+    assert res["mapCleanupClearedTip"] is True and res["mapCleanupAllListenersZero"] is True
     assert res["totalUniqueNames"] == 579 and res["exact579Ok"] == 579
     assert res["danglingAfterZzzz"] is None
     assert res["imeBlocked"] is True
@@ -3618,19 +3925,38 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         "corruptCoordEmpty": True,
         "corruptCoordFalse": True,
         "corruptZeroArea": True,
+        "corruptExact1e7": True,
+        "corruptExact1e6": True,
+        "corruptOriginShift": True,
     }
     assert res["p214Ok"] == {"indexFirst": True, "detailFirst": True}
     assert res["lbTabOk"] is True and res["lbScrollOk"] is True and res["lbZoomOk"] is True and res["lbEscOk"] is True
     assert res["n01Ok"] is True and res["n04All67Ok"] is True
 
-    # Round 8 (WCAG 1.1.1 & 320px layout): /re/comic/2026-12-21/ 6컷 웹툰 동등 대체 텍스트(alt + #re-comic-transcript) 및 320px 무넘침 grid 확인!
+    # Round 8+9 (WCAG 1.1.1 & 320px layout): /re/comic/2026-12-21/ 본문 <img alt="..."> 및 #re-comic-transcript 각각 독립 검증(alt 삭제 변이 즉시 차단)!
+    import html as _html
     client = web_app.app.test_client()
     r_c21 = client.get("/re/comic/2026-12-21/")
     assert r_c21.status_code == 200
     c21_html = r_c21.get_data(as_text=True)
-    assert 'aria-describedby="re-comic-transcript"' in c21_html
-    assert 'id="re-comic-transcript"' in c21_html
+    img_m = re.search(r'<img\b[^>]*class="comic-sheet-img"[^>]*>', c21_html)
+    assert img_m is not None, "6컷 만화 <img> 태그 누락"
+    img_tag = img_m.group(0)
+    assert 'aria-describedby="re-comic-transcript"' in img_tag
+    alt_m = re.search(r'\balt="([^"]*)"', img_tag)
+    assert alt_m is not None, "6컷 만화 <img> alt 속성 누락"
+    img_alt = _html.unescape(alt_m.group(1))
+    tr_m = re.search(r'<details\b[^>]*id="re-comic-transcript"[^>]*>([\s\S]*?)</details>', c21_html)
+    assert tr_m is not None, "#re-comic-transcript 누락"
+    transcript_txt = _html.unescape(tr_m.group(1))
     assert 'id="lightbox-desc"' in c21_html
-    for kw in ("현금 4억", "연봉 1억", "5.8억", "9.5억"):
-        assert kw in c21_html, f"6컷 만화 동등 대체 텍스트에 핵심 수치 누락: {kw}"
+    for kw in ("4억대", "강남 20.2억", "16.42억", "COFIX 3.74%", "기준금리 3.25%", "현금 4억", "연봉 1억", "5.8억", "9.5억", "노원", "도봉", "김포", "파주", "지하철 20분"):
+        assert kw in img_alt, f"6컷 만화 본문 img[alt]에 핵심 내용 누락: {kw}"
+        assert kw in transcript_txt, f"6컷 만화 #re-comic-transcript에 핵심 내용 누락: {kw}"
     assert "minmax(320px" not in c21_html and "minmax(min(320px,100%),1fr)" in c21_html
+    r_guide = client.get("/re/guide")
+    assert r_guide.status_code == 200
+    guide_html = r_guide.get_data(as_text=True)
+    assert "minmax(290px" not in guide_html and "minmax(min(290px,100%),1fr)" in guide_html
+    app_css = (ROOT / "webapp" / "static" / "css" / "app.css").read_text(encoding="utf-8")
+    assert "minmax(300px" not in app_css and "minmax(min(300px, 100%), 1fr)" in app_css

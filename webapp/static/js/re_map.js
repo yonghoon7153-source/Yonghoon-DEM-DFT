@@ -1846,7 +1846,7 @@
         let area2 = 0;
         for (let pi = 0; pi < ring.length; pi++) {
           const pt = ring[pi];
-          // P2-03 + P2-01 (Round 8): 순수 유한 number + 한반도 좌표 범위 + 원점 이동 외적 면적(>1e-7 deg², 부동소수점 오차·미세 퇴화 폴리곤 완전 차단)!
+          // P2-03 + P2-01 (Round 9): 순수 유한 number + 한반도 좌표 범위 + 원점 이동 외적 면적(>1e-6 deg², 십진 경계 오차·미세 퇴화 폴리곤 완전 차단)!
           if (
             !Array.isArray(pt) ||
             pt.length < 2 ||
@@ -1866,7 +1866,7 @@
             area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
           }
         }
-        if (Math.abs(area2) * 0.5 <= 1e-7) {
+        if (Math.abs(area2) * 0.5 <= 1e-6 * (1 + 1e-6)) {
           return false;
         }
       }
@@ -3412,6 +3412,37 @@
   function selectDongInDrawer(detail, seoulDongPolys, dongName, complexName, scrollToCard, focusTarget) {
     state.selectedDongName = dongName;
     state.selectedComplexName = complexName || null;
+    // P1-04 (Round 9): focusTarget 미지정 갱신(예: 동 경계 재시도 완료) 시 교체 대상(mmBox·cardsBox) 내부의 활성 포커스(핀·확대버튼·단지버튼·시세링크)를 자동 보존!
+    let resolvedTarget = focusTarget || null;
+    if (!resolvedTarget && typeof document !== "undefined" && document.activeElement) {
+      const aePrev = document.activeElement;
+      const prevMm = document.getElementById("re-drawer-minimap");
+      const prevCards = document.getElementById("re-drawer-complex-cards");
+      if (prevMm && (aePrev === prevMm || (typeof prevMm.contains === "function" && prevMm.contains(aePrev)))) {
+        const pinNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-pin-complex") : null;
+        const dongNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-admin-dong") : null;
+        const ariaNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("aria-label") : null;
+        if (pinNm) resolvedTarget = { type: "pin", name: pinNm };
+        else if (dongNm) resolvedTarget = { type: "dongPoly", name: dongNm };
+        else if (ariaNm) resolvedTarget = { type: "mmBtn", ariaLabel: ariaNm };
+        else if (aePrev.classList && aePrev.classList.contains("re-mm-expand-btn")) resolvedTarget = { type: "mmExpand" };
+        else resolvedTarget = { type: "mmBox" };
+      } else if (prevCards && (aePrev === prevCards || (typeof prevCards.contains === "function" && prevCards.contains(aePrev)))) {
+        const cardEl = typeof aePrev.closest === "function" ? aePrev.closest("[data-complex-name]") : null;
+        const cName = cardEl ? cardEl.getAttribute("data-complex-name") : null;
+        const href = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("href") : null;
+        const isExt = Boolean(href || (typeof aePrev.hasAttribute === "function" && aePrev.hasAttribute("data-ext-link")));
+        if (cName && isExt) {
+          const links = cardEl && typeof cardEl.querySelectorAll === "function"
+            ? Array.from(cardEl.querySelectorAll("a[data-ext-link], a[href]"))
+            : [];
+          const linkIdx = links.indexOf(aePrev);
+          resolvedTarget = { type: "cardLink", name: cName, href: href || "", index: linkIdx >= 0 ? linkIdx : 0 };
+        } else if (cName) {
+          resolvedTarget = { type: "card", name: cName };
+        }
+      }
+    }
     const tabsBox = document.getElementById("re-drawer-dong-tabs");
     if (tabsBox) {
       tabsBox.querySelectorAll(".re-dong-tab").forEach((btn) => {
@@ -3426,8 +3457,8 @@
     const cardsBox = document.getElementById("re-drawer-complex-cards");
     if (cardsBox) renderDongComplexCards(cardsBox, detail, seoulDongPolys, dongName, complexName, Boolean(scrollToCard));
 
-    // P1-10 + P1-01 (WCAG 2.4.11): DOM 갱신 직후 가시성(tabindex!=" -1" & aria-hidden!="true")을 확인해 비가시 요소 복귀 원천 차단!
-    if (focusTarget) {
+    // P1-10 + P1-01 + P1-04 (WCAG 2.4.11): DOM 갱신 직후 가시성을 확인해 비가시 요소 복귀·body 이탈 모두 원천 차단!
+    if (resolvedTarget) {
       const cssEsc = (s) => (typeof CSS !== "undefined" && typeof CSS.escape === "function"
         ? CSS.escape(String(s))
         : String(s).replace(/["\\]/g, "\\$&"));
@@ -3441,14 +3472,28 @@
         return true;
       };
       let restoreEl = null;
-      if (focusTarget.type === "pin" && mmBox && focusTarget.name) {
-        restoreEl = mmBox.querySelector(`[data-pin-complex="${cssEsc(focusTarget.name)}"]`);
-      } else if (focusTarget.type === "card" && cardsBox && focusTarget.name) {
-        restoreEl = cardsBox.querySelector(`[data-complex-name="${cssEsc(focusTarget.name)}"] .re-complex-pick-btn`);
-      } else if (focusTarget.type === "dongPoly" && mmBox && focusTarget.name) {
-        restoreEl = mmBox.querySelector(`[data-admin-dong="${cssEsc(focusTarget.name)}"]`);
-      } else if (focusTarget.type === "dongTab" && tabsBox) {
-        restoreEl = tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(focusTarget.name || "")}"]`);
+      if (resolvedTarget.type === "pin" && mmBox && resolvedTarget.name) {
+        restoreEl = mmBox.querySelector(`[data-pin-complex="${cssEsc(resolvedTarget.name)}"]`);
+      } else if (resolvedTarget.type === "card" && cardsBox && resolvedTarget.name) {
+        restoreEl = cardsBox.querySelector(`[data-complex-name="${cssEsc(resolvedTarget.name)}"] .re-complex-pick-btn`);
+      } else if (resolvedTarget.type === "cardLink" && cardsBox && resolvedTarget.name) {
+        const cardNode = cardsBox.querySelector(`[data-complex-name="${cssEsc(resolvedTarget.name)}"]`);
+        if (cardNode) {
+          const links = Array.from(cardNode.querySelectorAll("a[data-ext-link], a[href]"));
+          restoreEl = (resolvedTarget.href ? links.find((a) => a.getAttribute("href") === resolvedTarget.href) : null)
+            || links[resolvedTarget.index || 0]
+            || cardNode.querySelector(".re-complex-pick-btn");
+        }
+      } else if (resolvedTarget.type === "mmBtn" && mmBox && resolvedTarget.ariaLabel) {
+        restoreEl = mmBox.querySelector(`[aria-label="${cssEsc(resolvedTarget.ariaLabel)}"]`);
+      } else if (resolvedTarget.type === "mmExpand" && mmBox) {
+        restoreEl = mmBox.querySelector(".re-mm-expand-btn");
+      } else if (resolvedTarget.type === "mmBox" && mmBox) {
+        restoreEl = mmBox;
+      } else if (resolvedTarget.type === "dongPoly" && mmBox && resolvedTarget.name) {
+        restoreEl = mmBox.querySelector(`[data-admin-dong="${cssEsc(resolvedTarget.name)}"]`);
+      } else if (resolvedTarget.type === "dongTab" && tabsBox) {
+        restoreEl = tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(resolvedTarget.name || "")}"]`);
       }
       if (!isVisibleFocusable(restoreEl) && cardsBox && complexName) {
         restoreEl = cardsBox.querySelector(`[data-complex-name="${cssEsc(complexName)}"] .re-complex-pick-btn`);
@@ -4349,7 +4394,18 @@
     state.syncActiveTooltip = syncActiveTooltip;
     state.hideActiveTooltip = hideTipImmediate;
     const onTipEnter = () => { tipHoverPopup = true; cancelTipHide(); cancelTipSwitch(); };
-    const onTipLeave = () => { tipHoverPopup = false; scheduleTipHide(); };
+    const onTipLeave = (ev) => {
+      if (ev && ev.target && ev.target !== tooltip) return;
+      tipHoverPopup = false;
+      tipLastDistToBox = 0;
+      scheduleTipHide(180);
+    };
+    const onStageMouseLeave = (ev) => {
+      if (ev && ev.target && ev.target !== stage) return;
+      tipHoverRegionKb = null;
+      cancelTipSwitch();
+      if (!tipHoverPopup) scheduleTipHide(180);
+    };
     const onStageTipMove = (ev) => {
       if (!ev || ev.__reTipMoveHandled) return;
       ev.__reTipMoveHandled = true;
@@ -4360,26 +4416,34 @@
       const ry = ev.clientY - rect.top;
       const inCorr = isInTooltipCorridor(rx, ry);
       const curDist = distToTipBox(rx, ry);
+      if (tipHoverRegionKb && tipHoverRegionKb === tipShownKb) {
+        tipLastDistToBox = curDist;
+        return;
+      }
       if (tipPendingSwitchKb) {
         if (inCorr && curDist <= tipLastDistToBox + 3) {
           if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
+          // P1-01 (Round 9): 통로 내부에서 툴팁 방향으로 이동하는 동안 전환·숨김 타이머 의존성 완전 제거(속도 무관)!
           cancelTipHide();
-          // P1-01 (Round 7+8): 통로 내부에서 툴팁을 향해 이동하는 동안 시간 상한 없이 전환 타이머 발화 차단!
-          scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 450);
+          if (tipSwitchTimer) {
+            clearTimeout(tipSwitchTimer);
+            tipSwitchTimer = null;
+          }
+          tipPendingSwitchPt = [ev.clientX, ev.clientY];
         } else {
           tipPendingSwitchPt = [ev.clientX, ev.clientY];
-          if (!inCorr) {
+          if (!tipSwitchTimer) {
             scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 180);
           }
         }
         return;
       }
-      // P1-01 (Round 8): 인접 지역이 없는 지도 공백 구간(예: 김포시 외곽)을 지나 툴팁으로 이동하는 동안에도 180ms 조기 숨김 차단!
+      // P1-01 (Round 9): 인접 지역이 없는 지도 공백 구간(예: 김포시 외곽) 통로 내부에서도 타이머 없이 유지(451ms/px·1000ms/px 무관)!
       if (!tipHoverRegionKb && tipShownByHover) {
         if (inCorr && curDist <= tipLastDistToBox + 3) {
           if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
-          scheduleTipHide(450);
-        } else if (!inCorr && tipHideTimer) {
+          cancelTipHide();
+        } else if (!tipHideTimer) {
           scheduleTipHide(180);
         }
       }
@@ -4395,9 +4459,13 @@
     }
     if (stage) {
       stage.addEventListener("mousemove", onStageTipMove);
+      stage.addEventListener("mouseleave", onStageMouseLeave);
     }
     svg.addEventListener("mousemove", onStageTipMove);
     document.addEventListener("keydown", onDocTipEsc);
+
+    const regionPathCleanups = [];
+    const landmarkCleanups = [];
 
     sortedRegions.forEach((r) => {
       const regData = state.regionsByCode[r.kb_code];
@@ -4427,27 +4495,36 @@
         "aria-describedby": descId,
       });
       p.appendChild(svgEl("desc", { id: descId }, regionSummaryDesc(r, regData)));
-      p.addEventListener("mouseenter", (ev) => {
+      const onPathEnter = (ev) => {
         tipHoverRegionKb = r.kb_code;
         const pt = ev && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY) ? [ev.clientX, ev.clientY] : null;
         if (tooltip && !tooltip.hidden && tipShownKb && tipShownKb !== r.kb_code) {
           if (tipHoverPopup) return;
           let inCorr = false;
+          let towardTip = false;
           if (pt && stage) {
             const rect = stage.getBoundingClientRect();
             const rx = pt[0] - rect.left;
             const ry = pt[1] - rect.top;
             inCorr = isInTooltipCorridor(rx, ry);
-            if (inCorr) {
-              const d0 = distToTipBox(rx, ry);
-              if (!Number.isFinite(tipLastDistToBox) || d0 < tipLastDistToBox) {
-                tipLastDistToBox = d0;
-              }
+            const d0 = distToTipBox(rx, ry);
+            towardTip = Boolean(inCorr && (!Number.isFinite(tipLastDistToBox) || d0 <= tipLastDistToBox + 1));
+            if (towardTip && (!Number.isFinite(tipLastDistToBox) || d0 < tipLastDistToBox)) {
+              tipLastDistToBox = d0;
             }
           }
-          if (tipShownByHover || inCorr) {
+          if (tipShownByHover || towardTip) {
             cancelTipHide();
-            scheduleTipSwitch(r.kb_code, pt, inCorr ? 450 : 180);
+            if (towardTip) {
+              if (tipSwitchTimer) {
+                clearTimeout(tipSwitchTimer);
+                tipSwitchTimer = null;
+              }
+              tipPendingSwitchKb = r.kb_code;
+              tipPendingSwitchPt = pt;
+            } else {
+              scheduleTipSwitch(r.kb_code, pt, 180);
+            }
             return;
           }
         }
@@ -4457,34 +4534,50 @@
         } else {
           cancelTipHide();
         }
-      });
-      p.addEventListener("mousemove", onStageTipMove);
-      p.addEventListener("mouseleave", (ev) => {
+      };
+      const onPathLeave = (ev) => {
         if (tipHoverRegionKb === r.kb_code) tipHoverRegionKb = null;
         if (tipPendingSwitchKb === r.kb_code) cancelTipSwitch();
-        if (tipShownKb === r.kb_code && stage && ev && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY)) {
+        let leaveInCorr = false;
+        if (stage && ev && Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY)) {
           const rect = stage.getBoundingClientRect();
-          tipOriginPt = [ev.clientX - rect.left, ev.clientY - rect.top];
-          tipLastDistToBox = distToTipBox(tipOriginPt[0], tipOriginPt[1]);
+          const rx = ev.clientX - rect.left;
+          const ry = ev.clientY - rect.top;
+          if (tipShownKb === r.kb_code) {
+            const prevDist = tipLastDistToBox;
+            const nextDist = distToTipBox(rx, ry);
+            tipOriginPt = [rx, ry];
+            tipLastDistToBox = nextDist;
+            const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== r.kb_code);
+            const movedCloser = Number.isFinite(prevDist) && nextDist < prevDist - 0.5;
+            const notMovingAway = !Number.isFinite(prevDist) || nextDist <= prevDist + 3;
+            leaveInCorr = Boolean(tipShownByHover && isInTooltipCorridor(rx, ry) && notMovingAway && (!hasOtherFocus || movedCloser));
+          } else if (tipShownByHover && tipBoxRel) {
+            leaveInCorr = Boolean(isInTooltipCorridor(rx, ry) && distToTipBox(rx, ry) <= tipLastDistToBox + 1);
+          }
         }
-        scheduleTipHide();
-      });
-      p.addEventListener("focus", () => {
+        if (leaveInCorr) {
+          cancelTipHide();
+        } else {
+          scheduleTipHide(180);
+        }
+      };
+      const onPathFocus = () => {
         cancelTipSwitch();
         tipFocusRegionKb = r.kb_code;
         showTipForRegion(r.kb_code, null, false);
-      });
-      p.addEventListener("blur", () => {
+      };
+      const onPathBlur = () => {
         if (tipFocusRegionKb === r.kb_code) tipFocusRegionKb = null;
-        scheduleTipHide();
-      });
-      p.addEventListener("click", (ev) => {
+        scheduleTipHide(180);
+      };
+      const onPathClick = (ev) => {
         if (svg.getAttribute("data-dragging") === "1") return;
         ev.stopPropagation();
         hideTipImmediate();
         openRegionDrawer(r.kb_code, null, null, p);
-      });
-      p.addEventListener("keydown", (ev) => {
+      };
+      const onPathKeydown = (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
           hideTipImmediate();
@@ -4492,6 +4585,22 @@
         } else if (ev.key === "Escape") {
           hideTipImmediate();
         }
+      };
+      p.addEventListener("mouseenter", onPathEnter);
+      p.addEventListener("mousemove", onStageTipMove);
+      p.addEventListener("mouseleave", onPathLeave);
+      p.addEventListener("focus", onPathFocus);
+      p.addEventListener("blur", onPathBlur);
+      p.addEventListener("click", onPathClick);
+      p.addEventListener("keydown", onPathKeydown);
+      regionPathCleanups.push(() => {
+        p.removeEventListener("mouseenter", onPathEnter);
+        p.removeEventListener("mousemove", onStageTipMove);
+        p.removeEventListener("mouseleave", onPathLeave);
+        p.removeEventListener("focus", onPathFocus);
+        p.removeEventListener("blur", onPathBlur);
+        p.removeEventListener("click", onPathClick);
+        p.removeEventListener("keydown", onPathKeydown);
       });
       gRegions.appendChild(p);
 
@@ -4628,8 +4737,13 @@
         if (ev && ev.stopPropagation) ev.stopPropagation();
         if (lm.kb) openRegionDrawer(lm.kb, null, null, lg);
       };
+      const onLmKeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPickLm(ev); } };
       lg.addEventListener("click", onPickLm);
-      lg.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPickLm(ev); } });
+      lg.addEventListener("keydown", onLmKeydown);
+      landmarkCleanups.push(() => {
+        lg.removeEventListener("click", onPickLm);
+        lg.removeEventListener("keydown", onLmKeydown);
+      });
       gLandmarks.appendChild(lg);
     });
 
@@ -4796,16 +4910,23 @@
     state.mapCleanup = () => {
       if (dragResetTimer) clearTimeout(dragResetTimer);
       if (wheelHintTimer) clearTimeout(wheelHintTimer);
-      // P2 (Round 8): 강제 재렌더링·정리 시 활성 툴팁 숨김 및 aria-describedby 원복까지 완전 초기화!
+      // P2 (Round 8+9): 단독 정리 시에도 활성 툴팁·aria-describedby·67개 지역 경로·랜드마크·stage/svg 리스너 전수 제거!
       hideTipImmediate();
       state.syncActiveTooltip = null;
       state.hideActiveTooltip = null;
+      while (regionPathCleanups.length) {
+        try { regionPathCleanups.pop()(); } catch (_) {}
+      }
+      while (landmarkCleanups.length) {
+        try { landmarkCleanups.pop()(); } catch (_) {}
+      }
       if (tooltip) {
         tooltip.removeEventListener("mouseenter", onTipEnter);
         tooltip.removeEventListener("mouseleave", onTipLeave);
       }
       if (stage) {
         stage.removeEventListener("mousemove", onStageTipMove);
+        stage.removeEventListener("mouseleave", onStageMouseLeave);
       }
       svg.removeEventListener("mousemove", onStageTipMove);
       document.removeEventListener("keydown", onDocTipEsc);
