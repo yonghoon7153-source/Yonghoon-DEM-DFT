@@ -7,7 +7,7 @@ letter: GW
 track: space-battery
 channel: claude
 kind: reconcile
-status: "대조 끝 · 사용자 답 12-22 (여덟 칸 다 권고대로) · 카드 초안 개정으로 넘어감 — 두 회신 다 NO-GO · 0 단 목록은 그대로 쓴다"
+status: "닫음 — 대조 끝 · 사용자 답 12-22 (여덟 칸 다 권고대로) · 카드 개정 1 에 반영 (12-22) · 다음 = 라벨 논문 → 재확인 (GX) · 비준은 사용자"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -115,4 +115,14 @@ evidenceScope: multi-source-primary
 
 - 2 절 표에서 두 곳이 일치한 처분도 같이 반영한다. 2 단은 라벨 논문을 읽기 전에는 시작하지 않는다 (4 절).
 - 라벨 논문 넷은 12-22 에 사용자가 논문 에이전트에 넘길 이름을 다시 받았다 — `shanbhag2026_zn_incorporation_li6ps5x_argyrodite` · `adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite` · `hartel2024_transition_metal_substitution_argyrodite_structure_transport` · `zhang2020_al_substitution_li6ps5br_argyrodite`.
+- ⏩ 다섯째 (12-22 · Al 이 '녹음' 라벨이 되면서 필요해졌다): `choi2022_cl_al_codoping_li6ps5cl_argyrodite` — Choi 외 · Nanomaterials 12, 4355 (2022) · 10.3390/nano12244355 · 공개본 (PMC9783369 · CC BY). 이 논문에는 Cl 만 · Al 만 · 둘 다 넣은 세 계열이 있고, 라벨에 쓰는 것은 **Al 만 넣은 Li₆₋₃ᵧAlᵧPS₅Cl (그림 2)** 이다.
 - 카드 §10 의 여덟 결정 칸과 비준은 이 답에 들어 있지 않다. 개정한 초안을 보고 따로 정한다.
+
+## 7. 반영 (2026-12-22 · 카드 개정 1)
+
+- 카드 `db/properties/space_htcs_estimand_2026_12_22.json` · 결정 항목 (proposed 그대로) · 도구 `tools/space/htcs_designs.py` 를 고쳤다. 새 에너지 계산 0 건.
+- 2 절의 처분 30 줄을 카드 문장 · 봉인 표 · 코드로 옮겼고, 한 줄씩 카드와 대 봤다 (Sn 은 안 넣음 · 정전기로 미리 고르기는 안 넣음도 그대로). **판정 규칙을 글이 아니라 코드 (`judge`) 로도 적었다** — 라벨은 농도에서 바로 나오고, 카드의 셈 · 확률 · 문턱은 `check` 가 다시 계산해 견준다 (selftest 181 · 일부러 깬 160 가지 전부 빨강).
+- Codex 의 잠금 목록 13 묶음은 카드의 §2 (1 · 3) · §2-1 (6) · §2-2 (7 · 8 · 9) · §2-3 (2) · §4 (4 · 5 · 11 · 12) · §8 (10) · §9 · §10 (13) 에 채웠다.
+- 라벨 표 다시: 녹음 Ag · Mg · Si · Al / 거의 안 녹음 Y · La · Nd · Ga · Sb · Ta / 미정 Zn · In / 기록만 Cu · Ca · Ge / 뺌 W. 짝 24 · 봐주는 것 3 · 꼭 맞는 짝 4 + 2 · 우연 0.021.
+  ⚠ 4 절에 적은 '조건이 맞는 것은 Ag 만' 은 Al 이 미정이던 때의 말이다 — **Al (Choi 2022) 도 Li₆PS₅Cl 에 Al 만 넣은 실험이라 조건이 맞는다.** '거의 안 녹음' 쪽에 조건이 맞는 것이 하나도 없는 문제는 그대로다.
+- 이 표에 없던 것 둘을 더 정했다 (제안 · 카드 §10 에서 확인): 3 단은 후보가 될 수 있는 26 줄 (41 셀) 부터 돈다 · 상한 90 GPU-h 가 전체 어림 (102 – 254) 보다 작아 속도 시험 뒤 사용자가 한 번만 다시 정한다.
