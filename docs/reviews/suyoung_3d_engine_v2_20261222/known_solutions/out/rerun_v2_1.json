@@ -1,0 +1,158 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / RERUN",
+ "physics_result": false,
+ "what": "known problems run again with v2.1 on one CPU thread, compared with the outputs in git from before v2.1",
+ "outputs_before": "commit b3f5faee9",
+ "engines": {
+  "56756ad65": "b7cfa761e9e3",
+  "3d61bb6c6": "b303daff2bee"
+ },
+ "runs": [
+  {
+   "file": "v2_block_16c_wall-local_gap.csv",
+   "engine_commit": "56756ad65",
+   "lines_before": 112,
+   "lines_now": 112,
+   "common_lines_that_differ": 0
+  },
+  {
+   "file": "v2_block_16c_wall-local_gap.json",
+   "engine_commit": "56756ad65",
+   "numbers": 12,
+   "different": {}
+  },
+  {
+   "file": "v2_block_16c_wall-none.csv",
+   "engine_commit": "56756ad65",
+   "lines_before": 107,
+   "lines_now": 107,
+   "common_lines_that_differ": 0
+  },
+  {
+   "file": "v2_block_16c_wall-none.json",
+   "engine_commit": "56756ad65",
+   "numbers": 12,
+   "different": {}
+  },
+  {
+   "file": "v3_two_24c_pair-local_gap_wall-local_gap_unload.csv",
+   "engine_commit": "56756ad65",
+   "lines_before": 307,
+   "lines_now": 326,
+   "common_lines_that_differ": 0,
+   "more_lines": "the lid now opens 3 cells instead of 1.5 (script changed in commit c00a56dc0, after the old run): the old run is the beginning of the new one"
+  },
+  {
+   "file": "v3_two_24c_pair-local_gap_wall-local_gap_unload.json",
+   "engine_commit": "56756ad65",
+   "numbers": 36,
+   "different": {
+    "/guide_takes_of_lid_work_all": [
+     0.0100752896149805,
+     0.010075283317237322
+    ],
+    "/stopped": [
+     null,
+     ""
+    ],
+    "/work_back": [
+     0.979457858847459,
+     0.9794578589325954
+    ]
+   },
+   "why": "the lid now opens 3 cells instead of 1.5 (script changed in commit c00a56dc0, after the old run): the old run is the beginning of the new one"
+  },
+  {
+   "file": "v4_soft_sphere.json",
+   "engine_commit": "56756ad65",
+   "numbers": 24,
+   "different": {},
+   "compared": "rule 'none' only (the first run had 'mirror' in place of 'local_gap')"
+  },
+  {
+   "file": "v7_base_pair-local_gap_wall-local_gap.csv",
+   "engine_commit": "56756ad65",
+   "lines_before": 362,
+   "lines_now": 362,
+   "common_lines_that_differ": 0
+  },
+  {
+   "file": "v7_renumber1_pair-local_gap_wall-local_gap.csv",
+   "engine_commit": "56756ad65",
+   "lines_before": 362,
+   "lines_now": 362,
+   "common_lines_that_differ": 0
+  },
+  {
+   "file": "v2_block_16c_wall-local_gap.csv",
+   "engine_commit": "3d61bb6c6",
+   "lines_before": 112,
+   "lines_now": 112,
+   "common_lines_that_differ": 0
+  },
+  {
+   "file": "v2_block_16c_wall-local_gap.json",
+   "engine_commit": "3d61bb6c6",
+   "numbers": 12,
+   "different": {}
+  },
+  {
+   "file": "v2_block_16c_wall-none.csv",
+   "engine_commit": "3d61bb6c6",
+   "lines_before": 107,
+   "lines_now": 107,
+   "common_lines_that_differ": 0
+  },
+  {
+   "file": "v2_block_16c_wall-none.json",
+   "engine_commit": "3d61bb6c6",
+   "numbers": 12,
+   "different": {}
+  },
+  {
+   "file": "v3_one_24c_pair-local_gap_wall-local_gap_unload.csv",
+   "engine_commit": "3d61bb6c6",
+   "lines_before": 400,
+   "lines_now": 437,
+   "common_lines_that_differ": 0,
+   "more_lines": "the lid now opens 3 cells instead of 1.5 (script changed in commit c00a56dc0, after the old run): the old run is the beginning of the new one"
+  },
+  {
+   "file": "v3_one_24c_pair-local_gap_wall-local_gap_unload.json",
+   "engine_commit": "3d61bb6c6",
+   "numbers": 36,
+   "different": {
+    "/guide_takes_of_lid_work_all": [
+     0.010551596273784592,
+     0.010551578749406475
+    ],
+    "/stopped": [
+     null,
+     ""
+    ]
+   },
+   "why": "the lid now opens 3 cells instead of 1.5 (script changed in commit c00a56dc0, after the old run): the old run is the beginning of the new one"
+  },
+  {
+   "file": "v7_base_pair-local_gap_wall-local_gap.csv",
+   "engine_commit": "3d61bb6c6",
+   "lines_before": 362,
+   "lines_now": 362,
+   "common_lines_that_differ": 0
+  },
+  {
+   "file": "v7_renumber1_pair-local_gap_wall-local_gap.csv",
+   "engine_commit": "3d61bb6c6",
+   "lines_before": 362,
+   "lines_now": 362,
+   "common_lines_that_differ": 0
+  }
+ ],
+ "little_bed": {
+  "what": "6 bodies, 60 steps, touch rules none and local_gap: places, speeds, strains, surface points, sums, loads",
+  "arrays": 20,
+  "equal_to_the_bit": 20,
+  "engine_commit": "3d61bb6c6"
+ },
+ "every_frame_both_have_is_the_same": true
+}

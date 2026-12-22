@@ -1,0 +1,152 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "inside_share",
+ "engine_sha256": "b303daff2bee7e05d7e9015a4df5c475b8b29700ddfdc7e1fe7fb2323aa204a4",
+ "inputs": {
+  "bed": {
+   "cells_per_d_se": 6,
+   "seed": 101,
+   "lx_um": 4.0,
+   "ly_um": 4.0,
+   "lz_um": 5.5,
+   "d_am_um": 2.0,
+   "n_am_target": 4
+  },
+  "am_diameters_high": 1.0795579465657137
+ },
+ "pass_line": "engine and NumPy agree within 0.0001",
+ "passed": {
+  "inside_share": true
+ },
+ "result": {
+  "engine_over_numpy_minus_1": {
+   "am_share_inside": 2.9099831899692674e-07,
+   "p_inside_gpa": 8.679511985043575e-05,
+   "solid_fraction": 1.7831783383215338e-08
+  },
+  "frame": {
+   "steps": 12971,
+   "phase": "hold",
+   "lid_height_um": 2.1591158931314274,
+   "p_lid_gpa": 0.2705265690542742,
+   "p_inside_gpa": 0.2713981248337007,
+   "p_floor_gpa": 0.26990706133222675,
+   "am_share_lid": 0.5227150886552122,
+   "am_share_inside": 0.937963736998521,
+   "am_share_floor": 0.2640185203997697,
+   "porosity": 0.15122865672589292,
+   "solid_fraction": 0.8454630943288914,
+   "beyond_floor_pct": [
+    0.0,
+    0.4816430388949473
+   ],
+   "beyond_lid_pct": [
+    0.0034683685875505983,
+    0.6225009087604507
+   ]
+  },
+  "slices": [
+   {
+    "height": [
+     0.0,
+     0.1
+    ],
+    "load_gpa": 0.2704538608212587,
+    "am_share": 0.28455771056610285,
+    "filled_by_am": 0.09174612458421981,
+    "filled_by_se": 0.6785775708019443
+   },
+   {
+    "height": [
+     0.1,
+     0.2
+    ],
+    "load_gpa": 0.28014295385962096,
+    "am_share": 0.4626316556054883,
+    "filled_by_am": 0.3132954473196341,
+    "filled_by_se": 0.633609611546409
+   },
+   {
+    "height": [
+     0.2,
+     0.3
+    ],
+    "load_gpa": 0.26621159831654545,
+    "am_share": 0.7454106976112245,
+    "filled_by_am": 0.5366944075576702,
+    "filled_by_se": 0.41825420325116947
+   },
+   {
+    "height": [
+     0.3,
+     0.4
+    ],
+    "load_gpa": 0.26870781865319643,
+    "am_share": 0.9313108441796747,
+    "filled_by_am": 0.6881448677663111,
+    "filled_by_se": 0.20711857443347775
+   },
+   {
+    "height": [
+     0.4,
+     0.5
+    ],
+    "load_gpa": 0.280705040071197,
+    "am_share": 0.9735879025106601,
+    "filled_by_am": 0.7631412328091385,
+    "filled_by_se": 0.06721471677665054
+   },
+   {
+    "height": [
+     0.5,
+     0.6
+    ],
+    "load_gpa": 0.264351989744737,
+    "am_share": 0.9680031658673828,
+    "filled_by_am": 0.7664114532771571,
+    "filled_by_se": 0.06453044762806813
+   },
+   {
+    "height": [
+     0.6,
+     0.7
+    ],
+    "load_gpa": 0.27316304396733104,
+    "am_share": 0.9523498255705182,
+    "filled_by_am": 0.6963698647195133,
+    "filled_by_se": 0.1435418924935065
+   },
+   {
+    "height": [
+     0.7,
+     0.8
+    ],
+    "load_gpa": 0.2700309030849952,
+    "am_share": 0.8469970219252521,
+    "filled_by_am": 0.5499393004113138,
+    "filled_by_se": 0.3268347789822692
+   },
+   {
+    "height": [
+     0.8,
+     0.9
+    ],
+    "load_gpa": 0.2925900033659876,
+    "am_share": 0.65640891108923,
+    "filled_by_am": 0.3300132296814031,
+    "filled_by_se": 0.5229135961322278
+   },
+   {
+    "height": [
+     0.9,
+     1.0
+    ],
+    "load_gpa": 0.27317222205304303,
+    "am_share": 0.5005658591398492,
+    "filled_by_am": 0.10197855716509163,
+    "filled_by_se": 0.5135578968519632
+   }
+  ]
+ }
+}

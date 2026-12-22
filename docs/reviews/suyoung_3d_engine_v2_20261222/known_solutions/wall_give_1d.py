@@ -10,7 +10,9 @@ A bar (quadratic B-splines, two points per cell, log strain, constrained modulus
   plane   an attempt to mend it: hold the interpolated speed at the wall plane instead, and give the reaction to the three nodes with the
           weights they have there
   mirror  another attempt: the wall is the mirror image of the body.  The points near the wall are also carried to the grid mirrored at the wall
-          plane, and body and image meet at every node like two bodies (no closing beyond twice the measured gap)
+          plane, and body and image meet at every node like two bodies (no closing beyond twice the measured gap).  It was in the engine as
+          wall rule 'mirror' for a day and was taken out: the image does not know the push of a neighbour, so the wall fed energy into a held
+          bed and let an AM grain reach the wall through the SE below it (attack of 2026-12-23, EV2A-04, EV2A-08)
 The engine's floor always lies on a layer of nodes; the lid passes through all positions.
 """
 import argparse

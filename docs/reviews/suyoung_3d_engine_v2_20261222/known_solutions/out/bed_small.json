@@ -2,7 +2,7 @@
  "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
  "physics_result": false,
  "problem": "bed_small",
- "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "engine_sha256": "b303daff2bee7e05d7e9015a4df5c475b8b29700ddfdc7e1fe7fb2323aa204a4",
  "inputs": {
   "bed": {
    "cells_per_d_se": 6,
@@ -14,97 +14,99 @@
    "n_am_target": 4
   },
   "touch_rule": "local_gap",
-  "wall_touch_rule": "mirror",
+  "wall_touch_rule": "local_gap",
   "state": "end of the hold"
  },
  "pass_line": "none (what the rule leaves behind in a bed)",
  "passed": {},
  "result": {
   "AM-AM, 2 bodies": {
-   "pushing": 43,
-   "share_of_push": 0.0692,
+   "pushing": 41,
+   "share_of_push": 0.0686,
    "distance_cells_5_25_50_75_95_percent": [
-    -0.032,
+    -0.039,
     -0.001,
-    0.007,
-    0.073,
+    0.015,
+    0.084,
     0.194
    ]
   },
   "AM-AM, 3 or more": {
-   "pushing": 2,
-   "share_of_push": 0.0001,
+   "pushing": 3,
+   "share_of_push": 0.0006,
    "distance_cells_5_25_50_75_95_percent": [
-    0.159,
-    0.159,
-    0.159,
-    0.159,
-    0.159
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16
    ]
   },
   "AM-SE, 2 bodies": {
-   "pushing": 856,
-   "share_of_push": 0.2824,
+   "pushing": 860,
+   "share_of_push": 0.2936,
    "distance_cells_5_25_50_75_95_percent": [
     -0.09,
-    -0.04,
-    -0.005,
-    0.052,
-    0.245
+    -0.036,
+    -0.001,
+    0.061,
+    0.256
    ]
   },
   "AM-SE, 3 or more": {
-   "pushing": 901,
-   "share_of_push": 0.4077,
+   "pushing": 886,
+   "share_of_push": 0.3958,
    "distance_cells_5_25_50_75_95_percent": [
-    -0.084,
-    -0.027,
-    0.055,
-    0.152,
-    0.299
+    -0.08,
+    -0.028,
+    0.057,
+    0.16,
+    0.298
    ]
   },
   "SE-SE, 2 bodies": {
-   "pushing": 174,
-   "share_of_push": 0.0391,
+   "pushing": 144,
+   "share_of_push": 0.0386,
    "distance_cells_5_25_50_75_95_percent": [
-    -0.283,
-    -0.056,
-    0.101,
-    0.322,
-    0.495
+    -0.267,
+    -0.109,
+    0.048,
+    0.305,
+    0.467
    ]
   },
   "SE-SE, 3 or more": {
-   "pushing": 619,
-   "share_of_push": 0.2015,
+   "pushing": 616,
+   "share_of_push": 0.2028,
    "distance_cells_5_25_50_75_95_percent": [
-    -0.212,
-    -0.057,
-    0.063,
-    0.234,
-    0.42
+    -0.221,
+    -0.062,
+    0.069,
+    0.232,
+    0.416
    ]
   },
   "run": {
    "status": "OK",
    "schedule": {
+    "ended": "unload",
     "reached_target": true,
-    "steps_load": 8200,
+    "steps_load": 8020,
     "steps_hold": 4951,
-    "steps_unload": 1174,
-    "slow_from_step": 6140,
+    "steps_unload": 1194,
+    "max_load_steps": 29580,
+    "slow_from_step": 6200,
     "detached": true,
-    "detach_step": 555,
+    "detach_step": 575,
     "recontacts": 0
    },
-   "steps": 14325,
-   "unsolved": 226,
-   "node_solves": 44809757,
+   "steps": 14165,
+   "unsolved": 544,
+   "node_solves": 38553910,
    "surface_points_lost": 0,
-   "slip_over_lid_work": -0.019318057197006216,
-   "remainder_over_lid_work": 0.2782249878993924,
-   "code_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb"
+   "slip_over_lid_work": 0.0041834471154310205,
+   "remainder_over_lid_work": 0.2793819273522521,
+   "code_sha256": "b303daff2bee7e05d7e9015a4df5c475b8b29700ddfdc7e1fe7fb2323aa204a4"
   }
  }
 }
