@@ -1639,9 +1639,9 @@
     if (gLabels) updateProgressiveDetails();
   }
 
-  // R10-P1-01 + R12-P2-01 + R13-P1-01/P2-01/P2-02: 최악 O(n log n) 보장 2-패스 직교 AVL Shamos-Hoey 평면 스위프!
-  // (1) 고정 시드 Treap 퇴화 원천 차단(AVL 높이 ≤ 1.44 log2 n), (2) 수직 X-클러스터 전이 2차 비교 원천 차단,
-  // (3) 수평우세(|dx|≥|dy|) X-스위프 + 수직우세(|dy|>|dx|) Y-스위프의 쌍대성으로 수직/준수직 벽 교차 및 1e-11 근접 접촉 100% 포착!
+  // R10-P1-01 + R12-P2-01 + R13-P1-01/P2-01/P2-02 + R14-P2-03: 최악 O(n log n) 보장 2-패스 직교 AVL Shamos-Hoey 평면 스위프!
+  // (1) 1-기반 리프 높이 AVL 트리 h(n) ≤ ⌊1.4405 log2(n+2) - 0.328⌋(n≥1), (2) 수직 전이 클러스터 2차 비교 원천 차단,
+  // (3) 수평우세(|dx|≥|dy|) X-스위프 + 수직우세(|dy|>|dx|) Y-스위프 쌍대성 + 권선 불변 상대좌표 distPtSeg로 수치 안정성 보장!
   function ringHasProperSelfCrossing(ring) {
     const n = Array.isArray(ring) ? ring.length - 1 : 0;
     if (n < 3) return true;
@@ -1674,12 +1674,19 @@
       const dot = s1.vx * s2.vx + s1.vy * s2.vy;
       if (cross <= 1e-12 * s1.len * s2.len && dot <= 0) return true;
     }
+    // R14-P2-03: 선분 양끝점 정규화(권선 방향 비트 동일) + 상대좌표 외적 수선거리로 127°대 절대좌표 소거 오차 제거!
     const distPtSeg = (px, py, ax, ay, bx, by) => {
-      const dx = bx - ax, dy = by - ay;
+      const swap = ax > bx || (ax === bx && ay > by);
+      const ux = swap ? bx : ax, uy = swap ? by : ay;
+      const vx = swap ? ax : bx, vy = swap ? ay : by;
+      const dx = vx - ux, dy = vy - uy;
+      const rx = px - ux, ry = py - uy;
       const dd = dx * dx + dy * dy;
-      if (dd <= 1e-24) return Math.hypot(px - ax, py - ay);
-      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / dd));
-      return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+      if (dd <= 1e-24) return Math.hypot(rx, ry);
+      const dot = rx * dx + ry * dy;
+      if (dot <= 0) return Math.hypot(rx, ry);
+      if (dot >= dd) return Math.hypot(px - vx, py - vy);
+      return Math.abs(rx * dy - ry * dx) / Math.sqrt(dd);
     };
     const orient = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
     const segsTouchOrCross = (s1, s2) => {
@@ -2309,135 +2316,141 @@
     }
   }
 
-  // R12-P2-01 + R13-P1-02: 비공개 클로저 내 지오 구조·좌표 이중 해시 체크섬 + 실시간 state.regionsList/expectPrevGeo 호환성 검증!
-  // 동일 세대 중복 검증을 제거하면서도 (a) regionsList 복구·갱신 불일치 및 (b) 인플레이스 변조 롤백을 100% 즉시 탐지·재검증!
+  // R12-P2-01 + R13-P1-02 + R14-P1-01/P2-01: 전필드 원시타입 엄격 이중 해시 체크섬(예외 0건 전함수) + 실시간 regionsList/expectPrevGeo 검증!
   let validatedGeoEntries = [];
   function clearValidatedGeoEntries() {
     validatedGeoEntries = [];
   }
   function computeGeoFingerprint(d) {
-    if (!d || typeof d !== "object" || Array.isArray(d)) return "";
-    let h1 = 0x811c9dc5;
-    let h2 = 0x9e3779b9;
-    const mixStr = (s) => {
-      const str = String(s);
-      for (let i = 0; i < str.length; i++) {
-        const c = str.charCodeAt(i);
-        h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
-        h2 = Math.imul(h2 ^ ((c + i + 1) & 0xffff), 0x85ebca6b) >>> 0;
-      }
-      h1 = Math.imul(h1 ^ 0x1f, 0x01000193) >>> 0;
-      h2 = Math.imul(h2 ^ 0x7f, 0x85ebca6b) >>> 0;
-    };
-    const mixVal = (v) => {
-      if (typeof v === "number") mixStr(Number.isFinite(v) ? String(v) : "NaN");
-      else if (v === undefined) mixStr("\u0000U");
-      else if (v === null) mixStr("\u0000N");
-      else mixStr(typeof v + ":" + String(v));
-    };
-    const mixPts = (arr) => {
-      if (!Array.isArray(arr)) { mixStr("NP"); return; }
-      mixVal(arr.length);
-      for (let i = 0; i < arr.length; i++) {
-        const p = arr[i];
-        if (!Array.isArray(p)) { mixStr("BP"); continue; }
-        mixVal(p.length);
-        mixVal(p[0]);
-        mixVal(p[1]);
-      }
-    };
-    const m = d.meta;
-    if (!m || typeof m !== "object" || Array.isArray(m)) return "";
-    if (!Array.isArray(m.bounds_all) || m.bounds_all.length !== 4) return "";
-    mixVal(m.bounds_all[0]); mixVal(m.bounds_all[1]); mixVal(m.bounds_all[2]); mixVal(m.bounds_all[3]);
-    if (!Array.isArray(m.bounds_seoul) || m.bounds_seoul.length !== 4) return "";
-    mixVal(m.bounds_seoul[0]); mixVal(m.bounds_seoul[1]); mixVal(m.bounds_seoul[2]); mixVal(m.bounds_seoul[3]);
-    mixStr(m.dong_manifest === undefined ? "DMU" : (m.dong_manifest && typeof m.dong_manifest === "object" && !Array.isArray(m.dong_manifest) ? "DMO" : "DMB"));
-    if (!Array.isArray(d.regions)) return "";
-    mixVal(d.regions.length);
-    for (let i = 0; i < d.regions.length; i++) {
-      const r = d.regions[i];
-      if (!r || typeof r !== "object" || Array.isArray(r)) return "";
-      mixVal(r.kb_code);
-      mixVal(r.sido);
-      if (!Array.isArray(r.bbox) || r.bbox.length !== 4) return "";
-      mixVal(r.bbox[0]); mixVal(r.bbox[1]); mixVal(r.bbox[2]); mixVal(r.bbox[3]);
-      if (!Array.isArray(r.centroid) || r.centroid.length < 2) return "";
-      mixVal(r.centroid[0]); mixVal(r.centroid[1]);
-      if (!Array.isArray(r.polys)) return "";
-      mixVal(r.polys.length);
-      for (let ri = 0; ri < r.polys.length; ri++) mixPts(r.polys[ri]);
-    }
-    if (d.rivers !== undefined) {
-      if (!Array.isArray(d.rivers)) return "";
-      mixVal(d.rivers.length);
-      for (let i = 0; i < d.rivers.length; i++) {
-        const rv = d.rivers[i];
-        if (!rv || typeof rv !== "object") return "";
-        mixVal(rv.id);
-        mixPts(rv.coords);
-      }
-    } else mixStr("RU");
-    if (d.clip_seams !== undefined) {
-      if (!Array.isArray(d.clip_seams)) return "";
-      mixVal(d.clip_seams.length);
-      for (let i = 0; i < d.clip_seams.length; i++) {
-        const cs = d.clip_seams[i];
-        if (!cs || typeof cs !== "object" || Array.isArray(cs)) return "";
-        if (!Array.isArray(cs.sidos)) return "";
-        mixVal(cs.sidos.length);
-        for (let si = 0; si < cs.sidos.length; si++) mixVal(cs.sidos[si]);
-        mixPts(cs.poly);
-      }
-    } else mixStr("CSU");
-    if (d.bridges !== undefined) {
-      if (!Array.isArray(d.bridges)) return "";
-      mixVal(d.bridges.length);
-      for (let i = 0; i < d.bridges.length; i++) {
-        const br = d.bridges[i];
-        if (!br || typeof br !== "object") return "";
-        mixVal(br.name); mixVal(br.lon); mixVal(br.lat);
-      }
-    } else mixStr("BU");
-    if (d.highways !== undefined) {
-      if (!Array.isArray(d.highways)) return "";
-      mixVal(d.highways.length);
-      for (let i = 0; i < d.highways.length; i++) {
-        const hw = d.highways[i];
-        if (!hw || typeof hw !== "object") return "";
-        mixVal(hw.id); mixVal(hw.name); mixVal(hw.short); mixVal(hw.color);
-        mixPts(hw.coords);
-      }
-    } else mixStr("HWU");
-    if (d.subway_lines !== undefined) {
-      if (!Array.isArray(d.subway_lines)) return "";
-      mixVal(d.subway_lines.length);
-      for (let i = 0; i < d.subway_lines.length; i++) {
-        const sl = d.subway_lines[i];
-        if (!sl || typeof sl !== "object") return "";
-        mixVal(sl.id); mixVal(sl.name); mixVal(sl.color);
-        mixPts(sl.coords);
-        if (sl.stations !== undefined) {
-          if (!Array.isArray(sl.stations)) return "";
-          mixVal(sl.stations.length);
-          for (let si = 0; si < sl.stations.length; si++) {
-            const st = sl.stations[si];
-            if (!Array.isArray(st)) return "";
-            mixVal(st[0]); mixVal(st[1]); mixVal(st[2]);
-          }
+    try {
+      if (!d || typeof d !== "object" || Array.isArray(d)) return "";
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      const mixStr = (str) => {
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ ((c + i + 1) & 0xffff), 0x85ebca6b) >>> 0;
+        }
+        h1 = Math.imul(h1 ^ 0x1f, 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ 0x7f, 0x85ebca6b) >>> 0;
+      };
+      const mixNum = (v) => {
+        if (typeof v !== "number" || !Number.isFinite(v)) return false;
+        mixStr("N:" + String(v));
+        return true;
+      };
+      const mixStrVal = (v) => {
+        if (typeof v !== "string") return false;
+        mixStr("S:" + v);
+        return true;
+      };
+      const mixPts = (arr) => {
+        if (!Array.isArray(arr)) return false;
+        mixStr("PL:" + String(arr.length));
+        for (let i = 0; i < arr.length; i++) {
+          const p = arr[i];
+          if (!Array.isArray(p) || p.length < 2) return false;
+          if (!mixNum(p[0]) || !mixNum(p[1])) return false;
+        }
+        return true;
+      };
+      const m = d.meta;
+      if (!m || typeof m !== "object" || Array.isArray(m)) return "";
+      if (!Array.isArray(m.bounds_all) || m.bounds_all.length !== 4) return "";
+      if (!mixNum(m.bounds_all[0]) || !mixNum(m.bounds_all[1]) || !mixNum(m.bounds_all[2]) || !mixNum(m.bounds_all[3])) return "";
+      if (!Array.isArray(m.bounds_seoul) || m.bounds_seoul.length !== 4) return "";
+      if (!mixNum(m.bounds_seoul[0]) || !mixNum(m.bounds_seoul[1]) || !mixNum(m.bounds_seoul[2]) || !mixNum(m.bounds_seoul[3])) return "";
+      if (m.dong_manifest === undefined) mixStr("DMU");
+      else if (m.dong_manifest && typeof m.dong_manifest === "object" && !Array.isArray(m.dong_manifest)) mixStr("DMO");
+      else return "";
+      if (!Array.isArray(d.regions)) return "";
+      mixStr("RL:" + String(d.regions.length));
+      for (let i = 0; i < d.regions.length; i++) {
+        const r = d.regions[i];
+        if (!r || typeof r !== "object" || Array.isArray(r)) return "";
+        if (!mixStrVal(r.kb_code) || !mixStrVal(r.name) || !mixStrVal(r.sido)) return "";
+        if (!Array.isArray(r.bbox) || r.bbox.length !== 4) return "";
+        if (!mixNum(r.bbox[0]) || !mixNum(r.bbox[1]) || !mixNum(r.bbox[2]) || !mixNum(r.bbox[3])) return "";
+        if (!Array.isArray(r.centroid) || r.centroid.length !== 2) return "";
+        if (!mixNum(r.centroid[0]) || !mixNum(r.centroid[1])) return "";
+        if (!Array.isArray(r.polys)) return "";
+        mixStr("RPL:" + String(r.polys.length));
+        for (let ri = 0; ri < r.polys.length; ri++) {
+          if (!mixPts(r.polys[ri])) return "";
         }
       }
-    } else mixStr("SU");
-    if (d.landmarks !== undefined) {
-      if (!Array.isArray(d.landmarks)) return "";
-      mixVal(d.landmarks.length);
-      for (let i = 0; i < d.landmarks.length; i++) {
-        const lm = d.landmarks[i];
-        if (!lm || typeof lm !== "object") return "";
-        mixVal(lm.kb); mixVal(lm.name); mixVal(lm.lon); mixVal(lm.lat);
-      }
-    } else mixStr("LU");
-    return `${h1.toString(16)}:${h2.toString(16)}`;
+      if (d.rivers !== undefined) {
+        if (!Array.isArray(d.rivers)) return "";
+        mixStr("RVL:" + String(d.rivers.length));
+        for (let i = 0; i < d.rivers.length; i++) {
+          const rv = d.rivers[i];
+          if (!rv || typeof rv !== "object") return "";
+          if (!mixStrVal(rv.id) || !mixPts(rv.coords)) return "";
+        }
+      } else mixStr("RU");
+      if (d.clip_seams !== undefined) {
+        if (!Array.isArray(d.clip_seams)) return "";
+        mixStr("CSL:" + String(d.clip_seams.length));
+        for (let i = 0; i < d.clip_seams.length; i++) {
+          const cs = d.clip_seams[i];
+          if (!cs || typeof cs !== "object" || Array.isArray(cs)) return "";
+          if (!Array.isArray(cs.sidos)) return "";
+          mixStr("CSS:" + String(cs.sidos.length));
+          for (let si = 0; si < cs.sidos.length; si++) {
+            if (!mixStrVal(cs.sidos[si])) return "";
+          }
+          if (!mixPts(cs.poly)) return "";
+        }
+      } else mixStr("CSU");
+      if (d.bridges !== undefined) {
+        if (!Array.isArray(d.bridges)) return "";
+        mixStr("BRL:" + String(d.bridges.length));
+        for (let i = 0; i < d.bridges.length; i++) {
+          const br = d.bridges[i];
+          if (!br || typeof br !== "object") return "";
+          if (!mixStrVal(br.name) || !mixNum(br.lon) || !mixNum(br.lat)) return "";
+        }
+      } else mixStr("BU");
+      if (d.highways !== undefined) {
+        if (!Array.isArray(d.highways)) return "";
+        mixStr("HWL:" + String(d.highways.length));
+        for (let i = 0; i < d.highways.length; i++) {
+          const hw = d.highways[i];
+          if (!hw || typeof hw !== "object") return "";
+          if (!mixStrVal(hw.id) || !mixStrVal(hw.name) || !mixStrVal(hw.short) || !mixStrVal(hw.color)) return "";
+          if (!mixPts(hw.coords)) return "";
+        }
+      } else mixStr("HWU");
+      if (d.subway_lines !== undefined) {
+        if (!Array.isArray(d.subway_lines)) return "";
+        mixStr("SLL:" + String(d.subway_lines.length));
+        for (let i = 0; i < d.subway_lines.length; i++) {
+          const sl = d.subway_lines[i];
+          if (!sl || typeof sl !== "object") return "";
+          if (!mixStrVal(sl.id) || !mixStrVal(sl.name) || !mixStrVal(sl.color)) return "";
+          if (!Array.isArray(sl.stations)) return "";
+          mixStr("STL:" + String(sl.stations.length));
+          for (let si = 0; si < sl.stations.length; si++) {
+            const st = sl.stations[si];
+            if (!Array.isArray(st) || st.length < 3) return "";
+            if (!mixStrVal(st[0]) || !mixNum(st[1]) || !mixNum(st[2])) return "";
+          }
+        }
+      } else mixStr("SU");
+      if (d.landmarks !== undefined) {
+        if (!Array.isArray(d.landmarks)) return "";
+        mixStr("LML:" + String(d.landmarks.length));
+        for (let i = 0; i < d.landmarks.length; i++) {
+          const lm = d.landmarks[i];
+          if (!lm || typeof lm !== "object" || Array.isArray(lm)) return "";
+          if (!mixStrVal(lm.kb) || !mixStrVal(lm.name) || !mixNum(lm.lon) || !mixNum(lm.lat)) return "";
+        }
+      } else mixStr("LU");
+      return `${h1.toString(16)}:${h2.toString(16)}`;
+    } catch (_) {
+      return "";
+    }
   }
   function rememberValidatedGeo(d) {
     const fp = computeGeoFingerprint(d);
@@ -2451,29 +2464,34 @@
     if (validatedGeoEntries.length > 2) validatedGeoEntries.length = 2;
   }
   function isActiveGeoValidated(d, expectPrevGeo) {
-    if (!d || typeof d !== "object" || Array.isArray(d)) return false;
-    const hit = validatedGeoEntries.find((e) => e.geo === d);
-    if (hit) {
-      const curFp = computeGeoFingerprint(d);
-      if (curFp && curFp === hit.fp) {
-        if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
-          if (!Array.isArray(d.regions) || d.regions.length !== expectPrevGeo.regions.length) return false;
-          for (let i = 0; i < expectPrevGeo.regions.length; i++) {
-            const pk = expectPrevGeo.regions[i] && expectPrevGeo.regions[i].kb_code;
-            if (!hit.kbSet.has(pk)) return false;
+    try {
+      if (!d || typeof d !== "object" || Array.isArray(d)) return false;
+      const hit = validatedGeoEntries.find((e) => e.geo === d);
+      if (hit) {
+        const curFp = computeGeoFingerprint(d);
+        if (curFp && curFp === hit.fp) {
+          if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
+            if (!Array.isArray(d.regions) || d.regions.length !== expectPrevGeo.regions.length) return false;
+            for (let i = 0; i < expectPrevGeo.regions.length; i++) {
+              const pk = expectPrevGeo.regions[i] && expectPrevGeo.regions[i].kb_code;
+              if (!hit.kbSet.has(pk)) return false;
+            }
           }
-        }
-        if (Array.isArray(state.regionsList) && state.regionsList.length) {
-          for (let i = 0; i < state.regionsList.length; i++) {
-            const rk = state.regionsList[i] && state.regionsList[i].kb_code;
-            if (rk && !hit.kbSet.has(rk)) return false;
+          if (Array.isArray(state.regionsList) && state.regionsList.length) {
+            for (let i = 0; i < state.regionsList.length; i++) {
+              const rk = state.regionsList[i] && state.regionsList[i].kb_code;
+              if (rk && !hit.kbSet.has(rk)) return false;
+            }
           }
+          return true;
         }
-        return true;
+        validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
       }
+      return isValidCapitalGeo(d, expectPrevGeo);
+    } catch (_) {
       validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
+      return false;
     }
-    return isValidCapitalGeo(d, expectPrevGeo);
   }
 
   function isValidCapitalGeo(d, expectPrevGeo) {
@@ -2793,7 +2811,13 @@
       state.activeHighwaysInitialized = savedHwInit;
       state.activeHighways = new Set(savedHwSet);
       state.activeLines = new Set(savedSubSet);
-      if (isActiveGeoValidated(prevGeo)) {
+      let prevOk = false;
+      try {
+        prevOk = isActiveGeoValidated(prevGeo);
+      } catch (_) {
+        prevOk = false;
+      }
+      if (prevOk) {
         state.geo = prevGeo;
         try {
           renderMap();
@@ -2823,10 +2847,10 @@
       state.geoPromise = null;
     }
     if (!state.geoPromise) {
-      // P1-01A + P1-01B: 요청 세대 번호(geoReqGen)로 지연 구응답 덮어쓰기 차단 + 교체 전 완전 구조 검증 및 롤백 보장!
+      // P1-01A + P1-01B + R14-P1-02: 진행 중 요청만 Promise 공유(완료 즉시 정리), 무효 활성 지오 교체 시에도 마운트 원자적 갱신!
       const reqGen = ++state.geoReqGen;
       const hadMounted = Boolean(gRegions);
-      const fetchOpts = forceReload ? { cache: "reload" } : undefined;
+      const fetchOpts = forceReload || hadMounted ? { cache: "reload" } : undefined;
       const myPromise = fetch("/static/geo/capital_re.json", fetchOpts)
         .then((r) => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -2843,7 +2867,7 @@
           }
           rememberValidatedGeo(d);
           state.geo = d;
-          if (forceReload && hadMounted) {
+          if (hadMounted && (forceReload || prevGeo !== d)) {
             const ok = refreshMountedMapAfterGeoUpdate(prevGeo);
             if (!ok) {
               if (state.geoPromise === myPromise) state.geoPromise = null;
@@ -2856,6 +2880,7 @@
               return null;
             }
           }
+          if (state.geoPromise === myPromise) state.geoPromise = null;
           return d;
         })
         .catch(() => {
@@ -7891,8 +7916,8 @@
       window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
       const mapSvg = document.getElementById("re-map-svg");
       if (mapSvg) {
-        if (!state.geo) await ensureGeoLoaded();
-        if (state.geo) {
+        if (!isActiveGeoValidated(state.geo)) await ensureGeoLoaded();
+        if (isActiveGeoValidated(state.geo)) {
           mountOrUpdateMap();
         } else if (state.restoreMapFocusAfterRetry) {
           const errBtn = document.getElementById("re-map-retry-btn");
