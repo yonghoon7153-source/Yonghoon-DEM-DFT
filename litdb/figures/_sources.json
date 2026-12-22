@@ -6389,5 +6389,36 @@
    "D1. Stepwise De-solvation and Diffusion Kinetics of Hydrated Zn-ion in Hierarchical Porous Carbon Anode for Im.pdf",
    "D1. Sup) Stepwise De-solvation and Diffusion Kinetics of Hydrated Zn-ion in Hierarchical Porous Carbon Anode f.pdf"
   ]
+ },
+ "guo2025_non_coordinating_charge_transfer_desolvation_zn_anode": {
+  "figures": 60,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "D2. Non-coordinating charge transfer enables ultrafast desolvation of hydrated zinc ions in the outer Helmholt.pdf",
+   "D2. Sup) Non-coordinating charge transfer enables ultrafast desolvation.pdf"
+  ]
+ },
+ "ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn": {
+  "figures": 37,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf"
+  ]
+ },
+ "li2023_eutectic_electrolyte_solvation_anodeless_zn": {
+  "figures": 73,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "D4. Enabling selective zinc-ion intercalation by a eutectic electrolyte for practical anodeless zinc batteries.pdf",
+   "D4. Sup1) Enabling selective zinc-ion intercalation by a eutectic electrolyte for practical anodeless zinc bat.pdf"
+  ]
+ },
+ "riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg": {
+  "figures": 61,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "D5. Cluster-continuum calculations of hydration free energies of anions and group 12 divalent cations.pdf",
+   "D5. Sup2) Cluster-continuum calculations of hydration free energies of anions and group 12 divalent cations.pdf"
+  ]
  }
 }
