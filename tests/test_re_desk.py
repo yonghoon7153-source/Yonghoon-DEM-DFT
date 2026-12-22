@@ -2700,7 +2700,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       const hwBar=new N("div","re-highway-bar"), subBar=new N("div","re-subway-bar");
       const drawer=new N("aside","re-drawer"), dh=new N("div","re-drawer-head"), db=new N("div","re-drawer-body"), veil=new N("div","re-drawer-veil");
       drawer.hidden=true; veil.hidden=true; drawer.appendChild(dh); drawer.appendChild(db);
-      body.appendChild(sw); body.appendChild(hwBar); body.appendChild(subBar); body.appendChild(stage); body.appendChild(drawer); body.appendChild(veil);
+      body.appendChild(sw); body.appendChild(hwBar); body.appendChild(subBar); if (!opts.noMapSvg) body.appendChild(stage); body.appendChild(drawer); body.appendChild(veil);
       const doc={
         readyState:"complete",documentElement:root,body,activeElement:body,
         getElementById:id=>root.querySelector("#"+id),
@@ -2711,7 +2711,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         removeEventListener:(t,f)=>{ docL.get(t)?.delete(f); },
       };
       docRef = doc;
-      const win={innerWidth:viewW,innerHeight:900,location:{search:""},addEventListener:(t,f)=>{ if(opts.onWinAddListener) opts.onWinAddListener(t,f); if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); if(opts.onWinAddListenerPost) opts.onWinAddListenerPost(t,f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(){},matchMedia:()=>({matches:viewW<=640,addEventListener(){}})};
+      const win={innerWidth:viewW,innerHeight:900,location:{search:opts.search||""},addEventListener:(t,f)=>{ if(opts.onWinAddListener) opts.onWinAddListener(t,f); if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); if(opts.onWinAddListenerPost) opts.onWinAddListenerPost(t,f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(ev){ if(ev&&ev.type) (winL.get(ev.type)||[]).forEach(f=>f(ev)); },matchMedia:()=>({matches:viewW<=640,addEventListener(){}})};
       let geoHits=0, dongsHits=0;
       const customFetch = opts.fetch || null;
       const fetch=async(u, init)=>{
@@ -2726,7 +2726,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       };
       const roCbs = [], moCbs = [];
       let activeRO = 0, activeMO = 0;
-      vm.runInNewContext(opts.mapSrcOverride || mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(){this._on=true;activeMO++;moCbs.push(this.cb);}disconnect(){if(this._on){this._on=false;activeMO--;}}},ResizeObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(t){this._on=true;activeRO++;roCbs.push(this.cb);if(opts.onRoObservePost) opts.onRoObservePost(t);}disconnect(){if(this._on){this._on=false;activeRO--;}}},setTimeout,clearTimeout});
+      vm.runInNewContext(opts.mapSrcOverride || mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{constructor(t,o){this.type=t;this.detail=o&&o.detail;}},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,Float64Array,BigUint64Array,BigInt,MutationObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(){this._on=true;activeMO++;moCbs.push(this.cb);}disconnect(){if(this._on){this._on=false;activeMO--;}}},ResizeObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(t){this._on=true;activeRO++;roCbs.push(this.cb);if(opts.onRoObservePost) opts.onRoObservePost(t);}disconnect(){if(this._on){this._on=false;activeRO--;}}},setTimeout,clearTimeout});
       const resizeStage = (newViewW, newStageW, newStageH) => {
         win.innerWidth = newViewW; stageW = newStageW; stageH = newStageH;
         roCbs.forEach(cb => cb([]));
@@ -4374,6 +4374,272 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           await emMutRb.win.openReRegionDrawer("4113500000", null, null, null);
           const recOk = emMutRb.svg.querySelectorAll("path.re-region-path").length === 67 && !emMutRb.doc.getElementById("re-map-retry-btn");
           if (!midClean || !recOk || mutCoerceCount !== 0) r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P1-01): 비지도 스크리너(?region=4113500000) 첫 복구(초기 색인만 503, 이후 모두 정상) 시 capital_re.json + 분당 22개 행정동 정상 로드!
+        {
+          let s1IdxC = 0, s1GeoC = 0;
+          const emScrFirst = runEnv({
+            noMapSvg: true,
+            search: "?region=4113500000",
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { s1IdxC++; return s1IdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) { s1GeoC++; return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) }; }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 55));
+          const s1Mm = emScrFirst.doc.getElementById("re-drawer-minimap");
+          const s1Dongs = s1Mm ? s1Mm.querySelectorAll("path.re-dong-poly[data-admin-dong]").length : 0;
+          if (s1IdxC !== 2 || s1GeoC < 1 || s1Dongs !== 22 || emScrFirst.win.__RE_STATE.runId !== Number(regionsIdx.run_id)) r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P1-02): 취소된 분당구 샤드 지연 완료가 진행 중인 강남구 색인 세대(gen 2)를 무효화하지 않고 run 17·22동 정상 완료!
+        {
+          const bdBktC = allDetails["4113500000"].detail_bucket;
+          const gnBktC = allDetails["1168000000"].detail_bucket;
+          const prevIdx16 = JSON.parse(JSON.stringify(regionsIdx));
+          prevIdx16.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
+          prevIdx16.release_tag = "re_run_prev_16";
+          let relBdShard, relGnIdx, cIdxC = 0, cBdShardC = 0;
+          const bdShardGate = new Promise(r => { relBdShard = r; });
+          const gnIdxGate = new Promise(r => { relGnIdx = r; });
+          const emCanShard = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) {
+                cIdxC++;
+                if (cIdxC === 1) return { ok: true, status: 200, json: async () => prevIdx16 };
+                await gnIdxGate;
+                return { ok: true, status: 200, json: async () => regionsIdx };
+              }
+              if (u.includes(`/api/re/details/${bdBktC}.json`)) {
+                cBdShardC++;
+                await bdShardGate;
+                return { ok: true, status: 200, json: async () => detailsByBkt[bdBktC] };
+              }
+              if (u.includes(`/api/re/details/${gnBktC}.json`)) return { ok: true, status: 200, json: async () => detailsByBkt[gnBktC] };
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          const pBdCan = emCanShard.win.openReRegionDrawer("4113500000", null, null, null);
+          await new Promise(r => setTimeout(r, 10));
+          emCanShard.win.closeReRegionDrawer();
+          const pGnRun = emCanShard.win.openReRegionDrawer("1168000000", null, null, null);
+          await new Promise(r => setTimeout(r, 15));
+          relBdShard();
+          await pBdCan;
+          await new Promise(r => setTimeout(r, 10));
+          relGnIdx();
+          await pGnRun;
+          const cGnDongs = emCanShard.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          if (emCanShard.win.__RE_STATE.runId !== Number(regionsIdx.run_id) || cGnDongs !== 22 || cIdxC !== 2) r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P1-03): 대체된 수동 재시도(geo req 2 보류 + req 3 실패) 후 #re-map-retry-btn 첫 클릭 즉시 새 재시도(req 4)로 67경로 복구 + 구 HTTP 200 {} 즉시 종료!
+        {
+          const altR16 = JSON.parse(JSON.stringify(geoMain));
+          altR16.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
+          const bdBktR16 = allDetails["4113500000"].detail_bucket;
+          const staleBd16 = JSON.parse(JSON.stringify(detailsByBkt[bdBktR16]));
+          Object.values(staleBd16).forEach((d) => { d.run_id = Math.max(1, Number(regionsIdx.run_id) - 1); d.release_tag = "re_run_prev_16"; });
+          let relGeo2, r16IdxC = 0, r16GeoC = 0, bdDetC = 0;
+          const geo2Gate = new Promise(r => { relGeo2 = r; });
+          const emSupRetry = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { r16IdxC++; return r16IdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) {
+                r16GeoC++;
+                if (r16GeoC === 1) return { ok: true, status: 200, json: async () => altR16 };
+                if (r16GeoC === 2) { await geo2Gate; return { ok: true, status: 200, json: async () => ({}) }; }
+                if (r16GeoC === 3) return { ok: false, status: 503 };
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              if (u.includes(`/api/re/details/${bdBktR16}.json`)) {
+                bdDetC++;
+                return { ok: true, status: 200, json: async () => (bdDetC === 1 ? staleBd16 : detailsByBkt[bdBktR16]) };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          const pRetryOld = emSupRetry.win.retryLoadReRegions();
+          await new Promise(r => setTimeout(r, 15));
+          await emSupRetry.win.openReRegionDrawer("4113500000", null, null, null);
+          emSupRetry.win.closeReRegionDrawer();
+          await pRetryOld;
+          const mapBtn1 = emSupRetry.doc.getElementById("re-map-retry-btn");
+          if (mapBtn1) mapBtn1.dispatch("click");
+          await new Promise(r => setTimeout(r, 35));
+          relGeo2();
+          await new Promise(r => setTimeout(r, 15));
+          if (!mapBtn1 || r16GeoC < 4 || emSupRetry.svg.querySelectorAll("path.re-region-path").length !== 67) r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P1-04): run 17 확인 후 구세대 run 16 샤드·색인이 도착해도 클라이언트 high-water mark(17) 다운그레이드 차단 + 구 상세 캐싱 0건!
+        {
+          const sdBkt = allDetails["1120000000"].detail_bucket;
+          const staleIdx16 = JSON.parse(JSON.stringify(regionsIdx));
+          staleIdx16.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
+          staleIdx16.release_tag = "re_run_prev_16";
+          const staleSdShard = JSON.parse(JSON.stringify(detailsByBkt[sdBkt]));
+          Object.values(staleSdShard).forEach((d) => { d.run_id = staleIdx16.run_id; d.release_tag = staleIdx16.release_tag; });
+          let dgIdxC = 0, dgLoadedEvents = 0;
+          const emNoDowngrade = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { dgIdxC++; return { ok: true, status: 200, json: async () => (dgIdxC === 1 ? regionsIdx : staleIdx16) }; }
+              if (u.includes(`/api/re/details/${sdBkt}.json`)) return { ok: true, status: 200, json: async () => staleSdShard };
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          emNoDowngrade.win.addEventListener("re-regions-loaded", () => { dgLoadedEvents++; });
+          await emNoDowngrade.win.openReRegionDrawer("1120000000", null, null, null);
+          const dgOk = Boolean(
+            emNoDowngrade.win.__RE_STATE.runId === Number(regionsIdx.run_id) &&
+            emNoDowngrade.win.__RE_STATE.regionsReady === true &&
+            !emNoDowngrade.win.__RE_STATE.detailCache["1120000000"] &&
+            dgLoadedEvents === 0 &&
+            emNoDowngrade.doc.getElementById("re-drawer-retry")
+          );
+          if (!dgOk) r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P2-01): ?region=4113500000 지연 초기 지오 중 사용자가 서초구(1165000000)를 열고 닫은 뒤 초기 지오가 완료되어도 분당구 드로어를 강제 재오픈하지 않음!
+        {
+          let relUrlGeo, uIdxC = 0, uGeoC = 0;
+          const urlGeoGate = new Promise(r => { relUrlGeo = r; });
+          const emUrlNoReopen = runEnv({
+            search: "?region=4113500000",
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { uIdxC++; return uIdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) {
+                uGeoC++;
+                if (uGeoC === 1) { await urlGeoGate; return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) }; }
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 15));
+          await emUrlNoReopen.win.openReRegionDrawer("1165000000", null, null, null);
+          emUrlNoReopen.win.closeReRegionDrawer();
+          relUrlGeo();
+          await new Promise(r => setTimeout(r, 30));
+          if (emUrlNoReopen.doc.getElementById("re-drawer").hidden !== true || emUrlNoReopen.win.__RE_STATE.selectedKb === "4113500000") r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P2-02): 비표준 양평(4199999999) 드로어를 색인 복구 직후·지오 교체 완료 전 닫아도 re-regions-loaded 발송·selectedKb=4183000000·지오 완료 후 4183000000 포커스 보존!
+        {
+          const altP202 = JSON.parse(JSON.stringify(geoMain));
+          altP202.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
+          let relP202Geo, p202IdxC = 0, p202GeoC = 0, p202LoadedOk = false;
+          const p202GeoGate = new Promise(r => { relP202Geo = r; });
+          const emP202 = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { p202IdxC++; return p202IdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) {
+                p202GeoC++;
+                if (p202GeoC === 1) return { ok: true, status: 200, json: async () => altP202 };
+                await p202GeoGate;
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          emP202.win.addEventListener("re-regions-loaded", (ev) => { if (ev && ev.detail && ev.detail.ok) p202LoadedOk = true; });
+          const staleP202 = emP202.svg.querySelector('path[data-kb="4199999999"]');
+          if (staleP202) { staleP202.focus(); staleP202.dispatch("click", { stopPropagation() {} }); }
+          await new Promise(r => setTimeout(r, 15));
+          emP202.win.closeReRegionDrawer();
+          relP202Geo();
+          await new Promise(r => setTimeout(r, 30));
+          const freshP202 = emP202.svg.querySelector('path[data-kb="4183000000"]');
+          if (!p202LoadedOk || emP202.win.__RE_STATE.selectedKb !== "4183000000" || !freshP202 || emP202.doc.activeElement !== freshP202) r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P2-03): 색인 재로드 실패 시 규제 윤곽선뿐 아니라 67개 <desc> 접근성 설명도 중립 요약으로 초기화되고 활성 툴팁 즉시 숨김!
+        {
+          let p203IdxC = 0;
+          const emDescClr = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { p203IdxC++; return p203IdxC === 1 ? { ok: true, status: 200, json: async () => regionsIdx } : { ok: false, status: 503 }; }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          const bdP203 = emDescClr.svg.querySelector('path[data-kb="4113500000"]');
+          if (bdP203) bdP203.dispatch("focus");
+          const descBefore = emDescClr.doc.getElementById("re-reg-desc-4113500000")?.textContent || "";
+          await emDescClr.win.retryLoadReRegions();
+          const descAfter = emDescClr.doc.getElementById("re-reg-desc-4113500000")?.textContent || "";
+          const tipHiddenAfter = emDescClr.tip.hidden === true;
+          if (!descBefore.includes("억") || descAfter.includes("억") || !descAfter.includes("요약") || !tipHiddenAfter) r5P101AMalformedSafe = false;
+        }
+
+        // R17 (R16 P2-04 + P2-05): (a) 4회차 이후 0-반환 상태변이 Proxy(polys·polys[0]) 롤백 거부·강제변환 0회 + (b) 수신 후보 지오 2회차 변이 Proxy 거부 시 이전 정상 histBaseGeo 보존!
+        for (const lateTarget of ["polys", "ring"]) {
+          let lHits = 0, lGeoC = 0, lPrevRef = null, lCoerce = 0;
+          const emLateProxy = runEnv({
+            onWinAddListener: (t) => {
+              if (t === "krx:themechange" && ++lHits === 2 && lPrevRef) {
+                const bdL = lPrevRef.regions.find(r => r.kb_code === "4113500000");
+                let reads = 0;
+                const zeroObj = { toString() { lCoerce++; return "0"; }, valueOf() { lCoerce++; return 0; } };
+                if (lateTarget === "polys") {
+                  const realL = bdL.polys.length;
+                  bdL.polys = new Proxy(bdL.polys, { get(tg, k) { if (k === "length") { reads++; return reads <= 3 ? realL : zeroObj; } return tg[k]; } });
+                } else {
+                  const realL = bdL.polys[0].length;
+                  bdL.polys[0] = new Proxy(bdL.polys[0], { get(tg, k) { if (k === "length") { reads++; return reads <= 3 ? realL : zeroObj; } return tg[k]; } });
+                }
+                throw new Error("late read-4 proxy fault");
+              }
+            },
+            fetch: async (u) => {
+              if (!u.includes("capital_re.json")) return undefined;
+              lGeoC++;
+              if (lGeoC === 1) { lPrevRef = JSON.parse(JSON.stringify(histBaseGeo)); return { ok: true, status: 200, json: async () => lPrevRef }; }
+              return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await emLateProxy.win.openReRegionDrawer("4113500000", null, null, null);
+          const lpRejected = Boolean(
+            lCoerce === 0 &&
+            emLateProxy.svg.querySelectorAll("path.re-region-path").length === 0 &&
+            emLateProxy.win.__RE_STATE.geo === null &&
+            emLateProxy.zoomInBtn.disabled === true &&
+            emLateProxy.doc.getElementById("re-map-retry-btn")
+          );
+          if (!lpRejected) r5P101AMalformedSafe = false;
+        }
+        {
+          let incGeoC = 0, incCoerce = 0, incHistRef = null;
+          const emIncProxy = runEnv({
+            fetch: async (u) => {
+              if (!u.includes("capital_re.json")) return undefined;
+              incGeoC++;
+              if (incGeoC === 1) { incHistRef = JSON.parse(JSON.stringify(histBaseGeo)); return { ok: true, status: 200, json: async () => incHistRef }; }
+              const cand = JSON.parse(JSON.stringify(geoMain));
+              const bdC = cand.regions.find(r => r.kb_code === "4113500000");
+              const realL = bdC.polys[0].length;
+              let reads = 0;
+              const objLen = { toString() { incCoerce++; return String(realL); }, valueOf() { incCoerce++; return realL; } };
+              bdC.polys[0] = new Proxy(bdC.polys[0], { get(tg, k) { if (k === "length") { reads++; return reads === 1 ? realL : objLen; } return tg[k]; } });
+              return { ok: true, status: 200, json: async () => cand };
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await emIncProxy.win.openReRegionDrawer("4113500000", null, null, null);
+          const incKeptPrev = Boolean(
+            incCoerce === 0 &&
+            emIncProxy.win.__RE_STATE.geo === incHistRef &&
+            emIncProxy.svg.querySelectorAll("path.re-region-path").length === 67 &&
+            !emIncProxy.doc.getElementById("re-map-retry-btn")
+          );
+          if (!incKeptPrev) r5P101AMalformedSafe = false;
         }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!

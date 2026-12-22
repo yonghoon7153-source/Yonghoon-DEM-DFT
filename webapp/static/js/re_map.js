@@ -87,9 +87,14 @@
 
   const state = {
     geo: null,
+    geoSnapshot: null,
+    geoSnapshotSource: null,
     geoPromise: null,
     geoReqGen: 0,
     regionsReqGen: 0,
+    retryIdxGen: 0,
+    retryGeoGen: 0,
+    maxConfirmedRunId: null,
     seoulDongs: null,
     gyeonggiDongs: null,
     releaseTag: "",
@@ -801,16 +806,17 @@
   }
 
   function rebuildLandClip() {
-    if (!landClipPath || !state.geo || !state.proj) return;
+    const geoSrc = activeGeoForRead();
+    if (!landClipPath || !geoSrc || !state.proj) return;
     landClipPath.innerHTML = "";
-    const regs = copyStrictArray(state.geo.regions, 67);
+    const regs = copyStrictArray(geoSrc.regions, 67);
     regs.forEach((r) => {
       const show = r.sido === "서울" ? state.layers.seoul : state.layers.gg;
       if (!show) return;
       landClipPath.appendChild(svgEl("path", { d: polyToD(r.polys, state.proj) }));
     });
     // P1-04: 시·구 경계 미세 틈새(왕숙천 합류점 등)를 활성 권역 범위 안에서만 이음매 폴리곤으로 보강해 수계 단절 0건 보장!
-    const seams = state.geo.clip_seams === undefined ? [] : copyStrictArray(state.geo.clip_seams);
+    const seams = geoSrc.clip_seams === undefined ? [] : copyStrictArray(geoSrc.clip_seams);
     seams.forEach((cs) => {
       const req = cs && cs.sidos !== undefined ? copyStrictArray(cs.sidos) : [];
       if (!req.length || readStrictArrayLen(cs.poly) < 4) return;
@@ -1538,8 +1544,9 @@
 
   function syncHighwayButtonsUi() {
     const hwBar = document.getElementById("re-highway-bar");
-    if (!hwBar || !state.geo) return;
-    const allIds = (state.geo.highways === undefined ? [] : copyStrictArray(state.geo.highways)).map((h) => h.id);
+    const geoSrc = activeGeoForRead();
+    if (!hwBar || !geoSrc) return;
+    const allIds = (geoSrc.highways === undefined ? [] : copyStrictArray(geoSrc.highways)).map((h) => h.id);
     const allBtn = hwBar.querySelector("[data-hw-all]");
     if (allBtn) {
       const hasItems = allIds.length > 0;
@@ -1561,8 +1568,9 @@
 
   function syncSubwayButtonsUi() {
     const subBar = document.getElementById("re-subway-bar");
-    if (!subBar || !state.geo) return;
-    const allIds = (state.geo.subway_lines === undefined ? [] : copyStrictArray(state.geo.subway_lines)).map((l) => l.id);
+    const geoSrc = activeGeoForRead();
+    if (!subBar || !geoSrc) return;
+    const allIds = (geoSrc.subway_lines === undefined ? [] : copyStrictArray(geoSrc.subway_lines)).map((l) => l.id);
     const allBtn = subBar.querySelector("[data-sub-all]");
     if (allBtn) {
       const hasItems = allIds.length > 0;
@@ -1583,12 +1591,13 @@
   }
 
   function rebuildRegulationLayer() {
-    if (!gRegulation || !state.geo || !state.proj) return;
+    const geoSrc = activeGeoForRead();
+    if (!gRegulation || !geoSrc || !state.proj) return;
     gRegulation.innerHTML = "";
-    const regLen = readStrictArrayLen(state.geo.regions);
+    const regLen = readStrictArrayLen(geoSrc.regions);
     if (regLen <= 0) return;
     for (let i = 0; i < regLen; i++) {
-      const r = state.geo.regions[i];
+      const r = geoSrc.regions[i];
       const regData = r && state.regionsByCode[r.kb_code];
       if (regData && (regData.reg_status === "regulated" || regData.reg_status === "partial")) {
         gRegulation.appendChild(
@@ -1633,9 +1642,14 @@
       p.setAttribute("fill", colorForRegion(reg));
       p.classList.toggle("selected", kb === state.selectedKb);
       const descEl = p.querySelector(`#re-reg-desc-${kb}`) || document.getElementById(`re-reg-desc-${kb}`);
-      if (descEl && reg) descEl.textContent = regionSummaryDesc(null, reg);
+      if (descEl) {
+        // R16-P2-03: 색인 실패·비어있음 시 구 규제/시세/변동률 접근성 설명을 중립 요약으로 즉시 초기화!
+        const geoR = reg ? null : safeFindGeoRegion(kb);
+        descEl.textContent = regionSummaryDesc(geoR, reg);
+      }
     });
     syncSelectedRing();
+    if (typeof state.syncActiveTooltip === "function") state.syncActiveTooltip();
     if (gLabels) {
       gLabels.querySelectorAll("[data-kb]").forEach((g) => {
         const kb = g.getAttribute("data-kb");
@@ -2374,10 +2388,15 @@
     if (subBar) subBar.innerHTML = "";
     if (clearGeo) {
       state.geo = null;
+      state.geoSnapshot = null;
+      state.geoSnapshotSource = null;
       state.geoPromise = null;
       state.proj = null;
       state.regionSvgGeom = {};
       clearValidatedGeoEntries();
+    } else {
+      state.geoSnapshot = null;
+      state.geoSnapshotSource = null;
     }
   }
 
@@ -2396,12 +2415,145 @@
     for (let i = 0; i < len; i++) out[i] = arr[i];
     return out;
   }
+  function activeGeoForRead() {
+    if (state.geoSnapshot && state.geoSnapshotSource === state.geo) return state.geoSnapshot;
+    return state.geo;
+  }
+  // R16-P2-04: 단일 패스 원시 정수 길이 검증 + 순수 네이티브 스냅샷 생성으로 렌더·detectPointSido·미니맵 재읽기 강제변환 0회 보장!
+  function snapshotGeoForRender(d) {
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("INVALID_GEO_SNAPSHOT");
+    const copyPt = (pt) => {
+      const n = readStrictArrayLen(pt);
+      if (n < 2 || typeof pt[0] !== "number" || !Number.isFinite(pt[0]) || typeof pt[1] !== "number" || !Number.isFinite(pt[1])) {
+        throw new Error("INVALID_GEO_POINT");
+      }
+      return [pt[0], pt[1]];
+    };
+    const copyPts = (arr, minLen) => {
+      const n = readStrictArrayLen(arr);
+      if (n < minLen) throw new Error("INVALID_GEO_PTS");
+      const out = new Array(n);
+      for (let i = 0; i < n; i++) out[i] = copyPt(arr[i]);
+      return out;
+    };
+    const copyNumArr = (arr, exactLen) => {
+      const n = readStrictArrayLen(arr, exactLen);
+      if (n !== exactLen) throw new Error("INVALID_GEO_NUM_ARR");
+      const out = new Array(n);
+      for (let i = 0; i < n; i++) {
+        if (typeof arr[i] !== "number" || !Number.isFinite(arr[i])) throw new Error("INVALID_GEO_NUM");
+        out[i] = arr[i];
+      }
+      return out;
+    };
+    const m = d.meta;
+    if (!m || typeof m !== "object" || Array.isArray(m)) throw new Error("INVALID_GEO_META");
+    const cleanMeta = {
+      bounds_all: copyNumArr(m.bounds_all, 4),
+      bounds_seoul: copyNumArr(m.bounds_seoul, 4),
+      dong_manifest: m.dong_manifest,
+    };
+    const regLen = readStrictArrayLen(d.regions, 67);
+    if (regLen !== 67) throw new Error("INVALID_GEO_REGIONS");
+    const cleanRegions = new Array(67);
+    for (let i = 0; i < 67; i++) {
+      const r = d.regions[i];
+      if (!r || typeof r !== "object" || Array.isArray(r)) throw new Error("INVALID_GEO_REGION");
+      if (typeof r.kb_code !== "string" || typeof r.name !== "string" || typeof r.sido !== "string") throw new Error("INVALID_GEO_REGION_STR");
+      const pLen = readStrictArrayLen(r.polys);
+      if (pLen <= 0) throw new Error("INVALID_GEO_POLYS");
+      const cleanPolys = new Array(pLen);
+      for (let pi = 0; pi < pLen; pi++) cleanPolys[pi] = copyPts(r.polys[pi], 4);
+      cleanRegions[i] = {
+        kb_code: r.kb_code,
+        kostat_code: r.kostat_code,
+        name: r.name,
+        short: r.short,
+        zone: r.zone,
+        sido: r.sido,
+        bbox: copyNumArr(r.bbox, 4),
+        centroid: copyNumArr(r.centroid, 2),
+        polys: cleanPolys,
+      };
+    }
+    const snap = { meta: cleanMeta, regions: cleanRegions };
+    if (d.rivers !== undefined) {
+      const rvLen = readStrictArrayLen(d.rivers);
+      if (rvLen < 0) throw new Error("INVALID_GEO_RIVERS");
+      snap.rivers = new Array(rvLen);
+      for (let i = 0; i < rvLen; i++) {
+        const rv = d.rivers[i];
+        if (!rv || typeof rv !== "object") throw new Error("INVALID_GEO_RIVER");
+        snap.rivers[i] = { id: rv.id, kind: rv.kind, name: rv.name, coords: copyPts(rv.coords, 2) };
+      }
+    }
+    if (d.clip_seams !== undefined) {
+      const csLen = readStrictArrayLen(d.clip_seams);
+      if (csLen < 0) throw new Error("INVALID_GEO_SEAMS");
+      snap.clip_seams = new Array(csLen);
+      for (let i = 0; i < csLen; i++) {
+        const cs = d.clip_seams[i];
+        if (!cs || typeof cs !== "object" || Array.isArray(cs)) throw new Error("INVALID_GEO_SEAM");
+        snap.clip_seams[i] = { river: cs.river, sidos: copyStrictArray(cs.sidos), poly: copyPts(cs.poly, 4) };
+      }
+    }
+    if (d.bridges !== undefined) {
+      const brLen = readStrictArrayLen(d.bridges);
+      if (brLen < 0) throw new Error("INVALID_GEO_BRIDGES");
+      snap.bridges = new Array(brLen);
+      for (let i = 0; i < brLen; i++) {
+        const br = d.bridges[i];
+        if (!br || typeof br !== "object") throw new Error("INVALID_GEO_BRIDGE");
+        snap.bridges[i] = { id: br.id, name: br.name, lon: br.lon, lat: br.lat, connect: br.connect, tier: br.tier };
+      }
+    }
+    if (d.highways !== undefined) {
+      const hwLen = readStrictArrayLen(d.highways);
+      if (hwLen < 0) throw new Error("INVALID_GEO_HIGHWAYS");
+      snap.highways = new Array(hwLen);
+      for (let i = 0; i < hwLen; i++) {
+        const hw = d.highways[i];
+        if (!hw || typeof hw !== "object") throw new Error("INVALID_GEO_HIGHWAY");
+        snap.highways[i] = { id: hw.id, name: hw.name, short: hw.short, color: hw.color, coords: copyPts(hw.coords, 2) };
+      }
+    }
+    if (d.subway_lines !== undefined) {
+      const slLen = readStrictArrayLen(d.subway_lines);
+      if (slLen < 0) throw new Error("INVALID_GEO_SUBWAY");
+      snap.subway_lines = new Array(slLen);
+      for (let i = 0; i < slLen; i++) {
+        const sl = d.subway_lines[i];
+        if (!sl || typeof sl !== "object") throw new Error("INVALID_GEO_SUBWAY_LINE");
+        const stLen = readStrictArrayLen(sl.stations);
+        if (stLen < 2) throw new Error("INVALID_GEO_STATIONS");
+        const cleanSts = new Array(stLen);
+        for (let si = 0; si < stLen; si++) {
+          const st = sl.stations[si];
+          if (readStrictArrayLen(st) < 3) throw new Error("INVALID_GEO_STATION");
+          cleanSts[si] = [st[0], st[1], st[2]];
+        }
+        snap.subway_lines[i] = { id: sl.id, name: sl.name, color: sl.color, stations: cleanSts };
+      }
+    }
+    if (d.landmarks !== undefined) {
+      const lmLen = readStrictArrayLen(d.landmarks);
+      if (lmLen < 0) throw new Error("INVALID_GEO_LANDMARKS");
+      snap.landmarks = new Array(lmLen);
+      for (let i = 0; i < lmLen; i++) {
+        const lm = d.landmarks[i];
+        if (!lm || typeof lm !== "object" || Array.isArray(lm)) throw new Error("INVALID_GEO_LANDMARK");
+        snap.landmarks[i] = { id: lm.id, kb: lm.kb, name: lm.name, kind: lm.kind, icon: lm.icon, lon: lm.lon, lat: lm.lat, desc: lm.desc };
+      }
+    }
+    return snap;
+  }
   function safeFindGeoRegion(kbCode) {
-    if (!kbCode || !state.geo) return null;
-    const len = readStrictArrayLen(state.geo.regions);
+    const geoSrc = activeGeoForRead();
+    if (!kbCode || !geoSrc) return null;
+    const len = readStrictArrayLen(geoSrc.regions);
     if (len <= 0) return null;
     for (let i = 0; i < len; i++) {
-      const r = state.geo.regions[i];
+      const r = geoSrc.regions[i];
       if (r && r.kb_code === kbCode) return r;
     }
     return null;
@@ -2590,7 +2742,7 @@
   function rememberValidatedGeo(d) {
     const fp = computeGeoFingerprint(d);
     const regLen = readStrictArrayLen(d && d.regions, 67);
-    if (!fp || regLen < 0) return;
+    if (!fp || regLen < 0) return false;
     const kbSet = new Set();
     for (let i = 0; i < regLen; i++) {
       if (d.regions[i] && typeof d.regions[i].kb_code === "string") kbSet.add(d.regions[i].kb_code);
@@ -2598,6 +2750,7 @@
     validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
     validatedGeoEntries.unshift({ geo: d, fp, kbSet });
     if (validatedGeoEntries.length > 2) validatedGeoEntries.length = 2;
+    return true;
   }
   function isActiveGeoValidated(d, expectPrevGeo) {
     try {
@@ -2908,9 +3061,22 @@
     return true;
   }
 
-  function refreshMountedMapAfterGeoUpdate(prevGeo) {
+  function hasAll67DrawablePaths() {
+    if (!gRegions) return false;
+    const paths = gRegions.querySelectorAll("path.re-region-path");
+    if (paths.length !== 67) return false;
+    for (let i = 0; i < paths.length; i++) {
+      const dAttr = paths[i].getAttribute("d") || "";
+      if (!/^M-?\d/.test(dAttr)) return false;
+    }
+    return true;
+  }
+
+  function refreshMountedMapAfterGeoUpdate(prevGeo, nextGeo) {
     const mapSvg = document.getElementById("re-map-svg");
-    if (!mapSvg || !isActiveGeoValidated(state.geo, prevGeo) || !gRegions) return false;
+    const targetGeo = nextGeo !== undefined ? nextGeo : state.geo;
+    // R16-P2-05: 후보 지오 검증이 통과하기 전까지 state.geo를 덮어쓰지 않아 거부 시 이전 정상 지오 완전 보존!
+    if (!mapSvg || !gRegions || !isActiveGeoValidated(targetGeo, prevGeo)) return false;
     const savedK = state.k;
     const savedTx = state.tx;
     const savedTy = state.ty;
@@ -2921,6 +3087,9 @@
     const savedFocusKb = ae && gRegions.contains && gRegions.contains(ae) && typeof ae.getAttribute === "function"
       ? ae.getAttribute("data-kb")
       : null;
+    const savedFocusAria = savedFocusKb && typeof ae.getAttribute === "function"
+      ? ae.getAttribute("aria-label")
+      : null;
     const savedFocusLm = ae && gLandmarks && gLandmarks.contains && gLandmarks.contains(ae) && typeof ae.getAttribute === "function"
       ? ae.getAttribute("aria-label")
       : null;
@@ -2928,9 +3097,23 @@
     const savedTriggerKb = savedTrig && gRegions.contains && gRegions.contains(savedTrig) && typeof savedTrig.getAttribute === "function"
       ? savedTrig.getAttribute("data-kb")
       : null;
+    const savedTriggerAria = savedTriggerKb && typeof savedTrig.getAttribute === "function"
+      ? savedTrig.getAttribute("aria-label")
+      : null;
     const savedTriggerLm = savedTrig && gLandmarks && gLandmarks.contains && gLandmarks.contains(savedTrig) && typeof savedTrig.getAttribute === "function"
       ? savedTrig.getAttribute("aria-label")
       : null;
+    const findRegionPathFallback = (kb, aria) => {
+      if (!gRegions) return null;
+      let el = kb ? gRegions.querySelector(`path[data-kb="${kb}"]`) : null;
+      if (!el && aria) {
+        el = Array.from(gRegions.querySelectorAll("path.re-region-path")).find((p) => p.getAttribute("aria-label") === aria) || null;
+      }
+      if (!el && state.selectedKb) {
+        el = gRegions.querySelector(`path[data-kb="${state.selectedKb}"]`);
+      }
+      return el;
+    };
     const restoreViewAndFocus = () => {
       if (Number.isFinite(savedK) && savedK > 0) {
         state.k = savedK;
@@ -2939,15 +3122,14 @@
         applyTransform();
       }
       if (savedTriggerKb && gRegions) {
-        const np = gRegions.querySelector(`path[data-kb="${savedTriggerKb}"]`)
-          || (state.selectedKb ? gRegions.querySelector(`path[data-kb="${state.selectedKb}"]`) : null);
+        const np = findRegionPathFallback(savedTriggerKb, savedTriggerAria);
         if (np) state.lastFocusTrigger = np;
       } else if (savedTriggerLm && gLandmarks) {
         const nl = Array.from(gLandmarks.querySelectorAll(".re-lm-group")).find((el) => el.getAttribute("aria-label") === savedTriggerLm);
         if (nl) state.lastFocusTrigger = nl;
       }
       if (savedFocusKb && gRegions) {
-        const fp = gRegions.querySelector(`path[data-kb="${savedFocusKb}"]`);
+        const fp = findRegionPathFallback(savedFocusKb, savedFocusAria);
         if (fp && fp.getAttribute("tabindex") === "0" && typeof fp.focus === "function") {
           try { fp.focus({ preventScroll: true }); } catch (_) { try { fp.focus(); } catch (__) {} }
         }
@@ -2958,8 +3140,9 @@
         }
       }
     };
+    state.geo = targetGeo;
     try {
-      if (!renderMap() || !gRegions || gRegions.querySelectorAll("path.re-region-path").length !== 67) {
+      if (!renderMap() || !hasAll67DrawablePaths()) {
         throw new Error("RENDER_INCOMPLETE");
       }
       renderTransportControlBars();
@@ -2968,7 +3151,7 @@
       if (typeof state.refreshOpenSearchHits === "function") state.refreshOpenSearchHits();
       return true;
     } catch (_) {
-      // R8-P1-02 + R9-P2-02 + R16-P2-04: renderMap·교통칩바·뷰복원 완료(67경로) 검증 포함 단일 트랜잭션 롤백!
+      // R8-P1-02 + R9-P2-02 + R16-P2-04: renderMap·67개 가시 경로·교통칩바·뷰복원 전체를 단일 트랜잭션으로 검증 후 원자적 롤백!
       teardownMountedMap(false);
       let rolledBack = false;
       state.activeHighwaysInitialized = savedHwInit;
@@ -2983,7 +3166,7 @@
       if (prevOk) {
         state.geo = prevGeo;
         try {
-          if (!renderMap() || !gRegions || gRegions.querySelectorAll("path.re-region-path").length !== 67) {
+          if (!renderMap() || !hasAll67DrawablePaths()) {
             throw new Error("ROLLBACK_RENDER_INCOMPLETE");
           }
           renderTransportControlBars();
@@ -3014,9 +3197,13 @@
       showMapLoadErrorUi();
     } else if (state.geo) {
       state.geo = null;
+      state.geoSnapshot = null;
+      state.geoSnapshotSource = null;
       clearValidatedGeoEntries();
     }
   }
+
+  let geoSupersedeResolve = null;
 
   async function ensureGeoLoaded(forceReload) {
     if (!forceReload && isActiveGeoValidated(state.geo)) return state.geo;
@@ -3024,11 +3211,26 @@
       state.geoPromise = null;
     }
     if (!state.geoPromise) {
-      // P1-01A + P1-01B + R14-P1-02 + R16-P1-02: 세대-인지 완료·실패 경로로 구 요청 실패가 정상 지도를 오염시키지 않고 최신 실패가 무효 SVG를 확실히 해제!
+      // P1-01A + P1-01B + R14-P1-02 + R16-P1-02/P1-03/P2-05: 대체 즉시 이전 대기 Promise 해제 + 최신 요청만 실패 정리 소유 + 검증 전 state.geo 오염 차단!
+      if (typeof geoSupersedeResolve === "function") {
+        const prevSupersede = geoSupersedeResolve;
+        geoSupersedeResolve = null;
+        prevSupersede();
+      }
       const reqGen = ++state.geoReqGen;
       const hadMounted = Boolean(gRegions);
       const fetchOpts = forceReload || hadMounted ? { cache: "reload" } : undefined;
+      let mySupersedeResolve = null;
+      const supersededPromise = new Promise((resolve) => {
+        mySupersedeResolve = () => resolve(null);
+      });
+      geoSupersedeResolve = mySupersedeResolve;
+      const clearSupersede = () => {
+        if (geoSupersedeResolve === mySupersedeResolve) geoSupersedeResolve = null;
+      };
+      let myPromise = null;
       const settleFailure = (myP) => {
+        clearSupersede();
         if (state.geoPromise === myP) state.geoPromise = null;
         if (reqGen !== state.geoReqGen) {
           return isActiveGeoValidated(state.geo) ? state.geo : null;
@@ -3036,50 +3238,55 @@
         cleanupInvalidGeoIfUnsettled();
         return null;
       };
-      const myPromise = fetch("/static/geo/capital_re.json", fetchOpts)
+      const workPromise = fetch("/static/geo/capital_re.json", fetchOpts)
         .then((r) => {
+          if (reqGen !== state.geoReqGen) return null;
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();
         })
         .then((d) => {
+          clearSupersede();
           if (reqGen !== state.geoReqGen) {
-            return state.geoPromise && state.geoPromise !== myPromise
-              ? state.geoPromise
-              : (isActiveGeoValidated(state.geo) ? state.geo : null);
+            return isActiveGeoValidated(state.geo) ? state.geo : null;
           }
           const prevGeo = isActiveGeoValidated(state.geo) ? state.geo : null;
-          if (!isValidCapitalGeo(d, prevGeo)) {
+          if (!isValidCapitalGeo(d, prevGeo) || !rememberValidatedGeo(d)) {
             return settleFailure(myPromise);
           }
-          rememberValidatedGeo(d);
-          state.geo = d;
           const mountedNow = Boolean(gRegions);
           if (mountedNow && (forceReload || prevGeo !== d)) {
-            const ok = refreshMountedMapAfterGeoUpdate(prevGeo);
+            const ok = refreshMountedMapAfterGeoUpdate(prevGeo, d);
             if (!ok) {
               if (state.geoPromise === myPromise) state.geoPromise = null;
+              if (!isActiveGeoValidated(state.geo)) cleanupInvalidGeoIfUnsettled();
               return null;
             }
           } else if (!mountedNow && document.getElementById("re-map-svg")) {
+            if (!isActiveGeoValidated(d, prevGeo)) return settleFailure(myPromise);
+            state.geo = d;
             mountOrUpdateMap();
             if (!gRegions) {
               if (state.geoPromise === myPromise) state.geoPromise = null;
               return null;
             }
+          } else {
+            if (!isActiveGeoValidated(d, prevGeo)) return settleFailure(myPromise);
+            state.geo = d;
           }
           if (state.geoPromise === myPromise) state.geoPromise = null;
           return d;
         })
         .catch(() => settleFailure(myPromise));
+      myPromise = Promise.race([workPromise, supersededPromise]);
       state.geoPromise = myPromise;
     }
     return state.geoPromise;
   }
 
-  // R15-P1-01 + R16-P1-02/P2-02: 지도·비지도 모든 경로에서 활성 지오 호환성 즉시 재검증·강제 교체 및 최신 실패 시 무효 SVG·상태 즉시 해제!
+  // R15-P1-01 + R16-P1-01/P1-02/P2-02: 미로드 비지도 페이지는 정상(true)으로 구분하고, 지도·로드된 비지도 활성 지오는 강제 교체 및 최신 실패 시 즉시 해제!
   async function reconcileGeoAfterIndexReload() {
     const mapSvg = document.getElementById("re-map-svg");
-    if (!mapSvg && !state.geo && !state.geoPromise) return false;
+    if (!mapSvg && !state.geo && !state.geoPromise) return true;
     if (!isActiveGeoValidated(state.geo)) {
       await ensureGeoLoaded(true);
     }
@@ -3103,6 +3310,8 @@
   }
 
   async function loadRegionsIndex(cacheBust, signal) {
+    // R16-P1-02: 이미 취소된 신호는 새 세대 번호를 할당하지 않고 즉시 반환!
+    if (signal && signal.aborted) return Boolean(state.regionsReady);
     const reqGen = (state.regionsReqGen = (state.regionsReqGen || 0) + 1);
     const isStaleOrAborted = () => reqGen !== state.regionsReqGen || Boolean(signal && signal.aborted);
     try {
@@ -3154,6 +3363,10 @@
       if (!nextTag || nextRunId == null) {
         throw new Error("MISSING_INDEX_GENERATION");
       }
+      // R16-P1-04: 확인된 최고 릴리스 세대(high-water mark) 미만으로 클라이언트 다운그레이드 차단!
+      if (state.maxConfirmedRunId != null && nextRunId < state.maxConfirmedRunId) {
+        return false;
+      }
       // R2-P1-05 (R3): 재조회 시 세대 혼합 방지를 위해 샤드·상세 캐시 즉시 무효화!
       if (cacheBust || nextTag !== state.releaseTag || nextRunId !== state.runId) {
         state.shardCache = {};
@@ -3164,6 +3377,9 @@
       const seLen = Array.isArray(seRaw) && typeof seRaw.length === "number" && Number.isSafeInteger(seRaw.length) && seRaw.length >= 0 ? seRaw.length : -1;
       state.releaseTag = nextTag;
       state.runId = nextRunId;
+      if (state.maxConfirmedRunId == null || nextRunId > state.maxConfirmedRunId) {
+        state.maxConfirmedRunId = nextRunId;
+      }
       state.searchEntriesFromApi = seLen >= 0 ? seRaw : [];
       state.regionsList = cleanList;
       state.regionsByCode = nextByCode;
@@ -3190,6 +3406,14 @@
   }
 
   async function loadRegionDetail(kbCode, signal, _retried) {
+    const throwIfAborted = () => {
+      if (signal && signal.aborted) {
+        const ae = new Error("Aborted");
+        ae.name = "AbortError";
+        throw ae;
+      }
+    };
+    throwIfAborted();
     const isStatic = document.body.getAttribute("data-static-build") === "1";
     const regMeta = state.regionsByCode[kbCode];
     const expectedBucket = (regMeta && typeof regMeta.detail_bucket === "string" && regMeta.detail_bucket) || md5Bucket16(kbCode);
@@ -3271,20 +3495,25 @@
           ? `/api/re/region/${encodeURIComponent(kbCode)}?_r=${Date.now()}_${fetchEpoch}`
           : `/api/re/region/${encodeURIComponent(kbCode)}`;
         const r = await fetch(dynUrl, dynOpts);
+        throwIfAborted();
         if (r.ok) {
           detail = await r.json();
+          throwIfAborted();
           fromDynamic = true;
         } else {
           invalidateBucket(expectedBucket);
         }
       } catch (err) {
-        if (err && err.name === "AbortError") throw err;
+        if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+          throwIfAborted();
+          throw err;
+        }
         invalidateBucket(expectedBucket);
       }
     }
     let fetchedShard = null;
     if (!detail) {
-      // P0-01 + R2-P1-05 + R8-P1-05: 샤드 전체 전수 검증 + HTTP 404/503·JSON 구문 오류 시 즉시 무효화 + 에포크 일치 시에만 캐시!
+      // P0-01 + R2-P1-05 + R8-P1-05 + R16-P1-02: 취소 신호는 어떤 무효화·세대 할당도 수행하지 않고 즉시 중단!
       const bkt = expectedBucket;
       let shardObj = !shardBusts[bkt] ? state.shardCache[bkt] : null;
       if (!shardObj) {
@@ -3299,14 +3528,19 @@
         const fetchOpts = needBust ? { signal, cache: "no-store" } : { signal };
         try {
           const r = await fetch(`/api/re/details/${bkt}.json${q}`, fetchOpts);
+          throwIfAborted();
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           shardObj = await r.json();
+          throwIfAborted();
           if (!shardObj || typeof shardObj !== "object" || Array.isArray(shardObj)) {
             throw new Error("INVALID_SHARD_JSON");
           }
           fetchedShard = shardObj;
         } catch (err) {
-          if (err && err.name === "AbortError") throw err;
+          if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+            throwIfAborted();
+            throw err;
+          }
           if ((shardEpochs[bkt] || 0) === fetchEpoch) {
             invalidateBucket(bkt);
           } else {
@@ -3322,6 +3556,7 @@
       }
     }
     if (detail) {
+      throwIfAborted();
       if (typeof detail !== "object" || Array.isArray(detail)) {
         if ((shardEpochs[expectedBucket] || 0) === fetchEpoch) invalidateBucket(expectedBucket);
         throw new Error("INVALID_DETAIL_PAYLOAD");
@@ -3338,37 +3573,30 @@
       const tagMismatch = Boolean(state.releaseTag && detTag && detTag !== String(state.releaseTag));
       const runMismatch = state.runId != null && detRunId != null && detRunId !== Number(state.runId);
       if (missingGen || tagMismatch || runMismatch) {
+        throwIfAborted();
         invalidateBucket(expectedBucket);
         if (!_retried) {
-          state.shardCache = {};
-          state.detailCache = {};
-          state.detailCacheMeta = {};
           const pReload = loadRegionsIndex(true, signal);
           const myIdxGen = state.regionsReqGen;
           const reloaded = await pReload;
-          if (signal && signal.aborted) {
-            const ae = new Error("Aborted");
-            ae.name = "AbortError";
-            throw ae;
-          }
+          throwIfAborted();
           if (myIdxGen === state.regionsReqGen) {
             if (reloaded) {
               const geoOk = typeof reconcileGeoAfterIndexReload === "function" ? await reconcileGeoAfterIndexReload() : true;
-              if (signal && signal.aborted) {
-                const ae = new Error("Aborted");
-                ae.name = "AbortError";
-                throw ae;
+              throwIfAborted();
+              if (myIdxGen === state.regionsReqGen) {
+                if (geoOk) {
+                  rebuildRegulationLayer();
+                  repaintChoropleth();
+                }
+                window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
               }
-              if (geoOk) {
-                rebuildRegulationLayer();
-                repaintChoropleth();
-              }
-            } else {
-              // R16-P2-01: 자동 색인 재로드 실패 시 빈 색인에 맞춰 규제 윤곽선·코로플레스 즉시 소거!
+            } else if (!state.regionsReady) {
+              // R16-P2-01/P1-04: 503 실패로 색인이 비워진 경우에만 윤곽선·설명 소거 및 실패 이벤트 발송(구세대 다운그레이드 거부 시 기존 정상 세대 보존)!
               rebuildRegulationLayer();
               repaintChoropleth();
+              window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: false, count: 0 } }));
             }
-            window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
           }
           if (!reloaded) throw new Error("RELEASE_MISMATCH");
           return loadRegionDetail(kbCode, signal, true);
@@ -3925,26 +4153,44 @@
       if (lat < minLat) minLat = lat;
       if (lat > maxLat) maxLat = lat;
     };
-    const _mmStrictLen = (a) => (Array.isArray(a) && typeof a.length === "number" && Number.isSafeInteger(a.length) && a.length >= 0 ? a.length : -1);
+    const _mmStrictLen = (a) => {
+      if (!Array.isArray(a)) return -1;
+      const ln = a.length;
+      return typeof ln === "number" && Number.isSafeInteger(ln) && ln >= 0 ? ln : -1;
+    };
+    const _mmCopyArr = (a) => {
+      const ln = _mmStrictLen(a);
+      if (ln < 0) return [];
+      const out = new Array(ln);
+      for (let i = 0; i < ln; i++) out[i] = a[i];
+      return out;
+    };
+    const _mmGeoSrc = state.geoSnapshot && state.geoSnapshotSource === state.geo ? state.geoSnapshot : state.geo;
     let geoRegion = null;
-    if (state.geo) {
-      const gRegsLen = _mmStrictLen(state.geo.regions);
-      for (let gi = 0; gi < gRegsLen; gi++) {
-        const gr = state.geo.regions[gi];
-        if (gr && gr.kb_code === detail.kb_code) { geoRegion = gr; break; }
+    let geoRegionPolys = [];
+    if (_mmGeoSrc) {
+      const gRegs = _mmCopyArr(_mmGeoSrc.regions);
+      for (let gi = 0; gi < gRegs.length; gi++) {
+        const gr = gRegs[gi];
+        if (gr && gr.kb_code === detail.kb_code) {
+          geoRegion = gr;
+          const rawPs = _mmCopyArr(gr.polys);
+          for (let pi = 0; pi < rawPs.length; pi++) {
+            const rawRg = _mmCopyArr(rawPs[pi]);
+            if (rawRg.length >= 4) {
+              const cleanRg = new Array(rawRg.length);
+              for (let qi = 0; qi < rawRg.length; qi++) cleanRg[qi] = [rawRg[qi][0], rawRg[qi][1]];
+              geoRegionPolys.push(cleanRg);
+            }
+          }
+          break;
+        }
       }
     }
     if (seoulDongPolys && seoulDongPolys.length) {
       seoulDongPolys.forEach((dp) => dp.polys.forEach((ring) => ring.forEach((pt) => extend(pt[0], pt[1]))));
-    } else if (geoRegion) {
-      const pLen = _mmStrictLen(geoRegion.polys);
-      for (let pi = 0; pi < pLen; pi++) {
-        const rg = geoRegion.polys[pi];
-        const rLen = _mmStrictLen(rg);
-        if (rLen > 0) {
-          for (let qi = 0; qi < rLen; qi++) extend(rg[qi][0], rg[qi][1]);
-        }
-      }
+    } else if (geoRegionPolys.length) {
+      geoRegionPolys.forEach((rg) => rg.forEach((pt) => extend(pt[0], pt[1])));
     }
     allComplexes.forEach((item) => extend(item.cx.lon, item.cx.lat));
     if (minLon >= maxLon) {
@@ -4365,14 +4611,14 @@
         dongPathItems.push({ el: p, bbox: bb, polys: projPolys });
         gInner.appendChild(p);
       });
-    } else if (geoRegion) {
-      svgRegPolys = (geoRegion.polys || []).map((ring) =>
+    } else if (geoRegionPolys.length) {
+      svgRegPolys = geoRegionPolys.map((ring) =>
         ring.map((pt) => {
           const p_ = proj(pt[0], pt[1]);
           return [Number(p_[0].toFixed(2)), Number(p_[1].toFixed(2))];
         })
       );
-      const regD = polyToD(geoRegion.polys, proj);
+      const regD = polyToD(geoRegionPolys, proj);
       landClip.appendChild(svgEl("path", { d: regD }));
       gInner.appendChild(
         svgEl("path", {
@@ -4467,13 +4713,17 @@
     }
 
     // 2. Smooth 2-pass intersecting rivers & streams (한강·7개 지천 — 자치구 윤곽 내부로 깔끔 클리핑!)
-    if (state.geo && Array.isArray(state.geo.rivers) && state.geo.rivers.length) {
+    const mmGeoRivers = _mmGeoSrc ? _mmCopyArr(_mmGeoSrc.rivers) : [];
+    if (mmGeoRivers.length) {
       const mLonPad = lonSpan * 0.25, mLatPad = latSpan * 0.25;
-      const hitRivers = state.geo.rivers.filter((rv) =>
-        Array.isArray(rv.coords) && rv.coords.some((c) =>
-          c[0] >= effMinLon - mLonPad && c[0] <= effMaxLon + mLonPad && c[1] >= effMinLat - mLatPad && c[1] <= effMaxLat + mLatPad
-        )
-      );
+      const hitRivers = [];
+      mmGeoRivers.forEach((rv) => {
+        if (!rv || typeof rv !== "object") return;
+        const coords = _mmCopyArr(rv.coords);
+        if (coords.some((c) => c[0] >= effMinLon - mLonPad && c[0] <= effMaxLon + mLonPad && c[1] >= effMinLat - mLatPad && c[1] <= effMaxLat + mLatPad)) {
+          hitRivers.push({ kind: rv.kind, coords });
+        }
+      });
       if (hitRivers.length) {
         const sortedRvs = hitRivers.slice().sort((a, b) => (a.kind === "main" ? 1 : 0) - (b.kind === "main" ? 1 : 0));
         const gMmRivers = svgEl("g", { class: "re-mm-rivers", "clip-path": mmOverlayClipId });
@@ -4505,7 +4755,8 @@
 
     // 2b. Intersecting subway & GTX tracks + station dots inside minimap (자치구 윤곽 내부로 깔끔 클리핑!)
     const mmStationDots = [];
-    if (state.geo && Array.isArray(state.geo.subway_lines) && state.geo.subway_lines.length) {
+    const mmGeoSubLines = _mmGeoSrc ? _mmCopyArr(_mmGeoSrc.subway_lines) : [];
+    if (mmGeoSubLines.length) {
       const sLonPad = lonSpan * 0.12, sLatPad = latSpan * 0.12;
       const gMmSub = svgEl("g", { class: "re-mm-subway", "clip-path": mmOverlayClipId });
       const gMmSubCase = svgEl("g");
@@ -4540,8 +4791,9 @@
       };
       const bMinLon = effMinLon - sLonPad, bMaxLon = effMaxLon + sLonPad;
       const bMinLat = effMinLat - sLatPad, bMaxLat = effMaxLat + sLatPad;
-      state.geo.subway_lines.forEach((line) => {
-        const sts = line.stations || [];
+      mmGeoSubLines.forEach((line) => {
+        if (!line || typeof line !== "object") return;
+        const sts = _mmCopyArr(line.stations);
         // P1-05: 역 좌표 포함뿐 아니라 구역을 관통하는 선분(예: 수원 장안구 1호선 금정-수원 구간) 교차까지 정밀 판정!
         let hasHit = sts.some((st) => st[1] >= bMinLon && st[1] <= bMaxLon && st[2] >= bMinLat && st[2] <= bMaxLat);
         if (!hasHit) {
@@ -6220,8 +6472,29 @@
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
     }
 
-    // R16-P1-01: 초기 색인 미수신(503) 상태에서 비표준 SVG 경로(예: 4199999999 '양평군') 활성화 시 먼저 색인·지오를 동기 복구하고 동일 명칭·시도의 정품 kb_code(4183000000)로 자동 매핑!
+    // R16-P1-01 + R16-P2-02: 초기 색인 미수신(503) 시 색인 복구 직후(지오 대기 전!) 정품 kbCode 매핑 + re-regions-loaded 즉시 발송!
     const prevGeoRegion = safeFindGeoRegion(kbCode);
+    const remapStaleKbFromIndex = () => {
+      if (state.regionsReady && !state.regionsByCode[kbCode] && prevGeoRegion && typeof prevGeoRegion.name === "string") {
+        const pName = prevGeoRegion.name.trim();
+        const pSido = typeof prevGeoRegion.sido === "string" ? prevGeoRegion.sido.trim() : "";
+        const regLen = readStrictArrayLen(state.regionsList);
+        const matches = [];
+        for (let i = 0; i < regLen; i++) {
+          const it = state.regionsList[i];
+          if (it && it.name === pName && (!pSido || it.sido === pSido)) matches.push(it);
+        }
+        if (matches.length === 1 && matches[0].kb_code) {
+          kbCode = matches[0].kb_code;
+          state.selectedKb = kbCode;
+          if (gRegions) {
+            const freshPath = gRegions.querySelector(`path[data-kb="${kbCode}"]`);
+            if (freshPath) state.lastFocusTrigger = freshPath;
+          }
+          repaintChoropleth();
+        }
+      }
+    };
     let geoFailedInPrecheck = false;
     if (!state.regionsReady || !state.releaseTag || state.runId == null) {
       const pReload = loadRegionsIndex(true, ctrl.signal);
@@ -6230,40 +6503,27 @@
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
       if (myIdxGen === state.regionsReqGen) {
         if (reloaded) {
+          remapStaleKbFromIndex();
+          window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
           const geoOk = await reconcileGeoAfterIndexReload();
           if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
-          if (geoOk) {
-            rebuildRegulationLayer();
-            repaintChoropleth();
-          } else {
-            geoFailedInPrecheck = true;
+          if (myIdxGen === state.regionsReqGen) {
+            if (geoOk) {
+              remapStaleKbFromIndex();
+              rebuildRegulationLayer();
+              repaintChoropleth();
+            } else {
+              geoFailedInPrecheck = true;
+            }
           }
-        } else {
+        } else if (!state.regionsReady) {
           rebuildRegulationLayer();
           repaintChoropleth();
+          window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: false, count: 0 } }));
         }
-        window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
       }
     }
-    if (state.regionsReady && !state.regionsByCode[kbCode] && prevGeoRegion && typeof prevGeoRegion.name === "string") {
-      const pName = prevGeoRegion.name.trim();
-      const pSido = typeof prevGeoRegion.sido === "string" ? prevGeoRegion.sido.trim() : "";
-      const regLen = readStrictArrayLen(state.regionsList);
-      const matches = [];
-      for (let i = 0; i < regLen; i++) {
-        const it = state.regionsList[i];
-        if (it && it.name === pName && (!pSido || it.sido === pSido)) matches.push(it);
-      }
-      if (matches.length === 1 && matches[0].kb_code) {
-        kbCode = matches[0].kb_code;
-        state.selectedKb = kbCode;
-        if (gRegions) {
-          const freshPath = gRegions.querySelector(`path[data-kb="${kbCode}"]`);
-          if (freshPath) state.lastFocusTrigger = freshPath;
-        }
-        repaintChoropleth();
-      }
-    }
+    remapStaleKbFromIndex();
 
     let detail = null, districtDongsMap = null;
     try {
@@ -6767,35 +7027,42 @@
   }
 
   function detectPointSido(lon, lat) {
-    if (!state.geo || !state.geo.regions) return "서울";
+    const geoSrc = activeGeoForRead();
+    if (!geoSrc) return "서울";
+    const regLen = readStrictArrayLen(geoSrc.regions);
+    if (regLen <= 0) return "서울";
     const pip = (x, y, ring) => {
+      const rLen = readStrictArrayLen(ring);
+      if (rLen < 4) return false;
       let ins = false;
-      for (let i = 0; i < ring.length - 1; i++) {
+      for (let i = 0; i < rLen - 1; i++) {
         const x1 = ring[i][0], y1 = ring[i][1];
         const x2 = ring[i + 1][0], y2 = ring[i + 1][1];
         if (((y1 > y) !== (y2 > y)) && (x < ((x2 - x1) * (y - y1)) / (y2 - y1 + 1e-18) + x1)) ins = !ins;
       }
       return ins;
     };
-    const regs = state.geo.regions;
-    for (let i = 0; i < regs.length; i++) {
+    const regs = geoSrc.regions;
+    for (let i = 0; i < regLen; i++) {
       const r = regs[i];
-      if (r.sido !== "서울") continue;
-      for (let j = 0; j < (r.polys || []).length; j++) {
+      if (!r || r.sido !== "서울") continue;
+      const pLen = readStrictArrayLen(r.polys);
+      for (let j = 0; j < pLen; j++) {
         if (pip(lon, lat, r.polys[j])) return "서울";
       }
     }
-    for (let i = 0; i < regs.length; i++) {
+    for (let i = 0; i < regLen; i++) {
       const r = regs[i];
-      if (r.sido === "서울") continue;
-      for (let j = 0; j < (r.polys || []).length; j++) {
+      if (!r || r.sido === "서울") continue;
+      const pLen = readStrictArrayLen(r.polys);
+      for (let j = 0; j < pLen; j++) {
         if (pip(lon, lat, r.polys[j])) return "경기";
       }
     }
     let bestSido = "경기", bestD = 1e9;
-    for (let i = 0; i < regs.length; i++) {
-      const c = regs[i].centroid;
-      if (!c) continue;
+    for (let i = 0; i < regLen; i++) {
+      const c = regs[i] && regs[i].centroid;
+      if (readStrictArrayLen(c) < 2) continue;
       const d = Math.hypot((lon - c[0]) * COS_LAT, lat - c[1]);
       if (d < bestD) { bestD = d; bestSido = regs[i].sido; }
     }
@@ -6803,10 +7070,11 @@
   }
 
   function getMapPresets() {
+    const geoSrc = activeGeoForRead();
     return {
       capital: [126.68, 37.24, 127.32, 37.76],
-      all: state.geo ? state.geo.meta.bounds_all : [126.35, 36.89, 127.85, 38.28],
-      seoul: state.geo ? state.geo.meta.bounds_seoul : [126.76, 37.42, 127.19, 37.70],
+      all: geoSrc ? geoSrc.meta.bounds_all : [126.35, 36.89, 127.85, 38.28],
+      seoul: geoSrc ? geoSrc.meta.bounds_seoul : [126.76, 37.42, 127.19, 37.70],
       south: [126.90, 37.16, 127.24, 37.55],
       north: [126.72, 37.53, 127.20, 37.78],
       west: [126.68, 37.36, 126.99, 37.65],
@@ -6873,10 +7141,13 @@
     const prevHwSet = new Set(state.activeHighways);
     const prevSubSet = new Set(state.activeLines);
     try {
-    const boundsAll = copyStrictArray(state.geo.meta && state.geo.meta.bounds_all, 4);
-    const rawRegions = copyStrictArray(state.geo.regions, 67);
-    const hwList = state.geo.highways === undefined ? [] : copyStrictArray(state.geo.highways);
-    const subList = state.geo.subway_lines === undefined ? [] : copyStrictArray(state.geo.subway_lines);
+    const snap = snapshotGeoForRender(state.geo);
+    state.geoSnapshot = snap;
+    state.geoSnapshotSource = state.geo;
+    const boundsAll = snap.meta.bounds_all;
+    const rawRegions = snap.regions;
+    const hwList = snap.highways || [];
+    const subList = snap.subway_lines || [];
     svg.innerHTML = "";
     state.proj = makeProjector(boundsAll);
     state.regionSvgGeom = {};
@@ -7130,6 +7401,10 @@
       }
       const activeKb = tipHoverRegionKb || (!tipFocusDismissed ? tipFocusRegionKb : null) || tipShownKb;
       if (!activeKb) return;
+      if (!state.regionsByCode[activeKb]) {
+        hideTipImmediate();
+        return;
+      }
       const activePath = gRegions ? gRegions.querySelector(`path[data-kb="${activeKb}"]`) : null;
       if (activePath && activePath.getAttribute("tabindex") === "-1") {
         hideTipImmediate();
@@ -7340,10 +7615,10 @@
     });
 
     // 2패스 무이음 수계(한강·7개 지천): 지천→본류 순서로 모든 흰 둑 케이싱 먼저 → 모든 푸른 수면 위에 그려 합류점 끊김 0!
-    const rawRivers = state.geo.rivers === undefined ? [] : copyStrictArray(state.geo.rivers);
+    const rawRivers = snap.rivers || [];
     const sortedMainRivers = rawRivers.slice().sort((a, b) => (a.kind === "main" ? 1 : 0) - (b.kind === "main" ? 1 : 0));
     sortedMainRivers.forEach((rv) => {
-      const d = smoothLineToD(copyStrictArray(rv.coords), proj);
+      const d = smoothLineToD(rv.coords, proj);
       const kind = rv.kind || "tributary";
       gRiverHalos.appendChild(svgEl("path", { d, class: "re-river-halo", "data-river-kind": kind }));
       gRiverCores.appendChild(svgEl("path", { d, class: "re-river-core", "data-river-kind": kind }));
@@ -7354,7 +7629,7 @@
 
     // 2패스 무이음 고속도로(노선은 권역 클리핑, P2-02: 고속도로 라벨은 클립 밖 gViewport에 독립 배치!)
     hwList.forEach((hw) => {
-      const hwCoords = copyStrictArray(hw.coords);
+      const hwCoords = hw.coords;
       const d = smoothLineToD(hwCoords, proj);
       gHwCasings.appendChild(svgEl("path", { d, class: "re-hw-casing", "data-hw-id": hw.id, "stroke-width": "4.2" }));
       gHwCores.appendChild(svgEl("path", { d, class: "re-hw-line", "data-hw-id": hw.id, stroke: hw.color, "stroke-width": "2.0" }));
@@ -7385,7 +7660,7 @@
     ]);
     // 2패스 무이음 지하철·GTX (케이싱·노선은 활성 권역 클리핑 + 역 점·라벨은 활성 시·도 엄격 필터링!)
     subList.forEach((line) => {
-      const sts = copyStrictArray(line.stations);
+      const sts = line.stations;
       const coords = sts.map((s) => [s[1], s[2]]);
       const d = lineToD(coords, proj);
       gSubCasings.appendChild(svgEl("path", { d, class: "re-sub-casing", "data-line-id": line.id, "stroke-width": "4.6" }));
@@ -7417,7 +7692,7 @@
     gSubway.appendChild(gSubTrackClip);
     gSubway.appendChild(gSubMarks);
 
-    const rawBridges = state.geo.bridges === undefined ? [] : copyStrictArray(state.geo.bridges);
+    const rawBridges = snap.bridges || [];
     rawBridges.forEach((br) => {
       if (!br || !br.name || !Number.isFinite(Number(br.lon)) || !Number.isFinite(Number(br.lat))) return;
       const pt = proj(br.lon, br.lat);
@@ -7433,7 +7708,7 @@
       gBridges.appendChild(bg);
     });
 
-    const rawLandmarks = state.geo.landmarks === undefined ? [] : copyStrictArray(state.geo.landmarks);
+    const rawLandmarks = snap.landmarks || [];
     rawLandmarks.forEach((lm) => {
       const pt = proj(lm.lon, lm.lat);
       const lmSido = String(lm.kb || "").startsWith("11") ? "서울" : "경기";
@@ -7681,6 +7956,10 @@
     if (mqDark && typeof mqDark.addEventListener === "function") {
       onManaged(mqDark, "change", onMqDarkChange);
     }
+    // R16-P2-04: 렌더 직후 원본 state.geo 최종 무결성 재확인(4회차 이후 변이 Proxy 즉시 적발·0회 강제변환)!
+    if (!hasAll67DrawablePaths() || !isActiveGeoValidated(state.geo)) {
+      throw new Error("POST_RENDER_GEO_INVALID");
+    }
     return true;
     } catch (renderErr) {
       state.activeHighwaysInitialized = prevHwInit;
@@ -7692,13 +7971,14 @@
   }
 
   function renderTransportControlBars() {
-    if (!state.geo) return;
+    const geoSrc = activeGeoForRead();
+    if (!geoSrc) return;
     // R7-P2-02 + R8-P1-02 + R8-P2-01 + R9-P2-04: 교통 칩 바 구축 중 예외 시 부분 바 정리·전파 + 빈 레이어 전체 토글 무효화!
     const hwBar = document.getElementById("re-highway-bar");
     const subBar = document.getElementById("re-subway-bar");
     try {
-      const hwArr = state.geo.highways === undefined ? [] : copyStrictArray(state.geo.highways);
-      const subArr = state.geo.subway_lines === undefined ? [] : copyStrictArray(state.geo.subway_lines);
+      const hwArr = geoSrc.highways === undefined ? [] : copyStrictArray(geoSrc.highways);
+      const subArr = geoSrc.subway_lines === undefined ? [] : copyStrictArray(geoSrc.subway_lines);
       if (hwBar) {
         hwBar.innerHTML =
           '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">고속도로 선택:</span>' +
@@ -7722,8 +8002,9 @@
         const allHwBtn = hwBar.querySelector("[data-hw-all]");
         if (allHwBtn) {
           allHwBtn.addEventListener("click", () => {
-            if (!state.geo || !gRegions) return;
-            const allIds = (state.geo.highways || []).map((h) => h.id);
+            const gNow = activeGeoForRead();
+            if (!gNow || !gRegions) return;
+            const allIds = (gNow.highways === undefined ? [] : copyStrictArray(gNow.highways)).map((h) => h.id);
             if (!allIds.length) return;
             const allActive = allIds.every((id) => state.activeHighways.has(id));
             state.activeHighways = new Set(allActive ? [] : allIds);
@@ -7757,8 +8038,9 @@
         const allBtn = subBar.querySelector("[data-sub-all]");
         if (allBtn) {
           allBtn.addEventListener("click", () => {
-            if (!state.geo || !gRegions) return;
-            const allIds = (state.geo.subway_lines || []).map((l) => l.id);
+            const gNow = activeGeoForRead();
+            if (!gNow || !gRegions) return;
+            const allIds = (gNow.subway_lines === undefined ? [] : copyStrictArray(gNow.subway_lines)).map((l) => l.id);
             if (!allIds.length) return;
             const allActive = allIds.every((id) => state.activeLines.has(id));
             state.activeLines = new Set(allActive ? [] : allIds);
@@ -8209,7 +8491,7 @@
       const savedHwSet = new Set(state.activeHighways);
       const savedSubSet = new Set(state.activeLines);
       try {
-        if (!renderMap() || !gRegions || gRegions.querySelectorAll("path.re-region-path").length !== 67) {
+        if (!renderMap() || !hasAll67DrawablePaths()) {
           throw new Error("MOUNT_RENDER_INCOMPLETE");
         }
         renderTransportControlBars();
@@ -8250,20 +8532,32 @@
   }
 
   function retryLoadReRegions() {
-    // P1-01 + P2-14 + R16-P2-02: 동시 다중 재시도 병합 + 지도·비지도(/re/screener/) 모두 활성 지오 재검증 및 규제 오버레이 동기화!
-    if (state.retryPromise) return state.retryPromise;
-    state.retryPromise = (async () => {
+    // P1-01 + P2-14 + R16-P1-03/P2-02: 세대-인지 재시도 소유권(구 재시도가 대체되면 첫 클릭 즉시 새 재시도 시작 + 지오 대기 후 세대 재확인)!
+    if (
+      state.retryPromise &&
+      state.retryIdxGen === state.regionsReqGen &&
+      (!state.retryGeoGen || state.retryGeoGen === state.geoReqGen)
+    ) {
+      return state.retryPromise;
+    }
+    const myRetryP = (async () => {
       const pIdx = loadRegionsIndex(true);
       const myIdxGen = state.regionsReqGen;
+      state.retryIdxGen = myIdxGen;
+      state.retryGeoGen = 0;
       state.regionsPromise = pIdx;
+      let reloaded = false;
       try {
-        await pIdx;
+        reloaded = await pIdx;
       } finally {
         if (state.regionsPromise === pIdx) state.regionsPromise = null;
       }
       if (myIdxGen === state.regionsReqGen) {
         const mapSvg = document.getElementById("re-map-svg");
-        const geoOk = await reconcileGeoAfterIndexReload();
+        const pRec = reconcileGeoAfterIndexReload();
+        state.retryGeoGen = state.geoReqGen;
+        const geoOk = await pRec;
+        if (myIdxGen !== state.regionsReqGen) return state.regionsReady;
         if (mapSvg) {
           if (geoOk) {
             mountOrUpdateMap();
@@ -8281,17 +8575,25 @@
             }
           }
         }
-        window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
+        if (reloaded || !state.regionsReady) {
+          window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
+        }
       }
-      return state.regionsReady;
+      return reloaded && state.regionsReady;
     })().finally(() => {
-      state.retryPromise = null;
+      if (state.retryPromise === myRetryP) {
+        state.retryPromise = null;
+        state.retryIdxGen = 0;
+        state.retryGeoGen = 0;
+      }
     });
-    return state.retryPromise;
+    state.retryPromise = myRetryP;
+    return myRetryP;
   }
   window.retryLoadReRegions = retryLoadReRegions;
 
   async function init() {
+    const initDrawerSeq = state.drawerReqSeq;
     // 드로어 키보드·배경막·위임 클릭은 데이터 로드 이전에 최우선 1회 등록 (P2-14 초기 클릭 유실 0건!)
     if (!state.drawerKeydownWired) {
       document.addEventListener("keydown", handleDrawerKeydownTrap);
@@ -8340,9 +8642,10 @@
       }
     }
 
+    // R16-P2-01: 초기 로드 도중 사용자가 이미 다른 드로어를 열거나 닫았다면(drawerReqSeq 변동) URL ?region= 자동 오픈을 생략해 사용자 의도 보존!
     const params = new URLSearchParams(window.location.search);
     const reqKb = params.get("region");
-    if (reqKb && /^\d{10}$/.test(reqKb)) {
+    if (reqKb && /^\d{10}$/.test(reqKb) && state.drawerReqSeq === initDrawerSeq) {
       const gr = safeFindGeoRegion(reqKb);
       if (gr) fitBounds(gr.bbox, 0.48);
       openRegionDrawer(reqKb, null, null, null);
