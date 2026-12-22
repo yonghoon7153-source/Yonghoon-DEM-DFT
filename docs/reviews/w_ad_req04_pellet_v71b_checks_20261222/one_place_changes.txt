@@ -1,0 +1,33 @@
+One-place changes of every new line (script outside the repository), 566 without the 97 text constants: first run with the tests of commit 5bb221693.
+run 566 · caught 537 · not caught 29; those again with the final module and tests (ALIVE = no test sees it):
+[11930, 'const', 0, 761] | return isinstance(x, bool) or getattr(getattr(x, "dtype", None), "kind", "") == "b" and getattr(x, "ndim", 1)  | ALIVE
+[11941, 'cmp', 0, 778] | blown = exc.reason == "nonfinite" or exc.reason == "out_of_range" and abs(float(x)) > 1 | ALIVE
+[6728, 'const', 0, 1034] | after = ri.S3_step if _is_step(ri.S3_step) else -1         # S3 걸음을 모르면 그것이 결함이다 (사건마다 다시 세지 않는다) | ALIVE
+[7263, 'ifexp', 0, 1284] | for x in got[k] if not c else ():                  # 어느 입력이 그 런인지 모른다 → 자기 사유는 적지 않고 침대의 사유만 함께 적는다 | ALIVE
+[7130, 'drop', 2, 1215] | if a.ri.W_Jm2 == b.ri.W_Jm2 or ident[id(a)] != ident[id(b)] or None in ident[id(a)]:                  # 같은 침대  | test_PA71_01_runs_whose_settings_nobody_knows_are_not_compared
+[7151, 'drop', 0, 1226] | lists = [{b.bond_id: ((b.i, b.j), _text(b.a_req_um)) for b in m.ri.bonds} for m in main if m.digest and m.ri.b | not in the final module
+[14319, 'const', 0, 778] | blown = exc.reason == "nonfinite" or exc.reason == "out_of_range" and abs(float(x)) > 1 | ALIVE
+[3765, 'const', 0, 849] | def bed_fault(self, name: str, n: int = 1) -> None: | test_PA71_02_one_file_in_two_places
+[4074, 'drop', 1, 1037] | if isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and e[0] in ids and _is_step(e[1]) and e[1] > | ALIVE
+[4074, 'drop', 2, 1037] | if isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and e[0] in ids and _is_step(e[1]) and e[1] > | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+[4166, 'if', 1, 1095] | if c.ri.holds[s].forces is None: | test_PA71_04_a_defect_of_the_input_holds_both_holds
+[1808, 'del', 0, 829] | self.paired = False                                    # 결합 목록의 번호와 쌍이 모두 제대로다 (아니면 어느 결합이 안쪽인지 몰라 힘을 견줄 수 없다) | ALIVE
+[17223, 'cmp', 1, 964] | elif exact(A) < 0 or d <= 0 or exact(A) and not 1e-280 < float(A) < 1e280:                      # 끝의 둘 = 용량 ·  | ALIVE
+[3717, 'const', 0, 829] | self.paired = False                                    # 결합 목록의 번호와 쌍이 모두 제대로다 (아니면 어느 결합이 안쪽인지 몰라 힘을 견줄 수 없다) | ALIVE
+[17815, 'const', 0, 964] | elif exact(A) < 0 or d <= 0 or exact(A) and not 1e-280 < float(A) < 1e280:                      # 끝의 둘 = 용량 ·  | ALIVE
+[12258, 'drop', 0, 964] | elif exact(A) < 0 or d <= 0 or exact(A) and not 1e-280 < float(A) < 1e280:                      # 끝의 둘 = 용량 ·  | ALIVE
+[17223, 'cmp', 0, 964] | elif exact(A) < 0 or d <= 0 or exact(A) and not 1e-280 < float(A) < 1e280:                      # 끝의 둘 = 용량 ·  | ALIVE
+[12419, 'const', 0, 1037] | if isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and e[0] in ids and _is_step(e[1]) and e[1] > | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+[7151, 'bool', 0, 1226] | lists = [{b.bond_id: ((b.i, b.j), _text(b.a_req_um)) for b in m.ri.bonds} for m in main if m.digest and m.ri.b | not in the final module
+[7171, 'ifexp', 0, 1237] | mine = {b.bond_id: (b.i, b.j) for b in c.ri.bonds or ()} if c.digest else None | test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm
+[15084, 'drop', 1, 1237] | mine = {b.bond_id: (b.i, b.j) for b in c.ri.bonds or ()} if c.digest else None | ALIVE
+[14579, 'const', 0, 985] | if "face_id" not in c.why[HOLDS[0]].get("input_defect", {}): | ALIVE
+[16347, 'drop', 1, 1102] | still = {b for b in dead & set(rows) if b in torn or any(x is not None or kind for x, kind in rows[b])}   # 끊긴 | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+[7172, 'drop', 0, 1238] | if mine is not None and "bond_list" not in tech and any({b: x[0] for b, x in m.items()} != mine for m in lists | test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm
+[1989, 'del', 0, 1033] | sound = False | test_PA71_10_a_bond_written_twice
+[7151, 'drop', 1, 1226] | lists = [{b.bond_id: ((b.i, b.j), _text(b.a_req_um)) for b in m.ri.bonds} for m in main if m.digest and m.ri.b | not in the final module
+[2131, 'drop', 0, 1200] | if main and len(originals) > 1: | test_PA71_09_a_comparison_run_on_its_own_is_compared_with_nothing
+[3861, 'del', 0, 904] | continue | test_PA71_04_a_defect_of_the_input_holds_both_holds
+[9872, 'drop', 0, 1102] | still = {b for b in dead & set(rows) if b in torn or any(x is not None or kind for x, kind in rows[b])}   # 끊긴 | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+[4074, 'drop', 1, 1037]: closed afterwards (an event of three numbers, test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own).  The other ALIVE ones change nothing that can be seen:
+defaults that are never used, a bound that no value reaches, a check that the next one repeats.  'not in the final module': the condition that hid the hole with three empty bond lists.

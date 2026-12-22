@@ -1,0 +1,26 @@
+pairs71.py, all 60 parts · module sha256 a9f891ba6cc025b8b5e35348a157d4a8e5fc71ee5d42483c23f9645c1ffb95f0 (one line before the final one: empty bond lists in all three main runs, out of reach of two defects)
+parts 60 · pairs tried 413448 of 413448 · B needs what A took away (no such input) 2776 · compared with `decide` itself 4256
+pairs that free a cell which A alone or B alone holds: 3877 (cells 23439)
+text   1840
+         1512  text: no dump   e.g. rec25_empty@W0.56 + EXCESS_2p5_Fs_edge@W0.56 (same run, 6 cells)
+          184  text: break   e.g. break_consistent_37@9000@W0.56 + EXCESS_2p5_Fs_inner@W0.56 (same run, 8 cells)
+          108  text: source test   e.g. src_failed@W0.56 + EXCESS_2p5_Fs_edge@W0.56 (same run, 6 cells)
+           36  text: absent   e.g. EXCESS_2p5_Fn_inner@W0.28 + INPUT_ABSENT@W0.56 (other run, 6 cells)
+gone   1673
+         1673  -   e.g. rec25_none@W0.11 + rec25_empty@W0.11 (same run, 6 cells)
+OPEN   188
+          188  -   e.g. f25_no_edge@W0.28 + f25_row_none@W0.28 (same run, 7 cells)
+scale  140
+          140  -   e.g. f25_Fs_none_inner@W0.56 + EXCESS_2p5_Fs_edge@W0.56 (same run, 8 cells)
+same   36
+           36  -   e.g. EXCESS_2p5_Fs_inner@W0.28 + EXCESS_2p5_Fs_inner@W0.56 (other run, 8 cells)
+defects that open a pair, by how often: src_failed 72, break_consistent_37@9000 72, dstep25_none 62, dsha25_int 62, dstep30_none 62, rec30_drop_lead 62, dsha30_int 62, dstep25_plus1 62, dstep30_plus1 62, rec30_empty 62, dsha30_none 62, dsha25_none 62
+OPEN = not placed by the rules of pairs71.py; judge.txt: the text itself lets every one of them go (0 LEAVES), the two changes together leave nothing to see
+
+Six parts again with the final module (a97a35e8811df0fbef016f15bedb6d78d84980d2179651104ba30963b8c4dca1): the same numbers
+part 5/60: 6891 of 6891 · not possible 42 · released {'text': 23, 'scale': 1, 'gone': 24, 'OPEN': 1} · compared with decide 71 · 23 s
+part 15/60: 6891 of 6891 · not possible 48 · released {'text': 23, 'gone': 28, 'scale': 1, 'OPEN': 2} · compared with decide 71 · 23 s
+part 25/60: 6891 of 6891 · not possible 45 · released {'text': 44, 'gone': 22, 'scale': 3, 'same': 2} · compared with decide 71 · 33 s
+part 35/60: 6891 of 6891 · not possible 48 · released {'text': 25, 'gone': 41, 'OPEN': 3, 'scale': 3} · compared with decide 70 · 25 s
+part 45/60: 6891 of 6891 · not possible 47 · released {'text': 23, 'OPEN': 3, 'gone': 29, 'scale': 1} · compared with decide 71 · 23 s
+part 55/60: 6890 of 6890 · not possible 45 · released {'text': 34, 'gone': 17, 'OPEN': 4, 'scale': 4, 'same': 1} · compared with decide 71 · 29 s
