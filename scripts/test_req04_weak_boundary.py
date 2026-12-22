@@ -1990,6 +1990,9 @@ class TestV71(Case):
         inside = pack.inside_verdicts.decode("utf-8")
         self.assertIn("ac_source_invalid/ac_ge_R:1;ac_source_invalid/ac_missing:1;ac_source_invalid/ac_nonfinite:1", inside)
         self.assertNotIn(b"ac_missing", pack.files["verdicts.csv"])
+        for pack in (pack, packaged()[1]):                     # the list that stays says the same as the one that leaves, line by line and with the same files, plus the three columns
+            cols, lines = read_csv(pack.inside_verdicts)
+            self.assertEqual((tuple(cols), [{c: x[c] for c in wb.VERDICT_COLUMNS} for x in lines]), (wb.INSIDE_VERDICT_COLUMNS, read_csv(pack.files["verdicts.csv"])[1]))
 
     # ── R4V7C-P201 ──
     def test_V71C201_the_list_of_bonds_is_what_can_be_empty(self):
