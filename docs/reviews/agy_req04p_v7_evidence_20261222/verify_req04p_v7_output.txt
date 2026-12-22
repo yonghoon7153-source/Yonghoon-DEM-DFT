@@ -1,0 +1,41 @@
+=== [SECTION 1] Target SHA-256, Line Counts, and Frozen Files ===
+  docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md: lines=1027 bytes=291936 sha256=055119a729c525f6a58e378dee38520054d80a0853f08eaaffe6dc51a06a9a35
+  docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md: lines=836 bytes=216768 sha256=6fd30783887a4834c8f6a6dc4570726366297021ce6a86da3ca1abcd78f06a28
+  docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md: lines=260 bytes=42547 sha256=a9c4db16692ffe5910df78f4395b238c660680915aaa3d9ac1fdad30bf78c328
+  scripts/req04_weak_boundary.py: lines=1277 bytes=72731 sha256=b7bba0df98d7e3be568594e2fc9acf92b2bb5169d443cf243c7907b934b76869
+  scripts/test_req04_weak_boundary.py: lines=1891 bytes=156620 sha256=182f3c23144d4880068a7de121c3d2d88eecf3ee2e8c64101ba64df3b74846fe
+  scripts/req03_trackb_pellet_runner.py: lines=2216 bytes=109931 sha256=e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4
+  scripts/req03_trackb_bpm_mapping.py: lines=348 bytes=14355 sha256=7769c6e93a41352df4f0b0b19663469293a18e7ef01500032e9597232602eff8
+  module_counts: REASONS=20 LABELS=9 COPY_COLUMNS=39 TABLE_COLUMNS=72 OUT_TABLE_COLUMNS=70 VERDICT_COLUMNS=17
+  v7_contains_SENTENCE_verbatim=True
+  v7_contains_LIMIT_STATEMENT_verbatim=True
+
+=== [SECTION 2] Hand Examples & Python 3.12+ Quantile Flip vs v7 Exact Quantiles ===
+  examples_lines=39 sha256=57fe6b1df6b131ab12938bf59cfce740bd38a5ae075b02eb6cf1539f43b421f6
+  python_minor_ge_312=True
+  [Python>=3.12_sum_sensitive] k=10: v6_q_area=0.5 | v7_exact=0.0 flags=('qa_eq_min',)
+  [Python>=3.12_sum_sensitive] k=50: v6_q_area=0.5 | v7_exact=0.0 flags=('qa_eq_min',)
+  [Python>=3.12_sum_sensitive] k=90: v6_q_area=0.5 | v7_exact=0.0 flags=('qa_eq_min',)
+
+=== [SECTION 3] Part B Normal-Input Checks (C1, C2, C3) ===
+  C1_copy_to_table_rebuilt_mismatches=0 (checked_cells=2)
+  C1_hold2p5_emitted_files=0 hold3p0_byte_identical_across_2p5_vs_3p0_break=True
+  C2_log_radius_bins_stress: sets=500 bound_violations=0 non_minimal=0
+  C2_all_bonds_broken: verdicts=[('hold_2p5', 'GO', ''), ('hold_3p0', 'GO', '')] all_faces(phi_p10=0.0,ub_broken_cnt=0.6666666666666666) bonded_faces(dist_na=no_bonded_face_in_bin;bonded_only_row)
+  C2_C3_comp_F_rc_mismatch: [('hold_2p5', 'HOLD', ['coefficient_mismatch']), ('hold_3p0', 'HOLD', ['coefficient_mismatch'])]
+  C2_C3_comp_face_open: [('hold_2p5', 'HOLD', ['face_list_open']), ('hold_3p0', 'HOLD', ['face_list_open'])]
+  C2_C3_comp_main_wcheck_fail: [('hold_2p5', 'HOLD', ['wcheck_fail']), ('hold_3p0', 'HOLD', ['wcheck_fail'])]
+  C2_C3_comp_main_wcheck_tech_hold: [('hold_2p5', 'HOLD', ['wcheck_tech_hold']), ('hold_3p0', 'HOLD', ['wcheck_tech_hold'])]
+  C3_wcheck_priority: exceed+Fn_na=('fail', 'normal_na') Fn_na_only=('wcheck_normal_na', 'normal_na') normal_only=('pass', 'normal_only')
+
+=== [SECTION 4] New Findings Direct Reproductions (P2: R4V7A-P201..P204, P3: R4V7A-P301) ===
+  R4V7A-P201a_dup_bond_id: decide=[('hold_2p5', 'HOLD', {'input_defect': {'bond_pair': 1}, 'survivor_mismatch': {'': 1}}), ('hold_3p0', 'HOLD', {'input_defect': {'bond_pair': 1}, 'survivor_mismatch': {'': 1}})] | package=UNCAUGHT_WeakBoundaryError:bond_face_mismatch
+  R4V7A-P201b_neg_bond_id: package=UNCAUGHT_WeakBoundaryError:bond_face_mismatch
+  R4V7A-P202_comp_setup_None: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})] emitted_files=6
+  R4V7A-P202_comp_setup_garbage: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})] emitted_files=6
+  R4V7A-P202_comp_setup_mpi_bool_True: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})] emitted_files=6
+  R4V7A-P202_main_mpi_bool_True: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})]
+  R4V7A-P203a_inner_surrounded_by_boundary: true_open_cells=[1] | read_face_copy_accepted_faces=10/11
+  R4V7A-P203bc_read_face_copy_tamper: neg_broken_accepted=15 non_unit_normal_accepted=15
+  R4V7A-P204_sentence_omissions: rho=pure_bond_network n_face_phi_gt1=2 pure_bond_network_in_labels=False pure_bond_network_in_sentence=False phi_gt1_in_sentence=False
+  R4V7A-P301_minor: float_1e-305_val=1.0 str_1e-305=REFUSED:out_of_range neg_zero_signbit=-1.0 boundary_sentence_NA_pct=True noface_break_inner=0/5 boundary=0/2 label_has_1=True
