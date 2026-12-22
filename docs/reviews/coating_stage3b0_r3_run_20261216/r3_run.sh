@@ -17,6 +17,8 @@
 # Tool v2.9.1 (CA29-01 ... 08): a submitted job writes its own number into the marker of its submission before it does anything
 # else, or computes nothing (--mark): a marker without a number is none, whatever was computed has its number here, and a job
 # that is over before anyone asked is found by it.  release leaves what is another command's by now.
+# Tool v2.9.2 (CK291-01 / 02): start looks for attempts again after the queue and the accounting have answered; an older job's
+# number is set aside only while the marker still holds it: the number of a job that has started stays where it is asked for.
 # Tool v2 (R3T-P108 / P302): start re-applies the probe rule with this launch's workers and job memory (200 probe steps,
 # s202, this registration); rerun passes the same pre-submit checks as start; the driver runs in isolated mode (-I);
 # only the job number of a multi-cluster sbatch answer is kept.
@@ -658,13 +660,22 @@ settle_submission() {
 }
 
 # The number of an older job (over, submission_over) goes to <marker>.over_<job number> before sbatch is asked: the new job would take
-# it for another job of its own submission.
+# it for another job of its own submission.  v2.9.2 (CK291-02): that number only.  A command that waited here for long may find
+# the number of a job in the marker that was submitted meanwhile (its lock was given back, 'release' on another login node).
 set_marker_aside() {
-    local mark="$RUN/$LOCK_MARK"
+    local mark="$RUN/$LOCK_MARK" aside="$RUN/${LOCK_MARK}.over_${LOCK_HAD}" got
     # a process is at its turn for milliseconds: a turn of some minutes was left by a killed one
     find "$(marker_turn "$mark")" -maxdepth 0 -mmin +5 -exec rmdir {} \; 2>/dev/null
-    if [ -n "$LOCK_HAD" ]; then
-        mv -fT "$mark" "${mark}.over_${LOCK_HAD}" 2>/dev/null
+    if [ -n "$LOCK_HAD" ] && [ "$(marker_number "$mark")" = "$LOCK_HAD" ]; then
+        mv -fT "$mark" "$aside" 2>/dev/null
+        got="$(marker_number "$aside")"
+        if [ -z "$got" ] || [ "$got" = "$LOCK_HAD" ]; then
+            :
+        else
+            mv -nT "$aside" "$mark" 2>/dev/null
+            echo "STOP another submission was made while this command waited (${LOCK_MARK}: job ${got}) - nothing was submitted"
+            return 2
+        fi
     fi
     if [ -n "$LOCK_HAD" ] && [ "$(marker_number "$mark")" = "$LOCK_HAD" ]; then
         echo "STOP the marker of the older job ${LOCK_HAD} could not be renamed (${LOCK_MARK}) - nothing was submitted"
@@ -854,6 +865,11 @@ do_start() {
     fi
     if [ -n "$(marker_number "$RUN/jobid.txt")" ]; then
         own_answers || return 2
+        # v2.9.2 (CK291-01): once more after the answers: the job may have started, and be over, since the first look
+        if any_attempt; then
+            echo "STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun"
+            return 2
+        fi
         submission_over "$RUN/jobid.txt" "the launch (one per folder)" || return 2
     fi
     local mk dec
