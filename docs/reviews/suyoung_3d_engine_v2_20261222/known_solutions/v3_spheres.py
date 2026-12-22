@@ -13,9 +13,12 @@ Inputs   elastic AM: E 140 GPa, nu 0.25, density 4.85 / 1.64 (registered), yield
          start: open gaps of START_GAP cells at the contact under test (one: at floor and lid; two: between the spheres, half of it at
          the walls), so that a rule that pushes too early shows it; every sphere already moves with its final mean speed (one: 1/2,
          two: 1/4 and 3/4 of the lid), then all gaps close at the same time and gently
-Measured F = mean of lid and floor load of a frame (20 steps), d at the middle of the frame; problem 'two' also how far the centres
-         have moved sideways: a column of two spheres is unstable and rolls off when it is pressed too slowly (seen at 12 cells and
-         Mach 0.01 from d = 2.5 cells), such a frame is no answer to the question and the run is void beyond 0.1 cell
+Guide    after every frame (20 steps) the rigid motion of each sphere is set right: no sideways speed, no spin, and a fifth of the
+         deviation of its mean vertical speed from the even one (parts of the lid speed as above) is taken away (24 cells; 1 / cells).
+         Hertz and finite elements ask for a pressed column that stays upright and does not swing.  Without the guide (first run,
+         --free; 24 cells, Mach 0.01) the two spheres rolled off sideways on opening, and the column swung: one swing lasts as long as
+         the contact edge needs from one ring of grid nodes to the next, the force went up and down by 5 %.
+Measured F = mean of lid and floor load of a frame, d at the middle of the frame;  energy the guide takes away / work of the lid
 Lines    [design V3] |F / F_hertz - 1| <= 5 % for every frame with d >= 2 cells, and smaller with smaller cells
          [added]     the same line against the finite-element force of the same problem
          [design V5] (--unload) work given back on opening >= 95 % of the work put in; lid load never negative, zero after parting
@@ -53,6 +56,7 @@ def main():
     ap.add_argument("--depth-cells", type=float, required=True, help="last d")
     ap.add_argument("--start-gap", type=float, default=START_GAP, help="cells (1 is enough for 'local_gap')")
     ap.add_argument("--unload", action="store_true")
+    ap.add_argument("--free", action="store_true", help="no guide")
     ap.add_argument("--shift-cells", type=float, nargs=3, default=(0.0, 0.0, 0.0), help="place of the spheres on the grid (x, y; z must be 0)")
     ap.add_argument("--arch", default="cpu")
     ap.add_argument("--threads", type=int, default=1)
@@ -73,7 +77,8 @@ def main():
                               friction=((FRICTION,),), box_um=(WIDTH, WIDTH, top + 0.1), cells_per_um=a.cells, lid_um=top)
     sim = eng.Engine(bed, touch_rule=a.touch, wall_touch_rule=a.wall_touch)
     R, area, star = 0.5 * a.cells, (WIDTH * a.cells) ** 2, E / (1.0 - NU ** 2)
-    rows, low, aside = [], 0.0, 0.0
+    rows, low, aside, taken = [], 0.0, 0.0, 0.0
+    of, keep = [bed.body == b for b in range(n)], 1.0 - 0.2 * 24.0 / a.cells
 
     def depth():
         if n == 1:
@@ -81,21 +86,40 @@ def main():
         c = [sim.body_centre(b) for b in (0, 1)]
         return (1.0 - (c[1][2] - c[0][2])) * a.cells
 
+    def guide(speed):
+        """Takes sideways speed, spin and part of the swing out of the rigid motion of every sphere; returns the energy taken away."""
+        x, v0, C = sim.points(), sim.v.to_numpy(), sim.C.to_numpy()
+        new, gone = v0.copy(), 0.0
+        for b, m in enumerate(of):
+            r = sim._around(x[m] - sim.body_centre(b)) / bed.lx_um
+            mean = v0[m].astype(float).mean(0)
+            spin = np.cross(r, v0[m] - mean).sum(0) / (2.0 / 3.0 * (r ** 2).sum())
+            even = part[b] * speed
+            want = np.array([0.0, 0.0, even + keep * (mean[2] - even)])
+            new[m] = v0[m] - mean - np.cross(spin, r) + want
+            C[m] -= np.array([[0.0, -spin[2], spin[1]], [spin[2], 0.0, -spin[0]], [-spin[1], spin[0], 0.0]], dtype=np.float32)
+            gone += 0.5 * RHO * bed.body_pvol[b] * float((v0[m].astype(float) ** 2).sum() - (new[m].astype(float) ** 2).sum())
+        sim.v.from_numpy(new)
+        sim.C.from_numpy(C)
+        return gone
+
     def frame(speed, phase):
-        nonlocal low, aside
+        nonlocal low, aside, taken
         d0 = depth()
         sim.run(20, speed)
         fr = sim.frame()
         low = min(low, fr["p_lid_min_gpa"])
         if n == 2:
             aside = max(aside, float(np.linalg.norm((sim.body_centre(1) - sim.body_centre(0))[:2])) * a.cells)
+        if not a.free:
+            taken += guide(speed)
         rows.append((dict(load=0, unload=1)[phase], 0.5 * (d0 + depth()), fr["p_lid_gpa"] * area, fr["p_floor_gpa"] * area, fr["w_lid"], fr["remainder"], fr["e_kinetic"]))
         return fr
 
     fr = sim.frame()
     while depth() < a.depth_cells:
         fr = frame(-v, "load")
-    w_in, travel, aside_load = fr["w_lid"], 0.0, aside
+    w_in, travel, aside_load, taken_load = fr["w_lid"], 0.0, aside, taken
     if a.unload:
         while travel < a.depth_cells * n + 1.5:                              # opens 1.5 cells beyond the height at which all touched
             fr = frame(+v, "unload")
@@ -113,16 +137,16 @@ def main():
                hertz_own_error_in_window=[float(q) for q in fe_over_hertz(np.array([d[use][0], d[-1]]) / 2.0 / R) - 1],
                at_cells={f"{q:g}": [round(float(np.interp(q, d[d > 0], hz[d > 0])), 4), round(float(np.interp(q, d[d > 0], fe[d > 0])), 4)] for q in np.arange(0.5, d[-1], 0.5)},
                load_begins_at_d_cells=float(d[np.argmax(F > 1e-3 * F.max())]), lid_floor_difference=float(np.abs(up[use, 2] - up[use, 3]).max() / F.max()),
-               sideways_cells=aside_load, valid=bool(aside_load <= 0.1))
+               sideways_cells=aside_load, guide_takes_of_lid_work=taken_load / w_in)
     passed = {"V3 against Hertz": bool(res["worst_against_hertz"] <= LINE), "V3 against finite elements": bool(res["worst_against_fe"] <= LINE)}
     if a.unload:
         back = r[r[:, 0] == 1]
-        res.update(sideways_cells_unload=aside, work_back=float((w_in - fr["w_lid"]) / w_in), lowest_lid_load=float(low), lid_load_at_end=float(back[-1, 2]),
+        res.update(sideways_cells_unload=aside, guide_takes_of_lid_work_all=taken / w_in, work_back=float((w_in - fr["w_lid"]) / w_in), lowest_lid_load=float(low), lid_load_at_end=float(back[-1, 2]),
                    opens_at_d_cells=float(back[np.argmax(back[:, 2] <= 1e-6 * F.max()), 1]))
         passed["V5"] = bool(res["work_back"] >= LINE_WORK and low >= 0.0 and back[-1, 2] == 0.0)
-    name = f"v3_{a.problem}_{a.cells}c_pair-{a.touch}_wall-{a.wall_touch}{'_unload' if a.unload else ''}{a.tag}"
+    name = f"v3_{a.problem}_{a.cells}c_pair-{a.touch}_wall-{a.wall_touch}{'_unload' if a.unload else ''}{'_free' if a.free else ''}{a.tag}"
     common.write(name, a.out, dict(e_gpa=E, nu=NU, rho=RHO, friction=FRICTION, cells_per_diameter=a.cells, box_diameters=WIDTH, start_gap_cells=a.start_gap, mach=a.mach, depth_cells=a.depth_cells,
-                                   shift_cells=list(a.shift_cells), touch_rule=a.touch, wall_touch_rule=a.wall_touch, dt=sim.dt),
+                                   shift_cells=list(a.shift_cells), touch_rule=a.touch, wall_touch_rule=a.wall_touch, guide=not a.free, dt=sim.dt),
                  dict(hertz=f"|F/F_hertz - 1| <= {LINE} for d >= {FROM_CELLS} cells", fe=f"|F/F_fe - 1| <= {LINE} for d >= {FROM_CELLS} cells", v5=f"work back >= {LINE_WORK}, no pull"),
                  res, passed)
     keep = r[:: max(1, len(r) // 250)]
