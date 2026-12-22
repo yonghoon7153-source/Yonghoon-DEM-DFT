@@ -305,10 +305,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4339,127.0024,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4335,127.0034,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=과천시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4111700000": {
     "kb_code": "4111700000",
@@ -620,10 +620,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2752,127.0568,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2751,127.0569,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 영통구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4117100000": {
     "kb_code": "4117100000",
@@ -872,9 +872,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4042,126.9116,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4039,126.9113,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안양시 만안구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

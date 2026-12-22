@@ -223,11 +223,11 @@
       109.5
     ],
     "admin_dong_map": {
-      "북아현동": "북아현동",
-      "충현동": "북아현동",
-      "북가좌2동": "남가좌동(가재울)",
+      "남가좌1동": "남가좌동(가재울)",
       "남가좌2동": "남가좌동(가재울)",
-      "남가좌1동": "남가좌동(가재울)"
+      "북가좌2동": "남가좌동(가재울)",
+      "충현동": "북아현동",
+      "북아현동": "북아현동"
     },
     "dongs": [
       {
@@ -313,10 +313,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5746,126.9411,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5772,126.9394,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=서대문구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1123000000": {
     "kb_code": "1123000000",
@@ -547,13 +547,13 @@
       112.92
     ],
     "admin_dong_map": {
-      "이문2동": "청량리동·이문동",
-      "이문1동": "청량리동·이문동",
-      "답십리2동": "전농동·답십리동",
-      "답십리1동": "전농동·답십리동",
-      "전농2동": "전농동·답십리동",
+      "청량리동": "청량리동·이문동",
       "전농1동": "전농동·답십리동",
-      "청량리동": "청량리동·이문동"
+      "전농2동": "전농동·답십리동",
+      "답십리2동": "전농동·답십리동",
+      "이문1동": "청량리동·이문동",
+      "이문2동": "청량리동·이문동",
+      "답십리1동": "전농동·답십리동"
     },
     "dongs": [
       {
@@ -609,7 +609,7 @@
           {
             "name": "청량리역 롯데캐슬 SKY-L65",
             "lon": 127.0462,
-            "lat": 37.5792,
+            "lat": 37.5818,
             "households": 1425,
             "year": 2023,
             "pre_completion": false,
@@ -639,10 +639,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5792,127.0574,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5820,127.0549,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동대문구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4183000000": {
     "kb_code": "4183000000",
@@ -892,9 +892,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5182,127.5791,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5182,127.5787,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=양평군+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

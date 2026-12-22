@@ -235,16 +235,16 @@
       110.9
     ],
     "admin_dong_map": {
-      "문래동": "당산동·문래동",
-      "신길7동": "신길동",
-      "신길6동": "신길동",
-      "신길5동": "신길동",
-      "신길4동": "신길동",
-      "신길3동": "신길동",
-      "신길1동": "신길동",
-      "당산2동": "당산동·문래동",
+      "여의동": "여의도동",
       "당산1동": "당산동·문래동",
-      "여의동": "여의도동"
+      "당산2동": "당산동·문래동",
+      "신길1동": "신길동",
+      "신길3동": "신길동",
+      "신길4동": "신길동",
+      "신길5동": "신길동",
+      "신길6동": "신길동",
+      "신길7동": "신길동",
+      "문래동": "당산동·문래동"
     },
     "dongs": [
       {
@@ -371,10 +371,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5174,126.9121,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5224,126.9101,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=영등포구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1138000000": {
     "kb_code": "1138000000",
@@ -603,12 +603,12 @@
       109.93
     ],
     "admin_dong_map": {
-      "응암3동": "녹번동·응암동",
-      "수색동": "수색동·증산동",
-      "증산동": "수색동·증산동",
-      "응암2동": "녹번동·응암동",
+      "녹번동": "녹번동·응암동",
       "응암1동": "녹번동·응암동",
-      "녹번동": "녹번동·응암동"
+      "응암2동": "녹번동·응암동",
+      "증산동": "수색동·증산동",
+      "수색동": "수색동·증산동",
+      "응암3동": "녹번동·응암동"
     },
     "dongs": [
       {
@@ -694,10 +694,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6171,126.9310,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6199,126.9290,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=은평구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4113100000": {
     "kb_code": "4113100000",
@@ -990,10 +990,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4348,127.1036,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4356,127.1043,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 수정구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4145000000": {
     "kb_code": "4145000000",
@@ -1294,10 +1294,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5226,127.2060,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5226,127.2063,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=하남시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4143000000": {
     "kb_code": "4143000000",
@@ -1566,10 +1566,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3625,126.9896,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3624,126.9897,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=의왕시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4146300000": {
     "kb_code": "4146300000",
@@ -1839,10 +1839,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2673,127.1213,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2672,127.1216,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 기흥구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4155000000": {
     "kb_code": "4155000000",
@@ -2089,9 +2089,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0352,127.3027,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0349,127.3030,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안성시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

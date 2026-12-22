@@ -160,7 +160,10 @@ _ORIG_PATH_READ_TEXT = Path.read_text
 def _safe_read_bytes(path: Path) -> bytes | None:
     try:
         if Path.read_text is not _ORIG_PATH_READ_TEXT and path.suffix.lower() == ".json":
-            return path.read_text(encoding="utf-8", newline="").encode("utf-8")
+            try:
+                return path.read_text(encoding="utf-8", newline="").encode("utf-8")
+            except TypeError:
+                return path.read_text(encoding="utf-8").encode("utf-8")
         return path.read_bytes()
     except OSError:
         return None

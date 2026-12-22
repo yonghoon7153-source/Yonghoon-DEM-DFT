@@ -228,12 +228,12 @@
       105.14
     ],
     "admin_dong_map": {
-      "신정4동": "신정동",
-      "신정7동": "신정동",
-      "신정6동": "신정동",
-      "신정3동": "신정동",
-      "신정2동": "신정동",
       "신정1동": "신정동",
+      "신정2동": "신정동",
+      "신정3동": "신정동",
+      "신정6동": "신정동",
+      "신정7동": "신정동",
+      "신정4동": "신정동",
       "목1동": "목동",
       "신월6동": "목동"
     },
@@ -336,10 +336,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5220,126.8583,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5248,126.8553,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=양천구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1150000000": {
     "kb_code": "1150000000",
@@ -571,22 +571,22 @@
       109.16
     ],
     "admin_dong_map": {
-      "우장산동": "염창동·화곡동",
-      "화곡1동": "염창동·화곡동",
-      "방화1동": "마곡동",
-      "공항동": "마곡동",
-      "발산1동": "마곡동",
-      "가양1동": "마곡동",
-      "화곡8동": "염창동·화곡동",
-      "화곡6동": "염창동·화곡동",
-      "화곡4동": "염창동·화곡동",
-      "화곡3동": "염창동·화곡동",
-      "화곡2동": "염창동·화곡동",
-      "화곡본동": "염창동·화곡동",
-      "등촌3동": "염창동·화곡동",
-      "등촌2동": "염창동·화곡동",
+      "염창동": "염창동·화곡동",
       "등촌1동": "염창동·화곡동",
-      "염창동": "염창동·화곡동"
+      "등촌2동": "염창동·화곡동",
+      "등촌3동": "염창동·화곡동",
+      "화곡본동": "염창동·화곡동",
+      "화곡2동": "염창동·화곡동",
+      "화곡3동": "염창동·화곡동",
+      "화곡4동": "염창동·화곡동",
+      "화곡6동": "염창동·화곡동",
+      "화곡8동": "염창동·화곡동",
+      "가양1동": "마곡동",
+      "발산1동": "마곡동",
+      "공항동": "마곡동",
+      "방화1동": "마곡동",
+      "화곡1동": "염창동·화곡동",
+      "우장산동": "염창동·화곡동"
     },
     "dongs": [
       {
@@ -672,10 +672,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5582,126.8266,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5616,126.8228,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강서구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1126000000": {
     "kb_code": "1126000000",
@@ -905,15 +905,15 @@
       112.17
     ],
     "admin_dong_map": {
-      "면목본동": "면목동·사가정",
-      "신내2동": "상봉동·신내동",
-      "신내1동": "상봉동·신내동",
-      "상봉2동": "상봉동·신내동",
-      "상봉1동": "상봉동·신내동",
-      "면목7동": "면목동·사가정",
-      "면목5동": "면목동·사가정",
+      "면목2동": "면목동·사가정",
       "면목4동": "면목동·사가정",
-      "면목2동": "면목동·사가정"
+      "면목5동": "면목동·사가정",
+      "면목7동": "면목동·사가정",
+      "상봉1동": "상봉동·신내동",
+      "상봉2동": "상봉동·신내동",
+      "신내1동": "상봉동·신내동",
+      "신내2동": "상봉동·신내동",
+      "면목본동": "면목동·사가정"
     },
     "dongs": [
       {
@@ -999,10 +999,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5952,127.0951,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5978,127.0931,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=중랑구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4113300000": {
     "kb_code": "4113300000",
@@ -1269,10 +1269,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4337,127.1641,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4332,127.1636,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 중원구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4121000000": {
     "kb_code": "4121000000",
@@ -1569,10 +1569,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4450,126.8646,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4457,126.8648,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광명시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4111500000": {
     "kb_code": "4111500000",
@@ -1824,10 +1824,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2775,127.0171,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2772,127.0163,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 팔달구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4141000000": {
     "kb_code": "4141000000",
@@ -2080,9 +2080,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3435,126.9207,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3432,126.9212,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=군포시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

@@ -225,11 +225,11 @@
       116.87
     ],
     "admin_dong_map": {
-      "장위3동": "장위동",
-      "장위2동": "장위동",
-      "장위1동": "장위동",
+      "길음1동": "길음동",
       "길음2동": "길음동",
-      "길음1동": "길음동"
+      "장위1동": "장위동",
+      "장위2동": "장위동",
+      "장위3동": "장위동"
     },
     "dongs": [
       {
@@ -315,10 +315,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6030,127.0201,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6061,127.0178,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성북구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4150000000": {
     "kb_code": "4150000000",
@@ -566,9 +566,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2096,127.4809,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2099,127.4811,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=이천시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

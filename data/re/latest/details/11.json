@@ -231,10 +231,10 @@
       104.92
     ],
     "admin_dong_map": {
-      "한남동": "한남동",
-      "한강로동": "한강로동",
+      "이촌1동": "이촌동",
       "이촌2동": "이촌동",
-      "이촌1동": "이촌동"
+      "한강로동": "한강로동",
+      "한남동": "한남동"
     },
     "dongs": [
       {
@@ -361,10 +361,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5296,126.9823,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5315,126.9803,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용산구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1111000000": {
     "kb_code": "1111000000",
@@ -591,13 +591,13 @@
       106.7
     ],
     "admin_dong_map": {
-      "숭인2동": "숭인동·창신동",
-      "숭인1동": "숭인동·창신동",
-      "창신3동": "숭인동·창신동",
-      "창신2동": "숭인동·창신동",
-      "창신1동": "숭인동·창신동",
+      "무악동": "교남동·무악동",
       "교남동": "교남동·무악동",
-      "무악동": "교남동·무악동"
+      "창신1동": "숭인동·창신동",
+      "창신2동": "숭인동·창신동",
+      "창신3동": "숭인동·창신동",
+      "숭인1동": "숭인동·창신동",
+      "숭인2동": "숭인동·창신동"
     },
     "dongs": [
       {
@@ -611,8 +611,8 @@
         "complexes": [
           {
             "name": "경희궁 자이(2·3단지)",
-            "lon": 126.9622,
-            "lat": 37.5698,
+            "lon": 126.9636,
+            "lat": 37.5697,
             "households": 2533,
             "year": 2017,
             "pre_completion": false,
@@ -683,10 +683,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5914,126.9799,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5943,126.9774,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=종로구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1153000000": {
     "kb_code": "1153000000",
@@ -915,12 +915,12 @@
       109.14
     ],
     "admin_dong_map": {
-      "개봉1동": "고척동·개봉동",
-      "개봉3동": "고척동·개봉동",
-      "개봉2동": "고척동·개봉동",
-      "고척2동": "고척동·개봉동",
+      "신도림동": "신도림동",
       "고척1동": "고척동·개봉동",
-      "신도림동": "신도림동"
+      "고척2동": "고척동·개봉동",
+      "개봉2동": "고척동·개봉동",
+      "개봉3동": "고척동·개봉동",
+      "개봉1동": "고척동·개봉동"
     },
     "dongs": [
       {
@@ -1006,10 +1006,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4918,126.8589,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4945,126.8569,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=구로구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1154500000": {
     "kb_code": "1154500000",
@@ -1237,15 +1237,15 @@
       110.37
     ],
     "admin_dong_map": {
-      "시흥5동": "시흥동",
-      "시흥4동": "시흥동",
-      "시흥3동": "시흥동",
-      "시흥2동": "시흥동",
-      "시흥1동": "시흥동",
-      "독산4동": "독산동",
-      "독산3동": "독산동",
+      "독산1동": "독산동",
       "독산2동": "독산동",
-      "독산1동": "독산동"
+      "독산3동": "독산동",
+      "독산4동": "독산동",
+      "시흥1동": "독산동",
+      "시흥2동": "시흥동",
+      "시흥3동": "시흥동",
+      "시흥4동": "시흥동",
+      "시흥5동": "시흥동"
     },
     "dongs": [
       {
@@ -1331,10 +1331,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4576,126.9035,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4603,126.9017,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=금천구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1132000000": {
     "kb_code": "1132000000",
@@ -1562,13 +1562,13 @@
       113.08
     ],
     "admin_dong_map": {
-      "방학3동": "쌍문동·방학동",
-      "방학2동": "쌍문동·방학동",
-      "방학1동": "쌍문동·방학동",
-      "쌍문4동": "쌍문동·방학동",
-      "쌍문3동": "쌍문동·방학동",
-      "쌍문2동": "쌍문동·방학동",
       "쌍문1동": "쌍문동·방학동",
+      "쌍문2동": "쌍문동·방학동",
+      "쌍문3동": "쌍문동·방학동",
+      "쌍문4동": "쌍문동·방학동",
+      "방학1동": "쌍문동·방학동",
+      "방학2동": "쌍문동·방학동",
+      "방학3동": "쌍문동·방학동",
       "창4동": "창동",
       "창5동": "창동",
       "도봉2동": "쌍문동·방학동"
@@ -1642,10 +1642,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6664,127.0345,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6694,127.0324,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=도봉구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4113500000": {
     "kb_code": "4113500000",
@@ -2002,9 +2002,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3793,127.1059,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3794,127.1060,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 분당구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

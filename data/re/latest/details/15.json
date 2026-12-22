@@ -224,27 +224,27 @@
       110.66
     ],
     "admin_dong_map": {
-      "미성동": "신림동",
-      "삼성동": "신림동",
-      "난곡동": "신림동",
-      "청룡동": "봉천동",
-      "성현동": "봉천동",
-      "은천동": "신림동",
-      "대학동": "신림동",
-      "조원동": "신림동",
-      "난향동": "신림동",
-      "신림동": "신림동",
-      "신사동": "신림동",
-      "서림동": "신림동",
-      "신원동": "신림동",
-      "서원동": "신림동",
-      "남현동": "봉천동",
-      "인헌동": "봉천동",
-      "중앙동": "봉천동",
-      "낙성대동": "봉천동",
-      "행운동": "봉천동",
+      "보라매동": "봉천동",
       "청림동": "봉천동",
-      "보라매동": "봉천동"
+      "행운동": "봉천동",
+      "낙성대동": "봉천동",
+      "중앙동": "봉천동",
+      "인헌동": "봉천동",
+      "남현동": "봉천동",
+      "서원동": "신림동",
+      "신원동": "신림동",
+      "서림동": "신림동",
+      "신사동": "신림동",
+      "신림동": "신림동",
+      "난향동": "신림동",
+      "조원동": "신림동",
+      "대학동": "신림동",
+      "은천동": "신림동",
+      "성현동": "봉천동",
+      "청룡동": "봉천동",
+      "난곡동": "신림동",
+      "삼성동": "신림동",
+      "미성동": "신림동"
     },
     "dongs": [
       {
@@ -330,10 +330,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4644,126.9481,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4670,126.9465,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=관악구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1130500000": {
     "kb_code": "1130500000",
@@ -558,16 +558,17 @@
       118.97
     ],
     "admin_dong_map": {
-      "삼각산동": "미아동",
-      "송천동": "번동·수유동",
-      "송중동": "미아동",
-      "미아동": "미아동",
-      "삼양동": "미아동",
-      "수유3동": "번동·수유동",
-      "수유2동": "번동·수유동",
+      "번1동": "번동·수유동",
+      "번2동": "번동·수유동",
       "수유1동": "번동·수유동",
-      "번2동": "미아동",
-      "번1동": "번동·수유동"
+      "수유2동": "번동·수유동",
+      "수유3동": "번동·수유동",
+      "삼양동": "미아동",
+      "미아동": "미아동",
+      "송중동": "미아동",
+      "송천동": "번동·수유동",
+      "삼각산동": "미아동",
+      "번3동": "미아동"
     },
     "dongs": [
       {
@@ -638,10 +639,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6408,127.0132,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6438,127.0111,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강북구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4117300000": {
     "kb_code": "4117300000",
@@ -952,10 +953,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4003,126.9552,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4008,126.9556,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안양시 동안구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4128500000": {
     "kb_code": "4128500000",
@@ -1224,10 +1225,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6794,126.7975,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6796,126.7977,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 일산동구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4131000000": {
     "kb_code": "4131000000",
@@ -1500,10 +1501,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5989,127.1313,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5996,127.1314,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=구리시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4148000000": {
     "kb_code": "4148000000",
@@ -1769,10 +1770,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.8554,126.8095,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.8556,126.8098,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=파주시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4111300000": {
     "kb_code": "4111300000",
@@ -2024,10 +2025,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2606,126.9795,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2607,126.9795,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 권선구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4127300000": {
     "kb_code": "4127300000",
@@ -2279,10 +2280,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2443,126.5962,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3219,126.7899,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안산시 단원구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4115000000": {
     "kb_code": "4115000000",
@@ -2538,7 +2539,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.7363,127.0683,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=의정부시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

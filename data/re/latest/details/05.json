@@ -233,21 +233,21 @@
       104.17
     ],
     "admin_dong_map": {
-      "방배4동": "방배동",
-      "방배3동": "방배동",
-      "방배2동": "방배동",
-      "방배1동": "방배동",
-      "방배본동": "방배동",
-      "반포4동": "반포동",
-      "반포3동": "반포동",
-      "반포2동": "반포동",
-      "반포1동": "반포동",
-      "반포본동": "반포동",
-      "잠원동": "잠원동",
-      "서초4동": "서초동",
-      "서초3동": "서초동",
+      "서초1동": "서초동",
       "서초2동": "서초동",
-      "서초1동": "서초동"
+      "서초3동": "서초동",
+      "서초4동": "서초동",
+      "잠원동": "잠원동",
+      "반포본동": "반포동",
+      "반포1동": "반포동",
+      "반포2동": "반포동",
+      "반포3동": "반포동",
+      "반포4동": "반포동",
+      "방배본동": "방배동",
+      "방배1동": "방배동",
+      "방배2동": "방배동",
+      "방배3동": "방배동",
+      "방배4동": "방배동"
     },
     "dongs": [
       {
@@ -430,10 +430,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4710,127.0332,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4732,127.0320,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=서초구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1120000000": {
     "kb_code": "1120000000",
@@ -670,14 +670,14 @@
       107.66
     ],
     "admin_dong_map": {
-      "옥수동": "옥수동",
-      "행당2동": "행당동·하왕십리",
-      "행당1동": "행당동·하왕십리",
       "왕십리2동": "행당동·하왕십리",
+      "행당1동": "행당동·하왕십리",
+      "행당2동": "행당동·하왕십리",
+      "옥수동": "옥수동",
       "성수1가1동": "성수동",
-      "성수1가2동": "성수동",
       "금호2·3가동": "옥수동",
-      "왕십리도선동": "행당동·하왕십리"
+      "왕십리도선동": "행당동·하왕십리",
+      "사근동": "행당동·하왕십리"
     },
     "dongs": [
       {
@@ -819,10 +819,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5484,127.0433,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5508,127.0410,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성동구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4159000000": {
     "kb_code": "4159000000",
@@ -1145,10 +1145,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1642,126.8607,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1659,126.8741,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=화성시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4128100000": {
     "kb_code": "4128100000",
@@ -1421,10 +1421,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6555,126.8783,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6561,126.8788,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 덕양구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4128700000": {
     "kb_code": "4128700000",
@@ -1690,10 +1690,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6804,126.7284,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6790,126.7277,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 일산서구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4119000000": {
     "kb_code": "4119000000",
@@ -1963,10 +1963,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5044,126.7887,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5041,126.7887,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=부천시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4165000000": {
     "kb_code": "4165000000",
@@ -2213,9 +2213,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.9699,127.2506,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.9700,127.2505,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=포천시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

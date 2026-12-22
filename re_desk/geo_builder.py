@@ -1053,19 +1053,130 @@ def _simplify_dongs_topology(
     return {kb: by_gu_out[kb] for kb in sorted(by_gu_out.keys())}
 
 
+def _dissolve_dongs_to_regions(unified_by_gu: dict[str, list[dict[str, Any]]]) -> dict[str, list[list[list[float]]]]:
+    """단일 공유-아크 행정동 위상 그래프에서 내부 경계 반변(u->v / v->u)을 상쇄해 67개 구·시 외곽 경계(0교차·0자체교차·0겹침) 생성."""
+    def _signed_area(pts: list[tuple[float, float]]) -> float:
+        return 0.5 * sum(pts[i][0] * pts[i + 1][1] - pts[i + 1][0] * pts[i][1] for i in range(len(pts) - 1))
+
+    reg_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for kb, dlist in sorted(unified_by_gu.items()):
+        edge_cnt: dict[tuple[tuple[float, float], tuple[float, float]], int] = defaultdict(int)
+        for d in dlist:
+            for r in d.get("polys") or []:
+                pts = [(float(p[0]), float(p[1])) for p in r]
+                if len(pts) < 4:
+                    continue
+                if _signed_area(pts) < 0:
+                    pts = list(reversed(pts))
+                for i in range(len(pts) - 1):
+                    u, v = pts[i], pts[i + 1]
+                    if u == v:
+                        continue
+                    if edge_cnt[(v, u)] > 0:
+                        edge_cnt[(v, u)] -= 1
+                    else:
+                        edge_cnt[(u, v)] += 1
+        out_adj: dict[tuple[float, float], list[tuple[float, float]]] = defaultdict(list)
+        for (u, v), cnt in edge_cnt.items():
+            for _ in range(cnt):
+                out_adj[u].append(v)
+        outer_rings: list[list[tuple[float, float]]] = []
+        while any(out_adj.values()):
+            u0 = next(u for u, vs in out_adj.items() if vs)
+            v0 = out_adj[u0].pop()
+            cyc = [u0, v0]
+            while cyc[-1] != u0:
+                cur, prev = cyc[-1], cyc[-2]
+                cands = out_adj[cur]
+                if not cands:
+                    break
+                if len(cands) == 1:
+                    nxt = cands.pop()
+                else:
+                    in_ang = math.atan2(prev[1] - cur[1], prev[0] - cur[0])
+                    best_i = min(
+                        range(len(cands)),
+                        key=lambda idx: (math.atan2(cands[idx][1] - cur[1], cands[idx][0] - cur[0]) - in_ang) % (2 * math.pi),
+                    )
+                    nxt = cands.pop(best_i)
+                cyc.append(nxt)
+            if cyc[-1] == u0 and _signed_area(cyc) > 1e-6:
+                cleaned = _clean_topo_ring([[p[0], p[1]] for p in cyc])
+                if cleaned:
+                    outer_rings.append(cleaned)
+        reg_raw[kb].append({"code": kb, "name": kb, "rings": outer_rings})
+    reg_simp = _simplify_dongs_topology(reg_raw, default_eps=0.0014, min_ring_area=1e-6 * (1 + 1e-6))
+    out: dict[str, list[list[list[float]]]] = {}
+    for kb, dl in reg_simp.items():
+        polys = sorted(dl[0]["polys"], key=lambda p: _ring_area(p), reverse=True)
+        out[kb] = polys
+    return out
+
+
+def build_capital_topology_from_geojson(
+    admdong_raw: dict[str, Any],
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]], dict[str, list[list[list[float]]]]]:
+    """2026-10-01 전국 행정동 GeoJSON에서 서울 25구(427동) + 경기 42시·구(602동) + 67개 구·시 개요 경계를
+    단일 통합 공유-아크 위상 그래프로 생성(시·도 경계·구·동 간 겹침·교차·자체교차 0건 보장)."""
+    prefix_map = {kb[:5]: kb for kb, _, _ in GG_NAME_TO_KB.values()}
+    for p in ("41192", "41194", "41196"):
+        prefix_map[p] = "4119000000"
+    for p in ("41591", "41593", "41595", "41597"):
+        prefix_map[p] = "4159000000"
+    for kb, _ in SEOUL_NAME_TO_KB.values():
+        prefix_map[kb[:5]] = kb
+
+    by_gu_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for feat in admdong_raw.get("features") or []:
+        props = feat.get("properties") or {}
+        cd2 = str(props.get("adm_cd2") or "").strip()
+        kb = prefix_map.get(cd2[:5])
+        if not kb:
+            continue
+        adm_nm = str(props.get("adm_nm") or "").strip().split()[-1]
+        geom = feat.get("geometry") or {}
+        raw_polys = [geom.get("coordinates")] if geom.get("type") == "Polygon" else (geom.get("coordinates") or [])
+        rings = [
+            r for poly in raw_polys if poly
+            for r in (_clean_topo_ring(poly[0]),)
+            if r and _ring_area([[p[0], p[1]] for p in r]) > 1.1e-6
+        ]
+        if not rings:
+            cands = [_clean_topo_ring(p[0]) for p in raw_polys if p]
+            best = max(cands, key=lambda r: _ring_area([[p[0], p[1]] for p in r]) if r else 0.0, default=[])
+            if best and _ring_area([[p[0], p[1]] for p in best]) > 1e-6 * (1 + 1e-6):
+                rings = [best]
+        if rings:
+            by_gu_raw[kb].append({"code": cd2, "name": adm_nm, "rings": rings})
+
+    unified = _simplify_dongs_topology(by_gu_raw, default_eps=0.00055, min_ring_area=1e-6 * (1 + 1e-6))
+    seoul_by_gu = {kb: unified[kb] for kb in sorted(unified.keys()) if kb.startswith("11")}
+    gg_by_gu = {kb: unified[kb] for kb in sorted(unified.keys()) if kb.startswith("41")}
+    regions_polys = _dissolve_dongs_to_regions(unified)
+    return seoul_by_gu, gg_by_gu, regions_polys
+
+
 def build_seoul_dongs_from_geojson(
     dongs_raw: dict[str, Any],
-    seoul_gu_by_kostat_prefix: dict[str, str],
+    seoul_gu_by_kostat_prefix: dict[str, str] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
-    """KOSTAT 서울 423개 행정동을 전역 공유-아크 위상 보존 단순화(0겹침·0자체교차)로 생성."""
+    """행정동 GeoJSON(2026 adm_cd2 또는 KOSTAT 2013)에서 서울 25구 행정동을 공유-아크 위상 보존 단순화(0겹침·0자체교차)로 생성."""
+    prefix_map: dict[str, str] = {}
+    for kb, _ in SEOUL_NAME_TO_KB.values():
+        prefix_map[kb[:5]] = kb
+    if seoul_gu_by_kostat_prefix:
+        prefix_map.update(seoul_gu_by_kostat_prefix)
     by_gu_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for feat in dongs_raw.get("features") or []:
         props = feat.get("properties") or {}
-        d_code = str(props.get("code") or "").strip()
-        d_name = str(props.get("name") or "").strip()
-        kb_code = seoul_gu_by_kostat_prefix.get(d_code[:5])
-        if not kb_code:
+        d_code = str(props.get("adm_cd2") or props.get("code") or "").strip()
+        if not d_code:
             continue
+        kb_code = prefix_map.get(d_code[:5])
+        if not kb_code or not kb_code.startswith("11"):
+            continue
+        raw_nm = str(props.get("adm_nm") or props.get("name") or "").strip()
+        d_name = raw_nm.split()[-1] if raw_nm else ""
         geom = feat.get("geometry") or {}
         raw_polys = [geom.get("coordinates")] if geom.get("type") == "Polygon" else (geom.get("coordinates") or [])
         rings = [
@@ -1080,7 +1191,7 @@ def build_seoul_dongs_from_geojson(
                 rings = [best]
         if rings:
             by_gu_raw[kb_code].append({"code": d_code, "name": d_name, "rings": rings})
-    return _simplify_dongs_topology(by_gu_raw, default_eps=0.0005, min_ring_area=1e-6 * (1 + 1e-6))
+    return _simplify_dongs_topology(by_gu_raw, default_eps=0.00055, min_ring_area=1e-6 * (1 + 1e-6))
 
 
 def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
@@ -1133,9 +1244,9 @@ def assemble_capital_geo(
     dong_manifest = _build_dong_manifest(dongs_by_gu, gg_dongs_by_gu)
     return {
         "meta": {
-            "source": "통계청(KOSTAT) 행정구역 경계 (서울 2013 · 경기 2018 · 경기 행정동 2026) + 수도권 교통·지형 레이어",
-            "seoul_boundary_year": 2013,
-            "gyeonggi_boundary_year": 2018,
+            "source": "통계청(KOSTAT) 2026 통합 행정동 경계(서울 427동 · 경기 602동 · 67시·구 통합 위상) + 수도권 교통·지형 레이어",
+            "seoul_boundary_year": 2026,
+            "gyeonggi_boundary_year": 2026,
             "seoul_count": len(seoul_only),
             "gyeonggi_count": len(regions) - len(seoul_only),
             "bounds_all": [round(min(all_xs), 4), round(min(all_ys), 4), round(max(all_xs), 4), round(max(all_ys), 4)],
@@ -1154,66 +1265,41 @@ def assemble_capital_geo(
 
 def build_geo_assets(admdong_path: Path | None = None) -> tuple[Path, Path, Path]:
     ensure_dirs()
-    print("[geo_builder] KOSTAT 서울 25개구 경계 다운로드...")
-    seoul_raw = _fetch_json(KOSTAT_SEOUL_GU_URL)
-    print("[geo_builder] KOSTAT 전국 시군구(경기도) 경계 다운로드...")
-    kr_raw = _fetch_json(KOSTAT_KR_SGG_URL)
-    print("[geo_builder] KOSTAT 서울 424개 동 경계 다운로드...")
-    dongs_raw = _fetch_json(KOSTAT_SEOUL_DONG_URL)
     if admdong_path and admdong_path.is_file():
-        gg_admdong_raw = json.loads(admdong_path.read_text(encoding="utf-8"))
+        admdong_raw = json.loads(admdong_path.read_text(encoding="utf-8"))
     else:
-        print("[geo_builder] 2026-10-01 전국 행정동(경기도 602동) 경계 다운로드...")
-        gg_admdong_raw = _fetch_json(ADMDONG_2026_URL)
+        print("[geo_builder] 2026-10-01 전국 행정동(서울 427동 + 경기 602동) 경계 다운로드...")
+        admdong_raw = _fetch_json(ADMDONG_2026_URL)
+
+    dongs_by_gu, gg_dongs_by_gu, regions_polys = build_capital_topology_from_geojson(admdong_raw)
 
     regions: list[dict[str, Any]] = []
-    seoul_gu_by_kostat_prefix: dict[str, str] = {}
-
     # 1. 서울 25개구
-    for feat in seoul_raw.get("features") or []:
-        props = feat.get("properties") or {}
-        name = str(props.get("name") or "").strip()
-        kostat_code = str(props.get("code") or "").strip()
-        if name not in SEOUL_NAME_TO_KB:
-            continue
-        kb_code, zone = SEOUL_NAME_TO_KB[name]
-        polys = _extract_polygons(feat.get("geometry") or {}, eps=0.0007, min_area=1e-6)
+    for name, (kb_code, zone) in SEOUL_NAME_TO_KB.items():
+        polys = regions_polys.get(kb_code)
         if not polys:
             continue
-        centroid = _ring_centroid(polys[0])
-        bbox = _bbox_of_polys(polys)
-        seoul_gu_by_kostat_prefix[kostat_code] = kb_code
         regions.append({
             "kb_code": kb_code,
-            "kostat_code": kostat_code,
+            "kostat_code": kb_code[:5],
             "sido": "서울",
             "name": name,
             "short": re.sub(r"구$", "", name) if len(name) > 2 else name,
             "zone": zone,
-            "centroid": centroid,
-            "bbox": bbox,
+            "centroid": _ring_centroid(polys[0]),
+            "bbox": _bbox_of_polys(polys),
             "polys": polys,
         })
 
-    # 2. 경기도 시·군·구 (KOSTAT code starts with '31' in 2018 KOSTAT)
-    seen_gg = set()
-    for feat in kr_raw.get("features") or []:
-        props = feat.get("properties") or {}
-        kostat_code = str(props.get("code") or "").strip()
-        if not kostat_code.startswith("31"):
-            continue
-        raw_name = str(props.get("name") or "").strip().replace(" ", "")
-        if raw_name not in GG_NAME_TO_KB:
-            continue
-        kb_code, display_name, zone = GG_NAME_TO_KB[raw_name]
+    # 2. 경기도 42시·구
+    seen_gg: set[str] = set()
+    for kb_code, display_name, zone in GG_NAME_TO_KB.values():
         if kb_code in seen_gg:
             continue
         seen_gg.add(kb_code)
-        polys = _extract_polygons(feat.get("geometry") or {}, eps=0.0022, min_area=2e-5)
+        polys = regions_polys.get(kb_code)
         if not polys:
             continue
-        centroid = _ring_centroid(polys[0])
-        bbox = _bbox_of_polys(polys)
         if " " in display_name:
             parts = display_name.split()
             city_s = re.sub(r"시$", "", parts[0])
@@ -1225,26 +1311,17 @@ def build_geo_assets(admdong_path: Path | None = None) -> tuple[Path, Path, Path
             short = re.sub(r"[시군]$", "", display_name)
         regions.append({
             "kb_code": kb_code,
-            "kostat_code": kostat_code,
+            "kostat_code": kb_code[:5],
             "sido": "경기",
             "name": display_name,
             "short": short,
             "zone": zone,
-            "centroid": centroid,
-            "bbox": bbox,
+            "centroid": _ring_centroid(polys[0]),
+            "bbox": _bbox_of_polys(polys),
             "polys": polys,
         })
 
-    # Compute overall bounds
-    all_xs = [r["bbox"][0] for r in regions] + [r["bbox"][2] for r in regions]
-    all_ys = [r["bbox"][1] for r in regions] + [r["bbox"][3] for r in regions]
     seoul_only = [r for r in regions if r["sido"] == "서울"]
-    s_xs = [r["bbox"][0] for r in seoul_only] + [r["bbox"][2] for r in seoul_only]
-    s_ys = [r["bbox"][1] for r in seoul_only] + [r["bbox"][3] for r in seoul_only]
-
-    # 3. 서울 25개구별 423개 동 경계 & 경기 42시·구별 602개 동 경계 (전역 공유-아크 위상 보존, 0겹침!)
-    dongs_by_gu = build_seoul_dongs_from_geojson(dongs_raw, seoul_gu_by_kostat_prefix)
-    gg_dongs_by_gu = build_gyeonggi_dongs_from_geojson(gg_admdong_raw)
     main_payload = assemble_capital_geo(regions, dongs_by_gu, gg_dongs_by_gu)
     rivers = main_payload["rivers"]
     GEO_MAIN_PATH.write_text(json.dumps(main_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")

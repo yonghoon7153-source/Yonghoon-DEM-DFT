@@ -227,16 +227,16 @@
       109.64
     ],
     "admin_dong_map": {
-      "사당2동": "상도동·사당동",
-      "흑석동": "흑석동",
-      "사당5동": "상도동·사당동",
-      "사당4동": "상도동·사당동",
-      "사당3동": "상도동·사당동",
-      "사당1동": "상도동·사당동",
-      "상도4동": "상도동·사당동",
-      "상도3동": "상도동·사당동",
+      "상도1동": "상도동·사당동",
       "상도2동": "상도동·사당동",
-      "상도1동": "상도동·사당동"
+      "상도3동": "상도동·사당동",
+      "상도4동": "상도동·사당동",
+      "사당1동": "상도동·사당동",
+      "사당3동": "상도동·사당동",
+      "사당4동": "상도동·사당동",
+      "사당5동": "상도동·사당동",
+      "흑석동": "흑석동",
+      "사당2동": "상도동·사당동"
     },
     "dongs": [
       {
@@ -322,10 +322,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4969,126.9543,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4991,126.9519,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=동작구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "1121500000": {
     "kb_code": "1121500000",
@@ -559,14 +559,14 @@
       110.37
     ],
     "admin_dong_map": {
-      "자양4동": "자양동·구의동",
-      "자양3동": "자양동·구의동",
-      "자양2동": "자양동·구의동",
-      "자양1동": "자양동·구의동",
-      "광장동": "광장동",
-      "구의3동": "자양동·구의동",
+      "구의1동": "자양동·구의동",
       "구의2동": "자양동·구의동",
-      "구의1동": "자양동·구의동"
+      "구의3동": "자양동·구의동",
+      "광장동": "광장동",
+      "자양1동": "자양동·구의동",
+      "자양2동": "자양동·구의동",
+      "자양3동": "자양동·구의동",
+      "자양4동": "자양동·구의동"
     },
     "dongs": [
       {
@@ -652,10 +652,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5438,127.0888,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5466,127.0866,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광진구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4157000000": {
     "kb_code": "4157000000",
@@ -950,9 +950,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6818,126.6261,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6774,126.6261,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=김포시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }

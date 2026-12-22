@@ -235,18 +235,19 @@
       110.37
     ],
     "admin_dong_map": {
-      "잠실3동": "잠실동",
-      "잠실2동": "잠실동",
-      "잠실7동": "잠실동",
-      "잠실6동": "잠실동",
-      "잠실4동": "신천동",
-      "잠실본동": "잠실동",
-      "문정2동": "문정동",
-      "문정1동": "문정동",
-      "가락2동": "가락동",
-      "가락1동": "문정동",
+      "석촌동": "가락동",
       "가락본동": "가락동",
-      "석촌동": "가락동"
+      "가락1동": "가락동",
+      "가락2동": "가락동",
+      "문정1동": "문정동",
+      "문정2동": "문정동",
+      "잠실본동": "잠실동",
+      "잠실4동": "신천동",
+      "잠실6동": "잠실동",
+      "잠실7동": "잠실동",
+      "잠실2동": "잠실동",
+      "잠실3동": "잠실동",
+      "오륜동": "신천동"
     },
     "dongs": [
       {
@@ -429,10 +430,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5023,127.1174,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5049,127.1155,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=송파구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4111100000": {
     "kb_code": "4111100000",
@@ -699,10 +700,10 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3137,127.0031,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3140,127.0034,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 장안구+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   },
   "4137000000": {
     "kb_code": "4137000000",
@@ -953,9 +954,9 @@
         ]
       }
     ],
-    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1634,127.0511,14&a=APT&e=RETAIL",
+    "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1635,127.0511,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=오산시+아파트+시세+실거래가",
-    "run_id": 14,
-    "release_tag": "re_run_0014_20261222"
+    "run_id": 16,
+    "release_tag": "re_run_0016_20261222"
   }
 }
