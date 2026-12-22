@@ -32207,6 +32207,156 @@
    "opened_in": "docs/reviews/suyoung_3d_engine_v2_20261222/notes.md",
    "title": "3D MPM 두 프로그램 (scripts/suyoung_3d_am_benchmark.py L4342–4371 · scripts/mpm3d_compaction.py L3019–3028) 이 항복하는 걸음마다 부피를 조금 잃음 — float32 특이값으로 변형을 다시 짓는 자리 · 한 걸음 −6…−7×10⁻⁷ · 1 만 걸음이면 0.6–0.7 % · 압력 156–185 MPa 만큼 더 눌렸다고 믿음",
    "note": "등록 침대에서의 크기 = [미확인] (걸음이 많을수록 큼 · 격자와 속도 비교에 섞임) · GPU 반올림 = [미확인] · 주 MPM 의 위쪽 한계 하나: 끝까지 누른 런의 기공이 1.13 % 이므로 그 런에서 이 손실이 기공에 준 몫은 1.1 %p 를 넘을 수 없다 [산술] · 잠긴 옛 프로그램은 고치지 않는다 · 새 엔진은 다른 식 (한 걸음 10⁻¹¹ 아래) · mpm3d 는 FAM 봉인이 풀린 뒤 고침 후보 · 2D 옛 코드도 같은 꼴 · 세션 확인 docs/reviews/suyoung_3d_engine_v2_20261222/session_check_20261223/README.md"
+  },
+  {
+   "id": "EV2A-01",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 누르고 유지한 뒤 '나중에 떼기' 로 이으면 0 프레임 · 상태 OK 로 끝나고, 같은 이름이면 앞 영수증을 덮어씀 — '끝' 표시가 상태 파일에 저장됐다가 되살아남",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-02",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 뗄 때 옛 프로그램의 감쇠 (damp_unload 0.05) 가 없음 — 같은 옛 접촉 규칙에서 되튐 14.74 % ↔ 36.42 % · 감쇠를 손으로 넣으면 같아짐 · 어디에도 적히지 않음",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-03",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 기본 걸음 한도 160,000 이 계획한 침대에 모자람 — 8 · 12 · 14 칸에서 뚜껑이 9.96 · 12.63 · 13.40 µm 일 때 상태 OK 로 끝남",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-04",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: AM 과 바닥 · 뚜껑 사이에 SE 가 끼면 AM 하중 몫을 벽 규칙이 정함 — 8 칸 · 21 GPa µm² 에서 mirror 0.62 ↔ local_gap 0.00 · SE 부피의 5–9 % 가 벽 밖으로 나가는데 세지 않음",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전 · mirror 를 빼고 벽 밖 부피를 센다 · 하중 몫은 침대 안쪽에서도 읽는다 (1저자 Q1 · Q3 대기 = docs/reviews/suyoung_3d_engine_v2_20261222/decisions_after_attack_20261223.md) · 실제 침대에서 이런 AM 이 몇인지 = [미확인] · 옛 엔진의 하중 몫 (s202 0.530 → 0.588) 까닭의 후보 [추정]"
+  },
+  {
+   "id": "EV2A-05",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 8 칸에서 색이 모자랄 수 있음 — 기하 어림으로 s101 4 + 12 · s202 4 + 13 · s303 5 + 13 이 필요 (노트는 4 + 12)",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-06",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 죽은 잡은 파일을 남기지 않고, 멈춘 런은 상태를 남기지 않으며, 색을 늘려 이을 수 없음",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-07",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 다른 목표 · 속도 · 유지로 이어도 받아들이고 영수증에는 새 값만 남음",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-08",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 벽 mirror 는 유지가 길수록 에너지를 넣음 (열 배 유지에서 뚜껑이 한 일의 21 % · 압력 −26 %) · 두 벽 규칙 모두 계획한 유지 끝의 압력이 목표보다 7–8 % 낮음 (옛 서보가 느림)",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전 · mirror 를 뺌 · 서보는 바꾸지 않고 한계로 적음"
+  },
+  {
+   "id": "EV2A-09",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: porosity 에서 읽은 고체 분율이 등록한 정의 (점 부피 × det F) 보다 0.009 높음 (선 0.01)",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-10",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 도구로 순수 SE 침대를 만들 수 없고 재료값 인자가 없음 → 단계 ③ (항복 정하기) 을 돌릴 수 없음",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-15",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 바닥과 뚜껑에 마찰이 없다는 말이 노트 · 영수증에 없음 — 작은 침대 하나에서 판 마찰 0.25 면 0.30 GPa 의 기공 0.19 → 0.48 (AM 둘이 판 사이에 서는 극단 · 옛 프로그램도 같은 가정)",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전 · 이번에는 적기만 한다 · 벽 마찰은 복합양극 등록 (단계 ⑤) 때 정한다"
+  },
+  {
+   "id": "EV2A-11",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 상태 파일에 코드 지문이 없고 영수증은 끝날 때의 파일을 센다",
+   "note": "12-23 반입 (`280d78f30`) · 엔진 v2.1 에서 고치는 중 (시험 먼저 · 엔진을 지은 조수) · GPU 전"
+  },
+  {
+   "id": "EV2A-12",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: mirror 벽의 에너지는 칸이 굵을수록 · 층이 얇을수록 큼 (한 층 8 칸 6.4 % → 16 칸 2.5 %)",
+   "note": "12-23 반입 (`280d78f30`) · mirror 를 빼므로 따로 고치지 않음"
+  },
+  {
+   "id": "EV2A-13",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 처음 닿을 때 (한쪽 눌림 반지름의 5 %) 8 칸에서 힘이 17–86 % 크다 · 15 % 부터 7 % 안",
+   "note": "12-23 반입 (`280d78f30`) · 격자의 한계로 노트에 적음"
+  },
+  {
+   "id": "EV2A-14",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "공격 검토 (고치지 않은 조수 · 엔진 v2 `d96a61ea7`)",
+   "opened_in": "docs/reviews/suyoung_3d_engine_v2_attack_20261223/REPORT.md",
+   "title": "새 3D 엔진: 납작해진 면이 다시 닿을 때 0.2 칸 떨어진 데서 밀기 시작",
+   "note": "12-23 반입 (`280d78f30`) · 한계로 노트에 적음"
   }
  ]
 }
