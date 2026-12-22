@@ -1,0 +1,165 @@
+selftest_runner.py sha256 50605a083a0819c309689340342f94ae4a8b4804c8579f508e239485fc41d5ed
+sandbox_lib.py sha256 a05edb10ad1be44087ebea6838080f37778bdca2df8f573f3cb794bd53b14445
+repro_v3_findings.py sha256 a19d2935f7a455e6b82e9bb5634757a8e7114657124784d765d5b5573cab904e
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+mutation_proof_runner.py sha256 625e1c434aaab5883704ca590f0f5a714a2f7218948f244aaa66f41c3685e85b
+runner bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 e6a43431959192dd02c75ef14caac45d5ea5816646b2a289110230fcf5da87a4 · harness bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 c9e7219eafce5a86438995e531ed07f3db2266ef072994624dfac2487499a528 · jobs 6 · 변이 232 (이번 76) · 사례 ID 228
+PASS RM0 변이 없음 (대조군) — selftest_runner rc 0 · 228 / 228 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 270.3 s · PASS 아닌 사례 [] · 예외 [] · 275.7 s · 표지 (앞 [] · 뒤 [])
+PASS F13 CF-B1 관측 끔 (게시 뒤 기본 index 를 읽지 않고 빈 결과로) — 2 차 자리 옮김: --no-renames 가 붙은 관측 — selftest_runner rc 1 · 220 / 228 PASS · FAIL 8 · UNREACHED 0 · 예외 0 · 390.8 s · 기대 ['T84', 'T85', 'T86'] → 실행된 FAIL ['T84', 'T85', 'T86'] · UNREACHED [] · 덤으로 잡힘 5 ['T107', 'T114', 'T76a', 'T77a', 'T77b'] · 419.9 s · 표지 (앞 [] · 뒤 [])
+PASS F14 CF-B1 관측: 맞춤 뒤 E2 아래 스테이지를 정상으로 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 395.1 s · 기대 ['T85'] → 실행된 FAIL ['T85'] · UNREACHED [] · 덤으로 잡힘 1 ['T107'] · 422.6 s · 표지 (앞 [] · 뒤 [])
+PASS F15 CF-B1 관측 실패를 정상으로 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 396.6 s · 기대 ['T84'] → 실행된 FAIL ['T84'] · UNREACHED [] · 덤으로 잡힘 1 ['T114'] · 423.9 s · 표지 (앞 [] · 뒤 [])
+PASS F16 CF-B1 관측: 남의 스테이지도 실패로 (E2 밖도 E2 차이로 셈) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 396.3 s · 기대 ['T86'] → 실행된 FAIL ['T86'] · UNREACHED [] · 덤으로 잡힘 1 ['T107'] · 423.9 s · 표지 (앞 [] · 뒤 [])
+PASS F12 CF-B1 update-ref 를 묶은 가지가 아니라 HEAD 에 (HEAD 가 가리키는 가지가 움직임) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 398.0 s · 기대 ['T105'] → 실행된 FAIL ['T105'] · UNREACHED [] · 덤으로 잡힘 0 [] · 425.3 s · 표지 (앞 [] · 뒤 [])
+PASS F17 CF-B2 하네스: git 재지정 env 거부 끔 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 398.1 s · 기대 ['R4-B2a', 'R4-B2b'] → 실행된 FAIL ['R4-B2a', 'R4-B2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 426.0 s · 표지 (앞 [] · 뒤 [])
+PASS F23 CF-IF2 하네스가 종료 시각 env 를 넘기지 않음 (실행기는 하네스 밖으로 보고 거부) — selftest_runner rc 1 · 80 / 228 PASS · FAIL 148 · UNREACHED 0 · 예외 0 · 194.8 s · 기대 ['T81a', 'T81b'] → 실행된 FAIL ['T81a', 'T81b'] · UNREACHED [] · 덤으로 잡힘 146 ['R-B1a', 'R-B1b', 'R-B1c', 'R-B1d', 'R-B2c', 'R-B2d', 'R-B2j', 'R-B3a', 'R-B3b', 'R-B3c', 'R-B3d', 'R-B3e'] … · 220.0 s · 표지 (앞 [] · 뒤 [])
+PASS F18 CF-B2 실행기: git 재지정 env 거부 끔 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 436.9 s · 기대 ['R4-B2c', 'T103a'] → 실행된 FAIL ['R4-B2c', 'T103a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 476.5 s · 표지 (앞 [] · 뒤 [])
+PASS F19 CF-B2 실행기: 계획의 자식 env (plan environ) 의 재지정을 보지 않음 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 442.5 s · 기대 ['T103a'] → 실행된 FAIL ['T103a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 480.3 s · 표지 (앞 [] · 뒤 [])
+PASS F20 CF-B2 Run.git 이 env 를 밝혀 주지 않음 (프로세스 env 그대로 · 재지정 상속) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 444.4 s · 기대 ['T91a'] → 실행된 FAIL ['T91a'] · UNREACHED [] · 덤으로 잡힘 1 ['T91b'] · 480.6 s · 표지 (앞 [] · 뒤 [])
+PASS F21 CF-B2 실행기 REDIRECT_VARS 에서 GIT_NAMESPACE 를 뺌 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 445.3 s · 기대 ['T27d', 'R4-B2c'] → 실행된 FAIL ['R4-B2c', 'T27d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 481.4 s · 표지 (앞 [] · 뒤 [])
+PASS F22 CF-B2 하네스 REDIRECT_VARS 에서 GIT_NAMESPACE 를 뺌 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 444.2 s · 기대 ['T27d', 'R4-B2b'] → 실행된 FAIL ['R4-B2b', 'T27d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 480.3 s · 표지 (앞 [] · 뒤 [])
+PASS F24 CF-IF2 하네스 종료 시각을 실행기 시작 때 다시 잼 (t_start 아님 · 준비 시간이 빠지지 않음) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 470.4 s · 기대 ['T29b'] → 실행된 FAIL ['T29b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 481.6 s · 표지 (앞 [] · 뒤 [])
+PASS F25 CF-IF2 실행기: 하네스 종료 시각 문제를 올리지 않음 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 404.3 s · 기대 ['R4-IF2b'] → 실행된 FAIL ['R4-IF2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 415.5 s · 표지 (앞 [] · 뒤 [])
+PASS F26 CF-IF2 종료 시각의 유한 수 확인 끔 (nan 통과) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 408.7 s · 기대 ['R4-IF2b'] → 실행된 FAIL ['R4-IF2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 416.3 s · 표지 (앞 [] · 뒤 [])
+PASS F28 CF-IF2 종료 시각이 하네스 상한보다 먼지 확인 끔 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 408.4 s · 기대 ['R4-IF2b'] → 실행된 FAIL ['R4-IF2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 415.5 s · 표지 (앞 [] · 뒤 [])
+PASS F27 CF-IF2 종료 시각이 이미 지났는지 확인 끔 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 409.7 s · 기대 ['R4-IF2b'] → 실행된 FAIL ['R4-IF2b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 416.8 s · 표지 (앞 [] · 뒤 [])
+PASS F29 CF-IF2 게시 앞 하네스 몫 대조 끔 (기대 + T81b — deadline_check 기록이 없다 · dev10 의 덤 · 결정적) — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 410.9 s · 기대 ['R4-IF2a', 'T100', 'T81b'] → 실행된 FAIL ['R4-IF2a', 'T100', 'T81b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 416.9 s · 표지 (앞 [] · 뒤 [])
+PASS F30 CF-IF2 게시 앞 하네스 몫에서 du · 쓰기 몫을 뺌 (update-ref + 3 × 게시 뒤만) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 312.5 s · 기대 ['T100', 'T81b'] → 실행된 FAIL ['T100', 'T81b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 322.4 s · 표지 (앞 [] · 뒤 [])
+PASS F31 CF-IF2 du 의 timeout 을 하네스 종료 시각으로 묶지 않음 (자기 남은 몫만 · v3 꼴) — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 322.3 s · 기대 ['R4-IF2d', 'T95c', 'T95b'] → 실행된 FAIL ['R4-IF2d', 'T95b', 'T95c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 331.0 s · 표지 (앞 [] · 뒤 [])
+PASS F32 CF-IF2 du: 남은 시간이 없어도 부름 (t ≤ 0 확인 끔) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 327.5 s · 기대 ['T95b'] → 실행된 FAIL ['T95b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 334.4 s · 표지 (앞 [] · 뒤 [])
+PASS F33 CF-IF2 du: 하네스 종료 시각을 몰라도 부름 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 327.8 s · 기대 ['T95a'] → 실행된 FAIL ['T95a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 334.4 s · 표지 (앞 [] · 뒤 [])
+PASS F34 CF-IF2 하네스: 손 확인 안내 (manual_check) 를 남기지 않음 — selftest_runner rc 1 · 224 / 228 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 328.6 s · 기대 ['R4-IF2c', 'T97a', 'T97b', 'T97c'] → 실행된 FAIL ['R4-IF2c', 'T97a', 'T97b', 'T97c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 335.2 s · 표지 (앞 [] · 뒤 [])
+PASS F35 CF-IF2 하네스: 손 확인 안내를 stderr 에 적지 않음 — selftest_runner rc 1 · 224 / 228 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 328.4 s · 기대 ['R4-IF2c', 'T97a', 'T97b', 'T97c'] → 실행된 FAIL ['R4-IF2c', 'T97a', 'T97b', 'T97c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 335.6 s · 표지 (앞 [] · 뒤 [])
+PASS F36 CF-IF2 하네스: precheck 에도 손 확인 안내 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 319.0 s · 기대 ['T97d'] → 실행된 FAIL ['T97d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 332.0 s · 표지 (앞 [] · 뒤 [])
+PASS F37 CF-IF2 하네스: 신호로 죽은 실행기 (rc < 0) 를 비정상으로 보지 않음 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 319.6 s · 기대 ['T97b'] → 실행된 FAIL ['T97b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 332.4 s · 표지 (앞 [] · 뒤 [])
+PASS F38 CF-IF3 update-ref 의 timeout 을 Run.left() 로 (고정 10 s 아님 · 기대 T76a 만 — T76b 는 update-ref 가 바로 끝나 같은 결과 · dev08) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 333.8 s · 기대 ['T76a'] → 실행된 FAIL ['T76a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 342.1 s · 표지 (앞 [] · 뒤 [])
+PASS F39 CF-IF3 update-ref 를 text 로 받음 (바이트 아님 · 해석 못 하는 stderr 에 예외 → 단계 rc 를 잃음 · 기대 T101 만 — R4-IF3a 는 예외도 잡는 가지 (F40 의 자리) 가 같은 게시됨으로 · dev08) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 333.9 s · 기대 ['T101'] → 실행된 FAIL ['T101'] · UNREACHED [] · 덤으로 잡힘 0 [] · 342.0 s · 표지 (앞 [] · 뒤 [])
+PASS F41 CF-IF3 update-ref 의 끊김 (TimeoutExpired) 을 따로 적지 않음 (일반 예외 가지로) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 333.2 s · 기대 ['T77b'] → 실행된 FAIL ['T77b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 341.3 s · 표지 (앞 [] · 뒤 [])
+PASS F40 CF-IF3 update-ref 를 부르지 못한 예외를 잡지 않음 (빠져나감 · 게시 뒤 읽기 없음) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 335.3 s · 기대 ['T106'] → 실행된 FAIL ['T106'] · UNREACHED [] · 덤으로 잡힘 0 [] · 343.4 s · 표지 (앞 [] · 뒤 [])
+PASS F42 CF-IF3 update-ref 앞 commit 기록의 new_commit 을 null 이 아니라 거짓으로 (정해지기 전에 게시 0 처럼) — selftest_runner rc 1 · 220 / 228 PASS · FAIL 8 · UNREACHED 0 · 예외 0 · 329.2 s · 기대 ['T83', 'T88'] → 실행된 FAIL ['T83', 'T88'] · UNREACHED [] · 덤으로 잡힘 6 ['R-B5c', 'R4-IF3b', 'R4-IF3c', 'T110', 'T77c', 'T77d'] · 346.3 s · 표지 (앞 [] · 뒤 [])
+PASS F43 CF-IF3 update-ref 가 성공 (rc 0) 인데 가지 = 기대 HEAD 를 게시 0 으로 (미상 아님) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 337.9 s · 기대 ['T83'] → 실행된 FAIL ['T83'] · UNREACHED [] · 덤으로 잡힘 1 ['T112'] · 352.8 s · 표지 (앞 [] · 뒤 [])
+PASS F44 CF-IF3 SHA40 이 대문자 hex 도 받음 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 347.5 s · 기대 ['T94', 'T27d'] → 실행된 FAIL ['T27d', 'T94'] · UNREACHED [] · 덤으로 잡힘 0 [] · 361.6 s · 표지 (앞 [] · 뒤 [])
+PASS F45 CF-IF3 읽기의 셋째 줄 (HEAD 의 가지) 꼴 확인 끔 — 2 차 자리 옮김: 일곱 줄 읽기의 일곱째 줄 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 349.0 s · 기대 ['T94'] → 실행된 FAIL ['T94'] · UNREACHED [] · 덤으로 잡힘 0 [] · 362.7 s · 표지 (앞 [] · 뒤 [])
+PASS F46 CF-IF3 rc 3 줄: 게시 0 을 '게시 전' 으로 적음 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 350.8 s · 기대 ['T87'] → 실행된 FAIL ['T87'] · UNREACHED [] · 덤으로 잡힘 0 [] · 363.7 s · 표지 (앞 [] · 뒤 [])
+PASS F47 CF-IF3 rc 3 줄: 미상을 '게시 전' 으로 적음 — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 351.1 s · 기대 ['T77e', 'T104'] → 실행된 FAIL ['T104', 'T77e'] · UNREACHED [] · 덤으로 잡힘 1 ['T112'] · 363.8 s · 표지 (앞 [] · 뒤 [])
+PASS F48 CF-IF3 미상 길의 Run.published 에 읽은 가지 값을 두지 않음 (rc 3 줄에 가지 값 없음) — 2 차 자리 옮김: 다른 저장소면 None 인 꼴 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 341.1 s · 기대 ['T104'] → 실행된 FAIL ['T104'] · UNREACHED [] · 덤으로 잡힘 1 ['T112'] · 352.4 s · 표지 (앞 [] · 뒤 [])
+PASS F49 CF-IF3 게시 뒤 reset 을 text 로 받음 (해석 못 하는 stderr 에 예외 · 단계 rc 없음) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 343.3 s · 기대 ['T79c'] → 실행된 FAIL ['T79c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 356.7 s · 표지 (앞 [] · 뒤 [])
+PASS F50 CF-IF4 du 의 필수 세 경로 확인 끔 (lstat 없이 du) — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 357.0 s · 기대 ['R4-IF4a', 'R4-IF4b', 'T95d'] → 실행된 FAIL ['R4-IF4a', 'R4-IF4b', 'T95d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 378.5 s · 표지 (앞 [] · 뒤 [])
+PASS F51 CF-IF4 du 필수 경로가 링크여도 받음 (S_ISDIR 확인 끔) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 355.5 s · 기대 ['R4-IF4b', 'T95d'] → 실행된 FAIL ['R4-IF4b', 'T95d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 377.4 s · 표지 (앞 [] · 뒤 [])
+PASS F53 CF-IF4 마지막 du 를 못 재도 한도 안으로 (within 참) — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 356.0 s · 기대 ['R4-IF2d', 'R4-IF4a', 'R4-IF4b'] → 실행된 FAIL ['R4-IF2d', 'R4-IF4a', 'R4-IF4b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 380.7 s · 표지 (앞 [] · 뒤 [])
+PASS F52 CF-IF4 R · E2 소유 전에도 du 표본 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 357.0 s · 기대 ['T95a'] → 실행된 FAIL ['T95a'] · UNREACHED [] · 덤으로 잡힘 0 [] · 381.8 s · 표지 (앞 [] · 뒤 [])
+PASS F54 CF-N2 겹친 키를 받음 (마지막 값) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 367.1 s · 기대 ['R4-N2a', 'T96d'] → 실행된 FAIL ['R4-N2a', 'T96d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 377.1 s · 표지 (앞 [] · 뒤 [])
+PASS F55 CF-N2 모르는 최상위 칸을 받음 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 322.2 s · 기대 ['R4-N2b', 'T96d'] → 실행된 FAIL ['R4-N2b', 'T96d'] · UNREACHED [] · 덤으로 잡힘 0 [] · 331.4 s · 표지 (앞 [] · 뒤 [])
+PASS F56 CF-N2 request 의 path · sha256 밖 칸을 받음 (두 칸을 포함하기만 하면 됨) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 314.2 s · 기대 ['R4-N2c'] → 실행된 FAIL ['R4-N2c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 322.1 s · 표지 (앞 [] · 뒤 [])
+PASS F57 CF-N2 공백뿐 user_text 를 받음 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 316.5 s · 기대 ['R4-N2d', 'T96c'] → 실행된 FAIL ['R4-N2d', 'T96c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 325.0 s · 표지 (앞 [] · 뒤 [])
+PASS F58 CF-N2 문자열 아닌 값을 받음 (형 확인 끔) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 316.2 s · 기대 ['R4-N2e', 'T96c'] → 실행된 FAIL ['R4-N2e', 'T96c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 323.0 s · 표지 (앞 [] · 뒤 [])
+PASS F59 CF-N2 sha 칸이 대문자 hex 여도 받음 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 316.6 s · 기대 ['T96b'] → 실행된 FAIL ['T96b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 322.9 s · 표지 (앞 [] · 뒤 [])
+PASS F60 CF-N2 request.sha256 의 hex 확인 끔 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 298.9 s · 기대 ['T96b'] → 실행된 FAIL ['T96b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 307.2 s · 표지 (앞 [] · 뒤 [])
+PASS F62 CF-N2 최상위 칸 목록에서 user_text 를 뺌 (모르는 칸 · 필수 칸 대조가 user_text 를 놓침) — selftest_runner rc 1 · 69 / 228 PASS · FAIL 159 · UNREACHED 0 · 예외 0 · 123.7 s · 기대 ['T27d'] → 실행된 FAIL ['T27d'] · UNREACHED [] · 덤으로 잡힘 158 ['R-B1a', 'R-B1b', 'R-B1c', 'R-B1d', 'R-B2c', 'R-B2d', 'R-B2j', 'R-B3a', 'R-B3b', 'R-B3c', 'R-B3d', 'R-B3e'] … · 131.3 s · 표지 (앞 [] · 뒤 [])
+PASS F61 CF-N2 request_commit 이 대문자 hex 여도 받음 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 300.9 s · 기대 ['T96b'] → 실행된 FAIL ['T96b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 309.7 s · 표지 (앞 [] · 뒤 [])
+PASS F63 고정값: guarded 에서 v4 근거 폴더 (_v4_20261221 · 새 끝 항목) 를 뺌 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 303.2 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 310.0 s · 표지 (앞 [] · 뒤 [])
+PASS F64 고정값: 보호 파일에서 재구축 요청서 v3 을 뺌 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 305.9 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 311.3 s · 표지 (앞 [] · 뒤 [])
+PASS F65 고정값: update_ref_timeout_s 10 → 20 — selftest_runner rc 1 · 224 / 228 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 305.7 s · 기대 ['T27', 'T27c'] → 실행된 FAIL ['T27', 'T27c'] · UNREACHED [] · 덤으로 잡힘 2 ['T76a', 'T81b'] · 311.2 s · 표지 (앞 [] · 뒤 [])
+PASS F66 고정값: du_reserve_s 3 → 0 (게시 앞 몫 ≠ 하네스 여유 60 s) — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 296.9 s · 기대 ['T27', 'T27c'] → 실행된 FAIL ['T27', 'T27c'] · UNREACHED [] · 덤으로 잡힘 1 ['T81b'] · 307.0 s · 표지 (앞 [] · 뒤 [])
+PASS F67 고정값: 실행기가 아는 하네스 run 상한 1860 → 1900 (하네스 production 과 다름) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 296.1 s · 기대 ['T27', 'T27c'] → 실행된 FAIL ['T27', 'T27c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 303.6 s · 표지 (앞 [] · 뒤 [])
+PASS F68 TRAILER 첫 줄을 v3 의 것 (모델 이름) 으로 되돌림 — 2026-12-21 커밋 귀속 규칙 (검토 발견 아님) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 292.7 s · 기대 ['T27', 'T81e'] → 실행된 FAIL ['T27', 'T81e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 300.4 s · 표지 (앞 [] · 뒤 [])
+PASS F69 S10 커밋 메시지에서 TRAILER 를 뺌 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 293.5 s · 기대 ['T81e'] → 실행된 FAIL ['T81e'] · UNREACHED [] · 덤으로 잡힘 0 [] · 300.2 s · 표지 (앞 [] · 뒤 [])
+PASS F71 하네스 기록: 종료 시각 (deadline) 칸을 뺌 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 295.4 s · 기대 ['T81c'] → 실행된 FAIL ['T81c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 300.9 s · 표지 (앞 [] · 뒤 [])
+PASS F70 하네스 기록: env_names 를 넘긴 env 가 아니라 하네스 프로세스 env 로 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 296.2 s · 기대 ['T81c'] → 실행된 FAIL ['T81c'] · UNREACHED [] · 덤으로 잡힘 0 [] · 301.9 s · 표지 (앞 [] · 뒤 [])
+PASS G01 MS-1 관측에서 --no-renames 를 뺌 (이름 바꿈 찾기 켜짐 · E2 삭제가 남의 같은 바이트 스테이지 뒤에 숨음) — selftest_runner rc 1 · 224 / 228 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 290.9 s · 기대 ['T107'] → 실행된 FAIL ['T107'] · UNREACHED [] · 덤으로 잡힘 3 ['T76a', 'T77a', 'T77b'] · 302.0 s · 표지 (앞 [] · 뒤 [])
+PASS G02 MS-2 게시 직전 확인이 작업트리 (넷) 를 보지 않음 (가지 · HEAD · HEAD 의 가지만) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 292.5 s · 기대 ['T108'] → 실행된 FAIL ['T108'] · UNREACHED [] · 덤으로 잡힘 0 [] · 299.7 s · 표지 (앞 [] · 뒤 [])
+PASS G03 MS-2 게시 뒤 작업트리 (toplevel · index 경로) 비교 끔 (게시됨 · HEAD · 가지 같으면 reset) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 293.6 s · 기대 ['T109'] → 실행된 FAIL ['T109'] · UNREACHED [] · 덤으로 잡힘 0 [] · 301.8 s · 표지 (앞 [] · 뒤 [])
+PASS G04 MS-2 게시 뒤 읽기가 다른 git 저장소 (git 폴더 · 공통 폴더 ≠ 묶은 것) 여도 그 가지 값으로 판정 (미상 아님) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 295.2 s · 기대 ['T110'] → 실행된 FAIL ['T110'] · UNREACHED [] · 덤으로 잡힘 0 [] · 303.0 s · 표지 (앞 [] · 뒤 [])
+PASS G05 MS-3 S10 이 예외로 끝날 때 게시 상태 줄을 내지 않음 (traceback 만 · 앞 판) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 298.4 s · 기대 ['T111', 'T112'] → 실행된 FAIL ['T111', 'T112'] · UNREACHED [] · 덤으로 잡힘 0 [] · 304.9 s · 표지 (앞 [] · 뒤 [])
+PASS G06 시험 빈틈: 게시됨 · HEAD = 새 커밋인데 HEAD 의 가지 비교 끔 (다른 가지로 옮겨도 reset) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 299.4 s · 기대 ['T113'] → 실행된 FAIL ['T113'] · UNREACHED [] · 덤으로 잡힘 0 [] · 305.8 s · 표지 (앞 [] · 뒤 [])
+PASS G07 시험 빈틈: 관측의 끊김 (TimeoutExpired) 을 빈 관측 (정상) 으로 — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 297.2 s · 기대 ['T114'] → 실행된 FAIL ['T114'] · UNREACHED [] · 덤으로 잡힘 0 [] · 308.1 s · 표지 (앞 [] · 뒤 [])
+PASS G08 MS-2 읽기의 경로 줄 (작업트리 넷) 을 utf-8 엄격히 읽지 않음 (errors=replace — 못 읽은 꼴을 ok 로) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 299.6 s · 기대 ['T94'] → 실행된 FAIL ['T94'] · UNREACHED [] · 덤으로 잡힘 0 [] · 306.7 s · 표지 (앞 [] · 뒤 [])
+PASS G09 MS-2 게시 뒤 읽은 작업트리를 publish_check 에 남기지 않음 — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 299.7 s · 기대 ['T81b', 'T109', 'T110'] → 실행된 FAIL ['T109', 'T110', 'T81b'] · UNREACHED [] · 덤으로 잡힘 0 [] · 306.0 s · 표지 (앞 [] · 뒤 [])
+PASS G10 MS-4 승인된 대상 대조 끔 (읽은 작업트리 · 가지를 계획의 approved_target 과 견주지 않음 — 앞 판) — selftest_runner rc 1 · 225 / 228 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 302.4 s · 기대 ['T115', 'T116', 'T117'] → 실행된 FAIL ['T115', 'T116', 'T117'] · UNREACHED [] · 덤으로 잡힘 0 [] · 308.1 s · 표지 (앞 [] · 뒤 [])
+PASS G11 MS-4 운영 계획의 승인된 가지 글자를 바꿈 (refs/heads/main) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 304.0 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 310.4 s · 표지 (앞 [] · 뒤 [])
+PASS G12 MS-4 운영 계획의 승인된 작업트리 글자를 바꿈 (다른 클론 경로) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 304.2 s · 기대 ['T27'] → 실행된 FAIL ['T27'] · UNREACHED [] · 덤으로 잡힘 0 [] · 310.1 s · 표지 (앞 [] · 뒤 [])
+PASS G13 MS-4 못 읽은 값 (None) 을 건너뛰고 견줌 (못 읽음 = 같음 · fail-open) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 297.8 s · 기대 ['T117'] → 실행된 FAIL ['T117'] · UNREACHED [] · 덤으로 잡힘 0 [] · 302.4 s · 표지 (앞 [] · 뒤 [])
+PASS G14 MS-4 승인된 대상을 info 에 적지 않음 — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 295.4 s · 기대 ['T115', 'T116'] → 실행된 FAIL ['T115', 'T116'] · UNREACHED [] · 덤으로 잡힘 0 [] · 299.4 s · 표지 (앞 [] · 뒤 [])
+PASS G15 MS-4 가지만 견줌 (읽은 작업트리를 승인된 작업트리와 견주지 않음) — selftest_runner rc 1 · 227 / 228 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 283.7 s · 기대 ['T116'] → 실행된 FAIL ['T116'] · UNREACHED [] · 덤으로 잡힘 0 [] · 287.8 s · 표지 (앞 [] · 뒤 [])
+PASS G16 MS-4 작업트리만 견줌 (읽은 가지를 승인된 가지와 견주지 않음) — selftest_runner rc 1 · 226 / 228 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 281.5 s · 기대 ['T115', 'T117'] → 실행된 FAIL ['T115', 'T117'] · UNREACHED [] · 덤으로 잡힘 0 [] · 285.4 s · 표지 (앞 [] · 뒤 [])
+── 정리 (변이 번호 순) ──
+✔ RM0 변이 없음 (대조군)
+✔ F12 CF-B1 update-ref 를 묶은 가지가 아니라 HEAD 에 (HEAD 가 가리키는 가지가 움직임)
+✔ F13 CF-B1 관측 끔 (게시 뒤 기본 index 를 읽지 않고 빈 결과로)
+✔ F14 CF-B1 관측: 맞춤 뒤 E2 아래 스테이지를 정상으로
+✔ F15 CF-B1 관측 실패를 정상으로
+✔ F16 CF-B1 관측: 남의 스테이지도 실패로 (E2 밖도 E2 차이로 셈)
+✔ F17 CF-B2 하네스: git 재지정 env 거부 끔
+✔ F18 CF-B2 실행기: git 재지정 env 거부 끔
+✔ F19 CF-B2 실행기: 계획의 자식 env (plan environ) 의 재지정을 보지 않음
+✔ F20 CF-B2 Run.git 이 env 를 밝혀 주지 않음 (프로세스 env 그대로 · 재지정 상속)
+✔ F21 CF-B2 실행기 REDIRECT_VARS 에서 GIT_NAMESPACE 를 뺌
+✔ F22 CF-B2 하네스 REDIRECT_VARS 에서 GIT_NAMESPACE 를 뺌
+✔ F23 CF-IF2 하네스가 종료 시각 env 를 넘기지 않음 (실행기는 하네스 밖으로 보고 거부)
+✔ F24 CF-IF2 하네스 종료 시각을 실행기 시작 때 다시 잼 (t_start 아님 · 준비 시간이 빠지지 않음)
+✔ F25 CF-IF2 실행기: 하네스 종료 시각 문제를 올리지 않음
+✔ F26 CF-IF2 종료 시각의 유한 수 확인 끔 (nan 통과)
+✔ F27 CF-IF2 종료 시각이 이미 지났는지 확인 끔
+✔ F28 CF-IF2 종료 시각이 하네스 상한보다 먼지 확인 끔
+✔ F29 CF-IF2 게시 앞 하네스 몫 대조 끔 (기대 + T81b
+✔ F30 CF-IF2 게시 앞 하네스 몫에서 du · 쓰기 몫을 뺌 (update-ref + 3 × 게시 뒤만)
+✔ F31 CF-IF2 du 의 timeout 을 하네스 종료 시각으로 묶지 않음 (자기 남은 몫만 · v3 꼴)
+✔ F32 CF-IF2 du: 남은 시간이 없어도 부름 (t ≤ 0 확인 끔)
+✔ F33 CF-IF2 du: 하네스 종료 시각을 몰라도 부름
+✔ F34 CF-IF2 하네스: 손 확인 안내 (manual_check) 를 남기지 않음
+✔ F35 CF-IF2 하네스: 손 확인 안내를 stderr 에 적지 않음
+✔ F36 CF-IF2 하네스: precheck 에도 손 확인 안내
+✔ F37 CF-IF2 하네스: 신호로 죽은 실행기 (rc < 0) 를 비정상으로 보지 않음
+✔ F38 CF-IF3 update-ref 의 timeout 을 Run.left() 로 (고정 10 s 아님 · 기대 T76a 만
+✔ F39 CF-IF3 update-ref 를 text 로 받음 (바이트 아님 · 해석 못 하는 stderr 에 예외 → 단계 rc 를 잃음 · 기대 T101 만
+✔ F40 CF-IF3 update-ref 를 부르지 못한 예외를 잡지 않음 (빠져나감 · 게시 뒤 읽기 없음)
+✔ F41 CF-IF3 update-ref 의 끊김 (TimeoutExpired) 을 따로 적지 않음 (일반 예외 가지로)
+✔ F42 CF-IF3 update-ref 앞 commit 기록의 new_commit 을 null 이 아니라 거짓으로 (정해지기 전에 게시 0 처럼)
+✔ F43 CF-IF3 update-ref 가 성공 (rc 0) 인데 가지 = 기대 HEAD 를 게시 0 으로 (미상 아님)
+✔ F44 CF-IF3 SHA40 이 대문자 hex 도 받음
+✔ F45 CF-IF3 읽기의 셋째 줄 (HEAD 의 가지) 꼴 확인 끔
+✔ F46 CF-IF3 rc 3 줄: 게시 0 을 '게시 전' 으로 적음
+✔ F47 CF-IF3 rc 3 줄: 미상을 '게시 전' 으로 적음
+✔ F48 CF-IF3 미상 길의 Run.published 에 읽은 가지 값을 두지 않음 (rc 3 줄에 가지 값 없음)
+✔ F49 CF-IF3 게시 뒤 reset 을 text 로 받음 (해석 못 하는 stderr 에 예외 · 단계 rc 없음)
+✔ F50 CF-IF4 du 의 필수 세 경로 확인 끔 (lstat 없이 du)
+✔ F51 CF-IF4 du 필수 경로가 링크여도 받음 (S_ISDIR 확인 끔)
+✔ F52 CF-IF4 R · E2 소유 전에도 du 표본
+✔ F53 CF-IF4 마지막 du 를 못 재도 한도 안으로 (within 참)
+✔ F54 CF-N2 겹친 키를 받음 (마지막 값)
+✔ F55 CF-N2 모르는 최상위 칸을 받음
+✔ F56 CF-N2 request 의 path · sha256 밖 칸을 받음 (두 칸을 포함하기만 하면 됨)
+✔ F57 CF-N2 공백뿐 user_text 를 받음
+✔ F58 CF-N2 문자열 아닌 값을 받음 (형 확인 끔)
+✔ F59 CF-N2 sha 칸이 대문자 hex 여도 받음
+✔ F60 CF-N2 request.sha256 의 hex 확인 끔
+✔ F61 CF-N2 request_commit 이 대문자 hex 여도 받음
+✔ F62 CF-N2 최상위 칸 목록에서 user_text 를 뺌 (모르는 칸 · 필수 칸 대조가 user_text 를 놓침)
+✔ F63 고정값: guarded 에서 v4 근거 폴더 (_v4_20261221 · 새 끝 항목) 를 뺌
+✔ F64 고정값: 보호 파일에서 재구축 요청서 v3 을 뺌
+✔ F65 고정값: update_ref_timeout_s 10 → 20
+✔ F66 고정값: du_reserve_s 3 → 0 (게시 앞 몫 ≠ 하네스 여유 60 s)
+✔ F67 고정값: 실행기가 아는 하네스 run 상한 1860 → 1900 (하네스 production 과 다름)
+✔ F68 TRAILER 첫 줄을 v3 의 것 (모델 이름) 으로 되돌림
+✔ F69 S10 커밋 메시지에서 TRAILER 를 뺌
+✔ F70 하네스 기록: env_names 를 넘긴 env 가 아니라 하네스 프로세스 env 로
+✔ F71 하네스 기록: 종료 시각 (deadline) 칸을 뺌
+✔ G01 MS-1 관측에서 --no-renames 를 뺌 (이름 바꿈 찾기 켜짐 · E2 삭제가 남의 같은 바이트 스테이지 뒤에 숨음)
+✔ G02 MS-2 게시 직전 확인이 작업트리 (넷) 를 보지 않음 (가지 · HEAD · HEAD 의 가지만)
+✔ G03 MS-2 게시 뒤 작업트리 (toplevel · index 경로) 비교 끔 (게시됨 · HEAD · 가지 같으면 reset)
+✔ G04 MS-2 게시 뒤 읽기가 다른 git 저장소 (git 폴더 · 공통 폴더 ≠ 묶은 것) 여도 그 가지 값으로 판정 (미상 아님)
+✔ G05 MS-3 S10 이 예외로 끝날 때 게시 상태 줄을 내지 않음 (traceback 만 · 앞 판)
+✔ G06 시험 빈틈: 게시됨 · HEAD = 새 커밋인데 HEAD 의 가지 비교 끔 (다른 가지로 옮겨도 reset)
+✔ G07 시험 빈틈: 관측의 끊김 (TimeoutExpired) 을 빈 관측 (정상) 으로
+✔ G08 MS-2 읽기의 경로 줄 (작업트리 넷) 을 utf-8 엄격히 읽지 않음 (errors=replace
+✔ G09 MS-2 게시 뒤 읽은 작업트리를 publish_check 에 남기지 않음
+✔ G10 MS-4 승인된 대상 대조 끔 (읽은 작업트리 · 가지를 계획의 approved_target 과 견주지 않음
+✔ G11 MS-4 운영 계획의 승인된 가지 글자를 바꿈 (refs/heads/main)
+✔ G12 MS-4 운영 계획의 승인된 작업트리 글자를 바꿈 (다른 클론 경로)
+✔ G13 MS-4 못 읽은 값 (None) 을 건너뛰고 견줌 (못 읽음 = 같음 · fail-open)
+✔ G14 MS-4 승인된 대상을 info 에 적지 않음
+✔ G15 MS-4 가지만 견줌 (읽은 작업트리를 승인된 작업트리와 견주지 않음)
+✔ G16 MS-4 작업트리만 견줌 (읽은 가지를 승인된 가지와 견주지 않음)
+기대 사례 (변이 × 사례) 117 — 실행된 FAIL 117 · UNREACHED 0 · 그 밖 (PASS · 없음) 0
+덤으로 잡힌 변이 (기대 밖 PASS 아닌 사례가 있는 변이) 14 / 76
+재구축 실행기 · 하네스 변이 증명: 대조군 PASS · 변이 잡힘 76 / 76 · 놓침 [] · 4847.2 s

@@ -1,0 +1,25 @@
+probe_git_env.py sha256 1136d2eabf567a7c5b0e7aceff230020b812ed51e61de2f2b74b2a1020bce175
+git version 2.43.0
+기준: 읽기 rc 0 · 7 줄 · 관측 rc 0 · 스테이지 '' · 조상 rc 0
+--local-env-vars 15 · 그 가운데 거부 목록 밖 9: GIT_CONFIG · GIT_CONFIG_PARAMETERS · GIT_CONFIG_COUNT · GIT_IMPLICIT_WORK_TREE · GIT_GRAFT_FILE · GIT_NO_REPLACE_OBJECTS · GIT_REPLACE_REF_BASE · GIT_PREFIX · GIT_SHALLOW_FILE
+거부 안 함 GIT_CONFIG: GIT_CONFIG=/dev/null → 같음
+거부 안 함 GIT_CONFIG_PARAMETERS: GIT_CONFIG_PARAMETERS='core.worktree'='<임시>/wt' → 같음
+거부 안 함 GIT_CONFIG_PARAMETERS: GIT_CONFIG_PARAMETERS='core.bare'='true' → 같음
+거부 안 함 GIT_CONFIG_COUNT: GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.worktree GIT_CONFIG_VALUE_0=<임시>/wt → 같음
+거부 안 함 GIT_CONFIG_COUNT: GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.bare GIT_CONFIG_VALUE_0=true → 같음
+거부 안 함 GIT_CONFIG_COUNT: GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.renames GIT_CONFIG_VALUE_0=true → 같음
+거부 안 함 GIT_CONFIG_COUNT: GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.external GIT_CONFIG_VALUE_0=/bin/false → 같음
+거부 안 함 GIT_IMPLICIT_WORK_TREE: GIT_IMPLICIT_WORK_TREE=0 → 같음
+거부 안 함 GIT_GRAFT_FILE: GIT_GRAFT_FILE=<임시>/graft → 같음 · 조상 판정 rc 0 → 1
+거부 안 함 GIT_NO_REPLACE_OBJECTS: GIT_NO_REPLACE_OBJECTS=1 → 같음
+거부 안 함 GIT_REPLACE_REF_BASE: GIT_REPLACE_REF_BASE=refs/other/ → 같음
+거부 안 함 GIT_PREFIX: GIT_PREFIX=sub/ → 같음
+거부 안 함 GIT_SHALLOW_FILE: GIT_SHALLOW_FILE=<임시>/shallow → 같음 · 조상 판정 rc 0 → 1
+거부함 GIT_DIR: <임시>/other/.git → 바뀜 ['read', 'ancestor']
+거부함 GIT_WORK_TREE: <임시>/wt → 바뀜 ['read']
+거부함 GIT_INDEX_FILE: <임시>/alt_index → 바뀜 ['read', 'cached']
+거부함 GIT_COMMON_DIR: <임시>/other/.git → 바뀜 ['read', 'cached', 'ancestor']
+거부함 GIT_OBJECT_DIRECTORY: <임시>/other/.git/objects → 바뀜 ['cached', 'ancestor']
+거부함 GIT_ALTERNATE_OBJECT_DIRECTORIES: <임시>/other/.git/objects → 이 탐침에서는 같음 (그래도 거부 — §194 Z3)
+거부함 GIT_NAMESPACE: ns → 이 탐침에서는 같음 (그래도 거부 — §194 Z3)
+거부 목록 밖 9 이름 · 시험하지 않은 이름 [] · 읽기 · 관측을 바꾼 이름 [] · 조상 판정만 바꾼 이름 ['GIT_GRAFT_FILE', 'GIT_SHALLOW_FILE']

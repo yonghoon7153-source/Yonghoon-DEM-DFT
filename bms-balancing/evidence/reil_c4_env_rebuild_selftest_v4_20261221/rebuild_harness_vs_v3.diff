@@ -1,0 +1,93 @@
+--- b447eb7e:bms-balancing/scripts/reil_c4_env_rebuild_harness.py
++++ 작업트리:bms-balancing/scripts/reil_c4_env_rebuild_harness.py
+@@ -23,8 +23,8 @@
+   끝났는데 자손이 남아 있었음 (정리함 · 정상 종료로 표시하지 않는다) · 2 = 시작 거부. 125 · 126 은 124 보다 앞선다.
+ - OS 가정 (밝힘): Linux · `/proc` · `PR_SET_CHILD_SUBREAPER` (3.4+) · pidfd (5.3+). 하네스 자신이 죽으면 정리하지 못한다 — 그래서 하네스를
+   부르는 Bash 도구의 timeout (2,400 s) 은 하네스 상한 + 정리 예산보다 길게 준다.
+-- 출력 폴더가 이미 있으면 시작하지 않는다 (덮어쓰기 · 재시도 없음). 실행기에는 하네스의 env 를 그대로 넘긴다 (이름만 기록 · 자식 env 정리는
+-  실행기가 한다). 실행기 argv = `/usr/bin/python3.11 -I -B <실행기> <precheck|run>` (-B — 저장소 안 pyc 쓰기 0).
++- 출력 폴더가 이미 있으면 시작하지 않는다 (덮어쓰기 · 재시도 없음). 실행기에는 하네스의 env 를 넘긴다 (v4: − REDIRECT_VARS + 종료 시각 · 아래 · 이름만 기록 · 자식 env
++  정리는 실행기가 한다). 실행기 argv = `/usr/bin/python3.11 -I -B <실행기> <precheck|run>` (-B — 저장소 안 pyc 쓰기 0).
+ - `outer_return.json` 은 실행기와 정리가 끝난 **뒤**에 쓴다. 이 파일 자신의 쓰기 · 하네스를 부른 쪽의 반환은 증명하지 않는다.
+ - 시험만 `main(argv, cfg=...)` 으로 경로를 바꾼다 — 명령줄 · 환경 변수로는 바꿀 수 없다 (v3 와 같은 장치 · 운영은 늘 `production()`).
+ - (v3 판 · 검토 §188 CE-B2) 조상 링크: 첫 쓰기 전에 '/' 부터 `SP₀` 의 부모까지 있는 조상마다 lstat 으로 링크 아닌 디렉터리인지 보고, 부모의 실제 경로
+@@ -39,6 +39,14 @@
+   종료 시도 · 실행기 스스로 끝남 · 정리 끝 · 반환 직전 시각 (원점 기준 s) 을 따로 적는다 (`elapsed_s` 도 원점 기준). 남은 자손은 정리의 **모든** 표본에서
+   본 것을 모은다 (`sweep.seen`) — 실행기가 스스로 끝난 뒤 어느 표본에서든 자손을 봤으면 rc 0 이 아니다 (126).
+ - (v3 판 · agy CE-N1 ②) `SP₀` · 출력 폴더 · `run/` 을 만들다 OSError 가 나면 traceback 이 아니라 사유 한 줄 · rc 2 로 끝낸다.
++- (v4 판 · 2026-12-21 · 원장 §193 · §194 — Codex 검토 CF-B2 · IF2 · 요청서 v4) 고친 것:
++  - CF-B2 재지정: git 재지정 env (`REDIRECT_VARS` — GIT_DIR · GIT_WORK_TREE · GIT_INDEX_FILE · GIT_COMMON_DIR · GIT_OBJECT_DIRECTORY ·
++    GIT_ALTERNATE_OBJECT_DIRECTORIES · GIT_NAMESPACE) 가 하나라도 있으면 main 에서 경로 확인 (`refusal`) · 어떤 쓰기보다 먼저 거부한다 (SP₀ · 출력 폴더
++    쓰기 0 · stderr 한 줄 · 이름만 · 값은 적지 않음 · rc 2). 다른 GIT_* (GIT_CONFIG_COUNT · KEY_n · VALUE_n · GIT_ASKPASS 등) 은 거부하지 않는다.
++    실행기에는 env 를 밝혀 넘긴다 — 하네스 env − REDIRECT_VARS + 종료 시각 (아래). 기록 `env_names` 는 넘긴 env 의 이름 (값은 적지 않음).
++  - CF-IF2 공통 종료 시각: 실행기에 env `REIL_C4ENV_HARNESS_DEADLINE_MONO` = 하네스 시작 (`t_start` · CLOCK_MONOTONIC) + 상한 (절대값) 을 준다 —
++    실행기는 그것으로 게시 앞 몫 · du 를 잰다 (없거나 깨졌으면 실행기가 시작하지 않는다). run 에서 실행기가 정상으로 끝나지 않았으면 (rc 124 · 125 ·
++    126 · 신호로 죽음) 바깥 반환 `manual_check` 와 stderr 에 '게시 상태 · 가지 · 기본 index · E2 를 손으로 확인한다' 를 적는다 (자동 정리 · 복구 없음).
+ """
+ from __future__ import annotations
+ 
+@@ -55,6 +63,11 @@
+ from pathlib import Path
+ 
+ PR_SET_CHILD_SUBREAPER = 36
++REDIRECT_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
++                 "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE")     # v4 · CF-B2 — 하나라도 있으면 쓰기 전에 거부 (실행기와 같은 목록)
++DEADLINE_ENV = "REIL_C4ENV_HARNESS_DEADLINE_MONO"      # v4 · CF-IF2 — 실행기에 주는 절대 종료 시각 (CLOCK_MONOTONIC · t_start + 상한)
++MANUAL_CHECK = ("실행기가 정상으로 끝나지 않았다 — 게시 상태 (update-ref 를 불렀는지 · 가지 값) · 가지 · HEAD · 기본 index · E2 (기록 폴더) 를 손으로 "
++                "확인한다 (git rev-parse <가지> HEAD · git status · git diff --cached -- <E2>) · 자동 정리 · 복구는 하지 않는다 (CF-IF2)")
+ DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC          # CE-B2 — 조상을 따라가지 않고 연다
+ NEW_FILE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC   # CE-B3 — 있으면 실패 · 링크 거부
+ 
+@@ -305,6 +318,10 @@
+     if argv not in (["precheck"], ["run"]):
+         print(__doc__, file=sys.stderr)
+         return 2
++    bad = sorted(k for k in REDIRECT_VARS if k in os.environ)
++    if bad:                                                   # v4 · CF-B2 — 경로 확인 · 어떤 쓰기보다 먼저 (SP₀ · 출력 폴더 쓰기 0 · 이름만)
++        print(f"git 재지정 env 가 있다 ({' · '.join(bad)}) — 시작하지 않는다 (쓰기 0 · rc 2 · 값은 적지 않음 · CF-B2)", file=sys.stderr)
++        return 2
+     cfg = cfg or production()
+     mode = argv[0]
+     limit = cfg["limits"][mode]
+@@ -329,11 +346,15 @@
+             return 2
+         runner = cfg["repo"] / cfg["runner_rel"]
+         cmd = [cfg["py"], "-I", "-B", str(runner), mode]     # -B: 저장소 안에 pyc 를 쓰지 않는다 (샌드박스 시험이 잡은 것)
++        deadline = t_start + limit                            # v4 · CF-IF2 — 실행기와 같은 종료 시각 (CLOCK_MONOTONIC 절대값)
++        env = {k: v for k, v in os.environ.items() if k not in REDIRECT_VARS}     # v4 · CF-B2 — 밝혀 넘기는 env (재지정 0)
++        env[DEADLINE_ENV] = repr(deadline)
+         me = os.getpid()
+         t_rel = {"prepare_end_rel": None, "runner_start_rel": None, "terminate_attempt_rel": None, "runner_exit_rel": None,
+                  "cleanup_end_rel": None, "return_rel": None}
+         try:
+-            rec = {"kind": "C4ENV_REBUILD_OUTER_RETURN", "mode": mode, "argv": cmd, "cwd": str(cfg["repo"]), "env_names": sorted(os.environ),
++            rec = {"kind": "C4ENV_REBUILD_OUTER_RETURN", "mode": mode, "argv": cmd, "cwd": str(cfg["repo"]), "env_names": sorted(env),
++                   "deadline": {"env": DEADLINE_ENV, "monotonic": deadline, "meaning": "하네스 시작 (t_start) + 상한 — 실행기가 게시 앞 몫 · du 를 이것으로 잰다"},
+                    "limit_s": limit, "limit_meaning": "종료 시도 시작 시각 (원점 = 하네스 시작 · 준비 시간 포함) — 그 뒤 정리 예산 · 기록 쓰기",
+                    "grace_s": cfg["grace"], "cleanup_budget_s": 2 * cfg["grace"], "subreaper": True, "harness_sha256": sha(Path(__file__)),
+                    "runner_sha256_at_launch": sha(runner), "sp_made_by_this_call": mode == "precheck", "start_utc": start_utc,
+@@ -351,7 +372,7 @@
+                 start_error = f"준비가 상한 {limit} s 를 다 씀 ({rel()} s) — 실행기를 시작하지 않음"
+             else:
+                 try:
+-                    p = subprocess.Popen(cmd, cwd=str(cfg["repo"]), stdout=fo, stderr=fe, start_new_session=True)
++                    p = subprocess.Popen(cmd, cwd=str(cfg["repo"]), env=env, stdout=fo, stderr=fe, start_new_session=True)
+                 except OSError as exc:
+                     start_error = f"실행기를 시작하지 못함 ({type(exc).__name__}: {exc})"
+         finally:
+@@ -392,11 +413,15 @@
+         else:
+             rc = p.returncode
+         rec["rc"] = rc
++        abnormal = mode == "run" and p is not None and (rc in (124, 125, 126) or p.returncode is None or p.returncode < 0)
++        rec["manual_check"] = MANUAL_CHECK if abnormal else None          # v4 · CF-IF2 — 자동 정리 · 복구 없음 (안내만)
+         t_rel["return_rel"] = rel()
+         rec["elapsed_s"] = t_rel["return_rel"]
+         write_new(out_fd, "outer_return.json", (json.dumps(rec, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8"))
+         if start_error:
+             print(f"{start_error}: {out}", file=sys.stderr)
++        if abnormal:
++            print(f"{MANUAL_CHECK} (rc {rc} · {out})", file=sys.stderr, flush=True)
+         print(f"harness {mode}: rc={rc} runner_rc={rec['rc_runner']} killed_at_limit={killed} sweep_complete={sw and sw['complete']} "
+               f"found={len(sw['found']) if sw else 0} seen={len(sw['seen']) if sw else 0} elapsed={rec['elapsed_s']}s → {out}", flush=True)
+         return rc

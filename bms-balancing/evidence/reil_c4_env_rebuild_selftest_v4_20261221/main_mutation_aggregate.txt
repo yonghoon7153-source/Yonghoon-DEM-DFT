@@ -1,0 +1,13 @@
+aggregate_mutation_r4.py sha256 cdcfb043fa0e4480112ae907617980b46c066db3eda092af5399ec405206a6e4
+mutation_proof_runner.py sha256 625e1c434aaab5883704ca590f0f5a714a2f7218948f244aaa66f41c3685e85b · 변이 목록 232 · 기대 합 388
+입력 mutation_proof_r4_1_summary.json: 61364 B · sha256 52aee941f93b351b92f249379bb9f6b06d67f3ceadfbab363b999788039ddd8a
+입력 mutation_proof_r4_2_summary.json: 61679 B · sha256 490c3e23239facda83a3595ede260dbd84cd74e8b4f61e63b93d8101d13250e7
+입력 mutation_proof_r4_3_summary.json: 58402 B · sha256 6c57a25c688383e49d079069cb118a3739732dc015b74ceb9e9f362f2ab18cbe
+조각 1: 변이 78 · 잡힘 78 · 기대 110 = 실행된 FAIL 110 + UNREACHED 0 (+ 그 밖 0) · 덤 변이 17 (사례 574 · 그중 UNREACHED 0) · 설정 실패 0 · 대조군 ok=True (228 / 228 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 266.1 s · 269.5 s) · quick=False
+조각 2: 변이 78 · 잡힘 78 · 기대 161 = 실행된 FAIL 161 + UNREACHED 0 (+ 그 밖 0) · 덤 변이 20 (사례 253 · 그중 UNREACHED 0) · 설정 실패 0 · 대조군 ok=True (228 / 228 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 259.8 s · 263.0 s) · quick=False
+조각 3: 변이 76 · 잡힘 76 · 기대 117 = 실행된 FAIL 117 + UNREACHED 0 (+ 그 밖 0) · 덤 변이 14 (사례 328 · 그중 UNREACHED 0) · 설정 실패 0 · 대조군 ok=True (228 / 228 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 270.3 s · 275.7 s) · quick=False
+합: 변이 232 · 잡힘 232 · 기대 388 = 실행된 FAIL 388 + UNREACHED 0 (+ 그 밖 0) · 덤 변이 51 (사례 1155 · 그중 UNREACHED 0) · 설정 실패 0 · 대조군 3 / 3 · 표지 0 · stderr 0 B · 예외 0
+변이 이름 232 · 겹침 [] · 목록에서 빠짐 0 [] · 목록 밖 [] · 요약 없는 조각 []
+meta 이상 0
+기대 목록 어긋남 (요약의 must ≠ 지금 목록) 0 [] · 기대 합 388 / 목록 388
+판정: 모두 잡힘 (rc 0)

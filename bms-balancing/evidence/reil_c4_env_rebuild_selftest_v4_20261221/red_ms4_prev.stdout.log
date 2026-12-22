@@ -1,0 +1,31 @@
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 e35725d91cc55f177c34a9558bf7ab8b453012c141c5359d95662467ef3289e2
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 c9e7219eafce5a86438995e531ed07f3db2266ef072994624dfac2487499a528
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 50605a083a0819c309689340342f94ae4a8b4804c8579f508e239485fc41d5ed
+sandbox_lib.py sha256 a05edb10ad1be44087ebea6838080f37778bdca2df8f573f3cb794bd53b14445
+repro_v3_findings.py sha256 a19d2935f7a455e6b82e9bb5634757a8e7114657124784d765d5b5573cab904e
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 228 · --only 6
+PASS T1a precheck → rc 0 · 문제 0 · 실행기 쓰기 0 (기록 폴더 · 작업 뿌리 없음) · SP₀ 에는 하네스 출력 하나뿐
+PASS T1b run → rc 0 · 새 커밋 1 · 그 커밋에는 E2 기록만 (봉인 폴더 쓰기 0 · 옛 봉인 tree · 작업트리 그대로 · 재구축 §3-5 의 4)
+PASS T1c 10_end.json = PRE_COMMIT · S10 PENDING (커밋 결과를 담지 않음 · ENV18-N2)
+PASS T1d 11_after_commit.json (커밋 밖) = 커밋 rc 0 · 새 커밋 · HEAD 일치 · S10 · 전체 · 디스크 한도 안 · protected_changed [] · ok
+PASS T1e 바깥 반환 outer_return.json = rc 0 · 상한 안 · stdout / stderr sha · kind
+PASS T1f 자식 env — CA 변수 넷 · PIP_CERT 밖 PIP_* · 비밀 형태 이름 · PYTHONPATH · PYTHONSTARTUP 빠짐 · PIP_CERT · PIP_CONFIG_FILE=/dev/null 있음 (ENV18-N1)
+PASS T1g S0 기록 — PIP_CERT 파일의 크기 · sha (경로는 안 적음) · precheck 원문 사본 · 실행기 사본 · v3 실행기 대비 diff · 승인 블록 사본 (새 kind)
+PASS T1h S9 기록 — S9a 바이트 (3 + 1 같음 · 다름 0) · RECORD 밖 0 · 0 · S9c 11 / 11 · 옵션 장치 문제 0 · S9d 대상 8 · 07_probe_diff 없음 · PR 은 저장소 밖 (봉인 아님)
+PASS T1i (v3 판 · CE-B3 · CE-IF2) 바깥 반환 — mode · argv (-I -B · 시작 스크립트 · mode) · cwd · 하네스 · 시작 스크립트 sha · stderr 크기 · sha · 원점 기준 시각 6 (차례) · elapsed = 반환 직전 · 정리 표본 모음 0 · 남은 자손 없음 — precheck 사본 = 바깥 반환이 적은 크기 · sha · 서명 설정 꺼짐 (샌드박스 commit.gpgsign false) → 서명 안 함 (T9c 의 짝)
+PASS T71 (v3 판 · CE-B4) S9e 표 (정상) — 설치 영역 둘 (과학 site-packages · 시험 도구 --target) 마다 RECORD 1 · 해시 없는 줄 2 (pyc · RECORD 자기 줄) · 문제 0 · ok · 단계 기록 09e rc 0 · 표가 커밋에 듦
+PASS T14 같은 출력 폴더로 하네스 다시 → rc 2 (덮어쓰기 · 재시도 없음)
+FAIL T27 운영 계획 고정 — 경로 (SP₀ · R · PR · c4env18r_outer · E2 · NS · NE) · 요청서 (v4 · §194) · 단계 argv 전부 · 배정 합 1,800 · 네트워크 S2 · S3 만 · 보호 tree · 파일 (v3 목록 + §3-5 의 3 + 재구축 요청서 v1 · v2 · v3) · guarded (세 세대 근거) · 옵션 장치 (§4-4) · 게이트 대상 8 · 설치 영역 둘 (S9e) · 새 울타리 · kind · 블록 칸 · TRAILER (sha · v4 첫 줄 바뀜) · interpreter 등 v3 값 그대로 · v4 새 칸 (게시 뒤 · update-ref timeout · du · 쓰기 몫 · 하네스 상한) · v4 판 3 차 approved_target (승인된 작업트리 · 가지 전체 이름 — MS-4) — {"approved_target": null}
+FAIL T115 (v4 판 3 차 · MS-4 주 세션 검토) 작업트리가 같은 커밋의 다른 가지 (sideB) → 하네스 precheck rc 2 · 문제 하나 = MS-4 (want 가지 = 승인된 가지 · got = refs/heads/sideB) · info.approved_target = 계획 값 (identity 에는 없음) · 두 가지 값 그대로 · R · E2 0 → 하네스 run 도 rc 2 (S0 · 같은 MS-4 문제) · 게시 0 (두 가지 값 · HEAD 의 가지 · 기본 index 그대로 · R · E2 0) — side=refs/heads/sideB rc_p=0 problems=[] rc_r=0 stage=None run_ms4=[] vals=('c668024097f5af0a3bde64c1337bd7202209fcbf', 'c668024097f5af0a3bde64c1337bd7202209fcbf')/('c668024097f5af0a3bde64c1337bd7202209fcbf', '8d1c489da70722521fae8ffcd4552623d9f8a79f') head0=c668024097f5 R/E=True/True
+FAIL T116 (v4 판 3 차 · MS-4 주 세션 검토) 계획의 approved_target 작업트리 ≠ 실제 저장소 → precheck rc 2 · 문제 하나 = MS-4 (want 작업트리 = 계획 값 · got = 이 저장소 · 가지 같음) · info.approved_target = 계획 값 · 가지 그대로 · R · E2 0 — rc_p=0 problems=[] info_at=None
+FAIL T117 (v4 판 3 차 · MS-4 주 세션 검토) 못 읽은 가지 (같은 커밋 · 떨어진 HEAD) 도 승인된 대상과 다름 → precheck rc 2 · 문제 둘 = CF-B1 (refs/heads/ 가지 아님) + MS-4 (want 가지 = 승인된 가지 · got 가지 null · 작업트리 같음) · 가지 · HEAD 그대로 · R · E2 0 — rc_p=2 problems=['HEAD 가 refs/heads/ 가지를 가리키지 않는다 (symbolic-ref rc 1) — 떨어진 HEAD 이거나 읽지 못함 · 묶을 가지가 없다 (CF-B1)']
+PASS T118 (v4 판 3 차 · 시험 빈틈 — MS-4 가 R4-B1d 를 가림 · 변이 F02) 저장소는 승인된 가지 그대로 · precheck 기록의 identity.branch 만 다른 이름 (바깥 반환의 stdout 크기 · sha 도 맞춤) → run rc 2 (S0) · 문제 하나 = identity 다름 (precheck = 바꾼 가지 · now = 바꾸기 전 값) · MS-4 문제 0 · 게시 0 (가지 · HEAD · 기본 index 그대로 · R · E2 0)
+2 / 6 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 3.4 s
