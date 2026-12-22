@@ -28440,19 +28440,21 @@
   {
    "id": "R04VC-P106",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "REQ04P-V3-1221 R04V3-106 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V3-1221 · 리뷰 핀 c56802b8e · 원커밋 e900ed2a566c · stable patch-id e5acbe665606 · 반입 354c96081)",
    "opened_in": "docs/reviews/codex_review_req04p_v3_20261221.md",
    "title": "법선 일치만으로 보조 여유의 모순이 남음 — 법선 차 0 인데 전단 기록만 0 · 1/2 이면 1/B 강약 비 r → r/3 · 전단 지배 표시 뒤집힘 · 중앙값 분모 후보 [0,0,1] = 0 · ±0.001 부호 바뀜이 차 0.2 % 로 통과",
-   "note": "판정문 §B R04V3-106 · 교체 문장 = 동일 시작 상태 · 쌍 · 반경 · 시간격자 · 이력에서 파단 없는 모든 W 짝의 법선과 전단 · 모멘트 (또는 비례 환산 네 항) 일치 검사 · 법선만 검사하면 나머지 파생 열은 별도 검증 전 넘기지 않음 · 실행본 · 분할 · 짝 ID · 비교 수 · 못 한 이유 · 0 · 빈 집합 · 비유한 · 다른 dt 처분과 공통 분모 봉인 · 부호 변화 수 · agy 같은 부류 = P1-04 (Q7 중앙값 거짓 HOLD · G-S4-4 wcheck_na 통과) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고) · 12-22 REQ04P-V6-1221 = Codex 부분 (법선만 미검사 = R4V6C-P104) → 재개방 (claimed_fixed_sha 유지) · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · ✅ 12-22 펠릿 등록 v7 = 남은 칸 (R4V6C-P104) 을 고침 (자리 = v7 지도 §1-2) → claimed_fixed 로 되돌림 · 닫힘 확인 = 두 창 좁은 재확인 (앞선 claimed_fixed_sha = 8005a515f)",
+   "note": "판정문 §B R04V3-106 · 교체 문장 = 동일 시작 상태 · 쌍 · 반경 · 시간격자 · 이력에서 파단 없는 모든 W 짝의 법선과 전단 · 모멘트 (또는 비례 환산 네 항) 일치 검사 · 법선만 검사하면 나머지 파생 열은 별도 검증 전 넘기지 않음 · 실행본 · 분할 · 짝 ID · 비교 수 · 못 한 이유 · 0 · 빈 집합 · 비유한 · 다른 dt 처분과 공통 분모 봉인 · 부호 변화 수 · agy 같은 부류 = P1-04 (Q7 중앙값 거짓 HOLD · G-S4-4 wcheck_na 통과) · 대상 = 펠릿 등록 초안 v3 docs/reviews/w_ad_req04_pellet_prereg_draft_v3_20261221.md · 두 창 모두 HOLD (agy ZIP 반입 전 · 1저자가 붙인 요약만) · 봉인 · F0 전 고칠 곳 · 고침 = 등록 v4 (1저자 비준 뒤) · 닫힘 확인 = 두 창 좁은 재확인 · 12-21 agy 원문 반입 b1a025974 (원장 R04VA-* · 대조 기록 docs/reviews/fixplan_req04p_v4_agy_fulltext_check_20261221.md) · ✅ 12-21 밤 원장 따라잡기 (`SELF-258`): 고침 = 등록 v4 (`33ae9d963` · 고침 계획 H1–H13 · 자리 = v4 지도) → v5 (`33d462f53`) → v6 (`8005a515f`) 에 그대로 — H 표지 셈 v4 = v5 = v6 (H13 만 18 → 14 = 10–54 · 9.91–53.46 산술을 v6 §14-6 역사 줄로 옮김) [세션 셈 · 글자 대조는 두 창 몫] · v4 반입 때 claimed_fixed 로 옮기지 않았던 것 · 닫힘 확인 = 두 창 REQ04P-V6-1221 (Codex = 자기 지적 · agy = 참고) · 12-22 REQ04P-V6-1221 = Codex 부분 (법선만 미검사 = R4V6C-P104) → 재개방 (claimed_fixed_sha 유지) · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · ✅ 12-22 펠릿 등록 v7 = 남은 칸 (R4V6C-P104) 을 고침 (자리 = v7 지도 §1-2) → claimed_fixed 로 되돌림 · 닫힘 확인 = 두 창 좁은 재확인 (앞선 claimed_fixed_sha = 8005a515f) · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R04VC-P107",
@@ -28989,18 +28991,20 @@
   {
    "id": "PA4-05",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "뺀 결합의 사유 우선순위 없음 — 한 결합에 출처 사유 (힘 출처 없음) 와 기하 사유 (면 없음) 가 같이 있으면 exclusion_reason 하나에 무엇을 적느냐로 그 칸이 HOLD ↔ 몫 보고 (GO 가능) 로 갈림 (v4 L233 · L321)",
-   "note": "Codex V5 (사유 기록으로 출처 실패를 구제하지 않음) 구멍이 다시 열림 · 후보 = 사유는 전부 적고 (목록) 출처 사유가 하나라도 있으면 출처 쪽 (HOLD) = 1저자 결정 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q2 권고대로 = 사유를 전부 적고 출처 사유가 하나라도 있으면 그 결합은 HOLD (출처 쪽) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인 · ✅ 12-21 밤 등록 v6 (`8005a515f` · 조수 커밋 cherry-pick -x · 자리 = v6 지도 §1-3 · 세션 대조 = 고침 자리 116 곳 중 글자 같음 75 · 낱말만 38 · 다시 씀 3) → claimed_fixed 를 v6 로 옮김 (첫 고침 = `33d462f53`) · 닫힘 확인 = 두 창 REQ04P-V6-1221 · 12-22 REQ04P-V6-1221 = Codex 닫힘 · agy 부분 (제외 열 = R4V6A-P101) — 엇갈림 · 반례 쪽을 따라 재개방 (claimed_fixed_sha 유지) · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · ✅ 12-22 펠릿 등록 v7 = 남은 칸 (R4V6A-P101) 을 고침 (자리 = v7 지도 §1-2) → claimed_fixed 로 되돌림 · 닫힘 확인 = 두 창 좁은 재확인 (앞선 claimed_fixed_sha = 8005a515f)",
+   "note": "Codex V5 (사유 기록으로 출처 실패를 구제하지 않음) 구멍이 다시 열림 · 후보 = 사유는 전부 적고 (목록) 출처 사유가 하나라도 있으면 출처 쪽 (HOLD) = 1저자 결정 · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q2 권고대로 = 사유를 전부 적고 출처 사유가 하나라도 있으면 그 결합은 HOLD (출처 쪽) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인 · ✅ 12-21 밤 등록 v6 (`8005a515f` · 조수 커밋 cherry-pick -x · 자리 = v6 지도 §1-3 · 세션 대조 = 고침 자리 116 곳 중 글자 같음 75 · 낱말만 38 · 다시 씀 3) → claimed_fixed 를 v6 로 옮김 (첫 고침 = `33d462f53`) · 닫힘 확인 = 두 창 REQ04P-V6-1221 · 12-22 REQ04P-V6-1221 = Codex 닫힘 · agy 부분 (제외 열 = R4V6A-P101) — 엇갈림 · 반례 쪽을 따라 재개방 (claimed_fixed_sha 유지) · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · ✅ 12-22 펠릿 등록 v7 = 남은 칸 (R4V6A-P101) 을 고침 (자리 = v7 지도 §1-2) → claimed_fixed 로 되돌림 · 닫힘 확인 = 두 창 좁은 재확인 (앞선 claimed_fixed_sha = 8005a515f) · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA4-02",
@@ -29067,18 +29071,20 @@
   {
    "id": "PA4-07",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v4 내부 사전 공격 (독립 조수 · 12-21 · 합성 반례만 · 반입 cf2c437f6)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v4_preattack_20261221/REPORT.md",
    "title": "W 점검 성분 상태가 두 가지 (네 항 · normal_only) 뿐 — τ_t 만 N/A 이고 F_n · F_s · τ_b 는 점검된 경우가 없어 (사) B ≥ 0.5 수 · 전단 지배 수를 넘기는지 두 답 (v4 L319 · L243)",
-   "note": "고칠 문장 = 네 성분이 다 점검되지 않았으면 (사) · 전단 지배 수도 넘기지 않음 (L243 의 (라) 꼴) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인 · ✅ 12-21 밤 등록 v6 (`8005a515f` · 조수 커밋 cherry-pick -x · 자리 = v6 지도 §1-3 · 세션 대조 = 고침 자리 116 곳 중 글자 같음 75 · 낱말만 38 · 다시 씀 3) → claimed_fixed 를 v6 로 옮김 (첫 고침 = `33d462f53`) · 닫힘 확인 = 두 창 REQ04P-V6-1221 · 12-22 REQ04P-V6-1221 = Codex 부분 (F_n N/A 조합 = R4V6C-P104) · agy 닫힘 — 반례 쪽을 따라 재개방 (claimed_fixed_sha 유지) · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · ✅ 12-22 펠릿 등록 v7 = 남은 칸 (R4V6C-P104) 을 고침 (자리 = v7 지도 §1-2) → claimed_fixed 로 되돌림 · 닫힘 확인 = 두 창 좁은 재확인 (앞선 claimed_fixed_sha = 8005a515f)",
+   "note": "고칠 문장 = 네 성분이 다 점검되지 않았으면 (사) · 전단 지배 수도 넘기지 않음 (L243 의 (라) 꼴) · 처분 = 등록 v5 (1저자 결정 뒤) → 두 창 좁은 재확인 · ✅ 1저자 12-21 16:3x Q3 = v5 범위 (값이 안 바뀌는 P2) → 등록 v5 · ✅ 12-21 등록 v5 (`33d462f53` · 반입 = cherry-pick -x · 자리 = v5 지도 §1-2) · ⛔ 12-21 1저자 목적 정정 뒤 v5 = 이력 전용 (봉인 · 반박 · 실행에 쓰지 않음 · `SELF-255`) → 이 고침은 v6 로 옮긴다 · 닫힘 확인 = v6 와 함께 두 창 좁은 재확인 · ✅ 12-21 밤 등록 v6 (`8005a515f` · 조수 커밋 cherry-pick -x · 자리 = v6 지도 §1-3 · 세션 대조 = 고침 자리 116 곳 중 글자 같음 75 · 낱말만 38 · 다시 씀 3) → claimed_fixed 를 v6 로 옮김 (첫 고침 = `33d462f53`) · 닫힘 확인 = 두 창 REQ04P-V6-1221 · 12-22 REQ04P-V6-1221 = Codex 부분 (F_n N/A 조합 = R4V6C-P104) · agy 닫힘 — 반례 쪽을 따라 재개방 (claimed_fixed_sha 유지) · 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · ✅ 12-22 펠릿 등록 v7 = 남은 칸 (R4V6C-P104) 을 고침 (자리 = v7 지도 §1-2) → claimed_fixed 로 되돌림 · 닫힘 확인 = 두 창 좁은 재확인 (앞선 claimed_fixed_sha = 8005a515f) · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA4-08",
@@ -30247,19 +30253,21 @@
   {
    "id": "R4V6C-P101",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-101",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "면별 강도 복원 불가 — 같은 φ · 생존 수 · 파단 수에서 다중 결합 용량 19.52 ↔ 22.36 (24 열 후보 · 마지막 생존 결합 기준)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 결합마다 반지름 · F_rc 를 남기는 면 표 + 결합 표 · 마지막 생존 결합이 끊긴 면만 '결합 없음' (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 결합마다 반지름 · F_rc 를 남기는 면 표 + 결합 표 · 마지막 생존 결합이 끊긴 면만 '결합 없음' (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P102",
@@ -30270,7 +30278,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "런 단위 파일이 세 상태를 한 파일에 담아 압력별 넘김 자격 (GO 만) · 두 근거 열 · 한정 문장을 지키지 못함",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = GO 인 런 × 유지마다 파일 한 벌 · 다른 유지의 판독 없음 · 두 근거 열 · 한정 문장 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = GO 인 런 × 유지마다 파일 한 벌 · 다른 유지의 판독 없음 · 두 근거 열 · 한정 문장 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P103 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30281,19 +30289,21 @@
   {
    "id": "R4V6C-P103",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-103",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "넓이 가중 분위의 등호 · 부동소수 · 내보낸 정밀도 (28.999… < 29 → p10 1 · %.15g 뒤 p50 0 · 동률 묶음 표지)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 같은 값의 넓이를 합쳐 정수로 비교 · 무손실 글자 (1저자 12-22 \"펠릿 셋 권고대로\" Q2) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 같은 값의 넓이를 합쳐 정수로 비교 · 무손실 글자 (1저자 12-22 \"펠릿 셋 권고대로\" Q2) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P104",
@@ -30304,7 +30314,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "무파단 W 짝에서 법선만 N/A 면 four · normal_only 어느 쪽도 아님 · τ_t 까지 N/A 면 법선 미검사인데 normal_only",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 짝은 있는데 법선을 못 견주면 그 칸 N/A · normal_only 는 법선 통과가 전제 (1저자 Q3 = 표지 달고 넘김) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 짝은 있는데 법선을 못 견주면 그 칸 N/A · normal_only 는 법선 통과가 전제 (1저자 Q3 = 표지 달고 넘김) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P101 · P303 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30315,36 +30325,40 @@
   {
    "id": "R4V6C-P105",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-105",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "압축 환산 (바) 뒷식 k_SC P_op/t_f 가 보고 부호를 뒤집음 (정의식 +1 ↔ −1)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 환산 = 양의 집중값 × P_op / |t_f| (압축에서도 +) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 환산 = 양의 집중값 × P_op / |t_f| (압축에서도 +) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P106",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-106",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "필수 문장 틀에 누적 파단 수와 구간 진입 수가 섞임 (2/1 · 두 분모 구분)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 구간 파단 / 구간 진입 생존 과 누적 파단 / S3 결합 을 두 짝으로 (밖의 표에는 누적 짝만) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 구간 파단 / 구간 진입 생존 과 누적 파단 / S3 결합 을 두 짝으로 (밖의 표에는 누적 짝만) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P107",
@@ -30355,7 +30369,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "요청 반경과 실제 계수 반경 (80 구간 양자화) 을 같다고 둔 비교 — 무파단 비 25 → 23.80 · 11.18 → 10.77",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 비 · 넓이 · 강도를 계수 반경으로 · 로그 간격 구간 · 상대 오차 2 % 이하 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 비 · 넓이 · 강도를 계수 반경으로 · 로그 간격 구간 · 상대 오차 2 % 이하 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P301 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30366,87 +30380,97 @@
   {
    "id": "R4V6C-P201",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-201",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "'실질 최소 하중비 ≤ 1' (1/B) 표지만 떼면 법선 λ 도 ≤ 1 로 읽힘",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = '1/B ≤ 1 · 법선 λ 는 따로' 문장 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = '1/B ≤ 1 · 법선 λ 는 따로' 문장 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P202",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-202",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "상대 차 상한 표기 (0.0002311 > 0.00023) · E4 · E6 중간 반올림 (0.40 ↔ 0.39)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 끝에서 한 번만 반올림 (0.39 · 0.17 · 21) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 끝에서 한 번만 반올림 (0.39 · 0.17 · 21) (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P203",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-203",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "유효 결합 0 방위 행이 약한 꼬리 0 을 N/A 로 지움 · ③ 넓이 몫 분모 (전체 ↔ 방위 안) 표기",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 결합이 다 끊긴 방위 줄도 0 을 남김 · 분모 = 그 줄의 면 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 결합이 다 끊긴 방위 줄도 0 을 남김 · 분모 = 그 줄의 면 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P301",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-301",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "'H13 만 변함' 요약 ↔ 출현 수 (H4 18 → 19 · 포함 줄 수 불변)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 표지 셈을 출현 수와 줄 수로 나눠 적음 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 표지 셈을 출현 수와 줄 수로 나눠 적음 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6C-P302",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V6-302",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 8b052973 · stable patch-id b1185460d645 · 반입 c2da0d2d5)",
    "opened_in": "docs/reviews/codex_review_req04p_v6_20261221.md",
    "title": "'한 런 파단으로 점검 0 회' 는 v5 예 — v6 주 팔은 무파단 런 둘 미만이면 0 회 · 비교 팔은 짝 없음",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 0 회의 조건 = 무파단 런이 둘 미만 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 0 회의 조건 = 무파단 런이 둘 미만 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "R4V6A-P101",
@@ -30457,7 +30481,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "약한 입계 넘김 표 (L412) 가 G-S4-5 · G-S4-6 · L426 · L391 필수 열 10 개를 빠뜨림 · G-S4-5 가 주 산출 §6-3-6 틀을 요구하지 않음 (PA4-05 · R04VA-P102 · P202 부분 회귀)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 빠졌던 열 10 개 · 주 넘김과 보고 전용을 나눈 G-S4-5 · 결과 문장을 필수로 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 빠졌던 열 10 개 · 주 넘김과 보고 전용을 나눈 G-S4-5 · 결과 문장을 필수로 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30474,7 +30498,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "본문 '같은 값은 넓이를 합친다' ↔ 지도 q_area 코드 (동률 미합산) 불일치 · 100 c ≥ k tot 부동소수 경계 · qa_flags 정의 부재",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 정확한 비교 · 같은 값 합침 · qa_flags 정의 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 정확한 비교 · 같은 값 합침 · qa_flags 정의 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30491,7 +30515,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "방위 구간 ub_*_frac 분모 (구간 안 ↔ 전체 S3 안쪽 면 · 7.46 ×) · bonded_faces phi_area_total 분모 · 24 열 face_list 다중 결합 σ_face 재구성 불가 (64.27 ↔ 68.18 MPa)",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 줄마다 분모 · 요청 · 계수 반경 두 칸 + σ_face 칸 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 줄마다 분모 · 요청 · 계수 반경 두 칸 + σ_face 칸 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30508,7 +30532,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "O18 · G-S4-3 이 a_c ≥ R 상한을 막지 않음 · 미등록 80 구간 선형 양자화 · 클램프 [1e-3, 0.495] 가 약한 입계 하단에서 φ_f 1.47–2.05 × · F_rc 1.34–1.71 × 왜곡",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = a_c ≥ min(R_i, R_j) 거부 · 로그 간격 · 끌어 옮김 0 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = a_c ≥ min(R_i, R_j) 거부 · 로그 간격 · 끌어 옮김 0 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30525,7 +30549,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "φ_f > 1 무절삭 시 G_face = 1.96–3.33 W · 비대칭 2 결합 병렬 피크 대비 ΣF_rc 25.3–30.0 % 과대",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 자르지 않은 값 + 절삭판 열 · 용량 합의 한정 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 자르지 않은 값 + 절삭판 열 · 용량 합의 한정 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30542,7 +30566,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "G-S4-4 normal_only ↔ G-S4-2 비대칭 · 10 MPa W 점검 0 회 위험 · S2 분기 a_c 비트 일치 확인 미명시",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = normal_only 의 한정 · 결합 목록 해시 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = normal_only 의 한정 · 결합 목록 해시 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30559,7 +30583,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "§5-1 · Q4 줄일 후보 ②–⑤ 의 교차 의존",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 줄일 후보 ①–⑥ 마다 남길 것 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 줄일 후보 ①–⑥ 마다 남길 것 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30576,7 +30600,7 @@
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V6-1221 · 리뷰 핀 733e1ea63 · ZIP 070d467b · stable patch-id ceb5e3d0cf56 · 반입 b01ed771c · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v6_20261221.md",
    "title": "L408 구 명칭 '위 넘김 표' · L504 E6 G_face (W 0.56) 누락 · L412 S3 행 표기 · 핀 트리 밖 문헌 카드 3 편 [미확인]",
-   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 가리킴 고침 · S3 행 고정값 · 카드 셋의 파일 지문 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "12-22 반입 · 두 창 대조표 docs/reviews/rebuttal_compare_req04pv6_20261222.md · 고칠 계획 = 같은 문서 §4 (1저자 12-22 \"권고대로 진행\") · ✅ 12-22 펠릿 등록 v7 = 가리킴 고침 · S3 행 고정값 · 카드 셋의 파일 지문 (자리 = v7 지도 §1-1 · v7 첫 판 83ff3aa95 → 사전 공격 고침 c2ce65798 · da055b8ec · f73693c17 · 합침 f5caaa6fb) · 세션 = 시험 101 통과 · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 Antigravity REQ04P-V7-1222 = 닫힘 (Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30642,7 +30666,7 @@
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "넘김 관문이 §7-4 를 다 보지 않음 — GO 가 사람이 적는 글자라 자격 없는 칸의 파일이 나가고 자격 있는 칸이 흔적 없이 빠짐",
-   "note": "✅ 12-22 = 판정 · 사유를 모듈이 잰 값에서 세고 72 칸 판정 목록을 냄 (판정을 적어 넣을 칸이 없음) · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 판정 · 사유를 모듈이 잰 값에서 세고 72 칸 판정 목록을 냄 (판정을 적어 넣을 칸이 없음) · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P101 · P202 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30658,7 +30682,7 @@
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "필수 결과 문장이 하나로 정해지지 않음 — 행 · 가중을 안 적어 σ_face 중앙이 0 또는 51.3 MPa",
-   "note": "✅ 12-22 = 두 행 × 두 가중을 늘 적은 문장을 모듈이 씀 (칸마다 8 줄) · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 두 행 × 두 가중을 늘 적은 문장을 모듈이 씀 (칸마다 8 줄) · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P102 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30674,7 +30698,7 @@
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "모듈이 거부할 때의 판정이 글에 없음 · 걸린 사유가 목록 순서에 따라 달라짐",
-   "note": "✅ 12-22 = 등록 밖 거부 = input_defect = 그 런 기술 HOLD · 걸린 것을 모두 세어 적음 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 등록 밖 거부 = input_defect = 그 런 기술 HOLD · 걸린 것을 모두 세어 적음 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7A-P201 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30690,7 +30714,7 @@
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "어느 짝에도 못 든 W 런도 pass · 주 팔이 fail 인 침대의 비교 팔 처분이 두 가지",
-   "note": "✅ 12-22 = 짝에 든 런만 pass · 비교 팔은 같은 침대 주 팔의 fail · wcheck_tech_hold 를 따름 (O23 · 뒤엣것은 1저자 확인 대기) · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 비교 팔은 주 팔의 wcheck_tech_hold 도 따른다 (O23)",
+   "note": "✅ 12-22 = 짝에 든 런만 pass · 비교 팔은 같은 침대 주 팔의 fail · wcheck_tech_hold 를 따름 (O23 · 뒤엣것은 1저자 확인 대기) · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 비교 팔은 주 팔의 wcheck_tech_hold 도 따른다 (O23) · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P101 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30701,34 +30725,38 @@
   {
    "id": "PA7-05",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "force_sign_test 가 두 뜻",
-   "note": "✅ 12-22 = 실제로 쓴 힘 출처의 시험 결과 하나로 정의 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 실제로 쓴 힘 출처의 시험 결과 하나로 정의 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-06",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "붙이겠다는 표지의 열이 두 파일에 없음",
-   "note": "✅ 12-22 = 표지 열 labels · 압력 이력 · ρ 등급 · 면적 기준 · GO 침대 수를 두 파일에 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 승인 뒤 커진 넘김 꼴 (파일 셋 + 판정 목록 · 면 39 열 · 표 70 열) 로 확정 · 요청자에게는 두 창이 끝난 뒤 한 번 알림",
+   "note": "✅ 12-22 = 표지 열 labels · 압력 이력 · ρ 등급 · 면적 기준 · GO 침대 수를 두 파일에 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 승인 뒤 커진 넘김 꼴 (파일 셋 + 판정 목록 · 면 39 열 · 표 70 열) 로 확정 · 요청자에게는 두 창이 끝난 뒤 한 번 알림 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-07",
@@ -30738,7 +30766,7 @@
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "결합 없는 면이 목록에서 빠져도 통과 (φ p10 0 → 0.39)",
-   "note": "✅ 12-22 = 칸마다 Σ A·n = 0 이 아니면 HOLD · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 칸마다 Σ A·n = 0 이 아니면 HOLD · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P203 · R4V7A-P203 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30749,18 +30777,20 @@
   {
    "id": "PA7-08",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "법선이 단위 벡터인지 보지 않음",
-   "note": "✅ 12-22 = 단위가 아닌 법선 거부 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 단위가 아닌 법선 거부 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-09",
@@ -30770,7 +30800,7 @@
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "3.0 만 GO 여도 그 표에서 HOLD 인 2.5 칸의 파단 수가 드러남",
-   "note": "✅ 12-22 = 구간 파단 두 열은 안의 표에만 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 구간 파단 두 열은 안의 표에만 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R4V7C-P103 (v7.1) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -30781,130 +30811,146 @@
   {
    "id": "PA7-10",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "시험이 넘김 열을 거의 지키지 못함 (틀린 구현 27 중 25 통과)",
-   "note": "✅ 12-22 = 모든 파일의 모든 열을 등록 글에서 따로 센 값과 견줌 · 틀린 구현 27/27 잡음 · 옆 열과 바꿈 126/126 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 모든 파일의 모든 열을 등록 글에서 따로 센 값과 견줌 · 틀린 구현 27/27 잡음 · 옆 열과 바꿈 126/126 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "f73693c17",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-11",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "반경 오차 범위의 끝값이 v7 자신의 예에서 넘음 (1.0403)",
-   "note": "✅ 12-22 = 끝값 바깥쪽 반올림 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 끝값 바깥쪽 반올림 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-12",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "구간 수 식의 시작 · 동점 규칙이 글에 없음",
-   "note": "✅ 12-22 = 구간 수의 시작 · 동점 · 같은 반경을 글에 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 구간 수의 시작 · 동점 · 같은 반경을 글에 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-13",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "'바이트까지 같다' 는 2.5 사본에만 맞음",
-   "note": "✅ 12-22 = 바이트 같음의 범위를 적음 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 바이트 같음의 범위를 적음 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-14",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "'바꾼 곳은 계수 반경뿐' 이 §14-7 과 어긋남",
-   "note": "✅ 12-22 = 문장 정정 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 문장 정정 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-15",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "보통 계산으로 다시 세면 면의 39–59 % 가 끝자리에서 다름 (허용폭 없음)",
-   "note": "✅ 12-22 = 받은 쪽 허용폭 10⁻¹² 한 줄 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 받은 쪽 허용폭 10⁻¹² 한 줄 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-16",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "같은 반경 0.05 와 0.050 의 결합 목록 해시가 다름",
-   "note": "✅ 12-22 = 값마다 정본 글자 하나 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 값마다 정본 글자 하나 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "PA7-17",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "펠릿 등록 v7 내부 사전 공격 (독립 조수 · 12-22 · 합성 입력만 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/REPORT.md",
    "title": "지도 L5 의 v7 지문이 지금 판과 다름",
-   "note": "✅ 12-22 = 지문을 마지막에 다시 적고 시험이 지킴 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인",
+   "note": "✅ 12-22 = 지문을 마지막에 다시 적고 시험이 지킴 · 자리 = v7 지도 · 시험 먼저 f0b95ad03 → 모듈 c2ce65798 → 글 da055b8ec → 열 시험 f73693c17 · 합침 f5caaa6fb · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 12-22 Codex REQ04P-V7-1222 = 닫힘 · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md",
    "claimed_fixed_sha": "da055b8ec",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md",
     "docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md"
-   ]
+   ],
+   "verified_sha": "a70064b38",
+   "verified_by": "codex"
   },
   {
    "id": "CA27-01",
@@ -31603,6 +31649,56 @@
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "법선이 초과로 실패한 짝에 normal_only 표지가 붙음",
    "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0"
+  },
+  {
+   "id": "R4V7A-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
+   "title": "중복 · 음수 결합 번호 입력에서 HOLD 대신 예외로 묶음 전체가 멈춤",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자)"
+  },
+  {
+   "id": "R4V7A-P202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
+   "title": "비교 팔의 실행 설정을 검사하지 않고 코어 수의 참/거짓을 받음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자)"
+  },
+  {
+   "id": "R4V7A-P203",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
+   "title": "넘긴 사본만의 검증이 가려진 면 누락 · 음수 파단 수 · 단위 아닌 법선을 못 잡음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자)"
+  },
+  {
+   "id": "R4V7A-P204",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
+   "title": "반발력을 뺀 결합망 값이라는 한정과 φ > 1 면의 존재가 결과 문장과 표지에 없음",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자)"
+  },
+  {
+   "id": "R4V7A-P301",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
+   "title": "−0.0 · 아주 작은 수 · N/A 뒤의 % 등 서식",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자)"
   }
  ]
 }
