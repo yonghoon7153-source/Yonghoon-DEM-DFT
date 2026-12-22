@@ -1071,12 +1071,12 @@ class LidProgram(unittest.TestCase):
         return eng.bed_from_bodies([eng.Sphere((0.6, 0.6, 0.5), 0.5, 0), eng.Sphere((1.6, 1.6, 0.5), 0.5, 1)], materials=(eng.material_am(), se or eng.material_se()), friction=((mu, mu), (mu, 0.0)),
                                    box_um=(2.0, 2.0, 2.0), cells_per_um=4, lid_um=1.5)
 
-    def go(self, name, bed=None, play=None, **kw):
+    def go(self, name, bed=None, play=None, folder=".", **kw):
         kw = {**self.RUN, "engine_options": self.RULES, **kw}
         if kw.get("resume"):
             kw["resume"] = self.d / kw["resume"]
         with mock.patch.object(self.eng, "Engine", spring_engine(self.eng, **(play or {}))), redirect_stdout(io.StringIO()):
-            return self.eng.run_bed(bed or self.bed(), self.d, name=name, **kw)
+            return self.eng.run_bed(bed or self.bed(), self.d / folder, name=name, **kw)
 
     def files(self, start=""):
         return {p.name: p.read_bytes() for p in sorted(self.d.iterdir()) if p.name.startswith(start)}
@@ -1117,6 +1117,9 @@ class LidProgram(unittest.TestCase):
         r = self.go("again", stop_after="unload", resume="press.part2.state_end_hold.npz")
         self.assertEqual([(q["part"], q["run"]) for q in r["parts"]], [(1, "press"), (2, "press"), (3, "again")])
         self.assertEqual(self.frames("again"), whole["frames"])
+        # in another folder: how the earlier parts ended is not known there, and the receipt says where it stands instead of making something up
+        r = self.go("press", folder="elsewhere", stop_after="unload", resume="press.part2.state_end_hold.npz")
+        self.assertEqual([q["status"] for q in r["parts"]], ["see press.json beside the state"] * 2 + ["OK"])
 
     def test_a_used_up_limit_is_told_and_can_be_raised(self):
         """EV2A-01, EV2A-03: TARGET_NOT_REACHED, exit code 3, the state is there; a higher limit goes on as if there had been none."""

@@ -1818,14 +1818,14 @@ class RunFiles:
 
     def write_receipt(self):
         """Parts of others stay as they stand there; the chain says how far each of them counts (0: not at all, another part went on from an earlier state)."""
-        parts, mine = {**{q["id"]: q for q in self.chain}, **{q["id"]: q for q in self._parts()}}, self.entry["id"]
-        counts = {q["id"]: q["used_to_step"] for q in self.chain}
+        here, mine, counts = {q["id"]: q for q in self._parts()}, self.entry["id"], {q["id"]: q["used_to_step"] for q in self.chain}
+        parts = {**{q["id"]: q for q in self.chain}, **here}
         for i, q in parts.items():
             if i != mine:
                 q["used_to_step"] = counts.get(i, 0)
-                if q["status"] == "RUNNING":                                          # it was killed, or it ran under another name
+                if q["status"] == "RUNNING":                                          # it was killed, or all we know of it comes from the state
                     steps = [fr["steps"] for fr in _lines(self.dir / q["frames"])] if (self.dir / q["frames"]).is_file() else []
-                    q.update(status="NO_END_WRITTEN" if q["run"] == self.name else f"see {q['run']}.json", last_step=max([q["last_step"]] + steps))
+                    q.update(status="NO_END_WRITTEN" if i in here else f"see {q['run']}.json beside the state", last_step=max([q["last_step"]] + steps))
         parts[mine] = self.entry
         _write_json(self.receipt, dict(self.head, status=self.entry["status"], exit_code=self.entry["exit_code"], go_on_from=self.entry["go_on_from"], parts=sorted(parts.values(), key=lambda q: q["part"])))
 
