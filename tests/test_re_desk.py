@@ -3837,6 +3837,10 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions[0].centroid = [g.regions[0].bbox[2] + 0.004, g.regions[0].centroid[1]]; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.highways[1].id = g.highways[0].id; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.subway_lines[1].id = g.subway_lines[0].id; return g; })(),
+        // R9-P1-01: 중복 종점 추가·일직선 분할 정점 삽입·전 67개 구 중복정점 복제 차단!
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); gn.polys[0].push([...gn.polys[0][0]]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); gn.bbox = [...sc.bbox]; gn.centroid = [...sc.centroid]; gn.polys = JSON.parse(JSON.stringify(sc.polys)); const a = gn.polys[0][0], b = gn.polys[0][1]; gn.polys[0].splice(1, 0, [Number(((a[0] + b[0]) / 2).toFixed(5)), Number(((a[1] + b[1]) / 2).toFixed(5))]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); g.regions.forEach((r, i) => { r.bbox = [...sc.bbox]; r.centroid = [...sc.centroid]; r.polys = JSON.parse(JSON.stringify(sc.polys)); const a = r.polys[0][0], b = r.polys[0][1]; const t = (i + 1) / 68; r.polys[0].splice(1, 0, [Number((a[0] + (b[0] - a[0]) * t).toFixed(5)), Number((a[1] + (b[1] - a[1]) * t).toFixed(5))]); }); return g; })(),
       ];
       let r5P101AMalformedSafe = true;
       for (const badGeo of badReplacements) {
@@ -4000,23 +4004,30 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         emInitHwFail.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 12 &&
         emInitHwFail.win.__RE_STATE.k > kBeforeInitRec
       );
-      // R8-P2-01: 일시적 고속도로 생략(12→생략→12) 시 사용자 12개 선택 보존 + 지하철 노선 ID 변경 시 구ID 정리 및 '전체 켜기' 표시!
-      const omitHwGeo = JSON.parse(JSON.stringify(histBaseGeo));
-      delete omitHwGeo.highways;
+      // R8-P2-01 + R9-P2-04: 일시적 레이어 생략 시 전체 토글 버튼 비활성화·클릭 무효화(12/12·14/14 보존) + 지하철 노선 ID 변경 시 구ID 정리 및 '전체 켜기' 표시!
+      const omitBothGeo = JSON.parse(JSON.stringify(histBaseGeo));
+      delete omitBothGeo.highways;
+      delete omitBothGeo.subway_lines;
       let omHwCalls = 0;
       const emOmHw = runEnv({
         fetch: async (u) => {
           if (!u.includes("capital_re.json")) return undefined;
           omHwCalls++;
           if (omHwCalls === 1) return { ok: true, status: 200, json: async () => histBaseGeo };
-          if (omHwCalls === 2) return { ok: true, status: 200, json: async () => omitHwGeo };
+          if (omHwCalls === 2) return { ok: true, status: 200, json: async () => omitBothGeo };
           return { ok: true, status: 200, json: async () => geoMain };
         },
       });
       await new Promise(r => setTimeout(r, 25));
+      emOmHw.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]").dispatch("click");
       await emOmHw.win.openReRegionDrawer("4113500000", null, null, null);
+      const omHwAllBtn = emOmHw.doc.getElementById("re-highway-bar").querySelector("[data-hw-all]");
+      const omSubAllBtn = emOmHw.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]");
+      const emptyToggleDisabledOk = Boolean(omHwAllBtn?.disabled === true && omSubAllBtn?.disabled === true);
+      if (omHwAllBtn) omHwAllBtn.dispatch("click");
+      if (omSubAllBtn) omSubAllBtn.dispatch("click");
       await emOmHw.win.openReRegionDrawer("4113500000", null, null, null);
-      const tempOmitPreservedOk = emOmHw.win.__RE_STATE.activeHighways.size === 12 && emOmHw.doc.getElementById("re-highway-bar").querySelector("[data-hw-all]")?.textContent === "전체 끄기";
+      const tempOmitPreservedOk = emptyToggleDisabledOk && emOmHw.win.__RE_STATE.activeHighways.size === 12 && emOmHw.win.__RE_STATE.activeLines.size === 14 && emOmHw.doc.getElementById("re-highway-bar").querySelector("[data-hw-all]")?.textContent === "전체 끄기";
       const renSubGeo = JSON.parse(JSON.stringify(geoMain));
       renSubGeo.subway_lines.find(l => l.id === "L9").id = "L9X";
       let renSubCalls = 0;
@@ -4027,25 +4038,88 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       emRenSub.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]").dispatch("click");
       await emRenSub.win.openReRegionDrawer("4113500000", null, null, null);
       const renSubReconciledOk = emRenSub.win.__RE_STATE.activeLines.size === 13 && emRenSub.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]")?.textContent === "전체 켜기";
-      // R8-P2-02: 미니맵 window.resize 및 ResizeObserver.observe 등록 직후 장애 시 리스너·관찰자 누수 0건!
+      // R9-P2-01 + R9-P2-02 + R9-P2-03 + R9-P2-05: 초기 실패 시 검색창 독립 동작, 실패 마운트 임시 선택 롤백, 반복 마운트 실패 포커스 보존, 지연 갱신 후 역 검색 구ID 재유입 차단!
+      let initSrFail = true;
+      const emInitFailSearch = runEnv({
+        onNodeAddListenerPost: (el, t) => { if (initSrFail && t === "click" && el.getAttribute("data-hw-chip")) { initSrFail = false; throw new Error("init hw fault"); } },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      emInitFailSearch.si.value = "강남구"; emInitFailSearch.si.dispatch("input");
+      const initSrOptCnt = emInitFailSearch.sr.querySelectorAll('[role="option"]').length;
+      emInitFailSearch.si.dispatch("keydown", { key: "Enter" });
+      await new Promise(r => setTimeout(r, 35));
+      const r9InitFailSearchOk = initSrOptCnt > 0 && !emInitFailSearch.doc.getElementById("re-drawer").hidden && emInitFailSearch.svg.querySelectorAll("path.re-region-path").length === 67;
+      const oneTrGeo = JSON.parse(JSON.stringify(geoMain));
+      oneTrGeo.highways = oneTrGeo.highways.slice(0, 1);
+      oneTrGeo.subway_lines = oneTrGeo.subway_lines.slice(0, 1);
+      let provCalls = 0, provThrown = false;
+      const emProv = runEnv({
+        onWinAddListenerPost: (t) => { if (t === "krx:themechange" && !provThrown) { provThrown = true; throw new Error("provisional theme fault"); } },
+        fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => (++provCalls === 1 ? oneTrGeo : geoMain) } : undefined,
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emProv.win.retryLoadReRegions();
+      await new Promise(r => setTimeout(r, 25));
+      const r9ProvisionalRollbackOk = emProv.win.__RE_STATE.activeHighways.size === 12 && emProv.win.__RE_STATE.activeLines.size === 11;
+      let repFailCnt = 0;
+      const emRepFail = runEnv({
+        onWinAddListenerPost: (t) => { if (t === "krx:themechange" && ++repFailCnt <= 2) throw new Error("repeat theme fault"); },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      const repBtn1 = emRepFail.doc.getElementById("re-map-retry-btn");
+      if (repBtn1) { repBtn1.focus(); repBtn1.dispatch("click"); }
+      await new Promise(r => setTimeout(r, 35));
+      const repBtn2 = emRepFail.doc.getElementById("re-map-retry-btn");
+      const r9RepeatFailFocusOk = Boolean(repBtn1 && repBtn2 && repBtn2 !== repBtn1 && emRepFail.doc.activeElement === repBtn2);
+      let resStaleSt = null, stStaleC = 0;
+      const emStaleSt = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          stStaleC++;
+          if (stStaleC === 1) return { ok: true, status: 200, json: async () => histBaseGeo };
+          return await new Promise(r => { resStaleSt = () => r({ ok: true, status: 200, json: async () => renSubGeo }); });
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      const pStaleOp = emStaleSt.win.openReRegionDrawer("4113500000", null, null, null);
+      await new Promise(r => setTimeout(r, 10));
+      emStaleSt.win.closeReRegionDrawer();
+      emStaleSt.si.value = "개화역"; emStaleSt.si.dispatch("input");
+      if (resStaleSt) resStaleSt();
+      await pStaleOp;
+      await new Promise(r => setTimeout(r, 15));
+      emStaleSt.si.dispatch("keydown", { key: "Enter" });
+      const r9StaleStationLiveLineOk = !emStaleSt.win.__RE_STATE.activeLines.has("L9") && emStaleSt.win.__RE_STATE.activeLines.has("L9X");
+      // R8-P2-02 + R9-P2-06: 미니맵 툴바·window.resize·ResizeObserver 장애 시 리스너/관찰자 누수 0건, mmView=null, 드로어 비거부 및 강남구 13/13 단지 카드 정상 렌더링!
+      let mmPanDone = false;
+      const emMmPanFault = runEnv({
+        onNodeAddListenerPost: (el, t) => { if (!mmPanDone && t === "click" && el.getAttribute("aria-label") === "동 지도 왼쪽으로 이동") { mmPanDone = true; throw new Error("mm pan btn fault"); } },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emMmPanFault.win.openReRegionDrawer("1168000000", null, null, null);
+      const mmPanCards = emMmPanFault.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length;
+      const mmPanFaultCleanOk = emMmPanFault.win.__RE_STATE.mmView === null && mmPanCards === 13 && emMmPanFault.getRO() === 1;
       let mmResArmed = false, mmResDone = false;
       const emMmResFault = runEnv({
         onWinAddListenerPost: (t) => { if (mmResArmed && !mmResDone && t === "resize") { mmResDone = true; throw new Error("mm resize fault"); } },
       });
       await new Promise(r => setTimeout(r, 25));
       mmResArmed = true;
-      try { await emMmResFault.win.openReRegionDrawer("1168000000", null, null, null); } catch (_) {}
+      await emMmResFault.win.openReRegionDrawer("1168000000", null, null, null);
+      const mmResCards = emMmResFault.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length;
+      const mmResMidClean = emMmResFault.win.__RE_STATE.mmView === null && mmResCards === 13 && (emMmResFault.winL.get("resize")?.size || 0) === 1 && emMmResFault.getRO() === 1;
       emMmResFault.win.closeReRegionDrawer();
-      const mmResFaultCleanOk = (emMmResFault.winL.get("resize")?.size || 0) === 1 && (emMmResFault.winL.get("pointermove")?.size || 0) === 1 && emMmResFault.getRO() === 1 && emMmResFault.win.__RE_STATE.mmView === null;
+      const mmResFaultCleanOk = mmResMidClean && (emMmResFault.winL.get("resize")?.size || 0) === 1 && (emMmResFault.winL.get("pointermove")?.size || 0) === 1 && emMmResFault.getRO() === 1 && emMmResFault.win.__RE_STATE.mmView === null;
       let mmRoDone = false;
       const emMmRoFault = runEnv({
         onRoObservePost: (t) => { if (!mmRoDone && t && t.id === "re-drawer-minimap") { mmRoDone = true; throw new Error("mm ro fault"); } },
       });
       await new Promise(r => setTimeout(r, 25));
-      try { await emMmRoFault.win.openReRegionDrawer("1168000000", null, null, null); } catch (_) {}
+      await emMmRoFault.win.openReRegionDrawer("1168000000", null, null, null);
+      const mmRoCards = emMmRoFault.doc.getElementById("re-drawer-complex-cards").querySelectorAll("article[data-complex-name]").length;
       emMmRoFault.win.closeReRegionDrawer();
-      const mmRoFaultCleanOk = emMmRoFault.getRO() === 1 && (emMmRoFault.winL.get("resize")?.size || 0) === 1;
-      const r7TransportBarsRefreshedOk = trBeforeEmpty && trAfterFull && hwDfMidOk && hwDfRecOk && initHwMidOk && initHwRecOk && tempOmitPreservedOk && renSubReconciledOk && mmResFaultCleanOk && mmRoFaultCleanOk;
+      const mmRoFaultCleanOk = mmRoCards === 13 && emMmRoFault.getRO() === 1 && (emMmRoFault.winL.get("resize")?.size || 0) === 1;
+      const r7TransportBarsRefreshedOk = trBeforeEmpty && trAfterFull && hwDfMidOk && hwDfRecOk && initHwMidOk && initHwRecOk && tempOmitPreservedOk && renSubReconciledOk && r9InitFailSearchOk && r9ProvisionalRollbackOk && r9RepeatFailFocusOk && r9StaleStationLiveLineOk && mmPanFaultCleanOk && mmResFaultCleanOk && mmRoFaultCleanOk;
       const r6RollbackNoLeakOk = Boolean(
         emThRollback.svg.querySelectorAll("path.re-region-path").length === 67 &&
         (emThRollback.stage.listeners.get("keydown")?.size || 0) === 1 &&
