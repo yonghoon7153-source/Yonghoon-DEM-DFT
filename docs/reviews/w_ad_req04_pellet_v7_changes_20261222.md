@@ -126,6 +126,7 @@ v7 L761 (§11-7) 의 둘째 표가 일곱 곳을 두 문안 그대로 적고 권
 - 건너뜀 1 = 러너를 직접 불러 선형 80 구간을 대조하는 시험 — 러너가 numpy 와 Python 3.10 이상을 요구한다 (3.12 에는 numpy 를 깔지 않았다).  그 판에서도 러너의 식 여섯 줄이 그대로인지는 글자로 본다.
 - 시험의 셈은 모듈과 따로다: 시험 파일의 `Text` 가 등록 글만 보고 잰 값에서 판정 · 표 · 사본 · 문장을 다시 세고, 모듈의 파일과 칸마다 견준다.  칸 하나는 손으로 적어 견준다 (`test_PA10_one_cell_written_out_by_hand`).
 - 사전 공격이 손으로 만든 틀린 구현 27 (`a18_manual.py` · 옛 시험은 2 만 잡음) 을 고친 모듈에 옮겨 넣고 다시 돌림 (`docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/after_fix/a18_after_fix.py`) → **27 / 27 잡음** (문서 시험까지 든 전체 시험).
+- 열마다 (면 사본 39 · 표 70 · 판정 목록 17) '모든 파일에서 한 값으로 굳음' 과 '옆 열과 바뀜' 을 넣음 (`docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/after_fix/column_check.py`) → 바뀜 126 / 126 · 굳음 111 / 126 잡음 — 못 잡은 15 는 나가는 파일에서 늘 한 값인 열이다 (한정 문장 · 근거 · 면적 기준 · 구간 규칙 · 정착 yes · 힘 시험 pass · 뺀 출처 0 · 증가분 0 · GO · 빈 사유).
 - 자동 변이 (모듈의 비교 · 셈 · 조건 · 상수 · 줄을 한 곳씩 바꿈 · 글과 견주는 시험은 빼고 돌림 · 스크립트 = 리포 밖): 1879 가지 가운데 168 이 살아남아 시험을 더하고 모듈을 조금 다듬었다 → 살아남았던 것과 그 뒤 고친 함수의 것 820 가지를 다시 돌려 92, 시험을 더해 86 이 남았다 — 하나씩 보았고 뜻이 같은 바꿈 (이미 정본 글자인 값의 `canon` · 이미 정렬된 목록 · 빠르게 하려고 둔 자리) · 시험이 부르지 않는 명령줄 시작점 · 허용폭의 끝자리뿐이다 [우리 확인].
 
 ```text
@@ -249,7 +250,7 @@ v7 L761 (§11-7) 의 둘째 표가 일곱 곳을 두 문안 그대로 적고 권
 | PA7-07 | P2 | 칸마다 Σ A n = 0 (경계 칸은 x · y) — 아니면 `face_list_open` = HOLD · 사본만 읽을 때도 봄 | L397 (§6-3-6) · L483 (§7-4) · L521 (§7-5) · L537 (§8) | `test_PA07_a_closed_cell_has_no_missing_face` · `test_G3_PA07_every_face_is_missed` · `test_PA07_the_reader_misses_no_line` · 출력 28 |
 | PA7-08 | P2 | 법선 = 단위 벡터 · 아니면 거부 (`normal_not_unit`) | L397 (§6-3-6) | `test_G3_numbers_of_the_faces_and_particles` · 출력 29 |
 | PA7-09 | P2 | 구간 파단 두 열을 밖의 표에서 뺌 (안의 표에는 그대로) · 밖의 문장에도 누적 짝만 | L501 (§7-5) · L444 (§7-3) · L491 (§7-4) | `test_PA09_a_3p0_file_does_not_tell_what_the_2p5_hold_did` · `test_C106_PA09_the_inside_table_keeps_both_pairs` |
-| PA7-10 | P2 | 모든 파일의 모든 열을 등록 글에서 따로 센 값과 견줌 · 값이 0 이거나 서로 같지 않게 시험 침대를 고름 · GO 조건마다 나쁜 값 · 틀린 구현 27 / 27 잡음 | 시험 파일 (§4) | `test_PA10_every_column_of_every_file_is_what_the_text_says` · `test_PA10_the_expected_values_are_not_all_zero_or_alike` · `test_PA10_one_cell_written_out_by_hand` · `docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/after_fix/a18_after_fix.py` |
+| PA7-10 | P2 | 모든 파일의 모든 열을 등록 글에서 따로 센 값과 견줌 · 값이 0 이거나 서로 같지 않게 시험 침대를 고름 · GO 조건마다 나쁜 값 · 틀린 구현 27 / 27 · 옆 열과 바뀐 열 126 / 126 잡음 | 시험 파일 (§4) | `test_PA10_every_column_of_every_file_is_what_the_text_says` · `test_PA10_the_expected_values_are_not_all_zero_or_alike` · `test_PA10_one_cell_written_out_by_hand` · `docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/after_fix/a18_after_fix.py` |
 | PA7-11 | P3 | 2 % 구간의 끝값을 바깥쪽으로 한 번만 반올림 (0.9611–1.0404 · 0.9707–1.0302 · 12.25–13.28 · 24.02–26.01 · 6.55–6.96) | L231 · L236 (§5) · L339 (§6-3-2) · L116 · L607 · L833 | `test_new_numbers_in_the_text_are_what_the_module_gives` · 출력 08 · 10 |
 | PA7-12 | P3 | 구간 수의 시작 (내림) 과 늘리는 규칙 · 반경이 모두 같을 때 · 꼭 2 % · 경계 동점 = 위 구간 | L231 (§5) | `test_PA12_edges_of_the_rule` · `test_log_rule_is_the_smallest_number_of_bins` · 출력 25 |
 | PA7-13 | P3 | '바이트까지 같다' 의 범위를 2.5 와 3.0 으로 나눠 적음 | L500 (§7-5) | `test_PA13_C102_nothing_of_the_other_state_is_in_the_copy` |

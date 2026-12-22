@@ -1,0 +1,2 @@
+stuck: 111 of 126 seen | not seen: faces/area_basis, faces/W_basis, faces/bonding_fraction_basis, faces/limit_statement, table/a_bin_rule, table/s4_settled, table/force_sign_test, table/n_excluded_source, table/frac_excluded_geom_S4_increment, table/area_basis, table/W_basis, table/bonding_fraction_basis, table/limit_statement, table/handover, table/na_reason
+swapped: 126 of 126 seen | not seen: none

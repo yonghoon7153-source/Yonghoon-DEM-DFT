@@ -1444,13 +1444,15 @@ class TestFiles(Case):
         runs, pack = packaged()
         only_one = {"faces": {"area_basis", "W_basis", "bonding_fraction_basis", "limit_statement"},
                     "table": {"a_bin_rule", "area_basis", "W_basis", "bonding_fraction_basis", "limit_statement", "s4_settled", "force_source", "force_sign_test", "n_excluded_source",
-                              "frac_excluded_geom_S4_increment", "handover", "na_reason"}}         # a file only leaves with these values
+                              "frac_excluded_geom_S4_increment", "handover", "na_reason"}}         # a file only leaves with these values (the other force source is tried below)
         for kind in only_one:
             rows = [r for name, blob in pack.files.items() if name.endswith(f"__{kind}.csv") for r in read_csv(blob)[1]]
             for c in rows[0]:
                 seen = {r[c] for r in rows} - {"N/A"}
                 self.assertEqual(len(seen) > 1 and bool(seen - {"", "0", "0.0"}), c not in only_one[kind], (kind, c, sorted(seen)[:3]))
         rows = [r for name, blob in pack.files.items() if name.endswith("__faces.csv") for r in read_csv(blob)[1]]
+        direct = wb.package(PLAN, [campaign()[RUN]._replace(force_source="bond_local_force")], wb.Tests(dict(FORCE_PAIRS, bond_local_force=DIRECT_PATH), TESTS.laguerre))
+        self.assertEqual([{r["force_source"] for name, blob in files.items() if name.endswith("__table.csv") for r in read_csv(blob)[1]} for files in (pack.files, direct.files)], [{"dump_rebuild"}, {"bond_local_force"}])
         for a, b in (("seed", "P_fab_MPa"), ("P_op_MPa", "W_Jm2"), ("i", "j"), ("n_bond_S3", "n_alive"), ("a_req_um", "a_used_um"), ("n_x", "n_y"), ("n_y", "n_z"), ("c_x_um", "c_y_um"), ("c_y_um", "c_z_um"),
                      ("phi_f", "sigma_face_MPa"), ("sigma_face_MPa", "G_face_Jm2")):               # neighbours that could be swapped differ
             self.assertTrue(any(r[a] != r[b] for r in rows), (a, b))
