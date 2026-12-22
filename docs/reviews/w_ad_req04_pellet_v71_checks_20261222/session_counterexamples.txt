@@ -1,0 +1,21 @@
+ok    W check Fs36=0.9 other bond unread=False ({'GO': 8}, 24)
+ok    W check Fs36=0.9 other bond unread=True ({'GO': 8}, 24)
+ok    W check Fs36=0.9040004 other bond unread=False ({'GO': 8}, 24)
+ok    W check Fs36=0.9040004 other bond unread=True ({'GO': 8}, 24)
+ok    W check Fs36=0.904000401 other bond unread=False ({'HOLD': 8}, 0)
+ok    W check Fs36=0.904000401 other bond unread=True ({'HOLD': 8}, 0)
+ok    W check Fs36=1.0 other bond unread=False ({'HOLD': 8}, 0)
+ok    W check Fs36=1.0 other bond unread=True ({'HOLD': 8}, 0)
+ok    percent 1/5001 -> 0.0200 % (False, False, True)
+ok    percent 1/2112 -> 0.0473 % (False, False, True)
+ok    percent 0/7 -> 0 % (True, False, True)
+ok    percent 7/7 -> 100 % (False, True, True)
+ok    percent 31/36 -> 86.1 % (False, False, True)
+ok    percent 2111/2112 -> 99.95 % (False, False, True)
+ok    percent 1/1000000000 -> 0.000000100 % (False, False, True)
+ok    held-back cell is HOLD in both ['HOLD', 'HOLD']
+ok    all outgoing files byte-identical True
+ok    columns of verdicts.csv ['run_id', 'arm', 'P_fab_MPa', 'seed', 'W_Jm2', 'state', 'P_op_MPa', 'verdict', 'reasons', '...']
+reasons shown: exclusion_source
+WRONG: none
+v7.1 rc 0
