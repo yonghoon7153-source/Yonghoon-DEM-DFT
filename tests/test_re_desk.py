@@ -3859,6 +3859,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); const rg = Array.from({ length: 20 }, (_, i) => [127 + 0.1 * i / 19, 37.3]); rg.push([127.1, 37.37], [127 + 5e-12, 37.38], [127.1, 37.39], [127.1, 37.4], [127, 37.4], rg[0]); bd.polys = [rg]; bd.bbox = [127, 37.3, 127.1, 37.4]; bd.centroid = [127.05, 37.35]; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); const rg = Array.from({ length: 20 }, (_, i) => [127 + 0.1 * i / 19, 37.3 + 0.1 * i / 19]); rg.push([127.03, 37.47], [126.97, 37.33000000001414], [127.02, 37.48], [127, 37.5], [126.94, 37.36], rg[0]); bd.polys = [rg]; bd.bbox = [126.94, 37.3, 127.1, 37.5]; bd.centroid = [127.02, 37.4]; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); const rg = Array.from({ length: 20 }, (_, i) => [127 + 0.1 * i / 19, 37.3 + 0.1 * i / 19]); rg.push([127.03, 37.47], [126.97, 37.33000000001414], [127.02, 37.48], [127, 37.5], [126.94, 37.36], rg[0]); rg.reverse(); bd.polys = [rg]; bd.bbox = [126.94, 37.3, 127.1, 37.5]; bd.centroid = [127.02, 37.4]; return g; })(),
+        // R15-P2-02: 정확 이진유리수 9.9999978567e-12 < 1e-11 5변 임계 접촉(정/역권선 모두 적응형 BigInt 제곱거리로 차단)!
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); const rg = [[127.1290660117753,37.524070648127235],[127,37.5],[127.16138679164379,37.372013333947976],[127,37.25],[127.18897756886645,37.242208932730456],[127.1290660117753,37.524070648127235]]; bd.polys = [rg]; bd.bbox = [127,37.242208932730456,127.18897756886645,37.524070648127235]; bd.centroid = [127.09448878443322,37.383139790428846]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); const rg = [[127.1290660117753,37.524070648127235],[127,37.5],[127.16138679164379,37.372013333947976],[127,37.25],[127.18897756886645,37.242208932730456],[127.1290660117753,37.524070648127235]].reverse(); bd.polys = [rg]; bd.bbox = [127,37.242208932730456,127.18897756886645,37.524070648127235]; bd.centroid = [127.09448878443322,37.383139790428846]; return g; })(),
         // R13-P2-04: 고유 윤곽(복제 없음) 0-길이 및 변 방향(교차 0건 격리!) 5e-10 변: 지역 링 가드와 clip_seams 가드를 각각 독립 살상 검증!
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys[0].splice(1, 0, [...sc.polys[0][0]]); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const rg = sc.polys[0]; const a = rg[0], b = rg[1]; const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy); rg.splice(1, 0, [a[0] + (dx / ln) * 5e-10, a[1] + (dy / ln) * 5e-10]); return g; })(),
@@ -4028,15 +4031,37 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           const has4199Path = Boolean(emIdxRec.svg.querySelector('path[data-kb="4199999999"]'));
           if (recDongs !== 22 || !has4183Path || has4199Path || recGeoCalls < (keepManifest ? 3 : 2)) r5P101AMalformedSafe = false;
         }
+        // R15-P1-01: retryLoadReRegions 없이 분당구 직접 클릭 → loadRegionDetail 자동 색인 재로드 시에도 구 4199999999 SVG를 정품 4183000000으로 즉시 교체!
+        {
+          const altAuto = JSON.parse(JSON.stringify(geoMain));
+          altAuto.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
+          let autoIdxC = 0, autoGeoC = 0;
+          const emAutoRec = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { autoIdxC++; return autoIdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+              if (u.includes("capital_re.json")) { autoGeoC++; return { ok: true, status: 200, json: async () => (autoGeoC === 1 ? altAuto : JSON.parse(JSON.stringify(geoMain))) }; }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 30));
+          await emAutoRec.win.openReRegionDrawer("4113500000", null, null, null);
+          const aDongs = emAutoRec.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const a4183 = Boolean(emAutoRec.svg.querySelector('path[data-kb="4183000000"]'));
+          const a4199 = Boolean(emAutoRec.svg.querySelector('path[data-kb="4199999999"]'));
+          if (autoIdxC !== 2 || autoGeoC !== 2 || aDongs !== 22 || !a4183 || a4199) r5P101AMalformedSafe = false;
+        }
 
-        // R14-P1-01 + R14-P2-01: 정상 마운트 후 state.geo 인플레이스 변조 4종(ring[2]=ring[0]·delete name·centroid.push(0)·bbox[0]={toString:null}) + 강제 갱신 중 theme 예외 시 예외 누출 없이 변조 롤백 거부, 0경로 + 재시도 UI 표시 및 후속 복구!
-        for (const mutKind of ["ring", "deleteName", "extraCentroid", "nullToString"]) {
+        // R14-P1-01 + R14-P2-01 + R15-P2-01: 정상 마운트 후 state.geo 인플레이스 변조 5종(ring·deleteName·extraCentroid·nullToString·Proxy length) + 강제 갱신 중 theme 예외 시 예외 누출 없이 변조 롤백 거부, 0경로 + 재시도 UI 표시 및 후속 복구!
+        for (const mutKind of ["ring", "deleteName", "extraCentroid", "nullToString", "proxyLength"]) {
           let mutRbHits = 0, mutRbGeoC = 0, mutPrevRef = null;
           const emMutRb = runEnv({
             onWinAddListener: (t) => {
               if (t === "krx:themechange" && ++mutRbHits === 2) {
                 if (mutKind === "nullToString" && mutPrevRef) {
                   mutPrevRef.regions.find(r => r.kb_code === "4113500000").bbox[0] = { toString: null };
+                } else if (mutKind === "proxyLength" && mutPrevRef) {
+                  const lenObj = { toString() { return "67"; } };
+                  mutPrevRef.regions = new Proxy(mutPrevRef.regions, { get(tg, k) { return k === "length" ? lenObj : tg[k]; } });
                 }
                 throw new Error("mutated rollback theme fault");
               }

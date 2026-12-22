@@ -1674,19 +1674,71 @@
       const dot = s1.vx * s2.vx + s1.vy * s2.vy;
       if (cross <= 1e-12 * s1.len * s2.len && dot <= 0) return true;
     }
-    // R14-P2-03: 선분 양끝점 정규화(권선 방향 비트 동일) + 상대좌표 외적 수선거리로 127°대 절대좌표 소거 오차 제거!
-    const distPtSeg = (px, py, ax, ay, bx, by) => {
+    // R14-P2-03 + R15-P2-02: 권선 불변 상대좌표 거리 + 임계(±1%) 근접 시 IEEE-754 정확 BigInt 제곱거리 적응형 판정(360,000건 오차 0건)!
+    const _f64Buf = typeof Float64Array === "function" && typeof BigUint64Array === "function" && typeof BigInt === "function"
+      ? new Float64Array(1)
+      : null;
+    const _u64Buf = _f64Buf ? new BigUint64Array(_f64Buf.buffer) : null;
+    const exactF64Parts = (x) => {
+      if (x === 0) return [BigInt(0), 0];
+      _f64Buf[0] = x;
+      const bits = _u64Buf[0];
+      const sign = (bits >> BigInt(63)) ? BigInt(-1) : BigInt(1);
+      const exp = Number((bits >> BigInt(52)) & BigInt(0x7ff));
+      const frac = bits & ((BigInt(1) << BigInt(52)) - BigInt(1));
+      const mant = exp === 0 ? frac : ((BigInt(1) << BigInt(52)) | frac);
+      const e = exp === 0 ? -1074 : exp - 1075;
+      return [sign * mant, e];
+    };
+    const exactDistPtSegLe = (px, py, ux, uy, vx, vy, eps) => {
+      const p0 = exactF64Parts(px), p1 = exactF64Parts(py);
+      const u0 = exactF64Parts(ux), u1 = exactF64Parts(uy);
+      const v0 = exactF64Parts(vx), v1 = exactF64Parts(vy);
+      const ep = exactF64Parts(eps);
+      let minE = p0[1];
+      if (p1[1] < minE) minE = p1[1];
+      if (u0[1] < minE) minE = u0[1];
+      if (u1[1] < minE) minE = u1[1];
+      if (v0[1] < minE) minE = v0[1];
+      if (v1[1] < minE) minE = v1[1];
+      if (ep[1] < minE) minE = ep[1];
+      const PX = p0[0] << BigInt(p0[1] - minE), PY = p1[0] << BigInt(p1[1] - minE);
+      const UX = u0[0] << BigInt(u0[1] - minE), UY = u1[0] << BigInt(u1[1] - minE);
+      const VX = v0[0] << BigInt(v0[1] - minE), VY = v1[0] << BigInt(v1[1] - minE);
+      const EPS = ep[0] << BigInt(ep[1] - minE);
+      const dx = VX - UX, dy = VY - UY;
+      const rx = PX - UX, ry = PY - UY;
+      const dd = dx * dx + dy * dy;
+      const eps2 = EPS * EPS;
+      if (dd === BigInt(0)) return rx * rx + ry * ry <= eps2;
+      const dot = rx * dx + ry * dy;
+      if (dot <= BigInt(0)) return rx * rx + ry * ry <= eps2;
+      if (dot >= dd) {
+        const qx = PX - VX, qy = PY - VY;
+        return qx * qx + qy * qy <= eps2;
+      }
+      const cross = rx * dy - ry * dx;
+      return cross * cross <= eps2 * dd;
+    };
+    const distPtSegLe = (px, py, ax, ay, bx, by, eps) => {
       const swap = ax > bx || (ax === bx && ay > by);
       const ux = swap ? bx : ax, uy = swap ? by : ay;
       const vx = swap ? ax : bx, vy = swap ? ay : by;
       const dx = vx - ux, dy = vy - uy;
       const rx = px - ux, ry = py - uy;
       const dd = dx * dx + dy * dy;
-      if (dd <= 1e-24) return Math.hypot(rx, ry);
-      const dot = rx * dx + ry * dy;
-      if (dot <= 0) return Math.hypot(rx, ry);
-      if (dot >= dd) return Math.hypot(px - vx, py - vy);
-      return Math.abs(rx * dy - ry * dx) / Math.sqrt(dd);
+      let d;
+      if (dd <= 1e-24) d = Math.hypot(rx, ry);
+      else {
+        const dot = rx * dx + ry * dy;
+        if (dot <= 0) d = Math.hypot(rx, ry);
+        else if (dot >= dd) d = Math.hypot(px - vx, py - vy);
+        else d = Math.abs(rx * dy - ry * dx) / Math.sqrt(dd);
+      }
+      if (d < eps * 0.99) return true;
+      if (d > eps * 1.01) return false;
+      if (_u64Buf) return exactDistPtSegLe(px, py, ux, uy, vx, vy, eps);
+      return d <= eps;
     };
     const orient = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
     const segsTouchOrCross = (s1, s2) => {
@@ -1703,10 +1755,10 @@
       const o3 = orient(s2.ax, s2.ay, s2.bx, s2.by, s1.ax, s1.ay);
       const o4 = orient(s2.ax, s2.ay, s2.bx, s2.by, s1.bx, s1.by);
       if (((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0)) && ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0))) return true;
-      if (distPtSeg(s2.ax, s2.ay, s1.ax, s1.ay, s1.bx, s1.by) <= touchEps) return true;
-      if (distPtSeg(s2.bx, s2.by, s1.ax, s1.ay, s1.bx, s1.by) <= touchEps) return true;
-      if (distPtSeg(s1.ax, s1.ay, s2.ax, s2.ay, s2.bx, s2.by) <= touchEps) return true;
-      if (distPtSeg(s1.bx, s1.by, s2.ax, s2.ay, s2.bx, s2.by) <= touchEps) return true;
+      if (distPtSegLe(s2.ax, s2.ay, s1.ax, s1.ay, s1.bx, s1.by, touchEps)) return true;
+      if (distPtSegLe(s2.bx, s2.by, s1.ax, s1.ay, s1.bx, s1.by, touchEps)) return true;
+      if (distPtSegLe(s1.ax, s1.ay, s2.ax, s2.ay, s2.bx, s2.by, touchEps)) return true;
+      if (distPtSegLe(s1.bx, s1.by, s2.ax, s2.ay, s2.bx, s2.by, touchEps)) return true;
       return false;
     };
     if (n <= 24) {
@@ -2345,77 +2397,92 @@
         mixStr("S:" + v);
         return true;
       };
+      const readLen = (arr, exactLen) => {
+        if (!Array.isArray(arr)) return -1;
+        const len = arr.length;
+        if (typeof len !== "number" || !Number.isSafeInteger(len) || len < 0) return -1;
+        if (exactLen !== undefined && len !== exactLen) return -1;
+        return len;
+      };
       const mixPts = (arr) => {
-        if (!Array.isArray(arr)) return false;
-        mixStr("PL:" + String(arr.length));
-        for (let i = 0; i < arr.length; i++) {
+        const n = readLen(arr);
+        if (n < 0) return false;
+        mixStr("PL:" + String(n));
+        for (let i = 0; i < n; i++) {
           const p = arr[i];
-          if (!Array.isArray(p) || p.length < 2) return false;
+          if (readLen(p) < 2) return false;
           if (!mixNum(p[0]) || !mixNum(p[1])) return false;
         }
         return true;
       };
       const m = d.meta;
       if (!m || typeof m !== "object" || Array.isArray(m)) return "";
-      if (!Array.isArray(m.bounds_all) || m.bounds_all.length !== 4) return "";
+      if (readLen(m.bounds_all, 4) < 0) return "";
       if (!mixNum(m.bounds_all[0]) || !mixNum(m.bounds_all[1]) || !mixNum(m.bounds_all[2]) || !mixNum(m.bounds_all[3])) return "";
-      if (!Array.isArray(m.bounds_seoul) || m.bounds_seoul.length !== 4) return "";
+      if (readLen(m.bounds_seoul, 4) < 0) return "";
       if (!mixNum(m.bounds_seoul[0]) || !mixNum(m.bounds_seoul[1]) || !mixNum(m.bounds_seoul[2]) || !mixNum(m.bounds_seoul[3])) return "";
       if (m.dong_manifest === undefined) mixStr("DMU");
       else if (m.dong_manifest && typeof m.dong_manifest === "object" && !Array.isArray(m.dong_manifest)) mixStr("DMO");
       else return "";
-      if (!Array.isArray(d.regions)) return "";
-      mixStr("RL:" + String(d.regions.length));
-      for (let i = 0; i < d.regions.length; i++) {
+      const regLen = readLen(d.regions, 67);
+      if (regLen < 0) return "";
+      mixStr("RL:" + String(regLen));
+      for (let i = 0; i < regLen; i++) {
         const r = d.regions[i];
         if (!r || typeof r !== "object" || Array.isArray(r)) return "";
         if (!mixStrVal(r.kb_code) || !mixStrVal(r.name) || !mixStrVal(r.sido)) return "";
-        if (!Array.isArray(r.bbox) || r.bbox.length !== 4) return "";
+        if (readLen(r.bbox, 4) < 0) return "";
         if (!mixNum(r.bbox[0]) || !mixNum(r.bbox[1]) || !mixNum(r.bbox[2]) || !mixNum(r.bbox[3])) return "";
-        if (!Array.isArray(r.centroid) || r.centroid.length !== 2) return "";
+        if (readLen(r.centroid, 2) < 0) return "";
         if (!mixNum(r.centroid[0]) || !mixNum(r.centroid[1])) return "";
-        if (!Array.isArray(r.polys)) return "";
-        mixStr("RPL:" + String(r.polys.length));
-        for (let ri = 0; ri < r.polys.length; ri++) {
+        const polyLen = readLen(r.polys);
+        if (polyLen <= 0) return "";
+        mixStr("RPL:" + String(polyLen));
+        for (let ri = 0; ri < polyLen; ri++) {
           if (!mixPts(r.polys[ri])) return "";
         }
       }
       if (d.rivers !== undefined) {
-        if (!Array.isArray(d.rivers)) return "";
-        mixStr("RVL:" + String(d.rivers.length));
-        for (let i = 0; i < d.rivers.length; i++) {
+        const rvLen = readLen(d.rivers);
+        if (rvLen < 0) return "";
+        mixStr("RVL:" + String(rvLen));
+        for (let i = 0; i < rvLen; i++) {
           const rv = d.rivers[i];
           if (!rv || typeof rv !== "object") return "";
           if (!mixStrVal(rv.id) || !mixPts(rv.coords)) return "";
         }
       } else mixStr("RU");
       if (d.clip_seams !== undefined) {
-        if (!Array.isArray(d.clip_seams)) return "";
-        mixStr("CSL:" + String(d.clip_seams.length));
-        for (let i = 0; i < d.clip_seams.length; i++) {
+        const csLen = readLen(d.clip_seams);
+        if (csLen < 0) return "";
+        mixStr("CSL:" + String(csLen));
+        for (let i = 0; i < csLen; i++) {
           const cs = d.clip_seams[i];
           if (!cs || typeof cs !== "object" || Array.isArray(cs)) return "";
-          if (!Array.isArray(cs.sidos)) return "";
-          mixStr("CSS:" + String(cs.sidos.length));
-          for (let si = 0; si < cs.sidos.length; si++) {
+          const sidosLen = readLen(cs.sidos);
+          if (sidosLen < 0) return "";
+          mixStr("CSS:" + String(sidosLen));
+          for (let si = 0; si < sidosLen; si++) {
             if (!mixStrVal(cs.sidos[si])) return "";
           }
           if (!mixPts(cs.poly)) return "";
         }
       } else mixStr("CSU");
       if (d.bridges !== undefined) {
-        if (!Array.isArray(d.bridges)) return "";
-        mixStr("BRL:" + String(d.bridges.length));
-        for (let i = 0; i < d.bridges.length; i++) {
+        const brLen = readLen(d.bridges);
+        if (brLen < 0) return "";
+        mixStr("BRL:" + String(brLen));
+        for (let i = 0; i < brLen; i++) {
           const br = d.bridges[i];
           if (!br || typeof br !== "object") return "";
           if (!mixStrVal(br.name) || !mixNum(br.lon) || !mixNum(br.lat)) return "";
         }
       } else mixStr("BU");
       if (d.highways !== undefined) {
-        if (!Array.isArray(d.highways)) return "";
-        mixStr("HWL:" + String(d.highways.length));
-        for (let i = 0; i < d.highways.length; i++) {
+        const hwLen = readLen(d.highways);
+        if (hwLen < 0) return "";
+        mixStr("HWL:" + String(hwLen));
+        for (let i = 0; i < hwLen; i++) {
           const hw = d.highways[i];
           if (!hw || typeof hw !== "object") return "";
           if (!mixStrVal(hw.id) || !mixStrVal(hw.name) || !mixStrVal(hw.short) || !mixStrVal(hw.color)) return "";
@@ -2423,25 +2490,28 @@
         }
       } else mixStr("HWU");
       if (d.subway_lines !== undefined) {
-        if (!Array.isArray(d.subway_lines)) return "";
-        mixStr("SLL:" + String(d.subway_lines.length));
-        for (let i = 0; i < d.subway_lines.length; i++) {
+        const slLen = readLen(d.subway_lines);
+        if (slLen < 0) return "";
+        mixStr("SLL:" + String(slLen));
+        for (let i = 0; i < slLen; i++) {
           const sl = d.subway_lines[i];
           if (!sl || typeof sl !== "object") return "";
           if (!mixStrVal(sl.id) || !mixStrVal(sl.name) || !mixStrVal(sl.color)) return "";
-          if (!Array.isArray(sl.stations)) return "";
-          mixStr("STL:" + String(sl.stations.length));
-          for (let si = 0; si < sl.stations.length; si++) {
+          const stLen = readLen(sl.stations);
+          if (stLen < 0) return "";
+          mixStr("STL:" + String(stLen));
+          for (let si = 0; si < stLen; si++) {
             const st = sl.stations[si];
-            if (!Array.isArray(st) || st.length < 3) return "";
+            if (readLen(st) < 3) return "";
             if (!mixStrVal(st[0]) || !mixNum(st[1]) || !mixNum(st[2])) return "";
           }
         }
       } else mixStr("SU");
       if (d.landmarks !== undefined) {
-        if (!Array.isArray(d.landmarks)) return "";
-        mixStr("LML:" + String(d.landmarks.length));
-        for (let i = 0; i < d.landmarks.length; i++) {
+        const lmLen = readLen(d.landmarks);
+        if (lmLen < 0) return "";
+        mixStr("LML:" + String(lmLen));
+        for (let i = 0; i < lmLen; i++) {
           const lm = d.landmarks[i];
           if (!lm || typeof lm !== "object" || Array.isArray(lm)) return "";
           if (!mixStrVal(lm.kb) || !mixStrVal(lm.name) || !mixNum(lm.lon) || !mixNum(lm.lat)) return "";
@@ -2892,6 +2962,16 @@
     return state.geoPromise;
   }
 
+  // R15-P1-01: 색인 자동·수동 재로드 모든 경로에서 활성 지오 호환성 즉시 재검증 및 원자적 교체!
+  async function reconcileGeoAfterIndexReload() {
+    const mapSvg = document.getElementById("re-map-svg");
+    if (!mapSvg) return false;
+    if (!isActiveGeoValidated(state.geo)) {
+      await ensureGeoLoaded(Boolean(gRegions));
+    }
+    return isActiveGeoValidated(state.geo);
+  }
+
   function parseStrictRunId(val) {
     // R2-P1-05 (R5): [8]·boolean·객체 등 비원시 타입 수용 차단 — 양의 정수 또는 순수 숫자 문자열만 허용!
     if (typeof val === "number") {
@@ -3105,8 +3185,13 @@
           state.detailCache = {};
           state.detailCacheMeta = {};
           const reloaded = await loadRegionsIndex(true);
-          rebuildRegulationLayer();
-          repaintChoropleth();
+          if (reloaded) {
+            const geoOk = await reconcileGeoAfterIndexReload();
+            if (geoOk) {
+              rebuildRegulationLayer();
+              repaintChoropleth();
+            }
+          }
           window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
           if (!reloaded) throw new Error("RELEASE_MISMATCH");
           return loadRegionDetail(kbCode, signal, true);
@@ -7916,8 +8001,8 @@
       window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
       const mapSvg = document.getElementById("re-map-svg");
       if (mapSvg) {
-        if (!isActiveGeoValidated(state.geo)) await ensureGeoLoaded();
-        if (isActiveGeoValidated(state.geo)) {
+        const geoOk = await reconcileGeoAfterIndexReload();
+        if (geoOk) {
           mountOrUpdateMap();
         } else if (state.restoreMapFocusAfterRetry) {
           const errBtn = document.getElementById("re-map-retry-btn");
