@@ -26,7 +26,7 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
 - 시간: 자식마다 timeout = min(단계 배정의 남은 몫, 전체의 남은 몫) · 넘으면 프로세스 그룹째 끊는다. 실행기 안의 순수 Python 작업 (해시 · du ·
   바이트 대조 · 기록 쓰기) 은 도중에 끊지 못하고 **끝난 뒤** 초과를 잡는다 — 상한에서는 바깥 하네스가 실제 단계까지 자손 전부를 끝내고 확인한다.
 - 자식 env (검토 §137 ENV18-N1 · v3 그대로): 비밀 형태 이름 · `PIP_CERT` 밖의 `PIP_*` · `REQUESTS_CA_BUNDLE` · `CURL_CA_BUNDLE` · `SSL_CERT_FILE` ·
-  `SSL_CERT_DIR` · `PYTHONPATH` · `PYTHONSTARTUP` · `PYTHONUSERBASE` · `PYTHONHOME` · (v5) `SSLKEYLOGFILE` 를 뺀다 (이름만 기록). 실행기 자신의 env 는
+  `SSL_CERT_DIR` · `PYTHONUNBUFFERED` 밖의 `PYTHON*` (v5 — v3 · v4 는 이름 넷만) · `SSLKEYLOGFILE` (v5) 을 뺀다 (이름만 기록). 실행기 자신의 env 는
   정리하지 않는다 — 실행기가 부르는 git 의 env 는 `Run.git` 이 따로 정한다 (v5 판 · 아래).
 - S10 (v3 그대로): `10_end.json` 은 커밋 **전** 기록 (PRE_COMMIT · S10 PENDING) 이다. 커밋 결과 · S10 끝 · 한도 판정은 커밋 **밖**
   `SP₀/reil_env18/11_after_commit.json` 에 쓴다. 못 얻은 값은 null 로 둔다. index: precheck · S0 와 S10 의 커밋 단계 전에 실제 index 에 스테이지된 변경이
@@ -152,7 +152,9 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
     real_index_e2_left). 관측에서 차이 0 을 본 때만 '맞춤 끝남' 이라 적고, 나머지는 '끝난 것으로 보지 않는다 · 손으로 확인 · push 보류' 다.
   - 검토 발견이 아닌 것 (주 세션): 자식 env 에서 `SSLKEYLOGFILE` (TLS 키를 파일에 쓰게 하는 이름) 도 뺀다 · 훅 설명 정정 (위 CE-B5) · 서명 임시 파일의 자리
     (위 `R/tmp`) · 저장소 자신의 필터 · textconv · 서브모듈 · 숨김 표시를 막음 (위 `require_plain_repo`) · status 의 비교 규칙 고정 (위 `GIT_FLAGS`) ·
-    precheck 의 JSON 을 쓰지 못했는데 rc 0 으로 끝나는 길을 막음 (그 자리에서 내보낸다 — 파이썬은 스크립트 끝의 출력 실패를 지울 수 있다).
+    precheck 의 JSON 을 쓰지 못했는데 rc 0 으로 끝나는 길을 막음 (그 자리에서 내보낸다 — 파이썬은 스크립트 끝의 출력 실패를 지울 수 있다) · 물려받은 `PYTHON*` ·
+    `_PYTHON*` 은 `PYTHONUNBUFFERED` 하나만 자식에 남김 (`PY_KEEP` — S1 의 venv 는 안쪽에서 파이썬을 `-I` 없이 다시 부르고 S7 · S8 은 처음부터 `-I` 가
+    없어, `PYTHONPYCACHEPREFIX` 같은 이름 하나가 컴파일 결과를 R · E2 밖에 쓰게 했다).
 """
 from __future__ import annotations
 
@@ -177,7 +179,7 @@ from pathlib import Path
 
 SECRET_NAME = re.compile(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|^GIT_CONFIG_", re.I)   # 10월 실행기 그대로
 CA_NAMES = ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "SSL_CERT_FILE", "SSL_CERT_DIR")             # v2 · ENV18-N1
-PY_NAMES = ("PYTHONPATH", "PYTHONSTARTUP", "PYTHONUSERBASE", "PYTHONHOME")                       # v3 · agy V2-N2 (S7 · S8 은 -I 없음)
+PY_KEEP = ("PYTHONUNBUFFERED",)                                                                  # v5 — 물려받은 PYTHON* 가운데 자식에 남기는 것 (주 세션 · v3 의 agy V2-N2 는 이름 넷만 뺐다)
 LOG_NAMES = ("SSLKEYLOGFILE",)                                                                   # v5 — TLS 키를 파일에 쓰게 하는 이름 (주 세션)
 PUSH_HOLD = "사람이 확인할 때까지 push 하지 않는다"                                                     # v5 · CG-IF1 — 게시됨 · 미상인데 정상이 아닌 모든 끝에 붙는다
 PROXY_NAMES = ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy")   # v3 · 비밀값 검사에 값으로 (agy V2-N3)
@@ -615,7 +617,7 @@ class Run:
         r_secret = sorted(k for k in base if SECRET_NAME.search(k))
         r_pip = sorted(k for k in base if k.startswith("PIP_") and k != "PIP_CERT")
         r_ca = sorted(k for k in base if k in CA_NAMES)
-        r_py = sorted(k for k in base if k in PY_NAMES)
+        r_py = sorted(k for k in base if k.lstrip("_").startswith("PYTHON") and k not in PY_KEEP)
         r_log = sorted(k for k in base if k in LOG_NAMES)
         drop = set(r_secret) | set(r_pip) | set(r_ca) | set(r_py) | set(r_log)
         env = {k: v for k, v in base.items() if k not in drop}
