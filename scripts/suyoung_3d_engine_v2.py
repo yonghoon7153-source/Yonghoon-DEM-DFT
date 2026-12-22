@@ -52,7 +52,9 @@ Read-outs of every frame of a run (run_bed), next to loads and energies
   share_inside      share of each material in the vertical load inside the bed, not at a wall: sum of -tau_zz x point volume over the points
                     between 1/4 and 3/4 of the lid height (tau = Kirchhoff stress: Cauchy stress x volume as pressed).  p_inside_gpa = the sum
                     itself / volume of that slice, to be compared with the lid pressure
-  shares of a load (am_share_lid, am_share_inside, am_share_floor) are null while there is none (below 1e-4 GPa)
+  shares of a load (am_share_lid, am_share_inside, am_share_floor) are null while there is none (below 1e-4 GPa); inside also while one of the
+                    materials pulls (a bed that opens): the other would then carry more than all of it.  In a bed of one or two AM layers the
+                    share changes with the height, because AM fills a different part of every section (known_solutions/inside_share.py)
 
 Runs of beds (run_bed and the command line)
   <name>.json                       receipt: every part of the run with its program text (sha256), settings, first and last step
@@ -675,6 +677,7 @@ class Engine:
         f32, f64, i32 = ti.f32, ti.f64, ti.i32
         grid = (self.nx, self.ny, self.nz)
         self.pos, self.np_pos = (f32, np.float32) if self.legacy else (f64, np.float64)      # places: float64, see the head of the file
+        self.mat_volume = np.bincount(bed.body_material, np.bincount(bed.body, minlength=self.n_bodies) * bed.body_pvol, minlength=nm)
         self.x, self.v = ti.Vector.field(3, self.pos, self.n_pts), ti.Vector.field(3, f32, self.n_pts)
         self.C, self.F = ti.Matrix.field(3, 3, f32, self.n_pts), ti.Matrix.field(3, 3, f32, self.n_pts)     # F holds F - 1, see _p2g
         self.body = ti.field(i32, self.n_pts)
@@ -1461,12 +1464,11 @@ class Engine:
         """What the points say at this moment (meaning of the names: head of the file)."""
         h = max(self.z_lid - self.bed.z_floor, self.dx)
         self._read_points(self.bed.z_floor, self.z_lid)
-        vol = np.bincount(self.bed.body_material[self.bed.body], self.bed.body_pvol[self.bed.body], minlength=self.n_mat)
-        load, behind = self.m_load.to_numpy(), 100.0 * self.m_behind.to_numpy() / np.maximum(vol, 1e-300)[:, None]
+        load, behind = self.m_load.to_numpy(), 100.0 * self.m_behind.to_numpy() / np.maximum(self.mat_volume, 1e-300)[:, None]
         total = float(load.sum())
         p = total / (0.5 * self.ly * h)
         return dict(solid_fraction=float(self.m_pressed.to_numpy().sum()) / (self.ly * h), beyond_floor_pct=behind[:, 0], beyond_lid_pct=behind[:, 1],
-                    p_inside_gpa=p, share_inside=load / total if p > NO_LOAD_GPA else np.full(self.n_mat, np.nan))
+                    p_inside_gpa=p, share_inside=load / total if p > NO_LOAD_GPA and load.min() >= 0.0 else np.full(self.n_mat, np.nan))
 
     # --- state -------------------------------------------------------------------------------------------------------------
     _SUMS = ("a_plastic", "a_friction", "a_slip", "a_stop", "a_damping", "a_wlid", "a_wbody", "e_elastic")
@@ -1536,7 +1538,7 @@ class Engine:
             if "contact" in change:
                 raise Refused(f"STATE_WITH_OTHER_RULES: contact {change['contact']}: the strain of the points is kept in another form")
             if change and not allow_change:
-                raise Refused("STATE_WITH_OTHER_RULES: " + "; ".join(f"{k}: {a} -> {b}" for k, (a, b) in change.items()))
+                raise Refused("STATE_WITH_OTHER_RULES: " + "; ".join(f"{k}: {a} -> {b}" for k, (a, b) in change.items()) + "  (to go on all the same: --allow-change with a reason)")
             st = {k: st[k] for k in ("x", "v", "C", "F", "mx", "colour", "host", "sums", "frame", "frame_loads")}
         kind = self.bed.body_material
         st["colour"] = self.colours() if self.own_colour else st["colour"] - np.concatenate([[0], np.cumsum(had)])[kind] + self.first_colour[kind]

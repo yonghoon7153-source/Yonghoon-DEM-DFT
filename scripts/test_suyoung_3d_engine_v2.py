@@ -942,9 +942,9 @@ class Readings(unittest.TestCase):
         (exact), then pressed by the lid to 1.5 % (before 0.5 % the columns still settle at the walls and are not strained alike)."""
         bed = self.bed
 
-        def strained(e):
+        def strained(e, e_se=None):
             st = dict(self.start, F=np.zeros_like(self.start["F"]), x=self.start["x"].copy(), host=self.start["host"].copy())
-            st["F"][:, 2, 2] = math.expm1(e)
+            st["F"][:, 2, 2] = np.expm1(np.array([e, e if e_se is None else e_se]))[bed.body]
             st["x"][:, 2] = bed.z_floor + (st["x"][:, 2] - bed.z_floor) * math.exp(e)
             st["host"][0] = bed.z_floor + (bed.z_lid0 - bed.z_floor) * math.exp(e)
             self.sim.set_state(st)
@@ -955,6 +955,9 @@ class Readings(unittest.TestCase):
         self.assertAlmostEqual(q["p_inside_gpa"] / (60.0 * -e / math.exp(e)), 1.0, delta=1e-4)                       # mean stress of the two / present cross section
         for e in (0.0, 1e-5, -1e-6):                                                    # not loaded, a trace of pull (a bed that was opened), a trace of push: no share
             self.assertTrue(np.isnan(strained(e)["share_inside"]).all(), e)
+        q = strained(-0.002, 0.004)                                                     # one part pulls: the other would carry more than all of it
+        self.assertGreater(q["p_inside_gpa"], 0.05)
+        self.assertTrue(np.isnan(q["share_inside"]).all())
         self.sim.set_state(self.start)
         rows = []
         for _ in range(26):
