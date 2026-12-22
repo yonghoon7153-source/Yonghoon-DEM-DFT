@@ -1,0 +1,17 @@
+[접근 보충 — REIL-C4ENV-REBUILD-v5 · 대상 커밋이 없는 검토 기기용 · 검토 본문은 그대로]
+
+- 오프라인 자료: `REIL-C4ENV-REBUILD-v5_offline_8857ebc.zip` (2,752,254 B · SHA-256 `7501c8e810902053684602d2cdd4b2db004b2a7aea605406519218198afa32f5`).
+  대상 커밋 `8857ebcd3d95fc2704289655ab297c3bee977d5d` 의 검토용 파일 451 개 (바이트 그대로) · git 원 객체 (대상 커밋 · 경로의 트리 25) · `MANIFEST.json` · `TREES.txt` · `README_OFFLINE.md`.
+- 들어 있는 것: 요청서 v5 · v4 · v3 · v2 · v1 · 원장 · 11 월 재봉인 요청서 v1–v3 · 재봉인 결과 · 정정 기록 · 옵션 정정 요청서 v2 · C4-A 실행 요청서 v2 · Phase A 외곽 초안 v3 · 새 실행기 · 하네스 (v5 판) ·
+  재봉인 v3 실행기 · 하네스 · 대조기 · 비교기 · 프로필 스크립트 · 환경 게이트 · C4-A 와 E1 실행기 · `env_profile.py` · pip 제약 파일 · 10 월 기록 3 개 (`00_runner.py` · `04_artifacts_science.json` ·
+  `04_artifacts_test.json`) · C4-0 단계 실행기 · 앞 회차 오프라인 빌더 · 루트 `.gitignore` · `bms-balancing/.gitattributes` · 폴더 9 개 (v5 판 합성 시험 근거 · v4 판 · v3 판 · v2 판 합성 시험 근거 · 요청서 v1 근거 · 재봉인 v3 합성 시험 근거 · 11 월 실행 기록 ·
+  그 뒤 관측 · 옛 C6 봉인). v4 실행기 · 하네스의 원문은 들어 있지 않고, v5 근거 폴더의 `rebuild_*_vs_v4.diff` 로 v4 와의 차이를 봅니다
+  (v5 두 파일의 사본에 그 diff 를 거꾸로 적용하면 — 예: `patch -R` · 새 빈 폴더에서 · 텍스트로만 — v4 원문이 바이트 그대로 나옵니다: 실행기 152,222 B · SHA-256
+  `e6a43431959192dd02c75ef14caac45d5ea5816646b2a289110230fcf5da87a4` · 하네스 27,297 B · `c9e7219eafce5a86438995e531ed07f3db2266ef072994624dfac2487499a528`).
+- 빠진 것: 실자료 (`LFP_Data.xlsx`) · `util_LFP.py` 와 모든 사본 · `bms-balancing/reviews/` 전부 (앞 회차 회신 포함) · C4-A 실행 기록 폴더 (`evidence/reil_c4a_20261208/` · 약 45 MB) ·
+  `scripts/reil_c5_pilot.py` · 그 밖의 저장소 파일 · 이력. 빠진 폴더 · 파일의 git 해시는 상위 트리 원본 (`objects/*.tree` · `TREES.txt`) 에 있어 보호 tree 해시는 오프라인으로 대조할 수 있고,
+  바이트가 없는 파일의 sha256 은 대조할 수 없습니다. 다른 파일이 필요하면 멈추지 말고 그 이름을 적어 '확인 못 함' 으로 남겨 주세요.
+- 먼저 `README_OFFLINE.md` 의 확인 1–4 로 "대상 커밋 ↔ 파일 바이트" 의 연결을 확인해 주세요 (git `hash-object` 만 · 네트워크 0 · 기존 저장소에 쓰기 0). 확인되면 함께 받은 본문 (6,967 B ·
+  SHA-256 `68211125ff822d9a413fd7f705bd6ad4197421d18d5edf73dab206a01efafaec`) 그대로 검토하고, 본문의 "대상 커밋이 로컬에 없으면 멈춤" 은 이 확인으로 갈음합니다. 확인이 안 되면 멈추고 어디서 어긋났는지 알려 주세요.
+- `files/` 의 스크립트 · 시험 파일은 실행 · import 하지 않습니다 (본문의 금지 그대로). 합성 시험 · 재현 시험 · 변이 증명의 숫자는 근거 폴더의 기록 (로그 · meta · 요약 JSON) 과 코드 읽기로만 확인합니다.
+- 회신 ZIP 이름은 `CODEX_REIL-C4ENV-REBUILD-v5_review.zip` 으로 해 주세요. 안에 `PROMPT_RECEIVED.txt` (본문) 와 `SUPPLEMENT_RECEIVED.txt` (이 보충의 바이트 그대로) 를 함께 넣어 주세요.
