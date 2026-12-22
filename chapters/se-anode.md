@@ -1,6 +1,6 @@
 # 음극 · 리튬 금속 계면
 
-전해질 · 계면 · 장 `se-anode` · 논문 64편 · 읽기 카드 63편
+전해질 · 계면 · 장 `se-anode` · 논문 66편 · 읽기 카드 66편
 
 > Li 금속과 전해질 사이의 계면층, 덴드라이트, 중간층 설계.
 
@@ -72,7 +72,7 @@ Ag–C 중간층을 둔 무음극 셀에서 Li가 집전체 쪽에 쌓이는지�
 4. Yang et al. 2021 (`yang2021_atomistic_li_stripping_plating_interface_md`) — 점착과 적층압에 따른 박리 공극과 도금 들뜸의 안정 지도를 한 번에 그려, 점착 문턱 논의의 기준이 된다.
 5. Lee et al. 2020 (`lee2020_silver_carbon_composite_anode_all_solid_state_li_metal`) — Ag–C 층과 집전체 사이에 Li가 쌓이는 관찰을 0.6 Ah 파우치 수명과 함께 보여, 중간층 갈래의 기준 관찰이 된다.
 
-## 이 장의 논문 (64편)
+## 이 장의 논문 (66편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Ag–C 중간층을 둔 무음극 셀에서 Li가 집전체 쪽에 쌓이는지�
 | `kasemchainan2019_critical_stripping_current_dendrite_on_plating` | Kasemchainan et al. 2019 | Critical stripping current leads to dendrite formation on plating in lithium anode solid electrolyte cells | Li₆PS₅Cl 셀에서는 박리 임계 전류가 도금 임계 전류보다 낮다. 그래서 박리 공극이 쌓이고 끝내 도금 중 덴드라이트로 단락된다. |
 | `tian2019_se_electronic_mechanical_descriptors_dendrite` | Tian et al. 2019 | Interfacial Electronic Properties Dictate Li Dendrite Growth in Solid Electrolytes | 고체전해질 내부 결함면의 전자 성질이 기계 물성보다 Li 덴드라이트 저항 순위를 더 잘 설명한다고 원문은 주장한다. |
 | `wang2019_li_se_interface_dynamics_stack_pressure_current_density` | Wang et al. 2019 | Characterizing the Li-Solid-Electrolyte Interface Dynamics as a Function of Stack Pressure and Current Density | Li\|LLZO 박리 계면의 임계 적층압은 전류와 함께 커지나, 1차 크리프 균형식은 그 전류 의존을 맞추지 못한다. |
-| `lai2020_li2s_interfacial_layer_amorphous_sulfide_cse` | Lai et al. 2020 | Stabilizing a Lithium Metal Battery by an In Situ Li₂S-modified Interfacial Layer via Amorphous-Sulfide Composite Solid Electrolyte | PVDF–LiTFSI에 비정질 LPS를 넣으면 Li 표면에 Li₂S 계면층이 생겨 PVDF 분해가 억제되고 도금이 균일해진다. |
+| `lai2020_li2s_interfacial_layer_amorphous_sulfide_cse` | Lai et al. 2020 | Stabilizing a Lithium Metal Battery by an In Situ Li₂S-modified Interfacial Layer via Amorphous-Sulfide Composite Solid Electrolyte | 황화물 첨가로 리튬 표면에서 LiF 대신 Li₂S가 검출된 셀은 도금이 더 고르고 분극전압이 더 낮았다. |
 | `lee2020_silver_carbon_composite_anode_all_solid_state_li_metal` | Lee et al. 2020 | High-energy long-cycling all-solid-state lithium metal batteries enabled by silver–carbon composite anodes | SUS 위 Ag–C 층은 Li를 집전체와 층 사이에 조밀하게 쌓게 해 0.6 Ah 무음극 파우치의 1,000 사이클을 가능하게 했다. |
 | `seymour2021_void_suppression_interfacial_adhesion_vacancy_transport` | Seymour · Aguadero 2021 | Suppressing void formation in all-solid-state batteries: the role of interfacial adhesion on alkali metal vacancy transport | 공공이 계면에 모이지 않으려면 점착 일이 금속 표면 에너지의 두 배 이상, 곧 완전 젖음이어야 한다. |
 | `spencerjolly2021_li_anode_voiding_temperature` | Spencer Jolly et al. 2021 | Temperature Dependence of Lithium Anode Voiding in Argyrodite Solid-State Batteries | Li₆PS₅Cl과 맞닿은 리튬은 온도와 적층압이 높을수록 더 큰 박리 전류를 견뎠지만, −20 °C에서 확인한 것은 휴지 상태의 저항 변화다. |
@@ -93,7 +93,7 @@ Ag–C 중간층을 둔 무음극 셀에서 Li가 집전체 쪽에 쌓이는지�
 | `liu2022_hbn_lithiophobic_sandwich_li_anode` | Liu et al. 2022 | Uniform Lithium Deposition Induced by Double Lithiophobic Sandwich Structure for Stable Lithium Metal Anode | Li를 약하게 붙드는 h-BN 코팅이 Li를 h-BN과 Cu 사이로 몰아 평평한 샌드위치 증착을 만들고 셀 수명을 늘린다. |
 | `luo2022_cryotem_li_dendrite_sulfide_interphase` | Luo et al. 2022 | Nanostructure of the Interphase Layer between a Single Li Dendrite and Sulfide Electrolyte in All-Solid-State Li Batteries | 원문은 같은 Li₂S 계면상이 25 °C에서는 단결정으로, 60 °C에서는 다결정으로 자라 계면 저항 차이를 만든다고 주장한다. |
 | `wang2022_resistive_decomposing_interfaces_se_alkali_metal` | Wang et al. 2022 | The resistive nature of decomposing interfaces of solid electrolytes with alkali metal electrodes | 분해산물 가운데 Li₃P만 Li을 통과시키고, 다섯 배 많은 Li₂S와 LiCl이 막아 아르지로다이트‖Li 계면은 저항성이다. |
-| `wang2022_two_parameter_space_dendrite_constriction` | Wang et al. 2022 | A Two-Parameter Space to Tune Solid Electrolytes for Lithium Dendrite Constriction | Li 금속 계면 분해를 K*와 E_hull로 놓고, K*는 낮게, E_hull은 0이 아닌 적당한 값으로 맞춰야 덴드라이트가 갇힌다고 주장한다. |
+| `wang2022_two_parameter_space_dendrite_constriction` | Wang et al. 2022 | A Two-Parameter Space to Tune Solid Electrolytes for Lithium Dendrite Constriction | 전해질 중앙층에는 균열을 메울 만큼의 분해 구동력과, 빈틈이 찬 뒤에는 반응을 멈출 수 있는 낮은 구속 문턱이 함께 필요하다는 제안이다. |
 | `zeng2022_cl_rich_licl_nanoshell_li_interface` | Zeng et al. 2022 | Promoting favorable interfacial properties in lithium-based batteries using chlorine-rich sulfide inorganic solid-state electrolytes | Cl이 늘수록 σ와 Li에 대한 화학 안정성은 좋아진다. 덴드라이트 내성은 x = 1.3에서 가장 높고 x = 1.6에서 가장 낮다. |
 | `fuchs2023_cu_llzo_anode_free_li_growth_modes` | Fuchs et al. 2023 | Current‐Dependent Lithium Metal Growth Modes in “Anode‐Free” Solid‐State Batteries at the Cu\|LLZO Interface | 전류를 높이면 Li 핵은 늘고 작아지지만, 얇은 Cu는 뚫리고 두꺼운 Cu에서는 전류가 성장 모드 비율을 바꾼다. |
 | `liu2023_electron_redistribution_redox_resistible_mgf2` | Liu et al. 2023 | Electron Redistribution Enables Redox‐Resistible Li₆PS₅Cl towards High‐Performance All‐Solid‐State Lithium Batteries | Mg를 P 자리에, F를 Cl 자리에 넣은 Li₆PS₅Cl은 Li 금속에 대한 분해가 줄어 CCD와 대칭셀 수명이 크게 는다. |
@@ -107,7 +107,7 @@ Ag–C 중간층을 둔 무음극 셀에서 Li가 집전체 쪽에 쌓이는지�
 | `hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide` | Hiraoka et al. 2025 | Operando and ex situ Raman spectroscopies for evaluating carbon structural changes in anode-free-type sulfide-based all-solid-state Li-ion batteries | 무음극 황화물 셀의 Ag/C 층 카본블랙은 충전 중 Raman 띠가 바뀌고 방전 뒤 대부분 돌아오지만, Li 양은 재지 않았다. |
 | `ke2025_orbital_hybridization_mgclo` | Ke et al. 2025 | S-p and p-p orbital hybridization induced electronic structure reconfiguration toward manipulating redox behavior of Li-Argyrodite electrolyte for enhanced lithium-compatibility | Mg(ClO₄)₂ 2 wt% 공도핑이 궤도 혼성으로 Li/LPSC1.5 계면을 금속성에서 갭이 있는 상태로 바꿔 Li 호환성을 높인다. |
 | `kim2025_si_sulfide_ssb_energy_density` | Kim et al. 2025 | Pushing the Limits: Maximizing Energy Density in Silicon Sulfide Solid‐State Batteries | 50 °C 설계의 specific energy는 재료 기준 400.69 Wh kg⁻¹, 포장까지 포함한 가상 단층 셀 기준 228.3 Wh kg⁻¹로 계산됐다. |
-| `kim2026_li_argyrodite_sei_reactive_md` | Ji Seon Kim 2025 | Deciphering Li₂S-like SEI Formation Mechanism at Li/Argyrodite Anodic Interfaces via Large-Scale Machine-Learned Reactive Dynamics | (카드 없음) |
+| `kim2026_li_argyrodite_sei_reactive_md` | Ji Seon Kim 2025 | Deciphering Li₂S-like SEI Formation Mechanism at Li/Argyrodite Anodic Interfaces via Large-Scale Machine-Learned Reactive Dynamics | MTP 반응 MD에서 PS₄ 분해로 생긴 S-rich 비정질층 안에 Li₂S 결정이 자라며 전해질 분해가 멈춘다. |
 | `ko2025_metal_interlayer_anode_less_li_plating_stripping_mechanism` | Ko et al. 2025 | Mechanism of stable lithium plating and stripping in a metal-interlayer-inserted anode-less solid-state lithium metal battery | 가넷 위 Ag 층은 Li-rich 합금으로 바뀌고 Li를 전해질 반대쪽에 쌓아 접촉과 CE를 지킨다. |
 | `kotakadi2025_metallic_interlayers_li_li6ps5cl_operando_sem` | Kotakadi et al. 2025 | Impact of metallic interlayers at the lithium-Li6PS5Cl solid electrolyte interface | Li₆PS₅Cl 위 금속층은 상도에 따라 깨짐과 도금 형태가 갈리고, 접촉이 넓어진 만큼 SEI도 커진다. |
 | `lai2025_haml_li_metal_lpscl_interface_doping_seFO` | Lai et al. 2025 | Machine-learning-accelerated mechanistic exploration of interface modification in lithium metal anode | γ 게이트 하이브리드로 Li\|Li₆PS₅Cl 계면을 1 ns까지 돌렸고, 방법과 비용은 단단하지만 도핑 가속 주장은 자기 SI와 어긋난다. |
@@ -136,7 +136,9 @@ Ag–C 중간층을 둔 무음극 셀에서 Li가 집전체 쪽에 쌓이는지�
 | `liu2026_li_in_s_composite_foil_built_in_field_li_lpscl` | Liu et al. 2026 | Li-In-S composite foil with built-in electric fields to stabilize Li/Li6PS5Cl interface for long-life all-solid-state batteries | 녹인 Li에 In₂S₃를 넣어 만든 Li₂S와 LixIn 복합 포일은 Li₆PS₅Cl 계면 수명을 크게 늘렸지만, 내장 전기장 기전은 계산으로 세워지지 않았다. |
 | `lu2026_li_ag_interface_thermodynamics_kinetics` | Lu & Trinkle 2026 | Thermodynamics and kinetics of lithium at the silver-lithium battery interface | 범용 MLIP 계산에서 Li\|Ag 계면은 조밀 packing으로 재구성되고 첫 합금 홉은 빠르지만, 면 순서는 DFT에서 뒤집힌다. |
 | `metzler2026_sputtered_ag_carbon_interlayers_anode_free` | Metzler et al. 2026 | Lithium Plating and Stripping Facilitated by Thin Sputtered Silver and Carbon Interlayers in Anode-Free All-Solid-State Batteries | 상용 탄소 코팅 Cu에 Ag를 100 nm 스퍼터하면 Li 핵생성 과전압이 줄고 첫 방전 용량이 오르며, Li는 Cu와 C 사이에 쌓인다. |
+| `pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode` | Pang et al. 2026 | Synergistic Dual‐Phase Li‐Ga/LiI Interphase Decouples Ionic and Electronic Transport in Sulfide‐Based All‐Solid‐State Lithium Batteries | GaI₃로 처리한 Li에서 분해물 신호가 약해졌고, 원문은 LiI가 전자를 막고 LiGa가 Li 석출 자리를 제공한다고 해석했다. |
 | `pei2026_crack_dendrite_coevolution_phase_field` | Pei et al. 2026 | Coordinated crack-dendrite evolution and directional regulation mechanisms in solid state lithium-metal batteries | 손상된 곳에만 Li가 자라는 상장 모형에서 두 균열 배치와 열팽창에 의한 균열 휨이 축 방향 침투를 줄였다. |
 | `roman2026_operando_void_formation_recovery_li_se_interface` | Roman et al. 2026 | Operando visualization of void formation and recovery at lithium-solid electrolyte interfaces | 박리면의 공극 신호는 1 MPa에서 실온 휴지 10 min 동안 거의 그대로였지만 같은 압력에서 130 °C로 10 min 가열하자 배경 수준으로 줄었다. |
 | `yan2026_lif_libo2_si_anode_no_external_pressure` | Yan et al. 2026 | LiF/LiBO₂ -Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure | LiF와 LiBO₂로 개질한 Si를 흑연과 섞은 황화물 전셀은 외압 장치 없이 작동했지만, 15 MPa에서 용량 유지율이 더 높았다. |
 | `yuan2026_percolating_li2s_interphase_efield_md` | Yuan et al. 2026 | Reversible Ion Transport Through an Irreversibly Percolating Li₂S Interphase at the Li/Li₆PS₅Cl Interface | Li/Li₆PS₅Cl 계면에 건 장을 뒤집으면 Li 흐름은 반전된다. 그러나 Li₂S-like 연결망과 사라진 아르지로다이트 배위는 돌아오지 않는다. |
+| `zhang2026_contouring_li_lpscl_interface_voiding_discharge` | Zhang et al. 2026 | Contouring mitigates voiding at the lithium/ceramic electrolyte interface on discharging solid-state batteries | 2 MPa와 30 °C에서 시험한 최고 안정 박리 전류 밀도는 평면이 0.1 mA cm⁻², 달걀판이 2 mA cm⁻²였다. |

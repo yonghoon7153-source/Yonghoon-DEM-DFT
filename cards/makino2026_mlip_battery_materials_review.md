@@ -2,7 +2,7 @@
 
 *정적 오차가 좋아도 MLIP 동역학의 정확도는 보증되지 않는다*
 
-- Makino, …, Takamoto, Shinagawa, Asano, Nakayama · *Phys. Chem. Chem. Phys.* Accepted Manuscript, 공개 2026-09-10 · doi:미인쇄 (Accepted Manuscript — 편집 전 원고라 DOI/권·쪽 미부여) · digest `makino2026_mlip_battery_materials_review`
+- Makino, …, Takamoto, Shinagawa, Asano, Nakayama · Phys. Chem. Chem. Phys. Accepted Manuscript, 공개 2026-09-10 · doi:미인쇄 (Accepted Manuscript — 편집 전 원고라 DOI/권·쪽 미부여) · digest `makino2026_mlip_battery_materials_review`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 정적 오차가 좋아도 MLIP 동역학의 정확도는 보증되지 않는다

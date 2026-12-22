@@ -1,6 +1,6 @@
 # 전극 공정
 
-전극 미세구조 · 공정 · 장 `dem-process` · 논문 135편 · 읽기 카드 135편
+전극 미세구조 · 공정 · 장 `dem-process` · 논문 140편 · 읽기 카드 140편
 
 > 혼합, 캘린더링, 가압, 건식 전극 제조.
 
@@ -72,7 +72,7 @@ PTFE 섬유화 건식 공정은 적은 바인더로 자립 막을 만들지만, 
 4. Nakamura et al. 2020 (`nakamura2020_dry_coating_ncm_li3ps4_core_shell`) — 실제 황화물 SE로 건식 코팅의 이온 경로 이득과 전자 전도 손실을 함께 보인다.
 5. Doux et al. 2020 (`doux2020_pressure_effects_sulfide_se_jmca`) — 성형압과 적층압을 갈라 보는 관점이 뒤의 펠릿과 압밀 값을 읽는 기준이 된다.
 
-## 이 장의 논문 (135편)
+## 이 장의 논문 (140편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -108,6 +108,7 @@ PTFE 섬유화 건식 공정은 적은 바인더로 자립 막을 만들지만, 
 | `liu2013_wet_cohesive_particles_transverse_mixing_rotating_drum_circulation_period` | Liu et al. 2013 | DEM study of the transverse mixing of wet particles in rotating drums | 모든 접촉에 같은 액교 점착을 넣으면 혼합이 대체로 느려지고, 마른 입자가 가장 나쁜 64 % 충전 부근에서만 점착이 혼합을 돕는다. |
 | `capece2015_multicomponent_granular_bond_number_cohesive_blend_flow_function` | Capece et al. 2015 | Prediction of powder flow performance using a multi-component granular Bond number | 모든 성분 쌍의 Bond 수를 표면적 몫의 곱으로 가중한 조화평균을 단일 분말 곡선에 넣으면 제약 분체 혼합물의 ff_c가 맞춤 없이 예측된다. |
 | `stershic2015_fabric_tensor_calendering_nmc_xct_dem` | Stershic et al. 2015 | Modeling the evolution of lithium-ion particle contact distributions using a fabric tensor approach | 압연 뒤 NMC111 양극의 접촉은 다섯 판정법 모두에서 수직 방향이 줄고 수평 방향이 늘지만, 같은 입도 분포의 구 DEM은 이 변화를 재현하지 못한다. |
+| `hayashi2016_sulfide_se_interface_formation_bulk_assb_li_na_review` | Hayashi et al. 2016 | Development of Sulfide Solid Electrolytes and Interface Formation Processes for Bulk-Type All-Solid-State Li and Na Batteries | LiCoO₂에 황화물 전해질을 미리 입히면 단순히 섞을 때보다 적은 전해질로도 상온 가압 후 치밀한 양극층을 얻는다. |
 | `behjani2017_dem_seeded_granulation_continuous_drum_cohesion_number` | Behjani et al. 2017 | An investigation on process of seeded granulation in a continuous drum granulator using DEM | 스쿱 드럼의 50 rpm 계산에서 접촉 수는 비슷했지만 3.0 J/m²에서는 미분이 개별 시드를 덮었고 5.0 J/m²에서는 여러 시드가 뭉쳤다. |
 | `kawaguchi2017_dry_coating_parametric_na2so4_model_se` | Kawaguchi et al. 2017 | Parametric study of dry coating process of electrode particle with model material of sulfide solid electrolytes for all-solid-state battery | Na₂SO₄ 모델 물질로 NCM을 건식 코팅하면 80 m/s, 300 s, 90:10 wt%에서 NCM 파쇄 없이 연속 막이 생긴다. |
 | `meyer2017_calendering_compaction_resistance_line_load_exponential_model` | Meyer et al. 2017 | Characterization of the calendering process for compaction of electrodes for lithium-ion batteries | 압연 뒤 코팅 밀도는 선하중의 지수 포화 식으로 맞고, 그 빠르기를 정하는 compaction resistance는 NCM 양극이 흑연 음극의 거의 두 배다. |
@@ -120,7 +121,7 @@ PTFE 섬유화 건식 공정은 적은 바인더로 자립 막을 만들지만, 
 | `jarray2019_cohesion_driven_mixing_segregation_drum` | Jarray et al. 2019 | Cohesion-driven mixing and segregation of dry granular media | 표면만 실란화해 한 종에 점착을 주면 같은 크기 쌍은 분리되고, 작은 쪽이 점착인 크기 다른 쌍은 크기 분리가 준다. |
 | `sangros2019_dem_calendering_lib_electrode` | Sangrós Giménez et al. 2019 | Numerical simulation of the behavior of lithium-ion battery electrodes during the calendaring process via the discrete element method | 단일 NMC 입자 측정으로 탄소성 접촉을 정하고 바인더 bond를 더한 DEM이 압연 후 공극률과 두께를 재현하고 탄성회복을 정량했다. |
 | `chibwe2020_nnsi_segregation_index` | Chibwe et al. 2020 | Particle near-neighbour separation index for quantification of segregation of granular material | 같은 타입 최근접 거리를 접촉과 균일분산 사이에서 0–1로 정규화한 SI를 제안했지만, 검증은 2성분 DEM에 그친다. |
-| `doux2020_pressure_effects_sulfide_se_jmca` | Doux et al. 2020 | Pressure effects on sulfide electrolytes for all solid-state batteries | Li₆PS₅Cl 펠릿의 측정 전도도는 성형압이 정하는 기공과 적층압이 정하는 Ti 전극 접촉에 함께 좌우된다. |
+| `doux2020_pressure_effects_sulfide_se_jmca` | Doux et al. 2020 | Pressure effects on sulfide electrolytes for all solid-state batteries | Li₆PS₅Cl의 측정 이온전도도에는 성형압에 따른 펠릿의 치밀화와 적층압에 따른 전극 접촉 변화가 함께 반영된다. |
 | `duquesnoy2020_calendering_ml_mesostructure_generator` | Duquesnoy et al. 2020 | Data-driven assessment of electrode calendering process by combining experimental results, in silico mesostructures generation and machine learning | 롤 gap으로 정한 공극률을 입력하는 전극 생성기와 SISSO로 해석식을 얻었지만, 검토 측은 출력 대부분이 공극률 하나로 축퇴한다고 본다. |
 | `lu2020_insitu_nanoct_calendering_microstructural_evolution` | Lu et al. 2020 | Microstructural Evolution of Battery Electrodes During Calendering | 큰 입자에 분포가 넓은 NMC111 전극은 압연 중 재배열하며 기공 연결을 잃고, 작고 분포가 좁은 전극은 고르게 눌려 tortuosity가 낮다. |
 | `nakamura2020_dry_coating_ncm_li3ps4_core_shell` | Nakamura et al. 2020 | Dry coating of active material particles with sulfide solid electrolytes for an all-solid-state lithium battery | 같은 SE 양에서 NCM에 Li₃PS₄를 건식 코팅하면 막자 혼합보다 이온 경로와 셀 성능이 좋아지지만 전자전도도는 크게 준다. |
@@ -197,12 +198,14 @@ PTFE 섬유화 건식 공정은 적은 바인더로 자립 막을 만들지만, 
 | `koo2026_swcnt_sheath_thick_electrode` | Koo et al. 2026 | A continuous carbon nanotube sheath enables ultrahigh energy density and fast charging in dry-processed thick electrodes | NCMA 입자를 SWCNT로 정전기적으로 감싸 건식 후막 전극을 만들면 전자와 이온 수송이 균질해져 945 Wh/L와 급속충전을 함께 얻는다. |
 | `lee2026_li_underlayer_primer_free_dry_prelithiated_thick_anode` | Lee et al. 2026 | Integrated one-step dry process enabling prelithiated thick electrodes without primer coating for high energy density and initial coulombic efficiency | 건식 PTFE 후막 음극을 Li/Cu 박에 라미네이트하면 프라이머 없이 붙고, 고상 선리튬화로 첫 사이클 효율이 오른다. |
 | `lyu2026_two_layer_gradient_electrode_calendering_dem_fem` | Lyu et al. 2026 | Calendering behavior of two-layer electrodes: A coupled DEM–FEM framework | 같은 압력에서 큰 입자 층이 더 치밀해지므로, 작은 입자를 분리막 쪽에 두거나 두 단계로 압연하면 고율 용량이 는다. |
-| `meng2026_phase_inversion_binder_ultrathick_zn_iodine` | Meng et al. 2026 | Phase Inversion‐Engineered Ultrathick Electrodes With Intrinsic Hydrogel Interphase for High Areal Capacity Aqueous Zinc–Iodine Batteries at Room/Subzero Temperatures | 요오드를 ZnI₂ 전해질에 두고 상전환 1.5 mm 활성탄 후막으로 받으면 고면적용량 Zn–I₂ 전지가 상온과 −20 °C에서 오래 돈다. |
+| `nadernia2026_dry_mechanochemical_linbo3_coating_hebm_ncm811_lpscl_cathode` | Nadernia et al. 2026 | Dry mechanochemical production of argyrodite-type all solid-state cathodes: Evaluating the effect of high-energy ball milling and LiNbO3 coating | LiNbO₃ 분말 혼합은 첫 방전 용량을 높이지 못했고, 같은 배치의 코팅 양극은 아세토나이트릴로 회수했을 때보다 건식으로 회수했을 때 용량이 컸다. |
 | `nam2026_dpe_microstructure_review` | Nam et al. 2026 | Materials- and process-driven microstructural engineering for scalable dry-processed electrode manufacturing | 건식전극(DPE) 제조를 네 단계로 나누고, 각 단계가 만드는 결함과 이를 줄이는 소재·공정 전략을 미세구조 관점으로 묶은 리뷰다. |
 | `nam2026_primer_layer_dry_electrode_collector` | Nam et al. 2026 | Revisiting Primer Layer Design for Robust Dry Electrode−Current Collector Interfaces in Lithium-Ion Batteries | primer 자체의 전도와 전극과의 접촉은 반대로 가고, Super P와 CNT를 반씩 섞은 S50C50이 그 교점에서 가장 좋은 성능을 냈다. |
 | `qin2026_bilayer_cathode_cgmd_dem_graded_thick_electrode` | Qin et al. 2026 | Manufacturing process modeling of bilayer cathode for graded thick electrode design | 건조 직후 남아 있던 이중층 양극의 층별 공극률 대비가 캘린더링 뒤 두 적층 순서 모두에서 뒤집히고, 혼합 영역은 넓어진다. |
 | `sankar2026_fiber_scale_dem_carbon_felt_manufacturing` | Sankar et al. 2026 | Fiber-Scale Discrete Element Modeling Approach for Microstructural Evolution in Carbon Felt Electrode Manufacturing | 섬유를 구 사슬로 푼 DEM에서 탄소펠트 미세구조는 단계마다 쌓인 제조 이력이 정하고, 큰 기공목은 확산을 지배하지 않는다. |
+| `saravanan2026_vit_sem_hard_carbon_na_anode_dem_slurry_calendering` | Saravanan et al. 2026 | From 2D SEM to Electrode Manufacturing: Vision Transformer-Guided Mesoscale Modeling of Hard Carbon Sodium-Ion Anodes | 분말 사진에서 추정한 형상을 쓰면 부피가 같은 구를 쓸 때보다 모의 슬러리 점도가 높고, 같은 마찰에서도 압연 뒤 기공률이 높았다. |
 | `schmitt2026_chemomech_stability_dry_cathode_separator_sheets` | Schmitt et al. 2026 | Chemomechanical Stability Determines the Performance of Dry-Processed Cathode and Separator Sheets in Thiophosphate-Based Solid-State Batteries | PTFE 건식 시트 양극은 산화 분해가 더 커도 첫 방전, CE, 율속이 펠릿보다 좋았고, 원문은 수명을 화학-기계 안정성이 정한다고 해석했다. |
+| `schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite` | Schuster et al. 2026 | Cold and Warm Isostatic Pressing of Li₆PS₅Cl Separators – Microstructure, Porosity and their Influence on Dendrite Growth | 강하게 등방 가압한 Li₆PS₅Cl 펠릿은 기공이 덜 연결되고 이온이 더 잘 통했지만, 바인더 시트는 비슷한 상대밀도에서도 낮은 전류 밀도에서 단락됐다. |
 | `suharno2026_planetary_ballmill_dem_fea_nd2o3_nmc811_hybrid_supercapacitor` | Suharno et al. 2026 | Morphological optimization and discrete element method simulation of kinetic energy during Li1.1Ni0.8Mn0.1Co0.1O2 particle bonding with Nd2O3 additives: toward hybrid supercapacitor electrode materials | 500 rpm을 고른 근거는 30 min 분쇄 후 한 번씩 측정한 입도 분포에서 입자가 가장 작아서가 아니라 분포가 가장 좁았다는 점이다. |
 | `sun2026_dem_extrusion_recirculation_dry_electrode` | Sun et al. 2026 | Discrete Element Method Modeling of an Extrusion Process with Recirculation for Dry Manufacturing of Lithium‐Ion Battery Electrodes | 재순환 압출 DEM에서 회전수와 바인더 강성이 공극률을 좌우했다. CNF를 균질화한 탓에 σ_e 순위는 실험과 뒤집혔다. |
 | `sun2026_fff_printing_extruded_filament_sph_dry_electrode_preprint` | Sun et al. 2026 | Microstructure-resolved modeling of fused filament fabrication of lithium-ion battery electrodes | 압출 DEM 필라멘트를 SPH 기반 FFF 모델로 인쇄하면, 두 층 전극은 빈 곳과 τ가 비슷해도 겉보기 전자 전도도가 두 배 가까이 벌어진다. |
@@ -211,3 +214,5 @@ PTFE 섬유화 건식 공정은 적은 바인더로 자립 막을 만들지만, 
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | Zhang et al. 2026 | Dry electrode architecture design to push energy density limits at the cell level | 건식 NMC811 후막은 CBD 균일도가 더 낮아도 연결성이 높아서, 활물질 99 wt%에서도 분극 없이 용량을 낸다. |
 | `zhang2026_mixing_sequence_shear_speed_ptfe_fibrillation_dry_graphite_anode` | Zhang et al. 2026 | Unveiling the Effect of Mixing Sequence and Shear Speed on PTFE Fibrillation of Dry-Processed Graphite Anodes | 같은 95 : 3 : 2 조성에서 PTFE를 처음부터 함께 넣고 10000 rpm으로 섞은 시료가 섬유망, 저항률, 강도, 용량 모두 가장 좋았다. |
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | Zhang et al. 2026 | Investigation into Microstructural and Mechanical Evolution During Lithium-Ion Battery Cathode Calendering via X-ray Tomography-Based Discrete Element Method | X-CT 초기구조 DEM의 입자-집전체 bond 강도를 박리 피크에 맞추자 30 MPa 제하 후 공극률 0.411이 실험 0.412와 맞았다. |
+| `cao2027_cfd_dem_high_shear_disperser_lfp_nmp_particle_transport` | Cao et al. 2027 | CFD-DEM Modeling, Characterization, and Structural Optimization of Particle Dynamics in a Liquid-solid High-shear Disperser | 원문은 습식 분산기의 압력 결손과 동력을 비교해 3000 r/min을 절충점으로 택하고, 흡입에는 곡선 날개를 권했다. |
+| `hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_cathode` | Hua et al. 2027 | Scalable dry processing of solid-state battery cathode composites via high-intensity mixing and assisted fluidized beds | 진동 제트 유동층과 고강도 믹서 모두 전해질 덩어리를 잘게 부순 조건에서 0.1C 평균 방전 용량이 ≈110 mAh g⁻¹에 이르렀다. |

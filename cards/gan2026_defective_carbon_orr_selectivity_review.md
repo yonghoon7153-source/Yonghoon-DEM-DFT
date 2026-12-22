@@ -2,7 +2,7 @@
 
 *탄소 결함의 정체와 배치가 ORR의 2전자·4전자 경로를 가른다*
 
-- Gan et al. · *Chem. Commun.* 2026, Accepted Manuscript · doi:n/a · digest `gan2026_defective_carbon_orr_selectivity_review`
+- Gan et al. · Chem. Commun. 2026, Accepted Manuscript · doi:n/a · digest `gan2026_defective_carbon_orr_selectivity_review`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 탄소 결함의 정체와 배치가 ORR의 2전자·4전자 경로를 가른다

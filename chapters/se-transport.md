@@ -1,12 +1,12 @@
 # 이온 수송 기구와 확산 해석
 
-전해질 · 계면 · 장 `se-transport` · 논문 21편 · 읽기 카드 20편
+전해질 · 계면 · 장 `se-transport` · 논문 26편 · 읽기 카드 26편
 
 > Li 이동 경로와 협동 운동, 그리고 MD에서 확산계수와 전도도를 믿을 수 있게 구하는 방법.
 
 ## 장 서문 — 무질서가 Li 경로를 잇고, 전도도 값은 통계가 흔든다
 
-*읽기 카드 20편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
+*읽기 카드 20편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 고체전해질에서 Li가 어떤 경로로 움직이고 몇 개가 함께 움직이는지가 첫 질문이다. MD에서 확산계수와 전도도를 믿을 만하게 뽑는 방법이 둘째 질문이다. [근거: Marcolongo · Marzari (`marcolongo_ionic_correlations_failure_nernst_einstein`); Rao · Adams 2011 (`rao2011_argyrodite_se_studies_bvse`); Pranami · Lamm 2015 (`pranami2015_estimating_error_diffusion_coefficients_md`); Morgan 2021 (`morgan2021_anion_disorder_superionic_mechanism_li6ps5x`)]
 
@@ -72,7 +72,7 @@ MSD 직선 적합이 주는 오차막대는 믿을 수 없고, 오차는 독립 
 4. Morgan 2021 (`morgan2021_anion_disorder_superionic_mechanism_li6ps5x`) — 음이온 무질서가 경로를 잇는 기전과 협동 운동의 판별 기준을 자리 전이 수준에서 보여 준다.
 5. Ohno et al. 2020 (`ohno2020_interlab_ionic_conductivity_argyrodite`) — 같은 시료의 실험 전도도가 얼마나 흩어지는지 알아야 계산값과 실험값의 비교를 조심스럽게 읽을 수 있다.
 
-## 이 장의 논문 (21편)
+## 이 장의 논문 (26편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -80,6 +80,7 @@ MSD 직선 적합이 주는 오차막대는 믿을 수 없고, 오차는 독립 
 | `dyre2004_hopping_models_ion_conduction_noncrystals` | Dyre 2004 | Hopping models for ion conduction in noncrystals | 장벽만 무질서한 random barrier model 하나로 무질서 고체 이온 전도의 네 가지 보편 사실이 percolation에서 함께 설명된다. |
 | `rao2011_argyrodite_se_studies_bvse` | Rao · Adams 2011 | Studies of lithium argyrodite solid electrolytes for all‐solid‐state batteries | 짧은 밀링과 어닐로 만든 Li₆PS₅Cl, Li₆PS₅Br은 10⁻³ S/cm급이고 I만 3–4 자릿수 낮으며, dc 전도는 cage 간 hop이 율속한다. |
 | `pranami2015_estimating_error_diffusion_coefficients_md` | Pranami · Lamm 2015 | Estimating Error in Diffusion Coefficients Derived from Molecular Dynamics Simulations | MSD 직선 적합이 주는 오차는 무효이고, D의 오차는 여러 독립 시뮬레이션의 D 표본에서 t-신뢰구간으로 낸다. |
+| `panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd` | Jand et al. 2017 | Theoretical study of superionic phase transition in Li2S | 원문은 벌크 Li₂S의 초이온 전이를 확산 속도의 급증보다 틈새 자리를 거쳐 전하를 나르는 Li의 증가로 설명한다. |
 | `deklerk2018_diffusion_analysis_md_beta_li3ps4` | de Klerk et al. 2018 | Analysis of Diffusion in Solid-State Electrolytes through MD Simulations, Improvement of the Li-Ion Conductivity in β-Li3PS4 as an Example | MD 궤적 하나에서 점프별 활성화에너지를 뽑아 β-Li₃PS₄의 율속 점프를 찾았고, Li 공공으로 그 점프를 여는 처방을 냈다. |
 | `he2018_statistical_variances_diffusional_aimd` | He et al. 2018 | Statistical variances of diffusional properties from ab initio molecular dynamics simulations | AIMD 확산계수의 상대표준편차는 적합의 R²가 아니라 유효 홉 수 N_eff가 정하며, RSD = 3.43/√N_eff + 0.04로 쓸 수 있다. |
 | `maginn2019_best_practices_transport_selfdiffusivity_viscosity` | Maginn et al. 2019 | Best Practices for Computing Transport Properties 1. Self-Diffusivity and Viscosity from Equilibrium Molecular Dynamics [Article v1.0] | D와 η의 EMD 계산은 표집 설계, 복제 부트스트랩, 적합 구간 선택의 보고를 갖출 때 재현 가능해진다. |
@@ -87,13 +88,17 @@ MSD 직선 적합이 주는 오차막대는 믿을 수 없고, 오차는 독립 
 | `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` | Morgan 2021 | Mechanistic Origin of Superionic Lithium Diffusion in Anion-Disordered Li₆PS₅X Argyrodites | Li₆PS₅X의 빠른 Li 확산은 할로겐 종류가 아니라 4a·4c 자리의 S/X 무질서에서 온다고 원문은 적었다. |
 | `fang2022_argyrodite_transport_beyond_paddlewheel` | Fang · Jena 2022 | Argyrodite-type advanced lithium conductors and transport mechanisms beyond paddle-wheel effect | SH⁻·BH₄⁻를 할로겐 자리에 넣은 argyrodite의 고전도는 paddle-wheel이 아니라 Li–Li 릴레이와 클러스터의 반응 이완에서 온다고 원문은 주장한다. |
 | `huang2022_li2sis3_anomalous_conductivity_bvse` | Huang et al. 2022 | Anomalously High Ionic Conductivity of Li₂SiS₃ -Type Conductors | 고립 edge-shared 이량체로 된 n-Li₂SiS₃는 298 K에서 2.4 mS/cm로, 사슬형 e 상보다 3자릿수 높다. |
-| `jun2022_argyrodite_ion_cage_size_descriptor` | Jun · Lee 2022 | Designing a descriptor for the computational screening of argyrodite-based solid-state superionic conductors: uniformity of ion-cage size | (카드 없음) |
 | `kim2024_mtp_argyrodite_disorder_gb` | Kim et al. 2024 | Highly reliable and large-scale simulations of promising argyrodite solid-state electrolytes using a machine-learned moment tensor potential | optB88-vdw로 학습한 MTP가 자리 무질서에 따른 전도도를 재현했고, 입계에서는 Li이 정전기적으로 쌓여 확산이 느려진다. |
+| `ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning` | Ou et al. 2024 | Atomistic modeling of bulk and grain boundary diffusion in solid electrolyte Li 6 PS 5 Cl using machine-learning interatomic potentials | Li₆PS₅Cl의 300 K 외삽값에서 리튬은 세 입계 모두에서 질서 벌크보다 빠르게, 50 % 무질서 벌크보다 느리게 확산했다. |
 | `ishikawa2025_site_percolation_cooperative_ion_conduction` | Ishikawa et al. 2025 | Cooperative ion conduction enabled by site percolation in random substitutional crystals | 무질서 치환 결정의 장거리 이온전도는 운반이온 자리 침투망 위의 협동 밀어내기가 맡고, 그 문턱은 격자의 site-percolation 임계와 같다. |
+| `ko2025_lgps_isovalent_cation_substitution_paddlewheel_mlmd` | Ko et al. 2025 | Li-ion transport kinetics of Li10GeP2S12 solid electrolyte and its response to isovalent cation substitutions: Density functional theory and machine-learning-assisted molecular dynamics study | 계산에서 Li₁₀GeP₂S₁₂(LGPS)의 Ge를 C나 Pb로 바꾸자 사면체 회전각과 리튬의 삼중 도약 비율, 확산계수가 함께 커졌다. |
+| `li2025_lpscl_temperature_effects_thermal_expansion_surface_dpmd` | Li et al. 2025 | Mechanistic insights into temperature effects for ionic conductivity in Li 6 PS 5 Cl | 온도별 격자를 쓰면 고온의 Li 확산계수는 고정 격자 결과와 비슷하지만, 저온에서는 Li가 이웃 케이지로 건너가기 어려워진다. |
 | `liang2025_quasilayered_argyrodite_li_migration` | Liang et al. 2025 | Unraveling Lithium‐Ion Migration Mechanisms in Novel Quasi‐Layered Argyrodite Solid Electrolyte for All‐Solid‐State Battery | 4a/4c 음이온 자리 50% 무질서가 만든 준층상 골격에서 약하게 결합한 4c 할라이드가 Li를 놓아주어 층별로 다른 전도가 생긴다. |
 | `mccluskey2025_accurate_diffusion_coefficients_uncertainties` | McCluskey et al. 2025 | Accurate Estimation of Diffusion Coefficients and their Uncertainties from Computer Simulation | 자유확산의 해석적 공분산 Σ′과 베이지안 회귀를 쓰면 복제 궤적 없이 GLS급 정밀도의 D*와 오차막대를 얻는다. |
 | `jeon2026_concerted_li_motion_argyrodite_assi` | Jeon et al. 2026 | Unraveling the concerted motion of Li ions in argyrodite Li 6+ x As 1− x Si x S₅I solid electrolytes | Si가 폴리음이온 S를 전자 부화시켜 케이지간 협동 점프 빈도를 높이고, 협동의 양상은 조성과 무관하다. |
 | `lynch2026_greenkubo_mlip_conductivity_thesis` | D. Cory Lynch 2026 | A Computational Investigation of Solid Electrolyte Materials Using First Principles and Machine Learning Methodologies | Allegro MLIP-MD로 full Green-Kubo 전도도를 구하니 Haven 비가 1보다 작았고, tracer 근사만으로는 부족했다. |
-| `ou2026_microstructural_multiscale_fast_ion_transport` | Ou et al. 2026 | Microstructural insights into fast ion transport in solid electrolytes via multiscale modeling | 아지로다이트 입계는 느린 질서 Li₆PS₅I의 확산을 크게 높이고 빠른 무질서 Li₆PS₅Cl은 조금 늦추며, µm 입도에서는 그 효과가 거의 사라진다. |
+| `ou2026_microstructural_multiscale_fast_ion_transport` | Ou et al. 2026 | Microstructural insights into fast ion transport in solid electrolytes via multiscale modeling | 300 K에서 50 % 무질서 Li₆PS₅Cl의 입계는 벌크보다 느리지만, 치밀한 다결정의 입도가 1 µm이면 확산 손실은 0.7 %다. |
 | `shin2026_bh4_reorientation_li_transport_li6ps5x` | Shin et al. 2026 | Enhancing Li⁺ Ion Transport via Dynamic Coupling With Borohydride Reorientation in Li₆PS₅X Argyrodites | Li₆PS₅X의 4a·4d 자리에 넣은 BH₄⁻의 회전이 Li⁺ 수송에 기여함을 NMR과 AIMD로 보였으나, 주 원인인지는 가려지지 않았다. |
+| `yoo2026_halogen_doped_li7p3s11_mlmd_dopant_migration_polyhedral_dynamics` | Yoo et al. 2026 | Resolving conflicting interpretations of ionic conductivity in halogen-doped Li₇P₃S₁₁ solid electrolytes: atomistic insights from Li and polyhedral dynamics | 원문은 Li 빈자리를 따라 이동하는 할로젠이 주변 다면체를 바꾸면서 Li가 확산할 경로를 연다고 해석한다. |
 | `zaby2026_reliable_conductivity_estimates_md` | Zaby et al. 2026 | Lessons Learned on Obtaining Reliable Conductivity Estimates From Molecular Dynamics Simulations | 전도도는 집단 물성이다. NE 근사나 단일 궤적 대신 독립 replica 여러 개와 자동 확산영역 검출로 구해야 값과 오차가 맞는다. |
+| `gao2027_mechanical_strain_li_transport_lpscl_aimd_bif` | Gao et al. 2027 | Mechanical strain-regulated lithium-ion transport in argyrodite Li6PS5Cl solid electrolyte: A first-principles study | 무치환 셀에 +2 % 이중축 인장을 가했을 때 리튬 교환 횟수는 비슷했지만 추적 확산계수는 ac면 조건이 ab면 조건의 1.364배였다. |

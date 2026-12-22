@@ -1,6 +1,6 @@
 # 복합양극 미세구조
 
-전극 미세구조 · 공정 · 장 `dem-micro` · 논문 101편 · 읽기 카드 101편
+전극 미세구조 · 공정 · 장 `dem-micro` · 논문 104편 · 읽기 카드 104편
 
 > 공극률, 굴곡도, 이온 · 전자 경로의 연결성.
 
@@ -72,7 +72,7 @@ SE를 분리막 쪽에 더 두는 구배 설계는 같은 총량에서 방전 �
 4. Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`) — 펠릿값만 넣은 저항망이 어디까지 맞고 어디서 이온 전도도를 과대 예측하는지 보여, 계산을 실측에 견주는 기준이 된다.
 5. Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) — DEM 압밀 구조 위 저항망을 조성과 압력에 걸친 EIS 실측과 맞대어, 우리 σ_ionic 파이프라인의 독립 교차검증이 된다.
 
-## 이 장의 논문 (101편)
+## 이 장의 논문 (104편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -157,6 +157,7 @@ SE를 분리막 쪽에 더 두는 구배 설계는 같은 총량에서 방전 �
 | `wang2025_intertube_tunneling_contacts_cnt_fiber_conductivity` | Wang et al. 2025 | Statistical Analysis of Intertube Tunneling Contacts in the Macroscopic Electrical Conductivity of Carbon Nanotube Fibers | 정렬 CNT 섬유의 저항은 접합 갭이 주로 정하고, 일정 밀도에서 겹침을 늘리면 오히려 오를 수 있다. |
 | `adam2026_operando_neutron_radiography_thick_ssb_cathode_transport_model` | Adam et al. 2026 | Operando neutron radiography validates a parameter-free transport–kinetics model for thick solid-state battery cathodes | 이온과 전자의 이동 거리를 각 경로의 굴곡도로 가중하고 계면에 남은 리튬량을 반영한 모형이 충전 중 중앙 고갈을 재현했다. |
 | `bazzoun2026_dem_fem_rnm_ionic` | Bazzoun et al. 2026 | Integration of DEM-based microstructure generation with FEM and RNM simulations for evaluating ionic conductivity in composite cathodes of all-solid-state batteries | DEM으로 만든 Li₆PS₅Cl/NMC811 양극 구조에서 FEM과 RNM이 이온전도도의 조성, 압력 추세를 내고 EIS로 검증된다. |
+| `bazzoun2026_resonant_acoustic_mixing_se_coating_ionic_percolation_high_loading_cathode` | Bazzoun et al. 2026 | Engineering ionic percolation in high-loading ASSB cathodes through solid electrolyte coating on CAM via resonant acoustic mixing | NMC811이 85 wt%인 건식 양극에서 볼밀을 공진 음향 혼합으로 바꾸자 유효 이온 전도도는 높아졌지만 유효 전자 전도도는 낮아졌다. |
 | `chang2026_li_percolation_interfacial_resistance_cathode_diagnostic` | Chang et al. 2026 | Unraveling li-ion percolation and interfacial resistance in sulfide-based all-solid-state batteries: A quantitative diagnostic tool for cathode composite analysis | pristine EIS 외삽으로 정의한 R_per는 CAM 비율과 함께 커지고, 충전 중 계면 저항은 catholyte보다 CAM 종류가 좌우한다. |
 | `cronk2026_lis_positive_electrode_geometry_fem` | Cronk et al. 2026 | A highly utilized and practical lithium-sulfur positive electrode enabled in all-solid-state batteries | S 입경을 마이크론으로 맞추고 1-step 밀링으로 계면상을 만들면 LPSCl 기반 Li–S 전고체 양극의 이용률과 수명이 함께 오른다. |
 | `islam2026_microstructure_resolved_impedance_lpscl_symmetric_cell` | Islam, Katsube, Ji 2026 | Microstructure-Resolved Impedance Modeling of Solid-State Batteries | Li/Li₆PS₅Cl/Li 대칭셀 계산에서 기공과 SEI는 임피던스를 키웠고 입계 단독 효과는 거의 없었으나, 실험 검증은 없다. |
@@ -164,6 +165,7 @@ SE를 분리막 쪽에 더 두는 구배 설계는 같은 총량에서 방전 �
 | `kim2026_operando_neutron_thick_nmc811_interior_hotspot` | Kim et al. 2026 | Interior transport–degradation hotspots in high-loading NMC811 sulfide all-solid-state batteries revealed by operando neutron imaging | 후막 NMC811–LPSCl 양극에서 저전류 반응은 가운데 띠에 몰리고, 전류를 두 배로 올리면 SE 계면 쪽에 Li 결핍 띠가 생긴다. |
 | `lee2026_unveiling_ptfe_dry_electrode_digital_twin` | Lee et al. 2026 | Unveiling the Structural Advantages in PTFE‐Based Dry‐Processed Electrodes for Sulfide‐Based All‐Solid‐State Batteries via 3D Microstructure‐Resolved Analysis | 같은 LPSCl 부피에서 PTFE 0.2 wt%가 NCM 위 in situ 코팅과 고른 분산을 만들어 이온과 전자 전도도를 함께 높였다. |
 | `li2026_insitu_em_mwcnt_contact_transport` | Li et al. 2026 | Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy | 단일 MWCNT 교차 접합 저항은 한 쌍 안에서 2.2 × 10³에서 5.6 × 10⁴ Ω까지 흩어지고, 접촉해도 열린 회로가 생긴다. |
+| `li2026_ml_graph_microstructure_tpb_concurrent_channels_ssb_cathode_txm` | Li et al. 2026 | Machine Learning Enabled Graph Analysis of Particulate Composites: Application to Solid-State Battery Cathodes | 삼상 경계 유무를 함께 고려해도 이온·전자 통로가 모두 있는 입자에서는 니켈 흡수단 에너지의 분포 폭과 봉우리 간격이 작았다. |
 | `miss2026_insitu_conductivity_porosity_pressure_compaction` | Miß et al. 2026 | Experimental Setup for In Situ Determination of Conductivity–Porosity–Pressure Relationships during Compression of Solid Electrolytes and of Cathode Active Materials | 하중 아래 두께로 공극을 내면 ε 0.17–0.2보다 큰 쪽은 계면 접촉이, 작은 쪽은 공극이 전도도를 정한다. |
 | `miss2026_pressure_tortuosity_composite_cathode_coating` | Miß et al. 2026 | Pressure‐Dependent Electronic and Ionic Tortuosities During Fabrication of Composite Cathodes for All‐Solid‐State Batteries: Influence of Active Material Particle Morphology, Volume Fraction, and Coating | 첫 압밀 동안 복합 양극의 τ_eon은 압력으로 한 자릿수 떨어지고 τ_ion은 약하게 변하며, 형상 차이는 혼합이 만든 미세구조가 정한다. |
 | `nam2026_particle_packing_theory_assb_composite_electrode` | Nam et al. 2026 | Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory | AM 92 wt% 황화물 복합양극의 한계는 입자 목에 남는 기공이 SE 망을 끊는 데서 오고, 9 μm와 4 μm를 섞은 삼봉 조합이 이를 줄였다. |
@@ -174,6 +176,7 @@ SE를 분리막 쪽에 더 두는 구배 설계는 같은 총량에서 방전 �
 | `tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity` | Tarasevich · Eserkepov 2026 | Electrical conductivity of a random nanowire network: Comparison of two-dimensional and quasi-three-dimensional models | 0 폭 2D 망 모형은 도체당 접촉 수를 과대 계수해서, 접합 저항이 지배할 때 전도도의 밀도 의존을 이차로 부풀린다. |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Wang et al. 2026 | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes | 분리막 쪽 고기공, 집전체 쪽 저기공 경사가 5 C 용량을 높였고, 입자 크기 경사와 최적화는 시뮬레이션에만 있다. |
 | `xu2026_dem_cnt_polymer_composite_conductivity` | Xu et al. 2026 | The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite | CNT를 구 요소 사슬로 나눈 저항망 모형은 문턱 약 0.5 vol%를 낸다. 다만 접합 값은 검증하지 않은 문헌값이다. |
+| `yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16` | Yun et al. 2026 | Deciphering and Mitigating Kinetic Bottlenecks in Thick Cathodes for All‐Solid‐State Batteries Via Hybrid Catholyte Design | 이온 전도가 빠른 황화물로 내부를 채우고 할라이드로 활물질을 코팅해 200 µm 양극에서 1C 방전 용량 89.7 mAh g⁻¹을 얻었다. |
 | `zhang2026_polymer_electrolyte_modeling_perspective` | Zhang et al. 2026 | Modeling Approaches for Polymer-Based Electrolytes in Advanced Batteries: Bridging Processing, Structure, and Performance | 고분자계 전해질 모델을 네 축으로 분류하면 이온겔 연구는 분자, 기전, 비결합에 몰리고 메조 축척과 완전결합은 비어 있다. |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | Zhou et al. 2026 | Microstructure-resolved modeling of gyroid structural electrolytes: Mechanical and transport behavior | 공극률은 강성과 이온전도를 서로 반대로 바꾸고, 셀의 축 늘림은 한 방향의 둘을 함께 올리고 가로 방향에서는 함께 내린다. |
 | `vajja2027_image_based_tortuosity_bayesian_regression` | Vajja et al. 2027 | Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression | 외면 2D 영상을 더한 Bayesian 회귀도 다공도만 쓰는 1 매개 보정 Bruggeman보다 tortuosity를 잘 예측하지 못했다. |

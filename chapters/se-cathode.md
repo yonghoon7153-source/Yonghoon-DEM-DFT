@@ -1,6 +1,6 @@
 # 양극 계면과 코팅
 
-전해질 · 계면 · 장 `se-cathode` · 논문 45편 · 읽기 카드 43편
+전해질 · 계면 · 장 `se-cathode` · 논문 49편 · 읽기 카드 49편
 
 > 양극 활물질과 전해질 사이의 반응, 코팅 물질 선정, 고전압 구동.
 
@@ -72,7 +72,7 @@ MLIP 분자동역학은 같은 계면을 시간축으로 보았지만, 정적 �
 4. Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`) — LiNbO₃ 코팅 두께와 수명, 계면 저항을 황화물 풀셀에서 연결한 실험이고, 두께와 균일도가 묶이는 함정도 보여 준다.
 5. Clausnitzer et al. 2024 (`clausnitzer2024_degradation_mechanisms_cathode_llzo`) — 계면 막의 옴 저항과 Li 확산도를 갈라 코팅과 열화층에 공통으로 쓸 정량 문턱을 준다.
 
-## 이 장의 논문 (45편)
+## 이 장의 논문 (49편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -85,9 +85,10 @@ MLIP 분자동역학은 같은 계면을 시간축으로 보았지만, 정적 �
 | `calpa2019_small_li7p3s11_liquid_phase_composite_cathode` | Calpa et al. 2019 | Electrochemical performance of bulk-type all-solid-state batteries using small-sized Li7P3S11 solid electrolyte prepared by liquid phase as the ionic conductor in the composite cathode | 액상법 소립 Li₇P₃S₁₁은 펠릿 σ가 낮아도 NCM 사이로 고르게 퍼져 첫 방전이 높지만 계면 저항이 크다. |
 | `fitzhugh2019_ht_functionally_stable_interfaces_sulfide` | Fitzhugh et al. 2019 | A High‐Throughput Search for Functionally Stable Interfaces in Sulfide Solid‐State Lithium Ion Conductors | 67,062개 물질을 LSPS와 짝지어 계산하니 양극 범위에서는 황화물, 셀레늄화물, 아이오딘화물이 주로 통과했다 |
 | `nolan2019_chemistries_stable_high_energy_cathodes` | Nolan et al. 2019 | Solid-State Chemistries Stable with High-Energy Cathodes for Lithium-Ion Batteries | 리튬화와 탈리튬화 양쪽에서 E_d가 0인 고체는 드물다. 탈리튬 양극이 병목이고, 리튬 인산염과 리튬 삼원 불화물이 고전압 양극과 맞는다. |
-| `xiao2019_cathode_coating_screening` | Xiao et al. 2019 | Computational Screening of Cathode Coatings for Solid-State Batteries | (카드 없음) |
+| `xiao2019_cathode_coating_screening` | Xiao et al. 2019 | Computational Screening of Cathode Coatings for Solid-State Batteries | P–O 같은 강공유결합 골격을 가진 폴리음이온 산화물이 양극과 황화물 전해질 양쪽에 안정해 코팅 후보로 남는다. |
 | `okuno2020_sulfide_vs_oxide_electrolyte_cathode_interfaces` | Okuno et al. 2020 | Comparative Study on Sulfide and Oxide Electrolyte Interfaces with Cathodes in All-Solid-State Battery via First-Principles Calculations | 황화물 LPS 계면은 산화물 계면보다 Li가 쉽게 빠지는 자리가 많고, 원문은 그 원인을 가전자대 오프셋으로 설명한다. |
 | `barai2021_delamination_cathode_llzo_multiscale` | Barai et al. 2021 | Investigation of Delamination-Induced Performance Decay at the Cathode/LLZO Interface | 박리는 양극 SOC 변화에 따른 수축 하나로 생기고, 그 세기는 Li 부분몰부피와 전해질 영률이 정한다. |
+| `fitzhugh2021_sei_design_constrained_ensemble` | Fitzhugh et al. 2021 | Solid–electrolyte-interphase design in constrained ensemble for solid-state batteries | 유리 코팅의 조성을 바꾸면 같은 양극 전압에서도 더 약한 국소 구속으로 계면의 추가 분해를 막을 수 있다고 예측했다. |
 | `nisar2021_cathode_coating_review_critical_thickness` | Nisar et al. 2021 | Valuation of Surface Coatings in High-Energy Density Lithium-ion Battery Cathode Materials | 원문은 t = l²/D로 코팅이 10 nm 아래여야 한다고 권고한다. 검토 측은 그 권고가 자기 표에서 유도되지 않는다고 본다. |
 | `nolan2021_garnet_cathode_coating` | Nolan et al. 2021 | Computation-guided discovery of coating materials to stabilize the interface between lithium garnet solid electrolyte and high-energy cathodes for all-solid-state lithium batteries | LLZO와 NMC는 Li 화학퍼텐셜 불일치로 반응하며, 둘 모두와 안정한 코팅은 Li₂O–MOₓ 타이라인 근처에만 있다. |
 | `trevisanello2021_sc_pc_ncm_cracking_diffusion` | Trevisanello et al. 2021 | Polycrystalline and Single Crystalline NCM Cathode Materials—Quantifying Particle Cracking, Active Surface Area, and Lithium Diffusion | 다결정 NCM811의 겉보기 D̃_Li 상승은 균열로 액체가 침투해 표면적이 늘어난 결과이고, 본질 확산계수는 단결정과 같다. |
@@ -106,6 +107,7 @@ MLIP 분자동역학은 같은 계면을 시간축으로 보았지만, 정적 �
 | `lu2024_lowtemp_assb_li2zro3_interface` | Lu et al. 2024 | Superior Low-Temperature All-Solid-State Battery Enabled by High-Ionic-Conductivity and Low-Energy-Barrier Interface | −30 °C 성능은 양극 계면이 좌우하고, Li₃InCl₆로 계면을 고치면 율속이 전해질 입계로 넘어간다. |
 | `guo2025_kinetic_cathode_se_interface` | Guo 2025 | Kinetic analysis of cathode-solid electrolyte interface in all-solid-state batteries | 범용 MLIP 분자동역학은 충전 양극 계면에서 세 가지 운동학 기전을 보였지만, 임피던스와 반응속도는 재지 않았다. |
 | `kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb` | Kang et al. 2025 | High-voltage stability of sulfide-based all-solid-state batteries: benefit of the parasitic reaction | LPSCl 건식 코팅은 고전압 기생반응을 막지 않고 고르게 퍼뜨린다. 그 결과 NCM811의 SOC가 균일하게 낮아져 구조 붕괴가 늦춰진다. |
+| `karanth2025_pil_li_pil_ion_conductive_polymer_coated_nmc82_sulfide_assb` | Karanth et al. 2025 | Multifunctional ion-conductive polymer coatings for high-performance sulfide solid-state batteries with Ni-rich cathodes | 무코팅 양극보다 두 고분자 코팅 모두 용량 유지율이 높았지만, 형성 뒤 첫 방전 용량까지 큰 쪽은 리튬염을 넣은 코팅이었다. |
 | `kim2025_lto_pald_conformal_coating_nca` | Kim et al. 2025 | Effect of a conformal lithium titanate buffer layer deposited via powder atomic layer deposition on the performance of sulfide-based all-solid-state batteries | 분체 ALD로 입힌 비정질 LTO 막은 황화물 산화와 NCA 상전이를 함께 억제한다. 다만 두께가 늘면 초기 용량이 줄어든다. |
 | `qi2025_high_voltage_limits_halide_sulfide_assb` | Qi et al. 2025 | Deciphering and overcoming the high-voltage limitations of halide and sulfide-based all-solid-state lithium batteries | 4.5 V에서 LZC 셀은 장기 붕괴, LPSC 셀은 첫 사이클 손실이 크고, LZPO 코팅이 둘 다 개선하지만 DFT 해석은 약하다. |
 | `qian2025_lipo2f2_coating_stable_cei` | Qian et al. 2025 | Engineering Stable Decomposition Products on Cathode Surfaces to Enable High Voltage All‐Solid‐State Batteries | 분해산물이 안정한 LiPO₂F₂를 NCM85에 용액 코팅하면 LiF와 LiPₓOᵧF_z 계면층이 생겨 Li₆PS₅Cl 산화가 억제되고 수명이 는다. |
@@ -113,10 +115,12 @@ MLIP 분자동역학은 같은 계면을 시간축으로 보았지만, 정적 �
 | `choi2026_bzox_dry_zro2x_nmc_shell_coating` | Choi et al. 2026 | Dry‐Crafted Charge‐Conductive ZrO₂ − x Cathode Shell Coating for High‐Performance Sulfide‐Based Solid‐State Batteries | 건식 코팅한 black ZrO₂₋ₓ 셸은 NMC811의 전하 수송을 보존하면서 LPSCl 계면 부반응을 억제해 초기 CE를 69.6에서 77.5 %로 올렸다. |
 | `hu2026_interphase_adaptive_yb_chloride_se` | Hu et al. 2026 | Interphase-Adaptive Chloride Solid Electrolyte Enables High-Performance All-Solid-State Lithium Batteries | 약 4 nm 탄화수소층을 입힌 LYZC@CH를 쓰면 전해질 10 wt% 복합양극의 1 C 400회 유지율이 61.92 %에서 90.67 %로 오른다. |
 | `jang2026_halide_se_interfacial_stability_highv_na` | Jang et al. 2026 | Interfacial Stability and Design Strategies for Halide Solid Electrolytes in High‐Voltage All‐Solid‐State Sodium‐Ion Batteries | Na 할라이드 7종은 산화 창이 넓지만 양극과의 상호 분해 구동력이 작지 않고, NaB₃O₅ 같은 코팅이 그 구동력을 크게 낮춘다. |
+| `jeong2026_llzo_lco_lacoo3_secondary_phase_mlp_metadynamics_ssneb` | Jeong · Wan 2026 | Exploring Secondary Phase Formation at the Solid-Electrolyte/Cathode Interface from Machine-Learning-Accelerated Atomistic Simulations | 무질서한 La–Co–O가 LaCoO₃로 바뀌는 경로에서는 출발점에서 안장점까지 부피 증가가 작을수록 장벽이 낮은 경향이 나타났다. |
 | `kawaguchi2026_se_size_soc_dependent_cathode_resistance` | Kawaguchi et al. 2026 | Interface Engineering in Sulfide‐Based All‐Solid‐State Batteries: Insights from Resistance Analysis | LPSCl 복합양극에서 높은 SOC는 큰 SE가, 낮은 SOC는 작은 SE가 저항이 낮아 최적 입도는 SOC에 따라 다르다. |
-| `kim2026_hts_li3sc2po43_coating_midni_ncm` | Kim et al. 2026 | High-throughput discovery of Li3Sc2(PO4)3 as a protective coating for stabilizing mid-Ni NCM interfaces in all-solid-state batteries | (카드 없음) |
+| `kim2026_hts_li3sc2po43_coating_midni_ncm` | Kim et al. 2026 | High-throughput discovery of Li3Sc2(PO4)3 as a protective coating for stabilizing mid-Ni NCM interfaces in all-solid-state batteries | 17,230종 산화물을 걸러 Li₃Sc₂(PO₄)₃를 mid-Ni NCM 코팅으로 골랐고, 선택을 가른 것은 계면 열역학이 아니라 Li 전도도였다. |
 | `lee2026_lpscl_coating_thickness_ncm811` | Lee et al. 2026 | Balancing Ionic and Electronic Conductivities in All‐Solid‐State Batteries: The Effect of LPSCl Coating Thickness on Cathode Active Materials | NCM811에 입힌 LPSCl 껍질은 317 nm에서 유효 이온전도도가 가장 높았고, 유효 전자전도도는 두께가 늘수록 계속 줄었다. |
 | `lee2026_mechanical_halogen_argyrodite_drycoating` | Lee et al. 2026 | Beyond Electrochemistry: Tailoring Mechanical Properties of Halogen-Substituted Argyrodites for Conformal Dry Coating and Enhanced Battery Performance | 할로겐-rich argyrodite는 산화 안정성이 나쁜데도 기계 물성과 접착이 커서 NCM 건식 코팅이 잘 되고 셀 성능이 가장 좋다. |
+| `lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm` | Lee et al. 2026 | Polymer‐Modified Li₆PS₅Cl Solid Electrolyte for Stable High‐Voltage Operation of All‐Solid‐State Batteries | 전해질에 고분자 1 wt%를 입히자 Li 기준 4.5 V에서 둘째 회차 대비 100회 용량 유지율이 88.7 %에서 96.1 %로 높아졌다. |
 | `liu2026_ccto_colossal_dielectric_interlayer_dry_lpscl` | Liu et al. 2026 | Colossal-dielectric cathode interface engineering enables interfacial stability in dry-processed Li6PS5Cl solid-state batteries | CCTO를 섞은 얇은 이온겔 중간층이 끝없는 충전을 없애지만, 격리 효과 대부분은 CCTO 없는 겔로도 나온다. |
 | `ncube2026_ionic_interdiffusion_lco_lgps_multiscale` | Ncube et al. 2026 | Ionic interdiffusion at cathode\|solid-electrolyte interface: A machine learning–assisted multiscale investigation and mitigation strategies | LCO\|LGPS는 상온에서 Co·O가 넘어가 interphase를 만들고, LNTO는 이를 막지만 단단해서 계면 박리를 부른다. |
 | `park2026_ml_framework_stable_interfaces_assb` | Park et al. 2026 | Machine‐Learning Framework for Designing Stable Interfaces in All‐Solid‐State Lithium‐Ion Batteries | 황화물 SE와 산화물 양극은 그대로 붙이면 강하게 반응하고, O 중심 폴리음이온 코팅이 양쪽 반응을 함께 낮춘다. |

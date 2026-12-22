@@ -1,12 +1,12 @@
 # 우주 임무 · 시스템 요구
 
-우주배터리 · 장 `space-mission` · 논문 11편 · 읽기 카드 11편
+우주배터리 · 장 `space-mission` · 논문 12편 · 읽기 카드 12편
 
 > 우주 데이터센터 · 위성 · 달 · 심우주 임무가 전지에 요구하는 것과 열관리 · 질량 예산.
 
 ## 장 서문 — 일조가 긴 궤도를 골라도 배터리 요구는 남는다
 
-*읽기 카드 11편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01*
+*읽기 카드 11편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 궤도 데이터센터 구상들은 일조가 긴 궤도를 골라 일식에 대비할 배터리를 줄이려 한다. [근거: Feilden 2024 (`feilden2024_starcloud_train_ai_in_space`); Bargatin et al. 2025 (`bargatin2025_tether_2512_09044`); Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`)]
 
@@ -72,7 +72,7 @@ Thummala & Falco 2025와 van Berkel 2026의 분석에서 학습은 모두 지상
 4. Van Velson et al. 2024 (`ttu_ices_lunar_night`) — 달의 밤에 열을 지키는 열스위치를 진공에서 시험해 궤도 연산과 다른 달 임무의 열 문제를 보여 준다.
 5. Rajiv Thummala & Gregory Falco 2025 (`thummala2025_when_compute_2512_17054`) — 우리 배터리 설계에서 배터리가 감당할 연산 부하를 좁히는 데 쓸 작업 선택 절차를 제시한다.
 
-## 이 장의 논문 (11편)
+## 이 장의 논문 (12편)
 
 제 축의 장(주 장)은 그대로 두고 이 장에도 실은 논문이다. 우주 표지는 digest 의 `space:` 주석 그대로다.
 
@@ -80,6 +80,7 @@ Thummala & Falco 2025와 van Berkel 2026의 분석에서 학습은 모두 지상
 |---|---|---|---|---|---|
 | `ascend_horizon` |  | ASCEND 타당성 조사 (유럽 우주 데이터센터) — ASCEND 컨소시엄 (EU Horizon Europe) | 인접 분야와 기초 이론 (`se-adjacent`) | scenario=A,B · hyp=H6 · claim=V07 | 유럽의 우주 데이터센터 타당성 조사는 궤도에서 조립할 발전·방열 구조를 제시했지만 배터리 탑재 여부는 밝히지 않았다. |
 | `arcas2025_suncatcher` | Agüera y Arcas et al. 1946 | Toward a future space-based, highly scalable AI infrastructure system design | 인접 분야와 기초 이론 (`se-adjacent`) | scenario=A · hyp=H6 · claim=V06,V30 | 태양광 위성을 가까운 편대로 묶으면 상용 광송수신기로 링크당 ~10 Tbps의 연산망을 구성할 수 있다는 계산이다. |
+| `gao2023_gamma_radiation_li_metal_battery_component_degradation` | Gao et al. 2023 | Radiation effects on lithium metal batteries | 인접 분야와 기초 이론 (`se-adjacent`) | scenario= · hyp= · claim=V17 | 20 kGy의 감마선을 쬔 셀은 대조군보다 용량 유지율이 낮았고, 부품별 시험에서는 전해질만 조사한 셀의 감소폭이 가장 컸다. |
 | `peng2023_ebeam_charging_li_growth` | Peng et al. 2023 | Unraveling Li growth kinetics in solid electrolytes due to electron beam charging | 다른 전해질 계열 (`se-family`) | scenario= · hyp= · claim=V17 | 원문은 전자빔을 받은 가닛 표면이 국소적으로 양전하를 띠면서 모체 격자를 유지한 채 Li를 내놓는다고 해석했다. |
 | `feilden2024_starcloud_train_ai_in_space` | Feilden 2024 | Why we should train AI in space | 인접 분야와 기초 이론 (`se-adjacent`) | scenario=A · hyp= · claim=V30 | 햇빛이 거의 끊기지 않는 궤도에서 큰 배터리 없이 학습 전력을 대고, 연산에서 생긴 열은 방열판으로 내보낸다는 구상이다. |
 | `ttu_ices_lunar_night` | Van Velson et al. 2024 | Thermal Switch Development for Small Rover Lunar Night Survival | 인접 분야와 기초 이론 (`se-adjacent`) | scenario=D · hyp=H6 · claim=V28 | 벨로즈 간격을 넓힌 열진공 재시험에서 냉각판이 −150 °C 아래로 식어도 프레임과 벨로즈는 약 −15 °C에 머물렀다. |

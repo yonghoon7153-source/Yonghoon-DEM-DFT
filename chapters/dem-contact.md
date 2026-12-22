@@ -1,6 +1,6 @@
 # 접촉역학과 소성
 
-전극 미세구조 · 공정 · 장 `dem-contact` · 논문 83편 · 읽기 카드 83편
+전극 미세구조 · 공정 · 장 `dem-contact` · 논문 85편 · 읽기 카드 85편
 
 > 탄소성 접촉 모형, 점착, 분말 치밀화 이론.
 
@@ -70,7 +70,7 @@ Luding 2008, EEPA, Pasha et al. 2014처럼 강성비로 이력을 남기는 선�
 4. So et al. 2022 (`so2022_dem_contact_model_assb_compaction_sintering`) — 항복 캡과 실제 영률로 LPS 압밀을 실험에 맞춘 사례라 우리 강성 연화의 대안을 구체적으로 보여 준다.
 5. Lee et al. 2025 (`lee2025_heckel_argyrodite_powder_densification_nanoindentation`) — Li₆PS₅Cl 분말의 다이 압축 Heckel 곡선을 펀치 탄성 보정과 함께 주어 우리 계산과 견줄 실측 후보를 보여 준다.
 
-## 이 장의 논문 (83편)
+## 이 장의 논문 (85편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -106,7 +106,8 @@ Luding 2008, EEPA, Pasha et al. 2014처럼 강성비로 이력을 남기는 선�
 | `gonzalez2012_nonlocal_contact_confined_granular` | Gonzalez · Cuitiño 2012 | A nonlocal contact formulation for confined granular systems | 다른 접촉력이 만드는 원거리 변형을 접근량에 더한 무보정 탄성 법칙은 구속된 입상계에서 Hertz보다 큰 하중과 이른 2차 접촉을 예측한다. |
 | `wensrich2012_rolling_friction_shape_contact_eccentricity_dem` | Wensrich · Katterfeld 2012 | Rolling friction as a technique for modelling particle shape in DEM | 같은 등가 구름마찰을 준 구는 겹친 구 묶음보다 안식각이 최대 10° 높아, 모양에서 추정한 값의 절반쯤만 필요하다. |
 | `morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis` | Morrissey 2013 | Discrete Element Modelling of Iron Ore Pellets to Include the Effects of Moisture and Fines | 하중과 제하 강성의 비로 소성 겹침을 남기고 그 크기에 비례해 접착을 키운 EEPA가 철광석 미분의 유동 함수를 함수율마다 Δγ 하나로 맞춘다. |
-| `sakuda2013_sulfide_mechanical_property` | Sakuda et al. 2013 | Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery | 75Li₂S·25P₂S₅ 유리는 상온에서 350 MPa 넘게 누르면 상대밀도 90 %를 넘고, 탄성률은 24 GPa로 산화물보다 무르다. |
+| `sakuda2013_jcsj_li2s_p2s5_glass_youngs_modulus_ultrasonic_compression` | SAKUDA et al. 2013 | Evaluation of elastic modulus of Li₂S–P₂S₅ glassy solid electrolyte by ultrasonic sound velocity measurement and compression test | Li₂S–P₂S₅ 유리를 360 MPa로 눌러 만든 펠릿의 초음파 영률은 상온 가압 시 14–17 GPa, 열간 가압 시 18–25 GPa였다. |
+| `sakuda2013_sulfide_mechanical_property` | Sakuda et al. 2013 | Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery | 75Li₂S·25P₂S₅ 유리는 상온에서 360 MPa로 누르기만 해도 열간가압한 같은 유리에 가까운 이온전도도를 냈다. |
 | `boschpadros2014_dem_liggghts_msc_thesis` | Carles Bosch Padrós 2014 | Discrete element simulations with LIGGGHTS | LIGGGHTS의 Hertz/history 접촉식과 사용법을 정리했지만, 결과는 정량 검증이 없는 정성 데모에 그쳤다. |
 | `capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders` | Capece et al. 2014 | Prediction of porosity from particle scale interactions: Surface modification of fine cohesive powders | 표면 돌기를 고려해 계산한 입자쌍의 인력을 한 알의 무게로 나누면 코팅 분말의 압밀 전 기공률을 한 곡선으로 비교할 수 있다. |
 | `german2014_coordination_number_powder_densification` | German 2014 | Coordination number changes during powder densification | 문헌 113쌍을 맞춘 배위수 식 N_C = 2 + 11f²는 표준오차 1.0으로 측정 오차만큼 흩어지며, 앞선 식 아홉 개보다 작게 벗어난다. |
@@ -153,6 +154,7 @@ Luding 2008, EEPA, Pasha et al. 2014처럼 강성비로 이력을 남기는 선�
 | `zunker2024_mdr_contact_model_partI` | Zunker · Kamrin 2024 | A mechanically-derived contact model for adhesive elastic-perfectly plastic particles, Part I: Utilizing the method of dimensionality reduction | 차원축소법 위에서 소성을 1D 압자 형상의 연속 변화로 다루면 물성 다섯 개로 대변형 점착 탄소성 접촉을 예측한다. |
 | `lee2025_heckel_argyrodite_powder_densification_nanoindentation` | Lee et al. 2025 | Characterization of densification behavior and mechanical properties of solid electrolyte powders for all solid-state batteries | 펀치 탄성을 뺀 다이 압축 Heckel 곡선의 단계 II 기울기 K가 나노압입 H/E와 같은 소성 순위를 준다. |
 | `zunker2025_dem_large_deformation_compaction` | Zunker et al. 2025 | Experimentally validated DEM for large deformation powder compaction: Mechanically-derived contact model and screening of non-physical contacts | MDR 접촉모델을 다체로 확장한 LAMMPS DEM이 MPFEM과 정제 실험의 축응력, 반경응력, 잔류 반경응력을 재현했다. |
+| `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` | Palmer et al. 2026 | Conformal hetero-electrolyte interface between soft oxyhalides and garnet enables low-pressure lithium-reservoir-free solid-state batteries | 세 옥시할라이드 가운데 가장 무른 재료는 이온전도도가 가장 낮았지만 가넷과의 계면 저항도 가장 낮았다. |
 | `thompson2026_high_pressure_densification_lps_lpscl_xrd_tomography` | Thompson et al. 2026 | High Pressure Densification Investigation of Li₃PS₄ and Li₆PS₅Cl Solid Electrolytes using Combine X‐Ray Diffraction, X‐Ray Absorption Tomography and Ionic Measurement | LPSCl은 GPa 압력에서 두 단계로 치밀해지고, 감압 때 격자는 돌아오지만 선폭과 전도도 변화는 남는다. |
 | `tovar2026_cold_spray_cathode_composite_dem_plastic_elastic_bond` | Gallegos Tovar et al. 2026 | Cold spray deposition of cathode composites modeled via a DEM plastic–elastic bond framework | 결합구 DEM에서 NMC622 복합 입자가 붙느냐는 기판의 소성 흡수, 주로 항복응력이 정하고 실험과는 서열로만 맞는다. |
 | `var2026_sulfide_se_mechanical_properties_local_indentation_pellet` | Var et al. 2026 | The mechanical properties of solid sulfur electrolytes: a local approach for a multiscale design | 오일 보호 고속 나노압입으로 잰 Li₆PS₅Cl 입자 값을 넣으면 완전 소성 압밀식이 실제 압력을 약 3배 낮게 준다. |

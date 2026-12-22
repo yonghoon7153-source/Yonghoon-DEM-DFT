@@ -2,7 +2,7 @@
 
 *위성 간 기울기 교환이 군집 학습의 병목이 된다*
 
-- Kees van Berkel · *arXiv:2607.14172v1*, 2026 · doi:n/a (원문 미기재) · digest `vanberkel2026_interconnect_bottlenecks`
+- Kees van Berkel · arXiv:2607.14172v1, 2026 · doi:n/a (원문 미기재) · digest `vanberkel2026_interconnect_bottlenecks`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 위성 간 기울기 교환이 군집 학습의 병목이 된다

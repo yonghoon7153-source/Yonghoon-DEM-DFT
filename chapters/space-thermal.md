@@ -1,12 +1,12 @@
 # 극한 열환경 전지 거동
 
-우주배터리 · 장 `space-thermal` · 논문 17편 · 읽기 카드 17편
+우주배터리 · 장 `space-thermal` · 논문 18편 · 읽기 카드 18편
 
 > 저온 방치 뒤 회복, 열사이클, 고온 구동, 적층압, 열팽창 불일치 아래에서 전지가 어떻게 바뀌는가.
 
 ## 장 서문 — 극한 온도의 손실은 대개 계면과 접촉에서 생긴다
 
-*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-05*
+*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-05 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 극한 열환경에서 전고체전지가 어디서 성능을 잃는지 물은 연구들은 대체로 벌크 전해질보다 전극 계면과 접촉을 지목한다. 저온에서는 양극 계면, 음극 중간층, 리튬 금속 계면이 차례로 병목으로 드러났다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`); Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`); Hong et al. 2025 (`hong2025_assb_extreme_cold`)]
 
@@ -72,7 +72,7 @@
 4. Hong et al. 2025 (`hong2025_assb_extreme_cold`) — 전고체 셀의 −60 °C 작동 기준점과 그 증거가 닿는 범위를 보여 준다.
 5. Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`) — 고온 쪽 끝인 열폭주가 계면 분해물에서 시작한다는 반응 순서를 정리한다.
 
-## 이 장의 논문 (17편)
+## 이 장의 논문 (18편)
 
 제 축의 장(주 장)은 그대로 두고 이 장에도 실은 논문이다. 우주 표지는 digest 의 `space:` 주석 그대로다.
 
@@ -95,3 +95,4 @@
 | `kim2026_agc_anodeless_lowtemp_pouch` | Kim et al. 2026 | Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells | 음극 · 리튬 금속 계면 (`se-anode`) | scenario=C · hyp=H1,H5 · claim=V13 | 무음극 파우치에서 첫 충전만 45 °C로 해 은을 리튬과 합금화하면 이후 5 °C에서도 탄소층 손상 없이 리튬이 고르게 쌓인다. |
 | `wu2026_sulfide_assb_dual_stage_thermal_runaway` | Wu et al. 2026 | Electrochemical initiation and chemical reaction cascades in dual-stage thermal runaway in sulfide-based all-solid-state batteries | 전기화학 · 화학 안정성 (`se-stability`) | scenario=A,B,D · hyp=H3 · claim=V15 | 가열하면 충전 중 생긴 계면 분해물이 양극의 격자산소와 먼저 반응하고, 뒤이어 벌크 전해질과 양극이 고체 상태로 반응해 더 큰 열을 낸다. |
 | `yan2026_lif_libo2_si_anode_no_external_pressure` | Yan et al. 2026 | LiF/LiBO₂ -Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure | 음극 · 리튬 금속 계면 (`se-anode`) | scenario=A,B · hyp=H4,H5 · claim=V26 | LiF와 LiBO₂로 개질한 Si를 흑연과 섞은 황화물 전셀은 외압 장치 없이 작동했지만, 15 MPa에서 용량 유지율이 더 높았다. |
+| `lee2027_low_temperature_assb_review_se_cathode_anode_strategies` | Lee et al. 2027 | Low-Temperature All-Solid-State Batteries | 분야 지도와 리뷰 (`se-review`) | scenario=C,D,E · hyp= · claim=V11,V12,V27 | 영하에서는 느린 이온 이동에 부반응층의 저항과 접촉 손실이 겹치므로, 고체전해질의 전도도만 높여서는 충분하지 않다. |

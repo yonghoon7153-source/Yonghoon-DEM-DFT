@@ -1,11 +1,11 @@
 # Modulating Li⁺ and Polysulfide Solvation with Low‐Density Moderately Solvating Electrolytes for Lithium–Sulfur Batteries
 
-*메틸 tert-부틸 에테르를 섞자 셔틀 전류가 줄었다.*
+*메틸 tert-부틸 에테르를 섞자 셔틀 전류가 줄었다*
 
 - Lai et al. · Angew Chem Int Ed 65, e22940 (2026) · doi:10.1002/anie.202522940 · digest `lai2026_mtbe_moderately_solvating_ether_cosolvent_lis`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
-## 메틸 tert-부틸 에테르를 섞자 셔틀 전류가 줄었다.
+## 메틸 tert-부틸 에테르를 섞자 셔틀 전류가 줄었다
 
 > 메틸 tert-부틸 에테르(MtBE)를 섞자 전해질의 이온전도도는 낮아졌지만 리튬 회수 효율은 높아지고 셔틀 전류는 줄었다. (L59 · 409)
 

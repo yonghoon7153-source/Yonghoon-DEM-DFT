@@ -2,7 +2,7 @@
 
 *우주정거장 리튬이온 배터리의 초기 궤도 용량은 예측을 웃돌았다*
 
-- Bowens, Dalton, North & Balcer · *NASA Aerospace Battery Workshop*, 2017-11 · 발표 슬라이드 · digest `bowens2017_iss_liion_startup_cycling`
+- Bowens, Dalton, North & Balcer · NASA Aerospace Battery Workshop, 2017-11 · 발표 슬라이드 · digest `bowens2017_iss_liion_startup_cycling`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 우주정거장 리튬이온 배터리의 초기 궤도 용량은 예측을 웃돌았다

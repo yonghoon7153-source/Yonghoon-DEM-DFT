@@ -2,7 +2,7 @@
 
 *궤도 연산 모의에서 냉각 여유에 맞춰 일을 나누자 열 집중이 줄었다*
 
-- Chen et al. · *arXiv*:2606.26150v2, 2026 · SUSTech · Univ. Thessaly · digest `chen2026_hot_ai_cold_space_thermal_scheduling`
+- Chen et al. · arXiv:2606.26150v2, 2026 · SUSTech · Univ. Thessaly · digest `chen2026_hot_ai_cold_space_thermal_scheduling`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 궤도 연산 모의에서 냉각 여유에 맞춰 일을 나누자 열 집중이 줄었다

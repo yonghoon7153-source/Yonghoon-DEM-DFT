@@ -1,6 +1,6 @@
 # 스크리닝 · 기술자 · 머신러닝
 
-전해질 · 계면 · 장 `se-ml` · 논문 17편 · 읽기 카드 13편
+전해질 · 계면 · 장 `se-ml` · 논문 23편 · 읽기 카드 23편
 
 > 고속 계산 스크리닝, 기술자 설계, 능동학습과 대리모형.
 
@@ -72,24 +72,30 @@
 4. Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`) — 아지로다이트 구조 기술자를 AIMD로 검증하면서 조성 층위와 배열 층위의 차이를 드러낸다.
 5. Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`) — 능동학습 대리모형의 불확실도 논쟁과 랜덤 팔이 빠진 비교 설계의 한계를 한 번에 보여 준다.
 
-## 이 장의 논문 (17편)
+## 이 장의 논문 (23편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
 | `fujimura2013_ml_conductivity_origin` | Fujimura et al. 2013 | Accelerated Materials Design of Lithium Superionic Conductors Based on First‐Principles Calculations and Machine Learning Algorithms | 1600 K FPMD 확산계수, 전이온도 Tc, 부피를 실험 전도도 95점과 SVR로 묶어 γ-LISICON의 373 K 전도도 지도를 그렸다. |
-| `sendek2017_ml_screening_12k_conductors` | Sendek et al. 2017 | Holistic computational structure screening of more than 12 000 candidates for solid lithium-ion conductor materials | (카드 없음) |
+| `sendek2017_ml_screening_12k_conductors` | Sendek et al. 2017 | Holistic computational structure screening of more than 12 000 candidates for solid lithium-ion conductor materials | 전도도 분류만 적용하면 1,408종이 남았지만, 안정성과 절연성 조건까지 만족한 고체전해질 후보는 21종이었다. |
 | `kahle2020_ht_aimd_screening` | Kahle et al. 2020 | High-throughput computational screening for solid-state Li-ion conductors | 동결 격자 pinball 모형은 확산계수 값은 못 맞혔지만 순위는 맞혔고, FPMD 검증으로 신규 fast-ion conductor 다섯 종이 나왔다. |
 | `honrao2021_interpretable_ml_sse_anode_coatings` | Honrao et al. 2021 | Discovery of novel Li SSE and anode coatings using interpretable machine learning and high-throughput multi-property screening | softBV 장벽과 grand-potential 창으로 MP의 Li 화합물을 걸러 음극 코팅 26종을 뽑고, GB 회귀와 SHAP·PFI로 장벽을 좌우하는 특징을 짚었다. |
 | `kauwe2021_ml_materials_properties_dissertation_sparks` | Steven K. Kauwe 박사학위논문 2021 | Machine Learning of Materials Properties | ML은 DFT 데이터 밖의 상위 1% 물질을 분류로 상당 부분 찾아내지만, 처음 보는 원소와 도핑 앞에서는 약하다. |
 | `zhao2021_hecs_descriptors_argyrodite_activation_energy` | Zhao et al. 2021 | Machine learning prediction of activation energy in cubic Li-argyrodites with hierarchically encoding crystal structure-based (HECS) descriptors | BVSE 라벨 50개를 HECS 기술자 32개로 PLS 회귀하면 음이온 평균 반경이 Ea를 가장 잘 설명한다. |
+| `jun2022_argyrodite_ion_cage_size_descriptor` | Jun · Lee 2022 | Designing a descriptor for the computational screening of argyrodite-based solid-state superionic conductors: uniformity of ion-cage size | free anion 주위 Li 케이지 반지름의 표준편차가 작을수록 아지로다이트의 Li⁺ 전도도가 높다. |
 | `sjolin2023_accelerated_workflow_antiperovskite_sse` | Sjølin et al. 2023 | Accelerated Workflow for Antiperovskite‐based Solid State Electrolytes | 대리 NEB는 CI-NEB의 상위 후보 집합을 싸게 재현했다. 다만 1317 조성 스크리닝이 남긴 14종은 모두 이미 알려진 물질이었다. |
-| `ma2025_active_learning_electrolyte_solvent_screening_anodefree` | Ma et al. 2025 | Active learning accelerates electrolyte solvent screening for anode-free lithium metal batteries | (카드 없음) |
-| `aqib2026_multifidelity_active_learning_alloy_design` | Aqib et al. 2026 | A multi-fidelity active learning framework for accelerated alloy design | (카드 없음) |
+| `kim2025_csp_metastable_edge_sharing_sse` | Kim et al. 2025 | Machine Learning-Assisted Crystal Structure Prediction of Solid-State Electrolytes Reveals Superior Ionic Conductivity in Metastable Edge-Sharing Phases | MTP 기반 CSP로 찾은 황화물 네 조성에서 준안정 edge-sharing 상이 가장 안정한 corner-sharing 상보다 600 K Li 확산계수가 크다. |
+| `ma2025_active_learning_electrolyte_solvent_screening_anodefree` | Ma et al. 2025 | Active learning accelerates electrolyte solvent screening for anode-free lithium metal batteries | 가우스 과정 네 개를 합친 대리모델과 기대 개선 획득으로 일곱 라운드를 돌려 F5DEE와 비슷한 용량의 에테르 용매를 찾았다. |
+| `aqib2026_multifidelity_active_learning_alloy_design` | Aqib et al. 2026 | A multi-fidelity active learning framework for accelerated alloy design | 모형 예측을 섞은 탐색은 원자료를 덜 조회하고도 기준값만 쓴 탐색과 같은 인바 계열 조성을 찾았다. |
 | `basu2026_multifidelity_bandit_dopant_screening_funnel` | Basu 2026 | Accelerated Dopant Screening in Oxide Semiconductors via Multi-Fidelity Contextual Bandits and a Three-Tier DFT Validation Funnel | MF-OFUL은 DFT 호출 상당 부분을 대리모델로 대신했고, PBE+U와 이온완화 재채점은 PBE 단독의 정성적 오분류를 드러냈다. |
+| `guan2026_lips_ternary_dpgen_calypso_csp_superionic` | Guan et al. 2026 | Unlocking a ternary sulfide superionic conductor with liquid-like dynamics via machine learning interatomic potential enabled structure search and phase diagram construction | Li₇P₁S₆에서 빠른 확산과 함께 나타난 저주파 진동을 원문은 액체 같은 리튬 운동의 징후로 해석했다. |
 | `hu2026_foundation_model_surrogates_active_learning` | Hu, Dong, Feng, Hu & Hu 2026 | Foundation-Model Surrogates Enable Data-Efficient Active Learning for Materials Discovery | TabPFN을 대리모형으로 쓰면 최적점 탐색에 드는 추가 평가 수가 줄고, 원문은 그 원인을 정확도보다 불확실도 보정에서 찾는다. |
 | `jain2026_ml_pipelines_solid_state_electrolyte_design` | Jain et al. 2026 | Machine learning pipelines for the design of solid-state electrolytes | 원문은 SSE 발견의 ML 파이프라인을 네 단으로 정리했고, 검토 측은 깔때기의 성능 회계가 비어 있다고 본다. |
+| `jung2026_scalable_ai_dual_doped_lgps` | Jung et al. 2026 | Scalable AI-accelerated design of dual-doped LGPS electrolytes for next-generation solid-state batteries | ML 대리모형, DFT 전기화학 창, AIMD로 LGPS 이원도핑 후보를 네 종까지 좁혔지만 환원 한계는 모든 후보에서 같았다. |
 | `liu2026_ab_site_substitution_high_entropy_perovskite_al` | Liu 2026 | Substitutional Effects at A- and B-Sites in High-Entropy ABO₃ Perovskites: Insights from Machine Learning-Accelerated Simulations and Active Learning | LaCoO₃의 A자리와 B자리를 따로 5원 고엔트로피화해 MLIP 라벨과 BNN 능동학습으로 조성-물성 지도를 만들었지만, 상 존재 판정은 없다. |
 | `park2026_mattergen_fluoride_ion_electrolyte` | Park et al. 2026 | Generative Inverse Design of Solid-State Fluoride-Ion Electrolyte Candidates in Data-Sparse Chemical Space | Ehull만 조건으로 건 MatterGen과 다단 선별로 F⁻ 전해질 후보 Ni 불화물 다섯 종을 얻었으나 이온 수송은 확인하지 않았다. |
+| `peng2026_ht_ml_magus_phonon_screening_li2y8br9_li_conductor` | Peng et al. 2026 | High-Throughput Discovery of Lithium-Ion-Conducting Solid Electrolytes through Machine Learning-Accelerated Structure Prediction and Phonon Screening | SevenNet으로 고른 세 후보 중 Li₂Y₈Br₉만 800 K 제일원리 분자동역학에서도 골격을 유지하며 Li 확산을 보였다. |
 | `sun2026_ml_sulfur_additive_lnmo_graphite_bdtt` | Sun et al. 2026 | Screening “Cathode-Stable and Anode-Reactive” Sulfur-Based Additives for LiNi0.5Mn1.5O4\|\|Graphite Pouch Cells via a Machine Learning Approach | ML로 S=O가 HOMO를 낮춘다는 원리를 얻고 DFT로 BDTT를 골라 45 °C 파우치 유지율을 크게 올렸다고 보고하지만, 산화 쪽 검증은 없다. |
 | `thakur2026_ht_fast_li_conductors_first_principles` | Thakur et al. 2026 | Novel fast Li-ion conductors for solid-state electrolytes from first-principles | Li 함유 실험 DB 항목을 구조 규칙, 밴드갭, pinball MD, FPMD 순으로 걸러 아홉 종을 냈지만 대리모형 검증과 저온 점은 약하다. |
-| `tu2026_diffusion_descriptor_ml_li_sse_interface` | Tu et al. 2027 | A diffusion descriptor integrated machine learning approach toward the discovery of solid-state electrolytes for lithium metal batteries | (카드 없음) |
+| `therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark` | Therrien et al. 2026 | OBELiX: a curated dataset of crystal structures and experimentally measured ionic conductivities for lithium solid-state electrolytes | 원자 위치가 알려진 시험 항목에서도 조성·공간군·격자상수만 쓴 랜덤 포리스트가 그래프 신경망보다 실온 이온전도도를 더 잘 예측했다. |
+| `tu2026_diffusion_descriptor_ml_li_sse_interface` | Tu et al. 2027 | A diffusion descriptor integrated machine learning approach toward the discovery of solid-state electrolytes for lithium metal batteries | 전해질을 얼린 싼 계산값을 기술자로 넣으면 계면 형성에너지와 장벽을 높은 R²로 맞히지만, 그 R²는 랜덤 분할 위의 값이다. |

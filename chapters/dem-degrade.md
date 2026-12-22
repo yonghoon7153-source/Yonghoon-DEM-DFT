@@ -1,6 +1,6 @@
 # 화학-기계 열화와 계면
 
-전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 48편 · 읽기 카드 48편
+전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 53편 · 읽기 카드 53편
 
 > 균열, 박리, 응력에 따른 계면 저항 변화.
 
@@ -72,7 +72,7 @@ Li₆PS₅Cl의 영률과 파괴인성은 측정 스케일과 시편 밀도에 �
 4. Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`) — 전해질 종류에 따라 계면 반응과 이온수송 중 지배 인자가 바뀌는 대조를 보여 준다.
 5. Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`) — 입자 강도가 접촉 기하와 충전 상태에 따라 얼마나 변하는지와 강도 규약 문제를 함께 보여 준다.
 
-## 이 장의 논문 (48편)
+## 이 장의 논문 (53편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -96,6 +96,7 @@ Li₆PS₅Cl의 영률과 파괴인성은 측정 스케일과 시편 밀도에 �
 | `jung2023_single_crystal_ncm_morphology` | Jung et al. 2023 | Customizing the morphology and microstructure of single-crystalline Ni-rich layered cathode materials for all-solid-state batteries | 단결정 NCM은 입계와 내부 공극이 없어 ASSB에서 고율 용량과 사이클 수명이 다결정보다 높고 균열도 억제된다. |
 | `kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review` | Kalnaus et al. 2023 | Solid-state batteries: The critical role of mechanics | 전고체전지의 응력은 비탄성 변형으로 풀리지 못하면 파괴로 풀리므로, 탄성 변형 구배를 줄이고 파괴 없는 응력 해소 기전을 켜는 것이 설계 과제다. |
 | `kim2023_chemomech_failure_highstrain_anode` | Kang et al. 2023 | Chemo-mechanical failure of solid composite cathodes accelerated by high-strain anodes in all-solid-state batteries | Li-In 음극의 부피변화가 양극 안에 동적 접촉과 계면 불균일을 만들고, 그 결과 NCA 입계 균열과 용량 급락이 일어난다. |
+| `liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination` | Liu et al. 2023 | The effect of volume change and stack pressure on solid‐state battery cathodes | 30회 충전 용량 유지율은 팽창하는 Nb₂O₅가 2–50 MPa에서 96 %, 부피 변화가 거의 없는 Li₄Ti₅O₁₂가 0.1 MPa에서 100 %였다. |
 | `wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem` | Wheatcroft et al. 2023 | Fracture Testing of Lithium‐Ion Battery Cathode Secondary Particles in‐situ inside the Scanning Electron Microscope | 다결정 NMC811 2차입자는 입계를 따라 쪼개지고, 접촉이 날카로울수록, 사이클과 충전이 진행될수록 낮은 하중에서 깨진다. |
 | `yun2023_deciphering_degradation_halide_vs_sulfide` | Yun et al. 2023 | Deciphering the critical degradation factors of solid composite electrodes with halide electrolytes: Interfacial reaction versus ionic transport | 황화물 LPSCl 양극은 계면 interphase 때문에, 할라이드 LIC 양극은 가압 균열로 인한 이온수송 손실 때문에 열화한다. |
 | `zhang2023_pfib_multiscale_imaging_4d_thick_cathode` | Zhang et al. 2023 | Coupling of multiscale imaging analysis and computational modeling for understanding thick cathode degradation mechanisms | NMC811 후막에서 분리막 쪽 CEI가 두꺼워 두께방향 리튬화가 불균일해지고, 이것이 균열과 NMC와 CBD 사이 접촉 손실로 이어진다. |
@@ -115,8 +116,10 @@ Li₆PS₅Cl의 영률과 파괴인성은 측정 스케일과 시편 밀도에 �
 | `gandla2026_layered_cathode_degradation_diagnostics_review` | Gandla et al. 2026 | Decoding Multiscale Degradation of Layered Cathodes in All‐Solid‐State Lithium Batteries: An Advanced Diagnostics‐Driven Framework | 층상 양극 고체전지의 용량 감소는 균열이 만든 접촉 손실이 지배하며, 실용 압력과 하중에서 검증된 완화책은 아직 없다. |
 | `hong2026_sulfide_cathode_binder_digitaltwin` | Hong et al. 2026 | Unveiling degradation mechanisms of sulfide-based composite cathodes supported by digital-twin modeling: Dry binder versus wet binder | NBR은 활물질 계면을 넓게 덮어 Li⁺ 경로를 끊고 void와 LPSCl 분해를 키우며, PTFE는 좁게 모여 경로를 보존한다. |
 | `jun2026_ppma_econductive_binder_si_lowpressure_assb` | Jun et al. 2026 | Electron-conductive binder for silicon negative electrode enabling low-pressure all-solid-state batteries | 저압 Si 음극은 탈리튬화 때 전자 연결망이 끊겨 열화하고, 전도성 바인더 PPMA가 이를 막는다 |
+| `kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review` | Kang et al. 2026 | Intertwined nature of electrochemical reactions and mechanical instability in sulfide-based all-solid-state batteries | 황화물 ASSB의 계면 안정성은 화학 passivation과 기계 보강을 함께 다룰 때 얻어진다고 정리한 리뷰다. |
 | `lee2026_microcrack_tolerant_bilayer_cathode_chemomech_fastcharging` | Lee et al. 2026 | Model-informed design of microcrack-tolerant cathodes for fast-charging lithium-ion batteries | 3C 충전 응력과 균열은 분리막 쪽 큰 다결정 입자에 몰린다. 10 µm 소형 단결정 상층이 이를 낮춰 사이클 유지율을 높였다. |
-| `li2026_electrochemomechanical_coupling_asslmb_review` | Li et al. 2026 | Electro-Chemo-Mechanical Coupling in All-Solid-State Lithium Metal Batteries: From Stress Generation to Failure Mitigation | 전고체 리튬금속전지의 응력 출처, 전기화학 영향, 파괴 양식, 측정법, 완화 전략을 축척별로 묶은 총설이다. |
+| `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | Li et al. 2026 | Chemo-mechanical challenges in solid-state batteries: from atomistic origins to macroscopic failure | 접촉이 줄면 남은 접점에 전류가 몰리므로, 적층압은 크기뿐 아니라 하중이 몰리는 위치와 압력 이력까지 고려해 조절해야 한다. |
+| `li2026_electrochemomechanical_coupling_asslmb_review` | Li et al. 2026 | Electro-Chemo-Mechanical Coupling in All-Solid-State Lithium Metal Batteries: From Stress Generation to Failure Mitigation | 전고체 리튬금속전지에서는 고체전해질이 전극의 부피 변화를 구속하면서 응력이 생기고, 그 응력이 다시 계면 접촉과 반응을 바꾼다. |
 | `park2026_thiolene_sbr_binder_assb` | Park et al. 2026 | Multi‐Faceted Binder Enhancement via Slurry‐Applicable Thiol‐Ene Click Chemistry for Low‐Pressure‐Operable All‐Solid‐State Batteries | 0.3 MPa 작동에서 thiol-ene로 가교한 SBR 바인더가 접착 강화형보다 용량과 수명을 크게 개선했다. |
 | `rosner2026_sulfide_se_dry_film_electrochemical_stability` | Rosner et al. 2026 | Analysis of the Electrochemical Stability of Sulfide Solid Electrolyte Dry Films for Improved Dry‐Processed Solid‐State Batteries | 바인더 함량이 같은 Li₆PS₅Cl 분리막은 접기를 늘리자 인장강도가 높아진 대신 저전위에서 전자 누설과 리튬 소모가 커졌다. |
 | `sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile` | Sedlatschek et al. 2026 | Characterization of the grain boundary strength of polycrystalline NMC811 using in situ micro tensile tests | 다결정 NMC811 2차입자 안에서 깎은 미세인장 시편으로 입계 강도와 인장 영률을 처음 쟀고, 파괴는 입계를 따른 취성이었다. |
@@ -124,3 +127,5 @@ Li₆PS₅Cl의 영률과 파괴인성은 측정 스케일과 시편 밀도에 �
 | `tabakovic2026_mechanical_stress_eis_ica_drt_dfn` | Tabakovic 2026 | Impact of Mechanical Stress on Electrochemical Impedance Spectra and Incremental Capacity of the Lithium-Ion Battery | 응력 결합 DFN 시뮬레이션에서 정수압은 ICA 피크를 저전압 쪽으로 평행 이동시키고, EIS 변화의 부호를 SoC에 따라 바꾼다. |
 | `vanpeene2026_4d_nano_holotomography_dvc_graphite_silicon_chemomechanics` | Vanpeene et al. 2026 | Four-dimensional X-ray nano-holotomography reveals multiscale chemomechanics in composite graphite–silicon battery electrodes | 첫 화성 사이클에서 흑연–Si 음극은 두께 방향으로 크게 부푼다. 입자의 활성은 깊이보다 빠른 기공 경로와의 거리가 더 강하게 가른다. |
 | `wang2026_dryprocess_thick_cathode_failure_ncm94` | Wang et al. 2026 | Failure mechanisms of dry-processed thick cathodes in sulfide solid-state batteries: a mechanistic investigation | 건식 후막 양극의 열화는 입자 간 접촉이 아니라 양극 계면의 화학분해와 전하이동 저항 증가에서 온다. |
+| `hu2027_stochastic_gamma_random_field_czm_interface_decohesion_nmc811_lpscl_cathode_stress_degradation` | Hu et al. 2027 | A physics-based model explaining stress-induced degradation in composite cathode for all-solid-state batteries | NMC811 입자 둘레의 박리만 열화 원인으로 둔 모형이 계면 매개변수를 맞춘 두 반쪽 셀의 평균적인 방전 용량 감소를 재현했다. |
+| `kong2027_phase_field_multi_mechanism_chemomech_damage_nmc811_lpscl_cathode_viscoplastic_interface` | Kong et al. 2027 | Phase-field analysis of multi-mechanism chemo-mechanical damage in dry-processed sulfide solid-state battery cathodes | 첫 사이클 모의에서 정전압 충전 중에 자란 계면 균열은 방전 때 반응할 자리를 줄여 남은 계면의 전류 밀도와 분극을 높였다. |

@@ -2,7 +2,7 @@
 
 *황화물과 할라이드는 반대편에서 무너져 기능 분할이 필요하다*
 
-- Lin Li, …, Siwu Li\*, Chuang Yu\* · *Chemical Science* 2026, Accepted Manuscript · digest `li2026_na_sulfide_halide_interface_review`
+- Lin Li, …, Siwu Li*, Chuang Yu* · Chemical Science 2026, Accepted Manuscript · digest `li2026_na_sulfide_halide_interface_review`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 황화물과 할라이드는 반대편에서 무너져 기능 분할이 필요하다

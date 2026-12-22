@@ -1,11 +1,11 @@
 # Transition-metal interdiffusion and solid electrolyte poisoning in all-solid-state batteries revealed by cryo-TEM
 
-*양극의 전이금속이 계면층 너머 전해질에서도 검출된다.*
+*양극의 전이금속이 계면층 너머 전해질에서도 검출된다*
 
 - Zhang et al. · Chem. Commun 59, 4600-4603 (2023) · doi:10.1039/D3CC00516J · digest `zhang2023_cryotem_tm_interdiffusion_se_poisoning`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
-## 양극의 전이금속이 계면층 너머 전해질에서도 검출된다.
+## 양극의 전이금속이 계면층 너머 전해질에서도 검출된다
 
 > 방전용량이 대체로 유지됐지만 양극 입자에서 500 nm 넘게 떨어진 전해질에서는 Ni·Co·Mn이, 갈라진 양극 입계에서는 S가 검출됐다. (L13 · 40 · 79 …)
 

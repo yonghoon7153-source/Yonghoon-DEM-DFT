@@ -2,7 +2,7 @@
 
 *임무 조건에 따라 연산에 유리한 위치가 달라진다*
 
-- Rajiv Thummala & Gregory Falco · *arXiv*, 2025 · doi:n/a · digest `thummala2025_when_compute_2512_17054`
+- Rajiv Thummala & Gregory Falco · arXiv, 2025 · doi:n/a · digest `thummala2025_when_compute_2512_17054`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
 
 ## 임무 조건에 따라 연산에 유리한 위치가 달라진다

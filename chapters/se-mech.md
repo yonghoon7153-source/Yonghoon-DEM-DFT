@@ -1,12 +1,12 @@
 # 기계 · 열 물성과 막 공정
 
-전해질 · 계면 · 장 `se-mech` · 논문 17편 · 읽기 카드 17편
+전해질 · 계면 · 장 `se-mech` · 논문 18편 · 읽기 카드 18편
 
 > 탄성 상수, 압력에 따른 전도도, 열전도, 전해질 막 제조.
 
 ## 장 서문 — 황화물 전해질의 기계 물성 숫자는 모형과 측정 조건에 묶여 있다
 
-*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 29개 검증 통과 · 2026-12-07*
+*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 29개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 모인 논문들은 세 가지를 묻는다. 황화물 고체전해질이 얼마나 무르고 어떻게 부서지는지, 그리고 압력, 밀링, 바인더 같은 공정 조건이 전도도와 셀 수명을 어떻게 바꾸는지다. [근거: Deng et al. 2016 (`deng2016_elastic_superionic_electrolytes_dft`); Cronau et al. 2021 (`cronau2021_stack_pressure_ionic_conductivity`); Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`); Torii et al. 2025 (`torii2025_lpscl_mechanical_anisotropy_dft`); Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`)]
 
@@ -71,7 +71,7 @@ DFT 에너지로 파괴 에너지를 내는 방법들은 어떤 에너지를 넣
 4. Xie et al. 2024 (`xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`) — Li₆PS₅Cl의 벽개 에너지, 입계 분리 일, 인성 추정값을 한곳에 모아 준다.
 5. Jung et al. 2026 (`jung2026_sio2_cosubstitution_mechanical_argyrodite`) — 전해질 강성을 셀 수명과 미세구조 변화까지 이어 본 실험이다.
 
-## 이 장의 논문 (17편)
+## 이 장의 논문 (18편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -88,6 +88,7 @@ DFT 에너지로 파괴 에너지를 내는 방법들은 어떤 에너지를 넣
 | `sorensen2025_li_thiosilicate_glass_fracture_conductivity` | Sørensen et al. 2025 | Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes | 고전 MD에서 Li₂S가 늘면 망목이 끊겨 K_Ic는 내려가고 전도도는 오르지만, 둘의 관계는 조성을 따라 함께 움직이는 상관이다. |
 | `torii2025_lpscl_mechanical_anisotropy_dft` | Torii et al. 2025 | First-Principles Investigation of Mechanical Properties and Anisotropy of Argyrodite Li₆PS₅Cl Crystal Electrolytes | Li₆PS₅Cl은 인장에는 변형률 0.2까지 선형으로 버티지만 전단에는 변형률 0.007에서 Li₄Cl 형성과 함께 파괴된다. |
 | `cao2026_dual_binder_18um_sulfide_electrolyte_film` | Cao et al. 2026 | Dual‐Binder‐Enabled 18‐µm‐Thick High‐Conductivity Sulfide Electrolyte Film for High‐Energy‐Density All‐Solid‐State Batteries | PTFE 전구막에 LiTFSI-PMEMA를 접어 넣어 18 µm, 1.56 mS cm⁻¹ 막을 얻었지만, DFT 기반 수송 기전은 근거가 약하다. |
+| `cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse` | Cox et al. 2026 | Influence of pressure on structure, stability and ionic conductivity of lithium argyrodite solid electrolytes | 격자는 조성에 관계없이 비슷하게 수축했지만, 무질서 셀의 리튬 전도도가 낮아지는 폭은 Cl과 Br의 비율에 따라 달랐다. |
 | `jung2026_sio2_cosubstitution_mechanical_argyrodite` | Jung et al. 2026 | Enhancing the Mechanical Properties of Solid Electrolytes for Crack‐Resistant Cathodes in All‐Solid‐State Batteries | Li₆PS₅Cl에 Si와 O를 공치환해 탄성률을 올리자 NCM 복합 양극의 접촉 손실과 용량 감소가 줄었고, 대가로 이온전도도가 떨어졌다. |
 | `li2026_sulfide_composite_membrane_interlayer` | Li et al. 2026 | Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries | LPSCB에 PTFE 1 wt%를 섞은 30 µm 막과 TFPC로 만든 LiF 층을 묶어 Li 금속 전고체 셀의 단락 전류와 수명을 높였다. |
 | `yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal` | Yuan et al. 2026 | Stress homogenization enabled by a layered composite electrolyte for high-performance all-solid-state lithium metal batteries | 층상 SiO₂ 나노시트 막은 셀 압력 증가를 줄이고 셀 수명을 늘렸다. 그러나 응력 분포가 고르게 된다는 것은 측정으로 보이지 않았다. |
