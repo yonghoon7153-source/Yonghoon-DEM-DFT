@@ -31127,117 +31127,172 @@
   {
    "id": "HC-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 1ab887dc · stable patch-id 7d326b2eae7c · 반입 d55e219a7)",
    "opened_in": "docs/reviews/codex_review_w1hhc_20261222.md",
    "title": "등록은 유지의 30 % 부터라고 적고 도구는 10/33 부터 읽음 — 그 사이만으로 답이 바뀌는 합성 예 둘",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 1ab887dc · stable patch-id 7d326b2eae7c · 반입 d55e219a7)",
    "opened_in": "docs/reviews/codex_review_w1hhc_20261222.md",
    "title": "KNIFE_EDGE 표지는 보수적 상한이지 답이 바뀔 수 있다는 증명이 아님",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HC-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 1ab887dc · stable patch-id 7d326b2eae7c · 반입 d55e219a7)",
    "opened_in": "docs/reviews/codex_review_w1hhc_20261222.md",
    "title": "MOVES · THROUGHOUT 문장이 부호 있는 폭과 W1H 의 절대차 판정선을 가르지 않음",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HC-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 1ab887dc · stable patch-id 7d326b2eae7c · 반입 d55e219a7)",
    "opened_in": "docs/reviews/codex_review_w1hhc_20261222.md",
    "title": "JSON 의 수를 float 로 읽어 십진 자릿수와 정수 신원을 잃음",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HC-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 1ab887dc · stable patch-id 7d326b2eae7c · 반입 d55e219a7)",
    "opened_in": "docs/reviews/codex_review_w1hhc_20261222.md",
    "title": "회수 목록의 이름을 느슨하게 읽음 · 목록과 자료를 함께 바꾸면 알 수 없음",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HC-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 1ab887dc · stable patch-id 7d326b2eae7c · 반입 d55e219a7)",
    "opened_in": "docs/reviews/codex_review_w1hhc_20261222.md",
    "title": "결과 저장 실패가 고정 코드 밖의 예외",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HHCA-01",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HHCA-01",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 2efc3d2b · stable patch-id 272a37abd5d9 · 반입 c51bc1105 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1hhc_20261222.md",
    "title": "MOVES 의 주장과 후보 (모든 프레임의 평균) 가 조건보다 셈 — 초반만 낮고 뒤가 평평한 예 · 뒤에 한 번 바뀐 예",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HHCA-02",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HHCA-02",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 2efc3d2b · stable patch-id 272a37abd5d9 · 반입 c51bc1105 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1hhc_20261222.md",
    "title": "s202 두 영수증의 지문 출처가 고정되지 않았고 결과에 입력 지문이 없음",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HHCA-03",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HHCA-03",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 2efc3d2b · stable patch-id 272a37abd5d9 · 반입 c51bc1105 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1hhc_20261222.md",
    "title": "--out 이 깨진 심볼릭 링크 · 파일 아래 경로이면 처리되지 않은 예외",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HHCA-04",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HHCA-04",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 2efc3d2b · stable patch-id 272a37abd5d9 · 반입 c51bc1105 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1hhc_20261222.md",
    "title": "안 쓰는 칸의 1e400 · 24 자리 소수 · 음수 · 참거짓 걸음 · 비유한 세기가 통과",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   },
   {
    "id": "HHCA-05",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HHCA-05",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (W1HHC-1222 · 리뷰 핀 b7f6c3039 · ZIP 2efc3d2b · stable patch-id 272a37abd5d9 · 반입 c51bc1105 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_w1hhc_20261222.md",
    "title": "절 번호 오기 · 다섯 값 시험 입력 · 14c 26 % 기록의 무게 · §4 에 이미 본 것",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창"
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_w1hhc_20261222.md · 두 창 증거 재현 = 같은 출력 · 봉인 전 · 결과 전에 고침 (시험 17 · 네 Python) · 닫힘 확인 = 1저자 봉인 또는 두 창",
+   "claimed_fixed_sha": "adcf5aef0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_w1h_hold_check.py",
+    "docs/reviews/rebuttal_compare_w1hhc_20261222.md"
+   ]
   }
  ]
 }
