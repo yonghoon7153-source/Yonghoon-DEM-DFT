@@ -127,6 +127,12 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
   - MS-3 기록 쓰기 예외: 게시 상태가 정해진 뒤 S10 의 기록 쓰기 (STOP.json · 11_after_commit.json) 가 예외로 끝나면 (예: 디스크 가득) traceback 뒤
     stderr 한 줄 (11_after_commit.json 이 없거나 불완전할 수 있다 · 게시 상태 — rc 3 줄과 같은 네 꼴 `publish_text` · 예외) · rc 1. 다시 쓰지 않는다
     (E2 · R 에 새 파일 0 · 재시도 없음). IdentityLost 는 그대로 rc 3 (rc 3 줄의 글자는 그대로).
+- (v4 판 3 차 · 2026-12-21 · 주 세션 검토 MS-4 — 검토 발견 아님 · 요청 전 · Codex 지적 아님) 고친 것:
+  - MS-4 승인된 대상: 묶을 작업트리 · 가지를 계획에 글자로 고정한다 (`approved_target` = toplevel `/home/user/Yonghoon-DEM-DFT` · 가지 전체 이름 — 실행기
+    위치 (`repo`) 에서 끌어내지 않는다). precheck · S0 이 같이 쓰는 `checks` 가 git_target 이 읽은 toplevel · bound_branch 가 읽은 가지를 이것과 견주고,
+    다르면 (못 읽음도 다름) want / got 을 담은 문제 하나 → precheck rc 2 · run 은 S0 에서 rc 2 (만들기 0). 앞 판은 작업트리가 같은 커밋의 다른 가지
+    여도 그 가지를 묶어 게시했다 (CF-B1 의 최소 고침 = 승인된 작업트리 · 전체 가지 이름 · 바탕 HEAD 를 묶는다). 승인된 대상은 info 에 적고 identity
+    에는 넣지 않는다 (identity 는 읽은 값 · 승인된 대상은 계획 값). S10 은 그대로.
 """
 from __future__ import annotations
 
@@ -305,6 +311,8 @@ def production_plan() -> dict:
         "gate_checks": ["pins", "interpreter", "deb", "libc", "records", "installed", "unlisted", "seal"],   # S9d 대상 8 (G:369–370)
         "install_areas": {"science": "venv/lib/python3.11/site-packages", "test_tools": "pytest_t"},       # S9e (CE-B4) — R 기준 · RECORD 줄의 기준 폴더
         "environ": None,          # None = os.environ (시험에서만 바꾼다)
+        # v4 판 3 차 · MS-4 (주 세션 검토) — 승인된 작업트리 · 가지 전체 이름 (글자 고정 · repo 에서 끌어내지 않는다 · checks 가 읽은 값과 대조)
+        "approved_target": {"toplevel": "/home/user/Yonghoon-DEM-DFT", "branch": "refs/heads/claude/14-gate-code-review-9qkx05"},
     }
 
 
@@ -858,7 +866,8 @@ def bound_branch(run: "Run") -> tuple[str | None, str | None]:
 
 def checks(run: Run) -> tuple[dict, list, str]:
     """S0 와 precheck 가 같이 쓰는 읽기 전용 대조 — 만들거나 쓰지 않는다.
-    v4 판: 하네스 종료 시각 (CF-IF2) · git 의 실제 대상 (CF-B2) · 묶을 가지 · HEAD (CF-B1) 를 보고, identity 에 작업트리 · 가지 · HEAD 를 더한다."""
+    v4 판: 하네스 종료 시각 (CF-IF2) · git 의 실제 대상 (CF-B2) · 묶을 가지 · HEAD (CF-B1) 를 보고, identity 에 작업트리 · 가지 · HEAD 를 더한다.
+    v4 판 3 차 (MS-4): 읽은 작업트리 (toplevel) · 가지 = 계획의 approved_target 일 때만 (못 읽음도 다름) — 승인된 대상은 info 에 (identity 밖)."""
     plan, P, info = run.plan, [], {}
     t = time.monotonic()
     info["runner"] = {"sys_executable": sys.executable, "isolated": bool(sys.flags.isolated),
@@ -889,6 +898,11 @@ def checks(run: Run) -> tuple[dict, list, str]:
     branch, brp = bound_branch(run)                                                  # v4 · CF-B1 — 묶을 가지 (전체 이름)
     if brp:
         P.append(brp)
+    approved = plan.get("approved_target")                                           # v4 판 3 차 · MS-4 — 승인된 대상 (계획 값 · identity 밖)
+    seen = {"toplevel": (worktree or {}).get("toplevel"), "branch": branch}          # 읽은 대상 (못 읽음 = None)
+    info["approved_target"] = approved
+    if None in seen.values() or seen != approved:                                    # 못 읽음도 다름 (계획에 없거나 꼴이 틀려도 다름)
+        P.append({"묶을 작업트리 · 가지가 승인된 대상이 아니다 (계획 approved_target · MS-4 — 못 읽음도 다름)": {"want": approved, "got": seen}})
     ledger = need("show", f"HEAD:{plan['ledger_rel']}", what="show HEAD:원장") or ""
     blk, bp, raw = find_approval(ledger)
     P += bp
