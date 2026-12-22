@@ -1,0 +1,1 @@
+25 walks x 25 steps, seed 7: checks {'done or used up at the end': 36, 'live': 39, 'one': 218, 'refused with a cause': 150, 'starts': 94, 'verdict': 25} | broken 0

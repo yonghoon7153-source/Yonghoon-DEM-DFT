@@ -1,0 +1,27 @@
+Python NumPy Unicode 3.10.20 1.26.4 13.0.0
+A. only a peer run record changes, not its note
+before (2, 'RERUN_REFUSED reason=LAUNCH_JOB_NOT_OVER')
+after (2, 'RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN') peer ('TECH_TOOL', False, None, 'NEXT_ACTION_CLOSED_TECH_HOLD') same note True
+run 2 R7 receipt False
+runner before 2 env refusal True submitted 0
+runner after 2 submitted 0 same note True peer ('TECH_TOOL', False, None, 'NEXT_ACTION_CLOSED_TECH_HOLD')
+B. abrupt stop after mkdir and before STARTED
+empty False source ('TECH_RESOURCE', True, 2, None) (0, 'RERUN_ALLOWED attempt=2')
+bundle 0 BUNDLED_PARTIAL file=part.tgz class=partial_or_unverified arms=8/9 record_faults=0
+restored ('TECH_RESOURCE', True, 2, None) (0, 'RERUN_ALLOWED attempt=2') attempt_2 False
+empty True source ('TECH_TOOL', False, None, 'PIN_SEQUENCE_INTERLEAVED') (2, 'RERUN_REFUSED reason=PIN_SEQUENCE_INTERLEAVED')
+bundle 0 BUNDLED_PARTIAL file=part.tgz class=partial_or_unverified arms=8/9 record_faults=0
+restored ('TECH_TOOL', False, None, 'PIN_SEQUENCE_INTERLEAVED') (2, 'RERUN_REFUSED reason=PIN_SEQUENCE_INTERLEAVED') attempt_2 True
+source stand-in retry rc 2 verdict 3B0_R3_TECH_HOLD
+restored stand-in retry rc 2 verdict 3B0_R3_TECH_HOLD
+D. overlapping reruns, hold the first fake reply
+rc 0 2 submitted 1 same arm attempt [True]
+second job of the same attempt: copied by hand
+C. use both scripts, different processes. Interrupt outer reserve fsync after inner completes.
+errno None inner rc/verdict [0, '3B0_R3_PASS'] outer rc 0 receipt True note True end 3B0_R3_PASS (2, 'RERUN_REFUSED reason=NEXT_ACTION_None')
+errno 28 inner rc/verdict [0, '3B0_R3_PASS'] outer rc 0 receipt True note True end 3B0_R3_PASS (2, 'RERUN_REFUSED reason=NEXT_ACTION_None')
+E. malformed note only
+--evaluate-only 0
+--verify-out 2
+--rerun-check 2
+--bundle-partial 0

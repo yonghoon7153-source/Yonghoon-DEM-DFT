@@ -1,0 +1,54 @@
+=== [0] ENVIRONMENT & FINGERPRINTS ===
+python=3.14.6 numpy=2.5.5 unicode=16.0.0 mp_start_method=forkserver
+FILE scripts/coating_mpm_stage3b0_r3.py sha256=a7c5ce461c4e938e17b6e4e5b72b899225dcbbed59e1b45765000efa3431775b
+FILE docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh sha256=bcc72b4f45158d0f7d287fdefeda2e3582e500b4741d44fa873ff4444b6633ad md5=971266ba5057ba9f62e13858b4c7d582
+FILE docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt sha256=c0a1f1de2c3050aa3742b5792cbe9bbbdf8dcde48bec0698fc100dbe1cd7d01b
+FILE scripts/test_coating_mpm_stage3b0_r3.py sha256=ea46e9dbb76dfffb755a06843bc6113a93dd965c70808634d5b789603a079ccc
+FILE docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md sha256=e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+FILE docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md sha256=b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227
+FILE docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md sha256=6cd32b79291b7d0c3d48f9e05c38b4339a0d7c8725cc93eff4bf43919b46ba9a
+BLOCK_CHECK rc=0 out=CHECK_OK r3_block.txt md5=971266ba5057ba9f62e13858b4c7d582 pins=20
+FROZEN17_PLUS_V25 matched=18/18 bad=[]
+
+=== [1] Q1 CLOSURE CHECKS ===
+Q1_NINE_EDITS stopped=32/32
+Q1_P203_MODULE_CODE_NAMES locked_files=15 annotated_with_dunder=7 missing={}
+Q1_P301_NAME_FORM results={'ValueError': True, '_ok1': True, 'None': False, 'True': False, 'False': False, 'class': False, 'def': False, 'a\u200cb': False, 'a\u200db': False, 'a\u200bb': False, 'Value Error': False, '123': False}
+Q1_R3V27_P101_OPEN_END verdict=3B0_R3_PASS note=RUN_RECORD_ENDING_CUT_READ_FROM_THE_RECEIPT verify_rc=0 bundle_rc=0 bundle_tag=BUNDLED
+Q1_CA27_06_PIN_CLOSE verdict=3B0_R3_TECH_HOLD r1_reason=NEW_PIN_AFTER_CLOSED_HOLD bundle_rc=0
+Q1_CA27_07_SUMMARY auto_bundle_rc=0 has_written_again=True rewrite_rc=0 rewrite_out=SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1 old1_exists=True
+Q1_CA27_13_RUN_SMOKE_404=ValueError:run_smoke refuses the gate seed: it runs in its registered arms only honest_sets_has_control_assert=True
+
+=== [2] NEW P1 (R3V8A-P101): first_run_refusal HASH-CHECK BYPASS ===
+P101_2A_RUNNING_LAUNCH before_rc=2 before_out=RERUN_REFUSED -> after_rc=2 after_out="RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm's records are damaged or incomplete, so they allow nothing: ask the first author" faults=8 run_probs=['S3B0R3_C48_MU50_DT48H_S404:FIRST_RUN_NOT_ALLOWED'] eval=3B0_R3_TECH_HOLD
+P101_2B1_CLOSED_DELETE_RR before_rc=2 -> after_rc=2 after_out="RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm's records are damaged or incomplete, so they allow nothing: ask the first author" arm0_faults=['RECORD_MISSING_AFTER_WRITE:run_record.json'] run_probs=['S3B0R3_C48_MU50_DT48H_S404:FIRST_RUN_NOT_ALLOWED']
+P101_2B2_UNCLOSED_DELETE_RR before_rc=2 -> after_rc=2 after_out="RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm's records are damaged or incomplete, so they allow nothing: ask the first author" arm0_faults=[] run_probs=['S3B0R3_C48_MU50_DT48H_S404:FIRST_RUN_NOT_ALLOWED']
+P101_2C_E2E_RUNNER before_rc=2 -> after_rc=2 after_line="STOP evaluator refused the rerun: RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm's records are damaged or incomplete, so they allow nothing: ask the first author (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do" faults=16 sbatch_calls=0 run_probs=['S3B0R3_C48_MU50_DT48H_S404:FIRST_RUN_NOT_ALLOWED']
+P101_2D_HASH_ABSENT cli_rc=2 cli_out="RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm's records are damaged or incomplete, so they allow nothing: ask the first author" arm0_faults=['RECORD_HASH_ABSENT:arm_receipt.json', 'RECORD_HASH_ABSENT:run_record.json'] run_probs=['S3B0R3_C48_MU50_DT48H_S404:FIRST_RUN_NOT_ALLOWED']
+P101_2E_CORRUPT_OLD_PIN before_rc=2 -> after_rc=2 after_out="RERUN_REFUSED reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm's records are damaged or incomplete, so they allow nothing: ask the first author"
+P101_2F_UNEXPECTED_FOLDER_ONLY cli_rc=2 cli_out='RERUN_REFUSED reason=UNEXPECTED_ARM_FOLDER guide=the results folder also holds what is no arm of the registration: ask the first author' run_probs=['S3B0R3_C48_MU50_DT48H_S404:FIRST_RUN_NOT_ALLOWED']
+
+=== [3] NEW P1 (R3V8A-P102): attack_replay.sh (a4) forkserver s404 RISK ===
+P102_FORKSERVER_MOCK_DROP start_method=forkserver parent=MOCKED workers=['ORIGINAL', 'ORIGINAL']
+P102_STATIC attack_replay_runs_a4=True a4_rewrites_workers=False a4_uses_fake_arm=True driver_uses_default_pool=True test_v28_job_forces_w1=True
+
+=== [4] Q3 READING-PATH MATRIX (9-ARM 1-BYTE TAMPER) ===
+Q3_CLEAN_BASELINE=3B0_R3_PASS
+  evaluate-only:     verdict=3B0_R3_TECH_HOLD arm0=RECORD_HASH_MISMATCH:arm_receipt.json@attempt_1
+  verify-out:        rc=2 pass=False
+  rerun-check(arm0): rc=2 out=RERUN_REFUSED reason=NEXT_ACTION_CLOSED_TECH_HOLD
+  env-change-check:  rc=2 token=ENV_CHANGE_REFUSED
+  rewrite-summary:   rc=0 new_verdict=3B0_R3_TECH_HOLD
+  bundle-full:       rc=2 tag=STOP
+  bundle-partial:    rc=0 tag=BUNDLED_PARTIAL faults_tok=record_faults=1
+  run-guard(arm0):   probs=['S3B0R3_C18_MU50_DT36_S404:RERUN_NOT_ALLOWED']
+
+=== [5] NEW P2 / P3 FINDINGS ===
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/agy_coat3b0r3_tool_v28_evidence_20261222/verify_coat3b0r3_v28.py", line 587, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<tree>/docs/reviews/agy_coat3b0r3_tool_v28_evidence_20261222/verify_coat3b0r3_v28.py", line 508, in main
+    f"after_old_r1_class={ev_a['environment_change']['old_run'][arm0['arm_id']]['class']} "
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'old_run'

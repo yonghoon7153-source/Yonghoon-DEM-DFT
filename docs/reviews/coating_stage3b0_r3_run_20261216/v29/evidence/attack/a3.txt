@@ -1,0 +1,11 @@
+v2.8 1 status            (0, 'STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error= job=999123 arms_done=8/9 reruns=0 summary=no probe=none') {'999123': 'TIMEOUT'}
+v2.8 2 rerun             (0, 'SUBMITTED_RERUN job_id=999555 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)')
+v2.8 3 status, no sacct  (0, 'STATUS state=ACCOUNTING_QUERY_FAILED_RC_1 squeue_error= job=999123 arms_done=8/9 reruns=1 rerun_state=ACCOUNTING_QUERY_FAILED_RC_1 summary=no probe=none') {}
+v2.8 4 the job's --run   0 attempt=2 cells=18 seed=404 nu=1/2 steps=52660
+[DONE] S3B0R3_C18_MU50_DT36_S404 attempt=2 status=COMPLETE
+R3_RUN_DONE arms=1 attempt=2 receipts=1 workers_done=1
+v2.8   attempts on disk : ['attempt_1', 'attempt_1.record_hashes.json', 'attempt_2', 'attempt_2.record_hashes.json']
+v2.8 5 status, sacct ok  (0, 'STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error= job=999123 arms_done=9/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_TIMEOUT summary=yes probe=none') {'999123': 'TIMEOUT', '999555': 'TIMEOUT'}
+v2.8   evaluator says    (2, 'RERUN_REFUSED reason=NEXT_ACTION_None\n')
+v2.8 6 rerun again       (2, "STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do")
+v2.8   sbatch calls      1
