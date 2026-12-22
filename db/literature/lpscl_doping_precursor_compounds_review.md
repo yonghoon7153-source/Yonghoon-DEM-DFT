@@ -87,8 +87,11 @@ substitution**이 실제 도핑 메커니즘.
 
 ## 3. Type C — Aliovalent cation + halide co-substitution
 
-### 3.1 Al + Cl co-doped (Yu et al. *Nanomaterials* 2022)
+### 3.1 Al + Cl co-doped (Choi et al. *Nanomaterials* 2022)
 DOI: 10.3390/nano12244355
+
+> ✏️ 2026-12-22 고침: 제1저자는 **Yeong Jun Choi** 다 ('Yu' 는 이 논문이 인용한 다른 논문의 저자). 원문 판독 = `litdb/papers/choi2022_cl_al_codoping_li6ps5cl_argyrodite.md`.
+> 아래 'Al³⁺ at Li site' 는 이 논문이 잰 것이 아니라 **조성식의 가정**이다 — 정련 모형에 Al 이 없다 (그 카드 §4).
 
 - **Formula**: Li₆₋ₓ₋₃ᵧAlᵧPS₅₋ₓCl₁₊ₓ (0≤x≤0.7, 0≤y≤0.2)
 - **Optimal**: Li₅.₄Al₀.₁PS₄.₇Cl₁.₃ (x=0.3, y=0.1)
@@ -185,7 +188,7 @@ python3 substitute_compound.py --halide_rich Cl --excess 0.6 \
 python3 substitute_compound.py --compound2 "Al,Cl" --y_cation 0.1 --x_anion 0.3
 ```
 입력: cation+anion 비율 (independent).
-출력: Yu et al. 2022 형식 formula 자동 생성.
+출력: Choi et al. 2022 형식 formula 자동 생성.
 
 ### 7.4 Type D — 처리 안 함 (lattice 외부)
 LiBH₄ 같은 additive는 별도 surface model이 필요. doping screening 범위 밖.
@@ -196,7 +199,7 @@ LiBH₄ 같은 additive는 별도 surface model이 필요. doping screening 범�
 
 | 출처 | DOI | 핵심 |
 |------|-----|------|
-| Yu et al. *Nanomaterials* 12, 4355 (2022) | 10.3390/nano12244355 | Al-Cl co-doping σ 7.29 mS/cm |
+| Choi et al. *Nanomaterials* 12, 4355 (2022) | 10.3390/nano12244355 | Al-Cl co-doping σ 7.29 mS/cm |
 | Adeli et al. *Angew Chem* 58, 8681 (2019) | 10.1002/anie.201814222 | Halide-rich family Li6−xPS5−xCl1+x |
 | Kraft et al. *JACS* 139, 10909 (2017) | 10.1021/jacs.7b06327 | Li5.5PS4.5Cl1.5 9.4 mS/cm |
 | Zhao et al. *Solid State Ionics* 401, 116333 (2023) | 10.1016/j.ssi.2023.116333 | Liquid-phase O-doping |

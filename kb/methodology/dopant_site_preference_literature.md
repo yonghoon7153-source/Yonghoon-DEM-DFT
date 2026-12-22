@@ -36,10 +36,10 @@
 | Zn | +2 | 0.74 | Li_24g | cited | Zn²⁺→Li; Sundar 2025 ZnO coating |
 | Co | +2 | 0.745 | Li_24g | analogy | Co²⁺→Li (heuristic; CoS phase-separation risk) |
 | Mn | +2 | 0.83 | Li_24g | analogy | Mn²⁺→Li (heuristic; lattice sub. unconfirmed) |
-| Ca | +2 | 1.0 | Li_24g | cited | Li5.35Ca0.1PS4.5Cl1.55, 10.2 mS/cm (specific composition) |
+| Ca | +2 | 1.0 | Li_24g | cited | Li5.35Ca0.1PS4.5Cl1.55, 10.2 mS/cm (specific composition). Adeli 2021 refines Ca on Li **48h only, none on 24g** (neutron); `Li_24g` here is our starting-cell name for the Li site |
 | Sr | +2 | 1.18 | Li_24g | analogy | Sr²⁺→Li by Ca analogue (larger alkaline earth) |
 | Ba | +2 | 1.35 | Li_24g | cited | PMC 11106650 mechanochemical Li6-aBa_a/2PS5Cl (radius borderline) |
-| Al | +3 | 0.535 | Li_24g | cited | Li5.4Al0.1PS4.7Cl1.3 7.29mS/cm (PMC9783369, Li-site aliovalent) |
+| Al | +3 | 0.535 | Li_24g | cited | Li5.4Al0.1PS4.7Cl1.3 7.29mS/cm (Choi 2022, PMC9783369): Li site **assumed from the formula** (no Al in its refinement). Al refined on 48h + 24g in Li5.4Al0.2PS5Br (Zhang 2020; the 48h/24g split is not resolved) |
 | Cr | +3 | 0.615 | Li_24g | analogy | Cr³⁺→Li (heuristic; lattice sub. unconfirmed, may phase-separate) |
 | Ga | +3 | 0.62 | Li_24g | standard | Ga³⁺→Li aliovalent (group-13) |
 | Fe | +3 | 0.645 | Li_24g | analogy | Fe³⁺→Li (heuristic; FeS phase-separation risk) |

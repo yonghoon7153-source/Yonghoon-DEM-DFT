@@ -15,7 +15,7 @@
 | **O는 deep spectator·S_16e 자리** | Lee 2025(cited, S2405829725000790): O가 PS₄의 16e Wyckoff에 site-selective. |
 | **late-TM(Fe/Co/Ni/Mn) 회피** | 문헌: 3d-TM **격자치환 미확인 — FeS/CoS/NiS 상분리 위험**. 우리 "창 붕괴"에 더해 **상분리까지 = 이중으로 나쁨**. |
 | **O-doping 작동** | ACS AMI 2021(Pham, acsami.1c14573): **Li₆PS₄.₇₅ClO₀.₂₅ = 4.7 mS/cm > 무도핑 4.2**, x=0.25 최적. |
-| **co-doping 방법론** | Al-Cl(Yu 2022, 7.29mS/cm)·**ZrCl₄**(Bull.KCS 2025, P-site Zr+Cl halide 이중역할)·F+I dual-anion(JPCC 2023). |
+| **co-doping 방법론** | Al-Cl(Choi 2022, 7.29mS/cm)·**ZrCl₄**(Bull.KCS 2025, P-site Zr+Cl halide 이중역할)·F+I dual-anion(JPCC 2023). |
 
 ## 2. ★★ 결정적 reconciliation — 농도(x) 의존성
 
@@ -68,7 +68,7 @@
 |---|---|---|
 | Pham et al. ACS AMI 13, 51850 (2021) | 10.1021/acsami.1c14573 | O-doping LPSCl 최적 x=0.25, 4.7 mS/cm |
 | Zhao et al. SSI 401 (2023) | 10.1016/j.ssi.2023.116333 | 액상 O-doping 전기화학 안정성 |
-| Yu et al. Nanomaterials 12, 4355 (2022) | 10.3390/nano12244355 | Al-Cl co-doping 7.29 mS/cm |
+| Choi et al. Nanomaterials 12, 4355 (2022) *(12-22 저자 고침 — 'Yu' 아님)* | 10.3390/nano12244355 | Al-Cl co-doping 7.29 mS/cm |
 | Ko et al. Bull. Korean Chem. Soc. (2025) | 10.1002/bkcs.70185 | ZrCl₄ co-doping (P-site+halide 이중역할) |
 | **Sn-O dual-doped argyrodite** J. Energy Chem. | S2095495620307890 | **P-site Sn + O anion → σ·Li안정·dendrite** (우리 co-doping 선례) |
 | F-I dual-doped argyrodite, JPCC (2023) | 10.1021/acs.jpcc.3c00962 | dual-anion 도핑 선례 |

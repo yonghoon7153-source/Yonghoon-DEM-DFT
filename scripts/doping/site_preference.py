@@ -148,11 +148,13 @@ KNOWN_SUBSTITUTIONS = {
     'Ta': {'P_4b': ('analog', 'Ta5+→P5+ group-5 (Nb 5d analogue), isovalent (no Δq)')},
     # (Bi mostly +3/lone-pair, not a clean P5+ substituent — intentionally omitted)
     # ---- Li_24g (Li sublattice) ----
-    'Al': {'Li_24g': ('exp', 'MDPI Nanomaterials 12(24),4355 (2022) — Al3+→Li+, lattice '
-                      'CONTRACTION confirms Li site (P-site would expand; not seen)')},
+    'Al': {'Li_24g': ('exp', 'Choi 2022, Nanomaterials 12(24),4355 — Al3+→Li+ assumed from the formula '
+                      '(lattice contracts; no Al in the refinement). Al refined on 48h + 24g in '
+                      'Li5.4Al0.2PS5Br (Zhang 2020)')},
     'Ag': {'Li_24g': ('exp', 'Nature Comm 2025 silver-exsolution argyrodite')},
     'Na': {'Li_24g': ('exp', 'Na+→Li+ common')},
-    'Ca': {'Li_24g': ('exp', 'Li5.35Ca0.1PS4.5Cl1.55, 10.2 mS/cm')},
+    'Ca': {'Li_24g': ('exp', 'Li5.35Ca0.1PS4.5Cl1.55, 10.2 mS/cm (Adeli 2021 refines Ca on 48h only, '
+                      'none on 24g; Li_24g = our starting-cell name for the Li site)')},
     'Ba': {'Li_24g': ('exp', 'PMC 11106650 mechanochemical Li6-aBa_a/2PS5Cl')},
     'Mg': {'Li_24g': ('exp', 'PMC 9054619 multivalent-cation-doped LPSCl')},
     'Zn': {'Li_24g': ('exp', 'PMC 9054619 multivalent-cation-doped LPSCl')},

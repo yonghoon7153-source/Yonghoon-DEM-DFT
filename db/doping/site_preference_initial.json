@@ -250,7 +250,7 @@
         "compatibility_score": 0.575,
         "source": "literature",
         "evidence": "exp",
-        "reference": "Li5.35Ca0.1PS4.5Cl1.55, 10.2 mS/cm",
+        "reference": "Li5.35Ca0.1PS4.5Cl1.55, 10.2 mS/cm (Adeli 2021 refines Ca on 48h only, none on 24g; Li_24g = our starting-cell name for the Li site)",
         "compensation": "aliovalent_donor",
         "extra_defects": [
           "cation_vacancy",
@@ -386,7 +386,7 @@
         "compatibility_score": 0.55,
         "source": "literature",
         "evidence": "exp",
-        "reference": "MDPI Nanomaterials 12(24),4355 (2022) \u2014 Al3+\u2192Li+, lattice CONTRACTION confirms Li site (P-site would expand; not seen)",
+        "reference": "Choi 2022, Nanomaterials 12(24),4355 \u2014 Al3+\u2192Li+ assumed from the formula (lattice contracts; no Al in the refinement). Al refined on 48h + 24g in Li5.4Al0.2PS5Br (Zhang 2020)",
         "compensation": "aliovalent_donor",
         "extra_defects": [
           "cation_vacancy",
