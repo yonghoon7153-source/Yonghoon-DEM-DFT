@@ -2,7 +2,7 @@
  "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
  "physics_result": false,
  "problem": "v3_two_24c_pair-local_gap_wall-local_gap_unload",
- "engine_sha256": "26fdf50a69797b04ba6206bab6de337d69b80ddeee5628ae785b56786866a8ac",
+ "engine_sha256": "b7cfa761e9e390a87a244443136107369990fd910d985f0b4f21e22e4666b370",
  "inputs": {
   "e_gpa": 140.0,
   "nu": 0.25,
@@ -86,9 +86,10 @@
   "lid_floor_difference": 0.02237507440736884,
   "sideways_cells": 5.807941865893881e-05,
   "guide_takes_of_lid_work": -0.0027882052039037318,
+  "stopped": "",
   "sideways_cells_unload": 6.644592366970998e-05,
-  "guide_takes_of_lid_work_all": 0.0100752896149805,
-  "work_back": 0.979457858847459,
+  "guide_takes_of_lid_work_all": 0.010075283317237322,
+  "work_back": 0.9794578589325954,
   "lowest_lid_load": 0.0,
   "lid_load_at_end": 0.0,
   "opens_at_d_cells": -0.06298018605078504

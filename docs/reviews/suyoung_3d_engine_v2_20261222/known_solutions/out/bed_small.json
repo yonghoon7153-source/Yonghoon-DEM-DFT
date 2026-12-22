@@ -1,0 +1,112 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "bed_small",
+ "engine_sha256": "b303daff2bee7e05d7e9015a4df5c475b8b29700ddfdc7e1fe7fb2323aa204a4",
+ "inputs": {
+  "bed": {
+   "cells_per_d_se": 6,
+   "seed": 101,
+   "lx_um": 4.0,
+   "ly_um": 4.0,
+   "lz_um": 5.5,
+   "d_am_um": 2.0,
+   "n_am_target": 4
+  },
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "local_gap",
+  "state": "end of the hold"
+ },
+ "pass_line": "none (what the rule leaves behind in a bed)",
+ "passed": {},
+ "result": {
+  "AM-AM, 2 bodies": {
+   "pushing": 41,
+   "share_of_push": 0.0686,
+   "distance_cells_5_25_50_75_95_percent": [
+    -0.039,
+    -0.001,
+    0.015,
+    0.084,
+    0.194
+   ]
+  },
+  "AM-AM, 3 or more": {
+   "pushing": 3,
+   "share_of_push": 0.0006,
+   "distance_cells_5_25_50_75_95_percent": [
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16
+   ]
+  },
+  "AM-SE, 2 bodies": {
+   "pushing": 860,
+   "share_of_push": 0.2936,
+   "distance_cells_5_25_50_75_95_percent": [
+    -0.09,
+    -0.036,
+    -0.001,
+    0.061,
+    0.256
+   ]
+  },
+  "AM-SE, 3 or more": {
+   "pushing": 886,
+   "share_of_push": 0.3958,
+   "distance_cells_5_25_50_75_95_percent": [
+    -0.08,
+    -0.028,
+    0.057,
+    0.16,
+    0.298
+   ]
+  },
+  "SE-SE, 2 bodies": {
+   "pushing": 144,
+   "share_of_push": 0.0386,
+   "distance_cells_5_25_50_75_95_percent": [
+    -0.267,
+    -0.109,
+    0.048,
+    0.305,
+    0.467
+   ]
+  },
+  "SE-SE, 3 or more": {
+   "pushing": 616,
+   "share_of_push": 0.2028,
+   "distance_cells_5_25_50_75_95_percent": [
+    -0.221,
+    -0.062,
+    0.069,
+    0.232,
+    0.416
+   ]
+  },
+  "run": {
+   "status": "OK",
+   "schedule": {
+    "ended": "unload",
+    "reached_target": true,
+    "steps_load": 8020,
+    "steps_hold": 4951,
+    "steps_unload": 1194,
+    "max_load_steps": 29580,
+    "slow_from_step": 6200,
+    "detached": true,
+    "detach_step": 575,
+    "recontacts": 0
+   },
+   "steps": 14165,
+   "unsolved": 544,
+   "node_solves": 38553910,
+   "surface_points_lost": 0,
+   "slip_over_lid_work": 0.0041834471154310205,
+   "remainder_over_lid_work": 0.2793819273522521,
+   "code_sha256": "b303daff2bee7e05d7e9015a4df5c475b8b29700ddfdc7e1fe7fb2323aa204a4"
+  }
+ }
+}

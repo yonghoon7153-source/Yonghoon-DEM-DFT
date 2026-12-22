@@ -68,6 +68,11 @@ def rows(out):
             for w in dict.fromkeys(q.split()[0] for q in o):
                 put(f"V4 (extra) soft SE sphere, walls '{w}'", "12 against 24 cells 5 %", "largest change against 24 cells: " + ", ".join(f"{c} cells {100 * max(abs(q) for q in o[f'{w} {c}']):.1f} %" for c in (8, 12, 16)),
                     d["passed"][f"V4 {w}"])
+        elif k == "inside_share":
+            q, s = r["frame"], r["slices"]
+            put("Read-out: AM share of the vertical load inside the small bed, end of the hold", "engine and NumPy agree within 1e-4", f"off by {max(abs(x) for x in r['engine_over_numpy_minus_1'].values()):.0e}; pressure lid {q['p_lid_gpa']:.3f}, "
+                f"inside {q['p_inside_gpa']:.3f}, floor {q['p_floor_gpa']:.3f} GPa; AM share lid {q['am_share_lid']:.2f}, inside {q['am_share_inside']:.2f}, floor {q['am_share_floor']:.2f}; by height "
+                + " ".join(f"{x['am_share']:.2f}" for x in s), d["passed"]["inside_share"])
         elif k == "old_volume_loss":
             put("finding, old program: volume of yielding SE points", "none", f"ln det F {r['drift_per_yielding_step']:+.2e} per yielding step (spread {r['spread']:.0e}), points that never yielded "
                 f"{r['drift_of_points_that_never_yielded']:+.1e} in {d['inputs']['steps']} steps; {1e3 * r['believed_pressure_gpa_after_10000_yielding_steps']:.0f} MPa after 10,000 yielding steps", None)
