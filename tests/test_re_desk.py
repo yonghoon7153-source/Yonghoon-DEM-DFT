@@ -4031,37 +4031,58 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           const has4199Path = Boolean(emIdxRec.svg.querySelector('path[data-kb="4199999999"]'));
           if (recDongs !== 22 || !has4183Path || has4199Path || recGeoCalls < (keepManifest ? 3 : 2)) r5P101AMalformedSafe = false;
         }
-        // R15-P1-01: retryLoadReRegions 없이 분당구 직접 클릭 → loadRegionDetail 자동 색인 재로드 시에도 구 4199999999 SVG를 정품 4183000000으로 즉시 교체!
-        {
+        // R15-P1-01: retryLoadReRegions 없이 분당구/양평군 직접 클릭(즉시 + 지연 초기 지오 + 일시 503 해제·재복구) 시에도 구 4199999999 SVG 잔존 0건 및 정품 4183000000 교체 검증!
+        for (const mode of ["immediate", "delayedGeo", "transient503"]) {
           const altAuto = JSON.parse(JSON.stringify(geoMain));
           altAuto.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
           let autoIdxC = 0, autoGeoC = 0;
           const emAutoRec = runEnv({
             fetch: async (u) => {
               if (u.includes("/api/re/regions.json")) { autoIdxC++; return autoIdxC === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
-              if (u.includes("capital_re.json")) { autoGeoC++; return { ok: true, status: 200, json: async () => (autoGeoC === 1 ? altAuto : JSON.parse(JSON.stringify(geoMain))) }; }
+              if (u.includes("capital_re.json")) {
+                autoGeoC++;
+                if (autoGeoC === 1) {
+                  if (mode === "delayedGeo") await new Promise(r => setTimeout(r, 40));
+                  return { ok: true, status: 200, json: async () => altAuto };
+                }
+                if (mode === "transient503" && autoGeoC === 2) return { ok: false, status: 503 };
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
               return undefined;
             },
           });
-          await new Promise(r => setTimeout(r, 30));
-          await emAutoRec.win.openReRegionDrawer("4113500000", null, null, null);
+          await new Promise(r => setTimeout(r, mode === "delayedGeo" ? 5 : 30));
+          await emAutoRec.win.openReRegionDrawer(mode === "immediate" ? "4183000000" : "4113500000", null, null, null);
+          if (mode === "delayedGeo") await new Promise(r => setTimeout(r, 55));
+          if (mode === "transient503") {
+            const staleLeft = emAutoRec.svg.querySelectorAll("path.re-region-path").length;
+            const hasRetryUi = Boolean(emAutoRec.doc.getElementById("re-map-retry-btn"));
+            if (staleLeft !== 0 || !hasRetryUi || emAutoRec.win.__RE_STATE.geo !== null) r5P101AMalformedSafe = false;
+            await emAutoRec.win.openReRegionDrawer("4113500000", null, null, null);
+          }
           const aDongs = emAutoRec.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
           const a4183 = Boolean(emAutoRec.svg.querySelector('path[data-kb="4183000000"]'));
           const a4199 = Boolean(emAutoRec.svg.querySelector('path[data-kb="4199999999"]'));
-          if (autoIdxC !== 2 || autoGeoC !== 2 || aDongs !== 22 || !a4183 || a4199) r5P101AMalformedSafe = false;
+          const expectDongs = mode === "immediate" ? 12 : 22;
+          if (autoIdxC !== 2 || autoGeoC < (mode === "transient503" ? 3 : 2) || aDongs !== expectDongs || !a4183 || a4199) r5P101AMalformedSafe = false;
         }
 
-        // R14-P1-01 + R14-P2-01 + R15-P2-01: 정상 마운트 후 state.geo 인플레이스 변조 5종(ring·deleteName·extraCentroid·nullToString·Proxy length) + 강제 갱신 중 theme 예외 시 예외 누출 없이 변조 롤백 거부, 0경로 + 재시도 UI 표시 및 후속 복구!
-        for (const mutKind of ["ring", "deleteName", "extraCentroid", "nullToString", "proxyLength"]) {
-          let mutRbHits = 0, mutRbGeoC = 0, mutPrevRef = null;
+        // R14-P1-01 + R14-P2-01 + R15-P2-01: 정상 마운트 후 state.geo 인플레이스 변조 6종(ring·deleteName·extraCentroid·nullToString·Proxy regions.length·Proxy ring.length, 강제변환 0회!) + 강제 갱신 중 theme 예외 시 변조 롤백 거부, 0경로 + 재시도 UI 표시 및 후속 복구!
+        for (const mutKind of ["ring", "deleteName", "extraCentroid", "nullToString", "proxyLength", "proxyRingLength"]) {
+          let mutRbHits = 0, mutRbGeoC = 0, mutPrevRef = null, mutCoerceCount = 0;
           const emMutRb = runEnv({
             onWinAddListener: (t) => {
               if (t === "krx:themechange" && ++mutRbHits === 2) {
                 if (mutKind === "nullToString" && mutPrevRef) {
                   mutPrevRef.regions.find(r => r.kb_code === "4113500000").bbox[0] = { toString: null };
                 } else if (mutKind === "proxyLength" && mutPrevRef) {
-                  const lenObj = { toString() { return "67"; } };
+                  const lenObj = { toString() { mutCoerceCount++; return "67"; }, valueOf() { mutCoerceCount++; return 67; } };
                   mutPrevRef.regions = new Proxy(mutPrevRef.regions, { get(tg, k) { return k === "length" ? lenObj : tg[k]; } });
+                } else if (mutKind === "proxyRingLength" && mutPrevRef) {
+                  const bdR = mutPrevRef.regions.find(r => r.kb_code === "4113500000");
+                  const rLen = bdR.polys[0].length;
+                  const lenObj = { toString() { mutCoerceCount++; return String(rLen); }, valueOf() { mutCoerceCount++; return rLen; } };
+                  bdR.polys[0] = new Proxy(bdR.polys[0], { get(tg, k) { return k === "length" ? lenObj : tg[k]; } });
                 }
                 throw new Error("mutated rollback theme fault");
               }
@@ -4089,7 +4110,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           );
           await emMutRb.win.openReRegionDrawer("4113500000", null, null, null);
           const recOk = emMutRb.svg.querySelectorAll("path.re-region-path").length === 67 && !emMutRb.doc.getElementById("re-map-retry-btn");
-          if (!midClean || !recOk) r5P101AMalformedSafe = false;
+          if (!midClean || !recOk || mutCoerceCount !== 0) r5P101AMalformedSafe = false;
         }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!

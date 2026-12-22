@@ -1741,12 +1741,13 @@
       return d <= eps;
     };
     const orient = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const bboxPad = touchEps * 1.01;
     const segsTouchOrCross = (s1, s2) => {
       if (
-        s2.minX > s1.maxX + touchEps ||
-        s1.minX > s2.maxX + touchEps ||
-        s2.minY > s1.maxY + touchEps ||
-        s1.minY > s2.maxY + touchEps
+        s2.minX > s1.maxX + bboxPad ||
+        s1.minX > s2.maxX + bboxPad ||
+        s2.minY > s1.maxY + bboxPad ||
+        s1.minY > s2.maxY + bboxPad
       ) {
         return false;
       }
@@ -1956,8 +1957,8 @@
           }
         }
         if (isMajor && dx > 0) {
-          events.push({ x: lx - touchEps, type: -1, y: ly, idx: i });
-          events.push({ x: rx + touchEps, type: 5, y: ry, idx: i });
+          events.push({ x: lx - bboxPad, type: -1, y: ly, idx: i });
+          events.push({ x: rx + bboxPad, type: 5, y: ry, idx: i });
         }
         events.push({ x: ax, type: 1, y: ay, idx: i });
       }
@@ -2042,14 +2043,14 @@
           }
         } else if (ev.type === 2) {
           const ds = dirSegs[ev.idx];
-          let cur = crossTree.lowerBound((s) => yAt(s, sweepX) >= ds.minY - touchEps);
+          let cur = crossTree.lowerBound((s) => yAt(s, sweepX) >= ds.minY - bboxPad);
           if (cur) {
             const bef = crossTree.prevNode(cur);
             if (bef && !isAdj(ds.idx, bef.val.idx) && segsTouchOrCross(ds.orig, bef.val.orig)) return true;
           }
           while (cur) {
             if (!isAdj(ds.idx, cur.val.idx) && segsTouchOrCross(ds.orig, cur.val.orig)) return true;
-            if (yAt(cur.val, sweepX) > ds.maxY + touchEps) break;
+            if (yAt(cur.val, sweepX) > ds.maxY + bboxPad) break;
             cur = crossTree.nextNode(cur);
           }
         } else if (ev.type === 4) {
@@ -2368,7 +2369,14 @@
     }
   }
 
-  // R12-P2-01 + R13-P1-02 + R14-P1-01/P2-01: 전필드 원시타입 엄격 이중 해시 체크섬(예외 0건 전함수) + 실시간 regionsList/expectPrevGeo 검증!
+  // R12-P2-01 + R13-P1-02 + R14-P1-01/P2-01 + R15-P2-01: 전필드·배열길이 원시정수 엄격 검증 + 이중 해시 체크섬(예외·강제변환 0건)!
+  function readStrictArrayLen(arr, exactLen) {
+    if (!Array.isArray(arr)) return -1;
+    const len = arr.length;
+    if (typeof len !== "number" || !Number.isSafeInteger(len) || len < 0) return -1;
+    if (exactLen !== undefined && len !== exactLen) return -1;
+    return len;
+  }
   let validatedGeoEntries = [];
   function clearValidatedGeoEntries() {
     validatedGeoEntries = [];
@@ -2397,13 +2405,7 @@
         mixStr("S:" + v);
         return true;
       };
-      const readLen = (arr, exactLen) => {
-        if (!Array.isArray(arr)) return -1;
-        const len = arr.length;
-        if (typeof len !== "number" || !Number.isSafeInteger(len) || len < 0) return -1;
-        if (exactLen !== undefined && len !== exactLen) return -1;
-        return len;
-      };
+      const readLen = readStrictArrayLen;
       const mixPts = (arr) => {
         const n = readLen(arr);
         if (n < 0) return false;
@@ -2524,9 +2526,10 @@
   }
   function rememberValidatedGeo(d) {
     const fp = computeGeoFingerprint(d);
-    if (!fp || !Array.isArray(d.regions)) return;
+    const regLen = readStrictArrayLen(d && d.regions, 67);
+    if (!fp || regLen < 0) return;
     const kbSet = new Set();
-    for (let i = 0; i < d.regions.length; i++) {
+    for (let i = 0; i < regLen; i++) {
       if (d.regions[i] && typeof d.regions[i].kb_code === "string") kbSet.add(d.regions[i].kb_code);
     }
     validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
@@ -2541,8 +2544,10 @@
         const curFp = computeGeoFingerprint(d);
         if (curFp && curFp === hit.fp) {
           if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
-            if (!Array.isArray(d.regions) || d.regions.length !== expectPrevGeo.regions.length) return false;
-            for (let i = 0; i < expectPrevGeo.regions.length; i++) {
+            const prevLen = readStrictArrayLen(expectPrevGeo.regions);
+            const curLen = readStrictArrayLen(d.regions);
+            if (prevLen < 0 || curLen !== prevLen) return false;
+            for (let i = 0; i < prevLen; i++) {
               const pk = expectPrevGeo.regions[i] && expectPrevGeo.regions[i].kb_code;
               if (!hit.kbSet.has(pk)) return false;
             }
@@ -2567,13 +2572,12 @@
   function isValidCapitalGeo(d, expectPrevGeo) {
     if (!d || typeof d !== "object" || Array.isArray(d)) return false;
     const isNum = (v) => typeof v === "number" && Number.isFinite(v);
-    const isPt = (pt) => Array.isArray(pt) && pt.length >= 2 && isNum(pt[0]) && isNum(pt[1]);
+    const isPt = (pt) => readStrictArrayLen(pt) >= 2 && isNum(pt[0]) && isNum(pt[1]);
     const isKrLon = (x) => isNum(x) && x >= 124 && x <= 132;
     const isKrLat = (y) => isNum(y) && y >= 33 && y <= 40;
     const isKrPt = (pt) => isPt(pt) && isKrLon(pt[0]) && isKrLat(pt[1]);
     const isValidKrBbox = (b) =>
-      Array.isArray(b) &&
-      b.length === 4 &&
+      readStrictArrayLen(b, 4) === 4 &&
       isKrLon(b[0]) &&
       isKrLat(b[1]) &&
       isKrLon(b[2]) &&
@@ -2593,12 +2597,13 @@
     if (meta.dong_manifest !== undefined && (!meta.dong_manifest || typeof meta.dong_manifest !== "object" || Array.isArray(meta.dong_manifest))) {
       return false;
     }
-    if (!Array.isArray(d.regions) || d.regions.length !== 67) return false;
+    const regLen = readStrictArrayLen(d.regions, 67);
+    if (regLen !== 67) return false;
     const seenKb = new Set();
     const seenRegionGeoms = [];
     let seoulCnt = 0;
     let ggCnt = 0;
-    for (let i = 0; i < d.regions.length; i++) {
+    for (let i = 0; i < regLen; i++) {
       const r = d.regions[i];
       if (!r || typeof r !== "object" || Array.isArray(r)) return false;
       if (typeof r.kb_code !== "string" || !/^(11|41)\d{8}$/.test(r.kb_code)) return false;
@@ -2612,7 +2617,7 @@
         if (r.sido !== "경기") return false;
         ggCnt += 1;
       }
-      if (!Array.isArray(r.centroid) || r.centroid.length !== 2 || !isKrPt(r.centroid)) return false;
+      if (readStrictArrayLen(r.centroid, 2) !== 2 || !isKrPt(r.centroid)) return false;
       if (!isValidKrBbox(r.bbox)) return false;
       if (
         r.bbox[0] < ba[0] - BBOX_TOL ||
@@ -2639,20 +2644,22 @@
       ) {
         return false;
       }
-      if (!Array.isArray(r.polys) || !r.polys.length) return false;
+      const polyLen = readStrictArrayLen(r.polys);
+      if (polyLen <= 0) return false;
       let pMinLon = 1e9, pMinLat = 1e9, pMaxLon = -1e9, pMaxLat = -1e9;
       const normRings = [];
-      for (let ri = 0; ri < r.polys.length; ri++) {
+      for (let ri = 0; ri < polyLen; ri++) {
         const ring = r.polys[ri];
-        if (!Array.isArray(ring) || ring.length < 4) return false;
-        if (!isKrPt(ring[0]) || !isKrPt(ring[ring.length - 1])) return false;
+        const ringLen = readStrictArrayLen(ring);
+        if (ringLen < 4) return false;
+        if (!isKrPt(ring[0]) || !isKrPt(ring[ringLen - 1])) return false;
         const x0 = ring[0][0], y0 = ring[0][1];
-        if (x0 !== ring[ring.length - 1][0] || y0 !== ring[ring.length - 1][1]) return false;
+        if (x0 !== ring[ringLen - 1][0] || y0 !== ring[ringLen - 1][1]) return false;
         let area2 = 0;
-        for (let pi = 0; pi < ring.length; pi++) {
+        for (let pi = 0; pi < ringLen; pi++) {
           const pt = ring[pi];
           if (!isKrPt(pt)) return false;
-          if (pi < ring.length - 1) {
+          if (pi < ringLen - 1) {
             const nxtEdge = ring[pi + 1];
             if (!isKrPt(nxtEdge) || Math.hypot(pt[0] - nxtEdge[0], pt[1] - nxtEdge[1]) <= 1e-9) return false;
           }
@@ -2660,7 +2667,7 @@
           if (pt[0] > pMaxLon) pMaxLon = pt[0];
           if (pt[1] < pMinLat) pMinLat = pt[1];
           if (pt[1] > pMaxLat) pMaxLat = pt[1];
-          const nxt = ring[(pi + 1) % ring.length];
+          const nxt = ring[(pi + 1) % ringLen];
           if (isPt(nxt)) {
             area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
           }
@@ -2690,8 +2697,9 @@
     }
     if (seoulCnt !== 25 || ggCnt !== 42) return false;
     if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
-      if (d.regions.length !== expectPrevGeo.regions.length) return false;
-      for (let i = 0; i < expectPrevGeo.regions.length; i++) {
+      const prevRegLen = readStrictArrayLen(expectPrevGeo.regions);
+      if (prevRegLen !== regLen) return false;
+      for (let i = 0; i < prevRegLen; i++) {
         if (!seenKb.has(expectPrevGeo.regions[i].kb_code)) return false;
       }
     }
@@ -2702,35 +2710,47 @@
       }
     }
     if (d.rivers !== undefined) {
-      if (!Array.isArray(d.rivers)) return false;
+      const rvLen = readStrictArrayLen(d.rivers);
+      if (rvLen < 0) return false;
       const seenRiverIds = new Set();
-      for (let i = 0; i < d.rivers.length; i++) {
+      for (let i = 0; i < rvLen; i++) {
         const rv = d.rivers[i];
         if (!rv || typeof rv !== "object" || typeof rv.id !== "string" || !rv.id.trim()) return false;
         if (seenRiverIds.has(rv.id)) return false;
         seenRiverIds.add(rv.id);
-        if (!Array.isArray(rv.coords) || rv.coords.length < 2 || rv.coords.some((c) => !isKrPt(c))) return false;
+        const cLen = readStrictArrayLen(rv.coords);
+        if (cLen < 2) return false;
+        for (let ci = 0; ci < cLen; ci++) {
+          if (!isKrPt(rv.coords[ci])) return false;
+        }
       }
     }
     if (d.clip_seams !== undefined) {
-      if (!Array.isArray(d.clip_seams)) return false;
-      for (let i = 0; i < d.clip_seams.length; i++) {
+      const csLen = readStrictArrayLen(d.clip_seams);
+      if (csLen < 0) return false;
+      for (let i = 0; i < csLen; i++) {
         const cs = d.clip_seams[i];
         if (!cs || typeof cs !== "object" || Array.isArray(cs)) return false;
-        if (!Array.isArray(cs.sidos) || !cs.sidos.length || cs.sidos.some((s) => s !== "서울" && s !== "경기")) return false;
-        if (!Array.isArray(cs.poly) || cs.poly.length < 4) return false;
+        const sidosLen = readStrictArrayLen(cs.sidos);
+        if (sidosLen <= 0) return false;
+        for (let si = 0; si < sidosLen; si++) {
+          const s = cs.sidos[si];
+          if (s !== "서울" && s !== "경기") return false;
+        }
+        const cpLen = readStrictArrayLen(cs.poly);
+        if (cpLen < 4) return false;
         const x0 = cs.poly[0] && cs.poly[0][0], y0 = cs.poly[0] && cs.poly[0][1];
-        const last = cs.poly[cs.poly.length - 1];
+        const last = cs.poly[cpLen - 1];
         if (!isKrPt(cs.poly[0]) || !isKrPt(last) || x0 !== last[0] || y0 !== last[1]) return false;
         let seamArea2 = 0;
-        for (let pi = 0; pi < cs.poly.length; pi++) {
+        for (let pi = 0; pi < cpLen; pi++) {
           const pt = cs.poly[pi];
           if (!isKrPt(pt)) return false;
-          if (pi < cs.poly.length - 1) {
+          if (pi < cpLen - 1) {
             const nxtEdge = cs.poly[pi + 1];
             if (!isKrPt(nxtEdge) || Math.hypot(pt[0] - nxtEdge[0], pt[1] - nxtEdge[1]) <= 1e-9) return false;
           }
-          const nxt = cs.poly[(pi + 1) % cs.poly.length];
+          const nxt = cs.poly[(pi + 1) % cpLen];
           if (isPt(nxt)) {
             seamArea2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
           }
@@ -2740,16 +2760,18 @@
       }
     }
     if (d.bridges !== undefined) {
-      if (!Array.isArray(d.bridges)) return false;
-      for (let i = 0; i < d.bridges.length; i++) {
+      const brLen = readStrictArrayLen(d.bridges);
+      if (brLen < 0) return false;
+      for (let i = 0; i < brLen; i++) {
         const br = d.bridges[i];
         if (!br || typeof br !== "object" || typeof br.name !== "string" || !br.name.trim() || !isKrLon(br.lon) || !isKrLat(br.lat)) return false;
       }
     }
     if (d.highways !== undefined) {
-      if (!Array.isArray(d.highways)) return false;
+      const hwLen = readStrictArrayLen(d.highways);
+      if (hwLen < 0) return false;
       const seenHwIds = new Set();
-      for (let i = 0; i < d.highways.length; i++) {
+      for (let i = 0; i < hwLen; i++) {
         const hw = d.highways[i];
         if (
           !hw ||
@@ -2767,13 +2789,18 @@
         }
         if (seenHwIds.has(hw.id)) return false;
         seenHwIds.add(hw.id);
-        if (!Array.isArray(hw.coords) || hw.coords.length < 2 || hw.coords.some((c) => !isKrPt(c))) return false;
+        const cLen = readStrictArrayLen(hw.coords);
+        if (cLen < 2) return false;
+        for (let ci = 0; ci < cLen; ci++) {
+          if (!isKrPt(hw.coords[ci])) return false;
+        }
       }
     }
     if (d.subway_lines !== undefined) {
-      if (!Array.isArray(d.subway_lines)) return false;
+      const slLen = readStrictArrayLen(d.subway_lines);
+      if (slLen < 0) return false;
       const seenSubIds = new Set();
-      for (let i = 0; i < d.subway_lines.length; i++) {
+      for (let i = 0; i < slLen; i++) {
         const ln = d.subway_lines[i];
         if (
           !ln ||
@@ -2789,16 +2816,18 @@
         }
         if (seenSubIds.has(ln.id)) return false;
         seenSubIds.add(ln.id);
-        if (!Array.isArray(ln.stations) || ln.stations.length < 2) return false;
-        for (let si = 0; si < ln.stations.length; si++) {
+        const stLen = readStrictArrayLen(ln.stations);
+        if (stLen < 2) return false;
+        for (let si = 0; si < stLen; si++) {
           const st = ln.stations[si];
-          if (!Array.isArray(st) || st.length < 3 || typeof st[0] !== "string" || !st[0].trim() || !isKrLon(st[1]) || !isKrLat(st[2])) return false;
+          if (readStrictArrayLen(st) < 3 || typeof st[0] !== "string" || !st[0].trim() || !isKrLon(st[1]) || !isKrLat(st[2])) return false;
         }
       }
     }
     if (d.landmarks !== undefined) {
-      if (!Array.isArray(d.landmarks)) return false;
-      for (let i = 0; i < d.landmarks.length; i++) {
+      const lmLen = readStrictArrayLen(d.landmarks);
+      if (lmLen < 0) return false;
+      for (let i = 0; i < lmLen; i++) {
         const lm = d.landmarks[i];
         if (
           !lm ||
@@ -2937,13 +2966,14 @@
           }
           rememberValidatedGeo(d);
           state.geo = d;
-          if (hadMounted && (forceReload || prevGeo !== d)) {
+          const mountedNow = Boolean(gRegions);
+          if (mountedNow && (forceReload || prevGeo !== d)) {
             const ok = refreshMountedMapAfterGeoUpdate(prevGeo);
             if (!ok) {
               if (state.geoPromise === myPromise) state.geoPromise = null;
               return null;
             }
-          } else if (!gRegions && document.getElementById("re-map-svg")) {
+          } else if (!mountedNow && document.getElementById("re-map-svg")) {
             mountOrUpdateMap();
             if (!gRegions) {
               if (state.geoPromise === myPromise) state.geoPromise = null;
@@ -2962,14 +2992,26 @@
     return state.geoPromise;
   }
 
-  // R15-P1-01: 색인 자동·수동 재로드 모든 경로에서 활성 지오 호환성 즉시 재검증 및 원자적 교체!
+  // R15-P1-01: 색인 자동·수동 재로드 모든 경로에서 활성 지오 호환성 즉시 재검증·강제 교체 및 실패 시 무효 SVG 즉시 해제!
   async function reconcileGeoAfterIndexReload() {
     const mapSvg = document.getElementById("re-map-svg");
-    if (!mapSvg) return false;
+    if (!mapSvg && !state.geo && !state.geoPromise) return false;
     if (!isActiveGeoValidated(state.geo)) {
-      await ensureGeoLoaded(Boolean(gRegions));
+      await ensureGeoLoaded(true);
     }
-    return isActiveGeoValidated(state.geo);
+    if (!isActiveGeoValidated(state.geo)) {
+      if (!state.geoPromise) {
+        if (mapSvg && (gRegions || state.geo)) {
+          teardownMountedMap(true);
+          showMapLoadErrorUi();
+        } else if (state.geo) {
+          state.geo = null;
+          clearValidatedGeoEntries();
+        }
+      }
+      return false;
+    }
+    return true;
   }
 
   function parseStrictRunId(val) {
@@ -6032,6 +6074,7 @@
 
     let detail = null, districtDongsMap = null;
     try {
+      const geoBeforeDrawerLoad = state.geo;
       const res = await Promise.all([
         loadRegionDetail(kbCode, ctrl.signal),
         ensureDistrictDongs(ctrl.signal, kbCode),
@@ -6039,6 +6082,17 @@
       ]);
       detail = res[0];
       districtDongsMap = res[1];
+      if (
+        mySeq === state.drawerReqSeq &&
+        !ctrl.signal.aborted &&
+        detail &&
+        state.geo !== geoBeforeDrawerLoad &&
+        (!districtDongsMap || !isValidSeoulDongList(districtDongsMap[kbCode], kbCode)) &&
+        isActiveGeoValidated(state.geo) &&
+        hasFreshDongManifest(kbCode)
+      ) {
+        districtDongsMap = await ensureDistrictDongs(ctrl.signal, kbCode);
+      }
     } catch (err) {
       if (err && err.name === "AbortError") return;
       if (mySeq !== state.drawerReqSeq) return;
