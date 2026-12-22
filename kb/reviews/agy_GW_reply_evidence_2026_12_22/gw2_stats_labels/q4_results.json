@@ -1,0 +1,698 @@
+{
+  "n_descriptors": 66,
+  "pass_all": [
+    [
+      "thermal_conductivity_W_mK",
+      "higher=sol",
+      0.0,
+      6,
+      3
+    ]
+  ],
+  "pass_ab_only": [
+    [
+      "atomic_number_Z",
+      "lower=sol",
+      3.0,
+      6,
+      0
+    ],
+    [
+      "atomic_mass",
+      "lower=sol",
+      3.0,
+      6,
+      0
+    ],
+    [
+      "specific_heat_Cp",
+      "higher=sol",
+      3.0,
+      6,
+      0
+    ]
+  ],
+  "near_miss": [],
+  "all_best_dir": [
+    {
+      "name": "thermal_conductivity_W_mK",
+      "dir": "higher=sol",
+      "U": 0.0,
+      "b": 6,
+      "c": 3,
+      "pa": true,
+      "pb": true,
+      "pc": true
+    },
+    {
+      "name": "atomic_number_Z",
+      "dir": "lower=sol",
+      "U": 3.0,
+      "b": 6,
+      "c": 0,
+      "pa": true,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "atomic_mass",
+      "dir": "lower=sol",
+      "U": 3.0,
+      "b": 6,
+      "c": 0,
+      "pa": true,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "specific_heat_Cp",
+      "dir": "higher=sol",
+      "U": 3.0,
+      "b": 6,
+      "c": 0,
+      "pa": true,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "periodic_period",
+      "dir": "lower=sol",
+      "U": 3.5,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "Debye_temp_K",
+      "dir": "higher=sol",
+      "U": 4.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "bulk_modulus_GPa",
+      "dir": "higher=sol",
+      "U": 5.0,
+      "b": 5,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "metallic_radius",
+      "dir": "lower=sol",
+      "U": 5.0,
+      "b": 5,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "speed_of_sound_m_s",
+      "dir": "higher=sol",
+      "U": 5.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "dHf_sulfide_per_S",
+      "dir": "higher=sol",
+      "U": 6.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "I_1 (1st ionization E)",
+      "dir": "higher=sol",
+      "U": 6.0,
+      "b": 3,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "I_q (q-th ionization E)",
+      "dir": "lower=sol",
+      "U": 6.0,
+      "b": 2,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "mean_IE (sum I_1..q / q)",
+      "dir": "lower=sol",
+      "U": 6.0,
+      "b": 2,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "sum_IE (total IE to M^q+)",
+      "dir": "lower=sol",
+      "U": 6.0,
+      "b": 2,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "|r6 - r6(Li+)|",
+      "dir": "higher=sol",
+      "U": 6.5,
+      "b": 5,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "q_formal",
+      "dir": "lower=sol",
+      "U": 6.5,
+      "b": 0,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "|r4 - r4(Li+)|",
+      "dir": "higher=sol",
+      "U": 7.0,
+      "b": 4,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "molar_volume_cm3",
+      "dir": "lower=sol",
+      "U": 7.0,
+      "b": 5,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "chi_Pauling",
+      "dir": "higher=sol",
+      "U": 7.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "chi_Allen",
+      "dir": "higher=sol",
+      "U": 7.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "|chi_P - chi_Li|",
+      "dir": "higher=sol",
+      "U": 7.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "|chi_P - chi_P5|",
+      "dir": "lower=sol",
+      "U": 7.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "|chi_P - chi_S|",
+      "dir": "lower=sol",
+      "U": 7.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "covalent_radius",
+      "dir": "lower=sol",
+      "U": 7.0,
+      "b": 5,
+      "c": 1,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "density_g_cm3",
+      "dir": "lower=sol",
+      "U": 7.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "dHf_sulfide_per_M",
+      "dir": "higher=sol",
+      "U": 7.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "dHf_chloride_per_Cl",
+      "dir": "higher=sol",
+      "U": 7.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "alpha_atom (atomic polariz.)",
+      "dir": "lower=sol",
+      "U": 7.0,
+      "b": 4,
+      "c": 1,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "electrical_conductivity_MSm",
+      "dir": "higher=sol",
+      "U": 8.0,
+      "b": 6,
+      "c": 3,
+      "pa": false,
+      "pb": true,
+      "pc": true
+    },
+    {
+      "name": "min_|chi_P - chi_site|",
+      "dir": "higher=sol",
+      "U": 8.0,
+      "b": 5,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "Pearson_hardness_eta(M^q+)",
+      "dir": "higher=sol",
+      "U": 8.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "alpha_ion (ionic polariz.)",
+      "dir": "lower=sol",
+      "U": 8.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "crustal_abundance_log10ppm",
+      "dir": "higher=sol",
+      "U": 8.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "dHf_chloride_per_M",
+      "dir": "higher=sol",
+      "U": 8.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "q^2 / r6 (Born solvation)",
+      "dir": "lower=sol",
+      "U": 8.0,
+      "b": 0,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "dHf_O_minus_S_eq",
+      "dir": "lower=sol",
+      "U": 9.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "Pettifor_Mendeleev_no",
+      "dir": "higher=sol",
+      "U": 9.0,
+      "b": 4,
+      "c": 1,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "melting_point_K",
+      "dir": "higher=sol",
+      "U": 9.0,
+      "b": 3,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "boiling_point_K",
+      "dir": "lower=sol",
+      "U": 9.0,
+      "b": 3,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "q / r6 (ionic potential)",
+      "dir": "lower=sol",
+      "U": 9.0,
+      "b": 0,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "r6 / q",
+      "dir": "higher=sol",
+      "U": 9.0,
+      "b": 0,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "q^2 / r4",
+      "dir": "lower=sol",
+      "U": 9.0,
+      "b": 0,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "rel_|r6-r_site|/r_site",
+      "dir": "lower=sol",
+      "U": 9.0,
+      "b": 1,
+      "c": 0,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "Mulliken_chi_ion(M^q+)",
+      "dir": "higher=sol",
+      "U": 10.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "I_{q+1} ((q+1)-th IE)",
+      "dir": "higher=sol",
+      "U": 10.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "dHf_oxide_per_M",
+      "dir": "higher=sol",
+      "U": 10.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "dHf_S_minus_Cl_eq",
+      "dir": "higher=sol",
+      "U": 10.0,
+      "b": 2,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "q / r4",
+      "dir": "lower=sol",
+      "U": 10.0,
+      "b": 0,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "min(|r6-rLi|,|r6-rP|)",
+      "dir": "lower=sol",
+      "U": 10.0,
+      "b": 2,
+      "c": 0,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "min_|r6-r_site|_card",
+      "dir": "lower=sol",
+      "U": 10.0,
+      "b": 2,
+      "c": 0,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "rel_|r4-r_site|/r_site",
+      "dir": "higher=sol",
+      "U": 11.0,
+      "b": 4,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "r_ionic_CN6",
+      "dir": "lower=sol",
+      "U": 11.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "r_ionic_CN4",
+      "dir": "lower=sol",
+      "U": 11.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "|r6 - r6(P5+)|",
+      "dir": "lower=sol",
+      "U": 11.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "|r4 - r4(P5+)|",
+      "dir": "lower=sol",
+      "U": 11.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "dHf_oxide_per_O",
+      "dir": "higher=sol",
+      "U": 11.0,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "chi_AllredRochow",
+      "dir": "higher=sol",
+      "U": 11.0,
+      "b": 3,
+      "c": 1,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "periodic_group",
+      "dir": "lower=sol",
+      "U": 11.0,
+      "b": 1,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "min_|r4-r_site|_card",
+      "dir": "lower=sol",
+      "U": 11.0,
+      "b": 2,
+      "c": 0,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "E0_reduction (M^q+/M)",
+      "dir": "higher=sol",
+      "U": 11.5,
+      "b": 3,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "chi_Sanderson",
+      "dir": "higher=sol",
+      "U": 11.5,
+      "b": 3,
+      "c": 1,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "min(|r4-rLi|,|r4-rP|)",
+      "dir": "higher=sol",
+      "U": 12.0,
+      "b": 4,
+      "c": 3,
+      "pa": false,
+      "pb": false,
+      "pc": true
+    },
+    {
+      "name": "q / r6^2 (field strength)",
+      "dir": "higher=sol",
+      "U": 12.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "q / r4^2",
+      "dir": "higher=sol",
+      "U": 12.0,
+      "b": 6,
+      "c": 0,
+      "pa": false,
+      "pb": true,
+      "pc": false
+    },
+    {
+      "name": "cohesive_energy_eV",
+      "dir": "higher=sol",
+      "U": 12.0,
+      "b": 3,
+      "c": 2,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    },
+    {
+      "name": "valence_electrons",
+      "dir": "lower=sol",
+      "U": 12.0,
+      "b": 1,
+      "c": 1,
+      "pa": false,
+      "pb": false,
+      "pc": false
+    }
+  ]
+}

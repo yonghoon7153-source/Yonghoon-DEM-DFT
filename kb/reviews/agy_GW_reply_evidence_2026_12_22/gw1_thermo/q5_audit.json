@@ -1,0 +1,185 @@
+{
+  "rows": {
+    "Li1": {
+      "card_rounded": 0.29,
+      "stirling_eV": 0.29481,
+      "exact_comb_eV": 0.22539,
+      "stirling_over_exact_pct": 30.8,
+      "disordered52_stirling_eV": 0.29481,
+      "disordered52_exact_eV": 0.22539,
+      "phantom_entropy_eV": 0.0,
+      "bound_cluster_exact_eV": 0.22539,
+      "card_stirling_x0125_eV": 0.34472,
+      "card_stirling_x005_eV": 0.41016
+    },
+    "Li2": {
+      "card_rounded": 0.59,
+      "stirling_eV": 0.58654,
+      "exact_comb_eV": 0.44776,
+      "stirling_over_exact_pct": 31.0,
+      "disordered52_stirling_eV": 0.27804,
+      "disordered52_exact_eV": 0.20895,
+      "phantom_entropy_eV": 0.30849,
+      "bound_cluster_exact_eV": 0.22539,
+      "card_stirling_x0125_eV": 0.68794,
+      "card_stirling_x005_eV": 0.81972
+    },
+    "Li3": {
+      "card_rounded": 0.78,
+      "stirling_eV": 0.77672,
+      "exact_comb_eV": 0.61782,
+      "stirling_over_exact_pct": 25.7,
+      "disordered52_stirling_eV": 0.25561,
+      "disordered52_exact_eV": 0.18695,
+      "phantom_entropy_eV": 0.52112,
+      "bound_cluster_exact_eV": 0.22539,
+      "card_stirling_x0125_eV": 0.9313,
+      "card_stirling_x005_eV": 1.13036
+    },
+    "Li4": {
+      "card_rounded": 0.93,
+      "stirling_eV": 0.92642,
+      "exact_comb_eV": 0.75583,
+      "stirling_over_exact_pct": 22.6,
+      "disordered52_stirling_eV": 0.22743,
+      "disordered52_exact_eV": 0.15933,
+      "phantom_entropy_eV": 0.699,
+      "bound_cluster_exact_eV": 0.22539,
+      "card_stirling_x0125_eV": 1.13597,
+      "card_stirling_x005_eV": 1.40329
+    },
+    "P3": {
+      "card_rounded": 0.67,
+      "stirling_eV": 0.6705,
+      "exact_comb_eV": 0.51922,
+      "stirling_over_exact_pct": 29.1,
+      "disordered52_stirling_eV": 0.17045,
+      "disordered52_exact_eV": 0.10903,
+      "phantom_entropy_eV": 0.50006,
+      "bound_cluster_exact_eV": 0.09832,
+      "card_stirling_x0125_eV": 0.82569,
+      "card_stirling_x005_eV": 1.02501
+    },
+    "P4": {
+      "card_rounded": 0.47,
+      "stirling_eV": 0.46549,
+      "exact_comb_eV": 0.33464,
+      "stirling_over_exact_pct": 39.1,
+      "disordered52_stirling_eV": 0.16772,
+      "disordered52_exact_eV": 0.10635,
+      "phantom_entropy_eV": 0.29777,
+      "bound_cluster_exact_eV": 0.09832,
+      "card_stirling_x0125_eV": 0.56953,
+      "card_stirling_x005_eV": 0.70271
+    },
+    "P5": {
+      "card_rounded": 0.16,
+      "stirling_eV": 0.15952,
+      "exact_comb_eV": 0.09832,
+      "stirling_over_exact_pct": 62.3,
+      "disordered52_stirling_eV": 0.15952,
+      "disordered52_exact_eV": 0.09832,
+      "phantom_entropy_eV": 0.0,
+      "bound_cluster_exact_eV": 0.09832,
+      "card_stirling_x0125_eV": 0.21377,
+      "card_stirling_x005_eV": 0.28158
+    },
+    "P6": {
+      "card_rounded": 0.45,
+      "stirling_eV": 0.45434,
+      "exact_comb_eV": 0.32371,
+      "stirling_over_exact_pct": 40.4,
+      "disordered52_stirling_eV": 0.14584,
+      "disordered52_exact_eV": 0.0849,
+      "phantom_entropy_eV": 0.30849,
+      "bound_cluster_exact_eV": 0.09832,
+      "card_stirling_x0125_eV": 0.55849,
+      "card_stirling_x005_eV": 0.69173
+    },
+    "P7": {
+      "card_rounded": 0.65,
+      "stirling_eV": 0.64775,
+      "exact_comb_eV": 0.49692,
+      "stirling_over_exact_pct": 30.4,
+      "disordered52_stirling_eV": 0.12663,
+      "disordered52_exact_eV": 0.06605,
+      "phantom_entropy_eV": 0.52112,
+      "bound_cluster_exact_eV": 0.09832,
+      "card_stirling_x0125_eV": 0.80339,
+      "card_stirling_x005_eV": 1.00298
+    }
+  },
+  "pairwise_biases": {
+    "G4(c) Ag1(Li1) vs Zn2(Li2)": {
+      "card_stirling_bias_eV": 0.2917,
+      "exact_comb_bias_eV": 0.2224,
+      "disordered52_stirling_bias_eV": -0.0168,
+      "disordered52_exact_bias_eV": -0.0164
+    },
+    "G4(c) Ag1(Li1) vs Y3/Ga3(Li3)": {
+      "card_stirling_bias_eV": 0.4819,
+      "exact_comb_bias_eV": 0.3924,
+      "disordered52_stirling_bias_eV": -0.0392,
+      "disordered52_exact_bias_eV": -0.0384
+    },
+    "G4(c) Ag1(Li1) vs Y3/Ga3(P3)": {
+      "card_stirling_bias_eV": 0.3757,
+      "exact_comb_bias_eV": 0.2938,
+      "disordered52_stirling_bias_eV": -0.1244,
+      "disordered52_exact_bias_eV": -0.1164
+    },
+    "G4(b) Al3(P3)  vs Y3/La3/Nd3(Li3)": {
+      "card_stirling_bias_eV": 0.1062,
+      "exact_comb_bias_eV": 0.0986,
+      "disordered52_stirling_bias_eV": 0.0852,
+      "disordered52_exact_bias_eV": 0.0779
+    },
+    "G4(a) Si4(P4)  vs Y3/La3/Nd3(Li3)": {
+      "card_stirling_bias_eV": 0.3112,
+      "exact_comb_bias_eV": 0.2832,
+      "disordered52_stirling_bias_eV": 0.0879,
+      "disordered52_exact_bias_eV": 0.0806
+    },
+    "G4(a) Si4(P4)  vs Zn2(Li2)": {
+      "card_stirling_bias_eV": 0.121,
+      "exact_comb_bias_eV": 0.1131,
+      "disordered52_stirling_bias_eV": 0.1103,
+      "disordered52_exact_bias_eV": 0.1026
+    },
+    "G4(a) Mg2(Li2) vs Y3/In3/Ga3(Li3)": {
+      "card_stirling_bias_eV": 0.1902,
+      "exact_comb_bias_eV": 0.1701,
+      "disordered52_stirling_bias_eV": -0.0224,
+      "disordered52_exact_bias_eV": -0.022
+    },
+    "Site flip Si4(P4 vs Li4)": {
+      "card_stirling_bias_eV": 0.4609,
+      "exact_comb_bias_eV": 0.4212,
+      "disordered52_stirling_bias_eV": 0.0597,
+      "disordered52_exact_bias_eV": 0.053
+    },
+    "Site flip q=3 (P3 vs Li3)": {
+      "card_stirling_bias_eV": 0.1062,
+      "exact_comb_bias_eV": 0.0986,
+      "disordered52_stirling_bias_eV": 0.0852,
+      "disordered52_exact_bias_eV": 0.0779
+    },
+    "Max spread P5 vs Li4": {
+      "card_stirling_bias_eV": 0.7669,
+      "exact_comb_bias_eV": 0.6575,
+      "disordered52_stirling_bias_eV": 0.0679,
+      "disordered52_exact_bias_eV": 0.061
+    }
+  },
+  "ts_48site_stirling": {
+    "Li1": 0.29481,
+    "Li2": 0.28877,
+    "Li3": 0.27667,
+    "Li4": 0.25846,
+    "P3": 0.14769,
+    "P4": 0.15657,
+    "P5": 0.15952,
+    "P6": 0.15657,
+    "P7": 0.14769
+  }
+}

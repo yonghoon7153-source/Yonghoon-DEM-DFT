@@ -19,4 +19,5 @@ def show(name, ch, u_max=3):
 I, Z, A = {'In3': '기록만'}, {'Zn2': '녹음'}, {'Al3': '녹음'}
 show('지금 카드', {}); show('In 미정', I); show('In 미정', I, 2); show('In 미정 + Zn 녹음', I | Z); show('In 미정 + Zn · Al 녹음', I | Z | A)
 show('In 미정 + Zn · Al · Ge 녹음 (Ge 는 가정)', I | Z | A | {'Ge4': '녹음'}); show('In 미정 + Zn · Al · Sn 녹음 (Sn 은 가정)', I | Z | A | {'Sn4': '녹음'})
+show('지금 근거로 쓸 수 있는 것만 — In · Zn 미정 · Al 녹음 (원문을 읽은 것)', I | {'Zn2': '기록만'} | A); show('〃 에서 약한 라벨 Nd · Sb 도 빼면', I | {'Zn2': '기록만', 'Nd3': '기록만', 'Sb5': '기록만'} | A, 2)
 print('q×Z:', {k: Q[k]*h.atomic_number(M[k]) for k in ('Ag1','Mg2','Al3','Ca2','Si4','Zn2','Ga3','Y3','Ge4','In3','La3','Nd3','Sn4','Sb5','Ta5')})

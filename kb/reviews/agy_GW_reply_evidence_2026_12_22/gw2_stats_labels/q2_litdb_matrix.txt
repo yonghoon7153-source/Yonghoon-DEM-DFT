@@ -1,0 +1,340 @@
+
+================ Ag1 (choi2025_silver_exsolution_argyrodite_anode_free.md) ================
+  [synthesis]
+    L009: > slug `choi2025_silver_exsolution_argyrodite_anode_free` · DOI `10.1038/s41467-025-61074-9` · type `exp (합성 · XRD · XPS · EIS · DC 분극 · 반쪽 · 파우치 전지 · SEM-EDS) + DFT (VASP-PBE · vdW 없음 · E_hull · grand potential E_D · PD
+    L044: Li₆₋ₓAgₓPS₅Cl (x = 0.2 · 0.4 · 0.6) 을 고상 합성해 10–15 µm 층으로 집전체 (SUS) 위에 깔고 그 위에 Ag 없는 Li₆PS₅Cl₀.₅Br₀.₅ 분리층을 얹는 **SE 이중층**을 만들었다. 첫 방전 (= 음극 쪽 리튬화) 에서 Ag⁺ 가 **≈1.8 V 평탄부** (✎ 원자료 `Figure 2b` 중앙값 1.799 V · 1.0 mA cm⁻² · 60 
+    L065: ### 3a. 물질 · 합성 · 구조 (`Fig. 1b,c` · `Fig. S1`–`S6` · `Fig. 1d,e` · `Table S1`)
+    L067: - **합성**: Li₂S · P₂S₅ · LiCl · LiBr · AgCl 화학량 혼합 → 볼밀 450 rpm 2 h (ZrO₂ 용기 · 5 mm 볼 · Pulverisette 7) → 진공 석영관 550 °C 6 h → 헵테인 습식 볼밀 200 rpm 2 h (입도 축소). LPSClBr 는 AgCl 없이 같은 공정 (Methods p.7). 분말 사진: Li₆PS₅Cl 흰색 · Li₅.
+    L076: - **E_hull** (✎ 원자료 `Figure 1e` · MP 기준): 중앙값 **23.3 · 33.0 · 32.4 · 31.5 · 11.2 meV/atom** · 최저 17.1 · 25.8 · 19.1 · 19.4 · 6.5 · 최고 37.1 · 46.3 · 47.3 · 49.3 · 17.1 → 전부 < 50 (저자 기준 '준안정 · 합성 가능' · refs 28, 29). x = 0 
+    L205: ### 5.1 Ag 도핑 아지로다이트의 합성 · 분석 (p.3 · `Fig. 1b–f` · `Fig. S1`–`S8` · `Table S1`)
+  [xrd_purity]
+    L069: - **XRD**: 불순물 없는 아지로다이트 · (311) 29.8° · (222) 31.3° · Ag 가 늘수록 저각 이동 · I(222)/I(311) 증가 → 저자 해석 *"Ag⁺ preferentially occupies the (222) plane"* (p.3). ✎ 원자료 `Figure 1c`: **I(222)/I(311) = 0.69 · 0.83 · 1.23 · 1.24** (x 
+    L070: - **Rietveld (FullProf)**: 입방 격자 **9.845 · 9.856 · 9.880 · 9.910 Å** (x = 0 · 0.2 · 0.4 · 0.6 · p.3) · 그림 속 글자 Rwp 3.92 · 3.81 · 8.90 · 6.48 % · χ² 4.11 · 2.67 · 5.62 · 8.89 (`Fig. S5` · 대조표에서 읽음). ⚠ 점유율 정련 표는 없다 — **Ag 
+    L072: - **XPS**: Ag 3d 367.9 · 374.0 eV (모든 x · Ag₂S 류 Ag–S 결합으로 귀속) · S 2p · P 2p 는 PS₄³⁻ 그대로 (`Fig. S6` · 대조표). ⚠ 이 봉우리로는 '격자 안 Ag⁺' 와 'Ag₂S' 를 가를 수 없다.
+    L075: - **셀 부피** (✎ 원자료 `Figure 1d` · 52 원자 셀): 중앙값 **979.9 · 999.1 · 1006.1 · 1014.7 · 1177.5 Å³** (x = 0 · 0.25 · 0.5 · 0.75 · 6) · 범위 x = 0 969.9–997.2 · x = 0.75 995.4–1032.7 · ✎ 세제곱근 a_eq 9.933 · 9.997 · 10.020 · 10.049 ·
+    L111: - Ag 도핑 셋 (x = 0.25 · 0.5 · 0.75) 공통: **1.92 V 에서 Ag⁺ → Ag** (예 `Li₂₃AgP₄(S₅Cl)₄ + Li → 4 Li₃PS₄ + 4 LiCl + 4 Li₂S + Ag`) · 2.13 V 에서는 Ag₂S 가 산물 (`→ 4 Li₃PS₄ + 0.5 Ag₂S + 4 LiCl + 3.5 Li₂S`) · 1.71 V 근처에서 Ag₃P₁₁ 이 잠깐 (x 
+    L199: | `Figure S4` · `Figure S5` · `Figure S6` | Li₃PS₄ XRD · Rietveld · XPS | **안 열었다** (그림만 대조표로) |
+  [critique]
+    L031: > ⚠⚠ **원자료로 다시 내면 맞지 않는 숫자가 둘 있다.** ① 60 °C 파우치 50 사이클 유지율 — 본문 **95.0 %**, 원자료 `Figure 3h` 로는 **91.5 %** (50 사이클 187.32 / 1 사이클 204.69 mAh g⁻¹ · 95 % 대는 38 사이클) — 같은 방식의 30 °C 값 (87.35 %) 은 본문 87.4 % 와 맞는다 (§10-①). ② Ag
+    L032: > ⚠⚠ **DFT 는 '석출' 자체를 계산하지 않았다.** grand potential 에서 Ag⁺ → Ag 는 **1.92 V** 에서 일어나고, 같은 전위에서 숙주는 Li₃PS₄ + LiCl + Li₂S 로 분해된다 — 아지로다이트는 평형 산물에 없다 (`Fig. S9`). 실험의 '골격 유지' 는 속도론이고, 논문은 이것을 '작은 |E_D|' 로 맞췄다 (§3d · §10-④).
+    L046: ⚠ 무게는 실험 쪽에 있고 DFT 는 '도핑해도 준안정 (E_hull < 50 meV/atom)' · 'Ag⁺ 환원이 숙주 창 안 (1.92 V)' · 'Ag⁺ 가 Li⁺ 길로 움직인다 (1000 K 정성)' · 'GB 띠틈이 좁다 (PBE)' 의 정성 근거만 준다. 셀 쪽에서는 60 °C 유지율 (95.0 대 원자료 91.5 %) 과 석출 뒤 전도도 (≈100 배) 가 원자료로 재현되지 않
+    L070: - **Rietveld (FullProf)**: 입방 격자 **9.845 · 9.856 · 9.880 · 9.910 Å** (x = 0 · 0.2 · 0.4 · 0.6 · p.3) · 그림 속 글자 Rwp 3.92 · 3.81 · 8.90 · 6.48 % · χ² 4.11 · 2.67 · 5.62 · 8.89 (`Fig. S5` · 대조표에서 읽음). ⚠ 점유율 정련 표는 없다 — **Ag 
+    L072: - **XPS**: Ag 3d 367.9 · 374.0 eV (모든 x · Ag₂S 류 Ag–S 결합으로 귀속) · S 2p · P 2p 는 PS₄³⁻ 그대로 (`Fig. S6` · 대조표). ⚠ 이 봉우리로는 '격자 안 Ag⁺' 와 'Ag₂S' 를 가를 수 없다.
+    L074: - **DFT 구조 집합** (Methods p.7): pymatgen 으로 CIF 의 Li 자리에 Ag 부분 점유를 넣어 **100 개** (x = 0.25 는 **24 개** · `Fig. 1` 캡션) 를 만들고 힘 0.01 eV Å⁻¹ 까지 **완전 이완**. ⚠ Methods 는 Ag 자리를 **'48a Li site'** 라 썼다 — F-43m 에 48a 는 없다 (Wyckoff 4
+
+================ Mg2 (muy2025_li7ps6_dopant_engineering_conductivity.md) ================
+  [synthesis]
+    L003: > slug `muy2025_li7ps6_dopant_engineering_conductivity` · DOI `10.1021/acs.chemmater.4c01049` · type `DFT(결함열역학) + MLIP-MD(DeePMD) + 실험(합성·XRD·EIS)` · PDF `1ef700ac-104._Optimizing…pdf` (+ SI `6ca561e7-104._Sup_…pdf`) · 
+    L032: > 탈락 수를 세지 않으며, 무엇보다 **판정량(300 K 평형 결함농도)이 실제 합성 도핑량보다
+    L044: Mg–Cl 4조성을 **실제로 합성해 EIS 로 검증**한 편. 결론은 *"Cl 은 높게, Mg/Si 는 낮게"*.
+    L099: | 0.500 | 0.238 | 0.208 | 0.210 | 0.215 | 0.210 | 0.208 |
+    L109: | 0.500 | 7.7 | 21.2 | 22.2 | 18.3 | 25.8 | 24.1 |
+    L119: | 0.500 | 0.200 / 40.4 | 0.198 / 38.5 | 0.200 / 38.5 | 0.199 / 43.6 | **0.186 / 61.6** |
+  [xrd_purity]
+    L003: > slug `muy2025_li7ps6_dopant_engineering_conductivity` · DOI `10.1021/acs.chemmater.4c01049` · type `DFT(결함열역학) + MLIP-MD(DeePMD) + 실험(합성·XRD·EIS)` · PDF `1ef700ac-104._Optimizing…pdf` (+ SI `6ca561e7-104._Sup_…pdf`) · 
+    L093: | Mg \ Cl | 0.25 | 0.50 | 0.75 | 1.00 | 1.25 | 1.50 |
+    L096: | 0.125 | 0.234 | 0.228 | 0.217 | 0.202 | 0.207 | 0.194 |
+    L097: | 0.250 | 0.228 | 0.228 | 0.221 | 0.202 | 0.197 | 0.195 |
+    L103: | Mg \ Cl | 0.25 | 0.50 | 0.75 | 1.00 | 1.25 | 1.50 |
+    L106: | 0.125 | 10.8 | 13.8 | 18.1 | 29.9 | 33.0 | 42.1 |
+  [dft_compare]
+    L127: ### 3.3 결함 농도 — `Fig. 3` 픽셀 실측 (digest 계산)
+    L155: | Ge_P | 10^−13.9 | Li₇₊ₓP₁₋ₓGeₓS₆, x≈0.3 (논문이 인용) | 10^21.1 | **35.0 decade** |
+    L156: | Mg_Li | 10^4.9 | Li₅.₃₇₅Mg₀.₁₂₅…, x=0.125 (**이 논문이 직접 합성**) | 10^20.7 | **15.8 decade** |
+    L157: | Ca_Li | 10^−8.0 | Li₅.₃₅Ca₀.₁PS₄.₅Cl₁.₅₅ (논문이 인용, σ 10.2 mS/cm) | 10^20.6 | **28.6 decade** |
+    L234: | 2 | Li₇PS₆ 고유결함 농도 막대(10⁻¹⁰–10⁸ cm⁻³): V_Li·Li_i 가 지배, n 이 그와 비슷, V_S 중간, **V_P·V_S,tet·V_S,oct 는 막대 없음** | ⚠ **자유 S 자리(tet/oct) 공공이 PS₄ 황 공공보다 훨씬 드물다** — 직관과 반대인데 본문이 설명하지 않는다. 그리고 n≈10⁶ cm⁻³ 로 *"n-type 전자전도"* 를 말하는 것
+    L235: | 3 | **24종 치환 도펀트의 평형농도**(S/P/Li 부격자 3구획, 10⁻²⁰–10¹² cm⁻³) | ★★ ★1·★2 의 본체. 픽셀 실측값 §3.3. **순위**: Cu_Li ≫ Br_S > Si_P ≈ Na_Li > Mg_Li > Zn_Li ≫ Cl_S ≫ I_S ≫ Ca_Li ≫ F_S ≫ Ge_P ≫ (나머지 11종 축 아래) |
+
+================ Si4 (jung2026_sio2_cosubstitution_mechanical_argyrodite.md) ================
+  [synthesis]
+    L041: **Li₆PS₅Cl 합성 시 비정질 SiO₂ 를 같이 넣어 Si⁴⁺→P⁵⁺(4b) · O²⁻→S²⁻(16e) **공치환**된
+    L044: **500 사이클 후 용량유지율 83.9 → 90.8 %**, **CAM–SE 접촉 피복률 57.6 → 72.8 %**, **전극 내부 공극률 16.2 → 8.7 %**
+    L046: 계산(B₀) → 국소측정(AFM/나노인덴테이션) → 셀(500 cy) → 미세구조(SEM 피복률·나노-XCT 공극률) 의
+    L103: - **할로겐-rich 판**: **Li₅.₈P₀.₉Si₀.₁S₄.₅O₀.₂Cl₁.₃ = 3.8 mS cm⁻¹ (RT)** (`Fig. S2`) — SiO₂ 도입이 Cl-rich 조성과도 양립.
+    L113: | **XPS Si 2p** (`Fig. 1h`) | **Si–O 101.6 eV · Si–S 102.4 eV** (비정질 SiO₂ 는 통상 **104.5 eV** — 즉 미반응 SiO₂ 가 아니다) |
+    L124: | 500th 방전 (0.5 C) | **137.8** | **151.6** |
+  [xrd_purity]
+    L055: | 조성 (실험) | **Li₆₊ₓP₁₋ₓSiₓS₅₋₂ₓO₂ₓCl**, x = 0 / 0.1 / 0.2 / 0.3. 최적 **x = 0.1 = Li₆.₁P₀.₉Si₀.₁S₄.₈O₀.₂Cl (LPSiSOCl)** |
+    L079: - E₀(최소점 에너지) figure-read ≈ **−215.53 / −216.85 / −230.84 / −220.30 eV** (±0.03) — 네 패널이 서로 안 맞는다(§10-②).
+    L086: | **Young's modulus** | **28.6 GPa** | **37.6 GPa** (+31.5 %) | **다이아몬드 팁 나노인덴테이션 + Oliver–Pharr**, **ν = 0.30 가정** | `Fig. S6c` |
+    L100: | 0.2 | Li₆.₂P₀.₈Si₀.₂S₄.₆O₀.₄Cl | 854.70 | **1.17** | −28.2 % |
+    L101: | 0.3 | Li₆.₃P₀.₇Si₀.₃S₄.₄O₀.₆Cl | 1520.31 | **0.66** | −59.5 % |
+    L104: - x = 0.3 에서 **Li₃PO₄ (22.3°, 23.1°) + LiCl (34.9°)** 2차상 (`Fig. 1b`) ⇒ **고용한계 초과**.
+  [critique]
+    L056: | 조성 (DFT) | ⚠ **실험 조성과 다르다** — Li₆PS₅Cl · Li₆Si₀.₂₅P₀.₇₅S₅Cl · Li₆PS₄.₇₅O₀.₂₅Cl · Li₆Si₀.₂₅P₀.₇₅S₄.₇₅O₀.₂₅Cl (전부 **Li₆ 고정**) |
+    L078: - ⚠ **서열**: Si 단독 > Si–O 공치환 > O 단독 > pristine. **공치환이 최댓값이 아니다** (§10-③).
+    L091: > ⚠⚠ **같은 재료·같은 논문 안에서 E 가 16.6 vs 28.6 GPa (1.72×)** 로 갈린다. 두 값은 **다른 측정량**이다
+    L144: ⚠ **음극 영역 피크도 같이 갈린다 (figure-read ≈ 50 vs 32 Ω @ τ≈20 s)** — 본문은 이걸 논하지 않는다(§10-⑥).
+    L182: | **E–V 격자** | **6점**, **V/V₀ = 0.96 – 1.02** (⚠ **비대칭** — 압축 4 % / 팽창 2 %) |
+    L183: | **각 점의 완화** | **격자상수 고정 + 원자위치 완전완화** ⇒ **relaxed-ion 정의** ✅ (우리 relaxed-ion 과 비교 가능) |
+
+================ Zn2 (jang2023_zno_cosubstitution_argyrodite.md) ================
+  [synthesis]
+    L003: > slug `jang2023_zno_cosubstitution_argyrodite` · DOI `10.1016/j.jallcom.2023.170273` · type `exp (계산 0 — 인용된 DFT 2개는 전부 남의 값)` · PDF `litdb/inbox/15. JAlloysCompd_2023_Jang_…_MAIN.pdf` + SI `jang_si.docx`(그림 13장·표 2개) ·
+    L012: 울산대 Ryu 그룹이 Li₆PS₅Cl 에 **ZnO 를 단일 전구체로 넣어 Zn²⁺→Li⁺ 자리 · O²⁻→S⁻(PS₄ 안) 공치환**
+    L019: = 우리 계와 똑같은 **"전구체로 묶였을 뿐 전하로는 안 묶인" 공치환** ⇒ 우리 §C 가법성 실험이 *물어질 수 있었던* 계인데 **그들은 안 물었다**.
+    L037: | 조성 | **Li₆₋₂ₓZnₓPS₅₋ₓOₓCl**, x = 0 / 0.025 / 0.05 / 0.075 / 0.1 · 최적 **x = 0.025 = Li₅.₉₅Zn₀.₀₂₅PS₄.₉₇₅O₀.₀₂₅Cl** ("LPSCl-ZnO") |
+    L042: ### 왜 ZnO 를 골랐는가 (저자 논리, 서론)
+    L045: 3. **ZnO 특정 근거** — ① Li+Zn → **LiZn 합금**이 dendrite 억제 ② ZnO 가 H₂S **흡습제**로 작동:
+  [xrd_purity]
+    L037: | 조성 | **Li₆₋₂ₓZnₓPS₅₋ₓOₓCl**, x = 0 / 0.025 / 0.05 / 0.075 / 0.1 · 최적 **x = 0.025 = Li₅.₉₅Zn₀.₀₂₅PS₄.₉₇₅O₀.₀₂₅Cl** ("LPSCl-ZnO") |
+    L046: **`ZnO + H₂S → ZnS + H₂O`, ΔG = −0.8 eV/H₂S** (ref [21] Hayashi 2014 에서 인용).
+    L116: **LiCl 2상·Li₂S·NMR 광폭화가 이미 진행된 x=0.1** 에서만 나온다.
+    L219: - Jang 은 x ≥ 0.075 에서 **LiCl 2상**이 섞여 순수 고용체 기울기가 아니다
+    L234: | **σ 손실의 원인** | *"O 가 방해"* + *"고x 는 LiCl 불순물"* | Track 1 분해: D0 0.65 × n_Li 0.90 × Ea 0.88 | 🔴 **그들 설명은 자기 데이터로 안 선다** — §7c·§7d |
+    L240: | **음극/CCD (축 E)** | 0.30→**0.55 mA/cm²**(1.83×), 장기 DC 0.4 mA/cm² 100 h | grand-potential SEI: O-유래 **Li₂O(5.24)·Li₃PO₄(5.73)**·LiCl(6.65) 가 전도성 Li₃P(0.70 eV) 대체 | ⭕ **방향 정합**(도핑이 Li 금속 호환 ↑). ⚠ 그들 기전 주장은 **LiZn 합금** — 
+  [critique]
+    L023: ⛔ 반대로 **논문 자체의 품질은 낮다**: 계산 0 · Rietveld 0 · 격자상수 0 · 오차막대 0 · 반복수 0 ·
+    L047: ⚠ 이 ΔG 는 **논문이 계산한 값이 아니라 소환값**이다.
+    L060: | **장기 DC** | x=0: ~52 h 에 **단락**(전압 붕괴) / x=0.025: 100 h 완주 | **0.4 mA/cm²** 고정 | `Fig. 6`. ⚠ **0.4 는 x=0 의 CCD(0.30)보다 33 % 높다** — §10-(8) |
+    L061: | **H₂S** | **0.75**(x=0, ~15 min 에 도달 후 **곡선 종료**) ↔ **0.38 cm³/g**(x=0.025, 30 min) | 분말 500 mg, 밀폐 1500 cm³, **10 % 습도** 드라이에어 글로브박스(O₂ 23 %/N₂ 77 %), 센서 Minimax-X4, 30 min | `Fig. 8a`. ⚠ **5곡선 중 4개가 0.75 에서 잘려 있다** —
+    L065: | **풀셀 40cyc 유지율** | **90.4 %** ↔ **99.7 %** | 같은 셀 | ⚠ **40사이클 절대용량은 둘 다 ≈148 mAh/g** — §10-(9) |
+    L068: | 격자상수 a / 점유율 / 밀도 | **n/a** | — | **논문·SI 어디에도 없다** |
+
+================ Y3 (wang2025_electronic_localization_yo_argyrodite.md) ================
+  [synthesis]
+    L020: Li₆PS₅Cl에 Y₂O₃로 Y³⁺→P⁵⁺(4b)+O²⁻→S²⁻(16e) 5% 공치환(Li6.1P0.95Y0.05S4.925O0.075Cl) → σ 2.75→3.53 mS/cm(+28%)·Ea 0.375→0.34 eV·σ_e 6.33→1.55×10⁻⁷ S/cm(4×↓)·H₂S ~0.47→~0.30 cm³/g, 그리고 **Li 금속 계면에서 Li₂S/Li₃P 생성 절반 이하 + in-situ 
+    L035: | Ea (25–60 °C Arrhenius) | ~0.375 eV (그림 판독) | **0.34 eV** (본문 명시) | Fig 2b,c |
+    L056: - **합성**: Li₂S(Alfa)+P₂S₅+LiCl+**Y₂O₃**(Aladdin, 99.9%) → 유성밀 500 rpm 10 h(지르코니아 1:40) → 펠릿, 석영관 밀봉 → **550 °C 10 h**(3 °C/min), 전 과정 Ar GB.
+    L059: - **전기화학**: PARSTAT 4000("PARSRAT" 오기). EIS 0.1 Hz–1 MHz·10 mV·25–60 °C. σ_e = DC 분극 0.1–0.5 V 계단. CV 0–5 V·0.1 mV/s(Li/SE/SE+C). 대칭셀: PEEK φ10, SE 300 MPa + Li foil 10 MPa. **GEIS+DRT**(0.2 mAh/cm² 간격).
+    L137: | ② aliovalent → Li 2개/Y 추가 → carrier↑ | "NPD 정련으로 Li↑ 확인" | △ NPD Li 점유 표가 그 주장을 지지하지 못함(§7-3): LPSC 0.3851(=Li4.6/f.u.?) → YO 정확히 0.5000(고정값 냄새) |
+    L153: - 단일 48h 모델(24g/T5a 분리·간극 T2 없음). NPD Li 점유: LPSC **0.3851**(직독이면 Li 4.62/f.u. — Li6이어야 할 시료에서 23% 결손), YO **정확히 0.5000**(=Li 6.00/f.u., 소수점 4자리 반올림 없는 값=고정 냄새). 본문 "증가한 Li⁺ 농도를 NPD 정련으로 확인"의 실체가 이 두 숫자라면, **carrier↑ 주장의
+  [xrd_purity]
+    L025: | 비교쌍 | **LPSC = Li₆PS₅Cl (=우리 comp1 조성)** vs **LPSC-YO = Li6.1P0.95Y0.05S4.925O0.075Cl** (x=0, 0.02, 0.05, 0.08, 0.1 스캔, 0.05가 최적=고용한계) |
+    L066: - XRD 전 조성 F-43m argyrodite; **x≥0.08에서 Li₂S·LiYS₂·미지상 불순물** → 고용한계 x=0.05.
+    L203: | 1d | x=0–0.1 XRD: x≥0.08 Li₂S·LiYS₂ 불순물 | 고용한계 x=0.05 |
+    L297: 26. **[3차] 설계 선행성 미고지** — 자기 Table S6 4행 **Li6.16P0.92In0.08S4.88O0.12Cl**(AFM 2024)이 **같은 일반식에 M=In, x=0.08**. Bi³⁺+O·Sn⁴⁺+O 행도 있음. 3행은 **같은 저자 그룹의 직전 논문**(Angew 2023). CCD 1.5는 그 표에서 **1위가 아님**(1.52가 있음). → §19.11.
+    L342: - **[3차] "M³⁺+O 공치환은 이 논문이 처음"이라고 쓰지 말 것** — 같은 일반식의 In³⁺판(Li6.16P0.92In0.08S4.88O0.12Cl, AFM 2024)이 자기 Table S6 4행에 있다(§19.11).
+    L457: | 0.08 | 2.66 | 0.351 |
+  [critique]
+    L051: | 격자 a (XRD Rietveld) | 9.84764 Å | **9.84824 Å (+0.0006 Å = +0.006%)** | §13-1 참조 |
+    L069: - 격자: +0.0006 Å "팽창"을 Y³⁺(그들 표기 162 pm)>P⁵⁺(110 pm) 근거로 설명 — §13-1(팽창이 사실상 0)·§13-2(반경 수치가 이온반경이 아님) 참조.
+    L124: - BVSE 그림(Fig 2d,e·S11)의 셀·원자 라벨(Li13…Li59, **Y2, O70/O7**)은 **정련 셀(a≈9.848 Å, F-43m)에 부분점유 Li 48h 자리를 전부 그려놓은 표시**와 일치. 즉 입력은 Table S2/S4의 Rietveld/NPD 구조다.
+    L125: - **부분 점유 처리**: softBV는 부분점유 가중을 지원하지만, LPSC-YO 그림에 **이산 원자 라벨 Y2·O70**이 명시되어 있으므로 Y/O는 **가중이 아니라 명시적(정수 점유) 원자로 decorate한 정렬 스냅샷**일 가능성이 매우 높다. 근거 2: 점유 가중(Y 0.05·O 0.019)으로 넣었다면 장벽이 1.11→0.61 eV로 **2×나 움직일 수 없다**(섭동 가중
+    L136: | ① Y³⁺(162 pm)>P⁵⁺(110 pm) → 격자 팽창 | a +0.0006 Å (+0.006%) | ✗ 사실상 0(§13-1) + 반경 수치는 이온반경 아님(§13-2). Shannon 이온반경으로도 Y³⁺(VI) 0.90 Å vs P⁵⁺(IV) 0.17 Å로 대비는 실재하나 "격자 팽창" 증거는 없음 |
+    L137: | ② aliovalent → Li 2개/Y 추가 → carrier↑ | "NPD 정련으로 Li↑ 확인" | △ NPD Li 점유 표가 그 주장을 지지하지 못함(§7-3): LPSC 0.3851(=Li4.6/f.u.?) → YO 정확히 0.5000(고정값 냄새) |
+
+================ La3 (yang2025_lao_dualdoping_argyrodite_lacl3.md) ================
+  [synthesis]
+    L003: > slug `yang2025_lao_dualdoping_argyrodite_lacl3` · DOI `10.1016/j.electacta.2025.146619` · type `exp (계산 0)` · PDF 본문 `cc9fb4bc-LaO_co_doped_LPSC_PO_bond_LaCl3____1.pdf` (11 pp) + **SI `a2f73b4e-1s2.0S0013468625009806mm
+    L014: 이 논문은 **우리 Nd₂O₃-doped modelc 프로그램의 가장 가까운 실험 자매편**이다: **Cl-rich argyrodite(Li₅.₅PS₄.₅Cl₁.₅)에 희토류 산화물(RE₂O₃=La₂O₃)을 격자 도핑** → **σ는 희생(9.58→6.23 mS/cm)하고 대기안정(P–O 결합) + Li-금속 계면(LiCl·La⁰·"LaCl₃" SEI)을 얻는** trade-off. 우리와 
+    L016: - ⚠ **명명 주의 ②**: 도핑 조성 `Li₅.₅₊₂ₓP₁₋ₓLaₓS₄.₅₋₁.₅ₓO₁.₅ₓCl₁.₅` — x=0.04 최적 = **Li₅.₅₈P₀.₉₆La₀.₀₄S₄.₄₄O₀.₀₆Cl₁.₅** (전하균형 ✓: La³⁺가 P⁵⁺ 치환 → +2 Li/La; O:La=1.5:1=La₂O₃ 화학량론 그대로). Excel 시트의 "Li5.48"은 오타(5.5+2×0.04=5.58).
+    L021: Cl-rich argyrodite Li₅.₅PS₄.₅Cl₁.₅에 **La₂O₃를 dilute 격자 도핑(La→4b(P자리)=LaS₄, O→PS₄ 코너=PS₃O)** 하면 σ는 9.58→6.23 mS/cm로 **떨어지지만**, (a) **P–O 결합이 가수분해를 억제**해 습윤공기(RH 40–55%) 안정성·500 °C 어닐 회복률(43.5% vs 11.9%)이 크게 좋아지고, (b) **Li
+    L028: | 도핑 | `Li₅.₅₊₂ₓP₁₋ₓLaₓS₄.₅₋₁.₅ₓO₁.₅ₓCl₁.₅`, x = 0, 0.02, **0.04(최적)**, 0.05, 0.10 — **La₂O₃ 단일 전구체로 La+O 동시 공급**(RE³⁺ 양이온 + O²⁻ 음이온 dual-doping; [Taklu] CuCl·[Li25] CuBr₂와 같은 "한 염 두 도펀트" 계열) |
+    L029: | 설계 계보 | ① Yao et al. **Nature 616 (2023) 77–83** [ref 38]: Li₀.₃₈₈Ta₀.₂₃₈La₀.₄₇₅Cl₃(LTLC) SE — σ 3.02 mS/cm@30 °C·Ea 0.197 eV, **cycling 중 gradient 계면 passivation층** 형성, Li 대칭셀 >5000 h(1 mAh/cm²); **Li dendrite 접촉 시 Li
+  [xrd_purity]
+    L003: > slug `yang2025_lao_dualdoping_argyrodite_lacl3` · DOI `10.1016/j.electacta.2025.146619` · type `exp (계산 0)` · PDF 본문 `cc9fb4bc-LaO_co_doped_LPSC_PO_bond_LaCl3____1.pdf` (11 pp) + **SI `a2f73b4e-1s2.0S0013468625009806mm
+    L016: - ⚠ **명명 주의 ②**: 도핑 조성 `Li₅.₅₊₂ₓP₁₋ₓLaₓS₄.₅₋₁.₅ₓO₁.₅ₓCl₁.₅` — x=0.04 최적 = **Li₅.₅₈P₀.₉₆La₀.₀₄S₄.₄₄O₀.₀₆Cl₁.₅** (전하균형 ✓: La³⁺가 P⁵⁺ 치환 → +2 Li/La; O:La=1.5:1=La₂O₃ 화학량론 그대로). Excel 시트의 "Li5.48"은 오타(5.5+2×0.04=5.58).
+    L028: | 도핑 | `Li₅.₅₊₂ₓP₁₋ₓLaₓS₄.₅₋₁.₅ₓO₁.₅ₓCl₁.₅`, x = 0, 0.02, **0.04(최적)**, 0.05, 0.10 — **La₂O₃ 단일 전구체로 La+O 동시 공급**(RE³⁺ 양이온 + O²⁻ 음이온 dual-doping; [Taklu] CuCl·[Li25] CuBr₂와 같은 "한 염 두 도펀트" 계열) |
+    L035: | 물성 | LPSC (x=0) | LPSC-La₀.₀₄ (x=0.04) | 시리즈 (x=0.02/0.05/0.10) | 출처 |
+    L041: | 구조 배치 | — | **La→4b(P자리)=LaS₄ 사면체 · O→PS₄ 코너 S 치환=PS₃O 사면체** | x≥0.05 불순물 피크(용해한계) | Fig 1a–c |
+    L070: - XRD: 전 조성 cubic argyrodite(F-43m, Li₇PS₆ PDF#34-0688 기준) 주상. **x≥0.05에서 불순물 피크(♦, 미동정)** → "dopant 용해한계" (Li/Jiang의 산화물 도핑 문헌과 동일 현상 인용). **x=0.04까지 상순수.**
+  [critique]
+    L014: 이 논문은 **우리 Nd₂O₃-doped modelc 프로그램의 가장 가까운 실험 자매편**이다: **Cl-rich argyrodite(Li₅.₅PS₄.₅Cl₁.₅)에 희토류 산화물(RE₂O₃=La₂O₃)을 격자 도핑** → **σ는 희생(9.58→6.23 mS/cm)하고 대기안정(P–O 결합) + Li-금속 계면(LiCl·La⁰·"LaCl₃" SEI)을 얻는** trade-off. 우리와 
+    L015: - ⚠ **명명 주의 ①**: 이 논문의 "**LPSC**" = **Li₅.₅PS₄.₅Cl₁.₅ (Cl-rich)** 다. litdb 다수 문헌([Taklu]·[Ma24])의 LPSC=Li₆PS₅Cl(=comp1)과 다름. 우리 modelc(Li₅.₄PS₄.₄Cl₁.₆)와 **가깝지만 동일 아님**(Cl 1.5 vs 1.6).
+    L016: - ⚠ **명명 주의 ②**: 도핑 조성 `Li₅.₅₊₂ₓP₁₋ₓLaₓS₄.₅₋₁.₅ₓO₁.₅ₓCl₁.₅` — x=0.04 최적 = **Li₅.₅₈P₀.₉₆La₀.₀₄S₄.₄₄O₀.₀₆Cl₁.₅** (전하균형 ✓: La³⁺가 P⁵⁺ 치환 → +2 Li/La; O:La=1.5:1=La₂O₃ 화학량론 그대로). Excel 시트의 "Li5.48"은 오타(5.5+2×0.04=5.58).
+    L017: - ⚠ **증거 위계 주의**: **계산 0** (DFT·AIMD·NEB 전무). 그리고 **음극 LaCl₃/La⁰ 메커니즘은 본문+SI 어디에도 분광 증거가 없다** — 도식(Fig 3h–j)+선행문헌(refs 38–40, Yao Nature LaCl₃ SE 계열) 차용. §6이 이 논문의 핵심 질문("LaCl₃ 어디서 오나")을 주장 vs 증거로 분해한다.
+    L021: Cl-rich argyrodite Li₅.₅PS₄.₅Cl₁.₅에 **La₂O₃를 dilute 격자 도핑(La→4b(P자리)=LaS₄, O→PS₄ 코너=PS₃O)** 하면 σ는 9.58→6.23 mS/cm로 **떨어지지만**, (a) **P–O 결합이 가수분해를 억제**해 습윤공기(RH 40–55%) 안정성·500 °C 어닐 회복률(43.5% vs 11.9%)이 크게 좋아지고, (b) **Li
+    L026: | Host | **Li₅.₅PS₄.₅Cl₁.₅** ("LPSC", Cl-rich; σ ~10 mS/cm급, 기계 연성) |
+
+================ Nd3 (xu2026_ndo_codoping_argyrodite.md) ================
+  [synthesis]
+    L008: **우리 Nd₂O₃ 캠페인의 최근접 외부 경쟁/자매 논문.** IOP CAS(Fan Wu·Hong Li·Liquan Chen 그룹)가 Cl-rich argyrodite **Li₅.₃PS₄.₃Cl₁.₇(LPSC)** 에 **Nd–O 공도핑**(Li₅.₃₊₂ₓP₁₋ₓNdₓS₄.₃₋₁.₅ₓO₁.₅ₓCl₁.₇, 최적 x=0.025 = "LPSC-NdO")을 넣어 σ 6.99→**8.75 mS/cm*
+    L020: ⚠ **캠페인 경보**: 우리 Paper#2(Nd₂O₃@modelc Li₅.₄PS₄.₄Cl₁.₆)와 도펀트(Nd₂O₃)·모체 계열(Cl-rich argyrodite)이 같은 외부 논문이 2026-07-27 온라인 공개됨. 신규성 주장 시 이 논문과의 차별점(자리 판정 계산·전자구조/SEI 메커니즘·frozen-4f)을 반드시 명시해야 한다.
+    L026: | Ea 시리즈 | **0.292 / 0.278 / 0.283 / 0.295 / 0.312 eV** | 25–75 °C 6점 Arrhenius | 산포 존재(figure-read), R²·오차 미보고 |
+    L027: | σ_e | 4.2×10⁻⁹ → **9×10⁻¹⁰ S/cm** (4.7× 감소) | DC 분극 0.5 V, 25 °C | **x=0, 0.025 두 조성만 측정** |
+    L044: | 1a | 합성 모식도 (Li₂S+P₂S₅+LiCl+**Nd₂O₃** → BM 800 rpm 20 h → 480 °C 15 h) | PI 합성 레시피와 직접 대조 가능한 조건 |
+    L053: | 2c | LPSC-NdO pristine XPS: S 2p(PS₄³⁻)·P 2p(PS₄³⁻)·**Cl 2p(LiCl 성분 존재)**·O 1s(Li–O–P 531.8 대피크+P=O 534 소)·**Nd 3d(970–1000 eV, 노이즈 큰 raw + 다중피크 fit)** | Nd 0.2 at%로 S/N 낮음(figure-read) — Nd³⁺ "존재"만 입증, 자리·잔류 Nd₂O₃ 구분 
+  [xrd_purity]
+    L008: **우리 Nd₂O₃ 캠페인의 최근접 외부 경쟁/자매 논문.** IOP CAS(Fan Wu·Hong Li·Liquan Chen 그룹)가 Cl-rich argyrodite **Li₅.₃PS₄.₃Cl₁.₇(LPSC)** 에 **Nd–O 공도핑**(Li₅.₃₊₂ₓP₁₋ₓNdₓS₄.₃₋₁.₅ₓO₁.₅ₓCl₁.₇, 최적 x=0.025 = "LPSC-NdO")을 넣어 σ 6.99→**8.75 mS/cm*
+    L016: | 조성 | Li₅.₃₊₂ₓP₁₋ₓNdₓS₄.₃₋₁.₅ₓO₁.₅ₓCl₁.₇ (x = 0, 0.025, 0.05, 0.075, 0.1); 최적 **x=0.025 = Li₅.₃₅P₀.₉₇₅Nd₀.₀₂₅S₄.₂₆₂₅O₀.₀₃₇₅Cl₁.₇** |
+    L027: | σ_e | 4.2×10⁻⁹ → **9×10⁻¹⁰ S/cm** (4.7× 감소) | DC 분극 0.5 V, 25 °C | **x=0, 0.025 두 조성만 측정** |
+    L044: | 1a | 합성 모식도 (Li₂S+P₂S₅+LiCl+**Nd₂O₃** → BM 800 rpm 20 h → 480 °C 15 h) | PI 합성 레시피와 직접 대조 가능한 조건 |
+    L046: | 1c | RT Nyquist 5조성 — 전부 반원 없는 스파이크, 절편 ~10(x=0.025)–21 Ω(x=0.1) figure-read | 등가회로 미공개 증거; 절편 순서는 1d와 일치 |
+    L048: | 1e | DC 분극 (x=0, 0.025만): 4.2e-9 / 9e-10 S/cm | σ_e 감소 = PI 실험과 같은 방향 (§7) |
+  [critique]
+    L008: **우리 Nd₂O₃ 캠페인의 최근접 외부 경쟁/자매 논문.** IOP CAS(Fan Wu·Hong Li·Liquan Chen 그룹)가 Cl-rich argyrodite **Li₅.₃PS₄.₃Cl₁.₇(LPSC)** 에 **Nd–O 공도핑**(Li₅.₃₊₂ₓP₁₋ₓNdₓS₄.₃₋₁.₅ₓO₁.₅ₓCl₁.₇, 최적 x=0.025 = "LPSC-NdO")을 넣어 σ 6.99→**8.75 mS/cm*
+    L016: | 조성 | Li₅.₃₊₂ₓP₁₋ₓNdₓS₄.₃₋₁.₅ₓO₁.₅ₓCl₁.₇ (x = 0, 0.025, 0.05, 0.075, 0.1); 최적 **x=0.025 = Li₅.₃₅P₀.₉₇₅Nd₀.₀₂₅S₄.₂₆₂₅O₀.₀₃₇₅Cl₁.₇** |
+    L017: | 베이스라인 | LPSC = Li₅.₃PS₄.₃Cl₁.₇ (같은 그룹 Liu/Fan AFM 2022, ref [58] 계보) |
+    L020: ⚠ **캠페인 경보**: 우리 Paper#2(Nd₂O₃@modelc Li₅.₄PS₄.₄Cl₁.₆)와 도펀트(Nd₂O₃)·모체 계열(Cl-rich argyrodite)이 같은 외부 논문이 2026-07-27 온라인 공개됨. 신규성 주장 시 이 논문과의 차별점(자리 판정 계산·전자구조/SEI 메커니즘·frozen-4f)을 반드시 명시해야 한다.
+    L045: | 1b | **"제안" 구조 모델** — P/Nd 혼합 파이·S/O 파이·Cl 파이로 그린 argyrodite. Nd@P(4b)는 그림으로만 주장 | 우리 Track 2 화학식과 동일 스킴; 점유율 정련 없음 = 헛점 §11-1 |
+    L084: | 모체 | Li₅.₃PS₄.₃Cl₁.₇ (Cl 1.7, LiCl 상분리 동반) | modelc = Li₅.₄PS₄.₄Cl₁.₆ (Cl 1.6) | **최근접 자매 조성.** 그들 XRD에 LiCl ♦가 x=0.025부터 보임 → 실제 argyrodite상 Cl < 1.7 가능성 = Cl 1.6~1.7 용해한계 문헌과 정합, 우리 modelc(1.6) 선택 보강 |
+
+================ In3 (li2024_inf3_argyrodite_ultrathin_film.md) ================
+  [synthesis]
+    L001: # A Versatile InF₃ Substituted Argyrodite Sulfide Electrolyte Toward Ultrathin Films for All-Solid-State Lithium Batteries — Dabing Li et al. (USTB, Li-Zhen Fan 그룹) · **본문+SI 통합 digest**
+    L021: > *"For instance, incorporating stabilizing components like **InF₃** enhances **lattice bond energy** and **reduces polarizability**, which enables modified sulfide SEs to maintain high ionic conductivity even after orga
+    L023: 우리 리뷰어 노트 **A13** 이 여기 걸어 둔 지적: *"InF₃ 의 효과가 **In(양이온) 때문인지 F(음이온) 때문인지 원고가 안 가른다**."*
+    L031: | ④ **용매 침지 조건** | SE:용매 **1:1 질량**, 슬러리로 섞어 **말린 뒤**, **1 h**, **25 °C**. 용매 3종(polar index 2.4/3.4/4.3). σ 보존율 **co-doped 91.3/82.5/71.2 %** vs **pristine 62.5/43.7/20.8 %** | §4e — 리뷰 Fig 4c ≈ 이 논문 **`Fig. 4b,c` + `Fi
+    L039: | **본편 2024** | **InF₃** | **In→4b(P)** | **F→4a(Cl)** | **본 digest** |
+    L056: Cl-rich argyrodite **Li₅.₇PS₄.₇Cl₁.₃** 에 **InF₃ 를 격자 공도핑**(`Li₅.₇₊₂ₓP₁₋ₓInₓS₄.₇Cl₁.₃₋₃ₓF₃ₓ`)하면 **In³⁺→P⁵⁺(4b, InS₄⁵⁻ 형성)** 과 **F⁻→Cl⁻(4a)** 가 서로 다른 축을 맡아, **x = 0.02 에서 σ 최고 5.6 mS cm⁻¹**(pristine 4.8), **x = 0.06 에서 σ_e
+  [xrd_purity]
+    L056: Cl-rich argyrodite **Li₅.₇PS₄.₇Cl₁.₃** 에 **InF₃ 를 격자 공도핑**(`Li₅.₇₊₂ₓP₁₋ₓInₓS₄.₇Cl₁.₃₋₃ₓF₃ₓ`)하면 **In³⁺→P⁵⁺(4b, InS₄⁵⁻ 형성)** 과 **F⁻→Cl⁻(4a)** 가 서로 다른 축을 맡아, **x = 0.02 에서 σ 최고 5.6 mS cm⁻¹**(pristine 4.8), **x = 0.06 에서 σ_e
+    L065: | 도핑식 | **`Li₅.₇₊₂ₓP₁₋ₓInₓS₄.₇Cl₁.₃₋₃ₓF₃ₓ`**, x = 0 / 0.02 / 0.04 / 0.06 / 0.08 / 0.10 (+ SI 0.15) |
+    L067: | 조성 두 개를 쓴다 ⚠ | **x = 0.02** = `Li₅.₇₄P₀.₉₈In₀.₀₂S₄.₇Cl₁.₂₄F₀.₀₆` (**σ 챔피언 5.6**) / **x = 0.06** = `Li₅.₈₂P₀.₉₄In₀.₀₆S₄.₇Cl₁.₁₂F₀.₁₈` (**"LPSCInF" = 모든 안정성·셀 시험의 주인공**, σ 4.0). **헤드라인 σ 와 헤드라인 안정성이 서로 다른 시료**다 → §11-③ |
+    L090: | 2차상 (x > 0.08) | **LiCl · LiInS₂ · Li₈P₂S₉ · LiF** (용해도 한계) ⚠ `Fig. 1a` 에는 **LiInS₂(\*)·LiCl(♣) 만 실제로 표시**됨 — Li₈P₂S₉·LiF 는 본문 주장뿐 | [본문] + `Fig. 1a` 판독 |
+    L091: | Rietveld (x=0.06) | **R_wp 4.61 % · R_p 1.18 %**, F-43m; ≈17° 할로는 **폴리이미드 테이프** | [본문] `Fig. 1b` |
+    L100: **`Table S1` (x = 0.06 Rietveld) — 전수 기록 + 우리 검산**
+  [critique]
+    L004: > **재투입 검증 `2026-08-06`** — 같은 논문이 `litdb/inbox/55. A Versatile InF 3 Substituted Argyrodite Sulﬁde ElectrolyteToward Ultrathin Films for All-Solid-State Lithium Batteries.pdf` (**inbox #55 · 사용자 분류 폴더 `DFT`**) 로 재투입돼 **
+    L007: > **데이터 공개**: *"available on request … not publicly available due to **privacy or ethical restrictions**"* ⚠ 순수 재료 논문에 privacy/ethical 사유는 부적절한 상투구 — **[GaF₃] 후속편에 그대로 복사돼 있다**
+    L015: ## 0. 이 digest를 읽는 법 (⚠ 먼저 읽을 것)
+    L028: | ① **논문이 In/F 를 갈랐나?** | **축마다 다르다 — "반쯤 갈랐다"** | **이온전도 ✅ 완전 분리**(실험 단일도펀트 대조군 2종, dose-matched, Fig S8) · **수분 ✅ 계산으로 분리**(pristine/In-only/F-only/co-doped 4종 슬랩, Fig S22) · **유기용매 ❌ 미분리**(pristine vs co-doped 2점만, Fi
+    L048: 1. **In³⁺ 선택의 근거가 [Zhu20] = 우리가 SI 엑셀까지 전수 전사한 바로 그 논문이다** (본문 ref [20] = P. Zhu, Y. Mo, *Angew* **2020**, 59, 17472). 우리 `db/properties/zhu2020_si_hydrolysis_energies.csv` 로 검산하면 **In₂S₃ +0.599 eV (46종 중 9위)** > Li₂S +0
+    L050: 3. **In/F 기여 분리를 우리가 완성해 줄 수 있다.** 이 논문은 **수분 축은 계산으로, 전도 축은 실험으로** 갈랐지만 **용매·Li 금속 축은 못 갈랐다**. 우리 cascade 는 **양이온 단독 투입**이라 In-only 를 자연히 만든다 → §8e 에 필요한 계산 3개를 적어 뒀다.
+
+================ Ga3 (liyaru_gaf3_codoping_argyrodite.md) ================
+  [synthesis]
+    L005: > **그룹 계보 🔑**: 교신 **Li-Zhen Fan = [Fan26] 황화물 ASSB 안정성 리뷰(ECER-D-26-00097)의 교신저자와 동일**. 공저 **Yang Li = 그 리뷰의 제1저자이자 [Li25] CuBr₂ 논문 제1저자**, **Dabing Li = 그 리뷰의 공저이자 본 논문 ref [4](InF₃-치환 argyrodite, Adv. Energy Mater. 202
+    L039: | **본편** | **GaF₃** | **Ga→4b(P)** | **F→4a/4d(Cl 자리)** | 본 digest |
+    L055: Cl-rich argyrodite **Li₅.₅PS₄.₅Cl₁.₅** 에 **GaF₃를 격자 공도핑**(`Li₅.₅₊₂ₓP₁₋ₓGaₓS₄.₅Cl₁.₅₋₃ₓF₃ₓ`, 최적 **x = 4 % → Li₅.₅₈P₀.₉₆Ga₀.₀₄S₄.₅Cl₁.₃₈F₀.₁₂**)하면, **Ga³⁺→P⁵⁺(4b, GaS₄⁵⁻ 형성; 증거는 XPS S 2p·Ga 3d + 자기 선행 InF₃ 논문 인용)** 와 **F⁻→
+    L065: | 전하균형 | ✓ 자기정합: Ga³⁺가 P⁵⁺ 치환 → **+2 Li/Ga** (5.5+2x); F⁻↔Cl⁻ 등가 치환 → Li 불변. **Ga:F = 1:3 = GaF₃ 화학량론 그대로** ("한 염 두 도펀트") |
+    L067: | 전구체 | Li₂S(Alfa 99.99) · P₂S₅(Macklin 99) · LiCl(Sigma 99.99) · **GaF₃(Aladdin 99.99)** |
+    L069: | 설계 계보 | **자기 선행 = 본문 ref [34] (SI ref [4]): Li D, …, Fan L-Z, "A versatile InF₃ substituted argyrodite … ultrathin films", Adv. Energy Mater. 2024, 14(47), 2402929** — 본 논문의 **자리 배정(F→Cl 4a, Ga→P 4b)을 그 논문에서 그대로 인용**("
+  [xrd_purity]
+    L026: 1. **[정정] Raman ~285 cm⁻¹ Ga–S 밴드는 "Ga가 격자에 들어간 증거"가 아니다.** 본문은 이 밴드를 **x > 6 %에서만 나타나는 *불순물상* 형성의 신호**로 명시하고, **x ≤ 6 %에서는 "no other new peaks are observed"** 라고 못 박는다. 게다가 PS₄³⁻ 고유 피크가 **273 cm⁻¹**에 있어 284와 11 cm⁻¹밖에 안
+    L048: 2. **Fig S15(Li₂S 4.2 / Li₃P 1.1 / LiCl 6.2 / **LiF 7.4** eV)는 우리 `sei_products.json`의 외부 대조군**이다. 순서가 완전히 일치하고, **우리 파일에 없는 LiF 칸을 채워준다** → §7a.
+    L055: Cl-rich argyrodite **Li₅.₅PS₄.₅Cl₁.₅** 에 **GaF₃를 격자 공도핑**(`Li₅.₅₊₂ₓP₁₋ₓGaₓS₄.₅Cl₁.₅₋₃ₓF₃ₓ`, 최적 **x = 4 % → Li₅.₅₈P₀.₉₆Ga₀.₀₄S₄.₅Cl₁.₃₈F₀.₁₂**)하면, **Ga³⁺→P⁵⁺(4b, GaS₄⁵⁻ 형성; 증거는 XPS S 2p·Ga 3d + 자기 선행 InF₃ 논문 인용)** 와 **F⁻→
+    L067: | 전구체 | Li₂S(Alfa 99.99) · P₂S₅(Macklin 99) · LiCl(Sigma 99.99) · **GaF₃(Aladdin 99.99)** |
+    L072: | 데이터 공개 | **"available on request … not publicly available due to privacy or ethical restrictions"** ⚠ 순수 재료 논문에 privacy/ethical 사유는 부적절한 상투 문구 |
+    L089: | Raman Ga–S 284 cm⁻¹ | — | **x > 6 %에서만 출현 = 불순물상 신호** (x ≤ 6 %는 "no other new peaks") | 본문 **[본문·정정]** ⚠§7c |
+  [critique]
+    L013: ## 0. 이 digest를 읽는 법 (⚠ 먼저 읽을 것)
+    L027: 2. **[정정] 논문은 "공도핑이 Li 수송을 개선한다"고 주장하지 않는다.** 본문이 직접 **"(010) 장벽 0.723 eV는 pristine과 차이가 미미하고, Ea 0.30 eV는 undoped 0.28 eV와 comparable → *negligible influence on Li⁺ transport kinetics*"** 라고 쓴다. σ도 **5.6 → 4.5 mS/cm 감소를
+    L028: 3. **[신규] 그 정직함이 오히려 더 큰 문제를 드러낸다.** pristine σ = 5.6 mS/cm가 확보되면서 **그들의 NEB와 그들의 σ가 정량적으로 5자리 어긋난다**는 것이 계산 가능해졌다(§10-⑪). SI만으로는 볼 수 없던 결함이다.
+    L042: - **F = 전자 차단기**: DC 분극(Fig S8)에서 **F-doped·Ga-F co-doped만 전류가 0으로 떨어지고, Ga-only는 pristine과 똑같다**. σ도 F가 깎는다(F-only 2.3 vs Ga-only 6.4 mS/cm). 순환 후 음극 XPS에서 **LiF**(Fig S14) 생성.
+    L043: - **Ga = 이온/음극 합금 쪽**: Ga-only가 σ 최고(6.4 vs pristine 5.6), 표면 NEB 장벽 최저(0.354 eV), 그리고 **Li–Ga 합금 (110) 0.11 eV vs 순수 Li (100) 0.38 eV**[본문 Fig 4G,H]로 "Li 표면 확산 촉진 → 균일 도금" 서사를 담당. 순환 후 XPS **Ga 3d 18.8 eV**로 합금 생성을 주장.
+    L044: - **⚠ 그리고 이 논문 자신의 DFT는 "co-doping이 Li 수송을 좋게 한다"를 지지하지 않으며, 논문도 그렇게 주장하지 않는다** — 공도핑 표면 장벽 **0.723 eV > pristine 0.662 eV**(Fig S7b), 실험 Ea **0.30 vs 0.28 eV**, σ **4.5 vs 5.6 mS/cm**. 본문 표현 그대로 "**negligible influence 
+
+================ Sb5 (ma2024_sb_doping_lpsc_conductivity.md) ================
+  [synthesis]
+    L017: **중복 검증 통과 (단, 자매 논문 주의)**: litdb에 LSSSI/Sb-doping 논문 없음 → **신규**. 그러나 **같은 USTB·Ping Li 그룹**의 `li2025_cubr2_dualdoping_argyrodite`(CuBr₂ 도핑, ESM 2025)와 **전략·서사가 거의 동일**(Cl-rich P-기반 모체에 *제3원소(군)* 박아 σ·Li호환·대기안정 동시 개선). 
+    L019: 이 논문은 **"P-기반 argyrodite LPSC(Li₆PS₅Cl)는 σ는 좋지만(>10⁻³) 습기·Li 호환이 나쁘고, Sb-기반 argyrodite LSSSI(Li₆.₄Sn₀.₆Sb₀.₄S₅I)는 습기·Li 호환은 좋지만 σ가 낮다(10⁻⁴). 둘을 **구조 통합**하면 양쪽 장점만 취할 수 있나?"** 를 푼다. 핵심 통찰: **LSSSI를 LPSC에 "도펀트"로 녹이면**(Sn⁴⁺
+    L022: > ⚠ **명명**: **LPSC-x** = LSSSI를 x mol 비율로 도핑한 시리즈 (x=0/0.03/0.05/0.07/0.10). **LPSC-0** = 도핑 안 한 모체 Li₆PS₅Cl. **LPSC-0.05** = 최적 조성 = **Li₆.₀₂Sn₀.₀₂Sb₀.₀₃P₀.₉S₅Cl₀.₉₅I₀.₀₅** (본문 abstract 명기). 도펀트 LSSSI = **Li₆.₄Sn₀.₆Sb₀.
+    L025: σ는 높지만 습기·Li 호환이 나쁜 **P-기반 LPSC**에, σ는 낮지만 안정한 **Sb-기반 LSSSI(Sn·Sb·I 운반)** 를 *도펀트로 구조통합* 하면, **Sn⁴⁺·Sb⁵⁺·I⁻ 삼중치환**이 (무질서+Li 운반자↑+격자팽창으로) **Li⁺ 확산장벽을 intra 0.873→0.496 / inter 0.976→0.592 eV로 낮춰 σ=5.2 mS/cm**(최적 LPSC-0.05
+    L031: | 도펀트 | **LSSSI = Li₆.₄Sn₀.₆Sb₀.₄S₅I** (Sb-기반 argyrodite, Sn/Sb/I 동시 보유) |
+    L033: | 질문 | P-기반 σ 장점 + Sb-기반 안정성 장점을 *동시에* 얻을 수 있나 → **LSSSI를 LPSC에 녹여 "구조 통합"** |
+  [xrd_purity]
+    L022: > ⚠ **명명**: **LPSC-x** = LSSSI를 x mol 비율로 도핑한 시리즈 (x=0/0.03/0.05/0.07/0.10). **LPSC-0** = 도핑 안 한 모체 Li₆PS₅Cl. **LPSC-0.05** = 최적 조성 = **Li₆.₀₂Sn₀.₀₂Sb₀.₀₃P₀.₉S₅Cl₀.₉₅I₀.₀₅** (본문 abstract 명기). 도펀트 LSSSI = **Li₆.₄Sn₀.₆Sb₀.
+    L025: σ는 높지만 습기·Li 호환이 나쁜 **P-기반 LPSC**에, σ는 낮지만 안정한 **Sb-기반 LSSSI(Sn·Sb·I 운반)** 를 *도펀트로 구조통합* 하면, **Sn⁴⁺·Sb⁵⁺·I⁻ 삼중치환**이 (무질서+Li 운반자↑+격자팽창으로) **Li⁺ 확산장벽을 intra 0.873→0.496 / inter 0.976→0.592 eV로 낮춰 σ=5.2 mS/cm**(최적 LPSC-0.05
+    L030: | 비교 | **LPSC-0 (Li₆PS₅Cl, 모체)** vs **LPSC-0.05 (Li₆.₀₂Sn₀.₀₂Sb₀.₀₃P₀.₉S₅Cl₀.₉₅I₀.₀₅, 최적)** + 시리즈 x=0.03/0.07/0.10 |
+    L038: | 물성 | LPSC-0 (x=0) | **LPSC-0.05 (최적)** | 출처/조건 |
+    L041: | **Ea** | **0.29 eV** | **0.25 eV** (최저) | Fig 2b (Arrhenius slope) — x>0.05서 다시↑ |
+    L045: | **CCD (대칭 Li, RT)** | **0.5 mA/cm²** | **1.4 mA/cm²** (2.8×) | Fig 3a,b (step-increase) — x=0.07도 0.9>0.03 |
+  [critique]
+    L009: > elements: Br Cl Cu H I Li O P S Sb Sn
+    L015: **파일명 검증 통과**: 업로드명 "22._High_p…eries"는 잘렸지만(High-pressure/entropy/voltage 후보였음) **page 1 실제 제목 = "High *performance* P-based argyrodite sulfide electrolytes"** — 즉 **"high-performance" = 높은 이온전도도(5.2 mS/cm)**를 뜻함. high-
+    L017: **중복 검증 통과 (단, 자매 논문 주의)**: litdb에 LSSSI/Sb-doping 논문 없음 → **신규**. 그러나 **같은 USTB·Ping Li 그룹**의 `li2025_cubr2_dualdoping_argyrodite`(CuBr₂ 도핑, ESM 2025)와 **전략·서사가 거의 동일**(Cl-rich P-기반 모체에 *제3원소(군)* 박아 σ·Li호환·대기안정 동시 개선). 
+    L019: 이 논문은 **"P-기반 argyrodite LPSC(Li₆PS₅Cl)는 σ는 좋지만(>10⁻³) 습기·Li 호환이 나쁘고, Sb-기반 argyrodite LSSSI(Li₆.₄Sn₀.₆Sb₀.₄S₅I)는 습기·Li 호환은 좋지만 σ가 낮다(10⁻⁴). 둘을 **구조 통합**하면 양쪽 장점만 취할 수 있나?"** 를 푼다. 핵심 통찰: **LSSSI를 LPSC에 "도펀트"로 녹이면**(Sn⁴⁺
+    L021: > ⚠ **전압 기준**: 본문 전부 **Li/Li⁺ 기준** (In/InLi 아님). CV·full-cell·NCM811 모두 vs Li⁺/Li (2.6–4.4 V).
+    L022: > ⚠ **명명**: **LPSC-x** = LSSSI를 x mol 비율로 도핑한 시리즈 (x=0/0.03/0.05/0.07/0.10). **LPSC-0** = 도핑 안 한 모체 Li₆PS₅Cl. **LPSC-0.05** = 최적 조성 = **Li₆.₀₂Sn₀.₀₂Sb₀.₀₃P₀.₉S₅Cl₀.₉₅I₀.₀₅** (본문 abstract 명기). 도펀트 LSSSI = **Li₆.₄Sn₀.₆Sb₀.
+
+================ Ta5 (wu2026_ta_argyrodite_selfpassivating.md) ================
+  [synthesis]
+    L001: # High-Conductivity Argyrodite Electrolyte with Self-Passivating Stability for Single-Electrolyte All-Solid-State Lithium Batteries — Wu et al. (Angew. Chem. Int. Ed. 2026)
+    L003: > slug `wu2026_ta_argyrodite_selfpassivating` · DOI `10.1002/anie.202523225` · type `exp 주도 + DFT/AIMD 보조 (+ COMSOL phase-field)` · PDF `82ea256b-c0d36890(본문) + bc1e6898(SI)` · digested `2026-08-19` · status ✅ · 태그 **[외부
+    L005: > elements: Li, P, S, Cl, Br, Ta, Nb, Mo, W, Ce, La, Fe, Y, Cr, As, Bi, Sb, Si, Ge, Sn, In, O, Ni, Co, Mn
+    L008: > **저자**: Xin Wu, Lixin Liang, Bingxuan Du, Yiwen Liu, Zhenjie Zhang, Yu Shi, **Shaochun Tang\***, **Guangjin Hou\***, **Haoshen Zhou\***, **Ping He\*** (Nanjing University 에너지과학공학 + 고체미구조 국가연구실 / 대련화물연구소 DICP) · *Angew.
+    L016: 1. **실험층 (강함)** — `Li5.5PS4.5Cl1.5−xBrx` 이중 할로겐 + P-자리 Ta⁵⁺ 치환으로 σ 12 mS/cm(30 °C), CCD 2.4 mA/cm², 대칭셀 1600 h, NCM811 full cell 1200 cyc 81 %, 10×6 cm² 파우치 200 cyc 96.4 %. XRD/Rietveld·XANES/EXAFS·MAS NMR·SLR NMR·XPS·To
+    L017: 2. **계산층 (약함)** — 밴드갭 스크리닝(Fig. 2a, Fig. S5), cNEB 장벽(Fig. 3g), AIMD Li 확률밀도(Fig. 3h), ICOHP(Fig. 3k, Fig. S11), CDD/정전퍼텐셜(Fig. 3j, Fig. S10), COMSOL phase-field(Fig. 5g, Fig. S22). **이 층은 §4 감사에서 여러 군데가 무너진다.** 특히 **AIM
+  [xrd_purity]
+    L016: 1. **실험층 (강함)** — `Li5.5PS4.5Cl1.5−xBrx` 이중 할로겐 + P-자리 Ta⁵⁺ 치환으로 σ 12 mS/cm(30 °C), CCD 2.4 mA/cm², 대칭셀 1600 h, NCM811 full cell 1200 cyc 81 %, 10×6 cm² 파우치 200 cyc 96.4 %. XRD/Rietveld·XANES/EXAFS·MAS NMR·SLR NMR·XPS·To
+    L062: | x (Ta) | 0 | 0.02 | 0.04 | **0.06** | 0.08 | 0.10 |
+    L066: | 2차상 | — | — | — | — | LiCl+미지 | LiCl+미지 |
+    L081: | **EXAFS Ta–S** | CN **4.11 ± 0.2**, d **2.26 ± 0.03 Å** | k 3–12 Å⁻¹, R 1.3–2.6 Å, k³ | Table S10 → **TaS₄ 사면체 확정** |
+    L317: | 2b | XRD x = 0–0.10, (311)/(222) 저각 이동, x ≥ 0.08 LiCl 2차상 | Ta 고용한계 ≈ 0.06–0.08 — **우리 도핑 cascade 의 고용한계 감각치** |
+    L321: | 3b,c | Ta L₃ wavelet/FT-EXAFS, Ta–S ≈1.8 Å (R+ΔR) | **Ta 가 4b 에 들어가 TaS₄ 를 만든다** = 우리 Track2 자리판정 방법의 외부 사례 |
+  [critique]
+    L005: > elements: Li, P, S, Cl, Br, Ta, Nb, Mo, W, Ce, La, Fe, Y, Cr, As, Bi, Sb, Si, Ge, Sn, In, O, Ni, Co, Mn
+    L016: 1. **실험층 (강함)** — `Li5.5PS4.5Cl1.5−xBrx` 이중 할로겐 + P-자리 Ta⁵⁺ 치환으로 σ 12 mS/cm(30 °C), CCD 2.4 mA/cm², 대칭셀 1600 h, NCM811 full cell 1200 cyc 81 %, 10×6 cm² 파우치 200 cyc 96.4 %. XRD/Rietveld·XANES/EXAFS·MAS NMR·SLR NMR·XPS·To
+    L021: > ⚠ **전압 기준**: 이 논문은 전부 **vs Li/Li⁺** (In/InLi 환산 불필요). 그래서 우리 grand-potential onset 2.256 V 와 **같은 축**에서 비교할 수 있다 — 드문 경우다.
+    L027: **Cl/Br 이중 할로겐(음이온 무질서 최대) + P-자리 Ta⁵⁺ 6 mol% 로 σ 12 mS/cm 를 만들고, Ta 가 양극쪽엔 절연성 LiTaO₃(CEI)·음극쪽엔 금속성 Ta⁰(SEI)를 만들어 "자기부동태(self-passivating)"로 0.1–4.3 V 실용창을 얻었다** — 실험 성능은 최상급이지만, 그것을 설명하는 DFT 층(밴드갭 스크리닝·NEB·AIMD)은 **셀 크
+    L036: | 1단계 | 음이온: `Li5.5PS4.5Cl1.5−xBrx`, x = 0→1.5 · **x = 0.75 최적** (ΔS_conf 최대) |
+    L037: | 2단계 | 양이온: `Li5.5P1−xTaxS4.5Cl0.75Br0.75`, x = 0→0.10 · **x = 0.06 최적** |
+
+================ Al3 (he2023_halogen_chemistry_solid_electrolytes.md) ================
+  [quote]
+    L116: | Li₅.₄Al₀.₂PS₅Br | **Al³⁺ → Li 자리** | 2.4×10⁻³ (RT) | – | SI-38 → **133** | Zhang Z. et al., *J. Power Sources* **450**, 227601 (2020) |
+    L162: | 1 | **HSE 연표 1923→2021** + 각 계열 결정구조 썸네일 (LiAlCl₄ 1923 · LiX 이온전도 1930 · Li–LiI–AgI 박막전지 1969 · LiAlCl₄ σ 1977 · Li₂MCl₄ 1981 · Li₂ZnI₄ 올리빈 1989 · **Li₆PS₅X 2008** · Li₇P₂S₈I 2015 · **Li₃YBr₆/Li₃YCl₆ 4 V 2018** · Li₂Sc
+    L173: | **6** | 셀 성능 산점도 — **비용량(mAh g⁻¹, 100–240) vs rate(C, 0–0.25)**, 14개 셀. 최고점 `figure-read ≈` **235 @ 0.1 C = TiS₂–Li₅.₄Al₀.₂PS₅Br–Li**(ref 133); Cl-rich 계는 NMC622–Li₅.₅PS₄.₅Cl₁.₅–Li-In `≈158 @ 0.05 C`(ref 156), LiCoO₂@L
+    L375: | **Al³⁺** | **Li⁺ 자리** (Li₅.₄**Al₀.₂**PS₅Br) | Al³⁺ 1개당 Li 공공 2개 | 2.4×10⁻³ (RT) | – | 본문-ref **133** = Zhang Z. 2020 *JPS* 450, 227601 |
+    L406: > **원전 두 편(Adeli 2021 *Chem. Mater.* 33, 146 · Zhang Z. 2020 *JPS* 450, 227601)을 우리가 직접 확인해야 한다.**
+    L591: | **1** | *"aliovalent 도핑이 argyrodite σ 를 올린다/내린다"* — **두 리뷰가 갈린 지점** | p834 첫 문장 + `Table S1` SI-39 | **Adeli, Bazak, Huq, Goward, Nazar, *Chem. Mater.* 33, 146 (2021)** (본문-ref 149) + **Zhang Z. et al., *J. Power Sourc
+  [critique]
+    L003: > slug `he2023_halogen_chemistry_solid_electrolytes` · DOI `10.1038/s41570-023-00541-7` · type **review (자체 계산 0 · 자체 실험 0 — 전 수치가 2차 인용)** · PDF `litdb/inbox/102._Halogen_chemistry_of_solid_electrolytes_in_allsolidstate
+    L013: ## 0. ⛔ 이 digest 를 쓰는 규율 — **리뷰는 2차 인용이다**
+    L061: ## 3. ★5 실험 σ·Ea 대표값 — `Table S1` **전문 이식** (전부 2차 인용)
+    L405: > Liang 2026 이 그 반대를 말한다면, **어느 쪽도 1차 데이터가 아니므로 둘 다 인용하면 안 되고**,
+    L406: > **원전 두 편(Adeli 2021 *Chem. Mater.* 33, 146 · Zhang Z. 2020 *JPS* 450, 227601)을 우리가 직접 확인해야 한다.**
+    L483: | 항목 | 이 리뷰 (전부 2차 인용) | 우리 | 판정 |
+
+================ Cu1 (taklu2021_cucl_dualdoping_air_stability_argyrodite.md) ================
+  [synthesis]
+    L001: # Dual CuCl doped argyrodite superconductor to boost interfacial compatibility and air stability for all-solid-state Li metal batteries — Taklu et al. (Nano Energy 2021)
+    L003: > slug `taklu2021_cucl_dualdoping_air_stability_argyrodite` · DOI `10.1016/j.nanoen.2021.106542` · type `exp (+ DFT 보조: VASP/PAW Li migration path)` · PDF `82ea256b-cd968a22-20._Dual_C…teries.pdf` · digested `2026-06-26`
+    L016: **검증 통과 — 신규 논문, 중복 아님.** 파일명 "20._Dual_C…teries"는 잘렸지만 **표지(p.1) 확인 결과 = "Dual CuCl doped argyrodite … air stability … batteries"** — 정확히 argyrodite 황화물 SE 논문. li2025(CuBr₂)·cha2024(dual-compatible halide)·sundar2025(co
+    L021: > | 도펀트 | **CuCl** (Cu + Cl) | **CuBr₂** (Cu + Br) |
+    L031: > **=> Taklu 2021 = li2025의 *4년 앞선 예고편*.** 둘 다 "Cu 양이온을 P자리(4b)에 + 할라이드 음이온으로 *이원* 도핑 → σ + Li 금속 호환 + 대기안정 동시 개선" 이라는 **같은 전략 패밀리**. 단 변수(Cl vs Br)·모체(stoich vs Cl-rich)·DFT 깊이·full-cell 유무가 달라 **별개 entry로 보관 가치**. li20
+    L033: 이 논문이 푸는 질문: **"naturally abundant·저가 CuCl 하나를 argyrodite에 *이원*(Cu 양이온 + Cl 음이온) 도핑하면, (1) 이온전도, (2) Li 금속과의 계면 호환성/dendrite 억제, (3) 대기(H₂S) 안정성을 *동시에* 끌어올릴 수 있는가?"** 핵심 통찰 3개:
+  [xrd_purity]
+    L001: # Dual CuCl doped argyrodite superconductor to boost interfacial compatibility and air stability for all-solid-state Li metal batteries — Taklu et al. (Nano Energy 2021)
+    L003: > slug `taklu2021_cucl_dualdoping_air_stability_argyrodite` · DOI `10.1016/j.nanoen.2021.106542` · type `exp (+ DFT 보조: VASP/PAW Li migration path)` · PDF `82ea256b-cd968a22-20._Dual_C…teries.pdf` · digested `2026-06-26`
+    L004: > **저자**: **Bereket Woldegbreal Taklu**, **Wei-Nien Su**(교신), Yosef Nikodimos, Keseven Lakshmanan, Nigusu Tiruneh Temesgen, Pei-Xuan Lin, Shi-Kai Jiang, Chen-Jui Huang, Di-Yan Wang, Hwo-Shuenn Sheu, **She-Huang Wu**(교신),
+    L009: > elements: Br Cl Cu Ge H Li O P S
+    L010: > methods: arrhenius, bvse, dft, dos, esw, functional, md, mlip, pseudo
+    L016: **검증 통과 — 신규 논문, 중복 아님.** 파일명 "20._Dual_C…teries"는 잘렸지만 **표지(p.1) 확인 결과 = "Dual CuCl doped argyrodite … air stability … batteries"** — 정확히 argyrodite 황화물 SE 논문. li2025(CuBr₂)·cha2024(dual-compatible halide)·sundar2025(co
+  [critique]
+    L001: # Dual CuCl doped argyrodite superconductor to boost interfacial compatibility and air stability for all-solid-state Li metal batteries — Taklu et al. (Nano Energy 2021)
+    L003: > slug `taklu2021_cucl_dualdoping_air_stability_argyrodite` · DOI `10.1016/j.nanoen.2021.106542` · type `exp (+ DFT 보조: VASP/PAW Li migration path)` · PDF `82ea256b-cd968a22-20._Dual_C…teries.pdf` · digested `2026-06-26`
+    L009: > elements: Br Cl Cu Ge H Li O P S
+    L016: **검증 통과 — 신규 논문, 중복 아님.** 파일명 "20._Dual_C…teries"는 잘렸지만 **표지(p.1) 확인 결과 = "Dual CuCl doped argyrodite … air stability … batteries"** — 정확히 argyrodite 황화물 SE 논문. li2025(CuBr₂)·cha2024(dual-compatible halide)·sundar2025(co
+    L018: > ### ⚠⚠ li2025와의 관계 — **자매(sibling)지만 별개 논문** (force-fit / 중복 처리 금지)
+    L021: > | 도펀트 | **CuCl** (Cu + Cl) | **CuBr₂** (Cu + Br) |
+
+================ Ca2_Ge4 (muy2025_li7ps6_dopant_engineering_conductivity.md) ================
+  [ca]
+    L157: | Ca_Li | 10^−8.0 | Li₅.₃₅Ca₀.₁PS₄.₅Cl₁.₅₅ (논문이 인용, σ 10.2 mS/cm) | 10^20.6 | **28.6 decade** |
+    L235: | 3 | **24종 치환 도펀트의 평형농도**(S/P/Li 부격자 3구획, 10⁻²⁰–10¹² cm⁻³) | ★★ ★1·★2 의 본체. 픽셀 실측값 §3.3. **순위**: Cu_Li ≫ Br_S > Si_P ≈ Na_Li > Mg_Li > Zn_Li ≫ Cl_S ≫ I_S ≫ Ca_Li ≫ F_S ≫ Ge_P ≫ (나머지 11종 축 아래) |
+    L312: - **Ca²⁺ 는 Mg/Zn 보다 불리하지만 실용 농도로 도핑 가능**하다고 씀 ⇒ 근거로 Li₅.₃₅Ca₀.₁PS₄.₅Cl₁.₅₅ (σ 10.2 mS/cm, Adeli 2021) 인용. **그런데 계산값이 10^−8.0 cm⁻³ 다** (§10.2).
+    L370: | Ca_Li | **10^−8.0** | *"Mg·Zn 보다 불리하지만 **실용적으로 유의미한 농도로 도핑 가능**"* |
+    L563: | **이가원자가 처리** | Mg²⁺·Zn²⁺·Ca²⁺ on Li⁺ 가 정확히 그 경우 — **결함 절반은 자기무결 해로, MD 절반은 Li 공공으로** | |
+  [ge]
+    L003: > slug `muy2025_li7ps6_dopant_engineering_conductivity` · DOI `10.1021/acs.chemmater.4c01049` · type `DFT(결함열역학) + MLIP-MD(DeePMD) + 실험(합성·XRD·EIS)` · PDF `1ef700ac-104._Optimizing…pdf` (+ SI `6ca561e7-104._Sup_…pdf`) · 
+    L005: > elements: Li, P, S, Cl, Br, I, F, O, N, Mg, Si, Ge, Sn, C, B, Al, Ga, In, Y, La, Ce, Zr, Hf, Na, Cu, Zn, Ca
+    L008: > ⛔ **이 digest 의 수치는 전부 소환값이다.** 우리 `db/properties/*` 절대값과 같은 표에 놓을 때는
+    L016: ## 0. 이 digest 를 읽는 법 — 우리가 왜 이걸 먹었나
+    L028: > ### 🔑 이 digest 의 두 줄 판정
+    L088: 전부 `Fig. 5` 의 색지도다. 아래는 **컬러바 역변환 figure-read** (본 digest 가 픽셀에서 역산;
+  [al]
+    L303: 저자 가설 = *"실제 RT 의 oct/tet 부분점유는 **고온에서 동결된 준안정 구조(kinetically trapped)** 다"*
+    L313: - **Al³⁺ on Li 는 매우 불리** ⇒ 보고된 Li₆.₁₅Al₀.₁₅Si₁.₅₅S₆ 는 *"열역학적으로 안정한 게 아니라 준안정"* 이라고 해석.
+    L315: ⚠ **Ge_P 실측이 10^−13.9 cm⁻³ 다.** Al 에는 "준안정" 딱지를 붙이고 Ge 에는 "일치" 라고 쓴다(§10.2).
+    L372: | Al_Li | 축 아래 | *"보고된 합성은 **준안정** 구조일 것"* |
+    L609: | **2** | **모상에 음이온 부격자 무질서가 없다** | 우리 계의 성능 기전이 바로 그 무질서(S/Cl 4a·4d 교환)다. 이 논문의 평형 판정은 *"할로겐은 oct 만 차지"* 라고 답하므로 **우리 기전을 원리적으로 못 낸다**. 저자도 인정하고 *"동결된 준안정"* 으로 설명한다(§8.2) |
+
+================ W6 (lee2024_multicomponent_argyrodite_mixed_oxidation_mtp.md) ================
+  [synthesis]
+    L025: > **우리 co-doping 캠페인과 정면으로 같은 문제설정**(다성분 치환 + 교호작용 + 합성가능성 필터).
+    L121: - **van Hove 상관함수**: 군(1)·군(3) Li₅.₇₅Si₀.₂₅Sb₀.₂₅W₀.₅S₅I는 500 ps 동안 **~4 Å에 강한 피크**
+    L133: > (본문은 "over 500 ps"). → **T12 로 우리가 van Hove 를 도입할 때 컬러 정규화 기준을 반드시 명시할 것.**
+    L150: **합성가능성 기술자: E_hull < 50 meV/atom** (참고문헌 59–61 근거).
+    L151: > 🔑 우리 cascade에는 **hull 기반 합성가능성 필터가 없다**(Δe = host 대비 상대 형성E만).
+    L163: 4. 스냅샷 **1,500개** 추출(pymatgen) → 5. 각 스냅샷 **single-point DFT @ optB88-vdW** 로 E·F 취득.
+  [w6]
+    L001: # Design of multicomponent argyrodite based on a mixed oxidation state as promising solid-state electrolyte using moment tensor potentials — Ji Won Lee (J. Mater. Chem. A 2024)
+    L003: > slug `lee2024_multicomponent_argyrodite_mixed_oxidation_mtp` · DOI `10.1039/d4ta00361f` · type `MLIP(MTP) + DFT` ·
+    L005: > 본문 7 pp + ESI 29 pp · digested 2026-07-28 · status ✅✅ (본문 + ESI **양쪽 다 실물 독립 검증 완료**)
+    L008: > 🔁 **본문 실물 독립 검증 2026-08-04 → §11** (`litdb/inbox/2. Design of multicomponent argyrodite…potentials.pdf`
+    L009: > — **inbox #2 · 사용자 분류 폴더 `이상욱`**; 네이티브 텍스트 레이어 보유 → 본문 7 pp 전문 재판독 +
+    L010: > **Fig 1–4 원해상도 이미지 판독**(Fig 2·4 마커 좌표 실측, Fig 3e 축 라벨 확대).
+
+================ bai2020_Si (bai2020_argyrodite_review_progress.md) ================
+  [si]
+    L009: > elements: Br Cl H I Li Nd O P S Si
+    L020: 2. **구조 변형(structural modification)이 만능 레버**: aliovalent 치환·도핑으로 **이온전도도와 안정성을 *동시에*** 끌어올릴 수 있다 — 특히 **anion site disorder(S²⁻/X⁻ 4a·4d 자리 섞임)** 가 inter-cage 점프 장벽을 낮춰 superionic을 켜고, **HSAB(연-경 산염기) 기반 양이온 치환(Sn/Sb)·O 
+    L035: Li-argyrodite Li₆PS₅X(X=Cl/Br/I) SE 한 패밀리를 **결정구조·구조튜닝(치환/도핑)·합성·계면(양극+음극)·대기안정·셀통합** 6토픽으로 펼친 24쪽 종설. 결론: **argyrodite는 σ(~10⁻²)·연성·전기화학안정의 균형으로 황화물 중 최유망이나, (1) 수분취약(H₂S), (2) 양극 고전압 산화분해, (3) 합성편차가 병목이고, 이를 *aliovalen
+    L044: | 대상 | **Li-argyrodite Li₆PS₅X (X=Cl,Br,I) 전용** + 치환계 Li₆₊ₓM(M=Si/Ge/Sn/Sb)·Li₇₋ₓPS₆₋ₓX·oxysulfide·LiBH₄ argyrodite. 비교군으로 oxide(LLZO/LLTO/LATP)·기타 황화물(LGPS·Li₂S–P₂S₅) 표만. |
+    L048: | 핵심 그림 | **Fig 1**(결정구조+3종 Li 점프), Fig 2(LPSI-20Sn 대기안정), Fig 3·4(Si/Sb 치환 lattice·disorder), **Fig 5**(점프거리 vs annealing T·σ), **Fig 6**(UMA+RTA 합성), Fig 7(용액합성 결정화), Fig 8(NCM111 침투 양극) |
+    L058: | **2** | 결정구조 | F-43m 입방; S²⁻(4d) + X⁻(4a) octahedral; PS₄(4b 16e tetra); Li 24g/48h cage; **3종 점프(doublet 48h–24g–48h / intra-cage 48h–48h / inter-cage 48h–48h)**; anion disorder(Cl/Br/I)가 inter-cage 활성화 | comp1/modelc
+  [al_mg_ca]
+    L132: - **Al³⁺ 치환(Li₆PS₅Br, Zhang ref 91)**: Li⁺ 자리 소량 Al → **vacancy 변화 + inter-cage jump 단축** → σ↑(주원인 = vacancy/jump, lattice 아님).

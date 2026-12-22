@@ -1,0 +1,378 @@
+{
+  "duplicate_keys": {
+    "card": [],
+    "designs": []
+  },
+  "card_sha256": "74ce9d7a2443f55247d416d7f4743bf6baf9266350228f6a5d2264e11494592e",
+  "cif_sha256": "1ef12658d2c64346485da32038caf6503b037faa9b1355c03ed1a5b7961b3aa1",
+  "quote_audit": [
+    {
+      "id": "Ag1",
+      "class": "녹음",
+      "digest": "choi2025_silver_exsolution_argyrodite_anode_free.md",
+      "quote": "불순물 없는 아지로다이트",
+      "n_hits": 1,
+      "lines": [
+        [
+          69,
+          "- **XRD**: 불순물 없는 아지로다이트 · (311) 29.8° · (222) 31.3° · Ag 가 늘수록 저각 이동 · I(222)/I(311) 증가 → 저자 해석 *\"Ag⁺ preferentially occupies the (222) plane\"* (p.3). ✎ 원자료 `Figure 1c`: **I(222)/I(311) = 0.69 · 0.83 · 1.23 · 1.24** (x = 0 · 0.2 · 0.4 · 0.6) · (311) 29.90 → 29.82 → 29.77 → 29.69° · (222) 31.27 → 31.22 → 31.14 → 31.06° (곡선 꼭짓점 · 배경 10 분위수 뺌). Si 내부 표준 봉우리 28.4° (`Fig. 1c` 점선)."
+        ]
+      ]
+    },
+    {
+      "id": "Mg2",
+      "class": "녹음",
+      "digest": "muy2025_li7ps6_dopant_engineering_conductivity.md",
+      "quote": "전 조성 phase-pure",
+      "n_hits": 1,
+      "lines": [
+        [
+          284,
+          "- **상순도**: 전 조성 phase-pure. 단 **Li₅.₂₅Mg₀.₂₅PS₄.₇₅Cl₁.₂₅ 에서 MgS 흔적**"
+        ]
+      ]
+    },
+    {
+      "id": "Si4",
+      "class": "녹음",
+      "digest": "jung2026_sio2_cosubstitution_mechanical_argyrodite.md",
+      "quote": "x = 0 / 0.1 / 0.2 상순수 argyrodite",
+      "n_hits": 1,
+      "lines": [
+        [
+          111,
+          "| **XRD** (`Fig. 1b`) | x = 0 / 0.1 / 0.2 상순수 argyrodite (기준 **ICSD no. 418490**). x = 0.3 만 Li₃PO₄ + LiCl |"
+        ]
+      ]
+    },
+    {
+      "id": "Zn2",
+      "class": "거의 안 녹음",
+      "digest": "jang2023_zno_cosubstitution_argyrodite.md",
+      "quote": "이 x ≥ 0.075 에서만",
+      "n_hits": 1,
+      "lines": [
+        [
+          248,
+          "그런데 그들 자신의 `Fig. 1a` 는 **LiCl(`*`)이 x ≥ 0.075 에서만** 나온다고 하고, `Fig. 8d`/`Fig. S7` 도 같다."
+        ]
+      ]
+    },
+    {
+      "id": "Y3",
+      "class": "거의 안 녹음",
+      "digest": "wang2025_electronic_localization_yo_argyrodite.md",
+      "quote": "x≥0.08에서 Li₂S·LiYS₂",
+      "n_hits": 1,
+      "lines": [
+        [
+          66,
+          "- XRD 전 조성 F-43m argyrodite; **x≥0.08에서 Li₂S·LiYS₂·미지상 불순물** → 고용한계 x=0.05."
+        ]
+      ]
+    },
+    {
+      "id": "La3",
+      "class": "거의 안 녹음",
+      "digest": "yang2025_lao_dualdoping_argyrodite_lacl3.md",
+      "quote": "x≥0.05에서 불순물 피크",
+      "n_hits": 1,
+      "lines": [
+        [
+          70,
+          "- XRD: 전 조성 cubic argyrodite(F-43m, Li₇PS₆ PDF#34-0688 기준) 주상. **x≥0.05에서 불순물 피크(♦, 미동정)** → \"dopant 용해한계\" (Li/Jiang의 산화물 도핑 문헌과 동일 현상 인용). **x=0.04까지 상순수.**"
+        ]
+      ]
+    },
+    {
+      "id": "Nd3",
+      "class": "거의 안 녹음",
+      "digest": "xu2026_ndo_codoping_argyrodite.md",
+      "quote": "x≥0.05부터 LiCl",
+      "n_hits": 1,
+      "lines": [
+        [
+          51,
+          "| 2a | XRD 5조성 + 29–33° 줌. * film(폴리이미드)·**♦ LiCl** 마커. 줌의 점선 가이드: x=0(~30.05°)→x=0.025(**~30.4°, +0.3° 이상 우이동** figure-read)→x=0.05–0.075 좌회귀→x=0.1 소폭 우 | **♦가 x=0.025에도 찍혀 있음** — 본문 \"x≥0.05부터 LiCl\"과 불일치 (§11-3); +0.3° ≈ ~1% 수축은 x=0.025치고 과대 — 내부표준 없음 (§11-2) |"
+        ]
+      ]
+    },
+    {
+      "id": "In3",
+      "class": "거의 안 녹음",
+      "digest": "li2024_inf3_argyrodite_ultrathin_film.md",
+      "quote": "2차상 (x > 0.08)",
+      "n_hits": 1,
+      "lines": [
+        [
+          90,
+          "| 2차상 (x > 0.08) | **LiCl · LiInS₂ · Li₈P₂S₉ · LiF** (용해도 한계) ⚠ `Fig. 1a` 에는 **LiInS₂(\\*)·LiCl(♣) 만 실제로 표시**됨 — Li₈P₂S₉·LiF 는 본문 주장뿐 | [본문] + `Fig. 1a` 판독 |"
+        ]
+      ]
+    },
+    {
+      "id": "Ga3",
+      "class": "거의 안 녹음",
+      "digest": "liyaru_gaf3_codoping_argyrodite.md",
+      "quote": "고용한계 = 6 %",
+      "n_hits": 1,
+      "lines": [
+        [
+          367,
+          "| **Fig 1** | A | XRD x = 0–10 % + 확대. **17° 넓은 배경 = 폴리이미드 테이프**(대기차단용), x ≤ 6 % 단상 F-43m(Li₇PS₆ PDF#34-0688 기준), **x > 6 % Li₂S 27.52° + LiCl 34.84°** | ✓ **고용한계 = 6 %**가 XRD로 명시된 드문 케이스 |"
+        ]
+      ]
+    },
+    {
+      "id": "Sb5",
+      "class": "거의 안 녹음",
+      "digest": "ma2024_sb_doping_lpsc_conductivity.md",
+      "quote": "x = 0.07/0.10 = Sb₂S₃ + SbSI 석출",
+      "n_hits": 1,
+      "lines": [
+        [
+          98,
+          "- **XRD** (Fig 1b): **x ≤ 0.05 = phase-pure cubic F-43m argyrodite** (표준 Li₆PS₅Cl과 정합, 타상 peak 없음). **x = 0.07/0.10 = Sb₂S₃ + SbSI 석출**(LSSSI 용해한계 초과). → **고용한계 ≈ x 0.05–0.07**."
+        ]
+      ]
+    },
+    {
+      "id": "Ta5",
+      "class": "거의 안 녹음",
+      "digest": "wu2026_ta_argyrodite_selfpassivating.md",
+      "quote": "x ≤ 0.06 단상, x ≥ 0.08 LiCl + 미지상",
+      "n_hits": 1,
+      "lines": [
+        [
+          365,
+          "- XRD: x ≤ 0.06 단상, x ≥ 0.08 LiCl + 미지상 → **고용한계 ≈ 0.06–0.08**"
+        ]
+      ]
+    },
+    {
+      "id": "Al3",
+      "class": "짝 시험만",
+      "digest": "he2023_halogen_chemistry_solid_electrolytes.md",
+      "quote": "Li₅.₄Al₀.₂PS₅Br",
+      "n_hits": 3,
+      "lines": [
+        [
+          116,
+          "| Li₅.₄Al₀.₂PS₅Br | **Al³⁺ → Li 자리** | 2.4×10⁻³ (RT) | – | SI-38 → **133** | Zhang Z. et al., *J. Power Sources* **450**, 227601 (2020) |"
+        ],
+        [
+          162,
+          "| 1 | **HSE 연표 1923→2021** + 각 계열 결정구조 썸네일 (LiAlCl₄ 1923 · LiX 이온전도 1930 · Li–LiI–AgI 박막전지 1969 · LiAlCl₄ σ 1977 · Li₂MCl₄ 1981 · Li₂ZnI₄ 올리빈 1989 · **Li₆PS₅X 2008** · Li₇P₂S₈I 2015 · **Li₃YBr₆/Li₃YCl₆ 4 V 2018** · Li₂Sc₂/₃Cl₄·LiₓScCl₃₊ₓ·Li₅.₄Al₀.₂PS₅Br·Li₃ErI₆ 2020 · 습식합성·Li 계면 2021) | **원고 서론 1문단의 뼈대 그대로.** \"argyrodite 2008 / 할라이드 2018\" 두 분기점만 인용해도 서론이 선다 |"
+        ]
+      ]
+    },
+    {
+      "id": "Cu1",
+      "class": "기록만",
+      "digest": "taklu2021_cucl_dualdoping_air_stability_argyrodite.md",
+      "quote": "2차상 (x>0.1)",
+      "n_hits": 1,
+      "lines": [
+        [
+          83,
+          "| 2차상 (x>0.1) | **Li₂S, LiCl** (피크 split·신규 peak) | Cu가 4b서 P 치환 → P 부족분이 Li₂S/LiCl로 (Sb/Si 도핑 peak split과 동류) |"
+        ]
+      ]
+    },
+    {
+      "id": "Ca2",
+      "class": "기록만",
+      "digest": "muy2025_li7ps6_dopant_engineering_conductivity.md",
+      "quote": "Li₅.₃₅Ca₀.₁PS₄.₅Cl₁.₅₅",
+      "n_hits": 2,
+      "lines": [
+        [
+          157,
+          "| Ca_Li | 10^−8.0 | Li₅.₃₅Ca₀.₁PS₄.₅Cl₁.₅₅ (논문이 인용, σ 10.2 mS/cm) | 10^20.6 | **28.6 decade** |"
+        ],
+        [
+          312,
+          "- **Ca²⁺ 는 Mg/Zn 보다 불리하지만 실용 농도로 도핑 가능**하다고 씀 ⇒ 근거로 Li₅.₃₅Ca₀.₁PS₄.₅Cl₁.₅₅ (σ 10.2 mS/cm, Adeli 2021) 인용. **그런데 계산값이 10^−8.0 cm⁻³ 다** (§10.2)."
+        ]
+      ]
+    },
+    {
+      "id": "Ge4",
+      "class": "기록만",
+      "digest": "muy2025_li7ps6_dopant_engineering_conductivity.md",
+      "quote": "Li₇₊ₓP₁₋ₓGeₓS₆",
+      "n_hits": 1,
+      "lines": [
+        [
+          155,
+          "| Ge_P | 10^−13.9 | Li₇₊ₓP₁₋ₓGeₓS₆, x≈0.3 (논문이 인용) | 10^21.1 | **35.0 decade** |"
+        ]
+      ]
+    },
+    {
+      "id": "W6",
+      "class": "기록만",
+      "digest": "lee2024_multicomponent_argyrodite_mixed_oxidation_mtp.md",
+      "quote": "Li₅.₇₅P₀.₇₅W₀.₂₅S₅I",
+      "n_hits": 4,
+      "lines": [
+        [
+          119,
+          "- **군(1)** Li₅.₇₅P₀.₇₅W₀.₂₅S₅I: Li 궤적이 **4c-cage 안에 국소화** → cage 간 확산 거의 없음 → σ 낮음"
+        ],
+        [
+          587,
+          "  검증 대상 = Li₆PS₅Cl · Br · I · Li₆₊ₓSiₓSb₁₋ₓS₅I(3조성 묶음) · Li₅.₇₅P₀.₇₅W₀.₂₅S₅I ·"
+        ]
+      ]
+    }
+  ],
+  "sampled_gate_cells": [
+    [
+      "Si4",
+      "Li4",
+      2672
+    ],
+    [
+      "Y3",
+      "Li3",
+      386
+    ],
+    [
+      "Y3",
+      "P3",
+      106
+    ],
+    [
+      "La3",
+      "Li3",
+      386
+    ],
+    [
+      "La3",
+      "P3",
+      106
+    ],
+    [
+      "Nd3",
+      "Li3",
+      386
+    ],
+    [
+      "Nd3",
+      "P3",
+      106
+    ],
+    [
+      "In3",
+      "Li3",
+      386
+    ],
+    [
+      "In3",
+      "P3",
+      106
+    ],
+    [
+      "Ga3",
+      "Li3",
+      386
+    ],
+    [
+      "Ga3",
+      "P3",
+      106
+    ],
+    [
+      "Al3",
+      "Li3",
+      386
+    ],
+    [
+      "Al3",
+      "P3",
+      106
+    ]
+  ],
+  "exact_gate_cells": [
+    [
+      "Ag1",
+      "Li1",
+      2
+    ],
+    [
+      "Mg2",
+      "Li2",
+      36
+    ],
+    [
+      "Si4",
+      "P4",
+      11
+    ],
+    [
+      "Zn2",
+      "Li2",
+      36
+    ],
+    [
+      "Sb5",
+      "P5",
+      1
+    ],
+    [
+      "Ta5",
+      "P5",
+      1
+    ]
+  ],
+  "g5_cells": [
+    [
+      "Ag1",
+      1,
+      [
+        "Li"
+      ]
+    ],
+    [
+      "Si4",
+      2,
+      [
+        "Li",
+        "P"
+      ]
+    ],
+    [
+      "Y3",
+      2,
+      [
+        "Li",
+        "P"
+      ]
+    ]
+  ],
+  "p_exact": [
+    7,
+    165
+  ],
+  "p_ab": [
+    331,
+    30240
+  ],
+  "p_abc": [
+    1501,
+    166320
+  ],
+  "machine_keys_in_check": {
+    "counts": true,
+    "controls": true,
+    "G4": true,
+    "cells": true,
+    "geometry": true,
+    "TS_eV_per_M": true,
+    "sealed_exact": true,
+    "shape": true,
+    "thresholds": false,
+    "caps_gpu_h": false
+  }
+}

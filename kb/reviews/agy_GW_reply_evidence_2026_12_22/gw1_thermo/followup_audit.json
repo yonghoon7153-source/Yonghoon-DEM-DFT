@@ -1,0 +1,19 @@
+{
+  "void_envs": {
+    "('Cl', 'PS4_S', 'PS4_S', 'PS4_S')": 8,
+    "('Cl', 'PS4_S', 'PS4_S', 'free_S')": 16,
+    "('PS4_S', 'PS4_S', 'PS4_S', 'PS4_S')": 4
+  },
+  "n_mol_vdw_base": 36,
+  "n_S_polymorphs_li2s": 21,
+  "n_ge120_sites_li2s": 10,
+  "htcs_check_errors": [],
+  "order_group_x_shortlist_ok": {
+    "(1, True)": 29,
+    "(4, False)": 11,
+    "(2, True)": 19,
+    "(1, False)": 5,
+    "(2, False)": 7,
+    "(3, False)": 5
+  }
+}

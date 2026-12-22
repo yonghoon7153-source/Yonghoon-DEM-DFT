@@ -1,0 +1,60 @@
+{
+  "burnside": {
+    "Li1": 2,
+    "Li2": 36,
+    "Li3": 386,
+    "Li4": 2672,
+    "P3": 106,
+    "P4": 11,
+    "P5": 1,
+    "P6": 7,
+    "P7": 79,
+    "호스트_Li_하나_옮김": 45
+  },
+  "far_invariant": true,
+  "supercells": {
+    "2x1x1": {
+      "cell_lengths_A": [
+        20.1102,
+        10.0551,
+        10.0551
+      ],
+      "n_sym_ops": 32,
+      "point_group_order": 4,
+      "polar_x_image_dist_A": 20.1102,
+      "perp_yz_image_dists_A": [
+        10.0551,
+        10.0551
+      ]
+    },
+    "1x2x1": {
+      "cell_lengths_A": [
+        10.0551,
+        20.1102,
+        10.0551
+      ],
+      "n_sym_ops": 16,
+      "point_group_order": 2,
+      "polar_x_image_dist_A": 10.0551,
+      "perp_yz_image_dists_A": [
+        20.1102,
+        10.0551
+      ]
+    },
+    "1x1x2": {
+      "cell_lengths_A": [
+        10.0551,
+        10.0551,
+        20.1102
+      ],
+      "n_sym_ops": 16,
+      "point_group_order": 2,
+      "polar_x_image_dist_A": 10.0551,
+      "perp_yz_image_dists_A": [
+        10.0551,
+        20.1102
+      ]
+    }
+  },
+  "group_closed": true
+}

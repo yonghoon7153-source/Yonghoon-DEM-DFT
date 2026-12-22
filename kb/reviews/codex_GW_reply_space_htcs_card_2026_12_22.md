@@ -7,7 +7,7 @@ letter: GW
 track: space-battery
 channel: codex
 kind: reply
-status: "수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 ZIP 31 파일 반입 → kb/reviews/codex_GW_reply_evidence_2026_12_22/ · ZIP 안 SHA256SUMS 30 일치) · 우리 재현 → kb/reviews/claude_GW_repro_2026_12_22/ · 카드는 안 고침 · agy 회신 기다림 → 대조표 claude_GW_reconcile_…"
+status: "수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 ZIP 31 파일 반입 → kb/reviews/codex_GW_reply_evidence_2026_12_22/ · ZIP 안 SHA256SUMS 30 일치) · 우리 재현 → kb/reviews/claude_GW_repro_2026_12_22/ · 카드는 안 고침 · 대조표 kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -17,7 +17,7 @@ claimType: mixed
 evidenceScope: multi-source-primary
 ---
 
-요청: `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` · 증거 `kb/reviews/codex_GW_reply_evidence_2026_12_22/` (ZIP sha256 `0952dcaa20381de9…`) · 우리 재현 `kb/reviews/claude_GW_repro_2026_12_22/README.md` · 대조표 (agy 회신 뒤) `kb/reviews/claude_GW_reconcile_…`
+요청: `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` · 증거 `kb/reviews/codex_GW_reply_evidence_2026_12_22/` (ZIP sha256 `0952dcaa20381de9…`) · 우리 재현 `kb/reviews/claude_GW_repro_2026_12_22/README.md` · 대조표 `kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md`
 
 > ⛔ **같은 요청 (GW) 을 받은 다른 리뷰어는 자기 회신을 내기 전에 이 파일 · 증거 · 우리 재현을 열지 않는다** (서로의 판정을 안 보는 규칙).
 > 아래는 증거 ZIP 의 `GW_reply_codex.md` 원문 그대로. 본문의 `L/` · `G/` · `J/` · `P/` 링크는 증거 폴더 기준이다. 맨 아래 부록은 사용자가 먼저 붙여 넣은 Codex 창 요약 (로컬 경로 줄 · 링크만 뺌).

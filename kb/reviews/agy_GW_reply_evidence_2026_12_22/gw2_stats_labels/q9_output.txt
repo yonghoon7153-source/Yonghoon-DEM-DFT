@@ -1,0 +1,75 @@
+=== 1. EXACT BOUNDARY ANALYSIS FOR U = 0, 1, 2, 3 INVERSIONS (SINGLE COLUMN, w8=0.10) ===
+
+  [U=0 (clean separation)] U=0/24 | good=[0.0, 0.1, 0.2] | min_poor=0.50
+    T_sol=0.20, T_insol=0.50 | crossing? False
+    Soluble region:   x <= 0.20  | Insoluble region: x >= 0.50 | Dead zone width = 0.30 eV
+    LOO-safe soluble: x <= 0.10  (band (0.10, 0.20] is LOO-flagged & UNPICKABLE!)
+    Known sol controls graded 'soluble': 3/3 | LOO-safe: 2/3
+
+  [U=1 (1 poor < max sol)] U=1/24 | good=[0.0, 0.1, 0.3] | min_poor=0.25
+    T_sol=0.30, T_insol=0.25 | crossing? True
+    Soluble region:   x <= 0.15  | Insoluble region: x >= 0.40 | Dead zone width = 0.25 eV
+    LOO-safe soluble: x <= 0.10  (band (0.10, 0.15] is LOO-flagged & UNPICKABLE!)
+    Known sol controls graded 'soluble': 2/3 | LOO-safe: 2/3
+
+  [U=2 (1 poor < 2 sol)] U=2/24 | good=[0.0, 0.2, 0.3] | min_poor=0.15
+    T_sol=0.30, T_insol=0.15 | crossing? True
+    Soluble region:   x <= 0.05  | Insoluble region: x >= 0.40 | Dead zone width = 0.35 eV
+    LOO-safe soluble: x <= 0.05  (band (0.05, 0.05] is LOO-flagged & UNPICKABLE!)
+    Known sol controls graded 'soluble': 1/3 | LOO-safe: 1/3
+
+  [U=3 (1 poor < ALL 3 sol!)] U=3/24 | good=[0.0, 0.1, 0.2] | min_poor=-0.20
+    T_sol=0.20, T_insol=-0.20 | crossing? True
+    Soluble region:   x <= -0.30  | Insoluble region: x >= 0.30 | Dead zone width = 0.60 eV
+    LOO-safe soluble: x <= -0.30  (band (-0.30, -0.30] is LOO-flagged & UNPICKABLE!)
+    Known sol controls graded 'soluble': 0/3 | LOO-safe: 0/3
+
+  [U=0 (wide sol spread)] U=0/24 | good=[-0.4, -0.3, 0.2] | min_poor=0.50
+    T_sol=0.20, T_insol=0.50 | crossing? False
+    Soluble region:   x <= 0.20  | Insoluble region: x >= 0.50 | Dead zone width = 0.30 eV
+    LOO-safe soluble: x <= -0.30  (band (-0.30, 0.20] is LOO-flagged & UNPICKABLE!)
+    Known sol controls graded 'soluble': 3/3 | LOO-safe: 2/3
+
+=== 2. DUAL-COLUMN + LOO TRAP FOR q=1 AND q=5 CANDIDATES (T*S ASYMMETRY!) ===
+  Scenario (U=0 in BOTH cols!):
+    0K  : good=[0.0, 0.1, 0.15] (T_sol=0.15), min_poor=0.55 (Zn2)
+    823K: good=[-0.29, -0.49, -0.32] (Ag1=-0.29, Mg2=-0.49, Si4=-0.32 -> T_sol=-0.29 = Ag1!)
+          min_poor=-0.04 (Zn2=-0.04, Ga3=0.18)
+    G4 U(0K)=0, U(823K)=0; Ag1<Zn2 at 823K? True (-0.29 vs -0.04)
+    Cand Na1 (Li1, TS=0.29)   @ 0K=+0.00 (823K=-0.29) -> grade=soluble   | LOO_flagged=True  (drop_good_Ag1)
+    Cand Na1 (Li1, TS=0.29)   @ 0K=-0.05 (823K=-0.34) -> grade=soluble   | LOO_flagged=False (None)
+    Cand Ca2 (Li2, TS=0.59)   @ 0K=+0.05 (823K=-0.54) -> grade=soluble   | LOO_flagged=False (None)
+    Cand Ge4 (P4,  TS=0.47)   @ 0K=+0.05 (823K=-0.42) -> grade=soluble   | LOO_flagged=False (None)
+    Cand Nb5 (P5,  TS=0.16)   @ 0K=+0.00 (823K=-0.16) -> grade=undecided | LOO_flagged=False (None)
+    Cand Nb5 (P5,  TS=0.16)   @ 0K=-0.15 (823K=-0.31) -> grade=soluble   | LOO_flagged=True  (drop_good_Ag1)
+    Cand Nb5 (P5,  TS=0.16)   @ 0K=-0.20 (823K=-0.36) -> grade=soluble   | LOO_flagged=False (None)
+
+=== 3. MONTE CARLO: LOO DISQUALIFICATION RATE OF GENUINELY SOLUBLE CANDIDATES ===
+  G4-passing draws (out of 200,000): 190,046 (95.023%)
+  q=1 Li1 (TS=0.29): graded_soluble=50.3% | LOO-safe pickable=18.2% | LOO kills 63.9% of graded-solubles!
+  q=2 Li2 (TS=0.59): graded_soluble=74.1% | LOO-safe pickable=49.2% | LOO kills 33.6% of graded-solubles!
+  q=3 P3  (TS=0.67): graded_soluble=74.1% | LOO-safe pickable=49.2% | LOO kills 33.6% of graded-solubles!
+  q=4 P4  (TS=0.47): graded_soluble=71.8% | LOO-safe pickable=44.3% | LOO kills 38.3% of graded-solubles!
+  q=5 P5  (TS=0.16): graded_soluble=24.2% | LOO-safe pickable=5.3% | LOO kills 77.9% of graded-solubles!
+
+=== 4. TWO-SITE (q=3, 4) SITE-SWITCHING AMBIGUITY BETWEEN ⑧_0 AND ⑧_823 ===
+  q=3: TS(Li3)=0.78 vs TS(P3)=0.67 -> diff = +0.11 eV
+  q=4: TS(Li4)=0.93 vs TS(P4)=0.47 -> diff = +0.46 eV (HUGE!)
+  Example Ge4: ⑧_0(P4)=0.10, ⑧_0(Li4)=0.30 -> at 0K P4 wins by 0.20 eV; at 823K Li4=-0.63 beats P4=-0.37 by 0.26 eV!
+
+=== 5. AUDIT OF ELIGIBLE 48 BY OXIDATION STATE & PICK SLOT ASYMMETRY ===
+  q=1: total= 6 | shortlist_ok= 6 | card non-(Ag,Mg,Si)= 5 | true non-G4-control= 5
+        non-G4-control eligible: ['Cs1', 'Cu1', 'K1', 'Na1', 'Rb1']
+  q=2: total=15 | shortlist_ok= 8 | card non-(Ag,Mg,Si)= 7 | true non-G4-control= 6
+        non-G4-control eligible: ['Ba2', 'Ca2', 'Eu2', 'Ge2', 'Sn2', 'Sr2']
+  q=3: total=29 | shortlist_ok=22 | card non-(Ag,Mg,Si)=22 | true non-G4-control=16
+        non-G4-control eligible: ['B3', 'Bi3', 'Ce3', 'Dy3', 'Er3', 'Eu3', 'Gd3', 'Ho3', 'Lu3', 'Pr3', 'Sb3', 'Sc3', 'Sm3', 'Tb3', 'Tm3', 'Yb3']
+        ⚠ BUG: Al3 is shortlist_ok=True and NOT excluded by §2-5 'Ag·Mg·Si' rule, even though Al3 is a G4(b) control!
+  q=4: total=17 | shortlist_ok= 8 | card non-(Ag,Mg,Si)= 7 | true non-G4-control= 7
+        non-G4-control eligible: ['Ce4', 'Ge4', 'Hf4', 'Sn4', 'Te4', 'Ti4', 'Zr4']
+  q=5: total= 4 | shortlist_ok= 4 | card non-(Ag,Mg,Si)= 4 | true non-G4-control= 2
+        non-G4-control eligible: ['Nb5', 'V5']
+
+=== 6. VERIFY open_d / shortlist_ok ACROSS ALL 76 DESIGNS ===
+  Excluded from shortlist (28): ['Au3', 'Co2', 'Co3', 'Cr3', 'Cr6', 'Cu2', 'Fe2', 'Fe3', 'Ir3', 'Ir4', 'Mn2', 'Mn4', 'Mo4', 'Mo6', 'Ni2', 'Os4', 'Pd2', 'Pd4', 'Pt2', 'Pt4', 'Re4', 'Re7', 'Rh3', 'Ru3', 'Ru4', 'Te6', 'W4', 'W6']
+  Note: 4f multi-valence ions (['Ce3', 'Ce4', 'Eu2', 'Eu3', 'Pr3', 'Sm3', 'Tb3', 'Tm3', 'Yb3']) ARE kept shortlist_ok=True!

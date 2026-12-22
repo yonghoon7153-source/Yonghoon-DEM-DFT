@@ -1,0 +1,355 @@
+{
+  "li2s_manifest_subsystems": {
+    "Ag-Li-S": {
+      "n_selected": 70,
+      "n_unique_formulas": 13,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Al-Li-S": {
+      "n_selected": 54,
+      "n_unique_formulas": 15,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Br-Li-S": {
+      "n_selected": 40,
+      "n_unique_formulas": 8,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Ca-Li-S": {
+      "n_selected": 50,
+      "n_unique_formulas": 10,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Cl-Li-S": {
+      "n_selected": 42,
+      "n_unique_formulas": 10,
+      "n_gt100_sites": 2,
+      "max_nsites": 160
+    },
+    "Cu-I-Li-S": {
+      "n_selected": 122,
+      "n_unique_formulas": 33,
+      "n_gt100_sites": 2,
+      "max_nsites": 144
+    },
+    "Cu-Li-S": {
+      "n_selected": 102,
+      "n_unique_formulas": 25,
+      "n_gt100_sites": 2,
+      "max_nsites": 144
+    },
+    "F-Li-S": {
+      "n_selected": 46,
+      "n_unique_formulas": 9,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Ga-Li-S": {
+      "n_selected": 58,
+      "n_unique_formulas": 18,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Ge-Li-S": {
+      "n_selected": 63,
+      "n_unique_formulas": 18,
+      "n_gt100_sites": 3,
+      "max_nsites": 152
+    },
+    "Hf-Li-S": {
+      "n_selected": 44,
+      "n_unique_formulas": 12,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "I-Li-S": {
+      "n_selected": 40,
+      "n_unique_formulas": 7,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "In-Li-S": {
+      "n_selected": 63,
+      "n_unique_formulas": 21,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "K-Li-S": {
+      "n_selected": 61,
+      "n_unique_formulas": 12,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "La-Li-S": {
+      "n_selected": 48,
+      "n_unique_formulas": 13,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-Mg-S": {
+      "n_selected": 121,
+      "n_unique_formulas": 20,
+      "n_gt100_sites": 3,
+      "max_nsites": 150
+    },
+    "Li-Na-S": {
+      "n_selected": 58,
+      "n_unique_formulas": 12,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-Nb-S": {
+      "n_selected": 79,
+      "n_unique_formulas": 24,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-O-S": {
+      "n_selected": 71,
+      "n_unique_formulas": 20,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-P-S": {
+      "n_selected": 68,
+      "n_unique_formulas": 23,
+      "n_gt100_sites": 3,
+      "max_nsites": 125
+    },
+    "Li-S-Sb": {
+      "n_selected": 92,
+      "n_unique_formulas": 29,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Sc": {
+      "n_selected": 44,
+      "n_unique_formulas": 9,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Se": {
+      "n_selected": 42,
+      "n_unique_formulas": 8,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Si": {
+      "n_selected": 56,
+      "n_unique_formulas": 19,
+      "n_gt100_sites": 4,
+      "max_nsites": 152
+    },
+    "Li-S-Sn": {
+      "n_selected": 68,
+      "n_unique_formulas": 23,
+      "n_gt100_sites": 3,
+      "max_nsites": 108
+    },
+    "Li-S-Sr": {
+      "n_selected": 47,
+      "n_unique_formulas": 12,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Ta": {
+      "n_selected": 60,
+      "n_unique_formulas": 18,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Te": {
+      "n_selected": 48,
+      "n_unique_formulas": 10,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Ti": {
+      "n_selected": 75,
+      "n_unique_formulas": 24,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Y": {
+      "n_selected": 48,
+      "n_unique_formulas": 11,
+      "n_gt100_sites": 1,
+      "max_nsites": 104
+    },
+    "Li-S-Zn": {
+      "n_selected": 153,
+      "n_unique_formulas": 12,
+      "n_gt100_sites": 2,
+      "max_nsites": 128
+    },
+    "Li-S-Zr": {
+      "n_selected": 54,
+      "n_unique_formulas": 19,
+      "n_gt100_sites": 3,
+      "max_nsites": 191
+    }
+  },
+  "base_host_3sub_counts": {
+    "structs": 75,
+    "formulas": 28
+  },
+  "lp_comb5_lower_bounds": {
+    "Ag-Li-S": {
+      "lb_structs": 110,
+      "lb_formulas": 36,
+      "comb5_structs": 122391522,
+      "comb5_formulas": 376992
+    },
+    "Al-Li-S": {
+      "lb_structs": 94,
+      "lb_formulas": 38,
+      "comb5_structs": 54891018,
+      "comb5_formulas": 501942
+    },
+    "Li-S-Si": {
+      "lb_structs": 96,
+      "lb_formulas": 42,
+      "comb5_structs": 61124064,
+      "comb5_formulas": 850668
+    },
+    "Li-S-Y": {
+      "lb_structs": 88,
+      "lb_formulas": 34,
+      "comb5_structs": 39175752,
+      "comb5_formulas": 278256
+    },
+    "Li-S-Sb": {
+      "lb_structs": 132,
+      "lb_formulas": 52,
+      "comb5_structs": 309319296,
+      "comb5_formulas": 2598960
+    },
+    "Li-S-Sn": {
+      "lb_structs": 108,
+      "lb_formulas": 46,
+      "comb5_structs": 111469176,
+      "comb5_formulas": 1370754
+    },
+    "Li-S-Zr": {
+      "lb_structs": 94,
+      "lb_formulas": 42,
+      "comb5_structs": 54891018,
+      "comb5_formulas": 850668
+    }
+  },
+  "li2s_total_unique_structs": 930,
+  "zero_S_bin_0p10": [
+    "Te"
+  ],
+  "zero_Cl_bin_0p10": [],
+  "polymorph_mismatches_1014": [
+    [
+      "Al2S3",
+      "mp-2654",
+      0.0311
+    ],
+    [
+      "As2S3",
+      "mp-641",
+      0.0109
+    ],
+    [
+      "CaCl2",
+      "mp-22904",
+      0.0018
+    ],
+    [
+      "CoO",
+      "mp-19128",
+      0.0013
+    ],
+    [
+      "CrCl3",
+      "mp-569890",
+      0.0062
+    ],
+    [
+      "La2O3",
+      "mp-2292",
+      0.1323
+    ],
+    [
+      "LiF",
+      "mp-1185301",
+      0.0081
+    ],
+    [
+      "MnO",
+      "mp-19006",
+      0.0002
+    ],
+    [
+      "Nb2O5",
+      "mp-1201852",
+      0.0158
+    ],
+    [
+      "Sb2S3",
+      "mp-1189633",
+      0.0011
+    ],
+    [
+      "ScF3",
+      "mp-10694",
+      0.002
+    ],
+    [
+      "SiO2",
+      "mp-7029",
+      0.0234
+    ],
+    [
+      "SnS2",
+      "mp-9984",
+      0.0075
+    ],
+    [
+      "Ta2O5",
+      "mp-1539317",
+      0.066
+    ],
+    [
+      "TiO2",
+      "mp-554278",
+      0.004
+    ],
+    [
+      "V2O5",
+      "mp-776152",
+      0.0124
+    ]
+  ],
+  "d0_tm_4f_shortlist_ok": [
+    "Ce3",
+    "Ce4",
+    "Dy3",
+    "Er3",
+    "Eu2",
+    "Eu3",
+    "Gd3",
+    "Hf4",
+    "Ho3",
+    "Nb5",
+    "Nd3",
+    "Pr3",
+    "Sc3",
+    "Sm3",
+    "Ta5",
+    "Tb3",
+    "Ti4",
+    "Tm3",
+    "V5",
+    "Y3",
+    "Yb3",
+    "Zr4"
+  ]
+}

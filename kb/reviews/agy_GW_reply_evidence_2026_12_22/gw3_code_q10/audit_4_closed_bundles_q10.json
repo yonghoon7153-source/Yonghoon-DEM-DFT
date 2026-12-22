@@ -1,0 +1,160 @@
+{
+  "shape_repro": {
+    "axis1_NCM": {
+      "n": 91,
+      "n_shapes": 45,
+      "n_singleton_shapes": 28,
+      "dof_within": 46,
+      "R2_between_pct": 96.3313,
+      "adj_R2_pct": 92.8222,
+      "within_SD_meV_atom": 7.3836,
+      "total_SD_meV_atom": 27.5597,
+      "halide_groups_n": 8,
+      "halide_max_spread": 0.0,
+      "halide_groups": [
+        [
+          [
+            "AlCl3",
+            "AlF3",
+            "AlI3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "CaBr2",
+            "CaCl2",
+            "CaF2",
+            "CaS"
+          ],
+          0.0
+        ],
+        [
+          [
+            "Li2S",
+            "LiBr",
+            "LiF",
+            "LiI"
+          ],
+          0.0
+        ],
+        [
+          [
+            "MgCl2",
+            "MgF2",
+            "MgI2",
+            "MgS"
+          ],
+          0.0
+        ],
+        [
+          [
+            "NdCl3",
+            "NdF3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "ScCl3",
+            "ScF3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "YCl3",
+            "YF3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "ZrBr4",
+            "ZrF4"
+          ],
+          0.0
+        ]
+      ]
+    },
+    "axis3_Li": {
+      "n": 91,
+      "n_shapes": 45,
+      "n_singleton_shapes": 28,
+      "dof_within": 46,
+      "R2_between_pct": 94.282,
+      "adj_R2_pct": 88.8126,
+      "within_SD_meV_atom": 17.1626,
+      "total_SD_meV_atom": 51.3119,
+      "halide_groups_n": 8,
+      "halide_max_spread": 0.0,
+      "halide_groups": [
+        [
+          [
+            "AlCl3",
+            "AlF3",
+            "AlI3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "CaBr2",
+            "CaCl2",
+            "CaF2",
+            "CaS"
+          ],
+          0.0
+        ],
+        [
+          [
+            "Li2S",
+            "LiBr",
+            "LiF",
+            "LiI"
+          ],
+          0.0
+        ],
+        [
+          [
+            "MgCl2",
+            "MgF2",
+            "MgI2",
+            "MgS"
+          ],
+          0.0
+        ],
+        [
+          [
+            "NdCl3",
+            "NdF3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "ScCl3",
+            "ScF3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "YCl3",
+            "YF3"
+          ],
+          0.0
+        ],
+        [
+          [
+            "ZrBr4",
+            "ZrF4"
+          ],
+          0.0
+        ]
+      ]
+    }
+  },
+  "metal_hits_strict": [],
+  "metal_hits_phosphide": []
+}

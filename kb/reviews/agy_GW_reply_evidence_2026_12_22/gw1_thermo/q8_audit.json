@@ -1,0 +1,77 @@
+{
+  "host_LNO_half_ni_metal_frac": 0.625,
+  "designs_91_precipitating_Ni_metal": 73,
+  "designs_91_precipitating_M_metal": [
+    [
+      "Ag2O",
+      "Ag",
+      "Ag",
+      1.0
+    ],
+    [
+      "Cu2O",
+      "Cu",
+      "Cu",
+      1.0
+    ]
+  ],
+  "shortlist_ok_in_91_elements": [
+    "Ag",
+    "Al",
+    "B",
+    "Ba",
+    "Ca",
+    "Cu",
+    "Ga",
+    "Gd",
+    "Ge",
+    "Hf",
+    "In",
+    "La",
+    "Mg",
+    "Na",
+    "Nb",
+    "Nd",
+    "Sb",
+    "Sc",
+    "Si",
+    "Sm",
+    "Sn",
+    "Sr",
+    "Ta",
+    "Ti",
+    "V",
+    "Y",
+    "Zn",
+    "Zr"
+  ],
+  "shortlist_ok_new_elements": [
+    "Bi",
+    "Ce",
+    "Cs",
+    "Dy",
+    "Er",
+    "Eu",
+    "Ho",
+    "K",
+    "Lu",
+    "Pr",
+    "Rb",
+    "Tb",
+    "Te",
+    "Tm",
+    "Yb"
+  ],
+  "li_anode_metal_alloy_elements": [
+    "Ag",
+    "As",
+    "Ga",
+    "Ge",
+    "In",
+    "Sb",
+    "Si",
+    "Sn",
+    "W",
+    "Zn"
+  ]
+}

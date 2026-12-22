@@ -1,0 +1,96 @@
+Total simple descriptors tested: 66 (x2 directions = 132 directional tests)
+
+=== PASSING ALL THREE G4(a)+(b)+(c) ===
+  *** PASS ALL *** thermal_conductivity_W_mK      (higher=sol) | U= 0.0/24 | (b)=6/6 | (c)=3/3
+
+Count passing (a)+(b)+(c): 1 / 66 descriptors (0.758% of directional tests)
+
+=== PASSING (a)+(b) BUT FAILING (c) ===
+  (a)+(b) only : atomic_number_Z                (lower=sol ) | U= 3.0/24 | (b)=6/6 | (c)=0/3
+  (a)+(b) only : atomic_mass                    (lower=sol ) | U= 3.0/24 | (b)=6/6 | (c)=0/3
+  (a)+(b) only : specific_heat_Cp               (higher=sol) | U= 3.0/24 | (b)=6/6 | (c)=0/3
+
+=== NEAR MISSES (U<=4, b>=5, c>=2 OR a & b>=5 & c) ===
+
+=== DETAILED VALUES FOR EVERY PASSING DESCRIPTOR ===
+
+  thermal_conductivity_W_mK (higher=sol) | U=0.0, (b)=6/6, (c)=3/3:
+    Ag1  [SOL  ]: 429
+    Al3  [PAIR ]: 237
+    Mg2  [SOL  ]: 156
+    Si4  [SOL  ]: 149
+    Zn2  [INSOL]: 116
+    In3  [INSOL]: 81.8
+    Ta5  [INSOL]: 57.5
+    Ga3  [INSOL]: 40.6
+    Sb5  [INSOL]: 24.4
+    Y3   [INSOL]: 17.2
+    Nd3  [INSOL]: 16.5
+    La3  [INSOL]: 13.4
+
+=== SUMMARY TABLE OF ALL 64 DESCRIPTORS (BEST DIRECTION) ===
+  [abc] thermal_conductivity_W_mK      (higher=sol) | U= 0.0 | b=6/6 | c=3/3
+  [ab-] atomic_number_Z                (lower=sol ) | U= 3.0 | b=6/6 | c=0/3
+  [ab-] atomic_mass                    (lower=sol ) | U= 3.0 | b=6/6 | c=0/3
+  [ab-] specific_heat_Cp               (higher=sol) | U= 3.0 | b=6/6 | c=0/3
+  [-b-] periodic_period                (lower=sol ) | U= 3.5 | b=6/6 | c=0/3
+  [-b-] Debye_temp_K                   (higher=sol) | U= 4.0 | b=6/6 | c=0/3
+  [--c] bulk_modulus_GPa               (higher=sol) | U= 5.0 | b=5/6 | c=3/3
+  [---] metallic_radius                (lower=sol ) | U= 5.0 | b=5/6 | c=2/3
+  [-b-] speed_of_sound_m_s             (higher=sol) | U= 5.0 | b=6/6 | c=0/3
+  [--c] dHf_sulfide_per_S              (higher=sol) | U= 6.0 | b=3/6 | c=3/3
+  [---] I_1 (1st ionization E)         (higher=sol) | U= 6.0 | b=3/6 | c=2/3
+  [--c] I_q (q-th ionization E)        (lower=sol ) | U= 6.0 | b=2/6 | c=3/3
+  [--c] mean_IE (sum I_1..q / q)       (lower=sol ) | U= 6.0 | b=2/6 | c=3/3
+  [--c] sum_IE (total IE to M^q+)      (lower=sol ) | U= 6.0 | b=2/6 | c=3/3
+  [--c] |r6 - r6(Li+)|                 (higher=sol) | U= 6.5 | b=5/6 | c=3/3
+  [--c] q_formal                       (lower=sol ) | U= 6.5 | b=0/6 | c=3/3
+  [--c] |r4 - r4(Li+)|                 (higher=sol) | U= 7.0 | b=4/6 | c=3/3
+  [---] molar_volume_cm3               (lower=sol ) | U= 7.0 | b=5/6 | c=2/3
+  [--c] chi_Pauling                    (higher=sol) | U= 7.0 | b=3/6 | c=3/3
+  [--c] chi_Allen                      (higher=sol) | U= 7.0 | b=3/6 | c=3/3
+  [--c] |chi_P - chi_Li|               (higher=sol) | U= 7.0 | b=3/6 | c=3/3
+  [--c] |chi_P - chi_P5|               (lower=sol ) | U= 7.0 | b=3/6 | c=3/3
+  [--c] |chi_P - chi_S|                (lower=sol ) | U= 7.0 | b=3/6 | c=3/3
+  [---] covalent_radius                (lower=sol ) | U= 7.0 | b=5/6 | c=1/3
+  [-b-] density_g_cm3                  (lower=sol ) | U= 7.0 | b=6/6 | c=0/3
+
+=== RANDOM 2D/4D PERIODIC-TABLE FEATURE COMBINATIONS (NULL OVER SMOOTH ELEMENT FUNCTIONS) ===
+  Random linear combo of (q, Z, r_ionic, chi_P) [200k draws]: P(a)=0.06674, P(b)=0.25020, P(c)=0.36254, P(a+b+c)=0.02127
+Extra descriptors tested: 21 (combined total = 87 descriptors, 174 directional tests)
+  *** PASS ALL *** thermal_diffusivity            (higher=sol) | U= 0.0/24 | (b)=6/6 | (c)=3/3
+  (a)+(b) only :   specific_bulk_B_over_rho       (higher=sol) | U= 2.0/24 | (b)=6/6 | (c)=2/3
+
+=== thermal_diffusivity values ===
+  Ag1  [SOL  ]: alpha=0.1740 (k=429.0, rho=10.49, Cp=0.235)
+  Al3  [PAIR ]: alpha=0.0979 (k=237.0, rho=2.7, Cp=0.897)
+  Si4  [SOL  ]: alpha=0.0907 (k=149.0, rho=2.329, Cp=0.705)
+  Mg2  [SOL  ]: alpha=0.0877 (k=156.0, rho=1.738, Cp=1.023)
+  In3  [INSOL]: alpha=0.0480 (k=81.8, rho=7.31, Cp=0.233)
+  Zn2  [INSOL]: alpha=0.0419 (k=116.0, rho=7.14, Cp=0.388)
+  Ta5  [INSOL]: alpha=0.0246 (k=57.5, rho=16.69, Cp=0.14)
+  Ga3  [INSOL]: alpha=0.0185 (k=40.6, rho=5.91, Cp=0.371)
+  Sb5  [INSOL]: alpha=0.0176 (k=24.4, rho=6.697, Cp=0.207)
+  Y3   [INSOL]: alpha=0.0129 (k=17.2, rho=4.472, Cp=0.298)
+  Nd3  [INSOL]: alpha=0.0124 (k=16.5, rho=7.01, Cp=0.19)
+  La3  [INSOL]: alpha=0.0112 (k=13.4, rho=6.162, Cp=0.195)
+
+=== 2-PARAMETER WRONG-REASON HEURISTICS ===
+  |q-q_site| + 0.1*r6 (lower=sol): U= 6.0, b=6/6, c=3/3 -> fail
+  |q-q_site| + 0.5*r6 (lower=sol): U= 6.0, b=6/6, c=3/3 -> fail
+  |q-q_site| + 1.0*r6 (lower=sol): U= 6.0, b=6/6, c=3/3 -> fail
+  |q-q_site| + 2.0*r6 (lower=sol): U= 6.0, b=6/6, c=3/3 -> fail
+  |q-q_site| + 5.0*r6 (lower=sol): U= 6.5, b=6/6, c=1/3 -> fail
+  |q-q_site| + 0.2*(Z/50):         U= 4.0, b=6/6, c=3/3 -> fail
+  |q-q_site| + 0.5*(Z/50):         U= 4.0, b=6/6, c=3/3 -> fail
+  |q-q_site| + 1.0*(Z/50):         U= 2.0, b=6/6, c=3/3 -> PASS
+  |q-q_site| + 2.0*(Z/50):         U= 0.0, b=6/6, c=3/3 -> PASS
+  q-bias(3,5)+0.5*r6 (lower=sol):  U= 1.0, b=6/6, c=2/3 -> fail
+  q-order(1<4<2<3<5)+0.3*r6:       U= 0.0, b=6/6, c=3/3 -> PASS
+
+=== WHAT MAP DOES thermal_conductivity (PASSING G4 WITH U=0, 6/6, 3/3!) PRODUCE ON ALL 76 DOPANTS? ===
+  All 76: soluble=11, undecided=7, insoluble=58
+  Soluble (all 76): [('Ag1', 429, 'elig'), ('Cu1', 401, 'elig'), ('Cu2', 401, 'excl'), ('Au3', 318, 'excl'), ('Al3', 237, 'elig'), ('Ca2', 201, 'elig'), ('W4', 173, 'excl'), ('W6', 173, 'excl'), ('Mg2', 156, 'elig'), ('Rh3', 150, 'excl'), ('Si4', 149, 'elig')]
+  Undecided (all 76): [('Ir3', 147, 'excl'), ('Ir4', 147, 'excl'), ('Na1', 142, 'elig'), ('Mo4', 138, 'excl'), ('Mo6', 138, 'excl'), ('Ru3', 117, 'excl'), ('Ru4', 117, 'excl')]
+  Notable FALSE INSOLUBLES (known soluble/high-solubility dopants!): Ge4(k=60.2), Sn4(k=66.8), Na1(k=142->undec)
+  Notable FALSE SOLUBLES (absurd!): W4/W6(k=173), Au3(k=318), Rh3(k=150), Cu1/Cu2(k=401)

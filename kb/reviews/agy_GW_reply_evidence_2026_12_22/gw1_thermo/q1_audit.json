@@ -1,0 +1,946 @@
+{
+  "host_metastability_uma": {
+    "E_H2_cell_eV": -216.38698902069135,
+    "E_LP_host_cell_eV": -218.4630809453779,
+    "delta_H_cell_eV": 2.0760919246865512,
+    "delta_H_fu_eV": 0.5190229811716378,
+    "delta_H_atom_eV": 0.0399248447055106
+  },
+  "stoichiometry_by_class": {
+    "Li1": {
+      "Nfu4": {
+        "n_atoms": 52,
+        "comp": {
+          "Li": 23,
+          "M": 1,
+          "P": 4,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 4,
+          "Li2S": 3.5,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 3.5,
+        "host_loss_M2Sq": 0.5,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 3,
+        "host_loss_MClq": 1,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666
+      },
+      "Nfu8": {
+        "n_atoms": 104,
+        "comp": {
+          "Li": 47,
+          "M": 1,
+          "P": 8,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 8,
+          "Li2S": 7.5,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 7.5,
+        "host_loss_M2Sq": 0.5,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 7,
+        "host_loss_MClq": 1,
+        "Li6mq_MCl6_max_frac": 1.0
+      }
+    },
+    "Li2": {
+      "Nfu4": {
+        "n_atoms": 51,
+        "comp": {
+          "Li": 22,
+          "M": 1,
+          "P": 4,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 4,
+          "Li2S": 3.0,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 3.0,
+        "host_loss_M2Sq": 1.0,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 2,
+        "host_loss_MClq": 2,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666
+      },
+      "Nfu8": {
+        "n_atoms": 103,
+        "comp": {
+          "Li": 46,
+          "M": 1,
+          "P": 8,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 8,
+          "Li2S": 7.0,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 7.0,
+        "host_loss_M2Sq": 1.0,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 6,
+        "host_loss_MClq": 2,
+        "Li6mq_MCl6_max_frac": 1.0
+      }
+    },
+    "Li3": {
+      "Nfu4": {
+        "n_atoms": 50,
+        "comp": {
+          "Li": 21,
+          "M": 1,
+          "P": 4,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 4,
+          "Li2S": 2.5,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 2.5,
+        "host_loss_M2Sq": 1.5,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 1,
+        "host_loss_MClq": 3,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666,
+        "LiMS2_alpha_max": 2,
+        "LiMS2_host_loss": 2
+      },
+      "Nfu8": {
+        "n_atoms": 102,
+        "comp": {
+          "Li": 45,
+          "M": 1,
+          "P": 8,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 8,
+          "Li2S": 6.5,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 6.5,
+        "host_loss_M2Sq": 1.5,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 5,
+        "host_loss_MClq": 3,
+        "Li6mq_MCl6_max_frac": 1.0,
+        "LiMS2_alpha_max": 6,
+        "LiMS2_host_loss": 2
+      }
+    },
+    "Li4": {
+      "Nfu4": {
+        "n_atoms": 49,
+        "comp": {
+          "Li": 20,
+          "M": 1,
+          "P": 4,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 4,
+          "Li2S": 2.0,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 2.0,
+        "host_loss_M2Sq": 2.0,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 0,
+        "host_loss_MClq": 4,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666,
+        "Li4MS4_alpha_max": 0,
+        "Li4MS4_feasible": true,
+        "Li2MS3_alpha_max": 1
+      },
+      "Nfu8": {
+        "n_atoms": 101,
+        "comp": {
+          "Li": 44,
+          "M": 1,
+          "P": 8,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 8,
+          "Li2S": 6.0,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 6.0,
+        "host_loss_M2Sq": 2.0,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 4,
+        "host_loss_MClq": 4,
+        "Li6mq_MCl6_max_frac": 1.0,
+        "Li4MS4_alpha_max": 4,
+        "Li4MS4_feasible": true,
+        "Li2MS3_alpha_max": 5
+      }
+    },
+    "P3": {
+      "Nfu4": {
+        "n_atoms": 54,
+        "comp": {
+          "Li": 26,
+          "M": 1,
+          "P": 3,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 3,
+          "Li2S": 6.5,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 3,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 1,
+        "host_loss_MClq": 3,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666,
+        "LiMS2_alpha_max": 3,
+        "LiMS2_host_loss": 1
+      },
+      "Nfu8": {
+        "n_atoms": 106,
+        "comp": {
+          "Li": 50,
+          "M": 1,
+          "P": 7,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 7,
+          "Li2S": 10.5,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 7,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 5,
+        "host_loss_MClq": 3,
+        "Li6mq_MCl6_max_frac": 1.0,
+        "LiMS2_alpha_max": 7,
+        "LiMS2_host_loss": 1
+      }
+    },
+    "P4": {
+      "Nfu4": {
+        "n_atoms": 53,
+        "comp": {
+          "Li": 25,
+          "M": 1,
+          "P": 3,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 3,
+          "Li2S": 6.0,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 3,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 0,
+        "host_loss_MClq": 4,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666,
+        "Li4MS4_alpha_max": 3,
+        "Li4MS4_feasible": true,
+        "Li2MS3_alpha_max": 3
+      },
+      "Nfu8": {
+        "n_atoms": 105,
+        "comp": {
+          "Li": 49,
+          "M": 1,
+          "P": 7,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 7,
+          "Li2S": 10.0,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 7,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 4,
+        "host_loss_MClq": 4,
+        "Li6mq_MCl6_max_frac": 1.0,
+        "Li4MS4_alpha_max": 7,
+        "Li4MS4_feasible": true,
+        "Li2MS3_alpha_max": 7
+      }
+    },
+    "P5": {
+      "Nfu4": {
+        "n_atoms": 52,
+        "comp": {
+          "Li": 24,
+          "M": 1,
+          "P": 3,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 3,
+          "Li2S": 5.5,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 3,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": false,
+        "alpha_max_MClq": null,
+        "host_loss_MClq": null,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666,
+        "Li3MS4_alpha_max": 3
+      },
+      "Nfu8": {
+        "n_atoms": 104,
+        "comp": {
+          "Li": 48,
+          "M": 1,
+          "P": 7,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 7,
+          "Li2S": 9.5,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 7,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 3,
+        "host_loss_MClq": 5,
+        "Li6mq_MCl6_max_frac": 1.0,
+        "Li3MS4_alpha_max": 7
+      }
+    },
+    "P6": {
+      "Nfu4": {
+        "n_atoms": 51,
+        "comp": {
+          "Li": 23,
+          "M": 1,
+          "P": 3,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 3,
+          "Li2S": 5.0,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 3,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": false,
+        "alpha_max_MClq": null,
+        "host_loss_MClq": null,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666
+      },
+      "Nfu8": {
+        "n_atoms": 103,
+        "comp": {
+          "Li": 47,
+          "M": 1,
+          "P": 7,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 7,
+          "Li2S": 9.0,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 7,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 2,
+        "host_loss_MClq": 6,
+        "Li6mq_MCl6_max_frac": 1.0
+      }
+    },
+    "P7": {
+      "Nfu4": {
+        "n_atoms": 50,
+        "comp": {
+          "Li": 22,
+          "M": 1,
+          "P": 3,
+          "S": 20,
+          "Cl": 4
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 3,
+          "Li2S": 4.5,
+          "LiCl": 4,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 3,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": false,
+        "alpha_max_MClq": null,
+        "host_loss_MClq": null,
+        "Li6mq_MCl6_max_frac": 0.6666666666666666
+      },
+      "Nfu8": {
+        "n_atoms": 102,
+        "comp": {
+          "Li": 46,
+          "M": 1,
+          "P": 7,
+          "S": 40,
+          "Cl": 8
+        },
+        "M2Sq_LP": {
+          "Li3PS4": 7,
+          "Li2S": 8.5,
+          "LiCl": 8,
+          "M2Sq": 0.5
+        },
+        "alpha_max_M2Sq": 7,
+        "host_loss_M2Sq": 1,
+        "MClq_feasible": true,
+        "alpha_max_MClq": 1,
+        "host_loss_MClq": 7,
+        "Li6mq_MCl6_max_frac": 1.0
+      }
+    }
+  },
+  "uma_1014_cl_vs_s_exchange": {
+    "Mg": {
+      "q": 2,
+      "fcl": "MgCl2",
+      "fs": "MgS",
+      "dE_Cl_minus_S_eV_per_M": 0.5988
+    },
+    "Ca": {
+      "q": 2,
+      "fcl": "CaCl2",
+      "fs": "CaS",
+      "dE_Cl_minus_S_eV_per_M": 0.4219
+    },
+    "Al": {
+      "q": 3,
+      "fcl": "AlCl3",
+      "fs": "Al2S3",
+      "dE_Cl_minus_S_eV_per_M": 1.58
+    },
+    "Ga": {
+      "q": 3,
+      "fcl": "GaCl3",
+      "fs": "Ga2S3",
+      "dE_Cl_minus_S_eV_per_M": 2.197
+    }
+  },
+  "host_cif_li_envs": {
+    "(2, 1, 1, 2.7, 2.35)": 16,
+    "(2, 1, 1, 2.42, 2.38)": 8
+  },
+  "multi_valence": {
+    "Ce": [
+      {
+        "id": "Ce3",
+        "q": 3,
+        "shortlist_ok": true,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      },
+      {
+        "id": "Ce4",
+        "q": 4,
+        "shortlist_ok": true,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      }
+    ],
+    "Co": [
+      {
+        "id": "Co2",
+        "q": 2,
+        "shortlist_ok": false,
+        "sites": [
+          "Li"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Co3",
+        "q": 3,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Cr": [
+      {
+        "id": "Cr3",
+        "q": 3,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Cr6",
+        "q": 6,
+        "shortlist_ok": false,
+        "sites": [
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "q ≥ 6"
+        ]
+      }
+    ],
+    "Cu": [
+      {
+        "id": "Cu1",
+        "q": 1,
+        "shortlist_ok": true,
+        "sites": [
+          "Li"
+        ],
+        "flags": []
+      },
+      {
+        "id": "Cu2",
+        "q": 2,
+        "shortlist_ok": false,
+        "sites": [
+          "Li"
+        ],
+        "flags": [
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Eu": [
+      {
+        "id": "Eu2",
+        "q": 2,
+        "shortlist_ok": true,
+        "sites": [
+          "Li"
+        ],
+        "flags": [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      },
+      {
+        "id": "Eu3",
+        "q": 3,
+        "shortlist_ok": true,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      }
+    ],
+    "Fe": [
+      {
+        "id": "Fe2",
+        "q": 2,
+        "shortlist_ok": false,
+        "sites": [
+          "Li"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Fe3",
+        "q": 3,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Ge": [
+      {
+        "id": "Ge2",
+        "q": 2,
+        "shortlist_ok": true,
+        "sites": [
+          "Li"
+        ],
+        "flags": []
+      },
+      {
+        "id": "Ge4",
+        "q": 4,
+        "shortlist_ok": true,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": []
+      }
+    ],
+    "Ir": [
+      {
+        "id": "Ir3",
+        "q": 3,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Ir4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Mn": [
+      {
+        "id": "Mn2",
+        "q": 2,
+        "shortlist_ok": false,
+        "sites": [
+          "Li"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Mn4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Mo": [
+      {
+        "id": "Mo4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Mo6",
+        "q": 6,
+        "shortlist_ok": false,
+        "sites": [
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "q ≥ 6"
+        ]
+      }
+    ],
+    "Pd": [
+      {
+        "id": "Pd2",
+        "q": 2,
+        "shortlist_ok": false,
+        "sites": [
+          "Li"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Pd4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Pt": [
+      {
+        "id": "Pt2",
+        "q": 2,
+        "shortlist_ok": false,
+        "sites": [
+          "Li"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Pt4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Re": [
+      {
+        "id": "Re4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Re7",
+        "q": 7,
+        "shortlist_ok": false,
+        "sites": [
+          "P"
+        ],
+        "flags": [
+          "q ≥ 6"
+        ]
+      }
+    ],
+    "Ru": [
+      {
+        "id": "Ru3",
+        "q": 3,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "Ru4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      }
+    ],
+    "Sb": [
+      {
+        "id": "Sb3",
+        "q": 3,
+        "shortlist_ok": true,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": []
+      },
+      {
+        "id": "Sb5",
+        "q": 5,
+        "shortlist_ok": true,
+        "sites": [
+          "P"
+        ],
+        "flags": []
+      }
+    ],
+    "Sn": [
+      {
+        "id": "Sn2",
+        "q": 2,
+        "shortlist_ok": true,
+        "sites": [
+          "Li"
+        ],
+        "flags": []
+      },
+      {
+        "id": "Sn4",
+        "q": 4,
+        "shortlist_ok": true,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": []
+      }
+    ],
+    "Te": [
+      {
+        "id": "Te4",
+        "q": 4,
+        "shortlist_ok": true,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": []
+      },
+      {
+        "id": "Te6",
+        "q": 6,
+        "shortlist_ok": false,
+        "sites": [
+          "P"
+        ],
+        "flags": [
+          "q ≥ 6"
+        ]
+      }
+    ],
+    "W": [
+      {
+        "id": "W4",
+        "q": 4,
+        "shortlist_ok": false,
+        "sites": [
+          "Li",
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      },
+      {
+        "id": "W6",
+        "q": 6,
+        "shortlist_ok": false,
+        "sites": [
+          "P"
+        ],
+        "flags": [
+          "+U 원소",
+          "q ≥ 6"
+        ]
+      }
+    ]
+  },
+  "multi_valence_both_shortlist_ok": [
+    "Ce",
+    "Eu",
+    "Ge",
+    "Sb",
+    "Sn"
+  ]
+}

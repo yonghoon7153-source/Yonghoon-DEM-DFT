@@ -1,0 +1,39 @@
+=== Primary file SHA-256 at cd0a03148 ===
+74ce9d7a2443f55247d416d7f4743bf6baf9266350228f6a5d2264e11494592e  db/properties/space_htcs_estimand_2026_12_22.json (48,609 B)
+a3b8f52e68b7064f37c1e5739276d6132c0516f321ed6510dcf2e944e50b5d1b  db/properties/space_htcs_designs.json (48,186 B)
+3ce7f13a473c6b72edd9a6a19d0835941d6e62226b08085c500e98edd71a24d4  tools/space/htcs_designs.py (48,603 B)
+1ef12658d2c64346485da32038caf6503b037faa9b1355c03ed1a5b7961b3aa1  db/structures/comp1_V0_k444.cif (5,227 B)
+
+=== htcs_designs.py --selftest (rc=0) ===
+selftest 95/95 통과
+
+=== htcs_designs.py check (rc=0) ===
+✅ 카드 = 목록 = digest 인용
+
+=== htcs_designs.py shape (rc=0) ===
+① {'n': 91, '꼴_수': 45, '꼴_사이_몫_pct': 96.3, '꼴_안_SD': 7.4, '자유도': 46, '전체_SD': 27.6}
+   할로겐만 다른 같은 셀 8 묶음 · 최대 폭 0.0000 meV/atom: AlCl3=AlF3=AlI3 · CaBr2=CaCl2=CaF2=CaS · Li2S=LiBr=LiF=LiI · MgCl2=MgF2=MgI2=MgS · NdCl3=NdF3 · ScCl3=ScF3 · YCl3=YF3 · ZrBr4=ZrF4
+   봉인된 황화물 · 할로겐화물 설계 44 가운데 우리 셀 규칙과 조성이 같은 것 28 (할로겐은 한 종류로) · S · Cl 만으로 똑같은 것 14: AlCl3 BaCl2 CaCl2 CaS FeCl3 GeS2 HfCl4 MgCl2 MgS NdCl3 ScCl3 SmCl3 SnS2 YCl3
+③ {'n': 91, '꼴_수': 45, '꼴_사이_몫_pct': 94.3, '꼴_안_SD': 17.2, '자유도': 46, '전체_SD': 51.3}
+   할로겐만 다른 같은 셀 8 묶음 · 최대 폭 0.0000 meV/atom: AlCl3=AlF3=AlI3 · CaBr2=CaCl2=CaF2=CaS · Li2S=LiBr=LiF=LiI · MgCl2=MgF2=MgI2=MgS · NdCl3=NdF3 · ScCl3=ScF3 · YCl3=YF3 · ZrBr4=ZrF4
+   봉인된 황화물 · 할로겐화물 설계 44 가운데 우리 셀 규칙과 조성이 같은 것 28 (할로겐은 한 종류로) · S · Cl 만으로 똑같은 것 14: AlCl3 BaCl2 CaCl2 CaS FeCl3 GeS2 HfCl4 MgCl2 MgS NdCl3 ScCl3 SmCl3 SnS2 YCl3
+
+=== htcs_designs.py geometry (rc=0) ===
+{
+ "구멍": 136,
+ "빈_자리": 28,
+ "대칭_연산": 16,
+ "서로_다른_배치": {
+  "Li1": 2,
+  "Li2": 36,
+  "Li3": 386,
+  "Li4": 2672,
+  "P3": 106,
+  "P4": 11,
+  "P5": 1,
+  "P6": 7,
+  "P7": 79,
+  "호스트_Li_하나_옮김": 45
+ }
+}
+T·S (eV / M · 823 K): {'Li1': 0.29, 'Li2': 0.59, 'Li3': 0.78, 'Li4': 0.93, 'P3': 0.67, 'P4': 0.47, 'P5': 0.16, 'P6': 0.45, 'P7': 0.65}

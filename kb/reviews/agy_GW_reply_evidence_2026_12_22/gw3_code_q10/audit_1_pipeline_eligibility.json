@@ -1,0 +1,3425 @@
+{
+  "sha_checks": {
+    "db/properties/dopant_pool_audit.json": {
+      "recorded": "27d7dc9687ae623343ac5904c7273ff925183ffb1eec8179a94d8f3b7ffb01ae",
+      "actual": "27d7dc9687ae623343ac5904c7273ff925183ffb1eec8179a94d8f3b7ffb01ae",
+      "match": true
+    },
+    "db/external/pymatgen_oxidation_states/common_2026_12_15.json": {
+      "recorded": "925dd25bb4fd64508d9dfb87519a0fae1c9252cea2249e43899cb84d0d5cbccb",
+      "actual": "925dd25bb4fd64508d9dfb87519a0fae1c9252cea2249e43899cb84d0d5cbccb",
+      "match": true
+    }
+  },
+  "pipeline_counts": {
+    "auto_compounds": 731,
+    "status_counts": {
+      "흔한": 394,
+      "예외": 3,
+      "비정수": 121,
+      "ICSD 만": 97,
+      "표 밖": 116
+    },
+    "passed_compounds": 397,
+    "unique_mq": 76,
+    "unique_elements_in_designs": 58,
+    "unique_elements_in_s6_auto": 58,
+    "elements_lost_from_s6": [],
+    "total_cells": 122,
+    "eligible": 48,
+    "ineligible": 28,
+    "elig_in91": 29,
+    "elig_new": 19,
+    "elig_new_re": [
+      "Ce3",
+      "Ce4",
+      "Dy3",
+      "Er3",
+      "Eu2",
+      "Eu3",
+      "Ho3",
+      "Lu3",
+      "Pr3",
+      "Tb3",
+      "Tm3",
+      "Yb3"
+    ],
+    "elig_new_non_re": [
+      "Bi3",
+      "Cs1",
+      "Ge2",
+      "K1",
+      "Rb1",
+      "Sn2",
+      "Te4"
+    ]
+  },
+  "in_91_not_order_group_1": [
+    [
+      "Cr6",
+      3,
+      [
+        "+U 원소",
+        "q ≥ 6"
+      ],
+      [
+        "CrO3"
+      ]
+    ],
+    [
+      "Mo6",
+      3,
+      [
+        "+U 원소",
+        "q ≥ 6"
+      ],
+      [
+        "MoO3"
+      ]
+    ],
+    [
+      "W6",
+      3,
+      [
+        "+U 원소",
+        "q ≥ 6"
+      ],
+      [
+        "WO3"
+      ]
+    ]
+  ],
+  "roster_skipped": [
+    [
+      "Li2O",
+      "host element Li"
+    ],
+    [
+      "Li2S",
+      "host element Li"
+    ],
+    [
+      "Li3N",
+      "host element Li"
+    ],
+    [
+      "LiBr",
+      "host element Li"
+    ],
+    [
+      "LiCl",
+      "host element Li"
+    ],
+    [
+      "LiF",
+      "host element Li"
+    ],
+    [
+      "LiI",
+      "host element Li"
+    ]
+  ],
+  "roster_only_from_s6": [
+    {
+      "key": "As2S3",
+      "species": [
+        "As2S3"
+      ],
+      "why": "독성 목록 (As)"
+    },
+    {
+      "key": "CrO3",
+      "species": [
+        "CrO3"
+      ],
+      "why": "MP 에서 hull 위가 아님 (최저 E_hull 0.046 eV/atom · mp-aaabdbbp · 같은 조성 11 문서)"
+    },
+    {
+      "key": "Li2O",
+      "species": [
+        "Li2O"
+      ],
+      "why": "호스트 원소 (Li)"
+    },
+    {
+      "key": "Li2S",
+      "species": [
+        "Li2S"
+      ],
+      "why": "호스트 원소 (Li)"
+    },
+    {
+      "key": "Li3N",
+      "species": [
+        "Li3N"
+      ],
+      "why": "호스트 원소 (Li)"
+    },
+    {
+      "key": "LiBr",
+      "species": [
+        "LiBr"
+      ],
+      "why": "호스트 원소 (Li)"
+    },
+    {
+      "key": "LiCl",
+      "species": [
+        "LiCl"
+      ],
+      "why": "호스트 원소 (Li)"
+    },
+    {
+      "key": "LiF",
+      "species": [
+        "LiF"
+      ],
+      "why": "호스트 원소 (Li)"
+    },
+    {
+      "key": "LiI",
+      "species": [
+        "LiI"
+      ],
+      "why": "호스트 원소 (Li)"
+    }
+  ],
+  "elig_hazards_summary": {
+    "open_4f_in_eligible": [
+      "Ce3",
+      "Dy3",
+      "Er3",
+      "Eu2",
+      "Eu3",
+      "Gd3",
+      "Ho3",
+      "Nd3",
+      "Pr3",
+      "Sm3",
+      "Tb3",
+      "Tm3",
+      "Yb3"
+    ],
+    "closed_4f_ln_in_eligible": [
+      "Ce4",
+      "La3",
+      "Lu3"
+    ],
+    "f4_multi_valence_in_eligible": [
+      "Ce3",
+      "Ce4",
+      "Eu2",
+      "Eu3",
+      "Pr3",
+      "Sm3",
+      "Tb3",
+      "Tm3",
+      "Yb3"
+    ],
+    "plus_u_in_eligible": [
+      "V5"
+    ]
+  },
+  "by_q": {
+    "1": {
+      "eligible": [
+        {
+          "id": "Ag1",
+          "M": "Ag",
+          "q": 1,
+          "in_91": true,
+          "in_91_list": [
+            "Ag2O"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "Ag2O",
+            "Ag2S",
+            "AgBr",
+            "AgCl",
+            "AgF",
+            "AgI"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "녹음",
+          "d_e": 10,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Cs1",
+          "M": "Cs",
+          "q": 1,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 6,
+          "compounds": [
+            "Cs2O",
+            "Cs2S",
+            "CsBr",
+            "CsCl",
+            "CsF",
+            "CsI"
+          ],
+          "order_group": 2,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Cu1",
+          "M": "Cu",
+          "q": 1,
+          "in_91": true,
+          "in_91_list": [
+            "Cu2O"
+          ],
+          "compounds_n": 3,
+          "compounds": [
+            "Cu2O",
+            "CuBr",
+            "CuI"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "기록만",
+          "d_e": 10,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "K1",
+          "M": "K",
+          "q": 1,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 6,
+          "compounds": [
+            "K2O",
+            "K2S",
+            "KBr",
+            "KCl",
+            "KF",
+            "KI"
+          ],
+          "order_group": 2,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Na1",
+          "M": "Na",
+          "q": 1,
+          "in_91": true,
+          "in_91_list": [
+            "Na2O",
+            "Na2S",
+            "NaI"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "Na2O",
+            "Na2S",
+            "NaBr",
+            "NaCl",
+            "NaF",
+            "NaI"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Rb1",
+          "M": "Rb",
+          "q": 1,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 6,
+          "compounds": [
+            "Rb2O",
+            "Rb2S",
+            "RbBr",
+            "RbCl",
+            "RbF",
+            "RbI"
+          ],
+          "order_group": 2,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        }
+      ],
+      "ineligible": []
+    },
+    "2": {
+      "eligible": [
+        {
+          "id": "Ba2",
+          "M": "Ba",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "BaCl2",
+            "BaO"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "BaBr2",
+            "BaCl2",
+            "BaF2",
+            "BaI2",
+            "BaO",
+            "BaS"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Ca2",
+          "M": "Ca",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "Ca3N2",
+            "CaBr2",
+            "CaCl2",
+            "CaF2",
+            "CaO",
+            "CaS"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Ca3N2",
+            "CaBr2",
+            "CaCl2",
+            "CaF2",
+            "CaI2",
+            "CaO",
+            "CaS"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "기록만",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Eu2",
+          "M": "Eu",
+          "q": 2,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 6,
+          "compounds": [
+            "EuBr2",
+            "EuCl2",
+            "EuF2",
+            "EuI2",
+            "EuO",
+            "EuS"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 7,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Ge2",
+          "M": "Ge",
+          "q": 2,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 4,
+          "compounds": [
+            "GeBr2",
+            "GeF2",
+            "GeI2",
+            "GeS"
+          ],
+          "order_group": 2,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Mg2",
+          "M": "Mg",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "Mg3N2",
+            "MgBr2",
+            "MgCl2",
+            "MgF2",
+            "MgI2",
+            "MgO",
+            "MgS"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Mg3N2",
+            "MgBr2",
+            "MgCl2",
+            "MgF2",
+            "MgI2",
+            "MgO",
+            "MgS"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "녹음",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Sn2",
+          "M": "Sn",
+          "q": 2,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 6,
+          "compounds": [
+            "SnBr2",
+            "SnCl2",
+            "SnF2",
+            "SnI2",
+            "SnO",
+            "SnS"
+          ],
+          "order_group": 2,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Sr2",
+          "M": "Sr",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "SrCl2",
+            "SrO"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "SrBr2",
+            "SrCl2",
+            "SrF2",
+            "SrI2",
+            "SrO",
+            "SrS"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Zn2",
+          "M": "Zn",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "ZnO"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Zn3N2",
+            "ZnBr2",
+            "ZnCl2",
+            "ZnF2",
+            "ZnI2",
+            "ZnO",
+            "ZnS"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "거의 안 녹음",
+          "d_e": 10,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        }
+      ],
+      "ineligible": [
+        {
+          "id": "Co2",
+          "M": "Co",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "CoO"
+          ],
+          "compounds_n": 5,
+          "compounds": [
+            "CoBr2",
+            "CoCl2",
+            "CoF2",
+            "CoI2",
+            "CoO"
+          ],
+          "order_group": 1,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 7,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        },
+        {
+          "id": "Cu2",
+          "M": "Cu",
+          "q": 2,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "CuBr2",
+            "CuCl2",
+            "CuF2",
+            "CuO",
+            "CuS"
+          ],
+          "order_group": 2,
+          "flags": [
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 9,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Fe2",
+          "M": "Fe",
+          "q": 2,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "FeBr2",
+            "FeCl2",
+            "FeF2",
+            "FeI2",
+            "FeO"
+          ],
+          "order_group": 2,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 6,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        },
+        {
+          "id": "Mn2",
+          "M": "Mn",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "MnO"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "MnBr2",
+            "MnCl2",
+            "MnF2",
+            "MnI2",
+            "MnO",
+            "MnS"
+          ],
+          "order_group": 1,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 5,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        },
+        {
+          "id": "Ni2",
+          "M": "Ni",
+          "q": 2,
+          "in_91": true,
+          "in_91_list": [
+            "NiO"
+          ],
+          "compounds_n": 5,
+          "compounds": [
+            "NiBr2",
+            "NiCl2",
+            "NiF2",
+            "NiI2",
+            "NiO"
+          ],
+          "order_group": 1,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 8,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        },
+        {
+          "id": "Pd2",
+          "M": "Pd",
+          "q": 2,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "PdBr2",
+            "PdCl2",
+            "PdI2",
+            "PdO",
+            "PdS"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 8,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Pt2",
+          "M": "Pt",
+          "q": 2,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 3,
+          "compounds": [
+            "PtCl2",
+            "PtI2",
+            "PtS"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 8,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        }
+      ]
+    },
+    "3": {
+      "eligible": [
+        {
+          "id": "Al3",
+          "M": "Al",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Al2O3",
+            "Al2S3",
+            "AlBr3",
+            "AlCl3",
+            "AlF3",
+            "AlI3",
+            "AlN"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Al2O3",
+            "Al2S3",
+            "AlBr3",
+            "AlCl3",
+            "AlF3",
+            "AlI3",
+            "AlN"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "짝 시험만",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "B3",
+          "M": "B",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "B2O3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "B2O3",
+            "B2S3",
+            "BBr3",
+            "BCl3",
+            "BF3",
+            "BI3",
+            "BN"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Bi3",
+          "M": "Bi",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 6,
+          "compounds": [
+            "Bi2O3",
+            "Bi2S3",
+            "BiBr3",
+            "BiCl3",
+            "BiF3",
+            "BiI3"
+          ],
+          "order_group": 2,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Ce3",
+          "M": "Ce",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 7,
+          "compounds": [
+            "Ce2O3",
+            "Ce2S3",
+            "CeBr3",
+            "CeCl3",
+            "CeF3",
+            "CeI3",
+            "CeN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 1,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Dy3",
+          "M": "Dy",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 7,
+          "compounds": [
+            "Dy2O3",
+            "Dy2S3",
+            "DyBr3",
+            "DyCl3",
+            "DyF3",
+            "DyI3",
+            "DyN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 9,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Er3",
+          "M": "Er",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 6,
+          "compounds": [
+            "Er2O3",
+            "Er2S3",
+            "ErCl3",
+            "ErF3",
+            "ErI3",
+            "ErN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 11,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Eu3",
+          "M": "Eu",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "Eu2O3",
+            "EuBr3",
+            "EuCl3",
+            "EuF3",
+            "EuN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 6,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Ga3",
+          "M": "Ga",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Ga2O3",
+            "Ga2S3",
+            "GaCl3",
+            "GaN"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Ga2O3",
+            "Ga2S3",
+            "GaBr3",
+            "GaCl3",
+            "GaF3",
+            "GaI3",
+            "GaN"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "거의 안 녹음",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Gd3",
+          "M": "Gd",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Gd2O3"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "Gd2O3",
+            "Gd2S3",
+            "GdBr3",
+            "GdCl3",
+            "GdF3",
+            "GdN"
+          ],
+          "order_group": 1,
+          "flags": [
+            "4f"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 7,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Ho3",
+          "M": "Ho",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 7,
+          "compounds": [
+            "Ho2O3",
+            "Ho2S3",
+            "HoBr3",
+            "HoCl3",
+            "HoF3",
+            "HoI3",
+            "HoN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 10,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "In3",
+          "M": "In",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "In2O3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "In2O3",
+            "In2S3",
+            "InBr3",
+            "InCl3",
+            "InF3",
+            "InI3",
+            "InN"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "거의 안 녹음",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "La3",
+          "M": "La",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "La2O3",
+            "LaCl3",
+            "LaF3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "La2O3",
+            "La2S3",
+            "LaBr3",
+            "LaCl3",
+            "LaF3",
+            "LaI3",
+            "LaN"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "거의 안 녹음",
+          "d_e": null,
+          "f_e": 0,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Lu3",
+          "M": "Lu",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 7,
+          "compounds": [
+            "Lu2O3",
+            "Lu2S3",
+            "LuBr3",
+            "LuCl3",
+            "LuF3",
+            "LuI3",
+            "LuN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 14,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Nd3",
+          "M": "Nd",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Nd2O3",
+            "NdCl3",
+            "NdF3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Nd2O3",
+            "Nd2S3",
+            "NdBr3",
+            "NdCl3",
+            "NdF3",
+            "NdI3",
+            "NdN"
+          ],
+          "order_group": 1,
+          "flags": [
+            "4f"
+          ],
+          "control_class": "거의 안 녹음",
+          "d_e": null,
+          "f_e": 3,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Pr3",
+          "M": "Pr",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 7,
+          "compounds": [
+            "Pr2O3",
+            "Pr2S3",
+            "PrBr3",
+            "PrCl3",
+            "PrF3",
+            "PrI3",
+            "PrN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 2,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Sb3",
+          "M": "Sb",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Sb2S3"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "Sb2O3",
+            "Sb2S3",
+            "SbBr3",
+            "SbCl3",
+            "SbF3",
+            "SbI3"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Sc3",
+          "M": "Sc",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Sc2O3",
+            "ScCl3",
+            "ScF3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Sc2O3",
+            "Sc2S3",
+            "ScBr3",
+            "ScCl3",
+            "ScF3",
+            "ScI3",
+            "ScN"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Sm3",
+          "M": "Sm",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Sm2O3",
+            "SmCl3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Sm2O3",
+            "Sm2S3",
+            "SmBr3",
+            "SmCl3",
+            "SmF3",
+            "SmI3",
+            "SmN"
+          ],
+          "order_group": 1,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 5,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Tb3",
+          "M": "Tb",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 7,
+          "compounds": [
+            "Tb2O3",
+            "Tb2S3",
+            "TbBr3",
+            "TbCl3",
+            "TbF3",
+            "TbI3",
+            "TbN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 8,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Tm3",
+          "M": "Tm",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 7,
+          "compounds": [
+            "Tm2O3",
+            "Tm2S3",
+            "TmBr3",
+            "TmCl3",
+            "TmF3",
+            "TmI3",
+            "TmN"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 12,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Y3",
+          "M": "Y",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Y2O3",
+            "YCl3",
+            "YF3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Y2O3",
+            "Y2S3",
+            "YBr3",
+            "YCl3",
+            "YF3",
+            "YI3",
+            "YN"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "거의 안 녹음",
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Yb3",
+          "M": "Yb",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "Yb2O3",
+            "Yb2S3",
+            "YbBr3",
+            "YbCl3",
+            "YbF3"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 13,
+          "open_f": true,
+          "plus_u": false,
+          "n_cells": 2
+        }
+      ],
+      "ineligible": [
+        {
+          "id": "Au3",
+          "M": "Au",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 4,
+          "compounds": [
+            "Au2O3",
+            "AuBr3",
+            "AuCl3",
+            "AuF3"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 8,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Co3",
+          "M": "Co",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 1,
+          "compounds": [
+            "CoF3"
+          ],
+          "order_group": 2,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 6,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 2
+        },
+        {
+          "id": "Cr3",
+          "M": "Cr",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Cr2O3",
+            "CrCl3"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Cr2O3",
+            "Cr2S3",
+            "CrBr3",
+            "CrCl3",
+            "CrF3",
+            "CrI3",
+            "CrN"
+          ],
+          "order_group": 1,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 3,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 2
+        },
+        {
+          "id": "Fe3",
+          "M": "Fe",
+          "q": 3,
+          "in_91": true,
+          "in_91_list": [
+            "Fe2O3",
+            "FeCl3"
+          ],
+          "compounds_n": 5,
+          "compounds": [
+            "Fe2O3",
+            "FeBr3",
+            "FeCl3",
+            "FeF3",
+            "FeN"
+          ],
+          "order_group": 1,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 5,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 2
+        },
+        {
+          "id": "Ir3",
+          "M": "Ir",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "Ir2S3",
+            "IrBr3",
+            "IrCl3",
+            "IrF3",
+            "IrI3"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 6,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Rh3",
+          "M": "Rh",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "Rh2S3",
+            "RhBr3",
+            "RhCl3",
+            "RhF3",
+            "RhI3"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 6,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Ru3",
+          "M": "Ru",
+          "q": 3,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 3,
+          "compounds": [
+            "RuBr3",
+            "RuCl3",
+            "RuF3"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 5,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        }
+      ]
+    },
+    "4": {
+      "eligible": [
+        {
+          "id": "Ce4",
+          "M": "Ce",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 3,
+          "compounds": [
+            "CeF4",
+            "CeO2",
+            "CeS2"
+          ],
+          "order_group": 2,
+          "flags": [
+            "4f",
+            "4f 산화수 여럿"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": 0,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Ge4",
+          "M": "Ge",
+          "q": 4,
+          "in_91": true,
+          "in_91_list": [
+            "GeO2",
+            "GeS2"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Ge3N4",
+            "GeBr4",
+            "GeCl4",
+            "GeF4",
+            "GeI4",
+            "GeO2",
+            "GeS2"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "기록만",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Hf4",
+          "M": "Hf",
+          "q": 4,
+          "in_91": true,
+          "in_91_list": [
+            "HfCl4",
+            "HfO2"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Hf3N4",
+            "HfBr4",
+            "HfCl4",
+            "HfF4",
+            "HfI4",
+            "HfO2",
+            "HfS2"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Si4",
+          "M": "Si",
+          "q": 4,
+          "in_91": true,
+          "in_91_list": [
+            "SiO2",
+            "SiS2"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Si3N4",
+            "SiBr4",
+            "SiCl4",
+            "SiF4",
+            "SiI4",
+            "SiO2",
+            "SiS2"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "녹음",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Sn4",
+          "M": "Sn",
+          "q": 4,
+          "in_91": true,
+          "in_91_list": [
+            "SnO2",
+            "SnS2"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "SnBr4",
+            "SnCl4",
+            "SnF4",
+            "SnI4",
+            "SnO2",
+            "SnS2"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Te4",
+          "M": "Te",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "TeBr4",
+            "TeCl4",
+            "TeF4",
+            "TeI4",
+            "TeO2"
+          ],
+          "order_group": 2,
+          "flags": [],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Ti4",
+          "M": "Ti",
+          "q": 4,
+          "in_91": true,
+          "in_91_list": [
+            "TiCl4",
+            "TiF4",
+            "TiO2"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "TiBr4",
+            "TiCl4",
+            "TiF4",
+            "TiI4",
+            "TiO2",
+            "TiS2"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Zr4",
+          "M": "Zr",
+          "q": 4,
+          "in_91": true,
+          "in_91_list": [
+            "ZrBr4",
+            "ZrCl4",
+            "ZrF4",
+            "ZrO2"
+          ],
+          "compounds_n": 7,
+          "compounds": [
+            "Zr3N4",
+            "ZrBr4",
+            "ZrCl4",
+            "ZrF4",
+            "ZrI4",
+            "ZrO2",
+            "ZrS2"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        }
+      ],
+      "ineligible": [
+        {
+          "id": "Ir4",
+          "M": "Ir",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 3,
+          "compounds": [
+            "IrF4",
+            "IrO2",
+            "IrS2"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 5,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Mn4",
+          "M": "Mn",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 3,
+          "compounds": [
+            "MnF4",
+            "MnO2",
+            "MnS2"
+          ],
+          "order_group": 2,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 3,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 2
+        },
+        {
+          "id": "Mo4",
+          "M": "Mo",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 2,
+          "compounds": [
+            "MoO2",
+            "MoS2"
+          ],
+          "order_group": 2,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 2,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 2
+        },
+        {
+          "id": "Os4",
+          "M": "Os",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 4,
+          "compounds": [
+            "OsBr4",
+            "OsCl4",
+            "OsO2",
+            "OsS2"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 4,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Pd4",
+          "M": "Pd",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 3,
+          "compounds": [
+            "PdF4",
+            "PdO2",
+            "PdS2"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 6,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Pt4",
+          "M": "Pt",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 4,
+          "compounds": [
+            "PtF4",
+            "PtI4",
+            "PtO2",
+            "PtS2"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 6,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Re4",
+          "M": "Re",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 1,
+          "compounds": [
+            "ReS2"
+          ],
+          "order_group": 2,
+          "flags": [
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 3,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "Ru4",
+          "M": "Ru",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 3,
+          "compounds": [
+            "RuF4",
+            "RuO2",
+            "RuS2"
+          ],
+          "order_group": 4,
+          "flags": [
+            "귀금속",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 4,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 2
+        },
+        {
+          "id": "W4",
+          "M": "W",
+          "q": 4,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 5,
+          "compounds": [
+            "WCl4",
+            "WF4",
+            "WI4",
+            "WO2",
+            "WS2"
+          ],
+          "order_group": 2,
+          "flags": [
+            "+U 원소",
+            "d 껍질 열림"
+          ],
+          "control_class": null,
+          "d_e": 2,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 2
+        }
+      ]
+    },
+    "5": {
+      "eligible": [
+        {
+          "id": "Nb5",
+          "M": "Nb",
+          "q": 5,
+          "in_91": true,
+          "in_91_list": [
+            "Nb2O5",
+            "NbCl5"
+          ],
+          "compounds_n": 5,
+          "compounds": [
+            "Nb2O5",
+            "NbBr5",
+            "NbCl5",
+            "NbF5",
+            "NbI5"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Sb5",
+          "M": "Sb",
+          "q": 5,
+          "in_91": true,
+          "in_91_list": [
+            "Sb2O5"
+          ],
+          "compounds_n": 3,
+          "compounds": [
+            "Sb2O5",
+            "SbCl5",
+            "SbF5"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "거의 안 녹음",
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "Ta5",
+          "M": "Ta",
+          "q": 5,
+          "in_91": true,
+          "in_91_list": [
+            "Ta2O5",
+            "TaCl5"
+          ],
+          "compounds_n": 6,
+          "compounds": [
+            "Ta2O5",
+            "Ta3N5",
+            "TaBr5",
+            "TaCl5",
+            "TaF5",
+            "TaI5"
+          ],
+          "order_group": 1,
+          "flags": [],
+          "control_class": "거의 안 녹음",
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "V5",
+          "M": "V",
+          "q": 5,
+          "in_91": true,
+          "in_91_list": [
+            "V2O5"
+          ],
+          "compounds_n": 3,
+          "compounds": [
+            "V2O5",
+            "VCl5",
+            "VF5"
+          ],
+          "order_group": 1,
+          "flags": [
+            "+U 원소"
+          ],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        }
+      ],
+      "ineligible": []
+    },
+    "6": {
+      "eligible": [],
+      "ineligible": [
+        {
+          "id": "Cr6",
+          "M": "Cr",
+          "q": 6,
+          "in_91": true,
+          "in_91_list": [
+            "CrO3"
+          ],
+          "compounds_n": 1,
+          "compounds": [
+            "CrF6"
+          ],
+          "order_group": 3,
+          "flags": [
+            "+U 원소",
+            "q ≥ 6"
+          ],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        },
+        {
+          "id": "Mo6",
+          "M": "Mo",
+          "q": 6,
+          "in_91": true,
+          "in_91_list": [
+            "MoO3"
+          ],
+          "compounds_n": 3,
+          "compounds": [
+            "MoCl6",
+            "MoF6",
+            "MoO3"
+          ],
+          "order_group": 3,
+          "flags": [
+            "+U 원소",
+            "q ≥ 6"
+          ],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        },
+        {
+          "id": "Te6",
+          "M": "Te",
+          "q": 6,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 2,
+          "compounds": [
+            "TeF6",
+            "TeO3"
+          ],
+          "order_group": 3,
+          "flags": [
+            "q ≥ 6"
+          ],
+          "control_class": null,
+          "d_e": null,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        },
+        {
+          "id": "W6",
+          "M": "W",
+          "q": 6,
+          "in_91": true,
+          "in_91_list": [
+            "WO3"
+          ],
+          "compounds_n": 4,
+          "compounds": [
+            "WBr6",
+            "WCl6",
+            "WF6",
+            "WO3"
+          ],
+          "order_group": 3,
+          "flags": [
+            "+U 원소",
+            "q ≥ 6"
+          ],
+          "control_class": "기록만",
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": true,
+          "n_cells": 1
+        }
+      ]
+    },
+    "7": {
+      "eligible": [],
+      "ineligible": [
+        {
+          "id": "Re7",
+          "M": "Re",
+          "q": 7,
+          "in_91": false,
+          "in_91_list": [],
+          "compounds_n": 2,
+          "compounds": [
+            "Re2O7",
+            "ReF7"
+          ],
+          "order_group": 3,
+          "flags": [
+            "q ≥ 6"
+          ],
+          "control_class": null,
+          "d_e": 0,
+          "f_e": null,
+          "open_f": false,
+          "plus_u": false,
+          "n_cells": 1
+        }
+      ]
+    }
+  },
+  "multi_q_elements": {
+    "Ce": [
+      [
+        3,
+        true,
+        [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      ],
+      [
+        4,
+        true,
+        [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      ]
+    ],
+    "Co": [
+      [
+        2,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        3,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Cr": [
+      [
+        3,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        6,
+        false,
+        [
+          "+U 원소",
+          "q ≥ 6"
+        ]
+      ]
+    ],
+    "Cu": [
+      [
+        1,
+        true,
+        []
+      ],
+      [
+        2,
+        false,
+        [
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Eu": [
+      [
+        2,
+        true,
+        [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      ],
+      [
+        3,
+        true,
+        [
+          "4f",
+          "4f 산화수 여럿"
+        ]
+      ]
+    ],
+    "Fe": [
+      [
+        2,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        3,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Ge": [
+      [
+        2,
+        true,
+        []
+      ],
+      [
+        4,
+        true,
+        []
+      ]
+    ],
+    "Ir": [
+      [
+        3,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        4,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Mn": [
+      [
+        2,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        4,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Mo": [
+      [
+        4,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        6,
+        false,
+        [
+          "+U 원소",
+          "q ≥ 6"
+        ]
+      ]
+    ],
+    "Pd": [
+      [
+        2,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        4,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Pt": [
+      [
+        2,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        4,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Re": [
+      [
+        4,
+        false,
+        [
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        7,
+        false,
+        [
+          "q ≥ 6"
+        ]
+      ]
+    ],
+    "Ru": [
+      [
+        3,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        4,
+        false,
+        [
+          "귀금속",
+          "d 껍질 열림"
+        ]
+      ]
+    ],
+    "Sb": [
+      [
+        3,
+        true,
+        []
+      ],
+      [
+        5,
+        true,
+        []
+      ]
+    ],
+    "Sn": [
+      [
+        2,
+        true,
+        []
+      ],
+      [
+        4,
+        true,
+        []
+      ]
+    ],
+    "Te": [
+      [
+        4,
+        true,
+        []
+      ],
+      [
+        6,
+        false,
+        [
+          "q ≥ 6"
+        ]
+      ]
+    ],
+    "W": [
+      [
+        4,
+        false,
+        [
+          "+U 원소",
+          "d 껍질 열림"
+        ]
+      ],
+      [
+        6,
+        false,
+        [
+          "+U 원소",
+          "q ≥ 6"
+        ]
+      ]
+    ]
+  },
+  "icsd_dropped_mq": [
+    [
+      "Ag2",
+      [
+        "AgF2",
+        "AgO"
+      ]
+    ],
+    [
+      "Ag3",
+      [
+        "AgF3"
+      ]
+    ],
+    [
+      "Bi5",
+      [
+        "BiF5"
+      ]
+    ],
+    [
+      "Co4",
+      [
+        "CoO2",
+        "CoS2"
+      ]
+    ],
+    [
+      "Cr2",
+      [
+        "CrF2"
+      ]
+    ],
+    [
+      "Cr4",
+      [
+        "CrF4",
+        "CrO2"
+      ]
+    ],
+    [
+      "Cr5",
+      [
+        "CrF5"
+      ]
+    ],
+    [
+      "Cu3",
+      [
+        "Cu2O3"
+      ]
+    ],
+    [
+      "Ga2",
+      [
+        "GaBr2",
+        "GaCl2",
+        "GaI2",
+        "GaS"
+      ]
+    ],
+    [
+      "In1",
+      [
+        "InBr",
+        "InCl",
+        "InI"
+      ]
+    ],
+    [
+      "In2",
+      [
+        "InBr2",
+        "InCl2",
+        "InI2",
+        "InS"
+      ]
+    ],
+    [
+      "La2",
+      [
+        "LaI2",
+        "LaS"
+      ]
+    ],
+    [
+      "Mn3",
+      [
+        "Mn2O3",
+        "MnF3"
+      ]
+    ],
+    [
+      "Mo2",
+      [
+        "MoBr2",
+        "MoCl2",
+        "MoI2"
+      ]
+    ],
+    [
+      "Mo3",
+      [
+        "MoBr3",
+        "MoF3",
+        "MoN"
+      ]
+    ],
+    [
+      "Mo5",
+      [
+        "MoCl5",
+        "MoF5"
+      ]
+    ],
+    [
+      "Nb2",
+      [
+        "NbO"
+      ]
+    ],
+    [
+      "Nb3",
+      [
+        "NbN"
+      ]
+    ],
+    [
+      "Nb4",
+      [
+        "NbBr4",
+        "NbCl4",
+        "NbI4",
+        "NbO2",
+        "NbS2"
+      ]
+    ],
+    [
+      "Nd2",
+      [
+        "NdI2",
+        "NdS"
+      ]
+    ],
+    [
+      "Ni3",
+      [
+        "NiF3"
+      ]
+    ],
+    [
+      "Ni4",
+      [
+        "NiS2"
+      ]
+    ],
+    [
+      "Pr4",
+      [
+        "PrS2"
+      ]
+    ],
+    [
+      "Re3",
+      [
+        "ReCl3",
+        "ReI3"
+      ]
+    ],
+    [
+      "Re6",
+      [
+        "ReCl6",
+        "ReF6",
+        "ReO3"
+      ]
+    ],
+    [
+      "Rh4",
+      [
+        "RhO2"
+      ]
+    ],
+    [
+      "Ru5",
+      [
+        "RuF5"
+      ]
+    ],
+    [
+      "Ru6",
+      [
+        "RuF6"
+      ]
+    ],
+    [
+      "Sc2",
+      [
+        "ScS"
+      ]
+    ],
+    [
+      "Sm2",
+      [
+        "SmS"
+      ]
+    ],
+    [
+      "Sn3",
+      [
+        "Sn2S3",
+        "SnF3"
+      ]
+    ],
+    [
+      "Ta3",
+      [
+        "TaN"
+      ]
+    ],
+    [
+      "Ta4",
+      [
+        "TaS2"
+      ]
+    ],
+    [
+      "Tb4",
+      [
+        "TbS2"
+      ]
+    ],
+    [
+      "Ti2",
+      [
+        "TiO",
+        "TiS"
+      ]
+    ],
+    [
+      "Ti3",
+      [
+        "Ti2O3",
+        "Ti2S3",
+        "TiBr3",
+        "TiCl3",
+        "TiF3",
+        "TiI3",
+        "TiN"
+      ]
+    ],
+    [
+      "V2",
+      [
+        "VBr2",
+        "VCl2",
+        "VF2",
+        "VI2"
+      ]
+    ],
+    [
+      "V3",
+      [
+        "V2O3",
+        "VBr3",
+        "VCl3",
+        "VF3",
+        "VI3",
+        "VN"
+      ]
+    ],
+    [
+      "V4",
+      [
+        "VCl4",
+        "VF4",
+        "VO2",
+        "VS2"
+      ]
+    ],
+    [
+      "W2",
+      [
+        "WBr2",
+        "WCl2",
+        "WI2"
+      ]
+    ],
+    [
+      "Yb2",
+      [
+        "Yb3N2",
+        "YbI2",
+        "YbS"
+      ]
+    ],
+    [
+      "Zr2",
+      [
+        "ZrCl2",
+        "ZrI2",
+        "ZrS"
+      ]
+    ],
+    [
+      "Zr3",
+      [
+        "ZrBr3",
+        "ZrCl3",
+        "ZrI3",
+        "ZrN"
+      ]
+    ]
+  ],
+  "out_of_table_dropped_mq": [
+    [
+      "Au1",
+      [
+        "Au2S",
+        "AuBr",
+        "AuCl",
+        "AuI"
+      ]
+    ],
+    [
+      "Au2",
+      [
+        "AuCl2",
+        "AuI2"
+      ]
+    ],
+    [
+      "Au5",
+      [
+        "AuF5"
+      ]
+    ],
+    [
+      "B4",
+      [
+        "BS2"
+      ]
+    ],
+    [
+      "Ba20",
+      [
+        "BaO10"
+      ]
+    ],
+    [
+      "Ba3",
+      [
+        "BaF3"
+      ]
+    ],
+    [
+      "Ba4",
+      [
+        "BaO2",
+        "BaS2"
+      ]
+    ],
+    [
+      "Ba6",
+      [
+        "BaN2",
+        "BaS3"
+      ]
+    ],
+    [
+      "Bi4",
+      [
+        "BiO2"
+      ]
+    ],
+    [
+      "Ca4",
+      [
+        "CaO2"
+      ]
+    ],
+    [
+      "Ca6",
+      [
+        "CaN2"
+      ]
+    ],
+    [
+      "Ce2",
+      [
+        "CeO",
+        "CeS"
+      ]
+    ],
+    [
+      "Cs2",
+      [
+        "CsO",
+        "CsS"
+      ]
+    ],
+    [
+      "Cs3",
+      [
+        "Cs2S3",
+        "CsBr3",
+        "CsI3"
+      ]
+    ],
+    [
+      "Cs4",
+      [
+        "CsI4",
+        "CsO2"
+      ]
+    ],
+    [
+      "Cs5",
+      [
+        "Cs2S5"
+      ]
+    ],
+    [
+      "Cs6",
+      [
+        "CsS3"
+      ]
+    ],
+    [
+      "Cs9",
+      [
+        "CsN3"
+      ]
+    ],
+    [
+      "Cu4",
+      [
+        "CuI4"
+      ]
+    ],
+    [
+      "Dy2",
+      [
+        "DyS"
+      ]
+    ],
+    [
+      "Er2",
+      [
+        "ErS"
+      ]
+    ],
+    [
+      "Fe4",
+      [
+        "FeCl4",
+        "FeS2"
+      ]
+    ],
+    [
+      "Fe6",
+      [
+        "FeF6"
+      ]
+    ],
+    [
+      "Gd2",
+      [
+        "GdS"
+      ]
+    ],
+    [
+      "Hf1",
+      [
+        "Hf2S"
+      ]
+    ],
+    [
+      "Hf2",
+      [
+        "Hf3N2",
+        "HfS"
+      ]
+    ],
+    [
+      "Hf3",
+      [
+        "HfI3",
+        "HfN"
+      ]
+    ],
+    [
+      "Hf6",
+      [
+        "HfS3"
+      ]
+    ],
+    [
+      "Ho2",
+      [
+        "HoS"
+      ]
+    ],
+    [
+      "Ir6",
+      [
+        "IrF6",
+        "IrO3"
+      ]
+    ],
+    [
+      "K2",
+      [
+        "KF2",
+        "KO",
+        "KS"
+      ]
+    ],
+    [
+      "K3",
+      [
+        "K2S3",
+        "KBr3",
+        "KF3"
+      ]
+    ],
+    [
+      "K4",
+      [
+        "KO2"
+      ]
+    ],
+    [
+      "K5",
+      [
+        "K2S5"
+      ]
+    ],
+    [
+      "K6",
+      [
+        "KS3"
+      ]
+    ],
+    [
+      "K9",
+      [
+        "KN3"
+      ]
+    ],
+    [
+      "La1",
+      [
+        "LaI"
+      ]
+    ],
+    [
+      "La4",
+      [
+        "LaS2"
+      ]
+    ],
+    [
+      "Lu2",
+      [
+        "LuS"
+      ]
+    ],
+    [
+      "Na2",
+      [
+        "NaO",
+        "NaS"
+      ]
+    ],
+    [
+      "Na3",
+      [
+        "NaCl3"
+      ]
+    ],
+    [
+      "Na4",
+      [
+        "NaO2",
+        "NaS2"
+      ]
+    ],
+    [
+      "Na5",
+      [
+        "Na2S5"
+      ]
+    ],
+    [
+      "Na7",
+      [
+        "NaCl7"
+      ]
+    ],
+    [
+      "Na9",
+      [
+        "NaN3"
+      ]
+    ],
+    [
+      "Nb6",
+      [
+        "NbS3"
+      ]
+    ],
+    [
+      "Nd4",
+      [
+        "NdO2",
+        "NdS2"
+      ]
+    ],
+    [
+      "Os5",
+      [
+        "OsF5"
+      ]
+    ],
+    [
+      "Os6",
+      [
+        "OsF6"
+      ]
+    ],
+    [
+      "Os8",
+      [
+        "OsO4"
+      ]
+    ],
+    [
+      "Pd3",
+      [
+        "PdF3"
+      ]
+    ],
+    [
+      "Pr2",
+      [
+        "PrI2",
+        "PrS"
+      ]
+    ],
+    [
+      "Pt3",
+      [
+        "PtBr3",
+        "PtCl3",
+        "PtI3"
+      ]
+    ],
+    [
+      "Pt5",
+      [
+        "PtF5"
+      ]
+    ],
+    [
+      "Pt6",
+      [
+        "PtF6"
+      ]
+    ],
+    [
+      "Rb2",
+      [
+        "RbO",
+        "RbS"
+      ]
+    ],
+    [
+      "Rb3",
+      [
+        "Rb2S3",
+        "RbBr3",
+        "RbF3",
+        "RbI3"
+      ]
+    ],
+    [
+      "Rb4",
+      [
+        "RbO2"
+      ]
+    ],
+    [
+      "Rb5",
+      [
+        "Rb2S5"
+      ]
+    ],
+    [
+      "Rb9",
+      [
+        "RbN3"
+      ]
+    ],
+    [
+      "Re1",
+      [
+        "Re3N"
+      ]
+    ],
+    [
+      "Rh5",
+      [
+        "RhF5"
+      ]
+    ],
+    [
+      "Rh6",
+      [
+        "RhF6"
+      ]
+    ],
+    [
+      "Ru8",
+      [
+        "RuO4"
+      ]
+    ],
+    [
+      "Sb4",
+      [
+        "SbF4",
+        "SbO2"
+      ]
+    ],
+    [
+      "Si3",
+      [
+        "SiI3"
+      ]
+    ],
+    [
+      "Sm4",
+      [
+        "SmS2"
+      ]
+    ],
+    [
+      "Sr3",
+      [
+        "SrF3",
+        "SrN"
+      ]
+    ],
+    [
+      "Sr4",
+      [
+        "SrO2"
+      ]
+    ],
+    [
+      "Sr6",
+      [
+        "SrN2"
+      ]
+    ],
+    [
+      "Ta6",
+      [
+        "TaS3"
+      ]
+    ],
+    [
+      "Tb2",
+      [
+        "TbS"
+      ]
+    ],
+    [
+      "Te1",
+      [
+        "TeI"
+      ]
+    ],
+    [
+      "Te7",
+      [
+        "TeI7"
+      ]
+    ],
+    [
+      "Ti1",
+      [
+        "Ti2O",
+        "Ti2S"
+      ]
+    ],
+    [
+      "Ti6",
+      [
+        "TiS3"
+      ]
+    ],
+    [
+      "Tm2",
+      [
+        "TmS"
+      ]
+    ],
+    [
+      "V8",
+      [
+        "VS4"
+      ]
+    ],
+    [
+      "Y2",
+      [
+        "YS"
+      ]
+    ],
+    [
+      "Yb6",
+      [
+        "YbN2"
+      ]
+    ],
+    [
+      "Zr1",
+      [
+        "Zr2S",
+        "ZrBr",
+        "ZrCl"
+      ]
+    ],
+    [
+      "Zr6",
+      [
+        "ZrS3"
+      ]
+    ]
+  ],
+  "s6_meta_keys": [
+    "what",
+    "card",
+    "decision",
+    "snapshot",
+    "rosters",
+    "tool_sha256",
+    "date",
+    "verdict",
+    "primary_config",
+    "primary_lists",
+    "variants",
+    "mp_database_version",
+    "금지 (카드 5b 그대로)",
+    "citable"
+  ]
+}

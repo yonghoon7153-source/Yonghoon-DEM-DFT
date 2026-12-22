@@ -1,0 +1,20 @@
+=== 1. GEOMETRY CHECK: HOW MANY DISTINCT CONFIGS HAVE ALL DEFECTS <= 4.5 A FROM M? ===
+  Li3: total_distinct= 386 | ALL defects <=4.5A:  44 | ANY defect <=4.5A:  225
+  Li4: total_distinct=2672 | ALL defects <=4.5A:  87 | ANY defect <=4.5A: 1986
+  P3: total_distinct= 106 | ALL defects <=4.5A:  34 | ANY defect <=4.5A:   87
+  P7: total_distinct=  79 | ALL defects <=4.5A:  21 | ANY defect <=4.5A:   57
+
+=== 2. IMPACT OF ADDING Sn4 (SOLUBLE) AND/OR Ca2 (SOLUBLE) ON WRONG-REASON DESCRIPTORS & G4 ===
+  With Sn4 added as soluble:
+    thermal_conductivity: U=2/32, anti-Z=5/7 -> KILLED! (Sn4=66.8 < Zn2=116 & In3=81.8!)
+    |q-q_site| + c*Z passing c-range (CURRENT): [0.0170, 0.0580] (42/2001 grid pts)
+    |q-q_site| + c*Z passing c-range (+Sn4, U<=4, 7 anti-Z): 0 pts -> COMPLETELY KILLED!
+      c=0.02: U=5/32, anti-Z=6/7 (Sn4=2.00 vs Zn2=1.60, Ga3=2.62, Y3=2.78, In3=2.98, Sb5=1.02)
+      c=0.03: U=3/32, anti-Z=6/7 (Sn4=2.50 vs Zn2=1.90, Ga3=2.93, Y3=3.17, In3=3.47, Sb5=1.53)
+      c=0.04: U=3/32, anti-Z=6/7 (Sn4=3.00 vs Zn2=2.20, Ga3=3.24, Y3=3.56, In3=3.96, Sb5=2.04)
+      c=0.05: U=2/32, anti-Z=6/7 (Sn4=3.50 vs Zn2=2.50, Ga3=3.55, Y3=3.95, In3=4.45, Sb5=2.55)
+
+=== 3. EXACT IID P-VALUE WITH +Ca2 +Sn4 ADDED TO GOOD (5 GOOD vs 8 POOR = 40 PAIRS) ===
+  +Ca2+Sn4, NO Al3, U<=4/40, 2 same-q + 7 anti-Z: 3574/675675 = 0.005290
+  +Ca2+Sn4, NO Al3, U<=5/40, 2 same-q + 7 anti-Z: 78937/10810800 = 0.007302
+  +Ca2+Sn4, +Al3,   U<=5/40, 7 same-q + 7 anti-Z: 73123/27518400 = 0.002657
