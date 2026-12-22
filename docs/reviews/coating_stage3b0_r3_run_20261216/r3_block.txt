@@ -20,6 +20,9 @@ cat >> ~/coating_r3_20261216/r3_run.sh <<'S3R3_RUN_EOF'
 # Tool v2.9 (R3V8C-P101 / P202): one submission at a time in this folder, each under a job name of its own; when sbatch gives no
 # answer the queue is asked by that name, and while that is open nothing more is submitted (release asks again); status fails
 # when it can store neither the new accounting round nor put the older one away.
+# Tool v2.9.1 (CA29-01 ... 08): a submitted job writes its own number into the marker of its submission before it does anything
+# else, or computes nothing (--mark): a marker without a number is none, whatever was computed has its number here, and a job
+# that is over before anyone asked is found by it.  release leaves what is another command's by now.
 # Tool v2 (R3T-P108 / P302): start re-applies the probe rule with this launch's workers and job memory (200 probe steps,
 # s202, this registration); rerun passes the same pre-submit checks as start; the driver runs in isolated mode (-I);
 # only the job number of a multi-cluster sbatch answer is kept.
@@ -67,7 +70,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-a7c5ce461c4e938e17b6e4e5b72b899225dcbbed59e1b45765000efa3431775b  scripts/coating_mpm_stage3b0_r3.py
+52b0b5169a20770c4e24c28ff9006b9f71b65b18e0f233f04f19105ffdfcfe04  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -189,6 +192,13 @@ clean_job_id() {
     return 1
 }
 
+# v2.9.1 (CA29-03): the job number a marker holds, or nothing (no marker, or one without a number).  The folder is listed first, so
+# that a network file system looks again.  The tool reads a marker the same way (marker_number).
+marker_number() {
+    ls "${1%/*}" > /dev/null 2>&1
+    awk 'NR == 1 { gsub(/^[ \t\r]+|[ \t\r]+$/, ""); if ($0 ~ /^[0-9]+$/ && length($0) <= 12) { print } } { exit }' 2>/dev/null < "$1"
+}
+
 known_state() {
     case "$1" in
         COMPLETED|FAILED|TIMEOUT|CANCELLED|OUT_OF_MEMORY|NODE_FAIL|PREEMPTED|BOOT_FAIL|DEADLINE|RUNNING|PENDING|REQUEUED|RESIZING|SUSPENDED|COMPLETING|REVOKED|SPECIAL_EXIT)
@@ -235,7 +245,7 @@ in_arms() {
 }
 
 slurm_checks() {
-    local cpus="$1" workers="$2"
+    local cpus="$1" workers="$2" more="${3:-}"
     local fail=0
     if command -v sinfo >/dev/null 2>&1 && command -v squeue >/dev/null 2>&1 && command -v sbatch >/dev/null 2>&1; then
         :
@@ -264,7 +274,7 @@ slurm_checks() {
         if [ "${same_cnt:-0}" -eq 0 ]; then
             echo "  OK queue: no job named ${JOB_NAME}"
         else
-            echo "  FAIL queue: ${same_cnt} job(s) named ${JOB_NAME} already queued or running"
+            echo "  FAIL queue: ${same_cnt} job(s) named ${JOB_NAME} already queued or running${more}"
             fail=$((fail + 1))
         fi
     fi
@@ -317,7 +327,7 @@ driver_check() {
 }
 
 do_check() {
-    local mode="${1:-normal}"
+    local mode="${1:-normal}" more=""
     local fail=0
     echo "=== Coating 3B-0 r3 runner check (DEVELOPMENT_DATA_ONLY, launch = first author) ==="
     note_ignored_generic
@@ -391,7 +401,10 @@ do_check() {
     else
         fail=$((fail + 1))
     fi
-    if slurm_checks "$CPUS" "$WORKERS"; then
+    if [ "$mode" = "start" ]; then
+        more=" - a launch of this folder writes its own number into jobid.txt when it starts (status shows it from then on)"
+    fi
+    if slurm_checks "$CPUS" "$WORKERS" "$more"; then
         :
     else
         fail=$((fail + 1))
@@ -438,6 +451,7 @@ do_probe() {
     esac
 }
 
+# --mark stands first behind --run: a batch file that was cut by a full disk has it or computes nothing
 write_sbatch() {
     local sb="$1" cpus="$2" workers="$3" arms_arg="$4" attempt="$5" jname="$6" env_reason="${7:-}" acc="${8:-}"
     local env_arg="" acc_arg=""
@@ -469,7 +483,7 @@ export VECLIB_MAXIMUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 export BLIS_NUM_THREADS=1
 
-"${PY}" -I "${DRIVER}" --run --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}${env_arg}${acc_arg}
+"${PY}" -I "${DRIVER}" --run --mark "${RUN}/${LOCK_MARK}" --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}${env_arg}${acc_arg}
 SBATCH_EOF
 }
 
@@ -490,16 +504,14 @@ own_answers() {
     return 2
 }
 
-# A marker file holds the job number of one submission.  0 = there is none, or its job is over by this command's own
+# A marker file holds the job number of one submission.  0 = it holds none, or its job is over by this command's own
 # answers (the caller has made sure that no attempt was recorded): the submission may be made (again).  2 = not yet.
 submission_over() {
     local mark="$1" what="$2" jid st
-    if [ -f "$mark" ]; then
-        :
-    else
+    jid="$(marker_number "$mark")"
+    if [ -z "$jid" ]; then
         return 0
     fi
-    jid="$(head -n 1 "$mark" 2>/dev/null | tr -cd '0-9')"
     st="$(awk -v j="$jid" '$1 == j {print $2}' "$SUBMIT_ACC" 2>/dev/null)"
     case "$st" in
         COMPLETED|FAILED|TIMEOUT|CANCELLED|OUT_OF_MEMORY|NODE_FAIL|PREEMPTED|BOOT_FAIL|DEADLINE)
@@ -511,23 +523,42 @@ submission_over() {
     return 2
 }
 
-# The new job number under the marker's name; the marker of a job that is over is kept as <marker>.over_<job number>.
-# 0 = the number can be read back (v2.9).
+# The job number under the marker's name: whole or not at all (another name first, v2.9.1, CA29-03) and never over another job's (a
+# job of this submission may have written its own, --mark).  0 = the marker holds this number, 3 = another job's, 1 = none.
 record_submission() {
-    local mark="$1" jid="$2"
-    if [ -f "$mark" ]; then
-        mv -f "$mark" "${mark}.over_$(head -n 1 "$mark" 2>/dev/null | tr -cd '0-9')"
+    local mark="$1" jid="$2" new="$1.new_$$" now
+    now="$(marker_number "$mark")"
+    if [ -z "$now" ]; then
+        printf '%s\n' "$jid" 2>/dev/null > "$new"
+        if [ "$(marker_number "$new")" = "$jid" ]; then
+            if ln -T "$new" "$mark" 2>/dev/null; then
+                :
+            elif mkdir "$(marker_turn "$mark")" 2>/dev/null; then
+                # a marker without a number is in the way, or there are no hard links here: one process at a time.  The marker is
+                # made first, empty, if there is none: from then on nobody else's link succeeds.  No empty marker stays
+                ( set -C; : > "$mark" ) 2>/dev/null
+                if [ -e "$mark" ] && [ -z "$(marker_number "$mark")" ]; then
+                    mv -fT "$new" "$mark" 2>/dev/null
+                fi
+                find "$mark" -maxdepth 0 -type f -size 0 -delete 2>/dev/null
+                rmdir "$(marker_turn "$mark")" 2>/dev/null
+            fi
+        fi
+        rm -f "$new"
+        now="$(marker_number "$mark")"
     fi
-    printf '%s\n' "$jid" 2>/dev/null > "$mark"
-    if [ "$(head -n 1 "$mark" 2>/dev/null)" = "$jid" ]; then
-        :
-    else
-        return 1
+    if [ "$now" = "$jid" ]; then
+        return 0
     fi
-    if [ "$mark" = "$RUN/jobid.txt" ]; then
-        printf 'all\n' > "$RUN/launched.txt"
+    if [ -n "$now" ]; then
+        return 3
     fi
-    return 0
+    return 1
+}
+
+# The folder that lets one process at a time replace a marker without a number (the tool's _number_in_turn makes the same one).
+marker_turn() {
+    printf '%s/.%s.turn' "${1%/*}" "${1##*/}"
 }
 
 # v2.9 (R3V8C-P101): one submission at a time.  The lock is a folder: mkdir makes it for exactly one command.  It is taken
@@ -535,17 +566,50 @@ record_submission() {
 # was made.  sbatch may give no answer (an error after the job was accepted, Ctrl-C, a closed connection): then the queue is
 # asked by the job's own name, which no other submission of this folder has.  Only when the queue does not answer either,
 # or this command is killed at once, does the lock stay, and nothing is submitted until 'release' has asked the queue.
+# v2.9.1: so is the marker: a number that was not there when the lock was taken is this submission's (a job writes its own, --mark).
 SUBMIT_LOCK="$RUN/.s3r3_submitting"
 LOCK_HELD=0
 LOCK_SENT=0
 LOCK_JOB=""
 LOCK_MARK=""
+LOCK_HAD=""
+LOCK_NOTE=""
 SENT_ID=""
+NO_JOB="no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again"
 
-# The job number the queue has under LOCK_JOB, into the marker.  0 = settled (SENT_ID: the number, or empty = there is no such
-# job) and the lock is given back.  2 = open: the lock stays and nothing is known.
+# 0 = no submission is open in this folder.  start / rerun / rerun-env look here before anything else (v2.9.1, CA29-08).
+no_open_submission() {
+    if [ -d "$SUBMIT_LOCK" ]; then
+        echo "STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash ${RUN}/r3_run.sh release"
+        return 2
+    fi
+    return 0
+}
+
+# v2.9.1 (CA29-06): while this command waited, a 'release' in another terminal may have given the lock back, and the lock that is
+# there now is a new submission's: every note is its own (token).
+lock_is_anothers() {
+    if [ -d "$SUBMIT_LOCK" ]; then
+        if [ "$(cat "$SUBMIT_LOCK/what" 2>/dev/null)" = "$LOCK_NOTE" ]; then
+            return 1
+        fi
+        return 0
+    fi
+    return 1
+}
+
+give_lock_back() {
+    if lock_is_anothers; then
+        echo "  NOTE the lock in this folder is another command's by now: it is left as it is"
+    else
+        rm -rf "$SUBMIT_LOCK"
+    fi
+}
+
+# Who has the open submission?  0 = settled (SENT_ID: the job number in the marker, or empty = NO_JOB) and the lock is given back.
+# 2 = open: the lock stays (nothing is known, or it is another command's by now).
 settle_submission() {
-    local ids ids_rc
+    local ids="" ids_rc=0 now rec
     if [ "$LOCK_HELD" -eq 1 ]; then
         :
     else
@@ -553,24 +617,65 @@ settle_submission() {
     fi
     LOCK_HELD=0
     if [ "$LOCK_SENT" -eq 1 ]; then
+        SENT_ID=""
         ids="$(squeue -h -u "$USER_NAME" -n "$LOCK_JOB" -o '%i' 2>/dev/null)"
         ids_rc=$?
         ids="$(printf '%s\n' "$ids" | awk 'NF')"
-        if [ "$ids_rc" -ne 0 ]; then
+    fi
+    if lock_is_anothers; then
+        echo "STOP the open submission in this folder is another command's now: its lock and its marker are left as they are"
+        return 2
+    fi
+    if [ "$LOCK_SENT" -eq 1 ]; then
+        # the marker after the queue: a job that has started has written its number there before it could leave the queue
+        now="$(marker_number "$RUN/$LOCK_MARK")"
+        if [ -n "$now" ] && [ "$now" = "$LOCK_HAD" ]; then
+            now=""
+        fi
+        if [ -n "$now" ]; then
+            SENT_ID="$now"
+            echo "  NOTE ${LOCK_MARK} holds a new number by now: this submission is job ${SENT_ID}"
+        elif [ "$ids_rc" -ne 0 ]; then
             echo "STOP whether the job ${LOCK_JOB} was made is not known: the queue does not answer (rc=${ids_rc}).  Nothing more is submitted from this folder until this command finds out: bash ${RUN}/r3_run.sh release"
             return 2
-        fi
-        if [ -n "$ids" ]; then
+        elif [ -n "$ids" ]; then
             SENT_ID="$(clean_job_id "$ids" || true)"
-            if [ -n "$SENT_ID" ] && record_submission "$RUN/$LOCK_MARK" "$SENT_ID"; then
-                echo "  NOTE sbatch gave no job number, but the queue has the job ${LOCK_JOB}: recorded as job ${SENT_ID}"
-            else
-                echo "STOP the queue has the job ${LOCK_JOB} as $(printf '%s' "$ids" | tr '\n' ' ' | tr -cd '0-9_ ' | cut -c1-80), but its number could not be recorded in ${LOCK_MARK}.  Nothing more is submitted from this folder until it is: bash ${RUN}/r3_run.sh release"
-                return 2
+            rec=1
+            if [ -n "$SENT_ID" ]; then
+                record_submission "$RUN/$LOCK_MARK" "$SENT_ID"
+                rec=$?
             fi
+            case "$rec" in
+                0) echo "  NOTE sbatch gave no job number, but the queue has the job ${LOCK_JOB}: recorded as job ${SENT_ID}" ;;
+                3)
+                    now="$(marker_number "$RUN/$LOCK_MARK")"
+                    echo "  NOTE the queue has the job ${SENT_ID}, but ${LOCK_MARK} holds the number of job ${now}: job ${SENT_ID} will compute nothing"
+                    SENT_ID="$now"
+                    ;;
+                *)
+                    echo "STOP the queue has the job ${LOCK_JOB} as $(printf '%s' "$ids" | tr '\n' ' ' | tr -cd '0-9_ ' | cut -c1-80), but its number could not be recorded in ${LOCK_MARK}.  Nothing more is submitted from this folder until it is: bash ${RUN}/r3_run.sh release"
+                    return 2
+                    ;;
+            esac
         fi
     fi
-    rm -rf "$SUBMIT_LOCK"
+    give_lock_back
+    return 0
+}
+
+# The number of an older job (over, submission_over) goes to <marker>.over_<job number> before sbatch is asked: the new job would take
+# it for another job of its own submission.
+set_marker_aside() {
+    local mark="$RUN/$LOCK_MARK"
+    # a process is at its turn for milliseconds: a turn of some minutes was left by a killed one
+    find "$(marker_turn "$mark")" -maxdepth 0 -mmin +5 -exec rmdir {} \; 2>/dev/null
+    if [ -n "$LOCK_HAD" ]; then
+        mv -fT "$mark" "${mark}.over_${LOCK_HAD}" 2>/dev/null
+    fi
+    if [ -n "$LOCK_HAD" ] && [ "$(marker_number "$mark")" = "$LOCK_HAD" ]; then
+        echo "STOP the marker of the older job ${LOCK_HAD} could not be renamed (${LOCK_MARK}) - nothing was submitted"
+        return 2
+    fi
     return 0
 }
 
@@ -581,23 +686,32 @@ take_submission() {
     if mkdir "$SUBMIT_LOCK" 2>/dev/null; then
         :
     else
-        echo "STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash ${RUN}/r3_run.sh release"
+        no_open_submission || return 2
+        echo "STOP the lock folder of this submission could not be made in ${RUN} (no room or no permission there) - nothing was submitted"
         return 2
     fi
     LOCK_HELD=1
     LOCK_SENT=0
     LOCK_JOB="$1"
     LOCK_MARK="$2"
+    LOCK_HAD="$(marker_number "$RUN/$LOCK_MARK")"
     SENT_ID=""
-    printf '%s\n%s\n%s\n' "$LOCK_JOB" "$LOCK_MARK" "$$" 2>/dev/null > "$SUBMIT_LOCK/what"
-    if [ "$(cat "$SUBMIT_LOCK/what" 2>/dev/null)" = "$(printf '%s\n%s\n%s\n' "$LOCK_JOB" "$LOCK_MARK" "$$")" ]; then
+    LOCK_NOTE="$(printf '%s\n%s\n%s\n%s\n%s' "$LOCK_JOB" "$LOCK_MARK" "$$" "$$.$(date '+%s').${RANDOM}${RANDOM}" "had=${LOCK_HAD}")"
+    printf '%s\n' "$LOCK_NOTE" 2>/dev/null > "$SUBMIT_LOCK/what"
+    if [ "$(cat "$SUBMIT_LOCK/what" 2>/dev/null)" = "$LOCK_NOTE" ]; then
         :
     else
+        LOCK_NOTE="$(cat "$SUBMIT_LOCK/what" 2>/dev/null)"    # what it could write: this lock is still its own
         echo "STOP this submission could not be noted in the run folder - nothing was submitted"
         return 2
     fi
     submission_over "$RUN/$LOCK_MARK" "$3" || return 2
     ids="$(squeue -h -u "$USER_NAME" -n "$LOCK_JOB" -o '%i' 2>/dev/null)" || { echo "STOP the queue does not answer - nothing was submitted"; return 2; }
+    if [ -n "$ids" ] && [ "$ids" = "$LOCK_HAD" ]; then
+        :
+    else
+        set_marker_aside || return 2
+    fi
     if [ -n "$ids" ]; then
         LOCK_SENT=1
         settle_submission || return 2
@@ -609,27 +723,33 @@ take_submission() {
 
 # $1 = the batch file.  0 = submitted: SENT_ID is the job number and it stands in the marker.
 send_submission() {
-    local raw sb_rc
+    local raw sb_rc rec now
     LOCK_SENT=1
     raw="$(sbatch --parsable "$1")"
     sb_rc=$?
     SENT_ID="$(clean_job_id "$raw" || true)"
     if [ "$sb_rc" -eq 0 ] && [ -n "$SENT_ID" ]; then
-        if record_submission "$RUN/$LOCK_MARK" "$SENT_ID"; then
-            LOCK_SENT=0
-            settle_submission
-            return 0
+        record_submission "$RUN/$LOCK_MARK" "$SENT_ID"
+        rec=$?
+        if [ "$rec" -eq 1 ]; then
+            LOCK_HELD=0
+            echo "STOP job ${SENT_ID} was submitted, but its number could not be recorded in ${LOCK_MARK}: the job writes it there when it starts, or computes nothing.  Nothing more is submitted from this folder until then: bash ${RUN}/r3_run.sh release   (job ${SENT_ID})"
+            return 2
         fi
         LOCK_HELD=0
-        echo "STOP job ${SENT_ID} was submitted, but its number could not be recorded in ${LOCK_MARK}.  Nothing more is submitted from this folder until it is: bash ${RUN}/r3_run.sh release   (job ${SENT_ID})"
-        return 2
+        give_lock_back
+        if [ "$rec" -eq 3 ]; then
+            now="$(marker_number "$RUN/$LOCK_MARK")"
+            echo "STOP job ${SENT_ID} was submitted, but this submission is job ${now}'s by now (${LOCK_MARK}): job ${SENT_ID} will compute nothing when it starts"
+            return 2
+        fi
+        return 0
     fi
-    SENT_ID=""
     settle_submission || return 2
     if [ -n "$SENT_ID" ]; then
         return 0
     fi
-    echo "STOP sbatch submission failed (rc=${sb_rc})"
+    echo "STOP sbatch submission failed (rc=${sb_rc}): ${NO_JOB}"
     return 2
 }
 
@@ -642,9 +762,11 @@ do_release() {
         echo "OK no submission is open in this folder"
         return 0
     fi
-    LOCK_JOB="$(sed -n 1p "$SUBMIT_LOCK/what" 2>/dev/null)"
-    LOCK_MARK="$(sed -n 2p "$SUBMIT_LOCK/what" 2>/dev/null)"
-    pid="$(sed -n 3p "$SUBMIT_LOCK/what" 2>/dev/null | tr -cd '0-9')"
+    LOCK_NOTE="$(cat "$SUBMIT_LOCK/what" 2>/dev/null)"
+    LOCK_JOB="$(printf '%s\n' "$LOCK_NOTE" | sed -n 1p)"
+    LOCK_MARK="$(printf '%s\n' "$LOCK_NOTE" | sed -n 2p)"
+    pid="$(printf '%s\n' "$LOCK_NOTE" | sed -n 3p | tr -cd '0-9')"
+    LOCK_HAD="$(printf '%s\n' "$LOCK_NOTE" | sed -n 5p | tr -cd '0-9')"
     if [ -n "$pid" ] && ps -p "$pid" -o args= 2>/dev/null | grep -q 'r3_run'; then
         echo "STOP the command that is submitting is still at work (process ${pid}) - wait for it"
         return 2
@@ -659,9 +781,18 @@ do_release() {
     if [ -n "$SENT_ID" ]; then
         echo "RELEASED the open submission was made: job ${SENT_ID}"
     else
-        echo "RELEASED the queue has no such job - the same command may be given again"
+        echo "RELEASED ${NO_JOB}"
     fi
     return 0
+}
+
+# A command that was cut while sbatch was at work says how it stands.
+on_exit() {
+    local cut="$LOCK_HELD$LOCK_SENT"
+    if settle_submission && [ "$cut" = "11" ] && [ -z "$SENT_ID" ]; then
+        echo "  NOTE ${NO_JOB}"
+    fi
+    rm -f "$SUBMIT_ACC"
 }
 
 any_attempt() {
@@ -672,6 +803,29 @@ any_attempt() {
         fi
     done
     return 1
+}
+
+# v2.9.1 (CA29-01): arms on disk and no number of their launch (its marker was removed by hand): where the number stands
+WHERE_NUMBER="arms have started in this folder, but jobid.txt holds no job number: it stands in their run records (job_id in ${OUT}/<arm>/attempt_1/run_record.json) and belongs into ${RUN}/jobid.txt; status / rerun go on from there"
+
+launch_number_known() {
+    if [ -n "$(marker_number "$RUN/jobid.txt")" ]; then
+        return 0
+    fi
+    if any_attempt; then
+        echo "STOP ${WHERE_NUMBER}"
+    else
+        echo "STOP nothing was launched from this folder"
+    fi
+    return 2
+}
+
+launched() {
+    if [ -n "$(marker_number "$RUN/jobid.txt")" ] || any_attempt; then
+        return 0
+    fi
+    echo "STOP nothing was launched from this folder"
+    return 2
 }
 
 do_start() {
@@ -694,12 +848,17 @@ do_start() {
         return 2
     fi
     require_marker || return 2
+    no_open_submission || return 2
     require_py || return 2
-    if [ -f "$RUN/jobid.txt" ]; then
-        if any_attempt; then
+    if any_attempt; then
+        if [ -n "$(marker_number "$RUN/jobid.txt")" ]; then
             echo "STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun"
-            return 2
+        else
+            echo "STOP one launch per folder: ${WHERE_NUMBER}"
         fi
+        return 2
+    fi
+    if [ -n "$(marker_number "$RUN/jobid.txt")" ]; then
         own_answers || return 2
         submission_over "$RUN/jobid.txt" "the launch (one per folder)" || return 2
     fi
@@ -757,6 +916,7 @@ do_rerun() {
         echo "STOP rerun refused: requires --confirm-first-author-go AND --confirm-dft-notified"
         return 2
     fi
+    no_open_submission || return 2
     require_py || return 2
     if in_arms "$arm"; then
         :
@@ -764,12 +924,7 @@ do_rerun() {
         echo "STOP --arm is not one of the nine registered arm ids"
         return 2
     fi
-    if [ -f "$RUN/jobid.txt" ]; then
-        :
-    else
-        echo "STOP nothing was launched from this folder"
-        return 2
-    fi
+    launch_number_known || return 2
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks 1 1 || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
@@ -825,6 +980,7 @@ do_rerun_env() {
         echo "STOP environment-change rerun refused: requires --confirm-first-author-go AND --confirm-dft-notified AND --confirm-env-change"
         return 2
     fi
+    no_open_submission || return 2
     require_py || return 2
     clean="$(printf '%s' "$reason" | tr -cd 'A-Za-z0-9_.-' | cut -c1-80)"
     if [ -z "$clean" ] || [ "$clean" = "$reason" ]; then
@@ -837,12 +993,7 @@ do_rerun_env() {
         echo "STOP --reason is required (written before any value is opened)"
         return 2
     fi
-    if [ -f "$RUN/jobid.txt" ]; then
-        :
-    else
-        echo "STOP nothing was launched from this folder"
-        return 2
-    fi
+    launch_number_known || return 2
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks "$CPUS" "$WORKERS" || { echo "STOP slurm checks"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
@@ -910,7 +1061,11 @@ accounting_round_end() {
         fi
         # v2.9 (R3V8C-P202): not even that - the file is emptied, and the round has failed whatever it says now
         : 2>/dev/null > "$cur"
-        echo "STOP the accounting answers could not be stored in the results folder (renaming fails there); the older ones no longer count"
+        if [ -s "$cur" ]; then
+            echo "STOP the accounting answers could not be stored in the results folder, and the older ones could not be removed: they still stand there, and no rerun may be decided from this folder until it can be written"
+        else
+            echo "STOP the accounting answers could not be stored in the results folder (renaming fails there); the older ones no longer count"
+        fi
         return 2
     fi
     return 0
@@ -992,20 +1147,20 @@ do_status() {
         : > "$copy"
     fi
     local state="state=NOT_STARTED" id_tag="job=none" jid f asked=0
-    if [ -f "$RUN/jobid.txt" ]; then
-        jid="$(head -n 1 "$RUN/jobid.txt" 2>/dev/null | tr -cd '0-9')"
+    jid="$(marker_number "$RUN/jobid.txt")"
+    if [ -n "$jid" ]; then
         id_tag="job=${jid}"
-        if [ -n "$jid" ] && command -v squeue >/dev/null 2>&1; then
+        if command -v squeue >/dev/null 2>&1; then
             state="$(job_state "$jid")"
             asked=1
         fi
     fi
     local reruns=0 rr_states=""
     for f in "$RUN"/rerun_*.jobid; do
-        if [ -f "$f" ]; then
+        jid="$(marker_number "$f")"
+        if [ -n "$jid" ]; then
             reruns=$((reruns + 1))
-            jid="$(head -n 1 "$f" 2>/dev/null | tr -cd '0-9')"
-            if [ -n "$jid" ] && command -v squeue >/dev/null 2>&1; then
+            if command -v squeue >/dev/null 2>&1; then
                 rr_states="${rr_states} rerun_$(job_state "$jid" | awk '{print $1}')"
                 asked=1
             fi
@@ -1041,12 +1196,7 @@ do_summary() {
     require_marker || return 2
     require_py || return 2
     verify_code_pins || { echo "STOP code pins"; return 2; }
-    if [ -f "$RUN/launched.txt" ]; then
-        :
-    else
-        echo "STOP nothing was launched from this folder"
-        return 2
-    fi
+    launched || return 2
     "$PY" -I "$DRIVER" --rewrite-summary --out "$OUT"
     return $?
 }
@@ -1056,12 +1206,7 @@ do_bundle() {
     require_marker || return 2
     require_py || return 2
     verify_code_pins || { echo "STOP code pins"; return 2; }
-    if [ -f "$RUN/launched.txt" ]; then
-        :
-    else
-        echo "STOP nothing was launched from this folder"
-        return 2
-    fi
+    launched || return 2
     local dest="$RUN/r3_receipt.tgz"
     local extra=""
     if [ "$kind" = "partial" ]; then
@@ -1076,7 +1221,7 @@ do_bundle() {
     return $?
 }
 
-trap 'settle_submission; rm -f "$SUBMIT_ACC"' EXIT
+trap on_exit EXIT
 cmd="${1:-check}"
 case "$cmd" in
     check) do_check "normal" ;;
@@ -1096,4 +1241,4 @@ case "$cmd" in
 esac
 exit $?
 S3R3_RUN_EOF
-if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 971266ba5057ba9f62e13858b4c7d582 ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 7eecabf64c46ab7ec70a7d516cc0b1c2 ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi

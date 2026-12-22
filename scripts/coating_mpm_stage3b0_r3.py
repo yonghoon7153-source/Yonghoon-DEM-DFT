@@ -45,6 +45,10 @@ Tool v2.9 (12-22, Codex verdict COAT3B0R3-TOOL-V28-1222, ledger R3V8C-*; docs/re
 v29/notes.md) and Antigravity verdict of the same request (R3V8A-*): a worker removes only what it made itself, a partial
 archive keeps an attempt without records, a first run stands on whole records of registered arms only (_record_whole), a
 number no float holds makes a record unreadable, a damaged record says nothing about the attempts before it.
+
+Tool v2.9.1 (12-22, attack review of v2.9, ledger CA29-*, docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md): a
+submitted job writes its own number into the marker of its submission before it does anything else, or computes nothing (--mark,
+claim_submission); a start refused beside an arm that is just starting looks again; a failed start leaves no empty folder.
 """
 from __future__ import annotations
 
@@ -201,6 +205,7 @@ GATE_SEED = 404   # s404, the gate arms' seed: no coating path may run it before
 NEUTRAL_MTIME = calendar.timegm((2026, 12, 16, 0, 0, 0))
 # v2 constants (R3T-P1xx): attempt folder range for --run, the probe steps the launch rule is fixed at, record forms.
 ATTEMPT_MAX = 9
+START_WAIT_S, START_LOOK_S = 120.0, 2.0   # v2.9.1 (CA29-04): how long, and how often, a refused start looks again (_just_starting)
 PROBE_STEPS_REG = 200
 NONFINITE_KINDS = ("nan", "+inf", "-inf")
 NONFINITE_REASONS = ("NONFINITE_AT_RETURN", "NONFINITE_STEP_VALUE", "NONFINITE_OBSERVER")
@@ -1661,43 +1666,43 @@ def classify_exception(ex: Any) -> str:
 # line's text after strip()); test_125 re-reads each citation, so a moved or changed writer line fails a test.
 
 RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
-    "observer.real.init": (1090, "R3Observer.__init__", "self.real_calls = 0"),
-    "observer.real.count": (1162, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
-    "observer.extra.init": (1091, "R3Observer.__init__", "self.extra_calls = 0"),
-    "observer.extra.count": (1143, "R3Observer._extra", "self.extra_calls += 1"),
-    "observer.phase.init": (1185, "R3Observer._stats",
+    "observer.real.init": (1095, "R3Observer.__init__", "self.real_calls = 0"),
+    "observer.real.count": (1167, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
+    "observer.extra.init": (1096, "R3Observer.__init__", "self.extra_calls = 0"),
+    "observer.extra.count": (1148, "R3Observer._extra", "self.extra_calls += 1"),
+    "observer.phase.init": (1190, "R3Observer._stats",
                             'st = {"calls": 0, "n_jbn_positive": 0, "max_jbn": 0.0, "n_w_blade_positive": 0, '
                             '"sum_w_blade_positive": 0.0,'),
-    "observer.phase.count": (1214, "R3Observer.on_step", 'st["calls"] += 1'),
-    "observer.phase.table": (1350, "R3Observer.report",
+    "observer.phase.count": (1219, "R3Observer.on_step", 'st["calls"] += 1'),
+    "observer.phase.table": (1355, "R3Observer.report",
                              'calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}'),
-    "observer.report.real": (1352, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
-    "observer.report.extra": (1353, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
-    "observer.report.phase": (1354, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
-    "observer.report.call": (2018, "run_r3_arm", "rep = obs.report(core)"),
-    "observer.receipt": (1935, "build_receipt", '"observer": report,'),
-    "observer.no_report": (5822, "_run_one_worker",
+    "observer.report.real": (1357, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
+    "observer.report.extra": (1358, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
+    "observer.report.phase": (1359, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
+    "observer.report.call": (2023, "run_r3_arm", "rep = obs.report(core)"),
+    "observer.receipt": (1940, "build_receipt", '"observer": report,'),
+    "observer.no_report": (5908, "_run_one_worker",
                            "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
                            "code=code_sha256_record(),"),
-    "exception.frame": (1498, "_first_repo_frame",
+    "exception.frame": (1503, "_first_repo_frame",
                         'return {"first_repo_module": rel, "first_repo_line": int(ln), '
                         '"first_repo_function": fr.f_code.co_name}'),
-    "exception.no_frame": (1499, "_first_repo_frame",
+    "exception.no_frame": (1504, "_first_repo_frame",
                            'return {"first_repo_module": None, "first_repo_line": None, "first_repo_function": None}'),
-    "exception.locked_core": (1627, "attribute_exception",
+    "exception.locked_core": (1632, "attribute_exception",
                               '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
-    "exception.cause_type": (1628, "attribute_exception",
+    "exception.cause_type": (1633, "attribute_exception",
                              '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
-    "exception.bare_memory": (5780, "_run_one_worker",
+    "exception.bare_memory": (5859, "_run_one_worker",
                               'bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
-    "key.blas_version": (841, "env_record", 'ver = str(ent.get("version", ""))'),
-    "key.blas": (842, "env_record",
+    "key.blas_version": (846, "env_record", 'ver = str(ent.get("version", ""))'),
+    "key.blas": (847, "env_record",
                  'blas[key] = {"name": str(ent.get("name", "")), "version_parts": [p for p in re.split(r"[.+-]", ver) '
                  'if p]}'),
-    "key.python": (847, "env_record", '"python_version": platform.python_version(),'),
-    "key.numpy": (849, "env_record", '"numpy_version": str(np.__version__),'),
-    "key.env_key.blas_name": (869, "env_key", '"blas_name": b.get("name") or None,'),
-    "key.env_key.blas_version": (870, "env_key",
+    "key.python": (852, "env_record", '"python_version": platform.python_version(),'),
+    "key.numpy": (854, "env_record", '"numpy_version": str(np.__version__),'),
+    "key.env_key.blas_name": (874, "env_key", '"blas_name": b.get("name") or None,'),
+    "key.env_key.blas_version": (875, "env_key",
                                  '"blas_version": list(b.get("version_parts")) if isinstance(b.get("version_parts"), '
                                  'list) and b.get("version_parts") else None,'),
 }
@@ -4475,10 +4480,17 @@ def _record_whole(a: Any) -> bool:
             and software_key_complete(software_key(_att_key(a))))
 
 
+def _just_starting(a: Any) -> bool:
+    """v2.9.1 (CA29-04): an attempt between its folder and its first record: no run record, no receipt, nothing damaged.  A
+    worker is there for some milliseconds; one killed there stays there."""
+    return isinstance(a, dict) and a.get("run_record") is None and a.get("receipt") is None and not _record_faults(a)
+
+
 FIRST_RUN_GUIDES = {
     "NO_FIRST_ATTEMPT": "no arm has started in this folder: the runner's start",
     "UNEXPECTED_ARM_FOLDER": "the results folder also holds what is no arm of the registration: ask the first author",
-    "OTHER_ARM_RECORDS_NOT_CLEAN": "another arm's records are damaged or incomplete, so they allow nothing: ask the first author",
+    "OTHER_ARM_RECORDS_NOT_CLEAN": "another arm is just starting, or its records are damaged or incomplete: ask again in some minutes; "
+                                   "if it stays, ask the first author",
     "LAUNCH_JOB_NOT_OVER": "the accounting must name the end of the launch's job: ask again when it does",
     "FIRST_RUN_PIN_DIFFERS": "a first run is made with the tool version the other arms' first runs were made with",
     "FIRST_RUN_ENV_DIFFERS": "a first run is made in the software environment (Python, NumPy, BLAS) of the other arms",
@@ -5021,6 +5033,11 @@ def _tech_summary(per_arm: dict[str, Any], extra_reasons: list[str], history: di
 
 def _norm_reason(r: str) -> str:
     return re.sub(r"[-+]?\d+\.\d+(e[-+]?\d+)?", "#", str(r))
+
+
+def _shown_name(name: Any) -> str:
+    """v2.9.1 (CA29-08): a folder's name in a message, so that it can be found again; characters a line may not hold = '?'."""
+    return re.sub(r"[^A-Za-z0-9._-]", "?", str(name))[:60]
 
 
 def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any]:
@@ -5617,7 +5634,7 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
     present = 0
     others = sorted(set(inp) - {sp["arm_id"] for sp in specs})
     if others:
-        return 2, ("STOP this folder also holds what is no arm of the registration (" + ", ".join(_norm_reason(x) for x in others[:4])
+        return 2, ("STOP this folder also holds what is no arm of the registration (" + ", ".join(_shown_name(x) for x in others[:4])
                    + "); the archive would not show it - move it out of the folder first")
     for sp in specs:
         arm_dir = out_dir / sp["arm_id"]
@@ -5749,22 +5766,84 @@ def _on_sigterm(action: Any) -> None:
         signal.signal(signal.SIGTERM, action)
 
 
-def _undo_start(at_dir: Path | None, reserve: Path) -> list[str]:
+def marker_number(mark: Path) -> str | None:
+    """v2.9.1 (CA29-03): the job number the marker of a submission holds; None = there is no marker, or one without a number.
+    The folder is listed first, so that a network file system looks again.  The runner reads a marker the same way."""
+    os.listdir(mark.parent)
+    try:
+        n = mark.read_bytes().split(b"\n", 1)[0].strip(b" \t\r").decode("ascii", "replace")
+    except FileNotFoundError:
+        return None
+    return n if _JOB_ID_RE.match(n) else None
+
+
+def _number_in_turn(new: Path, mark: Path) -> None:
+    """For claim_submission, where no link could be made: one process at a time looks again and replaces the marker (the runner does
+    the same, and removes an old turn that a killed one left).  The marker is made first, empty, if there is none: from then on
+    nobody else's link succeeds, and no number can come in between the look and the rename.  No empty marker stays."""
+    turn = mark.with_name(f".{mark.name}.turn")
+    turn.mkdir()
+    try:
+        with contextlib.suppress(FileExistsError):
+            mark.touch(exist_ok=False)
+        if marker_number(mark) is None:
+            os.replace(new, mark)
+    finally:
+        with contextlib.suppress(OSError):
+            if mark.stat().st_size == 0:
+                mark.unlink()
+        with contextlib.suppress(OSError):
+            turn.rmdir()
+
+
+def claim_submission(mark: Path, job: Any) -> str | None:
+    """v2.9.1 (CA29-01 / 02 / 03): before anything else the job writes its own number into the marker of its submission, whole
+    or not at all and never over another job's, and reads it back.  None = the marker holds this job's number; else why not,
+    and the job computes nothing.  So whatever was computed has its job's number in the run folder, of two jobs of one
+    submission one computes, and a submission without a number has computed nothing."""
+    if not (isinstance(job, str) and _JOB_ID_RE.match(job)):
+        return "this job has no job number (SLURM_JOB_ID)"
+    new = mark.with_name(f".{mark.name}.{os.urandom(8).hex()}.new")
+    try:
+        if marker_number(mark) is None:
+            _atomic_write_bytes(new, f"{job}\n".encode("ascii"))
+            try:
+                os.link(new, mark)   # one job can do it; an error may also come after it was done
+            except OSError:
+                if marker_number(mark) is None:   # a marker without a number is in the way, or there are no hard links here
+                    _number_in_turn(new, mark)
+        got = marker_number(mark)
+    except (OSError, MemoryError) as exc:
+        return f"the number of job {job} could not be written into {mark.name} ({type(exc).__name__})"
+    finally:
+        with contextlib.suppress(OSError, MemoryError):
+            new.unlink()
+    if got != job:
+        return f"this submission ({mark.name}) is job {got}'s, not job {job}'s" if got else f"the number of job {job} does not stand in {mark.name}"
+    return None
+
+
+def _undo_start(at_dir: Path, reserve: Path, made: bool | None) -> tuple[list[str], list[str]]:
     """v2.8 (CA27-02): a start that could not be recorded computed nothing and leaves nothing, so that the same attempt
-    number starts later: the reserve, the attempt folder this worker made and its hash note.  Returns what stays.
-    v2.9 (R3V8C-P101): at_dir None = this worker made no folder; whatever is there is another process's attempt."""
-    left = []
-    mine: list[tuple[Path, Any]] = [(reserve, Path.unlink)]
-    if at_dir is not None:
-        mine += [(at_dir, shutil.rmtree), (record_hashes_path(at_dir), Path.unlink)]
-    for p, remove in mine:
+    number starts later: the reserve, the attempt folder this worker made and its hash note.  Returns what stays: (the folder
+    and its note, which close the arm; the reserve, which counts as nothing).
+    v2.9 (R3V8C-P101): made False = this worker made no folder; whatever is there is another process's attempt.
+    v2.9.1: the note goes first and the folder last - once it is gone another worker may make the same attempt, and the note is
+    its own (CA29-07).  made None = the mkdir of the folder reported an error and may have made it all the same (CA29-05):
+    rmdir takes an empty folder only, never another worker's records."""
+    def stays(p: Path, remove: Any) -> list[str]:
         try:
             remove(p)
         except FileNotFoundError:
             pass
         except (OSError, MemoryError) as exc:
-            left.append(f"{p.name} ({type(exc).__name__})")
-    return left
+            if not (made is None and p == at_dir and getattr(exc, "errno", None) in (errno.ENOTEMPTY, errno.EEXIST)):
+                return [f"{p.name} ({type(exc).__name__})"]
+        return []
+    other = stays(reserve, Path.unlink)
+    if made:
+        return stays(record_hashes_path(at_dir), Path.unlink) + stays(at_dir, shutil.rmtree), other
+    return stays(at_dir, Path.rmdir) if made is None else [], other
 
 
 def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
@@ -5780,7 +5859,7 @@ def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
     bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}
     writer = AttemptWriter(at_dir)
     reserve = at_dir.with_name(f".{at_dir.name}.reserve.{os.urandom(8).hex()}")   # v2.9: a name no other process uses
-    made = False
+    made: bool | None = False
     key = env_key(env_record())
     pin = code_pin()
     job = os.environ.get("SLURM_JOB_ID")
@@ -5792,15 +5871,22 @@ def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
     try:
         # v2.7: space for this attempt's records is held first (random bytes: no file system can store them smaller)
         _atomic_write_bytes(reserve, os.urandom(WRITE_RESERVE_BYTES))
+        made = None   # not known while the next call is at work (_undo_start)
         at_dir.mkdir(parents=True)   # one process can make it: from here on the attempt, its folder and its note are ours
         made = True
         writer.write(RUN_RECORD_NAME, run_record("STARTED"))
         print(f"[START] {aid} attempt={attempt} cells={spec['cells']} seed={spec['seed']} nu={spec['nu_exact']} steps={spec['planned_steps']}", flush=True)
     except (OSError, MemoryError) as exc:
-        left = _undo_start(at_dir if made else None, reserve)
+        there = made is None and isinstance(exc, FileExistsError)   # not ours, as far as this worker can know
+        left, reserve_left = _undo_start(at_dir, reserve, False if there else made)
         print(f"[NOT_STARTED] {aid} attempt={attempt} the start could not be recorded ({type(exc).__name__}) - nothing computed", flush=True)
+        if there:
+            print(f"[NOT_STARTED] {aid} attempt={attempt} {at_dir.name} was there already and is left alone (another worker's, or the file "
+                  "system lost the answer that made it): if no record comes into it, the arm stays closed (first author)", flush=True)
         if left:
             print(f"[NOT_STARTED] {aid} attempt={attempt} these could not be removed: {', '.join(left)} - the arm stays closed (first author)", flush=True)
+        if reserve_left:
+            print(f"[NOT_STARTED] {aid} attempt={attempt} this could not be removed: {', '.join(reserve_left)} - it counts as nothing", flush=True)
         return aid, "NOT_STARTED"
     _on_sigterm(_raise_term)
     rec: dict[str, Any] | None = None
@@ -5931,6 +6017,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--arm", type=str, default=None, help="arm id for --rerun-check")
     ap.add_argument("--accounting", type=Path, default=None, help="with --run / --rerun-check / --env-change-check: the accounting "
                     "answers of this submission instead of --out/job_accounting.txt")
+    ap.add_argument("--mark", type=Path, default=None, help="with --run: the marker of this submission in the run folder; the job "
+                    "writes its own number there first, or computes nothing")
     ap.add_argument("--make-bundle", action="store_true", help="build the return archive (use --partial for recovery)")
     ap.add_argument("--partial", action="store_true", help="partial recovery archive")
     ap.add_argument("--hygiene-scan", type=Path, default=None, help="scan a folder for identity or address text")
@@ -6005,8 +6093,8 @@ def main(argv: list[str] | None = None) -> int:
                 r = _classify_stored(ent, sp, acc)
                 if r["tech_reasons_tool"]:
                     errs.append(f"{sp['arm_id']}:attempt_{ent.get('attempt')}:{','.join(r['tech_reasons_tool'][:3])}")
-        for name in sorted(set(inp) - {sp["arm_id"] for sp in arm_specs()}):
-            errs.append(f"unexpected_folder:{name}")
+        others = [f"unexpected_folder:{_shown_name(name)}" for name in sorted(set(inp) - {sp["arm_id"] for sp in arm_specs()})]
+        errs.extend(others)
         sp_p = Path(a.out) / SUMMARY_NAME
         if sp_p.is_file():
             try:
@@ -6017,7 +6105,7 @@ def main(argv: list[str] | None = None) -> int:
                 errs.extend(verify_summary(summ, inp, accounting=acc)["errors"])
         else:
             errs.append("summary_missing")
-        print(json.dumps({"pass": not errs, "errors": [_norm_reason(e) for e in errs[:20]]}, indent=2))
+        print(json.dumps({"pass": not errs, "errors": [e if e in others else _norm_reason(e) for e in errs[:20]]}, indent=2))
         return 0 if not errs else 2
     if a.rewrite_summary:
         if not a.out.is_dir():
@@ -6065,6 +6153,11 @@ def main(argv: list[str] | None = None) -> int:
     if not ok:
         print(f"STOP TECH_HOLD frozen pins: {len(errs)} error(s)", file=sys.stderr)
         return 2
+    if a.mark is not None:   # v2.9.1: before the results folder is read and before anything is made
+        why = claim_submission(a.mark, os.environ.get("SLURM_JOB_ID"))
+        if why is not None:
+            print(f"STOP {why} - nothing was computed", file=sys.stderr)
+            return 2
     if not 1 <= int(a.attempt) <= ATTEMPT_MAX:
         print(f"STOP attempt must be 1 ... {ATTEMPT_MAX}", file=sys.stderr)
         return 2
@@ -6086,8 +6179,15 @@ def main(argv: list[str] | None = None) -> int:
     # v2 (R3T-P107): the attempt number is each arm's next folder number and a rerun is one the evaluator allows
     # (the same rule as rerun_allowed / the runner), checked before any folder is created
     # v2.8 (CA27-01): judged on the accounting this submission was allowed on, whatever a later query stored in the folder
-    inp, acc = load_out(a.out), load_accounting(a.out, a.accounting)
-    probs = run_attempt_problems(inp, specs, int(a.attempt), a.env_change_reason, accounting=acc)
+    # v2.9.1 (CA29-04): a refusal beside an attempt that has no record yet may only be another job's start: looked at again for a
+    # while before it stands
+    until = time.monotonic() + START_WAIT_S
+    while True:
+        inp, acc = load_out(a.out), load_accounting(a.out, a.accounting)
+        probs = run_attempt_problems(inp, specs, int(a.attempt), a.env_change_reason, accounting=acc)
+        if not probs or time.monotonic() >= until or not any(_just_starting(x) for atts in inp.values() for x in atts):
+            break
+        time.sleep(START_LOOK_S)
     if probs:
         print(f"STOP attempt refused before any work: {'; '.join(_norm_reason(p) for p in probs[:4])} - nothing was computed; "
               "when this job is over, the runner's same command asks the evaluator again", file=sys.stderr)
