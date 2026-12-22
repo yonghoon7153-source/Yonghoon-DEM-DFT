@@ -432,8 +432,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5049,127.1155,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=송파구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4111100000": {
     "kb_code": "4111100000",
@@ -656,7 +656,12 @@
       111.86,
       111.94
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "정자1동": "정자동·천천동",
+      "정자2동": "정자동·천천동",
+      "정자3동": "정자동·천천동",
+      "율천동": "정자동·천천동"
+    },
     "dongs": [
       {
         "name": "정자동·천천동",
@@ -702,8 +707,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3140,127.0034,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 장안구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4137000000": {
     "kb_code": "4137000000",
@@ -925,7 +930,9 @@
       105.67,
       105.97
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "신장2동": "세교동·수청동"
+    },
     "dongs": [
       {
         "name": "세교동·수청동",
@@ -956,7 +963,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1635,127.0511,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=오산시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

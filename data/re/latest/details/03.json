@@ -367,8 +367,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5505,127.1467,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강동구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4122000000": {
     "kb_code": "4122000000",
@@ -589,7 +589,9 @@
       104.18,
       104.42
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "고덕동": "고덕동(고덕신도시)·지제동"
+    },
     "dongs": [
       {
         "name": "고덕동(고덕신도시)·지제동",
@@ -620,7 +622,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0157,126.9949,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=평택시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

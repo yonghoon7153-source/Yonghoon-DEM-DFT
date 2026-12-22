@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -16,7 +17,7 @@ from typing import Any
 
 from re_desk.catalog import REGION_CATALOG, REGULATION_POLICY_META
 from re_desk.collector import fetch_kb_monthly_avg_prices, fetch_kb_weekly_index, fetch_korean_rates
-from re_desk.config import COMICS_DIR, GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH, POLICY_RULES, ensure_dirs
+from re_desk.config import COMICS_DIR, GEO_GYEONGGI_DONGS_PATH, GEO_MAIN_PATH, GEO_SEOUL_DONGS_PATH, POLICY_RULES, ensure_dirs
 from re_desk.db import (
     _collect_confirmed_comic_checksums,
     allocate_run_id,
@@ -101,23 +102,59 @@ def _pip_polys(x: float, y: float, polys: list[list[list[float]]]) -> bool:
     return any(_pip_ring(x, y, r) for r in polys)
 
 
+_ADMIN_DONG_RE = re.compile(r"^(.+?)(?:제?\d+(?:[·\.]\d+)*|본)?(동|읍|면|가)$")
+
+
+def _parse_admin_key(name: str) -> tuple[str, str] | None:
+    s = re.sub(r"\([^)]*\)", "", str(name or "")).strip()
+    m = _ADMIN_DONG_RE.match(s)
+    if not m:
+        return None
+    stem = m.group(1).strip()
+    suf = m.group(2)
+    return (stem, suf) if len(stem) >= 2 else None
+
+
 def _build_admin_dong_map(
     kb_code: str,
     dongs_out: list[dict[str, Any]],
-    seoul_dpolys: list[dict[str, Any]],
+    adm_dpolys: list[dict[str, Any]],
 ) -> dict[str, str]:
-    """P1-03: 서울 행정동 폴리곤 -> 카탈로그 동 100% 일치 매핑 (단지 핀 위치가 최우선!)."""
-    if not seoul_dpolys or not dongs_out:
+    """P1-03 + R7-P2-03: 서울 25구 + 경기 42시·구 행정동 폴리곤 -> 카탈로그 동 100% 일치 매핑(동·읍·면 접미사 엄격 구분 + 단지 핀 위치 최우선)."""
+    if not adm_dpolys or not dongs_out:
         return {}
     mapping: dict[str, str] = {}
     aliases = _SEOUL_ADMIN_DONG_ALIASES.get(kb_code) or {}
 
-    # 1순위: 명시적 법정동↔행정동 테이블
-    for dp in seoul_dpolys:
+    # 카탈로그 동별 (어간, 행정접미사) 토큰 색인 — 고덕면≠고덕동, 별내면≠별내동 원천 분리!
+    tok_to_dongs: dict[tuple[str, str], list[str]] = {}
+    for d in dongs_out:
+        clean_d = re.sub(r"\([^)]*\)", "", str(d.get("name") or "")).strip()
+        for raw_part in re.split(r"[·,/]+", clean_d):
+            part = raw_part.strip()
+            if not part:
+                continue
+            key = _parse_admin_key(part)
+            if key:
+                tok_to_dongs.setdefault(key, [])
+                if d["name"] not in tok_to_dongs[key]:
+                    tok_to_dongs[key].append(d["name"])
+            elif len(part) >= 2:
+                # 예: '하왕십리' 같은 접미사 생략 표기 호환
+                tok_to_dongs.setdefault((part, "동"), [])
+                if d["name"] not in tok_to_dongs[(part, "동")]:
+                    tok_to_dongs[(part, "동")].append(d["name"])
+
+    # 1순위: 명시적 법정동↔행정동 테이블 및 접미사 일치 매칭
+    for dp in adm_dpolys:
         aname = str(dp.get("name") or "")
         if aname in aliases:
             mapping[aname] = aliases[aname]
-        else:
+            continue
+        ak = _parse_admin_key(aname)
+        if ak and ak in tok_to_dongs and len(tok_to_dongs[ak]) == 1:
+            mapping[aname] = tok_to_dongs[ak][0]
+        elif kb_code.startswith("11"):
             stem = aname.rstrip("0123456789동본")
             for d in dongs_out:
                 if stem and len(stem) >= 2 and stem in d["name"]:
@@ -125,11 +162,11 @@ def _build_admin_dong_map(
                     break
 
     # 2순위 (최우선 오버라이드): 실제 아파트 단지 좌표가 속한 행정동 폴리곤은 해당 단지의 동으로 강제 일치!
-    # → 핀을 누르든, 핀 바로 아래 동 폴리곤을 누르든 100% 동일한 동이 선택됨!
+    # → 핀을 누르든, 핀 바로 아래 동 폴리곤을 누르든 서울·경기 67개 지역 모두 100% 동일한 동이 선택됨!
     for d in dongs_out:
         for cx in d.get("complexes") or []:
             lon, lat = float(cx["lon"]), float(cx["lat"])
-            for dp in seoul_dpolys:
+            for dp in adm_dpolys:
                 if _pip_polys(lon, lat, dp.get("polys") or []):
                     mapping[str(dp["name"])] = d["name"]
                     break
@@ -237,13 +274,15 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
     as_of_date = datetime.now().strftime("%Y-%m-%d")
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    if not GEO_MAIN_PATH.is_file() or not GEO_SEOUL_DONGS_PATH.is_file():
+    if not GEO_MAIN_PATH.is_file() or not GEO_SEOUL_DONGS_PATH.is_file() or not GEO_GYEONGGI_DONGS_PATH.is_file():
         from re_desk.geo_builder import build_geo_assets
         build_geo_assets()
 
     geo_main = json.loads(GEO_MAIN_PATH.read_text(encoding="utf-8"))
     geo_centroids = {r["kb_code"]: r["centroid"] for r in geo_main.get("regions") or []}
     seoul_dongs_by_gu = json.loads(GEO_SEOUL_DONGS_PATH.read_text(encoding="utf-8")).get("by_gu") or {}
+    gg_dongs_by_gu = json.loads(GEO_GYEONGGI_DONGS_PATH.read_text(encoding="utf-8")).get("by_gu") or {}
+    all_dongs_by_gu = {**seoul_dongs_by_gu, **gg_dongs_by_gu}
 
     logger.info("[re_desk] 1/5 KB부동산 주간 매매·전세 지수(서울 25구 + 경기 42시·구) 수집...")
     kb_s_sale = fetch_kb_weekly_index("1100000000", "01")
@@ -408,7 +447,7 @@ def _run_pipeline_locked(fast: bool = False) -> dict[str, Any]:
             })
 
         centroid = geo_centroids.get(kb_code) or [127.0, 37.5]
-        admin_dong_map = _build_admin_dong_map(kb_code, dongs_out, seoul_dongs_by_gu.get(kb_code) or [])
+        admin_dong_map = _build_admin_dong_map(kb_code, dongs_out, all_dongs_by_gu.get(kb_code) or [])
 
         idx_row = {
             "kb_code": kb_code,

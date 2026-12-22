@@ -432,8 +432,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4732,127.0320,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=서초구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1120000000": {
     "kb_code": "1120000000",
@@ -675,7 +675,6 @@
       "행당2동": "행당동·하왕십리",
       "옥수동": "옥수동",
       "성수1가1동": "성수동",
-      "금호2·3가동": "옥수동",
       "왕십리도선동": "행당동·하왕십리",
       "사근동": "행당동·하왕십리"
     },
@@ -762,8 +761,8 @@
           },
           {
             "name": "e편한세상 옥수파크힐스",
-            "lon": 127.0168,
-            "lat": 37.5482,
+            "lon": 127.0142,
+            "lat": 37.5462,
             "households": 1976,
             "year": 2016,
             "pre_completion": false,
@@ -821,8 +820,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5508,127.0410,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성동구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4159000000": {
     "kb_code": "4159000000",
@@ -1049,7 +1048,14 @@
       113.67,
       113.88
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "병점1동": "반송동(동탄1)·병점동",
+      "병점2동": "반송동(동탄1)·병점동",
+      "동탄6동": "오산동·청계동(동탄역)",
+      "동탄4동": "오산동·청계동(동탄역)",
+      "동탄7동": "송동·산척동(동탄호수공원)",
+      "동탄1동": "반송동(동탄1)·병점동"
+    },
     "dongs": [
       {
         "name": "오산동·청계동(동탄역)",
@@ -1147,8 +1153,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.1659,126.8741,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=화성시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4128100000": {
     "kb_code": "4128100000",
@@ -1377,7 +1383,11 @@
       103.82,
       103.86
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "삼송1동": "원흥동·삼송동",
+      "삼송2동": "원흥동·삼송동",
+      "대덕동": "원흥동·삼송동"
+    },
     "dongs": [
       {
         "name": "원흥동·삼송동",
@@ -1423,8 +1433,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6561,126.8788,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 덕양구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4128700000": {
     "kb_code": "4128700000",
@@ -1646,7 +1656,13 @@
       101.74,
       101.82
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "일산1동": "대화동·일산동",
+      "일산2동": "대화동·일산동",
+      "일산3동": "대화동·일산동",
+      "대화동": "대화동·일산동",
+      "주엽1동": "대화동·일산동"
+    },
     "dongs": [
       {
         "name": "대화동·일산동",
@@ -1692,8 +1708,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6790,126.7277,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=고양시 일산서구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4119000000": {
     "kb_code": "4119000000",
@@ -1919,7 +1935,9 @@
       105.28,
       105.35
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "중1동": "중동·상동"
+    },
     "dongs": [
       {
         "name": "중동·상동",
@@ -1965,8 +1983,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5041,126.7887,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=부천시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4165000000": {
     "kb_code": "4165000000",
@@ -2184,7 +2202,10 @@
       104.3,
       104.4
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "소흘읍": "소흘읍·군내면",
+      "군내면": "소흘읍·군내면"
+    },
     "dongs": [
       {
         "name": "소흘읍·군내면",
@@ -2215,7 +2236,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.9700,127.2505,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=포천시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

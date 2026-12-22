@@ -1635,20 +1635,33 @@
     if (!d || typeof d !== "object" || Array.isArray(d)) return false;
     const isNum = (v) => typeof v === "number" && Number.isFinite(v);
     const isPt = (pt) => Array.isArray(pt) && pt.length >= 2 && isNum(pt[0]) && isNum(pt[1]);
+    const isKrLon = (x) => isNum(x) && x >= 124 && x <= 132;
+    const isKrLat = (y) => isNum(y) && y >= 33 && y <= 40;
+    const isKrPt = (pt) => isPt(pt) && isKrLon(pt[0]) && isKrLat(pt[1]);
+    const isValidKrBbox = (b) =>
+      Array.isArray(b) &&
+      b.length === 4 &&
+      isKrLon(b[0]) &&
+      isKrLat(b[1]) &&
+      isKrLon(b[2]) &&
+      isKrLat(b[3]) &&
+      b[2] > b[0] &&
+      b[3] > b[1];
     const meta = d.meta;
     if (!meta || typeof meta !== "object" || Array.isArray(meta)) return false;
     const ba = meta.bounds_all;
-    if (
-      !Array.isArray(ba) ||
-      ba.length !== 4 ||
-      ba.some((v) => !isNum(v)) ||
-      ba[2] <= ba[0] ||
-      ba[3] <= ba[1]
-    ) {
+    const bs = meta.bounds_seoul;
+    if (!isValidKrBbox(ba) || !isValidKrBbox(bs)) return false;
+    const BBOX_TOL = 0.005;
+    if (bs[0] < ba[0] - BBOX_TOL || bs[2] > ba[2] + BBOX_TOL || bs[1] < ba[1] - BBOX_TOL || bs[3] > ba[3] + BBOX_TOL) {
+      return false;
+    }
+    if (meta.dong_manifest !== undefined && (!meta.dong_manifest || typeof meta.dong_manifest !== "object" || Array.isArray(meta.dong_manifest))) {
       return false;
     }
     if (!Array.isArray(d.regions) || d.regions.length !== 67) return false;
     const seenKb = new Set();
+    const seenRegionShapes = new Set();
     let seoulCnt = 0;
     let ggCnt = 0;
     for (let i = 0; i < d.regions.length; i++) {
@@ -1665,26 +1678,72 @@
         if (r.sido !== "경기") return false;
         ggCnt += 1;
       }
-      if (!Array.isArray(r.centroid) || r.centroid.length !== 2 || !isNum(r.centroid[0]) || !isNum(r.centroid[1])) return false;
-      if (!Array.isArray(r.bbox) || r.bbox.length !== 4 || r.bbox.some((v) => !isNum(v)) || r.bbox[2] <= r.bbox[0] || r.bbox[3] <= r.bbox[1]) return false;
+      if (!Array.isArray(r.centroid) || r.centroid.length !== 2 || !isKrPt(r.centroid)) return false;
+      if (!isValidKrBbox(r.bbox)) return false;
+      if (
+        r.bbox[0] < ba[0] - BBOX_TOL ||
+        r.bbox[2] > ba[2] + BBOX_TOL ||
+        r.bbox[1] < ba[1] - BBOX_TOL ||
+        r.bbox[3] > ba[3] + BBOX_TOL
+      ) {
+        return false;
+      }
+      if (
+        r.sido === "서울" &&
+        (r.bbox[0] < bs[0] - BBOX_TOL ||
+          r.bbox[2] > bs[2] + BBOX_TOL ||
+          r.bbox[1] < bs[1] - BBOX_TOL ||
+          r.bbox[3] > bs[3] + BBOX_TOL)
+      ) {
+        return false;
+      }
+      if (
+        r.centroid[0] < r.bbox[0] - BBOX_TOL ||
+        r.centroid[0] > r.bbox[2] + BBOX_TOL ||
+        r.centroid[1] < r.bbox[1] - BBOX_TOL ||
+        r.centroid[1] > r.bbox[3] + BBOX_TOL
+      ) {
+        return false;
+      }
       if (!Array.isArray(r.polys) || !r.polys.length) return false;
+      let pMinLon = 1e9, pMinLat = 1e9, pMaxLon = -1e9, pMaxLat = -1e9;
+      const ringSigs = [];
       for (let ri = 0; ri < r.polys.length; ri++) {
         const ring = r.polys[ri];
         if (!Array.isArray(ring) || ring.length < 4) return false;
-        if (!isPt(ring[0]) || !isPt(ring[ring.length - 1])) return false;
+        if (!isKrPt(ring[0]) || !isKrPt(ring[ring.length - 1])) return false;
         const x0 = ring[0][0], y0 = ring[0][1];
         if (x0 !== ring[ring.length - 1][0] || y0 !== ring[ring.length - 1][1]) return false;
         let area2 = 0;
+        const ptSigs = [];
         for (let pi = 0; pi < ring.length; pi++) {
           const pt = ring[pi];
-          if (!isPt(pt) || pt[0] < 124 || pt[0] > 132 || pt[1] < 33 || pt[1] > 40) return false;
+          if (!isKrPt(pt)) return false;
+          if (pt[0] < pMinLon) pMinLon = pt[0];
+          if (pt[0] > pMaxLon) pMaxLon = pt[0];
+          if (pt[1] < pMinLat) pMinLat = pt[1];
+          if (pt[1] > pMaxLat) pMaxLat = pt[1];
+          ptSigs.push(`${pt[0].toFixed(5)},${pt[1].toFixed(5)}`);
           const nxt = ring[(pi + 1) % ring.length];
           if (isPt(nxt)) {
             area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
           }
         }
         if (Math.abs(area2) * 0.5 <= 1e-6) return false;
+        ringSigs.push(ptSigs.join(";"));
       }
+      if (
+        Math.abs(r.bbox[0] - pMinLon) > BBOX_TOL ||
+        Math.abs(r.bbox[2] - pMaxLon) > BBOX_TOL ||
+        Math.abs(r.bbox[1] - pMinLat) > BBOX_TOL ||
+        Math.abs(r.bbox[3] - pMaxLat) > BBOX_TOL
+      ) {
+        return false;
+      }
+      ringSigs.sort();
+      const shapeSig = ringSigs.join("|");
+      if (seenRegionShapes.has(shapeSig)) return false;
+      seenRegionShapes.add(shapeSig);
     }
     if (seoulCnt !== 25 || ggCnt !== 42) return false;
     if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
@@ -1704,40 +1763,79 @@
       for (let i = 0; i < d.rivers.length; i++) {
         const rv = d.rivers[i];
         if (!rv || typeof rv !== "object" || typeof rv.id !== "string" || !rv.id.trim()) return false;
-        if (!Array.isArray(rv.coords) || rv.coords.length < 2 || rv.coords.some((c) => !isPt(c))) return false;
+        if (!Array.isArray(rv.coords) || rv.coords.length < 2 || rv.coords.some((c) => !isKrPt(c))) return false;
       }
     }
     if (d.clip_seams !== undefined) {
       if (!Array.isArray(d.clip_seams)) return false;
       for (let i = 0; i < d.clip_seams.length; i++) {
         const cs = d.clip_seams[i];
-        if (!cs || typeof cs !== "object" || !Array.isArray(cs.poly) || cs.poly.length < 3 || cs.poly.some((c) => !isPt(c))) return false;
+        if (!cs || typeof cs !== "object" || Array.isArray(cs)) return false;
+        if (!Array.isArray(cs.sidos) || !cs.sidos.length || cs.sidos.some((s) => s !== "서울" && s !== "경기")) return false;
+        if (!Array.isArray(cs.poly) || cs.poly.length < 4) return false;
+        const x0 = cs.poly[0] && cs.poly[0][0], y0 = cs.poly[0] && cs.poly[0][1];
+        const last = cs.poly[cs.poly.length - 1];
+        if (!isKrPt(cs.poly[0]) || !isKrPt(last) || x0 !== last[0] || y0 !== last[1]) return false;
+        let seamArea2 = 0;
+        for (let pi = 0; pi < cs.poly.length; pi++) {
+          const pt = cs.poly[pi];
+          if (!isKrPt(pt)) return false;
+          const nxt = cs.poly[(pi + 1) % cs.poly.length];
+          if (isPt(nxt)) {
+            seamArea2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
+          }
+        }
+        if (Math.abs(seamArea2) * 0.5 <= 1e-8) return false;
       }
     }
     if (d.bridges !== undefined) {
       if (!Array.isArray(d.bridges)) return false;
       for (let i = 0; i < d.bridges.length; i++) {
         const br = d.bridges[i];
-        if (!br || typeof br !== "object" || typeof br.name !== "string" || !br.name.trim() || !isNum(br.lon) || !isNum(br.lat)) return false;
+        if (!br || typeof br !== "object" || typeof br.name !== "string" || !br.name.trim() || !isKrLon(br.lon) || !isKrLat(br.lat)) return false;
       }
     }
     if (d.highways !== undefined) {
       if (!Array.isArray(d.highways)) return false;
       for (let i = 0; i < d.highways.length; i++) {
         const hw = d.highways[i];
-        if (!hw || typeof hw !== "object" || typeof hw.id !== "string" || !hw.id.trim() || typeof hw.name !== "string" || !hw.name.trim()) return false;
-        if (!Array.isArray(hw.coords) || hw.coords.length < 2 || hw.coords.some((c) => !isPt(c))) return false;
+        if (
+          !hw ||
+          typeof hw !== "object" ||
+          typeof hw.id !== "string" ||
+          !hw.id.trim() ||
+          typeof hw.name !== "string" ||
+          !hw.name.trim() ||
+          typeof hw.short !== "string" ||
+          !hw.short.trim() ||
+          typeof hw.color !== "string" ||
+          !hw.color.trim()
+        ) {
+          return false;
+        }
+        if (!Array.isArray(hw.coords) || hw.coords.length < 2 || hw.coords.some((c) => !isKrPt(c))) return false;
       }
     }
     if (d.subway_lines !== undefined) {
       if (!Array.isArray(d.subway_lines)) return false;
       for (let i = 0; i < d.subway_lines.length; i++) {
         const ln = d.subway_lines[i];
-        if (!ln || typeof ln !== "object" || typeof ln.id !== "string" || !ln.id.trim() || typeof ln.name !== "string" || !ln.name.trim()) return false;
+        if (
+          !ln ||
+          typeof ln !== "object" ||
+          typeof ln.id !== "string" ||
+          !ln.id.trim() ||
+          typeof ln.name !== "string" ||
+          !ln.name.trim() ||
+          typeof ln.color !== "string" ||
+          !ln.color.trim()
+        ) {
+          return false;
+        }
         if (!Array.isArray(ln.stations) || ln.stations.length < 2) return false;
         for (let si = 0; si < ln.stations.length; si++) {
           const st = ln.stations[si];
-          if (!Array.isArray(st) || st.length < 3 || typeof st[0] !== "string" || !st[0].trim() || !isNum(st[1]) || !isNum(st[2])) return false;
+          if (!Array.isArray(st) || st.length < 3 || typeof st[0] !== "string" || !st[0].trim() || !isKrLon(st[1]) || !isKrLat(st[2])) return false;
         }
       }
     }
@@ -1745,7 +1843,19 @@
       if (!Array.isArray(d.landmarks)) return false;
       for (let i = 0; i < d.landmarks.length; i++) {
         const lm = d.landmarks[i];
-        if (!lm || typeof lm !== "object" || typeof lm.name !== "string" || !lm.name.trim() || !isNum(lm.lon) || !isNum(lm.lat)) return false;
+        if (
+          !lm ||
+          typeof lm !== "object" ||
+          Array.isArray(lm) ||
+          typeof lm.name !== "string" ||
+          !lm.name.trim() ||
+          !isKrLon(lm.lon) ||
+          !isKrLat(lm.lat) ||
+          typeof lm.kb !== "string" ||
+          !seenKb.has(lm.kb)
+        ) {
+          return false;
+        }
       }
     }
     return true;
@@ -1757,6 +1867,8 @@
     const savedK = state.k;
     const savedTx = state.tx;
     const savedTy = state.ty;
+    const savedHwInit = state.activeHighwaysInitialized;
+    const savedHwSet = new Set(state.activeHighways);
     const ae = typeof document !== "undefined" ? document.activeElement : null;
     const savedFocusKb = ae && gRegions.contains && gRegions.contains(ae) && typeof ae.getAttribute === "function"
       ? ae.getAttribute("data-kb")
@@ -1799,16 +1911,29 @@
     };
     try {
       renderMap();
+      renderTransportControlBars();
       restoreViewAndFocus();
       return true;
     } catch (_) {
       // P1-01A: 새 지리 렌더링 실패 시 부분 등록 리스너 완전 정리 후 이전 정상 지리·SVG·리스너·카메라·포커스 원자적 롤백!
+      let rolledBack = false;
+      state.activeHighwaysInitialized = savedHwInit;
+      state.activeHighways = savedHwSet;
       if (isValidCapitalGeo(prevGeo)) {
         state.geo = prevGeo;
         try {
           renderMap();
+          renderTransportControlBars();
           restoreViewAndFocus();
-        } catch (__) {}
+          rolledBack = true;
+        } catch (__) {
+          rolledBack = false;
+        }
+      }
+      if (!rolledBack) {
+        state.geo = null;
+        state.geoPromise = null;
+        showMapLoadErrorUi();
       }
       return false;
     }
@@ -1842,6 +1967,12 @@
           if (forceReload && hadMounted) {
             const ok = refreshMountedMapAfterGeoUpdate(prevGeo);
             if (!ok) {
+              if (state.geoPromise === myPromise) state.geoPromise = null;
+              return null;
+            }
+          } else if (!gRegions && document.getElementById("re-map-svg")) {
+            mountOrUpdateMap();
+            if (!gRegions) {
               if (state.geoPromise === myPromise) state.geoPromise = null;
               return null;
             }
@@ -3062,7 +3193,12 @@
         gInner.appendChild(p);
       });
     } else if (geoRegion) {
-      svgRegPolys = (geoRegion.polys || []).map((ring) => ring.map((pt) => proj(pt[0], pt[1])));
+      svgRegPolys = (geoRegion.polys || []).map((ring) =>
+        ring.map((pt) => {
+          const p_ = proj(pt[0], pt[1]);
+          return [Number(p_[0].toFixed(2)), Number(p_[1].toFixed(2))];
+        })
+      );
       const regD = polyToD(geoRegion.polys, proj);
       landClip.appendChild(svgEl("path", { d: regD }));
       gInner.appendChild(
@@ -3075,6 +3211,87 @@
     }
 
     const mmOverlayClipId = landClip.children.length ? "url(#re-mm-land-clip)" : "url(#re-mm-clip)";
+    const mmLandClipRings = [];
+    if (mmOverlayClipId === "url(#re-mm-land-clip)") {
+      const landSources = svgDongPolys.length ? svgDongPolys.map((dp) => dp.polys) : (svgRegPolys ? [svgRegPolys] : []);
+      for (let si = 0; si < landSources.length; si++) {
+        const polys = landSources[si] || [];
+        for (let pi = 0; pi < polys.length; pi++) {
+          const ring = polys[pi];
+          if (!ring || ring.length < 4) continue;
+          let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+          for (let ri = 0; ri < ring.length; ri++) {
+            const rx = ring[ri][0], ry = ring[ri][1];
+            if (rx < minX) minX = rx;
+            if (rx > maxX) maxX = rx;
+            if (ry < minY) minY = ry;
+            if (ry > maxY) maxY = ry;
+          }
+          mmLandClipRings.push({ ring, minX, maxX, minY, maxY });
+        }
+      }
+    }
+    function mmDiskIntersectsLandInRect(cx, cy, rWorld, rect) {
+      if (!(rWorld > 0) || !mmLandClipRings.length) return false;
+      if (rect.maxX <= rect.minX || rect.maxY <= rect.minY) return false;
+      const qx = Math.max(rect.minX, Math.min(rect.maxX, cx));
+      const qy = Math.max(rect.minY, Math.min(rect.maxY, cy));
+      const dToRect = Math.hypot(cx - qx, cy - qy);
+      if (dToRect >= rWorld) return false;
+      // U = B((cx,cy), rWorld) ∩ int(rect)는 공집합이 아닌 볼록 열린집합 → 내부 대표점 w ∈ U 확보!
+      const eps = Math.min(1e-4, (rWorld - dToRect) * 0.25, (rect.maxX - rect.minX) * 0.25, (rect.maxY - rect.minY) * 0.25);
+      const wx = qx <= rect.minX ? rect.minX + eps : qx >= rect.maxX ? rect.maxX - eps : qx;
+      const wy = qy <= rect.minY ? rect.minY + eps : qy >= rect.maxY ? rect.maxY - eps : qy;
+      const rSq = rWorld * rWorld;
+      const dMinX = Math.max(rect.minX, cx - rWorld);
+      const dMaxX = Math.min(rect.maxX, cx + rWorld);
+      const dMinY = Math.max(rect.minY, cy - rWorld);
+      const dMaxY = Math.min(rect.maxY, cy + rWorld);
+      for (let ri = 0; ri < mmLandClipRings.length; ri++) {
+        const item = mmLandClipRings[ri];
+        if (item.maxX < dMinX || item.minX > dMaxX || item.maxY < dMinY || item.minY > dMaxY) continue;
+        const ring = item.ring;
+        if (svgPipRing(wx, wy, ring)) return true;
+        // Liang-Barsky로 선분 ∩ int(rect) 정밀 클리핑 후 열린 원반 교차 판정(Sutherland-Hodgman 허위 브리지 0건!)
+        for (let ei = 0; ei < ring.length - 1; ei++) {
+          const x1 = ring[ei][0], y1 = ring[ei][1];
+          const x2 = ring[ei + 1][0], y2 = ring[ei + 1][1];
+          const dx = x2 - x1, dy = y2 - y1;
+          let t0 = 0, t1 = 1;
+          const p0 = -dx, q0 = x1 - rect.minX;
+          const p1 = dx, q1 = rect.maxX - x1;
+          const p2 = -dy, q2 = y1 - rect.minY;
+          const p3 = dy, q3 = rect.maxY - y1;
+          const ps = [p0, p1, p2, p3];
+          const qs = [q0, q1, q2, q3];
+          let ok = true;
+          for (let ci = 0; ci < 4; ci++) {
+            const pv = ps[ci], qv = qs[ci];
+            if (Math.abs(pv) < 1e-12) {
+              if (qv < 0) { ok = false; break; }
+            } else {
+              const rv = qv / pv;
+              if (pv < 0) { if (rv > t1) { ok = false; break; } if (rv > t0) t0 = rv; }
+              else { if (rv < t0) { ok = false; break; } if (rv < t1) t1 = rv; }
+            }
+          }
+          if (!ok || t1 <= t0) continue;
+          const tm = (t0 + t1) * 0.5;
+          const mx = x1 + tm * dx, my = y1 + tm * dy;
+          if (mx <= rect.minX || mx >= rect.maxX || my <= rect.minY || my >= rect.maxY) continue;
+          const ax = x1 + t0 * dx, ay = y1 + t0 * dy;
+          const bx = x1 + t1 * dx, by = y1 + t1 * dy;
+          const sdx = bx - ax, sdy = by - ay;
+          const slenSq = sdx * sdx + sdy * sdy;
+          let u = slenSq > 1e-18 ? ((cx - ax) * sdx + (cy - ay) * sdy) / slenSq : 0;
+          if (u < 0) u = 0;
+          else if (u > 1) u = 1;
+          const px = ax + u * sdx, py = ay + u * sdy;
+          if ((cx - px) * (cx - px) + (cy - py) * (cy - py) < rSq) return true;
+        }
+      }
+      return false;
+    }
 
     // 2. Smooth 2-pass intersecting rivers & streams (한강·7개 지천 — 자치구 윤곽 내부로 깔끔 클리핑!)
     if (state.geo && Array.isArray(state.geo.rivers) && state.geo.rivers.length) {
@@ -3869,7 +4086,11 @@
             const [ssx, ssy] = toScr(emitX, emitY);
             const nearSx = Math.max(stClipMinX, Math.min(stClipMaxX, ssx));
             const nearSy = Math.max(stClipMinY, Math.min(stClipMaxY, ssy));
-            const stInView = Math.hypot(ssx - nearSx, ssy - nearSy) < stPaintR;
+            let stInView = Math.hypot(ssx - nearSx, ssy - nearSy) < stPaintR;
+            if (stInView && !useRectClip && mmLandClipRings.length) {
+              // R7-P2-01: 실제 자치구 land-clip 폴리곤 ∩ 가시 뷰포트와 역 원반(stPaintR/rMmK)의 양의 교차 면적 정밀 판정!
+              stInView = mmDiskIntersectsLandInRect(emitX, emitY, stPaintR / rMmK, mmWorldVis);
+            }
             sd.dot.setAttribute("tabindex", stInView ? "0" : "-1");
             if (stInView) {
               if (typeof sd.dot.removeAttribute === "function") sd.dot.removeAttribute("aria-hidden");
@@ -5333,10 +5554,11 @@
     const addClean = (fn) => cleanups.push(fn);
     const onManaged = (target, type, fn, opts) => {
       if (!target || typeof target.addEventListener !== "function") return;
-      target.addEventListener(type, fn, opts);
+      // R7-P1-01A: 등록 직후 예외(post-registration fault)가 발생해도 리스너가 0건 누수되도록 cleanup을 먼저 등록!
       addClean(() => {
         try { target.removeEventListener(type, fn, opts); } catch (_) {}
       });
+      target.addEventListener(type, fn, opts);
     };
     state.mapCleanup = () => {
       while (cleanups.length) {
@@ -5349,9 +5571,13 @@
     state.regionSvgGeom = {};
     const proj = state.proj;
 
-    if (!state.activeHighwaysInitialized) {
-      state.activeHighways = new Set((state.geo.highways || []).map((h) => h.id));
+    const hwList = Array.isArray(state.geo.highways) ? state.geo.highways : [];
+    if (!state.activeHighwaysInitialized && hwList.length > 0) {
+      state.activeHighways = new Set(hwList.map((h) => h.id));
       state.activeHighwaysInitialized = true;
+    } else if (state.activeHighwaysInitialized) {
+      const validHwIds = new Set(hwList.map((h) => h.id));
+      state.activeHighways = new Set(Array.from(state.activeHighways).filter((id) => validHwIds.has(id)));
     }
 
     const defs = svgEl("defs");
@@ -5756,13 +5982,6 @@
           dismissTooltipOnly();
         }
       };
-      p.addEventListener("mouseenter", onPathEnter);
-      p.addEventListener("mousemove", onPathMove);
-      p.addEventListener("mouseleave", onPathLeave);
-      p.addEventListener("focus", onPathFocus);
-      p.addEventListener("blur", onPathBlur);
-      p.addEventListener("click", onPathClick);
-      p.addEventListener("keydown", onPathKeydown);
       regionPathCleanups.push(() => {
         p.removeEventListener("mouseenter", onPathEnter);
         p.removeEventListener("mousemove", onPathMove);
@@ -5772,6 +5991,13 @@
         p.removeEventListener("click", onPathClick);
         p.removeEventListener("keydown", onPathKeydown);
       });
+      p.addEventListener("mouseenter", onPathEnter);
+      p.addEventListener("mousemove", onPathMove);
+      p.addEventListener("mouseleave", onPathLeave);
+      p.addEventListener("focus", onPathFocus);
+      p.addEventListener("blur", onPathBlur);
+      p.addEventListener("click", onPathClick);
+      p.addEventListener("keydown", onPathKeydown);
       gRegions.appendChild(p);
 
       // 규제지역 경계 오버레이 (ON 시 투기과열·조정대상 39+1곳 점선 강조)
@@ -5909,12 +6135,12 @@
         if (lm.kb) openRegionDrawer(lm.kb, null, null, lg);
       };
       const onLmKeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPickLm(ev); } };
-      lg.addEventListener("click", onPickLm);
-      lg.addEventListener("keydown", onLmKeydown);
       landmarkCleanups.push(() => {
         lg.removeEventListener("click", onPickLm);
         lg.removeEventListener("keydown", onLmKeydown);
       });
+      lg.addEventListener("click", onPickLm);
+      lg.addEventListener("keydown", onLmKeydown);
       gLandmarks.appendChild(lg);
     });
 
@@ -6107,8 +6333,8 @@
 
     if (stage && typeof ResizeObserver === "function") {
       const mapRo = new ResizeObserver(() => updateProgressiveDetails());
-      mapRo.observe(stage);
       addClean(() => mapRo.disconnect());
+      mapRo.observe(stage);
     }
 
     // P2 (Round 11): 테마·글꼴·리사이즈 window/matchMedia/MutationObserver도 즉시 관리형 cleanup에 결합!
@@ -6123,8 +6349,8 @@
         if (themeChg) repaintChoropleth();
         else if (fontChg) updateProgressiveDetails();
       });
-      attrObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-font"] });
       addClean(() => attrObs.disconnect());
+      attrObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-font"] });
     }
     onManaged(window, "krx:themechange", onWinThemeChange);
     onManaged(window, "krx:fontchange", onWinFontChange);
@@ -6144,81 +6370,11 @@
     }
   }
 
-  function wireControls() {
-    document.querySelectorAll("[data-re-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.colorMode = btn.getAttribute("data-re-mode") || "wow";
-        document.querySelectorAll("[data-re-mode]").forEach((b) => {
-          const act = b === btn;
-          b.classList.toggle("active", act);
-          b.setAttribute("aria-pressed", act ? "true" : "false");
-        });
-        repaintChoropleth();
-      });
-    });
-
-    const PRESETS = getMapPresets();
-
-    // 서울·경기 영역 분리 스코프 전환 (nihonchizu 도쿄23구 분리 감성 + 프리셋 버튼 자동 동기화!)
-    document.querySelectorAll("[data-re-scope]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const sc = btn.getAttribute("data-re-scope") || "both";
-        state.layers.seoul = sc === "both" || sc === "seoul";
-        state.layers.gg = sc === "both" || sc === "gg";
-        rebuildLandClip();
-        syncScopeButtonsUi();
-        if (sc === "seoul") { setPresetActive("seoul"); fitBounds(PRESETS.seoul, 0.92); }
-        else if (sc === "gg") { setPresetActive("all"); fitBounds(PRESETS.all, 0.92); }
-        else { setPresetActive("capital"); fitBounds(PRESETS.capital, 0.92); }
-      });
-    });
-
-    // 우측 플로팅 레이어 개별 ON/OFF (서울/경기/한강/대교/고속도로/지하철/랜드마크/규제지역)
-    document.querySelectorAll("[data-re-layer]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-re-layer");
-        if (!key || !(key in state.layers)) return;
-        // 서울·경기 둘 다 끄면 빈 지도가 되므로 최소 1개 유지 (반대편 자동 ON)
-        if ((key === "seoul" || key === "gg") && state.layers[key]) {
-          const other = key === "seoul" ? "gg" : "seoul";
-          if (!state.layers[other]) state.layers[other] = true;
-        }
-        state.layers[key] = !state.layers[key];
-        btn.classList.toggle("active", state.layers[key]);
-        btn.setAttribute("aria-pressed", state.layers[key] ? "true" : "false");
-        if (key === "seoul" || key === "gg") {
-          rebuildLandClip();
-          syncScopeButtonsUi();
-          if (state.layers.seoul && !state.layers.gg) { setPresetActive("seoul"); fitBounds(PRESETS.seoul, 0.92); }
-          else if (!state.layers.seoul && state.layers.gg) { setPresetActive("all"); fitBounds(PRESETS.all, 0.92); }
-        }
-        if (key === "subway") {
-          const sb = document.getElementById("re-subway-bar");
-          if (sb) sb.hidden = !state.layers.subway;
-          syncSubwayButtonsUi();
-        }
-        if (key === "highways") {
-          const hb = document.getElementById("re-highway-bar");
-          if (hb) hb.hidden = !state.layers.highways;
-          syncHighwayButtonsUi();
-        }
-        updateProgressiveDetails();
-      });
-    });
-
-    // 모바일 레이어 패널 토글
-    const layerToggleBtn = document.getElementById("re-layers-toggle");
-    const layerStack = document.getElementById("re-layers-stack");
-    if (layerToggleBtn && layerStack) {
-      layerToggleBtn.addEventListener("click", () => {
-        const open = layerStack.classList.toggle("is-open");
-        layerToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-    }
-
-    // 고속도로 개별 노선 ON/OFF 바
+  function renderTransportControlBars() {
+    if (!state.geo) return;
+    // R7-P2-02: 초기 마운트뿐 아니라 지리 데이터 교체·재조회 시에도 고속도로·지하철 칩 바를 최신 geo와 완전 동기화!
     const hwBar = document.getElementById("re-highway-bar");
-    if (hwBar && state.geo) {
+    if (hwBar) {
       hwBar.innerHTML =
         '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">고속도로 선택:</span>' +
         '<button type="button" class="re-line-chip active" data-hw-all="1">전체 끄기</button>' +
@@ -6251,7 +6407,7 @@
     }
 
     const subBar = document.getElementById("re-subway-bar");
-    if (subBar && state.geo) {
+    if (subBar) {
       subBar.innerHTML =
         '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">지하철·GTX 선택:</span>' +
         '<button type="button" class="re-line-chip active" data-sub-all="1">전체 켜기</button>' +
@@ -6282,9 +6438,85 @@
       }
       syncSubwayButtonsUi();
     }
+  }
+
+  function wireControls() {
+    document.querySelectorAll("[data-re-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.colorMode = btn.getAttribute("data-re-mode") || "wow";
+        document.querySelectorAll("[data-re-mode]").forEach((b) => {
+          const act = b === btn;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        repaintChoropleth();
+      });
+    });
+
+    // 서울·경기 영역 분리 스코프 전환 (nihonchizu 도쿄23구 분리 감성 + 프리셋 버튼 자동 동기화!)
+    document.querySelectorAll("[data-re-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const presets = getMapPresets();
+        const sc = btn.getAttribute("data-re-scope") || "both";
+        state.layers.seoul = sc === "both" || sc === "seoul";
+        state.layers.gg = sc === "both" || sc === "gg";
+        rebuildLandClip();
+        syncScopeButtonsUi();
+        if (sc === "seoul") { setPresetActive("seoul"); fitBounds(presets.seoul, 0.92); }
+        else if (sc === "gg") { setPresetActive("all"); fitBounds(presets.all, 0.92); }
+        else { setPresetActive("capital"); fitBounds(presets.capital, 0.92); }
+      });
+    });
+
+    // 우측 플로팅 레이어 개별 ON/OFF (서울/경기/한강/대교/고속도로/지하철/랜드마크/규제지역)
+    document.querySelectorAll("[data-re-layer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-re-layer");
+        if (!key || !(key in state.layers)) return;
+        // 서울·경기 둘 다 끄면 빈 지도가 되므로 최소 1개 유지 (반대편 자동 ON)
+        if ((key === "seoul" || key === "gg") && state.layers[key]) {
+          const other = key === "seoul" ? "gg" : "seoul";
+          if (!state.layers[other]) state.layers[other] = true;
+        }
+        state.layers[key] = !state.layers[key];
+        btn.classList.toggle("active", state.layers[key]);
+        btn.setAttribute("aria-pressed", state.layers[key] ? "true" : "false");
+        if (key === "seoul" || key === "gg") {
+          const presets = getMapPresets();
+          rebuildLandClip();
+          syncScopeButtonsUi();
+          if (state.layers.seoul && !state.layers.gg) { setPresetActive("seoul"); fitBounds(presets.seoul, 0.92); }
+          else if (!state.layers.seoul && state.layers.gg) { setPresetActive("all"); fitBounds(presets.all, 0.92); }
+        }
+        if (key === "subway") {
+          const sb = document.getElementById("re-subway-bar");
+          if (sb) sb.hidden = !state.layers.subway;
+          syncSubwayButtonsUi();
+        }
+        if (key === "highways") {
+          const hb = document.getElementById("re-highway-bar");
+          if (hb) hb.hidden = !state.layers.highways;
+          syncHighwayButtonsUi();
+        }
+        updateProgressiveDetails();
+      });
+    });
+
+    // 모바일 레이어 패널 토글
+    const layerToggleBtn = document.getElementById("re-layers-toggle");
+    const layerStack = document.getElementById("re-layers-stack");
+    if (layerToggleBtn && layerStack) {
+      layerToggleBtn.addEventListener("click", () => {
+        const open = layerStack.classList.toggle("is-open");
+        layerToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    renderTransportControlBars();
 
     document.querySelectorAll("[data-re-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const presets = getMapPresets();
         const key = btn.getAttribute("data-re-preset");
         document.querySelectorAll("[data-re-preset]").forEach((b) => b.classList.toggle("active", b === btn));
         if (key === "seoul" && !state.layers.seoul) {
@@ -6296,7 +6528,7 @@
           rebuildLandClip();
           syncScopeButtonsUi();
         }
-        if (PRESETS[key]) fitBounds(PRESETS[key], 0.92);
+        if (presets[key]) fitBounds(presets[key], 0.92);
       });
     });
 
@@ -6569,6 +6801,8 @@
         if (!state.controlsWired) {
           wireControls();
           state.controlsWired = true;
+        } else {
+          renderTransportControlBars();
         }
       } catch (_) {
         state.geo = null;

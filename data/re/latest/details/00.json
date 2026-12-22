@@ -220,7 +220,12 @@
       104.28,
       104.48
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "별양동": "원문동·별양동",
+      "갈현동": "갈현동(지식정보타운)",
+      "원문동": "원문동·별양동",
+      "중앙동": "원문동·별양동"
+    },
     "dongs": [
       {
         "name": "원문동·별양동",
@@ -307,8 +312,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4335,127.0034,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=과천시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4111700000": {
     "kb_code": "4111700000",
@@ -535,7 +540,16 @@
       114.27,
       114.52
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "영통1동": "망포동·영통동",
+      "영통2동": "망포동·영통동",
+      "망포1동": "망포동·영통동",
+      "원천동": "이의동·원천동(광교)",
+      "영통3동": "망포동·영통동",
+      "망포2동": "망포동·영통동",
+      "광교2동": "이의동·원천동(광교)",
+      "광교1동": "이의동·원천동(광교)"
+    },
     "dongs": [
       {
         "name": "이의동·원천동(광교)",
@@ -622,8 +636,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2751,127.0569,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 영통구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4117100000": {
     "kb_code": "4117100000",
@@ -843,7 +857,15 @@
       106.64,
       106.66
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "안양1동": "안양동(덕천)",
+      "안양2동": "안양동(덕천)",
+      "안양3동": "안양동(덕천)",
+      "안양4동": "안양동(덕천)",
+      "안양5동": "안양동(덕천)",
+      "안양6동": "안양동(덕천)",
+      "안양7동": "안양동(덕천)"
+    },
     "dongs": [
       {
         "name": "안양동(덕천)",
@@ -874,7 +896,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4039,126.9113,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안양시 만안구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

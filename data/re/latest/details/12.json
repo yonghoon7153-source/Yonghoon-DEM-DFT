@@ -373,8 +373,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5224,126.9101,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=영등포구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1138000000": {
     "kb_code": "1138000000",
@@ -696,8 +696,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6199,126.9290,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=은평구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4113100000": {
     "kb_code": "4113100000",
@@ -920,7 +920,13 @@
       109.83,
       109.84
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "신흥1동": "산성동·신흥동",
+      "신흥2동": "산성동·신흥동",
+      "신흥3동": "산성동·신흥동",
+      "산성동": "산성동·신흥동",
+      "위례동": "창곡동(위례)"
+    },
     "dongs": [
       {
         "name": "창곡동(위례)",
@@ -992,8 +998,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4356,127.1043,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 수정구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4145000000": {
     "kb_code": "4145000000",
@@ -1224,7 +1230,11 @@
       113.32,
       113.37
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "미사1동": "망월동(미사)",
+      "미사3동": "망월동(미사)",
+      "감일동": "감이동(감일)·학암동(위례)"
+    },
     "dongs": [
       {
         "name": "망월동(미사)",
@@ -1296,8 +1306,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5226,127.2063,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=하남시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4143000000": {
     "kb_code": "4143000000",
@@ -1522,7 +1532,11 @@
       108.59,
       108.78
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "내손1동": "포일동·내손동",
+      "내손2동": "포일동·내손동",
+      "청계동": "포일동·내손동"
+    },
     "dongs": [
       {
         "name": "포일동·내손동",
@@ -1568,8 +1582,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3624,126.9897,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=의왕시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4146300000": {
     "kb_code": "4146300000",
@@ -1795,7 +1809,11 @@
       112.62,
       112.89
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "구갈동": "보정동·구갈동(구성역)",
+      "보정동": "보정동·구갈동(구성역)",
+      "마북동": "보정동·구갈동(구성역)"
+    },
     "dongs": [
       {
         "name": "보정동·구갈동(구성역)",
@@ -1841,8 +1859,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2672,127.1216,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 기흥구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4155000000": {
     "kb_code": "4155000000",
@@ -2060,7 +2078,9 @@
       101.9,
       101.9
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "공도읍": "공도읍·당왕동"
+    },
     "dongs": [
       {
         "name": "공도읍·당왕동",
@@ -2091,7 +2111,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0349,127.3030,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안성시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

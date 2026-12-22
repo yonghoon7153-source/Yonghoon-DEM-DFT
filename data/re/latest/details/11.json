@@ -330,8 +330,8 @@
         "complexes": [
           {
             "name": "한남 더힐",
-            "lon": 127.0085,
-            "lat": 37.5415,
+            "lon": 127.0075,
+            "lat": 37.541,
             "households": 600,
             "year": 2011,
             "pre_completion": false,
@@ -363,8 +363,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5315,126.9803,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용산구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1111000000": {
     "kb_code": "1111000000",
@@ -685,8 +685,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5943,126.9774,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=종로구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1153000000": {
     "kb_code": "1153000000",
@@ -1008,8 +1008,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4945,126.8569,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=구로구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1154500000": {
     "kb_code": "1154500000",
@@ -1333,8 +1333,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4603,126.9017,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=금천구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1132000000": {
     "kb_code": "1132000000",
@@ -1644,8 +1644,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6694,127.0324,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=도봉구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4113500000": {
     "kb_code": "4113500000",
@@ -1876,7 +1876,21 @@
       108.97,
       109.11
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "수내3동": "정자동·수내동",
+      "수내1동": "정자동·수내동",
+      "수내2동": "정자동·수내동",
+      "정자2동": "정자동·수내동",
+      "정자3동": "정자동·수내동",
+      "서현1동": "서현동·이매동",
+      "서현2동": "서현동·이매동",
+      "이매1동": "서현동·이매동",
+      "이매2동": "서현동·이매동",
+      "삼평동": "백현동·삼평동(판교)",
+      "백현동": "백현동·삼평동(판교)",
+      "정자1동": "정자동·수내동",
+      "정자동": "정자동·수내동"
+    },
     "dongs": [
       {
         "name": "백현동·삼평동(판교)",
@@ -2004,7 +2018,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3794,127.1060,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 분당구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

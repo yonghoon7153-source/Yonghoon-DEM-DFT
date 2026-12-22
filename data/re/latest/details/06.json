@@ -338,8 +338,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5248,126.8553,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=양천구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1150000000": {
     "kb_code": "1150000000",
@@ -674,8 +674,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5616,126.8228,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강서구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "1126000000": {
     "kb_code": "1126000000",
@@ -913,7 +913,8 @@
       "상봉2동": "상봉동·신내동",
       "신내1동": "상봉동·신내동",
       "신내2동": "상봉동·신내동",
-      "면목본동": "면목동·사가정"
+      "면목본동": "면목동·사가정",
+      "면목3·8동": "면목동·사가정"
     },
     "dongs": [
       {
@@ -1001,8 +1002,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5978,127.0931,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=중랑구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4113300000": {
     "kb_code": "4113300000",
@@ -1225,7 +1226,11 @@
       113.2,
       113.2
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "금광1동": "금광동·중앙동",
+      "금광2동": "금광동·중앙동",
+      "중앙동": "금광동·중앙동"
+    },
     "dongs": [
       {
         "name": "금광동·중앙동",
@@ -1271,8 +1276,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4332,127.1636,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 중원구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4121000000": {
     "kb_code": "4121000000",
@@ -1499,7 +1504,13 @@
       119.42,
       119.48
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "철산1동": "철산동",
+      "철산2동": "철산동",
+      "철산3동": "철산동",
+      "철산4동": "철산동",
+      "일직동": "일직동(광명역)"
+    },
     "dongs": [
       {
         "name": "철산동",
@@ -1571,8 +1582,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4457,126.8648,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광명시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4111500000": {
     "kb_code": "4111500000",
@@ -1795,7 +1806,10 @@
       112.2,
       112.35
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "인계동": "매교동·인계동",
+      "매교동": "매교동·인계동"
+    },
     "dongs": [
       {
         "name": "매교동·인계동",
@@ -1826,8 +1840,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2772,127.0163,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 팔달구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4141000000": {
     "kb_code": "4141000000",
@@ -2051,7 +2065,9 @@
       108.79,
       108.94
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "금정동": "산본동·금정동"
+    },
     "dongs": [
       {
         "name": "산본동·금정동",
@@ -2082,7 +2098,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3432,126.9212,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=군포시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

@@ -323,8 +323,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5602,126.9965,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=중구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4136000000": {
     "kb_code": "4136000000",
@@ -556,7 +556,12 @@
       108.89,
       108.93
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "다산2동": "다산동(다산신도시)",
+      "다산1동": "다산동(다산신도시)",
+      "별내동": "별내동(별내신도시)",
+      "퇴계원읍": "별내동(별내신도시)"
+    },
     "dongs": [
       {
         "name": "다산동(다산신도시)",
@@ -628,8 +633,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6630,127.2432,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=남양주시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4127100000": {
     "kb_code": "4127100000",
@@ -851,7 +856,12 @@
       102.63,
       102.86
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "본오1동": "사동·본오동",
+      "본오2동": "사동·본오동",
+      "본오3동": "사동·본오동",
+      "사이동": "사동·본오동"
+    },
     "dongs": [
       {
         "name": "사동·본오동",
@@ -882,8 +892,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3153,126.8707,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안산시 상록구+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4139000000": {
     "kb_code": "4139000000",
@@ -1105,7 +1115,11 @@
       104.74,
       104.8
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "장곡동": "배곧동·장곡동(장현)",
+      "배곧2동": "배곧동·장곡동(장현)",
+      "배곧1동": "배곧동·장곡동(장현)"
+    },
     "dongs": [
       {
         "name": "배곧동·장곡동(장현)",
@@ -1136,8 +1150,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3864,126.7838,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=시흥시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4161000000": {
     "kb_code": "4161000000",
@@ -1359,7 +1373,9 @@
       103.93,
       104.1
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "경안동": "역동·태전동"
+    },
     "dongs": [
       {
         "name": "역동·태전동",
@@ -1390,7 +1406,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4029,127.3013,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광주시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

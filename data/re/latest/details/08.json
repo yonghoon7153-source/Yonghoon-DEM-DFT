@@ -217,7 +217,10 @@
       110.16,
       110.19
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "옥정2동": "옥정동·덕정동",
+      "옥정1동": "옥정동·덕정동"
+    },
     "dongs": [
       {
         "name": "옥정동·덕정동",
@@ -248,8 +251,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.8087,127.0012,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=양주시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4167000000": {
     "kb_code": "4167000000",
@@ -470,7 +473,9 @@
       100.48,
       100.69
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "중앙동": "교동(여주역)"
+    },
     "dongs": [
       {
         "name": "교동(여주역)",
@@ -501,8 +506,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3024,127.6158,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=여주시+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4182000000": {
     "kb_code": "4182000000",
@@ -722,7 +727,9 @@
       101.1,
       101.1
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "가평읍": "가평읍"
+    },
     "dongs": [
       {
         "name": "가평읍",
@@ -753,8 +760,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.8186,127.4503,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=가평군+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   },
   "4180000000": {
     "kb_code": "4180000000",
@@ -970,7 +977,9 @@
       104.71,
       104.71
     ],
-    "admin_dong_map": {},
+    "admin_dong_map": {
+      "전곡읍": "전곡읍"
+    },
     "dongs": [
       {
         "name": "전곡읍",
@@ -1001,7 +1010,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=38.0983,127.0248,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=연천군+아파트+시세+실거래가",
-    "run_id": 16,
-    "release_tag": "re_run_0016_20261222"
+    "run_id": 17,
+    "release_tag": "re_run_0017_20261222"
   }
 }

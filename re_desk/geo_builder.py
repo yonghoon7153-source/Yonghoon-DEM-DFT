@@ -440,6 +440,57 @@ def _build_clip_seams(regions: list[dict[str, Any]], rivers: list[dict[str, Any]
                 i = j
             else:
                 i += 1
+        # P2-05: 경기만(서울 숨김) 스코프에서도 왕숙천·한강 합류부([127.1755, 37.5792])처럼 도 경계 한강 둑(~1.2km 이내)에 살짝 걸친 합류부만 경기 단일 수계로 연결!
+        if rv["id"] != "han_river" and sidos and sidos[0] == "서울":
+            first_gg = next((idx for idx, s in enumerate(sidos) if s == "경기"), None)
+            if first_gg is not None and first_gg > 0:
+                prefix_deg = sum(
+                    math.hypot(dense[k + 1][0] - dense[k][0], dense[k + 1][1] - dense[k][1])
+                    for k in range(first_gg)
+                )
+                if prefix_deg <= 0.012:
+                    raw_seg = dense[0 : min(len(dense), first_gg + 3)]
+                    if len(raw_seg) > 12:
+                        step_k = max(1, (len(raw_seg) - 1) // 10)
+                        seg_pts = raw_seg[::step_k]
+                        if seg_pts[-1] != raw_seg[-1]:
+                            seg_pts.append(raw_seg[-1])
+                    else:
+                        seg_pts = raw_seg
+                    seams.append({
+                        "river": rv["id"],
+                        "sidos": ["경기"],
+                        "poly": make_ribbon(seg_pts, half_w=0.0055),
+                    })
+                    han_rv = next((h for h in rivers if h["id"] == "han_river"), None)
+                    if han_rv:
+                        h_dense = sample_smooth_curve(han_rv["coords"])
+                        h_sidos = [hit_sido(p[0], p[1]) for p in h_dense]
+                        j0 = dense[0]
+                        nearest_i = min(range(len(h_dense)), key=lambda k: math.hypot(h_dense[k][0] - j0[0], h_dense[k][1] - j0[1]))
+                        if h_sidos[nearest_i] != "경기":
+                            east_gg = next((k for k in range(nearest_i, len(h_dense)) if h_sidos[k] == "경기"), None)
+                            west_gg = next((k for k in range(nearest_i, -1, -1) if h_sidos[k] == "경기"), None)
+                            target_k = None
+                            if east_gg is not None and (west_gg is None or (east_gg - nearest_i) <= (nearest_i - west_gg)):
+                                target_k = east_gg
+                            elif west_gg is not None:
+                                target_k = west_gg
+                            if target_k is not None:
+                                lo_k, hi_k = (nearest_i, target_k) if nearest_i <= target_k else (target_k, nearest_i)
+                                h_seg = h_dense[max(0, lo_k - 1) : min(len(h_dense), hi_k + 2)]
+                                if len(h_seg) > 12:
+                                    step_k = max(1, (len(h_seg) - 1) // 10)
+                                    h_pts = h_seg[::step_k]
+                                    if h_pts[-1] != h_seg[-1]:
+                                        h_pts.append(h_seg[-1])
+                                else:
+                                    h_pts = h_seg
+                                seams.append({
+                                    "river": "han_river",
+                                    "sidos": ["경기"],
+                                    "poly": make_ribbon(h_pts, half_w=0.0055),
+                                })
     return seams
 
 
@@ -825,8 +876,17 @@ def _simplify_dongs_topology(
     by_gu_raw: dict[str, list[dict[str, Any]]],
     default_eps: float = 0.0006,
     min_ring_area: float = 1e-6 * (1 + 1e-6),
+    protect_points: list[tuple[float, float]] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
-    """행정동 경계 전체를 단일 전역 공유-아크 위상 그래프로 단순화해 구·동 간 겹침·자체교차·되돌림 엣지 0건 보장."""
+    """행정동 경계 전체를 단일 전역 공유-아크 위상 그래프로 단순화해 구·동 간 겹침·자체교차·되돌림 엣지 0건 및 보호 좌표 소속 보존 보장."""
+    def _pip_r(x: float, y: float, ring: list[tuple[float, float]]) -> bool:
+        ins = False
+        for idx in range(len(ring) - 1):
+            x1, y1 = ring[idx]
+            x2, y2 = ring[idx + 1]
+            if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-18) + x1):
+                ins = not ins
+        return ins
     def _orient(a: tuple[float, float], b: tuple[float, float], c: tuple[float, float]) -> float:
         return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
@@ -964,6 +1024,14 @@ def _simplify_dongs_topology(
         ring_refs.append(dr)
 
     aeps = {k: default_eps for k in arcs}
+    # P2-04: 단순화 전 원천 폴리곤 소속 보호 좌표(212개 대표 단지) 기록 → 단순화로 인한 동 소속 변이 0건 보장!
+    orig_pt_owners: list[tuple[float, float, int]] = []
+    if protect_points:
+        for px_, py_ in protect_points:
+            for di, d in enumerate(all_dongs):
+                if any(_pip_r(px_, py_, r) for r in d["rings"]):
+                    orig_pt_owners.append((px_, py_, di))
+                    break
     for _ in range(14):
         asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
         bad: set[tuple[tuple[float, float], ...]] = set()
@@ -1019,6 +1087,23 @@ def _simplify_dongs_topology(
                         for ak, _ in refs:
                             bad.add(ak)
                         break
+        if orig_pt_owners:
+            for px_, py_, di in orig_pt_owners:
+                still_in = False
+                for refs in ring_refs[di]:
+                    rr_p: list[tuple[float, float]] = []
+                    for ak, is_rev in refs:
+                        sg = list(reversed(asimp[ak])) if is_rev else asimp[ak]
+                        rr_p.extend(sg[1:] if rr_p else sg)
+                    if rr_p and rr_p[0] != rr_p[-1]:
+                        rr_p.append(rr_p[0])
+                    if len(rr_p) >= 4 and _pip_r(px_, py_, rr_p):
+                        still_in = True
+                        break
+                if not still_in:
+                    for refs in ring_refs[di]:
+                        for ak, _ in refs:
+                            bad.add(ak)
         if not bad:
             break
         prog = False
@@ -1149,7 +1234,14 @@ def build_capital_topology_from_geojson(
         if rings:
             by_gu_raw[kb].append({"code": cd2, "name": adm_nm, "rings": rings})
 
-    unified = _simplify_dongs_topology(by_gu_raw, default_eps=0.00055, min_ring_area=1e-6 * (1 + 1e-6))
+    from re_desk.catalog import REGION_CATALOG
+    protect_pts = [
+        (float(cx["lon"]), float(cx["lat"]))
+        for info in REGION_CATALOG.values()
+        for dg in info.get("dongs") or []
+        for cx in dg.get("complexes") or []
+    ]
+    unified = _simplify_dongs_topology(by_gu_raw, default_eps=0.00055, min_ring_area=1e-6 * (1 + 1e-6), protect_points=protect_pts)
     seoul_by_gu = {kb: unified[kb] for kb in sorted(unified.keys()) if kb.startswith("11")}
     gg_by_gu = {kb: unified[kb] for kb in sorted(unified.keys()) if kb.startswith("41")}
     regions_polys = _dissolve_dongs_to_regions(unified)
