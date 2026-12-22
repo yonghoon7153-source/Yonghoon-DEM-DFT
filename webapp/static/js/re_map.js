@@ -101,6 +101,7 @@
     activeDrawerRelease: null,
     activeDrawerDongRetryInFlight: false,
     onReleaseAdvanced: null,
+    onGeoInstalled: null,
     seoulDongs: null,
     gyeonggiDongs: null,
     releaseTag: "",
@@ -2473,32 +2474,37 @@
       }
       return out;
     };
-    const cloneMetaVal = (v, depth) => {
+    const cloneMetaVal = (v, depth, seen) => {
       if (v == null || typeof v === "string" || typeof v === "number" || typeof v === "boolean") return v;
-      if (depth >= 4) return undefined;
-      if (Array.isArray(v)) {
-        const ln = readStrictArrayLen(v);
-        if (ln < 0) throw new Error("INVALID_GEO_META_ARR");
-        const arr = new Array(ln);
-        for (let i = 0; i < ln; i++) arr[i] = cloneMetaVal(v[i], depth + 1);
-        return arr;
-      }
-      if (typeof v === "object") {
+      if (depth >= 32) return undefined;
+      if (typeof v !== "object") return undefined;
+      if (seen.has(v)) throw new Error("INVALID_GEO_META_CYCLE");
+      seen.add(v);
+      try {
+        if (Array.isArray(v)) {
+          const ln = readStrictArrayLen(v);
+          if (ln < 0) throw new Error("INVALID_GEO_META_ARR");
+          const arr = new Array(ln);
+          for (let i = 0; i < ln; i++) arr[i] = cloneMetaVal(v[i], depth + 1, seen);
+          return arr;
+        }
         const obj = {};
         Object.keys(v).forEach((k) => {
-          const cv = cloneMetaVal(v[k], depth + 1);
+          const cv = cloneMetaVal(v[k], depth + 1, seen);
           if (cv !== undefined) obj[k] = cv;
         });
         return obj;
+      } finally {
+        seen.delete(v);
       }
-      return undefined;
     };
     const m = d.meta;
     if (!m || typeof m !== "object" || Array.isArray(m)) throw new Error("INVALID_GEO_META");
+    const metaSeen = new Set();
     const cleanMeta = {};
     Object.keys(m).forEach((mk) => {
       if (mk === "bounds_all" || mk === "bounds_seoul" || mk === "dong_manifest") return;
-      const cv = cloneMetaVal(m[mk], 0);
+      const cv = cloneMetaVal(m[mk], 0, metaSeen);
       if (cv !== undefined) cleanMeta[mk] = cv;
     });
     cleanMeta.bounds_all = copyNumArr(m.bounds_all, 4);
@@ -2512,7 +2518,7 @@
       Object.keys(rawDm).forEach((dk) => {
         const entry = rawDm[dk];
         if (entry && typeof entry === "object" && !Array.isArray(entry)) {
-          dmClean[dk] = cloneMetaVal(entry, 0);
+          dmClean[dk] = cloneMetaVal(entry, 0, metaSeen);
         }
       });
       cleanMeta.dong_manifest = dmClean;
@@ -2897,24 +2903,22 @@
       const hit = validatedGeoEntries.find((e) => e.geo === d);
       if (hit) {
         const curFp = computeGeoFingerprint(d);
-        if (!curFp) {
+        if (!curFp || curFp !== hit.fp) {
+          // R19-P2-04: 검증 완료된 지오 객체의 지문이 이후 변이(getter 변조 등)되면 구조 재검증으로 폴스루하지 않고 즉시 거부!
           validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
           return false;
         }
-        if (curFp === hit.fp) {
-          if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
-            const prevLen = readStrictArrayLen(expectPrevGeo.regions);
-            const curLen = readStrictArrayLen(d.regions);
-            if (prevLen < 0 || curLen !== prevLen) return false;
-            for (let i = 0; i < prevLen; i++) {
-              const pk = expectPrevGeo.regions[i] && expectPrevGeo.regions[i].kb_code;
-              if (!hit.kbSet.has(pk)) return false;
-            }
+        if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
+          const prevLen = readStrictArrayLen(expectPrevGeo.regions);
+          const curLen = readStrictArrayLen(d.regions);
+          if (prevLen < 0 || curLen !== prevLen) return false;
+          for (let i = 0; i < prevLen; i++) {
+            const pk = expectPrevGeo.regions[i] && expectPrevGeo.regions[i].kb_code;
+            if (!hit.kbSet.has(pk)) return false;
           }
-          if (!checkRegionsListAgainstGeoKbs(hit.kbSet)) return false;
-          return true;
         }
-        validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
+        if (!checkRegionsListAgainstGeoKbs(hit.kbSet)) return false;
+        return true;
       }
       return isValidCapitalGeo(d, expectPrevGeo);
     } catch (_) {
@@ -3307,13 +3311,23 @@
         }
       } else if (savedFocusHwChip) {
         const hc = findChipFallback(document.getElementById("re-highway-bar"), savedFocusHwChip, "data-hw-all", "data-hw-chip");
-        if (hc && !hc.disabled && typeof hc.focus === "function") {
-          try { hc.focus({ preventScroll: true }); } catch (_) { try { hc.focus(); } catch (__) {} }
+        const layerBtn = document.querySelector('[data-re-layer="highways"]');
+        const fallbackMapEl = (layerBtn && !layerBtn.disabled ? layerBtn : null) ||
+          (gRegions ? gRegions.querySelector('path.re-region-path[tabindex="0"]') : null) ||
+          document.getElementById("re-map-stage");
+        const target = (hc && !hc.disabled ? hc : null) || fallbackMapEl;
+        if (target && typeof target.focus === "function") {
+          try { target.focus({ preventScroll: true }); } catch (_) { try { target.focus(); } catch (__) {} }
         }
       } else if (savedFocusSubChip) {
         const sc = findChipFallback(document.getElementById("re-subway-bar"), savedFocusSubChip, "data-sub-all", "data-sub-line");
-        if (sc && !sc.disabled && typeof sc.focus === "function") {
-          try { sc.focus({ preventScroll: true }); } catch (_) { try { sc.focus(); } catch (__) {} }
+        const layerBtn = document.querySelector('[data-re-layer="subway"]');
+        const fallbackMapEl = (layerBtn && !layerBtn.disabled ? layerBtn : null) ||
+          (gRegions ? gRegions.querySelector('path.re-region-path[tabindex="0"]') : null) ||
+          document.getElementById("re-map-stage");
+        const target = (sc && !sc.disabled ? sc : null) || fallbackMapEl;
+        if (target && typeof target.focus === "function") {
+          try { target.focus({ preventScroll: true }); } catch (_) { try { target.focus(); } catch (__) {} }
         }
       }
     };
@@ -3325,7 +3339,9 @@
       renderTransportControlBars();
       restoreViewAndFocus();
       setGeoControlsDisabled(false);
-      if (typeof state.refreshOpenSearchHits === "function") state.refreshOpenSearchHits();
+      try {
+        if (typeof state.refreshOpenSearchHits === "function") state.refreshOpenSearchHits();
+      } catch (_) {}
       return true;
     } catch (_) {
       // R8-P1-02 + R9-P2-02 + R16-P2-04 + R17-P2-05/P2-07: renderMap·스냅샷 무결성·67개 가시 경로·교통칩바·뷰복원 단일 트랜잭션 + 실패 시 포커스 안전 이관!
@@ -3349,7 +3365,9 @@
           renderTransportControlBars();
           restoreViewAndFocus();
           setGeoControlsDisabled(false);
-          if (typeof state.refreshOpenSearchHits === "function") state.refreshOpenSearchHits();
+          try {
+            if (typeof state.refreshOpenSearchHits === "function") state.refreshOpenSearchHits();
+          } catch (_) {}
           rolledBack = true;
         } catch (__) {
           rolledBack = false;
@@ -3368,6 +3386,7 @@
 
   function cleanupInvalidGeoIfUnsettled() {
     if (isActiveGeoValidated(state.geo) || state.geoPromise) return;
+    const hadGeo = Boolean(state.geo);
     const mapSvg = document.getElementById("re-map-svg");
     if (mapSvg) {
       const lostFocus = (gRegions || state.geo) ? teardownMountedMap(true) : false;
@@ -3377,6 +3396,12 @@
       state.geoSnapshot = null;
       state.geoSnapshotSource = null;
       clearValidatedGeoEntries();
+    }
+    if (hadGeo && !state.geo) {
+      evictInvalidDongCaches();
+      if (typeof state.onGeoInstalled === "function") {
+        try { state.onGeoInstalled(); } catch (_) {}
+      }
     }
   }
 
@@ -3396,8 +3421,10 @@
       rebuildRegulationLayer();
       repaintChoropleth();
     }
-    // R18-P2-04: 지오 재마운트가 없는 색인 단독 복구에서도 열려 있는 검색 제안 목록을 즉시 최신 색인으로 재계산!
-    if (typeof state.refreshOpenSearchHits === "function") state.refreshOpenSearchHits();
+    // R18-P2-04 + R19-P2-05: 색인 단독 복구 시 검색 제안 갱신은 예외 격리해 비정상 검색 항목이 전역 복구 알림을 중단시키지 못하게 차단!
+    try {
+      if (typeof state.refreshOpenSearchHits === "function") state.refreshOpenSearchHits();
+    } catch (_) {}
     window.dispatchEvent(new CustomEvent("re-regions-loaded", { detail: { ok: state.regionsReady, count: state.regionsList.length } }));
     return true;
   }
@@ -3507,6 +3534,9 @@
           }
           if (state.geoPromise === myPromise) state.geoPromise = null;
           evictInvalidDongCaches();
+          if (typeof state.onGeoInstalled === "function") {
+            try { state.onGeoInstalled(); } catch (_) {}
+          }
           flushPendingSharedPublish();
           return d;
         })
@@ -3661,12 +3691,21 @@
       }
       const seRaw = payload.search_entries;
       const seLen = Array.isArray(seRaw) && typeof seRaw.length === "number" && Number.isSafeInteger(seRaw.length) && seRaw.length >= 0 ? seRaw.length : -1;
+      const cleanSearch = [];
+      if (seLen > 0) {
+        for (let si = 0; si < seLen; si++) {
+          const se = seRaw[si];
+          if (se && typeof se === "object" && !Array.isArray(se) && typeof se.label === "string" && se.label.trim()) {
+            cleanSearch.push(se);
+          }
+        }
+      }
       state.releaseTag = nextTag;
       state.runId = nextRunId;
       if (state.maxConfirmedRunId == null || nextRunId > state.maxConfirmedRunId) {
         state.maxConfirmedRunId = nextRunId;
       }
-      state.searchEntriesFromApi = seLen >= 0 ? seRaw : [];
+      state.searchEntriesFromApi = cleanSearch;
       state.regionsList = cleanList;
       state.regionsByCode = nextByCode;
       state.regionsReady = true;
@@ -3696,7 +3735,8 @@
     }
   }
 
-  async function loadRegionDetail(kbCode, signal, _retried) {
+  async function loadRegionDetail(kbCode, signal, _retried, _genHops) {
+    const genHops = Number(_genHops) || 0;
     const throwIfAborted = () => {
       if (signal && signal.aborted) {
         const ae = new Error("Aborted");
@@ -3710,11 +3750,12 @@
     const expectedBucket = (regMeta && typeof regMeta.detail_bucket === "string" && regMeta.detail_bucket) || md5Bucket16(kbCode);
     const shardEpochs = state.shardEpoch || (state.shardEpoch = {});
     const shardBusts = state.shardBust || (state.shardBust = {});
-    const detailMetaMap = state.detailCacheMeta || (state.detailCacheMeta = {});
+    // R19-P2-01: 색인 커밋 시 state.detailCacheMeta 객체가 교체되므로 항상 최신 state.detailCacheMeta를 동적 조회!
+    const getDetailMetaMap = () => state.detailCacheMeta || (state.detailCacheMeta = {});
     const getBucketForCode = (code) => {
       const m = state.regionsByCode && state.regionsByCode[code];
       if (m && typeof m.detail_bucket === "string" && m.detail_bucket) return m.detail_bucket;
-      const dm = detailMetaMap[code];
+      const dm = getDetailMetaMap()[code];
       if (dm && typeof dm.bucket === "string" && dm.bucket) return dm.bucket;
       return md5Bucket16(code);
     };
@@ -3740,11 +3781,12 @@
       const targetBkt = bktToClear || expectedBucket;
       delete state.shardCache[targetBkt];
       // R8-P1-05: 버킷 오염·HTTP/JSON 오류 시 동일 버킷의 모든 detailCache 항목도 함께 무효화!
+      const curMeta = getDetailMetaMap();
       if (state.detailCache && typeof state.detailCache === "object") {
         Object.keys(state.detailCache).forEach((k) => {
           if (getBucketForCode(k) === targetBkt) {
             delete state.detailCache[k];
-            delete detailMetaMap[k];
+            delete curMeta[k];
           }
         });
       }
@@ -3752,14 +3794,16 @@
       shardBusts[targetBkt] = Date.now();
     };
     const storeDetailCache = (code, entry, bkt, epochVal, tagVal, runIdVal) => {
+      if (!state.detailCache || typeof state.detailCache !== "object") state.detailCache = {};
       state.detailCache[code] = entry;
-      detailMetaMap[code] = { bucket: bkt, epoch: epochVal, releaseTag: tagVal, runId: runIdVal };
+      getDetailMetaMap()[code] = { bucket: bkt, epoch: epochVal, releaseTag: tagVal, runId: runIdVal };
     };
 
     // R8-P1-05: detailCache 히트 시 세대(releaseTag·runId)·에포크·버킷 무효화 여부 전수 검증!
-    if (!_retried && state.detailCache && state.detailCache[kbCode]) {
+    if (!_retried && genHops === 0 && state.detailCache && state.detailCache[kbCode]) {
       const cached = state.detailCache[kbCode];
-      const cMeta = detailMetaMap[kbCode];
+      const curMeta = getDetailMetaMap();
+      const cMeta = curMeta[kbCode];
       const curEpoch = shardEpochs[expectedBucket] || 0;
       const cacheOk =
         !shardBusts[expectedBucket] &&
@@ -3771,7 +3815,7 @@
         isValidShardEntry(kbCode, cached, expectedBucket, state.releaseTag, state.runId);
       if (cacheOk) return cached;
       delete state.detailCache[kbCode];
-      delete detailMetaMap[kbCode];
+      delete curMeta[kbCode];
     }
 
     let detail = null;
@@ -3813,7 +3857,7 @@
         reqRunId = state.runId;
         const params = [];
         if (state.releaseTag) params.push(`v=${encodeURIComponent(state.releaseTag)}`);
-        const needBust = Boolean(_retried || shardBusts[bkt]);
+        const needBust = Boolean(_retried || genHops > 0 || shardBusts[bkt]);
         if (needBust) params.push(`_r=${Date.now()}_${fetchEpoch}`);
         const q = params.length ? `?${params.join("&")}` : "";
         const fetchOpts = needBust ? { signal, cache: "no-store" } : { signal };
@@ -3865,15 +3909,15 @@
       const runMismatch = state.runId != null && detRunId != null && detRunId !== Number(state.runId);
       if (missingGen || tagMismatch || runMismatch) {
         throwIfAborted();
-        // R18-P2-01: 요청 진행 중 전역 색인이 이미 새 세대로 확정됐다면 전역 색인을 재조회(503 위험)하지 말고 확정 세대로 샤드만 즉시 재시도!
+        // R18-P2-01 + R19-P2-02: 요청 진행 중 전역 색인이 새 세대로 연속 확정(예: 15→16→17)되면 별도 genHops 예산으로 최신 세대 샤드 재시도!
         const genChangedInFlight = Boolean(
           state.regionsReady &&
           state.releaseTag &&
           state.runId != null &&
           ((reqTag && reqTag !== state.releaseTag) || (reqRunId != null && reqRunId !== state.runId))
         );
-        if (!_retried && genChangedInFlight) {
-          return loadRegionDetail(kbCode, signal, true);
+        if (genChangedInFlight && genHops < 4) {
+          return loadRegionDetail(kbCode, signal, Boolean(_retried), genHops + 1);
         }
         invalidateBucket(expectedBucket);
         if (!_retried) {
@@ -3921,7 +3965,7 @@
           }
           throwIfAborted();
           if (!reloaded) throw new Error("RELEASE_MISMATCH");
-          return loadRegionDetail(kbCode, signal, true);
+          return loadRegionDetail(kbCode, signal, true, genHops);
         }
         throw new Error("RELEASE_MISMATCH");
       }
@@ -4035,11 +4079,20 @@
       names.push(nm);
       let cd = "";
       const rawCode = dp.code;
-      if (rawCode !== undefined && rawCode !== null && String(rawCode).trim()) {
-        cd = String(rawCode).trim();
-        if (seenCodes.has(cd)) return null;
-        seenCodes.add(cd);
-        codes.push(cd);
+      if (rawCode !== undefined && rawCode !== null) {
+        // R19-P2-03: JSON 배열(["41135520"])·객체 등의 문자열 강제변환 차단 — 원시 문자열 또는 안전 정수만 허용!
+        if (typeof rawCode === "string") {
+          cd = rawCode.trim();
+        } else if (typeof rawCode === "number" && Number.isSafeInteger(rawCode) && rawCode >= 0) {
+          cd = String(rawCode);
+        } else {
+          return null;
+        }
+        if (cd) {
+          if (seenCodes.has(cd)) return null;
+          seenCodes.add(cd);
+          codes.push(cd);
+        }
       }
       const pLen = readStrictArrayLen(dp.polys);
       if (pLen <= 0) return null;
@@ -4112,7 +4165,7 @@
       }
       cleanList[i] = {
         name: rawName,
-        code: rawCode,
+        code: cd || undefined,
         centroid: cleanCentroid,
         polys: cleanPolys,
       };
@@ -4528,7 +4581,25 @@
       for (let i = 0; i < ln; i++) out[i] = a[i];
       return out;
     };
-    // R17-P2-04 + R18-P2-02: 실제 행정동 폴리곤을 단일 패스 스칼라 1회 캡처·매니페스트 개수·비영 면적·폐합 검증 순수 스냅샷으로 생성(강제변환·NaN·21/22 누락 0건)!
+    // R17-P2-04 + R18-P2-02 + R19-P2-03: 단일 패스 스칼라 1회 캡처 + 매니페스트 count·names_hash·codes_hash·geom_hash 전수 재검증(제자리 변이·배열 코드 차단, 재읽기 0회)!
+    const _mmFnv1a = (str) => {
+      let h = 0x811c9dc5;
+      const feed = (b) => { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; };
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        let cp = s.charCodeAt(i);
+        if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < s.length) {
+          const lo = s.charCodeAt(i + 1);
+          if (lo >= 0xdc00 && lo <= 0xdfff) { cp = ((cp - 0xd800) << 10) + (lo - 0xdc00) + 0x10000; i++; }
+        }
+        if (cp < 0x80) feed(cp);
+        else if (cp < 0x800) { feed(0xc0 | (cp >> 6)); feed(0x80 | (cp & 0x3f)); }
+        else if (cp < 0x10000) { feed(0xe0 | (cp >> 12)); feed(0x80 | ((cp >> 6) & 0x3f)); feed(0x80 | (cp & 0x3f)); }
+        else { feed(0xf0 | (cp >> 18)); feed(0x80 | ((cp >> 12) & 0x3f)); feed(0x80 | ((cp >> 6) & 0x3f)); feed(0x80 | (cp & 0x3f)); }
+      }
+      return (h >>> 0).toString(16).padStart(8, "0");
+    };
+    const _mmQ1e5 = (v) => Math.floor(v * 100000 + 0.5);
     const _mmGeoSrc = state.geoSnapshot && state.geoSnapshotSource === state.geo ? state.geoSnapshot : state.geo;
     let cleanDongPolys = null;
     if (seoulDongPolys != null) {
@@ -4543,6 +4614,11 @@
       if (dLen > 0) {
         cleanDongPolys = new Array(dLen);
         const seenDongNames = new Set();
+        const seenDongCodes = new Set();
+        const seenDongShapes = new Set();
+        const mmNames = [];
+        const mmCodes = [];
+        const mmGeoms = [];
         for (let di = 0; di < dLen; di++) {
           const dp = seoulDongPolys[di];
           if (!dp || typeof dp !== "object" || Array.isArray(dp)) {
@@ -4555,15 +4631,30 @@
           const dTrim = dName.trim();
           if (seenDongNames.has(dTrim)) throw new Error("INVALID_DONG_DUP_NAME");
           seenDongNames.add(dTrim);
+          mmNames.push(dTrim);
+          let dCd = "";
+          const rawDCd = dp.code;
+          if (rawDCd !== undefined && rawDCd !== null) {
+            if (typeof rawDCd === "string") dCd = rawDCd.trim();
+            else if (typeof rawDCd === "number" && Number.isSafeInteger(rawDCd) && rawDCd >= 0) dCd = String(rawDCd);
+            else throw new Error("INVALID_DONG_CODE");
+            if (dCd) {
+              if (seenDongCodes.has(dCd)) throw new Error("INVALID_DONG_DUP_CODE");
+              seenDongCodes.add(dCd);
+              mmCodes.push(dCd);
+            }
+          }
           const rawPolys = dp.polys;
           const pLen = _mmStrictLen(rawPolys);
           if (pLen <= 0) throw new Error("INVALID_DONG_POLYS");
           const cPolys = new Array(pLen);
+          const rSigs = new Array(pLen);
           for (let pi = 0; pi < pLen; pi++) {
             const rawRg = rawPolys[pi];
             const rLen = _mmStrictLen(rawRg);
             if (rLen < 4) throw new Error("INVALID_DONG_RING");
             const cRing = new Array(rLen);
+            const rParts = new Array(rLen);
             for (let qi = 0; qi < rLen; qi++) {
               const pt = rawRg[qi];
               if (_mmStrictLen(pt) < 2) throw new Error("INVALID_DONG_PT");
@@ -4573,6 +4664,7 @@
                 throw new Error("INVALID_DONG_PT");
               }
               cRing[qi] = [lon, lat];
+              rParts[qi] = `${_mmQ1e5(lon)},${_mmQ1e5(lat)}`;
             }
             const x0 = cRing[0][0], y0 = cRing[0][1];
             if (x0 !== cRing[rLen - 1][0] || y0 !== cRing[rLen - 1][1]) {
@@ -4584,7 +4676,12 @@
             }
             if (Math.abs(a2) * 0.5 <= 1e-6) throw new Error("INVALID_DONG_RING_AREA");
             cPolys[pi] = cRing;
+            rSigs[pi] = `${rLen}:${_mmFnv1a(rParts.join(";"))}`;
           }
+          const shapeKey = `${pLen}:${rSigs.join(",")}`;
+          if (seenDongShapes.has(shapeKey)) throw new Error("INVALID_DONG_DUP_SHAPE");
+          seenDongShapes.add(shapeKey);
+          mmGeoms.push(`${dCd}:${dTrim}:${shapeKey}`);
           let cCentroid = null;
           const rawCen = dp.centroid;
           if (rawCen !== undefined && rawCen !== null) {
@@ -4597,7 +4694,26 @@
               }
             }
           }
-          cleanDongPolys[di] = { name: dName, code: dp.code, centroid: cCentroid, polys: cPolys };
+          cleanDongPolys[di] = { name: dName, code: dCd || undefined, centroid: cCentroid, polys: cPolys };
+        }
+        if (mmMan) {
+          mmNames.sort();
+          if (mmMan.names_hash && _mmFnv1a(mmNames.join("|")) !== mmMan.names_hash) {
+            throw new Error("INVALID_DONG_MANIFEST_NAMES");
+          }
+          if (mmMan.codes_hash) {
+            if (mmCodes.length !== dLen) throw new Error("INVALID_DONG_MANIFEST_CODES");
+            mmCodes.sort();
+            if (_mmFnv1a(mmCodes.join("|")) !== mmMan.codes_hash) {
+              throw new Error("INVALID_DONG_MANIFEST_CODES");
+            }
+          }
+          if (mmMan.geom_hash) {
+            mmGeoms.sort();
+            if (_mmFnv1a(mmGeoms.join("|")) !== mmMan.geom_hash) {
+              throw new Error("INVALID_DONG_MANIFEST_GEOM");
+            }
+          }
         }
       }
     }
@@ -6331,7 +6447,7 @@
       statusTextEl.className = "re-mm-status-text";
       statusTextEl.textContent = activeBaseStatus();
       statusBar.appendChild(statusTextEl);
-      if (seoulDongPolys && seoulDongPolys.length) {
+      if (cleanDongPolys && cleanDongPolys.length) {
         const keyWrap = document.createElement("span");
         keyWrap.className = "re-mm-key";
         const k1 = document.createElement("span");
@@ -6450,9 +6566,30 @@
       expBtn.textContent = isExp ? "✕ 작게" : "⛶ 크게";
       expBtn.title = isExp ? "동 지도 기본 크기로 축소" : "동 지도 크게 확대해 보기";
       expBtn.addEventListener("click", () => {
+        // R19-P1-01 + R18-P1-02: 확대 전환 전 구 세대 상세·구 매니페스트 경계 여부를 재확인!
+        if (detail && detail.kb_code && state && state.regionsReady && state.releaseTag && state.runId != null && typeof openRegionDrawer === "function") {
+          const dTag = typeof detail.release_tag === "string" ? detail.release_tag.trim() : "";
+          const dRid = typeof parseStrictRunId === "function" ? parseStrictRunId(detail.run_id) : null;
+          if (dTag && dRid != null && (dTag !== String(state.releaseTag) || dRid !== Number(state.runId))) {
+            state.minimapExpanded = !isExp;
+            openRegionDrawer(detail.kb_code, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
+            return;
+          }
+        }
+        let expPolys = seoulDongPolys;
+        if (expPolys != null && detail && detail.kb_code && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === detail.kb_code) {
+          const mmNow = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
+          const curHashNow = mmNow && mmNow[detail.kb_code] && typeof mmNow[detail.kb_code].geom_hash === "string" ? mmNow[detail.kb_code].geom_hash : "";
+          if (state.activeDrawerRelease.manifestHash && (!curHashNow || state.activeDrawerRelease.manifestHash !== curHashNow)) {
+            expPolys = null;
+            if (typeof state.onDrawerDongCorrupt === "function") {
+              try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
+            }
+          }
+        }
         const next = !isExp;
         if (state) state.minimapExpanded = next;
-        const ok = safeRenderDongMinimap(container, detail, seoulDongPolys, activeDongName);
+        const ok = safeRenderDongMinimap(container, detail, expPolys, activeDongName);
         const nextBtn = ok ? container.querySelector(".re-mm-expand-btn") : null;
         const fallbackFocus =
           nextBtn ||
@@ -6739,7 +6876,7 @@
       const dTag = typeof detail.release_tag === "string" ? detail.release_tag.trim() : "";
       const dRid = parseStrictRunId(detail.run_id);
       if (dTag && dRid != null && (dTag !== String(state.releaseTag) || dRid !== Number(state.runId))) {
-        openRegionDrawer(detail.kb_code, dongName || null, complexName || null, state.lastFocusTrigger);
+        openRegionDrawer(detail.kb_code, dongName || null, complexName || null, state.lastFocusTrigger, { preserveInteractiveState: true });
         return;
       }
     }
@@ -6846,6 +6983,12 @@
         restoreEl = mmBox.querySelector(`[data-admin-dong="${cssEsc(resolvedTarget.name)}"]`);
       } else if (resolvedTarget.type === "dongTab" && tabsBox) {
         restoreEl = tabsBox.querySelector(`.re-dong-tab[data-dong="${cssEsc(resolvedTarget.name || "")}"]`);
+      } else if (resolvedTarget.type === "ext") {
+        restoreEl = document.querySelector("#re-drawer-head .re-drawer-ext-btn");
+      } else if (resolvedTarget.type === "dongsRetry") {
+        restoreEl = document.getElementById("re-dongs-retry-btn");
+      } else if (resolvedTarget.type === "close") {
+        restoreEl = document.getElementById("re-drawer-close");
       }
       if (!isVisibleFocusable(restoreEl) && cardsBox && complexName) {
         restoreEl = cardsBox.querySelector(`[data-complex-name="${cssEsc(complexName)}"] .re-complex-pick-btn`);
@@ -6877,22 +7020,75 @@
     }
   }
 
-  async function openRegionDrawer(kbCode, presetDong, presetComplex, triggerEl) {
-    state.onDrawerDongCorrupt = null;
-    state.activeDrawerRelease = null;
-    state.activeDrawerDongRetryInFlight = false;
-    state.onReleaseAdvanced = null;
-    if (state.mmCleanup) {
-      try { state.mmCleanup(); } catch (_) {}
-      state.mmCleanup = null;
+  function captureDrawerFocusTarget() {
+    if (typeof document === "undefined" || !document.activeElement) return null;
+    const aePrev = document.activeElement;
+    const drawer = document.getElementById("re-drawer");
+    if (!drawer || drawer.hidden || (aePrev !== drawer && typeof drawer.contains === "function" && !drawer.contains(aePrev))) {
+      return null;
     }
-    state.minimapExpanded = false;
-    state.mmView = null;
+    if (aePrev.id === "re-drawer-close") return { type: "close" };
+    if (aePrev.id === "re-dongs-retry-btn") return { type: "dongsRetry" };
+    if (aePrev.classList && aePrev.classList.contains("re-drawer-ext-btn")) return { type: "ext" };
+    const prevTabs = document.getElementById("re-drawer-dong-tabs");
+    if (prevTabs && (aePrev === prevTabs || (typeof prevTabs.contains === "function" && prevTabs.contains(aePrev)))) {
+      const dn = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-dong") : null;
+      if (dn !== null) return { type: "dongTab", name: dn };
+    }
+    const prevMm = document.getElementById("re-drawer-minimap");
+    if (prevMm && (aePrev === prevMm || (typeof prevMm.contains === "function" && prevMm.contains(aePrev)))) {
+      if (aePrev === prevMm) return { type: "mmBox" };
+      const pinNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-pin-complex") : null;
+      const dongNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-admin-dong") : null;
+      const ariaNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("aria-label") : null;
+      if (pinNm) return { type: "pin", name: pinNm };
+      if (dongNm) return { type: "dongPoly", name: dongNm };
+      if (ariaNm) return { type: "mmBtn", ariaLabel: ariaNm };
+      if (aePrev.classList && aePrev.classList.contains("re-mm-expand-btn")) return { type: "mmExpand" };
+      return { type: "mmBox" };
+    }
+    const prevCards = document.getElementById("re-drawer-complex-cards");
+    if (prevCards && (aePrev === prevCards || (typeof prevCards.contains === "function" && prevCards.contains(aePrev)))) {
+      const cardEl = typeof aePrev.closest === "function" ? aePrev.closest("[data-complex-name]") : null;
+      const cName = cardEl ? cardEl.getAttribute("data-complex-name") : null;
+      const href = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("href") : null;
+      const isExt = Boolean(href || (typeof aePrev.hasAttribute === "function" && aePrev.hasAttribute("data-ext-link")));
+      if (cName && isExt) {
+        const links = cardEl && typeof cardEl.querySelectorAll === "function"
+          ? Array.from(cardEl.querySelectorAll("a[data-ext-link], a[href]"))
+          : [];
+        const linkIdx = links.indexOf(aePrev);
+        return { type: "cardLink", name: cName, href: href || "", index: linkIdx >= 0 ? linkIdx : 0 };
+      }
+      if (cName) return { type: "card", name: cName };
+    }
+    return null;
+  }
+
+  async function openRegionDrawer(kbCode, presetDong, presetComplex, triggerEl, refreshOpts) {
     const drawer = document.getElementById("re-drawer");
     const veil = document.getElementById("re-drawer-veil");
     const head = document.getElementById("re-drawer-head");
     const body = document.getElementById("re-drawer-body");
     if (!drawer || !body || !head) return;
+
+    const preserveState = Boolean(refreshOpts && refreshOpts.preserveInteractiveState && !drawer.hidden && state.selectedKb === kbCode);
+    const initSavedFocus = preserveState ? captureDrawerFocusTarget() : null;
+    const initSavedMmView = preserveState && state.mmView ? Object.assign({}, state.mmView) : null;
+
+    state.onDrawerDongCorrupt = null;
+    state.activeDrawerRelease = null;
+    state.activeDrawerDongRetryInFlight = false;
+    state.onReleaseAdvanced = null;
+    state.onGeoInstalled = null;
+    if (!preserveState) {
+      if (state.mmCleanup) {
+        try { state.mmCleanup(); } catch (_) {}
+        state.mmCleanup = null;
+      }
+      state.minimapExpanded = false;
+      state.mmView = null;
+    }
 
     // P1-06: 이전 닫힘 타이머 및 이전 진행 요청 즉시 취소 (경합·유령 배경막 원천 차단!)
     if (state.drawerCloseTimer) {
@@ -6905,17 +7101,19 @@
     const ctrl = new AbortController();
     state.drawerAbort = ctrl;
     const mySeq = ++state.drawerReqSeq;
-    state.lastFocusTrigger = triggerEl || document.activeElement;
+    state.lastFocusTrigger = triggerEl || (preserveState ? state.lastFocusTrigger : document.activeElement);
 
     state.selectedKb = kbCode;
     state.selectedDongName = presetDong || null;
     state.selectedComplexName = presetComplex || null;
-    state.peekDongKb = null;
-    state.peekDongName = null;
-    state.peekDongMsg = null;
-    state.clearActivePeek = null;
-    state.minimapExpanded = false;
-    state.mmView = null;
+    if (!preserveState) {
+      state.peekDongKb = null;
+      state.peekDongName = null;
+      state.peekDongMsg = null;
+      state.clearActivePeek = null;
+      state.minimapExpanded = false;
+      state.mmView = null;
+    }
     repaintChoropleth();
 
     // P1-06 + P1-10: 로딩 중에도 고정 닫기 버튼 제공 + 즉시 포커스 이동 + Enter/Space 키 누수(opening keyup/keypress로 닫힘 오발동) 차단!
@@ -6934,26 +7132,28 @@
       });
       btn.addEventListener("click", closeRegionDrawer);
     };
-    const quickName = (state.regionsByCode[kbCode] && state.regionsByCode[kbCode].name) || "지역 상세";
-    head.innerHTML = `
-      <div><h2 style="margin:0;font-size:1.22rem;">${esc(quickName)}</h2></div>
-      <button type="button" class="icon-btn" id="re-drawer-close" aria-label="상세 닫기" style="height:34px;width:34px;justify-content:center;padding:0;">✕</button>
-    `;
-    const initClose = document.getElementById("re-drawer-close");
-    bindSafeCloseBtn(initClose);
+    if (!preserveState) {
+      const quickName = (state.regionsByCode[kbCode] && state.regionsByCode[kbCode].name) || "지역 상세";
+      head.innerHTML = `
+        <div><h2 style="margin:0;font-size:1.22rem;">${esc(quickName)}</h2></div>
+        <button type="button" class="icon-btn" id="re-drawer-close" aria-label="상세 닫기" style="height:34px;width:34px;justify-content:center;padding:0;">✕</button>
+      `;
+      const initClose = document.getElementById("re-drawer-close");
+      bindSafeCloseBtn(initClose);
 
-    drawer.hidden = false;
-    if (veil) veil.hidden = false;
-    if (document.documentElement && document.documentElement.classList) document.documentElement.classList.add("re-drawer-locked");
-    if (document.body && document.body.classList) document.body.classList.add("re-drawer-locked");
-    setDrawerBackgroundInert(true);
-    // 동기 스타일 플러시 후 즉시 .open 부여 (백그라운드 탭·rAF 지연으로 인한 화면 밖 오프스크린 고착 원천 차단!)
-    void drawer.offsetWidth;
-    drawer.classList.add("open");
-    if (initClose && typeof initClose.focus === "function") {
-      try { initClose.focus(); } catch (_) {}
+      drawer.hidden = false;
+      if (veil) veil.hidden = false;
+      if (document.documentElement && document.documentElement.classList) document.documentElement.classList.add("re-drawer-locked");
+      if (document.body && document.body.classList) document.body.classList.add("re-drawer-locked");
+      setDrawerBackgroundInert(true);
+      // 동기 스타일 플러시 후 즉시 .open 부여 (백그라운드 탭·rAF 지연으로 인한 화면 밖 오프스크린 고착 원천 차단!)
+      void drawer.offsetWidth;
+      drawer.classList.add("open");
+      if (initClose && typeof initClose.focus === "function") {
+        try { initClose.focus(); } catch (_) {}
+      }
+      body.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">구·동 및 대표 아파트 단지 데이터를 불러오는 중…</div>';
     }
-    body.innerHTML = '<div class="muted" style="padding:24px;text-align:center;">구·동 및 대표 아파트 단지 데이터를 불러오는 중…</div>';
 
     // P2-14: 초기 색인 로딩 중 지역 버튼 클릭 시 진행 중인 regionsPromise를 공유 대기해 경합 오류·중복 요청 0건!
     if (!state.regionsReady && state.regionsPromise) {
@@ -7097,6 +7297,10 @@
     } catch (err) {
       if (err && err.name === "AbortError") return;
       if (mySeq !== state.drawerReqSeq) return;
+      if (state.mmCleanup) {
+        try { state.mmCleanup(); } catch (_) {}
+        state.mmCleanup = null;
+      }
       body.innerHTML = `
         <div style="padding:24px;text-align:center;display:grid;gap:10px;justify-items:center;">
           <div class="muted">상세 데이터를 불러오지 못했습니다.</div>
@@ -7116,6 +7320,10 @@
     if (mySeq !== state.drawerReqSeq) return;
     if (!drawer.hidden) drawer.classList.add("open");
     if (!detail) {
+      if (state.mmCleanup) {
+        try { state.mmCleanup(); } catch (_) {}
+        state.mmCleanup = null;
+      }
       body.innerHTML = '<div class="muted" style="padding:24px;">해당 지역 상세 데이터를 찾지 못했습니다.</div>';
       const cbtn = document.getElementById("re-drawer-close");
       if (cbtn && typeof cbtn.focus === "function") { try { cbtn.focus(); } catch (_) {} }
@@ -7142,6 +7350,17 @@
         ? "일부규제(동탄구 40% · 비동탄 70%) 주소 확인 필요"
         : `예산 내 대표 단지: <strong>${fitCount}/${allCxs.length}곳</strong>`;
 
+    // R19-P2-06: 자동 세대 승급 재동기화 직전 현재 포커스·미니맵 확장/뷰 상태를 최신 시점으로 캡처해 키보드 작업·확장 뷰를 중단 없이 보존!
+    const preSwapFocus = preserveState ? (captureDrawerFocusTarget() || initSavedFocus) : null;
+    const preSwapExpanded = preserveState ? Boolean(state.minimapExpanded) : false;
+    const preSwapMmView = preserveState ? (state.mmView ? Object.assign({}, state.mmView) : initSavedMmView) : null;
+    const effDong = preserveState ? state.selectedDongName : (presetDong || null);
+    const effComplex = preserveState ? state.selectedComplexName : (presetComplex || null);
+    if (preserveState && state.mmCleanup) {
+      try { state.mmCleanup(); } catch (_) {}
+      state.mmCleanup = null;
+    }
+
     head.innerHTML = `
       <div style="min-width:0;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:4px;">
@@ -7160,7 +7379,7 @@
     const closeBtn = document.getElementById("re-drawer-close");
     if (closeBtn) {
       bindSafeCloseBtn(closeBtn);
-      closeBtn.focus();
+      if (!preserveState || !preSwapFocus) closeBtn.focus();
     }
 
     const linesHtml = (detail.lines || []).map((l) => `<span class="re-badge">🚇 ${esc(l)}</span>`).join("");
@@ -7169,11 +7388,11 @@
 
     const dongs = detail.dongs || [];
     const dongTabsHtml =
-      `<button type="button" class="re-dong-tab${!presetDong ? " active" : ""}" data-dong="" aria-pressed="${!presetDong ? "true" : "false"}">전체 대표 동 (${dongs.length})</button>` +
+      `<button type="button" class="re-dong-tab${!effDong ? " active" : ""}" data-dong="" aria-pressed="${!effDong ? "true" : "false"}">전체 대표 동 (${dongs.length})</button>` +
       dongs
         .map(
           (d) =>
-            `<button type="button" class="re-dong-tab${presetDong === d.name ? " active" : ""}" data-dong="${esc(d.name)}" aria-pressed="${presetDong === d.name ? "true" : "false"}">${esc(d.name)} · ${Number(d.sale_eok).toFixed(1)}억</button>`
+            `<button type="button" class="re-dong-tab${effDong === d.name ? " active" : ""}" data-dong="${esc(d.name)}" aria-pressed="${effDong === d.name ? "true" : "false"}">${esc(d.name)} · ${Number(d.sale_eok).toFixed(1)}억</button>`
         )
         .join("");
 
@@ -7241,13 +7460,15 @@
       </div>
     `;
 
-    // P2-09 + P1-04 (Round 7) + R17-P2-04 + R18-P1-01/P1-02: 매니페스트 해시 결합 행정동 스냅샷 + 세대 승급 시 열린 드로어 자동 재동기화!
+    // P2-09 + P1-04 (Round 7) + R17-P2-04 + R18-P1-01/P1-02 + R19-P1-01/P1-02/P2-06:
+    // 매니페스트 해시 결합 행정동 스냅샷 + 세대 승급/신규 지오 설치 시 열린 드로어 자동 재동기화 + 확장/키보드 포커스 보존!
     const currentManifestHash = () => {
       const mm = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
       return mm && mm[kbCode] && typeof mm[kbCode].geom_hash === "string" ? mm[kbCode].geom_hash : "";
     };
     let activeSeoulPolys = seoulPolys;
     let activeSeoulPolysHash = seoulPolys ? currentManifestHash() : "";
+    let lastAutoDongGeoRef = state.geo;
     state.activeDrawerRelease = {
       kbCode,
       releaseTag: typeof detail.release_tag === "string" ? detail.release_tag.trim() : "",
@@ -7260,7 +7481,7 @@
       if (drawer.hidden) return;
       if (state.activeDrawerRelease.releaseTag === nextTag && state.activeDrawerRelease.runId === nextRunId) return;
       if (!state.activeDrawerDongRetryInFlight) {
-        openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger);
+        openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
       }
     };
     const bindDongsRetryBtn = (btn) => {
@@ -7287,13 +7508,14 @@
         if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
         // R18-P1-02: 동 경계 재시도 대기 도중 색인 세대가 승급(예: run 16→17)됐다면 캐시된 동 경계를 보존한 채 최신 세대 상세로 즉시 재오픈!
         if (!detailMatchesConfirmedRelease(detail)) {
-          openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger);
+          openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
           return;
         }
         const nextPolys = reloaded && isValidSeoulDongList(reloaded[kbCode], kbCode) ? reloaded[kbCode] : null;
         if (nextPolys) {
           activeSeoulPolys = nextPolys;
           activeSeoulPolysHash = currentManifestHash();
+          lastAutoDongGeoRef = state.geo;
           if (state.activeDrawerRelease && state.activeDrawerRelease.seq === mySeq) {
             state.activeDrawerRelease.manifestHash = activeSeoulPolysHash;
           }
@@ -7349,7 +7571,71 @@
       if (badKb !== kbCode || mySeq !== state.drawerReqSeq) return;
       activeSeoulPolys = null;
       activeSeoulPolysHash = "";
+      if (state.activeDrawerRelease && state.activeDrawerRelease.seq === mySeq) {
+        state.activeDrawerRelease.manifestHash = "";
+      }
       ensureDrawerDongsRetryNote();
+    };
+    // R19-P1-01 + R19-P1-02: 열린 드로어 상태에서 새 지오가 설치되면 (a) 구 매니페스트 경계 즉시 제거+재시도 노출, (b) 미완성 드로어는 동일 세대여도 행정동 자동 복구!
+    state.onGeoInstalled = () => {
+      if (mySeq !== state.drawerReqSeq || drawer.hidden || ctrl.signal.aborted) return;
+      const newHash = currentManifestHash();
+      const invalidated = Boolean(activeSeoulPolys && (!newHash || activeSeoulPolysHash !== newHash));
+      if (invalidated) {
+        activeSeoulPolys = null;
+        activeSeoulPolysHash = "";
+        if (state.activeDrawerRelease && state.activeDrawerRelease.seq === mySeq) {
+          state.activeDrawerRelease.manifestHash = "";
+        }
+        ensureDrawerDongsRetryNote();
+        selectDongInDrawer(detail, null, state.selectedDongName, state.selectedComplexName, false, null);
+      }
+      if (
+        !activeSeoulPolys &&
+        !state.activeDrawerDongRetryInFlight &&
+        state.geo !== lastAutoDongGeoRef &&
+        isActiveGeoValidated(state.geo) &&
+        hasFreshDongManifest(kbCode)
+      ) {
+        lastAutoDongGeoRef = state.geo;
+        (async () => {
+          let autoLoaded = null;
+          try {
+            autoLoaded = await ensureDistrictDongs(ctrl.signal, kbCode, false);
+          } catch (_) {
+            return;
+          }
+          if (mySeq !== state.drawerReqSeq || drawer.hidden || ctrl.signal.aborted) return;
+          if (!detailMatchesConfirmedRelease(detail)) {
+            openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
+            return;
+          }
+          const validAuto = autoLoaded && isValidSeoulDongList(autoLoaded[kbCode], kbCode) ? autoLoaded[kbCode] : null;
+          if (validAuto) {
+            activeSeoulPolys = validAuto;
+            activeSeoulPolysHash = currentManifestHash();
+            if (state.activeDrawerRelease && state.activeDrawerRelease.seq === mySeq) {
+              state.activeDrawerRelease.manifestHash = activeSeoulPolysHash;
+            }
+            const oldRetryBtn = document.getElementById("re-dongs-retry-btn");
+            const aeBeforeAuto = typeof document !== "undefined" ? document.activeElement : null;
+            const wasOnRetry = Boolean(oldRetryBtn && aeBeforeAuto === oldRetryBtn);
+            const slotEl = document.getElementById("re-dongs-fallback-slot");
+            if (slotEl) slotEl.innerHTML = "";
+            if (oldRetryBtn && oldRetryBtn.isConnected !== false && typeof oldRetryBtn.remove === "function") oldRetryBtn.remove();
+            selectDongInDrawer(detail, activeSeoulPolys, state.selectedDongName, state.selectedComplexName, false, null);
+            if (wasOnRetry) {
+              const mmBox = document.getElementById("re-drawer-minimap");
+              const mmFocusable = mmBox && mmBox.getAttribute("tabindex") === "0" ? mmBox : null;
+              const t =
+                (mmBox && (mmBox.querySelector('path.re-dong-poly.has-data[tabindex="0"]') || mmBox.querySelector('path.re-dong-poly[tabindex="0"]') || mmBox.querySelector('[data-pin-complex][tabindex="0"]') || mmFocusable)) ||
+                document.querySelector("#re-drawer-dong-tabs .re-dong-tab.active, #re-drawer-dong-tabs .re-dong-tab") ||
+                document.getElementById("re-drawer-close");
+              if (t && typeof t.focus === "function") { try { t.focus({ preventScroll: true }); } catch (_) {} }
+            }
+          }
+        })();
+      }
     };
     bindDongsRetryBtn(document.getElementById("re-dongs-retry-btn"));
 
@@ -7362,11 +7648,15 @@
           state.peekDongName = null;
           state.peekDongMsg = null;
           state.clearActivePeek = null;
-          // R18-P1-01: 현재 매니페스트 해시와 일치하는 검증 완료 행정동 스냅샷만 허용, 불일치 캐시는 즉시 제거해 구 경계 재출현 원천 차단!
+          // R18-P1-01 + R19-P1-01: 매니페스트 불일치 시 구 경계 즉시 폐기 + 재시도 UI 복원!
           const curHash = currentManifestHash();
           if (activeSeoulPolys && (!curHash || activeSeoulPolysHash !== curHash)) {
             activeSeoulPolys = null;
             activeSeoulPolysHash = "";
+            if (state.activeDrawerRelease && state.activeDrawerRelease.seq === mySeq) {
+              state.activeDrawerRelease.manifestHash = "";
+            }
+            ensureDrawerDongsRetryNote();
           }
           const cacheMap = kbCode.startsWith("41") ? state.gyeonggiDongs : state.seoulDongs;
           let curPolys = activeSeoulPolys;
@@ -7375,6 +7665,13 @@
               curPolys = cacheMap[kbCode];
               activeSeoulPolys = curPolys;
               activeSeoulPolysHash = curHash;
+              if (state.activeDrawerRelease && state.activeDrawerRelease.seq === mySeq) {
+                state.activeDrawerRelease.manifestHash = activeSeoulPolysHash;
+              }
+              const slotEl = document.getElementById("re-dongs-fallback-slot");
+              if (slotEl) slotEl.innerHTML = "";
+              const oldBtn = document.getElementById("re-dongs-retry-btn");
+              if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
             } else {
               delete cacheMap[kbCode];
             }
@@ -7384,7 +7681,11 @@
       });
     }
 
-    selectDongInDrawer(detail, activeSeoulPolys, presetDong || null, presetComplex || null, Boolean(presetComplex));
+    if (preserveState) {
+      state.minimapExpanded = preSwapExpanded;
+      state.mmView = preSwapMmView;
+    }
+    selectDongInDrawer(detail, activeSeoulPolys, effDong, effComplex, Boolean(!preserveState && effComplex), preSwapFocus);
 
     // P0-03: 지역 선택 시 시뮬레이터 규제지역 LTV 안내 동기화 이벤트 발송
     window.dispatchEvent(new CustomEvent("re-region-selected", { detail }));
@@ -7457,6 +7758,7 @@
     state.activeDrawerRelease = null;
     state.activeDrawerDongRetryInFlight = false;
     state.onReleaseAdvanced = null;
+    state.onGeoInstalled = null;
     if (state.drawerAbort) {
       try { state.drawerAbort.abort(); } catch (_) {}
       state.drawerAbort = null;
@@ -7582,9 +7884,11 @@
         complex: null,
       });
     });
-    // 2. P1-05: 117개 전체 동 + 212개 전체 아파트 단지 (regions.json search_entries 사용!)
+    // 2. P1-05 + R19-P2-05: 117개 전체 동 + 212개 전체 아파트 단지 (비정상 항목 방어)
     (state.searchEntriesFromApi || []).forEach((e) => {
-      entries.push(e);
+      if (e && typeof e === "object" && !Array.isArray(e) && typeof e.label === "string" && e.label.trim()) {
+        entries.push(e);
+      }
     });
     // 3. 14개 지하철·GTX 노선 역 — 환승역은 1개 항목으로 병합 (예: 잠실역 → 2호선·8호선)
     if (state.geo && state.geo.subway_lines) {
@@ -8801,10 +9105,11 @@
       };
 
       const rankEntry = (e, q) => {
+        if (!e || typeof e !== "object" || Array.isArray(e) || typeof e.label !== "string") return null;
         const nLabel = norm(e.label);
-        const nAliases = Array.isArray(e.aliases) ? e.aliases.map(norm) : [];
-        const nDong = !e.complex && e.dong ? norm(e.dong) : "";
-        const nSub = norm(e.sub);
+        const nAliases = Array.isArray(e.aliases) ? e.aliases.filter((a) => typeof a === "string").map(norm) : [];
+        const nDong = !e.complex && typeof e.dong === "string" ? norm(e.dong) : "";
+        const nSub = typeof e.sub === "string" ? norm(e.sub) : "";
         let tier = 99;
         if (nLabel === q) tier = 0;
         else if (nAliases.includes(q) || (nDong && nDong === q)) tier = 1;
