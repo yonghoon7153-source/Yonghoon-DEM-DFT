@@ -6483,5 +6483,20 @@
    "F2. Benchmarking biomolecular force field-based Zn2  for mono- and bimetallic ligand binding sites.pdf",
    "F2. Sup) Benchmarking biomolecular force field-based Zn2  for mono- and bimetallic ligand binding sites.pdf"
   ]
+ },
+ "wu2010_amoeba_polarizable_force_field_md_zn_water": {
+  "figures": 45,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "F3. Polarizable molecular dynamics simulation of Zn II in water using the AMOEBA force field.pdf",
+   "F3. Sup) Polarizable molecular dynamics simulation of Zn II in water using the AMOEBA force field.pdf"
+  ]
+ },
+ "ji2026_zncl2_effective_charge_scaling_force_field_md": {
+  "figures": 37,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "F4. Concentration-Dependent Solvation Structure  Ion Association and Transport in Aqueous ZnCl  Electrolytes A.pdf"
+  ]
  }
 }

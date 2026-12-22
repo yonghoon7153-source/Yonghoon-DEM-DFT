@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 35편 · 생성 2026-12-22
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 37편 · 생성 2026-12-22
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
@@ -9,13 +9,15 @@
 용매화 · 폴리요오드 · 바인더 문헌은 두 축 어디의 분모에도 맞지 않는다 (사용자 2026-12-21 — 새 축).
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-## MD · 역장 · MLIP (용액 · 고분자 계면) (3편)
+## MD · 역장 · MLIP (용액 · 고분자 계면) (5편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `cao2025_zncl2_neural_network_potential_md_solvation` | Resolving the Solvation Structure and Transport Properties of Aqueous Zinc Electrolytes from Salt-in-Water to Water-in-Salt Using Neural Network Potential — Cao (Chuntian) et al. ( | mixed | 2026-12-22 | 🖼 41 |
 | `ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn` | 수계 Zn 금속 전지 하이드로겔 전해질의 다중 척도 계산 리뷰 — DFT · MD · 유한요소로 전도 · 접착 · 탈용매화 · 전착 · 폴리요오드를 읽는 법 — Ji (Zhen · 공동 1), Zhao (Yingliang · 공동 1), Zhang (Xianfu), Wang, Jia, Fang, Zhang (Long ·  | review | 2026-12-22 | 🖼 37 |
+| `ji2026_zncl2_effective_charge_scaling_force_field_md` | Concentration-Dependent Solvation Structure, Ion Association and Transport in Aqueous ZnCl₂ Electrolytes: A Self-Consistent Force-Field Study with Effective Charge Scaling — Ji (Da | MD | 2026-12-22 | 🖼 37 |
 | `melse2023_zn2_force_field_benchmark_binding_site_md` | Benchmarking biomolecular force field-based Zn²⁺ for mono- and bimetallic ligand binding sites — Melse et al. (J. Comput. Chem. 2023 · 44 · 912–926) — Zn²⁺ 고전 역장 14 가지를 단백질 자리에 넣고  | MD | 2026-12-22 | 🖼 46 |
+| `wu2010_amoeba_polarizable_force_field_md_zn_water` | Polarizable Molecular Dynamics Simulation of Zn(II) in Water Using the AMOEBA Force Field — Wu et al. (J. Chem. Theory Comput. 2010 · 6 · 2059–2070) — 물 분자가 이온 곁에서 '휘는' 만큼까지 셈하는 역장 | MD | 2026-12-22 | 🖼 45 |
 
 ## 용매화 · 탈용매화 · 리간드 교환 (DFT 방법) (7편)
 
