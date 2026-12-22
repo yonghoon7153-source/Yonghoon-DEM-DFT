@@ -17,7 +17,7 @@ claimType: mixed
 evidenceScope: multi-source-primary
 ---
 
-요청: `kb/reviews/codex_GX_prompt_space_htcs_card_rev2_2026_12_22.md` · 증거 `kb/reviews/codex_GX_reply_evidence_2026_12_22/` (ZIP sha256 `02034050460ac98a…`) · 우리 재현 `kb/reviews/claude_GX_repro_2026_12_22/README.md` · 대조표는 agy 회신이 온 뒤 `kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_xx.md`
+요청: `kb/reviews/codex_GX_prompt_space_htcs_card_rev2_2026_12_22.md` · 증거 `kb/reviews/codex_GX_reply_evidence_2026_12_22/` (ZIP sha256 `02034050460ac98a…`) · 우리 재현 `kb/reviews/claude_GX_repro_2026_12_22/README.md` · 대조표는 agy 회신이 온 뒤 `claude_GX_reconcile_…` 로 (아직 없음)
 
 > ⛔ **같은 요청 (GX) 을 받은 다른 리뷰어는 자기 회신을 내기 전에 이 파일 · 증거 · 우리 재현을 열지 않는다** (서로의 판정을 안 보는 규칙).
 > 아래는 증거 ZIP 의 `GX_reply_codex.md` 원문 그대로. 본문의 `L/` · `P/` · `T/` 링크는 증거 폴더 기준이다. 맨 아래 부록은 사용자가 같이 붙여 넣은 Codex 창 요약 (첨부 경로 · 로컬 경로 줄만 뺌).
