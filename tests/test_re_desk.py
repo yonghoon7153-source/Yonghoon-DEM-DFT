@@ -2634,7 +2634,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         scrollBy(dx,dy){ this.scrollLeft=Math.max(0,(this.scrollLeft||0)+dx); this.scrollTop=Math.max(0,(this.scrollTop||0)+dy); }
         contains(o){ let c=o; while(c){ if(c===this) return true; c=c.parentNode; } return false; }
         closest(s){ let c=this; while(c){ if(matches(c,s)) return c; c=c.parentNode; } return null; }
-        addEventListener(t,f){ if(!this.listeners.has(t)) this.listeners.set(t,new Set()); this.listeners.get(t).add(f); }
+        addEventListener(t,f){ if(!this.listeners.has(t)) this.listeners.set(t,new Set()); this.listeners.get(t).add(f); if(opts.onNodeAddListenerPost) opts.onNodeAddListenerPost(this,t,f); }
         removeEventListener(t,f){ this.listeners.get(t)?.delete(f); }
         dispatch(t,ev={}){
           ev.target=ev.target||this; let stopped=false;
@@ -2725,7 +2725,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         return {ok:false,status:404};
       };
       const roCbs = [], moCbs = [];
-      vm.runInNewContext(mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{constructor(cb){this.cb=cb;}observe(){moCbs.push(this.cb);}disconnect(){}},ResizeObserver:class{constructor(cb){this.cb=cb;}observe(){roCbs.push(this.cb);}disconnect(){}},setTimeout,clearTimeout});
+      let activeRO = 0, activeMO = 0;
+      vm.runInNewContext(mapSrc,{window:win,document:doc,fetch,console,CustomEvent:class{},AbortController,URLSearchParams,Map,Set,Number,Math,String,Array,Object,Boolean,Error,Int32Array,MutationObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(){this._on=true;activeMO++;moCbs.push(this.cb);}disconnect(){if(this._on){this._on=false;activeMO--;}}},ResizeObserver:class{constructor(cb){this.cb=cb;this._on=false;}observe(t){this._on=true;activeRO++;roCbs.push(this.cb);if(opts.onRoObservePost) opts.onRoObservePost(t);}disconnect(){if(this._on){this._on=false;activeRO--;}}},setTimeout,clearTimeout});
       const resizeStage = (newViewW, newStageW, newStageH) => {
         win.innerWidth = newViewW; stageW = newStageW; stageH = newStageH;
         roCbs.forEach(cb => cb([]));
@@ -2735,7 +2736,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         if (val) root.setAttribute("data-font", val); else root.removeAttribute("data-font");
         moCbs.forEach(cb => cb([{ attributeName: "data-font" }]));
       };
-      return {win,doc,svg,stage,tip,panBtns,scopeBtns,zoomInBtn,si,sr,winL,resizeStage,toggleFontAttr,getDongsHits:()=>dongsHits};
+      return {win,doc,svg,stage,tip,panBtns,scopeBtns,zoomInBtn,si,sr,winL,resizeStage,toggleFontAttr,getDongsHits:()=>dongsHits,getRO:()=>activeRO,getMO:()=>activeMO};
     }
 
     (async()=>{
@@ -3828,6 +3829,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.landmarks = [null]; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); delete g.landmarks[0].kb; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.landmarks[0].kb = "9999999999"; return g; })(),
+        // R8-P1-01 + R8-P2-01: 순환 회전·역권선 복제, 전 67개 구 회전/역권선 복제, 개요 자체교차, bbox 밖 중심점, 중복 교통 ID 차단!
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const rot = (rg, k) => { const o = rg.slice(0, -1); const r = o.slice(k).concat(o.slice(0, k)); r.push([...r[0]]); return r; }; const r0 = g.regions[0]; g.regions[1].polys = r0.polys.map(rg => rot(rg, 1)); g.regions[1].bbox = [...r0.bbox]; g.regions[1].centroid = [...r0.centroid]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const rev = (rg) => { const o = rg.slice(0, -1).reverse(); o.push([...o[0]]); return o; }; const r0 = g.regions[0]; g.regions[1].polys = r0.polys.map(rg => rev(rg)); g.regions[1].bbox = [...r0.bbox]; g.regions[1].centroid = [...r0.centroid]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const rot = (rg, k) => { const o = rg.slice(0, -1); const r = o.slice(k).concat(o.slice(0, k)); r.push([...r[0]]); return r; }; const rev = (rg) => { const o = rg.slice(0, -1).reverse(); o.push([...o[0]]); return o; }; const sc = g.regions.find(r => r.kb_code === "1165000000"); g.regions.forEach((r, i) => { r.polys = sc.polys.map(rg => i % 2 === 0 ? rot(rg, i % (rg.length - 1)) : rev(rot(rg, i % (rg.length - 1)))); r.bbox = [...sc.bbox]; r.centroid = [...sc.centroid]; }); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const r = g.regions.find(x => x.kb_code === "4113500000"); r.polys = [[[127.115,37.365],[127.135,37.382],[127.135,37.365],[127.120,37.374],[127.115,37.365]]]; r.bbox = [127.115,37.365,127.135,37.382]; r.centroid = [127.125,37.372]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions[0].centroid = [g.regions[0].bbox[2] + 0.004, g.regions[0].centroid[1]]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.highways[1].id = g.highways[0].id; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.subway_lines[1].id = g.subway_lines[0].id; return g; })(),
       ];
       let r5P101AMalformedSafe = true;
       for (const badGeo of badReplacements) {
@@ -3928,7 +3937,115 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       const trBeforeEmpty = emTrRefresh.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 0 && emTrRefresh.doc.getElementById("re-subway-bar").querySelectorAll("[data-sub-line]").length === 0 && emTrRefresh.win.__RE_STATE.activeHighways.size === 0;
       await emTrRefresh.win.openReRegionDrawer("4113500000", null, null, null);
       const trAfterFull = emTrRefresh.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 12 && emTrRefresh.doc.getElementById("re-subway-bar").querySelectorAll("[data-sub-line]").length === 14 && emTrRefresh.win.__RE_STATE.activeHighways.size === 12;
-      const r7TransportBarsRefreshedOk = trBeforeEmpty && trAfterFull;
+      // R8-P1-02: 고속도로 칩 등록 이중 장애(교체+롤백) 시 완전 정리(0경로·0관찰자·0칩·컨트롤 비활성·검색 안전) + 후속 조회로 67경로·70클립·12/12칩 완전 복구 + 초기 마운트 장애 시 controlsWired=false 유지 후 재시도 복구!
+      let hwDfHits = 0, hwDfCalls = 0, hwDfActive = true;
+      const emHwDf = runEnv({
+        onNodeAddListenerPost: (el, t) => {
+          if (hwDfActive && t === "click" && el.getAttribute("data-hw-chip") && hwDfCalls >= 2) {
+            if (++hwDfHits <= 2) throw new Error("Simulated hw-chip double fault");
+          }
+        },
+        fetch: async (u) => {
+          if (u.includes("capital_re.json")) { hwDfCalls++; return { ok: true, status: 200, json: async () => (hwDfCalls === 1 ? histBaseGeo : geoMain) }; }
+          return undefined;
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emHwDf.win.openReRegionDrawer("4113500000", null, null, null);
+      emHwDf.win.closeReRegionDrawer();
+      const hwDfMidOk = Boolean(
+        emHwDf.svg.querySelectorAll("path.re-region-path").length === 0 &&
+        emHwDf.getRO() === 0 && emHwDf.getMO() === 0 &&
+        emHwDf.doc.getElementById("re-map-retry-btn") &&
+        emHwDf.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 0 &&
+        emHwDf.zoomInBtn.disabled === true
+      );
+      emHwDf.si.value = "강남구"; emHwDf.si.dispatch("input");
+      const hwDfOpt = emHwDf.sr.querySelector('[role="option"]');
+      hwDfActive = false;
+      if (hwDfOpt) hwDfOpt.dispatch("click");
+      await new Promise(r => setTimeout(r, 35));
+      emHwDf.win.closeReRegionDrawer();
+      const hwDfRecOk = Boolean(
+        emHwDf.svg.querySelectorAll("path.re-region-path").length === 67 &&
+        emHwDf.svg.querySelector("#re-land-clip").children.length === expectedFullClips &&
+        !emHwDf.doc.getElementById("re-map-load-error") &&
+        emHwDf.getRO() === 1 && emHwDf.getMO() === 1 &&
+        emHwDf.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 12 &&
+        emHwDf.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").every(b => (b.listeners.get("click")?.size || 0) === 1) &&
+        emHwDf.zoomInBtn.disabled === false
+      );
+      let initHwFault = true;
+      const emInitHwFail = runEnv({
+        onNodeAddListenerPost: (el, t) => {
+          if (initHwFault && t === "click" && el.getAttribute("data-hw-chip")) {
+            initHwFault = false;
+            throw new Error("Initial transport wiring fault");
+          }
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      const initHwMidOk = Boolean(
+        emInitHwFail.svg.querySelectorAll("path.re-region-path").length === 0 &&
+        emInitHwFail.win.__RE_STATE.controlsWired === false &&
+        emInitHwFail.doc.getElementById("re-map-retry-btn")
+      );
+      await emInitHwFail.win.retryLoadReRegions();
+      await new Promise(r => setTimeout(r, 25));
+      const kBeforeInitRec = emInitHwFail.win.__RE_STATE.k;
+      emInitHwFail.zoomInBtn.dispatch("click");
+      const initHwRecOk = Boolean(
+        emInitHwFail.svg.querySelectorAll("path.re-region-path").length === 67 &&
+        emInitHwFail.win.__RE_STATE.controlsWired === true &&
+        emInitHwFail.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 12 &&
+        emInitHwFail.win.__RE_STATE.k > kBeforeInitRec
+      );
+      // R8-P2-01: 일시적 고속도로 생략(12→생략→12) 시 사용자 12개 선택 보존 + 지하철 노선 ID 변경 시 구ID 정리 및 '전체 켜기' 표시!
+      const omitHwGeo = JSON.parse(JSON.stringify(histBaseGeo));
+      delete omitHwGeo.highways;
+      let omHwCalls = 0;
+      const emOmHw = runEnv({
+        fetch: async (u) => {
+          if (!u.includes("capital_re.json")) return undefined;
+          omHwCalls++;
+          if (omHwCalls === 1) return { ok: true, status: 200, json: async () => histBaseGeo };
+          if (omHwCalls === 2) return { ok: true, status: 200, json: async () => omitHwGeo };
+          return { ok: true, status: 200, json: async () => geoMain };
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emOmHw.win.openReRegionDrawer("4113500000", null, null, null);
+      await emOmHw.win.openReRegionDrawer("4113500000", null, null, null);
+      const tempOmitPreservedOk = emOmHw.win.__RE_STATE.activeHighways.size === 12 && emOmHw.doc.getElementById("re-highway-bar").querySelector("[data-hw-all]")?.textContent === "전체 끄기";
+      const renSubGeo = JSON.parse(JSON.stringify(geoMain));
+      renSubGeo.subway_lines.find(l => l.id === "L9").id = "L9X";
+      let renSubCalls = 0;
+      const emRenSub = runEnv({
+        fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => (++renSubCalls === 1 ? histBaseGeo : renSubGeo) } : undefined,
+      });
+      await new Promise(r => setTimeout(r, 25));
+      emRenSub.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]").dispatch("click");
+      await emRenSub.win.openReRegionDrawer("4113500000", null, null, null);
+      const renSubReconciledOk = emRenSub.win.__RE_STATE.activeLines.size === 13 && emRenSub.doc.getElementById("re-subway-bar").querySelector("[data-sub-all]")?.textContent === "전체 켜기";
+      // R8-P2-02: 미니맵 window.resize 및 ResizeObserver.observe 등록 직후 장애 시 리스너·관찰자 누수 0건!
+      let mmResArmed = false, mmResDone = false;
+      const emMmResFault = runEnv({
+        onWinAddListenerPost: (t) => { if (mmResArmed && !mmResDone && t === "resize") { mmResDone = true; throw new Error("mm resize fault"); } },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      mmResArmed = true;
+      try { await emMmResFault.win.openReRegionDrawer("1168000000", null, null, null); } catch (_) {}
+      emMmResFault.win.closeReRegionDrawer();
+      const mmResFaultCleanOk = (emMmResFault.winL.get("resize")?.size || 0) === 1 && (emMmResFault.winL.get("pointermove")?.size || 0) === 1 && emMmResFault.getRO() === 1 && emMmResFault.win.__RE_STATE.mmView === null;
+      let mmRoDone = false;
+      const emMmRoFault = runEnv({
+        onRoObservePost: (t) => { if (!mmRoDone && t && t.id === "re-drawer-minimap") { mmRoDone = true; throw new Error("mm ro fault"); } },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      try { await emMmRoFault.win.openReRegionDrawer("1168000000", null, null, null); } catch (_) {}
+      emMmRoFault.win.closeReRegionDrawer();
+      const mmRoFaultCleanOk = emMmRoFault.getRO() === 1 && (emMmRoFault.winL.get("resize")?.size || 0) === 1;
+      const r7TransportBarsRefreshedOk = trBeforeEmpty && trAfterFull && hwDfMidOk && hwDfRecOk && initHwMidOk && initHwRecOk && tempOmitPreservedOk && renSubReconciledOk && mmResFaultCleanOk && mmRoFaultCleanOk;
       const r6RollbackNoLeakOk = Boolean(
         emThRollback.svg.querySelectorAll("path.re-region-path").length === 67 &&
         (emThRollback.stage.listeners.get("keydown")?.size || 0) === 1 &&
@@ -5330,6 +5447,47 @@ def test_gyeonggi_dongs_rivers_and_focus_css_contracts():
     })
     assert "1168000000" in smoke_cap_s and "4141000000" in smoke_cap_g and len(smoke_cap_g["4141000000"][0]["polys"]) == 2
     assert "1168000000" in smoke_cap_r and "4141000000" in smoke_cap_r and len(smoke_cap_r["4141000000"]) == 2
+    # R8-P2-03: 공유 경계 굴곡 내부의 실 카탈로그 단지 좌표 보호 변이 검출(protect_points 비활성 시 보호A동 → 보호B동 오귀속 즉시 적발)!
+    from re_desk.catalog import REGION_CATALOG
+    prot_cx = REGION_CATALOG["1168000000"]["dongs"][0]["complexes"][0]
+    p_lon, p_lat = float(prot_cx["lon"]), float(prot_cx["lat"])
+    p_bx = round(p_lon - 0.00022, 5)
+    p_bend = round(p_bx + 0.00045, 5)
+    p_ring_a = [
+        [round(p_bx - 0.01, 5), round(p_lat - 0.005, 5)],
+        [p_bx, round(p_lat - 0.005, 5)],
+        [p_bend, round(p_lat, 5)],
+        [p_bx, round(p_lat + 0.005, 5)],
+        [round(p_bx - 0.01, 5), round(p_lat + 0.005, 5)],
+        [round(p_bx - 0.01, 5), round(p_lat - 0.005, 5)],
+    ]
+    p_ring_b = [
+        [p_bx, round(p_lat - 0.005, 5)],
+        [round(p_bx + 0.01, 5), round(p_lat - 0.005, 5)],
+        [round(p_bx + 0.01, 5), round(p_lat + 0.005, 5)],
+        [p_bx, round(p_lat + 0.005, 5)],
+        [p_bend, round(p_lat, 5)],
+        [p_bx, round(p_lat - 0.005, 5)],
+    ]
+    assert _pip(p_lon, p_lat, p_ring_a) and not _pip(p_lon, p_lat, p_ring_b)
+    prot_fc = {
+        "type": "FeatureCollection",
+        "features": [
+            {"type": "Feature", "properties": {"adm_cd2": "1168065000", "adm_nm": "서울특별시 강남구 보호A동"}, "geometry": {"type": "Polygon", "coordinates": [p_ring_a]}},
+            {"type": "Feature", "properties": {"adm_cd2": "1168066000", "adm_nm": "서울특별시 강남구 보호B동"}, "geometry": {"type": "Polygon", "coordinates": [p_ring_b]}},
+        ],
+    }
+    prot_s, _, _ = gb.build_capital_topology_from_geojson(prot_fc)
+    prot_owners = [d["name"] for d in prot_s["1168000000"] if _pip_polys(p_lon, p_lat, d["polys"])]
+    assert prot_owners == ["보호A동"], f"protect_points regression: expected ['보호A동'], got {prot_owners}"
+    unprot_s = gb._simplify_dongs_topology(
+        {"1168000000": [{"code": "1168065000", "name": "보호A동", "rings": [[tuple(p) for p in p_ring_a]]}, {"code": "1168066000", "name": "보호B동", "rings": [[tuple(p) for p in p_ring_b]]}]},
+        default_eps=0.00055,
+        min_ring_area=1e-6 * (1 + 1e-6),
+        protect_points=None,
+    )
+    unprot_owners = [d["name"] for d in unprot_s["1168000000"] if _pip_polys(p_lon, p_lat, d["polys"])]
+    assert unprot_owners == ["보호B동"], f"Shared-boundary fixture must exercise protect_points: got {unprot_owners}"
 
     # Rendered .toFixed(2) SVG quadratic Bezier distance check matching PRODUCTION smoothLineToD (raw float projection -> float midpoint -> .toFixed(2))!
     min_lon, min_lat, max_lon, max_lat = geo["meta"]["bounds_all"]

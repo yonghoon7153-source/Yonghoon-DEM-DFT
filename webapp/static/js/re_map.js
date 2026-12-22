@@ -1535,7 +1535,7 @@
     const allIds = (state.geo.highways || []).map((h) => h.id);
     const allBtn = hwBar.querySelector("[data-hw-all]");
     if (allBtn) {
-      const allActive = allIds.length > 0 && state.activeHighways.size >= allIds.length;
+      const allActive = allIds.length > 0 && allIds.every((id) => state.activeHighways.has(id));
       allBtn.classList.toggle("active", allActive);
       allBtn.removeAttribute("aria-pressed");
       allBtn.textContent = allActive ? "전체 끄기" : "전체 켜기";
@@ -1554,7 +1554,7 @@
     const allIds = (state.geo.subway_lines || []).map((l) => l.id);
     const allBtn = subBar.querySelector("[data-sub-all]");
     if (allBtn) {
-      const allActive = allIds.length > 0 && state.activeLines.size >= allIds.length;
+      const allActive = allIds.length > 0 && allIds.every((id) => state.activeLines.has(id));
       allBtn.classList.toggle("active", allActive);
       allBtn.removeAttribute("aria-pressed");
       allBtn.textContent = allActive ? "전체 끄기" : "전체 켜기";
@@ -1631,6 +1631,90 @@
     if (gLabels) updateProgressiveDetails();
   }
 
+  function ringHasProperSelfCrossing(ring) {
+    const m = ring.length - 1;
+    if (m < 4) return false;
+    const orient = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const eps = 1e-13;
+    for (let i = 0; i < m; i++) {
+      const a = ring[i], b = ring[i + 1];
+      const mnx1 = a[0] < b[0] ? a[0] : b[0], mxx1 = a[0] > b[0] ? a[0] : b[0];
+      const mny1 = a[1] < b[1] ? a[1] : b[1], mxy1 = a[1] > b[1] ? a[1] : b[1];
+      for (let j = i + 2; j < m; j++) {
+        if (i === 0 && j === m - 1) continue;
+        const c = ring[j], d = ring[j + 1];
+        if (mxx1 < (c[0] < d[0] ? c[0] : d[0]) || (c[0] > d[0] ? c[0] : d[0]) < mnx1) continue;
+        if (mxy1 < (c[1] < d[1] ? c[1] : d[1]) || (c[1] > d[1] ? c[1] : d[1]) < mny1) continue;
+        const o1 = orient(a, b, c), o2 = orient(a, b, d);
+        const o3 = orient(c, d, a), o4 = orient(c, d, b);
+        if (((o1 > eps && o2 < -eps) || (o1 < -eps && o2 > eps)) && ((o3 > eps && o4 < -eps) || (o3 < -eps && o4 > eps))) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  // R8-P1-01: 시작 정점 순환 회전 및 시계·반시계 권선 방향에 모두 불변인 정규화 링 서명!
+  function canonicalRingSignature(ring) {
+    const n = ring.length - 1;
+    if (n < 3) return "";
+    const pts = new Array(n);
+    for (let i = 0; i < n; i++) {
+      pts[i] = `${ring[i][0].toFixed(5)},${ring[i][1].toFixed(5)}`;
+    }
+    const minRotation = (arr) => {
+      const m = arr.length;
+      let bestStart = 0;
+      for (let i = 1; i < m; i++) {
+        for (let k = 0; k < m; k++) {
+          const a = arr[(bestStart + k) % m];
+          const b = arr[(i + k) % m];
+          if (a !== b) {
+            if (b < a) bestStart = i;
+            break;
+          }
+        }
+      }
+      const out = new Array(m);
+      for (let k = 0; k < m; k++) out[k] = arr[(bestStart + k) % m];
+      return out.join(";");
+    };
+    const fwd = minRotation(pts);
+    const rev = minRotation(pts.slice().reverse());
+    return fwd < rev ? fwd : rev;
+  }
+
+  function setGeoControlsDisabled(disabled) {
+    const flag = Boolean(disabled);
+    const sel = "#re-zoom-in, #re-zoom-out, #re-zoom-home, #re-pan-left, #re-pan-right, #re-pan-up, #re-pan-down, [data-re-scope], [data-re-layer], [data-re-preset], [data-re-mode], #re-highway-bar button, #re-subway-bar button";
+    document.querySelectorAll(sel).forEach((el) => {
+      el.disabled = flag;
+      if (flag) el.setAttribute("aria-disabled", "true");
+      else if (typeof el.removeAttribute === "function") el.removeAttribute("aria-disabled");
+    });
+  }
+
+  function teardownMountedMap(clearGeo) {
+    if (typeof state.mapCleanup === "function") {
+      try { state.mapCleanup(); } catch (_) {}
+      state.mapCleanup = null;
+    }
+    const mapSvg = document.getElementById("re-map-svg");
+    if (mapSvg) mapSvg.innerHTML = "";
+    gViewport = gWash = gRegions = gActiveRings = gFocusRings = ringSelected = ringHover = ringFocusHalo = ringFocus = seoulOuterCasing = gRegulation = gRivers = gRiverHalos = gRiverCores = gRiverLabels = gHighways = gHwCasings = gHwCores = gHwLabels = gSubway = gSubCasings = gSubCores = gSubMarks = gBridges = gLandmarks = gLabels = landClipPath = null;
+    const hwBar = document.getElementById("re-highway-bar");
+    if (hwBar) hwBar.innerHTML = "";
+    const subBar = document.getElementById("re-subway-bar");
+    if (subBar) subBar.innerHTML = "";
+    if (clearGeo) {
+      state.geo = null;
+      state.geoPromise = null;
+      state.proj = null;
+      state.regionSvgGeom = {};
+    }
+  }
+
   function isValidCapitalGeo(d, expectPrevGeo) {
     if (!d || typeof d !== "object" || Array.isArray(d)) return false;
     const isNum = (v) => typeof v === "number" && Number.isFinite(v);
@@ -1652,7 +1736,8 @@
     const ba = meta.bounds_all;
     const bs = meta.bounds_seoul;
     if (!isValidKrBbox(ba) || !isValidKrBbox(bs)) return false;
-    const BBOX_TOL = 0.005;
+    const BBOX_TOL = 0.0005;
+    const CENTROID_TOL = 1e-6;
     if (bs[0] < ba[0] - BBOX_TOL || bs[2] > ba[2] + BBOX_TOL || bs[1] < ba[1] - BBOX_TOL || bs[3] > ba[3] + BBOX_TOL) {
       return false;
     }
@@ -1698,10 +1783,10 @@
         return false;
       }
       if (
-        r.centroid[0] < r.bbox[0] - BBOX_TOL ||
-        r.centroid[0] > r.bbox[2] + BBOX_TOL ||
-        r.centroid[1] < r.bbox[1] - BBOX_TOL ||
-        r.centroid[1] > r.bbox[3] + BBOX_TOL
+        r.centroid[0] < r.bbox[0] - CENTROID_TOL ||
+        r.centroid[0] > r.bbox[2] + CENTROID_TOL ||
+        r.centroid[1] < r.bbox[1] - CENTROID_TOL ||
+        r.centroid[1] > r.bbox[3] + CENTROID_TOL
       ) {
         return false;
       }
@@ -1715,7 +1800,6 @@
         const x0 = ring[0][0], y0 = ring[0][1];
         if (x0 !== ring[ring.length - 1][0] || y0 !== ring[ring.length - 1][1]) return false;
         let area2 = 0;
-        const ptSigs = [];
         for (let pi = 0; pi < ring.length; pi++) {
           const pt = ring[pi];
           if (!isKrPt(pt)) return false;
@@ -1723,14 +1807,16 @@
           if (pt[0] > pMaxLon) pMaxLon = pt[0];
           if (pt[1] < pMinLat) pMinLat = pt[1];
           if (pt[1] > pMaxLat) pMaxLat = pt[1];
-          ptSigs.push(`${pt[0].toFixed(5)},${pt[1].toFixed(5)}`);
           const nxt = ring[(pi + 1) % ring.length];
           if (isPt(nxt)) {
             area2 += (pt[0] - x0) * (nxt[1] - y0) - (nxt[0] - x0) * (pt[1] - y0);
           }
         }
         if (Math.abs(area2) * 0.5 <= 1e-6) return false;
-        ringSigs.push(ptSigs.join(";"));
+        if (ringHasProperSelfCrossing(ring)) return false;
+        const cSig = canonicalRingSignature(ring);
+        if (!cSig) return false;
+        ringSigs.push(cSig);
       }
       if (
         Math.abs(r.bbox[0] - pMinLon) > BBOX_TOL ||
@@ -1760,9 +1846,12 @@
     }
     if (d.rivers !== undefined) {
       if (!Array.isArray(d.rivers)) return false;
+      const seenRiverIds = new Set();
       for (let i = 0; i < d.rivers.length; i++) {
         const rv = d.rivers[i];
         if (!rv || typeof rv !== "object" || typeof rv.id !== "string" || !rv.id.trim()) return false;
+        if (seenRiverIds.has(rv.id)) return false;
+        seenRiverIds.add(rv.id);
         if (!Array.isArray(rv.coords) || rv.coords.length < 2 || rv.coords.some((c) => !isKrPt(c))) return false;
       }
     }
@@ -1786,6 +1875,7 @@
           }
         }
         if (Math.abs(seamArea2) * 0.5 <= 1e-8) return false;
+        if (ringHasProperSelfCrossing(cs.poly)) return false;
       }
     }
     if (d.bridges !== undefined) {
@@ -1797,6 +1887,7 @@
     }
     if (d.highways !== undefined) {
       if (!Array.isArray(d.highways)) return false;
+      const seenHwIds = new Set();
       for (let i = 0; i < d.highways.length; i++) {
         const hw = d.highways[i];
         if (
@@ -1813,11 +1904,14 @@
         ) {
           return false;
         }
+        if (seenHwIds.has(hw.id)) return false;
+        seenHwIds.add(hw.id);
         if (!Array.isArray(hw.coords) || hw.coords.length < 2 || hw.coords.some((c) => !isKrPt(c))) return false;
       }
     }
     if (d.subway_lines !== undefined) {
       if (!Array.isArray(d.subway_lines)) return false;
+      const seenSubIds = new Set();
       for (let i = 0; i < d.subway_lines.length; i++) {
         const ln = d.subway_lines[i];
         if (
@@ -1832,6 +1926,8 @@
         ) {
           return false;
         }
+        if (seenSubIds.has(ln.id)) return false;
+        seenSubIds.add(ln.id);
         if (!Array.isArray(ln.stations) || ln.stations.length < 2) return false;
         for (let si = 0; si < ln.stations.length; si++) {
           const st = ln.stations[si];
@@ -1869,6 +1965,7 @@
     const savedTy = state.ty;
     const savedHwInit = state.activeHighwaysInitialized;
     const savedHwSet = new Set(state.activeHighways);
+    const savedSubSet = new Set(state.activeLines);
     const ae = typeof document !== "undefined" ? document.activeElement : null;
     const savedFocusKb = ae && gRegions.contains && gRegions.contains(ae) && typeof ae.getAttribute === "function"
       ? ae.getAttribute("data-kb")
@@ -1913,26 +2010,29 @@
       renderMap();
       renderTransportControlBars();
       restoreViewAndFocus();
+      setGeoControlsDisabled(false);
       return true;
     } catch (_) {
-      // P1-01A: 새 지리 렌더링 실패 시 부분 등록 리스너 완전 정리 후 이전 정상 지리·SVG·리스너·카메라·포커스 원자적 롤백!
+      // R8-P1-02: renderMap·교통칩바·뷰복원 전체를 단일 트랜잭션으로 정리 후 이전 지리로 원자적 롤백!
+      teardownMountedMap(false);
       let rolledBack = false;
       state.activeHighwaysInitialized = savedHwInit;
       state.activeHighways = savedHwSet;
+      state.activeLines = savedSubSet;
       if (isValidCapitalGeo(prevGeo)) {
         state.geo = prevGeo;
         try {
           renderMap();
           renderTransportControlBars();
           restoreViewAndFocus();
+          setGeoControlsDisabled(false);
           rolledBack = true;
         } catch (__) {
           rolledBack = false;
         }
       }
       if (!rolledBack) {
-        state.geo = null;
-        state.geoPromise = null;
+        teardownMountedMap(true);
         showMapLoadErrorUi();
       }
       return false;
@@ -2307,29 +2407,6 @@
     const regBbox = geoRegion && Array.isArray(geoRegion.bbox) && geoRegion.bbox.length >= 4 ? geoRegion.bbox : null;
     const bbPad = 0.045;
     const q1e5 = (v) => Math.floor(v * 100000 + 0.5);
-    const ringHasProperSelfCrossing = (ring) => {
-      const m = ring.length - 1;
-      if (m < 4) return false;
-      const orient = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-      const eps = 1e-13;
-      for (let i = 0; i < m; i++) {
-        const a = ring[i], b = ring[i + 1];
-        const mnx1 = a[0] < b[0] ? a[0] : b[0], mxx1 = a[0] > b[0] ? a[0] : b[0];
-        const mny1 = a[1] < b[1] ? a[1] : b[1], mxy1 = a[1] > b[1] ? a[1] : b[1];
-        for (let j = i + 2; j < m; j++) {
-          if (i === 0 && j === m - 1) continue;
-          const c = ring[j], d = ring[j + 1];
-          if (mxx1 < (c[0] < d[0] ? c[0] : d[0]) || (c[0] > d[0] ? c[0] : d[0]) < mnx1) continue;
-          if (mxy1 < (c[1] < d[1] ? c[1] : d[1]) || (c[1] > d[1] ? c[1] : d[1]) < mny1) continue;
-          const o1 = orient(a, b, c), o2 = orient(a, b, d);
-          const o3 = orient(c, d, a), o4 = orient(c, d, b);
-          if (((o1 > eps && o2 < -eps) || (o1 < -eps && o2 > eps)) && ((o3 > eps && o4 < -eps) || (o3 < -eps && o4 > eps))) {
-            return true;
-          }
-        }
-      }
-      return false;
-    };
 
     for (let i = 0; i < arr.length; i++) {
       const dp = arr[i];
@@ -4539,6 +4616,22 @@
       zStack.appendChild(btnReset);
       ctrlRow.appendChild(zStack);
 
+      const mmCleanups = [];
+      const addMmClean = (fn) => mmCleanups.push(fn);
+      const onMmManaged = (target, type, fn, opts) => {
+        if (!target || typeof target.addEventListener !== "function") return;
+        addMmClean(() => {
+          try { target.removeEventListener(type, fn, opts); } catch (_) {}
+        });
+        target.addEventListener(type, fn, opts);
+      };
+      if (state) {
+        state.mmCleanup = () => {
+          while (mmCleanups.length) {
+            try { mmCleanups.pop()(); } catch (_) {}
+          }
+        };
+      }
       const onMmKeyDown = (ev) => {
         if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
         const t = ev.target;
@@ -4558,7 +4651,6 @@
           setMmStatus(defaultStatusLabel);
         }
       };
-      container.addEventListener("keydown", onMmKeyDown);
 
       // P1-02: 크게 보기 전환 시 viewBox 높이(248 <-> 380)와 컨테이너 크기 모두 확장해 실제 지도 영역 확대!
       const expBtn = document.createElement("button");
@@ -4580,7 +4672,7 @@
       toolbar.appendChild(ctrlRow);
       container.appendChild(toolbar);
 
-      // P2-06: 1손가락/마우스 드래그 이동 + 2손가락 핀치 줌 + 핀치 종료 시 남은 손가락 연속 패닝 + 타이머 정리
+      // P2-06 + R8-P2-02: 미니맵 리스너·ResizeObserver 정리 소유권을 최초 등록 전에 확보하고 초기화 예외 시 즉시 완전 회수!
       const ptrs = new Map();
       let dragging = false, activePid = null, moved = false, startPt = [0, 0], stx = 0, sty = 0;
       let pDist = 0, pK = 1, pMid = [0, 0], pTx = 0, pTy = 0;
@@ -4668,43 +4760,48 @@
       };
 
       const onFontOrResize = () => renderDynamicLabelsAndZoom();
-      let ro = null;
-      if (typeof ResizeObserver === "function") {
-        ro = new ResizeObserver(onFontOrResize);
-        ro.observe(container);
-      }
-
-      svg.addEventListener("pointerdown", onDown);
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-      window.addEventListener("pointercancel", onUp);
-      window.addEventListener("krx:fontchange", onFontOrResize);
-      window.addEventListener("resize", onFontOrResize);
-
-      svg.addEventListener("dblclick", (ev) => {
+      const onMmDblClick = (ev) => {
         if (ev.target && ev.target.closest && ev.target.closest('[role="button"]')) return;
         const [cx, cy] = mmClientToSvg(ev.clientX, ev.clientY);
         zoomAt(mmK >= 4.5 ? 1 / mmK : 1.5, cx, cy);
-      });
-
-      svg.addEventListener("wheel", (ev) => {
+      };
+      const onMmWheel = (ev) => {
         if (!ev.ctrlKey && !ev.metaKey) return;
         ev.preventDefault();
         const [cx, cy] = mmClientToSvg(ev.clientX, ev.clientY);
         zoomAt(ev.deltaY < 0 ? 1.22 : 1 / 1.22, cx, cy);
-      }, { passive: false });
+      };
 
-      if (state) {
-        state.mmCleanup = () => {
-          if (dragResetTimer) clearTimeout(dragResetTimer);
-          container.removeEventListener("keydown", onMmKeyDown);
-          window.removeEventListener("pointermove", onMove);
-          window.removeEventListener("pointerup", onUp);
-          window.removeEventListener("pointercancel", onUp);
-          window.removeEventListener("krx:fontchange", onFontOrResize);
-          window.removeEventListener("resize", onFontOrResize);
-          if (ro) ro.disconnect();
-        };
+      try {
+        addMmClean(() => {
+          if (dragResetTimer) {
+            clearTimeout(dragResetTimer);
+            dragResetTimer = null;
+          }
+        });
+        onMmManaged(container, "keydown", onMmKeyDown);
+        if (typeof ResizeObserver === "function") {
+          const ro = new ResizeObserver(onFontOrResize);
+          addMmClean(() => {
+            try { ro.disconnect(); } catch (_) {}
+          });
+          ro.observe(container);
+        }
+        onMmManaged(svg, "pointerdown", onDown);
+        onMmManaged(window, "pointermove", onMove);
+        onMmManaged(window, "pointerup", onUp);
+        onMmManaged(window, "pointercancel", onUp);
+        onMmManaged(window, "krx:fontchange", onFontOrResize);
+        onMmManaged(window, "resize", onFontOrResize);
+        onMmManaged(svg, "dblclick", onMmDblClick);
+        onMmManaged(svg, "wheel", onMmWheel, { passive: false });
+      } catch (mmErr) {
+        if (state && typeof state.mmCleanup === "function") {
+          try { state.mmCleanup(); } catch (_) {}
+          state.mmCleanup = null;
+        }
+        if (state) state.mmView = null;
+        throw mmErr;
       }
     }
   }
@@ -5571,13 +5668,21 @@
     state.regionSvgGeom = {};
     const proj = state.proj;
 
+    // R8-P2-01: 일시적 레이어 생략 시 사용자 선택 의도 보존, 비어있지 않은 최신 노선 ID 집합으로만 잔여 구ID 정리!
     const hwList = Array.isArray(state.geo.highways) ? state.geo.highways : [];
-    if (!state.activeHighwaysInitialized && hwList.length > 0) {
-      state.activeHighways = new Set(hwList.map((h) => h.id));
-      state.activeHighwaysInitialized = true;
-    } else if (state.activeHighwaysInitialized) {
-      const validHwIds = new Set(hwList.map((h) => h.id));
-      state.activeHighways = new Set(Array.from(state.activeHighways).filter((id) => validHwIds.has(id)));
+    if (hwList.length > 0) {
+      if (!state.activeHighwaysInitialized) {
+        state.activeHighways = new Set(hwList.map((h) => h.id));
+        state.activeHighwaysInitialized = true;
+      } else {
+        const validHwIds = new Set(hwList.map((h) => h.id));
+        state.activeHighways = new Set(Array.from(state.activeHighways).filter((id) => validHwIds.has(id)));
+      }
+    }
+    const subList = Array.isArray(state.geo.subway_lines) ? state.geo.subway_lines : [];
+    if (subList.length > 0) {
+      const validSubIds = new Set(subList.map((l) => l.id));
+      state.activeLines = new Set(Array.from(state.activeLines).filter((id) => validSubIds.has(id)));
     }
 
     const defs = svgEl("defs");
@@ -6360,89 +6465,104 @@
       onManaged(mqDark, "change", onMqDarkChange);
     }
     } catch (renderErr) {
-      if (typeof state.mapCleanup === "function") {
-        try { state.mapCleanup(); } catch (_) {}
-        state.mapCleanup = null;
-      }
-      svg.innerHTML = "";
-      gRegions = null;
+      teardownMountedMap(false);
       throw renderErr;
     }
   }
 
   function renderTransportControlBars() {
     if (!state.geo) return;
-    // R7-P2-02: 초기 마운트뿐 아니라 지리 데이터 교체·재조회 시에도 고속도로·지하철 칩 바를 최신 geo와 완전 동기화!
+    // R7-P2-02 + R8-P1-02 + R8-P2-01: 교통 칩 바 구축 중 예외 발생 시 부분 등록 바를 즉시 정리·전파해 상위 트랜잭션이 원자적 롤백/복구하도록 보장!
     const hwBar = document.getElementById("re-highway-bar");
-    if (hwBar) {
-      hwBar.innerHTML =
-        '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">고속도로 선택:</span>' +
-        '<button type="button" class="re-line-chip active" data-hw-all="1">전체 끄기</button>' +
-        (state.geo.highways || [])
-          .map((h) => {
-            const act = state.activeHighways.has(h.id);
-            return `<button type="button" class="re-line-chip${act ? " active" : ""}" data-hw-chip="${esc(h.id)}"><span class="re-line-swatch" style="background:${esc(h.color)}"></span>${esc(h.short)}</button>`;
-          })
-          .join("");
-      hwBar.querySelectorAll("[data-hw-chip]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const hid = btn.getAttribute("data-hw-chip");
-          if (state.activeHighways.has(hid)) state.activeHighways.delete(hid);
-          else state.activeHighways.add(hid);
-          syncHighwayButtonsUi();
-          updateProgressiveDetails();
-        });
-      });
-      const allHwBtn = hwBar.querySelector("[data-hw-all]");
-      if (allHwBtn) {
-        allHwBtn.addEventListener("click", () => {
-          const allIds = (state.geo.highways || []).map((h) => h.id);
-          const turnOn = state.activeHighways.size < allIds.length;
-          state.activeHighways = new Set(turnOn ? allIds : []);
-          syncHighwayButtonsUi();
-          updateProgressiveDetails();
-        });
-      }
-      syncHighwayButtonsUi();
-    }
-
     const subBar = document.getElementById("re-subway-bar");
-    if (subBar) {
-      subBar.innerHTML =
-        '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">지하철·GTX 선택:</span>' +
-        '<button type="button" class="re-line-chip active" data-sub-all="1">전체 켜기</button>' +
-        (state.geo.subway_lines || [])
-          .map((l) => {
-            const act = state.activeLines.has(l.id);
-            return `<button type="button" class="re-line-chip${act ? " active" : ""}" data-sub-line="${esc(l.id)}"><span class="re-line-swatch" style="background:${esc(l.color)}"></span>${esc(l.name)}</button>`;
-          })
-          .join("");
-      subBar.querySelectorAll("[data-sub-line]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const lid = btn.getAttribute("data-sub-line");
-          if (state.activeLines.has(lid)) state.activeLines.delete(lid);
-          else state.activeLines.add(lid);
-          syncSubwayButtonsUi();
-          updateProgressiveDetails();
+    try {
+      if (hwBar) {
+        hwBar.innerHTML =
+          '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">고속도로 선택:</span>' +
+          '<button type="button" class="re-line-chip active" data-hw-all="1">전체 끄기</button>' +
+          (state.geo.highways || [])
+            .map((h) => {
+              const act = state.activeHighways.has(h.id);
+              return `<button type="button" class="re-line-chip${act ? " active" : ""}" data-hw-chip="${esc(h.id)}"><span class="re-line-swatch" style="background:${esc(h.color)}"></span>${esc(h.short)}</button>`;
+            })
+            .join("");
+        hwBar.querySelectorAll("[data-hw-chip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!state.geo || !gRegions) return;
+            const hid = btn.getAttribute("data-hw-chip");
+            if (state.activeHighways.has(hid)) state.activeHighways.delete(hid);
+            else state.activeHighways.add(hid);
+            syncHighwayButtonsUi();
+            updateProgressiveDetails();
+          });
         });
-      });
-      const allBtn = subBar.querySelector("[data-sub-all]");
-      if (allBtn) {
-        allBtn.addEventListener("click", () => {
-          const allIds = (state.geo.subway_lines || []).map((l) => l.id);
-          const turnOn = state.activeLines.size < allIds.length;
-          state.activeLines = new Set(turnOn ? allIds : []);
-          syncSubwayButtonsUi();
-          updateProgressiveDetails();
-        });
+        const allHwBtn = hwBar.querySelector("[data-hw-all]");
+        if (allHwBtn) {
+          allHwBtn.addEventListener("click", () => {
+            if (!state.geo || !gRegions) return;
+            const allIds = (state.geo.highways || []).map((h) => h.id);
+            const allActive = allIds.length > 0 && allIds.every((id) => state.activeHighways.has(id));
+            state.activeHighways = new Set(allActive ? [] : allIds);
+            syncHighwayButtonsUi();
+            updateProgressiveDetails();
+          });
+        }
+        syncHighwayButtonsUi();
       }
-      syncSubwayButtonsUi();
+
+      if (subBar) {
+        subBar.innerHTML =
+          '<span class="muted" style="font-size:11.5px;font-weight:680;margin-right:4px;">지하철·GTX 선택:</span>' +
+          '<button type="button" class="re-line-chip active" data-sub-all="1">전체 켜기</button>' +
+          (state.geo.subway_lines || [])
+            .map((l) => {
+              const act = state.activeLines.has(l.id);
+              return `<button type="button" class="re-line-chip${act ? " active" : ""}" data-sub-line="${esc(l.id)}"><span class="re-line-swatch" style="background:${esc(l.color)}"></span>${esc(l.name)}</button>`;
+            })
+            .join("");
+        subBar.querySelectorAll("[data-sub-line]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!state.geo || !gRegions) return;
+            const lid = btn.getAttribute("data-sub-line");
+            if (state.activeLines.has(lid)) state.activeLines.delete(lid);
+            else state.activeLines.add(lid);
+            syncSubwayButtonsUi();
+            updateProgressiveDetails();
+          });
+        });
+        const allBtn = subBar.querySelector("[data-sub-all]");
+        if (allBtn) {
+          allBtn.addEventListener("click", () => {
+            if (!state.geo || !gRegions) return;
+            const allIds = (state.geo.subway_lines || []).map((l) => l.id);
+            const allActive = allIds.length > 0 && allIds.every((id) => state.activeLines.has(id));
+            state.activeLines = new Set(allActive ? [] : allIds);
+            syncSubwayButtonsUi();
+            updateProgressiveDetails();
+          });
+        }
+        syncSubwayButtonsUi();
+      }
+    } catch (barErr) {
+      if (hwBar) hwBar.innerHTML = "";
+      if (subBar) subBar.innerHTML = "";
+      throw barErr;
     }
   }
 
   function wireControls() {
+    const ctrlCleanups = [];
+    const onCtrl = (target, type, fn, opts) => {
+      if (!target || typeof target.addEventListener !== "function") return;
+      ctrlCleanups.push(() => {
+        try { target.removeEventListener(type, fn, opts); } catch (_) {}
+      });
+      target.addEventListener(type, fn, opts);
+    };
+    try {
     document.querySelectorAll("[data-re-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      onCtrl(btn, "click", () => {
+        if (!state.geo || !gRegions) return;
         state.colorMode = btn.getAttribute("data-re-mode") || "wow";
         document.querySelectorAll("[data-re-mode]").forEach((b) => {
           const act = b === btn;
@@ -6455,7 +6575,8 @@
 
     // 서울·경기 영역 분리 스코프 전환 (nihonchizu 도쿄23구 분리 감성 + 프리셋 버튼 자동 동기화!)
     document.querySelectorAll("[data-re-scope]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      onCtrl(btn, "click", () => {
+        if (!state.geo || !gRegions) return;
         const presets = getMapPresets();
         const sc = btn.getAttribute("data-re-scope") || "both";
         state.layers.seoul = sc === "both" || sc === "seoul";
@@ -6470,7 +6591,8 @@
 
     // 우측 플로팅 레이어 개별 ON/OFF (서울/경기/한강/대교/고속도로/지하철/랜드마크/규제지역)
     document.querySelectorAll("[data-re-layer]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      onCtrl(btn, "click", () => {
+        if (!state.geo || !gRegions) return;
         const key = btn.getAttribute("data-re-layer");
         if (!key || !(key in state.layers)) return;
         // 서울·경기 둘 다 끄면 빈 지도가 되므로 최소 1개 유지 (반대편 자동 ON)
@@ -6506,16 +6628,15 @@
     const layerToggleBtn = document.getElementById("re-layers-toggle");
     const layerStack = document.getElementById("re-layers-stack");
     if (layerToggleBtn && layerStack) {
-      layerToggleBtn.addEventListener("click", () => {
+      onCtrl(layerToggleBtn, "click", () => {
         const open = layerStack.classList.toggle("is-open");
         layerToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
       });
     }
 
-    renderTransportControlBars();
-
     document.querySelectorAll("[data-re-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      onCtrl(btn, "click", () => {
+        if (!state.geo || !gRegions) return;
         const presets = getMapPresets();
         const key = btn.getAttribute("data-re-preset");
         document.querySelectorAll("[data-re-preset]").forEach((b) => b.classList.toggle("active", b === btn));
@@ -6539,13 +6660,13 @@
     const pRight = document.getElementById("re-pan-right");
     const pUp = document.getElementById("re-pan-up");
     const pDown = document.getElementById("re-pan-down");
-    if (pLeft) pLeft.addEventListener("click", () => panMap(42, 0));
-    if (pRight) pRight.addEventListener("click", () => panMap(-42, 0));
-    if (pUp) pUp.addEventListener("click", () => panMap(0, 42));
-    if (pDown) pDown.addEventListener("click", () => panMap(0, -42));
-    if (zIn) zIn.addEventListener("click", () => zoomBy(1.32));
-    if (zOut) zOut.addEventListener("click", () => zoomBy(1 / 1.32));
-    if (zHome) zHome.addEventListener("click", resetMapView);
+    if (pLeft) onCtrl(pLeft, "click", () => { if (state.geo && gRegions) panMap(42, 0); });
+    if (pRight) onCtrl(pRight, "click", () => { if (state.geo && gRegions) panMap(-42, 0); });
+    if (pUp) onCtrl(pUp, "click", () => { if (state.geo && gRegions) panMap(0, 42); });
+    if (pDown) onCtrl(pDown, "click", () => { if (state.geo && gRegions) panMap(0, -42); });
+    if (zIn) onCtrl(zIn, "click", () => { if (state.geo && gRegions) zoomBy(1.32); });
+    if (zOut) onCtrl(zOut, "click", () => { if (state.geo && gRegions) zoomBy(1 / 1.32); });
+    if (zHome) onCtrl(zHome, "click", () => { if (state.geo && gRegions) resetMapView(); });
 
     // P1-06 + P1-07 + P1-08: WAI-ARIA 검색 콤보박스 (정확 일치 우선 랭킹 + 한글 IME 방어 + 단일 상태 초기화)
     const searchInput = document.getElementById("re-map-search");
@@ -6579,14 +6700,15 @@
         syncClearBtn();
         if (h.kb) {
           state.selectedStationName = null;
-          const gr = state.geo.regions.find((x) => x.kb_code === h.kb);
-          if (gr) {
+          const gr = state.geo && Array.isArray(state.geo.regions) ? state.geo.regions.find((x) => x.kb_code === h.kb) : null;
+          if (gr && gRegions && state.proj) {
             if (gr.sido === "서울" && !state.layers.seoul) { state.layers.seoul = true; rebuildLandClip(); syncScopeButtonsUi(); }
             if (gr.sido !== "서울" && !state.layers.gg) { state.layers.gg = true; rebuildLandClip(); syncScopeButtonsUi(); }
             fitBounds(gr.bbox, 0.48);
           }
           openRegionDrawer(h.kb, h.dong, h.complex, searchInput);
         } else if (h.lon && h.lat) {
+          if (!state.geo || !gRegions || !state.proj) return;
           state.selectedStationName = h.rawName || String(h.label || "").replace(/역$/, "");
           state.layers.subway = true;
           const lids = Array.isArray(h.lineIds) && h.lineIds.length ? h.lineIds : (h.lineId ? [h.lineId] : []);
@@ -6680,8 +6802,8 @@
         });
       };
 
-      searchInput.addEventListener("input", renderHits);
-      searchInput.addEventListener("keydown", (ev) => {
+      onCtrl(searchInput, "input", renderHits);
+      onCtrl(searchInput, "keydown", (ev) => {
         // P1-07: 한글 등 IME 조합 중에는 Enter·방향키·Escape가 검색 동작을 가로채지 않도록 방어!
         if (ev.isComposing || ev.keyCode === 229) return;
         if (ev.key === "ArrowDown") {
@@ -6715,7 +6837,7 @@
       });
 
       if (searchWrap) {
-        searchWrap.addEventListener("keydown", (ev) => {
+        onCtrl(searchWrap, "keydown", (ev) => {
           if (ev.isComposing || ev.keyCode === 229) return;
           if (ev.key === "Escape" && ev.target !== searchInput && !searchResults.hidden) {
             ev.preventDefault();
@@ -6723,7 +6845,7 @@
             searchInput.focus();
           }
         });
-        searchWrap.addEventListener("focusout", (ev) => {
+        onCtrl(searchWrap, "focusout", (ev) => {
           if (!ev.relatedTarget || !searchWrap.contains(ev.relatedTarget)) {
             closeResults(false);
           }
@@ -6731,7 +6853,7 @@
       }
 
       if (searchClear) {
-        searchClear.addEventListener("click", () => {
+        onCtrl(searchClear, "click", () => {
           searchInput.value = "";
           closeResults(true);
           syncClearBtn();
@@ -6739,7 +6861,7 @@
         });
       }
 
-      document.addEventListener("click", (ev) => {
+      onCtrl(document, "click", (ev) => {
         if (!searchResults.contains(ev.target) && ev.target !== searchInput && ev.target !== searchClear) {
           closeResults(false);
         }
@@ -6748,12 +6870,19 @@
 
     const veil = document.getElementById("re-drawer-veil");
     if (veil && !state.drawerVeilWired) {
-      veil.addEventListener("click", closeRegionDrawer);
+      onCtrl(veil, "click", closeRegionDrawer);
       state.drawerVeilWired = true;
+    }
+    } catch (ctrlErr) {
+      while (ctrlCleanups.length) {
+        try { ctrlCleanups.pop()(); } catch (_) {}
+      }
+      throw ctrlErr;
     }
   }
 
   function showMapLoadErrorUi() {
+    setGeoControlsDisabled(true);
     const stage = document.getElementById("re-map-stage");
     if (stage && !document.getElementById("re-map-load-error")) {
       const box = document.createElement("div");
@@ -6798,19 +6927,19 @@
     if (!gRegions) {
       try {
         renderMap();
+        renderTransportControlBars();
         if (!state.controlsWired) {
           wireControls();
           state.controlsWired = true;
-        } else {
-          renderTransportControlBars();
         }
+        setGeoControlsDisabled(false);
       } catch (_) {
-        state.geo = null;
-        state.geoPromise = null;
+        teardownMountedMap(true);
         showMapLoadErrorUi();
         return;
       }
     } else {
+      setGeoControlsDisabled(false);
       rebuildRegulationLayer();
       repaintChoropleth();
     }
