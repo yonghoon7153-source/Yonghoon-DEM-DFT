@@ -1,0 +1,3 @@
+tool sha256 19029f336ef8e63f
+workers 1: --run rc 0 · summary written True · receipts 8/9 · R4 TECH_RESOURCE RERUN_ONCE · verdict 3B0_R3_TECH_HOLD
+workers 3: --run rc 0 · summary written True · receipts 8/9 · R4 TECH_RESOURCE RERUN_ONCE · verdict 3B0_R3_TECH_HOLD

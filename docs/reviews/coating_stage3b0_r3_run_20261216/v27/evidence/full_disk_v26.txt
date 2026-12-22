@@ -1,0 +1,25 @@
+tool sha256 cd40cfbb2a60b910 · RUN_RECORD_SCHEMA coating_stage3b0_r3_run_record_v1
+== the disk is filled while the arm runs
+   worker stopped by an exception · free bytes now 0
+   files: ['<R4>/attempt_1/.arm_receipt.json.3524.tmp 0 B', '<R4>/attempt_1/run_record.json 626 B']
+   no accounting state: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   COMPLETED: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   TIMEOUT: class TECH_RESOURCE · cause STARTED · next RERUN_ONCE · rerun True · ['ACCOUNTING:TIMEOUT']
+== the disk is filled while the arm runs, only 8 KB held back
+   worker stopped by an exception · free bytes now 0
+   files: ['<R4>/attempt_1/.arm_receipt.json.3529.tmp 0 B', '<R4>/attempt_1/run_record.json 626 B']
+   no accounting state: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   COMPLETED: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   TIMEOUT: class TECH_RESOURCE · cause STARTED · next RERUN_ONCE · rerun True · ['ACCOUNTING:TIMEOUT']
+== the disk is filled while the arm runs, nothing held back (as if the space given back were taken by another writer)
+   worker stopped by an exception · free bytes now 0
+   files: ['<R4>/attempt_1/.arm_receipt.json.3532.tmp 0 B', '<R4>/attempt_1/run_record.json 626 B']
+   no accounting state: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   COMPLETED: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   TIMEOUT: class TECH_RESOURCE · cause STARTED · next RERUN_ONCE · rerun True · ['ACCOUNTING:TIMEOUT']
+== the disk is full before the start
+   worker stopped by an exception · free bytes now 0
+   files: ['<R4>/attempt_1/.run_record.json.3535.tmp 0 B']
+   no accounting state: class TECH_TOOL · cause None · next CLOSED_TECH_HOLD · rerun False · ['ATTEMPT_PIN_UNKNOWN', 'NO_RECEIPT_NO_RUN_RECORD']
+   COMPLETED: class TECH_TOOL · cause None · next CLOSED_TECH_HOLD · rerun False · ['ATTEMPT_PIN_UNKNOWN', 'NO_RECEIPT_NO_RUN_RECORD']
+   TIMEOUT: class TECH_TOOL · cause None · next CLOSED_TECH_HOLD · rerun False · ['ATTEMPT_PIN_UNKNOWN', 'NO_RECEIPT_NO_RUN_RECORD']

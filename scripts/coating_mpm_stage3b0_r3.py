@@ -28,6 +28,13 @@ receipt, a repeat FAIL only on complete evidence, attempts / pins / environments
 environment change judged by the new runs), the probe bound to the launch's own values, failed accounting never
 recorded, bundles verified after packing, confirmed-cause cells reported as 'not computable'.  Registration text,
 thresholds, definitions, arms, seeds, dt, steps and the priority order are unchanged.
+
+Tool v2.7 (12-22, two-window verdicts COAT3B0R3-TOOL-V26-1221, ledger R3V6C-* / R3V6A-*, comparison table
+docs/reviews/rebuttal_compare_coat3b0r3v26_20261222.md): the worker notes the sha256 of an attempt's records before they
+land (AttemptWriter, section 5b) and every path compares the files with it - a record changed after it was written is
+TECH-tool; an interruption of the writing is not.  One rule for a run in a new pin before and after the work, P_dwell's
+window by phase step, a summary verified with its types and its tool.  Reading rules added while no registered run
+exists: docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md.
 """
 from __future__ import annotations
 
@@ -48,11 +55,13 @@ import ast
 import calendar
 import concurrent.futures
 import contextlib
+import errno
 import gzip
 import hashlib
 import inspect
 import io
 import json
+import keyword
 import math
 import platform
 import re
@@ -102,7 +111,7 @@ CORE_FILE_REL = "scripts/coating_mpm_stage3b.py"
 R2_FILE_REL = "scripts/coating_mpm_stage3b_r2.py"
 GEOM_S404_REL = "docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json"
 RECEIPT_SCHEMA = "coating_stage3b0_r3_arm_receipt_v2"
-RUN_RECORD_SCHEMA = "coating_stage3b0_r3_run_record_v1"
+RUN_RECORD_SCHEMA = "coating_stage3b0_r3_run_record_v2"   # v2.7: + earlier_job_states
 SUMMARY_SCHEMA = "coating_stage3b0_r3_summary_v2"
 PROBE_SCHEMA = "coating_stage3b0_r3_probe_v1"
 ARM_PREFIX = "S3B0R3_"
@@ -111,7 +120,15 @@ RUN_RECORD_NAME = "run_record.json"
 SUMMARY_NAME = "r3_summary.json"
 PROBE_NAME = "r3_probe.json"
 ACCOUNTING_NAME = "job_accounting.txt"
+ACCOUNTING_HISTORY_NAME = "job_accounting_history.txt"   # v2.7 (R3V6C-P107): what later status rounds replaced (never read)
 ATTEMPT_DIR_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})\Z")   # v2.1 (R3PA-P301): \Z, not $ (no final line break)
+# v2.7 (section 5b): the write-time hashes of an attempt's two records, in <arm>/attempt_<n>.record_hashes.json
+RECORD_HASHES_HEAD = {"schema": "coating_stage3b0_r3_record_hashes_v1", "label": cm.LABEL, "physics_result": False}
+RECORD_HASHES_SUFFIX = ".record_hashes.json"
+ATTEMPT_HASHES_RE = re.compile(r"^attempt_([1-9][0-9]{0,2})\.record_hashes\.json\Z")
+BOUND_RECORDS = (RECEIPT_NAME, RUN_RECORD_NAME)
+WRITE_RESERVE_BYTES = 262144   # disk space held while an arm runs, given back before its records are written (a receipt of
+#                                C-0's size is about 60 kB)
 
 POSTHOC_NOTE = (
     "r2 · 진단 결과를 본 뒤의 설계 결정 (사후 개정) · v2.3 → r2 → r3 · "
@@ -162,8 +179,9 @@ CORE_FUNC_NAME = "_run_multifield_7disk_core"
 CORE_BLADE_LINE = 1364
 COMPLETE_STATUSES = ("COMPLETE", "COMPLETE_ALL_EXITED")
 EARLY_EXIT_STATUSES = ("DOMAIN_EXIT_PINCH", "DOMAIN_EXIT_DWELL")
-RUN_CAUSES = ("STARTED", "NORMAL", "TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CANCEL", "EXCEPTION")
-RESOURCE_CAUSES = ("TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CANCEL")
+# v2.7: STORAGE = the arm ended but the file system refused its receipt (disk full, quota, input / output error)
+RUN_CAUSES = ("STARTED", "NORMAL", "TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CANCEL", "EXCEPTION", "STORAGE")
+RESOURCE_CAUSES = ("TIME_LIMIT", "SIGNAL", "MEMORY", "NODE", "CANCEL", "STORAGE")
 ACCOUNTING_RESOURCE_STATES = ("TIMEOUT", "CANCELLED", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED", "BOOT_FAIL", "DEADLINE")
 NEUTRAL_MTIME = calendar.timegm((2026, 12, 16, 0, 0, 0))
 # v2 constants (R3T-P1xx): attempt folder range for --run, the probe steps the launch rule is fixed at, record forms.
@@ -176,7 +194,7 @@ COUNTER_CAP = 10 ** 12
 ENV_KEY_FIELDS = ("python_version", "numpy_version", "blas_name", "blas_version", "blas_core", "cpu_model")
 SOFTWARE_KEY_FIELDS = ("python_version", "numpy_version", "blas_name", "blas_version")
 RUN_RECORD_KEYS = ("schema", "label", "physics_result", "arm_id", "attempt", "input_pin", "cause", "exception", "env_key",
-                   "job_id", "env_change_reason")
+                   "job_id", "env_change_reason", "earlier_job_states")
 PINCH_DERIVED_LOADS = ("P_bar_W", "P_bar_W_half", "P_bar_W_double", "I_pinch")
 DWELL_DERIVED_FIELDS = ("P_dwell", "dwell_second_half_diag")
 # v2.1 (R3PA-P301): the four patterns end at \Z - "$" also matched before a final line break ("123\n")
@@ -565,16 +583,55 @@ def _sha256_file(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def _atomic_write_json(path: Path, obj: Any) -> None:
+def _json_bytes(obj: Any) -> bytes:
+    """The text form of every JSON file this tool writes."""
+    return (json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+
+
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    """The whole file or nothing under its name: the bytes go to a temporary file beside it, reach the storage (v2.7:
+    fsync - a delayed 'no space left' is reported here, not after the rename), then take the name."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
-    os.replace(tmp, path)
+    try:
+        with open(tmp, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            try:
+                os.fsync(fh.fileno())
+            except OSError as exc:
+                if exc.errno not in (errno.EINVAL, errno.ENOTSUP):   # a file system without fsync
+                    raise
+        os.replace(tmp, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            tmp.unlink()
+        raise
+
+
+def _atomic_write_json(path: Path, obj: Any) -> None:
+    _atomic_write_bytes(path, _json_bytes(obj))
 
 
 def _load_json_strict(path: Path) -> Any:
     return r2._load_json_strict(Path(path))
+
+
+def _loads_json_strict(data: bytes) -> Any:
+    """The same strict reading (no duplicate key, no NaN / Infinity) of bytes already read."""
+    return json.loads(data.decode("utf-8"), object_pairs_hook=r2._reject_dup_keys, parse_constant=r2._reject_nonfinite_json)
+
+
+def _bytes_or_none(path: Path) -> bytes | None:
+    """The file's bytes; None = no such file.  A file that is there but cannot be read gives no bytes: never the noted
+    ones (L342 '읽을 수 없음' = TECH-tool), and no traceback instead of a verdict."""
+    try:
+        return Path(path).read_bytes()
+    except (FileNotFoundError, NotADirectoryError, IsADirectoryError):
+        return None
+    except OSError:
+        return b""
 
 
 def _canon_sha(obj: Any) -> str:
@@ -1015,7 +1072,7 @@ class R3Observer:
         # v2.4 bundle 2 (R3FX-P301): the PINCH (dt, p) samples as one pair per call - a signal between the two list
         # appends above leaves one more dt than samples; the report reads only complete pairs
         self.pinch_pairs: list[tuple[Any, Any]] = []
-        self.dwell_ps: list[float] = []
+        self.dwell_ps: list[tuple[int, float]] = []   # v2.7 (R3V6C-P108): (phase step, p) - a lost sample moves no other
         self.sum_pos_blade = 0.0
         self.n_viol_b = 0
         self.viol_rows: list[dict[str, Any]] = []
@@ -1134,7 +1191,7 @@ class R3Observer:
             self.pinch_ps.append(p_bn)
             self.pinch_pairs.append((dt_ph, p_bn))
         elif name == "DWELL":
-            self.dwell_ps.append(p_bn)
+            self.dwell_ps.append((s_ph, p_bn))
             if s_ph == n_ph:
                 self._read_ke_from_core_frame()
         if self.e_scale_status == "NOT_READ":
@@ -1253,8 +1310,11 @@ class R3Observer:
         else:
             w_full, w_half, w_dbl, i_pinch = {}, {}, {}, 0.0
         n_dw, dt_dw = self._phase_n("DWELL")
-        sub = self.dwell_ps[dwell_window_first_step(n_dw) - 1:] if n_dw is not None else []
+        # v2.7 (R3V6C-P108): the second-half window by the samples' own phase steps, not by list position; the series
+        # (report only, binned by position) only without a gap
+        sub = [q for s, q in self.dwell_ps if s >= dwell_window_first_step(n_dw)] if n_dw is not None else []
         p_dwell = float(np.mean(sub)) if sub else None
+        dwell_whole = [s for s, _q in self.dwell_ps] == list(range(1, len(self.dwell_ps) + 1))
         n_pi, dt_pi = self._phase_n("PINCH")
         calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}
         return {
@@ -1288,8 +1348,8 @@ class R3Observer:
                              "W_double": c0d.DiagObserver._win(w_dbl)},
             "pinch_series": (c0d.DiagObserver._bin_series(pinch_ps, dt_pi, n_pi, c0d.PINCH_BIN_W)
                              if (n_pi is not None and pinch_ps) else {}),
-            "dwell_series": (c0d.DiagObserver._bin_series(self.dwell_ps, dt_dw, n_dw, c0d.DWELL_BIN_W)
-                             if (n_dw is not None and self.dwell_ps) else {}),
+            "dwell_series": (c0d.DiagObserver._bin_series([q for _s, q in self.dwell_ps], dt_dw, n_dw, c0d.DWELL_BIN_W)
+                             if (n_dw is not None and self.dwell_ps and dwell_whole) else {}),
             "ke_over_e_tot_dwell_last_step_start": self.ke_ratio,
             "ke_status": self.ke_status,
             "injection_log": dict(self.injection_log),
@@ -1570,43 +1630,43 @@ def classify_exception(ex: Any) -> str:
 # line's text after strip()); test_125 re-reads each citation, so a moved or changed writer line fails a test.
 
 RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
-    "observer.real.init": (1002, "R3Observer.__init__", "self.real_calls = 0"),
-    "observer.real.count": (1074, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
-    "observer.extra.init": (1003, "R3Observer.__init__", "self.extra_calls = 0"),
-    "observer.extra.count": (1055, "R3Observer._extra", "self.extra_calls += 1"),
-    "observer.phase.init": (1097, "R3Observer._stats",
+    "observer.real.init": (1059, "R3Observer.__init__", "self.real_calls = 0"),
+    "observer.real.count": (1131, "R3Observer.wrap._r3_blade_observer", "obs.real_calls += 1"),
+    "observer.extra.init": (1060, "R3Observer.__init__", "self.extra_calls = 0"),
+    "observer.extra.count": (1112, "R3Observer._extra", "self.extra_calls += 1"),
+    "observer.phase.init": (1154, "R3Observer._stats",
                             'st = {"calls": 0, "n_jbn_positive": 0, "max_jbn": 0.0, "n_w_blade_positive": 0, '
                             '"sum_w_blade_positive": 0.0,'),
-    "observer.phase.count": (1126, "R3Observer.on_step", 'st["calls"] += 1'),
-    "observer.phase.table": (1259, "R3Observer.report",
+    "observer.phase.count": (1183, "R3Observer.on_step", 'st["calls"] += 1'),
+    "observer.phase.table": (1319, "R3Observer.report",
                              'calls_by_phase = {name: st["calls"] for name, st in self.per_phase.items()}'),
-    "observer.report.real": (1261, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
-    "observer.report.extra": (1262, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
-    "observer.report.phase": (1263, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
-    "observer.report.call": (1924, "run_r3_arm", "rep = obs.report(core)"),
-    "observer.receipt": (1841, "build_receipt", '"observer": report,'),
-    "observer.no_report": (5353, "_run_one_worker",
+    "observer.report.real": (1321, "R3Observer.report", '"real_projection_calls": self.real_calls,'),
+    "observer.report.extra": (1322, "R3Observer.report", '"extra_observation_calls": self.extra_calls,'),
+    "observer.report.phase": (1323, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
+    "observer.report.call": (1987, "run_r3_arm", "rep = obs.report(core)"),
+    "observer.receipt": (1904, "build_receipt", '"observer": report,'),
+    "observer.no_report": (5652, "_run_one_worker",
                            "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
                            "code=code_sha256_record(),"),
-    "exception.frame": (1407, "_first_repo_frame",
+    "exception.frame": (1467, "_first_repo_frame",
                         'return {"first_repo_module": rel, "first_repo_line": int(ln), '
                         '"first_repo_function": fr.f_code.co_name}'),
-    "exception.no_frame": (1408, "_first_repo_frame",
+    "exception.no_frame": (1468, "_first_repo_frame",
                            'return {"first_repo_module": None, "first_repo_line": None, "first_repo_function": None}'),
-    "exception.locked_core": (1536, "attribute_exception",
+    "exception.locked_core": (1596, "attribute_exception",
                               '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
-    "exception.cause_type": (1537, "attribute_exception",
+    "exception.cause_type": (1597, "attribute_exception",
                              '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
-    "exception.bare_memory": (5349, "_run_one_worker",
-                              'exc_rec = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
-    "key.blas_version": (753, "env_record", 'ver = str(ent.get("version", ""))'),
-    "key.blas": (754, "env_record",
+    "exception.bare_memory": (5615, "_run_one_worker",
+                              'bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
+    "key.blas_version": (810, "env_record", 'ver = str(ent.get("version", ""))'),
+    "key.blas": (811, "env_record",
                  'blas[key] = {"name": str(ent.get("name", "")), "version_parts": [p for p in re.split(r"[.+-]", ver) '
                  'if p]}'),
-    "key.python": (759, "env_record", '"python_version": platform.python_version(),'),
-    "key.numpy": (761, "env_record", '"numpy_version": str(np.__version__),'),
-    "key.env_key.blas_name": (781, "env_key", '"blas_name": b.get("name") or None,'),
-    "key.env_key.blas_version": (782, "env_key",
+    "key.python": (816, "env_record", '"python_version": platform.python_version(),'),
+    "key.numpy": (818, "env_record", '"numpy_version": str(np.__version__),'),
+    "key.env_key.blas_name": (838, "env_key", '"blas_name": b.get("name") or None,'),
+    "key.env_key.blas_version": (839, "env_key",
                                  '"blas_version": list(b.get("version_parts")) if isinstance(b.get("version_parts"), '
                                  'list) and b.get("version_parts") else None,'),
 }
@@ -1647,7 +1707,9 @@ _MODULE_CODE_NAMES: dict[str, frozenset[str]] = {}
 def module_code_names(rel: str) -> frozenset[str]:
     """v2.6 (P3 note): the names `fr.f_code.co_name` can have for a frame of one repo file (_first_repo_frame) - the
     file's code objects: '<module>', every def / async def / class name, and the synthetic names of its lambdas,
-    generator expressions and comprehensions.  An unreadable file has no name (fail-closed)."""
+    generator expressions and comprehensions.  v2.7 (R3V6A-P203): plus '__annotate__' for a file with annotations (its
+    code object from Python 3.14 on), whichever interpreter reads the record.  An unreadable file has no name
+    (fail-closed)."""
     if rel not in _MODULE_CODE_NAMES:
         names: set[str] = set()
         try:
@@ -1663,15 +1725,17 @@ def module_code_names(rel: str) -> frozenset[str]:
                     names.add(node.name)
                 elif type(node) in synthetic:
                     names.add(synthetic[type(node)])
+                if getattr(node, "annotation", None) is not None or getattr(node, "returns", None) is not None:
+                    names.add("__annotate__")
         _MODULE_CODE_NAMES[rel] = frozenset(names)
     return _MODULE_CODE_NAMES[rel]
 
 
 def _name_form(v: Any) -> bool:
-    """A Python name as the compiler stores it: an identifier in NFKC form (PEP 3131) - not empty, no blank, no
-    whitespace or format character inside, no fullwidth letter."""
-    import unicodedata   # local: only the v2.6 form rules need it
-    return isinstance(v, str) and v.isidentifier() and unicodedata.normalize("NFKC", v) == v
+    """A name of a class or function of this code: an ASCII identifier that is no keyword (v2.7, R3V6C-P301 · R3V6A-P301:
+    which other characters an identifier may hold depends on the interpreter's Unicode tables - U+200C on 3.13, not on
+    3.10 - so one record could read differently on two machines; the frozen files and the builtins use ASCII only)."""
+    return isinstance(v, str) and v.isascii() and v.isidentifier() and not keyword.iskeyword(v)
 
 
 def _rf_counter(rec: dict[str, Any], field: str) -> bool:
@@ -1750,12 +1814,11 @@ def record_form_problems(kind: str, rec: Any) -> list[str]:
                                           form = FIRST_REPO_LINE) or all None (_first_repo_frame; the worker's bare
                                           MemoryError record has none of the three).
                  first_repo_function      a code-object name of the module: for a locked-core file one of
-                                          module_code_names(file); otherwise a name in NFKC identifier form or a
-                                          synthetic name ('<module>', '<lambda>', '<genexpr>', comprehensions).
+                                          module_code_names(file); otherwise a name (_name_form) or a synthetic
+                                          name ('<module>', '<lambda>', '<genexpr>', comprehensions).
                  locked_core              exactly `first_repo_module in LOCKED_CORE_FILES` (a bool); absent only with no
                                           module (the bare MemoryError record).
-                 python_cause_type        None or type(cause).__name__ = a name in NFKC identifier form (not empty, no
-                                          blank, no whitespace or format character inside).
+                 python_cause_type        None or type(cause).__name__ = an ASCII identifier that is no keyword (v2.7).
                                           The caller: exception_place_problems (EXCEPTION_PLACE_NOT_ON_SCHEDULE:<FIELD>).
       software_key python_version         platform.python_version(): ASCII letters, digits, '_', '.', '+' only.
                  numpy_version            str(np.__version__): ASCII letters, digits, '.', '+', '!', '_', '-' only.
@@ -1995,8 +2058,11 @@ def cause_from_status(status: Any) -> str | None:
 
 
 def build_run_record(arm_id: str, *, attempt: int, cause: str, env_key: Any, input_pin: str, exception: Any = None,
-                     job_id: Any = None, env_change_reason: str | None = None) -> dict[str, Any]:
-    """Run record (실행 기록): arm ID · attempt · input pin · termination cause - kept apart from the receipt."""
+                     job_id: Any = None, env_change_reason: str | None = None,
+                     earlier_job_states: dict[str, str] | None = None) -> dict[str, Any]:
+    """Run record (실행 기록): arm ID · attempt · input pin · termination cause - kept apart from the receipt.
+    v2.7: earlier_job_states = the accounting states of the arm's earlier attempts' jobs that the --run guard read when
+    it allowed this attempt (job_states_of)."""
     return s3b._sanitize_json({
         "schema": RUN_RECORD_SCHEMA,
         "label": cm.LABEL,
@@ -2009,7 +2075,138 @@ def build_run_record(arm_id: str, *, attempt: int, cause: str, env_key: Any, inp
         "env_key": env_key,
         "job_id": None if job_id in (None, "") else str(job_id),
         "env_change_reason": env_change_reason,
+        "earlier_job_states": dict(earlier_job_states or {}),
     })
+
+
+def _job_states_ok(v: Any) -> bool:
+    return isinstance(v, dict) and all(isinstance(k, str) and _JOB_ID_RE.match(k) and isinstance(x, str)
+                                       and re.fullmatch(r"[A-Z_]+", x) for k, x in v.items())
+
+
+# ---------------------------------------------------------------------------
+# 5b. Write-time hashes of an attempt's two records (v2.7: R3V6C-P101 · P103-P106 · R3V6A-P101-P104)
+# ---------------------------------------------------------------------------
+# The worker notes the sha256 of a record's bytes BEFORE the record lands, in <arm>/attempt_<n>.record_hashes.json
+# beside the attempt folder, and closes the note after its last record.  Every reader compares the bytes on disk with the
+# note.  Because of that order an interruption can leave one state only: the last noted write has not landed.
+#   the noted bytes on disk                     the record as the worker wrote it
+#   last note not landed, attempt not closed    an unfinished record: as if that write had not begun (registration L346: no
+#                                               receipt -> the run record and the accounting decide)
+#   any other bytes, a noted record gone, a     independent record damage (L350 '해시 어긋남' · '원인으로 설명되지 않는 결측')
+#   record without its hash, no readable note   = TECH-tool, no rerun permission
+# Changing a record and its note together is outside this check (nothing in the folder could show it).
+
+def record_hashes_path(at_dir: Path) -> Path:
+    at_dir = Path(at_dir)
+    return at_dir.with_name(at_dir.name + RECORD_HASHES_SUFFIX)
+
+
+class AttemptWriter:
+    """The one writer of an attempt's records: hash noted first, then the record, both by atomic replacement."""
+
+    def __init__(self, at_dir: Path) -> None:
+        self.at_dir = Path(at_dir)
+        self.writes: list[dict[str, str]] = []
+
+    def _note(self, *, closed: bool) -> None:
+        _atomic_write_json(record_hashes_path(self.at_dir), {**RECORD_HASHES_HEAD, "closed": closed, "writes": self.writes})
+
+    def write(self, name: str, obj: Any) -> None:
+        """Raises with nothing changed under the record's name; a write that failed is not noted again."""
+        data = _json_bytes(obj)
+        before, noted = self.writes, [*self.writes, {"file": name, "sha256": hashlib.sha256(data).hexdigest()}]
+        try:
+            self.writes = noted
+            self._note(closed=False)
+            _atomic_write_bytes(self.at_dir / name, data)
+        except BaseException as exc:
+            self.writes = before
+            if _bytes_or_none(self.at_dir / name) == data:   # the error came after the record had taken its name
+                self.writes = noted
+                if isinstance(exc, OSError):
+                    return
+            raise
+
+    def close(self) -> None:
+        """After the last record: from now on only the noted bytes are this attempt's records."""
+        self._note(closed=True)
+
+
+def read_attempt_files(arm_dir: Path, n: int) -> dict[str, bytes | None]:
+    """One attempt's two records and its hash note as bytes that belong together: the note is read before and after the
+    records, again while it changed (a worker may write its endings in between)."""
+    at = Path(arm_dir) / f"attempt_{int(n)}"
+    got: dict[str, bytes | None] = {}
+    for _ in range(20):
+        note = _bytes_or_none(record_hashes_path(at))
+        got = {**{name: _bytes_or_none(at / name) for name in BOUND_RECORDS}, RECORD_HASHES_SUFFIX: note}
+        if _bytes_or_none(record_hashes_path(at)) == note:
+            break
+    return got
+
+
+def attempt_numbers(arm_dir: Path) -> list[int]:
+    """Attempts with a folder or with a hash note (a note without its folder = a removed attempt)."""
+    nums: set[int] = set()
+    for at in Path(arm_dir).iterdir():
+        m = ATTEMPT_DIR_RE.match(at.name) if at.is_dir() else ATTEMPT_HASHES_RE.match(at.name)
+        if m:
+            nums.add(int(m.group(1)))
+    return sorted(nums)
+
+
+def _parse_note(raw: bytes) -> dict[str, Any] | None:
+    """A hash note of the form AttemptWriter gives it, or None."""
+    try:
+        o = _loads_json_strict(raw)
+    except Exception:  # noqa: BLE001 - unreadable = not a note
+        return None
+    if not isinstance(o, dict) or set(o) != {*RECORD_HASHES_HEAD, "closed", "writes"}:
+        return None
+    writes = o["writes"]
+    ok = (_jdump({k: o[k] for k in RECORD_HASHES_HEAD}) == _jdump(RECORD_HASHES_HEAD) and type(o["closed"]) is bool
+          and isinstance(writes, list) and bool(writes)
+          and all(isinstance(w, dict) and set(w) == {"file", "sha256"} and w["file"] in BOUND_RECORDS and _is_hex64(w["sha256"])
+                  for w in writes))
+    return o if ok else None
+
+
+def record_binding(files: dict[str, bytes | None]) -> dict[str, Any]:
+    """The records of one attempt against its hash note (the table above).
+
+    faults      codes of record damage: RECORD_HASH_MISMATCH / RECORD_MISSING_AFTER_WRITE / RECORD_HASH_ABSENT:<file>,
+                RECORD_HASHES_INVALID (the note itself).  A noted write that has not landed is none.
+    open_end    the run record's ending has not landed (the receipt is the last noted write, or the ending is noted only):
+                a receipt that is there, bound by its hash, says how the arm ended.
+    closed      as noted."""
+    out: dict[str, Any] = {"faults": [], "open_end": False, "closed": False}
+    raw = files.get(RECORD_HASHES_SUFFIX)
+    on_disk = {name: None if files.get(name) is None else hashlib.sha256(files[name] or b"").hexdigest() for name in BOUND_RECORDS}
+    if raw is None:
+        out["faults"] = [f"RECORD_HASH_ABSENT:{name}" for name in BOUND_RECORDS if on_disk[name] is not None]
+        return out
+    note = _parse_note(raw)
+    if note is None:
+        out["faults"] = ["RECORD_HASHES_INVALID"]
+        return out
+    last = note["writes"][-1]["file"]
+    cut = None   # the record whose last noted write has not landed
+    for name in BOUND_RECORDS:
+        shas = [w["sha256"] for w in note["writes"] if w["file"] == name]
+        now = on_disk[name]
+        if now == (shas[-1] if shas else None):
+            continue
+        before = shas[-2] if len(shas) > 1 else None
+        if shas and name == last and note["closed"] is False and now == before:
+            cut = name
+        elif not shas:
+            out["faults"].append(f"RECORD_HASH_ABSENT:{name}")
+        else:
+            out["faults"].append(f"RECORD_{'MISSING_AFTER_WRITE' if now is None else 'HASH_MISMATCH'}:{name}")
+    out["closed"] = note["closed"]
+    out["open_end"] = last == RECEIPT_NAME or cut == RUN_RECORD_NAME
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -3164,6 +3361,8 @@ def run_record_problems(rr: Any, *, arm_id: Any = None, folder_attempt: Any = No
     rsn = rr.get("env_change_reason")
     if rsn is not None and not (isinstance(rsn, str) and _REASON_RE.match(rsn)):
         p.append("RUN_RECORD_ENV_CHANGE_REASON")
+    if not _job_states_ok(rr.get("earlier_job_states")):
+        p.append("RUN_RECORD_EARLIER_JOB_STATES")
     return p
 
 
@@ -3401,12 +3600,14 @@ def _load_value_ok(core: dict[str, Any], lo: dict[str, Any], q: str, nf_top: set
 
 
 def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: Any = None, check_identity: bool = True,
-                     run_record_required: bool = True, folder_attempt: Any = None) -> dict[str, Any]:
+                     run_record_required: bool = True, folder_attempt: Any = None, binding: Any = None) -> dict[str, Any]:
     """One attempt -> class.  First separation (section 6-4): cause first, its derived gaps are not compared.
 
     v2: the derived gaps are only those of the cause's own window / phase / sub-path (R3T-P101); counters and rows are
     range-checked (R3T-P102); observer failures keep their class (R3T-P103); the post-loop derivation must be
-    re-derivable from the stored records (R3T-P104); the run record is checked with or without a receipt (R3T-P105)."""
+    re-derivable from the stored records (R3T-P104); the run record is checked with or without a receipt (R3T-P105).
+    v2.7: binding = record_binding of the attempt's files (load_out gives it; None = records that were never on disk).
+    Record damage decides first and alone: nothing of a changed record is read into a class, a reason or a rerun."""
     res = _new_result(receipt, run_record)
     tool: list[str] = []
     resource: list[str] = []
@@ -3416,6 +3617,9 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
     gates: dict[str, Any] = {"L": None, "NEG": None, "C_nonzero": None}
     rr = run_record if isinstance(run_record, dict) else None
     spec_arm_id = spec.get("arm_id") if isinstance(spec, dict) else None
+    bound = binding if isinstance(binding, dict) else {}
+    if bound.get("faults"):
+        return _finish(res, list(bound["faults"]), resource, arm, fail, fail_gates, gates, None)
 
     # 1. no receipt: the run record (and job accounting) decide
     if not isinstance(receipt, dict):
@@ -3474,6 +3678,11 @@ def classify_attempt(receipt: Any, run_record: Any, spec: Any, *, accounting: An
             tool.append("RUN_RECORD_MISSING")
     elif check_identity:
         tool.extend(run_record_problems(rr, arm_id=spec_arm_id, folder_attempt=folder_attempt))
+        if bound.get("open_end") and rr.get("cause") == "STARTED":
+            # v2.7: cut between the receipt and the run record's ending - no contradiction: the start record is as
+            # written, the receipt as well, and the receipt itself says how the arm ended
+            rr = {**rr, "cause": cause_from_status(status) or "EXCEPTION", "exception": rec.get("exception")}
+            res["record_note"] = "RUN_RECORD_ENDING_CUT_READ_FROM_THE_RECEIPT"
         tool.extend(run_record_receipt_problems(rr, rec))
     else:
         if rr.get("schema") != RUN_RECORD_SCHEMA or rr.get("cause") not in RUN_CAUSES:
@@ -3867,12 +4076,30 @@ def _resolve_pin_block(group: list[dict[str, Any]]) -> dict[str, Any]:
                         "next_action": "CLOSED_TECH_HOLD", **first})
 
 
+def new_pin_refusal(older: list[dict[str, Any]], resolved: dict[str, Any], next_key: Any) -> str | None:
+    """v2.7 (R3V6C-P102): why an arm may not run in a new pin after the runs `older` of one pin (resolved = their
+    outcome), or None.  One rule for the permission before the work (rerun_allowed, so the runner and the --run guard)
+    and for every pin boundary of a stored history (resolve_arm): the older pin proven by its receipts · it ended TECH-tool
+    · with the tool fix still open (a closed hold - a second TECH, an environment violation - stays closed, L357) · the next
+    run in the software environment of that pin's runs (another one is the nine-arm change only, L363)."""
+    if any(a.get("pin_verified", True) is not True for a in older):
+        return "OLDER_PIN_NOT_VERIFIED"
+    if resolved.get("class") != CLASS_TECH_TOOL:
+        return "NEW_PIN_WITHOUT_TECH_TOOL"
+    if resolved.get("next_action") != "FIX_TOOL_NEW_PIN":
+        return "NEW_PIN_AFTER_CLOSED_HOLD"
+    if any(software_key(a.get("env_key")) != software_key(next_key) for a in older):
+        return "NEW_PIN_ENV_DIFFERS"
+    return None
+
+
 def resolve_arm(attempt_results: list[dict[str, Any]]) -> dict[str, Any]:
     """Attempt limit (section 6-4) over the arm's whole history (v2, R3T-P107).
 
-    Attempt numbers 1 ... N without gaps; every attempt in a known pin; pins in contiguous blocks; per pin at most two
-    runs; a new pin only after its older block resolved TECH-tool ('새 핀 = TECH-도구 고침 뒤에만'); an older block's
-    FAIL stands (a new pin never overwrites a result); same TECH-arm bits twice in the same complete environment = FAIL."""
+    Attempt numbers 1 ... N without gaps, at most ATTEMPT_MAX; every attempt in a known pin; pins in contiguous blocks;
+    per pin at most two runs; a new pin only where the permission before the work would have given it (new_pin_refusal,
+    '새 핀 = TECH-도구 고침 뒤에만'); an older block's FAIL stands (a new pin never overwrites a result); same TECH-arm bits
+    twice in the same complete environment = FAIL."""
     atts = sorted([a for a in attempt_results if isinstance(a, dict)], key=lambda a: _int(a.get("attempt")) or 0)
     if not atts:
         return {"class": CLASS_TECH_TOOL, "tech_reasons": ["ARM_ABSENT"], "next_action": "CLOSED_TECH_HOLD",
@@ -3881,6 +4108,8 @@ def resolve_arm(attempt_results: list[dict[str, Any]]) -> dict[str, Any]:
     base = {"n_attempts": len(atts)}
     if [_int(a.get("attempt")) for a in atts] != list(range(1, len(atts) + 1)):
         return _as_tool(atts[-1], "ATTEMPT_SEQUENCE_INVALID", **base)
+    if len(atts) > ATTEMPT_MAX:
+        return _as_tool(atts[-1], "ATTEMPT_NUMBER_LIMIT", **base)
     if any(not (isinstance(a.get("input_pin"), str) and a.get("input_pin")) for a in atts):
         return _as_tool(atts[-1], "ATTEMPT_PIN_UNKNOWN", **base)
     blocks: list[tuple[str, list[dict[str, Any]]]] = []
@@ -3893,15 +4122,14 @@ def resolve_arm(attempt_results: list[dict[str, Any]]) -> dict[str, Any]:
         return _as_tool(atts[-1], "PIN_SEQUENCE_INTERLEAVED", **base)
     older: list[Any] = []
     for i, (_pin, grp) in enumerate(blocks[:-1]):
-        if any(a.get("pin_verified", True) is not True for a in grp):
-            return _as_tool(atts[-1], "OLDER_PIN_NOT_VERIFIED", **base)
         r = _resolve_pin_block(grp)
-        if r.get("class") == CLASS_FAIL:
+        why = new_pin_refusal(grp, r, blocks[i + 1][1][0].get("env_key"))
+        if why != "OLDER_PIN_NOT_VERIFIED" and r.get("class") == CLASS_FAIL:
             newer = [a.get("receipt_sha256") for _p, g in blocks[i + 1:] for a in g]
             return _with(r, **base, older_pin_receipts=older, newer_pin_receipts_ignored=newer,
                          pin_note="FAIL_STANDS_A_NEW_PIN_DOES_NOT_OVERWRITE_A_RESULT")
-        if r.get("class") != CLASS_TECH_TOOL:
-            return _as_tool(atts[-1], "NEW_PIN_WITHOUT_TECH_TOOL", **base)
+        if why is not None:
+            return _as_tool(atts[-1], why, **base)
         older.extend(a.get("receipt_sha256") for a in grp)
     fin = _resolve_pin_block(blocks[-1][1])
     fin.update(base)
@@ -4005,10 +4233,13 @@ def env_change_eligibility(arms_input: dict[str, Any], *, accounting: Any = None
     first = {aid: next((a for a in atts if _int(a.get("attempt")) == 1), None) for aid, atts in arms.items()}
     second = {aid: next((a for a in atts if _int(a.get("attempt")) == 2), None) for aid, atts in arms.items()}
     if recorded:
-        new_pins = {_att_pin(a) for a in second.values() if a is not None}
-        if len(new_pins) != 1 or not all(_is_hex64(p) for p in new_pins):
+        # v2.7 (R3V6C-P201): the form first - a list or a table never reaches the set
+        pins = [_att_pin(a) for a in second.values() if a is not None]
+        new_pins = {p for p in pins if _is_hex64(p)}
+        one_pin = len(new_pins) == 1 and all(_is_hex64(p) for p in pins)
+        if not one_pin:
             errs.append("PINS_DIFFER")
-        change_pin = next(iter(new_pins)) if len(new_pins) == 1 else None
+        change_pin = next(iter(new_pins)) if one_pin else None
     else:
         change_pin = pin or code_pin()
     if change_pin is not None and any(a is not None and _att_pin(a) != change_pin for a in first.values()):
@@ -4091,11 +4322,25 @@ def _resolve_env_change(results: list[dict[str, Any]]) -> dict[str, Any]:
                  env_change=True, first_attempt_receipt_sha256=a1.get("receipt_sha256"))
 
 
+def _record_faults(a: Any) -> list[str]:
+    b = a.get("binding") if isinstance(a, dict) else None
+    return list(b.get("faults") or []) if isinstance(b, dict) else []
+
+
+def _classify_stored(a: dict[str, Any], spec: Any, accounting: Any) -> dict[str, Any]:
+    """v2.7: one loaded attempt -> its class, for the resolution and for --verify-out alike: its hash binding, and the
+    accounting state of its job that a later attempt's --run guard read (job_states: that permission was used; the
+    current accounting decides every new one)."""
+    acc = {**(accounting or {}), **(a.get("job_states") or {})}
+    return classify_attempt(a.get("receipt"), a.get("run_record"), spec, accounting=acc,
+                            folder_attempt=_int(a.get("attempt")), binding=a.get("binding"))
+
+
 def _arm_results(atts: list[dict[str, Any]], spec: dict[str, Any], accounting: Any) -> list[dict[str, Any]]:
     out = []
     for a in atts:
         dir_att = _int(a.get("attempt"))
-        r = classify_attempt(a.get("receipt"), a.get("run_record"), spec, accounting=accounting, folder_attempt=dir_att)
+        r = _classify_stored(a, spec, accounting)
         r["receipt_sha256"] = a.get("receipt_sha256")
         rec = _att_receipt(a)
         if dir_att is not None and ((r.get("attempt") is not None and dir_att != r["attempt"])
@@ -4141,6 +4386,11 @@ def resolve_suite(arms_input: dict[str, Any], *, accounting: Any = None) -> dict
         fin["tag"] = sp["tag"]
         if any(not env_key_fields_wellformed(k) for a in atts for k in (_att_key(a), _att_rr(a).get("env_key"))):
             fin = _as_tool(fin, "ENV_KEY_FIELD_FORM")   # v2.4 (R3V23-P202): a structured TECH, not a TypeError
+        damaged = [f"{c}@attempt_{_int(a.get('attempt'))}" for a in atts for c in _record_faults(a)]
+        if damaged:
+            # v2.7: any attempt of the arm whose files are not what the worker wrote closes it, whatever its place in the
+            # history (an edited old run, an older pin, a first attempt behind a clean second one); first author
+            fin = _as_tool(fin, damaged[0])
         per_arm[aid] = fin
         if atts:
             by_att = {(_int(a.get("attempt"))): a for a in atts}
@@ -4196,24 +4446,26 @@ def rerun_allowed(arms_input: dict[str, Any], arm_id: str, *, accounting: Any = 
     if suite["plan"] is not None:
         return {"allowed": False, "reason": "ENVIRONMENT_CHANGE_RECORDED", "class": fin.get("class")}
     cur = pin or code_pin()
-    last = sorted(atts, key=lambda a: _int(a.get("attempt")) or 0)[-1]
-    last_res = sorted(suite["results"].get(arm_id) or [], key=lambda r: _int(r.get("attempt")) or 0)
+    ordered = sorted(atts, key=lambda a: _int(a.get("attempt")) or 0)
+    last = ordered[-1]
     if _att_pin(last) == cur:
-        ok = fin.get("next_action") == "RERUN_ONCE"
+        why = None if fin.get("next_action") == "RERUN_ONCE" else f"NEXT_ACTION_{fin.get('next_action')}"
+    elif any(_att_pin(a) == cur for a in ordered):
+        why = "PIN_SEQUENCE_INTERLEAVED"   # v2.7: a pin the arm already left
     else:
-        # the first run in the current (fixed) pin: only after a TECH-tool in an older pin that its receipt proves
-        ok = (fin.get("class") == CLASS_TECH_TOOL and fin.get("next_action") == "FIX_TOOL_NEW_PIN"
-              and bool(last_res) and last_res[-1].get("pin_verified") is True)
-    if ok:
+        # the first run in the current (fixed) pin: the rule resolve_arm applies at the same boundary (v2.7)
+        results = sorted(suite["results"].get(arm_id) or [], key=lambda r: _int(r.get("attempt")) or 0)
+        why = new_pin_refusal([r for a, r in zip(ordered, results) if _att_pin(a) == _att_pin(last)], fin, env_key(env_record()))
+    if why in (None, "NEW_PIN_ENV_DIFFERS"):
         # v2.1 (R3PA-P202): the rerun runs in the software environment the arm last ran in; another one is the
         # nine-arm environment change (--env-change-check), never a single-arm rerun
-        if software_key(env_key(env_record())) != software_key(_att_key(last)):
+        if why is not None or software_key(env_key(env_record())) != software_key(_att_key(last)):
             if env_change_allowed_now(arms_input, accounting=accounting, pin=cur).get("allowed"):
                 return {"allowed": False, "reason": "RERUN_ENV_DIFFERS", "class": fin.get("class"), "hint": "--env-change-check"}
             return {"allowed": False, "reason": "RERUN_ENV_DIFFERS", "class": fin.get("class"),
                     "hint": "RERUN_IN_LAST_SOFTWARE_ENV", "guide": RERUN_ENV_GUIDE}   # v2.2 (N2)
         return {"allowed": True, "next_attempt": nxt, "class": fin.get("class")}
-    return {"allowed": False, "reason": f"NEXT_ACTION_{fin.get('next_action')}", "class": fin.get("class")}
+    return {"allowed": False, "reason": why, "class": fin.get("class")}
 
 
 def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None, current_key: Any = None,
@@ -4229,6 +4481,14 @@ def env_change_allowed_now(arms_input: dict[str, Any], *, accounting: Any = None
     if el.get("guide"):
         res["guide"] = el["guide"]
     return res
+
+
+def job_states_of(atts: Any, accounting: Any) -> dict[str, str]:
+    """v2.7: the accounting states this guard read for the jobs of an arm's earlier attempts.  They are noted with the
+    attempt it allows: a later query without an answer then changes no verdict of finished work (_classify_stored)."""
+    acc = accounting if isinstance(accounting, dict) else {}
+    jobs = sorted({str(_att_rr(a).get("job_id")) for a in atts or []})
+    return {j: acc[j] for j in jobs if j in acc}
 
 
 def run_attempt_problems(arms_input: dict[str, Any], specs: list[dict[str, Any]], attempt: int, env_reason: Any, *,
@@ -4793,7 +5053,8 @@ def evaluate_r3(arms_input: dict[str, Any], *, accounting: Any = None) -> dict[s
         "arms": {aid: {"tag": f.get("tag"), "class": f.get("class"), "fail_reasons": f.get("fail_reasons"),
                        "fail_gate": f.get("fail_gate"), "deterministic_fail": f.get("deterministic_fail"),
                        "receipt_sha256": f.get("receipt_sha256"), "first_attempt_receipt_sha256": f.get("first_attempt_receipt_sha256"),
-                       "attempts": f.get("n_attempts"), "env_change": bool(f.get("env_change"))}
+                       "attempts": f.get("n_attempts"), "env_change": bool(f.get("env_change")),
+                       **({"record_note": f["record_note"]} if f.get("record_note") else {})}
                  for aid, f in per_arm.items()},
         "details": {
             "L": {tag: {"class": per_arm[by_tag[tag]["arm_id"]].get("class"), "gate_L": arm_l[tag]} for tag in by_tag},
@@ -4834,32 +5095,37 @@ def load_accounting(out_dir: Path) -> dict[str, str]:
 
 
 def load_out(out_dir: Path) -> dict[str, Any]:
+    """Every attempt on disk.  v2.7: records are parsed from the bytes that were compared with their hash note
+    (binding); a changed record keeps its content here for the history rules, but its class is record damage."""
     res: dict[str, Any] = {}
     d = Path(out_dir)
     if not d.is_dir():
         return res
     for arm_dir in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
         atts = []
-        for at in sorted(arm_dir.iterdir(), key=lambda q: q.name):
-            m = ATTEMPT_DIR_RE.match(at.name) if at.is_dir() else None
-            if not m:
-                continue
-            ent: dict[str, Any] = {"attempt": int(m.group(1)), "receipt": None, "run_record": None, "receipt_sha256": None}
-            rp = at / RECEIPT_NAME
-            if rp.is_file():
-                ent["receipt_sha256"] = _sha256_file(rp)
+        for n in attempt_numbers(arm_dir):
+            files = read_attempt_files(arm_dir, n)
+            ent: dict[str, Any] = {"attempt": n, "receipt": None, "run_record": None, "receipt_sha256": None,
+                                   "binding": record_binding(files), "job_states": {}}
+            raw = files[RECEIPT_NAME]
+            if raw is not None:
+                ent["receipt_sha256"] = hashlib.sha256(raw).hexdigest()
                 try:
-                    ent["receipt"] = _load_json_strict(rp)
+                    ent["receipt"] = _loads_json_strict(raw)
                 except Exception:  # noqa: BLE001 - unreadable receipt = TECH-tool in the classifier
                     ent["receipt"] = "UNREADABLE"
-            qp = at / RUN_RECORD_NAME
-            if qp.is_file():
+            raw = files[RUN_RECORD_NAME]
+            if raw is not None:
                 try:
-                    ent["run_record"] = _load_json_strict(qp)
+                    ent["run_record"] = _loads_json_strict(raw)
                 except Exception:  # noqa: BLE001
                     ent["run_record"] = None
+            # what the --run guard of a later attempt read about the jobs of the earlier ones (its run record, as written)
+            states = ent["run_record"].get("earlier_job_states") if isinstance(ent["run_record"], dict) else None
+            if _job_states_ok(states):
+                for earlier in atts:
+                    earlier["job_states"].update(states)
             atts.append(ent)
-        atts.sort(key=lambda e: e["attempt"])
         res[arm_dir.name] = atts
     return res
 
@@ -4886,7 +5152,8 @@ def summary_run_field_problems(summary: dict[str, Any]) -> list[str]:
     """v2.4 (R3V23-P201, reopened R3T-P110): wall_s = a non-negative int; env = env_record()'s fields with their
     types (strings · an int CPU count or null · the thread variables as strings or null · the BLAS / LAPACK name and
     version parts as strings or null); code_sha256 = {files: sha256 or null per runtime file, frozen_pins_ok: bool}.
-    Anything else under them (a gates table, another key, another type) is not the written form.  Absent = allowed."""
+    Anything else under them (a gates table, another key, another type) is not the written form.  (v2.7: verify_summary
+    itself asks that the three are there.)"""
     errs: list[str] = []
     if "wall_s" in summary:
         w = summary["wall_s"]
@@ -4929,14 +5196,19 @@ def summary_run_field_problems(summary: dict[str, Any]) -> list[str]:
 def verify_summary(summary: Any, arms_input: dict[str, Any], *, accounting: Any = None) -> dict[str, Any]:
     """Stored summary == re-evaluation, field by field, and NO other field (R3T-P110: a TECH summary with gates,
     details, a hypothetical table or comparison values added is not verified).  v2.4 (R3V23-P201): the three run
-    fields keep make_summary's written form (nothing can hide under them)."""
+    fields keep make_summary's written form (nothing can hide under them).  v2.7 (R3V6C-P202): compared as JSON text
+    (false is not 0, 1 is not 1.0), the run fields are there, and code_sha256 is the verifying tool's own record: a
+    re-evaluation says something about a summary only when the same tool wrote it (an attempt's own tool hash is in its
+    receipt and is not compared here)."""
     if not isinstance(summary, dict):
         return {"pass": False, "errors": ["summary_not_a_dict"]}
-    ev = json.loads(json.dumps(evaluate_r3(arms_input, accounting=accounting), ensure_ascii=False, allow_nan=False))
-    errs = [f"summary_field:{k}" for k, v in ev.items()
-            if json.loads(json.dumps(s3b._sanitize_json(summary.get(k)), ensure_ascii=False, allow_nan=False)) != v]
+    ev = evaluate_r3(arms_input, accounting=accounting)
+    errs = [f"summary_field:{k}" for k, v in ev.items() if _jdump(s3b._sanitize_json(summary.get(k))) != _jdump(v)]
     errs.extend(f"summary_extra_field:{k}" for k in sorted(set(summary) - set(ev) - set(SUMMARY_RUN_FIELDS)))
+    errs.extend(f"summary_run_field_missing:{k}" for k in SUMMARY_RUN_FIELDS if k not in summary)
     errs.extend(summary_run_field_problems(summary))
+    if "code_sha256" in summary and _jdump(summary["code_sha256"]) != _jdump(code_sha256_record()):
+        errs.append("summary_code_sha256:not_the_verifying_tool")
     return {"pass": not errs, "errors": errs}
 
 
@@ -5202,25 +5474,32 @@ def write_neutral_tgz(dest: Path, base: Path, members: list[str]) -> None:
 
 def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extra_paths: list[str],
                 deny_tokens: list[str]) -> tuple[int, str]:
+    """v2.7: every attempt goes in with its hash note, as the bytes that were compared with it.  Formal: a set with any
+    damaged record is refused.  Partial (recovery): carried as it is, the faults counted in the answer line and in
+    env_host.json.  Both: the staged copy gives the same bindings and the archive holds the staged bytes."""
     out_dir = Path(out_dir)
     run_dir = Path(run_dir)
     inp = load_out(out_dir)
     specs = arm_specs()
     summary_p = out_dir / SUMMARY_NAME
-    files: list[tuple[str, Path]] = []
+    files: list[tuple[str, bytes]] = []
+    bindings: dict[tuple[str, int], dict[str, Any]] = {}
     present = 0
     for sp in specs:
         arm_dir = out_dir / sp["arm_id"]
         found = False
-        for ent in inp.get(sp["arm_id"], []):
-            for name in (RECEIPT_NAME, RUN_RECORD_NAME):
-                p = arm_dir / f"attempt_{ent['attempt']}" / name
-                if p.is_file():
-                    files.append((f"{sp['arm_id']}/attempt_{ent['attempt']}/{name}", p))
+        for n in attempt_numbers(arm_dir) if arm_dir.is_dir() else []:
+            got = read_attempt_files(arm_dir, n)
+            bindings[(sp["arm_id"], n)] = record_binding(got)
+            for name, rel in ((RECEIPT_NAME, f"attempt_{n}/{RECEIPT_NAME}"), (RUN_RECORD_NAME, f"attempt_{n}/{RUN_RECORD_NAME}"),
+                              (RECORD_HASHES_SUFFIX, f"attempt_{n}{RECORD_HASHES_SUFFIX}")):
+                if got[name] is not None:
+                    files.append((f"{sp['arm_id']}/{rel}", got[name] or b""))
                     found = found or name == RECEIPT_NAME
         present += int(found)
+    damaged = [f"{aid}:attempt_{n}:{c}" for (aid, n), b in bindings.items() for c in b["faults"]]
     if not partial:
-        errs: list[str] = []
+        errs: list[str] = [f"record_damage:{x}" for x in damaged]
         for sp in specs:
             atts = inp.get(sp["arm_id"]) or []
             # v2 (R3T-P204): the final attempt has its receipt and run record; earlier attempts their run record
@@ -5238,18 +5517,17 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
                 errs.append(f"summary_unreadable:{type(exc).__name__}")
         if errs:
             return 2, "STOP bundle content validation failed (" + "; ".join(errs[:6]) + ") - use bundle-partial for recovery"
-    if summary_p.is_file():
-        files.append((SUMMARY_NAME, summary_p))
-    for extra_name, src in ((ACCOUNTING_NAME, out_dir / ACCOUNTING_NAME), (PROBE_NAME, run_dir / PROBE_NAME)):
+    for extra_name, src in ((SUMMARY_NAME, summary_p), (ACCOUNTING_NAME, out_dir / ACCOUNTING_NAME),
+                            (ACCOUNTING_HISTORY_NAME, out_dir / ACCOUNTING_HISTORY_NAME), (PROBE_NAME, run_dir / PROBE_NAME)):
         if src.is_file():
-            files.append((extra_name, src))
+            files.append((extra_name, src.read_bytes()))
     stage = Path(tempfile.mkdtemp(prefix=".s3r3_bundle_stage_", dir=str(run_dir)))
     try:
         rels: list[str] = []
-        for rel, src in files:
+        for rel, data in files:
             tgt = stage / rel
             tgt.parent.mkdir(parents=True, exist_ok=True)
-            tgt.write_bytes(src.read_bytes())
+            tgt.write_bytes(data)
             rels.append(rel)
         env = env_record()
         env_host = {
@@ -5258,6 +5536,7 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
             "bundle_class": "partial_or_unverified" if partial else "verified_complete",
             "arms_found": present,
             "arms_expected": len(specs),
+            "record_hashes": {"attempts": len(bindings), "closed": sum(b["closed"] for b in bindings.values()), "faults": len(damaged)},
             "python_version": env["python_version"],
             "numpy_version": env["numpy_version"],
             "machine": env["machine"],
@@ -5271,6 +5550,8 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
         if not hy["pass"]:
             cats = ",".join(f"{k}={v}" for k, v in sorted(hy["hits"].items()))
             return 2, f"STOP HYGIENE scan found identity or address text ({cats}) in {len(hy['files_with_hits'])} file(s)"
+        if any(record_binding(read_attempt_files(stage / aid, n)) != b for (aid, n), b in bindings.items()):
+            return 2, "STOP bundle restore check failed (a staged record no longer matches its write-time hash)"
         if not partial:
             # v2 (R3T-P110): the staged copy (what the archive restores) re-evaluates to the stored summary, field by
             # field and with no extra field - else the archive would restore to another verdict or exposure
@@ -5293,12 +5574,13 @@ def make_bundle(*, out_dir: Path, run_dir: Path, dest: Path, partial: bool, extr
                     regs[m.name] = fh.read() if fh is not None else b""
                 elif not m.isdir():
                     raise RuntimeError("non-regular member")
-        if sorted(regs) != all_files or regs["SHA256SUMS.txt"].decode("utf-8") != sums:
+        if sorted(regs) != all_files or regs["SHA256SUMS.txt"].decode("utf-8") != sums or any(
+                hashlib.sha256(regs[f]).hexdigest() != h for h, f in (ln.split("  ", 1) for ln in sums.splitlines())):
             raise RuntimeError("archive verification failed")
         digest = _sha256_file(dest)
         tag = "BUNDLED_PARTIAL" if partial else "BUNDLED"
         cls = "partial_or_unverified" if partial else "verified_complete"
-        return 0, f"{tag} file={Path(dest).name} class={cls} arms={present}/{len(specs)} sha256={digest}"
+        return 0, f"{tag} file={Path(dest).name} class={cls} arms={present}/{len(specs)} record_faults={len(damaged)} sha256={digest}"
     except Exception as exc:  # noqa: BLE001
         return 2, f"STOP bundle failed ({type(exc).__name__})"
     finally:
@@ -5315,23 +5597,41 @@ def _raise_term(_signum: int, _frame: Any) -> None:
     raise TerminationSignal("SIGTERM")
 
 
-def _run_one_worker(task: tuple[dict[str, Any], str, int, str | None]) -> tuple[str, str]:
-    spec, out_s, attempt, env_reason = task
+def _on_sigterm(action: Any) -> None:
+    with contextlib.suppress(ValueError):   # not in the main thread
+        signal.signal(signal.SIGTERM, action)
+
+
+def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
+    """task = (spec, out, attempt, environment-change reason[, earlier job states the --run guard read])."""
+    spec, out_s, attempt, env_reason = task[:4]
     for k in cm.THREAD_ENV_KEYS:
         os.environ[k] = "1"
     aid = str(spec["arm_id"])
     at_dir = Path(out_s) / aid / f"attempt_{int(attempt)}"
-    if at_dir.exists():
+    if at_dir.exists() or record_hashes_path(at_dir).exists():
         print(f"[REFUSE] {aid} attempt={attempt} folder exists (attempts are never overwritten)", flush=True)
         return aid, "REFUSED_EXISTS"
-    at_dir.mkdir(parents=True)
+    bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}
+    writer = AttemptWriter(at_dir)
+    reserve = at_dir.with_name(f".{at_dir.name}.reserve")
     key = env_key(env_record())
     pin = code_pin()
     job = os.environ.get("SLURM_JOB_ID")
-    _atomic_write_json(at_dir / RUN_RECORD_NAME, build_run_record(aid, attempt=attempt, cause="STARTED", env_key=key,
-                                                                  input_pin=pin, job_id=job, env_change_reason=env_reason))
-    with contextlib.suppress(ValueError):
-        signal.signal(signal.SIGTERM, _raise_term)
+
+    def run_record(cause: str, exception: Any = None) -> dict[str, Any]:
+        return build_run_record(aid, attempt=attempt, cause=cause, env_key=key, input_pin=pin, exception=exception, job_id=job,
+                                env_change_reason=env_reason, earlier_job_states=task[4] if len(task) > 4 else None)
+
+    try:
+        # v2.7: space for this attempt's records is held first (random bytes: no file system can store them smaller)
+        _atomic_write_bytes(reserve, os.urandom(WRITE_RESERVE_BYTES))
+        at_dir.mkdir(parents=True)
+        writer.write(RUN_RECORD_NAME, run_record("STARTED"))
+    except (OSError, MemoryError) as exc:
+        print(f"[NOT_STARTED] {aid} attempt={attempt} the start could not be recorded ({type(exc).__name__}) - nothing computed", flush=True)
+        return aid, "NOT_STARTED"
+    _on_sigterm(_raise_term)
     print(f"[START] {aid} attempt={attempt} cells={spec['cells']} seed={spec['seed']} nu={spec['nu_exact']} steps={spec['planned_steps']}", flush=True)
     rec: dict[str, Any] | None = None
     cause = "EXCEPTION"
@@ -5339,23 +5639,42 @@ def _run_one_worker(task: tuple[dict[str, Any], str, int, str | None]) -> tuple[
     try:
         eng = cm.load_engine(REPO)
         rec = run_r3_arm(eng, spec, attempt=attempt)
-        cause = cause_from_status(rec.get("status")) or "EXCEPTION"
-        exc_rec = rec.get("exception")
-    except TerminationSignal as exc:
+        _on_sigterm(signal.SIG_IGN)
+    except TerminationSignal as exc:   # v2.7: a receipt handed over before the signal still says how the arm ended (below)
         cause = "SIGNAL"
         exc_rec = attribute_exception(exc, core_returned=False)
     except MemoryError:
         cause = "MEMORY"
-        exc_rec = {"type": "MemoryError", "first_repo_module": None, "timing": None}
+        exc_rec = bare_memory
     except Exception as exc:  # noqa: BLE001 - recorded as a tool-side exception
         cause = "EXCEPTION"
         exc_rec = attribute_exception(exc, core_returned=False)
         rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), code=code_sha256_record(),
                             nonfinite_records=[], exception=exc_rec, smoke=False)
-    if rec is not None:
-        _atomic_write_json(at_dir / RECEIPT_NAME, rec)
-    _atomic_write_json(at_dir / RUN_RECORD_NAME, build_run_record(aid, attempt=attempt, cause=cause, env_key=key, input_pin=pin,
-                                                                  exception=exc_rec, job_id=job, env_change_reason=env_reason))
+    # v2.7: the endings.  The scheduler's SIGTERM comes with a grace time before the kill: it no longer cuts between the
+    # records.  A receipt that cannot be written is an interruption from outside (memory, storage) = TECH-resource; when
+    # only the run record's ending is lost, the receipt with its hash stands (record_binding: open_end).
+    _on_sigterm(signal.SIG_IGN)
+    try:
+        with contextlib.suppress(OSError, MemoryError):
+            reserve.unlink()
+        if rec is not None:
+            try:
+                cause = cause_from_status(rec.get("status")) or "EXCEPTION"
+                exc_rec = rec.get("exception")
+                writer.write(RECEIPT_NAME, rec)
+            except MemoryError:
+                rec, cause, exc_rec = None, "MEMORY", bare_memory
+            except OSError as exc:
+                rec, cause, exc_rec = None, "STORAGE", None
+                print(f"[STORAGE] {aid} attempt={attempt} receipt refused by the file system (errno {exc.errno})", flush=True)
+        try:
+            writer.write(RUN_RECORD_NAME, run_record(cause, exc_rec))
+            writer.close()
+        except (OSError, MemoryError) as exc:
+            print(f"[STORAGE] {aid} attempt={attempt} run record ending or its hash note not written ({type(exc).__name__})", flush=True)
+    finally:
+        _on_sigterm(_raise_term)   # an idle pool worker ends on SIGTERM as before
     print(f"[DONE] {aid} attempt={attempt} status={rec.get('status') if rec else cause}", flush=True)
     return aid, str(rec.get("status") if rec else cause)
 
@@ -5497,26 +5816,27 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.verify_out:
         inp = load_out(a.out)
+        acc = load_accounting(a.out)
         errs: list[str] = []
         for sp in arm_specs():
             ents = sorted(inp.get(sp["arm_id"], []) or [], key=lambda e: e.get("attempt") or 0)
             if not ents:
                 errs.append(f"{sp['arm_id']}:absent")
                 continue
-            # the attempts of the arm's last pin block (an older pin that resolved TECH-tool is history, R3T-P107)
+            # the attempts of the arm's last pin block (an older pin that resolved TECH-tool is history, R3T-P107);
+            # v2.7: record damage is named in every attempt
             last_pin = _att_pin(ents[-1])
             for ent in ents:
-                if _att_pin(ent) not in (last_pin, None):
+                if _att_pin(ent) not in (last_pin, None) and not _record_faults(ent):
                     continue
-                r = classify_attempt(ent.get("receipt"), ent.get("run_record"), sp, accounting=load_accounting(a.out),
-                                     folder_attempt=ent.get("attempt"))
+                r = _classify_stored(ent, sp, acc)
                 if r["tech_reasons_tool"]:
                     errs.append(f"{sp['arm_id']}:attempt_{ent.get('attempt')}:{','.join(r['tech_reasons_tool'][:3])}")
         for name in sorted(set(inp) - {sp["arm_id"] for sp in arm_specs()}):
             errs.append(f"unexpected_folder:{name}")
         sp_p = Path(a.out) / SUMMARY_NAME
         if sp_p.is_file():
-            errs.extend(verify_summary(_load_json_strict(sp_p), inp, accounting=load_accounting(a.out))["errors"])
+            errs.extend(verify_summary(_load_json_strict(sp_p), inp, accounting=acc)["errors"])
         else:
             errs.append("summary_missing")
         print(json.dumps({"pass": not errs, "errors": [_norm_reason(e) for e in errs[:20]]}, indent=2))
@@ -5575,14 +5895,14 @@ def main(argv: list[str] | None = None) -> int:
     specs = sorted(specs, key=_arm_order_cost, reverse=True)
     # v2 (R3T-P107): the attempt number is each arm's next folder number and a rerun is one the evaluator allows
     # (the same rule as rerun_allowed / the runner), checked before any folder is created
-    probs = run_attempt_problems(load_out(a.out), specs, int(a.attempt), a.env_change_reason,
-                                 accounting=load_accounting(a.out))
+    inp, acc = load_out(a.out), load_accounting(a.out)
+    probs = run_attempt_problems(inp, specs, int(a.attempt), a.env_change_reason, accounting=acc)
     if probs:
         print(f"STOP attempt refused before any work: {'; '.join(_norm_reason(p) for p in probs[:4])}", file=sys.stderr)
         return 2
     a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    tasks = [(sp, str(a.out), int(a.attempt), a.env_change_reason) for sp in specs]
+    tasks = [(sp, str(a.out), int(a.attempt), a.env_change_reason, job_states_of(inp.get(sp["arm_id"]), acc)) for sp in specs]
     w = max(1, min(n_workers, len(tasks)))
     if w == 1:
         statuses = [_run_one_worker(t) for t in tasks]

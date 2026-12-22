@@ -5,7 +5,8 @@
 # CODE_ROOT / PY_VENV and other stages' C0D_* left in the shell are ignored (C3R2A-P202).  Every command except check
 # refuses a folder without the exact stage marker; status prints the active paths (C3R2C-P203) and never a gate value.
 # status separates 'left the queue' from a squeue error through the error text and accounting (SELF-241); an
-# accounting query is recorded only when it succeeds with exactly one known state (tool v2, R3T-P109).
+# accounting query is recorded only when it succeeds with exactly one known state (tool v2, R3T-P109).  Every status
+# round replaces the recorded accounting as a whole and rerun / rerun-env ask first (tool v2.7, R3V6C-P107).
 # Tool v2 (R3T-P108 / P302): start re-applies the probe rule with this launch's workers and job memory (200 probe steps,
 # s202, this registration); rerun passes the same pre-submit checks as start; the driver runs in isolated mode (-I);
 # only the job number of a multi-cluster sbatch answer is kept.
@@ -51,7 +52,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-cd40cfbb2a60b9103f06db85ab9029df84b426b8dfaac3c664fea3a9c5375b27  scripts/coating_mpm_stage3b0_r3.py
+19029f336ef8e63f07ab68c58b27f2f3c755fe5c62714e4c93baf53ba08d9502  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -556,6 +557,9 @@ do_rerun() {
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks 1 1 || { echo "STOP slurm checks (rerun = one cpu, one worker)"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
+    local now
+    now="$(do_status)" || { echo "STOP status"; return 2; }
+    printf '%s\n' "$now" | tail -n 1
     local chk chk_rc att
     chk="$("$PY" -I "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" 2>/dev/null | head -n 1)"
     chk_rc=$?
@@ -640,6 +644,9 @@ do_rerun_env() {
     verify_code_pins || { echo "STOP code pins"; return 2; }
     slurm_checks "$CPUS" "$WORKERS" || { echo "STOP slurm checks"; return 2; }
     driver_check || { echo "STOP driver check"; return 2; }
+    local now
+    now="$(do_status)" || { echo "STOP status"; return 2; }
+    printf '%s\n' "$now" | tail -n 1
     local chk
     chk="$("$PY" -I "$DRIVER" --env-change-check --out "$OUT" 2>/dev/null | head -n 1)"
     case "$chk" in
@@ -664,9 +671,51 @@ do_rerun_env() {
     return 2
 }
 
+# v2.7 (R3V6C-P107): one round of queries = one new accounting file.  Every recorded job is asked again; only a state
+# confirmed in this round gets its line, so an empty answer, a failed query, an unknown state or a job seen in the queue
+# leaves no older state behind (no rerun permission from a stale TIMEOUT).  The replaced text goes to
+# job_accounting_history.txt.  The round is collected under this process's own name ($$ is the same in its subshells)
+# and takes the file's name in one step, so two status calls at the same time never mix their answers.
+ACC_ROUND="$OUT/.job_accounting_round.$$"
+SQ_ERR="$RUN/.s3r3_squeue_err.$$"
+SACCT_OUT="$RUN/.s3r3_sacct_out.$$"
+
+accounting_round_end() {
+    local cur="$OUT/job_accounting.txt" now
+    rm -f "$SQ_ERR" "$SACCT_OUT"
+    if [ -d "$OUT" ]; then
+        :
+    else
+        return 0
+    fi
+    if : 2>/dev/null >> "$ACC_ROUND"; then
+        if [ -f "$cur" ]; then
+            if [ "$(cat "$cur")" = "$(cat "$ACC_ROUND")" ]; then
+                rm -f "$ACC_ROUND"
+                return 0
+            fi
+            now="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+            awk -v t="$now" 'NF {print t, $0}' "$cur" >> "$OUT/job_accounting_history.txt"
+        elif [ -s "$ACC_ROUND" ]; then
+            :
+        else
+            rm -f "$ACC_ROUND"
+            return 0
+        fi
+        if mv -f "$ACC_ROUND" "$cur"; then
+            return 0
+        fi
+    fi
+    # this round could not be stored: the older states are set aside, never left as the current answer
+    if [ -f "$cur" ]; then
+        mv -f "$cur" "$OUT/job_accounting_set_aside.txt"
+    fi
+    return 0
+}
+
 job_state() {
     local jid="$1" q_out q_rc q q_line q_n err acc acc_line acc_rc acc_n
-    q_out="$(squeue -h -j "$jid" -o '%T' 2>"$RUN/.s3r3_squeue_err")"
+    q_out="$(squeue -h -j "$jid" -o '%T' 2>"$SQ_ERR")"
     q_rc=$?
     # v2.4 (R3V23-P106): the queue answer decides whether the accounting is asked, so it is read exactly as well -
     # one non-blank line holding one known state; any other answer is no state (nothing recorded, no permission)
@@ -680,17 +729,17 @@ job_state() {
         fi
         return 0
     fi
-    err="$(head -n 1 "$RUN/.s3r3_squeue_err" 2>/dev/null | sed 's/.*error: //' | tr -cd 'A-Za-z0-9 ._-' | cut -c1-80)"
+    err="$(head -n 1 "$SQ_ERR" 2>/dev/null | sed 's/.*error: //' | tr -cd 'A-Za-z0-9 ._-' | cut -c1-80)"
     acc=""
     acc_line=""
     acc_rc=0
     acc_n=0
     if command -v sacct >/dev/null 2>&1; then
-        sacct -n -X -P -j "$jid" -o State > "$RUN/.s3r3_sacct_out" 2>/dev/null
+        sacct -n -X -P -j "$jid" -o State > "$SACCT_OUT" 2>/dev/null
         acc_rc=$?
-        acc_n="$(awk 'NF' "$RUN/.s3r3_sacct_out" 2>/dev/null | wc -l | tr -d '[:space:]')"
+        acc_n="$(awk 'NF' "$SACCT_OUT" 2>/dev/null | wc -l | tr -d '[:space:]')"
         # v2.4 (R3V23-P106): the whole line, not a filtered first word (TIMEOUT2| was read TIMEOUT before)
-        acc_line="$(awk 'NF {print; exit}' "$RUN/.s3r3_sacct_out" 2>/dev/null)"
+        acc_line="$(awk 'NF {print; exit}' "$SACCT_OUT" 2>/dev/null)"
         acc="$(exact_state "$acc_line" || true)"
     fi
     if [ "$acc_rc" -ne 0 ]; then
@@ -703,7 +752,7 @@ job_state() {
     fi
     if [ -n "$acc" ]; then
         mkdir -p "$OUT"
-        printf '%s %s\n' "$jid" "$acc" >> "$OUT/job_accounting.txt.new"
+        printf '%s %s\n' "$jid" "$acc" >> "$ACC_ROUND"
         if [ "$q_rc" -ne 0 ]; then
             echo "state=LEFT_QUEUE_ACCOUNTING_${acc} squeue_error=${err}"
         else
@@ -733,13 +782,13 @@ do_status() {
         return 2
     fi
     echo "ACTIVE run_dir=${RUN} code_dir=${CODE} out_dir=${OUT} marker=OK"
-    local state="state=NOT_STARTED" id_tag="job=none" jid f
-    rm -f "$OUT/job_accounting.txt.new" 2>/dev/null
+    local state="state=NOT_STARTED" id_tag="job=none" jid f asked=0
     if [ -f "$RUN/jobid.txt" ]; then
         jid="$(head -n 1 "$RUN/jobid.txt" 2>/dev/null | tr -cd '0-9')"
         id_tag="job=${jid}"
         if [ -n "$jid" ] && command -v squeue >/dev/null 2>&1; then
             state="$(job_state "$jid")"
+            asked=1
         fi
     fi
     local reruns=0 rr_states=""
@@ -749,11 +798,12 @@ do_status() {
             jid="$(head -n 1 "$f" 2>/dev/null | tr -cd '0-9')"
             if [ -n "$jid" ] && command -v squeue >/dev/null 2>&1; then
                 rr_states="${rr_states} rerun_$(job_state "$jid" | awk '{print $1}')"
+                asked=1
             fi
         fi
     done
-    if [ -f "$OUT/job_accounting.txt.new" ]; then
-        mv -f "$OUT/job_accounting.txt.new" "$OUT/job_accounting.txt"
+    if [ "$asked" -eq 1 ]; then
+        accounting_round_end
     fi
     local done_cnt=0 a
     for a in $ARMS; do

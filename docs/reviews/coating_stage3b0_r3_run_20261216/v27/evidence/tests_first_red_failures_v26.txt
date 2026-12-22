@@ -1,0 +1,125 @@
+# tests-first red run: the v2.6 tool (cd40cfbb2a60b910) with the tests-first test file (84bb88fde, f1729395d7b98f12) - one line per failing / erroring sub-test with its first exception line
+# copy = git archive 84bb88fde (Python 3.11.18, NumPy 2.4.6); full table = ../tests_first_red_20261222.md
+ERROR test_134 [a receipt that cannot be read: a structured TECH, no traceback] :: PermissionError: [Errno 13] synthetic
+ERROR test_140 [(input_pin=['x'])] :: TypeError: unhashable type: 'list'
+ERROR test_140 [(input_pin={'a': 1})] :: TypeError: unhashable type: 'dict'
+FAIL  test_102 [PASS suite: run fields absent] :: AssertionError: True is not False : ('run fields absent', {'pass': True, 'errors': []})
+FAIL  test_102 [TECH suite (R7 NaN load): run fields absent] :: AssertionError: True is not False : ('run fields absent', {'pass': True, 'errors': []})
+FAIL  test_127 [Codex 'closed': non-finite in A, FAIL in B, then the new pin in B] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_127 [Codex 'different': the label defect in A, the fixed pin in B] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_127 [Codex: only R1 (older pin, A) at first, the other eight in B later] :: AssertionError: Tuples differ: ('OK', '3B0_R3_PASS') != ('TECH_TOOL', '3B0_R3_TECH_HOLD')
+FAIL  test_127 [a wall limit, then a label defect in the same pin = the second TECH closes the arm (L357)] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_127 [all nine arms moved to B through a tool fix: no nine-arm change either (the counts and the first runs are one pin's, L357), so no PASS] :: AssertionError: '3B0_R3_PASS' != '3B0_R3_TECH_HOLD'
+FAIL  test_128 [] :: AssertionError: Lists differ: [([('TECH_TOOL', '1', 'A', True)], '2', 'B[451 chars] [])] != []
+FAIL  test_129 [TIMEOUT| with rc 1] :: AssertionError: 'TIMEOUT' != None : ('TIMEOUT| with rc 1', {'999123': 'TIMEOUT'}, 'ACTIVE run_dir=<tmp>/run code_dir=<tree> out_dir=<tmp>/run/out marker=OK\nSTATUS state=ACCOUNTING_QUERY_FAILED_RC_1 squeue_error= job=999123 arms_done=0/9 reruns=0 summary=no ...
+FAIL  test_129 [an empty accounting answer] :: AssertionError: 'TIMEOUT' != None : ('an empty accounting answer', {'999123': 'TIMEOUT'}, 'ACTIVE run_dir=<tmp>/run code_dir=<tree> out_dir=<tmp>/run/out marker=OK\nSTATUS state=SQUEUE_ERROR_RC_1 squeue_error= job=999123 arms_done=0/9 reruns=0 summar...
+FAIL  test_129 [an unknown word after TIMEOUT] :: AssertionError: 'TIMEOUT' != None : ('an unknown word after TIMEOUT', {'999123': 'TIMEOUT'}, 'ACTIVE run_dir=<tmp>/run code_dir=<tree> out_dir=<tmp>/run/out marker=OK\nSTATUS state=ACCOUNTING_UNKNOWN_STATE squeue_error= job=999123 arms_done=0/9 re...
+FAIL  test_129 [the job RUNNING in the queue] :: AssertionError: 'TIMEOUT' != None : ('the job RUNNING in the queue', {'999123': 'TIMEOUT'}, 'ACTIVE run_dir=<tmp>/run code_dir=<tree> out_dir=<tmp>/run/out marker=OK\nSTATUS state=RUNNING job=999123 arms_done=0/9 reruns=0 summary=no probe=none\n')
+FAIL  test_129 [the replaced state is kept apart, never read as the current one] :: AssertionError: 0 != 1 : ['S3B0R3_C18_MU50_DT36_S404', 'job_accounting.txt']
+FAIL  test_129 [two accounting lines] :: AssertionError: 'TIMEOUT' != None : ('two accounting lines', {'999123': 'TIMEOUT'}, 'ACTIVE run_dir=<tmp>/run code_dir=<tree> out_dir=<tmp>/run/out marker=OK\nSTATUS state=ACCOUNTING_AMBIGUOUS_LINES_2 squeue_error= job=999123 arms_done=0/9 reruns=0 summary...
+FAIL  test_130 [a second status call while the first one asks for the second job] :: AssertionError: {'999555': 'COMPLETED'} != {'999123': 'TIMEOUT', '999555': 'COMPLETED'}
+FAIL  test_130 [control: the accounting confirms TIMEOUT now: one rerun submitted] :: AssertionError: Tuples differ: (2, 1) != (0, 1)
+FAIL  test_130 [control: the nine-arm change with TIMEOUT confirmed now: one job submitted] :: AssertionError: Tuples differ: (2, 1) != (0, 1)
+FAIL  test_130 [the job runs again since the last status: the rerun is refused, nothing submitted] :: AssertionError: Tuples differ: (0, 1) != (2, 0)
+FAIL  test_130 [the nine-arm change: the same job runs again: refused, nothing submitted] :: AssertionError: Tuples differ: (0, 1) != (2, 0)
+FAIL  test_131 [a later round without the job: the finished rerun keeps its judgment] :: AssertionError: 'TECH_TOOL' != 'OK'
+FAIL  test_131 [the job shown as COMPLETED: the finished rerun keeps its judgment] :: AssertionError: 'TECH_TOOL' != 'OK'
+FAIL  test_131 [the nine-arm change of a first run cut by the wall time, a later round without the job: PASS] :: AssertionError: '3B0_R3_TECH_HOLD' != '3B0_R3_PASS'
+FAIL  test_132 [DWELL sample 1 lost] :: AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_RESOURCE', 'RERUN_ONCE')
+FAIL  test_132 [DWELL sample 10 lost] :: AssertionError: Tuples differ: ('TECH_TOOL', 'FIX_TOOL_NEW_PIN') != ('TECH_RESOURCE', 'RERUN_ONCE')
+FAIL  test_132 [DWELL sample 11 lost] :: AssertionError: 19 != 0 : no series with samples in another sample's time bin (none moves when the last is lost)
+FAIL  test_133 [R3V6A-P101: 1a tool fault + wrapped MemoryError] :: AssertionError: Tuples differ: (0, '3B0_R3_PASS') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6A-P101: 1b no phase in a step + wrapped MemoryError] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P101: 1c run record alone + wrapped MemoryError] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P101: 1d wrapped_cause a text, twice] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P102: run records alone, type with a line break, twice] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P102: type '   '] :: AssertionError: Tuples differ: (0, '3B0_R3_PASS') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6A-P102: type '123'] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P102: type 'ArithmeticError\u200b'] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P102: type 'P_bar_W 500 PASS'] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P102: type 'Value Error'] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P102: type 'Zero\nDivision'] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P102: type 'ＶalueError'] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P103: core_result_raw ['CORRUPT'] on a signal receipt] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P103: core_result_raw ['CORRUPT'], twice] :: AssertionError: Tuples differ: (0, '3B0_R3_HOLD') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6A-P103: top fields without a core result, twice] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P104: new BLAS name with a line break] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P104: new BLAS parts with blanks] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P104: new numpy with blanks and U+2028] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P104: new python cut by tab / CR / U+3000] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6A-P104: new python with a line break] :: AssertionError: Tuples differ: (0, '3B0_R3_PASS') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6A-P104: old python with a line break] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6C-P101: n_viol_b 1 -> 0 beside its violation row] :: AssertionError: Tuples differ: (0, '3B0_R3_PASS') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6C-P103: every call counted in PINCH] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6C-P103: no extra KE read beside 61645 calls] :: AssertionError: Tuples differ: (0, '3B0_R3_HOLD') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6C-P103: status KeyError, record ArithmeticError] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6C-P103: the core function at line 1] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6C-P103: the message a list] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6C-P103: the message removed] :: AssertionError: Tuples differ: ('3B0_R3_HOLD', {'FAIL'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_133 [R3V6C-P104: K_before +inf -> K_after +inf beside w_blade -inf] :: AssertionError: Tuples differ: (0, '3B0_R3_HOLD') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6C-P105: twin kinds nan / +inf, nonfinite_dropped 0 -> 1] :: AssertionError: Tuples differ: (0, '3B0_R3_HOLD') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6C-P106: a fullwidth digit in all nine keys] :: AssertionError: Tuples differ: (0, '3B0_R3_PASS') != (0, '3B0_R3_TECH_HOLD')
+FAIL  test_133 [R3V6C-P106: python '.' as the new key of a nine-arm change] :: AssertionError: Tuples differ: ('3B0_R3_PASS', {'OK'}) != ('3B0_R3_TECH_HOLD', {'TECH_TOOL'})
+FAIL  test_134 [R3V6A-P201: a post-loop exception without calls] :: AssertionError: 'TECH_ARM' != 'TECH_TOOL'
+FAIL  test_134 [R3V6A-P202: observer counts over any limit] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_134 [an edited older-pin attempt is named by --verify-out and opens no run in a new pin] :: AssertionError: True is not False
+FAIL  test_134 [control: nine arms as the worker wrote them = PASS, every attempt closed] :: AssertionError: False is not true : the tool has no write-time hash: nothing beside the attempt folder says what the worker wrote, so an edit after the write cannot be seen
+FAIL  test_134 [one field of the run record] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_134 [the attempt folder removed] :: AssertionError: 'RECORD_MISSING_AFTER_WRITE:arm_receipt.json' not found in ['ARM_ABSENT'] : the attempt folder removed
+FAIL  test_134 [the hash file cut] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_134 [the hash file removed] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_134 [the last hash removed from its file] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_134 [the receipt removed] :: AssertionError: 'RECORD_MISSING_AFTER_WRITE:arm_receipt.json' not found in ['NO_RECEIPT_CAUSE_NOT_IN_TABLE'] : the receipt removed
+FAIL  test_134 [the receipt's text rewritten, content unchanged] :: AssertionError: 'OK' != 'TECH_TOOL'
+FAIL  test_134 [the run record put back to STARTED] :: AssertionError: 'RECORD_HASH_MISMATCH:run_record.json' not found in ['RUN_RECORD_RECEIPT_CONTRADICTION'] : the run record put back to STARTED
+FAIL  test_134 [the worker cut while its last record landed, then the landed receipt removed] :: AssertionError: False is not true : the tool has no write-time hash: nothing beside the attempt folder says what the worker wrote, so an edit after the write cannot be seen
+FAIL  test_135 [every kind of state was reached] :: AssertionError: {'ending', 'nothing', 'receipt noted, not landed', 'running', 'receipt'} not less than or equal to {'receipt', 'ending', 'nothing', 'running'} : ['ending', 'nothing', 'receipt', 'running']
+FAIL  test_135 [nine arms, R4's worker cut right after its receipt landed: PASS through every path, the cut named] :: AssertionError: '3B0_R3_TECH_HOLD' != '3B0_R3_PASS'
+FAIL  test_135 [rename 2 after -> {'receipt': True, 'cause': 'STARTED', 'cls': 'TECH_TOOL', 'next': 'FIX_TOOL_NEW_PIN', 'reasons': ['RUN_RECORD_RECEIPT_CONTRADICTION'], 'rerun': False}] :: AssertionError: Tuples differ: ('TECH_TOOL', 'TECH_TOOL') != ('OK', 'OK')
+FAIL  test_135 [rename 3 before -> {'receipt': True, 'cause': 'STARTED', 'cls': 'TECH_TOOL', 'next': 'FIX_TOOL_NEW_PIN', 'reasons': ['RUN_RECORD_RECEIPT_CONTRADICTION'], 'rerun': False}] :: AssertionError: Tuples differ: ('TECH_TOOL', 'TECH_TOOL') != ('OK', 'OK')
+FAIL  test_136 [MemoryError while the receipt is put into text] :: AssertionError: Tuples differ: ('TECH_TOOL', False) != ('TECH_RESOURCE', True)
+FAIL  test_136 [MemoryError while the run record's ending is put into text] :: AssertionError: Tuples differ: ('TECH_TOOL', False) != ('OK', False)
+FAIL  test_136 [a disk without a free byte when the arm returns] :: AssertionError: False is not true : the tool has no write-time hash: nothing beside the attempt folder says what the worker wrote, so an edit after the write cannot be seen
+FAIL  test_136 [a storage error reported after the receipt took its name is no lost receipt] :: AssertionError: Tuples differ: (7, 'TECH_TOOL', 'STARTED') != (0, 'OK', 'NORMAL')
+FAIL  test_136 [every file's bytes are on the storage before it takes its name (a node lost in between)] :: AssertionError: Lists differ: ['name', 'name'] != ['sync']
+FAIL  test_136 [the file system refuses the receipt (file size limit)] :: AssertionError: Tuples differ: ('TECH_TOOL', False) != ('TECH_RESOURCE', True)
+FAIL  test_137 [the signal at rename 2 (after), the arm had returned] :: AssertionError: Tuples differ: ('TECH_TOOL', 'STARTED', 7) != ('OK', 'NORMAL', 0)
+FAIL  test_137 [the signal at rename 2 (before), the arm had returned] :: AssertionError: Tuples differ: ('TECH_TOOL', 'STARTED', 7) != ('OK', 'NORMAL', 0)
+FAIL  test_137 [the signal at rename 3 (after), the arm had returned] :: AssertionError: Tuples differ: ('OK', 'NORMAL', 7) != ('OK', 'NORMAL', 0)
+FAIL  test_137 [the signal at rename 3 (before), the arm had returned] :: AssertionError: Tuples differ: ('TECH_TOOL', 'STARTED', 7) != ('OK', 'NORMAL', 0)
+FAIL  test_137 [the signal at the arm's return] :: AssertionError: Tuples differ: ('TECH_TOOL', 'SIGNAL') != ('OK', 'NORMAL')
+FAIL  test_137 [the signal between the receipt's hand-over and the deferral of signals] :: AssertionError: False is not true : the tool raises the signal between the records
+FAIL  test_138 [a hash file without its attempt folder is not written over] :: AssertionError: 'COMPLETE' != 'REFUSED_EXISTS'
+FAIL  test_138 [nine attempts, nine closed hash files, one arm stopped by the wall limit] :: AssertionError: False is not true : the tool has no write-time hash: nothing beside the attempt folder says what the worker wrote, so an edit after the write cannot be seen
+FAIL  test_139 [a file changed between the hash list and the archive is refused] :: AssertionError: Lists differ: [0, 0] != [2, 2]
+FAIL  test_139 [a hash changed on its way into the archive is refused, formal and partial] :: AssertionError: Lists differ: [0, 0] != [2, 2]
+FAIL  test_139 [a partial bundle at every write boundary of a running worker] :: AssertionError: 'TECH_TOOL' != 'OK'
+FAIL  test_139 [a set read while the worker writes its endings between the reader's own reads] :: AssertionError: False is not true : the tool has no write-time hash: nothing beside the attempt folder says what the worker wrote, so an edit after the write cannot be seen
+FAIL  test_139 [an edited record: no formal bundle, before and after a new summary] :: AssertionError: '3B0_R3_PASS' != '3B0_R3_TECH_HOLD'
+FAIL  test_139 [formal bundle: nine hash files, restored = the same PASS] :: AssertionError: Lists differ: [] != ['S3B0R3_C18_MU50_DT36H_S404/attempt_1.rec[483 chars]son']
+FAIL  test_139 [the partial bundle names the fault] :: AssertionError: 'record_faults=1' not found in 'BUNDLED_PARTIAL file=p.tgz class=partial_or_unverified arms=9/9 sha256=6d35076f837801ab7d9636fa35625d126bb125b4f76f52420ec2be7b46d5969b'
+FAIL  test_140 [(earlier_job_states={'900001': 'TIMEOUT'})] :: AssertionError: 'TECH_TOOL' != 'OK'
+FAIL  test_140 [(earlier_job_states={})] :: AssertionError: 'TECH_TOOL' != 'OK'
+FAIL  test_141 [a frozen file's hash null] :: AssertionError: True is not False : a frozen file's hash null
+FAIL  test_141 [an attempt count as a float] :: AssertionError: True is not False : an attempt count as a float
+FAIL  test_141 [another driver hash] :: AssertionError: True is not False : another driver hash
+FAIL  test_141 [code_sha256 removed] :: AssertionError: True is not False : code_sha256 removed
+FAIL  test_141 [env removed] :: AssertionError: True is not False : env removed
+FAIL  test_141 [frozen_pins_ok false] :: AssertionError: True is not False : frozen_pins_ok false
+FAIL  test_141 [physics_result 0] :: AssertionError: True is not False : physics_result 0
+FAIL  test_141 [posthoc_amendment 1] :: AssertionError: True is not False : posthoc_amendment 1
+FAIL  test_141 [stage3_go 0] :: AssertionError: True is not False : stage3_go 0
+FAIL  test_141 [wall_s removed] :: AssertionError: True is not False : wall_s removed
+FAIL  test_142 [(name="'Er\\xeb'")] :: AssertionError: True is not False
+FAIL  test_142 [(name="'None'")] :: AssertionError: True is not False
+FAIL  test_142 [(name="'True'")] :: AssertionError: True is not False
+FAIL  test_142 [(name="'class'")] :: AssertionError: True is not False
+FAIL  test_142 [] :: AssertionError: Lists differ: [] != ['python_cause_type']
+FAIL  test_142 [docs/reviews/suyoung_next_registrations_20261125/driver/driver.py] :: AssertionError: False is not True : the name Python 3.14 gives, on every interpreter
+FAIL  test_142 [scripts/coating_mpm_cluster_stage2b.py] :: AssertionError: False is not True : the name Python 3.14 gives, on every interpreter
+FAIL  test_142 [scripts/coating_mpm_cluster_stage2c.py] :: AssertionError: False is not True : the name Python 3.14 gives, on every interpreter
+FAIL  test_142 [scripts/coating_mpm_impact_pilot.py] :: AssertionError: False is not True : the name Python 3.14 gives, on every interpreter
+FAIL  test_142 [scripts/coating_mpm_stage3a.py] :: AssertionError: False is not True : the name Python 3.14 gives, on every interpreter
+FAIL  test_142 [scripts/coating_mpm_stage3b.py] :: AssertionError: False is not True : the name Python 3.14 gives, on every interpreter
+FAIL  test_142 [scripts/coating_mpm_stage3b_r2.py] :: AssertionError: False is not True : the name Python 3.14 gives, on every interpreter
+# Ran 143 tests in 222.085s | FAILED (failures=119, errors=3, skipped=1)

@@ -1,0 +1,39 @@
+# coating r3 v2.7 - files changed on the branch (git diff 7bfaeabc2 e1ffeba7a); the records commit after e1ffeba7a adds only files under v27/
+$ git log --reverse --oneline 7bfaeabc2..e1ffeba7a
+84bb88fde coating r3 v2.7: tests first for the two-window verdicts on v2.6 (12 P1, 5 P2, 3 P3)
+6c18cc542 coating r3 v2.7: tests-first red record (v2.6 tool on the tests-first tree: 143 ran, 119 sub-failures + 3 errors, 70 controls green)
+44830ffc0 coating r3 v2.7: write-time hashes of an attempt's records; one rule at every pin boundary; accounting rounds replaced as a whole; DWELL samples by phase step
+9abec903d coating r3 v2.7: more test inputs after the first mutation run and an every-line check of the endings (tests only, tool unchanged)
+e1ffeba7a coating r3 v2.7: 256 KB held for the endings; rerun and rerun-env show what the queue answered
+$ git diff --name-status 7bfaeabc2 e1ffeba7a
+A	docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md
+M	docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+M	docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+A	docs/reviews/coating_stage3b0_r3_run_20261216/v27/evidence/scripts/failure_lines.py
+A	docs/reviews/coating_stage3b0_r3_run_20261216/v27/evidence/tests_first_red_failures_v26.txt
+A	docs/reviews/coating_stage3b0_r3_run_20261216/v27/tests_first_red_20261222.md
+M	scripts/coating_mpm_stage3b0_r3.py
+M	scripts/test_coating_mpm_stage3b0_r3.py
+$ git diff --numstat 7bfaeabc2 e1ffeba7a
+45	0	docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md
+63	13	docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+62	12	docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+45	0	docs/reviews/coating_stage3b0_r3_run_20261216/v27/evidence/scripts/failure_lines.py
+125	0	docs/reviews/coating_stage3b0_r3_run_20261216/v27/evidence/tests_first_red_failures_v26.txt
+49	0	docs/reviews/coating_stage3b0_r3_run_20261216/v27/tests_first_red_20261222.md
+449	129	scripts/coating_mpm_stage3b0_r3.py
+1642	14	scripts/test_coating_mpm_stage3b0_r3.py
+# sha256 (v2.6 = 7bfaeabc2 · v2.7 = e1ffeba7a)
+cd40cfbb2a60b9103f06db85ab9029df84b426b8dfaac3c664fea3a9c5375b27  19029f336ef8e63f07ab68c58b27f2f3c755fe5c62714e4c93baf53ba08d9502  scripts/coating_mpm_stage3b0_r3.py
+e69fb6dab460acca1437c69b964e34566a5bbb6d69d4f2e6a7cbb03f81bb7eda  e760a045917339631ea7ddc82763201c69e7dd6e07da7c7a9426f37c5bf4a3d2  scripts/test_coating_mpm_stage3b0_r3.py
+0f6c693d2e644334608fd17b1d7e9ded0e22bd74833d16b8970be497134f1bee  f147cf04ec8372b316042c0d5093e144495e96b4bb87d065ba3fac30de6357d0  docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+09b728b0b0455335ca1b770a88bb83914cf6342d29f1378bbf37d91b7462428c  41731dcdc3a5ff1e34616d61c86ef34ad7984ff211511879e83c4f3cf6d55bfe  docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe  0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe  scripts/make_coating_stage3b0_r3_block.py
+e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039  e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039  docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227  b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227  docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md
+# runner md5 (the block's gate): 7467fae41dd19ff84f52952da505466f -> 6a7cfa2e2150ca93a6a2f4e1e20029d3
+# the 20 runner pins that changed
+1c1
+< cd40cfbb2a60b9103f06db85ab9029df84b426b8dfaac3c664fea3a9c5375b27  scripts/coating_mpm_stage3b0_r3.py
+---
+> 19029f336ef8e63f07ab68c58b27f2f3c755fe5c62714e4c93baf53ba08d9502  scripts/coating_mpm_stage3b0_r3.py

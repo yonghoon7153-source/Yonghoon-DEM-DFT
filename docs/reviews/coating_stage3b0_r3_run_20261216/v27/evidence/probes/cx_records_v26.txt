@@ -1,0 +1,19 @@
+3.10.20 1.26.4 core loop (1209, 1644)
+clean OK [] final OK 3B0_R3_PASS verify True 0
+blade 4e-17 W_b 0.0 scale 3.166725394818511e-05 limit 3.166725394818511e-17 violation True a OK
+count=1 FAIL [] final FAIL 3B0_R3_HOLD verify True 0
+count=0 only OK [] final OK 3B0_R3_PASS verify True 0
+all b indicators zero OK [] final OK 3B0_R3_PASS verify True 0
+kernel control TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
+missing calls TECH_TOOL ['NONFINITE_RECORD_IDENTITY:OBSERVER_COUNTERS_INVALID:real_projection_calls', 'OBSERVER_COUNTERS_INVALID:real_projection_calls'] final TECH_TOOL 3B0_R3_TECH_HOLD verify True 2
+extra=0 TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
+wrong phase counts TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
+no core line TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
+empty list message TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
+normal memory TECH_RESOURCE [] final TECH_RESOURCE 3B0_R3_TECH_HOLD verify True 0
+MemoryError is MemoryError True
+array memory TECH_RESOURCE [] final TECH_RESOURCE 3B0_R3_TECH_HOLD verify True 0
+K_before positive infinity -> blade -inf TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
+K_after positive infinity -> blade -inf TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
+inconsistent twins, dropped=0 TECH_TOOL ['OBSERVER_DUPLICATE_FIELD:W'] final TECH_TOOL 3B0_R3_TECH_HOLD verify True 2
+inconsistent twins, dropped=1 TECH_ARM [] final FAIL 3B0_R3_HOLD verify True 0
