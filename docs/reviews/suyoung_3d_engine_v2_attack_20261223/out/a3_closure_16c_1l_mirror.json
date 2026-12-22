@@ -1,0 +1,45 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "cells": 16,
+  "layers": 1,
+  "wall": "mirror",
+  "touch": "local_gap",
+  "mach": 0.02,
+  "to": 0.6,
+  "tip": null,
+  "edge": null,
+  "tag": "",
+  "save": false
+ },
+ "leads": [
+  0.235,
+  0.35
+ ],
+ "at_pressure_gpa": {
+  "0.3": {
+   "height": 0.609999999999932,
+   "porosity_lid_program": 0.14164135147810308,
+   "pores_left_deformed": 0.14955157153791676,
+   "mean_J": 0.9907844814362443,
+   "beyond_the_walls": 0.004520166898470098,
+   "slip_over_w": -0.024593939649662826,
+   "remainder_over_w": 0.07574979007367556,
+   "unsolved": 0,
+   "list_use": 0.33220108695652173
+  },
+  "0.6": {
+   "height": 0.519999999999942,
+   "porosity_lid_program": -0.006920722304533111,
+   "pores_left_deformed": 0.015932027225840528,
+   "mean_J": 0.9773043209617627,
+   "beyond_the_walls": 0.0070120537783959205,
+   "slip_over_w": -0.02449426876024484,
+   "remainder_over_w": 0.08218435964101269,
+   "unsolved": 0,
+   "list_use": 0.33474864130434784
+  }
+ }
+}

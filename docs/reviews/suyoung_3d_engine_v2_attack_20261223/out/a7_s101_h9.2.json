@@ -1,0 +1,103 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "inputs": {
+  "seed": 101,
+  "height": 9.2,
+  "cells": [
+   8
+  ],
+  "colours_at": [
+   8,
+   12,
+   14
+  ],
+  "out": "out/a7_s101_h9.2.json"
+ },
+ "porosity": 0.14474123909745273,
+ "relaxed": {
+  "worst_am_am_overlap_um": 0.3433507676230496,
+  "mean_se_se_overlap_um": 0.06622516584990275,
+  "worst_am_se_overlap_um": 0.3433507676230496
+ },
+ "se_volume_kept": 0.9998,
+ "lists_8_cells": {
+  "room_nodes_bodies_pairs": [
+   1352960,
+   3382400,
+   2705920
+  ],
+  "local_gap": {
+   "nodes_bodies_pairs": [
+    882006,
+    2173476,
+    1840979
+   ],
+   "use_of_room": [
+    0.652,
+    0.643,
+    0.68
+   ],
+   "list_fraction_needed": 0.238
+  },
+  "mirror": {
+   "nodes_bodies_pairs": [
+    912121,
+    2205696,
+    1843177
+   ],
+   "use_of_room": [
+    0.674,
+    0.652,
+    0.681
+   ],
+   "list_fraction_needed": 0.238
+  },
+  "contact_nodes_by_number_of_bodies": {
+   "2": 462192,
+   "3": 289427,
+   "4": 75526,
+   "5": 5007,
+   "6": 343
+  }
+ },
+ "colours_8_cells": {
+  "bodies_in_one_cell_max": 3,
+  "AM": {
+   "colours_needed": 4,
+   "neighbours_mean": 5.4,
+   "neighbours_max": 6
+  },
+  "SE": {
+   "colours_needed": 12,
+   "neighbours_mean": 21.6,
+   "neighbours_max": 43
+  }
+ },
+ "colours_12_cells": {
+  "bodies_in_one_cell_max": 3,
+  "AM": {
+   "colours_needed": 4,
+   "neighbours_mean": 5.4,
+   "neighbours_max": 6
+  },
+  "SE": {
+   "colours_needed": 8,
+   "neighbours_mean": 13.3,
+   "neighbours_max": 24
+  }
+ },
+ "colours_14_cells": {
+  "bodies_in_one_cell_max": 3,
+  "AM": {
+   "colours_needed": 4,
+   "neighbours_mean": 5.4,
+   "neighbours_max": 6
+  },
+  "SE": {
+   "colours_needed": 8,
+   "neighbours_mean": 11.7,
+   "neighbours_max": 21
+  }
+ }
+}

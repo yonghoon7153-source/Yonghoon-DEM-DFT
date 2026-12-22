@@ -1,0 +1,50 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "cells": 12,
+  "wall": "mirror",
+  "mach": 0.02,
+  "to": 10.0,
+  "tag": ""
+ },
+ "at_floor_load": {
+  "1.0": {
+   "am_share": 0.0,
+   "apex_cells": 8.288183260258606,
+   "apex_um": 0.6906819383548838,
+   "se_below_floor": 0.0002774694783573807,
+   "se_inside_am": 0.00031710797526557794,
+   "lid_over_floor": 0.8028809467042811,
+   "unsolved": 0
+  },
+  "2.0": {
+   "am_share": 0.0,
+   "apex_cells": 1.3728623240437452,
+   "apex_um": 0.1144051936703121,
+   "se_below_floor": 0.0018630093546852713,
+   "se_inside_am": 0.0026359600443951175,
+   "lid_over_floor": 0.941882628395503,
+   "unsolved": 0
+  },
+  "4.0": {
+   "am_share": 0.0,
+   "apex_cells": -0.17823769903248543,
+   "apex_um": -0.014853141586040453,
+   "se_below_floor": 0.02427857935627081,
+   "se_inside_am": 0.012069922308546062,
+   "lid_over_floor": 1.0110065533798265,
+   "unsolved": 0
+  },
+  "6.0": {
+   "am_share": 0.00019312127691513848,
+   "apex_cells": -0.43675436954519054,
+   "apex_um": -0.03639619746209921,
+   "se_below_floor": 0.031889170762644685,
+   "se_inside_am": 0.020988584112890445,
+   "lid_over_floor": 0.9899073631676985,
+   "unsolved": 649
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "lead 0.0, plane at 0 degrees": {
+  "mean": -0.24,
+  "by_height_of_the_plane": [
+   -0.24,
+   -0.24,
+   -0.24
+  ],
+  "smallest_largest": [
+   -0.24,
+   -0.24
+  ]
+ },
+ "lead 0.0, plane at 10 degrees": {
+  "mean": -0.255,
+  "by_height_of_the_plane": [
+   -0.255,
+   -0.255,
+   -0.255
+  ],
+  "smallest_largest": [
+   -0.258,
+   -0.25
+  ]
+ },
+ "lead 0.0, plane at 26.565 degrees": {
+  "mean": -0.268,
+  "by_height_of_the_plane": [
+   -0.268,
+   -0.268,
+   -0.269
+  ],
+  "smallest_largest": [
+   -0.276,
+   -0.26
+  ]
+ },
+ "lead 0.0, plane at 45 degrees": {
+  "mean": -0.263,
+  "by_height_of_the_plane": [
+   -0.264,
+   -0.263,
+   -0.263
+  ],
+  "smallest_largest": [
+   -0.267,
+   -0.259
+  ]
+ },
+ "lead 0.235, plane at 0 degrees": {
+  "mean": 0.0,
+  "by_height_of_the_plane": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "smallest_largest": [
+   0.0,
+   0.0
+  ]
+ },
+ "lead 0.235, plane at 10 degrees": {
+  "mean": -0.02,
+  "by_height_of_the_plane": [
+   -0.02,
+   -0.02,
+   -0.02
+  ],
+  "smallest_largest": [
+   -0.023,
+   -0.016
+  ]
+ },
+ "lead 0.235, plane at 26.565 degrees": {
+  "mean": -0.033,
+  "by_height_of_the_plane": [
+   -0.033,
+   -0.033,
+   -0.034
+  ],
+  "smallest_largest": [
+   -0.041,
+   -0.025
+  ]
+ },
+ "lead 0.235, plane at 45 degrees": {
+  "mean": -0.027,
+  "by_height_of_the_plane": [
+   -0.027,
+   -0.027,
+   -0.028
+  ],
+  "smallest_largest": [
+   -0.031,
+   -0.024
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "cells": 8,
+  "wall": "local_gap",
+  "stop": 0.8,
+  "hold": 4000,
+  "mach": 0.01,
+  "tag": ""
+ },
+ "at_lid_stop": {
+  "step": 6100.0,
+  "lid_load": 0.7130510261771223,
+  "floor_load": 0.7556331800929876,
+  "se_share_below_floor": 0.08088235294117647,
+  "se_deepest_cells": 0.37938587642207366,
+  "am_deepest_cells": -0.0,
+  "am_lowest_point_cells": 1.0510640393386685,
+  "slip_over_w": 0.0017414386265077117
+ },
+ "at_end_of_hold": {
+  "step": 10100.0,
+  "lid_load": 0.5990163472368047,
+  "floor_load": 0.5974426990411912,
+  "se_share_below_floor": 0.13465073529411764,
+  "se_deepest_cells": 0.49106190562817176,
+  "am_deepest_cells": -0.0,
+  "am_lowest_point_cells": 0.8608901692234818,
+  "slip_over_w": 0.0022097187066153576
+ }
+}

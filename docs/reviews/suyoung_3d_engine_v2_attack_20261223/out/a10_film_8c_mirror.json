@@ -1,0 +1,86 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "cells": 8,
+  "wall": "mirror",
+  "mach": 0.02,
+  "to": 20.0,
+  "tag": ""
+ },
+ "at_floor_load": {
+  "1.0": {
+   "am_share": 0.0,
+   "apex_cells": 4.999104104170851,
+   "apex_um": 0.6248880130213563,
+   "se_below_floor": 0.0,
+   "se_inside_am": 0.00039390756302520993,
+   "lid_over_floor": 0.9567260709250064,
+   "unsolved": 0
+  },
+  "2.0": {
+   "am_share": 0.0,
+   "apex_cells": 1.5091290522498806,
+   "apex_um": 0.18864113153123507,
+   "se_below_floor": 0.002888655462184872,
+   "se_inside_am": 0.00919117647058823,
+   "lid_over_floor": 0.8995204598233308,
+   "unsolved": 0
+  },
+  "4.0": {
+   "am_share": 0.0,
+   "apex_cells": 0.022658196801826236,
+   "apex_um": 0.0028322746002282795,
+   "se_below_floor": 0.03472951680672268,
+   "se_inside_am": 0.011685924369747896,
+   "lid_over_floor": 1.0129984215471555,
+   "unsolved": 0
+  },
+  "6.0": {
+   "am_share": 0.0,
+   "apex_cells": -0.1712293060827026,
+   "apex_um": -0.021403663260337824,
+   "se_below_floor": 0.04687499999999999,
+   "se_inside_am": 0.017134978991596633,
+   "lid_over_floor": 0.9762308241839853,
+   "unsolved": 22
+  },
+  "8.0": {
+   "am_share": 0.020652706660716082,
+   "apex_cells": -0.3651168089672314,
+   "apex_um": -0.04563960112090393,
+   "se_below_floor": 0.05737920168067226,
+   "se_inside_am": 0.026720063025210083,
+   "lid_over_floor": 0.9854821627265686,
+   "unsolved": 461
+  },
+  "10.0": {
+   "am_share": 0.1723260668275902,
+   "apex_cells": -0.494375144223584,
+   "apex_um": -0.061796893027948,
+   "se_below_floor": 0.06499474789915966,
+   "se_inside_am": 0.03669905462184872,
+   "lid_over_floor": 0.9457960204441905,
+   "unsolved": 628
+  },
+  "15.0": {
+   "am_share": 0.44805720128769405,
+   "apex_cells": -0.6882626471081128,
+   "apex_um": -0.0860328308885141,
+   "se_below_floor": 0.07668067226890754,
+   "se_inside_am": 0.05304621848739496,
+   "lid_over_floor": 0.9809683065160619,
+   "unsolved": 825
+  },
+  "20.0": {
+   "am_share": 0.6213642326249977,
+   "apex_cells": -0.9467793176208179,
+   "apex_um": -0.11834741470260224,
+   "se_below_floor": 0.08908876050420166,
+   "se_inside_am": 0.08075105042016803,
+   "lid_over_floor": 0.9641810810944751,
+   "unsolved": 1056
+  }
+ }
+}

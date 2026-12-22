@@ -1,0 +1,37 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "results": {
+  "ties, wall mirror": {
+   "nodes_of_three_or_more_in_the_last_step": 170,
+   "of_these_with_two_equal_masses": 0,
+   "lid_pressure_gpa": 0.0,
+   "other_colours": {
+    "coordinates_bit_equal": 1.0,
+    "largest_difference_cells": 0.0,
+    "largest_pressure_difference_gpa": 0.0
+   },
+   "shaken": {
+    "coordinates_bit_equal": 0.0,
+    "largest_difference_cells": 2.4577874988551685e-06,
+    "largest_pressure_difference_gpa": 6.13526986992241e-08
+   }
+  },
+  "ties, wall local_gap": {
+   "nodes_of_three_or_more_in_the_last_step": 121,
+   "of_these_with_two_equal_masses": 0,
+   "lid_pressure_gpa": 1.8851718722275074e-08,
+   "other_colours": {
+    "coordinates_bit_equal": 1.0,
+    "largest_difference_cells": 0.0,
+    "largest_pressure_difference_gpa": 0.0
+   },
+   "shaken": {
+    "coordinates_bit_equal": 0.0,
+    "largest_difference_cells": 2.5574319124643807e-06,
+    "largest_pressure_difference_gpa": 5.11956018134363e-08
+   }
+  }
+ }
+}

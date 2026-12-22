@@ -1,0 +1,87 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "default_max_load_steps": 160000,
+ "mach": 0.0025,
+ "results": {
+  "s101 8 cells": {
+   "lid_start_um": 18.041,
+   "lid_height_after_160000_steps_um": 9.962,
+   "porosity_there": 0.21,
+   "steps_to_height": {
+    "10.7": 145389,
+    "10.0": 159252,
+    "9.2": 175097
+   },
+   "hold_steps": 660,
+   "reached_target": false,
+   "done": true
+  },
+  "s101 12 cells": {
+   "lid_start_um": 18.02,
+   "lid_height_after_160000_steps_um": 12.634,
+   "porosity_there": 0.377,
+   "steps_to_height": {
+    "10.7": 217464,
+    "10.0": 238259,
+    "9.2": 262026
+   },
+   "hold_steps": 990,
+   "reached_target": false,
+   "done": true
+  },
+  "s101 14 cells": {
+   "lid_start_um": 18.014,
+   "lid_height_after_160000_steps_um": 13.398,
+   "porosity_there": 0.413,
+   "steps_to_height": {
+    "10.7": 253501,
+    "10.0": 277763,
+    "9.2": 305490
+   },
+   "hold_steps": 1155,
+   "reached_target": false,
+   "done": true
+  },
+  "s202 8 cells": {
+   "lid_start_um": 18.034,
+   "lid_height_after_160000_steps_um": 9.955,
+   "porosity_there": 0.21,
+   "steps_to_height": {
+    "10.7": 145252,
+    "10.0": 159116,
+    "9.2": 174960
+   },
+   "hold_steps": 660,
+   "reached_target": false,
+   "done": true
+  },
+  "s202 12 cells": {
+   "lid_start_um": 18.013,
+   "lid_height_after_160000_steps_um": 12.627,
+   "porosity_there": 0.377,
+   "steps_to_height": {
+    "10.7": 217259,
+    "10.0": 238055,
+    "9.2": 261821
+   },
+   "hold_steps": 990,
+   "reached_target": false,
+   "done": true
+  },
+  "s202 14 cells": {
+   "lid_start_um": 18.007,
+   "lid_height_after_160000_steps_um": 13.391,
+   "porosity_there": 0.412,
+   "steps_to_height": {
+    "10.7": 253263,
+    "10.0": 277524,
+    "9.2": 305252
+   },
+   "hold_steps": 1155,
+   "reached_target": false,
+   "done": true
+  }
+ }
+}

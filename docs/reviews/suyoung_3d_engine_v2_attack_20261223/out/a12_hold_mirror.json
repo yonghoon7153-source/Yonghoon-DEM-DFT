@@ -1,0 +1,97 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "bed": [
+  "--cells",
+  "4",
+  "--seed",
+  "102",
+  "--lx",
+  "3",
+  "--ly",
+  "3",
+  "--lz",
+  "4.5",
+  "--d-am",
+  "1.5",
+  "--n-am",
+  "4",
+  "--colours",
+  "4",
+  "16",
+  "--touch",
+  "local_gap",
+  "--wall-touch",
+  "mirror",
+  "--threads",
+  "1",
+  "--list-fraction",
+  "1.0"
+ ],
+ "results": {
+  "status": "OK",
+  "schedule": {
+   "reached_target": true,
+   "steps_load": 32060,
+   "steps_hold": 3301,
+   "steps_unload": 2003,
+   "slow_from_step": 26400,
+   "detached": true,
+   "detach_step": 1590,
+   "recontacts": 0
+  },
+  "steps_per_crossing": 42.19040542885004,
+  "lowest_lid_pressure_in_the_hold": 0.2230862610881657,
+  "highest": 0.2908344684282646,
+  "unsolved": 2726,
+  "iterated": 32174784,
+  "read": {
+   "just before the hold": {
+    "steps": 0,
+    "p_lid": 0.30162892259519375,
+    "p_floor": 0.3015221554089031,
+    "am_share_lid": 0.61732563830642,
+    "am_share_floor": 0.24854286965667546,
+    "porosity": 0.1977641752615823,
+    "kinetic_over_w": 0.0001471908072641761,
+    "slip_over_w": -0.031996096597797855,
+    "remainder_over_w": 0.24157139931782148
+   },
+   "1.3 crossings of this bed": {
+    "steps": 60,
+    "p_lid": 0.2850816420346394,
+    "p_floor": 0.2960950647168633,
+    "am_share_lid": 0.6256388113054219,
+    "am_share_floor": 0.24438003492408283,
+    "porosity": 0.19775628576737092,
+    "kinetic_over_w": 5.0341556007460563e-05,
+    "slip_over_w": -0.03400979999151761,
+    "remainder_over_w": 0.2422547214336627
+   },
+   "400 reference steps": {
+    "steps": 340,
+    "p_lid": 0.2783476272953557,
+    "p_floor": 0.27646370036096835,
+    "am_share_lid": 0.6502491475837849,
+    "am_share_floor": 0.22864637915455407,
+    "porosity": 0.19766048041767148,
+    "kinetic_over_w": 3.5614476493524035e-05,
+    "slip_over_w": -0.04611567674152697,
+    "remainder_over_w": 0.24462156435356483
+   },
+   "4000 reference steps": {
+    "steps": 3301,
+    "p_lid": 0.2230862610881657,
+    "p_floor": 0.22307040585145654,
+    "am_share_lid": 0.6235334345596141,
+    "am_share_floor": 0.20483619487909888,
+    "porosity": 0.19424664166459615,
+    "kinetic_over_w": 1.7110238349143997e-06,
+    "slip_over_w": -0.20831283317288332,
+    "remainder_over_w": 0.27648170741815054
+   }
+  },
+  "target": 0.3
+ }
+}
