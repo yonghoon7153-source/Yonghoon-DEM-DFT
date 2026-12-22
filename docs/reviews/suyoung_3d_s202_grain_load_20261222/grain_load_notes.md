@@ -2,6 +2,8 @@
 
 > **지위** — `DEVELOPMENT_DATA_ONLY` · 기록 도구와 작은 CPU 시험뿐 · GPU 0 · 서버 0 · 실제 팔 결과 0.  계획 = 같은 폴더 `plan.md`.
 > **도구** — `scripts/suyoung_3d_grain_load.py` · **시험** — `scripts/test_suyoung_3d_grain_load.py` (시험 커밋이 먼저).
+> **⚠ 12-22 저녁 — 쓰임이 바뀜** (1저자 *"접촉 규칙부터"*): 옛 규칙 네 팔은 돌리지 않는다.  이 도구는 옛 프로그램에서 ① 셋 이상 만난 노드 · 같은 색 노드의 몫 ② 번호만 섞은 8 칸 짝의 알갱이별 하중을 재는 데 쓴다.  차례 = `docs/reviews/suyoung_3d_foundation_20261222/roadmap.md` · 새 엔진 = `docs/reviews/suyoung_3d_engine_v2_20261222/design.md`.
+> **세션 재확인 (12-22)** — 시험 52 개를 다시 돌려 모두 통과 (묶음 열하나 · CPU) · 잠긴 프로그램 지문 `76d0cf3a…` 그대로 · 쌍 차례의 영향은 따로 짠 스크립트로 재현 (`docs/reviews/suyoung_3d_foundation_20261222/calc/toy_order_session.py`) · GPU 에서는 아무도 돌리지 않았다.
 > **잠긴 생산자** `scripts/suyoung_3d_am_benchmark.py` = 0 바이트 바뀜 (sha256 `76d0cf3a…` · W1H 도구의 핀과 같음).
 
 ## 0. 한눈에
