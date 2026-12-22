@@ -26,6 +26,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tarfile
@@ -68,7 +69,8 @@ def book(change=None):
         jobs = json.loads(f.read_text()) if f.exists() else {}
         out = change(jobs) if change else None
         if change:
-            f.write_text(json.dumps(jobs))
+            (D / "jobs.new").write_text(json.dumps(jobs))
+            os.replace(D / "jobs.new", f)
         return jobs, out
 with open(D / "calls.txt", "a") as fh:
     fh.write(me + " " + " ".join(sys.argv[1:]) + "\n")
@@ -122,21 +124,12 @@ elif me == "supervise":
     while p.poll() is None:
         t = time.time() - t0
         if t > limit - lead and not warned:
-            os.kill(p.pid, signal.SIGTERM)                 # B: the batch shell alone
+            (os.killpg if os.environ.get("FAKE_SIGNAL_ALL") else os.kill)(p.pid, signal.SIGTERM)       # B: the batch shell alone (or, asked for, every process of the job)
             warned = True
-        if t > limit:
+        if t > limit and state is None:
             state = "TIMEOUT"
-            os.killpg(p.pid, signal.SIGTERM)
-            try:
-                p.wait(3)
-            except subprocess.TimeoutExpired:
-                os.killpg(p.pid, signal.SIGKILL)
-                p.wait()
+            os.killpg(p.pid, signal.SIGTERM)               # to every process of the job
         time.sleep(0.05)
-    try:
-        os.killpg(p.pid, signal.SIGKILL)                   # nothing of a job outlives it
-    except ProcessLookupError:
-        pass
     book(lambda jobs: jobs[n].update(state=state or ("COMPLETED" if p.returncode == 0 else "FAILED"), end=time.time(), code=p.returncode))
 elif me == "squeue":
     if os.environ.get("FAKE_SQUEUE_FAILS"):
@@ -157,10 +150,8 @@ elif me == "sacct":
 elif me == "scancel":
     args = sys.argv[1:]
     job = book()[0][args[-1]]
-    if "--batch" in args:
-        os.kill(job["pid"], signal.SIGTERM)
-    else:
-        os.killpg(job["pid"], signal.SIGKILL if os.environ.get("FAKE_KILL") else signal.SIGTERM)
+    assert "--batch" in args and "--signal=TERM" in args, args
+    os.kill(job["pid"], signal.SIGTERM)
 elif me == "sinfo":
     print(os.environ.get("FAKE_SINFO", "nodeA mix 40/40/0/80 gpu:rtx3090:4 gpu:rtx3090:2(IDX:0-1)\nnodeB mix 60/20/0/80 gpu:rtx3090:4 gpu:rtx3090:3(IDX:0-2)"))
 elif me == "curl":
@@ -400,6 +391,10 @@ class Paste(Temp):
         self.assertEqual(len(c.calls("sbatch")), 1)
         self.assertIn("아직 큐에 있음", c.tool(1, "collect").stdout)
         self.assertIn("990001 eng2a PENDING", c.tool(1, "status").stdout)
+        other = Cluster(self.d / "other", SHIM)
+        other.paste(with_repository(real_blocks()[1]))
+        other.tool(1, "start retry")
+        self.assertEqual(other.calls("sbatch"), ["sbatch --parsable --job-name=eng2a gpu2_job.sh b1 --retry"])
 
     def test_block_2_waits_for_the_word_and_sends_four_jobs(self):
         c = self.ready(2)
@@ -424,7 +419,8 @@ import argparse, json, os, signal, sys, time
 from pathlib import Path
 CODE_SHA256 = "x"
 class Engine:
-    n_pts, steps = 7, 0
+    n_pts, steps, n_lost = 7, 0, {None: 0}
+    def frame(self): return dict(stop=self.n_lost[None] > 5, surface_points_lost=self.n_lost[None])
     def run(self, n, v=0.0):
         time.sleep(float(os.environ.get("STEP_S", "0.002"))); self.steps += n
 class bed: pass
@@ -456,7 +452,7 @@ def main(argv):
             if a.name == "hungry" and done == 12 and a.list_fraction < 1.5: return save(f"stopped_step_{done}", "LIST_FULL: nodes, bodies, pairs needed now (9, 9, 9), room (8, 8, 8): list_fraction 1.30 at least, it was 1", 4)
             if a.name == "short": return save(f"stopped_step_{done}", "TARGET_NOT_REACHED: 0.1 of 0.3 GPa after 9 loading steps", 3)
             if a.name.startswith("broken") and done == 7 and not Path("mended").exists(): me["status"] = "SURFACE_POINTS_LOST: 9 of 9"; rec.update(status=me["status"], exit_code=5); r.write_text(json.dumps(rec)); return 5
-            if a.name == "silent" and done == 3 and not Path("mended").exists(): os.kill(os.getpid(), signal.SIGKILL)
+            if a.name == "silent" and done == 3 and not Path("mended").exists(): os._exit(137)
     return save(f"end_{a.stop_after}", "OK", 0)
 '''
 
@@ -509,7 +505,7 @@ class Runner(Temp):
         self.assertEqual((code, len(self.item("one")["attempts"]), self.call("lanes")[1]), (0, 1, "\n"))
 
     def test_cut_and_gone_on(self):
-        self.plan(dict(x=["one", "two"]), one=dict(args=["--frames", "60"]))
+        self.plan(dict(x=["one", "two"]), one=dict(args=["--frames", "150"]))
         for k in range(12):
             p = self.start("job", "x", STEP_S="0.02")
             t0 = time.time()
@@ -524,7 +520,7 @@ class Runner(Temp):
             self.assertEqual(json.loads((self.run_ / "out/lanes/x.json").read_text())["status"], "CUT")
             self.assertEqual(self.call("lanes")[1], "x\n")
         self.assertGreater(k, 0, "it was never cut")
-        self.assertEqual([f["steps"] for f in self.frames("one")], list(range(1, 61)))                    # nothing twice, nothing left out
+        self.assertEqual([f["steps"] for f in self.frames("one")], list(range(1, 151)))                   # nothing twice, nothing left out
         self.assertEqual([f["steps"] for f in self.frames("two")], list(range(1, 31)))
         self.assertTrue(any(a.get("cut") for a in self.item("one")["attempts"]))
 
@@ -535,7 +531,7 @@ class Runner(Temp):
                 self.assertEqual(rn.job("x"), rn.CUT)
         self.assertEqual((self.item("one")["status"], (self.run_ / "out/items/two.json").exists()), ("DONE", False))
 
-    def test_killed_without_a_word(self):
+    def test_ended_without_a_word(self):
         """The machine went down: no end is written anywhere.  Before the first state the bed starts anew (the engine refuses a used name), after it the bed goes on."""
         self.plan(dict(x=["silent"]))
         self.call("job", "x")
@@ -564,6 +560,7 @@ class Runner(Temp):
         self.plan(dict(x=["short", "one"]))
         self.assertEqual(self.call("job", "x")[0], 0)
         self.assertEqual([self.item(q)["status"] for q in ("short", "one")], ["NOT_REACHED", "DONE"])
+        self.assertEqual([q["file"] for q in self.item("short")["states"]], ["short.part1.state_stopped_step_1.npz"])     # with more steps it could go on from there
 
     def test_failures(self):
         self.plan(dict(x=["broken1", "one", "broken2", "two"], y=["broken3", "after3", "three"]), broken2=dict(must=True), after3=dict(after=["broken3"]))
@@ -603,10 +600,13 @@ class Runner(Temp):
         with mock.patch.dict(sys.modules, dict(suyoung_3d_engine_v2=eng)), mock.patch.object(rn, "write_clock"):
             self.assertEqual(rn.bed(True, "c", ["RUN"]), 0)
         self.assertEqual(self.got[0][1], dict(cells=3, old_colours=True, options=dict(contact_rule="legacy_pairwise"), name="n"))
+        s = eng.Engine()
+        s.n_lost = {None: 9}
+        self.assertEqual(s.frame(), dict(stop=False, surface_points_lost=9))                                 # surface points play no part in that rule: counted, no stop
 
     def test_pack_takes_the_names_out(self):
         self.plan(dict(x=["one", "two"]))
-        self.assertIn("NOT_FINISHED: one two", self.call("pack", "r.tgz")[1])
+        self.assertIn("NOT_FINISHED (덜 끝남): one two", self.call("pack", "r.tgz")[1])
         self.call("job", "x")
         home = self.d / "home_of_acct1234"
         home.mkdir()
@@ -625,6 +625,8 @@ class Runner(Temp):
         self.assertEqual([q["file"] for q in man["states_left_on_the_server"]], ["one.part1.state_end_hold.npz", "two.part1.state_end_hold.npz"])
         sums = dict(reversed(q.split("  ")) for q in files["SHA256SUMS"][1].decode().splitlines())
         self.assertEqual(sums, {q: hashlib.sha256(raw).hexdigest() for q, (_, raw) in files.items() if q != "SHA256SUMS"})
+        (self.run_ / "out/beds/one.json").write_text("{")
+        self.assertIn("NOT_READABLE", self.call("pack", "r.tgz", **env)[1])
 
     def test_the_clock_changes_nothing(self):
         """Places and centres read once per step: the arrays are those of the engine, and cannot be written into by mistake."""
@@ -656,9 +658,9 @@ class Runner(Temp):
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def made_up_return(folder, stage, change=lambda f: None, tiny=False):
+def made_up_return(folder, stage, change=lambda f: None):
     """A return of the real plan with made-up numbers that meet every line.  change: last touch on the files {name: object or text} before they are packed."""
-    p = mk.plan(stage, tiny)
+    p = mk.plan(stage)
     f, ref = {"plan.json": p}, mk.ROOT / mk.ENGINE_DIR / "known_solutions" / "out"
     arch = "cuda" if p["arch"] == "cuda" else "x64"
     for lane, names in p["lanes"].items():
@@ -719,7 +721,7 @@ def made_up_bed(f, p, name, q, opt, arch):
     load = [frame(20 * (i + 1), "load", 5.5 - 0.01 * i, 0.30 * (i / 299.0) ** 3 + wobble * math.sin(i)) for i in range(300)]
     hold = [frame(6000 + 20 * (i + 1), "hold", 2.51, 0.28) for i in range(5)]
     opened = [frame(6100 + 20 * (i + 1), "unload", 2.51 + 0.02 * i, max(0.0, 0.28 - 0.1 * i)) for i in range(6)]
-    part = lambda n, run, frames, status, ended: dict(part=n, run=run, id=f"{run}{n}", frames=f"{run}.part{n}.frames.jsonl", status=status, arch=arch, settings=settings, used_to_step=frames[-1]["steps"], last_step=frames[-1]["steps"], schedule=dict(ended=ended, detached=ended == "unload"))
+    part = lambda n, run, frames, status, ended: dict(v_wall=6.0 * float(opt["--mach"]), part=n, run=run, id=f"{run}{n}", frames=f"{run}.part{n}.frames.jsonl", status=status, arch=arch, settings=settings, used_to_step=frames[-1]["steps"], last_step=frames[-1]["steps"], schedule=dict(ended=ended, detached=ended == "unload"))
     text = lambda frames: "".join(json.dumps(q) + "\n" for q in frames)
     if name == "probe":
         parts, load = [part(1, engine_name, load[:10], "MAX_FRAMES", None)], load[:10]
@@ -747,12 +749,19 @@ class Judge(Temp):
     def test_block_1_all_met(self):
         met, text, verdict = self.judged(1)
         lines = [q for q in met.values() if q is not None]
-        self.assertEqual((len(lines), all(lines)), (12, True), text)
+        self.assertEqual((len(lines), all(lines)), (13, True), text)
+        self.assertIn("걸음마다 2.5 ms → 블록 2 의 팔 하나 약 0.1 시간", text)
         self.assertIn("블록 2 를 열 수 있다", verdict)
         self.assertIn("43 개 통과", text)
         self.assertIn("새 규칙: 12 ↔ 16 칸 · 유지 끝 고체 몫 | '가라앉음' = 차 < 0.01 | 차 0.0060 → 가라앉음", text)
         self.assertIn("옛 규칙: 8 ↔ 12 칸 · 유지 끝 고체 몫 | '가라앉음' = 차 < 0.01 | 차 0.0100 → ", text)
+        self.assertIn("판 속도 0.50 배 → 유지 끝 고체 몫 +0.0000", text)
         self.assertIn("DEVELOPMENT_DATA_ONLY", text)
+        self.assertNotIn("실행기는 지금 이 트리의 것과 다르다", text)
+        other = self.d / "other_runner.py"
+        other.write_text("")
+        with mock.patch.object(rn, "__file__", str(other)):
+            self.assertIn("실행기는 지금 이 트리의 것과 다르다", self.judged(1)[1])                                  # told, not refused: items and code are the same
         self.assertRegex(text, r"\| new16 \| 1,000 \| 400 \| 2\.50 \|")
 
     def test_block_2_all_met(self):
@@ -787,6 +796,7 @@ class Judge(Temp):
             self.assertTrue(any(q.startswith(what.strip()) for q in missed), (what, missed))
             self.assertLessEqual(len(missed), 2, (what, missed))
             self.assertIn("블록 2 를 열지 않는다", verdict)
+            self.assertEqual("CPU 에서 빠른 셈만 꺼도 1.35 kPa" in text, "작은 침대: GPU 와 CPU 의 뚜껑 압력 차" in missed)
 
         def numbers_matter(f):
             k = "out/beds/num_renumber.part1.frames.jsonl"
@@ -803,6 +813,11 @@ class Judge(Temp):
         met, text, verdict = self.judged(1, change)
         self.assertIn("기술 실패: SURFACE_POINTS_LOST", text)
         self.assertIn("블록 2 를 열지 않는다", verdict)
+        fails = lambda *names: lambda f: [f[f"out/items/{q}.json"].update(status="FAILED", why="CRASHED") for q in names]
+        for names, opens in ((("new12",), False), (("probe",), False), (("v7_shake3",), False), (("old08", "old12", "volume", "v3_two_84_old"), True)):       # what only the old program does keeps nothing back
+            met, text, verdict = self.judged(1, fails(*names))
+            self.assertIn("기술 실패: CRASHED", text)
+            self.assertEqual("블록 2 를 열 수 있다" in verdict, opens, names)
 
         def first_one_fails(f):
             for q in [q for q in f if q.startswith("out/") and not q.startswith("out/door") and "tests" not in q]:
@@ -811,6 +826,7 @@ class Judge(Temp):
         met, text, verdict = self.judged(1, first_one_fails)
         self.assertIn("앞의 것이 실패해 시작하지 않은 것: v0, v2", text)
         self.assertFalse(any(met.values()))
+        self.assertIn("블록 2 를 열지 않는다", verdict)
 
     def test_a_bed_that_stopped_early(self):
         def change(f):
@@ -855,8 +871,7 @@ class Judge(Temp):
         self.refused(2, lambda f: f["out/beds/num_again.json"]["bed"].update(shaken=1), "ANOTHER_BED")
         self.refused(2, lambda f: f["out/beds/num_base.json"]["parts"][0].update(arch="x64"), "ANOTHER_PROCESSOR")
         self.refused(2, lambda f: f["out/beds/num_base_open0.json"]["parts"][1]["settings"].update(damp_unload=0.05), "OTHER_SETTINGS")
-        with self.assertRaises(jd.Refused):                                                                   # a trial of this machine is not a return
-            jd.report(made_up_return(self.d, 1, tiny=True))
+        self.refused(1, lambda f: f.update({"plan.json": mk.plan(1, tiny=True)}), "ANOTHER_PLAN")                 # a trial made here is not a return
 
     def test_changed_files_are_refused(self):
         good = made_up_return(self.d, 1)
@@ -977,9 +992,10 @@ class EndToEnd(Temp):
         self.said = []
 
     def stop_all(self):
+        """After a test that broke off: the jobs of this stand-in end as at a time limit."""
         for q in self.c.jobs().values():
             if q["state"] == "RUNNING" and q.get("pid"):
-                subprocess.run(["kill", "-9", f"-{q['pid']}"], capture_output=True)
+                os.kill(q["pid"], signal.SIGTERM)
 
     def say(self, what, r):
         self.said.append(f"$ {what}\n{r.stdout}{r.stderr}")
@@ -990,8 +1006,9 @@ class EndToEnd(Temp):
         r = self.say(f"(block {stage} pasted)", self.c.paste(with_repository(mk.block(stage, tiny=True))))
         self.assertIn("✅ 점검 모두 통과", r.stdout, r.stdout + r.stderr)
         self.assertEqual(self.c.jobs(), {})
-        for limit in limits:
-            r = self.say(f"start{go}    (time limit {limit} s, SIGTERM {20} s before)", self.c.tool(stage, "start" + go, FAKE_LIMIT_S=str(limit)))
+        for i, limit in enumerate(limits):
+            to_all = dict(FAKE_SIGNAL_ALL="1") if i % 2 else {}                                                  # both ways a queue may send it
+            r = self.say(f"start{go}    (time limit {limit} s, SIGTERM {20} s before, to {'every process' if to_all else 'the batch shell'})", self.c.tool(stage, "start" + go, FAKE_LIMIT_S=str(limit), **to_all))
             if "낼 것이 없음" in r.stdout:
                 break
             self.assertIn("✅ 냄", r.stdout, r.stdout + r.stderr)
@@ -1013,13 +1030,16 @@ class EndToEnd(Temp):
             r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=900)
             self.assertEqual(r.returncode, 0, r.stdout[-800:] + r.stderr[-800:])
         back = jd.Return(run / f"gpu2_b{stage}_return.tgz", tiny=True)
-        drop = lambda f: {k: v for k, v in f.items() if k != "list_use"}                                          # the used part of the room depends on the room, nothing else does
+        of_a_step = ("nodes_one", "nodes_two", "nodes_three_or_more", "weak_normals", "pairs_without_surface_points")      # counts of the last step alone; they are not in the state
         for name in names:
             one = [json.loads(q) for q in (ref / f"{name}.part1.frames.jsonl").read_text().splitlines()]
             two = [f for f in back.frames(name) if f["phase"] != "unload"]
-            parts = len(back.receipt(name)["parts"])
-            self.assertEqual([drop(f) for f in two], [drop(f) for f in one], name)
-            self.said.append(f"{name}: {len(one)} frames, {parts} parts in the return, 1 in the run in one go: every number the same")
+            ends = {q["used_to_step"] for q in back.receipt(name)["parts"][:-1]}                                     # a part that ended with the last step of a frame: the next one writes the record of that frame
+            drop = lambda f: {k: v for k, v in f.items() if k != "list_use" and not (f["steps"] in ends and k in of_a_step)}      # (the used part of the room depends on the room, nothing else does)
+            self.assertEqual(len(one), len(two), name)
+            for a, b in zip(two, one):
+                self.assertEqual(drop(a), drop(b), name)
+            self.said.append(f"{name}: {len(one)} frames, {len(back.receipt(name)['parts'])} parts in the return, 1 in the run in one go: every number the same")
         return back
 
     def references(self):
@@ -1076,41 +1096,49 @@ class EndToEnd(Temp):
         self.said.append(text)
         self.finish(2, tgz)
 
-    def test_a_job_that_is_stopped_by_hand_and_one_that_is_killed(self):
+    def test_stopped_by_the_tool_and_what_a_dead_node_leaves(self):
+        """'stop' ends a job with its state saved.  A copy of the run folder, taken while the job runs, is what stays on the disk when the node goes down at that moment:
+        the copy goes on from its last state and comes to the same numbers as the original."""
         self.say("(block 2 pasted)", self.c.paste(with_repository(mk.block(2, tiny=True))))
-        beds = self.c.home / mk.RUN_FOLDER[2] / "out/beds"
+        run = self.c.home / mk.RUN_FOLDER[2]
+        beds = run / "out/beds"
+
+        def until(part, lines):
+            f, t0 = beds / f"num_again.part{part}.frames.jsonl", time.time()
+            while not (f.is_file() and f.read_bytes().count(b"\n") >= lines):
+                self.assertLess(time.time() - t0, 180)
+                time.sleep(0.05)
         r = self.say("start again", self.c.tool(2, "start --block1-passed again"))
         self.assertIn("✅ 냄", r.stdout, r.stdout + r.stderr)
-        f = beds / "num_again.part1.frames.jsonl"
-        t0 = time.time()
-        while not (f.is_file() and f.read_bytes().count(b"\n") > 30):
-            self.assertLess(time.time() - t0, 180)
-            time.sleep(0.1)
+        until(1, 30)
         r = self.say("stop", self.c.tool(2, "stop"))
         self.assertIn("SIGTERM 보냄", r.stdout, r.stdout + r.stderr)
         self.c.wait()
         rec = json.loads((beds / "num_again.json").read_text())
         self.assertEqual((rec["status"], rec["exit_code"]), ("ENDED_BY_SIGNAL: 15", 143))
-        n = len(f.read_text().splitlines())
-        self.assertGreater(n, 30)
         self.say("start again", self.c.tool(2, "start --block1-passed again"))
-        t0 = time.time()
-        while not (beds / "num_again.part2.frames.jsonl").is_file() or (beds / "num_again.part2.frames.jsonl").read_bytes().count(b"\n") < 45:
-            self.assertLess(time.time() - t0, 180)
-            time.sleep(0.05)
-        job = [q for q in self.c.jobs().values() if q["state"] == "RUNNING"][0]
-        subprocess.run(["kill", "-9", f"-{job['pid']}"], check=True)                                                        # the node goes down
-        self.c.wait()
-        self.assertEqual(json.loads((beds / "num_again.json").read_text())["status"], "RUNNING")
-        self.say("status", self.c.tool(2, "status"))
-        self.say("start again", self.c.tool(2, "start --block1-passed again"))
-        self.c.wait()
-        item = json.loads((beds.parent / "items/num_again.json").read_text())
-        self.assertEqual(item["status"], "DONE", "\n".join(self.said))
-        self.assertEqual(json.loads((beds / "num_again.json").read_text())["parts"][1]["status"], "NO_END_WRITTEN")
-        steps = [q["steps"] for q in jd.Return.frames(type("R", (), dict(files={f"out/beds/{p.name}": p.read_bytes() for p in beds.glob("*.jsonl")}, receipt=lambda self, name: json.loads((beds / f"{name}.json").read_text())))(), "num_again")]
-        self.assertEqual(sorted(set(steps)), steps)
-        self.finish(2, self.d / "nothing.tgz")
+        until(2, 45)
+        other = Cluster(self.d / "after_the_node_died", (self.c.home / "gpu-venv/bin/python").read_text(), FAKE_SLURM_RUNS="1")
+        shutil.copytree(run, other.home / mk.RUN_FOLDER[2], ignore=shutil.ignore_patterns("*.tmp", "ticache"))
+        self.c.wait()                                                                                       # the original runs through
+        dead = other.home / mk.RUN_FOLDER[2] / "out"
+        self.assertEqual(json.loads((dead / "beds/num_again.json").read_text())["status"], "RUNNING")
+        r = self.say("status (after the node died)", other.tool(2, "status"))
+        self.assertRegex(r.stdout, r"eng2b_again 없음")
+        self.say("start again (after the node died)", other.tool(2, "start --block1-passed again"))
+        other.wait()
+        self.assertEqual(json.loads((dead / "items/num_again.json").read_text())["status"], "DONE", "\n".join(self.said))
+        parts = json.loads((dead / "beds/num_again.json").read_text())["parts"]
+        self.assertEqual([q["status"] for q in parts], ["ENDED_BY_SIGNAL: 15", "NO_END_WRITTEN", "OK"])
+        of_a_step = ("list_use", "nodes_one", "nodes_two", "nodes_three_or_more", "weak_normals", "pairs_without_surface_points")
+
+        def frames(folder):
+            made = type("Made", (), dict(files={f"out/beds/{p.name}": p.read_bytes() for p in folder.glob("*.jsonl")}, receipt=lambda self, name: json.loads((folder / f"{name}.json").read_text())))()
+            return [{k: v for k, v in f.items() if k not in of_a_step} for f in jd.Return.frames(made, "num_again")]
+        self.assertEqual(frames(dead / "beds"), frames(beds))
+        self.said.append(f"after the node died: {len(frames(beds))} frames, parts {[(q['status'], q['used_to_step']) for q in parts]}: every number as in the run that went on")
+        if KEEP:
+            (self.d / "said.txt").write_text("\n".join(self.said), encoding="utf-8")
 
 
 def main():
