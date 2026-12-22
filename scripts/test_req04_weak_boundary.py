@@ -2797,7 +2797,7 @@ class TestPA71(Cells):
             self.expect(B, runs, {k + (s,): HELD for k in runs if k[1:3] in (A, B) for s in wb.HOLDS})
             left = wb.package(PLAN, list(runs.values()), TESTS)
             self.assertEqual({r["n_bed_GO"] for r in read_csv(left.files["verdicts.csv"])[1] if r["verdict"] == "GO" and r["P_fab_MPa"] == "10"}, {"1"} if B[0] == "10" else {"2"})
-            alone = {k: r for k, r in runs.items() if k[1:3] == A or k == ("comp_fixed025",) + B + ("0.11",)}                     # one run of the second name is enough
+            alone = {k: r for k, r in runs.items() if k[1:3] == A or k == ("main",) + B + ("0.28",)}                              # one run of the second name is enough
             self.expect((B, "one run"), alone, {k + (s,): HELD for k in alone for s in wb.HOLDS})
 
     def test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one(self):

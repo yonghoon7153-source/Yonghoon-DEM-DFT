@@ -1,0 +1,33 @@
+Outputs of the three scripts of this folder (synthetic input only, Python 3.11.18).
+
+== second_reading.py on commit edd530d07 (after the thirteen fixes): seeds 2 and 3, 14000 beds each
+{'beds': 14000, 'cells': 112000, 'bed held': 8438, 'GO': 29693, 'N/A': 6758, 'HOLD': 75549} | different: 0 | kinds of defects: 55 least used 319
+{'beds': 14000, 'cells': 112000, 'bed held': 8585, 'GO': 28853, 'N/A': 6543, 'HOLD': 76604} | different: 0 | kinds of defects: 55 least used 322
+== second_reading.py on the module of this commit: seed 11, 2000 beds
+{'beds': 2000, 'cells': 16000, 'bed held': 1200, 'GO': 4332, 'N/A': 903, 'HOLD': 10765} | different: 0 | kinds of defects: 55 least used 46
+== second_reading.py on the attacked module 7d24b0bbc: seed 1, 1000 beds (last line only) - it does see the old holes
+{'beds': 1000, 'cells': 8000, 'bed held': 589, 'GO': 2249, 'HOLD': 5306, 'N/A': 445} | different: 423 | kinds of defects: 55 least used 23
+   Its first run found six differences, all mistakes of the reader itself: a time step of 0 counts as not written; F_rc is counted again with the radius of the rule.
+
+== one_bed_two_names.py on commit edd530d07
+clean | files 216 | n_bed_GO ['3'] | {}
+bed ('10', '211') stands in for ('10', '223') | files 216 | n_bed_GO ['3'] | {}
+bed ('10', '211') stands in for ('100', '307') | files 216 | n_bed_GO ['3'] | {}
+== one_bed_two_names.py on the module of this commit
+clean | files 216 | n_bed_GO ['3'] | {}
+bed ('10', '211') stands in for ('10', '223') | files 168 | n_bed_GO ['1', '3'] | {('10', '211'): {'HOLD': 8}, ('10', '223'): {'HOLD': 8}}
+bed ('10', '211') stands in for ('100', '307') | files 168 | n_bed_GO ['2', '3'] | {('10', '211'): {'HOLD': 8}, ('100', '307'): {'HOLD': 8}}
+
+== wrong_versions_s267.py
+rule gone                                     CAUGHT by test_S267_one_bed_under_two_names
+a bed with itself                             CAUGHT by test_PA71_09_a_comparison_run_on_its_own_is_compared_with_nothing, test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm, test_PA71_09_the_runs_of_a_bed_have_one_bed, test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one, test_S267_one_bed_under_two_names
+beds that disagree count too                  CAUGHT by test_PA71_09_the_runs_of_a_bed_have_one_bed, test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one
+empty lists are a bed                         CAUGHT by test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one
+lists nobody can read are a bed               CAUGHT by test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one
+only inside one pressure                      CAUGHT by test_S267_one_bed_under_two_names
+a disagreeing bed asks for its first list     alive
+neutral                                       alive
+   'a disagreeing bed asks for its first list' changes nothing that leaves: such a bed is held already.
+
+== clean plan and mixed plan, all files that leave: 217 files, 4132031 bytes and 214 files, 4108629 bytes; byte for byte the same before (edd530d07) and after
+== scripts/test_req04_weak_boundary.py: 162 tests. Python 3.11.18 OK; 3.8.20 OK (skipped=1); 3.14.6 OK (skipped=1)

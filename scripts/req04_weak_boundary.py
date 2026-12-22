@@ -616,10 +616,10 @@ REASONS = (
     ("wcheck_normal_na", "N/A", "그 런이 든 W 짝에서 법선 F_n 을 견주지 못했다 (G-S4-4 ②)"),
     ("no_S3_bond", "N/A", "S3 결합 원목록이 비어 있다 (G-S4-6)"),
     ("ac_source_invalid", "HOLD", "요청 반경이 없음 · 수 아님 · 비유한 · 0 이하 · min(R_i · R_j) 이상이거나 구간 값이 min(R_i · R_j) 이상인 결합이 있다 (G-S4-3)"),
-    ("coefficient_mismatch", "HOLD", "결합의 F_rc 가 그 W 와 계수 반경으로 다시 센 값과 다르다 (G-S4-3)"),
+    ("coefficient_mismatch", "HOLD", "결합의 F_rc 가 그 W 와 §5 규칙의 계수 반경으로 다시 센 값과 다르다 (G-S4-3)"),
     ("face_list_open", "HOLD", "면 목록이 온전하지 않다 — 닫히지 않는 칸이 있거나, 면 수 · 지문이 따로 적은 원목록과 다르거나, 그 원목록 기록이 없다 (G-S4-3)"),
     ("wcheck_fail", "HOLD", "그 침대의 W 짝에서 어느 성분이든 차가 0.5 % 를 넘었다 (G-S4-4 ①)"),
-    ("wcheck_tech_hold", "HOLD", "그 침대의 W 세 런이 실행본 · MPI 분할 · dt · 결합 목록 가운데 하나라도 다르거나, 비교 팔까지 네 런의 입자 표 · 면 목록이 하나라도 다르다 · "
+    ("wcheck_tech_hold", "HOLD", "그 침대의 W 세 런이 실행본 · MPI 분할 · dt · 결합 목록 가운데 하나라도 다르거나, 비교 팔까지 네 런의 입자 표 · 면 목록이 하나라도 다르다 · 면 목록이 다른 침대와 같다 (한 침대를 두 이름으로 읽었다) · "
      "주 팔 런에 비유한 힘이 있거나, 덤프가 있는데 그 힘을 견줄 수 없거나 (읽히지 않음 · 파단 사건과 어긋남 · 한 파일을 두 번 읽음), 입력이 둘 이상이다 · "
      "비교 팔은 자기 실행 설정이 안 적혔거나 실행본 · MPI 분할 · 결합 (번호 · i · j) 이 주 팔과 다르거나, 한 쌍에 결합이 둘인데 확인할 주 팔이 없다 (G-S4-4)"),
     ("exclusion_source", "HOLD", "유지 끝에 살아 있는 결합 가운데 덤프에 줄은 있는데 법선 힘을 못 읽은 것이 있다 (출처 사유 · G-S4-6)"),
@@ -1181,8 +1181,8 @@ def _same_dumps(got: Dict[tuple, List[Checked]]) -> None:
                 c.bed_fault("same_dump_twice")
 
 
-def _check_bed(main: List[Checked], comp: List[Checked]) -> None:
-    """침대 하나의 G-S4-4.  **결함은 런을 이 점검에서 빼지 못한다**: 침대 전체에 거는 것 (넘음 · 비유한 힘 · 설정과 목록의 어긋남) 은 런마다 · 짝마다 따로 세어 모두 모으고,
+def _check_bed(main: List[Checked], comp: List[Checked], names: int = 0) -> None:
+    """침대 하나의 G-S4-4 (names = 이 침대의 면 목록을 쓰는 침대 이름의 수).  **결함은 런을 이 점검에서 빼지 못한다**: 침대 전체에 거는 것 (넘음 · 비유한 힘 · 설정과 목록의 어긋남) 은 런마다 · 짝마다 따로 세어 모두 모으고,
     주 팔의 덤프가 있는데 견줄 수 없으면 (`unseen` · 사건과 어긋남 · 같은 파일 · 입력이 둘) 못 본 것도 침대에 건다.  글이 런을 짝에서 빼는 것은 다섯뿐이다 (§7-4) —
     런이 없음 · 유지 끝 덤프가 없음 · 파단이 있음 · 힘 출처 시험을 못 넘음 · 결합이 없음.  넘음 · 기술 HOLD 는 그 침대의 모든 칸 (주 팔 세 런 · 비교 팔 · 두 유지) 에 걸고,
     비교 팔 자신의 실행 설정과 결합은 그 두 칸에만 건다.
@@ -1199,6 +1199,8 @@ def _check_bed(main: List[Checked], comp: List[Checked]) -> None:
     originals = {c.original for c in main + comp} - {None}     # 안 적힌 것은 그 런의 `face_list_open`
     if main and len(originals) > 1:
         tech["face_list_original"] = len(originals)
+    if names > 1:                                              # 침대는 제작압과 시드마다 따로 채운다 — 면 목록이 같으면 저장해 둔 한 침대를 두 이름으로 읽은 것이고, 어느 이름이 맞는지 모른다
+        tech["bed_under_two_names"] = names
     for c in main:
         for name, n in list(c.bed.items()) + [("forces_not_compared", len(c.unseen))]:
             if n:
@@ -1272,10 +1274,12 @@ def decide(plan: Plan, runs: Iterable[RunInput], tests: Tests) -> List[Cell]:
         (found[k] if all(isinstance(x, str) for x in k) and k in found else extra).append(ri)
     got = {k: [check_run(ri, tests, plan.n_particles) for ri in v] for k, v in found.items()}                 # 같은 칸의 입력이 둘이어도 둘 다 본다
     _same_dumps(got)
-    for P in P_FAB_MPA:
-        for seed in plan.seeds[P]:
-            here = [(k[0] == "main", c) for k, cs in got.items() if k[1:3] == (P, seed) for c in cs]
-            _check_bed([c for is_main, c in here if is_main], [c for is_main, c in here if not is_main])
+    beds = {(P, seed): [(k[0] == "main", c) for k, cs in got.items() if k[1:3] == (P, seed) for c in cs] for P in P_FAB_MPA for seed in plan.seeds[P]}
+    marks = {bed: {c.face_mark for _is_main, c in here} for bed, here in beds.items()}
+    names = Counter(mark for own in marks.values() if len(own) == 1 for mark in own if mark and mark[0])                     # 침대의 런 모두가 같은 목록을 쓸 때만 그 침대의 목록이다
+    for bed, here in beds.items():
+        same = names[next(iter(marks[bed]))] if len(marks[bed]) == 1 else 0
+        _check_bed([c for is_main, c in here if is_main], [c for is_main, c in here if not is_main], same)
     rows = []
     for k in keys:
         for s in HOLDS:
