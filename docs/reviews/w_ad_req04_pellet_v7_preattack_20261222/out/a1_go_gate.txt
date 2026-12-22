@@ -1,0 +1,50 @@
+base                                                               text: 2.5 only                           module: FILES hold_2p5
+--- own-cell contradictions
+wcheck pass + components normal_na                                 text: N/A                                module: FILES hold_2p5
+wcheck pass + components na                                        text: contradiction                      module: FILES hold_2p5
+wcheck_no_pair + components four                                   text: contradiction                      module: FILES hold_2p5
+main arm + wcheck_no_pair                                          text: no_pair = comp arm only            module: FILES hold_2p5
+comp arm + wcheck pass four                                        text: one W -> no pair possible          module: FILES hold_2p5
+force_source N/A + sign test pass                                  text: force_source_unqualified           module: FILES hold_2p5
+force_source none                                                  text: force_source_unqualified           module: FILES hold_2p5
+n_excluded_source 0 but reasons list force_source:1                text: HOLD exclusion_source              module: FILES hold_2p5
+reasons without counts ('boundary_bond')                           text: HOLD exclusion_unreported          module: FILES hold_2p5
+reasons 'see log'                                                  text: HOLD exclusion_unreported          module: FILES hold_2p5
+n_excluded_geom nan                                                text: not a count                        module: FILES hold_2p5
+n_excluded_geom N/A                                                text: not a count                        module: FILES hold_2p5
+n_excluded_geom 3 but reasons say 1                                text: mismatch                           module: FILES hold_2p5
+frac_excluded_geom_S3 nan                                          text: not a fraction                     module: FILES hold_2p5
+frac_excluded_geom_S3 = 7.5                                        text: not a fraction                     module: FILES hold_2p5
+S4 increment '0.0' (canon(0.0))                                    text: 2.5 GO (value is 0)                module: REFUSED go_contradicted: geom_increment_defect
+na_reason = S4_not_settled with GO                                 text: contradiction                      module: FILES hold_2p5
+omitted_repulsion_class not_applicable_mdr_kept                    text: D3 only                            module: FILES hold_2p5
+pressure_history G-O 대리                                            text: label needed                       module: FILES hold_2p5
+--- the other hold
+2.5 not settled, 3.0 GO                                            text: 3.0 N/A prior_hold_unsettled       module: FILES hold_3p0
+2.5 wcheck fail, 3.0 GO                                            text: all S4 cells of the bed HOLD       module: FILES hold_3p0
+2.5 tech hold, 3.0 GO                                              text: bed HOLD (bond list differs)       module: FILES hold_3p0
+2.5 cell missing, 3.0 GO                                           text: 2.5 unknown                        module: FILES hold_3p0
+--- radius / force
+   a_rel_err_max 0.43125000125 weakest a_req, a_used ('0.005', '0.00715625000625') ('0.1', '0.10203125028125')
+linear-80 radii (rel err 0.43), GO                                 text: area_source_invalid (>2 %)         module: FILES hold_2p5
+a_used = 3 x a_req (after binning)                                 text: area_source_invalid                module: FILES hold_2p5
+a_req = 0 in the list                                              text: ac_nonpositive -> S3 HOLD          module: FILES hold_2p5
+a_req = -1 in the list                                             text: ac_nonpositive -> S3 HOLD          module: FILES hold_2p5
+a_used = -0.1 in the list                                          text: refuse                             module: FILES hold_2p5
+F_rc = -5 nN                                                       text: refuse                             module: FILES hold_2p5
+F_rc of W 0.56 in a W 0.11 file                                    text: refuse / inconsistent              module: FILES hold_2p5
+F_rc written in uN (x1/1000)                                       text: refuse / inconsistent              module: FILES hold_2p5
+a_rel_err_max = 0.43                                               text: area_source_invalid                module: FILES hold_2p5
+a_bin_rule = linear80                                              text: log_rel2pct only                   module: FILES hold_2p5
+a_rel_err_max = nan                                                text: refuse                             module: FILES hold_2p5
+--- empty
+no S3 bond in the run                                              text: N/A (S3 effective bonds = 0)       module: FILES hold_2p5
+no face, no bond                                                   text: N/A                                module: FILES hold_2p5
+--- run keys
+W_Jm2 = 0.43                                                       text: outside the registered set         module: FILES hold_2p5
+W_Jm2 = -1                                                         text: outside the registered set         module: FILES hold_2p5
+W_Jm2 = 0                                                          text: outside the registered set         module: FILES hold_2p5
+P_fab_MPa = 9999                                                   text: outside the registered set         module: FILES hold_2p5
+seed = x                                                           text: outside the registered set         module: FILES hold_2p5
+a_b_rule = fixed_0.25                                              text: outside the registered set         module: FILES hold_2p5
+arm = comp_fixed025                                                text: outside the registered set         module: FILES hold_2p5

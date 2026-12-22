@@ -1,0 +1,33 @@
+--- area
+one unbonded face with A_GB = 0 (whole run)                REFUSED area_nonpositive: 1   text L395: valid faces A_GB>0; zero_area = N/A for a row
+same, '0.0'                                                REFUSED area_nonpositive: 1   
+tiny area 1e-18                                            FILES hold_2p5   
+tiny area on a bonded face 1e-305                          REFUSED out_of_range: 1E-305   
+tiny area on a bonded face 1e-299                          FILES hold_2p5   
+area as 25-digit text                                      FILES hold_2p5   text: at most 17 significant digits
+area '1.'                                                  FILES hold_2p5   
+area '+1e0'                                                FILES hold_2p5   
+--- normals
+normal ('0', '0', '0')                                     FILES hold_2p5   nz_lt_0.5
+normal ('0', '0', '5')                                     FILES hold_2p5   nz_ge_0.866
+normal ('9', '9', '0.9')                                   FILES hold_2p5   nz_ge_0.866
+normal ('0', '0', '1.0000001')                             FILES hold_2p5   nz_ge_0.866
+normal ('nan', '0', '1')                                   REFUSED not_a_decimal_text: 'nan'   nz_ge_0.866
+--- ids
+duplicate bond id                                          REFUSED bond_face_mismatch: 겹친 ID 또는 면 없는 결합   
+duplicate bond id on another face                          REFUSED bond_face_mismatch: 겹친 ID 또는 면 없는 결합   
+duplicate face id                                          REFUSED bond_face_mismatch: 겹친 ID 또는 면 없는 결합   
+two faces with the same i,j                                FILES hold_2p5   
+i = j                                                      FILES hold_2p5   
+bond on a missing face                                     REFUSED bond_face_mismatch: 겹친 ID 또는 면 없는 결합   
+--- state words
+bond broken in S5                                          REFUSED bad_state: 'hold_2p5' · 'S5'   
+bond broken in S3                                          REFUSED bad_state: 'hold_2p5' · 'S3'   
+bond broken_in None                                        REFUSED bad_state: 'hold_2p5' · None   
+--- numbers typed as float / text
+geometry as float instead of text                          REFUSED copy_does_not_rebuild   
+radii as float instead of text                             REFUSED copy_does_not_rebuild   
+F_rc as float                                              REFUSED copy_does_not_rebuild   
+a_req nan                                                  REFUSED nonfinite: nan   
+F_rc inf                                                   REFUSED not_a_decimal_text: 'inf'   
+F_rc 0                                                     FILES hold_2p5   

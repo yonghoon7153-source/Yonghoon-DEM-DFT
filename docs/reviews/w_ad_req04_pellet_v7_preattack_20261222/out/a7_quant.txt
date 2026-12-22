@@ -1,0 +1,2 @@
+area/count quantile mismatches 0
+copies read back by own reader 722 with mismatches 0

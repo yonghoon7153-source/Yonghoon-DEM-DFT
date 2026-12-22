@@ -1,0 +1,7 @@
+share of faces whose last digit differs from a plain float evaluation
+  phi = pi*a*a/A                   0.586
+  phi = pi*a**2/A                  0.576
+  G = W*phi_f (the written phi)    0.532
+  sigma = F/1000/A                 0.388
+  sigma = F/A/1000                 0.393
+example W, phi_f, W*phi_f, G_face written: ('0.28', 0.205820192510257, 0.05762965390287196, 0.05762965390287197)

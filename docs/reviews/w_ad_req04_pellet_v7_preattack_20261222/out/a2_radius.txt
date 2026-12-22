@@ -1,0 +1,28 @@
+exact 1.0404 (= 1.02^2)                        module (1, ['1.02', '1.02'])
+                                               text   n=1 ['1.02', '1.02']  same
+1.0404 + 1e-14                                 module (1, ['1.02', '1.02'])
+                                               text   n=2 ['1.00995049384', '1.03014950371']  *** DIFFERENT
+1.0404 + 1e-12                                 module (1, ['1.02', '1.02'])
+                                               text   n=2 ['1.00995049384', '1.03014950371']  *** DIFFERENT
+1.02^4                                         module (2, ['1.02', '1.061208'])
+                                               text   n=2 ['1.02', '1.061208']  same
+1.02^4 + 1e-13                                 module (2, ['1.02', '1.061208'])
+                                               text   n=3 ['1.0132892794', '1.06823607237']  *** DIFFERENT
+single value                                   module (1, ['0.25', '0.25', '0.25'])
+                                               text   n=1 ['0.25', '0.25', '0.25']  same
+single value two spellings                     module (1, ['0.25', '0.250'])
+                                               text   n=1 ['0.25', '0.25']  same
+zero range + 1 ulp                             module (1, ['0.25', '0.25'])
+                                               text   n=1 ['0.25', '0.25']  same
+very small                                     module (497, ['0.00000000101998936105', '0.34314083398'])
+                                               text   n=497 ['1.01998936105E-9', '0.34314083398']  same
+
+ties found 0
+
+--- a_c just below R (text: four refusal reasons only)
+['0.4999', '0.51'] ['0.5', '0.6'] REFUSED a_used_ge_R | text reasons: ac_missing ac_nonfinite ac_nonpositive ac_ge_R
+['0.45', '0.4995'] ['0.5', '0.5'] ok ('0.457895466349', '0.490887148964')
+['0.2', '0.4951', '0.4999'] 0.5 ok ('0.203853702041', '0.490449763723', '0.490449763723')
+
+--- how close to R must a_c be?
+top bond uniform in 0.4800-0.5 (R 0.5): 0 of 4000 refused with None

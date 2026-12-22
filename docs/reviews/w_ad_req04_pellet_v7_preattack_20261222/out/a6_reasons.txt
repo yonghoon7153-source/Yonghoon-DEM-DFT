@@ -1,0 +1,88 @@
+--- raised by the module but not named in the text
+   a_used_ge_R    <- not in the text
+   ac_no_bond    <- not in the text
+   area_negative    <- not in the text
+   area_nonpositive    <- not in the text
+   bad_cell    <- not in the text
+   bad_population    <- not in the text
+   bad_quantile    <- not in the text
+   bad_rel_err    <- not in the text
+   bad_row_key    <- not in the text
+   bad_run_id    <- not in the text
+   bad_state    <- not in the text
+   bad_wcheck_input    <- not in the text
+   bond_face_mismatch    <- not in the text
+   bond_list_collapsed    <- not in the text
+   copy_does_not_rebuild    <- not in the text
+   face_list_columns    <- not in the text
+   face_list_hash_mismatch    <- not in the text
+   face_value_mismatch    <- not in the text
+   go_contradicted    <- not in the text
+   handover_column_missing    <- not in the text
+   length_mismatch    <- not in the text
+   linear80_degenerate    <- not in the text
+   nonfinite 
+   not_a_decimal_text    <- not in the text
+   not_a_number    <- not in the text
+   out_of_range    <- not in the text
+   s3_class_mismatch    <- not in the text
+   sign_mismatch 
+--- other reason words of the module
+   ac_missing True in text
+   ac_nonfinite True in text
+   ac_not_a_number True <- not in the text
+   ac_nonpositive True in text
+   ac_ge_R True in text
+   not_GO True <- not in the text
+   internal_only True in text
+   S4_not_settled True in text
+   force_source_unqualified True in text
+   wcheck True <- not in the text
+   exclusion_source True in text
+   exclusion_unreported True in text
+   geom_increment_defect True <- not in the text
+   no_bonded_face_in_bin True in text
+   no_face_in_bin True in text
+   bonded_only_row True in text
+   boundary_row True in text
+   no_face True in text
+   zero_area True in text
+   na True <- not in the text
+   ok True <- not in the text
+--- names the test checks, and whether the module knows them
+   ac_missing module
+   ac_nonfinite module
+   ac_nonpositive module
+   ac_ge_R module
+   ac_source_invalid <- NOT in the module
+   wcheck_normal_na module
+   normal_na module
+   normal_only module
+   no_face module
+   zero_area module
+   qa_eq_min module
+   qa_eq_max module
+   no_bonded_face_in_bin module
+   no_face_in_bin module
+   bonded_only_row module
+   boundary_row module
+   bond_list_sha256 <- NOT in the module
+   log_radius_bins module
+   linear80_radius_bins module
+   handover_copies module
+   read_face_copy module
+   area_quantiles module
+--- reasons named in the text for this output and unknown to the module
+   ac_source_invalid text <- NOT in the module
+   area_source_invalid text <- NOT in the module
+   prior_hold_unsettled text <- NOT in the module
+   no_hold_end_dump text <- NOT in the module
+   no_S3_reference_dump text <- NOT in the module
+   force_source_unqualified text module
+   S4_not_settled text module
+   wcheck_normal_na text module
+   exclusion_source text module
+   exclusion_unreported text module
+   bond_list_sha256 text <- NOT in the module
+   log_rel2pct text <- NOT in the module
+   fixed_0.25 text <- NOT in the module

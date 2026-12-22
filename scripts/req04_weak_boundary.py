@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""W_ad 요청문 04 펠릿 등록 (v7) — 약한 입계 분포의 산술.  표준 라이브러리만 · 서버 · DEM 실행 없음.
+"""W_ad 요청문 04 펠릿 등록 (v7) — 약한 입계 분포의 산술과 넘김 판정.  표준 라이브러리만 · 서버 · DEM 실행 없음.
 
     python3 scripts/req04_weak_boundary.py --selftest     # = scripts/test_req04_weak_boundary.py 전부
 
@@ -8,18 +8,22 @@
     보이드 · 지지 손실 · 국부 응력 · 손상 길이는 내지 않는다.  강도 · 물성 숫자를 고르지 않는다 (받은 입력을 셀 뿐).
 
 등록 문서 = docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md (§5 · §6-3-6 · §7-3 · §7-4 · §7-5).
-  수    정본 = 파일에 적힌 십진 글자 (float 은 왕복이 되는 가장 짧은 글자).  비교 · 합은 그 십진수의 정확한 분수로 한다.
+  수    정본 = 왕복이 되는 가장 짧은 십진 글자 하나 (0.050 → 0.05).  비교 · 합은 그 십진수의 정확한 분수로 한다.
   분위  넓이 가중 = 같은 값의 넓이를 합친 뒤 100 × 누적 ≥ k × 전체 (정수 비교).  수 기준 = v6 그대로 ⌈n k / 100⌉ 번째.
-  반경  로그 간격 구간 · 상대 오차 상한 (기본 2 %) 을 결합마다 정확히 확인 · 끌어 옮김 없음 · a_c 가 이상하면 이름 붙은 사유로 거부.
+  반경  로그 간격 구간 · 상대 오차 상한 (2 %) 을 결합마다 정확히 확인 · 끌어 옮김 없음 · a_c 가 이상하면 사유를 모두 세어 거부.
   면    상태마다 생존 결합 ID ↔ 계수 반경 ↔ 임계 힘을 함께 둔다 — 한 면에 결합이 여럿이어도 하나로 줄이지 않는다.
-  넘김  GO 인 상태만 · 상태마다 파일 하나 · 해시 = 그 파일의 바이트.
+  판정  GO · HOLD · N/A 는 사람이 적지 않는다.  잰 값 (압력 기록 · 힘 시험 짝 · 결합 힘 · 면 · 결합 · 파단 사건 · 실행 설정) 에서 §7-4 의
+        조건 전부를 세어, 넘김 계획의 칸 (36 런 × 2 유지) 마다 판정과 사유를 모두 적는다 (`decide`).
+  넘김  파일은 그 판정이 GO 인 칸에서만 나온다 (`package`) — 칸마다 면 사본 · 표 · 결과 문장, 그리고 모든 칸의 판정 목록 하나.
 
 트랙 B 러너 · 사상 두 파일은 다른 요청의 봉인 블록이 해시로 묶고 있어 바이트 하나 바꾸지 않는다 — 사상은 불러 쓰고,
 러너의 선형 80 구간은 여기서 같은 식으로 다시 만들어 (`linear80_radius_bins`) 나란히 견주기만 한다.
 """
 from __future__ import annotations
 
+import functools
 import hashlib
+import itertools
 import math
 import re
 import sys
@@ -36,9 +40,19 @@ from req03_trackb_bpm_mapping import map_bpm_bond  # noqa: E402  (읽기만)
 NA = "N/A"
 QUANTILES = (10, 50, 90)
 STATES = ("S3", "hold_2p5", "hold_3p0")                       # 대조 칸 · 2.5 MPa 유지 끝 · 3.0 MPa 유지 끝
+HOLDS = STATES[1:]
 P_OP_MPA = {"S3": NA, "hold_2p5": "2.5", "hold_3p0": "3.0"}
 ORIENT_BINS = ("all", "nz_ge_0.866", "nz_0.5_0.866", "nz_lt_0.5")
+POPULATIONS = ("inner", "boundary")
+ROWS = ("all_faces", "bonded_faces")
 UB_CLASSES = ("pore_nbr", "geo_only", "broken")
+ARMS = {"main": ("a_c", ("0.11", "0.28", "0.56")), "comp_fixed025": ("fixed_0.25", ("0.11",))}     # 넘기는 팔 → 반경 규칙 · W
+INTERNAL_ARMS = ("D2", "D3", "aux_zeta0")                     # 내부 진단 · 장부 전용 — 넘기지 않는다
+P_FAB_MPA = ("10", "100", "400")
+SEEDS_PER_P = 3
+N_PARTICLES = 2112                                             # §4-1 S0
+A_BIN_RULE = "log_rel2pct"
+AREA_BASIS = "GB_face_S3_Laguerre"
 W_BASIS = "crystalline_GB_upper_bound_Xie2024"
 BONDING_FRACTION_BASIS = "all_contacts_bonded_upper_bound"
 LIMIT_STATEMENT = ("전 접촉 결합과 결정 입계 W 를 가정한 상한 쪽 시나리오다.  "
@@ -46,51 +60,61 @@ LIMIT_STATEMENT = ("전 접촉 결합과 결정 입계 W 를 가정한 상한 �
 
 
 class WeakBoundaryError(ValueError):
-    """거부 — `reason` 이 등록 문서의 사유 이름이다."""
+    """거부 — `reason` = 사유 이름 · `counts` = 낱낱의 이름 → 수 (걸린 것을 하나로 줄이지 않는다)."""
 
-    def __init__(self, reason: str, detail: str = "") -> None:
-        self.reason = reason
-        super().__init__(f"{reason}: {detail}" if detail else reason)
+    def __init__(self, reason: str, detail: str = "", counts: Optional[Dict[str, int]] = None) -> None:
+        self.reason, self.counts = reason, dict(counts or {})
+        more = " · ".join([detail] * bool(detail) + [f"{k}:{v}" for k, v in sorted(self.counts.items())])
+        super().__init__(f"{reason}: {more}" if more else reason)
 
 
 # ───────────────────────── 1. 정본 수치 ─────────────────────────
 # ASCII 십진 글자만 (밑줄 · 공백 · 분수 꼴 · 다른 문자 숫자는 파이썬 판마다 받는 것이 달라 거부한다)
 _DEC = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
+_NOT_FINITE = re.compile(r"[+-]?(?:nan|inf|infinity)\Z", re.IGNORECASE)
 
 
 def canon(x) -> str:
-    """정본 글자.  float = 왕복이 되는 가장 짧은 십진 글자 · 십진 글자 = 그대로."""
-    if isinstance(x, str):
-        if not _DEC.match(x):
-            raise WeakBoundaryError("not_a_decimal_text", repr(x))
-        return x
-    if x is None or isinstance(x, bool):
-        raise WeakBoundaryError("not_a_number", repr(x))
-    if isinstance(x, Integral):
-        return str(int(x))
-    if isinstance(x, Real) and not isinstance(x, Rational):
+    """정본 글자 — 값마다 하나 (0.050 → 0.05 · 3 → 3.0 · −0 → 0.0).  배정밀도로 왕복되지 않는 글자 (유효 숫자 18 자리 …) 는 거부."""
+    if isinstance(x, float):
         f = float(x)
         if not math.isfinite(f):
             raise WeakBoundaryError("nonfinite", repr(f))
-        return repr(f)
-    raise WeakBoundaryError("not_a_number", repr(x))
+    elif isinstance(x, str):
+        if _NOT_FINITE.match(x):
+            raise WeakBoundaryError("nonfinite", x)
+        if not _DEC.match(x):
+            raise WeakBoundaryError("not_a_decimal_text", repr(x))
+        try:
+            d = Decimal(x)
+        except DecimalException:
+            raise WeakBoundaryError("out_of_range", repr(x)) from None
+        f = float(d) if not d or -300 <= d.adjusted() <= 300 else math.inf
+        if math.isfinite(f) and Decimal(repr(f)) != d:
+            raise WeakBoundaryError("not_canonical", x)
+    elif isinstance(x, bool):
+        raise WeakBoundaryError("not_a_number", repr(x))
+    elif isinstance(x, Integral):
+        f = float(int(x))
+        if int(f) != int(x):
+            raise WeakBoundaryError("not_canonical", str(x))
+    elif isinstance(x, Real) and not isinstance(x, Rational):
+        return canon(float(x))
+    else:
+        raise WeakBoundaryError("not_a_number", repr(x))
+    if f and not 1e-300 <= abs(f) < 1e301:
+        raise WeakBoundaryError("out_of_range", str(x))
+    return repr(f) if f else "0.0"
 
 
 def exact(x) -> Fraction:
     """정본 글자가 적은 십진수 그대로의 분수 (이진 근사가 아니다)."""
-    if isinstance(x, Fraction):
-        return x
-    try:
-        d = Decimal(canon(x))
-    except DecimalException:
-        raise WeakBoundaryError("out_of_range", repr(x)) from None
-    if d and not -300 <= d.adjusted() <= 300:
-        raise WeakBoundaryError("out_of_range", str(d))
-    return Fraction(d)
+    return x if isinstance(x, Fraction) else _exact(x if isinstance(x, str) else canon(x))
 
 
-def _order(x: Fraction) -> tuple:
-    return float(x), x                                         # 앞 = 빠른 비교 · 같으면 뒤 = 정확한 비교
+@functools.lru_cache(maxsize=1 << 18)
+def _exact(text: str) -> Fraction:
+    return Fraction(Decimal(canon(text)))
 
 
 # ───────────────────────── 2. 분위 ─────────────────────────
@@ -109,11 +133,23 @@ def _check_ks(ks: Iterable[int]) -> Tuple[int, ...]:
     return ks
 
 
-def _on_common_grid(fr: Sequence[Fraction]) -> List[int]:
+def _on_common_grid(fr: Sequence[Fraction]) -> Tuple[List[int], int]:
+    """분수들 → (공통 눈금의 정수, 눈금의 분모)."""
     den = 1
     for f in fr:
         den = den // math.gcd(den, f.denominator) * f.denominator
-    return [f.numerator * (den // f.denominator) for f in fr]
+    return [f.numerator * (den // f.denominator) for f in fr], den
+
+
+def _sum(fr: Iterable[Fraction]) -> Fraction:
+    """정확한 합 (공통 눈금에서 정수로 더한다).  빈 합 = 0."""
+    grid, den = _on_common_grid(list(fr))
+    return Fraction(sum(grid), den)
+
+
+def _value(x) -> float:
+    """값 하나.  서로 다른 배정밀도 수는 정본 글자도 다르고 크기 차례도 같다 — 값끼리는 배정밀도로 견줘도 정확하다 (넓이의 합은 아니다)."""
+    return x if type(x) is float and math.isfinite(x) else float(canon(x))
 
 
 def area_quantiles(values, areas, ks: Iterable[int] = QUANTILES) -> Dict[int, Quantile]:
@@ -123,33 +159,33 @@ def area_quantiles(values, areas, ks: Iterable[int] = QUANTILES) -> Dict[int, Qu
     면 0 = N/A (no_face) · 넓이 합 0 = N/A (zero_area) — 이때 표지는 없다.  음수 · 비유한 = 거부.
     """
     ks = _check_ks(ks)
-    X, A = [exact(v) for v in values], [exact(a) for a in areas]
+    X, A = [_value(v) for v in values], [exact(a) for a in areas]
     if len(X) != len(A):
         raise WeakBoundaryError("length_mismatch", f"{len(X)} != {len(A)}")
     if any(a < 0 for a in A):
         raise WeakBoundaryError("area_negative")
     if not any(A):
         return {k: Quantile(None, None, (), "zero_area" if A else "no_face") for k in ks}
-    grid = _on_common_grid(A)
-    merged: Dict[Fraction, int] = {}
+    grid, _den = _on_common_grid(A)
+    merged: Dict[float, int] = {}
     for x, a in zip(X, grid):
         if a:
             merged[x] = merged.get(x, 0) + a
-    xs, total = sorted(merged, key=_order), sum(grid)
+    xs, total = sorted(merged), sum(grid)
     out, cum, g = {}, 0, -1
     for k in sorted(set(ks)):
         while 100 * cum < k * total:
             g += 1
             cum += merged[xs[g]]
         flags = (("qa_eq_min",) if g == 0 else ()) + (("qa_eq_max",) if g == len(xs) - 1 else ())
-        out[k] = Quantile(float(xs[g]), xs[g], flags, "")
+        out[k] = Quantile(xs[g], exact(xs[g]), flags, "")
     return out
 
 
 def count_quantiles(values, ks: Iterable[int] = QUANTILES) -> Dict[int, Quantile]:
     """수 기준 분위 (v6 그대로): ⌈n k / 100⌉ 번째 값 · q_eq_min = 첫 자리 · q_eq_max = 끝 자리 · n = 0 이면 표지 없음."""
     ks = _check_ks(ks)
-    xs = sorted((exact(v) for v in values), key=_order)
+    xs = sorted(_value(v) for v in values)
     n, out = len(xs), {}
     for k in ks:
         if not n:
@@ -157,7 +193,7 @@ def count_quantiles(values, ks: Iterable[int] = QUANTILES) -> Dict[int, Quantile
             continue
         i = -(-n * k // 100)
         flags = (("q_eq_min",) if i == 1 else ()) + (("q_eq_max",) if i == n else ())
-        out[k] = Quantile(float(xs[i - 1]), xs[i - 1], flags, "")
+        out[k] = Quantile(xs[i - 1], exact(xs[i - 1]), flags, "")
     return out
 
 
@@ -167,14 +203,14 @@ class RadiusBins(NamedTuple):
     rule: str                                                  # log · linear80
     n_bins: int                                                # 나눈 구간 수
     n_types: int                                               # 실제로 쓰인 구간 = 결합 종류 (런 안 W 하나)
-    a_req: Tuple[str, ...]                                     # 요청 반경 (정본 글자 그대로)
-    a_used: Tuple[str, ...]                                    # 계수 반경 (bond_coeff 를 만든 값)
+    a_req: Tuple[str, ...]                                     # 요청 반경 (정본 글자)
+    a_used: Tuple[str, ...]                                    # 계수 반경 (bond_coeff 를 만든 값 · 정본 글자)
     rel_err_max: Fraction                                      # max |a_used − a_req| / a_req
     moved: Tuple[int, ...]                                     # 클램프가 끌어 옮긴 결합 (로그 규칙 = 늘 빈 칸)
 
 
 def check_radii(a_req, R_lim) -> Tuple[List[str], List[Fraction], List[Fraction]]:
-    """a_c 가 없음 · 비유한 · 0 이하 · R 이상이면 그 사유로 멈춘다.  결합을 빼거나 값을 끌어 옮기지 않는다.
+    """a_c 가 없음 · 수 아님 · 비유한 · 0 이하 · R 이상인 결합을 사유마다 세고, 하나라도 있으면 멈춘다 (빼거나 끌어 옮기지 않는다).
 
     R_lim = 결합마다 min(R_i, R_j) (MDR 이 키운 반지름) 의 목록 또는 한 값.
     """
@@ -184,27 +220,21 @@ def check_radii(a_req, R_lim) -> Tuple[List[str], List[Fraction], List[Fraction]
         raise WeakBoundaryError("ac_no_bond")
     if len(lims) != len(a_req):
         raise WeakBoundaryError("length_mismatch", "R_lim")
-    texts, vals, bad = [], [], []
-    R = [exact(r) for r in lims]
-    for idx, (a, r) in enumerate(zip(a_req, R)):
-        if a is None:
-            bad.append((idx, "ac_missing", a))
-            continue
+    texts, vals, R, bad = [], [], [exact(r) for r in lims], {}
+    for a, r in zip(a_req, R):
         try:
             text = canon(a)
             v = exact(text)
+            why = "ac_nonpositive" if v <= 0 else "ac_ge_R" if v >= r else ""
         except WeakBoundaryError as exc:
-            bad.append((idx, "ac_nonfinite" if exc.reason == "nonfinite" else "ac_not_a_number", a))
-            continue
-        if v <= 0:
-            bad.append((idx, "ac_nonpositive", a))
-        elif v >= r:
-            bad.append((idx, "ac_ge_R", a))
+            text, v = "", Fraction(0)
+            why = "ac_missing" if a is None else "ac_nonfinite" if exc.reason == "nonfinite" else "ac_not_a_number"
+        if why:
+            bad[why] = bad.get(why, 0) + 1
         texts.append(text)
         vals.append(v)
     if bad:
-        idx, reason, a = bad[0]
-        raise WeakBoundaryError(reason, f"결합 {idx} 의 a_c = {a!r} · 걸린 결합 {len(bad)} 개")
+        raise WeakBoundaryError("ac_source_invalid", counts=bad)
     return texts, vals, R
 
 
@@ -215,9 +245,10 @@ def _rel_err_max(vals: Sequence[Fraction], used: Sequence[Fraction]) -> Fraction
 def log_radius_bins(a_req, R_lim, rel_err="0.02") -> RadiusBins:
     """로그 간격 구간.  구간 수 = 모든 결합이 |a_used − a_req| ≤ rel_err × a_req 를 채우는 가장 작은 수.
 
-    n = ⌈ln(a_max/a_min) / (2 ln(1 + rel_err))⌉ (끝값이 그 침대의 실제 a_c 범위) · 구간 값 = 기하 가운데를 유효 숫자 12 자리로 ·
-    두 구간의 경계 = 이웃 구간 값의 기하 평균 (a² ↔ u_k u_{k+1} 정확 비교 · 같으면 위 구간).
+    n 을 ⌊ln(a_max/a_min) / (2 ln(1 + rel_err))⌋ (1 보다 작으면 1) 에서 시작해, 하나라도 어긋나면 하나씩 늘린다 (끝값 = 그 침대의 실제 범위).
+    구간 값 = 기하 가운데를 유효 숫자 12 자리로 · 경계 = 이웃 구간 값의 기하 평균 (a² ↔ u_k u_{k+1} 정확 비교 · 같으면 위 구간).
     ln · exp 는 decimal (바르게 반올림) 이라 기계 · 파이썬 판과 무관하다.  반경이 모두 같으면 구간 1 · 값 그대로.
+    구간 값이 그 결합의 R 이상이 되면 `ac_source_invalid` (a_used_ge_R) — a_c 가 R 에 2 % 안으로 붙은 결합이다.
     """
     texts, vals, R = check_radii(a_req, R_lim)
     eps = exact(rel_err)
@@ -232,7 +263,7 @@ def log_radius_bins(a_req, R_lim, rel_err="0.02") -> RadiusBins:
     step = ctx.multiply(2, ctx.ln(ctx.add(1, Decimal(canon(rel_err)))))
     n = max(1, int(ctx.divide(span, step)))
     while True:
-        centers = [short.plus(ctx.exp(ctx.add(ln_lo, ctx.divide(ctx.multiply(span, 2 * k + 1), 2 * n)))).normalize() for k in range(n)]
+        centers = [short.plus(ctx.exp(ctx.add(ln_lo, ctx.divide(ctx.multiply(span, 2 * k + 1), 2 * n)))) for k in range(n)]
         u = [Fraction(c) for c in centers]
         edges2 = [u[k] * u[k + 1] for k in range(n - 1)]
         index = [bisect_right(edges2, a * a) for a in vals]
@@ -240,10 +271,11 @@ def log_radius_bins(a_req, R_lim, rel_err="0.02") -> RadiusBins:
         if all(abs(x - a) <= eps * a for a, x in zip(vals, used)):
             break
         n += 1
-    if any(x >= r for x, r in zip(used, R)):
-        raise WeakBoundaryError("a_used_ge_R", "R 에 너무 가까운 결합")
-    out = tuple(format(centers[k], "f") for k in index)
-    return RadiusBins("log", n, len(set(index)), tuple(texts), out, _rel_err_max(vals, used), ())
+    near = sum(1 for x, r in zip(used, R) if x >= r)
+    if near:
+        raise WeakBoundaryError("ac_source_invalid", counts={"a_used_ge_R": near})
+    names = [canon(str(c)) for c in centers]
+    return RadiusBins("log", n, len(set(index)), tuple(texts), tuple(names[k] for k in index), _rel_err_max(vals, used), ())
 
 
 def linear80_radius_bins(a_req, n_a_bins: int = 80) -> RadiusBins:
@@ -326,7 +358,6 @@ class Run(NamedTuple):
     keys: Dict[str, str]                                       # RUN_KEYS
     faces: Tuple[Face, ...]
     bonds: Tuple[Bond, ...]
-    qual: Dict[str, Dict[str, str]]                            # 상태 → QUAL_COLUMNS + handover
 
 
 def orient_bin(nz) -> str:
@@ -335,9 +366,9 @@ def orient_bin(nz) -> str:
 
 
 def alive(bond: Bond, state: str) -> bool:
-    if state not in STATES or bond.broken_in not in ("",) + STATES[1:]:
+    if state not in STATES or bond.broken_in not in ("",) + HOLDS:
         raise WeakBoundaryError("bad_state", f"{state!r} · {bond.broken_in!r}")
-    return state == "S3" or not bond.broken_in or STATES.index(bond.broken_in) > STATES.index(state)
+    return not bond.broken_in or STATES.index(bond.broken_in) > STATES.index(state)
 
 
 def face_record(face: Face, bonds: Sequence[Bond], state: str, W_Jm2) -> FaceRecord:
@@ -346,14 +377,14 @@ def face_record(face: Face, bonds: Sequence[Bond], state: str, W_Jm2) -> FaceRec
         raise WeakBoundaryError("bond_face_mismatch", str(face.face_id))
     if face.s3_class not in ("bonded", "pore_nbr", "geo_only") or (face.s3_class == "bonded") != bool(bonds):
         raise WeakBoundaryError("s3_class_mismatch", str(face.face_id))
-    if face.population not in ("inner", "boundary"):
+    if face.population not in POPULATIONS:
         raise WeakBoundaryError("bad_population", str(face.face_id))
     A = exact(face.A_GB_um2)
     if A <= 0:
         raise WeakBoundaryError("area_nonpositive", str(face.face_id))
     live = tuple(sorted(b._replace(broken_in="") for b in bonds if alive(b, state)))       # 뒤 구간의 이력은 이 상태에 남기지 않는다
-    key = sum((exact(b.a_used_um) ** 2 for b in live), Fraction(0)) / A
-    cap = sum((exact(b.F_rc_nN) for b in live), Fraction(0)) / 1000 / A    # nN / µm² = kPa
+    key = _sum(exact(b.a_used_um) ** 2 for b in live) / A
+    cap = _sum(exact(b.F_rc_nN) for b in live) / 1000 / A      # nN / µm² = kPa
     cls = "bonded" if live else "broken" if bonds else face.s3_class       # 마지막 생존 결합이 끊겼을 때만 broken
     return FaceRecord(face, live, len(bonds), cls, orient_bin(face.n[2]), A, key, cap,
                       math.pi * float(key), float(cap), math.pi * float(exact(W_Jm2) * key))
@@ -378,14 +409,28 @@ def break_counts(bonds: Iterable[Bond], state: str) -> Dict[str, int]:
             "n_break_cum_since_S3": cum, "n_bond_S3": len(bonds)}
 
 
-def bond_list_digest(run: Run) -> str:
-    """같은 침대의 W 세 런은 이 값이 같아야 한다 (결합 ID · i · j · 요청 반경 · 계수 반경 — W · F_rc 는 넣지 않는다)."""
-    ij = {f.face_id: (f.i, f.j) for f in run.faces}
-    lines = ["%d,%d,%d,%s,%s" % ((b.bond_id,) + ij[b.face_id] + (b.a_req_um, b.a_used_um)) for b in sorted(run.bonds)]
-    return hashlib.sha256("\n".join(lines).encode("ascii")).hexdigest()
+def open_cells(cells: Dict[int, bool], faces: Iterable[Tuple[int, int, str, Sequence[str]]], tol: float = 1e-12) -> List[int]:
+    """닫히지 않는 칸 (= 면이 목록에서 빠졌다).  cells = {입자: 경계 칸인가} · faces = (i, j, A, n · i → j).
+
+    칸 하나의 면을 다 더하면 Σ A n = 0 이다 (바깥쪽 법선).  경계 칸은 판에 닿은 면이 목록에 없으므로 x · y 성분만 본다.
+    허용 = 그 칸 넓이 합의 10⁻¹² (합성 침대 셋 · 2,112 점 · 면 47,541 의 오차는 3 × 10⁻¹⁵ 이하).  면이 하나도 없는 칸도 열린 칸이다.
+    """
+    part = {p: ([], [], [], []) for p in cells}
+    for i, j, A, n in faces:
+        a = float(A)
+        for p, sign in ((i, 1.0), (j, -1.0)):
+            for k in range(3):
+                part[p][k].append(sign * a * float(n[k]))
+            part[p][3].append(a)
+    out = []
+    for p, sums in sorted(part.items()):
+        total = math.fsum(sums[3])
+        if not total or any(abs(math.fsum(sums[k])) > tol * total for k in range(2 if cells[p] else 3)):
+            out.append(p)
+    return out
 
 
-# ───────────────────────── 5. 약한 입계 넘김 표 ─────────────────────────
+# ───────────────────────── 5. 약한 입계 표 ─────────────────────────
 
 RUN_KEYS = ("run_id", "arm", "P_fab_MPa", "seed", "W_Jm2", "a_b_rule", "a_bin_rule", "a_rel_err_max")
 QUAL_COLUMNS = ("s4_settled", "s4_wcheck", "s4_wcheck_components", "force_source", "force_sign_test", "pressure_history",
@@ -398,9 +443,14 @@ DIST_COLUMNS = (("n_face", "A_face_um2", "n_face_bonded")
                 + tuple(f"sigma_face_p{k}_MPa" for k in QUANTILES) + tuple(f"sigma_face_aw_p{k}_MPa" for k in QUANTILES)
                 + tuple(f"G_face_p{k}_Jm2" for k in QUANTILES) + tuple(f"G_face_aw_p{k}_Jm2" for k in QUANTILES)
                 + ("q_flags", "qa_flags", "dist_na_reason"))
-BREAK_COLUMNS = ("n_break_S4_interval", "n_entry_alive", "n_break_cum_since_S3", "n_bond_S3")
+INSIDE_COLUMNS = ("n_break_S4_interval", "n_entry_alive")     # 안의 표에만 — 3.0 표에 두면 HOLD 인 2.5 칸의 파단 수가 드러난다
+BREAK_COLUMNS = INSIDE_COLUMNS + ("n_break_cum_since_S3", "n_bond_S3")
+CELL_COLUMNS = ("area_basis", "n_bed_GO", "labels")
+LIMIT_COLUMNS = ("W_basis", "bonding_fraction_basis", "limit_statement")
 TABLE_COLUMNS = (RUN_KEYS + ("state", "P_op_MPa", "orient_bin", "population", "rows") + DIST_COLUMNS + BREAK_COLUMNS
-                 + QUAL_COLUMNS + ("W_basis", "bonding_fraction_basis", "limit_statement", "handover", "na_reason", "face_list_ref"))
+                 + QUAL_COLUMNS + CELL_COLUMNS + LIMIT_COLUMNS + ("handover", "na_reason", "face_list_ref"))
+OUT_TABLE_COLUMNS = tuple(c for c in TABLE_COLUMNS if c not in INSIDE_COLUMNS)
+LIMITS = dict(zip(LIMIT_COLUMNS, (W_BASIS, BONDING_FRACTION_BASIS, LIMIT_STATEMENT)))
 
 
 def distribution_row(records: Sequence[FaceRecord], bin_: str, population: str, rows: str) -> Dict[str, str]:
@@ -409,12 +459,12 @@ def distribution_row(records: Sequence[FaceRecord], bin_: str, population: str, 
     all_faces = 결합 없는 면도 0 으로 남긴다 · bonded_faces = 결합 있는 면만 (ub 칸 = N/A · 면 0 이면 분포 칸만 N/A).
     분위는 사본에 적히는 세 값 (φ_f · σ_face · G_face) 의 글자로 센다 → 사본의 세 열과 A_GB 만으로 같은 분위가 나온다.
     """
-    if bin_ not in ORIENT_BINS or population not in ("inner", "boundary") or rows not in ("all_faces", "bonded_faces"):
+    if bin_ not in ORIENT_BINS or population not in POPULATIONS or rows not in ROWS:
         raise WeakBoundaryError("bad_row_key", f"{bin_} · {population} · {rows}")
     sel = [r for r in records if r.face.population == population and bin_ in ("all", r.orient_bin)]
     use = sel if rows == "all_faces" else [r for r in sel if r.bonds]
     out = dict.fromkeys(DIST_COLUMNS, NA)
-    A = sum((r.area for r in use), Fraction(0))
+    A = _sum(r.area for r in use)
     out.update(n_face=str(len(use)), A_face_um2=canon(float(A)), n_face_bonded=str(sum(1 for r in sel if r.bonds)),
                n_face_phi_gt1=str(sum(1 for r in use if r.phi > 1.0)), n_face_multi_bond=str(sum(1 for r in use if len(r.bonds) > 1)),
                q_flags="", qa_flags="")
@@ -429,7 +479,7 @@ def distribution_row(records: Sequence[FaceRecord], bin_: str, population: str, 
                     sink.extend(f"{name}{tag}_p{k}={f}" for f in qs[k].flags)
         out["q_flags"], out["qa_flags"] = ";".join(qf), ";".join(qaf)
         disks = [r.key * r.area for r in use]                  # Σ a_used² (면마다)
-        out["phi_area_total"] = canon(math.pi * float(sum(disks, Fraction(0)) / A))
+        out["phi_area_total"] = canon(math.pi * float(_sum(disks) / A))
         out["phi_area_total_cap1"] = canon(math.fsum(min(math.pi * float(d), float(a)) for d, a in zip(disks, areas)) / float(A))
     else:
         why.append("no_bonded_face_in_bin" if sel else "no_face_in_bin")
@@ -441,137 +491,735 @@ def distribution_row(records: Sequence[FaceRecord], bin_: str, population: str, 
         for c in UB_CLASSES:
             ub = [r.area for r in use if r.face_class == c]
             out[f"ub_{c}_count_frac"] = canon(float(Fraction(len(ub), len(use))))
-            out[f"ub_{c}_area_frac"] = canon(float(sum(ub, Fraction(0)) / A))
+            out[f"ub_{c}_area_frac"] = canon(float(_sum(ub) / A))
     out["dist_na_reason"] = ";".join(why)
     return out
 
 
-def table_rows(run: Run, state: str, face_list_ref: str = NA, recs: Optional[List[FaceRecord]] = None) -> List[Dict[str, str]]:
-    """런 × 상태 하나의 표 (방위 4 × 집단 2 × 행 둘 = 16 줄).  S3 = 대조 칸 (report_only · S4 칸은 N/A)."""
-    recs, q = recs or face_records(run, state), run.qual.get(state, {})
+def table_rows(run: Run, state: str, recs: Optional[List[FaceRecord]] = None, qual: Optional[Dict[str, str]] = None,
+               cell: Optional[Dict[str, str]] = None) -> List[Dict[str, str]]:
+    """런 × 상태 하나의 표 (방위 4 × 집단 2 × 행 둘 = 16 줄 · 안의 열 전부).  S3 = 대조 칸 (report_only · S4 칸은 N/A)."""
+    recs = face_records(run, state) if recs is None else recs
     where = {r.face.face_id: r for r in recs}
+    more = dict(dict.fromkeys(QUAL_COLUMNS + ("n_bed_GO", "labels", "face_list_ref"), NA), area_basis=AREA_BASIS,
+                handover="report_only", na_reason="", **LIMITS)
+    more.update(qual or {})
+    more.update(cell or {})
     out = []
     for bin_ in ORIENT_BINS:
-        for pop in ("inner", "boundary"):
+        for pop in POPULATIONS:
             mine = [b for b in run.bonds if where[b.face_id].face.population == pop and bin_ in ("all", where[b.face_id].orient_bin)]
             brk = {k: str(v) for k, v in break_counts(mine, state).items()}
             if state == "S3":
-                brk.update(n_break_S4_interval=NA, n_entry_alive=NA)
-            for rows in ("all_faces", "bonded_faces"):
-                row = {c: run.keys.get(c, "") for c in RUN_KEYS}
+                brk.update(dict.fromkeys(INSIDE_COLUMNS, NA))
+            for rows in ROWS:
+                row = {c: run.keys[c] for c in RUN_KEYS}
                 row.update(state=state, P_op_MPa=P_OP_MPA[state], orient_bin=bin_, population=pop, rows=rows)
                 row.update(distribution_row(recs, bin_, pop, rows))
                 row.update(brk)
-                row.update({c: NA if state == "S3" else q.get(c, "") for c in QUAL_COLUMNS})
-                row.update(W_basis=W_BASIS, bonding_fraction_basis=BONDING_FRACTION_BASIS, limit_statement=LIMIT_STATEMENT,
-                           handover="report_only" if state == "S3" else q.get("handover", ""),
-                           na_reason=q.get("na_reason", ""), face_list_ref=face_list_ref)
+                row.update(more)
                 out.append(row)
     return out
 
 
-# ───────────────────────── 6. 넘김 사본 (GO 인 런 × 유지만) ─────────────────────────
+# ───────────────────────── 6. 잰 값 → 자격 (§7-4) ─────────────────────────
+# 입력은 모두 잰 값이다.  GO · HOLD · pass 같은 판정 글자를 받는 칸은 없다.
+
+COMPONENTS = ("Fn", "Fs", "taub", "taut")
+FORCE_SOURCES = {"bond_local_force": ("Fn", "Fn_moving", "engpot0"), "dump_rebuild": COMPONENTS}       # 힘 출처 (둘 다 감쇠 뺀 탄성) → 있어야 하는 시험 짝
+PRESSURE_HISTORY = ("MDR", "G-O 대리")
+RHO_CLASSES = ("none", "qualified", "pure_bond_network")
+RECORD_EVERY, HOLD_STEPS = 100, 10000                          # §4-1 S4 — 기록 101 = 0, 100, … 10,000 걸음
+_SHA = re.compile(r"[0-9a-f]{64}\Z")
+
+
+class Particle(NamedTuple):
+    pid: int
+    R_um: str                                                  # 그 침대에서 쓴 반지름 (MDR 이 키운 값)
+    boundary: bool                                             # 위 · 아래 판에 닿는 칸 (면적 도구의 boundary_cell)
+
+
+class RawFace(NamedTuple):
+    face_id: int
+    i: int                                                     # i < j
+    j: int
+    A_GB_um2: str
+    d_um: str                                                  # S3 의 두 중심 거리 (< R_i + R_j 인데 결합이 없으면 기하 겹침만인 쌍)
+    n: Tuple[str, str, str]                                    # i → j 단위 법선
+    c: Tuple[str, str, str]
+
+
+class RawBond(NamedTuple):
+    bond_id: int
+    i: int
+    j: int
+    a_req_um: Optional[str]                                    # 요청 반경 (S2 끝 MDR 접촉)
+    a_used_um: Optional[str]                                   # 실행한 bond_coeff 를 만든 값
+    F_rc_nN: Optional[str]                                     # 실행한 bond_coeff 의 값
+
+
+class Hold(NamedTuple):
+    records: Sequence[Tuple[int, str, str]]                    # (걸음, P_plate, p_vir) [MPa · 압축 양] — 그 구간의 기록 전부 · 유지 끝까지
+    dump_step: Optional[int]                                   # 유지 끝 덤프의 걸음
+    dump_sha256: Optional[str]
+    forces: Dict[int, Sequence[Optional[str]]]                 # 그 덤프의 결합마다 (F_n 인장 양 · F_s · τ_b · τ_t) · 못 읽는 성분 = None
+    rho_class: str                                             # ρ 등급 (§7-1)
+
+
+class RunInput(NamedTuple):
+    arm: str
+    P_fab_MPa: str
+    seed: str
+    W_Jm2: str
+    particles: Sequence[Particle]
+    faces: Sequence[RawFace]                                   # S3 의 Laguerre 면 전부 (넓이 0 인 면도 그대로)
+    bonds: Sequence[RawBond]                                   # S3 에서 만든 결합 전부 (면 없는 결합도 그대로)
+    breaks: Sequence[Tuple[int, int]]                          # (결합 ID, 걸음) — store/local 파단 사건 전부
+    S3_step: int
+    S3_dump_sha256: Optional[str]
+    holds: Dict[str, Hold]
+    setup: Tuple[str, int, str]                                # (실행본 sha256, MPI 분할 수, dt)
+    force_source: str
+    pressure_history: str
+
+
+class Tests(NamedTuple):
+    """F0 시험의 숫자 (통과 · 실패 글자가 아니다)."""
+    force: Dict[str, Sequence[Tuple[str, str, str]]]           # 힘 출처 → (성분 · 알려진 값 · 읽은 값) 짝들 · 성분 = Fn … taut · engpot0 · Fn_moving
+    laguerre: Tuple[str, str]                                  # 면적 도구의 다분산 단위 시험: 부피 닫힘 (상대) · 자름면 φ_GB,proj
+
+
+# 사유 이름 · 종류 · 뜻 — §7-4 의 사유 표와 글자까지 같다 (시험이 대조한다)
+REASONS = (
+    ("run_missing", "N/A", "계획에 있는 런인데 입력이 없다"),
+    ("not_in_plan", "N/A", "넘김 계획 (주 27 · 비교 9 런) 에 없는 팔 · 제작압 · 시드 · W 다"),
+    ("internal_only", "N/A", "D2 · D3 · ζ_damp = 0 보조 런이다"),
+    ("S4_not_settled", "N/A", "그 유지가 (ㄱ)–(ㄹ) 가운데 하나라도 못 채웠다 (G-S4-1)"),
+    ("prior_hold_unsettled", "N/A", "같은 런의 2.5 MPa 유지가 미정착이다 (3.0 칸에만 · G-S4-1)"),
+    ("force_source_unqualified", "N/A", "실제로 쓴 힘 출처의 시험 결과가 pass 가 아니다 (G-S4-2)"),
+    ("no_S3_reference_dump", "N/A", "S3 기준 덤프가 없다 (G-S4-2)"),
+    ("no_hold_end_dump", "N/A", "유지 끝 걸음의 덤프가 없다 (G-S4-2)"),
+    ("area_source_invalid", "N/A", "면적 도구의 단위 시험을 못 넘었거나, 계수 반경이 없거나 §5 규칙의 값이 아니다 (G-S4-3)"),
+    ("wcheck_normal_na", "N/A", "그 런이 든 W 짝에서 법선 F_n 을 견주지 못했다 (G-S4-4 ②)"),
+    ("no_S3_bond", "N/A", "S3 유효 결합이 0 이다 (G-S4-6)"),
+    ("ac_source_invalid", "HOLD", "요청 반경이 없음 · 수 아님 · 비유한 · 0 이하 · min(R_i · R_j) 이상이거나 구간 값이 min(R_i · R_j) 이상인 결합이 있다 (G-S4-3)"),
+    ("coefficient_mismatch", "HOLD", "결합의 F_rc 가 그 W 와 계수 반경으로 다시 센 값과 다르다 (G-S4-3)"),
+    ("face_list_open", "HOLD", "닫히지 않는 칸이 있다 — 면이 목록에서 빠졌다 (G-S4-3)"),
+    ("wcheck_fail", "HOLD", "그 침대의 W 짝에서 어느 성분이든 차가 0.5 % 를 넘었다 (G-S4-4 ①)"),
+    ("wcheck_tech_hold", "HOLD", "그 침대의 W 세 런이 실행본 · MPI 분할 · dt · 결합 목록 가운데 하나라도 다르거나 비유한 힘이 있다 (G-S4-4)"),
+    ("exclusion_source", "HOLD", "유지 끝에 살아 있는 결합 가운데 힘 값이 없는 것이 있다 (출처 사유 · G-S4-6)"),
+    ("survivor_mismatch", "HOLD", "파단 사건으로 센 생존 결합에 없는 결합이 유지 끝 덤프에 있다 (G-S4-6)"),
+    ("duplicate_run", "HOLD", "같은 계획 칸의 입력이 둘 이상이다"),
+    ("input_defect", "HOLD", "이 표에 없는 거부 — 입력이 등록한 꼴이 아니다 (낱낱의 이름은 판정 목록의 `reason_counts`)"),
+)
+_KIND = {name: kind for name, kind, _ in REASONS}
+_RANK = {name: k for k, (name, _, _) in enumerate(REASONS)}
+
+
+def settle(records: Sequence[Tuple[int, str, str]], P_op) -> Tuple[Optional[int], List[str]]:
+    """S4 정착 (§4-1) → (유지 끝 걸음, 못 채운 조건).  못 채운 조건이 비면 정착이다.
+
+    s₀ = P_plate 가 처음 P_op ± 1 % 에 든 기록 걸음 · 창 = s₀ + 100 k (k = 0 … 100) · 앞 반쪽 k 0–50 · 뒤 반쪽 k 50–100.
+    (ㄱ) 기록 101 이 다 있고 (더도 없고) 유한 · > 0 · (ㄴ) 창 평균 P_plate 가 ± 1 % 안 · (ㄷ) P_plate · p_vir 각각 반쪽 평균 차 ÷ 창 평균 < 10⁻³ ·
+    (ㄹ) 끝 기록의 P_plate 가 ± 1 % 안.  대역에 든 적이 없으면 유지가 시작되지 않은 것이다 (no_band_entry).
+    s₀ 앞의 기록 하나를 못 읽어도 (ㄱ) 이다 — 거기서 이미 대역에 들었는지 알 수 없다.
+    """
+    low, high = exact(P_op) * Fraction(99, 100), exact(P_op) * Fraction(101, 100)
+    rows = []
+    for step, p, v in records:
+        try:
+            rows.append((step, exact(p), exact(v)))
+        except WeakBoundaryError:
+            rows.append((step, None, None))
+    first = next((m for m, r in enumerate(rows) if r[1] is not None and low <= r[1] <= high), None)
+    if first is None:
+        return None, ["no_band_entry"]
+    win, end = rows[first:], rows[first][0] + HOLD_STEPS
+    if (len(win) != HOLD_STEPS // RECORD_EVERY + 1 or any(b[0] - a[0] != RECORD_EVERY for a, b in zip(rows, rows[1:]))
+            or any(r[1] is None for r in rows) or any(r[1] <= 0 or r[2] <= 0 for r in win)):
+        return end, ["(ㄱ)"]
+
+    def mean(col: int, a: int, b: int) -> Fraction:
+        return _sum(r[col] for r in win[a:b + 1]) / (b - a + 1)
+
+    why = [] if low <= mean(1, 0, 100) <= high else ["(ㄴ)"]
+    for col, name in ((1, "P_plate"), (2, "p_vir")):
+        if abs(mean(col, 50, 100) - mean(col, 0, 50)) >= mean(col, 0, 100) / 1000:
+            why.append(f"(ㄷ) {name}")
+    if not low <= win[100][1] <= high:
+        why.append("(ㄹ)")
+    return end, why
+
+
+def force_test(source: str, pairs: Sequence[Tuple[str, str, str]]) -> str:
+    """`force_sign_test` = 실제로 쓴 힘 출처의 시험 결과 (§8-2 F0-1 · O5): pass · fail · na.
+
+    알려진 값이 0 이 아닌 짝마다 부호가 같고 |읽은 값 − 알려진 값| ≤ 10⁻⁶ |알려진 값|.  법선은 인장 · 압축 짝이 둘 다 있어야 하고, 덤프 재구성은
+    네 성분 모두, 직접 경로는 주기 경계를 건너는 결합의 0 걸음 engpot = 0 짝 (engpot0) 과 상대속도만 다른 짝 (Fn_moving · 감쇠가 섞이면 어긋난다) 이
+    있어야 한다.  있어야 할 짝이 없으면 na (모르는 출처도 na).
+    """
+    seen, bad = set(), False
+    for comp, known, read in pairs:
+        try:
+            k, r = exact(known), exact(read)
+        except WeakBoundaryError:
+            bad = True
+            continue
+        if comp == "engpot0":
+            seen.add(comp)
+            bad = bad or r != 0
+        elif k:
+            seen.add(comp)
+            seen.add((comp, k > 0))
+            bad = bad or abs(r - k) > abs(k) / 10 ** 6         # 부호가 다르면 차가 |k| 보다 커서 여기서 함께 걸린다
+    need = set(FORCE_SOURCES.get(source, ("",))) | {("Fn", True), ("Fn", False)}
+    return "fail" if bad else "pass" if need <= seen else "na"
+
+
+def compare_pair(x: Dict[int, tuple], y: Dict[int, tuple], inner: Iterable[int]) -> Dict[str, str]:
+    """파단 0 인 두 런의 유지 끝 힘 → 성분마다 pass · exceed · na.
+
+    max |c(x) − c(y)| (안쪽 · 경계 낀 결합 모두) ≤ 0.5 % × D · D = 두 런의 안쪽 결합 |c| 의 최대 (등록값 그대로).  D = 0 · 못 읽은 성분 = na.
+    """
+    out, inside = {}, set(inner)
+    for k, comp in enumerate(COMPONENTS):
+        both = [(x[b][k], y[b][k]) for b in x]
+        D = 0 if any(None in p for p in both) else max((max(abs(x[b][k]), abs(y[b][k])) for b in x if b in inside), default=0)
+        out[comp] = "na" if not D else "pass" if max(abs(p - q) for p, q in both) * 200 <= D else "exceed"
+    return out
+
+
+def wcheck_status(pairs: Sequence[Dict[str, str]], has_partner_arm: bool = True) -> Tuple[str, str]:
+    """런 하나 · 유지 하나의 W 점검 → (s4_wcheck, s4_wcheck_components).  pairs = **그 런이 든** 짝마다 {성분: pass · exceed · na}.
+
+    짝이 없으면 통과가 아니다: 비교 팔 (W 하나) = wcheck_no_pair · 주 팔 = wcheck_na_breaks (그 런에 파단이 있거나 무파단 상대가 없다).
+    차례 = 넘음 (fail) → 법선을 못 견줌 (wcheck_normal_na) → 통과 (four · normal_only).  `normal_only` 는 법선 통과가 전제다.
+    """
+    if any(set(p) != set(COMPONENTS) or set(p.values()) - {"pass", "exceed", "na"} for p in pairs):
+        raise WeakBoundaryError("bad_wcheck_input")
+    if not pairs:
+        return ("wcheck_na_breaks" if has_partner_arm else "wcheck_no_pair"), "na"
+    na = {c for p in pairs for c in COMPONENTS if p[c] == "na"}
+    part = "normal_na" if "Fn" in na else "normal_only" if na else "four"
+    if any("exceed" in p.values() for p in pairs):
+        return "fail", part
+    return ("wcheck_normal_na" if part == "normal_na" else "pass"), part
+
+
+def bond_list_sha256(bonds: Iterable[RawBond]) -> str:
+    """같은 침대의 W 세 런은 이 값이 같아야 한다 (결합 ID · i · j · 요청 반경 · 계수 반경 — W · F_rc 는 넣지 않는다 · 순서와 글자 꼴 (0.05 · 0.050) 무관)."""
+    lines = sorted((b.bond_id, "%d,%d,%d,%s,%s" % (b.bond_id, b.i, b.j, _text(b.a_req_um), _text(b.a_used_um))) for b in bonds)
+    return hashlib.sha256("\n".join(x for _, x in lines).encode("utf-8")).hexdigest()
+
+
+def _text(x) -> str:
+    """정본 글자 · 수로 읽지 못하면 있는 그대로 (둘을 견줄 때만 쓴다)."""
+    try:
+        return canon(x)
+    except WeakBoundaryError:
+        return repr(x)
+
+
+def _same(x, text: str) -> bool:
+    try:
+        return exact(x) == exact(text)
+    except WeakBoundaryError:
+        return False
+
+
+def _positive(x) -> bool:
+    try:
+        return exact(x) > 0
+    except WeakBoundaryError:
+        return False
+
+
+class Checked:
+    """런 하나를 잰 결과.  `why[유지][사유][낱낱] = 수` — 사유는 더하기만 한다 (하나로 줄이거나 지우지 않는다)."""
+
+    def __init__(self, ri: RunInput) -> None:
+        self.ri = ri
+        self.why: Dict[str, Dict[str, Dict[str, int]]] = {s: {} for s in HOLDS}
+        self.qual = {s: dict.fromkeys(QUAL_COLUMNS, NA) for s in HOLDS}
+        self.end: Dict[str, Optional[int]] = dict.fromkeys(HOLDS)                          # 유지 끝 걸음
+        self.cells: Dict[int, bool] = {}                       # 입자 → 경계 칸인가
+        self.R: Dict[int, Fraction] = {}
+        self.faces: Optional[Dict[Tuple[int, int], Optional[Face]]] = None                 # (i, j) → 면 (None = 넓이 0) · 못 읽은 면이 있으면 전체가 None
+        self.digest: Optional[str] = None                      # bond_list_sha256
+        self.broken: Dict[int, str] = {}                       # S3 결합 전부 → 끊긴 구간 ('' = 3.0 유지 끝까지 생존)
+        self.geo: Dict[int, List[str]] = {}                    # S3 결합 전부 → 기하 사유
+        self.run: Optional[Run] = None                         # 표 · 사본을 만드는 면 · 결합 (다 읽혔을 때만)
+        self.forces: Dict[str, Dict[int, tuple]] = {}          # 유지 → 생존 결합의 힘 (빠짐없고 유한할 때만)
+
+    def add(self, reason: str, detail: str = "", n: int = 1, states: Sequence[str] = HOLDS) -> None:
+        for s in states:
+            box = self.why[s].setdefault(reason, {})
+            box[detail] = box.get(detail, 0) + n
+
+    def defect(self, name: str, n: int = 1, states: Sequence[str] = HOLDS) -> None:
+        self.add("input_defect", name, n, states)
+
+    def word(self, column: str, value: str, known: Iterable[str], states: Sequence[str] = HOLDS) -> None:
+        """정해 둔 낱말만 표에 적는다."""
+        ok = value in known
+        for s in states:
+            self.qual[s][column] = value if ok else "unknown"
+        if not ok:
+            self.defect(f"unknown_{column}", states=states)
+
+    def dead(self, state: str) -> List[int]:
+        """S3 뒤 그 유지 끝까지 끊긴 결합."""
+        return [b for b, where in self.broken.items() if where and STATES.index(where) <= STATES.index(state)]
+
+
+def check_run(ri: RunInput, tests: Tests, n_particles: int = N_PARTICLES) -> Checked:
+    """런 하나의 G-S4-1 · 2 · 3 · 6 (W 점검은 침대에서 · `_check_bed`).  걸음마다 따로 재서, 하나가 걸려도 나머지 사유를 마저 센다."""
+    c = Checked(ri)
+    for step in (_sources, _settling, _particles, _faces, _bonds, _end_state):
+        try:
+            step(c, tests, n_particles)
+        except WeakBoundaryError as exc:
+            c.defect(exc.reason)
+        except (ArithmeticError, AttributeError, IndexError, KeyError, TypeError, ValueError) as exc:
+            c.defect(type(exc).__name__)
+    return c
+
+
+def _sources(c: Checked, tests: Tests, _n: int) -> None:
+    ri = c.ri
+    word = force_test(ri.force_source, tests.force.get(ri.force_source, ()))
+    c.word("force_source", ri.force_source, FORCE_SOURCES)
+    c.word("pressure_history", ri.pressure_history, PRESSURE_HISTORY)
+    for s in HOLDS:
+        c.qual[s]["force_sign_test"] = word
+    if word != "pass":
+        c.add("force_source_unqualified", word)
+    if not _SHA.match(ri.S3_dump_sha256 or ""):
+        c.add("no_S3_reference_dump")
+    closure, proj = tests.laguerre
+    if not 0 <= exact(closure) <= Fraction(1, 10 ** 12) or abs(exact(proj) - 1) * 20000 >= 1:                # 1.0000 = 넷째 자리까지
+        c.add("area_source_invalid", "laguerre_unit_test")
+
+
+def _settling(c: Checked, _tests: Tests, _n: int) -> None:
+    prior, before = False, c.ri.S3_step
+    for s in HOLDS:
+        h = c.ri.holds.get(s) or Hold((), None, None, {}, RHO_CLASSES[0])
+        c.end[s], why = settle(h.records, P_OP_MPA[s])
+        for w in why:
+            c.add("S4_not_settled", w, states=(s,))
+        if prior:                                              # 2.5 가 미정착이면 3.0 도 (미정착에만 연쇄)
+            c.add("prior_hold_unsettled", states=(s,))
+        c.qual[s]["s4_settled"] = "prior_hold_unsettled" if prior else "S4_not_settled" if why else "yes"
+        c.word("omitted_repulsion_class", h.rho_class, RHO_CLASSES, (s,))
+        prior = bool(why)
+        if c.end[s] is None or h.dump_step != c.end[s] or not _SHA.match(h.dump_sha256 or ""):
+            c.add("no_hold_end_dump", states=(s,))
+        if h.records:
+            if h.records[0][0] < before:                       # 앞 단계가 끝나기 전의 기록이 섞였다 (같은 걸음 = 앞 단계의 끝 상태라 괜찮다)
+                c.defect("record_order", states=(s,))
+            before = h.records[-1][0]
+
+
+def _particles(c: Checked, _tests: Tests, n_particles: int) -> None:
+    for p in c.ri.particles:
+        if p.pid in c.cells or not isinstance(p.boundary, bool) or not _positive(p.R_um):
+            c.defect("particle")
+        else:
+            c.cells[p.pid], c.R[p.pid] = p.boundary, exact(p.R_um)
+    if len(c.ri.particles) != n_particles:
+        c.defect("particle_count")
+
+
+def _faces(c: Checked, _tests: Tests, _n: int) -> None:
+    bonded = {(b.i, b.j) for b in c.ri.bonds or ()}
+    out: Dict[Tuple[int, int], Optional[Face]] = {}
+    ids, bad = set(), False
+    for f in c.ri.faces:
+        name = ""
+        try:
+            A, d, n, ctr = canon(f.A_GB_um2), exact(f.d_um), tuple(map(canon, f.n)), tuple(map(canon, f.c))
+            if f.i not in c.cells or f.j not in c.cells or not f.i < f.j or (f.i, f.j) in out or f.face_id in ids:
+                name = "face_pair"
+            elif exact(A) < 0 or d <= 0:
+                name = "face_area"
+            elif len(n) != 3 or len(ctr) != 3:
+                name = "face_vector"
+            elif abs(sum(exact(x) ** 2 for x in n) - 1) > Fraction(1, 10 ** 12):
+                name = "normal_not_unit"
+        except WeakBoundaryError as exc:
+            name = f"face_{exc.reason}"
+        if name:
+            c.defect(name)
+            bad = True
+            continue
+        ids.add(f.face_id)
+        cls = "bonded" if (f.i, f.j) in bonded else "geo_only" if d < c.R[f.i] + c.R[f.j] else "pore_nbr"
+        pop = "boundary" if c.cells[f.i] or c.cells[f.j] else "inner"
+        out[f.i, f.j] = Face(f.face_id, f.i, f.j, A, n, ctr, pop, cls) if exact(A) else None                 # 유효 면 = 넓이 > 0 인 면만
+    if not bad:
+        c.faces = out
+        shut = open_cells(c.cells, ((f.i, f.j, f.A_GB_um2, f.n) for f in out.values() if f))
+        if shut:
+            c.add("face_list_open", n=len(shut))
+
+
+def _bonds(c: Checked, _tests: Tests, _n: int) -> None:
+    ri = c.ri
+    c.digest = bond_list_sha256(ri.bonds)
+    if not ri.bonds:
+        c.add("no_S3_bond")
+        return
+    order, ids = sorted(ri.bonds, key=lambda b: b.bond_id), set()
+    for b in order:
+        if b.bond_id in ids or b.i not in c.cells or b.j not in c.cells or not b.i < b.j:
+            c.defect("bond_pair")
+        ids.add(b.bond_id)
+    broken: Dict[int, str] = {}
+    for bond_id, step in ri.breaks:
+        if bond_id not in ids or bond_id in broken or not step > ri.S3_step:
+            c.defect("break_event")
+        broken[bond_id] = next((s for s in HOLDS if c.end[s] is not None and step <= c.end[s]), "")
+    if not {p for b in order for p in (b.i, b.j)} <= set(c.cells):
+        return
+    c.broken = {b.bond_id: broken.get(b.bond_id, "") for b in order}
+
+    lim, rule = [min(c.R[b.i], c.R[b.j]) for b in order], ARMS[ri.arm][0]
+    if rule == "fixed_0.25" and any(not _same(b.a_req_um, "0.25") for b in order):
+        c.add("area_source_invalid", "a_req_not_0.25", sum(1 for b in order if not _same(b.a_req_um, "0.25")))
+    try:
+        bins = log_radius_bins([b.a_req_um for b in order], lim)
+    except WeakBoundaryError as exc:
+        if exc.reason != "ac_source_invalid":
+            raise
+        for name, n in exc.counts.items():
+            c.add(exc.reason, name, n)
+        return
+    F_rc: Dict[str, str] = {}
+    kept = []
+    for b, q, u, r in zip(order, bins.a_req, bins.a_used, lim):
+        if not _same(b.a_used_um, u):
+            c.add("area_source_invalid", "a_used_missing" if b.a_used_um is None else "a_used_not_the_rule")
+        if u not in F_rc:
+            F_rc[u] = critical_force_nN(u, ri.W_Jm2, float(r))
+        if not _same(b.F_rc_nN, F_rc[u]):
+            c.add("coefficient_mismatch")
+        if c.faces is not None:
+            face = c.faces.get((b.i, b.j))
+            c.geo[b.bond_id] = (["boundary_bond"] if c.cells[b.i] or c.cells[b.j] else []) + (
+                [] if face else ["zero_area"] if (b.i, b.j) in c.faces else ["no_face"])
+            if face:
+                kept.append(Bond(b.bond_id, face.face_id, q, u, F_rc[u], c.broken[b.bond_id]))
+    if c.faces is not None:
+        keys = dict(run_id=run_id(ri.arm, ri.P_fab_MPa, ri.seed, ri.W_Jm2), arm=ri.arm, P_fab_MPa=ri.P_fab_MPa, seed=ri.seed, W_Jm2=ri.W_Jm2,
+                    a_b_rule=rule, a_bin_rule=A_BIN_RULE, a_rel_err_max=canon(float(bins.rel_err_max)))
+        c.run = Run(keys, tuple(f for f in c.faces.values() if f), tuple(kept))
+
+
+def _end_state(c: Checked, _tests: Tests, _n: int) -> None:
+    for s in HOLDS:
+        if "no_hold_end_dump" in c.why[s] or not c.broken:     # 유지 끝 상태를 적은 덤프가 없으면 읽을 힘이 없다
+            continue
+        got, live = c.ri.holds[s].forces, set(c.broken) - set(c.dead(s))
+        extra = len(set(got) - live)
+        if extra:
+            c.add("survivor_mismatch", n=extra, states=(s,))
+        vals, missing, bad = {}, set(), 0
+        for b in live:
+            v = got.get(b)
+            if v is None or v[0] is None:
+                missing.add(b)
+                continue
+            try:
+                vals[b] = tuple(None if x is None else exact(x) for x in (v[0], v[1], v[2], v[3]))
+            except WeakBoundaryError:
+                bad += 1
+        if missing:
+            c.add("exclusion_source", "force_source", len(missing), (s,))
+        if bad:
+            c.defect("nonfinite_force", bad, (s,))
+        if not (extra or missing or bad):
+            c.forces[s] = vals
+        if c.run is None:
+            continue
+        count: Dict[str, int] = {}
+        for b, why in c.geo.items():
+            for name in why + (["force_source"] if b in missing else []):
+                count[name] = count.get(name, 0) + 1
+        only_geo = sum(1 for b, why in c.geo.items() if why and b not in missing)                            # 출처 사유가 하나라도 있으면 출처 무리
+        c.qual[s].update(n_excluded_source=str(len(missing)), n_excluded_geom=str(only_geo),
+                         frac_excluded_geom_S3=canon(float(Fraction(sum(1 for why in c.geo.values() if why), len(c.geo)))),
+                         frac_excluded_geom_S4_increment="0.0",        # 기하 사유는 S3 의 면 · 칸 하나로만 센다 → 정의상 0
+                         exclusion_reasons=";".join(f"{k}:{v}" for k, v in sorted(count.items())))
+
+
+# ───────────────────────── 7. 칸마다 판정 · 파일 ─────────────────────────
+
+class Plan(NamedTuple):
+    seeds: Dict[str, Tuple[str, ...]]                          # 제작압 → 충전 시드 셋 (봉인 커밋의 숫자 · 침대 9 가 모두 다르다)
+    n_particles: int = N_PARTICLES
+
+
+class Cell(NamedTuple):
+    key: Tuple[str, str, str, str]                             # 팔 · 제작압 · 시드 · W
+    state: str
+    verdict: str                                               # GO · HOLD · N/A
+    why: Dict[str, Dict[str, int]]
+    checked: Optional[Checked]
+    n_bed_GO: int                                              # 같은 팔 · 제작압 · W · 유지에서 GO 인 침대 수
+
+
+class Package(NamedTuple):
+    files: Dict[str, bytes]                                    # 밖으로 나가는 것 전부 (이름 → 바이트) · 판정 목록 포함
+    inside: bytes                                              # 안의 표 (세 상태 · HOLD 칸 포함) — 보내지 않는다
+
+
+def run_id(arm: str, P_fab: str, seed: str, W: str) -> str:
+    return f"P{int(P_fab):03d}_s{seed}_W{W}_{arm}"
+
+
+def plan_keys(plan: Plan) -> List[Tuple[str, str, str, str]]:
+    """넘김 계획 = 제작압 3 × 시드 3 × (주 팔 W 3 + 비교 팔 W 1) = 36 런."""
+    seeds = [s for P in P_FAB_MPA for s in plan.seeds.get(P, ())]
+    if (set(plan.seeds) != set(P_FAB_MPA) or any(len(plan.seeds[P]) != SEEDS_PER_P for P in P_FAB_MPA)
+            or len(set(seeds)) != len(seeds) or not all(re.match(r"[0-9]+\Z", s) for s in seeds)):
+        raise WeakBoundaryError("bad_plan", repr(plan.seeds))
+    return [(arm, P, s, W) for P in P_FAB_MPA for s in plan.seeds[P] for arm, (_rule, Ws) in ARMS.items() for W in Ws]
+
+
+def _check_bed(main: Dict[str, Checked], comp: Optional[Checked]) -> None:
+    """침대 하나의 G-S4-4.  넘음 · 기술 HOLD 는 그 침대의 모든 칸 (주 팔 세 런 · 비교 팔 · 두 유지) 에 건다."""
+    tech, fail = {}, {}
+    setups = [_setup(c.ri.setup) for c in main.values()]
+    for name, seen in zip(("bond_list", "executable", "mpi", "dt"), [{c.digest for c in main.values()}] + [set(x) for x in zip(*setups)]):
+        if len(seen) > 1 or None in seen:                      # 다르거나 적히지 않았다
+            tech[name] = len(seen)
+    wild = sum(c.why[s].get("input_defect", {}).get("nonfinite_force", 0) for c in main.values() for s in HOLDS)
+    if wild:
+        tech["nonfinite_force"] = wild
+    words = {}
+    for s in HOLDS:
+        whole = {W: c for W, c in main.items()                 # 짝에 들 수 있는 런 = 파단 0 · 자격 있는 힘이 다 있음
+                 if not tech and s in c.forces and not c.dead(s) and "force_source_unqualified" not in c.why[s]}
+        pairs = {}
+        for a, b in itertools.combinations(whole, 2):
+            inner = [x.bond_id for x in whole[a].ri.bonds if not (whole[a].cells[x.i] or whole[a].cells[x.j])]
+            pairs[a, b] = compare_pair(whole[a].forces[s], whole[b].forces[s], inner)
+            for name in (k for k, v in pairs[a, b].items() if v == "exceed"):
+                fail[f"{s}/{name}/W{a}-W{b}"] = 1
+        for W in main:
+            words[W, s] = wcheck_status([got for pair, got in pairs.items() if W in pair])
+    for c in list(main.values()) + ([comp] if comp else []):
+        for reason, box in (("wcheck_tech_hold", tech), ("wcheck_fail", fail)):
+            for name, n in box.items():
+                c.add(reason, name, n)
+        for s in HOLDS:
+            word, part = wcheck_status([], has_partner_arm=False) if c is comp else words[c.ri.W_Jm2, s]
+            if word == "wcheck_normal_na":
+                c.add(word, states=(s,))
+            c.qual[s].update(s4_wcheck="wcheck_tech_hold" if tech else "fail" if fail else word, s4_wcheck_components=part)
+
+
+def _setup(setup) -> Tuple[Optional[str], Optional[int], Optional[str]]:
+    """(실행본 sha256, MPI 분할 수, dt) — 꼴이 아닌 칸 = None."""
+    try:
+        exe, mpi, dt = setup
+    except (TypeError, ValueError):
+        return None, None, None
+    return (exe if _SHA.match(str(exe)) else None, mpi if isinstance(mpi, int) and mpi > 0 else None, canon(dt) if _positive(dt) else None)
+
+
+def decide(plan: Plan, runs: Iterable[RunInput], tests: Tests) -> List[Cell]:
+    """넘김 계획의 칸마다 판정 하나 (36 런 × 2 유지 = 72) + 계획 밖에서 받은 런의 칸.  판정은 여기서만 나온다.
+
+    사유가 하나도 없으면 GO · HOLD 사유가 하나라도 있으면 HOLD · 나머지 = N/A.  걸린 사유는 모두 적는다.
+    """
+    keys = plan_keys(plan)
+    found: Dict[tuple, List[RunInput]] = {k: [] for k in keys}
+    extra = []
+    for ri in runs:
+        k = (ri.arm, ri.P_fab_MPa, ri.seed, ri.W_Jm2)
+        (found[k] if k in found else extra).append(ri)
+    got = {k: check_run(v[0], tests, plan.n_particles) for k, v in found.items() if len(v) == 1}
+    for P in P_FAB_MPA:
+        for seed in plan.seeds[P]:
+            bed = {k: c for k, c in got.items() if k[1:3] == (P, seed)}
+            _check_bed({k[3]: c for k, c in bed.items() if k[0] == "main"}, next((c for k, c in bed.items() if k[0] != "main"), None))
+    rows = []
+    for k in keys:
+        for s in HOLDS:
+            c = got.get(k)
+            why = c.why[s] if c else {"duplicate_run" if found[k] else "run_missing": {"": max(1, len(found[k]))}}
+            rows.append((k, s, _verdict(why), why, c))
+    for ri in extra:
+        k = tuple(str(x) for x in (ri.arm, ri.P_fab_MPa, ri.seed, ri.W_Jm2))
+        why = {"internal_only" if ri.arm in INTERNAL_ARMS else "not_in_plan": {"": 1}}
+        rows += [(k, s, _verdict(why), why, None) for s in HOLDS]
+    go: Dict[tuple, int] = {}
+    for (arm, P, _seed, W), s, verdict, _why, _c in rows:
+        go[arm, P, W, s] = go.get((arm, P, W, s), 0) + (verdict == "GO")
+    return [Cell(k, s, verdict, why, c, go[k[0], k[1], k[3], s]) for k, s, verdict, why, c in rows]
+
+
+def _verdict(why: Dict[str, Dict[str, int]]) -> str:
+    kinds = {_KIND[name] for name in why}
+    return "HOLD" if "HOLD" in kinds else NA if kinds else "GO"
+
+
+LABELS = (                                                     # 표지 — §7-5 의 표지 표와 글자까지 같다 (시험이 대조한다)
+    ("output", "출력 (예비)"),
+    ("comparison", "반경 규칙을 바꾼 짝 비교"),
+    ("proxy", "압력 · 제하 이력 없음 · 요청 ③ 미충족"),
+    ("few_beds", "n = {n}"),
+    ("no_check", "점검 없음 (그 런이 든 W 짝이 없다)"),
+    ("normal_only", "normal_only (법선만 확인 · 전단 쪽은 확인 안 됨 · 결합 생존은 네 성분에 다 기댄다)"),
+    ("survivors", "생존 결합 한정 (S3 뒤 파단 {n} 건)"),
+    ("multi_bond", "결합이 둘 이상인 면 {n} 개 (σ_face = 용량의 합 · 함께 내는 피크의 위쪽)"),
+    ("zero_area", "넓이 0 인 면 {n} 개를 뺐다"),
+)
+
+
+def cell_labels(cell: Cell, recs: Sequence[FaceRecord]) -> List[str]:
+    c, s = cell.checked, cell.state
+    n = dict(output=1, comparison=cell.key[0] == "comp_fixed025", proxy=c.qual[s]["pressure_history"] != "MDR",
+             few_beds=cell.n_bed_GO if cell.n_bed_GO < SEEDS_PER_P else 0, no_check=c.qual[s]["s4_wcheck"] in ("wcheck_na_breaks", "wcheck_no_pair"),
+             normal_only=c.qual[s]["s4_wcheck_components"] == "normal_only",
+             survivors=len(c.dead(s)), multi_bond=sum(1 for r in recs if len(r.bonds) > 1), zero_area=sum(1 for f in c.faces.values() if f is None))
+    return [text.format(n=n[name]) for name, text in LABELS if n[name]]
+
 
 COPY_COLUMNS = ("run_id", "arm", "P_fab_MPa", "seed", "W_Jm2", "a_b_rule", "state", "P_op_MPa",
                 "face_id", "i", "j", "population", "orient_bin", "A_GB_um2", "n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um",
                 "n_bond_S3", "n_alive", "n_broken_cum", "face_class", "bond_ids", "a_req_um", "a_used_um", "F_rc_nN",
-                "phi_f", "sigma_face_MPa", "G_face_Jm2", "W_basis", "bonding_fraction_basis", "limit_statement")
+                "phi_f", "sigma_face_MPa", "G_face_Jm2", "pressure_history", "omitted_repulsion_class") + CELL_COLUMNS + LIMIT_COLUMNS
+VERDICT_COLUMNS = ("run_id", "arm", "P_fab_MPa", "seed", "W_Jm2", "state", "P_op_MPa", "verdict", "reasons", "reason_counts", "n_bed_GO",
+                   "faces_file", "faces_sha256", "table_file", "table_sha256", "sentences_file", "sentences_sha256")
+VERDICT_FILE = "verdicts.csv"
 _MAY_BE_BLANK = ("bond_ids", "a_req_um", "a_used_um", "F_rc_nN",                       # 결합 없는 면
-                 "q_flags", "qa_flags", "dist_na_reason", "na_reason", "exclusion_reasons")
-
-
-class HandoverCopy(NamedTuple):
-    state: str
-    faces_name: str
-    faces_csv: bytes
-    faces_sha256: str
-    table_name: str
-    table_csv: bytes
-    table_sha256: str
+                 "q_flags", "qa_flags", "dist_na_reason", "na_reason", "exclusion_reasons",
+                 "reasons", "reason_counts") + VERDICT_COLUMNS[11:]                    # GO 는 사유가 없고 · 넘기지 않는 칸은 파일이 없다
 
 
 def _csv(columns: Sequence[str], rows: Iterable[Dict[str, str]]) -> bytes:
     """따옴표가 필요 없는 CSV (UTF-8 · LF).  빈칸이면 안 되는 칸이 비었거나 구분 글자가 들어 있으면 거부."""
     lines = [",".join(columns)]
     for row in rows:
-        cells = []
-        for c in columns:
-            v = row.get(c, "")
-            if not isinstance(v, str) or re.search(r'[,"\r\n]', v):
-                raise WeakBoundaryError("bad_cell", f"{c} = {v!r}")
-            if not v and c not in _MAY_BE_BLANK:
-                raise WeakBoundaryError("handover_column_missing", c)
-            cells.append(v)
-        lines.append(",".join(cells))
+        blank = [c for c in columns if not row.get(c) and c not in _MAY_BE_BLANK]
+        if blank:
+            raise WeakBoundaryError("column_missing", " · ".join(blank))
+        line = ",".join(row.get(c, "") for c in columns)
+        if line.count(",") != len(columns) - 1 or re.search(r'["\r\n]', line):
+            raise WeakBoundaryError("bad_cell", line[:120])
+        lines.append(line)
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
-def go_blockers(run: Run, state: str) -> List[str]:
-    """`handover` = GO 라고 적혀 있어도 §7-4 조건과 어긋나면 그 사유들.  빈 목록일 때만 넘긴다 (모르는 글자 = 막음)."""
-    q = run.qual.get(state, {})
-    if state not in STATES[1:] or q.get("handover") != "GO":
-        return ["not_GO"]
-    out = ["internal_only"] if run.keys.get("arm") not in ("main", "comp_fixed025") else []
-    out += [f"handover_column_missing:{c}" for c in QUAL_COLUMNS if c != "exclusion_reasons" and not q.get(c)]
-    if q.get("s4_settled") != "yes":
-        out.append("S4_not_settled")
-    if q.get("force_sign_test") != "pass":
-        out.append("force_source_unqualified")
-    if q.get("s4_wcheck") not in ("pass", "wcheck_na_breaks", "wcheck_no_pair"):
-        out.append("wcheck")
-    if q.get("n_excluded_source") != "0":
-        out.append("exclusion_source")
-    if q.get("n_excluded_geom") != "0" and not q.get("exclusion_reasons"):
-        out.append("exclusion_unreported")
-    if q.get("frac_excluded_geom_S4_increment") != "0":
-        out.append("geom_increment_defect")
-    return out
-
-
-def _copy_rows(run: Run, state: str, recs: Sequence[FaceRecord]) -> Iterable[Dict[str, str]]:
+def _copy_rows(run: Run, state: str, recs: Sequence[FaceRecord], more: Dict[str, str]) -> Iterable[Dict[str, str]]:
     for r in recs:
         f, live = r.face, r.bonds
-        row = {c: run.keys.get(c, "") for c in COPY_COLUMNS[:6]}
+        row = {c: run.keys[c] for c in COPY_COLUMNS[:6]}
+        row.update(more)
         row.update(state=state, P_op_MPa=P_OP_MPA[state], face_id=str(f.face_id), i=str(f.i), j=str(f.j), population=f.population,
-                   orient_bin=r.orient_bin, A_GB_um2=canon(f.A_GB_um2), n_bond_S3=str(r.n_bond_S3), n_alive=str(len(live)),
+                   orient_bin=r.orient_bin, A_GB_um2=f.A_GB_um2, n_bond_S3=str(r.n_bond_S3), n_alive=str(len(live)),
                    n_broken_cum=str(r.n_bond_S3 - len(live)), face_class=r.face_class,
-                   bond_ids=";".join(str(b.bond_id) for b in live), a_req_um=";".join(canon(b.a_req_um) for b in live),
-                   a_used_um=";".join(canon(b.a_used_um) for b in live), F_rc_nN=";".join(canon(b.F_rc_nN) for b in live),
-                   phi_f=canon(r.phi), sigma_face_MPa=canon(r.sigma), G_face_Jm2=canon(r.G),
-                   W_basis=W_BASIS, bonding_fraction_basis=BONDING_FRACTION_BASIS, limit_statement=LIMIT_STATEMENT)
-        row.update(zip(("n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um"), map(canon, f.n + f.c)))
+                   bond_ids=";".join(str(b.bond_id) for b in live), a_req_um=";".join(b.a_req_um for b in live),
+                   a_used_um=";".join(b.a_used_um for b in live), F_rc_nN=";".join(b.F_rc_nN for b in live),
+                   phi_f=canon(r.phi), sigma_face_MPa=canon(r.sigma), G_face_Jm2=canon(r.G))
+        row.update(zip(("n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um"), f.n + f.c))
         yield row
 
 
-def handover_copies(run: Run) -> Dict[str, HandoverCopy]:
-    """GO 인 유지마다 (면 사본 · 그 유지의 표) 한 벌.  GO 가 아닌 유지는 파일 자체가 없다.
+# 결과 문장 — §6-3-6 의 틀과 글자까지 같다 (시험이 대조한다).  두 행 (전 면 · 결합 있는 면) 과 두 가중 (수 · 넓이) 이 늘 함께 나온다.
+SENTENCE = ("보이드 연속체가 방전 중 어느 입계부터 손상되나를 판단할 입력으로, 제작압 {P_fab} MPa 침대의 구동압 {P_op} MPa 유지 끝 (지지 상태 · 보이드 없음) "
+            "결합망의 입계 면 ({population} · {orient}) 에서 결합 몫 φ 의 p10 · 중앙 · p90 = 전 면 {n_all} 개 (결합 없는 면 = 0) {phi_all} (수 기준) · {phi_aw_all} (넓이 가중) "
+            "/ 결합 있는 면 {n_bonded} 개 {phi_bonded} (수 기준) · {phi_aw_bonded} (넓이 가중) · 결합 없는 면 = 수 {ub_count} % · 넓이 {ub_area} % · "
+            "면 기준 결합 용량 σ_face 중앙 = 전 면 {sigma_all} (수 기준) · {sigma_aw_all} (넓이 가중) / 결합 있는 면 {sigma_bonded} (수 기준) · {sigma_aw_bonded} (넓이 가중) MPa "
+            "(W {W} J/m² · 입력 × 기하 × 생존 · 상한 쪽) · S3 뒤 누적 파단 {n_break} / S3 결합 {n_bond} (시드 {seed} · 반경 규칙 {rule} · 계수 구간 = 로그 2 % · {labels}).  {limit}")
+_WORDS = {"inner": "안쪽 면", "boundary": "경계 낀 면", "all": "모든 방위", "nz_ge_0.866": "|n_z| ≥ 0.866", "nz_0.5_0.866": "0.5 ≤ |n_z| < 0.866",
+          "nz_lt_0.5": "|n_z| < 0.5", "a_c": "a_c", "fixed_0.25": "0.25 µm 고정"}
 
-    면 사본에는 그 유지의 값과 S3 에서 고정한 기하 (면 · 넓이 · 법선 · 중심 · S3 결합 수) 만 있다 — 다른 유지의 판독은 없다.
-    표의 `face_list_ref` = 면 사본의 이름 + 그 바이트의 sha256 (압축을 푼 CSV).
+
+def _three(*texts: str) -> str:
+    """정본 글자들을 유효 숫자 3 자리로 (끝에서 한 번만 반올림 · 반은 짝수 쪽)."""
+    short = Context(prec=3, rounding=ROUND_HALF_EVEN)
+    return " · ".join(t if t == NA else format(short.plus(Decimal(t)).normalize(), "f") for t in texts)
+
+
+def _percent(part: Fraction, whole: Fraction) -> str:
+    return "%d.%d" % divmod(round(part * 1000 / whole), 10)    # 0.1 % 까지 · 정확한 분수에서 한 번만 반올림
+
+
+def sentences(rows: Sequence[Dict[str, str]], recs: Sequence[FaceRecord]) -> str:
+    """표 16 행 → 결과 문장 8 줄 (방위 4 × 집단 2).  결합 없는 면 몫은 안쪽 면에만 (경계 낀 면 = N/A · 표와 같다)."""
+    at = {(r["orient_bin"], r["population"], r["rows"]): r for r in rows}
+    out = []
+    for pop, bin_ in itertools.product(POPULATIONS, ORIENT_BINS):
+        a, b = at[bin_, pop, "all_faces"], at[bin_, pop, "bonded_faces"]
+        sel = [r for r in recs if r.face.population == pop and bin_ in ("all", r.orient_bin)]
+        bare = [r for r in sel if not r.bonds]
+        share = [NA, NA]
+        if sel and pop == "inner":
+            share = [_percent(Fraction(len(bare)), Fraction(len(sel))), _percent(_sum(r.area for r in bare), _sum(r.area for r in sel))]
+        cells = {}
+        for tag, r in (("all", a), ("bonded", b)):
+            for aw in ("", "_aw"):
+                cells[f"phi{aw}_{tag}"] = _three(*(r[f"phi{aw}_p{k}"] for k in QUANTILES))
+                cells[f"sigma{aw}_{tag}"] = _three(r[f"sigma_face{aw}_p50_MPa"])
+        out.append(SENTENCE.format(P_fab=a["P_fab_MPa"], P_op=a["P_op_MPa"], population=_WORDS[pop], orient=_WORDS[bin_], n_all=a["n_face"],
+                                   n_bonded=b["n_face"], ub_count=share[0], ub_area=share[1], W=a["W_Jm2"], n_break=a["n_break_cum_since_S3"],
+                                   n_bond=a["n_bond_S3"], seed=a["seed"], rule=_WORDS[a["a_b_rule"]], labels=a["labels"].replace(";", " · "),
+                                   limit=LIMIT_STATEMENT, **cells))
+    return "\n".join(out) + "\n"
+
+
+def _cell_files(cell: Cell, recs: List[FaceRecord]) -> Dict[str, bytes]:
+    """GO 인 칸 하나의 세 파일.  그 유지의 값과 S3 에서 고정한 기하만 있다 — 다른 유지의 판독은 없다."""
+    c, s = cell.checked, cell.state
+    q, base = c.qual[s], f"{c.run.keys['run_id']}__{s}"
+    more = dict(area_basis=AREA_BASIS, n_bed_GO=str(cell.n_bed_GO), labels=";".join(cell_labels(cell, recs)))
+    faces = _csv(COPY_COLUMNS, _copy_rows(c.run, s, recs, dict(q, **more, **LIMITS)))
+    sha = hashlib.sha256(faces).hexdigest()
+    if read_face_copy(faces, sha) != recs:                     # 내보내기 전에 사본만으로 다시 세어 본다
+        raise WeakBoundaryError("copy_does_not_rebuild", base)
+    rows = table_rows(c.run, s, recs, q, dict(more, handover=cell.verdict, face_list_ref=f"{base}__faces.csv:sha256={sha}"))
+    return {f"{base}__faces.csv": faces, f"{base}__table.csv": _csv(OUT_TABLE_COLUMNS, rows),
+            f"{base}__sentences.txt": sentences(rows, recs).encode("utf-8")}
+
+
+def package(plan: Plan, runs: Iterable[RunInput], tests: Tests) -> Package:
+    """잰 값 → 나갈 파일 전부.  파일은 `decide` 가 GO 로 센 칸에서만, 판정 목록은 모든 칸에 한 줄 (넘기지 않는 칸 = 사유) 이다.
+
+    판정 = 사유가 없음 · GO 의 파일은 여기서 바로 만들므로, 자격이 있는 칸이 사유 없이 빠지거나 자격이 없는 칸의 파일이 생길 길이 없다.
+    GO 인 칸의 파일을 만들다 걸리면 모듈 결함이다 — 한 칸만 빼지 않고 묶음 전체를 멈춘다.
     """
-    if not re.match(r"[A-Za-z0-9_.-]+\Z", run.keys.get("run_id", "")):
-        raise WeakBoundaryError("bad_run_id", repr(run.keys.get("run_id")))
-    out = {}
-    for state in STATES[1:]:
-        if run.qual.get(state, {}).get("handover") != "GO":
-            continue
-        why = go_blockers(run, state)
-        if why:
-            raise WeakBoundaryError("go_contradicted", " · ".join(why))
-        base = f"{run.keys['run_id']}__{state}"
-        recs = face_records(run, state)
-        faces = _csv(COPY_COLUMNS, _copy_rows(run, state, recs))
-        fsha = hashlib.sha256(faces).hexdigest()
-        if read_face_copy(faces, fsha) != recs:                # 내보내기 전에 사본만으로 다시 세어 본다
-            raise WeakBoundaryError("copy_does_not_rebuild")
-        table = _csv(TABLE_COLUMNS, table_rows(run, state, f"{base}__faces.csv:sha256={fsha}", recs))
-        out[state] = HandoverCopy(state, f"{base}__faces.csv", faces, fsha, f"{base}__table.csv", table,
-                                  hashlib.sha256(table).hexdigest())
-    return out
+    files: Dict[str, bytes] = {}
+    lines, inside, seen = [], [], set()
+    for cell in decide(plan, runs, tests):
+        c, s = cell.checked, cell.state
+        why = sorted(cell.why, key=_RANK.get)
+        counts = [f"{name}{'/' * bool(d)}{d}:{n}" for name in why for d, n in sorted(cell.why[name].items())]
+        in_plan = not {"not_in_plan", "internal_only"} & set(why)
+        line = dict(zip(VERDICT_COLUMNS[1:5], (re.sub(r'[,;"\r\n]', "_", x) for x in cell.key)), run_id=run_id(*cell.key) if in_plan else NA, state=s,
+                    P_op_MPa=P_OP_MPA[s], verdict=cell.verdict, reasons=";".join(why), reason_counts=";".join(counts), n_bed_GO=str(cell.n_bed_GO))
+        recs = face_records(c.run, s) if c and c.run and c.end[s] is not None else None
+        if cell.verdict == "GO":
+            blobs = _cell_files(cell, recs)
+            files.update(blobs)
+            for col, name in zip(VERDICT_COLUMNS[11::2], blobs):
+                line.update({col: name, col.replace("_file", "_sha256"): hashlib.sha256(blobs[name]).hexdigest()})
+        lines.append(line)
+        if c and c.run:
+            if cell.key not in seen:
+                inside += table_rows(c.run, "S3")
+                seen.add(cell.key)
+            if recs is not None:
+                inside += table_rows(c.run, s, recs, c.qual[s], dict(handover=cell.verdict, na_reason=";".join(why), n_bed_GO=str(cell.n_bed_GO)))
+    files[VERDICT_FILE] = _csv(VERDICT_COLUMNS, lines)
+    return Package(files, _csv(TABLE_COLUMNS, inside))
 
 
 def read_face_copy(data: bytes, sha256: str) -> List[FaceRecord]:
-    """면 사본 하나만으로 다시 센다: 해시 → 열 → 줄마다 목록에서 φ_f · σ_face · G_face 를 다시 세어 적힌 글자와 같은지 본다."""
+    """면 사본 하나만으로 다시 센다: 해시 → 열 → 줄마다 목록에서 φ_f · σ_face · G_face 를 다시 세어 적힌 글자와 견줌 → 겹친 면 · 빠진 면 (열린 칸)."""
     if hashlib.sha256(data).hexdigest() != sha256:
         raise WeakBoundaryError("face_list_hash_mismatch")
     lines = data.decode("utf-8").split("\n")
@@ -588,7 +1236,7 @@ def read_face_copy(data: bytes, sha256: str) -> List[FaceRecord]:
         if {len(x) for x in lists} != {int(c["n_alive"])} or n0 != int(c["n_alive"]) + dead:
             raise WeakBoundaryError("bond_list_collapsed", f"면 {fid}")
         live = [Bond(int(b), fid, a, u, f) for b, a, u, f in zip(*lists)]
-        lost = [Bond(-1 - m, fid, "1", "1", "1", "hold_2p5") for m in range(dead)]          # 자리만 (값은 쓰이지 않는다)
+        lost = [Bond(-1 - m, fid, "1.0", "1.0", "1.0", "hold_2p5") for m in range(dead)]    # 자리만 (값은 쓰이지 않는다)
         s3 = c["face_class"] if c["face_class"] in ("pore_nbr", "geo_only") else "bonded"
         face = Face(fid, int(c["i"]), int(c["j"]), c["A_GB_um2"], (c["n_x"], c["n_y"], c["n_z"]),
                     (c["c_x_um"], c["c_y_um"], c["c_z_um"]), c["population"], s3)
@@ -597,36 +1245,16 @@ def read_face_copy(data: bytes, sha256: str) -> List[FaceRecord]:
                 c["phi_f"], c["sigma_face_MPa"], c["G_face_Jm2"], c["face_class"], c["orient_bin"]):
             raise WeakBoundaryError("face_value_mismatch", f"면 {fid}")
         out.append(r)
+    if len({r.face.face_id for r in out}) != len(out):
+        raise WeakBoundaryError("face_list_duplicate")
+    inside = {p for r in out if r.face.population == "inner" for p in (r.face.i, r.face.j)}
+    cells_ = {p: p not in inside for r in out for p in (r.face.i, r.face.j)}
+    if open_cells(cells_, ((r.face.i, r.face.j, r.face.A_GB_um2, r.face.n) for r in out)):
+        raise WeakBoundaryError("face_list_open")
     return out
 
 
-# ───────────────────────── 7. 짝 점검 · 부호 (등록 문장의 작은 규칙) ─────────────────────────
-
-COMPONENTS = ("Fn", "Fs", "taub", "taut")
-
-
-def wcheck_status(pairs: Sequence[Dict[str, str]], n_W: int = 3, same_setup: bool = True) -> Tuple[str, str, str]:
-    """침대 하나의 W 점검 → (s4_wcheck, s4_wcheck_components, 주 산출 처분 'ok' · 'N/A' · 'HOLD').
-
-    pairs = 두 런 모두 파단 0 인 짝마다 {성분: 'pass' · 'exceed' · 'na' · 'nonfinite'}.
-    차례 = 기술 중지 → 짝 없음 → 넘음 → 법선을 못 견줌 → 네 항 · 법선만.  `normal_only` 는 법선 통과가 전제다.
-    """
-    if any(set(p) != set(COMPONENTS) or set(p.values()) - {"pass", "exceed", "na", "nonfinite"} for p in pairs):
-        raise WeakBoundaryError("bad_wcheck_input")
-    seen = {c: {p[c] for p in pairs} for c in COMPONENTS}
-    if not same_setup or any("nonfinite" in s for s in seen.values()):
-        return "wcheck_tech_hold", "na", "HOLD"
-    if n_W < 2:
-        return "wcheck_no_pair", "na", "ok"
-    if not pairs:
-        return "wcheck_na_breaks", "na", "ok"
-    partial = "four" if not any("na" in s for s in seen.values()) else "normal_na" if "na" in seen["Fn"] else "normal_only"
-    if any("exceed" in s for s in seen.values()):
-        return "fail", partial, "HOLD"
-    if partial == "normal_na":
-        return "wcheck_normal_na", partial, "N/A"
-    return "pass", partial, "ok"
-
+# ───────────────────────── 8. 부호 (보고 전용 판독의 작은 규칙) ─────────────────────────
 
 def k_sc_tf(F_n: float, t_f: float, A_GB: float) -> float:
     """t_f 기준 하중 집중의 정의식 F_n / (t_f A_GB) — 인장 · 압축 두 행 모두 F_n 과 t_f 의 부호가 같아 양수다."""

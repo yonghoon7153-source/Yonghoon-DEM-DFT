@@ -1,0 +1,29 @@
+passes all  | identity (control)  | 0 tests: 
+caught      | P_op of the two holds swapped (2.5 <-> 3.0)  | 39 tests: test_G6_a_run_with_nothing_to_exclude test_A101_every_required_column_and_the_sentence test_A102_order_and_names_of_face
+caught      | face copy: seed and P_fab swapped  | 2 tests: test_PA10_every_column_of_every_file_is_what_the_text_says test_PA10_one_cell_written_out_by_hand
+caught      | table: seed and P_fab swapped  | 3 tests: test_PA02_the_sentence_has_both_rows_and_both_weights test_PA10_every_column_of_every_file_is_what_the_text_says test_pr
+caught      | table: W_Jm2 always 0.56  | 4 tests: test_PA02_the_sentence_has_both_rows_and_both_weights test_PA10_every_column_of_every_file_is_what_the_text_says test_PA
+caught      | n_face_phi_gt1 counts phi <= 1  | 2 tests: test_PA10_every_column_of_every_file_is_what_the_text_says test_PA10_one_cell_written_out_by_hand
+caught      | n_face_multi_bond counts <= 1 bond  | 2 tests: test_PA10_every_column_of_every_file_is_what_the_text_says test_PA10_one_cell_written_out_by_hand
+caught      | n_face_bonded always 0  | 3 tests: test_PA10_every_column_of_every_file_is_what_the_text_says test_PA10_one_cell_written_out_by_hand test_PA10_the_expected
+caught      | q_flags always empty  | 2 tests: test_PA10_every_column_of_every_file_is_what_the_text_says test_PA10_the_expected_values_are_not_all_zero_or_alike
+caught      | comparison arm is never handed over [files are made in package()] | 8 tests: test_PA10_one_cell_written_out_by_hand test_the_copy_alone_gives_the_same_numbers test_PA02_every_sentence_says_what_its
+caught      | a clean run with nothing excluded is refused [exclusions are counted in _end_state()] | 1 tests: test_G6_a_run_with_nothing_to_exclude
+caught      | bond list digest depends on bond order  | 1 tests: test_PA16_one_number_has_one_text
+caught      | orientation edge 0.8652 instead of 0.866  | 1 tests: test_orientation_edges_are_the_written_numbers
+caught      | orientation edge 0.4995 instead of 0.5  | 1 tests: test_orientation_edges_are_the_written_numbers
+caught      | same bond id on two faces accepted  | 1 tests: test_refuses_records_that_do_not_fit
+caught      | tie at a bin edge goes down  | 1 tests: test_PA12_edges_of_the_rule
+caught      | 2 % limit strict (<)  | 3 tests: test_PA03_every_bad_radius_is_counted_in_any_order test_PA12_edges_of_the_rule test_printed_examples_are_the_output_of_t
+caught      | na_reason dropped from the table  | 1 tests: test_C106_PA09_the_inside_table_keeps_both_pairs
+caught      | reader does not check the header  | 1 tests: test_PA07_the_reader_misses_no_line
+caught      | boundary faces counted as inner in ub (row says boundary_row)  | 2 tests: test_PA10_every_column_of_every_file_is_what_the_text_says test_boundary_and_empty_rows
+caught      | phi_area_total from req radius  | 1 tests: test_PA10_every_column_of_every_file_is_what_the_text_says
+caught      | sigma quantiles named wrongly (phi values under sigma)  | 4 tests: test_PA02_the_sentence_has_both_rows_and_both_weights test_PA10_every_column_of_every_file_is_what_the_text_says test_ne
+caught      | P_fab blank allowed  | 1 tests: test_A101_every_required_column_and_the_sentence
+caught      | GO accepted when settled = prior_hold_unsettled [the 3.0 cell no longer follows an unsettled 2.5 hold] | 3 tests: test_G1_settling test_PA01_reasons_add_up_in_every_combination test_C106_PA09_the_inside_table_keeps_both_pairs
+caught      | GO accepted when force sign test = fail  | 2 tests: test_G2_force_source_and_dumps test_G4_W_check
+caught      | GO accepted for D2 and aux_zeta0 [runs outside the plan get their line in decide()] | 1 tests: test_nothing_is_dropped_without_a_reason
+caught      | unknown W-check word accepted [words are results now: an unknown component word is taken for a pass] | 1 tests: test_C104_normal_only_needs_a_normal_that_was_compared
+caught      | n_excluded_source blank/other accepted [two bonds without a force pass, one does not] | 2 tests: test_G6_exclusions_and_survivors test_C106_PA09_the_inside_table_keeps_both_pairs
+caught 27 of 27

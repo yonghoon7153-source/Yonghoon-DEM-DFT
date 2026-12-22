@@ -1,0 +1,28 @@
+PASS all 57 | identity (control) 
+PASS all 57 | P_op of the two holds swapped (2.5 <-> 3.0) 
+PASS all 57 | face copy: seed and P_fab swapped 
+PASS all 57 | table: seed and P_fab swapped 
+PASS all 57 | table: W_Jm2 always 0.56 
+PASS all 57 | n_face_phi_gt1 counts phi <= 1 
+PASS all 57 | n_face_multi_bond counts <= 1 bond 
+PASS all 57 | n_face_bonded always 0 
+PASS all 57 | q_flags always empty 
+PASS all 57 | comparison arm is never handed over 
+PASS all 57 | a clean run with nothing excluded is refused 
+PASS all 57 | bond list digest depends on bond order 
+PASS all 57 | orientation edge 0.8652 instead of 0.866 
+PASS all 57 | orientation edge 0.4995 instead of 0.5 
+PASS all 57 | same bond id on two faces accepted 
+PASS all 57 | tie at a bin edge goes down 
+PASS all 57 | 2 % limit strict (<) 
+PASS all 57 | na_reason dropped from the table 
+PASS all 57 | reader does not check the header 
+caught      | boundary faces counted as inner in ub (row says boundary_row) | test_the_reader_rebuilds_the_table_without_our_module test_boundary_and_empty_rows
+PASS all 57 | phi_area_total from req radius 
+caught      | sigma quantiles named wrongly (phi values under sigma) | test_the_reader_rebuilds_the_table_without_our_module
+PASS all 57 | P_fab blank allowed 
+PASS all 57 | GO accepted when settled = prior_hold_unsettled 
+PASS all 57 | GO accepted when force sign test = fail 
+PASS all 57 | GO accepted for D2 and aux_zeta0 
+PASS all 57 | unknown W-check word accepted 
+PASS all 57 | n_excluded_source blank/other accepted 

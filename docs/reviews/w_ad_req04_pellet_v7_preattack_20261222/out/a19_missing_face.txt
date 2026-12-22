@@ -1,0 +1,4 @@
+both faces -> files made | phi p10 0.0 | unbonded share 0.5 | n_face 2
+the unbonded face never got into the list -> files made | phi p10 0.3902 | unbonded share 0.0 | n_face 1
+inner cells 237 max |sum A n| / sum A = 2.3e-15 (all faces present)
+one face missing changes it by its own share: median 4.6e-02, smallest 5.4e-09

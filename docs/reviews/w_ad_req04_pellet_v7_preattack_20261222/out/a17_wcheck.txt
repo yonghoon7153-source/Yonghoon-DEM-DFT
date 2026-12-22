@@ -1,0 +1,5 @@
+bed with one broken run, one clean pair -> ('pass', 'four', 'ok') = the word every run of the bed gets, also the run that was in no pair
+one pair four, one pair with Fn na      -> ('wcheck_normal_na', 'normal_na', 'N/A')
+one pair four, one pair with taut na    -> ('pass', 'normal_only', 'ok')
+main arm, only one W run finished (n_W=1)-> ('wcheck_no_pair', 'na', 'ok')  / same with n_W=3 -> ('wcheck_na_breaks', 'na', 'ok')
+two pairs only (0,1 of three na) order  -> True
