@@ -1,0 +1,20 @@
+versions 3.10.20 1.26.4 13.0.0
+local actual key, missing fields []
+compiled names 326 non-ASCII 0
+'ValueError' same True TECH_ARM
+'V\u200cal' syntax False TECH_TOOL
+'V\u200dal' syntax False TECH_TOOL
+'\uff36al' normalized False TECH_TOOL
+'\U00011f04Error' syntax False TECH_TOOL
+actual writer passes 4 field form []
+whitespace False ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE'] 3B0_R3_TECH_HOLD True
+case False ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE'] 3B0_R3_TECH_HOLD True
+blank False ['SOFTWARE_KEY_NOT_CHANGED_OR_INCOMPLETE'] 3B0_R3_TECH_HOLD True
+valid True [] 3B0_R3_PASS True
+fullwidth False ['SOFTWARE_KEY_FORM:new.python_version'] 3B0_R3_TECH_HOLD True
+format False ['SOFTWARE_KEY_FORM:new.python_version'] 3B0_R3_TECH_HOLD True
+parts False ['SOFTWARE_KEY_FORM:new.blas_version'] 3B0_R3_TECH_HOLD True
+empty digits True [] 3B0_R3_PASS True
+pin str 3B0_R3_TECH_HOLD
+pin list TypeError unhashable type: 'list'
+pin dict TypeError unhashable type: 'dict'

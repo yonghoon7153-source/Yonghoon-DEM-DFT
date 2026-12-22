@@ -1,0 +1,23 @@
+tool sha256 19029f336ef8e63f · RUN_RECORD_SCHEMA coating_stage3b0_r3_run_record_v2
+== the disk is filled while the arm runs
+   worker came to its end · free bytes now 237568
+   files: ['<R4>/attempt_1.record_hashes.json 542 B', '<R4>/attempt_1/arm_receipt.json 21029 B', '<R4>/attempt_1/run_record.json 653 B']
+   no accounting state: class OK · cause NORMAL · next None · rerun False · []
+   COMPLETED: class OK · cause NORMAL · next None · rerun False · []
+   TIMEOUT: class OK · cause NORMAL · next None · rerun False · []
+== the disk is filled while the arm runs, only 8 KB held back
+   worker came to its end · free bytes now 8192
+   files: ['<R4>/attempt_1.record_hashes.json 412 B', '<R4>/attempt_1/run_record.json 654 B']
+   no accounting state: class TECH_RESOURCE · cause STORAGE · next RERUN_ONCE · rerun True · ['RUN_RECORD:STORAGE']
+   COMPLETED: class TECH_RESOURCE · cause STORAGE · next RERUN_ONCE · rerun True · ['RUN_RECORD:STORAGE']
+   TIMEOUT: class TECH_RESOURCE · cause STORAGE · next RERUN_ONCE · rerun True · ['RUN_RECORD:STORAGE']
+== the disk is filled while the arm runs, nothing held back (as if the space given back were taken by another writer)
+   worker came to its end · free bytes now 0
+   files: ['<R4>/attempt_1.record_hashes.json 284 B', '<R4>/attempt_1/run_record.json 654 B']
+   no accounting state: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   COMPLETED: class TECH_TOOL · cause STARTED · next FIX_TOOL_NEW_PIN · rerun False · ['NO_RECEIPT_STARTED_UNRESOLVED']
+   TIMEOUT: class TECH_RESOURCE · cause STARTED · next RERUN_ONCE · rerun True · ['ACCOUNTING:TIMEOUT']
+== the disk is full before the start
+   worker came to its end · free bytes now 0
+   files: []
+   no attempt on disk

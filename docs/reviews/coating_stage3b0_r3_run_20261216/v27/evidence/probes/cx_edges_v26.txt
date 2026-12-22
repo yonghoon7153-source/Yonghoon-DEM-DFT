@@ -1,0 +1,22 @@
+3.10.20
+rerun check 2 RERUN_REFUSED
+status TIMEOUT2| 0 state=ACCOUNTING_UNKNOWN_STATE None TECH_TOOL False mock calls 0
+rerun check 0 RERUN_ALLOWED
+status TIMEOUT| 0 state=LEFT_QUEUE_ACCOUNTING_TIMEOUT TIMEOUT TECH_RESOURCE True mock calls 0
+rerun check 0 RERUN_ALLOWED
+status TIMEOUT2| 0 state=ACCOUNTING_UNKNOWN_STATE TIMEOUT TECH_RESOURCE True mock calls 0
+rerun check 0 RERUN_ALLOWED
+status TIMEOUT| 1 state=ACCOUNTING_QUERY_FAILED_RC_1 TIMEOUT TECH_RESOURCE True mock calls 0
+rerun check 0 RERUN_ALLOWED
+status RUNNING 0 state=RUNNING TIMEOUT TECH_RESOURCE True mock calls 0
+actual mocked PRE_STEP PRE_STEP 0 0 {} ('TECH_RESOURCE', [])
+omit real counter ('TECH_TOOL', ['EXCEPTION_PLACE_NOT_ON_SCHEDULE:PRE_STEP_OBSERVER_CALLS', 'OBSERVER_COUNTERS_INVALID:real_projection_calls'])
+missing message TECH_ARM 3B0_R3_HOLD 0
+empty message TECH_ARM 3B0_R3_HOLD 0
+valid message TECH_ARM 3B0_R3_HOLD 0
+{'python_version': '\uff13.10.20'} uniform first suite 3B0_R3_PASS 0
+{'python_version': '\uff13.10.20'} same NaN twice FAIL 3B0_R3_HOLD 0
+{'python_version': '.'} uniform first suite 3B0_R3_PASS 0
+{'python_version': '.'} same NaN twice FAIL 3B0_R3_HOLD 0
+{} uniform first suite 3B0_R3_PASS 0
+{} same NaN twice FAIL 3B0_R3_HOLD 0

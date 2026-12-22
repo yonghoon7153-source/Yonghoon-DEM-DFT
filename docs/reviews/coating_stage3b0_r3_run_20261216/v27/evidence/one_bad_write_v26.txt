@@ -1,0 +1,3 @@
+tool sha256 cd40cfbb2a60b910
+workers 1: --run stopped by MemoryError · summary written False · receipts 7/9 · R4 TECH_TOOL FIX_TOOL_NEW_PIN · verdict 3B0_R3_TECH_HOLD
+workers 3: --run stopped by MemoryError · summary written False · receipts 8/9 · R4 TECH_TOOL FIX_TOOL_NEW_PIN · verdict 3B0_R3_TECH_HOLD
