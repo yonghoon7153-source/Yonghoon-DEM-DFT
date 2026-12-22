@@ -1,0 +1,1554 @@
+{
+ "slug": "arif2026_mof_zn_halogen_battery_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Schematic of the basic chemistry of Zn-halogen batteries",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    409.4,
+    295.1,
+    704.6
+   ],
+   "w": 1043,
+   "h": 1231,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.111,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Schematic illustration of flow and static battery configurations",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    340.2
+   ],
+   "w": 2106,
+   "h": 1089,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.634,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 a Iodine redox chemistry during charging/discharging [54]. Copyright 2023, Wiley–VCH. b Mechanism of dendritic growth [75]. Copyright 2020, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    437.3
+   ],
+   "w": 2106,
+   "h": 1494,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.639,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Schematic illustration of key challenges in Zn-halogen batteries",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    457.0,
+    550.3,
+    674.9
+   ],
+   "w": 2106,
+   "h": 909,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.668,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Schematic representation of an aqueous zinc–halogen battery (AZHB) system integrating MOF-based components",
+   "rotated_deg": 0,
+   "bbox": [
+    300.1,
+    79.0,
+    552.4,
+    263.7
+   ],
+   "w": 1052,
+   "h": 770,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.515,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Schematic illustration of key design strategies for MOF-based cathodes",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    368.3
+   ],
+   "w": 2106,
+   "h": 1206,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.688,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 12,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 a Schematic illustration for preparation of I2@PCN [96]. b In situ UV–vis spectra of I2@P2-1000 in ZnSO4 solution [96]. Copyright 2024, Wiley–VCH. c cycling stability test of ZPC [97]. Copyright 2022, Elsevier. d Pore size distribution of MOF-5, MPC and MPC/I2 [116]. Copyright 2023, Elsevier. e Cycling stability test of I2@P2-1000 [96]. Copyright 2024, Wiley–VCH. f XPS spectra of Zn in ZPC/I2 [97]. Copyright 2022, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    251.3,
+    552.4,
+    674.6
+   ],
+   "w": 2115,
+   "h": 1764,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.624,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 14,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 a Schematic diagram for the synthesis of Zn-MOF-derived NC, b model showing interaction of iodine species with different types of nitrogen, c adsorption energies of different iodine species calculated by DFT, d percentage capacitive contribution, e CV curve, f charge–discharge curve, g cycling performance of I2@S3-1000 [45]. Copyright 2025, Wiley–VCH, h catalytic mechanism of the bromine redox reaction on PNSC [100]. Copyright 2018, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    492.4
+   ],
+   "w": 2115,
+   "h": 1723,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.754,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 15,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 a Schematic illustration showing synthesis of NPPC-1.5/I2 [101]. Copyright 2024, Elsevier. b Schematic illustration showing adsorption of MEP-pBr [66]. Copyright 2024, Elsevier. c Capacitive contribution percentage of NPPC-1.5/I2 cathodes at different scan rates [101]. Copyright 2024, Elsevier. d CE, VE, EE of PCF, DCF-3 and DCF-7 [66]. Copyright 2024, Elsevier. e Rate performance of NPPC-1.5/I2 [101]. Copyright 2024, Elsevier. f Morphology of PNSC before cycling and g after cycling [101]. Copyright 2018, Elsevier. h Pore size distribution of CNSs, CNSSs, CSs, CDs [102]. Copyright 2023, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    527.0
+   ],
+   "w": 2115,
+   "h": 1867,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.511,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 16,
+   "file": "fig_10.png",
+   "caption": "Fig. 10 a, b In situ Raman spectrum during the charge/discharge process with cathode I2@Co/C800(HCl), c the charge/discharge profiles during the in situ UV–vis absorption spectroscopy experiment, d, e in situ UV–vis absorption spectroscopy for charge/discharge process with cathode: d I2@Co/C800(HCl) and e I2@Co/C800(HCl-HNO3) [118]. Copyright 2024, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    293,
+    552,
+    686
+   ],
+   "w": 2113,
+   "h": 1639,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 공백 (도구가 캡션을 못 잡음) → 그림 영역 손 크롭"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 17,
+   "file": "fig_11.png",
+   "caption": "Fig. 11 a Schematic illustration of synthesis of NPCNFs electrode [99]. Copyright 2022, Springer Nature. High-resolution XPS spectra of: b Zn 2p, c W 4f of W2N/N–C, d GCD curve and e cycling test of inW2N/N–C [119]. Copyright 2023, American Chemical Society. f Rate capability test and g cycling stability test of different NPCNFs [99]. Copyright 2022, Springer Nature",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.8,
+    538.7
+   ],
+   "w": 2117,
+   "h": 1916,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.77,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 19,
+   "file": "fig_12.png",
+   "caption": "Fig. 12 a Schematic representation of the synthesis process for hierarchically porous HCNS derived from InOF-1, showing their distinct carbonization stages at varying temperatures, b voltage profiles of HCNS/I0.5 under different current densities. c CV profile of HCNS, d cycling stability test of HCNS at 1 A g−1, e schematic illustration of charge storage mechanism in HCNS during charging/discharging process [110]. Copyright 2022, Wiley–VCH",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    598.6
+   ],
+   "w": 2115,
+   "h": 2166,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.639,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 20,
+   "file": "fig_13.png",
+   "caption": "Fig. 13 a Schematic illustration of confinement catalysis approach of Fe SAC-MNC. b Adsorption energies of iodine species on Fe SAC-MNC, c CV curve, d charge–discharge curve and e Gibbs free energy of Fe SAC-MNC [105]. Copyright 2023, Springer Nature",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    658.7
+   ],
+   "w": 2115,
+   "h": 2416,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.768,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 21,
+   "file": "fig_14.png",
+   "caption": "Fig. 14 a Schematic diagram representing preparation of Fe–N-C [57], b in situ Raman spectra of M9/I2 [57]. Copyright 2024, Wiley–VCH. c Schematic illustration of preparation of Ni single atoms anchored on N-doped carbon [123]. Copyright 2024, Royal Society of Chemistry. d Schematic illustration of iodine redox reaction on Fe–N-C [57]. Copyright 2024, Wiley–VCH. e Cycle test of NiNC and f adsorption energies of iodine species on NiNC [123]. Copyright 2024, Royal Society of Chemistry",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    195.7,
+    552.4,
+    674.8
+   ],
+   "w": 2115,
+   "h": 1997,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.666,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 23,
+   "file": "fig_15.png",
+   "caption": "Fig. 15 a Charge density difference diagram of I2, I−, I3−, and I5− on Co site [74]. Copyright 2024, Elsevier. b Conceptual diagram of iodine redox reaction on Zn-SA-MoC/NCFs [122]. Copyright 2025, Elsevier. c Charge–discharge and d CV curve of Co-SAs@NPC/I2 [74]. Copyright 2024, Elsevier. e Charge–discharge curve of Zn-SA-MoC/NCFs [122]. Copyright 2025, Elsevier. f Adsorption energy of iodine species on Co site [74]. Copyright 2024, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    588.6
+   ],
+   "w": 2106,
+   "h": 2124,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.768,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 24,
+   "file": "fig_16.png",
+   "caption": "Fig. 16 a Schematic comparison between Co-NC/I2 and Co–N-PC/I2 [124]. Copyright 2025, Wiley–VCH. b Schematic diagram of synthesis SeSA-NC-900 [51], c conceptual illustration for polyiodide adsorption and conversion on SeSA-NC-900 [51], d adsorption energy of iodine species on Se SAs@NC and NC [51], e Gibbs free energy diagram depicting the reduction reaction on Se SAs@NC and NC sites [51]. Copyright 2025, American Chemical Society. f GCD curve of Co–N-PC/I2 at various current densities [124]. Copyright 2025, Wiley–VCH",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    538.5
+   ],
+   "w": 2115,
+   "h": 1915,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.617,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f17",
+   "kind": "figure",
+   "label": "17",
+   "page": 26,
+   "file": "fig_17.png",
+   "caption": "Fig. 17 a Schematic illustration and working mechanism of NiPPc host [50]. Copyright 2023, Royal Society of Chemistry, b NiCo-MOF@GF [48]. Copyright 2024, Royal Society of Chemistry, c in situ Raman spectra of the I2@Al-TCPP(Fe) cathode at different discharge/charge states [93]. Copyright 2025, Wiley–VCH. d, e XPS spectra of Co and Ni in NiCo-MOF@GF [48]. Copyright 2024, Royal Society of Chemistry. f Gibbs free energy of Br redox reaction on NiPPc and NPc sites [50], g cycling stability test of Zn||KBr-NiPPc [50]. Copyright 2023, Royal Society of Chemistry. h Schematic diagram representing the synthesis of MIL-688-PPy [59]. Copyright 2025, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    489.3
+   ],
+   "w": 2115,
+   "h": 1710,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.471,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f18",
+   "kind": "figure",
+   "label": "18",
+   "page": 31,
+   "file": "fig_18.png",
+   "caption": "Fig. 18 a GCD curve and b cycling stability test of the soft pack battery based on I2@S3-1000 cathode [45], c, d voltage stability of a single soft pack battery and driving a small electric fan powered by a soft pack battery at various conditions [45]. Copyright 2025, Wiley–VCH. e Image showing the operation of a timer (up to 100 min) powered by two microdevices [96]. Copyright 2024, Wiley–VCH. f Stability test of quasi solid-state Zn-SA-MoC/NCFs battery under flat and bending status [122]. g Photograph showing two batteries in series lightning 40 LEDs [122]. Copyright 2025, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    467.9
+   ],
+   "w": 2115,
+   "h": 1621,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.515,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f19",
+   "kind": "figure",
+   "label": "19",
+   "page": 33,
+   "file": "fig_19.png",
+   "caption": "Fig. 19 a Schematic diagram of uniform Zn deposition over CZGF, b adsorption energy of Zn over different N-sites [49]. Copyright 2025, American Chemical Society, c cycle performance of I2//Zn@ZIF-8–500 [129]. Copyright 2019, Elsevier. d SEM image of Zn deposition on CZGF-1000 after 12 min of charging at 100 mA cm−2 [49]. Copyright 2025, American Chemical Society. e XPS spectra of ZIF-8–500 [129]. Copyright 2019, Elsevier. f Cycling performance of CZGF-1000 [49]. Copyright 2025, American Chemical Society",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    539.3
+   ],
+   "w": 2115,
+   "h": 1919,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.722,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f20",
+   "kind": "figure",
+   "label": "20",
+   "page": 34,
+   "file": "fig_20.png",
+   "caption": "Fig. 20 a Schematic representation of Zn growth on graphene surface and carbon containing single-vacancy defects [130]. b CE and c EE of CZ-5 [130]. d DFT calculations of DOS and e pDOS of orbital hybridization between Zn and single-vacancy defects. f XPS spectra of CZ-5 [130]. Copyright 2020, Royal Society of Chemistry",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    428.1
+   ],
+   "w": 2115,
+   "h": 1455,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.777,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f21",
+   "kind": "figure",
+   "label": "21",
+   "page": 35,
+   "file": "fig_21.png",
+   "caption": "Fig. 21 a Schematic synthesis of Z@M and b uniform Zn plating over Z@M [53], c geometrical optimization model and differential charge density of Zn adsorbed on Z@M [53]. Copyright 2025, Wiley–VCH. d, e SEM images of uniform Zn plating using NZ-aNC@I2 as cathode [98]. Copyright 2025, Wiley–VCH. f Cycling performance of Z@M-Zn. g SEM images of bare Zn and Z@M-Zn after rate test [53]. Copyright 2025, Wiley–VCH",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    638.0
+   ],
+   "w": 2115,
+   "h": 2330,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.702,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f22",
+   "kind": "figure",
+   "label": "22",
+   "page": 39,
+   "file": "fig_22.png",
+   "caption": "Fig. 22 a Schematic diagram of Binder-controlled restrained second growth method [131], b SEM images of UD-66-PVDF-13.6 before and after cycling test [131]. Copyright 2021, Elsevier. c Highly aggregative electrolyte layer on Zn anode [42]. Copyright 2020, Wiley–VCH. d Schematic demonstration of passing of hydrated ion through UD-66 e cycling test of UD-66-PVDF-13.6 [131]. Copyright 2021, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    509.6
+   ],
+   "w": 2115,
+   "h": 1795,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.698,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f23",
+   "kind": "figure",
+   "label": "23",
+   "page": 40,
+   "file": "fig_23.png",
+   "caption": "Fig. 23 a Schematic illustration of ion transport and capture through U-AS membrane [133]. b CE, VE, and EE of NF/U-AS [133]. Copyright 2024, Royal Society of Chemistry. c Cycling test of UC/GF and d schematic diagram of Zn-I2 battery assembled with UC/GF separator [132]. Copyright 2024, Wiley–VCH. e XPS spectra of U-AS before and after hydrolytic stability test [133]. Copyright 2024, Royal Society of Chemistry",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    458.1
+   ],
+   "w": 2115,
+   "h": 1580,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.687,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f24",
+   "kind": "figure",
+   "label": "24",
+   "page": 41,
+   "file": "fig_24.png",
+   "caption": "Fig. 24 a Schematic demonstration of a battery assembled using ZnMn-NC/GF separator [52]. Copyright 2025, Wiley–VCH. b Full AZIB mechanism of Zn|NH2-MIL-125/GF|I2@TiO2/NPC [135]. Copyright 2025, Wiley–VCH. c Adsorption energy for iodine species on ZnN4, MnN4 and ZnMn-N6 sites [52]. In situ Raman spectra of: d Zn-Br2 and e Zn-I2battery [52]. Copyright 2025, Wiley–VCH. f Cycling performance of NH2-MIL-125/GF [135]. Copyright 2025, Wiley–VCH. g CV of Zn-Br2 battery assembled using ZnMn-NC/GF [52]. Copyright 2025, Wiley–VCH",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.4,
+    532.6
+   ],
+   "w": 2115,
+   "h": 1891,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.699,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f25",
+   "kind": "figure",
+   "label": "25",
+   "page": 42,
+   "file": "fig_25.png",
+   "caption": "Fig. 25 Schematic illustration of the diverse roles of MOFs in AZHBs",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    297.2,
+    322.4
+   ],
+   "w": 1052,
+   "h": 1015,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.319,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f26",
+   "kind": "figure",
+   "label": "26",
+   "page": 42,
+   "file": "fig_26.png",
+   "caption": "Fig. 26 Schematic illustration of characterization techniques used for MOF-based Zn-halogen batteries",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    366.7,
+    297.3,
+    612.7
+   ],
+   "w": 1052,
+   "h": 1026,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.413,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f27",
+   "kind": "figure",
+   "label": "27",
+   "page": 43,
+   "file": "fig_27.png",
+   "caption": "Fig. 27 a In situ Raman spectra detection of Br species in the range of 125–375 cm−1 [50], b In situ Raman spectra detection of NiPPc in the range of 600–1650 cm−1 [50]. Copyright 2023, Royal Society of Chemistry, c in situ XRD spectrum [45]. Copyright 2025, Wiley–VCH, d, e in situ Raman analysis of I2@P2-1000 [96]. Copyright 2024, Wiley–VCH. f UV–vis spectra of M4/I2 and M9/I2 in 2 M ZnSO4 after 96 h [57]. Copyright 2024, Wiley–VCH. g In situ UV–vis spectra of I2@NC and h I2@SeSA-NC-900 [51]. Copyright 2025, American Chemical Society. i XRD spectrum of I2@MIL-68-PPy after 50 and 100 cycles [59]. Copyright 2025, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.9,
+    544.7
+   ],
+   "w": 2117,
+   "h": 1941,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.724,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f28",
+   "kind": "figure",
+   "label": "28",
+   "page": 44,
+   "file": "fig_28.png",
+   "caption": "Fig. 28 a CV curve and b capacitive contribution of M9/I2 [57]. Copyright 2024, Wiley–VCH. c Rate capability test [122]. Copyright 2025, Elsevier. d Nyquist plot of HCNS [110]. Copyright 2022, Wiley–VCH. e GCD curve of redox flow Zn-Br2 battery [48]. f GCD curve of static Zn-I2 battery [57]. Copyright 2024, Wiley–VCH. g Cycling test, h Tafel slopes [122]. Copyright 2025, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.8,
+    521.2
+   ],
+   "w": 2117,
+   "h": 1843,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.816,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f29",
+   "kind": "figure",
+   "label": "29",
+   "page": 45,
+   "file": "fig_29.png",
+   "caption": "Fig. 29 a N2 adsorption–desorption isotherms and b pore size distribution of Zn-SA-MoC/NCFs and Zn-SA-MoC/NCFs-I2 [122]. Copyright 2025, Elsevier. c Raman spectra of P2-1000 [96]. Copyright 2024, Wiley–VCH. d HAADF-STEM of Zn-SA-MoC/NCFs and e EDS mapping of C, N, Zn, and Mo [122]. Copyright 2025, Elsevier. f SEM image of PAN- and Al-MOF-derived carbon [99]. Copyright 2022, Springer Nature. g Wavelet transformation EXAFS plot, and h EXAFS fitting R space of Zn-SA-MoC/NCFs [122]. Copyright 2025, Elsevier. i XPS spectra of N [106]. Copyright 2022, Elsevier",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    79,
+    552,
+    508
+   ],
+   "w": 2113,
+   "h": 1788,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 공백 (도구가 캡션을 못 잡음) → 그림 영역 손 크롭"
+  },
+  {
+   "key": "f30",
+   "kind": "figure",
+   "label": "30",
+   "page": 46,
+   "file": "fig_30.png",
+   "caption": "Fig. 30 a Gibbs free energy diagram for I2/I− conversion on Zn-SA-MoC/NCFs [122]. Copyright 2025, Elsevier. b HOMO–LUMO of MIL-68- PPy [59]. Copyright 2025, Elsevier. c Changes in the energy profiles of Zn on the SV1 defect-containing carbon surface with movement of the adsorbed Zn atom crossing the C–C bond and d along the C–C bond [130]. Copyright 2020, Royal Society of Chemistry. e Charge density difference diagram of Br species around Ni–N4 sites [50]. Copyright 2023, Royal Society of Chemistry",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    552.3,
+    629.6
+   ],
+   "w": 2115,
+   "h": 2295,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.817,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "f31",
+   "kind": "figure",
+   "label": "31",
+   "page": 48,
+   "file": "fig_31.png",
+   "caption": "Fig. 31 Summary of MOF-based AZHBs",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    79.0,
+    550.3,
+    341.6
+   ],
+   "w": 2106,
+   "h": 1095,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "blank": 0.117,
+   "caption_fixed": "2026-12-22 듀엣 Zn-10: 도구 캡션이 첨자에서 끊기거나 본문 꼬리가 섞여 쪽 글 층의 캡션 전문으로 바꿈"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1 Comparative overview of the fundamental electrochemical properties for different aqueous zinc-halogen battery systems",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    82,
+    551,
+    248
+   ],
+   "w": 2109,
+   "h": 693,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 도구가 쪽 전체 (쪽 머리 · 본문 섞임) 를 잘랐음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 28,
+   "file": "tab_2.png",
+   "caption": "Table 2 MOF-derived cathodes used in Zn-I2 batteries, their design strategy, role, and performance",
+   "rotated_deg": 90,
+   "bbox": [
+    46,
+    82,
+    528,
+    728
+   ],
+   "w": 2693,
+   "h": 2009,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 도구가 쪽 전체 (쪽 머리 · 본문 섞임) 를 잘랐음 → 표 영역만 손 크롭 · 90° 돌려 세움"
+  },
+  {
+   "key": "t2p29",
+   "kind": "table",
+   "label": "2 (p.29)",
+   "page": 29,
+   "file": "tab_2_p29.png",
+   "caption": "Table 2 (continued)",
+   "rotated_deg": 90,
+   "bbox": [
+    46,
+    82,
+    284,
+    728
+   ],
+   "w": 2693,
+   "h": 993,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 도구가 쪽 전체 (쪽 머리 · 본문 섞임) 를 잘랐음 → 표 영역만 손 크롭 · 90° 돌려 세움"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 30,
+   "file": "tab_3.png",
+   "caption": "Table 3 MOF-derived cathodes used in Zn-Br2 batteries, their design strategy, role, and performance",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    78,
+    551,
+    400
+   ],
+   "w": 2109,
+   "h": 1342,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 도구가 쪽 전체 (쪽 머리 · 본문 섞임) 를 잘랐음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 32,
+   "file": "tab_4.png",
+   "caption": "Table 4 MOF-derived anodes used in Zn-halogen batteries, their design strategy, role, and performance",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    78,
+    551,
+    298
+   ],
+   "w": 2109,
+   "h": 917,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 도구가 쪽 전체 (쪽 머리 · 본문 섞임) 를 잘랐음 → 표 영역만 손 크롭"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 38,
+   "file": "tab_5.png",
+   "caption": "Table 5 MOF-based separators used in Zn-halogen batteries, their design strategy, role, and performance",
+   "rotated_deg": 90,
+   "bbox": [
+    141,
+    82,
+    456,
+    728
+   ],
+   "w": 2693,
+   "h": 1313,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 도구가 쪽 전체 (쪽 머리 · 본문 섞임) 를 잘랐음 → 표 영역만 손 크롭 · 90° 돌려 세움"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "1",
+   "page": 3,
+   "file": "eq_1.png",
+   "caption": "식 (1) — Zn 음극 반응 · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    128,
+    548,
+    161
+   ],
+   "w": 1362,
+   "h": 184,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "2",
+   "page": 3,
+   "file": "eq_2.png",
+   "caption": "식 (2) — 할로겐 일반 반응 (전자 수가 X 계수와 맞는지 볼 것) · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    234,
+    548,
+    254
+   ],
+   "w": 1362,
+   "h": 112,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "3",
+   "page": 3,
+   "file": "eq_3.png",
+   "caption": "식 (3) — I⁻/I₂ 산화 (정극) · 0.536 V · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    491,
+    548,
+    511
+   ],
+   "w": 1362,
+   "h": 112,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "4",
+   "page": 3,
+   "file": "eq_4.png",
+   "caption": "식 (4) — 폴리요오드 생성 I₂ + I⁻ ↔ I₃⁻ · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    520,
+    548,
+    541
+   ],
+   "w": 1362,
+   "h": 118,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "5",
+   "page": 3,
+   "file": "eq_5.png",
+   "caption": "식 (5) — I₃⁻/I⁻ 산화환원 · 0.536 V · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    550,
+    548,
+    569
+   ],
+   "w": 1362,
+   "h": 107,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "6",
+   "page": 3,
+   "file": "eq_6.png",
+   "caption": "식 (6) — Zn + I₂ 전체 · 1.298 V · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    579,
+    548,
+    610
+   ],
+   "w": 1362,
+   "h": 173,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "7",
+   "page": 3,
+   "file": "eq_7.png",
+   "caption": "식 (7) — Zn + I₃⁻ 전체 · 1.298 V · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    610,
+    548,
+    630
+   ],
+   "w": 1362,
+   "h": 112,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "8",
+   "page": 3,
+   "file": "eq_8.png",
+   "caption": "식 (8) — I₃⁻/I⁻ (산화 방향 · 부호 −0.536) · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    654,
+    548,
+    674
+   ],
+   "w": 1362,
+   "h": 112,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "9",
+   "page": 3,
+   "file": "eq_9.png",
+   "caption": "식 (9) — 전체식 — 원자 · 전하가 안 맞음 (원문 문제) · PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    684,
+    548,
+    716
+   ],
+   "w": 1362,
+   "h": 178,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "10",
+   "page": 4,
+   "file": "eq_10.png",
+   "caption": "식 (10) — Br⁻/Br₂ 정극 · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    384,
+    548,
+    415
+   ],
+   "w": 1362,
+   "h": 173,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "11",
+   "page": 4,
+   "file": "eq_11.png",
+   "caption": "식 (11) — Zn–Br₂ 전체 · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    413,
+    548,
+    443
+   ],
+   "w": 1362,
+   "h": 168,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "12",
+   "page": 4,
+   "file": "eq_12.png",
+   "caption": "식 (12) — 폴리브로마이드 생성 · PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    477,
+    548,
+    497
+   ],
+   "w": 1362,
+   "h": 112,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "13",
+   "page": 5,
+   "file": "eq_13.png",
+   "caption": "식 (13) — Cl₂/Cl⁻ 정극 · PDF p.5",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    442,
+    293,
+    463
+   ],
+   "w": 1362,
+   "h": 118,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "14",
+   "page": 5,
+   "file": "eq_14.png",
+   "caption": "식 (14) — 염소 수화물 · PDF p.5",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    472,
+    293,
+    493
+   ],
+   "w": 1362,
+   "h": 117,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "15",
+   "page": 5,
+   "file": "eq_15.png",
+   "caption": "식 (15) — Zn–Cl₂ 전체 · PDF p.5",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    504,
+    293,
+    536
+   ],
+   "w": 1362,
+   "h": 178,
+   "dpi": 400,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 번호 식 손 크롭"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "p4-four-electron-iodine-couple",
+   "page": 4,
+   "file": "txt_p4_four_electron_iodine_couple.png",
+   "caption": "PDF p.4: 2I⁺/I₂/2I⁻ 4 전자 짝 — 0.99 V vs SHE · 셀 1.83 V · 422 mAh g⁻¹ · I⁺ 가수분해",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    367.4,
+    295,
+    465.4
+   ],
+   "w": 1030,
+   "h": 410,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "p9-n-content-tradeoff",
+   "page": 9,
+   "file": "txt_p9_n_content_tradeoff.png",
+   "caption": "PDF p.9: N 함량 양날 (비표면적 ↔ 골격 붕괴 · 상호작용)",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    603.8,
+    295,
+    672.9
+   ],
+   "w": 1030,
+   "h": 289,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "p10-pristine-mof-conductivity",
+   "page": 10,
+   "file": "txt_p10_pristine_mof_conductivity.png",
+   "caption": "PDF p.10: MIL-68-PPy 0.00189 ↔ MIL-68-NH2 0.00149 µS cm⁻¹ (1.27 배)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    418.9,
+    550,
+    530.0
+   ],
+   "w": 1030,
+   "h": 464,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "p11-zr-mof-acid-stability",
+   "page": 11,
+   "file": "txt_p11_zr_mof_acid_stability.png",
+   "caption": "PDF p.11: Zr 계 MOF 가 약산 전해질에서 더 안정 [112]",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    306.9,
+    295,
+    362.0
+   ],
+   "w": 1030,
+   "h": 231,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "p11-iodine-species-size-vs-pore",
+   "page": 11,
+   "file": "txt_p11_iodine_species_size_vs_pore.png",
+   "caption": "PDF p.11: I⁻ 0.21 · I₂ 0.27 · I₃⁻ 0.58 nm 과 기공 0.66 · 1.25 nm (Chai 2022)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    332.0,
+    550,
+    429.0
+   ],
+   "w": 1030,
+   "h": 405,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "p13-dft-n-type-iodine-adsorption",
+   "page": 13,
+   "file": "txt_p13_dft_n_type_iodine_adsorption.png",
+   "caption": "PDF p.13: N 종류별 요오드종 흡착 (graphitic-N ↔ pyridinic-N) DFT 요약",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    236.9,
+    295,
+    335.0
+   ],
+   "w": 1030,
+   "h": 409,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p14-raman-110-160-i3-i5",
+   "page": 14,
+   "file": "txt_p14_raman_110_160_i3_i5.png",
+   "caption": "PDF p.14: in situ Raman 110 = I₃⁻ · 160 cm⁻¹ = I₅⁻ (Han 2024 [118])",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    696.3,
+    550,
+    723.4
+   ],
+   "w": 1030,
+   "h": 228,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 · 두 단 조각을 이어 붙임"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "p18-hcns-rct-1p9",
+   "page": 18,
+   "file": "txt_p18_hcns_rct_1p9.png",
+   "caption": "PDF p.18: HCNS Rct 1.9 Ω (p.39 의 0.19 Ω 와 다름)",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    460.9,
+    295,
+    489.0
+   ],
+   "w": 1030,
+   "h": 118,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "p25-al-tcpp-fe-pristine-mof",
+   "page": 25,
+   "file": "txt_p25_al_tcpp_fe_pristine_mof.png",
+   "caption": "PDF p.25: 탄화하지 않은 Al-TCPP(Fe) — 기공 2.4 nm · Fe–N₄ · 210.94 mAh g⁻¹ · 54,000 회",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    321.3,
+    295,
+    530.4
+   ],
+   "w": 1030,
+   "h": 872,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p24-in-mof-i-plus-ftir",
+   "page": 24,
+   "file": "txt_p24_in_mof_i_plus_ftir.png",
+   "caption": "PDF p.24: In-MOF 가 I⁺ 를 –C=O · C–OH 로 배위 · ex situ FTIR · 481 mAh g⁻¹",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    620.9,
+    550,
+    704.9
+   ],
+   "w": 1030,
+   "h": 352,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p29-zif8-mxene-zn-adsorption",
+   "page": 29,
+   "file": "txt_p29_zif8_mxene_zn_adsorption.png",
+   "caption": "PDF p.29: Z@M 위 Zn 흡착 2.80 ↔ bare Zn 0.32 eV (부호 · 기준 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    642.9,
+    550,
+    698.0
+   ],
+   "w": 1030,
+   "h": 231,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p31-uio66-67-window-block-i3",
+   "page": 31,
+   "file": "txt_p31_uio66_67_window_block_i3.png",
+   "caption": "PDF p.31: UiO-66/-67 의 6 · 8 Å 창이 I₃⁻ 를 막는다는 제안 (큰 수화 반지름)",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    655.8,
+    295,
+    724.9
+   ],
+   "w": 1030,
+   "h": 519,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭 · 두 단 조각을 이어 붙임"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p32-uc-gf-carboxyl-uio66",
+   "page": 32,
+   "file": "txt_p32_uc_gf_carboxyl_uio66.png",
+   "caption": "PDF p.32: 카복실 UiO-66 분리막 — Zn²⁺ 수송 · 탈용매화 · 폴리요오드 정전 반발 (Yang 2024 [132])",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    432.3,
+    295,
+    572.4
+   ],
+   "w": 1030,
+   "h": 585,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p32-znmn-nc-gf-adsorption",
+   "page": 32,
+   "file": "txt_p32_znmn_nc_gf_adsorption.png",
+   "caption": "PDF p.32: ZnMn-NC/GF — Mn-N₄ 흡착 · ZnMn-N₆ 촉매 (Yang 2025 [52])",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    544.3,
+    550,
+    683.4
+   ],
+   "w": 1030,
+   "h": 581,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p36-raman-110-165-i2-p2-1000",
+   "page": 36,
+   "file": "txt_p36_raman_110_165_i2_p2_1000.png",
+   "caption": "PDF p.36: in situ Raman 110 = I₃⁻ · 165 cm⁻¹ = 탄소–I₂ 전자 이동 (p.14–15 의 160 = I₅⁻ 와 배정이 다름)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    301.0,
+    550,
+    427.1
+   ],
+   "w": 1030,
+   "h": 526,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p37-uvvis-i3-peaks",
+   "page": 37,
+   "file": "txt_p37_uvvis_i3_peaks.png",
+   "caption": "PDF p.37: UV–vis I₃⁻ 288.6 · 353.1 nm",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    222.9,
+    295,
+    292.0
+   ],
+   "w": 1030,
+   "h": 289,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p39-hcns-rct-0p19",
+   "page": 39,
+   "file": "txt_p39_hcns_rct_0p19.png",
+   "caption": "PDF p.39: HCNS Rct 0.19 Ω · Rs 2.43 Ω (p.18 의 1.9 Ω 와 다름)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    654.7,
+    550,
+    709.8
+   ],
+   "w": 1030,
+   "h": 231,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p44-dft-halogen-interaction",
+   "page": 44,
+   "file": "txt_p44_dft_halogen_interaction.png",
+   "caption": "PDF p.44: §7.1 — 흡착 에너지로 자리 고르기 (계산 수준 · 정의 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    601.4,
+    295,
+    684.5
+   ],
+   "w": 1030,
+   "h": 348,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "p47-mof-challenges",
+   "page": 47,
+   "file": "txt_p47_mof_challenges.png",
+   "caption": "PDF p.47: 결론의 한계 목록 ①–⑤ (안정성 · 저로딩 · 전도도 · 차단이 완전하지 않음)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    149.9,
+    550,
+    413.0
+   ],
+   "w": 1030,
+   "h": 1097,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "p47-dft-zn-deposition",
+   "page": 47,
+   "file": "txt_p47_dft_zn_deposition.png",
+   "caption": "PDF p.47: §7.4 — Zn 흡착 · 확산 장벽 (정의 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    199.9,
+    295,
+    339.0
+   ],
+   "w": 1030,
+   "h": 581,
+   "dpi": 300,
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-10: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [
+  {
+   "kind": "table",
+   "label": "2",
+   "keys": [
+    "t2",
+    "t2p29"
+   ],
+   "pages": [
+    28,
+    29
+   ],
+   "files": [
+    "tab_2.png",
+    "tab_2_p29.png"
+   ],
+   "src": [
+    "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

@@ -6246,5 +6246,36 @@
    "PC2_polymer_coating_main.pdf",
    "PC2_polymer_coating_SI.pdf"
   ]
+ },
+ "di2025_fluorine_modified_zif_polyiodide_shuttle_zn_i2": {
+  "figures": 60,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "A2. Fluorine Modified Zeolitic Imidazolate Framework Enables Long-Life Zn-I2 Batteries by Suppression of Polyi.pdf",
+   "A2. Sup) Fluorine Modified Zeolitic Imidazolate Framework Enables Long-Life Zn-I2 Batteries by Suppression of.pdf"
+  ]
+ },
+ "zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2": {
+  "figures": 66,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "A3. EDTA-Functionalized Metal-Organic Framework With Synergistic Adsorption and Facilitated Iodine Conversion.pdf",
+   "A3. Sup) EDTA-Functionalized Metal-Organic Framework With Synergistic Adsorption and Facilitated Iodine Conver.pdf"
+  ]
+ },
+ "arif2026_mof_zn_halogen_battery_review": {
+  "figures": 72,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "A4. Metal-organic frameworks multifunctional materials for high-performance Zn-halogen batteries.pdf"
+  ]
+ },
+ "yang2020_mof_ionic_sieve_membrane_zn_iodide": {
+  "figures": 47,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "A5. A metal-organic framework as a multifunctional ionic sieve membrane for long-life aqueous zinc-iodide batt.pdf",
+   "A5. Sup) A metal-organic framework as a multifunctional ionic sieve membrane for long-life aqueous zinc-iodide.pdf"
+  ]
  }
 }
