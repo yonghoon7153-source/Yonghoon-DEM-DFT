@@ -691,12 +691,13 @@ def check_labels(ctr, waiting, ids, root, digests):
             bad.append(f'농도 칸이 없다: {i}')
         elif label != label_class(c['x_single_max'], c['x_second_min']):
             bad.append(f'라벨이 농도와 안 맞는다: {i} 카드 {label} · 농도로는 {label_class(c["x_single_max"], c["x_second_min"])}')
-        if c.get('digest'):
-            p = Path(root) / digests / c['digest']
+        for e in ([c] if c.get('digest') else []) + c.get('also', []):  # also = 다른 논문의 근거 (반대 보고 · 둘째 상 쪽)
+            p = Path(root) / digests / (e.get('digest') or '')
             if not p.is_file():
-                bad.append(f'digest 가 없다: {c["digest"]}')
-            elif not c.get('quote') or c['quote'] not in p.read_text(encoding='utf-8'):
-                bad.append(f'인용문이 digest 에 없다: {i} «{c.get("quote")}»')
+                bad.append(f'digest 가 없다: {i} {e.get("digest")}')
+            elif not e.get('quote') or e['quote'] not in p.read_text(encoding='utf-8'):
+                bad.append(f'인용문이 digest 에 없다: {i} «{e.get("quote")}»')
+        if c.get('digest'):
             if i in waiting:
                 bad.append(f'digest 가 있는데 대기에 남아 있다: {i}')
         elif i not in waiting or not c.get('source'):
@@ -1074,6 +1075,11 @@ def selftest():
             says(lambda mc: mc['controls'][0].update(quote='없는 문장'), '인용문이 digest 에 없다')
             says(lambda mc: mc['controls'][0].update(quote=''), '인용문이 digest 에 없다')
             says(lambda mc: mc['controls'][0].update(digest='y.md'), 'digest 가 없다')
+            both = lambda *es: lambda mc: mc['controls'][0].update(also=list(es))   # 다른 논문의 근거도 똑같이 본다
+            ok(chk(both(dict(ev))) == [], '근거 둘 다 맞으면 통과')
+            says(both(dict(ev), {'digest': 'x.md', 'quote': '없는 문장'}), '인용문이 digest 에 없다')
+            says(both({'digest': 'y.md', 'quote': ev['quote']}), 'digest 가 없다')
+            says(both({'quote': ev['quote']}), 'digest 가 없다')
             says(lambda mc: mc['controls'][0].pop('digest'), '근거가 없다')
             says(lambda mc: (mc['controls'][0].pop('digest'), mc['digest_대기'].append(ctr[0]['id'])), '근거가 없다')
             ok(chk(lambda mc: (mc['controls'][0].pop('digest'), mc['controls'][0].update(source='원문'), mc['digest_대기'].append(ctr[0]['id']))) == [],
