@@ -891,3 +891,15 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣 · 12-22] S. Chibani, F. Chiter, L. Cantrel, and J. F. Paul, “Capture of Iodine Species in MIL-53(Al), MIL-120(Al), and HKUST-1(Cu) Periodic DFT and Ab-Initio Molecular Dynamics Studies,” Journal of Physical Chemistry C 121 (2017): 25283–25291. — MOF 안 요오드종 DFT · AIMD (④) · 없음
 - [듀엣 · 12-22] Y. Kang, G. Chen, H. Hua, M. Zhang, J. Yang, P. Lin, H. Yang, Z. Lv, Q. Wu, J. Zhao, Y. Yang, Angew. Chem. Int. Ed. 2023, 62, e202300418 — 양극 쪽 · 음극 쪽 층을 나눈 야누스 분리막의 앞선 논문 (li2025_tandem [44] · di2025 [27]) · 없음
 - [듀엣 · 12-22] J. Wu, J.-L. Yang, B. Zhang, H. J. Fan, Adv. Energy Mater. 2024, 14, 2302738 — 이온 선택 분리막 EI-ZrP (li2025_tandem [49]) · 없음
+- [듀엣 · 12-22] R. C. Teitelbaum, S. L. Ruby, T. J. Marks, J. Am. Chem. Soc. 1978, 100, 3215 — 전분 안 I₃⁻ · I₅⁻ Raman 배정의 출처 (Zn-28 참고 [14]) · 없음
+- [듀엣 · 12-22] J. L. Pursell, C. J. Pursell, J. Phys. Chem. A 2016, 120, 2144 — I₃⁻ · I₂ UV–vis 배정 · 보정선 (Zn-28 참고 [18]) · 없음
+- [듀엣 · 12-22] Tangthuam, P.; Pimoei, J.; Mohamad, A.A.; Mahlendorf, F.; Somwangthanaroj, A.; Kheawhom, S. Carboxymethyl Cellulose-Based Polyelectrolyte as Cationic Exchange Membrane for Zinc-Iodine Batteries. Heliyon 2020, 6, e05391. — 카복실 셀룰로스 막을 Zn–I₂ 분리막으로 쓴 예 · ref 24 (`li2024_shuttle_suppression_review_zn_i2`) · 없음
+- [듀엣 · 12-22] Shang, W.; Zhu, J.; Liu, Y.; Kang, L.; Liu, S.; Huang, B.; Song, J.; Li, X.; Jiang, F.; Du, W.; et al. Establishing High-Performance Quasi-Solid Zn/I2 Batteries with Alginate-Based Hydrogel Electrolytes. ACS Appl. Mater. Interfaces 2021, 13, 24756–24764. — 카복실기 ↔ I₃⁻ 반발 주장의 원 논문 · ref 122 (`li2024_shuttle_suppression_review_zn_i2`) · 없음
+- [듀엣 · 12-22] Hao, J.; Yuan, L.; Zhu, Y.; Bai, X.; Ye, C.; Jiao, Y.; Qiao, S.-Z. Low-Cost and Non-Flammable Eutectic Electrolytes for Advanced Zn-I2 Batteries. Angew. Chem.-Int. Ed. 2023, 62, e202310284. — I⁻ 이동 곡선 · I₃⁻ 생성 에너지의 계산 방법 확인 · ref 118 (`li2024_shuttle_suppression_review_zn_i2`) · 없음
+- [듀엣 · 12-22] C. Fang, A. Mistry, V. Srinivasan, N. P. Balsara, and R. Wang, JACS Au 3, 306 (2023) — MD 수송수의 좌표 선택 (Zn 트랙 · 채정 Fig 2 수송수와 견줄 때) — 없음
+- [듀엣 · 12-22] D. Dhakal et al., Phys. Chem. Chem. Phys. 25, 22650 (2023) — Zn 할로겐화물 용액의 껍질 몫을 X 선 흡수로 · 신경망 MD 의 독립 대조 — 없음
+- [듀엣 · 12-22] N. Rampal et al., J. Mol. Liq. 340, 116898 (2021) — 측정으로 고친 Zn 고전 역장 · MD 길 (가) 후보 — 없음
+- [듀엣 · 12-22] P. Li, B. P. Roberts, D. K. Chakravorty, K. M. Merz, J. Chem. Theory Comput. 2013, 9(6), 2733 — Zn²⁺ 12-6 세 묶음 (HFE · IOD · CM) 원전 · MD 길 (가) 의 기본 후보 — 없음
+- [듀엣 · 12-22] P. Li, K. M. Merz, J. Chem. Theory Comput. 2014, 10(1), 289 — 12-6-4 꼴 원전 (C₄ · 분극률 옮기기) — 없음
+- [듀엣 · 12-22] E. Duboué-Dijon, P. E. Mason, H. E. Fischer, P. Jungwirth, J. Phys. Chem. B 2018, 122(13), 3296 — 전하 줄인 Zn²⁺ 매개변수 원전 — 없음
+- [듀엣 · 12-22] (낮음) Y. Zhang, Y. Jiang, J. Peng, H. Zhang, J. Chem. Inf. Model. 2021, 61(8), 4031 — 우물을 깊게 한 12-6 (코드 수정 없이 거리 · 수화 에너지 동시) — 없음

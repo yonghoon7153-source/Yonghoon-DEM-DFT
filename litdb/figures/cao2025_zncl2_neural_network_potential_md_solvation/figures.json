@@ -1,0 +1,1073 @@
+{
+ "slug": "cao2025_zncl2_neural_network_potential_md_solvation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+  "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. Structure factor, S(q), and RDF of ZnCl2 solutions at diﬀerent concentrations. (a) Simulated (colored lines) and experimen- tally measured (gray dots) X-ray structure factor, S(q). X-ray total scattering experiment was performed at the 28-ID-1 beamline at NSLS-II. (b)–(h) RDFs of gOH, gOO, gZnO, gZnCl, gZnZn, gClO, and gClCl. gOO and gOH of pure water are shown with markers connected by gray lines. Insets in (c),(h) show two common motifs of Zn2+ FSS, Zn(H2O)6, and ZnCl4.",
+   "rotated_deg": 0,
+   "bbox": [
+    52,
+    390,
+    562,
+    718
+   ],
+   "w": 2126,
+   "h": 1367,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.889,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. (a) Representative examples of Zn2+ solvation structures. (b) Average number of vertices of all the FSS polygons (black), fully hydrated FSS (red), and FSS containing Cl (green). (c) Average numbers of O and Cl atoms in the FSS of Zn2+ at diﬀerent concentrations. (d)–(i) O and Cl−distribution statistics in the FSS of Zn2+.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    48,
+    562,
+    523
+   ],
+   "w": 2134,
+   "h": 1980,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.756,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIG. 3. Angular distribution functions of (a) O −O −O, (b) O −Zn −Cl, (c) O −Zn −O, and (d) Cl −Zn −Cl.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    48,
+    562,
+    273
+   ],
+   "w": 2134,
+   "h": 938,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.935,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIG. 4. Water structure in ZnCl2 solutions. (a) Proportions of water molecules in diﬀerent bonding environments: Zn2+ FSS (gray), Cl−FSS (light green), shared by Zn2+ and Cl−(dark green), and free water (light blue). (b) Proportions of H atoms forming donor H-bonds. Colors represent the environment of the water molecules containing the H atoms: gray, Zn2+ FSS; light green, Cl−FSS; dark green with line pattern, shared between Zn2+ and Cl−; light blue, free water. Weighted average is indicated by the black dashed line. Dotted horizontal line denotes the value in pure water. (c) H-bond lengths, dHb, at diﬀerent concentrations. (d) O −H covalent bond lengths, dOH, at diﬀerent concentrations. In (c),(d), dHb and dOH in pure water are plotted with dotted horizontal lines.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    46,
+    562,
+    392
+   ],
+   "w": 2134,
+   "h": 1443,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.819,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "FIG. 5. (a) Simulated and experimentally measured conductivities of ZnCl2 solutions at diﬀerent concentrations. (b) Self-diﬀusivities of ions and oxygen versus concentration. Diﬀusivity of pure water is calculated to be 0.235 Å2/ps at room temperature, consistent with the literature [69]. (c) Zn2+ and Cl−dissociation ratios versus concentration.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    540,
+    562,
+    718
+   ],
+   "w": 2134,
+   "h": 742,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.912,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "FIG. 6. (a) Simulated cation transference number, t+, of ZnCl2 solutions at diﬀerent concentrations. (b) Proportion of positively charged clusters in all charged clusters (dark red), and proportion of positive charge carriers in all charge carriers (yellow). Neu- tral clusters like (ZnCl2)0 are not counted in the statistics. (c) Histogram of the number of charge carriers in WIS electrolyte (Zn : O = 1:1.85). Orange, positive; green, negative. (d) Distribution statistics of clusters with diﬀerent numbers of Zn2+ and Cl− at diﬀerent concentrations. Dashed line corresponds to Zn : Cl = 1:2.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    46,
+    562,
+    476
+   ],
+   "w": 2134,
+   "h": 1793,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.866,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "FIG. 7. Snapshots of MD simulations. Top row, MD simulation box. Bottom row, magniﬁcation of selected regions. (a),(b) Dilute solution, Zn : O = 1:53, 1.05m. (c),(d) Intermediate concentration, Zn : O = 1:8.5, 6.53m. (e),(f) Highly concentrated, Zn : O = 1:1.85, 30m (WIS electrolyte).",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    48,
+    562,
+    424
+   ],
+   "w": 2134,
+   "h": 1567,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.804,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Parity plots of energies and forces calculated by the NNP model and DFT.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    250,
+    545,
+    480
+   ],
+   "w": 1988,
+   "h": 959,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.914,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Simulated (black) and experimentally measured (magenta) mass density of water and ZnCl2 electrolytes at different concentrations. The experimental density measurements were taken at 30°C using a 10 ml pycnometer calibrated with pure water.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    66,
+    545,
+    321
+   ],
+   "w": 1988,
+   "h": 1063,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.95,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Cumulative radial distribution function (CRDF) of ZnCl2 solutions at different concentrations, including nOH, nOO, nZnO, nZnCl, nZnZn, nClO, and nClCl. The horizontal dotted lines in (a) are at n = 2.4 and 3.8, indicating the hydrogen bonded H neighbors of O. The horizontal lines in (e) are at n=0.7 and 1.8, indicating the average number of Zn neighbors at Zn:O = 1:3 and 1:1.85.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    90,
+    545,
+    424
+   ],
+   "w": 1988,
+   "h": 1392,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.92,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Comparing the radial distribution function (RDF) of pure water. (a) gOO(r). (b) gOH(r). In each subfigure, the orange solid line is ab initio molecular dynamics (AIMD) simulations in literature13, and the dashed blue line is deep potential molecular dynamics (DPMD) simulation in this study.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    448,
+    545,
+    657
+   ],
+   "w": 1988,
+   "h": 872,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.921,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Simulated structure factors of individual pairs of ZnCl2 solutions. (a – f) show different concentrations from 1 m to 30 m. Each subfigure shows the structure factor (blue line) and the structure factors of different pairs multiplied by their weights (O-O: light blue dotted; Zn-O: yellow dashed; Cl-O: green solid; Zn-Cl: yellow solid; Zn-Zn: red dashed; Cl-Cl: green dashed.)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    545,
+    483
+   ],
+   "w": 1988,
+   "h": 1730,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.912,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Histograms of hydrogen bond length distributions of water molecules in different bonding environments. Each row shows one concentration of ZnCl2 solution. H2O molecules shared in both the Zn FSS and Cl FSS are plotted in dark green, H2O in Zn FSS are plotted in grey, H2O in Cl FSS are plotted in light green, and free water molecules are plotted in light blue.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    545,
+    621
+   ],
+   "w": 1988,
+   "h": 2305,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.725,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 10,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Density of states of (a) pure water, and ZnCl2 solutions of three concentrations: (b) 1 m, (c) 6.5 m, and (d) 30 m. For each material, five snapshots are used to compute the DOS, and the average result is plotted.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    68,
+    545,
+    489
+   ],
+   "w": 1988,
+   "h": 1755,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.742,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭에 캡션이 빠져 캡션까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "TABLE I. Concentrations of the simulated ZnCl2 solutions and the number of molecules in the periodic cubic cell of MD simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    48,
+    299,
+    200
+   ],
+   "w": 1038,
+   "h": 634,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.91,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 도구 크롭이 쪽 절반이라 표만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 6,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Percentages (%) of different motifs in the first solvation shell (FSS) of Zn2+ at different concentrations. The data is the same as Figure 2 (d – i) in the main text, and motifs with population ratio larger than 0.01 % are recorded in this table.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    508,
+    545,
+    716
+   ],
+   "w": 1988,
+   "h": 1519,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.657,
+   "auto_fallback": "아래가 거의 백지라 캡션 위를 잘랐다 (이 표만 캡션이 표 아래인 꼴로 추정 · 눈으로 확인)",
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 표가 SI p.6–7 에 걸쳐 있어 두 쪽을 이어 붙임",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      68,
+      508,
+      545,
+      716
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      68,
+      70,
+      545,
+      226
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 10,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. S(q) of 1 m ZnCl2 solution calculated from MD simulation in systems of different sizes. The ratio of ZnCl2 to H2O = 1:53. The number of water molecules in the three systems are 53, 529, and 5000. N(H2O) = 529 and N(H2O) = 5000 show identical S(q) results, indicating that the simulation box used in the production run (529 water molecules) is adequate to reach convergence of the structure factor.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    512,
+    545,
+    722
+   ],
+   "w": 1988,
+   "h": 1173,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.939,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 그림 (SI p.10) 과 캡션 (SI p.11) 이 다른 쪽이라 도구가 못 자름 — 이어 붙임",
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      68,
+      512,
+      545,
+      722
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      68,
+      70,
+      545,
+      141
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "S1",
+   "page": 1,
+   "file": "eq_S1.png",
+   "caption": "SI 식 1 (SI p.1): 학습 손실 함수 L(w) = 에너지 항 + 힘 항 (비리얼 항 없음) · 앞 계수 0.02 → 1 · 1000 → 1",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    608,
+    545,
+    711
+   ],
+   "w": 2651,
+   "h": 573,
+   "dpi": 400,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.899,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "eSq1",
+   "kind": "equation",
+   "label": "S(q)-1",
+   "page": 4,
+   "file": "eq_Sq_partial.png",
+   "caption": "SI p.4 (번호 없음): 부분 구조 인자 S_αβ(q) = 4πρ∫ r²(g_αβ−1) sin(qr)/(qr) dr",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    366,
+    545,
+    461
+   ],
+   "w": 2651,
+   "h": 529,
+   "dpi": 400,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.937,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "eSq2",
+   "kind": "equation",
+   "label": "S(q)-2",
+   "page": 4,
+   "file": "eq_Sq_total.png",
+   "caption": "SI p.4 (번호 없음): X 선 가중 전체 구조 인자 S(q) — O · Zn · Cl 만 (H 빠짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    466,
+    545,
+    574
+   ],
+   "w": 2651,
+   "h": 601,
+   "dpi": 400,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.93,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "eS2",
+   "kind": "equation",
+   "label": "S2",
+   "page": 11,
+   "file": "eq_S2.png",
+   "caption": "SI 식 2 (SI p.11): 온사거 수송 계수 L_ij 의 아인슈타인 꼴 — 종 전체 변위 합의 상관",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    266,
+    545,
+    422
+   ],
+   "w": 2651,
+   "h": 868,
+   "dpi": 400,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.895,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "eS34",
+   "kind": "equation",
+   "label": "S3–S4",
+   "page": 11,
+   "file": "eq_S3_S4.png",
+   "caption": "SI 식 3 · 4 (SI p.11): 전도도 σ 와 양이온 수송수 t₊ (실험실 좌표)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    424,
+    545,
+    579
+   ],
+   "w": 2651,
+   "h": 862,
+   "dpi": 400,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.942,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 핵심 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p2_scan_nnp",
+   "kind": "text",
+   "label": "txt_p2_scan_nnp",
+   "page": 2,
+   "file": "txt_p2_scan_nnp.png",
+   "caption": "본문 p.2–3: SCAN 학습 · NPT 1 bar · 333 K (물 구조를 상온에 맞추려고) · 물 밀도 1.04 g/ml",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    578,
+    562,
+    720
+   ],
+   "w": 1038,
+   "h": 1214,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.824,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      313,
+      578,
+      562,
+      720
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      50,
+      225,
+      299,
+      374
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p4_distances",
+   "kind": "text",
+   "label": "txt_p4_distances",
+   "page": 4,
+   "file": "txt_p4_distances.png",
+   "caption": "본문 p.4: Zn–O 2.06 · Zn–Cl 2.27 Å · 둘째 껍질 4.2 · 4.5 Å · Zn–Zn 3.75 · 3.20 Å",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    268,
+    299,
+    489
+   ],
+   "w": 1038,
+   "h": 922,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.832,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p4_cn",
+   "kind": "text",
+   "label": "txt_p4_cn",
+   "page": 4,
+   "file": "txt_p4_cn.png",
+   "caption": "본문 p.4: 첫 껍질 꼭짓점 수 — Cl 이 들면 5.38 → 4.38",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    154,
+    562,
+    428
+   ],
+   "w": 1038,
+   "h": 1143,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.827,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p5_edge_sharing",
+   "kind": "text",
+   "label": "txt_p5_edge_sharing",
+   "page": 5,
+   "file": "txt_p5_edge_sharing.png",
+   "caption": "본문 p.5: Zn–Zn 어깨 3.20 Å = 모서리 공유 사면체",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    660,
+    299,
+    711
+   ],
+   "w": 1038,
+   "h": 777,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.837,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      50,
+      660,
+      299,
+      711
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      313,
+      538,
+      562,
+      673
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p6_free_water",
+   "kind": "text",
+   "label": "txt_p6_free_water",
+   "page": 6,
+   "file": "txt_p6_free_water.png",
+   "caption": "본문 p.6: 물의 네 자리 나누기 · 30 m 자유 물 0.02 % 미만",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    572,
+    299,
+    694
+   ],
+   "w": 1038,
+   "h": 509,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.828,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p7_window_claim",
+   "kind": "text",
+   "label": "txt_p7_window_claim",
+   "page": 7,
+   "file": "txt_p7_window_claim.png",
+   "caption": "본문 p.7: 자유 물 감소 + O–H 강해짐 → 전기화학 창 (전위 계산 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    413,
+    562,
+    537
+   ],
+   "w": 1038,
+   "h": 518,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.825,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p8_einstein",
+   "kind": "text",
+   "label": "txt_p8_einstein",
+   "page": 8,
+   "file": "txt_p8_einstein.png",
+   "caption": "본문 p.8: 네른스트–아인슈타인 대신 아인슈타인 꼴 · 실험실 좌표 · 고정 전하",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    49,
+    299,
+    293
+   ],
+   "w": 1038,
+   "h": 1017,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.822,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p8_conductivity",
+   "kind": "text",
+   "label": "txt_p8_conductivity",
+   "page": 8,
+   "file": "txt_p8_conductivity.png",
+   "caption": "본문 p.8: 계산 최대 1.85 m ↔ 측정 최대 3.5 m",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    295,
+    299,
+    515
+   ],
+   "w": 1038,
+   "h": 917,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.828,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p8_tplus",
+   "kind": "text",
+   "label": "txt_p8_tplus",
+   "page": 8,
+   "file": "txt_p8_tplus.png",
+   "caption": "본문 p.8: t₊ 0.25–0.35 (묽음) · 1:16 과 1:8.5 에서 \"0 에 가깝다\"",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    65,
+    562,
+    419
+   ],
+   "w": 1038,
+   "h": 1476,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.831,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p8_p9_wis",
+   "kind": "text",
+   "label": "txt_p8_p9_wis",
+   "page": 8,
+   "file": "txt_p8_p9_wis.png",
+   "caption": "본문 p.8–9: 30 m t₊ 0.27 · 큰 음전하 덩어리 · 작은 양전하 운반체",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    417,
+    562,
+    517
+   ],
+   "w": 1038,
+   "h": 1078,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.826,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      313,
+      417,
+      562,
+      517
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      50,
+      491,
+      299,
+      649
+     ]
+    }
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_p10_limits",
+   "kind": "text",
+   "label": "txt_p10_limits",
+   "page": 10,
+   "file": "txt_p10_limits.png",
+   "caption": "본문 p.10: 1:16 의 앞봉우리 (0.9 Å⁻¹) 를 못 냄 · 상자 1700 원자",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    462,
+    562,
+    646
+   ],
+   "w": 1038,
+   "h": 767,
+   "dpi": 300,
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "blank": 0.822,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS1_density_training",
+   "kind": "text",
+   "label": "txt_pS1_density_training",
+   "page": 1,
+   "file": "txt_pS1_density_training.png",
+   "caption": "SI p.1: DeePMD-kit · 333 K · 1 bar · 자름 6 Å",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    479,
+    545,
+    608
+   ],
+   "w": 1988,
+   "h": 539,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.876,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS2_dft",
+   "kind": "text",
+   "label": "txt_pS2_dft",
+   "page": 2,
+   "file": "txt_pS2_dft.png",
+   "caption": "SI p.2: 학습 자료 ≈170 원자 · QE · SCAN · HSCV/ONCV · 150 Ry",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    71,
+    545,
+    258
+   ],
+   "w": 1988,
+   "h": 780,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.864,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS2_active_learning",
+   "kind": "text",
+   "label": "txt_pS2_active_learning",
+   "page": 2,
+   "file": "txt_pS2_active_learning.png",
+   "caption": "SI p.2: 힘 편차 0.15–0.3 eV/Å 만 라벨 · 0.005 % 미만이면 멈춤",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    444,
+    545,
+    676
+   ],
+   "w": 1988,
+   "h": 967,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.873,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS3_rmse",
+   "kind": "text",
+   "label": "txt_pS3_rmse",
+   "page": 3,
+   "file": "txt_pS3_rmse.png",
+   "caption": "SI p.3: 검증 RMSE 6.39×10⁻⁴ eV/atom · 7.23×10⁻² eV/Å",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    91,
+    545,
+    226
+   ],
+   "w": 1988,
+   "h": 563,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.84,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS3_md",
+   "kind": "text",
+   "label": "txt_pS3_md",
+   "page": 3,
+   "file": "txt_pS3_md.png",
+   "caption": "SI p.3: 농도마다 100 ns 셋 · 0.5 fs · 처음 2 ns 버림",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    485,
+    545,
+    597
+   ],
+   "w": 1988,
+   "h": 468,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.871,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS7_hbond",
+   "kind": "text",
+   "label": "txt_pS7_hbond",
+   "page": 7,
+   "file": "txt_pS7_hbond.png",
+   "caption": "SI p.7: 수소결합 정의 (2.45 Å · 3.5 Å · 30°)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    250,
+    545,
+    297
+   ],
+   "w": 1988,
+   "h": 197,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.859,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS11_windows",
+   "kind": "text",
+   "label": "txt_pS11_windows",
+   "page": 11,
+   "file": "txt_pS11_windows.png",
+   "caption": "SI p.11: 20 ns 창 · 5 ps 걸음 · 세 번 평균 · 표준 편차",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    583,
+    545,
+    719
+   ],
+   "w": 1988,
+   "h": 567,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.866,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  },
+  {
+   "key": "txt_pS1_xray",
+   "kind": "text",
+   "label": "txt_pS1_xray",
+   "page": 1,
+   "file": "txt_pS1_xray.png",
+   "caption": "SI p.1: X 선 전산란 (75 keV · 28-ID-1 · PI 관 · Q 0.5–10 Å⁻¹)",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    212,
+    545,
+    412
+   ],
+   "w": 1988,
+   "h": 834,
+   "dpi": 300,
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "blank": 0.855,
+   "manual_crop": "2026-12-22 듀엣 Zn-30: 근거 문장 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 축 · 패널 · 잘림 · 이웃 글을 눈으로 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "manual_note": "2026-12-22 Zn-30: 도구 크롭 16 장을 캡션까지 다시 자름 · Fig. S8 · 식 · 근거 문장 더함"
+}

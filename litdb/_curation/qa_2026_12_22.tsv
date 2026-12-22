@@ -25,3 +25,7 @@ guo2025_non_coordinating_charge_transfer_desolvation_zn_anode	0/4/9	0/0/0	60/60	
 ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn	0/3/10	0/0/0	37/37	19	e317a2781
 li2023_eutectic_electrolyte_solvation_anodeless_zn	0/5/14	0/0/0	73/73	50	e317a2781
 riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg	4/3/8	0/0/0	61/61	45	e317a2781
+wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode	0/2/10	0/0/0	46/46	25	d5fb4a0be
+kang2025_dynamic_cathode_interlayer_self_discharge_zn_i2	0/5/10	0/0/0	65/65	30	d5fb4a0be
+chen2025_pore_partitioned_mof_i13_polyiodide_capture	0/2/10	0/0/0	80/80	36	d5fb4a0be
+li2025_tandem_structured_separator_zn_i2	1/4/9	0/0/0	81/81	16	d5fb4a0be

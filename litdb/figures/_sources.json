@@ -6452,5 +6452,36 @@
    "E3. An Integrated Tandem-Structured Separator Enables Dual-Enhanced Stable Interfaces for Long-Cycle-Life and.pdf",
    "E3. Sup) An Integrated Tandem-Structured Separator Enables Dual-Enhanced Stable Interfaces for Long-Cycle-Life.pdf"
   ]
+ },
+ "zhang2022_starch_polyiodide_confinement_zn_i2": {
+  "figures": 59,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "E4. Polyiodide confinement by starch enables shuttle-free Zn-iodine batteries.pdf",
+   "E4. Sup) Polyiodide confinement by starch enables shuttle-free Zn-iodine batteries.pdf"
+  ]
+ },
+ "li2024_shuttle_suppression_review_zn_i2": {
+  "figures": 45,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "E5. Suppressing the shuttle effect of aqueous zinc-iodine batteries Progress and prospects.pdf"
+  ]
+ },
+ "cao2025_zncl2_neural_network_potential_md_solvation": {
+  "figures": 41,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "F1. Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in-water.pdf",
+   "F1. Sup1) Resolving the solvation structure and transport properties of aqueous zinc electrolytes from salt-in.pdf"
+  ]
+ },
+ "melse2023_zn2_force_field_benchmark_binding_site_md": {
+  "figures": 46,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "F2. Benchmarking biomolecular force field-based Zn2  for mono- and bimetallic ligand binding sites.pdf",
+   "F2. Sup) Benchmarking biomolecular force field-based Zn2  for mono- and bimetallic ligand binding sites.pdf"
+  ]
  }
 }
