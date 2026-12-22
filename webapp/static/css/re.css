@@ -111,7 +111,7 @@
   --re-mm-status-bg: rgba(18, 25, 36, .95);
   --re-dong-fill: #1E293B;
   --re-dong-data-fill: #115E59;
-  --re-dong-stroke: rgba(226, 232, 240, .52);
+  --re-dong-stroke: rgba(241, 245, 249, .68);
   --re-dong-peek-fill: #334155;
   --re-dong-peek-stroke: #E2E8F0;
   --re-accent: #6EE7B7;
@@ -197,7 +197,7 @@
     --re-mm-status-bg: rgba(18, 25, 36, .95);
     --re-dong-fill: #1E293B;
     --re-dong-data-fill: #115E59;
-    --re-dong-stroke: rgba(226, 232, 240, .52);
+    --re-dong-stroke: rgba(241, 245, 249, .68);
     --re-dong-peek-fill: #334155;
     --re-dong-peek-stroke: #E2E8F0;
     --re-accent: #6EE7B7;
@@ -1400,6 +1400,15 @@ body.re-drawer-locked {
   stroke-width: 1.3px;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
+  outline: none;
+  transition: stroke-width .12s ease;
+}
+.re-mm-station-dot:focus,
+.re-mm-station-dot:focus-visible,
+.re-mm-station-dot.is-peek {
+  outline: none;
+  fill: #FEF08A;
+  stroke-width: 2.3px;
 }
 .re-mm-dong-lbl {
   font-size: 12px;

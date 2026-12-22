@@ -396,14 +396,14 @@ def _build_clip_seams(regions: list[dict[str, Any]], rivers: list[dict[str, Any]
             cx, cy = pts[idx]
             p2 = ((pts[idx][0] + pts[idx + 1][0]) / 2.0, (pts[idx][1] + pts[idx + 1][1]) / 2.0)
             seg_len = math.hypot(cx - p0[0], cy - p0[1]) + math.hypot(p2[0] - cx, p2[1] - cy)
-            steps = max(4, int(math.ceil(seg_len / 0.0004)))
+            steps = max(6, int(math.ceil(seg_len / 0.00008)))
             for s in range(1, steps + 1):
                 t = s / steps
                 mt = 1.0 - t
                 out.append((mt * mt * p0[0] + 2.0 * mt * t * cx + t * t * p2[0], mt * mt * p0[1] + 2.0 * mt * t * cy + t * t * p2[1]))
         # Final tail segment to last vertex
         last_len = math.hypot(pts[-1][0] - out[-1][0], pts[-1][1] - out[-1][1])
-        tail_steps = max(2, int(math.ceil(last_len / 0.0004)))
+        tail_steps = max(4, int(math.ceil(last_len / 0.00008)))
         sx0, sy0 = out[-1]
         for s in range(1, tail_steps + 1):
             t = s / tail_steps
@@ -443,16 +443,37 @@ def _build_clip_seams(regions: list[dict[str, Any]], rivers: list[dict[str, Any]
     return seams
 
 
+def _dong_geom_sig(d: dict[str, Any]) -> str:
+    """Deterministic integer-quantized polygon geometry signature (identical in Python & JS)."""
+    nm = str(d["name"]).strip()
+    cd = str(d.get("code") or "").strip()
+    polys = d.get("polys") or []
+    q = lambda v: int(math.floor(float(v) * 10000.0 + 0.5))
+    rsigs: list[str] = []
+    for ring in polys:
+        n = len(ring)
+        if n < 4:
+            continue
+        xs = [float(p[0]) for p in ring]
+        ys = [float(p[1]) for p in ring]
+        p0 = ring[0]
+        pm = ring[n // 2]
+        rsigs.append(f"{n}:{q(p0[0])},{q(p0[1])}:{q(pm[0])},{q(pm[1])}:{q(min(xs))},{q(min(ys))},{q(max(xs))},{q(max(ys))}")
+    return f"{cd}:{nm}:{len(polys)}:{','.join(rsigs)}"
+
+
 def _build_dong_manifest(seoul_by_gu: dict[str, list[dict[str, Any]]], gg_by_gu: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, Any]]:
     manifest: dict[str, dict[str, Any]] = {}
     for src in (seoul_by_gu, gg_by_gu):
         for kb, dlist in sorted(src.items()):
             names = sorted(str(d["name"]).strip() for d in dlist)
             codes = sorted(str(d.get("code") or "").strip() for d in dlist if d.get("code"))
+            geoms = sorted(_dong_geom_sig(d) for d in dlist)
             manifest[kb] = {
                 "count": len(dlist),
                 "names_hash": _fnv1a_hex("|".join(names)),
                 "codes_hash": _fnv1a_hex("|".join(codes)) if len(codes) == len(dlist) else "",
+                "geom_hash": _fnv1a_hex("|".join(geoms)),
             }
     return manifest
 
@@ -880,154 +901,216 @@ def build_gyeonggi_dongs_from_geojson(admdong_raw: dict[str, Any]) -> dict[str, 
                 rings = [best]
         by_gu_raw[kb].append({"code": cd2, "name": adm_nm, "rings": rings})
 
-    by_gu_out: dict[str, list[dict[str, Any]]] = {}
+    # P1-A: 경기 42시·구 602개 행정동 전체를 단일 전역 위상 그래프로 통합 처리해 구·시 경계 교차 겹침·되돌림 엣지 0건 보장!
+    all_dongs: list[dict[str, Any]] = []
     for kb in sorted(by_gu_raw.keys()):
-        dlist = by_gu_raw[kb]
-        all_verts = {p for d in dlist for r in d["rings"] for p in r[:-1]}
-        vgrid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
-        for v in all_verts:
-            vgrid[(int(math.floor(v[0] / 0.005)), int(math.floor(v[1] / 0.005)))].append(v)
-        tol = 3.5e-5
-        for d in dlist:
-            snapped = []
-            for r in d["rings"]:
-                nr: list[tuple[float, float]] = []
-                for i in range(len(r) - 1):
-                    a, b = r[i], r[i + 1]
-                    nr.append(a)
-                    dx, dy = b[0] - a[0], b[1] - a[1]
-                    lsq = dx * dx + dy * dy
-                    if lsq <= 1e-14:
-                        continue
-                    mnx, mxx = min(a[0], b[0]), max(a[0], b[0])
-                    mny, mxy = min(a[1], b[1]), max(a[1], b[1])
-                    ins_pts = []
-                    for gx in range(int(math.floor((mnx - tol) / 0.005)), int(math.floor((mxx + tol) / 0.005)) + 1):
-                        for gy in range(int(math.floor((mny - tol) / 0.005)), int(math.floor((mxy + tol) / 0.005)) + 1):
-                            for v in vgrid.get((gx, gy), ()):
-                                if v == a or v == b:
-                                    continue
-                                t = ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / lsq
-                                if 0.0001 < t < 0.9999 and math.hypot(v[0] - (a[0] + t * dx), v[1] - (a[1] + t * dy)) <= tol:
-                                    ins_pts.append((t, v))
-                    for _, v in sorted(ins_pts, key=lambda x: x[0]):
-                        if nr[-1] != v:
-                            nr.append(v)
-                nr.append(nr[0])
-                snapped.append(nr)
-            d["rings"] = snapped
+        for d in by_gu_raw[kb]:
+            all_dongs.append({"kb": kb, "code": d["code"], "name": d["name"], "rings": d["rings"]})
 
-        nbrs: dict[tuple[float, float], set[tuple[float, float]]] = defaultdict(set)
-        owners: dict[tuple[tuple[float, float], tuple[float, float]], set[tuple[int, int]]] = defaultdict(set)
-        for di, d in enumerate(dlist):
-            for ri, r in enumerate(d["rings"]):
-                for i in range(len(r) - 1):
-                    u, v = r[i], r[i + 1]
-                    if u == v:
-                        continue
-                    nbrs[u].add(v)
-                    nbrs[v].add(u)
-                    owners[(u, v) if u < v else (v, u)].add((di, ri))
-        juncs = {
-            v for v, ns in nbrs.items()
-            if len(ns) != 2 or owners[(v, list(ns)[0]) if v < list(ns)[0] else (list(ns)[0], v)] != owners[(v, list(ns)[1]) if v < list(ns)[1] else (list(ns)[1], v)]
-        }
-        arcs: dict[tuple[tuple[float, float], ...], list[tuple[float, float]]] = {}
-        ring_refs = []
-        for d in dlist:
-            dr = []
-            for r in d["rings"]:
-                pts = r[:-1]
-                n = len(pts)
-                jidx = [i for i, p in enumerate(pts) if p in juncs]
-                refs = []
-                if not jidx:
-                    mi = min(range(n), key=lambda i: pts[i])
-                    rot = pts[mi:] + pts[:mi]
-                    mid = n // 2
-                    segs_iter = (rot[: mid + 1], rot[mid:] + [rot[0]])
-                else:
-                    s0 = jidx[0]
-                    rot = pts[s0:] + pts[:s0]
-                    rj = [i for i, p in enumerate(rot) if p in juncs] + [n]
-                    segs_iter = tuple(rot[rj[k] : rj[k + 1]] + [rot[rj[k + 1] % n]] for k in range(len(rj) - 1))
-                for seg in segs_iter:
-                    if len(seg) < 2:
-                        continue
-                    rev = tuple(seg) > tuple(reversed(seg))
-                    ck = tuple(reversed(seg)) if rev else tuple(seg)
-                    arcs[ck] = list(ck)
-                    refs.append((ck, rev))
-                dr.append(refs)
-            ring_refs.append(dr)
+    all_verts = {p for d in all_dongs for r in d["rings"] for p in r[:-1]}
+    vgrid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
+    for v in all_verts:
+        vgrid[(int(math.floor(v[0] / 0.005)), int(math.floor(v[1] / 0.005)))].append(v)
+    tol = 3.5e-5
+    for d in all_dongs:
+        snapped = []
+        for r in d["rings"]:
+            nr: list[tuple[float, float]] = []
+            for i in range(len(r) - 1):
+                a, b = r[i], r[i + 1]
+                nr.append(a)
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                lsq = dx * dx + dy * dy
+                if lsq <= 1e-14:
+                    continue
+                mnx, mxx = min(a[0], b[0]), max(a[0], b[0])
+                mny, mxy = min(a[1], b[1]), max(a[1], b[1])
+                ins_pts = []
+                for gx in range(int(math.floor((mnx - tol) / 0.005)), int(math.floor((mxx + tol) / 0.005)) + 1):
+                    for gy in range(int(math.floor((mny - tol) / 0.005)), int(math.floor((mxy + tol) / 0.005)) + 1):
+                        for v in vgrid.get((gx, gy), ()):
+                            if v == a or v == b:
+                                continue
+                            t = ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / lsq
+                            if 0.0001 < t < 0.9999 and math.hypot(v[0] - (a[0] + t * dx), v[1] - (a[1] + t * dy)) <= tol:
+                                ins_pts.append((t, v))
+                for _, v in sorted(ins_pts, key=lambda x: x[0]):
+                    if nr[-1] != v:
+                        nr.append(v)
+            nr.append(nr[0])
+            cleaned = _clean([[p[0], p[1]] for p in nr])
+            if cleaned:
+                snapped.append(cleaned)
+        d["rings"] = snapped
 
-        aeps = {k: 0.0006 for k in arcs}
-        for _ in range(12):
-            asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
-            bad: set[tuple[tuple[float, float], ...]] = set()
-            segs_list = []
-            grid: dict[tuple[int, int], list[int]] = defaultdict(list)
-            for ak, pts in asimp.items():
-                for i in range(len(pts) - 1):
-                    a, b = pts[i], pts[i + 1]
-                    if a == b:
+    nbrs: dict[tuple[float, float], set[tuple[float, float]]] = defaultdict(set)
+    owners: dict[tuple[tuple[float, float], tuple[float, float]], set[tuple[int, int]]] = defaultdict(set)
+    for di, d in enumerate(all_dongs):
+        for ri, r in enumerate(d["rings"]):
+            for i in range(len(r) - 1):
+                u, v = r[i], r[i + 1]
+                if u == v:
+                    continue
+                nbrs[u].add(v)
+                nbrs[v].add(u)
+                owners[(u, v) if u < v else (v, u)].add((di, ri))
+    juncs = {
+        v for v, ns in nbrs.items()
+        if len(ns) != 2 or owners[(v, list(ns)[0]) if v < list(ns)[0] else (list(ns)[0], v)] != owners[(v, list(ns)[1]) if v < list(ns)[1] else (list(ns)[1], v)]
+    }
+    arcs: dict[tuple[tuple[float, float], ...], list[tuple[float, float]]] = {}
+    ring_refs = []
+    for d in all_dongs:
+        dr = []
+        for r in d["rings"]:
+            pts = r[:-1]
+            n = len(pts)
+            jidx = [i for i, p in enumerate(pts) if p in juncs]
+            refs = []
+            if not jidx:
+                mi = min(range(n), key=lambda i: pts[i])
+                rot = pts[mi:] + pts[:mi]
+                mid = n // 2
+                segs_iter = (rot[: mid + 1], rot[mid:] + [rot[0]])
+            else:
+                s0 = jidx[0]
+                rot = pts[s0:] + pts[:s0]
+                rj = [i for i, p in enumerate(rot) if p in juncs] + [n]
+                segs_iter = tuple(rot[rj[k] : rj[k + 1]] + [rot[rj[k + 1] % n]] for k in range(len(rj) - 1))
+            for seg in segs_iter:
+                if len(seg) < 2:
+                    continue
+                rev = tuple(seg) > tuple(reversed(seg))
+                ck = tuple(reversed(seg)) if rev else tuple(seg)
+                arcs[ck] = list(ck)
+                refs.append((ck, rev))
+            dr.append(refs)
+        ring_refs.append(dr)
+
+    aeps = {k: 0.0006 for k in arcs}
+    for _ in range(14):
+        asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
+        bad: set[tuple[tuple[float, float], ...]] = set()
+        segs_list = []
+        grid: dict[tuple[int, int], list[int]] = defaultdict(list)
+        for ak, pts in asimp.items():
+            for i in range(len(pts) - 1):
+                a, b = pts[i], pts[i + 1]
+                if a == b:
+                    continue
+                si = len(segs_list)
+                mnx, mxx = min(a[0], b[0]), max(a[0], b[0])
+                mny, mxy = min(a[1], b[1]), max(a[1], b[1])
+                segs_list.append((ak, i, a, b, mnx, mny, mxx, mxy))
+                for gx in range(int(math.floor(mnx / 0.008)), int(math.floor(mxx / 0.008)) + 1):
+                    for gy in range(int(math.floor(mny / 0.008)), int(math.floor(mxy / 0.008)) + 1):
+                        grid[(gx, gy)].append(si)
+        seen_p: set[tuple[int, int]] = set()
+        for bkt in grid.values():
+            for ii in range(len(bkt)):
+                s1 = bkt[ii]
+                ak1, i1, a1, b1, mnx1, mny1, mxx1, mxy1 = segs_list[s1]
+                for jj in range(ii + 1, len(bkt)):
+                    s2 = bkt[jj]
+                    pk = (s1, s2) if s1 < s2 else (s2, s1)
+                    if pk in seen_p:
                         continue
-                    si = len(segs_list)
-                    mnx, mxx = min(a[0], b[0]), max(a[0], b[0])
-                    mny, mxy = min(a[1], b[1]), max(a[1], b[1])
-                    segs_list.append((ak, i, a, b, mnx, mny, mxx, mxy))
-                    for gx in range(int(math.floor(mnx / 0.008)), int(math.floor(mxx / 0.008)) + 1):
-                        for gy in range(int(math.floor(mny / 0.008)), int(math.floor(mxy / 0.008)) + 1):
-                            grid[(gx, gy)].append(si)
-            seen_p: set[tuple[int, int]] = set()
-            for bkt in grid.values():
-                for ii in range(len(bkt)):
-                    s1 = bkt[ii]
-                    ak1, i1, a1, b1, mnx1, mny1, mxx1, mxy1 = segs_list[s1]
-                    for jj in range(ii + 1, len(bkt)):
-                        s2 = bkt[jj]
-                        pk = (s1, s2) if s1 < s2 else (s2, s1)
-                        if pk in seen_p:
-                            continue
-                        seen_p.add(pk)
-                        ak2, i2, a2, b2, mnx2, mny2, mxx2, mxy2 = segs_list[s2]
-                        if mxx1 < mnx2 - 1e-12 or mxx2 < mnx1 - 1e-12 or mxy1 < mny2 - 1e-12 or mxy2 < mny1 - 1e-12:
-                            continue
-                        if ak1 == ak2 and abs(i1 - i2) == 1:
-                            continue
+                    seen_p.add(pk)
+                    ak2, i2, a2, b2, mnx2, mny2, mxx2, mxy2 = segs_list[s2]
+                    if mxx1 < mnx2 - 1e-12 or mxx2 < mnx1 - 1e-12 or mxy1 < mny2 - 1e-12 or mxy2 < mny1 - 1e-12:
+                        continue
+                    if ak1 == ak2 and abs(i1 - i2) == 1:
+                        # Adjacent segments on the same arc must still fail if they fold back 180 deg (retraced spur)
                         if _segs_bad(a1, b1, a2, b2):
                             bad.add(ak1)
-                            bad.add(ak2)
-            if not bad:
-                break
-            prog = False
-            for ak in bad:
-                if aeps[ak] > 0.0:
-                    aeps[ak] = 0.0 if aeps[ak] <= 0.00004 else aeps[ak] * 0.45
-                    prog = True
-            if not prog:
-                break
-
-        asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
-        out_list = []
-        for di, d in enumerate(dlist):
-            polys = []
+                        continue
+                    if _segs_bad(a1, b1, a2, b2):
+                        bad.add(ak1)
+                        bad.add(ak2)
+        # Also verify no reconstructed ring folds back (A->B->A) across arc boundaries or collapses area
+        for di in range(len(all_dongs)):
             for refs in ring_refs[di]:
-                rr: list[list[float]] = []
+                rr: list[tuple[float, float]] = []
                 for ak, is_rev in refs:
                     sg = list(reversed(asimp[ak])) if is_rev else asimp[ak]
-                    rr.extend([[p[0], p[1]] for p in (sg[1:] if rr else sg)])
-                if rr and rr[0] != rr[-1]:
-                    rr.append(rr[0])
-                polys.append(rr)
-            out_list.append({
-                "code": d["code"],
-                "name": d["name"],
-                "centroid": _ring_centroid(polys[0]),
-                "polys": polys,
-            })
-        by_gu_out[kb] = out_list
-    return by_gu_out
+                    rr.extend(sg[1:] if rr else sg)
+                pts_r = rr[:-1] if len(rr) > 1 and rr[0] == rr[-1] else rr
+                nr_len = len(pts_r)
+                if nr_len < 3 or _ring_area([[p[0], p[1]] for p in pts_r + [pts_r[0]]]) <= 1e-6 * (1 + 1e-6):
+                    for ak, _ in refs:
+                        bad.add(ak)
+                    continue
+                for k_i in range(nr_len):
+                    if pts_r[(k_i - 1) % nr_len] == pts_r[(k_i + 1) % nr_len]:
+                        for ak, _ in refs:
+                            bad.add(ak)
+                        break
+        if not bad:
+            break
+        prog = False
+        for ak in bad:
+            if aeps[ak] > 0.0:
+                aeps[ak] = 0.0 if aeps[ak] <= 0.00004 else aeps[ak] * 0.45
+                prog = True
+        if not prog:
+            break
+
+    asimp = {k: _dp_pts(pts, aeps[k]) for k, pts in arcs.items()}
+    by_gu_out: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for di, d in enumerate(all_dongs):
+        polys = []
+        for refs in ring_refs[di]:
+            rr: list[list[float]] = []
+            for ak, is_rev in refs:
+                sg = list(reversed(asimp[ak])) if is_rev else asimp[ak]
+                rr.extend([[p[0], p[1]] for p in (sg[1:] if rr else sg)])
+            if rr and rr[0] != rr[-1]:
+                rr.append(rr[0])
+            cleaned_rr = _clean(rr)
+            if cleaned_rr:
+                polys.append([[p[0], p[1]] for p in cleaned_rr])
+        by_gu_out[d["kb"]].append({
+            "code": d["code"],
+            "name": d["name"],
+            "centroid": _ring_centroid(polys[0]),
+            "polys": polys,
+        })
+    return {kb: by_gu_out[kb] for kb in sorted(by_gu_out.keys())}
+
+
+def assemble_capital_geo(
+    regions: list[dict[str, Any]],
+    dongs_by_gu: dict[str, list[dict[str, Any]]],
+    gg_dongs_by_gu: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    """Assemble capital_re.json payload deterministically (single source of truth for builder & parity checks)."""
+    all_xs = [r["bbox"][0] for r in regions] + [r["bbox"][2] for r in regions]
+    all_ys = [r["bbox"][1] for r in regions] + [r["bbox"][3] for r in regions]
+    seoul_only = [r for r in regions if r["sido"] == "서울"]
+    s_xs = [r["bbox"][0] for r in seoul_only] + [r["bbox"][2] for r in seoul_only]
+    s_ys = [r["bbox"][1] for r in seoul_only] + [r["bbox"][3] for r in seoul_only]
+    rivers = build_rivers()
+    clip_seams = _build_clip_seams(regions, rivers)
+    dong_manifest = _build_dong_manifest(dongs_by_gu, gg_dongs_by_gu)
+    return {
+        "meta": {
+            "source": "통계청(KOSTAT) 행정구역 경계 (서울 2013 · 경기 2018 · 경기 행정동 2026) + 수도권 교통·지형 레이어",
+            "seoul_boundary_year": 2013,
+            "gyeonggi_boundary_year": 2018,
+            "seoul_count": len(seoul_only),
+            "gyeonggi_count": len(regions) - len(seoul_only),
+            "bounds_all": [round(min(all_xs), 4), round(min(all_ys), 4), round(max(all_xs), 4), round(max(all_ys), 4)],
+            "bounds_seoul": [round(min(s_xs), 4), round(min(s_ys), 4), round(max(s_xs), 4), round(max(s_ys), 4)],
+            "dong_manifest": dong_manifest,
+        },
+        "regions": regions,
+        "rivers": rivers,
+        "clip_seams": clip_seams,
+        "bridges": BRIDGES,
+        "highways": HIGHWAYS,
+        "subway_lines": SUBWAY_LINES,
+        "landmarks": LANDMARKS,
+    }
 
 
 def build_geo_assets(admdong_path: Path | None = None) -> tuple[Path, Path, Path]:
@@ -1141,29 +1224,8 @@ def build_geo_assets(admdong_path: Path | None = None) -> tuple[Path, Path, Path
         })
 
     gg_dongs_by_gu = build_gyeonggi_dongs_from_geojson(gg_admdong_raw)
-    rivers = build_rivers()
-    clip_seams = _build_clip_seams(regions, rivers)
-    dong_manifest = _build_dong_manifest(dongs_by_gu, gg_dongs_by_gu)
-
-    main_payload = {
-        "meta": {
-            "source": "통계청(KOSTAT) 행정구역 경계 (서울 2013 · 경기 2018 · 경기 행정동 2026) + 수도권 교통·지형 레이어",
-            "seoul_boundary_year": 2013,
-            "gyeonggi_boundary_year": 2018,
-            "seoul_count": len(seoul_only),
-            "gyeonggi_count": len(regions) - len(seoul_only),
-            "bounds_all": [round(min(all_xs), 4), round(min(all_ys), 4), round(max(all_xs), 4), round(max(all_ys), 4)],
-            "bounds_seoul": [round(min(s_xs), 4), round(min(s_ys), 4), round(max(s_xs), 4), round(max(s_ys), 4)],
-            "dong_manifest": dong_manifest,
-        },
-        "regions": regions,
-        "rivers": rivers,
-        "clip_seams": clip_seams,
-        "bridges": BRIDGES,
-        "highways": HIGHWAYS,
-        "subway_lines": SUBWAY_LINES,
-        "landmarks": LANDMARKS,
-    }
+    main_payload = assemble_capital_geo(regions, dongs_by_gu, gg_dongs_by_gu)
+    rivers = main_payload["rivers"]
     GEO_MAIN_PATH.write_text(json.dumps(main_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     GEO_SEOUL_DONGS_PATH.write_text(
         json.dumps({"by_gu": dongs_by_gu}, ensure_ascii=False, separators=(",", ":")),
