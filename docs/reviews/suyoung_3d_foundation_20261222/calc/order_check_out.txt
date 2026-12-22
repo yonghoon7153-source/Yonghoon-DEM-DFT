@@ -1,0 +1,34 @@
+{
+ "symmetric_triangle|mu=0.0|sweeps=8": {
+  "max_velocity_difference_between_numberings": 0.378886,
+  "contact_changed_velocity_by": 1.316957
+ },
+ "symmetric_triangle|mu=0.0|sweeps=64": {
+  "max_velocity_difference_between_numberings": 0.378886,
+  "contact_changed_velocity_by": 1.316957
+ },
+ "symmetric_triangle|mu=0.25|sweeps=8": {
+  "max_velocity_difference_between_numberings": 0.268707,
+  "contact_changed_velocity_by": 1.231736
+ },
+ "symmetric_triangle|mu=0.25|sweeps=64": {
+  "max_velocity_difference_between_numberings": 0.268707,
+  "contact_changed_velocity_by": 1.231736
+ },
+ "asymmetric_triangle|mu=0.0|sweeps=8": {
+  "max_velocity_difference_between_numberings": 0.774298,
+  "contact_changed_velocity_by": 1.512387
+ },
+ "asymmetric_triangle|mu=0.0|sweeps=64": {
+  "max_velocity_difference_between_numberings": 0.774298,
+  "contact_changed_velocity_by": 1.512387
+ },
+ "asymmetric_triangle|mu=0.25|sweeps=8": {
+  "max_velocity_difference_between_numberings": 0.799552,
+  "contact_changed_velocity_by": 1.428858
+ },
+ "asymmetric_triangle|mu=0.25|sweeps=64": {
+  "max_velocity_difference_between_numberings": 0.799552,
+  "contact_changed_velocity_by": 1.428858
+ }
+}

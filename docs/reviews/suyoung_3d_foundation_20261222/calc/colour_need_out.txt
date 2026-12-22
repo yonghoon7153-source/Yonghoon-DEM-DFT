@@ -1,0 +1,22 @@
+{
+ "s101_AM": {
+  "producer_colours": 2,
+  "path_aware_margin_0.25um": 3,
+  "path_aware_margin_0.5um": 3
+ },
+ "s101_SE": {
+  "producer_colours": 6,
+  "path_aware_margin_0.25um": 7,
+  "path_aware_margin_0.5um": 9
+ },
+ "s202_AM": {
+  "producer_colours": 3,
+  "path_aware_margin_0.25um": 3,
+  "path_aware_margin_0.5um": 3
+ },
+ "s202_SE": {
+  "producer_colours": 6,
+  "path_aware_margin_0.25um": 7,
+  "path_aware_margin_0.5um": 9
+ }
+}

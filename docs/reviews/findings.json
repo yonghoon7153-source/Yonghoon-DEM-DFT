@@ -31779,6 +31779,56 @@
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "운영자를 잘못 안내하는 문구 다섯",
    "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+  },
+  {
+   "id": "SELF-262",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
+   "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
+   "title": "수영 3D 접촉 = 셋 이상이 한 격자점에서 만나면 장 번호 차례로 한 쌍씩 푼다 — 2D 에서 번호만 뒤집어도 판 힘이 8.2 % 달라져 버린 방식 (2D 는 한꺼번에 푸는 방식으로 고침) · 3D 등록 (Phase 1 §1-2) 이 약속한 2D 방식과의 교차 검증 기록 없음 · Wave 1B–1H 전부 이 규칙",
+   "note": "코드 scripts/suyoung_3d_am_benchmark.py L4247–4289 · 2D = docs/reviews/suyoung_u6c_order_return_20261122/README.md · docs/reviews/suyoung_u6c_f8_pair_readback_20261122/README.md · 복합 침대에서의 크기 = [미확인] · 셈 docs/reviews/suyoung_3d_foundation_20261222/calc/node_order_session.py"
+  },
+  {
+   "id": "SELF-263",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
+   "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
+   "title": "수영 3D 알갱이 색 (속도장) 을 누르기 전 배치로 한 번만 정함 — 눌린 뒤 같은 색끼리 만나면 접촉 법칙 없이 한 덩어리로 움직인다 · 방향 메모 (memo_v3_2 L330) 가 조건으로 건 걸음마다 검사와 다시 칠하기가 코드에 없음",
+   "note": "고르게 눌린다고 치면 겹치는 AM 쌍 가운데 같은 색 = s101 15 중 5 · s202 14 중 2 [산술] · 실제 침대의 수 = [미확인]"
+  },
+  {
+   "id": "SELF-264",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
+   "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
+   "title": "수영 3D 접촉을 답을 아는 문제 (공 둘 · Hertz) 와 견준 기록이 없고, 2D 가 고른 틈 보정도 3D 에 없다 — 시험 이름 U10 은 Hertz 를 검증한다고 적었으나 GPU 배열 네 칸만 본다 · 2D 원판 하나 시험도 5 % 선을 못 넘음 (14.9 · 18.0 %)",
+   "note": "2D 기록 docs/reviews/suyoung_contact_mini_return_20261126/README.md (그때 3D 적용 = 보류) · 3D 는 12-02 1저자 개발 예외로 열림"
+  },
+  {
+   "id": "SELF-265",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
+   "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
+   "title": "순수 SE 300 MPa 기공이 8 칸 29–30 % · 12 칸 25 % (랩 기준 10–13 %) 인 재료값으로 복합 팔을 돌림 — 방향 메모 단계 4 (3D 순수 SE 로 항복 정하기) 가 비어 있음 · 항복 0.30 GPa 는 출처 [미확인] 이고 옛 코드와 새 코드에서 뜻이 다름 (한 축 압축 약 0.36 ↔ 0.30)",
+   "note": "docs/reviews/suyoung_3d_phase1_multifield_20261203/results_v2.md §2 · 범위 밖이라고 적은 곳 = docs/reviews/suyoung_3d_wave1d_m3_qual_20261207/preregistration.md §1 · 복합양극 등록 앞의 관문으로"
+  },
+  {
+   "id": "SELF-266",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "복합양극 전 기반 점검 (조수 정리 · 세션이 코드 · 원문 · 셈으로 다시 확인 12-22)",
+   "opened_in": "docs/reviews/suyoung_3d_foundation_20261222/checklist.md",
+   "title": "세션이 접촉 규칙을 살펴보지 않은 채 s202 재계산 네 팔 (약 78 GPU-h) 을 첫 단계로 권함 — 규칙을 고치면 옛 규칙의 까닭만 밝히는 계산이 된다",
+   "note": "12-22 점검 뒤 차례를 바꿔 1저자에게 다시 물음 (작은 시험과 규칙 고침 먼저)"
   }
  ]
 }
