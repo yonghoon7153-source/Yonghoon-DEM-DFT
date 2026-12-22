@@ -1,0 +1,2 @@
+v2.8 made: 3B0_R3_PASS verify rc 0
+v2.8 + one comment line: 3B0_R3_PASS | verify (2, '{\n  "pass": false,\n  "errors": [\n    "summary_code_sha256:not_the_verifying_tool"\n  ]\n}\n') | formal BUNDLED file=f.tgz class=verified_complete arms=9/9 record_faults=0 summary_written_again=yes sha256=5854811a0b2fb201316c6f6c00c06cf0ac2a025162331782c

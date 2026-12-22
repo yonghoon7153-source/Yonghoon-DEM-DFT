@@ -1,0 +1,17 @@
+# last lines of the test runs (threads 1, S3R3_SKIP_HEAVY=1; copies made with git archive, r2 from the work tree)
+## light suite, d7b1ee7fa, Python 3.10.20, NumPy 1.26.4, threadpoolctl 3.5.0
+Ran 155 tests in 282.223s
+OK (skipped=1)
+rc=0 wall=283s
+## light suite, d7b1ee7fa, Python 3.13.18, NumPy 2.5.3
+Ran 155 tests in 266.097s
+OK (skipped=1)
+rc=0 wall=269s
+## frozen r2 regression (scripts/test_coating_mpm_stage3b_r2.py), Python 3.10.20, NumPy 1.26.4
+Ran 11 tests in 195.968s
+OK
+rc=0 wall=197s
+## tests first: 8cfe1ae0b with the v2.7 tool, Python 3.10.20, NumPy 1.26.4
+Ran 155 tests in 324.887s
+FAILED (failures=153, skipped=1)
+rc=1 wall=325s

@@ -1,0 +1,3 @@
+v2.8 rerun --arm R1 : (0, 'SUBMITTED_RERUN job_id=999123 arm=S3B0R3_C18_MU50_DT36_S404 attempt=1 (this arm only; the evaluator allowed it)')
+v2.8 start          : (2, 'STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun')
+v2.8 by hand: --run --attempt 1 --arms R1: rc 0 3B0_R3_PASS

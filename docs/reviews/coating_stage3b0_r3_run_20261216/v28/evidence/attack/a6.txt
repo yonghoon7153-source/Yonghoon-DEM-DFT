@@ -1,0 +1,4 @@
+v2.8 the requeued job's --run: 2 STOP attempt refused before any work: S3B0R3_C48_MU50_DT48H_S404:ATTEMPT_NOT_NEXT; S3B0R3_C36_MU50_DT36Q_S404:
+   accounting NODE_FAIL {'cls': 'TECH_RESOURCE', 'next': 'RERUN_ONCE', 'rerun': True, 'rerun_reason': None}
+   accounting FAILED {'cls': 'TECH_TOOL', 'next': 'FIX_TOOL_NEW_PIN', 'rerun': False, 'rerun_reason': 'NEXT_ACTION_FIX_TOOL_NEW_PIN'}
+   sbatch script has --no-requeue: True

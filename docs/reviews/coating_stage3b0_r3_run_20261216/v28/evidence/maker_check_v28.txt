@@ -1,0 +1,1 @@
+CHECK_OK r3_block.txt md5=892a4088b845cba0ed49e81abda81a37 pins=20
