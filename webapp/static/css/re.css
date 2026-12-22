@@ -1119,7 +1119,11 @@ body[data-market="re"] .desk-tab.active {
   padding: 9px 12px;
   font-size: var(--fs-xs);
   min-width: 185px;
+  box-sizing: border-box;
   max-width: min(260px, calc(100% - 12px));
+  max-height: calc(100% - 12px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
 }
 .re-map-tooltip[hidden] { display: none; }
 

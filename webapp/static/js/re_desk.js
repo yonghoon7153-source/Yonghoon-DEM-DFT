@@ -270,6 +270,12 @@
     if (!cashEl || !incEl || !rateEl) return;
 
     let lastSelectedRegionDetail = null;
+    let restoreSimFocusAfterRetry = false;
+    const focusSimSafely = (el) => {
+      if (!el || typeof el.focus !== "function") return false;
+      try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) { return false; } }
+      return true;
+    };
 
     function updateSelectedRegionHint() {
       const hint = document.getElementById("sim-reg-hint");
@@ -406,17 +412,32 @@
         window.updateReMapBudget(bundle, Boolean(applyToMapMode));
       }
 
-      // R2-P0-01 + R2-P2-06: 지역별 실제 LTV(비규제 70% vs 규제 40%, 부분규제 보류) 기반 단일 판정 함수 적용 + 통신 실패 재시도 UI!
+      // R2-P0-01 + R2-P2-06 + P1-04 (Round 7): 지역별 실제 LTV 판정 + 재시도 성공 후 활성 포커스 안전 이전!
       const st = window.__RE_STATE || {};
       const list = st.regionsList || [];
       if (matchBox) {
+        const curRetryBtn = document.getElementById("sim-match-retry");
+        const aeSim = typeof document !== "undefined" ? document.activeElement : null;
+        const hadSimRetryFocus = Boolean(
+          restoreSimFocusAfterRetry ||
+          (curRetryBtn && aeSim === curRetryBtn) ||
+          (aeSim && typeof matchBox.contains === "function" && matchBox.contains(aeSim) && st.regionsError)
+        );
         if (st.regionsError) {
           matchBox.innerHTML = '<span class="muted" style="font-size:12px;">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="sim-match-retry" style="min-height:26px;padding:2px 10px;font-size:11.5px;">다시 시도</button>';
           const rb = document.getElementById("sim-match-retry");
           if (rb) {
             rb.addEventListener("click", () => {
+              const curAe = typeof document !== "undefined" ? document.activeElement : null;
+              if (curAe === rb || !curAe || curAe === document.body) {
+                restoreSimFocusAfterRetry = true;
+              }
               if (typeof window.retryLoadReRegions === "function") window.retryLoadReRegions();
             });
+            if (hadSimRetryFocus) {
+              restoreSimFocusAfterRetry = false;
+              focusSimSafely(rb);
+            }
           }
           return;
         }
@@ -426,6 +447,10 @@
         }
         if (plan.maxBudgetEok <= 0 && regPlan.maxBudgetEok <= 0) {
           matchBox.innerHTML = '<span class="muted" style="font-size:12px;">보유 현금이 0억 원일 때는 매수 가능 지역이 없습니다. 현금 또는 전세 옵션을 확인해 보세요.</span>';
+          if (hadSimRetryFocus) {
+            restoreSimFocusAfterRetry = false;
+            focusSimSafely(document.getElementById("sim-apply-map") || cashEl);
+          }
           return;
         }
         const fits = list
@@ -449,6 +474,11 @@
               return `<button type="button" class="re-pill" data-open-re-region="${esc(r.kb_code)}">${esc(r.name)} <strong>${Number(r.sale_eok).toFixed(1)}억</strong> <span style="opacity:.8;">(${regTag}·단지 ${cnt}곳)</span></button>`;
             })
             .join("");
+        }
+        if (hadSimRetryFocus) {
+          restoreSimFocusAfterRetry = false;
+          const firstMatchBtn = typeof matchBox.querySelector === "function" ? matchBox.querySelector("button[data-open-re-region]") : null;
+          focusSimSafely(firstMatchBtn || document.getElementById("sim-apply-map") || cashEl);
         }
       }
     }
@@ -504,6 +534,7 @@
     let rows = [];
     let extraSearchByKb = {};
     let loadError = false;
+    let restoreFocusAfterRetry = false;
     const sidoEl = document.getElementById("re-f-sido");
     const zoneEl = document.getElementById("re-f-zone");
     const regEl = document.getElementById("re-f-reg");
@@ -670,11 +701,31 @@
         }
       }
 
+      const prevRetryBtn = document.getElementById("re-scr-retry");
+      const curAe = typeof document !== "undefined" ? document.activeElement : null;
+      const hadScrRetryFocus = Boolean(
+        restoreFocusAfterRetry ||
+        (prevRetryBtn && curAe === prevRetryBtn) ||
+        (prevRetryBtn && curAe && typeof tbody.contains === "function" && tbody.contains(curAe))
+      );
+
       if (loadError) {
         if (countEl) countEl.textContent = "불러오기 실패";
         tbody.innerHTML = '<tr><td colspan="9" class="re-scr-span-cell" style="text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry" style="margin-left:8px;">다시 시도</button></td></tr>';
         const rb = document.getElementById("re-scr-retry");
-        if (rb) rb.addEventListener("click", retryRows);
+        if (rb) {
+          rb.addEventListener("click", () => {
+            const aeClick = typeof document !== "undefined" ? document.activeElement : null;
+            if (aeClick === rb || !aeClick || aeClick === document.body) {
+              restoreFocusAfterRetry = true;
+            }
+            retryRows();
+          });
+          if (hadScrRetryFocus) {
+            restoreFocusAfterRetry = false;
+            focusSafely(rb);
+          }
+        }
         return;
       }
 
@@ -720,6 +771,10 @@
 
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="9" class="re-scr-span-cell muted" style="text-align:center;padding:24px;">조건에 맞는 지역이 없습니다. 필터를 넓히거나 초기화해 보세요.</td></tr>';
+        if (hadScrRetryFocus) {
+          restoreFocusAfterRetry = false;
+          focusSafely(qEl || sortEl || moreBtn || sidoEl);
+        }
         return;
       }
 
@@ -754,6 +809,11 @@
           `;
         })
         .join("");
+      if (hadScrRetryFocus) {
+        restoreFocusAfterRetry = false;
+        const firstOpenBtn = typeof tbody.querySelector === "function" ? tbody.querySelector(".re-scr-open-btn") : null;
+        focusSafely(firstOpenBtn || qEl || sortEl || moreBtn || sidoEl);
+      }
     }
 
     function clearFilterControls() {
