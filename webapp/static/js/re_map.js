@@ -6917,7 +6917,7 @@
     // R18-P1-01 + R20-P1-01/P2-03: 구 매니페스트 경계는 세대 불일치 분기보다 먼저 즉시 무효화해 대기 중에도 구 경계 잔존 원천 차단!
     if (seoulDongPolys != null && detail && detail.kb_code && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === detail.kb_code) {
       const curSigNow = getDongManifestSig(detail.kb_code);
-      if (state.activeDrawerRelease.manifestSig && (!curSigNow || state.activeDrawerRelease.manifestSig !== curSigNow || !isValidSeoulDongList(seoulDongPolys, detail.kb_code))) {
+      if (state.activeDrawerRelease.manifestSig && (!curSigNow || state.activeDrawerRelease.manifestSig !== curSigNow)) {
         seoulDongPolys = null;
         if (typeof state.onDrawerDongCorrupt === "function") {
           try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
@@ -7668,13 +7668,13 @@
       }
       ensureDrawerDongsRetryNote();
     };
-    // R20-P1-01 + R20-P2-03: 현재 표시 중인 드로어의 행정동 스냅샷을 전체 매니페스트 서명·실제 재검증 기준으로 동기 무효화(보존 새로고침 대기 중에도 즉시 동작)!
+    // R20-P1-01 + R20-P2-03: 현재 표시 중인 드로어의 행정동 스냅샷을 전체 매니페스트 서명 기준으로 동기 무효화(보존 새로고침 대기 중에도 즉시 동작)!
     const invalidateDisplayedDrawerPolys = () => {
       if (drawer.hidden) return false;
       const newSig = getDongManifestSig(kbCode);
       const needsClear = Boolean(
         activeSeoulPolys &&
-        (!newSig || activeSeoulPolysSig !== newSig || !isValidSeoulDongList(activeSeoulPolys, kbCode))
+        (!newSig || activeSeoulPolysSig !== newSig)
       );
       if (!needsClear) return false;
       activeSeoulPolys = null;
@@ -7780,9 +7780,9 @@
           state.peekDongName = null;
           state.peekDongMsg = null;
           state.clearActivePeek = null;
-          // R18-P1-01 + R19-P1-01 + R20-P2-03: 전체 매니페스트 서명 불일치 시 구 경계 즉시 폐기 + 재시도 UI 복원!
+          // R18-P1-01 + R19-P1-01 + R20-P2-03: 전체 매니페스트 서명 불일치 시 구 경계 즉시 폐기 + 재시도 UI 복원(단일 읽기 보존)!
           const curSig = getDongManifestSig(kbCode);
-          if (activeSeoulPolys && (!curSig || activeSeoulPolysSig !== curSig || !isValidSeoulDongList(activeSeoulPolys, kbCode))) {
+          if (activeSeoulPolys && (!curSig || activeSeoulPolysSig !== curSig)) {
             activeSeoulPolys = null;
             activeSeoulPolysSig = "";
             if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {

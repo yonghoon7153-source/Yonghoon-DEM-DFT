@@ -5680,12 +5680,16 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
                 await capG21;
                 return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
               }
-              if (u.includes(`/api/re/details/${bdBkt21}.json`)) {
+              if (u.includes("/api/re/details/")) {
+                const bktM = u.match(/details\/([0-9a-f]{2})\.json/);
+                const bk = bktM ? bktM[1] : bdBkt21;
                 if (u.includes(encodeURIComponent(regionsIdx.release_tag))) {
-                  await detG21;
-                  return { ok: true, status: 200, json: async () => detailsByBkt[bdBkt21] };
+                  if (bk === bdBkt21) await detG21;
+                  return { ok: true, status: 200, json: async () => detailsByBkt[bk] };
                 }
-                return { ok: true, status: 200, json: async () => bdSh16_21 };
+                const sh16 = JSON.parse(JSON.stringify(detailsByBkt[bk]));
+                Object.values(sh16).forEach(d => { d.run_id = idx16_21.run_id; d.release_tag = idx16_21.release_tag; });
+                return { ok: true, status: 200, json: async () => sh16 };
               }
               if (u.includes("gyeonggi_dongs.json")) {
                 gg21++;
