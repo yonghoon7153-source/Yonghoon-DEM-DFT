@@ -1,0 +1,6 @@
+v2.8 SIGTERM while the summary is made (one-worker rerun job): driver RAISED:TerminationSignal | summary on disk False | --evaluate-only 3B0_R3_PASS
+     --verify-out rc 2 | formal bundle BUNDLED file=f.tgz class=verified_complete arms=9/9 record_faults=0 summary_written_again=
+     --run again (attempt 1, 2, 3): rc [2, 2, 2] | summary True
+v2.8 no space for the summary: driver RAISED:OSError | summary on disk False | --evaluate-only 3B0_R3_PASS
+     --verify-out rc 2 | formal bundle BUNDLED file=f.tgz class=verified_complete arms=9/9 record_faults=0 summary_written_again=
+     --run again (attempt 1, 2, 3): rc [2, 2, 2] | summary True

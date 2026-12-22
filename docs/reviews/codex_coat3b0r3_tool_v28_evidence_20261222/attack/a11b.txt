@@ -1,0 +1,2 @@
+v2.8 on the server       : {'cls': 'TECH_RESOURCE', 'next': 'RERUN_ONCE', 'rerun': True}
+v2.8 in the returned copy: {'cls': 'TECH_RESOURCE', 'next': 'RERUN_ONCE', 'rerun': True} | BUNDLED_PARTIAL file=p.tgz class=partial_or_unverified arms=9/9 record_faults=0

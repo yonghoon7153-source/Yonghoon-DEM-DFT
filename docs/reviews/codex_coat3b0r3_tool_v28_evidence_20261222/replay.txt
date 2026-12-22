@@ -1,0 +1,14 @@
+32 of 32 edited sets stopped in every path
+a11.txt SAME
+a11b.txt SAME
+a13.txt SAME
+a14.txt DIFFER
+a16.txt SAME
+a16j.txt SAME
+a3.txt SAME
+a4.txt SAME
+a6.txt SAME
+a8.txt SAME
+a9.txt SAME
+c1.txt SAME
+c2.txt SAME

@@ -1,0 +1,28 @@
+old False edited False eval 0 3B0_R3_TECH_HOLD TECH_RESOURCE verify 0 rerun 0 envcheck 2 formal 2 partial+bytes 0
+guard 0 new receipt True
+complete 3B0_R3_PASS 0 0
+edited older 3B0_R3_TECH_HOLD 2 2
+old False edited True eval 0 3B0_R3_TECH_HOLD TECH_TOOL verify 2 rerun 2 envcheck 2 formal 2 partial+bytes 0
+guard 2 new receipt False
+old True edited False eval 0 3B0_R3_TECH_HOLD TECH_RESOURCE verify 0 rerun 2 envcheck 0 formal 2 partial+bytes 0
+guard 2 new receipt False
+old True edited True eval 0 3B0_R3_TECH_HOLD TECH_TOOL verify 2 rerun 2 envcheck 2 formal 2 partial+bytes 0
+guard 2 new receipt False
+writer raw-key boundary: synthetic metadata before writing, no disk edits
+'OpenBLAS' as written 'OpenBLAS' hash faults [] change problems [] eligible True
+'Open BLAS' as written 'Open BLAS' hash faults [] change problems [] eligible True
+'Open\nBLAS' as written 'Open\nBLAS' hash faults [] change problems [] eligible True
+changed reason only after an environment change; notes untouched
+original 3B0_R3_PASS
+[] ['RECORD_HASH_MISMATCH:run_record.json']
+--evaluate-only 0 3B0_R3_TECH_HOLD
+--verify-out 2 -
+--rerun-check 2 -
+--env-change-check 2 -
+1e400 ['RECORD_HASH_MISMATCH:run_record.json']
+--evaluate-only ValueError
+--verify-out 2 -
+--rerun-check ValueError
+--env-change-check 2 -
+earlier STARTED record, no receipt, accounting COMPLETED
+TECH_TOOL FIX_TOOL_NEW_PIN False False OLDER_PIN_NOT_VERIFIED

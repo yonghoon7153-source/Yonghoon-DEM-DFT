@@ -1,0 +1,15 @@
+v2.8 failed: the reserve
+    before: TECH_RESOURCE rerun True | rc 0 ['[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed']
+    left: ['attempt_2', 'attempt_2.record_hashes.json']
+    after: TECH_RESOURCE RERUN_ONCE ['TIME_LIMIT'] rerun True (None)
+    the storage is fine again: --attempt 2 rc 0, --attempt 3 rc 2 -> 3B0_R3_PASS
+v2.8 failed: the hash note of the start record
+    before: TECH_RESOURCE rerun True | rc 0 ['[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed']
+    left: ['attempt_2', 'attempt_2.record_hashes.json']
+    after: TECH_RESOURCE RERUN_ONCE ['TIME_LIMIT'] rerun True (None)
+    the storage is fine again: --attempt 2 rc 0, --attempt 3 rc 2 -> 3B0_R3_PASS
+v2.8 failed: the start record
+    before: TECH_RESOURCE rerun True | rc 0 ['[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed']
+    left: ['attempt_2', 'attempt_2.record_hashes.json']
+    after: TECH_RESOURCE RERUN_ONCE ['TIME_LIMIT'] rerun True (None)
+    the storage is fine again: --attempt 2 rc 0, --attempt 3 rc 2 -> 3B0_R3_PASS

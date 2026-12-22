@@ -1,0 +1,1 @@
+{'status': 'CHECK_R3_OK', 'n_arms': 9, 'geometry_s404': {'pass': True, 'rule_pass_count': 4, 'mismatches': [], 'rule': 'registered grid rule 4/4 + record equality (floats strict relative 1e-12 · zero exact · ints / strings / lists exact)'}, 'env_key_complete': True, 'frozen_pins_ok': True, 'locked_3a_3b_ok': True, 'engine_sources_ok': True, 'errors': []}
