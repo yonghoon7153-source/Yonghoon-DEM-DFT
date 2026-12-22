@@ -3321,9 +3321,10 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           if (cTip.hidden || !cTip.innerHTML.includes(rc.name)) tipAwayContinuousSwitched = false;
           rc.b.dispatch("mouseleave"); advanceMs(200);
         }
-        // 0.2px 최소 보폭 부동소수점 경계(0.19999999999998863): 정지 180ms 전환 + 4ms 연속 180ms 전환!
+        // 0.2px 최소 보폭 및 상자 경계 부동소수점 오차(4289 d>1e-9, 4493, 4655, 4656, 4668 개별 비교식 전수 차단)!
         const origStageRect = cStage.getBoundingClientRect;
         cStage.getBoundingClientRect = () => ({ left: 13.7, top: 27.3, width: cStageW, height: cStageH });
+        // (1) 4655: 하남(252,220)->광주(252,220.2) 정지 & 4ms 연속 180ms 전환
         hnC.dispatch("mouseenter", { clientX: 252 + 13.7, clientY: 220 + 27.3 });
         hnC.dispatch("mouseleave", { clientX: 252 + 13.7, clientY: 220.2 + 27.3 });
         gjC.dispatch("mouseenter", { clientX: 252 + 13.7, clientY: 220.2 + 27.3 });
@@ -3337,6 +3338,34 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         advanceMs(4);
         if (cTip.hidden || !cTip.innerHTML.includes("광주시")) tipAwayContinuousSwitched = false;
         gjC.dispatch("mouseleave"); advanceMs(200);
+        // (2) 4289 (P1): 연천군(215.8,6)->포천시(216,6) 상자 경계 y=5.9999999999999964 (d=3.55e-15 <= 1e-9) 180ms 전환!
+        const ycC = cSvg.querySelector('path[data-kb="4180000000"]');
+        const pcC = cSvg.querySelector('path[data-kb="4165000000"]');
+        ycC.dispatch("mouseenter", { clientX: 215.8 + 13.7, clientY: 6 + 27.3 });
+        ycC.dispatch("mouseleave", { clientX: 216 + 13.7, clientY: 6 + 27.3 });
+        pcC.dispatch("mouseenter", { clientX: 216 + 13.7, clientY: 6 + 27.3 });
+        advanceMs(180);
+        if (cTip.hidden || !cTip.innerHTML.includes("포천시")) tipAwayStopSwitched = false;
+        pcC.dispatch("mouseleave"); advanceMs(200);
+        // (3) 4493: onStageTipMove 내부 0.2px 부동소수점 보폭(0.19999999999998863) -> 0.05px 미세 역이동 공백 이탈 시 180ms 숨김!
+        hnC.dispatch("mouseenter", { clientX: 252 + 13.7, clientY: 220 + 27.3 });
+        hnC.dispatch("mousemove", { clientX: 252 + 13.7, clientY: 220.2 + 27.3 });
+        hnC.dispatch("mouseleave", { clientX: 252 + 13.7, clientY: 220.15 + 27.3 });
+        advanceMs(180);
+        if (!cTip.hidden) tipAwayStopSwitched = false;
+        // (4) 4656: 3px 병렬 보폭 부동소수점 경계(2.999999999999986 >= 3-1e-9) 공백 이탈 시 180ms 숨김!
+        cTip.getBoundingClientRect = origTipRect;
+        ysC.dispatch("mouseenter", { clientX: 111.4 + 13.7, clientY: 210 + 27.3 });
+        ysC.dispatch("mouseleave", { clientX: 114.4 + 13.7, clientY: 210 + 27.3 });
+        advanceMs(180);
+        if (!cTip.hidden) tipAwayStopSwitched = false;
+        // (5) 4668: 인접 지역 경유 중 0.2px 부동소수점 경계(0.19999999999998863) 반대 이탈 시 180ms 숨김!
+        ysC.dispatch("mouseenter", { clientX: 158 + 13.7, clientY: 204.7 + 27.3 });
+        ysC.dispatch("mouseleave", { clientX: 157 + 13.7, clientY: 204.8 + 27.3 });
+        djC.dispatch("mouseenter", { clientX: 156 + 13.7, clientY: 205 + 27.3 });
+        djC.dispatch("mouseleave", { clientX: 156 + 13.7, clientY: 204.8 + 27.3 });
+        advanceMs(180);
+        if (!cTip.hidden) tipAwayContinuousSwitched = false;
         cStage.getBoundingClientRect = origStageRect;
         // 통로 진입 후 인접 지역에서 0.25px 반대 이탈(onStageTipMove·onPathLeave 0.5px 슬랙 회귀 차단!) -> 180ms 전환!
         cTip.getBoundingClientRect = origTipRect;

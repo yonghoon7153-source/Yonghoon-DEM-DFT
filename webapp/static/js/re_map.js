@@ -4286,7 +4286,7 @@
     const tipApproachMetric = (rx, ry) => {
       if (!tipBoxRel) return Infinity;
       const d = distToTipBox(rx, ry);
-      if (d > 0) return 10000 + d;
+      if (d > 1e-9) return 10000 + d;
       const mx = (tipBoxRel.left + tipBoxRel.right) * 0.5;
       const my = (tipBoxRel.top + tipBoxRel.bottom) * 0.5;
       return Math.hypot(rx - mx, ry - my);
@@ -4456,6 +4456,7 @@
         tooltip.style.left = nl.toFixed(2) + "px";
         tooltip.style.top = nt.toFixed(2) + "px";
         tipBoxRel = { left: nl, top: nt, right: nl + tipW, bottom: nt + tipH };
+        if (tipLastPt) tipLastDistToBox = tipApproachMetric(tipLastPt[0], tipLastPt[1]);
       } else {
         showTipForRegion(activeKb, null, tipShownByHover);
       }
@@ -4608,10 +4609,7 @@
             inCorr = isInTooltipCorridor(rx, ry);
             const prevD = tipLastDistToBox;
             const notFarther = !Number.isFinite(prevD) || d0 <= prevD + 1e-6;
-            const stepAway = tipLastPt && Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) >= MIN_STEP_PX
-              ? (d0 > tipApproachMetric(tipLastPt[0], tipLastPt[1]) + 1e-6)
-              : false;
-            towardTip = Boolean(!tipLeaveAway && inCorr && notFarther && !stepAway);
+            towardTip = Boolean(!tipLeaveAway && inCorr && notFarther);
             if (towardTip && (!Number.isFinite(tipLastDistToBox) || d0 < tipLastDistToBox)) {
               tipLastDistToBox = d0;
             }
