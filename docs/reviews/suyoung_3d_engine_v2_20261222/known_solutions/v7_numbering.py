@@ -101,7 +101,7 @@ def main():
     ap.add_argument("--run", nargs="*", default=[], choices=RUNS)
     ap.add_argument("--judge", action="store_true")
     ap.add_argument("--touch", choices=("none", "local_gap"), required=True)
-    ap.add_argument("--wall-touch", choices=("none", "local_gap", "mirror"), required=True)
+    ap.add_argument("--wall-touch", choices=("none", "local_gap"), required=True)
     ap.add_argument("--arch", default="cpu")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--out", default=str(common.HERE / "out"))

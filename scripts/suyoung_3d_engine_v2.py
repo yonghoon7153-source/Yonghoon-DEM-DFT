@@ -19,9 +19,7 @@ One step
        lid    impulse max(0, c m (v_z without the lid impulse - lid speed)), c = covered share of the node's cell
        with wall_touch_rule 'local_gap' a wall holds the surface points at its plane: closing speed <= gap / dt as for a pair, and the
        lid acts with c = 1 on every node it covers at all
-       wall_touch_rule 'mirror' (not in the design, proposed after V3): the wall is the mirror image of the body.  Points near a wall
-       are also carried to the grid mirrored at the wall plane, and body and image meet at a node like two bodies, no closing beyond
-       twice the gap.  The wall then stands at its true height and does not give way (known_solutions/wall_give_1d.py)
+       floor and lid carry no friction, whatever the rule (nor do they in the old program)
      two bodies without a wall and one body at a wall: one sweep is the closed form
   5  grid -> points; surface points move with the grid velocity of their own body
 contact_rule='legacy_pairwise' = the old program's step 4 (walls, pairs one after the other in the order of the colours, walls).
@@ -45,19 +43,49 @@ Energy account (all sums since the start, unit GPa x box volume)
   remainder = losses in the transfer between points and grid, time stepping of the stress work, rounding.  It should grow; when it
   falls, energy was made.
 
+Read-outs of every frame of a run (run_bed), next to loads and energies
+  porosity          1 - (grain volume before pressing) / (volume between floor and lid): the old lid program's number, its switches use it
+  solid_fraction    (grain volume as pressed: sum of point volume x det F) / (the same volume): the registered quantity.  1 - porosity is
+                    larger than it by the elastic compression of the grains, about pressure / bulk modulus
+  beyond_floor_pct, beyond_lid_pct   solid volume behind the plane of the floor / the lid, in % of the volume of each material: a wall holds
+                    the grid nodes, material less than a cell inside can still be pushed through
+  share_inside      share of each material in the vertical load inside the bed, not at a wall: sum of -tau_zz x point volume over the points
+                    between 1/4 and 3/4 of the lid height (tau = Kirchhoff stress: Cauchy stress x volume as pressed).  p_inside_gpa = the sum
+                    itself / volume of that slice, to be compared with the lid pressure
+  shares of a load (am_share_lid, am_share_inside, am_share_floor) are null while there is none (below 1e-4 GPa)
+
+Runs of beds (run_bed and the command line)
+  <name>.json                       receipt: every part of the run with its program text (sha256), settings, first and last step
+  <name>.partN.frames.jsonl         one line per frame, written as the run goes on; read_frames(receipt) joins the parts
+  <name>.partN.state_end_<phase>.npz, .state_step_<n>.npz (the last two), .state_stopped_step_<n>.npz    whole states: --resume goes on from any of
+                                    them, also into the next phase.  .state_failed_step_<n>.npz is only for looking at
+  A run never touches the files of an earlier one: a used name is refused, a resume writes the next part.  Another target, speed, hold,
+  damping, material, rule or program text than in the state is refused unless a reason is given (--allow-change); both values then stand
+  in the receipt.  Colours and lists may grow.
+  Exit code: 0 done as asked, 2 refused (nothing computed, nothing written), 3 a step limit was used up before the target or before the
+  lid was free, 4 colours or lists too small, 5 other technical stop, 128 + n ended by signal n.  After 3, 4 and signals the state is saved.
+
 Places are float64.  In float32 (old program) one step of a point is only about 25 times the smallest change a coordinate can make
 at 14 cells and lid Mach 0.0025: slow points move in wrong amounts and points slower than 2 % of the lid do not move at all.
 
 Not run on a GPU here (arch 'cuda' is untested).
 """
 import argparse
-from dataclasses import dataclass, field, replace
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, field, replace
 import hashlib
 import json
+import linecache
 import math
+import os
 from pathlib import Path
+import re
+import signal
 import sys
+import threading
 import time
+import uuid
+import zipfile
 
 import numpy as np
 import taichi as ti
@@ -70,8 +98,22 @@ import suyoung_3d_am_benchmark as old  # noqa: E402  (locked; bed packing, densi
 import suyoung_3d_stage4_dev as s3d  # noqa: E402
 
 LABEL = "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2"
+
+
+def _text_as_loaded(file):
+    """sha256 of a program file, and its text kept: Taichi reads the text of a kernel only when the kernel is first used.  Without this a
+    file changed during a run would be compiled in part, and a receipt written at the end would name a program that did not run."""
+    raw = Path(file).read_bytes()
+    linecache.cache[str(file)] = (len(raw), None, raw.decode().splitlines(True), str(file))
+    return hashlib.sha256(raw).hexdigest()
+
+
+CODE_SHA256, OLD_PROGRAM_SHA256 = _text_as_loaded(__file__), hashlib.sha256(Path(old.__file__).read_bytes()).hexdigest()
+STATE_FORMAT = 2
+NO_LOAD_GPA = 1e-4              # the old program's "lid is free"; a share of so little says nothing
 CONTACT_RULES = ("simultaneous", "legacy_pairwise")
-TOUCH_RULES, WALL_RULES = ("none", "local_gap"), ("none", "local_gap", "mirror")
+TOUCH_RULES = ("none", "local_gap")
+WALLS = "floor and lid carry no friction (every rule, also in the old program)"
 REACH_CELLS = 4                 # painting: see above
 EDGE_LEAD, TIP_LEAD = 0.235, 0.35   # touch rule: a node closes 0.235 cell x slope + 0.35 cell^2 x curvature of the gap early, see _gap_slope
 NO_CONTACT = 1e30               # allowed closing speed of a pair that is not to be treated
@@ -80,6 +122,17 @@ EMPTY = 1e9
 
 class EngineStop(RuntimeError):
     """Technical stop: fixed code first.  Whatever was computed up to here is not a result."""
+    exit_code, whole = 5, False                       # whole: the state is that after a complete step, a run can go on from it
+
+
+class NoRoom(EngineStop):
+    """Colours or lists are too small.  Found before the points are touched: go on from the state with more."""
+    exit_code, whole = 4, True
+
+
+class Refused(EngineStop):
+    """Not started: nothing was computed, nothing was written."""
+    exit_code = 2
 
 
 # ---------------------------------------------------------------------------
@@ -95,12 +148,12 @@ class Material:
     rho: float                  # density / SE density
 
 
-def material_se():
-    return Material("SE", 22.06, 0.36, 0.30, 1.0)
+def material_se(e_gpa=22.06, nu=0.36, sigma_y_gpa=0.30):
+    return Material("SE", float(e_gpa), float(nu), float(sigma_y_gpa), 1.0)
 
 
-def material_am(dens_gen="lab20261014"):
-    return Material("AM", 140.0, 0.25, 10.0, float(old._resolve_benchmark_densities(dens_gen)[2]))
+def material_am(dens_gen="lab20261014", e_gpa=140.0, nu=0.25, sigma_y_gpa=10.0):
+    return Material("AM", float(e_gpa), float(nu), float(sigma_y_gpa), float(old._resolve_benchmark_densities(dens_gen)[2]))
 
 
 def wave_speeds(mat):
@@ -170,11 +223,19 @@ class Bed:
     def solid_volume(self):
         return float(np.sum(self.body_pvol[self.body]))
 
-    def fingerprint(self):
+    def bodies_of(self, name):
+        """Numbers of the bodies made of the material with this name."""
+        return np.flatnonzero(np.isin(self.body_material, [i for i, m in enumerate(self.materials) if m.name == name]))
+
+    def cells_per_se(self):
+        return self.nx / self.lx_um * self.info.get("d_se_um", 1.0)
+
+    def fingerprint(self, materials=True):
+        """materials=False: grains, points and grid alone, without the material and friction numbers."""
         h = hashlib.sha256()
-        for a in (self.x, self.body, self.body_material, self.body_pvol, self.mx, self.friction):
+        for a in (self.x, self.body, self.body_material, self.body_pvol, self.mx) + ((self.friction,) if materials else ()):
             h.update(np.ascontiguousarray(a).tobytes())
-        h.update(repr((self.nx, self.ny, self.nz, self.k_floor, self.z_lid0, self.materials)).encode())
+        h.update(repr((self.nx, self.ny, self.nz, self.k_floor, self.z_lid0) + ((self.materials,) if materials else ())).encode())
         return h.hexdigest()
 
 
@@ -256,8 +317,17 @@ def bed_from_bodies(bodies, *, materials, friction, box_um, cells_per_um, lid_um
 
 
 def bed_from_packing(cells_per_d_se=8, seed=101, lx_um=20.0, ly_um=20.0, lz_um=18.0, d_am_um=6.0, d_se_um=1.0, am_wt_frac=0.80, n_am_target=16,
-                     dens_gen="lab20261014", mu_am_am=0.25, mu_am_se=0.25, mu_se_se=0.0, old_colours=False, surface_spacing_cells=0.7):
-    """The old program's bed, point for point (material 0 = AM first, then 1 = SE; SE body numbers follow the AM ones)."""
+                     dens_gen="lab20261014", mu_am_am=0.25, mu_am_se=0.25, mu_se_se=0.0, old_colours=False, surface_spacing_cells=0.7, materials=None,
+                     se_solid_fraction=None):
+    """The old program's bed, point for point (material 0 = AM first, then 1 = SE; SE body numbers follow the AM ones).
+    materials: (AM, SE), default the registered ones.  n_am_target=0: SE alone, packed by the old pure-SE function (loose lattice with
+    jitter) aiming at se_solid_fraction; the solid fraction it reaches is smaller in small boxes and stands in info."""
+    materials = tuple(materials) if materials is not None else (material_am(dens_gen), material_se())
+    friction = np.array([[mu_am_am, mu_am_se], [mu_am_se, mu_se_se]])
+    if (n_am_target == 0) != (se_solid_fraction is not None):
+        raise ValueError("se_solid_fraction (aim of the loose packing) goes with a bed without AM, and only with it")
+    if n_am_target == 0:
+        return _bed_of_se(cells_per_d_se, seed, (float(lx_um), float(ly_um), float(lz_um)), d_se_um, se_solid_fraction, materials, friction, dens_gen, surface_spacing_cells)
     st = old.prepare_shifted_3way_initial_state(am_model="full_mpm", lx_um=lx_um, ly_um=ly_um, lz_um=lz_um, d_am_um=d_am_um, d_se_um=d_se_um,
                                                 am_wt_frac=am_wt_frac, n_am_target=n_am_target, cells_per_d_se=cells_per_d_se, seed=seed, dens_gen=dens_gen)
     n_am, n_se, dx = st["n_am"], st["n_se"], st["dx"]
@@ -273,13 +343,37 @@ def bed_from_packing(cells_per_d_se=8, seed=101, lx_um=20.0, ly_um=20.0, lz_um=1
     if old_colours:
         colours = np.empty(n_am + n_se, dtype=np.int32)
         colours[body] = st["fids_all"]
-    return Bed(float(lx_um), float(ly_um), st["nx"], st["ny"], st["nz"], int(st["z_floor_base_cells"]), float(st["z_lid_init"]), (material_am(dens_gen), material_se()),
-               np.array([[mu_am_am, mu_am_se], [mu_am_se, mu_se_se]]), st["pts_all"], np.zeros((n, 3), np.float32), np.zeros((n, 3, 3), np.float32), body,
+    return Bed(float(lx_um), float(ly_um), st["nx"], st["ny"], st["nz"], int(st["z_floor_base_cells"]), float(st["z_lid_init"]), materials,
+               friction, st["pts_all"], np.zeros((n, 3), np.float32), np.zeros((n, 3, 3), np.float32), body,
                np.array([0] * n_am + [1] * n_se, dtype=np.int32), np.array([st["pvol_am"]] * n_am + [st["pvol_se"]] * n_se), np.zeros((n_am + n_se, 3)), 1.0 / radius,
                mx, np.repeat(np.arange(n_am + n_se, dtype=np.int32), [len(s[0]) for s in surf]), np.concatenate([s[1] for s in surf]),
                colours=colours, n_colours=(st["k_am"], st["k_se"]) if old_colours else None,
                info=dict(kind="packing", n_am=n_am, n_se=n_se, seed=int(seed), cells_per_d_se=int(cells_per_d_se), d_se_um=float(d_se_um), dens_gen=dens_gen,
                          pack_sha256=st["pack"]["pack_sha256"], porosity_start=float(st["por0"])))
+
+
+def _bed_of_se(cells, seed, box_um, d_se_um, solid_fraction, materials, friction, dens_gen, spacing):
+    """SE alone: grains from the old pure-SE packing, points of a grain, floor height and lid start as in the composite bed."""
+    if float(d_se_um) != 1.0:
+        raise ValueError("the old functions know SE grains of 1 um only")
+    lx, ly, lz = box_um
+    pack = s3d.generate_loose_3d_sphere_packing(lx, ly, lz, d_se_um=1.0, target_phi=float(solid_fraction), seed=int(seed))
+    pts, pvol, _, per_grain = s3d.seed_3d_spheres_points(pack["centers_um"], pack["radii_um"], lx, ly, lz, cells)
+    nx, ny, n, k_floor = int(round(lx * cells)), int(round(ly * cells)), pack["n_spheres"], max(2, int(round(0.5 * cells)))
+    dx, x = 1.0 / nx, pts.astype(np.float64)
+    x[:, 2] += k_floor * dx
+    x = x.astype(np.float32)
+    z_lid0, body = float(x[:, 2].max()) + 0.5 * dx, np.repeat(np.arange(n, dtype=np.int32), per_grain)
+    surf = [_surface_of_sphere(c / lx + np.array([0.0, 0.0, k_floor * dx]), 0.5 / lx, spacing * dx) for c in pack["centers_um"]]
+    mx, marea = np.vstack([s[0] for s in surf]), np.concatenate([s[1] for s in surf])
+    mx[:, 0] %= 1.0
+    mx[:, 1] %= ny * dx
+    bed = Bed(lx, ly, nx, ny, max(int(round(lz * cells)) + 12, int(math.ceil((z_lid0 + 5.0 * dx) / dx)) + 4), k_floor, z_lid0, materials, friction, x, np.zeros((len(x), 3), np.float32),
+              np.zeros((len(x), 3, 3), np.float32), body, np.ones(n, dtype=np.int32), np.full(n, float(pvol)), np.zeros((n, 3)), np.full(n, lx / 0.5), mx,
+              np.repeat(np.arange(n, dtype=np.int32), [len(s[0]) for s in surf]), marea)
+    bed.info = dict(kind="packing_se", n_am=0, n_se=n, seed=int(seed), cells_per_d_se=int(cells), d_se_um=1.0, dens_gen=dens_gen, pack_sha256=pack["pack_sha256"],
+                    se_solid_fraction_asked=float(solid_fraction), se_solid_fraction_reached=float(pack["phi0"]), porosity_start=1.0 - bed.solid_volume() / (bed.area * (z_lid0 - bed.z_floor)))
+    return bed
 
 
 def renumber(bed, seed):
@@ -306,23 +400,37 @@ def shake(bed, seed):
 # 2. Painting on the host
 # ---------------------------------------------------------------------------
 
-def paint(near, n_colours):
-    """Colours 0 .. n_colours-1 so that near bodies differ (most hemmed-in body first).  Raises when they do not suffice."""
+def paint(near, n_colours=None):
+    """Colours 0, 1, .. so that near bodies differ (most hemmed-in body first, lowest free colour).  Raises when n_colours do not suffice;
+    the colours themselves do not depend on that number."""
     n = len(near)
     nbr = [np.flatnonzero(row) for row in near]
     degree = np.array([len(q) for q in nbr], dtype=np.int64)
-    taken = np.zeros((n, n_colours + 1), dtype=bool)
+    taken = np.zeros((n, int(degree.max(initial=0)) + 2), dtype=bool)
     hemmed, col = np.zeros(n, dtype=np.int64), np.full(n, -1, dtype=np.int32)
     for _ in range(n):
         i = int(np.argmax(np.where(col < 0, hemmed * (n + 1) + degree, -1)))
         c = int(np.argmin(taken[i]))
-        if c >= n_colours:
-            raise EngineStop(f"COLOURS_NOT_ENOUGH: more than {n_colours} needed")
         col[i] = c
         new = nbr[i][~taken[nbr[i], c]]
         taken[new, c] = True
         hemmed[new] += 1
+    if n_colours is not None and n and col.max() >= n_colours:
+        raise NoRoom(f"COLOURS_NOT_ENOUGH: {col.max() + 1} needed, {n_colours} there")
     return col
+
+
+def default_colours(bed):
+    """Velocity fields per material with room to spare, never more than bodies.  Counted in registered beds brought to a height of 9.2 um: AM up to 5,
+    SE up to 13 at 8 cells per SE; 4 and 8 at 12 and 14 cells (the reach of a painting is a number of cells, so finer cells need fewer)."""
+    am, se = _room_for_colours(bed.cells_per_se())
+    count = np.bincount(bed.body_material, minlength=len(bed.materials))
+    return tuple(int(min(n, am if m.name == "AM" else se)) for m, n in zip(bed.materials, count))
+
+
+def _room_for_colours(cells):
+    """(AM, SE) at so many cells per SE.  One field costs 0.11 GB at 8 cells of the registered bed, 0.58 GB at 14: there a card of 24 GB sets the end."""
+    return (8, 24) if cells < 8 else (8, 18) if cells < 12 else (6, 11)
 
 
 # ---------------------------------------------------------------------------
@@ -352,9 +460,9 @@ class NodeSystem:
     float32 rounding of those would keep its speed from settling to 1e-6.
     """
 
-    def __init__(self, cap_nodes, cap_bodies, cap_pairs, max_sweeps=200, tol=1e-6, book_stops=False, mirror=False):
+    def __init__(self, cap_nodes, cap_bodies, cap_pairs, max_sweeps=200, tol=1e-6, book_stops=False):
         self.cap = (int(cap_nodes), int(cap_bodies), int(cap_pairs))
-        self.book_stops, self.mirror = book_stops, mirror
+        self.book_stops = book_stops
         self.max_sweeps, self.tol, self.serial = int(max_sweeps), float(tol), _one_thread()
         nq, nb, np_ = self.cap
         f32, f64, i32 = ti.f32, ti.f64, ti.i32
@@ -365,7 +473,6 @@ class NodeSystem:
         self.b_m, self.b_v, self.b_old = ti.field(f32, nb), ti.Vector.field(3, f64, nb), ti.Vector.field(3, f32, nb if book_stops else 1)
         self.b_floor, self.b_lid = ti.field(f64, nb), ti.field(f64, nb)           # wall impulses (>= 0)
         self.b_gfloor, self.b_glid = ti.field(f32, nb), ti.field(f32, nb)         # allowed speeds towards floor / lid
-        self.b_mi, self.b_vi = (ti.field(k, nb if mirror else 1) for k in (f32, f64))       # mirror wall: mass and vertical speed of the image
         self.p_n, self.p_allow, self.p_mu = ti.Vector.field(3, f32, np_), ti.field(f32, np_), ti.field(f32, np_)
         self.p_lam, self.p_tau = ti.field(f64, np_), ti.Vector.field(3, f64, np_)
         # sums over the nodes of one solve
@@ -402,28 +509,13 @@ class NodeSystem:
     def wall_update(self, b, floor, share, v_lid):
         m = ti.cast(self.b_m[b], ti.f64)
         out = ti.cast(0.0, ti.f64)
-        if ti.static(self.mirror):
-            if self.b_mi[b] > 0.0:
-                up, mi = 1.0 if floor == 1 else -1.0, ti.cast(self.b_mi[b], ti.f64)
-                before, allow = self.b_lid[b], self.b_glid[b]
-                if floor == 1:
-                    before, allow = self.b_floor[b], self.b_gfloor[b]
-                close = up * (self.b_vi[b] - self.b_v[b][2]) - 2.0 * ti.cast(allow, ti.f64)
-                j = ti.max(ti.cast(0.0, ti.f64), before + close / (1.0 / m + 1.0 / mi))
-                self.b_v[b][2] += up * (j - before) / m
-                self.b_vi[b] -= up * (j - before) / mi
-                if floor == 1:
-                    self.b_floor[b] = j
-                else:
-                    self.b_lid[b] = j
-                out = ti.abs(j - before) * ti.max(1.0 / m, 1.0 / mi)
-        elif floor == 1:
+        if floor == 1:
             j = ti.max(ti.cast(0.0, ti.f64), self.b_floor[b] - m * (self.b_v[b][2] + ti.cast(self.b_gfloor[b], ti.f64)))
             dv = (j - self.b_floor[b]) / m
             self.b_floor[b] = j
             self.b_v[b][2] += dv
             out = ti.abs(dv)
-        if not ti.static(self.mirror) and share > 0.0:
+        if share > 0.0:
             free = self.b_v[b][2] + self.b_lid[b] / m                              # speed without the lid impulse
             j = ti.max(ti.cast(0.0, ti.f64), share * m * (free - v_lid - ti.cast(self.b_glid[b], ti.f64)))
             dv = (self.b_lid[b] - j) / m
@@ -547,17 +639,17 @@ class NodeSystem:
 class Engine:
     def __init__(self, bed, contact_rule="simultaneous", touch_rule="none", wall_touch_rule="none", n_colours=None, cfl=0.20, dt=None, damping=0.0,
                  max_sweeps=200, tol=1e-6, list_fraction=1.0, book_stops=False):
-        """n_colours: velocity fields per material (default: one per body, at most 12).  damping: v / (1 + damping) every step.
+        """n_colours: velocity fields per material (default: one per body, at most 12).  damping: v / (1 + damping) every step (the attribute may
+        be changed between two calls of run, as the lid program does from phase to phase).
         list_fraction: room for nodes with contact / nodes under the starting lid.  book_stops: d_stop in the energy account
         (one more pass over the points each step)."""
-        if contact_rule not in CONTACT_RULES or touch_rule not in TOUCH_RULES or wall_touch_rule not in WALL_RULES:
+        if contact_rule not in CONTACT_RULES or touch_rule not in TOUCH_RULES or wall_touch_rule not in TOUCH_RULES:
             raise ValueError("unknown contact or touch rule")
         self.legacy = self.old_mapping = contact_rule == "legacy_pairwise"
         if self.legacy and (touch_rule != "none" or wall_touch_rule != "none"):
             raise ValueError("the old rule has no touch rule")
         self.bed, self.contact_rule, self.touch_rule, self.wall_touch_rule = bed, contact_rule, touch_rule, wall_touch_rule
-        self.gap_pairs, self.gap_walls, self.mirror = touch_rule == "local_gap", wall_touch_rule != "none", wall_touch_rule == "mirror"
-        self.wider = 1.0 if self.mirror else 0.0                                  # the mirror wall acts one layer of nodes further in
+        self.gap_pairs, self.gap_walls = touch_rule == "local_gap", wall_touch_rule == "local_gap"
         self.book_stops, self.max_sweeps, self.tol = bool(book_stops) and not self.legacy, int(max_sweeps), float(tol)
         self.nx, self.ny, self.nz, self.k_floor = bed.nx, bed.ny, bed.nz, bed.k_floor
         self.dx, self.inv_dx, self.ly = bed.dx, float(bed.nx), bed.area
@@ -572,7 +664,8 @@ class Engine:
         self.K = int(self.first_colour[-1])
         self.own_colour = all(k >= u for k, u in zip(self.n_colours, used))       # every body its own field: nothing to paint
         self.travel_limit_cells = 0.5
-        self.damping, self.has_accel, self.serial = float(damping), bool(np.any(bed.body_accel)), _one_thread()
+        self.damping = self.damping_given = float(damping)
+        self.has_accel, self.serial, self.n_mat, self.list_fraction = bool(np.any(bed.body_accel)), _one_thread(), nm, float(list_fraction)
         self.dt = float(dt) if dt is not None else float(min(s3d.compute_cfl_dt_3d(m.e_gpa, m.nu, self.dx, rho=m.rho, cfl=cfl)["dt"] for m, u in zip(bed.materials, used) if u))
 
         mats = [bed.materials[m] for m in bed.body_material]
@@ -606,14 +699,13 @@ class Engine:
         self.f_lid, self.f_floor, self.f_sweeps, self.f_iterated = (ti.field(f64, ()) for _ in range(4))
         self.f_lid_min, self.f_lid_max, self.f_worst, self.f_unsolved = (ti.field(f64, ()) for _ in range(4))
         self.body_lid, self.body_floor = ti.field(f64, self.n_bodies), ti.field(f64, self.n_bodies)
+        self.m_behind, self.m_pressed, self.m_load = ti.field(f64, (nm, 2)), ti.field(f64, nm), ti.field(f64, nm)     # readings per material
         if self.legacy:
             self.ns_lid, self.ns_floor = ti.field(f64, ()), ti.field(f64, ())
         else:
             self.node_q = ti.field(i32, grid)
             room = int(math.ceil(self.nx * self.ny * (math.ceil(bed.z_lid0 * self.inv_dx) + 3) * float(list_fraction)))
-            self.ns = NodeSystem(room, int(room * min(self.K, 2.5)), int(room * min(max(1, self.K * (self.K - 1) // 2), 2)), max_sweeps, tol, self.book_stops, self.mirror)
-            if self.mirror:                                                       # images at floor (0) and lid (1), three layers of nodes each
-                self.im_m, self.im_p = (ti.field(f32, (2, self.K, self.nx, self.ny, 3)) for _ in range(2))
+            self.ns = NodeSystem(room, int(room * min(self.K, 2.5)), int(room * min(max(1, self.K * (self.K - 1) // 2), 2)), max_sweeps, tol, self.book_stops)
             if self.gap_pairs:
                 self.p_sa, self.p_wa, self.p_sb, self.p_wb, self.p_gap, self.p_lead = (ti.field(f32, self.ns.cap[2]) for _ in range(6))
             if self.gap_walls:
@@ -639,7 +731,7 @@ class Engine:
         self.z_lid, self.steps, self.travel, self.recolourings = float(bed.z_lid0), 0, 0.0, 0
         for k in self._SUMS:
             getattr(self, k)[None] = 0.0
-        self.n_out[None], self.n_lost[None] = 0, 0
+        self.n_out[None], self.n_lost[None], self.tight = 0, 0, True               # tight: look at the room for the lists before the next step
         self._bounds()
         self._frame_zero()
         colour = np.empty(self.n_bodies, dtype=np.int32)
@@ -747,46 +839,20 @@ class Engine:
             else:
                 self.grid_v[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
 
-    def _lid_layer(self, lid_cells):
-        """Lowest of the three layers of nodes that a body and its image at the lid can share."""
-        return int(math.floor(lid_cells - 1.5)) + 1
-
     @ti.kernel
-    def _images(self, lid_cells: ti.f64, lid_layer: ti.i32, v_lid: ti.f32):
-        """Mirror wall: mass and vertical momentum that the mirror images of the points near floor and lid give to the nodes there."""
+    def _masses(self, k_hi: ti.i32):
+        """Grid masses alone: enough for the length of the lists, and the points stay as they are."""
         ti.loop_config(serialize=self.serial)
-        for s, f, i, j, l in ti.ndrange(2, self.K, self.nx, self.ny, 3):
-            self.im_m[s, f, i, j, l], self.im_p[s, f, i, j, l] = 0.0, 0.0
+        for f, i, j, k in ti.ndrange(self.K, self.nx, self.ny, k_hi):
+            self.grid_m[f, i, j, k] = 0.0
         ti.loop_config(serialize=self.serial)
         for p in range(self.n_pts):
-            z = ti.cast(self.x[p][2] * self.inv_dx, ti.f64)
-            if z < self.k_floor + 2.5 or z > lid_cells - 2.5:
-                b = self.body[p]
-                U, sig, V = ti.svd(ti.Matrix.identity(ti.f32, 3) + self.F[p])
-                eps = ti.Vector([ti.log(sig[0, 0]), ti.log(sig[1, 1]), ti.log(sig[2, 2])])
-                pr = self.b_lam[b] * (eps[0] + eps[1] + eps[2])
-                S = ti.Matrix([[2.0 * self.b_mu[b] * eps[0] + pr, 0.0, 0.0], [0.0, 2.0 * self.b_mu[b] * eps[1] + pr, 0.0], [0.0, 0.0, 2.0 * self.b_mu[b] * eps[2] + pr]])
-                A = -self.dt * self.b_vol[b] * 4.0 * self.inv_dx * self.inv_dx * (U @ S @ U.transpose()) + self.b_mass[b] * self.C[p]
-                vz = self.v[p][2] + self.dt * self.b_acc[b][2]
-                base, fx, w = self._stencil(self.x[p] * self.inv_dx)
-                for s in range(2):
-                    plane, first, v_wall = ti.cast(self.k_floor, ti.f64), self.k_floor - 1, ti.cast(0.0, ti.f32)
-                    if s == 1:
-                        plane, first, v_wall = lid_cells, lid_layer, v_lid
-                    if ti.abs(z - plane) < 2.5:
-                        for l in range(3):
-                            d = ti.cast(first + l - (2.0 * plane - z), ti.f32)                   # node - image, cells
-                            wz = 0.0
-                            if ti.abs(d) < 0.5:
-                                wz = 0.75 - d * d
-                            elif ti.abs(d) < 1.5:
-                                wz = 0.5 * (1.5 - ti.abs(d)) ** 2
-                            if wz > 0.0:
-                                for o in range(9):
-                                    n, wt = self._node(base, o // 3, o % 3, 0), w[o // 3, 0] * w[o % 3, 1] * wz
-                                    side = A[2, 0] * (o // 3 - fx[0]) + A[2, 1] * (o % 3 - fx[1])
-                                    self.im_m[s, self.b_colour[b], n[0], n[1], l] += wt * self.b_mass[b]
-                                    self.im_p[s, self.b_colour[b], n[0], n[1], l] += wt * (self.b_mass[b] * (2.0 * v_wall - vz) + (A[2, 2] * d - side) * self.dx)
+            base, fx, w = self._stencil(self.x[p] * self.inv_dx)
+            b = self.body[p]
+            for o in range(27):
+                i, j, k = o // 9, (o // 3) % 3, o % 3
+                n = self._node(base, i, j, k)
+                self.grid_m[self.b_colour[b], n[0], n[1], n[2]] += w[i, 0] * w[j, 1] * w[k, 2] * self.b_mass[b]
 
     # --- step 2: nodes with something to solve -----------------------------------------------------------------------------
     @ti.func
@@ -802,8 +868,8 @@ class Engine:
         return s
 
     @ti.kernel
-    def _find_nodes(self, lid_cells: ti.f64, k_hi: ti.i32, lid_layer: ti.i32) -> ti.i32:
-        """Returns 1 when the lists are too short (then nothing may be read from them)."""
+    def _find_nodes(self, lid_cells: ti.f64, k_hi: ti.i32) -> ti.i32:
+        """Returns 1 when the lists are too short (then nothing may be read from them), 2 when more than 0.8 of one of them is in use."""
         self.ns.n_q[None], self.ns.n_b[None], self.ns.n_p[None] = 0, 0, 0
         self.c_one[None], self.c_two[None], self.c_more[None], self.n_weak[None], self.n_unmarked[None] = 0, 0, 0, 0, 0
         ti.loop_config(serialize=self.serial)
@@ -824,9 +890,6 @@ class Engine:
                 self.c_more[None] += 1
             share = ti.cast(ti.min(ti.max(k + 0.5 - lid_cells, 0.0), 1.0), ti.f32)
             floor = 1 if k <= self.k_floor else 0
-            if ti.static(self.mirror):
-                floor = 1 if k >= self.k_floor - 1 and k <= self.k_floor + 1 else 0
-                share = 1.0 if floor == 0 and k >= lid_layer and k <= lid_layer + 2 else 0.0
             if nc >= 2 or (nb >= 1 and (floor == 1 or share > 0.0)):
                 npr = nb * (nb - 1) // 2
                 q = ti.atomic_add(self.ns.n_q[None], 1)
@@ -851,15 +914,6 @@ class Engine:
                         if ti.static(self.book_stops):
                             self.ns.b_old[b] = ti.Vector([0.0, 0.0, 0.0])
                         self.ns.b_floor[b], self.ns.b_lid[b], self.ns.b_gfloor[b], self.ns.b_glid[b] = 0.0, 0.0, 0.0, 0.0
-                        if ti.static(self.mirror):
-                            self.ns.b_mi[b] = 0.0
-                            s, l = 1, k - lid_layer
-                            if floor == 1:
-                                s, l = 0, k - self.k_floor + 1
-                            if l >= 0 and l <= 2:
-                                if self.im_m[s, f, i, j, l] > self.cut_grid:
-                                    self.ns.b_mi[b] = self.im_m[s, f, i, j, l]
-                                    self.ns.b_vi[b] = ti.cast(self.im_p[s, f, i, j, l], ti.f64) / ti.cast(self.im_m[s, f, i, j, l], ti.f64)
                         if ti.static(self.gap_walls):
                             down = 1.0 if floor == 1 else -1.0                      # into the wall
                             self.w_sum[b], self.w_w[b] = 0.0, 0.0
@@ -887,6 +941,8 @@ class Engine:
         full = 0
         if self.ns.n_q[None] > self.ns.cap[0] or self.ns.n_b[None] > self.ns.cap[1] or self.ns.n_p[None] > self.ns.cap[2]:
             full = 1
+        elif 5 * self.ns.n_q[None] > 4 * self.ns.cap[0] or 5 * self.ns.n_b[None] > 4 * self.ns.cap[1] or 5 * self.ns.n_p[None] > 4 * self.ns.cap[2]:
+            full = 2
         return full
 
     @ti.kernel
@@ -976,7 +1032,7 @@ class Engine:
         ti.loop_config(serialize=self.serial)
         for p in range(self.n_pts):
             z = self.x[p][2] * self.inv_dx
-            if z < self.k_floor + 1.6 + self.wider or z > lid_cells - 2.1 - self.wider:
+            if z < self.k_floor + 1.6 or z > lid_cells - 2.1:
                 base = ti.cast(ti.floor(self.x[p] * self.inv_dx - 0.5), ti.i32)
                 b = self.body[p]
                 for o in range(27):
@@ -1225,11 +1281,14 @@ class Engine:
         self._near_bodies(k_hi)
         near = self.near.to_numpy() > 0
         near |= near.T
-        colour = np.empty(self.n_bodies, dtype=np.int32)
-        for m, k in enumerate(self.n_colours):
+        colour, need = np.empty(self.n_bodies, dtype=np.int32), [0] * self.n_mat
+        for m in range(self.n_mat):
             ids = np.flatnonzero(self.bed.body_material == m)
             if len(ids):
-                colour[ids] = self.first_colour[m] + paint(near[np.ix_(ids, ids)], k)
+                c = paint(near[np.ix_(ids, ids)])
+                colour[ids], need[m] = self.first_colour[m] + c, int(c.max()) + 1
+        if any(q > k for q, k in zip(need, self.n_colours)):
+            raise NoRoom("COLOURS_NOT_ENOUGH: needed now " + ", ".join(f"{m.name} {q}" for m, q in zip(self.bed.materials, need)) + f"; there {', '.join(map(str, self.n_colours))}")
         self.b_colour.from_numpy(colour)
         self.travel = 0.0
         self.recolourings += 1
@@ -1260,10 +1319,15 @@ class Engine:
 
     # --- running -----------------------------------------------------------------------------------------------------------
     def substep(self, lid_v):
-        """One step with the lid already at self.z_lid, moving with lid_v (> 0 up)."""
+        """One step with the lid already at self.z_lid, moving with lid_v (> 0 up).  Room for colours and lists is looked at before the points are
+        touched (step 1 already changes their strain): after such a stop the state is still that of the last whole step."""
         if self.travel > self.travel_limit_cells and not self.own_colour and not self.legacy:
             self.recolour()
         k_hi, lid = self._k_hi(), self.z_lid * self.inv_dx
+        if self.tight and not self.legacy:
+            self._masses(k_hi)
+            if self._find_nodes(lid, k_hi) == 1:
+                self._list_stop(whole=True)
         self._p2g(k_hi)
         self._grid_speeds(k_hi, self.damping)
         if self.legacy:
@@ -1273,11 +1337,10 @@ class Engine:
             self._old_walls(self.z_lid, lid_v, k_hi)
             self._old_book(lid_v)
         else:
-            layer = self._lid_layer(lid)
-            if self.mirror:
-                self._images(lid, layer, lid_v)
-            if self._find_nodes(lid, k_hi, layer):
-                raise EngineStop(f"LIST_FULL: nodes, bodies, pairs needed {self._list_need()}, room {self.ns.cap}")
+            use = self._find_nodes(lid, k_hi)
+            if use == 1:
+                self._list_stop(whole=False)                                       # more than a fifth of the room taken in one step
+            self.tight = use == 2
             if self.gap_pairs or self.gap_walls:
                 self._surface_sums()
                 self._allowances(lid)
@@ -1291,13 +1354,28 @@ class Engine:
         self.travel += math.sqrt(float(self.vmax2[None])) * self.dt * self.inv_dx
         self.steps += 1
 
-    def run(self, n, lid_v, move=None):
-        """n steps with lid speed lid_v (> 0 up).  move(z, v) -> next lid height; default z + v dt."""
+    def _list_stop(self, whole):
+        need, room = self._list_need(), self.ns.cap
+        more = math.ceil(100.0 * self.list_fraction * max(a / b for a, b in zip(need, room))) / 100.0
+        stop = NoRoom(f"LIST_FULL: nodes, bodies, pairs needed now {need}, room {room}: list_fraction {more:.2f} at least, it was {self.list_fraction:g}")
+        stop.whole = whole
+        raise stop
+
+    def run(self, n, lid_v, move=None, halt=()):
+        """n steps with lid speed lid_v (> 0 up).  move(z, v) -> next lid height; default z + v dt.  halt: a list; once there is something in
+        it (a signal came) the run ends before the next step."""
         for _ in range(int(n)):
-            z = self.z_lid + lid_v * self.dt if move is None else move(self.z_lid, lid_v)
-            v = lid_v if z == self.z_lid + lid_v * self.dt else (z - self.z_lid) / self.dt
+            if halt:
+                return
+            before = self.z_lid
+            z = before + lid_v * self.dt if move is None else move(before, lid_v)
+            v = lid_v if z == before + lid_v * self.dt else (z - before) / self.dt
             self.z_lid = z
-            self.substep(v)
+            try:
+                self.substep(v)
+            except EngineStop:
+                self.z_lid = before                                                # this step did not take place
+                raise
             self.frame_steps += 1
 
     @ti.kernel
@@ -1355,15 +1433,53 @@ class Engine:
         self._frame_zero()
         return out
 
+    @ti.kernel
+    def _read_points(self, z_floor: ti.f64, z_lid: ti.f64):
+        ti.loop_config(serialize=self.serial)
+        for m in range(self.n_mat):
+            self.m_behind[m, 0], self.m_behind[m, 1], self.m_pressed[m], self.m_load[m] = 0.0, 0.0, 0.0, 0.0
+        ti.loop_config(serialize=self.serial)
+        for p in range(self.n_pts):
+            b = self.body[p]
+            m, vol, z = self.colour_mat[self.b_colour[b]], ti.cast(self.b_vol[b], ti.f64), ti.cast(self.x[p][2], ti.f64)
+            one = 1.0
+            if ti.static(self.old_mapping):
+                one = 0.0
+            Fd = ti.cast(self.F[p], ti.f64) + one * ti.Matrix.identity(ti.f64, 3)
+            self.m_pressed[m] += vol * Fd.determinant()
+            if z < z_floor:
+                self.m_behind[m, 0] += vol
+            if z > z_lid:
+                self.m_behind[m, 1] += vol
+            if ti.abs(z - 0.5 * (z_floor + z_lid)) <= 0.25 * (z_lid - z_floor):
+                U, sig, V = ti.svd(ti.cast(Fd, ti.f32))
+                eps = ti.Vector([ti.log(ti.min(ti.max(sig[0, 0], 1e-3), 1e3)), ti.log(ti.min(ti.max(sig[1, 1], 1e-3), 1e3)), ti.log(ti.min(ti.max(sig[2, 2], 1e-3), 1e3))])
+                tau_zz = self.b_lam[b] * (eps[0] + eps[1] + eps[2]) + 2.0 * self.b_mu[b] * (U[2, 0] ** 2 * eps[0] + U[2, 1] ** 2 * eps[1] + U[2, 2] ** 2 * eps[2])
+                self.m_load[m] -= vol * ti.cast(tau_zz, ti.f64)
+
+    def readings(self):
+        """What the points say at this moment (meaning of the names: head of the file)."""
+        h = max(self.z_lid - self.bed.z_floor, self.dx)
+        self._read_points(self.bed.z_floor, self.z_lid)
+        vol = np.bincount(self.bed.body_material[self.bed.body], self.bed.body_pvol[self.bed.body], minlength=self.n_mat)
+        load, behind = self.m_load.to_numpy(), 100.0 * self.m_behind.to_numpy() / np.maximum(vol, 1e-300)[:, None]
+        total = float(load.sum())
+        p = total / (0.5 * self.ly * h)
+        return dict(solid_fraction=float(self.m_pressed.to_numpy().sum()) / (self.ly * h), beyond_floor_pct=behind[:, 0], beyond_lid_pct=behind[:, 1],
+                    p_inside_gpa=p, share_inside=load / total if p > NO_LOAD_GPA else np.full(self.n_mat, np.nan))
+
     # --- state -------------------------------------------------------------------------------------------------------------
     _SUMS = ("a_plastic", "a_friction", "a_slip", "a_stop", "a_damping", "a_wlid", "a_wbody", "e_elastic")
+    _OF_FRAME = ("f_lid", "f_floor", "f_sweeps", "f_iterated", "f_worst", "f_lid_max", "f_unsolved", "f_lid_min", "n_out", "n_lost")
 
     def state(self):
-        """Everything the next step reads (call between frames)."""
+        """Everything the next step and the record of the running frame need (call after any step)."""
         out = {k: getattr(self, k).to_numpy() for k in ("x", "v", "C", "F", "mx")}
         out["colour"] = self.b_colour.to_numpy()
         out["host"] = np.array([self.z_lid, self.steps, self.travel, self.recolourings, self.e_start])
         out["sums"] = np.array([getattr(self, k)[None] for k in self._SUMS])
+        out["frame"] = np.array([self.frame_steps] + [getattr(self, k)[None] for k in self._OF_FRAME], dtype=np.float64)
+        out["frame_loads"] = np.stack([self.body_lid.to_numpy(), self.body_floor.to_numpy()])
         return out
 
     def set_state(self, st):
@@ -1375,24 +1491,57 @@ class Engine:
         for k, a in zip(self._SUMS, st["sums"]):
             getattr(self, k)[None] = float(a)
         self._bounds()
-        self._frame_zero()
+        self.frame_steps, self.tight = int(st["frame"][0]), True
+        for k, a in zip(self._OF_FRAME, st["frame"][1:]):
+            getattr(self, k)[None] = int(a) if k in ("n_out", "n_lost") else float(a)
+        self.body_lid.from_numpy(np.asarray(st["frame_loads"][0], dtype=np.float64))
+        self.body_floor.from_numpy(np.asarray(st["frame_loads"][1], dtype=np.float64))
 
-    def _rules(self):
-        return json.dumps(dict(contact=self.contact_rule, touch=self.touch_rule, wall_touch=self.wall_touch_rule, colours=self.n_colours, dt=self.dt, damping=self.damping,
-                               max_sweeps=self.max_sweeps, tol=self.tol, book_stops=self.book_stops))
+    def settings(self):
+        """What a state must have in common with the engine that goes on from it.  Not in it: colours and lists, they may grow."""
+        return dict(contact=self.contact_rule, touch=self.touch_rule, wall_touch=self.wall_touch_rule, leads=[EDGE_LEAD, TIP_LEAD], dt=self.dt, damping=self.damping_given,
+                    max_sweeps=self.max_sweeps, tol=self.tol, book_stops=self.book_stops, friction=self.bed.friction.tolist(), code_sha256=CODE_SHA256,
+                    old_program_sha256=OLD_PROGRAM_SHA256, **{f"material_{i}_{m.name}_{k}": q for i, m in enumerate(self.bed.materials) for k, q in asdict(m).items() if k != "name"})
 
-    def save(self, path, **more):
-        with open(path, "wb") as fh:
-            np.savez(fh, label=np.array(LABEL), bed=np.array(self.bed.fingerprint()), rules=np.array(self._rules()), **self.state(), **more)
+    def save(self, path, program=None, whole=True, **more):
+        """Written under another name and renamed: a file with this name is always complete.  program: settings of the lid program;
+        whole=False: only for looking at."""
+        path = Path(path)
+        beside = path.with_name(path.name + ".tmp")
+        try:
+            with open(beside, "wb") as fh:
+                np.savez(fh, label=np.array(LABEL), format=np.array(STATE_FORMAT), bed=np.array(self.bed.fingerprint(materials=False)), whole=np.array(bool(whole)),
+                         settings=np.array(json.dumps({**self.settings(), **(program or {})})), n_colours=np.array(self.n_colours), **self.state(), **more)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(beside, path)
+        finally:
+            if beside.exists():
+                beside.unlink()
 
-    def load(self, path):
-        """Only a state of the same bed and the same rules (to go on with other rules on purpose: set_state)."""
+    def load(self, path, program=None, allow_change=None):
+        """Go on from a state: the same bodies and points always; the same settings unless a reason is given (allow_change).
+        Returns the settings that differ: {name: [in the state, now]}."""
         with np.load(path, allow_pickle=False) as st:
-            if str(st["bed"]) != self.bed.fingerprint():
-                raise EngineStop("STATE_OF_ANOTHER_BED")
-            if str(st["rules"]) != self._rules():
-                raise EngineStop(f"STATE_WITH_OTHER_RULES: {st['rules']}")
-            self.set_state(st)
+            if "format" not in st.files or int(st["format"]) != STATE_FORMAT:
+                raise Refused("STATE_OF_ANOTHER_FORMAT")
+            if str(st["bed"]) != self.bed.fingerprint(materials=False):
+                raise Refused("STATE_OF_ANOTHER_BED")
+            if not bool(st["whole"]):
+                raise Refused("STATE_OF_A_FAILED_STEP: only for looking at")
+            had, was, now = [int(q) for q in st["n_colours"]], json.loads(str(st["settings"])), json.loads(json.dumps({**self.settings(), **(program or {})}))
+            if any(k < h for k, h in zip(self.n_colours, had)):
+                raise Refused(f"STATE_WITH_MORE_COLOURS: {had}, now {list(self.n_colours)}")
+            change = {k: [was.get(k), now.get(k)] for k in sorted(set(was) | set(now)) if was.get(k) != now.get(k) and not (k in was and was[k] is None)}      # None: not chosen yet
+            if "contact" in change:
+                raise Refused(f"STATE_WITH_OTHER_RULES: contact {change['contact']}: the strain of the points is kept in another form")
+            if change and not allow_change:
+                raise Refused("STATE_WITH_OTHER_RULES: " + "; ".join(f"{k}: {a} -> {b}" for k, (a, b) in change.items()))
+            st = {k: st[k] for k in ("x", "v", "C", "F", "mx", "colour", "host", "sums", "frame", "frame_loads")}
+        kind = self.bed.body_material
+        st["colour"] = self.colours() if self.own_colour else st["colour"] - np.concatenate([[0], np.cumsum(had)])[kind] + self.first_colour[kind]
+        self.set_state(st)
+        return change
 
     # --- reading for tests and scripts (um, height above the floor) --------------------------------------------------------
     def _um(self, a):
@@ -1446,7 +1595,7 @@ class Engine:
         self.b_tip.fill(0.0)
         self._p2g(k_hi)
         self._grid_speeds(k_hi, 0.0)
-        self._find_nodes(self.z_lid * self.inv_dx, k_hi, self._lid_layer(self.z_lid * self.inv_dx))
+        self._find_nodes(self.z_lid * self.inv_dx, k_hi)
         self._surface_sums()
         self._allowances(self.z_lid * self.inv_dx)
         self.b_tip.from_numpy(tip)
@@ -1468,21 +1617,34 @@ class Engine:
 # 5. The lid program: load -> hold -> unload in one piece (pure Python)
 # ---------------------------------------------------------------------------
 
+PHASES = ("load", "hold", "unload")
+
+
 def clock(bed, *, platen_mach, hold_steps=400, max_unload_steps=16000, detach_frames=20, detach_extra_steps=500, substeps=20):
-    """Step, lid speed and phase lengths of the old program for this bed."""
-    am, se = bed.materials
+    """Step, lid speed and phase lengths of the old program for this bed.  There must be bodies of a material named SE (its waves set the
+    speeds); bodies of one named AM shorten the step."""
+    there = {m.name: m for i, m in enumerate(bed.materials) if np.any(bed.body_material == i)}
+    if "SE" not in there:
+        raise ValueError("the lid clock needs bodies of a material named SE")
+    se, am = there["SE"], there.get("AM")
     return old.compute_3way_physical_clock_schedule(
-        am_model="full_mpm", lx_um=bed.lx_um, d_se_um=bed.info["d_se_um"], cells_per_d_se=bed.info["cells_per_d_se"], e_se_gpa=se.e_gpa, nu_se=se.nu, e_am_gpa=am.e_gpa,
-        nu_am=am.nu, platen_mach=platen_mach, hold_steps=hold_steps, max_unload_steps=max_unload_steps, detach_frames=detach_frames,
-        detach_extra_steps=detach_extra_steps, substeps_per_frame=substeps, dens_gen=bed.info["dens_gen"])
+        am_model="full_mpm" if am else "hard_rigid", lx_um=bed.lx_um, d_se_um=bed.info.get("d_se_um", 1.0), cells_per_d_se=bed.info.get("cells_per_d_se", bed.cells_per_se()),
+        e_se_gpa=se.e_gpa, nu_se=se.nu, e_am_gpa=(am or se).e_gpa, nu_am=(am or se).nu, platen_mach=platen_mach, hold_steps=hold_steps, max_unload_steps=max_unload_steps,
+        detach_frames=detach_frames, detach_extra_steps=detach_extra_steps, substeps_per_frame=substeps, dens_gen=bed.info.get("dens_gen", "lab20261014"))
 
 
 class LidSchedule:
     """Old program's rules, frame by frame: press with v_wall, from slow_at x target with slow_factor x v_wall, until three frames in a
-    row are at the target; hold with a proportional servo; open with v_wall until the lid has been free for a while."""
+    row are at the target; hold with a proportional servo; open with v_wall until the lid has been free for a while.
+    max_load_steps=None: as many as it takes to close the bed (lid down to the height of the grains without pores) at the slow speed."""
 
-    def __init__(self, *, target_gpa, v_wall, dt, z_lid0, z_floor, dx, solid_volume, box_area, hold_steps, max_load_steps, max_unload_steps,
-                 detach_confirm_steps, detach_rest_steps, substeps=20, slow_at=0.75, slow_factor=0.25, servo_kp=0.5, detach_gpa=1e-4, stop_after="unload"):
+    def __init__(self, *, target_gpa, v_wall, dt, z_lid0, z_floor, dx, solid_volume, box_area, hold_steps, max_unload_steps, detach_confirm_steps, detach_rest_steps,
+                 max_load_steps=None, substeps=20, slow_at=0.75, slow_factor=0.25, servo_kp=0.5, detach_gpa=1e-4, stop_after="unload"):
+        if stop_after not in PHASES:
+            raise ValueError(f"stop_after: {PHASES}")
+        if max_load_steps is None:
+            way = z_lid0 - z_floor - solid_volume / box_area
+            max_load_steps = (math.ceil(max(way, 0.0) / (slow_factor * v_wall * dt) / substeps) + 3) * substeps
         self.p = dict(target_gpa=float(target_gpa), v_wall=float(v_wall), dt=float(dt), z_lid0=float(z_lid0), z_floor=float(z_floor), dx=float(dx),
                       solid_volume=float(solid_volume), box_area=float(box_area), hold_steps=int(hold_steps), max_load_steps=int(max_load_steps),
                       max_unload_steps=int(max_unload_steps), detach_confirm_steps=int(detach_confirm_steps), detach_rest_steps=int(detach_rest_steps),
@@ -1490,11 +1652,23 @@ class LidSchedule:
                       stop_after=stop_after)
         self.v_slow = self.p["slow_factor"] * self.p["v_wall"]
         self.porosity0 = self.porosity(self.p["z_lid0"])
-        self.s = dict(phase="load", done=False, slow=False, slow_step=None, above=0, reached=False, p_last=0.0, load=0, hold=0, unload=0, free=0, detached=False,
+        self.s = dict(phase="load", ended=None, slow=False, slow_step=None, above=0, reached=False, p_last=0.0, load=0, hold=0, unload=0, free=0, detached=False,
                       rest=0, detach_step=None, recontact=False, recontacts=0, recontact_gpa=0.0, settled=False)
 
     phase = property(lambda self: self.s["phase"])
-    done = property(lambda self: self.s["done"])
+    done = property(lambda self: self.status is not None)
+
+    @property
+    def status(self):
+        """None: something to do.  OK: the phase asked for is over.  Otherwise the limit that was used up before."""
+        p, s = self.p, self.s
+        if s["ended"] is not None and PHASES.index(s["ended"]) >= PHASES.index(p["stop_after"]):
+            return "OK"
+        if s["phase"] == "load" and s["load"] >= p["max_load_steps"]:                 # no hold at a wrong pressure
+            return f"TARGET_NOT_REACHED: {s['p_last']:.4f} of {p['target_gpa']:g} GPa after {s['load']} loading steps"
+        if s["phase"] == "unload" and s["unload"] >= p["max_unload_steps"]:
+            return f"LID_NOT_FREE: after {s['unload']} opening steps"
+        return None
 
     def porosity(self, z):
         return 1.0 - self.p["solid_volume"] / (self.p["box_area"] * max(z - self.p["z_floor"], self.p["dx"]))
@@ -1527,14 +1701,12 @@ class LidSchedule:
             s["above"] = s["above"] + 1 if closed and p_mean >= p["target_gpa"] else 0
             if s["above"] >= 3:
                 s["reached"] = True
-                self._next("hold" if p["hold_steps"] > 0 else "unload", "load")
-            elif s["load"] >= p["max_load_steps"]:
-                s["done"] = True                                                   # target not reached: no hold at a wrong pressure
+                self._end("load" if p["hold_steps"] > 0 else "hold")
         elif s["phase"] == "hold":
             s["hold"] += self.plan()[0]
             s["p_last"] = float(p_mean)
             if s["hold"] >= p["hold_steps"]:
-                self._next("unload", "hold")
+                self._end("hold")
         else:
             n = self.plan()[0]
             s["unload"] += n
@@ -1543,28 +1715,32 @@ class LidSchedule:
                                                 req_units=p["detach_confirm_steps"], extra_units=p["detach_rest_steps"])
             s.update(free=r["consec_zero"], detached=r["detached"], rest=r["extra_rem"], detach_step=r["detach_step"], recontact=r["recontact_after_detach"],
                      recontacts=r["recontact_event_count"], recontact_gpa=r["max_recontact_substep_gpa"], settled=r["stabilization_complete"])
-            s["done"] = s["settled"] or s["unload"] >= p["max_unload_steps"]
+            if s["settled"]:
+                self._end("unload")
 
-    def _next(self, phase, ended):
-        if self.p["stop_after"] == ended:
-            self.s["done"] = True
-        else:
-            self.s["phase"] = phase
+    def _end(self, phase):
+        """The next phase is noted even when this run stops here: a later one goes on with it."""
+        self.s["ended"] = phase
+        if phase != "unload":
+            self.s["phase"] = PHASES[PHASES.index(phase) + 1]
 
     def dump(self):
         return dict(self.s)
 
     def restore(self, s):
+        """From a dump.  A finished hold goes on when it is now asked to last longer (and the lid has not been opened yet)."""
         self.s = dict(s)
+        if s["ended"] == "hold" and s["unload"] == 0 and s["hold"] < self.p["hold_steps"]:
+            self.s.update(phase="hold", ended="load")
 
     def report(self):
         s = self.s
-        return dict(reached_target=s["reached"], steps_load=s["load"], steps_hold=s["hold"], steps_unload=s["unload"], slow_from_step=s["slow_step"],
-                    detached=bool(s["detached"] and s["settled"]), detach_step=s["detach_step"], recontacts=s["recontacts"])
+        return dict(ended=s["ended"], reached_target=s["reached"], steps_load=s["load"], steps_hold=s["hold"], steps_unload=s["unload"], max_load_steps=self.p["max_load_steps"],
+                    slow_from_step=s["slow_step"], detached=bool(s["detached"] and s["settled"]), detach_step=s["detach_step"], recontacts=s["recontacts"])
 
 
 # ---------------------------------------------------------------------------
-# 6. Command line: one bed from packing to the end of a phase
+# 6. Runs of one bed on the disk (names of the files and exit codes: head of the file)
 # ---------------------------------------------------------------------------
 
 def memory_estimate(cells, colours, n_am=16, n_se=2555, box_um=(20.0, 20.0, 18.0), d_am_um=6.0, list_fraction=0.35):
@@ -1579,107 +1755,294 @@ def memory_estimate(cells, colours, n_am=16, n_se=2555, box_um=(20.0, 20.0, 18.0
 
 
 def plain(d):
-    """JSON-ready copy without the per-body arrays."""
-    out = {}
-    for k, a in d.items():
-        if isinstance(a, np.ndarray):
-            if a.size <= 3:
-                out[k] = [float(q) for q in a]
-        else:
-            out[k] = a.item() if isinstance(a, np.generic) else a
+    """JSON-ready copy without the per-body arrays; what is no number (a share of no load, loads per body under the old rule) becomes null."""
+    ok = lambda q: None if isinstance(q, float) and not math.isfinite(q) else q
+    return {k: [ok(q) for q in np.asarray(a).tolist()] if isinstance(a, (np.ndarray, list)) else ok(a.item() if isinstance(a, np.generic) else a)
+            for k, a in d.items() if not isinstance(a, np.ndarray) or a.size <= 3}
+
+
+def _write_json(path, doc):
+    beside = path.with_name(path.name + ".tmp")
+    beside.write_text(json.dumps(doc, indent=1) + "\n")
+    os.replace(beside, path)
+
+
+def _lines(path):
+    """Frames in a part file; the last line of a killed run may be cut."""
+    out = []
+    for line in Path(path).read_text().splitlines():
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            break
     return out
 
 
-def run_bed(bed, out_dir, *, name, target_gpa, platen_mach, engine_options, stop_after="hold", hold_steps=400, max_load_steps=160000, max_unload_steps=16000,
-            state_every_frames=0, resume=None, max_frames=None):
-    """Press (hold, open) one packed bed; writes <name>.json with every frame, <name>.bodies.npz and states."""
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    sim = Engine(bed, **engine_options)
-    clk = clock(bed, platen_mach=platen_mach, hold_steps=hold_steps, max_unload_steps=max_unload_steps)
-    sch = LidSchedule(target_gpa=target_gpa, v_wall=clk["v_wall"], dt=sim.dt, z_lid0=bed.z_lid0, z_floor=bed.z_floor, dx=bed.dx, solid_volume=bed.solid_volume(),
-                      box_area=bed.area, hold_steps=clk["hold_steps_eff"], max_load_steps=max_load_steps, max_unload_steps=clk["max_unload_steps_eff"],
-                      detach_confirm_steps=clk["detach_confirm_steps_target"], detach_rest_steps=clk["detach_extra_steps_target"], stop_after=stop_after)
-    if resume is not None:
-        sim.load(resume)
-        with np.load(resume, allow_pickle=False) as st:
-            sch.restore(json.loads(str(st["schedule"])))
-    n_am = int(np.count_nonzero(bed.body_material == 0))
-    frames, loads, status, t0 = [], [], "OK", time.monotonic()
-    try:
-        while not sch.done and (max_frames is None or len(frames) < max_frames):
-            n, v = sch.plan()
-            phase = sch.phase
-            sim.run(n, v, sch.move)
-            fr = sim.frame()
-            sch.update(sim.z_lid, fr["p_lid_gpa"], fr["p_lid_max_gpa"])
-            lid, floor = fr["lid_by_body_gpa"], fr["floor_by_body_gpa"]
-            loads.append(np.stack([lid[:n_am], floor[:n_am]]).astype(np.float32))
-            frames.append(dict(plain(fr), phase=phase, lid_v=v, porosity=sch.porosity(sim.z_lid), am_share_lid=float(lid[:n_am].sum() / max(lid.sum(), 1e-30)),
-                               am_share_floor=float(floor[:n_am].sum() / max(floor.sum(), 1e-30))))
-            if len(frames) % 50 == 1:
-                print(f"{phase} step {sim.steps} height {fr['lid_height_um']:.3f} um lid {fr['p_lid_gpa']:.4f} floor {fr['p_floor_gpa']:.4f} GPa "
-                      f"unsolved {fr['unsolved']} painted {fr['recolourings']} {(time.monotonic() - t0) / (20 * len(frames)):.3f} s/step", flush=True)
-            if sch.phase != phase or sch.done or (state_every_frames and len(frames) % state_every_frames == 0):
-                sim.save(out_dir / f"{name}.state_{'end_' + phase if (sch.phase != phase or sch.done) else 'step_%d' % sim.steps}.npz", schedule=np.array(json.dumps(sch.dump())))
-    except EngineStop as exc:
-        status = str(exc)
-    wall = time.monotonic() - t0
-    sha = lambda f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
-    receipt = dict(label=LABEL, physics_result=False, name=name, status=status, code_sha256=sha(__file__), old_program_sha256=sha(old.__file__),
-                   taichi=".".join(str(q) for q in ti.__version__), arch=str(ti.cfg.arch).split(".")[-1], bed=bed.info, bed_sha256=bed.fingerprint(), grid=[bed.nx, bed.ny, bed.nz],
-                   materials=[vars(m) if hasattr(m, "__dict__") else m for m in bed.materials], friction=bed.friction.tolist(),
-                   rules=dict(contact=sim.contact_rule, touch=sim.touch_rule, wall_touch=sim.wall_touch_rule, leads=[EDGE_LEAD, TIP_LEAD], damping=sim.damping),
-                   resumed_from=None if resume is None else Path(resume).name, n_colours=sim.n_colours, dt=sim.dt, v_wall=clk["v_wall"],
-                   target_gpa=target_gpa, platen_mach=platen_mach, points=sim.n_pts, surface_points=sim.n_mark, schedule=sch.report(), wall_s=round(wall, 1),
-                   s_per_step=wall / max(1, len(frames) * 20), frames=frames)
-    (out_dir / f"{name}.json").write_text(json.dumps(receipt, indent=1) + "\n")
-    np.savez_compressed(out_dir / f"{name}.bodies.npz", am_lid_floor_gpa=np.array(loads))
-    return receipt
+def read_frames(receipt):
+    """All frames of a run in the order of its steps: of a part that another one went on from only the frames up to that state."""
+    receipt = Path(receipt)
+    return [fr for q in json.loads(receipt.read_text())["parts"] if q["used_to_step"] != 0 for fr in _lines(receipt.parent / q["frames"])
+            if q["used_to_step"] is None or fr["steps"] <= q["used_to_step"]]
 
+
+class RunFiles:
+    """What one part of a run leaves on the disk.  chain: the parts it goes on from, from the state, each with the last step that counts."""
+
+    def __init__(self, out_dir, name, chain):
+        if not re.fullmatch(r"[\w.+-]+", name):
+            raise Refused("NAME: letters, digits and . _ + - only")
+        self.dir, self.name, self.chain, self.receipt = Path(out_dir), name, chain, Path(out_dir) / f"{name}.json"
+        there = [q.name for q in self.dir.iterdir() if q.name.startswith(f"{name}.part")] if self.dir.is_dir() else []
+        known = [q["id"] for q in self._parts()]
+        if (not chain and (there or self.receipt.exists())) or (chain and self.receipt.exists() and chain[-1]["id"] not in known):
+            raise Refused(f"RUN_EXISTS: {name}: files of another run have this name")
+        numbers = [q["part"] for q in chain + self._parts()] + [int(m.group(1)) for m in (re.match(r"\.part(\d+)\.", q[len(name):]) for q in there) if m]
+        self.part, self.steps = max(numbers, default=0) + 1, []
+
+    def _parts(self):
+        return json.loads(self.receipt.read_text()).get("parts", []) if self.receipt.is_file() else []
+
+    def path(self, what):
+        return self.dir / f"{self.name}.part{self.part}.{what}"
+
+    def begin(self, head, entry):
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.head, self.entry = head, dict(part=self.part, run=self.name, id=uuid.uuid4().hex[:12], frames=self.path("frames.jsonl").name, **entry)
+        try:
+            self.fh = open(self.path("frames.jsonl"), "x")
+        except FileExistsError:
+            raise Refused(f"RUN_EXISTS: {self.entry['frames']} was started a moment ago") from None
+        self.write_receipt()
+
+    def write_receipt(self):
+        """Parts of others stay as they stand there; the chain says how far each of them counts (0: not at all, another part went on from an earlier state)."""
+        parts, mine = {**{q["id"]: q for q in self.chain}, **{q["id"]: q for q in self._parts()}}, self.entry["id"]
+        counts = {q["id"]: q["used_to_step"] for q in self.chain}
+        for i, q in parts.items():
+            if i != mine:
+                q["used_to_step"] = counts.get(i, 0)
+                if q["status"] == "RUNNING":                                          # it was killed, or it ran under another name
+                    steps = [fr["steps"] for fr in _lines(self.dir / q["frames"])] if (self.dir / q["frames"]).is_file() else []
+                    q.update(status="NO_END_WRITTEN" if q["run"] == self.name else f"see {q['run']}.json", last_step=max([q["last_step"]] + steps))
+        parts[mine] = self.entry
+        _write_json(self.receipt, dict(self.head, status=self.entry["status"], exit_code=self.entry["exit_code"], go_on_from=self.entry["go_on_from"], parts=sorted(parts.values(), key=lambda q: q["part"])))
+
+    def frame(self, row):
+        self.fh.write(json.dumps(row) + "\n")
+        self.fh.flush()
+
+    def state(self, sim, sch, program, what, whole=True):
+        """A state with its history: enough to go on without the receipt.  The receipt then names it: that is what a killed run leaves.
+        Of the states on the way (state_step_n) the last two stay."""
+        path = self.path(f"state_{what}.npz")
+        me = dict(self.entry, last_step=sim.steps, used_to_step=sim.steps)
+        os.fsync(self.fh.fileno())
+        sim.save(path, program=program, whole=whole, schedule=np.array(json.dumps(sch.dump())), history=np.array(json.dumps(self.chain + [me])))
+        self.entry["last_step"] = sim.steps
+        if whole:
+            self.entry["go_on_from"] = path.name
+        self.write_receipt()
+        if what.startswith("step_"):
+            self.steps.append(path)
+            if len(self.steps) > 2:
+                self.steps.pop(0).unlink()
+
+    def end(self, **last):
+        self.fh.close()
+        self.entry.update(last)
+        self.write_receipt()
+
+
+@contextmanager
+def _signals():
+    """SIGTERM and SIGINT only leave a note: the run ends after the step at hand and saves its state."""
+    came, before = [], {}
+    if threading.current_thread() is threading.main_thread():
+        for s in (signal.SIGTERM, signal.SIGINT):
+            before[s] = signal.signal(s, lambda number, _: came.append(int(number)))
+    try:
+        yield came
+    finally:
+        for s, h in before.items():
+            signal.signal(s, h)
+
+
+def _state_notes(path):
+    """Settings, lid program and history of a state, without its arrays."""
+    try:
+        with np.load(path, allow_pickle=False) as st:
+            if "format" not in st.files or int(st["format"]) != STATE_FORMAT:
+                raise Refused(f"STATE_OF_ANOTHER_FORMAT: {Path(path).name}")
+            if "history" not in st.files:
+                raise Refused(f"STATE_WITHOUT_LID_PROGRAM: {Path(path).name}")
+            return {k: json.loads(str(st[k])) for k in ("settings", "schedule", "history")}
+    except (OSError, ValueError, EOFError, zipfile.BadZipFile) as exc:
+        raise Refused(f"STATE_NOT_READABLE: {Path(path).name}: {exc}") from exc
+
+
+def _need_damping(damp, phases):
+    missing = [f"--damp-{q}" for q in phases if q != "load" and damp[q] is None]
+    if missing:
+        raise Refused(f"DAMPING_NOT_GIVEN: {', '.join(missing)} (part of critical damping of the bed's first axial mode; 0 = none, the locked program had 0.05 in hold and opening)")
+
+
+def _frame_row(bed, sim, sch, fr, phase, lid_v):
+    """One line of the frames file: record of the engine, readings of the points, place in the lid program, loads of every AM grain."""
+    am, lid, floor, read = bed.bodies_of("AM"), fr["lid_by_body_gpa"], fr["floor_by_body_gpa"], sim.readings()
+    share = lambda q: float(q[am].sum() / q.sum()) if q.sum() > NO_LOAD_GPA else math.nan
+    row = plain(dict(fr, **{k: q.tolist() if isinstance(q, np.ndarray) else q for k, q in read.items()}, phase=phase, lid_v=lid_v, porosity=sch.porosity(sim.z_lid), am_share_lid=share(lid), am_share_floor=share(floor),
+                     am_share_inside=float(read["share_inside"][[m.name == "AM" for m in bed.materials]].sum())))
+    if not sim.legacy:
+        row.update(am_lid_gpa=[float(f"{q:.7g}") for q in lid[am]], am_floor_gpa=[float(f"{q:.7g}") for q in floor[am]])
+    return row
+
+
+def run_bed(bed, out_dir, *, name, target_gpa, platen_mach, engine_options, stop_after="hold", hold_steps=400, damp_hold=None, damp_unload=None, max_load_steps=None,
+            max_unload_steps=16000, state_every_steps=5000, resume=None, allow_change=None, max_frames=None):
+    """Press one bed, hold it, open the lid.  Returns the receipt and, under 'frames', the frames of this part.
+    damp_hold, damp_unload: damping of the phase as in the old program (its damp_unload acts in hold and opening: every grid speed / (1 + c) in each
+    step); no default, a phase that runs needs its number; loading has none.  max_load_steps=None: from the bed (LidSchedule).
+    state_every_steps: a state on the way every so many steps, 0 = none.  resume: a state; repeat the settings, they are compared with the state's."""
+    if engine_options.get("damping"):
+        raise ValueError("damping belongs to a phase here: damp_hold, damp_unload")
+    with _signals() as came:
+        notes, damp = dict(settings={}, schedule=None, history=[]) if resume is None else _state_notes(resume), dict(load=0.0, hold=damp_hold, unload=damp_unload)
+        for q in ("hold", "unload"):
+            damp[q] = notes["settings"].get(f"damp_{q}") if damp[q] is None else float(damp[q])
+        if resume is None:
+            _need_damping(damp, PHASES[: PHASES.index(stop_after) + 1])
+        files = RunFiles(out_dir, name, notes["history"])
+        options = dict(engine_options)
+        if options.get("n_colours") is None and options.get("contact_rule") != "legacy_pairwise":        # the old rule keeps the old program's colours
+            options["n_colours"] = default_colours(bed)
+        sim = Engine(bed, **options)
+        clk = clock(bed, platen_mach=platen_mach, hold_steps=hold_steps, max_unload_steps=max_unload_steps)
+        sch = LidSchedule(target_gpa=target_gpa, v_wall=clk["v_wall"], dt=sim.dt, z_lid0=bed.z_lid0, z_floor=bed.z_floor, dx=bed.dx, solid_volume=bed.solid_volume(),
+                          box_area=bed.area, hold_steps=clk["hold_steps_eff"], max_load_steps=max_load_steps, max_unload_steps=clk["max_unload_steps_eff"],
+                          detach_confirm_steps=clk["detach_confirm_steps_target"], detach_rest_steps=clk["detach_extra_steps_target"], stop_after=stop_after)
+        program, change = dict(target_gpa=float(target_gpa), platen_mach=float(platen_mach), hold_steps=int(hold_steps), **{f"damp_{k}": q for k, q in damp.items()}), {}
+        if resume is not None:
+            sch.restore(notes["schedule"])
+            change = sim.load(resume, program=program, allow_change=allow_change)
+        if sch.done or (max_frames is not None and max_frames < 1):
+            raise Refused(f"NOTHING_TO_COMPUTE: {sch.status}; finished in the state: {sch.s['ended']}, asked for: {stop_after} (go on with a later --stop-after or a higher step limit)")
+        _need_damping(damp, PHASES[PHASES.index(sch.phase): PHASES.index(stop_after) + 1])
+        per_step = {k: s3d.compute_rayleigh_damp_coeff(q or 0.0, clk["cfl_se"]["c_p"], max(bed.z_lid0 - bed.z_floor, bed.dx), sim.dt) for k, q in damp.items()}
+        files.begin(dict(label=LABEL, physics_result=False, name=name, walls=WALLS, bed=bed.info, bed_sha256=bed.fingerprint(), grid=[bed.nx, bed.ny, bed.nz], points=sim.n_pts, surface_points=sim.n_mark,
+                         materials=[m.name for m in bed.materials]),
+                    dict(status="RUNNING", exit_code=None, go_on_from=None if resume is None else Path(resume).name, first_step=sim.steps + 1, last_step=sim.steps, used_to_step=None, stop_after=stop_after,
+                         started_from=None if resume is None else dict(state=Path(resume).name, step=sim.steps, part=notes["history"][-1]["id"]), changed=change,
+                         reason=allow_change if change else None, settings={**sim.settings(), **program}, damping_per_step=per_step, n_colours=list(sim.n_colours), list_fraction=sim.list_fraction,
+                         v_wall=clk["v_wall"], max_load_steps=sch.p["max_load_steps"], taichi=".".join(str(q) for q in ti.__version__), arch=str(ti.cfg.arch).split(".")[-1],
+                         cpu_threads=int(ti.cfg.cpu_max_num_threads)))
+        frames, first, saved, t0 = [], sim.steps, sim.steps, time.monotonic()
+        end = lambda status, code: files.end(status=status, exit_code=code, last_step=sim.steps, used_to_step=sim.steps, schedule=sch.report(), wall_s=round(time.monotonic() - t0, 1),
+                                             s_per_step=(time.monotonic() - t0) / max(1, sim.steps - first))
+        status, code = None, 0
+        try:
+            try:
+                while status is None:
+                    phase, ended, (n, v) = sch.phase, sch.s["ended"], sch.plan()
+                    sim.damping = per_step[phase]
+                    sim.run(n - sim.frame_steps, v, sch.move, came)
+                    if came:
+                        status, code = f"ENDED_BY_SIGNAL: {came[0]}", 128 + came[0]
+                        break
+                    fr = sim.frame()
+                    sch.update(sim.z_lid, fr["p_lid_gpa"], fr["p_lid_max_gpa"])
+                    row = _frame_row(bed, sim, sch, fr, phase, v)
+                    frames.append(row)
+                    files.frame(row)
+                    if len(frames) % 50 == 1:
+                        print(f"{phase} step {sim.steps} height {fr['lid_height_um']:.3f} um lid {fr['p_lid_gpa']:.4f} floor {fr['p_floor_gpa']:.4f} GPa "
+                              f"unsolved {fr['unsolved']} painted {fr['recolourings']} {(time.monotonic() - t0) / max(1, sim.steps - first):.3f} s/step", flush=True)
+                    if sch.s["ended"] != ended:
+                        files.state(sim, sch, program, f"end_{phase}")
+                        saved = sim.steps
+                    elif state_every_steps and sim.steps - saved >= state_every_steps:
+                        files.state(sim, sch, program, f"step_{sim.steps}")
+                        saved = sim.steps
+                    status = sch.status or ("MAX_FRAMES" if max_frames is not None and len(frames) >= max_frames else None)
+                    code = 3 if status and status.startswith(("TARGET_NOT_REACHED", "LID_NOT_FREE")) else 0
+                if status != "OK":
+                    files.state(sim, sch, program, f"stopped_step_{sim.steps}")
+            except EngineStop as stop:
+                status, code = str(stop), stop.exit_code
+                files.state(sim, sch, program, f"{'stopped' if stop.whole else 'failed'}_step_{sim.steps}", whole=stop.whole)
+        except BaseException as exc:
+            end(f"CRASHED: {type(exc).__name__}: {exc}", 1)
+            raise
+        end(status, code)
+        return dict(json.loads(files.receipt.read_text()), frames=frames)
+
+
+# ---------------------------------------------------------------------------
+# 7. Command line
+# ---------------------------------------------------------------------------
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Suyoung 3D engine v2 (DEVELOPMENT_DATA_ONLY)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("RUN", help="press one packed bed")
+    r = sub.add_parser("RUN", help="press one packed bed", epilog="Exit code: 0 done as asked, 2 refused, 3 a step limit was used up, 4 colours or lists too small, 5 other technical stop, 128 + n signal n.  "
+                       "After 3, 4 and signals the state is saved: repeat the command with --resume STATE.")
     r.add_argument("--name", required=True)
     r.add_argument("--out", required=True)
-    for k, t, d in (("--cells", int, 8), ("--seed", int, 101), ("--lx", float, 20.0), ("--ly", float, 20.0), ("--lz", float, 18.0), ("--d-am", float, 6.0),
-                    ("--n-am", int, 16), ("--target-gpa", float, 0.30), ("--mach", float, 0.0025), ("--mu-am-am", float, 0.25), ("--mu-am-se", float, 0.25),
-                    ("--mu-se-se", float, 0.0), ("--hold-steps", int, 400), ("--max-load-steps", int, 160000), ("--damping", float, 0.0), ("--list-fraction", float, 0.35)):
-        r.add_argument(k, type=t, default=d)
+    se, am = material_se(), material_am()
+    for k, kind, d, text in (("--cells", int, 8, "cells per SE diameter"), ("--seed", int, 101, "packing"), ("--lx", float, 20.0, "box, um"), ("--ly", float, 20.0, "box, um"), ("--lz", float, 18.0, "height of the packing, um"),
+                             ("--d-am", float, 6.0, "um"), ("--n-am", int, 16, "0: SE alone, with --se-solid-fraction"), ("--e-se", float, se.e_gpa, "Young's modulus, GPa"), ("--nu-se", float, se.nu, "Poisson's ratio"),
+                             ("--sigma-y-se", float, se.sigma_y_gpa, "yield stress, GPa"), ("--e-am", float, am.e_gpa, "GPa"), ("--nu-am", float, am.nu, "Poisson's ratio"), ("--sigma-y-am", float, am.sigma_y_gpa, "GPa"),
+                             ("--target-gpa", float, 0.30, "lid pressure"), ("--mach", float, 0.0025, "lid speed / pressure wave of SE"), ("--mu-am-am", float, 0.25, "friction"), ("--mu-am-se", float, 0.25, "friction"),
+                             ("--mu-se-se", float, 0.0, "friction"), ("--hold-steps", int, 400, "length of the hold in steps of the old program at 6 cells per SE"), ("--list-fraction", float, 0.35, "room for the lists of nodes"),
+                             ("--state-every-steps", int, 5000, "states on the way, the last two stay; 0 = none")):
+        r.add_argument(k, type=kind, default=d, help=f"{text} (default {d})")
+    r.add_argument("--se-solid-fraction", type=float, default=None, help="with --n-am 0: aim of the loose packing (no default)")
+    r.add_argument("--damp-hold", type=float, default=None, help="needed when the hold runs: part of critical damping, 0 = none (locked program: 0.05)")
+    r.add_argument("--damp-unload", type=float, default=None, help="needed when the lid is opened (locked program: 0.05)")
+    r.add_argument("--max-load-steps", type=int, default=None, help="default: enough to close the bed at the slow lid speed")
+    r.add_argument("--max-unload-steps", type=int, default=16000, help="limit of the opening, in steps of the old program (default 16000)")
     r.add_argument("--touch", choices=TOUCH_RULES, required=True)
-    r.add_argument("--wall-touch", choices=WALL_RULES, required=True)
-    r.add_argument("--colours", type=int, nargs=2, default=(4, 12), metavar=("AM", "SE"), help="4 12 at 8 cells per SE, 4 9 at 12 and 14")
-    r.add_argument("--stop-after", choices=("load", "hold", "unload"), default="hold")
+    r.add_argument("--wall-touch", choices=TOUCH_RULES, required=True)
+    r.add_argument("--colours", type=int, nargs=2, default=None, metavar=("AM", "SE"), help="default: 8 18 up to 11 cells per SE, 6 11 from 12 on (8 24 below 8)")
+    r.add_argument("--stop-after", choices=PHASES, default="hold")
     r.add_argument("--renumber", type=int, default=None, help="seed: other body numbers, same bed")
     r.add_argument("--shake", type=int, default=None, help="seed: coordinates moved by one float32 step, same bed")
-    r.add_argument("--state-every-frames", type=int, default=0)
-    r.add_argument("--resume", default=None)
+    r.add_argument("--resume", default=None, metavar="STATE", help="go on from a state (same settings; colours and lists may grow)")
+    r.add_argument("--allow-change", default=None, metavar="REASON", help="with --resume: other settings than in the state; both and the reason stand in the receipt")
     r.add_argument("--max-frames", type=int, default=None)
     r.add_argument("--arch", choices=("cpu", "cuda"), default="cpu")
     r.add_argument("--threads", type=int, default=None)
     r.add_argument("--gpu-mem-gb", type=float, default=None)
     m = sub.add_parser("MEMORY", help="estimate for the registered bed")
     m.add_argument("--cells", type=int, nargs="+", default=[8, 12, 14])
-    m.add_argument("--colours", type=int, default=14)
+    m.add_argument("--colours", type=int, default=None, help="all fields together (default: those of RUN)")
     a = ap.parse_args(argv)
     if a.cmd == "MEMORY":
         for c in a.cells:
-            print(c, json.dumps({k: round(q, 3) for k, q in memory_estimate(c, a.colours).items()}))
+            print(c, json.dumps({k: round(q, 3) for k, q in memory_estimate(c, a.colours or sum(_room_for_colours(c))).items()}))
         return 0
+    if (a.n_am == 0) != (a.se_solid_fraction is not None):
+        r.error("--se-solid-fraction goes with --n-am 0, and only with it")
+    if a.allow_change is not None and (a.resume is None or not a.allow_change.strip()):
+        r.error("--allow-change needs --resume and a reason")
     start(a.arch, a.threads, a.gpu_mem_gb)
-    bed = bed_from_packing(cells_per_d_se=a.cells, seed=a.seed, lx_um=a.lx, ly_um=a.ly, lz_um=a.lz, d_am_um=a.d_am, n_am_target=a.n_am, mu_am_am=a.mu_am_am,
-                           mu_am_se=a.mu_am_se, mu_se_se=a.mu_se_se)
+    bed = bed_from_packing(cells_per_d_se=a.cells, seed=a.seed, lx_um=a.lx, ly_um=a.ly, lz_um=a.lz, d_am_um=a.d_am, n_am_target=a.n_am, mu_am_am=a.mu_am_am, mu_am_se=a.mu_am_se, mu_se_se=a.mu_se_se,
+                           materials=(material_am(e_gpa=a.e_am, nu=a.nu_am, sigma_y_gpa=a.sigma_y_am), material_se(a.e_se, a.nu_se, a.sigma_y_se)), se_solid_fraction=a.se_solid_fraction)
     if a.renumber is not None:
         bed = renumber(bed, a.renumber)
     if a.shake is not None:
         bed = shake(bed, a.shake)
-    rec = run_bed(bed, a.out, name=a.name, target_gpa=a.target_gpa, platen_mach=a.mach, stop_after=a.stop_after, hold_steps=a.hold_steps,
-                  max_load_steps=a.max_load_steps, state_every_frames=a.state_every_frames, resume=a.resume, max_frames=a.max_frames,
-                  engine_options=dict(touch_rule=a.touch, wall_touch_rule=a.wall_touch, n_colours=tuple(a.colours), damping=a.damping, list_fraction=a.list_fraction))
-    print(json.dumps({k: rec[k] for k in ("name", "status", "schedule", "wall_s", "s_per_step")}))
-    return 0 if rec["status"] == "OK" else 3
+    options = dict(touch_rule=a.touch, wall_touch_rule=a.wall_touch, list_fraction=a.list_fraction)
+    if a.colours is not None:
+        options["n_colours"] = tuple(a.colours)
+    try:
+        rec = run_bed(bed, a.out, name=a.name, target_gpa=a.target_gpa, platen_mach=a.mach, stop_after=a.stop_after, hold_steps=a.hold_steps, damp_hold=a.damp_hold, damp_unload=a.damp_unload,
+                      max_load_steps=a.max_load_steps, max_unload_steps=a.max_unload_steps, state_every_steps=a.state_every_steps, resume=a.resume, allow_change=a.allow_change, max_frames=a.max_frames, engine_options=options)
+    except EngineStop as stop:                                                      # before the first step: refused, or too few colours for the bed as it is
+        print(stop, file=sys.stderr)
+        return stop.exit_code
+    last = rec["parts"][-1]
+    print(json.dumps({k: last[k] for k in ("run", "part", "status", "go_on_from", "schedule", "wall_s", "s_per_step")}))
+    return rec["exit_code"]
 
 
 if __name__ == "__main__":

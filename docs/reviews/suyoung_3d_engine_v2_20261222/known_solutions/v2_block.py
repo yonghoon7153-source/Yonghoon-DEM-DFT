@@ -31,7 +31,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--height-cells", type=int, default=16)
     ap.add_argument("--mach", type=float, default=0.0005)
-    ap.add_argument("--wall-touch", choices=("none", "local_gap", "mirror"), required=True)
+    ap.add_argument("--wall-touch", choices=("none", "local_gap"), required=True)
     ap.add_argument("--arch", default="cpu")
     ap.add_argument("--out", default=str(common.HERE / "out"))
     a = ap.parse_args()

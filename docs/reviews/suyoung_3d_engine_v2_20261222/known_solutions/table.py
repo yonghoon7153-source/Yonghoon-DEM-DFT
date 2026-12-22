@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
+MADE_WITH = {"8c173e09df6e": "f2a07ca0f", "056db0755b08": "130e29ec2"}                # engine file -> commit, for the results of the wall rule 'mirror'
 
 
 def pct(q):
@@ -64,7 +65,7 @@ def rows(out):
                 f"{few('old_shake')} kPa; lid height at 0.30 GPa " + ", ".join(f"{q} {at[q]['lid_height_um']:.3f} um" for q in ("base", "old_base", "old_volume") if at.get(q)), d["passed"].get("V7"))
         elif k == "v4_soft_sphere":
             o = r["against_24_cells"]
-            for w in ("mirror", "none"):
+            for w in dict.fromkeys(q.split()[0] for q in o):
                 put(f"V4 (extra) soft SE sphere, walls '{w}'", "12 against 24 cells 5 %", "largest change against 24 cells: " + ", ".join(f"{c} cells {100 * max(abs(q) for q in o[f'{w} {c}']):.1f} %" for c in (8, 12, 16)),
                     d["passed"][f"V4 {w}"])
         elif k == "old_volume_loss":
@@ -97,6 +98,11 @@ def main():
         w.writerows(r)
     text = "| problem | line | result | passed |\n|---|---|---|---|\n" + "\n".join("| " + " | ".join(str(q[k]).replace("|", "/") for k in ("problem", "line", "result", "passed")) + " |" for q in r) + "\n"
     text += "\nV3, both touch rules side by side\n\n" + side_by_side(out)
+    if (out / "mirror_history").is_dir():
+        made = {json.loads(p.read_text())["engine_sha256"][:12] for p in (out / "mirror_history").glob("*.json")}
+        text += ("\nHistory: wall rule 'mirror', taken out of the engine in v2.1 (it fed energy into a held bed and let AM reach the wall through the SE).  Made with the engine of the commits "
+                 + ", ".join(f"{MADE_WITH[q]} (sha256 {q}...)" for q in sorted(made)) + "\n\n| problem | line | result | passed |\n|---|---|---|---|\n"
+                 + "\n".join("| " + " | ".join(str(q[k]).replace("|", "/") for k in ("problem", "line", "result", "passed")) + " |" for q in rows(out / "mirror_history")) + "\n")
     (out / "table.md").write_text("DEVELOPMENT_DATA_ONLY, physics_result false.\n\n" + text)
     print(text)
 
