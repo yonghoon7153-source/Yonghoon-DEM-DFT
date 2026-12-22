@@ -1,0 +1,16 @@
+v2.7 histories 23100 | a refused run without a trace (final class OK): 35 in 25 patterns
+    1 TECH_TOOL > OK(same pin) > OK(new pin) | e.g. TECH_TOOL@1A > OK@1A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > FAIL(same pin) > OK(new pin) | e.g. TECH_TOOL@1A > FAIL@1A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > TECH_ARM(same pin) > OK(new pin) | e.g. TECH_TOOL@1A > TECH_ARM@1A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > TECH_TOOL(same pin) > OK(new pin) | e.g. TECH_TOOL@1A > TECH_TOOL@1A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > TECH_RESOURCE(same pin) > OK(new pin) | e.g. TECH_TOOL@1A > TECH_RESOURCE@1A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > OK(same pin) > TECH_ARM(new pin) > OK(same pin) | e.g. TECH_TOOL@1A > OK@1A > TECH_ARM@2A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    2 TECH_TOOL > OK(same pin) > TECH_TOOL(new pin) > OK(new pin) | e.g. TECH_TOOL@1A > OK@1A > TECH_TOOL@2A > OK@3A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    2 TECH_TOOL > TECH_TOOL(new pin) > OK(same pin) > OK(new pin) | e.g. TECH_TOOL@1A > TECH_TOOL@2A > OK@2A > OK@3A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > FAIL(same pin) > TECH_ARM(new pin) > OK(same pin) | e.g. TECH_TOOL@1A > FAIL@1A > TECH_ARM@2A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    2 TECH_TOOL > FAIL(same pin) > TECH_TOOL(new pin) > OK(new pin) | e.g. TECH_TOOL@1A > FAIL@1A > TECH_TOOL@2A > OK@3A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    2 TECH_TOOL > TECH_TOOL(new pin) > FAIL(same pin) > OK(new pin) | e.g. TECH_TOOL@1A > TECH_TOOL@2A > FAIL@2A > OK@3A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > OK(same pin) > TECH_RESOURCE(new pin) > OK(same pin) | e.g. TECH_TOOL@1A > OK@1A > TECH_RESOURCE@2A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    1 TECH_TOOL > TECH_ARM(same pin) > TECH_ARM(new pin) > OK(same pin) | e.g. TECH_TOOL@1A > TECH_ARM@1A > TECH_ARM@2A > OK@2A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+    2 TECH_TOOL > TECH_ARM(same pin) > TECH_TOOL(new pin) > OK(new pin) | e.g. TECH_TOOL@1A > TECH_ARM@1A > TECH_TOOL@2A > OK@3A | refused step: [(False, 'NEXT_ACTION_FIX_TOOL_NEW_PIN')]
+   allowed at every step but closed after a clean last run: {}

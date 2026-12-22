@@ -1,0 +1,6 @@
+{"id": "A21", "caught": true, "tests": ["test_129", "test_130"], "subtests": 11, "s": 53, "what": "a round without a confirmed state returns early: the older states stay (A06 was no real fault: it sets them aside)"}
+{"id": "A22", "caught": true, "tests": ["test_129", "test_130"], "subtests": 12, "s": 51, "what": "the new round is appended to the older lines"}
+{"id": "A23", "caught": true, "tests": ["test_128"], "subtests": 1, "s": 56, "what": "the pin rule at the last boundary only"}
+{"id": "A24", "caught": true, "tests": ["test_128"], "subtests": 1, "s": 56, "what": "permission: a pin the arm already left is not looked at"}
+{"id": "A25", "caught": true, "tests": ["test_136"], "subtests": 3, "s": 61, "what": "STORAGE is no resource cause"}
+{"id": "A26", "caught": true, "tests": ["test_134"], "subtests": 1, "s": 61, "what": "a removed attempt folder is not noticed from its hash note"}

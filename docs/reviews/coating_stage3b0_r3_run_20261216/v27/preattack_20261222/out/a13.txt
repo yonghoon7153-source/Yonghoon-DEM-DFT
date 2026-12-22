@@ -1,0 +1,12 @@
+v2.7 SIGTERM while the summary is made (one-worker rerun job): driver RAISED:TerminationSignal | summary on disk False | --evaluate-only 3B0_R3_PASS
+     --verify-out rc 2 | formal bundle STOP bundle content validation failed (summary_missing) - use bundle-partial for recovery
+     --run again (attempt 1, 2, 3): rc [2, 2, 2] | summary False
+v2.7 no space for the summary: driver RAISED:OSError | summary on disk False | --evaluate-only 3B0_R3_PASS
+     --verify-out rc 2 | formal bundle STOP bundle content validation failed (summary_missing) - use bundle-partial for recovery
+     --run again (attempt 1, 2, 3): rc [2, 2, 2] | summary False
+v2.6 SIGTERM while the summary is made (one-worker rerun job): driver RAISED:TerminationSignal | summary on disk False | --evaluate-only 3B0_R3_PASS
+     --verify-out rc 2 | formal bundle STOP bundle content validation failed (summary_missing) - use bundle-partial for recovery
+     --run again (attempt 1, 2, 3): rc [2, 2, 2] | summary False
+v2.6 no space for the summary: driver RAISED:OSError | summary on disk False | --evaluate-only 3B0_R3_PASS
+     --verify-out rc 2 | formal bundle STOP bundle content validation failed (summary_missing) - use bundle-partial for recovery
+     --run again (attempt 1, 2, 3): rc [2, 2, 2] | summary False

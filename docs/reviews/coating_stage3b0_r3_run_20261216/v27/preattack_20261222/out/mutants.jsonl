@@ -1,0 +1,20 @@
+{"id": "A01", "caught": true, "tests": ["test_133", "test_134", "test_135", "test_139", "test_143"], "subtests": 58, "s": 54, "what": "the hash is not compared (a record that is there is taken)"}
+{"id": "A02", "caught": true, "tests": ["test_135", "test_139", "test_143"], "subtests": 43, "s": 56, "what": "the record lands before its hash"}
+{"id": "A03", "caught": true, "tests": ["test_134"], "subtests": 1, "s": 54, "what": "the closed mark is ignored"}
+{"id": "A04", "caught": true, "tests": ["test_127", "test_128", "test_134"], "subtests": 4, "s": 56, "what": "pin rule without 'the hold is closed'"}
+{"id": "A05", "caught": true, "tests": ["test_127", "test_128"], "subtests": 4, "s": 53, "what": "pin rule without the environment"}
+{"id": "A06", "caught": false, "tests": [], "subtests": 0, "s": 53, "what": "an empty round leaves the older states"}
+{"id": "A07", "caught": true, "tests": ["test_132"], "subtests": 2, "s": 55, "what": "P_dwell's window by list position again"}
+{"id": "A08", "caught": true, "tests": ["test_137"], "subtests": 1, "s": 52, "what": "the endings are not protected from SIGTERM"}
+{"id": "A09", "caught": true, "tests": ["test_131"], "subtests": 3, "s": 54, "what": "the state a permission was given on is dropped"}
+{"id": "A10", "caught": true, "tests": ["test_133", "test_134"], "subtests": 3, "s": 52, "what": "only the last attempt's damage closes the arm"}
+{"id": "A11", "caught": true, "tests": ["test_133", "test_139"], "subtests": 10, "s": 52, "what": "the formal bundle does not ask for damage itself"}
+{"id": "A12", "caught": true, "tests": ["test_135"], "subtests": 1, "s": 52, "what": "a start record beside a receipt is always read from the receipt"}
+{"id": "A13", "caught": false, "tests": [], "subtests": 0, "s": 53, "what": "an unreadable file = no file"}
+{"id": "A14", "caught": true, "tests": ["test_139"], "subtests": 1, "s": 55, "what": "one reading of the hash note only"}
+{"id": "A15", "caught": true, "tests": ["test_130"], "subtests": 2, "s": 52, "what": "rerun does not ask the queue first"}
+{"id": "A16", "caught": true, "tests": ["test_141"], "subtests": 3, "s": 57, "what": "the summary's tool is not compared"}
+{"id": "A17", "caught": false, "tests": [], "subtests": 0, "s": 55, "what": "NOT a fault: leaves no trace after NOT_STARTED (does any test ask for the present behaviour?)"}
+{"id": "A18", "caught": true, "tests": ["test_128"], "subtests": 1, "s": 54, "what": "NOT a fault: the refused second run closes the arm (does any test ask for the present behaviour?)"}
+{"id": "A19", "caught": true, "tests": ["test_136"], "subtests": 2, "s": 53, "what": "the reserve is never given back"}
+{"id": "A20", "caught": true, "tests": ["test_136"], "subtests": 3, "s": 51, "what": "a refused receipt = an exception of the tool"}

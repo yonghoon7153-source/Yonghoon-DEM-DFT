@@ -1,0 +1,2 @@
+v2.7 pins equal: False {'cls': 'TECH_TOOL', 'next': 'FIX_TOOL_NEW_PIN', 'why': ['RUN_RECORD_RECEIPT_CONTRADICTION'], 'rerun': False, 'rerun_reason': 'NEXT_ACTION_FIX_TOOL_NEW_PIN'}
+v2.6 pins equal: False {'cls': 'TECH_TOOL', 'next': 'FIX_TOOL_NEW_PIN', 'why': ['RUN_RECORD_RECEIPT_CONTRADICTION'], 'rerun': False, 'rerun_reason': 'NEXT_ACTION_FIX_TOOL_NEW_PIN'}

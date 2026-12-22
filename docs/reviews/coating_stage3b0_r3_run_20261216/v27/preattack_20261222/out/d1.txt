@@ -1,0 +1,11 @@
+v2.7 section 2 '원문 열쇠는 기록기 꼴이어야 한다 - 공백 · 줄바꿈 · 서식 · 전각 글자 없음'
+  s2 control: an honest upgrade: allowed before True [] | after 3B0_R3_PASS | --verify-out 0 | formal bundle 0
+  s2 python '3.11.0\n': allowed before True [] | after 3B0_R3_PASS | --verify-out 0 | formal bundle 0
+  s2 python '3 . 11 . 0': allowed before True [] | after 3B0_R3_PASS | --verify-out 0 | formal bundle 0
+  s2 numpy '2.5.4 U+2028': allowed before True [] | after 3B0_R3_PASS | --verify-out 0 | formal bundle 0
+  s2 python with a fullwidth digit: allowed before False ['SOFTWARE_KEY_FORM:new.python_version'] | after 3B0_R3_TECH_HOLD | --verify-out 0 | formal bundle 0
+v2.7 section 1, the named examples, once (R7 attempt 1) + a clean attempt 2
+  s1 exception.type 'Value Error': attempt 1 = TECH_ARM [] -> 3B0_R3_PASS --verify-out 0
+  s1 wrapped_cause {'type': 'MemoryError'}: attempt 1 = TECH_RESOURCE [] -> 3B0_R3_PASS --verify-out 0
+  s1 core_result_raw ['CORRUPT']: attempt 1 = TECH_ARM [] -> 3B0_R3_PASS --verify-out 0
+  s1 control: a negative counter: attempt 1 = TECH_TOOL ['OBSERVER_COUNTERS_INVALID:extra_observation_calls'] -> 3B0_R3_TECH_HOLD --verify-out 2

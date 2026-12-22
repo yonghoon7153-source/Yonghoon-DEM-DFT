@@ -1,0 +1,39 @@
+--- v2.7 size=280k rc=0
+    no attempt ['R1', 'R2', 'R3', 'R4', 'R5', 'R7', 'R8', 'R9']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R6']
+--- v2.7 size=540k rc=0
+    no attempt ['R1', 'R2', 'R4', 'R5', 'R7', 'R8', 'R9']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R3', 'R6']
+--- v2.7 size=800k rc=0
+    no attempt ['R1', 'R2', 'R4', 'R5', 'R8', 'R9']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R3', 'R6', 'R7']
+--- v2.7 size=1050k rc=0
+    no attempt ['R1', 'R2', 'R4', 'R5', 'R8']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R3', 'R6', 'R9']
+    attempt_1 [] note=True ['R7']
+    burnt arm R7 {'cls': 'TECH_TOOL', 'next': 'CLOSED_TECH_HOLD', 'why': ['SOFTWARE_KEY_DIFFERS_FROM_SUITE', 'ATTEMPT_PIN_UNKNOWN', 'NO_RECEIPT_NO_RUN_RECORD'], 'rerun': False, 'rerun_reason': 'OLDER_PIN_NOT_VERIFIED'} left: ['.attempt_1.reserve', 'attempt_1', 'attempt_1.record_hashes.json']
+--- v2.7 size=1310k rc=0
+    no attempt ['R1', 'R4', 'R5', 'R8']
+    attempt_1 [] note=False ['R2']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R3', 'R6', 'R7', 'R9']
+    burnt arm R2 {'cls': 'TECH_TOOL', 'next': 'CLOSED_TECH_HOLD', 'why': ['SOFTWARE_KEY_DIFFERS_FROM_SUITE', 'ATTEMPT_PIN_UNKNOWN', 'NO_RECEIPT_NO_RUN_RECORD'], 'rerun': False, 'rerun_reason': 'OLDER_PIN_NOT_VERIFIED'} left: ['.attempt_1.reserve', 'attempt_1']
+--- v2.7 size=1570k rc=0
+    no attempt ['R1', 'R2', 'R4', 'R5']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R3', 'R6', 'R7', 'R8', 'R9']
+--- v2.7 size=1830k rc=0
+    no attempt ['R1', 'R2', 'R4']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R3', 'R5', 'R6', 'R7', 'R8', 'R9']
+--- v2.7 size=2090k rc=0
+    no attempt ['R1', 'R4']
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R2', 'R3', 'R5', 'R6', 'R7', 'R8', 'R9']
+--- v2.7 size=2340k rc=0
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R1', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9']
+    no attempt ['R2']
+--- v2.7 size=2350k rc=0
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R1', 'R2', 'R3', 'R5', 'R6', 'R7', 'R8', 'R9']
+    no attempt ['R4']
+--- v2.7 size=2400k rc=0
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9']
+--- v2.7 size=2420k rc=0
+    attempt_1 ['arm_receipt.json', 'run_record.json'] note=True ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9']
+burnt arms by size: {1050: 1, 1310: 1}

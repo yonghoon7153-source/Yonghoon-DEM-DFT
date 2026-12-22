@@ -1,0 +1,8 @@
+reads 17285 sets removed while listing 0
+    16983 receipt=True open_end=False closed=True cause=NORMAL
+    172 receipt=False open_end=False closed=False cause=STARTED
+    77 receipt=True open_end=True closed=False cause=STARTED
+    30 receipt=True open_end=False closed=False cause=NORMAL
+    14 receipt=False open_end=False closed=False cause=None
+    8 receipt=False open_end=True closed=False cause=STARTED
+    1 receipt=False open_end=True closed=False cause=None

@@ -1,0 +1,28 @@
+v2.6 [TT, FAIL] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.6 [TT, OK] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.6 [TT, TT] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.6 [TT, NaN] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.6 [NaN, FAIL] in the old pin (same env: the FAIL stands)
+     second run allowed in the old pin: True  | new pin allowed: False NEXT_ACTION_None | after: FAIL [] 3B0_R3_HOLD verify 0 formal bundle 0
+v2.6 [OK, FAIL] in the old pin
+     second run allowed in the old pin: False NEXT_ACTION_None | new pin allowed: False NEXT_ACTION_CLOSED_TECH_HOLD | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.6 [FAIL] in the old pin
+     second run allowed in the old pin: False NEXT_ACTION_None | new pin allowed: False NEXT_ACTION_None | after: FAIL [] 3B0_R3_HOLD verify 0 formal bundle 0
+v2.7 [TT, FAIL] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.7 [TT, OK] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.7 [TT, TT] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.7 [TT, NaN] in the old pin, then OK in the new pin
+     second run allowed in the old pin: False NEXT_ACTION_FIX_TOOL_NEW_PIN | new pin allowed: True  | after: OK [] 3B0_R3_PASS verify 0 formal bundle 0
+v2.7 [NaN, FAIL] in the old pin (same env: the FAIL stands)
+     second run allowed in the old pin: True  | new pin allowed: False NEW_PIN_WITHOUT_TECH_TOOL | after: FAIL [] 3B0_R3_HOLD verify 0 formal bundle 0
+v2.7 [OK, FAIL] in the old pin
+     second run allowed in the old pin: False NEXT_ACTION_None | new pin allowed: False NEW_PIN_AFTER_CLOSED_HOLD | after: TECH_TOOL ['NEW_PIN_AFTER_CLOSED_HOLD'] 3B0_R3_TECH_HOLD verify 0 formal bundle 0
+v2.7 [FAIL] in the old pin
+     second run allowed in the old pin: False NEXT_ACTION_None | new pin allowed: False NEW_PIN_WITHOUT_TECH_TOOL | after: FAIL [] 3B0_R3_HOLD verify 0 formal bundle 0

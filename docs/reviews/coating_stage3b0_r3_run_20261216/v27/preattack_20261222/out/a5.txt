@@ -1,0 +1,28 @@
+v2.7 compute driver exit 1 after 1.2 s
+   log: ['[DONE] S3B0R3_C18_MU50_DT36_S404 attempt=1 status=SIGNAL', '[DONE] S3B0R3_C36_MU50_DT36H_S202 attempt=1 status=SIGNAL', 'DRIVER RAISED BrokenProcessPool A process in the process pool was terminated abruptly while the future was running or pending.']
+    R1 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R4 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R7 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R9 STARTED False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_TOOL'}
+    summary: False
+v2.7 ending driver exit 1 after 8.7 s
+   log: ['[DONE] S3B0R3_C18_MU50_DT36H_S404 attempt=1 status=SIGNAL', '[DONE] S3B0R3_C18_MU50_DT36_S404 attempt=1 status=COMPLETE', 'DRIVER RAISED BrokenProcessPool A process in the process pool was terminated abruptly while the future was running or pending.']
+    R1 NORMAL True {'OUT_OF_MEMORY': 'OK', 'FAILED': 'OK'}
+    R4 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R7 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R9 STARTED False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_TOOL'}
+    summary: False
+v2.6 compute driver exit 1 after 1.2 s
+   log: ['[DONE] S3B0R3_C36_MU50_DT36H_S202 attempt=1 status=SIGNAL', '[DONE] S3B0R3_C18_MU50_DT36H_S404 attempt=1 status=SIGNAL', 'DRIVER RAISED BrokenProcessPool A process in the process pool was terminated abruptly while the future was running or pending.']
+    R1 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R4 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R7 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R9 STARTED False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_TOOL'}
+    summary: False
+v2.6 ending driver exit 1 after 2.4 s
+   log: ['[DONE] S3B0R3_C18_MU50_DT36H_S404 attempt=1 status=SIGNAL', '[DONE] S3B0R3_C36_MU50_DT36H_S202 attempt=1 status=SIGNAL', 'DRIVER RAISED BrokenProcessPool A process in the process pool was terminated abruptly while the future was running or pending.']
+    R1 NORMAL True {'OUT_OF_MEMORY': 'OK', 'FAILED': 'OK'}
+    R4 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R7 SIGNAL False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_RESOURCE'}
+    R9 STARTED False {'OUT_OF_MEMORY': 'TECH_RESOURCE', 'FAILED': 'TECH_TOOL'}
+    summary: False

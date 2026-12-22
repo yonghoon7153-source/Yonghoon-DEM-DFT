@@ -1,0 +1,9 @@
+v2.7 no outage
+   status 0 | rerun (0, 'SUBMITTED_RERUN job_id=999555 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)')
+   job rc 0 | status STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error= job=999123 arms_done=9/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED summary=yes probe=none
+   bundle (0, 'BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=dda853f2b5fb18234d4a49c170ba061485d2835d0b9a426da36b5857bb1dcdb5')
+v2.7 cancelled while waiting
+   status 0 | rerun (0, 'SUBMITTED_RERUN job_id=999555 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)')
+   status STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error= job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_CANCELLED summary=no probe=none
+   evaluator: RERUN_ALLOWED attempt=2
+   rerun again: (2, 'STOP attempt 2 of this arm was already submitted (attempt limit per pin = 2, the evaluator decides)')

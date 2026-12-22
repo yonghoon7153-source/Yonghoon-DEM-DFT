@@ -1,0 +1,10 @@
+3.10.20
+summary clean True 0
+summary wall_s False 2
+summary env False 2
+summary code_sha256 False 2
+summary physics_result False 2
+summary wrong hash False 2
+summary missing code False 2
+status KeyError / type ArithmeticError FAIL 3B0_R3_HOLD 0
+same first, second step only in repeat True FAIL 3B0_R3_HOLD 0

@@ -1,0 +1,1 @@
+v2.7 summary 3B0_R3_TECH_HOLD | record_note anywhere in it: False | the arm cut before its run record's ending: {'tag': 'R4', 'class': 'OK', 'reasons': [], 'receipt_sha256': 'de2045f8a1c560ac30d4f73393b7530b5987bebbba3bc4ed841ec543742aa8ba', 'attempts': 1, 'next_action': None}

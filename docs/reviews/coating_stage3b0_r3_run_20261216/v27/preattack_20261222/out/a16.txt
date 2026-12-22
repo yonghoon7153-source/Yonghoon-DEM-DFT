@@ -1,0 +1,3 @@
+v2.7 rerun --arm R1 : (2, 'STOP evaluator refused the rerun: RERUN_REFUSED reason=NO_FIRST_ATTEMPT (rc=0)')
+v2.7 start          : (2, 'STOP a job id is already recorded in this folder (one launch per folder) - use status / rerun')
+v2.7 by hand: --run --attempt 1 --arms R1: rc 0 3B0_R3_PASS

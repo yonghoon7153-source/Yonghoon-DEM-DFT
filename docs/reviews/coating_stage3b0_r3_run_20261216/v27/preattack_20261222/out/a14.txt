@@ -1,0 +1,5 @@
+
+v2.7 made: 3B0_R3_PASS verify rc 0
+v2.7 + one comment line: 3B0_R3_PASS | verify (2, '{\n  "pass": false,\n  "errors": [\n    "summary_code_sha256:not_the_verifying_tool"\n  ]\n}\n') | formal STOP bundle content validation failed (summary_code_sha256:not_the_verifying_tool) - use bundle-partial for recovery
+v2.6 made: 3B0_R3_PASS verify rc 0
+v2.6 + one comment line: 3B0_R3_PASS | verify (0, '{\n  "pass": true,\n  "errors": []\n}\n') | formal BUNDLED file=f.tgz class=verified_complete arms=9/9 sha256=b99cb4e7c86c09ace011b9c15b460ad3e642c57cdad12c7717b7c198ec2f4ca3

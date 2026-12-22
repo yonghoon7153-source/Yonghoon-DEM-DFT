@@ -1,0 +1,24 @@
+base ('3B0_R3_PASS', {'R1': 'OK', 'R2': 'OK', 'R3': 'OK', 'R4': 'OK', 'R5': 'OK', 'R6': 'OK', 'R7': 'OK', 'R8': 'OK', 'R9': 'OK'}) 0
+   note   cut     edits   21 stopped   21
+   note   delete  edits   27 stopped   20
+   note   flip    edits   25 stopped   25
+   note   insert  edits   30 stopped   25
+   note   remove  edits   27 stopped   27
+   record cut     edits   47 stopped   47
+   record delete  edits   41 stopped   41
+   record flip    edits   52 stopped   52
+   record insert  edits   35 stopped   35
+   record number  edits   40 stopped   40
+   record remove  edits   37 stopped   37
+   record swap    edits   38 stopped   38
+not stopped: 12
+    ('note', 'delete', '_MU50_DT36Q_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'delete', '_MU50_DT36H_S202/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'delete', '_MU50_DT36Q_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'insert', '_MU50_DT24Q_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'insert', '8_MU50_DT36_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'delete', '_MU50_DT24Q_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'delete', '_MU50_DT24H_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'insert', '_MU50_DT48H_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'insert', '_MU50_DT36H_S101/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')
+    ('note', 'delete', '_MU50_DT36H_S404/attempt_1.record_hashes.json', '3B0_R3_PASS', 0, 'note JSON equal')

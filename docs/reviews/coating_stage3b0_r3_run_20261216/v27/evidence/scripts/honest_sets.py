@@ -57,7 +57,8 @@ def main() -> int:
         print(f"evaluation · {name} · {ev['verdict']} · {digest(ev)}")
     cm, r2 = T.cm, T.r2
     engine = cm.load_engine(T.REPO)
-    for cells, seed in ((12, 202), (12, 404), (18, 202)):
+    for cells, seed in ((12, 202), (12, 101), (18, 202)):   # never the gate seed 404 (corrected 12-22, CA27-13)
+        assert seed in (101, 202), "control seeds only"
         dt = cm.dt_cfl(cells)
         phases = [("PINCH", 60, dt, 0.0, -cm.V_B), ("DWELL", 40, dt, 0.0, 0.0), ("RELEASE", 20, dt, 0.0, cm.V_B),
                   ("HOLD_FREE", 20, dt, 0.0, 0.0)]

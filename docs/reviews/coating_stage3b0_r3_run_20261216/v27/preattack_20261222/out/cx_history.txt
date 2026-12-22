@@ -1,0 +1,13 @@
+3.10.20
+L-A(b) control prior 3B0_R3_HOLD arm FAIL None verdict 3B0_R3_HOLD evaluate/verify/bundle 0 0 0 archive 3B0_R3_HOLD
+L-A(b) changed one counter prior 3B0_R3_PASS arm OK None verdict 3B0_R3_PASS evaluate/verify/bundle 0 0 0 archive 3B0_R3_PASS
+pre TECH_TOOL FIX_TOOL_NEW_PIN ['LABEL:physics_result'] rerun in B True None
+same prior 3B0_R3_TECH_HOLD arm OK None verdict 3B0_R3_PASS evaluate/verify/bundle 0 0 0 archive 3B0_R3_PASS
+pre TECH_TOOL CLOSED_TECH_HOLD ['SOFTWARE_KEY_DIFFERS_FROM_SUITE', 'LABEL:physics_result'] rerun in B False NEW_PIN_AFTER_CLOSED_HOLD
+different prior 3B0_R3_TECH_HOLD arm TECH_TOOL CLOSED_TECH_HOLD verdict 3B0_R3_TECH_HOLD evaluate/verify/bundle 0 0 0 archive 3B0_R3_TECH_HOLD
+pre TECH_TOOL CLOSED_TECH_HOLD ['RERUN_ENV_DIFFERS'] rerun in B False NEW_PIN_AFTER_CLOSED_HOLD
+closed prior 3B0_R3_TECH_HOLD arm TECH_TOOL CLOSED_TECH_HOLD verdict 3B0_R3_TECH_HOLD evaluate/verify/bundle 0 0 0 archive 3B0_R3_TECH_HOLD
+same-pin PASS prior 3B0_R3_TECH_HOLD arm TECH_TOOL CLOSED_TECH_HOLD verdict 3B0_R3_TECH_HOLD evaluate/verify/bundle 0 0 0 archive 3B0_R3_TECH_HOLD
+same-pin FAIL prior 3B0_R3_TECH_HOLD arm TECH_TOOL CLOSED_TECH_HOLD verdict 3B0_R3_TECH_HOLD evaluate/verify/bundle 0 0 0 archive 3B0_R3_TECH_HOLD
+pre TECH_TOOL FIX_TOOL_NEW_PIN ['LABEL:physics_result'] rerun in B False RERUN_ENV_DIFFERS
+one older, other eight arrive later prior 3B0_R3_TECH_HOLD arm TECH_TOOL CLOSED_TECH_HOLD verdict 3B0_R3_TECH_HOLD evaluate/verify/bundle 0 0 0 archive 3B0_R3_TECH_HOLD

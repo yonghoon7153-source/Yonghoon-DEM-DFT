@@ -1,0 +1,2 @@
+v2.7 cut after the receipt landed : FAIL 3B0_R3_HOLD ['run_record.json', 'arm_receipt.json']
+v2.7 the receipt alone removed    : TECH_RESOURCE ['ACCOUNTING:TIMEOUT'] rerun True faults []

@@ -1,0 +1,2 @@
+v2.7 before: {'999123': 'TIMEOUT'} | disk full: STATUS state=ACCOUNTING_QUERY_FAILED_RC_1 squeue_err {} | freed: {'999123': 'TIMEOUT'}
+v2.6 before: {'999123': 'TIMEOUT'} | disk full: STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_er {} | freed: {'999123': 'TIMEOUT'}

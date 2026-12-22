@@ -1,0 +1,2 @@
+v2.7 control OK [] 0.52s P_dwell 0.0029172110474041803
+v2.7 lines hit 651 {'TECH_RESOURCE': 651} 453s

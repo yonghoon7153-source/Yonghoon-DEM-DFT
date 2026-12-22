@@ -8,5 +8,5 @@ evaluation · R7 signal once · 3B0_R3_TECH_HOLD · 3bd703e0056b6ca7
 evaluation · R9 wall limit, then clean · 3B0_R3_PASS · 217ac6757b4bbd01
 evaluation · nine-arm environment change · 3B0_R3_PASS · aef59789186c3b3a
 smoke 12c s202 · COMPLETE · P_dwell 0x1.38b75591f5c62p-5 · core result 31cc04aa9003e812 · observer 098fee39951b3dd1
-smoke 12c s404 · COMPLETE · P_dwell 0x1.29f00de20b9a6p-4 · core result 4f6f2468714bfeff · observer 69a0c2b77d0c02eb
+smoke 12c s101 · COMPLETE · P_dwell 0x1.f8dbe4acdc3f8p-5 · core result 1fbe44fcf7f5dd24 · observer 8fe14187c0529031
 smoke 18c s202 · COMPLETE · P_dwell 0x1.2cafbb3b1442bp-5 · core result 4491266a24e67821 · observer 7bc229c636331eee

@@ -1,0 +1,42 @@
+v2.7 operations of a clean attempt: 32 ['open', 'write', 'fsync', 'replace', 'open', 'write', 'fsync', 'replace', 'open', 'write', 'fsync', 'replace', 'open', 'write', 'fsync', 'replace', 'open', 'write', 'fsync', 'replace', 'open', 'write', 'fsync', 'replace', 'open', 'write', 'fsync', 'replace', 'open', 'write', 'fsync', 'replace']
+cases 3264
+  receipt False | cause STARTED | TECH_TOOL ('NO_RECEIPT_STARTED_UNRESOLVED',) | 354 e.g. ENOSPC late=False from 13 on
+  receipt False | cause STORAGE | TECH_RESOURCE ('RUN_RECORD:STORAGE',) | 440 e.g. ENOSPC late=False only 13
+  receipt False | cause None | TECH_TOOL ('ATTEMPT_PIN_UNKNOWN',) | 1012 e.g. ENOSPC late=False only 5
+  receipt False | cause None | no attempt () | 632 e.g. ENOSPC late=False only 1
+  receipt True | cause NORMAL | OK () | 258 e.g. ENOSPC late=False only 29
+  receipt True | cause STARTED | OK () | 568 e.g. ENOSPC late=False only 21
+bad: 0
+single failures (the operation really fails):
+   op 1 open | receipt False | cause None | no attempt [] | rerun None
+   op 2 write | receipt False | cause None | no attempt [] | rerun None
+   op 3 fsync | receipt False | cause None | no attempt [] | rerun None
+   op 4 replace | receipt False | cause None | no attempt [] | rerun None
+   op 5 open | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 6 write | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 7 fsync | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 8 replace | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 9 open | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 10 write | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 11 fsync | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 12 replace | receipt False | cause None | TECH_TOOL ['ATTEMPT_PIN_UNKNOWN'] | rerun False
+   op 13 open | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 14 write | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 15 fsync | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 16 replace | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 17 open | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 18 write | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 19 fsync | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 20 replace | receipt False | cause STORAGE | TECH_RESOURCE ['RUN_RECORD:STORAGE'] | rerun True
+   op 21 open | receipt True | cause STARTED | OK [] | rerun False
+   op 22 write | receipt True | cause STARTED | OK [] | rerun False
+   op 23 fsync | receipt True | cause STARTED | OK [] | rerun False
+   op 24 replace | receipt True | cause STARTED | OK [] | rerun False
+   op 25 open | receipt True | cause STARTED | OK [] | rerun False
+   op 26 write | receipt True | cause STARTED | OK [] | rerun False
+   op 27 fsync | receipt True | cause STARTED | OK [] | rerun False
+   op 28 replace | receipt True | cause STARTED | OK [] | rerun False
+   op 29 open | receipt True | cause NORMAL | OK [] | rerun False
+   op 30 write | receipt True | cause NORMAL | OK [] | rerun False
+   op 31 fsync | receipt True | cause NORMAL | OK [] | rerun False
+   op 32 replace | receipt True | cause NORMAL | OK [] | rerun False

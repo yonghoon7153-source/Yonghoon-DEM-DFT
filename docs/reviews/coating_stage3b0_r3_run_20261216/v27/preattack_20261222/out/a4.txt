@@ -1,0 +1,12 @@
+v2.7 1 status            0 {'999123': 'TIMEOUT'}
+v2.7 2 rerun-env         (0, 'SUBMITTED_ENV_CHANGE job_id=999777 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)')
+v2.7 3 status, no sacct  0 {}
+v2.7 4 the job's --run   2 STOP attempt refused before any work: OLD_RUN_TECH_TOOL
+v2.7 5 status, sacct ok  0 {'999123': 'TIMEOUT', '999777': 'TIMEOUT'}
+v2.7 6 rerun-env again   (2, 'STOP the nine-arm environment change was already submitted (once)')
+v2.6 1 status            0 {'999123': 'TIMEOUT'}
+v2.6 2 rerun-env         (0, 'SUBMITTED_ENV_CHANGE job_id=999777 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)')
+v2.6 3 status, no sacct  0 {'999123': 'TIMEOUT'}
+v2.6 4 the job's --run   0 R3_RUN_DONE arms=9 attempt=2 receipts=9 workers_done=9
+v2.6 5 status, sacct ok  0 {'999123': 'TIMEOUT', '999777': 'TIMEOUT'}
+v2.6 6 rerun-env again   (2, 'STOP the nine-arm environment change was already submitted (once)')
