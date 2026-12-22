@@ -151,7 +151,8 @@ v3 실행기 (`reil_c4_env_reseal_run.py` · 11 월 실행 증거 `NE/00_runner.
   - CG-IF1: 게시 뒤 '맞춤 명령' (`Run.index_reset`) 과 '관측한 E2 차이 수' (`Run.index_e2_left`) 를 따로 둔다 (기록 = commit.real_index_reset ·
     real_index_e2_left). 관측에서 차이 0 을 본 때만 '맞춤 끝남' 이라 적고, 나머지는 '끝난 것으로 보지 않는다 · 손으로 확인 · push 보류' 다.
   - 검토 발견이 아닌 것 (주 세션): 자식 env 에서 `SSLKEYLOGFILE` (TLS 키를 파일에 쓰게 하는 이름) 도 뺀다 · 훅 설명 정정 (위 CE-B5) · 서명 임시 파일의 자리
-    (위 `R/tmp`) · 저장소 자신의 필터 · textconv · 서브모듈 · 숨김 표시를 막음 (위 `require_plain_repo`) · status 의 비교 규칙 고정 (위 `GIT_FLAGS`).
+    (위 `R/tmp`) · 저장소 자신의 필터 · textconv · 서브모듈 · 숨김 표시를 막음 (위 `require_plain_repo`) · status 의 비교 규칙 고정 (위 `GIT_FLAGS`) ·
+    precheck 의 JSON 을 쓰지 못했는데 rc 0 으로 끝나는 길을 막음 (그 자리에서 내보낸다 — 파이썬은 스크립트 끝의 출력 실패를 지울 수 있다).
 """
 from __future__ import annotations
 
@@ -1950,7 +1951,8 @@ def main(argv=None, plan=None) -> int:
     3 = 소유한 R · E2 의 정체를 잃음 (그 뒤 쓰기 0 · stderr 만 · CE-B1). 게시 전이면 가지에 커밋 0, 게시한 뒤면 (S10-P3) 커밋은 가지에 있고 게시 뒤
     단계 (실제 index 맞춤 등) 는 정체와 무관하게 했다 — stderr 가 게시 상태 · sha · 맞춤 여부를 적는다.
     v5 판 (CG-B1 · v4 CF-B2 를 넓힘): 모르는 git env (`foreign_git_env`) 가 하나라도 있으면 맨 앞 (git 호출 · 쓰기 전) 에서 두 모드 모두 stdout 에 JSON
-    하나 (stage start · 이름만 · 값은 적지 않음) 를 내고 rc 2.
+    하나 (stage start · 이름만 · 값은 적지 않음) 를 내고 rc 2. precheck 의 JSON 을 쓰지 못하면 (디스크 가득 등) rc 0 이 아니다 — 예외 (rc 1 · 남은 출력까지
+    내보내지 못하면 파이썬이 rc 를 120 으로 바꾼다).
     v4 판 2 차 MS-3 (주 세션 검토): S10 이 IdentityLost 밖의 예외로 끝나면 (첫 원인 STOP.json · 11_after_commit.json 쓰기 실패 등) traceback 뒤 stderr
     한 줄 ('S10 의 기록 쓰기가 예외로 끝났다' · 11_after_commit.json 이 없거나 불완전할 수 있음 · 게시 상태 — rc 3 줄과 같은 네 꼴 · 예외) 을 내고 rc 1
     (다시 쓰지 않는다 · 새 파일 0)."""
@@ -1985,7 +1987,8 @@ def main(argv=None, plan=None) -> int:
                               "info": None, "runner_sha256": me, "identity": None, "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str))
             return 2
         print(json.dumps({"mode": "precheck", "problems": P, "info": info, "runner_sha256": info["runner"]["sha256"],
-                          "identity": info["identity"], "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str))
+                          "identity": info["identity"], "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str),
+              flush=True)                            # v5 — 쓰지 못한 JSON 이 rc 0 으로 끝나지 않게 (파이썬은 스크립트 끝의 출력 실패를 지울 수 있다)
         return 0 if not P else 2
     try:
         stopped, cause = False, None
