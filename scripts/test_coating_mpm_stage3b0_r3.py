@@ -10734,11 +10734,16 @@ class TestR3V28Rules(unittest.TestCase):
                 ref = Path(td) / "code" / drv.REPLAY_REFS["R7"][0]   # only the runner's pins cover this file
                 ref.write_bytes(ref.read_bytes() + b" ")
                 self.assertEqual(_rsh(dict(env, S3R3_CODE_DIR=str(Path(td) / "code")), "summary").returncode, 2)
-                for name in ("launched.txt", ".s3r3_stage_marker"):
-                    text = (run / name).read_text(encoding="utf-8")
-                    (run / name).unlink()
-                    self.assertEqual(_rsh(env, "summary").returncode, 2, name)
-                    (run / name).write_text(text, encoding="utf-8")
+                # v2.9.1: launched = a job number or an attempt on disk; launched.txt (there, _v28_folder) is not read any more
+                for gone in ((".s3r3_stage_marker",), ("jobid.txt", "out")):
+                    for name in gone:
+                        (run / name).rename(run / f"{name}.aside")
+                    p = _rsh(env, "summary")
+                    self.assertEqual(p.returncode, 2, gone)
+                    if "out" in gone:
+                        self.assertEqual(p.stdout.strip().splitlines()[-1], "STOP nothing was launched from this folder")
+                    for name in gone:
+                        (run / f"{name}.aside").rename(run / name)
                 self.assertFalse((out / drv.SUMMARY_NAME).exists())
         with self.subTest("a folder that is not there is not made"), tempfile.TemporaryDirectory() as td:
             self.assertNotEqual(_v28_cli(drv, "--rewrite-summary", "--out", str(Path(td) / "none"))[0], 0)
@@ -11230,7 +11235,8 @@ class TestR3V29Records(unittest.TestCase):
                 why = "UNEXPECTED_ARM_FOLDER" if label.startswith("a folder that is no arm") else "OTHER_ARM_RECORDS_NOT_CLEAN"
                 self.assertEqual((ra["allowed"], ra.get("reason")), (False, why), ra)
                 self.assertEqual(_v27_cli(drv, "--rerun-check", "--out", str(out), "--arm", ids["R7"])[0], 2)
-                with _v27_arm(drv, job="901113"):
+                # v2.9.1: a refusal beside an attempt without any record looks again for two minutes before it stands (test_174)
+                with _v27_arm(drv, job="901113"), mock.patch.object(drv, "START_WAIT_S", 0.0, create=True):
                     rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--attempt", "1", "--arms", ids["R7"]])
                 self.assertEqual((rc, (out / ids["R7"]).exists()), (2, False))
                 if label in ("the job number edited", "the environment key edited"):
@@ -11372,6 +11378,1112 @@ class TestR3V29Records(unittest.TestCase):
             for v in (1.7976931348623157e308, -1.7976931348623157e308, 5e-324, 0.1, -0.0, 0, 2 ** 63 - 1, -(2 ** 63), 1e22, 123456789012345678):
                 raw = json.dumps({"x": v}).encode()
                 self.assertEqual(repr(drv._loads_json_strict(raw)), repr(json.loads(raw)))
+
+
+# ---------------------------------------------------------------------------
+# Tool v2.9.1 (2026-12-22): the attack review of v2.9 (docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/
+# REPORT.md, ledger CA29-01 ... 08).  No wrong verdict was found.  Only the command that submits a job wrote its number down: cut
+# at the wrong moment, a finished or cut job could not be reached any more (CA29-01 / 02 / 03).  Honest commands blocked each other
+# (CA29-04 / 06), one storage error closed an arm (CA29-05 / 07), some messages misled (CA29-08).  Tests first.  Every arm function
+# here is the stand-in: no MPM step is run.
+# ---------------------------------------------------------------------------
+
+_V291_NOTHING = "nothing was computed - the same command may be given again"
+_V291_SLEEP = time.sleep   # the real one, also where a test stands in for it
+
+
+def _v291_until(what, seconds: float = 20.0) -> bool:
+    """Wait until what() is true (what another process does); False = it never was."""
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        if what():
+            return True
+        _V291_SLEEP(0.02)
+    return bool(what())
+
+
+def _v291_argv(slurm: _V28Slurm, jid: str) -> list[str]:
+    import shlex
+    argv = shlex.split(next(ln for ln in slurm.script(jid).splitlines() if " --run " in ln))
+    argv = argv[argv.index("--run"):]
+    argv[argv.index("--workers") + 1] = "1"
+    return argv
+
+
+def _v291_node_lost(drv, slurm: _V28Slurm, jid: str) -> None:
+    """The submitted job starts and its node is lost while its arms compute: the job's own way up to every arm's start record, then
+    no ending and no summary."""
+    def started(task):
+        spec, out, attempt, reason, states = task
+        at = Path(out) / spec["arm_id"] / f"attempt_{attempt}"
+        at.mkdir(parents=True)
+        drv.AttemptWriter(at).write(drv.RUN_RECORD_NAME, drv.build_run_record(
+            spec["arm_id"], attempt=attempt, cause="STARTED", env_key=drv.env_key(drv.env_record()), input_pin=drv.code_pin(),
+            job_id=os.environ["SLURM_JOB_ID"], env_change_reason=reason, earlier_job_states=states))
+        return spec["arm_id"], "LOST"
+    with mock.patch.object(drv, "_run_one_worker", started), mock.patch.object(drv, "make_summary", side_effect=SystemExit(137)):
+        try:
+            _v28_job(drv, slurm, jid)
+        except SystemExit:
+            pass
+
+
+def _v291_no_room(slurm: _V28Slurm, env: dict, cmd, act=None) -> tuple[int, str]:
+    """The runner command; from the moment its job was accepted it cannot write one byte into any file: a file size limit of 0 on
+    this one process - the file is made and stays empty, the write reports an error, as on a full disk.  act: done at that moment
+    instead (nothing is limited then)."""
+    import resource
+    for name in ("reached", "release"):
+        (slurm.d / name).unlink(missing_ok=True)
+    (slurm.d / "mode").write_text("hold\n", encoding="utf-8")
+    p = subprocess.Popen(["bash", str(RUNNER), *cmd], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                         restore_signals=False)   # SIGXFSZ stays ignored, as in this process: an error, no signal
+    try:
+        _v291_until(lambda: (slurm.d / "reached").exists() or p.poll() is not None)
+        (slurm.d / "mode").unlink()
+        if act is not None:
+            act()
+        elif p.poll() is None:
+            resource.prlimit(p.pid, resource.RLIMIT_FSIZE, (0, resource.RLIM_INFINITY))
+    finally:
+        (slurm.d / "release").touch()
+        said = p.communicate(timeout=120)[0]
+    return p.returncode, said
+
+
+class TestR3V291Submission(unittest.TestCase):
+    """CA29-01 · 02 · 03 · 06 · 08: a job writes its own number into the marker of its submission before it does anything else, or
+    does nothing at all.  So whatever was computed has its job's number in the run folder, of two jobs of one submission one
+    computes, and a submission without a number has computed nothing."""
+
+    @staticmethod
+    def _kinds(drv) -> list:
+        """(label, the records before it (None = nothing launched yet), the runner command, its marker, the arms and the attempt)"""
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+        names = {"the launch": ("jobid.txt", TAGS, 1), "one arm": (f"rerun_{ids['R1']}_attempt_2.jobid", ("R1",), 2),
+                 "the nine-arm change": ("rerun_env.jobid", TAGS, 2)}
+        return [*((label, suite, cmd, *names[label]) for label, suite, cmd in _v29_kinds(drv)),
+                ("a late first run", _v28_done(drv, [t for t in TAGS if t != "R4"]), ("rerun", "--arm", ids["R4"], *_V28_GO),
+                 f"rerun_{ids['R4']}_attempt_1.jobid", ("R4",), 1)]
+
+    @staticmethod
+    def _has(mark: Path) -> str | None:
+        return mark.read_bytes().decode("latin-1") if mark.is_file() else None
+
+    @staticmethod
+    def _cut(slurm, env, cmd) -> None:
+        """The command is killed at once after its job was accepted: the lock stays, nobody has written the number down."""
+        import signal as sg
+        with _v29_held(slurm, env, cmd) as p:
+            os.killpg(p.pid, sg.SIGKILL)
+            p.wait(timeout=120)
+
+    @staticmethod
+    def _jobs(drv, out: Path, tags, att: int) -> set:
+        """The job numbers in the run records of these attempts."""
+        return {json.loads(f.read_text(encoding="utf-8"))["job_id"] for t in tags
+                for f in [out / drv.spec_by_tag()[t]["arm_id"] / f"attempt_{att}" / drv.RUN_RECORD_NAME]}
+
+    def test_164_a_finished_job_nobody_wrote_down(self) -> None:
+        """CA29-01 (a1): sbatch had accepted the job, the command was cut before it could write the number down, and the job was
+        over before 'release' asked the queue.  'release' said that there had been no such job; summary, bundle and rerun
+        refused the nine finished arms ('nothing was launched from this folder').  Expected: the job itself wrote its number down
+        before it read the results folder; every command goes on from it."""
+        drv = _drv()
+        for label, suite, cmd, name, tags, att in self._kinds(drv):
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                self._cut(slurm, env, cmd)
+                self.assertEqual((self._has(run / name), (run / _V29_LOCK).is_dir()), (None, True))
+                real, first = drv.load_out, []
+
+                def read(d):
+                    first.append(self._has(run / name))
+                    return real(d)
+                with mock.patch.object(drv, "load_out", read):
+                    rc, said = _v28_job(drv, slurm, "700001")
+                self.assertEqual((rc, self._has(run / name)), (0, "700001\n"), "what was computed has its job's number: " + said)
+                self.assertEqual(first[0], "700001\n", "written before the results folder was read")
+                slurm.over("700001", "COMPLETED")
+                if label == "one arm":   # the number is enough, whether the queue answers or not
+                    (slurm.d / "silent").touch()
+                p = _rsh(env, "release")
+                (slurm.d / "silent").unlink(missing_ok=True)
+                self.assertEqual((p.returncode, (run / _V29_LOCK).exists()), (0, False), p.stdout[-400:])
+                self.assertIn("700001", p.stdout.strip().splitlines()[-1])
+                self.assertIn("state=LEFT_QUEUE_ACCOUNTING_COMPLETED", _rsh(env, "status").stdout)
+                for c in ("summary", "bundle", "bundle-partial"):
+                    p = _rsh(env, c)
+                    self.assertEqual(p.returncode, 0, (c, p.stdout[-400:]))
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-400:])
+                self.assertEqual((_v28_verdict(drv, out), self._jobs(drv, out, tags, att)), (drv.VERDICT_PASS, {"700001"}))
+                self.assertEqual([f.name for f in run.iterdir() if f.name.startswith((".jobid", ".rerun")) or ".new" in f.name], [])
+        with self.subTest("a job that starts and ends while the queue is asked"), tempfile.TemporaryDirectory() as td:
+            label, suite, cmd, name, tags, att = self._kinds(drv)[1]
+            slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+            self._cut(slurm, env, cmd)
+            sq = slurm.fake.bin / "squeue"
+            hook = f'\ncase "$*" in *"-n "*) echo 700001 > "{run / name}"; exit 0 ;; esac\n'
+            sq.write_text(sq.read_text(encoding="utf-8").replace("\n", hook, 1), encoding="utf-8")
+            p = _rsh(env, "release")
+            self.assertEqual((p.returncode, p.stdout.strip().splitlines()[-1]), (0, "RELEASED the open submission was made: job 700001"))
+
+    def test_165_a_cut_job_nobody_wrote_down(self) -> None:
+        """CA29-01 (a1 killed_nodefail · a5 · a14): the same, and the job was cut (time limit, node, cancelled, memory) with the
+        start records of its arms on disk.  Nobody asked for the end of that job, so its arms read as a tool fault: no rerun,
+        also not in a fixed tool.  Expected: the job's end is asked for by its number, and a first attempt gets its rerun."""
+        drv = _drv()
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+        for label, suite, cmd, name, tags, att in self._kinds(drv):
+            for state in ("TIMEOUT", "NODE_FAIL", "CANCELLED", "OUT_OF_MEMORY") if label == "the launch" else ("NODE_FAIL",):
+                with self.subTest(f"{label}: {state}"), tempfile.TemporaryDirectory() as td:
+                    slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                    self._cut(slurm, env, cmd)
+                    _v291_node_lost(drv, slurm, "700001")
+                    self.assertEqual((self._jobs(drv, out, tags, att), self._has(run / name)), ({"700001"}, "700001\n"))
+                    slurm.over("700001", state)
+                    p = _rsh(env, "release")
+                    self.assertEqual((p.returncode, (run / _V29_LOCK).exists()), (0, False), p.stdout[-400:])
+                    self.assertEqual(_rsh(env, "status").returncode, 0)
+                    res = drv.resolve_suite(drv.load_out(out), accounting=drv.load_accounting(out))["per_arm"]
+                    self.assertEqual({res[ids[t]]["class"] for t in tags}, {drv.CLASS_TECH_RESOURCE})
+                    p = _rsh(env, "rerun", "--arm", ids[tags[0]], *_V28_GO)
+                    if att == 1:
+                        self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001", "700002"]), p.stdout[-600:])
+                        rc, said = _v28_job(drv, slurm, "700002")
+                        now = drv.resolve_suite(drv.load_out(out), accounting=drv.load_accounting(out))["per_arm"][ids[tags[0]]]
+                        self.assertEqual((rc, now["class"]), (0, drv.CLASS_OK), said)
+                    else:   # its second attempt was cut as well: closed, whoever knows the number
+                        self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-600:])
+                    self.assertEqual(_rsh(env, "bundle-partial").returncode, 0)
+
+    def test_166_a_job_the_queue_shows_too_late(self) -> None:
+        """CA29-02 (a9 · a2): the command ended, or 'release' was given, while its sbatch was still at work: the queue had no such
+        job yet, the lock was given back, the job was accepted a moment later.  For the launch nothing could record it
+        ('start' stops at its own same-name check, 'release' needs a lock); over, it was the end of the folder (CA29-01).
+        Expected: no second submission while it waits, 'start' says how its number comes, and it does when the job starts."""
+        import signal as sg
+        drv = _drv()
+        for label, suite, cmd, name, tags, att in self._kinds(drv)[:2]:
+            for how in (sg.SIGTERM, sg.SIGKILL):
+                for then in ("it runs", "it is cancelled while it waits"):
+                    if label != "the launch" and (how == sg.SIGKILL or then != "it runs"):
+                        continue
+                    with self.subTest(f"{label}: the command ended by {how.name}, {then}"), tempfile.TemporaryDirectory() as td:
+                        slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                        with _v29_held(slurm, env, cmd, "before") as p:
+                            os.kill(p.pid, how)   # the runner's own process only; its sbatch goes on
+                            p.wait(timeout=120)
+                            if how == sg.SIGKILL:
+                                self.assertEqual(_rsh(env, "release").returncode, 0)
+                            self.assertEqual((slurm.submitted(), (run / _V29_LOCK).exists()), ([], False))
+                            (slurm.d / "release").touch()
+                            told = p.stdout.read()   # until its sbatch has ended as well
+                        self.assertTrue(_v291_until(lambda s=slurm: (s.d / "queue_700001").exists()))
+                        waits = _rsh(env, *cmd)
+                        self.assertEqual((waits.returncode, slurm.submitted()), (2, ["700001"]), waits.stdout[-600:])
+                        if then == "it runs":
+                            rc, said = _v28_job(drv, slurm, "700001")
+                            self.assertEqual((rc, self._has(run / name)), (0, "700001\n"), said)
+                            slurm.over("700001", "COMPLETED")
+                            self.assertIn("state=LEFT_QUEUE_ACCOUNTING_COMPLETED", _rsh(env, "status").stdout)
+                            p = _rsh(env, "bundle")
+                            self.assertEqual((p.returncode, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), p.stdout[-400:])
+                        else:
+                            slurm.over("700001", "CANCELLED")
+                            p = _rsh(env, *cmd)
+                            self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001", "700002"]), p.stdout[-600:])
+                        if label == "the launch":
+                            self.assertRegex(waits.stdout, r"FAIL queue: 1 job\(s\) named .* writes its own number .* when it starts")
+                        if how == sg.SIGTERM:
+                            self.assertIn(_V291_NOTHING, told, "what the ended command says of itself")
+
+    def _two(self, drv, td: str, suite, cmd, name: str, cut: bool) -> tuple:
+        """Two jobs of one submission: the first command is killed inside sbatch, 'release' is told that there is no such job, the
+        same command is given again (job 700001), and only then the first sbatch is accepted (job 700002).  cut = the second
+        command is killed as well before it could write its number down."""
+        import signal as sg
+        slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+        with _v29_held(slurm, env, cmd, "before") as p:
+            os.kill(p.pid, sg.SIGKILL)
+            p.wait(timeout=120)
+            self.assertEqual(_rsh(env, "release").returncode, 0)
+            if cut:
+                with _v29_held(slurm, env, cmd) as q:
+                    os.kill(q.pid, sg.SIGKILL)
+                    q.wait(timeout=120)
+            else:
+                self.assertEqual(_rsh(env, *cmd).returncode, 0)
+        self.assertTrue(_v291_until(lambda: (slurm.d / "queue_700002").exists()))
+        self.assertEqual(self._has(run / name), None if cut else "700001\n")
+        return slurm, run, out, env
+
+    def _settled(self, drv, slurm, run, out, env, name, tags, att, own: str, what: str) -> None:
+        """Afterwards: the marker holds the number of the one job that computed, and the folder can be brought to its end."""
+        self.assertEqual((self._has(run / name), self._jobs(drv, out, tags, att)), (own + "\n", {own}), what)
+        for j in ("700001", "700002"):
+            slurm.over(j, "COMPLETED" if j == own else "FAILED")
+        self.assertEqual((_rsh(env, "release").returncode, (run / _V29_LOCK).exists()), (0, False), what)
+        self.assertEqual(_rsh(env, "status").returncode, 0)
+        self.assertEqual(drv.load_accounting(out).get(own), "COMPLETED")
+        p = _rsh(env, "bundle")
+        self.assertEqual((p.returncode, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), (what, p.stdout[-400:]))
+
+    def test_167_of_two_jobs_of_one_submission_one_computes(self) -> None:
+        """CA29-06 and the double submission behind CA29-02: whichever of the two jobs started first ran the attempt; the folder
+        then held the other one's number, and the end of the job that had computed was never asked for.  Expected, whoever
+        starts first: the job whose number stands in the marker computes; the other one says whose submission it is, computes
+        nothing and touches nothing."""
+        drv = _drv()
+        for label, suite, cmd, name, tags, att in self._kinds(drv)[:2]:
+            for cut in (False, True):
+                for first, second in (("700001", "700002"), ("700002", "700001")):
+                    if label == "the launch" and first == "700001":
+                        continue
+                    what = f"{label}: {'no number written down' if cut else '700001 written down'}, {first} starts first"
+                    with self.subTest(what), tempfile.TemporaryDirectory() as td:
+                        slurm, run, out, env = self._two(drv, td, suite, cmd, name, cut)
+                        own, words = first if cut else "700001", ""
+                        for j in (first, second):
+                            before = _v28_snap(out)
+                            rc, said = _v28_job(drv, slurm, j)
+                            if j == own:
+                                self.assertEqual(rc, 0, said)
+                            else:
+                                self.assertEqual((rc, _v28_snap(out)), (2, before), (j, said))
+                                words = said
+                        self._settled(drv, slurm, run, out, env, name, tags, att, own, what)
+                        self.assertRegex(words, rf"STOP .*{own}.*nothing was computed", "the other one says whose submission it is")
+        with self.subTest("a job of this submission has started before the command could write its own job's number down"), \
+                tempfile.TemporaryDirectory() as td:
+            import signal as sg
+            label, suite, cmd, name, tags, att = self._kinds(drv)[1]
+            slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+            with _v29_held(slurm, env, cmd) as p:       # 700001: accepted, its command killed, released by hand
+                os.killpg(p.pid, sg.SIGKILL)
+                p.wait(timeout=120)
+            shutil.rmtree(run / _V29_LOCK)
+            (slurm.d / "queue_700001").unlink()          # the queue does not show it yet
+            with _v29_held(slurm, env, cmd) as p:       # 700002: accepted, the answer still on its way
+                rc, said = _v28_job(drv, slurm, "700001")
+                (slurm.d / "release").touch()
+                p.wait(timeout=120)
+                told = p.stdout.read()
+            self.assertEqual(rc, 0, said)
+            self.assertEqual((p.returncode, self._has(run / name)), (2, "700001\n"), told[-600:])
+            self.assertRegex(told.strip().splitlines()[-1], r"^STOP .*700002.*700001.*will compute nothing")
+            before = _v28_snap(out)
+            rc, said = _v28_job(drv, slurm, "700002")
+            self.assertEqual((rc, _v28_snap(out)), (2, before), said)
+            self._settled(drv, slurm, run, out, env, name, tags, att, "700001", "the first job")
+        for what in ("no marker", "a marker without a number"):
+            with self.subTest(f"a job of this submission writes its number down in the same moment as the command: {what}"), \
+                    tempfile.TemporaryDirectory() as td:
+                label, suite, cmd, name, tags, att = self._kinds(drv)[1]
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                mark = run / name
+                if what != "no marker":
+                    mark.touch()
+                for tool in ("ln", "mv"):   # whichever puts the command's number in its place: the job was there first
+                    _mkexe(slurm.fake.bin / tool, 'for a in "$@"; do last="$a"; done\n'
+                           f'if [ "$last" = "{mark}" ] && [ -f "{slurm.d}/queue_700001" ] && [ ! -s "{mark}" ]; then echo 654321 > "{mark}"; fi\n'
+                           f'exec /bin/{tool} "$@"\n')
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, self._has(mark), (run / _V29_LOCK).exists()), (2, "654321\n", False), p.stdout[-600:])
+                self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP .*700001.*654321.*will compute nothing")
+        with self.subTest("the command's link reports an error, and a job of this submission links its number a moment later"), \
+                tempfile.TemporaryDirectory() as td:
+            label, suite, cmd, name, tags, att = self._kinds(drv)[1]
+            slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+            mark, d = run / name, slurm.d
+            _mkexe(slurm.fake.bin / "ln", "exit 1\n")
+            _mkexe(slurm.fake.bin / "mv", f'case "$*" in *" {mark}") echo 654321 > "{d}/other"; if /bin/ln -T "{d}/other" "{mark}" 2>/dev/null; then '
+                                          f'touch "{d}/other_goes_on"; fi ;; esac\nexec /bin/mv "$@"\n')
+            p = _rsh(env, *cmd)
+            other = (d / "other_goes_on").exists()
+            self.assertEqual((self._has(mark), p.returncode), ("654321\n", 2) if other else ("700001\n", 0), p.stdout[-600:])
+            self.assertTrue((d / "other").exists(), "the command came to its rename")
+
+    def test_168_two_jobs_that_start_at_once(self) -> None:
+        """The two jobs of test_167 meet at the moment they write their number down, each in a process of its own: on an ordinary
+        file system, where a marker without a number is in the way, where there are no hard links, and where the link of one of them
+        reports an error once and the other one's comes while the first is on its way round.  Expected: one computes."""
+        import errno
+        drv = _drv()
+        for label, suite, cmd, name, tags, att in self._kinds(drv)[:2]:
+            for what in ("an ordinary file system", "a marker without a number in the way", "no hard links", "an error at one link"):
+                with self.subTest(f"{label}: {what}"), tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    slurm, run, out, env = self._two(drv, td, suite, cmd, name, True)
+                    turn = run / f".{name}.turn"
+                    if what.startswith("a marker"):
+                        (run / name).touch()
+
+                    def job(me: int, other: int, jid: str) -> int:
+                        real_link, real_replace, real_mkdir = os.link, os.replace, Path.mkdir
+
+                        def link(a, b, **kw):
+                            (root / f"here_{me}").touch()
+                            _v291_until(lambda: (root / f"here_{other}").exists(), 3.0)
+                            if what == "no hard links":
+                                raise OSError(errno.EPERM, "Operation not permitted")
+                            if what == "an error at one link":
+                                if me == 1:
+                                    raise OSError(errno.EIO, "synthetic")
+                                _v291_until(lambda: (root / "at_the_rename").exists(), 3.0)   # the other one has looked again: no number
+                            return real_link(a, b, **kw)
+
+                        def replace(a, b, **kw):
+                            if me == 1 and Path(b) == run / name:   # the slower one: the other job may be done by now
+                                (root / "at_the_rename").touch()
+                                _v291_until(lambda: (root / f"done_{other}").exists(), 3.0)
+                            real_replace(a, b, **kw)
+                            if me == 0 and Path(b) == run / name:
+                                (root / "placed").touch()
+
+                        def mkdir(self, *a, **kw):
+                            if me == 1 and self == turn and what != "an error at one link":
+                                # it has looked before the other one was there, and comes after it
+                                _v291_until(lambda: ((root / "placed").exists() or (root / f"done_{other}").exists()) and not turn.exists(), 3.0)
+                            return real_mkdir(self, *a, **kw)
+                        try:
+                            with mock.patch.object(os, "link", link), mock.patch.object(os, "replace", replace), mock.patch.object(Path, "mkdir", mkdir):
+                                return _v28_job(drv, slurm, jid)[0]
+                        finally:
+                            (root / f"done_{me}").touch()
+                    pids = []
+                    for me, jid in enumerate(("700001", "700002")):
+                        pid = os.fork()
+                        if pid == 0:
+                            code = 7
+                            try:
+                                code = job(me, 1 - me, jid)
+                            finally:
+                                os._exit(code)
+                        pids.append(pid)
+                    rcs = [os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]) for pid in pids]
+                    self.assertEqual(sorted(rcs), [0, 2], "one of them computes")
+                    self._settled(drv, slurm, run, out, env, name, tags, att, ("700001", "700002")[rcs.index(0)], what)
+
+    def test_169_a_marker_without_a_number(self) -> None:
+        """CA29-03 (a3 · a10): the disk was full at the moment the number was written down: a marker of 0 bytes stayed, and from
+        then on every command took it for a submitted job without an end - for good, also after 'release'.  Expected: a number is
+        written whole or not at all, and a marker without a number is none, for the runner and for the job alike."""
+        drv = _drv()
+        for label, suite, cmd, name, tags, att in self._kinds(drv)[:2]:
+            for then in ("cancelled while it waited", "it ran"):
+                with self.subTest(f"{label}: no room for the number, {then}"), tempfile.TemporaryDirectory() as td:
+                    slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                    rc, said = _v291_no_room(slurm, env, cmd)
+                    self.assertEqual((rc, slurm.submitted()), (2, ["700001"]), said[-600:])
+                    self.assertIn("700001", said.strip().splitlines()[-1])
+                    self.assertIsNone(self._has(run / name), "no marker without its number")
+                    if then == "it ran":
+                        rc, said = _v28_job(drv, slurm, "700001")
+                        self.assertEqual((rc, self._has(run / name)), (0, "700001\n"), said)
+                        slurm.over("700001", "COMPLETED")
+                        self.assertEqual(_rsh(env, "release").returncode, 0)
+                    else:
+                        slurm.over("700001", "CANCELLED")
+                        p = _rsh(env, "release")
+                        self.assertEqual(p.returncode, 0, p.stdout[-400:])
+                        self.assertIn(_V291_NOTHING, p.stdout.strip().splitlines()[-1])
+                        p = _rsh(env, *cmd)
+                        self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001", "700002"]), p.stdout[-600:])
+                        self.assertEqual((_v28_job(drv, slurm, "700002")[0], self._has(run / name)), (0, "700002\n"))
+                    p = _rsh(env, "bundle")
+                    self.assertEqual((p.returncode, _v28_verdict(drv, out)), (0, drv.VERDICT_PASS), p.stdout[-400:])
+            with self.subTest(f"{label}: other processes at the marker"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                turn = run / f".{name}.turn"
+
+                def another():   # a job of this submission is just putting its number in the place of an empty marker
+                    (run / name).touch()
+                    turn.mkdir()
+                rc, said = _v291_no_room(slurm, env, cmd, another)
+                self.assertEqual((rc, self._has(run / name), turn.is_dir()), (2, "", True), said[-600:])
+                rc, said = _v28_job(drv, slurm, "700001")
+                self.assertEqual((rc, self._has(run / name), turn.is_dir()), (2, "", True), said)
+                self.assertRegex(said, "STOP .*nothing was computed")
+                for old, want in ((False, (2, "", True)), (True, (0, "700003\n", False))):
+                    if old:   # that job was killed there ten minutes ago
+                        os.utime(turn, (time.time() - 600, time.time() - 600))
+                    slurm.over(slurm.submitted()[-1], "CANCELLED")
+                    self.assertEqual(_rsh(env, "release").returncode, 0)
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, self._has(run / name), turn.exists()), want, p.stdout[-600:])
+            for text in (b"",) if label == "the launch" else (b"", b"\n", b"none\n", b"\0" * 7):
+                with self.subTest(f"{label}: a marker of {text!r}, the command"), tempfile.TemporaryDirectory() as td:
+                    slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                    (run / name).write_bytes(text)
+                    self.assertIn(" job=none " if att == 1 else " reruns=0 ", _rsh(env, "status").stdout)
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted(), self._has(run / name)), (0, ["700001"], "700001\n"), p.stdout[-600:])
+                with self.subTest(f"{label}: a marker of {text!r}, the job"), tempfile.TemporaryDirectory() as td:
+                    slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                    self._cut(slurm, env, cmd)
+                    (run / name).write_bytes(text)
+                    rc, said = _v28_job(drv, slurm, "700001")
+                    self.assertEqual((rc, self._has(run / name)), (0, "700001\n"), said)
+        with self.subTest("neither a link nor a rename can be made: no marker stays"), tempfile.TemporaryDirectory() as td:
+            label, suite, cmd, name, tags, att = self._kinds(drv)[1]
+            slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+            for tool in ("ln", "mv"):
+                _mkexe(slurm.fake.bin / tool, f'case "$*" in *" {run / name}") exit 1 ;; esac\nexec /bin/{tool} "$@"\n')
+            p = _rsh(env, *cmd)
+            self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]), p.stdout[-600:])
+            self.assertEqual([f.name for f in run.iterdir() if f.name.lstrip(".").startswith(name)], [], "no marker, no temporary file, no turn")
+            rc, said = _v28_job(drv, slurm, "700001")
+            self.assertEqual((rc, self._has(run / name)), (0, "700001\n"), said)
+        with self.subTest("no room from the beginning: nothing submitted, no lock left"), tempfile.TemporaryDirectory() as td:
+            import resource
+            slurm, run, out, env = _v29_folder(drv, Path(td), None)
+            p = subprocess.run(["bash", str(RUNNER), *_V28_START], env=env, capture_output=True, text=True, timeout=600, restore_signals=False,
+                               preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (0, resource.RLIM_INFINITY)))
+            self.assertEqual((p.returncode, slurm.submitted(), (run / _V29_LOCK).exists()), (2, [], False), p.stdout[-600:])
+            self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP .*nothing was submitted")
+            self.assertEqual((_rsh(env, *_V28_START).returncode, self._has(run / "jobid.txt")), (0, "700001\n"))
+        with self.subTest("the runner and the tool read the same number"), tempfile.TemporaryDirectory() as td:
+            fn = re.search(r"^marker_number\(\) \{\n.*?^\}\n", RUNNER.read_text(encoding="utf-8"), re.S | re.M)
+            self.assertIsNotNone(fn, "the runner reads a marker in one place")
+            for text, want in ((None, None), (b"", None), (b"\n", None), (b"700001\n", "700001"), (b"700001", "700001"), (b" 700001 \t\r\n", "700001"),
+                               (b"700001\n700002\n", "700001"), (b"\n700001\n", None), (b"70 0001\n", None), (b"70a01\n", None),
+                               (b"7" * 12 + b"\n", "7" * 12), (b"7" * 13 + b"\n", None), (b"\0" * 7, None), (b"700001\0\n", None),
+                               ("\uff17\uff10\n".encode(), None), (b"-1\n", None)):
+                p = Path(td) / "a=b" / "marker"
+                p.parent.mkdir(exist_ok=True)
+                p.unlink(missing_ok=True)
+                if text is not None:
+                    p.write_bytes(text)
+                got = subprocess.run(["bash", "-c", fn.group(0) + 'marker_number "$1"', "x", str(p)], capture_output=True, text=True, timeout=60)
+                self.assertEqual((got.stdout.strip() or None, got.stderr, drv.marker_number(p)), (want, "", want), text)
+
+    def test_170_a_number_that_cannot_be_written_down(self) -> None:
+        """The job whose number nobody has written down, and a file system that refuses one storage operation of the writing (each in
+        turn: before it is done - no room, an error, no memory - or after), with and without hard links; and a job without a
+        number.  Expected: the whole number stands in the marker and the job computes, or the job computes nothing, touches no
+        result and leaves no marker without a number and no other file."""
+        import errno
+        drv = _drv()
+        label, suite, cmd, name, tags, att = self._kinds(drv)[1]
+        no_links = OSError(errno.EPERM, "Operation not permitted")
+
+        def failing(run: Path, k: int, exc: BaseException, after: bool, links: bool, seen: list) -> list:
+            """The k-th storage operation directly in the run folder raises exc."""
+            n, mine = [0], []
+            real_open, real_sync, real_link, real_replace, real_mkdir, real_touch = open, os.fsync, os.link, os.replace, Path.mkdir, Path.touch
+
+            def op(what, do):
+                n[0] += 1
+                if n[0] != k:
+                    return do()
+                seen.append(what)
+                if after:
+                    do()
+                raise exc
+
+            class File:
+                def __init__(self, fh):
+                    self.fh = fh
+                    mine.append(fh.fileno())
+
+                def write(self, data):
+                    return op("write", lambda: self.fh.write(data))
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    mine.clear()
+                    self.fh.close()
+
+                def __getattr__(self, what):
+                    return getattr(self.fh, what)
+
+            def open_(p, mode="r", *a, **kw):
+                if "w" not in mode or Path(p).parent != run:
+                    return real_open(p, mode, *a, **kw)
+                if n[0] + 1 == k and after:
+                    return op("open", lambda: real_open(p, mode, *a, **kw).close())
+                return File(op("open", lambda: real_open(p, mode, *a, **kw)))
+
+            def link(a, b, **kw):
+                if not links:
+                    raise no_links
+                return op("link", lambda: real_link(a, b, **kw))
+            return [mock.patch.object(drv, "open", open_, create=True),
+                    mock.patch.object(os, "fsync", lambda fd: op("fsync", lambda: real_sync(fd)) if fd in mine else real_sync(fd)),
+                    mock.patch.object(os, "link", link),
+                    mock.patch.object(os, "replace", lambda a, b, **kw: op("rename", lambda: real_replace(a, b, **kw))
+                                      if Path(b).parent == run else real_replace(a, b, **kw)),
+                    mock.patch.object(Path, "touch", lambda self, *a, **kw: op("touch", lambda: real_touch(self, *a, **kw))
+                                      if self.parent == run else real_touch(self, *a, **kw)),
+                    mock.patch.object(Path, "mkdir", lambda self, *a, **kw: op("mkdir", lambda: real_mkdir(self, *a, **kw))
+                                      if self.parent == run and self.name != "out" else real_mkdir(self, *a, **kw))]
+        with tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+            self._cut(slurm, env, cmd)
+            keep = Path(td) / "keep"
+            shutil.copytree(run, keep)
+            before = _v28_snap(run)
+            for marker in (None, b""):
+                for links in (True, False):
+                    for exc, after in ((OSError(errno.ENOSPC, "synthetic"), False), (OSError(errno.EIO, "synthetic"), True),
+                                       (MemoryError("synthetic"), False)):
+                        what = (f"{'no marker' if marker is None else 'an empty marker'}, {'hard links' if links else 'no hard links'}, "
+                                f"{type(exc).__name__ if isinstance(exc, MemoryError) else errno.errorcode[exc.errno]} {'after' if after else 'before'}")
+                        swept = []
+                        for k in range(1, 20):
+                            shutil.rmtree(run)
+                            shutil.copytree(keep, run)
+                            if marker is not None:
+                                (run / name).write_bytes(marker)
+                            seen: list = []
+                            with contextlib.ExitStack() as st:
+                                for p in failing(run, k, exc, after, links, seen):
+                                    st.enter_context(p)
+                                rc, said = _v28_job(drv, slurm, "700001")
+                            now = _v28_snap(run)
+                            with self.subTest(f"{what}: {seen or 'nothing refused'}"):
+                                if rc == 0:
+                                    self.assertEqual(self._has(run / name), "700001\n", "what was computed has its job's number")
+                                else:
+                                    self.assertEqual(rc, 2, said)
+                                    self.assertRegex(said, r"STOP .*nothing was computed")
+                                    self.assertIn(self._has(run / name), (None, "700001\n", *(() if marker is None else ("",))), "no new empty marker")
+                                    # (a mkdir that was done and then reported an error leaves the turn: the runner removes an old one)
+                                    self.assertEqual({f for f in now if f not in before and f != name} - ({f".{name}.turn"} if after else set()), set())
+                                    self.assertEqual({f: h for f, h in now.items() if f.startswith("out/")},
+                                                     {f: h for f, h in before.items() if f.startswith("out/")}, "no result is touched")
+                            if not seen:
+                                break
+                            swept += seen
+                        with self.subTest(f"{what}: every operation was swept"):
+                            self.assertEqual(rc, 0, said)
+                            self.assertGreaterEqual(len(swept), 4, swept)
+            for job in (None, "", "abc", "70 0001", "7" * 13, "700001\n"):
+                with self.subTest(f"a job number of {job!r}"):
+                    shutil.rmtree(run)
+                    shutil.copytree(keep, run)
+                    said = io.StringIO()
+                    with _v27_arm(drv, job=job), contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+                        rc = drv.main(_v291_argv(slurm, "700001"))
+                    self.assertEqual((rc, _v28_snap(run)), (2, before), said.getvalue())
+                    self.assertRegex(said.getvalue(), r"STOP .*nothing was computed")
+            with self.subTest("control: the tool by hand, without a marker's name"):
+                shutil.rmtree(run)
+                shutil.copytree(keep, run)
+                argv = _v291_argv(slurm, "700001")
+                if "--mark" in argv:
+                    del argv[argv.index("--mark"):argv.index("--mark") + 2]
+                with _v27_arm(drv, job=None):
+                    self.assertEqual(drv.main(argv), 0)
+                self.assertEqual((self._has(run / name), _v28_verdict(drv, out)), (None, drv.VERDICT_PASS))
+
+    def test_171_the_older_marker_is_set_aside_before_the_new_job_exists(self) -> None:
+        """A submission made again (test_146 · 147): the number of the older job, over, stood in the marker until sbatch had
+        answered for the new one.  With the number in the job's own hands the new job would take it for another job of its
+        submission.  Expected: the older marker has another name before sbatch is asked; if that cannot be done, nothing is
+        submitted; a command cut in between has not submitted anything."""
+        import signal as sg
+        drv = _drv()
+        for label, suite, cmd, name, tags, att in self._kinds(drv)[:3]:
+            def older(td):
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                self.assertEqual((_rsh(env, *cmd).returncode, self._has(run / name)), (0, "700001\n"))
+                slurm.over("700001", "CANCELLED")
+                return slurm, run, out, env
+            with self.subTest(f"{label}: the new job starts at once"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = older(td)
+                with _v29_held(slurm, env, cmd) as p:
+                    self.assertEqual(slurm.submitted(), ["700001", "700002"])
+                    self.assertEqual((self._has(run / name), self._has(run / f"{name}.over_700001")), (None, "700001\n"))
+                    rc, said = _v28_job(drv, slurm, "700002")
+                    (slurm.d / "release").touch()
+                    p.wait(timeout=120)
+                    told = p.stdout.read()
+                self.assertEqual((rc, p.returncode, self._has(run / name)), (0, 0, "700002\n"), (said, told[-600:]))
+                self.assertIn("job_id=700002", told)
+                self.assertEqual(_v28_verdict(drv, out), drv.VERDICT_PASS)
+            if label != "one arm":
+                continue
+            with self.subTest("it cannot be set aside"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = older(td)
+                _mkexe(slurm.fake.bin / "mv", 'case "$*" in *.over_*) exit 1 ;; esac\nexec /bin/mv "$@"\n')
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, slurm.submitted(), self._has(run / name)), (2, ["700001"], "700001\n"), p.stdout[-600:])
+                self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP .*nothing was submitted")
+                self.assertFalse((run / _V29_LOCK).exists())
+                (slurm.fake.bin / "mv").unlink()
+                self.assertEqual((_rsh(env, *cmd).returncode, self._has(run / name)), (0, "700002\n"))
+            with self.subTest("the command is killed before that"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = older(td)
+                d = slurm.d
+                _mkexe(slurm.fake.bin / "mv", f'case "$*" in *.over_*) touch "{d}/reached"; while [ -f "{d}/wait" ]; do sleep 0.02; done; exit 1 ;; esac\n'
+                                              'exec /bin/mv "$@"\n')
+                (d / "wait").touch()
+                p = subprocess.Popen(["bash", str(RUNNER), *cmd], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+                try:
+                    self.assertTrue(_v291_until(lambda: (d / "reached").exists()))
+                finally:
+                    os.killpg(p.pid, sg.SIGKILL)
+                    p.wait(timeout=60)
+                    (d / "wait").unlink()
+                (slurm.fake.bin / "mv").unlink()
+                self.assertEqual((slurm.submitted(), self._has(run / name), (run / _V29_LOCK).is_dir()), (["700001"], "700001\n", True))
+                p = _rsh(env, "release")
+                self.assertEqual((p.returncode, (run / _V29_LOCK).exists()), (0, False), p.stdout[-400:])
+                self.assertIn(_V291_NOTHING, p.stdout.strip().splitlines()[-1], "the older number is not this submission's")
+                self.assertEqual((_rsh(env, *cmd).returncode, self._has(run / name)), (0, "700002\n"))
+
+    def test_172_two_releases_at_the_same_time(self) -> None:
+        """CA29-06 (a6): 'release' in one terminal waits for a slow queue; 'release' in another one is answered, and the submission is
+        made again; then the first one's old answer arrives: it removed the new submission's lock, and the same attempt could
+        be submitted a second time.  Expected: it leaves what is not its own any more - the lock and the marker - and says so."""
+        import signal as sg
+        drv = _drv()
+        label, suite, cmd, name, tags, att = self._kinds(drv)[1]
+        for old in ("no such job", "a job that is over by now"):
+            with self.subTest(f"the slow answer: {old}"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                d, sq = slurm.d, slurm.fake.bin / "squeue"
+                with _v29_held(slurm, env, cmd, "before" if old == "no such job" else "hold") as p:
+                    os.killpg(p.pid, sg.SIGKILL)
+                    p.wait(timeout=120)
+                real = sq.read_text(encoding="utf-8")
+                (d / "slow").touch()
+                _mkexe(sq, f'if [ -f "{d}/slow" ]; then case "$*" in *"-n "*) rm -f "{d}/slow"; ans=$(bash "{sq}" "$@"); touch "{d}/slow_asked"; '
+                           f'for i in $(seq 1 1200); do if [ -f "{d}/slow_go" ]; then break; fi; sleep 0.05; done; printf "%s\\n" "$ans"; exit 0 ;; esac; fi\n'
+                           + real.split("\n", 1)[1])
+                slow = subprocess.Popen(["bash", str(RUNNER), "release"], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                try:
+                    self.assertTrue(_v291_until(lambda: (d / "slow_asked").exists()))
+                    self.assertEqual(_rsh(env, "release").returncode, 0)
+                    n = slurm.submitted()
+                    if n:
+                        slurm.over("700001", "CANCELLED")
+                    with _v29_held(slurm, env, cmd, "before") as p:   # made again: its lock, and sbatch is at work
+                        here = (run / _V29_LOCK / "what").read_text(encoding="utf-8")
+                        (d / "slow_go").touch()
+                        told = slow.communicate(timeout=120)[0]
+                        self.assertTrue((run / _V29_LOCK / "what").is_file(), "the lock of the running submission: " + told[-300:])
+                        self.assertEqual((run / _V29_LOCK / "what").read_text(encoding="utf-8"), here)
+                        self.assertIsNone(self._has(run / name), told[-300:])
+                        self.assertRegex(told, r"another command's")
+                        q = _rsh(env, *cmd)
+                        self.assertEqual((q.returncode, slurm.submitted()), (2, n), q.stdout[-400:])
+                        (d / "release").touch()
+                        said = p.stdout.read()
+                        p.wait(timeout=120)
+                finally:
+                    (d / "slow_go").touch()
+                    slow.wait(timeout=120)
+                    slow.stdout.close()
+                new = "700002" if n else "700001"
+                self.assertEqual((p.returncode, slurm.submitted(), self._has(run / name)), (0, [*n, new], new + "\n"), said[-600:])
+                self.assertFalse((run / _V29_LOCK).exists())
+        for who in ("the command that submitted", "release"):
+            with self.subTest(f"another submission has taken the lock when {who} has its number"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                lock, d = run / _V29_LOCK, slurm.d
+                take = f'if [ -f "{d}/queue_700001" ] && [ ! -f "{d}/taken" ]; then touch "{d}/taken"; rm -rf "{lock}"; mkdir "{lock}"; echo another > "{lock}/what"; fi\n'
+                if who == "release":
+                    self._cut(slurm, env, cmd)
+                _mkexe(slurm.fake.bin / "ln", take + 'exec /bin/ln "$@"\n')   # at the moment the number is put in its place
+                p = _rsh(env, *(cmd if who != "release" else ("release",)))
+                self.assertEqual((p.returncode, self._has(run / name)), (0, "700001\n"), p.stdout[-600:])
+                self.assertEqual((lock / "what").read_text(encoding="utf-8") if lock.is_dir() else None, "another\n")
+                self.assertIn("another command's", p.stdout)
+
+    def test_173_what_the_runner_says(self) -> None:
+        """CA29-08 (1 - 3) and the ends of CA29-01: messages that sent the operator in a circle or into a second launch."""
+        drv = _drv()
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+        kinds = self._kinds(drv)
+        for label, suite, cmd, name, tags, att in kinds[:3]:
+            with self.subTest(f"{label}: a cut submission is named first, with the command that settles it"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                self._cut(slurm, env, cmd)
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, slurm.submitted()), (2, ["700001"]))
+                self.assertIn("r3_run.sh release", p.stdout.strip().splitlines()[-1])
+                self.assertNotIn("CHECK_", p.stdout, "before any other check")
+            with self.subTest(f"{label}: the lock folder cannot be made"), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                _mkexe(slurm.fake.bin / "mkdir", f'case "$*" in *{_V29_LOCK}*) exit 1 ;; esac\nexec /bin/mkdir "$@"\n')
+                p = _rsh(env, *cmd)
+                last = p.stdout.strip().splitlines()[-1]
+                self.assertEqual((p.returncode, slurm.submitted()), (2, []), p.stdout[-400:])
+                self.assertRegex(last, r"^STOP .*could not be made.*nothing was submitted")
+                self.assertNotIn("release", last)
+                (slurm.fake.bin / "mkdir").unlink()
+                self.assertEqual(_rsh(env, *cmd).returncode, 0)
+        with self.subTest("arms have started and there is no number: no second launch, and where the number stands"), \
+                tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v29_folder(drv, Path(td), None)
+            _v2_write(drv, out, _v28_cut(drv, TAGS, env=drv.env_record(), job="654321"))
+            slurm.over("654321", "TIMEOUT")
+            for cmd in (_V28_START, ("rerun", "--arm", ids["R1"], *_V28_GO), _V28_CHANGE):
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, slurm.submitted()), (2, []), p.stdout[-400:])
+                self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP .*job_id.*jobid\.txt")
+            self.assertEqual((_rsh(env, "summary").returncode, _rsh(env, "bundle-partial").returncode), (0, 0))
+            (run / "jobid.txt").write_text("654321\n", encoding="utf-8")   # what the message asks for
+            p = _rsh(env, "rerun", "--arm", ids["R1"], *_V28_GO)
+            self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+        with self.subTest("nothing launched: nothing to sum up, to bundle or to run again"), tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v29_folder(drv, Path(td), None)
+            for cmd in (("summary",), ("bundle",), ("bundle-partial",), ("rerun", "--arm", ids["R1"], *_V28_GO), _V28_CHANGE):
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, p.stdout.strip().splitlines()[-1]), (2, "STOP nothing was launched from this folder"), cmd[0])
+        with self.subTest("sbatch refused, nothing in the queue: the words that say so"), tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v29_folder(drv, Path(td), None)
+            (slurm.d / "mode").write_text("refuse\n", encoding="utf-8")
+            p = _rsh(env, *_V28_START)
+            self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP sbatch submission failed \(rc=1\).*" + re.escape(_V291_NOTHING))
+        for emptied in (True, False):
+            with self.subTest("the accounting cannot be stored: " + ("the older answers are gone" if emptied else "the older answers still stand")), \
+                    tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v28_folder(drv, Path(td), _v28_cut(drv, ["R1"]))
+                slurm.over(_V28_LAUNCH, "TIMEOUT")
+                self.assertEqual(_rsh(env, "status").returncode, 0)
+                slurm.queued(_V28_LAUNCH, "RUNNING")
+                _mkexe(slurm.fake.bin / "mv", 'case "$*" in *job_accounting.txt*) exit 1 ;; esac\nexec /bin/mv "$@"\n')
+                # noclobber: '>' refuses a file that is there (a folder that takes no write; this test may run as root)
+                p = _rsh(env if emptied else dict(env, SHELLOPTS="noclobber"), "status")
+                self.assertEqual((p.returncode, drv.load_accounting(out)), (2, {} if emptied else {_V28_LAUNCH: "TIMEOUT"}), p.stdout)
+                self.assertRegex(p.stdout, r"STOP the accounting answers could not be stored .*" + (
+                    "no longer count" if emptied else "still stand there.* no rerun may be decided from this folder until it can be written"))
+                self.assertIs("no longer count" in p.stdout, emptied)
+
+
+class TestR3V291Start(unittest.TestCase):
+    """CA29-04 · 05 · 07 · 08, the tool's side: the start of an attempt."""
+
+    @staticmethod
+    def _limit(drv) -> dict:
+        return _v2_att(drv, "R9", 1, vals=s202_values(), env=drv.env_record(), cause="TIME_LIMIT",
+                       core_mut=lambda c: c.update(status="TIME_LIMIT", pinch_dwell_completed=False))
+
+    @staticmethod
+    def _child(fn) -> int:
+        pid = os.fork()
+        if pid == 0:
+            code = 7
+            try:
+                code = fn()
+            finally:
+                os._exit(code)
+        return pid
+
+    def test_174_runs_that_start_together(self) -> None:
+        """CA29-04 (b5 · b1; new in v2.9): the first runs of arms that never started were allowed and submitted; while one job was
+        between making its attempt folder and landing its start record, the others' guards refused their own permitted runs, and
+        the runner named damaged records.  Many reruns starting together did the same to each other's software key.  Expected: a
+        refused start looks again while an attempt has no record yet; a refusal for any other reason stands at once."""
+        import errno
+        drv = _drv()
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+        rest = [t for t in TAGS if t not in ("R1", "R2")]
+        J = _V28_LAUNCH
+
+        def run(out: Path, tag: str, job: str, look=None, att: int = 1) -> tuple[int, str, list]:
+            """The job of one arm; look(n) is called instead of its n-th pause."""
+            said, looks = io.StringIO(), []
+
+            def pause(s):
+                looks.append(s)
+                if look is not None:
+                    look(len(looks))
+            with _v27_arm(drv, job=job), contextlib.redirect_stdout(said), contextlib.redirect_stderr(said), mock.patch.object(time, "sleep", pause):
+                rc = drv.main(["--run", "--out", str(out), "--workers", "1", "--attempt", str(att), "--arms", ids[tag]])
+            return rc, said.getvalue(), looks
+
+        def folder(td: str, suite: dict, state: str = "COMPLETED") -> Path:
+            out = Path(td) / "out"
+            _v2_write(drv, out, suite)
+            (out / drv.ACCOUNTING_NAME).write_text(f"{J} {state}\n", encoding="utf-8")
+            return out
+        for one, two in (("R1", "R2"), ("R2", "R1")):
+            for end in ("lands its record", "gives up and takes its folder back"):
+                with self.subTest(f"{two} starts while {one} is starting; {one} {end}"), tempfile.TemporaryDirectory() as td:
+                    root, real = Path(td), drv.AttemptWriter.write
+                    out = folder(td, _v28_done(drv, rest))
+
+                    def write(self, name, obj):
+                        if name == drv.RUN_RECORD_NAME and obj["cause"] == "STARTED":
+                            (root / "there").touch()
+                            _v291_until(lambda: (root / "gate").exists())
+                            if end != "lands its record":
+                                raise OSError(errno.ENOSPC, "synthetic")
+                        return real(self, name, obj)
+
+                    def first():
+                        with mock.patch.object(drv.AttemptWriter, "write", write), mock.patch.object(drv, "make_summary"):
+                            return run(out, one, "700001")[0]
+                    pid = self._child(first)
+                    try:
+                        self.assertTrue(_v291_until(lambda: (root / "there").exists()))
+                        self.assertEqual(list((out / ids[one] / "attempt_1").iterdir()), [], "its folder is there, no record is")
+
+                        def look(n):
+                            if n == 2:
+                                (root / "gate").touch()
+                                _v291_until(lambda: ((out / ids[one] / "attempt_1" / drv.RUN_RECORD_NAME).exists()
+                                                     if end == "lands its record" else not (out / ids[one] / "attempt_1").exists()))
+                        rc, said, looks = run(out, two, "700002", look)
+                    finally:
+                        (root / "gate").touch()
+                        self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), 0)
+                    self.assertEqual((rc, len(looks)), (0, 2), said)
+                    self.assertEqual(looks, [2.0, 2.0])
+                    classes = {t: drv.resolve_suite(drv.load_out(out), accounting={J: "COMPLETED"})["per_arm"][ids[t]]["class"] for t in (one, two)}
+                    self.assertEqual(classes, {two: drv.CLASS_OK, one: drv.CLASS_OK if end == "lands its record" else drv.CLASS_TECH_TOOL})
+        with self.subTest("eight reruns are starting: the ninth waits for them"), tempfile.TemporaryDirectory() as td:
+            out = folder(td, _v28_cut(drv, TAGS, env=drv.env_record()), "TIMEOUT")
+            others = [t for t in TAGS if t != "R1"]
+            for t in others:
+                (out / ids[t] / "attempt_2").mkdir()
+
+            def land(n):
+                for t in others:
+                    drv.AttemptWriter(out / ids[t] / "attempt_2").write(drv.RUN_RECORD_NAME, run_record(
+                        drv, t, attempt=2, env=drv.env_record(), cause="STARTED", job_id="700009", earlier_job_states={J: "TIMEOUT"}))
+            rc, said, looks = run(out, "R1", "700001", land, 2)
+            self.assertEqual((rc, len(looks)), (0, 1), said)
+        with self.subTest("for two minutes, every two seconds"):
+            self.assertEqual((getattr(drv, "START_WAIT_S", None), getattr(drv, "START_LOOK_S", None)), (120.0, 2.0))
+        kw = {"START_WAIT_S": 1.0, "START_LOOK_S": 0.05}
+        for label, act in (("its folder only", lambda at: at.mkdir(parents=True)),
+                           ("its folder and its note", lambda at: (at.mkdir(parents=True), drv._atomic_write_json(drv.record_hashes_path(at), {
+                               **drv.RECORD_HASHES_HEAD, "closed": False, "writes": [{"file": drv.RUN_RECORD_NAME, "sha256": "0" * 64}]})))):
+            with self.subTest(f"a worker was killed while it started ({label}): the refusal stands after the wait"), \
+                    tempfile.TemporaryDirectory() as td, contextlib.ExitStack() as st:
+                for k, v in kw.items():
+                    st.enter_context(mock.patch.object(drv, k, v, create=True))
+                out = folder(td, _v28_done(drv, rest))
+                act(out / ids["R1"] / "attempt_1")
+                before, t0 = _v28_snap(out), time.monotonic()
+                rc, said, looks = run(out, "R2", "700002", lambda _n: _V291_SLEEP(0.05))
+                self.assertEqual((rc, _v28_snap(out)), (2, before), said)
+                self.assertRegex(said, r"FIRST_RUN_NOT_ALLOWED.*nothing was computed")
+                self.assertGreaterEqual(len(looks), 2)
+                self.assertGreaterEqual(time.monotonic() - t0, 1.0)
+        done = _v28_done(drv, ["R1"])
+
+        def edit(out):
+            p = out / ids["R1"] / "attempt_1" / drv.RUN_RECORD_NAME
+            p.write_bytes(p.read_bytes() + b" ")
+        for label, suite, act, state in (
+                ("an edited record", done, edit, "COMPLETED"),
+                ("an unreadable run record", _v28_cut(drv, ["R1"], env=drv.env_record()),
+                 lambda out: (out / ids["R1"] / "attempt_1" / drv.RUN_RECORD_NAME).write_text("null", encoding="utf-8"), "COMPLETED"),
+                ("the records removed", done, lambda out: [(out / ids["R1"] / "attempt_1" / f).unlink() for f in _V27_FILES], "COMPLETED"),
+                ("the launch still runs", done, lambda out: None, "RUNNING")):
+            with self.subTest(f"{label}: refused at once"), tempfile.TemporaryDirectory() as td:
+                out = folder(td, {**_v28_done(drv, rest), **suite}, state)
+                act(out)
+                rc, said, looks = run(out, "R2", "700002")
+                self.assertEqual((rc, looks), (2, []), said)
+        with self.subTest("the runner's words at that moment"), tempfile.TemporaryDirectory() as td:
+            out = folder(td, _v28_done(drv, rest))
+            (out / ids["R1"] / "attempt_1").mkdir(parents=True)
+            rc, line = _v27_cli(drv, "--rerun-check", "--out", str(out), "--arm", ids["R2"])
+            self.assertEqual(rc, 2)
+            self.assertRegex(line, r"reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm is just starting.*ask again in some minutes.*first author")
+
+    def test_175_an_error_after_the_folder_was_made(self) -> None:
+        """CA29-05 (b7 · b2; new in v2.9): test_149's sweep with one difference - the storage operation is done and then reports an
+        error (a network file system whose answer was lost).  At one operation, the mkdir of the attempt folder, the empty
+        folder stayed: the arm was closed for good and the log did not say so.  Expected: nothing stays at any operation; what
+        cannot be removed is named; another worker's folder is left alone."""
+        import errno
+        drv = _drv()
+        aid = drv.spec_by_tag()["R9"]["arm_id"]
+        limit = self._limit(drv)
+
+        def failing(k, exc, names):
+            n = [0]
+            real_open, real_sync, real_replace, real_mkdir = open, os.fsync, os.replace, Path.mkdir
+
+            def hit(what):
+                n[0] += 1
+                if n[0] == k:
+                    names.append(what)
+                    raise exc
+
+            def op(p, mode="r", *a, **kw):
+                fh = real_open(p, mode, *a, **kw)
+                if "w" in mode:
+                    try:
+                        hit("open")
+                    except BaseException:
+                        fh.close()
+                        raise
+                return fh
+            return [mock.patch.object(drv, "open", op, create=True),
+                    mock.patch.object(os, "fsync", lambda fd: (real_sync(fd), hit("fsync"))[1]),
+                    mock.patch.object(os, "replace", lambda a, b, *x, **y: (real_replace(a, b, *x, **y), hit(f"rename to {Path(b).name[:12]}"))[1]),
+                    mock.patch.object(Path, "mkdir", lambda self, *a, **kw: (real_mkdir(self, *a, **kw), hit(f"mkdir {self.name[:12]}"))[1])]
+        for attempt, first in ((1, {}), (2, {"R9": [limit]})):
+            for exc in (OSError(errno.EIO, "synthetic"), OSError(errno.ETIMEDOUT, "synthetic"), MemoryError("synthetic")):
+                swept = []
+                for k in range(1, 40):
+                    with tempfile.TemporaryDirectory() as td:
+                        out, names = Path(td) / "out", []
+                        _v2_write(drv, out, first)
+                        before = _v28_snap(out / aid)
+                        res, log = TestR3V28Start._work(drv, out, "R9", attempt, failing(k, exc, names))
+                        if res != "NOT_STARTED":
+                            break
+                        swept += names
+                        with self.subTest(f"attempt {attempt}, {type(exc).__name__} after {names}"):
+                            self.assertEqual(_v28_snap(out / aid), before)
+                            self.assertEqual(TestR3V28Start._work(drv, out, "R9", attempt)[0], "COMPLETE")
+                self.assertIn(f"mkdir attempt_{attempt}", swept)
+                self.assertGreaterEqual(len(swept), 10)
+
+        def made_then(exc, before=lambda at: None):
+            """The mkdir of the attempt folder: before(folder) first, then the real one (if there is no folder yet), then the error."""
+            real, hit = Path.mkdir, []
+
+            def mk(self, *a, **kw):
+                if self.name != "attempt_2" or hit:
+                    return real(self, *a, **kw)
+                hit.append(1)
+                before(self)
+                if not self.exists():
+                    real(self, *a, **kw)
+                raise exc
+            return mock.patch.object(Path, "mkdir", mk)
+
+        def refuse(*_a, **_k):
+            raise OSError(errno.EIO, "synthetic")
+        eio = OSError(errno.EIO, "synthetic")
+        with self.subTest("the empty folder cannot be removed either: it is named, and the arm is closed"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, {"R9": [limit]})
+            res, log = TestR3V28Start._work(drv, out, "R9", 2, [made_then(eio), mock.patch.object(Path, "rmdir", refuse), mock.patch.object(os, "rmdir", refuse)])
+            self.assertEqual((res, (out / aid / "attempt_2").is_dir()), ("NOT_STARTED", True))
+            self.assertRegex(log, r"\[NOT_STARTED\] .* attempt_2 \(.*the arm stays closed")
+        for label, exc in (("an error", eio), ("'it exists'", FileExistsError(errno.EEXIST, "synthetic"))):
+            with self.subTest(f"another worker's attempt is there, {label}: left alone"), tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                _v2_write(drv, out, {"R9": [limit]})
+                seen = []
+
+                def other(at):
+                    os.mkdir(at)
+                    _tool_write(drv, at, [(drv.RUN_RECORD_NAME, run_record(drv, "R9", attempt=2, cause="STARTED", job_id="900009"))])
+                    seen.append({f: h for f, h in _v28_snap(out / aid).items() if f.startswith("attempt_")})
+                res, log = TestR3V28Start._work(drv, out, "R9", 2, [made_then(exc, other)])
+                self.assertEqual((res, _v28_snap(out / aid)), ("NOT_STARTED", seen[0]), log)
+                self.assertNotIn("could not be removed", log)
+        for label, exc, k in (("before this worker came to its own", eio, 1), ("the folder of this moment", FileExistsError(errno.EEXIST, "synthetic"), None)):
+            with self.subTest(f"another worker's empty folder ({label}): left alone"), tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                _v2_write(drv, out, {"R9": [limit]})
+                at = out / aid / "attempt_2"
+
+                def act(e=exc):
+                    os.mkdir(at)
+                    raise e
+                patches = TestR3V28Start._failing(drv, k, act) if k else [made_then(exc, lambda p: os.mkdir(p))]
+                res, log = TestR3V28Start._work(drv, out, "R9", 2, patches)
+                self.assertEqual((res, at.is_dir()), ("NOT_STARTED", True), log)
+                if k is None:   # it may also be this worker's own (the answer of its mkdir was lost and the request sent again)
+                    self.assertRegex(log, r"\[NOT_STARTED\] .* attempt_2 was there already and is left alone.*the arm stays closed")
+
+    def test_176_the_note_goes_first_and_the_folder_last(self) -> None:
+        """CA29-07 (b3): a start that failed took back its folder first and its hash note second.  Between the two another worker could
+        make the same attempt, and its note was removed: cut later, its records read as damaged.  Expected: from the moment the
+        folder is gone, nothing more is removed."""
+        import errno
+        drv = _drv()
+        spec = drv.spec_by_tag()["R9"]
+        aid = spec["arm_id"]
+        for attempt, first in ((1, {}), (2, {"R9": [self._limit(drv)]})):
+            with self.subTest(f"attempt {attempt}"), tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "out"
+                out.mkdir()
+                _v2_write(drv, out, first)
+                at, seen = out / aid / f"attempt_{attempt}", []
+                real_rm, real_replace, real_exists = shutil.rmtree, os.replace, Path.exists
+
+                def second():
+                    looks = [at.name, at.name + drv.RECORD_HASHES_SUFFIX]   # it had looked for both before the first worker made them
+
+                    def exists(self, *a, **kw):
+                        if self.name in looks:
+                            looks.remove(self.name)
+                            return False
+                        return real_exists(self, *a, **kw)
+                    with _v27_arm(drv, lambda *_a: os._exit(66), job="700002"), mock.patch.object(Path, "exists", exists):
+                        drv._run_one_worker((spec, str(out), attempt, None))
+                    return 7
+
+                def rm(p, *a, **kw):
+                    real_rm(p, *a, **kw)
+                    if Path(p) == at and not seen:   # this worker's folder is gone: another one makes the same attempt and is cut
+                        seen.append(sorted(f.name for f in (out / aid).iterdir() if f.name.startswith(at.name)))
+                        with mock.patch.object(shutil, "rmtree", real_rm), mock.patch.object(os, "replace", real_replace):
+                            seen.append(_v27_child(second))
+
+                def rep(a, b, *x, **kw):
+                    if str(b).endswith(f"{at.name}/{drv.RUN_RECORD_NAME}"):
+                        raise OSError(errno.ENOSPC, "synthetic")
+                    return real_replace(a, b, *x, **kw)
+                res, log = TestR3V28Start._work(drv, out, "R9", attempt, [mock.patch.object(shutil, "rmtree", rm), mock.patch.object(os, "replace", rep)])
+                self.assertEqual((res, seen[1:]), ("NOT_STARTED", [66]), log)
+                got = drv.load_out(out)[aid][-1]
+                self.assertEqual((got["attempt"], got["binding"]["faults"]), (attempt, []), "the other worker's records")
+                self.assertEqual(drv.resolve_suite(drv.load_out(out), accounting={"700002": "TIMEOUT"})["per_arm"][aid]["class"], drv.CLASS_TECH_RESOURCE)
+                self.assertEqual(seen[0], [], "when the folder is gone, its note is gone")
+
+    def test_177_what_the_tool_says(self) -> None:
+        """CA29-08 (4 · 5; b4 · c2): a leftover reserve file, which counts as nothing, was said to close the arm; the name of a folder
+        that is no arm was printed with its digits replaced.  Expected: the words fit what stays, and a name can be found again."""
+        import errno
+        drv = _drv()
+        aid = drv.spec_by_tag()["R9"]["arm_id"]
+        with self.subTest("only the reserve stays"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            _v2_write(drv, out, {"R9": [self._limit(drv)]})
+            real_unlink, real_mkdir = Path.unlink, Path.mkdir
+
+            def unlink(self, *a, **kw):
+                if ".reserve." in self.name:
+                    raise OSError(errno.EIO, "synthetic")
+                return real_unlink(self, *a, **kw)
+
+            def mkdir(self, *a, **kw):
+                if self.name == "attempt_2":
+                    raise OSError(errno.ENOSPC, "synthetic")
+                return real_mkdir(self, *a, **kw)
+            res, log = TestR3V28Start._work(drv, out, "R9", 2, [mock.patch.object(Path, "unlink", unlink), mock.patch.object(Path, "mkdir", mkdir)])
+            self.assertEqual(res, "NOT_STARTED")
+            self.assertRegex(log, r"\[NOT_STARTED\] .*\.attempt_2\.reserve\..*counts as nothing")
+            self.assertNotIn("closed", log)
+            ra = drv.rerun_allowed(drv.load_out(out), aid)
+            self.assertEqual((ra["allowed"], ra.get("next_attempt")), (True, 2))
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            out = root / "out"
+            _v2_write(drv, out, _v28_done(drv, TAGS))
+            drv.make_summary(out, wall_s=0)
+            for name, want in (("copy_2026.12.22_of_R1", "copy_2026.12.22_of_R1"), ("R1 (1.5e-3)\n", "R1??1.5e-3??"), ("\uc0ac\ubcf8.1.25", "??.1.25"),
+                               ("x" * 80, "x" * 60)):
+                (out / name).mkdir()
+                with self.subTest(name=name):
+                    for partial in (False, True):
+                        rc, line = drv.make_bundle(out_dir=out, run_dir=root, dest=root / "b.tgz", partial=partial, extra_paths=[], deny_tokens=[])
+                        self.assertEqual(rc, 2)
+                        self.assertIn(f"({want})", line)
+                    rc, said = _v27_cli(drv, "--verify-out", "--out", str(out))
+                    self.assertEqual(rc, 2)
+                    self.assertIn(f"unexpected_folder:{want}", json.loads(said)["errors"])
+                (out / name).rmdir()
 
 
 class TestR3Readme(unittest.TestCase):
