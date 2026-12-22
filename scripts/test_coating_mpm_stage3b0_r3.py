@@ -12486,6 +12486,137 @@ class TestR3V291Start(unittest.TestCase):
                 (out / name).rmdir()
 
 
+# ---------------------------------------------------------------------------
+# Tool v2.9.2 (2026-12-22): the short check of v2.9.1 by a helper who had not written it (docs/reviews/
+# coating_stage3b0_r3_run_20261216/v292/check_20261222/REPORT.md, ledger CK291-01 / 02).  No wrong verdict, no attempt computed
+# twice and no finished result lost was found.  In two narrow sequences the number of a job that had started did not stand in its
+# marker any more: the end of that job was not asked for, and what it had left cut lost its one rerun.  Runner only.  Tests first.
+# Every arm function here is the stand-in: no MPM step is run.
+# ---------------------------------------------------------------------------
+
+
+def _v292_waits(slurm: _V28Slurm, tool: str, args: str, *, old_answer: bool = False) -> None:
+    """The next call of `tool` whose arguments match the shell pattern `args` waits until slurm.d/late_go is there; slurm.d/
+    late_asked says that it was made.  old_answer: what it answers is what it saw before the wait."""
+    d, exe = slurm.d, slurm.fake.bin / tool
+    real = f"/bin/{tool}"
+    if exe.exists():
+        real = str(exe.rename(slurm.fake.bin / f"{tool}_real"))
+    (d / "late").touch()
+    wait = f'touch "{d}/late_asked"; for i in $(seq 1 1200); do if [ -f "{d}/late_go" ]; then break; fi; sleep 0.05; done'
+    keep = f'a=$("{real}" "$@"); r=$?; {wait}; printf "%s\\n" "$a"; exit $r' if old_answer else wait
+    _mkexe(exe, f'case "$*" in {args}) if rm "{d}/late" 2>/dev/null; then {keep}; fi ;; esac\nexec "{real}" "$@"\n')
+
+
+@contextlib.contextmanager
+def _v292_meanwhile(slurm: _V28Slurm, env: dict, cmd, told: list):
+    """The runner command is at work and waits (_v292_waits) while the body runs; then it goes on to its end -> told = [exit code,
+    what it printed]."""
+    p = subprocess.Popen(["bash", str(RUNNER), *cmd], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        _v291_until(lambda: (slurm.d / "late_asked").exists() or p.poll() is not None)
+        yield p
+    finally:
+        (slurm.d / "late_go").touch()
+        said = p.communicate(timeout=120)[0]
+        told[:] = [p.returncode, said]
+
+
+class TestR3V292Submission(unittest.TestCase):
+    """CK291-01 / 02: the number of a job that has started stays in the marker of its submission, whatever other command is at work
+    in that moment: its end is asked for, and what it left cut gets the one rerun that the registration allows."""
+
+    _has = staticmethod(TestR3V291Submission._has)
+
+    def _one_rerun(self, slurm, env, arm: str, known: list) -> None:
+        p = _rsh(env, "rerun", "--arm", arm, *_V28_GO)
+        self.assertEqual((p.returncode, slurm.submitted()[:-1]), (0, known), p.stdout[-600:])
+        self.assertIn("attempt=2", p.stdout.strip().splitlines()[-1])
+
+    def test_178_a_launch_that_starts_and_is_lost_while_start_asks(self) -> None:
+        """CK291-01: 'start', given again while the launch waited, looked for attempts first and asked the queue and the accounting
+        afterwards.  A launch that started and was lost in between was 'over and recorded no attempt': its number was set
+        aside, a second launch submitted, the nine cut arms read as a tool fault and every rerun was refused.  Expected: the
+        folder is looked at again after the answers; nothing is submitted, the number stays, the arms get their rerun."""
+        import signal as sg
+        drv = _drv()
+        for how in ("its number was written down", "it writes its own number in that moment"):
+            with self.subTest(how), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), None)
+                mark, told = run / "jobid.txt", []
+                if how.startswith("its number"):
+                    self.assertEqual((_rsh(env, *_V28_START).returncode, self._has(mark)), (0, "700001\n"))
+                    _v292_waits(slurm, "squeue", '*"-j "*')
+                else:   # its command was killed inside sbatch, 'release' found no such job, the queue shows it only now
+                    with _v29_held(slurm, env, _V28_START, "before") as p:
+                        os.kill(p.pid, sg.SIGKILL)
+                        p.wait(timeout=120)
+                        self.assertEqual(_rsh(env, "release").returncode, 0)
+                    self.assertTrue(_v291_until(lambda s=slurm: (s.d / "queue_700001").exists()))
+                    self.assertIsNone(self._has(mark))
+                    _v292_waits(slurm, "ls", "*")   # the marker is read right after the look for attempts
+                with _v292_meanwhile(slurm, env, _V28_START, told) as p:
+                    self.assertIsNone(p.poll(), "it waits")
+                    self.assertEqual(sorted(out.glob("*/attempt_*")), [], "no attempt when it looked")
+                    _v291_node_lost(drv, slurm, "700001")
+                    slurm.over("700001", "NODE_FAIL")
+                self.assertEqual(len(list(out.glob("*/attempt_1/run_record.json"))), 9)
+                self.assertEqual((told[0], slurm.submitted(), self._has(mark)), (2, ["700001"], "700001\n"), told[1][-600:])
+                self.assertEqual((sorted(run.glob("jobid.txt.over_*")), (run / _V29_LOCK).exists()), ([], False))
+                self.assertRegex(told[1].strip().splitlines()[-1], r"^STOP .*arms have started.*use status / rerun")
+                self._one_rerun(slurm, env, drv.spec_by_tag()["R1"]["arm_id"], ["700001"])
+
+    def test_179_a_command_that_comes_back_late(self) -> None:
+        """CK291-02: a command had read the marker of an older job (over) and waited for a slow queue; on another login node, where
+        'ps' does not show it, 'release' gave its lock back and the same command submitted a job, which started.  The first
+        command then went on and renamed whatever the marker held: the number of the running job.  Expected: only the older
+        job's number is set aside; the running job keeps its own, and its rerun if it is cut; what the late command
+        submits all the same computes nothing."""
+        drv = _drv()
+        kinds = TestR3V291Submission._kinds(drv)
+        for label, suite, cmd, name, tags, _att in (kinds[0], kinds[3]):   # the two first attempts: each has a rerun left
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                mark, told = run / name, []
+                self.assertEqual((_rsh(env, *cmd).returncode, self._has(mark)), (0, "700001\n"))
+                slurm.over("700001", "CANCELLED")
+                node2 = Path(td) / "node2"
+                node2.mkdir()
+                _mkexe(node2 / "ps", "exit 1\n")
+                env2 = dict(env, PATH=f"{node2}:{env['PATH']}")
+                _v292_waits(slurm, "squeue", '*" -n "*"%i"*', old_answer=True)   # the look for its own job, after the lock
+                with _v292_meanwhile(slurm, env, cmd, told) as p:
+                    self.assertIsNone(p.poll(), "it waits")
+                    self.assertEqual(_rsh(env2, "release").returncode, 0)
+                    q = _rsh(env2, *cmd)
+                    self.assertEqual((q.returncode, self._has(mark)), (0, "700002\n"), q.stdout[-600:])
+                    _v291_node_lost(drv, slurm, "700002")   # up to here: it has started, its arms compute
+                    slurm.queued("700002", "RUNNING")
+                self.assertEqual((told[0], self._has(mark), self._has(run / f"{name}.over_700001")), (2, "700002\n", "700001\n"),
+                                 told[1][-600:])
+                self.assertRegex(told[1].strip().splitlines()[-1], r"^STOP ")
+                before = _v28_snap(out)
+                for jid in slurm.submitted()[2:]:
+                    rc, said = _v28_job(drv, slurm, jid)
+                    self.assertEqual((rc, _v28_snap(out)), (2, before), said)
+                    slurm.over(jid, "FAILED")
+                slurm.over("700002", "TIMEOUT")
+                self._one_rerun(slurm, env, drv.spec_by_tag()[tags[0]]["arm_id"], slurm.submitted())
+        with self.subTest("the marker changes hands between the look and the rename"), tempfile.TemporaryDirectory() as td:
+            label, suite, cmd, name, tags, _att = kinds[1]
+            slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+            mark, d = run / name, slurm.d
+            self.assertEqual(_rsh(env, *cmd).returncode, 0)
+            slurm.over("700001", "CANCELLED")
+            (d / "swap").touch()
+            _mkexe(slurm.fake.bin / "mv", f'case "$*" in *.over_*) if rm "{d}/swap" 2>/dev/null; then echo 654321 > "{mark}"; fi ;; esac\n'
+                                          'exec /bin/mv "$@"\n')
+            p = _rsh(env, *cmd)
+            self.assertEqual((p.returncode, slurm.submitted(), self._has(mark), (run / _V29_LOCK).exists()),
+                             (2, ["700001"], "654321\n", False), p.stdout[-600:])
+            self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP another submission .*nothing was submitted")
+
+
 class TestR3Readme(unittest.TestCase):
     def test_52_readme_states_rules_labels_and_scope(self) -> None:
         txt = README.read_text(encoding="utf-8")

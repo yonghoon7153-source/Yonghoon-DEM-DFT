@@ -1,0 +1,127 @@
+FFFFF
+======================================================================
+FAIL: test_178_a_launch_that_starts_and_is_lost_while_start_asks (scripts.test_coating_mpm_stage3b0_r3.TestR3V292Submission.test_178_a_launch_that_starts_and_is_lost_while_start_asks) [its number was written down]
+CK291-01: 'start', given again while the launch waited, looked for attempts first and asked the queue and the accounting
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_coating_mpm_stage3b0_r3.py", line 12564, in test_178_a_launch_that_starts_and_is_lost_while_start_asks
+    self.assertEqual((told[0], slurm.submitted(), self._has(mark)), (2, ["700001"], "700001\n"), told[1][-600:])
+AssertionError: Tuples differ: (0, ['700001', '700002'], '700002\n') != (2, ['700001'], '700001\n')
+
+First differing element 0:
+0
+2
+
+- (0, ['700001', '700002'], '700002\n')
+?  ^                   ^^^^^^^^^^^^
+
++ (2, ['700001'], '700001\n')
+?  ^           +        ^
+ : x|100/508/0/608
+  OK queue: no job named s3b0r3
+  OK qos cpu-60: used=20 + req=9 <= cap=60 (req + reserve 20 <= cap)
+  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)
+CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+  NOTE the launch (one per folder) was submitted as job 700001: that job is over (NODE_FAIL) and recorded no attempt - submitting again
+SUBMITTED job_id=700002 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+watch: watch -n 30 'squeue -u "$USER"; bash <tmp>/run/r3_run.sh status'
+
+
+======================================================================
+FAIL: test_178_a_launch_that_starts_and_is_lost_while_start_asks (scripts.test_coating_mpm_stage3b0_r3.TestR3V292Submission.test_178_a_launch_that_starts_and_is_lost_while_start_asks) [it writes its own number in that moment]
+CK291-01: 'start', given again while the launch waited, looked for attempts first and asked the queue and the accounting
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_coating_mpm_stage3b0_r3.py", line 12564, in test_178_a_launch_that_starts_and_is_lost_while_start_asks
+    self.assertEqual((told[0], slurm.submitted(), self._has(mark)), (2, ["700001"], "700001\n"), told[1][-600:])
+AssertionError: Tuples differ: (0, ['700001', '700002'], '700002\n') != (2, ['700001'], '700001\n')
+
+First differing element 0:
+0
+2
+
+- (0, ['700001', '700002'], '700002\n')
+?  ^                   ^^^^^^^^^^^^
+
++ (2, ['700001'], '700001\n')
+?  ^           +        ^
+ : x|100/508/0/608
+  OK queue: no job named s3b0r3
+  OK qos cpu-60: used=20 + req=9 <= cap=60 (req + reserve 20 <= cap)
+  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)
+CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+  NOTE the launch (one per folder) was submitted as job 700001: that job is over (NODE_FAIL) and recorded no attempt - submitting again
+SUBMITTED job_id=700002 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+watch: watch -n 30 'squeue -u "$USER"; bash <tmp>/run/r3_run.sh status'
+
+
+======================================================================
+FAIL: test_179_a_command_that_comes_back_late (scripts.test_coating_mpm_stage3b0_r3.TestR3V292Submission.test_179_a_command_that_comes_back_late) [the launch]
+CK291-02: a command had read the marker of an older job (over) and waited for a slow queue; on another login node, where
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_coating_mpm_stage3b0_r3.py", line 12595, in test_179_a_command_that_comes_back_late
+    self.assertEqual((told[0], self._has(mark), self._has(run / f"{name}.over_700001")), (2, "700002\n", "700001\n"),
+AssertionError: Tuples differ: (0, '700003\n', '700002\n') != (2, '700002\n', '700001\n')
+
+First differing element 0:
+0
+2
+
+- (0, '700003\n', '700002\n')
++ (2, '700002\n', '700001\n') : x|100/508/0/608
+  OK queue: no job named s3b0r3
+  OK qos cpu-60: used=20 + req=9 <= cap=60 (req + reserve 20 <= cap)
+  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)
+CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+  NOTE the launch (one per folder) was submitted as job 700001: that job is over (CANCELLED) and recorded no attempt - submitting again
+SUBMITTED job_id=700003 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+watch: watch -n 30 'squeue -u "$USER"; bash <tmp>/run/r3_run.sh status'
+
+
+======================================================================
+FAIL: test_179_a_command_that_comes_back_late (scripts.test_coating_mpm_stage3b0_r3.TestR3V292Submission.test_179_a_command_that_comes_back_late) [a late first run]
+CK291-02: a command had read the marker of an older job (over) and waited for a slow queue; on another login node, where
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_coating_mpm_stage3b0_r3.py", line 12595, in test_179_a_command_that_comes_back_late
+    self.assertEqual((told[0], self._has(mark), self._has(run / f"{name}.over_700001")), (2, "700002\n", "700001\n"),
+AssertionError: Tuples differ: (0, '700003\n', '700002\n') != (2, '700002\n', '700001\n')
+
+First differing element 0:
+0
+2
+
+- (0, '700003\n', '700002\n')
++ (2, '700002\n', '700001\n') :  qos cpu-60: used=20 + req=1 <= cap=60 (req + reserve 20 <= cap)
+  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)
+STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_CANCELLED summary=no probe=none
+  NOTE attempt 1 of this arm was submitted as job 700001: that job is over (CANCELLED) and recorded no attempt - submitting again
+SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C18_MU50_DT36H_S404 attempt=1 (this arm only; the evaluator allowed it)
+
+
+======================================================================
+FAIL: test_179_a_command_that_comes_back_late (scripts.test_coating_mpm_stage3b0_r3.TestR3V292Submission.test_179_a_command_that_comes_back_late) [the marker changes hands between the look and the rename]
+CK291-02: a command had read the marker of an older job (over) and waited for a slow queue; on another login node, where
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_coating_mpm_stage3b0_r3.py", line 12615, in test_179_a_command_that_comes_back_late
+    self.assertEqual((p.returncode, slurm.submitted(), self._has(mark), (run / _V29_LOCK).exists()),
+AssertionError: Tuples differ: (0, ['700001', '700002'], '700002\n', False) != (2, ['700001'], '654321\n', False)
+
+First differing element 0:
+0
+2
+
+- (0, ['700001', '700002'], '700002\n', False)
++ (2, ['700001'], '654321\n', False) : K qos cpu-60: used=20 + req=1 <= cap=60 (req + reserve 20 <= cap)
+  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)
+STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_CANCELLED summary=no probe=none
+  NOTE attempt 2 of this arm was submitted as job 700001: that job is over (CANCELLED) and recorded no attempt - submitting again
+SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 18.380s
+
+FAILED (failures=5)
