@@ -1,0 +1,221 @@
+1330 mutants
+m:55: SyntaxWarning: "is" with a literal. Did you mean "=="?
+m:165: SyntaxWarning: "is" with a literal. Did you mean "=="?
+Counter({'killed': 1099, 'SURVIVED(all)': 210, 'killed(timeout)': 14, 'SURVIVED(killed only by doc tests)': 7}) 1294 s
+SURVIVED(all) | L105: delete L106 `ks = tuple(ks)`
+SURVIVED(all) | L149: delete L151 `ks = _check_ks(ks)`
+SURVIVED(all) | L176: delete L181 `a_req = list(a_req)`
+SURVIVED(all) | L372: delete L374 `bonds = list(bonds)`
+SURVIVED(all) | L643: if->False `__name__ == '__main__'`
+SURVIVED(all) | L643: delete L649 `sys.exit(0 if unittest.main(module=_t, argv=[sys.argv[0]], exit=False).result.wasSuccessfu`
+SURVIVED(all) | L51: delete L53 `super().__init__(f'{reason}: {detail}' if detail else reason)`
+SURVIVED(all) | L185: if->False `len(lims) != len(a_req)`
+SURVIVED(all) | L185: delete L186 `raise WeakBoundaryError('length_mismatch', 'R_lim')`
+SURVIVED(all) | L258: if->False `not a_lo < stop`
+SURVIVED(all) | L258: delete L259 `raise WeakBoundaryError('linear80_degenerate')`
+SURVIVED(all) | L349: if->False `face.population not in ('inner', 'boundary')`
+SURVIVED(all) | L349: delete L350 `raise WeakBoundaryError('bad_population', str(face.face_id))`
+SURVIVED(all) | L412: if->False `bin_ not in ORIENT_BINS or population not in ('inner', 'boundary') or rows not i`
+SURVIVED(all) | L412: delete L413 `raise WeakBoundaryError('bad_row_key', f'{bin_} · {population} · {rows}')`
+SURVIVED(all) | L512: if->False `state not in STATES[1:] or q.get('handover') != 'GO'`
+SURVIVED(all) | L578: if->False `lines[0] != ','.join(COPY_COLUMNS) or lines[-1] != ''`
+SURVIVED(all) | L578: delete L579 `raise WeakBoundaryError('face_list_columns')`
+SURVIVED(all) | L644: if->False `'--selftest' not in sys.argv`
+SURVIVED(all) | L644: if->True `'--selftest' not in sys.argv`
+SURVIVED(all) | L644: delete L645 `sys.exit('쓰는 법: --selftest (시험 = scripts/test_req04_weak_boundary.py)')`
+SURVIVED(all) | L33: const 0->1
+SURVIVED(all) | L33: const 0->-1
+SURVIVED(all) | L39: str '2.5'->X
+SURVIVED(all) | L39: str '3.0'->X
+SURVIVED(all) | L51: None->0
+SURVIVED(all) | L67: drop operand 0 `x is None` of `x is None or isinstance(x, bool)`
+SURVIVED(all) | L87: drop operand 0 `d` of `d and (not -300 <= d.adjusted() <= 300)`
+SURVIVED(all) | L106: tuple->list in `tuple(ks)`
+SURVIVED(all) | L113: const 1->2
+SURVIVED(all) | L181: list->tuple in `list(a_req)`
+SURVIVED(all) | L190: delete L192 `continue`
+SURVIVED(all) | L212: max->min in `max((abs(u - a) / a for a, u in zip(vals, used)))`
+SURVIVED(all) | L265: tuple->list in `tuple((i for i, x in enumerate(a) if x < a_lo or x > stop))`
+SURVIVED(all) | L283: const 0.5->0.505
+SURVIVED(all) | L338: drop operand 0 `state not in STATES` of `state not in STATES or bond.broken_in not in ('',) + STATES[`
+SURVIVED(all) | L340: drop operand 0 `state == 'S3'` of `state == 'S3' or not bond.broken_in or STATES.index(bond.bro`
+SURVIVED(all) | L345: drop operand 0 `any((b.face_id != face.face_id for b in bonds))` of `any((b.face_id != face.face_id for b in bonds)) or len({b.bo`
+SURVIVED(all) | L347: drop operand 0 `face.s3_class not in ('bonded', 'pore_nbr', 'geo_only')` of `face.s3_class not in ('bonded', 'pore_nbr', 'geo_only') or (`
+SURVIVED(all) | L354: tuple->list in `tuple(sorted((b._replace(broken_in='') for b in bonds if alive(b, stat`
+SURVIVED(all) | L367: drop operand 1 `len({b.bond_id for b in run.bonds}) != len(run.bonds)` of `len(set(ids)) != len(ids) or len({b.bond_id for b in run.bon`
+SURVIVED(all) | L374: list->tuple in `list(bonds)`
+SURVIVED(all) | L412: Or->And in `bin_ not in ORIENT_BINS or population not in ('inner', 'boundary') or rows not i`
+SURVIVED(all) | L412: drop operand 0 `bin_ not in ORIENT_BINS` of `bin_ not in ORIENT_BINS or population not in ('inner', 'boun`
+SURVIVED(all) | L412: drop operand 1 `population not in ('inner', 'boundary')` of `bin_ not in ORIENT_BINS or population not in ('inner', 'boun`
+SURVIVED(all) | L412: drop operand 2 `rows not in ('all_faces', 'bonded_faces')` of `bin_ not in ORIENT_BINS or population not in ('inner', 'boun`
+SURVIVED(all) | L449: None->0
+SURVIVED(all) | L480: str 'exclusion_reasons'->X
+SURVIVED(all) | L512: Or->And in `state not in STATES[1:] or q.get('handover') != 'GO'`
+SURVIVED(all) | L512: drop operand 0 `state not in STATES[1:]` of `state not in STATES[1:] or q.get('handover') != 'GO'`
+SURVIVED(all) | L512: drop operand 1 `q.get('handover') != 'GO'` of `state not in STATES[1:] or q.get('handover') != 'GO'`
+SURVIVED(all) | L524: drop operand 0 `q.get('n_excluded_geom') != '0'` of `q.get('n_excluded_geom') != '0' and (not q.get('exclusion_re`
+SURVIVED(all) | L578: Or->And in `lines[0] != ','.join(COPY_COLUMNS) or lines[-1] != ''`
+SURVIVED(all) | L578: drop operand 0 `lines[0] != ','.join(COPY_COLUMNS)` of `lines[0] != ','.join(COPY_COLUMNS) or lines[-1] != ''`
+SURVIVED(all) | L578: drop operand 1 `lines[-1] != ''` of `lines[0] != ','.join(COPY_COLUMNS) or lines[-1] != ''`
+SURVIVED(all) | L583: if->False `len(cells) != len(COPY_COLUMNS)`
+SURVIVED(all) | L583: delete L584 `raise WeakBoundaryError('face_list_columns', text[:80])`
+SURVIVED(all) | L608: const 3->4
+SURVIVED(all) | L608: const 3->2
+SURVIVED(all) | L619: Lt->LtE in `n_W < 2`
+SURVIVED(all) | L633: LtE->Lt in `F_n * t_f <= 0`
+SURVIVED(all) | L643: str '__main__'->X
+SURVIVED(all) | L644: NotIn->In in `'--selftest' not in sys.argv`
+SURVIVED(all) | L140: set->list in `set(ks)`
+SURVIVED(all) | L182: list->tuple in `list(R_lim)`
+SURVIVED(all) | L196: delete L198 `continue`
+SURVIVED(all) | L224: Lt->LtE in `0 < eps < 1`
+SURVIVED(all) | L232: const 2->3
+SURVIVED(all) | L233: const 1->2
+SURVIVED(all) | L254: canon->str in `canon(a)`
+SURVIVED(all) | L258: Lt->LtE in `a_lo < stop`
+SURVIVED(all) | L266: tuple->list in `tuple(texts)`
+SURVIVED(all) | L266: tuple->list in `tuple((repr(u) for u in used))`
+SURVIVED(killed only by doc tests) | L400: str 'q_flags'->X
+SURVIVED(killed only by doc tests) | L400: str 'qa_flags'->X
+SURVIVED(killed only by doc tests) | L400: str 'dist_na_reason'->X
+SURVIVED(all) | L432: canon->str in `canon(math.pi * float(sum(disks, Fraction(0)) / A))`
+SURVIVED(all) | L433: canon->str in `canon(math.fsum((min(math.pi * float(d), float(a)) for d, a in zip(dis`
+SURVIVED(all) | L451: drop operand 0 `recs` of `recs or face_records(run, state)`
+SURVIVED(all) | L588: drop operand 1 `n0 != int(c['n_alive']) + dead` of `{len(x) for x in lists} != {int(c['n_alive'])} or n0 != int(`
+SURVIVED(all) | L619: const 2->3
+SURVIVED(all) | L633: Mult->Div in `F_n * t_f`
+SURVIVED(all) | L633: const 0->-1
+SURVIVED(all) | L644: str '--selftest'->X
+SURVIVED(all) | L649: swap ifexp `0 if unittest.main(module=_t, argv=[sys.argv[0]], exit=False).result.wasSuccessf`
+SURVIVED(all) | L53: swap ifexp `f'{reason}: {detail}' if detail else reason`
+SURVIVED(all) | L87: LtE->Lt in `-300 <= d.adjusted() <= 300`
+SURVIVED(all) | L87: LtE->Lt in `-300 <= d.adjusted() <= 300`
+SURVIVED(all) | L186: str 'length_mismatch'->X
+SURVIVED(all) | L186: str 'R_lim'->X
+SURVIVED(all) | L206: const 0->-1
+SURVIVED(all) | L212: Div->Mult in `abs(u - a) / a`
+SURVIVED(all) | L224: const 1->2
+SURVIVED(all) | L228: str 'log'->X
+SURVIVED(all) | L228: const 1->2
+SURVIVED(all) | L228: const 1->0
+SURVIVED(all) | L228: const 1->2
+SURVIVED(all) | L228: const 1->0
+SURVIVED(all) | L228: tuple->list in `tuple(texts)`
+SURVIVED(all) | L243: GtE->Gt in `x >= r`
+SURVIVED(all) | L244: str 'R 에 너무 가까운 결합'->X
+SURVIVED(all) | L259: str 'linear80_degenerate'->X
+SURVIVED(all) | L277: str 'n_types'->X
+SURVIVED(all) | L278: str 'weakest_a_req'->X
+SURVIVED(all) | L278: str 'weakest_a_used'->X
+SURVIVED(all) | L340: str 'S3'->X
+SURVIVED(all) | L350: str 'bad_population'->X
+SURVIVED(all) | L368: str '겹친 ID 또는 면 없는 결합'->X
+SURVIVED(all) | L384: str '%d,%d,%d,%s,%s'->X
+SURVIVED(all) | L384: sorted->list in `sorted(run.bonds)`
+SURVIVED(all) | L413: str 'bad_row_key'->X
+SURVIVED(all) | L418: canon->str in `canon(float(A))`
+SURVIVED(all) | L500: drop operand 0 `not isinstance(v, str)` of `not isinstance(v, str) or re.search('[,"\\r\\n]', v)`
+SURVIVED(all) | L513: str 'not_GO'->X
+SURVIVED(all) | L514: str 'internal_only'->X
+SURVIVED(all) | L515: str 'handover_column_missing:'->X
+SURVIVED(all) | L515: drop operand 0 `c != 'exclusion_reasons'` of `c != 'exclusion_reasons' and (not q.get(c))`
+SURVIVED(all) | L517: str 'S4_not_settled'->X
+SURVIVED(all) | L519: str 'force_source_unqualified'->X
+SURVIVED(all) | L521: str 'wcheck'->X
+SURVIVED(all) | L523: str 'exclusion_source'->X
+SURVIVED(all) | L524: str '0'->X
+SURVIVED(all) | L525: str 'exclusion_unreported'->X
+SURVIVED(all) | L527: str 'geom_increment_defect'->X
+SURVIVED(all) | L555: const 1->0
+SURVIVED(all) | L561: str '__'->X
+SURVIVED(all) | L579: str 'face_list_columns'->X
+SURVIVED(all) | L614: drop operand 1 `set(p.values()) - {'pass', 'exceed', 'na', 'nonfinite'}` of `set(p) != set(COMPONENTS) or set(p.values()) - {'pass', 'exc`
+SURVIVED(all) | L618: str 'na'->X
+SURVIVED(all) | L645: str '쓰는 법: --selftest (시험 = scripts/test_req0'->X
+SURVIVED(all) | L649: const 0->1
+SURVIVED(all) | L649: const 0->-1
+SURVIVED(all) | L649: const 1->2
+SURVIVED(all) | L649: const 1->0
+SURVIVED(all) | L87: const 300->301
+SURVIVED(all) | L87: const 300->299
+SURVIVED(all) | L128: str ' != '->X
+SURVIVED(all) | L207: str '결합 '->X
+SURVIVED(all) | L207: str ' 의 a_c = '->X
+SURVIVED(all) | L207: str ' · 걸린 결합 '->X
+SURVIVED(all) | L207: str ' 개'->X
+SURVIVED(all) | L212: abs->(lambda q: q) in `abs(u - a)`
+SURVIVED(all) | L228: const 0->1
+SURVIVED(all) | L228: const 0->-1
+SURVIVED(all) | L229: const 50->51
+SURVIVED(all) | L229: const 50->49
+SURVIVED(all) | L232: const 1->2
+SURVIVED(all) | L232: const 1->0
+SURVIVED(all) | L240: LtE->Lt in `abs(x - a) <= eps * a`
+SURVIVED(all) | L265: drop operand 1 `x > stop` of `x < a_lo or x > stop`
+SURVIVED(all) | L334: const 1000->1001
+SURVIVED(all) | L339: str ' · '->X
+SURVIVED(all) | L413: str ' · '->X
+SURVIVED(all) | L413: str ' · '->X
+SURVIVED(all) | L430: str 'q_flags'->X
+SURVIVED(all) | L514: str 'comp_fixed025'->X
+SURVIVED(all) | L524: str 'n_excluded_geom'->X
+SURVIVED(all) | L536: canon->str in `canon(f.A_GB_um2)`
+SURVIVED(all) | L540: canon->str in `canon(r.phi)`
+SURVIVED(all) | L540: canon->str in `canon(r.sigma)`
+SURVIVED(all) | L540: canon->str in `canon(r.G)`
+SURVIVED(all) | L568: str '__table.csv'->X
+SURVIVED(all) | L584: str 'face_list_columns'->X
+SURVIVED(all) | L591: Sub->Add in `-1 - m`
+SURVIVED(all) | L591: str '1'->X
+SURVIVED(all) | L591: str '1'->X
+SURVIVED(all) | L591: str '1'->X
+SURVIVED(all) | L596: canon->str in `canon(r.phi)`
+SURVIVED(all) | L596: canon->str in `canon(r.sigma)`
+SURVIVED(all) | L596: canon->str in `canon(r.G)`
+SURVIVED(all) | L53: str ': '->X
+SURVIVED(all) | L87: const 300->301
+SURVIVED(all) | L87: const 300->299
+SURVIVED(all) | L160: const 1->2
+SURVIVED(all) | L232: canon->str in `canon(rel_err)`
+SURVIVED(all) | L240: abs->(lambda q: q) in `abs(x - a)`
+SURVIVED(all) | L265: Lt->LtE in `x < a_lo`
+SURVIVED(all) | L265: Lt->GtE in `x < a_lo`
+SURVIVED(all) | L265: Gt->GtE in `x > stop`
+SURVIVED(all) | L428: canon->str in `canon(qs[k].value)`
+SURVIVED(all) | L430: str ';'->X
+SURVIVED(all) | L430: str ';'->X
+SURVIVED(all) | L443: canon->str in `canon(float(Fraction(len(ub), len(use))))`
+SURVIVED(all) | L444: canon->str in `canon(float(sum(ub, Fraction(0)) / A))`
+SURVIVED(all) | L512: const 1->0
+SURVIVED(all) | L515: str 'exclusion_reasons'->X
+SURVIVED(all) | L553: str 'run_id'->X
+SURVIVED(all) | L589: str '면 '->X
+SURVIVED(all) | L591: remove minus in `-1`
+SURVIVED(all) | L598: str '면 '->X
+SURVIVED(all) | L338: const 1->0
+SURVIVED(all) | L418: const 1->2
+SURVIVED(all) | L418: const 1->0
+SURVIVED(all) | L501: str ' = '->X
+SURVIVED(all) | L506: str '\n'->X
+SURVIVED(all) | L534: const 6->7
+SURVIVED(all) | L538: canon->str in `canon(b.a_req_um)`
+SURVIVED(all) | L539: canon->str in `canon(b.a_used_um)`
+SURVIVED(all) | L539: canon->str in `canon(b.F_rc_nN)`
+SURVIVED(all) | L560: str ' · '->X
+SURVIVED(all) | L584: const 80->81
+SURVIVED(all) | L584: const 80->79
+SURVIVED(all) | L591: const 1->2
+SURVIVED(all) | L591: const 1->0
+SURVIVED(all) | L419: Gt->GtE in `r.phi > 1.0`
+SURVIVED(all) | L419: Gt->LtE in `r.phi > 1.0`
+SURVIVED(all) | L419: Gt->LtE in `len(r.bonds) > 1`
+SURVIVED(all) | L468: str 'na_reason'->X
+SURVIVED(all) | L385: str '\n'->X
+SURVIVED(killed only by doc tests) | L396: str 'phi_area_total_cap1'->X
+SURVIVED(killed only by doc tests) | L396: str 'n_face_phi_gt1'->X
+SURVIVED(killed only by doc tests) | L396: str 'n_face_multi_bond'->X
+SURVIVED(all) | L419: const 1.0->1.01
+SURVIVED(all) | L649: False->True
+SURVIVED(killed only by doc tests) | L394: str 'n_face_bonded'->X
+SURVIVED(all) | L649: const 0->1
+SURVIVED(all) | L649: const 0->-1

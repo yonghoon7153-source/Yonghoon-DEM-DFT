@@ -1,0 +1,3 @@
+eligible cell typed HOLD, no reason -> {} | blockers other than the word: ['not_GO']
+3888 own-cell combinations typed GO: files made although the text says no: 21 | refused although the text says GO: 3 | {'HOLD source': 12, 'N/A normal': 6, 'contradiction': 12, 'word not for this arm': 8}
+18 states of the 2.5 hold with a clean 3.0 typed GO: 3.0 files made although the text says no: 13

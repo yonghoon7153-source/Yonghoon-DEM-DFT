@@ -1,0 +1,3 @@
+all_faces | phi p10/p50/p90 0.0 0.0 0.6097 | sigma median (count) 0.0 (area) 0.0 MPa | unbonded 0.666
+bonded_faces | phi p10/p50/p90 0.609781182761994 0.6097 0.6097 | sigma median (count) 51.294 (area) 51.294 MPa | unbonded N/A
+second case, all faces: sigma median by count 41.784 by area 0.0 MPa

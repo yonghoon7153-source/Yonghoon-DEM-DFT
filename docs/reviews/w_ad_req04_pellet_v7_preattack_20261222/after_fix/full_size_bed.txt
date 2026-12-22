@@ -1,0 +1,16 @@
+bed 0: 15854 faces, 258 edge cells | open part of a cell / its area: inner x y z 2.7e-15, edge x y 2.6e-15 (edge z 0.59) | smallest face / its cell 1.4e-11
+bed 1: 15878 faces, 251 edge cells | open part of a cell / its area: inner x y z 2.0e-15, edge x y 8.1e-16 (edge z 0.67) | smallest face / its cell 1.1e-10
+bed 2: 15809 faces, 256 edge cells | open part of a cell / its area: inner x y z 7.9e-16, edge x y 7.9e-16 (edge z 0.68) | smallest face / its cell 2.2e-10
+47541 faces in three beds | largest open part: inner 2.7e-15, edge x y 2.6e-15 | largest | |n|^2 - 1 | 4.4e-16
+Python 3.8.20: 15878 faces, 10432 bonds | 8 cells GO in 37.1 s, peak 372 MB
+MB per cell: faces.csv 10.699 (gz 1.840), table.csv 0.019 (gz 0.005), sentences.txt 0.009 (gz 0.001) | 72 cells 0.77 GB (gz 0.13)
+sha256 of all files together 5191713310f8f6b77b3d701ff43db1199e03ec35765eb6ba9c9e2000a0fce09d
+Python 3.11.18: 15878 faces, 10432 bonds | 8 cells GO in 28.9 s, peak 370 MB
+MB per cell: faces.csv 10.699 (gz 1.840), table.csv 0.019 (gz 0.005), sentences.txt 0.009 (gz 0.001) | 72 cells 0.77 GB (gz 0.13)
+sha256 of all files together 5191713310f8f6b77b3d701ff43db1199e03ec35765eb6ba9c9e2000a0fce09d
+Python 3.12.3: 15878 faces, 10432 bonds | 8 cells GO in 30.0 s, peak 345 MB
+MB per cell: faces.csv 10.699 (gz 1.840), table.csv 0.019 (gz 0.005), sentences.txt 0.009 (gz 0.001) | 72 cells 0.77 GB (gz 0.13)
+sha256 of all files together 5191713310f8f6b77b3d701ff43db1199e03ec35765eb6ba9c9e2000a0fce09d
+Python 3.13.18: 15878 faces, 10432 bonds | 8 cells GO in 30.6 s, peak 358 MB
+MB per cell: faces.csv 10.699 (gz 1.840), table.csv 0.019 (gz 0.005), sentences.txt 0.009 (gz 0.001) | 72 cells 0.77 GB (gz 0.13)
+sha256 of all files together 5191713310f8f6b77b3d701ff43db1199e03ec35765eb6ba9c9e2000a0fce09d

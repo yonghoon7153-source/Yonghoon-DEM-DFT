@@ -1,0 +1,17 @@
+[1] text = no handover, module:
+1a 2.5 hold S4_not_settled (N/A), 3.0 typed GO                                           ['hold_3p0']
+1b 2.5 W check fail (whole bed HOLD), 3.0 typed GO                                       ['hold_3p0']
+1c linear-80 radii, relative error 0.431, typed GO                                       ['hold_2p5']
+1d F_rc of W 0.56 in a file that says W 0.11 (sigma x2.256)                              ['hold_2p5']
+1e a_req = 0 on every bond                                                               ['hold_2p5']
+1f no bond in S3 at all                                                                  ['hold_2p5']
+1g W check 'pass' with components normal_na                                              ['hold_2p5']
+1h n_excluded_source 0 but reasons 'force_source:1'                                      ['hold_2p5']
+1i n_excluded_geom = nan / force_source = N/A                                            ['hold_2p5']
+    text = GO, module:
+1j S4 increment written as the module's own zero '0.0'                                   refused: go_contradicted: geom_increment_defect
+    eligible cell typed HOLD without a reason:
+1k                                                                                       no file
+[2] required sentence, same table, two readings
+    all_faces phi p10 0.0 | sigma_face median 0.0 MPa
+    bonded_faces phi p10 0.609 | sigma_face median 51.29 MPa
