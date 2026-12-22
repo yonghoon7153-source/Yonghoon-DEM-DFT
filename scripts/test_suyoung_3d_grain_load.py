@@ -3,8 +3,9 @@
 
   LayerA        no Taichi: pins, anchors, named changes, arguments, rounding bounds, checks, files
   LayerB        Taichi CPU: hand-made states with known answers on the record kernels
-  LayerC1..C5   Taichi CPU: the real program on small beds, every run in its own process on ONE thread
+  LayerC1..C6   Taichi CPU: the real program on small beds, every run in its own process on ONE thread
                 C1 bit identity   C2 record and command line   C3 hand-made beds   C4 wrong attributions   C5 full state
+                C6 fixed hold, shifted origin, a broken record, a run ended early
   LayerD        compiled code: every task of the program is the same with and without the record, record tasks write no
                 program field
   LayerE        a replaced function goes through the same mechanism and the record still holds
@@ -672,8 +673,8 @@ class LayerB(unittest.TestCase):
             "one wall step only": ("            add_node_loads(z_lid, v_plate_z)\n            if ti.static(which == 1):",
                                    "            if ti.static(which == 1):\n                add_node_loads(z_lid, v_plate_z)"),
             "equal split at common nodes": ("node_w[f, i, j, r] += wt\n", "node_w[f, i, j, r] += 1.0\n"),
-            "box edge not wrapped": ("i = (bx + di + nx) % nx\n                                        for dj",
-                                     "i = ti.max(0, ti.min(nx - 1, bx + di))\n                                        for dj"),
+            "box edge not wrapped": ("i = (bx + di + nx) % nx\n                                        wxz",
+                                     "i = ti.max(0, ti.min(nx - 1, bx + di))\n                                        wxz"),
             "loads to the next grain": ("return np.bincount(grain, weights", "return np.bincount((grain + 1) % n_am, weights"),
             "three bodies counted as two": ("                        if n >= 3:\n                            count[s, 2] += 1",
                                             "                        if n >= 4:\n                            count[s, 2] += 1"),
@@ -866,41 +867,6 @@ class LayerC2(unittest.TestCase):
         self.assertNotIn("@", text)
 
 
-    def test_c26_fixed_hold_and_shifted_origin(self):
-        """The other hold mode of the program, and a grid origin off the bed's: same grains, same numbers as the receipt."""
-        d = runs(fixed=dict(mode="on", cfg=dict(BED, lid_control="constant_v_fixed_hold")),
-                 shifted=dict(mode="on", cfg=dict(BED, grid_origin_shift_dx=[0.5, -0.25, 0.0])))
-        for tag in ("fixed", "shifted"):
-            head, a = head_and_arrays(d[tag])
-            self.assertEqual((tag, head["status"], head["checks"]["failed"]), (tag, "GRAIN_LOAD_OK", []))
-            self.assertEqual(head["checks"]["centres"]["states_compared"], 2)
-            self.assertGreater(head["rows"]["hold"], 1)
-
-    def test_c27_a_broken_record_does_not_stop_the_physics(self):
-        d = runs(locked=dict(mode="locked", cfg=BED), m_host=dict(mode="on", cfg=BED, mutant="host_error"))
-        head = json.loads((d["m_host"] / "receipt.grain_load.json").read_text())
-        self.assertEqual((head["status"], head["record_error"]), ("GRAIN_LOAD_RECORD_ERROR", "frame_end:ZeroDivisionError"))
-        self.assertGreater(head["rows"]["load"], 20)                    # what was there before is kept
-        self.assertEqual(stable_receipt(d["m_host"]), stable_receipt(d["locked"]))
-
-    def test_c28_a_run_ended_in_the_unloading_leaves_the_hold(self):
-        d = workdir() / "stopped"
-        d.mkdir(exist_ok=True)
-        code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import suyoung_3d_grain_load as gl, test_suyoung_3d_grain_load as t; "
-                "t.apply_mutant(gl, 'stopped_in_unload'); gl.main(json.loads(sys.argv[2]))")
-        args = ["RUN", "--", "RUN_3WAY", "--name", "s", "--am-model", "full_mpm", "--lx", "2.5", "--ly", "2.5", "--lz", "3.0", "--d-am", "1.2",
-                "--n-am", "4", "--dens-gen", "lab20261014", "--mu-am-se", "0.25", "--platen-mach", "0.015", "--arch", "cpu", "--target-gpa",
-                "0.05", "--cells", "4", "--hold-steps", "60", "--max-load-steps", "200", "--floor-bc", "k_floor", "--lid-bc", "linear",
-                "--lid-control", "two_stage_servo", "--out", "s.json"]
-        p = subprocess.run([sys.executable, "-c", code, str(HERE), json.dumps(args)], cwd=d, env=env1(), capture_output=True, text=True)
-        self.assertNotEqual(p.returncode, 0)
-        self.assertEqual(sorted(q.name for q in d.iterdir()), ["s.grain_load.json", "s.grain_load.npz", "s.grain_load.partial.json",
-                                                               "s.grain_load.partial.npz"])
-        for name, status in (("s.grain_load.json", "GRAIN_LOAD_PROGRAM_EXCEPTION"), ("s.grain_load.partial.json", "GRAIN_LOAD_PARTIAL_HOLD_DONE")):
-            head, a = self.gl.read_record(d / name)
-            self.assertEqual((head["status"], head["rows"], head["checks"]["ok"]), (status, {"load": 10, "hold": 3, "unload": 0}, True))
-
-
 @needs_ti
 class LayerC3(unittest.TestCase):
     """Hand-made beds in the real program: the answer is known."""
@@ -1015,6 +981,46 @@ class LayerC5(unittest.TestCase):
     def test_c52_unloading_repeated_from_the_file_is_bit_identical(self):
         line = [q for q in (self.d / "log.txt").read_text().split("\n") if q.startswith("CONTINUE ")]
         self.assertEqual(json.loads(line[0][9:]), {"x": True, "v": True, "C": True, "F": True})
+
+
+@needs_ti
+class LayerC6(unittest.TestCase):
+    """Other paths of the program and of the record."""
+
+    def test_c61_fixed_hold_and_shifted_origin(self):
+        """The other hold mode of the program, and a grid origin off the bed's: same grains, same numbers as the receipt."""
+        d = runs(fixed=dict(mode="on", cfg=dict(BED, lid_control="constant_v_fixed_hold")),
+                 shifted=dict(mode="on", cfg=dict(BED, grid_origin_shift_dx=[0.5, -0.25, 0.0])))
+        for tag in ("fixed", "shifted"):
+            head, a = head_and_arrays(d[tag])
+            self.assertEqual((tag, head["status"], head["checks"]["failed"]), (tag, "GRAIN_LOAD_OK", []))
+            self.assertEqual(head["checks"]["centres"]["states_compared"], 2)
+            self.assertGreater(head["rows"]["hold"], 1)
+
+    def test_c62_a_broken_record_does_not_stop_the_physics(self):
+        d = runs(locked=dict(mode="locked", cfg=BED), m_host=dict(mode="on", cfg=BED, mutant="host_error"))
+        head = json.loads((d["m_host"] / "receipt.grain_load.json").read_text())
+        self.assertEqual((head["status"], head["record_error"]), ("GRAIN_LOAD_RECORD_ERROR", "frame_end:ZeroDivisionError"))
+        self.assertGreater(head["rows"]["load"], 20)                    # what was there before is kept
+        self.assertEqual(stable_receipt(d["m_host"]), stable_receipt(d["locked"]))
+
+    def test_c63_a_run_ended_in_the_unloading_leaves_the_hold(self):
+        d = workdir() / "stopped"
+        d.mkdir(exist_ok=True)
+        code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import suyoung_3d_grain_load as gl, test_suyoung_3d_grain_load as t; "
+                "t.apply_mutant(gl, 'stopped_in_unload'); gl.main(json.loads(sys.argv[2]))")
+        args = ["RUN", "--", "RUN_3WAY", "--name", "s", "--am-model", "full_mpm", "--lx", "2.5", "--ly", "2.5", "--lz", "3.0", "--d-am", "1.2",
+                "--n-am", "4", "--dens-gen", "lab20261014", "--mu-am-se", "0.25", "--platen-mach", "0.015", "--arch", "cpu", "--target-gpa",
+                "0.05", "--cells", "4", "--hold-steps", "60", "--max-load-steps", "200", "--floor-bc", "k_floor", "--lid-bc", "linear",
+                "--lid-control", "two_stage_servo", "--out", "s.json"]
+        p = subprocess.run([sys.executable, "-c", code, str(HERE), json.dumps(args)], cwd=d, env=env1(), capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertEqual(sorted(q.name for q in d.iterdir()), ["s.grain_load.json", "s.grain_load.npz", "s.grain_load.partial.json",
+                                                               "s.grain_load.partial.npz"])
+        import suyoung_3d_grain_load as gl
+        for name, status in (("s.grain_load.json", "GRAIN_LOAD_PROGRAM_EXCEPTION"), ("s.grain_load.partial.json", "GRAIN_LOAD_PARTIAL_HOLD_DONE")):
+            head, a = gl.read_record(d / name)
+            self.assertEqual((head["status"], head["rows"], head["checks"]["ok"]), (status, {"load": 10, "hold": 3, "unload": 0}, True))
 
 
 # ---------------------------------------------------------------------------
