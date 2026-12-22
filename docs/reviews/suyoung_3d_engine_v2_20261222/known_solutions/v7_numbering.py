@@ -12,7 +12,7 @@ Runs     base;  renumber 1-3: other numbers of the bodies within each material, 
          volume-safe return mapping of the new engine (what the volume loss of the old float32 mapping does to this bed)
 Measured D = root mean square over all frames of the difference of the lid pressure from the base run (GPa); AM share of the lid load
          and floor pressure in the last frames (reported)
-Lines    [design V7] new rule: mean of D over the renumbered runs <= largest D of the shaken runs
+Lines    [design V7] new rule: mean of D over the renumbered runs <= largest D of the shaken runs (judged with three of each)
 """
 import argparse
 import json
@@ -78,7 +78,7 @@ def judge(touch, wall_touch, out):
                unsolved_share=float(b["unsolved"].sum() / max(b["iterated"].sum(), 1)), worst_unsolved_change=float(b["worst_change"].max()), sweeps_mean=float(b["sweeps_mean"][-20:].mean()),
                recolourings=float(b["recolourings"][-1]))
     common.write(f"v7_numbering_pair-{touch}_wall-{wall_touch}", out, dict(bed=BED, mach=MACH, frames=FRAMES, touch_rule=touch, wall_touch_rule=wall_touch),
-                 "mean D(renumber) <= max D(shake)", res, {"V7": bool(np.mean(ren) <= max(shk))} if ren and shk else {})
+                 "mean D(renumber) <= max D(shake)", res, {"V7": bool(np.mean(ren) <= max(shk))} if min(len(ren), len(shk)) >= 3 else {})
 
 
 def main():
