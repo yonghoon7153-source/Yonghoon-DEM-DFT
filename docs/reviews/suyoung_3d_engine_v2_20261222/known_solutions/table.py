@@ -17,6 +17,7 @@ def pct(q):
 
 def rows(out):
     J = {p.stem: json.loads(p.read_text()) for p in sorted(Path(out).glob("*.json"))}
+    J = {k: d for k, d in J.items() if "result" in d}
     add = []
 
     def put(problem, line, result, passed):
@@ -46,7 +47,9 @@ def rows(out):
             put(what, "finite elements 5 % from 2 cells", f"worst {pct(r['worst_against_fe'])[1:]}, mean {pct(r['mean_against_fe'])}; F / F_fe " + ", ".join(f"{at[q][1]:.3f} at {q}" for q in pick)
                 + f"; load begins at d = {r['load_begins_at_d_cells']:+.2f} cell", d["passed"]["V3 against finite elements"])
             if "V5" in d["passed"]:
-                put("V5 press and open: " + what[3:], "work back 95 %, no pull", f"work back {100 * r['work_back']:.1f} %, lowest lid load {r['lowest_lid_load']:.1g}, after parting {r['lid_load_at_end']:.1g}", d["passed"]["V5"])
+                early = r["lid_load_at_end"] > 0                      # the first run of 'none' opened 1.5 cells, that rule still pushes there
+                put("V5 press and open: " + what[3:], "work back 95 %, no pull", f"work back {100 * r['work_back']:.1f} %, lowest lid load {r['lowest_lid_load']:.1g}, "
+                    + ("still under load at the end: not judged" if early else "zero after parting"), None if early else d["passed"]["V5"])
         elif k.startswith("v6_"):
             i = d["inputs"]
             put(f"V6 ball {r['motion']} on a {i['theta_deg']:g} deg slope, {i['cells_per_diameter']} cells, rule '{i['touch_rule']}'" + (", " + i["start"] if k.endswith("_drop") else ""), "acceleration 5 %",
@@ -54,11 +57,19 @@ def rows(out):
                 f"stands at {r['ball_rides_at_cells']:+.2f} cell (Hertz {-r['hertz_sink_cells']:+.2f})",
                 d["passed"]["V6"])
         elif k.startswith("v7_"):
-            i, D = d["inputs"], r["D_gpa"]
-            mean = lambda s: sum(D[q] for q in D if q.startswith(s)) / max(1, sum(q.startswith(s) for q in D))
-            put(f"V7 small bed, other numbers and colours, rule '{i['touch_rule']}'", "mean D(renumber) <= max D(shake)", f"renumbered {1e3 * mean('renumber'):.3f} MPa, shaken up to "
-                f"{1e3 * max(D[q] for q in D if q.startswith('shake')):.3f} MPa (rms over the pressing to {r['end']['p_lid_gpa'] * 1e3:.0f} MPa); old rule: recoloured {1e3 * mean('old_recolour'):.2f} MPa, "
-                f"shaken {1e3 * mean('old_shake'):.3f} MPa", d["passed"].get("V7"))
+            i, D, at = d["inputs"], r["D_gpa"], r["when_lid_reaches_0_30_gpa"]
+            few = lambda s: ", ".join(f"{1e6 * D[q]:.3g}" for q in sorted(D) if q.startswith(s)) or "-"
+            put(f"V7 small bed, other numbers and colours, rule '{i['touch_rule']}', walls '{i['wall_touch_rule']}'", "mean D(renumber) <= max D(shake)",
+                f"renumbered {few('renumber')} kPa, shaken {few('shake')} kPa (rms over the pressing, end {r['end']['p_lid_gpa'] * 1e3:.0f} MPa); old rule: recoloured {few('old_recolour')} kPa, shaken "
+                f"{few('old_shake')} kPa; lid height at 0.30 GPa " + ", ".join(f"{q} {at[q]['lid_height_um']:.3f} um" for q in ("base", "old_base", "old_volume") if at.get(q)), d["passed"].get("V7"))
+        elif k == "v4_soft_sphere":
+            o = r["against_24_cells"]
+            for w in ("mirror", "none"):
+                put(f"V4 (extra) soft SE sphere, walls '{w}'", "12 against 24 cells 5 %", "largest change against 24 cells: " + ", ".join(f"{c} cells {100 * max(abs(q) for q in o[f'{w} {c}']):.1f} %" for c in (8, 12, 16)),
+                    d["passed"][f"V4 {w}"])
+        elif k == "old_volume_loss":
+            put("finding, old program: volume of yielding SE points", "none", f"ln det F {r['drift_per_yielding_step']:+.2e} per yielding step (spread {r['spread']:.0e}), points that never yielded "
+                f"{r['drift_of_points_that_never_yielded']:+.1e} in {d['inputs']['steps']} steps; {1e3 * r['believed_pressure_gpa_after_10000_yielding_steps']:.0f} MPa after 10,000 yielding steps", None)
     return add
 
 

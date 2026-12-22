@@ -1,0 +1,96 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v3_one_24c_pair-local_gap_wall-mirror_unload",
+ "engine_sha256": "8c173e09df6e4e704ea810dd944d42bd973e400dd8c544237da412418efd3da0",
+ "inputs": {
+  "e_gpa": 140.0,
+  "nu": 0.25,
+  "rho": 2.9573170731707314,
+  "friction": 0.25,
+  "cells_per_diameter": 24,
+  "box_diameters": 1.25,
+  "start_gap_cells": 3.0,
+  "mach": 0.01,
+  "depth_cells": 4.2,
+  "shift_cells": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "touch_rule": "local_gap",
+  "wall_touch_rule": "mirror",
+  "guide": true,
+  "dt": 0.0008845106070965635
+ },
+ "pass_line": {
+  "hertz": "|F/F_hertz - 1| <= 0.05 for d >= 2.0 cells",
+  "fe": "|F/F_fe - 1| <= 0.05 for d >= 2.0 cells",
+  "v5": "work back >= 0.95, no pull"
+ },
+ "passed": {
+  "V3 against Hertz": false,
+  "V3 against finite elements": true,
+  "V5": true
+ },
+ "result": {
+  "points": 57856,
+  "frames": 256,
+  "window_cells": [
+   2.0,
+   4.22
+  ],
+  "worst_against_hertz": 0.4085614083722351,
+  "mean_against_hertz": 0.3135938142621249,
+  "worst_against_fe": 0.0099200854586744,
+  "mean_against_fe": -0.0044683625746566496,
+  "hertz_own_error_in_window": [
+   0.22713332536454334,
+   0.4166671147254777
+  ],
+  "at_cells": {
+   "0.5": [
+    1.2764,
+    1.1715
+   ],
+   "1": [
+    1.2192,
+    1.0699
+   ],
+   "1.5": [
+    1.1853,
+    1.0014
+   ],
+   "2": [
+    1.2196,
+    0.9952
+   ],
+   "2.5": [
+    1.2648,
+    0.9989
+   ],
+   "3": [
+    1.3061,
+    0.9981
+   ],
+   "3.5": [
+    1.3398,
+    0.9915
+   ],
+   "4": [
+    1.3883,
+    0.9943
+   ]
+  },
+  "load_begins_at_d_cells": 0.05999999999933259,
+  "lid_floor_difference": 0.004154139410587702,
+  "sideways_cells": 0.0,
+  "guide_takes_of_lid_work": 2.659023479689287e-05,
+  "sideways_cells_unload": 0.0,
+  "guide_takes_of_lid_work_all": 0.013210676050259442,
+  "work_back": 0.9686402668930819,
+  "lowest_lid_load": 0.0,
+  "lid_load_at_end": 0.0,
+  "opens_at_d_cells": 0.05999999999933259
+ }
+}

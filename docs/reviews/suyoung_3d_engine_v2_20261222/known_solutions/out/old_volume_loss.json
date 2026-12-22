@@ -1,0 +1,47 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "old_volume_loss",
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "bed": {
+   "lx_um": 2.5,
+   "ly_um": 2.5,
+   "lz_um": 3.0,
+   "d_am_um": 1.2,
+   "n_am_target": 4,
+   "seed": 101,
+   "dens_gen": "lab20261014",
+   "cells_per_d_se": 4
+  },
+  "run": {
+   "mu_am_se": 0.25,
+   "platen_mach": 0.015,
+   "target_gpa": 0.3,
+   "max_load_steps": 4000,
+   "hold_steps": 60,
+   "max_unload_steps": 100,
+   "trace_every_frames": 5,
+   "floor_bc": "k_floor",
+   "lid_bc": "linear",
+   "lid_control": "two_stage_servo"
+  },
+  "steps": 1000,
+  "locked_program_sha256": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de"
+ },
+ "pass_line": "none (finding about the old program)",
+ "passed": {},
+ "result": {
+  "points_se": 1285,
+  "points_with_more_than_200_yielding_steps": 831,
+  "most_yielding_steps": 927,
+  "drift_mean": -0.0004122847744551151,
+  "drift_per_yielding_step": -7.047757316608808e-07,
+  "spread": 7.138428304824594e-08,
+  "drift_of_points_that_never_yielded": -1.5681449700992252e-05,
+  "drift_am": -9.322736445873247e-06,
+  "bulk_modulus_gpa": 26.261904761904756,
+  "believed_pressure_gpa_after_10000_yielding_steps": 0.18508753143379794,
+  "lid_pressure_gpa": 0.17578471899032594
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v0_flight",
+ "engine_sha256": "26fdf50a69797b04ba6206bab6de337d69b80ddeee5628ae785b56786866a8ac",
+ "inputs": {
+  "cells_per_diameter": 16,
+  "flight_mach": [
+   0.05,
+   0.02,
+   -0.004
+  ],
+  "rim_mach": 0.05
+ },
+ "pass_line": {
+  "momentum": 1e-05,
+  "shape_cells": 0.02
+ },
+ "passed": {
+  "V0": true
+ },
+ "result": {
+  "points": 17256,
+  "steps": 5020,
+  "turns": 0.9986972679016435,
+  "momentum_change": 2.468821255668818e-06,
+  "spin_change": 7.966118815915756e-06,
+  "shape_cells": 0.012818879302493258,
+  "surface_points_cells": 0.012812817447303892,
+  "kinetic_energy_change": -0.0004940358607208317,
+  "wall_load": 0.0
+ }
+}

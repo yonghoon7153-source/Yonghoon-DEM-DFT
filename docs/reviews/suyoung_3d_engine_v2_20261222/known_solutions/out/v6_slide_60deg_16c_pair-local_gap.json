@@ -1,0 +1,37 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v6_slide_60deg_16c_pair-local_gap",
+ "engine_sha256": "26fdf50a69797b04ba6206bab6de337d69b80ddeee5628ae785b56786866a8ac",
+ "inputs": {
+  "e_gpa": 140.0,
+  "nu": 0.25,
+  "rho": 2.9573170731707314,
+  "friction": 0.25,
+  "theta_deg": 60.0,
+  "rho_g_D_over_E": 0.002,
+  "cells_per_diameter": 16,
+  "touch_rule": "local_gap",
+  "slab_density_ratio": 1.0,
+  "start": "at rest on the slope, then tilted smoothly"
+ },
+ "pass_line": "|a / a_exact - 1| <= 0.05",
+ "passed": {
+  "V6": true
+ },
+ "result": {
+  "points": 35688,
+  "steps": 6820,
+  "motion": "slides",
+  "exact_over_g": 0.62467012031815,
+  "measured_over_g": 0.6096792251921815,
+  "relative_error": -0.023998098577747595,
+  "hertz_sink_cells": 0.16437562597676364,
+  "hertz_contact_radius_cells": 1.1467366776266072,
+  "bounce_period_steps": 1441.031808813486,
+  "rim_over_centre_acceleration": 0.5102646630558179,
+  "ball_rides_at_cells": -0.14275537556581064,
+  "ball_over_slab_mass": 0.930842267730309,
+  "up_down_cells": 0.020163060559678314
+ }
+}

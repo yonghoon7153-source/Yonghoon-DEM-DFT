@@ -1,0 +1,46 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "wall_give_1d",
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "height_cells": 16,
+  "mach": 0.0005
+ },
+ "pass_line": "none (look for a cause)",
+ "passed": {},
+ "result": {
+  "both_walls_give_way_cells_at_strain": {
+   "node, floor 0 cell above a node": {
+    "0.01": 0.0053,
+    "0.02": 0.0162,
+    "0.04": 0.0321
+   },
+   "node, floor 0.3 cell above a node": {
+    "0.01": 0.0071,
+    "0.02": 0.0175,
+    "0.04": 0.0574
+   },
+   "plane, floor 0 cell above a node": {
+    "0.01": 0.0475,
+    "0.02": 0.233,
+    "0.04": 0.2397
+   },
+   "plane, floor 0.3 cell above a node": {
+    "0.01": -0.0004,
+    "0.02": 0.0036,
+    "0.04": 0.2132
+   },
+   "mirror, floor 0 cell above a node": {
+    "0.01": 0.0001,
+    "0.02": 0.0001,
+    "0.04": -0.0001
+   },
+   "mirror, floor 0.3 cell above a node": {
+    "0.01": -0.0001,
+    "0.02": -0.0006,
+    "0.04": 0.0068
+   }
+  }
+ }
+}

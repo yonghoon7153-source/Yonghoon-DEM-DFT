@@ -1,0 +1,61 @@
+part,kind,bodies,nodes,unsolved,several_answers,worst,worst_of_unsolved,line,passed
+"A exact, no friction",no wall,3,40,0,0,2.2862072214207648e-07,0.0,0.0001,True
+"A exact, no friction",floor,3,40,1,0,1.1362075798185736e-06,0.006403151014950766,0.0001,True
+"A exact, no friction",lid,3,40,0,0,1.5102237281668027e-06,0.0,0.0001,True
+"A exact, no friction","floor, gaps",3,40,0,0,2.4204760506960215e-06,0.0,0.0001,True
+"A exact, no friction",masses 1e-3 - 1,3,40,0,0,6.26684832616017e-07,0.0,0.0001,True
+"A exact, no friction",no wall,4,40,0,0,2.9700285236668883e-06,0.0,0.0001,True
+"A exact, no friction",floor,4,40,7,0,4.193346578678002e-06,0.0030997044944260565,0.0001,True
+"A exact, no friction",lid,4,40,3,0,2.6777844228786756e-06,0.004601787896088317,0.0001,True
+"A exact, no friction","floor, gaps",4,40,0,0,3.007608432876637e-06,0.0,0.0001,True
+"A exact, no friction",masses 1e-3 - 1,4,40,1,0,3.3549325356408366e-06,0.0002542818658505554,0.0001,True
+"A exact, no friction",no wall,5,40,2,0,3.890228318402951e-06,0.003323654943539127,0.0001,True
+"A exact, no friction",masses 1e-3 - 1,5,40,1,0,1.855232143977044e-06,0.00902195039408644,0.0001,True
+"A exact, no friction",no wall,6,6,3,0,1.3903476687221184e-06,0.0031786147413234026,0.0001,True
+"B renumbering, given order",no wall,3,30,1,0,3.0053966131027798e-06,0.0005457697159218638,1e-05,True
+"B renumbering, heaviest first",no wall,3,30,1,0,0.0,0.0,1e-05,True
+"B renumbering, given order",floor,3,30,5,0,4.1467392834625544e-06,0.0007612441318593019,1e-05,True
+"B renumbering, heaviest first",floor,3,30,5,0,0.0,0.0,1e-05,True
+"B renumbering, given order",lid,3,30,2,0,7.881406050033642e-06,0.0002894190911098972,1e-05,True
+"B renumbering, heaviest first",lid,3,30,1,0,0.0,0.0,1e-05,True
+"B renumbering, given order","floor, gaps",3,30,2,0,2.513292768929451e-06,0.0010632654639616923,1e-05,True
+"B renumbering, heaviest first","floor, gaps",3,30,1,0,0.0,0.0,1e-05,True
+"B renumbering, given order",masses 1e-3 - 1,3,30,2,0,2.5254949627162256e-06,0.0002019668975308734,1e-05,True
+"B renumbering, heaviest first",masses 1e-3 - 1,3,30,1,0,0.0,0.0,1e-05,True
+"B renumbering, given order",no wall,4,30,7,0,1.1195321568148693e-05,0.005896107457485291,1e-05,False
+"B renumbering, heaviest first",no wall,4,30,6,0,0.0,0.0,1e-05,True
+"B renumbering, given order",floor,4,30,7,0,3.06361295704889e-06,0.007749749680151131,1e-05,True
+"B renumbering, heaviest first",floor,4,30,5,0,0.0,0.0,1e-05,True
+"B renumbering, given order",lid,4,30,9,0,4.474056787648265e-06,0.0011296072393783322,1e-05,True
+"B renumbering, heaviest first",lid,4,30,9,0,0.0,0.0,1e-05,True
+"B renumbering, given order","floor, gaps",4,30,0,0,6.1292722187672794e-06,6.1292722187672794e-06,1e-05,True
+"B renumbering, heaviest first","floor, gaps",4,30,0,0,0.0,0.0,1e-05,True
+"B renumbering, given order",masses 1e-3 - 1,4,30,7,0,5.727750286542209e-06,0.020096338992176586,1e-05,True
+"B renumbering, heaviest first",masses 1e-3 - 1,4,30,4,0,0.0,0.0,1e-05,True
+"B renumbering, given order",no wall,5,30,12,2,5.16295811690395e-06,0.014810427066396863,1e-05,True
+"B renumbering, heaviest first",no wall,5,30,9,0,0.0,0.0,1e-05,True
+"B renumbering, given order",floor,5,30,11,0,7.509634045120188e-06,0.010323556438474676,1e-05,True
+"B renumbering, heaviest first",floor,5,30,7,0,0.0,0.0,1e-05,True
+"B renumbering, given order",lid,5,30,17,3,3.8116690786532175e-06,0.007718931156638785,1e-05,True
+"B renumbering, heaviest first",lid,5,30,13,0,0.0,0.0,1e-05,True
+"B renumbering, given order","floor, gaps",5,30,6,0,5.8263548706506354e-06,0.004443026192643051,1e-05,True
+"B renumbering, heaviest first","floor, gaps",5,30,6,0,0.0,0.0,1e-05,True
+"B renumbering, given order",masses 1e-3 - 1,5,30,9,1,3.1461026824209568e-06,0.05958621081941658,1e-05,True
+"B renumbering, heaviest first",masses 1e-3 - 1,5,30,6,0,0.0,0.0,1e-05,True
+"B renumbering, given order",no wall,6,30,15,2,6.704935413941418e-06,0.02788986656244207,1e-05,True
+"B renumbering, heaviest first",no wall,6,30,15,0,0.0,0.0,1e-05,True
+"B renumbering, given order",floor,6,30,9,3,4.526232370532543e-06,0.10514589408407311,1e-05,True
+"B renumbering, heaviest first",floor,6,30,4,0,0.0,0.0,1e-05,True
+"B renumbering, given order",lid,6,30,14,0,4.351910556590925e-06,0.012186715360222863,1e-05,True
+"B renumbering, heaviest first",lid,6,30,12,0,0.0,0.0,1e-05,True
+"B renumbering, given order","floor, gaps",6,30,6,0,6.262612283295183e-06,0.005425886071203558,1e-05,True
+"B renumbering, heaviest first","floor, gaps",6,30,5,0,0.0,0.0,1e-05,True
+"B renumbering, given order",masses 1e-3 - 1,6,30,12,0,3.484560425052207e-06,0.015991391541812734,1e-05,True
+"B renumbering, heaviest first",masses 1e-3 - 1,6,30,8,0,0.0,0.0,1e-05,True
+C against the 2D solver,"2D acceptance, 360, mass range 1e0",3-5,120,0,0,1.0227995983215485e-06,0.0,0.0001,True
+C against the 2D solver,"2D acceptance, 360, mass range 1e6",3-5,120,2,2,2.950914571408401e-06,0.2606035299347535,0.0001,True
+C against the 2D solver,"2D acceptance, 360, mass range 1e12",3-5,120,2,0,1.605548794057053e-06,0.015235639951422065,0.0001,True
+C against the 2D solver,"2D acceptance, 72, mass range 1e0",3-5,24,0,0,5.335428709076148e-07,0.0,0.0001,True
+C against the 2D solver,"2D acceptance, 72, mass range 1e2",3-5,24,0,0,3.8913714167535806e-07,0.0,0.0001,True
+C against the 2D solver,"2D acceptance, 72, mass range 1e6",3-5,24,1,0,1.674985995777021e-06,0.3094141084137758,0.0001,True
+D manufactured sliding,"both turns, all orders",3,12,0,0,6.56261186726681e-07,0.0,0.0001,True
