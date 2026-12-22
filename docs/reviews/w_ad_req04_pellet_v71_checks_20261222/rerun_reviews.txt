@@ -1,0 +1,98 @@
+rerun_reviews.py on Python 3.13.18 with NumPy 2.5.3; recorded outputs of the reviewers: 3.13.17 (Codex), 3.14.10 (Antigravity)
+== probe.py as it is: 3 lines, stops with KeyError: '' (36 lines recorded)
+== probe.py with [mark]: 17 lines, stops with KeyError: 'reason_counts'; lines that differ from the recorded output (- v7, + v7.1):
+    -cycle ([('GO', 8)], 24) [('101', '1e-05', '0'), ('113', '0.05', '1')] table 0.0001999600079984003 expected area % 0.0200 sentence 50.0 % · 넓이 0.0 %
+    -1 unbonded out of 2112 faces: expected % 0.0473 actual 0.0
+    +cycle ([('GO', 8)], 24) [('101', '1e-05', '0'), ('113', '0.05', '1')] table 0.0001999600079984003 expected area % 0.0200 sentence 50.0 % · 넓이 0.0200 %
+    +1 unbonded out of 2112 faces: expected % 0.0473 actual 0.0473 %
+    -Fs36 0.904000401 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual fail four ([('HOLD', 8)], 0)
+    -Fs36 0.904000401 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual pass normal_only ([('GO', 8)], 24)
+    -Fs36 1.0 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual fail four ([('HOLD', 8)], 0)
+    -Fs36 1.0 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual pass normal_only ([('GO', 8)], 24)
+    +Fs36 0.904000401 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    +Fs36 0.904000401 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    +Fs36 1.0 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    +Fs36 1.0 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    -control Fn exceeds and Fs n/a ('fail', 'normal_only')
+    +control Fn exceeds and Fs n/a ('fail', 'exceed:Fn;na:Fs')
+== probe.py with [mark | inside]: 36 lines, runs to the end; lines that differ from the recorded output (- v7, + v7.1):
+    -cycle ([('GO', 8)], 24) [('101', '1e-05', '0'), ('113', '0.05', '1')] table 0.0001999600079984003 expected area % 0.0200 sentence 50.0 % · 넓이 0.0 %
+    -1 unbonded out of 2112 faces: expected % 0.0473 actual 0.0
+    +cycle ([('GO', 8)], 24) [('101', '1e-05', '0'), ('113', '0.05', '1')] table 0.0001999600079984003 expected area % 0.0200 sentence 50.0 % · 넓이 0.0200 %
+    +1 unbonded out of 2112 faces: expected % 0.0473 actual 0.0473 %
+    -Fs36 0.904000401 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual fail four ([('HOLD', 8)], 0)
+    -Fs36 0.904000401 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual pass normal_only ([('GO', 8)], 24)
+    -Fs36 1.0 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual fail four ([('HOLD', 8)], 0)
+    -Fs36 1.0 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual pass normal_only ([('GO', 8)], 24)
+    +Fs36 0.904000401 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    +Fs36 0.904000401 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.004000401 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    +Fs36 1.0 Fs37_missing False inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    +Fs36 1.0 Fs37_missing True inner [31, 32, 33, 34, 35] max_inner 0.80008 observed_max_diff 0.1 exceed_certain True actual fail exceed:Fs ([('HOLD', 8)], 0)
+    -control Fn exceeds and Fs n/a ('fail', 'normal_only')
+    +control Fn exceeds and Fs n/a ('fail', 'exceed:Fn;na:Fs')
+    -first 5200 prior 5000 end 15400 ([('GO', 2)], 6) -
+    +first 5200 prior 5000 end 15400 ([('N/A', 2)], 0) S4_not_settled
+== readback.py as it is: 1 lines, stops with AssertionError (27 lines recorded)
+== readback.py with [17 columns are 16 now]: 21 lines, runs to the end; lines that differ from the recorded output (- v7, + v7.1):
+    -cap > 1 P010_s211_W0.11_comp_fixed025__hold_2p5__faces.csv all inner bonded_faces [('104', '0.25', '1.5707963267948966'), ('107', '0.11', '1.7849958259032916'), ('113', '0.05', '3.9269908169872414')] expected 1 actual 1.0000000000000002
+    -clean file count 217 [('GO', 72), ('cap_above_one', 4), ('faces', 1080), ('q_including_na', 20736), ('rows', 1152)]
+    -cap > 1 P010_s211_W0.11_comp_fixed025__hold_2p5__faces.csv all inner bonded_faces [('104', '0.25', '1.5707963267948966'), ('107', '0.11', '1.7849958259032916'), ('113', '0.05', '3.9269908169872414')] expected 1 actual 1.0000000000000002
+    -mixed file count 214 [('GO', 71), ('N/A', 1), ('cap_above_one', 4), ('faces', 1065), ('q_including_na', 20448), ('rows', 1136)]
+    -missing cycle faces 0 GO -
+    -inner horizontal n, p10, area p10 36 0.0 0.0
+    +clean file count 217 [('GO', 72), ('faces', 1080), ('q_including_na', 20736), ('rows', 1152)]
+    +mixed file count 214 [('GO', 71), ('N/A', 1), ('faces', 1065), ('q_including_na', 20448), ('rows', 1136)]
+    +missing cycle faces 0 HOLD face_list_open
+    -missing cycle faces 3 GO -
+    -inner horizontal n, p10, area p10 33 0.21756181811563666 0.21756181811563666
+    -old digest face_list_hash_mismatch
+    -current digest read 96
+    +missing cycle faces 3 HOLD face_list_open
+    -v7_20261222 055119a729c525f6a58e378dee38520054d80a0853f08eaaffe6dc51a06a9a35 1027
+    +v7_20261222 408f0f9149ff5509582031c674aefbf17d6fdac18564dff51a5bc32eeaa0784a 1057
+== readback.py with [mark | 17 columns are 16 now]: 25 lines, runs to the end; lines that differ from the recorded output (- v7, + v7.1):
+    -cap > 1 P010_s211_W0.11_comp_fixed025__hold_2p5__faces.csv all inner bonded_faces [('104', '0.25', '1.5707963267948966'), ('107', '0.11', '1.7849958259032916'), ('113', '0.05', '3.9269908169872414')] expected 1 actual 1.0000000000000002
+    -clean file count 217 [('GO', 72), ('cap_above_one', 4), ('faces', 1080), ('q_including_na', 20736), ('rows', 1152)]
+    -cap > 1 P010_s211_W0.11_comp_fixed025__hold_2p5__faces.csv all inner bonded_faces [('104', '0.25', '1.5707963267948966'), ('107', '0.11', '1.7849958259032916'), ('113', '0.05', '3.9269908169872414')] expected 1 actual 1.0000000000000002
+    -mixed file count 214 [('GO', 71), ('N/A', 1), ('cap_above_one', 4), ('faces', 1065), ('q_including_na', 20448), ('rows', 1136)]
+    +clean file count 217 [('GO', 72), ('faces', 1080), ('q_including_na', 20736), ('rows', 1152)]
+    +mixed file count 214 [('GO', 71), ('N/A', 1), ('faces', 1065), ('q_including_na', 20448), ('rows', 1136)]
+    -v7_20261222 055119a729c525f6a58e378dee38520054d80a0853f08eaaffe6dc51a06a9a35 1027
+    +v7_20261222 408f0f9149ff5509582031c674aefbf17d6fdac18564dff51a5bc32eeaa0784a 1057
+== verify_req04p_v7.py as it is: 37 lines, stops with KeyError: 'P100_s311_W0.28_main__hold_2p5__faces.csv' (41 lines recorded)
+== verify_req04p_v7.py with [mark, refuse | refuse | refuse | refuse]: 44 lines, runs to the end; lines that differ from the recorded output (- v7, + v7.1):
+    -  docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md: lines=1027 bytes=291936 sha256=055119a729c525f6a58e378dee38520054d80a0853f08eaaffe6dc51a06a9a35
+    +  docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md: lines=1057 bytes=310675 sha256=408f0f9149ff5509582031c674aefbf17d6fdac18564dff51a5bc32eeaa0784a
+    -  docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md: lines=260 bytes=42547 sha256=a9c4db16692ffe5910df78f4395b238c660680915aaa3d9ac1fdad30bf78c328
+    -  scripts/req04_weak_boundary.py: lines=1277 bytes=72731 sha256=b7bba0df98d7e3be568594e2fc9acf92b2bb5169d443cf243c7907b934b76869
+    -  scripts/test_req04_weak_boundary.py: lines=1891 bytes=156620 sha256=182f3c23144d4880068a7de121c3d2d88eecf3ee2e8c64101ba64df3b74846fe
+    +  docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md: lines=302 bytes=49916 sha256=197f35e1719673eb26469c5827e6ca46a40ae8f25265c34e6cb3ee019ba0cd75
+    +  scripts/req04_weak_boundary.py: lines=1394 bytes=82959 sha256=084463912d950993dc999adefc435190612518cd069abeee5f7b26aba0a9381b
+    +  scripts/test_req04_weak_boundary.py: lines=2545 bytes=217935 sha256=5e06f9b1c3f0173c5c715598bff3f49db6bfec397b99c91c3a3028bdf3857aeb
+    -  module_counts: REASONS=20 LABELS=9 COPY_COLUMNS=39 TABLE_COLUMNS=72 OUT_TABLE_COLUMNS=70 VERDICT_COLUMNS=17
+    +  module_counts: REASONS=20 LABELS=11 COPY_COLUMNS=39 TABLE_COLUMNS=72 OUT_TABLE_COLUMNS=70 VERDICT_COLUMNS=16
+    -  examples_lines=39 sha256=57fe6b1df6b131ab12938bf59cfce740bd38a5ae075b02eb6cf1539f43b421f6
+    +  examples_lines=46 sha256=cbc844f140cd9dbbee4f4cf83c8db6930bf38af50030f5d8dc56dd1c36bc0302
+    -  C3_wcheck_priority: exceed+Fn_na=('fail', 'normal_na') Fn_na_only=('wcheck_normal_na', 'normal_na') normal_only=('pass', 'normal_only')
+    +  C3_wcheck_priority: exceed+Fn_na=('fail', 'exceed:Fs;na:Fn') Fn_na_only=('wcheck_normal_na', 'normal_na') normal_only=('pass', 'normal_only')
+    -  R4V7A-P201a_dup_bond_id: decide=[('hold_2p5', 'HOLD', {'input_defect': {'bond_pair': 1}, 'survivor_mismatch': {'': 1}}), ('hold_3p0', 'HOLD', {'input_defect': {'bond_pair': 1}, 'survivor_mismatch': {'': 1}})] | package=UNCAUGHT_WeakBoundaryError:bond_face_mismatch
+    -  R4V7A-P201b_neg_bond_id: package=UNCAUGHT_WeakBoundaryError:bond_face_mismatch
+    -  R4V7A-P202_comp_setup_None: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})] emitted_files=6
+    -  R4V7A-P202_comp_setup_garbage: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})] emitted_files=6
+    -  R4V7A-P202_comp_setup_mpi_bool_True: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})] emitted_files=6
+    -  R4V7A-P202_main_mpi_bool_True: decide=[('hold_2p5', 'GO', {}), ('hold_3p0', 'GO', {})]
+    +  R4V7A-P201a_dup_bond_id: decide=[('hold_2p5', 'HOLD', {'input_defect': {'bond_pair': 1}, 'survivor_mismatch': {'': 1}}), ('hold_3p0', 'HOLD', {'input_defect': {'bond_pair': 1}, 'survivor_mismatch': {'': 1}})] | package=NO_CRASH
+    +  R4V7A-P201b_neg_bond_id: package=NO_CRASH
+    +  R4V7A-P202_comp_setup_None: decide=[('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_executable': 1, 'comparison_mpi': 1, 'comparison_dt': 1}}), ('hold_3p0', 'HOLD', {'wcheck_tech_hold': {'comparison_executable': 1, 'comparison_mpi': 1, 'comparison_dt': 1}})] emitted_files=0
+    +  R4V7A-P202_comp_setup_garbage: decide=[('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_executable': 1, 'comparison_mpi': 1, 'comparison_dt': 1}}), ('hold_3p0', 'HOLD', {'wcheck_tech_hold': {'comparison_executable': 1, 'comparison_mpi': 1, 'comparison_dt': 1}})] emitted_files=0
+    +  R4V7A-P202_comp_setup_mpi_bool_True: decide=[('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_mpi': 1}}), ('hold_3p0', 'HOLD', {'wcheck_tech_hold': {'comparison_mpi': 1}})] emitted_files=0
+    +  R4V7A-P202_main_mpi_bool_True: decide=[('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'mpi': 1}}), ('hold_3p0', 'HOLD', {'wcheck_tech_hold': {'mpi': 1}})]
+    -  R4V7A-P203bc_read_face_copy_tamper: neg_broken_accepted=15 non_unit_normal_accepted=15
+    -  R4V7A-P204_sentence_omissions: rho=pure_bond_network n_face_phi_gt1=2 pure_bond_network_in_labels=False pure_bond_network_in_sentence=False phi_gt1_in_sentence=False
+    -  R4V7A-P301_minor: float_1e-305_val=1.0 str_1e-305=REFUSED:out_of_range neg_zero_signbit=-1.0 boundary_sentence_NA_pct=True noface_break_inner=0/5 boundary=0/2 label_has_1=True
+    +    [refused: face_row_range]
+    +    [refused: normal_not_unit]
+    +  R4V7A-P203bc_read_face_copy_tamper: neg_broken_accepted=0 non_unit_normal_accepted=0
+    +  R4V7A-P204_sentence_omissions: rho=pure_bond_network n_face_phi_gt1=2 pure_bond_network_in_labels=True pure_bond_network_in_sentence=True phi_gt1_in_sentence=True
+    +    [refused: out_of_range]
+    +  R4V7A-P301_minor: float_1e-305_val=REFUSED:out_of_range str_1e-305=REFUSED:out_of_range neg_zero_signbit=1.0 boundary_sentence_NA_pct=False noface_break_inner=0/5 boundary=0/2 label_has_1=True

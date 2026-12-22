@@ -1,0 +1,30 @@
+old_mutants.py on Python 3.11.18, run in slices (first last) and put together here; the 27 wrong implementations of the pre-attack on v7, in the module of v7.1
+ 0 passes all | identity (control) | 
+ 1 caught     | P_op of the two holds swapped (2.5 <-> 3.0) | test_G1_settling
+ 2 caught     | face copy: seed and P_fab swapped | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 3 caught     | table: seed and P_fab swapped | test_PA02_the_sentence_has_both_rows_and_both_weights
+ 4 caught     | table: W_Jm2 always 0.56 | test_PA02_the_sentence_has_both_rows_and_both_weights
+ 5 caught     | n_face_phi_gt1 counts phi <= 1 | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 6 caught     | n_face_multi_bond counts <= 1 bond | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 7 caught     | n_face_bonded always 0 | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 8 caught     | q_flags always empty | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 9 caught     | comparison arm is never handed over | test_PA02_every_sentence_says_what_its_table_says
+10 caught     | a clean run with nothing excluded is refused | test_G6_a_run_with_nothing_to_exclude
+11 caught     | bond list digest depends on bond order | test_PA16_one_number_has_one_text
+12 caught     | orientation edge 0.8652 instead of 0.866 | test_orientation_edges_are_the_written_numbers
+13 caught     | orientation edge 0.4995 instead of 0.5 | test_orientation_edges_are_the_written_numbers
+14 caught     | same bond id on two faces accepted | test_refuses_records_that_do_not_fit
+15 caught     | tie at a bin edge goes down | test_PA12_edges_of_the_rule
+16 caught     | 2 % limit strict (<) | test_PA03_every_bad_radius_is_counted_in_any_order
+17 caught     | na_reason dropped from the table | test_C106_PA09_the_inside_table_keeps_both_pairs
+18 caught     | reader does not check the header | test_PA07_the_reader_misses_no_line
+19 caught     | boundary faces counted as inner in ub (row says boundary_row) | test_PA10_every_column_of_every_file_is_what_the_text_says
+20 caught     | phi_area_total from req radius | test_PA10_every_column_of_every_file_is_what_the_text_says
+21 caught     | sigma quantiles named wrongly (phi values under sigma) | test_PA02_the_sentence_has_both_rows_and_both_weights
+22 caught     | P_fab blank allowed | test_A101_every_required_column_and_the_sentence
+23 caught     | GO accepted when settled = prior_hold_unsettled | test_G1_settling
+24 caught     | GO accepted when force sign test = fail | test_G2_force_source_and_dumps
+25 caught     | GO accepted for D2 and aux_zeta0 | test_nothing_is_dropped_without_a_reason
+26 caught     | unknown W-check word accepted | test_C104_normal_only_needs_a_normal_that_was_compared
+27 caught     | n_excluded_source blank/other accepted | test_G6_exclusions_and_survivors
+caught 27 of 27 (0 = the module as it is)
