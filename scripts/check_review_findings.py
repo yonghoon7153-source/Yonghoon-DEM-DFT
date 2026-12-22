@@ -573,6 +573,8 @@ def ban_sweep(repo_root, claims_path=None, files=None):
         if banner and visible and not frozen_reproducer_ok(repo_root, rel):
             #  생성기·사용자출력: 배너는 파일을 면제하지 않는다 (줄-근처 표지만 인정).
             banner = False
+        #  줄 정규화는 파일마다 한 번 — 등록부 항목마다 다시 하면 답은 같고 시간만 약 20 배 (12-22 실측 28 분 → 1.5 분).
+        norm = [_ban_norm(ln) for ln in lines]
         for b in bans:
             pat = b.get('pattern')
             if not pat:
@@ -581,7 +583,7 @@ def ban_sweep(repo_root, claims_path=None, files=None):
                 continue
             _npat = _ban_norm(pat)
             for i, ln in enumerate(lines):
-                if pat not in ln and _npat not in _ban_norm(ln):
+                if pat not in ln and _npat not in norm[i]:
                     continue
                 if banner:
                     continue
