@@ -116,14 +116,19 @@ def main():
         rows.append((dict(load=0, unload=1)[phase], 0.5 * (d0 + depth()), fr["p_lid_gpa"] * area, fr["p_floor_gpa"] * area, fr["w_lid"], fr["remainder"], fr["e_kinetic"]))
         return fr
 
-    fr = sim.frame()
-    while depth() < a.depth_cells:
-        fr = frame(-v, "load")
-    w_in, travel, aside_load, taken_load = fr["w_lid"], 0.0, aside, taken
-    if a.unload:
-        while travel < a.depth_cells * n + 3.0:                              # opens 3 cells beyond the height at which all touched ('none' still pushes at 2)
+    fr, stopped, pressed = sim.frame(), "", False
+    try:
+        while depth() < a.depth_cells:
+            fr = frame(-v, "load")
+        w_in, travel, aside_load, taken_load, pressed = fr["w_lid"], 0.0, aside, taken, True
+        while a.unload and travel < a.depth_cells * n + 3.0:                 # opens 3 cells beyond the height at which all touched ('none' still pushes at 2)
             fr = frame(+v, "unload")
             travel += 20 * v * sim.dt * bed.nx
+    except eng.EngineStop as exc:
+        stopped = f"{exc} while {'opening' if pressed else 'pressing'}, d = {rows[-1][1]:.2f} cells"
+        print(stopped, flush=True)
+        if not pressed:
+            w_in, aside_load, taken_load = fr["w_lid"], aside, taken
     r = np.array(rows)
     up = r[r[:, 0] == 0]
     d, F = up[:, 1], 0.5 * (up[:, 2] + up[:, 3])
@@ -137,13 +142,13 @@ def main():
                hertz_own_error_in_window=[float(q) for q in fe_over_hertz(np.array([d[use][0], d[-1]]) / 2.0 / R) - 1],
                at_cells={f"{q:g}": [round(float(np.interp(q, d[d > 0], hz[d > 0])), 4), round(float(np.interp(q, d[d > 0], fe[d > 0])), 4)] for q in np.arange(0.5, d[-1], 0.5)},
                load_begins_at_d_cells=float(d[np.argmax(F > 1e-3 * F.max())]), lid_floor_difference=float(np.abs(up[use, 2] - up[use, 3]).max() / F.max()),
-               sideways_cells=aside_load, guide_takes_of_lid_work=taken_load / w_in)
+               sideways_cells=aside_load, guide_takes_of_lid_work=taken_load / w_in, stopped=stopped)
     passed = {"V3 against Hertz": bool(res["worst_against_hertz"] <= LINE), "V3 against finite elements": bool(res["worst_against_fe"] <= LINE)}
-    if a.unload:
+    if a.unload and pressed:
         back = r[r[:, 0] == 1]
         res.update(sideways_cells_unload=aside, guide_takes_of_lid_work_all=taken / w_in, work_back=float((w_in - fr["w_lid"]) / w_in), lowest_lid_load=float(low), lid_load_at_end=float(back[-1, 2]),
                    opens_at_d_cells=float(back[np.argmax(back[:, 2] <= 1e-6 * F.max()), 1]))
-        passed["V5"] = bool(res["work_back"] >= LINE_WORK and low >= 0.0 and back[-1, 2] == 0.0)
+        passed["V5"] = bool(res["work_back"] >= LINE_WORK and low >= 0.0 and back[-1, 2] == 0.0 and not stopped)
     name = f"v3_{a.problem}_{a.cells}c_pair-{a.touch}_wall-{a.wall_touch}{'_unload' if a.unload else ''}{'_free' if a.free else ''}{a.tag}"
     common.write(name, a.out, dict(e_gpa=E, nu=NU, rho=RHO, friction=FRICTION, cells_per_diameter=a.cells, box_diameters=WIDTH, start_gap_cells=a.start_gap, mach=a.mach, depth_cells=a.depth_cells,
                                    shift_cells=list(a.shift_cells), touch_rule=a.touch, wall_touch_rule=a.wall_touch, guide=not a.free, dt=sim.dt),
