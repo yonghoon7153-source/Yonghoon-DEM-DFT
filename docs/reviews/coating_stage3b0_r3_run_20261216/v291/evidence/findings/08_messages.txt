@@ -1,0 +1,14 @@
+no room for another name after 59 files: No space left on device
+--- start  rc=2
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    STOP the lock folder of this submission could not be made in <work>/<run>/run (no room or no permission there) - nothing was submitted
+--- release  rc=0
+    OK no submission is open in this folder
+start again -> rc 2 | STOP the lock folder of this submission could not be made in <work>/<run>/run (no room or no permission there) - nothing was submitted
+submitted [] lock False
+--- status, results folder read-only, the launch runs again  rc=2
+    STOP the accounting answers could not be stored in the results folder, and the older ones could not be removed: they still stand there, and no rerun may be decided from this folder until it can be written
+    STATUS state=RUNNING job=999123 arms_done=0/9 reruns=0 summary=no probe=none
+    [stderr] mv: cannot move '<work>/<run>/run/out/job_accounting.txt' to '<work>/<run>/run/out/job_accounting_set_aside.txt': Read-only file system
+the folder's current answer: {'999123': 'TIMEOUT'} | --rerun-check: (0, 'RERUN_ALLOWED attempt=2\n')
+rerun -> rc 2 | ['STOP the accounting answers could not be stored in the results folder, and the older ones could not be removed: they still stand there, and no rerun may be decided from this folder until it can be written', 'STOP status'] submitted []

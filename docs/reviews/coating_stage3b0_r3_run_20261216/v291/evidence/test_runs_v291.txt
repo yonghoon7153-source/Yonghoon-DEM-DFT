@@ -1,0 +1,164 @@
+light suite on commit 0e14e2afa, every test in its own process, four at a time (12-22)
+Python 3.10.20 NumPy 1.26.4:  tests 178 rc0 178 not0 0 skipped 1
+Python 3.14.6 NumPy 2.5.5 (default start method forkserver):  tests 178 rc0 178 not0 0 skipped 1
+
+the fourteen new tests and the two changed old ones on the old tool and runner (0c1e11ec4), Python 3.10.20:
+TestR3V28Rules.test_152_the_summary_is_written_again_from_the_records rc=1 6s FAILED (failures=1)
+TestR3V291Start.test_174_runs_that_start_together rc=1 2s FAILED (failures=9)
+TestR3V291Start.test_175_an_error_after_the_folder_was_made rc=1 3s FAILED (failures=8)
+TestR3V291Start.test_176_the_note_goes_first_and_the_folder_last rc=1 1s FAILED (failures=2)
+TestR3V291Start.test_177_what_the_tool_says rc=1 1s FAILED (failures=5)
+TestR3V291Submission.test_164_a_finished_job_nobody_wrote_down rc=1 7s FAILED (failures=5)
+TestR3V291Submission.test_165_a_cut_job_nobody_wrote_down rc=1 9s FAILED (failures=7)
+TestR3V291Submission.test_166_a_job_the_queue_shows_too_late rc=1 14s FAILED (failures=5)
+TestR3V291Submission.test_167_of_two_jobs_of_one_submission_one_computes rc=1 21s FAILED (failures=10)
+TestR3V291Submission.test_168_two_jobs_that_start_at_once rc=1 20s FAILED (failures=8)
+TestR3V291Submission.test_169_a_marker_without_a_number rc=1 17s FAILED (failures=18)
+TestR3V291Submission.test_170_a_number_that_cannot_be_written_down rc=1 4s FAILED (failures=30)
+TestR3V291Submission.test_171_the_older_marker_is_set_aside_before_the_new_job_exists rc=1 12s FAILED (failures=5)
+TestR3V291Submission.test_172_two_releases_at_the_same_time rc=1 8s FAILED (failures=4)
+TestR3V291Submission.test_173_what_the_runner_says rc=1 12s FAILED (failures=9)
+TestR3V29Records.test_159_a_first_run_needs_the_whole_record_of_the_others rc=0 6s OK
+
+what failed there, each sub-test with its first assertion:
+TestR3V28Rules.test_152_the_summary_is_written_again_from_the_records
+    1 x AssertionError: 'STOP there is no such folder' != 'STOP nothing was launched from this folder'
+        [a changed code folder, nothing launched, no stage marker: refused, nothing written]
+TestR3V291Submission.test_164_a_finished_job_nobody_wrote_down
+    4 x AssertionError: Tuples differ: (0, None) != (0, '700001\n')
+        [the launch]
+    1 x AssertionError: Tuples differ: (0, 'RELEASED the queue has no such job - the same command may be given again') != (0, 'RELEASED the open submission was made: job 700001')
+        [a job that starts and ends while the queue is asked]
+TestR3V291Submission.test_165_a_cut_job_nobody_wrote_down
+    7 x AssertionError: Tuples differ: ({'700001'}, None) != ({'700001'}, '700001\n')
+        [the launch: TIMEOUT]
+TestR3V291Submission.test_166_a_job_the_queue_shows_too_late
+    2 x AssertionError: Tuples differ: (0, None) != (0, '700001\n')
+        [the launch: the command ended by SIGTERM, it runs]
+    2 x AssertionError: Regex didn't match: 'FAIL queue: 1 job\\(s\\) named .* writes its own number .* when it starts' not found in '=== Coating 3B-0 r3 runner check (DEVELOPMENT_DATA_ONLY, launch = first au
+        [the launch: the command ended by SIGTERM, it is cancelled while it waits]
+    1 x AssertionError: 'nothing was computed - the same command may be given again' not found in '  OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)\n 
+        [one arm: the command ended by SIGTERM, it runs]
+TestR3V291Submission.test_167_of_two_jobs_of_one_submission_one_computes
+    1 x AssertionError: Tuples differ: (0, {'S3B0R3_C18_MU50_DT36H_S404': None, '[4162 chars]27'}) != (2, {})
+        [the launch: 700001 written down, 700002 starts first]
+    2 x AssertionError: Tuples differ: (None, {'700002'}) != ('700002\n', {'700002'})
+        [the launch: no number written down, 700002 starts first]
+    1 x AssertionError: Regex didn't match: 'STOP .*700001.*nothing was computed' not found in "STOP attempt refused before any work: S3B0R3_C18_MU50_DT36_S404:ATTEMPT_NOT_NEXT - nothing was computed; when th
+        [one arm: 700001 written down, 700001 starts first]
+    1 x AssertionError: Tuples differ: (0, {'S3B0R3_C18_MU50_DT36H_S404': None, '[4546 chars]29'}) != (2, {'S3B0R3_C18_MU50_DT36H_S404': None, '[4041 chars]d5'})
+        [one arm: 700001 written down, 700002 starts first]
+    1 x AssertionError: Tuples differ: (None, {'700001'}) != ('700001\n', {'700001'})
+        [one arm: no number written down, 700001 starts first]
+    1 x AssertionError: Tuples differ: (0, '700002\n') != (2, '700001\n')
+        [a job of this submission has started before the command could write its own job's number down]
+    1 x AssertionError: Tuples differ: (0, '700001\n', False) != (2, '654321\n', False)
+        [a job of this submission writes its number down in the same moment as the command: no marker]
+    1 x AssertionError: Tuples differ: (2, '', False) != (2, '654321\n', False)
+        [a job of this submission writes its number down in the same moment as the command: a marker without a number]
+    1 x AssertionError: False is not true : the command came to its rename
+        [the command's link reports an error, and a job of this submission links its number a moment later]
+TestR3V291Submission.test_168_two_jobs_that_start_at_once
+    1 x AssertionError: Tuples differ: (None, {'700001'}) != ('700001\n', {'700001'})
+        [the launch: an ordinary file system]
+    7 x AssertionError: Lists differ: [0, 0] != [0, 2]
+        [the launch: a marker without a number in the way]
+TestR3V291Submission.test_169_a_marker_without_a_number
+    4 x AssertionError: '' is not None : no marker without its number
+        [the launch: no room for the number, cancelled while it waited]
+    2 x AssertionError: Tuples differ: (0, '700001\n', True) != (2, '', True)
+        [the launch: other processes at the marker]
+    1 x AssertionError: ' job=none ' not found in 'ACTIVE run_dir=<tmp>/run code_dir=<path> out_dir=<tmp>/run/out marker=OK\nSTATUS stat
+        [the launch: a marker of b'', the command]
+    2 x AssertionError: Tuples differ: (0, '') != (0, '700001\n')
+        [the launch: a marker of b'', the job]
+    1 x AssertionError: ' reruns=0 ' not found in 'ACTIVE run_dir=<tmp>/run code_dir=<path> out_dir=<tmp>/run/out marker=OK\nSTATUS stat
+        [one arm: a marker of b'', the command]
+    1 x AssertionError: ' reruns=0 ' not found in 'ACTIVE run_dir=<tmp>/run code_dir=<path> out_dir=<tmp>/run/out marker=OK\nSTATUS stat
+        [one arm: a marker of b'\n', the command]
+    1 x AssertionError: Tuples differ: (0, '\n') != (0, '700001\n')
+        [one arm: a marker of b'\n', the job]
+    1 x AssertionError: ' reruns=0 ' not found in 'ACTIVE run_dir=<tmp>/run code_dir=<path> out_dir=<tmp>/run/out marker=OK\nSTATUS stat
+        [one arm: a marker of b'none\n', the command]
+    1 x AssertionError: Tuples differ: (0, 'none\n') != (0, '700001\n')
+        [one arm: a marker of b'none\n', the job]
+    1 x AssertionError: ' reruns=0 ' not found in 'ACTIVE run_dir=<tmp>/run code_dir=<path> out_dir=<tmp>/run/out marker=OK\nSTATUS stat
+        [one arm: a marker of b'\x00\x00\x00\x00\x00\x00\x00', the command]
+    1 x AssertionError: Tuples differ: (0, '\x00\x00\x00\x00\x00\x00\x00') != (0, '700001\n')
+        [one arm: a marker of b'\x00\x00\x00\x00\x00\x00\x00', the job]
+    1 x AssertionError: Tuples differ: (0, ['700001']) != (2, ['700001'])
+        [neither a link nor a rename can be made: no marker stays]
+    1 x AssertionError: unexpectedly None : the runner reads a marker in one place
+        [the runner and the tool read the same number]
+TestR3V291Submission.test_170_a_number_that_cannot_be_written_down
+    6 x AssertionError: None != '700001\n' : what was computed has its job's number
+        [no marker, hard links, ENOSPC before: nothing refused]
+    12 x AssertionError: 0 not greater than or equal to 4 : []
+        [no marker, hard links, ENOSPC before: every operation was swept]
+    6 x AssertionError: '' != '700001\n'
+        [an empty marker, hard links, ENOSPC before: nothing refused]
+    6 x AssertionError: Tuples differ: (0, {'.s3r3_stage_marker': 'a39bd949af0842[5390 chars]d5'}) != (2, {'.s3r3_stage_marker': 'a39bd949af0842[4865 chars]d5'})
+        [a job number of None]
+TestR3V291Submission.test_171_the_older_marker_is_set_aside_before_the_new_job_exists
+    3 x AssertionError: Tuples differ: ('700001\n', None) != (None, '700001\n')
+        [the launch: the new job starts at once]
+    1 x AssertionError: Tuples differ: (0, ['700001', '700002'], '700002\n') != (2, ['700001'], '700001\n')
+        [it cannot be set aside]
+    1 x AssertionError: Tuples differ: (['700001', '700002'], '700001\n', True) != (['700001'], '700001\n', True)
+        [the command is killed before that]
+TestR3V291Submission.test_172_two_releases_at_the_same_time
+    1 x AssertionError: False is not true : the lock of the running submission: RELEASED the queue has no such job - the same command may be given again
+        [the slow answer: no such job]
+    1 x AssertionError: False is not true : the lock of the running submission:   NOTE sbatch gave no job number, but the queue has the job s3b0r3r_S3B0R3_C18_MU50_DT36_S404_2: recorded as job 700001
+        [the slow answer: a job that is over by now]
+    2 x AssertionError: None != 'another\n'
+        [another submission has taken the lock when the command that submitted has its number]
+TestR3V291Submission.test_173_what_the_runner_says
+    1 x AssertionError: 'r3_run.sh release' not found in 'CHECK_STOP failures=1 - nothing launched'
+        [the launch: a cut submission is named first, with the command that settles it]
+    3 x AssertionError: Regex didn't match: '^STOP .*could not be made.*nothing was submitted' not found in 'STOP a submission from this folder is open: another command is making it, or was cut before it had 
+        [the launch: the lock folder cannot be made]
+    2 x AssertionError: 'CHECK_' unexpectedly found in '  OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)\n  OK sinfo (cpu): cpu*|up|14-00:00:00|4|mix|
+        [one arm: a cut submission is named first, with the command that settles it]
+    1 x AssertionError: Tuples differ: (0, ['700001']) != (2, [])
+        [arms have started and there is no number: no second launch, and where the number stands]
+    1 x AssertionError: Regex didn't match: '^STOP sbatch submission failed \\(rc=1\\).*nothing\\ was\\ computed\\ \\-\\ the\\ same\\ command\\ may\\ be\\ given\\ again' not found in 'STOP sbatch submission f
+        [sbatch refused, nothing in the queue: the words that say so]
+    1 x AssertionError: Regex didn't match: 'STOP the accounting answers could not be stored .*still stand there.* no rerun may be decided from this folder until it can be written' not found in 'ACTIVE run_di
+        [the accounting cannot be stored: the older answers still stand]
+TestR3V291Start.test_174_runs_that_start_together
+    4 x AssertionError: Tuples differ: (2, 0) != (0, 2)
+        [R2 starts while R1 is starting; R1 lands its record]
+    1 x AssertionError: Tuples differ: (2, 0) != (0, 1)
+        [eight reruns are starting: the ninth waits for them]
+    1 x AssertionError: Tuples differ: (None, None) != (120.0, 2.0)
+        [for two minutes, every two seconds]
+    2 x AssertionError: 0 not greater than or equal to 2
+        [a worker was killed while it started (its folder only): the refusal stands after the wait]
+    1 x AssertionError: Regex didn't match: 'reason=OTHER_ARM_RECORDS_NOT_CLEAN guide=another arm is just starting.*ask again in some minutes.*first author' not found in "RERUN_REFUSED reason=OTHER_ARM_RECORD
+        [the runner's words at that moment]
+TestR3V291Start.test_175_an_error_after_the_folder_was_made
+    3 x AssertionError: {'attempt_1': None} != {}
+        [attempt 1, OSError after ['mkdir attempt_1']]
+    3 x AssertionError: {'att[265 chars]b330ebeb63923e1db8145492e6f2c55be01302d2f5', 'attempt_2': None} != {'att[265 chars]b330ebeb63923e1db8145492e6f2c55be01302d2f5'}
+        [attempt 2, OSError after ['mkdir attempt_2']]
+    1 x AssertionError: Regex didn't match: '\\[NOT_STARTED\\] .* attempt_2 \\(.*the arm stays closed' not found in '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError
+        [the empty folder cannot be removed either: it is named, and the arm is closed]
+    1 x AssertionError: Regex didn't match: '\\[NOT_STARTED\\] .* attempt_2 was there already and is left alone.*the arm stays closed' not found in '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the star
+        [another worker's empty folder (the folder of this moment): left alone]
+TestR3V291Start.test_176_the_note_goes_first_and_the_folder_last
+    1 x AssertionError: Tuples differ: (1, ['RECORD_HASH_ABSENT:run_record.json']) != (1, [])
+        [attempt 1]
+    1 x AssertionError: Tuples differ: (2, ['RECORD_HASH_ABSENT:run_record.json']) != (2, [])
+        [attempt 2]
+TestR3V291Start.test_177_what_the_tool_says
+    1 x AssertionError: Regex didn't match: '\\[NOT_STARTED\\] .*\\.attempt_2\\.reserve\\..*counts as nothing' not found in '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded 
+        [only the reserve stays]
+    1 x AssertionError: '(copy_2026.12.22_of_R1)' not found in 'STOP this folder also holds what is no arm of the registration (copy_#.22_of_R1); the archive would not show it - move it out of the folder firs
+        (name='copy_2026.12.22_of_R1')
+    1 x AssertionError: '(R1??1.5e-3??)' not found in 'STOP this folder also holds what is no arm of the registration (R1 (#)\n); the archive would not show it - move it out of the folder first'
+        (name='R1 (1.5e-3)\n')
+    1 x AssertionError: '(??.1.25)' not found in 'STOP this folder also holds what is no arm of the registration (사본.#); the archive would not show it - move it out of the folder first'
+        (name='사본.1.25')
+    1 x AssertionError: '(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)' not found in 'STOP this folder also holds what is no arm of the registration (xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+        (name='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')

@@ -1,0 +1,5 @@
+records read by the new reader: 32 refused or different: 0
+replay reference R7 ok dict
+replay reference R8 ok dict
+geometry record dict
+records written by this tool, all read: 29

@@ -1,0 +1,38 @@
+### walk_prompt_2
+seed 2: 4 walks x 14 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 14}
+### walk_prompt_3
+seed 3: 4 walks x 14 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 14}
+### walk_prompt_4
+seed 4: 4 walks x 14 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 3, 'ended 3B0_R3_TECH_HOLD': 1, 'jobs run': 22}
+### walk_prompt_5
+seed 5: 4 walks x 14 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 23}
+### walk_prompt_6
+seed 6: 4 walks x 14 steps, release before the lost job ends: {'BROKEN job raised': 1, 'ended 3B0_R3_PASS': 4, 'jobs run': 25}
+* job raised: RAISED OSError
+       status
+       start  [('SIGINT', 'hold', '')] rc -2 new ['700001'] |   NOTE sbatch gave no job number, but the queue has the job s3b0r3: recorded as job 700001
+       job 700001 (, cut) ended NODE_FAIL rc 66 |
+       rerun R6 [none] rc 0 new ['700002'] | SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C36_MU50_DT36Q_S404 attempt=1 (this arm only; the evaluator allowed i
+       rerun R3 [none] rc 0 new ['700003'] | SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C36_MU50_DT36H_S404 attempt=1 (this arm only; the evaluator allowed i
+       queue silent: release rc 0, status rc 0
+       accounting away
+       job 700002 (r_S3B0R3_C36_MU50_DT36Q_S404_1, hold) ended COMPLETED rc 0 | R3_RUN_DONE arms=1 attempt=1 receipts=1 workers_done=1
+       job 700003 (r_S3B0R3_C36_MU50_DT36H_S404_1, start_storage) ended FAILED rc 7 | RAISED OSError
+### walk_prompt_7
+seed 7: 4 walks x 14 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 14}
+### walk_prompt_8
+seed 8: 4 walks x 14 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 14}
+### walk_prompt_9
+seed 9: 4 walks x 14 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 14}
+### walk_prompt_41
+seed 41: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 8}
+### walk_prompt_42
+seed 42: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 26}
+### walk_prompt_43
+seed 43: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 26}
+### walk_prompt_44
+seed 44: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 4}
+### walk_prompt_45
+seed 45: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 4, 'jobs run': 5}
+### walk_prompt_46
+seed 46: 4 walks x 20 steps, release before the lost job ends: {'ended 3B0_R3_PASS': 3, 'ended 3B0_R3_TECH_HOLD': 1, 'jobs run': 13}

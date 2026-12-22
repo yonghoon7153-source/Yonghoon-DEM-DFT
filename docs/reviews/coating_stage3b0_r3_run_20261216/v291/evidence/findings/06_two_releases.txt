@@ -1,0 +1,7 @@
+cut before it was accepted: submitted [] lock True
+second release (fast) -> rc 0 | RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again
+rerun again: at work, lock True
+the slow release ends -> rc 2 | STOP the open submission in this folder is another command's now: its lock and its marker are left as they are | lock of the running submission: True
+the same rerun from the other terminal -> rc 2 | STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is
+the first rerun ends -> rc 0 | SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+jobs submitted for the one attempt: ['700001'] | marks: {'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid': '700001'}

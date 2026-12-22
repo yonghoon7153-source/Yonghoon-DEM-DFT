@@ -1,0 +1,6 @@
+### walk_late_61
+seed 61: 6 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 6, 'jobs run': 18, 'late jobs': 15}
+### walk_late_62
+seed 62: 6 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 6, 'jobs run': 42, 'late jobs': 6}
+### walk_late_63
+seed 63: 6 walks x 14 steps, release whenever: {'ended 3B0_R3_PASS': 6, 'jobs run': 7, 'late jobs': 10}

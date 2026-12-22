@@ -1,0 +1,24 @@
+NODE_FAIL     launch, attempt 1: number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+NODE_FAIL     late first run  : number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+NODE_FAIL     rerun, attempt 2 : number recorded -> TECH_RESOURCE CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+TIMEOUT       launch, attempt 1: number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+TIMEOUT       late first run  : number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+TIMEOUT       rerun, attempt 2 : number recorded -> TECH_RESOURCE CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+CANCELLED     launch, attempt 1: number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+CANCELLED     late first run  : number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+CANCELLED     rerun, attempt 2 : number recorded -> TECH_RESOURCE CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+OUT_OF_MEMORY launch, attempt 1: number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+OUT_OF_MEMORY late first run  : number recorded -> TECH_RESOURCE RERUN_ONCE | next run True | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL FIX_TOOL_NEW_PIN | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+OUT_OF_MEMORY rerun, attempt 2 : number recorded -> TECH_RESOURCE CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED
+                                 number lost     -> TECH_TOOL CLOSED_TECH_HOLD | next run False | in a fixed tool False OLDER_PIN_NOT_VERIFIED

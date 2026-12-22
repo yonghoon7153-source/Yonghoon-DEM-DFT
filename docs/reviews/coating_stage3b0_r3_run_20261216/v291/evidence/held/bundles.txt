@@ -1,0 +1,21 @@
+### bundle_1
+seed 1: 25 random folders | restored = source and second bundle = first: 25 | different: 0 | partial bundle refused: 0
+  states used: {'gap': 5, 'stray folder in attempt': 4, 'empty attempt': 3, 'record is a folder': 4, 'empty note': 7, 'stray file in arm': 4, 'empty arm folder maybe': 9, 'receipt removed': 4, 'note not readable': 9, 'note is a folder': 3, 'hidden folder': 6, 'empty records': 6, 'temp only': 5, 'reserve left': 2, 'edited': 2, 'stray file in attempt': 4, 'note removed': 2, 'attempt is a file': 3, 'note only': 2}
+### bundle_2
+seed 2: 25 random folders | restored = source and second bundle = first: 25 | different: 0 | partial bundle refused: 0
+  states used: {'empty note': 5, 'note not readable': 6, 'gap': 7, 'record is a folder': 6, 'empty arm folder maybe': 5, 'hidden folder': 7, 'note is a folder': 4, 'edited': 4, 'empty records': 3, 'receipt removed': 2, 'stray file in arm': 7, 'temp only': 3, 'reserve left': 4, 'note removed': 3, 'attempt is a file': 4, 'empty attempt': 2, 'stray file in attempt': 2, 'stray folder in attempt': 3, 'note only': 4}
+### bundle_3
+seed 3: 25 random folders | restored = source and second bundle = first: 25 | different: 0 | partial bundle refused: 0
+  states used: {'receipt removed': 7, 'empty arm folder maybe': 4, 'hidden folder': 4, 'stray file in attempt': 2, 'temp only': 6, 'empty attempt': 3, 'empty note': 3, 'record is a folder': 4, 'note not readable': 1, 'attempt is a file': 5, 'reserve left': 4, 'note only': 3, 'empty records': 4, 'note removed': 3, 'note is a folder': 4, 'stray file in arm': 1, 'stray folder in attempt': 4, 'edited': 1, 'gap': 2}
+### bundle_4
+seed 4: 25 random folders | restored = source and second bundle = first: 25 | different: 0 | partial bundle refused: 0
+  states used: {'stray file in arm': 5, 'empty note': 3, 'note is a folder': 3, 'empty arm folder maybe': 10, 'edited': 2, 'hidden folder': 2, 'note not readable': 3, 'record is a folder': 5, 'stray folder in attempt': 1, 'attempt is a file': 9, 'note only': 5, 'gap': 5, 'empty records': 3, 'temp only': 1, 'reserve left': 4, 'receipt removed': 4, 'empty attempt': 2, 'stray file in attempt': 4, 'note removed': 1}
+### bundle_5
+seed 5: 25 random folders | restored = source and second bundle = first: 25 | different: 0 | partial bundle refused: 0
+  states used: {'empty records': 5, 'reserve left': 5, 'gap': 4, 'empty arm folder maybe': 7, 'hidden folder': 6, 'attempt is a file': 3, 'empty note': 5, 'stray file in attempt': 4, 'empty attempt': 4, 'record is a folder': 4, 'stray folder in attempt': 3, 'stray file in arm': 5, 'note not readable': 2, 'temp only': 3, 'receipt removed': 8, 'note only': 4, 'edited': 4, 'note removed': 3, 'note is a folder': 3}
+### bundle_6
+seed 6: 25 random folders | restored = source and second bundle = first: 25 | different: 0 | partial bundle refused: 0
+  states used: {'note is a folder': 3, 'empty attempt': 4, 'empty arm folder maybe': 9, 'attempt is a file': 3, 'empty note': 3, 'stray file in arm': 3, 'stray folder in attempt': 3, 'hidden folder': 7, 'note not readable': 3, 'gap': 3, 'edited': 3, 'stray file in attempt': 2, 'reserve left': 4, 'receipt removed': 7, 'record is a folder': 3, 'note removed': 2, 'temp only': 4, 'note only': 5}
+### bundle_7
+seed 7: 25 random folders | restored = source and second bundle = first: 25 | different: 0 | partial bundle refused: 0
+  states used: {'note removed': 4, 'temp only': 4, 'record is a folder': 4, 'hidden folder': 8, 'empty records': 4, 'note only': 4, 'stray folder in attempt': 5, 'receipt removed': 6, 'edited': 8, 'stray file in attempt': 6, 'empty arm folder maybe': 6, 'note is a folder': 4, 'empty attempt': 6, 'reserve left': 6, 'gap': 2, 'stray file in arm': 1, 'empty note': 2, 'note not readable': 3, 'attempt is a file': 1}

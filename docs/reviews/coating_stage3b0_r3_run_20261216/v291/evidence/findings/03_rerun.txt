@@ -1,0 +1,19 @@
+=== one arm | release is given while the job is cancelled
+--- the command (disk fills up during sbatch)  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+    STOP job 700001 was submitted, but its number could not be recorded in rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid: the job writes it there when it starts, or computes nothing.  Nothing more is submitted from this folder until then: bash <work>/<run>/run/r3_run.sh release   (job 700001)
+marker: False bytes None | lock: True | submitted: ['700001']
+--- release (space is there again)  rc=0
+    RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again
+marker: False bytes None | lock: False
+--- the same command again  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+    SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+--- status  rc=0
+    STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=PENDING summary=no probe=none
+--- release  rc=0
+    OK no submission is open in this folder
+the same command, third time -> rc 2 | STOP attempt 2 of this arm was already submitted as job 700002, and this command got no end state for that job (no line) - when the accounting names its end, run the same command again (it submits again only if the job recorded no attempt)
+submitted: ['700001', '700002']

@@ -1,0 +1,5 @@
+not_first, no marker: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 96, "the marker holds the runner's": 4}
+not_first, a marker without a number: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 97, "the marker holds the runner's": 3}
+not_first, no marker, no hard links: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 81, "the marker holds the runner's": 19}
+not_first, a marker without a number, no hard links: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 83, "the marker holds the runner's": 17}
+not_first, no marker, every second link fails: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 94, "the marker holds the runner's": 6, 'TWO JOBS GO ON': 4, 'A JOB GOES ON WITHOUT ITS NUMBER': 4}

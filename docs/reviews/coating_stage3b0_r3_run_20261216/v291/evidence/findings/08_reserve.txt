@@ -1,0 +1,7 @@
+said: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 this could not be removed: .attempt_2.reserve.2c808d8a8db9f34b (OSError) - it counts as nothing
+the arm may run now: True 2
+killed after reserve: exit -9 | left ['.attempt_2.reserve.f21637c'] | attempts [1] TECH_RESOURCE RERUN_ONCE | next True 2 | partial bundle rc 0
+killed after mkdir  : exit -9 | left ['.attempt_2.reserve.4edb0b6', 'attempt_2'] | attempts [1, 2] TECH_TOOL CLOSED_TECH_HOLD | next False None | partial bundle rc 0
+killed after note   : exit -9 | left ['.attempt_2.reserve.b112136', 'attempt_2', 'attempt_2.record_hashes.js'] | attempts [1, 2] TECH_TOOL CLOSED_TECH_HOLD | next False None | partial bundle rc 0
+killed after record : exit -9 | left ['.attempt_2.reserve.f16a778', 'attempt_2', 'attempt_2.record_hashes.js'] | attempts [1, 2] TECH_RESOURCE CLOSED_TECH_HOLD | next False None | partial bundle rc 0
+killed after arm    : exit -9 | left ['.attempt_2.reserve.6b796ef', 'attempt_2', 'attempt_2.record_hashes.js'] | attempts [1, 2] TECH_RESOURCE CLOSED_TECH_HOLD | next False None | partial bundle rc 0

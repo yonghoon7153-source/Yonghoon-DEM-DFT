@@ -1,0 +1,24 @@
+== the runner ended by SIGTERM, sbatch went on: queue has ['700001'], it runs
+   start while it waits -> rc 2 | FAIL queue: 1 job(s) named s3b0r3 already queued or running - a launch of this folder writes its own number into jobid.txt when it starts (status shows it from then on)
+   status: STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   the job starts and ends: rc 0 | jobid.txt: 700001
+   status: STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 sum
+   bundle -> rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha
+   start -> rc 2 | STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun | submitted ['700001']
+== the runner ended by SIGTERM, sbatch went on: queue has ['700001'], it is cancelled while it waits
+   start while it waits -> rc 2 | FAIL queue: 1 job(s) named s3b0r3 already queued or running - a launch of this folder writes its own number into jobid.txt when it starts (status shows it from then on)
+   status: STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   start -> rc 0 | SUBMITTED job_id=700002 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first) | submitted ['700001', '700002']
+   release at once: RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command
+== the runner ended by SIGKILL, sbatch went on: queue has ['700001'], it runs
+   start while it waits -> rc 2 | FAIL queue: 1 job(s) named s3b0r3 already queued or running - a launch of this folder writes its own number into jobid.txt when it starts (status shows it from then on)
+   status: STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   the job starts and ends: rc 0 | jobid.txt: 700001
+   status: STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 sum
+   bundle -> rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha
+   start -> rc 2 | STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun | submitted ['700001']
+   release at once: RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command
+== the runner ended by SIGKILL, sbatch went on: queue has ['700001'], it is cancelled while it waits
+   start while it waits -> rc 2 | FAIL queue: 1 job(s) named s3b0r3 already queued or running - a launch of this folder writes its own number into jobid.txt when it starts (status shows it from then on)
+   status: STATUS state=NOT_STARTED job=none arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   start -> rc 0 | SUBMITTED job_id=700002 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first) | submitted ['700001', '700002']

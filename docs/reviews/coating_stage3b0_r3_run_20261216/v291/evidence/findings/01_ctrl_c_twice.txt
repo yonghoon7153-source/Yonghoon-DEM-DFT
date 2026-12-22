@@ -1,0 +1,34 @@
+start, Ctrl-C twice: the last line on the screen: CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+--- start again while the job waits in the queue  rc=2
+    STOP a submission from this folder is open: another command is making it, or was cut before it had the job number.  When no other command is at work: bash <work>/<run>/run/r3_run.sh release
+submitted so far: ['700001'] | lock: True | jobid.txt: False
+job 700001 ran: rc 0 R3_RUN_DONE arms=9 attempt=1 receipts=9 workers_done=9
+verdict of the records on disk: 3B0_R3_PASS
+what the records say about their job: {'700001'}
+--- status  rc=0
+    NOTE a submission from this folder is open (rerun / start wait for it; release looks for its job)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+--- bundle  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=63c2a80305eade8835854f81da1dd8745f1308bff380f853edb82f851f39adb5
+--- release  rc=0
+    NOTE jobid.txt holds a new number by now: this submission is job 700001
+    RELEASED the open submission was made: job 700001
+--- status after release  rc=0
+    STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+--- summary  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+--- bundle  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=63c2a80305eade8835854f81da1dd8745f1308bff380f853edb82f851f39adb5
+--- bundle-partial  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=9/9 record_faults=0 sha256=cfa4fdaa993247f6961517da7b1943cf5847ab7d3c52965adef894904d78e224
+--- rerun --arm S3B0R3_C18_MU50_DT36_S404  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+    STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+--- start again, as release says  rc=2
+    STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+submitted now: ['700001']

@@ -1,0 +1,5 @@
+no_turn, no marker: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 99, "the marker holds the runner's": 1}
+no_turn, a marker without a number: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 98, 'TWO JOBS GO ON': 29, 'A JOB GOES ON WITHOUT ITS NUMBER': 31, "the marker holds the runner's": 2}
+no_turn, no marker, no hard links: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 99, 'TWO JOBS GO ON': 34, 'A JOB GOES ON WITHOUT ITS NUMBER': 34, "the marker holds the runner's": 1}
+no_turn, a marker without a number, no hard links: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 98, 'TWO JOBS GO ON': 32, 'A JOB GOES ON WITHOUT ITS NUMBER': 34, "the marker holds the runner's": 2}
+no_turn, no marker, every second link fails: 100 rounds, 6 jobs and one runner: {"the marker holds a job's number": 99, 'TWO JOBS GO ON': 9, 'A JOB GOES ON WITHOUT ITS NUMBER': 9, "the marker holds the runner's": 1}

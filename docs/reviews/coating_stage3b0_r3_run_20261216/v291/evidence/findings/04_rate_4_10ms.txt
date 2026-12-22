@@ -1,0 +1,2 @@
+4 first runs starting together: 0 of 20 trials had a permitted job refuse itself
+    other: 1 x RAISED FileNotFoundError in main: [Errno 2] No such file or directory: '<path>

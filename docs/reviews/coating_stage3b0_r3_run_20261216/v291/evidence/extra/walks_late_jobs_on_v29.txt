@@ -1,0 +1,120 @@
+### walk_late_61, the old tool (0c1e11ec4)
+seed 61: 6 walks x 14 steps, release whenever: {'BROKEN stuck: a finished PASS set cannot be bundled': 1, 'BROKEN stuck: no partial bundle': 1, 'BROKEN stuck: the rules allow this run, no command makes it': 2, 'ended 3B0_R3_PASS': 4, 'jobs run': 7, 'late jobs': 14}
+* stuck: the rules allow this run, no command makes it: ('R6', 'STOP nothing was launched from this folder')
+       release rc 0 | OK no submission is open in this folder
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700001'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       start  [none] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       status
+       bundle-partial rc 2
+       release rc 0 | OK no submission is open in this folder
+       start  [('SIGINT', 'hold', '')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       release rc 0 | OK no submission is open in this folder
+       accounting back
+       start  [('SIGKILL', 'hold', '')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       job 700001 (, start_storage) ended COMPLETED rc 0 | R3_RUN_DONE arms=9 attempt=1 receipts=7 workers_done=9
+       --- everything over, everything answers
+       release rc 0 | OK no submission is open in this folder
+       rerun R6 [none] rc 2 new [] | STOP nothing was launched from this folder
+* stuck: a finished PASS set cannot be bundled: STOP nothing was launched from this folder
+       job 700001 (, clean) ended COMPLETED rc 0 | R3_RUN_DONE arms=9 attempt=1 receipts=9 workers_done=9
+       bundle-partial rc 2
+       start  [('SIGINT', 'hold', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       release rc 0 | RELEASED the queue has no such job - the same command may be given again
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700002'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       start  [lost] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [('SIGKILL', 'before', '')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [('SIGKILL', 'before', 'twice')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [('SIGKILL', 'before', '')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       accounting back
+       start  [none] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       --- everything over, everything answers
+       release rc 0 | OK no submission is open in this folder
+       summary rc 2, bundle rc 2
+* stuck: no partial bundle: STOP nothing was launched from this folder
+       job 700001 (, clean) ended COMPLETED rc 0 | R3_RUN_DONE arms=9 attempt=1 receipts=9 workers_done=9
+       bundle-partial rc 2
+       start  [('SIGINT', 'hold', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       release rc 0 | RELEASED the queue has no such job - the same command may be given again
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700002'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       start  [lost] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [('SIGKILL', 'before', '')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [('SIGKILL', 'before', 'twice')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [('SIGKILL', 'before', '')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       accounting back
+       start  [none] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       --- everything over, everything answers
+       release rc 0 | OK no submission is open in this folder
+       summary rc 2, bundle rc 2
+* stuck: the rules allow this run, no command makes it: ('R1', 'STOP nothing was launched from this folder')
+       status
+       bundle-partial rc 2
+       start  [('SIGKILL', 'before', 'twice')] rc -9 new ['700001'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700001 (, cut) ended NODE_FAIL rc 66 |
+       start  [('SIGTERM', 'before', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       bundle rc 2
+       start  [('SIGKILL', 'before', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       status
+       start  [refuse] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       --- everything over, everything answers
+       release rc 0 | RELEASED the queue has no such job - the same command may be given again
+       rerun R1 [none] rc 2 new [] | STOP nothing was launched from this folder
+### walk_late_62, the old tool (0c1e11ec4)
+seed 62: 6 walks x 14 steps, release whenever: {'BROKEN stuck: the rules allow this run, no command makes it': 1, 'ended 3B0_R3_PASS': 5, 'jobs run': 33, 'late jobs': 8}
+* stuck: the rules allow this run, no command makes it: ('R1', 'STOP nothing was launched from this folder')
+       release rc 0 | OK no submission is open in this folder
+       start  [('SIGKILL', 'before', 'twice')] rc -9 new ['700001'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700001 (, cut) ended NODE_FAIL rc 66 |
+       start  [('SIGKILL', 'before', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       start  [('SIGKILL', 'before', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       start  [none] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       start  [none] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       start  [('SIGTERM', 'before', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       start  [('SIGTERM', 'before', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       start  [refuse] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       --- everything over, everything answers
+       release rc 0 | RELEASED the queue has no such job - the same command may be given again
+       rerun R1 [none] rc 2 new [] | STOP nothing was launched from this folder
+### walk_late_63, the old tool (0c1e11ec4)
+seed 63: 6 walks x 14 steps, release whenever: {'BROKEN a submitted job is refused by its own guard': 1, 'BROKEN stuck: a finished PASS set cannot be bundled': 1, 'BROKEN stuck: no partial bundle': 1, 'BROKEN stuck: the rules allow this run, no command makes it': 1, 'ended 3B0_R3_PASS': 5, 'jobs run': 7, 'late jobs': 11}
+* stuck: the rules allow this run, no command makes it: ('R9', 'STOP nothing was launched from this folder')
+       start  [('SIGKILL', 'before', 'twice')] rc -9 new ['700001'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       bundle rc 2
+       start  [('SIGINT', 'hold', 'twice')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [none] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [none] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       start  [('SIGHUP', 'hold', '')] rc 2 new [] | CHECK_STOP failures=1 - nothing launched
+       job 700001 (, start_storage) ended COMPLETED rc 0 | R3_RUN_DONE arms=9 attempt=1 receipts=8 workers_done=9
+       bundle rc 2
+       start  [('SIGKILL', 'hold', '')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       start  [('SIGTERM', 'before', 'twice')] rc 2 new [] | STOP a submission from this folder is open: another command is making it, or was cut before it had the job num
+       bundle-partial rc 2
+       --- everything over, everything answers
+       release rc 0 | RELEASED the queue has no such job - the same command may be given again
+       rerun R9 [none] rc 2 new [] | STOP nothing was launched from this folder
+* a submitted job is refused by its own guard: ('700002', 'STOP attempt refused before any work: S3B0R3_C48_MU50_DT48H_S404:ATTEMPT_NOT_NEXT; S3B0R3_C36_MU50_DT36Q_S404:ATTEMPT_NOT_NEXT; S3B0R3_C36_MU50_DT36H_S404:ATTEMPT_NOT_NEXT; S3B0R3_C36_MU50_DT36H_S202:')
+       bundle-partial rc 2
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700001'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700001 (, clean) ended COMPLETED rc 0 | R3_RUN_DONE arms=9 attempt=1 receipts=9 workers_done=9
+       release rc 0 | OK no submission is open in this folder
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700002'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700002 (, cut) ended FAILED rc 2 | STOP attempt refused before any work: S3B0R3_C48_MU50_DT48H_S404:ATTEMPT_NOT_NEXT; S3B0R3_
+* stuck: a finished PASS set cannot be bundled: STOP nothing was launched from this folder
+       bundle-partial rc 2
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700001'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700001 (, clean) ended COMPLETED rc 0 | R3_RUN_DONE arms=9 attempt=1 receipts=9 workers_done=9
+       release rc 0 | OK no submission is open in this folder
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700002'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700002 (, cut) ended FAILED rc 2 | STOP attempt refused before any work: S3B0R3_C48_MU50_DT48H_S404:ATTEMPT_NOT_NEXT; S3B0R3_
+       --- everything over, everything answers
+       release rc 0 | OK no submission is open in this folder
+       summary rc 2, bundle rc 2
+* stuck: no partial bundle: STOP nothing was launched from this folder
+       bundle-partial rc 2
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700001'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700001 (, clean) ended COMPLETED rc 0 | R3_RUN_DONE arms=9 attempt=1 receipts=9 workers_done=9
+       release rc 0 | OK no submission is open in this folder
+       start  [('SIGTERM', 'before', 'twice')] rc -15 new ['700002'] | CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+       job 700002 (, cut) ended FAILED rc 2 | STOP attempt refused before any work: S3B0R3_C48_MU50_DT48H_S404:ATTEMPT_NOT_NEXT; S3B0R3_
+       --- everything over, everything answers
+       release rc 0 | OK no submission is open in this folder
+       summary rc 2, bundle rc 2

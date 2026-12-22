@@ -1,0 +1,9 @@
+0 other reruns just starting -> R1 may run: True
+1 other reruns just starting -> R1 may run: True
+2 other reruns just starting -> R1 may run: True
+3 other reruns just starting -> R1 may run: True
+4 other reruns just starting -> R1 may run: True
+5 other reruns just starting -> R1 may run: False NEXT_ACTION_CLOSED_TECH_HOLD
+6 other reruns just starting -> R1 may run: False NEXT_ACTION_CLOSED_TECH_HOLD
+7 other reruns just starting -> R1 may run: False NEXT_ACTION_CLOSED_TECH_HOLD
+8 other reruns just starting -> R1 may run: False NEXT_ACTION_CLOSED_TECH_HOLD

@@ -1,0 +1,2 @@
+completed | both files written by hand -> bundle rc 0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=35491f9b51e759dd
+node failure | both files written by hand -> rerun rc 0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator

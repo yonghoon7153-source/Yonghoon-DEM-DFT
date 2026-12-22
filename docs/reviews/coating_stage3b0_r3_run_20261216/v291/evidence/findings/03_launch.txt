@@ -1,0 +1,28 @@
+=== the launch | release is given while the job is cancelled
+--- the command (disk fills up during sbatch)  rc=2
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    STOP job 700001 was submitted, but its number could not be recorded in jobid.txt: the job writes it there when it starts, or computes nothing.  Nothing more is submitted from this folder until then: bash <work>/<run>/run/r3_run.sh release   (job 700001)
+marker: False bytes None | lock: True | submitted: ['700001']
+--- release (space is there again)  rc=0
+    RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again
+marker: False bytes None | lock: False
+--- the same command again  rc=0
+    CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+    SUBMITTED job_id=700002 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+    watch: watch -n 30 'squeue -u "$USER"; bash <work>/<run>/run/r3_run.sh status'
+--- status  rc=0
+    STATUS state=PENDING job=700002 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+--- release  rc=0
+    OK no submission is open in this folder
+the same command, third time -> rc 2 | STOP the launch (one per folder) was already submitted as job 700002, and this command got no end state for that job (no line) - when the accounting names its end, run the same command again (it submits again only if the job recorded no attempt)
+--- bundle  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    STOP bundle content validation failed (incomplete:S3B0R3_C18_MU50_DT36_S404; incomplete:S3B0R3_C24_MU50_DT24H_S404; incomplete:S3B0R3_C36_MU50_DT36H_S404; incomplete:S3B0R3_C18_MU50_DT36H_S404; incomplete:S3B0R3_C24_MU50_DT24Q_S404; incomplete:S3B0R3_C36_MU50_DT36Q_S404) - use bundle-partial for recovery
+--- summary  rc=0
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+    SUMMARY_WRITTEN file=r3_summary.json earlier_one=none
+--- rerun R1  rc=2
+    OK code sha256 pins: 20/20 matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)
+      FAIL queue: 1 job(s) named s3b0r3 already queued or running
+    STOP slurm checks (rerun = one cpu, one worker)
+submitted: ['700001', '700002']
