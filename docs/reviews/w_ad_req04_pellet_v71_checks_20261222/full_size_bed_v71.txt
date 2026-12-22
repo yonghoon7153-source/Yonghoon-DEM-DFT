@@ -1,0 +1,24 @@
+the bed (make): the same three point sets as in docs/reviews/w_ad_req04_pellet_v7_preattack_20261222/after_fix/full_size_bed.txt; written twice, the two files are the same
+bed 0: 15854 faces, 258 edge cells | open part of a cell / its area: inner x y z 2.7e-15, edge x y 2.6e-15 (edge z 0.59) | smallest face / its cell 1.4e-11
+bed 1: 15878 faces, 251 edge cells | open part of a cell / its area: inner x y z 2.0e-15, edge x y 8.1e-16 (edge z 0.67) | smallest face / its cell 1.1e-10
+bed 2: 15809 faces, 256 edge cells | open part of a cell / its area: inner x y z 7.9e-16, edge x y 7.9e-16 (edge z 0.68) | smallest face / its cell 2.2e-10
+47541 faces in three beds | largest open part: inner 2.7e-15, edge x y 2.6e-15 | largest | |n|^2 - 1 | 4.4e-16
+the runs (run) on a machine that was busy with other work (load 3 to 6), so the times say little: first four two at a time, then two one after the other; an earlier draft of this module took 31.7 s (3.13) and 35.5 s (3.11)
+Python 3.8.20: 15878 faces, 10432 bonds | 8 cells GO in 75.9 s, peak 396 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a
+Python 3.11.18: 15878 faces, 10432 bonds | 8 cells GO in 60.6 s, peak 399 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a
+Python 3.13.18: 15878 faces, 10432 bonds | 8 cells GO in 52.8 s, peak 384 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a
+Python 3.14.6: 15878 faces, 10432 bonds | 8 cells GO in 54.2 s, peak 387 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a
+Python 3.13.18: 15878 faces, 10432 bonds | 8 cells GO in 41.3 s, peak 384 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a
+Python 3.11.18: 15878 faces, 10432 bonds | 8 cells GO in 53.7 s, peak 399 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a

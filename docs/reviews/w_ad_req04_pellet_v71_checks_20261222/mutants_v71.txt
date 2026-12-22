@@ -1,0 +1,75 @@
+mutants_v71.py on Python 3.11.18, run in slices (first last) and put together here; each line = number, result, the wrong implementation, the first test that sees it
+ 0 passes all | identity (control) | 
+ 1 caught     | C101 one missing bond makes the component na (as in v7) | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 2 caught     | C101 the scale is taken from the inner bonds that could be read | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 3 caught     | C101 exactly the allowance counts as an excess | test_V71C101_an_excess_is_an_excess_whatever_else_is_missing
+ 4 caught     | C101 nothing beyond the allowance, a bond missing: pass | test_V71C101_an_excess_is_an_excess_whatever_else_is_missing
+ 5 caught     | C101 only inner bonds are looked at for the difference | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 6 caught     | C101 a run without one normal force is not looked at | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 7 caught     | C101 a dump with an unknown bond is not looked at | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 8 caught     | C101 a run without one normal force counts as a partner | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 9 caught     | C303 a failure keeps the words of a pass | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+10 caught     | C303 the cells of a failing bed keep their own words | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+11 caught     | C303 only what exceeded is named | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+12 caught     | C102 one decimal (as in v7) | test_V71C102_a_small_share_is_not_written_as_nothing
+13 caught     | C102 rounded twice | test_V71C102_a_small_share_is_not_written_as_nothing
+14 caught     | C102 through a double | test_V71C102_a_small_share_is_not_written_as_nothing
+15 caught     | C102 ties away from zero | test_V71C102_a_small_share_is_not_written_as_nothing
+16 caught     | C102 nearly all is written as 100 % | test_V71C102_a_small_share_is_not_written_as_nothing
+17 caught     | C102 two digits | test_V71C102_a_small_share_is_not_written_as_nothing
+18 caught     | C102 trailing zeros dropped | test_V71C102_a_small_share_is_not_written_as_nothing
+19 caught     | C102 the area share uses the number of faces | test_V71C102_the_sentence_of_the_bed_with_a_sliver_of_an_unbonded_face
+20 caught     | C103 the counts leave with the verdict list (as in v7) | test_V71C103_the_verdict_list_has_reasons_and_no_counts
+21 caught     | C103 the counts stand in the reasons | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+22 caught     | C103 the number of bonds of the list leaves | test_V71C103_the_verdict_list_has_reasons_and_no_counts
+23 caught     | C103 the counts are lost inside as well | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+24 caught     | C201 empty = no bond on a face | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+25 caught     | C201 bonds on a face = all bonds | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+26 caught     | C201 a pair without area counts as a face | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+27 caught     | C202 the start is not looked at (as in v7) | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+28 caught     | C202 one missing record is let through | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+29 caught     | C202 the record 100 steps after the start is refused | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+30 caught     | C202 only the 2.5 hold has a start | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+31 caught     | C202 the 3.0 stage is counted from the end of S3 | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+32 caught     | C203 closed cells are enough (as in v7) | test_V71A203_three_ways_to_spoil_a_copy
+33 caught     | C203 a list without a record of the original is let through | test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count
+34 caught     | C203 the module fills the record in from the list it was given | test_V71A203_three_ways_to_spoil_a_copy
+35 caught     | C203 only the number of faces is compared | test_V71A203_three_ways_to_spoil_a_copy
+36 caught     | C203 only the fingerprint is compared | test_V71A203_three_ways_to_spoil_a_copy
+37 caught     | C203 the fingerprint is of the numbers of the faces only | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+38 caught     | C203 the fingerprint depends on the order of the list | test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count
+39 caught     | C203 the reader does not compare the number of faces | test_V71A203_three_ways_to_spoil_a_copy
+40 caught     | C204 a sum of doubles over a double (as in v7) | test_V71C204_the_cut_share_is_never_above_one
+41 caught     | C204 the two columns differ where nothing was cut | test_V71C204_the_cut_share_is_never_above_one
+42 caught     | C204 the uncut share is cut too | test_V71C204_the_cut_share_is_never_above_one
+43 caught     | C204 phi itself is cut | test_V71A204_the_sentences_carry_the_two_conditions
+44 caught     | A201 the same bond id twice builds a table (as in v7) | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+45 caught     | A201 a bond id of -1 or 0 is an id | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+46 caught     | A201 True is an id | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+47 caught     | A201 the id of a face is not looked at | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+48 caught     | A201 the id of a particle is not looked at | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+49 caught     | A201 a name that is no text stops everything | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+50 caught     | A202 the setup of the comparison arm is not looked at (as in v7) | test_V71A202_the_setup_of_the_comparison_arm
+51 caught     | A202 only its form is looked at | test_V71A202_the_setup_of_the_comparison_arm
+52 caught     | A202 the comparison arm needs the dt of the main arm | test_V71A202_the_setup_of_the_comparison_arm
+53 caught     | A202 its setup holds the main arm too | test_V71A202_the_setup_of_the_comparison_arm
+54 caught     | A202 True processes | test_V71A202_the_setup_of_the_comparison_arm
+55 caught     | A202 whole numbers of numpy are refused | test_V71A202_the_setup_of_the_comparison_arm
+56 caught     | A203 a negative number of broken bonds is read | test_V71A203_three_ways_to_spoil_a_copy
+57 caught     | A203 signs, blanks and other digits are read | test_V71A203_three_ways_to_spoil_a_copy
+58 caught     | A203 a normal of any length is read | test_V71A203_three_ways_to_spoil_a_copy
+59 caught     | A203 lines of two cells are read | test_V71A203_three_ways_to_spoil_a_copy
+60 caught     | A203 one bond on two faces is read | test_V71A203_three_ways_to_spoil_a_copy
+61 caught     | A203 a header without lines is read | test_V71A203_three_ways_to_spoil_a_copy
+62 caught     | A203 i > j is read | test_V71A203_three_ways_to_spoil_a_copy
+63 caught     | A204 no word about the repulsion | test_V71A204_the_sentences_carry_the_two_conditions
+64 caught     | A204 only pure_bond_network gets the word | test_V71A204_the_sentences_carry_the_two_conditions
+65 caught     | A204 the word also where nothing was left out | test_V71A204_the_sentences_carry_the_two_conditions
+66 caught     | A204 no word about wide faces | test_V71A204_the_sentences_carry_the_two_conditions
+67 caught     | A204 wide faces are counted among the inner faces only | test_V71A204_the_sentences_carry_the_two_conditions
+68 caught     | A301 minus zero stays | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+69 caught     | A301 a tiny double passes where its text does not | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+70 caught     | A301 N/A is followed by % | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+71 caught     | A301 the label does not say that it speaks of the run | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+72 caught     | a sum of doubles with the built-in sum | test_V71_no_float_goes_through_the_built_in_sum
+caught 72 of 72 (0 = the module as it is)

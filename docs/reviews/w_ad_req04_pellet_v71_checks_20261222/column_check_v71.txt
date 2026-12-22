@@ -1,0 +1,31 @@
+column_check_v71.py on Python 3.11.18, run in slices; swapped = 144 of 144 seen; stuck = 129 of 144, and the 15 not seen are columns that have one value in every file that leaves (as on v7)
+verdicts 0-7 of 15 stuck: 8 of 8 seen | not seen: none
+verdicts 0-7 of 15 swapped: 8 of 8 seen | not seen: none
+verdicts 8-15 of 15 stuck: 8 of 8 seen | not seen: none
+verdicts 8-15 of 15 swapped: 8 of 8 seen | not seen: none
+inside 0-5 of 18 stuck: 6 of 6 seen | not seen: none
+inside 0-5 of 18 swapped: 6 of 6 seen | not seen: none
+inside 6-11 of 18 stuck: 6 of 6 seen | not seen: none
+inside 6-11 of 18 swapped: 6 of 6 seen | not seen: none
+inside 12-14 of 18 stuck: 3 of 3 seen | not seen: none
+inside 12-14 of 18 swapped: 3 of 3 seen | not seen: none
+inside 15-18 of 18 stuck: 4 of 4 seen | not seen: none
+inside 15-18 of 18 swapped: 4 of 4 seen | not seen: none
+faces 0-12 of 38 stuck: 13 of 13 seen | not seen: none
+faces 0-12 of 38 swapped: 13 of 13 seen | not seen: none
+faces 13-25 of 38 stuck: 13 of 13 seen | not seen: none
+faces 13-25 of 38 swapped: 13 of 13 seen | not seen: none
+faces 26-38 of 38 stuck: 9 of 13 seen | not seen: area_basis, W_basis, bonding_fraction_basis, limit_statement
+faces 26-38 of 38 swapped: 13 of 13 seen | not seen: none
+table 0-11 of 69 stuck: 11 of 12 seen | not seen: a_bin_rule
+table 0-11 of 69 swapped: 12 of 12 seen | not seen: none
+table 12-23 of 69 stuck: 12 of 12 seen | not seen: none
+table 12-23 of 69 swapped: 12 of 12 seen | not seen: none
+table 24-35 of 69 stuck: 12 of 12 seen | not seen: none
+table 24-35 of 69 swapped: 12 of 12 seen | not seen: none
+table 36-47 of 69 stuck: 12 of 12 seen | not seen: none
+table 36-47 of 69 swapped: 12 of 12 seen | not seen: none
+table 48-58 of 69 stuck: 8 of 11 seen | not seen: s4_settled, force_sign_test, n_excluded_source
+table 48-58 of 69 swapped: 11 of 11 seen | not seen: none
+table 59-69 of 69 stuck: 4 of 11 seen | not seen: frac_excluded_geom_S4_increment, area_basis, W_basis, bonding_fraction_basis, limit_statement, handover, na_reason
+table 59-69 of 69 swapped: 11 of 11 seen | not seen: none

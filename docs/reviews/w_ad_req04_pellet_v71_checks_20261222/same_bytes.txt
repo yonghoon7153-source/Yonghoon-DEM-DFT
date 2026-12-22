@@ -1,0 +1,14 @@
+Python 3.11.18 wrote the input: 924041 bytes, sha256 65189fe86de36e7037fc79055a836515cd98d078dd21c8eaebf013d749aa6f29
+Python 3.8.20  input 65189fe86de3 | clean: 217 files, 3796151 bytes, ec53bc65bee175f148393eed4d8903e39639a44f80a3109ee12176d8844d4fe6 (inside 7a5c073504d916e0) | mixed: 214 files, 3773992 bytes, 00e606f90fbb1e84e441fcfc2c4b2b4c3fa77b2e061c5001dbb2cd86ce4fe84c (inside 2b5cefb33839b575)
+Python 3.11.18 input 65189fe86de3 | clean: 217 files, 3796151 bytes, ec53bc65bee175f148393eed4d8903e39639a44f80a3109ee12176d8844d4fe6 (inside 7a5c073504d916e0) | mixed: 214 files, 3773992 bytes, 00e606f90fbb1e84e441fcfc2c4b2b4c3fa77b2e061c5001dbb2cd86ce4fe84c (inside 2b5cefb33839b575)
+Python 3.12.3  input 65189fe86de3 | clean: 217 files, 3796151 bytes, ec53bc65bee175f148393eed4d8903e39639a44f80a3109ee12176d8844d4fe6 (inside 7a5c073504d916e0) | mixed: 214 files, 3773992 bytes, 00e606f90fbb1e84e441fcfc2c4b2b4c3fa77b2e061c5001dbb2cd86ce4fe84c (inside 2b5cefb33839b575)
+Python 3.13.18 input 65189fe86de3 | clean: 217 files, 3796151 bytes, ec53bc65bee175f148393eed4d8903e39639a44f80a3109ee12176d8844d4fe6 (inside 7a5c073504d916e0) | mixed: 214 files, 3773992 bytes, 00e606f90fbb1e84e441fcfc2c4b2b4c3fa77b2e061c5001dbb2cd86ce4fe84c (inside 2b5cefb33839b575)
+Python 3.14.6  input 65189fe86de3 | clean: 217 files, 3796151 bytes, ec53bc65bee175f148393eed4d8903e39639a44f80a3109ee12176d8844d4fe6 (inside 7a5c073504d916e0) | mixed: 214 files, 3773992 bytes, 00e606f90fbb1e84e441fcfc2c4b2b4c3fa77b2e061c5001dbb2cd86ce4fe84c (inside 2b5cefb33839b575)
+files of 3.11 and 3.8 compared one by one: no difference in 431 files
+files of 3.11 and 3.12 compared one by one: no difference in 431 files
+files of 3.11 and 3.13 compared one by one: no difference in 431 files
+files of 3.11 and 3.14 compared one by one: no difference in 431 files
+Python 3.8.20 writes the same input text: 924041 bytes, sha256 65189fe86de36e7037fc79055a836515cd98d078dd21c8eaebf013d749aa6f29
+Python 3.12.3 writes the same input text: 924041 bytes, sha256 65189fe86de36e7037fc79055a836515cd98d078dd21c8eaebf013d749aa6f29
+Python 3.13.18 writes the same input text: 924041 bytes, sha256 65189fe86de36e7037fc79055a836515cd98d078dd21c8eaebf013d749aa6f29
+Python 3.14.6 writes the same input text: 924041 bytes, sha256 65189fe86de36e7037fc79055a836515cd98d078dd21c8eaebf013d749aa6f29
