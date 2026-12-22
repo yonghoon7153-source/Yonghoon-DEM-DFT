@@ -1,0 +1,31 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY",
+ "physics_result": false,
+ "what": "toy bed 2.5 x 2.5 x 3.0 um, 4 AM of 1.2 um, 4 cells per SE diameter, CPU one thread; the locked program's text, only the order of the field pairs reversed",
+ "pairs_in_program_order": {
+  "status": "AM_3WAY_INCOMPLETE",
+  "reached_target": true,
+  "steps_load": 2240,
+  "f_am_top_at_target": 0.5349,
+  "f_am_top_hold_end": 0.4634,
+  "f_am_bot_at_target": 0.8409,
+  "phi_deformed_j_load": 0.44811,
+  "p_top_hold_end_gpa": 0.22216,
+  "mode": "fwd",
+  "target": 0.3,
+  "wall": 45.2
+ },
+ "pairs_reversed": {
+  "status": "AM_3WAY_INCOMPLETE",
+  "reached_target": true,
+  "steps_load": 2280,
+  "f_am_top_at_target": 0.4873,
+  "f_am_top_hold_end": 0.3958,
+  "f_am_bot_at_target": 0.8172,
+  "phi_deformed_j_load": 0.44919,
+  "p_top_hold_end_gpa": 0.22515,
+  "mode": "back",
+  "target": 0.3,
+  "wall": 111.5
+ }
+}
