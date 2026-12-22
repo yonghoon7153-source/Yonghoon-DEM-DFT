@@ -1,0 +1,142 @@
+--- 90a915c8:bms-balancing/scripts/reil_c4_env_rebuild_harness.py
++++ 작업트리:bms-balancing/scripts/reil_c4_env_rebuild_harness.py
+@@ -23,7 +23,7 @@
+   끝났는데 자손이 남아 있었음 (정리함 · 정상 종료로 표시하지 않는다) · 2 = 시작 거부. 125 · 126 은 124 보다 앞선다.
+ - OS 가정 (밝힘): Linux · `/proc` · `PR_SET_CHILD_SUBREAPER` (3.4+) · pidfd (5.3+). 하네스 자신이 죽으면 정리하지 못한다 — 그래서 하네스를
+   부르는 Bash 도구의 timeout (2,400 s) 은 하네스 상한 + 정리 예산보다 길게 준다.
+-- 출력 폴더가 이미 있으면 시작하지 않는다 (덮어쓰기 · 재시도 없음). 실행기에는 하네스의 env 를 넘긴다 (v4: − REDIRECT_VARS + 종료 시각 · 아래 · 이름만 기록 · 자식 env
++- 출력 폴더가 이미 있으면 시작하지 않는다 (덮어쓰기 · 재시도 없음). 실행기에는 하네스의 env 를 넘긴다 (+ 종료 시각 · 아래 · 이름만 기록 · 자식 env · git env
+   정리는 실행기가 한다). 실행기 argv = `/usr/bin/python3.11 -I -B <실행기> <precheck|run>` (-B — 저장소 안 pyc 쓰기 0).
+ - `outer_return.json` 은 실행기와 정리가 끝난 **뒤**에 쓴다. 이 파일 자신의 쓰기 · 하네스를 부른 쪽의 반환은 증명하지 않는다.
+ - 시험만 `main(argv, cfg=...)` 으로 경로를 바꾼다 — 명령줄 · 환경 변수로는 바꿀 수 없다 (v3 와 같은 장치 · 운영은 늘 `production()`).
+@@ -42,11 +42,18 @@
+ - (v4 판 · 2026-12-21 · 원장 §193 · §194 — Codex 검토 CF-B2 · IF2 · 요청서 v4) 고친 것:
+   - CF-B2 재지정: git 재지정 env (`REDIRECT_VARS` — GIT_DIR · GIT_WORK_TREE · GIT_INDEX_FILE · GIT_COMMON_DIR · GIT_OBJECT_DIRECTORY ·
+     GIT_ALTERNATE_OBJECT_DIRECTORIES · GIT_NAMESPACE) 가 하나라도 있으면 main 에서 경로 확인 (`refusal`) · 어떤 쓰기보다 먼저 거부한다 (SP₀ · 출력 폴더
+-    쓰기 0 · stderr 한 줄 · 이름만 · 값은 적지 않음 · rc 2). 다른 GIT_* (GIT_CONFIG_COUNT · KEY_n · VALUE_n · GIT_ASKPASS 등) 은 거부하지 않는다.
+-    실행기에는 env 를 밝혀 넘긴다 — 하네스 env − REDIRECT_VARS + 종료 시각 (아래). 기록 `env_names` 는 넘긴 env 의 이름 (값은 적지 않음).
++    쓰기 0 · stderr 한 줄 · 이름만 · 값은 적지 않음 · rc 2). (v5 에서 바뀜: 막는 목록이 아니라 허용 목록이다 — 아래 CG-B1.)
++    실행기에는 env 를 밝혀 넘긴다 — 하네스 env + 종료 시각 (아래). 기록 `env_names` 는 넘긴 env 의 이름 (값은 적지 않음).
+   - CF-IF2 공통 종료 시각: 실행기에 env `REIL_C4ENV_HARNESS_DEADLINE_MONO` = 하네스 시작 (`t_start` · CLOCK_MONOTONIC) + 상한 (절대값) 을 준다 —
+     실행기는 그것으로 게시 앞 몫 · du 를 잰다 (없거나 깨졌으면 실행기가 시작하지 않는다). run 에서 실행기가 정상으로 끝나지 않았으면 (rc 124 · 125 ·
+     126 · 신호로 죽음) 바깥 반환 `manual_check` 와 stderr 에 '게시 상태 · 가지 · 기본 index · E2 를 손으로 확인한다' 를 적는다 (자동 정리 · 복구 없음).
++- (v5 판 · 2026-12-22 · 원장 §197 · §198 — Codex 검토 CG-B1 · IF1 · 요청서 v5) 고친 것:
++  - CG-B1: 이름이 `GIT_` 로 시작하는 env 가 알려진 것 밖이거나 주입된 설정 키가 허용된 것이 아니면 (`foreign_git_env` — 실행기와 같은 함수) 경로 확인 ·
++    어떤 쓰기보다 먼저 거부한다 (SP₀ · 출력 폴더 쓰기 0 · stderr 한 줄 · 이름만 · rc 2). v4 의 재지정 일곱 이름은 이 안에 든다.
++  - CG-IF1: 손 확인 안내 (`MANUAL_CHECK` · push 보류) 는 이제 run 의 rc 가 0 (정상) · 2 (시작 전 거부) 가 아닌 **모든** 끝에 붙고 (v4 는 124 · 125 · 126 ·
++    신호뿐 — 실행기가 rc 1 · 3 으로 끝났는데 그 stderr 줄을 못 썼을 수 있다), 바깥 기록 (`outer_return.json`) 쓰기보다 **먼저** stderr 에 나간다 (`say` —
++    stderr 가 끊겨도 기록 쓰기를 막지 않는다). 그 쓰기가 실패하면 예외로 빠져나가지 않고 사유 (run 이면 안내도) 를 적고 rc 0 이 아니게 끝난다. 로그
++    (stdout · stderr) 의 해시를 얻지 못한 실행도 rc 0 이 아니고 (`log_hash_missing` · 실행기 rc 0 이면 1) run 이면 손 확인 대상이다.
+ """
+ from __future__ import annotations
+ 
+@@ -55,6 +62,7 @@
+ import hashlib
+ import json
+ import os
++import re
+ import signal
+ import stat
+ import subprocess
+@@ -63,11 +71,13 @@
+ from pathlib import Path
+ 
+ PR_SET_CHILD_SUBREAPER = 36
+-REDIRECT_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+-                 "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE")     # v4 · CF-B2 — 하나라도 있으면 쓰기 전에 거부 (실행기와 같은 목록)
++GIT_ENV_KNOWN = ("GIT_ASKPASS", "GIT_CONFIG_COUNT", "GIT_EDITOR", "GIT_SSL_CAINFO", "GIT_TERMINAL_PROMPT")   # v5 · CG-B1 (AA2) — 알려진 git env (실행기와 같음)
++GIT_ENV_PAIR = re.compile(r"GIT_CONFIG_(KEY|VALUE)_[0-9]+")                                      # 주입된 설정의 n 번째 키 · 값
++GIT_KEY_KNOWN = re.compile(r"credential\.interactive|url\.[^\x00-\x1f\x7f]+\.insteadof", re.I | re.A)   # 주입해도 되는 설정 키 (ASCII 로만 견줌)
+ DEADLINE_ENV = "REIL_C4ENV_HARNESS_DEADLINE_MONO"      # v4 · CF-IF2 — 실행기에 주는 절대 종료 시각 (CLOCK_MONOTONIC · t_start + 상한)
+-MANUAL_CHECK = ("실행기가 정상으로 끝나지 않았다 — 게시 상태 (update-ref 를 불렀는지 · 가지 값) · 가지 · HEAD · 기본 index · E2 (기록 폴더) 를 손으로 "
+-                "확인한다 (git rev-parse <가지> HEAD · git status · git diff --cached -- <E2>) · 자동 정리 · 복구는 하지 않는다 (CF-IF2)")
++MANUAL_CHECK = ("이 실행을 정상으로 보지 않는다 — 게시 상태 (update-ref 를 불렀는지 · 가지 값) · 가지 · HEAD · 기본 index · E2 (기록 폴더) 를 손으로 "
++                "확인한다 (git rev-parse <가지> HEAD · git status · git diff --cached -- <E2>) · 확인이 끝날 때까지 push 하지 않는다 · 자동 정리 · 복구는 "
++                "하지 않는다 (CF-IF2 · CG-IF1)")
+ DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC          # CE-B2 — 조상을 따라가지 않고 연다
+ NEW_FILE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC   # CE-B3 — 있으면 실패 · 링크 거부
+ 
+@@ -85,6 +95,28 @@
+ 
+ def sha(p: Path) -> str:
+     return hashlib.sha256(p.read_bytes()).hexdigest()
++
++
++def foreign_git_env(environ) -> list:
++    """v5 · CG-B1 (AA2) — `GIT_` 로 시작하는 env 가운데 시작을 막을 것의 이름 (정렬 · ASCII 로만). 알려진 이름 (GIT_ENV_KNOWN) 과 주입된 설정의 키 · 값 칸은
++    두되, 키 칸의 내용이 허용된 설정 키 (GIT_KEY_KNOWN) 가 아니면 그 칸 이름을 돌려준다. 값 · 설정 키의 내용은 돌려주지 않는다 (자격 증명이 들 수 있다).
++    실행기와 글자까지 같은 함수다 (시험 T27d)."""
++    bad = []
++    for name, value in environ.items():
++        if not name.startswith("GIT_") or name in GIT_ENV_KNOWN:
++            continue
++        m = GIT_ENV_PAIR.fullmatch(name)
++        if m is None or (m.group(1) == "KEY" and GIT_KEY_KNOWN.fullmatch(value) is None):
++            bad.append(ascii(name)[1:-1])
++    return sorted(bad)
++
++
++def say(text: str) -> None:
++    """stderr 한 줄 — 못 써도 (끊긴 파이프 · 닫힘 · 디스크 가득) 던지지 않는다. 안내를 바깥 기록보다 먼저 내므로, 안내의 실패가 그 기록을 막지 않게 한다 (v5)."""
++    try:
++        print(text, file=sys.stderr, flush=True)
++    except (OSError, ValueError):
++        pass
+ 
+ 
+ def set_subreaper(on: bool) -> bool:
+@@ -318,9 +350,10 @@
+     if argv not in (["precheck"], ["run"]):
+         print(__doc__, file=sys.stderr)
+         return 2
+-    bad = sorted(k for k in REDIRECT_VARS if k in os.environ)
+-    if bad:                                                   # v4 · CF-B2 — 경로 확인 · 어떤 쓰기보다 먼저 (SP₀ · 출력 폴더 쓰기 0 · 이름만)
+-        print(f"git 재지정 env 가 있다 ({' · '.join(bad)}) — 시작하지 않는다 (쓰기 0 · rc 2 · 값은 적지 않음 · CF-B2)", file=sys.stderr)
++    bad = foreign_git_env(os.environ)
++    if bad:                                                   # v4 CF-B2 · v5 CG-B1 — 경로 확인 · 어떤 쓰기보다 먼저 (SP₀ · 출력 폴더 쓰기 0 · 이름만)
++        print(f"모르는 git env 가 있다 ({' · '.join(bad)}) — 시작하지 않는다 (쓰기 0 · rc 2 · 값은 적지 않음 · CG-B1) · 코드를 고치지 않고 1저자에게 묻는다 (이 이름이 없는 셸에서 다시 부를지 · AA2)",
++              file=sys.stderr)
+         return 2
+     cfg = cfg or production()
+     mode = argv[0]
+@@ -347,8 +380,7 @@
+         runner = cfg["repo"] / cfg["runner_rel"]
+         cmd = [cfg["py"], "-I", "-B", str(runner), mode]     # -B: 저장소 안에 pyc 를 쓰지 않는다 (샌드박스 시험이 잡은 것)
+         deadline = t_start + limit                            # v4 · CF-IF2 — 실행기와 같은 종료 시각 (CLOCK_MONOTONIC 절대값)
+-        env = {k: v for k, v in os.environ.items() if k not in REDIRECT_VARS}     # v4 · CF-B2 — 밝혀 넘기는 env (재지정 0)
+-        env[DEADLINE_ENV] = repr(deadline)
++        env = {**os.environ, DEADLINE_ENV: repr(deadline)}    # v4 · CF-B2 — 밝혀 넘기는 env (모르는 GIT_* 는 위에서 거부 · git 의 env 는 실행기가 정한다)
+         me = os.getpid()
+         t_rel = {"prepare_end_rel": None, "runner_start_rel": None, "terminate_attempt_rel": None, "runner_exit_rel": None,
+                  "cleanup_end_rel": None, "return_rel": None}
+@@ -412,16 +444,24 @@
+             rc = 124
+         else:
+             rc = p.returncode
+-        rec["rc"] = rc
+-        abnormal = mode == "run" and p is not None and (rc in (124, 125, 126) or p.returncode is None or p.returncode < 0)
++        missing = sorted(n for n, v in logs.items() if v["sha256"] is None)       # v5 · CG-IF1 — 로그 해시를 못 얻은 실행은 rc 0 이 아니다
++        rc = rc or int(bool(missing))
++        rec["rc"], rec["log_hash_missing"] = rc, missing
++        abnormal = mode == "run" and p is not None and (rc not in (0, 2) or bool(missing))     # v5 · CG-IF1 — rc 0 (정상) · 2 (시작 전 거부) 밖의 모든 끝
+         rec["manual_check"] = MANUAL_CHECK if abnormal else None          # v4 · CF-IF2 — 자동 정리 · 복구 없음 (안내만)
+         t_rel["return_rel"] = rel()
+         rec["elapsed_s"] = t_rel["return_rel"]
+-        write_new(out_fd, "outer_return.json", (json.dumps(rec, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8"))
+         if start_error:
+-            print(f"{start_error}: {out}", file=sys.stderr)
+-        if abnormal:
+-            print(f"{MANUAL_CHECK} (rc {rc} · {out})", file=sys.stderr, flush=True)
++            say(f"{start_error}: {out}")
++        if abnormal:                                          # v5 · CG-IF1 — 바깥 기록 쓰기보다 먼저 (그 쓰기가 실패해도 안내가 남는다)
++            say(f"{MANUAL_CHECK} (rc {rc} · 로그 해시 누락 {missing} · {out})")
++        try:
++            write_new(out_fd, "outer_return.json", (json.dumps(rec, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8"))
++        except OSError as exc:                                # v5 · CG-IF1 — 예외로 빠져나가지 않는다 (다시 쓰지 않음 · rc 0 이면 1)
++            rc = rc or 1
++            say(f"바깥 기록 outer_return.json 을 쓰지 못함 ({type(exc).__name__}: {exc}) — 없거나 불완전하다 · 다시 쓰지 않는다 (rc {rc}): {out}")
++            if mode == "run" and p is not None and not abnormal:
++                say(f"{MANUAL_CHECK} (rc {rc} · {out})")
+         print(f"harness {mode}: rc={rc} runner_rc={rec['rc_runner']} killed_at_limit={killed} sweep_complete={sw and sw['complete']} "
+               f"found={len(sw['found']) if sw else 0} seen={len(sw['seen']) if sw else 0} elapsed={rec['elapsed_s']}s → {out}", flush=True)
+         return rc

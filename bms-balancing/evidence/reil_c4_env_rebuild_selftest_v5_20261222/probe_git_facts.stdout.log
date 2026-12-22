@@ -1,0 +1,37 @@
+probe_git_facts.py sha256 a8da8b92b00f5f897632e201a06008737e0ec92f87867a445629be2a7625ddae
+git version 2.43.0
+1 사용자 설정의 trace2 세 파일 — 아무것도 안 끔: ['normal', 'perf', 'event']
+1 같은 설정 — env 셋을 0 으로: []
+1 같은 설정 — GIT_TRACE2 만 빼면: ['normal']
+1 같은 설정 — GIT_TRACE2_PERF 만 빼면: ['perf']
+1 같은 설정 — GIT_TRACE2_EVENT 만 빼면: ['event']
+1 저장소 설정의 trace2 는 읽지 않음 (설정 닫음 · env 없음): []
+2 기본 무시 목록 (~/.config/git/ignore) — 설정을 닫음: ''
+2 같은 것 + core.excludesFile=/dev/null: '?? HIDE.txt\n'
+2 기본 속성 파일 (~/.config/git/attributes) 이 저장소 필터를 돌림 — 설정을 닫음: (0, True)
+2 같은 것 + core.attributesFile=/dev/null: (0, False)
+3 저장소 자신의 속성 (.git/info/attributes) + 필터 — v5 의 고정 인자 · env 전부로도 돎: (0, True)
+4 update-ref · reset · add 가 돌린 훅: ['post-index-change', 'reference-transaction']
+4 같은 것 + core.hooksPath=/dev/null: []
+5 저장소 설정의 core.fsmonitor 프로그램 — status: (0, True)
+5 같은 것 + core.fsmonitor=false: (0, False)
+5b 서브모듈 (gitlink) 이 있는 저장소의 status — v5 의 고정 인자 · env 전부 (rc · 안쪽 저장소 설정의 필터가 돎): (0, True)
+5b 바뀐 세 파일 (보통 · assume-unchanged · skip-worktree) 의 status — v5 의 고정 인자 · env 전부: ' M a.txt\n'
+5b 같은 저장소의 ls-files -s -v (표시 · 모드 · 경로): [('H', '100644', 'a.txt'), ('h', '100644', 'b.txt'), ('S', '100644', 'c.txt'), ('H', '160000', 'sub')]
+5c 저장소 설정 셋 (core.ignoreCase=true · fileMode=false · symlinks=false) 각각에서 바뀐 것 하나 — 보통 status: ['', '', '']
+5c 같은 것 + v5 의 고정 인자: ['?? A.TXT\n', ' M a.txt\n', ' T lnk\n']
+5c 줄바꿈만 바뀐 파일 (core.autocrlf=true + text 속성) 의 status — v5 의 고정 인자: ' M a.txt\n'
+5c 새 파일 캐시가 든 index · 폴더 시각을 되돌린 새 파일 (캐시 있음 · status) — v5 의 고정 인자: (True, '?? new.txt\n')
+6 대체 ref 가 있을 때 두 커밋의 차이: ''
+6 같은 것 + --no-replace-objects: 'a.txt\n'
+6 대체 ref 목록은 --no-replace-objects 로도 보임: 'refs/replace/d0137c8789b67fa2a6ca05daa0b985e11157cd44\n'
+6 묶인 (packed-refs) 대체 ref 도 보임: ('refs/replace/d0137c8789b67fa2a6ca05daa0b985e11157cd44\n', False)
+6 접붙임 파일은 --no-replace-objects 로도 부모를 바꿔 읽게 함 (HEAD~1 을 찾는 rc): 1
+7 저장소 설정의 log.showSignature — log 가 서명 도구를 부름: (0, True)
+7 같은 것 + log.showSignature=false: (0, False)
+8 부분 복제에서 없는 객체를 읽음 — 그대로 (rc · 저장소에 객체가 늘었는가): (0, True)
+8 부분 복제에서 없는 객체를 읽음 — GIT_NO_LAZY_FETCH=1 (rc · 저장소에 객체가 늘었는가): (128, False)
+9 진짜 서명 도구 — commit-tree -S 의 rc · 커밋에 서명이 들어감: (0, True)
+9 서명 중 본 git 임시 파일 — 정한 폴더에서 봄 · /tmp 에서 봄 · 끝난 뒤 남은 것: (True, [], [])
+9 사용자 설정을 닫으면 commit.gpgsign 을 못 읽음 (rc): 1
+다른 것 0

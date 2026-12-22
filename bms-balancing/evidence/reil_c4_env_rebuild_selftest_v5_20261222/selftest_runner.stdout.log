@@ -1,0 +1,568 @@
+── 조각 0/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 28 · 조각 0/16
+PASS T1a precheck → rc 0 · 문제 0 · 실행기 쓰기 0 (기록 폴더 · 작업 뿌리 없음) · SP₀ 에는 하네스 출력 하나뿐
+PASS T1b run → rc 0 · 새 커밋 1 · 그 커밋에는 E2 기록만 (봉인 폴더 쓰기 0 · 옛 봉인 tree · 작업트리 그대로 · 재구축 §3-5 의 4)
+PASS T1c 10_end.json = PRE_COMMIT · S10 PENDING (커밋 결과를 담지 않음 · ENV18-N2)
+PASS T1d 11_after_commit.json (커밋 밖) = 커밋 rc 0 · 새 커밋 · HEAD 일치 · S10 · 전체 · 디스크 한도 안 · protected_changed [] · ok
+PASS T1e 바깥 반환 outer_return.json = rc 0 · 상한 안 · stdout / stderr sha · kind
+PASS T1f 자식 env — CA 변수 넷 · PIP_CERT 밖 PIP_* · 비밀 형태 이름 · PYTHONPATH · PYTHONSTARTUP 빠짐 · PIP_CERT · PIP_CONFIG_FILE=/dev/null 있음 (ENV18-N1)
+PASS T1g S0 기록 — PIP_CERT 파일의 크기 · sha (경로는 안 적음) · precheck 원문 사본 · 실행기 사본 · v3 실행기 대비 diff · 승인 블록 사본 (새 kind)
+PASS T1h S9 기록 — S9a 바이트 (3 + 1 같음 · 다름 0) · RECORD 밖 0 · 0 · S9c 11 / 11 · 옵션 장치 문제 0 · S9d 대상 8 · 07_probe_diff 없음 · PR 은 저장소 밖 (봉인 아님)
+PASS T1i (v3 판 · CE-B3 · CE-IF2) 바깥 반환 — mode · argv (-I -B · 시작 스크립트 · mode) · cwd · 하네스 · 시작 스크립트 sha · stderr 크기 · sha · 원점 기준 시각 6 (차례) · elapsed = 반환 직전 · 정리 표본 모음 0 · 남은 자손 없음 — precheck 사본 = 바깥 반환이 적은 크기 · sha · 서명 설정 꺼짐 (샌드박스 commit.gpgsign false) → 서명 안 함 (T9c 의 짝)
+PASS T71 (v3 판 · CE-B4) S9e 표 (정상) — 설치 영역 둘 (과학 site-packages · 시험 도구 --target) 마다 RECORD 1 · 해시 없는 줄 2 (pyc · RECORD 자기 줄) · 문제 0 · ok · 단계 기록 09e rc 0 · 표가 커밋에 듦
+PASS T14 같은 출력 폴더로 하네스 다시 → rc 2 (덮어쓰기 · 재시도 없음)
+PASS T25b 실행 중 범위 밖 파일이 스테이지됨 → S10 이 git add 전에 멈춤 (index 를 건드리지 않음 · 사용자 스테이지만 그대로) · 커밋 안 함 · 첫 원인 S10
+PASS T28 TERM 도 KILL 도 듣지 않는 자식 (흉내) → 실행기가 KILL 뒤 5 s 만 더 기다리고 '종료 미확인' 으로 멈춤 · S10 기록까지 남김 · 하네스가 남은 자손을 정리 · rc 126 (v3 자체 검토)
+PASS T60 S8 이 check OK 가 아님 (rc 1) → 첫 원인 08_check · PR 의 다른 파일 사본 → E2/07_probe_diff/ (README 봉인 아님) · S9 시작 0 · 정지 기록 커밋 (E2 만) · 옛 봉인 그대로 (§4-3 17)
+PASS R-N3b prctl 을 argtypes (int · unsigned long ×4) 를 밝혀 부름 · 인자 (36, 1, 0, 0, 0) · 반환 0 → True (V3-N3 · 단위 시험)
+PASS R-B3a precheck 폴더에 남는 파일 (extra.txt) → run rc 2 · 사본 · E2 · R 만들지 않음 · 사유 '정확히 셋' (CE-B3)
+PASS R-B4g 해시 없는 줄이 '..' 로 영역 밖 (있는 파일) → 09e 멈춤 (CE-B4)
+PASS R-IF2c 실행기 자식의 준비 (Popen) 가 3 s 늦어짐 (S5 배정 5 s) → 대기는 Popen 뒤 다시 잰 남은 몫 → 시작 기록부터 끝까지 ≤ 배정 + 1.5 s · timeout 멈춤 (CE-IF2)
+PASS T76a (S10-P2 · v4 바뀐 기대) 게시 뒤 git (읽기 · reset · 관측 diff --cached) 의 timeout = post_publish_timeout_s 15 s — update-ref 뒤 전체 배정이 끝나 Run.left() 가 최소 1 s 여도 (앞 판: reset 의 timeout = 1 s) · update-ref 의 timeout = 10 s 고정 (CF-IF2)
+PASS T76b (S10-P2 · v4 바뀐 기대: 앞으로 가는 몫 150 s 고정) 같은 실행 — 3 s 걸린 reset 이 끝까지 감 → 실제 index = 새 HEAD ('D ' 0) · HEAD 확인 · 관측 [] · 첫 원인 없음 · 전체 배정 넘김은 전처럼 total.within 거짓 → ok 아님 → rc 1 (11_after_commit.json 에)
+PASS R4-B2a 상속한 GIT_INDEX_FILE (같은 HEAD 의 대체 index) → 하네스가 precheck · run 모두 시작에서 거부 (rc 2 · SP₀ · 출력 폴더 쓰기 0 · stderr 에 GIT_INDEX_FILE) · 기본 · 대체 index 바이트 그대로 · 커밋 0 (CF-B2)
+PASS R4-N2b 승인 블록 에 모르는 칸 (note) → precheck rc 2 · 문제 '모르는 칸' (CF-N2)
+PASS T91a (v4 · CF-B2 단위) Run.git 은 env 를 밝혀 준다 — 시험 프로세스 env 에 GIT_INDEX_FILE · GIT_DIR · GIT_WORK_TREE · GIT_COMMON_DIR 를 심어도 git 은 이 저장소 · 기본 index 를 본다 (v5: GIT_* 를 하나도 물려주지 않는다)
+PASS T91b (v4 · CF-B2 단위) index= 를 준 단계 (격리 index) 만 GIT_INDEX_FILE 을 더한다 — 심은 값이 아니라 준 값
+PASS T107 (v4 판 2 차 · MS-1 주 세션 검토) 맞춤 뒤 남이 E2 파일 하나를 기본 index 에서 빼고 같은 바이트의 남의 파일을 스테이지 (이름 바꿈으로 보이는 꼴) → 관측 (`--no-renames`) 이 E2 삭제를 잡음 — 첫 원인 S10 '게시 뒤 기본 index 에 E2 차이' (새 sha) · real_index_e2_after = [그 경로] · real_index_staged_after 에 남의 경로도 · 게시됨 (HEAD = 새 커밋 · new_commit 참) · ok 아님 · rc 1
+PASS R5-B1e (대조) 정상 컨테이너의 git 이름 (ASKPASS · EDITOR · SSL_CAINFO · TERMINAL_PROMPT · 설정 셋) 만 있으면 precheck · run 모두 rc 0 · ok · 커밋 = E2 (CG-B1 닫힘 조건의 대조군)
+PASS R5-X3 저장소 자신의 필터 · textconv 설정 (.git/config + .git/info/attributes) 이 있으면 precheck 가 그 이름을 적고 거부 (rc 2 · 값은 적지 않음) · 그 프로그램은 한 번도 돌지 않음 (주 세션이 더함)
+PASS T122e (v5 · CG-IF1) run 의 실행기 rc 1 · 3 · 그 밖 (120) → 하네스 기록 · stderr 에 손 확인 안내 (push 보류) · rc 2 (시작 전 거부 — 게시 없음) 에는 없음 · rc 는 그대로
+28 / 28 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 42.5 s
+── 조각 1/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 16 · 조각 1/16
+PASS T2a precheck 없이 run → 하네스가 rc 2 · 쓰기 0 (SP₀ · 출력 폴더를 만들지 않음 · 재구축 §4-3 16)
+PASS T11b runner 가 멈춘 (SIGSTOP) 채 별도 세션의 단계 · 손주가 살아 있음 → 하네스 상한 → 정리가 모두 끝냄 · rc 124 · 남은 프로세스 0 (Codex V2-N2 · agy B4)
+PASS T30 원장에 11 월 울타리 (```c4env-reseal-approval) + 새 울타리 하나 → 새 것만 셈 · precheck rc 0 · 문제 0 · 읽은 블록 = 새 kind
+PASS T61 S8 rc 0 이지만 'check OK' 출력 없음 → 첫 원인 08_check · 07_probe_diff 표 (같은 11 · 사본 0)
+PASS R-W1 precheck → rc 0 · 저장소 안 (.git 포함) 바뀐 경로 0 (git status 의 index stat 캐시 다시 쓰기 없음 · '쓰기 0')
+PASS R-B3b precheck 폴더에 stderr.log 없음 → run rc 2 · E2 · R 만들지 않음 · 사유 '정확히 셋' (CE-B3)
+PASS R-B4h pyc 의 중간 경로 (__pycache__) 가 진짜 폴더로 가는 링크 → 09e 멈춤 (CE-B4)
+PASS R-N1b 하네스가 SP₀ (precheck) · run 출력 폴더를 만들다 OSError → 잡힌 예외 없이 통제된 rc 2 · stderr 사유 '만들지 못함' (agy CE-N1 ②)
+PASS T77a (S10-P2b · v4 바뀐 기대) update-ref 가 가지를 옮긴 뒤 rc 1 → 가지 값 = 새 커밋 → 게시됨 (new_commit 참 · publish_check) → HEAD 확인 (같은 읽기) → 실제 index 맞춤 (reset · 'D ' 0) → 관측 → 첫 원인 S10 (update-ref 가 성공을 알리지 않음 · 게시됨 · 검토) · ok 아님 · rc 1 · update-ref 뒤 git 은 정확히 셋 (읽기 → reset → 관측 diff --cached · timeout 15 s 고정) · real_index_staged_after = []
+PASS R4-B2b 하네스가 git 재지정 env 7 이름 (같은 대상 값) 각각을 main 시작에서 거부 → rc 2 · SP₀ 쓰기 0 · stderr 에 그 이름 (CF-B2)
+PASS R4-N2c 승인 블록 의 request 에 path · sha256 밖의 칸 → precheck rc 2 · 문제 'request 가 정확히' (CF-N2)
+PASS T92 (v4 · CF-B1 · B2 단위) git_target — 네 값 모두 맞을 때만 문제 0 · toplevel · git 폴더 · 공통 폴더 · index 하나라도 다르면 'git 대상이 이 저장소가 아니다' · 꼴이 틀리면 (3 · 5 줄 · 끝 줄바꿈 없음 · utf-8 아님 · rc ≠ 0) 'git 대상을 읽지 못함'
+PASS T108 (v4 판 2 차 · MS-2 (a) 주 세션 검토) 격리 index 단계 뒤 · 게시 직전 읽기 앞에 core.worktree 를 다른 폴더로 → 게시 직전 읽기의 작업트리 (toplevel = 그 폴더) 가 묶은 것과 다름 → 게시 0 — update-ref 호출 0 · 가지 그대로 · 기본 index 바이트 그대로 · new_commit 거짓 · publish_state 없음 · pre_publish_check 에 읽은 작업트리 · 첫 원인 S10 '게시 직전 확인' · '작업트리' · '게시 0' · rc 1
+PASS R5-B1f 훅 (reference-transaction · post-index-change 등 여섯 · 저장소 .git/hooks 와 사용자 설정 core.hooksPath 각각) 이 precheck · run 에서 하나도 돌지 않음 · rc 0 · ok (CG-B1 · 앞 판의 '훅은 돌지 않는다' 는 틀린 설명이었다)
+PASS R5-X4 저장소에 서브모듈 (gitlink) 이 있으면 precheck 가 수와 경로를 적고 거부 (rc 2) · 안쪽 저장소 설정의 필터 프로그램은 한 번도 돌지 않음 · 저장소 그대로 (주 세션이 더함)
+PASS T123a (v5 · 주 세션이 더함) 저장소 설정이 끌어온 (include) 파일의 필터도 이름으로 거부 (rc 2 · 이름의 대소문자 · 점 그대로) · 그 필터는 돌지 않음
+16 / 16 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 22.9 s
+── 조각 2/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 17 · 조각 2/16
+PASS T2 precheck 의 바깥 반환 없이 run (출력 폴더만 있음) → 실행기 rc 2 · 기록 폴더 · 작업 뿌리 만들지 않음 · 거부 사유를 stdout 에 · traceback 0
+PASS T11c runner 는 rc 0 으로 끝났는데 별도 세션의 자손이 남음 → 정리가 끝내고 rc 126 · 남은 자손을 기록 (정상 종료로 표시 안 함)
+PASS T97a (v4 · CF-IF2) 같은 실행 (run · rc 126) → 바깥 반환 manual_check (게시 상태 · 가지 · 기본 index · E2 · 자동 정리 없음) · stderr '손으로 확인'
+PASS T31 원장에 11 월 울타리만 (새 울타리 0 · 값은 맞음) → precheck rc 2 · 정확히 하나가 아님 (0)
+PASS T62 S9a 의 RECORD 원문 하나가 11 월 보존 원문과 바이트가 다름 → 첫 원인 09a_records · S9b 시작 0 (§4-3 18)
+PASS R-B1a 이미 있던 E2 (남의 것) + S0 의 앞선 읽기 예외 → rc 2 · E2 바이트 그대로 (STOP.json 0) · R 없음 · add 0 · 커밋 0 (CE-B1)
+PASS R-B3c precheck 의 stderr.log 가 밖 파일로 가는 링크 → run rc 2 · 링크 대상 바이트를 사본으로 옮기지 않음 · E2 없음 · 사유 = lstat 링크 (CE-B3)
+PASS R-B4i RECORD 자기 줄 꼴 (….dist-info/RECORD · 해시 없음) 이 없는 파일 → 09e 멈춤 (자기 줄도 건너뛰지 않음 · CE-B4)
+PASS R-N1c K records 보고의 RECORD 밖 수가 False · 0.0 (정수 0 아님) → 09a 에서 멈춤 (type(k) is int and k == 0 · agy CE-N1 ③)
+PASS T77b (S10-P2b · v4 바뀐 기대) update-ref 가 가지를 옮긴 뒤 timeout (실행기는 TimeoutExpired) → 가지 값 = 새 커밋 → 게시됨 (new_commit 참 · publish_check) → HEAD 확인 (같은 읽기) → 실제 index 맞춤 (reset · 'D ' 0) → 관측 → 첫 원인 S10 (update-ref 가 성공을 알리지 않음 · 게시됨 · 검토) · ok 아님 · rc 1 · update-ref 뒤 git 은 정확히 셋 (읽기 → reset → 관측 diff --cached · timeout 15 s 고정) · real_index_staged_after = []
+PASS R4-B2c 실행기가 git 재지정 env 를 main 시작에서 거부 (precheck 7 이름 · run 1) → rc 2 · stdout JSON 하나 (stage start · 이름 붙은 문제) · git 호출 · 쓰기 0 (샌드박스 그대로) (CF-B2)
+PASS R4-N2d 승인 블록 의 user_text 가 공백뿐 → precheck rc 2 · 문제 'user_text 가 공백' (CF-N2)
+PASS T93 (v4 · CF-B1 단위) bound_branch — `refs/heads/<이름>` 한 줄일 때만 그 이름 · 떨어진 HEAD · refs/tags · 두 줄 · 끝 줄바꿈 없음 · 빈칸 · utf-8 아님 · 이름 없음 → 문제 ('refs/heads/ 가지를 가리키지 않는다')
+PASS T109 (v4 판 2 차 · MS-2 (b) 주 세션 검토) update-ref 바로 뒤 core.worktree 를 다른 폴더로 → 게시됨 (가지 = 새 커밋 · new_commit 참) 이지만 게시 뒤 읽기의 작업트리 (toplevel) 가 묶은 것과 다름 → reset 0 · 기본 index 바이트 그대로 · publish_check 에 읽은 작업트리 · 첫 원인 S10 '게시됐지만' · '작업트리' (새 sha) · ok 아님 · rc 1
+PASS R5-B1g core.fsmonitor 프로그램 (저장소 설정 · 사용자 설정 각각) 이 precheck · run 에서 한 번도 돌지 않음 · rc 0 · ok (CG-B1)
+PASS R5-X5 보호 폴더의 파일이 바뀌었는데 index 의 숨김 표시 (assume-unchanged · skip-worktree 각각) 로 status 가 말하지 않음 → precheck 가 표시의 수와 경로를 적고 거부 (rc 2) (주 세션이 더함)
+PASS T123b (v5 · 대조) 저장소 설정에 실행기의 git 이 부르지 않는 칸 (smudge · 바깥 diff · 병합 · 페이저 · 편집기 · 별칭) 만 있으면 정상 (rc 0 · ok · 커밋 1) · 그 프로그램은 한 번도 돌지 않음
+17 / 17 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 16.4 s
+── 조각 3/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 16 · 조각 3/16
+PASS T3 승인 블록 없음 → precheck rc 2
+PASS T16 승인 블록 도입 뒤 같은 경로 요청서와 블록 안 sha 를 같이 바꿈 → precheck rc 2 (Codex V2-N3 · agy B3 (1))
+PASS T32 새 울타리인데 kind 가 11 월 것 (C4ENV_RESEAL_EXECUTION) → precheck rc 2
+PASS T63 RECORD 밖 파일 1 (실행 경로와 무관 · 채택 보류 표지 없음) → 멈춤 (D5 · §4-3 21) · 첫 원인 09a_records
+PASS R-B1b E2 생성 충돌 (남이 먼저 만듦) → rc 2 · 남의 E2 = memo 하나 그대로 (STOP.json · 기록 0) · add 0 · 커밋 0 (CE-B1)
+PASS R-B3d precheck stdout.log 바이트가 바깥 반환의 크기 · sha 와 다름 (같은 내용 · 다른 들여쓰기) → run rc 2 · E2 없음 · 사유 칸 stdout (CE-B3)
+PASS R-B5a S10 의 cached 조회 중 남은 시간이 5 s 아래로 (5.5 s 지연) → index 를 바꾸는 단계마다 바로 앞에서 다시 잼 → git add 0 · 커밋 0 · index 그대로 (CE-B5)
+PASS T26c (v3 판 · CE-B5) 커밋은 plumbing (commit-tree · update-ref) — pre-commit · commit-msg · prepare-commit-msg · post-commit 훅 (모두 exit 1) 이 돌지 않음 · run rc 0 · 새 커밋 1 = E2 만 (README: 훅을 돌리지 않는 것이 v2 의 `git commit` 과 다른 점)
+PASS T77c (S10-P2b · v4 바뀐 기대) update-ref rc 1 · 그 사이 가지가 다른 커밋으로 → 가지 값이 기대 HEAD 도 새 커밋도 아님 → 미상으로 멈춤 (첫 원인 S10 · '알 수 없다' · '미상' · update-ref · 가지) · 실제 index 맞춤 (reset) 0 · new_commit null · publish_state 미상 · publish_check.published null · rc 1
+PASS R4-B2d 설정 재지정 (core.worktree → 내용이 같은 사본 작업트리) → precheck 의 실제 대상 대조 (toplevel = 저장소) 가 거부 · rc 2 · 문제 'git 대상' (CF-B2)
+PASS R4-N2e 승인 블록 의 user_text 가 문자열이 아님 (수) → precheck rc 2 · 문제 '비어 있지 않은 문자열' (CF-N2)
+PASS T94 (v4 · CF-B1 · IF3 단위 · v4 판 2 차 바뀐 기대 MS-2) read_refs — rc 0 · 정확히 일곱 줄 (경로 넷 utf-8 · ASCII 40 자 소문자 hex 둘 · refs/… 또는 HEAD) 일 때만 read ok (작업트리 · 값 셋) · 대문자 · 39 자 · 여덟째 줄 · 여섯 줄 · 앞 판 세 줄 꼴 · 끝 줄바꿈 없음 · rc ≠ 0 · 빈칸 · 마지막 줄 utf-8 아님 · 경로 줄 utf-8 아님 · refs 아님 · 끊김 · OSError → 못 읽음 (작업트리 · 값 셋 null · 예외 0) · 다른 작업트리도 읽기는 ok (비교는 commit_e2) · 읽기 · git_target 의 argv = 같은 옵션 넷 (TARGET_ARGS)
+PASS T110 (v4 판 2 차 · MS-2 (c) 주 세션 검토) update-ref 바로 뒤 .git 을 다른 git 폴더 (그 순간의 사본 — 가지 = 새 커밋) 를 가리키는 gitfile 로 → 게시 뒤 읽기의 git 폴더 · 공통 폴더 ≠ 묶은 것 → 미상 (publish_state 미상 · new_commit null · publish_check.published null · 읽은 git 폴더 = 사본) · reset 0 · 원래 index · 사본 index 바이트 그대로 · 첫 원인 S10 '미상' · '다른 git 저장소' · ok 아님 · rc 1
+PASS R5-B1h 사용자 무시 목록 (~/.config/git/ignore · core.excludesFile 각각) 이 보호 경로의 새 파일을 가리지 못한다 → precheck rc 2 · 문제에 그 파일 (CG-B1 — 사용자 설정을 읽지 않음)
+PASS R5-X6 실행 중 (S0 뒤) 에 저장소 자신의 필터 설정 · 서브모듈 · 숨김 표시 (바뀐 보호 파일) 가 생김 → S10 이 status 앞에서 멈춤 (rc 1 · 첫 원인 S10 에 이름) · 프로그램 0 · 게시 0 (주 세션이 더함)
+PASS T124a (v5 · 주 세션이 더함) 저장소 설정을 읽지 못함 → precheck 거부 (rc 2 · 문제에 config --list) · 그 뒤의 git (status · log · diff) 은 부르지 않음
+16 / 16 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 21.7 s
+── 조각 4/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 20 · 조각 4/16
+PASS T5 승인 블록 둘 → precheck rc 2
+PASS T17 승인 뒤 원장에 승인과 무관한 절을 덧붙임 → precheck 통과 (rc 0 · 문제 0) — 정상 대조
+PASS T33 승인 블록에 고정 도구 sha 칸 (gate_sha256) 이 없음 → precheck rc 2
+PASS T64 (v3 T13 대체) RECORD 밖 실행 경로 관련 파일 (채택 보류 표지) → 11 월과 달리 멈춤 (D5) · 정지 기록 제목 · 10_end 에 표지 그대로
+PASS R-B1c 만든 뒤 E2 를 바꿔치기 (단계 06) → rc 3 · 바꿔 넣은 E2 = memo 하나 그대로 (쓰기 0) · 11_after_commit 0 · add 0 · 커밋 0 (CE-B1)
+PASS R-B3e 바깥 반환의 harness_sha256 이 지금 하네스와 다름 → run rc 2 · E2 없음 · 사유 칸 harness_sha256 (CE-B3)
+PASS R-B5b tree 를 만들기 직전 (v2: 커밋 직전) 남이 실제 index 에 범위 밖 파일을 스테이지 → 새 커밋 = E2 만 (격리 index) · 남의 스테이지는 그대로 남음 (CE-B5)
+PASS T9c (v3 판 · CE-B5) 서명 설정 짝 — 저장소 설정 commit.gpgsign = true 면 commit-tree -S (git commit 과 같은 서명 도구 · 가짜 ssh 서명기) → 새 커밋에 gpgsig · after.commit.signed 참 · run rc 0 (꺼져 있으면 서명 안 함 = T1i)
+PASS T78 (S10-P3) 게시 직후 E2 바꿔치기 → 실제 index 맞춤은 함 ('D ' 0 · 실제 index = 새 HEAD) · 그 뒤 쓰기 0 (11_after_commit · STOP.json 없음 · 바꿔 넣은 E2 빔) · rc 3 · stderr 에 게시한 sha · '게시됐다' · 맞춤 끝 ('커밋 없이' 아님)
+PASS R4-B2e .git 이 gitfile (다른 git 폴더) → precheck 의 실제 대상 대조 (git 폴더 = 공통 폴더 = 저장소/.git) 가 거부 · rc 2 · 문제 'git 대상' (CF-B2)
+PASS T27d (v4 · CF-B2 · IF2 · IF3 · N2 · v5 바뀐 기대 CG-B1 · B2 · IF1) 고정 상수 — git env 허용 목록 (이름 다섯 · 키 칸 꼴 · 설정 키 둘) 이 실행기 = 하네스 · 판정 함수도 같은 구문 · 모든 git 의 고정 인자 · env · 자식에서 빼는 로그 이름 · 자식에 남기는 PYTHON* 이름 하나 · 거르는 프로그램 꼴 · 종료 시각 env 이름 (둘이 같음) · 승인 블록 칸 11 · SHA40 = ASCII 40 자 소문자 hex (바이트) · 길 B 표지 없음 · 하네스 손 확인 안내의 낱말 (push 보류 포함)
+PASS T95a (v4 · CF-IF4 · IF2 단위) du — R · E2 를 소유하기 전 표본은 없다 (CmdFailed '소유하기 전') · 하네스 종료 시각을 모르면 부르지 않는다 (CmdFailed)
+PASS T95b (v4 · CF-IF2 단위) du — 하네스 종료 시각 − 쓰기 몫까지 남은 것이 없으면 du 를 부르지 않는다 (CmdFailed '남은 시간이 없다' · du 호출 0)
+PASS T95c (v4 · CF-IF2 단위) du — 하나하나의 timeout ≤ 하네스 종료 시각 − 쓰기 몫 − 지금 (여기 ≤ 3 s · 0 보다 큼) · 셋 모두 재고 합계를 낸다
+PASS T95d (v4 · CF-IF4 단위) du — 필수 경로 (outer) 가 없으면 · 링크면 아무것도 재지 않고 CmdFailed ('필수 경로' · '없음' / '링크 아닌 폴더가 아님')
+PASS T111 (v4 판 2 차 · MS-3 주 세션 검토) 정상 게시 뒤 11_after_commit.json 쓰기가 OSError(28) → rc 1 · stderr 한 줄 'S10 의 기록 쓰기가 예외로 끝났다' (11_after_commit.json · 새 sha · 가지 · '게시됐다' · '맞춤 끝남' · OSError · Errno 28) · 다시 쓰지 않음 (11_after_commit · STOP.json 없음 · E2 에 커밋 밖 파일 0) · git 은 정상 (HEAD = 새 커밋 · 커밋 1 · 스테이지 0 · E2 삭제 스테이지 0)
+PASS R5-B1i 실행 · 출력 설정을 모두 켠 사용자 설정 (trace2 셋 · 훅 · fsmonitor · 필터 · textconv · 서명 확인 · 페이저 · 바깥 diff …) 으로 precheck + run → rc 0 · ok · 돌거나 쓴 것 0 (켠 설정이 산 것은 따로 확인) (CG-B1)
+PASS R5-B1j 같은 샌드박스의 바뀐 파일 전수 대조 (.git 포함) — precheck: 생김 = SP₀ · 출력 폴더 · precheck 셋뿐 · 바뀜 0 / run: 바뀜 = 기본 index · 가지 ref · 그 기록 둘뿐 · 없어짐 0 · 생김 = E2 · R · run 출력 · 새 커밋이 닿는 객체와 정확히 같은 객체 파일뿐 (CG-B1)
+PASS R5-X7 저장소 자신의 설정이 status 의 비교를 느슨하게 함 (대소문자만 다른 새 파일 · 실행 권한 · 링크가 파일로 — 각각) → 그래도 보호 폴더의 바뀐 것을 적고 거부 (rc 2) · 설정만 있고 바뀐 것이 없으면 통과 (rc 0) (주 세션이 더함)
+PASS T124c (v5 · 주 세션이 더함) index 목록 (서브모듈 · 숨김 표시) 을 읽지 못함 → 없는 것으로 보지 않고 거부 (rc 2 · 문제에 ls-files) · 그 뒤의 git (status · log · diff) 은 부르지 않음
+20 / 20 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 14.6 s
+── 조각 5/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 19 · 조각 5/16
+PASS T4 승인 블록의 실행기 sha 틀림 → precheck rc 2
+PASS T18 승인 블록의 request 가 dict 가 아님 → precheck rc 2 · 통제된 거부 (traceback 0) (agy B3 (3))
+PASS T34 승인 블록의 프로필 스크립트 sha (profile_sha256) 틀림 → precheck rc 2
+PASS T65 비교용 emit 의 .npy 하나가 옛 봉인과 바이트가 다름 → S9c 멈춤 (11 파일 바이트 · §4-3 18)
+PASS R-B1d 만든 뒤 R 을 바꿔치기 (단계 06) → rc 3 · 바꿔 넣은 R 은 빈 채 (11_after_commit · probe_emit 0) · 커밋 0 (CE-B1)
+PASS R-B3f 앞뒤가 맞는 위조 (다른 승인 identity · stdout sha 를 바깥 반환에 맞춤) → run rc 2 · E2 없음 · 사유 = identity 대조 (CE-B3)
+PASS R-B5c 커밋 게시 직전 남이 HEAD 를 옮김 → 기대 HEAD 대조 (update-ref CAS) 가 거부 · 실행기 커밋은 가지에 없음 · 첫 원인 S10 · rc 1 (CE-B5) · v4: 가지 = 남의 커밋 → 미상 (new_commit null · reset 0)
+PASS T72 (v3 판 · CE-B3) precheck 의 stderr.log (빈 일반 파일) 를 lstat 뒤 · 열기 전에 FIFO 로 바꿔치기 → 연 fd 의 fstat ≠ lstat → run rc 2 · E2 · R 없음 (크기 0 · sha 같아도 정체로 거부)
+PASS T79a (S10-P4) 게시 뒤 실제 index 맞춤 (reset) 실패 (rc 1) → 첫 원인 S10 · 첫 원인과 stderr 에 '커밋은 게시됐다' (sha) + 손 맞춤 `git reset -q HEAD -- <E2>` · 게시는 남음 (HEAD = 새 커밋 · new_commit 참) · 실제 index 에 E2 'D ' 가 남음 → 안내대로 하면 깨끗 · ok 아님 · rc 1
+PASS R4-IF2a 하네스 + 실행기 시작 지연 δ (하네스 시작 기준 종료 시각까지 남은 몫 < 게시 뒤 몫) → 게시 직전 종료 시각 대조가 게시 0 · update-ref 0 · 기본 index 그대로 · 첫 원인 S10 '하네스 종료 시각' · 실행기가 상한 안에 rc 1 로 끝남 (하네스 rc 1 · 끊지 않음) (CF-IF2 · 충실 재현)
+PASS T29b (v4 · CF-IF2) 실행기가 읽는 REIL_* env 는 하네스 종료 시각 하나뿐 (상수 DEADLINE_ENV · os.environ.get 한 곳) · 하네스가 그 값을 t_start + 상한으로 준다 — 다른 시험용 env 스위치 없음
+PASS T96a (v4 · CF-N2 단위) 승인 블록 — 맞는 블록 (11 칸 · 꼴 · 형 · hex) 은 문제 0
+PASS T96b (v4 · CF-N2 단위) sha 칸 · request.sha256 = 64 자 소문자 hex · request_commit = 40 자 소문자 hex (대문자 · 길이 틀림 → 이름 붙은 문제)
+PASS T96c (v4 · CF-N2 단위) 값의 형 — 문자열 아닌 kind · sha 칸 · request.path · 공백뿐 path · 빈 user_text (없음) · 공백뿐 user_text → 이름 붙은 문제
+PASS T96d (v4 · CF-N2 단위) 꼴 — request 가 문자열 · 한 칸 · 모르는 최상위 칸 · request 안의 겹친 키 → 이름 붙은 문제 (겹친 키는 어느 값도 쓰지 않음)
+PASS T112 (v4 판 2 차 · MS-3 주 세션 검토) 미상 뒤 첫 원인 STOP.json 쓰기가 OSError(28) → rc 1 · stderr 한 줄이 미상 꼴 ('게시 여부를 알 수 없다 (미상 · 새 커밋 <만든 커밋> · 가지 <가지> = <기대 HEAD>)' · '맞추지 않았다' · OSError) · 다시 쓰지 않음 (STOP.json · 11_after_commit 없음) · reset 0 · 가지 · 기본 index 바이트 그대로
+PASS R5-B2a 시작 전에 HEAD 를 바꿔 읽게 하는 대체 ref (원장 한 줄이 다름 · 작업트리 · index 도 같음) → precheck 거부 (rc 2 · 문제에 refs/replace) · run 도 rc 2 · R · E2 0 · 게시 0 (CG-B2)
+PASS R5-X8 precheck 의 JSON 을 쓰지 못함 (출력 자리가 꽉 참) → rc 0 이 아님 · stderr 에 사유 · 쓰기 0 · 같은 샌드박스에서 쓸 수 있으면 rc 0 · 문제 0 (주 세션이 더함)
+PASS T124b (v5 · CG-B2) 대체 ref 목록을 읽지 못함 (rc 1) → 없는 것으로 보지 않고 거부 (rc 2 · 문제 하나 = for-each-ref)
+19 / 19 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 22.4 s
+── 조각 6/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 20 · 조각 6/16
+PASS T15 승인 블록이 다른 요청서 (경로 · sha 는 서로 맞음 · 예: v1) 를 가리킴 → precheck rc 2
+PASS T19 요청 커밋 뒤 요청서를 고치고 블록에 새 sha → precheck rc 2 (요청 커밋의 요청서 ≠ 블록)
+PASS T40 SP₀ 의 부모가 없음 → 하네스 precheck rc 2 · 쓰기 0 (부모를 만들지 않음 · 다른 경로 fallback 없음 · §4-3 16)
+PASS T66 비교용 emit 에 옛 봉인에 없는 파일이 하나 더 → S9c 멈춤 (이름 집합)
+PASS R-B2a SP₀ 의 부모가 저장소 안 폴더로 가는 링크 → 하네스 precheck rc 2 · 첫 쓰기 전 · 링크 대상 쓰기 0 · 사유 '조상이 링크' (CE-B2)
+PASS R-B3g precheck 의 stderr.log 가 하드링크 (링크 수 2 · 같은 바이트) → run rc 2 · E2 없음 · 사유 = 링크 수 2 (CE-B3)
+PASS R-B5d 게시 직후 남이 HEAD 를 또 옮김 → 게시 뒤 확인 (HEAD = 새 커밋) 이 잡음 · 첫 원인 S10 · ok 아님 · rc 1 (커밋은 남김 · CE-B5)
+PASS T73a (v3 판 · CE-B3) 바깥 반환의 kind 만 바꿈 (앞뒤 맞음) → run rc 2 · E2 · R 없음
+PASS T79b (S10-P4) 게시 뒤 실제 index 맞춤 (reset) 이 끊김 (timeout · 부작용 0) → 첫 원인 S10 · 첫 원인과 stderr 에 '커밋은 게시됐다' (sha) + 손 맞춤 `git reset -q HEAD -- <E2>` · 게시는 남음 (HEAD = 새 커밋 · new_commit 참) · 실제 index 에 E2 'D ' 가 남음 → 안내대로 하면 깨끗 · ok 아님 · rc 1
+PASS R4-IF2b 실행기가 하네스 종료 시각 env 를 요구 — 없음 · 수 아님 · nan · inf · 지남 · 하네스 상한보다 멂 각각 → precheck rc 2 · 문제에 그 env 이름 (CF-IF2)
+PASS T81a (v4 · CF-B1 · B2 · IF2) precheck — identity 에 작업트리 넷 (toplevel · git 폴더 · 공통 폴더 · index = 저장소 · .git · .git · .git/index) · 가지 전체 이름 · HEAD (40 자) · 문제 0 · 하네스 종료 시각 (env 이름 · 0 < 남은 몫 ≤ precheck 상한 90 s)
+PASS T81b (v4 · CF-B1 · IF2 · IF3) 정상 run — 게시 직전 확인 (읽기 ok · 가지 = HEAD = 묶은 HEAD · HEAD 의 가지 = 묶은 가지) · 하네스 몫 대조 (need 60 = 10 + 3 × 15 + 3 + 2 · 남은 몫 ≥ need) · 게시됨 (publish_state · publish_check · new_commit 참) · update-ref 바로 앞 git = 게시 직전 읽기 · 뒤 git = 읽기 · reset · 관측 (정확히 셋) · real_index_staged_after [] · rc 0 · ok · (v4 판 2 차 바뀐 기대 · MS-2) 두 읽기에 작업트리 넷 (= precheck identity 의 작업트리)
+PASS T81c (v4 · CF-B2 · IF2) 하네스가 넘긴 env 의 이름 — 종료 시각 env 있음 · 재지정 env 0 · deadline 기록 (env 이름 · CLOCK_MONOTONIC 수) · manual_check 없음 (precheck · run 정상 끝)
+PASS T81d (v4 · CF-B1) S0 기록의 identity = precheck identity (묶음 포함 · strict) — S0 가 같은 가지 · HEAD · 작업트리로 묶었다
+PASS T81e (v4 · 2026-12-21 커밋 귀속 규칙 — 검토 발견 아님) S10 커밋 메시지의 끝 = TRAILER 두 줄 (`Co-Authored-By: Claude Code <noreply@anthropic.com>` · `Claude-Session:` 줄 그대로) · 그 앞은 빈 줄
+PASS T97b (v4 · CF-IF2) run 에서 실행기가 신호로 죽음 (rc −9 · 하네스가 끊지 않음) → 바깥 반환 manual_check (게시 상태 · 가지 · 기본 index · E2) · stderr '손으로 확인'
+PASS T113 (시험 빈틈 · 대조) 게시됨 · HEAD = 새 커밋 · HEAD 의 가지 = 새로 만든 sideY (≠ 묶은 가지) → reset 0 · 기본 index 바이트 그대로 · 첫 원인 S10 '게시됐지만' · 'HEAD 의 가지' · 'reset 0' (새 sha) · publish_check (head_value = 새 커밋 · head_symbolic = sideY) · ok 아님 · rc 1
+PASS R5-B2b 정상 precheck 뒤 · run 전에 대체 ref (index 도 같음) → S0 이 거부 (rc 2 · refs/replace) · R · E2 0 · 게시 0 (CG-B2)
+PASS R5-X9 물려받은 PYTHON* (PYTHONPYCACHEPREFIX 등 · _PYTHON* 포함) 은 PYTHONUNBUFFERED 하나 말고 어느 단계에도 넘어가지 않는다 → 격리 (-I) 없이 도는 안쪽 파이썬이 R 밖에 .pyc 를 쓰지 않음 (R 안에만) · 뺀 이름을 단계마다 기록 (이름만 · 값 0) (주 세션이 더함)
+PASS T125 (v5 · CG-B1) 실행 · 출력 설정을 모두 켠 사용자 설정 + 서명 켬 → run rc 0 · 돌아간 바깥 프로그램 = 서명 도구 한 번 (서명 확인 0) · 다른 표지 0 · 커밋에 서명 · 만든이 · ref 기록의 이름 = 사용자 설정의 것
+20 / 20 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 15.0 s
+── 조각 7/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 16 · 조각 7/16
+PASS T6 PIP_CERT 없음 → precheck rc 2 (유효 CA 미고정 · ENV18-N1)
+PASS T20 실행 중 보호 트리의 작업트리가 바뀜 → S10 이 잡음 (protected_changed) · 정지 기록 커밋 · ok 아님 · rc 1 (agy B2)
+PASS T41 SP₀ 가 이미 있음 (빈 폴더) → 하네스 precheck rc 2 · 쓰기 0 (있던 것을 쓰지 않음)
+PASS T67 S9d 게이트 rc 1 → 첫 원인 09d_env_gate · ok 아님 (§4-3 19)
+PASS R-B2b SP₀ 의 조상 (부모의 부모) 이 저장소 밖 진짜 폴더로 가는 링크 → 하네스 precheck rc 2 · 링크 대상 쓰기 0 · 사유 '조상이 링크' (CE-B2)
+PASS R-B3h 바깥 반환의 argv 가 지금 호출과 다름 (-B 빠짐) → run rc 2 · E2 없음 · 사유 칸 argv (CE-B3)
+PASS R-IF1a 보호 경로 git diff --name-only 실패 (rc 128 · 빈 출력) → precheck rc 2 · 실패를 문제로 ('바뀐 경로 0' 으로 보지 않음 · CE-IF1)
+PASS T73b (v3 판 · CE-B3) 바깥 반환의 mode 를 run 으로 → run rc 2 · E2 · R 없음
+PASS T80a (PC-1) precheck 의 대조 중 예외 (source_sha 의 파일 없음) → 통제된 거부: stdout = JSON 하나 (mode precheck · 이름 붙은 문제 — 예외 이름 · 경로) · rc 2 · stderr 에 Traceback 0 · R · E2 없음
+PASS R4-IF2c run 에서 실행기가 정상으로 끝나지 않음 (상한에서 끊음 rc 124) → outer_return.json 에 손 확인 안내 (게시 상태 · 가지 · 기본 index · E2) · stderr 에도 (자동 정리 · 복구 0) (CF-IF2)
+PASS T82 (v4 · CF-B1) S10 시작 대조 뒤 (commit-tree 중) 남이 가지를 옮김 → 게시 직전 읽기 (가지 · HEAD ≠ 묶은 HEAD) 가 잡아 게시 0 — update-ref 호출 0 · 가지 = 옮긴 커밋 · 기본 index 바이트 그대로 · new_commit 거짓 · publish_state 없음 · 첫 원인 S10 '게시 직전 확인' · rc 1
+PASS T97c (v4 · CF-IF2) run 의 정리가 끝을 확인하지 못함 (rc 125 · 정리 표본을 '미완' 으로 바꿈) → manual_check (게시 상태 · 가지 · 기본 index · E2) · stderr '손으로 확인'
+PASS T114 (시험 빈틈 · 대조) 맞춤 뒤 관측이 TimeoutExpired → 정상 아님 — 첫 원인 S10 '관측하지 못함' · 'timeout' (새 sha) · real_index_staged_after null · 마지막 단계 = 관측 (rc null) · 게시됨 (HEAD = 새 커밋 · new_commit 참) · 맞춤 끝 (스테이지 0) · ok 아님 · rc 1
+PASS R5-B2c 실행 중 (S0 뒤) 대체 ref 가 생기고 기본 index 도 그 내용으로 스테이지됨 → 원본 부모로 보아 범위 밖 스테이지로 멈춤 (게시 0 · 첫 원인 S10) · 그 스테이지는 그대로 (CG-B2)
+PASS T119a (v5 · CG-B1 단위 · 실행기) git env 허용 목록 — 추적 13 · 재지정 7 · 그 밖 · 앞으로 생길 이름 (51) 은 이름만 돌려주고 막음 · 주입한 설정 키는 허용 둘의 꼴 (4) 만 통과 · 나머지 (16) 는 키 칸 이름으로 막음 · GIT_ 로 시작하지 않는 이름은 보지 않음 · 정렬
+PASS T126 (v5 · CG-B2 대조) 실행 중 접붙임 파일이 생김 (HEAD 를 부모 없는 커밋으로) → 게시 = 원래 부모 대비 정확히 E2 · 부모 = 원래 HEAD · ok · rc 0
+16 / 16 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 14.3 s
+── 조각 8/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 16 · 조각 8/16
+PASS T7 자식 timeout → 프로세스 그룹째 끊음 (손주 sleep 도) · 첫 원인 = S5 timeout · 정지 기록 커밋 · ok 아님
+PASS T21 S10-pre-commit 에서 디스크 한도 초과로 멈춤 → STOP.json · 정지 기록 제목 · 11_after_commit 의 stopped 기록 · ok 아님 (agy B6)
+PASS T42 SP₀ 가 링크 (다른 폴더로) → 하네스 precheck rc 2 · 쓰기 0 (링크 안 기각 · §3-2)
+PASS T68 S9d 게이트 rc 0 이지만 보고의 대상 하나가 다름 (unlisted) → 멈춤 (rc 와 보고가 어긋남 · 대상 8 모두 같음이 아님)
+PASS R-B2c precheck 뒤 SP₀ 의 부모가 링크로 바뀜 → 실행기 run (하네스 없이) rc 2 · 첫 쓰기 전 (R · E2 없음 · 링크 대상 쓰기 0) · sp_ancestor_link (CE-B2)
+PASS R-B3i 대조 뒤 · 사본 전에 precheck stdout.log 가 바뀜 → E2 의 사본 = 대조한 바이트 (바깥 반환의 sha) · run rc 0 (CE-B3)
+PASS R-IF1b 전체 git status 실패 (rc 128) → precheck rc 2 · 실패를 문제로 (CE-IF1)
+PASS T73c (v3 판 · CE-B3) 바깥 반환의 rc 가 false (JSON 거짓 · 형까지 대조 — 0 과 다름) → run rc 2 · E2 · R 없음
+PASS T80b (PC-1 · run) S0 대조 중 같은 예외 → E2 소유 전 rc 2 (STOP.json · S10 · 커밋 0 · R · E2 없음) · stderr 의 rc 2 줄에 원인 (예외 이름 · 경로)
+PASS R4-IF2d 게시 뒤 마지막 du 가 느림 → du 를 하네스 종료 시각 − 쓰기 몫까지로 끊음 → 미관측 (after_commit · within null · 오류 기록) · ok 아님 · 실행기가 상한 안에 rc 1 (하네스가 끊지 않음 · 11_after_commit.json 있음 · 게시는 정상) (CF-IF2)
+PASS T83 (v4 · CF-IF3) update-ref 가 rc 0 인데 가지 = 기대 HEAD (옛 값) → 게시 0 이 아니라 미상 (성공 + 옛 값) · new_commit null · publish_state 미상 · publish_check (update_ref rc 0 · branch_value = 기대 HEAD · published null) · reset 0 · 기본 index 바이트 그대로 · 첫 원인 S10 '미상' · rc 1
+PASS T97d (v4 · CF-IF2) precheck 가 상한에서 끊겨도 (rc 124) manual_check 없음 (precheck 는 게시 · index 를 건드리지 않는다) · stderr 에 '손으로 확인' 없음
+PASS T115 (v4 판 3 차 · MS-4 주 세션 검토) 작업트리가 같은 커밋의 다른 가지 (sideB) → 하네스 precheck rc 2 · 문제 하나 = MS-4 (want 가지 = 승인된 가지 · got = refs/heads/sideB) · info.approved_target = 계획 값 (identity 에는 없음) · 두 가지 값 그대로 · R · E2 0 → 하네스 run 도 rc 2 (S0 · 같은 MS-4 문제) · 게시 0 (두 가지 값 · HEAD 의 가지 · 기본 index 그대로 · R · E2 0)
+PASS R5-B2d 실행 중 (S0 뒤) 대체 ref 만 생김 (index · 작업트리는 그대로) + 남이 E2 밖 파일을 스테이지 → 게시 = 원본 부모 대비 정확히 E2 · 부모 = 원래 HEAD · 남의 스테이지 그대로 · ok · rc 0 (CG-B2)
+PASS R5-B2e (대조) 대체 없음 + 남이 E2 밖 파일을 스테이지 → 게시 = 원본 부모 대비 정확히 E2 · 부모 = 원래 HEAD · 남의 스테이지 그대로 · ok · rc 0 (CG-B2)
+PASS T119b (v5 · CG-B1 단위 · 하네스) git env 허용 목록 — 추적 13 · 재지정 7 · 그 밖 · 앞으로 생길 이름 (51) 은 이름만 돌려주고 막음 · 주입한 설정 키는 허용 둘의 꼴 (4) 만 통과 · 나머지 (16) 는 키 칸 이름으로 막음 · GIT_ 로 시작하지 않는 이름은 보지 않음 · 정렬
+16 / 16 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 41.4 s
+── 조각 9/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 17 · 조각 9/16
+PASS T8 rc 0 인데 같은 그룹에 남은 자식 → 끊고 멈춤 (첫 원인 = S3)
+PASS T23 단계 출력에 PIP_CERT 경로 · 프록시 값이 찍힘 → S10 비밀값 검사가 잡음 (이름만 기록) · 커밋 안 함 (agy N3)
+PASS T44 precheck 뒤 SP₀ 아래에 하네스 출력 밖의 것 (c4e1) → S0 에서 rc 2 · 작업 뿌리 · 기록 폴더 만들지 않음
+PASS T69 S9d 게이트 rc 0 · ok 이지만 대상이 7 (seal 빠짐) → 멈춤 (대상 8 의 이름 집합)
+PASS R-B2d precheck 뒤 SP₀ 의 부모가 링크로 바뀜 → 하네스 run rc 2 · 출력 폴더 run/ · R · E2 만들지 않음 · 사유 '조상이 링크' (CE-B2)
+PASS R-B3j precheck 의 stderr.log 가 FIFO → run rc 2 · 열지 않고 (lstat) 거부 · E2 없음 · 사유 = lstat FIFO (CE-B3 '예상 밖 읽기 0')
+PASS R-IF1c S10 의 전체 git status 실패 → 첫 원인 S10 · 커밋 시도 0 · HEAD 그대로 (빈 출력을 '변경 0' 으로 보지 않음 · CE-IF1)
+PASS T73d (v3 판 · CE-B3) 바깥 반환의 cwd 가 다른 폴더 → run rc 2 · E2 · R 없음
+PASS T77d (D-c · 3 차 · v4 바뀐 기대) update-ref rc 1 (가지 그대로) 뒤 읽기가 OSError → 미상으로 멈춤 (첫 원인 S10 '게시 여부를 알 수 없다' · publish_check: update_ref rc 1 · branch_value null · read 에 OSError · published null) · update-ref 뒤 git = 읽기 하나 (15 s) · reset 0 · 실제 index 바이트 그대로 · 가지 그대로 · new_commit null · publish_state 미상 · ok 아님 · rc 1
+PASS R4-IF3a update-ref 가 가지를 옮기고 해석할 수 없는 stderr · rc 1 → 바이트로 받음 · 가지 읽기 = 새 커밋 → 게시됨 (new_commit 참 · publish_check) · 기본 index 맞춤 (E2 'D' 0) · 관측 [] · 첫 원인 S10 'update-ref 가 성공을 알리지 않았다' · rc 1 (CF-IF3)
+PASS T84 (v4 · CF-B1) 게시 · 맞춤 뒤 관측 (기본 index `diff --cached`) 이 실패 (rc 1) → 정상 아님 — 첫 원인 S10 '관측하지 못함' (새 sha) · 게시됨 (HEAD = 새 커밋 · new_commit 참) · 맞춤 끝 (스테이지 0) · real_index_staged_after null · 마지막 단계 = 관측 rc 1 · ok 아님 · rc 1
+PASS T100 (v4 · CF-IF2) 게시 앞 하네스 몫 = update-ref + 3 × 게시 뒤 timeout + du 몫 + 쓰기 몫 (1 + 3 + 10 + 10 = 24 s) · 남은 몫 4–24 s → 게시 0 (update-ref 0) · 가지 · 기본 index 그대로 · 첫 원인 S10 '하네스 종료 시각' · 실행기가 상한 안에 rc 1 (하네스가 끊지 않음)
+PASS T116 (v4 판 3 차 · MS-4 주 세션 검토) 계획의 approved_target 작업트리 ≠ 실제 저장소 → precheck rc 2 · 문제 하나 = MS-4 (want 작업트리 = 계획 값 · got = 이 저장소 · 가지 같음) · info.approved_target = 계획 값 · 가지 그대로 · R · E2 0
+PASS R5-B2f 묶인 대체 ref (packed-refs 에만 · 지금 HEAD 와 무관한 커밋) → precheck 거부 (rc 2 · 문제에 refs/replace/) (CG-B2)
+PASS R5-B2g 접붙임 파일 (.git/info/grafts · 진짜 부모 그대로 적음) → precheck 거부 (rc 2 · 문제에 info/grafts) (CG-B2)
+PASS T120a (v5 · CG-B1 · B2) precheck + run 의 실행기 git 호출이 모두 (60 넘게) 같은 고정 인자로 시작 — 잠금 없음 · 원본 객체 · 훅 · fsmonitor · 사용자 속성 · 무시 목록 · 서명 확인 끔 · 상태 비교 꼴 고정
+PASS T120b (v5 · CG-B1) 같은 호출들이 받은 GIT_* · TMPDIR 이 고정 표와 같음 — 물려받은 GIT_* 0 (허용된 이름도) · 추적 셋 끔 · 자동 내려받기 끔 · 시스템 · 사용자 설정 닫음 · 셋 (config commit.gpgsign · commit-tree · update-ref) 만 사용자 설정을 열고 TMPDIR = R/tmp · GIT_INDEX_FILE 은 격리 index 다섯만
+17 / 17 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 36.6 s
+── 조각 10/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 16 · 조각 10/16
+PASS T9 첫 원인 보존 — S5 rc 3 뒤 S10 비밀값 검사 실패 → STOP.json 은 S5 그대로 · 뒤 오류는 followups · 커밋 안 함
+PASS T24 precheck 기록이 깨짐 → run rc 2 · 통제된 거부 (traceback 0) · 기록 폴더 없음 (agy N5)
+PASS T45 (하네스 없이) 실행기 precheck 에서도 SP₀ 의 부모가 없으면 rc 2 · sp_parent_missing · 쓰기 0
+PASS R-N1 단계가 먼저 쓴 E/10_porcelain_end.txt → 덮지 않음 (x 모드) · 첫 원인 S10 FileExistsError · 커밋 없음 · ok 아님 (V3-N1)
+PASS R-B2e SP₀ 의 부모가 저장소 안 진짜 폴더 → 하네스 precheck rc 2 · 저장소 안 쓰기 0 · 사유 '저장소 안' (CE-B2)
+PASS R-B4a 과학 영역 pyc (해시 없는 줄) 가 끊긴 링크 → 09e 에서 멈춤 · 첫 원인 = 그 줄 (CE-B4)
+PASS R-IF1d dpkg-query 가 맞는 판 문자열을 내고 rc 1 → precheck rc 2 (rc 와 출력 둘 다 · CE-IF1)
+PASS T73e (v3 판 · CE-B3) 바깥 반환의 시작 스크립트 sha 가 다름 → run rc 2 · E2 · R 없음
+PASS T77e (D-c · 3 차) 같은 OSError + update-ref 때 E2 바꿔치기 → STOP.json 쓰기 앞 정체 대조에서 rc 3 · stderr = '게시 여부를 알 수 없다' (새 커밋 sha = 만든 커밋 · 가지) · '게시 전' 아님 · '실제 index 는 맞추지 않았다' · 가지 그대로 · 실제 index 바이트 그대로 · 쓰기 0 (11_after_commit · STOP.json 없음 · 바꿔 넣은 E2 빔)
+PASS R4-IF3b update-ref (가지 옮김 · rc 1) 뒤 가지 읽기가 해석할 수 없는 바이트 → 미상 (new_commit null · publish_state 미상) · reset 0 (기본 index 바이트 그대로) · 첫 원인 S10 에 '미상' · 새 sha · 가지 · rc 1 (CF-IF3)
+PASS T85 (v4 · CF-B1) 맞춤 (reset) 뒤에도 기본 index 에 E2 아래 스테이지 (남이 E2 파일 하나를 index 에서 뺌) → 관측이 잡음 — 첫 원인 S10 '게시 뒤 기본 index 에 E2 차이' (새 sha) · real_index_e2_after = [그 경로] · 게시됨 (HEAD = 새 커밋 · new_commit 참) · ok 아님 · rc 1
+PASS T101 (v4 · CF-IF3) update-ref 의 stderr 가 utf-8 아님 (가지는 옮김 · rc 1) → 바이트로 받아 rc 를 그대로 적음 (steps ['update-ref', 1] · publish_check.update_ref 'rc 1' · commit rc 1 · stderr_tail 에 대체 문자) · 게시됨 · rc 1
+PASS T117 (v4 판 3 차 · MS-4 주 세션 검토) 못 읽은 가지 (같은 커밋 · 떨어진 HEAD) 도 승인된 대상과 다름 → precheck rc 2 · 문제 둘 = CF-B1 (refs/heads/ 가지 아님) + MS-4 (want 가지 = 승인된 가지 · got 가지 null · 작업트리 같음) · 가지 · HEAD 그대로 · R · E2 0
+PASS R5-IF1a 게시 · 맞춤 명령 성공 뒤 관측 실패 + 11_after_commit.json 쓰기 실패 → stderr 한 줄이 '맞춤 끝남' · '차이 0' 이라 적지 않고 '관측하지 못함' · 손 확인 명령 · push 보류를 적음 · 새 sha · rc 1 (CG-IF1)
+PASS R5-IF1b 게시 · 맞춤 명령 성공 뒤 관측 잔류 + 11_after_commit.json 쓰기 실패 → stderr 한 줄이 '맞춤 끝남' · '차이 0' 이라 적지 않고 'E2 차이 2 건' · 손 확인 명령 · push 보류를 적음 · 새 sha · rc 1 (CG-IF1)
+PASS T121 (v5 · CG-IF1 단위) 게시 상태 문구 36 조합 — '맞춤 끝남' 은 게시됨 · 맞춤 명령 rc 0 · 관측한 E2 차이 0 한 자리에서만 · 관측 못 함 · 차이 남음은 '끝난 것으로 보지 않는다' + 확인 명령 · rc 3 줄 · 기록 쓰기 실패 줄은 늘 상태 + push 보류
+16 / 16 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 13.7 s
+── 조각 11/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 15 · 조각 11/16
+PASS T9b 커밋 실패 (가지 ref 잠금 · update-ref rc 128) → 11_after_commit 에 실패 rc · 새 커밋 없음 (HEAD 그대로) · ok 아님 · 실행기 rc 1 · STOP.json 첫 원인 S10 (Codex V2-C2 · 2026-12-16 바뀐 꼴)
+PASS T18b 승인 블록 JSON 이 객체가 아님 (배열) → precheck rc 2 · 통제된 거부 (traceback 0)
+PASS T50 실행 중 프로필 스크립트 (Pf) 가 바뀜 → S7 시작 전 옵션 변경 0 장치가 멈춤 (07_emit 시작 0 · PR 없음) · 정지 기록 커밋 = E2 만 · protected_changed 에 Pf (§4-4)
+PASS R-N2a S10 이 커밋 전에 멈춤 (비밀값 검사) + 보호 경로 변경 → 11_after_commit 에 protected_changed 칸 = 10_end 의 값 (V3-N2)
+PASS R-B2f (하네스 없이) 실행기 precheck — SP₀ 의 부모가 저장소 안 → rc 2 · sp_parent_in_repo (CE-B2)
+PASS R-B4b 과학 영역 pyc 가 같은 바이트의 다른 파일로 가는 링크 (lexists 는 통과) → 09e 멈춤 (링크 아닌 일반 파일 · CE-B4)
+PASS R-IF1e dpkg -V 가 11 월과 같은 stdout 을 내고 rc 1 → precheck rc 2 (rc 0 이어야 · CE-IF1)
+PASS T73f (v3 판 · CE-B3) 바깥 반환의 stderr 크기 · sha 가 읽은 바이트와 다름 (1 B · 'x') → run rc 2 · E2 · R 없음
+PASS R4-B1a S0 뒤 같은 H 의 다른 가지로 전환 → 게시 직전 확인 (HEAD · 묶은 가지) 이 다름 → 게시 0 (묶은 가지 · 전환한 가지 모두 H) · 기본 index 바이트 그대로 · 첫 원인 S10 '게시 직전 확인' · new_commit 거짓 · rc 1 (CF-B1)
+PASS R4-IF3c update-ref rc 1 뒤 가지 = 제3의 값 → 미상 (new_commit null — 거짓 아님 · publish_state 미상) · reset 0 · 기본 index 그대로 · 첫 원인 S10 '미상' · rc 1 (CF-IF3)
+PASS T86 (v4 · CF-B1 관측) 게시 뒤 기본 index 의 남의 스테이지 (E2 밖 · write-tree 직전 남이 add) 는 기록만 — real_index_staged_after = [그 경로] · 실패 아님 (rc 0 · ok · 첫 원인 없음) · 남의 스테이지 그대로 · 새 커밋 = E2 만
+PASS T79c (v4 · CF-IF3) 게시 뒤 reset 실패의 stderr 가 utf-8 아님 → 바이트로 받아 단계 rc 를 적음 (steps ['reset', 1] · stderr_tail 에 대체 문자) · 손 맞춤 안내 (`git reset -q HEAD --`) · 게시됨 (new_commit 참) · rc 1
+PASS T118 (v4 판 3 차 · 시험 빈틈 — MS-4 가 R4-B1d 를 가림 · 변이 F02) 저장소는 승인된 가지 그대로 · precheck 기록의 identity.branch 만 다른 이름 (바깥 반환의 stdout 크기 · sha 도 맞춤) → run rc 2 (S0) · 문제 하나 = identity 다름 (precheck = 바꾼 가지 · now = 바꾸기 전 값) · MS-4 문제 0 · 게시 0 (가지 · HEAD · 기본 index 그대로 · R · E2 0)
+PASS R5-IF1c 11_after_commit.json 이 맞춤 명령 (real_index_reset) 과 관측한 E2 차이 수 (real_index_e2_left) 를 따로 적음 — 정상 (참 · 0) · 관측 실패 (참 · null) · 잔류 (참 · 2) · 첫 원인에 '맞춤은 끝났다' 없음 (CG-IF1)
+PASS T127 (v5 · CG-IF1) 게시 뒤 맞춤 명령 실패 + 11_after_commit.json 쓰기 실패 → rc 1 · stderr 한 줄 = 게시됐다 · '맞춤 실패' · 손 맞춤 명령 (git reset -q HEAD -- E2) · push 보류 · '하지 않음' · '끝남' 이 아님
+15 / 15 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 19.2 s
+── 조각 12/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 17 · 조각 12/16
+PASS T10 전체 1,800 s 의 축소판 (6 s) 소진 → 자식을 시작하지 않거나 timeout · S10 은 5 s 미만이면 커밋 시작 안 함 · ok 아님
+PASS T26 커밋 tree 를 만들기 직전 범위 밖 파일이 (격리) index 에 끼어듦 → 새 커밋의 변경 집합 ≠ 기록 파일 → 게시하지 않음 (HEAD 그대로 · 실제 index 그대로) · 첫 원인 S10 · ok 아님 · rc 1 (2026-12-16 바뀐 꼴)
+PASS T51 precheck 전에 Pf 가 바뀜 (sha 다름) → precheck rc 2 · 보호 파일 · 승인 블록 (profile_sha256) 대조가 잡음
+PASS R-N2b precheck 에서 index 를 읽을 수 없음 → rc 2 · ① 깨진 index = 첫 읽기 (`ls-files`) 실패로 거부 · ② `git diff --cached` 실패와 `git status` 실패를 문제로 ('스테이지 0 · 변경 0' 으로 보지 않음 · V3-N2)
+PASS R-B2g SP₀ 의 부모 문자열에 '..' (realpath ≠ 고정 문자열) → 하네스 precheck rc 2 · 쓰기 0 · 사유 '실제 경로' (CE-B2)
+PASS R-B4c 과학 영역 pyc 자리가 폴더 → 09e 멈춤 (CE-B4)
+PASS R-IF1f du 가 부분 합계 (123) 를 내고 rc 1 → 그 디스크 표본 (S2) 에서 멈춤 · 첫 원인에 du (부분 합계를 '한도 안' 으로 보지 않음 · CE-IF1)
+PASS T74 (v3 판 · V3-N2 · CE-IF1) S10 의 git add 전 실제 index `git diff --cached` 만 실패 (rc 128 · 빈 출력) → '스테이지 0' 으로 보지 않음 · 첫 원인 S10 · 커밋 시도 0 · index 를 바꾸는 git 0 · HEAD · index 그대로 · ok 아님 (R-N2d 의 옛 기대를 옮김)
+PASS R4-B1b S0 뒤 같은 보호 tree 의 새 커밋 H2 로 HEAD 이동 → S10 시작 HEAD ≠ 묶은 HEAD → 게시 0 (가지 = H2 그대로 · 그 위 커밋 0) · 기본 index 그대로 · 첫 원인 S10 '묶은 HEAD' · rc 1 (CF-B1)
+PASS R4-IF3d update-ref 가 가지를 옮기고 해석 불가 stderr + E2 바꿔치기 → rc 3 · stderr 에 새 sha · '게시됐다' · '게시 전' 0 (update-ref 를 시도한 뒤에는 '게시 전' 이라고 적지 않는다) (CF-IF3)
+PASS T87 (v4 · CF-IF3) update-ref 실패 (가지 그대로 → 게시 0) + 그때 E2 바꿔치기 → STOP.json 쓰기 앞 정체 대조에서 rc 3 · stderr = '가지에 게시한 커밋 0 (update-ref 실패' · 새 커밋 sha · '게시 전' 아님 · 가지 · 기본 index 바이트 그대로 · 쓰기 0 (11_after_commit 없음 · 바꿔 넣은 E2 빔)
+PASS T103a (v4 · CF-B2) 계획의 자식 env (plan environ) 에 GIT_DIR → 실행기 시작에서 거부 (rc 2 · stage start · git_env_refused [GIT_DIR] · 쓰기 0)
+PASS T103b (v4 · CF-B2 · v5 바뀐 기대 AA2) 허용된 GIT_* (GIT_TERMINAL_PROMPT) 만 있으면 거부하지 않는다 — 하네스 precheck rc 0 · 문제 0 · 재지정이 아니어도 허용 목록 밖 (GIT_PAGER) 이면 거부 (rc 2 · 그 이름만 · SP₀ 0)
+PASS R5-B1a 진단 파일을 가리키는 git 추적 env 셋 각각 → 하네스 precheck 가 첫 쓰기 전에 거부 (rc 2 · SP₀ 0 · stderr 에 이름만 · 값 0) · 진단 파일의 크기 · 해시 그대로 (CG-B1)
+PASS R5-IF1d 하네스: run 이 상한에서 끊김 + 바깥 기록 (outer_return.json) 쓰기 실패 → rc 124 (0 아님 · 예외로 빠져나가지 않음) · stderr 에 쓰기 실패 사유 · 손 확인 안내 (게시 상태 · 가지 · 기본 index · E2) · push 보류 (CG-IF1)
+PASS R5-IF1e 하네스: run 의 실행기는 rc 0 + 바깥 기록 쓰기 실패 → rc 1 (0 아님 · 예외로 빠져나가지 않음) · stderr 에 쓰기 실패 사유 · 손 확인 안내 (게시 상태 · 가지 · 기본 index · E2) · push 보류 (CG-IF1)
+PASS T122a (v5 · CG-IF1) 상한에서 끊긴 run 의 바깥 기록을 쓰는 도중 하네스까지 끊김 → 손 확인 안내 (push 보류) 는 그 쓰기보다 먼저 나가 stderr 에 이미 있음
+17 / 17 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 22.1 s
+── 조각 13/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 16 · 조각 13/16
+PASS T11 바깥 하네스의 절대 상한 → 그룹째 끊음 · rc 124 · killed_at_limit · 손주 없음
+PASS T27 운영 계획 고정 — 경로 (SP₀ · R · PR · c4env18r_outer · E2 · NS · NE) · 요청서 (v5 · §198) · 단계 argv 전부 · 배정 합 1,800 · 네트워크 S2 · S3 만 · 보호 tree · 파일 (v3 목록 + §3-5 의 3 + 재구축 요청서 v1 · v2 · v3 · v4) · guarded (네 세대 근거) · 옵션 장치 (§4-4) · 게이트 대상 8 · 설치 영역 둘 (S9e) · 새 울타리 · kind · 블록 칸 · TRAILER (sha · v4 첫 줄 바뀜) · interpreter 등 v3 값 그대로 · v4 새 칸 (게시 뒤 · update-ref timeout · du · 쓰기 몫 · 하네스 상한) · v4 판 3 차 approved_target (승인된 작업트리 · 가지 전체 이름 — MS-4)
+PASS T52 비교용 COBYQA_OPTIONS.json 의 initial_tr_radius planned 가 '0.1' → S9c 옵션 변경 0 장치가 멈춤 (§4-4 · §4-3 20)
+PASS R-N2c 깨끗한 precheck 뒤 index 를 읽을 수 없게 됨 → S0 에서 rc 2 · 기록 폴더 · 작업 뿌리 만들지 않음 (V3-N2)
+PASS R-B2h (하네스 없이) 실행기 precheck — SP₀ 의 부모 문자열에 '..' → rc 2 · sp_parent_realpath (CE-B2)
+PASS R-B4d 과학 영역 pyc 가 없음 → 09e 멈춤 (CE-B4)
+PASS R-IF1g 실행기의 git 은 모두 Run.git 경유 (--no-optional-locks · rc 확인) — 날 git show · commit 0 · run rc 0 (CE-IF1)
+PASS T75a (v3 판 · CE-B5 · 자체 검토) update-ref 앞 남은 몫 5–10 s (commit-tree 4 s 지연 · S10 배정 12 s) → 게시하지 않음 (게시 + 게시 뒤 index 맞춤 몫 10 s) · update-ref · reset 0 · HEAD · 실제 index 그대로 · 첫 원인 S10 · ok 아님 · 기록은 작업트리에
+PASS R4-B1c update-ref 직후 같은 H 의 다른 가지로 전환 → 게시됨 (묶은 가지 = 새 커밋) 이지만 HEAD ≠ 새 커밋 · 묶은 가지 아님 → reset 0 (기본 index 바이트 그대로 · sideB 기준 스테이지 0) · 첫 원인 S10 에 새 sha · 'reset 0' · new_commit 참 · rc 1 (CF-B1)
+PASS R4-IF4a S0 뒤 outer 이름 바뀜 (R · E2 그대로) → 다음 디스크 표본 (S9) 에서 멈춤 (필수 경로 없음 · 부분 합계를 세지 않음) · 마지막 du 미관측 (within null) · ok 아님 · rc 1 (CF-IF4)
+PASS T88 (v4 · CF-IF3) update-ref 를 부르는 순간 Run.published = 미상 (새 sha · 묶은 가지) · commit 기록 = (미상 · new_commit null · 새 sha) — 정해진 뒤 (정상) 게시됨 · new_commit 참 · rc 0
+PASS T104 (v4 · CF-IF3) update-ref 때 남이 가지를 제3의 커밋으로 옮김 (CAS 거부) + E2 바꿔치기 → 미상 → STOP.json 쓰기 앞 정체 대조에서 rc 3 · stderr = '게시 여부를 알 수 없다' · 새 커밋 sha · 가지 = 그 제3의 값 · '게시 전' 아님 · reset 0 (기본 index 바이트 그대로) · 쓰기 0
+PASS R5-B1b 같은 env 셋 각각 → 실행기를 바로 불러도 (precheck) 첫 git 전에 거부 (rc 2 · stdout JSON 하나 · stage start · 이름만) · git 호출 0 · 쓰기 0 (샌드박스 그대로 · 진단 파일 포함) (CG-B1)
+PASS R5-IF1f 하네스 run: 실행기 rc 0 이지만 stdout.log 의 해시를 얻지 못함 → rc 1 (0 아님) · 바깥 기록에 rc 1 · 해시 null · 손 확인 안내 · push 보류 (기록 · stderr) (CG-IF1)
+PASS R5-IF1g 하네스 precheck: 실행기 rc 0 이지만 stdout.log 의 해시를 얻지 못함 → rc 1 (0 아님) · 바깥 기록에 rc 1 · 해시 null (precheck 는 게시가 없어 손 확인 안내 없음) (CG-IF1)
+PASS T122b (v5 · CG-IF1) precheck 의 바깥 기록 쓰기 실패 → rc 1 (0 아님) · 사유 한 줄 · 게시가 없는 모드라 손 확인 안내는 없음
+16 / 16 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 20.7 s
+── 조각 14/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 15 · 조각 14/16
+PASS T12 S10 배정 1 s → git add · commit 을 시작하지 않음 (index.lock 위험 · 스테이지 0) · 기록은 작업트리에 · ok 아님
+PASS T27b 하네스 운영 고정 — SP₀ · 출력 c4env18r_outer · 실행기 경로 · 상한 90 / 1,860 s · 유예 10 s
+PASS T53 비교용 COBYQA_OPTIONS.json 의 구현 파일에 models.py 가 더해짐 (다섯 = 3 단계의 것) → S9c 멈춤 (§4-4)
+PASS R-N2d 실행 중 index 를 읽을 수 없게 됨 → ① 깨진 index = S10 첫 원인 `ls-files` 실패 · ② S10 첫 원인 = 전체 `git status` 실패 (CE-IF1 · git add 전 · 2026-12-16 바뀐 기대) · protected_changed 에 `git status` 실패 · 둘 다 index 를 바꾸는 git 0 (V3-N2)
+PASS R-B2i 하네스 경로 확인 뒤 · 첫 쓰기 전에 부모가 링크로 바뀜 (경쟁) → 링크를 따라가지 않는 생성 (O_NOFOLLOW · dir_fd) 이 rc 2 · 링크 대상 쓰기 0 · 사유 '만들지 못함' (CE-B2)
+PASS R-B4e 시험 도구 영역 (pytest_t) pyc 가 끊긴 링크 → 09e 멈춤 (영역 둘 다 · CE-B4)
+PASS R-IF2a 하네스 준비가 4 s 늦어짐 (상한 5 s) → 실행기 대기는 남은 몫만 → rc 124 · 하네스 시작부터 반환까지 ≤ 상한 + 1.5 s (CE-IF2)
+PASS T75b (v3 판 · CE-B5 · 자체 검토 · v4 바뀐 기대) 게시 (update-ref 8 s 지연) 뒤 남은 몫 < 5 s → 게시 뒤 읽기 (HEAD 확인) · 실제 index 맞춤 (reset) · 관측은 그래도 함 → 실제 index = 새 HEAD (스테이지된 E2 삭제 0) · E2 추적 · 깨끗 · run rc 0 · ok
+PASS R4-B1d precheck 와 run 사이 가지 전환 (같은 H) → S0 의 identity (가지) 대조가 거부 · rc 2 · R · E2 없음 · 커밋 0 (CF-B1)
+PASS R4-IF4b S0 뒤 outer 가 링크로 바뀜 (링크 → 진짜 폴더) → 다음 디스크 표본 (S9) 에서 멈춤 (필수 경로가 링크 아닌 폴더가 아님) · 마지막 du 미관측 · ok 아님 · rc 1 (CF-IF4)
+PASS T89 (v4 · CF-B1) 떨어진 HEAD (같은 H) → precheck rc 2 · 문제 'refs/heads/ 가지를 가리키지 않는다' (묶을 가지 없음) · identity 의 branch null · R · E2 없음
+PASS T105 (v4 · CF-B1) 게시 직전 확인 뒤 · update-ref 직전에 HEAD 를 같은 H 의 다른 가지로 전환 → update-ref 는 묶은 가지에만 (묶은 가지 = 새 커밋 · 다른 가지 = H 그대로) → 게시됨이지만 HEAD 의 가지 ≠ 묶은 가지 → reset 0 · 기본 index 바이트 그대로 · 첫 원인 S10 '게시됐지만' (새 sha) · rc 1
+PASS R5-B1c 정상 precheck 뒤 run 에만 추적 env → 실행기 · 하네스 모두 거부 (rc 2) · 샌드박스 전체 그대로 (run 폴더 · R · E2 · 진단 파일 · 커밋 0) (CG-B1)
+PASS R5-X1 SSLKEYLOGFILE (TLS 키를 파일에 쓰게 하는 이름) 은 자식 (pip) 에 넘어가지 않는다 · 뺀 이름을 기록 (이름만 · 값 0) (주 세션이 더함)
+PASS T122c (v5 · CG-IF1) 실행기 rc 2 + stderr.log 해시 누락 → rc 2 그대로 (1 로 덮지 않음) · log_hash_missing [stderr.log] · 손 확인 안내 있음
+15 / 15 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 26.3 s
+── 조각 15/16 (rc 0) ──
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+selftest_runner.py sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+sandbox_lib.py sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+repro_v3_findings.py sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+repro_ce_findings.py sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+repro_v4_findings.py sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+repro_v5_findings.py sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+시험 프로세스에서 뺀 git env 이름 (허용 목록 밖): []
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt - · 사례 ID 15 · 조각 15/16
+PASS T25 실행 전 index 에 범위 밖 파일이 스테이지됨 → precheck rc 2 · 사용자 스테이지는 그대로 (Codex V2-N1 · agy B5)
+PASS T29 시험용 계획 · 경로 바꾸기는 main(…, plan= / cfg=) 뿐 — 명령줄 여분 인자는 rc 2 (아무것도 읽지 않음) · 두 파일 끝 = `sys.exit(main())` (환경 변수 스위치 없음)
+PASS T54 비교용 COBYQA_OPTIONS.json 의 바이트만 다름 (설명 한 줄 · planned · 구현 파일 그대로) → S9c 의 sha 대조가 멈춤 (§4-4)
+PASS R-N3a 정리 유예 중 같은 pid 를 새 프로세스 (다른 시작 시각) 가 씀 → 새 프로세스에도 TERM ((pid, 시작 시각) 키 · V3-N3 · 단위 시험)
+PASS R-B2j 실행기가 R 을 만드는 순간 SP₀ 의 부모가 링크로 바뀜 (경쟁) → R 은 확인한 폴더 안에만 · 바뀐 경로의 정체 다름 → rc 3 · 링크 대상 쓰기 0 · E2 없음 (CE-B2 · B1)
+PASS R-B4f RECORD 자체가 같은 바이트의 링크 → 09e 멈춤 (RECORD 는 O_NOFOLLOW 로 읽는다 · CE-B4)
+PASS R-IF2b 실행기는 rc 0 으로 끝났는데 첫 표본 뒤에만 보인 자손 → 정상 rc 0 아님 (126 · 정리 중 본 자손을 모두 모음 · CE-IF2)
+PASS T27c (S10-P2 · 3 차 D-a · v4 CF-IF2) 운영 고정 — post_publish_timeout_s 15.0 · update_ref_timeout_s 10.0 · du_reserve_s 3.0 · write_reserve_s 2.0 · 게시 앞 몫 10 + 3 × 15 + 3 + 2 = 60 = 하네스 run 상한 − total_s (1,860 − 1,800) · ≥ 3 × 15 + 10 · ≥ 2 × 15 + 10 · harness_limits = 하네스 상한
+PASS R4-B1e precheck 와 run 사이 같은 보호 tree 의 새 커밋으로 HEAD 이동 → S0 의 identity (HEAD) 대조가 거부 · rc 2 · R · E2 없음 · 그 위 커밋 0 (CF-B1)
+PASS R4-N2a 승인 블록 의 겹친 키 (decision 앞 REJECTED · 뒤 APPROVED) → precheck rc 2 · 문제 '겹친 키' (CF-N2)
+PASS T90 (v4 · CF-B1) `rev-parse HEAD` 의 출력이 40 자 sha 가 아님 (가짜 git) → precheck rc 2 · 문제 'HEAD 가 40 자 sha 가 아님' · identity 의 head null
+PASS T106 (v4 · CF-IF3) update-ref 를 부르지 못함 (감시가 OSError · git 은 돌지 않음) → 예외가 빠져나가지 않고 게시 뒤 읽기로 정함 (가지 = 기대 HEAD · update-ref 성공 아님 → 게시 0) · steps ['update-ref', null] → ['rev-parse (게시 뒤)', 0] · publish_check.update_ref 에 OSError · new_commit 거짓 · 가지 · 기본 index 그대로 · 첫 원인 S10 '게시 실패' · rc 1
+PASS R5-B1d 주입한 git 설정 키가 허용 둘 (credential.interactive · url.….insteadOf) 밖 (trace2 · include · hooksPath · pushInsteadOf · helper · 줄바꿈 · 빈 키) → 하네스 · 실행기 모두 거부 (rc 2 · 쓰기 0) · env 이름 (GIT_CONFIG_KEY_1) 만 적고 키의 내용 · 값은 적지 않음 (CG-B1)
+PASS R5-X2 사용자 설정의 서명은 그대로 되고 (커밋에 gpgsig · signed 참) 서명 임시 파일은 소유한 R/tmp 에만 생겼다가 없어짐 (R/tmp 에 남는 것 = 격리 index 하나 · 다른 TMPDIR 0) (주 세션이 더함)
+PASS T122d (v5 · CG-IF1) 상한에서 끊긴 run · stderr 도 끊김 (쓰면 BrokenPipeError) → 안내는 잃어도 바깥 기록은 남음 (rc 124 · manual_check 에 안내 · push 보류) · 하네스 rc 124 그대로
+15 / 15 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 10.4 s
+합계 279 / 279 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 조각 16 · 함께 6 (rc [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) · 70.2 s

@@ -1,0 +1,3520 @@
+{
+ "quick": false,
+ "only": [
+  "M01",
+  "M05",
+  "M09",
+  "M13",
+  "M16",
+  "M20",
+  "M24",
+  "N02",
+  "N06",
+  "N10",
+  "N14",
+  "N18",
+  "N22",
+  "N26",
+  "N30",
+  "N34",
+  "N38",
+  "X04",
+  "X08",
+  "X12",
+  "X16",
+  "X20",
+  "X24",
+  "X28",
+  "X32",
+  "X36",
+  "X40",
+  "X44",
+  "X48",
+  "X52",
+  "X56",
+  "X60",
+  "X64",
+  "X68",
+  "X72",
+  "X76",
+  "X81",
+  "F04",
+  "F08",
+  "F12",
+  "F16",
+  "F20",
+  "F26",
+  "F30",
+  "F34",
+  "F38",
+  "F42",
+  "F46",
+  "F50",
+  "F54",
+  "F58",
+  "F62",
+  "F66",
+  "F70",
+  "G03",
+  "G07",
+  "G11",
+  "G15",
+  "H03",
+  "H07",
+  "H11",
+  "H15",
+  "H19",
+  "H23",
+  "H27",
+  "H31",
+  "H35",
+  "H39",
+  "H43",
+  "H47",
+  "H51",
+  "H55",
+  "H59",
+  "H63",
+  "H67",
+  "H71",
+  "H75",
+  "H79",
+  "H83",
+  "H87",
+  "H91"
+ ],
+ "results": [
+  {
+   "i": 0,
+   "name": "RM0 변이 없음 (대조군)",
+   "must": [],
+   "control": true,
+   "rc": 0,
+   "elapsed_s": 379.8,
+   "last": "279 / 279 PASS · FAIL 0 · UNREACHED 0 · 예외 0 · 373.7 s",
+   "counts": {
+    "PASS": 279,
+    "FAIL": 0,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "ok": true,
+   "non_pass": []
+  },
+  {
+   "i": 1,
+   "name": "M01 -B 를 뺌 (하네스 argv · 실행기 확인) — v3 RM1",
+   "must": [
+    "T1a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 225.9,
+   "last": "107 / 279 PASS · FAIL 172 · UNREACHED 0 · 예외 0 · 211.9 s",
+   "counts": {
+    "PASS": 107,
+    "FAIL": 172,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T1a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T1a"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R-B1a",
+    "R-B1b",
+    "R-B1c",
+    "R-B1d",
+    "R-B2c",
+    "R-B2d",
+    "R-B2j",
+    "R-B3a",
+    "R-B3b",
+    "R-B3c",
+    "R-B3d",
+    "R-B3e",
+    "R-B3f",
+    "R-B3g",
+    "R-B3h",
+    "R-B3i",
+    "R-B3j",
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4d",
+    "R-B4e",
+    "R-B4f",
+    "R-B4g",
+    "R-B4h",
+    "R-B4i",
+    "R-B5a",
+    "R-B5b",
+    "R-B5c",
+    "R-B5d",
+    "R-IF1c",
+    "R-IF1f",
+    "R-IF1g",
+    "R-IF2c",
+    "R-N1",
+    "R-N1c",
+    "R-N2a",
+    "R-N2c",
+    "R-N2d",
+    "R-W1",
+    "R4-B1a",
+    "R4-B1b",
+    "R4-B1c",
+    "R4-B1d",
+    "R4-B1e",
+    "R4-B2c",
+    "R4-IF2a",
+    "R4-IF2d",
+    "R4-IF3a",
+    "R4-IF3b",
+    "R4-IF3c",
+    "R4-IF3d",
+    "R4-IF4a",
+    "R4-IF4b",
+    "R5-B1c",
+    "R5-B1e",
+    "R5-B1f",
+    "R5-B1g",
+    "R5-B1i",
+    "R5-B1j",
+    "R5-B2b",
+    "R5-B2c",
+    "R5-B2d",
+    "R5-B2e",
+    "R5-IF1a",
+    "R5-IF1b",
+    "R5-IF1c",
+    "R5-X1",
+    "R5-X2",
+    "R5-X4",
+    "R5-X6",
+    "R5-X7",
+    "R5-X9",
+    "T10",
+    "T100",
+    "T101",
+    "T103b",
+    "T104",
+    "T105",
+    "T106",
+    "T107",
+    "T108",
+    "T109",
+    "T110",
+    "T111",
+    "T112",
+    "T113",
+    "T114",
+    "T115",
+    "T116",
+    "T117",
+    "T118",
+    "T11b",
+    "T12",
+    "T120a",
+    "T120b",
+    "T123b",
+    "T124b",
+    "T125",
+    "T126",
+    "T127",
+    "T17",
+    "T1b",
+    "T1c",
+    "T1d",
+    "T1e",
+    "T1f",
+    "T1g",
+    "T1h",
+    "T1i",
+    "T20",
+    "T21",
+    "T23",
+    "T25b",
+    "T26",
+    "T26c",
+    "T28",
+    "T30",
+    "T44",
+    "T50",
+    "T52",
+    "T53",
+    "T54",
+    "T60",
+    "T61",
+    "T62",
+    "T63",
+    "T64",
+    "T65",
+    "T66",
+    "T67",
+    "T68",
+    "T69",
+    "T7",
+    "T71",
+    "T72",
+    "T73a",
+    "T73b",
+    "T73c",
+    "T73d",
+    "T73e",
+    "T73f",
+    "T74",
+    "T75a",
+    "T75b",
+    "T76a",
+    "T76b",
+    "T77a",
+    "T77b",
+    "T77c",
+    "T77d",
+    "T77e",
+    "T78",
+    "T79a",
+    "T79b",
+    "T79c",
+    "T8",
+    "T81a",
+    "T81b",
+    "T81d",
+    "T81e",
+    "T82",
+    "T83",
+    "T84",
+    "T85",
+    "T86",
+    "T87",
+    "T88",
+    "T9",
+    "T9b",
+    "T9c"
+   ],
+   "ok": true
+  },
+  {
+   "i": 5,
+   "name": "M05 S10 의 5 s 미만 보호 끔 — RM5 (자리 옮김: commit_e2 의 guard · 게시 몫 10 s 도 함께 꺼짐)",
+   "must": [
+    "T12",
+    "R-B5a",
+    "T75a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 500.0,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 484.2 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T12": "FAIL",
+    "R-B5a": "FAIL",
+    "T75a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B5a",
+    "T12",
+    "T75a"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 9,
+   "name": "M09 승인 블록의 요청서 경로 대조 끔 — RM9",
+   "must": [
+    "T15"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 498.5,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 482.3 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T15": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T15"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 13,
+   "name": "M13 도입 커밋 블록 ↔ HEAD 블록 본문 대조 끔 — RM13",
+   "must": [
+    "T16"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 501.3,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 486.6 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T16": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T16"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 17,
+   "name": "M16 S10 의 보호 경로 작업트리 재대조 끔 — RM16",
+   "must": [
+    "T20"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 500.8,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 485.7 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T20": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T20"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R-N2a"
+   ],
+   "ok": true
+  },
+  {
+   "i": 21,
+   "name": "M20 자식 env 에서 PYTHON* 을 빼지 않음 — RM20",
+   "must": [
+    "T1f",
+    "R5-X9"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 477.9,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 456.6 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T1f": "FAIL",
+    "R5-X9": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-X9",
+    "T1f"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 25,
+   "name": "M24 깨진 precheck 기록을 통제된 거부로 바꾸지 않음 — RM24 (자리 옮김: precheck_record_problems)",
+   "must": [
+    "T24"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 501.5,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 486.7 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T24": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T24"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 29,
+   "name": "N02 kind 대조 끔 (§3-5 의 2)",
+   "must": [
+    "T32"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 493.9,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 476.4 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T32": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T32"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 33,
+   "name": "N06 하네스: SP₀ 있음 확인을 끄고 있던 것을 씀 (§4-3 16) — 자리 옮김: refusal · make_out",
+   "must": [
+    "T41",
+    "T42"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 475.0,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 453.1 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T41": "FAIL",
+    "T42": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T41",
+    "T42"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 37,
+   "name": "N10 옵션 장치: S7 · S8 시작 전 Pf sha 대조 끔 (§4-4)",
+   "must": [
+    "T50"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 455.3,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 438.6 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T50": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T50"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 41,
+   "name": "N14 S9c: 비교용 ↔ 옛 봉인 11 파일 대조 끔",
+   "must": [
+    "T65",
+    "T66"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 451.8,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 434.2 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T65": "FAIL",
+    "T66": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T65",
+    "T66"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 45,
+   "name": "N18 S9d: 게이트 보고 (ok · 대상 8) 대조 끔 (rc 만)",
+   "must": [
+    "T68",
+    "T69"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 459.9,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 446.9 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T68": "FAIL",
+    "T69": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T68",
+    "T69"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 49,
+   "name": "N22 V3-N2 (같은 꼴): precheck · S0 의 보호 경로 git status rc 확인 끔",
+   "must": [
+    "R-N2b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 476.8,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 466.4 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-N2b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-N2b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 53,
+   "name": "N26 V3-N3: prctl argtypes 를 밝히지 않음",
+   "must": [
+    "R-N3b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 473.3,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 462.3 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-N3b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-N3b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 57,
+   "name": "N30 고정값: 기록 폴더 E2 를 11 월 NE 로",
+   "must": [
+    "T27"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 475.2,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 464.6 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 61,
+   "name": "N34 하네스 고정값: 출력 폴더를 11 월 이름 (c4env18_outer) 으로",
+   "must": [
+    "T27b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 474.8,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 463.7 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 65,
+   "name": "N38 고정값: guarded 에서 v3 근거 폴더 (_20261216) 를 뺌 — v4 자리 옮김: 끝 항목이 아니라 가운데 줄 (새 끝 항목 _v4 는 F63)",
+   "must": [
+    "T27"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 454.4,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 431.0 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 69,
+   "name": "X04 CE-B1 · B2 own(): R · E2 를 경로로 만듦 (확인한 부모 fd 아님 · 링크를 따라감)",
+   "must": [
+    "R-B2j"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 459.7,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 441.5 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-B2j": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B2j"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 73,
+   "name": "X08 CE-B2 하네스: 부모가 저장소 밖인지 확인 끔",
+   "must": [
+    "R-B2e"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 458.6,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 443.7 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-B2e": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B2e"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 77,
+   "name": "X12 CE-B2 실행기: 부모가 저장소 밖인지 확인 끔",
+   "must": [
+    "R-B2f"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 449.4,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 436.5 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-B2f": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B2f"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 81,
+   "name": "X16 CE-B3 연 파일의 fstat = lstat 대조 끔",
+   "must": [
+    "T72"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 446.4,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 440.8 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T72": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T72"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 85,
+   "name": "X20 CE-B3 바깥 반환 칸 대조가 형을 보지 않음 (strict_same → ==)",
+   "must": [
+    "T73c"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 455.8,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 448.2 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T73c": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T73c"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 89,
+   "name": "X24 CE-B3 바깥 반환 argv 대조 끔",
+   "must": [
+    "R-B3h"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 457.9,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 450.7 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-B3h": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B3h"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 93,
+   "name": "X28 CE-B4 과학 영역 (site-packages) 을 건너뜀",
+   "must": [
+    "T71",
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4d",
+    "R-B4f",
+    "R-B4g",
+    "R-B4h",
+    "R-B4i"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 457.2,
+   "last": "270 / 279 PASS · FAIL 9 · UNREACHED 0 · 예외 0 · 450.0 s",
+   "counts": {
+    "PASS": 270,
+    "FAIL": 9,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T71": "FAIL",
+    "R-B4a": "FAIL",
+    "R-B4b": "FAIL",
+    "R-B4c": "FAIL",
+    "R-B4d": "FAIL",
+    "R-B4f": "FAIL",
+    "R-B4g": "FAIL",
+    "R-B4h": "FAIL",
+    "R-B4i": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4d",
+    "R-B4f",
+    "R-B4g",
+    "R-B4h",
+    "R-B4i",
+    "T71"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 97,
+   "name": "X32 CE-B4 링크 아닌 일반 파일 대신 '있기만 하면' (lexists)",
+   "must": [
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4e"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 419.1,
+   "last": "275 / 279 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 403.3 s",
+   "counts": {
+    "PASS": 275,
+    "FAIL": 4,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-B4a": "FAIL",
+    "R-B4b": "FAIL",
+    "R-B4c": "FAIL",
+    "R-B4e": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4e"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 101,
+   "name": "X36 CE-B5 남은 시간을 commit_e2 시작에 한 번만 잼 (git 단계마다 다시 재지 않음)",
+   "must": [
+    "R-B5a",
+    "T75a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 401.6,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 379.9 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-B5a": "FAIL",
+    "T75a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-B5a",
+    "T75a"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 105,
+   "name": "X40 CE-B5 서명 설정 짝 끔 (commit.gpgsign true 여도 -S 없음)",
+   "must": [
+    "T9c"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 400.8,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 387.6 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T9c": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T9c"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-X2",
+    "T125"
+   ],
+   "ok": true
+  },
+  {
+   "i": 109,
+   "name": "X44 CE-IF1 전체 git status rc 확인 끔 (precheck · S0)",
+   "must": [
+    "R-IF1b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 399.5,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 387.8 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-IF1b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-IF1b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 113,
+   "name": "X48 CE-IF1 du rc 확인 끔 (출력 꼴만) — v4 자리 옮김: 들여쓰기 (필수 경로 확인 뒤의 고리)",
+   "must": [
+    "R-IF1f"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 394.9,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 385.0 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-IF1f": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-IF1f"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 117,
+   "name": "X52 CE-IF2 하네스: 남은 자손을 첫 표본 (found) 으로만 판정 (모든 표본 모음 끔)",
+   "must": [
+    "R-IF2b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 396.2,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 389.3 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R-IF2b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R-IF2b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 121,
+   "name": "X56 고정값: guarded 에서 앞 세대 근거 폴더 (_20261215) 를 뺌",
+   "must": [
+    "T27"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 396.8,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 390.0 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 125,
+   "name": "X60 자체 검토: 게시 뒤 실제 index 맞춤 (reset) 을 게시 전 단계처럼 (5 s 규칙 · 소유 대조 · timeout = Run.left()) — v4 자리 옮김: text=False",
+   "must": [
+    "T75b",
+    "T76a",
+    "T76b",
+    "T77a",
+    "T77b",
+    "T78"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 396.2,
+   "last": "273 / 279 PASS · FAIL 6 · UNREACHED 0 · 예외 0 · 389.4 s",
+   "counts": {
+    "PASS": 273,
+    "FAIL": 6,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T75b": "FAIL",
+    "T76a": "FAIL",
+    "T76b": "FAIL",
+    "T77a": "FAIL",
+    "T77b": "FAIL",
+    "T78": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T75b",
+    "T76a",
+    "T76b",
+    "T77a",
+    "T77b",
+    "T78"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 129,
+   "name": "X64 S10-P2 게시 뒤 가지 읽기의 timeout 을 Run.left() 로 — v4 자리 옮김: 게시 뒤 읽기 하나 (read_refs · 가지 · HEAD · HEAD 의 가지)",
+   "must": [
+    "T76a",
+    "T77a",
+    "T77b",
+    "T77d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 396.5,
+   "last": "275 / 279 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 382.6 s",
+   "counts": {
+    "PASS": 275,
+    "FAIL": 4,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T76a": "FAIL",
+    "T77a": "FAIL",
+    "T77b": "FAIL",
+    "T77d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T76a",
+    "T77a",
+    "T77b",
+    "T77d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 133,
+   "name": "X68 S10-P2b 게시됐지만 update-ref 가 성공을 알리지 않은 길의 첫 원인 (맞춤 · 관측 뒤 · fail-closed) 끔 — v4 자리 옮김",
+   "must": [
+    "T77a",
+    "T77b",
+    "T101"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 393.3,
+   "last": "275 / 279 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 377.4 s",
+   "counts": {
+    "PASS": 275,
+    "FAIL": 4,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T77a": "FAIL",
+    "T77b": "FAIL",
+    "T101": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T101",
+    "T77a",
+    "T77b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R4-IF3a"
+   ],
+   "ok": true
+  },
+  {
+   "i": 137,
+   "name": "X72 S10-P3 게시한 sha 를 Run.published 에 두지 않음",
+   "must": [
+    "T78"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 392.9,
+   "last": "273 / 279 PASS · FAIL 6 · UNREACHED 0 · 예외 0 · 382.3 s",
+   "counts": {
+    "PASS": 273,
+    "FAIL": 6,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T78": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T78"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R4-IF3d",
+    "R5-IF1a",
+    "R5-IF1b",
+    "T111",
+    "T127"
+   ],
+   "ok": true
+  },
+  {
+   "i": 141,
+   "name": "X76 S10-P4 게시 뒤 맞춤의 끊김 (timeout) 을 안내 없이 올림 (CmdFailed 만 잡음)",
+   "must": [
+    "T79b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 391.7,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 381.8 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T79b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T79b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 145,
+   "name": "X81 3 차 D-c 미상 길에서 Run.published 를 두지 않음 — v4 자리 옮김: update-ref 를 부르기 바로 앞의 미상 (그 뒤 미상 줄의 branch_value 는 F48)",
+   "must": [
+    "T88"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 388.2,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 378.3 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T88": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T88"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 149,
+   "name": "F04 CF-B1 HEAD 가 40 자 sha 인지 확인 끔 (묶을 HEAD 의 꼴)",
+   "must": [
+    "T90"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 388.9,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 383.2 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T90": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T90"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 153,
+   "name": "F08 CF-B1 묶을 가지가 refs/heads/ 아니어도 받음 (refs/… 아무것)",
+   "must": [
+    "T93"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 391.9,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 386.0 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T93": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T93"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 157,
+   "name": "F12 CF-B1 update-ref 를 묶은 가지가 아니라 HEAD 에 (HEAD 가 가리키는 가지가 움직임)",
+   "must": [
+    "T105"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 390.3,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 384.0 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T105": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T105"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 161,
+   "name": "F16 CF-B1 관측: 남의 스테이지도 실패로 (E2 밖도 E2 차이로 셈)",
+   "must": [
+    "T86"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 380.4,
+   "last": "275 / 279 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 362.1 s",
+   "counts": {
+    "PASS": 275,
+    "FAIL": 4,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T86": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T86"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-B2d",
+    "R5-B2e",
+    "T107"
+   ],
+   "ok": true
+  },
+  {
+   "i": 165,
+   "name": "F20 CF-B2 · CG-B1 Run.git 이 물려받은 GIT_* 를 빼지 않음 (프로세스 env 그대로) — v5 자리 옮김",
+   "must": [
+    "T91a",
+    "T120b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 407.9,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 391.8 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T91a": "FAIL",
+    "T120b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T120b",
+    "T91a"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "T91b"
+   ],
+   "ok": true
+  },
+  {
+   "i": 169,
+   "name": "F26 CF-IF2 종료 시각의 유한 수 확인 끔 (nan 통과)",
+   "must": [
+    "R4-IF2b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 413.4,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 401.9 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R4-IF2b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R4-IF2b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 173,
+   "name": "F30 CF-IF2 게시 앞 하네스 몫에서 du · 쓰기 몫을 뺌 (update-ref + 3 × 게시 뒤만)",
+   "must": [
+    "T100",
+    "T81b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 413.3,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 403.2 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T100": "FAIL",
+    "T81b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T100",
+    "T81b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 177,
+   "name": "F34 CF-IF2 하네스: 손 확인 안내 (manual_check) 를 남기지 않음",
+   "must": [
+    "R4-IF2c",
+    "T97a",
+    "T97b",
+    "T97c"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 410.0,
+   "last": "271 / 279 PASS · FAIL 8 · UNREACHED 0 · 예외 0 · 400.7 s",
+   "counts": {
+    "PASS": 271,
+    "FAIL": 8,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R4-IF2c": "FAIL",
+    "T97a": "FAIL",
+    "T97b": "FAIL",
+    "T97c": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R4-IF2c",
+    "T97a",
+    "T97b",
+    "T97c"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-IF1f",
+    "T122c",
+    "T122d",
+    "T122e"
+   ],
+   "ok": true
+  },
+  {
+   "i": 181,
+   "name": "F38 CF-IF3 update-ref 의 timeout 을 Run.left() 로 (고정 10 s 아님 · 기대 T76a 만 — T76b 는 update-ref 가 바로 끝나 같은 결과 · dev08)",
+   "must": [
+    "T76a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 404.7,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 398.2 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T76a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T76a"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 185,
+   "name": "F42 CF-IF3 update-ref 앞 commit 기록의 new_commit 을 null 이 아니라 거짓으로 (정해지기 전에 게시 0 처럼)",
+   "must": [
+    "T83",
+    "T88"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 405.8,
+   "last": "271 / 279 PASS · FAIL 8 · UNREACHED 0 · 예외 0 · 399.0 s",
+   "counts": {
+    "PASS": 271,
+    "FAIL": 8,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T83": "FAIL",
+    "T88": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T83",
+    "T88"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R-B5c",
+    "R4-IF3b",
+    "R4-IF3c",
+    "T110",
+    "T77c",
+    "T77d"
+   ],
+   "ok": true
+  },
+  {
+   "i": 189,
+   "name": "F46 CF-IF3 rc 3 줄: 게시 0 을 '게시 전' 으로 적음",
+   "must": [
+    "T87"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 407.8,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 399.8 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T87": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T87"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 193,
+   "name": "F50 CF-IF4 du 의 필수 세 경로 확인 끔 (lstat 없이 du)",
+   "must": [
+    "R4-IF4a",
+    "R4-IF4b",
+    "T95d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 388.2,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 373.3 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R4-IF4a": "FAIL",
+    "R4-IF4b": "FAIL",
+    "T95d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R4-IF4a",
+    "R4-IF4b",
+    "T95d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 197,
+   "name": "F54 CF-N2 겹친 키를 받음 (마지막 값)",
+   "must": [
+    "R4-N2a",
+    "T96d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 376.6,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 365.4 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R4-N2a": "FAIL",
+    "T96d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R4-N2a",
+    "T96d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 201,
+   "name": "F58 CF-N2 문자열 아닌 값을 받음 (형 확인 끔)",
+   "must": [
+    "R4-N2e",
+    "T96c"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 378.3,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 367.7 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R4-N2e": "FAIL",
+    "T96c": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R4-N2e",
+    "T96c"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 205,
+   "name": "F62 CF-N2 최상위 칸 목록에서 user_text 를 뺌 (모르는 칸 · 필수 칸 대조가 user_text 를 놓침)",
+   "must": [
+    "T27d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 159.5,
+   "last": "94 / 279 PASS · FAIL 185 · UNREACHED 0 · 예외 0 · 152.2 s",
+   "counts": {
+    "PASS": 94,
+    "FAIL": 185,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R-B1a",
+    "R-B1b",
+    "R-B1c",
+    "R-B1d",
+    "R-B2c",
+    "R-B2d",
+    "R-B2j",
+    "R-B3a",
+    "R-B3b",
+    "R-B3c",
+    "R-B3d",
+    "R-B3e",
+    "R-B3f",
+    "R-B3g",
+    "R-B3h",
+    "R-B3i",
+    "R-B3j",
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4d",
+    "R-B4e",
+    "R-B4f",
+    "R-B4g",
+    "R-B4h",
+    "R-B4i",
+    "R-B5a",
+    "R-B5b",
+    "R-B5c",
+    "R-B5d",
+    "R-IF1a",
+    "R-IF1c",
+    "R-IF1f",
+    "R-IF1g",
+    "R-IF2c",
+    "R-N1",
+    "R-N1c",
+    "R-N2a",
+    "R-N2c",
+    "R-N2d",
+    "R-W1",
+    "R4-B1a",
+    "R4-B1b",
+    "R4-B1c",
+    "R4-B1d",
+    "R4-B1e",
+    "R4-B2c",
+    "R4-IF2a",
+    "R4-IF2d",
+    "R4-IF3a",
+    "R4-IF3b",
+    "R4-IF3c",
+    "R4-IF3d",
+    "R4-IF4a",
+    "R4-IF4b",
+    "R4-N2d",
+    "R4-N2e",
+    "R5-B1c",
+    "R5-B1e",
+    "R5-B1f",
+    "R5-B1g",
+    "R5-B1i",
+    "R5-B1j",
+    "R5-B2b",
+    "R5-B2c",
+    "R5-B2d",
+    "R5-B2e",
+    "R5-IF1a",
+    "R5-IF1b",
+    "R5-IF1c",
+    "R5-X1",
+    "R5-X2",
+    "R5-X6",
+    "R5-X7",
+    "R5-X8",
+    "R5-X9",
+    "T10",
+    "T100",
+    "T101",
+    "T103b",
+    "T104",
+    "T105",
+    "T106",
+    "T107",
+    "T108",
+    "T109",
+    "T110",
+    "T111",
+    "T112",
+    "T113",
+    "T114",
+    "T115",
+    "T116",
+    "T117",
+    "T118",
+    "T11b",
+    "T12",
+    "T120a",
+    "T120b",
+    "T123b",
+    "T124b",
+    "T125",
+    "T126",
+    "T127",
+    "T15",
+    "T16",
+    "T17",
+    "T19",
+    "T1a",
+    "T1b",
+    "T1c",
+    "T1d",
+    "T1e",
+    "T1f",
+    "T1g",
+    "T1h",
+    "T1i",
+    "T20",
+    "T21",
+    "T23",
+    "T25b",
+    "T26",
+    "T26c",
+    "T28",
+    "T30",
+    "T34",
+    "T4",
+    "T44",
+    "T50",
+    "T51",
+    "T52",
+    "T53",
+    "T54",
+    "T60",
+    "T61",
+    "T62",
+    "T63",
+    "T64",
+    "T65",
+    "T66",
+    "T67",
+    "T68",
+    "T69",
+    "T7",
+    "T71",
+    "T72",
+    "T73a",
+    "T73b",
+    "T73c",
+    "T73d",
+    "T73e",
+    "T73f",
+    "T74",
+    "T75a",
+    "T75b",
+    "T76a",
+    "T76b",
+    "T77a",
+    "T77b",
+    "T77c",
+    "T77d",
+    "T77e",
+    "T78",
+    "T79a",
+    "T79b",
+    "T79c",
+    "T8",
+    "T81a",
+    "T81b",
+    "T81d",
+    "T81e",
+    "T82",
+    "T83",
+    "T84",
+    "T85",
+    "T86",
+    "T87",
+    "T88",
+    "T9",
+    "T96a",
+    "T96c",
+    "T96d",
+    "T9b",
+    "T9c"
+   ],
+   "ok": true
+  },
+  {
+   "i": 209,
+   "name": "F66 고정값: du_reserve_s 3 → 0 (게시 앞 몫 ≠ 하네스 여유 60 s)",
+   "must": [
+    "T27",
+    "T27c"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 380.1,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 371.1 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27": "FAIL",
+    "T27c": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27",
+    "T27c"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "T81b"
+   ],
+   "ok": true
+  },
+  {
+   "i": 213,
+   "name": "F70 하네스 기록: env_names 를 넘긴 env 가 아니라 하네스 프로세스 env 로",
+   "must": [
+    "T81c"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 376.4,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 369.3 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T81c": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T81c"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 217,
+   "name": "G03 MS-2 게시 뒤 작업트리 (toplevel · index 경로) 비교 끔 (게시됨 · HEAD · 가지 같으면 reset)",
+   "must": [
+    "T109"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 377.2,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 370.9 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T109": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T109"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 221,
+   "name": "G07 시험 빈틈: 관측의 끊김 (TimeoutExpired) 을 빈 관측 (정상) 으로",
+   "must": [
+    "T114"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 376.1,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 370.0 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T114": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T114"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 225,
+   "name": "G11 MS-4 운영 계획의 승인된 가지 글자를 바꿈 (refs/heads/main)",
+   "must": [
+    "T27"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 376.3,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 357.3 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 229,
+   "name": "G15 MS-4 가지만 견줌 (읽은 작업트리를 승인된 작업트리와 견주지 않음)",
+   "must": [
+    "T116"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 379.1,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 364.8 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T116": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T116"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 233,
+   "name": "H03 CG-B1 실행기: 추적 이름 (GIT_TRACE…) 을 지나침",
+   "must": [
+    "R5-B1b",
+    "T119a",
+    "T27d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 372.3,
+   "last": "275 / 279 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 357.1 s",
+   "counts": {
+    "PASS": 275,
+    "FAIL": 4,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-B1b": "FAIL",
+    "T119a": "FAIL",
+    "T27d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-B1b",
+    "T119a",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-B1c"
+   ],
+   "ok": true
+  },
+  {
+   "i": 237,
+   "name": "H07 CG-B1 실행기: 주입된 설정 키의 내용을 보지 않음",
+   "must": [
+    "R5-B1d",
+    "T119a",
+    "T27d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 378.5,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 364.1 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-B1d": "FAIL",
+    "T119a": "FAIL",
+    "T27d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-B1d",
+    "T119a",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 241,
+   "name": "H11 CG-B1 실행기: 설정 키의 꼴을 끝까지 보지 않음 (fullmatch → match)",
+   "must": [
+    "T119a",
+    "T27d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 379.4,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 367.4 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T119a": "FAIL",
+    "T27d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T119a",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-B1d"
+   ],
+   "ok": true
+  },
+  {
+   "i": 245,
+   "name": "H15 CG-B1 하네스: 막은 이름과 함께 값도 적음",
+   "must": [
+    "R5-B1a",
+    "T119b",
+    "T27d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 380.7,
+   "last": "275 / 279 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 369.1 s",
+   "counts": {
+    "PASS": 275,
+    "FAIL": 4,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-B1a": "FAIL",
+    "T119b": "FAIL",
+    "T27d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-B1a",
+    "T119b",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-B1d"
+   ],
+   "ok": true
+  },
+  {
+   "i": 249,
+   "name": "H19 CG-B1 실행기 git 의 고정 env (추적 끔 · 내려받기 끔 · 시스템 속성 끔) 를 주지 않음",
+   "must": [
+    "T120b",
+    "R5-B1i"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 381.6,
+   "last": "275 / 279 PASS · FAIL 4 · UNREACHED 0 · 예외 0 · 373.2 s",
+   "counts": {
+    "PASS": 275,
+    "FAIL": 4,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T120b": "FAIL",
+    "R5-B1i": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-B1i",
+    "T120b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-B1j",
+    "T125"
+   ],
+   "ok": true
+  },
+  {
+   "i": 253,
+   "name": "H23 CG-B1 고정 env: 추적 (trace2 성능) 을 끄지 않음",
+   "must": [
+    "R5-B1i",
+    "T27d",
+    "T120b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 380.2,
+   "last": "274 / 279 PASS · FAIL 5 · UNREACHED 0 · 예외 0 · 372.7 s",
+   "counts": {
+    "PASS": 274,
+    "FAIL": 5,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-B1i": "FAIL",
+    "T27d": "FAIL",
+    "T120b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-B1i",
+    "T120b",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-B1j",
+    "T125"
+   ],
+   "ok": true
+  },
+  {
+   "i": 257,
+   "name": "H27 CG-B1 모든 git 이 사용자 설정을 읽음 (user=True 가 기본)",
+   "must": [
+    "T120b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 123.1,
+   "last": "67 / 279 PASS · FAIL 212 · UNREACHED 0 · 예외 0 · 119.2 s",
+   "counts": {
+    "PASS": 67,
+    "FAIL": 212,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T120b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T120b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R-B1a",
+    "R-B1b",
+    "R-B1c",
+    "R-B1d",
+    "R-B2c",
+    "R-B2d",
+    "R-B2f",
+    "R-B2h",
+    "R-B2j",
+    "R-B3a",
+    "R-B3b",
+    "R-B3c",
+    "R-B3d",
+    "R-B3e",
+    "R-B3f",
+    "R-B3g",
+    "R-B3h",
+    "R-B3i",
+    "R-B3j",
+    "R-B4a",
+    "R-B4b",
+    "R-B4c",
+    "R-B4d",
+    "R-B4e",
+    "R-B4f",
+    "R-B4g",
+    "R-B4h",
+    "R-B4i",
+    "R-B5a",
+    "R-B5b",
+    "R-B5c",
+    "R-B5d",
+    "R-IF1a",
+    "R-IF1c",
+    "R-IF1d",
+    "R-IF1e",
+    "R-IF1f",
+    "R-IF1g",
+    "R-IF2c",
+    "R-N1",
+    "R-N1c",
+    "R-N2a",
+    "R-N2b",
+    "R-N2c",
+    "R-N2d",
+    "R-W1",
+    "R4-B1a",
+    "R4-B1b",
+    "R4-B1c",
+    "R4-B1d",
+    "R4-B1e",
+    "R4-B2c",
+    "R4-B2d",
+    "R4-B2e",
+    "R4-IF2a",
+    "R4-IF2b",
+    "R4-IF2d",
+    "R4-IF3a",
+    "R4-IF3b",
+    "R4-IF3c",
+    "R4-IF3d",
+    "R4-IF4a",
+    "R4-IF4b",
+    "R4-N2a",
+    "R4-N2b",
+    "R4-N2c",
+    "R4-N2d",
+    "R4-N2e",
+    "R5-B1c",
+    "R5-B1e",
+    "R5-B1f",
+    "R5-B1g",
+    "R5-B1h",
+    "R5-B1i",
+    "R5-B1j",
+    "R5-B2a",
+    "R5-B2b",
+    "R5-B2c",
+    "R5-B2d",
+    "R5-B2e",
+    "R5-B2f",
+    "R5-B2g",
+    "R5-IF1a",
+    "R5-IF1b",
+    "R5-IF1c",
+    "R5-X1",
+    "R5-X2",
+    "R5-X6",
+    "R5-X7",
+    "R5-X8",
+    "R5-X9",
+    "T10",
+    "T100",
+    "T101",
+    "T103b",
+    "T104",
+    "T105",
+    "T106",
+    "T107",
+    "T108",
+    "T109",
+    "T110",
+    "T111",
+    "T112",
+    "T113",
+    "T114",
+    "T115",
+    "T116",
+    "T117",
+    "T118",
+    "T11b",
+    "T12",
+    "T120a",
+    "T123b",
+    "T124b",
+    "T125",
+    "T126",
+    "T127",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T18b",
+    "T19",
+    "T1a",
+    "T1b",
+    "T1c",
+    "T1d",
+    "T1e",
+    "T1f",
+    "T1g",
+    "T1h",
+    "T1i",
+    "T2",
+    "T20",
+    "T21",
+    "T23",
+    "T24",
+    "T25",
+    "T25b",
+    "T26",
+    "T26c",
+    "T28",
+    "T3",
+    "T30",
+    "T31",
+    "T32",
+    "T33",
+    "T34",
+    "T4",
+    "T44",
+    "T45",
+    "T5",
+    "T50",
+    "T51",
+    "T52",
+    "T53",
+    "T54",
+    "T6",
+    "T60",
+    "T61",
+    "T62",
+    "T63",
+    "T64",
+    "T65",
+    "T66",
+    "T67",
+    "T68",
+    "T69",
+    "T7",
+    "T71",
+    "T72",
+    "T73a",
+    "T73b",
+    "T73c",
+    "T73d",
+    "T73e",
+    "T73f",
+    "T74",
+    "T75a",
+    "T75b",
+    "T76a",
+    "T76b",
+    "T77a",
+    "T77b",
+    "T77c",
+    "T77d",
+    "T77e",
+    "T78",
+    "T79a",
+    "T79b",
+    "T79c",
+    "T8",
+    "T80a",
+    "T80b",
+    "T81a",
+    "T81b",
+    "T81d",
+    "T81e",
+    "T82",
+    "T83",
+    "T84",
+    "T85",
+    "T86",
+    "T87",
+    "T88",
+    "T89",
+    "T9",
+    "T90",
+    "T9b",
+    "T9c"
+   ],
+   "ok": true
+  },
+  {
+   "i": 261,
+   "name": "H31 더한 것: 서명 임시 파일의 자리 (TMPDIR = R/tmp) 를 주지 않음",
+   "must": [
+    "R5-X2",
+    "T120b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 389.6,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 375.9 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-X2": "FAIL",
+    "T120b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-X2",
+    "T120b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 265,
+   "name": "H35 CG-B1 모든 git: 사용자 속성 파일 끄기를 뺌",
+   "must": [
+    "T27d",
+    "T120a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 391.8,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 385.1 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27d": "FAIL",
+    "T120a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T120a",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 269,
+   "name": "H39 CG-B1 모든 git: 서명 확인 (log.showSignature) 끄기를 뺌",
+   "must": [
+    "T27d",
+    "T120a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 413.6,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 397.3 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27d": "FAIL",
+    "T120a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T120a",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 273,
+   "name": "H43 더한 것: 거부를 모아 두기만 하고 다음 git 을 이어 부름 (필터가 돈다)",
+   "must": [
+    "R5-X3",
+    "R5-X4",
+    "T123a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 415.8,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 401.7 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-X3": "FAIL",
+    "R5-X4": "FAIL",
+    "T123a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-X3",
+    "R5-X4",
+    "T123a"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 277,
+   "name": "H47 더한 것: 저장소 설정을 읽지 못한 것을 없음으로 봄",
+   "must": [
+    "T124a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 415.2,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 404.9 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T124a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T124a"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 281,
+   "name": "H51 CG-IF1 관측한 E2 차이 수를 기록에 두지 않음",
+   "must": [
+    "R5-IF1c",
+    "T81b",
+    "T85",
+    "T107"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 415.3,
+   "last": "273 / 279 PASS · FAIL 6 · UNREACHED 0 · 예외 0 · 406.1 s",
+   "counts": {
+    "PASS": 273,
+    "FAIL": 6,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-IF1c": "FAIL",
+    "T81b": "FAIL",
+    "T85": "FAIL",
+    "T107": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-IF1c",
+    "T107",
+    "T81b",
+    "T85"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "T77a",
+    "T77b"
+   ],
+   "ok": true
+  },
+  {
+   "i": 285,
+   "name": "H55 CG-IF1 push 보류 — 미상 (다른 git 저장소) 의 문장에서 뺌",
+   "must": [
+    "T110"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 415.0,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 408.0 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T110": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T110"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 289,
+   "name": "H59 CG-IF1 push 보류 — 관측하지 못함의 문장에서 뺌",
+   "must": [
+    "T84",
+    "T114"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 413.3,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 406.5 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T84": "FAIL",
+    "T114": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T114",
+    "T84"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 293,
+   "name": "H63 CG-IF1 push 보류 — 기록 쓰기 실패의 줄에서 뺌",
+   "must": [
+    "T111",
+    "T112",
+    "T121"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 398.1,
+   "last": "273 / 279 PASS · FAIL 6 · UNREACHED 0 · 예외 0 · 383.4 s",
+   "counts": {
+    "PASS": 273,
+    "FAIL": 6,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T111": "FAIL",
+    "T112": "FAIL",
+    "T121": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T111",
+    "T112",
+    "T121"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [
+    "R5-IF1a",
+    "R5-IF1b",
+    "T127"
+   ],
+   "ok": true
+  },
+  {
+   "i": 297,
+   "name": "H67 CG-IF1 하네스: 바깥 기록 쓰기 실패가 예외로 빠져나감",
+   "must": [
+    "R5-IF1d",
+    "R5-IF1e",
+    "T122b"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 386.9,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 377.5 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-IF1d": "FAIL",
+    "R5-IF1e": "FAIL",
+    "T122b": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-IF1d",
+    "R5-IF1e",
+    "T122b"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 301,
+   "name": "H71 CG-IF1 하네스: 로그 해시를 못 얻어도 rc 0",
+   "must": [
+    "R5-IF1f",
+    "R5-IF1g"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 367.5,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 356.7 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-IF1f": "FAIL",
+    "R5-IF1g": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-IF1f",
+    "R5-IF1g"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 305,
+   "name": "H75 CG-IF1 하네스: 해시를 못 얻은 로그 이름을 기록하지 않음",
+   "must": [
+    "T122c"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 361.6,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 354.2 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T122c": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T122c"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 309,
+   "name": "H79 고정값: 보호 파일에서 재구축 요청서 v4 를 뺌",
+   "must": [
+    "T27"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 364.7,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 358.1 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "T27": "FAIL"
+   },
+   "expected_fail_executed": [
+    "T27"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 313,
+   "name": "H83 더한 것: skip-worktree (S) 표시를 놓침",
+   "must": [
+    "R5-X5"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 365.4,
+   "last": "278 / 279 PASS · FAIL 1 · UNREACHED 0 · 예외 0 · 359.5 s",
+   "counts": {
+    "PASS": 278,
+    "FAIL": 1,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-X5": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-X5"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 317,
+   "name": "H87 더한 것: status 의 비교 고정 (core.fileMode=true) 을 뺌",
+   "must": [
+    "R5-X7",
+    "T27d",
+    "T120a"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 365.9,
+   "last": "276 / 279 PASS · FAIL 3 · UNREACHED 0 · 예외 0 · 359.7 s",
+   "counts": {
+    "PASS": 276,
+    "FAIL": 3,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-X7": "FAIL",
+    "T27d": "FAIL",
+    "T120a": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-X7",
+    "T120a",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  },
+  {
+   "i": 321,
+   "name": "H91 더한 것: 남기는 이름에 PYTHONPYCACHEPREFIX 를 더함",
+   "must": [
+    "R5-X9",
+    "T27d"
+   ],
+   "control": false,
+   "rc": 1,
+   "elapsed_s": 366.0,
+   "last": "277 / 279 PASS · FAIL 2 · UNREACHED 0 · 예외 0 · 360.1 s",
+   "counts": {
+    "PASS": 277,
+    "FAIL": 2,
+    "UNREACHED": 0
+   },
+   "errors": [],
+   "markers_before": [],
+   "markers_after": [],
+   "stderr_bytes": 0,
+   "stderr_tail": "",
+   "expected": {
+    "R5-X9": "FAIL",
+    "T27d": "FAIL"
+   },
+   "expected_fail_executed": [
+    "R5-X9",
+    "T27d"
+   ],
+   "expected_unreached": [],
+   "expected_still_pass": [],
+   "expected_missing": [],
+   "extra": [],
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+probe_own_config.py sha256 bb22f59f7db68e3ea9a45580171e878c6f18e4040b045dfc197a1b25a2e53bc8
+runner sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a · harness sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+살아 있음 (보통 git 으로 돈 것): ['editor', 'extdiff', 'extdiff_yy', 'extdiff_zz', 'filter_smudge', 'fsmonitor', 'hooks', 'signer']
+precheck: rc 0 · 돈 것 {} · SP₀ 밖의 바뀐 파일 [] · 문제 []
+run: rc 0 · ok True · 돈 것 {'signer': 1} · 서명 True · 커밋 = 원래 부모 대비 정확히 E2 True
+기대대로 (서명 도구 한 번만)

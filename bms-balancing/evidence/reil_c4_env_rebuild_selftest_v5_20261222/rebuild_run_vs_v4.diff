@@ -1,0 +1,457 @@
+--- 90a915c8:bms-balancing/scripts/reil_c4_env_rebuild_run.py
++++ 작업트리:bms-balancing/scripts/reil_c4_env_rebuild_run.py
+@@ -26,7 +26,8 @@
+ - 시간: 자식마다 timeout = min(단계 배정의 남은 몫, 전체의 남은 몫) · 넘으면 프로세스 그룹째 끊는다. 실행기 안의 순수 Python 작업 (해시 · du ·
+   바이트 대조 · 기록 쓰기) 은 도중에 끊지 못하고 **끝난 뒤** 초과를 잡는다 — 상한에서는 바깥 하네스가 실제 단계까지 자손 전부를 끝내고 확인한다.
+ - 자식 env (검토 §137 ENV18-N1 · v3 그대로): 비밀 형태 이름 · `PIP_CERT` 밖의 `PIP_*` · `REQUESTS_CA_BUNDLE` · `CURL_CA_BUNDLE` · `SSL_CERT_FILE` ·
+-  `SSL_CERT_DIR` · `PYTHONPATH` · `PYTHONSTARTUP` · `PYTHONUSERBASE` · `PYTHONHOME` 를 뺀다 (이름만 기록). 실행기 자신의 env (git 포함) 는 정리하지 않는다.
++  `SSL_CERT_DIR` · `PYTHONUNBUFFERED` 밖의 `PYTHON*` (v5 — v3 · v4 는 이름 넷만) · `SSLKEYLOGFILE` (v5) 을 뺀다 (이름만 기록). 실행기 자신의 env 는
++  정리하지 않는다 — 실행기가 부르는 git 의 env 는 `Run.git` 이 따로 정한다 (v5 판 · 아래).
+ - S10 (v3 그대로): `10_end.json` 은 커밋 **전** 기록 (PRE_COMMIT · S10 PENDING) 이다. 커밋 결과 · S10 끝 · 한도 판정은 커밋 **밖**
+   `SP₀/reil_env18/11_after_commit.json` 에 쓴다. 못 얻은 값은 null 로 둔다. index: precheck · S0 와 S10 의 커밋 단계 전에 실제 index 에 스테이지된 변경이
+   있으면 거부한다 (사용자 스테이지는 건드리지 않는다). (v3 판 · CE-B5) `add` 는 격리 index 에 한다 — 스테이지 집합 = `E2` 파일, 새 커밋의 변경 집합도 같아야
+@@ -58,7 +59,8 @@
+   - CE-B5 S10: 남은 시간을 index 를 바꾸는 단계 (와 그 앞 조회) 마다 **바로 앞에서** 다시 잰다 (5 s 미만이면 시작하지 않음). 커밋 = 격리 index
+     (`R/tmp/s10_index` · `read-tree <기대 HEAD>`) 에 `add -f -- E2` → 스테이지 집합 = E2 · blob = 디스크 → `write-tree` → `commit-tree -p <기대 HEAD>` →
+     게시 전 대조 (변경 집합 = E2 · blob = 스테이지) → `update-ref <가지> <새> <기대 HEAD>` (CAS) → 실제 index 는 E2 경로만 `reset -q <새> -- E2` → 게시 뒤
+-    HEAD = 새 커밋. 남의 스테이지는 커밋에 들지 않고 그대로 남는다. plumbing 이라 git 훅은 돌지 않는다. 서명은 `commit.gpgsign` 이 true 일 때
++    HEAD = 새 커밋. 남의 스테이지는 커밋에 들지 않고 그대로 남는다. (v5 에서 바로 적음: plumbing 도 `reference-transaction` ·
++    `post-index-change` 훅은 돌린다 — v4 까지의 '훅은 돌지 않는다' 는 틀렸다 · 이제 `Run.git` 이 훅을 끈다.) 서명은 `commit.gpgsign` 이 true 일 때
+     `commit-tree -S` 로 `git commit` 과 맞춘다. (자체 검토) 게시는 10 s 가 남았을 때만 하고, 게시한 뒤의 단계 (실제 index 맞춤 · HEAD 확인 · 관측)
+     는 남은 시간으로 건너뛰지 않는다 — 건너뛰면 실제 index 에 'E2 삭제' 가 스테이지된 채 남는다 (그 timeout · 소유 정체 · 게시 판정은 아래 S10-P2 묶음).
+   - CE-IF1: 필수 명령 (git 전부 · dpkg-query · dpkg -V · du) 은 rc 0 과 기대 출력 둘 다 본다 — 실패 · 일부 출력을 '변경 0' · '한도 안' 으로 보지 않는다
+@@ -96,8 +98,8 @@
+     멈춘다 (자동 복구 없음). 게시 뒤 git 은 어느 길에서도 셋 이하 (읽기 · reset · 관측).
+   - CF-B2 재지정: `REDIRECT_VARS` (GIT_DIR · GIT_WORK_TREE · GIT_INDEX_FILE · GIT_COMMON_DIR · GIT_OBJECT_DIRECTORY · GIT_ALTERNATE_OBJECT_DIRECTORIES ·
+     GIT_NAMESPACE) 가 하나라도 있으면 main 의 맨 앞 (git 호출 · 쓰기 전) 에서 거부한다 — 두 모드 모두 stdout 에 JSON 하나 (stage start · 이름만 · 값은
+-    적지 않음) · rc 2. 다른 GIT_* (GIT_CONFIG_COUNT · KEY_n · VALUE_n · GIT_ASKPASS 등) 은 거부하지 않고 값은 어디에도 적지 않는다. `Run.git` 은 늘 env 를
+-    밝혀 준다 (프로세스 env − REDIRECT_VARS · 격리 index 단계만 GIT_INDEX_FILE 을 더함). precheck · S0 는 실제 대상 (toplevel = 저장소 · git 폴더 =
++    적지 않음) · rc 2. (v5 에서 바뀜: 막는 목록이 아니라 허용 목록이다 · `Run.git` 은 GIT_* 를 하나도 물려주지 않는다 — 아래 CG-B1.) `Run.git` 은 늘 env 를
++    밝혀 준다 (격리 index 단계만 GIT_INDEX_FILE 을 더함). precheck · S0 는 실제 대상 (toplevel = 저장소 · git 폴더 =
+     공통 폴더 = 저장소/.git · index = 저장소/.git/index) 을 본다 — core.worktree 같은 설정 재지정 · gitfile 도 여기서 잡힌다.
+   - CF-IF2 공통 종료 시각: 하네스가 env `REIL_C4ENV_HARNESS_DEADLINE_MONO` (CLOCK_MONOTONIC · 하네스 시작 + 상한) 를 준다. 실행기는 그것을 요구한다 (없음 ·
+     수 아님 · 유한 아님 · 이미 지남 · 지금부터 하네스 상한 (`harness_limits`) 보다 멂 → precheck 문제 · S0 거부 rc 2). update-ref 앞에서 하네스 남은 몫 ≥
+@@ -133,6 +135,26 @@
+     다르면 (못 읽음도 다름) want / got 을 담은 문제 하나 → precheck rc 2 · run 은 S0 에서 rc 2 (만들기 0). 앞 판은 작업트리가 같은 커밋의 다른 가지
+     여도 그 가지를 묶어 게시했다 (CF-B1 의 최소 고침 = 승인된 작업트리 · 전체 가지 이름 · 바탕 HEAD 를 묶는다). 승인된 대상은 info 에 적고 identity
+     에는 넣지 않는다 (identity 는 읽은 값 · 승인된 대상은 계획 값). S10 은 그대로.
++- (v5 판 · 2026-12-22 · 원장 §197 · §198 — Codex 검토 CG-B1 · B2 · IF1 · 요청서 v5) 고친 것:
++  - CG-B1 시작: 이름이 `GIT_` 로 시작하는 env 가 알려진 것 (`GIT_ENV_KNOWN` · `GIT_CONFIG_KEY_n` · `GIT_CONFIG_VALUE_n`) 밖이거나, 주입된 설정 키가
++    `credential.interactive` · `url.….insteadOf` 가 아니면 main 의 맨 앞 (git 호출 · 쓰기 전) 에서 거부한다 (`foreign_git_env` · rc 2 · 이름만 — 값도 설정 키의
++    내용도 적지 않음). 하네스도 같은 함수로 첫 쓰기 전에 본다. v4 의 재지정 일곱 이름은 이 안에 든다. 새 컨테이너가 모르는 이름을 넣으면 코드를 고치지
++    않고 1저자에게 묻는다 (AA2).
++  - CG-B1 git: `Run.git` 은 물려받은 GIT_* 를 하나도 넘기지 않고 (알려진 것도) `GIT_FLAGS` · `GIT_ENV` 를 늘 붙인다 — 훅 · fsmonitor · 추적 · 대체 객체 · 없는
++    객체의 자동 내려받기 (부분 복제) 끔 · status 의 비교 규칙 고정 (저장소 설정이 느슨하게 하지 못한다). 시스템 · 사용자 설정은 읽지 않는다
++    (`GIT_ENV_CLOSED`). 서명 · 이름이 필요한 셋 (`config commit.gpgsign` · `commit-tree` · `update-ref`) 만 읽고 (`user=True`), 그 셋의 TMPDIR 은 소유한
++    `R/tmp` 다 (서명 임시 파일의 자리). 인자로 끌 수 없는 셋 — 저장소 자신의 설정이 파일 내용을 거르게 하는 프로그램 (필터 · textconv) · 서브모듈 (status 가
++    안쪽 저장소의 git 을 부르고 그쪽 필터가 돈다) · index 의 숨김 표시 (status 가 그 파일의 변경을 말하지 않는다) — 은 `require_plain_repo` 가 이름과 수를
++    보고 첫 status 앞에서 막는다 (precheck · S0 거부 rc 2 · S10 은 게시 없이 멈춤). 남는 바깥 프로그램은 서명 도구 하나다.
++  - CG-B2: 모든 git 이 원본 객체를 본다 (`--no-replace-objects`) — 게시 전 대조의 부모도 진짜 부모다. precheck · S0 은 대체 ref (`refs/replace/`) 나 접붙임
++    파일 (`.git/info/grafts`) 이 있으면 거부한다.
++  - CG-IF1: 게시 뒤 '맞춤 명령' (`Run.index_reset`) 과 '관측한 E2 차이 수' (`Run.index_e2_left`) 를 따로 둔다 (기록 = commit.real_index_reset ·
++    real_index_e2_left). 관측에서 차이 0 을 본 때만 '맞춤 끝남' 이라 적고, 나머지는 '끝난 것으로 보지 않는다 · 손으로 확인 · push 보류' 다.
++  - 검토 발견이 아닌 것 (주 세션): 자식 env 에서 `SSLKEYLOGFILE` (TLS 키를 파일에 쓰게 하는 이름) 도 뺀다 · 훅 설명 정정 (위 CE-B5) · 서명 임시 파일의 자리
++    (위 `R/tmp`) · 저장소 자신의 필터 · textconv · 서브모듈 · 숨김 표시를 막음 (위 `require_plain_repo`) · status 의 비교 규칙 고정 (위 `GIT_FLAGS`) ·
++    precheck 의 JSON 을 쓰지 못했는데 rc 0 으로 끝나는 길을 막음 (그 자리에서 내보낸다 — 파이썬은 스크립트 끝의 출력 실패를 지울 수 있다) · 물려받은 `PYTHON*` ·
++    `_PYTHON*` 은 `PYTHONUNBUFFERED` 하나만 자식에 남김 (`PY_KEEP` — S1 의 venv 는 안쪽에서 파이썬을 `-I` 없이 다시 부르고 S7 · S8 은 처음부터 `-I` 가
++    없어, `PYTHONPYCACHEPREFIX` 같은 이름 하나가 컴파일 결과를 R · E2 밖에 쓰게 했다).
+ """
+ from __future__ import annotations
+ 
+@@ -157,7 +179,9 @@
+ 
+ SECRET_NAME = re.compile(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|^GIT_CONFIG_", re.I)   # 10월 실행기 그대로
+ CA_NAMES = ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "SSL_CERT_FILE", "SSL_CERT_DIR")             # v2 · ENV18-N1
+-PY_NAMES = ("PYTHONPATH", "PYTHONSTARTUP", "PYTHONUSERBASE", "PYTHONHOME")                       # v3 · agy V2-N2 (S7 · S8 은 -I 없음)
++PY_KEEP = ("PYTHONUNBUFFERED",)                                                                  # v5 — 물려받은 PYTHON* 가운데 자식에 남기는 것 (주 세션 · v3 의 agy V2-N2 는 이름 넷만 뺐다)
++LOG_NAMES = ("SSLKEYLOGFILE",)                                                                   # v5 — TLS 키를 파일에 쓰게 하는 이름 (주 세션)
++PUSH_HOLD = "사람이 확인할 때까지 push 하지 않는다"                                                     # v5 · CG-IF1 — 게시됨 · 미상인데 정상이 아닌 모든 끝에 붙는다
+ PROXY_NAMES = ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy")   # v3 · 비밀값 검사에 값으로 (agy V2-N3)
+ APPROVAL_FENCE = "```c4env-rebuild-approval"      # 재구축 §3-5 의 2 — 새 울타리만 센다 (11 월 ```c4env-reseal-approval 은 세지 않는다)
+ APPROVAL_KIND = "C4ENV_REBUILD_EXECUTION"
+@@ -169,8 +193,18 @@
+ READ_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC                  # CE-B3 · B4 — 링크 거부 · FIFO 에 매이지 않음
+ PRECHECK_FILES = ("outer_return.json", "stderr.log", "stdout.log")                       # CE-B3 — precheck 폴더는 정확히 이 셋
+ BLOCK_KEYS = ("kind", "decision", "request", "request_commit", *BLOCK_SHA_KEYS, "user_text")   # v4 · CF-N2 — 승인 블록의 최상위 칸 (정확히 이 11)
+-REDIRECT_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+-                 "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE")     # v4 · CF-B2 — 하나라도 있으면 main 맨 앞에서 거부 (다른 GIT_* 은 거부하지 않음)
++GIT_ENV_KNOWN = ("GIT_ASKPASS", "GIT_CONFIG_COUNT", "GIT_EDITOR", "GIT_SSL_CAINFO", "GIT_TERMINAL_PROMPT")   # v5 · CG-B1 (AA2) — 알려진 git env (하네스와 같음)
++GIT_ENV_PAIR = re.compile(r"GIT_CONFIG_(KEY|VALUE)_[0-9]+")                                      # 주입된 설정의 n 번째 키 · 값
++GIT_KEY_KNOWN = re.compile(r"credential\.interactive|url\.[^\x00-\x1f\x7f]+\.insteadof", re.I | re.A)   # 주입해도 되는 설정 키 (ASCII 로만 견줌)
++GIT_FLAGS = ("--no-optional-locks", "--no-replace-objects",                                      # 재구축 T45 · v5 CG-B2 — 늘 원본 객체
++             "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",                     # v5 · CG-B1 — 훅 · fsmonitor 프로그램 0
++             "-c", "core.attributesFile=/dev/null", "-c", "core.excludesFile=/dev/null",         # 설정을 닫아도 ~/.config/git/{attributes,ignore} 는 읽으므로
++             "-c", "core.checkStat=minimal", "-c", "core.trustctime=false",                      # v4 때 사용자 설정이 주던 값 (status 가 전체를 다시 해시하지 않게)
++             "-c", "core.ignoreCase=false", "-c", "core.fileMode=true", "-c", "core.symlinks=true",   # 저장소 설정이 status 의 비교를 느슨하게 하지 못하게
++             "-c", "log.showSignature=false")                                                    # 저장소 설정이 켜도 log 가 서명 확인 도구를 부르지 않게
++GIT_ENV = {"GIT_NO_LAZY_FETCH": "1", "GIT_ATTR_NOSYSTEM": "1", "GIT_TRACE2": "0", "GIT_TRACE2_PERF": "0", "GIT_TRACE2_EVENT": "0"}
++GIT_ENV_CLOSED = {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"}                  # 시스템 · 사용자 설정을 읽지 않는다 (user=True 셋만 뺀다)
++RUNS_PROGRAM = re.compile(r"(?is)filter\..+\.(clean|process)|diff\..+\.textconv")                 # 저장소 자신의 설정이 파일 내용을 거르는 프로그램
+ DEADLINE_ENV = "REIL_C4ENV_HARNESS_DEADLINE_MONO"      # v4 · CF-IF2 — 하네스가 주는 절대 종료 시각 (CLOCK_MONOTONIC · 하네스 시작 + 상한)
+ SHA40 = re.compile(rb"[0-9a-f]{40}")                   # v4 · CF-IF3 — 게시 뒤 읽기의 sha (ASCII 40 자 소문자 hex · 바이트)
+ 
+@@ -200,7 +234,7 @@
+         "repo": repo, "sp": sp, "R": R, "PR": PR, "outer": sp / "c4env18r_outer", "E_rel": E, "NS_rel": NS, "NE_rel": NE,
+         "py": "/usr/bin/python3.11",
+         "ledger_rel": "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+-        "request_rel": "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md",     # 승인될 요청서 (경로만 고정 · sha 는 승인 블록 · §194 v4)
++        "request_rel": "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md",     # 승인될 요청서 (경로만 고정 · sha 는 승인 블록 · §198 v5)
+         "runner_rel": "bms-balancing/scripts/reil_c4_env_rebuild_run.py",
+         "harness_rel": "bms-balancing/scripts/reil_c4_env_rebuild_harness.py",
+         "tools": {"checker_sha256": K, "profile_sha256": Pf, "gate_sha256": G,
+@@ -209,7 +243,8 @@
+         "guarded": ["bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py",
+                     "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215",    # 이 세대 근거 (그 tree 는 기록이 실행기 sha 를 담아 품을 수 없다 — v3 와 같은 까닭)
+                     "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261216",    # v3 판 근거 (§189 — 같은 까닭 · _20261215 도 그대로)
+-                    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_v4_20261221"],   # v4 판 근거 (§194 — 같은 까닭 · 앞의 둘도 그대로)
++                    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_v4_20261221",    # v4 판 근거 (§194 — 같은 까닭 · 앞의 둘도 그대로)
++                    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_v5_20261222"],   # v5 판 근거 (§198 — 같은 까닭 · 앞의 셋도 그대로)
+         "protected_trees": {
+             "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
+             "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+@@ -251,6 +286,7 @@
+             "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7",  # 재구축 v1 (덧붙임 · v3 의 v1 · v2 보호와 같은 꼴)
+             "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640",  # 재구축 v2 (§189 · 같은 꼴)
+             "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2",  # 재구축 v3 (§194 · 같은 꼴)
++            "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md": "b1e7cf18ae4493dda88d78ef24119508f5d9ce6c407bfbdf3038f423f0543634",  # 재구축 v4 (§198 · 같은 꼴)
+         },
+         "interpreter": {"path": "/usr/bin/python3.11", "is_symlink": False, "size": 6644312,
+                         "sha256": "ca969be9adfbddc0a593745da84da0348a4c2baf849daae18806a344708934c4",
+@@ -338,6 +374,20 @@
+     return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8")
+ 
+ 
++def foreign_git_env(environ) -> list:
++    """v5 · CG-B1 (AA2) — `GIT_` 로 시작하는 env 가운데 시작을 막을 것의 이름 (정렬 · ASCII 로만). 알려진 이름 (GIT_ENV_KNOWN) 과 주입된 설정의 키 · 값 칸은
++    두되, 키 칸의 내용이 허용된 설정 키 (GIT_KEY_KNOWN) 가 아니면 그 칸 이름을 돌려준다. 값 · 설정 키의 내용은 돌려주지 않는다 (자격 증명이 들 수 있다).
++    하네스와 글자까지 같은 함수다 (시험 T27d)."""
++    bad = []
++    for name, value in environ.items():
++        if not name.startswith("GIT_") or name in GIT_ENV_KNOWN:
++            continue
++        m = GIT_ENV_PAIR.fullmatch(name)
++        if m is None or (m.group(1) == "KEY" and GIT_KEY_KNOWN.fullmatch(value) is None):
++            bad.append(ascii(name)[1:-1])
++    return sorted(bad)
++
++
+ def strict_same(a, b) -> bool:
+     """JSON 으로 같은가 — 형까지 (False ≠ 0 · 0.0 ≠ 0 · CE-B3 의 바깥 반환 대조)."""
+     return json.dumps(a, sort_keys=True, ensure_ascii=False, default=str) == json.dumps(b, sort_keys=True, ensure_ascii=False, default=str)
+@@ -406,7 +456,8 @@
+         self.group = None                 # (이름, 배정, 시작 monotonic)
+         self.owned, self.paths, self.fds = {}, {}, {}     # CE-B1 — "R" · "E" → (st_dev, st_ino) · 경로 · 연 fd
+         self.published = None             # S10-P3 · v4 CF-IF3 — 게시 판정 {"state": "미상" | "게시 0" | "게시됨", "sha", "branch", …} (None = update-ref 를 부르지 않음)
+-        self.index_aligned = None         # S10-P3 · P4 — 게시 뒤 실제 index 의 E2 맞춤: None (안 함) · True (끝남) · False (실패 · 손 맞춤 안내)
++        self.index_reset = None           # S10-P3 · P4 · v5 CG-IF1 — 게시 뒤 실제 index 맞춤 명령 (reset): None (부르지 않음) · True (rc 0) · False (실패 · 끊김)
++        self.index_e2_left = None         # v5 · CG-IF1 — 맞춤 뒤 관측한 기본 index 의 E2 차이 수: None (관측하지 못함 · 앞에서 멈춤) · 0 · N
+         self.deadline = None              # v4 · CF-IF2 — 하네스 종료 시각 (CLOCK_MONOTONIC 절대값 · checks() 가 env 에서 읽는다)
+         self.bound = None                 # v4 · CF-B1 · 2 차 MS-2 — S0 가 묶은 {"worktree", "branch", "head"} (precheck identity 와 같은 값 · S10 은 이것만 쓴다)
+ 
+@@ -416,15 +467,22 @@
+     def log(self, msg: str) -> None:
+         print(f"[{utc()} +{self.rel():.1f}s] {msg}", flush=True)
+ 
+-    def git(self, *args, timeout=None, text=True, index=None, **kw):
++    def git(self, *args, timeout=None, text=True, index=None, user=False, **kw):
+         """timeout 을 안 주면 남은 몫 (v3 · min(단계, 전체) · 최소 1 s · agy V2-N1 · Codex V2-C1).
+         재구축: `--no-optional-locks` — `git status` 가 index 의 stat 캐시를 다시 쓰지 않는다 (precheck · 거부 경로의 '쓰기 0' 이 저장소 안에서도 맞게 ·
+         add · commit 의 필수 잠금은 그대로). v3 판 (CE-IF1): 실행기의 git 은 모두 이것으로 (날 `git show` 0 · text=False 는 바이트).
+-        v4 판 (CF-B2): env 를 늘 밝혀 준다 — 지금 프로세스 env 에서 REDIRECT_VARS 를 뺀 것 · `index` 를 주면 (격리 index 단계만) GIT_INDEX_FILE 을 더한다."""
+-        env = {k: v for k, v in os.environ.items() if k not in REDIRECT_VARS}
++        v4 판 (CF-B2): env 를 늘 밝혀 준다 · `index` 를 주면 (격리 index 단계만) GIT_INDEX_FILE 을 더한다.
++        v5 판 (CG-B1 · B2): 프로세스 env 의 GIT_* 는 하나도 넘기지 않고 GIT_FLAGS · GIT_ENV 를 늘 붙인다. 시스템 · 사용자 설정은 닫는다 (GIT_ENV_CLOSED) —
++        `user=True` (S10 의 서명 설정 읽기 · commit-tree · update-ref) 만 열고, 그때 TMPDIR = 소유한 R/tmp (서명 임시 파일)."""
++        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
++        env.update(GIT_ENV)
++        if user:
++            env["TMPDIR"] = str(self.plan["R"] / "tmp")
++        else:
++            env.update(GIT_ENV_CLOSED)
+         if index is not None:
+             env["GIT_INDEX_FILE"] = str(index)
+-        return subprocess.run(["git", "-C", str(self.plan["repo"]), "--no-optional-locks", *args], capture_output=True, text=text,
++        return subprocess.run(["git", "-C", str(self.plan["repo"]), *GIT_FLAGS, *args], capture_output=True, text=text,
+                               timeout=self.left() if timeout is None else timeout, env=env, **kw)
+ 
+     def git_ok(self, *args, what=None, **kw) -> str:
+@@ -559,12 +617,13 @@
+         r_secret = sorted(k for k in base if SECRET_NAME.search(k))
+         r_pip = sorted(k for k in base if k.startswith("PIP_") and k != "PIP_CERT")
+         r_ca = sorted(k for k in base if k in CA_NAMES)
+-        r_py = sorted(k for k in base if k in PY_NAMES)
+-        drop = set(r_secret) | set(r_pip) | set(r_ca) | set(r_py)
++        r_py = sorted(k for k in base if k.lstrip("_").startswith("PYTHON") and k not in PY_KEEP)
++        r_log = sorted(k for k in base if k in LOG_NAMES)
++        drop = set(r_secret) | set(r_pip) | set(r_ca) | set(r_py) | set(r_log)
+         env = {k: v for k, v in base.items() if k not in drop}
+         env.update(extra)
+         return env, {"removed_secret_names": r_secret, "removed_pip_names": r_pip, "removed_ca_names": r_ca, "removed_py_names": r_py,
+-                     "names_passed": sorted(env), "runner_set": extra}
++                     "removed_log_names": r_log, "names_passed": sorted(env), "runner_set": extra}
+ 
+     def child(self, sid: str, argv: list, extra: dict, network: str) -> dict:
+         start_utc, start_rel = utc(), self.rel()          # CE-IF2 — 시작 시각은 준비 (env · 로그 열기 · Popen) 전에 잡는다
+@@ -864,10 +923,27 @@
+     return out[:-1], None
+ 
+ 
++def require_plain_repo(run: "Run") -> None:
++    """v5 (CG-B1 · 주 세션) — 첫 `status` 앞의 문 (checks · S10): status 가 남의 프로그램을 돌리거나 변경을 말하지 않게 하는 저장소 상태 셋이 있으면 예외.
++    ① 저장소 자신의 설정이 파일 내용을 거르게 하는 프로그램 (필터 · textconv) ② 서브모듈 (gitlink 160000 — status 가 안쪽 저장소의 git 을 따로 부르고 그쪽
++    필터가 돈다) ③ index 의 보통 (H) 이 아닌 표시 — 숨김 (assume-unchanged · skip-worktree: 그 파일의 작업트리 변경을 status 가 말하지 않는다) · 병합 중.
++    셋 다 인자로 끌 수 없다. 적는 것 = 수와 이름 앞 셋 (설정 값은 적지 않는다)."""
++    names = run.git_ok("config", "--name-only", "--list", "-z", what="config --list (이름만)").split("\0")
++    rows = [r.partition("\t") for r in run.git_ok("ls-files", "-s", "-v", "-z", what="ls-files -s -v").split("\0") if r]    # '<표시> <모드> <sha> <단>\t<경로>'
++    found = {"파일 내용을 거르는 프로그램을 부르는 저장소 설정": sorted({n for n in names if RUNS_PROGRAM.fullmatch(n)}),
++             "서브모듈": [path for meta, _, path in rows if meta.split()[1] == "160000"],
++             "index 의 숨김 · 병합 중 표시 (assume-unchanged · skip-worktree)": [path for meta, _, path in rows if meta[0] != "H"]}
++    bad = [f"{what} {len(v)} ({' · '.join(ascii(x)[1:-1] for x in v[:3])})" for what, v in found.items() if v]
++    if bad:
++        raise RuntimeError(f"git status 를 믿을 수 없는 저장소 — {' · '.join(bad)} — 인자로 끌 수 없어 멈춘다 (CG-B1)")
++
++
+ def checks(run: Run) -> tuple[dict, list, str]:
+     """S0 와 precheck 가 같이 쓰는 읽기 전용 대조 — 만들거나 쓰지 않는다.
+     v4 판: 하네스 종료 시각 (CF-IF2) · git 의 실제 대상 (CF-B2) · 묶을 가지 · HEAD (CF-B1) 를 보고, identity 에 작업트리 · 가지 · HEAD 를 더한다.
+-    v4 판 3 차 (MS-4): 읽은 작업트리 (toplevel) · 가지 = 계획의 approved_target 일 때만 (못 읽음도 다름) — 승인된 대상은 info 에 (identity 밖)."""
++    v4 판 3 차 (MS-4): 읽은 작업트리 (toplevel) · 가지 = 계획의 approved_target 일 때만 (못 읽음도 다름) — 승인된 대상은 info 에 (identity 밖).
++    v5 판: 필터 · textconv 설정 · 서브모듈 · 숨김 표시가 있으면 그것에 걸리는 git (status · log -S) 앞에서 예외로 멈춘다 (`require_plain_repo` · PC-1 의
++    통제된 거부 · rc 2) · 대체 ref · 접붙임 파일이 있으면 문제 (CG-B2)."""
+     plan, P, info = run.plan, [], {}
+     t = time.monotonic()
+     info["runner"] = {"sys_executable": sys.executable, "isolated": bool(sys.flags.isolated),
+@@ -888,6 +964,12 @@
+     head_ok = bool(re.fullmatch(r"[0-9a-f]{40}", head))
+     if not head_ok:                                                                  # v4 · CF-B1 — 묶을 HEAD (40 자 소문자 hex)
+         P.append(f"HEAD 가 40 자 sha 가 아님 ({head[:60]!r}) — 묶을 HEAD 가 없다 (CF-B1)")
++    require_plain_repo(run)                                                          # v5 · CG-B1 — 필터 설정 · 서브모듈 · 숨김 표시 (status · log -S 앞)
++    repl = need("for-each-ref", "--format=%(refname)", "refs/replace/", what="for-each-ref refs/replace/")   # v5 · CG-B2
++    if repl:
++        P.append(f"대체 객체 ref 가 있다 ({len(repl.split())} · {repl.split()[:3]}) — 시작하지 않는다 (사람이 보는 git 과 실행기가 보는 원본이 다르다 · CG-B2)")
++    if os.path.lexists(plan["repo"] / ".git" / "info" / "grafts"):
++        P.append("접붙임 파일 .git/info/grafts 가 있다 — 시작하지 않는다 (커밋의 부모를 바꿔 읽게 한다 · CG-B2)")
+     run.deadline, dlp = harness_deadline(plan, run.mode)                             # v4 · CF-IF2 — 하네스 종료 시각
+     info["deadline"] = {"env": DEADLINE_ENV, "left_s": None if run.deadline is None else round(run.deadline - time.monotonic(), 3)}
+     if dlp:
+@@ -1501,8 +1583,9 @@
+     --no-filters`) · 스테이지 집합 (`diff --cached --name-only --no-renames <묶은 HEAD>`) = E2 파일 → `write-tree` → `commit-tree -p <묶은 HEAD>` →
+     게시 전 대조 (변경 집합 = E2 · blob = 스테이지) → 게시 직전 확인 → `update-ref <묶은 가지> <새> <묶은 HEAD>` (CAS) → 게시 뒤 읽기 → (게시됨 ·
+     HEAD = 새 커밋 · HEAD 의 가지 = 묶은 가지일 때만) 실제 index 는 E2 경로만 `reset -q <새> -- E2` (남의 스테이지는 그대로) → 관측. 게시 전의 git 은
+-    부를 때마다 바로 앞에서 남은 시간 (5 s) 과 소유 정체를 다시 본다 — 게시 (update-ref) 는 10 s 가 남았을 때만. plumbing 이라 git 훅은 돌지 않는다.
+-    서명: `commit.gpgsign` 이 true 면 `commit-tree -S` (`git commit` 과 같은 설정 · 같은 서명 도구).
++    부를 때마다 바로 앞에서 남은 시간 (5 s) 과 소유 정체를 다시 본다 — 게시 (update-ref) 는 10 s 가 남았을 때만. 훅은 `Run.git` 이 끈다 (v5 · CG-B1 —
++    plumbing 도 reference-transaction · post-index-change 는 돌린다). 서명: `commit.gpgsign` 이 true 면 `commit-tree -S` (`git commit` 과 같은 설정 · 같은
++    서명 도구 — 이 셋 (설정 읽기 · commit-tree · update-ref) 만 사용자 설정을 읽는다 · user=True).
+     (v4 · CF-B1) S10 시작 HEAD (`head_before`) = 묶은 HEAD (S0 · precheck 와 같은 값) 일 때만 만든다 · 가지는 다시 읽지 않는다 (묶은 가지). 게시 직전
+     읽기 한 번 (`read_refs` · 정체 · 시간 대조 안): 가지 = HEAD = 묶은 HEAD · HEAD 의 가지 = 묶은 가지가 아니면 게시 0 (index 그대로).
+     (v4 · CF-IF2) update-ref 앞: 하네스 남은 몫 ≥ update_ref_timeout_s + 3 × post_publish_timeout_s + du_reserve_s + write_reserve_s — 아니면 게시 0.
+@@ -1515,7 +1598,8 @@
+     (S10-P4) 실제 index 맞춤이 실패 · 끊기면 첫 원인과 stderr 에 '게시됐다' 와 손 맞춤 `git reset -q HEAD -- <E2>` (HEAD = 그 커밋 · 가지를 확인한 뒤).
+     (v4 · 2 차 MS-1 · 주 세션 검토) 관측은 `diff --cached --name-only --no-renames -z` — 이름 바꿈 찾기가 E2 삭제를 남의 같은 바이트 스테이지 뒤에 숨기지
+     않게. (MS-2) 두 읽기 (`read_refs`) 는 작업트리 넷도 읽는다: 묶은 작업트리 (S0 의 identity) 가 없으면 만들지 않는다 · 게시 직전에 작업트리 ≠ 묶은
+-    것이면 게시 0 · 게시 뒤 git 폴더 · 공통 폴더 ≠ 묶은 것이면 미상 (reset 0) · toplevel · index 경로만 다르면 게시됨이지만 reset 0 · 손 확인."""
++    것이면 게시 0 · 게시 뒤 git 폴더 · 공통 폴더 ≠ 묶은 것이면 미상 (reset 0) · toplevel · index 경로만 다르면 게시됨이지만 reset 0 · 손 확인.
++    (v5 · CG-IF1) 맞춤 명령의 결과 (Run.index_reset) 와 관측한 E2 차이 수 (Run.index_e2_left) 는 따로다 — 관측이 0 을 본 때만 맞춤이 끝난 것이다."""
+     plan, c = run.plan, after["commit"]
+     E_rel = plan["E_rel"]
+     E_b = E_rel.encode("utf-8")
+@@ -1595,7 +1679,7 @@
+         raise RuntimeError(f"스테이지 집합이 기록 파일과 다르다 ({len(staged_all)} ≠ {len(on_disk)})")
+     after["files"]["staged"] = len(files)
+     tree = step("write-tree", "write-tree", index=index).stdout.strip()
+-    gs = step("config commit.gpgsign", "config", "--bool", "commit.gpgsign", ok=(0, 1))     # rc 1 = 설정 없음 (서명 안 함)
++    gs = step("config commit.gpgsign", "config", "--bool", "commit.gpgsign", ok=(0, 1), user=True)     # rc 1 = 설정 없음 (서명 안 함)
+     sign = ["-S"] if gs.returncode == 0 and gs.stdout.strip() == "true" else []
+     c["signed"] = bool(sign)
+     ok_so_far = not stopped and not run.stopped and not problems and not run.followups   # v3 · agy B6
+@@ -1611,7 +1695,7 @@
+             f"- t0 {run.t0_utc} · 커밋 전 기록 +{end['written_rel']} s · S10 결과 · 한도 판정은 커밋 밖 11_after_commit.json\n"
+             f"- 파일 {len(files)} · 스테이지 blob = 디스크 바이트 (전수) · 비밀값 검사 0 건\n\n{TRAILER}")
+     c.update({"attempted": True, "new_commit": False})                # 시도한 뒤에는 참 · 거짓 (게시 = update-ref 성공일 때만 참)
+-    new = step("commit-tree", "commit-tree", tree, "-p", bhead, *sign, "-F", "-", input=body).stdout.strip()
++    new = step("commit-tree", "commit-tree", tree, "-p", bhead, *sign, "-F", "-", input=body, user=True).stdout.strip()
+     if not re.fullmatch(r"[0-9a-f]{40}", new):
+         raise RuntimeError(f"commit-tree 가 커밋 sha 를 내지 않았다 ({new[:60]!r})")
+     c["new_sha"] = new
+@@ -1651,7 +1735,8 @@
+     c.update({"publish_state": "미상", "new_commit": None})
+     ur_rc, ur_detail = None, None
+     try:
+-        g = run.git("update-ref", "-m", "REIL C4-ENV 재구축 S10 (E2 만 · 기대 HEAD 대조)", branch, new, bhead, text=False, timeout=t_ur)
++        g = run.git("update-ref", "-m", "REIL C4-ENV 재구축 S10 (E2 만 · 기대 HEAD 대조)", branch, new, bhead, text=False, timeout=t_ur,
++                    user=True)                                         # v5 — 사용자 설정의 이름 (reflog) · R/tmp
+         ur_rc = g.returncode
+         if ur_rc != 0:
+             ur_detail = g.stderr.decode("utf-8", "replace").strip()[-400:] if isinstance(g.stderr, bytes) else str(g.stderr)[-400:]
+@@ -1681,11 +1766,11 @@
+     if state == "미상":
+         run.published = {"state": "미상", "sha": new, "branch": branch, "branch_value": None if store_moved else bv}
+         if store_moved:                                                # 2 차 MS-2 — 그 저장소의 가지 값은 이 저장소의 게시 근거가 아니다
+-            raise RuntimeError(f"게시 여부를 알 수 없다 (미상) — 게시 뒤 읽기가 다른 git 저장소를 가리킨다 (git 폴더 · 공통 폴더 ≠ 묶은 것 · MS-2) · update-ref "
++            raise RuntimeError(f"게시 여부를 알 수 없다 (미상 · {PUSH_HOLD}) — 게시 뒤 읽기가 다른 git 저장소를 가리킨다 (git 폴더 · 공통 폴더 ≠ 묶은 것 · MS-2) · update-ref "
+                                f"{ur_txt} · 새 커밋 {new} · 기대 HEAD {bhead} — 실제 index 를 맞추지 않는다 (reset 0) · 손으로 확인: 묶은 git 폴더 "
+                                f"{bwt.get('git_dir')} 의 가지 {branch} · HEAD · 기본 index 의 {E_rel} (읽은 git 폴더 {wt['git_dir']} · 공통 폴더 "
+                                f"{wt['common_dir']} · 그 저장소의 가지 값 {bv})")
+-        raise RuntimeError(f"게시 여부를 알 수 없다 (미상) — update-ref {ur_txt} 뒤 가지 {branch} = {bv or '읽지 못함 · ' + str(post['read'])} (새 커밋 "
++        raise RuntimeError(f"게시 여부를 알 수 없다 (미상 · {PUSH_HOLD}) — update-ref {ur_txt} 뒤 가지 {branch} = {bv or '읽지 못함 · ' + str(post['read'])} (새 커밋 "
+                            f"{new} · 기대 HEAD {bhead}) — 실제 index 를 맞추지 않는다 (reset 0) · 손으로 확인: 가지 {branch} 의 값 · HEAD · 기본 index 의 "
+                            f"{E_rel}")
+     c["new_commit"] = True
+@@ -1694,18 +1779,18 @@
+     if hv != new or hs != branch or wt_moved:                           # v4 · CF-B1 — 게시됐지만 HEAD 가 움직였거나 가지 · 작업트리가 바뀜: reset 0 · 자동 복구 없음
+         moved = [t for t, on in (("HEAD 가 새 커밋이 아니다", hv != new), ("HEAD 의 가지가 묶은 가지가 아니다", hs != branch),
+                                  (f"작업트리 ({' · '.join(wt_moved)}) 가 묶은 것과 다르다", bool(wt_moved))) if on]
+-        raise RuntimeError(f"게시됐지만 {' · '.join(moved)} — 커밋 {new} 은 가지 {branch} 에 게시됐고 실제 index 는 맞추지 않는다 (reset 0 · 자동 복구 없음) · "
++        raise RuntimeError(f"게시됐지만 {' · '.join(moved)} — {PUSH_HOLD} · 커밋 {new} 은 가지 {branch} 에 게시됐고 실제 index 는 맞추지 않는다 (reset 0 · 자동 복구 없음) · "
+                            f"손으로 확인: HEAD · 가지 · 작업트리 · 기본 index 의 {E_rel} (읽은 값: HEAD {hv} · HEAD 의 가지 {hs} · 작업트리 {wt} · 묶은 "
+                            f"작업트리 {bwt})")
+     try:                                                               # 게시 뒤 git 2 / 3 — 실제 index 의 E2 경로만 새 커밋에 맞춘다 (남의 스테이지는 그대로)
+         step("reset", "reset", "-q", new, "--", E_rel, post=True, text=False)
+     except Exception as exc:                                           # S10-P4 — 실패 · 끊김 · 그 밖 예외 모두: 게시됐다 · 손 맞춤 안내 (첫 원인 · stderr 둘 다 · 안내를 앞에)
+-        run.index_aligned = False
+-        msg = (f"게시 뒤 실제 index 맞춤 실패 — 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로 (HEAD = 그 커밋 · 가지를 확인한 뒤): git reset -q HEAD -- "
++        run.index_reset = c["real_index_reset"] = False
++        msg = (f"게시 뒤 실제 index 맞춤 실패 ({PUSH_HOLD}) — 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로 (HEAD = 그 커밋 · 가지를 확인한 뒤): git reset -q HEAD -- "
+                f"{E_rel} (실제 index 에 E2 가 'D ' 로 스테이지된 채 남았을 수 있다) · 원인: {exc}")
+         print(msg, file=sys.stderr, flush=True)
+         raise RuntimeError(msg) from exc
+-    run.index_aligned = True
++    run.index_reset = c["real_index_reset"] = True                     # v5 · CG-IF1 — 명령이 rc 0 이라는 뜻뿐 (끝났는지는 아래 관측이 정한다)
+     c["head_after"] = hv
+     why = None
+     try:                                                               # 게시 뒤 git 3 / 3 — 관측 (기본 index · 바이트 · 2 차 MS-1: 이름 바꿈 찾기 끔)
+@@ -1721,18 +1806,19 @@
+         why = f"{type(exc).__name__}: {exc}"[:200]
+     if why is not None:
+         c["real_index_staged_after"] = None
+-        raise RuntimeError(f"게시 뒤 기본 index 를 관측하지 못함 ({why}) — 정상으로 보지 않는다 · 커밋 {new} 은 가지 {branch} 에 게시됐고 실제 index 맞춤은 "
+-                           f"끝났다 · 손으로 확인: git diff --cached -- {E_rel}")
++        raise RuntimeError(f"게시 뒤 기본 index 를 관측하지 못함 ({why}) — 정상으로 보지 않는다 ({PUSH_HOLD}) · 커밋 {new} 은 가지 {branch} 에 게시됐고 맞춤 "
++                           f"명령은 rc 0 이지만 결과를 보지 못했다 · 손으로 확인: git diff --cached -- {E_rel}")
+     paths = [x for x in obs.stdout.split(b"\0") if x]
+     c["real_index_staged_after"] = sorted(x.decode("utf-8", "replace") for x in paths)    # 남의 스테이지 (기록만 · 실패 아님)
+     e2_left = sorted(x.decode("utf-8", "replace") for x in paths if x == E_b or x.startswith(E_b + b"/"))
++    run.index_e2_left = c["real_index_e2_left"] = len(e2_left)         # v5 · CG-IF1 — 0 일 때만 맞춤이 끝난 것이다
+     if e2_left:
+         c["real_index_e2_after"] = e2_left
+-        raise RuntimeError(f"게시 뒤 기본 index 에 E2 차이 ({len(e2_left)} · {e2_left[:3]}) — 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로 확인: "
++        raise RuntimeError(f"게시 뒤 기본 index 에 E2 차이 ({len(e2_left)} · {e2_left[:3]}) — {PUSH_HOLD} · 커밋 {new} 은 가지 {branch} 에 게시됐다 · 손으로 확인: "
+                            f"git diff --cached -- {E_rel}" + ("" if ur_ok else f" · update-ref 도 성공을 알리지 않았다 ({ur_txt})"))
+     if not ur_ok:                                                      # 게시됨 · 맞춤 끝 · 관측 끝 · 그래도 update-ref 가 성공을 알리지 않았다 → 첫 원인 (검토)
+         raise RuntimeError(f"update-ref 가 성공을 알리지 않았다 ({ur_txt}) — 가지 {branch} = 새 커밋 {new} 이라 게시된 것으로 보고 실제 index 를 맞췄다 "
+-                           "(게시됨 · 맞춤 끝 · 관측 끝 · 검토)")
++                           f"(게시됨 · 맞춤 끝 · 관측 끝 · 검토 · {PUSH_HOLD})")
+     c.update({"rc": 0, "timed_out": False})
+ 
+ 
+@@ -1751,7 +1837,8 @@
+                         "new_commit": None, "changed_files_match": None,
+                         "post_publish_timeout_s": plan["post_publish_timeout_s"], "publish_check": None,      # S10-P2 · P2b
+                         "head_at_s10_start": None, "publish_state": None, "update_ref_timeout_s": plan["update_ref_timeout_s"],
+-                        "pre_publish_check": None, "deadline_check": None},                                   # v4 · CF-B1 · IF2 · IF3
++                        "pre_publish_check": None, "deadline_check": None,                                    # v4 · CF-B1 · IF2 · IF3
++                        "real_index_reset": None, "real_index_e2_left": None},     # v5 · CG-IF1 — 맞춤 명령 (null = 부르지 않음) · 관측한 E2 차이 수 (null = 못 봄)
+              "s10": {"start_rel": s10_start, "end_rel": None, "elapsed_s": None, "allot_s": plan["s10_allot"], "within": None},
+              "total": {"end_rel": None, "limit_s": plan["total_s"], "within": None},
+              "disk": {"after_commit": None, "limit": plan["disk_limit"], "within": None},
+@@ -1766,6 +1853,7 @@
+             protected_end[p] = g.stdout.strip() if g.returncode == 0 else None      # CE-IF1 — 못 읽으면 None (고정값과 달라 문제로)
+         problems = [p for p, w in plan["protected_trees"].items() if protected_end[p] != w]
+         problems += [p for p, w in plan["protected_files"].items() if not (plan["repo"] / p).is_file() or sha_file(plan["repo"] / p) != w]
++        require_plain_repo(run)                                      # v5 · CG-B1 — 실행 중 생긴 필터 설정 · 서브모듈 · 숨김 표시 (status 앞 · 첫 원인)
+         st = run.git("status", "--porcelain=v1", "--untracked-files=all", "--", *plan["guarded"], *plan["protected_trees"])
+         dirty_end = st.stdout.splitlines()
+         if st.returncode != 0:                                       # V3-N2 (같은 꼴) — 작업트리를 못 읽으면 '변경 0' 으로 보지 않는다
+@@ -1821,7 +1909,8 @@
+ def publish_text(run: Run) -> str:
+     """S10-P3 · v4 판 (CF-IF3) · 2 차 MS-3 — 게시 상태 한 토막 (rc 3 줄과 MS-3 줄이 같이 쓴다 · 앞머리 · 예외는 부른 쪽이 붙인다): 상태는 넷 —
+     update-ref 를 부르지 않음 (None · '게시 전') · 게시 0 · 미상 · 게시됨 (sha · 가지 · 실제 index 맞춤 여부). update-ref 를 부른 뒤에는 '게시 전' 이라
+-    적지 않는다 (부르기 바로 앞에서 미상이 된다)."""
++    적지 않는다 (부르기 바로 앞에서 미상이 된다). v5 (CG-IF1): '맞춤 끝남' 은 관측에서 E2 차이 0 을 본 때만 — 명령만 성공했으면 (관측 못 함 · 차이 남음)
++    끝난 것으로 적지 않고 손 확인 명령을 적는다."""
+     pub, E_rel = run.published, run.plan["E_rel"]
+     if pub is None:
+         return "가지에 게시한 커밋 0 (게시 전 — update-ref 를 부르지 않았다)"
+@@ -1830,23 +1919,31 @@
+     if pub["state"] != "게시됨":
+         return (f"게시 여부를 알 수 없다 (미상 · 새 커밋 {pub['sha']} · 가지 {pub['branch']} = {pub.get('branch_value')}) · 실제 index 는 "
+                 f"맞추지 않았다 (reset 0) · 손으로 확인: 가지 · HEAD · 기본 index 의 {E_rel}")
+-    aligned = {True: "끝남", False: f"실패 — 손으로 (HEAD = 그 커밋 · 가지를 확인한 뒤): git reset -q HEAD -- {E_rel}",
+-               None: "하지 않음 (HEAD 가 움직였거나 가지가 바뀜 · 또는 맞춤 앞에서 멈춤 — 손으로 확인)"}[run.index_aligned]
++    if run.index_reset is None:
++        aligned = "하지 않음 (HEAD 가 움직였거나 가지가 바뀜 · 또는 맞춤 앞에서 멈춤 — 손으로 확인)"
++    elif not run.index_reset:
++        aligned = f"실패 — 손으로 (HEAD = 그 커밋 · 가지를 확인한 뒤): git reset -q HEAD -- {E_rel}"
++    elif run.index_e2_left == 0:
++        aligned = "끝남 (관측: E2 차이 0)"
++    else:
++        seen = "결과를 관측하지 못함" if run.index_e2_left is None else f"관측에서 E2 차이 {run.index_e2_left} 건이 남음"
++        aligned = f"명령만 rc 0 · {seen} — 끝난 것으로 보지 않는다 · 손으로 확인: git diff --cached -- {E_rel}"
+     return f"커밋 {pub['sha']} 은 가지 {pub['branch']} 에 게시됐다 · 실제 index 의 E2 맞춤 {aligned}"
+ 
+ 
+ def rc3_message(run: Run, exc) -> str:
+-    """S10-P3 — rc 3 의 stderr 한 줄: 소유 정체를 잃어 더 쓰지 않았다 + 게시 상태 (`publish_text` · 네 꼴 — 2 차 MS-3 에서 토막을 나눴을 뿐 바이트는
+-    앞 판과 같다). 게시 뒤 단계는 정체와 무관하게 한다."""
+-    head = "소유한 폴더의 정체가 바뀌었다 — 더 쓰지 않고 멈춘다 (rc 3 · STOP.json · 11_after_commit.json 을 쓰지 않음)"
++    """S10-P3 — rc 3 의 stderr 한 줄: 소유 정체를 잃어 더 쓰지 않았다 + push 보류 (v5 · CG-IF1) + 게시 상태 (`publish_text` · 네 꼴). 게시 뒤 단계는
++    정체와 무관하게 한다."""
++    head = f"소유한 폴더의 정체가 바뀌었다 — 더 쓰지 않고 멈춘다 (rc 3 · STOP.json · 11_after_commit.json 을 쓰지 않음 · {PUSH_HOLD})"
+     return f"{head} · {publish_text(run)}: {exc}"
+ 
+ 
+ def s10_write_message(run: Run, exc) -> str:
+     """v4 판 2 차 MS-3 (주 세션 검토) — S10 이 예외로 끝남 (첫 원인 STOP.json · 11_after_commit.json 쓰기 등 · IdentityLost 는 rc 3 쪽) 의 stderr 한 줄:
+-    기록이 없거나 불완전할 수 있다 + 게시 상태 (`publish_text` · rc 3 줄과 같은 네 꼴) + 예외. 다시 쓰지 않는다 (E2 · R 에 새 파일 0 · 재시도 0)."""
++    기록이 없거나 불완전할 수 있다 + push 보류 (v5 · CG-IF1) + 게시 상태 (`publish_text` · rc 3 줄과 같은 네 꼴) + 예외. 다시 쓰지 않는다 (E2 · R 에 새
++    파일 0 · 재시도 0)."""
+     why = re.sub(r"[\r\n]+", " ", str(exc))
+-    return (f"S10 의 기록 쓰기가 예외로 끝났다 — 11_after_commit.json 이 없거나 불완전할 수 있다 (STOP.json 도 · 다시 쓰지 않는다 · rc 1) · "
++    return (f"S10 의 기록 쓰기가 예외로 끝났다 — 11_after_commit.json 이 없거나 불완전할 수 있다 (STOP.json 도 · 다시 쓰지 않는다 · rc 1 · {PUSH_HOLD}) · "
+             f"{publish_text(run)}: {type(exc).__name__}: {why}")
+ 
+ 
+@@ -1855,8 +1952,9 @@
+     거부 · E2 소유 전 실패 (생성 충돌 · 대조 중 예외 포함 · 쓰기 · 커밋 0 · stderr 한 줄에 원인 — PC-1: precheck 의 예외는 stdout JSON 하나 · rc 2) ·
+     3 = 소유한 R · E2 의 정체를 잃음 (그 뒤 쓰기 0 · stderr 만 · CE-B1). 게시 전이면 가지에 커밋 0, 게시한 뒤면 (S10-P3) 커밋은 가지에 있고 게시 뒤
+     단계 (실제 index 맞춤 등) 는 정체와 무관하게 했다 — stderr 가 게시 상태 · sha · 맞춤 여부를 적는다.
+-    v4 판 (CF-B2): git 재지정 env (REDIRECT_VARS) 가 하나라도 있으면 맨 앞 (git 호출 · 쓰기 전) 에서 두 모드 모두 stdout 에 JSON 하나 (stage start ·
+-    이름만 · 값은 적지 않음) 를 내고 rc 2.
++    v5 판 (CG-B1 · v4 CF-B2 를 넓힘): 모르는 git env (`foreign_git_env`) 가 하나라도 있으면 맨 앞 (git 호출 · 쓰기 전) 에서 두 모드 모두 stdout 에 JSON
++    하나 (stage start · 이름만 · 값은 적지 않음) 를 내고 rc 2. precheck 의 JSON 을 쓰지 못하면 (디스크 가득 등) rc 0 이 아니다 — 예외 (rc 1 · 남은 출력까지
++    내보내지 못하면 파이썬이 rc 를 120 으로 바꾼다).
+     v4 판 2 차 MS-3 (주 세션 검토): S10 이 IdentityLost 밖의 예외로 끝나면 (첫 원인 STOP.json · 11_after_commit.json 쓰기 실패 등) traceback 뒤 stderr
+     한 줄 ('S10 의 기록 쓰기가 예외로 끝났다' · 11_after_commit.json 이 없거나 불완전할 수 있음 · 게시 상태 — rc 3 줄과 같은 네 꼴 · 예외) 을 내고 rc 1
+     (다시 쓰지 않는다 · 새 파일 0)."""
+@@ -1865,15 +1963,16 @@
+         print(__doc__, file=sys.stderr)
+         return 2
+     plan = plan or production_plan()
+-    bad = sorted(k for k in REDIRECT_VARS if k in os.environ or k in (plan.get("environ") or {}))
+-    if bad:                                          # v4 · CF-B2 — git 호출 · 쓰기 전 (두 모드 같은 꼴 · 이름만 · 값은 적지 않음)
++    bad = sorted(set(foreign_git_env(os.environ)) | set(foreign_git_env(plan.get("environ") or {})))
++    if bad:                                          # v4 CF-B2 · v5 CG-B1 — git 호출 · 쓰기 전 (두 모드 같은 꼴 · 이름만 · 값은 적지 않음)
+         try:
+             me = sha_file(__file__)
+         except OSError:
+             me = None
+         print(json.dumps({"mode": argv[0], "stage": "start",
+-                          "problems": [f"git 재지정 env 가 있다 ({' · '.join(bad)}) — 시작하지 않는다 (git 호출 · 쓰기 0 · rc 2 · 값은 적지 않음 · CF-B2)"],
+-                          "redirect_vars_present": bad, "info": None, "runner_sha256": me, "identity": None, "t0_utc": utc()},
++                          "problems": [f"모르는 git env 가 있다 ({' · '.join(bad)}) — 시작하지 않는다 (git 호출 · 쓰기 0 · rc 2 · 값은 적지 않음 · CG-B1) · "
++                                       "코드를 고치지 않고 1저자에게 묻는다 (이 이름이 없는 셸에서 다시 부를지 · AA2)"],
++                          "git_env_refused": bad, "info": None, "runner_sha256": me, "identity": None, "t0_utc": utc()},
+                          ensure_ascii=False, indent=1))
+         return 2
+     run = Run(plan, argv[0])
+@@ -1890,7 +1989,8 @@
+                               "info": None, "runner_sha256": me, "identity": None, "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str))
+             return 2
+         print(json.dumps({"mode": "precheck", "problems": P, "info": info, "runner_sha256": info["runner"]["sha256"],
+-                          "identity": info["identity"], "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str))
++                          "identity": info["identity"], "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str),
++              flush=True)                            # v5 — 쓰지 못한 JSON 이 rc 0 으로 끝나지 않게 (파이썬은 스크립트 끝의 출력 실패를 지울 수 있다)
+         return 0 if not P else 2
+     try:
+         stopped, cause = False, None

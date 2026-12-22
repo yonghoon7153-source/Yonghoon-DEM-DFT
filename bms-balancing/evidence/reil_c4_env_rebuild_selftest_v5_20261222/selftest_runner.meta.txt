@@ -1,0 +1,35 @@
+argv: /usr/bin/python3.11 -I -B <시험 폴더>/run_parallel.py --repo /home/user/Yonghoon-DEM-DFT
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_v5_selftest
+env: 이 세션의 env + TMPDIR=<시험 폴더>/_tmp/selftest_runner_<시각> (임시 파일만 · 끝나고 지움 · 값은 적지 않음)
+start_utc: 2026-12-22T10:05:17Z
+repo_head: d867abdd06d5bb4d4d1ef02a1902fffaae1c4e3b (읽기만)
+repo_code bms-balancing/scripts/reil_c4_env_rebuild_run.py: 커밋됨 (작업트리 = HEAD blob)
+repo_code bms-balancing/scripts/reil_c4_env_rebuild_harness.py: 커밋됨 (작업트리 = HEAD blob)
+repo_start: .git/index sha256 eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4 · git status 줄 0
+in bms-balancing/scripts/reil_c4_env_rebuild_run.py: sha256 d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a
+in bms-balancing/scripts/reil_c4_env_rebuild_harness.py: sha256 6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae
+in bms-balancing/scripts/reil_c4_env_reseal_run.py: sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+in bms-balancing/scripts/reil_c4_env_reseal_harness.py: sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+in bms-balancing/scripts/reil_c4_env_reseal_check.py: sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+in bms-balancing/scripts/reil_c6_profile.py: sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+in bms-balancing/scripts/reil_c4a_env_gate.py: sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+in degradation-degeneracy/tools/env_profile.py: sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+in <시험 폴더>/sandbox_lib.py: sha256 f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a
+in <시험 폴더>/repro_v3_findings.py: sha256 631e6fee19301965402cf8b601916dabdb03d475a405484df197dd768ce34243
+in <시험 폴더>/repro_ce_findings.py: sha256 a264e1e665d3b39392e144c9454d4c6a179f30a64a9965e33b59c4eaa24a2f28
+in <시험 폴더>/repro_v4_findings.py: sha256 2c037caf63ae7f74453de5f5eead6220fc5a92e46b6bb4e302b80f34ab701505
+in <시험 폴더>/repro_v5_findings.py: sha256 742d8f9c48d36f58026d2a2f3c4a84c21ab8dd3789e05f15abea6c9a10b9e3b5
+in <시험 폴더>/selftest_runner.py: sha256 85950033e4a61fa2e584c2f4f8279239152acf79c11a41689fb8b1046305c955
+in <시험 폴더>/run_parallel.py: sha256 c5f021a8d7856606bf3ebab9c9c14dafae883ed48805b9e8a18bcab33c72e76c
+in <시험 폴더>/mutation_proof_runner.py: sha256 a7cf51aa3abe5b6694c0dc70f6aa36f8a7e6616f07b2c9fb724e8d3a68324348
+in <시험 폴더>/aggregate_mutation_r5.py: sha256 405781d1d2257864d7dd431e8b9c9db0b86f5e3f509770e808b90d0c20bf59b8
+in <시험 폴더>/probe_git_facts.py: sha256 a8da8b92b00f5f897632e201a06008737e0ec92f87867a445629be2a7625ddae
+in <시험 폴더>/probe_own_config.py: sha256 bb22f59f7db68e3ea9a45580171e878c6f18e4040b045dfc197a1b25a2e53bc8
+in <시험 폴더>/make_diffs.py: sha256 3c34f0c61125a77cb83518aa9ead8ae5276bdeaa3079d2e2638c2633d5e92d9e
+in <시험 폴더>/run_logged.py: sha256 fa370a1170809ebe02e4e9d6e38e12059b020035eb0cb8a2aa6c86e002bfbdd8
+end_utc: 2026-12-22T10:06:27Z
+repo_end: .git/index sha256 eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4 · git status 줄 0
+repo_code_same: 시작 = 끝 (두 파일)
+rc: 0
+stdout: 88986 B · sha256 ba7492b3204707a325fa3dbcf33a7ba14016c3285dc6b50331ccee99bfbe6355
+stderr: 0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
