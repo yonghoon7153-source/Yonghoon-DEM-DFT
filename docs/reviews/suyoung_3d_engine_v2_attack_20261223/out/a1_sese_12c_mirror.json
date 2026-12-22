@@ -1,0 +1,44 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "kind": "sese",
+  "cells": 12,
+  "wall": "mirror",
+  "touch": "local_gap",
+  "mach": 0.01,
+  "to": 0.36,
+  "shift": [
+   0.0,
+   0.0
+  ],
+  "tip": null,
+  "edge": null,
+  "tag": ""
+ },
+ "points": 14416,
+ "steps": 4900,
+ "flattening": [
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35
+ ],
+ "force_over_Y_D2": [
+  0.16771853815370696,
+  0.3168559087000778,
+  0.41270422913799437,
+  0.47644404080036473,
+  0.5288283121654526,
+  0.5635818438727517,
+  0.6463235086362312
+ ],
+ "leads": [
+  0.235,
+  0.35
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "inputs": {
+  "seed": 202,
+  "height": 9.2,
+  "cells": [],
+  "colours_at": [
+   8
+  ],
+  "out": "out/a7_s202_h9.2.json"
+ },
+ "porosity": 0.14474123909745273,
+ "relaxed": {
+  "worst_am_am_overlap_um": 0.2213961186156128,
+  "mean_se_se_overlap_um": 0.07032543465997775,
+  "worst_am_se_overlap_um": 0.2213961186156128
+ },
+ "se_volume_kept": 0.9996,
+ "colours_8_cells": {
+  "bodies_in_one_cell_max": 4,
+  "AM": {
+   "colours_needed": 4,
+   "neighbours_mean": 5.9,
+   "neighbours_max": 7
+  },
+  "SE": {
+   "colours_needed": 13,
+   "neighbours_mean": 21.7,
+   "neighbours_max": 45
+  }
+ }
+}

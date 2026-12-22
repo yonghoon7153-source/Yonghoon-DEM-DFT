@@ -1,0 +1,100 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "wall": "mirror",
+  "steps": 20000,
+  "target": 0.3,
+  "mach": 0.02,
+  "cells": 4,
+  "tag": ""
+ },
+ "end_of_loading": {
+  "p_lid": 0.38377084429895963,
+  "steps": 4340,
+  "porosity": 0.23082616772524267
+ },
+ "first": {
+  "steps": 1000.0,
+  "p_lid": 0.18400879072827073,
+  "p_floor": 0.1840576093058901,
+  "kinetic": 4.721530014254735e-07,
+  "elastic": -0.016418453889079775,
+  "slip": 0.0003819375955489409,
+  "remainder": 0.01024162576880559,
+  "ln_det_F": -0.00315067957926023,
+  "se_inside_am": 0.0017830008874495551,
+  "beyond_walls": 0.0,
+  "am_share": 0.7235918878261738,
+  "am_surface_points_off_cells": [
+   -0.0015819198170979904,
+   0.06902887285445525
+  ]
+ },
+ "middle": {
+  "steps": 10000.0,
+  "p_lid": 0.15721115459411164,
+  "p_floor": 0.1572119927261339,
+  "kinetic": 5.348038293610176e-08,
+  "elastic": -0.01700018431934482,
+  "slip": -0.0066262106729588245,
+  "remainder": 0.013319556074280588,
+  "ln_det_F": -0.0026568711743600046,
+  "se_inside_am": 0.0017830008874495551,
+  "beyond_walls": 0.00012735720624639679,
+  "am_share": 0.76965290761884,
+  "am_surface_points_off_cells": [
+   -0.0009342032424676219,
+   0.20486084976251062
+  ]
+ },
+ "last": {
+  "steps": 19000.0,
+  "p_lid": 0.15286252489752766,
+  "p_floor": 0.15286260779928879,
+  "kinetic": 2.1887465254132366e-08,
+  "elastic": -0.01601596462302706,
+  "slip": -0.012749075512701949,
+  "remainder": 0.014413640186377764,
+  "ln_det_F": -0.0025504055032446443,
+  "se_inside_am": 0.0017830008874495551,
+  "beyond_walls": 0.00012735720624639679,
+  "am_share": 0.7771832664886236,
+  "am_surface_points_off_cells": [
+   -0.0010752984171633973,
+   0.24804649549507518
+  ]
+ },
+ "stopped": {
+  "stop": "SURFACE_POINTS_LOST: 2 of 1954",
+  "steps_at_rest": 19100,
+  "lost_points": [
+   {
+    "body": 4,
+    "material": "SE",
+    "height_cells": 3.407055209115104,
+    "lid_cells": 7.109834177473863,
+    "nearest_point_cells": 2.4012198267626346
+   },
+   {
+    "body": 9,
+    "material": "SE",
+    "height_cells": 6.778102144591442,
+    "lid_cells": 7.109834177473863,
+    "nearest_point_cells": 1.8676187716873995
+   },
+   {
+    "body": 13,
+    "material": "SE",
+    "height_cells": 4.395066325217886,
+    "lid_cells": 7.109834177473863,
+    "nearest_point_cells": 2.826351910222824
+   }
+  ]
+ },
+ "surface_points_lost_in_last_frame": 1,
+ "lowest_p": 0.15286252489752766,
+ "unsolved": 12344,
+ "iterated": 22739026
+}

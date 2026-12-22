@@ -1,0 +1,16 @@
+{"state": "a3_12c_1l_local_gap_0.3.npz", "pressure": 0.31321398277014084, "geo_volume_over_believed": 1.0007, "believed_over_box": 0.8645, "claimed_by_two_over_box": 0.0, "claimed_by_none_over_box": 0.1544}
+{"state": "a3_12c_1l_local_gap_0.6.npz", "pressure": 0.6285767096248058, "geo_volume_over_believed": 1.002, "believed_over_box": 0.9966, "claimed_by_two_over_box": 0.0027, "claimed_by_none_over_box": 0.0341}
+{"state": "a3_12c_1l_local_gap_1.npz", "pressure": 1.0536113068200361, "geo_volume_over_believed": 1.0038, "believed_over_box": 1.0389, "claimed_by_two_over_box": 0.0096, "claimed_by_none_over_box": 0.0062}
+{"state": "a3_12c_1l_local_gap_2.npz", "pressure": 2.2680990359684543, "geo_volume_over_believed": 1.0065, "believed_over_box": 1.0585, "claimed_by_two_over_box": 0.0202, "claimed_by_none_over_box": 0.0003}
+{"state": "a3_12c_1l_mirror_0.3.npz", "pressure": 0.3095297400589796, "geo_volume_over_believed": 0.9981, "believed_over_box": 0.8641, "claimed_by_two_over_box": 0.0, "claimed_by_none_over_box": 0.1496}
+{"state": "a3_12c_1l_mirror_0.6.npz", "pressure": 0.6471801113777508, "geo_volume_over_believed": 0.9985, "believed_over_box": 0.994, "claimed_by_two_over_box": 0.0035, "claimed_by_none_over_box": 0.0236}
+{"state": "a3_12c_1l_mirror_1.npz", "pressure": 1.0607839687855756, "geo_volume_over_believed": 0.9994, "believed_over_box": 1.0222, "claimed_by_two_over_box": 0.0095, "claimed_by_none_over_box": 0.0039}
+{"state": "a3_12c_1l_mirror_2.npz", "pressure": 2.158179474271948, "geo_volume_over_believed": 1.0011, "believed_over_box": 1.0313, "claimed_by_two_over_box": 0.0186, "claimed_by_none_over_box": 0.0015}
+{"state": "a3_8c_1l_local_gap_0.3.npz", "pressure": 0.3056727378562389, "geo_volume_over_believed": 1.0011, "believed_over_box": 0.8502, "claimed_by_two_over_box": 0.0, "claimed_by_none_over_box": 0.1752}
+{"state": "a3_8c_1l_local_gap_0.6.npz", "pressure": 0.6418712050842844, "geo_volume_over_believed": 1.0025, "believed_over_box": 1.0007, "claimed_by_two_over_box": 0.0078, "claimed_by_none_over_box": 0.0545}
+{"state": "a3_8c_1l_local_gap_1.npz", "pressure": 1.1686545986253756, "geo_volume_over_believed": 1.0049, "believed_over_box": 1.049, "claimed_by_two_over_box": 0.0217, "claimed_by_none_over_box": 0.0156}
+{"state": "a3_8c_1l_local_gap_2.npz", "pressure": 2.0594150327115677, "geo_volume_over_believed": 1.0073, "believed_over_box": 1.073, "claimed_by_two_over_box": 0.0286, "claimed_by_none_over_box": 0.0087}
+{"state": "a3_8c_1l_mirror_0.3.npz", "pressure": 0.3148262120784211, "geo_volume_over_believed": 0.9988, "believed_over_box": 0.8637, "claimed_by_two_over_box": 0.0, "claimed_by_none_over_box": 0.1623}
+{"state": "a3_8c_1l_mirror_0.6.npz", "pressure": 0.6589107567477213, "geo_volume_over_believed": 1.0001, "believed_over_box": 0.9954, "claimed_by_two_over_box": 0.0096, "claimed_by_none_over_box": 0.042}
+{"state": "a3_8c_1l_mirror_1.npz", "pressure": 1.1519049497877105, "geo_volume_over_believed": 1.0011, "believed_over_box": 1.0235, "claimed_by_two_over_box": 0.0205, "claimed_by_none_over_box": 0.0192}
+{"state": "a3_8c_1l_mirror_2.npz", "pressure": 2.277815344697431, "geo_volume_over_believed": 1.0025, "believed_over_box": 1.0358, "claimed_by_two_over_box": 0.0273, "claimed_by_none_over_box": 0.0126}

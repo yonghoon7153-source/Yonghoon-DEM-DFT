@@ -1,0 +1,31 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "results": {
+  "bed_from_packing without AM (n_am_target=0)": "ValueError: operands could not be broadcast together with shapes (0,) (3,) ",
+  "bed_from_packing, am_wt_frac=0": "ZeroDivisionError: float division by zero",
+  "clock() of a bed made with bed_from_bodies, SE only (run_bed calls it)": "ValueError: not enough values to unpack (expected 2, got 1)",
+  "options of RUN with yield, sigma, modulus or material": [
+   "--mu-se-se",
+   "--renumber"
+  ],
+  "arguments of bed_from_packing": [
+   "cells_per_d_se",
+   "seed",
+   "lx_um",
+   "ly_um",
+   "lz_um",
+   "d_am_um",
+   "d_se_um",
+   "am_wt_frac",
+   "n_am_target",
+   "dens_gen",
+   "mu_am_am",
+   "mu_am_se",
+   "mu_se_se",
+   "old_colours",
+   "surface_spacing_cells"
+  ]
+ }
+}

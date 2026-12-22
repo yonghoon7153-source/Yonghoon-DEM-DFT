@@ -1,0 +1,377 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "bed": [
+   "--cells",
+   "4",
+   "--seed",
+   "102",
+   "--lx",
+   "3",
+   "--ly",
+   "3",
+   "--lz",
+   "4.5",
+   "--d-am",
+   "1.5",
+   "--n-am",
+   "4",
+   "--colours",
+   "4",
+   "16",
+   "--touch",
+   "local_gap",
+   "--wall-touch",
+   "local_gap",
+   "--threads",
+   "1"
+  ],
+  "program": [
+   "--target-gpa",
+   "0.15",
+   "--mach",
+   "0.04",
+   "--hold-steps",
+   "200",
+   "--list-fraction",
+   "1.0",
+   "--max-load-steps",
+   "12000"
+  ]
+ },
+ "results": {
+  "hold_then_open": {
+   "press_and_hold": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"press\", \"status\": \"OK\", \"schedule\": {\"reached_target\": true, \"steps_load\": 8760, \"steps_hold\": 165, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\": ",
+    "receipt": {
+     "status": "OK",
+     "frames": 447,
+     "first_step": 20,
+     "last_step": 8925,
+     "phases": [
+      "hold",
+      "load"
+     ],
+     "reached_target": true,
+     "steps": [
+      8760,
+      165,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": null
+    }
+   },
+   "open_the_lid": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"press\", \"status\": \"OK\", \"schedule\": {\"reached_target\": true, \"steps_load\": 8760, \"steps_hold\": 165, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\": ",
+    "receipt": {
+     "status": "OK",
+     "frames": 0,
+     "first_step": null,
+     "last_step": null,
+     "phases": [],
+     "reached_target": true,
+     "steps": [
+      8760,
+      165,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": "press.state_end_hold.npz"
+    }
+   },
+   "receipt_bytes_before_and_after": [
+    523613,
+    1653
+   ]
+  },
+  "phases": {
+   "stop_after_load": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"load\", \"status\": \"OK\", \"schedule\": {\"reached_target\": true, \"steps_load\": 8760, \"steps_hold\": 0, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\": 12.",
+    "receipt": {
+     "status": "OK",
+     "frames": 38,
+     "first_step": 8020,
+     "last_step": 8760,
+     "phases": [
+      "load"
+     ],
+     "reached_target": true,
+     "steps": [
+      8760,
+      0,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": "press.state_step_8000.npz"
+    }
+   },
+   "then_hold": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"load_b\", \"status\": \"OK\", \"schedule\": {\"reached_target\": true, \"steps_load\": 8760, \"steps_hold\": 0, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\": 0",
+    "receipt": {
+     "status": "OK",
+     "frames": 0,
+     "first_step": null,
+     "last_step": null,
+     "phases": [],
+     "reached_target": true,
+     "steps": [
+      8760,
+      0,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": "load.state_end_load.npz"
+    }
+   },
+   "step_limit_used_up": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"limit\", \"status\": \"OK\", \"schedule\": {\"reached_target\": false, \"steps_load\": 2000, \"steps_hold\": 0, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\": 6",
+    "receipt": {
+     "status": "OK",
+     "frames": 20,
+     "first_step": 1620,
+     "last_step": 2000,
+     "phases": [
+      "load"
+     ],
+     "reached_target": false,
+     "steps": [
+      2000,
+      0,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": "press.state_step_1600.npz"
+    }
+   },
+   "on_with_a_higher_limit": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"limit_b\", \"status\": \"OK\", \"schedule\": {\"reached_target\": false, \"steps_load\": 2000, \"steps_hold\": 0, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\":",
+    "receipt": {
+     "status": "OK",
+     "frames": 0,
+     "first_step": null,
+     "last_step": null,
+     "phases": [],
+     "reached_target": false,
+     "steps": [
+      2000,
+      0,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": "limit.state_end_load.npz"
+    }
+   }
+  },
+  "every_phase": {
+   "from_loading": {
+    "frames": 47,
+    "compared": 47,
+    "equal": 47,
+    "first_step": 8020,
+    "phases": [
+     "hold",
+     "load"
+    ]
+   },
+   "from_the_hold": {
+    "frames": 47,
+    "compared": 7,
+    "equal": 7,
+    "first_step": 8820,
+    "phases": [
+     "hold",
+     "unload"
+    ]
+   },
+   "from_the_opening": {
+    "frames": 19,
+    "compared": 19,
+    "equal": 19,
+    "first_step": 9355,
+    "phases": [
+     "unload"
+    ]
+   }
+  },
+  "other_program": {
+   "state_was_made_with": {
+    "target_gpa": 0.15,
+    "mach": 0.04,
+    "hold_steps": 200
+   },
+   "resumed": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"other\", \"status\": \"OK\", \"schedule\": {\"reached_target\": false, \"steps_load\": 8800, \"steps_hold\": 0, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\": 1",
+    "receipt": {
+     "status": "OK",
+     "frames": 40,
+     "first_step": 8020,
+     "last_step": 8800,
+     "phases": [
+      "load"
+     ],
+     "reached_target": false,
+     "steps": [
+      8800,
+      0,
+      0
+     ],
+     "platen_mach": 0.01,
+     "target_gpa": 0.1,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": "press.state_step_8000.npz"
+    }
+   },
+   "old_target_or_mach_in_the_receipt": false
+  },
+  "other_code": {
+   "state_was_made_with_leads": [
+    0.235,
+    0.35
+   ],
+   "resumed": {
+    "exit_code": 0,
+    "last_line": "{\"name\": \"leads\", \"status\": \"OK\", \"schedule\": {\"reached_target\": false, \"steps_load\": 1660, \"steps_hold\": 0, \"steps_unload\": 0, \"slow_from_step\": 860, \"detached\": false, \"detach_step\": null, \"recontacts\": 0}, \"wall_s\": 3",
+    "receipt": {
+     "status": "OK",
+     "frames": 3,
+     "first_step": 1620,
+     "last_step": 1660,
+     "phases": [
+      "load"
+     ],
+     "reached_target": false,
+     "steps": [
+      1660,
+      0,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.0,
+      0.0
+     ],
+     "resumed_from": "press.state_step_1600.npz"
+    }
+   },
+   "arrays_in_the_state": [
+    "label",
+    "bed",
+    "rules",
+    "x",
+    "v",
+    "C",
+    "F",
+    "mx",
+    "colour",
+    "host",
+    "sums",
+    "schedule"
+   ],
+   "rules_in_the_state": "{\"contact\": \"simultaneous\", \"touch\": \"local_gap\", \"wall_touch\": \"local_gap\", \"colours\": [4, 16], \"dt\": 0.0022112765177414086, \"damping\": 0.0, \"max_sweeps\": 200, \"tol\": 1e-06, \"book_stops\": false}"
+  },
+  "stopped_run": {
+   "run": {
+    "exit_code": 3,
+    "last_line": "{\"name\": \"short\", \"status\": \"LIST_FULL: nodes, bodies, pairs needed (1563, 3490, 2726), room (1556, 3890, 3112)\", \"schedule\": {\"reached_target\": false, \"steps_load\": 3440, \"steps_hold\": 0, \"steps_unload\": 0, \"slow_from_s",
+    "receipt": {
+     "status": "LIST_FULL: nodes, bodies, pairs needed (1563, 3490, 2726), room (1556, 3890, 3112)",
+     "frames": 172,
+     "first_step": 20,
+     "last_step": 3440,
+     "phases": [
+      "load"
+     ],
+     "reached_target": false,
+     "steps": [
+      3440,
+      0,
+      0
+     ],
+     "platen_mach": 0.04,
+     "target_gpa": 0.15,
+     "leads": [
+      0.235,
+      0.35
+     ],
+     "resumed_from": null
+    }
+   },
+   "files": [
+    "short.bodies.npz",
+    "short.json"
+   ],
+   "list_use_first_and_last": [
+    0.813,
+    0.938
+   ]
+  },
+  "more_colours": {
+   "resumed": {
+    "exit_code": "EngineStop",
+    "last_line": "STATE_WITH_OTHER_RULES: {\"contact\": \"simultaneous\", \"touch\": \"local_gap\", \"wall_touch\": \"local_gap\", \"colours\": [4, 16], \"dt\": 0.0022112765177414086, \"damping\": 0.0, \"max_sweeps\": 200, \"tol\": 1e-06, \"",
+    "receipt": null
+   }
+  },
+  "killed_run": {
+   "last_line_before": "load step 1020 height 3.833 um lid 0.0000 floor 0.0000 GPa u",
+   "return_code": -15,
+   "files": []
+  },
+  "cut_state": {
+   "resumed": {
+    "exit_code": "BadZipFile",
+    "last_line": "File is not a zip file",
+    "receipt": null
+   }
+  },
+  "edited_code": {
+   "code_that_ran": "056db0755b08",
+   "code_in_the_receipt": "c0caffbdc6f5",
+   "file_afterwards": "c0caffbdc6f5"
+  }
+ }
+}

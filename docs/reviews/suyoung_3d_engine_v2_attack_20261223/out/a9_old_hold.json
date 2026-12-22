@@ -1,0 +1,64 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "bed": {
+  "lx_um": 3.0,
+  "ly_um": 3.0,
+  "lz_um": 4.5,
+  "d_am_um": 1.5,
+  "n_am_target": 4,
+  "seed": 102,
+  "cells_per_d_se": 4
+ },
+ "target_gpa": 0.15,
+ "mach": 0.04,
+ "results": {
+  "old": {
+   "p_lid_hold_end": 0.13023,
+   "bed_height_hold_end": 3.3929,
+   "bed_height_end": 3.8929,
+   "springback_pct": 14.736,
+   "steps_load": 2740,
+   "steps_hold": 165,
+   "steps_unload": 1143,
+   "detach_step": 730,
+   "detached": true,
+   "recontacts": 0,
+   "solid_fraction_undeformed": 0.39484,
+   "solid_fraction_registered_definition": 0.39405
+  },
+  "new": {
+   "p_lid_hold_end": 0.13004365275791083,
+   "bed_height_hold_end": 3.392723705172539,
+   "bed_height_end": 4.6283808666467685,
+   "springback_pct": 36.42080136352834,
+   "reached_target": true,
+   "steps_load": 2740,
+   "steps_hold": 165,
+   "steps_unload": 1883,
+   "slow_from_step": 940,
+   "detached": true,
+   "detach_step": 1470,
+   "recontacts": 0,
+   "damping_per_step": 0.0,
+   "largest_lid_pressure_difference_while_loading_gpa": 6.716839674542063e-06
+  },
+  "new_with_old_damping": {
+   "p_lid_hold_end": 0.13023293950574627,
+   "bed_height_hold_end": 3.3929000353813175,
+   "bed_height_end": 3.8928673845529596,
+   "springback_pct": 14.735693476317003,
+   "reached_target": true,
+   "steps_load": 2740,
+   "steps_hold": 165,
+   "steps_unload": 1143,
+   "slow_from_step": 940,
+   "detached": true,
+   "detach_step": 730,
+   "recontacts": 0,
+   "damping_per_step": 0.001405912692870947,
+   "largest_lid_pressure_difference_while_loading_gpa": 6.716839674542063e-06
+  }
+ }
+}

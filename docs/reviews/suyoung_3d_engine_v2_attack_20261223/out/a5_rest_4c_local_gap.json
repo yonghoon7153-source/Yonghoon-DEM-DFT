@@ -1,0 +1,75 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "wall": "local_gap",
+  "steps": 20000,
+  "target": 0.3,
+  "mach": 0.02,
+  "cells": 4,
+  "porosity": 0.2308,
+  "tag": ""
+ },
+ "end_of_loading": {
+  "p_lid": 0.3364027500100755,
+  "steps": 3820,
+  "porosity": 0.22918760974682062
+ },
+ "first": {
+  "steps": 1000.0,
+  "p_lid": 0.2064565241843753,
+  "p_floor": 0.2065072698482669,
+  "kinetic": 1.1432201795406548e-07,
+  "elastic": -0.007797057619602733,
+  "slip": 6.455749372088458e-05,
+  "remainder": 0.004849649010919571,
+  "ln_det_F": -0.0037925249167288385,
+  "se_inside_am": 0.002680198776030895,
+  "beyond_walls": 0.0006381425657216417,
+  "am_share": 0.6672838317471923,
+  "am_surface_points_off_cells": [
+   -0.0013119078661306717,
+   0.15985015215183385
+  ]
+ },
+ "middle": {
+  "steps": 11000.0,
+  "p_lid": 0.18033647200380026,
+  "p_floor": 0.18033657029879935,
+  "kinetic": 3.115537238657495e-10,
+  "elastic": -0.010761137699710209,
+  "slip": 9.35437276568588e-05,
+  "remainder": 0.006660026675858944,
+  "ln_det_F": -0.0032847456219768124,
+  "se_inside_am": 0.0028078272891752234,
+  "beyond_walls": 0.0006381425657216417,
+  "am_share": 0.6763136035160322,
+  "am_surface_points_off_cells": [
+   -0.0007067580838517663,
+   0.16073860036905696
+  ]
+ },
+ "last": {
+  "steps": 20000.0,
+  "p_lid": 0.17594900537933494,
+  "p_floor": 0.17594893427897648,
+  "kinetic": 8.549659179544105e-11,
+  "elastic": -0.011236071542693246,
+  "slip": 0.0001083442219448333,
+  "remainder": 0.006966162620984299,
+  "ln_det_F": -0.0031928702001404715,
+  "se_inside_am": 0.0028078272891752234,
+  "beyond_walls": 0.0006381425657216417,
+  "am_share": 0.6775331394041233,
+  "am_surface_points_off_cells": [
+   -0.0007252681876447111,
+   0.16134540968863353
+  ]
+ },
+ "stopped": null,
+ "surface_points_lost_in_last_frame": 0,
+ "lowest_p": 0.17594900537933494,
+ "unsolved": 47921,
+ "iterated": 22212259
+}

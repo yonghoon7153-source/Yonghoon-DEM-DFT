@@ -1,0 +1,45 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / ATTACK ON SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "engine_sha256": "056db0755b087f52e1ca51d16d19fb8aa290444e84d3aaaef9aa1a79f8280ffb",
+ "inputs": {
+  "mach": 0.01,
+  "target": 0.3,
+  "cells": 4,
+  "seeds": [
+   102
+  ],
+  "friction": [
+   0.0,
+   0.25
+  ]
+ },
+ "runs": [
+  {
+   "plate_friction": 0.0,
+   "seed": 102,
+   "pressure": 0.3004123238263233,
+   "bed_height_um": 1.684134739183448,
+   "porosity": 0.1882035629810921,
+   "am_share_upper_plate": 0.4910332496792723,
+   "am_share_lower_plate": 0.4533748584573705,
+   "steps": 9480,
+   "reached": true,
+   "n_am": 4,
+   "n_se": 10
+  },
+  {
+   "plate_friction": 0.25,
+   "seed": 102,
+   "pressure": 0.3011823399188414,
+   "bed_height_um": 2.6153143425777348,
+   "porosity": 0.4772427319840409,
+   "am_share_upper_plate": 0.996743303708399,
+   "am_share_lower_plate": 0.9723293091811935,
+   "steps": 4980,
+   "reached": true,
+   "n_am": 4,
+   "n_se": 10
+  }
+ ]
+}
