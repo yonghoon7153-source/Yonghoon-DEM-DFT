@@ -18963,29 +18963,29 @@
       "slot": "space_htcs_dopant_solubility_map",
       "applies_to": {
         "systems": [
-          "Li₆PS₅Cl (comp1_V0_k444 · 52 원자) 에 넣은 도펀트 (원소 · 산화수) 76 개 · 셀 122 개 (S6 규칙 목록 · MP 2026.09.28)"
+          "S · Cl 이 정렬된 Li₆PS₅Cl (comp1_V0_k444 · 52 원자) 에 넣은 도펀트 (원소 · 산화수) 76 줄 · 셀 122 개 (S6 규칙 목록 · MP 2026.09.28)"
         ],
         "tasks": [
           "dopant_solubility_ranking",
           "candidate_funnel"
         ],
         "methods": [
-          "UMA-s-1p1 omat 이완 · 600 K 어닐 (녹는 에너지 ⑧ · 등급만)",
-          "MP 계면 반응 (금속 석출 거름)",
-          "DFT 몇 개 (4 단 · 개정으로만)"
+          "UMA-s-1p1 omat 이완 · 600 K 어닐 (녹는 에너지 ⑧ · 0 K 열 · 등급만)",
+          "MP 계면 반응 (금속 몫 — 기록만 · 거르지 않는다)",
+          "DFT 몇 개 (4 단 · 3 단 전에 개정으로만)"
         ],
         "use_cases": [
           "screening"
         ]
       },
-      "title": "우주 HTCS 1호 (우주배터리 · HTCS 하위 가지 · 1저자 = 사용자) — 무엇이 Li₆PS₅Cl 격자에 들어가나 · 실험 대조로 잰 녹는 에너지 등급 · 결과 전 규칙",
-      "statement": "카드 db/properties/space_htcs_estimand_2026_12_22.json 가 내용이다 — 차례: 0 단 규칙 목록 (끝 · 화합물 731 → (원소 · 산화수) 76 → 셀 122) → 1 단 싼 거름 (MP · Li0.5NiO₂ 산물에서 M 이 금속으로 석출하면 후보에서 뺌) → 2 단 도구 시험 (실험이 아는 원소 12 · 뒤집힌 짝 ≤ 3/24 · 산화수가 같은 짝 여섯과 원자번호가 라벨과 반대인 짝 셋이 모두 제 순서 · 우연히 통과 0.009 · 0 K 와 823 K 이상 섞임 두 열 모두) → 3 단 지도 (98 셀 · 녹는 쪽 / 애매 / 안 녹는 쪽 / 미판정 등급만 · eV 값 비인용) → 후보 ≤ 5 (전체 1등 없음) → 4 단 DFT 몇 개는 3 단 결과 전 개정 + 사용자 비준. 2 단이 떨어지면 지도 없이 닫는다. 상한 UMA 90 GPU-h (2 단 30 · 3 단 60) · 실행은 이 결정이 active 이고 card_sha256 이 같을 때만.",
-      "rationale": "사용자 2026-12-16 's6을 먼저해보고 … 이걸로 가볼까' (MP 규칙 목록 → 싼 거름 → UMA → DFT 몇 개) → S6 닫힘 (12-22) → 12-22 'HTCS 카드 초안 시작'. 지금까지 축 ① · ③ 은 도핑 조성을 상 섞임으로 넣어 계산해 도펀트가 격자에 들어가는지를 안 봤고, 봉인된 91 설계 값의 96 % · 94 % 는 조성 꼴이 정했다 (재분석) — 그래서 첫 거름을 녹는 에너지로 두고 실험 라벨에 먼저 댄다. 10-14 데모가 정의되지 않은 이유 (구성과 다른 호스트 · 배치 훑기 미확인) 는 카드 §3 · G1 로 받았다.",
+      "title": "우주 HTCS 1호 (우주배터리 · HTCS 하위 가지 · 1저자 = 사용자) — 규칙으로 뽑은 도펀트가 '논문에서 단상으로 보고된 도펀트' 쪽인가 · 실험 보고로 먼저 시험한 녹는 에너지 등급 · 결과 전 규칙",
+      "statement": "카드 db/properties/space_htcs_estimand_2026_12_22.json (개정 2) 가 내용이다 — 차례: 0 단 규칙 목록 (끝 · 화합물 731 → (원소 · 산화수) 76 → 셀 122) → 1 단 MP 계면 반응은 기록만 → 2 단 도구 시험 (실험 보고가 있는 원소 10 · 뒤집힌 짝 ≤ 3/25 · 산화수가 같은 짝 3 개와 원자번호가 라벨과 반대인 짝 1 개가 모두 제 순서 · 두 묶음 평균과 묶음마다 · 우연히 넘을 확률 0.020 (원소가 따로 움직인다고 볼 때) · 단순한 규칙 둘도 넘으므로 떨어지면 멈추는 문으로만) → 3 단 지도 (104 셀 · 후보가 될 수 있는 27 줄 43 셀 먼저 · 녹는 쪽 / 애매 / 안 녹는 쪽 / 보류 / 미판정 등급만 · 이름의 뜻은 '논문에서 단상으로 보고된 도펀트들 쪽' 까지이고 격자에 들어간다는 판정이 아니다 (카드 §1a 갈래 발동) · 0 K 열로 · 섞임은 표지 · eV 값 비인용) → 후보 (산화수 묶음마다 · 전체 1등 없음) → 4 단 DFT 몇 개는 3 단을 시작하기 전 개정 + 사용자 비준. G1 · G4 · G5 · G6 에 걸리면 멈추고 닫는다. 라벨 논문 다섯은 읽었고 (12-22) 라벨 표를 다시 냈다 · 2 단은 재확인 (GX) 처분 뒤에만. 상한 UMA 90 GPU-h (2 단 30 · 3 단 60) 는 전체 어림보다 작아 속도 시험 뒤 에너지를 보기 전에 사용자가 한 번만 다시 정한다. 실행은 이 결정이 active 이고 card_sha256 이 같을 때만.",
+      "rationale": "사용자 2026-12-16 's6을 먼저해보고 … 이걸로 가볼까' → S6 닫힘 (12-22) → 12-22 'HTCS 카드 초안 시작' → 반박 GW (Codex · agy 두 곳 다 NO-GO) → 12-22 '모두 권고대로 진행' (엇갈린 여덟 칸 · 일치한 처분 · 대조표 kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md) → 라벨 논문 다섯을 읽고 개정 2 (12-22). 지금까지 축 ① · ③ 은 도핑 조성을 상 섞임으로 넣어 계산해 도펀트가 격자에 들어가는지를 안 봤고, 봉인된 91 줄을 조성 꼴로 묶으면 값의 분산 96.3 % · 94.3 % (자유도 보정 92.8 % · 88.8 %) 가 꼴 사이에 있다 — 그래서 첫 거름을 녹는 에너지로 두고 실험 라벨에 먼저 댄다. 10-14 데모가 정의되지 않은 이유 (구성과 다른 호스트 · 배치 훑기 미확인) 는 카드 §3 · G1 로 받았다.",
       "decision_state": "proposed",
       "results_seen": false,
-      "results_seen_note": "녹는 에너지 ⑧ 0 건 (UMA 이완 0 · MP 새 조회 0). 본 것은 카드 results_seen_note 의 여섯 (후보 목록 · 봉인 91 설계 재분석 · 실험 라벨 · 10-14 데모 · muy2025 DFT · 호스트 기하) · 결과 전 예상은 카드 '솔직한_예상'",
+      "results_seen_note": "녹는 에너지 ⑧ 0 건 (UMA 이완 0 · MP 새 조회 0). 본 것은 카드 results_seen_note 의 여덟 (후보 목록 · 봉인 91 설계 재분석 · 실험 라벨 · 10-14 데모 · muy2025 DFT · 호스트 기하 · 반박 GW 와 우리 재현 · 라벨 논문 다섯과 볼밀 논문 둘) · 결과 전 예상은 카드 '솔직한_예상'",
       "card": "db/properties/space_htcs_estimand_2026_12_22.json",
-      "card_sha256": "74ce9d7a2443f55247d416d7f4743bf6baf9266350228f6a5d2264e11494592e",
+      "card_sha256": "fe0faf67e13803c6221f93cd25e0d5c512868aa2386e932a3e0b068f5f14214d",
       "evidence": [
         "db/properties/space_htcs_designs.json",
         "db/properties/dopant_pool_audit.json",
@@ -18995,12 +18995,30 @@
         "db/properties/cascade_axes_bundle3c_closed_2026_12_01.json",
         "kb/concepts/htcs.md",
         "kb/projects/space_battery_track_2026_11_29.md",
-        "tools/space/htcs_designs.py"
+        "tools/space/htcs_designs.py",
+        "kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md",
+        "kb/reviews/claude_GW_repro_2026_12_22/README.md",
+        "litdb/papers/adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite.md",
+        "litdb/papers/choi2022_cl_al_codoping_li6ps5cl_argyrodite.md",
+        "litdb/papers/choi2025_silver_exsolution_argyrodite_anode_free.md",
+        "litdb/papers/jang2023_zno_cosubstitution_argyrodite.md",
+        "litdb/papers/jung2026_sio2_cosubstitution_mechanical_argyrodite.md",
+        "litdb/papers/li2024_inf3_argyrodite_ultrathin_film.md",
+        "litdb/papers/liyaru_gaf3_codoping_argyrodite.md",
+        "litdb/papers/ma2024_sb_doping_lpsc_conductivity.md",
+        "litdb/papers/muy2025_li7ps6_dopant_engineering_conductivity.md",
+        "litdb/papers/shanbhag2026_zn_incorporation_li6ps5x_argyrodite.md",
+        "litdb/papers/taklu2021_cucl_dualdoping_air_stability_argyrodite.md",
+        "litdb/papers/wang2025_electronic_localization_yo_argyrodite.md",
+        "litdb/papers/wu2026_ta_argyrodite_selfpassivating.md",
+        "litdb/papers/xu2026_ndo_codoping_argyrodite.md",
+        "litdb/papers/yang2025_lao_dualdoping_argyrodite_lacl3.md",
+        "litdb/papers/zhang2020_al_substitution_li6ps5br_argyrodite.md"
       ],
       "reopen_criteria": [
         "판독 도구나 러너의 결함 — 고친 도구로 카드 전체를 다시 재현한 뒤",
-        "4 단 DFT 가 대조 셋 (Ag · Si 가 Y 보다 낮다) 의 순서를 뒤집을 때",
-        "대조 원소 · 문턱 · 동률 폭 · 어닐 온도 · 모델을 바꿔 보는 것은 재개 사유가 아니다 — 새 카드"
+        "4 단 DFT 가 대조의 순서 (Ag · Al · Si 가 Y 보다 낮다) 를 뒤집을 때",
+        "대조 원소 · 문턱 · 동률 폭 · 어닐 온도 · 모델을 바꿔 보는 것 · 상한을 넘겨 더 돌리는 것은 재개 사유가 아니다 — 새 카드"
       ],
       "track": {
         "name": "우주배터리 · HTCS 하위 가지 (우주 HTCS 1호)",
@@ -19021,6 +19039,18 @@
           "state": "proposed",
           "by": "claude",
           "note": "초안 · 에너지 계산 0 건 · 사용자 결정 여덟 칸 (카드 §10) · 반박 (Codex · agy) 전 · 비준 대기 · 비준 전에 돌리는 것 없음"
+        },
+        {
+          "at": "2026-12-22",
+          "state": "proposed",
+          "by": "claude",
+          "note": "개정 1 — 반박 GW 처분 30 줄과 사용자 답 여덟 ('모두 권고대로 진행') 반영 · 라벨 표 다시 (Zn · In 미정 · Al 녹음 · W 뺌) · 에너지 계산 0 건 · 라벨 논문 읽기 → 재확인 GX → 사용자 결정 칸 (카드 §10) → 비준 대기"
+        },
+        {
+          "at": "2026-12-22",
+          "state": "proposed",
+          "by": "claude",
+          "note": "개정 2 — 라벨 논문 다섯을 읽고 라벨 표를 규칙대로 다시 냄 (Ca 녹음 · Ga 미정 · Al 확인 · 5 대 5) · 미리 정한 갈래 발동 (질문을 '논문 조건에서 단상으로 보고됐는가' 로 좁힘) · 규칙과 문턱은 그대로 · 에너지 계산 0 건 · 재확인 GX → 사용자 결정 칸 (카드 §10) → 비준 대기"
         }
       ],
       "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다."

@@ -3,7 +3,8 @@
 요청서 `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` · 대상 `cd0a03148`.
 회신: Codex `kb/reviews/codex_GW_reply_space_htcs_card_2026_12_22.md` · agy (⚑보조) `kb/reviews/agy_GW_reply_space_htcs_card_2026_12_22.md`.
 처분: `kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md`.
-리뷰어 코드를 가져오지 않고 우리 카드 · 우리 도구로 따로 짰다. 에너지 계산 0 건 (산술 · 기하 · 가상 입력만). **카드는 안 고쳤다.**
+리뷰어 코드를 가져오지 않고 우리 카드 · 우리 도구로 따로 짰다. 에너지 계산 0 건 (산술 · 기하 · 가상 입력만). 재현할 때는 카드를 안 고쳤다.
+⚠ **이 스크립트들은 개정 전 카드 · 도구 (커밋 `cd0a03148`) 를 읽는다.** 12-22 개정 1 뒤의 저장소에서는 같은 출력이 안 나온다 — 다시 돌리려면 그 커밋의 worktree 에서 돌린다. 같은 이름 `.txt` 가 그때 출력이다.
 
 `python3 kb/reviews/claude_GW_repro_2026_12_22/<이름>.py` → 같은 이름 `.txt` (한꺼번에 돌려 1 분 안).
 Codex 몫 `logic` · `geom` · `check` · `labels` — agy 몫 `entropy` · `confound` · `cell` · `lp` · `near` · `grades` · `stage1` · `check2` · `trivial` (이것만 pymatgen-core 가 있는 파이썬으로).

@@ -335,7 +335,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -378,7 +378,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -765,7 +765,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -798,7 +798,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -1917,7 +1917,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -2443,7 +2443,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 1,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -2635,7 +2635,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -2675,7 +2675,9 @@
     "TeO2"
    ],
    "in_91": [],
-   "flags": [],
+   "flags": [
+    "환원 쉬움"
+   ],
    "order_group": 2,
    "shortlist_ok": true,
    "cells": [
@@ -2800,7 +2802,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -2841,7 +2843,8 @@
     "V2O5"
    ],
    "flags": [
-    "+U 원소"
+    "+U 원소",
+    "환원 쉬움"
    ],
    "order_group": 1,
    "shortlist_ok": true,
@@ -3004,7 +3007,7 @@
     "4f 산화수 여럿"
    ],
    "order_group": 2,
-   "shortlist_ok": true,
+   "shortlist_ok": false,
    "cells": [
     {
      "site": "Li",
@@ -3133,7 +3136,7 @@
   "91_에_있던_것": 37,
   "91_에_없던_것": 39,
   "셀": 122,
-  "후보_자격": 48,
+  "후보_자격": 39,
   "산화수별": {
    "1": 6,
    "2": 15,

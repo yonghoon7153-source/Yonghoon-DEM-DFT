@@ -31,7 +31,7 @@
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 DOC=$REPO/kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md
-BR=claude/evac-2026-12-16
+BR=claude/friendly-meitner-lldvar
 M=db/inputs/li2s_cathode_doping_stage0_2026_12_08
 CARD=db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json
 SHELLM=db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia/mp/manifest_shell.json

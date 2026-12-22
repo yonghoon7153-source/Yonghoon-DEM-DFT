@@ -1,0 +1,914 @@
+{
+ "slug": "ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Multiscale computational insights for hydrogel electrolytes in AZMBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.0,
+    557.1,
+    292.9
+   ],
+   "w": 2120,
+   "h": 1067,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.14,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Radar plot about the key performance metrics of liquid electrolytes, hydrogel electrolytes, and solid-state electrolytes for AZMBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    314.1,
+    547.9,
+    591.7
+   ],
+   "w": 2081,
+   "h": 1158,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.812,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 The basic properties of hydrogel electrolytes for AZMBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.5,
+    300.4,
+    293.9
+   ],
+   "w": 1050,
+   "h": 1069,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.512,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Comparison of Young’s modulus of different materials.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.3,
+    537.2,
+    266.5
+   ],
+   "w": 2037,
+   "h": 956,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.663,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Stretchability and adhesion testing diagram of hydrogel electrolytes. (a) The initial loading state of stretchability testing. (b) The final loading state of stretchability testing and calculation formula. (c) Schematic illustration of the stress-strain curve. (d) The final state of vertical interface loading testing. (e) The final state of parallel interface loading testing. (f) Schematic illustration of the adhesion strength curves.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    36.9,
+    563.2,
+    337.8
+   ],
+   "w": 2145,
+   "h": 1255,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.845,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 The anode/cathode-side basic challenges of hydrogel electrolytes for AZMBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.3,
+    300.4,
+    305.3
+   ],
+   "w": 1050,
+   "h": 1118,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.501,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 12,
+   "file": "fig_7.png",
+   "caption": "FIGURE 7 The theoretical calculations and simulations to explain the improvement in ionic conductivity. (a) The LUMO and HOMO energy levels of H2O, SA, and AM. Reproduced with permission [112]. Copyright 2024, Elsevier. (b) The ESP distribution of SA and PAM. (c) The adsorption model of water, SA, and gelatin with Zn2+. Reproduced with permission [171]. Copyright 2023, John Wiley and Sons. (d) The interaction between SO42−and Pro, Hyp, Gly and Hyp/Gly. (e) The migration energy barrier of Zn2+ between the two bridged SO42−molecules. (f) The illustration of Zn2+ migration pathway. Reproduced with permission [170]. Copyright 2024, John Wiley and Sons. (g) The binding energy of water, SA, and gelatin with Zn2+. (h) The MSD of Gel/acetate and Gel/SA-acetate. (i) The simulated migration process in the Gel/SA-acetate. Reproduced with permission [171]. Copyright 2023, John Wiley and Sons. (j) The RDF of Zn2+ with different types of oxygen atoms. Reproduced with permission [184]. Copyright 2023, John Wiley and Sons. (k) Ionic conductivity of PM-HE, PEGDA-HE, and MBAA-HE. (l) The migration rate of Zn2+ in different HEs. Simulation Zn2+ mobility status in 100 ns with a step size of 2 fs (m) In PM-HE. (n) In MGAA-HE. Reproduced with permission [173]. Copyright 2024, John Wiley and Sons. (o) Impedance spectroscopy of PAM, PAM/LA, and PAM/LA/PSBMA. Reproduced with permission [174]. Copyright 2024, American Chemical Society. (p) Distribution situation in two ratios of ZnCl2/LiCl. (q) The number of hydrogen bonds in different ZnCl2/LiCl HEs. (r) Ionic conductivity at different temperatures and ratios of ZnCl2/LiCl [175]. Copyright 2023, The Authors.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.1,
+    563.2,
+    681.1
+   ],
+   "w": 2145,
+   "h": 2684,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.748,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 15,
+   "file": "fig_8.png",
+   "caption": "FIGURE 8 The theoretical calculations and simulations to interpret the enhancement in stretchability and adhesion of HEs. (a) The first-principal calculations of the interaction energies between PVA, CMC, Zn(CF3SO3)2, EG, and H2O. (b) The tensile stress of PVA and PVA-CMC [177]. Copyright 2022, The Authors. (c) The adsorption energies of gelation, acetate, SA, and water on the Zn(002) surface by DFT calculations. The adsorption models and charge density difference of (d) SA and (e) acetate. Reproduced with permission [171]. Copyright 2023, John Wiley and Sons. (f) The adsorption energies of H2O and SBMA on the Zn foil. Reproduced with permission [179]. Copyright 2023, Royal Society of Chemistry. (g) The test diagram of a peeling force for PH. Reproduced with permission [180]. Copyright 2024, John Wiley and Sons. (h) The test schematic of adhesion strength for PAA and PAD. Reproduced with permission [181]. Copyright 2024, Elsevier. (i) The simulation of elastic modulus for PH-HE, PM-HE-PEGDA, and PM-HE-MBAA. Reproduced with permission [173]. Copyright 2024, John Wiley and Sons. MD simulation models (j) without Al-Hbimcp and (k) with Al-Hbimcp. (l) The experimental results of the adhesion strength for different HEs. Reproduced with permission [176]. Copyright 2024, John Wiley and Sons. (m) The number of hydrogen bonds between H2O and polymer in the PAM, PAM/LA, and PAM/LA/PSBMA by MD simulations. Reproduced with permission [174]. Copyright 2024, American Chemical Society. (n) The model building of MD simulations for hydroxyl hydrogen bonds. (o) The gO−H−O(r) hydroxyl groups in the PVA after adding different proportions of DMSO obtained by MD simulations. (p) The number of hydroxyl hydrogen bonds for different ratios of DMSO [182]. Copyright 2023, The Authors.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    36.9,
+    563.2,
+    597.4
+   ],
+   "w": 2145,
+   "h": 2337,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.657,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 17,
+   "file": "fig_9.png",
+   "caption": "FIGURE 9 The theoretical calculations and simulations to illustrate the enhancement in water retention, frost resistance, and self-healing properties of HEs. (a) The ab initio calculations of interactions for GG−H2O−glycerol, GG−H2O, and GG−glycerol. (b) The structure and bond length of GG−H2O−glycerol, GG−H2O, and GG−glycerol. (c) The self-healing capabilities of the guar-gum(GG)/glycerol/ZnSO4. Reproduced with permission [183]. Copyright 2022, American Chemical Society. (d) The model of the PVA/DMSO/Agar hydrogel system. (e) The binding energies of H2O, DMSO, PVA, and Agar with H2O. (f) The frost resistance of the PVA hydrogel electrolyte with the addition of DMSO/Agar. Reproduced with permission [184]. Copyright 2022, John Wiley and Sons. The models of MD simulations for (g) Zn(BF4)2/PAM/H2O and (h) ZnSO4-PAM-H2O. (i) The average number of H2O-H2O hydrogen bonds. (j) The binding energies of Zn(BF4)2-PAM-H2O and ZnSO4-PAM-H2O by DFT calculations. (k) The freezing point of electrolytes in different Zn(BF4)2 ratios. Reproduced with permission [185]. Copyright 2023, John Wiley and Sons. (l) The anti-freezing property in different ZnCl2/LiCl ratios [175]. Copyright 2023, The Authors. (m) The average number of H2O-H2O hydrogen bonds of HEs for various components ratios. Reproduced with permission [176]. Copyright 2024, John Wiley and Sons. (n) The hydrogen bond numbers of ZnCl2-αDG and pure ZnCl2 by MD simulation. Reproduced with permission [186]. Copyright 2024, John Wiley and Sons.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.4,
+    563.2,
+    543.5
+   ],
+   "w": 2145,
+   "h": 2110,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.683,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 20,
+   "file": "fig_10.png",
+   "caption": "FIGURE 10 The theoretical calculations and simulations to explain the Zn2+ solvated structure. (a) MD simulations for AF/SH-hydrogel electrolyte. (b) MSD of water molecules in different electrolytes. (c) RDF curves and corresponding CN number of AF/SH-Hydrogel. (d) The binding energies of different solvent structures. Reproduced with permission [147]. Copyright 2024, Elsevier. (e) The free energy change from [Zn(H2O)6]2+ to [Zn(H2O)5(OSO3R)]+. (f) ESP distribution of H2O, (OSO3R)−, pristine [Zn(H2O)6]2+, and(OSO3R)−-regulated [Zn(H2O)5(OSO3R)]+ solvated structures. (g) Atomic charge of [Zn(H2O)6]2+ and [Zn(H2O)5(OSO3R)]+. (h) The O−H bond order of H2O, [Zn(H2O)6]2+, and [Zn(H2O)5(OSO3R)]+. (i) LUMO energy levels of [Zn(H2O)6]2+ and [Zn(H2O)5(OSO3R)]+. Reproduced with permission [145]. Copyright 2023, John Wiley and Sons.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.6,
+    563.2,
+    689.3
+   ],
+   "w": 2145,
+   "h": 2717,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.746,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 21,
+   "file": "fig_11.png",
+   "caption": "FIGURE 11 The theoretical calculations and simulations to explain the desolvation and diffusion of Zn2+. (a) Schematic illustration of the desolvation mechanism of CMC/SA-Zn2+ hydrogel electrolyte and liquid electrolyte. (b) Binding energies of Zn2+−H2O, Zn2+−SA, Zn2+−CMC, and Zn2+−CMC/SA. (c) Desolvation energies of CMC−[Zn(H2O)5]2+, SA−[Zn(H2O)5]2+ and [Zn(H2O)6]2+. Reproduced with permission [197]. Copyright 2024, Elsevier. (d) Adsorption energies of H2O, Zn2+ and Zr4+ on Zn(002) plane. (e) The migration energy of Zr4+on Zn crystal plane. (f) The CA curves for SFPAM-Zr and liquid electrolyte. Reproduced with permission [198]. Copyright 2023, Royal Society of Chemistry. (g) The electron density distribution at the interface of Zn(002) plane. (h) The diffusion pathway of Zn2+ (Blue spheres) at the interface of Zn(002) plane. (i) Binding energies between hydrogels and various Zn crystal planes. (j) Energy barriers of Zn2+ diffusion at three interfaces. Reproduced with permission [180]. Copyright 2024, John Wiley and Sons.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.1,
+    563.2,
+    440.1
+   ],
+   "w": 2145,
+   "h": 1680,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.74,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 23,
+   "file": "fig_12.png",
+   "caption": "FIGURE 12 The theoretical calculations and simulations about Zn nucleation and growth process. (a) Binding energies of H2O, SA, acetate, and Gel on the Zn(002) plane. (b) Charge density difference of Zn slab with the adsorbed SA. (c) Side view of ELF for Zn slab with SA. Reproduced with permission [171]. Copyright 2023, John Wiley and Sons. (d) Charge displacement curves of Zn-AMPS system. (e) The IGMH analysis of the interactions of the Zn-AMPS system of PMPG-25 GPE and Zn-PAM system of PMG GPE. Reproduced with permission [200]. Copyright 2023, Elsevier. (f) ESP distribution of H2O and DMF. (g) Energy levels of H2O and DMF. (h) Binding energies of Zn2+−water, Zn2+−DMF, and Zn2+−PAM. (i) Adsorption energies of H2O, PAM and DMF on the Zn(002) plane. Reproduced with permission [201]. Copyright 2024, John Wiley and Sons. Simulations of the distribution of electric field for (j) liquid electrolyte and (k) PSX electrolytes. Zn2+ concentration gradient for (l) liquid electrolyte and (m) PSX electrolytes. Surface SEM images of Zn electrodes after plating/stripping for 50 cycles with (n) liquid electrolyte and (o) PSX electrolytes. Reproduced with permission [57]. Copyright 2022, Elsevier. MD simulation models of Zn anodes with (p) C-PVA/PAN and (q) P-PVA/PAN electrolytes. (r) The distribution of the deposited Zn atoms along height in different electrolytes at the final sate. (s) Comparison of the deposition height and surface roughness of the Zn foil in different electrolytes at the final sate. Reproduced with permission [202]. Copyright 2024, Royal Society of Chemistry.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.4,
+    37.3,
+    563.2,
+    497.5
+   ],
+   "w": 2146,
+   "h": 1918,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.606,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 25,
+   "file": "fig_13.png",
+   "caption": "FIGURE 13 The theoretical calculations and simulations to illustrate the side reactions on the Zn anode. (a) Adsorption model of H2O on the Zn(002) plane. (b) Adsorption energies of SA, H2O and AM on the Zn(002) plane. Charge density difference after absorption of (c) H2O, (e) SA and (g) AM. Side view of Zn plate after absorption of (d) H2O, (f) SA and (h) AM. Reproduced with permission [112]. Copyright 2024, Elsevier. (i) Molecular orbital energies of H2O, SA and CMC molecules. (j) ΔGH of HER on Zn-CMC/SA, Zn-CMC, Zn-SA and bare Zn. Reproduced with permission [197]. Copyright 2024, Elsevier. Simulations of H+ concentration distribution in (k) liquid and (l) PSX gel electrolytes after cycling for 10 s. In situ optical observation images of the Zn deposition in (m,n) liquid and (o,p) PSX gel electrolytes. Reproduced with permission [57]. Copyright 2022, Elsevier.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    36.9,
+    563.2,
+    480.2
+   ],
+   "w": 2145,
+   "h": 1848,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.481,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 26,
+   "file": "fig_14.png",
+   "caption": "FIGURE 14 The theoretical calculations and simulations about intercalation-type cathodes. Schematic diagram of (a) cross-effect based on the ZSO electrolyte and (b) cross-talk inhibition based on the R-ZSO electrolyte. (c) Images of H3O+ and VO2(OH)2−migration in the R-ZSO electrolyte. (d) H3O+ and (e) VO2(OH)2−diffusion in ZSO and R-ZSO electrolytes. Reproduced with permission [155]. Copyright 2024, John Wiley and Sons. (f) The ESP distribution and (g) energy levels of PANI cathode in different electrolytes. Reproduced with permission [205]. Copyright 2023, John Wiley and Sons.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    36.9,
+    563.2,
+    526.7
+   ],
+   "w": 2145,
+   "h": 2042,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.661,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 27,
+   "file": "fig_15.png",
+   "caption": "FIGURE 15 The theoretical calculations and simulations about conversion-type cathodes. (a) Schematic diagram of working process and ions transport with CCH electrolytes. (b) SEM images after cycles with EDS mapping in DICH and CCH. (c) Process of iodine ion diffusion in CCH and (d) corresponding energy barriers. Reproduced with permission [194]. Copyright 2024, John Wiley and Sons. (e) Schematic of the Zn−I2 battery with PAH and PCH. (f) Catalytic effect of PCH on the cathode side. (g) ESP distribution of PCH. (h) Adsorption structures and the electron density difference maps of I3−, I5−and I−. (i) Calculated binding energies between polyiodides and PCH. (j) Calculated adsorption energies. (k) Gibbs energy diagrams of the conversion of iodine species. Reproduced with permission [207]. Copyright 2023, John Wiley and Sons.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.6,
+    563.2,
+    364.2
+   ],
+   "w": 2145,
+   "h": 1362,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.694,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 29,
+   "file": "fig_16.png",
+   "caption": "FIGURE 16 Future research prospects of multiscale computational insights for HEs in AZMBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    37.0,
+    557.1,
+    310.9
+   ],
+   "w": 2120,
+   "h": 1142,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "blank": 0.232,
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 도구 크롭에 캡션이 빠져 있어 그림 + 캡션을 한 장으로 다시 자름"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "eq_p5_nernst_einstein_conductivity",
+   "page": 5,
+   "file": "eq_p5_nernst_einstein_conductivity.png",
+   "caption": "PDF p.5: 번호 없는 식 — 네른스트–아인슈타인 σ = F²/(RT) Σ nᵢDᵢzᵢ² · 기호 뜻 · MSD = 6Dt + C",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    213.5,
+    301,
+    316.5
+   ],
+   "w": 1047,
+   "h": 430,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 번호 없는 식 손 크롭"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "eq_p6_elastic_modulus_energy_volume",
+   "page": 6,
+   "file": "eq_p6_elastic_modulus_energy_volume.png",
+   "caption": "PDF p.6: 번호 없는 식 — E = (V ∂²U/∂V²) at V₀ · 원문은 'elastic modulus' (이 꼴은 부피 탄성률)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    543.5,
+    562,
+    681.5
+   ],
+   "w": 1051,
+   "h": 576,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 번호 없는 식 손 크롭"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p5_transference_from_md_and_adsorption",
+   "page": 5,
+   "file": "txt_p5_transference_from_md_and_adsorption.png",
+   "caption": "PDF p.5: 수송수를 MD 의 이동 속도 · MSD 와 DFT 흡착 에너지로 짚는다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    209,
+    562,
+    326
+   ],
+   "w": 1051,
+   "h": 489,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p5_homo_lumo_window_limits",
+   "page": 5,
+   "file": "txt_p5_homo_lumo_window_limits.png",
+   "caption": "PDF p.5: HOMO–LUMO 간격 = 전위 창 정의 · 물 −10.23 · 3.15 eV · 간격 13.38 eV · 지침력이 제한적이라는 단서",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    545,
+    562,
+    727.5
+   ],
+   "w": 1051,
+   "h": 762,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p10_polyiodide_repulsion_esp_binding_method",
+   "page": 10,
+   "file": "txt_p10_polyiodide_repulsion_esp_binding_method.png",
+   "caption": "PDF p.10: 술폰산기의 폴리요오드 정전 반발 · ESP · 전하 이동 · 결합 에너지로 본다 · MD 로 산화환원 장벽을 낸다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    476.5,
+    562,
+    717
+   ],
+   "w": 1051,
+   "h": 1003,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p11_sa_pam_water_zn_binding",
+   "page": 11,
+   "file": "txt_p11_sa_pam_water_zn_binding.png",
+   "caption": "PDF p.11: SA −27.48 · PAM −10.34 · H₂O −4.53 eV (Zn²⁺ 상호작용) · HOMO · 간격",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    692,
+    301,
+    739
+   ],
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      50,
+      692,
+      301,
+      739
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      310,
+      39,
+      562,
+      211
+     ]
+    }
+   ],
+   "w": 1051,
+   "h": 915,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p11_msd_rdf_cn_carboxylate",
+   "page": 11,
+   "file": "txt_p11_msd_rdf_cn_carboxylate.png",
+   "caption": "PDF p.11: 겔에 SA-아세테이트를 넣으면 물 CN 감소 · –COO⁻ CN 증가 → 탈용매화 장벽 감소라는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    498,
+    562,
+    716
+   ],
+   "w": 1051,
+   "h": 909,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p13_six_conclusions_conductivity",
+   "page": 13,
+   "file": "txt_p13_six_conclusions_conductivity.png",
+   "caption": "PDF p.13: 계산값 → 전도도 여섯 결론 (결합이 셀수록 빠르다 등)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    244.5,
+    562,
+    497.5
+   ],
+   "w": 1051,
+   "h": 1055,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p14_adsorption_zn002_gelatin_order",
+   "page": 14,
+   "file": "txt_p14_adsorption_zn002_gelatin_order.png",
+   "caption": "PDF p.14: Zn(002) 흡착 −6.35 · −3.63 · −3.23 · −0.244 eV 를 젤라틴 · 아세테이트 · SA · 물 순으로 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    50,
+    562,
+    199.5
+   ],
+   "w": 1051,
+   "h": 624,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p14_pdmaps_weak_binding_energies",
+   "page": 14,
+   "file": "txt_p14_pdmaps_weak_binding_energies.png",
+   "caption": "PDF p.14: PDMAPS 짝의 결합 −0.112 · −0.073 · Zn²⁺–H₂O −0.032 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    577.5,
+    562,
+    727
+   ],
+   "w": 1051,
+   "h": 624,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p19_binding_zn_h2o_pam_so4",
+   "page": 19,
+   "file": "txt_p19_binding_zn_h2o_pam_so4.png",
+   "caption": "PDF p.19: 물 D (단위 cm⁻² s⁻¹) · Zn–O(고분자) 4.0 Å · 결합 −2.4 · −4.3 · −0.8 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    256.5,
+    301,
+    429
+   ],
+   "w": 1047,
+   "h": 720,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p19_exchange_free_energy_oso3r",
+   "page": 19,
+   "file": "txt_p19_exchange_free_energy_oso3r.png",
+   "caption": "PDF p.19: [Zn(H₂O)₅(OSO₃R)]⁺ −517.80 kcal/mol · [Zn(H₂O)₆]²⁺ 보다 4.33 낮음 · ESP",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    440,
+    301,
+    669.5
+   ],
+   "w": 1047,
+   "h": 957,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p21_desolvation_energy_sign_claim",
+   "page": 21,
+   "file": "txt_p21_desolvation_energy_sign_claim.png",
+   "caption": "PDF p.21: 탈용매화 −24.58 · −21.33 · −18.64 eV · '더 음수 = 물을 잘 뗀다'",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    463,
+    301,
+    589
+   ],
+   "w": 1047,
+   "h": 526,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p21_diffusion_barrier_zn002_facets",
+   "page": 21,
+   "file": "txt_p21_diffusion_barrier_zn002_facets.png",
+   "caption": "PDF p.21: Zn²⁺ 확산 장벽 Zn(002) 0.26 · (101) 0.34 · (100) 0.44 eV (고분자 계면)",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    669.5,
+    562,
+    738.5
+   ],
+   "parts": [
+    {
+     "page": 21,
+     "bbox": [
+      310,
+      669.5,
+      562,
+      738.5
+     ]
+    },
+    {
+     "page": 22,
+     "bbox": [
+      50,
+      36.5,
+      301,
+      142.5
+     ]
+    }
+   ],
+   "w": 1051,
+   "h": 731,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p22_adsorption_zn002_sa_order",
+   "page": 22,
+   "file": "txt_p22_adsorption_zn002_sa_order.png",
+   "caption": "PDF p.22: 같은 원 논문 [171] 인데 SA −6.35 · 아세테이트 −3.63 · Gel −3.23 eV 로 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    520.5,
+    301,
+    658.5
+   ],
+   "w": 1047,
+   "h": 576,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p22_dmf_pam_binding_kjmol",
+   "page": 22,
+   "file": "txt_p22_dmf_pam_binding_kjmol.png",
+   "caption": "PDF p.22: DMF −47.41 · PAM −51.31 · H₂O −29.72 kJ/mol (Zn²⁺) · Zn(002) 흡착 −1.48 · −1.64 · −0.29 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    474.5,
+    562,
+    646.5
+   ],
+   "w": 1051,
+   "h": 717,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p25_vanadate_hydronium_md_diffusion",
+   "page": 25,
+   "file": "txt_p25_vanadate_hydronium_md_diffusion.png",
+   "caption": "PDF p.25: MD 확산 계수 H₃O⁺ 4.82×10⁻¹⁰ · VO₂(OH)₂⁻ 4.83×10⁻⁹ → 1.15×10⁻⁹ m²/s",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    692,
+    301,
+    739
+   ],
+   "parts": [
+    {
+     "page": 25,
+     "bbox": [
+      50,
+      692,
+      301,
+      739
+     ]
+    },
+    {
+     "page": 25,
+     "bbox": [
+      310,
+      497.5,
+      562,
+      624
+     ]
+    }
+   ],
+   "w": 1051,
+   "h": 725,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p27_iodide_diffusion_barrier_sulfonate_gel",
+   "page": 27,
+   "file": "txt_p27_iodide_diffusion_barrier_sulfonate_gel.png",
+   "caption": "PDF p.27: 요오드화 이온 확산 장벽 ≈ 0.7 (–SO₃⁻ 겔) ↔ 0.02 eV (PAM + ZnSO₄) · 반발 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    577,
+    301,
+    739
+   ],
+   "parts": [
+    {
+     "page": 27,
+     "bbox": [
+      50,
+      577,
+      301,
+      739
+     ]
+    },
+    {
+     "page": 27,
+     "bbox": [
+      310,
+      383.5,
+      562,
+      451.5
+     ]
+    }
+   ],
+   "w": 1051,
+   "h": 961,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p27_polyiodide_binding_cationic_gel",
+   "page": 27,
+   "file": "txt_p27_polyiodide_binding_cationic_gel.png",
+   "caption": "PDF p.27: –NR₃⁺ 겔의 I⁻ · I₃⁻ · I₅⁻ 결합 · 탄소 계면 결합 · I₃⁻ → I⁻ ΔG 2.86 · 2.29 · 1.59 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    463.5,
+    562,
+    738.5
+   ],
+   "parts": [
+    {
+     "page": 27,
+     "bbox": [
+      310,
+      463.5,
+      562,
+      738.5
+     ]
+    },
+    {
+     "page": 28,
+     "bbox": [
+      50,
+      39,
+      301,
+      177.5
+     ]
+    }
+   ],
+   "w": 1051,
+   "h": 1725,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p29_models_too_ideal_limit",
+   "page": 29,
+   "file": "txt_p29_models_too_ideal_limit.png",
+   "caption": "PDF p.29: 계산 한계 — 긴 사슬 · 무질서 · 여러 성분에 자원이 크고 모형이 아직 너무 이상적",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    400,
+    562,
+    583.5
+   ],
+   "w": 1051,
+   "h": 766,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p29_ml_not_yet_in_hydrogels",
+   "page": 29,
+   "file": "txt_p29_ml_not_yet_in_hydrogels.png",
+   "caption": "PDF p.29: 기계학습 · DFT · MD 결합은 하이드로겔 전해질에 아직 개척 연구가 없다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    310,
+    589,
+    562,
+    738
+   ],
+   "w": 1051,
+   "h": 621,
+   "dpi": 300,
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "manual_crop": true,
+   "recrop": "2026-12-22 듀엣 Zn-21: 카드가 숫자 · 단정의 근거로 인용한 문단 손 크롭"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "D3. Multiscale Computational Insights for Hydrogel Electrolytes in Aqueous Zinc Metal Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

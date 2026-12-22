@@ -1,7 +1,7 @@
 ---
 title: Li₂S 양극 도핑 0 단계 — kgy S0-4 · S0-5 블록 (DFT E4 이온 이완 4 · DFT NEB 두 경로 · watch · 잠깐 멈춤 · 회수)
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-22
 tags: [li2s-cathode, li2s-doping, stage0, s0-4, s0-5, paste-blocks, kgy, qe, gpu, neb, e4, g0]
 status: 블록 준비 (12-17 · 결과 전) · GPU 문 = GN 조임 판 (사용자 12-17 '합계와 사용률' · '30 % 로 올림') · 봉인 0ddb3b2d… · S0 원자료 c0017f8d… · S0-3 원자료 dea09f57… 위에서만 돈다 · 비용 상한 S0-4 40 · S0-5 150 GPU-h · 끝점 공유 = 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh) · 메인 검토 · 합침 257614d30 → ⏭ 사용자가 S0-4 블록을 kgy 에 붙인다
 confidence: medium
@@ -22,6 +22,8 @@ evidenceScope: single-source
 도구 셋 (같은 파일을 넓혔어요) — 구동기 `tools/doping/li2s_stage0_run.py` (`dft-plan` · `dft-init` · `dft-next` · `dft-check` · `dft-cost` · `dft-collect` · `status` · `export` 가 S0-4 · S0-5 폴더를 알아봐요) ·
 러너 `tools/doping/run_li2s_stage0_kgy.sh` (`MODE=S04` · `MODE=S05`) · 감시 `tools/doping/watch_li2s_stage0.sh` (폴더를 보고 S0-4 · S0-5 화면).
 입력은 전부 봉인된 생성기 `tools/sei/build_neb_inputs.neutral_cell_inputs` ('relax' · 'neb_noci' · 'neb_ci') 가 쓰고 · 마지막 좌표는 `relaxed_rows` 로 읽어요 · 곡선 판독은 `li2s_screen.neb_profile` (그 셋 · `li2s_orbits.py` 는 안 고쳤어요).
+⏩ **12-22 가지 이름만 바꿨어요** — 블록이 받고 올리는 가지를 대피 가지 (evac-2026-12-16) 에서 본 가지 (`claude/friendly-meitner-lldvar`) 로 (S0-5 원자료가 옛 가지로 올라가지 않게). 도구 · 입력 · 지문 열여섯은 그대로예요.
+지금 도는 S0-5 는 옛 시작 블록 (지문 `f70078e5d6c0692f` · 옛 가지) 으로 시작했어요 — 다시 붙일 일이 생기면 새 판을 붙여도 같은 지문 열여섯을 보고 이어 돌아요.
 **결과 전** — 이 노트에는 에너지 · 장벽 · 힘 같은 값이 없어요. 아래 '결과 전 기준' 은 값을 보기 전에 정했어요.
 
 ## 한눈에 — 붙여넣는 것: S0-4 (시작 → 회수) → S0-5 (시작 → 회수), 그 사이는 watch
@@ -165,7 +167,7 @@ S0-2 실측 (kgy · 같은 시작 구조의 scf — `db/raw/…/kgy_s0/qe/*/scf.
 
 ```bash
 set +H; echo "kgy — GPU run (DFT E4 이온 이완 4 · pw.x · tmux 러너) · CPU 는 검사만 (지문 · 판 · 봉인 · 원자료 · 입력 계획 읽기 · run 아님 · 이 블록은 길어야 12 분 뒤 손을 놓는다)"
-B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s04_kgy_run1; T=li2s_s04; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08; K=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0; KS=c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa; P4=d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615
+B=claude/friendly-meitner-lldvar; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s04_kgy_run1; T=li2s_s04; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08; K=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0; KS=c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa; P4=d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615
 CAP_GPUH=40   # 비용 상한 (GPU-h) — 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh) · 40 = 걸음 상한 50 까지
 GPU_UTIL_MAX=30; GPU_MEM_MAX=8000; MSG='Process-level GPU information is restricted.'; NV(){ timeout -k 2 10 nvidia-smi "$@"; }
 gs(){ local o rc m u; o=$(NV --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits 2>/dev/null; printf 'x%d' $?); rc=${o##*x}; o=${o%x*}; o=${o%$'\n'}
@@ -272,7 +274,7 @@ touch $HOME/work/runs/li2s_s04_kgy_run1/PAUSE_NOW && echo "요청함 — QE 가 
 
 ```bash
 set +H; echo "kgy — 회수: 검사용 (파일 모으기 · 지문 · 누출 검사 · run 아님 · CPU 수십 초 · 길어야 600 초) → 커밋 → 푸시"
-B=claude/evac-2026-12-16; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s04_kgy_run1; O=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04
+B=claude/friendly-meitner-lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s04_kgy_run1; O=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04
 ( echo "== ① 러너가 끝났나 — END 또는 STOPPED (도는 중 · 잠깐 멈춤이면 안 모은다)" \
  && { [ -e $R/END.txt ] || [ -e $R/STOPPED.txt ] || { echo "⛔ 아직 돌거나 잠깐 멈춤이다 (END · STOPPED 없음) — 끝낸 뒤에 (잠깐 멈춤이면 시작 블록을 다시)"; false; }; } \
  && { ! { [ -s $R/runner.pid ] && kill -0 "$(cat $R/runner.pid)" 2>/dev/null; } || { echo "⛔ 러너 PID 가 아직 산다"; false; }; } \
@@ -298,7 +300,7 @@ B=claude/evac-2026-12-16; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs
 ### 푸시만 다시 S0-4 (회수 블록이 `== 끝` 까지 갔는데 푸시만 실패했을 때)
 
 ```bash
-cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file -e HEAD:db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04/SHA256SUMS || { echo "⛔ 이 커밋에 S0-4 회수 원자료가 없다 — 푸시 안 함"; false; }; } && git fetch -q origin claude/evac-2026-12-16 && git rebase -q FETCH_HEAD && git push origin HEAD:claude/evac-2026-12-16
+cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file -e HEAD:db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04/SHA256SUMS || { echo "⛔ 이 커밋에 S0-4 회수 원자료가 없다 — 푸시 안 함"; false; }; } && git fetch -q origin claude/friendly-meitner-lldvar && git rebase -q FETCH_HEAD && git push origin HEAD:claude/friendly-meitner-lldvar
 ```
 
 ## 블록 S0-5 — kgy (GPU run: 끝점 이완 2 + neb.x 두 경로 · 러너는 tmux · CPU 는 검사만)
@@ -313,7 +315,7 @@ S0-4 의 E4 둘 (`E4_Zr8c` · `E4_CuI` — 지금 원자료의 고르기) 이 ok
 
 ```bash
 set +H; echo "kgy — GPU run (DFT 끝점 이완 2 + NEB 두 경로 · pw.x · neb.x · tmux 러너) · CPU 는 검사만 (지문 · 판 · 봉인 · 원자료 둘 · 입력 계획 · S0-4 공유 끝점 읽기 · run 아님 · 이 블록은 길어야 12 분 뒤 손을 놓는다)"
-B=claude/evac-2026-12-16; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; NEBX=$HOME/apps/qe-7.4.1-gpu/bin/neb.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s05_kgy_run1; R4=$HOME/work/runs/li2s_s04_kgy_run1; T=li2s_s05; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08; K=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0; KS=c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa; K3=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s03; KS3=dea09f578c2b0362de7c2ab61afc040f690ccc383322983b9ee532a3a59a2778; P4=d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615; P5=45eb0affae80364e33000d93e0bc6e89d231080e762f953fa0c1d419fa78d2a3
+B=claude/friendly-meitner-lldvar; MAIN=$HOME/lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x; NEBX=$HOME/apps/qe-7.4.1-gpu/bin/neb.x; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s05_kgy_run1; R4=$HOME/work/runs/li2s_s04_kgy_run1; T=li2s_s05; M=db/inputs/li2s_cathode_doping_stage0_2026_12_08; K=db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0; KS=c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa; K3=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s03; KS3=dea09f578c2b0362de7c2ab61afc040f690ccc383322983b9ee532a3a59a2778; P4=d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615; P5=45eb0affae80364e33000d93e0bc6e89d231080e762f953fa0c1d419fa78d2a3
 CAP_GPUH=150   # 비용 상한 (GPU-h) — 사용자 12-17 결정 (D-2026-12-17-li2s-cathode-doping-amend2-stage0-gpuh) · 150 = 보통 ≈ 87 × 1.7
 GPU_UTIL_MAX=30; GPU_MEM_MAX=8000; MSG='Process-level GPU information is restricted.'; NV(){ timeout -k 2 10 nvidia-smi "$@"; }
 gs(){ local o rc m u; o=$(NV --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits 2>/dev/null; printf 'x%d' $?); rc=${o##*x}; o=${o%x*}; o=${o%$'\n'}
@@ -382,7 +384,7 @@ NEB 출력 조각 (`neb.out.gz` · `neb_ci.out.gz`) · `.path` · `.dat` · `.xy
 
 ```bash
 set +H; echo "kgy — 회수: 검사용 (파일 모으기 · 지문 · 누출 검사 · run 아님 · CPU 수십 초 · 길어야 600 초) → 커밋 → 푸시"
-B=claude/evac-2026-12-16; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s05_kgy_run1; O=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05
+B=claude/friendly-meitner-lldvar; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs/uma/bin/python; SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; R=$HOME/work/runs/li2s_s05_kgy_run1; O=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05
 ( echo "== ① 러너가 끝났나 — END 또는 STOPPED (도는 중 · 잠깐 멈춤이면 안 모은다)" \
  && { [ -e $R/END.txt ] || [ -e $R/STOPPED.txt ] || { echo "⛔ 아직 돌거나 잠깐 멈춤이다 (END · STOPPED 없음) — 끝낸 뒤에 (잠깐 멈춤이면 시작 블록을 다시)"; false; }; } \
  && { ! { [ -s $R/runner.pid ] && kill -0 "$(cat $R/runner.pid)" 2>/dev/null; } || { echo "⛔ 러너 PID 가 아직 산다"; false; }; } \
@@ -402,13 +404,13 @@ B=claude/evac-2026-12-16; W=$HOME/work/wt_li2s_s0; PY=$HOME/apps/miniforge3/envs
  && { find $W/$O -name '*.gz' -exec gzip -dc {} + | grep -qwF -e "$(hostname)"; [ $? -eq 1 ] || { echo "⛔ 압축 파일 안에 기계 이름이 있다 — 푸시 안 함"; false; }; } \
  && echo "  누출 0" \
  && echo "== 끝 — 다음 줄의 푸시가 자격 증명을 묻는다" \
-) && cd $W && git commit -q -m "li2s cathode doping stage 0: kgy S0-5 raw (DFT NEB two paths with endpoint relaxations, E3 DFT rows)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01Er41drwDRfvL6hhZbVtBiw" && git fetch -q origin $B && git rebase -q FETCH_HEAD && git push origin HEAD:$B || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (푸시만 실패했으면 아래 '푸시만 다시')"
+) && cd $W && git commit -q -m "li2s cathode doping stage 0: kgy S0-5 raw (DFT NEB two paths with endpoint relaxations, E3 DFT rows)" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QtbBQvJTvwH5CtkzA6CTzs" && git fetch -q origin $B && git rebase -q FETCH_HEAD && git push origin HEAD:$B || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (푸시만 실패했으면 아래 '푸시만 다시')"
 ```
 
 ### 푸시만 다시 S0-5
 
 ```bash
-cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file -e HEAD:db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05/SHA256SUMS || { echo "⛔ 이 커밋에 S0-5 회수 원자료가 없다 — 푸시 안 함"; false; }; } && git fetch -q origin claude/evac-2026-12-16 && git rebase -q FETCH_HEAD && git push origin HEAD:claude/evac-2026-12-16
+cd $HOME/work/wt_li2s_s0 && git log --oneline -1 | cut -c1-90 && { git cat-file -e HEAD:db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05/SHA256SUMS || { echo "⛔ 이 커밋에 S0-5 회수 원자료가 없다 — 푸시 안 함"; false; }; } && git fetch -q origin claude/friendly-meitner-lldvar && git rebase -q FETCH_HEAD && git push origin HEAD:claude/friendly-meitner-lldvar
 ```
 
 ## 다시 붙는 법 (끊김 · 멈춤 · 재부팅 · 잠깐 멈춤)

@@ -1,0 +1,513 @@
+{
+ "slug": "choi2022_cl_al_codoping_li6ps5cl_argyrodite",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "AG8_choi2022.pdf",
+  "AG8_choi2022_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) XRD patterns of Li6−xPS5−xCl1+x (0 ≤ x ≤ 0.7) electrolytes. (b) Nyquist plots of Li6−xPS5−xCl1+x (0 ≤ x ≤ 0.7) electrolytes measured at 25 °C. (c) Arrhenius plots of Li6−xPS5−xCl1+x (0 ≤ x ≤ 0.7) electrolytes measured in the range of 25 to 100 °C. (d) Activation energy (Ea) and ionic conductivity of Li6−xPS5−xCl1+x (0 ≤ x ≤ 0.7) electrolytes as a function of the Cl content.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    238,
+    562,
+    699
+   ],
+   "w": 2134,
+   "h": 1922,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) XRD patterns of Li6−3yAlyPS5Cl (0 ≤ y ≤ 0.2) electrolytes. (b) Nyquist plots of Li6−3yAlyPS5Cl (0 ≤ y ≤ 0.2) electrolytes measured at 25 °C. (c) Arrhenius plots of Li6−3yAlyPS5Cl (0 ≤ y ≤ 0.2) electrolytes measured in the range of 25 to 100 °C. (d) Ea and ionic conductivity of Li6−3yAlyPS5Cl (0 ≤ y ≤ 0.2) electrolytes as a function of the Al content.",
+   "rotated_deg": 0,
+   "bbox": [
+    80,
+    82,
+    564,
+    498
+   ],
+   "w": 2017,
+   "h": 1734,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) XRD patterns of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes. (b) Raman spectra of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes. XPS spectra of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 elec- trolytes for (c) P 2p, (d) S 2p, (e) Cl 2p, and (f) Al 2p.",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    201,
+    564,
+    784
+   ],
+   "w": 2050,
+   "h": 2430,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 9,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Nyquist plots of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes measured at 25 ◦C. (b) Arrhenius plots of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes measured in the range of 25 to 100 ◦C. (c) Ea and ionic conductivity of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes. (d) Ionic conductivity of Li6−x−3yAlyPS5−xCl1+x (0 ≤x ≤0.2, 0 ≤y ≤0.7) electrolytes as a function of Cl and Al contents.",
+   "rotated_deg": 0,
+   "bbox": [
+    54,
+    82,
+    564,
+    530
+   ],
+   "w": 2125,
+   "h": 1868,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. FE-SEM images of Li5.4Al0.1PS4.7Cl1.3 electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    320,
+    406,
+    551
+   ],
+   "w": 1026,
+   "h": 963,
+   "dpi": 300,
+   "src": "AG8_choi2022_SI.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 1,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. XRD pattern of and the corresponding Rietveld refinement of Li5.4Al0.1PS4.7Cl1.3 electro- lyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    553,
+    562,
+    780
+   ],
+   "w": 1676,
+   "h": 946,
+   "dpi": 300,
+   "src": "AG8_choi2022_SI.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XPS spectra of Li6PS5Cl, Li5.5PS4.5Cl1.5, Li5.55Al0.15PS5Cl, and Li5.4Al0.1PS4.7Cl1.3 electrolytes for (a) Survey, and (b) Li 1s.",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    84,
+    584,
+    289
+   ],
+   "w": 1768,
+   "h": 855,
+   "dpi": 300,
+   "src": "AG8_choi2022_SI.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 2,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. (a) Schematic diagram of cell geometry for impedance measurement. (b) Equivalent cir- cuit for modeling the EIS data. Nyquist plots of (c) Li6PS5Cl, (d) Li5.5PS4.5Cl1.5, (e) Li5.55Al0.15PS5Cl, and (f) Li5.4Al0.1PS4.7Cl1.3 electrolytes, respectively. Experimental data (circles) was fitted with the simu- lated data from equivalent circuit modeling (lines).",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    291,
+    564,
+    773
+   ],
+   "w": 1684,
+   "h": 2009,
+   "dpi": 300,
+   "src": "AG8_choi2022_SI.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 3,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Nyquist plots of the (a) Li6PS5Cl, (b) Li5.5PS4.5Cl1.5, (c) Li5.55Al0.15PS5Cl, and (d) Li5.4Al0.1PS4.7Cl1.3 electrolytes measured from 25 to 100 °C, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    84,
+    570,
+    472
+   ],
+   "w": 1709,
+   "h": 1617,
+   "dpi": 300,
+   "src": "AG8_choi2022_SI.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭은 캡션이 빠져 있었다 — 그림 + 캡션 한 장으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 8,
+   "file": "tab_1.png",
+   "caption": "Table 1. Ionic conductivity of Li6−x−3yAlyPS5−xCl1+x (0 ≤x ≤0.2, 0 ≤y ≤0.7) electrolytes as a function of Cl and Al contents.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    561,
+    564,
+    693
+   ],
+   "w": 2150,
+   "h": 551,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭이 왼쪽 칸 (y 값) 을 자르고 위의 §3.4 본문을 물고 있었다 — 표 + 제목만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 3,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Rietveld refinements data of Li5.4Al0.1PS4.7Cl1.3 electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    481,
+    562,
+    639
+   ],
+   "w": 1676,
+   "h": 659,
+   "dpi": 300,
+   "src": "AG8_choi2022_SI.pdf",
+   "recrop": "2026-12-22 litdb-curator: 도구 크롭에 Figure S5 캡션이 섞이고 오른쪽이 잘렸다 — 표 + 제목만 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p2_synthesis_550rpm_5h_550c_10h",
+   "page": 2,
+   "file": "txt_p2_synthesis_550rpm_5h_550c_10h.png",
+   "caption": "합성 — 전구체 (Li2S · P2S5 · LiCl · Al2S3) · HDPE + ZrO2 10 mm 볼 · 550 rpm 5 h · 석영관 550 °C 10 h (3.5 °C/min)",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    484,
+    564,
+    676
+   ],
+   "w": 1684,
+   "h": 801,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p3_eis_15mpa_1hz_7mhz_ea",
+   "page": 3,
+   "file": "txt_p3_eis_15mpa_1hz_7mhz_ea.png",
+   "caption": "전기화학 측정 — 펠릿 10 mm · 0.5–0.7 mm · 15 MPa · SUS 블로킹 · 1 Hz–7 MHz · 50 mV · σ = L/RS · Ea 25–100 °C",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    217,
+    564,
+    386
+   ],
+   "w": 1684,
+   "h": 705,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p3_cl_series_xrd_licl_limit",
+   "page": 3,
+   "file": "txt_p3_cl_series_xrd_licl_limit.png",
+   "caption": "Cl 만 계열 XRD — Li2S 흔적 · 잔류 LiCl · x = 0.7 미지 상 · \"solubility limit of Cl … at x = 0.7\"",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    408,
+    564,
+    576
+   ],
+   "w": 1684,
+   "h": 700,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p3_cl_series_sigma_ea",
+   "page": 3,
+   "file": "txt_p3_cl_series_sigma_ea.png",
+   "caption": "Cl 만 계열 σ · Ea — 0.22 / 0.18 / 0.17 / 0.21 eV · 5.05 mS/cm · 3.2 배 · σ = A exp(−Ea/kT)",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    576.2,
+    564,
+    776
+   ],
+   "w": 1684,
+   "h": 834,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p4_cl_solvation_limit",
+   "page": 4,
+   "file": "txt_p4_cl_solvation_limit.png",
+   "caption": "Cl 만 계열 해석 — 무질서 · 공공 · LiCl 석출 · x = 0.7 한계",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    92,
+    564,
+    235
+   ],
+   "w": 1684,
+   "h": 597,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p4_al_series_xrd_start",
+   "page": 4,
+   "file": "txt_p4_al_series_xrd_start.png",
+   "caption": "Al 만 계열 XRD 앞부분 — \"None of the Al-doped electrolytes showed a clear phase change\"",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    701,
+    564,
+    783
+   ],
+   "w": 1684,
+   "h": 343,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p5_al_solubility_limit_y02",
+   "page": 5,
+   "file": "txt_p5_al_solubility_limit_y02.png",
+   "caption": "★ Al 만 계열 (문단 전체 · y = 0.2 미지 상과 σ 하락까지) — \"This means that the solubility limit was at y = 0.2\" · Ea 0.18 / 0.16 / 0.10 / 0.20 eV · 5.67 mS/cm · 3.6 배",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    96,
+    564,
+    386
+   ],
+   "w": 1684,
+   "h": 1209,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p5_codoped_xrd_raman",
+   "page": 5,
+   "file": "txt_p5_codoped_xrd_raman.png",
+   "caption": "둘 다 넣은 계열 — 입자 0.5–1 µm · \"all peaks were well matched\" · Rietveld · Raman 420 cm−1",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    394,
+    564,
+    712
+   ],
+   "w": 1684,
+   "h": 1326,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p6_xps_p2p_s2p",
+   "page": 6,
+   "file": "txt_p6_xps_p2p_s2p.png",
+   "caption": "XPS P 2p · S 2p 배정과 면적비",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    503,
+    564,
+    781
+   ],
+   "w": 1684,
+   "h": 1160,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p7_xps_cl2p_al2p",
+   "page": 7,
+   "file": "txt_p7_xps_cl2p_al2p.png",
+   "caption": "XPS Cl 2p · Al 2p (74.5 eV)",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    93,
+    564,
+    200
+   ],
+   "w": 1684,
+   "h": 447,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p8_rct_sigma_codoped",
+   "page": 8,
+   "file": "txt_p8_rct_sigma_codoped.png",
+   "caption": "★ 등가회로 정의 (Rs · Rct) · Rct 53 / 13.87 / 12.36 / 9.6 Ω · 7.29 mS/cm · 0.09 eV · 4.7 배",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    96,
+    564,
+    554
+   ],
+   "w": 1684,
+   "h": 1909,
+   "dpi": 300,
+   "src": "AG8_choi2022.pdf",
+   "manual_crop": "2026-12-22 litdb-curator: 카드가 근거로 인용한 문단 (손 크롭)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 litdb-curator: 다시 자른 뒤 열어 봄 — 패널 · 캡션 · 축 다 있음 · 이웃 본문 · 쪽 머리글 없음"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "AG8_choi2022.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "AG8_choi2022_SI.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "equations_note": "본문 · SI 에 번호 붙은 식 0 — σ = L/RS · σ = A exp(−Ea/kT) 는 줄 안의 식 (p.3) 이라 문단 크롭 두 장에 들어 있다 · 식 크롭 없음"
+}
