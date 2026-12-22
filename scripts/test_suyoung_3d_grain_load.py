@@ -141,8 +141,8 @@ def drive(spec_path: str) -> int:
     if session is not None:
         head = session.write(receipt_path=out / "receipt.json", program_rc=0)
         print("DRIVE", head["status"], ",".join(head["checks"]["failed"]))
-        if spec.get("continue_from_hold_end"):
-            continue_from_state(ti, session, res, out, dict(zip(("x", "v", "C", "F"), made)), end)
+        if spec.get("continue_from_states"):
+            continue_from_state(session, res, cfg, out, made, end, mod.compute_two_stage_servo_velocity)
     return 0
 
 
@@ -184,24 +184,46 @@ def apply_mutant(gl, mutant):
         raise ValueError(mutant)
 
 
-def continue_from_state(ti, session, res, out, fields, end):
-    """Put the saved end-of-hold state back and unload again with the program's own compiled substep."""
+def continue_from_state(session, res, cfg, out, made, end, servo):
+    """Put the saved states back and go on with the program's own compiled substep: unloading from the end of the hold, and
+    the whole hold (with the lid servo) from the end of loading."""
     from taichi.lang import impl
     from taichi.lang.enums import AutodiffMode
-    st = np.load(out / "receipt.grain_load.state_hold_end.npz")
-    for k in ("x", "v", "C", "F"):
-        fields[k].from_numpy(st[k])
     # Taichi keeps a gradient twin of every kernel: take the plain one
     kernel, = [k for k in impl.get_runtime().kernels if k.func.__name__ == "substep_kernel" and k.autodiff_mode == AutodiffMode.NONE]
-    m = session.recorder.meta
-    z, dt, v_wall = float(st["z_lid_box"]), float(st["dt"]), float(st["v_wall"])
-    cap = m["z_lid_init_box"] + 5.0 / m["nx"]
+    fields, m, dx = dict(zip(("x", "v", "C", "F"), made)), session.recorder.meta, 1.0 / session.recorder.meta["nx"]
+
+    def start(when):
+        st = np.load(out / f"receipt.grain_load.state_{when}.npz")
+        for k, f in fields.items():
+            f.from_numpy(st[k])
+        return st, float(st["z_lid_box"]), float(st["dt"]), float(st["v_wall"])
+
+    def same(want):
+        return {k: bool(np.array_equal(f.to_numpy(), want[k])) for k, f in fields.items()}
+
+    st, z, dt, v_wall = start("hold_end")
     for _ in range(int(res["steps_unload"])):
-        z_next = min(cap, z + v_wall * dt)
+        z_next = min(m["z_lid_init_box"] + 5.0 * dx, z + v_wall * dt)
         kernel(z_next, (z_next - z) / dt, 1)
         z = z_next
-    same = {k: bool(np.array_equal(fields[k].to_numpy(), end[f"f{i:02d}"])) for i, k in enumerate(("x", "v", "C", "F"))}
-    print("CONTINUE", json.dumps(same))
+    print("CONTINUE unload", json.dumps(same({k: end[f"f{i:02d}"] for i, k in enumerate(fields)})))
+
+    st, z, dt, v_wall = start("load_end")
+    p_top, left, v_slow = float(st["p_top_last_frame_gpa"]), int(res["steps_hold"]), 0.25 * v_wall
+    p_se, p_am = made[22], made[23]                       # frame_ptop_se_sum, frame_ptop_am_sum
+    while left > 0:
+        n = min(20, left)
+        p_se[None], p_am[None] = 0.0, 0.0
+        v = servo(p_top, cfg["target_gpa"], v_slow, 0.5)
+        for _ in range(n):
+            z_next = max(m["z_floor_box"] + 3.0 * dx, min(m["z_lid_init_box"], z + v * dt))
+            kernel(z_next, (z_next - z) / dt, 2)
+            z = z_next
+        p_top = float(p_se[None]) / float(n) + float(p_am[None]) / float(n)
+        left -= n
+    want = np.load(out / "receipt.grain_load.state_hold_end.npz")
+    print("CONTINUE hold", json.dumps(dict(same(want), z_lid=z == float(want["z_lid_box"]), p_top=p_top == float(want["p_top_last_frame_gpa"]))))
 
 
 _TMP = None
@@ -952,11 +974,11 @@ class LayerC4(unittest.TestCase):
 
 @needs_ti
 class LayerC5(unittest.TestCase):
-    """Full state at the end of the hold: with it the program's own substep repeats the unloading bit for bit."""
+    """Full states: from them the program's own substep repeats the hold and the unloading bit for bit."""
 
     @classmethod
     def setUpClass(cls):
-        cls.d = runs(state=dict(mode="on", cfg=BED, options=dict(full_state="both"), continue_from_hold_end=True))["state"]
+        cls.d = runs(state=dict(mode="on", cfg=BED, options=dict(full_state="both"), continue_from_states=True))["state"]
 
     def test_c51_saved_with_hash_and_complete(self):
         head, a = head_and_arrays(self.d)
@@ -979,8 +1001,15 @@ class LayerC5(unittest.TestCase):
             self.assertTrue(np.array_equal(z["grain_id"], np.concatenate([s["am_gids"], s["se_gids"]])))
 
     def test_c52_unloading_repeated_from_the_file_is_bit_identical(self):
-        line = [q for q in (self.d / "log.txt").read_text().split("\n") if q.startswith("CONTINUE ")]
-        self.assertEqual(json.loads(line[0][9:]), {"x": True, "v": True, "C": True, "F": True})
+        self.assertEqual(self.went_on("unload"), {"x": True, "v": True, "C": True, "F": True})
+
+    def test_c53_hold_repeated_from_the_file_is_bit_identical(self):
+        """The hold alone, lid servo included, from the state at the end of loading: same state, lid height and pressure."""
+        self.assertEqual(self.went_on("hold"), {"x": True, "v": True, "C": True, "F": True, "z_lid": True, "p_top": True})
+
+    def went_on(self, what):
+        line, = [q for q in (self.d / "log.txt").read_text().split("\n") if q.startswith(f"CONTINUE {what} ")]
+        return json.loads(line.split(" ", 2)[2])
 
 
 @needs_ti
