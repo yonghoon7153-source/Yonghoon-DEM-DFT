@@ -31778,82 +31778,122 @@
   {
    "id": "CA29-01",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "끝난 작업을 \"제출된 적 없음\" 으로 읽어 끝난 아홉 팔을 묶을 수 없거나 끊긴 팔이 재실행을 잃음",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "CA29-02",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "대기열에 있는 발사를 자물쇠가 없을 때 어느 명령도 기록하지 못함",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "CA29-03",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "번호를 적는 중에 디스크가 차면 빈 표지가 남아 그 제출이 끝까지 막힘",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "CA29-04",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "함께 시작한 첫 실행들이 서로를 훼손된 기록으로 보고 거절 (v2.9 에서 새로)",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "CA29-05",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "폴더는 만들어졌는데 오류가 돌아오면 빈 폴더가 남아 팔이 닫힘 (v2.9 에서 새로)",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "CA29-06",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "겹친 release 둘 가운데 늦은 쪽이 새 제출의 자물쇠를 지워 같은 시도가 두 번 제출됨 (v2.9 에서 새로)",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "CA29-07",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "시작을 되돌릴 때 폴더를 먼저 지워 둘째 일꾼의 해시 쪽지가 사라질 수 있음",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "CA29-08",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "운영자를 잘못 안내하는 문구 다섯",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안)"
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "claimed_fixed_sha": "0e14e2afa",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
+   ]
   },
   {
    "id": "SELF-262",
