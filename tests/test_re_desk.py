@@ -2711,7 +2711,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         removeEventListener:(t,f)=>{ docL.get(t)?.delete(f); },
       };
       docRef = doc;
-      const win={innerWidth:viewW,innerHeight:900,location:{search:""},addEventListener:(t,f)=>{ if(opts.onWinAddListener) opts.onWinAddListener(t,f); if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(){},matchMedia:()=>({matches:viewW<=640,addEventListener(){}})};
+      const win={innerWidth:viewW,innerHeight:900,location:{search:""},addEventListener:(t,f)=>{ if(opts.onWinAddListener) opts.onWinAddListener(t,f); if(!winL.has(t)) winL.set(t,new Set()); winL.get(t).add(f); if(opts.onWinAddListenerPost) opts.onWinAddListenerPost(t,f); },removeEventListener:(t,f)=>{ winL.get(t)?.delete(f); },dispatchEvent(){},matchMedia:()=>({matches:viewW<=640,addEventListener(){}})};
       let geoHits=0, dongsHits=0;
       const customFetch = opts.fetch || null;
       const fetch=async(u, init)=>{
@@ -3427,6 +3427,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       const stNormSwPx = parseFloat((cssSrc.match(/\.re-mm-station-dot\s*\{[^}]*stroke-width:\s*([\d.]+)px/) || [])[1] || "99");
       const stFocusSwPx = parseFloat((cssSrc.match(/\.re-mm-station-dot\.is-peek\s*\{[^}]*stroke-width:\s*([\d.]+)px/) || [])[1] || "99");
       const invPxDesk = 1 / Math.min(509 / 480, 256 / 256);
+      const invPxDesk509 = 1 / Math.min(509 / 480, 256 / 256);
       const invPxMob330 = 1 / Math.min(330 / 480, 256 / 256);
       const invPxMob315 = 1 / Math.min(315 / 480, 256 / 256);
       const segPtDistMm = (ax, ay, bx, by, px_, py_) => {
@@ -3435,6 +3436,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         return Math.hypot(px_ - (ax + t * vx), py_ - (ay + t * vy));
       };
       let all253DotsCount = 0, all253DotsBlocked = 0, all253AnchorsBlocked = 0, all253CalloutsBlocked = 0, ggRenderedHomeOk = 0, ggRenderedTot = 0, jungguL2CityHall = 0, jungguL2Closed = false, all212SelTested = 0;
+      let totalLeaders509 = 0, totalLeaders330 = 0, totalLeaders315 = 0;
+      let selLabels509 = 0, selLabels330 = 0, selLabels315 = 0;
       const parseRenderedRings = (dStr) => {
         const rs = [];
         for (const seg of String(dStr || "").split("Z")) {
@@ -3444,83 +3447,84 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         }
         return rs;
       };
+      const e509 = runEnv({ viewW: 1366, mmWidth: 509, mmHeight: 256 });
+      const eMobMm = runEnv({ viewW: 360, mmWidth: 330, mmHeight: 256 });
       const e315 = runEnv({ viewW: 360, mmWidth: 315, mmHeight: 256 });
       await new Promise(r => setTimeout(r, 25));
+      const sweepWidthCheck = (mmBox, invPxW) => {
+        const dotsW = mmBox?.querySelectorAll("circle.re-mm-station-dot") || [];
+        const pinsW = mmBox?.querySelectorAll("[data-pin-complex]") || [];
+        const svgW = mmBox?.querySelector("svg");
+        const gInW = svgW ? svgW.children.find(c => c.tagName === "g") : null;
+        const gAncW = gInW ? gInW.children[gInW.children.length - 3] : null;
+        const gCalW = gInW ? gInW.children[gInW.children.length - 1] : null;
+        const ancDotsW = gAncW ? gAncW.children.filter(c => c.tagName === "circle") : [];
+        const ancLinesW = gAncW ? gAncW.children.filter(c => c.tagName === "line") : [];
+        const calLinesW = gCalW ? gCalW.children.filter(c => c.tagName === "line") : [];
+        const selLblsW = (mmBox?.querySelectorAll("text.re-mm-cx-lbl.is-selected") || []).length;
+        const stHalf = (stFocusSwPx / 2) * invPxW;
+        for (const d of dotsW) {
+          const dcx = parseFloat(d.getAttribute("cx") || "NaN"), dcy = parseFloat(d.getAttribute("cy") || "NaN"), dr = parseFloat(d.getAttribute("r") || "0");
+          if (!Number.isFinite(dcx) || !Number.isFinite(dcy) || dr <= 0) { all253DotsBlocked++; continue; }
+          const stR = dr + stHalf;
+          for (const p of pinsW) {
+            const trP = parseTS(p.getAttribute("transform"));
+            const pCirc = p.children[0];
+            const pR = parseFloat(pCirc?.getAttribute("r") || "99") + parseFloat(pCirc?.getAttribute("stroke-width") || "99") / 2;
+            if (Math.hypot(dcx - trP.tx, dcy - trP.ty) <= pR + stR) all253DotsBlocked++;
+          }
+          for (const ad of ancDotsW) {
+            const ax = parseFloat(ad.getAttribute("cx") || "0"), ay = parseFloat(ad.getAttribute("cy") || "0"), ar = parseFloat(ad.getAttribute("r") || "0");
+            if (Math.hypot(dcx - ax, dcy - ay) <= ar + stR) all253AnchorsBlocked++;
+          }
+          for (const al of ancLinesW) {
+            const alHalf = parseFloat(al.getAttribute("stroke-width") || "99") / 2;
+            const dL = segPtDistMm(parseFloat(al.getAttribute("x1") || "0"), parseFloat(al.getAttribute("y1") || "0"), parseFloat(al.getAttribute("x2") || "0"), parseFloat(al.getAttribute("y2") || "0"), dcx, dcy);
+            if (dL <= alHalf + stR) all253AnchorsBlocked++;
+          }
+          for (const cl of calLinesW) {
+            const clHalf = parseFloat(cl.getAttribute("stroke-width") || "99") / 2;
+            const dC = segPtDistMm(parseFloat(cl.getAttribute("x1") || "0"), parseFloat(cl.getAttribute("y1") || "0"), parseFloat(cl.getAttribute("x2") || "0"), parseFloat(cl.getAttribute("y2") || "0"), dcx, dcy);
+            if (dC <= clHalf + stR) all253CalloutsBlocked++;
+          }
+        }
+        return { dotsW, pinsW, leaders: calLinesW.length, selLbls: selLblsW };
+      };
+      // R7-P2-F: 전 212개 단지 선택 상태를 509px · 330px · 315px 3개 폭 전수 검사(총 636개 상태 · 지시선 양수 개수 강제)!
       for (const detAll of Object.values(allDetails)) {
         const cxsAll = (detAll.dongs || []).flatMap(d => (d.complexes || []).map(c => ({ d: d.name, c })));
         for (let sti = 0; sti < cxsAll.length; sti++) {
           all212SelTested++;
-          await e1.win.openReRegionDrawer(detAll.kb_code, cxsAll[sti].d, cxsAll[sti].c.name, null);
-          const mmA = e1.doc.getElementById("re-drawer-minimap");
-          const dotsA = mmA?.querySelectorAll("circle.re-mm-station-dot") || [];
-          const pinsA = mmA?.querySelectorAll("[data-pin-complex]") || [];
-          const svgA = mmA?.querySelector("svg");
-          const gInA = svgA ? svgA.children.find(c => c.tagName === "g") : null;
-          const gAncA = gInA ? gInA.children[gInA.children.length - 3] : null;
-          const gCalA = gInA ? gInA.children[gInA.children.length - 1] : null;
-          const ancDotsA = gAncA ? gAncA.children.filter(c => c.tagName === "circle") : [];
-          const ancLinesA = gAncA ? gAncA.children.filter(c => c.tagName === "line") : [];
-          const calLinesA = gCalA ? gCalA.children.filter(c => c.tagName === "line") : [];
+          await e509.win.openReRegionDrawer(detAll.kb_code, cxsAll[sti].d, cxsAll[sti].c.name, null);
+          const mm509 = e509.doc.getElementById("re-drawer-minimap");
+          const s509 = sweepWidthCheck(mm509, invPxDesk509);
+          totalLeaders509 += s509.leaders;
+          selLabels509 += s509.selLbls;
+          if (sti === 0) all253DotsCount += s509.dotsW.length;
           if (sti === 0 && detAll.kb_code === "1114000000") {
-            jungguL2CityHall = dotsA.filter(d => (d.getAttribute("aria-label") || "").includes("2호선 시청역")).length;
-            const l2Path = (mmA?.querySelectorAll("path.re-mm-sub-line") || []).find(p => p.getAttribute("stroke") === "#00A84D");
+            jungguL2CityHall = s509.dotsW.filter(d => (d.getAttribute("aria-label") || "").includes("2호선 시청역")).length;
+            const l2Path = (mm509?.querySelectorAll("path.re-mm-sub-line") || []).find(p => p.getAttribute("stroke") === "#00A84D");
             const l2Pts = l2Path ? Array.from((l2Path.getAttribute("d") || "").matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)).map(m => [parseFloat(m[1]), parseFloat(m[2])]) : [];
             jungguL2Closed = l2Pts.length >= 20 && Math.abs(l2Pts[0][0] - l2Pts[l2Pts.length - 1][0]) < 0.02 && Math.abs(l2Pts[0][1] - l2Pts[l2Pts.length - 1][1]) < 0.02;
           }
-          for (const d of dotsA) {
-            if (sti === 0) all253DotsCount++;
-            const dcx = parseFloat(d.getAttribute("cx") || "NaN"), dcy = parseFloat(d.getAttribute("cy") || "NaN"), dr = parseFloat(d.getAttribute("r") || "0");
-            if (!Number.isFinite(dcx) || !Number.isFinite(dcy) || dr <= 0) { all253DotsBlocked++; continue; }
-            // Check worst-case 315px mobile focused stroke (strictly dominates 330px and 509px!)
-            const stWorst = dr + (stFocusSwPx / 2) * Math.max(invPxDesk, invPxMob330, invPxMob315);
-            const stDesk = dr + (stFocusSwPx / 2) * invPxDesk;
-            for (const p of pinsA) {
-              const trP = parseTS(p.getAttribute("transform"));
-              const pCirc = p.children[0];
-              const pR = parseFloat(pCirc?.getAttribute("r") || "99") + parseFloat(pCirc?.getAttribute("stroke-width") || "99") / 2;
-              if (Math.hypot(dcx - trP.tx, dcy - trP.ty) <= pR + stWorst) all253DotsBlocked++;
-            }
-            for (const ad of ancDotsA) {
-              const ax = parseFloat(ad.getAttribute("cx") || "0"), ay = parseFloat(ad.getAttribute("cy") || "0"), ar = parseFloat(ad.getAttribute("r") || "0");
-              if (Math.hypot(dcx - ax, dcy - ay) <= ar + stWorst) all253AnchorsBlocked++;
-            }
-            for (const al of ancLinesA) {
-              const alHalf = parseFloat(al.getAttribute("stroke-width") || "99") / 2;
-              const dL = segPtDistMm(parseFloat(al.getAttribute("x1") || "0"), parseFloat(al.getAttribute("y1") || "0"), parseFloat(al.getAttribute("x2") || "0"), parseFloat(al.getAttribute("y2") || "0"), dcx, dcy);
-              if (dL <= alHalf + stWorst) all253AnchorsBlocked++;
-            }
-            for (const cl of calLinesA) {
-              const clHalf = parseFloat(cl.getAttribute("stroke-width") || "99") / 2;
-              const dC = segPtDistMm(parseFloat(cl.getAttribute("x1") || "0"), parseFloat(cl.getAttribute("y1") || "0"), parseFloat(cl.getAttribute("x2") || "0"), parseFloat(cl.getAttribute("y2") || "0"), dcx, dcy);
-              if (dC <= clHalf + stDesk) all253CalloutsBlocked++;
-            }
-          }
-          // Check mobile 315px callout leaders on high-density station districts (양천·종로·마포·강남·서초·화성·파주)!
-          if (["1147000000", "1111000000", "1144000000", "1168000000", "1165000000", "4159000000", "4148000000"].includes(detAll.kb_code)) {
-            await e315.win.openReRegionDrawer(detAll.kb_code, cxsAll[sti].d, cxsAll[sti].c.name, null);
-            const mmM = e315.doc.getElementById("re-drawer-minimap");
-            const dotsM = mmM?.querySelectorAll("circle.re-mm-station-dot") || [];
-            const svgM = mmM?.querySelector("svg"), gInM = svgM ? svgM.children.find(c => c.tagName === "g") : null;
-            const gCalM = gInM ? gInM.children[gInM.children.length - 1] : null;
-            const calLinesM = gCalM ? gCalM.children.filter(c => c.tagName === "line") : [];
-            for (const d of dotsM) {
-              const dcx = parseFloat(d.getAttribute("cx") || "NaN"), dcy = parseFloat(d.getAttribute("cy") || "NaN"), dr = parseFloat(d.getAttribute("r") || "0");
-              const st315 = dr + (stFocusSwPx / 2) * invPxMob315;
-              for (const cl of calLinesM) {
-                const clHalf = parseFloat(cl.getAttribute("stroke-width") || "99") / 2;
-                const dC = segPtDistMm(parseFloat(cl.getAttribute("x1") || "0"), parseFloat(cl.getAttribute("y1") || "0"), parseFloat(cl.getAttribute("x2") || "0"), parseFloat(cl.getAttribute("y2") || "0"), dcx, dcy);
-                if (dC <= clHalf + st315) all253CalloutsBlocked++;
-              }
-            }
-          }
+          await eMobMm.win.openReRegionDrawer(detAll.kb_code, cxsAll[sti].d, cxsAll[sti].c.name, null);
+          const s330 = sweepWidthCheck(eMobMm.doc.getElementById("re-drawer-minimap"), invPxMob330);
+          totalLeaders330 += s330.leaders;
+          selLabels330 += s330.selLbls;
+
+          await e315.win.openReRegionDrawer(detAll.kb_code, cxsAll[sti].d, cxsAll[sti].c.name, null);
+          const s315 = sweepWidthCheck(e315.doc.getElementById("re-drawer-minimap"), invPxMob315);
+          totalLeaders315 += s315.leaders;
+          selLabels315 += s315.selLbls;
+
           if (sti === 0 && detAll.kb_code.startsWith("41")) {
-            const dPathsA = (mmA?.querySelectorAll("path.re-dong-poly[data-admin-dong]") || []).map(p => ({ nm: p.getAttribute("data-admin-dong"), rings: parseRenderedRings(p.getAttribute("d")) }));
+            const dPathsA = (mm509?.querySelectorAll("path.re-dong-poly[data-admin-dong]") || []).map(p => ({ nm: p.getAttribute("data-admin-dong"), rings: parseRenderedRings(p.getAttribute("d")) }));
             const ggRawList = gyeonggiDongs.by_gu[detAll.kb_code] || [];
             for (const dong of detAll.dongs || []) {
               for (const cx of dong.complexes || []) {
                 ggRenderedTot++;
                 const rawH = ggRawList.find(dp => pipPolys(cx.lon, cx.lat, dp.polys));
-                const pinNode = pinsA.find(p => p.getAttribute("data-pin-complex") === cx.name);
+                const pinNode = s509.pinsW.find(p => p.getAttribute("data-pin-complex") === cx.name);
                 const trP = pinNode ? parseTS(pinNode.getAttribute("transform")) : null;
                 const renH = trP && dPathsA.find(dp => pipPolys(trP.tx, trP.ty, dp.rings));
                 if (rawH && renH && renH.nm === rawH.name) ggRenderedHomeOk++;
@@ -3590,8 +3594,6 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       }
       const stationOffscreenDeskOk = Boolean(cheongdamDot && cheongdamDot.getAttribute("tabindex") === "-1" && cheongdamDot.getAttribute("aria-hidden") === "true" && e1.doc.activeElement === mmGnSt);
       // 모바일(330x256) 강남구 청담역: ArrowDown 1회 시 화면 내 가시(scrY=+37.27px) → tabindex="0" 유지, 확대 후 화면 밖 패닝 시 즉시 tabindex="-1"·포커스 이전!
-      const eMobMm = runEnv({ viewW: 360, mmWidth: 330, mmHeight: 256 });
-      await new Promise(r => setTimeout(r, 25));
       await eMobMm.win.openReRegionDrawer("1168000000", null, null, null);
       const mmMob = eMobMm.doc.getElementById("re-drawer-minimap");
       const cdMob = (mmMob?.querySelectorAll("circle.re-mm-station-dot") || []).find(d => d.getAttribute("data-mm-station") === "청담역");
@@ -3601,7 +3603,11 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       if (mobZoomIn) { mobZoomIn.dispatch("click"); mobZoomIn.dispatch("click"); }
       if (cdMob) { cdMob.focus(); for (let k = 0; k < 5; k++) mmMob.dispatch("keydown", { key: "ArrowDown", target: cdMob }); }
       const mobHiddenAfterZoomPan = Boolean(cdMob && cdMob.getAttribute("tabindex") === "-1" && cdMob.getAttribute("aria-hidden") === "true" && eMobMm.doc.activeElement === mmMob);
-      // R6 P2-02: 일산역(330x256 반올림 경계 이탈) + 창신 쌍용2단지(509x256 선택 핀 반경 5.5 이탈) 즉시 tabindex="-1" 전환 검증!
+      // R6+R7 P2-01/P2-02/P2-F:
+      // 1) 일산역(330x256 반올림 경계 이탈)
+      // 2) 서초구 2호선·신분당선 강남역(330x256) & 마포구 아현역(509x256) 자치구 land-clip 이탈 즉시 tabindex="-1"·포커스 이전
+      // 3) 영등포구 7호선 보라매역(330x256 경계선): 포커스/피크 시 "0", Escape(피크해제) 및 plain blur 시 즉시 "-1" (두 변이 모두 검출!)
+      // 4) 창신 쌍용2단지 + 성동구 성수동 트리마제(정확한 509x256): 선택 핀 반경 5.5 이탈(5.6 변이 즉시 검출!)
       await eMobMm.win.openReRegionDrawer("4128700000", null, null, null);
       const mmIlsan = eMobMm.doc.getElementById("re-drawer-minimap");
       const ilsanDot = (mmIlsan?.querySelectorAll("circle.re-mm-station-dot") || []).find(d => d.getAttribute("data-mm-station") === "일산역");
@@ -3613,18 +3619,62 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         mmIlsan.dispatch("keydown", { key: "ArrowLeft", target: ilsanDot });
       }
       const ilsanRoundedOffscreenOk = Boolean(ilsanDot && ilsanDot.getAttribute("tabindex") === "-1" && ilsanDot.getAttribute("aria-hidden") === "true" && eMobMm.doc.activeElement === mmIlsan);
-      await e1.win.openReRegionDrawer("1111000000", "창신동·숭인동", "창신 쌍용2단지", null);
-      const mmCs = e1.doc.getElementById("re-drawer-minimap");
+      await eMobMm.win.openReRegionDrawer("1165000000", null, null, null);
+      const mmScLand = eMobMm.doc.getElementById("re-drawer-minimap");
+      const scGnDots = mmScLand?.querySelectorAll('circle.re-mm-station-dot[data-mm-station="강남역"]') || [];
+      const scGn2 = scGnDots.find(d => (d.getAttribute("aria-label") || "").includes("2호선"));
+      if (scGn2) {
+        scGn2.focus(); scGn2.dispatch("focus");
+        for (const k of ["ArrowRight", "+", "ArrowRight", "ArrowRight", "ArrowRight"]) mmScLand.dispatch("keydown", { key: k, target: scGn2 });
+      }
+      const seochoLandClipOk = Boolean(scGnDots.length >= 2 && scGnDots.every(d => d.getAttribute("tabindex") === "-1" && d.getAttribute("aria-hidden") === "true") && eMobMm.doc.activeElement === mmScLand);
+      await e509.win.openReRegionDrawer("1144000000", null, null, null);
+      const mmMpLand = e509.doc.getElementById("re-drawer-minimap");
+      const mpAh = mmMpLand?.querySelector('circle.re-mm-station-dot[data-mm-station="아현역"]');
+      if (mpAh) {
+        mpAh.focus(); mpAh.dispatch("focus");
+        for (const k of ["ArrowRight", "+", "ArrowUp", "ArrowUp"]) mmMpLand.dispatch("keydown", { key: k, target: mpAh });
+      }
+      const mapoAhyeonLandClipOk = Boolean(mpAh && mpAh.getAttribute("tabindex") === "-1" && mpAh.getAttribute("aria-hidden") === "true" && e509.doc.activeElement === mmMpLand);
+      await eMobMm.win.openReRegionDrawer("1156000000", null, null, null);
+      const mmBor = eMobMm.doc.getElementById("re-drawer-minimap");
+      const borDot = mmBor?.querySelector('circle.re-mm-station-dot[data-mm-station="보라매역"]');
+      let borPeekEscRecalcOk = false, borBlurRecalcOk = false;
+      if (borDot) {
+        borDot.focus(); borDot.dispatch("focus");
+        for (const k of ["+", "+", "+", "ArrowUp"]) mmBor.dispatch("keydown", { key: k, target: borDot });
+        const visOnFocus = borDot.getAttribute("tabindex") === "0";
+        borDot.dispatch("keydown", { key: " " });
+        eMobMm.doc.activeElement = eMobMm.doc.body; borDot.dispatch("blur");
+        const visWhilePeek = borDot.getAttribute("tabindex") === "0";
+        mmBor.dispatch("keydown", { key: "Escape", target: mmBor });
+        const hidAfterEscPeek = borDot.getAttribute("tabindex") === "-1" && borDot.getAttribute("aria-hidden") === "true";
+        borDot.focus(); borDot.dispatch("focus");
+        const visOnRefocus = borDot.getAttribute("tabindex") === "0";
+        eMobMm.doc.activeElement = eMobMm.doc.body; borDot.dispatch("blur");
+        const hidAfterPlainBlur = borDot.getAttribute("tabindex") === "-1" && borDot.getAttribute("aria-hidden") === "true";
+        borPeekEscRecalcOk = visOnFocus && visWhilePeek && hidAfterEscPeek;
+        borBlurRecalcOk = visOnRefocus && hidAfterPlainBlur;
+      }
+      await e509.win.openReRegionDrawer("1111000000", "창신동·숭인동", "창신 쌍용2단지", null);
+      const mmCs = e509.doc.getElementById("re-drawer-minimap");
       const csPin = (mmCs?.querySelectorAll("[data-pin-complex]") || []).find(p => p.getAttribute("data-pin-complex") === "창신 쌍용2단지");
       mmCs.dispatch("keydown", { key: "+", target: mmCs });
       mmCs.dispatch("keydown", { key: "+", target: mmCs });
       mmCs.dispatch("keydown", { key: "+", target: mmCs });
       const changsinPinOffscreenOk = Boolean(csPin && csPin.getAttribute("tabindex") === "-1" && csPin.getAttribute("aria-hidden") === "true");
-      const stationOffscreenFocusOk = stationOffscreenDeskOk && mobVisibleAfter1 && mobHiddenAfterZoomPan && ilsanRoundedOffscreenOk && changsinPinOffscreenOk;
+      await e509.win.openReRegionDrawer("1120000000", "성수동", "트리마제", null);
+      const mmTri = e509.doc.getElementById("re-drawer-minimap");
+      const triPin = (mmTri?.querySelectorAll("[data-pin-complex]") || []).find(p => p.getAttribute("data-pin-complex") === "트리마제");
+      for (const k of ["ArrowRight", "+", "+"]) mmTri.dispatch("keydown", { key: k, target: mmTri });
+      const trimage55PinRadiusOk = Boolean(triPin && triPin.getAttribute("tabindex") === "-1" && triPin.getAttribute("aria-hidden") === "true");
+      const stationOffscreenFocusOk = stationOffscreenDeskOk && mobVisibleAfter1 && mobHiddenAfterZoomPan && ilsanRoundedOffscreenOk && seochoLandClipOk && mapoAhyeonLandClipOk && borPeekEscRecalcOk && borBlurRecalcOk && changsinPinOffscreenOk && trimage55PinRadiusOk;
       const p105MinimapTransitOk = Boolean(
         janganHasLine1 && repairedStationsOk && stationKeyboardOk && stationOffscreenFocusOk &&
         stNormSwPx <= 1.2 && stFocusSwPx <= 2.0 &&
         all212SelTested === 212 && all253DotsCount === 253 && all253DotsBlocked === 0 && all253AnchorsBlocked === 0 && all253CalloutsBlocked === 0 &&
+        totalLeaders509 >= 350 && totalLeaders330 >= 350 && totalLeaders315 >= 350 &&
+        selLabels509 === 212 && selLabels330 === 212 && selLabels315 === 212 &&
         ggRenderedTot === 82 && ggRenderedHomeOk === 82 && boundaryNudgeMutationOk &&
         jungguL2CityHall === 1 && jungguL2Closed
       );
@@ -3763,13 +3813,21 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       const badReplacements = [
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); delete g.meta.bounds_all; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.meta.bounds_all.push(99); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.meta.bounds_all = [0, 0, 1, 1]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); delete g.meta.bounds_seoul; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.meta.bounds_seoul = []; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions = g.regions.slice(0, 1); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions = g.regions.filter(r => r.kb_code !== "4113500000"); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions.find(r => r.kb_code === "4113500000").kb_code = "INVALID"; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const r0 = g.regions[0]; g.regions.forEach(r => { r.polys = JSON.parse(JSON.stringify(r0.polys)); r.bbox = [...r0.bbox]; r.centroid = [...r0.centroid]; }); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.regions.forEach(r => r.polys = r.polys.map(rg => rg.map(() => rg[0]))); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.rivers[0].coords[1] = []; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.rivers = [null]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.clip_seams[0].poly = g.clip_seams[0].poly.slice(0, 3); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); delete g.clip_seams[0].sidos; return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.landmarks = [null]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); delete g.landmarks[0].kb; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.landmarks[0].kb = "9999999999"; return g; })(),
       ];
       let r5P101AMalformedSafe = true;
       for (const badGeo of badReplacements) {
@@ -3783,13 +3841,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         await new Promise(r => setTimeout(r, 20));
         await emP1A.win.openReRegionDrawer("4113500000", null, null, null);
         const pCnt = emP1A.svg.querySelectorAll("path.re-region-path").length;
+        const tabCnt = emP1A.svg.querySelectorAll('path.re-region-path[tabindex="0"]').length;
         const cCnt = emP1A.svg.querySelector("#re-land-clip").children.length;
         const wCnt = emP1A.svg.listeners.get("wheel")?.size || 0;
         const mlCnt = emP1A.stage.listeners.get("mouseleave")?.size || 0;
         const dCnt = emP1A.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
-        if (pCnt !== 67 || cCnt !== 67 || wCnt !== 1 || mlCnt !== 1 || dCnt !== 0) r5P101AMalformedSafe = false;
+        if (pCnt !== 67 || tabCnt < 60 || cCnt !== 67 || wCnt !== 1 || mlCnt !== 1 || dCnt !== 0) r5P101AMalformedSafe = false;
       }
-      // One-shot exception during theme listener registration: rollback MUST clean up partial listeners with ZERO doubling (ArrowRight dx === -42)!
+      // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
       let thCalls = 0, thThemeHits = 0;
       const emThRollback = runEnv({
         onWinAddListener: (t) => {
@@ -3808,19 +3867,88 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       emThRollback.win.closeReRegionDrawer();
       const txBeforeTh = emThRollback.win.__RE_STATE.tx;
       emThRollback.stage.dispatch("keydown", { key: "ArrowRight", target: emThRollback.stage });
+      let prCalls = 0, prThemeHits = 0;
+      const emPostFault = runEnv({
+        onWinAddListenerPost: (t) => {
+          if (t === "krx:themechange" && ++prThemeHits === 2) throw new Error("Simulated post-registration fault");
+        },
+        fetch: async (u) => {
+          if (u.includes("capital_re.json")) { prCalls++; return { ok: true, status: 200, json: async () => (prCalls === 1 ? histBaseGeo : geoMain) }; }
+          return undefined;
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emPostFault.win.openReRegionDrawer("4113500000", null, null, null);
+      emPostFault.win.closeReRegionDrawer();
+      const txBeforePr = emPostFault.win.__RE_STATE.tx;
+      emPostFault.stage.dispatch("keydown", { key: "ArrowRight", target: emPostFault.stage });
+      let dfCalls = 0, dfThemeHits = 0;
+      const emDoubleFault = runEnv({
+        onWinAddListener: (t) => {
+          if (t === "krx:themechange") {
+            dfThemeHits++;
+            if (dfThemeHits === 2 || dfThemeHits === 3) throw new Error("Simulated double fault");
+          }
+        },
+        fetch: async (u) => {
+          if (u.includes("capital_re.json")) { dfCalls++; return { ok: true, status: 200, json: async () => (dfCalls === 1 ? histBaseGeo : geoMain) }; }
+          return undefined;
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      await emDoubleFault.win.openReRegionDrawer("4113500000", null, null, null);
+      const dfShowedRetry = Boolean(
+        emDoubleFault.svg.querySelectorAll("path.re-region-path").length === 0 &&
+        emDoubleFault.doc.getElementById("re-map-retry-btn") &&
+        emDoubleFault.win.__RE_STATE.geo === null &&
+        (emDoubleFault.winL.get("krx:themechange")?.size || 0) === 0
+      );
+      await emDoubleFault.win.openReRegionDrawer("4113500000", null, null, null);
+      emDoubleFault.win.closeReRegionDrawer();
+      const txBeforeDf = emDoubleFault.win.__RE_STATE.tx;
+      emDoubleFault.stage.dispatch("keydown", { key: "ArrowRight", target: emDoubleFault.stage });
+      const dfAutoRecovered = Boolean(
+        emDoubleFault.svg.querySelectorAll("path.re-region-path").length === 67 &&
+        !emDoubleFault.doc.getElementById("re-map-load-error") &&
+        (emDoubleFault.winL.get("krx:themechange")?.size || 0) === 1 &&
+        Math.abs((emDoubleFault.win.__RE_STATE.tx - txBeforeDf) - (-42)) < 0.01
+      );
+      // R7-P2-02: 고속도로·지하철 배열이 빠진 초기 geo에서 전체 geo로 교체 시 칩 바 12/14개 즉시 재구축!
+      const emptyTrGeo = JSON.parse(JSON.stringify(histBaseGeo));
+      delete emptyTrGeo.highways;
+      delete emptyTrGeo.subway_lines;
+      let trRefreshCalls = 0;
+      const emTrRefresh = runEnv({
+        fetch: async (u) => {
+          if (u.includes("capital_re.json")) { trRefreshCalls++; return { ok: true, status: 200, json: async () => (trRefreshCalls === 1 ? emptyTrGeo : geoMain) }; }
+          return undefined;
+        },
+      });
+      await new Promise(r => setTimeout(r, 25));
+      const trBeforeEmpty = emTrRefresh.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 0 && emTrRefresh.doc.getElementById("re-subway-bar").querySelectorAll("[data-sub-line]").length === 0 && emTrRefresh.win.__RE_STATE.activeHighways.size === 0;
+      await emTrRefresh.win.openReRegionDrawer("4113500000", null, null, null);
+      const trAfterFull = emTrRefresh.doc.getElementById("re-highway-bar").querySelectorAll("[data-hw-chip]").length === 12 && emTrRefresh.doc.getElementById("re-subway-bar").querySelectorAll("[data-sub-line]").length === 14 && emTrRefresh.win.__RE_STATE.activeHighways.size === 12;
+      const r7TransportBarsRefreshedOk = trBeforeEmpty && trAfterFull;
       const r6RollbackNoLeakOk = Boolean(
         emThRollback.svg.querySelectorAll("path.re-region-path").length === 67 &&
         (emThRollback.stage.listeners.get("keydown")?.size || 0) === 1 &&
         (emThRollback.stage.listeners.get("mouseleave")?.size || 0) === 1 &&
         (emThRollback.svg.listeners.get("wheel")?.size || 0) === 1 &&
-        Math.abs((emThRollback.win.__RE_STATE.tx - txBeforeTh) - (-42)) < 0.01
+        Math.abs((emThRollback.win.__RE_STATE.tx - txBeforeTh) - (-42)) < 0.01 &&
+        emPostFault.svg.querySelectorAll("path.re-region-path").length === 67 &&
+        (emPostFault.winL.get("krx:themechange")?.size || 0) === 1 &&
+        Math.abs((emPostFault.win.__RE_STATE.tx - txBeforePr) - (-42)) < 0.01 &&
+        dfShowedRetry && dfAutoRecovered && r7TransportBarsRefreshedOk
       );
-      // Initial mount with null river MUST show #re-map-retry-btn!
+      // Initial mount with null river OR missing/empty bounds_seoul MUST show #re-map-retry-btn!
       const emInitBad = runEnv({
-        fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => badReplacements[7] } : undefined,
+        fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => badReplacements[11] } : undefined,
+      });
+      const emInitNoSeoulB = runEnv({
+        fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => badReplacements[3] } : undefined,
       });
       await new Promise(r => setTimeout(r, 20));
-      const r6InitialBadShowsRetry = Boolean(emInitBad.doc.getElementById("re-map-retry-btn"));
+      const r6InitialBadShowsRetry = Boolean(emInitBad.doc.getElementById("re-map-retry-btn") && emInitNoSeoulB.doc.getElementById("re-map-retry-btn"));
 
       // P1-01B: (a) 지연 성공 구응답 역전 차단 + (b) 지연 실패(503) 구응답이 진행 중 신응답 promise를 초기화하지 않음!
       let resSlowA = null, p1bCalls = 0;
@@ -3872,18 +4000,19 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       await pErrB;
       const r5P101BNoStaleRollback = clipsB === expectedFullClips && clipsAfterLateA === expectedFullClips && promStillAlive && emP1BErr.svg.querySelector("#re-land-clip").children.length === expectedFullClips;
 
-      // 매칭 매니페스트 자체교차 거부 변이 검출: 실제 자체교차(나비넥타이) 링에 맞춰 geom_hash까지 일치시켜도 ringHasProperSelfCrossing이 차단!
+      // 매칭 매니페스트 자체교차 거부 변이 검출 (R7-P2-F): UTF-8 바이트 FNV-1a 일치 + 양의 면적 비대칭 8자 링 → ringHasProperSelfCrossing 제거 시 22동 통과로 즉시 검출!
       const fnv1aJs = (s) => {
+        const bytes = Buffer.from(String(s), "utf8");
         let h = 0x811c9dc5;
-        for (let i = 0; i < s.length; i++) {
-          h ^= s.charCodeAt(i);
+        for (let i = 0; i < bytes.length; i++) {
+          h ^= bytes[i];
           h = Math.imul(h, 0x01000193) >>> 0;
         }
         return (h >>> 0).toString(16).padStart(8, "0");
       };
       const crossDongs = JSON.parse(JSON.stringify(gyeonggiDongs));
       const bdCross = crossDongs.by_gu["4113500000"].find(x => x.name === "분당동");
-      bdCross.polys[0] = [[127.11, 37.36], [127.13, 37.38], [127.13, 37.36], [127.11, 37.38], [127.11, 37.36]];
+      bdCross.polys[0] = [[127.115, 37.365], [127.135, 37.382], [127.135, 37.365], [127.120, 37.374], [127.115, 37.365]];
       const q5 = (v) => Math.floor(v * 100000 + 0.5);
       const crossGeoms = crossDongs.by_gu["4113500000"].map(dp => {
         const rsigs = dp.polys.map(rg => `${rg.length}:${fnv1aJs(rg.map(p => `${q5(p[0])},${q5(p[1])}`).join(";"))}`);
@@ -5087,27 +5216,58 @@ def test_gyeonggi_dongs_rivers_and_focus_css_contracts():
     assert len(reg_items) == 67 and reg_self_ix == 0 and reg_cross_ov == 0 and reg_cont_ov == 0, (
         f"Overview 67-region topology error: self={reg_self_ix} cross={reg_cross_ov} cont={reg_cont_ov}"
     )
+    # R7-P2-F: _dissolve_dongs_to_regions에서 최대 링만 남기는 변이 즉시 검출(총 89개 외곽 링 유지)!
+    assert sum(len(r["polys"]) for r in geo["regions"]) == 89, "Overview region multi-polygon exclave rings lost"
 
-    # 82/82 경기 대표 단지 유일 동 포함(평촌 더샵 아이파크 포함) + 기존 경계 누락 4개역 포함 검증!
+    # 82/82 경기 + 130/130 서울 대표 단지 유일 동 포함(한남 더힐·옥수파크힐스·평촌 더샵 아이파크 포함) + 67/67(서울25·경기42) 명시 admin_dong_map & 엄격 접미사 구분(고덕면≠고덕동, 별내면≠별내동) 검증!
     active_re = ROOT / "data" / "re" / "latest" / "details"
     gg_cx_total = 0
     gg_cx_unique = 0
+    seoul_cx_total = 0
+    seoul_cx_unique = 0
+    gg_adm_map_districts = 0
+    seoul_adm_map_districts = 0
     pyeongchon_ok = False
+    hannam_ok = False
+    oksu_ok = False
     for sf in sorted(active_re.glob("*.json")):
         shard = json.loads(sf.read_text(encoding="utf-8"))
         for kb, det in shard.items():
-            if not kb.startswith("41"):
-                continue
-            dlist = by_gu[kb]
-            for dong in det.get("dongs") or []:
-                for cx in dong.get("complexes") or []:
-                    gg_cx_total += 1
-                    hits = [dp["name"] for dp in dlist if _pip_polys(cx["lon"], cx["lat"], dp["polys"])]
-                    if len(hits) == 1:
-                        gg_cx_unique += 1
-                        if cx["name"] == "평촌 더샵 아이파크":
-                            pyeongchon_ok = True
+            adm_map = det.get("admin_dong_map") or {}
+            if kb.startswith("41"):
+                if len(adm_map) > 0:
+                    gg_adm_map_districts += 1
+                if kb == "4122000000":
+                    assert "고덕면" not in adm_map and "고덕동" in adm_map
+                if kb == "4136000000":
+                    assert "별내면" not in adm_map and "별내동" in adm_map
+                dlist = by_gu[kb]
+                for dong in det.get("dongs") or []:
+                    for cx in dong.get("complexes") or []:
+                        gg_cx_total += 1
+                        hits = [dp["name"] for dp in dlist if _pip_polys(cx["lon"], cx["lat"], dp["polys"])]
+                        if len(hits) == 1:
+                            gg_cx_unique += 1
+                            assert adm_map.get(hits[0]) == dong["name"], f"Gyeonggi admin_dong_map mismatch for {cx['name']} in {hits[0]}"
+                            if cx["name"] == "평촌 더샵 아이파크":
+                                pyeongchon_ok = True
+            else:
+                if len(adm_map) > 0:
+                    seoul_adm_map_districts += 1
+                dlist = seoul_by_gu[kb]
+                for dong in det.get("dongs") or []:
+                    for cx in dong.get("complexes") or []:
+                        seoul_cx_total += 1
+                        hits = [dp["name"] for dp in dlist if _pip_polys(cx["lon"], cx["lat"], dp["polys"])]
+                        if len(hits) == 1:
+                            seoul_cx_unique += 1
+                            if cx["name"] == "한남 더힐":
+                                hannam_ok = (hits[0] == "한남동")
+                            if cx["name"] == "e편한세상 옥수파크힐스":
+                                oksu_ok = (hits[0] == "옥수동")
     assert gg_cx_total == 82 and gg_cx_unique == 82 and pyeongchon_ok
+    assert seoul_cx_total == 130 and seoul_cx_unique == 130 and hannam_ok and oksu_ok
+    assert gg_adm_map_districts == 42 and seoul_adm_map_districts == 25
 
     st_lookup = {st[0]: (st[1], st[2]) for ln in geo["subway_lines"] for st in ln["stations"]}
     for st_name, kb in (("산성", "4113100000"), ("화정", "4128100000"), ("운정", "4148000000"), ("병점", "4159000000")):
@@ -5169,7 +5329,7 @@ def test_gyeonggi_dongs_rivers_and_focus_css_contracts():
         "features": sample_seoul_feat["features"] + sample_gg_feat["features"],
     })
     assert "1168000000" in smoke_cap_s and "4141000000" in smoke_cap_g and len(smoke_cap_g["4141000000"][0]["polys"]) == 2
-    assert "1168000000" in smoke_cap_r and "4141000000" in smoke_cap_r
+    assert "1168000000" in smoke_cap_r and "4141000000" in smoke_cap_r and len(smoke_cap_r["4141000000"]) == 2
 
     # Rendered .toFixed(2) SVG quadratic Bezier distance check matching PRODUCTION smoothLineToD (raw float projection -> float midpoint -> .toFixed(2))!
     min_lon, min_lat, max_lon, max_lat = geo["meta"]["bounds_all"]
@@ -5289,7 +5449,7 @@ def test_gyeonggi_dongs_rivers_and_focus_css_contracts():
         assert all(flags[fi : li + 1]), f"Uncovered interior clip gap on {rv['id']}"
     assert max_sample_step_m <= 5.0, f"Geographic river sampling exceeded 5.0m: {max_sample_step_m:.3f}m"
 
-    def _water_components(zoom: float, center_ll: tuple[float, float], size: int, sidos: tuple[str, ...], river_ids: set[str] | None = None, fixed_w_px: int | None = None) -> int:
+    def _water_components(zoom: float, center_ll: tuple[float, float], size: int, sidos: tuple[str, ...], river_ids: set[str] | None = None, fixed_w_px: int | None = None, main_w_px: int | None = None, trib_w_px: int | None = None) -> int:
         ccx, ccy = _proj_svg_raw(*center_ll)
         to_px = lambda pt: ((pt[0] - ccx) * zoom + size / 2, (pt[1] - ccy) * zoom + size / 2)
         mask = Image.new("L", (size, size), 0)
@@ -5307,7 +5467,12 @@ def test_gyeonggi_dongs_rivers_and_focus_css_contracts():
             if river_ids and rv["id"] not in river_ids:
                 continue
             pts_s = [to_px(p) for p in _sample_q([_proj_svg_raw(c[0], c[1]) for c in rv["coords"]], steps=16)]
-            w_px = fixed_w_px if fixed_w_px is not None else max(3, int(round((5.5 if rv["kind"] == "main" else 3.2) * zoom * 0.55)))
+            if main_w_px is not None and trib_w_px is not None:
+                w_px = main_w_px if rv["kind"] == "main" else trib_w_px
+            elif fixed_w_px is not None:
+                w_px = fixed_w_px
+            else:
+                w_px = max(3, int(round((5.5 if rv["kind"] == "main" else 3.2) * zoom * 0.55)))
             wd.line(pts_s, fill=255, width=w_px, joint="curve")
         clipped = Image.composite(water, Image.new("L", (size, size), 0), mask)
         px = clipped.load()
@@ -5330,7 +5495,9 @@ def test_gyeonggi_dongs_rivers_and_focus_css_contracts():
         return comps
 
     assert _water_components(1.5, (127.11, 37.58), 1600, ("서울", "경기")) == 1
-    assert _water_components(10.0, wangsuk_j, 640, ("경기",)) == 1
+    # R7-P2-05: 9.5x 데스크톱 실서비스 비확대 스트로크(한강 9.5px·지천 4.0px) × 8x 슈퍼샘플링(76px/32px)에서 통합·경기만 모두 왕숙천 합류점 단일 수계!
+    assert _water_components(9.5 * 8.0, wangsuk_j, 640, ("서울", "경기"), {"han_river", "wangsukcheon"}, main_w_px=76, trib_w_px=32) == 1
+    assert _water_components(9.5 * 8.0, wangsuk_j, 640, ("경기",), {"han_river", "wangsukcheon"}, main_w_px=76, trib_w_px=32) == 1
     # Production non-scaling stroke at 9.5x desktop * 8x supersampling = 32px width!
     assert _water_components(9.5 * 8.0, imjin_j, 640, ("서울", "경기"), {"imjin_river"}, fixed_w_px=32) == 1
 
