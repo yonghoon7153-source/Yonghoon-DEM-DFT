@@ -3854,11 +3854,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); bd.polys = [[[127.10,37.35],[127.14,37.35],[127.14,37.39],[127.12,37.39],[127.12,37.37],[127.12,37.39],[127.10,37.39],[127.10,37.35]]]; bd.bbox = [127.10,37.35,127.14,37.39]; bd.centroid = [127.12,37.37]; return g; })(),
         // R11-P1-02: 다중 링 순서 의존 탐욕 매칭 함정 (sc=[r, T(126.97000), T(126.97002)], gn=[r, T(126.97001), T(126.96999)])!
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const T = (x) => [[x,37.44],[x+0.000017,37.44],[x+0.000017,37.51],[x,37.51],[x,37.44]]; const bboxOf = (ps) => { let a=1e9,b=1e9,c=-1e9,d=-1e9; ps.forEach(rg=>rg.forEach(p=>{ if(p[0]<a)a=p[0]; if(p[1]<b)b=p[1]; if(p[0]>c)c=p[0]; if(p[1]>d)d=p[1]; })); return [a,b,c,d]; }; const sc = g.regions.find(r => r.kb_code === "1165000000"); const gn = g.regions.find(r => r.kb_code === "1168000000"); const r0 = JSON.parse(JSON.stringify(sc.polys[0])); sc.polys = [JSON.parse(JSON.stringify(r0)), T(126.97000), T(126.97002)]; sc.bbox = bboxOf(sc.polys); gn.polys = [JSON.parse(JSON.stringify(r0)), T(126.97001), T(126.96999)]; gn.bbox = bboxOf(gn.polys); gn.centroid = [...sc.centroid]; return g; })(),
-        // 고유 윤곽(복제 없음) 0-길이 및 5e-10 변: 지역 링 가드와 clip_seams 가드를 각각 독립 격리 검증!
+        // R13-P1-01: 준수직 벽 교차(6e-13/9e-13) 및 완전 수직 벽 5e-12 근접 접촉(touchEps=1e-11) 모두 차단!
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); const rg = Array.from({ length: 20 }, (_, i) => [127 + 0.1 * i / 19, 37.3]); rg.push([127.1, 37.37], [127 + 6e-13, 37.38], [127.1, 37.39], [127.1, 37.4], [127 + 9e-13, 37.4], rg[0]); bd.polys = [rg]; bd.bbox = [127, 37.3, 127.1, 37.4]; bd.centroid = [127.05, 37.35]; return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const bd = g.regions.find(r => r.kb_code === "4113500000"); const rg = Array.from({ length: 20 }, (_, i) => [127 + 0.1 * i / 19, 37.3]); rg.push([127.1, 37.37], [127 + 5e-12, 37.38], [127.1, 37.39], [127.1, 37.4], [127, 37.4], rg[0]); bd.polys = [rg]; bd.bbox = [127, 37.3, 127.1, 37.4]; bd.centroid = [127.05, 37.35]; return g; })(),
+        // R13-P2-04: 고유 윤곽(복제 없음) 0-길이 및 변 방향(교차 0건 격리!) 5e-10 변: 지역 링 가드와 clip_seams 가드를 각각 독립 살상 검증!
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys[0].splice(1, 0, [...sc.polys[0][0]]); return g; })(),
-        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); sc.polys[0].splice(1, 0, [sc.polys[0][0][0] + 5e-10, sc.polys[0][0][1]]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const sc = g.regions.find(r => r.kb_code === "1165000000"); const rg = sc.polys[0]; const a = rg[0], b = rg[1]; const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy); rg.splice(1, 0, [a[0] + (dx / ln) * 5e-10, a[1] + (dy / ln) * 5e-10]); return g; })(),
         (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.clip_seams[0].poly.splice(1, 0, [...g.clip_seams[0].poly[0]]); return g; })(),
-        (() => { const g = JSON.parse(JSON.stringify(geoMain)); g.clip_seams[0].poly.splice(1, 0, [g.clip_seams[0].poly[0][0] + 5e-10, g.clip_seams[0].poly[0][1]]); return g; })(),
+        (() => { const g = JSON.parse(JSON.stringify(geoMain)); const rg = g.clip_seams[0].poly; const a = rg[0], b = rg[1]; const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy); rg.splice(1, 0, [a[0] + (dx / ln) * 5e-10, a[1] + (dy / ln) * 5e-10]); return g; })(),
       ];
       let r5P101AMalformedSafe = true;
       for (const badGeo of badReplacements) {
@@ -3908,11 +3911,14 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         const sawElapsed = Date.now() - tSaw0;
         if (emSaw.svg.querySelectorAll("path.re-region-path").length !== 67 || sawElapsed > 1500) r5P101AMalformedSafe = false;
       }
-      // R12-P2-01: 45° 대각선(8,192개 톱니) 및 22.5° 회전(4,096개 톱니) 톱니바퀴 Shamos-Hoey O(n log n) 비교 횟수 상한(≤ 80,000 / ≤ 45,000) + 초기 마운트 단일 검증(=== 1) + 대각선 자체교차 거부 검증!
+      // R12-P2-01 + R13-P1-02/P2-01/P2-02/P2-03: 훅 주입 성공·양수 유한 카운트 단언 + 45° 8,192 / 22.5° 4,096 / ladder(2048) / 우선순위 정렬 comb(4096) / 대각선 자체교차 계측 + regions 복구 & 인플레이스 변조 롤백 차단!
       {
+        let hValid = 0, hSeg = 0, hCmp = 0;
         const instSrc = mapSrc
-          .replace("function isValidCapitalGeo(d, expectPrevGeo) {", () => "function isValidCapitalGeo(d, expectPrevGeo) { window.__R12_VALID_CALLS = (window.__R12_VALID_CALLS || 0) + 1;")
-          .replace("const segsTouchOrCross = (s1, s2) => {", () => "const segsTouchOrCross = (s1, s2) => { window.__R12_SEG_CHECKS = (window.__R12_SEG_CHECKS || 0) + 1;");
+          .replace(/function\s+isValidCapitalGeo\s*\(\s*d\s*,\s*expectPrevGeo\s*\)\s*\{/, (m0) => { hValid++; return m0 + " window.__R13_VALID_CALLS = (window.__R13_VALID_CALLS || 0) + 1;"; })
+          .replace(/const\s+segsTouchOrCross\s*=\s*\(\s*s1\s*,\s*s2\s*\)\s*=>\s*\{/, (m0) => { hSeg++; return m0 + " window.__R13_SEG_CHECKS = (window.__R13_SEG_CHECKS || 0) + 1;"; })
+          .replace(/const\s+cmpSeg\s*=\s*\(\s*a\s*,\s*b\s*\)\s*=>\s*\{/, (m0) => { hCmp++; return m0 + " window.__R13_CMP_CALLS = (window.__R13_CMP_CALLS || 0) + 1;"; });
+        if (hValid !== 1 || hSeg !== 1 || hCmp !== 1 || instSrc === mapSrc) r5P101AMalformedSafe = false;
         const bboxOfRing = (rg) => {
           let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
           for (const p of rg) { if (p[0] < a) a = p[0]; if (p[1] < b) b = p[1]; if (p[0] > c) c = p[0]; if (p[1] > d) d = p[1]; }
@@ -3923,60 +3929,103 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           p.push([8192, 0], [0, 0], p[0]);
           return p.map(([x, y]) => [(12707000 + x - y) / 1e5, (3734000 + x + y) / 1e5]);
         };
+        const runRingBench = async (ring, expectAccept, maxSeg, maxCmp, waitMs = 45) => {
+          const g = JSON.parse(JSON.stringify(geoMain));
+          const r = g.regions.find(x => x.kb_code === "4113500000");
+          r.polys = [ring];
+          r.bbox = bboxOfRing(ring);
+          r.centroid = [(r.bbox[0] + r.bbox[2]) / 2, (r.bbox[1] + r.bbox[3]) / 2];
+          const t0 = Date.now();
+          const em = runEnv({
+            mapSrcOverride: instSrc,
+            fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => g } : undefined,
+          });
+          await new Promise(res => setTimeout(res, waitMs));
+          const elapsed = Date.now() - t0;
+          const pCnt = em.svg.querySelectorAll("path.re-region-path").length;
+          const vCalls = em.win.__R13_VALID_CALLS;
+          const sChecks = em.win.__R13_SEG_CHECKS;
+          const cCalls = em.win.__R13_CMP_CALLS;
+          const finitePos = (x) => typeof x === "number" && Number.isFinite(x) && x > 0;
+          const pathOk = expectAccept ? (pCnt === 67) : (pCnt === 0 && Boolean(em.doc.getElementById("re-map-retry-btn")));
+          return Boolean(
+            pathOk &&
+            vCalls === 1 &&
+            finitePos(sChecks) && sChecks <= maxSeg &&
+            finitePos(cCalls) && cCalls <= maxCmp &&
+            elapsed < 2000
+          );
+        };
         const diag8192 = mkDiagRing(8192);
-        const gDiag = JSON.parse(JSON.stringify(geoMain));
-        const rDiag = gDiag.regions.find(r => r.kb_code === "4113500000");
-        rDiag.polys = [diag8192];
-        rDiag.bbox = bboxOfRing(diag8192);
-        rDiag.centroid = [(rDiag.bbox[0] + rDiag.bbox[2]) / 2, (rDiag.bbox[1] + rDiag.bbox[3]) / 2];
-        const tD0 = Date.now();
-        const emDiag = runEnv({
-          mapSrcOverride: instSrc,
-          fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => gDiag } : undefined,
-        });
-        await new Promise(r => setTimeout(r, 45));
-        const dElapsed = Date.now() - tD0;
-        const dPaths = emDiag.svg.querySelectorAll("path.re-region-path").length;
-        const dValidCalls = emDiag.win.__R12_VALID_CALLS || 0;
-        const dSegChecks = emDiag.win.__R12_SEG_CHECKS || 0;
-        if (dPaths !== 67 || dValidCalls !== 1 || dSegChecks > 80000 || dElapsed > 1500) r5P101AMalformedSafe = false;
+        if (!(await runRingBench(diag8192, true, 120000, 300000, 50))) r5P101AMalformedSafe = false;
 
-        // 22.5° 회전 4,096 톱니바퀴도 O(n log n) 비교 횟수 및 단일 검증 충족!
+        // 22.5° 회전 4,096 톱니바퀴
         const rad225 = 22.5 * Math.PI / 180, ca = Math.cos(rad225), sa = Math.sin(rad225);
         const p225 = Array.from({ length: 4097 }, (_, i) => [i * 2, i % 2 ? 3800 : 200]);
         p225.push([8192, 0], [0, 0], p225[0]);
         const r225Ring = p225.map(([x, y]) => [127.0 + (x * ca - y * sa) / 1e5, 37.3 + (x * sa + y * ca) / 1e5]);
-        const g225 = JSON.parse(JSON.stringify(geoMain));
-        const r225 = g225.regions.find(r => r.kb_code === "4113500000");
-        r225.polys = [r225Ring];
-        r225.bbox = bboxOfRing(r225Ring);
-        r225.centroid = [(r225.bbox[0] + r225.bbox[2]) / 2, (r225.bbox[1] + r225.bbox[3]) / 2];
-        const em225 = runEnv({
-          mapSrcOverride: instSrc,
-          fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => g225 } : undefined,
-        });
-        await new Promise(r => setTimeout(r, 40));
-        if (
-          em225.svg.querySelectorAll("path.re-region-path").length !== 67 ||
-          (em225.win.__R12_VALID_CALLS || 0) !== 1 ||
-          (em225.win.__R12_SEG_CHECKS || 0) > 45000
-        ) {
-          r5P101AMalformedSafe = false;
-        }
+        if (!(await runRingBench(r225Ring, true, 65000, 170000, 45))) r5P101AMalformedSafe = false;
 
-        // 대각선 톱니바퀴 자체교차(50번·52번 톱니 교환)는 즉시 거부!
+        // R13-P2-01: 수직 전이 클러스터 ladder(2048) (8,196 변) — 2차 4.2M 대신 선형 ≤ 150,000 검증!
+        const mkLadder = (k) => {
+          const row = (y, offset) => Array.from({ length: k }, (_, i) => {
+            const x = 127 + (2 * i + offset) * 8e-12;
+            const lo = y + (i % 2) * 1e-5, hi = lo + 0.01;
+            return i % 2 ? [[x, hi], [x, lo]] : [[x, lo], [x, hi]];
+          }).flat();
+          const a = row(37.30, 0), b = row(37.33, 1).reverse();
+          return [...a, [127.02, a[a.length - 1][1]], [127.02, b[0][1]], ...b, [126.98, b[b.length - 1][1]], [126.98, a[0][1]], a[0]];
+        };
+        if (!(await runRingBench(mkLadder(2048), true, 150000, 200000, 60))) r5P101AMalformedSafe = false;
+
+        // R13-P2-02: 고정 시드 Treap 퇴화 유발 우선순위 정렬 comb(4096) — AVL 최악 O(n log n) cmpCalls ≤ 350,000 검증!
+        const mkComb = (k) => {
+          let rng = 0x9e3779b9;
+          const np = () => { rng = (rng ^ (rng << 13)) >>> 0; rng = (rng ^ (rng >>> 17)) >>> 0; rng = (rng ^ (rng << 5)) >>> 0; return rng; };
+          const idx = Array.from({ length: k }, (_, i) => ({ i, r: Math.min(np(), np()) })).sort((a, b) => a.r - b.r);
+          const pts = [];
+          idx.forEach(({ i }, j) => { const y = 3730000 + 4 * j; pts.push([12720000, y], [12700000 + i, y + 1], [12720000, y + 2]); });
+          pts.push([12725000, 3730000 + 4 * k - 2], [12725000, 3730000], pts[0]);
+          return pts.map(([x, y]) => [x / 1e5, y / 1e5]);
+        };
+        if (!(await runRingBench(mkComb(4096), true, 220000, 350000, 60))) r5P101AMalformedSafe = false;
+
+        // 대각선 톱니바퀴 자체교차(50번·52번 톱니 교환) 계측 즉시 거부 검증!
         const badDiag = diag8192.map(pt => [...pt]);
         const tmpD = badDiag[50]; badDiag[50] = badDiag[52]; badDiag[52] = tmpD;
-        const gBadDiag = JSON.parse(JSON.stringify(geoMain));
-        const rBadDiag = gBadDiag.regions.find(r => r.kb_code === "4113500000");
-        rBadDiag.polys = [badDiag];
-        rBadDiag.bbox = bboxOfRing(badDiag);
-        rBadDiag.centroid = [(rBadDiag.bbox[0] + rBadDiag.bbox[2]) / 2, (rBadDiag.bbox[1] + rBadDiag.bbox[3]) / 2];
-        const emBadDiag = runEnv({
-          fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => gBadDiag } : undefined,
+        if (!(await runRingBench(badDiag, false, 30000, 120000, 40))) r5P101AMalformedSafe = false;
+
+        // R13-P1-02 (A): 초기 regions.json 503 + 비표준 코드(4199999999) 지오 마운트 후 regions 재로드 → 분당구 드로어 오픈 시 정품 지오 자동 교체 및 22개 행정동 복구!
+        const altKbGeo = JSON.parse(JSON.stringify(histBaseGeo));
+        altKbGeo.regions.find(r => r.kb_code === "4183000000").kb_code = "4199999999";
+        delete altKbGeo.meta.dong_manifest;
+        let recIdxCalls = 0, recGeoCalls = 0;
+        const emIdxRec = runEnv({
+          fetch: async (u) => {
+            if (u.includes("/api/re/regions.json")) { recIdxCalls++; return recIdxCalls === 1 ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }; }
+            if (u.includes("capital_re.json")) { recGeoCalls++; return { ok: true, status: 200, json: async () => (recGeoCalls === 1 ? altKbGeo : geoMain) }; }
+            return undefined;
+          },
         });
         await new Promise(r => setTimeout(r, 30));
-        if (emBadDiag.svg.querySelectorAll("path.re-region-path").length !== 0 || !emBadDiag.doc.getElementById("re-map-retry-btn")) {
+        await emIdxRec.win.retryLoadReRegions();
+        await new Promise(r => setTimeout(r, 25));
+        await emIdxRec.win.openReRegionDrawer("4113500000", null, null, null);
+        const recDongs = emIdxRec.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+        const recHas4183 = Boolean(emIdxRec.win.__RE_STATE.geo && emIdxRec.win.__RE_STATE.geo.regions.some(r => r.kb_code === "4183000000"));
+        if (recDongs !== 22 || !recHas4183) r5P101AMalformedSafe = false;
+
+        // R13-P1-02 (B): 정상 마운트 후 state.geo 인플레이스 변조(ring[2]=ring[0]) + 강제 갱신 중 theme 1회 예외 시 변조 롤백 거부 및 재시도 UI 표시!
+        let mutRbHits = 0, mutRbGeoC = 0;
+        const emMutRb = runEnv({
+          onWinAddListener: (t) => { if (t === "krx:themechange" && ++mutRbHits === 2) throw new Error("mutated rollback theme fault"); },
+          fetch: async (u) => u.includes("capital_re.json") ? { ok: true, status: 200, json: async () => (++mutRbGeoC === 1 ? JSON.parse(JSON.stringify(histBaseGeo)) : JSON.parse(JSON.stringify(geoMain))) } : undefined,
+        });
+        await new Promise(r => setTimeout(r, 25));
+        const mutRing = emMutRb.win.__RE_STATE.geo.regions.find(r => r.kb_code === "4113500000").polys[0];
+        mutRing[2] = [...mutRing[0]];
+        await emMutRb.win.openReRegionDrawer("4113500000", null, null, null);
+        if (emMutRb.svg.querySelectorAll("path.re-region-path").length !== 0 || !emMutRb.doc.getElementById("re-map-retry-btn") || emMutRb.win.__RE_STATE.geo !== null) {
           r5P101AMalformedSafe = false;
         }
       }

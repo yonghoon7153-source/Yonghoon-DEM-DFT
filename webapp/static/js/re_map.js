@@ -89,8 +89,6 @@
     geo: null,
     geoPromise: null,
     geoReqGen: 0,
-    validatedGeo: null,
-    validatedPrevGeo: null,
     seoulDongs: null,
     gyeonggiDongs: null,
     releaseTag: "",
@@ -1641,9 +1639,9 @@
     if (gLabels) updateProgressiveDetails();
   }
 
-  // R10-P1-01 + R12-P2-01: 완전 단순 조르당 폐곡선 O(n log n) Shamos-Hoey 평면 스위프(부모 포인터 Treap 활성 집합)!
-  // 수평·수직·대각(45°·임의 각도) 고밀도 톱니바퀴 포함 모든 단순 다각형을 O(n log n)(비교 ≤ 4n~6n)에 검증하고,
-  // 인접 180° 되돌림·교차·꼭짓점 접촉·T자 접촉·공선 중첩·다중 권선을 100% 차단!
+  // R10-P1-01 + R12-P2-01 + R13-P1-01/P2-01/P2-02: 최악 O(n log n) 보장 2-패스 직교 AVL Shamos-Hoey 평면 스위프!
+  // (1) 고정 시드 Treap 퇴화 원천 차단(AVL 높이 ≤ 1.44 log2 n), (2) 수직 X-클러스터 전이 2차 비교 원천 차단,
+  // (3) 수평우세(|dx|≥|dy|) X-스위프 + 수직우세(|dy|>|dx|) Y-스위프의 쌍대성으로 수직/준수직 벽 교차 및 1e-11 근접 접촉 100% 포착!
   function ringHasProperSelfCrossing(ring) {
     const n = Array.isArray(ring) ? ring.length - 1 : 0;
     if (n < 3) return true;
@@ -1654,12 +1652,6 @@
       const vx = b[0] - a[0], vy = b[1] - a[1];
       const len = Math.hypot(vx, vy);
       if (len <= 1e-12) return true;
-      const rev = a[0] > b[0] || (a[0] === b[0] && a[1] > b[1]);
-      const lx = rev ? b[0] : a[0];
-      const ly = rev ? b[1] : a[1];
-      const rx = rev ? a[0] : b[0];
-      const ry = rev ? a[1] : b[1];
-      const dx = rx - lx;
       segs[i] = {
         idx: i,
         ax: a[0],
@@ -1669,17 +1661,10 @@
         vx,
         vy,
         len,
-        lx,
-        ly,
-        rx,
-        ry,
-        dx,
-        slope: dx > 1e-12 ? (ry - ly) / dx : 0,
-        isVert: dx <= 1e-12,
-        minX: lx,
-        maxX: rx,
-        minY: ly < ry ? ly : ry,
-        maxY: ly > ry ? ly : ry,
+        minX: a[0] < b[0] ? a[0] : b[0],
+        maxX: a[0] > b[0] ? a[0] : b[0],
+        minY: a[1] < b[1] ? a[1] : b[1],
+        maxY: a[1] > b[1] ? a[1] : b[1],
       };
     }
     // 1) 인접 변 180° 역방향 중첩(접힘 스파이크·왕복 중첩) 차단 (전진 일직선 분할 dot > 0 은 허용)
@@ -1730,211 +1715,312 @@
       const diff = Math.abs(i - j);
       return diff <= 1 || diff === n - 1;
     };
-    // 2) 이벤트 정렬: INSERT(0) → VERTICAL(1) → DELETE(2, rx + touchEps)
-    const events = [];
-    const vertSegs = [];
-    for (let i = 0; i < n; i++) {
-      const s = segs[i];
-      if (s.isVert) {
-        vertSegs.push(s);
-        events.push({ x: (s.lx + s.rx) * 0.5, type: 1, y: s.minY, idx: i });
-      } else {
-        events.push({ x: s.lx, type: 0, y: s.ly, idx: i });
-        events.push({ x: s.rx + touchEps, type: 2, y: s.ry, idx: i });
-      }
-    }
-    events.sort((a, b) => (a.x - b.x) || (a.type - b.type) || (a.y - b.y) || (a.idx - b.idx));
 
-    // 수직/준수직 변끼리의 X-근접 클러스터 Y-스위프 O(k log k) 검증
-    if (vertSegs.length > 1) {
-      vertSegs.sort((a, b) => (a.minX - b.minX) || (a.minY - b.minY));
-      let cs = 0;
-      while (cs < vertSegs.length) {
-        let ce = cs + 1;
-        let clusterMaxX = vertSegs[cs].maxX;
-        while (ce < vertSegs.length && vertSegs[ce].minX <= clusterMaxX + touchEps) {
-          if (vertSegs[ce].maxX > clusterMaxX) clusterMaxX = vertSegs[ce].maxX;
-          ce++;
+    const makeAvl = (cmpFn) => {
+      let root = null;
+      const h = (nd) => (nd ? nd.h : 0);
+      const upd = (nd) => {
+        const lh = h(nd.left), rh = h(nd.right);
+        nd.h = (lh > rh ? lh : rh) + 1;
+      };
+      const bf = (nd) => h(nd.left) - h(nd.right);
+      const rotL = (x) => {
+        const y = x.right;
+        x.right = y.left;
+        if (y.left) y.left.parent = x;
+        y.parent = x.parent;
+        if (!x.parent) root = y;
+        else if (x === x.parent.left) x.parent.left = y;
+        else x.parent.right = y;
+        y.left = x;
+        x.parent = y;
+        upd(x);
+        upd(y);
+        return y;
+      };
+      const rotR = (y) => {
+        const x = y.left;
+        y.left = x.right;
+        if (x.right) x.right.parent = y;
+        x.parent = y.parent;
+        if (!y.parent) root = x;
+        else if (y === y.parent.left) y.parent.left = x;
+        else y.parent.right = x;
+        x.right = y;
+        y.parent = x;
+        upd(y);
+        upd(x);
+        return x;
+      };
+      const rebalance = (nd) => {
+        let cur = nd;
+        while (cur) {
+          upd(cur);
+          const b = bf(cur);
+          if (b > 1) {
+            if (bf(cur.left) < 0) rotL(cur.left);
+            cur = rotR(cur);
+          } else if (b < -1) {
+            if (bf(cur.right) > 0) rotR(cur.right);
+            cur = rotL(cur);
+          }
+          cur = cur.parent;
         }
-        if (ce - cs > 1) {
-          const cluster = vertSegs.slice(cs, ce).sort((a, b) => a.minY - b.minY);
-          for (let a = 0; a < cluster.length; a++) {
-            const v1 = cluster[a];
-            for (let b = a + 1; b < cluster.length; b++) {
-              const v2 = cluster[b];
-              if (v2.minY > v1.maxY + touchEps) break;
-              if (!isAdj(v1.idx, v2.idx) && segsTouchOrCross(v1, v2)) return true;
-            }
+      };
+      const prevNode = (u) => {
+        if (!u) return null;
+        if (u.left) {
+          let c = u.left;
+          while (c.right) c = c.right;
+          return c;
+        }
+        let c = u, p = u.parent;
+        while (p && c === p.left) { c = p; p = p.parent; }
+        return p;
+      };
+      const nextNode = (u) => {
+        if (!u) return null;
+        if (u.right) {
+          let c = u.right;
+          while (c.left) c = c.left;
+          return c;
+        }
+        let c = u, p = u.parent;
+        while (p && c === p.right) { c = p; p = p.parent; }
+        return p;
+      };
+      const insert = (val) => {
+        const nd = { val, h: 1, left: null, right: null, parent: null };
+        if (!root) {
+          root = nd;
+          return nd;
+        }
+        let cur = root, par = null, goL = false;
+        while (cur) {
+          par = cur;
+          if (cmpFn(val, cur.val) < 0) { cur = cur.left; goL = true; }
+          else { cur = cur.right; goL = false; }
+        }
+        nd.parent = par;
+        if (goL) par.left = nd;
+        else par.right = nd;
+        rebalance(par);
+        return nd;
+      };
+      const remove = (nd) => {
+        if (!nd) return;
+        if (nd.left && nd.right) {
+          let s = nd.right;
+          while (s.left) s = s.left;
+          const sPar = s.parent, sRight = s.right;
+          const ndPar = nd.parent, ndLeft = nd.left, ndRight = nd.right;
+          const sIsDirectRight = sPar === nd;
+          s.parent = ndPar;
+          if (!ndPar) root = s;
+          else if (nd === ndPar.left) ndPar.left = s;
+          else ndPar.right = s;
+          s.left = ndLeft;
+          ndLeft.parent = s;
+          let rebStart;
+          if (sIsDirectRight) {
+            s.right = sRight;
+            if (sRight) sRight.parent = s;
+            rebStart = s;
+          } else {
+            s.right = ndRight;
+            ndRight.parent = s;
+            sPar.left = sRight;
+            if (sRight) sRight.parent = sPar;
+            rebStart = sPar;
+          }
+          nd.left = nd.right = nd.parent = null;
+          rebalance(rebStart);
+          return;
+        }
+        const child = nd.left || nd.right;
+        const par = nd.parent;
+        if (child) child.parent = par;
+        if (!par) root = child;
+        else if (nd === par.left) par.left = child;
+        else par.right = child;
+        nd.left = nd.right = nd.parent = null;
+        if (par) rebalance(par);
+      };
+      const lowerBound = (predGe) => {
+        let cur = root, ans = null;
+        while (cur) {
+          if (predGe(cur.val)) { ans = cur; cur = cur.left; }
+          else cur = cur.right;
+        }
+        return ans;
+      };
+      return { insert, remove, prevNode, nextNode, lowerBound };
+    };
+
+    const runDirectionalPass = (swap) => {
+      const dirSegs = new Array(n);
+      const events = [];
+      for (let i = 0; i < n; i++) {
+        const s = segs[i];
+        const ax = swap ? s.ay : s.ax;
+        const ay = swap ? s.ax : s.ay;
+        const bx = swap ? s.by : s.bx;
+        const by = swap ? s.bx : s.by;
+        const rev = ax > bx || (ax === bx && ay > by);
+        const lx = rev ? bx : ax;
+        const ly = rev ? by : ay;
+        const rx = rev ? ax : bx;
+        const ry = rev ? ay : by;
+        const dx = rx - lx;
+        const dy = ry - ly;
+        const isMajor = swap ? dx > Math.abs(dy) : dx >= Math.abs(dy);
+        const ds = {
+          idx: i,
+          orig: s,
+          lx,
+          ly,
+          rx,
+          ry,
+          dx,
+          slope: dx > 0 ? dy / dx : 0,
+          minY: ly < ry ? ly : ry,
+          maxY: ly > ry ? ly : ry,
+          isMajor,
+        };
+        dirSegs[i] = ds;
+        if (!swap) {
+          if (dx > 0) {
+            events.push({ x: lx, type: 0, y: ly, idx: i });
+            events.push({ x: rx, type: 4, y: ry, idx: i });
+          } else {
+            events.push({ x: lx, type: 2, y: ds.minY, idx: i });
           }
         }
-        cs = ce;
+        if (isMajor && dx > 0) {
+          events.push({ x: lx - touchEps, type: -1, y: ly, idx: i });
+          events.push({ x: rx + touchEps, type: 5, y: ry, idx: i });
+        }
+        events.push({ x: ax, type: 1, y: ay, idx: i });
       }
-    }
+      events.sort((a, b) => (a.x - b.x) || (a.type - b.type) || (a.y - b.y) || (a.idx - b.idx));
 
-    // 결정론적 Xorshift32 우선순위 Treap (삭제 시 포인터 기반 회전으로 부동소수점 키 역전 영향 0건!)
-    let rng = 0x9e3779b9;
-    const nextPrio = () => {
-      rng = (rng ^ (rng << 13)) >>> 0;
-      rng = (rng ^ (rng >>> 17)) >>> 0;
-      rng = (rng ^ (rng << 5)) >>> 0;
-      return rng;
-    };
-    let root = null;
-    let sweepX = -1e18;
-    const nodeOf = new Array(n);
-    const yAt = (s, x) => {
-      const cx = x <= s.lx ? s.lx : (x >= s.rx ? s.rx : x);
-      return s.ly + (s.ry - s.ly) * ((cx - s.lx) / s.dx);
-    };
-    const cmpSeg = (a, b) => {
-      const ya = yAt(a, sweepX);
-      const yb = yAt(b, sweepX);
-      if (Math.abs(ya - yb) > 1e-13) return ya < yb ? -1 : 1;
-      if (a.slope !== b.slope) return a.slope < b.slope ? -1 : 1;
-      return a.idx - b.idx;
-    };
-    const rotLeft = (x) => {
-      const y = x.right;
-      x.right = y.left;
-      if (y.left) y.left.parent = x;
-      y.parent = x.parent;
-      if (!x.parent) root = y;
-      else if (x === x.parent.left) x.parent.left = y;
-      else x.parent.right = y;
-      y.left = x;
-      x.parent = y;
-    };
-    const rotRight = (y) => {
-      const x = y.left;
-      y.left = x.right;
-      if (x.right) x.right.parent = y;
-      x.parent = y.parent;
-      if (!y.parent) root = x;
-      else if (y === y.parent.left) y.parent.left = x;
-      else y.parent.right = x;
-      x.right = y;
-      y.parent = x;
-    };
-    const prevNode = (u) => {
-      if (!u) return null;
-      if (u.left) {
-        let c = u.left;
-        while (c.right) c = c.right;
-        return c;
-      }
-      let c = u, p = u.parent;
-      while (p && c === p.left) { c = p; p = p.parent; }
-      return p;
-    };
-    const nextNode = (u) => {
-      if (!u) return null;
-      if (u.right) {
-        let c = u.right;
-        while (c.left) c = c.left;
-        return c;
-      }
-      let c = u, p = u.parent;
-      while (p && c === p.right) { c = p; p = p.parent; }
-      return p;
-    };
-    const insertSeg = (s) => {
-      const nd = { seg: s, prio: nextPrio(), left: null, right: null, parent: null };
-      nodeOf[s.idx] = nd;
-      if (!root) {
-        root = nd;
-        return nd;
-      }
-      let cur = root, par = null, goLeft = false;
-      while (cur) {
-        par = cur;
-        if (cmpSeg(s, cur.seg) < 0) { cur = cur.left; goLeft = true; }
-        else { cur = cur.right; goLeft = false; }
-      }
-      nd.parent = par;
-      if (goLeft) par.left = nd;
-      else par.right = nd;
-      while (nd.parent && nd.prio < nd.parent.prio) {
-        if (nd === nd.parent.left) rotRight(nd.parent);
-        else rotLeft(nd.parent);
-      }
-      return nd;
-    };
-    const deleteNode = (nd) => {
-      if (!nd) return;
-      while (nd.left || nd.right) {
-        if (!nd.left) rotLeft(nd);
-        else if (!nd.right) rotRight(nd);
-        else if (nd.left.prio < nd.right.prio) rotRight(nd);
-        else rotLeft(nd);
-      }
-      if (!nd.parent) root = null;
-      else if (nd === nd.parent.left) nd.parent.left = null;
-      else nd.parent.right = null;
-      nd.parent = null;
-    };
-    const lowerBoundY = (yVal) => {
-      let cur = root, ans = null;
-      while (cur) {
-        if (yAt(cur.seg, sweepX) >= yVal) { ans = cur; cur = cur.left; }
-        else cur = cur.right;
-      }
-      return ans;
-    };
-    const checkNeighbors = (s, startPrev, startNext) => {
-      let p = startPrev;
-      for (let step = 0; step < 3 && p; step++) {
-        if (!isAdj(s.idx, p.seg.idx)) {
-          if (segsTouchOrCross(s, p.seg)) return true;
-          break;
+      let sweepX = -1e18;
+      const yAt = (ds, x) => {
+        const cx = x <= ds.lx ? ds.lx : (x >= ds.rx ? ds.rx : x);
+        return ds.ly + (ds.ry - ds.ly) * ((cx - ds.lx) / ds.dx);
+      };
+      const cmpSeg = (a, b) => {
+        const ya = yAt(a, sweepX);
+        const yb = yAt(b, sweepX);
+        if (Math.abs(ya - yb) > 1e-13) return ya < yb ? -1 : 1;
+        if (a.slope !== b.slope) return a.slope < b.slope ? -1 : 1;
+        return a.idx - b.idx;
+      };
+
+      const crossTree = !swap ? makeAvl(cmpSeg) : null;
+      const crossNodes = !swap ? new Array(n) : null;
+      const majorTree = makeAvl(cmpSeg);
+      const majorNodes = new Array(n);
+
+      const checkNeighbors = (tree, ds, pStart, nStart) => {
+        let p = pStart;
+        for (let st = 0; st < 3 && p; st++) {
+          if (!isAdj(ds.idx, p.val.idx)) {
+            if (segsTouchOrCross(ds.orig, p.val.orig)) return true;
+            break;
+          }
+          p = tree.prevNode(p);
         }
-        p = prevNode(p);
-      }
-      let nx = startNext;
-      for (let step = 0; step < 3 && nx; step++) {
-        if (!isAdj(s.idx, nx.seg.idx)) {
-          if (segsTouchOrCross(s, nx.seg)) return true;
-          break;
+        let nx = nStart;
+        for (let st = 0; st < 3 && nx; st++) {
+          if (!isAdj(ds.idx, nx.val.idx)) {
+            if (segsTouchOrCross(ds.orig, nx.val.orig)) return true;
+            break;
+          }
+          nx = tree.nextNode(nx);
         }
-        nx = nextNode(nx);
+        return false;
+      };
+
+      for (let ei = 0; ei < events.length; ei++) {
+        const ev = events[ei];
+        sweepX = ev.x;
+        if (ev.type === -1) {
+          const ds = dirSegs[ev.idx];
+          const nd = majorTree.insert(ds);
+          majorNodes[ev.idx] = nd;
+          if (checkNeighbors(majorTree, ds, majorTree.prevNode(nd), majorTree.nextNode(nd))) return true;
+        } else if (ev.type === 0) {
+          const ds = dirSegs[ev.idx];
+          const nd = crossTree.insert(ds);
+          crossNodes[ev.idx] = nd;
+          if (checkNeighbors(crossTree, ds, crossTree.prevNode(nd), crossTree.nextNode(nd))) return true;
+        } else if (ev.type === 1) {
+          const py = ev.y;
+          const band = 2.1 * touchEps;
+          const ePrev = (ev.idx - 1 + n) % n;
+          const eCurr = ev.idx;
+          let cur = majorTree.lowerBound((ds) => yAt(ds, sweepX) >= py - band);
+          if (cur) {
+            const bef = majorTree.prevNode(cur);
+            if (bef) {
+              const bi = bef.val.idx;
+              if (bi !== ePrev && bi !== eCurr) {
+                if (!isAdj(eCurr, bi) && segsTouchOrCross(segs[eCurr], bef.val.orig)) return true;
+                if (!isAdj(ePrev, bi) && segsTouchOrCross(segs[ePrev], bef.val.orig)) return true;
+              }
+            }
+          }
+          while (cur) {
+            const bi = cur.val.idx;
+            const yc = yAt(cur.val, sweepX);
+            if (bi !== ePrev && bi !== eCurr) {
+              if (!isAdj(eCurr, bi) && segsTouchOrCross(segs[eCurr], cur.val.orig)) return true;
+              if (!isAdj(ePrev, bi) && segsTouchOrCross(segs[ePrev], cur.val.orig)) return true;
+            }
+            if (yc > py + band) break;
+            cur = majorTree.nextNode(cur);
+          }
+        } else if (ev.type === 2) {
+          const ds = dirSegs[ev.idx];
+          let cur = crossTree.lowerBound((s) => yAt(s, sweepX) >= ds.minY - touchEps);
+          if (cur) {
+            const bef = crossTree.prevNode(cur);
+            if (bef && !isAdj(ds.idx, bef.val.idx) && segsTouchOrCross(ds.orig, bef.val.orig)) return true;
+          }
+          while (cur) {
+            if (!isAdj(ds.idx, cur.val.idx) && segsTouchOrCross(ds.orig, cur.val.orig)) return true;
+            if (yAt(cur.val, sweepX) > ds.maxY + touchEps) break;
+            cur = crossTree.nextNode(cur);
+          }
+        } else if (ev.type === 4) {
+          const nd = crossNodes[ev.idx];
+          if (!nd) continue;
+          const p = crossTree.prevNode(nd);
+          const nx = crossTree.nextNode(nd);
+          crossTree.remove(nd);
+          crossNodes[ev.idx] = null;
+          if (p && nx) {
+            if (checkNeighbors(crossTree, p.val, crossTree.prevNode(p), nx)) return true;
+            if (checkNeighbors(crossTree, nx.val, p, crossTree.nextNode(nx))) return true;
+          }
+        } else {
+          const nd = majorNodes[ev.idx];
+          if (!nd) continue;
+          const p = majorTree.prevNode(nd);
+          const nx = majorTree.nextNode(nd);
+          majorTree.remove(nd);
+          majorNodes[ev.idx] = null;
+          if (p && nx) {
+            if (checkNeighbors(majorTree, p.val, majorTree.prevNode(p), nx)) return true;
+            if (checkNeighbors(majorTree, nx.val, p, majorTree.nextNode(nx))) return true;
+          }
+        }
       }
       return false;
     };
 
-    for (let ei = 0; ei < events.length; ei++) {
-      const ev = events[ei];
-      sweepX = ev.x;
-      const s = segs[ev.idx];
-      if (ev.type === 0) {
-        const nd = insertSeg(s);
-        if (checkNeighbors(s, prevNode(nd), nextNode(nd))) return true;
-      } else if (ev.type === 1) {
-        let cur = lowerBoundY(s.minY - touchEps);
-        if (cur) {
-          const before = prevNode(cur);
-          if (before && !isAdj(s.idx, before.seg.idx) && segsTouchOrCross(s, before.seg)) return true;
-        }
-        while (cur) {
-          if (yAt(cur.seg, sweepX) > s.maxY + touchEps) {
-            if (!isAdj(s.idx, cur.seg.idx) && segsTouchOrCross(s, cur.seg)) return true;
-            break;
-          }
-          if (!isAdj(s.idx, cur.seg.idx) && segsTouchOrCross(s, cur.seg)) return true;
-          cur = nextNode(cur);
-        }
-      } else {
-        const nd = nodeOf[ev.idx];
-        if (!nd) continue;
-        const p = prevNode(nd);
-        const nx = nextNode(nd);
-        deleteNode(nd);
-        nodeOf[ev.idx] = null;
-        if (p && nx) {
-          if (checkNeighbors(p.seg, prevNode(p), nx)) return true;
-          if (checkNeighbors(nx.seg, p, nextNode(nx))) return true;
-        }
-      }
-    }
-    return false;
+    return runDirectionalPass(false) || runDirectionalPass(true);
   }
 
   // R8-P1-01 + R9-P1-01 + R10-P1-01 + R11-P2-02: 정확 경계 하우스도르프 동등성 판정 (단순 폐곡선 ∂A ↔ ∂B 쌍방향 캡슐 피복 + 면적·BBox 일치)!
@@ -2216,21 +2302,176 @@
     if (subBar) subBar.innerHTML = "";
     if (clearGeo) {
       state.geo = null;
-      state.validatedGeo = null;
-      state.validatedPrevGeo = null;
       state.geoPromise = null;
       state.proj = null;
       state.regionSvgGeom = {};
+      clearValidatedGeoEntries();
     }
   }
 
-  // R12-P2-01: 이미 검증 통과한 동일 세대 geo 객체의 중복 재검증 방지(isValidCapitalGeo 자체는 순수 무상태 유지)!
+  // R12-P2-01 + R13-P1-02: 비공개 클로저 내 지오 구조·좌표 이중 해시 체크섬 + 실시간 state.regionsList/expectPrevGeo 호환성 검증!
+  // 동일 세대 중복 검증을 제거하면서도 (a) regionsList 복구·갱신 불일치 및 (b) 인플레이스 변조 롤백을 100% 즉시 탐지·재검증!
+  let validatedGeoEntries = [];
+  function clearValidatedGeoEntries() {
+    validatedGeoEntries = [];
+  }
+  function computeGeoFingerprint(d) {
+    if (!d || typeof d !== "object" || Array.isArray(d)) return "";
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    const mixStr = (s) => {
+      const str = String(s);
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ ((c + i + 1) & 0xffff), 0x85ebca6b) >>> 0;
+      }
+      h1 = Math.imul(h1 ^ 0x1f, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ 0x7f, 0x85ebca6b) >>> 0;
+    };
+    const mixVal = (v) => {
+      if (typeof v === "number") mixStr(Number.isFinite(v) ? String(v) : "NaN");
+      else if (v === undefined) mixStr("\u0000U");
+      else if (v === null) mixStr("\u0000N");
+      else mixStr(typeof v + ":" + String(v));
+    };
+    const mixPts = (arr) => {
+      if (!Array.isArray(arr)) { mixStr("NP"); return; }
+      mixVal(arr.length);
+      for (let i = 0; i < arr.length; i++) {
+        const p = arr[i];
+        if (!Array.isArray(p)) { mixStr("BP"); continue; }
+        mixVal(p.length);
+        mixVal(p[0]);
+        mixVal(p[1]);
+      }
+    };
+    const m = d.meta;
+    if (!m || typeof m !== "object" || Array.isArray(m)) return "";
+    if (!Array.isArray(m.bounds_all) || m.bounds_all.length !== 4) return "";
+    mixVal(m.bounds_all[0]); mixVal(m.bounds_all[1]); mixVal(m.bounds_all[2]); mixVal(m.bounds_all[3]);
+    if (!Array.isArray(m.bounds_seoul) || m.bounds_seoul.length !== 4) return "";
+    mixVal(m.bounds_seoul[0]); mixVal(m.bounds_seoul[1]); mixVal(m.bounds_seoul[2]); mixVal(m.bounds_seoul[3]);
+    mixStr(m.dong_manifest === undefined ? "DMU" : (m.dong_manifest && typeof m.dong_manifest === "object" && !Array.isArray(m.dong_manifest) ? "DMO" : "DMB"));
+    if (!Array.isArray(d.regions)) return "";
+    mixVal(d.regions.length);
+    for (let i = 0; i < d.regions.length; i++) {
+      const r = d.regions[i];
+      if (!r || typeof r !== "object" || Array.isArray(r)) return "";
+      mixVal(r.kb_code);
+      mixVal(r.sido);
+      if (!Array.isArray(r.bbox) || r.bbox.length !== 4) return "";
+      mixVal(r.bbox[0]); mixVal(r.bbox[1]); mixVal(r.bbox[2]); mixVal(r.bbox[3]);
+      if (!Array.isArray(r.centroid) || r.centroid.length < 2) return "";
+      mixVal(r.centroid[0]); mixVal(r.centroid[1]);
+      if (!Array.isArray(r.polys)) return "";
+      mixVal(r.polys.length);
+      for (let ri = 0; ri < r.polys.length; ri++) mixPts(r.polys[ri]);
+    }
+    if (d.rivers !== undefined) {
+      if (!Array.isArray(d.rivers)) return "";
+      mixVal(d.rivers.length);
+      for (let i = 0; i < d.rivers.length; i++) {
+        const rv = d.rivers[i];
+        if (!rv || typeof rv !== "object") return "";
+        mixVal(rv.id);
+        mixPts(rv.coords);
+      }
+    } else mixStr("RU");
+    if (d.clip_seams !== undefined) {
+      if (!Array.isArray(d.clip_seams)) return "";
+      mixVal(d.clip_seams.length);
+      for (let i = 0; i < d.clip_seams.length; i++) {
+        const cs = d.clip_seams[i];
+        if (!cs || typeof cs !== "object" || Array.isArray(cs)) return "";
+        if (!Array.isArray(cs.sidos)) return "";
+        mixVal(cs.sidos.length);
+        for (let si = 0; si < cs.sidos.length; si++) mixVal(cs.sidos[si]);
+        mixPts(cs.poly);
+      }
+    } else mixStr("CSU");
+    if (d.bridges !== undefined) {
+      if (!Array.isArray(d.bridges)) return "";
+      mixVal(d.bridges.length);
+      for (let i = 0; i < d.bridges.length; i++) {
+        const br = d.bridges[i];
+        if (!br || typeof br !== "object") return "";
+        mixVal(br.name); mixVal(br.lon); mixVal(br.lat);
+      }
+    } else mixStr("BU");
+    if (d.highways !== undefined) {
+      if (!Array.isArray(d.highways)) return "";
+      mixVal(d.highways.length);
+      for (let i = 0; i < d.highways.length; i++) {
+        const hw = d.highways[i];
+        if (!hw || typeof hw !== "object") return "";
+        mixVal(hw.id); mixVal(hw.name); mixVal(hw.short); mixVal(hw.color);
+        mixPts(hw.coords);
+      }
+    } else mixStr("HWU");
+    if (d.subway_lines !== undefined) {
+      if (!Array.isArray(d.subway_lines)) return "";
+      mixVal(d.subway_lines.length);
+      for (let i = 0; i < d.subway_lines.length; i++) {
+        const sl = d.subway_lines[i];
+        if (!sl || typeof sl !== "object") return "";
+        mixVal(sl.id); mixVal(sl.name); mixVal(sl.color);
+        mixPts(sl.coords);
+        if (sl.stations !== undefined) {
+          if (!Array.isArray(sl.stations)) return "";
+          mixVal(sl.stations.length);
+          for (let si = 0; si < sl.stations.length; si++) {
+            const st = sl.stations[si];
+            if (!Array.isArray(st)) return "";
+            mixVal(st[0]); mixVal(st[1]); mixVal(st[2]);
+          }
+        }
+      }
+    } else mixStr("SU");
+    if (d.landmarks !== undefined) {
+      if (!Array.isArray(d.landmarks)) return "";
+      mixVal(d.landmarks.length);
+      for (let i = 0; i < d.landmarks.length; i++) {
+        const lm = d.landmarks[i];
+        if (!lm || typeof lm !== "object") return "";
+        mixVal(lm.kb); mixVal(lm.name); mixVal(lm.lon); mixVal(lm.lat);
+      }
+    } else mixStr("LU");
+    return `${h1.toString(16)}:${h2.toString(16)}`;
+  }
+  function rememberValidatedGeo(d) {
+    const fp = computeGeoFingerprint(d);
+    if (!fp || !Array.isArray(d.regions)) return;
+    const kbSet = new Set();
+    for (let i = 0; i < d.regions.length; i++) {
+      if (d.regions[i] && typeof d.regions[i].kb_code === "string") kbSet.add(d.regions[i].kb_code);
+    }
+    validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
+    validatedGeoEntries.unshift({ geo: d, fp, kbSet });
+    if (validatedGeoEntries.length > 2) validatedGeoEntries.length = 2;
+  }
   function isActiveGeoValidated(d, expectPrevGeo) {
-    if (!d || typeof d !== "object") return false;
-    if (d === state.geo && d === state.validatedGeo) {
-      if (!expectPrevGeo || expectPrevGeo === state.validatedPrevGeo || expectPrevGeo === d) {
+    if (!d || typeof d !== "object" || Array.isArray(d)) return false;
+    const hit = validatedGeoEntries.find((e) => e.geo === d);
+    if (hit) {
+      const curFp = computeGeoFingerprint(d);
+      if (curFp && curFp === hit.fp) {
+        if (expectPrevGeo && Array.isArray(expectPrevGeo.regions)) {
+          if (!Array.isArray(d.regions) || d.regions.length !== expectPrevGeo.regions.length) return false;
+          for (let i = 0; i < expectPrevGeo.regions.length; i++) {
+            const pk = expectPrevGeo.regions[i] && expectPrevGeo.regions[i].kb_code;
+            if (!hit.kbSet.has(pk)) return false;
+          }
+        }
+        if (Array.isArray(state.regionsList) && state.regionsList.length) {
+          for (let i = 0; i < state.regionsList.length; i++) {
+            const rk = state.regionsList[i] && state.regionsList[i].kb_code;
+            if (rk && !hit.kbSet.has(rk)) return false;
+          }
+        }
         return true;
       }
+      validatedGeoEntries = validatedGeoEntries.filter((e) => e.geo !== d);
     }
     return isValidCapitalGeo(d, expectPrevGeo);
   }
@@ -2552,10 +2793,8 @@
       state.activeHighwaysInitialized = savedHwInit;
       state.activeHighways = new Set(savedHwSet);
       state.activeLines = new Set(savedSubSet);
-      if (prevGeo && (prevGeo === state.validatedPrevGeo || isValidCapitalGeo(prevGeo))) {
+      if (isActiveGeoValidated(prevGeo)) {
         state.geo = prevGeo;
-        state.validatedGeo = prevGeo;
-        state.validatedPrevGeo = null;
         try {
           renderMap();
           renderTransportControlBars();
@@ -2602,8 +2841,7 @@
             if (state.geoPromise === myPromise) state.geoPromise = null;
             return null;
           }
-          state.validatedPrevGeo = prevGeo;
-          state.validatedGeo = d;
+          rememberValidatedGeo(d);
           state.geo = d;
           if (forceReload && hadMounted) {
             const ok = refreshMountedMapAfterGeoUpdate(prevGeo);
