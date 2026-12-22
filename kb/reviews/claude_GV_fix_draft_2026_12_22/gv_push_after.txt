@@ -1,0 +1,30 @@
+블록 지문  2단계 push c19a17a5a0f83ffd · θ push 78570f8061fcf526
+✓ s  ok          0 글자 A1 B0 지움 · ✅ 회수 push 끝 (77bce578effea62ec722e803b73bd22b7f8687e3 ·
+✓ s  pushurl     1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ s  two         1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ s  twofetch    1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ s  pushinstead 1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ s  fetchother  1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ s  ip          1 없음 A0 B0 남음 · ⛔ IP 주소 꼴이 있다 (파일:줄 03_gb_relax.out:1)|⛔ 글자 그대로 검사를 통과 못 했다 — 로그를 �
+✓ s  home        1 없음 A0 B0 남음 · ⛔ 홈 경로가 남았다 (파일:줄 03_gb_relax.out:1)|⛔ 글자 그대로 검사를 통과 못 했다 — 로그를 �
+✓ s  acct        1 없음 A0 B0 남음 · ⛔ 계정 이름이 남았다 (파일:줄 03_gb_relax.out:1)|⛔ 글자 그대로 검사를 통과 못 했다 — 로그를 �
+✓ s  cat0        1 없음 A0 B0 남음 · ⛔ 로그를 끝까지 못 보여 줬다 — 확인 글자를 �
+✓ s  cat1        1 없음 A0 B0 남음 · ⛔ 로그를 끝까지 못 보여 줬다 — 확인 글자를 �
+✓ s  lock        0 글자 A1 B0 남음 · ✅ 회수 push 끝 (76460064f931e42e5efdc46279c1823236e7dafb ·|⚠ 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_999001) 만 �
+✓ s  move        0 글자 A1 B0 남음 · ⚠ push 는 받아들여졌다 (8c12857fb036afd5feddf62f27045bc
+✓ s  lsfail      0 글자 A1 B0 남음 · ⚠ push 는 받아들여졌다 (56d2203a8273acd3045947cc44e0d68
+✓ t  ok          0 글자 A1 B0 지움 · ✅ 올렸다 — 734af1cd678c (회수 폴더 다이제스트 6b
+✓ t  pushurl     1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ t  two         1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ t  twofetch    1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ t  pushinstead 1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ t  fetchother  1 글자 A0 B0 남음 · ⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌�
+✓ t  ip          1 없음 A0 B0 남음 · ⛔ IP 주소 남음 (progress.json)|⛔ 글자 그대로 검사를 통과 못 했다 — 기록을 �
+✓ t  home        1 없음 A0 B0 남음 · ⛔ 홈 경로 남음 (progress.json)|⛔ 글자 그대로 검사를 통과 못 했다 — 기록을 �
+✓ t  acct        1 없음 A0 B0 남음 · ⛔ 계정 이름 남음 (progress.json)|⛔ 글자 그대로 검사를 통과 못 했다 — 기록을 �
+✓ t  cat0        1 없음 A0 B0 남음 · ⛔ 기록을 끝까지 못 보여 줬다 — 확인 글자를 �
+✓ t  cat1        1 없음 A0 B0 남음 · ⛔ 기록을 끝까지 못 보여 줬다 — 확인 글자를 �
+✓ t  lock        0 글자 A1 B0 남음 · ✅ 올렸다 — d43337e9bfc8 (회수 폴더 다이제스트 6b|⚠ 로컬 회수 ref (refs/gbthv1/collect/20261222_010101) 만 
+✓ t  move        0 글자 A1 B0 남음 · ⚠ push 는 받아들여졌다 (026a3ebe03f19ca3eb52743fbcec92e
+✓ t  lsfail      0 글자 A1 B0 남음 · ⚠ push 는 받아들여졌다 (026a3ebe03f19ca3eb52743fbcec92e
+맞음 28 · 어긋남 0

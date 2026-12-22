@@ -1,0 +1,1857 @@
+From a58948d58295d7784500258b779527803e136026 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 14:46:27 +0000
+Subject: [PATCH] =?UTF-8?q?DEM=2003=20GV=20=EA=B3=A0=EC=B9=A8=20=EC=A4=80?=
+ =?UTF-8?q?=EB=B9=84:=20push=20=EB=B8=94=EB=A1=9D=20=EB=91=98=20=C2=B7=20?=
+ =?UTF-8?q?=CE=B8=20=ED=8C=90=EC=A0=95=20=EB=B8=94=EB=A1=9D=20=C2=B7=202?=
+ =?UTF-8?q?=20=EB=8B=A8=EA=B3=84=20=ED=9A=8C=EC=88=98=20=EB=AA=A9=EB=A1=9D?=
+ =?UTF-8?q?=20(Codex=20GV=20=ED=9A=8C=EC=8B=A0=20=C2=B7=20agy=20=EB=8C=80?=
+ =?UTF-8?q?=EC=A1=B0=20=EC=A0=84=20=E2=80=94=20=EC=95=84=EC=A7=81=20?=
+ =?UTF-8?q?=EC=95=88=20=EB=83=84)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Codex GV 회신 (전송 NO-GO) 의 조건을 두 문서의 블록에 넣고, 칸마다 옛 문서에서 빨강 · 새 문서에서 초록을 봤다.
+- P0-1 보내는 곳: push 바로 앞에서 origin 의 받는 주소 · 보내는 주소가 저마다 한 줄이고 우리 GitHub 저장소인지 본다 (아니면 주소를 안 찍고 멈춤) · push 뒤 원격 끝을 다시 읽어 보낸 SHA 와 같을 때만 로컬 회수 ref 를 지운다 · 확인 못 하면 '받아들여졌다 · 확인 못 함' 으로 남긴다
+- P1-1 확인 글자 앞에서 회수 때와 같은 글자 그대로 검사 (홈 경로 별칭 · 계정 · 호스트 · IPv4 · IPv6 · θ 는 JSON 을 푼 글도) 를 고정한 커밋의 파일 이름 · 내용에 다시 한다 · 두 블록에서 바이트까지 같은 글 · 조회를 못 하면 멈춤
+- P1-2 기록을 끝까지 보여 줬을 때만 여덟 글자를 낸다
+- P1-3 θ §5 판정이 origin 끝의 카드와 회수 폴더도 본다 (상관없는 커밋은 그대로 통과)
+- P2-1 목록 (find · ls-files) 실패를 알아챈다 · P2-2 sha256sum --strict · P2-3 로컬 ref 정리 실패는 따로 ⚠ · P3 JSON 의 NaN · Infinity 거부
+
+시험 (이 판): 2 단계 491/491 (python 3.6.15 · 3.11 · 3.12 로도) · 변이 331/331 · θ 498/498 · 블록 변이 463/463 · 핀 81/81 · 확인 블록 74/74 · 끝-끝 79/79 · 보존 16/16 · ibb θ 93/93
+실행기 · 생성기 글은 안 바뀌었다 — 그 변이 143 · 56 은 이 커밋에서 이어 돈다.
+끝-끝 시험틀에는 가짜 git · getent 만 더했다 (새 push 블록이 보내는 주소와 passwd 줄을 읽는다).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QtbBQvJTvwH5CtkzA6CTzs
+---
+ ..._req03_stage2_fetch_block_v2_2026_12_15.md | 335 ++++++++++++++----
+ ...em_req03_theta_v1_kgy_blocks_2026_12_16.md | 191 ++++++++--
+ tools/wad/test_gbrlx010_rerun_e2e.sh          |  11 +
+ tools/wad/test_stage2_fetch_block_v2.sh       | 261 ++++++++++++--
+ tools/wad/test_theta_v1_kgy_block.sh          | 241 +++++++++++--
+ 5 files changed, 875 insertions(+), 164 deletions(-)
+
+diff --git a/kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md b/kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md
+index f53f13c15..32549549c 100644
+--- a/kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md
++++ b/kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md
+@@ -3,7 +3,7 @@ title: "DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · g
+ date: 2026-12-15
+ updated: 2026-12-22
+ tags: [dem, w_ad, grain-boundary, ibb, block, fetch]
+-status: ⏳ GV 재확인 기다림 (12-22 · 두 블록 다 새 판 · 가짜 HOME 시험 끝 · push 블록은 진짜 111 커밋에서 보기까지 통과 · Codex · agy GO 전에는 붙이지 않는다) · 아직 안 냄 · 옛 판 리뷰 이력 (GL–GU) 은 git 이력 (커밋 39c993af3)
++status: ⏳ GV 회신 고침 판 (12-22 · Codex '전송 안 됨' 의 P0-1 · P1-1 · P1-2 와 P2 · P3 를 고침 · 가짜 HOME 시험 끝 · agy 회신과 맞춰 보기 전에는 붙이지 않는다) · 아직 안 냄 · 옛 판 리뷰 이력 (GL–GU) 은 git 이력 (커밋 39c993af3)
+ confidence: medium
+ verificationStatus: unverified
+ explored: false
+@@ -15,8 +15,9 @@ evidenceScope: multi-source-primary
+ 
+ # DEM 03 2 단계 회수 블록 v2 (현행 실행기 잡)
+ 
+-⏳ **GV 재확인 기다림 (12-22)** — 두 블록 다 아래 '회수 검사 계약' 을 따르는 새 판이에요 (가짜 홈 시험 끝). Codex · agy 가 GO 하기 전에는 이 문서의 블록을 붙이지 않아요.
+-   push 블록은 12-22 에 ibb 에서 진짜 111 로컬 커밋으로 '보기' 까지만 돌려 봤어요 (입력 없이 — 마지막 문 통과 · 로그 95 줄 · 파일 12 개 · push 0 번). 새 회수 블록은 아직 진짜 기계에서 안 돌았어요.
++⏳ **GV 회신 고침 판 (12-22)** — Codex 가 앞 판 push 블록을 '전송 안 됨' 으로 돌려보냈어요: 보내는 곳을 안 봤고 (P0-1), 화면에 안 보여 주는 파일의 글자 그대로 검사가 push 직전에 없었고 (P1-1), 로그를 끝까지 못 찍어도 확인 글자를 냈어요 (P1-2).
++   이 판이 그 셋과 나머지 (목록 실패 · 정리 실패 · JSON 상수) 를 고쳤어요 (가짜 홈 시험 끝). agy 회신과 맞춰 보기 전에는 이 문서의 블록을 붙이지 않아요.
++   앞 판 push 블록은 12-22 에 ibb 에서 진짜 111 로컬 커밋으로 '보기' 까지만 돌려 봤어요 (입력 없이 — 마지막 문 통과 · 로그 95 줄 · 파일 12 개 · push 0 번). 지금 판의 두 블록은 아직 진짜 기계에서 안 돌았어요.
+ 111 · θ V1 의 기계 안 회수는 12-22 에 옛 블록 (커밋 39c993af3) 으로 끝났어요. 111 의 로컬 커밋 (부모 `220390aeb` · 파일 29 개 · 영수증 4 · 사후 검사 0 · 증명 4 줄) 은 재확인 뒤 이 문서의 새 push 블록이 그대로 보내요 (시험 `gv12` · `pc02` 가 그 꼴).
+ 
+ 트랙 = W_ad (DEM-DFT) · DEM 요청 03 · 1저자 = 사용자. 허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §21 **발견 ②** 를 막는 회수 쪽 절반이에요.
+@@ -46,7 +47,7 @@ evidenceScope: multi-source-primary
+ - **읽기만:** 잡 폴더 `~/work/ibb_jobs/<이름>_<잡 번호>` · `~/work/wt_gbsep` (실행기 worktree) · 메인 저장소의 작업 폴더.
+ - **새 worktree 는 파일을 안 풀어요:** `~/work/wt_fetch<잡 번호>` 를 `--no-checkout` 으로 만들고 색인만 읽은 뒤 회수 폴더 하나만 더해 커밋해요.
+   그 커밋을 메인 저장소의 **로컬 회수 ref** `refs/gbrlx/collect/<이름>_<번호>` 에 두고 worktree 를 지워요 (push 안 함). worktree 자리나 그 ref 가 이미 있으면 지우지 않고 ④ 에서 멈춰요.
+-- **push 는 따로:** push 블록 (아래 '## push 블록') 이 로컬 회수 ref 의 커밋을 다시 대조하고, 로그를 다 보여 준 뒤, 여덟 글자를 받아야 보내요. push 가 되면 그 로컬 ref 를 지워요.
++- **push 는 따로:** push 블록 (아래 '## push 블록') 이 로컬 회수 ref 의 커밋을 다시 대조하고, 로그를 다 보여 준 뒤, 여덟 글자를 받아야 보내요. 보내는 곳이 우리 GitHub 저장소 하나일 때만 보내고, 보낸 뒤 원격 끝이 보낸 SHA 와 같을 때만 그 로컬 ref 를 지워요.
+   회수를 버리려면 (로그에서 이상한 줄을 봤을 때 등) `git -C ~/work/Yonghoon-DEM-DFT update-ref -d refs/gbrlx/collect/<이름>_<번호>` — 원격 · 잡 폴더는 그대로예요 (그다음 어떻게 할지는 이 세션에서 정해요).
+ 
+ ## 붙이는 법 (두 블록)
+@@ -56,6 +57,7 @@ evidenceScope: multi-source-primary
+ 3. **로그를 읽어요.** 공개 저장소에 두면 안 되는 것 (비밀번호 · 다른 사람 이름 · 모르는 주소) 이 없으면 화면 끝의 여덟 글자를 치고 Enter. 빈 Enter 는 넘겨요.
+    이상한 줄이 있으면 다른 글자를 쳐서 멈추고, 이 세션에는 '로그 이상 <파일:줄>' 만 알려요 (그 줄의 내용은 붙이지 않아요). 멈춰도 로컬 회수 커밋은 그대로라 다시 붙일 수 있어요.
+ 4. 그다음 origin 을 확인하고 push 해요. 인증을 물으면 입력해요 → `✅ 회수 push 끝 …` → 이 세션에 '회수 끝 <이름> <번호>'.
++   `✅` 대신 `⚠ push 는 받아들여졌다 …` 가 나오면 보내졌는데 원격 끝을 다시 읽어 확인하지 못한 거예요. 다시 붙이지 말고 화면을 이 세션에 붙여 주세요 (로컬 회수 커밋은 남아 있어요).
+ 
+ ⚠ push 블록 뒤에 다른 줄을 같이 붙이지 않아요 — 여덟 글자를 묻는 자리에 그 줄이 들어가요 (그러면 push 하지 않고 멈춰요).
+ 
+@@ -66,18 +68,22 @@ evidenceScope: multi-source-primary
+ **1. 도구가 막는 것 — 회수 블록 (로컬 회수 ref 를 만들기 전에 멈춤)**
+ - 글자 그대로 검사 — 파일 내용과 파일 이름에 홈 경로 별칭 · 계정 · 호스트 이름 · IPv4 · IPv6 꼴이 있으면 멈춰요. 서식은 풀지 않아요. θ 의 JSON 은 푼 문자열도 봐요.
+ - 정한 글자 — UTF-8 이고, ASCII 0x20–0x7E · 탭 · 줄바꿈 · CR · 한글 음절 · 우리 프로그램의 글에 나오는 기호 75 개 (`SYM` — 두 실행기 · θ 드라이버와 그것이 부르는 모듈의 글자 + 진행 막대) 밖이면 멈춰요. 제어 글자 · 안 보이는 글자 · 전각 글자가 여기서 걸려요.
+-- 정한 파일 이름 — 실행기와 회수 블록이 쓰는 이름 꼴 (`NMR`) 밖이면 멈춰요. `.json` 은 JSON 으로 읽혀야 해요.
++- 정한 파일 이름 — 실행기와 회수 블록이 쓰는 이름 꼴 (`NMR`) 밖이면 멈춰요. `.json` 은 JSON 으로 읽혀야 해요 (`NaN` · `Infinity` 같은 비유한 상수는 안 받아요).
+ - `RAW_SHA256SUMS` 는 회수 폴더의 다른 파일 다와 하나씩 맞아야 해요.
++- 목록은 그 명령이 끝까지 성공했을 때만 써요 (뺀 것 · 보통 파일 · 큰 파일 · 색인 — 못 읽은 것을 '없음' 으로 읽지 않아요).
+ 
+ **2. 사람이 보는 것 — push 블록**
+ - 자유 형식 로그 (2 단계 `.log` · `.txt` · `.err` · `.tainted` · θ `.log` · `.txt`) 를 **그 회수 커밋에서 바로** · 자르지 않고 · `파일:줄` 을 붙여 다 보여 줘요. CR · 탭은 `\r` · `\t` 로 찍어요.
+ - 나머지 (`.out` · `.in` · 영수증 · 표 · JSON) 는 이름만 찍어요 — 기계가 쓴 정한 꼴이고, `.out` 은 한 폴더에 많게는 31 만 줄이라 다 못 읽어요.
+-- 화면 끝의 여덟 글자를 쳐야 push 로 넘어가요. 그 글자는 보여 준 글의 sha256 앞 여덟 자라, 보지 않고는 칠 수 없어요.
++- 화면 끝의 여덟 글자를 쳐야 push 로 넘어가요. 그 글자는 보여 준 글의 sha256 앞 여덟 자라, 보지 않고는 칠 수 없어요. 다 찍는 데 실패하면 글자를 내지 않고 멈춰요.
+ 
+ **3. push 직전에 다시 보는 것 — push 블록**
+ - 정한 이름 · 글자 · JSON · `RAW_SHA256SUMS` (위 1 과 같은 문 — 옛 회수 블록으로 만든 로컬 커밋에는 이 검사가 없었어요).
++- 글자 그대로 검사 — 보낼 커밋의 파일 이름과 내용 전부를 봐요 (화면에 안 보여 주는 `.out` · `.in` · JSON 도). 회수 블록과 같은 글이라 회수 때 통과한 것이 여기서 걸리지 않아요. 홈 · 계정 · 호스트를 못 읽으면 멈춰요.
+ - origin 끝이 회수 커밋의 부모를 품는지 · 그 끝의 입력 봉인 (2 단계) · 카드 `V1_기록_봉인` (θ) 이 회수본과 같은지 · 회수 폴더가 아직 없는지.
++- 보내는 곳 — `origin` 의 받는 주소 · 보내는 주소를 git 이 실제로 쓸 모양으로 풀어서, 저마다 한 줄이고 우리 GitHub 저장소일 때만 보내요 (아니면 주소를 찍지 않고 멈춰요).
+ - 보낼 때 원격 가지가 방금 본 그 끝일 때만 받아들이게 해요 (`--force-with-lease=<가지>:<본 끝>` · 보내는 커밋은 늘 그 끝의 바로 위라 덮어쓰기가 아니에요).
++- 보낸 뒤 원격 끝을 다시 읽어요. 보낸 SHA 와 같을 때만 로컬 회수 ref 를 지우고, 확인을 못 하면 남겨 두고 그렇게 알려요. ref 를 못 지운 것은 push 실패로 치지 않고 따로 알려요.
+ 
+ **4. 일부러 안 잡는 것**
+ - HTML · 마크다운 · 문자 참조로 쪼갠 주소 — 그려야만 이어지는데, 회수 파일을 서식으로 그리는 곳이 없어요 (GitHub · 웹앱 다 원문 그대로). 회수 파일의 줄을 마크다운 문서에 옮겨 붙일 때는 붙이는 쪽이 봐요.
+@@ -93,7 +99,7 @@ evidenceScope: multi-source-primary
+ 
+ 1. **① 끝남 · 스냅숏 · 가림 · 봉인** — 이름이 셋 중 하나 · 번호가 숫자 · 계정 · 호스트 이름 · `python3` 있음 · `squeue` 에 그 잡 없음 (조회 실패도 멈춤).
+    - 잡 폴더 맨 위의 이름 전부와 한 단 아래 `*.EXIT` 이름에 줄바꿈 · 제어 글자가 있으면 멈춰요.
+-   - 맨 위의 보통 파일을 **한 번만** 임시 폴더로 복사해요 (스냅숏). 아래 단계는 다 이 사본에서 해요. 폴더 · 링크 · `*.EXIT` 는 안 가져가고 이름만 기록에 적어요. 한 파일 50 MiB 를 넘거나 회수가 쓰는 이름이 이미 있으면 멈춰요.
++   - 맨 위의 보통 파일을 **한 번만** 임시 폴더로 복사해요 (스냅숏). 아래 단계는 다 이 사본에서 해요. 폴더 · 링크 · `*.EXIT` 는 안 가져가고 이름만 기록에 적어요 (그 목록을 못 읽으면 멈춰요). 한 파일 50 MiB 를 넘거나 회수가 쓰는 이름이 이미 있으면 멈춰요.
+    - 가림 = 홈 경로 별칭 (`$HOME` · passwd 의 홈 · `~/work` · 잡 폴더와 그 링크를 한 단씩 푼 경로 — 같은 실제 폴더로 풀리는 것만) 을 긴 것부터, 경로 경계 (앞뒤가 `[A-Za-z0-9._-]` 아님) 에서만 `~…` 로 바꿔요. `.in` · 영수증 · 봉인 파일이 바뀌면 멈춰요.
+    - `done.txt` 한 줄 · RC 0 이면 `STOPPED.txt` 없음 · RC > 0 이면 `STOP …` 한 줄 · `sha256sum -c` 통과 · `SHA256SUMS` 의 sha256 = 그 이름의 봉인 · `PSEUDO_SHA256` 있음.
+ 2. **② PP 신원** — 가린 `.out` 의 PP 줄이 다 이 잡의 `pseudo_local` 꼴이고, 가리기 전 원래 경로의 폴더 = 잡 폴더 실제 경로 + `/pseudo_local` · 파일 = 그 단계 `.in` 의 원소별 UPF 이자 `PSEUDO_SHA256` 목록에 있는 것이어야 해요.
+@@ -101,7 +107,7 @@ evidenceScope: multi-source-primary
+ 3. **③ 가리기 전 결속** — 영수증 · 사후 검사마다 실행기와 같은 꼴의 글을 스냅숏 파일로 다시 만들어 바이트로 대조해요. 결속 목록은 스냅숏 · 가린 사본을 따로 연 목록과 하나씩 맞아야 해요.
+ 4. **④ 새 worktree** — origin 가지 끝을 이 세션 전용 ref 로 받아, 그 SHA 가 `ls-remote` 가 알려 준 원격 가지와 같을 때만 써요 (공용 `FETCH_HEAD` 는 안 써요 · ref 는 받은 그대로일 때만 지워요).
+    origin 의 입력 봉인 = 스냅숏 것 · 회수 폴더가 아직 없음 · `~/work/wt_fetch<번호>` 와 로컬 회수 ref 가 아직 없음 (있으면 지우지 않고 멈춤).
+-   색인에는 '작업 폴더에 없음' 표시 (`--skip-worktree`) 를 달아요. ibb 저장소는 파일 내용을 다 갖고 있지 않은 부분 사본 (`--filter=blob:none`) 이라, 표시가 없으면 ⑥ 의 커밋이 다른 세션 파일의 내용까지 내려받아요 (12-22 옛 블록 첫 회수에서 816 MB). 커밋 내용은 같아요.
++   색인에는 '작업 폴더에 없음' 표시 (`--skip-worktree`) 를 달아요 (색인 목록을 임시 파일로 다 받은 뒤에). ibb 저장소는 파일 내용을 다 갖고 있지 않은 부분 사본 (`--filter=blob:none`) 이라, 표시가 없으면 ⑥ 의 커밋이 다른 세션 파일의 내용까지 내려받아요 (12-22 옛 블록 첫 회수에서 816 MB). 커밋 내용은 같아요.
+ 5. **⑤ 증명 · 기록 · 글자 그대로 검사**
+    - 덧붙이는 파일: `redaction_proof.txt` (가림이 바꾼 출력의 결속만 · 아래 꼴) · `sacct_<번호>.txt` (못 읽으면 빼고 계속) · `collect_<번호>.txt` (기록) · `RAW_SHA256SUMS` (줄 수 = 파일 수).
+    - 글자 그대로 검사 (계약 1) — 내용과 파일 이름에서 홈 경로 별칭 (어디든) · 계정 · 호스트 이름 (긴 이름과 첫 마디 · 대소문자 무시 · 앞뒤가 영문자 · 숫자가 아니면 — `_` 도 경계) · IPv4 (0–255 네 토막) · IPv6 꼴이 있으면 멈춰요. 서식은 안 풀고 주소를 조회하지도 않아요.
+@@ -115,11 +121,16 @@ evidenceScope: multi-source-primary
+ **push 블록**
+ 
+ 1. **① 로컬 커밋 대조** — 내용 지문 = D · 보통 파일만 · 부모 하나 · 회수 폴더만 더함 · 메시지 · 작성자.
+-2. **② 마지막 문 · 로그 다 보기** — 같은 마지막 문을 다시 보고 (옛 회수 블록이 만든 커밋에는 없던 검사예요), 자유 형식 로그를 그 커밋에서 바로 · 자르지 않고 · `파일:줄` 을 달아 다 찍어요. 그다음 여덟 글자 (보여 준 글의 sha256 앞 여덟 자) 를 물어요. 빈 줄은 넘기고, 다른 글자 · 입력 끝이면 멈춰요.
++2. **② 마지막 문 · 글자 그대로 검사 · 로그 다 보기** — 같은 마지막 문을 다시 보고 (옛 회수 블록이 만든 커밋에는 없던 검사예요), 그 커밋의 파일을 임시 폴더로 하나씩 꺼내 회수 ⑤ 와 바이트까지 같은 글자 그대로 검사를 이름과 내용에 돌려요.
++   걸리면 로그를 보여 주지 않고 `파일:줄` 만 찍고 멈춰요 (이름에 걸리면 `(파일 이름)`). 통과하면 자유 형식 로그를 그 커밋에서 바로 · 자르지 않고 · `파일:줄` 을 달아 다 찍어요.
++   다 찍혔을 때만 여덟 글자 (보여 준 글의 sha256 앞 여덟 자) 를 물어요. 빈 줄은 넘기고, 다른 글자 · 입력 끝이면 멈춰요.
+ 3. **③ origin 끝** — 회수 ④ 와 같은 방법으로 받아요. 그 끝이 회수 커밋의 부모를 품고 · 입력 봉인이 회수본과 같고 · 회수 폴더가 아직 없어야 해요. 끝이 부모 그대로면 그 커밋을, 움직였으면 새 끝 위에 같은 회수 폴더로 커밋 하나를 다시 만들어 (D 와 대조한 파일 목록을 색인에 그대로 넣어요 — 다른 세션 파일의 내용은 안 받아요) 같은 대조를 거쳐 보내요.
+-4. **④ push** — 그 SHA 하나만 · 원격 가지가 방금 본 그 끝일 때만 (`--force-with-lease=<가지>:<본 끝>`) · 태그 안 보냄. push 가 돼야 로컬 회수 ref 를 지워요. 인증을 물을 수 있어서 이 줄이 블록의 마지막 줄이에요.
++4. **④ 보내는 곳 → push → 다시 읽기** — `git remote get-url --all origin` 과 `--push --all` 이 저마다 성공하고 한 줄이고 우리 GitHub 저장소여야 해요 (`https://` · `ssh://` · `git@` 꼴 · 끝의 `.git` 은 있어도 없어도).
++   그다음 그 SHA 하나만 · 원격 가지가 방금 본 그 끝일 때만 (`--force-with-lease=<가지>:<본 끝>`) · 태그 없이 보내요. 보낸 뒤 `ls-remote` 로 원격 끝을 다시 읽어 보낸 SHA 와 같을 때만 로컬 회수 ref 를 지워요.
++   인증을 물을 수 있어서 push 와 그 뒤 확인이 블록의 마지막 줄 하나에 이어져 있어요.
+ 
+ `GV` 글은 임시 파일로 옮겨 `python3 -I` 로 불러요 (`gv()` — 두 블록 같은 줄). `python3 -c "$GV"` 로 바로 부르면 python 3.6 이 `LC_ALL=C` 에서 한글을 못 읽어 멈추기 때문이에요.
++글자 그대로 검사 글은 회수 블록의 `rd.py` 와 push 블록의 `lc.py` 가 앞부분 (`# ── 공통 끝` 줄까지) 을 바이트까지 같이 써요 — 한쪽만 고치면 시험이 빨개져요.
+ 
+ `redaction_proof.txt` 꼴 (판독이 읽는 꼴 · `tools/wad/gb_relax_parent_proofs.py` 의 `read_redaction`):
+ 
+@@ -170,7 +181,7 @@ push 블록:
+ ```text
+ == ① 이름 · 번호 · 내용 지문 꼴 → 로컬 회수 커밋 …
+   ✓ 로컬 회수 커밋 <12 자> (부모 <12 자>) · 내용 지문 = D · 파일 29 개 · 메시지 · 작성자 = ibb
+-== ② 정한 파일 이름 · 정한 글자 · … → 자유 형식 로그 (.log · .txt · .err) 를 다 보여 줌 — …
++== ② 정한 파일 이름 · 정한 글자 · … → 글자 그대로 검사 (…) → 자유 형식 로그 (.log · .txt · .err) 를 다 보여 줌 — …
+ == 01_rigid_d08p00.err (0 줄)
+ …
+ == chain.log (8 줄)
+@@ -181,20 +192,27 @@ chain.log:1  [<시각>] 시작 01_rigid_d08p00 (gpumem 줄 0)
+ == ③ origin claude/friendly-meitner-lldvar 끝 …
+   origin 끝 = 회수 커밋의 부모 (<12 자>) — 그 커밋 그대로          ← 또는 'origin 이 움직였다 (<옛> → <새>) — 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (<12 자>)'
+   ✓ 보낼 커밋 <12 자> = origin 끝 <12 자> + 회수 폴더 (내용 지문 D · 파일 29 개) · 메시지 · 작성자 = ibb
+-== ④ push — 그 SHA 만 (…)
+-✅ 회수 push 끝 (<40 자> · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 <번호>' 라고 알려 주세요
++== ④ 보내는 곳 = 우리 GitHub 저장소 하나 (…) → push — 그 SHA 만 (…) → 원격 끝을 다시 읽어 …
++✅ 회수 push 끝 (<40 자> · 원격 끝 = 보낸 SHA · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 <번호>' 라고 알려 주세요
+ ```
+ 
+-**멈추면** `⛔ …` 한 줄 (까닭) 과 `⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 …` 가 나와요. 그 두 줄을 이 세션에 붙여 주세요. 자주 볼 만한 것만 적으면:
++**멈추면** `⛔ …` 한 줄 (까닭) 과 `⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 …` 가 나와요. 그 두 줄을 이 세션에 붙여 주세요. push 까지 간 뒤의 `⚠` 줄은 멈춘 것이 아니에요 (아래 표 끝의 둘). 자주 볼 만한 것만 적으면:
+ 
+ | 찍히는 줄 | 뜻 · 할 일 |
+ |---|---|
+ | `⛔ 홈 경로가 남았다` · `계정 이름이 남았다` · `호스트 이름이 남았다` · `IP 주소 꼴이 있다` ` (파일:줄 …)` (회수 ⑤) | 글자 그대로 검사에 걸림. 커밋 전이라 원격 · 로컬 ref 는 그대로예요. 자리만 찍고 내용은 안 찍으니 그 줄째 붙여 주세요. |
+ | `⛔ 회수 폴더가 정한 꼴 밖이다 (N 곳) …` (회수 ⑥ · push ②) | 정한 이름 · 글자 · JSON · 목록 밖. `파일:줄 — 정한 글자 밖 U+…` 꼴로 자리만 찍어요. 화면째 붙여 주세요. |
++| `⛔ 뺀 것 … 목록을 못 읽었다` · `큰 파일 목록을 못 읽었다` (회수 ①) · `새 worktree 의 색인 목록을 못 읽었다` (회수 ④) | 목록을 내는 명령이 실패함. 아무것도 안 만들었거나 임시 worktree 만 남아요. 화면째 붙여 주세요. |
++| `⛔ 글자 그대로 검사를 통과 못 했다 …` (push ② · 바로 위에 `파일:줄`) | 보낼 파일의 이름이나 내용에 홈 경로 · 계정 · 호스트 · 주소가 있음. 로그도 안 보여 줬고 아무것도 안 보냈어요. `파일:줄` 만 알려 주세요. |
++| `⛔ 글자 그대로 검사에 쓸 것을 못 읽었다: 계정 · 호스트 · passwd · HOME` (push ②) | 무엇을 찾을지 몰라서 멈춤. 화면째 붙여 주세요. |
++| `⛔ 로그를 끝까지 못 보여 줬다 …` (push ②) | 화면 출력이 끊김. 여덟 글자를 안 냈어요. 다시 붙이면 처음부터 보여 줘요. |
+ | `⛔ 확인 글자가 아니다 — push 안 함` (push ②) | 다른 글자를 쳤거나 입력이 끝남. 로컬 회수 커밋은 그대로라 다시 붙이면 돼요. |
+ | `… 를 품지 않는다` · `… 입력 봉인 … 이 회수본과 다르다` · `… 가 origin 에 이미 있다` (push ③) | origin 쪽이 회수 때와 달라짐. 보내지 않아요. 이 세션에 붙여 주세요. |
++| `⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌다 …` (push ④) | `origin` 의 받는 주소나 보내는 주소가 우리 저장소가 아니거나 여럿임 (SSH 설정의 별칭으로 적은 주소도 여기서 멈춰요). 주소는 안 찍어요. 화면째 붙여 주세요. |
+ | `stale info` 로 거절된 push (push ④) | 그새 원격이 움직임. 같은 블록을 다시 붙이면 새 끝 위에 다시 만들어요 (여덟 글자도 다시 물어요). |
+ | `⛔ 이 세션 ref 정리 실패 — <이름> 가 남았다 …` | 받은 SHA 가 원격과 다르거나 그사이 옮겨진 ref 라 일부러 안 지웠어요. 그 줄도 붙여 주세요. |
++| `⚠ push 는 받아들여졌다 … 원격 끝을 다시 읽어 확인하지는 못했다` (push ④) | 보냈는데 원격 끝이 안 읽히거나 보낸 SHA 와 다름 (그새 다른 커밋이 얹혀도 이래요). 로컬 회수 ref 는 남겨 뒀어요. 다시 붙이지 말고 화면을 붙여 주세요. |
++| `⚠ 로컬 회수 ref … 만 못 지웠다` (push ④ · `✅` 다음 줄) | push 는 확인까지 끝났고 정리만 남음. 다시 붙이지 않아요. 남은 ref 는 이 세션에서 처리해요. |
+ 
+ 회수 블록이 ④ 뒤에 멈추면 `~/work/wt_fetch<번호>` 가 남을 수 있어요 (마지막 문에서 멈춘 때만 스스로 지워요). 다음 회수는 그 자리를 보고 멈추니, 지우는 줄은 이 세션에서 받아요.
+ 
+@@ -226,23 +244,29 @@ chain.log:1  [<시각>] 시작 01_rigid_d08p00 (gpumem 줄 0)
+ **환경**
+ - 확인한 QE 판 (`7.4.1`) 은 블록에 박은 값이에요. 세 토막이라 지금은 그 예외가 실제로 빼는 것이 없어요. 판이 바뀌면 블록을 새로 내요.
+ - 셸을 강제로 끊으면 `refs/gbfetch/…` 가 남을 수 있어요 (`git -C ~/work/Yonghoon-DEM-DFT for-each-ref refs/gbfetch/` 로 본 뒤 지워요).
+-- push 를 다른 곳으로 돌리는 git 설정 (`pushInsteadOf`) · 서버 훅 · 서버가 받은 뒤의 일은 못 봐요.
+-- 진짜 ibb 의 Slurm 출력 꼴 · 인증 · git · `python3` 판은 가짜 홈 시험이 못 봐요. 12-22 에 옛 회수 블록은 ibb 에서 끝까지 돌았지만, 새로 들어간 마지막 문 · 로그 보기 · push 는 아직이에요 (여기서 본 `python3` 판은 아래 '시험' · git 은 2.43 만).
++- 주소를 바꾸는 git 설정 (`pushurl` · `insteadOf` · `pushInsteadOf`) 은 git 이 실제로 쓸 주소로 풀어서 봐요. 그 아래는 못 봐요 — SSH 설정의 `HostName`, 전송 방법을 바꾸는 git 설정 (`core.sshCommand` · `remote.origin.vcs`), `/etc/hosts`, 프록시, git 훅, 서버가 받은 뒤의 일.
++- 보내는 주소의 꼴은 좁게 받아요. 우리 저장소라도 SSH 설정의 별칭, 포트를 적은 `https://` 주소, `http://` 는 멈춰요 (안전 쪽 오탐).
++- 다시 읽기는 push 바로 뒤의 한 번이에요. 그 뒤에 원격 가지가 다시 쓰이는 것은 못 봐요.
++- 진짜 ibb 의 Slurm 출력 꼴 · 인증 · git · `python3` 판은 가짜 홈 시험이 못 봐요. 12-22 에 옛 회수 블록은 ibb 에서 끝까지 돌았고 앞 판 push 블록은 보기까지 돌았지만, 새 글자 그대로 검사 · 보내는 곳 · push · 다시 읽기는 아직이에요 (여기서 본 `python3` 판은 아래 '시험' · git 은 2.43 만).
+ 
+ ## 시험
+ 
+ - **`tools/wad/test_stage2_fetch_block_v2.sh`** — 두 블록을 이 문서의 울타리에서 그대로 읽어 가짜 홈에서 돌려요. 잡 폴더는 **실제 현행 실행기** (가짜 pw.x · 가짜 UPF) 로 만들어서, 실행기의 영수증 꼴이 바뀌면 시험이 빨개져요.
+   양성 칸은 회수 (push 0 번) → push 블록에 입력 없음 (push 0 번) → 여덟 글자 (push 1 번 · origin 의 회수 폴더 내용 지문 = D) 까지 봐요. 음성 칸은 멈춘 자리 · push 0 번 · 로컬 ref · 원격 바이트가 그대로인지까지 봐요.
+   - 보는 것: 글자 그대로 검사 · PP 신원 · 결속 · 스냅숏 바꿔치기 · 부른 셸 옵션과 `GIT_*` · 커밋 훅 · 세션 ref 가로채기 · 마지막 문 (두 블록) · 여덟 글자 (틀림 · 빈 줄 · 입력 끝) · 부모를 안 품는 끝 · 봉인 다름 · push 직전 움직인 원격 · 옛 블록 커밋.
+-  - 지금 수: 구조 검사 24 + 칸 230 개의 검사 333 = 시험 357 · 변이 279 (회수 블록 237 · push 블록 42) 다 빨강 (274 개는 부분 사본 고침 바로 앞 판에서 전수로 · 그 고침에 닿는 변이와 새 5 개는 지금 판에서). 블록 안 `python3` 를 3.13 · 3.12 · 3.11 · 진짜 3.6.15 (`LC_ALL=C`) 로 바꿔도 357/357 이에요 (`S2_PY` · `S2_LC`).
++  - GV 회신 칸 (`gv20` 부터 · `gvurl`): 보내는 곳 (보내는 주소만 다름 · 둘 · 받는 주소 두 줄 · 조회 실패 · `insteadOf` · `pushInsteadOf` · 우리 것처럼 보이는 주소) · 보낸 뒤 원격이 움직임 · 안 읽힘 · ref 정리 실패 ·
++    화면에 안 보이는 파일과 파일 이름에 든 가짜 주소 · 홈 경로 · 계정 · 호스트 · 이름을 못 읽음 · 로그가 0 줄 · 1 줄 뒤 끊김 · 목록 실패 다섯. 앞 판 블록에 돌리면 새 음성 칸이 다 빨개요 (`S2_FETCH_DOC=<앞 판 문서>`).
++    가짜 git 은 `remote get-url` 이 찍는 시험용 원격 경로만 우리 GitHub 주소로 바꿔 줘요 — 블록 글은 그대로예요.
++  - 지금 수: 구조 검사 26 + 칸 265 개의 검사 465 = 시험 491 · 변이 331 (회수 블록 244 · push 블록 87) 다 빨강 (지금 판에서 전수로). 블록 안 `python3` 를 진짜 3.6.15 (`LC_ALL=C`) · 3.11 · 3.12 로 바꿔도 491/491 이에요 (`S2_PY` · `S2_LC`).
+   - `--mutate` = 블록의 검사를 한 줄씩 끄고 빨개지는지. `ONLY="c01 gv05"` · `VERBOSE=1` · `KEEP=1` 로 나눠 돌려요.
+   - 구조 시험이 두 블록의 `GV` · `NMR`/`VWR` · `gv()` 가 바이트까지 같은지, 실행기 · 런타임 lib 가 찍는 글자가 다 `SYM` 안인지도 봐요 — 실행기에 새 기호를 쓰면 여기서 빨개져요.
+-  - 옛 블록으로 만든 로컬 커밋을 새 push 블록에 넣는 칸 (`gv04` · `gv12` · `pc02`) 은 커밋 39c993af3 이 있는 저장소에서만 돌아요 (얕은 clone 에서는 안 돼요).
++  - 옛 블록으로 만든 로컬 커밋을 새 push 블록에 넣는 칸 (`gv04` · `gv12` · `pc02`) 은 커밋 39c993af3 이 있는 저장소에서만 돌아요 (얕은 clone 에서는 안 돼요). `gv25` 는 회수 때 통과한 실물 402147 의 진짜 QE 머리 줄이 push 쪽 검사도 통과하는지 봐요.
+   - 부분 사본 저장소 칸 둘 (`pc01` 새 회수 → 움직인 origin · `pc02` 옛 회수 커밋 → 앞선 friendly) 은 두 블록이 다른 세션 파일의 내용을 안 받아 오는지도 봐요 (로컬에 없는 파일 내용 수가 그대로).
+   - 시험 밖에서 본 것: 마지막 문을 ibb 에서 온 실물 회수본 (402147 · 회수 커밋 `0be078d00` 의 파일 20 개 · 진짜 QE 출력과 노드 기록) 에 돌려도 통과해요. 두 블록을 대화형 셸에 붙여 본 것 (줄마다 · 괄호 붙여넣기 · 여덟 글자 맞음 · 틀림) 도 설명대로 돌았어요.
+   - '계약: 안 잡음' 칸이 둘 있어요 (`n77` 태그로 쪼갠 IPv4 · `n83e` 강조로 쪼갠 IPv4) — 계약 4 가 바뀌면 이 칸부터 고쳐요.
+ - **`tools/wad/test_gbrlx010_rerun_e2e.sh`** — 이 블록으로 회수한 폴더를 판독 (`read --relax`) · 다시 돌리기 (`prepare --rerun`) 까지 이어 봐요. 79/79.
+ - 보존 블록 시험 `tools/wad/test_gbrlx111_preserve_block.sh` 는 다른 문서 (잡 폴더를 ibb 안에 묶어 두는 블록) 를 봐요. push 가 없어서 이번에 안 바뀌었어요. 16/16.
++- 블록 지문 (`bash` 울타리 글의 sha256 앞 16): 회수 `eec89d835199ad2a` · push `c19a17a5a0f83ffd`. 앞 판은 회수 `31e07e2d44790a0e` · push `f8f44d03466603b7` (새로 붙이지 않아요).
+ 
+ ## 블록
+ 
+@@ -257,6 +281,8 @@ import hashlib, json, re, subprocess, sys
+ SYM = "§°±²³¹½·Å×÷ΔΣαβδεθστ–—…′⁻₀₁₂₄₅₆ℹ→↔∈−∓√∥≈≠≡≤≥⏩①②③④⑤⑥⑦⑧⑨⑩⑫⑬ⓐ─▏▎▍▌▋▊▉█⚠⛔✅✓✗⟂⟨⟩"
+ def odd(t):
+     return ["U+%04X" % ord(c) for c in sorted(set(t)) if not (" " <= c <= "~" or c in "\t\r\n" or "\uac00" <= c <= "\ud7a3" or c in SYM)]
++def nan(x):
++    raise ValueError(x)
+ def main(repo, com, d, nm, vw):
+     def git(*a):
+         return subprocess.run(("git", "-C", repo) + a, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, check=True).stdout
+@@ -283,7 +309,7 @@ def main(repo, com, d, nm, vw):
+         bad += ["%s:%d — 정한 글자 밖 %s" % (n, k, " ".join(odd(l))) for k, l in enumerate(ls, 1) if odd(l)]
+         if n.endswith(".json"):
+             try:
+-                json.loads(t)
++                json.loads(t, parse_constant=nan)
+             except ValueError:
+                 bad.append("%s — JSON 으로 안 읽힌다" % n)
+         if re.fullmatch(vw, n):
+@@ -313,7 +339,6 @@ except Exception as e:
+  && S=$TMP/s && G=$TMP/g && mkdir "$S" "$G" && U=${USER:-$(id -un)} && HN=$(hostname 2>/dev/null || uname -n 2>/dev/null || true) && PH=$(getent passwd "$U" 2>/dev/null | cut -d: -f6) \
+  && cat > "$TMP/rd.py" <<'PY' &&
+ import bisect, hashlib, ipaddress, os, re, subprocess, sys
+-NC = rb"A-Za-z0-9._-"
+ WCH = re.compile(rb"[A-Za-z0-9]")   # 'a::b' 를 C++ · Fortran 이름으로 볼 앞 글자 — '_' 는 라벨 구분자라 안 든다 ('peer_fe80::7' 은 주소)
+ QE_V = b"7.4.1"   # 확인한 QE 빌드 판 (실행기 기본 PW = ~/apps/qe-7.4.1-gpu · 402147 실물 머리 줄 'v.7.4.1') — 판이 바뀌면 블록을 새로 낸다
+ HEAD = re.compile(rb"(?:[ \t]*\r?\n)*[ \t]*Program PWSCF v\.(?P<v>[0-9]+(?:\.[0-9]+){1,4}) starts on ")   # QE 머리 줄 — 파일 맨 앞 (빈 줄만 앞에) 하나
+@@ -377,23 +402,6 @@ def ip_hits(b, spans):  # 주소 꼴 자리 — 구두점 · 대괄호 · % 영
+         if v6_in(t):
+             out.append(m.start())
+     return out
+-def species(p):  # 입력 ATOMIC_SPECIES → {원소: UPF} · 카드가 하나가 아니거나 줄이 없거나 원소가 겹치면 None (gb_rigid_separation._input_species 와 같은 꼴)
+-    try:
+-        ls = open(p, "rb").read().decode("utf-8", "replace").split("\n")
+-    except OSError:
+-        return None
+-    ix = [i for i, x in enumerate(ls) if x.strip().upper() == "ATOMIC_SPECIES"]
+-    if len(ix) != 1:
+-        return None
+-    sp = {}
+-    for x in ls[ix[0] + 1:]:
+-        m = re.fullmatch(r"[ \t]*([A-Za-z][A-Za-z0-9_]*)[ \t]+[0-9.eEdD+-]+[ \t]+(\S+)[ \t]*(?:!.*)?\r?", x)
+-        if not m:
+-            break
+-        if m.group(1) in sp:
+-            return None
+-        sp[m.group(1)] = m.group(2)
+-    return sp or None
+ def say(m):  # 화면 줄은 UTF-8 바이트로 (C 로캘의 옛 python 에서도 안 깨짐)
+     sys.stdout.flush()
+     sys.stdout.buffer.write((m + "\n").encode("utf-8", "replace"))
+@@ -419,16 +427,62 @@ def variants(p):  # 경로 하나의 별칭: 그대로 · 링크를 앞에서부
+ def table(nj, ph):  # 별칭 → 바꿀 글 (홈 → ~ · 홈/work → ~/work · 잡 폴더 → ~/work/ibb_jobs/<이름>_<번호>) · 홈 = $HOME (끝 / 뺌) 과 passwd 의 홈
+     h = os.environ.get("HOME", "").rstrip("/")
+     if not h.startswith("/"):
+-        die("HOME 이 절대 경로가 아니다 — 가림을 못 정한다 (회수 안 함)")
++        die("HOME 이 절대 경로가 아니다 — 홈 경로 별칭을 못 정한다")
+     t = {}
+     for home in [h] + ([ph.rstrip("/")] if ph.rstrip("/").startswith("/") else []):
+         for sub, rep in (("", "~"), ("/work", "~/work"), ("/work/ibb_jobs/" + nj, "~/work/ibb_jobs/" + nj)):
+             for x in variants(home + sub):
+                 if t.setdefault(x, rep) != rep:
+-                    die("홈 경로 별칭 하나가 두 자리로 풀린다 — 가림을 못 정한다 (회수 안 함)")
++                    die("홈 경로 별칭 하나가 두 자리로 풀린다 — 홈 경로 별칭을 못 정한다")
+     return t
+ def keys(t):
+     return sorted(t, key=lambda k: (-len(k), k))
++def check(nj, g, u, ph, hn):  # 글자 그대로 검사 (회수 검사 계약 1) — 내용과 파일 이름: 홈 경로 별칭 (어디든) · 계정 · 호스트 이름 (긴 이름 · 첫 마디 · 대소문자 무시 · 앞뒤가 영문자 · 숫자가 아님 — '_' 도 경계) ·
++    # 주소 꼴 (ip_hits · 검증한 판 자리 하나만 뺌) · 서식은 안 푼다 · 주소는 조회하지 않는다 (꼴이면 무엇이든 멈춘다)
++    t, st = table(nj, ph), steps(g)
++    def wd(x):
++        return re.compile(rb"(?<![A-Za-z0-9])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9])", re.I)
++    pats = [("홈 경로가 남았다", re.compile(b"|".join(re.escape(os.fsencode(k)) for k in keys(t)))), ("계정 이름이 남았다", wd(u))]
++    pats += [("호스트 이름이 남았다", wd(h)) for h in sorted(set([hn, hn.split(".")[0]])) if h.lower() not in ("", "localhost", "localhost.localdomain")]
++    hit = {}
++    def add(lab, w):   # 같은 자리는 한 번만
++        if w not in hit.setdefault(lab, []):
++            hit[lab].append(w)
++    for n in sorted(os.listdir(g)):
++        b, nb, sn = open(os.path.join(g, n), "rb").read(), os.fsencode(n), shown(n)
++        for lab, x in pats:
++            if x.search(nb):
++                add(lab, sn + "(파일 이름)")
++            for k, m in enumerate(x.finditer(b)):
++                if k == 3:
++                    break
++                add(lab, "%s:%d" % (sn, b.count(b"\n", 0, m.start()) + 1))
++        if ip_hits(nb, []):
++            add("IP 주소 꼴이 있다", sn + "(파일 이름)")
++        for at in ip_hits(b, ver_spans(n, b, st))[:3]:
++            add("IP 주소 꼴이 있다", "%s:%d" % (sn, b.count(b"\n", 0, at) + 1))
++    for lab in sorted(hit, key=([l for l, _ in pats] + ["IP 주소 꼴이 있다"]).index):
++        say("⛔ %s (파일:줄 %s)" % (lab, " ".join(hit[lab][:5])))
++    sys.exit(1 if hit else 0)
++# ── 공통 끝 — 처음부터 여기까지 두 블록 (회수 rd.py · push lc.py) 이 바이트까지 같은 글 (Codex GV P1-1 — 회수 때 본 검사를 push 직전에 그대로 한 번 더)
++NC = rb"A-Za-z0-9._-"
++def species(p):  # 입력 ATOMIC_SPECIES → {원소: UPF} · 카드가 하나가 아니거나 줄이 없거나 원소가 겹치면 None (gb_rigid_separation._input_species 와 같은 꼴)
++    try:
++        ls = open(p, "rb").read().decode("utf-8", "replace").split("\n")
++    except OSError:
++        return None
++    ix = [i for i, x in enumerate(ls) if x.strip().upper() == "ATOMIC_SPECIES"]
++    if len(ix) != 1:
++        return None
++    sp = {}
++    for x in ls[ix[0] + 1:]:
++        m = re.fullmatch(r"[ \t]*([A-Za-z][A-Za-z0-9_]*)[ \t]+[0-9.eEdD+-]+[ \t]+(\S+)[ \t]*(?:!.*)?\r?", x)
++        if not m:
++            break
++        if m.group(1) in sp:
++            return None
++        sp[m.group(1)] = m.group(2)
++    return sp or None
+ md, a = sys.argv[1], sys.argv[2:]
+ if md == "names":  # 잡 폴더 이름 목록 (NUL 끝 · 맨 위 다 + 한 단 아래 .EXIT) — 줄바꿈 · 제어 글자 · 못 푼 바이트가 든 이름이면 멈춘다 (이름이 collect_<번호>.txt · RAW_SHA256SUMS 에 한 줄로 들어간다)
+     bad = [n for n in open(a[0], "rb").read().decode("utf-8", "surrogateescape").split("\0") if re.search("[\x01-\x1f\x7f-\x9f\udc80-\udcff]", n)]
+@@ -516,33 +570,8 @@ elif md == "pp":  # 가린 .out 의 PP 줄 = 이 잡의 pseudo_local (~/work/ibb
+     if bad:
+         die("PP 를 이 잡의 pseudo_local 밖에서 읽은 출력: %s — 현행 실행기 잡이 아니거나 PP 줄이 깨졌다 (회수 안 함 · 이 세션에 붙여 주세요)" % " ".join(bad))
+     open(os.path.join(os.path.dirname(g), "npp"), "w").write("%d\n" % npp)
+-elif md == "check":  # 글자 그대로 검사 (회수 검사 계약 1) — 내용과 파일 이름: 홈 경로 별칭 (어디든) · 계정 · 호스트 이름 (긴 이름 · 첫 마디 · 대소문자 무시 · 앞뒤가 영문자 · 숫자가 아님 — '_' 도 경계) ·
+-    nj, g, u, ph, hn = a   # 주소 꼴 (ip_hits · 검증한 판 자리 하나만 뺌) · 서식은 안 푼다 · 주소는 조회하지 않는다 (꼴이면 무엇이든 멈춘다)
+-    t, st = table(nj, ph), steps(g)
+-    def wd(x):
+-        return re.compile(rb"(?<![A-Za-z0-9])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9])", re.I)
+-    pats = [("홈 경로가 남았다", re.compile(b"|".join(re.escape(os.fsencode(k)) for k in keys(t)))), ("계정 이름이 남았다", wd(u))]
+-    pats += [("호스트 이름이 남았다", wd(h)) for h in sorted(set([hn, hn.split(".")[0]])) if h.lower() not in ("", "localhost", "localhost.localdomain")]
+-    hit = {}
+-    def add(lab, w):   # 같은 자리는 한 번만
+-        if w not in hit.setdefault(lab, []):
+-            hit[lab].append(w)
+-    for n in sorted(os.listdir(g)):
+-        b, nb, sn = open(os.path.join(g, n), "rb").read(), os.fsencode(n), shown(n)
+-        for lab, x in pats:
+-            if x.search(nb):
+-                add(lab, sn + "(파일 이름)")
+-            for k, m in enumerate(x.finditer(b)):
+-                if k == 3:
+-                    break
+-                add(lab, "%s:%d" % (sn, b.count(b"\n", 0, m.start()) + 1))
+-        if ip_hits(nb, []):
+-            add("IP 주소 꼴이 있다", sn + "(파일 이름)")
+-        for at in ip_hits(b, ver_spans(n, b, st))[:3]:
+-            add("IP 주소 꼴이 있다", "%s:%d" % (sn, b.count(b"\n", 0, at) + 1))
+-    for lab in sorted(hit, key=([l for l, _ in pats] + ["IP 주소 꼴이 있다"]).index):
+-        say("⛔ %s (파일:줄 %s)" % (lab, " ".join(hit[lab][:5])))
+-    sys.exit(1 if hit else 0)
++elif md == "check":
++    check(*a)
+ elif md == "one":  # 영수증 · 사후 검사 일대일 — 목록 find 가 한 줄만 내고 실패해도 그 목록으로 증명을 만들어 보내지 않게
+     s, g, rl, bf = a   #   ③ 결속 목록 (차례 그대로 · 같은 이름 둘 없음) = 스냅숏 find 목록 (NUL 끝 · 끝 코드는 셸이 봄) = 스냅숏 · 가린 사본을 따로 연 목록 (보통 파일 · 이름)
+     def own(d):
+@@ -610,9 +639,9 @@ PY
+  && { case $'\n'"$SQ"$'\n' in *$'\n'"$J"$'\n'*) echo "⛔ 잡 $J 이 아직 큐에 있다 — 큐에서 빠진 뒤 다시"; false;; esac; } \
+  && { [ -d "$JD" ] || { echo "⛔ 잡 폴더 없음: ~/work/ibb_jobs/${N}_$J"; false; }; } \
+  && { ( cd "$JD" && find . -mindepth 1 -maxdepth 2 \( ! -path './*/*' -o -name '*.EXIT' \) -printf '%P\0' ) > "$TMP/nm" || { echo "⛔ 잡 폴더 이름 목록을 못 읽었다 (find 끝 코드) — 회수 안 함"; false; }; } && python3 -I "$TMP/rd.py" names "$TMP/nm" \
+- && X=$(cd "$JD" && find . -maxdepth 2 -name '*.EXIT' -printf '%P ') && SK=$(cd "$JD" && find . -mindepth 1 -maxdepth 1 \( ! -type f -o -name '*.EXIT' \) -printf '%f(%y)\n' | LC_ALL=C sort | tr '\n' ' ') \
+- && { ( cd "$JD" && find . -maxdepth 1 -type f ! -name '*.EXIT' -exec cp -P -t "$S" -- {} + ) && [ -z "$(find "$S" -mindepth 1 ! -type f)" ] || { echo "⛔ 잡 폴더를 스냅숏으로 복사하지 못했다 (회수 안 함)"; false; }; } \
+- && { BIG=$(cd "$S" && find . -maxdepth 1 -type f -size +"$CAP"c -printf '%f(%s B) '); [ -z "$BIG" ] || { echo "⛔ $CAP B 를 넘는 파일 — 저장소에 안 올린다: $BIG"; false; }; } \
++ && { X=$(cd "$JD" && find . -maxdepth 2 -name '*.EXIT' -printf '%P ') && ( cd "$JD" && find . -mindepth 1 -maxdepth 1 \( ! -type f -o -name '*.EXIT' \) -printf '%f(%y)\n' ) > "$TMP/sk0" && LC_ALL=C sort "$TMP/sk0" > "$TMP/sk" && SK=$(tr '\n' ' ' < "$TMP/sk") || { echo "⛔ 뺀 것 (폴더 · EXIT) 목록을 못 읽었다 (find · sort 끝 코드) — 회수 안 함"; false; }; } \
++ && { ( cd "$JD" && find . -maxdepth 1 -type f ! -name '*.EXIT' -exec cp -P -t "$S" -- {} + ) && NF0=$(find "$S" -mindepth 1 ! -type f) && [ -z "$NF0" ] || { echo "⛔ 잡 폴더를 스냅숏으로 복사하지 못했다 (회수 안 함)"; false; }; } \
++ && { BIG=$(cd "$S" && find . -maxdepth 1 -type f -size +"$CAP"c -printf '%f(%s B) ') || { echo "⛔ 큰 파일 목록을 못 읽었다 (find 끝 코드) — 회수 안 함"; false; }; } && { [ -z "$BIG" ] || { echo "⛔ $CAP B 를 넘는 파일 — 저장소에 안 올린다: $BIG"; false; }; } \
+  && python3 -I "$TMP/rd.py" redact "${N}_$J" "$S" "$G" "$PH" && IFS=' ' read -r NF K < "$TMP/nk" \
+  && { [ -s "$S/done.txt" ] || { echo "⛔ done.txt 없음 — 실행기가 끝을 안 적었다"; false; }; } \
+  && { DRC=$(sed -nE 's/^RC=([0-9]+) WALL_S=[0-9]+$/\1/p' "$S/done.txt") || true; } \
+@@ -650,7 +679,8 @@ PY
+  && { ! git -C "$MAIN" rev-parse --verify -q "$CR" >/dev/null || { echo "⛔ 로컬 회수 ref $CR 가 이미 있다 — 지우지 않는다 (앞 회 회수 커밋 · push 블록으로 보내거나 이 세션에 붙여 주세요)"; false; }; } \
+  && FR=refs/gbfetch/w$J-$(printf '%s' "${TMP##*/}" | tr -c 'A-Za-z0-9' '-') && { git -C "$MAIN" fetch -q origin "+refs/heads/$B:$FR"; FRC=$?; FS=$(git -C "$MAIN" rev-parse --verify -q "$FR^{commit}" 2>/dev/null); RS=; LR=$(GIT_TERMINAL_PROMPT=0 git -C "$MAIN" ls-remote origin "refs/heads/$B" 2>/dev/null); LRC=$?; [ "$LRC" = 0 ] && RS=$(printf '%s\n' "$LR" | awk -v r="refs/heads/$B" '$2 == r { n++; s = $1; if ($0 != s "\t" r || length(s) != 40 || s ~ /[^0-9a-f]/) bad = 1 } END { if (n == 1 && !bad) print s }'); [ -n "$FS" ] && [ "$FS" = "$RS" ] && FOK=1; { [ "$FRC" = 0 ] && [ -n "$FS" ] || { echo "⛔ origin $B 를 이 세션 ref 로 못 받았다 (fetch 끝 코드 $FRC) — 회수 안 함"; false; }; } && { [ -n "$FOK" ] || { echo "⛔ 이 세션 ref 의 SHA (${FS:0:12}) 가 원격 가지 (ls-remote ${RS:-못 읽음}) 와 다르다 — 받은 뒤 다른 것이 그 ref 를 옮겼거나 원격이 움직였다 · 회수 안 함 (그 ref 는 안 지운다 · ls-remote 끝 코드 $LRC — 0 이고 '<SHA><탭>refs/heads/$B' 꼴 줄이 하나일 때만 읽은 것으로 본다)"; false; }; }; } \
+  && BASE=$FS && { git -C "$MAIN" update-ref -d "$FR" "$FS" || { echo "⛔ 이 세션 ref 를 받은 SHA 로 못 지웠다 (그사이 다른 것이 옮겼거나 지우기 실패) — 회수 안 함"; false; }; } \
+- && git -C "$MAIN" worktree prune && git -C "$MAIN" worktree add -q --no-checkout --detach "$W" "$BASE" && git -C "$W" read-tree "$BASE" && git -C "$W" ls-files -z | git -C "$W" update-index -z --skip-worktree --stdin \
++ && git -C "$MAIN" worktree prune && git -C "$MAIN" worktree add -q --no-checkout --detach "$W" "$BASE" && git -C "$W" read-tree "$BASE" \
++ && { git -C "$W" ls-files -z > "$TMP/ix" && [ -s "$TMP/ix" ] && git -C "$W" update-index -z --skip-worktree --stdin < "$TMP/ix" || { echo "⛔ 새 worktree 의 색인 목록을 못 읽었다 (git 끝 코드) — 회수 안 함 (~/work/wt_fetch$J 는 남는다)"; false; }; } \
+  && git --no-pager -C "$W" log -1 --format='  판 %h %s' "$BASE" | cut -c1-90 \
+  && { git -C "$W" show "$BASE:$I/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" || { echo "⛔ origin 의 $I/SHA256SUMS 가 잡 폴더 것과 다르다"; false; }; } \
+  && { ! git -C "$W" cat-file -e "$BASE:$DST" 2>/dev/null || { echo "⛔ $DST 가 origin 에 이미 있다 — 덮지 않는다"; false; }; } \
+@@ -692,7 +722,7 @@ PY
+ 
+ ```bash
+ set +H
+-# 검사용 · run 아님 — 2 단계 회수 블록이 이 저장소 로컬 ref (refs/gbrlx/collect/<이름>_<번호>) 에 둔 회수 커밋을 다시 대조하고 (내용 지문 D) · 정한 파일 이름 · 정한 글자 밖이면 멈추고 · 자유 형식 로그를 다 보여 준 뒤 (확인 여덟 글자를 쳐야 이어감) 그 내용만 claude/friendly-meitner-lldvar 에 push · origin 이 움직였으면 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 · 잡 폴더 · ~/work/wt_gbsep 는 안 건드림
++# 검사용 · run 아님 — 2 단계 회수 블록이 이 저장소 로컬 ref (refs/gbrlx/collect/<이름>_<번호>) 에 둔 회수 커밋을 다시 대조하고 (내용 지문 D) · 정한 파일 이름 · 정한 글자 밖이거나 홈 경로 · 계정 · 호스트 이름 · 주소 꼴이 있으면 멈추고 · 자유 형식 로그를 다 보여 준 뒤 (확인 여덟 글자를 쳐야 이어감) 그 내용만 우리 GitHub 저장소의 claude/friendly-meitner-lldvar 에 push · 원격 끝이 보낸 SHA 일 때만 로컬 ref 를 지움 · origin 이 움직였으면 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 · 잡 폴더 · ~/work/wt_gbsep 는 안 건드림
+ N=FILL_JOB_NAME; J=FILL_JOBID; D=FILL_DIGEST
+ B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; DST=db/raw/dem_req03_gb_relax_stage2_2026_12_15/${N}_$J; CR=refs/gbrlx/collect/${N}_$J
+ NMR='(?:[0-9]{2}_[A-Za-z0-9_.-]+\.(?:in|out|err|receipt|postcheck|tainted)(?:\.incomplete_[0-9]{8}_[0-9]{6})?|[A-Za-z0-9_][A-Za-z0-9_-]*\.(?:txt|log|json|csv|tainted)|SHA256SUMS|PSEUDO_SHA256|RAW_SHA256SUMS)'; VWR='[^/]*\.(?:txt|log|err|tainted)(?:\.incomplete_[0-9]{8}_[0-9]{6})?'
+@@ -701,6 +731,8 @@ import hashlib, json, re, subprocess, sys
+ SYM = "§°±²³¹½·Å×÷ΔΣαβδεθστ–—…′⁻₀₁₂₄₅₆ℹ→↔∈−∓√∥≈≠≡≤≥⏩①②③④⑤⑥⑦⑧⑨⑩⑫⑬ⓐ─▏▎▍▌▋▊▉█⚠⛔✅✓✗⟂⟨⟩"
+ def odd(t):
+     return ["U+%04X" % ord(c) for c in sorted(set(t)) if not (" " <= c <= "~" or c in "\t\r\n" or "\uac00" <= c <= "\ud7a3" or c in SYM)]
++def nan(x):
++    raise ValueError(x)
+ def main(repo, com, d, nm, vw):
+     def git(*a):
+         return subprocess.run(("git", "-C", repo) + a, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, check=True).stdout
+@@ -727,7 +759,7 @@ def main(repo, com, d, nm, vw):
+         bad += ["%s:%d — 정한 글자 밖 %s" % (n, k, " ".join(odd(l))) for k, l in enumerate(ls, 1) if odd(l)]
+         if n.endswith(".json"):
+             try:
+-                json.loads(t)
++                json.loads(t, parse_constant=nan)
+             except ValueError:
+                 bad.append("%s — JSON 으로 안 읽힌다" % n)
+         if re.fullmatch(vw, n):
+@@ -753,7 +785,151 @@ except Exception as e:
+ { ( set +f +C && IFS=$' \t\n' && shopt -u nocasematch nullglob failglob nocaseglob && { unset GLOBIGNORE $(git rev-parse --local-env-vars) 2>/dev/null || { echo "⛔ 부른 셸의 GLOBIGNORE · GIT_* 를 못 풀었다 (읽기 전용) — 새 셸에서 다시"; false; }; } && FR= && FS= && FOK= && TMP=$(mktemp -d) && trap 'rm -rf "$TMP"; [ -n "$FR" ] && Y=$(git -C "$MAIN" rev-parse --verify -q "$FR" 2>/dev/null) && if [ -n "$FOK" ] && git -C "$MAIN" update-ref -d "$FR" "$FS" 2>/dev/null; then echo "  ✓ 이 세션 ref 지움 ($FR · 받은 ${FS:0:12} = 원격 가지 · 그대로였다)"; else echo "⛔ 이 세션 ref 정리 실패 — $FR 가 남았다 (받은 ${FS:-?} · 원격 가지 ${RS:-못 읽음} · 지금 $Y · 받은 SHA 가 원격 가지 (ls-remote) 와 같고 ref 가 그대로일 때만 지운다 · 이 세션에 붙여 주세요)"; fi' EXIT && h64() { local x; [ -f "$1" ] && [ ! -L "$1" ] && x=$(sha256sum < "$1") && x=${x%% *} && [ ${#x} = 64 ] && case $x in *[!0-9a-f]*) false;; esac && printf '%s' "$x"; } \
+  && gv() { printf '%s\n' "$GV" > "$TMP/gv.py" && python3 -I -c 'import io, sys; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, "utf-8"); del sys.argv[0]; exec(compile(open(sys.argv[0], encoding="utf-8").read(), "gv", "exec"))' "$TMP/gv.py" "$MAIN" "$1" "$DST" "$NMR" "$VWR" > "$TMP/view"; } \
+  && ck() { [ "$(git -C "$MAIN" rev-list --parents -n 1 "$1")" = "$1 $2" ] && git -C "$MAIN" cat-file commit "$1" | sed '1,/^$/d' | cmp -s - <(printf '%s\n' "$MSG") && [ "$(git -C "$MAIN" log -1 --format='%an <%ae> %cn <%ce>' "$1")" = "ibb <ibb@localhost> ibb <ibb@localhost>" ] && ! git -C "$MAIN" cat-file -e "$2:$DST" 2>/dev/null && git -C "$MAIN" ls-tree -r --full-tree "$1" -- "$DST" | cmp -s - "$TMP/lt" && git -C "$MAIN" diff-tree -r --no-renames --name-status "$2" "$1" > "$TMP/dt" && [ -z "$(awk -F'\t' -v d="$DST/" '!($1 == "A" && index($2, d) == 1)' "$TMP/dt")" ] && [ "$(wc -l < "$TMP/dt")" = "$(wc -l < "$TMP/lt")" ] || { echo "⛔ 커밋 ${1:0:12} 이 회수 꼴이 아니다 (부모 ${2:0:12} 하나 · 메시지 · 작성자 · 커미터 = ibb · 부모에 회수 폴더 없음 · 바뀐 것 = 회수 폴더에 더한 파일만 · 회수 폴더 = 내용 지문 D 의 목록) — push 안 함"; false; }; } \
+- && echo "== ① 이름 · 번호 · 내용 지문 꼴 → 로컬 회수 커밋 ($CR) · 내용 지문 = D · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 메시지 · 작성자 = ibb · 보통 파일)" \
++ && ours() { local o; o=$(git -C "$1" remote get-url ${2:-} --all origin 2>/dev/null) && [ "$(printf '%s\n' "$o" | wc -l)" = 1 ] && printf '%s\n' "$o" | LC_ALL=C grep -qiE '^(https://([A-Za-z0-9._%:+=~-]+@)?github\.com/|ssh://([A-Za-z0-9._%:+=~-]+@)?github\.com(:[0-9]+)?/|([A-Za-z0-9._~-]+@)?github\.com:)yonghoon7153-source/yonghoon-dem-dft(\.git)?/?$'; } \
++ && rb() { local o; o=$(GIT_TERMINAL_PROMPT=0 git -C "$1" ls-remote origin "refs/heads/$B" 2>/dev/null) && printf '%s\n' "$o" | awk -v r="refs/heads/$B" '$2 == r { n++; s = $1; if ($0 != s "\t" r || length(s) != 40 || s ~ /[^0-9a-f]/) bad = 1 } END { if (n == 1 && !bad) print s }'; } \
++ && cat > "$TMP/lc.py" <<'PY' &&
++import bisect, hashlib, ipaddress, os, re, subprocess, sys
++WCH = re.compile(rb"[A-Za-z0-9]")   # 'a::b' 를 C++ · Fortran 이름으로 볼 앞 글자 — '_' 는 라벨 구분자라 안 든다 ('peer_fe80::7' 은 주소)
++QE_V = b"7.4.1"   # 확인한 QE 빌드 판 (실행기 기본 PW = ~/apps/qe-7.4.1-gpu · 402147 실물 머리 줄 'v.7.4.1') — 판이 바뀌면 블록을 새로 낸다
++HEAD = re.compile(rb"(?:[ \t]*\r?\n)*[ \t]*Program PWSCF v\.(?P<v>[0-9]+(?:\.[0-9]+){1,4}) starts on ")   # QE 머리 줄 — 파일 맨 앞 (빈 줄만 앞에) 하나
++def steps(g):  # 이 잡의 단계 출력 이름 — 봉인한 SHA256SUMS (① 이 sha256sum -c · 봉인 sha256 으로 확인 · 가림이 못 바꾼다) 의 'NN_<이름>.in' 줄 → 'NN_<이름>.out' (잡 폴더 파일 목록이 아니다)
++    st = set()
++    try:
++        ls = open(os.path.join(g, "SHA256SUMS"), "rb").read().decode("utf-8", "replace").splitlines()
++    except OSError:
++        return st
++    for x in ls:
++        m = re.fullmatch(r"[0-9a-f]{64}  ([0-9][0-9]_[A-Za-z0-9_.-]+)\.in", x)
++        if m:
++            st.add(m.group(1) + ".out")
++    return st
++def ver_spans(n, b, st):  # 주소 검사에서 뺄 단 하나의 자리 — 이 잡 단계 출력 (st) 맨 앞 머리 줄의 판 = 확인한 빌드 판 (QE_V) 과 글자까지 같을 때만
++    m = HEAD.match(b) if n in st else None
++    return [m.span("v")] if m and m.group("v") == QE_V else []
++def shown(n):  # 화면에 찍는 파일 이름 — ASCII · 한글 음절 밖 글자 (제어 글자 · 못 푼 바이트 …) 는 '?'
++    return re.sub("[^ -~\uac00-\ud7a3]", "?", n)
++def v6(c):
++    try:
++        ipaddress.IPv6Address(c.decode("ascii"))
++    except ValueError:
++        return False
++    return True
++def v6_in(t):  # t 를 ':' · '.' 경계 (처음 · 그 뒤 / 그 앞 · 끝) 로 자른 조각 가운데 IPv6 가 있나 — 조각은 45 자 안 (IPv6 글의 최대) ·
++    cut = [k for k in range(len(t)) if t[k:k + 1] in (b":", b".")]   # 45 자 안에 콜론 둘이 없는 자리와 ':::' 가 든 조각은 건너뛴다 (IPv6 일 수 없다 · 긴 토막도 금방 끝난다)
++    col = [k for k in cut if t[k:k + 1] == b":"]
++    en = cut + [len(t)]
++    e0 = 0
++    for i in [0] + [k + 1 for k in cut]:
++        while e0 < len(en) and en[e0] <= i:
++            e0 += 1
++        c2 = bisect.bisect_left(col, i) + 1
++        if c2 >= len(col) or col[c2] - i > 44:
++            continue
++        for q in range(e0, len(en)):
++            j = en[q]
++            c = t[i:j]
++            if j - i > 45 or b":::" in c:
++                break
++            if c.count(b":") >= 2 and c != b"::" and v6(c):
++                return True
++    return False
++def ip_hits(b, spans):  # 주소 꼴 자리 — 구두점 · 대괄호 · % 영역 이름 · 라벨 구분자 (= _ - / 공백 …) 에서 떼어 판정: IPv4 = 점 네 토막 (앞뒤 점 = 문장 부호 · 토막 0–255) ·
++    out = []           #   IPv6 = 16 진 · 콜론 · 점 토막을 ':' · '.' 경계로 다 잘라 (라벨 뒤 · 파일 확장자 · 포트 앞 — 'peer=2001:db8::7.conf' · '<주소>.csv' · '<주소>.22' · 45 자 안) ipaddress 로 (축약 · 확장 · 대문자 · IPv4 꼬리) ·
++    for m in re.finditer(rb"[0-9.]+", b):   #   '::' 하나와 영문자 · 숫자에 바로 붙은 콜론 둘 토막 'a::b' (C++ · Fortran 이름 · 앞에 점이 오면 안 붙은 것) 는 뺀다
++        ps = m.group(0).split(b".")   # 앞뒤 점 (문장 끝) 은 빈 토막이 되어 창에 안 든다
++        for j in range(len(ps) - 3):
++            q = ps[j:j + 4]
++            if all(re.match(rb"[0-9]{1,3}\Z", x) and int(x) <= 255 for x in q):
++                at = m.start() + sum(len(x) + 1 for x in ps[:j])
++                if not any(a <= at and at + len(b".".join(q)) <= z for a, z in spans):
++                    out.append(at)
++                    break
++    for m in re.finditer(rb"[0-9A-Fa-f:.]+", b):
++        t = m.group(0).strip(b".")
++        s = m.start() + len(m.group(0)) - len(m.group(0).lstrip(b"."))   # 앞 점 (라벨 뒤 점 · 문장) 을 뗀 자리 — 그 앞 글자 (점) 는 영문자가 아니라 안 붙은 것
++        if t.count(b":") < 2 or (t.count(b":") == 2 and WCH.match(b[s - 1:s])):   # 맨 앞이면 b[-1:0] = 빈 조각 (안 걸림)
++            continue
++        if v6_in(t):
++            out.append(m.start())
++    return out
++def say(m):  # 화면 줄은 UTF-8 바이트로 (C 로캘의 옛 python 에서도 안 깨짐)
++    sys.stdout.flush()
++    sys.stdout.buffer.write((m + "\n").encode("utf-8", "replace"))
++    sys.stdout.buffer.flush()
++def die(m):
++    say("⛔ " + m)
++    sys.exit(3)
++def variants(p):  # 경로 하나의 별칭: 그대로 · 링크를 앞에서부터 한 단씩 푼 중간 경로 · 실제 경로 (realpath) — 다 그 실제 폴더로 풀리는 것만 (링크 대상의 '..' 을 글자로 줄인
++    rp = os.path.realpath(p)  # 경로 base/b/c/../home → base/b/home 는 다른 폴더라 뺀다 · 별칭은 가림에만 쓴다 · 신원 대조는 ppid)
++    v = {p, rp}
++    q = p
++    for _ in range(40):
++        a = q.split("/")
++        for i in range(2, len(a) + 1):
++            pre = "/".join(a[:i])
++            if os.path.islink(pre):
++                q = os.path.normpath(os.path.join(os.path.dirname(pre), os.readlink(pre))) + "".join("/" + x for x in a[i:])
++                v.add(q)
++                break
++        else:
++            break
++    return [x for x in v if x.startswith("/") and x.strip("/") and os.path.realpath(x) == rp]
++def table(nj, ph):  # 별칭 → 바꿀 글 (홈 → ~ · 홈/work → ~/work · 잡 폴더 → ~/work/ibb_jobs/<이름>_<번호>) · 홈 = $HOME (끝 / 뺌) 과 passwd 의 홈
++    h = os.environ.get("HOME", "").rstrip("/")
++    if not h.startswith("/"):
++        die("HOME 이 절대 경로가 아니다 — 홈 경로 별칭을 못 정한다")
++    t = {}
++    for home in [h] + ([ph.rstrip("/")] if ph.rstrip("/").startswith("/") else []):
++        for sub, rep in (("", "~"), ("/work", "~/work"), ("/work/ibb_jobs/" + nj, "~/work/ibb_jobs/" + nj)):
++            for x in variants(home + sub):
++                if t.setdefault(x, rep) != rep:
++                    die("홈 경로 별칭 하나가 두 자리로 풀린다 — 홈 경로 별칭을 못 정한다")
++    return t
++def keys(t):
++    return sorted(t, key=lambda k: (-len(k), k))
++def check(nj, g, u, ph, hn):  # 글자 그대로 검사 (회수 검사 계약 1) — 내용과 파일 이름: 홈 경로 별칭 (어디든) · 계정 · 호스트 이름 (긴 이름 · 첫 마디 · 대소문자 무시 · 앞뒤가 영문자 · 숫자가 아님 — '_' 도 경계) ·
++    # 주소 꼴 (ip_hits · 검증한 판 자리 하나만 뺌) · 서식은 안 푼다 · 주소는 조회하지 않는다 (꼴이면 무엇이든 멈춘다)
++    t, st = table(nj, ph), steps(g)
++    def wd(x):
++        return re.compile(rb"(?<![A-Za-z0-9])" + re.escape(os.fsencode(x)) + rb"(?![A-Za-z0-9])", re.I)
++    pats = [("홈 경로가 남았다", re.compile(b"|".join(re.escape(os.fsencode(k)) for k in keys(t)))), ("계정 이름이 남았다", wd(u))]
++    pats += [("호스트 이름이 남았다", wd(h)) for h in sorted(set([hn, hn.split(".")[0]])) if h.lower() not in ("", "localhost", "localhost.localdomain")]
++    hit = {}
++    def add(lab, w):   # 같은 자리는 한 번만
++        if w not in hit.setdefault(lab, []):
++            hit[lab].append(w)
++    for n in sorted(os.listdir(g)):
++        b, nb, sn = open(os.path.join(g, n), "rb").read(), os.fsencode(n), shown(n)
++        for lab, x in pats:
++            if x.search(nb):
++                add(lab, sn + "(파일 이름)")
++            for k, m in enumerate(x.finditer(b)):
++                if k == 3:
++                    break
++                add(lab, "%s:%d" % (sn, b.count(b"\n", 0, m.start()) + 1))
++        if ip_hits(nb, []):
++            add("IP 주소 꼴이 있다", sn + "(파일 이름)")
++        for at in ip_hits(b, ver_spans(n, b, st))[:3]:
++            add("IP 주소 꼴이 있다", "%s:%d" % (sn, b.count(b"\n", 0, at) + 1))
++    for lab in sorted(hit, key=([l for l, _ in pats] + ["IP 주소 꼴이 있다"]).index):
++        say("⛔ %s (파일:줄 %s)" % (lab, " ".join(hit[lab][:5])))
++    sys.exit(1 if hit else 0)
++# ── 공통 끝 — 처음부터 여기까지 두 블록 (회수 rd.py · push lc.py) 이 바이트까지 같은 글 (Codex GV P1-1 — 회수 때 본 검사를 push 직전에 그대로 한 번 더)
++w, lt, dst, a = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]   # 저장소 · 그 커밋의 파일 목록 (내용 지문 D 로 확인한 ls-tree) · 회수 폴더 · check 에 줄 다섯 (a[1] = 꺼낼 빈 폴더)
++ls = [x for x in open(lt, "rb").read().decode("utf-8", "surrogateescape").split("\n") if x]
++try:   # 움직이는 ref 를 다시 안 읽는다 — 목록에 적힌 blob 만 꺼낸다
++    for x in ls:
++        m = re.fullmatch("100644 blob ([0-9a-f]{40})\t" + re.escape(dst) + "/([^/]+)", x)
++        with open(os.path.join(a[1], m.group(2)), "xb") as f:
++            f.write(subprocess.check_output(("git", "-C", w, "cat-file", "blob", m.group(1)), stdin=subprocess.DEVNULL))
++    ok = len(ls) > 0 and len(os.listdir(a[1])) == len(ls)
++except Exception:
++    ok = False
++if not ok:
++    die("커밋에서 파일을 못 꺼냈다 — 글자 그대로 검사를 못 했다")
++check(*a)
++PY
++ echo "== ① 이름 · 번호 · 내용 지문 꼴 → 로컬 회수 커밋 ($CR) · 내용 지문 = D · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 메시지 · 작성자 = ibb · 보통 파일)" \
+  && { case $N in gbrlx111) I=db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45;; gbrlx110) I=db/inputs/dem_req03_gb_relax_2026_12_08/110_0.47;; gbrlx010r1) I=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1;; *) echo "⛔ 잡 이름 '$N' 은 이 블록 대상이 아니다 (gbrlx111 · gbrlx110 · gbrlx010r1 만)"; false;; esac; } \
+  && { printf '%s\n' "$J" | grep -qxE '[0-9]+' || { echo "⛔ 잡 번호 '$J' 가 숫자가 아니다 (셋째 줄 J= 를 채운다)"; false; }; } \
+  && { printf '%s\n' "$D" | grep -qxE '[0-9a-f]{64}' || { echo "⛔ 내용 지문 D 가 64 자 16 진이 아니다 — 회수 블록 ⑦ 의 'push 블록 셋째 줄' 을 그대로 넣는다"; false; }; } \
+@@ -765,8 +941,12 @@ except Exception as e:
+  && if git -C "$MAIN" cat-file -e "$C:$DST/redaction_proof.txt" 2>/dev/null; then NP=$(git -C "$MAIN" show "$C:$DST/redaction_proof.txt" | grep -c '^BOUND '); else NP=0; fi \
+  && MSG="DEM 03 stage 2: $J $N job folder raw (RC=$DRC, home path redacted, redaction proof $NP)" && ck "$C" "$P" \
+  && echo "  ✓ 로컬 회수 커밋 ${C:0:12} (부모 ${P:0:12}) · 내용 지문 = D · 파일 $(wc -l < "$TMP/lt") 개 · 메시지 · 작성자 = ibb" \
+- && echo "== ② 정한 파일 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 (아니면 멈춤) → 자유 형식 로그 (.log · .txt · .err) 를 다 보여 줌 — 커밋 ${C:0:12} 에서 바로 · 자르지 않음 · CR · 탭은 \\r · \\t 로" \
+- && { gv "$C"; VRC=$?; cat "$TMP/view"; [ "$VRC" = 0 ]; } \
++ && echo "== ② 정한 파일 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 → 글자 그대로 검사 (파일마다 내용 · 이름 — 홈 경로 별칭 · 계정 · 호스트 이름 · IPv4 · IPv6 꼴 · 회수 때와 같은 글) (아니면 멈춤) → 자유 형식 로그 (.log · .txt · .err) 를 다 보여 줌 — 커밋 ${C:0:12} 에서 바로 · 자르지 않음 · CR · 탭은 \\r · \\t 로" \
++ && { gv "$C" || { cat "$TMP/view"; false; }; } \
++ && { U=${USER:-$(id -un 2>/dev/null)}; HN=$(hostname 2>/dev/null || uname -n 2>/dev/null); PW=$(getent passwd "$U" 2>/dev/null); MS=; [ -n "$U" ] || MS="$MS 계정"; [ -n "$HN" ] || MS="$MS 호스트"; [ -n "$PW" ] || MS="$MS passwd"; [[ $HOME = /* ]] || MS="$MS HOME"; [ -z "$MS" ] || { echo "⛔ 글자 그대로 검사에 쓸 것을 못 읽었다:$MS — push 안 함 (로컬 회수 커밋은 그대로 · 이 화면을 이 세션에 붙여 주세요)"; false; }; } \
++ && PH=$(printf '%s\n' "$PW" | cut -d: -f6) && mkdir "$TMP/c" \
++ && { python3 -I "$TMP/lc.py" "$MAIN" "$TMP/lt" "$DST" "${N}_$J" "$TMP/c" "$U" "$PH" "$HN" || { echo "⛔ 글자 그대로 검사를 통과 못 했다 — 로그를 안 보여 주고 push 안 함 (로컬 회수 커밋은 그대로 · 이 세션에는 위 '파일:줄' 만 알려 주세요)"; false; }; } \
++ && { cat "$TMP/view" || { echo "⛔ 로그를 끝까지 못 보여 줬다 — 확인 글자를 안 낸다 · push 안 함 (로컬 회수 커밋은 그대로 · 다시 붙이면 처음부터)"; false; }; } \
+  && VH=$(h64 "$TMP/view") && VH=${VH:0:8} \
+  && { echo "── 위 로그를 읽어 주세요. 공개 저장소에 두면 안 되는 것 (비밀번호 · 다른 사람 이름 · 모르는 주소) 이 없으면 여덟 글자 $VH 를 치고 Enter, 있으면 그냥 다른 글자를 치고 이 세션에 '로그 이상 <파일:줄>' 만 알려 주세요"; A=; while [ -z "$A" ]; do IFS= read -r A || break; A=${A//[[:space:]]/}; done; [ "$A" = "$VH" ] || { echo "⛔ 확인 글자가 아니다 — push 안 함 (로컬 회수 커밋은 그대로 · 다시 붙이면 처음부터)"; false; }; } \
+  && echo "== ③ origin $B 끝 (이 세션 전용 ref 로 받아 SHA 고정 · 받은 SHA = 원격 가지 (ls-remote) 일 때만 쓰고 지움 · FETCH_HEAD 안 씀) → 회수 커밋의 부모를 품음 · 입력 봉인 (SHA256SUMS) 이 회수본과 같음 · 회수 폴더 없음 → 끝 = 부모면 그 커밋 · 움직였으면 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (꼴 · 지문 다시 대조)" \
+@@ -777,6 +957,7 @@ except Exception as e:
+  && { ! git -C "$MAIN" cat-file -e "$T:$DST" 2>/dev/null || { echo "⛔ $DST 가 origin 에 이미 있다 — 덮지 않는다 (push 안 함 · 로컬 회수 ref 는 남는다)"; false; }; } \
+  && if [ "$T" = "$P" ]; then PS=$C && echo "  origin 끝 = 회수 커밋의 부모 (${P:0:12}) — 그 커밋 그대로"; else GIT_INDEX_FILE=$TMP/idx git -C "$MAIN" read-tree "$T" && GIT_INDEX_FILE=$TMP/idx git -C "$MAIN" update-index --index-info < "$TMP/lt" && TR=$(GIT_INDEX_FILE=$TMP/idx git -C "$MAIN" write-tree --missing-ok) && PS=$(printf '%s\n' "$MSG" | env GIT_AUTHOR_NAME=ibb GIT_AUTHOR_EMAIL=ibb@localhost GIT_COMMITTER_NAME=ibb GIT_COMMITTER_EMAIL=ibb@localhost git -C "$MAIN" commit-tree "$TR" -p "$T") && echo "  origin 이 움직였다 (${P:0:12} → ${T:0:12}) — 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (${PS:0:12})"; fi \
+  && ck "$PS" "$T" && echo "  ✓ 보낼 커밋 ${PS:0:12} = origin 끝 ${T:0:12} + 회수 폴더 (내용 지문 D · 파일 $(wc -l < "$TMP/lt") 개) · 메시지 · 작성자 = ibb" \
+- && echo "== ④ push — 그 SHA 만 ($B 가 아직 ${T:0:12} 일 때만 받아들임 (lease) · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)" \
+- && git -C "$MAIN" push --no-follow-tags --force-with-lease="refs/heads/$B:$T" origin "$PS:refs/heads/$B" && git -C "$MAIN" update-ref -d "$CR" "$C" && echo "✅ 회수 push 끝 ($PS · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 $N $J' 라고 알려 주세요" ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (④ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref ($CR) 는 남는다 · 그새 원격이 움직인 것 (stale info) 이면 같은 블록을 다시 붙이면 된다 · 아니면 이 세션에 붙여 주세요)"; false; }; }
++ && echo "== ④ 보내는 곳 = 우리 GitHub 저장소 하나 (origin 의 받는 주소 · 보내는 주소) → push — 그 SHA 만 ($B 가 아직 ${T:0:12} 일 때만 받아들임 (lease) · 태그 안 보냄 · 인증을 물으면 입력 · push 줄 뒤엔 아무 줄도 없음) → 원격 끝을 다시 읽어 보낸 SHA 와 같을 때만 로컬 회수 ref 를 지움" \
++ && { ours "$MAIN" && ours "$MAIN" --push || { echo "⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌다 (origin 의 받는 주소 · 보내는 주소가 저마다 한 줄이고 우리 저장소여야 한다 · 주소는 안 찍는다) — push 안 함 (로컬 회수 ref 는 그대로 · 이 화면을 이 세션에 붙여 주세요)"; false; }; } \
++ && git -C "$MAIN" push --no-follow-tags --force-with-lease="refs/heads/$B:$T" origin "$PS:refs/heads/$B" && { RB=$(rb "$MAIN"); if [ "$RB" != "$PS" ]; then echo "⚠ push 는 받아들여졌다 ($PS) — 원격 끝을 다시 읽어 확인하지는 못했다 (지금 ${RB:-못 읽음}) · 로컬 회수 ref ($CR) 를 남겼다 · 다시 붙이지 말고 이 화면을 이 세션에 붙여 주세요"; elif git -C "$MAIN" update-ref -d "$CR" "$C" 2>/dev/null; then echo "✅ 회수 push 끝 ($PS · 원격 끝 = 보낸 SHA · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 $N $J' 라고 알려 주세요"; else echo "✅ 회수 push 끝 ($PS · 원격 끝 = 보낸 SHA) — 이 세션에 '회수 끝 $N $J' 라고 알려 주세요"; echo "⚠ 로컬 회수 ref ($CR) 만 못 지웠다 — push 는 끝났다 · 다시 붙이지 않는다 (남은 ref 는 이 세션에서 처리한다)"; fi; } ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (④ 의 push 가 안 됐으면 origin 은 그대로 · 로컬 회수 ref ($CR) 는 남는다 · 그새 원격이 움직인 것 (stale info) 이면 같은 블록을 다시 붙이면 된다 · 아니면 이 세션에 붙여 주세요)"; false; }; }
+ ```
+diff --git a/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md b/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md
+index 55d1dc7c9..c8af03310 100644
+--- a/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md
++++ b/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md
+@@ -3,7 +3,7 @@ title: "DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 
+ date: 2026-12-16
+ updated: 2026-12-22
+ tags: [dem, w_ad, grain-boundary, theta, uma, kgy, block]
+-status: ⏳ GV 재확인 기다림 (12-22 · Codex · agy GO 전에는 붙이지 않는다) — 회수 · push · 판정 블록 다 GV 판 (회수 검사 계약 · 사용자 12-22 — 글자 그대로 검사 + 정한 글자 · 이름 + 사람이 기록을 읽고 확인 여덟 글자 · 서식 풀이와 서식 목록은 뺌 · 가지 claude/friendly-meitner-lldvar) · 제출 블록 (§2) 은 얼림 · 핀 · 실행기 · CODE_SHA 그대로 · 지문 · 시험 §7 · V1 런 gbthv1_20261221_063048 (RC 0 · 15/15 · 봉인 · 값 안 봄) 은 §2 c382d2de11c1db4e 로 돌았다 · 앞 판 (GL – GU-C) 이력은 git 커밋 39c993af3 의 이 문서
++status: ⏳ GV 회신 고침 판 (12-22 · Codex '전송 안 됨' 의 P0-1 · P1-1 · P1-2 와 P1-3 · P2 · P3 를 고침 · agy 회신과 맞춰 보기 전에는 붙이지 않는다) — 회수 · push · 판정 블록 다 GV 회신 고침 판 (회수 검사 계약 · 사용자 12-22 — 글자 그대로 검사 + 정한 글자 · 이름 + 사람이 기록을 읽고 확인 여덟 글자 · 서식 풀이와 서식 목록은 뺌 · 가지 claude/friendly-meitner-lldvar) · 제출 블록 (§2) 은 얼림 · 핀 · 실행기 · CODE_SHA 그대로 · 지문 · 시험 §7 · V1 런 gbthv1_20261221_063048 (RC 0 · 15/15 · 봉인 · 값 안 봄) 은 §2 c382d2de11c1db4e 로 돌았다 · 앞 판 (GL – GU-C) 이력은 git 커밋 39c993af3 의 이 문서
+ confidence: medium
+ verificationStatus: unverified
+ explored: false
+@@ -15,8 +15,9 @@ evidenceScope: multi-source-primary
+ 
+ # DEM 03 θ 카드 V1 단독 — kgy 블록과 클라우드 판정
+ 
+-⏳ **GV 재확인 기다림 (12-22)** — 회수 (§4) · push (§4-1) · 판정 (§5) 블록이 다 새 판이에요 (회수 검사 계약 = `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` · 가짜 홈 시험 §7). Codex · agy 가 GO 하기 전에는 이 문서의 블록을 붙이지 않아요.
+-111 · θ V1 의 이 기계 안 회수는 사용자에게 준 한 줄 명령 — 커밋 39c993af3 의 옛 블록 — 으로 해요. 그렇게 만든 로컬 회수 커밋도 새 push 블록이 그대로 올려요 (정한 글자 밖 글자가 있으면 멈춰요 · §7 p16).
++⏳ **GV 회신 고침 판 (12-22)** — Codex 가 앞 판 push 블록을 '전송 안 됨' 으로 돌려보내서 고쳤어요: 보내는 곳 확인과 보낸 뒤 다시 읽기 (P0-1), push 직전의 글자 그대로 검사 (P1-1), 기록을 끝까지 보여 줬을 때만 확인 글자 (P1-2), 판정 블록의 origin 끝 다시 보기 (P1-3).
++회수 (§4) · push (§4-1) · 판정 (§5) 블록이 다 새 판이에요 (회수 검사 계약 = `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` · 가짜 홈 시험 §7). agy 회신과 맞춰 보기 전에는 이 문서의 블록을 붙이지 않아요.
++111 · θ V1 의 기계 안 회수는 12-22 에 커밋 39c993af3 의 옛 블록으로 끝났어요. 그렇게 만든 로컬 회수 커밋도 새 push 블록이 그대로 올려요 (정한 글자 밖 글자가 있으면 멈춰요 · §7 p16).
+ 
+ 트랙 = W_ad (DEM-DFT) · DEM 요청 03 갈래 A (θ UMA 길) · 1저자 = 사용자.
+ θ 개정 4 (`D-2026-12-15-dem-req03-gb-theta-uma-amend4-v1-kgy` · active) 가 V1 단독 (v1-run → v1-judge) 의 기계를 ibb 에서 kgy 로 옮겼어요.
+@@ -31,7 +32,7 @@ ibb 판 블록 (`kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md`) 은 
+ | ① 제출 | 사용자 · kgy | 사본 없음 (tmux `gbthv1` · 봉인된 · 끝나지 않은 폴더 — 무효 런 (이름 · 봉인 sha256 = `VOID`) 만 빼고) → worktree 받기 → 입력 · 코드 sha256 = 핀 → 실행기 검사 (판 다섯 · 체크포인트 · 홈 · GPU 문턱 · 도는 사본 · CPU 결박 탐침) → tmux 안에서 실행기 | §2 |
+ | ② 감시 | 사용자 · kgy | `watch -n 30` (값 없음 · 진행 · GPU · 봉인 ✓) | §3 |
+ | ③ 회수 | 사용자 · kgy | 봉인된 폴더 하나 (무효 런은 빼고 세고 회수 안 함) → 기록 사본 한 번 → 카드 `V1_기록_봉인` = 이 런 · 이 봉인 → 봉인 · 옆 `.sha256` 은 바이트 그대로 · 실행 기록은 홈 별칭만 `~` 로 → 계정 · 호스트 · IP 가 글자 그대로 남았으면 멈춤 → **로컬 커밋까지 · push 안 함** → 마지막 문 (정한 이름 · 글자) · 다이제스트 | §4 |
+-| ③-1 push | 사용자 · kgy | 앞에 §4 끝 줄의 `ID` · `DG` → 같은 마지막 문 → 실행 기록 글을 다 보여 줌 → 읽고 **확인 여덟 글자** → origin 끝 · 카드 다시 대조 → 그 회수 폴더 그대로 push (origin 이 앞섰으면 그 끝 위에 커밋 하나를 다시) | §4-1 |
++| ③-1 push | 사용자 · kgy | 앞에 §4 끝 줄의 `ID` · `DG` → 같은 마지막 문 → 같은 글자 그대로 검사 (파일 다) → 실행 기록 글을 다 보여 줌 → 읽고 **확인 여덟 글자** → origin 끝 · 카드 다시 대조 → 보내는 곳이 우리 GitHub 저장소 하나 → 그 회수 폴더 그대로 push (origin 이 앞섰으면 그 끝 위에 커밋 하나를 다시) → 원격 끝을 다시 읽어 확인 | §4-1 |
+ | ④ 기록 먼저 | 메인 세션 · 클라우드 | 봉인 sha256 을 `kb/open_items.md` · 카드 `V1_기록_봉인` 에 적고 커밋 (카드 §9 ③ — 12-21 V1 은 회수 전에 이미 적힘) | §5 |
+ | ⑤ 판정 | 메인 세션 · 클라우드 | `v1-judge` → 통과 / 못 넘음 한 줄 · 게이트 표 JSON | §5 |
+ 
+@@ -234,7 +235,7 @@ VOID='gbthv1_20261218_091154 a574dc3a9fa1f7eee4cdb2ab15bf6521600ea017a1421ce9cda
+   점으로 이은 숫자 안에 IPv4 꼴 (마디 넷) 이 하나라도 있으면 문맥 없이 멈춰요 (점 포트 · 다섯 마디 판 번호도 — 사용자 12-18). 실행기 파일 이름 `run_gb_theta_uma_kgy.sh` 만 그 이름 그대로일 때 빼고 봐요. 도구 오류 (종료 2) 는 '없음' 으로 읽지 않아요.
+   `RAW_SHA256SUMS` 는 사본 파일을 다 담아야 해요 (찾기 실패 · 줄 수 ≠ 파일 수 · sha256 다름이면 멈춤).
+ - **④ 로컬 커밋** — `git add -f` (전역 gitignore 가 `*.log` 를 조용히 빼지 않게) → 올린 목록 = 사본 · 올린 봉인 = 사본 봉인 → 커밋 → 커밋 대조: 부모 = 받은 끝 · 커밋 하나 · 바뀐 파일 = 목적 폴더 = 사본 · 바이트 = 사본 · 모드 다 `100644` · 작성자 · 커미터 `gbthv1` · 메시지 전체 (훅이 바꿔도 걸려요).
+-- **⑤ 마지막 문 · 다이제스트 · ref** — push 블록과 **같은 글** (`GV` · 이름 규칙 `NMR`) 이 방금 만든 커밋을 봐요: 정한 파일 이름 · 정한 글자 (ASCII 0x20–0x7E · 탭 · 줄바꿈 · CR · 한글 음절 · 기호 75 개 `SYM`) · `.json` 이 읽힘 · `RAW_SHA256SUMS` = 다른 파일 다.
++- **⑤ 마지막 문 · 다이제스트 · ref** — push 블록과 **같은 글** (`GV` · 이름 규칙 `NMR`) 이 방금 만든 커밋을 봐요: 정한 파일 이름 · 정한 글자 (ASCII 0x20–0x7E · 탭 · 줄바꿈 · CR · 한글 음절 · 기호 75 개 `SYM`) · `.json` 이 읽힘 (`NaN` · `Infinity` 같은 비유한 상수는 안 받음) · `RAW_SHA256SUMS` = 다른 파일 다.
+   어긋나면 `<파일>:<줄> — 정한 글자 밖 U+XXXX` 꼴로 자리만 찍고 멈춰요 (로컬 회수 ref 를 안 적어요). 넘으면 다이제스트 `DG` (`git ls-tree -r --full-tree <커밋> -- <목적 폴더>` 의 sha256) 를 내고 커밋을 `refs/gbthv1/collect/<ID>` 에 적어요 (없을 때만). 끝 줄이 `→ push 블록 (§4-1) 앞에: ID=<ID> DG=<64 자>` 예요 — push 블록이 실행 기록을 보여 주고 확인 여덟 글자를 물어요.
+ 
+ 알아 둘 것:
+@@ -386,6 +387,8 @@ import hashlib, json, re, subprocess, sys
+ SYM = "§°±²³¹½·Å×÷ΔΣαβδεθστ–—…′⁻₀₁₂₄₅₆ℹ→↔∈−∓√∥≈≠≡≤≥⏩①②③④⑤⑥⑦⑧⑨⑩⑫⑬ⓐ─▏▎▍▌▋▊▉█⚠⛔✅✓✗⟂⟨⟩"
+ def odd(t):
+     return ["U+%04X" % ord(c) for c in sorted(set(t)) if not (" " <= c <= "~" or c in "\t\r\n" or "\uac00" <= c <= "\ud7a3" or c in SYM)]
++def nan(x):
++    raise ValueError(x)
+ def main(repo, com, d, nm, vw):
+     def git(*a):
+         return subprocess.run(("git", "-C", repo) + a, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, check=True).stdout
+@@ -412,7 +415,7 @@ def main(repo, com, d, nm, vw):
+         bad += ["%s:%d — 정한 글자 밖 %s" % (n, k, " ".join(odd(l))) for k, l in enumerate(ls, 1) if odd(l)]
+         if n.endswith(".json"):
+             try:
+-                json.loads(t)
++                json.loads(t, parse_constant=nan)
+             except ValueError:
+                 bad.append("%s — JSON 으로 안 읽힌다" % n)
+         if re.fullmatch(vw, n):
+@@ -577,18 +580,24 @@ if bad:
+ 앞에 §4 끝 줄의 `ID=<ID> DG=<64 자>` 를 붙이고 블록을 붙여요. 실행 기록 글이 다 나오니 위로 넘겨 볼 수 있는 창에서 해 주세요.
+ 
+ - **① 로컬 회수 커밋** — `ID` · `DG` 꼴 · ref `refs/gbthv1/collect/<ID>` 의 커밋이 부모 하나 · 회수 폴더만 더함 · 모드 `100644` · 이름 `gbthv1` · 메시지 전체 · 회수 폴더 다이제스트 = `DG`.
+-- **② 마지막 문 · 기록 읽기 · 확인 글자** — §4 ⑤ 와 같은 `GV` 가 그 커밋을 다시 봐요 (옛 회수 블록으로 만든 커밋에는 이 검사가 없었어요). 어긋나면 자리만 찍고 멈춰요.
++- **② 마지막 문 · 글자 그대로 검사 · 기록 읽기 · 확인 글자** — §4 ⑤ 와 같은 `GV` 가 그 커밋을 다시 봐요 (옛 회수 블록으로 만든 커밋에는 이 검사가 없었어요). 어긋나면 자리만 찍고 멈춰요.
++  이어서 그 커밋의 파일을 하나씩 임시 폴더로 꺼내 §4 ③ 과 **같은 글** (`RX`) 의 글자 그대로 검사를 돌려요 — 이름 · 내용 · JSON 은 푼 문자열까지, 화면에 안 보이는 봉인 · JSON · 표도요.
++  홈 · 계정 · 호스트 · 주소를 못 읽거나 하나라도 걸리면 종류와 파일 이름만 찍고, 기록을 보여 주지 않고 멈춰요.
+   넘으면 자유 형식 기록 (`.log` · `.txt`) 을 커밋에서 바로 **자르지 않고** `파일:줄  글` 로 다 보여 줘요 (CR · 탭 · 역슬래시는 `\r` · `\t` · `\\`). 봉인 · JSON · CSV · 해시 목록은 이름만 나와요 — **값은 안 보여요**.
+-  읽고 공개 저장소에 두면 안 되는 것이 없으면 화면 끝의 **여덟 글자** (보여 준 글의 sha256 앞 여덟) 를 치고 Enter. 다른 글자나 입력 끝이면 push 하지 않아요 (빈 줄은 다시 기다려요). 이상한 줄이 있으면 그냥 다른 글자를 치고 `로그 이상 <파일:줄>` 만 알려 주세요.
++  끝까지 찍혔을 때만 **여덟 글자** (보여 준 글의 sha256 앞 여덟) 를 내요. 읽고 공개 저장소에 두면 안 되는 것이 없으면 그 글자를 치고 Enter. 다른 글자나 입력 끝이면 push 하지 않아요 (빈 줄은 다시 기다려요). 이상한 줄이 있으면 그냥 다른 글자를 치고 `로그 이상 <파일:줄>` 만 알려 주세요.
+ - **③ 받기 · 다시 대조** — 이 세션 전용 ref 로 origin 끝을 받아요. 회수 폴더가 이미 있으면 멈춰요 (다이제스트가 같으면 *'이미 올라간 것'*) · 받은 끝이 로컬 커밋의 부모를 품어야 하고 (가지가 다시 쓰이지 않음) · **받은 끝의 카드** `V1_기록_봉인` 이 이 런 · 이 봉인 · `active` 여야 해요 (§4 ② 와 같은 글 `CR`).
+   origin 이 앞섰으면 그 끝 위에 같은 회수 폴더로 커밋 하나를 다시 만들어 (같은 이름 · 메시지 · 다이제스트 · 훅 없음) ① 과 같은 꼴 검사를 해요.
+-- **④ push** — 대조한 커밋의 SHA 하나만 `--force-with-lease=<가지>:<방금 본 끝>` 으로 올려요 — 늘 그 끝의 바로 위라 덮어쓰기가 아니고, 그새 원격이 움직였으면 거절돼요. 태그는 안 보내요. 성공하면 로컬 회수 ref 를 지워요. 인증을 묻는 마지막 줄이라 뒤에 다른 줄이 없어요.
++- **④ 보내는 곳 → push → 다시 읽기** — `git remote get-url --all origin` 과 `--push --all` 이 저마다 성공하고 한 줄이고 우리 GitHub 저장소일 때만 보내요 (2 단계 push 블록과 같은 글 `ours` · 아니면 주소를 찍지 않고 멈춰요).
++  대조한 커밋의 SHA 하나만 `--force-with-lease=<가지>:<방금 본 끝>` 으로 올려요 — 늘 그 끝의 바로 위라 덮어쓰기가 아니고, 그새 원격이 움직였으면 거절돼요. 태그는 안 보내요.
++  올린 뒤 `ls-remote` 로 원격 끝을 다시 읽어 (`rb`) 보낸 SHA 와 같을 때만 로컬 회수 ref 를 지워요. 인증을 묻는 마지막 줄이라 뒤에 다른 줄이 없어요.
+ 
+-**멈췄으면** — ④ 앞이면 원격은 그대로예요. ④ 에서 실패했으면 (인증 · `stale info`) 이 블록만 다시 붙여요 — 로컬 회수 ref 가 남아 있어요. push 는 됐는데 화면이 실패로 보였으면 다시 붙인 블록이 ③ 에서 *'이미 올라간 것'* 으로 멈춰요 (두 번 안 올라가요).
++**멈췄으면** — ④ 앞이면 원격은 그대로예요. ④ 의 `⛔ 보낼 곳이 …` 는 `origin` 주소가 우리 저장소 하나로 안 읽힌 거예요 — 아무것도 안 보냈으니 화면을 보내 주세요. push 가 실패했으면 (인증 · `stale info`) 이 블록만 다시 붙여요 — 로컬 회수 ref 가 남아 있어요.
++**`⚠` 줄은 멈춘 것이 아니에요** — `⚠ push 는 받아들여졌다 …` 는 올라갔는데 원격 끝을 다시 읽어 확인하지 못한 거예요 (그새 다른 커밋이 얹혀도 이래요). 다시 붙이지 말고 화면을 보내 주세요 (로컬 회수 ref 는 남겨 둬요). `✅ 올렸다` 다음의 `⚠ 로컬 회수 ref … 만 못 지웠다` 는 정리만 남은 거예요.
++그래도 다시 붙였으면 ③ 에서 *'이미 올라간 것'* 으로 멈춰요 (두 번 안 올라가요).
+ 
+ ```bash
+ set +H
+-# push (kgy · 회수 블록 §4 뒤) — §4 가 만든 로컬 회수 커밋 (refs/gbthv1/collect/<ID>) 을 다시 대조하고 · 정한 파일 이름 · 정한 글자 밖이면 멈추고 · 실행 기록 글 (.log · .txt) 을 다 보여 준 뒤 (확인 여덟 글자를 쳐야 이어감 · 봉인 · JSON · 표는 안 보임) 그 회수 폴더를 그 내용 그대로 origin 에 · 앞에 §4 끝 줄의 ID=… DG=… 를 주고 · 인증을 물으면 넣어 주세요
++# push (kgy · 회수 블록 §4 뒤) — §4 가 만든 로컬 회수 커밋 (refs/gbthv1/collect/<ID>) 을 다시 대조하고 · 정한 파일 이름 · 정한 글자 밖이거나 홈 경로 · 계정 · 호스트 · IP 가 남았으면 멈추고 (회수 때와 같은 검사) · 실행 기록 글 (.log · .txt) 을 다 보여 준 뒤 (확인 여덟 글자를 쳐야 이어감 · 봉인 · JSON · 표는 안 보임) 그 회수 폴더를 그 내용 그대로 우리 GitHub 저장소 (origin 이 거기 하나일 때만) 에 · 앞에 §4 끝 줄의 ID=… DG=… 를 주고 · 인증을 물으면 넣어 주세요
+ B=claude/friendly-meitner-lldvar; W=$HOME/work/wt_gbth; CARD=db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json; ID=${ID:?런 ID (§4 끝 줄 ID=…)}; DG=${DG:?회수 폴더 다이제스트 64 자 (§4 끝 줄 DG=…)}; GI=(-c user.name=gbthv1 -c user.email=gbthv1@localhost -c author.name=gbthv1 -c author.email=gbthv1@localhost -c committer.name=gbthv1 -c committer.email=gbthv1@localhost)
+ NMR='v1_uma_energies\.json(?:\.sha256)?|(?:done|node|gates|progress)\.txt|(?:chain|run|preflight)\.log|(?:gpumem|gpu_ours|gpu_util)\.csv|progress\.json|RAW_SHA256SUMS'; VWR='[^/]*\.(?:txt|log)'
+ GV='# 회수 폴더 마지막 문 · 보기 (GV · 두 push 블록 같은 글 · 사용자 12-22) — <저장소> <커밋> <회수 폴더> <파일 이름 규칙> <보일 이름 규칙> : 그 커밋의 파일을 읽어 정한 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 를 보고, 자유 형식 로그를 통째로 찍는다 (0 다 찍음 · 1 멈춤 · 2 오류)
+@@ -596,6 +605,8 @@ import hashlib, json, re, subprocess, sys
+ SYM = "§°±²³¹½·Å×÷ΔΣαβδεθστ–—…′⁻₀₁₂₄₅₆ℹ→↔∈−∓√∥≈≠≡≤≥⏩①②③④⑤⑥⑦⑧⑨⑩⑫⑬ⓐ─▏▎▍▌▋▊▉█⚠⛔✅✓✗⟂⟨⟩"
+ def odd(t):
+     return ["U+%04X" % ord(c) for c in sorted(set(t)) if not (" " <= c <= "~" or c in "\t\r\n" or "\uac00" <= c <= "\ud7a3" or c in SYM)]
++def nan(x):
++    raise ValueError(x)
+ def main(repo, com, d, nm, vw):
+     def git(*a):
+         return subprocess.run(("git", "-C", repo) + a, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, check=True).stdout
+@@ -622,7 +633,7 @@ def main(repo, com, d, nm, vw):
+         bad += ["%s:%d — 정한 글자 밖 %s" % (n, k, " ".join(odd(l))) for k, l in enumerate(ls, 1) if odd(l)]
+         if n.endswith(".json"):
+             try:
+-                json.loads(t)
++                json.loads(t, parse_constant=nan)
+             except ValueError:
+                 bad.append("%s — JSON 으로 안 읽힌다" % n)
+         if re.fullmatch(vw, n):
+@@ -672,9 +683,115 @@ except Exception as e:
+ bad = [n for n, ok in (("런", r == rn), ("봉인_sha256", s == sh), ("status", st == "active")) if not ok]
+ if bad:
+     print("⛔ 카드 V1_기록_봉인 과 다르다 (%s)" % " · ".join(bad)); sys.exit(1)'
++RX='# θV1-가림 (회수 블록 · GL R3 · GM P1-1 · GN P1-1 · GP P1-2 · GV) — red <원본 폴더> <사본 폴더> = 별칭 (HOME · pwd -P · 링크 단계마다 · getent 홈) 을 긴 순서로 글자 그대로 ~ 로 · scan <파일|폴더> = 별칭 · 계정 · 호스트 · IP 가 글자 그대로 남았나 — 파일 글 · 파일 이름 · JSON 은 문자열을 풀어서도 (0 없음 · 1 남음 · 2 오류 · 종류와 파일 이름만 찍는다 · 서식은 풀지 않는다 — 회수 검사 계약 1 · 4)
++import ipaddress, json, os, re, sys
++def hops(p):
++    out = []
++    p = os.path.normpath(p)
++    for _ in range(64):
++        out.append(p)
++        parts = p.split("/")
++        for i in range(2, len(parts) + 1):
++            q = "/".join(parts[:i])
++            if os.path.islink(q):
++                p = os.path.normpath(os.path.join(os.path.dirname(q), os.readlink(q), *parts[i:]))
++                break
++        else:
++            break
++    return out + [os.path.realpath(p)]
++def rd(f):
++    with open(f, "rb") as fh:
++        return fh.read().decode("utf-8", "surrogateescape")
++def addr(w):
++    try:
++        return ipaddress.ip_address(w)
++    except ValueError:
++        return None
++def strs(x):
++    if isinstance(x, str):
++        yield x
++    elif isinstance(x, (list, tuple)):
++        for v in x:
++            yield from strs(v)
++RUN = re.compile(r"[0-9A-Za-z_.:%-]+")
++SIX = {}
++def ips_in(t):
++    out = set()
++    for m in RUN.finditer(t):
++        w = m.group(0)
++        if ":" not in w:
++            continue
++        if w not in SIX:
++            SIX[w] = got = set()
++            cut = [i for i, c in enumerate(w) if c in "_.:%-"]
++            for a in [0] + [i + 1 for i in cut]:
++                for b in cut + [len(w)]:
++                    if a < b <= a + 64:
++                        x = addr(w[a:b])
++                        if isinstance(x, ipaddress.IPv6Address):
++                            got.add(x)
++        out |= SIX[w]
++    return out
++DOTS = re.compile(r"[0-9]+(?:\.[0-9]+)+")
++def v4_in(t):
++    for m in DOTS.finditer(t):
++        f = m.group(0).split(".")
++        if any(all(len(o) <= 3 and int(o) <= 255 for o in f[i:i + 4]) for i in range(len(f) - 3)):
++            return True
++    return False
++def jstrs(raw):
++    try:
++        return list(strs(json.loads(raw, object_pairs_hook=lambda kv: kv)))
++    except ValueError:
++        return []
++def main(mode, home, hp, gh, names, hosts, ips, path, *more):
++    al = set()
++    for x in (home, hp, gh):
++        if not x.startswith("/") or os.path.normpath(x) == "/":
++            print("⛔ 홈 경로를 못 읽었다 (HOME · pwd -P · getent passwd)"); return 2
++        al.update(hops(x))
++    al = sorted(al, key=len, reverse=True)
++    mine = [addr(w) for w in ips.split()]
++    if not names.split() or not hosts.split() or not mine or None in mine:
++        print("⛔ 계정 · 호스트 이름 · 주소를 못 읽었다 (주소는 ipaddress 로 읽혀야)"); return 2
++    if mode == "red" and len(more) == 1:
++        rx = re.compile("|".join("(?<![A-Za-z0-9._/-])" + re.escape(a) + "(?![A-Za-z0-9._-])" for a in al))
++        for f in sorted(os.listdir(path)):
++            with open(os.path.join(more[0], f), "xb") as fh:
++                fh.write(rx.sub("~", rd(os.path.join(path, f))).encode("utf-8", "surrogateescape"))
++        return 0
++    if mode != "scan" or more:
++        return 2
++    fs = [path] if os.path.isfile(path) else [os.path.join(path, f) for f in sorted(os.listdir(path))]
++    wd = lambda w: re.compile("(?<![A-Za-z0-9])" + re.escape(w) + "(?![A-Za-z0-9])", re.I)
++    nm = [wd(w) for w in set(names.split())]
++    hs = [wd(w) for w in set(hosts.split())]
++    lit = set(ips.split()) | {str(a) for a in mine} | {a.exploded for a in mine}
++    ip = [re.compile("(?<![0-9A-Za-z])" + re.escape(w) + "(?![0-9A-Za-z])", re.I) for w in lit]
++    ok_name = re.compile(r"(?<![A-Za-z0-9_.-])run_gb_theta_uma_kgy\.sh(?![A-Za-z0-9_.-])")
++    hit = {}
++    for f in fs:
++        b = os.path.basename(f)
++        raw = rd(f)
++        for s in [raw, b] + (jstrs(raw) if b.endswith(".json") else []):
++            t = ok_name.sub(" ", s)
++            for k, bad in (("홈 경로", any(a in s for a in al)), ("계정 이름", any(r.search(t) for r in nm)),
++                           ("호스트 이름", any(r.search(t) for r in hs)), ("IP 주소", any(r.search(t) for r in ip) or v4_in(t) or ips_in(t))):
++                if bad:
++                    hit.setdefault(k, set()).add(b)
++    for k in ("홈 경로", "계정 이름", "호스트 이름", "IP 주소"):
++        if k in hit:
++            print("⛔ %s 남음 (%s)" % (k, " ".join(sorted(hit[k]))))
++    return 1 if hit else 0
++try:
++    sys.exit(main(*sys.argv[1:]))
++except Exception as e:
++    print("⛔ 가림 · 누출 검사 오류 (%s)" % type(e).__name__); sys.exit(2)'
+ ( set +f +C && IFS=$' \t\n' && shopt -u nocasematch nullglob failglob nocaseglob && { unset GLOBIGNORE $(git rev-parse --local-env-vars) 2>/dev/null || { echo "⛔ 부른 셸의 GLOBIGNORE · GIT_* 를 못 풀었다 (읽기 전용) — 새 셸에서 다시"; false; }; } && TP=$(mktemp -d) && readonly TP && FR=refs/gbthv1/fetch-psh-${TP##*/} && srx() { local v; [ -n "$1" ] || return 0; v=$(git -C "$1" for-each-ref --format='%(objectname)' "$2" 2>/dev/null) || { echo "⚠ 이 세션 전용 ref $2 를 못 읽었다 — 남았는지 모른다 (이 화면을 보내 주세요)"; return 0; }; [ -n "$v" ] || return 0; [ -n "$3" ] && git -C "$1" update-ref -d "$2" "$3" 2>/dev/null && return 0; echo "⚠ 이 세션 전용 ref $2 를 못 지웠다 (지금 ${v:0:12} · 받은 값 ${3:-모름}) — 남겨 둔다 (이 화면을 보내 주세요)"; } && trap 'srx "${GF:-}" "$FR" "${XF:-}"; rm -rf -- "$TP"' EXIT \
+  && h64() { local o; [ -f "$1" ] && [ ! -L "$1" ] && o=$(sha256sum < "$1") && o=${o%% *} && [[ $o =~ ^[0-9a-f]{64}$ ]] && printf '%s' "$o"; } \
+  && gv() { printf '%s\n' "$GV" > "$2/gv.py" && python3 -I -c 'import io, sys; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, "utf-8"); del sys.argv[0]; exec(compile(open(sys.argv[0], encoding="utf-8").read(), "gv", "exec"))' "$2/gv.py" "$W" "$1" "$DST" "$NMR" "$VWR" > "$2/view"; } \
++ && ours() { local o; o=$(git -C "$1" remote get-url ${2:-} --all origin 2>/dev/null) && [ "$(printf '%s\n' "$o" | wc -l)" = 1 ] && printf '%s\n' "$o" | LC_ALL=C grep -qiE '^(https://([A-Za-z0-9._%:+=~-]+@)?github\.com/|ssh://([A-Za-z0-9._%:+=~-]+@)?github\.com(:[0-9]+)?/|([A-Za-z0-9._~-]+@)?github\.com:)yonghoon7153-source/yonghoon-dem-dft(\.git)?/?$'; } \
++ && rb() { local o; o=$(GIT_TERMINAL_PROMPT=0 git -C "$1" ls-remote origin "refs/heads/$B" 2>/dev/null) && printf '%s\n' "$o" | awk -v r="refs/heads/$B" '$2 == r { n++; s = $1; if ($0 != s "\t" r || length(s) != 40 || s ~ /[^0-9a-f]/) bad = 1 } END { if (n == 1 && !bad) print s }'; } \
+  && echo "== ① 로컬 회수 커밋 — ID · DG 꼴 · ~/work/wt_gbth 진짜 worktree · ref refs/gbthv1/collect/<ID> · 커밋 꼴 (부모 하나 · 회수 폴더만 더함 · 모드 100644 · 이름 gbthv1 · 메시지 전체) · 회수 폴더 다이제스트 = DG" \
+  && { [[ $ID =~ ^[0-9]{8}_[0-9]{6}$ ]] && [[ $DG =~ ^[0-9a-f]{64}$ ]] || { echo "⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 DG 가 64 자 16 진이 아니다 (§4 끝 줄 그대로) — push 안 함"; false; }; } \
+  && DST=db/raw/dem_req03_gb_theta_v1_kgy_$ID && LR=refs/gbthv1/collect/$ID \
+@@ -691,8 +808,14 @@ if bad:
+  && { P=$(git -C "$W" rev-parse -q --verify "$R^") || { echo "⛔ 로컬 회수 커밋의 부모를 못 읽었다 — push 안 함"; false; }; } && vk "$R" "$P" "로컬 회수 " \
+  && { SB=$(git -C "$W" rev-parse -q --verify "$R:$DST") || { echo "⛔ 로컬 회수 커밋의 회수 폴더 트리를 못 읽었다 — push 안 함"; false; }; } \
+  && echo "  ✓ 로컬 회수 커밋 ${R:0:12} (부모 ${P:0:12}) · 회수 폴더 다이제스트 = DG" \
+- && echo "== ② 정한 파일 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 (아니면 멈춤) → 실행 기록 글 (.log · .txt) 을 다 보여 줌 — 커밋 ${R:0:12} 에서 바로 · 자르지 않음 · CR · 탭은 \\r · \\t 로 (봉인 · JSON · 표는 이름만 — 값은 안 보임)" \
+- && { gv "$R" "$TP"; VRC=$?; cat "$TP/view"; [ "$VRC" = 0 ]; } \
++ && echo "== ② 정한 파일 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 → 글자 그대로 검사 (홈 경로 · 계정 · 호스트 이름 · IPv4 · IPv6 꼴 — 파일 내용 · 이름 · JSON 은 풀어서도 · 회수 때와 같은 글) (아니면 멈춤) → 실행 기록 글 (.log · .txt) 을 다 보여 줌 — 커밋 ${R:0:12} 에서 바로 · 자르지 않음 · CR · 탭은 \\r · \\t 로 (봉인 · JSON · 표는 이름만 — 값은 안 보임)" \
++ && { gv "$R" "$TP" || { cat "$TP/view"; false; }; } \
++ && { MS=; AC=$(id -un 2>/dev/null) && [ -n "$AC" ] || MS="$MS 계정"; HN=$(hostname 2>/dev/null || uname -n 2>/dev/null) && [ -n "$HN" ] || MS="$MS 호스트"; HS=$(hostname -s 2>/dev/null) && [ -n "$HS" ] || MS="$MS 짧은 호스트"; IPS=$(hostname -I 2>/dev/null) && [ -n "${IPS//[[:space:]]/}" ] || MS="$MS 주소"; [ -z "$MS" ] || { echo "⛔ 글자 그대로 검사에 쓸 것을 못 읽었다:$MS — push 안 함 (로컬 회수 ref 는 그대로 · 이 화면을 보내 주세요)"; false; }; } \
++ && HP=$(cd "$HOME" && pwd -P) && GH=$(getent passwd "$AC" | cut -d: -f6) \
++ && PV=("$HOME" "$HP" "$GH" "${USER:-} $AC" "$HN $HS ${HN%%.*}" "$IPS") \
++ && mkdir "$TP/c" && { ( while IFS=$'\t' read -r a f; do git -C "$W" cat-file blob "${a##* }" > "$TP/c/${f##*/}" || exit 1; done < "$TP/t" ) && [ "$(ls -A "$TP/c" | wc -l)" = "$(wc -l < "$TP/t")" ] || { echo "⛔ 커밋에서 파일을 못 꺼냈다 — 글자 그대로 검사를 못 했다 · push 안 함 (이 화면을 보내 주세요)"; false; }; } \
++ && { python3 -I -c "$RX" scan "${PV[@]}" "$TP/c" || { echo "⛔ 글자 그대로 검사를 통과 못 했다 — 기록을 안 보여 주고 push 안 함 (로컬 회수 ref 는 그대로 · 이 화면을 보내 주세요)"; false; }; } \
++ && { cat "$TP/view" || { echo "⛔ 기록을 끝까지 못 보여 줬다 — 확인 글자를 안 낸다 · push 안 함 (로컬 회수 ref 는 그대로 · 다시 붙이면 처음부터)"; false; }; } \
+  && VH=$(h64 "$TP/view") && VH=${VH:0:8} \
+  && { echo "── 위 기록을 읽어 주세요. 공개 저장소에 두면 안 되는 것 (비밀번호 · 다른 사람 이름 · 모르는 주소) 이 없으면 여덟 글자 $VH 를 치고 Enter, 있으면 그냥 다른 글자를 치고 이 세션에 '로그 이상 <파일:줄>' 만 알려 주세요"; A=; while [ -z "$A" ]; do IFS= read -r A || break; A=${A//[[:space:]]/}; done; [ "$A" = "$VH" ] || { echo "⛔ 확인 글자가 아니다 — push 안 함 (로컬 회수 ref 는 그대로 · 다시 붙이면 처음부터)"; false; }; } \
+  && echo "== ③ origin $B 받기 (이 세션 전용 ref) — 회수 폴더가 아직 없음 · 받은 끝이 로컬 커밋의 부모를 품음 (가지가 다시 쓰이지 않음) · 그 끝의 카드 V1_기록_봉인 = 이 런 · 이 봉인 · 그새 앞섰으면 그 끝 위에 같은 회수 폴더로 커밋 하나를 다시 (같은 다이제스트 · 이름 · 메시지 · 회수 폴더만 더함)" \
+@@ -706,8 +829,9 @@ if bad:
+  && vk "$N" "$U" "올릴 " \
+  && { [ "$(git -C "$W" rev-parse -q --verify "$N:$DST")" = "$SB" ] || { echo "⛔ 올릴 커밋의 회수 폴더 트리가 로컬 회수 커밋과 다르다 — push 안 함 (이 화면을 보내 주세요)"; false; }; } \
+  && git --no-pager -C "$W" log -1 --stat --oneline "$N" \
+- && echo "== ④ push — 대조한 커밋 ${N:0:12} 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄 · 가지가 아직 ${U:0:12} 일 때만 받아들임 (lease)) · 인증을 물으면 넣어 주세요" \
+- && git -C "$W" push --no-follow-tags --force-with-lease="refs/heads/$B:$U" origin "$N:refs/heads/$B" && git -C "$W" update-ref -d "$LR" "$R" && echo "✅ 올렸다 — ${N:0:12} (회수 폴더 다이제스트 ${DG:0:16}…) · 로컬 회수 ref 지움" ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (④ 앞에서 멈췄으면 push 안 함 · ④ 에서 멈췄으면 push 실패 — 그새 원격이 움직인 것 (stale info) 이면 같은 push 블록을 다시)"; false; }
++ && echo "== ④ 보내는 곳 = 우리 GitHub 저장소 하나 (origin 의 받는 주소 · 보내는 주소) → push — 대조한 커밋 ${N:0:12} 하나만 (그 SHA · HEAD 아님 · 태그 안 보냄 · 가지가 아직 ${U:0:12} 일 때만 받아들임 (lease)) · 인증을 물으면 넣어 주세요 → 원격 끝을 다시 읽어 보낸 SHA 와 같을 때만 로컬 회수 ref 를 지움" \
++ && { ours "$W" && ours "$W" --push || { echo "⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌다 (origin 의 받는 주소 · 보내는 주소가 저마다 한 줄이고 우리 저장소여야 한다 · 주소는 안 찍는다) — push 안 함 (로컬 회수 ref 는 그대로 · 이 화면을 보내 주세요)"; false; }; } \
++ && git -C "$W" push --no-follow-tags --force-with-lease="refs/heads/$B:$U" origin "$N:refs/heads/$B" && { RB=$(rb "$W"); if [ "$RB" != "$N" ]; then echo "⚠ push 는 받아들여졌다 ($N) — 원격 끝을 다시 읽어 확인하지는 못했다 (지금 ${RB:-못 읽음}) · 로컬 회수 ref ($LR) 를 남겼다 · 다시 붙이지 말고 이 화면을 보내 주세요"; elif git -C "$W" update-ref -d "$LR" "$R" 2>/dev/null; then echo "✅ 올렸다 — ${N:0:12} (회수 폴더 다이제스트 ${DG:0:16}… · 원격 끝 = 보낸 SHA) · 로컬 회수 ref 지움"; else echo "✅ 올렸다 — ${N:0:12} (회수 폴더 다이제스트 ${DG:0:16}… · 원격 끝 = 보낸 SHA)"; echo "⚠ 로컬 회수 ref ($LR) 만 못 지웠다 — push 는 끝났다 · 다시 붙이지 않는다 (이 화면을 보내 주세요)"; fi; } ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (④ 앞에서 멈췄으면 push 안 함 · ④ 에서 멈췄으면 위 ⛔ 줄 (보낼 곳 — push 안 함) 이거나 push 실패 — 그새 원격이 움직인 것 (stale info) 이면 같은 push 블록을 다시)"; false; }
+ ```
+ 
+ ## 5. 판정 블록 (클라우드 · 메인 세션 · 사용자 붙여넣기 아님)
+@@ -718,9 +842,10 @@ if bad:
+ 2. 봉인 sha256 (`db/raw/dem_req03_gb_theta_v1_kgy_<ID>/v1_uma_energies.json.sha256` 첫 칸) 을 `kb/open_items.md` 와 카드에 **먼저** 적고 커밋해요.
+    **12-21 V1 은 이미 적혀 있어요** — 카드 최상위 `V1_기록_봉인 (12-21 · 회수 전에 먼저 적음)` 의 `런` = `gbthv1_20261221_063048` · `봉인_sha256` = `c59dcf82…4a82b62` (값은 아무도 안 봄). 판정은 이 두 칸을 그대로 써요 (카드 값을 고치지 않아요).
+ 3. 아래 블록을 저장소 뿌리 (그 가지 위) 에서 돌려요 — 앞에 `ID=<런 ID>; SHA=<적은 64 자>;`.
+-   - **① 회수물** — 무효 런이 아님 · **회수 커밋** (봉인을 더한 커밋 꼭 하나 · 이름 `gbthv1` · 부모 하나 · 바뀐 파일 = 회수 폴더 전부) 이 이 세션 전용 ref 로 받은 origin 가지의 조상 · HEAD 의 회수 폴더와 작업 트리 파일 = 그 커밋의 blob · `RAW_SHA256SUMS` = 다른 파일 다 (이름 · sha256 하나씩) · 봉인 sha256 = 옆 `.sha256` = `SHA`.
++   - **① 회수물** — 무효 런이 아님 · **회수 커밋** (봉인을 더한 커밋 꼭 하나 · 이름 `gbthv1` · 부모 하나 · 바뀐 파일 = 회수 폴더 전부) 이 이 세션 전용 ref 로 받은 origin 가지의 조상 · HEAD 와 **방금 받은 origin 끝** 의 회수 폴더 = 그 커밋의 폴더 · 작업 트리 파일 = 그 커밋의 blob · `RAW_SHA256SUMS` = 다른 파일 다 (이름 · sha256 하나씩 · 꼴이 어긋난 줄이 하나라도 있으면 멈춤) · 봉인 sha256 = 옆 `.sha256` = `SHA`.
+      **실행 판 핀** — `node.txt` 의 판 (회수 커밋의 조상) 에서 이 문서의 `PIN_CODE` 를 읽어 꼭 정해진 코드 여섯 (`PIN_PATHS` · 차례 그대로) 인지 보고, 그 판의 코드 여섯 · 1 단계 정본 · DFT 결과 기록 · 점 CSV · 원장을 임시 폴더로 꺼내 (**판정 사본**) 핀과 대조해요. `node.txt` 의 드라이버 · 실행기 · 코드 사본 줄 = 그 핀 · 작업 파일 원장의 기준_체크포인트 = 실행 판의 것 · 봉인 칸 (드라이버 · 체크포인트 셋) = 그 값.
+-   - **② 기록 먼저** — HEAD 의 카드 `V1_기록_봉인` 이 이 런 · 이 `SHA` · `active` (§4 와 같은 글 `CR` — 카드의 다른 칸에 해시가 있어도 안 봐요) · `kb/open_items.md` 에도 그 sha256.
++   - **② 기록 먼저** — HEAD 의 카드 `V1_기록_봉인` 이 이 런 · 이 `SHA` · `active` (§4 와 같은 글 `CR` — 카드의 다른 칸에 해시가 있어도 안 봐요) · **방금 받은 origin 끝의 카드도** 그래요 (이 클론이 뒤처진 동안 origin 에서 철회 · 바꾼 것을 놓치지 않게) · `kb/open_items.md` 에도 그 sha256.
++     origin 에 이 런과 상관없는 커밋이 더 있는 것은 괜찮아요.
+    - **③ `v1-judge`** — 판정 사본의 드라이버로 돌아요 (작업 트리의 코드 · 자료를 고쳐도 안 들어가요). 화면은 통과 / 못 넘음만이에요.
+ 4. 판정 한 줄 (통과 / 못 넘음) 을 open_items · 카드에 적어요. 못 넘음이면 카드 §6 (θ 길 닫기) · 값 (|Δ| · RMSE) 은 게이트 표 JSON 에만 둬요.
+ 
+@@ -806,7 +931,7 @@ if bad:
+     print("⛔ 카드 V1_기록_봉인 과 다르다 (%s)" % " · ".join(bad)); sys.exit(1)'
+ ( set +f +C && IFS=$' \t\n' && shopt -u nocasematch nullglob failglob nocaseglob && { unset GLOBIGNORE $(git rev-parse --local-env-vars) 2>/dev/null || { echo "⛔ 부른 셸의 GLOBIGNORE · GIT_* 를 못 풀었다 (읽기 전용) — 새 셸에서 다시"; false; }; } && JT=$(mktemp -d) && readonly JT && FR=refs/gbthv1/fetch-jud-${JT##*/} && srx() { local v; [ -n "$1" ] || return 0; v=$(git -C "$1" for-each-ref --format='%(objectname)' "$2" 2>/dev/null) || { echo "⚠ 이 세션 전용 ref $2 를 못 읽었다 — 남았는지 모른다 (이 화면을 보내 주세요)"; return 0; }; [ -n "$v" ] || return 0; [ -n "$3" ] && git -C "$1" update-ref -d "$2" "$3" 2>/dev/null && return 0; echo "⚠ 이 세션 전용 ref $2 를 못 지웠다 (지금 ${v:0:12} · 받은 값 ${3:-모름}) — 남겨 둔다 (이 화면을 보내 주세요)"; } && trap 'srx "${GF:-}" "$FR" "${XF:-}"; rm -rf -- "$JT"' EXIT \
+  && h64() { local o; [ -f "$1" ] && [ ! -L "$1" ] && o=$(sha256sum < "$1") && o=${o%% *} && [[ $o =~ ^[0-9a-f]{64}$ ]] && printf '%s' "$o"; } \
+- && echo "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 $B 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin $B (이 세션 전용 ref) 의 조상 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)" \
++ && echo "== ① 회수 커밋 · 회수물 대조 — 무효 런 (ID · 봉인) 아님 · 가지 $B 위 · 회수 커밋 (봉인을 더한 커밋 하나 · gbthv1) 이 origin $B (이 세션 전용 ref) 의 조상 · HEAD 와 origin 끝의 회수 폴더 = 그 커밋의 폴더 · 판정할 파일 = 그 커밋의 blob · RAW_SHA256SUMS · 봉인 sha256 = 옆 .sha256 = 적은 값 · 실행 당시 핀 (node.txt 의 판 = 회수 커밋의 조상 · 그 판의 PIN_CODE = 그 판의 코드 · 드라이버 · 실행기 · 코드 사본 목록 = node.txt) · 봉인 칸 (같은 키 없음 · 최상위 드라이버 = 그 판 핀 · calc 체크포인트 셋 = 그 판의 원장 blob — 작업 파일 원장이 아니다)" \
+  && { [[ "$ID" =~ ^[0-9]{8}_[0-9]{6}$ ]] && [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "⛔ ID 가 YYYYmmdd_HHMMSS 가 아니거나 SHA 가 64 자 sha256 이 아니다"; false; }; } \
+  && { ! ( while IFS=' ' read -r a b; do { [ -n "$a" ] && [ "$a" = "gbthv1_$ID" ]; } || { [ -n "$b" ] && [ "$b" = "$SHA" ]; } && exit 0; done <<< "$VOID"; exit 1 ) || { echo "⛔ 무효 런이다 (런 ID 또는 봉인 sha256 이 무효 목록 — 카드 개정 5 · 사용자 12-18) — 판정하지 않는다"; false; }; } \
+  && { [ "$(git symbolic-ref -q HEAD)" = "refs/heads/$B" ] || { echo "⛔ 가지 $B 위가 아니다 (다른 가지 · 떨어진 HEAD) — 그 가지로 옮긴 뒤 다시"; false; }; } \
+@@ -816,8 +941,9 @@ if bad:
+  && { git merge-base --is-ancestor "$CC" "$OT" || { echo "⛔ 회수 커밋이 origin $B 에 없다 (이 클론에서만 만든 커밋)"; false; }; } \
+  && { [ "$(git log -1 --format='%an|%cn' "$CC")" = "gbthv1|gbthv1" ] && [ "$(git rev-list --parents -n 1 "$CC" | wc -w)" = 2 ] && [ "$(git diff-tree --no-commit-id --name-only -r "$CC" | LC_ALL=C sort)" = "$(git ls-tree -r --name-only "$CC" -- "$D" | LC_ALL=C sort)" ] || { echo "⛔ 회수 커밋 꼴 (이름 gbthv1 · 부모 하나 · 바뀐 파일 = 회수 폴더 전부) 이 아니다"; false; }; } \
+  && { [ "$(git rev-parse -q --verify "HEAD:$D")" = "$(git rev-parse -q --verify "$CC:$D")" ] || { echo "⛔ HEAD 의 회수 폴더가 회수 커밋의 폴더와 다르다 (뒤 커밋이 바꿨다)"; false; }; } \
++ && { OD=$(git rev-parse -q --verify "$OT:$D") && [ "$OD" = "$(git rev-parse -q --verify "$CC:$D")" ] || { echo "⛔ origin $B 끝의 회수 폴더가 회수 커밋의 폴더와 다르다 (origin 의 뒤 커밋이 바꿨거나 지웠다) — 판정하지 않는다"; false; }; } \
+  && { [ -d "$D" ] && [ "$(ls -A "$D" | LC_ALL=C sort)" = "$(git ls-tree --name-only "$CC" "$D/" | sed 's|.*/||' | LC_ALL=C sort)" ] && ( for f in $(git ls-tree -r --name-only "$CC" -- "$D"); do [ "$(git hash-object --no-filters -- "$f")" = "$(git rev-parse "$CC:$f")" ] || exit 1; done ) || { echo "⛔ 작업 트리의 회수 폴더가 회수 커밋 blob 과 다르다 (바뀐 · 더한 · 빠진 파일)"; false; }; } \
+- && { ( cd "$D" && [ "$(sed -E 's/^[0-9a-f]{64}  //' RAW_SHA256SUMS | LC_ALL=C sort)" = "$(ls -A | grep -vx RAW_SHA256SUMS | LC_ALL=C sort)" ] && sha256sum -c --quiet RAW_SHA256SUMS ) || { echo "⛔ RAW_SHA256SUMS 가 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256) — 판정하지 않는다"; false; }; } \
++ && { ( cd "$D" && [ "$(sed -E 's/^[0-9a-f]{64}  //' RAW_SHA256SUMS | LC_ALL=C sort)" = "$(ls -A | grep -vx RAW_SHA256SUMS | LC_ALL=C sort)" ] && sha256sum --strict -c --quiet RAW_SHA256SUMS ) || { echo "⛔ RAW_SHA256SUMS 가 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256) — 판정하지 않는다"; false; }; } \
+  && { [ "$(h64 "$D/v1_uma_energies.json")" = "$SHA" ] && [ "$(cat "$D/v1_uma_energies.json.sha256")" = "$SHA  v1_uma_energies.json" ] || { echo "⛔ 봉인 sha256 이 적은 값 · 옆 .sha256 과 다르다"; false; }; } \
+  && { [ "$(grep -c '^commit ' "$D/node.txt")" = 1 ] && SC=$(sed -n 's/^commit \([0-9a-f]\{40\}\) · 드라이버 sha256 [0-9a-f]\{64\}$/\1/p' "$D/node.txt") && git merge-base --is-ancestor "$SC" "$CC" || { echo "⛔ node.txt 의 판 (commit 줄 꼭 하나) 이 회수 커밋의 조상이 아니다 — 실행 당시 핀을 모른다 (GN P2-6)"; false; }; } \
+  && PCL=$(git cat-file blob "$SC:$DOC" | sed -n "/^PIN_CODE='/,/'\$/p" | sed -e "1s/^PIN_CODE='//" -e "\$s/'\$//") \
+@@ -828,8 +954,9 @@ if bad:
+  && CK=$(git cat-file blob "$SC:$LEDGER" | python3 -I -c "$LG" /dev/stdin) && CKH=$(python3 -I -c "$LG" "$LEDGER") \
+  && { [ "$CK" = "$CKH" ] || { echo "⛔ 작업 파일 원장 기준_체크포인트가 실행 판 ${SC:0:12} 의 원장 blob 과 다르다 (미커밋 · 바뀐 원장) — 판정하지 않는다 (GN P2-6)"; false; }; } \
+  && { python3 -I -c "$SJ" "$D/v1_uma_energies.json" "$DRS" "$CK" || { [ $? = 1 ] && echo "⛔ 봉인의 최상위 드라이버 (실행 판 핀 ${DRS:0:16}…) · calc 체크포인트 칸 (실행 판의 원장 기준_체크포인트 ${CK:0:16}…) 이 다르다"; false; }; } \
+- && echo "== ② 기록 먼저 (카드 §9 ③) — HEAD 의 카드 V1_기록_봉인 (키 꼭 하나 · 런 · 봉인_sha256 을 직접 읽음) = 이 런 · 이 sha256 · 이 sha256 이 HEAD 의 kb/open_items.md 에도 · 게이트 표 폴더 없음" \
++ && echo "== ② 기록 먼저 (카드 §9 ③) — HEAD 와 origin 끝의 카드 V1_기록_봉인 (키 꼭 하나 · 런 · 봉인_sha256 을 직접 읽음) = 이 런 · 이 sha256 · 이 sha256 이 HEAD 의 kb/open_items.md 에도 · 게이트 표 폴더 없음" \
+  && { git cat-file blob "HEAD:$CARD" > "$JT/card.json" && python3 -I -c "$CR" "$JT/card.json" "gbthv1_$ID" "$SHA" || { echo "⛔ HEAD 의 카드 V1_기록_봉인 (런 · 봉인_sha256) 이 이 런 · 이 sha256 이 아니다 — 판정하지 않는다 (카드의 다른 칸에 해시가 있어도 안 된다 · 카드 값은 고치지 않는다 · GU U4)"; false; }; } \
++ && { git cat-file blob "$OT:$CARD" > "$JT/card_ot.json" && python3 -I -c "$CR" "$JT/card_ot.json" "gbthv1_$ID" "$SHA" || { echo "⛔ origin $B 끝의 카드 V1_기록_봉인 이 이 런 · 이 봉인을 더는 안 가리킨다 (origin 에서만 철회 · 바뀜) — 판정하지 않는다"; false; }; } \
+  && { git grep -qF "$SHA" HEAD -- kb/open_items.md || { echo "⛔ sha256 이 커밋된 open_items 에 없다 — 먼저 적고 커밋한 뒤 판정한다"; false; }; } \
+  && { [ ! -e "$O" ] || { echo "⛔ $O 가 이미 있다 — 덮지 않는다"; false; }; } \
+  && echo "== ③ v1-judge (실행 판 ${SC:0:12} 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 에만" \
+@@ -884,17 +1011,28 @@ if bad:
+ 
+ | 묶음 (GV 판 · 12-22 · 클라우드 CPU) | 결과 |
+ |---|---|
+-| 블록 시험 (구조 · 제출 · 회수 · push · 판정 · 끝-끝 = 제출 → 가짜 tmux 안 진짜 실행기 (LJ) → 감시 → 회수 → push → 판정) | 461/461 |
+-| 블록 변이 (검사를 한 자리씩 깨서 빨개지는지) | 415/415 빨강 |
++| 블록 시험 (구조 · 제출 · 회수 · push · 판정 · 끝-끝 = 제출 → 가짜 tmux 안 진짜 실행기 (LJ) → 감시 → 회수 → push → 판정) | 498/498 |
++| 블록 변이 (검사를 한 자리씩 깨서 빨개지는지) | 463/463 빨강 |
+ | 실행기 변이 · 생성기 변이 | 실행기 143/143 빨강 · 생성기 56/56 빨강 |
+ | 핀 생성기 (`tools/wad/theta_v1_kgy_pins.py`) | 자체 시험 81/81 · `--check` rc 0 · `--write` 글 그대로 |
+ | 확인 블록 시험 (`tools/wad/test_theta_v1_kgy_precheck.sh`) | 74/74 |
+ 
+-블록 지문 (첫 `bash` 울타리 글의 sha256 앞 16): §2 `801c2c20fc9261da` (얼림) · §4 `3653a2b472a84b68` · §4-1 `0d22dd450a64a2eb` · §5 `fd6ab14db1e8c64b`.
++블록 지문 (첫 `bash` 울타리 글의 sha256 앞 16): §2 `801c2c20fc9261da` (얼림) · §4 `78d4332333836a34` · §4-1 `78570f8061fcf526` · §5 `63240bfb6b010cc7`. 앞 판은 §4 `3653a2b472a84b68` · §4-1 `0d22dd450a64a2eb` · §5 `fd6ab14db1e8c64b` 였어요 (새로 붙이지 않아요).
++
++GV 회신 (Codex 12-22) 에서 새로 보는 것 — 앞 판 블록에 돌리면 음성 칸이 다 빨개요:
++
++- **보내는 곳** — 보내는 주소만 다른 저장소 p18 · 보내는 주소 둘 p18b · 받는 주소 둘 p18c · p18i · 받는 주소만 다름 p18d · 조회 끝 코드가 0 이 아님 (받는 · 보내는) p18e · p18f · 진짜 git 의 `insteadOf` · `pushInsteadOf` 가 주소를 바꿈 p18g · p18h.
++  받아들이는 주소 꼴 열 가지와 우리 것처럼 보이는 주소는 2 단계 시험 `gvurl` 이 봐요. 보낼 곳 (`ours`) · 원격 끝 읽기 (`rb`) 가 2 단계 push 블록과, 글자 그대로 검사 (`RX`) 와 그 인자가 §4 와 바이트까지 같은지는 x05.
++- **보낸 뒤** — 원격이 바로 움직임 p19 · 다시 읽기 실패 p19b · 로컬 ref 를 못 지움 p20.
++- **push 직전 글자 그대로 검사** — 화면에 안 보이는 파일에 든 가짜 IPv4 · IPv6 · 홈 경로 · 계정 · 호스트 · JSON 을 풀어야 보이는 IPv4 p21 – p21f · 검사가 오류로 끝남 p21g · 계정 · 호스트 · 이 기계 주소 · 홈을 못 읽음 p23 – p23f · 커밋에서 파일을 못 꺼냄 p24 · p24b.
++- **보기** — 기록을 0 줄 · 1 줄 찍고 끊김 p22 · p22b (확인 글자를 안 냄).
++- **판정 (§5)** — origin 끝에서만 카드 쌍을 철회 j45 · origin 끝에서만 회수 폴더가 바뀜 · 지워짐 j45b · j45e · 상관없는 커밋이 앞섬 (양성) j45d · 해시 없이 이름만 있는 `RAW_SHA256SUMS` 줄 j45c.
++- **JSON** — `NaN` · `Infinity` · `-Infinity` 는 멈추고 문자열 안의 그 글자는 지나감 x04.
++- 가짜 git 은 `remote get-url` 이 찍는 시험용 원격 경로만 우리 GitHub 주소로 바꿔 줘요 — 블록 글은 그대로예요.
+ 
+ GV 에서 새로 보는 것:
+ 
+-- **마지막 문** — 단위 x04 (맞는 폴더 하나 · 한 곳만 틀린 폴더 열여덟 꼴 · 찍는 줄 한도 40 · 오류 2) · 세 곳 (§4 · §4-1 · 2 단계 push) 이 같은 글이고 이름 규칙 · 부르는 `gv()` 도 같음 x03 · 기록을 찍는 우리 코드의 글자가 다 정한 글자 안 x03b · 옛 python 꼴 (`LC_ALL=C` · UTF-8 모드 없음) 로 불러도 돎 f105 ·
++- **마지막 문** — 단위 x04 (맞는 폴더 둘 · 한 곳만 틀린 폴더 스물한 꼴 · 찍는 줄 한도 40 · 오류 2) · 세 곳 (§4 · §4-1 · 2 단계 push) 이 같은 글이고 이름 규칙 · 부르는 `gv()` 도 같음 x03 · 기록을 찍는 우리 코드의 글자가 다 정한 글자 안 x03b · 옛 python 꼴 (`LC_ALL=C` · UTF-8 모드 없음) 로 불러도 돎 f105 ·
+   §4 에서 멈춤 (ESC f66d · 폭 없는 공백 f76g · 못 읽는 JSON f76l · 제어 글자 f76m · 깨진 바이트 f76o · 목록 밖 글자 f99) · §4-1 에서 멈춤 p10 · p10b.
+ - **기록 읽기 · 확인 글자** — 틀린 글자 · 앞 일곱 글자만 p11 · 입력 끝 p12 (모든 기록 줄이 보이고 봉인 · JSON · CSV 는 안 보이는지도) · 빈 줄 · 탭 · CR 뒤의 맞는 글자 p13.
+ - **push 직전** — 받은 끝의 카드가 다름 p14 · `status` 가 `active` 아님 p14b · 받은 뒤 원격이 움직임 p15 (lease 가 거절) · **옛 회수 블록 (커밋 39c993af3) 으로 만든 로컬 커밋을 새 push 블록이 올림** p16.
+@@ -913,11 +1051,12 @@ GV 에서 새로 보는 것:
+ - 진짜 UMA · GPU — 체크포인트 로드 · 결박 잣대의 실물 값 · CPU 결박 탐침 시간 (한도 600 초) · 걸리는 시간 · 봉인 안 체크포인트 경로가 `~` 로 줄어드는지 (회수 ① 이 봐요) · 진짜 봉인의 `v1-judge` 종료 0 / 1 (가짜 LJ 봉인은 거부 2 까지만 봤어요).
+ - `nvidia-smi` — 한 조회 표본 (`memory.used,utilization.gpu`) 을 kgy 에서 낸 적이 없어요 · 탭 · CR · 비 ASCII 를 내면 거짓 멈춤이에요.
+ - **진짜 실행 기록 (UMA · torch 경고 · tqdm) 이 정한 글자 안인지** — ANSI 색 같은 제어 글자가 있으면 §4 ⑤ 가 `파일:줄 — 정한 글자 밖 U+XXXX` 로 멈춰요. 우리 코드가 찍는 글자는 x03b 가 봐요.
++- 보내는 주소 아래쪽 — SSH 설정의 `HostName` · 전송 방법을 바꾸는 git 설정 (`core.sshCommand` · `remote.origin.vcs`) · `/etc/hosts` · 프록시 · git 훅 · 서버가 받은 뒤의 일은 push 블록이 못 봐요 (`pushurl` · `insteadOf` · `pushInsteadOf` 는 git 이 실제로 쓸 주소로 풀어서 봐요).
+ - kgy 의 도구 — `od -An -v -tx1` · `pgrep` 종료 꼴 · `getent` · `hostname -s` · `hostname -I` 가 다 나오는지 (하나라도 비면 ① 에서 멈춰요) · git 판 (`author.name` 설정은 2.22 부터 · `rev-parse --local-env-vars` · `--force-with-lease` · `update-ref` 의 옛 값 대조) · 전역 설정 · 훅 · push 자격 증명과 진짜 거절 문구 · 홈이 링크인지.
+ - 감시 화면은 실행 중 GPU 표본 실패를 따로 안 띄워요 (`chain.log` 에만 남아요).
+ - 판정 시험 (j*) 은 KST 자정을 넘어 돌면 폴더 날짜가 갈려 빨개져요 (블록 탓 아님 — 다시 돌려요).
+ 
+-**거짓 멈춤 (안전한 쪽 · 화면을 보고 정해요)** — 홈 경로 바로 뒤에 `.` · `-` 가 이어진 글 · 마디 넷 이상 판 번호 · 루프백 주소 · 16 진 글자만으로 된 `a::b` 꼴 이름 (`c10::add` · `dead::beef`) · 홀로 선 `::` · 목록에 없는 기호나 다른 언어 글자 · `LC_ALL=C` 인 python 3.6 (마지막 문 말고 다른 검사 글은 `-c` 로 불러서 회수 ① 이 `Unable to decode the command …` 와 함께 멈춰요 · 3.7 부터는 괜찮아요).
++**거짓 멈춤 (안전한 쪽 · 화면을 보고 정해요)** — 홈 경로 바로 뒤에 `.` · `-` 가 이어진 글 · 마디 넷 이상 판 번호 · 루프백 주소 · 16 진 글자만으로 된 `a::b` 꼴 이름 (`c10::add` · `dead::beef`) · 홀로 선 `::` · 목록에 없는 기호나 다른 언어 글자 · 우리 저장소라도 SSH 별칭 · 포트를 적은 `https://` 주소 · `http://` 로 적힌 `origin` · `LC_ALL=C` 인 python 3.6 (마지막 문 말고 다른 검사 글은 `-c` 로 불러서 회수 ① · push ② 가 `Unable to decode the command …` 와 함께 멈춰요 · 3.7 부터는 괜찮아요).
+ 
+ **계약대로 안 잡는 것** (회수 검사 계약 4) — HTML · 마크다운 · 문자 참조로 가른 주소 · 명단에 없는 이름과 호스트 · 보이는 글자로 바꿔 쓴 주소. `.log` · `.txt` 안이면 push 블록에서 사람이 봐요.
+   `progress.json` · 봉인 안에 `\u001b` 처럼 **글자로 적은** 제어 글자도 지나가요 — 마지막 문은 날 글자를 보고, 이 둘은 화면에 안 떠요 (주소 · 이름은 푼 문자열에서 ③ 이 봐요).
+diff --git a/tools/wad/test_gbrlx010_rerun_e2e.sh b/tools/wad/test_gbrlx010_rerun_e2e.sh
+index e6f8b29d4..69ac3246a 100644
+--- a/tools/wad/test_gbrlx010_rerun_e2e.sh
++++ b/tools/wad/test_gbrlx010_rerun_e2e.sh
+@@ -225,6 +225,17 @@ EOF
+ printf '#!/bin/bash\necho gpu03\n' > "$T/bin/hostname"
+ mkdir -p "$T/binlogin" && printf '#!/bin/bash\necho ibbtestlogin\n' > "$T/binlogin/hostname" && chmod +x "$T/binlogin/hostname"   # 회수 블록 v2 는 로그인 노드에서 (계산 노드 gpu03 ≠ — v2 는 로그인 노드 호스트 이름 누출을 본다)
+ chmod +x "$T/bin/"* "$T/mpi/bin/mpirun"
++cat > "$T/binlogin/getent" <<EOF   # 12-22 Codex GV 회신 — push 블록이 passwd 의 홈을 읽는다 (못 읽으면 멈춘다): 가짜 계정 한 줄 · 그 밖은 진짜
++#!/bin/bash
++[ "\$1 \$2" = "passwd $TUSER" ] || exec $(command -v getent) "\$@"
++echo "$TUSER:x:1000:1000::$H:/bin/bash"
++EOF
++cat > "$T/binlogin/git" <<EOF   # 같은 회신 — push 블록이 보내기 직전에 origin 주소가 우리 GitHub 저장소 하나인지 본다: 'remote get-url' 이 찍는 가짜 원격 경로만 그 주소로 바꿔 찍는다 (그 밖은 진짜 git)
++#!/bin/bash
++case " \$* " in *" remote get-url "*) o=\$($(command -v git) "\$@") || exit; printf '%s\n' "\${o//"$T/origin.git"/https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git}"; exit 0;; esac
++exec $(command -v git) "\$@"
++EOF
++chmod +x "$T/binlogin/"*
+ 
+ # ── 5. 402147 의 실행기를 그대로 (NGPU 3 · CPU 12 · 입력 = 실제 봉인 폴더 사본) ──
+ cp -r "$REPO/$INP" "$T/src010"
+diff --git a/tools/wad/test_stage2_fetch_block_v2.sh b/tools/wad/test_stage2_fetch_block_v2.sh
+index 836757d50..c66dbf08f 100644
+--- a/tools/wad/test_stage2_fetch_block_v2.sh
++++ b/tools/wad/test_stage2_fetch_block_v2.sh
+@@ -12,11 +12,12 @@
+ # 계약 (문서 '회수 검사 계약') — 자동으로 막는 것은 글자 그대로의 홈 경로 · 계정 · 호스트 · IPv4 · IPv6 (⑤) 와 정한 파일 이름 · 정한 글자 · JSON · RAW_SHA256SUMS (마지막 문 — 회수 블록 ⑥ · push 블록 ②) 뿐이고
+ #   화면이 만드는 서식 (태그 · 강조 · 링크) 은 안 푼다 → 자유 형식 로그를 push 블록이 다 보여 주고 사람이 읽는다. n77 · n83e 가 그 '안 잡는' 꼴을 적어 둔 칸이다.
+ #
+-# 칸: c = 양성 · n · u · v = 회수 블록 음성 (까닭은 칸 설명) · pn · pp = push 블록 · gv = 12-22 GV (문 · 여덟 글자 · 새 끝 · 옛 블록 회수본 · 싼 고침) · pc = 저장소가 부분 사본 (ibb 꼴 · 다른 세션 파일의 내용을 안 받아 오는가) · gunit = 마지막 문만 · s01 · p00 · '구조' = 글자 대조.
++# 칸: c = 양성 · n · u · v = 회수 블록 음성 (까닭은 칸 설명) · pn · pp = push 블록 · gv = 12-22 GV (문 · 여덟 글자 · 새 끝 · 옛 블록 회수본 · 싼 고침 · gv20 부터 = Codex GV 회신: 보내는 곳 · 다시 읽기 · push 직전 글자 그대로 검사 · 보기 · 목록 실패) · gvurl = 보내는 곳 대조 함수만 · pc = 저장소가 부분 사본 (ibb 꼴 · 다른 세션 파일의 내용을 안 받아 오는가) · gunit = 마지막 문만 · s01 · p00 · '구조' = 글자 대조.
+ #   옛 판의 칸 이름을 이어 쓴다 (12-21 '서식 목록' 판에서 서식 벗김 · 가드 · 목록만 보던 칸은 그 코드와 함께 뺐다 — 옛 글 = git 39c993af3).
+ #
+ # 가짜: HOME · bare origin (claude/friendly-meitner-lldvar · 옛 블록 칸은 evac 가지도) · squeue · sacct · getent · hostname (· uname) · pw.x · mpirun · ldd · nvidia-smi · UPF 넷 ·
+-#   git · python3 · cp · find · sha256sum 은 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 · 목록 · sha256 이상 출력 · push 직전 원격 움직임 · 옛 python 흉내 때만 끼어든다)
++#   git · python3 · cp · find · sha256sum · cat · id 는 진짜를 감싼 것 (바꿔치기 · 검사 깨짐 · 복사 · 목록 · sha256 이상 출력 · push 앞뒤 원격 움직임 · 옛 python 흉내 때만 끼어든다 ·
++#   git 은 하나 더: 'remote get-url' 이 찍는 이 칸의 원격 경로를 우리 GitHub 주소로 바꿔 찍는다 — 그 밖의 주소는 진짜 git 이 찍은 그대로라 블록이 멈춘다)
+ # 진짜: bash · coreutils · git · sha256sum · awk · sed · find · python3 · 실행기 · 런타임 lib · gb_relax_parent_proofs.py (push 된 폴더 판독)
+ #
+ # ⛔ 못 하는 것: 진짜 ibb (Slurm squeue/sacct 출력 · 인증 · git 판) · 진짜 QE 출력 (PP 줄은 R0 탐침 실물 출력과 같은 꼴로 흉내) ·
+@@ -34,8 +35,9 @@ BR=claude/friendly-meitner-lldvar
+ TUSER=ibbtestuser
+ MODE=${1:-test}
+ NJ0='N=FILL_JOB_NAME; J=FILL_JOBID'
+-REAL_GIT=$(command -v git); REAL_PY=$(command -v "${S2_PY:-python3}"); BLC=${S2_LC:-LANG=C.UTF-8}; REAL_CP=$(command -v cp); REAL_SHA=$(command -v sha256sum); REAL_FIND=$(command -v find)
+-[ -x "$REAL_GIT" ] && [ -x "$REAL_PY" ] && [ -x "$REAL_CP" ] && [ -x "$REAL_SHA" ] && [ -x "$REAL_FIND" ] || { echo "⛔ git · python3 (S2_PY) · cp · sha256sum · find 를 못 찾는다"; exit 2; }
++GHU=https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git   # 가짜 원격이 찍는 주소 (우리 저장소 · 칸마다 mock 으로 바꾼다)
++REAL_GIT=$(command -v git); REAL_PY=$(command -v "${S2_PY:-python3}"); BLC=${S2_LC:-LANG=C.UTF-8}; REAL_CP=$(command -v cp); REAL_SHA=$(command -v sha256sum); REAL_FIND=$(command -v find); REAL_CAT=$(command -v cat); REAL_ID=$(command -v id)
++[ -x "$REAL_GIT" ] && [ -x "$REAL_PY" ] && [ -x "$REAL_CP" ] && [ -x "$REAL_SHA" ] && [ -x "$REAL_FIND" ] && [ -x "$REAL_CAT" ] && [ -x "$REAL_ID" ] || { echo "⛔ git · python3 (S2_PY) · cp · sha256sum · find · cat · id 를 못 찾는다"; exit 2; }
+ 
+ BLOCK0=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC")
+ [ -n "$BLOCK0" ] || { echo "⛔ 블록을 못 찾았다: $DOC (첫 bash 울타리)"; exit 2; }
+@@ -258,6 +260,7 @@ printf '%s\n' 'JobID|JobName|State|ExitCode|Elapsed|Start|End' '$CJ|$CN|COMPLETE
+ EOF
+   cat > "$CUR/bin/getent" <<EOF
+ #!/bin/bash
++[ -e "$CUR/mock/getent_none" ] && exit 2   # 12-22 GV P1-1 — 계정 줄을 못 찾음
+ [ "\$1" = passwd ] && [ "\$2" = "$TUSER" ] && { echo "$TUSER:x:1000:1000::\$(cat "$CUR/mock/pwhome"):/bin/bash"; exit 0; }
+ exit 2
+ EOF
+@@ -306,6 +309,16 @@ case " \$* " in *" ls-remote "*) [ -e "$CUR/mock/lsr_noprompt" ] && [ "\${GIT_TE
+   [ -e "$CUR/mock/lsr_broken" ] && { "$REAL_GIT" "\$@" | sed 's/\$/ extra/'; exit 0; }
+   [ -e "$CUR/mock/lsr_twin" ] && { "$REAL_GIT" "\$@" || exit \$?; "$REAL_GIT" "\$@"; exit \$?; }
+   [ -e "$CUR/mock/lsr_space" ] && { "$REAL_GIT" "\$@" | tr '\t' ' '; exit 0; };; esac
++# 12-22 GV P0-1 — 보내는 곳: 이 칸의 원격 (origin.git) 만 우리 GitHub 주소로 찍는다 (url.*.insteadOf · pushurl 은 진짜 git 이 푼 뒤) · url_rc_fetch · url_rc_push = 맞게 찍고 그 끝 코드
++case " \$* " in *" remote get-url "*) k=fetch; case " \$* " in *" --push "*) k=push;; esac
++  o=\$("$REAL_GIT" "\$@"); rc=\$?
++  while IFS= read -r l; do case \$l in "$CUR/origin.git"|"file://$CUR/origin.git") echo "$GHU";; *) printf '%s\n' "\$l";; esac; done <<< "\$o"
++  [ ! -e "$CUR/mock/url_rc_\$k" ] || exit "\$(cat "$CUR/mock/url_rc_\$k")"; exit \$rc;; esac
++# 12-22 GV P0-1 — push 가 받아들여진 바로 뒤: move = 다른 세션이 그 위에 커밋을 올림 · lsr = 그 뒤 ls-remote 실패
++case " \$* " in *" push "*) if [ -s "$CUR/mock/push_after" ]; then "$REAL_GIT" "\$@"; rc=\$?
++  case "\$(cat "$CUR/mock/push_after")" in move) echo forward > "$CUR/mock/push_move"; bash "$CUR/mock/pmove.sh";; lsr) : > "$CUR/mock/lsr_fail";; esac; exit \$rc; fi;; esac
++# 12-22 GV P1-1 · P2-1 — push 블록 글자 그대로 검사 때 커밋에서 파일을 못 꺼냄 · ④ 색인 목록 (ls-files -z) 이 첫 칸만 내고 끝 코드 1
++case " \$* " in *" cat-file blob "*) [ -e "$CUR/mock/blob_fail_now" ] && exit 1;; *" ls-files -z "*) [ -e "$CUR/mock/lsf_fail" ] && { "$REAL_GIT" "\$@" | head -z -n 1; exit 1; };; esac
+ exec "$REAL_GIT" "\$@"
+ EOF
+   cat > "$CUR/bin/python3" <<EOF
+@@ -313,6 +326,7 @@ EOF
+ [ "\$3" = proof ] && [ -s "$CUR/mock/bound_sed" ] && sed -i -f "$CUR/mock/bound_sed" "\$5"   # 12-21 GT V8 — 증명 다시 대조 직전에 결속 목록을 바꿈
+ [ "\$3" = one ] && [ -s "$CUR/mock/bound_sed1" ] && sed -i -f "$CUR/mock/bound_sed1" "\$7"   # 12-21 GT U1 — 일대일 대조 직전에 결속 목록을 바꿈
+ O=(); [ -e "$CUR/mock/pyold" ] && O=(-X utf8=0)   # 12-22 GV — UTF-8 모드가 없는 python (3.6 이하 꼴)
++case "\${2:-}" in */lc.py) [ -e "$CUR/mock/blob_fail" ] && : > "$CUR/mock/blob_fail_now";; esac   # 12-22 GV P1-1 — push 블록의 글자 그대로 검사 동안만
+ "$REAL_PY" "\${O[@]}" "\$@"; rc=\$?
+ [ "\$3" = redact ] && [ -e "$CUR/mock/g_drop" ] && rm -f "\$6/02_rigid_d10p00.receipt"   # 12-21 GT U1 — 가린 사본에서 영수증 하나 빠짐
+ [ "\$3" = redact ] && [ -e "$CUR/mock/g_extra" ] && "$REAL_CP" "\$6/01_rigid_d08p00.receipt" "\$6/09_extra.receipt"   # 가린 사본에만 영수증 하나 더
+@@ -345,6 +359,9 @@ case " \$* " in *"*.receipt"*"-printf"*)
+ case " \$* " in *" -maxdepth 2 ( "*) [ -e "$CUR/mock/nm_fail" ] && { "$REAL_FIND" "\$@"; exit 1; };; " . -maxdepth 1 -type f -printf "*)
+   [ -e "$CUR/mock/raw_fail" ] && { "$REAL_FIND" "\$@"; exit 1; }
+   [ -e "$CUR/mock/raw_short" ] && { "$REAL_FIND" "\$@" | head -z -n -1; exit 0; };; esac
++# 12-22 GV P2-1 — ① 의 목록 넷: 뺀 것 (다 내고 1) · 남은 EXIT (다 내고 1) · 스냅숏에 보통 파일 아닌 것 (안 내고 1) · 큰 파일 (안 내고 1)
++case " \$* " in *" . -mindepth 1 -maxdepth 1 ( "*) [ -e "$CUR/mock/skip_fail" ] && { "$REAL_FIND" "\$@"; exit 1; };; " . -maxdepth 2 -name *.EXIT "*) [ -e "$CUR/mock/exit_fail" ] && { "$REAL_FIND" "\$@"; exit 1; };;
++  *"/s -mindepth 1 ! -type f "*) [ -e "$CUR/mock/reg_fail" ] && exit 1;; " . -maxdepth 1 -type f -size +"*) [ -e "$CUR/mock/big_fail" ] && exit 1;; esac
+ exec "$REAL_FIND" "\$@"
+ EOF
+   cat > "$CUR/bin/sha256sum" <<EOF
+@@ -356,6 +373,13 @@ if [ \$# = 0 ] && [ -s "$CUR/mock/sha_pat" ]; then
+ fi
+ exec "$REAL_SHA" "\$@"
+ EOF
++  cat > "$CUR/bin/cat" <<EOF
++#!/bin/bash
++# 12-22 GV P1-2 — 보기 글 (<임시 폴더>/view) 을 찍을 때만: cat_view = 그 줄 수만 찍고 끝 코드 1
++case "\${!#}" in */view) [ -s "$CUR/mock/cat_view" ] && { head -n "\$(<"$CUR/mock/cat_view")" "\${!#}"; exit 1; };; esac
++exec "$REAL_CAT" "\$@"
++EOF
++  printf '#!/bin/bash\n[ -e "%s" ] && exit 1\nexec "%s" "$@"\n' "$CUR/mock/id_fail" "$REAL_ID" > "$CUR/bin/id"   # 12-22 GV P1-1 — 계정 이름을 못 읽음
+   chmod +x "$CUR/bin/"* "$CUR/mock/swap.sh"
+ }
+ JDOF() { echo "$CH/work/ibb_jobs/${CN}_$CJ"; }
+@@ -407,11 +431,11 @@ run_push() {  # $1 = push 블록 (빈칸 = 문서 원문 · 변이 MPB) · $2 =
+   b=${b/"$NJD0"/"N=$CN; J=$CJ; D=$d"}; VCODE=""; EOFPUSH=""
+   _psh() { ( cd "$CH" && env -i HOME="$CH$HSUF" USER=$TUSER PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" "$BLC" \
+       GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 ${XENV[@]+"${XENV[@]}"} bash --norc --noprofile -c "${PPRE:-}$b" ); }
+-  _psh < /dev/null > "$CUR/pout0.txt" 2>&1
++  _psh < /dev/null > "$CUR/pout0.txt" 2>&1; PRC=$?   # PRC = 화면 (pout.txt) 에 남긴 그 회의 끝 코드 (0 = push 가 받아들여짐)
+   VCODE=$(sed -nE 's/^── 위 로그를 .* 여덟 글자 ([0-9a-f]{8}) 를 치고.*/\1/p' "$CUR/pout0.txt")
+   if [ -z "$VCODE" ]; then cp "$CUR/pout0.txt" "$CUR/pout.txt"; return 0; fi   # 확인 자리 앞에서 멈췄다 (그 화면을 본다)
+   [ "$(cnt "$CUR/mock/pushlog")" = "$PUSH0" ] && grep -aqF "⛔ 확인 글자가 아니다 — push 안 함" "$CUR/pout0.txt" || EOFPUSH=1
+-  i=${VIN:-'\n  @ \n'}; printf '%b' "${i//@/$VCODE}" | _psh > "$CUR/pout.txt" 2>&1
++  i=${VIN:-'\n  @ \n'}; printf '%b' "${i//@/$VCODE}" | _psh > "$CUR/pout.txt" 2>&1; PRC=${PIPESTATUS[1]}
+ }
+ phas() { grep -aqF -- "$1" "$CUR/pout.txt"; }
+ pushed_ok() {  # $1 = 결속 수 (영수증 + 사후 검사) · $2 = 가린 회수 증명 줄 수 (빈칸 = 결속 수 · 12-21 GT V1 — 안 바뀐 출력은 줄 없음) — 양성 공통: 회수 블록 (push 없음) → push 블록 → 원격 대조
+@@ -421,7 +445,7 @@ pushed_ok() {  # $1 = 결속 수 (영수증 + 사후 검사) · $2 = 가린 회
+   run_push
+   [ -z "$EOFPUSH" ] && [ -n "$VCODE" ] || { echo "      여덟 글자 확인 자리가 없거나 확인 없이 push 했다"; return 1; }
+   [ "$(cnt "$CUR/mock/pushlog")" = $((PUSH0 + 1)) ] && [ "$(cnt "$CUR/mock/received")" = $((RECV0 + 1)) ] || { echo "      push 가 한 번이 아니다 (git push $(cnt "$CUR/mock/pushlog") · 받음 $(cnt "$CUR/mock/received"))"; tail -4 "$CUR/pout.txt"; return 1; }
+-  phas "✅ 회수 push 끝" || { echo "      push 블록 '✅ 회수 push 끝' 줄 없음"; tail -4 "$CUR/pout.txt"; return 1; }
++  phas "✅ 회수 push 끝" && [ "$PRC" = 0 ] && ! phas "⚠ push 는 받아들여졌다" && ! phas "⚠ 로컬 회수 ref" || { echo "      push 블록 '✅ 회수 push 끝' 줄 없음 · 끝 코드 $PRC ≠ 0 · ⚠ 줄이 있음"; tail -4 "$CUR/pout.txt"; return 1; }
+   [ -z "$(cref_list)" ] || { echo "      push 뒤 로컬 회수 ref 가 남았다"; return 1; }
+   [ "$(git --git-dir="$CUR/origin.git" ls-tree -r --full-tree "refs/heads/$BR" -- "$DST" | sha256sum | cut -c1-64)" = "$(dgst)" ] || { echo "      push 된 회수 폴더 내용 지문 ≠ 회수 블록이 찍은 D"; return 1; }
+   [ "$(origin_sha)" != "$BASE_SHA" ] || { echo "      push 안 됨"; return 1; }
+@@ -629,7 +653,7 @@ n48() { MB=${1:-} neg n48 gbrlx111 510111 "⑤" "호스트 이름이 남았다 (
+ QV4() { local b=${1:-$BLOCK} o='QE_V = b"7.4.1"' n='QE_V = b"7.4.1.2"'; printf '%s' "${b/"$o"/"$n"}"; }   # 12-17 GP P1-1 — 확인한 빌드 판을 네 토막으로 바꿔 끼운 블록 (예외 길 자체를 시험 · 블록 원문은 7.4.1)
+ c17() { mk_case c17 gbrlx111 510111; local J0; J0=$(JDOF)
+   sed -i 's/Program PWSCF v\.7\.4\.1 starts on/Program PWSCF v.7.4.1.2 starts on/' "$J0/01_rigid_d08p00.out"; fixrc "$J0/01_rigid_d08p00.receipt"; run_block "$(QV4 "${1:-}")"
+-  chk "c17 양성 (GM P3 · GP P1-1 · 검증한 버전 칸 — 확인한 빌드 판을 네 토막 (7.4.1.2) 으로 바꿔 끼운 블록에서 이 잡 단계 출력 맨 앞 머리 줄 'Program PWSCF v.<그 판> starts on' 은 IPv4 로 안 본다) — 회수 · 증명 4 줄" pushed_ok 4
++  chk "c17 양성 (GM P3 · GP P1-1 · 검증한 버전 칸 — 확인한 빌드 판을 네 토막 (7.4.1.2) 으로 바꿔 끼운 블록에서 이 잡 단계 출력 맨 앞 머리 줄 'Program PWSCF v.<그 판> starts on' 은 IPv4 로 안 본다 · 회수 · push 두 블록 다) — 회수 · 증명 4 줄" eval 'MPB=$(QV4 "${MPB:-$PBLOCK}") pushed_ok 4'
+   chk "c17 회수본 01 .out 머리 줄 = 'Program PWSCF v.7.4.1.2 starts on' (그대로)" bash -c 'grep -q "^     Program PWSCF v\.7\.4\.1\.2 starts on " "$1/verify/$2/01_rigid_d08p00.out"' _ "$CUR" "$RAWP/gbrlx111_510111"; }
+ c18() { mk_case c18 gbrlx111 510111
+   printf '%s\n' "terminate called after throwing an instance of 'std::bad_alloc'" "  integer :: n" "Elapsed 12:34:56 · step 1-02:03:04" "MAC 00:1a:2b:3c:4d:5e" "mpirun (Open MPI) 4.1.6 · cuda 12.4.1" \
+@@ -957,7 +981,7 @@ origin_add() {  # $1 = 경로 · $2 = 글 — 다른 세션이 origin 가지에
+   local P=$CUR/other; rm -rf "$P"; git clone -q -b "$BR" "$CUR/origin.git" "$P" && mkdir -p "$P/$(dirname "$1")" && printf '%s\n' "$2" > "$P/$1" \
+     && git -C "$P" add -A && git -C "$P" -c user.name=other -c user.email=other@example.invalid commit -qm "other session: $1" && git -C "$P" push -q origin "$BR"; }
+ pblock_stop() {  # $1 = 단계 · $2 = ⛔ 문구 조각 — push 블록이 멈춤: push 0 (git push · 받음) · origin 끝 그대로 · 로컬 회수 ref 그대로 · 이 세션 ref 0 (REF_LEFT 면 남아도 됨)
+-  grep -aqF "⛔ 멈췄다" "$CUR/pout.txt" && phas "$2" || { echo "      push 블록 멈춤 줄 · '$2' 없음"; tail -3 "$CUR/pout.txt" | sed 's/^/      │ /'; return 1; }
++  [ "$PRC" != 0 ] && grep -aqF "⛔ 멈췄다" "$CUR/pout.txt" && phas "$2" || { echo "      push 블록 멈춤 줄 · '$2' 없음"; tail -3 "$CUR/pout.txt" | sed 's/^/      │ /'; return 1; }
+   [ "$(grep -aE '^== (①|②|③|④) ' "$CUR/pout.txt" | tail -1 | cut -c1-6)" = "== $1" ] && ! phas "✅ 회수 push 끝" || { echo "      멈춘 단계 ≠ $1"; return 1; }
+   [ -z "$EOFPUSH" ] && [ "$(cnt "$CUR/mock/pushlog")" = "$PUSH0" ] && [ "$(cnt "$CUR/mock/received")" = "$RECV0" ] || { echo "      push 를 했다"; return 1; }
+   [ "$(cref_list)" = "$CREF0" ] || { echo "      로컬 회수 ref 가 바뀌었다"; return 1; }
+@@ -1003,11 +1027,14 @@ pp03() { mk_case pp03 gbrlx111 510111; run_block "${1:-}"; local O
+ p00() {  # push 블록 구조 — 첫 줄 set +H · 둘째 줄 '검사용 · run 아님' · 셋째 줄 자리표시 · bash -n · push 한 번 마지막 줄 · 그 SHA 만 · lease · 태그 안 보냄 · 정리 = push 성공에 && · 그 줄 뒤 없음
+   local b=$PBLOCK0
+   chk "p00 push 블록 구조: 첫 줄 set +H · 둘째 줄 '# 검사용 · run 아님' · 셋째 줄 = '$NJD0' · bash -n 통과" bash -c '[ "$(head -1 <<< "$1")" = "set +H" ] && sed -n 2p <<< "$1" | grep -q "^# 검사용 · run 아님" && [ "$(sed -n 3p <<< "$1")" = "$2" ] && bash -n <(printf "%s\n" "$1")' _ "$b" "$NJD0"
+-  chk "p00 push 블록 구조: git push 는 마지막 줄에 한 번 · 다시 대조한 SHA (\$PS) 만 · --no-follow-tags · lease = 받은 끝 (\$T) · --force 없음 · 정리 (로컬 회수 ref 지움 · ✅) 는 push 성공에 && · 그 줄 뒤 없음" bash -c '
+-    [ "$(grep -c "git -C \"\$MAIN\" push" <<< "$1")" = 1 ] && ! grep -qE -- "--force( |\"|$)|push -f|\+\\\$PS" <<< "$1" && tail -1 <<< "$1" | grep -qE "^ && git -C \"\\\$MAIN\" push --no-follow-tags --force-with-lease=\"refs/heads/\\\$B:\\\$T\" origin \"\\\$PS:refs/heads/\\\$B\" && git -C \"\\\$MAIN\" update-ref -d \"\\\$CR\" \"\\\$C\" && echo \"✅ 회수 push 끝 [^\"]*\" \) \|\| \{ echo \"⛔ 멈췄다 — [^\"]*\"; false; \}; \}$"' _ "$b"
++  chk "p00 push 블록 구조: git push 는 마지막 줄에 한 번 · 다시 대조한 SHA (\$PS) 만 · --no-follow-tags · lease = 받은 끝 (\$T) · --force 없음 · push 성공에 && 원격 끝을 다시 읽어 (rb) 같을 때만 로컬 회수 ref 를 지움 · 못 지운 것은 ⚠ 로 따로 · 그 줄 뒤 없음" bash -c '
++    [ "$(grep -c "git -C \"\$MAIN\" push" <<< "$1")" = 1 ] && ! grep -qE -- "--force( |\"|$)|push -f|\+\\\$PS" <<< "$1" && tail -1 <<< "$1" | grep -qE "^ && git -C \"\\\$MAIN\" push --no-follow-tags --force-with-lease=\"refs/heads/\\\$B:\\\$T\" origin \"\\\$PS:refs/heads/\\\$B\" && \{ RB=\\\$\(rb \"\\\$MAIN\"\); if \[ \"\\\$RB\" != \"\\\$PS\" \]; then echo \"⚠ push 는 받아들여졌다 [^\"]*\"; elif git -C \"\\\$MAIN\" update-ref -d \"\\\$CR\" \"\\\$C\" 2>/dev/null; then echo \"✅ 회수 push 끝 [^\"]*\"; else echo \"✅ 회수 push 끝 [^\"]*\"; echo \"⚠ 로컬 회수 ref [^\"]*\"; fi; \} \) \|\| \{ echo \"⛔ 멈췄다 — [^\"]*\"; false; \}; \}$"' _ "$b"
+   chk "p00 push 블록 구조: 서브셸 머리 (set +f +C · IFS · shopt -u nocasematch nullglob failglob nocaseglob · GLOBIGNORE · GIT_*) · 이 세션 ref (refs/gbfetch/p\$J-<임시 폴더>) · 받은 SHA = ls-remote 일 때만 · update-ref -d 셋 (끝 정리 · 받은 뒤 · push 뒤 로컬 회수 ref)" bash -c '
+     grep -qF "$2" <<< "$1" && grep -qF "FR=refs/gbfetch/p\$J-\$(printf '"'"'%s'"'"' \"\${TMP##*/}\" | tr -c '"'"'A-Za-z0-9'"'"' '"'"'-'"'"')" <<< "$1" &&
+     [ "$(grep -o "update-ref -d" <<< "$1" | wc -l)" = 3 ] && [ "$(grep -o "FOK=1" <<< "$1" | wc -l)" = 1 ] && grep -qF "GIT_TERMINAL_PROMPT=0 git -C \"\$MAIN\" ls-remote origin \"refs/heads/\$B\"" <<< "$1"' _ "$b" "$HEAD0"
++  chk "p00 push 블록 구조 (Codex GV P0-1): 보내는 곳 대조 (ours — 받는 주소 · 보내는 주소) 는 push 바로 앞 줄 · 그 밖에서 origin 주소를 안 찍는다 · 다시 읽기 (rb) 는 ③ 과 같은 엄격한 awk" bash -c '
++    n=$(wc -l <<< "$1"); [ "$(sed -n "$((n - 1))p" <<< "$1" | grep -cF " && { ours \"\$MAIN\" && ours \"\$MAIN\" --push || { echo \"⛔ ")" = 1 ] && [ "$(grep -c "get-url" <<< "$1")" = 1 ] &&
++    [ "$(grep -oF "awk -v r=\"refs/heads/\$B\" '"'"'\$2 == r { n++; s = \$1; if (\$0 != s \"\\t\" r || length(s) != 40 || s ~ /[^0-9a-f]/) bad = 1 } END { if (n == 1 && !bad) print s }'"'"'" <<< "$1" | wc -l)" = 2 ]' _ "$b"
+   chk "p00 push 블록 구조: 내용 지문 = 'git ls-tree -r --full-tree <커밋> -- \$DST' 의 sha256 (h64) — 회수 블록 ⑥ 과 같은 명령 · 같은 가지 · 회수 폴더 · 로컬 ref 이름" bash -c '
+     grep -qF "git -C \"\$MAIN\" ls-tree -r --full-tree \"\$C\" -- \"\$DST\" > \"\$TMP/lt\"" <<< "$1" && grep -qF "git -C \"\$MAIN\" ls-tree -r --full-tree \"\$NC\" -- \"\$DST\" > \"\$TMP/lt\" && [ -s \"\$TMP/lt\" ] && DG=\$(h64 \"\$TMP/lt\")" <<< "$2" &&
+     grep -qF "B=claude/friendly-meitner-lldvar; MAIN=\$HOME/work/Yonghoon-DEM-DFT; DST=db/raw/dem_req03_gb_relax_stage2_2026_12_15/\${N}_\$J; CR=refs/gbrlx/collect/\${N}_\$J" <<< "$1" && grep -qF "CR=refs/gbrlx/collect/\${N}_\$J" <<< "$2"' _ "$b" "$BLOCK0"; }
+@@ -1097,6 +1124,96 @@ gv17b() { local PB=${MPB:-$PBLOCK}; PB="shopt -s nocasematch"$'\n'"${PB/"$NJD0"/
+ gv19() { mk_case gv19 gbrlx111 510111; touch "$CUR/mock/pyold"; XENV=(LC_ALL=C); run_block "${1:-}"
+   chk "gv19 양성 (부른 셸 LC_ALL=C + UTF-8 모드 없는 python (Python 3.6 이하 꼴) — '-c' 에 한글 글을 주면 시작도 못 하고 print 는 죽는 자리 · 두 블록 다)" pushed_ok 4
+   chk "gv19 화면 로그가 안 깨짐" view_full; }
++# ── 12-22 Codex GV 회신 — P0-1 보내는 곳 · 다시 읽기 · P2-3 정리를 따로 · P1-1 push 직전 글자 그대로 검사 · P1-2 다 보여 줬을 때만 여덟 글자 · P2-1 목록 실패 ──
++rd_src() { sed -n "/<<'PY' &&\$/,/^PY\$/p" <<< "$1" | sed '1d;$d'; }   # 블록 안 python 글 (<<'PY' 와 PY 사이)
++mcfg() { git -C "$(MAINR)" config "$@"; }
++othr() { cp -r "$CUR/origin.git" "$CUR/other.git" && "$@" && OTH=$(git --git-dir="$CUR/other.git" for-each-ref); }   # 다른 저장소 (origin 의 사본) + 이 저장소의 원격 설정을 바꿈
++dest() {  # $1 칸 · $2 설명 · 나머지 = 원격 설정을 바꿀 명령 — ④ 에서 '우리 저장소 하나로 안 읽힌다' 로 멈춤 · 두 저장소 다 그대로 · 화면에 주소 없음
++  local id=$1 msg=$2; shift 2
++  pcase "$id" "④" "⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌다" "$msg" othr "$@"
++  chk "$id 다른 저장소도 그대로 · 화면에 주소를 안 찍음" eval '[ -n "$OTH" ] && [ "$(git --git-dir="$CUR/other.git" for-each-ref)" = "$OTH" ] && ! grep -aqiE "other\.git|origin\.git|github\.com" "$CUR/pout.txt"'; }
++gv20() { dest gv20 "보내는 주소 (pushurl) 가 다른 저장소 — 받는 주소는 그대로" eval 'mcfg remote.origin.pushurl "$CUR/other.git"'; }
++gv20b() { dest gv20b "보내는 주소 둘 (우리 저장소 + 다른 저장소)" eval 'mcfg remote.origin.pushurl "$CUR/origin.git" && mcfg --add remote.origin.pushurl "$CUR/other.git"'; }
++gv20c() { dest gv20c "받는 주소 둘 (둘째 = 다른 저장소 · 보내는 주소는 우리 저장소 하나)" eval 'mcfg --add remote.origin.url "$CUR/other.git" && mcfg remote.origin.pushurl "$CUR/origin.git"'; }
++gv20d() { dest gv20d "받는 주소가 다른 저장소 · 보내는 주소는 우리 저장소" eval 'mcfg remote.origin.url "$CUR/other.git" && mcfg remote.origin.pushurl "$CUR/origin.git"'; }
++gv20e() { dest gv20e "받는 주소 조회가 끝 코드 1 (글은 맞게 나옴)" eval 'echo 1 > "$CUR/mock/url_rc_fetch"'; }
++gv20f() { dest gv20f "보내는 주소 조회가 끝 코드 1 (글은 맞게 나옴)" eval 'echo 1 > "$CUR/mock/url_rc_push"'; }
++gv20g() { dest gv20g "진짜 git 의 url.<다른 곳>.insteadOf 가 origin 주소를 바꿈" eval 'mcfg "url.$CUR/other.git.insteadOf" "$CUR/origin.git"'; }
++gv20h() { dest gv20h "진짜 git 의 url.<다른 곳>.pushInsteadOf 가 보내는 주소만 바꿈" eval 'mcfg "url.$CUR/other.git.pushInsteadOf" "$CUR/origin.git"'; }
++gv20i() { dest gv20i "url 둘 (둘째 = 다른 저장소 · pushurl 없음 — git push 는 둘 다에 보낸다)" eval 'mcfg --add remote.origin.url "$CUR/other.git"'; }
++gvurl() {  # 보내는 곳 대조 함수 ours() 만 — push 블록의 그 줄을 그대로 꺼내 가짜 git 이 찍는 주소로 (양성 = 우리 저장소의 주소 꼴 · 음성 = 닮은 주소 · 두 줄 · 빈 줄 · 끝 코드)
++  local f u w; f=$(grep -m1 '^ && ours() {' <<< "${MPB:-$PBLOCK}"); f=${f# && }; f=${f% \\}
++  [ -n "$f" ] || { chk "gvurl push 블록에 ours() 줄이 있다" false; return; }
++  _ou() { ( git() { printf "$u\n"; return "${URC:-0}"; }; eval "$f"; ours x ${w:-} ) > /dev/null 2>&1; }
++  for u in https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git https://github.com/yonghoon7153-source/yonghoon-dem-dft https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT/ \
++      https://someone@github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git https://x-access-token:tok_1-a@github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git HTTPS://GitHub.com/Yonghoon7153-Source/YONGHOON-DEM-DFT.git \
++      git@github.com:yonghoon7153-source/Yonghoon-DEM-DFT.git github.com:yonghoon7153-source/Yonghoon-DEM-DFT ssh://git@github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git ssh://git@github.com:22/yonghoon7153-source/Yonghoon-DEM-DFT.git; do
++    for w in "" --push; do chk "gvurl 양성 ($u${w:+ · $w})" _ou; done; done
++  w=
++  for u in https://github.com/someone-else/Yonghoon-DEM-DFT.git https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT-fork.git https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git.example.invalid https://github.com/x-yonghoon7153-source/Yonghoon-DEM-DFT.git \
++      https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT/x https://example.invalid/github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git https://github.com.example.invalid/yonghoon7153-source/Yonghoon-DEM-DFT.git https://xgithub.com/yonghoon7153-source/Yonghoon-DEM-DFT.git \
++      https://githubxcom/yonghoon7153-source/Yonghoon-DEM-DFT.git https://github.com@example.invalid/yonghoon7153-source/Yonghoon-DEM-DFT.git 'https://example.invalid#@github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git' 'https://example.invalid?@github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git' \
++      'https://example.invalid\\@github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git' https://example.invalid/@github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git http://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git git@example.invalid:yonghoon7153-source/Yonghoon-DEM-DFT.git \
++      git@github.com.example.invalid:yonghoon7153-source/Yonghoon-DEM-DFT.git ext::https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git /srv/github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git "" \
++      "$GHU\\n$GHU" "https://example.invalid/x.git\\n$GHU" "$GHU\\nhttps://example.invalid/x.git"; do
++    chk "gvurl 음성 ('$u')" eval '! _ou'; done
++  u=$GHU; URC=1 chk "gvurl 음성 (글은 맞는데 git 끝 코드 1)" eval '! _ou'; }
++nopin() {  # push 는 받아들여졌는데 원격 끝을 확인하지 못함 — ⚠ 한 줄 · 끝 코드 0 · '✅ 회수 push 끝' · '⛔' 없음 · push 한 번 · 로컬 회수 ref 그대로
++  [ "$PRC" = 0 ] && phas "⚠ push 는 받아들여졌다" && ! phas "✅ 회수 push 끝" && ! phas "⛔" || { echo "      ⚠ 줄이 아니다 (끝 코드 $PRC)"; tail -3 "$CUR/pout.txt" | sed 's/^/      │ /'; return 1; }
++  [ "$(cnt "$CUR/mock/pushlog")" = $((PUSH0 + 1)) ] && [ "$(cnt "$CUR/mock/received")" = $((RECV0 + 1)) ] && git --git-dir="$CUR/origin.git" cat-file -e "refs/heads/$BR:$RAWP/${CN}_$CJ/done.txt" || { echo "      push 가 한 번이 아니다"; return 1; }
++  [ "$(cref_list)" = "$CREF0" ] && no_sref || { echo "      로컬 회수 ref 가 남지 않았다: $(cref_list | tr '\n' ' ')"; return 1; }; }
++gv21() { mk_case gv21 gbrlx111 510111; run_block; chk "gv21 회수 (push 블록 전 · 양성)" collected_ok
++  CREF0=$(cref_list); echo move > "$CUR/mock/push_after"; run_push "${MPB:-}"
++  chk "gv21 음성 (Codex GV P0-1 — push 직후 다른 세션이 그 위에 커밋을 올림 → 원격 끝 ≠ 보낸 SHA) — '받아들여졌다 · 확인 못 함' · 로컬 회수 ref 남김" nopin
++  PUSH0=$(cnt "$CUR/mock/pushlog"); RECV0=$(cnt "$CUR/mock/received"); PORG=$(origin_sha); rm -f "$CUR/mock/push_after"; run_push "${MPB:-}"
++  chk "gv21 같은 블록을 다시 붙이면 ③ 에서 '이미 있다' 로 멈춤 (두 번 안 올림)" pblock_stop "③" "가 origin 에 이미 있다 — 덮지 않는다"; }
++gv21b() { mk_case gv21b gbrlx111 510111; run_block; chk "gv21b 회수 (push 블록 전 · 양성)" collected_ok
++  CREF0=$(cref_list); echo lsr > "$CUR/mock/push_after"; run_push "${MPB:-}"
++  chk "gv21b 음성 (Codex GV P0-1 — push 뒤 ls-remote 실패) — '받아들여졌다 · 확인 못 함' · 로컬 회수 ref 남김" nopin; }
++gv22() { mk_case gv22 gbrlx111 510111; run_block; chk "gv22 회수 (push 블록 전 · 양성)" collected_ok
++  CREF0=$(cref_list); : > "$(MAINR)/.git/refs/gbrlx/collect/${CN}_$CJ.lock"; run_push "${MPB:-}"
++  chk "gv22 음성 (Codex GV P2-3 — push 확인 뒤 로컬 회수 ref 를 못 지움 (진짜 git · 잠금 파일)) — '✅ 회수 push 끝' + ⚠ 따로 · 끝 코드 0 · '⛔ 멈췄다' 없음 · ref 그대로 · 화면에 홈 경로 없음" eval '[ "$PRC" = 0 ] && phas "✅ 회수 push 끝 (" &&
++    phas "⚠ 로컬 회수 ref (refs/gbrlx/collect/gbrlx111_510111) 만 못 지웠다" && ! phas "⛔" && [ "$(cref_list)" = "$CREF0" ] && [ "$(cnt "$CUR/mock/received")" = $((RECV0 + 1)) ] && ! phas "$CH"'; }
++tamper_raw() {  # $1 = 파일 이름 · $2 = 글 — 회수본에 파일 하나를 더하거나 바꾸고 그 RAW_SHA256SUMS 줄 · D 도 새로 (마지막 문은 통과하는 꼴 — 사람이 그 D 를 붙임)
++  local c d t r; c=$(cref_c); d=$RAWP/${CN}_$CJ
++  r=$( { git -C "$(MAINR)" show "$c:$d/RAW_SHA256SUMS" | awk -v n="$1" 'substr($0, 67) != n'; printf '%s  %s\n' "$(printf '%s\n' "$2" | sha256sum | cut -c1-64)" "$1"; } )
++  t=$(tree_with "$c" "$d/$1" "$2") && t=$(tree_with "$t" "$d/RAW_SHA256SUMS" "$r") && cref_set "$(ibbct "$t" "$(cmsg "$c")" -p "$(git -C "$(MAINR)" rev-parse "$c^")")"
++  PD=$(git -C "$(MAINR)" ls-tree -r --full-tree "$(cref_c)" -- "$d" | sha256sum | cut -c1-64); }
++lit() {  # $1 칸 · $2 문구 · $3 설명 · $4 파일 · $5 글 — push 직전 글자 그대로 검사에 걸림 · 로그 · 확인 글자 없음
++  local PD=; pcase "$1" "②" "$2" "Codex GV P1-1 — $3" tamper_raw "$4" "$5"
++  chk "$1 로그를 안 보여 주고 확인 글자를 묻지 않음 · 걸린 글을 화면에 안 찍음" eval '! phas "여덟 글자" && ! grep -aq "^== done.txt (" "$CUR/pout.txt" && { [ -z "'"${6:-}"'" ] || ! phas "'"${6:-}"'"; }'; }
++gv23() { lit gv23 "IP 주소 꼴이 있다 (파일:줄 05_extra.out:1)" "안 보이는 .out 에 IPv4 (회수 뒤 바뀐 커밋 + 그 커밋의 D)" 05_extra.out "peer 192.0.2.17 up" 192.0.2.17; }
++gv23b() { lit gv23b "IP 주소 꼴이 있다 (파일:줄 extra.json:1)" "안 보이는 JSON 에 IPv6" extra.json '{"peer": "2001:db8::17"}' 2001:db8::17; }
++gv23c() { lit gv23c "홈 경로가 남았다 (파일:줄 05_extra.out:1)" "안 보이는 .out 에 홈 경로" 05_extra.out "wfc in $T/home/work/x" "$T/home/work"; }
++gv23d() { lit gv23d "계정 이름이 남았다 (파일:줄 05_extra.out:1)" "안 보이는 .out 에 계정 이름" 05_extra.out "owner=${TUSER}_grp" "${TUSER}_grp"; }
++gv23e() { lit gv23e "호스트 이름이 남았다 (파일:줄 05_extra.out:1)" "안 보이는 .out 에 호스트 이름 (대소문자 다름)" 05_extra.out "running on IBBtestLOGIN" IBBtestLOGIN; }
++gv23f() { lit gv23f "x_$TUSER.json(파일 이름)" "파일 이름에 계정" "x_$TUSER.json" '{}'; }
++gv23g() { lit gv23g "05_192.0.2.17.out(파일 이름)" "파일 이름에 IPv4 (정한 이름 규칙은 통과)" 05_192.0.2.17.out "ok"; }
++gv23h() { lit gv23h "ibbtestlogin.csv(파일 이름)" "파일 이름에 호스트 이름" ibbtestlogin.csv "a,b"; }
++gv23i() { pcase gv23i "②" "⛔ 글자 그대로 검사에 쓸 것을 못 읽었다: 계정" "Codex GV P1-1 — 계정 이름을 못 읽음 (USER 빔 · id 실패)" eval 'XENV=(USER=); touch "$CUR/mock/id_fail"'; }
++gv23j() { pcase gv23j "②" "⛔ 글자 그대로 검사에 쓸 것을 못 읽었다: 호스트" "Codex GV P1-1 — 호스트 이름을 못 읽음 (hostname · uname 실패)" \
++  eval ': > "$CUR/mock/hostname"; printf "#!/bin/bash\nexit 1\n" > "$CUR/bin/uname"; chmod +x "$CUR/bin/uname"'; }
++gv23k() { pcase gv23k "②" "⛔ 글자 그대로 검사에 쓸 것을 못 읽었다: passwd" "Codex GV P1-1 — passwd 줄 (홈 별칭) 을 못 읽음 (getent 가 계정을 못 찾음)" touch_mock getent_none; }
++gv23l() { pcase gv23l "②" "⛔ 글자 그대로 검사에 쓸 것을 못 읽었다: HOME" "Codex GV P1-1 — HOME 이 절대 경로가 아님 (홈 별칭을 못 정한다)" eval 'XENV=(HOME=.)'; }
++gv23m() { pcase gv23m "②" "⛔ 커밋에서 파일을 못 꺼냈다" "Codex GV P1-1 — 검사할 파일을 커밋에서 못 꺼냄 (git cat-file 실패)" touch_mock blob_fail; }
++gv23n() { mk_case gv23n gbrlx111 510111; run_block; chk "gv23n 회수 (push 블록 전 · 양성)" collected_ok; PORG=$(origin_sha); CREF0=$(cref_list)
++  local o; o=$(cref_c); git -C "$(MAINR)" update-ref refs/heads/moved "$(ibbct "$(tree_with "$o" "$RAWP/${CN}_$CJ/05_extra.out" "peer 192.0.2.17")" x -p "$o")"
++  chk "gv23n 양성 (글자 그대로 검사는 ① 이 고정한 커밋의 목록만 본다 — 저장소의 다른 커밋에 주소가 있어도 그대로 push)" pushed_ok 4; }
++gv24() { pcase gv24 "②" "⛔ 로그를 끝까지 못 보여 줬다" "Codex GV P1-2 — 로그 보기 (cat) 가 한 줄도 못 찍고 실패" eval 'echo 0 > "$CUR/mock/cat_view"'
++  chk "gv24 확인 글자를 안 냄" eval '! phas "── 위 로그를"'; }
++gv24b() { pcase gv24b "②" "⛔ 로그를 끝까지 못 보여 줬다" "Codex GV P1-2 — 로그 보기 (cat) 가 한 줄만 찍고 실패" eval 'echo 1 > "$CUR/mock/cat_view"'
++  chk "gv24b 한 줄은 찍혔고 확인 글자를 안 냄" eval 'phas "== PSEUDO" || grep -aqE "^== [^①②③④].* 줄\)$" "$CUR/pout.txt" && ! phas "── 위 로그를"'; }
++gv25() {  # push 블록의 글자 그대로 검사를 이 저장소에 있는 402147 실물 회수 폴더에 — 진짜 QE 머리 줄 (v.7.4.1) · 증명 · sacct 를 주소로 안 본다 (가짜 계정 · 홈 · 호스트) / 자기 음성: 그 폴더에 있는 말을 계정으로 주면 걸린다
++  local d=$RAWP/gbrlx010_402147 R=$T/gv25 s; rm -rf "$R"; mkdir -p "$R/a" "$R/b"; s=$(rd_src "${MPB:-$PBLOCK}"); printf '%s\n' "$s" > "$R/lc.py"
++  git -C "$REPO" ls-tree -r --full-tree HEAD -- "$d" > "$R/lt"; [ "$(wc -l < "$R/lt")" -gt 10 ] && [ "$(wc -l <<< "$s")" -gt 80 ] || { chk "gv25 실물 폴더 목록 · push 블록의 검사 글" false; return; }
++  chk "gv25 양성 (Codex GV P1-1 — 402147 실물 회수 폴더 ($(wc -l < "$R/lt") 파일) 가 push 블록의 글자 그대로 검사를 그대로 통과)" env HOME=/nonexistent/h "$REAL_PY" -I "$R/lc.py" "$REPO" "$R/lt" "$d" gbrlx010_402147 "$R/a" nosuchuser /nonexistent/p nosuchhost
++  chk "gv25 꺼낸 파일 = 목록 (이름 · 내용)" eval '[ "$(ls -A "$R/a" | wc -l)" = "$(wc -l < "$R/lt")" ] && ( cd "$R/a" && for f in *; do [ "$(git hash-object --no-filters -- "$f")" = "$(git -C "$REPO" rev-parse "HEAD:$d/$f")" ] || exit 1; done )'
++  chk "gv25 자기 음성 (계정 이름을 그 폴더에 있는 말 'PWSCF' 로 주면 1 로 멈춘다 — 실물 내용을 정말 읽는다)" eval 'env HOME=/nonexistent/h "$REAL_PY" -I "$R/lc.py" "$REPO" "$R/lt" "$d" gbrlx010_402147 "$R/b" PWSCF /nonexistent/p nosuchhost > "$R/o"; [ $? = 1 ] && grep -q "계정 이름이 남았다" "$R/o"'; }
++gv26() { MB=${1:-} neg gv26 gbrlx111 510111 "①" "⛔ 뺀 것 (폴더 · EXIT) 목록을 못 읽었다" "Codex GV P2-1 — 뺀 것 목록 find 가 다 내고 끝 코드 1 (전 판은 파이프 뒤라 그냥 지나갔다)" touch_mock skip_fail; }
++gv26b() { MB=${1:-} neg gv26b gbrlx111 510111 "①" "⛔ 뺀 것 (폴더 · EXIT) 목록을 못 읽었다" "Codex GV P2-1 — 남은 EXIT 목록 find 가 끝 코드 1 (전 판은 까닭 없이 멈췄다)" touch_mock exit_fail; }
++gv26c() { MB=${1:-} neg gv26c gbrlx111 510111 "①" "⛔ 잡 폴더를 스냅숏으로 복사하지 못했다" "Codex GV P2-1 — 스냅숏의 '보통 파일만' find 가 아무것도 안 내고 끝 코드 1" touch_mock reg_fail; }
++gv26d() { MB=${1:-} neg gv26d gbrlx111 510111 "①" "⛔ 큰 파일 목록을 못 읽었다" "Codex GV P2-1 — 한 파일 상한 find 가 아무것도 안 내고 끝 코드 1" touch_mock big_fail; }
++gv26e() { MB=${1:-} neg gv26e gbrlx111 510111 "④" "⛔ 새 worktree 의 색인 목록을 못 읽었다" "Codex GV P2-1 — git ls-files 가 첫 칸만 내고 끝 코드 1" touch_mock lsf_fail; }
+ gv_text() {  # $1 = 블록 → GV · NMR · VWR — 따옴표 안의 글만 꺼낸다 (eval 하지 않는다 · 꼴이 다르면 1)
+   local x; x=$(grep -m1 "^NMR='[^']*'; VWR='[^']*'\$" <<< "$1") || return 1; NMR=${x#"NMR='"}; NMR=${NMR%%"'"*}; VWR=${x##*"VWR='"}; VWR=${VWR%"'"}
+   x=$(sed -n "/^GV='/,/'\$/p" <<< "$1"); [ "$(tr -cd "'" <<< "$x" | wc -c)" = 2 ] || return 1; GV=${x#"GV='"}; GV=${GV%"'"}; [ "$(wc -l <<< "$GV")" -gt 20 ]; }
+@@ -1121,6 +1238,9 @@ gunit() {  # 마지막 문 (블록의 GV 글 · NMR · VWR) 을 가짜 회수 
+   _gt 1 'chain.log:1 — 정한 글자 밖 U+0085' "NEL" "printf 'a\\302\\205b\\n' > chain.log"
+   _gt 1 'chain.log:2 — UTF-8 글이 아니다' "못 푼 바이트 (줄 번호)" "printf 'ok\\n\\377\\n' > chain.log"
+   _gt 1 'x.json — JSON 으로 안 읽힌다' "깨진 JSON" "printf '{\"a\": \\n' > x.json"
++  _gt 1 'x.json — JSON 으로 안 읽힌다' "JSON 에 NaN (python 은 그냥 읽는다 · Codex GV P3)" "printf '{\"a\": NaN}\n' > x.json"
++  _gt 1 'x.json — JSON 으로 안 읽힌다' "JSON 에 -Infinity" "printf '[1, -Infinity]\n' > x.json"
++  _gt 0 'chain.log:1  line 1' "양성 — JSON 문자열 안의 NaN · Infinity 글자는 그대로" "printf '{\"a\": \"NaN Infinity\"}\n' > x.json"
+   _gt 1 'RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다' "RAW 와 다른 내용" true "echo more >> chain.log"
+   _gt 1 'RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다' "RAW 한 줄 빠짐" true "sed -i 1d RAW_SHA256SUMS"
+   _gt 1 'RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다' "RAW 한 줄 더" true "printf '%064d  gone.txt\\n' 0 >> RAW_SHA256SUMS"
+@@ -1130,7 +1250,31 @@ gunit() {  # 마지막 문 (블록의 GV 글 · NMR · VWR) 을 가짜 회수 
+   chk "gunit 마지막 문 — 까닭 줄 수 = 40 (나머지는 수만)" test "$(grep -c '정한 글자 밖 U+0001' "$R/o")" = 40
+   GCO=nope _gt 2 '⛔ 마지막 문 오류 (CalledProcessError)' "커밋이 없으면 끝 코드 2 (실패로 닫힘)" true; }
+ 
+-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77c n78 n78b n79 n79b n79c n79d n80 n80c c24 n81 n81b n81c n81d n82 s01 n83e n85 n85b n85c n85d n85e n85g n85h n85i n86 n86b n86c c25 n87p c26 c27 c28 n88 n88b n88c n88d n99d n99e c31 c32 c33 n99f n99g n99h n99i n99j u01 u01b u02 u03 u04 u05 u06 u07 v01 v02 c37 c38 c39 n99m n99n n99l v8a v8b v8c n101 n100 p00 pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn12 pn14 pp01 pp03 gv01 gv02 gv03 gv04 gv05 gv05b gv06 gv07 gv08 gv09 gv10 gv11 gv11b gv12 gv13 gv13b gv13c gv13d gv14 gv14b gv15 gv15b gv16 gv17 gv17b gv19 pc01 pc02 gunit"
++py36() {  # 표준입력 python 글이 python 3.6 문법으로 읽히고 f-문자열이 없나 (ibb 의 python3 판을 모른다 · 7 월 conda)
++  python3 -I -c '
++import ast, io, re, sys, tokenize
++s = sys.stdin.read()
++ast.parse(s, feature_version=(3, 6))
++fs = getattr(tokenize, "FSTRING_START", -1)
++bad = [t for t in tokenize.generate_tokens(io.StringIO(s).readline)
++       if t.type == fs or (t.type == tokenize.STRING and "f" in re.match(r"[A-Za-z]*", t.string).group(0).lower())]
++sys.exit(1 if bad else 0)' 2>/dev/null; }
++gv_place_ok() {  # 회수 블록 — 커밋 대조 (final) 뒤 · 로컬 ref 앞 · 화면엔 멈출 때만 / push 블록 — 로컬 커밋 대조 뒤 · 문 → 글자 그대로 검사 → 화면에 다 → 여덟 글자 · fetch 앞
++  local a b c l v h
++  a=$(grep -nF 'rd.py" final "$W"' <<< "$BLOCK0" | cut -d: -f1); b=$(grep -nF ' && { gv "$NC" || { cat "$TMP/view"; ' <<< "$BLOCK0" | cut -d: -f1); c=$(grep -nF 'update-ref "$CR" "$NC" ""' <<< "$BLOCK0" | cut -d: -f1)
++  [ -n "$a" ] && [ -n "$b" ] && [ -n "$c" ] && [ "$a" -lt "$b" ] && [ "$b" -lt "$c" ] && [ "$(grep -o 'TMP/view' <<< "$BLOCK0" | wc -l)" = 2 ] || { echo "      회수 블록 자리 ${a:-—} · ${b:-—} · ${c:-—}"; return 1; }
++  a=$(grep -nF ' && ck "$C" "$P"' <<< "$PBLOCK0" | head -1 | cut -d: -f1); b=$(grep -nF ' && { gv "$C" || { cat "$TMP/view"; false; }; }' <<< "$PBLOCK0" | cut -d: -f1); c=$(grep -nF ' fetch -q origin ' <<< "$PBLOCK0" | cut -d: -f1)
++  l=$(grep -nF ' && { python3 -I "$TMP/lc.py" "$MAIN" "$TMP/lt" "$DST" "${N}_$J" "$TMP/c" "$U" ' <<< "$PBLOCK0" | cut -d: -f1); v=$(grep -nF ' && { cat "$TMP/view" || { echo "⛔ ' <<< "$PBLOCK0" | cut -d: -f1); h=$(grep -nF ' && VH=$(h64 "$TMP/view")' <<< "$PBLOCK0" | cut -d: -f1)
++  [ -n "$a" ] && [ -n "$b" ] && [ -n "$c" ] && [ -n "$l" ] && [ -n "$v" ] && [ -n "$h" ] && [ "$a" -lt "$b" ] && [ "$b" -lt "$l" ] && [ "$l" -lt "$v" ] && [ "$v" -lt "$h" ] && [ "$h" -lt "$c" ] || { echo "      push 블록 자리 ${a:-—} · ${b:-—} · ${l:-—} · ${v:-—} · ${h:-—} · ${c:-—}"; return 1; }; }
++lc_same_ok() {  # Codex GV P1-1 — 글자 그대로 검사 글 (처음 줄 ~ '# ── 공통 끝') 이 회수 블록 rd.py 와 push 블록 lc.py 에서 바이트까지 같다 · push 쪽도 python 3.6 문법 · 회수 블록은 그 함수를 ⑤ 에서 한 번 부른다
++  local a b; a=$(rd_src "$BLOCK0" | sed '/^# ── 공통 끝/q'); b=$(rd_src "$PBLOCK0" | sed '/^# ── 공통 끝/q')
++  [ -n "$a" ] && [ "$a" = "$b" ] && [[ $(tail -1 <<< "$a") = "# ── 공통 끝 — "* ]] && grep -q '^def check(nj, g, u, ph, hn):' <<< "$a" && grep -q '^def ip_hits(' <<< "$a" && grep -q '^def table(' <<< "$a" || { echo "      두 블록의 공통 글이 다르다 (또는 끝 표시 · check 가 없다)"; return 1; }
++  rd_src "$PBLOCK0" | py36 && [ "$(rd_src "$BLOCK0" | grep -c '^    check(\*a)$')" = 1 ] && [ "$(rd_src "$PBLOCK0" | grep -c '^check(\*a)$')" = 1 ] && [ "$(rd_src "$PBLOCK0" | tail -1)" = 'check(*a)' ]; }
++ppy_calls_ok() { local b=${PBLOCK0//'python3 -I "$TMP/lc.py" '/}; b=${b//"python3 -I -c 'import io, sys;"/}; ! grep -q python3 <<< "$b" && [ "$(grep -c 'python3 -I "$TMP/lc.py" ' <<< "$PBLOCK0")" = 1 ]; }   # push 블록의 python3 = 마지막 문 gv() · 글자 그대로 검사 뿐
++gvlc() {  # 변이에서만 — 위 구조 검사 셋을 고친 블록에 (글자 그대로 검사가 두 블록에서 갈라짐 · 문 → 검사 → 로그 → 여덟 글자의 차례 · push 블록의 python3)
++  local BLOCK0=${1:-$BLOCK0} PBLOCK0=${MPB:-$PBLOCK0}; chk "gvlc 두 블록의 글자 그대로 검사 글 · 부르는 자리 · 차례" eval 'lc_same_ok && ppy_calls_ok && gv_place_ok'; }
++
++CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77c n78 n78b n79 n79b n79c n79d n80 n80c c24 n81 n81b n81c n81d n82 s01 n83e n85 n85b n85c n85d n85e n85g n85h n85i n86 n86b n86c c25 n87p c26 c27 c28 n88 n88b n88c n88d n99d n99e c31 c32 c33 n99f n99g n99h n99i n99j u01 u01b u02 u03 u04 u05 u06 u07 v01 v02 c37 c38 c39 n99m n99n n99l v8a v8b v8c n101 n100 p00 pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn12 pn14 pp01 pp03 gv01 gv02 gv03 gv04 gv05 gv05b gv06 gv07 gv08 gv09 gv10 gv11 gv11b gv12 gv13 gv13b gv13c gv13d gv14 gv14b gv15 gv15b gv16 gv17 gv17b gv19 gvurl gv20 gv20b gv20c gv20d gv20e gv20f gv20g gv20h gv20i gv21 gv21b gv22 gv23 gv23b gv23c gv23d gv23e gv23f gv23g gv23h gv23i gv23j gv23k gv23l gv23m gv23n gv24 gv24b gv25 gv26 gv26b gv26c gv26d gv26e pc01 pc02 gunit"
+ 
+ if [ "$MODE" = --mutate ]; then
+   MT=(); MO=(); MN=(); MO2=(); MN2=(); MO3=(); MN3=(); MK=()
+@@ -1146,7 +1290,7 @@ if [ "$MODE" = --mutate ]; then
+   mut n05 '{ SQ=$(squeue -u "$U" -h -o "%i") ||' '{ SQ=$(squeue -u "$U" -h -o "%i"; true) ||'
+   mut n06 '{ [ -d "$JD" ] ||' '{ true ||'
+   # ① 스냅숏 (R1) — 한 번 복사 · 보통 파일만 · EXIT 빼고
+-  mut n39 ' && [ -z "$(find "$S" -mindepth 1 ! -type f)" ] ||' ' ||'                                              # 복사본에 링크가 섞여도 지나감
++  mut n39 ' && NF0=$(find "$S" -mindepth 1 ! -type f) && [ -z "$NF0" ] ||' ' ||'                                              # 복사본에 링크가 섞여도 지나감
+   mut n39b '-exec cp -P -t "$S" -- {} + )' '-exec cp -P -t "$S" -- {} + ; true )'                                 # 복사 실패 코드를 버림
+   mut c03 'find . -maxdepth 1 -type f ! -name '\''*.EXIT'\'' -exec cp' 'find . -maxdepth 1 -type f -exec cp'      # EXIT 도 복사 (회수에 섞임)
+   mut n25 '[ -z "$BIG" ] ||' 'true ||'
+@@ -1362,7 +1506,7 @@ if [ "$MODE" = --mutate ]; then
+   pmut pp01 'if [ "$T" = "$P" ]; then PS=$C' 'if true; then PS=$C'   # origin 이 움직여도 옛 커밋을 보냄 (fast-forward 아님)
+   pmut pp01 'GIT_INDEX_FILE=$TMP/idx git -C "$MAIN" read-tree "$T" &&' 'GIT_INDEX_FILE=$TMP/idx git -C "$MAIN" read-tree "$P" &&'   # 새 끝이 아니라 옛 부모 트리 위에 (다른 세션 파일이 지워짐)
+   pmut pp03 'env GIT_AUTHOR_NAME=ibb GIT_AUTHOR_EMAIL=ibb@localhost GIT_COMMITTER_NAME=ibb GIT_COMMITTER_EMAIL=ibb@localhost git -C "$MAIN" commit-tree' 'git -C "$MAIN" commit-tree'   # 다시 만든 커밋 신원을 안 정함
+-  pmut c01 'origin "$PS:refs/heads/$B" && git -C "$MAIN" update-ref -d "$CR" "$C" && echo' 'origin "$PS:refs/heads/$B" && echo'   # push 뒤 로컬 회수 ref 를 안 지움
++  pmut c01 'elif git -C "$MAIN" update-ref -d "$CR" "$C" 2>/dev/null; then' 'elif true; then'   # push 뒤 로컬 회수 ref 를 안 지움
+   pmut c01 'NP=$(git -C "$MAIN" show "$C:$DST/redaction_proof.txt" | grep -c '"'"'^BOUND '"'"')' 'NP=0'   # 메시지 재구성이 틀림 (ck 가 메시지로 멈춤)
+   # ⑥ 커밋 신원 (R3) · push 뒤 정리
+   mut c14 'env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git -C "$W"' 'git -C "$W"'
+@@ -1372,7 +1516,7 @@ if [ "$MODE" = --mutate ]; then
+   # ── 12-22 GV — 마지막 문 · 로그 보기 + 여덟 글자 · 새 끝 대조 · 싼 고침 (회수 블록 mut · push 블록 pmut) ──
+   mut gv01 '{ gv "$NC" || { cat' '{ { gv "$NC"; true; } || { cat'   # 회수 블록이 문 끝 코드를 버림
+   mut gv01 'git -C "$MAIN" worktree remove --force "$W" && echo "  로컬 회수 ref 안 만듦' 'echo "  로컬 회수 ref 안 만듦'   # 문에서 멈춘 뒤 임시 worktree 를 안 지움 (다음 회가 ④ 에서 막힌다)
+-  mut gv02 'json.loads(t)' 'pass'
++  mut gv02 'json.loads(t, parse_constant=nan)' 'pass'
+   mut n76 'for k, l in enumerate(ls, 1) if odd(l)]' 'for k, l in enumerate(ls, 1) if False]'   # 정한 글자를 안 봄
+   mut n76b 'for k, l in enumerate(ls, 1) if odd(l)]' 'for k, l in enumerate(ls, 1) if False]'
+   mut n77c 'for k, l in enumerate(ls, 1) if odd(l)]' 'for k, l in enumerate(ls, 1) if False]'
+@@ -1388,7 +1532,8 @@ if [ "$MODE" = --mutate ]; then
+   mut gunit ' or c in "\t\r\n" or' ' or c < " " or'   # 제어 글자를 받음 (ESC · NUL · FF)
+   mut gunit ' or "\uac00" <= c' ' or "\x80" <= c'   # U+0080 부터 다 받음 (NEL)
+   mut gunit 'bad.append("%s:%d — UTF-8 글이 아니다" % (n, b.count(b"\n", 0, x.start) + 1)); continue' 'continue'
+-  mut gunit 'json.loads(t)' 'pass'
++  mut gunit 'json.loads(t, parse_constant=nan)' 'pass'
++  mut gunit ', parse_constant=nan' ''   # NaN · Infinity 를 받음 (Codex GV P3)
+   mut gunit 'if raw is None or sorted(raw) !=' 'if raw is not None and sorted(raw) !='   # RAW_SHA256SUMS 가 없는 것을 받음
+   mut gunit 'sorted(raw) != sorted("%s  %s" % (h, n) for n, h in has.items())' 'sorted(x[66:] for x in raw) != sorted(has)'   # 이름만 맞춰 봄 (sha256 은 안 봄)
+   mut gunit 'sorted(raw) != sorted("%s  %s" % (h, n) for n, h in has.items())' 'not set("%s  %s" % (h, n) for n, h in has.items()) >= set(raw)'   # 빠진 줄을 안 봄
+@@ -1397,8 +1542,8 @@ if [ "$MODE" = --mutate ]; then
+   mut gunit 'sys.exit(2)'"'" 'sys.exit(0)'"'"   # 오류를 통과로
+   mut gunit 'for x in bad[:40])' 'for x in bad)'   # 까닭 줄 상한
+   mut gunit '.replace("\r", "\\r")' ''   # CR 을 날 글자로 (화면 줄이 덮인다)
+-  pmut gv03 '[ "$VRC" = 0 ]; }' 'true; }'   # push 블록이 문 끝 코드를 버림
+-  pmut gv04 '[ "$VRC" = 0 ]; }' 'true; }'
++  pmut gv03 '{ gv "$C" || { cat "$TMP/view"; false; }; }' '{ gv "$C" || true; }'   # push 블록이 문 끝 코드를 버림
++  pmut gv04 '{ gv "$C" || { cat "$TMP/view"; false; }; }' '{ gv "$C" || true; }'
+   pmut gv05 '[ "$A" = "$VH" ] || {' 'true || {'   # 여덟 글자를 안 맞춰 봄
+   pmut gv05 '[ "$A" = "$VH" ] || {' '{ IFS= read -r A; [ "$A" = "$VH" ]; } || {'   # 틀린 뒤 다음 줄을 또 받음
+   pmut gv05b '[ "$A" = "$VH" ] || {' '[ "${A:0:8}" = "$VH" ] || {'   # 앞 여덟 글자만
+@@ -1410,7 +1555,7 @@ if [ "$MODE" = --mutate ]; then
+   pmut gv11 '--force-with-lease="refs/heads/$B:$T"' '--force'   # 그사이 올라온 커밋을 덮음
+   pmut gv11b ' --force-with-lease="refs/heads/$B:$T"' ''   # 뒤로 돌아간 끝에 빨리 감기로 올림
+   pmut gv12 'if [ "$T" = "$P" ]; then PS=$C' 'if true; then PS=$C'   # 새 끝 위에 다시 안 만듦
+-  mut pc01 ' && git -C "$W" ls-files -z | git -C "$W" update-index -z --skip-worktree --stdin' ''                                  # 커밋 때 남의 파일 내용을 다 받아 온다 (부분 사본)
++  mut pc01 ' && git -C "$W" update-index -z --skip-worktree --stdin < "$TMP/ix"' ''                                  # 커밋 때 남의 파일 내용을 다 받아 온다 (부분 사본)
+   pmut pc01 'write-tree --missing-ok' 'write-tree'                                                                                # 다시 만들 때 다 받아 온다
+   pmut pc01 'update-index --index-info < "$TMP/lt"' 'read-tree --prefix="$DST/" "$C:$DST"'                                        # 〃
+   pmut pc02 'update-index --index-info < "$TMP/lt"' 'read-tree --prefix="$DST/" "$C:$DST"'                                        # 옛 블록 커밋에서도
+@@ -1435,6 +1580,64 @@ if [ "$MODE" = --mutate ]; then
+   mut gv19 "python3 -I -c 'import io, sys; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, \"utf-8\"); del sys.argv[0]; exec(compile(open(sys.argv[0], encoding=\"utf-8\").read(), \"gv\", \"exec\"))' \"\$TMP/gv.py\"" 'python3 -I -c "$GV"'   # 문을 '-c' 로 바로 (옛 python + C 로캘에서 시작도 못 함)
+   mut gv19 "python3 -I -c 'import io, sys; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, \"utf-8\"); del sys.argv[0]; exec(compile(open(sys.argv[0], encoding=\"utf-8\").read(), \"gv\", \"exec\"))' \"\$TMP/gv.py\"" 'python3 -I "$TMP/gv.py"'   # 화면 글을 로캘 부호로 (print 가 죽음)
+   pmut gv19 "python3 -I -c 'import io, sys; sys.stdout = io.TextIOWrapper(sys.stdout.buffer, \"utf-8\"); del sys.argv[0]; exec(compile(open(sys.argv[0], encoding=\"utf-8\").read(), \"gv\", \"exec\"))' \"\$TMP/gv.py\"" 'python3 -I -c "$GV"'
++  # ── 12-22 Codex GV 회신 — 보내는 곳 (P0-1) ──
++  pmut gv20 '{ ours "$MAIN" && ours "$MAIN" --push || {' '{ true || {'
++  pmut gv20 ' && ours "$MAIN" --push || {' ' || {'   # 받는 주소만 봄
++  pmut gv20h ' && ours "$MAIN" --push || {' ' || {'
++  pmut gv20g '{ ours "$MAIN" && ours "$MAIN" --push || {' '{ true || {'
++  pmut gv20d '{ ours "$MAIN" && ours "$MAIN" --push || {' '{ ours "$MAIN" --push || {'   # 보내는 주소만 봄
++  pmut gv20b ' && [ "$(printf '"'%s\n'"' "$o" | wc -l)" = 1 ]' ''   # 한 줄인지 안 봄 (우리 주소가 한 줄이라도 있으면 통과)
++  pmut gv20c ' && [ "$(printf '"'%s\n'"' "$o" | wc -l)" = 1 ]' ''
++  pmut gv20i ' && [ "$(printf '"'%s\n'"' "$o" | wc -l)" = 1 ]' ''
++  pmut gvurl ' && [ "$(printf '"'%s\n'"' "$o" | wc -l)" = 1 ]' ''
++  pmut gv20e '--all origin 2>/dev/null) && [' '--all origin 2>/dev/null); ['   # 조회 끝 코드를 안 봄
++  pmut gv20f '--all origin 2>/dev/null) && [' '--all origin 2>/dev/null); ['
++  pmut gvurl '--all origin 2>/dev/null) && [' '--all origin 2>/dev/null); ['
++  pmut gvurl "grep -qiE '^(https" "grep -qiE '(https"   # 앞을 안 묶음
++  pmut gvurl '(\.git)?/?$'"'" '(\.git)?/?'"'"   # 뒤를 안 묶음
++  pmut gvurl 'grep -qiE' 'grep -qE'   # 대소문자를 가림
++  pmut gvurl '@)?github\.com/|ssh' '@)?github.com/|ssh'   # 점이 아무 글자나
++  pmut gvurl 'https://([A-Za-z0-9._%:+=~-]+@)?' 'https://([^ ]+@)?'   # 사용자 자리에 무엇이든 ('#' · '?' · '/' 뒤의 @)
++  pmut gvurl ':)yonghoon7153-source/' ':)[^/]+/'   # 주인을 안 봄
++  # 올린 뒤 원격 끝 다시 읽기 (P0-1) · 정리는 따로 (P2-3)
++  pmut gv21 'if [ "$RB" != "$PS" ]; then' 'if false; then'
++  pmut gv21 'if [ "$RB" != "$PS" ]; then' 'if [ -z "$RB" ]; then'   # 읽히기만 하면 확인으로
++  pmut gv21b 'if [ "$RB" != "$PS" ]; then' 'if [ -n "$RB" ] && [ "$RB" != "$PS" ]; then'   # 못 읽음을 확인으로
++  pmut gv21b 'RB=$(rb "$MAIN");' 'RB=$PS;'   # 다시 안 읽음
++  pmut gv22 '; fi; } ) ||' '; fi; ! git -C "$MAIN" rev-parse -q --verify "$CR" > /dev/null; } ) ||'   # 못 지움을 push 실패로
++  pmut gv22 ' 2>/dev/null; then echo "✅ 회수 push 끝' '; then echo "✅ 회수 push 끝'   # git 오류 글 (잠금 파일의 홈 경로) 을 화면에
++  # push 직전 글자 그대로 검사 (P1-1)
++  pmut gv23 '{ python3 -I "$TMP/lc.py" "$MAIN" "$TMP/lt" "$DST" "${N}_$J" "$TMP/c" "$U" "$PH" "$HN" || {' '{ true || {'
++  pmut gv23 'for at in ip_hits(b, ver_spans(n, b, st))[:3]:' 'for at in []:'
++  pmut gv23b '        if v6_in(t):' '        if False:'
++  pmut gv23c '("홈 경로가 남았다", re.compile(b"|".join(re.escape(os.fsencode(k)) for k in keys(t)))), ' ''
++  pmut gv23d ', ("계정 이름이 남았다", wd(u))]' ']'
++  pmut gv23e ' for h in sorted(set([hn, hn.split(".")[0]])) if' ' for h in [] if'
++  pmut gv23f '                add(lab, sn + "(파일 이름)")' '                pass'
++  pmut gv23h '                add(lab, sn + "(파일 이름)")' '                pass'
++  pmut gv23g '        if ip_hits(nb, []):' '        if False:'
++  pmut gv23i '[ -n "$U" ] || MS="$MS 계정"; ' ''
++  pmut gv23j '[ -n "$HN" ] || MS="$MS 호스트"; ' ''
++  pmut gv23k '[ -n "$PW" ] || MS="$MS passwd"; ' ''
++  pmut gv23l '[[ $HOME = /* ]] || MS="$MS HOME"; ' ''
++  pmut gv23m $'if not ok:\n    die(' $'if False:\n    die('   # 못 꺼낸 채로 통과
++  pmut c17 'for at in ip_hits(b, ver_spans(n, b, st))[:3]:' 'for at in ip_hits(b, [])[:3]:'   # push 쪽만 확인한 판을 안 뺌 (회수 때 통과한 것이 push 에서 걸린다)
++  pmut c17 'if m and m.group("v") == QE_V else []' 'if False else []'
++  pmut gv25 'for j in range(len(ps) - 3):' 'for j in range(len(ps) - 2):' 'q = ps[j:j + 4]' 'q = ps[j:j + 3]'   # 실물 402147 의 머리 줄 판 (세 토막) 을 주소로
++  # 다 보여 줬을 때만 여덟 글자 (P1-2)
++  pmut gv24 '{ cat "$TMP/view" || { echo' '{ cat "$TMP/view" || true || { echo'
++  pmut gv24b '{ cat "$TMP/view" || { echo' '{ { cat "$TMP/view" || :; } || { echo'
++  # 같은 글 · 차례
++  pmut gvlc 'if j - i > 45 or b":::" in c:' 'if j - i > 40 or b":::" in c:'
++  mut gvlc 'if j - i > 45 or b":::" in c:' 'if j - i > 40 or b":::" in c:'
++  LCL=$(grep -F ' && { python3 -I "$TMP/lc.py" "$MAIN" ' <<< "$PBLOCK0")$'\n'; VWL=$(grep -F ' && { cat "$TMP/view" || { echo "⛔ ' <<< "$PBLOCK0")$'\n'
++  pmut gvlc "$LCL" '' "$VWL" "$VWL$LCL"   # 검사 앞에 로그를 보임
++  # 목록 실패 (P2-1) — 끝 코드를 버림
++  mut gv26 ' -printf '"'%f(%y)\n'"' ) > "$TMP/sk0" &&' ' -printf '"'%f(%y)\n'"'; true ) > "$TMP/sk0" &&'
++  mut gv26b '-printf '"'%P '"') && ( cd' '-printf '"'%P '"' || true) && ( cd'
++  mut gv26c 'NF0=$(find "$S" -mindepth 1 ! -type f) &&' 'NF0=$(find "$S" -mindepth 1 ! -type f || true) &&'
++  mut gv26d '-printf '"'%f(%s B) '"') || {' '-printf '"'%f(%s B) '"' || true) || {'
++  mut gv26e '{ git -C "$W" ls-files -z > "$TMP/ix" &&' '{ { git -C "$W" ls-files -z > "$TMP/ix" || true; } &&'
+   red=0; tot=0
+   for i in "${!MT[@]}"; do
+     tgt=${MT[$i]}; old=${MO[$i]}; new=${MN[$i]}
+@@ -1487,16 +1690,6 @@ chk "구조: ~/work/wt_gbsep 을 git 으로 안 건드린다 (말로만 나온
+ chk "구조: 블록 · 문서에 홈 경로 · IPv4 · 계정 꼴 없음" bash -c '! grep -nE "/home/[a-z]|/Users/|([0-9]{1,3}\.){3}[0-9]{1,3}|@[0-9]{1,3}\.|ssh " "$1" >/dev/null' _ "$DOC"
+ 
+ # ── 12-16 리뷰 GL 구조 ──
+-rd_src() { sed -n "/<<'PY' &&\$/,/^PY\$/p" <<< "$1" | sed '1d;$d'; }
+-py36() {  # 표준입력 python 글이 python 3.6 문법으로 읽히고 f-문자열이 없나 (ibb 의 python3 판을 모른다 · 7 월 conda)
+-  python3 -I -c '
+-import ast, io, re, sys, tokenize
+-s = sys.stdin.read()
+-ast.parse(s, feature_version=(3, 6))
+-fs = getattr(tokenize, "FSTRING_START", -1)
+-bad = [t for t in tokenize.generate_tokens(io.StringIO(s).readline)
+-       if t.type == fs or (t.type == tokenize.STRING and "f" in re.match(r"[A-Za-z]*", t.string).group(0).lower())]
+-sys.exit(1 if bad else 0)' 2>/dev/null; }
+ rd_ok() { local s; s=$(rd_src "$BLOCK0"); [ "$(wc -l <<< "$s")" -gt 50 ] && py36 <<< "$s" \
+   && ! py36 <<< "$s"$'\n''z = f"{1}"' && ! py36 <<< "$s"$'\n''if (y := 1): pass'; }
+ py_calls_ok() { local b=${BLOCK0//'command -v python3 >/dev/null'/}; b=${b//'python3 중'/}; b=${b//'python3 -I "$TMP/rd.py" '/}; b=${b//"python3 -I -c 'import io, sys;"/}   # 12-22 GV — 마지막 문을 부르는 gv() (두 블록 같은 글)
+@@ -1538,12 +1731,6 @@ gv_same_ok() {  # GV 글 · NMR · VWR 줄 · gv() 가 두 블록에서 바이
+     a=$(sed -n "$k" <<< "$BLOCK0"); b=$(sed -n "$k" <<< "$PBLOCK0"); [ -n "$a" ] && [ "$a" = "$b" ] || { echo "      두 블록이 다르다: $k"; return 1; }; done
+   for a in "$BLOCK0" "$PBLOCK0"; do
+     [ "$(grep -c '^NMR=' <<< "$a")" = 1 ] && [ "$(grep -c "^GV='" <<< "$a")" = 1 ] && [ "$(grep -c 'gv() {' <<< "$a")" = 1 ] && [ "$(grep -oE '\{ gv "\$N?C"' <<< "$a" | wc -l)" = 1 ] || { echo "      한 번씩이 아니다"; return 1; }; done; }
+-gv_place_ok() {  # 회수 블록 — 커밋 대조 (final) 뒤 · 로컬 ref 앞 · 화면엔 멈출 때만 / push 블록 — 로컬 커밋 대조 뒤 · 화면에 다 · fetch 앞
+-  local a b c
+-  a=$(grep -nF 'rd.py" final "$W"' <<< "$BLOCK0" | cut -d: -f1); b=$(grep -nF ' && { gv "$NC" || { cat "$TMP/view"; ' <<< "$BLOCK0" | cut -d: -f1); c=$(grep -nF 'update-ref "$CR" "$NC" ""' <<< "$BLOCK0" | cut -d: -f1)
+-  [ -n "$a" ] && [ -n "$b" ] && [ -n "$c" ] && [ "$a" -lt "$b" ] && [ "$b" -lt "$c" ] && [ "$(grep -o 'TMP/view' <<< "$BLOCK0" | wc -l)" = 2 ] || { echo "      회수 블록 자리 ${a:-—} · ${b:-—} · ${c:-—}"; return 1; }
+-  a=$(grep -nF ' && ck "$C" "$P"' <<< "$PBLOCK0" | head -1 | cut -d: -f1); b=$(grep -nF ' && { gv "$C"; VRC=$?; cat "$TMP/view"; [ "$VRC" = 0 ]; }' <<< "$PBLOCK0" | cut -d: -f1); c=$(grep -nF ' fetch -q origin ' <<< "$PBLOCK0" | cut -d: -f1)
+-  [ -n "$a" ] && [ -n "$b" ] && [ -n "$c" ] && [ "$a" -lt "$b" ] && [ "$b" -lt "$c" ] || { echo "      push 블록 자리 ${a:-—} · ${b:-—} · ${c:-—}"; return 1; }; }
+ sym_src() {  # 블록의 정한 기호 (SYM) 로 표준입력 글을 본다 — 밖의 글자가 있으면 찍고 1
+   python3 -I -c '
+ import re, sys
+@@ -1560,7 +1747,9 @@ sym_ok() {  # 실행기 글 전체 · 런타임 lib 가 잡에서 찍을 수 있
+   sym_src < "$RUNNER" && head -n "$((n - 1))" "$lib" | grep -v '^[[:space:]]*#' | sym_src && ! { cat "$RUNNER"; printf '\342\200\213\n'; } | sym_src > /dev/null; }
+ chk "구조: 회수 블록 서브셸 머리 = set +f +C · IFS · shopt -u nocasematch nullglob failglob nocaseglob · GLOBIGNORE · GIT_* 풀기 (못 풀면 멈춤) → 바로 뒤가 이름 case · ③ 목록 = find -printf '%f\\0' (끝 코드) → sort -z → while read -d '' (for \$(…) 없음) → rd.py one" head_ok
+ chk "구조 (GV): 마지막 문 글 (GV) · 파일 이름 규칙 줄 (NMR · VWR) · 부르는 함수 gv() 가 두 블록에서 바이트까지 같고 한 번씩만 부른다" gv_same_ok
+-chk "구조 (GV): 마지막 문 자리 — 회수 블록 = 커밋 대조 (final) 뒤 · 로컬 회수 ref 앞 (로그는 임시 파일로만) · push 블록 = 로컬 커밋 대조 뒤 · fetch 앞" gv_place_ok
++chk "구조 (GV): 마지막 문 자리 — 회수 블록 = 커밋 대조 (final) 뒤 · 로컬 회수 ref 앞 (로그는 임시 파일로만) · push 블록 = 로컬 커밋 대조 뒤 · 문 → 글자 그대로 검사 → 로그 → 여덟 글자 · fetch 앞" gv_place_ok
++chk "구조 (Codex GV P1-1): 글자 그대로 검사 글이 회수 블록 (rd.py) 과 push 블록 (lc.py) 에서 바이트까지 같다 · 둘 다 그 check 를 한 번 부른다 · push 쪽도 python 3.6 문법" lc_same_ok
++chk "구조 (Codex GV P1-1): push 블록의 python3 은 'python3 -I \"\$TMP/lc.py\"' 와 마지막 문 gv() 뿐" ppy_calls_ok
+ chk "구조 (GV): 실행기 run_gb_relax_ibb.sbatch 의 글자 (+ 런타임 lib 가 찍는 줄) 가 다 정한 글자 안 (실행기에 새 기호를 쓰면 여기서 빨개진다)" sym_ok
+ 
+ for c in $CASES; do want "$c" && "$c"; done
+diff --git a/tools/wad/test_theta_v1_kgy_block.sh b/tools/wad/test_theta_v1_kgy_block.sh
+index 1586d2d27..8a04def21 100644
+--- a/tools/wad/test_theta_v1_kgy_block.sh
++++ b/tools/wad/test_theta_v1_kgy_block.sh
+@@ -9,6 +9,7 @@
+ # 블록 원문은 kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md 의 네 절
+ # ('## 2. 제출 블록' · '## 4. 회수 블록' · '## 4-1. push 블록' · '## 5. 판정 블록') 첫 ```bash 울타리에서 그대로 읽는다 (고치지 않는다).
+ # x03 (GV) 은 2 단계 회수 문서 (kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md) 의 push 블록도 읽는다 — 마지막 문 · 보기 (GV) 가 세 곳 (θ §4 · §4-1 · 2 단계 push) 에서 같은 글인지.
++# x05 (Codex GV 회신) 도 읽는다 — 보낼 곳 대조 (ours) · 원격 끝 읽기 (rb) 줄이 2 단계 push 블록과 같은 글인지 (주소 꼴 하나하나의 사례는 2 단계 시험틀의 gvurl) · 글자 그대로 검사 (RX) 와 그 인자 줄이 §4 = §4-1 인지.
+ # x03b 는 기록을 찍는 코드 다섯 (gb_theta_uma · gb_rigid_separation · gb_csl_bicrystal · relax_uma_d3 · 실행기) 의 글자가 GV 의 정한 글자 (SYM) 안인지 본다.
+ #
+ # 가짜: HOME (메인 클론 ~/Yonghoon-DEM-DFT · 그 linked worktree ~/lldvar (다른 잡이 쓰는 판 · 표지) · bare origin ·
+@@ -19,6 +20,8 @@
+ #   id -un · getent passwd · hostname (가짜 계정 · 홈 · 호스트 synth-node-07 · 주소 192.0.2.77 · 2001:db8::77 — 회수 블록의 가림 · 누출 검사가 읽는다 ·
+ #     mock/id_fail · hostname_fail + uname_fail · hostname_s_fail · hostname_I_fail · hostname_I_empty 로 조회 실패 꼴) · nvidia-smi 제한 갈래 (mock/apps_restricted · util — 사용자 결정 12-17) ·
+ #   체크포인트 (빈 희소 파일 · HF 캐시 꼴 링크) · 판정 흐름 시험 (j*) 의 python3 (v1-judge 부름만 흉내 · 원장 읽기는 진짜) ·
++#   git (push 블록 앞에만 · $GSH) — 'remote get-url' 이 찍는 이 시험 origin 의 로컬 경로만 우리 GitHub 주소로 바꿔 찍는다 (블록 글은 그대로 · 그 밖의 주소는 진짜 git 이 찍은 그대로라 블록이 멈춘다 · 받기 · push 는 로컬 경로로) ·
++#     + push 뒤 원격이 움직임 · ls-remote 실패 · 검사용 blob 꺼내기 실패 (Codex GV P0-1 · P1-1) ·
+ #   git 고장 (mk_git_fault — 이 세션 전용 ref 길: 받기 뒤 실패 · 지우기 전 바뀜 · for-each-ref 빈 값 · 실패 · GN P2-2) · 가짜 origin 에 이 문서도 (판정 블록이 실행 판의 PIN_CODE 를 읽는다 · GN P2-6)
+ #   진짜 무효 런 대역 봉인 (mk_realvoid · mock/void_standin — 가짜 sha256sum 이 표준 입력으로 그 글을 받으면 카드의 무효 봉인 sha256 · GS-B) · 실행기가 시작 검사의 GPU 문턱에서 멈춘 폴더 템플릿 (mk_gs_tmpl — 진짜 실행기 · GS-B) ·
+ #   보통 사례의 §2 · §4 는 VOID 를 비운 사본 (SUB · FET — 무효 런 먼저가 진짜 무효 런 폴더를 요구해서 · GS-B) · 진짜 VOID 줄은 구조 void_ok · k49e · f80e · j37c · k50 · f84f
+@@ -121,6 +124,31 @@ mkorigin() {
+     printf '#!/bin/sh\ncat >> push.log\n' > "$T/origin.git/hooks/post-receive" && chmod +x "$T/origin.git/hooks/post-receive"   # GU: push 하나 = push.log 한 줄 (시험이 push 수를 센다)
+ }
+ mkorigin || { echo "⛔ 가짜 origin 생성 실패"; exit 2; }
++# ── push 블록 앞에만 두는 git (Codex GV P0-1 · P1-1) — mock/url_rc_fetch · url_rc_push = 주소는 맞게 찍고 그 종료 · lsr_fail = ls-remote 종료 128 ·
++#   push_after (move = push 뒤 다른 클론이 그 위에 커밋을 올림 · lsr = push 뒤 ls-remote 가 안 됨) · blob_fail · blob_lose = 검사용으로 blob 을 꺼내는 부름 (부른 것 = bash · 끝 인자 = 40 자 SHA) 이 종료 1 · 찍고도 그 파일이 사라지고 종료 0 (처음 하나)
++GHU=https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git; GSH=$T/gitsh
++cat > "$GSH" <<EOF
++#!/bin/bash
++M=$T/case/mock; G="$GITR"
++case " \$* " in
++  *" remote get-url "*) k=fetch; case " \$* " in *" --push "*) k=push;; esac
++    o=\$("\$G" "\$@"); rc=\$?
++    while IFS= read -r l; do case \$l in "$T/case/origin.git"|"file://$T/case/origin.git") echo "$GHU";; *) printf '%s\n' "\$l";; esac; done <<< "\$o"
++    [ ! -e "\$M/url_rc_\$k" ] || exit "\$(cat "\$M/url_rc_\$k")"; exit \$rc;;
++  *" ls-remote "*) [ ! -e "\$M/lsr_fail" ] || { echo "fatal: 가짜 ls-remote 고장" >&2; exit 128; };;
++  *" push "*) if [ -s "\$M/push_after" ]; then
++      "\$G" "\$@" || exit \$?
++      case "\$(cat "\$M/push_after")" in lsr) : > "\$M/lsr_fail";;
++        move) ( R=$T/case/after; rm -rf "\$R"; "\$G" clone -q -b "$BR" "$T/case/origin.git" "\$R" && echo after >> "\$R/kb/open_items.md" && "\$G" -C "\$R" -c user.name=r -c user.email=r@r commit -qam after && "\$G" -C "\$R" push -q origin "$BR" ) > /dev/null 2>&1;; esac
++      exit 0; fi;;
++  *" cat-file blob "*) if [ -e "\$M/blob_fail" ] || [ -e "\$M/blob_lose" ]; then l=\${!#}
++      if [[ \$l =~ ^[0-9a-f]{40}\$ ]] && [ "\$(cat "/proc/\$PPID/comm")" = bash ]; then
++        [ ! -e "\$M/blob_fail" ] || exit 1
++        "\$G" "\$@"; rm -f "\$M/blob_lose" "\$(readlink "/proc/\$\$/fd/1")"; exit 0; fi; fi;;
++esac
++exec "\$G" "\$@"
++EOF
++chmod +x "$GSH"
+ 
+ ok=0; bad=0; FAILED=""
+ want() { [ -z "${ONLY:-}" ] || grep -qw -- "$1" <<< "$ONLY"; }
+@@ -337,7 +365,7 @@ no_push4() { [ "${F4_PUSHED:-x}" = 0 ] && ! "$GITR" --git-dir="$CUR/origin.git"
+ run_psh() {  # run_psh <앞 줄> [KEY=VAL…] — §4-1 push 블록 · ID · DG = out4.txt 끝 줄 (사례가 ID= · DG= 를 주면 그것) · PUSH0 = 그 앞 push 수
+   #   두 번 돌린다 — 첫 번째는 빈 입력 (EOF) 이라 확인 글자에서 멈추고 push 0 번이어야 한다 (아니면 98) · 두 번째에 그 화면의 여덟 글자를 친다 (앞에 빈 줄 · 양옆 빈칸)
+   #   VTYPE = 그 대신 칠 글 · VPRE = 그 앞에 더 칠 글 (printf %b) · VCODE = 화면이 보인 여덟 글자 · PSH1 = 첫 화면 사본 (확인 글자 앞에서 멈추면 두 번째는 안 돈다)
+-  local pre=$1 l; shift; l=$(fet_line); PUSH0=$(npush)
++  local pre=$1 l; shift; l=$(fet_line); PUSH0=$(npush); [ -e "$CUR/bin/git" ] || cp "$GSH" "$CUR/bin/git"   # GV: push 블록이 보낼 곳을 주소로 본다 — 사례가 둔 git (mk_git_…) 도 마지막에 $GSH 로 넘긴다
+   run_block "$pre$PSH" ID="${l%% *}" DG="${l#* }" "$@"; cp "$CUR/out.txt" "$CUR/psh1.txt"
+   VCODE=$(sed -nE 's/^── 위 기록을 .* 여덟 글자 ([0-9a-f]{8}) 를 치고.*/\1/p' "$CUR/out.txt" | tail -1)
+   [ -n "$VCODE" ] || return "$LAST_RC"
+@@ -407,7 +435,7 @@ PY
+ }
+ reg_v1() {  # reg_v1 <런 ID> <봉인 sha256> [set_pair 넷째] — 이 사례 origin 의 카드에 V1_기록_봉인 을 적고 push (메인 세션이 회수 전에 먼저 적는 꼴)
+   local R=$T/regger; rm -rf "$R"
+-  "$GITR" clone -q -b "$BR" "$CUR/origin.git" "$R" && set_pair "$R" "gbthv1_$1" "$2" "${3:-}" && "$GITR" -C "$R" add -A && G -C "$R" commit -q -m "register V1 pair (test)" && "$GITR" -C "$R" push -q origin "$BR" "$BR:refs/heads/$SBR" && BASE=$(origin_sha)
++  "$GITR" clone -q -b "$BR" "$CUR/origin.git" "$R" && set_pair "$R" "gbthv1_$1" "$2" "${3:-}" && "$GITR" -C "$R" add -A && G -C "$R" commit -q --allow-empty -m "register V1 pair (test)" && "$GITR" -C "$R" push -q origin "$BR" "$BR:refs/heads/$SBR" && BASE=$(origin_sha)
+ }
+ mk_origin_reg() {  # 템플릿 런 (JID · TSHA) 을 V1_기록_봉인 에 적은 origin 템플릿 ($T/origin_reg.git) — mk_case … wt 가 쓴다
+   local R=$T/regc; rm -rf "$R" "$T/origin_reg.git"; cp -r "$T/origin.git" "$T/origin_reg.git" || return 1
+@@ -454,14 +482,14 @@ mk_git_hook() {  # mk_git_hook <git 부속 명령> <셸 글> — 그 부속 명
+   cat > "$CUR/bin/git" <<EOF
+ #!/bin/bash
+ if [ -e "$CUR/mock/hook_once" ] && printf '%s\n' "\$@" | grep -qx -- "$1"; then rm -f "$CUR/mock/hook_once"; GITR="$GITR" bash "$CUR/mock/hook_sh"; fi
+-exec "$GITR" "\$@"
++exec "$GSH" "\$@"
+ EOF
+   chmod +x "$CUR/bin/git"; touch "$CUR/mock/hook_once"
+ }
+ mk_git_env() {  # mk_git_env <git 부속 명령> <VAR=값> [race] — 그 부속 명령에만 환경 변수를 다시 넣는다 (env -u 뒤에 다시 들어온 꼴) · race = commit 뒤 origin 이 앞선다
+   cat > "$CUR/bin/git" <<EOF
+ #!/bin/bash
+-if printf '%s\n' "\$@" | grep -qx -- "$1"; then env "$2" "$GITR" "\$@"; else "$GITR" "\$@"; fi; rc=\$?
++if printf '%s\n' "\$@" | grep -qx -- "$1"; then env "$2" "$GSH" "\$@"; else "$GSH" "\$@"; fi; rc=\$?
+ if [ "${3:-}" = race ] && [ \$rc = 0 ] && [ -e "$CUR/race" ] && printf '%s\n' "\$@" | grep -qx commit; then
+   rm -f "$CUR/race"
+   ( unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0; R=$CUR/racer; rm -rf "\$R"; "$GITR" clone -q -b "$BR" "$CUR/origin.git" "\$R" && echo race >> "\$R/kb/open_items.md" \\
+@@ -476,7 +504,7 @@ mk_git_after() {  # mk_git_after <git 부속 명령> <셸 글> — 그 부속 
+   printf '%s\n' "$2" > "$CUR/mock/after_sh"
+   cat > "$CUR/bin/git" <<EOF
+ #!/bin/bash
+-"$GITR" "\$@"; rc=\$?
++"$GSH" "\$@"; rc=\$?
+ if [ \$rc = 0 ] && [ -e "$CUR/mock/after_once" ] && printf '%s\n' "\$@" | grep -qx -- "$1"; then GITR="$GITR" ONCE="$CUR/mock/after_once" bash "$CUR/mock/after_sh" "\$@"; fi
+ exit \$rc
+ EOF
+@@ -486,7 +514,7 @@ mk_git_pushfail() {  # 처음 한 번 push 가 실패한다 (인증 실패 꼴 
+   cat > "$CUR/bin/git" <<EOF
+ #!/bin/bash
+ if [ -e "$CUR/mock/push_fail" ] && printf '%s\n' "\$@" | grep -qx push; then rm -f "$CUR/mock/push_fail"; echo "fatal: Authentication failed (가짜)" >&2; exit 128; fi
+-exec "$GITR" "\$@"
++exec "$GSH" "\$@"
+ EOF
+   chmod +x "$CUR/bin/git"; touch "$CUR/mock/push_fail"
+ }
+@@ -508,7 +536,7 @@ if [ "\$f" = upd_swap ] && [ ! -e "\$M/gfault_done" ] && has_arg update-ref "\$@
+ fi
+ if [ "\$f" = fer_empty ] && has_arg for-each-ref "\$@" && sess "\$@"; then n=\$(( \$(cat "\$M/gfault_c" 2>/dev/null || echo 0) + 1 )); echo "\$n" > "\$M/gfault_c"; [ "\$n" = "\$(cat "\$M/gfault_n")" ] && exit 0; fi
+ if [ "\$f" = fer_fail ] && has_arg for-each-ref "\$@" && sess "\$@"; then echo "fatal: 가짜 for-each-ref 고장" >&2; exit 128; fi
+-exec "$GITR" "\$@"
++exec "$GSH" "\$@"
+ EOF
+   chmod +x "$CUR/bin/git"
+ }
+@@ -553,7 +581,7 @@ mk_race_git() {  # mk_race_git [dst] — 회수 블록의 commit 뒤 · push 전
+   [ "${1:-}" = dst ] && add='mkdir -p "$R/'"$DSTR"'" && echo extra > "$R/'"$DSTR"'/extra.txt"'
+   cat > "$CUR/bin/git" <<EOF
+ #!/bin/bash
+-"$GITR" "\$@"; rc=\$?
++"$GSH" "\$@"; rc=\$?
+ if [ \$rc = 0 ] && [ -e "$CUR/race" ] && printf '%s\n' "\$@" | grep -qx commit; then
+   rm -f "$CUR/race"
+   ( unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0; R=$CUR/racer; rm -rf "\$R"; "$GITR" clone -q -b "$BR" "$CUR/origin.git" "\$R" && $add && "$GITR" -C "\$R" add -A \\
+@@ -613,17 +641,19 @@ mk_coll() {  # mk_coll <클론> [봉인 고치기 python 글] [node.txt 고치
+   esac
+   ( cd "$1/$DSTR" && sha256sum done.txt node.txt v1_uma_energies.json v1_uma_energies.json.sha256 > RAW_SHA256SUMS )
+ }
+-mk_cloud() {  # mk_cloud <both | none | oi_wt | card_wt | wrong> [봉인 고치기 python 글] [push | local | untracked | other_author | extra_path | bad_raw | raw_miss | raw_dup] [node.txt 고치기 (mk_coll)] —
++mk_cloud() {  # mk_cloud <both | none | oi_wt | card_wt | wrong> [봉인 고치기 python 글] [push | local | untracked | other_author | extra_path | bad_raw | raw_miss | raw_dup | raw_nodig] [node.txt 고치기 (mk_coll)] —
+   #   회수 꼴 커밋 (gbthv1 · 부모 하나 · 회수 폴더만) 을 origin 에 push 한 뒤 클라우드 클론 (가지 위) + sha256 기록 (GM P2-b · 회수 커밋이 origin 가지의 조상) ·
+   #   local = 클라우드 클론에서만 커밋 (push 안 함) · untracked = 커밋 안 함 · other_author = 이름이 gbthv1 이 아님 · extra_path = 회수 커밋이 다른 파일도 바꿈
++  #   끝에 origin 의 카드에도 V1_기록_봉인 (이 런 · JSHA) 을 적는다 (reg_v1 — 메인 세션이 회수 전에 올려 둔 꼴 · Codex GV P1-3: 판정이 origin 끝의 카드도 본다). 클라우드 클론은 그 앞에 받아서 HEAD 는 그대로다 — HEAD 만 어긋난 사례가 그 까닭으로만 멈춘다
+   local C=$CUR/cloud P=$CUR/collector how=${3:-push}
+   rm -rf "$C" "$P"
+-  if [ "$how" = push ] || [ "$how" = other_author ] || [ "$how" = extra_path ] || [ "$how" = bad_raw ] || [ "$how" = raw_miss ] || [ "$how" = raw_dup ]; then
++  if [ "$how" = push ] || [ "$how" = other_author ] || [ "$how" = extra_path ] || [ "$how" = bad_raw ] || [ "$how" = raw_miss ] || [ "$how" = raw_dup ] || [ "$how" = raw_nodig ]; then
+     "$GITR" clone -q -b "$BR" "$CUR/origin.git" "$P" && mk_coll "$P" "${2:-}" "${4:-}" || return 1
+     [ "$how" = extra_path ] && echo extra >> "$P/kb/open_items.md"
+     [ "$how" = bad_raw ] && echo x >> "$P/$DSTR/done.txt"   # 회수 커밋 안의 파일이 그 커밋의 RAW_SHA256SUMS 와 다름 (j09)
+     [ "$how" = raw_miss ] && sed -i '/  node\.txt$/d' "$P/$DSTR/RAW_SHA256SUMS"   # GU F12 (j41): 한 줄 빠짐
+     [ "$how" = raw_dup ] && sed -i "s/^.*  node\.txt\$/$(grep '  done\.txt$' "$P/$DSTR/RAW_SHA256SUMS")/" "$P/$DSTR/RAW_SHA256SUMS"   # GU F12 (j41b): 그 자리에 다른 줄이 두 번
++    [ "$how" = raw_nodig ] && sed -i 's/^[0-9a-f]\{64\}  node\.txt$/node.txt/' "$P/$DSTR/RAW_SHA256SUMS"   # Codex GV P2-2 (j45c): 이름만 있고 해시가 없는 줄
+     if [ "$how" = other_author ]; then "$GITR" -C "$P" add -A && G -C "$P" commit -q -m collect || return 1
+     else "$GITR" -C "$P" add -A && "${GBN[@]}" "$GITR" -C "$P" commit -q -m collect || return 1; fi
+     "$GITR" -C "$P" push -q origin "$BR" || return 1
+@@ -632,7 +662,8 @@ mk_cloud() {  # mk_cloud <both | none | oi_wt | card_wt | wrong> [봉인 고치
+   if [ "$how" = local ] || [ "$how" = untracked ]; then mk_coll "$C" "${2:-}" || return 1; fi
+   if [ "$how" = local ]; then "$GITR" -C "$C" add -A && "${GBN[@]}" "$GITR" -C "$C" commit -q -m collect || return 1; fi
+   JSHA=$(sha256sum < "$C/$DSTR/v1_uma_energies.json" | cut -c1-64)
+-  case $1 in none) ;; wrong) JSHA=$(printf other | sha256sum | cut -c1-64); rec_sha "$C" "$JSHA" both;; *) rec_sha "$C" "$JSHA" "$1";; esac
++  case $1 in none) ;; wrong) JSHA=$(printf other | sha256sum | cut -c1-64); rec_sha "$C" "$JSHA" both;; *) rec_sha "$C" "$JSHA" "$1";; esac || return 1
++  reg_v1 "$JID" "$JSHA"
+ }
+ set_ledger() {  # set_ledger <클론> <열쇠> <값 (JSON)> — 원장 기준_체크포인트 한 칸을 바꾼다 (작업 트리)
+   "$PY3" -I - "$1/$LEDGER" "$2" "$3" <<'PY'
+@@ -829,7 +860,7 @@ e04() { mk_case e04; echo 2 > "$CUR/mock/busy_after"; run_block "$SUB"; local id
+ # ───────────────────────────── 회수 블록 (§4)
+ f01() { mk_case f01 wt; put_job; run_fet "$FET"
+   chk "f01 양성 — push · 새 커밋 1 · 파일 13 · RAW_SHA256SUMS · 봉인 바이트 그대로 · 가림 · 누출 0 · 커밋 이름 · 공동 작성 줄" eval '[ "$LAST_RC" = 0 ] && verify_pushed'
+-  chk "f01 화면 (런 줄 ~ · 홈 경로 없음) · ~/lldvar · 메인 그대로 · 세션 ref 정리 경고 없음 (GN P2-2)" eval 'has "런 $JID · ~/work/runs/gbthv1_$JID" && ! has "$CUR/home" && lldvar_intact && no_srx_warn && has "== ④ push" && has "→ push 블록 (§4-1) 앞에: ID=$JID DG="'; }
++  chk "f01 화면 (런 줄 ~ · 홈 경로 없음) · ~/lldvar · 메인 그대로 · 세션 ref 정리 경고 없음 (GN P2-2)" eval 'has "런 $JID · ~/work/runs/gbthv1_$JID" && ! has "$CUR/home" && lldvar_intact && no_srx_warn && has "== ④ 보내는 곳" && has "→ push 블록 (§4-1) 앞에: ID=$JID DG="'; }
+ f02() { mk_case f02 wt; put_job; : > "$CUR/mock/tmux_s_gbthv1"; run_block "$FET"
+   chk "f02 음성 (tmux gbthv1 아직 있음) — ① 멈춤" eval 'fet_stop "①" && has "⛔ tmux gbthv1 이 아직 있다"'; }
+ f02b() { mk_case f02b wt; put_job; : > "$CUR/mock/tmux_s_gbthv1x"; run_fet "$FET"
+@@ -1855,10 +1886,19 @@ p06() { mk_case p06 wt; put_job; run_fet4 "$FET"; local R0; R0=$(G -C "$CUR/home
+   chk "p06 음성 (§4 뒤 가지가 다시 쓰임 — origin 끝이 받은 판을 안 품음) — ③ 멈춤 '가지가 다시 쓰였다' · push 0 번" eval 'psh_stop "③" && has "⛔ origin $BR 끝이 로컬 회수 커밋의 부모 (§4 때 받은 판) 를 안 품는다"'; }
+ p07() { mk_case p07 wt; put_job; run_fet4 "$FET"; run_psh "$PRE"$'\n'"set -f"$'\n'"shopt -s failglob nullglob"$'\n'
+   chk "p07 양성 (push 블록을 붙여 넣는 셸이 IFS=\$'\\n\\t' · set -f · failglob · nullglob) — push" eval '[ "$LAST_RC" = 0 ] && verify_pushed'; }
+-p09() { chk "p09 구조 (GV) — push 블록 네 단계: ① 로컬 회수 ref · 다이제스트 → ② 마지막 문 · 기록 보기 · 확인 글자 → ③ 받기 (lease 값) · 회수 폴더 없음 · 가지 안 다시 씀 · 카드 · 다시 만들기 (read-tree --prefix · write-tree · commit-tree) → ④ push 하나 · VOID · RX · SJ 없음 (§4 몫)" eval '
++p09() { chk "p09 구조 (GV) — push 블록 네 단계: ① 로컬 회수 ref · 다이제스트 → ② 마지막 문 · 글자 그대로 검사 (RX) · 기록 보기 · 확인 글자 → ③ 받기 (lease 값) · 회수 폴더 없음 · 가지 안 다시 씀 · 카드 · 다시 만들기 (read-tree --prefix · write-tree · commit-tree) → ④ 보낼 곳 (바로 앞 줄) · push 하나 · 원격 끝 다시 읽기 · 로컬 회수 ref 지우기 · VOID · SJ 없음 (§4 몫)" eval '
+   [ "$(grep -c "^ && echo \"== " <<< "$PSH0")" = 4 ] && grep -qF "GIT_INDEX_FILE=\$TP/idx git -C \"\$W\" read-tree --prefix=\"\$DST/\" \"\$SB\"" <<< "$PSH0" && grep -qF "commit-tree \"\$T2\" -p \"\$U\" -m \"\$M1\" -m \"\$M2\" -m \"\$M3\"" <<< "$PSH0" &&
+-  [ "$(grep -o "M1=\"[^\"]*\" && M2=\"[^\"]*\" && M3=\"[^\"]*\"" <<< "$PSH0")" = "$(grep -o "M1=\"[^\"]*\" && M2=\"[^\"]*\" && M3=\"[^\"]*\"" <<< "$FET0")" ] && ! grep -qE "^(VOID|RX|SJ)=" <<< "$PSH0" &&
+-  [ "$(grep -nE "^ && echo \"== |\{ gv \"\\\$R\" \"\\\$TP\"; |python3 -I -c \"\\\$CR\"|read -r A|fetch -q origin|read-tree --prefix|--force-with-lease=" <<< "$PSH0" | sed -E "s/^[0-9]+:.*(== (①|②|③|④)|gv \"\\\$R\"|\\\$CR|read -r A|fetch -q origin|read-tree --prefix|--force-with-lease=).*/\1/" | tr "\n" "|")" = "== ①|== ②|gv \"\$R\"|read -r A|== ③|fetch -q origin|\$CR|read-tree --prefix|== ④|--force-with-lease=|" ]'; }
++  [ "$(grep -o "M1=\"[^\"]*\" && M2=\"[^\"]*\" && M3=\"[^\"]*\"" <<< "$PSH0")" = "$(grep -o "M1=\"[^\"]*\" && M2=\"[^\"]*\" && M3=\"[^\"]*\"" <<< "$FET0")" ] && ! grep -qE "^(VOID|SJ)=" <<< "$PSH0" &&
++  [ "$(pord <<< "$PSH0")" = "== ①|== ②|gv|MS|RX|view|read -r A|== ③|fetch -q origin|CR|read-tree --prefix|== ④|ours|--force-with-lease=|" ] &&
++  [ "$(grep -nF " && { ours \"\$W\" && ours \"\$W\" --push || { " <<< "$PSH0" | cut -d: -f1)" = "$(( $(wc -l <<< "$PSH0") - 1 ))" ]'; }
++pord() {  # push 블록 글에서 단계 줄 · 문 · 조회 · 글자 그대로 검사 · 보기 · 확인 글자 · 받기 · 카드 · 다시 만들기 · 보낼 곳 · push 의 차례 (한 줄에 하나)
++  "$PY3" -I -c '
++import sys
++K = [("== ①", "== ①"), ("== ②", "== ②"), ("== ③", "== ③"), ("== ④", "== ④"), ("{ gv \"$R\" \"$TP\" || {", "gv"), ("{ MS=; AC=$(id -un", "MS"), ("python3 -I -c \"$RX\" scan \"${PV[@]}\" \"$TP/c\" || {", "RX"),
++     ("{ cat \"$TP/view\" || {", "view"), ("read -r A", "read -r A"), ("fetch -q origin", "fetch -q origin"), ("python3 -I -c \"$CR\"", "CR"), ("read-tree --prefix", "read-tree --prefix"),
++     ("{ ours \"$W\" && ours \"$W\" --push || {", "ours"), ("--force-with-lease=", "--force-with-lease=")]
++sys.stdin.reconfigure(encoding="utf-8"); sys.stdout.reconfigure(encoding="utf-8")
++print("".join(n + "|" for l in sys.stdin if l.startswith(" && ") for t, n in K if t in l and (not t.startswith("== ") or l.startswith(" && echo \"" + t))), end="")'; }
+ # §5 — 카드 V1_기록_봉인 두 칸을 직접 (Codex GT P1-4 · J/judge registered_elsewhere · same_id_wrong_sha · prereg_only)
+ j40() { mk_case j40; mk_cloud none; mk_judge_stub; local C=$CUR/cloud
+   set_pair "$C" "$V1N" "$V1S" "extra=시험_다른_칸=$JSHA" && printf -- '- θ V1 봉인 sha256 %s (시험)\n' "$JSHA" >> "$C/kb/open_items.md" && "$GITR" -C "$C" add -A && G -C "$C" commit -q -m registered_elsewhere || { chk "j40 준비 오류" false; return; }
+@@ -1944,6 +1984,9 @@ x04() {
+   bad1 "글자 전각" "progress.json:1 — 정한 글자 밖 U+FF11" 'printf "{\"m\": \"\xef\xbc\x91\"}\n" > "$d/progress.json"'
+   bad1 "UTF-8 아님" "run.log:3 — UTF-8 글이 아니다"$'\n'"$RW" 'printf "x \xff y\n" >> "$d/run.log"'
+   bad1 "JSON" "progress.json — JSON 으로 안 읽힌다" 'printf "{\"step\": 1\n" > "$d/progress.json"'
++  bad1 "JSON (NaN · Codex GV P3)" "progress.json — JSON 으로 안 읽힌다" 'printf "{\"e\": NaN}\n" > "$d/progress.json"'
++  bad1 "JSON (Infinity)" "progress.json — JSON 으로 안 읽힌다" 'printf "{\"e\": [1, Infinity]}\n" > "$d/progress.json"'
++  bad1 "JSON (-Infinity)" "progress.json — JSON 으로 안 읽힌다" 'printf "{\"e\": -Infinity}\n" > "$d/progress.json"'
+   bad1 "이름" "'notes.md' — 정한 파일 이름 · 꼴이 아니다" ':' 'printf "x\n" > "$d/notes.md"'
+   bad1 "이름 (꼬리)" "'run.log.1' — 정한 파일 이름 · 꼴이 아니다" ':' 'printf "x\n" > "$d/run.log.1"'
+   bad1 "이름 (아래 폴더)" "'sub/run.log' — 정한 파일 이름 · 꼴이 아니다" ':' 'mkdir "$d/sub"; printf "x\n" > "$d/sub/run.log"'
+@@ -1956,7 +1999,9 @@ x04() {
+   bad1 "RAW 해시 다름" "$RW" : 'printf "x\n" >> "$d/done.txt"'
+   bad1 "RAW 없음" "$RW" : 'rm "$d/RAW_SHA256SUMS"'
+   bad1 "보일 로그 없음" "보일 로그가 하나도 없다 — 회수 폴더 꼴이 아니다" 'rm "$d/run.log" "$d/done.txt"'
+-  chk "x04 마지막 문 음성 (종료 1 · 그 한 곳만 · 내용 안 찍음) — 정한 글자 밖 (ESC · 폭 없는 공백 · 결합 글자 · NUL · 전각) · UTF-8 아님 · 못 읽는 JSON · 정한 이름 밖 (꼬리 · 아래 폴더 · 한글) · 링크 · 실행 권한 · RAW (빠짐 · 겹침 · 한 줄 더 · 해시 · 없음) · 보일 로그 없음${miss:+ — 어긋남:$miss}" eval '[ -z "$miss" ]'
++  chk "x04 마지막 문 음성 (종료 1 · 그 한 곳만 · 내용 안 찍음) — 정한 글자 밖 (ESC · 폭 없는 공백 · 결합 글자 · NUL · 전각) · UTF-8 아님 · 못 읽는 JSON · JSON 의 NaN · Infinity · -Infinity · 정한 이름 밖 (꼬리 · 아래 폴더 · 한글) · 링크 · 실행 권한 · RAW (빠짐 · 겹침 · 한 줄 더 · 해시 · 없음) · 보일 로그 없음${miss:+ — 어긋남:$miss}" eval '[ -z "$miss" ]'
++  mkc 'printf "{\"note\": \"NaN Infinity\", \"e\": -1.5e3}\n" > "$d/progress.json"'; gv
++  chk "x04 마지막 문 양성 (JSON 글 안의 NaN · Infinity 말 · 지수 꼴 수는 그대로 받는다)" eval '[ $rc = 0 ]'
+   mkc 'for n in $(seq 45); do printf "é\n"; done >> "$d/run.log"'; gv
+   chk "x04 마지막 문 음성 (45 곳) — 40 줄까지 찍고 '… +5'" eval '[ $rc = 1 ] && [ "$(wc -l <<< "$o")" = 42 ] && [ "$(head -1 <<< "$o")" = "⛔ 회수 폴더가 정한 꼴 밖이다 (45 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요)" ] && [ "$(tail -1 <<< "$o")" = "  … +5" ] && ! grep -q é <<< "$o"'
+   gv 0123456789abcdef0123456789abcdef01234567
+@@ -1975,7 +2020,7 @@ p10b() { mk_case p10b wt; put_job; run_fet4 "$FET"
+   cat > "$CUR/bin/git" <<E
+ #!/bin/bash
+ case " \$* " in *" ls-tree -r -z --full-tree "*) echo "fatal: 가짜 ls-tree 고장" >&2; exit 128;; esac
+-exec "$GITR" "\$@"
++exec "$GSH" "\$@"
+ E
+   chmod +x "$CUR/bin/git"; run_psh ""
+   chk "p10b 음성 (GV — 마지막 문이 오류 종료 2 (git 읽기 고장)) — ② 멈춤 '마지막 문 오류' · 확인 글자 안 보임 · push 0 번" eval 'psh_stop "②" && has "⛔ 마지막 문 오류 (CalledProcessError) — push 안 함" && ! has "── 위 기록을" && [ -n "$(cref)" ]'; }
+@@ -2060,6 +2105,86 @@ j40i() { mk_case j40i; mk_cloud none; mk_judge_stub; local C=$CUR/cloud
+   set_pair "$C" "gbthv1_$JID" "$JSHA" status=active && printf -- '- θ V1 봉인 sha256 %s (시험)\n' "$JSHA" >> "$C/kb/open_items.md" && "$GITR" -C "$C" add -A && G -C "$C" commit -q -m active || { chk "j40i 준비 오류" false; return; }
+   run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
+   chk "j40i 양성 (GV · F17 — status = active 를 적은 카드) — 판정 끝" eval '[ "$LAST_RC" = 0 ] && has "✅ 판정 끝" && [ "$(jcalls)" = 1 ]'; }
++# ───────────────────────────── Codex GV 회신 (12-22) — push 블록: P0-1 보낼 곳 · 올린 뒤 원격 끝 다시 읽기 · P2-3 정리는 따로 · P1-1 push 직전 글자 그대로 검사 · P1-2 다 보여 줬을 때만 여덟 글자 /
++#   판정 블록: P1-3 origin 끝의 카드 · 회수 폴더도 · P2-2 해시 없는 줄
++mcfg() { "$GITR" -C "$CUR/home/Yonghoon-DEM-DFT" config "$@"; }   # 메인 클론 (worktree 가 같이 쓰는) 의 원격 설정
++pdest() {  # pdest <사례> <설명> <원격 설정을 바꾸는 셸 글> — ④ 에서 '우리 GitHub 저장소 하나로 안 읽힌다' 로 멈춤 · 두 저장소 다 그대로 · 화면에 주소 없음 · 로컬 회수 ref 그대로
++  mk_case "$1" wt; put_job; run_fet4 "$FET"; local O0 OTH; cp -r "$CUR/origin.git" "$CUR/other.git"; O0=$(origin_sha); OTH=$("$GITR" --git-dir="$CUR/other.git" for-each-ref)
++  eval "$3" || { chk "$1 준비 오류" false; return; }; run_psh ""
++  chk "$1 음성 (Codex GV P0-1 — $2) — ④ 멈춤 '보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌다' · 두 저장소 다 그대로 · 화면에 주소 없음 · 로컬 회수 ref 그대로" eval 'psh_stop "④" && has "⛔ 보낼 곳이 우리 GitHub 저장소 하나로 안 읽힌다" &&
++    [ "$(origin_sha)" = "$O0" ] && [ -n "$OTH" ] && [ "$("$GITR" --git-dir="$CUR/other.git" for-each-ref)" = "$OTH" ] && ! grep -aqiE "other\.git|origin\.git|github\.com" "$CUR/out.txt" && [ -n "$(cref)" ]'; }
++p18() { pdest p18 "보내는 주소 (pushurl) 가 다른 저장소 — 받는 주소는 그대로" 'mcfg remote.origin.pushurl "$CUR/other.git"'; }
++p18b() { pdest p18b "보내는 주소 둘 (우리 저장소 + 다른 저장소)" 'mcfg remote.origin.pushurl "$CUR/origin.git" && mcfg --add remote.origin.pushurl "$CUR/other.git"'; }
++p18c() { pdest p18c "받는 주소 둘 (둘째 = 다른 저장소 · 보내는 주소는 우리 저장소 하나)" 'mcfg --add remote.origin.url "$CUR/other.git" && mcfg remote.origin.pushurl "$CUR/origin.git"'; }
++p18d() { pdest p18d "받는 주소가 다른 저장소 · 보내는 주소는 우리 저장소" 'mcfg remote.origin.url "$CUR/other.git" && mcfg remote.origin.pushurl "$CUR/origin.git"'; }
++p18e() { pdest p18e "받는 주소 조회가 종료 2 (글은 맞게 나옴)" 'echo 2 > "$CUR/mock/url_rc_fetch"'; }
++p18f() { pdest p18f "보내는 주소 조회가 종료 2 (글은 맞게 나옴)" 'echo 2 > "$CUR/mock/url_rc_push"'; }
++p18g() { pdest p18g "진짜 git 의 url.<다른 곳>.insteadOf 가 origin 주소를 바꿈" 'mcfg "url.$CUR/other.git.insteadOf" "$CUR/origin.git"'; }
++p18h() { pdest p18h "진짜 git 의 url.<다른 곳>.pushInsteadOf 가 보내는 주소만 바꿈" 'mcfg "url.$CUR/other.git.pushInsteadOf" "$CUR/origin.git"'; }
++p18i() { pdest p18i "url 둘 (둘째 = 다른 저장소 · pushurl 없음 — git push 는 둘 다에 보낸다)" 'mcfg --add remote.origin.url "$CUR/other.git"'; }
++nopin() { [ "$LAST_RC" = 0 ] && has "⚠ push 는 받아들여졌다" && ! has "✅ 올렸다" && ! has "⛔" && [ "$(cref)" = "$1" ] && "$GITR" --git-dir="$CUR/origin.git" merge-base --is-ancestor "$1" "refs/heads/$BR" && no_fetch_refs && no_srx_warn; }   # nopin <보낸 커밋 = 로컬 회수 커밋> — push 는 받아들여졌는데 원격 끝을 확인 못 함
++p19() { mk_case p19 wt; put_job; run_fet4 "$FET"; local R; R=$(cref); echo move > "$CUR/mock/push_after"; run_psh ""
++  chk "p19 음성 (Codex GV P0-1 — push 직후 다른 세션이 그 위에 커밋을 올림 → 원격 끝 ≠ 보낸 SHA) — '받아들여졌다 · 확인 못 함' ⚠ · 종료 0 · '✅ 올렸다' · '⛔' 없음 · 로컬 회수 ref 그대로" nopin "$R"
++  rm -f "$CUR/mock/push_after"; run_psh ""
++  chk "p19 같은 push 블록을 다시 붙이면 ③ 에서 '이미 있다 (같은 다이제스트 …)' 로 멈춤 (두 번 안 올린다)" eval 'psh_stop "③" && has "이미 있다 (같은 다이제스트 — 이미 올라간 것)" && [ "$(cref)" = "$R" ]'; }
++p19b() { mk_case p19b wt; put_job; run_fet4 "$FET"; local R; R=$(cref); echo lsr > "$CUR/mock/push_after"; run_psh ""
++  chk "p19b 음성 (Codex GV P0-1 — push 뒤 ls-remote 실패) — '받아들여졌다 · 확인 못 함 (못 읽음)' ⚠ · 종료 0 · 로컬 회수 ref 그대로" eval 'nopin "$R" && has "(지금 못 읽음)" && [ "$(psh_pushed)" = 1 ]'; }
++p20() { mk_case p20 wt; put_job; run_fet4 "$FET"; local R; R=$(cref); : > "$CUR/home/Yonghoon-DEM-DFT/.git/refs/gbthv1/collect/$JID.lock"; run_psh ""
++  chk "p20 음성 (Codex GV P2-3 — 원격 끝 확인 뒤 로컬 회수 ref 를 못 지움 (진짜 git · 잠금 파일)) — '✅ 올렸다' + ⚠ 따로 · 종료 0 · '⛔ 멈췄다' 없음 · ref 그대로 · 화면에 홈 경로 없음" eval '[ "$LAST_RC" = 0 ] && has "✅ 올렸다 — ${R:0:12}" &&
++    has "⚠ 로컬 회수 ref (refs/gbthv1/collect/$JID) 만 못 지웠다" && ! has "⛔" && [ "$(cref)" = "$R" ] && [ "$(origin_sha)" = "$R" ] && [ "$(psh_pushed)" = 1 ] && ! has "$CUR/home"'; }
++tamp() {  # tamp <회수 폴더 파일> <글> [whole] — 로컬 회수 커밋의 그 파일 끝에 한 줄을 더한 (whole = 내용을 통째로 바꾼) 같은 꼴 커밋으로 ref 를 옮긴다 → R1 (RAW_SHA256SUMS 줄 · 이름 · 메시지 · 부모가 다 맞아 마지막 문은 통과하는 꼴 — 사람이 그 DG 를 붙임)
++  local M=$CUR/home/Yonghoon-DEM-DFT R0 T1
++  R0=$(cref) && T1=$(export GIT_INDEX_FILE=$CUR/idxt; "$GITR" -C "$M" read-tree "$R0" &&
++      b=$( { [ "${3:-}" = whole ] || "$GITR" -C "$M" cat-file blob "$R0:$DSTR/$1"; printf '%s\n' "$2"; } | "$GITR" -C "$M" hash-object -w --stdin) && "$GITR" -C "$M" update-index --cacheinfo "100644,$b,$DSTR/$1" &&
++      b=$("$GITR" -C "$M" cat-file blob "$R0:$DSTR/RAW_SHA256SUMS" | awk -v n="$1" -v h="$("$GITR" -C "$M" cat-file blob "$b" | sha256sum | cut -c1-64)" 'substr($0, 67) == n { print h "  " n; next } { print }' | "$GITR" -C "$M" hash-object -w --stdin) &&
++      "$GITR" -C "$M" update-index --cacheinfo "100644,$b,$DSTR/RAW_SHA256SUMS" && "$GITR" -C "$M" write-tree) &&
++    R1=$("${GBN[@]}" "$GITR" -C "$M" commit-tree "$T1" -p "$R0^" -m "$("$GITR" -C "$M" log -1 --format=%B "$R0")") && "$GITR" -C "$M" update-ref "refs/gbthv1/collect/$JID" "$R1" "$R0"; }
++noview() { ! has "── 위 기록을" && ! grep -aqE '^(run|chain)\.log:[0-9]+  ' "$CUR/out.txt" && [ -n "$(cref)" ]; }   # 기록 글도 확인 글자도 안 보임 · 로컬 회수 ref 는 있다
++plit() {  # plit <사례> <설명> <걸린 줄> <파일> <글> [whole] — push 직전 글자 그대로 검사에 걸림 · 걸린 글은 화면에 없음
++  mk_case "$1" wt; put_job; run_fet4 "$FET"; local hl=$3 tx=$5; tamp "$4" "$5" "${6:-}" || { chk "$1 준비 오류" false; return; }; run_psh "" DG="$(dgof "$R1")"
++  chk "$1 음성 (Codex GV P1-1 — $2 · 회수 뒤 바뀐 커밋 + 그 커밋의 DG) — ② 멈춤 '$3' · 기록 · 확인 글자 · 걸린 글 안 보임 · push 0 번" eval 'psh_stop "②" && has "$hl" && has "⛔ 글자 그대로 검사를 통과 못 했다" && noview && ! has "$tx" && [ "$(origin_sha)" = "$BASE" ]'; }
++p21() { plit p21 "안 보이는 gpumem.csv 에 IPv4" "⛔ IP 주소 남음 (gpumem.csv)" gpumem.csv "peer 192.0.2.17 up"; }
++p21b() { plit p21b "안 보이는 gpu_ours.csv 에 IPv6" "⛔ IP 주소 남음 (gpu_ours.csv)" gpu_ours.csv "peer 2001:db8::17 up"; }
++p21c() { plit p21c "안 보이는 progress.json 에 홈 경로" "⛔ 홈 경로 남음 (progress.json)" progress.json "{\"p\": \"$CUR/home/work/x\"}" whole; }
++p21d() { plit p21d "안 보이는 gpumem.csv 에 계정 이름" "⛔ 계정 이름 남음 (gpumem.csv)" gpumem.csv "owner=${TUSER}_grp"; }
++p21e() { plit p21e "안 보이는 gpu_ours.csv 에 호스트 이름 (대소문자 다름)" "⛔ 호스트 이름 남음 (gpu_ours.csv)" gpu_ours.csv "on SYNTH-Node-07"; }
++p21f() { plit p21f "안 보이는 progress.json 에 \\u 로 쓴 IPv4 (JSON 을 풀어야 보인다)" "⛔ IP 주소 남음 (progress.json)" progress.json '{"peer": "192\u002e0\u002e2\u002e17"}' whole; }
++p21g() { mk_case p21g wt; put_job; run_fet4 "$FET"; mk_py_scan_fail dir; run_psh ""
++  chk "p21g 음성 (Codex GV P1-1 — 글자 그대로 검사가 오류 종료 2) — ② 멈춤 (오류를 '없음' 으로 안 읽는다) · 기록 · 확인 글자 안 보임 · push 0 번" eval 'psh_stop "②" && has "⛔ 가림 · 누출 검사 오류 (가짜)" && has "⛔ 글자 그대로 검사를 통과 못 했다" && noview'; }
++mk_cat_view() {  # mk_cat_view <줄 수> — 보기 파일 (…/view) 을 찍는 cat 이 그 줄 수만 찍고 종료 1 (화면이 끊긴 꼴) · 그 밖은 진짜 cat
++  cat > "$CUR/bin/cat" <<E
++#!/bin/bash
++[ \$# = 1 ] && case \$1 in */view) head -n $1 "\$1"; echo "cat: 가짜 쓰기 오류" >&2; exit 1;; esac
++exec "$(command -v cat)" "\$@"
++E
++  chmod +x "$CUR/bin/cat"; }
++p22() { mk_case p22 wt; put_job; run_fet4 "$FET"; mk_cat_view 0; run_psh ""
++  chk "p22 음성 (Codex GV P1-2 — 기록 보기 (cat) 가 한 줄도 못 찍고 실패) — ② 멈춤 '끝까지 못 보여 줬다' · 확인 글자를 안 낸다 · push 0 번" eval 'psh_stop "②" && has "⛔ 기록을 끝까지 못 보여 줬다" && noview'; }
++p22b() { mk_case p22b wt; put_job; run_fet4 "$FET"; mk_cat_view 1; run_psh ""
++  chk "p22b 음성 (Codex GV P1-2 — 기록 보기가 한 줄만 찍고 실패) — ② 멈춤 · 한 줄은 찍혔고 확인 글자를 안 낸다" eval 'psh_stop "②" && has "⛔ 기록을 끝까지 못 보여 줬다" && grep -aqE "^== [a-z]+\.(log|txt) \([0-9]+ 줄\)\$" "$CUR/out.txt" && noview'; }
++plook() {  # plook <사례> <설명> <까닭 글> <mock 표지…> — 회수 (§4) 뒤 push 블록에서만 조회가 실패
++  local id=$1 ds=$2 why=$3 f; shift 3; mk_case "$id" wt; put_job; run_fet4 "$FET"; for f in "$@"; do touch "$CUR/mock/$f"; done; run_psh ""
++  chk "$id 음성 (Codex GV P1-1 — $ds) — ② 멈춤 '$why' · 기록 · 확인 글자 안 보임 · push 0 번" eval 'psh_stop "②" && has "⛔ $why" && noview'; }
++p23() { plook p23 "계정 이름을 못 읽음 (id 실패)" "글자 그대로 검사에 쓸 것을 못 읽었다: 계정 — push 안 함" id_fail; }
++p23b() { plook p23b "호스트 이름을 못 읽음 (hostname · uname 실패)" "글자 그대로 검사에 쓸 것을 못 읽었다: 호스트 — push 안 함" hostname_fail uname_fail; }
++p23c() { plook p23c "짧은 호스트 이름을 못 읽음 (hostname -s 실패)" "글자 그대로 검사에 쓸 것을 못 읽었다: 짧은 호스트 — push 안 함" hostname_s_fail; }
++p23d() { plook p23d "이 기계 주소를 못 읽음 (hostname -I 실패)" "글자 그대로 검사에 쓸 것을 못 읽었다: 주소 — push 안 함" hostname_I_fail; }
++p23e() { plook p23e "이 기계 주소가 빈 줄 (hostname -I)" "글자 그대로 검사에 쓸 것을 못 읽었다: 주소 — push 안 함" hostname_I_empty; }
++p23f() { plook p23f "홈 별칭을 못 읽음 (getent 가 계정을 못 찾음)" "홈 경로를 못 읽었다 (HOME · pwd -P · getent passwd)" getent_fail; }
++p24() { plook p24 "검사할 파일을 커밋에서 못 꺼냄 (git cat-file 실패)" "커밋에서 파일을 못 꺼냈다" blob_fail; }
++p24b() { plook p24b "꺼낸 파일 하나가 사라짐 (git 종료 0 · 파일 수 ≠ 목록)" "커밋에서 파일을 못 꺼냈다" blob_lose; }
++j45() { mk_case j45; mk_cloud both; mk_judge_stub; reg_v1 "$JID" "$JSHA" status=withdrawn; run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
++  chk "j45 음성 (Codex GV P1-3 — origin 끝에서만 카드 쌍을 철회함 (status) · 이 클론 HEAD 의 카드는 그대로 맞음) — ② 멈춤 'origin … 끝의 카드' · v1-judge 안 부름" eval 'jud_stop "②" && has "⛔ 카드 V1_기록_봉인 과 다르다 (status)" && has "⛔ origin $BR 끝의 카드 V1_기록_봉인" && ! has "⛔ HEAD 의 카드" && [ "$(jcalls)" = 0 ]'; }
++o_cdirt() { echo x >> "$1/$DSTR/done.txt" && ( cd "$1/$DSTR" && L=$(awk '{print $2}' RAW_SHA256SUMS) && sha256sum $L > RAW.n && mv RAW.n RAW_SHA256SUMS ); }   # 회수 폴더의 한 파일 + 그 RAW 줄
++o_cdrop() { rm -r "$1/$DSTR"; }
++j45b() { mk_case j45b; mk_cloud both; mk_judge_stub; push_origin cdirt o_cdirt; run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
++  chk "j45b 음성 (Codex GV P1-3 — origin 끝에서만 회수 폴더가 바뀜 (뒤 커밋) · 이 클론 HEAD 는 그대로) — ① 멈춤 'origin … 끝의 회수 폴더가 … 다르다' · v1-judge 안 부름" eval 'jud_stop "①" && has "⛔ origin $BR 끝의 회수 폴더가 회수 커밋의 폴더와 다르다" && [ "$(jcalls)" = 0 ]'; }
++j45e() { mk_case j45e; mk_cloud both; mk_judge_stub; push_origin cdrop o_cdrop; run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
++  chk "j45e 음성 (Codex GV P1-3 — origin 끝에서만 회수 폴더가 지워짐) — ① 멈춤 · v1-judge 안 부름" eval 'jud_stop "①" && has "⛔ origin $BR 끝의 회수 폴더가 회수 커밋의 폴더와 다르다" && [ "$(jcalls)" = 0 ]'; }
++j45c() { mk_case j45c; mk_cloud both "" raw_nodig; mk_judge_stub; run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
++  chk "j45c 음성 (Codex GV P2-2 — 회수 커밋의 RAW_SHA256SUMS 한 줄이 이름만 있고 해시가 없음 (node.txt) · 이름 목록은 맞고 --strict 없는 sha256sum -c 는 종료 0) — ① 멈춤 · v1-judge 안 부름" eval 'jud_stop "①" && has "⛔ RAW_SHA256SUMS 가 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다" && [ "$(jcalls)" = 0 ]'; }
++j45d() { mk_case j45d; mk_cloud both; mk_judge_stub; push_origin adv o_adv; run_cloud "$JUD" ID=$JID SHA="$JSHA" MOCK_JR=0
++  chk "j45d 양성 (Codex GV P1-3 — origin 끝에 상관없는 커밋이 더 있음 · 카드 쌍 · 회수 폴더는 그대로) — 판정 끝 · v1-judge 한 번" eval '[ "$LAST_RC" = 0 ] && has "✅ 판정 끝" && [ "$(jcalls)" = 1 ] && [ "$(origin_sha)" != "$("$GITR" -C "$CUR/cloud" rev-parse HEAD)" ]'; }
+ # x03 — 마지막 문 (GV) 은 구현 하나: 2 단계 push 블록 (S2DOC '## push 블록') = 이 문서 §4 = §4-1 글자 그대로 · 이름 규칙 줄 (NMR · VWR) 도 §4 = §4-1
+ # x03b — 정한 글자 (GV 의 SYM) 가 이 런의 로그를 쓰는 프로그램 글을 다 덮는지: 엔진 · 드라이버 넷의 문자열 상수 (독스트링 빼고) + 실행기 글 전체 — 밖에 남는 글자는 까닭을 적은 목록과 꼭 같아야
+ #   (목록: U+0304 (시그마 위 결합 줄) = 훑기 · V3b · 자체 시험 글 — 이 런의 명령 (v1-run) 은 안 거친다 · ESC · ü · 😀 · 짝 없는 대리 글자 = 자체 시험 픽스처 · NUL = 가중치 해시의 구분 글자 · 이름 검사 (안 찍는다).
+@@ -2074,6 +2199,15 @@ x03() {
+     [ "$(grep -c . <<< "$a")" = 1 ] && [ "$a" = "$b" ] && [[ $a == *"; VWR="* ]] && [ "$(grep -c . <<< "$h")" = 1 ] && [ "$h" = "$q" ] && [[ $h == *"$GVPY"* ]] &&
+     { [ "$(grep -cF -- "$GVPY" <<< "$S2P")" = 1 ] || { ! grep -qF "gv() {" <<< "$S2P" && grep -qF "{ python3 -I -c \"\$GV\" \"\$MAIN\" " <<< "$S2P"; }; }'
+ }
++# x05 — Codex GV P1-1 · P0-1: 회수 때 본 검사를 push 직전에 그대로 — 글자 그대로 검사 (RX) 와 그 인자 두 줄 (HP · GH / PV) 은 §4 = §4-1 글자 그대로 · 보낼 곳 대조 (ours) · 원격 끝 읽기 (rb) 는 2 단계 push 블록 = §4-1 글자 그대로
++x05() {
++  local S2P a b v l r m=""; S2P=$(awk -v h='## push 블록' 'index($0, h) == 1 {f=1; next} f && /^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$S2DOC")
++  a=$(sed -n "/^RX='/,/'\$/p" <<< "$FET0"); b=$(sed -n "/^RX='/,/'\$/p" <<< "$PSH0")
++  [ "$(grep -c "^RX='" <<< "$FET0")$(grep -c "^RX='" <<< "$PSH0")" = 11 ] && [ "$(wc -l <<< "$a")" -gt 90 ] && [ "$a" = "$b" ] || m="$m RX"
++  for v in ' && HP=$(cd "$HOME" && pwd -P) && GH=' ' && PV=("$HOME" "$HP" "$GH" '; do l=$(grep -F -- "$v" <<< "$FET0"); r=$(grep -F -- "$v" <<< "$PSH0"); [ -n "$l" ] && [ "$(wc -l <<< "$l")" = 1 ] && [ "$l" = "$r" ] || m="$m [$v]"; done
++  for v in ' && ours() { ' ' && rb() { '; do l=$(grep -F -- "$v" <<< "$S2P"); r=$(grep -F -- "$v" <<< "$PSH0"); [ -n "$l" ] && [ "$(wc -l <<< "$l")" = 1 ] && [ "$l" = "$r" ] || m="$m [$v]"; done
++  chk "x05 같은 글 (Codex GV P1-1 · P0-1) — 글자 그대로 검사 (RX $(wc -l <<< "$a") 줄) · 그 인자 두 줄 §4 = §4-1 · 보낼 곳 (ours) · 원격 끝 읽기 (rb) 2 단계 push = §4-1${m:+ — 어긋남:$m}" eval '[ -z "$m" ]'
++}
+ x03b() {
+   local GV="" o; eval "$(gvof <<< "$FET")"
+   o=$(printf '%s' "$GV" | "$PY3" -I -c '
+@@ -2108,7 +2242,8 @@ k50 k50b k50c k50d k50e k50f k50g k51 f84 f84b f84c f84d f84e f84f f84h f84i f85
+ f92 f92b f92c f92c2 f92d f92d2 f92e f92f f92g f92h f92i f92j f92k k52 k52b k52c k52c2 k52d k52d3 k52d4 k52e k52f k52g k52h k52i k52j f93 f93b g01 g02
+ f94 f94b f95 f95b f95c f95d f95e f95f f96 f96b f96c f96d f96e f96f k53 k53b k53c k53d f97 f97b f97c f97d f98 f98b k54 j39 p08 p01 p01b p01c p01d p01e p02 p02b p02c p03 p04 p04b p05 p05b p06 p07 p09
+ j40 j40b j40c j40d j40e j40f j40g f93c f93d
+-x03 x03b x04 f99 f95g p10 p10b p11 p12 p13 p14 p14b p15 p16 p17 f100 f100b f101 f101b f101c f102 f104 f105 j40h j40i j41 j41b j42 j42b j43 j44"
++x03 x03b x04 f99 f95g p10 p10b p11 p12 p13 p14 p14b p15 p16 p17 f100 f100b f101 f101b f101c f102 f104 f105 j40h j40i j41 j41b j42 j42b j43 j44
++x05 p18 p18b p18c p18d p18e p18f p18g p18h p18i p19 p19b p20 p21 p21b p21c p21d p21e p21f p21g p22 p22b p23 p23b p23c p23d p23e p23f p24 p24b j45 j45b j45c j45d j45e"
+ 
+ # ───────────────────────────── 변이 — 블록 (사례 함수) · 실행기 (FAILFAST selftest) · 핀 생성기 (selftest)
+ grp() { [ -z "${MUT_ONLY:-}" ] || grep -qw -- "$1" <<< "$MUT_ONLY"; }
+@@ -2270,7 +2405,7 @@ if [ "$MODE" = --mutate ]; then
+     mut f55 PSH ' && { ! git -C "$W" cat-file -e "$U:$DST" 2>/dev/null || { if [ "$(dg "$U")" = "$DG" ];' ' && { true || { if [ "$(dg "$U")" = "$DG" ];'   # GU: push 블록 ② 회수 폴더가 이미 origin 에
+     mut f56b FET ' && git -C "$W" checkout -q --detach "$C0"' ''
+     mut f57 FET 'C0=$(git -C "$W" rev-parse -q --verify "$FR^{commit}")' 'C0=$(git -C "$W" rev-parse -q --verify FETCH_HEAD)'
+-    mut f63 PSH 'origin "$N:refs/heads/$B" && git' 'origin "HEAD:refs/heads/$B" && git'
++    mut f63 PSH 'origin "$N:refs/heads/$B" && {' 'origin "HEAD:refs/heads/$B" && {'
+     mut f01 FET ' -m "$M2"' ''
+     # 판정 블록
+     mut j01 JUD '( cd "$O" && sha256sum v1_gates.json v1_judge.log > SHA256SUMS )' 'true'
+@@ -2285,7 +2420,7 @@ if [ "$MODE" = --mutate ]; then
+     mut j07 JUD 'case $JR in 0|1)' 'case $JR in 0)'
+     mut j08 JUD '[ -s "$O/v1_gates.json" ] ||' 'true ||'
+     mut j08 JUD '{ rm -r "$O"; echo "⛔ 게이트 표' '{ echo "⛔ 게이트 표'
+-    mut j09 JUD ' && sha256sum -c --quiet RAW_SHA256SUMS ) || {' ' ) || {'
++    mut j09 JUD ' && sha256sum --strict -c --quiet RAW_SHA256SUMS ) || {' ' ) || {'
+     mut j10 JUD ' && [[ "$SHA" =~ ^[0-9a-f]{64}$ ]]' ''
+     mut j19 JUD 'python3 -I -c "$SJ" "$D/v1_uma_energies.json" "$DRS" "$CK" ||' 'true ||'   # GP-B: j11 은 이제 원장 blob 대조 (CK = CKH) 가 먼저 막는다 → 봉인 칸만 다른 j19 로
+     mut j11c JUD 'v = json.load(fh, object_pairs_hook=nodup)' 'v = json.load(fh)'
+@@ -2498,7 +2633,7 @@ if [ "$MODE" = --mutate ]; then
+     mut p06 PSH '{ git -C "$W" merge-base --is-ancestor "$P" "$U" ||' '{ true ||'
+     mut f94 PSH 'mk() { [ "$U" = "$P" ] && { N=$R; return 0; };' 'mk() { [ "$U" = "$P" ] && false;'
+     mut p05 PSH 'commit-tree "$T2" -p "$U"' 'commit-tree "$T2" -p "$P"'
+-    mut f94 PSH ' && git -C "$W" update-ref -d "$LR" "$R"' ''
++    mut f94 PSH 'elif git -C "$W" update-ref -d "$LR" "$R" 2>/dev/null; then' 'elif true; then'
+     mut j40d JUD '    if len(ks) != 1:' '    if not ks:'
+     mut j40b JUD '("봉인_sha256", s == sh),' '("봉인_sha256", True),'
+     mut j40g JUD '            raise ValueError("같은 키 두 번")'$'\n''        d[k] = v'$'\n''    return d'$'\n''try:'$'\n''    p, rn, sh' '            pass'$'\n''        d[k] = v'$'\n''    return d'$'\n''try:'$'\n''    p, rn, sh'
+@@ -2511,12 +2646,12 @@ if [ "$MODE" = --mutate ]; then
+     mut f105 FET "$GVPY" 'python3 -I '                                                               # 화면 글을 로캘 부호로 (print 가 죽음)
+     mut f105 PSH "$GVPY" 'python3 -I '
+     mut x03 PSH0 'sys.stdout = io.TextIOWrapper(sys.stdout.buffer, "utf-8"); ' ''                    # 부르는 글이 한쪽 블록만 다름
+-    mut p10 PSH 'cat "$TP/view"; [ "$VRC" = 0 ]; }' 'cat "$TP/view"; }'                             # push 블록이 마지막 문의 종료를 안 봄
+-    mut p10b PSH '[ "$VRC" = 0 ]; }' '[ "$VRC" != 1 ]; }'
++    mut p10 PSH '{ gv "$R" "$TP" || { cat "$TP/view"; false; }; }' '{ gv "$R" "$TP" || true; }'                             # push 블록이 마지막 문의 종료를 안 봄
++    mut p10b PSH '{ gv "$R" "$TP" || {' '{ gv "$R" "$TP" || [ $? = 2 ] || {'
+     mut p11 PSH '[ "$A" = "$VH" ] ||' '[ -n "$A" ] ||'
+     mut p11 PSH '[ "$A" = "$VH" ] ||' '[[ $VH == "$A"* ]] ||'
+     mut p12 PSH '[ "$A" = "$VH" ] ||' '[ -z "$A" ] || [ "$A" = "$VH" ] ||'                       # 빈 입력 (EOF) 통과
+-    mut p12 PSH 'cat "$TP/view"; [' 'head -n 30 "$TP/view"; ['                                      # 기록을 자름
++    mut p12 PSH '{ cat "$TP/view" || {' '{ head -n 30 "$TP/view" || {'                                      # 기록을 자름
+     mut p13 PSH 'while [ -z "$A" ]; do IFS= read -r A || break;' 'for _ in 1; do IFS= read -r A || break;'
+     mut p13 PSH 'A=${A//[[:space:]]/}; done;' 'done;'
+     mut p14 PSH '"$TP/card.json" "gbthv1_$ID" "$S1" || {' '"$TP/card.json" "gbthv1_$ID" "$S1" || true || {'
+@@ -2570,6 +2705,61 @@ if [ "$MODE" = --mutate ]; then
+     mut x04 FET 'l.replace("\\", "\\\\")' 'l'
+     mut x04 FET '.replace("\r", "\\r")' ''
+     mut x04 FET 'ascii(n))' 'n)'
++    # Codex GV 회신 (12-22) — 보낼 곳 (P0-1)
++    mut p18 PSH '{ ours "$W" && ours "$W" --push || {' '{ true || {'
++    mut p18 PSH ' && ours "$W" --push || {' ' || {'                                                 # 받는 주소만 봄
++    mut p18h PSH ' && ours "$W" --push || {' ' || {'
++    mut p18d PSH '{ ours "$W" && ours "$W" --push || {' '{ ours "$W" --push || {'                   # 보내는 주소만 봄
++    mut p18b PSH ' && [ "$(printf '"'%s\n'"' "$o" | wc -l)" = 1 ]' ''                               # 한 줄인지 안 봄 (우리 주소가 한 줄이라도 있으면 통과)
++    mut p18c PSH ' && [ "$(printf '"'%s\n'"' "$o" | wc -l)" = 1 ]' ''
++    mut p18i PSH ' && [ "$(printf '"'%s\n'"' "$o" | wc -l)" = 1 ]' ''
++    mut p18e PSH '--all origin 2>/dev/null) && [' '--all origin 2>/dev/null); ['                    # 조회 종료를 안 봄
++    mut p18f PSH '--all origin 2>/dev/null) && [' '--all origin 2>/dev/null); ['
++    mut p18g PSH '{ ours "$W" && ours "$W" --push || {' '{ true || {'
++    # 올린 뒤 원격 끝 다시 읽기 (P0-1) · 정리는 따로 (P2-3)
++    mut p19 PSH 'if [ "$RB" != "$N" ]; then' 'if false; then'
++    mut p19 PSH 'if [ "$RB" != "$N" ]; then' 'if [ -z "$RB" ]; then'                                # 읽히기만 하면 확인으로
++    mut p19b PSH 'if [ "$RB" != "$N" ]; then' 'if [ -n "$RB" ] && [ "$RB" != "$N" ]; then'          # 못 읽음을 확인으로
++    mut p19b PSH 'RB=$(rb "$W");' 'RB=$N;'                                                          # 다시 안 읽음
++    mut p20 PSH '; fi; } ) ||' '; fi; ! git -C "$W" rev-parse -q --verify "$LR" > /dev/null; } ) ||'   # 못 지움을 push 실패로
++    mut p20 PSH ' 2>/dev/null; then echo "✅ 올렸다' '; then echo "✅ 올렸다'                         # git 오류 글 (잠금 파일의 홈 경로) 을 화면에
++    # push 직전 글자 그대로 검사 (P1-1)
++    mut p21 PSH '{ python3 -I -c "$RX" scan "${PV[@]}" "$TP/c" || {' '{ true || {'
++    mut p21 PSH ' or v4_in(t)' ''
++    mut p21b PSH ' or ips_in(t)' ''
++    mut p21c PSH '("홈 경로", any(a in s for a in al))' '("홈 경로", False)'
++    mut p21d PSH '("계정 이름", any(r.search(t) for r in nm))' '("계정 이름", False)'
++    mut p21e PSH '("호스트 이름", any(r.search(t) for r in hs))' '("호스트 이름", False)'
++    mut p21f PSH '(jstrs(raw) if b.endswith(".json") else [])' '[]'                                 # JSON 을 안 풂
++    mut p21g PSH 'scan "${PV[@]}" "$TP/c" || {' 'scan "${PV[@]}" "$TP/c" || [ $? = 2 ] || {'        # 도구 오류를 '없음' 으로
++    mut p23 PSH '|| MS="$MS 계정"' '|| true'
++    mut p23b PSH '|| MS="$MS 호스트"' '|| true'
++    mut p23c PSH '|| MS="$MS 짧은 호스트"' '|| true'
++    mut p23d PSH '|| MS="$MS 주소"' '|| true'
++    mut p23e PSH ' && [ -n "${IPS//[[:space:]]/}" ] || MS=' ' || MS='
++    mut p23f PSH 'if not x.startswith("/") or os.path.normpath(x) == "/":' 'if False:'
++    mut p24 PSH ' || exit 1; done < "$TP/t" )' ' || true; done < "$TP/t" )'
++    mut p24b PSH ' && [ "$(ls -A "$TP/c" | wc -l)" = "$(wc -l < "$TP/t")" ]' ''
++    # 다 보여 줬을 때만 확인 글자 (P1-2)
++    mut p22 PSH '{ cat "$TP/view" || {' '{ cat "$TP/view" || true || {'
++    mut p22b PSH '{ cat "$TP/view" || {' '{ { cat "$TP/view" || :; } || {'
++    # 차례 · 같은 글
++    OUL=$(grep -F ' && { ours "$W" && ours "$W" --push || {' <<< "$PSH0")$'\n'; RXL=$(grep -F ' && { python3 -I -c "$RX" scan "${PV[@]}" "$TP/c" || {' <<< "$PSH0")$'\n'; VWL=$(grep -F ' && { cat "$TP/view" || {' <<< "$PSH0")$'\n'
++    mut p09 PSH0 "$OUL" '' ' && git --no-pager -C "$W" log' "$OUL"' && git --no-pager -C "$W" log'  # 보낼 곳을 push 바로 앞 줄이 아니라 그 앞에서
++    mut p09 PSH0 "$RXL" '' "$VWL" "$VWL$RXL"                                                        # 글자 그대로 검사 앞에 기록을 보임
++    mut x05 PSH0 ' or v4_in(t)' ''
++    mut x05 FET0 '.exploded for a in mine}' ' for a in mine}'
++    mut x05 PSH0 '"${USER:-} $AC"' '"$AC"'
++    mut x05 PSH0 '(\.git)?/?$' '(\.git)?'
++    mut x05 PSH0 'length(s) != 40' 'length(s) < 40'
++    # P3 (NaN · Infinity) · 판정: origin 끝도 (P1-3) · 해시 없는 줄 (P2-2)
++    mut x04 FET ', parse_constant=nan' ''
++    mut j45 JUD 'git cat-file blob "$OT:$CARD" > "$JT/card_ot.json" && python3 -I -c "$CR" "$JT/card_ot.json" "gbthv1_$ID" "$SHA" ||' 'true ||'
++    mut j45 JUD 'cat-file blob "$OT:$CARD"' 'cat-file blob "HEAD:$CARD"'
++    mut j45b JUD '{ OD=$(git rev-parse -q --verify "$OT:$D") && [ "$OD" = "$(git rev-parse -q --verify "$CC:$D")" ] || {' '{ true || {'
++    mut j45e JUD '{ OD=$(git rev-parse -q --verify "$OT:$D") && [ "$OD" =' '{ OD=$(git rev-parse -q --verify "$OT:$D"); [ -z "$OD" ] || [ "$OD" ='   # origin 끝에 폴더가 없으면 통과
++    mut j45c JUD 'sha256sum --strict -c' 'sha256sum -c'
++    mut j45d JUD '{ OD=$(git rev-parse -q --verify "$OT:$D") &&' '{ [ "$OT" = "$(git rev-parse HEAD)" ] && OD=$(git rev-parse -q --verify "$OT:$D") &&'   # 상관없는 커밋에도 멈춤
+     red=0; tot=0; declare -A MB0=()
+     for i in "${!MT[@]}"; do
+       tgt=${MT[$i]}; var=${MV[$i]}; old=${MO[$i]}; new=${MN[$i]}
+@@ -2855,7 +3045,8 @@ chk "구조: 둘째 줄 — 제출 'GPU run (CPU 계산 아님)' · 회수 '검
+ chk "구조: 받는 가지 — 제출 (§2 · 얼림) = $SBR · 회수 · push · 판정 = $BR (GV)" eval 'grep -q "^B=$SBR;" <<< "$SUB0" && grep -q "^B=$BR;" <<< "$FET0" && grep -q "^B=$BR;" <<< "$PSH0" && grep -q "^B=$BR;" <<< "$JUD0" && ! grep -qF "$SBR" <<< "$FET0$PSH0$JUD0"'
+ chk "구조: 핀 = 생성기가 지금 저장소에서 낸 값 (theta_v1_kgy_pins.py --check 0 — 손으로 쓴 핀 없음)" eval '"$PY3" -I "$REPO/$GEN" --check > /dev/null'
+ chk "구조: push 는 push 블록 (§4-1) 마지막 줄에만 (인증 줄 뒤 다른 줄 없음 · 정리는 같은 줄 && · 괄호 안 · 대조한 SHA \$N · 태그 안 보냄 --no-follow-tags · GN P2-1 · 받은 끝 \$U 일 때만 --force-with-lease · GV) · 제출 · 회수 · 판정 블록엔 push 없음 (GU)" eval '[ "$(grep -cF "git -C \"\$W\" push" <<< "$PSH0")" = 1 ] &&
+-  tail -1 <<< "$PSH0" | grep -qF " && git -C \"\$W\" push --no-follow-tags --force-with-lease=\"refs/heads/\$B:\$U\" origin \"\$N:refs/heads/\$B\" && git -C \"\$W\" update-ref -d \"\$LR\" \"\$R\" && echo \"✅ 올렸다 — " &&
++  tail -1 <<< "$PSH0" | grep -qF " && git -C \"\$W\" push --no-follow-tags --force-with-lease=\"refs/heads/\$B:\$U\" origin \"\$N:refs/heads/\$B\" && { RB=\$(rb \"\$W\"); if [ \"\$RB\" != \"\$N\" ]; then echo \"⚠ push 는 받아들여졌다 " &&
++  tail -1 <<< "$PSH0" | grep -qF "; elif git -C \"\$W\" update-ref -d \"\$LR\" \"\$R\" 2>/dev/null; then echo \"✅ 올렸다 — " && tail -1 <<< "$PSH0" | grep -qF "; else echo \"✅ 올렸다 — " &&
+   tail -1 <<< "$PSH0" | grep -qE "\) \|\| \{ echo \"⛔ 멈췄다 [^\"]*\"; false; \}\$" && ! grep -qE "git[^|;&]* push" <<< "$SUB0$FET0$JUD0"'
+ chk "구조: Slurm 명령 (sbatch · squeue · sacct · scancel) · --loop 없음 · CPU run 없음 (pw.x · mpirun)" eval '! grep -qE "(^|[^a-z])(sbatch|squeue|sacct|scancel|pw\.x|mpirun)([^a-z]|$)" <<< "$SUB0$FET0$PSH0$JUD0" && ! grep -q -- "--loop" <<< "$SUB0$FET0$PSH0$JUD0"'
+ chk "구조: tmux 는 이름 정확히 (has-session -t =gbthv1 만) · 새 세션 -s gbthv1 · 명령에 HOME · PATH" eval '[ "$(grep -o "has-session -t [^ ]*" <<< "$SUB0$FET0" | sort -u)" = "has-session -t =gbthv1" ] &&
+-- 
+2.43.0
+
