@@ -1,0 +1,28 @@
+python 3.13.17 synthetic-only main(argv), 12c s101 digest substituted for synthetic input
+12c both complete source digests agree
+same registration and tool for all successful trials
+flat 0 ANSWER THROUGHOUT tags=KNIFE_EDGE first d 1/20 14c row2 5800
+start1 0 ANSWER THROUGHOUT tags=none first d 13/250 14c row2 5820
+start2 0 ANSWER UNDECIDED tags=none first d 91/10000 14c row2 5391
+replacement with matching list 0 ANSWER MOVES tags=none first d 0 14c row2 5300
+reg 2 TECH_ERROR REGISTRATION_SHA256 no result
+exists 2 TECH_ERROR OUT_FOLDER no result
+seed 2 TECH_ERROR ARM_IDENTITY no result
+steps 2 TECH_ERROR ROW_STEPS no result
+hold 2 TECH_ERROR HOLD_STEPS no result
+end 2 TECH_ERROR END_VALUE no result
+last 2 TECH_ERROR END_VALUE no result
+duplicate 2 TECH_ERROR RECEIPT_JSON no result
+duplicate_index 2 TECH_ERROR RETURN_LIST no result
+bad_sha 2 TECH_ERROR RECEIPT_SHA256 no result
+NaN 2 TECH_ERROR RECEIPT_JSON no result
+num:0.57999 2 TECH_ERROR ROW_VALUE no result
+num:1e400 2 TECH_ERROR ROW_VALUE no result
+num:0.57999999999999999 0 ANSWER THROUGHOUT tags=KNIFE_EDGE first d 1/20 14c row2 5800
+num:1e-400 0 ANSWER MOVES tags=none first d -53/100 14c row2 0
+end_eps 0 ANSWER THROUGHOUT tags=KNIFE_EDGE first d 1/20 14c row2 5800
+seed_eps 0 ANSWER THROUGHOUT tags=KNIFE_EDGE first d 1/20 14c row2 5800
+step_eps 0 ANSWER THROUGHOUT tags=KNIFE_EDGE first d 1/20 14c row2 5800
+Inf_unused 0 ANSWER THROUGHOUT tags=KNIFE_EDGE first d 1/20 14c row2 5800
+alias 0 ANSWER THROUGHOUT tags=KNIFE_EDGE first d 1/20 14c row2 5800
+io raised FileExistsError stdout empty True stderr empty before handler True

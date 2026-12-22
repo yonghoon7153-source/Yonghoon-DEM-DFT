@@ -1,0 +1,32 @@
+python 3.13.17 synthetic only. Unit for d: 1/10000
+12c (140, 2100, 4200, 6300, 6930) 14c (120, 1800, 3600, 5400, 6930) bounds 2079 6930 knots+end [2100, 3600, 4200, 5400, 6300, 6930]
+control 12c [5300, 5300, 5300, 5300, 5300] 14c [5820, 5820, 5820, 5820, 5881]
+ left 520 six 520,520,520,520,9450/17,581 tool THROUGHOUT [] incl.left THROUGHOUT six.range 61 minabs6 520
+left1 12c [8100, 5300, 5300, 5300, 5300] 14c [5820, 5820, 5820, 5820, 5881]
+ left 490 six 520,520,520,520,9450/17,581 tool THROUGHOUT [] incl.left UNDECIDED six.range 61 minabs6 520
+left2 12c [8100, 5300, 5300, 5300, 5300] 14c [5391, 5391, 5391, 5391, 5881]
+ left 61 six 91,91,91,91,6447/17,581 tool UNDECIDED [] incl.left MOVES six.range 490 minabs6 91
+gate5800 12c [5300, 5300, 5300, 5300, 5300] 14c [5800, 5800, 5800, 5800, 5881]
+ left 500 six 500,500,500,500,9310/17,581 tool THROUGHOUT ['KNIFE_EDGE'] incl.left THROUGHOUT six.range 81 minabs6 500
+gate5799 12c [5300, 5300, 5300, 5300, 5300] 14c [5799, 5799, 5799, 5799, 5881]
+ left 499 six 499,499,499,499,9303/17,581 tool UNDECIDED ['KNIFE_EDGE'] incl.left UNDECIDED six.range 82 minabs6 499
+gate5381 12c [5300, 5300, 5300, 5300, 5300] 14c [5381, 5381, 5381, 5381, 5881]
+ left 81 six 81,81,81,81,6377/17,581 tool MOVES ['KNIFE_EDGE'] incl.left MOVES six.range 500 minabs6 81
+gate5382 12c [5300, 5300, 5300, 5300, 5300] 14c [5382, 5382, 5382, 5382, 5881]
+ left 82 six 82,82,82,82,6384/17,581 tool UNDECIDED ['KNIFE_EDGE'] incl.left UNDECIDED six.range 499 minabs6 82
+gate5801 12c [5300, 5300, 5300, 5300, 5300] 14c [5801, 5801, 5801, 5801, 5881]
+ left 501 six 501,501,501,501,9317/17,581 tool THROUGHOUT ['KNIFE_EDGE'] incl.left THROUGHOUT six.range 80 minabs6 501
+interior.max 12c [5300, 5300, 5300, 5300, 5300] 14c [5600, 5600, 6200, 5600, 5881]
+ left 393 six 400,900,700,300,7910/17,581 tool MOVES [] incl.left MOVES six.range 600 minabs6 300
+signed.mov 12c [5300, 5300, 5300, 5300, 5300] 14c [3000, 3000, 3100, 3200, 5881]
+ left -4569/2 six -6850/3,-2200,-6500/3,-2100,-8890/17,581 tool MOVES [] incl.left MOVES six.range 8593/3 minabs6 8890/17
+both 12c [5300, 5300, 5300, 5300, 5300] 14c [6900, 6900, 6900, 6900, 5881]
+ left 1600 six 1600,1600,1600,1600,17010/17,581 tool THROUGHOUT ['MOVES_ABOVE_GATE'] incl.left THROUGHOUT six.range 1019 minabs6 581
+control.flag 12c [5300, 5300, 5300, 5300, 5300] 14c [5881, 5881, 5881, 5881, 5881]
+ left 581 six 581,581,581,581,581,581 tool THROUGHOUT ['CONTROL_OVER_GATE'] incl.left THROUGHOUT six.range 0 minabs6 581
+shared 12c [5500, 5500, 5500, 5757, 5300] 14c [5781, 5781, 5781, 5781, 5881]
+ left 281 six 281,281,281,939/7,1408/17,581 tool UNDECIDED ['KNIFE_EDGE'] incl.left UNDECIDED six.range 8469/17 minabs6 1408/17
+shared: exact max feasible spread, where 8493/17 6 5 min cannot exceed 1425/17
+shared vertices {'UNDECIDED': 1024}
+6-value order 161051 {'MOVES': 157145, 'UNDECIDED': 2882, 'THROUGHOUT': 1024}
+synthetic rows only: six vs closed interval 3000 {'MOVES->MOVES': 2121, 'UNDECIDED->UNDECIDED': 684, 'THROUGHOUT->THROUGHOUT': 191, 'UNDECIDED->MOVES': 3, 'THROUGHOUT->UNDECIDED': 1}
