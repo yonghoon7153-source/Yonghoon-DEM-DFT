@@ -824,3 +824,7 @@ zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2	z
 karanth2025_pil_li_pil_ion_conductive_polymer_coated_nmc82_sulfide_assb	pc2_polymer_coating
 # ── 2026-12-22 듀엣 세션 · N-212 · inbox 파일 "PT1_dry_processing_main.pdf" (원 이름 "1. Scalable dry processing of solid-state battery cathode composites via high-intensity mixing and assisted fluidized beds.pdf" · 12 쪽) + "PT1_dry_processing_SI.pdf" (4 쪽)
 hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_cathode	pt1_dry_processing
+# ── 2026-12-22 듀엣 세션 · N-215 · inbox 파일 "SE2_ht_ml_phonon_main.pdf" (원 이름 "2. High-Throughput Discovery of Lithium-Ion-Conducting Solid Electrolytes through Machine Learning-Accelerated Structure Prediction and Phonon Screening.pdf" · 9 쪽) + "SE2_ht_ml_phonon_SI.pdf" (원 이름 "2. Sup …" · 3 쪽) · 크롭 = 도구 8 (본문 p.8 안내문 오탐 1 장 버림) + 초록 그림 1 · 식 3 · 문단 18 손 크롭 — --inbox --run 으로 다시 뽑지 말 것
+peng2026_ht_ml_magus_phonon_screening_li2y8br9_li_conductor	se2_ht_ml_phonon
+# ── 2026-12-22 듀엣 세션 · N-214 · inbox 파일 "SE1_litaocl4_main.pdf" (원 이름 "1. Competing-Phase Compatibility Governs Metastability and Ion Transport in LiTaOCl4-Type Solid Electrolytes.pdf" · 8 쪽) + "SE1_litaocl4_SI.pdf" (원 이름 "1. Sup …" · 37 쪽) · 크롭 = 도구 9 (SI 4 장 다시 자름) + 손 크롭 57 — --inbox --run 으로 다시 뽑지 말 것
+wei2026_litaocl4_competing_phase_compatibility_w_substitution_metastability	se1_litaocl4

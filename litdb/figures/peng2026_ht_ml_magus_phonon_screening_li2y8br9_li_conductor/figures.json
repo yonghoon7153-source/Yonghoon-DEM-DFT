@@ -1,0 +1,782 @@
+{
+ "slug": "peng2026_ht_ml_magus_phonon_screening_li2y8br9_li_conductor",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-22",
+ "sources": [
+  "SE2_ht_ml_phonon_main.pdf",
+  "SE2_ht_ml_phonon_SI.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Machine learning-accelerated high-throughput workflow for discovering lithium-ion-conducting solid electrolytes deployed in this study.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    549.4,
+    326.8
+   ],
+   "w": 2101,
+   "h": 1136,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "blank": 0.321,
+   "caption_fix": "2026-12-22 litdb-curator (듀엣): 도구 캡션 뒤에 붙은 본문 문단을 떼고 원문 캡션만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Elemental design space for Li-ion solid-electrolyte discovery explored in this study.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.7,
+    54.4,
+    528.2,
+    297.1
+   ],
+   "w": 1874,
+   "h": 1012,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "blank": 0.484,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Chemical and structural diversity of the generated lithium-containing materials. (a) Distribution of the 9,511 generated structures among ternary and quaternary systems. (b) Crystal-system distribution determined from the assigned space groups of all generated structures. (c) Distribution of the number of atoms in the generated unit cells. (d) Formation energy distributions of machine learning-relaxed candidate structures.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.4,
+    54.4,
+    539.5,
+    454.5
+   ],
+   "w": 1968,
+   "h": 1668,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "blank": 0.775,
+   "caption_fix": "2026-12-22 litdb-curator (듀엣): 도구 캡션 뒤에 붙은 본문 문단을 떼고 원문 캡션만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. SevenNet MLP-predicted atomic forces comparison with DFT forces for (a) Li2Y8Br9, (b) Li7Cl15Ti4, and (c) Li10Cu21Br. For each structure, 200 snapshots were randomly sampled from the AIMD trajectory, and the x, y, and z force components of every atom were compared, giving 91,200, 124,800, and 74,400 data points, respectively. The dashed line indicates perfect agreement.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    237.6
+   ],
+   "w": 2151,
+   "h": 764,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "blank": 0.872,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인",
+   "recrop": "2026-12-22 litdb-curator (듀엣): 아래로 3 pt 늘려 다시 자름 — (c) 의 축 이름 밑동이 잘린 것은 원 PDF 에 박힌 그림 자체가 그렇다 (캡션 바로 위까지 넣어도 같음)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) Total and Cartesian-resolved Li MSD, together with the MSD of the framework (Y and Br) atoms, from a representative 1,500 ps MLP-MD simulation of Li2Y8Br9 at 800 K. (b) Li MSD from three independent MLP-MD simulations (red line: mean; shaded band: ±standard deviation) and from AIMD (blue line) over the first 140 ps, both initiated from the DFT-optimized structure of Li2Y8Br9 at 800 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    59.3,
+    273.5,
+    547.6,
+    468.1
+   ],
+   "w": 2036,
+   "h": 812,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "blank": 0.823,
+   "caption_fix": "2026-12-22 litdb-curator (듀엣): 도구 캡션 뒤에 붙은 본문 문단을 떼고 원문 캡션만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Lithium-ion transport behavior in the representative dynamically stable Li2Y8Br9 candidate. (a) Representative lithium diffusion channel rendering (red region). (b) CI-NEB energy profiles for Pathway 1 and Pathway 2, relative to the initial state.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.3,
+    54.4,
+    548.6,
+    211.1
+   ],
+   "w": 2044,
+   "h": 654,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "blank": 0.682,
+   "caption_fix": "2026-12-22 litdb-curator (듀엣): 도구 캡션 뒤에 붙은 본문 문단을 떼고 원문 캡션만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Ternary and quaternary element combinations randomly selected from the element pool and used as input for variable-composition MAGUS structure searches (200 structures per combination).",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    67.5,
+    548.0,
+    537.7
+   ],
+   "w": 2005,
+   "h": 1960,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_SI.pdf",
+   "blank": 0.905,
+   "relabel": "2026-12-22 litdb-curator (듀엣): 본문 p.8 의 SI 안내문을 표로 잘못 잡은 도구 크롭 (쪽 전체) 을 버리고 SI p.2 의 진짜 Table S1 을 본 키로",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 3,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Crystal structure of Li2Y8Br9. Space group Pmc2₁ (No. 26), orthorhombic, a = 7.5583 Å, b = 6.4912 Å, c = 20.5786 Å, V = 1009.64 Å³, Z = 2.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    67.7,
+    542.9,
+    367.2
+   ],
+   "w": 1984,
+   "h": 1248,
+   "dpi": 300,
+   "src": "SE2_ht_ml_phonon_SI.pdf",
+   "blank": 0.896,
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 하나씩 열어 패널 · 축 · 잘림 · 이웃 글을 확인"
+  },
+  {
+   "key": "fTOC",
+   "kind": "figure",
+   "label": "TOC",
+   "page": 1,
+   "file": "fig_TOC.png",
+   "caption": "Abstract graphic (no caption in the paper): screening funnel 10,000 → 9,511 → 1,080 → 21 → 3, AIMD validation, and a projected Li2Y8Br9 cell with the Li layers.",
+   "rotated_deg": 0,
+   "bbox": [
+    317,
+    255,
+    557,
+    375.5
+   ],
+   "w": 1366,
+   "h": 709,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 초록 그림 (캡션 없음) 손 크롭 · 400 dpi",
+   "viewed": true,
+   "viewed_how": "2026-12-22 PNG 를 열어 확인"
+  },
+  {
+   "key": "eq_1_formation_energy",
+   "kind": "equation",
+   "label": "1_formation_energy",
+   "page": 2,
+   "file": "eq_1_formation_energy.png",
+   "caption": "Eq. (1) 원자당 형성 에너지 E_f = (E_tot − Σ n_i E_i^ref) / Σ n_i (E_tot = SevenNet 총에너지)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    473.5,
+    558,
+    511
+   ],
+   "w": 1323,
+   "h": 223,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip · 400 dpi · 흰 여백 30 px) · 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "eq_2_msd",
+   "kind": "equation",
+   "label": "2_msd",
+   "page": 3,
+   "file": "eq_2_msd.png",
+   "caption": "Eq. (2) 추적자 MSD(t) = (1/N) Σ |r_i(t) − r_i(0)|² (시간 원점 하나 · 인쇄본에는 절댓값 막대 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    458,
+    558,
+    499
+   ],
+   "w": 1323,
+   "h": 219,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip · 400 dpi · 흰 여백 30 px) · 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "eq_3_einstein_d",
+   "kind": "equation",
+   "label": "3_einstein_d",
+   "page": 3,
+   "file": "eq_3_einstein_d.png",
+   "caption": "Eq. (3) D = (1/2n) dMSD/dt (본문 p.4: n = 3)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    724,
+    558,
+    758.5
+   ],
+   "w": 1323,
+   "h": 185,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 수동 크롭 (PyMuPDF clip · 400 dpi · 흰 여백 30 px) · 식 번호 포함",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp1_abstract",
+   "kind": "text",
+   "label": "p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.1",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    256.6,
+    558,
+    465.6
+   ],
+   "w": 2861,
+   "h": 1214,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "초록 — 10,000 → 1,080 → 21 → 3 · D 0.041 ± 0.015 (MLP-MD) · 0.088 Å²/ps (AIMD) · E_hull 46.6 meV/atom · 장벽 0.35–0.42 eV (온도 800 K 는 초록에 없음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp2_composition_generation",
+   "kind": "text",
+   "label": "p2_composition_generation",
+   "page": 2,
+   "file": "txt_p2_composition_generation.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.2",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49.5,
+     536.0,
+     294,
+     755.8
+    ],
+    [
+     313,
+     60.0,
+     558,
+     81.8
+    ]
+   ],
+   "w": 1397,
+   "h": 1403,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "원소 21 개 · 3 원 25 + 4 원 25 무작위 · 조합마다 200 구조 · 원자 9–100 · 산화수 · 전하 균형 제약 없음",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp2_occupancy_disorder",
+   "kind": "text",
+   "label": "p2_occupancy_disorder",
+   "page": 2,
+   "file": "txt_p2_occupancy_disorder.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.2",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    82.0,
+    558,
+    224.8
+   ],
+   "w": 1398,
+   "h": 845,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "자리마다 원소 하나 — 부분점유 · 혼합 점유 무질서는 체계적으로 다루지 않음",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp2_sevennet_relaxation",
+   "kind": "text",
+   "label": "p2_sevennet_relaxation",
+   "page": 2,
+   "file": "txt_p2_sevennet_relaxation.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.2",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    252.4,
+    558,
+    552.4
+   ],
+   "w": 1401,
+   "h": 1720,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "SevenNet MF-OMPA · ASE · 힘 문턱 · 셀 자유도 · 단계 수는 안 적힘",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp2_energetic_screening",
+   "kind": "text",
+   "label": "p2_energetic_screening",
+   "page": 2,
+   "file": "txt_p2_energetic_screening.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.2",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    552.6,
+    558,
+    684.4
+   ],
+   "w": 1396,
+   "h": 784,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "에너지 거르기 (문턱 안 적힘) + 중복 제거 (조성식 · 공간군 · 원시셀 원자 수) · 10,000 → 9,511 → 1,080",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp3_phonon_method",
+   "kind": "text",
+   "label": "p3_phonon_method",
+   "page": 2,
+   "file": "txt_p3_phonon_method.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.2/3",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     712.0,
+     558,
+     755.8
+    ],
+    [
+     49.5,
+     351.4,
+     294,
+     604.8
+    ]
+   ],
+   "w": 1398,
+   "h": 1712,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "포논 — 변위 초격자 ≈200 개 · SevenNet 힘 · OLS · Phonopy · −0.1 THz 아래 모드가 있으면 버림",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp3_mlp_md_protocol",
+   "kind": "text",
+   "label": "p3_mlp_md_protocol",
+   "page": 3,
+   "file": "txt_p3_mlp_md_protocol.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.3",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49.5,
+     634.7,
+     294,
+     755.8
+    ],
+    [
+     313,
+     351.4,
+     558,
+     571.6
+    ]
+   ],
+   "w": 1397,
+   "h": 1957,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "MLP-MD — NVT 800 K · Langevin · 1.5 fs · 10,000 + 40,000 걸음 → 20,000 + 최대 1,000,000 걸음 · AIMD 와 같은 초격자 크기 · Eq. (2) 는 추적자 MSD",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp3_candidate_criteria",
+   "kind": "text",
+   "label": "p3_candidate_criteria",
+   "page": 3,
+   "file": "txt_p3_candidate_criteria.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.3/4",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     572.0,
+     558,
+     719.6
+    ],
+    [
+     313,
+     724,
+     558,
+     758.5
+    ],
+    [
+     49.5,
+     321.6,
+     294,
+     398.4
+    ]
+   ],
+   "w": 1399,
+   "h": 1508,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "후보 판정 두 기준 (Li MSD 계속 증가 · 골격 변위 무시할 만함) · Eq. (3) n = 3 · 맞춤 구간 안 적힘",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp4_aimd_validation",
+   "kind": "text",
+   "label": "p4_aimd_validation",
+   "page": 4,
+   "file": "txt_p4_aimd_validation.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    417.8,
+    294,
+    593.6
+   ],
+   "w": 1396,
+   "h": 1030,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "AIMD — NVT 800 K · Nosé–Hoover · Γ · 520 eV · 1e-6 eV · 50–140 ps · 1.5 fs · 힘 비교 스냅숏 200 (범함수 · 코드는 이 문단에 없음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp4_neb_method",
+   "kind": "text",
+   "label": "p4_neb_method",
+   "page": 4,
+   "file": "txt_p4_neb_method.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.4",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    613.0,
+    294,
+    755.8
+   ],
+   "w": 1397,
+   "h": 847,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "CI-NEB — VASP · PBE · 520 eV · 2×2×1 · Li 하나 뺀 중성 셀 · Γ · 0.02 / 0.03 eV/Å",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp5_formation_energy",
+   "kind": "text",
+   "label": "p5_formation_energy",
+   "page": 5,
+   "file": "txt_p5_formation_energy.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.5",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    553.9,
+    558,
+    699.7
+   ],
+   "w": 1398,
+   "h": 863,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "형성 에너지 중앙값 −3.25 → −3.08 eV/atom · 음의 형성 에너지는 경쟁상에 대한 안정을 뜻하지 않는다는 저자 문장",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp6_dynamic_stability_21",
+   "kind": "text",
+   "label": "p6_dynamic_stability_21",
+   "page": 6,
+   "file": "txt_p6_dynamic_stability_21.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.6",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49.5,
+     688.6,
+     294,
+     755.8
+    ],
+    [
+     313,
+     512.6,
+     558,
+     634.1
+    ]
+   ],
+   "w": 1399,
+   "h": 1095,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "1,080 → 21 → 3 · 21 종 조성은 MP · OQMD 에 없음",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp6_aimd_only_li2y8br9",
+   "kind": "text",
+   "label": "p6_aimd_only_li2y8br9",
+   "page": 6,
+   "file": "txt_p6_aimd_only_li2y8br9.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.6",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    634.3,
+    558,
+    755.8
+   ],
+   "w": 1396,
+   "h": 728,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 같은 줄에 있는 다른 문장은 흰색으로 가림 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "세 후보 가운데 Li2Y8Br9 만 AIMD 에서 확산 (본문은 Li2Y9Br9 로 오기) · 힘 RMSE 0.116 · 0.161 · 0.096 eV/Å",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp6_p7_diffusion_coefficient",
+   "kind": "text",
+   "label": "p6_p7_diffusion_coefficient",
+   "page": 6,
+   "file": "txt_p6_p7_diffusion_coefficient.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.6/7",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     745.0,
+     558,
+     755.8
+    ],
+    [
+     49.5,
+     245.7,
+     294,
+     379.5
+    ]
+   ],
+   "w": 1397,
+   "h": 863,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 같은 줄에 있는 다른 문장은 흰색으로 가림 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "독립 MLP-MD 셋 · 최대 1,500 ps · 0.041 ± 0.015 대 0.088 Å²/ps · 2 배 안 일치라고 적음",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp7_ehull_structure",
+   "kind": "text",
+   "label": "p7_ehull_structure",
+   "page": 7,
+   "file": "txt_p7_ehull_structure.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.7",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    379.9,
+    294,
+    491.4
+   ],
+   "w": 1401,
+   "h": 672,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "E_hull 46.6 meV/atom 을 'thermodynamic stability' · 'low degree of metastability' 로 적음 · 엔트리 출처 · 범함수 안 적힘",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp7_2d_diffusion",
+   "kind": "text",
+   "label": "p7_2d_diffusion",
+   "page": 7,
+   "file": "txt_p7_2d_diffusion.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.7",
+   "rotated_deg": 0,
+   "bbox": [
+    49.5,
+    521.3,
+    294,
+    733.5
+   ],
+   "w": 1395,
+   "h": 1232,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "방향별 MSD · 2D 경로 해석",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp7_neb_interstitial",
+   "kind": "text",
+   "label": "p7_neb_interstitial",
+   "page": 7,
+   "file": "txt_p7_neb_interstitial.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.7",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49.5,
+     733.8,
+     294,
+     755.8
+    ],
+    [
+     313,
+     245.7,
+     558,
+     520.5
+    ]
+   ],
+   "w": 1401,
+   "h": 1711,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "격자 사이 자리가 처음보다 0.18–0.27 eV 낮음 · 들어갈 때 0.06–0.15 · 나올 때 0.42 / 0.35 eV · 결함 없는 구조에서도 에너지가 내려감",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  },
+  {
+   "key": "xp7_p8_conclusion",
+   "kind": "text",
+   "label": "p7_p8_conclusion",
+   "page": 7,
+   "file": "txt_p7_p8_conclusion.png",
+   "caption": "Evidence paragraph quoted by the card — main PDF p.7/8",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     667.9,
+     558,
+     755.8
+    ],
+    [
+     49.5,
+     60.0,
+     294,
+     224.8
+    ]
+   ],
+   "w": 1397,
+   "h": 1463,
+   "dpi": 400,
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "manual_crop": "2026-12-22 litdb-curator (듀엣): 근거 문단 크롭 — 단 폭 · 줄 사이에서 자름 · 단/쪽이 나뉜 문단을 위아래로 이어 붙임 · 흰 여백 30 px · 400 dpi",
+   "mpm_note_ko": "결론 — 확산 · 2D · 장벽 요약 · 무작위 원소 조합을 생성 모형으로 바꾸는 후속 과제 (상온 전도도 · 전자 구조 말 없음)",
+   "viewed": true,
+   "viewed_how": "2026-12-22 확인판 (너비 ≈900 px 로 모아 붙임) 에서 첫 줄 · 끝 줄 · 이웃 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "SE2_ht_ml_phonon_main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "SE2_ht_ml_phonon_SI.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  }
+ ]
+}

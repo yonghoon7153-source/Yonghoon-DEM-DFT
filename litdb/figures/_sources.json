@@ -4191,6 +4191,14 @@
    "8. Sup) Rational Electrolyte Solvent Screening for Practical Lithium–Sulfur Batteries.pdf"
   ]
  },
+ "peng2026_ht_ml_magus_phonon_screening_li2y8br9_li_conductor": {
+  "figures": 30,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "SE2_ht_ml_phonon_main.pdf",
+   "SE2_ht_ml_phonon_SI.pdf"
+  ]
+ },
  "perera2024_fracture_toughening_solid_electrolytes_thesis": {
   "figures": 75,
   "generated": "2026-12-07",
@@ -5552,6 +5560,14 @@
   "pdfs": [
    "542ff474-Data-Driven_Atomic_Interplay_Modulation_Enables_Dual-Functional_High-Entropy_Alloy_Mediator_for_Li_S_Batteries.pdf",
    "dbaf65dc-Sup_Data-Driven_Atomic_Interplay_Modulation_Enables_Dual-Functional_High-Entropy_Alloy_Mediator_for_Li_S_Batteries.pdf"
+  ]
+ },
+ "wei2026_litaocl4_competing_phase_compatibility_w_substitution_metastability": {
+  "figures": 66,
+  "generated": "2026-12-22",
+  "pdfs": [
+   "SE1_litaocl4_main.pdf",
+   "SE1_litaocl4_SI.pdf"
   ]
  },
  "wensrich2012_rolling_friction_shape_contact_eccentricity_dem": {
