@@ -2464,14 +2464,21 @@ def test_ui_r2_css_and_template_accessibility_contracts():
     assert m_lb_img and "max-height" not in m_lb_img.group(1)
 
 
-def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
-    """UI Round 2~3: 리스너 5종·검색 579/579·역 183/183·단지 212/212·P1-09·P2-09·P2-14·P2-15·N-01~N-04 Node 실측 회귀."""
+def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
+    """UI Round 2~10: 리스너·검색 579/579·역 183/183·단지 212/212·툴팁 반대방향/60초 통로·드로어 비동기 6종 포커스·실렌더 라이트박스·단독 mapCleanup Node 실측 회귀."""
     node = shutil.which("node")
     if not node:
         pytest.skip("node runtime unavailable")
 
     active_dir = RC.active_release_dir()
     assert active_dir is not None, "active RE release directory must exist"
+
+    client = web_app.app.test_client()
+    r_c21 = client.get("/re/comic/2026-12-21/")
+    assert r_c21.status_code == 200
+    c21_html = r_c21.get_data(as_text=True)
+    c21_html_path = tmp_path / "re_comic_2026_12_21.html"
+    c21_html_path.write_text(c21_html, encoding="utf-8")
 
     js_probe = r"""
     const fs = require("fs");
@@ -3094,8 +3101,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         aeAfterSg1.getAttribute("aria-hidden") === null
       );
 
-      // P1-01 + P2 (Round 7+8+9 WCAG 1.4.13 변이 검출): 속도 무관 안전 통로(451ms/px·600ms/px·1000ms/px) + 스테이지 이탈 숨김 + 통로 밖 연속 이동 전환 + 단독 mapCleanup() 전수 리스너 해제!
-      let tipCorridorSlowDiag = false, tipCorridorMultiRegion = false, tipOutsideSwitched = false, tipWhitespacePreserved = false, tipWhitespaceUltraSlow = false, tipDiagUltraSlow = false, tipStageLeaveHid = false, tipAwayContinuousSwitched = false, mapCleanupClearedTip = false, mapCleanupAllListenersZero = false;
+      // P1-01 + P2 (Round 7~10 WCAG 1.4.13 변이 검출): 속도 무관 안전 통로(451~60000ms) + 반대방향 9px 180ms 전환(정지·연속·큰툴팁) + 강남 포커스 중 서초 경유 복원 + 단독 mapCleanup(stage keydown·wheelHint 포함)!
+      let tipCorridorSlowDiag = false, tipCorridorMultiRegion = false, tipOutsideSwitched = false, tipWhitespacePreserved = false, tipWhitespaceUltraSlow = false, tipDiagUltraSlow = false, tipStageLeaveHid = false, tipAwayStopSwitched = false, tipAwayContinuousSwitched = false, tipFocusSeochoRestored = false, mapCleanupClearedTip = false, mapCleanupAllListenersZero = false;
       {
         let nowMs = 1000, nextTid = 1;
         const tq = new Map();
@@ -3139,8 +3146,8 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
           return o;
         };
         const cRoot=cMk("html"), cBody=cMk("body"); cBody.setAttribute("data-static-build","1"); cRoot.appendChild(cBody);
-        const cStage=cMk("div","re-map-stage"), cSvg=cMk("svg","re-map-svg"), cTip=cMk("div","re-map-tooltip");
-        cSvg.setAttribute("viewBox","0 0 1000 740"); cTip.hidden=true; cStage.appendChild(cSvg); cStage.appendChild(cTip); cBody.appendChild(cStage);
+        const cStage=cMk("div","re-map-stage"), cSvg=cMk("svg","re-map-svg"), cTip=cMk("div","re-map-tooltip"), cWh=cMk("div","re-map-wheel-hint");
+        cSvg.setAttribute("viewBox","0 0 1000 740"); cTip.hidden=true; cWh.hidden=true; cStage.appendChild(cSvg); cStage.appendChild(cTip); cStage.appendChild(cWh); cBody.appendChild(cStage);
         const cDoc={ readyState:"complete", documentElement:cRoot, body:cBody, activeElement:cBody, getElementById:id=>cRoot.querySelector("#"+id), querySelectorAll:s=>cRoot.querySelectorAll(s), querySelector:s=>cRoot.querySelector(s), createElement:t=>cMk(t), createElementNS:(ns,t)=>cMk(t), addEventListener:(t,f)=>{if(!cDocL.has(t))cDocL.set(t,new Set());cDocL.get(t).add(f);}, removeEventListener:(t,f)=>{cDocL.get(t)?.delete(f);} };
         cDocRef = cDoc;
         let cRoDisconnected = false;
@@ -3183,13 +3190,13 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         advanceMs(600);
         tipCorridorMultiRegion = !cTip.hidden && cTip.innerHTML.includes("용산구") && !cTip.innerHTML.includes("영등포구");
         cTip.dispatch("mouseleave"); advanceMs(220);
-        // Path C: Out-of-corridor dwell switches cleanly to neighbor
+        // Path C: Out-of-corridor dwell switches cleanly to neighbor within 180ms
         ysC.dispatch("mouseenter", { clientX: 158, clientY: 208 });
         ysC.dispatch("mouseleave", { clientX: 158, clientY: 160 });
         djC.dispatch("mouseenter", { clientX: 158, clientY: 40 });
-        advanceMs(220);
+        advanceMs(185);
         tipOutsideSwitched = !cTip.hidden && cTip.innerHTML.includes("동작구");
-        cTip.dispatch("mouseleave"); djC.dispatch("mouseleave"); advanceMs(220);
+        cTip.dispatch("mouseleave"); djC.dispatch("mouseleave"); advanceMs(200);
         // Path D (Round 8): 김포시(4157000000) 공백 구간 통과 (48,156)->(50,171) 50ms/px — 350ms 공백 진입 후 530ms 숨김 없이 750ms 툴팁 도착 유지!
         const gpC = cSvg.querySelector('path[data-kb="4157000000"]');
         gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
@@ -3209,7 +3216,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         tipWhitespacePreserved = !cTip.hidden && cTip.innerHTML.includes("김포시");
         cTip.dispatch("mouseleave"); advanceMs(220);
 
-        // Path D-UltraSlow (Round 9 P1-01): 김포시 600ms/px & 1000ms/px(구 450ms 타이머 초과!) 공백 통과 유지!
+        // Path D-UltraSlow (Round 9+10 P1-01): 김포시 600ms/px·1000ms/px·60000ms 공백 통과 유지!
         tipWhitespaceUltraSlow = true;
         for (const msPerPx of [600, 1000]) {
           gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
@@ -3223,7 +3230,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
             advanceMs(msPerPx);
             cSvg.dispatch("mousemove", { clientX: 48 + (step * 2) / 15, clientY: 156 + step });
           }
-          advanceMs(msPerPx);
+          advanceMs(msPerPx === 1000 ? 60000 : msPerPx);
           cTip.dispatch("mouseenter");
           advanceMs(300);
           if (cTip.hidden || !cTip.innerHTML.includes("김포시")) tipWhitespaceUltraSlow = false;
@@ -3249,39 +3256,86 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         gpC.dispatch("mousemove", { clientX: 48, clientY: 156 });
         gpC.dispatch("mouseleave", { clientX: 48.9, clientY: 163 });
         cStage.dispatch("mouseleave");
-        advanceMs(220);
+        advanceMs(185);
         tipStageLeaveHid = cTip.hidden === true;
 
-        // Path F (Round 9): 툴팁 반대 방향으로 인접 지역(18px 이내) 진입 후 연속 이동 시 타이머 기아 없이 220ms 내 전환!
-        ysC.dispatch("mouseenter", { clientX: 158, clientY: 208 });
-        ysC.dispatch("mouseleave", { clientX: 158, clientY: 206 });
-        djC.dispatch("mouseenter", { clientX: 158, clientY: 200 });
-        for (let s = 1; s <= 4; s++) {
-          advanceMs(50);
-          djC.dispatch("mousemove", { clientX: 158, clientY: 200 - s * 4 });
+        // Path F1 (Round 10 P1-01): 동작구(158,213)→용산구(158,204) 9px 반대 방향 이동 후 정지(점프·단계 이동 × 기본/대형 툴팁) 185ms 내 정확 전환!
+        tipAwayStopSwitched = true;
+        const origTipRect = cTip.getBoundingClientRect;
+        for (const [tw, th] of [[235, 118], [258, 418]]) {
+          cTip.getBoundingClientRect = () => ({ left: 0, top: 0, width: tw, height: th });
+          for (const mode of ["jump", "step"]) {
+            djC.dispatch("mouseenter", { clientX: 158, clientY: 213 });
+            if (mode === "step") {
+              for (let y = 212; y >= 204; y--) { advanceMs(20); djC.dispatch("mousemove", { clientX: 158, clientY: y }); }
+            }
+            djC.dispatch("mouseleave", { clientX: 158, clientY: 204 });
+            ysC.dispatch("mouseenter", { clientX: 158, clientY: 204 });
+            advanceMs(185);
+            if (cTip.hidden || !cTip.innerHTML.includes("용산구") || cTip.innerHTML.includes("동작구")) tipAwayStopSwitched = false;
+            ysC.dispatch("mouseleave"); advanceMs(200);
+          }
         }
-        advanceMs(40);
-        tipAwayContinuousSwitched = !cTip.hidden && cTip.innerHTML.includes("동작구");
-        cTip.dispatch("mouseleave"); djC.dispatch("mouseleave"); advanceMs(220);
+        cTip.getBoundingClientRect = origTipRect;
 
-        // P2 (Round 8+9): 단독 mapCleanup() 실행 시 활성 툴팁·aria-describedby·SVG/stage/tip/doc/win 리스너·67/67 지역 경로·랜드마크 리스너 전수 제거 및 재호버/포커스 무반응 검증!
+        // Path F2 (Round 10 P1-01): 툴팁 반대 방향 진입 후 연속 이동 시 340ms 지연 없이 185ms 내 전환!
+        djC.dispatch("mouseenter", { clientX: 158, clientY: 213 });
+        for (let y = 212; y >= 204; y--) { advanceMs(20); djC.dispatch("mousemove", { clientX: 158, clientY: y }); }
+        djC.dispatch("mouseleave", { clientX: 158, clientY: 204 });
+        ysC.dispatch("mouseenter", { clientX: 158, clientY: 204 });
+        for (let s = 1; s <= 4; s++) {
+          advanceMs(40);
+          ysC.dispatch("mousemove", { clientX: 158, clientY: 204 - s });
+        }
+        advanceMs(25);
+        tipAwayContinuousSwitched = !cTip.hidden && cTip.innerHTML.includes("용산구") && !cTip.innerHTML.includes("동작구");
+        cTip.dispatch("mouseleave"); ysC.dispatch("mouseleave"); advanceMs(200);
+
+        // Path G (Round 10 P1-01): 강남구 키보드 포커스 유지 중 서초구 경유(접근 이탈·공백 이동 포함) 시 185ms 내 강남구 복구 및 서초구 aria-describedby 원복!
+        const gnC = cSvg.querySelector('path[data-kb="1168000000"]');
+        const scC = cSvg.querySelector('path[data-kb="1165000000"]');
+        tipFocusSeochoRestored = true;
+        for (const scMode of ["same", "closer", "whitespace"]) {
+          gnC.dispatch("focus");
+          scC.dispatch("mouseenter", { clientX: 90, clientY: 90 });
+          if (scMode === "closer") scC.dispatch("mouseleave", { clientX: 91, clientY: 91 });
+          else if (scMode === "whitespace") { scC.dispatch("mouseleave", { clientX: 91, clientY: 91 }); advanceMs(40); cSvg.dispatch("mousemove", { clientX: 91.5, clientY: 91.5 }); }
+          else scC.dispatch("mouseleave", { clientX: 90, clientY: 90 });
+          advanceMs(185);
+          if (cTip.hidden || !cTip.innerHTML.includes("강남구") || cTip.innerHTML.includes("서초구") || gnC.getAttribute("aria-describedby") !== "re-map-tooltip" || scC.getAttribute("aria-describedby") !== "re-reg-desc-1165000000") {
+            tipFocusSeochoRestored = false;
+          }
+          gnC.dispatch("blur"); advanceMs(200);
+        }
+
+        // P2 (Round 8+9+10): 단독 mapCleanup() 실행 시 활성 툴팁·휠 안내(60초 후 포함)·aria-describedby·SVG/stage(keydown 포함)/tip/doc/win 리스너·67/67 경로·랜드마크 전수 제거 및 조작 무반응 검증!
+        cSvg.dispatch("wheel", { ctrlKey: false, metaKey: false, deltaY: 100 });
+        const whShownBefore = !cWh.hidden && cWh.classList.contains("is-show");
+        const txPreClean = cWin.__RE_STATE.tx;
+        cStage.dispatch("keydown", { key: "ArrowRight" });
+        const stageKeyWorkedBefore = cWin.__RE_STATE.tx < txPreClean;
         gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
         const gpDescBefore = gpC.getAttribute("aria-describedby");
         const docKeyBefore = cDocL.get("keydown")?.size || 0;
         cWin.__RE_STATE.mapCleanup();
-        mapCleanupClearedTip = cTip.hidden === true && gpDescBefore === "re-map-tooltip" && gpC.getAttribute("aria-describedby") === "re-reg-desc-4157000000";
+        mapCleanupClearedTip = cTip.hidden === true && gpDescBefore === "re-map-tooltip" && gpC.getAttribute("aria-describedby") === "re-reg-desc-4157000000" && whShownBefore && cWh.hidden === true && !cWh.classList.contains("is-show");
+        const txAfterClean = cWin.__RE_STATE.tx, kAfterClean = cWin.__RE_STATE.k;
+        cStage.dispatch("keydown", { key: "ArrowRight" });
+        cStage.dispatch("keydown", { key: "+" });
+        advanceMs(60000);
+        const stageKeyDeadAfter = stageKeyWorkedBefore && cWin.__RE_STATE.tx === txAfterClean && cWin.__RE_STATE.k === kAfterClean && cWh.hidden === true && !cWh.classList.contains("is-show");
         const allPathsC = cSvg.querySelectorAll("path.re-region-path");
         const allLmsC = cSvg.querySelectorAll(".re-lm-group");
         const pathEvs = ["mouseenter", "mousemove", "mouseleave", "focus", "blur", "click", "keydown"];
         const remPathListeners = allPathsC.reduce((acc, p) => acc + pathEvs.reduce((a, ev) => a + (p.listeners.get(ev)?.size || 0), 0), 0);
         const remLmListeners = allLmsC.reduce((acc, lg) => acc + (lg.listeners.get("click")?.size || 0) + (lg.listeners.get("keydown")?.size || 0), 0);
         const docKeyAfter = cDocL.get("keydown")?.size || 0;
-        const remStageSvgListeners = (cSvg.listeners.get("mousemove")?.size || 0) + (cSvg.listeners.get("pointerdown")?.size || 0) + (cSvg.listeners.get("dblclick")?.size || 0) + (cSvg.listeners.get("wheel")?.size || 0) + (cStage.listeners.get("mousemove")?.size || 0) + (cStage.listeners.get("mouseleave")?.size || 0) + (cTip.listeners.get("mouseenter")?.size || 0) + (cTip.listeners.get("mouseleave")?.size || 0) + (cWinL.get("pointermove")?.size || 0) + (cWinL.get("pointerup")?.size || 0) + (cWinL.get("pointercancel")?.size || 0);
+        const remStageSvgListeners = (cSvg.listeners.get("mousemove")?.size || 0) + (cSvg.listeners.get("pointerdown")?.size || 0) + (cSvg.listeners.get("dblclick")?.size || 0) + (cSvg.listeners.get("wheel")?.size || 0) + (cStage.listeners.get("mousemove")?.size || 0) + (cStage.listeners.get("mouseleave")?.size || 0) + (cStage.listeners.get("keydown")?.size || 0) + (cTip.listeners.get("mouseenter")?.size || 0) + (cTip.listeners.get("mouseleave")?.size || 0) + (cWinL.get("pointermove")?.size || 0) + (cWinL.get("pointerup")?.size || 0) + (cWinL.get("pointercancel")?.size || 0);
         gpC.dispatch("mouseenter", { clientX: 48, clientY: 169 });
         gpC.dispatch("focus");
-        mapCleanupAllListenersZero = allPathsC.length === 67 && remPathListeners === 0 && remLmListeners === 0 && remStageSvgListeners === 0 && docKeyAfter === docKeyBefore - 1 && cRoDisconnected && cTip.hidden === true;
+        mapCleanupAllListenersZero = allPathsC.length === 67 && remPathListeners === 0 && remLmListeners === 0 && remStageSvgListeners === 0 && docKeyAfter === docKeyBefore - 1 && cRoDisconnected && stageKeyDeadAfter && cTip.hidden === true;
       }
-      const tipCorridorPreserved = tipCorridorSlowDiag && tipCorridorMultiRegion && tipOutsideSwitched && tipWhitespacePreserved && tipWhitespaceUltraSlow && tipDiagUltraSlow && tipStageLeaveHid && tipAwayContinuousSwitched;
+      const tipCorridorPreserved = tipCorridorSlowDiag && tipCorridorMultiRegion && tipOutsideSwitched && tipWhitespacePreserved && tipWhitespaceUltraSlow && tipDiagUltraSlow && tipStageLeaveHid && tipAwayStopSwitched && tipAwayContinuousSwitched && tipFocusSeochoRestored;
 
       // P1-02 + P2-05 (Round 5+6+7): 360px 광운대역→광주시(258x172) + 32px 기본글꼴+큰글자(443px 높이) maxHeight<=418px 클램핑!
       e360.si.value = "광운대역"; e360.si.dispatch("input");
@@ -3406,9 +3460,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       await new Promise(r => setTimeout(r, 25));
       const p104DongNoHijack = Boolean(dHBtn && dHClose && emDongH.doc.activeElement === dHClose);
 
-      // P1-04 (Round 9): 동 경계 재시도 대기 중 드로어 내부 교체 대상 5종(핀·확대버튼·크게보기버튼·단지선택버튼·네이버시세링크)으로 이동 후 성공 응답 시 body 이탈 0건·동일 요소 정확 복구!
+      // P1-04 + P2 (Round 9+10): 동 경계 재시도 대기 중 드로어 내부 교체 대상 6종(컨테이너·마지막핀·확대버튼·크게보기버튼·마지막단지버튼·마지막단지링크) 이동 후 성공 응답 시 정확 복구(첫 요소 오복귀 차단)!
       const p104DongSubTargets = {};
-      for (const tgtKind of ["pin", "zoomBtn", "expandBtn", "cardBtn", "cardLink"]) {
+      for (const tgtKind of ["mmBox", "pin", "zoomBtn", "expandBtn", "cardBtn", "cardLink"]) {
         let resSub = null, subCalls = 0;
         const emSub = runEnv({
           fetch: async (u) => {
@@ -3427,20 +3481,26 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const mmBefore = emSub.doc.getElementById("re-drawer-minimap");
         const cardsBefore = emSub.doc.getElementById("re-drawer-complex-cards");
         let movedEl = null, expectedVal = null;
-        if (tgtKind === "pin") {
-          movedEl = mmBefore.querySelector("[data-pin-complex]");
+        if (tgtKind === "mmBox") {
+          movedEl = mmBefore;
+          expectedVal = "re-drawer-minimap";
+        } else if (tgtKind === "pin") {
+          const allPins = mmBefore.querySelectorAll("[data-pin-complex]");
+          movedEl = allPins.length >= 2 ? allPins[allPins.length - 1] : null;
           expectedVal = movedEl ? movedEl.getAttribute("data-pin-complex") : null;
         } else if (tgtKind === "zoomBtn") {
-          movedEl = mmBefore.querySelector('[aria-label="동 지도 확대"]');
-          expectedVal = "동 지도 확대";
+          movedEl = mmBefore.querySelector('[aria-label="동 지도 기본 크기"]');
+          expectedVal = "동 지도 기본 크기";
         } else if (tgtKind === "expandBtn") {
           movedEl = mmBefore.querySelector(".re-mm-expand-btn");
           expectedVal = "re-mm-expand-btn";
         } else if (tgtKind === "cardBtn") {
-          movedEl = cardsBefore.querySelector(".re-complex-pick-btn");
+          const allCardBtns = cardsBefore.querySelectorAll(".re-complex-pick-btn");
+          movedEl = allCardBtns.length >= 2 ? allCardBtns[allCardBtns.length - 1] : null;
           expectedVal = movedEl && movedEl.closest("[data-complex-name]") ? movedEl.closest("[data-complex-name]").getAttribute("data-complex-name") : null;
         } else if (tgtKind === "cardLink") {
-          movedEl = cardsBefore.querySelector("a[data-ext-link]");
+          const allCardLinks = cardsBefore.querySelectorAll("a[data-ext-link]");
+          movedEl = allCardLinks.length >= 2 ? allCardLinks[allCardLinks.length - 1] : null;
           expectedVal = movedEl ? movedEl.getAttribute("href") : null;
         }
         if (movedEl) movedEl.focus();
@@ -3451,12 +3511,13 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const cardsAfter = emSub.doc.getElementById("re-drawer-complex-cards");
         const dongCountAfter = mmAfter ? mmAfter.querySelectorAll("path.re-dong-poly[data-admin-dong]").length : 0;
         let matched = false;
-        if (movedEl && aeAfter && aeAfter !== movedEl && aeAfter !== emSub.doc.body && aeAfter.isConnected && dongCountAfter === 22) {
-          if (tgtKind === "pin") matched = mmAfter.contains(aeAfter) && aeAfter.getAttribute("data-pin-complex") === expectedVal;
-          else if (tgtKind === "zoomBtn") matched = mmAfter.contains(aeAfter) && aeAfter.getAttribute("aria-label") === expectedVal;
-          else if (tgtKind === "expandBtn") matched = mmAfter.contains(aeAfter) && aeAfter.classList.contains(expectedVal);
-          else if (tgtKind === "cardBtn") matched = cardsAfter.contains(aeAfter) && aeAfter.classList.contains("re-complex-pick-btn") && aeAfter.closest("[data-complex-name]")?.getAttribute("data-complex-name") === expectedVal;
-          else if (tgtKind === "cardLink") matched = cardsAfter.contains(aeAfter) && aeAfter.getAttribute("href") === expectedVal;
+        if (movedEl && aeAfter && aeAfter !== emSub.doc.body && aeAfter.isConnected && dongCountAfter === 22) {
+          if (tgtKind === "mmBox") matched = aeAfter === mmAfter;
+          else if (tgtKind === "pin") matched = aeAfter !== movedEl && mmAfter.contains(aeAfter) && aeAfter.getAttribute("data-pin-complex") === expectedVal;
+          else if (tgtKind === "zoomBtn") matched = aeAfter !== movedEl && mmAfter.contains(aeAfter) && aeAfter.getAttribute("aria-label") === expectedVal;
+          else if (tgtKind === "expandBtn") matched = aeAfter !== movedEl && mmAfter.contains(aeAfter) && aeAfter.classList.contains(expectedVal);
+          else if (tgtKind === "cardBtn") matched = aeAfter !== movedEl && cardsAfter.contains(aeAfter) && aeAfter.classList.contains("re-complex-pick-btn") && aeAfter.closest("[data-complex-name]")?.getAttribute("data-complex-name") === expectedVal;
+          else if (tgtKind === "cardLink") matched = aeAfter !== movedEl && cardsAfter.contains(aeAfter) && aeAfter.getAttribute("href") === expectedVal;
         }
         p104DongSubTargets[tgtKind] = matched;
       }
@@ -3564,26 +3625,53 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const lbImg = mk("img", "lightbox-img"); lbStage.appendChild(lbImg);
         const lbDesc = mk("div", "lightbox-desc");
         lb.appendChild(lbZoom); lb.appendChild(lbClose); lb.appendChild(lbStage); lb.appendChild(lbDesc);
-        const comicDesc = mk("details", "re-comic-transcript"); comicDesc.textContent = "서울 평균 16.42억·강남 20.2억↑·현금 4억·연봉 1억·변동형 한도 4억대·5년 주기형 5.8억·예산 9.5억 6컷 대사";
-        const comicImg = mk("img"); comicImg._c.add("zoomable-comic"); comicImg.src = "/static/kr.png"; comicImg.alt = "한강뷰 꿈꾸다 DSR 3단계 — 강남 20.2억↑·변동형 4억대·5년 주기형 5.8억·예산 9.5억"; comicImg.setAttribute("aria-describedby", "re-comic-transcript");
+        // Round 10 (P2-04): 실제 렌더링된 /re/comic/2026-12-21/ HTML에서 <img>(data-lightbox·alt·aria-describedby)와 #re-comic-transcript를 그대로 파싱해 app.js 라이트박스 실결합 검증!
+        const c21Raw = fs.readFileSync(process.env.RE_COMIC_21_HTML, "utf8");
+        const unescHtml = (s) => String(s || "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+        const imgTagM = c21Raw.match(/<img\b[^>]*class="comic-sheet-img"[^>]*>/);
+        const trTagM = c21Raw.match(/<details\b[^>]*id="re-comic-transcript"[^>]*>([\s\S]*?)<\/details>/);
+        const comicDesc = mk("details", "re-comic-transcript");
+        comicDesc.textContent = trTagM ? unescHtml(trTagM[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()) : "";
+        const comicImg = mk("img");
+        if (imgTagM) {
+          const tStr = imgTagM[0];
+          const srcM = tStr.match(/\bsrc="([^"]*)"/);
+          const altM = tStr.match(/\balt="([^"]*)"/);
+          const clsM = tStr.match(/\bclass="([^"]*)"/);
+          const descM = tStr.match(/\baria-describedby="([^"]*)"/);
+          if (srcM) comicImg.src = unescHtml(srcM[1]);
+          if (altM) comicImg.alt = unescHtml(altM[1]);
+          if (clsM) clsM[1].split(/\s+/).filter(Boolean).forEach(c => comicImg._c.add(c));
+          if (descM) comicImg.setAttribute("aria-describedby", unescHtml(descM[1]));
+          if (/\bdata-lightbox\b/.test(tStr)) comicImg.setAttribute("data-lightbox", "");
+        }
         lbBody.appendChild(comicImg); lbBody.appendChild(comicDesc); lbBody.appendChild(lb);
+        const lbMatchImg = (sel) => sel.split(",").some((p) => {
+          p = p.trim();
+          if (p === ".zoomable-comic") return comicImg._c.has("zoomable-comic");
+          if (p === "[data-lightbox]") return comicImg.hasAttribute("data-lightbox");
+          return false;
+        });
         const lbDoc = {
           readyState: "complete", documentElement: lbRoot, body: lbBody, activeElement: lbBody,
           getElementById: id => [lb, lbZoom, lbClose, lbStage, lbImg, lbDesc, comicDesc].find(x => x.id === id) || null,
-          querySelectorAll: s => s.includes(".zoomable-comic") ? [comicImg] : [],
+          querySelectorAll: s => lbMatchImg(s) ? [comicImg] : [],
           querySelector: () => null,
           addEventListener: (t, f) => { if (!lbL.has(t)) lbL.set(t, new Set()); lbL.get(t).add(f); },
         };
-        const lbWin = { innerWidth: 1366, location: { pathname: "/comic", search: "", hash: "" }, addEventListener(){}, matchMedia: () => ({ matches: false, addEventListener(){} }), requestAnimationFrame: fn => fn() };
+        const lbWin = { innerWidth: 1366, location: { pathname: "/re/comic/2026-12-21/", search: "", hash: "" }, addEventListener(){}, matchMedia: () => ({ matches: false, addEventListener(){} }), requestAnimationFrame: fn => fn() };
         vm.runInNewContext(appSrc, { window: lbWin, document: lbDoc, console, localStorage: { getItem(){ return null; }, setItem(){} }, sessionStorage: { getItem(){ return null; }, setItem(){} }, navigator: { userAgent: "" }, fetch: async()=>({ok:false}), setTimeout, clearTimeout, URLSearchParams, CustomEvent: class {}, Array, Object, Number, String, Math, Boolean, Set, Map, Date });
         for (const f of lbL.get("DOMContentLoaded") || []) f();
-        comicImg.dispatch("click");
+        comicImg.dispatch("keydown", { key: "Enter" });
+        const lbKeyOpenOk = !lb.hidden;
         const fireDocKey = (key, extra={}) => { const ev = { key, preventDefault(){}, stopImmediatePropagation(){}, ...extra }; for (const f of lbL.get("keydown") || []) f(ev); };
+        fireDocKey("Escape");
+        comicImg.dispatch("click");
         const visited = [lbDoc.activeElement.id];
         fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
         fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
         fireDocKey("Tab"); visited.push(lbDoc.activeElement.id);
-        lbTabOk = visited.includes("lightbox-stage") && visited.includes("lightbox-zoom") && visited.includes("lightbox-close");
+        lbTabOk = lbKeyOpenOk && visited.includes("lightbox-stage") && visited.includes("lightbox-zoom") && visited.includes("lightbox-close");
         lbZoom.dispatch("click");
         const w832 = parseInt(lbImg.style.width, 10);
         const lblAfter = lbZoomLbl.textContent;
@@ -3592,7 +3680,9 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
         const w1728 = parseInt(lbImg.style.width, 10);
         lbZoomOk = (w832 > 1040 && w1728 >= 1728 && lblAfter === "화면 맞춤" && lbZoom.getAttribute("aria-label") === null);
         fireDocKey("ArrowDown"); fireDocKey("PageDown");
-        lbScrollOk = lbStage.scrollTop >= 440 && lbImg.getAttribute("aria-describedby") === "lightbox-desc" && lbImg.alt.includes("4억대") && lbImg.alt.includes("강남 20.2억") && lbImg.alt.includes("5.8억") && lbDesc.textContent.includes("4억대") && lbDesc.textContent.includes("강남 20.2억") && lbDesc.textContent.includes("5.8억");
+        const comicKws = ["4억대", "강남 20.2억", "강북", "막대그래프", "16.42억", "COFIX 3.74%", "기준금리 3.25%", "현금 4억", "연봉 1억", "5.8억", "9.5억", "노원", "도봉", "김포", "파주", "지하철 20분"];
+        const lbTextsOk = comicKws.every(k => String(lbImg.alt || "").includes(k) && String(lbDesc.textContent || "").includes(k));
+        lbScrollOk = lbStage.scrollTop >= 440 && lbImg.getAttribute("aria-describedby") === "lightbox-desc" && lbTextsOk;
         fireDocKey("Escape");
         lbEscOk = lb.hidden && lbDoc.activeElement === comicImg && lbImg.getAttribute("aria-describedby") === null;
       }
@@ -3867,7 +3957,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
       }));
     })();
     """
-    env = {**os.environ, "RE_ACTIVE_DIR": str(active_dir)}
+    env = {**os.environ, "RE_ACTIVE_DIR": str(active_dir), "RE_COMIC_21_HTML": str(c21_html_path)}
     proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, check=True)
     res = json.loads(proc.stdout)
     assert res["initCounts"] == [1, 1, 1, 1, 1]
@@ -3879,6 +3969,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert res["p104DongRefailStay"] is True and res["p104DongRefailNoHijack"] is True
     assert res["p104DeskRefailOk"] is True
     assert res["p104DongSubTargets"] == {
+        "mmBox": True,
         "pin": True,
         "zoomBtn": True,
         "expandBtn": True,
@@ -3933,16 +4024,13 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert res["lbTabOk"] is True and res["lbScrollOk"] is True and res["lbZoomOk"] is True and res["lbEscOk"] is True
     assert res["n01Ok"] is True and res["n04All67Ok"] is True
 
-    # Round 8+9 (WCAG 1.1.1 & 320px layout): /re/comic/2026-12-21/ 본문 <img alt="..."> 및 #re-comic-transcript 각각 독립 검증(alt 삭제 변이 즉시 차단)!
+    # Round 8+9+10 (WCAG 1.1.1 & 320px layout): /re/comic/2026-12-21/ 본문 <img data-lightbox alt="..."> 및 #re-comic-transcript 각각 독립 검증!
     import html as _html
-    client = web_app.app.test_client()
-    r_c21 = client.get("/re/comic/2026-12-21/")
-    assert r_c21.status_code == 200
-    c21_html = r_c21.get_data(as_text=True)
     img_m = re.search(r'<img\b[^>]*class="comic-sheet-img"[^>]*>', c21_html)
     assert img_m is not None, "6컷 만화 <img> 태그 누락"
     img_tag = img_m.group(0)
     assert 'aria-describedby="re-comic-transcript"' in img_tag
+    assert "data-lightbox" in img_tag
     alt_m = re.search(r'\balt="([^"]*)"', img_tag)
     assert alt_m is not None, "6컷 만화 <img> alt 속성 누락"
     img_alt = _html.unescape(alt_m.group(1))
@@ -3950,7 +4038,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants():
     assert tr_m is not None, "#re-comic-transcript 누락"
     transcript_txt = _html.unescape(tr_m.group(1))
     assert 'id="lightbox-desc"' in c21_html
-    for kw in ("4억대", "강남 20.2억", "16.42억", "COFIX 3.74%", "기준금리 3.25%", "현금 4억", "연봉 1억", "5.8억", "9.5억", "노원", "도봉", "김포", "파주", "지하철 20분"):
+    for kw in ("4억대", "강남 20.2억", "강북", "막대그래프", "16.42억", "COFIX 3.74%", "기준금리 3.25%", "현금 4억", "연봉 1억", "5.8억", "9.5억", "노원", "도봉", "김포", "파주", "지하철 20분"):
         assert kw in img_alt, f"6컷 만화 본문 img[alt]에 핵심 내용 누락: {kw}"
         assert kw in transcript_txt, f"6컷 만화 #re-comic-transcript에 핵심 내용 누락: {kw}"
     assert "minmax(320px" not in c21_html and "minmax(min(320px,100%),1fr)" in c21_html

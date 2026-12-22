@@ -3419,14 +3419,18 @@
       const prevMm = document.getElementById("re-drawer-minimap");
       const prevCards = document.getElementById("re-drawer-complex-cards");
       if (prevMm && (aePrev === prevMm || (typeof prevMm.contains === "function" && prevMm.contains(aePrev)))) {
-        const pinNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-pin-complex") : null;
-        const dongNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-admin-dong") : null;
-        const ariaNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("aria-label") : null;
-        if (pinNm) resolvedTarget = { type: "pin", name: pinNm };
-        else if (dongNm) resolvedTarget = { type: "dongPoly", name: dongNm };
-        else if (ariaNm) resolvedTarget = { type: "mmBtn", ariaLabel: ariaNm };
-        else if (aePrev.classList && aePrev.classList.contains("re-mm-expand-btn")) resolvedTarget = { type: "mmExpand" };
-        else resolvedTarget = { type: "mmBox" };
+        if (aePrev === prevMm) {
+          resolvedTarget = { type: "mmBox" };
+        } else {
+          const pinNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-pin-complex") : null;
+          const dongNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("data-admin-dong") : null;
+          const ariaNm = typeof aePrev.getAttribute === "function" ? aePrev.getAttribute("aria-label") : null;
+          if (pinNm) resolvedTarget = { type: "pin", name: pinNm };
+          else if (dongNm) resolvedTarget = { type: "dongPoly", name: dongNm };
+          else if (ariaNm) resolvedTarget = { type: "mmBtn", ariaLabel: ariaNm };
+          else if (aePrev.classList && aePrev.classList.contains("re-mm-expand-btn")) resolvedTarget = { type: "mmExpand" };
+          else resolvedTarget = { type: "mmBox" };
+        }
       } else if (prevCards && (aePrev === prevCards || (typeof prevCards.contains === "function" && prevCards.contains(aePrev)))) {
         const cardEl = typeof aePrev.closest === "function" ? aePrev.closest("[data-complex-name]") : null;
         const cName = cardEl ? cardEl.getAttribute("data-complex-name") : null;
@@ -4082,6 +4086,50 @@
     return bestSido;
   }
 
+  function getMapPresets() {
+    return {
+      capital: [126.68, 37.24, 127.32, 37.76],
+      all: state.geo ? state.geo.meta.bounds_all : [126.35, 36.89, 127.85, 38.28],
+      seoul: state.geo ? state.geo.meta.bounds_seoul : [126.76, 37.42, 127.19, 37.70],
+      south: [126.90, 37.16, 127.24, 37.55],
+      north: [126.72, 37.53, 127.20, 37.78],
+      west: [126.68, 37.36, 126.99, 37.65],
+    };
+  }
+
+  function setPresetActive(key) {
+    document.querySelectorAll("[data-re-preset]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-re-preset") === key);
+    });
+  }
+
+  function zoomBy(factor) {
+    const nk = Math.max(0.75, Math.min(9.5, state.k * factor));
+    const cx = STAGE_W / 2, cy = STAGE_H / 2;
+    state.tx = cx - ((cx - state.tx) / state.k) * nk;
+    state.ty = cy - ((cy - state.ty) / state.k) * nk;
+    state.k = nk;
+    applyTransform();
+  }
+
+  // P2-04: 홈 버튼과 키보드 '0'이 동일한 수도권 기본 초기화 함수 공유!
+  function resetMapView() {
+    state.layers.seoul = true;
+    state.layers.gg = true;
+    state.selectedStationName = null;
+    rebuildLandClip();
+    syncScopeButtonsUi();
+    setPresetActive("capital");
+    fitBounds(getMapPresets().capital, 0.92);
+    announceMap("수도권 기본 화면으로 초기화되었습니다.");
+  }
+
+  function panMap(dx, dy) {
+    state.tx += dx;
+    state.ty += dy;
+    applyTransform();
+  }
+
   function renderMap() {
     const svg = document.getElementById("re-map-svg");
     if (!svg || !state.geo) return;
@@ -4157,7 +4205,10 @@
     let tipShownByHover = false;
     let tipBoxRel = null;
     let tipOriginPt = null;
+    let tipLastPt = null;
     let tipLastDistToBox = Infinity;
+    let tipLastMoveDeltaDist = 0;
+    let tipLeaveAway = false;
     let tipDescribedKb = null;
     const syncTipDescribedBy = (activeKb) => {
       if (!gRegions) return;
@@ -4197,7 +4248,10 @@
       tipShownByHover = false;
       tipBoxRel = null;
       tipOriginPt = null;
+      tipLastPt = null;
       tipLastDistToBox = Infinity;
+      tipLastMoveDeltaDist = 0;
+      tipLeaveAway = false;
       if (tooltip) tooltip.hidden = true;
       syncTipDescribedBy(null);
     };
@@ -4215,7 +4269,10 @@
         tipShownByHover = false;
         tipBoxRel = null;
         tipOriginPt = null;
+        tipLastPt = null;
         tipLastDistToBox = Infinity;
+        tipLastMoveDeltaDist = 0;
+        tipLeaveAway = false;
         if (tooltip) tooltip.hidden = true;
         syncTipDescribedBy(null);
       }, d);
@@ -4225,6 +4282,14 @@
       const cx = Math.max(tipBoxRel.left, Math.min(tipBoxRel.right, rx));
       const cy = Math.max(tipBoxRel.top, Math.min(tipBoxRel.bottom, ry));
       return Math.hypot(rx - cx, ry - cy);
+    };
+    const tipApproachMetric = (rx, ry) => {
+      if (!tipBoxRel) return Infinity;
+      const d = distToTipBox(rx, ry);
+      if (d > 0) return 10000 + d;
+      const mx = (tipBoxRel.left + tipBoxRel.right) * 0.5;
+      const my = (tipBoxRel.top + tipBoxRel.bottom) * 0.5;
+      return Math.hypot(rx - mx, ry - my);
     };
     const isInTooltipCorridor = (rx, ry) => {
       if (!tipBoxRel) return false;
@@ -4308,12 +4373,15 @@
       tooltip.hidden = false;
       tipShownKb = kbCode;
       tipShownByHover = Boolean(fromHover);
+      tipLeaveAway = false;
+      tipLastMoveDeltaDist = 0;
       syncTipDescribedBy(kbCode);
       if (clientPt) {
         const rect = stage ? stage.getBoundingClientRect() : { left: 0, top: 0 };
         tipOriginPt = [clientPt[0] - rect.left, clientPt[1] - rect.top];
+        tipLastPt = [tipOriginPt[0], tipOriginPt[1]];
         positionTipAtClient(clientPt[0], clientPt[1], 2);
-        tipLastDistToBox = distToTipBox(tipOriginPt[0], tipOriginPt[1]);
+        tipLastDistToBox = tipApproachMetric(tipOriginPt[0], tipOriginPt[1]);
       } else if (stage && state.regionSvgGeom && state.regionSvgGeom[kbCode]) {
         const geom = state.regionSvgGeom[kbCode];
         const rect = stage.getBoundingClientRect();
@@ -4335,8 +4403,9 @@
         const offX = (rect.width - STAGE_W * s) / 2;
         const offY = (rect.height - STAGE_H * s) / 2;
         tipOriginPt = [offX + sx * s, offY + sy * s];
+        tipLastPt = [tipOriginPt[0], tipOriginPt[1]];
         positionTipAtClient(rect.left + offX + sx * s, rect.top + offY + sy * s, 8);
-        tipLastDistToBox = distToTipBox(tipOriginPt[0], tipOriginPt[1]);
+        tipLastDistToBox = tipApproachMetric(tipOriginPt[0], tipOriginPt[1]);
       }
     };
     const scheduleTipSwitch = (kbCode, clientPt, delayMs) => {
@@ -4398,6 +4467,7 @@
       if (ev && ev.target && ev.target !== tooltip) return;
       tipHoverPopup = false;
       tipLastDistToBox = 0;
+      tipLeaveAway = true;
       scheduleTipHide(180);
     };
     const onStageMouseLeave = (ev) => {
@@ -4415,15 +4485,39 @@
       const rx = ev.clientX - rect.left;
       const ry = ev.clientY - rect.top;
       const inCorr = isInTooltipCorridor(rx, ry);
-      const curDist = distToTipBox(rx, ry);
+      const curDist = tipApproachMetric(rx, ry);
       if (tipHoverRegionKb && tipHoverRegionKb === tipShownKb) {
-        tipLastDistToBox = curDist;
+        if (tipLastPt) {
+          const stepDist = Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]);
+          if (stepDist >= 0.5) {
+            const prevD = tipApproachMetric(tipLastPt[0], tipLastPt[1]);
+            const dd = curDist - prevD;
+            if (Math.abs(dd) >= 0.05) tipLastMoveDeltaDist = dd;
+            tipLastPt = [rx, ry];
+            tipLastDistToBox = curDist;
+          }
+        } else {
+          tipLastPt = [rx, ry];
+          tipLastDistToBox = curDist;
+        }
         return;
       }
+      const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== tipShownKb);
       if (tipPendingSwitchKb) {
-        if (inCorr && curDist <= tipLastDistToBox + 3) {
+        if (inCorr && !tipLeaveAway && curDist <= tipLastDistToBox + 0.5) {
           if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
-          // P1-01 (Round 9): 통로 내부에서 툴팁 방향으로 이동하는 동안 전환·숨김 타이머 의존성 완전 제거(속도 무관)!
+          tipLastPt = [rx, ry];
+          // P1-01 (Round 9+10): 통로 내부에서 툴팁 방향으로 이동하는 동안 전환·숨김 타이머 의존성 완전 제거(속도 무관)!
+          cancelTipHide();
+          if (tipSwitchTimer) {
+            clearTimeout(tipSwitchTimer);
+            tipSwitchTimer = null;
+          }
+          tipPendingSwitchPt = [ev.clientX, ev.clientY];
+        } else if (inCorr && curDist < tipLastDistToBox - 0.5) {
+          tipLeaveAway = false;
+          tipLastDistToBox = curDist;
+          tipLastPt = [rx, ry];
           cancelTipHide();
           if (tipSwitchTimer) {
             clearTimeout(tipSwitchTimer);
@@ -4431,6 +4525,7 @@
           }
           tipPendingSwitchPt = [ev.clientX, ev.clientY];
         } else {
+          tipLeaveAway = true;
           tipPendingSwitchPt = [ev.clientX, ev.clientY];
           if (!tipSwitchTimer) {
             scheduleTipSwitch(tipPendingSwitchKb, [ev.clientX, ev.clientY], 180);
@@ -4438,12 +4533,14 @@
         }
         return;
       }
-      // P1-01 (Round 9): 인접 지역이 없는 지도 공백 구간(예: 김포시 외곽) 통로 내부에서도 타이머 없이 유지(451ms/px·1000ms/px 무관)!
+      // P1-01 (Round 9+10): 인접 지역이 없는 지도 공백 구간 통로 내부에서도 타이머 없이 유지하되, 반대 방향 이동·타 지역 키보드 포커스 시 즉시 180ms 복구/숨김!
       if (!tipHoverRegionKb && tipShownByHover) {
-        if (inCorr && curDist <= tipLastDistToBox + 3) {
+        if (!hasOtherFocus && inCorr && !tipLeaveAway && curDist <= tipLastDistToBox + 0.5) {
           if (curDist < tipLastDistToBox) tipLastDistToBox = curDist;
+          tipLastPt = [rx, ry];
           cancelTipHide();
         } else if (!tipHideTimer) {
+          tipLeaveAway = true;
           scheduleTipHide(180);
         }
       }
@@ -4506,12 +4603,18 @@
             const rect = stage.getBoundingClientRect();
             const rx = pt[0] - rect.left;
             const ry = pt[1] - rect.top;
+            const d0 = tipApproachMetric(rx, ry);
             inCorr = isInTooltipCorridor(rx, ry);
-            const d0 = distToTipBox(rx, ry);
-            towardTip = Boolean(inCorr && (!Number.isFinite(tipLastDistToBox) || d0 <= tipLastDistToBox + 1));
+            const prevD = tipLastDistToBox;
+            const notFarther = !Number.isFinite(prevD) || d0 <= prevD + 0.5;
+            const stepAway = tipLastPt && Math.hypot(rx - tipLastPt[0], ry - tipLastPt[1]) >= 0.5
+              ? (d0 > tipApproachMetric(tipLastPt[0], tipLastPt[1]) + 0.5)
+              : false;
+            towardTip = Boolean(!tipLeaveAway && inCorr && notFarther && !stepAway);
             if (towardTip && (!Number.isFinite(tipLastDistToBox) || d0 < tipLastDistToBox)) {
               tipLastDistToBox = d0;
             }
+            if (towardTip) tipLastPt = [rx, ry];
           }
           if (tipShownByHover || towardTip) {
             cancelTipHide();
@@ -4544,16 +4647,26 @@
           const rx = ev.clientX - rect.left;
           const ry = ev.clientY - rect.top;
           if (tipShownKb === r.kb_code) {
-            const prevDist = tipLastDistToBox;
-            const nextDist = distToTipBox(rx, ry);
-            tipOriginPt = [rx, ry];
-            tipLastDistToBox = nextDist;
+            const prevPt = tipLastPt || tipOriginPt;
+            const prevDist = prevPt ? tipApproachMetric(prevPt[0], prevPt[1]) : tipLastDistToBox;
+            const nextDist = tipApproachMetric(rx, ry);
+            const movedLen = prevPt ? Math.hypot(rx - prevPt[0], ry - prevPt[1]) : 0;
+            const dd = movedLen >= 0.5 ? (nextDist - prevDist) : tipLastMoveDeltaDist;
+            const movingAway = dd > 0.05 || (movedLen >= 3 && dd >= -0.05);
+            tipLeaveAway = movingAway;
+            if (!movingAway) {
+              tipOriginPt = [rx, ry];
+              tipLastPt = [rx, ry];
+              tipLastDistToBox = nextDist;
+            }
             const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== r.kb_code);
-            const movedCloser = Number.isFinite(prevDist) && nextDist < prevDist - 0.5;
-            const notMovingAway = !Number.isFinite(prevDist) || nextDist <= prevDist + 3;
-            leaveInCorr = Boolean(tipShownByHover && isInTooltipCorridor(rx, ry) && notMovingAway && (!hasOtherFocus || movedCloser));
+            leaveInCorr = Boolean(tipShownByHover && !movingAway && !hasOtherFocus && isInTooltipCorridor(rx, ry));
           } else if (tipShownByHover && tipBoxRel) {
-            leaveInCorr = Boolean(isInTooltipCorridor(rx, ry) && distToTipBox(rx, ry) <= tipLastDistToBox + 1);
+            const nextDist = tipApproachMetric(rx, ry);
+            const movingAway = Number.isFinite(tipLastDistToBox) && nextDist > tipLastDistToBox + 0.5;
+            if (movingAway) tipLeaveAway = true;
+            const hasOtherFocus = Boolean(tipFocusRegionKb && tipFocusRegionKb !== tipShownKb);
+            leaveInCorr = Boolean(!tipLeaveAway && !movingAway && !hasOtherFocus && isInTooltipCorridor(rx, ry));
           }
         }
         if (leaveInCorr) {
@@ -4894,6 +5007,24 @@
       applyTransform();
     };
 
+    // P1-09 + P2-04 + P1-D + P2 (Round 10): stage 키보드 조작 리스너를 renderMap/mapCleanup 수명주기에 완전 결합!
+    const onStageKeydown = (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const t = ev.target;
+      const onCanvas = !t || t === stage || t === svg || (svg && typeof svg.contains === "function" && svg.contains(t));
+      if (!onCanvas) return;
+      if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); zoomBy(1.28); }
+      else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); zoomBy(1 / 1.28); }
+      else if (ev.key === "0") { ev.preventDefault(); resetMapView(); }
+      else if (ev.key === "ArrowLeft") { ev.preventDefault(); panMap(42, 0); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); panMap(-42, 0); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); panMap(0, 42); }
+      else if (ev.key === "ArrowDown") { ev.preventDefault(); panMap(0, -42); }
+    };
+    if (stage) {
+      stage.addEventListener("keydown", onStageKeydown);
+    }
+
     svg.addEventListener("pointerdown", onSvgPointerDown);
     window.addEventListener("pointermove", onWinPointerMove);
     window.addEventListener("pointerup", onWinPointerEnd);
@@ -4908,9 +5039,14 @@
     }
 
     state.mapCleanup = () => {
-      if (dragResetTimer) clearTimeout(dragResetTimer);
-      if (wheelHintTimer) clearTimeout(wheelHintTimer);
-      // P2 (Round 8+9): 단독 정리 시에도 활성 툴팁·aria-describedby·67개 지역 경로·랜드마크·stage/svg 리스너 전수 제거!
+      if (dragResetTimer) { clearTimeout(dragResetTimer); dragResetTimer = null; }
+      if (wheelHintTimer) { clearTimeout(wheelHintTimer); wheelHintTimer = null; }
+      if (wheelHintEl) {
+        wheelHintEl.classList.remove("is-show");
+        wheelHintEl.hidden = true;
+      }
+      svg.setAttribute("data-dragging", "0");
+      // P2 (Round 8+9+10): 단독 정리 시 활성 툴팁·휠 안내·aria-describedby·67개 지역 경로·랜드마크·stage(keydown 포함)/svg 리스너 전수 제거!
       hideTipImmediate();
       state.syncActiveTooltip = null;
       state.hideActiveTooltip = null;
@@ -4927,6 +5063,7 @@
       if (stage) {
         stage.removeEventListener("mousemove", onStageTipMove);
         stage.removeEventListener("mouseleave", onStageMouseLeave);
+        stage.removeEventListener("keydown", onStageKeydown);
       }
       svg.removeEventListener("mousemove", onStageTipMove);
       document.removeEventListener("keydown", onDocTipEsc);
@@ -4953,20 +5090,7 @@
       });
     });
 
-    const PRESETS = {
-      capital: [126.68, 37.24, 127.32, 37.76],
-      all: state.geo ? state.geo.meta.bounds_all : [126.35, 36.89, 127.85, 38.28],
-      seoul: state.geo ? state.geo.meta.bounds_seoul : [126.76, 37.42, 127.19, 37.70],
-      south: [126.90, 37.16, 127.24, 37.55],
-      north: [126.72, 37.53, 127.20, 37.78],
-      west: [126.68, 37.36, 126.99, 37.65],
-    };
-
-    function setPresetActive(key) {
-      document.querySelectorAll("[data-re-preset]").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-re-preset") === key);
-      });
-    }
+    const PRESETS = getMapPresets();
 
     // 서울·경기 영역 분리 스코프 전환 (nihonchizu 도쿄23구 분리 감성 + 프리셋 버튼 자동 동기화!)
     document.querySelectorAll("[data-re-scope]").forEach((btn) => {
@@ -5112,30 +5236,6 @@
     const zIn = document.getElementById("re-zoom-in");
     const zOut = document.getElementById("re-zoom-out");
     const zHome = document.getElementById("re-zoom-home");
-    function zoomBy(factor) {
-      const nk = Math.max(0.75, Math.min(9.5, state.k * factor));
-      const cx = STAGE_W / 2, cy = STAGE_H / 2;
-      state.tx = cx - ((cx - state.tx) / state.k) * nk;
-      state.ty = cy - ((cy - state.ty) / state.k) * nk;
-      state.k = nk;
-      applyTransform();
-    }
-    // P2-04: 홈 버튼과 키보드 '0'이 동일한 수도권 기본 초기화 함수 공유!
-    function resetMapView() {
-      state.layers.seoul = true;
-      state.layers.gg = true;
-      state.selectedStationName = null;
-      rebuildLandClip();
-      syncScopeButtonsUi();
-      setPresetActive("capital");
-      fitBounds(PRESETS.capital, 0.92);
-      announceMap("수도권 기본 화면으로 초기화되었습니다.");
-    }
-    const panMap = (dx, dy) => {
-      state.tx += dx;
-      state.ty += dy;
-      applyTransform();
-    };
     const pLeft = document.getElementById("re-pan-left");
     const pRight = document.getElementById("re-pan-right");
     const pUp = document.getElementById("re-pan-up");
@@ -5147,25 +5247,6 @@
     if (zIn) zIn.addEventListener("click", () => zoomBy(1.32));
     if (zOut) zOut.addEventListener("click", () => zoomBy(1 / 1.32));
     if (zHome) zHome.addEventListener("click", resetMapView);
-
-    // P1-09 + P2-04 + P1-D: 지도 본체·내부 SVG 지역/랜드마크 포커스에서도 +/−/0/방향키 지원 + 보조키(Ctrl/Cmd/Alt) 충돌 차단!
-    const mapStage = document.getElementById("re-map-stage");
-    const mapSvgEl = document.getElementById("re-map-svg");
-    if (mapStage) {
-      mapStage.addEventListener("keydown", (ev) => {
-        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-        const t = ev.target;
-        const onCanvas = !t || t === mapStage || t === mapSvgEl || (mapSvgEl && typeof mapSvgEl.contains === "function" && mapSvgEl.contains(t));
-        if (!onCanvas) return;
-        if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); zoomBy(1.28); }
-        else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); zoomBy(1 / 1.28); }
-        else if (ev.key === "0") { ev.preventDefault(); resetMapView(); }
-        else if (ev.key === "ArrowLeft") { ev.preventDefault(); panMap(42, 0); }
-        else if (ev.key === "ArrowRight") { ev.preventDefault(); panMap(-42, 0); }
-        else if (ev.key === "ArrowUp") { ev.preventDefault(); panMap(0, 42); }
-        else if (ev.key === "ArrowDown") { ev.preventDefault(); panMap(0, -42); }
-      });
-    }
 
     // P1-06 + P1-07 + P1-08: WAI-ARIA 검색 콤보박스 (정확 일치 우선 랭킹 + 한글 IME 방어 + 단일 상태 초기화)
     const searchInput = document.getElementById("re-map-search");
