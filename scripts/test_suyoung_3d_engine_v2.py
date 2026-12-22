@@ -11,7 +11,8 @@ its table, the others were fixed here before the first run.  Everything on ONE C
   Block      V2, laterally confined block pressed through yield, against the hand solution; energy ledger of the same run
   Volume     thousands of yielding steps do not change the volume a point believes to have (float32)
   Reading    centre of a body that is wider than half the periodic box
-  Walls      lid and floor: never pull, load per body adds up, a body that does not touch gets exactly zero
+  Walls      lid and floor: never pull, load per body adds up, a body that does not touch gets exactly zero;  (slow) the optional
+             wall rule 'mirror' does not give way
   Colours    two bodies of one colour cannot share a node before the next colouring; the counter and the stops work; other
              colours give the same run bit for bit
   Gap        surface points measure the local distance; the touch rule 'local_gap' waits for the surfaces, 'none' does not; the two
@@ -542,6 +543,7 @@ class Walls(TiCase):
         self.assertEqual(fr["p_lid_gpa"], 0.0)
 
 
+    @unittest.skipUnless(SLOW, "slow part (--slow)")
     def test_mirror_wall_does_not_give_way(self):
         """A confined elastic block at 1.5 % strain: lid travel that is not strain in its middle half (cells, both walls).  The lid
         passes through positions between the nodes."""
@@ -693,6 +695,25 @@ class Gap(TiCase):
         print(f"\n  [Gap] two spheres R 12 cells, 0.5 cell apart: {len(err)} nodes, measured - exact: mean {mean:+.3f}, rms {rms:.3f} cell", end="")
         self.assertGreater(len(err), 50)
         self.assertLessEqual(abs(mean), LINE_GAP_MEAN_CELLS)
+
+    def test_lost_surface_points_are_counted(self):
+        """A surface point without its body does nothing and is counted; more than one in a thousand is a stop."""
+        eng = self.eng
+        bed = eng.bed_from_bodies([eng.Sphere((1.0, 1.0, 1.0), 0.8, 0)], materials=(eng.material_se(),), friction=((0.0,),), box_um=(2.0, 2.0, 2.4), cells_per_um=8, lid_um=2.3)
+        sim = eng.Engine(bed, touch_rule="local_gap", wall_touch_rule="local_gap")
+        self.assertGreater(sim.n_mark, 650)
+        for away, stops in ((0, False), (1, sim.n_mark < 1000), (30, True)):
+            st = sim.state()
+            st["mx"] = bed.mx.copy()
+            st["mx"][:away, 2] = bed.z_floor + 2.2 / 2.0                          # far above the sphere's edge
+            st["mx"][:away, :2] = 0.0
+            sim.set_state(st)
+            sim.run(1, 0.0)
+            if stops:
+                with self.assertRaisesRegex(eng.EngineStop, "SURFACE_POINTS_LOST"):
+                    sim.frame()
+            else:
+                self.assertEqual(sim.frame()["surface_points_lost"], away)
 
     def test_lead_comes_from_the_kinematics_alone(self):
         """The two numbers of the lead against the edge model (no material, no force): nothing is left behind a growing contact."""

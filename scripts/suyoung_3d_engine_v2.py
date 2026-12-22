@@ -1108,6 +1108,9 @@ class Engine:
 
     @ti.kernel
     def _move_surface(self, ly: ti.f64):
+        """Surface points move with the grid of their body.  One that has lost its body (no node of it in reach) stays where it is, tells no
+        node anything and is counted; more than one in a thousand stops the run (frame)."""
+        self.n_lost[None] = 0
         ti.loop_config(serialize=self.serial)
         for m in range(self.n_mark):
             base, fx, w = self._stencil(self.mx[m] * self.inv_dx)
@@ -1323,8 +1326,8 @@ class Engine:
         """Record since the last call (means over the steps); stops the run on any technical failure."""
         if self.n_out[None]:
             raise EngineStop(f"POINT_LEFT_GRID_OR_NOT_FINITE: {self.n_out[None]}")
-        if self.n_lost[None]:
-            raise EngineStop(f"SURFACE_POINT_LOST: {self.n_lost[None]}")
+        if self.n_lost[None] > 1e-3 * self.n_mark:
+            raise EngineStop(f"SURFACE_POINTS_LOST: {self.n_lost[None]} of {self.n_mark}")
         shared = 0
         if not self.own_colour:
             shared = self._shared_nodes(self._k_hi())
@@ -1342,7 +1345,7 @@ class Engine:
                    nodes_one=int(self.c_one[None]), nodes_two=int(self.c_two[None]), nodes_three_or_more=int(self.c_more[None]),
                    iterated=int(self.f_iterated[None]), sweeps_mean=self.f_sweeps[None] / max(1.0, self.f_iterated[None]),
                    unsolved=int(self.f_unsolved[None]), worst_change=self.f_worst[None], weak_normals=int(self.n_weak[None]),
-                   pairs_without_surface_points=int(self.n_unmarked[None]), same_colour_nodes=shared, recolourings=self.recolourings,
+                   pairs_without_surface_points=int(self.n_unmarked[None]), surface_points_lost=int(self.n_lost[None]), same_colour_nodes=shared, recolourings=self.recolourings,
                    list_use=0.0 if self.legacy else max(a / b for a, b in zip(self._list_need(), self.ns.cap)),
                    momentum=ke[2:5], e_kinetic=ke[0] + ke[1], e_elastic=self.e_elastic[None], w_lid=self.a_wlid[None], w_body=self.a_wbody[None],
                    d_plastic=self.a_plastic[None], d_friction=self.a_friction[None], d_slip=self.a_slip[None], d_stop=self.a_stop[None],
