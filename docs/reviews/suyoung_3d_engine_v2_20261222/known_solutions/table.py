@@ -41,9 +41,9 @@ def rows(out):
                 f", lid Mach {i['mach']:g}" if i["mach"] != 0.01 else "")
             at = r["at_cells"]
             pick = [q for q in ("2", "4", "8") if q in at]
-            put(what, "Hertz 5 % from 2 cells", f"worst {pct(r['worst_against_hertz'])}; F / Hertz " + ", ".join(f"{at[q][0]:.3f} at {q}" for q in pick)
+            put(what, "Hertz 5 % from 2 cells", f"worst {pct(r['worst_against_hertz'])[1:]}; F / Hertz " + ", ".join(f"{at[q][0]:.3f} at {q}" for q in pick)
                 + f"; Hertz itself off by {pct(r['hertz_own_error_in_window'][0])} … {pct(r['hertz_own_error_in_window'][1])}", d["passed"]["V3 against Hertz"])
-            put(what, "finite elements 5 % from 2 cells", f"worst {pct(r['worst_against_fe'])}, mean {pct(r['mean_against_fe'])}; F / F_fe " + ", ".join(f"{at[q][1]:.3f} at {q}" for q in pick)
+            put(what, "finite elements 5 % from 2 cells", f"worst {pct(r['worst_against_fe'])[1:]}, mean {pct(r['mean_against_fe'])}; F / F_fe " + ", ".join(f"{at[q][1]:.3f} at {q}" for q in pick)
                 + f"; load begins at d = {r['load_begins_at_d_cells']:+.2f} cell", d["passed"]["V3 against finite elements"])
             if "V5" in d["passed"]:
                 put("V5 press and open: " + what[3:], "work back 95 %, no pull", f"work back {100 * r['work_back']:.1f} %, lowest lid load {r['lowest_lid_load']:.1g}, after parting {r['lid_load_at_end']:.1g}", d["passed"]["V5"])

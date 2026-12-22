@@ -6,7 +6,7 @@ law (Kirchhoff stress from log strain, von Mises without hardening):
   elastic                     tau = (lambda + 2 mu) e
   beyond |e| = Y / (2 mu)     tau = (lambda + 2 mu / 3) e - 2/3 Y         lid pressure = -tau / exp(e)
 Inputs   registered SE: E 22.06 GPa, nu 0.36, Y 0.30 GPa (yields at e = -0.0185); 4 x 4 cells wide, HEIGHT cells high; lid speed
-         MACH x pressure wave speed, start with the matching even squeeze speed; both wall touch rules
+         MACH x pressure wave speed, start with the matching even squeeze speed; the wall touch rules of the engine
 Measured lid and floor pressure of a frame; e of the middle half of the block (material points, middle of the frame); also e from the
          lid height, which contains what the walls themselves give way (reported, no line)
 Lines    [design V2] stress off by <= 1 % for |e| from 0.004 to the end (0.04), lid and floor
@@ -31,7 +31,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--height-cells", type=int, default=16)
     ap.add_argument("--mach", type=float, default=0.0005)
-    ap.add_argument("--wall-touch", choices=("none", "local_gap"), required=True)
+    ap.add_argument("--wall-touch", choices=("none", "local_gap", "mirror"), required=True)
     ap.add_argument("--arch", default="cpu")
     ap.add_argument("--out", default=str(common.HERE / "out"))
     a = ap.parse_args()

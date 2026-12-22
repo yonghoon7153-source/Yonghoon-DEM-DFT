@@ -19,6 +19,9 @@ One step
        lid    impulse max(0, c m (v_z without the lid impulse - lid speed)), c = covered share of the node's cell
        with wall_touch_rule 'local_gap' a wall holds the surface points at its plane: closing speed <= gap / dt as for a pair, and the
        lid acts with c = 1 on every node it covers at all
+       wall_touch_rule 'mirror' (not in the design, proposed after V3): the wall is the mirror image of the body.  Points near a wall
+       are also carried to the grid mirrored at the wall plane, and body and image meet at a node like two bodies, no closing beyond
+       twice the gap.  The wall then stands at its true height and does not give way (known_solutions/wall_give_1d.py)
      two bodies without a wall and one body at a wall: one sweep is the closed form
   5  grid -> points; surface points move with the grid velocity of their own body
 contact_rule='legacy_pairwise' = the old program's step 4 (walls, pairs one after the other in the order of the colours, walls).
@@ -68,7 +71,7 @@ import suyoung_3d_stage4_dev as s3d  # noqa: E402
 
 LABEL = "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2"
 CONTACT_RULES = ("simultaneous", "legacy_pairwise")
-TOUCH_RULES = ("none", "local_gap")
+TOUCH_RULES, WALL_RULES = ("none", "local_gap"), ("none", "local_gap", "mirror")
 REACH_CELLS = 4                 # painting: see above
 EDGE_LEAD, TIP_LEAD = 0.235, 0.35   # touch rule: a node closes 0.235 cell x slope + 0.35 cell^2 x curvature of the gap early, see _gap_slope
 NO_CONTACT = 1e30               # allowed closing speed of a pair that is not to be treated
@@ -349,9 +352,9 @@ class NodeSystem:
     float32 rounding of those would keep its speed from settling to 1e-6.
     """
 
-    def __init__(self, cap_nodes, cap_bodies, cap_pairs, max_sweeps=200, tol=1e-6, book_stops=False):
+    def __init__(self, cap_nodes, cap_bodies, cap_pairs, max_sweeps=200, tol=1e-6, book_stops=False, mirror=False):
         self.cap = (int(cap_nodes), int(cap_bodies), int(cap_pairs))
-        self.book_stops = book_stops
+        self.book_stops, self.mirror = book_stops, mirror
         self.max_sweeps, self.tol, self.serial = int(max_sweeps), float(tol), _one_thread()
         nq, nb, np_ = self.cap
         f32, f64, i32 = ti.f32, ti.f64, ti.i32
@@ -362,6 +365,7 @@ class NodeSystem:
         self.b_m, self.b_v, self.b_old = ti.field(f32, nb), ti.Vector.field(3, f64, nb), ti.Vector.field(3, f32, nb if book_stops else 1)
         self.b_floor, self.b_lid = ti.field(f64, nb), ti.field(f64, nb)           # wall impulses (>= 0)
         self.b_gfloor, self.b_glid = ti.field(f32, nb), ti.field(f32, nb)         # allowed speeds towards floor / lid
+        self.b_mi, self.b_vi = (ti.field(k, nb if mirror else 1) for k in (f32, f64))       # mirror wall: mass and vertical speed of the image
         self.p_n, self.p_allow, self.p_mu = ti.Vector.field(3, f32, np_), ti.field(f32, np_), ti.field(f32, np_)
         self.p_lam, self.p_tau = ti.field(f64, np_), ti.Vector.field(3, f64, np_)
         # sums over the nodes of one solve
@@ -398,13 +402,28 @@ class NodeSystem:
     def wall_update(self, b, floor, share, v_lid):
         m = ti.cast(self.b_m[b], ti.f64)
         out = ti.cast(0.0, ti.f64)
-        if floor == 1:
+        if ti.static(self.mirror):
+            if self.b_mi[b] > 0.0:
+                up, mi = 1.0 if floor == 1 else -1.0, ti.cast(self.b_mi[b], ti.f64)
+                before, allow = self.b_lid[b], self.b_glid[b]
+                if floor == 1:
+                    before, allow = self.b_floor[b], self.b_gfloor[b]
+                close = up * (self.b_vi[b] - self.b_v[b][2]) - 2.0 * ti.cast(allow, ti.f64)
+                j = ti.max(ti.cast(0.0, ti.f64), before + close / (1.0 / m + 1.0 / mi))
+                self.b_v[b][2] += up * (j - before) / m
+                self.b_vi[b] -= up * (j - before) / mi
+                if floor == 1:
+                    self.b_floor[b] = j
+                else:
+                    self.b_lid[b] = j
+                out = ti.abs(j - before) * ti.max(1.0 / m, 1.0 / mi)
+        elif floor == 1:
             j = ti.max(ti.cast(0.0, ti.f64), self.b_floor[b] - m * (self.b_v[b][2] + ti.cast(self.b_gfloor[b], ti.f64)))
             dv = (j - self.b_floor[b]) / m
             self.b_floor[b] = j
             self.b_v[b][2] += dv
             out = ti.abs(dv)
-        if share > 0.0:
+        if not ti.static(self.mirror) and share > 0.0:
             free = self.b_v[b][2] + self.b_lid[b] / m                              # speed without the lid impulse
             j = ti.max(ti.cast(0.0, ti.f64), share * m * (free - v_lid - ti.cast(self.b_glid[b], ti.f64)))
             dv = (self.b_lid[b] - j) / m
@@ -531,13 +550,14 @@ class Engine:
         """n_colours: velocity fields per material (default: one per body, at most 12).  damping: v / (1 + damping) every step.
         list_fraction: room for nodes with contact / nodes under the starting lid.  book_stops: d_stop in the energy account
         (one more pass over the points each step)."""
-        if contact_rule not in CONTACT_RULES or touch_rule not in TOUCH_RULES or wall_touch_rule not in TOUCH_RULES:
+        if contact_rule not in CONTACT_RULES or touch_rule not in TOUCH_RULES or wall_touch_rule not in WALL_RULES:
             raise ValueError("unknown contact or touch rule")
         self.legacy = self.old_mapping = contact_rule == "legacy_pairwise"
         if self.legacy and (touch_rule != "none" or wall_touch_rule != "none"):
             raise ValueError("the old rule has no touch rule")
         self.bed, self.contact_rule, self.touch_rule, self.wall_touch_rule = bed, contact_rule, touch_rule, wall_touch_rule
-        self.gap_pairs, self.gap_walls = touch_rule == "local_gap", wall_touch_rule == "local_gap"
+        self.gap_pairs, self.gap_walls, self.mirror = touch_rule == "local_gap", wall_touch_rule != "none", wall_touch_rule == "mirror"
+        self.wider = 1.0 if self.mirror else 0.0                                  # the mirror wall acts one layer of nodes further in
         self.book_stops, self.max_sweeps, self.tol = bool(book_stops) and not self.legacy, int(max_sweeps), float(tol)
         self.nx, self.ny, self.nz, self.k_floor = bed.nx, bed.ny, bed.nz, bed.k_floor
         self.dx, self.inv_dx, self.ly = bed.dx, float(bed.nx), bed.area
@@ -591,7 +611,9 @@ class Engine:
         else:
             self.node_q = ti.field(i32, grid)
             room = int(math.ceil(self.nx * self.ny * (math.ceil(bed.z_lid0 * self.inv_dx) + 3) * float(list_fraction)))
-            self.ns = NodeSystem(room, int(room * min(self.K, 2.5)), int(room * min(max(1, self.K * (self.K - 1) // 2), 2)), max_sweeps, tol, self.book_stops)
+            self.ns = NodeSystem(room, int(room * min(self.K, 2.5)), int(room * min(max(1, self.K * (self.K - 1) // 2), 2)), max_sweeps, tol, self.book_stops, self.mirror)
+            if self.mirror:                                                       # images at floor (0) and lid (1), three layers of nodes each
+                self.im_m, self.im_p = (ti.field(f32, (2, self.K, self.nx, self.ny, 3)) for _ in range(2))
             if self.gap_pairs:
                 self.p_sa, self.p_wa, self.p_sb, self.p_wb, self.p_gap, self.p_lead = (ti.field(f32, self.ns.cap[2]) for _ in range(6))
             if self.gap_walls:
@@ -725,6 +747,47 @@ class Engine:
             else:
                 self.grid_v[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
 
+    def _lid_layer(self, lid_cells):
+        """Lowest of the three layers of nodes that a body and its image at the lid can share."""
+        return int(math.floor(lid_cells - 1.5)) + 1
+
+    @ti.kernel
+    def _images(self, lid_cells: ti.f64, lid_layer: ti.i32, v_lid: ti.f32):
+        """Mirror wall: mass and vertical momentum that the mirror images of the points near floor and lid give to the nodes there."""
+        ti.loop_config(serialize=self.serial)
+        for s, f, i, j, l in ti.ndrange(2, self.K, self.nx, self.ny, 3):
+            self.im_m[s, f, i, j, l], self.im_p[s, f, i, j, l] = 0.0, 0.0
+        ti.loop_config(serialize=self.serial)
+        for p in range(self.n_pts):
+            z = ti.cast(self.x[p][2] * self.inv_dx, ti.f64)
+            if z < self.k_floor + 2.5 or z > lid_cells - 2.5:
+                b = self.body[p]
+                U, sig, V = ti.svd(ti.Matrix.identity(ti.f32, 3) + self.F[p])
+                eps = ti.Vector([ti.log(sig[0, 0]), ti.log(sig[1, 1]), ti.log(sig[2, 2])])
+                pr = self.b_lam[b] * (eps[0] + eps[1] + eps[2])
+                S = ti.Matrix([[2.0 * self.b_mu[b] * eps[0] + pr, 0.0, 0.0], [0.0, 2.0 * self.b_mu[b] * eps[1] + pr, 0.0], [0.0, 0.0, 2.0 * self.b_mu[b] * eps[2] + pr]])
+                A = -self.dt * self.b_vol[b] * 4.0 * self.inv_dx * self.inv_dx * (U @ S @ U.transpose()) + self.b_mass[b] * self.C[p]
+                vz = self.v[p][2] + self.dt * self.b_acc[b][2]
+                base, fx, w = self._stencil(self.x[p] * self.inv_dx)
+                for s in range(2):
+                    plane, first, v_wall = ti.cast(self.k_floor, ti.f64), self.k_floor - 1, ti.cast(0.0, ti.f32)
+                    if s == 1:
+                        plane, first, v_wall = lid_cells, lid_layer, v_lid
+                    if ti.abs(z - plane) < 2.5:
+                        for l in range(3):
+                            d = ti.cast(first + l - (2.0 * plane - z), ti.f32)                   # node - image, cells
+                            wz = 0.0
+                            if ti.abs(d) < 0.5:
+                                wz = 0.75 - d * d
+                            elif ti.abs(d) < 1.5:
+                                wz = 0.5 * (1.5 - ti.abs(d)) ** 2
+                            if wz > 0.0:
+                                for o in range(9):
+                                    n, wt = self._node(base, o // 3, o % 3, 0), w[o // 3, 0] * w[o % 3, 1] * wz
+                                    side = A[2, 0] * (o // 3 - fx[0]) + A[2, 1] * (o % 3 - fx[1])
+                                    self.im_m[s, self.b_colour[b], n[0], n[1], l] += wt * self.b_mass[b]
+                                    self.im_p[s, self.b_colour[b], n[0], n[1], l] += wt * (self.b_mass[b] * (2.0 * v_wall - vz) + (A[2, 2] * d - side) * self.dx)
+
     # --- step 2: nodes with something to solve -----------------------------------------------------------------------------
     @ti.func
     def _gap_slope(self, inside_a, inside_b):
@@ -739,7 +802,7 @@ class Engine:
         return s
 
     @ti.kernel
-    def _find_nodes(self, lid_cells: ti.f64, k_hi: ti.i32) -> ti.i32:
+    def _find_nodes(self, lid_cells: ti.f64, k_hi: ti.i32, lid_layer: ti.i32) -> ti.i32:
         """Returns 1 when the lists are too short (then nothing may be read from them)."""
         self.ns.n_q[None], self.ns.n_b[None], self.ns.n_p[None] = 0, 0, 0
         self.c_one[None], self.c_two[None], self.c_more[None], self.n_weak[None], self.n_unmarked[None] = 0, 0, 0, 0, 0
@@ -761,6 +824,9 @@ class Engine:
                 self.c_more[None] += 1
             share = ti.cast(ti.min(ti.max(k + 0.5 - lid_cells, 0.0), 1.0), ti.f32)
             floor = 1 if k <= self.k_floor else 0
+            if ti.static(self.mirror):
+                floor = 1 if k >= self.k_floor - 1 and k <= self.k_floor + 1 else 0
+                share = 1.0 if floor == 0 and k >= lid_layer and k <= lid_layer + 2 else 0.0
             if nc >= 2 or (nb >= 1 and (floor == 1 or share > 0.0)):
                 npr = nb * (nb - 1) // 2
                 q = ti.atomic_add(self.ns.n_q[None], 1)
@@ -785,6 +851,15 @@ class Engine:
                         if ti.static(self.book_stops):
                             self.ns.b_old[b] = ti.Vector([0.0, 0.0, 0.0])
                         self.ns.b_floor[b], self.ns.b_lid[b], self.ns.b_gfloor[b], self.ns.b_glid[b] = 0.0, 0.0, 0.0, 0.0
+                        if ti.static(self.mirror):
+                            self.ns.b_mi[b] = 0.0
+                            s, l = 1, k - lid_layer
+                            if floor == 1:
+                                s, l = 0, k - self.k_floor + 1
+                            if l >= 0 and l <= 2:
+                                if self.im_m[s, f, i, j, l] > self.cut_grid:
+                                    self.ns.b_mi[b] = self.im_m[s, f, i, j, l]
+                                    self.ns.b_vi[b] = ti.cast(self.im_p[s, f, i, j, l], ti.f64) / ti.cast(self.im_m[s, f, i, j, l], ti.f64)
                         if ti.static(self.gap_walls):
                             down = 1.0 if floor == 1 else -1.0                      # into the wall
                             self.w_sum[b], self.w_w[b] = 0.0, 0.0
@@ -901,7 +976,7 @@ class Engine:
         ti.loop_config(serialize=self.serial)
         for p in range(self.n_pts):
             z = self.x[p][2] * self.inv_dx
-            if z < self.k_floor + 1.6 or z > lid_cells - 2.1:
+            if z < self.k_floor + 1.6 + self.wider or z > lid_cells - 2.1 - self.wider:
                 base = ti.cast(ti.floor(self.x[p] * self.inv_dx - 0.5), ti.i32)
                 b = self.body[p]
                 for o in range(27):
@@ -1195,7 +1270,10 @@ class Engine:
             self._old_walls(self.z_lid, lid_v, k_hi)
             self._old_book(lid_v)
         else:
-            if self._find_nodes(lid, k_hi):
+            layer = self._lid_layer(lid)
+            if self.mirror:
+                self._images(lid, layer, lid_v)
+            if self._find_nodes(lid, k_hi, layer):
                 raise EngineStop(f"LIST_FULL: nodes, bodies, pairs needed {self._list_need()}, room {self.ns.cap}")
             if self.gap_pairs or self.gap_walls:
                 self._surface_sums()
@@ -1365,7 +1443,7 @@ class Engine:
         self.b_tip.fill(0.0)
         self._p2g(k_hi)
         self._grid_speeds(k_hi, 0.0)
-        self._find_nodes(self.z_lid * self.inv_dx, k_hi)
+        self._find_nodes(self.z_lid * self.inv_dx, k_hi, self._lid_layer(self.z_lid * self.inv_dx))
         self._surface_sums()
         self._allowances(self.z_lid * self.inv_dx)
         self.b_tip.from_numpy(tip)
@@ -1544,11 +1622,14 @@ def run_bed(bed, out_dir, *, name, target_gpa, platen_mach, engine_options, stop
     except EngineStop as exc:
         status = str(exc)
     wall = time.monotonic() - t0
-    receipt = dict(label=LABEL, physics_result=False, name=name, status=status, bed=bed.info, bed_sha256=bed.fingerprint(), grid=[bed.nx, bed.ny, bed.nz],
+    sha = lambda f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
+    receipt = dict(label=LABEL, physics_result=False, name=name, status=status, code_sha256=sha(__file__), old_program_sha256=sha(old.__file__),
+                   taichi=".".join(str(q) for q in ti.__version__), arch=str(ti.cfg.arch).split(".")[-1], bed=bed.info, bed_sha256=bed.fingerprint(), grid=[bed.nx, bed.ny, bed.nz],
                    materials=[vars(m) if hasattr(m, "__dict__") else m for m in bed.materials], friction=bed.friction.tolist(),
-                   rules=dict(contact=sim.contact_rule, touch=sim.touch_rule, wall_touch=sim.wall_touch_rule), n_colours=sim.n_colours, dt=sim.dt, v_wall=clk["v_wall"],
+                   rules=dict(contact=sim.contact_rule, touch=sim.touch_rule, wall_touch=sim.wall_touch_rule, leads=[EDGE_LEAD, TIP_LEAD], damping=sim.damping),
+                   resumed_from=None if resume is None else Path(resume).name, n_colours=sim.n_colours, dt=sim.dt, v_wall=clk["v_wall"],
                    target_gpa=target_gpa, platen_mach=platen_mach, points=sim.n_pts, surface_points=sim.n_mark, schedule=sch.report(), wall_s=round(wall, 1),
-                   s_per_step=wall / max(1, sum(1 for _ in frames) * 20), frames=frames)
+                   s_per_step=wall / max(1, len(frames) * 20), frames=frames)
     (out_dir / f"{name}.json").write_text(json.dumps(receipt, indent=1) + "\n")
     np.savez_compressed(out_dir / f"{name}.bodies.npz", am_lid_floor_gpa=np.array(loads))
     return receipt
@@ -1565,7 +1646,7 @@ def main(argv=None):
                     ("--mu-se-se", float, 0.0), ("--hold-steps", int, 400), ("--max-load-steps", int, 160000), ("--damping", float, 0.0), ("--list-fraction", float, 0.35)):
         r.add_argument(k, type=t, default=d)
     r.add_argument("--touch", choices=TOUCH_RULES, required=True)
-    r.add_argument("--wall-touch", choices=TOUCH_RULES, required=True)
+    r.add_argument("--wall-touch", choices=WALL_RULES, required=True)
     r.add_argument("--colours", type=int, nargs=2, default=(4, 12), metavar=("AM", "SE"), help="4 12 at 8 cells per SE, 4 9 at 12 and 14")
     r.add_argument("--stop-after", choices=("load", "hold", "unload"), default="hold")
     r.add_argument("--renumber", type=int, default=None, help="seed: other body numbers, same bed")

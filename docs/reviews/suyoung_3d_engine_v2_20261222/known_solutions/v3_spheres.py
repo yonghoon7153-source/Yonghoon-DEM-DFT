@@ -51,7 +51,7 @@ def main():
     ap.add_argument("--problem", choices=("one", "two"), required=True)
     ap.add_argument("--cells", type=int, required=True)
     ap.add_argument("--touch", choices=("none", "local_gap"), default="local_gap")
-    ap.add_argument("--wall-touch", choices=("none", "local_gap"), default="local_gap")
+    ap.add_argument("--wall-touch", choices=("none", "local_gap", "mirror"), default="local_gap")
     ap.add_argument("--mach", type=float, default=0.005)
     ap.add_argument("--depth-cells", type=float, required=True, help="last d")
     ap.add_argument("--start-gap", type=float, default=START_GAP, help="cells (1 is enough for 'local_gap')")

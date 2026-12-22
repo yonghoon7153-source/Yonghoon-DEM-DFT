@@ -542,6 +542,32 @@ class Walls(TiCase):
         self.assertEqual(fr["p_lid_gpa"], 0.0)
 
 
+    def test_mirror_wall_does_not_give_way(self):
+        """A confined elastic block at 1.5 % strain: lid travel that is not strain in its middle half (cells, both walls).  The lid
+        passes through positions between the nodes."""
+        eng = self.eng
+        mat = eng.Material("SE_elastic", 22.06, 0.36, 1e6, 1.0)
+        cp, _ = eng.wave_speeds(mat)
+        cells, h, w, v, give = 8, 1.5, 3.0 / 8.0, 0.002 * cp, {}
+        for rule in ("local_gap", "mirror"):
+            eng.start("cpu", threads=1)
+            bed = eng.bed_from_bodies([eng.Box((0.0, 0.0, 0.0), (w, w, h), 0, squeeze=v / (h / w))], materials=(mat,), friction=((0.0,),),
+                                      box_um=(w, w, h + 1.0), cells_per_um=cells, lid_um=h)
+            sim = eng.Engine(bed, wall_touch_rule=rule)
+            z0 = sim.points()[:, 2]
+            low, high = np.abs(z0 - 0.25 * h) < 0.1, np.abs(z0 - 0.75 * h) < 0.1
+            for _ in range(22):
+                sim.run(20, -v)
+                fr = sim.frame()
+            z = sim.points()[:, 2]
+            middle = math.log((z[high].mean() - z[low].mean()) / (z0[high].mean() - z0[low].mean()))
+            whole = math.log((sim.z_lid - bed.z_floor) * bed.lx_um / h)
+            give[rule] = (middle - whole) * h * cells
+            self.assertLess(abs(fr["d_slip"]), 0.02 * fr["w_lid"])                  # a wall at rest does no work, the lid only its own
+        print(f"\n  [Walls] at {-whole:.4f} strain both walls give way by " + ", ".join(f"'{k}' {q:+.4f}" for k, q in give.items()) + " cell", end="")
+        self.assertLess(abs(give["mirror"]), 0.25 * give["local_gap"])
+
+
 class Colours(TiCase):
     def three(self):
         """A starts just above C and flies on to B and round again; two colours are enough only if A is painted again."""
@@ -700,7 +726,7 @@ class Gap(TiCase):
 class Restart(TiCase):
     def test_pressed_bed(self):
         cp, _ = self.eng.wave_speeds(self.eng.material_se())
-        frames = self.compare(little_bed(self.eng), -0.05 * cp, dict(touch_rule="local_gap", wall_touch_rule="local_gap"))
+        frames = self.compare(little_bed(self.eng), -0.05 * cp, dict(touch_rule="local_gap", wall_touch_rule="mirror" if SLOW else "local_gap"))
         self.assertGreater(frames[-1]["p_lid_gpa"], 0.0)
         self.assertGreater(frames[-1]["nodes_three_or_more"], 0)
         self.assertGreaterEqual(min(np.diff([f["d_slip"] for f in frames])), -1e-9 * frames[-1]["w_lid"])      # the contact rule never gives energy
@@ -805,6 +831,8 @@ class PackedBed(TiCase):
         with tempfile.TemporaryDirectory() as d:
             whole = self.eng.run_bed(self.bed(), Path(d) / "a", **self.KW)
             self.assertEqual(whole["status"], "OK")
+            self.assertEqual(whole["code_sha256"], hashlib.sha256((HERE / "suyoung_3d_engine_v2.py").read_bytes()).hexdigest())
+            self.assertEqual(whole["old_program_sha256"], LOCKED_SHA256)
             self.assertTrue(whole["schedule"]["reached_target"] and whole["schedule"]["detached"])
             held = [f for f in whole["frames"] if f["phase"] == "hold"]
             print(f"\n  [PackedBed] {whole['schedule']}; at the end of the hold lid {held[-1]['p_lid_gpa']:.3f} floor {held[-1]['p_floor_gpa']:.3f} GPa", end="")
