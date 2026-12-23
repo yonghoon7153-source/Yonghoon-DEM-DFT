@@ -624,6 +624,13 @@
 
     const WATCH_KEY = "re_watchlist_v1";
     const WATCH_ITEM_PREFIX = "re_watchlist_item_v1:";
+    const getSafeStorage = () => {
+      try {
+        return typeof localStorage !== "undefined" ? localStorage : null;
+      } catch (_) {
+        return null;
+      }
+    };
     const getWatchMem = () => {
       if (!window.__RE_WATCHLIST_MEM || !(window.__RE_WATCHLIST_MEM instanceof Map)) {
         window.__RE_WATCHLIST_MEM = new Map();
@@ -633,17 +640,20 @@
     let activeTab = "all";
     let viewMode = "table";
     const watchlist = new Set();
-    function reloadWatchlistFromStorage() {
-      watchlist.clear();
+    function readPersistedWatchlistSet(extraKbs) {
+      const out = new Set();
+      const storage = getSafeStorage();
+      if (!storage) return out;
       const known = new Set();
+      let scannedKeys = false;
       try {
-        const rawW = localStorage.getItem(WATCH_KEY);
+        const rawW = storage.getItem(WATCH_KEY);
         if (rawW) {
           const arrW = JSON.parse(rawW);
           if (Array.isArray(arrW)) {
             arrW.forEach((k) => {
               if (typeof k === "string" && k) {
-                watchlist.add(k);
+                out.add(k);
                 known.add(k);
               }
             });
@@ -652,9 +662,10 @@
       } catch (_) {}
       // R30-03: 지역별 독립 키(re_watchlist_item_v1:<kb>)로 동시 다중 탭 쓰기 경합 손실 0건!
       try {
-        if (typeof localStorage.length === "number" && typeof localStorage.key === "function") {
-          for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
+        if (typeof storage.length === "number" && typeof storage.key === "function") {
+          scannedKeys = true;
+          for (let i = 0; i < storage.length; i++) {
+            const key = storage.key(i);
             if (typeof key === "string" && key.startsWith(WATCH_ITEM_PREFIX)) {
               const kb = key.slice(WATCH_ITEM_PREFIX.length);
               if (kb) known.add(kb);
@@ -662,17 +673,50 @@
           }
         }
       } catch (_) {}
-      if (Array.isArray(rows)) rows.forEach((r) => { if (r && r.kb_code) known.add(String(r.kb_code)); });
-      const mem = getWatchMem();
-      mem.forEach((_, k) => known.add(k));
+      if (!scannedKeys) {
+        try {
+          if (Array.isArray(rows)) rows.forEach((r) => { if (r && r.kb_code) known.add(String(r.kb_code)); });
+        } catch (_) {}
+      }
+      if (Array.isArray(extraKbs)) extraKbs.forEach((k) => { if (typeof k === "string" && k) known.add(k); });
       known.forEach((kb) => {
         try {
-          const v = localStorage.getItem(WATCH_ITEM_PREFIX + kb);
-          if (v === "1") watchlist.add(kb);
-          else if (v === "0") watchlist.delete(kb);
+          const v = storage.getItem(WATCH_ITEM_PREFIX + kb);
+          if (v === "1") out.add(kb);
+          else if (v === "0") out.delete(kb);
         } catch (_) {}
       });
-      // R30-05: localStorage 차단·쿼터 초과 시 메모리 폴백 보존!
+      return out;
+    }
+    function reconcileWatchMemFromStorageEvent(ev) {
+      const mem = getWatchMem();
+      if (!mem.size) return;
+      const k = ev ? ev.key : null;
+      if (!ev || k === null) {
+        mem.clear();
+        return;
+      }
+      if (typeof k === "string" && k.startsWith(WATCH_ITEM_PREFIX)) {
+        mem.delete(k.slice(WATCH_ITEM_PREFIX.length));
+        return;
+      }
+      if (k === WATCH_KEY) {
+        const storage = getSafeStorage();
+        if (!storage) return;
+        Array.from(mem.keys()).forEach((mk) => {
+          try {
+            const v = storage.getItem(WATCH_ITEM_PREFIX + mk);
+            if (v === "1" || v === "0") mem.delete(mk);
+          } catch (_) {}
+        });
+      }
+    }
+    function reloadWatchlistFromStorage(extraKbs) {
+      watchlist.clear();
+      const persistedSet = readPersistedWatchlistSet(extraKbs);
+      persistedSet.forEach((k) => watchlist.add(k));
+      // R30-05 + R31-06: 미반영 메모리 오버라이드만 보류 적용 (스토리지 복구 시 별도 flush·정합)
+      const mem = getWatchMem();
       mem.forEach((saved, kb) => {
         if (saved) watchlist.add(kb);
         else watchlist.delete(kb);
@@ -681,15 +725,26 @@
     reloadWatchlistFromStorage();
     function persistWatchlistItem(kb, nextSaved) {
       let persisted = false;
+      const storage = getSafeStorage();
       try {
-        localStorage.setItem(WATCH_ITEM_PREFIX + kb, nextSaved ? "1" : "0");
-        persisted = true;
+        if (storage) {
+          storage.setItem(WATCH_ITEM_PREFIX + kb, nextSaved ? "1" : "0");
+          persisted = true;
+        }
       } catch (_) {}
       const mem = getWatchMem();
       if (persisted) {
         mem.delete(kb);
-        reloadWatchlistFromStorage();
-        try { localStorage.setItem(WATCH_KEY, JSON.stringify(Array.from(watchlist))); } catch (_) {}
+        // R31-06: 스토리지 복구 시 보류 중이던 메모리 오버라이드도 개별 키로 안전 플러시하고, 레거시 미러는 실제 영속 스냅샷만 기록!
+        Array.from(mem.entries()).forEach(([mk, mv]) => {
+          try {
+            storage.setItem(WATCH_ITEM_PREFIX + mk, mv ? "1" : "0");
+            mem.delete(mk);
+          } catch (_) {}
+        });
+        const persistedOnly = readPersistedWatchlistSet([kb]);
+        try { storage.setItem(WATCH_KEY, JSON.stringify(Array.from(persistedOnly))); } catch (_) {}
+        reloadWatchlistFromStorage([kb]);
       } else {
         mem.set(kb, Boolean(nextSaved));
         if (nextSaved) watchlist.add(kb);
@@ -1288,11 +1343,12 @@
     window.addEventListener("storage", (ev) => {
       const k = ev ? ev.key : null;
       if (!ev || k === null || k === WATCH_KEY || (typeof k === "string" && k.startsWith(WATCH_ITEM_PREFIX))) {
-        reloadWatchlistFromStorage();
+        reconcileWatchMemFromStorageEvent(ev);
+        const singleKb = typeof k === "string" && k.startsWith(WATCH_ITEM_PREFIX) ? k.slice(WATCH_ITEM_PREFIX.length) : null;
+        reloadWatchlistFromStorage(singleKb ? [singleKb] : null);
         if (activeTab === "watchlist") {
           renderPreservingFocus();
         } else {
-          const singleKb = typeof k === "string" && k.startsWith(WATCH_ITEM_PREFIX) ? k.slice(WATCH_ITEM_PREFIX.length) : null;
           updateStarButtonsInPlace(singleKb);
         }
       }

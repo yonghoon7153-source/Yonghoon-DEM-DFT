@@ -34,63 +34,98 @@
     }
   }
 
-  function readReWatchlist(extraKbs) {
+  function readPersistedReWatchlist(extraKbs) {
     const s = new Set();
-    const known = new Set();
     const storage = getSafeStorage();
+    if (!storage) return s;
+    const known = new Set();
     let scannedStorageKeys = false;
-    if (storage) {
-      try {
-        const raw = storage.getItem(RE_WATCHLIST_KEY);
-        if (raw) {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) {
-            arr.forEach((k) => {
-              if (typeof k === "string" && k) {
-                s.add(k);
-                known.add(k);
-              }
-            });
-          }
-        }
-      } catch (_) {}
-      // R30-03: 지역별 독립 키(re_watchlist_item_v1:<kb>)로 동시 다중 탭 쓰기 경합 손실 0건!
-      try {
-        if (typeof storage.length === "number" && typeof storage.key === "function") {
-          scannedStorageKeys = true;
-          for (let i = 0; i < storage.length; i++) {
-            const key = storage.key(i);
-            if (typeof key === "string" && key.startsWith(RE_WATCH_ITEM_PREFIX)) {
-              const kb = key.slice(RE_WATCH_ITEM_PREFIX.length);
-              if (kb) known.add(kb);
+    try {
+      const raw = storage.getItem(RE_WATCHLIST_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          arr.forEach((k) => {
+            if (typeof k === "string" && k) {
+              s.add(k);
+              known.add(k);
             }
+          });
+        }
+      }
+    } catch (_) {}
+    // R30-03: 지역별 독립 키(re_watchlist_item_v1:<kb>)로 동시 다중 탭 쓰기 경합 손실 0건!
+    try {
+      if (typeof storage.length === "number" && typeof storage.key === "function") {
+        scannedStorageKeys = true;
+        for (let i = 0; i < storage.length; i++) {
+          const key = storage.key(i);
+          if (typeof key === "string" && key.startsWith(RE_WATCH_ITEM_PREFIX)) {
+            const kb = key.slice(RE_WATCH_ITEM_PREFIX.length);
+            if (kb) known.add(kb);
           }
         }
-      } catch (_) {}
-    }
-    if (!scannedStorageKeys && state && state.regionsList) {
-      const rLen = typeof readStrictArrayLen === "function" ? readStrictArrayLen(state.regionsList) : -1;
-      for (let i = 0; i < rLen; i++) {
-        const desc = Object.getOwnPropertyDescriptor(state.regionsList, i);
-        const r = desc && "value" in desc ? desc.value : null;
-        if (r && typeof r === "object" && typeof r.kb_code === "string" && r.kb_code) known.add(r.kb_code);
       }
+    } catch (_) {}
+    // R31-05: 스토리지 열거 불가 시에만 지역 목록 폴백을 완전 예외 격리·자체 프로퍼티 기술자 기반으로 순회(적대적 Proxy 예외 전파 0건)!
+    if (!scannedStorageKeys && state && state.regionsList) {
+      try {
+        const rLen = typeof readStrictArrayLen === "function" ? readStrictArrayLen(state.regionsList) : -1;
+        for (let i = 0; i < rLen; i++) {
+          try {
+            const desc = Object.getOwnPropertyDescriptor(state.regionsList, i);
+            const r = desc && "value" in desc ? desc.value : null;
+            if (r && typeof r === "object") {
+              const kbDesc = Object.getOwnPropertyDescriptor(r, "kb_code");
+              if (kbDesc && "value" in kbDesc && typeof kbDesc.value === "string" && kbDesc.value) {
+                known.add(kbDesc.value);
+              }
+            }
+          } catch (_) {}
+        }
+      } catch (_) {}
     }
     if (Array.isArray(extraKbs)) {
       extraKbs.forEach((k) => { if (typeof k === "string" && k) known.add(k); });
     }
+    known.forEach((kb) => {
+      try {
+        const v = storage.getItem(RE_WATCH_ITEM_PREFIX + kb);
+        if (v === "1") s.add(kb);
+        else if (v === "0") s.delete(kb);
+      } catch (_) {}
+    });
+    return s;
+  }
+
+  function reconcileReWatchMemFromStorageEvent(ev) {
     const mem = getWatchlistMemMap();
-    mem.forEach((_, k) => known.add(k));
-    if (storage) {
-      known.forEach((kb) => {
+    if (!mem.size) return;
+    const k = ev ? ev.key : null;
+    if (!ev || k === null) {
+      mem.clear();
+      return;
+    }
+    if (typeof k === "string" && k.startsWith(RE_WATCH_ITEM_PREFIX)) {
+      mem.delete(k.slice(RE_WATCH_ITEM_PREFIX.length));
+      return;
+    }
+    if (k === RE_WATCHLIST_KEY) {
+      const storage = getSafeStorage();
+      if (!storage) return;
+      Array.from(mem.keys()).forEach((mk) => {
         try {
-          const v = storage.getItem(RE_WATCH_ITEM_PREFIX + kb);
-          if (v === "1") s.add(kb);
-          else if (v === "0") s.delete(kb);
+          const v = storage.getItem(RE_WATCH_ITEM_PREFIX + mk);
+          if (v === "1" || v === "0") mem.delete(mk);
         } catch (_) {}
       });
     }
-    // R30-05: localStorage 차단 시 메모리 폴백 보존
+  }
+
+  function readReWatchlist(extraKbs) {
+    const s = readPersistedReWatchlist(extraKbs);
+    // R30-05 + R31-06: 미반영 메모리 오버라이드만 보류 적용 (스토리지 복구 시 별도 flush·정합)
+    const mem = getWatchlistMemMap();
     mem.forEach((saved, kb) => {
       if (saved) s.add(kb);
       else s.delete(kb);
@@ -113,11 +148,16 @@
     const mem = getWatchlistMemMap();
     if (persisted) {
       mem.delete(kb);
-      const merged = readReWatchlist([kb]);
+      // R31-06: 스토리지 복구 시 보류 메모리 오버라이드 개별 키 플러시 + 레거시 미러는 실제 영속 스냅샷만 기록!
+      Array.from(mem.entries()).forEach(([mk, mv]) => {
+        try {
+          storage.setItem(RE_WATCH_ITEM_PREFIX + mk, mv ? "1" : "0");
+          mem.delete(mk);
+        } catch (_) {}
+      });
+      const persistedOnly = readPersistedReWatchlist([kb]);
       try {
-        if (storage) {
-          storage.setItem(RE_WATCHLIST_KEY, JSON.stringify(Array.from(merged)));
-        }
+        storage.setItem(RE_WATCHLIST_KEY, JSON.stringify(Array.from(persistedOnly)));
       } catch (_) {}
     } else {
       mem.set(kb, next);
@@ -209,6 +249,7 @@
   function handleReStorageSync(ev) {
     const k = ev ? ev.key : null;
     if (!ev || k === null || k === RE_WATCHLIST_KEY || (typeof k === "string" && k.startsWith(RE_WATCH_ITEM_PREFIX))) {
+      reconcileReWatchMemFromStorageEvent(ev);
       syncOpenDrawerStarUi();
     }
     if (!ev || k === null || k === RE_RECENT_KEY) {
@@ -6425,8 +6466,9 @@
               const cyEv = Number(ev.clientY);
               const hasPt = Number.isFinite(cxEv) && Number.isFinite(cyEv);
               const prevClick = state && state._lastDongPolyClick;
-              const samePt = Boolean(
-                hasPt && prevClick &&
+              const sameShiftedPt = Boolean(
+                prevClick && prevClick.viewportShifted === true &&
+                hasPt &&
                 Number.isFinite(prevClick.clientX) && Number.isFinite(prevClick.clientY) &&
                 Math.hypot(cxEv - prevClick.clientX, cyEv - prevClick.clientY) <= 10
               );
@@ -6434,15 +6476,29 @@
                 prevClick &&
                 prevClick.kb === initialKb &&
                 (nowTs - prevClick.at) <= 420 &&
-                (prevClick.name === dp.name || samePt)
+                (prevClick.name === dp.name || sameShiftedPt)
               );
               if (state) {
+                const preView = state.mmView && state.mmView.kb === initialKb ? state.mmView : null;
                 state._lastDongPolyClick = isQuickSecond
                   ? null
-                  : { kb: initialKb, name: dp.name, matchedName, wx: lx, wy: ly, clientX: hasPt ? cxEv : null, clientY: hasPt ? cyEv : null, at: nowTs };
+                  : {
+                      kb: initialKb,
+                      name: dp.name,
+                      matchedName,
+                      wx: lx,
+                      wy: ly,
+                      clientX: hasPt ? cxEv : null,
+                      clientY: hasPt ? cyEv : null,
+                      preK: preView && Number.isFinite(preView.k) ? preView.k : 1,
+                      preTx: preView && Number.isFinite(preView.tx) ? preView.tx : 0,
+                      preTy: preView && Number.isFinite(preView.ty) ? preView.ty : 0,
+                      viewportShifted: false,
+                      at: nowTs,
+                    };
                 if (isQuickSecond) {
-                  // R30-02: 고배율(5×) 1회차 클릭 후 자동 패닝으로 인접 동이 커서 아래로 이동해도 동일 화면 좌표 2회차 클릭을 더블클릭(1× 리셋)으로 정확히 인식!
-                  const usePrev = samePt && prevClick.name !== dp.name;
+                  // R30-02 + R31-04: 실제 뷰포트 이동(자동 패닝)이 발생한 경우에만 동일 화면 좌표 다른 동을 더블클릭(1× 리셋)으로 인식!
+                  const usePrev = sameShiftedPt && prevClick.name !== dp.name;
                   state._autoZoomDongDbl = { wx: usePrev ? prevClick.wx : lx, wy: usePrev ? prevClick.wy : ly };
                   if (usePrev && prevClick.matchedName) {
                     targetMatched = prevClick.matchedName;
@@ -6467,7 +6523,7 @@
           }
           const onTogglePeek = (ev) => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
-            // R30-02: 고배율(5×) 매칭 동 1회차 클릭 직후 자동 패닝으로 미매칭 인접 동이 동일 커서 좌표 아래로 이동한 경우에도 더블클릭 리셋 성립!
+            // R30-02 + R31-03 + R31-04: 실제 뷰포트 이동(자동 패닝) 직후 동일 커서 좌표에 미매칭 인접 동이 들어온 경우에만 더블클릭 리셋, 미매칭 키보드 활성화 시 타이머 즉시 초기화!
             if (ev && ev.type === "click") {
               const nowTs = Date.now();
               const cxEv = Number(ev.clientX);
@@ -6477,6 +6533,7 @@
                 prevClick &&
                 prevClick.kb === initialKb &&
                 prevClick.matchedName &&
+                prevClick.viewportShifted === true &&
                 (nowTs - prevClick.at) <= 420 &&
                 Number.isFinite(cxEv) && Number.isFinite(cyEv) &&
                 Number.isFinite(prevClick.clientX) && Number.isFinite(prevClick.clientY) &&
@@ -6490,6 +6547,8 @@
                 return;
               }
               if (state) state._lastDongPolyClick = null;
+            } else if (state) {
+              state._lastDongPolyClick = null;
             }
             const willPeek = !(peekPolyEl === p);
             if (willPeek) setPeekState(p, peekKey, hoverMsg);
@@ -7234,9 +7293,11 @@
     const pinGroups = [];
 
     const ANCHOR_R = 1.5;
-    // 모바일(330px, W=480 -> invPx=1.4545) 포커스 역 마커 외곽 반경(1.65 + 0.85*1.4545 = 2.886) + 앵커 반경/선폭 여유
+    // 모바일(330px, W=480 -> invPx=1.4545) 포커스 역 마커 외곽 반경(1.65 + 0.85*1.4545 = 2.886) + 랜드마크 핀(반경 3.875 + 선폭/여유) 회피
     const ANCHOR_ST_CLEAR = 5.05;
     const LINE_ST_CLEAR = 4.05;
+    const ANCHOR_LM_CLEAR = 6.2;
+    const LINE_LM_CLEAR = 5.4;
     const segPtDist = (ax, ay, bx, by, px_, py_) => {
       const vx = bx - ax, vy = by - ay;
       const d2 = vx * vx + vy * vy;
@@ -7252,28 +7313,32 @@
       const rPx = Number(px.toFixed(2));
       const rPy = Number(py.toFixed(2));
       item.hasAnchorDot = false;
-      // R2-P1-07 + R5-P2: 0.5 SVG 단위 초과 이동 핀에 원위치 연결선·점 표시하되 지하철 역 마커 위 겹침(0건) 원천 회피!
+      // R2-P1-07 + R5-P2 + R31-01: 0.5 SVG 단위 초과 이동 핀에 원위치 연결선·점 표시하되 지하철 역·랜드마크 마커 위 겹침(0건) 원천 회피!
       if (Math.hypot(rPx - rOx, rPy - rOy) > 0.5 || Math.hypot(px - origX, py - origY) > 0.5) {
         const vx = px - origX, vy = py - origY;
         const segLen = Math.hypot(vx, vy);
         let tStart = 0;
         let origNearSt = false;
-        for (let si = 0; si < mmStationDots.length; si++) {
-          const st = mmStationDots[si];
-          const d0 = Math.hypot(origX - st.x, origY - st.y);
-          if (d0 < ANCHOR_ST_CLEAR) origNearSt = true;
-          if (d0 < LINE_ST_CLEAR && segLen > 1e-6) {
-            // Compute exit parameter t where ray (orig + t*v) leaves circle (st, LINE_ST_CLEAR)
-            const fx = origX - st.x, fy = origY - st.y;
+        const checkAnchorObstacle = (ox_, oy_, anchorClr, lineClr) => {
+          const d0 = Math.hypot(origX - ox_, origY - oy_);
+          if (d0 < anchorClr) origNearSt = true;
+          if (d0 < lineClr && segLen > 1e-6) {
+            const fx = origX - ox_, fy = origY - oy_;
             const aQ = vx * vx + vy * vy;
             const bQ = 2 * (fx * vx + fy * vy);
-            const cQ = fx * fx + fy * fy - LINE_ST_CLEAR * LINE_ST_CLEAR;
+            const cQ = fx * fx + fy * fy - lineClr * lineClr;
             const disc = bQ * bQ - 4 * aQ * cQ;
             if (disc >= 0) {
               const tExit = (-bQ + Math.sqrt(disc)) / (2 * aQ);
               if (tExit > tStart) tStart = Math.min(1, tExit + 0.01);
             }
           }
+        };
+        for (let si = 0; si < mmStationDots.length; si++) {
+          checkAnchorObstacle(mmStationDots[si].x, mmStationDots[si].y, ANCHOR_ST_CLEAR, LINE_ST_CLEAR);
+        }
+        for (let li = 0; li < mmLandmarkItems.length; li++) {
+          checkAnchorObstacle(mmLandmarkItems[li].x, mmLandmarkItems[li].y, ANCHOR_LM_CLEAR, LINE_LM_CLEAR);
         }
         const lx1 = origX + vx * tStart;
         const ly1 = origY + vy * tStart;
@@ -7285,6 +7350,15 @@
             if (segPtDist(lx1, ly1, px, py, st.x, st.y) < LINE_ST_CLEAR - 0.15) {
               lineHitsStation = true;
               break;
+            }
+          }
+          if (!lineHitsStation) {
+            for (let li = 0; li < mmLandmarkItems.length; li++) {
+              const lm = mmLandmarkItems[li];
+              if (segPtDist(lx1, ly1, px, py, lm.x, lm.y) < LINE_LM_CLEAR - 0.15) {
+                lineHitsStation = true;
+                break;
+              }
             }
           }
         }
@@ -7804,9 +7878,10 @@
                 break;
               }
             }
-            // 선택 단지가 밀집 핀·역으로 근거리 슬롯에 못 들어가면 전체 캔버스 격자 탐색으로 충돌·역지시선 0건 외부 콜아웃 배치!
-            if (!chosen && item.isSelectedCx && maxLx > minLx && maxLy > minLy) {
-              for (const reqLead of [true, false]) {
+            // R31-02: 선택 단지뿐 아니라 대표(flagship)·활성 동 단지도 근거리 슬롯이 막히면 전체 캔버스 격자 탐색으로 비충돌·청정 지시선 콜아웃 복원!
+            if (!chosen && (item.isSelectedCx || item.isFlagship || item.isActiveDong) && maxLx > minLx && maxLy > minLy) {
+              const leadModes = (item.isSelectedCx || item.isActiveDong) ? [true, false] : [true];
+              for (const reqLead of leadModes) {
                 let bestFree = null;
                 let bestDist = 1e9;
                 const cols = 12, rows = 9;
@@ -8030,6 +8105,14 @@
     }
 
     renderDynamicLabelsAndZoom();
+    // R31-04: 1회차 동 클릭 후 실제 뷰포트 이동(자동 패닝/배율 변경) 여부를 기록해 비이동 1× 인접동 클릭이 더블클릭으로 오인되지 않도록 보장!
+    if (state && state._lastDongPolyClick && state._lastDongPolyClick.kb === initialKb) {
+      const lc = state._lastDongPolyClick;
+      lc.viewportShifted = Boolean(
+        Math.hypot(mmTx - (lc.preTx || 0), mmTy - (lc.preTy || 0)) > 0.5 ||
+        Math.abs(mmK - (lc.preK || 1)) > 0.001
+      );
+    }
 
     // 실제 브라우저 환경에서만 비겹침 하단 툴바(+/−/⌂/크게보기) + 드래그 패닝 + 핀치줌 + ResizeObserver 연결 (Node 샌드박스 테스트 안전!)
     if (typeof window !== "undefined" && typeof window.addEventListener === "function" && container.classList) {
@@ -8471,6 +8554,7 @@
         const cxEv = Number(ev.clientX), cyEv = Number(ev.clientY);
         if (
           prevClick && prevClick.kb === initialKb && prevClick.matchedName &&
+          prevClick.viewportShifted === true &&
           (nowTs - prevClick.at) <= 420 &&
           Number.isFinite(cxEv) && Number.isFinite(cyEv) &&
           Number.isFinite(prevClick.clientX) && Number.isFinite(prevClick.clientY) &&

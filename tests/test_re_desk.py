@@ -10198,10 +10198,30 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
         const diffTarget = p5xB.matched.find(el => el.attrs["data-admin-dong"] !== p5xA.matched[0].attrs["data-admin-dong"]) || p5xB.unmatched[0];
         if (diffTarget) diffTarget.dispatch("click", { clientX: 40, clientY: 110 });
         const kAfter5xShiftDbl = mmState.mmView ? mmState.mmView.k : 5.0;
+        // R31-03: Unmatched dong keyboard Enter clears pending click timer -> subsequent single mouse click at 5x MUST NOT reset!
+        mmState.mmView = { kb: "4113300000", k: 5.0, tx: -1320, ty: -430, h: 365 };
+        box = new FakeEl("div");
+        renderDongMinimap(box, detJw, ggDongs["4113300000"], null);
+        const p5xKb1 = findPolys(box);
+        if (p5xKb1.matched[0]) p5xKb1.matched[0].dispatch("click", { clientX: 40, clientY: 110 });
+        const p5xKb2 = findPolys(box);
+        if (p5xKb2.unmatched[0]) p5xKb2.unmatched[0].dispatch("keydown", { key: "Enter" });
+        if (p5xKb2.matched[0]) p5xKb2.matched[0].dispatch("click", { clientX: 40, clientY: 110 });
+        const kAfterUnmatchedKb = mmState.mmView ? mmState.mmView.k : 1.0;
+        // R31-04: Adjacent dong clicks within 10px at 1x WITHOUT viewport shift MUST NOT become double-click!
+        const seoulDongsAll = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/seoul_dongs.json"), "utf8")).by_gu;
+        const detSeocho = allDetails["1165000000"];
+        mmState.mmView = null;
+        mmState._lastDongPolyClick = null;
+        box = new FakeEl("div");
+        renderDongMinimap(box, detSeocho, seoulDongsAll["1165000000"], null);
+        const scP1 = findPolys(box).matched.find(el => el.attrs["data-admin-dong"] === "반포본동");
+        if (scP1) scP1.dispatch("click", { clientX: 108, clientY: 94 });
+        const scP2 = findPolys(box).matched.find(el => el.attrs["data-admin-dong"] === "방배본동");
+        if (scP2) scP2.dispatch("click", { clientX: 108, clientY: 103 });
+        const kAfterAdj1xClicks = mmState.mmView ? mmState.mmView.k : 1;
 
-        // R30-01: 모바일 330×256, 1× 용인시 수지구(4146500000)에서 모든 지시선(<line>)이 수지생태공원 등 랜드마크 중심과 비접촉(> 4.8 SVG units)!
-        const detSuji = allDetails["4146500000"];
-        const sujiBox = new FakeEl("div");
+        // R30-01 + R31-01 + R31-02: 모바일 330×256, 1× 전 67개 구·시 기본 가격 라벨 >= 116(일산서구·수지구·화성시 활성동 포함) + gCallouts·gAnchors 모두 랜드마크 비접촉(서초구 반포한강공원·수지구 수지생태공원 0건)!
         const mobMmDoc = {
           createElementNS: (ns, t) => {
             const el = new FakeEl(t);
@@ -10212,7 +10232,7 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
           documentElement: { getAttribute: () => null },
         };
         const sujiState = { geo: geoMain, selectedComplexName: null, mmView: null };
-        const renderSuji = new Function(
+        const renderMobMm = new Function(
           "document", "window", "state", "svgEl", "polyToD", "lineToD", "rectsOverlap", "COS_LAT", "selectDongInDrawer",
           mLms + "\n" + mapSrc.slice(iS, iE) + "\nreturn renderDongMinimap;"
         )(mobMmDoc, { innerWidth: 375 }, sujiState, (t, a, txt) => {
@@ -10221,26 +10241,40 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
           if (txt != null) e.textContent = String(txt);
           return e;
         }, polyToD, lineToD, rectsOverlap, COS_LAT, () => {});
-        renderSuji(sujiBox, detSuji, ggDongs["4146500000"], null);
-        const sInner = sujiBox.children[0].children[1];
-        const sLmG = sInner.children.find(c => (c.attrs.class || "").includes("re-mm-landmarks"));
-        const sCallG = sInner.children[sInner.children.length - 1];
         const segDist = (ax, ay, bx, by, px, py) => {
           const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
           const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
           return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
         };
-        const sujiLms = (sLmG ? sLmG.children[0].children : []).map(g => {
-          const t = parseTS(g.attrs.transform);
-          return { name: g.attrs["data-mm-landmark"], x: t.tx, y: t.ty };
-        });
-        let sujiLeaderHits = 0;
-        for (const ln of sCallG.children.filter(c => c.tagName === "line")) {
-          const x1 = parseFloat(ln.attrs.x1), y1 = parseFloat(ln.attrs.y1), x2 = parseFloat(ln.attrs.x2), y2 = parseFloat(ln.attrs.y2);
-          for (const lm of sujiLms) {
-            if (segDist(x1, y1, x2, y2, lm.x, lm.y) <= 4.5) sujiLeaderHits++;
+        let mob67TotalLabels = 0, mob67AllLeaderHits = 0, ilsanMobLabels = 0, sujiMobLabels = 0, hwaseongActLabels = 0;
+        for (const [kb_, det_] of Object.entries(allDetails)) {
+          sujiState.mmView = null;
+          const b_ = new FakeEl("div");
+          const ps_ = seoulDongsAll[kb_] || ggDongs[kb_] || null;
+          renderMobMm(b_, det_, ps_, null);
+          const gi_ = b_.children[0].children[1];
+          const glm_ = gi_.children.find(c => (c.attrs.class || "").includes("re-mm-landmarks"));
+          const ganc_ = gi_.children[gi_.children.length - 3];
+          const gcal_ = gi_.children[gi_.children.length - 1];
+          const lms_ = (glm_ ? glm_.children[0].children : []).map(g => { const t = parseTS(g.attrs.transform); return { x: t.tx, y: t.ty }; });
+          const txts_ = gcal_.children.filter(c => c.tagName === "text");
+          mob67TotalLabels += txts_.length;
+          if (kb_ === "4128700000") ilsanMobLabels = txts_.length;
+          if (kb_ === "4146500000") sujiMobLabels = txts_.length;
+          for (const ln of [...gcal_.children, ...ganc_.children].filter(c => c.tagName === "line")) {
+            const x1 = parseFloat(ln.attrs.x1), y1 = parseFloat(ln.attrs.y1), x2 = parseFloat(ln.attrs.x2), y2 = parseFloat(ln.attrs.y2);
+            for (const lm of lms_) if (segDist(x1, y1, x2, y2, lm.x, lm.y) <= 4.5) mob67AllLeaderHits++;
+          }
+          if (kb_ === "4159000000") {
+            sujiState.mmView = null;
+            const bH = new FakeEl("div");
+            const dH = (det_.dongs.find(d => d.name.includes("반송") || d.name.includes("병점")) || det_.dongs[0]).name;
+            renderMobMm(bH, det_, ps_, dH);
+            const giH = bH.children[0].children[1];
+            hwaseongActLabels = giH.children[giH.children.length - 1].children.filter(c => c.tagName === "text").length;
           }
         }
+        const sujiLeaderHits = mob67AllLeaderHits;
 
         // P2-04 + P2-06 + P2-07: Screener 16 sorts, card retry, mobile star in .re-scr-name, cross-tab watchlist read-modify-write!
         (async () => {
@@ -10617,6 +10651,38 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
           fLs.setItem(`re_watchlist_item_v1:${kbB}`, "1");
           (fWinL.get("storage") || []).forEach(fn => fn({ key: `re_watchlist_item_v1:${kbB}` }));
           const failedGeoDrawerStarSynced = Boolean(fById["re-drawer-star"] && fById["re-drawer-star"].getAttribute("aria-pressed") === "true");
+          // R31-05: Throwing Proxy on state.regionsList + storage without .key() MUST NOT throw on star toggle!
+          const origRegionsList = fWin.__RE_STATE.regionsList;
+          const origFKey = fLs.key;
+          delete fLs.key;
+          fWin.__RE_STATE.regionsList = new Proxy([], {
+            get(_, prop) { if (prop === "length") throw new Error("proxy length throw"); return undefined; },
+            getOwnPropertyDescriptor() { throw new Error("proxy gopd throw"); },
+          });
+          let proxyStarNoThrow = true;
+          try {
+            const sbP = fById["re-drawer-star"];
+            if (sbP && sbP._ev && sbP._ev.click) sbP._ev.click.forEach(fn => fn({ type: "click" }));
+          } catch (_) { proxyStarNoThrow = false; }
+          fWin.__RE_STATE.regionsList = origRegionsList;
+          fLs.key = origFKey;
+          // R31-06: Blocked storage -> save A -> recover storage -> save B -> other tab removes A ("0") -> original tab MUST NOT keep stale A!
+          const origFSet = fLs.setItem;
+          fLs.setItem = () => { throw new Error("blocked"); };
+          await fWin.openReRegionDrawer(kbA, null, null, null);
+          if (fById["re-drawer-star"] && fById["re-drawer-star"]._ev && fById["re-drawer-star"]._ev.click) {
+            fById["re-drawer-star"]._ev.click.forEach(fn => fn({ type: "click" })); // saves kbA in memory
+          }
+          fLs.setItem = origFSet; // storage recovers!
+          await fWin.openReRegionDrawer(kbB, null, null, null);
+          if (fById["re-drawer-star"] && fById["re-drawer-star"]._ev && fById["re-drawer-star"]._ev.click) {
+            fById["re-drawer-star"]._ev.click.forEach(fn => fn({ type: "click" })); // toggles kbB & flushes kbA
+          }
+          // Another tab removes kbA via tombstone + fires storage event
+          await fWin.openReRegionDrawer(kbA, null, null, null);
+          fLs.setItem(`re_watchlist_item_v1:${kbA}`, "0");
+          (fWinL.get("storage") || []).forEach(fn => fn({ key: `re_watchlist_item_v1:${kbA}` }));
+          const recoveredStorageReconciled = Boolean(fById["re-drawer-star"] && fById["re-drawer-star"].getAttribute("aria-pressed") === "false");
 
           console.log(JSON.stringify({
             totalCx, dsrViolations, falseCashOnly,
@@ -10625,13 +10691,14 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
             anseongCashOnly: anseongEst && anseongEst.cashOnly,
             anseongNeeded: anseongEst && anseongEst.loanNeededWon,
             jwLmCount: lmBoxes.length, jwLmLblCount, jwLmHits, sujiLeaderHits,
-            kBeforeDbl, kAfterKbThenClick, kAfterDbl, kAfter5xShiftDbl,
+            mob67TotalLabels, ilsanMobLabels, sujiMobLabels, hwaseongActLabels,
+            kBeforeDbl, kAfterKbThenClick, kAfterDbl, kAfter5xShiftDbl, kAfterUnmatchedKb, kAfterAdj1xClicks,
             hasCardRetry, cardRetryRestored, starInNameCell,
             sortRes, customWatchEvents, savedAfterCrossTab, savedAfterConcRmAdd,
             starInPlaceKeptFocus, blockedStarKept,
             hadCacheBefore, hadCacheAfter, drawerStarSynced,
             oldChipDetached, recentFocusRestored, scrFocusRestored, scrFallbackToQ,
-            recentStorageFocusKept, failedGeoDrawerStarSynced,
+            recentStorageFocusKept, failedGeoDrawerStarSynced, proxyStarNoThrow, recoveredStorageReconciled,
           }));
         })();
         """
@@ -10646,8 +10713,10 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
         assert r29_res["anseongCashOnly"] is False and r29_res["anseongNeeded"] > 1_000_000
         assert r29_res["jwLmCount"] >= 2 and r29_res["jwLmLblCount"] >= 2 and r29_res["jwLmHits"] == 0
         assert r29_res["sujiLeaderHits"] == 0
+        assert r29_res["mob67TotalLabels"] >= 116 and r29_res["ilsanMobLabels"] >= 1 and r29_res["sujiMobLabels"] >= 2 and r29_res["hwaseongActLabels"] >= 1
         assert r29_res["kBeforeDbl"] <= 1.01 and r29_res["kAfterKbThenClick"] <= 1.01 and r29_res["kAfterDbl"] >= 1.59
         assert r29_res["kAfter5xShiftDbl"] <= 1.01
+        assert r29_res["kAfterUnmatchedKb"] >= 4.5 and r29_res["kAfterAdj1xClicks"] <= 1.01
         assert r29_res["hasCardRetry"] is True and r29_res["cardRetryRestored"] is True and r29_res["starInNameCell"] is True
         assert r29_res["sortRes"]["signal"]["secondSort"] == "signal_asc" and r29_res["sortRes"]["signal"]["changed"] is True
         assert r29_res["sortRes"]["dd2y"]["secondSort"] == "dd2y_desc" and r29_res["sortRes"]["dd2y"]["changed"] is True
@@ -10660,3 +10729,4 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
         assert r29_res["oldChipDetached"] is True and r29_res["recentFocusRestored"] is True
         assert r29_res["scrFocusRestored"] is True and r29_res["scrFallbackToQ"] is True
         assert r29_res["recentStorageFocusKept"] is True and r29_res["failedGeoDrawerStarSynced"] is True
+        assert r29_res["proxyStarNoThrow"] is True and r29_res["recoveredStorageReconciled"] is True
