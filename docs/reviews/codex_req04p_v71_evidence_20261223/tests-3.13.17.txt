@@ -1,0 +1,215 @@
+test_A102_exact_shares_at_k10_k50_k90 (__main__.TestAreaQuantile.test_A102_exact_shares_at_k10_k50_k90) ... ok
+test_A102_face_order_does_not_matter (__main__.TestAreaQuantile.test_A102_face_order_does_not_matter) ... ok
+test_C103_29_of_290_is_ten_percent (__main__.TestAreaQuantile.test_C103_29_of_290_is_ten_percent) ... ok
+test_C103_A102_flag_belongs_to_the_merged_value (__main__.TestAreaQuantile.test_C103_A102_flag_belongs_to_the_merged_value) ... ok
+test_C103_fifteen_digit_copy_changes_the_answer (__main__.TestAreaQuantile.test_C103_fifteen_digit_copy_changes_the_answer) ... ok
+test_against_the_definition_by_enumeration (__main__.TestAreaQuantile.test_against_the_definition_by_enumeration)
+Every small case: p_k = smallest x with 100 * area(values <= x) >= k * total (written out directly). ... ok
+test_count_and_area_differ_on_purpose (__main__.TestAreaQuantile.test_count_and_area_differ_on_purpose) ... ok
+test_count_rule_is_v6_unchanged (__main__.TestAreaQuantile.test_count_rule_is_v6_unchanged) ... ok
+test_empty_zero_area_and_single_value (__main__.TestAreaQuantile.test_empty_zero_area_and_single_value) ... ok
+test_refuses_bad_input (__main__.TestAreaQuantile.test_refuses_bad_input) ... ok
+test_G1_settling (__main__.TestDecision.test_G1_settling) ... ok
+test_G2_force_source_and_dumps (__main__.TestDecision.test_G2_force_source_and_dumps) ... ok
+test_G3_PA07_every_face_is_missed (__main__.TestDecision.test_G3_PA07_every_face_is_missed) ... ok
+test_G3_area_source (__main__.TestDecision.test_G3_area_source) ... ok
+test_G3_numbers_of_the_faces_and_particles (__main__.TestDecision.test_G3_numbers_of_the_faces_and_particles) ... ok
+test_G3_requested_radii (__main__.TestDecision.test_G3_requested_radii)
+All three W runs of the bed carry the same bad list, so only the radius reasons are left; every bad bond is counted. ... ok
+test_G3_strength_belongs_to_W_and_radius (__main__.TestDecision.test_G3_strength_belongs_to_W_and_radius) ... ok
+test_G4_C104_no_normal_to_compare (__main__.TestDecision.test_G4_C104_no_normal_to_compare) ... ok
+test_G4_PA04_only_a_run_that_is_in_a_pair_can_pass (__main__.TestDecision.test_G4_PA04_only_a_run_that_is_in_a_pair_can_pass) ... ok
+test_G4_W_check (__main__.TestDecision.test_G4_W_check) ... ok
+test_G6_a_run_with_nothing_to_exclude (__main__.TestDecision.test_G6_a_run_with_nothing_to_exclude) ... ok
+test_G6_exclusions_and_survivors (__main__.TestDecision.test_G6_exclusions_and_survivors) ... ok
+test_HOLD_wins_over_NA_and_every_reason_is_kept (__main__.TestDecision.test_HOLD_wins_over_NA_and_every_reason_is_kept) ... ok
+test_PA01_reasons_add_up_in_every_combination (__main__.TestDecision.test_PA01_reasons_add_up_in_every_combination)
+Seven things that can go wrong, all 128 combinations: the reasons of a cell are the reasons of its parts, none hides another. ... ok
+test_all_72_cells_of_a_clean_campaign_are_GO (__main__.TestDecision.test_all_72_cells_of_a_clean_campaign_are_GO) ... ok
+test_garbage_is_a_technical_hold_not_a_crash (__main__.TestDecision.test_garbage_is_a_technical_hold_not_a_crash) ... ok
+test_nothing_is_dropped_without_a_reason (__main__.TestDecision.test_nothing_is_dropped_without_a_reason) ... ok
+test_A103_same_phi_different_strength (__main__.TestFaces.test_A103_same_phi_different_strength) ... ok
+test_A201_phi_above_one_is_not_cut (__main__.TestFaces.test_A201_phi_above_one_is_not_cut) ... ok
+test_C101_only_the_last_bond_makes_a_face_unbonded (__main__.TestFaces.test_C101_only_the_last_bond_makes_a_face_unbonded) ... ok
+test_C101_radii_1_7_and_5_5_are_different_faces (__main__.TestFaces.test_C101_radii_1_7_and_5_5_are_different_faces) ... ok
+test_C107_phi_and_strength_use_the_same_radius_as_the_coefficients (__main__.TestFaces.test_C107_phi_and_strength_use_the_same_radius_as_the_coefficients) ... ok
+test_PA07_a_closed_cell_has_no_missing_face (__main__.TestFaces.test_PA07_a_closed_cell_has_no_missing_face) ... ok
+test_orientation_edges_are_the_written_numbers (__main__.TestFaces.test_orientation_edges_are_the_written_numbers) ... ok
+test_refuses_records_that_do_not_fit (__main__.TestFaces.test_refuses_records_that_do_not_fit) ... ok
+test_the_order_of_the_bonds_does_not_matter (__main__.TestFaces.test_the_order_of_the_bonds_does_not_matter) ... ok
+test_A101_every_required_column_and_the_sentence (__main__.TestFiles.test_A101_every_required_column_and_the_sentence) ... ok
+test_A102_order_and_names_of_faces_do_not_matter (__main__.TestFiles.test_A102_order_and_names_of_faces_do_not_matter) ... ok
+test_A202_three_W_runs_share_one_bond_list (__main__.TestFiles.test_A202_three_W_runs_share_one_bond_list) ... ok
+test_C101_shortened_bond_list_or_edited_value_is_refused (__main__.TestFiles.test_C101_shortened_bond_list_or_edited_value_is_refused) ... ok
+test_C103_an_area_keeps_its_digits_through_the_file (__main__.TestFiles.test_C103_an_area_keeps_its_digits_through_the_file) ... ok
+test_C106_PA09_the_inside_table_keeps_both_pairs (__main__.TestFiles.test_C106_PA09_the_inside_table_keeps_both_pairs) ... ok
+test_PA02_every_sentence_says_what_its_table_says (__main__.TestFiles.test_PA02_every_sentence_says_what_its_table_says) ... ok
+test_PA02_the_sentence_has_both_rows_and_both_weights (__main__.TestFiles.test_PA02_the_sentence_has_both_rows_and_both_weights) ... ok
+test_PA06_every_label_reaches_both_files (__main__.TestFiles.test_PA06_every_label_reaches_both_files) ... ok
+test_PA07_the_reader_misses_no_line (__main__.TestFiles.test_PA07_the_reader_misses_no_line) ... ok
+test_PA09_a_3p0_file_does_not_tell_what_the_2p5_hold_did (__main__.TestFiles.test_PA09_a_3p0_file_does_not_tell_what_the_2p5_hold_did)
+The two interval columns stay inside: from a 3.0 file the breaks of a held 2.5 cell cannot be worked out. ... ok
+test_PA10_every_column_of_every_file_is_what_the_text_says (__main__.TestFiles.test_PA10_every_column_of_every_file_is_what_the_text_says)
+All files, every column: the expected values come from `Text` (raw input + registration text, no module function). ... ok
+test_PA10_one_cell_written_out_by_hand (__main__.TestFiles.test_PA10_one_cell_written_out_by_hand)
+Literal values, so that a mistake shared by the module and `Text` is seen too (F_rc 84.119 MPa · π · 0.25² = 16.517 uN for a = 0.25). ... ok
+test_PA10_the_expected_values_are_not_all_zero_or_alike (__main__.TestFiles.test_PA10_the_expected_values_are_not_all_zero_or_alike)
+The comparison above can only see a wrong column if the right one is not 0, not blank and not the same everywhere. ... ok
+test_PA13_C102_nothing_of_the_other_state_is_in_the_copy (__main__.TestFiles.test_PA13_C102_nothing_of_the_other_state_is_in_the_copy) ... ok
+test_PA15_ordinary_double_arithmetic_differs_only_in_the_last_digit (__main__.TestFiles.test_PA15_ordinary_double_arithmetic_differs_only_in_the_last_digit) ... ok
+test_hash_is_the_hash_of_that_very_copy (__main__.TestFiles.test_hash_is_the_hash_of_that_very_copy) ... ok
+test_same_files_from_floats_and_from_text (__main__.TestFiles.test_same_files_from_floats_and_from_text) ... ok
+test_the_copy_alone_gives_the_same_numbers (__main__.TestFiles.test_the_copy_alone_gives_the_same_numbers) ... ok
+test_the_numbers_of_the_particles_do_not_matter (__main__.TestFiles.test_the_numbers_of_the_particles_do_not_matter)
+Numbered the other way round (9 - p) the cells at the plates come first.  A pair is still written i < j, so its normal turns round too. ... ok
+test_PA16_one_number_has_one_text (__main__.TestNumbers.test_PA16_one_number_has_one_text) ... ok
+test_refuses_text_that_python_versions_read_differently (__main__.TestNumbers.test_refuses_text_that_python_versions_read_differently) ... ok
+test_the_text_is_the_number (__main__.TestNumbers.test_the_text_is_the_number) ... ok
+test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed (__main__.TestPA71.test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed) ... ok
+test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect (__main__.TestPA71.test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect)
+The bed-wide faults one by one, and with a second defect in the same run or in its partner: all eight cells stay. ... ok
+test_PA71_01_a_run_given_twice (__main__.TestPA71.test_PA71_01_a_run_given_twice) ... ok
+test_PA71_01_all_pairs_of_a_small_set_of_defects (__main__.TestPA71.test_PA71_01_all_pairs_of_a_small_set_of_defects)
+Any two defects of the bed together hold at least what each of them holds alone.  Only the text's own five may take an excess away (not tried here). ... ok
+test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own (__main__.TestPA71.test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own) ... ok
+test_PA71_01_one_break_reported_twice (__main__.TestPA71.test_PA71_01_one_break_reported_twice)
+The same step twice: the bond did break, and the list has a defect of its own (that run).  Two steps: nobody knows when, so it is no break, and the dump speaks against the bond being alive. ... ok
+test_PA71_01_runs_whose_settings_nobody_knows_are_not_compared (__main__.TestPA71.test_PA71_01_runs_whose_settings_nobody_knows_are_not_compared)
+All three main runs lack the time step, and one shows an excess: the bed is held because nothing says that the runs are the same calculation, not because W leaks. ... ok
+test_PA71_01_the_same_bad_list_in_every_run_does_not_stop_the_count (__main__.TestPA71.test_PA71_01_the_same_bad_list_in_every_run_does_not_stop_the_count)
+A bond of an unknown particle in all four runs: no inner bonds are known, so nothing can be compared, and nothing breaks off. ... ok
+test_PA71_01_where_the_text_takes_a_run_out_of_the_pairs (__main__.TestPA71.test_PA71_01_where_the_text_takes_a_run_out_of_the_pairs)
+Five things take a run out of the comparison.  Then an excess is not looked for; what that run says about the whole bed is still counted. ... ok
+test_PA71_02_one_file_in_two_places (__main__.TestPA71.test_PA71_02_one_file_in_two_places) ... ok
+test_PA71_03_the_S3_step_is_a_whole_number (__main__.TestPA71.test_PA71_03_the_S3_step_is_a_whole_number) ... ok
+test_PA71_04_a_defect_of_the_input_holds_both_holds (__main__.TestPA71.test_PA71_04_a_defect_of_the_input_holds_both_holds) ... ok
+test_PA71_05_a_pass_needs_a_partner_that_leaves (__main__.TestPA71.test_PA71_05_a_pass_needs_a_partner_that_leaves)
+W 0.28 is held at 2.5 only.  W 0.56 passes at 3.0, where both leave, and not at 2.5; with an unbroken W 0.11 it has a partner at 2.5 too. ... ok
+test_PA71_05_the_neighbours_say_nothing_about_a_held_run (__main__.TestPA71.test_PA71_05_the_neighbours_say_nothing_about_a_held_run)
+W 0.28 is held for a reason of its own.  Whatever broke in it and when, every file that leaves is the same, letter by letter. ... ok
+test_PA71_05_what_follows_from_the_copy_of_the_other_hold (__main__.TestPA71.test_PA71_05_what_follows_from_the_copy_of_the_other_hold)
+What the text names as still following: a run without a break at the end of 3.0 had the same bonds at the end of 2.5, so its two copies agree face by face. ... ok
+test_PA71_05_what_the_name_survivor_mismatch_says (__main__.TestPA71.test_PA71_05_what_the_name_survivor_mismatch_says)
+The text's fourth item: in the comparison arm the name may mean that a broken bond was still in the dump (so one had broken); in the main arm that holds the whole bed, and the name alone means a stranger. ... ok
+test_PA71_06_a_number_has_at_most_18_digits (__main__.TestPA71.test_PA71_06_a_number_has_at_most_18_digits)
+What the reader of the copy refuses has to hold its run; the files of the other bed leave all the same. ... ok
+test_PA71_06_an_area_no_number_can_carry (__main__.TestPA71.test_PA71_06_an_area_no_number_can_carry) ... ok
+test_PA71_07_a_living_bond_that_is_not_in_the_dump (__main__.TestPA71.test_PA71_07_a_living_bond_that_is_not_in_the_dump)
+Bond 36 of W 0.28 breaks at 15300 and its neighbours carry 3 % more.  Without the line of the event this is a missing bond, not a leak of W. ... ok
+test_PA71_07_events_and_dump_have_to_agree (__main__.TestPA71.test_PA71_07_events_and_dump_have_to_agree)
+The other direction: an event says that bond 37 broke, and the dump still has its forces.  The run cannot be called broken, so its excess is not let go. ... ok
+test_PA71_08_text_that_is_not_a_number (__main__.TestPA71.test_PA71_08_text_that_is_not_a_number) ... ok
+test_PA71_09_a_comparison_run_on_its_own_is_compared_with_nothing (__main__.TestPA71.test_PA71_09_a_comparison_run_on_its_own_is_compared_with_nothing)
+No main run of its bed is there: a radius that cannot be read is a defect of that run, and nothing is said about a bed. ... ok
+test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm (__main__.TestPA71.test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm) ... ok
+test_PA71_09_the_runs_of_a_bed_have_one_bed (__main__.TestPA71.test_PA71_09_the_runs_of_a_bed_have_one_bed) ... ok
+test_PA71_10_a_bond_written_twice (__main__.TestPA71.test_PA71_10_a_bond_written_twice)
+Every bond twice in all four runs doubled phi, sigma and G and left as GO. ... ok
+test_PA71_10_the_comparison_arm_has_one_radius (__main__.TestPA71.test_PA71_10_the_comparison_arm_has_one_radius)
+31 and 32 join the same pair.  In the comparison arm both have 0.25, so only the main arm can tell two bonds from one bond written twice. ... ok
+test_PA71_11_bonds_without_a_face_are_named_on_every_file (__main__.TestPA71.test_PA71_11_bonds_without_a_face_are_named_on_every_file) ... ok
+test_PA71_12_the_order_of_the_runs_says_nothing (__main__.TestPA71.test_PA71_12_the_order_of_the_runs_says_nothing) ... ok
+test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump (__main__.TestPA71.test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump)
+A dump that lists all S3 bonds and leaves the dead ones empty: the same as one that lists the living ones, so no reason tells which bonds had gone. ... ok
+test_PA71_13_p_vir_is_read_inside_the_window_only (__main__.TestPA71.test_PA71_13_p_vir_is_read_inside_the_window_only) ... ok
+test_PA71_13_the_flags_of_the_area_tool (__main__.TestPA71.test_PA71_13_the_flags_of_the_area_tool)
+numpy's own true and false (kind b, no axis) are taken as such, an array of them or a word is not. ... ok
+test_PA71_13_the_inside_table_has_what_left (__main__.TestPA71.test_PA71_13_the_inside_table_has_what_left) ... ok
+test_PA71_incomplete_but_honest_input_is_not_held_more_widely (__main__.TestPA71.test_PA71_incomplete_but_honest_input_is_not_held_more_widely)
+What the text lets through: an unread shear or moment, a pair without a partner, a run that is not there, a hold that was not run. ... ok
+test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one (__main__.TestPA71.test_S267_a_bed_that_disagrees_with_itself_does_not_hold_the_other_one)
+Only a list that a whole bed agrees on is a bed's list: one run with the list of the neighbour holds its own bed (PA71-09), not the neighbour.  No list at all is nobody's bed. ... ok
+test_S267_one_bed_under_two_names (__main__.TestPA71.test_S267_one_bed_under_two_names)
+A bed is packed once for its pressure and seed.  The same saved bed read under another name would make three beds out of two, or carry the values of 10 MPa under the name 100 MPa. ... ok
+test_C102_only_GO_states_get_a_file (__main__.TestPackage.test_C102_only_GO_states_get_a_file) ... ok
+test_PA01_no_verdict_can_be_handed_in (__main__.TestPackage.test_PA01_no_verdict_can_be_handed_in)
+GO, HOLD, pass … are results: no input has a place for them, and a file exists exactly where the count says GO. ... ok
+test_PA01_the_line_of_a_cell_that_stays (__main__.TestPackage.test_PA01_the_line_of_a_cell_that_stays) ... ok
+test_A104_bad_radius_is_refused_by_name (__main__.TestRadius.test_A104_bad_radius_is_refused_by_name) ... ok
+test_A104_clamp_moves_weak_bonds_only_in_the_old_rule (__main__.TestRadius.test_A104_clamp_moves_weak_bonds_only_in_the_old_rule) ... ok
+test_A104_grown_radius_changes_nothing_when_mass_is_kept (__main__.TestRadius.test_A104_grown_radius_changes_nothing_when_mass_is_kept) ... ok
+test_C107_ratio_uses_the_radius_that_was_calculated_with (__main__.TestRadius.test_C107_ratio_uses_the_radius_that_was_calculated_with) ... ok
+test_PA03_every_bad_radius_is_counted_in_any_order (__main__.TestRadius.test_PA03_every_bad_radius_is_counted_in_any_order) ... ok
+test_PA12_edges_of_the_rule (__main__.TestRadius.test_PA12_edges_of_the_rule)
+All radii equal: one bin, the value itself.  Exactly 2 % is allowed.  A radius exactly on an edge goes to the upper bin. ... ok
+test_Q3_weakest_bond_two_rules_side_by_side (__main__.TestRadius.test_Q3_weakest_bond_two_rules_side_by_side) ... ok
+test_linear80_is_the_runner_rule (__main__.TestRadius.test_linear80_is_the_runner_rule) ... skipped 'the runner itself needs numpy and Python 3.10+ (Path.write_text newline)'
+test_linear80_source_lines_are_still_there (__main__.TestRadius.test_linear80_source_lines_are_still_there) ... ok
+test_log_rule_bound_holds_for_every_bond (__main__.TestRadius.test_log_rule_bound_holds_for_every_bond) ... ok
+test_log_rule_is_the_smallest_number_of_bins (__main__.TestRadius.test_log_rule_is_the_smallest_number_of_bins) ... ok
+test_log_rule_same_digits_everywhere (__main__.TestRadius.test_log_rule_same_digits_everywhere)
+Literal digits: ln and exp come from `decimal`, so machine and Python version do not matter. ... ok
+test_PA01_PA03_the_reasons_are_the_module_reasons (__main__.TestRegistrationText.test_PA01_PA03_the_reasons_are_the_module_reasons) ... ok
+test_PA02_the_sentence_is_the_module_sentence (__main__.TestRegistrationText.test_PA02_the_sentence_is_the_module_sentence) ... ok
+test_PA04_the_comparison_arm_follows_the_main_arm (__main__.TestRegistrationText.test_PA04_the_comparison_arm_follows_the_main_arm) ... ok
+test_PA06_the_labels_are_the_module_labels (__main__.TestRegistrationText.test_PA06_the_labels_are_the_module_labels) ... ok
+test_PA17_the_map_carries_the_fingerprint_of_this_text (__main__.TestRegistrationText.test_PA17_the_map_carries_the_fingerprint_of_this_text) ... ok
+test_PA71_the_rules_stand_in_the_text (__main__.TestRegistrationText.test_PA71_the_rules_stand_in_the_text)
+What the module does with the findings of the attack on v7.1, each in the clause it belongs to and only once there. ... ok
+test_S267_the_rule_stands_in_the_text (__main__.TestRegistrationText.test_S267_the_rule_stands_in_the_text)
+One bed under two names, in the clause of the bed check; and what F_rc is compared with, in both places. ... ok
+test_V71C301_the_contact_area_gives_the_requested_radius_only (__main__.TestRegistrationText.test_V71C301_the_contact_area_gives_the_requested_radius_only)
+An equation stood in three places although a bond's area is counted with the used radius: 0.05 um is used as 0.0509910586642, 1.0400 times the contact area. ... ok
+test_V71C302_the_bound_is_checked_on_the_twelve_digits (__main__.TestRegistrationText.test_V71C302_the_bound_is_checked_on_the_twelve_digits)
+The ideal formula (a ratio of at least 1/1.02, the smallest radius moves up) speaks of the centre before it is rounded; the check does not. ... ok
+test_V71_the_new_numbers_in_the_text_are_what_the_module_gives (__main__.TestRegistrationText.test_V71_the_new_numbers_in_the_text_are_what_the_module_gives) ... ok
+test_V71_the_rules_stand_in_the_text (__main__.TestRegistrationText.test_V71_the_rules_stand_in_the_text)
+The sentences the reviewers proposed, each in the clause it belongs to. ... ok
+test_column_lists_are_the_module_lists (__main__.TestRegistrationText.test_column_lists_are_the_module_lists) ... ok
+test_every_named_reason_is_in_the_text (__main__.TestRegistrationText.test_every_named_reason_is_in_the_text) ... ok
+test_every_test_named_in_the_map_exists (__main__.TestRegistrationText.test_every_test_named_in_the_map_exists) ... ok
+test_limiting_sentence_and_share_sentence (__main__.TestRegistrationText.test_limiting_sentence_and_share_sentence) ... ok
+test_new_numbers_in_the_text_are_what_the_module_gives (__main__.TestRegistrationText.test_new_numbers_in_the_text_are_what_the_module_gives) ... ok
+test_printed_examples_are_the_output_of_this_file (__main__.TestRegistrationText.test_printed_examples_are_the_output_of_this_file) ... ok
+test_C104_a_pair_is_compared_component_by_component (__main__.TestSmallRules.test_C104_a_pair_is_compared_component_by_component) ... ok
+test_C104_normal_only_needs_a_normal_that_was_compared (__main__.TestSmallRules.test_C104_normal_only_needs_a_normal_that_was_compared) ... ok
+test_C105_compression_keeps_its_sign (__main__.TestSmallRules.test_C105_compression_keeps_its_sign) ... ok
+test_C106_interval_and_cumulative_are_two_pairs (__main__.TestSmallRules.test_C106_interval_and_cumulative_are_two_pairs) ... ok
+test_C302_no_pair_is_not_the_same_as_no_comparison (__main__.TestSmallRules.test_C302_no_pair_is_not_the_same_as_no_comparison) ... ok
+test_PA01_settling_is_counted_from_the_records (__main__.TestSmallRules.test_PA01_settling_is_counted_from_the_records) ... ok
+test_PA05_the_test_of_the_source_that_was_used (__main__.TestSmallRules.test_PA05_the_test_of_the_source_that_was_used) ... ok
+test_lists_may_be_iterators_and_a_refusal_says_its_counts (__main__.TestSmallRules.test_lists_may_be_iterators_and_a_refusal_says_its_counts) ... ok
+test_A103_bonded_row_has_its_own_area (__main__.TestTable.test_A103_bonded_row_has_its_own_area) ... ok
+test_A201_cut_at_one_is_a_side_column (__main__.TestTable.test_A201_cut_at_one_is_a_side_column) ... ok
+test_A301_S3_rows_have_fixed_cells (__main__.TestTable.test_A301_S3_rows_have_fixed_cells) ... ok
+test_C106_counts_belong_to_the_row (__main__.TestTable.test_C106_counts_belong_to_the_row) ... ok
+test_C203_A103_unbonded_share_is_of_the_row_it_stands_in (__main__.TestTable.test_C203_A103_unbonded_share_is_of_the_row_it_stands_in) ... ok
+test_C203_zero_stays_zero_where_no_bond_is_left (__main__.TestTable.test_C203_zero_stays_zero_where_no_bond_is_left) ... ok
+test_G_is_W_times_phi_and_two_bond_faces_are_counted (__main__.TestTable.test_G_is_W_times_phi_and_two_bond_faces_are_counted) ... ok
+test_boundary_and_empty_rows (__main__.TestTable.test_boundary_and_empty_rows) ... ok
+test_V71A201_a_bad_id_holds_its_run_and_nothing_stops (__main__.TestV71.test_V71A201_a_bad_id_holds_its_run_and_nothing_stops)
+Twice the same bond id, a bond id of -1 (both from Antigravity), and other things that are not a number of a particle, a face or a bond. ... ok
+test_V71A202_the_setup_of_the_comparison_arm (__main__.TestV71.test_V71A202_the_setup_of_the_comparison_arm) ... ok
+test_V71A203_three_ways_to_spoil_a_copy (__main__.TestV71.test_V71A203_three_ways_to_spoil_a_copy)
+An inner cell hidden behind boundary cells loses a face; a negative number of broken bonds; a normal of length 2 (area halved). ... ok
+test_V71A204_the_sentences_carry_the_two_conditions (__main__.TestV71.test_V71A204_the_sentences_carry_the_two_conditions)
+Values of the bond network without the repulsion that was left out; faces whose bonds are wider than the face. ... ok
+test_V71A301_minus_zero_tiny_numbers_and_the_written_NA (__main__.TestV71.test_V71A301_minus_zero_tiny_numbers_and_the_written_NA) ... ok
+test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess (__main__.TestV71.test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess)
+Such a run (or one whose dump has a bond nobody made) is held for itself and is nobody's partner; what it shows beyond doubt on the other bonds holds the bed all the same. ... ok
+test_V71C101_an_excess_is_an_excess_whatever_else_is_missing (__main__.TestV71.test_V71C101_an_excess_is_an_excess_whatever_else_is_missing)
+Inner bonds 1, 2 (D = 0.80008), boundary bonds 3, 4: the allowed difference is 0.0040004.  Component by component. ... ok
+test_V71C101_the_bed_is_held_when_another_bond_could_not_be_read (__main__.TestV71.test_V71C101_the_bed_is_held_when_another_bond_could_not_be_read)
+Codex's table: W 0.28 against 0.56 in the 2.5 hold, F_s of boundary bond 36 changed, F_s of boundary bond 37 read or not. ... ok
+test_V71C102_a_small_share_is_not_written_as_nothing (__main__.TestV71.test_V71C102_a_small_share_is_not_written_as_nothing) ... ok
+test_V71C102_the_sentence_of_the_bed_with_a_sliver_of_an_unbonded_face (__main__.TestV71.test_V71C102_the_sentence_of_the_bed_with_a_sliver_of_an_unbonded_face)
+Codex: the pore face 1-2 is shrunk to 0.00001 um2 along a closed path, so the cells stay closed: 1 of 2 faces, 1/5001 of the area. ... ok
+test_V71C103_the_verdict_list_has_reasons_and_no_counts (__main__.TestV71.test_V71C103_the_verdict_list_has_reasons_and_no_counts) ... ok
+test_V71C103_when_a_bond_broke_does_not_show_outside (__main__.TestV71.test_V71C103_when_a_bond_broke_does_not_show_outside)
+Same survivors at the end of 3.0, but broken before or after the end of 2.5; 2.5 is held.  Every file that leaves is the same, the verdict list too. ... ok
+test_V71C201_the_list_of_bonds_is_what_can_be_empty (__main__.TestV71.test_V71C201_the_list_of_bonds_is_what_can_be_empty)
+Codex: only bond 38 is left (at a plate, and its pair has no face): the list has one bond, no face carries any.  Without it the list is empty. ... ok
+test_V71C202_the_first_records_are_expected_where_the_stage_begins (__main__.TestV71.test_V71C202_the_first_records_are_expected_where_the_stage_begins) ... ok
+test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count (__main__.TestV71.test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count) ... ok
+test_V71C203_the_fingerprint_is_of_the_values_not_of_their_spelling (__main__.TestV71.test_V71C203_the_fingerprint_is_of_the_values_not_of_their_spelling) ... ok
+test_V71C204_the_cut_share_is_never_above_one (__main__.TestV71.test_V71C204_the_cut_share_is_never_above_one) ... ok
+test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared (__main__.TestV71.test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared) ... ok
+test_V71_no_float_goes_through_the_built_in_sum (__main__.TestV71.test_V71_no_float_goes_through_the_built_in_sum)
+sum() of floats rounds differently from Python 3.12 on.  Exact numbers and math.fsum do not. ... ok
+test_V71_the_217_files_have_the_same_bytes_on_every_python (__main__.TestV71.test_V71_the_217_files_have_the_same_bytes_on_every_python)
+The whole plan from the same input: one digest over the names and bytes of all files that leave.  Every version that runs this test has to find it. ... ok
+
+----------------------------------------------------------------------
+Ran 162 tests in 33.227s
+
+OK (skipped=1)

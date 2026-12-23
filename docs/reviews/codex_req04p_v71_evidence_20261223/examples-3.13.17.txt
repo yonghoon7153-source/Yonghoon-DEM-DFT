@@ -1,0 +1,46 @@
+01 area quantile 29/290 k=10: v7 0 [qa_eq_min] | v6 function 1 (100*c 28.999999999999996 < 29.0)
+02 area quantile k=50, areas 0.9999999999999999 and 1: registered text 1 [qa_eq_max] | 15-digit text 0 [qa_eq_min]
+03 v6 map example k=10/50/90: 0 [qa_eq_min] / 0.5 [-] / 0.6 [qa_eq_max]
+04 exact shares k=10/50/90: 0 [qa_eq_min] / 0 [qa_eq_min] / 0 [qa_eq_min]
+05 30 % of faces but 9 % of area at zero: count p10 0 [-] | area p10 0.4 [qa_eq_max]
+06 a_c 0.005-0.35 um: log bins 108, weakest bond phi x1.0401 F x1.0299 | linear 80: phi x2.0485 F x1.7123 | linear bins for the same 2 %: 1725
+06 a_c 0.01-0.35 um: log bins 90, weakest bond phi x1.0403 F x1.0301 | linear 80: phi x1.4702 F x1.3351 | linear bins for the same 2 %: 850
+06 a_c 0.05-0.25 um: log bins 41, weakest bond phi x1.0400 F x1.0299 | linear 80: phi x1.0506 F x1.0377 | linear bins for the same 2 %: 100
+07 log bins at 2 %: 0.0001-0.35 um 207, 0.001-0.35 um 148, 0.02-0.35 um 73, 0.05-0.35 um 50, 0.001-0.499 um 157 | at 1 %: 0.005-0.35 um 214
+08 radius within 2 % (ends rounded outward): phi and G x0.9611-1.0404, F_rc and sigma x0.9707-1.0302 | smallest radius of 0.01-0.35 um: phi x1.040295
+09 comparison (0.25) / main (requested 0.05) phi and sigma ratio: requested 25.0000 11.1803 | linear 80 23.7954 10.7738 | log 24.0376 10.8560
+10 comparison / main at the requested radius, then its range inside the log bins (ends rounded outward): a_c 0.05: phi 25.000 (24.029-26.010) sigma 11.180 (10.853-11.518) | a_c 0.07: phi 12.755 (12.259-13.271) sigma 6.749 (6.551-6.953) | a_c 0.3: phi 0.694 (0.667-0.723) sigma 0.761 (0.738-0.784)
+11 radii (1,7) and (5,5): sum a^2 50 and 50 | capacity 19.5203 and 22.3607
+12 radii (0.10,0.25) and (0.190394 twice), A_GB 0.322, W 0.11: phi 0.707346 and 0.707346 | sigma_face 64.2710 and 68.1823 MPa (+6.09 %)
+13 two bonds, one lost, then both: S3 bonded phi 0.7073 sigma 64.27 | hold_2p5 bonded phi 0.6098 sigma 51.29 | hold_3p0 broken phi 0.0000 sigma 0.00
+14 compression P_op 3, t_f -3, F_n -3, A_GB 1: definition +1 | v7 1*3/|-3| = +1 | v6 1*3/(-3) = -1 ;; P_op 3.0, t_f -0.06, F_n -0.012, A_GB 0.3: definition 0.6667 | v7 0.01333*50 = 0.6667
+15 S3 3 bonds, 2 lost up to the 2.5 hold, 0 more up to 3.0: interval 0/1 | since S3 2/3
+16 F_n/F_rc 0.6 + F_s/F_sc 0.4: B 1, 1/B 1 | normal ratio lambda 1.6667
+17 unbonded area share, one orientation (areas 1,1; one bond lost) next to another (area 2): in the row 0.5 | of all faces 0.25 | isotropic |n_z| >= 0.866 holds 0.134 of the faces -> x7.46
+18 sum A_bond / sum A_GB, bonded faces only over all faces: 9 % unbonded area x1.0989 | 50 % x2.0000
+19 one 0.25 um bond on a small face (W 0.11): A_GB 0.10: phi 1.963, G_face 1.963 W, sigma 165.2 MPa | A_GB 0.059: phi 3.328, G_face 3.328 W, sigma 279.9 MPa
+20 two bonds pulled together (W 0.11): 0.10+0.25 um: sum 20.695 uN, peak 16.517 uN, sum is 25.3 % larger | 0.12+0.25 um: sum 22.010 uN, peak 16.936 uN, sum is 30.0 % larger
+21 short form 84.1*sqrt(0.25/a)*sqrt(W/0.11): relative difference 2.3111e-04
+22 W pairs for 3, 2, 1, 0 unbroken runs of a bed: 3, 1, 0, 0
+23 E4 load/F_rc at 3.0 MPa, requested radius: 10 MPa W 0.11 0.39-0.65 | W 0.56 0.17-0.29 ; 100 MPa W 0.11 0.08-0.14 | W 0.56 0.04-0.06 ; 400 MPa W 0.11 0.04-0.06 | W 0.56 0.02-0.03
+23 E4 load/F_rc at 3.0 MPa, used radius within 2 %: 10 MPa W 0.11 0.38-0.67 | W 0.56 0.17-0.30 ; 100 MPa W 0.11 0.08-0.14 | W 0.56 0.04-0.06 ; 400 MPa W 0.11 0.04-0.06 | W 0.56 0.02-0.03
+23 E4 load/F_rc at 3.0 MPa, comparison arm 0.25 um: W 0.11 0.06
+24 E6 10 MPa, requested radius: phi 0.02-0.05 | W 0.11 sigma 5-8 MPa, G 0.003-0.005 J/m2 | W 0.56 sigma 10-17 MPa, G 0.014-0.027 J/m2
+24 E6 100 MPa, requested radius: phi 0.19-0.39 | W 0.11 sigma 21-37 MPa, G 0.02-0.04 J/m2 | W 0.56 sigma 49-83 MPa, G 0.11-0.22 J/m2
+24 E6 400 MPa, requested radius: phi 0.56-0.88 | W 0.11 sigma 48-67 MPa, G 0.06-0.10 J/m2 | W 0.56 sigma 109-152 MPa, G 0.31-0.49 J/m2
+24 E6 10 MPa, used radius within 2 %: phi 0.02-0.05 | W 0.11 sigma 4-8 MPa, G 0.003-0.005 J/m2 | W 0.56 sigma 10-18 MPa, G 0.013-0.028 J/m2
+24 E6 100 MPa, used radius within 2 %: phi 0.18-0.41 | W 0.11 sigma 21-38 MPa, G 0.02-0.04 J/m2 | W 0.56 sigma 47-85 MPa, G 0.10-0.23 J/m2
+24 E6 400 MPa, used radius within 2 %: phi 0.54-0.91 | W 0.11 sigma 47-69 MPa, G 0.06-0.10 J/m2 | W 0.56 sigma 106-157 MPa, G 0.30-0.51 J/m2
+25 radii 1 and 1.04040000000001 (just past 1.02^2): bins 1, used 1.02, largest error 0.020000 | all radii equal: bins 1
+26 three equal faces, one bonded (0.25 um, W 0.11): phi p10 all 0 bonded only 0.610 | sigma_face median all 0 bonded only 51.3 MPa
+26 보이드 연속체가 방전 중 어느 입계부터 손상되나를 판단할 입력으로, 제작압 10 MPa 침대의 구동압 2.5 MPa 유지 끝 (지지 상태 · 보이드 없음) 결합망의 입계 면 (안쪽 면 · 모든 방위) 에서 결합 몫 φ 의 p10 · 중앙 · p90 = 전 면 3 개 (결합 없는 면의 φ = 0) 0 · 0 · 0.61 (수 기준) · 0 · 0 · 0.61 (넓이 가중) / 결합 있는 면 1 개 0.61 · 0.61 · 0.61 (수 기준) · 0.61 · 0.61 · 0.61 (넓이 가중) · 결합 없는 면 = 수 66.7 % · 넓이 66.7 % · 면 기준 결합 용량 σ_face 중앙 = 전 면 0 (수 기준) · 0 (넓이 가중) / 결합 있는 면 51.3 (수 기준) · 51.3 (넓이 가중) MPa (W 0.11 J/m² · 입력 × 기하 × 생존 · 상한 쪽) · S3 뒤 누적 파단 0 / S3 결합 1 (시드 1 · 반경 규칙 a_c · 계수 구간 = 로그 2 % · 출력 (예비)).  전 접촉 결합과 결정 입계 W 를 가정한 상한 쪽 시나리오다.  냉간 성형체 실측 보정과 펠릿 강도의 엄밀한 상한은 확인하지 않았다.
+27 bed with W 0.11 broken, 0.28 and 0.56 not: W 0.11 wcheck_na_breaks na | W 0.28 and 0.56 pass four | comparison arm wcheck_no_pair na
+28 unbonded neighbour face left out of the list: phi p10 0 becomes 0.3903; the cell it closed stays open by the share of that face
+29 normal (0.4, 0, 0.8) is not a unit vector: as written nz_0.5_0.866 | direction nz_ge_0.866
+30 unbonded share in the sentence: 1 of 5001 -> 0.0200 % | 1 of 2112 -> 0.0473 % | 2111 of 2112 -> 99.95 % | 0 of 2112 -> 0 % | 2112 of 2112 -> 100 % | 1 of 2 -> 50.0 %
+31 W check of F_s, inner maximum 0.80008, allowed difference 0.0040004: boundary bond off by 0.004000401, another one read: exceed | boundary bond off by 0.004000401, another one not read: exceed | boundary bond off by 0.0040004, another one read: pass | boundary bond off by 0.0040004, another one not read: na
+32 three faces of 0.25, 0.11, 0.05 um2, each narrower than its bond: cut share with exact sums 1.0 | the same with doubles 1.0000000000000002
+33 requested 0.1 and 0.104040000000001 um: bins 1, used 0.102, used/requested of the larger 0.980392156862736, 1/1.02 = 0.980392156862745, relative error 2.00 % (largest) and 1.96 %
+34 requested 0.1 um in two beds: used 0.102 and 0.0980392778431, apart by 3.96 % of the requested radius, 4.04 % of the smaller used one
+35 S3 ends at 5000, the record of 5100 is in the band: all records: hold ends at 15100, (ㄱ) | 5100 lost, start not looked at: hold ends at 15400, settled | 5100 lost: hold ends at 15400, (ㄱ)
+36 T_b,min/200 of a bond network whose largest used radius is 0.07 um: 15.48 ps | 0.25 um: 8.19 ps

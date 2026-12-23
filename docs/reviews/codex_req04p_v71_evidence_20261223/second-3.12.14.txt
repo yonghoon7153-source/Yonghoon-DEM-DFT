@@ -1,0 +1,1 @@
+{'beds': 1500, 'cells': 12000, 'bed held': 889, 'GO': 3320, 'HOLD': 7996, 'N/A': 684} | different: 0 | kinds of defects: 55 least used 35

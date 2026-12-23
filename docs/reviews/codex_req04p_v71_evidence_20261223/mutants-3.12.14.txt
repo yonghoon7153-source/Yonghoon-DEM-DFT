@@ -1,0 +1,11 @@
+ 1 caught     | 01 a dump that could not be compared holds nothing | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+ 2 caught     | 01 only the hold of 2.5 can be 'not compared' | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+ 3 caught     | 01 a run given twice is taken out of the bed (as in v7.1) | test_PA71_01_a_run_given_twice
+ 4 caught     | 01 a run given twice does not hold the bed | test_PA71_01_a_run_given_twice
+ 5 caught     | 01 the reasons of the bed are not listed for a run given twice | test_PA71_01_a_run_given_twice
+ 6 caught     | 01 the own reasons of one of the two are taken over | test_PA71_01_a_run_given_twice
+ 7 caught     | 01 numbers that are not finite count only in a dump with a fingerprint | test_PA71_01_where_the_text_takes_a_run_out_of_the_pairs
+ 8 caught     | 01 no pair is looked at once the bed has a technical fault (as in v7.1) | test_PA71_01_a_run_given_twice
+ 9 caught     | 01 two inputs of one run are a pair | test_PA71_01_a_run_given_twice
+10 caught     | 01 a list with a wrong pair is compared | test_PA71_01_the_same_bad_list_in_every_run_does_not_stop_the_count
+new: caught 10 of 10 (1-10 of 83)
