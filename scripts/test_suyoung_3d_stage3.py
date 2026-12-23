@@ -1288,6 +1288,8 @@ class Blocks(Temp):
     def test_documents_name_the_block_and_the_lines_to_type(self):
         guide = (mk.FOLDER / "run.md").read_text(encoding="utf-8")
         self.assertIn(hashlib.md5((mk.FOLDER / mk.BLOCK).read_bytes()).hexdigest(), guide)
+        for name in ("plan.json", "s3_run.py"):
+            self.assertIn(f"`{name}` sha256 `{hashlib.sha256(mk.files()[name].encode()).hexdigest()}`", guide)
         for words in (f"bash ~/{mk.RUN_FOLDER}/s3_tool.sh start\n", f"watch -n 60 bash ~/{mk.RUN_FOLDER}/s3_tool.sh status\n", f"bash ~/{mk.RUN_FOLDER}/s3_tool.sh collect\n", "DEVELOPMENT_DATA_ONLY", "physics_result: false"):
             self.assertIn(words, guide)
 

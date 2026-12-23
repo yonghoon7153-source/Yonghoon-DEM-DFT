@@ -219,9 +219,12 @@ def check_code():
     return bad
 
 
-def with_fingerprint(guide, md5):
-    """run.md names the block it is for: 'block3.txt md5 ..'."""
-    return re.sub(rf"(`{re.escape(BLOCK)}` md5 `)[0-9a-f]{{32}}(`)", rf"\g<1>{md5}\g<2>", guide)
+def with_fingerprint(guide):
+    """run.md names the block it is for, the plan and the runner in it: `block3.txt` md5 `..` and so on."""
+    parts = files()
+    for name, kind, text in ((BLOCK, "md5", block()), ("plan.json", "sha256", parts["plan.json"]), ("s3_run.py", "sha256", parts["s3_run.py"])):
+        guide = re.sub(rf"(`{re.escape(name)}` {kind} `)[0-9a-f]+(`)", rf"\g<1>{hashlib.new(kind, text.encode()).hexdigest()}\g<2>", guide)
+    return guide
 
 
 def main(argv=None):
@@ -241,11 +244,11 @@ def main(argv=None):
         text, f = block(kind), (Path(a.tiny[1]) if a.tiny else FOLDER) / BLOCK
         md5 = hashlib.md5(text.encode()).hexdigest()
         said = guide.read_text(encoding="utf-8") if guide.is_file() else ""
-        if kind is None and with_fingerprint(said, md5) != said:
+        if kind is None and with_fingerprint(said) != said:
             if a.check:
                 bad.append(f"run.md names another {BLOCK}: python3 scripts/make_suyoung_3d_stage3_block.py")
             else:
-                guide.write_text(with_fingerprint(said, md5), encoding="utf-8")
+                guide.write_text(with_fingerprint(said), encoding="utf-8")
         if a.check:
             if not f.is_file() or f.read_text(encoding="utf-8") != text:
                 bad.append(f"{BLOCK} is stale: python3 scripts/make_suyoung_3d_stage3_block.py")
