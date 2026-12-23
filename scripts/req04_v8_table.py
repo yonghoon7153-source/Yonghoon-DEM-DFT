@@ -129,7 +129,7 @@ _Q = tuple(f"{name}_p{k}{unit}" for name, unit in (("share", ""), ("share_aw", "
 _LIMITS = {"W_basis": wb.W_BASIS, "bonding_fraction_basis": wb.BONDING_FRACTION_BASIS, "limit_statement": wb.LIMIT_STATEMENT}
 REQUESTER_COLUMNS = (("P_MPa", "stop", "use", "use_reason", "bed", "seed", "population", "orient", "rows", "W_Jm2", "n_face", "A_face_um2", "open_count_frac", "open_area_frac", "open_gap_median_um") + _Q
                      + ("n_wide", "n_covered", "n_pairs", "n_pairs_a95", "n_pairs_over_cap", "n_contact_without_face", "settled", "density_mass", "density_union", "density_literature", "density_literature_note") + tuple(_LIMITS))
-_SPREAD = ("open_area_frac", "share_aw_p10", "share_aw_p50", "share_aw_p90", "energy_aw_p10_Jm2", "energy_aw_p50_Jm2", "strength_aw_p10_MPa", "strength_aw_p50_MPa", "strength_aw_p90_MPa", "density_union")
+_SPREAD = ("open_area_frac", "share_aw_p10", "share_aw_p50", "share_aw_p90", "energy_aw_p10_Jm2", "energy_aw_p50_Jm2", "strength_aw_p10_MPa", "strength_aw_p50_MPa", "strength_aw_p90_MPa", "density_mass", "density_union")     # 문헌의 밀도 = 질량 ÷ 부피 → density_mass 와 견준다 (구들이 차지한 자리 density_union 은 390 MPa 에서 0.04 작다)
 SUMMARY_COLUMNS = (("P_MPa", "stop", "n_bed", "n_reference_only", "population", "rows", "W_Jm2") + tuple(f"{c}_{w}" for c in _SPREAD for w in ("min", "mid", "max")) + ("density_literature", "density_literature_note") + tuple(_LIMITS))
 
 

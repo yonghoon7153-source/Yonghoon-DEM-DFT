@@ -559,6 +559,23 @@ class RequesterTable(MadeBeds):
             row = T.summary_rows(made)[0]
             self.assertEqual(tuple(row[f"share_aw_p50_{w}"] for w in ("min", "mid", "max")), want)
 
+    def test_density_is_measured_like_the_literature(self):
+        """문헌의 밀도는 질량 ÷ 부피다 → 요약표에도 질량으로 센 밀도가 있고, 두 글은 그것을 문헌 옆에 놓으라고 한다 (구들이 차지한 자리는 400 MPa 에서 4 % 넘게 작다)."""
+        v, rows, summary = self.rows()
+        st = next(s for s in v["states"] if s["P_MPa"] == self.case.stops[0])
+        want = self.case.N * R.derive(R.registered_numbers(), 400)["V0_um3"] / (self.case.L_um ** 2 * st["H_um"]) if "H_um" in st else st["density_mass"]
+        self.assertAlmostEqual(st["density_mass"], want, places=9)
+        for s in summary:
+            self.assertTrue(float(s["density_mass_min"]) <= float(s["density_mass_mid"]) <= float(s["density_mass_max"]))
+        k = T.SUMMARY_COLUMNS.index
+        self.assertLess(k("density_mass_mid"), k("density_union_mid"))
+        letter = (ROOT / V.FOLDER / "to_requester.md").read_text(encoding="utf-8")
+        line = next(x for x in letter.splitlines() if "`density_literature`" in x)
+        self.assertIn("`density_mass`", line)
+        self.assertLess(line.index("`density_mass`"), line.index("`density_union`"))
+        self.assertIn("문헌과 같은 잣대", line)
+        self.assertIn("질량으로 센 것", (ROOT / P.REG_DOC).read_text(encoding="utf-8"))
+
     def test_gap_is_that_of_the_open_faces(self):
         got = P.faces_of(self.good / "beds" / self.first / "try1", self.case.stops[0], save=False)
         gaps = sorted(r["gap_um"] for r in got["rows"] if r["population"] == "inner" and r["share"] == 0.0)
