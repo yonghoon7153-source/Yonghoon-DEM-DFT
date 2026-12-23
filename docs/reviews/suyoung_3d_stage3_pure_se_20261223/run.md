@@ -5,14 +5,14 @@
 > 지문 (저장소 이름을 채우기 전) — `block3.txt` md5 `4998a88974c537e99cc45fa1703a0e76`
 > 그 안의 계획과 실행기 — `plan.json` sha256 `70290f0bb180fe9f1e6f2db965e2cf68c19ac6d27c861cae41af8912ca81b4f8` · `s3_run.py` sha256 `8e734d435711359562f2f36cc592e7d0e10ada23624d3d2d63eac7ef70fd768a`
 
-> 둘째 안 — `block3_firm.txt` md5 `0` · `plan.json` 둘째 안 sha256 `0` (실행기는 같다)
+> 둘째 안 — `block3_firm.txt` md5 `2976e48ae99a0be2ab5b3b01ac820254` · `plan.json` 둘째 안 sha256 `d5acb5c853fded82ab875667a1ec048be8102a9ce5d81313529421ad970ec49f` (실행기는 같다)
 
 ## 0. 블록은 둘이다 — 하나만 붙인다 (⬜ 1저자가 고름 · 견줌 = `registration_draft.md` §13)
 
 | | `block3.txt` | `block3_firm.txt` |
 |---|---|---|
 | 유지의 되먹임 | 1 % 모자라면 Mach 10⁻⁴ (v0.1 그대로) | 두 배 |
-| 카드 시간 [추정] | @@HOURS1@@ | @@HOURS2@@ |
+| 카드 시간 [추정] | 65–82 (카드 둘이면 33–41 시간) | 56–71 (카드 둘이면 28–36 시간) |
 | 붙인 뒤 치는 줄 | 아래 그대로 | 아래 그대로 |
 | 판정기 (세션) | 아래 그대로 | 끝에 `--firm` |
 

@@ -98,7 +98,7 @@ def lanes_at_work(p, cards, middle, zero):
         free[k] = t
 
 
-FIRM_HOURS = ((0.36, 0.43, "두 점 (짐작대로)", 0, 0, 0), (0.44, 0.53, "세 점", 0, 0, 0), (0.70, 0.73, "다섯 점", 0, 0, 0))          # hours of the second variant: one, two, three cards
+FIRM_HOURS = ((0.36, 0.43, "두 점 (짐작대로)", 56, 28, 20), (0.44, 0.53, "세 점", 71, 36, 25), (0.70, 0.73, "다섯 점", 94, 51, 35))          # hours of the second variant: one, two, three cards
 
 
 class Plan(Temp):
