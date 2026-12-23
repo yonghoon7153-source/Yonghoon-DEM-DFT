@@ -24,5 +24,8 @@ REIL C4-ENV 재구축 (2a) — 커밋 뒤 관측 (2026-12-23 · 요청서 v1 §3
                                                고친 판은 자리를 바로잡고 칸 둘 (commit 칸 묶음 · 멈춤/보류 묶음) 을 더했다. 실행을 다시 부르지 않았다
   compare_nov_new.py · .out.txt                11 월 기록 → 이번 기록 차이표 (요청서 v1 §4-2 의 17 행) 를 저장소의 기록에서 계산한 것. 행 16 의 CPU 이름만 그때 기계에서 읽었다
                                                다시 돌리기: python3 -I compare_nov_new.py <저장소 폴더>
+  probe_vs_seal_diff.out.txt                   비교용으로 만든 11 파일과 옛 봉인 11 파일을 시스템 diff 로 따로 견준 출력 (run 뒤 · 읽기만 · 실행기의 09c 와 별개)
+  make_result_report.py                        결과 보고서 (docs/REIL_C4_ENV_REBUILD_RESULT_20261223.md) 를 기록에서 계산해 쓰는 도구. 기록끼리 어긋나면 쓰지 않는다
+                                               다시 돌리기: python3 -I make_result_report.py <저장소 폴더> <쓸 파일> (git 객체를 읽는다 · 재구축 venv 는 보지 않는다)
 
 이 폴더의 before_precheck.py · after_precheck.py · after_run.py 는 세션 스크래치와 <SP0> 를 읽으므로 저장소만으로는 다시 돌지 않는다 (출력이 기록이다).
