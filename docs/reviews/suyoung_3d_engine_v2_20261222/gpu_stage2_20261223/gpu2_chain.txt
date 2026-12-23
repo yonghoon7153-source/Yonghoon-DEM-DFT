@@ -1,0 +1,24 @@
+cat > ~/suyoung3d_gpu2_b2_20261223/gpu2_chain.sh <<'EOF'
+# 블록 2 의 남은 잡을 두 줄로 건다: 줄마다 앞 잡이 끝나야 다음이 시작 → 동시에 많아야 카드 둘 (DFT 잡 옆에서).  끊긴 뒤 다시 치면 남은 것만 건다
+cd ~/suyoung3d_gpu2_b2_20261223 || exit 1
+stop(){ echo "멈춤 - $* (더 내지 않음)"; exit 1; }
+Q=$(squeue -h -u "$USER" -o '%j') || stop "squeue 실패"
+if printf '%s\n' "$Q" | grep -q '^eng2b'; then stop "eng2b 잡이 이미 큐에 있음"; fi
+bash gpu2_tool.sh check > .chain_check 2>&1
+grep -E '(✅|⛔) (코드|공개|받은|gpu-venv|~/gpu-venv|python|판|지금|디스크)' .chain_check
+[ "$(grep -cE '✅ (코드|공개|gpu-venv|지금|디스크)' .chain_check)" = 4 ] || stop "코드 · 파이썬 · 기한 · 디스크 가운데 못 넘은 것이 있음"
+OPEN=$(~/gpu-venv/bin/python -B gpu2_run.py lanes) || stop "남은 일을 읽지 못함"
+n=0; LAST0=; LAST1=
+for L in base again renumber shake; do
+  case " $(echo $OPEN) " in *" $L "*) ;; *) continue;; esac
+  if [ $((n % 2)) = 0 ]; then W=$LAST0; else W=$LAST1; fi
+  J=$(sbatch --parsable ${W:+--dependency=afterany:$W} --job-name="eng2b_$L" gpu2_job.sh "$L" 2> .sbatch_err); J=${J%%;*}
+  case "$J" in ''|*[^0-9]*) stop "sbatch 실패 ($L): $(tail -1 .sbatch_err)";; esac
+  echo "$J $L $(date -u '+%FT%TZ') start" >> jobs.txt
+  echo "✅ 냄: job $J (eng2b_$L)${W:+ · $W 다음에 시작}"
+  if [ $((n % 2)) = 0 ]; then LAST0=$J; else LAST1=$J; fi
+  n=$((n + 1))
+done
+echo "건 잡 $n 개 · 보기: watch -n 30 bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh status"
+EOF
+bash ~/suyoung3d_gpu2_b2_20261223/gpu2_chain.sh
