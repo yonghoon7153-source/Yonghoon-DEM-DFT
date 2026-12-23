@@ -1,0 +1,275 @@
+{
+  "chain": [
+    "594d5f94184f22f4d4907947bc954cbd4c7bd17a",
+    "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+    "1f8921ff58a78c23675d80686fa9bcf582996ae7",
+    "2b6cd0e0de97acd82bcdbcf0b9cde8b7364ed514",
+    "a2acdba5f128d922ad7031bdced1eeeec151c316"
+  ],
+  "details": {
+    "a2acdba5f128d922ad7031bdced1eeeec151c316": {
+      "root": "2b8b3c5a56b85f3af24d8c0c4910f1a128c77c17",
+      "parent": "2b6cd0e0de97acd82bcdbcf0b9cde8b7364ed514",
+      "has_gpgsig": true,
+      "ledger": {
+        "length": 844002,
+        "oid": "fc22ddf612202b41e479959751f10da36897324d",
+        "approval_fences": 1
+      }
+    },
+    "2b6cd0e0de97acd82bcdbcf0b9cde8b7364ed514": {
+      "root": "33e4e48efc38c85ff414bf857e94d1ede154919c",
+      "parent": "1f8921ff58a78c23675d80686fa9bcf582996ae7",
+      "has_gpgsig": true,
+      "ledger": {
+        "length": 837818,
+        "oid": "e10d876b017b214682f55285192e8b78e2e51890",
+        "approval_fences": 1
+      }
+    },
+    "1f8921ff58a78c23675d80686fa9bcf582996ae7": {
+      "root": "3b02aedc7076fa42c79f5e5ef84535afb2cd74be",
+      "parent": "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+      "has_gpgsig": true,
+      "ledger": {
+        "length": 837818,
+        "oid": "e10d876b017b214682f55285192e8b78e2e51890",
+        "approval_fences": 1
+      }
+    },
+    "1b9d75b420c923a01559f36da5caa3ef4eeb7928": {
+      "root": "85cf5119011914f8f7cf624003ed1e89e96b0a0d",
+      "parent": "594d5f94184f22f4d4907947bc954cbd4c7bd17a",
+      "has_gpgsig": true,
+      "ledger": {
+        "length": 837818,
+        "oid": "e10d876b017b214682f55285192e8b78e2e51890",
+        "approval_fences": 1
+      }
+    },
+    "594d5f94184f22f4d4907947bc954cbd4c7bd17a": {
+      "root": "e59197c352e673a6aefbc9cbc3d557316bc78382",
+      "parent": "da0b3554753a13971ef57e956be75238d5751e07",
+      "has_gpgsig": true,
+      "ledger": {
+        "length": 833518,
+        "oid": "8f60d22091d1ba05513d89b4206991c20d53b645",
+        "approval_fences": 0
+      }
+    }
+  },
+  "history_tree_count": 21,
+  "diff_counts": [
+    1,
+    93,
+    30,
+    6
+  ],
+  "approval_append": {
+    "bytes": 4300,
+    "lines": 23,
+    "block_sha256": "c5310291c3349b750324f819aabec2941f03b39848e97ed74de48e9aadd2f038"
+  },
+  "result_only_prefix": "bms-balancing/evidence/reil_c4_env_rebuild_20261215/",
+  "result_tree": "1aab60c7b4b3f0075c871b7422ec98dbce1a8f06",
+  "new_files_mode": "100644",
+  "porcelain_end_count": 63,
+  "log_count": 28,
+  "after_only_prefix": "bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/",
+  "target_diff": [
+    "bms-balancing/.gitattributes",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_RESULT_20261223.md",
+    "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+    "bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/README.txt",
+    "bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/main_session/make_result_report.py",
+    "bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/main_session/probe_vs_seal_diff.out.txt"
+  ],
+  "protected": {
+    "bms-balancing/evidence/reil_c4_env_20261013": {
+      "mode": "40000",
+      "oid": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_20261013_outer_return": {
+      "mode": "40000",
+      "oid": "3e6808af5c902d882f133fd8d910cd12be3a8291",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_20261124": {
+      "mode": "40000",
+      "oid": "c3360890de50ab257e081bbc31256e87fef33b18",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_20261124_after": {
+      "mode": "40000",
+      "oid": "a549bace0d813492b44518aecd20962fa6ffa193",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_compare_selftest_20261013": {
+      "mode": "40000",
+      "oid": "e8dbb40efd11176c8a7f33201cbfa0eb8d5b1759",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_pre_20261124": {
+      "mode": "40000",
+      "oid": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": {
+      "mode": "40000",
+      "oid": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": {
+      "mode": "40000",
+      "oid": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130": {
+      "mode": "40000",
+      "oid": "dfa1a21a6b1d7541fd850e9c12cac6790ce2d064",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c4a_20261208": {
+      "mode": "40000",
+      "oid": "a0e845ce621397e4a1073fa90a7c117325673942",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c5_impl_20261006": {
+      "mode": "40000",
+      "oid": "cfea813242c2d47f559a3807c5bab1bb63f3e183",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c5_pilot_20261006": {
+      "mode": "40000",
+      "oid": "514e4dcd284f831a92e158ad4542136cc455f018",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c5_pilot_20261006_wrapper": {
+      "mode": "40000",
+      "oid": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_c6_n1_20261006": {
+      "mode": "40000",
+      "oid": "fdd12a5f30dc52242e0553b6b616c463a264fe54",
+      "sha256_direct": null
+    },
+    "bms-balancing/evidence/reil_p0_20261006": {
+      "mode": "40000",
+      "oid": "82a74d69c3f3cad363d6f120fe0e88658af0a496",
+      "sha256_direct": null
+    },
+    "bms-balancing/reil_c6_20261005": {
+      "mode": "40000",
+      "oid": "3ec46373da366265242e92df9c6e112e5ff100e0",
+      "sha256_direct": null
+    },
+    "bms-balancing/reil_c6_rebuild_20261006": {
+      "mode": "40000",
+      "oid": "b55f3a439e23bd41626d64bbb40b8221571f8690",
+      "sha256_direct": null
+    },
+    "bms-balancing/reil_c6_rebuild_20261013": {
+      "mode": "40000",
+      "oid": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
+      "sha256_direct": null
+    },
+    "bms-balancing/reil_c6_rebuild_20261124": {
+      "mode": "40000",
+      "oid": "26ddf79ad449eb0906cb38fd42e157d812d578df",
+      "sha256_direct": null
+    },
+    "bms-balancing/docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md": {
+      "mode": "100644",
+      "oid": "e037b8e5e7c182767fe9a023d70bedac75bc4200",
+      "sha256_direct": "ecd18aeddb108f38aac22246bc7361f0c245a947e2640c54b28ebc12b8661f99"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": {
+      "mode": "100644",
+      "oid": "54fc7d42067d5b1cd942a951c8417d7e8621c970",
+      "sha256_direct": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": {
+      "mode": "100644",
+      "oid": "91a0249bd1b959c58c4428fe2936c43bb350bae2",
+      "sha256_direct": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": {
+      "mode": "100644",
+      "oid": "bca0d57d949ab3346eaa55656dab66b2d324f49d",
+      "sha256_direct": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md": {
+      "mode": "100644",
+      "oid": "4a4f7bc3d3b7faf6b4accf6387b0b8c66f052977",
+      "sha256_direct": "b1e7cf18ae4493dda88d78ef24119508f5d9ce6c407bfbdf3038f423f0543634"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md": {
+      "mode": "100644",
+      "oid": "4d844532f0a30a7becb1223f6b6301bdef53fdbf",
+      "sha256_direct": "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md": {
+      "mode": "100644",
+      "oid": "fcb549fa489cf9e48c03555bc4a7da81540dea8a",
+      "sha256_direct": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md": {
+      "mode": "100644",
+      "oid": "03c93a8ca2d8764444e9840c6b00b6aa145173a5",
+      "sha256_direct": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e"
+    },
+    "bms-balancing/docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": {
+      "mode": "100644",
+      "oid": "527f79c810aa69530729f328f65913bd5cd6f2e0",
+      "sha256_direct": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8"
+    },
+    "bms-balancing/evidence/reil_p0_20261006/01_venv_constraints.txt": {
+      "mode": "100644",
+      "oid": "ebdbc1c92b91f69fc4434c709c774c570bdecbdf",
+      "sha256_direct": "db63333bdaf1835444a86187215ed7faf06897eb8a247c667ed167a5ee1dc772"
+    },
+    "bms-balancing/scripts/reil_c4_env_compare.py": {
+      "mode": "100644",
+      "oid": "99471920caea03446a3dace5820814ab8fc567a4",
+      "sha256_direct": "eff94d3dfd4b3d31c7a19e440dfb968734dab1afb16b584c2fdee354100695e0"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": {
+      "mode": "100644",
+      "oid": "7e37ec37d2a044384c5abde4f3c049370e126c8f",
+      "sha256_direct": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_harness.py": {
+      "mode": "100644",
+      "oid": "feec64fe674f46f90c9a08cf424750c006f7bce3",
+      "sha256_direct": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_run.py": {
+      "mode": "100644",
+      "oid": "859b0ab86e2b9194dacd0942eee70d70cff0a3a4",
+      "sha256_direct": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08"
+    },
+    "bms-balancing/scripts/reil_c4a_env_gate.py": {
+      "mode": "100644",
+      "oid": "067a604f8f775b168713e6d54f1119ba267e1655",
+      "sha256_direct": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+    },
+    "bms-balancing/scripts/reil_c5_pilot.py": {
+      "mode": "100644",
+      "oid": "0e5a9f3a83ca419d311f27e0a63d9f0f7ade0d6b",
+      "sha256_direct": null
+    },
+    "bms-balancing/scripts/reil_c6_profile.py": {
+      "mode": "100644",
+      "oid": "c32ecdc3c4cdb456514e3abc14975103f412f32d",
+      "sha256_direct": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    },
+    "degradation-degeneracy/tools/env_profile.py": {
+      "mode": "100644",
+      "oid": "ea21b76f32050e07b9619ac6b8546a39d5c99b2a",
+      "sha256_direct": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+    }
+  },
+  "observations": "Protected OIDs and modes identical at 5 commits. 17 file hashes recomputed. Missing C5 pilot bytes. GPG signature field present for S10, validity not evaluated."
+}

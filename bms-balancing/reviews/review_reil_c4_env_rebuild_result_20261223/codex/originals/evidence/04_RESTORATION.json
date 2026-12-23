@@ -1,0 +1,616 @@
+{
+  "scope": "Direct comparison of archived bytes and reported metadata. No venv, wheel binaries, live file system or external probe_emit directory inspected.",
+  "interpreter": {
+    "build": [
+      "main",
+      "Oct 26 2026 15:28:55"
+    ],
+    "compiler": "GCC 13.3.0",
+    "implementation": "CPython",
+    "is_symlink": false,
+    "libc": "glibc 2.39",
+    "machine": "x86_64",
+    "path": "/usr/bin/python3.11",
+    "sha256": "ca969be9adfbddc0a593745da84da0348a4c2baf849daae18806a344708934c4",
+    "size": 6644312,
+    "system": "Linux",
+    "version": "3.11.18"
+  },
+  "deb": {
+    "libpython3.11-stdlib": "3.11.18-1+noble1",
+    "python3.11-minimal": "3.11.18-1+noble1",
+    "python3.11-venv": "3.11.18-1+noble1"
+  },
+  "dpkg_verify": {
+    "rc": 0,
+    "stdout": "??5??????   /usr/lib/python3.11/ensurepip/_bundled/pip-24.0-py3-none-any.whl\n"
+  },
+  "source_sha": {
+    "/usr/lib/python3.11/ensurepip/__init__.py": "0f4e3b95882c914577a9045e27ac88f78d9a0a931a409d3d0287df1cd49e945a",
+    "/usr/lib/python3.11/venv/__init__.py": "8671bc5810ee3e52a5ae7aa3b625764688cf12513b2f8e1b0b82aaec93f118a6"
+  },
+  "ensurepip": {
+    "pip-24.0-py3-none-any.whl": {
+      "equals_october_sha256": false,
+      "members_differing_from_october_install": [
+        {
+          "declared": true,
+          "new": [
+            "sha256=EtCzPV1HGcSG65jK42uCJO7zOhjjTOo_q8vcC6Q8Btk",
+            "273525"
+          ],
+          "old": [
+            "sha256=eU0Dn_3yd8BH4m8sfVj4Glhl2KDrcCSg-sEWT-pNJ88",
+            "281617"
+          ],
+          "path": "pip/_vendor/certifi/cacert.pem"
+        }
+      ],
+      "sha256": "9c51d6ade96c424e64356a9337fe15be2cce412b3ddb962f3efb61f63001d118",
+      "size": 2106360
+    },
+    "setuptools-79.0.1-py3-none-any.whl": {
+      "equals_october_sha256": true,
+      "members_differing_from_october_install": [],
+      "sha256": "e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51",
+      "size": 1256281
+    }
+  },
+  "bundled_report_sha256": "c74c312f37571e33d6018649c16c1c31cb0aedd603e56c844da9b2d75b915a8d",
+  "wheels": {
+    "science": {
+      "count": 28,
+      "oct_list_sha256": "5bacb312a10f462ac795a3814757f0ddcc2e4112ca645d20fd796961c11f0d8d",
+      "nov_report": "d90ebdd92e75fa09bf999216cd535fdf501eb91896a76fc434a94d5a3343806a",
+      "current_report": "d90ebdd92e75fa09bf999216cd535fdf501eb91896a76fc434a94d5a3343806a",
+      "bytes_from_list": 95882096
+    },
+    "test": {
+      "count": 4,
+      "oct_list_sha256": "82b4271af3b4f2f2c9d0af20779d5fc0522b51ce9beb6d862698799211fabff7",
+      "nov_report": "a435836da840ba77f578b1955ab9e8d9971ed98cb42b84111c0b18c7de8be6a2",
+      "current_report": "a435836da840ba77f578b1955ab9e8d9971ed98cb42b84111c0b18c7de8be6a2",
+      "bytes_from_list": 1664705
+    }
+  },
+  "record_files": [
+    {
+      "path": "09_records/about-time-4.2.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "7e007728245e156a5b97d1eba416d1126044c4281215e9f4328dce4023c50342",
+      "rows": 19,
+      "hashed": 12,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/alive-progress-3.3.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "0ed8e90c80ab1ca8c272859a6e65ec10cff4fc0f915fac57b7a21debdc89f699",
+      "rows": 66,
+      "hashed": 36,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/autograd-1.9.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "942b3d62a1f5b6c3a1fa0e32d40e1968ac103270be32f34d0999adf910dce56e",
+      "rows": 79,
+      "hashed": 41,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/cffi-2.1.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "3fc49761a2f2ec9c0f3afb01c0096a49f52f3d0783b9e69ceb7cce21d88e230d",
+      "rows": 53,
+      "hashed": 32,
+      "october_changed": 1
+    },
+    {
+      "path": "09_records/cma-4.5.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "87f1bccb68147a9164eca07366f013b2ad6d4622658ff645e7209dab6f22e72a",
+      "rows": 66,
+      "hashed": 35,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/contourpy-1.3.3.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "031a29cf132ef40af92f7cedc416dcbb0697cf901a27e3b7fe1bb62aa4c35ee6",
+      "rows": 42,
+      "hashed": 24,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/cycler-0.12.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "ebf24fc90f3cc6915a6629cd50fc70b0706e9c530dba9fa65d585c3821c714e4",
+      "rows": 9,
+      "hashed": 7,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/deprecated-1.3.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "d2568f91afd67844ce401f392b6d6b2f3de2f96a7c1cee7f140022732355d2bf",
+      "rows": 14,
+      "hashed": 9,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/et-xmlfile-2.0.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "b594ad08f9d9b9edb4cc01e8bd90f15a4864be081df90bfe43d6a2225d354fd5",
+      "rows": 14,
+      "hashed": 10,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/fonttools-4.66.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "ebfeb26012b92340ef9fb4ac95c64df77ac6877482fc38baadaa3afbd21d7b28",
+      "rows": 709,
+      "hashed": 367,
+      "october_changed": 4
+    },
+    {
+      "path": "09_records/graphemeu-0.7.2.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "bf2b7f9a906da2241700fca7d9aee52ec8692a78496d69e8500159fd405a3050",
+      "rows": 17,
+      "hashed": 11,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/kiwisolver-1.5.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "249e78ebd2c25ddb5ee2044978e36f353a71cab2c7dc3206f89add955c0cd2d5",
+      "rows": 13,
+      "hashed": 10,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/matplotlib-3.11.2.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "125790d9fe7910068375eb4ff02cb22d5a1493ee4a6ef11a786c53acbe70a9af",
+      "rows": 892,
+      "hashed": 602,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/moocore-0.3.2.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "fb382da4af9ef3b0910db1d9182b957a28403c571881d6e12a153d1b88bc4036",
+      "rows": 88,
+      "hashed": 81,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/numpy-2.4.6.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "c95ca2131632164ac4b290f6871f291d44d1cccbc5174e7bd59f1e4d319dee62",
+      "rows": 1533,
+      "hashed": 1045,
+      "october_changed": 2
+    },
+    {
+      "path": "09_records/openpyxl-3.1.5.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "6140d75a8b5fe3e31553b5cfe275092919a5b8f98796462f9dcf6aaacdefb2bf",
+      "rows": 387,
+      "hashed": 196,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/packaging-26.3.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "d809e069eb5ed0248f046e18502bd4ccd13a417d8e1112079952ddf4433a213d",
+      "rows": 52,
+      "hashed": 29,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/pandas-3.0.5.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "96954a7ad93d07b06af1e5ddae5d01fbd5e4f76745cd3ae0d7740904fc186914",
+      "rows": 2944,
+      "hashed": 1522,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/pillow-12.3.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "e461dc0d98542d21e42633fd14ad4d19463ba9ef2e8ffa41b28c1c2f0d3dd9e7",
+      "rows": 238,
+      "hashed": 140,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/pip-24.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "7373534cbd78f81ad9d1f18639f6f929872487addbed969c7373921e6ceca71a",
+      "rows": 1024,
+      "hashed": 528,
+      "october_changed": 4
+    },
+    {
+      "path": "09_records/platformdirs-4.12.3.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "f37653b599a7f9eaf77c28a3486384c1d647148095fa3b0b0c521dcbfb3c0c65",
+      "rows": 31,
+      "hashed": 18,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/pycparser-3.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "422460c1a116078dd249b6fde592def7d049f04d33149ac8dbaf5425a185268f",
+      "rows": 21,
+      "hashed": 13,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/pymoo-0.6.2.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "39e28ef36092960211c40e24138a42a242a4e67b184e4ce2245e345eeb11c3de",
+      "rows": 661,
+      "hashed": 344,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/pyparsing-3.3.3.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "c4c2f096bacdd7bab9d2eb3ab6642536b27f50652d799f56bbf7ac14e12d0af3",
+      "rows": 41,
+      "hashed": 23,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/python-dateutil-2.9.0.post0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "2d07914d24c0e9ff27be7ab8be3924c0b036ccf24d7df1a50db22e10a8263e22",
+      "rows": 44,
+      "hashed": 25,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/scipy-1.17.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "4cd9d4db7fbf310e5d9f26a88bc5fd0aca93a95cf23a23f178287a3c7e3580a0",
+      "rows": 2400,
+      "hashed": 1426,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/seaborn-0.13.2.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "df2fa7ae8360c56d2db59814663b816eaff8156f899ffc43a38b2626c01cdee6",
+      "rows": 114,
+      "hashed": 59,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/setuptools-79.0.1.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "1502c7cf29900fe22505e616345266a0deb0330ad03b9bb8b4d07a82fdb997dc",
+      "rows": 873,
+      "hashed": 515,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/six-1.17.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "6eca8f3767a4e15a8317acec57d36e1248342e307b4a20bebbbfa713befaa539",
+      "rows": 8,
+      "hashed": 6,
+      "october_changed": 0
+    },
+    {
+      "path": "09_records/wrapt-2.5.0.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "1f984967b4e3e90ad6bfaf5901225a879abed84762fed828fa3e972bd9f688f2",
+      "rows": 37,
+      "hashed": 22,
+      "october_changed": 0
+    },
+    {
+      "path": "09_test_tool_records/iniconfig-2.3.0.dist-info.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "f4f03ab270b3343a56dd8085d5e4395344066766e01aafaa46c9d79e985f5d87",
+      "rows": 16,
+      "hashed": 11,
+      "october_changed": 0
+    },
+    {
+      "path": "09_test_tool_records/pluggy-1.6.0.dist-info.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "4e521d5efdf38f58bc3f76f918a04c0f15a6a4d2ee1700953ad72f5ea6e13d1f",
+      "rows": 24,
+      "hashed": 15,
+      "october_changed": 0
+    },
+    {
+      "path": "09_test_tool_records/pygments-2.21.0.dist-info.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "e4163ffbd23fc1e7c4ad818dbe0e32eeea2ad6a69c3b3eee091995f7cf3144a2",
+      "rows": 695,
+      "hashed": 351,
+      "october_changed": 1
+    },
+    {
+      "path": "09_test_tool_records/pytest-9.1.1.dist-info.RECORD",
+      "identical_to_Nov": true,
+      "sha256": "5cf2a88b5c6e87ad559574974b2f6cb84498237c52394803feed74d639a479ad",
+      "rows": 174,
+      "hashed": 92,
+      "october_changed": 2
+    }
+  ],
+  "record_report_sha256": "73fad19d03d8129cc7fd603461e1812e7c06977e575a8a369cc9dcaa468548c0",
+  "oct_delta": {
+    "wrapper": 13,
+    "declared": 1
+  },
+  "counts": {
+    "science": {
+      "row_bytes": 328288503,
+      "self": 30,
+      "pyc": 5271,
+      "hashed": 7188,
+      "rows": 12489
+    },
+    "test_tools": {
+      "row_bytes": 6031937,
+      "self": 4,
+      "pyc": 436,
+      "hashed": 469,
+      "rows": 909
+    }
+  },
+  "total": {
+    "row_bytes": 334320440,
+    "self": 34,
+    "pyc": 5707,
+    "hashed": 7657,
+    "rows": 13398
+  },
+  "hashed_paths": 7656,
+  "hashed_paths_distinct_bytes_by_row": 334319356,
+  "collision_by_path": {
+    "venv/LICENSE": [
+      [
+        "about-time-4.2.1.RECORD",
+        "sha256=UQdRLB-VXWaPYOmujOz0Qv2Wu19FsABts9bJ2RKFWS0",
+        "1084"
+      ],
+      [
+        "alive-progress-3.3.0.RECORD",
+        "sha256=o_-3eZYgLX8zFLQWGhZh-5wJKsh4r0OR550wGu3BWGY",
+        "1084"
+      ]
+    ]
+  },
+  "collision": {
+    "disk": [
+      "sha256=o_-3eZYgLX8zFLQWGhZh-5wJKsh4r0OR550wGu3BWGY",
+      "1084"
+    ],
+    "own_row": [
+      "sha256=UQdRLB-VXWaPYOmujOz0Qv2Wu19FsABts9bJ2RKFWS0",
+      "1084"
+    ],
+    "owner_row": [
+      "sha256=o_-3eZYgLX8zFLQWGhZh-5wJKsh4r0OR550wGu3BWGY",
+      "1084"
+    ],
+    "path": "../../../LICENSE"
+  },
+  "lock_files": {
+    "verified": 7187,
+    "unhashed": 5301,
+    "mismatches": 1,
+    "explained_collisions": 1
+  },
+  "gate": {
+    "bytes_read": 334320440,
+    "expected_from_09a": 7657,
+    "explained_collisions_used": [
+      "about-time-4.2.1.RECORD ../../../LICENSE"
+    ],
+    "hashed_rows_checked": 7657,
+    "hashless_rows": 5707
+  },
+  "gate_checks": {
+    "deb": true,
+    "installed": true,
+    "interpreter": true,
+    "libc": true,
+    "pins": true,
+    "records": true,
+    "seal": true,
+    "unlisted": true
+  },
+  "gate_pins": {
+    "s0_sha": "c213840f2abe09f2d63c7453b8d07847fcb8a9478a82715ec74cd695997cc05c",
+    "r09a_sha": "73fad19d03d8129cc7fd603461e1812e7c06977e575a8a369cc9dcaa468548c0",
+    "checker_sha": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+    "manifest_sha": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+  },
+  "gate_sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+  "unlisted": {
+    "science": 0,
+    "test_tools": 0
+  },
+  "gate_baseline": "Ledger section 150, 2026-12-08 only. Prior real_check_0 files not included.",
+  "seal": {
+    "COBYQA_OPTIONS.json": {
+      "Nov_actual": {
+        "bytes": 2823,
+        "sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14"
+      },
+      "probe_record": {
+        "sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14",
+        "size": 2823,
+        "type": "file"
+      }
+    },
+    "MANIFEST.json": {
+      "Nov_actual": {
+        "bytes": 954,
+        "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+      },
+      "probe_record": {
+        "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+        "size": 954,
+        "type": "file"
+      }
+    },
+    "PROFILE.json": {
+      "Nov_actual": {
+        "bytes": 2728,
+        "sha256": "4fd9d29e5ec6a3f600b5506ac3a0b374c78f94478b5ce74cc1555f79aca08f52"
+      },
+      "probe_record": {
+        "sha256": "4fd9d29e5ec6a3f600b5506ac3a0b374c78f94478b5ce74cc1555f79aca08f52",
+        "size": 2728,
+        "type": "file"
+      }
+    },
+    "REIL_C6.lock.txt": {
+      "Nov_actual": {
+        "bytes": 4117,
+        "sha256": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59"
+      },
+      "probe_record": {
+        "sha256": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59",
+        "size": 4117,
+        "type": "file"
+      }
+    },
+    "SOBOL_PHASE_A.json": {
+      "Nov_actual": {
+        "bytes": 2641,
+        "sha256": "887654728fc3d58c4a7c596e3254560a2d48a07dca0e1a50d7d4da007e18cc52"
+      },
+      "probe_record": {
+        "sha256": "887654728fc3d58c4a7c596e3254560a2d48a07dca0e1a50d7d4da007e18cc52",
+        "size": 2641,
+        "type": "file"
+      }
+    },
+    "sobol_A0_their_box_seed0.npy": {
+      "Nov_actual": {
+        "bytes": 2176,
+        "sha256": "916ac3733713bc49618ccfdee0aa1090372d05b4cc01fabcfe89b7f40a6cd4f9"
+      },
+      "probe_record": {
+        "sha256": "916ac3733713bc49618ccfdee0aa1090372d05b4cc01fabcfe89b7f40a6cd4f9",
+        "size": 2176,
+        "type": "file"
+      },
+      "raw_le_f64_64x4": "6b9d62ada1cf8a11a8a899f6131356da6aaa6e51721ce1d7d2df1737a222839b"
+    },
+    "sobol_A0_their_box_seed1.npy": {
+      "Nov_actual": {
+        "bytes": 2176,
+        "sha256": "0e8daccaf05476af5324fb3f4d227b3a1781fc980f19576af8f6132f0ebef445"
+      },
+      "probe_record": {
+        "sha256": "0e8daccaf05476af5324fb3f4d227b3a1781fc980f19576af8f6132f0ebef445",
+        "size": 2176,
+        "type": "file"
+      },
+      "raw_le_f64_64x4": "569ecedbb2404e8f1df8c0abe5ec7cad924ea9699fb2342ae0f4195d95d79812"
+    },
+    "sobol_A1_A2_wide_box_seed0.npy": {
+      "Nov_actual": {
+        "bytes": 2176,
+        "sha256": "2e7ba141ddf09bac178bed803bfd82049116ede2691a5758b1055c1e730708d4"
+      },
+      "probe_record": {
+        "sha256": "2e7ba141ddf09bac178bed803bfd82049116ede2691a5758b1055c1e730708d4",
+        "size": 2176,
+        "type": "file"
+      },
+      "raw_le_f64_64x4": "597d508bfd67497696a07ae73f1fdc4dc7a0d2b72ae608e0390673996e87c2aa"
+    },
+    "sobol_A1_A2_wide_box_seed1.npy": {
+      "Nov_actual": {
+        "bytes": 2176,
+        "sha256": "72a3372631a51496e452a26cae3a96ad65582d8c4385bae99a749900fb88b872"
+      },
+      "probe_record": {
+        "sha256": "72a3372631a51496e452a26cae3a96ad65582d8c4385bae99a749900fb88b872",
+        "size": 2176,
+        "type": "file"
+      },
+      "raw_le_f64_64x4": "8f45db97c6ef4335043803a8e9564f6e3254d99f0f82cf5d188a1c4875f52193"
+    },
+    "sobol_unit_seed0.npy": {
+      "Nov_actual": {
+        "bytes": 2176,
+        "sha256": "e8ca4cc02dfc2f8c5ad6bc906f4452991c93427df3c10b1997419b5207f34bf7"
+      },
+      "probe_record": {
+        "sha256": "e8ca4cc02dfc2f8c5ad6bc906f4452991c93427df3c10b1997419b5207f34bf7",
+        "size": 2176,
+        "type": "file"
+      },
+      "raw_le_f64_64x4": "61cc7df6394db515fc6f1a161f68713e57b5925b28488a3b5ccbd6b2336dd563"
+    },
+    "sobol_unit_seed1.npy": {
+      "Nov_actual": {
+        "bytes": 2176,
+        "sha256": "870eec2c46821e153692f503066e5506fb8d0fb236657f7572c65304181b01c3"
+      },
+      "probe_record": {
+        "sha256": "870eec2c46821e153692f503066e5506fb8d0fb236657f7572c65304181b01c3",
+        "size": 2176,
+        "type": "file"
+      },
+      "raw_le_f64_64x4": "2dc1036459e806cb3c485bd289b1f138b1ca5fe42b3253d02d994a3cc15d47fc"
+    }
+  },
+  "cobyqa_impl_sha256_against_scipy_record": {
+    "scipy/_lib/cobyqa/framework.py": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+    "scipy/_lib/cobyqa/main.py": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+    "scipy/_lib/cobyqa/problem.py": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+    "scipy/_lib/cobyqa/settings.py": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc"
+  },
+  "cobyqa_radius": "1.0",
+  "synthetic_call": {
+    "function": "sum((x - 0.3)**2) · x0 = 0.9 × 4 · bounds [0, 1]^4 (REIL 자료 아님)",
+    "success": true,
+    "unknown_option_warnings": [],
+    "warnings": [],
+    "x_within_1e-6_of_0.3": true
+  },
+  "host_record_only": {
+    "pip_cert_size": [
+      186636,
+      184024
+    ],
+    "free_B": [
+      25768771584,
+      59480334336
+    ],
+    "env_names_delta": {
+      "secret_shaped_present": {
+        "gone": [
+          "MAX_THINKING_TOKENS"
+        ],
+        "added": []
+      }
+    },
+    "observed": {
+      "boot_utc": "2026-12-23T01:37:51.000+00:00",
+      "python": {
+        "dont_write_bytecode": true,
+        "executable": "/usr/bin/python3.11",
+        "isolated": 1
+      },
+      "uname_release": "6.18.44-fc-v4990"
+    }
+  }
+}

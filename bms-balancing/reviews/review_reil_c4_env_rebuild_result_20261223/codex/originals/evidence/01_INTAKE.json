@@ -1,0 +1,23 @@
+{
+  "target": "a2acdba5f128d922ad7031bdced1eeeec151c316",
+  "root": "2b8b3c5a56b85f3af24d8c0c4910f1a128c77c17",
+  "trees": 25,
+  "verified_blobs": 392,
+  "zip_entries": 448,
+  "zip_sha256": "0cec3922b221141e26a6d83e31306c51ab4f515e3e3a433bf87b396c4d0d9408",
+  "git_hash_object": true,
+  "prompt_sha256": "9b251075d17411cafa92bbd37c6160a3ba1cca58299156b14efee61b753759e1",
+  "supplement_sha256": "415123e320fac6220e161f70af4e07edec437db51d73c47d30df837e6dc3d424",
+  "files": {
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md": "19cc0b8ae670aa477fbc1e0c92c666bc17873e819a9176816159c428a4433224",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_CORRECTION_20261223.md": "8c38ffc11276e86241877a57ea9d2f9b6ba3830c5229413cabb607ffcdeac70c",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_RESULT_20261223.md": "ee049a4985a7bd1b970a352d1f99cb0777c65e7dd2505fb99e2775af86012d14",
+    "bms-balancing/scripts/reil_c4_env_rebuild_harness.py": "6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae",
+    "bms-balancing/scripts/reil_c4_env_rebuild_run.py": "d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a"
+  },
+  "zip_bytes": 2708024,
+  "prompt_bytes": 6612,
+  "supplement_bytes": 3543,
+  "CRC32_checked": 448,
+  "method": "README_OFFLINE 1-4 with git hash-object (no writes). Additional history objects checked separately with raw Git headers."
+}

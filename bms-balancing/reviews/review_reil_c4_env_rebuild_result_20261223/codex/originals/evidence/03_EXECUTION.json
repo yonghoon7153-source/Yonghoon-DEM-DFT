@@ -1,0 +1,413 @@
+{
+  "source": "Archived data only. No replay. No claims about events outside the submitted records.",
+  "outer": {
+    "precheck": {
+      "exit_status": 0,
+      "start_utc": "2026-12-23T01:48:33.557Z",
+      "end_utc": "2026-12-23T01:48:34.286Z",
+      "return_rel_before_record_write": 0.729,
+      "limit_s": 90,
+      "sweep": {
+        "complete": true,
+        "elapsed_s": 0.01,
+        "found": [],
+        "kill_sent": [],
+        "remaining": [],
+        "seen": [],
+        "term_sent": []
+      },
+      "stdout": {
+        "bytes": 10508,
+        "sha256": "79a4ff28b797a26e2de2e7889f9934e72330f54ef86af0d6dab1f0dd4ff5babf"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "run": {
+      "exit_status": 0,
+      "start_utc": "2026-12-23T01:48:49.443Z",
+      "end_utc": "2026-12-23T01:49:26.542Z",
+      "return_rel_before_record_write": 37.099,
+      "limit_s": 1860,
+      "sweep": {
+        "complete": true,
+        "elapsed_s": 0.01,
+        "found": [],
+        "kill_sent": [],
+        "remaining": [],
+        "seen": [],
+        "term_sent": []
+      },
+      "stdout": {
+        "bytes": 2588,
+        "sha256": "a96750e5400d4ae30b2feaf0245f06cd470341b729923ed57c881fdfe4f9fdf6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "precheck_copies": {
+    "outer_return.json": {
+      "bytes": 7361,
+      "sha256": "ea354e79f9939836c7775ef108d153655447b26b4f9b5c04af91ed756ead9b18"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 10508,
+      "sha256": "79a4ff28b797a26e2de2e7889f9934e72330f54ef86af0d6dab1f0dd4ff5babf"
+    }
+  },
+  "t0": "2026-12-23T01:48:49.502Z",
+  "step_table_rows_vs_report": [
+    {
+      "elapsed_s": 0.664,
+      "end_rel": 0.67,
+      "group": "S0",
+      "rc": 0,
+      "start_rel": 0.0,
+      "step": "S0-checks",
+      "timed_out": false,
+      "timeout_s": 60.0
+    },
+    {
+      "elapsed_s": 0.216,
+      "end_rel": 0.887,
+      "group": "S0",
+      "rc": 0,
+      "start_rel": 0.671,
+      "step": "00_bundled_check",
+      "timed_out": false,
+      "timeout_s": 59.328
+    },
+    {
+      "elapsed_s": 3.732,
+      "end_rel": 4.62,
+      "group": "S1",
+      "rc": 0,
+      "start_rel": 0.887,
+      "step": "01_venv",
+      "timed_out": false,
+      "timeout_s": 119.999
+    },
+    {
+      "elapsed_s": 6.797,
+      "end_rel": 11.418,
+      "group": "S2",
+      "rc": 0,
+      "start_rel": 4.62,
+      "step": "02_download_science",
+      "timed_out": false,
+      "timeout_s": 479.999
+    },
+    {
+      "elapsed_s": 1.119,
+      "end_rel": 12.55,
+      "group": "S3",
+      "rc": 0,
+      "start_rel": 11.43,
+      "step": "03_download_test",
+      "timed_out": false,
+      "timeout_s": 119.999
+    },
+    {
+      "elapsed_s": 0.216,
+      "end_rel": 12.777,
+      "group": "S4",
+      "rc": 0,
+      "start_rel": 12.56,
+      "step": "04a_wheels_science",
+      "timed_out": false,
+      "timeout_s": 29.999
+    },
+    {
+      "elapsed_s": 0.065,
+      "end_rel": 12.843,
+      "group": "S4",
+      "rc": 0,
+      "start_rel": 12.777,
+      "step": "04b_wheels_test",
+      "timed_out": false,
+      "timeout_s": 29.782
+    },
+    {
+      "elapsed_s": 15.435,
+      "end_rel": 28.279,
+      "group": "S5",
+      "rc": 0,
+      "start_rel": 12.843,
+      "step": "05_install_science",
+      "timed_out": false,
+      "timeout_s": 299.999
+    },
+    {
+      "elapsed_s": 1.421,
+      "end_rel": 29.727,
+      "group": "S6",
+      "rc": 0,
+      "start_rel": 28.306,
+      "step": "06_install_test",
+      "timed_out": false,
+      "timeout_s": 119.999
+    },
+    {
+      "elapsed_s": 1.874,
+      "end_rel": 31.639,
+      "group": "S7",
+      "rc": 0,
+      "start_rel": 29.764,
+      "step": "07_emit",
+      "timed_out": false,
+      "timeout_s": 179.999
+    },
+    {
+      "elapsed_s": 1.721,
+      "end_rel": 33.362,
+      "group": "S8",
+      "rc": 0,
+      "start_rel": 31.64,
+      "step": "08_check",
+      "timed_out": false,
+      "timeout_s": 179.998
+    },
+    {
+      "elapsed_s": 1.521,
+      "end_rel": 34.919,
+      "group": "S9",
+      "rc": 0,
+      "start_rel": 33.397,
+      "step": "09a_records",
+      "timed_out": false,
+      "timeout_s": 119.999
+    },
+    {
+      "elapsed_s": 0.003,
+      "end_rel": 34.923,
+      "group": "S9",
+      "rc": 0,
+      "start_rel": 34.92,
+      "step": "09a_records_vs_nov",
+      "timed_out": false,
+      "timeout_s": null
+    },
+    {
+      "elapsed_s": 0.067,
+      "end_rel": 34.99,
+      "group": "S9",
+      "rc": 0,
+      "start_rel": 34.923,
+      "step": "09b_seal",
+      "timed_out": false,
+      "timeout_s": 118.473
+    },
+    {
+      "elapsed_s": 0.002,
+      "end_rel": 34.992,
+      "group": "S9",
+      "rc": 0,
+      "start_rel": 34.99,
+      "step": "09c_probe_vs_seal",
+      "timed_out": false,
+      "timeout_s": null
+    },
+    {
+      "elapsed_s": 1.322,
+      "end_rel": 36.314,
+      "group": "S9",
+      "rc": 0,
+      "start_rel": 34.992,
+      "step": "09d_env_gate",
+      "timed_out": false,
+      "timeout_s": 118.404
+    },
+    {
+      "elapsed_s": 0.059,
+      "end_rel": 36.374,
+      "group": "S9",
+      "rc": 0,
+      "start_rel": 36.315,
+      "step": "09e_hashless_rows",
+      "timed_out": false,
+      "timeout_s": null
+    }
+  ],
+  "metas": [
+    "00_bundled_check",
+    "01_venv",
+    "02_download_science",
+    "03_download_test",
+    "04a_wheels_science",
+    "04b_wheels_test",
+    "05_install_science",
+    "06_install_test",
+    "07_emit",
+    "08_check",
+    "09a_records",
+    "09b_seal",
+    "09d_env_gate"
+  ],
+  "internal_steps": [
+    "S0-checks",
+    "09a_records_vs_nov",
+    "09c_probe_vs_seal",
+    "09e_hashless_rows"
+  ],
+  "download_filename_lines": {
+    "S2": 56,
+    "S3": 8
+  },
+  "approval_203_run_network_labels": [
+    "S2",
+    "S3"
+  ],
+  "separate_prior_listing_observation": {
+    "ref": "evidence/reil_c4_env_rebuild_preapproval_20261223/pypi_listing_check.out.txt",
+    "GETs_per_code_and_report": 32,
+    "HEAD_per_code_and_report": 1
+  },
+  "pre_commit_written_rel": 36.632,
+  "S10": {
+    "allot_s": 90.0,
+    "elapsed_s": 0.596,
+    "end_rel": 37.008,
+    "start_rel": 36.412,
+    "within": true
+  },
+  "total": {
+    "end_rel": 37.008,
+    "limit_s": 1800.0,
+    "within": true
+  },
+  "disk_samples_label_s_B": [
+    [
+      "S2",
+      11.43,
+      120407030
+    ],
+    [
+      "S3",
+      12.56,
+      122080414
+    ],
+    [
+      "S5",
+      28.306,
+      543312325
+    ],
+    [
+      "S6",
+      29.764,
+      555331047
+    ],
+    [
+      "S8",
+      33.397,
+      555371164
+    ],
+    [
+      "S9",
+      36.412,
+      556500072
+    ],
+    [
+      "S10-pre-commit",
+      36.632,
+      556500127
+    ],
+    [
+      "post_commit",
+      null,
+      559654053
+    ]
+  ],
+  "disk_limit_B": 2000000000,
+  "disk_note": "First seven totals computed from three parts, post-commit total from 11_after_commit only. No continuous peak.",
+  "git_steps": [
+    [
+      "diff --cached",
+      0
+    ],
+    [
+      "read-tree",
+      0
+    ],
+    [
+      "add",
+      0
+    ],
+    [
+      "ls-files",
+      0
+    ],
+    [
+      "hash-object",
+      0
+    ],
+    [
+      "diff --cached (격리)",
+      0
+    ],
+    [
+      "write-tree",
+      0
+    ],
+    [
+      "config commit.gpgsign",
+      0
+    ],
+    [
+      "commit-tree",
+      0
+    ],
+    [
+      "diff-tree",
+      0
+    ],
+    [
+      "ls-tree",
+      0
+    ],
+    [
+      "rev-parse (게시 직전)",
+      0
+    ],
+    [
+      "update-ref",
+      0
+    ],
+    [
+      "rev-parse (게시 뒤)",
+      0
+    ],
+    [
+      "reset",
+      0
+    ],
+    [
+      "diff --cached (관측)",
+      0
+    ]
+  ],
+  "publish_state": "게시됨",
+  "real_index_reset": true,
+  "real_index_e2_left": 0,
+  "staged_after": [],
+  "main_session_OK_counts": {
+    "before_precheck": 15,
+    "after_precheck": 14,
+    "after_run": 26
+  },
+  "initial_wrong_keys": [
+    "BAD publish_state 게시됨",
+    "BAD real_index_reset 참",
+    "BAD real_index_e2_left 0",
+    "BAD real_index_staged_after 목록",
+    "BAD new_sha = 가지 값 = HEAD"
+  ]
+}
