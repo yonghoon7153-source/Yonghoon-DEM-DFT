@@ -4,7 +4,8 @@ State: what stands under the attempt's name (nothing / an empty folder / a folde
 is there, and per worker its own folder, the file its note is written to and its place in the program.  Any worker may be killed before any step.  Up to F
 steps report an error: nothing was done (err), it was done all the same (done), or it is done at any later moment (late).  A look can fail as well.
 Asked in every state: does more than one worker compute; is a finished attempt's folder or note ever another one's or gone; does a worker compute while
-the folder or the note is not its own; and at the end of a run with at most one error and no death: if nobody computed, is the name free?
+the folder or the note is not its own; does a folder without a mark stand under the name (not asked for v2.9.2, whose folders have none); and at the
+end of a run with at most one error and no death: if nobody computed, is the name free?
 
     python3 -B m1_start_model.py [-v]
 WAY 0 is the tool; the others leave out one part of it and have to be found.  The last line is a limit of the tool, not a variant: a storage that does
@@ -20,9 +21,10 @@ WAYS = {0: "as written (v2.9.3)",
         6: "the file the note was written to is not looked at",
         7: "what stands under the name is taken back without looking for the mark",
         8: "what could not be looked at counts as gone (os.path.lexists; the first draft of v2.9.3)",
-        9: "what could not be looked at is asked to be removed"}
+        9: "what could not be looked at is asked to be removed",
+        10: "the worker's own folder is emptied under its first name (the second draft of v2.9.3)"}
 ENDS = ("DONE", "REFUSED", "GAVE_UP", "KILLED")
-# worker = (pc, own folder, file of the note, has computed, met an error)
+# worker = (pc, own folder: 0 none / 1 under its first name, with the mark / 2 the same, emptied / 3 under its second name, file of the note, has computed, met an error)
 PC, OWN, TMP, RAN, ERR = range(5)
 
 
@@ -30,8 +32,10 @@ def late(req, S, N, W):
     """a request that reported an error is done now, whatever stands there"""
     k, what = req
     w = list(W[k])
-    if what == "name" and w[OWN] and (S is None or S[0] is None):
-        S, w[OWN] = (k, 0, 0), 0
+    if what == "name" and w[OWN] in (1, 2) and (S is None or S[0] is None):
+        S, w[OWN] = (k if w[OWN] == 1 else None, 0, 0), 0
+    elif what == "aside" and w[OWN] == 1:
+        w[OWN] = 3
     elif what == "mkdir" and S is None:
         S = (None, 0, 0)
     elif what == "note" and w[TMP]:
@@ -39,7 +43,7 @@ def late(req, S, N, W):
     elif what == "unlink":
         N = None
     elif what == "back" and S is not None and not w[OWN]:
-        S, w[OWN] = None, 1
+        S, w[OWN] = None, 3
     elif what == "rmdir" and S is not None and S[0] is None and not S[1]:
         S = None
     return S, N, W[:k] + (tuple(w),) + W[k + 1:]
@@ -79,9 +83,11 @@ def steps(k, S, N, w, way):
     # --- the way back of v2.9.3
     if pc == "u_own" and way == 3:
         return [(None, to("u_own3" if not mine else "u_tmp"), to("u_own3"))]
-    if pc in ("u_own", "u_own3"):
+    if pc in ("u_own", "u_own3"):    # one rename to its second name; way 10: emptied, then removed
         nxt = "u_whose" if pc == "u_own" else "GAVE_UP"
-        return [("u_own", to(nxt, own=0), to(nxt))] if own else [(None, to(nxt), None)]
+        if way == 10 and own == 1:
+            return [(None, to("u_own", own=2), to(nxt))]
+        return [("aside", to(nxt, own=3 if own == 1 else 0), to(nxt))] if own in (1, 2) else [(None, to(nxt), None)]
     if pc == "u_whose":
         yes = mine or (way == 7 and S is not None)
         first = "u_back" if way == 2 else "u_tmp"
@@ -108,7 +114,7 @@ def steps(k, S, N, w, way):
         nxt = "u_rm" if way != 2 else "u_note"
         if S is None:
             return [(None, to(nxt), None)]
-        return [("back", to(nxt, S=None, own=1), to("u_look2"))]
+        return [("back", to(nxt, S=None, own=3), to("u_look2"))]
     if pc == "u_look2":    # not known whose it is by now: nothing more is asked for under that name
         return [(None, to("GAVE_UP" if mine else ("u_rm" if way != 2 else "u_note")), to("u_rm" if way != 2 else "GAVE_UP"))]
     if pc == "u_rm":
@@ -152,7 +158,7 @@ def search(n, way, faults, twice=False):
                     nxt.append((S3, N3, W[:k] + (w3,) + W[k + 1:], P, F - 1, dead, fin))                          # nothing was done
                     # done all the same: the state of a done step, the place of one that failed
                     nxt.append((S2, N2, W[:k] + ((w3[PC], *w2[1:4], 1),) + W[k + 1:], P, F - 1, dead, fin))
-                    if name in ("name", "mkdir", "note", "unlink", "back", "rmdir"):
+                    if name in ("name", "aside", "mkdir", "note", "unlink", "back", "rmdir"):
                         nxt.append((S3, N3, W[:k] + (w3,) + W[k + 1:], P | {(k, name)}, F - 1, dead, fin))
         for r in P:
             S2, N2, W2 = late(r, S, N, W)
@@ -167,6 +173,8 @@ def search(n, way, faults, twice=False):
                 bad.setdefault("more than one worker computes", s)
             if fin is not None and (S != (fin, 1, 1) or N != fin):
                 bad.setdefault("a finished attempt's folder or note is gone or another one's", s)
+            if way != 1 and S is not None and S[0] is None:
+                bad.setdefault("a folder without a mark stands under the name", s)
             for k, w in enumerate(W):
                 if w[PC] == "finish" and (N != k or S is None or S[0] not in (k, None)):
                     bad.setdefault("a worker computes while the folder or the note is not its own", s)
@@ -176,7 +184,7 @@ def search(n, way, faults, twice=False):
 
 
 t0 = time.time()
-for way, runs in ((0, ((3, 0), (3, 1), (3, 2), (3, 3), (4, 2))), (1, ((3, 1),)), (2, ((2, 1),)), (3, ((2, 1),)), (4, ((2, 2),)), (5, ((2, 2),)), (6, ((2, 2),)), (7, ((2, 1),)), (8, ((2, 3),)), (9, ((2, 3),)),
+for way, runs in ((0, ((3, 0), (3, 1), (3, 2), (3, 3), (4, 2))), (1, ((3, 1),)), (2, ((2, 1),)), (3, ((2, 1),)), (4, ((2, 2),)), (5, ((2, 2),)), (6, ((2, 2),)), (7, ((2, 1),)), (8, ((2, 3),)), (9, ((2, 3),)), (10, ((2, 1),)),
                   (0, ((2, 2, True),))):
     for n, faults, *twice in runs:
         c, bad = search(n, way, faults, bool(twice))

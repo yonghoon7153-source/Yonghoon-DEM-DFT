@@ -31,13 +31,15 @@ T186 = "test_186_a_line_that_was_cut_computes_nothing"
 T187 = "test_187_a_command_that_cannot_make_a_folder_of_its_own"
 T188 = "test_188_what_a_worker_that_gives_up_leaves"
 T189 = "test_189_a_look_that_fails_is_no_answer"
+T190 = "test_190_a_late_rename_meets_a_worker_with_the_same_process_number"
 
 NAMED = "        os.rename(own, at_dir)\n"
 LOOKS = "        if not _is_ours(at_dir, own):   # from here on"
-OTHER = "    other = stays(reserve, Path.unlink) + stays(own, shutil.rmtree)\n    if not _is_ours(at_dir, own):\n        return [], other\n"
-TMP = 'stays(note.with_name(f".{note.name}.{os.getpid()}.tmp"), Path.unlink)'
-BACK = "stays(at_dir, lambda p: os.rename(p, own), lambda p: _is_ours(p, own))"
-LEFT = f'    left = {TMP} + stays(note, Path.unlink)\n    left += [f"{{at_dir.name}} (left with it)"] if left else {BACK}\n'
+ASIDE = "stays(own, lambda p: os.rename(p, gone))"
+OTHER = f"    left, other = [], stays(reserve, Path.unlink) + {ASIDE}\n    if _is_ours(at_dir, own):\n"
+FILES = "stays(_temporary(note), Path.unlink) + stays(note, Path.unlink)"
+BACK = "stays(at_dir, lambda p: os.rename(p, gone), lambda p: _is_ours(p, own))"
+GIVE = f'        left += [f"{{at_dir.name}} (left with it)"] if left else {BACK}\n'
 LINE = '    if a.arms is None or (a.mark is not None and (sys.argv if argv is None else argv)[-1] != "--line-end"):\n'
 SAID = "with --mark the last word --line-end) - nothing was computed\", file=sys.stderr)\n        return 2\n"
 WHOLE = '    if [ "$(tail -c 11 "$new" 2>/dev/null)" = "--line-end" ] && mv -fT "$new" "$sb"; then\n'
@@ -46,20 +48,20 @@ AGE = "    find \"$RUN/\" -maxdepth 1 -type d -name '.s3r3_call.*' -mmin +1440 -
 
 # (id, file, old, new, tests, what)
 MUTATIONS: list[tuple[str, str, str, str, tuple[str, ...], str]] = [
-    ("N23", DRV, 'OWNER_NAME = "owner.txt"\n', 'OWNER_NAME = "owner.txt"   # neutral\n', (T184, T185, T188, T189), "neutral comment in the tool (control: must survive)"),
+    ("N23", DRV, 'OWNER_NAME = "owner.txt"\n', 'OWNER_NAME = "owner.txt"   # neutral\n', (T184, T185, T188, T189, T190), "neutral comment in the tool (control: must survive)"),
     ("N24", RUN, "own_folder() {\n", "own_folder() {   # neutral\n", (T180, T187), "neutral comment in the runner (control: must survive)"),
     # --- R3V9C-P102: whose an attempt is
     ("D01", DRV, LOOKS, "        if False:   # from here on", (T185,), "the answer about the folder is believed, the mark is not read"),
     ("D02", DRV, NAMED, "        at_dir.mkdir(exist_ok=True), os.replace(own / OWNER_NAME, at_dir / OWNER_NAME)\n", (T157,),
      "a folder that is there already is taken over"),
-    ("D03", DRV, OTHER, OTHER.replace("if not _is_ours(at_dir, own):", "if False:"), (T175, T184), "what stands under the attempt's name is taken back without the mark"),
-    ("D04", DRV, OTHER, "    other, ours = stays(reserve, Path.unlink), _is_ours(at_dir, own)\n    other += stays(own, shutil.rmtree)\n    if not ours: return [], other\n", (T188,),
+    ("D03", DRV, OTHER, OTHER.replace("if _is_ours(at_dir, own):", "if True:"), (T175, T184), "what stands under the attempt's name is taken back without the mark"),
+    ("D04", DRV, OTHER, f"    ours, left, other = _is_ours(at_dir, own), [], stays(reserve, Path.unlink) + {ASIDE}\n    if ours:\n", (T188,),
      "whose folder it is, is looked at before the worker's own folder is gone"),
-    ("D05", DRV, f"    left = {TMP} + stays(note, Path.unlink)\n", "    left = stays(note, Path.unlink)\n", (T188,), "the file the note was written to is not looked at"),
+    ("D05", DRV, f"        left = {FILES}\n", "        left = stays(note, Path.unlink)\n", (T188,), "the file the note was written to is not looked at"),
     ("D06", DRV, "        if now:\n            try:\n", "        if True:\n            try:\n", (T188,), "a removal is asked for without looking whether there is anything"),
     ("D07", DRV, "            now = there(p)\n", "            now = bool(why)\n", (T188,), "an error about a removal is believed"),
-    ("D08", DRV, f'    left += [f"{{at_dir.name}} (left with it)"] if left else {BACK}\n', f"    left += {BACK}\n", (T149,), "the folder is given back although the note stays"),
-    ("D09", DRV, LEFT, f"    left = {BACK}\n    left += {TMP} + stays(note, Path.unlink)\n", (T176,), "the folder is given back before the note (CA29-07)"),
+    ("D08", DRV, GIVE, f"        left += {BACK}\n", (T149,), "the folder is given back although the note stays"),
+    ("D09", DRV, f"        left = {FILES}\n{GIVE}", f"        left = {BACK}\n        left += {FILES}\n", (T176,), "the folder is given back before the note (CA29-07)"),
     ("D10", DRV, BACK, "stays(at_dir, shutil.rmtree, lambda p: _is_ours(p, own))", (T188,), "the folder is emptied under the attempt's name, not renamed in one step"),
     ("D11", DRV, "        os.listdir(at_dir.parent)\n", "        pass\n", (T185,), "a client that remembers that there was no folder is not made to look again"),
     ("D12", DRV, "        there = not left and _there(at_dir) is not False   # not ours", "        there = False   # not ours", (T175, T185), "a folder that is left alone is not named in the log"),
@@ -68,6 +70,9 @@ MUTATIONS: list[tuple[str, str, str, str, tuple[str, ...], str]] = [
     ("D15", DRV, "    except (OSError, MemoryError):\n        return None\n\n\ndef _undo_start", "    except OSError:\n        return None\n\n\ndef _undo_start", (T189,), "a look without memory ends the worker"),
     ("D16", DRV, "    with contextlib.suppress(OSError, MemoryError):\n        return (at_dir / OWNER_NAME)", "    with contextlib.suppress(OSError):\n        return (at_dir / OWNER_NAME)", (T189,),
      "a mark that cannot be read for want of memory ends the worker"),
+    ("D17", DRV, ASIDE, "stays(own, shutil.rmtree)", (T188,), "the worker's own folder is emptied under the name a late rename knows (the second draft)"),
+    ("D18", DRV, 'f".{path.name}.{os.getpid()}.{_PROCESS}.tmp"', 'f".{path.name}.{os.getpid()}.tmp"', (T190,), "a temporary name is made from the process number alone"),
+    ("D19", DRV, "    return left, other + stays(gone, shutil.rmtree)\n", "    return left, other\n", (T149,), "the folder put aside is never removed"),
     # --- R3V9A-P201, the tool
     ("D20", DRV, 'ap.add_argument("--arms", type=str, default=None,', 'ap.add_argument("--arms", type=str, default="all",', (T186,), "--arms has a silent default again"),
     ("D21", DRV, LINE, "    if a.arms is None:\n", (T186,), "the last word of the line is not asked for"),

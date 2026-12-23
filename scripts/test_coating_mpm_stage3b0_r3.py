@@ -12960,7 +12960,7 @@ class TestR3V293Start(unittest.TestCase):
         drv = _drv()
         eio = OSError(errno.EIO, "synthetic")
         real_rename, real_replace, real_unlink, real_rm, real_read = os.rename, os.replace, Path.unlink, shutil.rmtree, Path.read_bytes
-        for what in ("every removal reports an error", "the folder gets its name after the error", "the note is written after the error",
+        for what in ("every removal reports an error", "the folder gets its name after the error", "the folder gets its name while it is taken apart", "the note is written after the error",
                      "the note is removed after the error", "the removal of the folder stops half-way"):
             with self.subTest(what), tempfile.TemporaryDirectory() as td:
                 out, arm, at = self._attempt_2(drv, td)
@@ -13000,9 +13000,12 @@ class TestR3V293Start(unittest.TestCase):
                         raise eio
 
                 def rmtree(*a, **kw):
-                    if "half-way" in what:
+                    if "half-way" in what or "taken apart" in what:
                         real_unlink(Path(a[0]) / drv.OWNER_NAME)
-                        raise eio
+                        if "half-way" in what:
+                            raise eio
+                        arrive()
+                        return os.rmdir(a[0])
                     real_rm(*a, **kw)
                     if what.startswith("every"):
                         raise eio
@@ -13011,7 +13014,7 @@ class TestR3V293Start(unittest.TestCase):
                     try:
                         return real_read(self)
                     finally:
-                        if self.parent == at and what.startswith("the folder"):   # right after the worker has looked whose folder it is
+                        if self.parent == at and what == "the folder gets its name after the error":   # right after the worker has looked whose it is
                             arrive()
                 with mock.patch.object(os, "rename", rename), mock.patch.object(os, "replace", replace), mock.patch.object(Path, "unlink", unlink), \
                         mock.patch.object(shutil, "rmtree", rmtree), mock.patch.object(Path, "read_bytes", read):
@@ -13082,6 +13085,42 @@ class TestR3V293Start(unittest.TestCase):
                 else:
                     self.assertEqual(self._shown(arm), {}, log)
                     self.assertEqual(self._work(drv, out, "700004", ran)[0], "COMPLETE")
+
+    def test_190_a_late_rename_meets_a_worker_with_the_same_process_number(self) -> None:
+        """R3V9C-P102: a worker's hash note was refused its name, and the rename is done all the same, much later - while the next worker,
+        on another node and with the same process number, has a file on the way to the same note.  Expected, whichever of its files
+        that is: the next worker computes, and every record of its stands."""
+        import errno
+        drv = _drv()
+        real_replace, real_open = os.replace, open
+        for k in range(1, 20):
+            with self.subTest(f"the next worker has just opened its file number {k} for the note"), tempfile.TemporaryDirectory() as td:
+                out, arm, at = self._attempt_2(drv, td)
+                ran, late, opened, note = [], [], [], drv.record_hashes_path(at)
+
+                def replace(a, b, *x, **kw):
+                    if Path(b) == note:
+                        late.append(lambda: real_replace(a, b))
+                        raise OSError(errno.EIO, "synthetic")
+                    return real_replace(a, b, *x, **kw)
+
+                def open_(p, mode="r", *a, **kw):
+                    fh = real_open(p, mode, *a, **kw)
+                    if "w" in mode and Path(p).name.startswith(f".{note.name}."):
+                        opened.append(p)
+                        if len(opened) == k:
+                            with contextlib.suppress(OSError):
+                                late.pop()()
+                    return fh
+                with mock.patch.object(os, "replace", replace):
+                    self.assertEqual(self._work(drv, out, "700002", ran)[0], "NOT_STARTED")
+                with mock.patch.object(drv, "_PROCESS", "another node", create=True), mock.patch.object(drv, "open", open_, create=True):
+                    res, log = self._work(drv, out, "700003", ran)
+                if len(opened) < k:
+                    break
+                got = drv.record_binding(drv.read_attempt_files(arm, 2))
+                self.assertEqual((res, ran, got["faults"], got["closed"]), ("COMPLETE", ["700003"], [], True), log)
+        self.assertGreater(k, 4, "the worker writes its note several times")
 
     def test_186_a_line_that_was_cut_computes_nothing(self) -> None:
         """R3V9A-P201 (b · c): the run line of a batch file, cut behind '--attempt 2', was the line of all nine arms ('--arms' had a

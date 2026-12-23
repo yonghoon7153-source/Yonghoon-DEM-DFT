@@ -613,7 +613,7 @@ def _atomic_write_bytes(path: Path, data: bytes) -> None:
     fsync - a delayed 'no space left' is reported here, not after the rename), then take the name."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp = _temporary(path)
     try:
         with open(tmp, "wb") as fh:
             fh.write(data)
@@ -1681,7 +1681,7 @@ RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
     "observer.report.phase": (1359, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
     "observer.report.call": (2023, "run_r3_arm", "rep = obs.report(core)"),
     "observer.receipt": (1940, "build_receipt", '"observer": report,'),
-    "observer.no_report": (5943, "_run_one_worker",
+    "observer.no_report": (5948, "_run_one_worker",
                            "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
                            "code=code_sha256_record(),"),
     "exception.frame": (1503, "_first_repo_frame",
@@ -1693,7 +1693,7 @@ RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
                               '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
     "exception.cause_type": (1633, "attribute_exception",
                              '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
-    "exception.bare_memory": (5891, "_run_one_worker",
+    "exception.bare_memory": (5896, "_run_one_worker",
                               'bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
     "key.blas_version": (846, "env_record", 'ver = str(ent.get("version", ""))'),
     "key.blas": (847, "env_record",
@@ -5828,6 +5828,12 @@ def claim_submission(mark: Path, job: Any) -> str | None:
 # from its first moment (an empty one, which no worker makes, gives way): one worker gets the name, whatever the file system answers
 # and however late, and the mark says which.
 OWNER_NAME = "owner.txt"
+_PROCESS = os.urandom(8).hex()
+
+
+def _temporary(path: Path) -> Path:
+    """A file on its way to path.  A worker on another node may have the same process number: the number alone is no name of one's own."""
+    return path.with_name(f".{path.name}.{os.getpid()}.{_PROCESS}.tmp")
 
 
 def _is_ours(at_dir: Path, own: Path) -> bool:
@@ -5859,7 +5865,7 @@ def _undo_start(at_dir: Path, reserve: Path, own: Path) -> tuple[list[str], list
     after, nothing is asked for that is not known to be there, and what is not known to be gone stays.  What stands under the
     attempt's name is touched only with this worker's mark in it; nobody else can take the name then.  It is given back last, by
     one rename, and only when nothing of this worker can reach the attempt's names any more: its own folder, the file the note was
-    written to, and the note (CA29-07) are gone."""
+    written to, and the note (CA29-07) are gone.  A folder is emptied only under a name that no request of its start knows."""
     def stays(p: Path, remove: Any, there: Any = _there) -> list[str]:
         why, now = "", there(p)
         if now:
@@ -5869,13 +5875,12 @@ def _undo_start(at_dir: Path, reserve: Path, own: Path) -> tuple[list[str], list
                 why = f" ({type(exc).__name__})"
             now = there(p)
         return [] if now is False else [p.name + (why if now else " (cannot be looked at)")]
-    note = record_hashes_path(at_dir)
-    other = stays(reserve, Path.unlink) + stays(own, shutil.rmtree)
-    if not _is_ours(at_dir, own):
-        return [], other
-    left = stays(note.with_name(f".{note.name}.{os.getpid()}.tmp"), Path.unlink) + stays(note, Path.unlink)
-    left += [f"{at_dir.name} (left with it)"] if left else stays(at_dir, lambda p: os.rename(p, own), lambda p: _is_ours(p, own))
-    return left, other + stays(own, shutil.rmtree)
+    note, gone = record_hashes_path(at_dir), own.with_name(f"{own.name}.gone")
+    left, other = [], stays(reserve, Path.unlink) + stays(own, lambda p: os.rename(p, gone))
+    if _is_ours(at_dir, own):
+        left = stays(_temporary(note), Path.unlink) + stays(note, Path.unlink)
+        left += [f"{at_dir.name} (left with it)"] if left else stays(at_dir, lambda p: os.rename(p, gone), lambda p: _is_ours(p, own))
+    return left, other + stays(gone, shutil.rmtree)
 
 
 def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:

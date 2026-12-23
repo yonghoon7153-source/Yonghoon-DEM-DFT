@@ -6,12 +6,14 @@ opened, written, read, renamed, removed) and while its arm "computes".  One orde
   slow   be done, the answer comes later         late   report an error, and be done some time later (a request still on its way)
   mem    report that there is no memory          dead   the worker is killed there: it does nothing any more, its files stay
 Asked after every order: is the attempt computed more than once; does a finished attempt still have its worker's records, every byte; does a worker
-that gave up leave the name free, if its way back met no error (then one more worker has to finish the attempt).
+that gave up leave the name free, if its way back met no error (then one more worker has to finish the attempt); and, for v2.9.3, asked after every
+single step: does a folder without a mark stand under the attempt's name.
 
     python3 -B w1_workers.py TREE MODE ORDERS SEED [WORKERS] [same_pid] [-v]
 TREE = a tree with scripts/ (this tool or an older one).  MODE:
   every2 = every order with at most two changes of the worker, no error (ORDERS is not used)
   plain / errors / late / dead = drawn at random: no error / one to three of err, done, slow, mem / of late, err, done / one death and up to one error
+  storm  = every step goes wrong with a chance of 8 %, in any of these ways (a worker dies in one of twenty)
   back   = worker A's start fails at every step k, and on its way back a second step k2 is late, or fails (err, mem), alone or with the step behind it;
            then B (which may have looked already before A began) and C go their whole way, and what was late arrives at some moment of theirs
   one    = one error (err, done, slow, late) at every step k of worker A; B goes k1 steps, for every k1; then either A goes to its end, C its
@@ -34,6 +36,13 @@ AID, ATT = SPEC["arm_id"], 2
 REAL = {"mkdir": Path.mkdir, "exists": Path.exists, "unlink": Path.unlink, "rmdir": Path.rmdir, "read": Path.read_bytes, "rename": os.rename,
         "replace": os.replace, "rmtree": shutil.rmtree, "lstat": os.lstat, "open": open}
 NAMES = [chr(65 + i) for i in range(NW)]
+MARKED = hasattr(drv, "OWNER_NAME")
+
+
+class Node:
+    """what a process of the tool draws once for its temporary names: every worker is a process on a node of its own"""
+    def __format__(self, _spec):
+        return threading.current_thread().name
 
 
 class Dead(BaseException):
@@ -94,14 +103,14 @@ class Order:
         self.out, self.faults, self.choose = out, dict(faults), choose
         self.arm = out / AID
         self.at = self.arm / f"attempt_{ATT}"
-        self.ran, self.done, self.steps, self.later, self.trail = [], {}, 0, [], []
+        self.ran, self.done, self.steps, self.later, self.trail, self.bare = [], {}, 0, [], [], False
         self.workers = [Worker(self, n) for n in NAMES]
 
     def short(self, p):
         p = Path(p)
         n = p.name
         if n.startswith(".") and not n.endswith(".tmp"):
-            n = ".own" + (".back" if n.endswith(".back") else "") if ".own." in n else ".reserve"
+            n = ".own" + (".gone" if n.endswith(".gone") else "") if ".own." in n else ".reserve"
         elif n.startswith("."):
             n = "temporary file" + (" of the note" if "record_hashes" in n else "")
         return (n if p.parent == self.arm else f"{self.short(p.parent)}/{n}") if self.arm in p.parents else n
@@ -184,14 +193,14 @@ class Order:
         def open_(p, mode="r", *a, **kw):
             if "w" not in mode or me.arm not in Path(p).parents:
                 return REAL["open"](p, mode, *a, **kw)
-            return File(me, me.step(f"open {me.short(p)}", lambda: REAL["open"](p, mode, *a, **kw)), me.short(p))
+            return File(me, me.step(f"open {me.short(p)}", lambda: REAL["open"](p, mode, *a, **kw), True, True), me.short(p))   # late: it empties what is there by then
         pid = {n: 4000 if SAME else 4000 + i for i, n in enumerate(NAMES)}
         return [mock.patch.object(Path, "mkdir", path_op("mkdir", "make the folder", True, True)), mock.patch.object(Path, "exists", path_op("exists", "look at", False)),
                 mock.patch.object(Path, "unlink", path_op("unlink", "remove", True, True)), mock.patch.object(Path, "rmdir", path_op("rmdir", "remove the folder", True, True)),
                 mock.patch.object(Path, "read_bytes", path_op("read", "read")), mock.patch.object(os, "rename", two("rename")),
                 mock.patch.object(os, "replace", two("replace")), mock.patch.object(shutil, "rmtree", rmtree), mock.patch.object(os, "lstat", lstat),
                 mock.patch.object(drv, "open", open_, create=True), mock.patch.object(os, "getpid", lambda: pid.get(threading.current_thread().name, 1)),
-                mock.patch.object(drv, "build_run_record", record)]
+                mock.patch.object(drv, "build_run_record", record), mock.patch.object(drv, "_PROCESS", Node(), create=True)]
 
     def run(self):
         with contextlib.ExitStack() as st:
@@ -208,10 +217,14 @@ class Order:
                     continue
                 w = self.choose.next(live)
                 w.forward()
+                self.look()
                 if w.over and w.computed and not w.killed:
                     self.done[w.name] = self.show()
             while self.later:
                 self.arrive()
+
+    def look(self):
+        self.bare = self.bare or (MARKED and os.path.isdir(self.at) and not os.path.isfile(self.at / drv.OWNER_NAME))
 
     def arrive(self):
         name, what, do = self.later.pop(0)
@@ -222,12 +235,15 @@ class Order:
                 self.done[name] = self.show()   # its own ending, arrived late
         except OSError as exc:
             self.trail.append(f"(late, {name}'s, without effect: {errno.errorcode.get(exc.errno, exc.errno)}) {what}")
+        self.look()
 
     def faults_found(self):
         bad = []
         by = {w.name: w for w in self.workers}
         if len(self.ran) > 1:
             bad.append("COMPUTED TWICE")
+        if self.bare:
+            bad.append("A FOLDER WITHOUT A MARK STOOD UNDER THE ATTEMPT'S NAME")
         now = self.show()
         for name, had in self.done.items():
             if any(now.get(f) != b for f, b in had.items()):
@@ -340,6 +356,8 @@ def orders(rng):
             if MODE in ("errors", "late"):
                 kinds = ("err", "done", "slow", "mem") if MODE == "errors" else ("late", "late", "err", "done")
                 f = {rng.randint(3, 55): rng.choice(kinds) for _i in range(rng.randint(1, 3))}
+            elif MODE == "storm":
+                f = {k: "dead" if rng.random() < .05 else rng.choice(("err", "done", "slow", "late", "late", "mem")) for k in range(3, 260) if rng.random() < .08}
             elif MODE == "dead":
                 f = {rng.randint(3, 55): "dead", **({rng.randint(3, 55): rng.choice(("err", "done", "slow"))} if rng.random() < .5 else {})}
             yield f, AtRandom(rng)
@@ -373,7 +391,7 @@ with tempfile.TemporaryDirectory(dir=os.environ.get("W1_TMP") or None) as td, co
             wrong[b] += 1
             if b not in example or len(o.trail) < len(example[b][1]):
                 example[b] = (n, o.trail, [f"{w.name} {w.result}" for w in o.workers])
-version = "v2.9.3" if hasattr(drv, "OWNER_NAME") else "v2.9.2"
+version = "v2.9.3" if MARKED else "v2.9.2"
 version += f" (tool sha256 {drv._sha256_file(Path(drv.__file__))[:8]})"
 print(f"{version}, {MODE}{', one process number for all' if SAME else ''}, {NW} workers, seed {SEED}: {tally['orders']} orders ({len(seen)} different), {tally['steps']} steps, "
       f"computed by nobody {tally['computed', 0]} / one {tally['computed', 1]} / more {sum(v for k, v in tally.items() if isinstance(k, tuple) and k[1] > 1)}; "
