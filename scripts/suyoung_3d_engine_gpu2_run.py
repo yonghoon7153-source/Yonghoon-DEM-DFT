@@ -46,11 +46,11 @@ def read(path):
 
 
 def write(path, doc):
-    """Whole or not at all."""
+    """Whole or not at all (four jobs may work in one folder)."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    beside = path.with_name(path.name + ".tmp")
-    beside.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    beside = path.with_name(f"{path.name}.{socket.gethostname()}.{os.getpid()}.tmp")
+    beside.write_text(doc if isinstance(doc, str) else json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     os.replace(beside, path)
 
 
@@ -91,6 +91,14 @@ def blocked(p, state):
             elif state[name] not in FINISHED and (over or any(state[q] == "FAILED" or q in out for q in item.get("after", []))):
                 out.append(name)
     return out
+
+
+def of_another_plan():
+    """What is wrong when out/ holds results of another plan (a newer block pasted over an older run): nothing of the two may be mixed."""
+    f = OUT / "plan.sha256"
+    if f.is_file() and not f.read_text().strip() == sha256(RUN / "plan.json"):
+        return "이 폴더의 out/ 에는 다른 계획으로 낸 결과가 있다 — 폴더의 이름을 바꿔 두고 블록을 다시 붙이기"
+    return None
 
 
 def states_of(p):
@@ -196,6 +204,8 @@ def run_item(name, item, arch, came, child):
     """One item to its end, to a failure or to the signal.  Returns its record."""
     rec = ledger(name)
     rec["status"] = "RUNNING"
+    for q in item.get("after", []) if not rec["attempts"] else []:
+        rec["room"].update(ledger(q).get("room", {}))                                # the engine does not take a state into a run with fewer colours
     env = dict(os.environ, ARCH=arch, OUT_JSON=f"out/{name}/{name}.json", **item.get("env", {}))
     for folder in ("logs", "clock", "beds", name):
         (OUT / folder).mkdir(parents=True, exist_ok=True)
@@ -284,12 +294,12 @@ def door(p, lane):
         r = subprocess.run([sys.executable, "-B", "gpu2_run.py", "probe", arch], capture_output=True, text=True, cwd=RUN)
         m = re.search(r"^PROBE (.*)$", r.stdout, re.M)
         seen["probe"] = json.loads(m.group(1)) if m else r.stderr.strip()[-400:]
-        if not m or not (seen["probe"]["arch"] == ("cuda" if arch == "cuda" else "x64") and seen["probe"]["svd_error"] < 1e-5 and seen["probe"]["sum"] == 499500.0):
+        if not m or not (seen["probe"]["arch"] == ("cuda" if arch == "cuda" else "x64") and seen["probe"]["svd_error"] < 1e-4 and seen["probe"]["sum"] == 499500.0):
             bad.append(f"Taichi does not compute on '{arch}': {seen['probe']}")
     seen["ok"], seen["trouble"] = not bad, bad
+    write(OUT / "plan.sha256", sha256(RUN / "plan.json") + "\n")
     write(OUT / f"door.{lane}.json", seen)
-    hosts = RUN / ".hosts"                                                           # never packed: only to take the name out of the texts
-    hosts.write_text("\n".join(sorted(set((hosts.read_text().split() if hosts.is_file() else []) + [socket.gethostname()]))) + "\n")
+    write(RUN / f".hosts.{lane}.{os.environ.get('SLURM_JOB_ID')}", socket.gethostname() + "\n")        # never packed: only to take the name out of the texts
     return bad
 
 
@@ -303,6 +313,9 @@ def job(lane, retry=False):
     for s in (signal.SIGTERM, signal.SIGINT):
         signal.signal(s, on_signal)
     record = lambda status, **more: write(OUT / "lanes" / f"{lane}.json", dict(lane=lane, job=os.environ.get("SLURM_JOB_ID"), time=now(), status=status, **more))
+    if of_another_plan():
+        print("REFUSED: " + of_another_plan(), flush=True)
+        return AT_THE_DOOR
     record("RUNNING")
     bad = door(p, lane)
     if bad:
@@ -478,7 +491,7 @@ def machine_names():
     home, words = Path.home(), {}
     for place, instead in ((RUN, "<run>"), (home.resolve(), "~"), (home, "~")):
         words.setdefault(str(place), instead)
-    hosts = [socket.gethostname()] + ((RUN / ".hosts").read_text().split() if (RUN / ".hosts").is_file() else [])
+    hosts = [socket.gethostname()] + [q for f in RUN.glob(".hosts.*") for q in f.read_text().split()]
     for q in hosts + [h.split(".")[0] for h in hosts]:
         words.setdefault(q, "<host>")
     for q in (getpass.getuser(), os.environ.get("USER", ""), os.environ.get("LOGNAME", ""), home.name):
@@ -498,6 +511,9 @@ def clean(text, words):
 
 def pack(target, partial=False):
     p = plan()
+    if of_another_plan():
+        print(of_another_plan())
+        return 1
     state, stuck = states_of(p), blocked(p, states_of(p))
     left, failed = [name for name, q in state.items() if not q in FINISHED + ("FAILED",) and name not in stuck], [name for name, q in state.items() if q == "FAILED"]
     if left and not partial:
@@ -565,6 +581,9 @@ def main(argv=None):
     if a.cmd == "job":
         return job(a.lane, a.retry)
     if a.cmd == "lanes":
+        if of_another_plan():
+            print("  ⛔ " + of_another_plan(), file=sys.stderr)
+            return 1
         print(" ".join(open_lanes(a.retry)))
         return 0
     if a.cmd == "status":

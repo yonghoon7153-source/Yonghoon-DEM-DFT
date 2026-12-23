@@ -5,14 +5,15 @@ No cluster and no GPU: a small stand-in for Slurm (below, SLURM) that really sta
 
   Blocks      the finished blocks are what the generator makes, keep the rules, name the files of the fixed commit
   Paste       a block in an empty home: writes, checks, submits nothing; damaged paste, wrong versions, full queue, no card, no room: nothing is submitted
-  Runner      with a stand-in for the engine: cut and gone on, killed without a word, more room, step limit, failure, what is not started after a failure, what is packed
+  Runner      with a stand-in for the engine: cut and gone on, ended without a word, more room, step limit, failure, what is not started after a failure, another plan in
+              the folder, what is packed
   Judge       made-up returns of the real plans: every line met, every line missed, incomplete and foreign returns refused
   Commands    (needs Taichi) every command of the real plans is understood by the program it is for
   EndToEnd    (slow, needs Taichi) both blocks at tiny size on one processor thread, pasted, submitted, cut again and again, gone on, collected, judged; the beds that
               were cut have the same numbers, bit for bit, as beds that ran through
 
   python scripts/test_suyoung_3d_engine_gpu2.py                 all but the slow part (Taichi parts only where Taichi is installed)
-  python scripts/test_suyoung_3d_engine_gpu2.py --slow          all, about 15 minutes.  GPU2_TEST_PYTHON = interpreter with the versions of the cluster (else this one)
+  python scripts/test_suyoung_3d_engine_gpu2.py --slow          all, about 25 minutes.  GPU2_TEST_PYTHON = interpreter with the versions of the cluster (else this one)
   python scripts/test_suyoung_3d_engine_gpu2.py --keep FOLDER --slow EndToEnd       leaves the trial in FOLDER
 """
 from __future__ import annotations
@@ -24,7 +25,9 @@ import json
 import math
 import os
 from pathlib import Path
+import pty
 import re
+import select
 import shutil
 import signal
 import subprocess
@@ -255,7 +258,7 @@ class Blocks(Temp):
     def test_lint_sees_what_must_not_be_there(self):
         good = "echo a\n"
         self.assertEqual(mk.lint("gpu2_tool.sh", good), [])
-        for bad in ("echo a" + chr(33) + "\n", "echo\ta\n", "echo a\r\n", "echo a", "if true; then\n", "GPU2_X_END\n", "scp me@some.where.org:x\n", "ping 10.1.2.3\n", "cd /" + "home/x\n", "cl" + "aude\n"):
+        for bad in ("echo a" + chr(33) + "\n", "echo\ta\n", "echo a\r\n", "echo a", "if true; then\n", "GPU2_X_END\n", "scp me" + "@some.where.org:x\n", "ping 10." + "1.2.3\n", "# " + "가" * 1400 + "\n", "cd /" + "home/x\n", "cl" + "aude\n"):
             self.assertNotEqual(mk.lint("gpu2_tool.sh", bad), [], bad)
         self.assertNotEqual(mk.lint("gpu2_run.py", "x = (\n"), [])
 
@@ -335,6 +338,32 @@ class Paste(Temp):
             r = c.paste(with_repository(real_blocks()[stage]))                               # once more: the code is there already
             self.assertIn("✅ 점검 모두 통과", r.stdout)
             self.assertEqual(len(c.calls("curl")), len(mk.CODE))
+
+    def test_paste_into_a_terminal(self):
+        """As it is really done: the text goes into an interactive shell with line editing and history, through a terminal."""
+        for stage in (1, 2):
+            c = Cluster(self.d / f"terminal{stage}", SHIM)
+            ours, theirs = pty.openpty()
+            p = subprocess.Popen(["bash", "--norc", "--noprofile", "-i"], stdin=theirs, stdout=theirs, stderr=theirs, env=dict(c.env, TERM="xterm", PS1="$ ", PS2="> "), cwd=c.home, start_new_session=True)
+            os.close(theirs)
+            left, seen, t0 = (with_repository(real_blocks()[stage]) + "exit\n").encode(), b"", time.time()
+            while time.time() - t0 < 120:
+                can_read, can_write, _ = select.select([ours], [ours] if left else [], [], 1.0)
+                if can_read:
+                    try:
+                        seen += os.read(ours, 65536)
+                    except OSError:                                                          # the shell has gone
+                        break
+                if can_write:
+                    left = left[os.write(ours, left[:512]):]
+            p.wait(30)
+            os.close(ours)
+            said = seen.decode("utf-8", "replace")
+            self.assertIn("✅ 점검 모두 통과", said, said[-1500:])
+            self.assertIsNone(re.search(r"^⛔", said, re.M))                                    # (the shell also shows the line of the gate itself, further to the right)
+            for name, text in mk.files(stage).items():
+                self.assertEqual((c.home / mk.RUN_FOLDER[stage] / name).read_text(encoding="utf-8"), text, name)
+            self.assertEqual(c.calls("sbatch"), [])
 
     def test_damaged_paste_does_nothing(self):
         text = with_repository(real_blocks()[1])
@@ -438,8 +467,9 @@ def main(argv):
     n = len(rec["parts"]) + 1; me = dict(part=n, frames=f"{a.name}.part{n}.frames.jsonl", status="RUNNING", used_to_step=None); rec["parts"].append(me)
     sim = Engine(); state = json.loads(Path(a.resume).read_text()) if a.resume else dict(done=0)
     done = state["done"] if a.stop_after == state.get("phase", a.stop_after) else 0
+    if a.colours[1] < state.get("colours", 0): print("STATE_WITH_MORE_COLOURS", file=sys.stderr); return 2
     def save(what, status, code):
-        p = d / f"{a.name}.part{n}.state_{what}.npz"; p.write_text(json.dumps(dict(done=done, phase=a.stop_after)))
+        p = d / f"{a.name}.part{n}.state_{what}.npz"; p.write_text(json.dumps(dict(done=done, phase=a.stop_after, colours=a.colours[1])))
         me.update(status=status, used_to_step=done); rec.update(status=status, go_on_from=p.name, exit_code=code); r.write_text(json.dumps(rec)); return code
     if a.name == "crowded" and a.colours[1] < 12 and not a.resume: print("COLOURS_NOT_ENOUGH: needed now AM 3, SE 11; there 4, 9", file=sys.stderr); return 4
     rec.update(status="RUNNING", go_on_from=Path(a.resume).name if a.resume else None); r.write_text(json.dumps(rec))
@@ -546,6 +576,26 @@ class Runner(Temp):
         self.assertEqual(len(list((self.run_ / "out/put_aside").iterdir())), 1)
         self.assertEqual([f["steps"] for f in self.frames("silent")], list(range(1, 31)))
 
+    def test_another_plan_in_the_same_folder(self):
+        """A newer block pasted over an older run: results of two plans are never mixed."""
+        self.plan(dict(x=["one"]))
+        self.go = self.go.replace("g.door = lambda p, lane: []", "g.subprocess.run = lambda *a, **k: type('R', (), dict(stdout='PROBE {\"arch\": \"x64\", \"svd_error\": 0.0, \"sum\": 499500.0}'))()")
+        p = json.loads((self.run_ / "plan.json").read_text())
+        p.update(versions=["%d.%d" % sys.version_info[:2], np.__version__, "1.7.3"], memory_mib=0)
+        (self.run_ / "plan.json").write_text(json.dumps(p))
+        self.go = self.go.replace("sys.exit", "g.importlib.metadata.version = lambda q: dict(numpy='%s', taichi='1.7.3')[q]; sys.exit" % np.__version__)
+        code, said = self.call("job", "x")
+        self.assertEqual(code, 0, said)
+        self.assertEqual((self.run_ / "out/plan.sha256").read_text().strip(), hashlib.sha256((self.run_ / "plan.json").read_bytes()).hexdigest())
+        before = sorted((q.name, q.read_bytes()) for q in (self.run_ / "out").rglob("*") if q.is_file())
+        p["items"]["one"]["args"] = ["--frames", "31"]
+        (self.run_ / "plan.json").write_text(json.dumps(p))
+        for words in (("lanes",), ("job", "x"), ("pack", "r.tgz")):
+            code, said = self.call(*words)
+            self.assertNotEqual(code, 0)
+            self.assertIn("다른 계획으로 낸 결과가 있다", said)
+        self.assertEqual(sorted((q.name, q.read_bytes()) for q in (self.run_ / "out").rglob("*") if q.is_file()), before)
+
     def test_more_room(self):
         self.plan(dict(x=["hungry", "crowded"]))
         code, said = self.call("job", "x")
@@ -555,6 +605,14 @@ class Runner(Temp):
         self.assertEqual(self.item("crowded")["room"], dict(colours=[4, 13]))
         self.assertEqual([a["exit_code"] for a in self.item("crowded")["attempts"]], [4, 0])
         self.assertFalse(rn.more_room("SURFACE_POINTS_LOST", dict(room={})))
+
+    def test_what_follows_a_bed_has_its_room(self):
+        """The engine does not take a state into a run with fewer colours: the opening of a bed that got more on the way starts with as many."""
+        self.plan(dict(x=["crowded", "crowded_open", "crowded_open0"]), crowded_open=dict(name="crowded", after=["crowded"], args=["--stop-after", "unload"]),
+                  crowded_open0=dict(opens="crowded", after=["crowded"], args=["--stop-after", "unload"]))
+        code, said = self.call("job", "x")
+        self.assertEqual(code, 0, said + self.item("crowded_open").get("why", ""))
+        self.assertEqual([len(self.item(q)["attempts"]) for q in ("crowded", "crowded_open", "crowded_open0")], [2, 1, 1])
 
     def test_used_up_limit_is_an_answer(self):
         self.plan(dict(x=["short", "one"]))
@@ -610,14 +668,15 @@ class Runner(Temp):
         self.call("job", "x")
         home = self.d / "home_of_acct1234"
         home.mkdir()
-        (self.run_ / "logs/eng_1.out").write_text(f"warning at {home}/x.py, {self.run_.resolve()}/y, user acct1234 on nodeA17 (acct12345 is another word)\n")
-        (self.run_ / ".hosts").write_text("nodeA17\n")
+        (self.run_ / "logs/eng_1.out").write_text(f"warning at {home}/x.py, {self.run_.resolve()}/y, user acct1234 on nodeA17 and nodeB3 (acct12345 is another word)\n")
+        (self.run_ / ".hosts.x.1").write_text("nodeA17\n")
+        (self.run_ / ".hosts.y.2").write_text("nodeB3.cluster\n")
         env = dict(HOME=str(home), USER="acct1234", LOGNAME="acct1234")
         code, said = self.call("pack", "r.tgz", **env)
         self.assertEqual(code, 0, said)
         with tarfile.open(self.run_ / "r.tgz") as tf:
             files = {m.name: (m, tf.extractfile(m).read()) for m in tf}
-        self.assertEqual(files["logs/eng_1.out"][1].decode(), "warning at ~/x.py, <run>/y, user <user> on <host> (acct12345 is another word)\n")
+        self.assertEqual(files["logs/eng_1.out"][1].decode(), "warning at ~/x.py, <run>/y, user <user> on <host> and <host> (acct12345 is another word)\n")
         self.assertTrue(all((m.uid, m.gid, m.uname, m.gname) == (0, 0, "", "") for m, _ in files.values()))
         self.assertFalse([q for q in files if q.endswith(".npz")])
         man = json.loads(files["MANIFEST.json"][1])
@@ -746,6 +805,25 @@ class Judge(Temp):
             jd.report(made_up_return(self.d, stage, change))
         self.assertIn(word, str(c.exception))
 
+    def test_the_load_share_of_am_is_the_one_inside(self):
+        """Settled on 2026-12-23: read inside the bed; lid and floor stand next to it and never in its place.  The old program's 0.763 was read at the lid."""
+        for stage, bed, row in ((1, "new08", "0.860 (0.600 · 0.300)"), (1, "old08", "0.860 (– · –)"), (2, "num_base", "0.860 (0.600 · 0.300)")):
+            t, text, _, _ = jd.report(made_up_return(self.d, stage))
+            self.assertIn("| AM 하중 몫: 안쪽 (뚜껑 · 바닥) |", text)
+            self.assertTrue(any(q.startswith(f"| {bed} (") and "유지 끝" in q and f"| {row} |" in q for q in text.splitlines()), text)
+        row = next(q for q in t.rows if q["part"] == "옛 값과" and "AM 하중 몫" in q["item"])
+        self.assertEqual(row["item"], "AM 하중 몫 (침대 안쪽 · 유지 끝)")
+        self.assertTrue(row["value"].startswith("0.860 "), row)
+        self.assertIn("뚜껑 0.600 (옛 프로그램의 뚜껑 0.763) · 바닥 0.300", row["value"])
+        self.assertIsNone(row["met"])
+        self.assertFalse([q["item"] for q in t.rows if "뚜껑의 AM" in q["item"]])
+
+    def test_the_tables_name_the_bed_that_was_run(self):
+        for tiny, stage, bed, words in ((False, 1, "new08", "4 × 4 × 5.5 µm · AM 4 · SE 24 · 씨앗 101"), (False, 2, "num_base", "20 × 20 × 18 µm · AM 16 · SE 2,555 · 씨앗 101"), (True, 1, "new08", "2.5 × 2.5 × 3 µm · AM 4 · ")):
+            self.assertIn(words, jd.bed_words(mk.plan(stage, tiny)["items"][bed]))
+        self.assertIn("### C 의 표 — 작은 침대 (4 × 4 × 5.5 µm · AM 4 · SE 24 · 씨앗 101)\n", self.judged(1)[1])
+        self.assertIn("### 네 팔 — 등록 침대 (20 × 20 × 18 µm · AM 16 · SE 2,555 · 씨앗 101)\n", self.judged(2)[1])
+
     def test_block_1_all_met(self):
         met, text, verdict = self.judged(1)
         lines = [q for q in met.values() if q is not None]
@@ -790,6 +868,13 @@ class Judge(Temp):
                  "V3 공 둘 24 칸": result("v3_two_24", worst_against_fe=0.051), "V5": result("v3_two_24", work_back=0.94), "V5 ": result("v3_two_24", lowest_lid_load=-1e-9), "번호만 바꾼 짝": lambda f: [louder(f"v7_renumber{i}", 3e-7)(f) for i in (1, 2, 3)],
                  "작은 침대: GPU 와 CPU": everywhere(4e-7), "V3 공 둘 84 칸": result("v3_two_84", worst_against_fe=0.06), "V3 공 둘: 48 칸보다": result("v3_two_84", worst_against_fe=0.02),
                  "V3 공 하나 (벽) 84 칸": result("v3_one_84", worst_against_fe=0.06), "V3 공 하나 (벽): 48 칸보다": result("v3_one_84", worst_against_fe=0.04)}
+        cases.update({"V2 응력 ": result("v2", floor_worst=math.nan), "번호만 바꾼 짝 ": louder("v7_shake2", math.nan), "V0 모양 ": result("v0", shape_cells=math.nan)})           # what is no number never passes
+
+        def stopped_while_pressing(f):
+            q = f["out/v3_two_24/v3_two_24c_pair-local_gap_wall-local_gap.json"]["result"]
+            q.update(stopped="SURFACE_POINTS_LOST: 9 of 9 while pressing, d = 2.50 cells")
+            [q.pop(k) for k in ("work_back", "lowest_lid_load", "lid_load_at_end")]
+        cases["V5  "] = stopped_while_pressing
         for what, change in cases.items():
             met, text, verdict = self.judged(1, change)
             missed = [q for q, m in met.items() if m is False]
@@ -962,7 +1047,7 @@ class Commands(Temp):
         made = {}
         for stage, tiny in ((1, False), (1, True), (2, True)):
             for name, q in mk.plan(stage, tiny)["items"].items():
-                if q["kind"] == "bed" and not (name == "probe" and not tiny):                                   # the registered bed itself: 12.8 million points, checked once by hand (run.md)
+                if q["kind"] == "bed" and not (name == "probe" and not tiny):                                   # the registered bed itself: 12.8 million points, checked once by hand (trial.md)
                     o = jd.options(q)
                     key = tuple(o[k] for k in ("--cells", "--lx", "--ly", "--lz", "--d-am", "--n-am", "--seed"))
                     if key not in made:
@@ -1061,6 +1146,8 @@ class EndToEnd(Temp):
         r = self.say("judge", subprocess.run([sys.executable, "-B", str(HERE / "suyoung_3d_engine_gpu2_judge.py"), str(tgz), "--tiny", *map(str, more)], capture_output=True, text=True))
         if KEEP:
             (self.d / "said.txt").write_text("\n".join(self.said), encoding="utf-8")
+        if self.versions == mk.VERSIONS and "GPU2_TEST_PYTHON" in os.environ:                                              # else the plan of this trial names other versions than the judge expects
+            self.assertIn(r.returncode, (0, 1), r.stdout[-500:] + r.stderr[-500:])
         return r
 
     def test_block_1(self):
@@ -1076,6 +1163,7 @@ class EndToEnd(Temp):
         self.assertTrue(met["작은 침대: GPU 와 CPU 의 뚜껑 압력 차"], text)                                            # processor against processor: zero
         self.assertIn("0 kPa ↔", next(q["value"] for q in t.rows if q["item"].startswith("작은 침대: GPU")))
         self.assertIn("값에 뜻이 없다", text)
+        self.assertIn("작은 침대 (2.5 × 2.5 × 3 µm", text)
         with self.assertRaises(jd.Refused):                                                                             # never taken for a return of the cluster
             jd.report(tgz)
         self.said.append(text)
@@ -1089,6 +1177,9 @@ class EndToEnd(Temp):
         back = self.compare_with_an_uncut_run(run, cut_beds, 2)
         start = [next(q["used_to_step"] for q in reversed(back.receipt(name)["parts"]) if q["settings"]["damp_unload"] is None) for name in ("num_base_open", "num_base_open0")]
         self.assertEqual(start[0], start[1])                                                                            # both openings from the same end of the hold
+        more = {q: json.loads((run / f"out/items/{q}.json").read_text())["room"] for q in ("num_base", "num_again", "num_renumber", "num_shake")}
+        self.assertTrue(all("list-fraction" in q for q in more.values()), more)                                          # the lists were too short on the way: stopped, given more, gone on, same numbers
+        self.said.append(f"room given on the way: {more}")
         t, text, verdict, r = jd.report(tgz, tiny=True)
         self.assertIn("감쇠 0.05 →", text)
         self.assertIn("감쇠 0 →", text)
@@ -1103,21 +1194,25 @@ class EndToEnd(Temp):
         run = self.c.home / mk.RUN_FOLDER[2]
         beds = run / "out/beds"
 
-        def until(part, lines):
-            f, t0 = beds / f"num_again.part{part}.frames.jsonl", time.time()
-            while not (f.is_file() and f.read_bytes().count(b"\n") >= lines):
-                self.assertLess(time.time() - t0, 180)
+        def until(lines, after=0):
+            """Until the newest part of the run (a later one than 'after') has this many frames; returns its number.  (The first part stops at once: its lists are too short on purpose.)"""
+            t0 = time.time()
+            while True:
+                part, f = max(((int(q.name.split(".part")[1].split(".")[0]), q) for q in beds.glob("num_again.part*.frames.jsonl")), default=(0, None))
+                if part > after and f.read_bytes().count(b"\n") >= lines:
+                    return part
+                self.assertLess(time.time() - t0, 180, f"part {part}")
                 time.sleep(0.05)
         r = self.say("start again", self.c.tool(2, "start --block1-passed again"))
         self.assertIn("✅ 냄", r.stdout, r.stdout + r.stderr)
-        until(1, 30)
+        stopped = until(30)
         r = self.say("stop", self.c.tool(2, "stop"))
         self.assertIn("SIGTERM 보냄", r.stdout, r.stdout + r.stderr)
         self.c.wait()
         rec = json.loads((beds / "num_again.json").read_text())
         self.assertEqual((rec["status"], rec["exit_code"]), ("ENDED_BY_SIGNAL: 15", 143))
         self.say("start again", self.c.tool(2, "start --block1-passed again"))
-        until(2, 45)
+        until(45, after=stopped)
         other = Cluster(self.d / "after_the_node_died", (self.c.home / "gpu-venv/bin/python").read_text(), FAKE_SLURM_RUNS="1")
         shutil.copytree(run, other.home / mk.RUN_FOLDER[2], ignore=shutil.ignore_patterns("*.tmp", "ticache"))
         self.c.wait()                                                                                       # the original runs through
@@ -1129,14 +1224,14 @@ class EndToEnd(Temp):
         other.wait()
         self.assertEqual(json.loads((dead / "items/num_again.json").read_text())["status"], "DONE", "\n".join(self.said))
         parts = json.loads((dead / "beds/num_again.json").read_text())["parts"]
-        self.assertEqual([q["status"] for q in parts], ["ENDED_BY_SIGNAL: 15", "NO_END_WRITTEN", "OK"])
+        self.assertEqual([q["status"].split(":")[0] for q in parts], ["LIST_FULL", "ENDED_BY_SIGNAL", "NO_END_WRITTEN", "OK"])
         of_a_step = ("list_use", "nodes_one", "nodes_two", "nodes_three_or_more", "weak_normals", "pairs_without_surface_points")
 
         def frames(folder):
             made = type("Made", (), dict(files={f"out/beds/{p.name}": p.read_bytes() for p in folder.glob("*.jsonl")}, receipt=lambda self, name: json.loads((folder / f"{name}.json").read_text())))()
             return [{k: v for k, v in f.items() if k not in of_a_step} for f in jd.Return.frames(made, "num_again")]
         self.assertEqual(frames(dead / "beds"), frames(beds))
-        self.said.append(f"after the node died: {len(frames(beds))} frames, parts {[(q['status'], q['used_to_step']) for q in parts]}: every number as in the run that went on")
+        self.said.append(f"after the node died: {len(frames(beds))} frames, parts {[(q['status'].split(':')[0], q['used_to_step']) for q in parts]}: every number as in the run that went on")
         if KEEP:
             (self.d / "said.txt").write_text("\n".join(self.said), encoding="utf-8")
 

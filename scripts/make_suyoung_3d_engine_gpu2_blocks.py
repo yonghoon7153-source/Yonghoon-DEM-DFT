@@ -58,6 +58,7 @@ MEMORY_MIB = {1: 10000, 2: 12000}                   # free on the card before th
 JOBNAME = {1: "eng2a", 2: "eng2b"}
 RUN_FOLDER = {1: "suyoung3d_gpu2_b1_20261223", 2: "suyoung3d_gpu2_b2_20261223"}
 CODE_TGZ = "gpu2_code.tgz"
+LINE_BYTES = 4000                                   # a terminal in line mode (while a command runs) cuts what is longer than 4095
 TAR_MTIME = 1797984000                              # 2026-12-23T00:00:00Z, so that the tar file comes out the same every time
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -136,7 +137,7 @@ def make_tiny(items):
         elif q["kind"] == "springback":
             q["of"] = dict(small, cells_per_d_se=4)
         elif q["kind"] == "bed":
-            q["args"] = put(q["args"], **dict(tiny_bed, cells=sizes.get(name, "4")), mach="0.01" if name == "new08_slow" else "0.02") + ["--threads", "1", "--state-every-steps", "400"] + ([] if "--list-fraction" in q["args"] else ["--list-fraction", "1"])
+            q["args"] = put(q["args"], **dict(tiny_bed, cells=sizes.get(name, "4")), mach="0.01" if name == "new08_slow" else "0.02") + ["--threads", "1", "--state-every-steps", "400"] + ([] if "--list-fraction" in q["args"] else ["--list-fraction", "0.3"])          # too little on purpose: the runner has to give more
             q["bed"] = dict(q["bed"], cells_per_d_se=int(sizes.get(name, "4")), n_am=4, n_se=5, pack_sha256=TINY_PACK)
         elif q["script"] == "v0_flight.py":
             q["set"] = dict(CELLS=6)
@@ -198,6 +199,7 @@ def lint(name, text):
         bad += [] if text.startswith(shebang) else ["first line is not the bash shebang"]
         body = text[len(shebang):]
     bad += [what for what, there in (("exclamation mark", BANG in body), ("tab", "\t" in text), ("carriage return", "\r" in text), ("no final newline", not text.endswith("\n")),
+                                     (f"a line of more than {LINE_BYTES} bytes", max(len(q.encode()) for q in text.splitlines()) > LINE_BYTES),
                                      ("end mark of a file inside", re.search(r"^GPU2_\w+_END$", text, re.M))) if there]
     if name.endswith(".sh") and shutil.which("bash"):
         r = subprocess.run(["bash", "-n"], input=text, capture_output=True, text=True)

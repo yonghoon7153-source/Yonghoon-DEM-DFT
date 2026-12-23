@@ -1,0 +1,136 @@
+DEVELOPMENT_DATA_ONLY, physics_result false.  Tiny problems on a processor through a stand-in for Slurm: the numbers mean nothing.
+What the screen showed (from the second command on without the lines of the checks that passed, and without items not started yet).
+
+$ (block 2 pasted)
+--- 점검 · 블록 2 · 카드 한 장짜리 잡 · 시간 한도 24 시간 ---
+  ✅ 공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음
+  ✅ gpu-venv python 3.10.20 · numpy 1.26.4 · taichi 1.7.3
+  ✅ 지금 + 시간 한도 < 배정 끝 (2027-01-02 00:00 KST)
+  ✅ 디스크 여유 400 GB >= 1 GB
+  ✅ 계정 GPU: 큐에 0 장 + 이번 4 장 <= 5
+  ✅ 계정 CPU: 큐에 0 + 이번 80 <= 100
+     · 노드 1: mix · 쓸 수 있는 카드 2 (전체 4 · 빈 CPU 40)
+     · 노드 2: mix · 쓸 수 있는 카드 1 (전체 4 · 빈 CPU 20)
+  ✅ 빈 RTX 3090 3 장 · 낼 잡 4 개 (모자란 잡은 줄에서 기다린다)
+✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-passed
+
+$ start --block1-passed    (time limit 50 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990001 (eng2b_base)
+✅ 냄: job 990002 (eng2b_again)
+✅ 냄: job 990003 (eng2b_renumber)
+✅ 냄: job 990004 (eng2b_shake)
+
+$ status
+블록 2 · 12-23 01:25:29
+  큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[base] CUT · job 990001 · 지금까지 0.01 시간
+  num_base         CUT             0.5 분 · 2 번에 나눠
+[again] CUT · job 990002 · 지금까지 0.01 시간
+  num_again        CUT             0.5 분 · 2 번에 나눠
+[renumber] CUT · job 990003 · 지금까지 0.01 시간
+  num_renumber     CUT             0.5 분 · 2 번에 나눠
+[shake] CUT · job 990004 · 지금까지 0.01 시간
+  num_shake        CUT             0.5 분 · 2 번에 나눠
+
+$ start --block1-passed    (time limit 45 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990005 (eng2b_base)
+✅ 냄: job 990006 (eng2b_again)
+✅ 냄: job 990007 (eng2b_renumber)
+✅ 냄: job 990008 (eng2b_shake)
+
+$ status
+블록 2 · 12-23 01:26:20
+  큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[base] CUT · job 990005 · 지금까지 0.01 시간
+  num_base         DONE            0.8 분 · 3 번에 나눠
+  num_base_open    CUT             0.1 분
+[again] DONE · job 990006 · 지금까지 0.01 시간
+  num_again        DONE            0.8 분 · 3 번에 나눠
+[renumber] DONE · job 990007 · 지금까지 0.01 시간
+  num_renumber     DONE            0.8 분 · 3 번에 나눠
+[shake] DONE · job 990008 · 지금까지 0.01 시간
+  num_shake        DONE            0.8 분 · 3 번에 나눠
+
+$ start --block1-passed    (time limit 55 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990009 (eng2b_base)
+
+$ status
+블록 2 · 12-23 01:26:41
+  큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[base] DONE · job 990009 · 지금까지 0.02 시간
+  num_base         DONE            0.8 분 · 3 번에 나눠
+  num_base_open    DONE            0.2 분 · 2 번에 나눠
+  num_base_open0   DONE            0.1 분
+  springback       DONE            0.0 분
+[again] DONE · job 990006 · 지금까지 0.01 시간
+  num_again        DONE            0.8 분 · 3 번에 나눠
+[renumber] DONE · job 990007 · 지금까지 0.01 시간
+  num_renumber     DONE            0.8 분 · 3 번에 나눠
+[shake] DONE · job 990008 · 지금까지 0.01 시간
+  num_shake        DONE            0.8 분 · 3 번에 나눠
+
+$ start --block1-passed    (time limit 50 s, SIGTERM 20 s before, to every process)
+낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect
+
+$ collect
+PACKED gpu2_b2_return.tgz · 파일 81 개 · 0.3 MB · sha256 f58ed5d0219b514c71be25c56f1fc9842c9dfbb0306e1d8439f013d55b60c9eb
+✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b2_20261223/gpu2_b2_return.tgz
+
+num_base: 212 frames, 5 parts in the return, 1 in the run in one go: every number the same
+num_again: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same
+num_renumber: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same
+num_shake: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same
+room given on the way: {'num_base': {'list-fraction': [0.65]}, 'num_again': {'list-fraction': [0.65]}, 'num_renumber': {'list-fraction': [0.65]}, 'num_shake': {'list-fraction': [0.65]}}
+
+$ judge
+# GPU 단계 ② · 블록 2 의 판정
+
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 f58ed5d0219b514c71be25c56f1fc9842c9dfbb0306e1d8439f013d55b60c9eb
+> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**
+
+**선 1 개 가운데 1 개를 넘었다.**
+
+| 부분 | 항목 | 선 | 값 | 넘었나 |
+|---|---|---|---|---|
+| 번호 짝 | 번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근) | 번호만 바꾼 짝의 차 ≤ 되풀이한 짝과 흔든 짝의 차 가운데 가장 큰 것 | 번호 0 ↔ 되풀이 0 · 흔듦 0.0917 kPa | 예 |
+| 번호 짝 | 같은 네 팔의 여섯 짝 모두 (둘째 읽기) | 없음 (운을 가리려고 함께 적음) | 번호가 낀 세 짝의 평균 0.0306 ↔ 끼지 않은 세 짝의 가장 큰 것 0.0917 kPa | – |
+| 옛 값과 | 고체 몫 (유지 끝) | 없음 (견줌) | 0.5199 ↔ 옛 프로그램 0.7327 | – |
+| 옛 값과 | AM 하중 몫 (침대 안쪽 · 유지 끝) | 없음 (견줌) | 0.661 · 옆에 적음: 뚜껑 0.236 (옛 프로그램의 뚜껑 0.763) · 바닥 0.733 | – |
+| 떼기 | 되튐 (알갱이 높이 · 옛 프로그램의 정의) | 없음 (기록) | 감쇠 0.05 → 5.0 % · 감쇠 0 → 9.9 % ↔ 옛 프로그램 10.9 % (감쇠 0.05) | – |
+
+- 한 프레임의 가장 큰 차: num_again 0 kPa · num_renumber 0 kPa · num_shake 0.494 kPa
+
+### 네 팔 — 등록 침대 (2.5 × 2.5 × 3 µm · AM 4 · SE 5 · 씨앗 101)
+
+| 침대 | 때 | 뚜껑 압력 (GPa) | 높이 (µm) | 고체 몫 | 기공 | AM 하중 몫: 안쪽 (뚜껑 · 바닥) | 벽을 넘은 부피 % (AM · SE) 바닥 ; 뚜껑 |
+|---|---|---|---|---|---|---|---|
+| num_base (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_base (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_again (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_again (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_renumber (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_renumber (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_shake (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_shake (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+
+### 걸음마다 걸린 시간 (가운데값)
+
+| 항목 | 점 | 걸음 | 한 걸음 (ms) | 엔진 (분) | 모두 (분) |
+|---|---|---|---|---|---|
+| num_base | 3,205 | 4,230 | 6.10 | 0.6 | 0.8 |
+| num_base_open | 3,205 | 763 | 6.00 | 0.1 | 0.2 |
+| num_base_open0 | 3,205 | 763 | 6.05 | 0.1 | 0.1 |
+| num_again | 3,205 | 4,230 | 6.05 | 0.6 | 0.8 |
+| num_renumber | 3,205 | 4,230 | 6.02 | 0.6 | 0.8 |
+| num_shake | 3,205 | 4,230 | 6.08 | 0.6 | 0.8 |
+
+모두 0.06 시간 (카드 한 장).

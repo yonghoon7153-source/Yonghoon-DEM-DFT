@@ -35,7 +35,7 @@ LINES = dict(momentum=1e-5, shape_cells=0.02,       # [design V0]
              settled_solid=0.01, settled_share=0.05)        # [Wave 1G, 1H] last two grids; what is called settled, not a pass line
 OTHER_ROUNDING_KPA = 1.35                           # V7 bed on a CPU with and without fast_math: what another way of rounding alone does (trial.md); a remark, not a line
 BY_LUCK = 3.0                                       # a miss of the numbering line by less than this factor also comes by luck (plan.md); a remark, not a line
-OLD_BED = dict(solid_fraction=0.7327, am_share_lid=0.763, springback_pct=10.9)             # old program, registered bed, seed 101, 8 cells: checklist.md rows 2, 4 and 38
+OLD_BED = dict(solid_fraction=0.7327, am_share_lid=0.763, springback_pct=10.9)             # old program, registered bed, seed 101, 8 cells: checklist.md rows 2, 4 (read at the lid) and 38
 STEPS_REGISTERED = 200_000                          # rough number of steps of one registered run at 8 cells, for the time estimate only
 V7_FRAMES = 360                                     # of the script v7_numbering.py, new rule
 PLAIN = re.compile(r"[\w.<>+/-]+")
@@ -215,6 +215,12 @@ def options(item):
     return dict(zip(item.get("args", [])[::2], item.get("args", [])[1::2]))
 
 
+def bed_words(item):
+    """Box, grains and seed of a bed of the plan, in words."""
+    o, b = options(item), item["bed"]
+    return f"{o['--lx']} × {o['--ly']} × {o['--lz']} µm · AM {b['n_am']} · SE {b['n_se']:,} · 씨앗 {o['--seed']}"
+
+
 def same(a, b):
     try:
         return float(a) == float(b)
@@ -248,6 +254,12 @@ def pressing(frames):
     return h[keep], p[keep]
 
 
+def largest(values):
+    """The largest, or no number at all when one of them is none (max() would pass over it)."""
+    values = [float(q) for q in values]
+    return max(values) if all(math.isfinite(q) for q in values) else math.nan
+
+
 def number(q, digits=3):
     return "–" if q is None or isinstance(q, float) and not math.isfinite(q) else f"{q:.{digits}g}" if isinstance(q, float) and (abs(q) < 1e-3 or abs(q) >= 1e5) and q else f"{q:.{digits}f}" if isinstance(q, float) else str(q)
 
@@ -277,12 +289,12 @@ def numbering_rows(t, part, runs, base, line="번호만 바꾼 짝의 차 ≤ �
     """runs: {name: (heights, pressures)}, base among them.  The line of V7 and, next to it, what a miss would mean."""
     D = {k: difference(runs[base], q) for k, q in runs.items() if k != base}
     renumbered, other = [D[k][0] for k in D if "renumber" in k], {k: D[k][0] for k in D if "renumber" not in k}
-    mine, most = float(np.mean(renumbered)), max(other.values())
+    mine, most = float(np.mean(renumbered)), largest(other.values())
     say = lambda names: ", ".join(f"{1e6 * D[k][0]:.3g}" for k in names)
     met = mine <= most
     ratio = mine / most if most else math.inf if mine else 0.0
     t.put(part, "번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근)", line, f"번호 {say([k for k in D if 'renumber' in k])} ↔ 되풀이 {say([k for k in D if 'again' in k])} · 흔듦 {say([k for k in D if 'shake' in k])} kPa"
-          + ("" if met else f" · {ratio:.1f} 배" + (" (운으로도 나오는 크기)" if ratio <= BY_LUCK else " (운으로 보기 어렵다)")), bool(met))
+          + ("" if met else f" · {ratio:.1f} 배" + (" (운으로도 나오는 크기)" if ratio <= BY_LUCK else " (운으로 보기 어렵다)") if math.isfinite(mine + most) else " · 숫자가 아닌 압력이 있음"), bool(met))
     return D, most
 
 
@@ -299,14 +311,15 @@ def judge_1(r, reference):
         t.put("A", "V0 모양의 변화", f"≤ {LINES['shape_cells']:g} 칸", f"{q['shape_cells']:.4f} 칸 (CPU {c['shape_cells']:.4f})", q["shape_cells"] <= LINES["shape_cells"])
     if not broke(r, t, "A", "v2", "V2 옆이 막힌 덩어리", "응력"):
         q, c = r.result("v2")["result"], cpu(it["v2"]["cpu"])["result"]
-        w, v = max(q["lid_worst"], q["floor_worst"]), max(c["lid_worst"], c["floor_worst"])
+        w, v = largest([q["lid_worst"], q["floor_worst"]]), largest([c["lid_worst"], c["floor_worst"]])
         t.put("A", "V2 응력 (손으로 푼 해와의 가장 큰 차)", f"≤ {100 * LINES['block_stress']:g} %", f"{100 * w:.2f} % (CPU {100 * v:.2f} %)", w <= LINES["block_stress"])
     cells = options(it["v3_two_24"])["--cells"]
     if not broke(r, t, "A", "v3_two_24", f"V3 공 둘 {cells} 칸", "힘"):
         q, c = r.result("v3_two_24")["result"], cpu(it["v3_two_24"]["cpu"])["result"]
-        t.put("A", f"V3 공 둘 {cells} 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차)", f"≤ {100 * LINES['sphere_force']:g} %", f"{100 * q['worst_against_fe']:.1f} % (CPU {100 * c['worst_against_fe']:.1f} %)", q["worst_against_fe"] <= LINES["sphere_force"] and not q["stopped"])
-        pulls = q["lowest_lid_load"] < 0 or q["lid_load_at_end"] != 0
-        t.put("A", "V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일", f"≥ {100 * LINES['work_back']:g} % · 당기지 않음", f"{100 * q['work_back']:.1f} % (CPU {100 * c['work_back']:.1f} %) · {'당김' if pulls else '당기지 않음'}", q["work_back"] >= LINES["work_back"] and not pulls)
+        t.put("A", f"V3 공 둘 {cells} 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차)", f"≤ {100 * LINES['sphere_force']:g} %", f"{100 * q['worst_against_fe']:.2f} % (CPU {100 * c['worst_against_fe']:.2f} %)", q["worst_against_fe"] <= LINES["sphere_force"] and not q["stopped"])
+        back, pulls = q.get("work_back", math.nan), q.get("lowest_lid_load", math.nan) < 0 or q.get("lid_load_at_end", math.nan) != 0        # (missing when it stopped while pressing)
+        t.put("A", "V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일", f"≥ {100 * LINES['work_back']:g} % · 당기지 않음", f"{100 * back:.1f} % (CPU {100 * c['work_back']:.1f} %) · {'당김' if pulls else '당기지 않음'}" if math.isfinite(back) else f"떼지 못하고 멈춤: {q['stopped'][:60]}",
+              back >= LINES["work_back"] and not pulls)
         mine, theirs = r.table("v3_two_24"), read_csv((Path(reference) / f"{it['v3_two_24']['cpu']}.csv").read_text())
         if len(mine["d_cells"]) == len(theirs["d_cells"]):
             top = np.abs(theirs["F_lid_GPa_cell2"]).max()
@@ -344,7 +357,7 @@ def judge_1(r, reference):
             continue
         ds, dm = abs(a["held"]["solid_fraction"] - b["held"]["solid_fraction"]), abs(share(a["held"]) - share(b["held"]))
         t.put("C", f"{rule}: {grids} 칸 · 유지 끝 고체 몫", f"'가라앉음' = 차 < {LINES['settled_solid']:g}", f"차 {ds:.4f} → {'가라앉음' if ds < LINES['settled_solid'] else '아직 움직임'}", None)
-        t.put("C", f"{rule}: {grids} 칸 · 유지 끝 안쪽 AM 하중 몫", f"'가라앉음' = 차 < {LINES['settled_share']:g}", f"차 {dm:.3f} → {'가라앉음' if dm < LINES['settled_share'] else '아직 움직임'}", None)
+        t.put("C", f"{rule}: {grids} 칸 · 유지 끝 안쪽 AM 하중 몫", f"'가라앉음' = 차 < {LINES['settled_share']:g}", f"차 {dm:.3f} → {'가라앉음' if dm < LINES['settled_share'] else '아직 움직임'}" if math.isfinite(dm) else "값 없음 (한 재료가 당기는 중)", None)
     a, b = beds.get("new08"), beds.get("new08_slow")
     if a and b and a["held"] and b["held"]:
         v = [r.receipt(q)["parts"][-1]["v_wall"] for q in ("new08", "new08_slow")]
@@ -353,7 +366,7 @@ def judge_1(r, reference):
     if not broke(r, t, "D", "volume", "옛 항복 계산의 부피 손실", "없음 (기록)", counts=False):
         q = r.result("volume")
         t.put("D", "옛 항복 계산: 항복 한 걸음에 ln det F", "없음 (기록)", f"{q['drift_of_ln_det_f_per_yielding_step']:+.2e} (점 사이 흩어짐 {q['spread_between_points']:.1e} · CPU −5.9e-07) · 1 만 걸음이면 부피 {1e6 * q['drift_of_ln_det_f_per_yielding_step']:+.2f} %", None)
-    text = "\n### C 의 표 — 작은 침대 (4 × 4 × 5.5 µm · AM 4 · SE 24)\n\n" + bed_table(r, beds)
+    text = f"\n### C 의 표 — 작은 침대 ({bed_words(it['new08'])})\n\n" + bed_table(r, beds)
     text += "\n### 걸음마다 걸린 시간 (가운데값)\n\n" + clock_table(r)
     lines = [q for q in t.rows if q["met"] is not None]
     missed = [q["item"] for q in lines if not q["met"]]
@@ -377,15 +390,15 @@ def judge_2(r):
         notes.append("한 프레임의 가장 큰 차: " + " · ".join(f"{q} {1e6 * D[q][1]:.3g} kPa" for q in names[1:]))
         h = beds["num_base"]["held"]
         t.put("옛 값과", "고체 몫 (유지 끝)", "없음 (견줌)", f"{h['solid_fraction']:.4f} ↔ 옛 프로그램 {OLD_BED['solid_fraction']}", None)
-        t.put("옛 값과", "뚜껑의 AM 하중 몫 (유지 끝)", "없음 (견줌)", f"{number(h['am_share_lid'])} ↔ 옛 프로그램 {OLD_BED['am_share_lid']} · 안쪽 {number(h['am_share_inside'])} · 바닥 {number(h['am_share_floor'])}", None)
-    if not broke(r, t, "떼기", "springback", "되튐", "없음 (기록)"):
+        t.put("옛 값과", "AM 하중 몫 (침대 안쪽 · 유지 끝)", "없음 (견줌)", f"{number(h['am_share_inside'])} · 옆에 적음: 뚜껑 {number(h['am_share_lid'])} (옛 프로그램의 뚜껑 {OLD_BED['am_share_lid']}) · 바닥 {number(h['am_share_floor'])}", None)
+    if not broke(r, t, "떼기", "springback", "되튐", "없음 (기록)", counts=False):
         s = {f"{q['damp_unload']:g}": q for q in r.result("springback")["opened"].values()}
         t.put("떼기", "되튐 (알갱이 높이 · 옛 프로그램의 정의)", "없음 (기록)", " · ".join(f"감쇠 {k} → {q['springback_pct']:.1f} %" for k, q in sorted(s.items(), reverse=True)) + f" ↔ 옛 프로그램 {OLD_BED['springback_pct']} % (감쇠 0.05)", None)
         for q in ("num_base_open", "num_base_open0"):
             last = r.receipt(q)["parts"][-1]
             if not (last["schedule"] or {}).get("detached"):
                 notes.append(f"{q}: 뚜껑이 떨어지지 않은 채 끝났다 ({last['status']})")
-    text = "\n### 네 팔 — 등록 침대 (20 × 20 × 18 µm · AM 16 · SE 2,555 · 8 칸 · 씨앗 101)\n\n" + bed_table(r, beds) + "\n### 걸음마다 걸린 시간 (가운데값)\n\n" + clock_table(r)
+    text = f"\n### 네 팔 — 등록 침대 ({bed_words(r.plan['items']['num_base'])})\n\n" + bed_table(r, beds) + "\n### 걸음마다 걸린 시간 (가운데값)\n\n" + clock_table(r)
     lines = [q for q in t.rows if q["met"] is not None]
     missed = [q["item"] for q in lines if not q["met"]]
     return t, notes, text, f"선 {len(lines)} 개 가운데 {len(lines) - len(missed)} 개를 넘었다." + ("" if not missed else "  넘지 못한 것: " + " · ".join(missed))
@@ -404,13 +417,13 @@ def reading(r, name):
 
 
 def bed_table(r, beds):
-    out = "| 침대 | 때 | 뚜껑 압력 (GPa) | 높이 (µm) | 고체 몫 | 기공 | AM 하중 몫 뚜껑 · 안쪽 · 바닥 | 벽을 넘은 부피 % (AM · SE) 바닥 ; 뚜껑 |\n" + "|---" * 8 + "|\n"
+    out = "| 침대 | 때 | 뚜껑 압력 (GPa) | 높이 (µm) | 고체 몫 | 기공 | AM 하중 몫: 안쪽 (뚜껑 · 바닥) | 벽을 넘은 부피 % (AM · SE) 바닥 ; 뚜껑 |\n" + "|---" * 8 + "|\n"
     for name, b in beds.items():
         item = r.plan["items"][name]
         given = options(item)
         what = f"{name} ({given['--cells']} 칸 · {'옛' if item.get('old_rule') else '새'} 규칙 · 판 {given['--mach']})"
         for when, f in (("목표에 닿음", b["target"]), ("유지 끝", b["held"])) if b["held"] else (("못 닿고 끝남", b["last"]),):
-            out += (f"| {what} | {when} | {f['p_lid_gpa']:.4f} | {f['lid_height_um']:.3f} | {f['solid_fraction']:.4f} | {f['porosity']:.4f} | {number(f['am_share_lid'])} · {number(f['am_share_inside'])} · {number(f['am_share_floor'])} | "
+            out += (f"| {what} | {when} | {f['p_lid_gpa']:.4f} | {f['lid_height_um']:.3f} | {f['solid_fraction']:.4f} | {f['porosity']:.4f} | {number(f['am_share_inside'])} ({number(f['am_share_lid'])} · {number(f['am_share_floor'])}) | "
                     + " ; ".join(" · ".join(f"{q:.2f}" for q in f[k]) for k in ("beyond_floor_pct", "beyond_lid_pct")) + " |\n")
     return out + "\n옛 규칙에서는 엔진이 알갱이마다의 벽 하중을 적지 않아 뚜껑과 바닥의 몫이 비어 있다.\n" if any(r.plan["items"][q].get("old_rule") for q in beds) else out
 

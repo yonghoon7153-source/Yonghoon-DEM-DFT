@@ -1,0 +1,10 @@
+lid pressure against the committed base run, 360 frames, pressure at the end 666 MPa
+committed shake1                         rms  0.316 kPa, largest in one frame   3.75 kPa
+committed shake2                         rms  0.231 kPa, largest in one frame   1.20 kPa
+committed shake3                         rms  0.371 kPa, largest in one frame   2.18 kPa
+fast_math_off                            rms  1.353 kPa, largest in one frame  12.72 kPa
+three_threads_a                          rms  0.330 kPa, largest in one frame   1.69 kPa
+three_threads_b                          rms  0.330 kPa, largest in one frame   1.69 kPa
+three_threads_a against fast_math_off    rms  1.591 kPa, largest in one frame  13.22 kPa
+three_threads_b against fast_math_off    rms  1.591 kPa, largest in one frame  13.22 kPa
+three_threads_b against three_threads_a  rms  0.000 kPa, largest in one frame   0.00 kPa
