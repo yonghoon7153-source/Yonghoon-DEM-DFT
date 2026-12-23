@@ -117,6 +117,9 @@ step(){
 
 check(){
   local lmp free disk
+  if [ -f "$OUT/.lock" ]; then
+    if flock -n "$OUT/.lock" true; then :; else echo "⛔ 침대가 도는 중이다 — 점검은 끝난 뒤에 (보기 = bash ~/req04_v8/v8.sh status)"; return 1; fi
+  fi
   echo "펠릿 v8 점검 — 등록 침대는 하나도 누르지 않는다 (약 4 분)"
   mkdir -p "$RUN/logs"
   rm -f "$RUN/checked"
@@ -171,7 +174,7 @@ esac
 START_TEXT = '''# 등록 침대 아홉 — 점검이 ✅ 로 끝나고 봉인이 올라간 뒤에, 1저자가 날짜를 치는 날로 바꿔 한 번 친다
 bash ~/req04_v8/v8.sh start "1저자 GO 2026-12-24"
 # 보기 · 끊겼으면 위의 start 줄을 그대로 다시
-watch -n 60 bash ~/req04_v8/v8.sh status
+watch -n 30 bash ~/req04_v8/v8.sh status
 # 다 끝나면 보낼 파일 하나
 bash ~/req04_v8/v8.sh collect
 '''
@@ -306,6 +309,8 @@ def selftest() -> int:
         note("그 창이 닫힌 뒤에도 돈다", "도는 중" in r.stdout.split("\n")[0], r.stdout)
         r = sh(go)
         note("두 번 시작하지 않는다", "이미 도는 중" in r.stdout, r.stdout)
+        r = sh(text)
+        note("도는 동안 블록을 다시 붙여도 코드를 바꾸지 않는다", "침대가 도는 중" in r.stdout and (base / "checked").exists(), r.stdout)
         sh1("pkill", "-9", "-f", str(fake))                    # 전원이 나간 것처럼
         time.sleep(1)
         r = sh(v8 + "status\n")

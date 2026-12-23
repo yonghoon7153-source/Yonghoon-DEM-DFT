@@ -38,6 +38,7 @@ NUMBERS = {
     "E_GPa": (22.06, "22.06 GPa"), "nu": (0.356, "0.356"), "Y_GPa": (0.20, "0.20 GPa"), "mu_t": (0.3, "마찰 0.3"), "dgamma": (0.0, "점착 0"),
     "stops": (STOPS, "10 · 100 · 400 MPa"), "extra": (EXTRA, "30 · 200 · 300 MPa"), "speeds": (SPEED, "10 MPa 까지 0.2 m/s · 그 위 0.5 m/s"),
     "hold_S1_steps": (20000, "20,000 걸음"), "band": (0.01, "±1 %"), "ke_ratio": (1e-4, "10⁻⁴"), "record_every": (100, "100 걸음마다"),
+    "s0_grow": (0.01, "1 % 큰 반지름"), "mc_points": (200000, "점 200,000 개"),
     "eta_pg_per_us": (2050.0, "2,050 pg/µs"), "Z_plate": (Z_PLATE, "15,448"), "ctl_every": (CTL_EVERY, "20 걸음마다"),
     "W_Jm2": (table_mod.W_ALL, "0.11 · 0.28 · 0.56 J/m²"), "wide": (table_mod.WIDE, "> 0.8"), "a95": (table_mod.A95, "> 0.95"), "reference_only": (table_mod.REFERENCE_ONLY, "1 % 를 넘으면"),
 }

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import tarfile
 import tempfile
@@ -24,6 +25,7 @@ import req04_v8_press as press  # noqa: E402
 import req04_v8_table as table_mod  # noqa: E402
 
 LABEL = "DEVELOPMENT_DATA_ONLY"
+OVERLAP_CAP = R.REG["overlap_max"].value                       # 등록 v7.2 L564 — 이 위에서는 접촉 법칙이 스스로 겹침을 고쳐 셈한다
 ENDINGS = {"complete": "완결", "incomplete": "미완", "hold": "보류"}
 TOOLS = ("scripts/req04_v8_run.py", "scripts/req04_v8_press.py", "scripts/req04_v8_faces.py", "scripts/req04_v8_table.py", "scripts/req04_v8_judge.py", "scripts/req04_f0_runner.py", "scripts/req04_f0_judge.py",
          "scripts/req04_weak_boundary.py", "scripts/req03_trackb_bpm_mapping.py", "scripts/check_req04_seal.py", R.CHOICES_FILE)
@@ -61,6 +63,18 @@ def holds_from_records(text: str, case: press.Case, num: dict) -> Dict[int, str]
                   f"유지 {len(held)} 기록 가운데 {len(off)} 이 ±1 % 밖이다" if off else
                   "유지 끝에 아직 움직인다" if not float(held[-1]["KE_fJ"]) <= num["ke_ratio"] * work else "")
     return out
+
+
+def wide_pairs(atoms: Dict[int, tuple], contacts: Sequence[tuple]) -> Tuple[int, int, int]:
+    """미는 쌍 가운데 (접촉 반지름 ÷ 작은 구 반지름 > 0.95 인 수, 한 쪽 겹침 ÷ 반지름 > 0.95 인 수, 미는 쌍의 수).  앞의 것이 먼저 걸린다 (겹침으로는 약 0.69)."""
+    a95 = cap = n = 0
+    for i, j, d, F, A in contacts:
+        if F > 0.0:
+            Ri, Rj = atoms[i][3], atoms[j][3]
+            n += 1
+            a95 += math.sqrt(A / math.pi) > table_mod.A95 * min(Ri, Rj)
+            cap += max(x / r for x, r in zip(R.side_overlaps(max(0.0, Ri + Rj - d), Ri, Rj), (Ri, Rj))) > OVERLAP_CAP
+    return a95, cap, n
 
 
 def judge_bed(folder: Path, seed: int, case: press.Case, tools: Dict[str, str]) -> Tuple[List[str], List[dict], dict]:
@@ -124,12 +138,10 @@ def judge_bed(folder: Path, seed: int, case: press.Case, tools: Dict[str, str]) 
         if got["check"]["failed"]:
             why.append(f"{P} MPa 입계 면 점검이 닫히지 않았다: {' · '.join(got['check']['failed'])}")
             continue
-        pushing = [(i, j, d, A) for i, j, d, F, A in contacts if F > 0.0]
-        a95 = sum(1 for i, j, _, A in pushing if (A / 3.141592653589793) ** 0.5 > table_mod.A95 * min(atoms[i][3], atoms[j][3]))
-        cap = sum(1 for i, j, d, _ in pushing if max(x / r for x, r in zip(R.side_overlaps(max(0.0, atoms[i][3] + atoms[j][3] - d), atoms[i][3], atoms[j][3]), (atoms[i][3], atoms[j][3]))) > R.registered_numbers()["overlap_max"])
+        a95, cap, n_pairs = wide_pairs(atoms, contacts)
         kind = "registered" if P in case.stops else "extra"
-        use, use_reason = table_mod.use_of(kind, not holds[P], a95, len(pushing))
-        states.append({"P_MPa": P, "kind": kind, "seed": seed, "settled": not holds[P], "use": use, "use_reason": use_reason, "n_pairs": len(pushing), "n_pairs_a95": a95, "n_pairs_over_cap": cap,
+        use, use_reason = table_mod.use_of(kind, not holds[P], a95, n_pairs)
+        states.append({"P_MPa": P, "kind": kind, "seed": seed, "settled": not holds[P], "use": use, "use_reason": use_reason, "n_pairs": n_pairs, "n_pairs_a95": a95, "n_pairs_over_cap": cap,
                        "n_contact_without_face": got["info"]["n_contact_without_face"], "density_mass": case.N * R.derive(R.registered_numbers(), 400)["V0_um3"] / (case.L_um ** 2 * st["H_um"]),
                        "density_union": st["density_union"]["phi"], "lines": table_mod.lines_of(got["rows"])})
     return why, states, rec

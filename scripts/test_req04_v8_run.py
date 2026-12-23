@@ -72,6 +72,8 @@ def made_up_state(seed, N, L, H):
 
 def stand_in(ctx, folder, seed, stops, stages=None, damp_like=None):
     """`press_bed` 의 대역: 같은 이름 · 같은 꼴의 파일을 남긴다.  이름표는 폴더에서 읽는다."""
+    if ctx.case == "registered":
+        raise RuntimeError("시험에서는 등록 묶음을 지어내지도 않는다")
     num, L, label = ctx.num, ctx.num["L_um"], Path(folder).parent.name
     d = R.derive(num, 400)
     (folder / "S0").mkdir()
@@ -168,6 +170,10 @@ class Pool(Base):
         rc, text = self.go("collect", "--out", self.out)
         self.assertEqual(rc, 1, text)
         self.assertIn("미완", text)
+        with tarfile.open(next(self.tmp.glob("req04_v8_result_*.tar.gz"))) as z:
+            names = z.getnames()
+        self.assertIn("req04_v8/verdict.json", names)
+        self.assertFalse([n for n in names if n.endswith(".csv")])                        # 표는 완결일 때만
         rc, text = self.rehearse()
         self.assertEqual(rc, 0, text)
         self.assertEqual([x for x in self.tries() if "try2" in x], [cut + "/try2"])
@@ -212,6 +218,43 @@ class Pool(Base):
                 p.kill()
         rc, text = self.go("status", "--out", self.out)
         self.assertIn("끊긴 침대 2", text.split("\n")[0])
+
+    def test_beds_outlive_a_dead_launcher(self):
+        """시작한 프로그램만 죽으면 도는 침대는 계속 돈다: 그동안 새로 시작하지 않고 · status 가 그렇게 말하고 · stop 은 남은 침대를 멈춘다."""
+        p = subprocess.Popen([sys.executable, "-B", str(self.prog), "all", "--rehearsal", "200:3", "--lmp", self.lmp, "--out", str(self.out), "--workers", "2"], env=dict(os.environ, V8_TEST_SLOW="12"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(60):
+            time.sleep(0.25)
+            if len(list((self.out / "beds").glob("*/try1"))) == 2:
+                break
+        p.kill()
+        p.wait()
+        rc, text = self.go("status", "--out", self.out)
+        self.assertIn("도는 중", text.split("\n")[0])
+        self.assertIn("시작한 프로그램이 죽었다", text)
+        rc, text = self.rehearse()
+        self.assertEqual(rc, 2, text)
+        rc, text = self.go("stop", "--out", self.out)
+        self.assertEqual(rc, 0, text)
+        self.assertFalse(V.is_running(self.out))
+        rc, text = self.go("status", "--out", self.out)
+        self.assertIn("끊긴 침대 2", text.split("\n")[0])
+
+    def test_stop_never_touches_another_program(self):
+        """재부팅 뒤 같은 번호를 다른 프로그램이 쓰고 있어도 건드리지 않는다."""
+        other = subprocess.Popen(["sleep", "60"])
+        self.addCleanup(other.wait)
+        self.addCleanup(other.kill)
+        self.out.mkdir()
+        R.write_json(self.out / "now.json", {"rehearsal": "200:3", "pid": other.pid, "workers": 2, "active": {"practice1": other.pid}, "waiting": []})
+        lock = V.Lock(self.out)
+        self.assertTrue(lock.take())
+        self.addCleanup(os.close, lock.fd)
+        keep = V.time.sleep
+        self.addCleanup(setattr, V.time, "sleep", keep)
+        V.time.sleep = lambda s: None
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(V.stop_all(self.out), 1)
+        self.assertIsNone(other.poll())
 
     def test_registered_run_needs_go_and_seal(self):
         """GO 글 · 봉인 목록이 없거나 틀리면 폴더도 만들지 않는다 · 등록 시드는 이 시험에서 한 번도 눌리지 않는다."""
@@ -381,6 +424,25 @@ class JudgeSet(MadeBeds):
             self.assertTrue(any(word in r for r in v["reasons"]), (name, v["reasons"]))
             self.assertTrue(all(first in r for r in v["reasons"]), (name, v["reasons"]))
 
+    def test_a_sphere_that_vanished_with_its_contacts(self):
+        """구 하나와 그 접촉을 말끔히 지우고 수까지 고쳐도 (남은 것끼리는 앞뒤가 맞는다) 구의 수에서 걸린다."""
+        later = self.case.stops[1]
+
+        def hurt(folder):
+            atoms, contacts, st = P.read_state(folder, later)
+            atoms.pop(7)
+            contacts = [c for c in contacts if 7 not in c[:2]]
+            P.write_state(folder, later, atoms, contacts, dict(st, n_push=len(contacts)))
+        v = self.judged(hurt)
+        self.assertEqual(v["ending"], "hold")
+        self.assertIn("구 199 개", " ".join(v["reasons"]))
+
+    def test_wide_pairs_are_measured_on_the_smaller_sphere(self):
+        atoms = {1: (0.0, 0.0, 0.0, 0.5), 2: (0.0, 0.0, 0.9, 1.0), 3: (3.0, 0.0, 0.0, 0.5), 4: (3.0, 0.0, 0.06, 0.5)}
+        a = math.pi * 0.48 ** 2
+        self.assertEqual(J.wide_pairs(atoms, [(1, 2, 1.3, 1.0, a), (3, 4, 0.94, 1.0, 0.1)]), (1, 0, 2))             # 0.48 ÷ 0.5 = 0.96 · 큰 구로 재면 0.48
+        self.assertEqual(J.wide_pairs(atoms, [(3, 4, 0.04, 1.0, 0.1), (1, 2, 1.3, 0.0, a)]), (0, 1, 1))             # 한 쪽 겹침 0.48 ÷ 0.5 = 0.96 · 힘 없는 쌍은 세지 않는다
+
     def test_files_changed_after_the_run(self):
         v = self.judged(self.edit("press.json", lambda d: d.update(steps=1)), reseal=False)
         self.assertEqual(v["ending"], "hold")
@@ -445,6 +507,22 @@ class RequesterTable(MadeBeds):
         self.assertEqual(one["n_bed"], "3")
         self.assertTrue(float(one["share_aw_p50_min"]) <= float(one["share_aw_p50_mid"]) <= float(one["share_aw_p50_max"]))
 
+    def test_middle_of_the_beds(self):
+        """요약표의 가운데 값 = 침대 값의 가운데 (가장 작은 값 · 평균이 아니다) · 짝수면 아래 가운데."""
+        v, _, _ = self.rows()
+        states = [s for s in v["states"] if s["P_MPa"] == self.case.stops[0]]
+        for n, want in ((3, ("0.1", "0.2", "0.9")), (2, ("0.1", "0.1", "0.2"))):
+            made = [dict(s, lines=[dict(x, share_aw_p50=y) for x in s["lines"]]) for s, y in zip(states, (0.2, 0.1, 0.9))][:n]
+            row = T.summary_rows(made)[0]
+            self.assertEqual(tuple(row[f"share_aw_p50_{w}"] for w in ("min", "mid", "max")), want)
+
+    def test_gap_is_that_of_the_open_faces(self):
+        got = P.faces_of(self.good / "beds" / self.first / "try1", self.case.stops[0], save=False)
+        gaps = sorted(r["gap_um"] for r in got["rows"] if r["population"] == "inner" and r["share"] == 0.0)
+        line = next(x for x in T.lines_of(got["rows"]) if (x["population"], x["orient"], x["rows"]) == ("inner", "all", "all"))
+        self.assertEqual(line["open_gap_median_um"], gaps[(len(gaps) - 1) // 2])
+        self.assertGreater(line["open_gap_median_um"], 0.0)
+
     def test_energy_is_W_times_share(self):
         _, rows, _ = self.rows()
         for r in rows:
@@ -471,6 +549,7 @@ class Text(unittest.TestCase):
         num, d = R.registered_numbers(), R.derive(R.registered_numbers(), 400)
         self.assertEqual({k: v for k, (v, _) in V.NUMBERS.items() if k in num}, {k: num[k] for k in V.NUMBERS if k in num})
         self.assertAlmostEqual(d["eta"], V.NUMBERS["eta_pg_per_us"][0], places=6)
+        self.assertEqual({k: P.v8_choices()[k] for k in ("s0_grow", "mc_points", "ctl_every")}, {k: V.NUMBERS[k][0] for k in ("s0_grow", "mc_points", "ctl_every")})
         self.assertEqual((P.Z_PLATE, P.CTL_EVERY, P.STOPS, P.EXTRA), tuple(V.NUMBERS[k][0] for k in ("Z_plate", "ctl_every", "stops", "extra")))
         self.assertAlmostEqual(P.Z_PLATE, 2.0 * d["Z_solid"], delta=0.1)
 

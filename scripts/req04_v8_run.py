@@ -151,7 +151,6 @@ class Lock:
         except OSError:
             os.close(fd)
             return False
-        os.set_inheritable(fd, True)
         self.fd = fd
         return True
 
@@ -189,9 +188,20 @@ def run_bed(a, case: Case) -> int:
         "label": judge.LABEL, "physics_result": False, "case": case.name, "state": state, "reason": reason, "bed": a.label, "seed": seed, "attempt": int(folder.name[3:]), "go": a.go or "",
         "started_utc": datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "seconds": round(time.time() - t0, 1), "numbers": numbers_of(case), "choices": press.v8_choices(),
         "lammps": ctx.facts if ctx else {}, "machine": R.machine_facts(), "python": platform.python_version(), "tools": judge.tool_sums()})
-    R.write_sums(folder)
+    files = sorted(p for p in folder.rglob("*") if p.is_file())                                 # 마지막에 한 번에 생긴다 — 있으면 끝난 침대다
+    R.write_text(folder / "SHA256SUMS.new", "".join(f"{R.sha256(p)}  {p.relative_to(folder).as_posix()}\n" for p in files))
+    os.replace(folder / "SHA256SUMS.new", folder / "SHA256SUMS")
     print(f"{a.label}: " + ("끝" if state == "finished" else f"기술 중지 — {reason}"))
     return 0 if state == "finished" else 3
+
+
+def _ours(pid, out: Path) -> bool:
+    """그 번호의 프로세스가 정말 이 폴더의 것인가 (재부팅 뒤에는 다른 프로그램의 번호일 수 있다)."""
+    try:
+        words = Path(f"/proc/{int(pid)}/cmdline").read_bytes().split(b"\0")
+    except (OSError, ValueError):
+        return False
+    return str(out).encode() in words
 
 
 def bed_state(out: Path, label: str, active: Sequence[str]) -> dict:
@@ -244,7 +254,7 @@ def run_all(a) -> int:
     active: Dict[str, subprocess.Popen] = {}
 
     def show() -> None:
-        R.write_json(out / "now.json", {"rehearsal": a.rehearsal or "", "pid": os.getpid(), "workers": workers, "active": sorted(active), "waiting": list(left)})
+        R.write_json(out / "now.json", {"rehearsal": a.rehearsal or "", "pid": os.getpid(), "workers": workers, "active": {b: p.pid for b, p in active.items()}, "waiting": list(left)})
 
     def leave(*_):
         for p in active.values():
@@ -276,7 +286,9 @@ def stop_all(out: Path) -> int:
     if not is_running(out):
         print("도는 것이 없다")
         return 0
-    os.kill(now["pid"], signal.SIGTERM)
+    for pid in [now["pid"]] + list(now["active"].values()):
+        if _ours(pid, out):
+            os.kill(int(pid), signal.SIGTERM)
     for _ in range(60):
         time.sleep(0.25)
         if not is_running(out):
@@ -297,6 +309,7 @@ def _last_record(folder: Path) -> dict:
 def show_status(out: Path) -> int:
     case, now = _saved(out)
     run = is_running(out)
+    orphans = run and not _ours(now["pid"], out)
     active = now["active"] if run else ()
     curve, rows, left = expected(case), [], []
     st = {b: bed_state(out, b, active) for b, _ in case.beds}
@@ -330,6 +343,8 @@ def show_status(out: Path) -> int:
     head = ("연습 · " if case.name == "rehearsal" else "") + f"침대 {len(case.beds)} 가운데 끝 {n['finished']}"
     if run:
         head = "도는 중 — " + head + f" · 도는 침대 {n['running']} · 기다림 {n['waiting']}" + (f" · 멈춤 {n['stopped']}" if n["stopped"] else "") + f" · 남은 시간 약 {span(queue_left(left, n['waiting'], each, now['workers']))} (어림)"
+        if orphans:
+            rows.append("  → 시작한 프로그램이 죽었다.  도는 침대는 끝까지 간다 · 그 뒤 start 줄을 다시 치면 나머지가 이어진다")
     elif n["finished"] == len(case.beds):
         head = "다 끝났다 — " + head + " · 이제 collect"
     else:

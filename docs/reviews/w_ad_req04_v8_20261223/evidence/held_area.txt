@@ -1,0 +1,15 @@
+# held_area.py 의 화면 (12-24 01:2x KST) — 작은 침대 (구 200 개 · 등록하지 않은 시드) · v8 의 속도와 감쇠로 누르고 0.2 m/s 로 놓음 · 점착 8.9 J/m² · 한 줄을 고친 LAMMPS 사본 (곁 확인 · 등록에 쓰지 않는다)
+ 10 MPa seed 777: rebound 0.93 % | 536 pairs pushed at the end of the hold | ADHESIVE area kept: 97.0 % of the pairs keep all of it (>0.999), 3.0 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.006 | for comparison the area computed from the overlap: median 0.523, summed 0.567 | adhesive area at the peak / contact area p13 at the peak: median 0.980 | 55 s
+ 20 MPa seed 777: rebound 1.24 % | 562 pairs pushed at the end of the hold | ADHESIVE area kept: 97.2 % of the pairs keep all of it (>0.999), 2.3 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.003 | for comparison the area computed from the overlap: median 0.685, summed 0.713 | adhesive area at the peak / contact area p13 at the peak: median 0.980 | 41 s
+ 10 MPa seed 4242: rebound 1.02 % | 551 pairs pushed at the end of the hold | ADHESIVE area kept: 96.0 % of the pairs keep all of it (>0.999), 3.4 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.007 | for comparison the area computed from the overlap: median 0.515, summed 0.576 | adhesive area at the peak / contact area p13 at the peak: median 0.980 | 55 s
+ 20 MPa seed 4242: rebound 1.30 % | 575 pairs pushed at the end of the hold | ADHESIVE area kept: 97.7 % of the pairs keep all of it (>0.999), 2.3 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.005 | for comparison the area computed from the overlap: median 0.712, summed 0.735 | adhesive area at the peak / contact area p13 at the peak: median 0.980 | 50 s
+250 MPa seed 777: rebound 1.59 % | 963 pairs pushed at the end of the hold | ADHESIVE area kept: 99.3 % of the pairs keep all of it (>0.999), 0.7 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.002 | for comparison the area computed from the overlap: median 0.979, summed 0.975 | adhesive area at the peak / contact area p13 at the peak: median 0.980 | 120 s
+250 MPa seed 4242: rebound 1.49 % | 963 pairs pushed at the end of the hold | ADHESIVE area kept: 99.8 % of the pairs keep all of it (>0.999), 0.2 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.002 | for comparison the area computed from the overlap: median 0.979, summed 0.976 | adhesive area at the peak / contact area p13 at the peak: median 0.980 | 124 s
+
+# 떨어진 쌍이 갖고 있던 넓이 (같은 재시작 파일에서 다시 셈)
+10 MPa · 시드 777: 붙은 접촉 541 · 떨어진 것 16 · 그 넓이 = 전체의 0.37 %
+10 MPa · 시드 4242: 붙은 접촉 556 · 떨어진 것 20 · 그 넓이 = 전체의 0.46 %
+20 MPa · 시드 777: 붙은 접촉 565 · 떨어진 것 13 · 그 넓이 = 전체의 0.29 %
+20 MPa · 시드 4242: 붙은 접촉 588 · 떨어진 것 14 · 그 넓이 = 전체의 0.32 %
+250 MPa · 시드 777: 붙은 접촉 963 · 떨어진 것 7 · 그 넓이 = 전체의 0.02 %
+250 MPa · 시드 4242: 붙은 접촉 963 · 떨어진 것 2 · 그 넓이 = 전체의 0.00 %

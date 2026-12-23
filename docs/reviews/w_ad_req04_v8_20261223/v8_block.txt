@@ -21,25 +21,25 @@ bad(){ echo "  ⛔ $*"; BAD=$((BAD + 1)); }
 
 sums(){
   cat <<'V8_SHA_EOF'
-5b1b748b6f0d9c3e5ca7508f5d94e354df16624790b38e1446c9e4c883942a85  scripts/req04_v8_run.py
-ef503bb0570e7f886be776d5300f17244fd5de4937d0e8fb584d3823709fcb1d  scripts/req04_v8_press.py
+44a7f63e5c6cf99db8e695839f2062894883b7bb42953c1bb57375ad2e071516  scripts/req04_v8_run.py
+2fb8797f568962e6ee87016e1d4b4bd8c5d556a7568f4991feaafc1f66f83d48  scripts/req04_v8_press.py
 dc020b3ba10f07efde9f389f5ccab1596896f8299dac7e4bf437f7b9ccd8608d  scripts/req04_v8_faces.py
 d5aa6df019ef1a0dd3fffa25209bca564cc38b611db8047f65718d7c87c5ab35  scripts/req04_v8_table.py
-af91dfd401e1751a6cfba854a2422cb951bd1abd2cb0a17949c57d9090e9baef  scripts/req04_v8_judge.py
+68e67cf3cc3c5e5ed75a12f71f46824a722eac2083f96e05b1069903abed7dcb  scripts/req04_v8_judge.py
 b9d8614ea1602e70f1f1ee526cfed757b20c9a2c1fd6fff1fb5f1cc0471656b5  scripts/req04_f0_runner.py
 ba8be6cb994817168a96c8a92ebc5cc3a308d4678eb252b32fdc5a508994e6fe  scripts/req04_f0_judge.py
 739b71e23aff5f172e08cfb36841969f1c1b6992768fb155879fe63711b5e764  scripts/req04_weak_boundary.py
 7769c6e93a41352df4f0b0b19663469293a18e7ef01500032e9597232602eff8  scripts/req03_trackb_bpm_mapping.py
 714bef1c95e5e46402c56175b12dd9eec93c20f3adfbbcb0843ca8f09e4db2d2  scripts/check_req04_seal.py
 fab6bbb3fcadb9724b1a1eaa33112c4a7f4b422baf035852514ae37bb76a1d47  docs/reviews/w_ad_req04_f0_runner_20261223/choices_proposed.json
-43847f2d5189beb8ada33745422ef0e69e44e02f9e34fb5e80b6ceb313da90e5  docs/reviews/w_ad_req04_pellet_prereg_v8_20261224.md
+a86b287e05ce641257510db7ac515f7ae5b676c1bfa2e4ffc24c20f7005d07a9  docs/reviews/w_ad_req04_pellet_prereg_v8_20261224.md
 532d52e70d670d5e8451b57e11fd1a225ef063e8c227ef9e99de5f860a648008  docs/reviews/w_ad_req04_pellet_seal_20261223/seeds.tsv
 3aadea2950f2c3a8d0b9e4a7bc637031bca353858d5c02207955788277796a74  docs/reviews/w_ad_req04_v8_20261223/known_small_bed.json
 740670dddbdeab579af78d82d2ad8896805fcb0ad7b2c1296cc1e539f7077dbd  docs/reviews/w_ad_req04_v8_20261223/to_requester.md
 73f06bee4d0f312f00af0d828de8cda868bd4cf3ac7ca2813bcf7ffe1dc67391  scripts/req04_v8_pull.py
 7556d1861241a0186a0c40a1a949297e5350cfaf3be1f877987267f01c25a152  scripts/req04_f0_known.py
 b45485613c99961525e71bea78445640daebf3e9c1223fc0b27c5b9cc9968f36  scripts/test_req04_v8.py
-ee115e8d3cc55e769968ad3c5c22ee01046eac5f143e64b5962c36516c142380  scripts/test_req04_v8_run.py
+1500896d90ea03baa63380800f2ec2931600de5e59d0b546e312967561e5fe7a  scripts/test_req04_v8_run.py
 06ce4c8c72cbc0fda4a8cabbe425025110e8ee96e2463b69b8a79fa1d410e4d4  scripts/test_req04_f0_runner.py
 2449d2f1f2fa1163e3dc4b2a66620abbecfa30e306cd9d02336f69bf1f33e232  scripts/req03_trackb_twosphere.py
 e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4  scripts/req03_trackb_pellet_runner.py
@@ -109,6 +109,9 @@ step(){
 
 check(){
   local lmp free disk
+  if [ -f "$OUT/.lock" ]; then
+    if flock -n "$OUT/.lock" true; then :; else echo "⛔ 침대가 도는 중이다 — 점검은 끝난 뒤에 (보기 = bash ~/req04_v8/v8.sh status)"; return 1; fi
+  fi
   echo "펠릿 v8 점검 — 등록 침대는 하나도 누르지 않는다 (약 4 분)"
   mkdir -p "$RUN/logs"
   rm -f "$RUN/checked"
