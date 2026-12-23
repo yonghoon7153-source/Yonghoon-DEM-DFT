@@ -107,6 +107,31 @@ for face, d, bad in (("111_0.45", "outs_111", ""), ("110_0.47", "outs_110", "04_
 # r1 (발급한 010_0.25_r1 · 단계 02_open_relax_r1 하나 · 수렴 — 12-17 리뷰 GM P3 · 010r1 회수 칸)
 open(os.path.join(fx, "outs_r1", "02_open_relax_r1.out.tpl"), "w").write(one(os.path.basename(r1), "02_open_relax_r1", True, base=os.path.dirname(r1)))
 PY
+# r2 (12-23 · 010r2 회수 칸): 저장소의 r1 회수본 + 가짜 임시 폴더 → gb_relax_rerun2.prepare (ibb 에서 쓴 그 함수) → 새 입력 · 이어받기 자리 · 이어받은 꼴의 출력
+mkdir -p "$FX/r2" "$FX/outs_r2" && python3 -B - "$REPO" "$FX" <<'PY' || die "010r2 입력을 못 만든다"
+import os, re, shutil, sys
+repo, fx = sys.argv[1:3]
+sys.path.insert(0, os.path.join(repo, "tools", "wad"))
+import gb_relax_rerun2 as r2
+import test_gb_second_rerun_read as t2
+R1 = os.path.join(repo, r2.R1_REPO_DIR)
+j1 = os.path.join(fx, "r2", os.path.basename(R1))
+shutil.copytree(R1, j1)
+src = r2.read_r1(j1)
+t2.scratch(j1, src)
+raw = re.search(r"(?m)^OUT_SHA256=([0-9a-f]{64})$", open(os.path.join(R1, r2.TAG_OLD + ".postcheck")).read()).group(1)   # ibb 원본 출력의 지문 (저장소 것은 가린 회수본)
+sha, r2.MIN_FREE_GB = r2.sha_file, 0.0
+r2.sha_file = lambda p: raw if p.endswith(r2.TAG_OLD + ".out") else sha(p)
+r2.prepare(j1, os.path.join(fx, "r2", "input_gbrlx010r2"), os.path.join(fx, "r2", r2.STATE_NAME), say=lambda *a: None)
+PP = "".join(f"     PseudoPot. # {i + 1} for {e:<2s} read from file:\n     @PP@/{u}\n     MD5 check sum: {m}\n     Pseudo is Ultrasoft, Zval =  7.0\n\n"
+             for i, (e, u, m) in enumerate([("Cl", "cl_pbe_v1.4.uspp.F.UPF", "fc6f6913ecf08c9257cb748ef0700058"),
+                                            ("Li", "li_pbe_v1.4.uspp.F.UPF", "e912e257baa3777c20ea3d68f190483c"),
+                                            ("P", "P.pbe-n-rrkjus_psl.1.0.0.UPF", "8b930f418f0a4573dca56cd030ffe088"),
+                                            ("S", "s_pbe_v1.4.uspp.F.UPF", "88d86576ff6df21479756cfb9bdac1df")]))
+o = t2.fake_out(src)
+k = o.index("\n\n", o.index("Program PWSCF")) + 2
+open(os.path.join(fx, "outs_r2", r2.TAG_NEW + ".out.tpl"), "w").write(o[:k] + PP + o[k:])
+PY
 printf '#!/bin/bash\nshift 3\nexec "$@"\n' > "$FX/mpi/bin/mpirun"
 : > "$FX/mpi/lib/libmpi.so.40"
 printf '#!/bin/bash\necho "\tlibmpi.so.40 => %s/mpi/lib/libmpi.so.40 (0x1)"\n' "$FX" > "$FX/bin/ldd"
@@ -126,8 +151,9 @@ EOF
 chmod +x "$FX/bin/"* "$FX/mpi/bin/mpirun"
 mkupf() { mkdir -p "$1"; for u in $PPN; do printf 'fake UPF %s\n' "$u" > "$1/$u"; done; }
 mksrc() {  # $1 = 입력 폴더 (저장소 상대 · $INP/111_0.45 · $R1P) → $FX/src_<이름> (PP 목록만 가짜 UPF 지문 · 봉인 밖이라 SHA256SUMS 는 그대로)
-  local S=$FX/src_${1##*/}; rm -rf "$S"; cp -r "$REPO/$1" "$S" || return 1
-  mkupf "$FX/upf"; ( cd "$FX/upf" && awk '{print $2}' "$REPO/$1/PSEUDO_SHA256" | xargs sha256sum ) > "$S/PSEUDO_SHA256"
+  local S=$FX/src_${1##*/} I=$REPO/$1; [[ $1 = /* ]] && I=$1   # 절대 경로 = 저장소 밖 (010r2 의 새 입력)
+  rm -rf "$S"; cp -r "$I" "$S" || return 1
+  mkupf "$FX/upf"; ( cd "$FX/upf" && awk '{print $2}' "$I/PSEUDO_SHA256" | xargs sha256sum ) > "$S/PSEUDO_SHA256"
 }
 run_runner() {  # $1 = 집 · $2 = 잡 이름 · $3 = 잡 번호 · $4 = 입력 폴더 (저장소 상대) · $5 = 가짜 출력 폴더 · $6 = 장 수 (그 폴더 R0.txt 가 통과로 적은 장 수 · CPU 장마다 4)
   local S=$FX/src_${4##*/} sums pps
@@ -173,6 +199,9 @@ run_runner "$T/symhome" gbrlx110 510114 "$INP/110_0.47" "$FX/outs_110" 4; RC4=$?
 run_runner "$T/home" gbrlx010r1 510113 "$R1P" "$FX/outs_r1" 3; RC5=$?   # 12-17 리뷰 GM P3 — 발급한 r1 입력 그대로 (회수 칸 봉인 035ad112…)
 J1=$T/home/work/ibb_jobs/gbrlx111_510111; J2=$T/home/work/ibb_jobs/gbrlx110_510110; J3=$PHY/work/ibb_jobs/gbrlx111_510112; J4=$PHY/work/ibb_jobs/gbrlx110_510114
 J5=$T/home/work/ibb_jobs/gbrlx010r1_510113
+run_runner "$T/home" gbrlx010r2 510115 "$FX/r2/input_gbrlx010r2" "$FX/outs_r2" 3; RC6=$?   # 12-23 — 010 두 번째 잇기 (새 입력은 저장소 밖)
+J6=$T/home/work/ibb_jobs/gbrlx010r2_510115
+[ "$RC6" = 0 ] && [ "$(ls "$J6"/*.receipt | wc -l)" = 1 ] && [ -f "$J6/02_open_relax_r2.receipt" ] && [ ! -e "$J6/STATE.txt" ] || { tail -n 5 "$FX/run_510115.log"; die "010r2 잡 폴더 꼴이 예상과 다르다 (rc $RC6)"; }
 [ "$RC1" = 0 ] && [ "$RC3" = 0 ] && [ "$RC2" = 4 ] && [ "$RC4" = 4 ] && [ "$RC5" = 0 ] || { tail -n 5 "$FX"/run_*.log; die "실행기 rc 111=$RC1 · 110=$RC2 · 111(링크)=$RC3 · 110(링크)=$RC4 · r1=$RC5 (0 · 4 · 0 · 4 · 0 이어야)"; }
 # EXIT 도우미 꼴 기록 — 도우미는 $HOME (논리 경로) 로 적는다 (402147 실물 exit_stop.log 꼴) · 실행기 PP 줄은 실제 경로 (readlink -f .)
 printf '%s\n' "[2026-12-17 09:00:00 KST] 시작 — 잡 510114 · $T/symhome/work/ibb_jobs/gbrlx110_510114 · 04_open_relax · prefix 04_open_relax" \
@@ -185,8 +214,8 @@ printf '%s\n' "[2026-12-17 09:00:00 KST] 시작 — 잡 510114 · $T/symhome/wor
   && grep -qF "$T/symhome/work/ibb_jobs/gbrlx110_510114 " "$J4/exit_stop.log" \
   && [ "$(ls "$J5"/*.receipt | wc -l)" = 1 ] && [ -f "$J5/02_open_relax_r1.receipt" ] && grep -qF "$J5/pseudo_local/s_pbe_v1.4.uspp.F.UPF" "$J5/02_open_relax_r1.out" \
   || die "실행기가 만든 잡 폴더 꼴이 예상과 다르다 (영수증 4 · 3+사후 검사 · PP 줄 실제 경로 · 링크 집 110 은 PP 실제 경로 + exit_stop.log 논리 경로 · r1 영수증 1)"
-for j in "$J1" "$J2" "$J3" "$J4" "$J5"; do canon "$j" || die "정본 목록 바꿔 끼우기 실패 $j"; done
-cp -a "$J1" "$J2" "$J5" "$FX/jobs/plain/" && cp -a "$J3" "$J4" "$FX/jobs/sym/" || die "잡 폴더 보관 실패"
+for j in "$J1" "$J2" "$J3" "$J4" "$J5" "$J6"; do canon "$j" || die "정본 목록 바꿔 끼우기 실패 $j"; done
+mkdir -p "$FX/jobs/plain/state_gbrlx010r2" && cp -a "$J1" "$J2" "$J5" "$J6" "$FX/r2/input_gbrlx010r2" "$FX/jobs/plain/" && cp -a "$FX/r2/state_gbrlx010r2/STATE.txt" "$FX/jobs/plain/state_gbrlx010r2/" && cp -a "$J3" "$J4" "$FX/jobs/sym/" || die "잡 폴더 보관 실패"
 # 집 꼴 다섯 (12-16 리뷰 GL) — 실행기 PP 줄은 잡 폴더 실제 경로 (readlink -f .) 라 그 자리 실제 경로로 옮긴다
 WL=$T/scratch/${TUSER}_work   # ~/work 링크가 가는 곳 (계정 이름 + '_' — grep -w 가 못 잡던 꼴)
 for k in hash wlink hops dotdot rundir fakealias under; do mkdir -p "$FX/jobs/$k" && cp -a "$FX/jobs/plain/." "$FX/jobs/$k/" || die "잡 폴더 복사 실패 $k"; done
@@ -459,14 +488,14 @@ pushed_ok() {  # $1 = 결속 수 (영수증 + 사후 검사) · $2 = 가린 회�
   [ "$(git -C "$V" log -1 --format='%an <%ae>|%cn <%ce>')" = "ibb <ibb@localhost>|ibb <ibb@localhost>" ] || { echo "      커밋 작성자 · 커미터 ≠ ibb: $(git -C "$V" log -1 --format='%an <%ae>|%cn <%ce>')"; return 1; }
   ! grep -rqF -e SWAPPED_MARKER -e "! swapped" "$V/$DST" && ! grep -qx -e swapped -e 'RC=7 WALL_S=1' "$V/$DST/done.txt" || { echo "      회수본에 바꿔치기 글이 있다 (스냅숏이 아니다)"; return 1; }
   want_files=$( { cd "$JD" && find . -maxdepth 1 -type f ! -name '*.EXIT' -printf '%f\n'; echo "collect_$CJ.txt"; echo RAW_SHA256SUMS
-                  [ -e "$CUR/mock/sacct_fail" ] || echo "sacct_$CJ.txt"; [ "$np" -gt 0 ] && echo redaction_proof.txt; } | LC_ALL=C sort | tr '\n' ' ')
+                  [ "$CN" != gbrlx010r2 ] || echo STATE.txt; [ -e "$CUR/mock/sacct_fail" ] || echo "sacct_$CJ.txt"; [ "$np" -gt 0 ] && echo redaction_proof.txt; } | LC_ALL=C sort | tr '\n' ' ')
   [ "$(cd "$V/$DST" && ls -A | LC_ALL=C sort | tr '\n' ' ')" = "$want_files" ] || { echo "      파일 목록 다름: $(cd "$V/$DST" && ls -A | LC_ALL=C sort | tr '\n' ' ') ≠ $want_files"; return 1; }
   ! grep -rqF -e "$CH" -e "$CHP" "$V/$DST" && { [ -n "${ALLOW_T:-}" ] || ! grep -rqF -e "$T" "$V/$DST"; } || { echo "      홈 · 실제 경로 · 임시 경로 남음"; return 1; }
   ! grep -rqwF "$TUSER" "$V/$DST" || { echo "      계정 남음"; return 1; }
   for x in "$V/$DST"/*.out; do
     [ -z "$(awk 'p { if ($1 !~ /^~\/work\/ibb_jobs\/[^\/]+\/pseudo_local\/[^\/]+$/) print FILENAME; p = 0 } /PseudoPot\. #.*read from file:/ { p = 1 }' "$x")" ] || { echo "      PP 줄 가림 꼴 다름 ($x)"; return 1; }
   done
-  local po=03_gb_relax.out; [ "$CN" = gbrlx010r1 ] && po=02_open_relax_r1.out   # r1 = 단계 하나 (12-17 GM P3)
+  local po=03_gb_relax.out; [ "$CN" = gbrlx010r1 ] && po=02_open_relax_r1.out; [ "$CN" = gbrlx010r2 ] && po=02_open_relax_r2.out   # r1 = 단계 하나 (12-17 GM P3)
   ! grep -q "PseudoPot" "$JD/$po" || grep -q "^     ~/work/ibb_jobs/${CN}_$CJ/pseudo_local/cl_pbe_v1.4.uspp.F.UPF$" "$V/$DST/$po" || { echo "      PP 줄이 ~/work/ibb_jobs/${CN}_$CJ/pseudo_local 이 아니다"; return 1; }   # v02 = PP 전에 죽은 꼴 (PP 줄 없음)
   python3 -B "$REPO/tools/wad/gb_relax_parent_proofs.py" redaction --dir "$V/$DST" > "$CUR/redaction.txt" 2>&1; local rrc=$? nrc
   nrc=$(cd "$V/$DST" && ls -A | grep -cE '\.(receipt|postcheck)$')   # 볼 영수증 · 사후 검사 0 개면 끝 코드 3 (판정 아님 · 2026-12-16 리뷰 GL R10)
@@ -694,6 +723,50 @@ n59() { MB=${1:-} neg n59 gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일
 n59b() { MB=${1:-} neg n59b gbrlx111 510111 "⑤" "IP 주소 꼴이 있다 (파일:줄 01_rigid_d08p00.out:" "GM P3 · .out 의 머리 줄 밖 네 토막 (영수증 맞춤)" \
   eval 'J0=$(JDOF); echo "     note 10.20.30.40" >> "$J0/01_rigid_d08p00.out"; fixrc "$J0/01_rigid_d08p00.receipt"'; }
 n60() { MB=${1:-} neg n60 gbrlx110 510110 "⑤" "IP 주소 꼴이 있다 (파일:줄 04_open_relax.err:" "GM P1-1 · 110 잡에도 IPv6 (Codex targets 110)" eval 'echo "peer [2001:db8::cd:33]:22" >> "$(JDOF)/04_open_relax.err"'; }
+# ── 12-23 — gbrlx010r2 (010 두 번째 잇기): 새 입력은 ibb 에만 있다 → 봉인 = 그 폴더 · 입력 파일 = 저장소의 r1 회수본에서 다시 만든 지문 · 이어받기 기록 (STATE.txt) 도 담는다
+r2_read_ok() {  # 회수한 폴더를 판독기의 두 번째 다시 돌리기 길이 받는가 (출처 · 첫 SCF — 값은 안 찍는다)
+  python3 -B - "$REPO/tools/wad" "$CUR/verify/$RAWP/${CN}_$CJ" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+import gb_rigid_separation as g
+r = g.read_relax(sys.argv[2])["gates"]
+bad = [k for k in ("rerun_provenance", "first_scf_from_02_open_relax_r2", "runner_status", "inputs_sha256", "R1_converged_open") if (r.get(k) or {}).get("pass") is not True]
+print("" if not bad else "      판독기가 안 받는다: %s" % {k: r.get(k) for k in bad}, end="" if not bad else "\n")
+sys.exit(1 if bad else 0)
+PY
+}
+R2IN() { echo "$CH/work/ibb_jobs/input_gbrlx010r2"; }; R2ST() { echo "$CH/work/ibb_jobs/state_gbrlx010r2/STATE.txt"; }
+reseal2() {  # 새 입력 폴더 · 잡 폴더의 입력 파일을 둘 다 고치고 봉인 · 영수증 · STATE.txt 까지 다시 맞춘 꼴 — 지문 고정만 막을 수 있다
+  local d n; for d in "$(R2IN)" "$(JDOF)"; do echo "! x" >> "$d/02_open_relax_r2.in"; ( cd "$d" && n=$(awk '{print $2}' SHA256SUMS) && sha256sum $n > S.n && mv S.n SHA256SUMS ) || return 1; done
+  sed -i "s/^IN_SHA256=.*/IN_SHA256=$(sha256sum < "$(JDOF)/02_open_relax_r2.in" | cut -c1-64)/" "$(JDOF)/02_open_relax_r2.receipt"
+  sed -i "s/^INPUT_SUMS_SHA256=.*/INPUT_SUMS_SHA256=$(sha256sum < "$(R2IN)/SHA256SUMS" | cut -c1-64)/" "$(R2ST)"; }
+r200() { mk_case r200 gbrlx010r2 510115; run_block "${1:-}"
+  chk "r200 양성 (12-23 · 010r2 — 새 입력을 현행 실행기로 돈 잡 · 문서 블록 그대로) — 회수 · 증명 1 줄 · 판독 1/1 · STATE.txt 도" pushed_ok 1
+  chk "r200 STATE.txt = 이어받기 자리의 기록 그대로 · 봉인 줄 = 새 입력 폴더의 봉인" bash -c 'cmp -s "$1/STATE.txt" "$2" && grep -qx "SEAL=SHA256SUMS sha256 $(sha256sum < "$3/SHA256SUMS" | cut -c1-64) · sha256sum -c 통과" "$1/collect_510115.txt"' _ "$CUR/verify/$RAWP/${CN}_$CJ" "$(R2ST)" "$(R2IN)"
+  [ -n "${1:-}${MPB:-}" ] || chk "r200 회수한 폴더를 판독기가 받는다 (두 번째 다시 돌리기의 출처 · 첫 SCF)" r2_read_ok; }
+r201() { MB=${1:-} neg r201 gbrlx010r2 510115 "①" "010r2 의 새 입력 봉인 (~/work/ibb_jobs/input_gbrlx010r2/SHA256SUMS) 을 못 읽는다" "새 입력 폴더가 없다" eval 'rm -rf "$(R2IN)"'; }
+r202() { MB=${1:-} neg r202 gbrlx010r2 510115 "①" "SHA256SUMS ≠ gbrlx010r2 봉인" "새 입력 폴더의 봉인이 잡 폴더 것과 다르다" eval 'echo "# x" >> "$(R2IN)/SHA256SUMS"'; }
+r203() { MB=${1:-} neg r203 gbrlx010r2 510115 "①" "010r2 의 입력 파일이 저장소의 r1 회수본에서 다시 만든 것과 다르다" "입력 파일을 바꾸고 봉인 · 영수증 · 이어받기 기록까지 다시 맞춤" reseal2; }
+r204() { MB=${1:-} neg r204 gbrlx010r2 510115 "①" "이어받기 기록 (~/work/ibb_jobs/state_gbrlx010r2/STATE.txt) 이 없거나 이 입력의 것이 아니다" "이어받기 기록이 없다" eval 'rm -f "$(R2ST)"'; }
+r205() { MB=${1:-} neg r205 gbrlx010r2 510115 "①" "이어받기 기록 (~/work/ibb_jobs/state_gbrlx010r2/STATE.txt) 이 없거나 이 입력의 것이 아니다" "다른 입력의 이어받기 기록" eval 'sed -i "s/^INPUT_SUMS_SHA256=.*/INPUT_SUMS_SHA256=$(printf "%064d" 0)/" "$(R2ST)"'; }
+r206() { MB=${1:-} neg r206 gbrlx010r2 510115 "①" "이어받기 기록 (~/work/ibb_jobs/state_gbrlx010r2/STATE.txt) 이 없거나 이 입력의 것이 아니다" "이어받기 기록이 링크다" eval 'mv "$(R2ST)" "$(R2ST).x" && ln -s STATE.txt.x "$(R2ST)"'; }
+r207() { MB=${1:-} neg r207 gbrlx010r2 510115 "①" "이어받기 기록 (~/work/ibb_jobs/state_gbrlx010r2/STATE.txt) 이 없거나 이 입력의 것이 아니다" "잡 폴더에 이미 STATE.txt 가 있다 (덮지 않는다)" eval 'cp "$(R2ST)" "$(JDOF)/STATE.txt"'; }
+r208() {  # push 블록 — 회수본의 입력 줄이 고정한 지문이 아님 (봉인 목록을 바꾼 커밋 · 지문 D 도 그 커밋 것)
+  local c n; mk_case r208 gbrlx010r2 510115; run_block; chk "r208 회수 (push 블록 전 · 양성)" collected_ok
+  c=$(cref_c); n=$(ibbct "$(sums_swapped "$c")" "$(cmsg "$c")" -p "$(git -C "$(MAINR)" rev-parse "$c^")"); cref_set "$n"
+  PUSH0=$(cnt "$CUR/mock/pushlog"); RECV0=$(cnt "$CUR/mock/received"); PORG=$(origin_sha); CREF0=$(cref_list)
+  run_push "${MPB:-}" "$(git -C "$(MAINR)" ls-tree -r --full-tree "$n" -- "$RAWP/${CN}_$CJ" | sha256sum | cut -c1-64)"
+  chk "r208 음성 (push 블록 · 010r2 회수본의 입력 줄이 고정한 지문과 다름) — ③ 에서 멈춤 · push 0" pblock_stop "③" "회수본의 010r2 입력이 저장소의 r1 회수본에서 다시 만든 것과 다르다 — push 안 함"; }
+sums_swapped() {  # 커밋 → 봉인 목록의 입력 지문 한 글자를 바꾸고 RAW_SHA256SUMS 도 맞춘 트리
+  local M; M=$(MAINR); local d=$RAWP/${CN}_$CJ s r o h
+  s=$(git -C "$M" show "$1:$d/SHA256SUMS" | sed 's/^3640e3a6/0640e3a6/'; echo x); s=${s%x}
+  o=$(git -C "$M" show "$1:$d/SHA256SUMS" | sha256sum | cut -c1-64); h=$(printf '%s' "$s" | sha256sum | cut -c1-64)
+  r=$(git -C "$M" show "$1:$d/RAW_SHA256SUMS" | sed "s/^$o  SHA256SUMS\$/$h  SHA256SUMS/"; echo x); r=${r%x}
+  local ix=$CUR/ix20; rm -f "$ix"
+  GIT_INDEX_FILE=$ix git -C "$M" read-tree "$1" \
+    && GIT_INDEX_FILE=$ix git -C "$M" update-index --cacheinfo "100644,$(printf '%s' "$s" | git -C "$M" hash-object -w --stdin),$d/SHA256SUMS" \
+    && GIT_INDEX_FILE=$ix git -C "$M" update-index --cacheinfo "100644,$(printf '%s' "$r" | git -C "$M" hash-object -w --stdin),$d/RAW_SHA256SUMS" \
+    && GIT_INDEX_FILE=$ix git -C "$M" write-tree --missing-ok; }
 n61() { MB=${1:-} neg n61 gbrlx010r1 510113 "⑤" "IP 주소 꼴이 있다 (파일:줄 02_open_relax_r1.err:" "GM P1-1 · 010r1 잡에도 IPv6 (Codex targets 010r1 filled)" eval 'echo "peer [2001:db8::cd:33]:22" >> "$(JDOF)/02_open_relax_r1.err"'; }
 n60b() { MB=${1:-} neg n60b gbrlx110 510110 "⑤" "IP 주소 꼴이 있다 (파일:줄 04_open_relax.err:" "GM P1-1 · 110 잡에도 문장 끝 점 IPv4" eval 'echo "connect to 192.0.2.91." >> "$(JDOF)/04_open_relax.err"'; }
 n61b() { MB=${1:-} neg n61b gbrlx010r1 510113 "⑤" "IP 주소 꼴이 있다 (파일:줄 02_open_relax_r1.err:" "GM P1-1 · 010r1 잡에도 문장 끝 점 IPv4" eval 'echo "connect to 192.0.2.91." >> "$(JDOF)/02_open_relax_r1.err"'; }
@@ -1363,7 +1436,7 @@ ppy_calls_ok() { local b=${PBLOCK0//'python3 -I "$TMP/lc.py" '/}; b=${b//"python
 gvlc() {  # 변이에서만 — 위 구조 검사 셋을 고친 블록에 (글자 그대로 검사가 두 블록에서 갈라짐 · 문 → 검사 → 로그 → 여덟 글자의 차례 · push 블록의 python3)
   local BLOCK0=${1:-$BLOCK0} PBLOCK0=${MPB:-$PBLOCK0}; chk "gvlc 두 블록의 글자 그대로 검사 글 · 부르는 자리 · 차례" eval 'lc_same_ok && ppy_calls_ok && gv_place_ok'; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77c n78 n78b n79 n79b n79c n79d n80 n80c c24 n81 n81b n81c n81d n82 s01 n83e n85 n85b n85c n85d n85e n85g n85h n85i n86 n86b n86c c25 n87p c26 c27 c28 n88 n88b n88c n88d n99d n99e c31 c32 c33 n99f n99g n99h n99i n99j u01 u01b u02 u03 u04 u05 u06 u07 v01 v02 c37 c38 c39 n99m n99n n99l v8a v8b v8c n101 n100 p00 pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn12 pn14 pp01 pp03 gv01 gv02 gv03 gv04 gv05 gv05b gv06 gv07 gv08 gv09 gv10 gv11 gv11b gv12 gv13 gv13b gv13c gv13d gv14 gv14b gv15 gv15b gv16 gv17 gv17b gv19 gvurl gv20 gv20b gv20c gv20d gv20e gv20f gv20g gv20h gv20i gv21 gv21b gv22 gv23 gv23b gv23c gv23d gv23e gv23f gv23g gv23h gv23i gv23j gv23k gv23l gv23m gv23n gv24 gv24b gv25 gv26 gv26b gv26c gv26d gv26e gv02b gv30 gv30b gv31 gv31b gv31c gv31d gv32 gv32b gv32c gv32d gv32e gv32f gv32g gv33 gv33b gv33c gv33d gv33e gv34 gv34b gv34c gv34d gv34e gv35 gv36 gv36b gv36c pc01 pc02 gunit"
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 n01 n02 n03 n04 n05 n06 n07 n08 n09 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n39b n40 n41 n42 n43 n44 n45 n46 n47 n48 c17 c18 c19 c20 c21 c22 c23 n49 n50 n51 n52 n53 n54 n55 n56 n57 n58 n58b n58c n59 n59b n60 n60b n61 n61b n62 n63 n63b n64 n64b n64c n65 n66 n67 n68 n68b n68c n69 n70 n70b n70c n70d n70e n71 n72 n73 n73b n73c n74 n75 n76 n76b n77 n77c n78 n78b n79 n79b n79c n79d n80 n80c c24 n81 n81b n81c n81d n82 s01 n83e n85 n85b n85c n85d n85e n85g n85h n85i n86 n86b n86c c25 n87p c26 c27 c28 n88 n88b n88c n88d n99d n99e c31 c32 c33 n99f n99g n99h n99i n99j u01 u01b u02 u03 u04 u05 u06 u07 v01 v02 c37 c38 c39 n99m n99n n99l v8a v8b v8c n101 n100 p00 pn01 pn02 pn03 pn04 pn05 pn06 pn07 pn08 pn09 pn10 pn12 pn14 pp01 pp03 gv01 gv02 gv03 gv04 gv05 gv05b gv06 gv07 gv08 gv09 gv10 gv11 gv11b gv12 gv13 gv13b gv13c gv13d gv14 gv14b gv15 gv15b gv16 gv17 gv17b gv19 gvurl gv20 gv20b gv20c gv20d gv20e gv20f gv20g gv20h gv20i gv21 gv21b gv22 gv23 gv23b gv23c gv23d gv23e gv23f gv23g gv23h gv23i gv23j gv23k gv23l gv23m gv23n gv24 gv24b gv25 gv26 gv26b gv26c gv26d gv26e gv02b gv30 gv30b gv31 gv31b gv31c gv31d gv32 gv32b gv32c gv32d gv32e gv32f gv32g gv33 gv33b gv33c gv33d gv33e gv34 gv34b gv34c gv34d gv34e gv35 gv36 gv36b gv36c r200 r201 r202 r203 r204 r205 r206 r207 r208 pc01 pc02 gunit"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=(); MO2=(); MN2=(); MO3=(); MN3=(); MK=()
@@ -1436,7 +1509,7 @@ if [ "$MODE" = --mutate ]; then
   mut n30 '{ [ ! -e "$W" ] && [ ! -L "$W" ] ||' '{ true ||'
   mut n30 '{ [ ! -e "$W" ] && [ ! -L "$W" ] || {' '{ [ ! -e "$W" ] && [ ! -L "$W" ] || git -C "$MAIN" worktree remove --force "$W" || {'   # 전 판처럼 지우고 가면 (남은 커밋을 잃는다)
   mut n44 ' && [ ! -L "$W" ] ||' ' ||'                                                                            # 끊어진 링크를 못 봄
-  mut n23 '{ git -C "$W" show "$BASE:$I/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" ||' '{ true ||'
+  mut n23 '{ [ "$N" = gbrlx010r2 ] || git -C "$W" show "$BASE:$I/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" ||' '{ true ||'
   mut n24 '{ ! git -C "$W" cat-file -e "$BASE:$DST" 2>/dev/null ||' '{ true ||'
   mut c01 '&& git -C "$W" read-tree "$BASE"' ''                                                                              # 색인이 비면 블록의 색인 검사가 잡는다
   GUARD=$(grep -F '&& { [ -z "$(git -C "$W" diff --cached --name-status HEAD' <<< "$BLOCK" | sed 's/ \\$//')
@@ -1776,6 +1849,19 @@ if [ "$MODE" = --mutate ]; then
   mut gv36 '[[ $J =~ ^[0-9]+$ ]] ||' 'printf '"'%s\n'"' "$J" | grep -qxE '"'[0-9]+'"' ||'   # 줄마다 봄 (한 줄만 맞으면 통과 · 전 판)
   pmut gv36b '[[ $J =~ ^[0-9]+$ ]] ||' 'printf '"'%s\n'"' "$J" | grep -qxE '"'[0-9]+'"' ||'
   pmut gv36c '[[ $D =~ ^[0-9a-f]{64}$ ]] ||' 'printf '"'%s\n'"' "$D" | grep -qxE '"'[0-9a-f]{64}'"' ||'
+  # 12-23 — gbrlx010r2: 새 입력 봉인 · 입력 줄 지문 · 이어받기 기록 · origin 봉인 대조를 건너뛰는 자리 (둘 다 010r2 에만)
+  mut r200 'EXP=$(sha256sum 2>/dev/null < "$R2D/SHA256SUMS") && EXP=${EXP%% *} || EXP=;;' 'EXP=;;'
+  mut r201 '{ [ "$N" != gbrlx010r2 ] || [ -n "$EXP" ] ||' '{ true ||'
+  mut r202 'EXP=$(sha256sum 2>/dev/null < "$R2D/SHA256SUMS")' 'EXP=$(sha256sum 2>/dev/null < "$HOME/work/ibb_jobs/${N}_$J/SHA256SUMS")'   # 봉인을 잡 폴더 자신에게 물으면 언제나 같다
+  mut r203 '{ grep -qxF "$R2I" "$S/SHA256SUMS" ||' '{ true ||'
+  mut r204 '{ [ -f "$R2S" ] && [ ! -L "$R2S" ] && grep -qxF "INPUT_SUMS_SHA256=$EXP" "$R2S" && [ ! -e "$G/STATE.txt" ] && cat "$R2S" > "$G/STATE.txt" ||' '{ [ ! -e "$R2S" ] || { [ -f "$R2S" ] && [ ! -L "$R2S" ] && grep -qxF "INPUT_SUMS_SHA256=$EXP" "$R2S" && [ ! -e "$G/STATE.txt" ] && cat "$R2S" > "$G/STATE.txt"; } ||'   # 이어받기 기록이 없으면 그냥 지나감
+  mut r205 ' && grep -qxF "INPUT_SUMS_SHA256=$EXP" "$R2S"' ''
+  mut r206 ' && [ ! -L "$R2S" ]' ''
+  mut r207 ' && [ ! -e "$G/STATE.txt" ]' ''
+  mut r200 ' && cat "$R2S" > "$G/STATE.txt" ||' ' ||'                                                                             # 이어받기 기록을 안 담음
+  mut r200 '{ [ "$N" = gbrlx010r2 ] || git -C "$W" show' '{ git -C "$W" show'                                                      # 저장소에 없는 봉인을 찾음
+  pmut r200 'if [ "$N" = gbrlx010r2 ]; then git' 'if false; then git'
+  pmut r208 '| grep -qxF "$R2I" ||' '| grep -q . ||'
   red=0; tot=0
   for i in "${!MT[@]}"; do
     tgt=${MT[$i]}; old=${MO[$i]}; new=${MN[$i]}

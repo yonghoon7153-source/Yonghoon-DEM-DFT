@@ -19480,6 +19480,68 @@
         "근거_발화": "사용자 2026-12-23 16:48 KST — 질문 ('우주 HTCS 1호를 계산 없이 닫고, ibb 카드 한 장으로 Xie의 111 · 010 판을 한 번씩 계산하는 것(통과선 0.05 J/m²를 결과 전에 고정)을 둘 다 권고대로 승인하시겠어요?') 을 통째로 인용하고 '근데 지금 dem에서 쓰고 있어서 dependency로 걸어둬봐' 라고 답했다",
         "decision_digest": "sha256:ad0d1fc3ef479e9dfa1696d947b6db34432719688b0dc1be6a392c5b438a4bb0"
       }
+    },
+    {
+      "id": "D-2026-12-23-dem-req03-stress-before-010r2",
+      "schema_version": 2,
+      "kind": "policy",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_stress_before_010r2",
+      "amends": [
+        "D-2026-12-23-dem-req03-gbrlx010-rerun-r1-amend3-second-continuation"
+      ],
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 111_0.45 · 010_0.25 · 110_0.47 (2 단계 입계 이완 끝 구조)"
+        ],
+        "tasks": [
+          "residual_stress_scf"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · tstress SCF 단일점 · RTX 3090 24 GB 세 장 (110 은 네 장)"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 2 단계 — 남은 응력 계산 (카드 R4) 셋을 110 바로 뒤에 돌리고 010r2 를 그 뒤로 옮긴다",
+      "statement": "① 대조 계산 gbxslab (D-2026-12-23-dem-req03-xie-slab-control) 이 두 면 다 통과한 뒤에만 이 제안을 실행한다. 하나라도 넘으면 실행하지 않는다 — 그때는 셋 다 멈추고 묻는다. ② 응력 계산 셋 (gbstr110 네 장 · gbstr111 · gbstr010 세 장씩 · 입계 이완 끝 구조에서 tstress SCF 한 번씩) 을 110 (잡 436457) 뒤에 건다. 우리 몫이 다섯 장이라 하나씩 돈다. ③ 010r2 (잡 436627) 의 앞 잡을 110 에서 '110 과 응력 셋' 으로 바꾼다. 010r2 의 입력 · 설정 · 규칙은 그대로고 시작만 서너 시간 (어림) 늦어진다. ④ 110 몫의 입력은 110 의 입계 이완이 끝나야 만들 수 있어서 잡이 시작할 때 스스로 만든다 (저장소에서 만드는 것과 같은 도구 · 같은 봉인). 입계 이완이 안 끝났으면 계산하지 않고 바로 끝난다. ⑤ 재는 식 · 문턱 · 실패 때 할 일은 이미 정한 것 그대로다 (카드 개정 3 · 5 · 6 의 R4: σ_zz² c / (2 B) ≤ 0.01 J/m² · 넘으면 그 입계만 c 두 점 · 메모리로 죽을 때만 N = 4 로 한 번 더 · 다른 실패는 멈추고 묻는다). ⑥ 시간 한도는 파티션 최대로 낸다.",
+      "rationale": "R4 가 없으면 세 입계 가운데 어느 것도 DEM 에 넘길 수 없다. 010r2 는 세 장으로 며칠 도는 잡이라 먼저 시작하면 응력 셋이 그 뒤로 밀리고, ibb 는 2027-01-02 무렵까지만 쓴다. 응력 셋은 한 번씩 도는 SCF 라 다 해도 서너 시간쯤이다 (어림: 111 · 010 은 약 한 시간씩 · 110 은 한 시간에서 한 시간 반). 156 원자 셀은 두 장이면 장마다 24 GB 가까이 차서 (실측 23.9 GB) 응력까지 재려면 세 장이 필요하고, 그래서 010r2 와 나란히는 못 돈다.",
+      "decision_state": "proposed",
+      "status": "proposed",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "응력 계산은 0 건이다. 대조 계산 gbxslab 의 결과도 아직 없다. 본 것: 111 의 2 단계 판독 (설정 점검에 걸림 · 값은 판독 폴더에만) · 010 · 111 입계 이완의 끝 구조",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "evidence": [
+        "tools/wad/submit_gbstress_ibb.sh",
+        "tools/wad/run_gb_stress_after_ibb.sbatch",
+        "db/inputs/dem_req03_gb_stress_2026_12_23/111_0.45/manifest.json",
+        "db/inputs/dem_req03_gb_stress_2026_12_23/010_0.25/manifest.json",
+        "kb/projects/dem_req03_stress_jobs_2026_12_23.md",
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-23",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-23",
+          "state": "proposed",
+          "by": "claude",
+          "note": "준비만 했다 — 대조 계산이 통과하면 그때 사용자에게 묻는다"
+        }
+      ],
+      "_note": "proposed — 사용자 비준 대기. 물을 때 = 대조 계산 gbxslab 을 판독한 뒤 · 110 이 끝나기 전. 제출 스크립트는 이 항목이 active 가 아니면 내지 않는다."
     }
   ]
 }

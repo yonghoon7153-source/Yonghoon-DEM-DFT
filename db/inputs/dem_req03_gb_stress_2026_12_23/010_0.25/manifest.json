@@ -1,0 +1,109 @@
+{
+ "tool": "tools/wad/gb_rigid_separation.py",
+ "mode": "stress",
+ "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+ "card_key": "⏩_개정_5_2026_12_09_결과_전 (2 단계 이완 길 · 권고대로)",
+ "theta_card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+ "theta_card_key": "⏩_개정_1_2026_12_09_결과_전 (빈칸 8 · DFT 쪽 게이트 R0–R4 · 권고대로)",
+ "decisions": [
+  "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+  "D-2026-12-09-dem-req03-gb-sep-amend5-relax-path",
+  "D-2026-12-09-dem-req03-gb-theta-uma-amend1"
+ ],
+ "name": "010_0.25",
+ "nat": 156,
+ "area_A2": 71.838991,
+ "c0_A": 44.31703,
+ "composition": {
+  "Cl": 12,
+  "Li": 72,
+  "P": 12,
+  "S": 60
+ },
+ "k": [
+  2,
+  3,
+  1
+ ],
+ "source_path": "db/inputs/dem_req03_gb_sep_2026_12_07/source/010_0.25.json",
+ "source_sha256": "0b89dcf422fd273eb44330208a372baded24279d7f2886bff1bc61537782068c",
+ "boundary": "화학량론 쌍정 입계 (Xie 2024 공개 저장소 구조 · 이름 = 논문 셀 지수)",
+ "gb_type": "⟨110⟩ 법선 반전 입계 (Σ1)",
+ "reduction": null,
+ "settings": {
+  "functional": "PBE (vdW 없음 · Xie 2024 와 같다)",
+  "ecutwfc_Ry": 52,
+  "ecutrho_Ry": 520,
+  "occupations": "smearing gaussian 0.01 Ry",
+  "conv_thr_Ry": 1e-08,
+  "mixing": "local-TF · beta 0.2 · ndim 8",
+  "electron_maxstep": 300,
+  "k_rule": "n_i = ceil(20.0 Å / |a_i|) (주) · ceil(30.0 Å / |a_i|) (탐침) · c 방향 1",
+  "pseudo": "GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P)",
+  "relax": "relax · BFGS · forc_conv_thr 1.0d-3 Ry/Bohr · etot_conv_thr 1.0d-5 Ry · nstep 200 · 셀 고정 (이온만) · tprnfor · tstress 없음 (개정 5 — R4 는 이완 뒤 stress SCF 한 번)",
+  "dipfield": "열린 상태만 · tefield · dipfield · edir 3 · eamp 0 · 진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)",
+  "rigid": "강체 점 (δ 8 · δ 10 · scf) 은 dipfield 없이 (개정 5 ② · 1 단계 17 점과 같은 꼴)",
+  "nstep": 200,
+  "stress": "SCF 한 번 · tstress · 입계 이완 끝 구조 (verified-carry) · 나머지 줄은 입계 이완 입력 그대로"
+ },
+ "gates": {
+  "R0_mem_per_card_GB": 23.0,
+  "R2_force_eVA": 0.026,
+  "R3_tol_J_m2": 0.01,
+  "R4_B_GPa": 21.7,
+  "R4_tol_J_m2": 0.01,
+  "R5_flag_J_m2": 0.005,
+  "setting_tol_J_m2": 0.1,
+  "control_tol_meV": 2.0,
+  "G1_force_flag_eVA": 0.1,
+  "G1_force_stop_eVA": 0.3,
+  "G2_plateau_abs_J_m2": 0.005,
+  "G2_plateau_rel": 0.02,
+  "R1_rerun_beta": 0.1,
+  "R1_rerun_max": 1,
+  "R4_dc_frac": 0.01,
+  "R4_retry_ngpu": 4
+ },
+ "source": {
+  "dir": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+  "manifest_sha256": "31dc736362ce604977917ff70bd00d8bce3653815f4e88f7fe35f65361400ae0",
+  "gb_tag": "01_gb_relax",
+  "gb_in": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/01_gb_relax.in",
+  "gb_in_sha256": "c556bae224c797bf06c0db0999005ebc44523c67cc70934dc6eea9bd07beb395",
+  "gb_out": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/01_gb_relax.out",
+  "gb_out_sha256": "9994b1de2a00bf7051f0583810ddc3a3de49d2d726a222309393d8d8ba33a3fb",
+  "gb_E_final_Ry": -3068.94082256,
+  "carry": {
+   "carried_block": null,
+   "n_blocks": 149,
+   "skipped_incomplete_after": 0,
+   "source": "Begin final coordinates",
+   "checks": "Program PWSCF 하나 · 원자 수 · 원소 차례 · 셀 (출력 머리 · 2e-3 Å · CELL_PARAMETERS 없음) · 단위 angstrom · 좌표 유한 · 끝까지 쓰임 · 끝구간 전체 소비 및 마지막 평가 구조 동등성"
+  }
+ },
+ "states": [
+  {
+   "tag": "01_stress_scf",
+   "state": "stress",
+   "delta_A": 0.0,
+   "calc": "scf",
+   "dipfield": false,
+   "tstress": true,
+   "run": "here"
+  }
+ ],
+ "r4": {
+  "B_GPa": 21.7,
+  "tol_J_m2": 0.01,
+  "rule": "σ_zz² c / (2 B) ≤ 0.01 J/m² 면 그대로 · 넘으면 그 입계만 c × (1 ± 0.01) 두 점 (prepare --cscan · 2 차 맞춤) · stress SCF 가 메모리로 죽으면 N = 4 로 한 번 (다시 내는 것은 사람이)"
+ },
+ "r0": {
+  "file": "R0.txt",
+  "provenance": "parent_estimate",
+  "parent": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+  "after_stress_oom": false,
+  "require_direct_probe_ngpu": null,
+  "note": "부모 폴더 R0.txt 복사 (parent_estimate — 직접 탐침 아님 · stress OOM 뒤에는 N = 4 직접 탐침 후 재봉인 필수)"
+ },
+ "chain": "01_stress_scf 하나 (scf · tstress)"
+}

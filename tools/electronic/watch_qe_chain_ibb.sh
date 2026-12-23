@@ -1119,6 +1119,11 @@ ATOMIC_POSITIONS (angstrom)
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W30 "걸림: 01_gb_relax"
   printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     Total force =     0.000100\n     BFGS Geometry Optimization\n     Energy error            =      1.0E-08 Ry\n     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W31 "걸림: 01_gb_relax"
+  # W31b · W31c (음성): W31 과 같은 출력에서 'bfgs converged' 줄만 빠짐 (.EXIT 로 세운 이완도 JOB DONE 을 찍는다) · 미수렴 문구만 더해짐 → 걸림
+  cp "$T/M19/01_gb_relax.out" "$T/w31.out"; sed '/bfgs converged/d' "$T/w31.out" > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W31b "걸림: 01_gb_relax"
+  { echo "     convergence NOT achieved after 300 iterations: stopping"; cat "$T/w31.out"; } > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W31c "걸림: 01_gb_relax"
   # W32–W38 (GA P1-1 · P0-1 · P1-2): 중간좌표/카운터 누락 · 단일 헤더 중복 원자힘행/이중 합계/무공백 · 명명 성분 기여 양성 · 최종좌표 뒤 수렴문
   printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     number of scf cycles    =   1\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W32 "걸림: 01_gb_relax"
