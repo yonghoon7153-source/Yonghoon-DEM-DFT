@@ -131,7 +131,7 @@ def _polygon(near, skip, Ri: float, base, u, v, first) -> List[Tuple[float, floa
     for h, _d, _j, r, S in near:
         if r is skip:
             continue
-        if h > 0.0 and h * h >= off + far + 2.0 * math.sqrt(off * far):          # 이 뒤의 면은 다각형의 어느 점에도 닿지 못한다
+        if h > 0.0 and h * h >= off + far:                     # 이 뒤의 면은 다각형의 어느 점에도 닿지 못한다 (base 는 면에 수직이라 가장 먼 점까지 = √(off + far))
             break
         a, b = 2.0 * (r[0] * u[0] + r[1] * u[1] + r[2] * u[2]), 2.0 * (r[0] * v[0] + r[1] * v[1] + r[2] * v[2])
         c = r[0] * r[0] + r[1] * r[1] + r[2] * r[2] - S * S + Ri * Ri - 2.0 * (r[0] * base[0] + r[1] * base[1] + r[2] * base[2])

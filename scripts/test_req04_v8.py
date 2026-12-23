@@ -199,6 +199,16 @@ class Shares(unittest.TestCase):
         side = next(r for (i, j), r in got.items() if i % 2 == 1 and j % 2 == 1)                      # 아래 줄의 옆 이웃: 1.1 떨어져 있다
         self.assertAlmostEqual(side["gap_um"], 1.1 - 0.9, places=12)
 
+    def test_the_part_that_sticks_out_does_not_count(self):
+        """면 (0.7 × 0.7) 보다 작지만 네 변을 넘는 원: 몫 = (원 − 활꼴 넷) ÷ 면 — '원 넓이 ÷ 면, 1 에서 자름' 과 다르다."""
+        s, L = columns(0.45, 0.55, 0.6, 1.4, a=0.7, n=5)
+        r, d = 0.37, 0.35
+        cap = r * r * math.acos(d / r) - d * math.sqrt(r * r - d * d)
+        rows, _ = T.face_rows(F.tessellate(s, L, 2.2), s, [(1, 2, 0.8, 1.0, math.pi * r * r)])
+        got = next(x["share"] for x in rows if (x["i"], x["j"]) == (1, 2))
+        self.assertAlmostEqual(got, (math.pi * r * r - 4 * cap) / 0.49, places=11)
+        self.assertGreater(math.pi * r * r / 0.49 - got, 0.02)
+
     def test_two_flags_for_the_disc_law(self):
         """작은 면은 a/R 가 0.8 밑이어도 거의 다 덮인다 — 그것도 원판 식의 범위 밖이라 표지가 따로 있어야 한다."""
         s, L = columns(0.45, 0.55, 0.6, 1.4, a=0.7, n=5)
@@ -258,6 +268,16 @@ class Table(unittest.TestCase):
                 self.assertEqual(line[f"share_aw_p{k}"], q[k].value)
             c = wb.count_quantiles([r["share"] for r in mine])
             self.assertEqual(line["share_p50"], c[50].value)
+            hard = [T.energy_and_strength(r, 0.28)[1] for r in mine]
+            self.assertEqual((line["strength_aw_p50_MPa"], line["strength_p90_MPa"]), (wb.area_quantiles(hard, [r["area"] for r in mine])[50].value, wb.count_quantiles(hard)[90].value))
+
+    def test_a_face_belongs_to_the_plates_from_either_side(self):
+        """둘 가운데 어느 쪽이든 판에 닿은 칸이면 그 면은 '판 쪽' 이다."""
+        near = {i for i, x in self.c.plate.items() if any(x)}
+        first, second = (sum(1 for r in self.rows if (r["i"] in near, r["j"] in near) == k) for k in ((True, False), (False, True)))
+        self.assertGreater(min(first, second), 20)
+        for r in self.rows:
+            self.assertEqual(r["population"], "boundary" if r["i"] in near or r["j"] in near else "inner")
 
     def test_rows_add_up(self):
         t = [x for x in T.table(self.rows, (0.11, 0.56)) if x["orient"] == "all"]

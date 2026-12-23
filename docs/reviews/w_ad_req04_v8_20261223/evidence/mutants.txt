@@ -1,0 +1,27 @@
+# mutants.py 의 화면 그대로 — 앞 칸 caught = 시험이 알아챔
+caught  face in the middle instead of the radical plane
+caught  neighbours cut without their radii
+caught  plates do not cut the faces
+caught  search distance never enlarged
+caught  volume of the other side
+caught  stops looking too early
+caught  sign of the closing sum
+caught  circle cut by one edge ignored
+caught  raw circle over face
+caught  raw circle, capped at 1
+caught  zero force counted as contact
+caught  plate cells recognised on one side only
+caught  larger instead of smaller sphere
+caught  strength without the share
+caught  open area counted by number
+caught  area weighting lost
+caught  one speed for all
+caught  first stop not written
+caught  stops out of order accepted
+caught  sealed seeds accepted
+caught  registered size and pressure accepted
+caught  residual force ignored
+caught  stress read after the event
+caught  gauge length
+unchanged copy: OK
+24 of 24 caught; missed: []
