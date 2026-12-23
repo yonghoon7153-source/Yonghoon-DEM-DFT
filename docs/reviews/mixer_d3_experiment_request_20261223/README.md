@@ -1,5 +1,6 @@
 # 믹서 D3 실험 요청문 (2 단계 · `SELF-254`) — 초안과 근거 (2026-12-23)
 
+> **⏸ 보류 (12-23)** — 지금 실험할 사람이 없다 (1저자).  보내지 않는다.  다시 여는 조건 = 잴 사람이나 장비가 생길 때.
 > **지위** — **초안 2판** (두 창 판정 = 둘 다 HOLD → 고침 · 대조표 `docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md`) · 보내지 않음 · 보내는 사람 = 1저자.  보내기 전에 두 반박 창 (Codex · agy) 이 같은 요청서로 본다 (등록 v3 §8-1 Q7 · `docs/reviews/rebuttal_mixer_d3_exp_request_20261223.md`).
 > **옛 판** — 11-04 뼈대 `docs/reviews/mixer_precal_experiment_request_outline_20261104.md` · 합본 초안 `docs/reviews/mixer_precal_experiment_request_combined_draft_20261104.md` 를 지도 결과 뒤 다시 쓴 것이다.  합본 초안의 언로딩 원측정 (Ⓐ) 은 12-09 부터 보류라 넣지 않았다.
 
