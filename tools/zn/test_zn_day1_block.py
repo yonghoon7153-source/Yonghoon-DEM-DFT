@@ -108,7 +108,7 @@ class Home:
         self.exe("bin/curl", f"#!/bin/sh\necho curl >> {self.root}/curl.log; while [ $# -gt 0 ]; do [ \"$1\" = -o ] && o=$2; shift; done; [ -e {self.root}/mm ] || exit 22; cp {self.root}/mm $o\n")
         self.env["PATH"] = os.path.join(self.root, "bin") + os.pathsep + self.env["PATH"]
         fs = [x.strip().replace(URL, "file://" + self.origin).replace("<kgy 주소>", "kgy@test") for x in fences()]
-        self.block, self.watch = fs
+        self.block, self.watch, self.collect = fs
 
     def put(self, rel, text):
         p = os.path.join(self.src, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -175,6 +175,25 @@ class Home:
         subprocess.run(["tmux", "kill-server"], env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def collected(H):
+    """hit2 만 — 끝난 뒤 '결과 올리기' 한 줄: 가지에 새 폴더 하나 · 그 사본을 우리 도구가 똑같이 읽는다."""
+    before = sh(["git", "rev-parse", BR], H.origin, H.env).strip(); o = H.paste(H.collect)
+    chk("✅ 올렸다" in o and "⛔" not in o and o.count("판정: 통과") == 2 and "── 1 단계 판정" in o and "· 가린 곳" in o, "올리기: 한 줄로 끝까지 · 판정이 화면에 나온다")
+    C = os.path.join(H.root, "check"); sh(["git", "clone", "-q", H.origin, C], env=H.env); D = os.path.join(C, "db/raw/zn_binder_cluster_2026_12_23"); runs = os.listdir(D)
+    chk(len(runs) == 1 and sh(["git", "diff", "--name-status", before, "HEAD"], C, H.env).count("\n") == sum(len(f) for _, _, f in os.walk(D)) and sh(["git", "rev-parse", "HEAD~1"], C, H.env).strip() == before, "올리기: 가지 끝 판 위에 새 폴더 하나만")
+    up = os.path.join(D, runs[0]); texts = [open(os.path.join(b, f), encoding="utf-8").read() for b, _, fs in os.walk(up) for f in fs]
+    chk(not any(H.root in x for x in texts) and any("~/apps/orca-6.1.1/orca" in x for x in texts), "올리기: 홈 폴더 이름이 어디에도 없다")
+    same = []
+    for s in ("0", "1"):
+        p = subprocess.run([sys.executable, os.path.join(C, "tools/zn/zn_orca.py"), "judge", os.path.join(C, SETDIR), "--work", up, "--step", s], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=H.env)
+        same.append(p.returncode == 0 and open(os.path.join(H.R, f"VERDICT_{s}.txt"), encoding="utf-8").read().strip().split("\n")[0] in p.stdout)
+    chk(all(same), f"올리기: 저장소 사본을 다시 판정해도 같은 판정이다 {same}")
+    o = H.paste(H.collect); chk("이미 올라가 있다" in o and "⛔" not in o, "올리기: 다시 붙이면 아무것도 안 올린다")
+    p = os.path.join(H.src, "tools/zn/zn_collect.py"); t = open(p, encoding="utf-8").read()
+    sh(["git", "pull", "-q", "--rebase", H.origin, BR], H.src, H.env); H.put("tools/zn/zn_collect.py", t + "# changed\n"); H.push("touch collect"); o = H.paste(H.collect)
+    chk("FAILED" in o and "== ①" not in o and "화면을 그대로" in o, "⛔음성: 올리기 도구가 줄의 지문과 다르면 부르지 않는다"); H.put("tools/zn/zn_collect.py", t); H.push("back")
+
+
 def t_normal(H):
     H.tm("new-session", "-d", "-s", "zn_day1x", "sleep 900")            # 이름이 비슷한 남의 세션
     o = H.paste()
@@ -186,6 +205,8 @@ def t_normal(H):
     chk(sh(["git", "diff", "--cached", "--name-only"], H.W, H.env).strip() == "", "보통: 색인이 HEAD 와 같다 (나중에 여기서 커밋해도 다른 파일이 지워지지 않는다)")
     s = H.screen()
     chk("[끝] 1 단계 9/9" in s and "판정: 통과" in s and "tmux     zn_day1 없음" in s, "보통: watch 줄이 끝난 화면을 보여 준다")
+    if HIT2:
+        collected(H)
     n = len(H.calls()); H.put("kb/note.md", "v2\n"); H.push("other work"); o = H.paste()
     chk("다 끝나 있다" in o and len(H.calls()) == n and "⛔" not in o and "other work" in o, "다시 붙임: 가지가 앞으로 가도 받아지고 · 끝난 잡은 다시 안 돈다")
 
@@ -196,6 +217,8 @@ def t_second(H):
     chk("== 끝 — 돌고 있다" in o and H.alive(), "도는 중: 블록이 프로브까지 지켜보고 빠져나온다")
     s = H.screen(); pid = json.load(open(os.path.join(H.R, "RUNNER.json")))["pid"]
     chk("러너     도는 중" in s and "[진행]" in s and "zn_day1 살아 있음" in s and "CPU      ORCA" in s, "도는 중: watch 화면")
+    if HIT2:
+        o = H.paste(H.collect); chk("아직 돌고 있다" in o and "== ②" not in o and "✅" not in o and H.alive(), "⛔음성: 도는 중에 결과 올리기를 붙이면 아무것도 안 올리고 계산은 그대로 돈다")
     head = sh(["git", "rev-parse", "HEAD"], H.W, H.env); H.put("kb/note.md", "v3\n"); H.push("moved"); o = H.paste()
     chk("이미 있다" in o and "== ②" not in o and sh(["git", "rev-parse", "HEAD"], H.W, H.env) == head and json.load(open(os.path.join(H.R, "RUNNER.json")))["pid"] == pid, "⛔음성: 도는 중에 또 붙이면 아무것도 안 바꾸고 물러난다")
     # 일부러 세우기 → 다시 붙이기
@@ -399,7 +422,8 @@ def main():
     fs = fences()
     if HIT2:
         st = open(os.path.join(HERE, "start_zn_hit2.sh"), encoding="utf-8").read(); fp = hashlib.sha256(st.encode()).hexdigest()
-        chk(len(fs) == 2 and fp in fs[0] and all(x.strip().count("\n") == 0 for x in fs), f"문서: 붙이는 것 둘이 다 한 줄 · 시작 스크립트의 지문 = 줄 ({fp[:16]})")
+        cfp = hashlib.sha256(open(os.path.join(HERE, "zn_collect.py"), "rb").read()).hexdigest()
+        chk(len(fs) == 3 and fp in fs[0] and cfp in fs[2] and all(x.strip().count("\n") == 0 for x in fs), f"문서: 붙이는 것 셋이 다 한 줄 · 올리기 도구의 지문 = 줄 ({cfp[:16]}) · 시작 스크립트의 지문 = 줄 ({fp[:16]})")
         chk(all(subprocess.run(["bash", "-n", "-c", x]).returncode == 0 and "git push" not in x and "pkill" not in x for x in (*fs, st)) and not re.search(r"\d+\.\d+\.\d+\.\d+", open(DOC, encoding="utf-8").read() + st), "블록: 문법 · push · pkill 없음 · 주소 없음")
     else:
         fp = hashlib.sha256(fs[0].encode()).hexdigest()[:16]

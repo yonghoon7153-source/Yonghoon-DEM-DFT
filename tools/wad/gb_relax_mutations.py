@@ -75,7 +75,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 FILES = {"py": "tools/wad/gb_rigid_separation.py", "runner": "tools/wad/run_gb_relax_ibb.sbatch",
          "watch": "tools/electronic/watch_qe_chain_ibb.sh"}
-COPY = (*FILES.values(), "tools/wad/test_run_gb_relax_ibb.sh", "tools/lib/qe_gpu_runtime.sh")
+COPY = (*FILES.values(), "tools/wad/test_run_gb_relax_ibb.sh", "tools/lib/qe_gpu_runtime.sh",
+        "tools/wad/test_gb_second_rerun_read.py", "tools/wad/gb_relax_rerun2.py", "tools/wad/gb_relax_parent_proofs.py")   # 두 번째 다시 돌리기 판독 (개정 7)
 GOLD = "db/inputs/dem_req03_gb_relax_2026_12_08"
 TIMEOUT = 600
 # 이완 길 (개정 3) 에서 새로 쓰거나 바꾼 함수 — 자동 변이는 이 안에서만 (1 단계 강체 길 · 시험 함수는 빼고)
@@ -98,7 +99,9 @@ NEW_FUNCS = ("load_structure", "_frac_inplane", "_min_image", "reduce_by_transla
              # GL R7 · R8 (2026-12-16) — PP 줄 꼴 · 출처 · 구 러너 회수 폴더 손 영수증
              "_pp_path_label", "_pp_source_reasons", "_legacy_parent_carried",
              # GM (2026-12-17) — PP 파일 이름 = 입력 원소 · PP 목록 · 손 증명 길 앞 실행기 기록 · 장부 경로 시험 스위치
-             "_input_species", "_pp_list_names", "_runner_records")
+             "_input_species", "_pp_list_names", "_runner_records",
+             # 카드 개정 7 (2026-12-23) — 정상으로 끝난 잡의 실측 메모리는 기록만 · 두 번째 다시 돌리기 (010r2) 의 출처
+             "_ended_normally", "_second_rerun")
 FILL_MARK = "r0-fill:"   # gb_rigid_separation.R0_FILL_MARK — r0-fill 이 채운 NGPU 줄 (봉인 재현 대조가 그 줄만 건너뛴다)
 SKIP_CALLS = {"print", "ValueError", "RuntimeError", "SystemExit", "KeyError", "TypeError"}
 PY_PATS = ("selftest", "selftest_relax", "selftest_relax5")   # gb_rigid_separation.py --selftest 의 'N/M' 줄 셋
@@ -226,7 +229,7 @@ M_PY = [
     ("FI P0-1 작업실패: done.txt RC≠0 무시", "    if drc != 0:", "    if False:"),
     ("FI P0-1 영수증: OUT_SHA256 불일치 무시", '        if not os.path.exists(op) or rcp.get("OUT_SHA256") != _sha_file(op):', "        if False:"),
     ("FI P0-1 영수증: 구 러너(영수증 전무) 를 통과로 승격", '        out["pass"] = None\n        out["mode"] = "missing_receipt_legacy"', '        out["pass"] = True\n        out["mode"] = "missing_receipt_legacy"'),
-    ("FI P0-1 DEM: read_relax runner_status 검증 끄기", '    gates["runner_status"] = _check_runner_status(dirpath, here_tags, legacy_proof=legacy_proof, carried_checks=carried_checks, man=man)', '    gates["runner_status"] = {"pass": True}'),
+    ("FI P0-1 DEM: read_relax runner_status 검증 끄기", '    gates["runner_status"] = _check_runner_status(dirpath, here_tags, legacy_proof=legacy_proof, carried_checks=carried_checks,\n                                                  man=(sec and sec["man1"]) or man)', '    gates["runner_status"] = {"pass": True}'),
     ("FI P0-2 응력: NaN/비유한 검사 끄기", "                if math.isfinite(p_val) and all(math.isfinite(x) for row in mat for x in row):", "                if True:"),
     ("FI P0-2 응력: 다른 격자(cell_ok) 거부 끄기", '    if not cell_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,'),
     ("FI P0-2 응력: 다른 초기 좌표(sites_ok) 거부 끄기", '    if not sites_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,'),
@@ -270,7 +273,7 @@ M_PY = [
     ("FO P1-4 강체 d08/d10: 출력 신원/셀/좌표(geom_ok) 검사 끄기", '            if ok1 and geom_ok and "E_last_Ry" in r and t not in bad_ref:', '            if ok1 and "E_last_Ry" in r and t not in bad_ref:'),
     ("FO P2 공용장부: 필수 키(reruns/stress) 누락 검사 끄기", '    if (not isinstance(d, dict) or "reruns" not in d or "stress" not in d\n            or not isinstance(d["reruns"], dict) or not isinstance(d["stress"], dict)):', '    if (not isinstance(d, dict) or not isinstance(d.get("reruns", {}), dict) or not isinstance(d.get("stress", {}), dict)):'),
     ("FO P2 응력: 단위열/대각합(stress_inconsistent) 검사 끄기", '                    if unit_ok and trace_ok:', '                    if True:'),
-    ("FO P2 R0: 단일 행/봉인 R0.txt 일치(sealed_ok) 검사 끄기", '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over\n                 and res_ok and lim_ok and sealed_ok)', '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over)'),
+    ("FO P2 R0: 단일 행/봉인 R0.txt 일치(sealed_ok) 검사 끄기", '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over_stops\n                 and res_ok and lim_ok and sealed_ok)', '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over_stops)'),
     ("FO P2 chain.log: 단계 순서 역전/중첩 검사 끄기", '        if st_idx <= prev_en:', '        if False:'),
     # ── FR R5 P0 · P1 · P2 손 변이 ──
     ("FR P0 parse_relax_out: 마지막 이온 단계 SCF 수렴 결속 끄기 (전체 마지막 수렴으로 후퇴)", '    r["last_scf_converged"] = bool(step_convs and step_convs[-1] and not new_step_after_e)', '    r["last_scf_converged"] = bool(cv) and cv[-1] == "has been achieved"'),
@@ -288,8 +291,8 @@ M_PY = [
     # ── FU R6 회귀 변이 ──
     ("FU P0 parse_relax_out: 첫 SCF 힘(blk_first) 첫 주기 결속 끄기 (전체 첫 힘으로 폴백)", '    blk_first = fb0[0] if (len(fb0) == 1 and not fb0_anomalous) else None\n', '    blk_first = fb[0] if fb else None\n'),
     ("FU P0 r1_check: BFGS SCF cycles 대응(scf_cycles_ok) 검사 끄기", '            and (r.get("scf_cycles_ok") is False or post_final_bad)', '            and False'),
-    ("FU P1-1 read_relax: 좌표 승계 자식 first_scf_from 누락(missing_source) 거부 끄기", '        if needs_fs and not fs:', '        if False:'),
-    ("FU P1-1 read_relax: 재시도 폴더 rerun_provenance(rerun_of 누락) 검사 끄기", '    if isinstance(rr_meta, dict) and rr_meta.get("count", 0) >= 1:', '    if False:'),
+    ("FU P1-1 read_relax: 좌표 승계 자식 first_scf_from 누락(missing_source) 거부 끄기", '        elif needs_fs and not fs:', '        elif False:'),
+    ("FU P1-1 read_relax: 재시도 폴더 rerun_provenance(rerun_of 누락) 검사 끄기", '    elif isinstance(rr_meta, dict) and rr_meta.get("count", 0) >= 1:', '    elif False:'),
     ("FU P1-1 read_relax: first_scf_from 부모 첫 SCF 완전성 검사 끄기", '                elif not (rf_cand.get("first_scf_converged") and "E_first_Ry" in rf_cand and rf_cand.get("first_scf_force_ok")):', '                elif False:'),
     ("FU P1-2 prepare_rerun: 실패 단계 .postcheck 사후검사 필수화 끄기", '            ok_pc, why_pc = _verify_step_postcheck(finished, tag, f0["in"], f0["out"], done_rc=parent_drc)', '            ok_pc, why_pc = True, None'),
     ("FU P1-2 _load_finished: pseudo_local 권한/해시 검사 끄기", '    ok_pl, why_pl = _check_pseudo_local_dir(d)', '    ok_pl, why_pl = True, None'),
@@ -614,6 +617,23 @@ M_PY = [
     ("GM P2-g _stage2_ledger_path: 시험 스위치 값 아무거나 받음 ('0' 도)",
      '        if os.environ.get(LEDGER_TEST_SWITCH) != "1":',
      '        if not os.environ.get(LEDGER_TEST_SWITCH):'),
+    # ── 카드 개정 7 (2026-12-23) — 정상 종료의 실측 메모리는 기록만 · 두 번째 다시 돌리기 (010r2) 판독 ──
+    ("개정 7 R0: 옛 규칙 (정상으로 끝나도 실측이 걸림)", "    over_stops = over and not ended", "    over_stops = over"),
+    ("개정 7 R0: 실측이 늘 기록만", "    over_stops = over and not ended", "    over_stops = False"),
+    ("개정 7 R0: 결정 번호 빼기", 'if over_stops else f"정상으로 끝난 잡이라 기록만 (판정에 안 쓴다 · {R0_PEAK_DECISION})"', 'if over_stops else "정상으로 끝난 잡이라 기록만"'),
+    ("개정 7 두 번째: r1 에서 걸려도 되는 게이트 넓히기", 'SECOND_R1_STOPS = {"runner_status", ', 'SECOND_R1_STOPS = {"output_geom_gb", "runner_status", '),
+    ("개정 7 두 번째: r1 의 전제 게이트 하나 빼기", 'SECOND_R1_PASS = ("inputs_sha256", "carried_sha256", ', 'SECOND_R1_PASS = ("inputs_sha256", '),
+    ("개정 7 두 번째: r1 첫 SCF 출처를 전제에서 빼기", 'for k in SECOND_R1_PASS + (f"first_scf_from_{O}",)', "for k in SECOND_R1_PASS"),
+    ("개정 7 두 번째: PP 목록이 같은지 안 봄", '                                             expected_pp_sha=_sha_file(os.path.join(dirpath, "PSEUDO_SHA256")))', "                                             expected_pp_sha=None)"),
+    ("개정 7 두 번째: r1 끝 코드 안 봄", 'os.path.join(d1, O + ".out"), done_rc=4,', 'os.path.join(d1, O + ".out"), done_rc=None,'),
+    ("개정 7 두 번째: ibb 원본 지문 대신 가린 회수본 지문", '        src["out_sha"] = re.search(', '        src["out_sha_"] = re.search('),
+    ("개정 7 두 번째: STATE.txt 대조 빼기", '        texts["STATE.txt"] = r2.state_txt(', '        _ = r2.state_txt('),
+    ("개정 7 두 번째: 줄 끝 (CRLF) 을 안 가림", 'encoding="utf-8", newline="").read()   # noqa: E731\n    try:\n        led', 'encoding="utf-8").read()   # noqa: E731\n    try:\n        led'),
+    ("개정 7 두 번째: 구조를 읽은 자리만 보고 전하밀도는 안 봄", '("The initial density is read from file :", sv + "charge-density")):', "):"),
+    ("개정 7 판독: 옮겨 온 입계 이완을 r1 이 아니라 r2 의 부모로 봄", 'man=(sec and sec["man1"]) or man)', "man=man)"),
+    ("개정 7 판독: r1 의 첫 SCF 를 안 이음", '                first[t] = dict(sec["first"])', "                pass"),
+    ("개정 7 판독: 출처가 틀려도 첫 SCF 게이트를 통과로", 'gates[f"first_scf_from_{t}"] = {"pass": sec["pass"], "tag"', 'gates[f"first_scf_from_{t}"] = {"pass": True, "tag"'),
+    ("개정 7 판독: count 3 이상만 새 길로", 'rr_meta.get("count", 0) >= 2 else None', 'rr_meta.get("count", 0) >= 3 else None'),
 ]
 
 M_RUNNER = [
@@ -1133,7 +1153,8 @@ def tests_for(target: str, py2=None) -> list:
     gold = ("봉인 재현", lambda t: t_golden(t))
     rt = ("실행기 시험", lambda t: run_cmd(["bash", str(t / "tools/wad/test_run_gb_relax_ibb.sh")], t, ("시험",), tree_env(t)))
     wt = ("감시 selftest", lambda t: run_cmd(["bash", str(t / FILES["watch"]), "--selftest"], t, ("selftest",), tree_env(t)))
-    seq = {"py": [pyt, gold, rt], "runner": [rt], "watch": [wt, rt]}[target]
+    sec = ("두 번째 잇기 판독", lambda t: run_cmd([sys.executable, str(t / "tools/wad/test_gb_second_rerun_read.py"), "-x"], t, ("두 번째",), tree_env(t)))
+    seq = {"py": [pyt, gold, sec, rt], "runner": [rt], "watch": [wt, rt]}[target]
     if target == "py" and py2:
         seq.append(("파이썬 selftest (--py2 · D3)", lambda t: run_cmd([py2, str(t / FILES["py"]), "--selftest"], t, PY_PATS, tree_env(t))))
     return seq

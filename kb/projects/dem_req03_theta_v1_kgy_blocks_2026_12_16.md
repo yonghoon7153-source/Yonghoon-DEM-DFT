@@ -3,7 +3,7 @@ title: "DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) �
 date: 2026-12-16
 updated: 2026-12-23
 tags: [dem, w_ad, grain-boundary, theta, uma, kgy, block]
-status: ⏳ GV 회신 고침 판 (12-23 · Codex 12-22 '전송 안 됨' 의 P0-1 · P1-1 · P1-2 · P1-3 · P2 · P3 와 agy ⚑보조 12-23 의 P2-1 · P2-2 · P2-3 · P2-5 · P2-6 · P3-7 을 고침 · 가짜 HOME 시험 끝 · 붙일 줄은 본 세션이 낸다) — 회수 · push · 판정 블록 다 GV 회신 고침 판 (회수 검사 계약 · 사용자 12-22 — 글자 그대로 검사 + 정한 글자 · 이름 + 사람이 기록을 읽고 확인 여덟 글자 · 서식 풀이와 서식 목록은 뺌 · 가지 claude/friendly-meitner-lldvar) · 제출 블록 (§2) 은 얼림 · 핀 · 실행기 · CODE_SHA 그대로 · 지문 · 시험 §7 · V1 런 gbthv1_20261221_063048 (RC 0 · 15/15 · 봉인 · 값 안 봄) 은 §2 c382d2de11c1db4e 로 돌았다 · 앞 판 (GL – GU-C) 이력은 git 커밋 39c993af3 의 이 문서
+status: ✅ 끝난 문서 — V1 은 12-23 에 회수 · 판정이 끝났고 (통과) 블록과 핀은 그때 코드로 얼려 둔다. 앞 상태 = GV 회신 고침 판 (12-23 · Codex 12-22 '전송 안 됨' 의 P0-1 · P1-1 · P1-2 · P1-3 · P2 · P3 와 agy ⚑보조 12-23 의 P2-1 · P2-2 · P2-3 · P2-5 · P2-6 · P3-7 을 고침 · 가짜 HOME 시험 끝 · 붙일 줄은 본 세션이 낸다) — 회수 · push · 판정 블록 다 GV 회신 고침 판 (회수 검사 계약 · 사용자 12-22 — 글자 그대로 검사 + 정한 글자 · 이름 + 사람이 기록을 읽고 확인 여덟 글자 · 서식 풀이와 서식 목록은 뺌 · 가지 claude/friendly-meitner-lldvar) · 제출 블록 (§2) 은 얼림 · 핀 · 실행기 · CODE_SHA 그대로 · 지문 · 시험 §7 · V1 런 gbthv1_20261221_063048 (RC 0 · 15/15 · 봉인 · 값 안 봄) 은 §2 c382d2de11c1db4e 로 돌았다 · 앞 판 (GL – GU-C) 이력은 git 커밋 39c993af3 의 이 문서
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -1052,6 +1052,9 @@ if bad:
 ```
 
 ## 6. 핀 — 생성기 한 곳에서
+
+⛔ **V1 이 끝난 뒤로는 핀을 다시 내지 않아요 (12-23).** 핀은 V1 을 돌리고 회수 · 판정한 코드 그대로예요. 그 뒤 저장소 코드가 바뀌면 (12-23 판독기 `gb_rigid_separation.py`) 아래 `--check` 는 '핀 낡음' 이라고 말하는데, 그게 맞아요 — `--write` 를 하지 않아요.
+시험 (`tools/wad/test_theta_v1_kgy_block.sh`) 은 핀과 같은 판을 히스토리에서 꺼내 써요. V1 을 다시 돌릴 일이 생기면 새 문서로 내요.
 
 핀 (블록의 `PIN_IN` · `PIN_CODE` · `DRV_SHA` · `RUN_SHA` · `CODE_SHA` · `CK` 와 아래 표) 은 손으로 안 써요. `tools/wad/theta_v1_kgy_pins.py` 가 지금 저장소 파일에서 다시 내요:
 

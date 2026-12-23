@@ -3,7 +3,7 @@ title: Zn 배터리 첫 점검 — hit2 CPU ORCA 한 줄 (ORCA 옮기기 · 0 ·
 date: 2026-12-23
 updated: 2026-12-23
 tags: [zn-battery, Zn 배터리, orca, cpu, hit2, paste-blocks, step0, step1]
-status: 붙일 수 있는 판 (결과 전 · 계산 0 건) · 카드 비준됨 (사용자 12-23) · 시작 스크립트 지문 d926ba0a04b50beb
+status: ⏩ hit2 에서 도는 중 (사용자가 12-23 15:17:31 에 붙임) · 끝나면 '끝난 뒤' 의 한 줄 · 카드 비준됨 (사용자 12-23) · 시작 스크립트 지문 d926ba0a04b50beb
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -49,6 +49,18 @@ watch -n 30 'bash $HOME/work/zn_day1_repo/tools/zn/watch_zn_gabia.sh $HOME/work/
 
 감시 스크립트 이름은 gabia 지만 같은 파일이에요 (두 기계가 같은 지문을 써요).
 
+## 끝난 뒤 — 결과 올리기 한 줄
+
+watch 의 러너 줄이 `끝` 이나 `멈춤` 이 되면 붙여요. 출력 · 구조 · 영수증만 골라 이름과 폴더를 가린 뒤 저장소에 새 폴더 하나로 올려요. 끝에서 GitHub 아이디와 토큰을 물어요 (토큰은 화면에 안 보여요).
+
+```bash
+set +H; W=$HOME/work/zn_day1_repo; B=claude/friendly-meitner-lldvar; git -C $W fetch -q --depth 1 origin $B && git -C $W show FETCH_HEAD:tools/zn/zn_collect.py > $W/.git/zn_collect.py && echo "e558f5ad31a73ca7a7cd65a5b683e83eba440acd3dcd963d4a4e01aabc787d6b  $W/.git/zn_collect.py" | sha256sum -c --quiet - && python3 -I -X utf8 $W/.git/zn_collect.py --work $HOME/work/runs/zn_binder_cluster_2026_12_23 --repo $W || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (계산 결과는 그대로 있다)"
+```
+
+- 파동함수 같은 큰 파일은 hit2 에 두고 개수만 적어요. 원본의 지문은 같이 올려요.
+- 다시 붙여도 안전해요 — 같은 내용이 이미 있으면 올리지 않고, 결과가 늘었으면 새 폴더로 올려요.
+- `저장소가 앞으로 갔다` · `아이디나 토큰이 안 맞는다` 가 나오면 같은 줄을 한 번 더 붙여요.
+
 ## 멈췄을 때 — 화면 글 → 할 일
 
 | 화면 글 | 뜻 | 할 일 |
@@ -62,11 +74,12 @@ watch -n 30 'bash $HOME/work/zn_day1_repo/tools/zn/watch_zn_gabia.sh $HOME/work/
 | `… 해석 헤시안 … NUMHESS 를 smd 로` | SMD 에서 해석 헤시안이 안 돼요 | 줄 맨 앞에 `export NUMHESS=smd; ` 를 붙여 다시 붙여요 |
 | `중간에 꺼졌다` · `MPI (병렬 통신) 오류` | 화학이 아니라 기계 쪽 까닭 | 화면을 붙여 주고, 그대로 다시 할 때는 줄 맨 앞에 `export RETRY=1; ` |
 | `0 단계 판정: 멈춤` · `1 단계 판정: 멈춤` | 기준을 벗어났어요 | 다시 돌리지 않아요 — 까닭을 찾고 사용자 결정 |
+| `아직 돌고 있다 — 끝난 뒤에 붙인다` | 결과 올리기 줄을 일찍 붙였어요 | 할 일 없음 — 끝난 뒤 다시 붙여요 |
 | `사라짐 — 끝 표시 없이 꺼졌다` | 재부팅이나 WSL 종료로 러너가 없어졌어요 | 한 줄을 다시 붙이면 이어 돌아요 |
 
 일부러 세울 때는 `tmux kill-session -t =zn_day1` 한 줄이에요.
 
 ## 시험 기록
 
-`python3 tools/zn/test_zn_day1_block.py --hit2` — 이 문서의 줄을 그대로 뽑아 가짜 집 (가짜 ssh · 가짜 ORCA · 진짜 tmux · 진짜 git) 에서 55/55 · 도구는 파이썬 3.14 에서도 자체 시험을 통과했어요 (hit2 의 python3 = 3.14.4).
-conda-forge OpenMPI 4.1.6 은 이 세션 컨테이너에서 진짜로 받아 랭크 둘을 띄워 봤어요. 진짜 ORCA · 진짜 hit2 · kgy 에서 옮긴 MPI 는 아직 안 돌려 봤어요.
+`python3 tools/zn/test_zn_day1_block.py --hit2` — 이 문서의 줄을 그대로 뽑아 가짜 집 (가짜 ssh · 가짜 ORCA · 진짜 tmux · 진짜 git) 에서 62/62 (올리기 줄까지) · 계산 도구는 파이썬 3.14 에서도 자체 시험을 통과했어요 (hit2 의 python3 = 3.14.4) · 올리기 도구 `tools/zn/zn_collect.py` 는 3.13 에서만 봤어요 (자체 시험 30/30).
+conda-forge OpenMPI 4.1.6 은 이 세션 컨테이너에서 진짜로 받아 랭크 둘을 띄워 봤어요. 진짜 ORCA · 진짜 hit2 는 12-23 15:17 에 사용자가 붙인 런이 처음이에요 — 시작 · 프로브 · 감시 화면까지 그대로 됐어요. 올리기 줄은 진짜 GitHub 로 아직 안 해 봤어요 (가짜 원격 + 아이디 · 토큰을 묻는 화면만 확인).

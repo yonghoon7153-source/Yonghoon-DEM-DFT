@@ -85,7 +85,7 @@ D-2026-12-09-dem-req03-gb-theta-uma-amend1 · 강체 경로 · 출력은 그대�
   · 끝 구조 (final_structures) 의 abc 는 접지 않는다 (z 분율이 0 아래 · 1 위일 수 있다) — load_structure 로 다시 읽으면 mod 1 로 접혀
     셀 경계 원자가 반대 알갱이로 간다 (주기라 같은 기하지만 다시 열 입력으로 쓰지 않는다).
   · R0 는 실행기 기록 (r0_gate.txt · 장 수 · 어림) 과 gpumem.csv 실측만 본다 — pw.x 견적 줄은 판단에 안 쓴다 (기록만) · 다시 돌리기 폴더의 판독은
-    그 잡의 GPU 기록만 본다 (옮겨 온 앞 상태의 메모리는 원 잡 판독에서).
+    그 잡의 GPU 기록만 본다 (옮겨 온 앞 상태의 메모리는 원 잡 판독에서) · 실측 > 23 GB 는 정상으로 끝난 잡이면 기록만 하고 (2026-12-23 개정 7) 그 밖이면 건다.
   · r0-fill: 탐침이 잰 메모리가 맞는지는 모른다 (끝 줄을 옮길 뿐) · 탐침의 .in sha256 줄 = 입력 폴더 · NGPU · 단계 · 문턱 · (111) 대칭 연산 수만 대조한다 ·
     끝 줄이 none · 문턱 넘음이어도 옮긴다 (실행기가 시작하지 않는다) · manifest 는 안 고친다 (R0.txt · SHA256SUMS 두 파일만) ·
     탐침 폴더는 저장소 밖이어도 된다 — 읽는 것은 그 폴더의 SHA256SUMS · r0_probe.txt 둘 (.in 이 있으면 그 봉인과도 대조) · 같은 장 수 줄을
@@ -551,6 +551,9 @@ R0_RULE = ("θ 개정 1 B R0 식 — 장마다 max(E_pw + 1.7, 탐침 실측 최
            "'Estimated max dynamical RAM per process') · 넘으면 다음 장 수 · 4 장도 넘으면 멈추고 묻는다")
 R0_TODO = ("R0 탐침이 채운다 (run_gb_relax_ibb.sbatch PROBE=1 → gb_rigid_separation.py r0-fill · 장마다 max(E_pw + 1.7, "
            "탐침 실측 최대 + 1.1) GB · θ 개정 1 B)")
+R0_PEAK_DECISION = "D-2026-12-23-dem-req03-stage2-r0-measured-peak-record-only"   # 카드 개정 7 · 정상으로 끝난 잡의 실측 최대는 기록만
+SECOND_R1_STOPS = {"runner_status", "R1_converged_open", "R2_force_open", "R5_dipole"}   # 010r1 이 열린 이완 SCF 미수렴으로 멈춰 걸리는 게이트 — 이 밖이 걸리면 두 번째 잇기를 받지 않는다
+SECOND_R1_PASS = ("inputs_sha256", "carried_sha256", "R0_mem", "R1_converged_gb", "E_final_line_gb", "R2_force_gb", "output_geom_gb")
 R0_FILL_MARK = "r0-fill:"   # r0-fill 이 BASIS 끝에 붙이는 표지 (봉인 재현 대조가 채운 줄을 가른다)
 R0_PARENT_MARK = "parent_estimate"   # 파생 폴더 (rerun · stress · c-scan) 에 복사한 부모 R0 표지 (직접 탐침과 구별)
 RERUN_LEDGER_FILE = "rerun_ledger.json"   # 부모 폴더에 원자적 (O_CREAT|O_EXCL) 으로 기록해 사슬당 다시 돌리기 1 회 집행
@@ -3419,8 +3422,24 @@ def _gpumem_peaks(dirpath, tags):
     return out
 
 
+def _ended_normally(dirpath, man):
+    """정상으로 끝난 잡인가 (카드 개정 7 ②) — done.txt RC=0 · STOPPED.txt 없음 · 이 폴더에서 돈 단계마다 출력에 JOB DONE → (True, None) 또는 (False, 까닭)."""
+    dp = os.path.join(dirpath, "done.txt")
+    if not os.path.isfile(dp):
+        return False, "done.txt 없음"
+    rc, why = _parse_done(open(dp, encoding="utf-8", errors="replace").read())
+    if rc != 0:
+        return False, why or f"done.txt RC={rc}"
+    if os.path.lexists(os.path.join(dirpath, "STOPPED.txt")):
+        return False, "STOPPED.txt 있음"
+    left = [t for t, f in _state_files(dirpath, man).items() if f["run"] == "here"
+            and not (os.path.isfile(f["out"]) and "JOB DONE" in open(f["out"], encoding="utf-8", errors="replace").read())]
+    return (False, f"JOB DONE 없는 단계 ({', '.join(left)})") if left else (True, None)
+
+
 def _r0_state(dirpath, man):
-    """R0 — 실행기 기록 r0_gate.txt (장 수 · 어림) + gpumem 실측. 어림 > 문턱이거나 실측 장마다 최대 > 문턱이면 걸림 · 실행 기록 없으면 None."""
+    """R0 — 실행기 기록 r0_gate.txt (장 수 · 어림) + gpumem 실측. 어림 > 문턱이면 걸림 · 실행 기록 없으면 None ·
+    실측 장마다 최대 > 문턱: 정상으로 끝난 잡이면 기록만 (note · 판정에 안 쓴다), 아니면 걸림 (카드 개정 7 · 2026-12-23)."""
     lim = RELAX_GATES["R0_mem_per_card_GB"]
     g = {"limit_GB": lim, "per_card_GB_by_ngpu": man.get("r0", {}).get("per_card_GB")}
     rp = os.path.join(dirpath, R0_GATE_FILE)
@@ -3454,6 +3473,12 @@ def _r0_state(dirpath, man):
     g.update({"ngpu": ng, "per_card_GB": est, "result": res_tok, "provenance": prov})
     over = peaks is not None and peaks["max_per_card_GiB"] > lim
     g["peak_over_limit"] = over
+    ended, why_end = _ended_normally(dirpath, man) if over else (None, None)
+    over_stops = over and not ended
+    notes = []
+    if over:
+        notes.append(f"실측 장마다 최대 {peaks['max_per_card_GiB']:.2f} GiB > {lim:g} — " + (
+            f"정상으로 끝나지 않은 잡이라 걸림 ({why_end})" if over_stops else f"정상으로 끝난 잡이라 기록만 (판정에 안 쓴다 · {R0_PEAK_DECISION})"))
     lim_ok = False
     if lim_tok is not None:
         try:
@@ -3472,18 +3497,16 @@ def _r0_state(dirpath, man):
                 and abs(float(r0_rows[0]) - est) <= 1e-6):
             sealed_ok = True
     g["sealed_r0_match"] = sealed_ok
-    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over
+    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over_stops
                  and res_ok and lim_ok and sealed_ok)
-    if not g["pass"] and not over:
-        whys = []
-        if not res_ok:
-            whys.append(f"RESULT={res_tok or '없음'} ≠ 통과")
-        if not lim_ok:
-            whys.append(f"LIMIT_GB={lim_tok or '없음'} ≠ {lim:g}")
-        if not sealed_ok:
-            whys.append(f"봉인 R0.txt NGPU={ng} 어림 불일치")
-        if whys:
-            g["note"] = " · ".join(whys)
+    if not res_ok:
+        notes.append(f"RESULT={res_tok or '없음'} ≠ 통과")
+    if not lim_ok:
+        notes.append(f"LIMIT_GB={lim_tok or '없음'} ≠ {lim:g}")
+    if not sealed_ok:
+        notes.append(f"봉인 R0.txt NGPU={ng} 어림 불일치")
+    if notes:
+        g["note"] = " · ".join(notes)
     return g
 
 
@@ -4176,6 +4199,66 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
     return out
 
 
+def _second_rerun(dirpath, man):
+    """두 번째 다시 돌리기 (010 열린 이완 하나 · 카드 개정 7) 폴더의 출처 — 저장소의 r1 회수본에서 gb_relax_rerun2.py 로 입력 · manifest · R0 · 봉인 · PP 목록 ·
+    STATE.txt 를 다시 만들어 글자까지 같은지 · 결정이 active 인지 · r1 이 열린 이완 SCF 미수렴 하나로 멈췄는지 (게이트 · STOP · 사후 검사 · 원본 출력 지문) ·
+    출력이 그 자리의 구조 · 전하밀도 · BFGS 이력을 이어받았는지. → {pass · note · man1 (r1 manifest) · first (r1 이 대조한 첫 SCF) · tag}
+    ⛔ 못 하는 것: 대기하는 동안 이어받기 자리의 파일이 바뀌었는지 (STATE.txt 는 만들 때의 기록이고 돈 뒤에는 QE 가 덮어쓴다 — 시작 좌표는 입력과 따로 대조된다) ·
+      .bfgs 의 숫자 (출력에 BFGS 머리가 없고 스텝 번호가 1 부터인 것으로만 안다) · 이어받은 전하밀도의 값."""
+    out = {"pass": False, "note": None, "man1": None, "first": None, "tag": None}
+    try:
+        import gb_relax_rerun2 as r2
+    except ImportError as e:
+        return dict(out, note=f"gb_relax_rerun2.py 를 못 읽는다 ({e})")
+    T, O, d1 = r2.TAG_NEW, r2.TAG_OLD, os.path.join(_repo_root(), r2.R1_REPO_DIR)
+    rd = lambda *a: open(os.path.join(*a), encoding="utf-8", newline="").read()   # noqa: E731
+    try:
+        led = json.loads(rd(_repo_root(), "db", "governance", "decisions.json"))["decisions"]
+        if [d.get("decision_state") for d in led if d.get("id") == r2.DECISION] != ["active"]:
+            raise ValueError(f"결정 {r2.DECISION} 이 active 하나가 아니다")
+        man1 = json.loads(rd(d1, "manifest.json"), object_pairs_hook=_no_dup_pairs)
+        out.update(man1=man1, tag=T)
+        rep1, first1 = read_relax(d1, with_first=True)
+        g1 = rep1["gates"]
+        stops = {k for k, v in g1.items() if v.get("pass") is False}
+        need = [k for k in SECOND_R1_PASS + (f"first_scf_from_{O}",) if (g1.get(k) or {}).get("pass") is not True]
+        if not stops <= SECOND_R1_STOPS or "R1_converged_open" not in stops or need:
+            raise ValueError(f"r1 판독이 '열린 이완 SCF 미수렴' 하나로 걸린 꼴이 아니다 (걸림 {sorted(stops)} · 통과 못 한 전제 {need})")
+        ok, why = _verify_parent_stopped(os.path.join(d1, "STOPPED.txt"), None, d1, man1, child_man=man, failed_tag=O)
+        if ok:
+            ok, why = _verify_step_postcheck(d1, O, os.path.join(d1, O + ".in"), os.path.join(d1, O + ".out"), done_rc=4,
+                                             expected_pp_sha=_sha_file(os.path.join(dirpath, "PSEUDO_SHA256")))
+        if not ok:
+            raise ValueError(f"r1 실패 단계 기록 불일치 ({why})")
+        src = r2.read_r1(d1)
+        src["out_sha"] = re.search(r"(?m)^OUT_SHA256=([0-9a-f]{64})$", rd(d1, O + ".postcheck")).group(1)   # ibb 원본의 지문 (위에서 가린 회수본과 이었다)
+        rs = [s for s in man["states"] if s["tag"] == T][0]["restart"]
+        rho, sh = rs["files"][1]["name"].rsplit("/", 1)[-1], [f["sha256"] for f in rs["files"]] + [rs["files"][2]["from_sha256"]]
+        if rho not in ("charge-density.dat", "charge-density.hdf5") or len(sh) != 4 or not all(re.fullmatch(r"[0-9a-f]{64}", h) for h in sh):
+            raise ValueError("이어받은 파일 기록이 셋 (구조 · 전하밀도 · BFGS 이력) 의 꼴이 아니다")
+        ci, cb = src["file_scf_iter"], src["file_bfgs_iter"]
+        st = {"bfgs": {"ints": {"scf_iter": ci, "bfgs_iter": cb}}, "bfgs_structure": src["n_scf"] if src["accepted"] else rs["bfgs_previous_structure"]}
+        files = [{"name": f"{T}.save/{n}", "sha256": h, "from": f"tmp_{O}/{O}.save/{n}", "changed": None} for n, h in (("data-file-schema.xml", sh[0]), (rho, sh[1]))]
+        files.append({"name": f"{T}.bfgs", "sha256": sh[2], "from": f"tmp_{O}/{O}.bfgs", "from_sha256": sh[3], "changed": f"두 줄 — scf_iter {ci} → 0 · bfgs_iter {cb} → 1"})
+        texts = r2.build_texts(d1, src, st, files)
+        texts["STATE.txt"] = r2.state_txt({"st": st, "src": src, "texts": texts, "files": files})
+        bad = [fn for fn, x in texts.items() if not os.path.isfile(os.path.join(dirpath, fn)) or rd(dirpath, fn) != x]
+        if bad:
+            raise ValueError(f"r1 회수본에서 다시 만든 것과 다르다 ({', '.join(bad)})")
+        op = os.path.join(dirpath, T + ".out")
+        if os.path.isfile(op):
+            x, sv = open(op, encoding="utf-8", errors="replace").read(), f"../{r2.STATE_NAME}/{T}.save/"
+            for head, path in (("Atomic positions and unit cell read from directory:", sv), ("The initial density is read from file :", sv + "charge-density")):
+                if re.findall(re.escape(head) + r"[ \t]*\r?\n[ \t]*(\S+)", x) != [path]:
+                    raise ValueError(f"출력에 '{head} {path}' 가 한 번 있지 않다 — 이어받은 계산이 아니다")
+            if re.search(r"(?m)^[ \t]*BFGS Geometry Optimization", x) or re.findall(r"(?m)^ {5}number of bfgs steps +=[ \t]*(\d+)", x)[:1] not in ([], ["1"]):
+                raise ValueError("출력이 BFGS 이력을 이어받은 꼴이 아니다 (BFGS 머리가 있거나 첫 스텝 번호 ≠ 1)")
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, r2.Stop) as e:
+        return dict(out, note=f"두 번째 다시 돌리기 출처 대조 실패 — {e}")
+    return dict(out, **{"pass": True}, first=first1[O],
+                note=f"{r2.R1_REPO_DIR} 회수본에서 다시 만든 입력 · manifest · 봉인 · STATE.txt 와 글자까지 같고, r1 이 멈춘 구조 · 전하밀도 · BFGS 이력에서 이어 돌았다 ({r2.DECISION})")
+
+
 def _cscan_branch_check(out_txt, in_txt, exp_cell, c_scale, ref_gb=None, gb_in_txt=None, tag=None, exp_in_sha=None):
     """c-scan 끝점의 '같은 구조 가지' 검증 (P0-3 · Q5):
     ① Begin/End final coordinates 완전성 (verified_carry final_only=True · nat · 원소 일치 · 유한 좌표)
@@ -4529,7 +4612,8 @@ def _read_cscan(cscan_dir, gb_out_sha, man, E0, E_open, A, stress_out_sha=None, 
     return res
 
 
-def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_proof=None):
+def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_proof=None, with_first=False):
+    """이완 폴더 판독 → 보고 dict (with_first=True 면 (보고, 상태마다 첫 SCF) — 두 번째 다시 돌리기가 r1 의 것을 가져다 쓴다)."""
     mp = os.path.join(dirpath, "manifest.json")
     if not os.path.exists(mp):
         raise ValueError(f"manifest.json 없음 ({dirpath})")
@@ -4578,6 +4662,8 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
            "states": {}, "gates": {}, "verdict": None}
     gates = rep["gates"]
     gates["inputs_sha256"] = _check_sums(dirpath, man=man)
+    rr_meta = man.get("rerun")
+    sec = _second_rerun(dirpath, man) if isinstance(rr_meta, dict) and rr_meta.get("count", 0) >= 2 else None   # 카드 개정 7 — 010 하나만 (그 밖의 count ≥ 2 는 다 거부)
     refs = []   # 옮겨 온 파일 (다시 돌리기 폴더) — 저장소 경로 · manifest sha256
     for t, s in by.items():
         if files[t]["run"] == "carried":
@@ -4589,7 +4675,7 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
                     raise ValueError(f"manifest 상태 {t} 의 {key} 형식이 잘못됐다")
                 refs.append((t, os.path.join(_repo_root(), entry[sub]), entry[sub + "_sha256"]))
         ro_e = s.get("rerun_of")
-        if ro_e is not None:
+        if ro_e is not None and sec is None:
             if not isinstance(ro_e, dict):
                 raise ValueError(f"manifest 상태 {t} 의 rerun_of 형식이 잘못됐다")
             for sub in ("in", "out"):
@@ -4608,10 +4694,12 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
     here_tags = [s["tag"] for s in man["states"] if files[s["tag"]]["run"] == "here"]
     carried_checks = [(t, os.path.dirname(files[t]["out"]), files[t]["in"], files[t]["out"])
                       for t in by if files[t]["run"] == "carried"]
-    gates["runner_status"] = _check_runner_status(dirpath, here_tags, legacy_proof=legacy_proof, carried_checks=carried_checks, man=man)
+    gates["runner_status"] = _check_runner_status(dirpath, here_tags, legacy_proof=legacy_proof, carried_checks=carried_checks,
+                                                  man=(sec and sec["man1"]) or man)   # 옮겨 온 입계 이완의 부모 (402147) 는 r1 의 부모다
     gates["R0_mem"] = _r0_state(dirpath, man)
-    rr_meta = man.get("rerun")
-    if isinstance(rr_meta, dict) and rr_meta.get("count", 0) >= 1:
+    if sec is not None:
+        gates["rerun_provenance"] = {"pass": sec["pass"], "note": sec["note"]}
+    elif isinstance(rr_meta, dict) and rr_meta.get("count", 0) >= 1:
         rr_new = rr_meta.get("new_tag")
         rr_of = rr_meta.get("of")
         if (not isinstance(rr_new, str) or rr_new not in by
@@ -4673,8 +4761,9 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
         rep["states"][t] = keep
         fs = s.get("first_scf_from")   # 이어 붙인 다시 돌리기: 첫 SCF (강체 끝점 · G1 · 대조 잡) 는 원 출력에서 (FR/FU P1 전체 신원·오염·사후검사·부모 대조)
         ro_s = s.get("rerun_of")
+        two = sec is not None and isinstance(ro_s, dict)
         needs_fs = bool(fs)
-        if not needs_fs and s["calc"] == "relax" and isinstance(ro_s, dict):
+        if not needs_fs and not two and s["calc"] == "relax" and isinstance(ro_s, dict):
             c_info = ro_s.get("carry")
             if s.get("start_in") is not None or not isinstance(c_info, dict) or c_info.get("carried_block") != 0:
                 needs_fs = True
@@ -4698,7 +4787,13 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
                             needs_fs = True
                     except (OSError, ValueError):
                         needs_fs = True
-        if needs_fs and not fs:
+        if two:   # 두 번째 다시 돌리기 — 첫 SCF (강체 끝점 · 대조 잡 · R5 처음) 는 r1 판독이 대조한 원 출력의 것
+            rf = {"status": "없음"}
+            if sec["pass"]:
+                first[t] = dict(sec["first"])
+            gates[f"first_scf_from_{t}"] = {"pass": sec["pass"], "tag": sec["first"]["from"] if sec["pass"] else None,
+                                            "note": "r1 폴더 판독의 first_scf_from 게이트를 그대로 쓴다 (두 번째 다시 돌리기)" if sec["pass"] else sec["note"]}
+        elif needs_fs and not fs:
             rf = {"status": "없음"}
             gates[f"first_scf_from_{t}"] = {
                 "pass": False, "tag": ro_s.get("tag") if isinstance(ro_s, dict) else None,
@@ -5159,7 +5254,7 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
         q: {"unit": u, "definition": dfn, "dipfield": dl, "dem_input": "yes" if q in dem_set else "no"}
         for q, u, dfn, dl, _, _ in RELAX_SUMMARY_ROWS
     }
-    return rep
+    return (rep, first) if with_first else rep
 
 
 def _rmsd_of(r, st):
@@ -6396,11 +6491,47 @@ def selftest_relax():
         open(r0p, "w").write(keep)
         gp = os.path.join(rx, "gpumem.csv")
         keep = rd(gp)
-        open(gp, "w").write(keep + "0, 24000\n")
-        r = read_relax(rx)
-        open(gp, "w").write(keep)
-        chk("음성 gpumem 실측 24,000 MiB (23.4 GiB) > 23 → R0 걸림 (어림 통과여도)", r["gates"]["R0_mem"]["pass"] is False
-            and r["gates"]["R0_mem"]["peak_over_limit"] is True)
+        # 개정 7 (12-23): 정상으로 끝난 잡의 실측 메모리는 기록만 — 아니면 (끝 기록 · STOP · JOB DONE 가운데 하나라도 어긋나면) 걸린다
+        def wr(path, txt):
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(txt)
+        rxm, dn, sp_, r0_ok = json.load(open(os.path.join(rx, "manifest.json"))), os.path.join(rx, "done.txt"), os.path.join(rx, "STOPPED.txt"), rd(r0p)
+        dk = rd(dn)
+        wr(gp, keep + "0, 24000\n")
+        r = read_relax(rx, stress_dir=sx)
+        m_ = r["gates"]["R0_mem"]
+        chk("개정 7 실측 24,000 MiB (23.44 GiB) > 23 · 정상으로 끝난 잡 → R0 통과 · 넘은 사실과 결정 번호를 적음 · 판정 '게이트 통과'", m_["pass"] is True
+            and m_["peak_over_limit"] is True and m_["note"] == f"실측 장마다 최대 23.44 GiB > 23 — 정상으로 끝난 잡이라 기록만 (판정에 안 쓴다 · {R0_PEAK_DECISION})"
+            and r["verdict"] == "게이트 통과" and r["dem_input"]["eligible"] is True)
+        for nm, do, undo, why in (
+                ("done.txt RC=4", lambda: wr(dn, "RC=4 WALL_S=100\n"), lambda: wr(dn, dk), "done.txt RC=4"),
+                ("done.txt 없음", lambda: os.remove(dn), lambda: wr(dn, dk), "done.txt 없음"),
+                ("done.txt 를 못 읽음", lambda: wr(dn, "끝\n"), lambda: wr(dn, dk), "done.txt 형식 오류 (끝)"),
+                ("STOPPED.txt 있음", lambda: wr(sp_, "STOP x\n"), lambda: os.remove(sp_), "STOPPED.txt 있음"),
+                ("STOPPED.txt 가 끊긴 링크", lambda: os.symlink("없는 곳", sp_), lambda: os.remove(sp_), "STOPPED.txt 있음"),
+                ("둘째 단계에 JOB DONE 없음", lambda: put(rx, "02_open_relax", good_op(done=False)), lambda: put(rx, "02_open_relax", op_good), "JOB DONE 없는 단계 (02_open_relax)"),
+                ("첫 단계 출력 없음", lambda: os.remove(os.path.join(rx, "01_gb_relax.out")), lambda: put(rx, "01_gb_relax", gb_good), "JOB DONE 없는 단계 (01_gb_relax)")):
+            do()
+            m_ = _r0_state(rx, rxm)
+            undo()
+            chk(f"음성 개정 7 실측 > 23 · {nm} → R0 걸림 · 까닭", m_["pass"] is False and m_["peak_over_limit"] is True
+                and m_["note"] == f"실측 장마다 최대 23.44 GiB > 23 — 정상으로 끝나지 않은 잡이라 걸림 ({why})")
+        cman = json.loads(json.dumps(rxm))
+        cman["states"][0].update(run="carried", carried={"in": "없음.in", "out": "없음.out", "in_sha256": "0", "out_sha256": "0", "from": "없음"})
+        chk("개정 7 옮겨 온 앞 단계는 '이 폴더에서 돈 단계' 가 아니다 — 그 출력이 없어도 정상 종료로 본다", _ended_normally(rx, cman) == (True, None))
+        for nm, gate, note in (("어림 23.36", "NGPU=3 PER_CARD_GB=23.36 LIMIT_GB=23 RESULT=넘음\n", "RESULT=넘음 ≠ 통과"), ("LIMIT_GB 24", r0_ok.replace("LIMIT_GB=23", "LIMIT_GB=24"), "LIMIT_GB=24 ≠ 23")):
+            wr(r0p, gate)
+            m_ = _r0_state(rx, rxm)
+            chk(f"음성 개정 7 은 시작 전 어림 쪽 규칙을 안 푼다 — 정상 종료 · 실측 > 23 · {nm} → 걸림 · 까닭 둘 다", m_["pass"] is False and "기록만" in m_["note"] and note in m_["note"])
+        wr(r0p, r0_ok)
+        wr(dn, "RC=4 WALL_S=100\n")
+        for mib, over in ((23552, False), (23553, True)):   # 23 GiB = 23,552 MiB
+            wr(gp, keep + f"0, {mib}\n")
+            m_ = _r0_state(rx, rxm)
+            chk(f"개정 7 경계 — 비정상 종료 · 실측 {mib} MiB → {'걸림' if over else '통과 (문턱 그 자리는 안 넘은 것) · 비고 없음'}", m_["pass"] is (not over)
+                and m_["peak_over_limit"] is over and ("note" in m_) is over)
+        wr(dn, dk)
+        wr(gp, keep)
         r = with_out("02_open_relax", good_op(bfgs=False))
         sc2 = os.path.join(T, "sum2.csv")
         wrote = write_relax_summary_csv(r, sc2)

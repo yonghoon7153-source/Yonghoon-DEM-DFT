@@ -66,6 +66,7 @@ watch -n 30 'squeue -u "$USER"; KIND="입계 이완" VERDICT=gates bash $HOME/wo
 
 - 이어 돌려도 끝까지 풀린다는 보장은 없다. 또 막히면 010 은 '값 없음' 으로 닫는다 (결정 ①).
 - 110 이 메모리로 멈추면 010r2 가 바로 시작한다. 110 을 다시 돌리는 길 (S 종을 둘로 나누기) 은 따로 정한다.
-- 판독기 (`gb_rigid_separation.py`) 는 아직 두 번째 다시 돌리기를 모른다 — W 를 보기 전에 읽는 길을 넣고 시험한다. 그 전에는 거부한다.
+- ✅ **판독기 (`gb_rigid_separation.py`) 가 이 폴더를 읽는다 (12-23)** — 저장소의 r1 회수본에서 입력 · manifest · R0 · 봉인 · PP 목록 · `STATE.txt` 를 다시 만들어 글자까지 같을 때만 받고, 출력이 r1 의 구조 · 전하밀도 · BFGS 이력에서 이어진 꼴인지도 본다. 회수할 때 `~/work/ibb_jobs/state_gbrlx010r2/STATE.txt` 를 회수 폴더에 같이 담아야 한다 (없으면 거부).
+- ⏭ 회수 블록에 `gbrlx010r2` 를 더하는 일이 남았다 (위 `STATE.txt` 담기 · 봉인 입력 대조).
 - 010r1 회수본 (`f1ceedc5d`) 에서 `gb_relax_rerun2.py input` 으로 다시 만든 입력의 sha256 = `3640e3a6ac9bc967…` — 010r2 를 회수하면 ibb 의 봉인 입력과 글자까지 같은지 이 지문으로 본다.
 - 대기하는 동안 이어받기 자리를 지우거나 바꾸면 안 된다 (`~/work/ibb_jobs/state_gbrlx010r2` · `~/work/ibb_jobs/gbrlx010r1_433743`).

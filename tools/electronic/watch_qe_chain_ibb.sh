@@ -552,7 +552,7 @@ main() {
     local now=""; [ -s done.txt ] || now=" · 지금 $(tail -n "$ng" gpumem.csv | sort -t, -k2 -n | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB"   # 끝난 잡엔 '지금' 이 없다
     echo "GPU    ${ng} 장${now} · 최대 $(awk -v m="$mx" 'BEGIN{printf "%.1f", m/1024}') GB / 24 (장마다)${MEM_REF:+ · 기준 $MEM_REF GB}${r0lim:+ · R0 문턱 $r0lim GB}"
     [ -n "$r0lim" ] && awk -v m="$mx" -v l="$r0lim" 'BEGIN{exit !(m/1024 > l)}' &&
-      echo "⚠ 경고 GPU 장마다 최대 $(awk -v m="$mx" 'BEGIN{printf "%.2f", m/1024}') GB > R0 문턱 $r0lim GB (판독의 R0 가 걸린다)"
+      echo "⚠ 경고 GPU 장마다 최대 $(awk -v m="$mx" 'BEGIN{printf "%.2f", m/1024}') GB > R0 문턱 $r0lim GB (정상으로 끝나면 기록만 · 아니면 판독의 R0 가 걸린다)"
   fi
   grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" [0-9][0-9]_*.out scf.out 2>/dev/null | head -3 | cutu 110 | sed 's/^/⚠ 경고 /'
   for n in $nobfgs; do grep -aq "maximum number of steps has been reached" "$n.out" || echo "⚠ 경고 $n: JOB DONE 인데 'bfgs converged' 없음 (이완 미수렴 · 카드 R1)"; done
@@ -905,14 +905,14 @@ selftest() {
   echo "TAINTED 01_gb_relax" > "$T/R/01_gb_relax.tainted"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R15 "⚠ 보류/중단"; chk R15 "변조 이력"; nchk R15 "2/2 ✅"
   rm -f "$T/R/01_gb_relax.tainted"
-  chk R "⚠ 경고 GPU 장마다 최대 23.14 GB > R0 문턱 23 GB"
+  chk R "⚠ 경고 GPU 장마다 최대 23.14 GB > R0 문턱 23 GB (정상으로 끝나면 기록만"
   printf '     convergence has been achieved in  14 iterations\n     JOB DONE.\n' > "$T/R/02_open_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R2 "2 ⚠ 걸림: 02_open_relax"; nchk R2 "✅"
   # R3 수렴 줄 · bfgs converged 는 있고 JOB DONE 이 없다 (끝 좌표 쓰다 끊김) → 걸림 (음성 · 실행기 ok_out 과 같다)
   printf '     convergence has been achieved in  14 iterations\n     bfgs converged in   3 scf cycles and   2 bfgs steps\n' > "$T/R/02_open_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R3 "1/2 ⚠ 걸림: 02_open_relax"; nchk R3 "2/2"; chk R3 "02_open_relax\[멈춤\]"
   # S GPU 최대가 R0 문턱 그 자리 (23 GB = 23552 MiB) → 경고 없음 (문턱은 '넘음' 만)
-  printf '0, 23552\n' > "$T/R/gpumem.csv"; out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); nchk S "R0 문턱 23 GB (판독"
+  printf '0, 23552\n' > "$T/R/gpumem.csv"; out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); nchk S "> R0 문턱"
   # U 긴 한국어 멈춤 줄 · 경고 줄 → 잘라도 UTF-8 이 온전하다 (cut -c 는 바이트라 반쪽 글자가 남았다 · 음성) · 안 돈 단계는 '걸림' 이 아니다
   mkdir -p "$T/U"; cp "$T/O/01_gb_relax.in" "$T/O/02_open_relax.in" "$T/U/"; echo "RC=5 WALL_S=0" > "$T/U/done.txt"
   echo "STOP: R0 식없음 — NGPU=3 장마다 어림이 없다 (R0.txt — 이 장 수의 식을 1저자가 정한다) · 카드: 넘으면 멈추고 장 수를 묻는다 (r0_gate.txt)" > "$T/U/STOPPED.txt"

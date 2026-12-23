@@ -110,7 +110,19 @@ reap() {  # 앞 사례가 남긴 프로세스 (실행기 · 드라이버 · 가�
 trap 'reap; [ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || { chmod -R u+rwx "$T" 2>/dev/null; rm -rf "$T"; }' EXIT
 G() { "$GITR" -c user.name=t -c user.email=t@t "$@"; }
 
-# ── 가짜 origin: 블록 · 실행기 · 드라이버 · 감시 · v1-judge 가 읽는 저장소 파일만 (그대로 복사 · 코드 = 블록 PIN_CODE 의 파일 + 감시)
+# ── 핀 얼림 (12-23) — V1 은 끝났고 문서의 핀은 V1 을 낸 코드 그대로 둔다. 그 뒤 저장소 코드가 바뀌면 (12-23 판독기 gb_rigid_separation.py) 시험은 핀과 같은 판을 히스토리에서 꺼내 쓴다
+code_at_pins() {   # $1 = 폴더 — 그 안의 코드 여섯을 문서 (§2 PIN_CODE) 의 핀과 같은 판으로 맞춘다 (지금 파일이 맞으면 그대로 · 히스토리에도 없으면 1)
+  local h f c
+  while read -r h f; do
+    [ "$(sha256sum < "$REPO/$f" | cut -c1-64)" = "$h" ] && { cp "$REPO/$f" "$1/$f" || return 1; continue; }
+    for c in $("$GITR" -C "$REPO" log --format=%H -n 200 -- "$f") none; do
+      [ "$c" != none ] || { echo "⛔ 핀 ${h:0:16} 의 $f 가 이 클론 히스토리에 없다 (얕은 클론이면 fetch --deepen)" >&2; return 1; }
+      [ "$("$GITR" -C "$REPO" show "$c:$f" 2>/dev/null | sha256sum | cut -c1-64)" = "$h" ] && { "$GITR" -C "$REPO" show "$c:$f" > "$1/$f" || return 1; break; }
+    done
+  done < <(sed -n "/^PIN_CODE='/,/'\$/p" "$DOC" | sed -e "s/^PIN_CODE='//" -e "s/'\$//")
+}
+
+# ── 가짜 origin: 블록 · 실행기 · 드라이버 · 감시 · v1-judge 가 읽는 저장소 파일만 (그대로 복사 · 코드 = 블록 PIN_CODE 의 파일 (핀과 같은 판) + 감시)
 mkorigin() {
   local S=$T/src f
   rm -rf "$S"; mkdir -p "$S/tools/wad" "$S/$INP" "$S/$RAW" "$S/db/properties" "$S/kb/projects"
@@ -118,6 +130,7 @@ mkorigin() {
   cp "$REPO/$RAW"/[0-9][0-9]_*.in "$REPO/$RAW/manifest.json" "$REPO/$RAW/SHA256SUMS" "$S/$RAW/" || return 1
   cp "$REPO/$CARD" "$REPO/$RES.json" "$REPO/${RES}_points.csv" "$REPO/$LEDGER" "$S/db/properties/" || return 1
   for f in $CODE_FILES $WATCH; do cp "$REPO/$f" "$S/$f" || return 1; done
+  code_at_pins "$S" || return 1
   cp "$DOC" "$S/kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md" || return 1   # GN P2-6: 판정 블록이 실행 판 (node.txt 의 commit) 의 PIN_CODE 를 이 문서에서 읽는다
   printf '# open_items (가짜 · 시험)\n' > "$S/kb/open_items.md"
   "$GITR" -C "$S" init -q -b "$BR" && "$GITR" -C "$S" add -A && G -C "$S" commit -q -m "fake base" && "$GITR" -C "$S" branch -q "$SBR" && "$GITR" clone -q --bare "$S" "$T/origin.git" &&
@@ -3178,7 +3191,8 @@ chk "구조: 네 블록 bash -n" eval 'bash -n <(printf "%s\n" "$SUB0") && bash 
 chk "구조: 둘째 줄 — 제출 'GPU run (CPU 계산 아님)' · 회수 '검사용 · run 아님' (push 안 함) · push 'push (kgy · 회수 블록 §4 뒤' · 판정 '클라우드'" eval 'sed -n 2p <<< "$SUB0" | grep -q "^# GPU run (CPU 계산 아님)" && sed -n 2p <<< "$FET0" | grep -q "^# 검사용 · run 아님 .* 로컬 커밋까지 · push 안 함" &&
   sed -n 2p <<< "$PSH0" | grep -q "^# push (kgy · 회수 블록 §4 뒤" && sed -n 2p <<< "$JUD0" | grep -q "^# 클라우드"'
 chk "구조: 받는 가지 — 제출 (§2 · 얼림) = $SBR · 회수 · push · 판정 = $BR (GV)" eval 'grep -q "^B=$SBR;" <<< "$SUB0" && grep -q "^B=$BR;" <<< "$FET0" && grep -q "^B=$BR;" <<< "$PSH0" && grep -q "^B=$BR;" <<< "$JUD0" && ! grep -qF "$SBR" <<< "$FET0$PSH0$JUD0"'
-chk "구조: 핀 = 생성기가 지금 저장소에서 낸 값 (theta_v1_kgy_pins.py --check 0 — 손으로 쓴 핀 없음)" eval '"$PY3" -I "$REPO/$GEN" --check > /dev/null'
+chk "구조: 핀 = 생성기가 V1 을 낸 코드 판에서 낸 값 (핀과 같은 판을 꺼낸 폴더 · theta_v1_kgy_pins.py --check 0 — 손으로 쓴 핀 없음)" eval 'rm -rf "$T/pinrepo"; cp -a "$T/src" "$T/pinrepo" && cp "$REPO"/tools/wad/*.py "$T/pinrepo/tools/wad/" && code_at_pins "$T/pinrepo" &&
+  for f in db/governance/decisions.json kb/reviews/codex_GK_evidence_2026_12_15/pins.json; do mkdir -p "$T/pinrepo/${f%/*}" && cp "$REPO/$f" "$T/pinrepo/$f" || false; done && "$PY3" -I "$REPO/$GEN" --check --repo "$T/pinrepo" > /dev/null'
 chk "구조: push 는 push 블록 (§4-1) 마지막 줄에만 (인증 줄 뒤 다른 줄 없음 · 정리는 같은 줄 && · 괄호 안 · 대조한 SHA \$N · 태그 안 보냄 --no-follow-tags · GN P2-1 · 받은 끝 \$U 일 때만 --force-with-lease · GV) · 제출 · 회수 · 판정 블록엔 push 없음 (GU)" eval '[ "$(grep -cF "git -C \"\$W\" push" <<< "$PSH0")" = 1 ] &&
   tail -1 <<< "$PSH0" | grep -qF " && git -C \"\$W\" push --no-follow-tags --force-with-lease=\"refs/heads/\$B:\$U\" origin \"\$N:refs/heads/\$B\" && { RB=\$(rb \"\$W\"); if [ \"\$RB\" != \"\$N\" ]; then echo \"⚠ push 는 받아들여졌다 " &&
   tail -1 <<< "$PSH0" | grep -qF "; elif git -C \"\$W\" update-ref -d \"\$LR\" \"\$R\" 2>/dev/null; then echo \"✅ 올렸다 — " && tail -1 <<< "$PSH0" | grep -qF "; else echo \"✅ 올렸다 — " &&
