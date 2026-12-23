@@ -1,0 +1,63 @@
+{
+ "schema": "b2o3_site_dft_mp_fetch/v1",
+ "card": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "amendments": [
+  "D-2026-11-28-b2o3-site-dft-amend4-gabia"
+ ],
+ "tool": {
+  "path": "tools/doping/b2o3_site_dft.py",
+  "sha256": "3f2bbb56c420e481503d64b602afc992fba2231489810bea8a20fbe303a2c068"
+ },
+ "fetched_at_utc": "2026-11-28T04:48:54+00:00",
+ "files": {
+  "li3ps4_mp-2646995.cif": {
+   "material_id_asked": "mp-2646995",
+   "material_id_returned": "mp-2646995",
+   "formula_pretty": "Li3PS4",
+   "db_version": "2026.09.28",
+   "sha256": "cdf045f51f08f11bec9d77793b1c37a70cb73065332248f4d5cf5b2e37ab40a4",
+   "nat": 8,
+   "composition": {
+    "Li": 3,
+    "P": 1,
+    "S": 4
+   }
+  },
+  "li3ps4_mp-1097036.cif": {
+   "material_id_asked": "mp-1097036",
+   "material_id_returned": "mp-1097036",
+   "formula_pretty": "Li3PS4",
+   "db_version": "2026.09.28",
+   "sha256": "753ba7e7dacfe0daf802dc644d0a888f97fa68a73ed6073cb7168407b609eeea",
+   "nat": 32,
+   "composition": {
+    "Li": 12,
+    "P": 4,
+    "S": 16
+   }
+  }
+ },
+ "repo_copies": {
+  "sei_li2s_mp-1153.cif": {
+   "path": "db/structures/sei_li2s_mp-1153.cif",
+   "sha256": "911e1f31f162d978ea1efbb70db849ea6fe794a3ee5c0dba3e7214bab670ca69",
+   "nat": 3,
+   "composition": {
+    "Li": 2,
+    "S": 1
+   }
+  },
+  "li3ps4_mp-985583.cif": {
+   "path": "db/structures/li3ps4_mp-985583.cif",
+   "sha256": "baa60836570fbe409c6a1edec960f15dad5a0271f2417762c74126a53fd369b9",
+   "nat": 32,
+   "composition": {
+    "Li": 12,
+    "P": 4,
+    "S": 16
+   }
+  }
+ },
+ "note": "받은 그대로 (pymatgen Structure.to cif · P1) — 고르거나 고치지 않았다 · 물은 id ≠ 돌려받은 id 면 MP 의 id 옮김 (둘 다 기록)"
+}

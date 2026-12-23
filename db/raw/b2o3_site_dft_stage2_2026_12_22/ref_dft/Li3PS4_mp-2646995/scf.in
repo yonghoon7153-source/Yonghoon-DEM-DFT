@@ -1,0 +1,58 @@
+&CONTROL
+    calculation = 'vc-relax'
+    prefix = 'ref_Li3PS4_mp-2646995'
+    outdir = './tmp'
+    pseudo_dir = '/data/work/pseudo'
+    disk_io = 'medium'
+    tprnfor = .true.
+    tstress = .true.
+    forc_conv_thr = 1.0d-3
+    etot_conv_thr = 1.0d-5
+    nstep = 200
+/
+&SYSTEM
+    ibrav = 0
+    nat = 8
+    ntyp = 3
+    ecutwfc = 52.0
+    ecutrho = 520.0
+    occupations = 'smearing'
+    smearing = 'gaussian'
+    degauss = 0.01
+    nspin = 1
+    nosym = .true.
+    tot_charge = 0.0
+/
+&ELECTRONS
+    conv_thr = 1.0d-8
+    mixing_mode = 'plain'
+    mixing_beta = 0.3
+    electron_maxstep = 200
+    diagonalization = 'david'
+/
+&IONS
+    ion_dynamics = 'bfgs'
+/
+&CELL
+    cell_dynamics = 'bfgs'
+    press_conv_thr = 0.5
+/
+ATOMIC_SPECIES
+  Li 6.941 li_pbe_v1.4.uspp.F.UPF
+  P 30.974 P.pbe-n-rrkjus_psl.1.0.0.UPF
+  S 32.065 s_pbe_v1.4.uspp.F.UPF
+CELL_PARAMETERS angstrom
+  5.5912340000  0.0000000000  0.0000000000
+  0.0000000000  5.5912340000  0.0000000000
+  2.7956170002  2.7956170002  5.1024089994
+ATOMIC_POSITIONS crystal
+  Li 0.5000000000  0.5000000000  0.0000000000
+  Li 0.7500000000  0.2500000000  0.5000000000
+  Li 0.2500000000  0.7500000000  0.5000000000
+  P 0.0000000000  0.0000000000  0.0000000000
+  S 0.6701740000  0.0962320000  0.2335950000
+  S 0.0962320000  0.6701740000  0.2335950000
+  S 0.3298260000  0.3298260000  0.7664050000
+  S 0.9037680000  0.9037680000  0.7664050000
+K_POINTS automatic
+3 3 3 0 0 0

@@ -1,0 +1,189 @@
+{
+ "schema": "b2o3_site_dft_ref_plan/v1",
+ "purpose": "b2o3_site_dft/dft_reference_vc_relax",
+ "card": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "amendments": [
+  "D-2026-11-28-b2o3-site-dft-amend4-gabia"
+ ],
+ "tool": {
+  "path": "tools/doping/b2o3_site_dft.py",
+  "sha256": "3f2bbb56c420e481503d64b602afc992fba2231489810bea8a20fbe303a2c068"
+ },
+ "pinned_dft": {
+  "path": "tools/doping/b2o3_bo_dft.py",
+  "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+ },
+ "settings": {
+  "calc": "vc-relax",
+  "cell_dynamics": "bfgs",
+  "press_conv_thr_kbar": 0.5,
+  "tstress": true,
+  "relax": {
+   "forc_conv_thr": 0.001,
+   "etot_conv_thr": 1e-05,
+   "nstep": 200,
+   "ion_dynamics": "bfgs"
+  },
+  "k_rule": "ceil(13.9 Å / 축 길이)",
+  "disk_io": "medium",
+  "mixing": null,
+  "mixing_note": "판 고정 (개정 1 믹싱은 57 Å 막대 셀 후보 SCF 에만)"
+ },
+ "pseudo": {
+  "dir": "/data/work/pseudo",
+  "files": {
+   "Li": {
+    "file": "li_pbe_v1.4.uspp.F.UPF",
+    "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+    "md5": "e912e257baa3777c20ea3d68f190483c",
+    "z_valence": 3.0
+   },
+   "B": {
+    "file": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+    "md5": "8c825a5969375aca5c2c6ad5945b3059",
+    "z_valence": 3.0
+   },
+   "O": {
+    "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "sha256": "7c4b6ed541f83d0afdf5c1d3a8c611340f073f3e2b11e95b7963bb2ee26929aa",
+    "md5": "0234752ac141de4415c5fc33072bef88",
+    "z_valence": 6.0
+   },
+   "P": {
+    "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+    "md5": "8b930f418f0a4573dca56cd030ffe088",
+    "z_valence": 5.0
+   },
+   "S": {
+    "file": "s_pbe_v1.4.uspp.F.UPF",
+    "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+    "md5": "88d86576ff6df21479756cfb9bdac1df",
+    "z_valence": 6.0
+   },
+   "Cl": {
+    "file": "cl_pbe_v1.4.uspp.F.UPF",
+    "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+    "md5": "fc6f6913ecf08c9257cb748ef0700058",
+    "z_valence": 7.0
+   }
+  }
+ },
+ "mp_fetch_sha256": "b4bb96a61ee72cb4eb7dde7ed4ae39a6a6343f1824e1d833d975a79fff3772e5",
+ "jobs": {
+  "Li2S_mp-1153": {
+   "file": "sei_li2s_mp-1153.cif",
+   "source": {
+    "kind": "repo",
+    "path": "db/structures/sei_li2s_mp-1153.cif",
+    "sha256": "911e1f31f162d978ea1efbb70db849ea6fe794a3ee5c0dba3e7214bab670ca69"
+   },
+   "composition": {
+    "Li": 2,
+    "S": 1
+   },
+   "n_fu": 1,
+   "nat": 3,
+   "cell_lengths_A": [
+    4.009533739034128,
+    4.009532307134338,
+    4.009533
+   ],
+   "k": [
+    4,
+    4,
+    4
+   ],
+   "mp": "mp-1153",
+   "scf_in_sha256": "4c934985fdbda4faabfb3a9f40235cd9132f5eee00baec1007d10cc8dab0e8de"
+  },
+  "Li3PS4_mp-985583": {
+   "file": "li3ps4_mp-985583.cif",
+   "source": {
+    "kind": "repo",
+    "path": "db/structures/li3ps4_mp-985583.cif",
+    "sha256": "baa60836570fbe409c6a1edec960f15dad5a0271f2417762c74126a53fd369b9"
+   },
+   "composition": {
+    "Li": 12,
+    "P": 4,
+    "S": 16
+   },
+   "n_fu": 4,
+   "nat": 32,
+   "cell_lengths_A": [
+    6.17176593,
+    8.01859859,
+    13.03281824
+   ],
+   "k": [
+    3,
+    2,
+    2
+   ],
+   "mp": "mp-985583",
+   "scf_in_sha256": "a5a64f177c3615f7313efcf8442a87f31c18f94ab3b21f0d0a8f27f890e78ab9"
+  },
+  "Li3PS4_mp-2646995": {
+   "file": "li3ps4_mp-2646995.cif",
+   "source": {
+    "kind": "mp_fetch",
+    "sha256": "cdf045f51f08f11bec9d77793b1c37a70cb73065332248f4d5cf5b2e37ab40a4",
+    "material_id_asked": "mp-2646995",
+    "material_id_returned": "mp-2646995",
+    "db_version": "2026.09.28"
+   },
+   "composition": {
+    "Li": 3,
+    "P": 1,
+    "S": 4
+   },
+   "n_fu": 1,
+   "nat": 8,
+   "cell_lengths_A": [
+    5.591234,
+    5.591234,
+    6.45488392
+   ],
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "mp": "mp-2646995",
+   "scf_in_sha256": "b34baf1c9eecd94b4933a0d08939faae397deb82f978a6e642200ce4998e908d"
+  },
+  "Li3PS4_mp-1097036": {
+   "file": "li3ps4_mp-1097036.cif",
+   "source": {
+    "kind": "mp_fetch",
+    "sha256": "753ba7e7dacfe0daf802dc644d0a888f97fa68a73ed6073cb7168407b609eeea",
+    "material_id_asked": "mp-1097036",
+    "material_id_returned": "mp-1097036",
+    "db_version": "2026.09.28"
+   },
+   "composition": {
+    "Li": 12,
+    "P": 4,
+    "S": 16
+   },
+   "n_fu": 4,
+   "nat": 32,
+   "cell_lengths_A": [
+    6.11139853,
+    7.86250837,
+    13.34790049
+   ],
+   "k": [
+    3,
+    2,
+    2
+   ],
+   "mp": "mp-1097036",
+   "scf_in_sha256": "a349ede7c6eabfda48ec58dc1ddf767cf18a2d9f48b22d787b6b1c11890d0caf"
+  }
+ },
+ "next": "run_force_check_scf.sh (vc-relax 완료 = bfgs converged + 최종 scf) → 판독기 (따로): Li₃PS₄ = 셋 중 f.u. 당 최저"
+}

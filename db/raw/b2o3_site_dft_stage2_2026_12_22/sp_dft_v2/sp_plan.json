@@ -1,0 +1,219 @@
+{
+ "schema": "b2o3_site_dft_sp_plan/v1",
+ "purpose": "b2o3_site_dft/dft_single_point",
+ "card": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "tool": {
+  "path": "tools/doping/b2o3_site_dft.py",
+  "sha256": "4f92d447695eca1558cc9c46f36ca17b68ce495e4b3d25f8ede32762a3804572"
+ },
+ "pinned_dft": {
+  "path": "tools/doping/b2o3_bo_dft.py",
+  "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+ },
+ "settings": {
+  "calc": "scf",
+  "k": [
+   3,
+   3,
+   1
+  ],
+  "disk_io": "medium",
+  "tstress": false,
+  "cell": "UMA 셀 그대로",
+  "DFT": {
+   "ecutwfc": 52.0,
+   "ecutrho": 520.0,
+   "smearing": "gaussian",
+   "degauss": 0.01,
+   "nspin": 1,
+   "conv_thr": 1e-08,
+   "mixing_mode": "plain",
+   "mixing_beta": 0.3,
+   "electron_maxstep": 200,
+   "diagonalization": "david"
+  },
+  "DFT_note": "DFT = 판 고정 값 · mixing 이 null 이 아니면 입력의 믹싱 두 줄은 그 값이다",
+  "mixing": {
+   "mode": "local-TF",
+   "beta": 0.2,
+   "decision": "D-2026-11-25-b2o3-site-dft-amend1"
+  }
+ },
+ "pseudo": {
+  "dir": "/home/kgy/work/pseudo_b2o3s9",
+  "files": {
+   "Li": {
+    "file": "li_pbe_v1.4.uspp.F.UPF",
+    "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+    "md5": "e912e257baa3777c20ea3d68f190483c",
+    "z_valence": 3.0
+   },
+   "B": {
+    "file": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+    "md5": "8c825a5969375aca5c2c6ad5945b3059",
+    "z_valence": 3.0
+   },
+   "O": {
+    "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "sha256": "7c4b6ed541f83d0afdf5c1d3a8c611340f073f3e2b11e95b7963bb2ee26929aa",
+    "md5": "0234752ac141de4415c5fc33072bef88",
+    "z_valence": 6.0
+   },
+   "P": {
+    "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+    "md5": "8b930f418f0a4573dca56cd030ffe088",
+    "z_valence": 5.0
+   },
+   "S": {
+    "file": "s_pbe_v1.4.uspp.F.UPF",
+    "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+    "md5": "88d86576ff6df21479756cfb9bdac1df",
+    "z_valence": 6.0
+   },
+   "Cl": {
+    "file": "cl_pbe_v1.4.uspp.F.UPF",
+    "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+    "md5": "fc6f6913ecf08c9257cb748ef0700058",
+    "z_valence": 7.0
+   }
+  }
+ },
+ "sp_pick_manifest_sha256": "8446309a7bbbf1ce26ebabab2130f8272a17aef84797b96b589939831300f1cb",
+ "jobs": {
+  "BMLi_00": {
+   "scf_in_sha256": "55e0153675e92aa48e8adfecf62272935a380dc33a9c69e4a9fbe24b03751645",
+   "xyz": "sp_selected/BMLi_00.xyz",
+   "xyz_sha256": "550c0213d8e50acf316c8da49ff2febd50fa24218271bd792a0ee458c4b51eff",
+   "site": "B-Li",
+   "family": "O-P",
+   "base": "BMLi_00",
+   "E_uma_eV": -515.6387745129808,
+   "end_motif": "O-P",
+   "nat": 120
+  },
+  "BMLi_01": {
+   "scf_in_sha256": "59921774d7aec1115d1ea9f96e0718e616db4ecc4b1b3dddc5f7cbcdcc404539",
+   "xyz": "sp_selected/BMLi_01.xyz",
+   "xyz_sha256": "0f03f7767894eca15ad8ad7bf5491a213d21bb3da5733489fbf4e618476f4104",
+   "site": "B-Li",
+   "family": "O-P",
+   "base": "BMLi_01",
+   "E_uma_eV": -517.519828767735,
+   "end_motif": "O-P",
+   "nat": 120
+  },
+  "BMLi_01_OB": {
+   "scf_in_sha256": "2c4a855234be49cfe0a83b87c9fb6eb44975f5396d8ce9afacfeddaa7261543f",
+   "xyz": "sp_selected/BMLi_01_OB.xyz",
+   "xyz_sha256": "a5c176e1f76afd5639cdf337e694d9c68ab6ea50828541843c883fe06882c769",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_01",
+   "E_uma_eV": -518.3159313595883,
+   "end_motif": "mixed",
+   "nat": 120
+  },
+  "BMLi_03_OB": {
+   "scf_in_sha256": "9f53c1770c7fc33e8321e8212a86cbf0f9fb50cc76670c400a03e4a321aa4c6d",
+   "xyz": "sp_selected/BMLi_03_OB.xyz",
+   "xyz_sha256": "fd1c625521466230dbfdbbccc494c1ea7da11a2d8ac847dbe1da2da9cae3f9a2",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_03",
+   "E_uma_eV": -516.7507575766464,
+   "end_motif": "mixed",
+   "nat": 120
+  },
+  "BMLi_04": {
+   "scf_in_sha256": "ed3bf906f45018cba8cb1fac1e8f82267c143cae6f6c27334137fdc96e427132",
+   "xyz": "sp_selected/BMLi_04.xyz",
+   "xyz_sha256": "e24878f4550c5b15ac2df6d27fcd2f826a0d332ed5054471c2ae12f6ba1e7963",
+   "site": "B-Li",
+   "family": "O-P",
+   "base": "BMLi_04",
+   "E_uma_eV": -517.0098785781558,
+   "end_motif": "O-P",
+   "nat": 120
+  },
+  "BMLi_04_OB": {
+   "scf_in_sha256": "ec6eec1f65f58219de54e131941a52d4d93800082b60a19f7702c98bc2d45a56",
+   "xyz": "sp_selected/BMLi_04_OB.xyz",
+   "xyz_sha256": "33b65f91f5579972bc2f8e38488d9baf78a27063b434413a2993727ef042d3ee",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_04",
+   "E_uma_eV": -517.3397344196197,
+   "end_motif": "O-B",
+   "nat": 120
+  },
+  "BMP_00_OB": {
+   "scf_in_sha256": "637e32549e7aefcd5d13f0a79b06eafde5baabdbd14856862c86fb95504287f7",
+   "xyz": "sp_selected/BMP_00_OB.xyz",
+   "xyz_sha256": "c330402c42261981179790d15697eded1ce722cf374119031998cfe4f9f43ec4",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_00",
+   "E_uma_eV": -543.8331912396885,
+   "end_motif": "O-B",
+   "nat": 128
+  },
+  "BMP_01_OB": {
+   "scf_in_sha256": "33d4fbbad60614b7e8945c175f582064079909dd72b1a80fd31cef45b9c4f0aa",
+   "xyz": "sp_selected/BMP_01_OB.xyz",
+   "xyz_sha256": "8d80174ebe27587eb7ab344f8c297f9aef1713d2a0f7481be65c4ecd0aab6711",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_01",
+   "E_uma_eV": -543.541327991201,
+   "end_motif": "O-B",
+   "nat": 128
+  },
+  "BMP_02": {
+   "scf_in_sha256": "dfc2a672e9d6fa2b0253afd5894e52932bb3834bd9931faaf21515d53f440228",
+   "xyz": "sp_selected/BMP_02.xyz",
+   "xyz_sha256": "a87b9fccb6f3ec36d3d08eace2535a1d311ba5b692ca954e054fff6b1f486fe8",
+   "site": "B-P",
+   "family": "O-P",
+   "base": "BMP_02",
+   "E_uma_eV": -542.606978531799,
+   "end_motif": "O-P",
+   "nat": 128
+  },
+  "BMP_04": {
+   "scf_in_sha256": "9e361de1e338eb1b6d55ba9ed37486b48336092072be7be65a623f042768e5a2",
+   "xyz": "sp_selected/BMP_04.xyz",
+   "xyz_sha256": "15128b752f518261a4f027c164554ca54f37102703233a8fdf65c991145e43b0",
+   "site": "B-P",
+   "family": "O-P",
+   "base": "BMP_04",
+   "E_uma_eV": -542.8207379111375,
+   "end_motif": "O-P",
+   "nat": 128
+  },
+  "BMP_04_OB": {
+   "scf_in_sha256": "0d52165b34b71937d715ddd53616e22e47419af7162fc0a800f96cce9468abd6",
+   "xyz": "sp_selected/BMP_04_OB.xyz",
+   "xyz_sha256": "2f6ec557171cf611a69ae2415c87b9c1dfde6de9879e1ef287560aef9fc3ea4f",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_04",
+   "E_uma_eV": -544.108580668034,
+   "end_motif": "O-B",
+   "nat": 128
+  },
+  "BMP_05": {
+   "scf_in_sha256": "ef30392514938ffbf4f440fe1274620d9be0e6ffecbc60a06f1ca91298b4b236",
+   "xyz": "sp_selected/BMP_05.xyz",
+   "xyz_sha256": "5da5e8bb872cf897fb336fcae43a6058d39488fecb21944f250c828d42ba96ca",
+   "site": "B-P",
+   "family": "O-P",
+   "base": "BMP_05",
+   "E_uma_eV": -542.6463483103338,
+   "end_motif": "O-P",
+   "nat": 128
+  }
+ }
+}

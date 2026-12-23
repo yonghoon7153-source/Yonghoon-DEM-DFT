@@ -1,0 +1,212 @@
+{
+ "schema": "b2o3_site_dft_relax_plan/v1",
+ "purpose": "b2o3_site_dft/dft_relax_stage2",
+ "card": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "amendments": [
+  "D-2026-11-25-b2o3-site-dft-amend1",
+  "D-2026-11-28-b2o3-site-dft-amend4-gabia"
+ ],
+ "tool": {
+  "path": "tools/doping/b2o3_site_dft.py",
+  "sha256": "3f2bbb56c420e481503d64b602afc992fba2231489810bea8a20fbe303a2c068"
+ },
+ "pinned_dft": {
+  "path": "tools/doping/b2o3_bo_dft.py",
+  "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+ },
+ "sp_read": {
+  "sha256": "c236beb5413c87d486656ff9eecd0aa69de4b2dde69bf5052912eb9ac5c81338"
+ },
+ "sp_plan": {
+  "sha256": "ffb21b1321540ae117e22227725506c62c4d887ecb51f39272f68f3f92e02ac8"
+ },
+ "sp_pick_manifest_sha256": "8446309a7bbbf1ce26ebabab2130f8272a17aef84797b96b589939831300f1cb",
+ "picks": {
+  "B-P": [
+   "BMP_04_OB",
+   "BMP_00_OB"
+  ],
+  "B-Li": [
+   "BMLi_01_OB"
+  ]
+ },
+ "order": [
+  "BMP_04_OB",
+  "BMLi_01_OB",
+  "BMP_00_OB"
+ ],
+ "ref_cell": {
+  "host_sha256": "dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6",
+  "supercell": [
+   1,
+   1,
+   2
+  ],
+  "host_volume_A3": 2432.7643618683305,
+  "scale": 1.0004883193215957,
+  "cellpar": [
+   7.010518725806257,
+   7.010523303708238,
+   70.1052398150678,
+   60.00001003364052,
+   59.999988432423876,
+   60.00001388949467
+  ],
+  "V0_A3": 2436.33,
+  "volume_A3": 2436.329999999998
+ },
+ "settings": {
+  "calc": "relax",
+  "k": [
+   3,
+   3,
+   1
+  ],
+  "disk_io": "medium",
+  "tstress": true,
+  "relax": {
+   "forc_conv_thr": 0.001,
+   "etot_conv_thr": 1e-05,
+   "nstep": 200,
+   "ion_dynamics": "bfgs"
+  },
+  "mixing": {
+   "mode": "local-TF",
+   "beta": 0.2,
+   "decision": "D-2026-11-25-b2o3-site-dft-amend1"
+  },
+  "cell": "고정 기준 셀 (host × (1,1,2) · V₀ 등방 스케일)"
+ },
+ "pseudo": {
+  "dir": "/data/work/pseudo",
+  "files": {
+   "Li": {
+    "file": "li_pbe_v1.4.uspp.F.UPF",
+    "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+    "md5": "e912e257baa3777c20ea3d68f190483c",
+    "z_valence": 3.0
+   },
+   "B": {
+    "file": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+    "md5": "8c825a5969375aca5c2c6ad5945b3059",
+    "z_valence": 3.0
+   },
+   "O": {
+    "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "sha256": "7c4b6ed541f83d0afdf5c1d3a8c611340f073f3e2b11e95b7963bb2ee26929aa",
+    "md5": "0234752ac141de4415c5fc33072bef88",
+    "z_valence": 6.0
+   },
+   "P": {
+    "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+    "md5": "8b930f418f0a4573dca56cd030ffe088",
+    "z_valence": 5.0
+   },
+   "S": {
+    "file": "s_pbe_v1.4.uspp.F.UPF",
+    "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+    "md5": "88d86576ff6df21479756cfb9bdac1df",
+    "z_valence": 6.0
+   },
+   "Cl": {
+    "file": "cl_pbe_v1.4.uspp.F.UPF",
+    "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+    "md5": "fc6f6913ecf08c9257cb748ef0700058",
+    "z_valence": 7.0
+   }
+  }
+ },
+ "jobs": {
+  "BMP_04_OB": {
+   "priority": 1,
+   "dir": "r1_BMP_04_OB",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_04",
+   "nat": 128,
+   "xyz": "sp_selected/BMP_04_OB.xyz",
+   "xyz_sha256": "2f6ec557171cf611a69ae2415c87b9c1dfde6de9879e1ef287560aef9fc3ea4f",
+   "sp_E_eV": -35808.62357936934,
+   "geometry": {
+    "uma_cellpar": [
+     6.886870222196768,
+     6.91047377353188,
+     70.53480273564942,
+     60.58036054828233,
+     60.91776706601689,
+     59.83411168536615
+    ],
+    "uma_volume_A3": 2397.047759128346,
+    "shape_diff": {
+     "len_rel_max": 0.017637568409072185,
+     "angle_deg_max": 0.9177786335930165
+    },
+    "min_pair_before_A": 1.3608107968089518,
+    "min_pair_after_A": 1.3810763952671192
+   },
+   "scf_in_sha256": "3a579715a474c999e9cce659903f726127ef1e52ab2a80b4856ec33da7e58918"
+  },
+  "BMLi_01_OB": {
+   "priority": 2,
+   "dir": "r2_BMLi_01_OB",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_01",
+   "nat": 120,
+   "xyz": "sp_selected/BMLi_01_OB.xyz",
+   "xyz_sha256": "a5c176e1f76afd5639cdf337e694d9c68ab6ea50828541843c883fe06882c769",
+   "sp_E_eV": -34204.19975426653,
+   "geometry": {
+    "uma_cellpar": [
+     6.9940329740053855,
+     6.984992673560256,
+     69.50756805047305,
+     59.397688389662285,
+     59.29320330290544,
+     59.86771498069844
+    ],
+    "uma_volume_A3": 2374.730862803845,
+    "shape_diff": {
+     "len_rel_max": 0.008525350832140025,
+     "angle_deg_max": 0.7067851295184369
+    },
+    "min_pair_before_A": 1.3855543117117377,
+    "min_pair_after_A": 1.4117603588150682
+   },
+   "scf_in_sha256": "0026b45397d6a39d35d19d2043040b81d26e112bc747deff978d7246ec08bfa7"
+  },
+  "BMP_00_OB": {
+   "priority": 3,
+   "dir": "r3_BMP_00_OB",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_00",
+   "nat": 128,
+   "xyz": "sp_selected/BMP_00_OB.xyz",
+   "xyz_sha256": "c330402c42261981179790d15697eded1ce722cf374119031998cfe4f9f43ec4",
+   "sp_E_eV": -35808.40908276007,
+   "geometry": {
+    "uma_cellpar": [
+     6.931332293112368,
+     6.985581409539939,
+     70.41981522007855,
+     60.247132572351276,
+     59.88931387598544,
+     59.99199833630425
+    ],
+    "uma_volume_A3": 2413.3007017255036,
+    "shape_diff": {
+     "len_rel_max": 0.011295374249896425,
+     "angle_deg_max": 0.24712253871075518
+    },
+    "min_pair_before_A": 1.355887778641135,
+    "min_pair_after_A": 1.3639533962350525
+   },
+   "scf_in_sha256": "603e328744ea9218ef40a2dfffacaeec24921213021472d7d5706ae0cfd71295"
+  }
+ },
+ "next": "run_force_check_scf.sh (GPU 독점) → 판독기 (따로 · 결과 전 커밋): bfgs 수렴 · 자리 값 = 이완한 것 중 최저 · 압력 어림 · 기준상 · k 탐침 → D"
+}

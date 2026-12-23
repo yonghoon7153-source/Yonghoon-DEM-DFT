@@ -1,0 +1,23 @@
+[11-28 23:28:59] GPU 빌드 → 랭크 1 (GPU 하나당 랭크 하나)
+[11-28 23:29:00] MPI 를 바이너리에서 읽었다: /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/lib/libmpi.so.40
+[11-28 23:29:00]   prefix=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi · mpirun=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun
+[11-28 23:29:00]   ⚠ libnvomp + libgomp 동시 링크 — OMP_NUM_THREADS=1 로 고정(libgomp: TODO 회피)
+[11-28 23:29:00] 코어: 물리 10 · 논리 20 → 랭크 1
+[11-28 23:29:00] 설정 균일성 ✓ (4점 동일 · key e112fb05)
+               occupations = 'smearing'
+               mixing_mode = 'plain'
+               electron_maxstep = 200
+[11-28 23:29:00] 점 4개 · /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun --oversubscribe -np 1 · pw.x=/data/apps/qe-7.4.1-gpu/bin/pw.x · pseudo=/data/work/pseudo
+[11-28 23:29:00]   VRAM 여유 48539 MiB (문턱 40000)
+[11-28 23:29:00]   GPU 독점 확인 (다른 compute 프로세스 0)
+[11-28 23:29:28] ✓ Li2S_mp-1153  0분
+[11-28 23:29:28]   VRAM 여유 48539 MiB (문턱 40000)
+[11-28 23:29:28]   GPU 독점 확인 (다른 compute 프로세스 0)
+[11-28 23:49:09] ✓ Li3PS4_mp-1097036  19분
+[11-28 23:49:09]   VRAM 여유 48539 MiB (문턱 40000)
+[11-28 23:49:09]   GPU 독점 확인 (다른 compute 프로세스 0)
+[11-28 23:50:17] ✓ Li3PS4_mp-2646995  1분
+[11-28 23:50:17]   VRAM 여유 48539 MiB (문턱 40000)
+[11-28 23:50:17]   GPU 독점 확인 (다른 compute 프로세스 0)
+[11-29 00:05:22] ✓ Li3PS4_mp-985583  15분
+[11-29 00:05:22] 끝 — 완료 4 · 건너뜀 0 · 실패 0 · 총 36분

@@ -1,0 +1,42 @@
+{
+ "what": "machine names, addresses, mail and home paths replaced by <host> <ip> <mail> <home> before commit; every other byte unchanged",
+ "files": {
+  "relax_dft/r1_BMP_04_OB/scf.out": {
+   "sha256_before_masking": "0182804969bdb682ac0a4e82b337d285598e210bac4ee84a376edad4633b15b9",
+   "masked": {
+    "host": 15
+   },
+   "lines": [
+    31664,
+    31665,
+    31666,
+    31667,
+    31668,
+    31680,
+    31681,
+    31682,
+    31683,
+    31684,
+    31685,
+    135056,
+    139360,
+    140463,
+    143941
+   ]
+  },
+  "relax_dft/r3_BMP_00_OB/scf.out": {
+   "sha256_before_masking": "ba62f792d0b85947e116b583ba01f0172fe6963798c0948cf7686626e0598bfc",
+   "masked": {
+    "host": 5,
+    "ip": 10
+   },
+   "lines": [
+    114088,
+    138353,
+    160165,
+    183222,
+    207188
+   ]
+  }
+ }
+}

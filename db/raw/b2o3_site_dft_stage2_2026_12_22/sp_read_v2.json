@@ -1,0 +1,267 @@
+{
+ "kind": "b2o3_site_dft_sp_read/v1",
+ "card": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "tool": {
+  "path": "tools/doping/b2o3_site_dft.py",
+  "sha256": "4f92d447695eca1558cc9c46f36ca17b68ce495e4b3d25f8ede32762a3804572"
+ },
+ "pinned_dft": {
+  "path": "tools/doping/b2o3_bo_dft.py",
+  "sha256": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b"
+ },
+ "plan": {
+  "path": "/home/kgy/work/runs/b2o3_site_dft_2026_11_23/sp_dft_v2/sp_plan.json",
+  "sha256": "ffb21b1321540ae117e22227725506c62c4d887ecb51f39272f68f3f92e02ac8",
+  "tool_sha256_at_inputs": "4f92d447695eca1558cc9c46f36ca17b68ce495e4b3d25f8ede32762a3804572"
+ },
+ "gates": {
+  "G1": "단일점 12/12 — 출력 검사 (판 고정 out_problems · stage sp) 통과",
+  "G2": "입력 12 = 계획 = 같은 인자로 다시 만든 입력 (sha256) · sp_pick manifest · 유사포텐셜 같음"
+ },
+ "settings_from_plan": {
+  "mixing": {
+   "mode": "local-TF",
+   "beta": 0.2,
+   "decision": "D-2026-11-25-b2o3-site-dft-amend1"
+  },
+  "disk_io": "medium",
+  "k": [
+   3,
+   3,
+   1
+  ]
+ },
+ "relax_window_eV": 0.3,
+ "rows": [
+  {
+   "name": "BMLi_01_OB",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_01",
+   "E_Ry": -2513.96231306,
+   "E_eV": -34204.19975426653,
+   "E_uma_eV": -518.3159313595883,
+   "end_motif": "mixed",
+   "nat": 120,
+   "nk": 5,
+   "scf_out_sha256": "3dfb0370a8446500e07f080822e2b399585149cde60c0f4d7d54346e0033b080",
+   "dE_site_min_eV": 0.0
+  },
+  {
+   "name": "BMLi_01",
+   "site": "B-Li",
+   "family": "O-P",
+   "base": "BMLi_01",
+   "E_Ry": -2513.90598634,
+   "E_eV": -34203.433390199585,
+   "E_uma_eV": -517.519828767735,
+   "end_motif": "O-P",
+   "nat": 120,
+   "nk": 5,
+   "scf_out_sha256": "0bd5bf0b996b8a2e64401e250bc47743ad316d96aea8351ae68adcf3304357e5",
+   "dE_site_min_eV": 0.7663640669416054
+  },
+  {
+   "name": "BMLi_04_OB",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_04",
+   "E_Ry": -2513.88761598,
+   "E_eV": -34203.18344871887,
+   "E_uma_eV": -517.3397344196197,
+   "end_motif": "O-B",
+   "nat": 120,
+   "nk": 5,
+   "scf_out_sha256": "a6536e7cbf1aa07bfa7a3bd3881fa2fb91aad332d9628e16ca506161dc89a9ce",
+   "dE_site_min_eV": 1.0163055476587033
+  },
+  {
+   "name": "BMLi_04",
+   "site": "B-Li",
+   "family": "O-P",
+   "base": "BMLi_04",
+   "E_Ry": -2513.86773713,
+   "E_eV": -34202.91298318613,
+   "E_uma_eV": -517.0098785781558,
+   "end_motif": "O-P",
+   "nat": 120,
+   "nk": 5,
+   "scf_out_sha256": "93de3d9b399373fb82f983bdcfa5d5ddfdc232bbb9e823c20cc04ae9339cfb7a",
+   "dE_site_min_eV": 1.2867710803984664
+  },
+  {
+   "name": "BMLi_03_OB",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_03",
+   "E_Ry": -2513.85498721,
+   "E_eV": -34202.739511687265,
+   "E_uma_eV": -516.7507575766464,
+   "end_motif": "mixed",
+   "nat": 120,
+   "nk": 5,
+   "scf_out_sha256": "d76c69b7713ff074670e8d4a39116575f62a409d7f9eef1259c591f86beb2aa6",
+   "dE_site_min_eV": 1.4602425792618305
+  },
+  {
+   "name": "BMLi_00",
+   "site": "B-Li",
+   "family": "O-P",
+   "base": "BMLi_00",
+   "E_Ry": -2513.76696333,
+   "E_eV": -34201.541885788494,
+   "E_uma_eV": -515.6387745129808,
+   "end_motif": "O-P",
+   "nat": 120,
+   "nk": 5,
+   "scf_out_sha256": "ad8ba0ada3a982b0b2df1d8caa2a40573740ebeb98fa33c51ebf49dc5f6cef39",
+   "dE_site_min_eV": 2.6578684780324693
+  },
+  {
+   "name": "BMP_04_OB",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_04",
+   "E_Ry": -2631.88528917,
+   "E_eV": -35808.62357936934,
+   "E_uma_eV": -544.108580668034,
+   "end_motif": "O-B",
+   "nat": 128,
+   "nk": 5,
+   "scf_out_sha256": "ab0567fd8d81e1f88e7d4eeb72c10a1cc012c18ba640c2ba6d4da7c448e3bf75",
+   "dE_site_min_eV": 0.0
+  },
+  {
+   "name": "BMP_00_OB",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_00",
+   "E_Ry": -2631.86952396,
+   "E_eV": -35808.40908276007,
+   "E_uma_eV": -543.8331912396885,
+   "end_motif": "O-B",
+   "nat": 128,
+   "nk": 5,
+   "scf_out_sha256": "9edd8159714507eef519b825b8618dd3f1cec0e9ea191e2566ebe602a70139ed",
+   "dE_site_min_eV": 0.2144966092746472
+  },
+  {
+   "name": "BMP_01_OB",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_01",
+   "E_Ry": -2631.85557605,
+   "E_eV": -35808.21931177689,
+   "E_uma_eV": -543.541327991201,
+   "end_motif": "O-B",
+   "nat": 128,
+   "nk": 5,
+   "scf_out_sha256": "d2134284c35db1111629afebaf191b696c7511b038f2e55a4c5e670675975505",
+   "dE_site_min_eV": 0.4042675924501964
+  },
+  {
+   "name": "BMP_04",
+   "site": "B-P",
+   "family": "O-P",
+   "base": "BMP_04",
+   "E_Ry": -2631.79398596,
+   "E_eV": -35807.38133591294,
+   "E_uma_eV": -542.8207379111375,
+   "end_motif": "O-P",
+   "nat": 128,
+   "nk": 5,
+   "scf_out_sha256": "50c6d825ad9fcd13ab906ad9e98411bfad43f48e0875ce51ff0e09b383d33a6f",
+   "dE_site_min_eV": 1.242243456399592
+  },
+  {
+   "name": "BMP_05",
+   "site": "B-P",
+   "family": "O-P",
+   "base": "BMP_05",
+   "E_Ry": -2631.7874534,
+   "E_eV": -35807.29245590627,
+   "E_uma_eV": -542.6463483103338,
+   "end_motif": "O-P",
+   "nat": 128,
+   "nk": 5,
+   "scf_out_sha256": "c3f31c084a9224de6806d55cc2ea2c398d97737dc2d59b3c843ab777767113e8",
+   "dE_site_min_eV": 1.3311234630746185
+  },
+  {
+   "name": "BMP_02",
+   "site": "B-P",
+   "family": "O-P",
+   "base": "BMP_02",
+   "E_Ry": -2631.78146652,
+   "E_eV": -35807.211000254225,
+   "E_uma_eV": -542.606978531799,
+   "end_motif": "O-P",
+   "nat": 128,
+   "nk": 5,
+   "scf_out_sha256": "21a9d98ba5080dc3354472b512f2efb9e9e6c7038702fe0406a68e4138326992",
+   "dE_site_min_eV": 1.4125791151163867
+  }
+ ],
+ "sites": {
+  "B-P": {
+   "dft_order": [
+    "BMP_04_OB",
+    "BMP_00_OB",
+    "BMP_01_OB",
+    "BMP_04",
+    "BMP_05",
+    "BMP_02"
+   ],
+   "uma_order": [
+    "BMP_04_OB",
+    "BMP_00_OB",
+    "BMP_01_OB",
+    "BMP_04",
+    "BMP_05",
+    "BMP_02"
+   ],
+   "relax_pick": [
+    "BMP_04_OB",
+    "BMP_00_OB"
+   ],
+   "second_gap_eV": 0.2144966092746472,
+   "lowest_family": "O-B",
+   "family_min_eV": {
+    "O-P": -35807.38133591294,
+    "O-B": -35808.62357936934
+   },
+   "O-B_minus_O-P_eV": -1.242243456399592
+  },
+  "B-Li": {
+   "dft_order": [
+    "BMLi_01_OB",
+    "BMLi_01",
+    "BMLi_04_OB",
+    "BMLi_04",
+    "BMLi_03_OB",
+    "BMLi_00"
+   ],
+   "uma_order": [
+    "BMLi_01_OB",
+    "BMLi_01",
+    "BMLi_04_OB",
+    "BMLi_04",
+    "BMLi_03_OB",
+    "BMLi_00"
+   ],
+   "relax_pick": [
+    "BMLi_01_OB"
+   ],
+   "second_gap_eV": 0.7663640669416054,
+   "lowest_family": "O-B",
+   "family_min_eV": {
+    "O-P": -34203.433390199585,
+    "O-B": -34204.19975426653
+   },
+   "O-B_minus_O-P_eV": -0.7663640669416054
+  }
+ },
+ "판정_아님": "자리 사이 D 는 기준상 · 이온 이완 · 압력 어림 · k 탐침 뒤에만 낸다 (카드 4) — 단일점 에너지를 자리 사이에서 빼지 않는다 (조성이 다르다)",
+ "next": "단계_2 — 자리마다 relax_pick 을 고정 기준 셀 (V₀ 2436.33 Å³ · 등방 스케일) 로 옮겨 이온 이완 (카드 4 · 입력 도구는 따로) · 이완 SCF 도 같은 믹싱 (settings_from_plan.mixing · 개정 1)"
+}
