@@ -3,7 +3,7 @@ title: Zn 배터리 첫 점검 — hit2 CPU ORCA 한 줄 (ORCA 옮기기 · 0 ·
 date: 2026-12-23
 updated: 2026-12-23
 tags: [zn-battery, Zn 배터리, orca, cpu, hit2, paste-blocks, step0, step1]
-status: ⏩ hit2 에서 도는 중 (사용자가 12-23 15:17:31 에 붙임) · 끝나면 '끝난 뒤' 의 한 줄 · 카드 비준됨 (사용자 12-23) · 시작 스크립트 지문 d926ba0a04b50beb
+status: ⏹ hit2 에서는 끝 (12-23 19:08 에 세우고 결과를 올림 · 9a52db1e0) · 남은 잡은 kgy 에서 (kb/projects/zn_step0_kgy_block_2026_12_23.md) · 여기 줄은 다시 붙이지 않는다
 confidence: medium
 verificationStatus: unverified
 explored: false
