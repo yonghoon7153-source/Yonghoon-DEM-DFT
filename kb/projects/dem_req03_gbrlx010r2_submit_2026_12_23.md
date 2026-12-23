@@ -3,7 +3,7 @@ title: "DEM 03 2 단계 gbrlx010r2 — 010 을 멈춘 구조에서 한 번 더 �
 date: 2026-12-23
 updated: 2026-12-23
 tags: [dem, w_ad, grain-boundary, ibb, block]
-status: 붙일 수 있는 판 — 가짜 HOME 시험 70/70 · 변이 49/49 · 이어받기는 진짜 QE 7.4 작은 모형으로 확인 · 설정은 원장에 제안 (proposed)
+status: 붙일 수 있는 판 — 가짜 HOME 시험 70/70 · 변이 49/49 · 이어받기는 진짜 QE 7.4 작은 모형으로 확인 · ✅ 제출됨 = 잡 436627 (110 뒤 대기 · 12-23) · 설정 비준됨 (사용자 12-23 '권고대로')
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -15,8 +15,10 @@ evidenceScope: multi-source-primary
 
 # DEM 03 2 단계 gbrlx010r2 — 010 을 멈춘 구조에서 한 번 더 잇기
 
-허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` · 결정 `D-2026-12-23-dem-req03-gbrlx010-rerun-r1-amend3-second-continuation` (**proposed** — 설정은 Claude 제안이고 사용자가 확인하면 active 로 올린다).
+허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` · 결정 `D-2026-12-23-dem-req03-gbrlx010-rerun-r1-amend3-second-continuation` (**active** — 사용자 12-23 *'권고대로'*).
 사용자 12-23: *'110 기존꺼 이어서 할 수 있게 처리해놔'* · *'010은 그럼 dependency로 걸어놔줘'* · *'그리고 time limit 걸지마 우리 잘 모르니까 ㅇㅇ'*.
+
+✅ **제출됨 (12-23 · 사용자 화면 14:08:39)** — 잡 **436627** · `PD (Dependency)` · 앞 잡 436457 (110). 다시 붙이지 않는다. `squeue` 의 NODES 2 는 기다리는 잡에 Slurm 이 적는 어림이다 (`scontrol show job 436627 | grep -o 'NumNodes=[^ ]*'` 이 `1-1` 이나 `1` 이면 한 노드).
 
 ## 1. 붙일 줄 (ibb 로그인 노드 · 한 번)
 
@@ -62,8 +64,8 @@ watch -n 30 'squeue -u "$USER"; KIND="입계 이완" VERDICT=gates bash $HOME/wo
 
 ## 4. 못 하는 것 · 남은 일
 
-- 이어 돌려도 끝까지 풀린다는 보장은 없다. 또 막히면 010 은 '값 없음' 으로 닫는다 (제안 ①).
+- 이어 돌려도 끝까지 풀린다는 보장은 없다. 또 막히면 010 은 '값 없음' 으로 닫는다 (결정 ①).
 - 110 이 메모리로 멈추면 010r2 가 바로 시작한다. 110 을 다시 돌리는 길 (S 종을 둘로 나누기) 은 따로 정한다.
 - 판독기 (`gb_rigid_separation.py`) 는 아직 두 번째 다시 돌리기를 모른다 — W 를 보기 전에 읽는 길을 넣고 시험한다. 그 전에는 거부한다.
-- 010r1 을 회수하면 `gb_relax_rerun2.py input --r1 <회수본>` 이 만든 글이 ibb 의 봉인 입력과 글자까지 같은지 본다.
+- 010r1 회수본 (`f1ceedc5d`) 에서 `gb_relax_rerun2.py input` 으로 다시 만든 입력의 sha256 = `3640e3a6ac9bc967…` — 010r2 를 회수하면 ibb 의 봉인 입력과 글자까지 같은지 이 지문으로 본다.
 - 대기하는 동안 이어받기 자리를 지우거나 바꾸면 안 된다 (`~/work/ibb_jobs/state_gbrlx010r2` · `~/work/ibb_jobs/gbrlx010r1_433743`).

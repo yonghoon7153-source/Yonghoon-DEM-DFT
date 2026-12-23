@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """test_zn_day1_block.py — gabia 블록 (kb/projects/zn_step0_gabia_block_2026_12_23.md) 을 문서에서 뽑아 가짜 집에서 돌려 본다.
+  --hit2 를 주면 hit2 판 (kb/projects/zn_step0_hit2_block_2026_12_23.md 의 붙이는 한 줄 → tools/zn/start_zn_hit2.sh) 을 같은 경우들로 돌린다.
 
   python3 tools/zn/test_zn_day1_block.py            (전부 + 도구 넷의 자체 시험 · 진짜 tmux 가 있어야 한다)
   python3 tools/zn/test_zn_day1_block.py 이름 …      (고른 것만)
   python3 tools/zn/test_zn_day1_block.py --show 이름  (그 자리의 화면을 그대로 찍는다)
+  python3 tools/zn/test_zn_day1_block.py --hit2 [이름 …]   (hit2 판 · 가짜 ssh 로 ORCA 를 옮기는 것부터)
 
 가짜 집: `/data/` 를 임시 폴더로 바꾼다 — 작은 git 저장소 (가지 이름 같음) · 사용자가 고쳐 둔 메인 폴더 · GPU 체인 흉내 tmux 세션 ·
   가짜 ORCA (tools/zn/fake_orca.py) · 가짜 ldd · mpirun. tmux 서버는 이 시험 전용 폴더 (TMUX_TMPDIR) 에 띄우고 그것만 닫는다.
@@ -31,6 +33,10 @@ DOC = os.environ.get("ZN_BLOCK_DOC") or os.path.join(REPO, "kb", "projects", "zn
 SETDIR = "db/inputs/zn_binder_cluster_2026_12_23"
 CARD = "db/properties/zn_binder_cluster_estimand_2026_12_23.json"
 BR = "claude/friendly-meitner-lldvar"
+HIT2 = "--hit2" in sys.argv
+if HIT2:
+    DOC = os.environ.get("ZN_BLOCK_DOC") or os.path.join(REPO, "kb", "projects", "zn_step0_hit2_block_2026_12_23.md")
+URL = "https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT"
 OK = BAD = 0
 SHOW = False
 SCREENS = []          # 시험이 본 화면 전부 — 문서의 '멈췄을 때' 표가 옮긴 글과 맞댄다
@@ -78,7 +84,31 @@ class Home:
         with open(os.path.join(self.main, "README.md"), "a") as f:          # 사용자가 고쳐 둔 줄 — 블록이 건드리면 안 된다
             f.write("user edit\n")
         self.block = fences()[0].replace("/data/", self.root + "/data/"); self.watch = fences()[1].strip().replace("/data/", self.root + "/data/")
+        if HIT2:
+            self.hit2()
         self.tm("new-session", "-d", "-s", "b2o3_chain", "sleep 900")          # 이미 도는 tmux 서버 · 남의 세션
+
+    def exe(self, rel, text):
+        p = os.path.join(self.root, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w") as f:
+            f.write(text)
+        os.chmod(p, 0o755)
+
+    def hit2(self):
+        """hit2 — 저장소 사본 없음 · ORCA 와 MPI 는 다른 기계 (가짜 ssh) 의 ~/apps 에 있다 · ldd · mpirun 은 가짜."""
+        home = self.env["HOME"]; self.W = os.path.join(home, "work/zn_day1_repo"); self.R = os.path.join(home, "work/runs/zn_binder_cluster_2026_12_23")
+        for k in ("uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"):
+            sh(["git", "-C", self.origin, "config", k, "true"], env=self.env)
+        far = os.path.join(self.root, "far/apps"); os.makedirs(far)
+        os.rename(os.path.join(self.root, "data/apps/orca-6.1.1"), os.path.join(far, "orca-6.1.1"))
+        mpirun = "#!/bin/sh\ncase \" $* \" in *' --version '*) echo 'mpirun (Open MPI) 4.1.6';; *) echo rank0; echo rank1;; esac\n"
+        self.exe("far/apps/openmpi-4.1.6/bin/mpirun", mpirun); self.exe("far/apps/openmpi-4.1.6/lib/libmpi.so.40", "")
+        self.exe("bin/ssh", f"#!/bin/sh\n[ \"$1\" = kgy@test ] || {{ echo 'ssh: no such host' >&2; exit 255; }}\nshift; HOME={self.root}/far exec sh -c \"$*\"\n")
+        self.exe("data/apps/bin/ldd", "#!/bin/sh\nfor l in $(echo \"$LD_LIBRARY_PATH\" | tr ':' ' '); do [ -e $l/BROKEN ] && { echo '\tlibhwloc.so.15 => not found'; exit 0; }; [ -e $l/libmpi.so.40 ] && { echo \"\tlibmpi.so.40 => $l/libmpi.so.40 (0x1)\"; exit 0; }; done; echo '\tlibmpi.so.40 => not found'\n")
+        self.exe("bin/curl", f"#!/bin/sh\necho curl >> {self.root}/curl.log; while [ $# -gt 0 ]; do [ \"$1\" = -o ] && o=$2; shift; done; [ -e {self.root}/mm ] || exit 22; cp {self.root}/mm $o\n")
+        self.env["PATH"] = os.path.join(self.root, "bin") + os.pathsep + self.env["PATH"]
+        fs = [x.strip().replace(URL, "file://" + self.origin).replace("<kgy 주소>", "kgy@test") for x in fences()]
+        self.block, self.watch = fs
 
     def put(self, rel, text):
         p = os.path.join(self.src, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -104,7 +134,9 @@ class Home:
 
     def paste(self, block=None, wait=None):
         b = block or self.block
-        if wait:
+        if wait and HIT2:
+            b = b.replace("bash $W/.git/start_zn_hit2.sh", f"sed -i 's/seq 36/seq {wait}/' $W/.git/start_zn_hit2.sh && bash $W/.git/start_zn_hit2.sh")
+        elif wait:
             b = b.replace("seq 36", f"seq {wait}")
         p = subprocess.run(["bash", "-c", b], cwd=os.path.join(self.root, "home"), env=self.env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=400)
         o = p.stdout.replace(self.root, ""); SCREENS.append(o)
@@ -135,6 +167,8 @@ class Home:
         return os.path.exists(os.path.join(self.R, rel))
 
     def untouched(self):
+        if HIT2:
+            return self.alive("b2o3_chain")
         return sh(["git", "status", "--porcelain"], self.main, self.env).strip() == "M README.md" and self.alive("b2o3_chain")
 
     def close(self):
@@ -144,7 +178,7 @@ class Home:
 def t_normal(H):
     H.tm("new-session", "-d", "-s", "zn_day1x", "sleep 900")            # 이름이 비슷한 남의 세션
     o = H.paste()
-    chk("== 끝" in o and "⛔" not in o and "CPU ORCA" in o.split("\n")[0], "보통: 첫 줄이 CPU ORCA 라고 말하고 멈춤 없이 끝난다 (비슷한 이름의 세션이 있어도)")
+    chk("== 끝" in o and "⛔" not in o and "CPU ORCA" in (o.split("== ①")[0] if HIT2 else o.split("\n")[0]), "보통: 첫 줄이 CPU ORCA 라고 말하고 멈춤 없이 끝난다 (비슷한 이름의 세션이 있어도)")
     chk(H.until(lambda: H.has("END.txt")) and H.has("VERDICT_0.txt") and H.has("VERDICT_1.txt") and len(H.calls()) == 22, f"보통: 프로브 → 0 단계 → 1 단계 · 잡 {len(H.calls())} 개")
     chk(all("self,vader" in ln for ln in open(H.env["FAKE_ORCA_LOG"])), "보통: 모든 ORCA 가 self,vader 로 불렸다")
     chk(H.untouched(), "보통: 메인 폴더의 사용자 고침 · 남의 tmux 세션이 그대로다")
@@ -185,7 +219,7 @@ def t_syntax(H):
 def t_nohess(H):
     o = H.paste()
     chk("NUMHESS 를 smd 로" in o and not any(c.startswith("zn_") for c in H.calls()), "⛔음성: SMD 해석 헤시안이 안 되면 멈추고 바꿀 낱말을 말한다")
-    H.setenv(FAKE_ORCA_PLAN=""); b = H.block.replace("NUMHESS=none", "NUMHESS=smd"); o = H.paste(b)
+    H.setenv(FAKE_ORCA_PLAN=""); b = "export NUMHESS=smd; " + H.block if HIT2 else H.block.replace("NUMHESS=none", "NUMHESS=smd"); o = H.paste(b)
     chk(b != H.block and H.until(lambda: H.has("END.txt")) and json.load(open(os.path.join(H.R, "zn_w6_r2_smd", "receipt.json")))["numhess"] == "smd", "NUMHESS=smd 로 바꿔 붙이면 이어 돈다")
 
 
@@ -194,7 +228,7 @@ def t_killed(H):
     chk("중간에 꺼졌다" in open(os.path.join(H.R, "STOPPED.txt")).read() and not H.has("zn_w5_r2_gas"), "⛔음성: 도는 잡이 꺼지면 멈추고 다음 잡으로 안 간다")
     H.setenv(FAKE_ORCA_PLAN=""); o = H.paste()
     chk("RETRY=1" in o and "⛔ 러너가 멈췄다" in o, "⛔음성: 그대로 다시 붙이면 멈춘 잡을 몰래 다시 돌리지 않는다")
-    o = H.paste(H.block.replace("RETRY=0", "RETRY=1"))
+    o = H.paste("export RETRY=1; " + H.block if HIT2 else H.block.replace("RETRY=0", "RETRY=1"))
     chk(H.until(lambda: H.has("END.txt")) and H.has("zn_w6_r2_gas.failed_1"), "RETRY=1 이면 앞 폴더를 옆에 두고 다시 돈다")
 
 
@@ -274,6 +308,8 @@ def t_orphan(H):
 def t_nofetch(H):
     sh(["git", "fetch", "-q", "origin"], H.main, H.env)                     # 앞서 받아 둔 옛 FETCH_HEAD 가 있어도 그것으로 시작하면 안 된다
     os.rename(H.origin, H.origin + ".gone"); o = H.paste()
+    if HIT2:
+        chk("== ①" not in o and "화면을 그대로" in o and not H.alive() and not os.path.exists(os.path.join(H.W, "tools")), "⛔음성: 받기가 안 되면 거기서 멈춘다"); return
     chk("== ②" in o and "== ③" not in o and "화면을 그대로" in o and not H.alive() and not os.path.exists(H.W), "⛔음성: 받기가 안 되면 거기서 멈춘다")
 
 
@@ -307,20 +343,68 @@ def t_pty(H):
     chk(H.until(lambda: H.has("END.txt")), "사람처럼 붙이기: 창을 닫아도 계산은 이어진다")
 
 
+def t_copy(H):
+    """hit2 만 — ORCA 옮기기."""
+    ap = os.path.join(H.env["HOME"], "apps"); far = os.path.join(H.root, "far/apps")
+    os.rename(far + "/openmpi-4.1.6", far + "/x"); o = H.paste()
+    chk("== ①" not in o and "화면을 그대로" in o and not H.alive() and not os.path.exists(ap + "/orca-6.1.1") and not os.path.exists(H.R), "⛔음성: 저쪽에 폴더가 하나라도 없으면 반만 옮긴 채로 시작하지 않는다")
+    os.rename(far + "/x", far + "/openmpi-4.1.6"); o = H.paste()
+    chk("✅ ORCA 옮김" in o and "== 끝" in o and sorted(os.listdir(ap)) == ["openmpi-4.1.6", "orca-6.1.1"] and "/apps/openmpi-4.1.6 (랭크 둘 시험 ✓)" in o and H.until(lambda: H.has("END.txt")), "다시 붙이면 옮기고 바로 시작한다 (남은 임시 폴더 없음)")
+    chk(json.load(open(os.path.join(H.R, "zn_w6_r2_gas", "receipt.json")))["mpi"]["mpirun"] == ap + "/openmpi-4.1.6/bin/mpirun", "러너가 고른 mpirun = 옮겨 온 것")
+    os.rename(far, far + ".gone"); o = H.paste()
+    chk("다 끝나 있다" in o and "ORCA 옮김" not in o, "다시 붙일 때는 ORCA 를 또 옮기지 않는다 (비밀번호도 안 묻는다)")
+
+
+def t_nossh(H):
+    H.block = H.block.replace("kgy@test", "kgy@wrong"); o = H.paste()
+    chk("no such host" in o and "== ①" not in o and "화면을 그대로" in o and not H.alive() and not os.path.exists(H.R), "⛔음성: ORCA 를 못 옮기면 시작하지 않는다")
+
+
+def t_mpifall(H):
+    home = H.env["HOME"]; open(os.path.join(H.root, "far/apps/openmpi-4.1.6/lib/BROKEN"), "w").close(); o = H.paste()
+    chk("안 쓴다: ~/apps/openmpi-4.1.6 — 빠진 라이브러리 libhwloc.so.15" in o and "MPI 를 못 받았다" in o and "== ④" not in o and not H.alive(), "⛔음성: 옮겨 온 MPI 가 안 맞고 새로 받기도 안 되면 멈춘다")
+    with open(os.path.join(H.root, "mm"), "w") as f:
+        f.write("#!/bin/sh\necho not the pinned file\n")
+    o = H.paste(); chk("MPI 를 못 받았다" in o and not os.path.exists(os.path.join(home, "apps/openmpi-4.1.6-conda")) and not H.alive(), "⛔음성: 받은 파일의 지문이 다르면 실행하지 않는다")
+    want = hashlib.sha256(open(os.path.join(H.root, "mm"), "rb").read()).hexdigest()
+    mk = ("#!/bin/sh\nwhile [ $# -gt 0 ]; do [ \"$1\" = -p ] && p=$2; shift; done\nmkdir -p $p/bin $p/lib; : > $p/lib/libmpi.so.40; cp " + os.path.join(home, "apps/openmpi-4.1.6/bin/mpirun") + " $p/bin/\n")
+    with open(os.path.join(H.root, "mm"), "w") as f:
+        f.write(mk)
+    s = os.path.join(H.src, "tools/zn/start_zn_hit2.sh"); t = open(s, encoding="utf-8").read(); a = hashlib.sha256(t.encode()).hexdigest()
+    t = re.sub(r"(?m)^MM_SHA=.*$", "MM_SHA=" + hashlib.sha256(mk.encode()).hexdigest(), t); H.put("tools/zn/start_zn_hit2.sh", t); H.push("test pin")
+    o = H.paste(H.block.replace(a, hashlib.sha256(t.encode()).hexdigest()))
+    chk(want not in t and "MPI 를 새로 받는다" in o and "/apps/openmpi-4.1.6-conda (랭크 둘 시험 ✓)" in o and H.until(lambda: H.has("END.txt")), "옮겨 온 MPI 가 안 맞으면 새로 받아 그것으로 돈다")
+
+
+def t_script(H):
+    p = os.path.join(H.src, "tools/zn/start_zn_hit2.sh")
+    with open(p, "a") as f:
+        f.write("# changed\n")
+    H.push("touch script"); o = H.paste()
+    chk("FAILED" in o and "== ①" not in o and "화면을 그대로" in o and not H.alive(), "⛔음성: 시작 스크립트가 줄의 지문과 다르면 부르지 않는다")
+
+
 CASES = {"보통": (t_normal, {}), "둘째": (t_second, {}), "문법": (t_syntax, {"FAKE_ORCA_PLAN": "h2o_r2_smd=syntax"}), "헤시안": (t_nohess, {"FAKE_ORCA_PLAN": "h2o_r2_smd=nohess"}),
          "꺼짐": (t_killed, {"FAKE_ORCA_PLAN": "zn_w6_r2_gas=killself"}), "바쁨": (t_busy, {"ZN_ORCA_TEST_HOST": "cores=10,load=7.5,mem=40000,disk=100"}), "판": (t_version, {"FAKE_ORCA_PLAN": "*=oldver"}),
          "판정": (t_judge, {"FAKE_ORCA_SHIFT": "d1_gas=0.30"}), "판정1": (t_judge1, {"FAKE_ORCA_SHIFT": "pr=0.30"}), "통신": (t_mpi, {"FAKE_ORCA_PLAN": "zn_w6_r2_smd=mpi"}), "비준": (t_approve, {}), "입력": (t_tamper, {}), "도구": (t_tool, {}), "고아": (t_orphan, {}), "받기": (t_nofetch, {}), "붙이기": (t_pty, {})}
+if HIT2:
+    CASES.update({"옮기기": (t_copy, {}), "못옮김": (t_nossh, {}), "MPI": (t_mpifall, {}), "스크립트": (t_script, {})})
 
 
 def main():
     global SHOW
-    a = [x for x in sys.argv[1:] if x != "--show"]; SHOW = "--show" in sys.argv
+    a = [x for x in sys.argv[1:] if x not in ("--show", "--hit2")]; SHOW = "--show" in sys.argv
     if not shutil.which("tmux"):
         print("⛔ tmux 가 없다"); return 2
     fs = fences()
-    fp = hashlib.sha256(fs[0].encode()).hexdigest()[:16]
-    chk(len(fs) == 2 and fp in open(DOC, encoding="utf-8").read(), f"문서의 지문 = 블록 ({fp})")
-    chk(subprocess.run(["bash", "-n", "-c", fs[0]]).returncode == 0 and "git push" not in fs[0] and "pkill" not in fs[0] and "\t" not in fs[0], "블록: 문법 · push · pkill 없음")
+    if HIT2:
+        st = open(os.path.join(HERE, "start_zn_hit2.sh"), encoding="utf-8").read(); fp = hashlib.sha256(st.encode()).hexdigest()
+        chk(len(fs) == 2 and fp in fs[0] and all(x.strip().count("\n") == 0 for x in fs), f"문서: 붙이는 것 둘이 다 한 줄 · 시작 스크립트의 지문 = 줄 ({fp[:16]})")
+        chk(all(subprocess.run(["bash", "-n", "-c", x]).returncode == 0 and "git push" not in x and "pkill" not in x for x in (*fs, st)) and not re.search(r"\d+\.\d+\.\d+\.\d+", open(DOC, encoding="utf-8").read() + st), "블록: 문법 · push · pkill 없음 · 주소 없음")
+    else:
+        fp = hashlib.sha256(fs[0].encode()).hexdigest()[:16]
+        chk(len(fs) == 2 and fp in open(DOC, encoding="utf-8").read(), f"문서의 지문 = 블록 ({fp})")
+        chk(subprocess.run(["bash", "-n", "-c", fs[0]]).returncode == 0 and "git push" not in fs[0] and "pkill" not in fs[0] and "\t" not in fs[0], "블록: 문법 · push · pkill 없음")
     T = tempfile.mkdtemp(prefix="zn_blk_")
     try:
         for k, (f, env) in CASES.items():

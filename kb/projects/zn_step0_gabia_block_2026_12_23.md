@@ -3,7 +3,7 @@ title: Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계 · watch
 date: 2026-12-23
 updated: 2026-12-23
 tags: [zn-battery, Zn 배터리, orca, cpu, gabia, paste-blocks, step0, step1]
-status: 블록 준비 (결과 전 · 계산 0 건) · 카드 비준됨 (사용자 12-23) — 붙이면 된다 · 블록 지문 6eb368eb3e278f3c
+status: ⏸ 예비 — 12-23 에 hit2 로 옮겼다 (kb/projects/zn_step0_hit2_block_2026_12_23.md) · 이 블록은 돌리지 않는다 (두 벌이 된다) · 기준 표는 두 기계 공통 · 블록 지문 6eb368eb3e278f3c
 confidence: medium
 verificationStatus: unverified
 explored: false

@@ -153,7 +153,7 @@ evidenceScope: single-source
 | 시작 구조 19 개 (물 · Zn²⁺ + 물 · 아세트산 · 프로판산 이온 · I₂ · I₃⁻ · PAA · PVDF · 셀룰로스 토막) | `db/inputs/zn_binder_cluster_2026_12_23/starts/` (`PROVENANCE.json` · 만든 도구 `tools/zn/zn_starts.py`) | 만듦 · 에너지는 안 적었다 |
 | 0 · 1 단계 입력 22 개 (문법 · 메모리를 보는 프로브 5 · 0 단계 8 · 1 단계 9) | 같은 폴더 `inputs/` · `JOBS.json` · `SHA256SUMS` | 봉인 |
 | 입력 · 봉인 · 실행 · 판독 · 판정 | `tools/zn/zn_orca.py` (기준이 카드의 `machine_checks` 와 같은지 시험이 대조한다 · 결정 원장에서 비준 · 카드 해시를 확인하고 아니면 시작하지 않는다) · 가짜 ORCA `tools/zn/fake_orca.py` 로 시험 | 진짜 ORCA 로는 아직 안 돌려 봤다 |
-| 붙여넣기 블록 · 감시 | `kb/projects/zn_step0_gabia_block_2026_12_23.md` · `tools/zn/watch_zn_gabia.sh` | 비준됨 (12-23) — 붙이면 된다 |
+| 붙이는 한 줄 · 감시 | `kb/projects/zn_step0_hit2_block_2026_12_23.md` · `tools/zn/start_zn_hit2.sh` · `tools/zn/watch_zn_gabia.sh` | **hit2** 에서 돌린다 (사용자 12-23 *'cpu 관련해서는 hit2가 비니까'*) — 붙이면 된다 · 앞의 gabia 블록 (`kb/projects/zn_step0_gabia_block_2026_12_23.md`) 은 돌리지 않는다 (hit2 가 안 될 때의 예비) |
 | 1일차 페이지 | `docs/collab/zn_day01_2026_12_23.html` (웹앱 `/reports/zn-day01`) · 분자 그림은 시작 구조에서 그린다 (`tools/zn/zn_draw.py`) | 냄 |
 
 카드에서 굳은 것 — 계획 글 (§2 · §2-3) 과 다른 곳만:
@@ -168,7 +168,7 @@ evidenceScope: single-source
 
 | 무엇 | 그때 실측 · 결론 | 여기서 |
 |---|---|---|
-| ORCA 판 · 자리 | ORCA 6.1.1 · desktop WSL 의 ext4 홈 (`~/orca_poly/…`) · r2SCAN-3c Opt (+ Freq · Hirshfeld) | 같은 판을 **gabia 의 CPU** 로 돌린다 (12-23 · GPU 줄 옆에서 · 판 확인이 블록 첫머리에 있고 6.1.1 이 아니면 시작하지 않는다) |
+| ORCA 판 · 자리 | ORCA 6.1.1 · desktop WSL 의 ext4 홈 (`~/orca_poly/…`) · r2SCAN-3c Opt (+ Freq · Hirshfeld) | 같은 판을 **hit2 의 CPU** 로 돌린다 (12-23 · kgy 의 ORCA 폴더를 그대로 옮긴다 · 6.1.1 이 아니면 시작하지 않는다) |
 | 병렬 · 메모리 (nprocs — 사슬 길이 n 과 다름) | Stage A 러너 = `%pal nprocs 8` · `%maxcore 6000` (MB/코어) · 이량체 · 삼량체는 직렬로도 돌림 | 숫자를 미리 박지 않는다. `zn_orca.py run` 이 그 기계의 물리 코어와 남은 메모리를 읽어 **랭크 ≤ 물리 코어 − 2 · 랭크 × maxcore ≤ 남은 메모리의 75 %** 로 정하고 영수증에 남긴다 |
 | MPI 전송층 고장 | n 8 로 2 시간 뒤 `btl_tcp … Connection reset` 로 두 번 죽음 · OpenMPI 4.x 는 `self,vader` · 5.x 는 `self,sm` (틀린 이름을 넣으면 MPI_Init 즉사) | `tools/sdcp/orca_mpi_env.sh` 를 source (판을 읽어 고름) · `%pal` 이면 ORCA 를 **전체 경로**로 부른다 |
 | 시작 구조 덮어쓰기 | ORCA 는 끝나면 `* xyzfile` 의 파일을 최종 구조로 덮어쓴다 | 정본 입력은 읽기 전용 · 계산은 복사본 폴더에서 (`run_orca_stage_a.sh` 의 꼴) |
@@ -184,7 +184,7 @@ evidenceScope: single-source
 - litdb 논문 에이전트 (Claude duet) — 아래 §5 프롬프트를 사용자가 붙인다 · digest 는 litdb 전용 커밋으로 evac 에. ✅ 12-21 11 편 반입 (2961eab24) → §2-1 (바로 넣을 것 9 · 정할 것 6 · 지침서 확인 4) · ✅ '바로' 9 개 §2 · §4 본문 반영 (사용자 12-21 *'지금 본문 반영'* — 지침서 뒤 다시 고친다) · ⏭ '정할 것' 6 은 지침서 뒤 보고량 카드에서.
 - 공유 HTML (처음 보는 사람용 계산 설계 안내 · Ag₂S 페이지 꼴 · 사용자 12-21 *'처음 보는사람도 이해할 수 있게 html … 예전 Ag2s 같이'*) — `docs/collab/zn_separator_binder_calc_design_2026_12_21.html` · 웹앱 공유 보고서 `/reports/zn-separator` · 캠페인 줄 `/zn` (같은 작업에서 새로 닮). 숫자는 문헌 값뿐 · 내부 사정은 뺐다 · 12-23 범위 답을 반영해 고쳤다 (IR · Raman 뒤로 미룸 · 정해진 것 셋 · 곁 계산 다섯).
 - ✅ 12-23 범위를 받아 (§0) 카드 · 입력 · 도구 · 블록 · 1일차 페이지를 만들었다 (§2-4). 글로 된 지침서는 기다리지 않는다 — 필요한 것은 그 계산 때 묻는다.
-- ✅ ① 카드 비준 (사용자 12-23 *'Zn 카드 전체 승인'* · 곁 계산 다섯 포함) → ⏭ ② **사용자**: gabia 블록 붙이기 (0 → 1 단계 · 0 단계가 벗어나면 스스로 멈춘다) → ③ 회수 · 판정 → 2일차 페이지 → ④ 2 단계 (PAA 사슬 길이) 입력. 2 단계부터의 상한은 0 단계 실측을 보고 견적과 함께 사용자가 정한다.
+- ✅ ① 카드 비준 (사용자 12-23 *'Zn 카드 전체 승인'* · 곁 계산 다섯 포함) → ⏭ ② **사용자**: hit2 한 줄 붙이기 (ORCA 옮기기 → 0 → 1 단계 · 0 단계가 벗어나면 스스로 멈춘다) → ③ 회수 · 판정 → 2일차 페이지 → ④ 2 단계 (PAA 사슬 길이) 입력. 2 단계부터의 상한은 0 단계 실측을 보고 견적과 함께 사용자가 정한다.
 - 아직 없는 도구 (그 단계 앞에서 만든다): 사슬 토막의 시작 모양 24 개 훑기 · Zn 을 붙인 자세 만들기 (2 단계) · ESP 등치면 판독 (5 단계).
 - 채정에게 물을 것: PAA 의 상태 (산 그대로 · Na⁺ 중화) 와 분자량 · 잰 pH (3 단계 전) · H 셀 원액의 I₂ : I⁻ 비 (6 단계 전).
 
