@@ -65,7 +65,7 @@ def selftest():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--selftest"]:
+    if "--selftest" in sys.argv:
         sys.exit(selftest())
     bad = faults(ROOT)
     print("펠릿 봉인: " + ("그대로 (파일 6 · 시드 9)" if not bad else "바뀜\n  " + "\n  ".join(bad)))
