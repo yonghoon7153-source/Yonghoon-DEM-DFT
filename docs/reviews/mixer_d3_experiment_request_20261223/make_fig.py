@@ -23,26 +23,29 @@ for k, _, _, _ in PAN:
     rows.append((k, [100 * x for x in u], [100 * x for x in c], 100 * main[k]["N0"]["bin1_mean"]))
 for f in Path("/usr/share/fonts/truetype/nanum").glob("Nanum*Gothic.ttf"): fm.fontManager.addfont(str(f))
 have = {f.name for f in fm.fontManager.ttflist}
+if not have & {"Malgun Gothic", "NanumBarunGothic", "NanumGothic"}: raise SystemExit("no Korean font: the figure would come out broken")
 plt.rcParams["font.family"] = [f for f in ("Malgun Gothic", "NanumBarunGothic", "NanumGothic") if f in have] + ["DejaVu Sans"]
 plt.rcParams.update({"axes.unicode_minus": False, "svg.fonttype": "none", "axes.linewidth": 1.6})
 INK, SOFT, U, C = "#191919", "#666666", "#257de0", "#f47230"
-fig, ax = plt.subplots(1, 2, figsize=(24 / 2.54, 9.6 / 2.54))
+fig, ax = plt.subplots(1, 2, figsize=(24 / 2.54, 10.6 / 2.54))
 for a, (k, lab, top, step), (_, u, c, n0) in zip(ax, PAN, rows):
     w = 0.34
     for i in range(3):
         a.bar(i - w / 2 - 0.015, u[i], w, color=U, label="NCM 표면 에너지 = SE의 1/10 (비코팅을 가정)" if i == 0 else None)
         a.bar(i + w / 2 + 0.015, c[i], w, color=C, label="SE와 같음 (코팅을 가정)" if i == 0 else None)
-    for x, v in ((2 - w / 2 - 0.015, u[2]), (2 + w / 2 + 0.015, c[2])):
-        a.text(x, v + top * 0.015, "%.1f" % v, ha="center", va="bottom", fontsize=13, color=INK)
-    a.text(0, max(u[0], c[0]) + top * 0.02, "구분 안 됨", ha="center", va="bottom", fontsize=13, color=SOFT)
+    for i in (1, 2):
+        for x, v in ((i - w / 2 - 0.015, u[i]), (i + w / 2 + 0.015, c[i])):
+            a.text(x, v + top * 0.015, "%.1f" % v, ha="center", va="bottom", fontsize=12, color=INK)
+    a.text(0, max(u[0], c[0]) + top * 0.02, "가르지 못함", ha="center", va="bottom", fontsize=13, color=SOFT)
     a.axhline(n0, color=SOFT, lw=1.4, ls=(0, (4, 3)), zorder=0, label="당기는 힘 없음" if a is ax[0] else None)
     a.set_xticks(range(3)); a.set_xticklabels(BO); a.set_ylim(0, top * 1.12); a.set_yticks([i * step for i in range(int(top / step) + 1)]); a.set_xlim(-0.55, 2.55)
     a.set_ylabel(lab, fontsize=16, color=INK); a.tick_params(labelsize=15, colors=INK, width=1.6, length=5); a.tick_params(axis="x", length=0)
     for s in ("top", "right"): a.spines[s].set_visible(False)
-fig.supxlabel("SE끼리 당기는 힘 ÷ 알갱이 무게 (모델 알갱이 · 가정한 세기)", fontsize=15, color=INK, y=0.015)
+fig.supxlabel("계산에서 정한 SE–SE 힘 ÷ 모형 SE 입자 무게", fontsize=15, color=INK, y=0.02)
+fig.text(0.5, 0.895, "보정 전 개발 계산 · 조건마다 한 번 · 두 번째 바퀴 평균", ha="center", va="top", fontsize=11.5, color=SOFT)
 h, l = ax[0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=12.5, bbox_to_anchor=(0.5, 1.0), columnspacing=1.4, handlelength=1.4)
-fig.subplots_adjust(left=0.085, right=0.99, top=0.875, bottom=0.185, wspace=0.26)
+fig.subplots_adjust(left=0.085, right=0.99, top=0.82, bottom=0.175, wspace=0.26)
 fig.savefig(HERE / "fig_request.svg"); fig.savefig(HERE / "fig_request.png", dpi=220)
 with open(HERE / "fig_request.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n"); w.writerow(["indicator", "se_se_force_over_weight", "weak_ncm_percent", "equal_ncm_percent", "no_attraction_percent"])
