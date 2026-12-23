@@ -6498,5 +6498,13 @@
   "pdfs": [
    "F4. Concentration-Dependent Solvation Structure  Ion Association and Transport in Aqueous ZnCl  Electrolytes A.pdf"
   ]
+ },
+ "merola2026_triple_phase_boundary_sulfide_oxyhalide_dual_electrolyte": {
+  "figures": 60,
+  "generated": "2026-12-23",
+  "pdfs": [
+   "Triple-phase boundary instability.pdf",
+   "Sup) Triple-phase boundary instability.pdf"
+  ]
  }
 }
