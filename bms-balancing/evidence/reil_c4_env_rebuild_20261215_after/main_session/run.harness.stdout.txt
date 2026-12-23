@@ -1,0 +1,1 @@
+harness run: rc=0 runner_rc=0 killed_at_limit=False sweep_complete=True found=0 seen=0 elapsed=37.099s → /tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18r_outer/run

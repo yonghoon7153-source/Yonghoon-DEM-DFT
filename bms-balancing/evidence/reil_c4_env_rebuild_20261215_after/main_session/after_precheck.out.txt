@@ -1,0 +1,17 @@
+폴더 ['outer_return.json', 'stderr.log', 'stdout.log'] · SP0 ['c4env18r_outer']
+OK  종료 상태 = 바깥 기록 rc = 0
+OK  실행기 rc 0
+OK  문제 0
+OK  ⑥ identity.head = 승인 커밋
+OK  승인 커밋 = 도입 커밋
+OK  요청서 sha
+OK  요청 커밋
+OK  승인 블록 sha
+OK  실행기 · 하네스 sha
+OK  가지 · 작업트리
+OK  user_text
+OK  로그 크기 · sha = 기록
+OK  stderr 0 B
+OK  스테이지 0 · status 0 줄
+{'mode': 'precheck', 'rc': 0, 'rc_runner': 0, 'killed_at_limit': False, 'manual_check': None, 'log_hash_missing': [], 'elapsed_s': 0.729} · 여유 59480403968 · 대조 0.629 s
+BAD []

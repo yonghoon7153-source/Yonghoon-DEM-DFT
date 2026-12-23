@@ -1,0 +1,151 @@
+{
+ "adoption_hold": {
+  "hold": false,
+  "reasons": []
+ },
+ "commit": {
+  "attempted": true,
+  "branch": "refs/heads/claude/14-gate-code-review-9qkx05",
+  "changed_files_match": true,
+  "deadline_check": {
+   "harness_left_s": 1823.018,
+   "need_s": 60.0
+  },
+  "expected_head": "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+  "head_after": "1f8921ff58a78c23675d80686fa9bcf582996ae7",
+  "head_at_s10_start": "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+  "method": "격리 index · commit-tree · update-ref 기대 HEAD 대조 (CE-B5)",
+  "new_commit": true,
+  "new_sha": "1f8921ff58a78c23675d80686fa9bcf582996ae7",
+  "post_publish_timeout_s": 15.0,
+  "pre_publish_check": {
+   "branch_value": "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+   "head_symbolic": "refs/heads/claude/14-gate-code-review-9qkx05",
+   "head_value": "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+   "rc": 0,
+   "read": "ok",
+   "worktree": {
+    "common_dir": "/home/user/Yonghoon-DEM-DFT/.git",
+    "git_dir": "/home/user/Yonghoon-DEM-DFT/.git",
+    "index": "/home/user/Yonghoon-DEM-DFT/.git/index",
+    "toplevel": "/home/user/Yonghoon-DEM-DFT"
+   }
+  },
+  "publish_check": {
+   "branch_value": "1f8921ff58a78c23675d80686fa9bcf582996ae7",
+   "head_symbolic": "refs/heads/claude/14-gate-code-review-9qkx05",
+   "head_value": "1f8921ff58a78c23675d80686fa9bcf582996ae7",
+   "published": true,
+   "read": "ok",
+   "update_ref": "rc 0",
+   "worktree": {
+    "common_dir": "/home/user/Yonghoon-DEM-DFT/.git",
+    "git_dir": "/home/user/Yonghoon-DEM-DFT/.git",
+    "index": "/home/user/Yonghoon-DEM-DFT/.git/index",
+    "toplevel": "/home/user/Yonghoon-DEM-DFT"
+   }
+  },
+  "publish_state": "게시됨",
+  "rc": 0,
+  "real_index_e2_left": 0,
+  "real_index_reset": true,
+  "real_index_staged_after": [],
+  "signed": true,
+  "stderr_tail": null,
+  "steps": [
+   [
+    "diff --cached",
+    0
+   ],
+   [
+    "read-tree",
+    0
+   ],
+   [
+    "add",
+    0
+   ],
+   [
+    "ls-files",
+    0
+   ],
+   [
+    "hash-object",
+    0
+   ],
+   [
+    "diff --cached (격리)",
+    0
+   ],
+   [
+    "write-tree",
+    0
+   ],
+   [
+    "config commit.gpgsign",
+    0
+   ],
+   [
+    "commit-tree",
+    0
+   ],
+   [
+    "diff-tree",
+    0
+   ],
+   [
+    "ls-tree",
+    0
+   ],
+   [
+    "rev-parse (게시 직전)",
+    0
+   ],
+   [
+    "update-ref",
+    0
+   ],
+   [
+    "rev-parse (게시 뒤)",
+    0
+   ],
+   [
+    "reset",
+    0
+   ],
+   [
+    "diff --cached (관측)",
+    0
+   ]
+  ],
+  "timed_out": false,
+  "update_ref_timeout_s": 10.0
+ },
+ "disk": {
+  "after_commit": 559654053,
+  "limit": 2000000000,
+  "within": true
+ },
+ "files": {
+  "10_end_json_sha256": "52b5a029f665624fb8cc8e6c4bd1513e0649d985034c6b8f673dea05399314f1",
+  "staged": 93
+ },
+ "followups": [],
+ "kind": "C4ENV_REBUILD_AFTER_COMMIT",
+ "ok": true,
+ "protected_changed": [],
+ "s10": {
+  "allot_s": 90.0,
+  "elapsed_s": 0.596,
+  "end_rel": 37.008,
+  "start_rel": 36.412,
+  "within": true
+ },
+ "snapshot_note": "end_rel · within 은 마지막 du 뒤의 값 — 이 파일 쓰기와 그 뒤 반환은 담지 않는다",
+ "stopped": null,
+ "total": {
+  "end_rel": 37.008,
+  "limit_s": 1800.0,
+  "within": true
+ }
+}

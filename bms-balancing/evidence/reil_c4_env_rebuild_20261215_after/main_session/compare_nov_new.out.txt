@@ -1,0 +1,41 @@
+ 1 OK  interpreter 11 칸 | 11월: 3.11.18 ca969be9 | 이번: 3.11.18 ca969be9 | 같음
+ 2 OK  deb 3 · dpkg -V · 원본 sha 2 | 11월: ['3.11.18-1+noble1'] | 이번: ['3.11.18-1+noble1'] | 같음
+ 3 OK  ensurepip 묶음 2 (보고 바이트) | 11월: c74c312f | 이번: c74c312f | 같음
+ 4 OK  wheel 과학 28 · 시험 4 (이름 · 크기 · sha) | 11월: [28, 4] | 이번: [28, 4] | 같음
+ 5 OK  RECORD 원문 34 (바이트) | 11월: 34 파일 | 이번: 34 / 34 같음 · 13,398 행 | 같음
+ 6 OK  해시 있는 행 = 설치 바이트 | 11월: 7,657 | 이번: 7,657 (게이트도 7,657) · 해시 없는 행 5,741 · 합 13,398 | 같음
+ 7 OK  RECORD 밖 파일 (과학 · 시험) | 11월: [0, 0] | 이번: [0, 0] | 같음
+ 8 OK  REIL_C6.lock.txt | 11월: d550457a | 이번: d550457a | 같음
+ 9 OK  PROFILE.json | 11월: 4fd9d29e | 이번: 4fd9d29e | 같음
+10 OK  COBYQA_OPTIONS.json (옵션 변경 0) | 11월: 0317d11b | 이번: 0317d11b · initial_tr_radius 1.0 | 같음
+11 OK  SOBOL_PHASE_A.json · npy 6 | 11월: 88765472 · 916ac373 0e8dacca 2e7ba141 72a33726 e8ca4cc0 870eec2c | 이번: 7 / 7 같음 | 같음
+12 OK  MANIFEST.json · 봉인 11 파일 | 11월: 44e7900e | 이번: 44e7900e · 11 / 11 같음 | 같음
+13 OK  프로필 스크립트 check (옛 봉인 대상) | 11월: check OK | 이번: check OK | 같음
+14 OK  환경 게이트 8 | 11월: 0 회차 rc 0 (원장 §150) | 이번: rc 0 · 8 / 8 (deb · installed · interpreter · libc · pins · records · seal · unlisted) | 같음
+15 OK  경로 문자열 SP0/reil_env18 | 11월: -3c0be18d7ad6/scratchpad/reil_env18/venv | 이번: -3c0be18d7ad6/scratchpad/reil_env18/venv | 같음 (다시 만든 문자열)
+16 기록 호스트 (판정 밖) | 11월: PIP_CERT 186,636 B acf32680 · 여유 25,768,771,584 B · 커널 · CPU 기록 없음 | 이번: PIP_CERT 184,024 B a58aeb8d · 여유 59,480,334,336 B · 커널 6.18.44-fc-v4990 · 부팅 2026-12-23T01:37:51Z · CPU Intel(R) Xeon(R) Processor @ 2.10GHz · 이름 집합 차이 {'secret_shaped_present': (['MAX_THINKING_TOKENS'], [])} | 기록만
+17 OK  시간 · 디스크 · 단계 rc · 바깥 반환 | 11월: 38.668 s · 556,220,297 B | 이번: 37.008 s / 1,800 · 559,654,053 B / 2,000,000,000 · 단계 17 모두 rc 0 · 하네스 rc 0 (37.099 s) | 한도 안
+
+단계별 걸린 시간 (s) | 11월 | 이번
+  S0-checks | 0.293 | 0.664
+  00_bundled_check | 0.215 | 0.216
+  01_venv | 3.379 | 3.732
+  02_download_science | 13.764 | 6.797
+  03_download_test | 1.37 | 1.119
+  04a_wheels_science | 0.216 | 0.216
+  04b_wheels_test | 0.065 | 0.065
+  05_install_science | 12.864 | 15.435
+  06_install_test | 1.671 | 1.421
+  07_emit | 1.472 | 1.874
+  08_check | 1.169 | 1.721
+  09a_records | 1.32 | 1.521
+  09a_records_vs_nov | — | 0.003
+  09b_seal | 0.265 | 0.067
+  09c_probe_vs_seal | — | 0.002
+  09d_env_gate | — | 1.322
+  09e_hashless_rows | — | 0.059
+
+디스크 표본 (B): S2 120,407,030 · S3 122,080,414 · S5 543,312,325 · S6 555,331,047 · S8 555,371,164 · S9 556,500,072 · S10-pre-commit 556,500,127 · 커밋 뒤 559,654,053
+파일 호스트 관측 (간접): {'02_download_science': (56, 'URL 꼴', 0), '03_download_test': (8, 'URL 꼴', 0)}
+
+다른 것 (판정 행) []
