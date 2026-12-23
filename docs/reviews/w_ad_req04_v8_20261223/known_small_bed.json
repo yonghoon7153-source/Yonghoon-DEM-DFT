@@ -27,22 +27,22 @@
  },
  "stops": {
   "9": {
-   "density_mass": 0.5930718956,
-   "side_MPa": 4.043449109,
-   "n_push": 252,
+   "density_mass": 0.5931255148,
+   "side_MPa": 4.057462339,
+   "n_push": 251,
    "n_faces": 659,
-   "area_um2": 2.619667132,
-   "covered_um2": 2.619667132,
+   "area_um2": 2.629532389,
+   "covered_um2": 2.629532389,
    "settled": true,
    "closed": true
   },
   "90": {
-   "density_mass": 0.7094258394,
-   "side_MPa": 37.75491404,
+   "density_mass": 0.710070106,
+   "side_MPa": 37.92841683,
    "n_push": 336,
-   "n_faces": 651,
-   "area_um2": 26.76523372,
-   "covered_um2": 26.76523372,
+   "n_faces": 649,
+   "area_um2": 26.90265842,
+   "covered_um2": 26.90265842,
    "settled": true,
    "closed": true
   }
