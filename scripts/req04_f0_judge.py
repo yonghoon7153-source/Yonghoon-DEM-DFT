@@ -319,12 +319,9 @@ def judge_f03(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
 
 def judge_f04(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
     """세 침대 (10 · 100 · 400 MPa).  밀도 창을 벗어나도 입력을 고치지 않는다 — 표지와 1저자."""
-    beds = r.get("beds")
-    if not isinstance(beds, list) or sorted(int(number(b, "P_fab_MPa")) for b in beds) != sorted(PHI_WINDOW):
-        raise Missing("침대가 10 · 100 · 400 MPa 하나씩이어야 한다")
     out: List[Criterion] = []
     flags: List[str] = []
-    for bed in beds:
+    for bed in _beds(r):
         P = int(number(bed, "P_fab_MPa"))
 
         def window():
@@ -339,7 +336,85 @@ def judge_f04(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
     return out, flags, {}
 
 
-ITEMS = {"f01": judge_f01, "f02": judge_f02, "f03": judge_f03, "f04": judge_f04}
+ENERGY_TOL = Fraction(1, 1000)                                 # L586
+DIVISORS = (200, 400)                                          # L586 T_b,min/200 · 예비 /400
+
+
+def _beds(r) -> List[dict]:
+    beds = r.get("beds")
+    if not isinstance(beds, list) or sorted(int(number(b, "P_fab_MPa")) for b in beds) != sorted(PHI_WINDOW):
+        raise Missing("침대가 10 · 100 · 400 MPa 하나씩이어야 한다")
+    return beds
+
+
+def judge_f05(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
+    out: List[Criterion] = []
+    for bed in _beds(r):
+        P = int(number(bed, "P_fab_MPa"))
+
+        def same_bits():
+            moved, grown = number(bed, "n_position_bits_differ"), number(bed, "n_radius_bits_differ")
+            ok = number(bed, "n_atoms") > 0 and moved == 0 and grown == 0
+            return (MET if ok else STOP), f"다른 위치 {moved} · 다른 반지름 {grown}"
+
+        def same_pairs():
+            n_bonds = number(bed, "n_bonds")
+            return (MET if n_bonds > 0 and flag(bed, "pairs_equal") else STOP), f"결합 {n_bonds}"
+
+        def same_texts():
+            texts = number(bed, "n_a_text_differ")
+            return (MET if texts == 0 else STOP), ""
+        out += [guard(f"bits[P={P}]", 585, "ID 별 위치 · 반지름이 비트 같음", same_bits),
+                guard(f"pairs[P={P}]", 585, "정렬한 무순서 쌍 집합이 같음", same_pairs),
+                guard(f"radius_texts[P={P}]", 585, "참고 모듈 출력과 글자까지 같은지 대조", same_texts)]
+    return out, [], {}
+
+
+def judge_f06(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
+    """에너지 요동 ≤ 10⁻³ 인 dt — /200 부터 · 못 넘으면 /400 · 둘 다 못 넘으면 그 망은 중지."""
+    out: List[Criterion] = []
+    paths: Dict[str, str] = {}
+    for bed in _beds(r):
+        P = int(number(bed, "P_fab_MPa"))
+
+        def energy():
+            trials = bed.get("trials")
+            if not isinstance(trials, list) or not trials:
+                raise Missing("없음: trials")
+            for k, t in enumerate(trials):
+                if k >= len(DIVISORS) or number(t, "div") != DIVISORS[k]:
+                    raise Missing("나눈 수의 차례가 등록과 다르다")
+                e = number(t, "fluct")
+                if e <= ENERGY_TOL:
+                    paths[f"dt_div[P={P}]"] = str(DIVISORS[k])
+                    return MET, f"T_b,min/{DIVISORS[k]} · 요동 {float(e):.2e}"
+            if len(trials) < len(DIVISORS):
+                raise Missing("예비 /400 을 돌리지 않았다")
+            return NOT_MET, "/400 까지 못 넘었다 → 그 망은 중지"
+        out.append(guard(f"energy[P={P}]", 586, "요동 ≤ 10⁻³ 인 dt", energy))
+    return out, [], paths
+
+
+def judge_f07(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
+    """통과 선이 없다 — 끝까지 돌았는지만 보고, 정착하지 못한 유지는 표지로 단다."""
+    out: List[Criterion] = []
+    flags: List[str] = []
+    for bed in _beds(r):
+        P = int(number(bed, "P_fab_MPa"))
+
+        def ran():
+            if not flag(bed, "finished"):
+                return STOP, "끝까지 돌지 못했다"
+            holds = bed.get("holds")
+            if not isinstance(holds, dict) or len(holds) != 2 or not all(isinstance(h.get("missed"), list) for h in holds.values()):
+                raise Missing("유지 둘의 정착 기록이 없다")
+            flags.extend(f"S4_hold_NA[P={P} · {p} MPa]" for p, h in holds.items() if h["missed"])
+            return MET, " · ".join(f"{p} MPa: " + ("정착" if not h["missed"] else "N/A " + " ".join(h["missed"])) for p, h in holds.items())
+        out.append(guard(f"ran[P={P}]", 587, "기술 시험 — 통과 · 실패 선이 없다", ran))
+    return out, flags, {}
+
+
+ITEMS = {"f01": judge_f01, "f02": judge_f02, "f03": judge_f03, "f04": judge_f04, "f05": judge_f05, "f06": judge_f06, "f07": judge_f07}
 
 
 def judge(item: str, r) -> dict:

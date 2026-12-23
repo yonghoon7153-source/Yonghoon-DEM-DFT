@@ -218,6 +218,10 @@ CHOICE_KEYS = {
     "ctl_every": lambda x: _whole(x, 1) and 100 % x == 0,
     "ctl_Z_over_solid": lambda x: _positive(x),
     "s1_slowdown": lambda x: x in ("from_start", "after_band"),
+    "zero_area_contact": lambda x: x in ("hold", "leave_unbonded"),
+    "s4_plate": lambda x: x in ("touching_ride",),
+    "s4_Z_over_solid": lambda x: _positive(x),
+    "energy_check_break": lambda x: x in ("yes", "no"),
     "mc_points": lambda x: _whole(x, 1000),
     "mc_seed": lambda x: _whole(x, 1),
 }
@@ -252,7 +256,7 @@ def load_choices(path: Path) -> dict:
 
 def demo_choices() -> dict:
     return check_choices({"two_sphere_close_um": 0.10, "two_sphere_speed_m_s": 0.05, "two_sphere_print_every": 5, "s0_grow": 0.01, "ctl_every": 20,
-                          "ctl_Z_over_solid": 1.0, "s1_slowdown": "from_start", "mc_points": 20000, "mc_seed": 11})
+                          "ctl_Z_over_solid": 1.0, "s1_slowdown": "from_start", "zero_area_contact": "leave_unbonded", "s4_plate": "touching_ride", "s4_Z_over_solid": 0.35, "energy_check_break": "no", "mc_points": 20000, "mc_seed": 11})
 
 
 # ───────────────────────── 3. 손으로 풀 수 있는 식 ─────────────────────────
@@ -616,7 +620,7 @@ def read_go(text) -> str:
     raise Refuse('등록 런은 1저자의 GO 가 있어야 시작한다: --go "1저자 GO YYYY-MM-DD"')
 
 
-ORDER = ("f01", "f02", "f03", "f04")
+ORDER = ("f01", "f02", "f03", "f04", "f05", "f06", "f07")
 
 
 def require_before(out: Path, item: str) -> None:
@@ -1001,6 +1005,23 @@ def f01_plates(ctx: Context) -> dict:
     return {"F_top_nN": ft, "F_bottom_nN": fb, "closed_form_nN": want, "contact_area_top_um2": at, "closed_form_area_um2": math.pi * side * R0, "z_um": z}
 
 
+def bond_virial_sign(ctx: Context) -> bool:
+    """당겨진 결합 하나의 비리얼 압력이 양인가 — LAMMPS 의 다른 힘은 음이 표준이다 (판을 섞으면 두 부호가 한 값에 더해진다)."""
+    bt, R0 = bond_type(ctx.num, repr(ctx.num["a_fixed_um"]), ctx.num["W_F07"], 0.0), ctx.num["R0_um"]
+    r0 = 2.0 * math.sqrt(R0 ** 2 - ctx.num["a_fixed_um"] ** 2)
+    L, u = 8.0 * R0, 0.3 * bt.u_c_um
+    deck = (HEAD_BPM.format(b="p p f", cut=g17(3.0 * r0)) + f"region box block 0 {g17(L)} 0 {g17(L)} 0 {g17(L)}\ncreate_box 1 box bond/types 1 extra/bond/per/atom 2 extra/special/per/atom 4\n"
+            f"create_atoms 1 single 1 1 1\ncreate_atoms 1 single 1 1 {g17(1 + r0)}\nset group all diameter {g17(2 * R0)} density {g17(ctx.num['rho'])}\nset group all quat 1 0 0 0\npair_style zero {g17(1.2 * r0)}\npair_coeff * *\n"
+            f"{BPM_STYLE}\n{bt.line(1)}\nneighbor {g17(0.2 * R0)} bin\ncreate_bonds single/bond 1 1 2\ntimestep {g17(bt.T_b_us / 200)}\nrun 0 post no\nset atom 2 z {g17(1 + r0 + u)}\ncompute pv all pressure NULL virial\n"
+            "thermo_style custom step c_pv[3]\nrun 0 post no\n" + 'print "$(c_pv[3]:%.17g) $(vol:%.17g)" file sign.txt\n')
+    ctx.deck("sign", "in.sign", deck)
+    p, vol = (float(x) for x in (ctx.folder / "sign" / "sign.txt").read_text(encoding="utf-8").split())
+    want = bt.k[0] * u * (r0 + u) / vol
+    if abs(abs(p) / want - 1.0) > 1e-6:
+        raise TechnicalStop(f"결합 비리얼의 크기가 손 답과 다르다: {p} · {want}")
+    return p > 0
+
+
 def f01_t18(ctx: Context) -> Optional[dict]:
     """핀과 다른 실행본이면 요청 3 의 T1–T8 (18 건) 을 그대로 돌린다."""
     out = ctx.folder / "t18"
@@ -1044,7 +1065,7 @@ def item_f01(ctx: Context) -> dict:
     r["event_energy_recordable"] = f01_event_energy(ctx)
     r["damping_work_output"] = False                           # 소스에 감쇠 일을 쌓는 칸도 내보내는 낱말도 없다 (bond_bpm_rotational.cpp · bond_bpm.cpp)
     r["records"] = {"bond_cases": bonds["cases"], "mdr": rec, "plates": f01_plates(ctx),
-                    "bond_virial_sign": "인장에서 양 (판의 표준과 반대)" if pv[0] > 0 else "인장에서 음 (표준)"}
+                    "bond_virial_tension_positive": bond_virial_sign(ctx)}
     return r
 
 
@@ -1581,9 +1602,311 @@ def item_f04(ctx: Context) -> dict:
     return {"item": "f04", "beds": [got[P] for P in sorted(got)] + [before]}
 
 
+# ───────────────────────── 10. 결합 만들기 (S3) · F0-5 넘김 · F0-6 dt · F0-7 S4 유지 ─────────────────────────
+
+BPM_ATOM_COLUMNS = "id x y z c_q[1] c_q[2] c_q[3] c_q[4] vx vy vz omegax omegay omegaz"
+
+
+def build_bonds(num: dict, atoms: Dict[int, Tuple[float, float, float, float]], contacts: Sequence[Tuple[int, int, float, float, float]], Lx: float, Ly: float, W: float, zero_area: str) -> dict:
+    """제하 끝 접촉 → 결합 표 (등록 §4-3 · §5): 힘을 내는 쌍만 · 요청 반경 = √(면적/π) · 계수 반경 = 봉인 모듈의 로그 2 % 구간.
+
+    zero_area = hold: 면적이 0 인 쌍이 하나라도 있으면 `ac_source_invalid` 로 멈춘다 (등록 그대로) · leave_unbonded: 결합하지 않고 수만 적는다 (결과 전 개정이 있을 때만).
+    """
+    active = sorted((i, j, A) for i, j, _, F, A in contacts if F > 0.0)
+    n_zero = sum(1 for _, _, A in active if A <= 0.0)
+    if zero_area == "leave_unbonded":
+        active = [x for x in active if x[2] > 0.0]
+    a_req = [repr(math.sqrt(max(A, 0.0) / math.pi)) for _, _, A in active]
+    lim = [repr(min(atoms[i][3], atoms[j][3])) for i, j, _ in active]
+    try:
+        bins = wb.log_radius_bins(a_req, lim, repr(num["bin_rel"]))
+    except wb.WeakBoundaryError as exc:
+        raise TechnicalStop(f"S3 기술 HOLD ({exc}) — 빼거나 끌어 옮기지 않는다 → 1저자")
+    names = sorted(set(bins.a_used), key=float)
+    types = [bond_type(num, a, W, num["zeta_damp"]) for a in names]
+    bonds = []
+    for k, ((i, j, _), req, used) in enumerate(zip(active, a_req, bins.a_used), 1):
+        d = minimum_image(tuple(atoms[j][c] - atoms[i][c] for c in range(3)), Lx, Ly)
+        t = names.index(used) + 1
+        bonds.append(bond_row(k, i, j, t, types[t - 1], _norm(d), req))
+    return {"bonds": bonds, "types": types, "T_b_min_us": min(t.T_b_us for t in types), "n_bins": bins.n_bins, "rel_err_max": float(bins.rel_err_max), "n_force_without_area": n_zero,
+            "n_touching_without_force": sum(1 for c in contacts if not c[3] > 0.0)}
+
+
+def bonded_data(num: dict, atoms: Dict[int, Tuple[float, float, float, float]], b: dict, L: float, H: float) -> str:
+    """bpm/sphere 자료 — 위치 · 반지름은 그대로, 밀도로 질량을 지킨다 (ρ = 1.64 (R₀/R)³ · 등록 L588 줄의 F0-5)."""
+    R0, rho, pad = num["R0_um"], num["rho"], 2.0 * num["R0_um"]
+    most = max((sum(1 for x in b["bonds"] if i in (x["i"], x["j"])) for i in ({x["i"] for x in b["bonds"]} | {x["j"] for x in b["bonds"]})), default=1) if len(b["bonds"]) < 200 else 40
+    return (f"f0 bonded bed\n\n{len(atoms)} atoms\n{len(b['bonds'])} bonds\n1 atom types\n{len(b['types'])} bond types\n{most} extra bond per atom\n{2 * most} extra special per atom\n\n"
+            f"0 {g17(L)} xlo xhi\n0 {g17(L)} ylo yhi\n{g17(-pad)} {g17(H + pad)} zlo zhi\n\nAtoms # bpm/sphere\n\n"
+            + "\n".join(f"{i} 1 1 {g17(2.0 * a[3])} {g17(rho * (R0 / a[3]) ** 3)} {g17(a[0])} {g17(a[1])} {g17(a[2])}" for i, a in sorted(atoms.items()))
+            + "\n\nBonds\n\n" + "\n".join(f"{x['id']} {x['type']} {x['i']} {x['j']}" for x in b["bonds"]) + "\n")
+
+
+def bonded_head(num: dict, atoms, b: dict, extra_style: str = "", breakable: str = "yes") -> str:
+    """결합 침대의 덱 머리 — pair zero (결합만 하중) · 결합 법칙은 등록 §3-3 그대로."""
+    top = 2.0 * max(a[3] for a in atoms.values())
+    style = BPM_STYLE.replace("overlay/pair", extra_style + "overlay/pair").replace("break yes", "break " + breakable)
+    return (HEAD_BPM.format(b="p p f", cut=g17(2.5 * top)) + "read_data bonded.data\nset group all quat 1 0 0 0\n" + f"pair_style zero {g17(1.2 * top)}\npair_coeff * *\n{style}\n"
+            + "\n".join(t.line(k) for k, t in enumerate(b["types"], 1)) + f"\nneighbor {g17(0.4 * num['R0_um'])} bin\nneigh_modify delay 0 every 1 check yes\ncompute q all property/atom quatw quati quatj quatk\n"
+            "compute bp all property/local batom1 batom2 btype\n")
+
+
+def compressive(c_pvir: float, tension_positive: bool) -> float:
+    """LAMMPS 비리얼 압력 → 압축이 양인 압력.  핀 판의 bpm/rotational 은 인장을 양으로 적는다 (F0-1 이 잰 부호를 넘겨받는다)."""
+    return -c_pvir if tension_positive else c_pvir
+
+
+def settle_words(records: Sequence[Tuple[int, str, str]], P_op: float, start: int) -> List[str]:
+    """S4 정착 (ㄱ)–(ㄹ) — 봉인 모듈이 센다.  빈 목록 = 정착."""
+    return wb.settle(records, repr(float(P_op)), start)[1]
+
+
+def drive_s4(bed, P_ops: Sequence[float], v: float, hold_steps: int, band: float, every: int, ctl: int, Z: float, clip: float, slowdown: str, cap_steps: float, on_hold_end=None) -> dict:
+    """구동압 유지 둘을 잇달아: 처음 대역에 든 기록부터 hold_steps 걸음 · 늘리지 않는다 (등록 §4-1 S4)."""
+    holds, rows = [], []
+    for P in P_ops:
+        begin = bed.state.step
+        out = drive_press_hold(bed, P, v, hold_steps, band, every, ctl, Z, clip, slowdown, cap_steps)
+        h = out["hold"]
+        for r in out["rows"]:
+            r["phase"] = f"{r['phase']}_{P:g}"
+        rows += out["rows"]
+        recs = [(r["step"], repr(r["P_top_MPa"]), repr(r["p_vir_zz_MPa"])) for r in out["rows"]]
+        missed = settle_words(recs, P, begin)
+        win = [r for r in out["rows"] if r["step"] >= h["start_step"]]
+        mean = lambda k, a, b: sum(x[k] for x in win[a:b]) / (b - a)  # noqa: E731
+        spread = lambda k: math.sqrt(sum((x[k] - mean(k, 0, len(win))) ** 2 for x in win) / len(win))  # noqa: E731
+        half = len(win) // 2
+        holds.append(dict(h, P_op_MPa=P, interval_start_step=begin, steps_to_band=h["start_step"] - begin, missed=missed, W_fJ=out["W_comp_fJ"],
+                          window={"P_plate_mean_MPa": mean("P_top_MPa", 0, len(win)), "P_plate_std_MPa": spread("P_top_MPa"), "p_vir_mean_MPa": mean("p_vir_zz_MPa", 0, len(win)),
+                                  "p_vir_std_MPa": spread("p_vir_zz_MPa"),
+                                  "P_plate_half_drift_rel": abs(mean("P_top_MPa", half, len(win)) - mean("P_top_MPa", 0, half + 1)) / mean("P_top_MPa", 0, len(win)),
+                                  "p_vir_half_drift_rel": abs(mean("p_vir_zz_MPa", half, len(win)) - mean("p_vir_zz_MPa", 0, half + 1)) / abs(mean("p_vir_zz_MPa", 0, len(win)))}))
+        if on_hold_end:
+            on_hold_end(P)
+    return {"holds": holds, "rows": rows}
+
+
+def load_bed(folder: Path) -> Tuple[Dict[int, Tuple[float, float, float, float]], List[Tuple[int, int, float, float, float]]]:
+    """저장한 S2 끝 상태 (자리 · 반지름 · 접촉) — 유효 숫자 17 자리라 비트까지 그대로 읽힌다."""
+    def table(name):
+        ls = (Path(folder) / name).read_text(encoding="utf-8").splitlines()
+        return [ln.split("\t") for ln in ls[1:]]
+    try:
+        atoms = {int(r[0]): tuple(float(x) for x in r[1:5]) for r in table("S2_end_atoms.tsv")}
+        contacts = [(int(r[0]), int(r[1]), float(r[2]), float(r[3]), float(r[4])) for r in table("S2_end_contacts.tsv")]
+    except (OSError, ValueError, IndexError) as exc:
+        raise Refuse(f"S2 끝 상태를 읽지 못했다: {exc}")
+    return atoms, contacts
+
+
+def bed_folders(ctx: Context) -> Dict[int, Tuple[Path, dict]]:
+    """제작압마다 (S2 끝 상태의 폴더, 그 침대의 읽은 값)."""
+    out = ctx.folder.parent
+    beds = json.loads((out / "f04" / "readings.json").read_text(encoding="utf-8"))["beds"]
+    top = max(ctx.num["v_S1"])
+    return {b["P_fab_MPa"]: (out / "f03" if b["P_fab_MPa"] == top else out / "f04" / f"P{b['P_fab_MPa']}", b) for b in beds}
+
+
+def prepare(ctx: Context, P: int, where: Path, bed: dict, sub: Path) -> Tuple[dict, dict]:
+    """S3 를 만들 재료: 자리 · 결합 표 · 자료 파일."""
+    atoms, contacts = load_bed(where)
+    L = ctx.num["L_um"]
+    b = build_bonds(ctx.num, atoms, contacts, L, L, ctx.num["W_F07"], ctx.choices["zero_area_contact"])
+    sub.mkdir(parents=True, exist_ok=True)
+    (sub / "bonded.data").write_text(bonded_data(ctx.num, atoms, b, L, bed["H_S2_um"]), encoding="utf-8", newline="\n")
+    write_rows(sub / "bond_table.tsv", ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um"), ({k: (g17(x[k]) if k == "r0_um" else str(x[k])) for k in ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um")} for x in b["bonds"]))
+    return atoms, b
+
+
+def item_f05(ctx: Context) -> dict:
+    """MDR 침대 → bpm/sphere: LAMMPS 가 다시 내놓은 자리 · 반지름 · 쌍을 저장한 상태와 비트까지 견준다."""
+    out = []
+    for P, (where, bed) in sorted(bed_folders(ctx).items()):
+        sub = ctx.folder / f"P{P}"
+        atoms, b = prepare(ctx, P, where, bed, sub)
+        deck = (bonded_head(ctx.num, atoms, b) + f"timestep {g17(b['T_b_min_us'] / ctx.num['dt_div'][0])}\ncompute pe all pe\ncompute fm all reduce max fx fy fz\nthermo_style custom step c_pe c_fm[1] c_fm[2] c_fm[3]\nrun 0 post no\n"
+                "write_dump all custom back.dump id x y z radius mass modify sort id format float %.17g\nwrite_dump all local back_bonds.dump c_bp[1] c_bp[2] c_bp[3] modify format float %.17g\n"
+                f"write_dump all custom S3.dump {BPM_ATOM_COLUMNS} modify sort id format float %.15g\n"
+                'print "$(c_pe:%.17g) $(c_fm[1]:%.17g) $(c_fm[2]:%.17g) $(c_fm[3]:%.17g)" file zero.txt\n')
+        run_deck(ctx.cmd, sub, "in.handover", deck, ctx.deadline)
+        back, = read_dump(sub / "back.dump")
+        t = back.by_id()
+        lost = [i for i in atoms if i not in t]
+        moved = sum(1 for i, a in atoms.items() if i in t and (t[i]["x"], t[i]["y"], t[i]["z"]) != a[:3])
+        grown = sum(1 for i, a in atoms.items() if i in t and t[i]["radius"] != a[3])
+        pairs, = read_dump(sub / "back_bonds.dump")
+        got = sorted((int(min(r[0], r[1])), int(max(r[0], r[1])), int(r[2])) for r in pairs.rows)
+        want = sorted((x["i"], x["j"], x["type"]) for x in b["bonds"])
+        table = [ln.split("\t") for ln in (sub / "bond_table.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+        again = wb.log_radius_bins([r[5] for r in table], [repr(min(atoms[int(r[1])][3], atoms[int(r[2])][3])) for r in table], repr(ctx.num["bin_rel"]))
+        texts = sum(1 for r, u in zip(table, again.a_used) if r[6] != u) + abs(len(table) - len(b["bonds"]))
+        zero = [float(x) for x in (sub / "zero.txt").read_text(encoding="utf-8").split()]
+        S3, = read_dump(sub / "S3.dump")
+        (sub / "S3_reference.txt").write_text(dump_text("S3 기준 덤프", S3, b["bonds"], {}), encoding="utf-8", newline="\n")
+        m0 = ctx.num["rho"] * 4.0 / 3.0 * math.pi * ctx.num["R0_um"] ** 3
+        out.append({"P_fab_MPa": P, "n_atoms": len(atoms) - len(lost), "n_bonds": len(got), "n_position_bits_differ": moved + len(lost), "n_radius_bits_differ": grown + len(lost), "pairs_equal": got == want,
+                    "n_a_text_differ": texts, "energy_at_creation_fJ": zero[0], "largest_force_at_creation_nN": max(map(abs, zero[1:])), "mass_rel_err_max": max(abs(r["mass"] / m0 - 1.0) for r in t.values()),
+                    "n_bond_types": len(b["types"]), "n_bins": b["n_bins"], "T_b_min_ns": b["T_b_min_us"] * 1e3, "n_touching_without_force": b["n_touching_without_force"], "n_force_without_area": b["n_force_without_area"]})
+    return {"item": "f05", "beds": out}
+
+
+def energy_trial(ctx: Context, sub: Path, atoms, b: dict, div: int) -> dict:
+    """감쇠 0 · 하중 0 · 10⁴ 걸음의 전체 에너지 요동 (트랙 B 러너의 등록 r2 §3-6 점검과 같은 꼴 · 처음 속도 = 10⁵ K · 시드 12345).
+
+    주 팔에는 아주 작은 결합이 있어 이 속도로도 끊긴다 — 끊김이 버린 에너지가 요동에 섞인다.  energy_check_break = no 면 끊기지 않게 두고 dt 만 본다."""
+    quiet = dict(b, types=[t._replace(damp=(0.0, 0.0, 0.0, 0.0)) for t in b["types"]])
+    dt, n = b["T_b_min_us"] / div, 10000
+    deck = (bonded_head(ctx.num, atoms, quiet, breakable=ctx.choices["energy_check_break"]) + f"fix in all nve/bpm/sphere\ntimestep {g17(dt)}\nrun 0 post no\nvelocity all create 1.0e5 12345 dist gaussian\ncompute ke all ke\ncompute er all erotate/sphere\ncompute pe all pe\n"
+            "variable et equal c_ke+c_er+c_pe\nthermo_style custom step c_ke c_er c_pe bonds\nfix out all print 100 \"$(step) $(c_ke:%.17g) $(c_er:%.17g) $(c_pe:%.17g) $(v_et:%.17g) $(bonds:%.0f)\" file energy.txt screen no "
+            f"title \"step ke_fJ erot_fJ pe_fJ total_fJ bonds\"\nthermo 100\nrun {n}\n")
+    folder = sub / f"div{div}"
+    folder.mkdir(parents=True)
+    shutil.copy(sub / "bonded.data", folder / "bonded.data")
+    t0 = time.time()
+    text = run_deck(ctx.cmd, folder, "in.energy", deck, ctx.deadline)
+    took = time.time() - t0
+    os.unlink(folder / "bonded.data")
+    rows = [[float(x) for x in ln.split()] for ln in (folder / "energy.txt").read_text(encoding="utf-8").splitlines()[1:]]
+    e = [r[4] for r in rows]
+    if len(rows) < n // 100 or not all(map(math.isfinite, e)) or min(e) <= 0:
+        raise TechnicalStop("에너지 기록이 모자라거나 유한하지 않다")
+    m = re.search(r"([\d.]+) timesteps/s", text)
+    return {"div": div, "dt_ps": dt * 1e6, "fluct": (max(e) - min(e)) / min(e), "n_bonds_broken": int(rows[0][5] - rows[-1][5]), "steps_per_s": float(m.group(1)) if m else n / took}
+
+
+def item_f06(ctx: Context) -> dict:
+    """결합망마다 dt 를 고르고 · 걸음/초 · 메모리 · 출력량을 적는다.  S5 · D2 · D3 의 걸음은 여기서 재지 않는다 (`not_measured`)."""
+    out = []
+    for P, (where, bed) in sorted(bed_folders(ctx).items()):
+        sub = ctx.folder / f"P{P}"
+        atoms, b = prepare(ctx, P, where, bed, sub)
+        trials = []
+        for div in ctx.num["dt_div"]:
+            trials.append(energy_trial(ctx, sub, atoms, b, div))
+            if trials[-1]["fluct"] <= ctx.num["energy_tol"]:
+                break
+        out.append({"P_fab_MPa": P, "trials": trials, "T_b_min_ns": b["T_b_min_us"] * 1e3, "n_bonds": len(b["bonds"]), "steps_measured": bed["steps"], "seconds_measured": bed["seconds"],
+                    "particle_steps_per_s_mdr": bed["particle_steps_per_s"], "peak_gb_mdr": bed["peak_gb"], "output_bytes_bed": sum(p.stat().st_size for p in where.rglob("*") if p.is_file())})
+    return {"item": "f06", "beds": out, "not_measured": ["S5 단계 걸음", "D2 의 S2 · D3 의 S3–S6 처리율", "ζ_damp = 0 보조 런"]}
+
+
+class BondedBed:
+    """S3 → S4 를 도는 결합 침대.  판에 닿아 있던 입자는 판과 함께 z 로 움직이고 (옆으로는 자유 · 마찰 없음), 판 힘 = 그 입자들이 결합에서 받은 z 힘의 합."""
+
+    def __init__(self, ctx: Context, folder: Path, atoms, b: dict, H: float, dt: float, tension_positive: bool):
+        num = ctx.num
+        self.num, self.folder, self.H, self.dt, self.sign, self.b = num, folder, H, dt, tension_positive, b
+        self.L = num["L_um"]
+        self.A = self.L ** 2
+        up = [i for i, a in atoms.items() if a[2] + a[3] >= H]
+        down = [i for i, a in atoms.items() if a[2] - a[3] <= 0.0]
+        if not up or not down:
+            raise TechnicalStop("S3 에서 판에 닿은 입자가 없다")
+        self.riders = (len(up), len(down))
+        self.s = Session(ctx.cmd, folder, ctx.deadline, ctx.cap_gb)
+        ids = lambda x: " ".join(map(str, sorted(x)))  # noqa: E731
+        self.s.do(bonded_head(num, atoms, b, f"store/local brk {num['record_every']} time id1 id2 ") + f"group top id {ids(up)}\ngroup bot id {ids(down)}\nfix in all nve/bpm/sphere\nfix ft top setforce NULL NULL 0.0\nfix fb bot setforce NULL NULL 0.0\n"
+                  f"timestep {g17(dt)}\nvelocity all set 0.0 0.0 0.0\nthermo_modify norm no lost error\nthermo 0\nrun 0 post no")
+        self.s.do("compute pv all pressure NULL virial\ncompute ke all ke\ncompute er all erotate/sphere\ncompute pe all pe\nthermo_style custom step f_ft[3] f_fb[3] c_pv[1] c_pv[2] c_pv[3] c_pv[4] c_pv[5] c_pv[6] c_ke c_er c_pe vol bonds\n"
+                  f"dump brk all local {num['record_every']} broken.dump f_brk[1] f_brk[2] f_brk[3]\nrun 0 post no")
+        self.v = None
+        self.state = self._look()
+
+    def _look(self) -> BedState:
+        step, ft, fb, xx, yy, zz, ke, er, vol = self.s.read(["step", "f_ft[3]", "f_fb[3]", "c_pv[1]", "c_pv[2]", "c_pv[3]", "c_ke", "c_er", "vol"])
+        k = vol / (self.A * self.H) / MPA
+        return BedState(int(step), self.H, ft / self.A / MPA, -fb / self.A / MPA, tuple(compressive(x, self.sign) * k for x in (xx, yy, zz)), ke + er, er)
+
+    def advance(self, v: float, n: int) -> BedState:
+        text = f"velocity top set NULL NULL {g17(v)}\n" if v != self.v else ""
+        self.v = v
+        self.s.do(text + f"run {n} post no")
+        self.H += v * n * self.dt
+        self.state = self._look()
+        return self.state
+
+    def hold_end(self, P: float, reference: Path) -> dict:
+        """유지 끝 덤프 (등록 L204): 자리 · 자세 · 속도 · 상자 · 살아 있는 결합 · 침대 응력텐서 여섯 (인장 양 · MPa) · 기준 덤프의 지문."""
+        name = f"hold_{P:g}"
+        self.s.do(f"write_dump all custom {name}.dump {BPM_ATOM_COLUMNS} modify sort id format float %.15g\nwrite_dump all local {name}_bonds.dump c_bp[1] c_bp[2] c_bp[3] modify format float %.17g")
+        pv = self.s.read([f"c_pv[{k}]" for k in range(1, 7)] + ["vol"])
+        k = pv[6] / (self.A * self.H) / MPA
+        stress = [-compressive(x, self.sign) * k for x in pv[:6]]
+        f, = read_dump(self.folder / f"{name}.dump")
+        alive, = read_dump(self.folder / f"{name}_bonds.dump")
+        left = {(int(min(r[0], r[1])), int(max(r[0], r[1]))) for r in alive.rows}
+        bonds = [x for x in self.b["bonds"] if (x["i"], x["j"]) in left]
+        (self.folder / f"{name}.txt").write_text(dump_text("유지 끝 덤프", f, bonds, {"P_op_MPa": g15(P), "S3_reference_sha256": sha256(reference), "stress_MPa_tension_positive_xx_yy_zz_xy_xz_yz": " ".join(map(g15, stress))}), encoding="utf-8", newline="\n")
+        return {"n_bonds_alive": len(bonds), "stress_MPa": stress}
+
+
+def rebuild_all(num: dict, reference: Frame, now: Frame, bonds: Sequence[dict]) -> List[Tuple[float, float, float, float, float]]:
+    """덤프 둘에서 결합마다 (F_n 인장 양 · F_s · τ_b · τ_t · B) — B = |F_n|/F_rc + F_s/F_sc + τ_b/τ_bc + τ_t/τ_tc (등록 §3-3)."""
+    a, c = reference.by_id(), now.by_id()
+    Lx, Ly = now.box[0][1] - now.box[0][0], now.box[1][1] - now.box[1][0]
+    out = []
+    for x in bonds:
+        i, j = x["i"], x["j"]
+        ri, rf = (minimum_image(tuple(t[j][k] - t[i][k] for k in "xyz"), Lx, Ly) for t in (a, c))
+        q1, q2 = (tuple(c[k][f"c_q[{m}]"] for m in (1, 2, 3, 4)) for k in (i, j))
+        Fn, Fs, tb, tt, _ = bond_components(ri, rf, q1, q2, x["k_r"], x["k_s"], x["k_t"], x["k_b"])
+        out.append((Fn, Fs, tb, tt, abs(Fn) / x["F_rc"] + Fs / x["F_sc"] + tb / x["tau_bc"] + tt / x["tau_tc"]))
+    return out
+
+
+def item_f07(ctx: Context) -> dict:
+    """결합 침대 S4 유지 기술 시험 (등록 L587) — 통과 선 없음."""
+    if ctx.choices["s4_plate"] != "touching_ride":
+        raise Refuse("S4 에서 판이 결합 침대를 미는 법이 정해지지 않았다")
+    num, ch, out = ctx.num, ctx.choices, []
+    sign = json.loads((ctx.folder.parent / "f01" / "readings.json").read_text(encoding="utf-8"))["records"]["bond_virial_tension_positive"]
+    divs = {}
+    for b in json.loads((ctx.folder.parent / "f06" / "readings.json").read_text(encoding="utf-8"))["beds"]:
+        good = [t["div"] for t in b["trials"] if t["fluct"] <= num["energy_tol"]]
+        if not good:
+            raise TechnicalStop(f"{b['P_fab_MPa']} MPa 결합망: 에너지 점검을 넘은 dt 가 없다 — 그 망은 중지 (등록 L586)")
+        divs[b["P_fab_MPa"]] = good[0]
+    for P, (where, bed) in sorted(bed_folders(ctx).items()):
+        sub = ctx.folder / f"P{P}"
+        atoms, b = prepare(ctx, P, where, bed, sub)
+        d = derive(num, P)
+        dt = b["T_b_min_us"] / divs[P]
+        run = BondedBed(ctx, sub, atoms, b, bed["H_S2_um"], dt, bool(sign))
+        try:
+            run.s.do(f"write_dump all custom S3.dump {BPM_ATOM_COLUMNS} modify sort id format float %.15g")
+            S3, = read_dump(sub / "S3.dump")
+            ref = sub / "S3_reference.txt"
+            ref.write_text(dump_text("S3 기준 덤프", S3, b["bonds"], {}), encoding="utf-8", newline="\n")
+            ends: Dict[str, dict] = {}
+            back_um = bed["H_S2_um"] - bed["H_hold_um"]
+            cap = num["step_cap_factor"] * (max(back_um, 0.0) / (num["v_S4"] * dt) + num["hold_S4_steps"])
+            got = drive_s4(run, num["P_op_MPa"], num["v_S4"], num["hold_S4_steps"], num["band"], num["record_every"], ch["ctl_every"], ch["s4_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["s1_slowdown"], cap,
+                           lambda p: ends.update({f"{p:.1f}": run.hold_end(p, ref)}))
+        finally:
+            run.s.close()
+        write_rows(sub / "records.tsv", RECORD_COLUMNS, got["rows"])
+        broken = [(int(r[0]), int(r[1]), int(r[2])) for f in read_dump(sub / "broken.dump") for r in f.rows]
+        holds = {}
+        for h in got["holds"]:
+            key = f"{h['P_op_MPa']:.1f}"
+            end, = read_dump(sub / f"hold_{h['P_op_MPa']:g}.dump")
+            left = {(x["i"], x["j"]) for x in b["bonds"]} - {(min(i, j), max(i, j)) for t, i, j in broken if t <= h["end_step"]}
+            alive = [x for x in b["bonds"] if (x["i"], x["j"]) in left]
+            B = [x[4] for x in rebuild_all(num, S3, end, alive)]
+            holds[key] = dict(h, **ends[key], n_broken_in_interval=sum(1 for t, _, _ in broken if h["interval_start_step"] < t <= h["end_step"]), n_broken_so_far=sum(1 for t, _, _ in broken if t <= h["end_step"]),
+                              survivors_agree=ends[key]["n_bonds_alive"] == len(alive), B_max_at_end=max(B, default=0.0), n_B_half_at_end=sum(1 for x in B if x >= 0.5))
+        out.append({"P_fab_MPa": P, "finished": True, "dt_ps": dt * 1e6, "n_bonds_S3": len(b["bonds"]), "riders_top_bottom": list(run.riders), "holds": holds, "peak_gb": run.s.peak_gb})
+        for name in ("session.out", "log.lammps", "session.in", "broken.dump"):
+            if (sub / name).exists():
+                gzip_same(sub / name)
+    return {"item": "f07", "beds": out}
+
+
 # ───────────────────────── 명령줄 ─────────────────────────
 
-ITEMS = {"f01": item_f01, "f02": item_f02, "f03": item_f03, "f04": item_f04}
+ITEMS = {"f01": item_f01, "f02": item_f02, "f03": item_f03, "f04": item_f04, "f05": item_f05, "f06": item_f06, "f07": item_f07}
 
 
 def run_item(ctx: Context) -> dict:
