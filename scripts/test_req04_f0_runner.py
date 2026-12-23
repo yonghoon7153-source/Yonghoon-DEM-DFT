@@ -10,6 +10,8 @@ LAMMPS 로 하는 알려진 답 시험 (다른 숫자의 두 구 · 작은 침�
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import math
 import random
@@ -189,7 +191,9 @@ class GoGuard(unittest.TestCase):
                               ["--go", "GO", "--cap-hours", "1", "--cap-gb", "4"],
                               ["--go", "1저자 GO 2026-12-24", "--cap-hours", "nan", "--cap-gb", "4"]):
                     argv = [item, "--lmp", "/bin/true", "--out", str(Path(t) / "o"), "--choices", str(ROOT / R.CHOICES_FILE)] + extra
-                    self.assertEqual(R.main(argv), 2, (item, extra))
+                    with contextlib.redirect_stderr(io.StringIO()) as err:
+                        self.assertEqual(R.main(argv), 2, (item, extra))
+                    self.assertIn("거부", err.getvalue())
                     self.assertFalse((Path(t) / "o").exists(), (item, extra))
 
     def test_order_of_items(self):
@@ -539,6 +543,7 @@ JUDGE_CASES = [
     ("f01", f01_ok, ("build", "bpm_line_ok"), False, "both_in_build", ST),
     ("f01", f01_ok, ("twosphere_T1_T8", "n_pass"), 17, "T1_T8", ST),
     ("f01", f01_ok, ("twosphere_T1_T8", "n_cases"), 17, "T1_T8", ST),
+    ("f01", f01_ok, ("twosphere_T1_T8",), {"n_cases": 17, "n_pass": 17}, "T1_T8", ST),
     ("f01", f01_ok, ("twosphere_T1_T8",), None, "T1_T8", ST),
     ("f01", lambda: _set(f01_ok(), ("build", "is_pin_binary"), True), ("twosphere_T1_T8",), None, "T1_T8", NA_),
     ("f01", f01_ok, None, None, "force_source", M),
@@ -576,6 +581,7 @@ JUDGE_CASES = [
     ("f02", f02_ok, ("runs", 0, "n_elastic_rows"), 0, None, ST),
     ("f02", f02_ok, ("runs", 0, "D_fJ"), 0.0, None, M),
     ("f02", f02_ok, ("runs", 0, "D_fJ"), -1e-9, None, NM),
+    ("f02", f02_ok, ("runs", 0, "D_fJ"), -1e-9, "dissipation_bounded[eta=820]", NM),
     ("f02", f02_ok, ("runs", 0, "D_fJ"), 10.0, None, M),
     ("f02", f02_ok, ("runs", 0, "D_fJ"), 10.0001, None, NM),
     ("f02", f02_ok, ("runs", 0, "delta_Y_side_um"), None, None, NM),
@@ -701,6 +707,162 @@ class Judge(unittest.TestCase):
             if not judge_failures(mod):
                 missed.append((old, new))
         self.assertEqual(missed, [])
+
+
+
+# ───────────────────────── 5. 침대를 모는 규칙 (가짜 침대) ─────────────────────────
+
+class FakeBed:
+    """높이만 있는 침대: 누를 때 P = C e² (e = (H₀ − H) / H) · 뗄 때는 단단한 직선 · 판이 움직이면 ρc v 만큼 더 민다."""
+
+    def __init__(self, C=400.0, M=20000.0, Zb=0.0, H0=10.0, noise=None, dt=2.0e-5):
+        self.C, self.M, self.Zb, self.H0, self.dt, self.A = C, M, Zb, H0, dt, 9.0
+        self.H, self.low, self.step, self.noise, self.moves = H0, H0, 0, noise or (lambda step: 0.0), []
+        self.state = R.BedState(0, H0, 0.0, 0.0, (0.0, 0.0, 0.0), 0.0)
+
+    def still(self, H):
+        if H < self.low:
+            self.low = H
+        return max(0.0, self.C * ((self.H0 - self.low) / self.low) ** 2 - self.M * (H - self.low) / self.low)
+
+    def advance(self, v, n):
+        self.H += v * n * self.dt
+        self.step += n
+        self.moves.append((self.step, v, n))
+        P = max(0.0, self.still(self.H) - self.Zb * v) + self.noise(self.step)
+        self.state = R.BedState(self.step, self.H, P, P, (0.5 * P, 0.5 * P, 0.94 * P), 1e-6)
+        return self.state
+
+
+def press(bed, target=50.0, v=0.5, hold=2000, slow="from_start", cap=10 ** 7, Z=2000.0):
+    return R.drive_press_hold(bed, target, v, hold, 0.01, 100, 20, Z, 0.001, slow, cap)
+
+
+class PlateControl(unittest.TestCase):
+    def test_speed_rule(self):
+        go = lambda P, target=50.0, H=8.0, vmax=0.5: R.plate_speed(P, target, H, 2000.0, vmax, 2.0e-5, 20, 0.001)  # noqa: E731
+        self.assertAlmostEqual(go(49.9), -(0.1e3) / 2000.0)                      # 모자라면 내려간다 (− = 아래)
+        self.assertAlmostEqual(go(50.1), 0.1e3 / 2000.0)                         # 넘치면 올라간다
+        self.assertEqual(go(50.0), 0.0)
+        self.assertEqual(go(0.0), -0.5)                                          # 등록 속도를 넘지 않는다
+        self.assertAlmostEqual(go(0.0, H=0.001), -0.001 * 0.001 / (20 * 2.0e-5))  # 제어 걸음마다 높이의 ±0.1 %
+        self.assertAlmostEqual(go(90.0, H=0.001), 0.001 * 0.001 / (20 * 2.0e-5))
+
+    def test_press_then_hold(self):
+        bed = FakeBed()
+        out = press(bed)
+        rec = out["rows"]
+        self.assertEqual([r["step"] % 100 for r in rec], [0] * len(rec))
+        self.assertTrue(out["reached"])
+        self.assertEqual(out["hold"]["n_records"], 21)
+        self.assertEqual(out["hold"]["n_expected"], 21)
+        self.assertGreaterEqual(out["hold"]["P_min_MPa"], 49.5)
+        self.assertLessEqual(out["hold"]["P_max_MPa"], 50.5)
+        self.assertEqual(out["hold"]["end_step"] - out["hold"]["start_step"], 2000)
+        first = next(r for r in rec if abs(r["P_top_MPa"] - 50.0) <= 0.5)
+        self.assertEqual(first["step"], out["hold"]["start_step"])
+        self.assertTrue(all(v >= -0.5 for _, v, _ in bed.moves))
+        # 한 일 = ∫ P A dH — 정확한 적분과 견준다 (가압 쪽 · 되돌아옴은 유지 중 아주 작다)
+        H1 = bed.low
+        exact = sum(0.5 * (bed.C * ((10 - a) / a) ** 2 + bed.C * ((10 - b) / b) ** 2) * (a - b) * 1e3 * 9.0
+                    for a, b in ((10 - (10 - H1) * k / 4000, 10 - (10 - H1) * (k + 1) / 4000) for k in range(4000)))
+        self.assertAlmostEqual(out["W_comp_fJ"] / exact, 1.0, delta=2e-3)
+
+    def test_slow_down_matters_when_the_plate_pushes_a_wave(self):
+        """판이 갑자기 서면 압력이 ρc v 만큼 떨어진다: 대역에 든 뒤에야 늦추면 기록이 대역 밖으로 나간다."""
+        early = press(FakeBed(Zb=2.0), slow="from_start")
+        late = press(FakeBed(Zb=2.0), slow="after_band")
+        self.assertGreaterEqual(early["hold"]["P_min_MPa"], 49.5)
+        self.assertLess(late["hold"]["P_min_MPa"], 49.5)
+
+    def test_step_cap_stops(self):
+        with self.assertRaises(R.TechnicalStop) as e:
+            press(FakeBed(C=1e-6), cap=5000)
+        self.assertIn("상한", str(e.exception))
+
+    def test_rise_in_the_hold_is_recorded(self):
+        bed = FakeBed()
+        bed.noise = lambda step: 0.8 if len(bed.moves) > 60 and bed.state.P_top_MPa > 49.6 and step % 1000 == 0 else 0.0
+        out = press(bed)
+        self.assertGreater(out["hold"]["P_max_MPa"], 50.5)
+
+    def test_unload(self):
+        bed = FakeBed()
+        W = press(bed)["W_comp_fJ"]
+        n0 = len(bed.moves)
+        out = R.drive_unload(bed, 0.2, 0.05, 1e-4, W, 5000, 100)
+        self.assertTrue(out["finished"])
+        self.assertGreaterEqual(out["settled_steps"], 5000)
+        self.assertTrue(all(v in (0.0, 0.2) for _, v, _ in bed.moves[n0:]))
+        self.assertLessEqual(bed.state.P_top_MPa, 0.05)
+        self.assertGreater(out["rows"][-1]["H_um"], out["rows"][0]["H_um"])
+
+    def test_unload_counts_only_consecutive_records(self):
+        bed = FakeBed()
+        W = press(bed)["W_comp_fJ"]
+        base = bed.step
+        bed.noise = lambda step: 0.2 if step - base in range(60000, 60100) else 0.0
+        out = R.drive_unload(bed, 0.2, 0.05, 1e-4, W, 5000, 100)
+        good = [abs(r["p_vir_zz_MPa"]) <= 0.05 for r in out["rows"]]
+        run = 0
+        for ok in reversed(good):
+            if not ok:
+                break
+            run += 1
+        self.assertGreaterEqual((run - 1) * 100, 5000)
+
+    def test_unload_needs_quiet_bed(self):
+        bed = FakeBed()
+        press(bed)
+        with self.assertRaises(R.TechnicalStop):
+            R.drive_unload(bed, 0.2, 0.05, 1e-4, 1e-9, 5000, 100, max_records=2000)       # KE / W 가 크면 끝나지 않는다
+
+
+class BedReadings(unittest.TestCase):
+    def test_overlap_tracker(self):
+        """쌍마다 지금까지의 가장 큰 겹침 · 떨어지면 잊는다 (LAMMPS 도 이력을 지운다) · 반지름은 지금 값."""
+        t = R.OverlapTracker(5.0, 5.0)
+        at = lambda x2, R2: {1: (0.1, 1.0, 1.0, 0.5), 2: (x2, 1.0, 1.0, R2)}  # noqa: E731
+        t.add(100, at(0.9, 0.5))                                 # 거리 0.8 → 겹침 0.2 → 한 쪽 0.1 / 0.5 = 0.2
+        self.assertAlmostEqual(t.worst["side_over_R"], 0.2, places=12)
+        t.add(200, at(1.0, 0.5))
+        self.assertAlmostEqual(t.worst["side_over_R"], 0.2, places=12)
+        self.assertEqual(t.worst["step"], 100)
+        t.add(300, at(1.2, 0.5))                                 # 떨어짐
+        t.add(400, at(1.05, 0.5))
+        self.assertAlmostEqual(t.pairs[(1, 2)], 0.05, places=12)
+        t.add(500, {1: (4.9, 1.0, 1.0, 0.5), 2: (0.3, 1.0, 1.0, 0.5)})      # 주기 경계 너머 거리 0.4
+        self.assertAlmostEqual(t.worst["side_over_R"], 0.6, places=12)
+        self.assertEqual(t.worst["step"], 500)
+
+    def test_union_fraction(self):
+        one = R.union_fraction([(2.0, 2.0, 2.0, 1.0)], 4.0, 4.0, 4.0, 200000, 3)
+        self.assertAlmostEqual(one["phi"], 4 / 3 * math.pi / 64.0, delta=4 * one["standard_error"])
+        # 두 구의 합집합 = 두 부피 − 렌즈 (거리 1 · 반지름 1): 렌즈 = 5π/12
+        two = R.union_fraction([(1.5, 2.0, 2.0, 1.0), (2.5, 2.0, 2.0, 1.0)], 4.0, 4.0, 4.0, 200000, 3)
+        self.assertAlmostEqual(two["phi"], (8 / 3 * math.pi - 5 * math.pi / 12) / 64.0, delta=4 * two["standard_error"])
+        edge = R.union_fraction([(0.0, 0.0, 2.0, 1.0)], 4.0, 4.0, 4.0, 200000, 3)      # 주기 경계에 걸친 구
+        self.assertAlmostEqual(edge["phi"], 4 / 3 * math.pi / 64.0, delta=4 * edge["standard_error"])
+        self.assertEqual(one, R.union_fraction([(2.0, 2.0, 2.0, 1.0)], 4.0, 4.0, 4.0, 200000, 3))
+
+    def test_seeded_start(self):
+        a, b, c = (R.s0_positions(s, 50, 3.0, 8.0, 0.4) for s in (5, 5, 6))
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, c)
+        self.assertTrue(all(0 <= x < 3 and 0 <= y < 3 and 0.4 <= z <= 7.6 for x, y, z in a))
+
+    def test_contacts(self):
+        """결합 대상 = 힘을 내는 쌍만 · 면적에서 등가 원반경 · 반지름 규칙은 봉인 모듈 그대로."""
+        radii = {1: 0.5, 2: 0.52, 3: 0.55}
+        rows = [(1, 2, 0.8, 120.0, math.pi * 0.09), (2, 3, 0.9, 0.0, 0.2), (1, 3, 1.0, 5.0, math.pi * 0.01)]
+        out = R.contact_summary(rows, radii)
+        self.assertEqual((out["n_touching"], out["n_active"], out["n_touching_without_force"]), (3, 2, 1))
+        self.assertAlmostEqual(out["a_min_um"], 0.1, places=12)
+        self.assertAlmostEqual(out["a_max_um"], 0.3, places=12)
+        self.assertEqual(out["n_a_ge_R"], 0)
+        self.assertGreaterEqual(out["n_log_bins"], 27)
+        rows.append((1, 2, 0.8, 1.0, math.pi * 0.26))
+        self.assertEqual(R.contact_summary(rows, radii)["n_a_ge_R"], 1)
 
 
 if __name__ == "__main__":

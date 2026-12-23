@@ -1,0 +1,1290 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""W_ad 요청문_04 ③ 펠릿 — F0 실행기 (400 MPa 에 닿는가 · 힘 판독이 맞는가).
+
+몫: 보이드 연속체가 '어느 입계부터 손상되나' 를 답할 때 쓸 약한 입계 분포를, 이 DEM 이 기술적으로 낼 수 있는지 먼저 본다.
+등록 = docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md (v7.2 · 12-23 봉인).  숫자마다 그 글의 줄을 단다 (`REG`).
+
+    python3 scripts/req04_f0_runner.py plan                                   # 숫자 · 등록에 없는 선택 · 기대 걸음 (아무것도 안 돈다)
+    python3 scripts/req04_f0_runner.py check --lmp <실행본>                    # 봉인 · 숫자 · 실행본 점검 (등록 런 없음)
+    python3 scripts/req04_f0_runner.py known --lmp <실행본> --out <새 폴더>      # 다른 숫자로 알려진 답 시험 (등록 런 없음)
+    python3 scripts/req04_f0_runner.py f01 --lmp <실행본> --out <폴더> --choices <파일> --go "1저자 GO 2026-12-24" --cap-hours 1 --cap-gb 4
+    (f02 · f03 · f04 도 같은 꼴)
+
+- F0 의 등록 런은 `--go` (1저자의 말과 날짜) · 자원 상한 · 등록에 없는 선택 파일이 모두 있을 때만 시작한다.  앞 항목이 넘음이 아니면 거부한다.
+- 빠진 값 · 비유한 값 · 이미 있는 폴더 = 거부 (rc 2).  도는 중 실패 = 기술 중지 (rc 3) — 스스로 다시 돌리지 않는다.
+- 단위 = LAMMPS micro: 길이 µm · 시간 µs · 질량 pg · 힘 nN · 압력 kPa · 에너지 fJ · 속도 µm/µs = m/s · 감쇠 pg/µs.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import gzip
+import hashlib
+import json
+import math
+import os
+import platform
+import queue
+import random
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
+
+_HERE = Path(__file__).resolve().parent
+ROOT = _HERE.parent
+sys.path.insert(0, str(_HERE))
+
+import check_req04_seal  # noqa: E402
+import req04_f0_judge as judge_mod  # noqa: E402
+import req04_weak_boundary as wb  # noqa: E402
+from req03_trackb_bpm_mapping import hertz_force_micro, map_bpm_bond  # noqa: E402
+
+REG_DOC = "docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md"
+CHOICES_FILE = "docs/reviews/w_ad_req04_f0_runner_20261223/choices_proposed.json"
+PIN_COMMIT = "098ffdefa525"                                    # 등록 L162 의 상류 핀 (= stable_30Sep2026_update1)
+PIN_VERSION = "30 Sep 2026 - Update 1"
+PIN_LMP_SHA256 = "228499ff3f0e7efa6c12d0d0a7026bcd087cb0adb643d4549e89235969e6bb67"      # 요청 3 (트랙 B) 이 쓴 실행본
+
+
+class Refuse(Exception):
+    """시작하지 않는다 — 입력이 등록이나 계약과 다르다 (rc 2)."""
+
+
+class TechnicalStop(Exception):
+    """도는 중 기술 중지 — 고쳐서 1저자가 다시 승인할 때까지 멈춘다 (rc 3)."""
+
+
+# ───────────────────────── 1. 등록 숫자 (값 · 등록 글의 줄 · 그 줄에 있는 글자) ─────────────────────────
+
+class Reg(NamedTuple):
+    value: object
+    line: int
+    text: str
+
+
+REG: Dict[str, Reg] = {
+    # 재료 · 결합 (§3-1)
+    "R0_um": Reg(0.5, 141, "R 0.5 µm 단분산"),
+    "rho": Reg(1.64, 141, "ρ 1.64"),
+    "r_s": Reg(1.0, 142, "r_s 1 [가정]"),
+    "a_fixed_um": Reg(0.25, 144, "고정 a_b = 0.25 µm"),
+    # S0 (§4-1)
+    "N": Reg(2112, 191, "2,112"),
+    "L_um": Reg(12.0, 192, "12.0 µm"),
+    "phi0": Reg(0.55, 193, "0.55 ± 0.02"),
+    "phi0_tol": Reg(0.02, 193, "± 0.02"),
+    # S1 · S2
+    "v_S1": Reg({10: 0.2, 100: 0.5, 400: 0.5}, 195, "10 MPa → 0.2 m/s · 100 · 400 MPa → 0.5 m/s"),
+    "band": Reg(0.01, 196, "P_fab ± 1 %"),
+    "hold_S1_steps": Reg(20000, 196, "2 × 10⁴ 걸음"),
+    "ke_ratio": Reg(1e-4, 196, "KE/W_comp ≤ 10⁻⁴"),
+    "v_S2": Reg(0.2, 197, "0.2 m/s"),
+    "sig_S2_MPa": Reg(0.05, 198, "≤ 0.05 MPa"),
+    "settle_S2_steps": Reg(5000, 198, "5 × 10³ 걸음 연속"),
+    # S4 (F0-7)
+    "P_op_MPa": Reg((2.5, 3.0), 179, "2.5 → 3.0 MPa"),
+    "v_S4": Reg(0.1, 201, "0.1 m/s"),
+    "hold_S4_steps": Reg(10000, 202, "1 × 10⁴ 걸음"),
+    "record_every": Reg(100, 202, "100 걸음마다"),
+    "zeta_damp": Reg(0.08, 210, "0.08 (주)"),
+    "step_cap_factor": Reg(3, 212, "기대 걸음의 3 배"),
+    "retries": Reg(0, 212, "재시도 0"),
+    # F0 전 기준표 (§8-1)
+    "E_GPa": Reg(22.06, 555, "22.06 GPa"),
+    "nu": Reg(0.356, 555, "0.356"),
+    "Y_GPa": Reg(0.20, 556, "0.20 GPa"),
+    "dgamma": Reg(0.0, 557, "| 0 |"),
+    "psi_b": Reg(0.08, 558, "| ψ_b | 0.08 |"),
+    "mu_t": Reg(0.3, 559, "0.3 (벽 = 위 · 아래 판 0)"),
+    "mu_wall": Reg(0.0, 559, "벽 = 위 · 아래 판 0"),
+    "mu_roll": Reg(0.0, 560, "| µ_roll | 0 |"),
+    "kt_num": Reg(2, 561, "(2/7) E R₀"),
+    "kt_den": Reg(7, 561, "(2/7) E R₀"),
+    "t_p": Reg(50, 562, "| t_p | 50 |"),
+    "eta_factor": Reg(1.0e4, 563, "η_n = 1e4 ρ R_mean² v_p kg/s"),
+    "x_gt": Reg(1.0, 563, "x_γ,t = 1.0"),
+    "overlap_max": Reg(0.95, 564, "δ^max_geo / R ≤ 0.95"),
+    "dt_factor": Reg(0.08, 567, "Δt = 0.08√(m/k)"),
+    "bin_rel": Reg(0.02, 568, "≤ 0.02 a_c,req"),
+    "slope_low": Reg(0.5, 571, "100 % → 50 %"),
+    "slope_low_check": Reg(0.7, 571, "100 % → 70 %"),
+    "slope_points": Reg(4, 571, "4 점 미만"),
+    "phi_window": Reg({10: (0.60, 0.78), 100: (0.68, 0.86), 400: (0.78, 0.96)}, 572, "φ [0.60, 0.78] · [0.68, 0.86] · [0.78, 0.96]"),
+    # F0 단계 (§8-2) · 열린 것 (§11)
+    "hertz_tol": Reg(0.01, 582, "Hertz 상대오차 ≤ 1 %"),
+    "energy_tol": Reg(1e-3, 586, "요동 ≤ 10⁻³"),
+    "dt_div": Reg((200, 400), 586, "T_b,min/200 (예비 /400)"),
+    "W_F07": Reg(0.28, 587, "W 0.28"),
+    "plate_clip": Reg(0.001, 649, "최대 ±0.1 %"),
+    "force_tol": Reg(1e-6, 653, "상대 ≤ 10⁻⁶"),
+}
+
+DEMO_SEED = 777
+
+
+def registered_numbers() -> dict:
+    return check_numbers({k: r.value for k, r in REG.items()})
+
+
+def demo_numbers() -> dict:
+    """점검용 숫자 — 등록한 침대 · 물성 · 압력이 아니다 (코드가 맞는지만 본다)."""
+    num = {k: r.value for k, r in REG.items()}
+    num.update(R0_um=0.4, rho=2.0, a_fixed_um=0.18, N=60, L_um=3.2, phi0=0.52, v_S1={25: 1.5, 60: 2.5}, hold_S1_steps=2000, v_S2=1.2,
+               settle_S2_steps=1000, P_op_MPa=(4.0, 5.0), v_S4=0.3, E_GPa=15.0, nu=0.30, Y_GPa=0.15, psi_b=0.10, mu_t=0.4,
+               phi_window={25: (0.0, 1.0), 60: (0.0, 1.0)}, W_F07=0.40)
+    return check_numbers(num)
+
+
+def _finite(name: str, x) -> None:
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+        raise Refuse(f"숫자가 아니거나 유한하지 않다: {name} = {x!r}")
+
+
+def check_numbers(num: dict) -> dict:
+    """빠진 칸 · 남는 칸 · 수가 아닌 값 · 비유한 값을 거부한다 (기본값으로 채우지 않는다)."""
+    missing, extra = sorted(set(REG) - set(num)), sorted(set(num) - set(REG))
+    if missing or extra:
+        raise Refuse(f"숫자 표가 맞지 않다: 빠짐 {missing} · 남음 {extra}")
+    for k, v in num.items():
+        if isinstance(v, dict):
+            for p, x in v.items():
+                _finite(f"{k} 의 압력", p)
+                for y in (x if isinstance(x, tuple) else (x,)):
+                    _finite(f"{k}[{p}]", y)
+        elif isinstance(v, tuple):
+            for y in v:
+                _finite(k, y)
+        else:
+            _finite(k, v)
+    for k in ("R0_um", "rho", "L_um", "E_GPa", "Y_GPa", "v_S2", "v_S4", "dt_factor", "record_every"):
+        if num[k] <= 0:
+            raise Refuse(f"양수여야 한다: {k} = {num[k]!r}")
+    if not 0 < num["nu"] < 0.5 or not 0 < num["phi0"] < 0.64:
+        raise Refuse("nu 나 phi0 가 범위 밖이다")
+    return num
+
+
+GPA, MPA = 1.0e6, 1.0e3                                        # → kPa
+
+
+def derive(num: dict, P_MPa) -> dict:
+    """등록 숫자에서 나오는 값 (LAMMPS micro 단위).  제작압이 표에 없으면 거부한다."""
+    if P_MPa not in num["v_S1"]:
+        raise Refuse(f"판 속도가 정해지지 않은 제작압 {P_MPa!r}")
+    R0, v = num["R0_um"], num["v_S1"][P_MPa]
+    vol = 4.0 / 3.0 * math.pi * R0 ** 3
+    m = num["rho"] * vol                                       # g/cm³ = pg/µm³
+    kappa = num["E_GPa"] / (3.0 * (1.0 - 2.0 * num["nu"]))
+    dt = num["dt_factor"] * math.sqrt(m / (kappa * GPA * R0))
+    H0 = num["N"] * vol / (num["phi0"] * num["L_um"] ** 2)
+    steps = H0 * (1.0 - num["phi0"]) / (v * dt) + num["hold_S1_steps"]
+    return {"P_fab_MPa": P_MPa, "v_S1": v, "m_pg": m, "V0_um3": vol, "kappa_GPa": kappa, "dt_us": dt, "H0_um": H0,
+            "eta": num["eta_factor"] * (num["rho"] * 1e3) * (R0 * 1e-6) ** 2 * v * 1e9,        # kg/s → pg/µs
+            "k_t": num["kt_num"] / num["kt_den"] * num["E_GPa"] * GPA * R0,
+            "steps_S1": steps, "cap_S1": num["step_cap_factor"] * steps}
+
+
+def seal_faults(root: Path) -> List[str]:
+    try:
+        return check_req04_seal.faults(Path(root))
+    except (OSError, ValueError) as exc:
+        return [f"봉인 기록을 읽지 못했다: {type(exc).__name__}"]
+
+
+def seed_for(P_MPa: int, bed: int) -> int:
+    """봉인한 시드 표에서만 읽는다."""
+    rows = [x.split("\t") for x in (ROOT / check_req04_seal.SEAL / "seeds.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+    hit = [int(s) for p, b, s in rows if p == str(P_MPa) and b == str(bed)]
+    if len(hit) != 1:
+        raise Refuse(f"시드 표에 없는 침대: 제작압 {P_MPa} · 침대 {bed}")
+    return hit[0]
+
+
+# ───────────────────────── 2. 등록에 없는 선택 (파일로만 받는다) ─────────────────────────
+
+CHOICE_KEYS = {
+    "two_sphere_close_um": lambda x: _positive(x),
+    "two_sphere_speed_m_s": lambda x: _positive(x),
+    "two_sphere_print_every": lambda x: _whole(x, 1),
+    "s0_grow": lambda x: _positive(x) and x < 0.05,
+    "ctl_every": lambda x: _whole(x, 1) and 100 % x == 0,
+    "ctl_Z_kPa_us_per_um": lambda x: _positive(x),
+    "s1_slowdown": lambda x: x in ("from_start", "after_band"),
+    "mc_points": lambda x: _whole(x, 1000),
+    "mc_seed": lambda x: _whole(x, 1),
+}
+
+
+def _positive(x) -> bool:
+    return not isinstance(x, bool) and isinstance(x, (int, float)) and math.isfinite(x) and x > 0
+
+
+def _whole(x, least: int) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool) and x >= least
+
+
+def check_choices(values: dict) -> dict:
+    missing, extra = sorted(set(CHOICE_KEYS) - set(values)), sorted(set(values) - set(CHOICE_KEYS))
+    if missing or extra:
+        raise Refuse(f"선택 파일이 맞지 않다: 빠짐 {missing} · 남음 {extra}")
+    for k, ok in CHOICE_KEYS.items():
+        if not ok(values[k]):
+            raise Refuse(f"선택 값이 허용 밖이다: {k} = {values[k]!r}")
+    return dict(values)
+
+
+def load_choices(path: Path) -> dict:
+    try:
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        values = {k: v["value"] for k, v in raw["choices"].items()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise Refuse(f"선택 파일을 읽지 못했다: {type(exc).__name__}: {exc}")
+    return check_choices(values)
+
+
+def demo_choices() -> dict:
+    return check_choices({"two_sphere_close_um": 0.10, "two_sphere_speed_m_s": 0.05, "two_sphere_print_every": 5, "s0_grow": 0.01, "ctl_every": 20,
+                          "ctl_Z_kPa_us_per_um": 2000.0, "s1_slowdown": "from_start", "mc_points": 20000, "mc_seed": 11})
+
+
+# ───────────────────────── 3. 손으로 풀 수 있는 식 ─────────────────────────
+
+def hertz_pair_nN(delta_um: float, R_um: float, E_GPa: float, nu: float) -> float:
+    """같은 두 구 · 전체 겹침 δ 의 Hertz 힘 (사상 모듈의 식 그대로)."""
+    return hertz_force_micro(delta_um, R_um, E_GPa, nu)
+
+
+def mdr_elastic_nN(side_um: float, R_um: float, E_GPa: float, nu: float) -> float:
+    """항복 전 MDR 한 쪽 힘 (강체 평면 상대 · A = 4R · B = 2R — `gran_sub_mod_normal.cpp` 의 탄성 가지)."""
+    if side_um <= 0.0:
+        return 0.0
+    E = E_GPa * GPA / (1.0 - nu * nu)
+    A, B, x = 4.0 * R_um, 2.0 * R_um, side_um / (4.0 * R_um)
+    return 0.25 * E * A * B * (math.acos(1.0 - 2.0 * x) - (2.0 - 4.0 * x) * math.sqrt(x - x * x))
+
+
+def yield_side_um(R_um: float, E_GPa: float, nu: float, Y_GPa: float, expo: float) -> float:
+    """Hertz 평균 압력 = Y (1.75 e^(−expo δ/R) + 1) 이 되는 한 쪽 변위 (expo 4.4 = 식 A.14 · 1.1 = 식 A.22 인쇄본)."""
+    def gap(d):
+        return 4.0 * E_GPa / (1.0 - nu * nu) * math.sqrt(d / R_um) / (3.0 * math.pi) - Y_GPa * (1.75 * math.exp(-expo * d / R_um) + 1.0)
+    lo, hi = 0.0, R_um
+    if gap(hi) <= 0:
+        raise ValueError("항복하지 않는다")
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if gap(mid) < 0 else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def side_overlaps(delta: float, Ri: float, Rj: float) -> Tuple[float, float]:
+    """캡 전 두 쪽 기하 겹침 (카드 식 (3) · (4) · LAMMPS 소스와 같은 꼴) — 교차 원이 자르는 뚜껑 높이."""
+    r = Ri + Rj - delta
+    if not (delta >= 0.0 and r > 0.0):
+        raise ValueError(f"겹침이 범위 밖이다: δ {delta} · R {Ri} · {Rj}")
+    return delta * (delta - 2.0 * Rj) / (-2.0 * r), delta * (delta - 2.0 * Ri) / (-2.0 * r)
+
+
+def minimum_image(d: Sequence[float], Lx: float, Ly: float) -> Tuple[float, float, float]:
+    x, y, z = d
+    x += Lx if x < -0.5 * Lx else -Lx if x > 0.5 * Lx else 0.0
+    y += Ly if y < -0.5 * Ly else -Ly if y > 0.5 * Ly else 0.0
+    return x, y, z
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _norm(a):
+    return math.sqrt(_dot(a, a))
+
+
+def qmul(a, b):
+    return (a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+            a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0])
+
+
+def qconj(q):
+    return (q[0], -q[1], -q[2], -q[3])
+
+
+def qunit(q):
+    n = math.sqrt(sum(x * x for x in q))
+    return tuple(x / n for x in q)
+
+
+def rotate(q, v):
+    return qmul(qmul(q, (0.0,) + tuple(v)), qconj(q))[1:]
+
+
+def bond_components(ri, rf, q1, q2, k_r: float, k_s: float, k_t: float, k_b: float) -> Tuple[float, float, float, float, float]:
+    """기준 벡터 rᵢ (S3 · 번호 낮은 쪽 → 높은 쪽) 와 지금 자세 → (F_n 인장 양 · F_s · τ_b · τ_t · 저장 에너지) — 감쇠 없는 탄성 몫.
+
+    LAMMPS `bond_bpm_rotational.cpp` 의 average_frame_forces 와 같은 정의 (평균 틀 · 두 입자의 비틀림과 굽힘을 나눠 더함).
+    작은 각은 acos 대신 atan2 로 잰다 (반올림 때문에 작은 각의 자릿수가 사라지지 않게).
+    """
+    q1, q2 = qunit(q1), qunit(q2)
+    if sum(a * b for a, b in zip(q1, q2)) < 0:
+        q2 = tuple(-x for x in q2)
+    qc = qunit(tuple(a + b for a, b in zip(q1, q2)))
+    rc = rotate(qconj(qc), rf)
+    r0, r = _norm(ri), _norm(rc)
+    gamma = math.atan2(_norm(_cross(ri, rc)), _dot(ri, rc))
+    e = tuple(x / r for x in rc)                               # 결합 축 (평균 틀)
+
+    def split(q):
+        """축 둘레 비틀림의 반각 · 남은 흔들림 (벡터 몫)."""
+        q3 = _dot(q[1:], e)
+        half = math.atan2(q3, q[0])
+        tw = (math.cos(half),) + tuple(math.sin(half) * x for x in e)
+        return half, qmul(qconj(tw), q)
+    qu = qunit(qmul(qconj(qc), q2))                            # 평균 틀에서 본 입자 2 의 자세 (입자 1 은 그 역)
+    t2, s2 = split(qu)
+    t1, s1 = split(qconj(qu))
+    psi = 2.0 * abs(t2 - t1)
+    sw = qmul(s2, qconj(s1))
+    theta = 2.0 * math.atan2(_norm(sw[1:]), abs(sw[0]))
+    Fn, Fs, tb, tt = k_r * (r - r0), k_s * r * gamma, k_b * theta, k_t * psi
+    return Fn, Fs, tb, tt, 0.5 * (Fn * (r - r0) + Fs * r * gamma + tb * theta + tt * psi)
+
+
+# ───────────────────────── 4. LAMMPS 를 부르는 두 길 ─────────────────────────
+
+def _rss_gb(pid: int) -> float:
+    """그 프로세스가 지금 쓰는 메모리 (GB) — 못 읽으면 0."""
+    try:
+        with open(f"/proc/{pid}/status") as f:
+            for ln in f:
+                if ln.startswith("VmRSS"):
+                    return int(ln.split()[1]) / 1048576.0
+    except (OSError, ValueError):
+        pass
+    return 0.0
+
+
+def _env() -> dict:
+    env = dict(os.environ)
+    env["OMP_NUM_THREADS"] = "1"
+    return env
+
+
+def run_deck(cmd: Sequence[str], folder: Path, name: str, text: str, deadline: float, expect_error: bool = False) -> str:
+    """덱 하나를 끝까지 돌리고 화면 글을 돌려준다.  실패 · 시간 넘김 = 기술 중지 (expect_error 면 거부되는지를 본다)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / name).write_text(text, encoding="utf-8", newline="\n")
+    try:
+        p = subprocess.run(list(cmd) + ["-log", name + ".log", "-in", name], cwd=folder, env=_env(), stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, timeout=max(1.0, deadline - time.time()))
+    except subprocess.TimeoutExpired:
+        raise TechnicalStop(f"자원 상한 (시간) 에 닿았다: {name}")
+    except OSError as exc:
+        raise TechnicalStop(f"실행본을 못 띄웠다: {exc}")
+    (folder / (name + ".out")).write_text(p.stdout, encoding="utf-8", newline="\n")
+    bad = p.returncode != 0 or "ERROR" in p.stdout
+    if bad and not expect_error:
+        tail = [x for x in p.stdout.splitlines() if "ERROR" in x][:2] or p.stdout.splitlines()[-2:]
+        raise TechnicalStop(f"LAMMPS 가 멈췄다 ({name} · rc {p.returncode}): " + " / ".join(tail))
+    return p.stdout
+
+
+class Session:
+    """LAMMPS 를 표준입력으로 몬다: 명령 묶음을 보내고 끝 표지를 기다린다.  보낸 명령은 모두 `session.in` 에 남는다 (그대로 다시 돌릴 수 있다)."""
+
+    def __init__(self, cmd: Sequence[str], folder: Path, deadline: float, cap_gb: float):
+        self.folder, self.deadline, self.cap_gb, self.n, self.peak_gb = Path(folder), deadline, cap_gb, 0, 0.0
+        self.folder.mkdir(parents=True, exist_ok=True)
+        self.log = open(self.folder / "session.in", "w", encoding="utf-8", newline="\n")
+        self.screen = open(self.folder / "session.out", "w", encoding="utf-8", newline="\n")
+        try:
+            self.p = subprocess.Popen(list(cmd) + ["-log", "log.lammps", "-nonbuf"], cwd=self.folder, env=_env(), stdin=subprocess.PIPE,
+                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, bufsize=1)
+        except OSError as exc:
+            self.log.close()
+            self.screen.close()
+            raise TechnicalStop(f"실행본을 못 띄웠다: {exc}")
+        self.lines: "queue.Queue[Optional[str]]" = queue.Queue()
+        self.reader = threading.Thread(target=self._pump, daemon=True)
+        self.reader.start()
+
+    def _pump(self) -> None:
+        for ln in self.p.stdout:
+            self.lines.put(ln)
+        self.lines.put(None)
+
+    def do(self, text: str) -> List[str]:
+        """명령 묶음 하나 → 그동안의 화면 줄."""
+        self.n += 1
+        token = f"@@F0 {self.n}"
+        self.log.write(text.rstrip("\n") + "\n")
+        self.log.flush()
+        try:
+            self.p.stdin.write(text.rstrip("\n") + f'\nprint "{token}"\n')
+            self.p.stdin.flush()
+        except (BrokenPipeError, OSError):
+            pass                                               # 아래에서 끝난 것을 읽는다
+        out: List[str] = []
+        while True:
+            left = self.deadline - time.time()
+            if left <= 0:
+                self.kill()
+                raise TechnicalStop("자원 상한 (시간) 에 닿았다")
+            try:
+                ln = self.lines.get(timeout=min(left, 5.0))
+            except queue.Empty:
+                self._memory()
+                continue
+            if ln is None:
+                self.p.wait()
+                raise TechnicalStop(f"LAMMPS 가 끝났다 (rc {self.p.returncode}): " + " / ".join(x.strip() for x in out[-3:]))
+            if ln.strip() == token:
+                self._memory()
+                return out
+            self.screen.write(ln)
+            if ln.startswith("ERROR"):
+                self.kill()
+                raise TechnicalStop("LAMMPS 가 멈췄다: " + ln.strip())
+            out.append(ln)
+
+    def _memory(self) -> None:
+        self.peak_gb = max(self.peak_gb, _rss_gb(self.p.pid))
+        if self.peak_gb > self.cap_gb:
+            self.kill()
+            raise TechnicalStop(f"자원 상한 (메모리 {self.cap_gb:g} GB) 을 넘었다: {self.peak_gb:.2f} GB")
+
+    def read(self, names: Sequence[str]) -> List[float]:
+        """thermo · compute · variable 값을 유효 숫자 17 자리로 읽는다.  유한하지 않으면 기술 중지."""
+        out = self.do('print "=F0= ' + " ".join(f"$({n}:%.17g)" for n in names) + '"')
+        got = [ln.split()[1:] for ln in out if ln.startswith("=F0= ")]
+        if len(got) != 1 or len(got[0]) != len(names):
+            raise TechnicalStop("값을 읽지 못했다: " + " ".join(names))
+        vals = []
+        for n, t in zip(names, got[0]):
+            try:
+                v = float(t)
+            except ValueError:
+                v = float("nan")
+            if not math.isfinite(v):
+                self.kill()
+                raise TechnicalStop(f"유한하지 않은 값: {n} = {t}")
+            vals.append(v)
+        return vals
+
+    def kill(self) -> None:
+        if self.p.poll() is None:
+            self.p.kill()                                      # 이 실행기가 띄운 프로세스만
+            self.p.wait()
+
+    def close(self) -> None:
+        try:
+            self.p.stdin.close()
+            self.p.wait(timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            self.kill()
+        self.reader.join(timeout=5)
+        self.p.stdout.close()
+        self.log.close()
+        self.screen.close()
+
+
+class Frame(NamedTuple):
+    step: int
+    box: Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float]]
+    columns: Tuple[str, ...]
+    rows: List[Tuple[float, ...]]
+
+    def by_id(self) -> Dict[int, Dict[str, float]]:
+        k = self.columns.index("id")
+        return {int(r[k]): dict(zip(self.columns, r)) for r in self.rows}
+
+
+def read_dump(path: Path) -> List[Frame]:
+    """LAMMPS 덤프 (custom · local) — 모자란 줄 · 비유한 값은 기술 중지."""
+    try:
+        ls = Path(path).read_text(encoding="utf-8").split("\n")
+    except OSError as exc:
+        raise TechnicalStop(f"덤프를 못 읽었다: {exc}")
+    out, i = [], 0
+    try:
+        while i < len(ls) and ls[i].strip():
+            if ls[i].strip() != "ITEM: TIMESTEP":
+                raise ValueError(ls[i])
+            step, n = int(ls[i + 1]), int(ls[i + 3])
+            box = tuple(tuple(float(x) for x in ls[i + 5 + k].split()[:2]) for k in range(3))
+            cols = tuple(ls[i + 8].split()[2:])
+            rows = [tuple(float(x) for x in ls[i + 9 + k].split()) for k in range(n)]
+            if any(len(r) != len(cols) for r in rows):
+                raise ValueError("칸 수가 다르다")
+            if any(not math.isfinite(x) for r in rows for x in r):
+                raise ValueError("유한하지 않은 값")
+            out.append(Frame(step, box, cols, rows))
+            i += 9 + n
+    except (ValueError, IndexError) as exc:
+        raise TechnicalStop(f"덤프가 상했다 {Path(path).name}: {exc}")
+    if not out:
+        raise TechnicalStop(f"빈 덤프 {Path(path).name}")
+    return out
+
+
+def g17(x: float) -> str:
+    return "%.17g" % x
+
+
+def g15(x: float) -> str:
+    return "%.15g" % x
+
+
+# ───────────────────────── 5. 폴더 · 영수증 · GO ─────────────────────────
+
+def new_folder(path: Path) -> Path:
+    path = Path(path)
+    if path.exists():
+        raise Refuse(f"이미 있는 폴더다 (덮어쓰지 않는다): {path}")
+    path.mkdir(parents=True)
+    return path
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def write_json(path: Path, obj) -> None:
+    tmp = Path(str(path) + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, path)
+
+
+def gzip_same(path: Path) -> None:
+    """같은 내용이면 같은 바이트인 gzip (이름 · 시각을 적지 않는다)."""
+    with open(path, "rb") as fi, open(str(path) + ".gz", "wb") as fo:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=fo, compresslevel=6, mtime=0) as z:
+            shutil.copyfileobj(fi, z)
+    os.unlink(path)
+
+
+def write_sums(folder: Path) -> None:
+    files = sorted(p for p in Path(folder).rglob("*") if p.is_file() and p.name != "SHA256SUMS")
+    (Path(folder) / "SHA256SUMS").write_text("".join(f"{sha256(p)}  {p.relative_to(folder).as_posix()}\n" for p in files), encoding="utf-8", newline="\n")
+
+
+CODE_FILES = ("scripts/req04_f0_runner.py", "scripts/req04_f0_judge.py", "scripts/req04_weak_boundary.py", "scripts/req03_trackb_bpm_mapping.py",
+              "scripts/req03_trackb_twosphere.py", "scripts/check_req04_seal.py", REG_DOC)
+
+
+def lammps_facts(cmd: Sequence[str], folder: Path) -> dict:
+    """실행본이 스스로 말하는 것: 판 · 커밋 표지 · 패키지 · 지문."""
+    exe = shutil.which(cmd[-1]) or cmd[-1]
+    if not os.path.isfile(exe):
+        raise Refuse(f"실행본이 없다: {cmd[-1]}")
+    try:
+        text = subprocess.run([exe, "-h"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, timeout=60,
+                              env=_env(), cwd=str(folder)).stdout
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise Refuse(f"실행본이 답하지 않는다: {exc}")
+    m = re.search(r"Massively Parallel Simulator - (.+)", text)
+    git = re.search(r"Git info \((.*)\)", text)
+    pk = re.search(r"Installed packages:\s*\n\s*\n(.*?)\n\s*\n", text, re.S)
+    digest = sha256(Path(exe))
+    return {"version": m.group(1).strip() if m else "", "git": git.group(1).strip() if git else "", "packages": pk.group(1).split() if pk else [],
+            "sha256": digest, "is_pin_binary": digest == PIN_LMP_SHA256, "is_pin_version": bool(m) and m.group(1).strip() == PIN_VERSION}
+
+
+def read_go(text) -> str:
+    """'1저자 GO YYYY-MM-DD' 꼴만 받는다."""
+    m = re.match(r"1저자 GO (\d{4})-(\d{2})-(\d{2})\Z", text or "")
+    try:
+        if m:
+            datetime.date(*(int(x) for x in m.groups()))
+            return text
+    except ValueError:
+        pass
+    raise Refuse('등록 런은 1저자의 GO 가 있어야 시작한다: --go "1저자 GO YYYY-MM-DD"')
+
+
+ORDER = ("f01", "f02", "f03", "f04")
+
+
+def require_before(out: Path, item: str) -> None:
+    """앞 항목이 모두 등록 숫자로 넘음이어야 다음 항목을 시작한다."""
+    for before in ORDER[:ORDER.index(item)]:
+        p = Path(out) / before / "verdict.json"
+        try:
+            v = json.loads(p.read_text(encoding="utf-8"))
+            ok = v["item"] == before and v["case"] == "registered" and v["state"] == judge_mod.MET
+            word = v["state"]
+        except (OSError, ValueError, KeyError, TypeError):
+            ok, word = False, "판정이 없다"
+        if not ok:
+            raise Refuse(f"앞 항목 {before} 이 넘음이 아니다 ({word}) — 1저자가 정한 뒤에 간다")
+
+
+class Context:
+    """한 항목이 쓰는 것 모두: 숫자 · 선택 · 실행본 · 폴더 · 상한."""
+
+    def __init__(self, item: str, case: str, num: dict, choices: dict, lmp: str, folder: Path, cap_hours: float, cap_gb: float, mpi: str = "", go: str = ""):
+        self.item, self.case, self.num, self.choices, self.folder, self.go = item, case, num, choices, Path(folder), go
+        self.lmp = os.path.abspath(shutil.which(lmp) or lmp)
+        self.cmd = [self.lmp]
+        self.mpi = mpi.split()
+        self.cap_gb, self.cap_hours, self.start = cap_gb, cap_hours, time.time()
+        self.deadline = self.start + 3600.0 * cap_hours
+        self.facts = lammps_facts(self.cmd, self.folder)
+        self.extra: dict = {}
+
+    def deck(self, sub: str, name: str, text: str, **kw) -> str:
+        return run_deck(self.cmd, self.folder / sub, name, text, self.deadline, **kw)
+
+    def receipt(self, state: str) -> dict:
+        return {"item": self.item, "case": self.case, "state": state, "go": self.go,
+                "started_utc": datetime.datetime.fromtimestamp(self.start, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "wall_seconds": round(time.time() - self.start, 1), "cap_hours": self.cap_hours, "cap_gb": self.cap_gb, "retries": 0,
+                "lammps": self.facts, "mpi": " ".join(self.mpi), "python": platform.python_version(),
+                "code_sha256": {f: sha256(ROOT / f) for f in CODE_FILES}, "numbers": _plain(self.num), "choices": self.choices, **self.extra}
+
+
+def _plain(num: dict) -> dict:
+    return {k: ({str(p): x for p, x in v.items()} if isinstance(v, dict) else v) for k, v in num.items()}
+
+
+# ───────────────────────── 6. 덱 조각 ─────────────────────────
+
+HEAD_MDR = ("units micro\ndimension 3\nboundary {b}\natom_style sphere 1\natom_modify map array\nnewton off\ncomm_modify vel yes cutoff {cut}\n")
+HEAD_BPM = ("units micro\ndimension 3\nboundary {b}\natom_style bpm/sphere\natom_modify map array\nnewton off\ncomm_modify vel yes cutoff {cut}\n"
+            "special_bonds lj 0.0 1.0 1.0 coul 1.0 1.0 1.0\n")
+
+
+def mdr_model(num: dict, d: dict, mu: float) -> str:
+    """MDR 접촉 한 벌 — η_n 은 여섯째 계수 + `damping mdr 2` (속도에 곧바로 곱하는 감쇠 [pg/µs]) · x_γ,t 는 접선 둘째 계수."""
+    if num["dgamma"] != 0 or num["mu_roll"] != 0:
+        raise Refuse("점착 · 구름 마찰은 이 등록에서 0 이다")
+    return (f"mdr {g17(num['E_GPa'] * GPA)} {g17(num['nu'])} {g17(num['Y_GPa'] * GPA)} 0.0 {g17(num['psi_b'])} {g17(d['eta'])} damping mdr 2 "
+            f"tangential linear_history {g17(d['k_t'])} {g17(num['x_gt'])} {g17(mu)}")
+
+
+def mdr_pair_line(num: dict, d: dict) -> str:
+    return "pair_style granular\npair_coeff * * " + mdr_model(num, d, num["mu_t"])
+
+
+BPM_STYLE = "bond_style bpm/rotational overlay/pair no smooth no break yes frame average"      # 등록 §3-3 (L160)
+
+
+class BondType(NamedTuple):
+    a_um: str
+    k: Tuple[float, float, float, float]                       # k_r · k_s · k_t · k_b
+    crit: Tuple[float, float, float, float]                    # F_rc · F_sc · τ_tc · τ_bc
+    damp: Tuple[float, float, float, float]                    # 법선 · 전단 · 비틀림 · 굽힘
+    u_c_um: float
+    T_b_us: float
+
+    def line(self, t: int) -> str:
+        return f"bond_coeff {t} " + " ".join("%.12e" % x for x in self.k + self.crit + self.damp)
+
+
+def bond_type(num: dict, a_um: str, W: float, zeta: float) -> BondType:
+    """트랙 B 사상 그대로 (사상 모듈).  강성 · 문턱은 a 와 W 로만 정해지고 주기는 보존된 질량을 쓴다 (등록 §5) —
+    그래서 사상에 넘기는 R 은 a 보다 크기만 하면 된다 (질량을 지키는 밀도와 함께).  감쇠의 회전 관성은 R₀ 구 하나로 둔다."""
+    a = float(a_um)
+    R = num["R0_um"] if a < num["R0_um"] else 2.0 * a
+    p = map_bpm_bond(E_GPa=num["E_GPa"], nu=num["nu"], R_um=R, a_um=a, W_Jm2=W, rho_g_cm3=num["rho"] * (num["R0_um"] / R) ** 3, r_s=num["r_s"])
+    I_red = 0.2 * p.m_particle_pg * num["R0_um"] ** 2
+    damp = tuple(2.0 * zeta * math.sqrt(m * k) for m, k in ((p.m_red_pg, p.k_r_micro), (p.m_red_pg, p.k_s_micro), (I_red, p.k_t_micro), (I_red, p.k_b_micro)))
+    return BondType(a_um, (p.k_r_micro, p.k_s_micro, p.k_t_micro, p.k_b_micro), (p.f_rc_micro, p.f_sc_micro, p.tau_tc_micro, p.tau_bc_micro),
+                    damp, p.u_c_um, p.T_b_ns * 1e-3)
+
+
+# ───────────────────────── 7. F0-1 — 빌드 · 힘 판독 ─────────────────────────
+
+def _quat(axis, angle):
+    n = _norm(axis)
+    s = math.sin(0.5 * angle) / n
+    return (math.cos(0.5 * angle), axis[0] * s, axis[1] * s, axis[2] * s)
+
+
+def bond_cases(num: dict) -> dict:
+    """주기 경계를 건너는 결합 여섯과 안쪽 하나 — 기준 자세와 힘을 받은 자세 (손으로 푼 변위)."""
+    R0, a = num["R0_um"], num["a_fixed_um"]
+    with_damp = bond_type(num, repr(a), num["W_F07"], num["zeta_damp"])
+    no_damp = bond_type(num, repr(a), num["W_F07"], 0.0)
+    r0 = 2.0 * math.sqrt(R0 * R0 - a * a)
+    L = 8.0 * R0
+    u = 0.3 * with_damp.u_c_um
+    I = (1.0, 0.0, 0.0, 0.0)
+    g, w, b = 1.0e-3, 1.0e-3, math.radians(40.0)
+    er = (math.cos(g), math.sin(g), 0.0)
+    ax = tuple(math.cos(b) * er[k] + math.sin(b) * (0.0, 0.0, 1.0)[k] for k in range(3))
+    v = 0.05
+    # 이름: (경계를 건너나 · 낮은 번호가 왼쪽인가 · 종류 · 지금의 r · 자세 둘 · 상대속도)
+    cases = {"tension": (True, True, 1, (r0 + u, 0.0, 0.0), I, I, 0.0), "compression": (True, True, 1, (r0 - u, 0.0, 0.0), I, I, 0.0),
+             "tension_flipped": (True, False, 1, (-(r0 + u), 0.0, 0.0), I, I, 0.0), "tension_moving": (True, True, 1, (r0 + u, 0.0, 0.0), I, I, v),
+             "four_modes": (True, True, 2, tuple((r0 + u) * x for x in er), _quat(ax, -0.5 * w), _quat(ax, 0.5 * w), 0.0),
+             "inside_tension": (False, True, 1, (r0 + u, 0.0, 0.0), I, I, 0.0)}
+    return {"L": L, "r0": r0, "u": u, "types": {1: with_damp, 2: no_damp}, "cases": cases}
+
+
+def bond_deck(num: dict) -> Tuple[str, str, dict]:
+    """(자료 글 · 덱 · 자리표)."""
+    c = bond_cases(num)
+    L, r0 = c["L"], c["r0"]
+    atoms, bonds, moves, place = [], [], [], {}
+    for k, (name, (cross, left_low, t, r, q1, q2, v)) in enumerate(c["cases"].items()):
+        lo, hi = 2 * k + 1, 2 * k + 2
+        y, z = L * (0.25 + 0.5 * (k % 2)), L * (k + 1)
+        x1 = (L - 0.5 * r0 if left_low else 0.5 * r0) if cross else 0.5 * L - 0.5 * r0
+        ref = (r0, 0.0, 0.0) if left_low else (-r0, 0.0, 0.0)
+        p1, p2 = (x1, y, z), (x1 + ref[0], y, z)
+        now = (x1 + r[0], y + r[1], z + r[2])
+        wrap = lambda p: (p[0] % L, p[1], p[2])  # noqa: E731
+        atoms += [f"{lo} 1 1 {g17(2 * num['R0_um'])} {g17(num['rho'])} " + " ".join(map(g17, wrap(p1))),
+                  f"{hi} 1 1 {g17(2 * num['R0_um'])} {g17(num['rho'])} " + " ".join(map(g17, wrap(p2)))]
+        bonds.append(f"{k + 1} {t} {lo} {hi}")
+        q = wrap(now)
+        moves.append(f"set atom {hi} x {g17(q[0])} y {g17(q[1])} z {g17(q[2])}")
+        for i, qq in ((lo, q1), (hi, q2)):
+            if qq[0] != 1.0:
+                ang = 2.0 * math.degrees(math.atan2(_norm(qq[1:]), qq[0]))
+                n = _norm(qq[1:])
+                moves.append(f"set atom {i} quat {g17(qq[1] / n)} {g17(qq[2] / n)} {g17(qq[3] / n)} {g17(ang)}")
+        if v:
+            moves.append(f"group mv id {hi}\nvelocity mv set {g17(v * (1.0 if left_low else -1.0))} 0.0 0.0")
+        place[name] = {"bond": k + 1, "i": lo, "j": hi, "type": t, "r": r, "r0": r0, "v": v, "cross": cross}
+    n = len(c["cases"])
+    data = (f"f0 bond cases\n\n{2 * n} atoms\n{n} bonds\n1 atom types\n2 bond types\n2 extra bond per atom\n4 extra special per atom\n\n0 {g17(L)} xlo xhi\n0 {g17(L)} ylo yhi\n0 {g17(L * (n + 1))} zlo zhi\n\n"
+            "Atoms # bpm/sphere\n\n" + "\n".join(atoms) + "\n\nBonds\n\n" + "\n".join(bonds) + "\n")
+    cut = 1.5 * r0 + 0.5 * num["R0_um"]
+    cols = "id x y z c_q[1] c_q[2] c_q[3] c_q[4] vx vy vz omegax omegay omegaz"
+    deck = (HEAD_BPM.format(b="p p f", cut=g17(2.0 * cut)) + "read_data bonds.data\nset group all quat 1 0 0 0\n"
+            f"pair_style zero {g17(cut)}\npair_coeff * *\n{BPM_STYLE}\n" + "\n".join(c["types"][t].line(t) for t in (1, 2)) +
+            f"\nneighbor {g17(0.2 * num['R0_um'])} bin\ntimestep {g17(c['types'][1].T_b_us / num['dt_div'][0])}\n"
+            "compute q all property/atom quatw quati quatj quatk\ncompute bl all bond/local dist engpot force\ncompute bp all property/local batom1 batom2 btype\n"
+            "compute pv all pressure NULL virial\nthermo_style custom step pe c_pv[1] c_pv[2] c_pv[3]\nrun 0 post no\n"
+            f"write_dump all custom ref.dump {cols} modify sort id format float %.15g\n"
+            "write_dump all local ref_bond.dump c_bp[1] c_bp[2] c_bp[3] c_bl[1] c_bl[2] c_bl[3] modify format float %.17g\n" + "\n".join(moves) + "\nrun 0 post no\n"
+            f"write_dump all custom now.dump {cols} modify sort id format float %.15g\n"
+            "write_dump all custom now_force.dump id fx fy fz tqx tqy tqz modify sort id format float %.17g\n"
+            "write_dump all local now_bond.dump c_bp[1] c_bp[2] c_bp[3] c_bl[1] c_bl[2] c_bl[3] modify format float %.17g\n"
+            'print "pvir $(c_pv[1]:%.17g) $(c_pv[2]:%.17g) $(c_pv[3]:%.17g)" file now_virial.txt\n')
+    return data, deck, {"place": place, "types": c["types"], "L": L, "r0": r0, "u": c["u"]}
+
+
+def _local(path: Path) -> Dict[Tuple[int, int], Tuple[float, float, float]]:
+    """bond/local 덤프 → {(낮은 번호, 높은 번호): (길이, engpot, force)}."""
+    f, = read_dump(path)
+    return {(int(min(r[0], r[1])), int(max(r[0], r[1]))): (r[3], r[4], r[5]) for r in f.rows}
+
+
+def known_from_atoms(f1, t1, f2, t2, rhat) -> Tuple[float, float, float, float]:
+    """LAMMPS 가 두 입자에 준 힘 · 돌림힘에서 네 성분을 푼다 (다시 만드는 식을 쓰지 않는 길).
+
+    입자 1 (낮은 번호) 의 힘 = F_n r̂ + F_s ŝ · 돌림힘 T₁ = T_전단 + M · T₂ = T_전단 − M · M = 굽힘 + 비틀림.
+    """
+    Fn = _dot(f1, rhat)
+    Fs = _norm(tuple(f1[k] - Fn * rhat[k] for k in range(3)))
+    M = tuple(0.5 * (t1[k] - t2[k]) for k in range(3))
+    tt = _dot(M, rhat)
+    return Fn, Fs, _norm(tuple(M[k] - tt * rhat[k] for k in range(3))), abs(tt)
+
+
+def rebuild(ref: Frame, now: Frame, i: int, j: int, k: Sequence[float]) -> Tuple[float, float, float, float, float]:
+    """기준 덤프 + 지금 덤프 → 결합 (i, j) 의 네 성분과 에너지."""
+    a, b = ref.by_id(), now.by_id()
+    lo, hi = min(i, j), max(i, j)
+
+    def vec(t, box):
+        return minimum_image(tuple(t[hi][c] - t[lo][c] for c in "xyz"), box[0][1] - box[0][0], box[1][1] - box[1][0])
+
+    def quat(t):
+        return tuple(t[c] for c in ("c_q[1]", "c_q[2]", "c_q[3]", "c_q[4]"))
+    return bond_components(vec(a, ref.box), vec(b, now.box), quat(b[lo]), quat(b[hi]), *k)
+
+
+def f01_bonds(ctx: Context) -> Tuple[dict, dict]:
+    """힘 부호 · 0 걸음 engpot · 재구성 정확도 — (판정용 짝, 기록)."""
+    data, deck, info = bond_deck(ctx.num)
+    d = ctx.folder / "bond"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "bonds.data").write_text(data, encoding="utf-8", newline="\n")
+    ctx.deck("bond", "in.bonds", deck)
+    ref, = read_dump(d / "ref.dump")
+    now, = read_dump(d / "now.dump")
+    force, = read_dump(d / "now_force.dump")
+    F = force.by_id()
+    b0, b1 = _local(d / "ref_bond.dump"), _local(d / "now_bond.dump")
+    direct: List[Tuple[str, str, str]] = []
+    again: List[Tuple[str, str, str]] = []
+    rec = {}
+    for name, p in info["place"].items():
+        t = info["types"][p["type"]]
+        i, j = p["i"], p["j"]
+        r = _norm(p["r"])
+        known_Fn = t.k[0] * (r - p["r0"])                      # 손으로 준 변위에서 (인장 양)
+        dist, eng, raw = b1[(i, j)]
+        comp = "Fn_moving" if p["v"] else "Fn"
+        if name != "four_modes":
+            direct.append((comp, repr(known_Fn), repr(-raw)))  # 문서의 부호: 당기는 힘이 음 → 인장 양으로 뒤집어 읽는다
+        got = rebuild(ref, now, i, j, t.k)
+        rhat = tuple(x / r for x in p["r"])
+        f = lambda n, c: tuple(F[n][x] for x in c)  # noqa: E731
+        atoms = known_from_atoms(f(i, ("fx", "fy", "fz")), f(i, ("tqx", "tqy", "tqz")), f(j, ("fx", "fy", "fz")), f(j, ("tqx", "tqy", "tqz")), rhat)
+        again.append(("Fn", repr(known_Fn), repr(got[0])))
+        if name == "four_modes":
+            again += [(c, repr(atoms[k]), repr(got[k])) for k, c in ((1, "Fs"), (2, "taub"), (3, "taut"))]
+        if p["cross"]:
+            direct.append(("engpot0", "0", repr(b0[(i, j)][1])))
+        rec[name] = {"known_Fn_nN": known_Fn, "bond_local_force_raw": raw, "bond_local_dist_um": dist, "bond_local_engpot_fJ": eng,
+                     "engpot_step0_fJ": b0[(i, j)][1], "rebuilt_Fn_Fs_taub_taut": got[:4], "rebuilt_energy_fJ": got[4], "from_atom_forces_Fn_Fs_taub_taut": atoms,
+                     "pair_force_sum_nN": _norm(tuple(F[i][c] + F[j][c] for c in ("fx", "fy", "fz"))), "r_um": r, "r0_um": p["r0"], "relative_speed_m_s": p["v"], "crosses_boundary": p["cross"]}
+    pv = [float(x) for x in (d / "now_virial.txt").read_text(encoding="utf-8").split()[1:]]
+    rec["virial_kPa"] = pv
+    return {"bond_local_force": direct, "dump_rebuild": again}, {"cases": rec, "info": info, "ref": ref, "now": now}
+
+
+def dump_text(kind: str, frame: Frame, bonds: Sequence[dict], extra: Dict[str, str]) -> str:
+    """S3 기준 덤프 · 유지 끝 덤프 (등록 L200 · L204 의 목록) — 실수 `%.15g`."""
+    out = [f"# {kind}", f"step {frame.step}"] + [f"{k} {v}" for k, v in extra.items()]
+    out.append("box " + " ".join(g15(x) for lim in frame.box for x in lim))
+    cols = [c for c in frame.columns if c != "id"]
+    out.append("atoms id " + " ".join(cols))
+    t = frame.by_id()
+    out += [f"{i} " + " ".join(g15(t[i][c]) for c in cols) for i in sorted(t)]
+    keys = ("r0_um", "a_req_um", "a_used_um", "k_r", "k_s", "k_t", "k_b", "F_rc", "F_sc", "tau_bc", "tau_tc", "g_r", "g_s", "g_t", "g_b")
+    out.append("bonds id i j type " + " ".join(keys))
+    out += [f"{b['id']} {b['i']} {b['j']} {b['type']} " + " ".join(b[k] if isinstance(b[k], str) else g15(b[k]) for k in keys) for b in bonds]
+    return "\n".join(out) + "\n"
+
+
+def check_dump_text(text: str, n_atoms: int, n_bonds: int) -> bool:
+    """등록한 목록이 다 있고 · 줄 수가 맞고 · 걸음이 정수고 · 모든 실수가 유한한가."""
+    ls = text.split("\n")
+    try:
+        step = [x for x in ls if x.startswith("step ")][0].split()[1]
+        a, b = [k for k, x in enumerate(ls) if x.startswith("atoms id ")][0], [k for k, x in enumerate(ls) if x.startswith("bonds id ")][0]
+        rows, brows = ls[a + 1:b], ls[b + 1:-1]
+        nums = [float(x) for r in rows + brows for x in r.split()]
+        return (step.isdigit() and len(rows) == n_atoms and len(brows) == n_bonds and all(len(r.split()) == len(ls[a].split()) - 1 for r in rows)
+                and all(len(r.split()) == len(ls[b].split()) - 1 for r in brows) and all(map(math.isfinite, nums)))
+    except (IndexError, ValueError):
+        return False
+
+
+def bond_row(k: int, i: int, j: int, t: int, bt: BondType, r0: float, a_req: str) -> dict:
+    return dict(zip(("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um", "k_r", "k_s", "k_t", "k_b", "F_rc", "F_sc", "tau_tc", "tau_bc", "g_r", "g_s", "g_t", "g_b"),
+                    (k, i, j, t, r0, a_req, bt.a_um) + bt.k + bt.crit + bt.damp))
+
+
+def f01_store_local(ctx: Context) -> dict:
+    """결합 하나를 끊어 store/local 이 몇 줄을 적는지 (프로세서가 둘이면 경계를 건너는 결합으로)."""
+    num, bt = ctx.num, bond_type(ctx.num, repr(ctx.num["a_fixed_um"]), ctx.num["W_F07"], 0.0)
+    R0 = num["R0_um"]
+    r0, L, dt = 2.0 * math.sqrt(R0 ** 2 - num["a_fixed_um"] ** 2), 8.0 * R0, bt.T_b_us / num["dt_div"][0]
+    n = 200
+    v = 1.6 * bt.u_c_um / (n * dt)
+    ranks = 2 if ctx.mpi else 1
+    deck = (HEAD_BPM.format(b="p p f", cut=g17(3.0 * r0)) + (f"processors {ranks} 1 1\n" if ranks > 1 else "") +
+            f"region box block 0 {g17(L)} 0 {g17(L)} 0 {g17(L)}\ncreate_box 1 box bond/types 1 extra/bond/per/atom 2 extra/special/per/atom 4\n"
+            f"create_atoms 1 single {g17(0.5 * L - 0.5 * r0)} {g17(0.5 * L)} {g17(0.5 * L)}\ncreate_atoms 1 single {g17(0.5 * L + 0.5 * r0)} {g17(0.5 * L)} {g17(0.5 * L)}\n"
+            f"set group all diameter {g17(2 * R0)} density {g17(num['rho'])}\nset group all quat 1 0 0 0\npair_style zero {g17(1.2 * r0)}\npair_coeff * *\n"
+            + BPM_STYLE.replace("overlay/pair", "store/local brk 1 time id1 id2 overlay/pair") + "\n" + bt.line(1) +
+            f"\nneighbor {g17(0.2 * R0)} bin\ncreate_bonds single/bond 1 1 2\ngroup g2 id 2\ntimestep {g17(dt)}\nvelocity g2 set {g17(v)} 0.0 0.0\nfix m g2 move linear {g17(v)} 0.0 0.0\n"
+            f"dump b all local 1 broken.dump f_brk[1] f_brk[2] f_brk[3]\nthermo_style custom step bonds\nthermo {n}\nrun {n}\n"
+            'print "bonds $(bonds:%.0f)" file bonds.txt\n')
+    cmd = ctx.mpi + ["2"] + ctx.cmd if ranks > 1 else ctx.cmd
+    out = run_deck(cmd, ctx.folder / "store_local", "in.break", deck, ctx.deadline)
+    grid = "2 by 1 by 1 MPI processor grid" in out
+    frames = read_dump(ctx.folder / "store_local" / "broken.dump")
+    left = int((ctx.folder / "store_local" / "bonds.txt").read_text(encoding="utf-8").split()[1])
+    return {"ranks": 2 if grid else 1, "crosses_rank_boundary": grid, "n_broken": 1 - left, "n_lines": sum(len(f.rows) for f in frames)}
+
+
+def f01_event_energy(ctx: Context) -> bool:
+    """store/local 에 저장 에너지 칸을 달아 본다 — 거부하면 파단 직전 저장량을 남길 길이 없다."""
+    bt = bond_type(ctx.num, repr(ctx.num["a_fixed_um"]), ctx.num["W_F07"], 0.0)
+    deck = (HEAD_BPM.format(b="p p f", cut="3.0") + "region box block 0 5 0 5 0 5\ncreate_box 1 box bond/types 1 extra/bond/per/atom 2 extra/special/per/atom 4\n"
+            "pair_style zero 1.0\npair_coeff * *\n" + BPM_STYLE.replace("overlay/pair", "store/local brk 1 time id1 id2 engpot overlay/pair") + "\n" + bt.line(1) + '\nprint "F0 accepted"\n')
+    return "F0 accepted" in ctx.deck("event_energy", "in.engpot", deck, expect_error=True).splitlines()
+
+
+def f01_mdr(ctx: Context) -> Tuple[dict, dict]:
+    """MDR 쪽 길: η_n · x_γ,t 가 들어가는 자리와 단위 · 접촉 면적 · 두 쪽 겹침 · 힘을 내는 쌍 가리기 · 판."""
+    num = ctx.num
+    P = max(num["v_S1"])
+    d = derive(num, P)
+    R0, dt, E, nu = num["R0_um"], d["dt_us"], num["E_GPa"], num["nu"]
+    dy = yield_side_um(R0, E, nu, num["Y_GPa"], 4.4)
+    side = 0.4 * dy                                            # 항복 전
+    n = 20
+    v = 0.02                                                   # 다가오는 속도
+    vt = 0.3 * num["mu_t"] * mdr_elastic_nN(side, R0, E, nu) / (num["x_gt"] * d["eta"] + d["k_t"] * n * dt)      # 옆 속도 — 마찰 한계의 30 % 까지만
+    R2 = 1.2 * R0                                              # 다른 반지름 짝
+    big = 0.05 * R0                                            # 항복을 크게 넘는 겹침 (눌렀다 놓는 짝)
+    L = 10.0 * R0
+    y = [L * (k + 0.5) for k in range(5)]
+    close = 2.0 * side + v * n * dt                            # 다가오는 짝: n 걸음 뒤에 꼭 2·side 가 되게
+    ctr = {1: (2.0 * R0 - 2.0 * side + v * n * dt, y[0]), 2: (2.0 * R0 - 2.0 * side, y[1]), 3: (R0 + R2 - 2.0 * side, y[2]), 4: (2.0 * R0, y[3]), 5: (2.0 * R0, y[4])}
+    atoms = []
+    for k in range(1, 6):
+        x, yy = ctr[k]
+        atoms += [f"{2 * k - 1} 1 {g17(2 * R0)} {g17(num['rho'])} 0 {g17(yy)} 0", f"{2 * k} 1 {g17(2 * (R2 if k == 3 else R0))} {g17(num['rho'])} {g17(x)} {g17(yy)} 0"]
+    folder = ctx.folder / "mdr"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "mdr.data").write_text(f"f0 mdr cases\n\n10 atoms\n1 atom types\n\n{g17(-L)} {g17(L)} xlo xhi\n0 {g17(5 * L)} ylo yhi\n{g17(-L)} {g17(L)} zlo zhi\n\nAtoms # sphere\n\n"
+                                     + "\n".join(atoms) + "\n", encoding="utf-8", newline="\n")
+    m, vb = 2000, big / (2000 * dt)                            # 4 · 5 번 짝을 big 만큼 누른다
+    back = 1000                                                # 5 번은 그 반을 되돌린다
+    out = "c_pp[1] c_pp[2] c_pl[1] c_pl[2] c_pl[3] c_pl[4]"
+    deck = (HEAD_MDR.format(b="f f f", cut=g17(4.0 * R0)) + "read_data mdr.data\n" + mdr_pair_line(num, d) +
+            f"\nneighbor {g17(0.4 * R0)} bin\nneigh_modify delay 0 every 1 check yes\ntimestep {g17(dt)}\n"
+            "group odd id 1 3 5 7 9\ngroup a2 id 2\ngroup b2 id 4\ngroup c2 id 6\ngroup d2 id 8 10\ngroup e2 id 10\ngroup still union odd c2\n"
+            f"velocity a2 set {g17(-v)} 0 0\nvelocity b2 set 0 0 {g17(vt)}\n"
+            f"fix f0 still move linear 0 0 0\nfix f1 a2 move linear {g17(-v)} 0 0\nfix f2 b2 move linear 0 0 {g17(vt)}\nfix f3 d2 move linear 0 0 0\nrun 0 post no\n"
+            "compute pl all pair/local dist force p4 p13 cutoff radius\ncompute pp all property/local patom1 patom2 cutoff radius\n"
+            f"run {n} post no\nwrite_dump all local elastic.dump {out} modify format float %.17g\n"
+            f"unfix f1\nunfix f2\nunfix f3\nvelocity a2 set 0 0 0\nvelocity b2 set 0 0 0\ngroup rest union a2 b2\nfix f1 rest move linear 0 0 0\n"
+            f"velocity d2 set {g17(-vb)} 0 0\nfix f3 d2 move linear {g17(-vb)} 0 0\nrun {m} post no\nunfix f3\nvelocity d2 set 0 0 0\ngroup d1 id 8\nfix f3 d1 move linear 0 0 0\n"
+            f"velocity e2 set {g17(vb)} 0 0\nfix f4 e2 move linear {g17(vb)} 0 0\nrun {back} post no\nunfix f4\nvelocity e2 set 0 0 0\nfix f4 e2 move linear 0 0 0\nrun 1 post no\n"
+            f"write_dump all local plastic.dump {out} modify format float %.17g\n")
+    ctx.deck("mdr", "in.mdr", deck)
+
+    def table(name):
+        f, = read_dump(folder / name)
+        return {(int(min(r[0], r[1])), int(max(r[0], r[1]))): r[2:] for r in f.rows}
+    e, p = table("elastic.dump"), table("plastic.dump")
+    dist, F, _, A = e[(1, 2)]
+    s1 = 0.5 * (2.0 * R0 - dist)
+    eta_read = F - mdr_elastic_nN(s1, R0, E, nu)
+    eta_pairs = [("normal", repr(d["eta"] * v), repr(eta_read))]
+    eta_pairs.append(("tangential", repr(num["x_gt"] * d["eta"] * vt), repr(e[(3, 4)][2] - d["k_t"] * n * dt * vt)))
+    area_pairs = [("elastic", repr(math.pi * s1 * R0), repr(A))]
+    dist3, _, _, A3 = e[(5, 6)]
+    d1, d2 = side_overlaps(R0 + R2 - dist3, R0, R2)
+    overlap_pairs = [("side", repr(A3), repr(0.5 * math.pi * (d1 * R0 + d2 * R2)))]
+    pressed, released = p[(7, 8)], p[(9, 10)]
+    flag = {"n_pressed": 1, "n_flagged_pressed": int(pressed[1] > 0), "n_released": int(released[0] < 2.0 * R0), "n_flagged_released": int(released[1] > 0)}
+    rec = {"delta_Y_side_um": dy, "elastic_side_um": s1, "speed_m_s": v, "side_speed_m_s": vt, "eta_pg_per_us": d["eta"], "k_t": d["k_t"], "pressed_dist_force_fs_area": pressed, "released_dist_force_fs_area": released,
+           "approach_start_overlap_um": close - v * n * dt, "limit_friction_nN": num["mu_t"] * e[(3, 4)][1]}
+    return {"eta_pairs": eta_pairs, "area_pairs": area_pairs, "overlap_pairs": overlap_pairs, "active_contact_flag": flag}, rec
+
+
+def f01_plates(ctx: Context) -> dict:
+    """실제 경계 — 구 하나를 두 MDR 판 사이에서 누른다 (x · y 주기 · 위 판이 움직인다): 두 판의 힘이 같고 항복 전 닫힌식과 맞나."""
+    num = ctx.num
+    d = derive(num, max(num["v_S1"]))
+    R0, dt = num["R0_um"], d["dt_us"]
+    side = 0.4 * yield_side_um(R0, num["E_GPa"], num["nu"], num["Y_GPa"], 4.4)
+    L, H = 6.0 * R0, 2.0 * R0
+    n = 4000
+    vz = 2.0 * side / (n * dt)
+    wall = "granular " + mdr_model(num, d, num["mu_wall"])
+    deck = (HEAD_MDR.format(b="p p f", cut=g17(4.0 * R0)) + f"region box block 0 {g17(L)} 0 {g17(L)} {g17(-R0)} {g17(H + R0)}\ncreate_box 1 box\ncreate_atoms 1 single {g17(0.5 * L)} {g17(0.5 * L)} {g17(R0)}\n"
+            f"set group all diameter {g17(2 * R0)} density {g17(num['rho'])}\n" + mdr_pair_line(num, d) + f"\nneighbor {g17(0.4 * R0)} bin\ntimestep {g17(dt)}\n"
+            f"variable zt equal {g17(-vz)}*step*dt\nregion rb plane 0 0 0 0 0 1 side in units box\nregion rt plane 0 0 {g17(H)} 0 0 -1 side in units box move NULL NULL v_zt\n"
+            f"fix wb all wall/gran/region {wall} region rb contacts\nfix wt all wall/gran/region {wall} region rt contacts\nfix in all nve/sphere\nfix vis all viscous {g17(0.2 * math.sqrt(d['m_pg'] * d['k_t']))}\n"
+            f"run {n} post no\nvariable zt equal {g17(-2.0 * side)}\nrun {3 * n} post no\ncompute ft all reduce sum f_wt[4]\ncompute fb all reduce sum f_wb[4]\ncompute at all reduce sum f_wt[9]\nrun 0 post no\n"
+            'print "$(c_ft:%.17g) $(c_fb:%.17g) $(c_at:%.17g) $(z[1]:%.17g)" file plates.txt\n')
+    ctx.deck("plates", "in.plates", deck)
+    ft, fb, at, z = (float(x) for x in (ctx.folder / "plates" / "plates.txt").read_text(encoding="utf-8").split())
+    want = mdr_elastic_nN(side, R0, num["E_GPa"], num["nu"])
+    return {"F_top_nN": ft, "F_bottom_nN": fb, "closed_form_nN": want, "contact_area_top_um2": at, "closed_form_area_um2": math.pi * side * R0, "z_um": z}
+
+
+def f01_t18(ctx: Context) -> Optional[dict]:
+    """핀과 다른 실행본이면 요청 3 의 T1–T8 (18 건) 을 그대로 돌린다."""
+    out = ctx.folder / "t18"
+    p = subprocess.run([sys.executable, str(_HERE / "req03_trackb_twosphere.py"), "--lmp", ctx.lmp, "--out-dir", str(out)], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, universal_newlines=True, env=dict(_env(), PYTHONDONTWRITEBYTECODE="1"), timeout=max(1.0, ctx.deadline - time.time()))
+    (ctx.folder / "t18.out").write_text(p.stdout, encoding="utf-8", newline="\n")
+    try:
+        r = json.loads((out / "req03_trackB_twosphere_results.json").read_text(encoding="utf-8"))
+        return {"n_cases": int(r["n_cases"]), "n_pass": int(r["n_pass"])}
+    except (OSError, ValueError, KeyError):
+        return {"n_cases": 0, "n_pass": 0}
+
+
+def item_f01(ctx: Context) -> dict:
+    num = ctx.num
+    facts = ctx.facts
+    d = derive(num, max(num["v_S1"]))
+    bt = bond_type(num, repr(num["a_fixed_um"]), num["W_F07"], num["zeta_damp"])
+    probe_mdr = HEAD_MDR.format(b="p p f", cut="3.0") + "region box block 0 5 0 5 0 5\ncreate_box 1 box\n" + mdr_pair_line(num, d) + '\nprint "F0 accepted"\n'
+    probe_bpm = (HEAD_BPM.format(b="p p f", cut="3.0") + "region box block 0 5 0 5 0 5\ncreate_box 1 box bond/types 1 extra/bond/per/atom 2 extra/special/per/atom 4\npair_style zero 1.0\npair_coeff * *\n"
+                 + BPM_STYLE + "\n" + bt.line(1) + '\nprint "F0 accepted"\n')
+    ok = {k: "F0 accepted" in ctx.deck("build", "in." + k, t, expect_error=True).splitlines() for k, t in (("mdr", probe_mdr), ("bpm", probe_bpm))}
+    r: dict = {"item": "f01", "build": {"packages": facts["packages"], "mdr_line_ok": ok["mdr"], "bpm_line_ok": ok["bpm"], "is_pin_binary": facts["is_pin_binary"],
+                                        "version": facts["version"], "is_pin_version": facts["is_pin_version"]}}
+    if not all(ok.values()):
+        return r
+    r["twosphere_T1_T8"] = f01_t18(ctx)
+    pairs, bonds = f01_bonds(ctx)
+    r["force_pairs"] = pairs
+    rows = [bond_row(p["bond"], p["i"], p["j"], p["type"], bonds["info"]["types"][p["type"]], p["r0"], repr(num["a_fixed_um"])) for p in bonds["info"]["place"].values()]
+    ref_text = dump_text("S3 기준 덤프", bonds["ref"], rows, {})
+    (ctx.folder / "S3_reference.txt").write_text(ref_text, encoding="utf-8", newline="\n")
+    pv = bonds["cases"]["virial_kPa"]
+    hold_text = dump_text("유지 끝 덤프", bonds["now"], rows, {"S3_reference_sha256": sha256(ctx.folder / "S3_reference.txt"), "stress_kPa_lammps_sign": " ".join(map(g15, pv))})
+    (ctx.folder / "hold_end.txt").write_text(hold_text, encoding="utf-8", newline="\n")
+    n = len(bonds["now"].rows)
+    r["S3_reference_dump"], r["hold_end_dump"] = check_dump_text(ref_text, n, len(rows)), check_dump_text(hold_text, n, len(rows))
+    mdr, rec = f01_mdr(ctx)
+    r.update(mdr)
+    r["store_local"] = f01_store_local(ctx)
+    r["event_energy_recordable"] = f01_event_energy(ctx)
+    r["damping_work_output"] = False                           # 소스에 감쇠 일을 쌓는 칸도 내보내는 낱말도 없다 (bond_bpm_rotational.cpp · bond_bpm.cpp)
+    r["records"] = {"bond_cases": bonds["cases"], "mdr": rec, "plates": f01_plates(ctx),
+                    "bond_virial_sign": "인장에서 양 (판의 표준과 반대)" if pv[0] > 0 else "인장에서 음 (표준)"}
+    return r
+
+
+# ───────────────────────── 8. F0-2 — 두 구 ─────────────────────────
+
+def two_sphere_deck(num: dict, d: dict, close_um: float, speed: float, every: int) -> Tuple[str, int]:
+    """한 구를 두고 다른 구를 일정한 속도로 밀어 넣었다가 같은 속도로 되돌린다."""
+    R0 = num["R0_um"]
+    n = int(math.ceil(close_um / (speed * d["dt_us"]) / every)) * every
+    v = close_um / (n * d["dt_us"])
+    line = '"$(step) $(z[1]:%.17g) $(z[2]:%.17g) $(fz[1]:%.17g) $(fz[2]:%.17g) $(c_F:%.17g) $(c_A:%.17g) $(c_r1:%.17g) $(c_r2:%.17g)"'
+    deck = (HEAD_MDR.format(b="f f f", cut=g17(4.0 * R0)) + f"region box block {g17(-4 * R0)} {g17(4 * R0)} {g17(-4 * R0)} {g17(4 * R0)} {g17(-4 * R0)} {g17(6 * R0)}\ncreate_box 1 box\n"
+            f"create_atoms 1 single 0 0 0\ncreate_atoms 1 single 0 0 {g17(2 * R0)}\nset group all diameter {g17(2 * R0)} density {g17(num['rho'])}\n" + mdr_pair_line(num, d) +
+            f"\nneighbor {g17(0.4 * R0)} bin\nneigh_modify delay 0 every 1 check yes\ntimestep {g17(d['dt_us'])}\ngroup a id 1\ngroup b id 2\n"
+            f"velocity b set 0 0 {g17(-v)}\nfix ma a move linear 0 0 0\nfix mb b move linear 0 0 {g17(-v)}\nrun 0 post no\n"
+            "compute pl all pair/local force p13 cutoff radius\ncompute F all reduce sum c_pl[1] inputs local\ncompute A all reduce sum c_pl[2] inputs local\n"
+            "compute r all property/atom radius\ncompute r1 a reduce max c_r\ncompute r2 b reduce max c_r\n"
+            f"fix out all print {every} {line} file load.txt screen no title \"step z1_um z2_um fz1_nN fz2_nN F_pair_nN area_um2 R1_um R2_um\"\nthermo 0\nrun {n} post no\nunfix out\n"
+            f"unfix mb\nvelocity b set 0 0 {g17(v)}\nfix mb b move linear 0 0 {g17(v)}\n"
+            f"fix out all print {every} {line} file unload.txt screen no title \"step z1_um z2_um fz1_nN fz2_nN F_pair_nN area_um2 R1_um R2_um\"\nrun {n} post no\n")
+    return deck, n
+
+
+def _slope(xy: Sequence[Tuple[float, float]]) -> float:
+    n = len(xy)
+    mx, my = sum(x for x, _ in xy) / n, sum(y for _, y in xy) / n
+    sxx = sum((x - mx) ** 2 for x, _ in xy)
+    return sum((x - mx) * (y - my) for x, y in xy) / sxx if sxx > 0 else float("nan")
+
+
+def _area_under(xy: Sequence[Tuple[float, float]]) -> float:
+    return sum(0.5 * (a[1] + b[1]) * (b[0] - a[0]) for a, b in zip(xy, xy[1:]))
+
+
+def reduce_two_sphere(rows: Sequence[tuple], num: dict, eta: float, v_close: float) -> dict:
+    """(가지 · 걸음 · 거리 · 힘 · 면적 · 두 반지름) 줄들 → 판정이 읽을 값.
+
+    힘 = LAMMPS 가 준 쌍 법선력 (감쇠 포함).  Hertz 는 감쇠를 뺀 접촉 힘으로 견준다 (다가오는 속도가 정해져 있어 감쇠 = η v).
+    항복 변위는 면적 기록에서 되찾는다: 항복 뒤 면적 = π(2δR − δ²) + π(δ_Y² − δ_Y R) (δ = 한 쪽).
+    """
+    R0, E, nu = num["R0_um"], num["E_GPa"], num["nu"]
+    n_bad = sum(1 for r in rows if not all(math.isfinite(x) for x in r[1:]))
+    out: dict = {"eta_pg_per_us": eta, "v_close_m_s": v_close, "n_rows": len(rows), "n_nonfinite": n_bad}
+    if n_bad:
+        return out
+    load = [(2.0 * R0 - r[2], r[3], r[4]) for r in rows if r[0] == "load"]
+    unload = [(2.0 * R0 - r[2], r[3], r[4]) for r in rows if r[0] == "unload"]
+    peak = load[-1]
+    F_max = peak[1]
+    out.update(F_max_nN=F_max, delta_max_um=peak[0], a_c_at_peak_um=math.sqrt(max(0.0, peak[2]) / math.pi), R_max_um=max(max(r[5], r[6]) for r in rows))
+    # 항복
+    dY, spread = None, None
+    found = []
+    for d, _, A in load:
+        s = 0.5 * d
+        if s > 0 and abs(A - math.pi * s * R0) > 1e-7 * math.pi * s * R0:
+            q = (2.0 * s * R0 - s * s) - A / math.pi
+            disc = R0 * R0 - 4.0 * q
+            if disc >= 0:
+                found.append(0.5 * (R0 - math.sqrt(disc)))
+        if len(found) == 5:
+            break
+    if found:
+        dY, spread = sorted(found)[len(found) // 2], max(found) - min(found)
+    out.update(delta_Y_side_um=dY, delta_Y_spread_um=spread)
+    try:
+        a14, a22 = (yield_side_um(R0, E, nu, num["Y_GPa"], x) for x in (4.4, 1.1))
+        out.update(delta_Y_A14_side_um=a14, delta_Y_A22_side_um=a22, delta_Y_closer_to=None if dY is None else "A.14" if abs(dY - a14) <= abs(dY - a22) else "A.22")
+    except ValueError:
+        out.update(delta_Y_A14_side_um=None, delta_Y_A22_side_um=None, delta_Y_closer_to=None)
+    # Hertz (탄성 구간 = 닿은 뒤부터 잰 항복 변위까지)
+    top = peak[0] if dY is None else 2.0 * dY
+    el = [(d, F) for d, F, _ in load if 0.0 < d < top]
+    worst = worst_raw = 0.0
+    for d, F in el:
+        h = hertz_pair_nN(d, R0, E, nu)
+        worst, worst_raw = max(worst, abs((F - eta * v_close) / h - 1.0)), max(worst_raw, abs(F / h - 1.0))
+    out.update(n_elastic_rows=len(el), hertz_rel_err_max=worst, hertz_rel_err_max_with_damping=worst_raw)
+    # 기울기 · 일 · 남은 겹침
+    zero = next((k for k, (_, F, _) in enumerate(unload) if F <= 0.0), None)
+    down = [(peak[0], F_max)] + [(d, F) for d, F, _ in (unload if zero is None else unload[:zero])]
+    if zero is not None:                                       # 힘이 0 이 되는 자리 (두 기록 사이는 곧게)
+        (d0, F0), (d1, F1) = down[-1], unload[zero][:2]
+        cross = d0 + (d1 - d0) * F0 / (F0 - F1) if F0 != F1 else d1
+        down.append((cross, 0.0))
+    out["residual_overlap_um"] = down[-1][0] if zero is not None else 0.0
+    for tag, low in (("50", num["slope_low"]), ("70", num["slope_low_check"])):
+        up = [(d, F) for d, F, _ in load if F >= low * F_max]
+        dn = [(d, F) for d, F in down if F >= low * F_max]
+        out[f"n_load_{tag}"], out[f"n_unload_{tag}"] = len(up), len(dn)
+        out[f"slope_load_{tag}_nN_per_um"] = _slope(up) if len(up) >= 2 else None
+        out[f"slope_unload_{tag}_nN_per_um"] = _slope(dn) if len(dn) >= 2 else None
+    W = _area_under([(d, F) for d, F, _ in load])
+    back = -_area_under(down)
+    out.update(W_load_fJ=W, W_recovered_fJ=back, D_fJ=W - back)
+    return out
+
+
+def _read_print(path: Path, phase: str) -> List[tuple]:
+    rows = []
+    for ln in Path(path).read_text(encoding="utf-8").splitlines()[1:]:
+        st, z1, z2, f1, f2, F, A, r1, r2 = (float(x) for x in ln.split())
+        rows.append((phase, st, z2 - z1, F, A, r1, r2, f1, f2))
+    return rows
+
+
+def item_f02(ctx: Context) -> dict:
+    num, ch = ctx.num, ctx.choices
+    runs = []
+    speeds = sorted(set(num["v_S1"].values()))
+    if len(speeds) != 2:
+        raise Refuse("η_n 두 값이 나오는 판 속도가 둘이어야 한다")
+    for v_p in speeds:
+        P = min(p for p, v in num["v_S1"].items() if v == v_p)
+        d = derive(num, P)
+        sub = f"eta_{d['eta']:.0f}"
+        deck, n = two_sphere_deck(num, d, ch["two_sphere_close_um"], ch["two_sphere_speed_m_s"], ch["two_sphere_print_every"])
+        ctx.deck(sub, "in.two", deck)
+        folder = ctx.folder / sub
+        rows = _read_print(folder / "load.txt", "load") + _read_print(folder / "unload.txt", "unload")
+        v = ch["two_sphere_close_um"] / (n * d["dt_us"])
+        r = reduce_two_sphere([x[:7] for x in rows], num, d["eta"], v)
+        biggest = max((abs(x[7]) for x in rows if math.isfinite(x[7])), default=0.0)
+        r["equal_and_opposite_rel"] = max((abs(x[7] + x[8]) for x in rows if math.isfinite(x[7] + x[8])), default=0.0) / biggest if biggest else None
+        r["steps_each_way"] = n
+        runs.append(r)
+        for name in ("load.txt", "unload.txt"):
+            gzip_same(folder / name)
+    return {"item": "f02", "runs": runs}
+
+
+# ───────────────────────── 명령줄 ─────────────────────────
+
+ITEMS = {"f01": item_f01, "f02": item_f02}
+
+
+def run_item(ctx: Context) -> dict:
+    """항목 하나를 돌리고 읽은 값 · 판정 · 영수증 · 지문을 남긴다."""
+    state = "technical_stop"
+    try:
+        readings = ITEMS[ctx.item](ctx)
+        write_json(ctx.folder / "readings.json", readings)
+        verdict = judge_mod.judge(ctx.item, readings)
+    except TechnicalStop as exc:
+        verdict = {"item": ctx.item, "state": judge_mod.STOP, "reason": str(exc), "criteria": [], "flags": [], "paths": {}}
+    verdict["case"] = ctx.case
+    state = verdict["state"]
+    write_json(ctx.folder / "verdict.json", verdict)
+    write_json(ctx.folder / "receipt.json", ctx.receipt(state))
+    write_sums(ctx.folder)
+    return verdict
+
+
+def need_file(path: str, what: str) -> str:
+    p = shutil.which(path) or path
+    if not os.path.isfile(p):
+        raise Refuse(f"{what} 이 없다: {path}")
+    return p
+
+
+def start_registered(a) -> int:
+    """등록 런 하나 (F0-1 … ).  모자란 것이 있으면 폴더도 만들지 않는다."""
+    go = read_go(a.go)
+    for name, x in (("--cap-hours", a.cap_hours), ("--cap-gb", a.cap_gb)):
+        if x is None or not math.isfinite(x) or x <= 0:
+            raise Refuse(f"잠정 자원 상한이 있어야 한다: {name}")
+    if not a.choices or not a.lmp or not a.out:
+        raise Refuse("--choices · --lmp · --out 이 모두 있어야 한다")
+    choices = load_choices(Path(a.choices))
+    faults = seal_faults(ROOT)
+    if faults:
+        raise Refuse("봉인이 그대로가 아니다: " + " / ".join(faults))
+    num = registered_numbers()
+    require_before(Path(a.out), a.item)
+    need_file(a.lmp, "실행본")
+    folder = new_folder(Path(a.out) / a.item)
+    ctx = Context(a.item, "registered", num, choices, a.lmp, folder, a.cap_hours, a.cap_gb, a.mpi or "", go)
+    verdict = run_item(ctx)
+    print("\n".join(judge_mod.lines(verdict)))
+    return {judge_mod.MET: 0, judge_mod.NOT_MET: 1, judge_mod.NA: 1, judge_mod.STOP: 3}[verdict["state"]]
+
+
+def show_plan() -> int:
+    num = registered_numbers()
+    print(f"등록 숫자 {len(REG)} 칸 (글 = {REG_DOC})")
+    for k, r in REG.items():
+        print(f"  L{r.line:<4} {k:<16} {r.value}")
+    print("나오는 값 (제작압마다):")
+    for P in sorted(num["v_S1"]):
+        d = derive(num, P)
+        print(f"  {P:>4} MPa · dt {d['dt_us'] * 1e6:.2f} ps · η_n {d['eta']:.0f} pg/µs · k_t {d['k_t']:.6g} nN/µm · H₀ {d['H0_um']:.2f} µm · S1 기대 걸음 {d['steps_S1']:.3g} (상한 {d['cap_S1']:.3g}) · 시드 1 = {seed_for(P, 1)}")
+    raw = json.loads((ROOT / CHOICES_FILE).read_text(encoding="utf-8"))
+    load_choices(ROOT / CHOICES_FILE)
+    print(f"등록에 없는 선택 ({CHOICES_FILE} · {raw['status']}):")
+    for k, v in raw["choices"].items():
+        print(f"  {k} = {v['value']} {v['unit']} — {v['why']}")
+    return 0
+
+
+def show_check(a) -> int:
+    bad = seal_faults(ROOT)
+    print("봉인: " + ("그대로" if not bad else " / ".join(bad)))
+    registered_numbers()
+    load_choices(ROOT / CHOICES_FILE)
+    doc = (ROOT / REG_DOC).read_text(encoding="utf-8").split("\n")
+    off = [k for k, r in REG.items() if r.text not in doc[r.line - 1]]
+    print(f"등록 숫자 {len(REG)} 칸: " + ("줄과 글자가 모두 맞다" if not off else f"어긋남 {off}"))
+    if a.lmp:
+        f = lammps_facts([need_file(a.lmp, "실행본")], Path.cwd())
+        print(f"실행본: {f['version']} · 패키지 {len(f['packages'])} ({'GRANULAR · BPM 있음' if {'GRANULAR', 'BPM'} <= set(f['packages']) else 'GRANULAR 나 BPM 이 없다'}) · sha256 {f['sha256'][:12]}… · "
+              + ("트랙 B 와 같은 파일" if f["is_pin_binary"] else "트랙 B 의 파일이 아니다 → F0-1 에서 T1–T8 을 돌린다") + ("" if f["is_pin_version"] else f" · ⚠ 핀 판 ({PIN_VERSION}) 이 아니다"))
+        bad = bad or not {"GRANULAR", "BPM"} <= set(f["packages"])
+    return 1 if bad or off else 0
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("item", choices=["plan", "check", "known"] + list(ORDER))
+    ap.add_argument("--lmp", help="LAMMPS 실행본")
+    ap.add_argument("--mpi", default="", help='두 프로세서 시험에만 쓰는 앞말 (예: "mpiexec -n") · 없으면 그 시험은 N/A')
+    ap.add_argument("--out", help="결과 폴더 (항목마다 새 폴더를 만든다)")
+    ap.add_argument("--choices", help="등록에 없는 선택 파일")
+    ap.add_argument("--go", help='1저자의 말: "1저자 GO YYYY-MM-DD"')
+    ap.add_argument("--cap-hours", type=float, help="잠정 자원 상한 (시간)")
+    ap.add_argument("--cap-gb", type=float, help="잠정 자원 상한 (메모리 GB)")
+    a = ap.parse_args(argv)
+    try:
+        if a.item == "plan":
+            return show_plan()
+        if a.item == "check":
+            return show_check(a)
+        if a.item == "known":
+            from req04_f0_known import main as known_main
+            return known_main(a)
+        return start_registered(a)
+    except Refuse as exc:
+        print(f"거부: {exc}", file=sys.stderr)
+        return 2
+    except TechnicalStop as exc:
+        print(f"기술 중지: {exc}", file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
