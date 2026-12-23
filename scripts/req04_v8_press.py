@@ -145,13 +145,17 @@ def faces_of(folder: Path, P, Ws: Sequence[float] = table_mod.W_ALL) -> dict:
     if check["cut_plane_worst"] > 1.0e-11:
         check["failed"].append("cut_planes")
     name = f"P{int(P):03d}"
-    R.write_rows(Path(folder) / f"{name}_faces.tsv", ("i", "j", "area_um2", "n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um", "population", "kind", "a_um", "a_over_R", "wide", "share"),
-                 ({"i": str(r["i"]), "j": str(r["j"]), "area_um2": R.g17(r["area"]), "population": r["population"], "kind": r["kind"], "a_um": R.g17(r["a_um"]), "a_over_R": R.g17(r["a_over_R"]), "wide": str(int(r["wide"])),
+    R.write_rows(Path(folder) / f"{name}_faces.tsv", ("i", "j", "area_um2", "n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um", "population", "kind", "gap_um", "a_um", "a_over_R", "wide", "share"),
+                 ({"i": str(r["i"]), "j": str(r["j"]), "area_um2": R.g17(r["area"]), "population": r["population"], "kind": r["kind"], "gap_um": R.g17(r["gap_um"]), "a_um": R.g17(r["a_um"]), "a_over_R": R.g17(r["a_over_R"]), "wide": str(int(r["wide"])),
                    "share": R.g17(r["share"]), **dict(zip(("n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um"), map(R.g17, r["n"] + r["c"])))} for r in rows))
     tab = table_mod.table(rows, Ws)
     density = {"density_mass": st["density_mass"], "density_union": st["density_union"]["phi"]}
     R.write_json(Path(folder) / f"{name}_table.json", [dict(line, P_MPa=st["P_MPa"], seed=st["seed"], **density) for line in tab])
     return {"P_MPa": P, "check": check, "info": info, "n_rows_table": len(tab), "seconds": round(time.time() - t, 1), "rows": rows, "table": tab}
+
+
+def sealed_seeds() -> set:
+    return {R.seed_for(P, k) for P in STOPS for k in (1, 2, 3)}
 
 
 def small_numbers(N: int, L: float) -> dict:
@@ -188,7 +192,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         raise R.Refuse("v8 은 등록 글이 없다 — 봉인한 시드의 침대는 1저자가 새 등록을 비준한 뒤에만 시작한다")
     if a.seed is None or not a.lmp:
         raise R.Refuse("--seed 와 --lmp 가 있어야 한다")
-    if a.seed in {R.seed_for(P, k) for P in STOPS for k in (1, 2, 3)}:
+    if a.seed in sealed_seeds():
         raise R.Refuse("봉인한 시드로는 작은 시험을 하지 않는다")
     stops = [float(x) for x in a.stops.split(",")] if a.stops else []
     plan(stops)

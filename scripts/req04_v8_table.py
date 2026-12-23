@@ -6,7 +6,8 @@
     에너지       = W × 몫  [J/m²]
     세기         = T(a, W) × 몫  [MPa] · T = 요청 3 사상의 원판 세기 (반지름 a · `map_bpm_bond`)
 
-- 접촉 없는 면 · 힘은 있는데 면적이 0 인 쌍 · 닿았지만 힘이 없는 쌍은 몫 0 으로 목록에 남는다.
+- 접촉 없는 면 · 힘은 있는데 면적이 0 인 쌍 · 닿았지만 힘이 없는 쌍은 몫 0 으로 목록에 남는다.  줄마다 두 구 사이의 틈 (gap_um · 닿으면 음수) 을 적는다 —
+  틈이 양수인 면은 '결합 안 된 입계' 가 아니라 기공을 사이에 둔 이웃이다 (봉인 모듈의 pore_nbr 와 같은 구분).
 - a ÷ (작은 구의 반지름) > 0.8 인 면은 표지를 단다 — 원판 세기는 알갱이보다 훨씬 작은 원판의 식이다.
 - 분위는 봉인한 판정 모듈의 함수를 그대로 부른다 (넓이 가중 · 수 기준 · 보간 없음).
 """
@@ -50,7 +51,7 @@ def face_rows(cells: faces_mod.Cells, spheres: Dict[int, Tuple[float, float, flo
             raise TableError(f"면 ({f.i}, {f.j}) 의 몫이 1 을 넘는다: {share}")
         ratio = a / min(spheres[f.i][3], spheres[f.j][3])
         rows.append({"i": f.i, "j": f.j, "area": f.area, "n": f.n, "c": f.c, "kind": kind, "population": "boundary" if any(cells.plate[f.i]) or any(cells.plate[f.j]) else "inner",
-                     "a_um": a, "a_over_R": ratio, "wide": ratio > WIDE, "share": min(1.0, share), "circle_um2": math.pi * a * a})
+                     "gap_um": f.d - spheres[f.i][3] - spheres[f.j][3], "a_um": a, "a_over_R": ratio, "wide": ratio > WIDE, "share": min(1.0, share), "circle_um2": math.pi * a * a})
     real = [(F, A) for F, A in left.values() if F > 0.0 and A > 0.0]
     return rows, {"n_contact": sum(1 for F, A in seen.values() if F > 0.0 and A > 0.0), "n_force_without_area": sum(1 for F, A in seen.values() if F > 0.0 and A == 0.0),
                   "n_touch_without_force": sum(1 for F, _ in seen.values() if F <= 0.0), "n_contact_without_face": len(real), "area_contact_without_face_um2": math.fsum(A for _, A in real)}
@@ -101,5 +102,5 @@ def closed(cells: faces_mod.Cells, rows: Sequence[dict]) -> dict:
              "share_between_0_and_1": all(0.0 <= r["share"] <= 1.0 for r in rows), "faces_in_table": len(rows) == len(cells.faces),
              "areas_add_up": abs(math.fsum(r["area"] for r in rows) - area) <= TOL * area,
              "inside_not_more_than_circle": all(r["share"] * r["area"] <= r["circle_um2"] * (1.0 + 1e-9) + 1e-15 for r in rows),
-             "zero_only_without_contact": all((r["share"] == 0.0) == (r["kind"] != "contact" or faces_mod.circle_inside(((0.0, 0.0),) * 3, 1.0) != 0.0) or r["kind"] == "contact" for r in rows)}
+             "nothing_without_a_contact": all(r["share"] == 0.0 for r in rows if r["kind"] != "contact")}
     return dict(c, failed=sorted(k for k, ok in tests.items() if not ok))

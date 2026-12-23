@@ -24,6 +24,7 @@ sys.path.insert(0, str(_HERE))
 import req04_f0_runner as R  # noqa: E402
 import req04_v8_faces as F  # noqa: E402
 import req04_v8_press as P  # noqa: E402
+import req04_v8_pull as Q  # noqa: E402
 import req04_v8_table as T  # noqa: E402
 import req04_weak_boundary as wb  # noqa: E402
 from test_req04_f0_runner import FakeBed  # noqa: E402
@@ -182,6 +183,13 @@ class Shares(unittest.TestCase):
         self.assertFalse(got[1, 2]["wide"])
         self.assertTrue(got[3, 4]["wide"])                                                             # 0.40 / 0.45 > 0.8
 
+    def test_a_gap_is_not_an_open_boundary(self):
+        """접촉 없는 면에는 두 구 사이의 틈을 적는다 (닿아 있으면 음수) — 받는 쪽이 기공과 열린 입계를 가를 수 있게."""
+        got, _ = self.rows([(1, 2, 0.8, 5.0, 0.1)])
+        self.assertAlmostEqual(got[1, 2]["gap_um"], 0.8 - 0.45 - 0.55, places=12)
+        side = next(r for (i, j), r in got.items() if i % 2 == 1 and j % 2 == 1)                      # 아래 줄의 옆 이웃: 1.1 떨어져 있다
+        self.assertAlmostEqual(side["gap_um"], 1.1 - 0.9, places=12)
+
     def test_never_above_one(self):
         wide = [f for f in self.c.faces if f.area > 0]
         f = min(wide, key=lambda f: f.area)
@@ -255,6 +263,9 @@ class Table(unittest.TestCase):
         broken[3]["share"] = 1.0000001
         self.assertIn("share_between_0_and_1", T.closed(self.c, broken)["failed"])
         self.assertIn("faces_in_table", T.closed(self.c, self.rows[1:])["failed"])
+        ghost = [dict(r) for r in self.rows]
+        next(r for r in ghost if r["kind"] == "no_contact")["share"] = 0.1
+        self.assertIn("nothing_without_a_contact", T.closed(self.c, ghost)["failed"])
 
 
 class Pressing(unittest.TestCase):
@@ -302,6 +313,45 @@ class Pressing(unittest.TestCase):
             (Path(t) / "P020_atoms.tsv").write_text("id\n", encoding="utf-8")
             with self.assertRaises(R.Refuse):
                 P.read_state(Path(t), 20)
+
+
+class Pulling(unittest.TestCase):
+    """결합한 상태에서 곧장 당기는 점검 (S6 · 있어도 되고 없어도 되는 것)."""
+
+    def test_separated_means_no_path_of_bonds(self):
+        bonds = [(1, 2), (2, 3), (3, 4), (4, 5)]
+        self.assertTrue(Q.connected(bonds, {1}, {5}))
+        self.assertFalse(Q.connected([b for b in bonds if b != (3, 4)], {1}, {5}))
+        self.assertTrue(Q.connected(bonds[:2] + [(3, 9), (9, 5)], {1}, {5}))
+        self.assertFalse(Q.connected([], {1}, {5}))
+
+    def test_reading_of_the_curve(self):
+        """꼭대기가 끝자락에 있으면 꼭대기가 아니다 · 이어져 있으면 '변형 상한' · 끊겼으면 '분리'."""
+        up_down = [(k, 1.0 - abs(k - 20) / 20.0, 100 - k) for k in range(41)]
+        self.assertEqual(Q.read_curve(up_down, False), {"peak": True, "end": "separated", "bonds_lost_before_peak": 20, "stress_end_over_peak": 0.0})
+        self.assertEqual(Q.read_curve(up_down, True)["end"], "strain_limit")
+        rising = [(k, float(k), 100) for k in range(41)]
+        self.assertFalse(Q.read_curve(rising, True)["peak"])
+        held = up_down[:-1] + [(40, 0.02, 60)]                                    # 길은 끊겼는데 힘이 피크의 1 % 넘게 남았다 → '완전 분리' 가 아니다 (등록 6-2)
+        self.assertEqual(Q.read_curve(held, False)["end"], "cut_but_loaded")
+
+    def test_events_against_the_record_before(self):
+        """첫 파단 · 손상 개시 · 연속 파단면 = 그 사건 바로 앞 기록의 응력 · 사건이 없으면 None."""
+        curve = [(0, 0.0, 10), (100, 5.0, 10), (200, 9.0, 8), (300, 4.0, 5)]
+        bonds = [(k, k + 1) for k in range(1, 11)]
+        events = [(150, 2, 3), (150, 3, 4), (260, 5, 6), (270, 7, 8), (280, 8, 9)]
+        got = Q.event_stresses(curve, bonds, events, {1}, {11})
+        self.assertEqual(got, {"first": 5.0, "onset": 9.0, "cut": 5.0})           # 5 개째 파단 = 280 걸음 · 줄 하나로 이은 사슬은 첫 파단에서 이미 끊긴다
+        self.assertEqual(Q.event_stresses(curve, bonds, [], {1}, {11}), {"first": None, "onset": None, "cut": None})
+
+    def test_registered_rules(self):
+        """등록 v7.2 의 S6: 그립 1.0 µm · 변형 0.10 · 75,000 걸음 ÷ 빠르기 · 20 걸음마다 · 배율 0.999–1.001."""
+        doc = (R.ROOT / R.REG_DOC).read_text(encoding="utf-8").split("\n")
+        for value, line, text in ((Q.GRIP_UM, 207, "1.0 µm"), (Q.STRAIN, 208, "0.10"), (Q.STEPS, 651, "75,000 / rate_scale"), (Q.CTL, 205, "20 걸음마다")):
+            self.assertIn(text, doc[line - 1])
+        self.assertEqual((Q.GRIP_UM, Q.STRAIN, Q.STEPS, Q.CTL, Q.CLIP), (1.0, 0.10, 75000, 20, (0.999, 1.001)))
+        self.assertAlmostEqual(Q.pull_speed(8.0, 5.0e-6, 1.0), 0.10 * 7.0 / (75000 * 5.0e-6), places=9)
+        self.assertAlmostEqual(Q.pull_speed(8.0, 5.0e-6, 0.5), 0.5 * Q.pull_speed(8.0, 5.0e-6, 1.0), places=12)
 
 
 if __name__ == "__main__":
