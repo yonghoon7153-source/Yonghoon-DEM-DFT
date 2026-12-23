@@ -623,6 +623,9 @@ class Text(unittest.TestCase):
         text = (ROOT / V.FOLDER / "to_requester.md").read_text(encoding="utf-8")
         for name in ("1저자", "Codex", "agy", "Claude", "세션", "조수", "v7.2", "v8", "F0", "봉인", "ibb", "WSL", "LIGGGHTS", ".py", "GO"):
             self.assertNotIn(name, text, name)
+        self.assertIn("에너지는 그 비율대로, 강도는 그 비율의 제곱근", text)                    # 표에 없는 W 로 옮기는 법 — 아래에서 도구의 식으로 확인
+        for a in (0.05, 0.3, 0.54):
+            self.assertAlmostEqual(T.disc_strength_MPa(a, 4 * 0.28) / T.disc_strength_MPa(a, 0.28), 2.0, places=9)
         for must in ("share", "table.csv", "summary.csv", "0"):
             self.assertIn(must, text)
         for c in re.findall(r"`([a-z_A-Z0-9]+)`", text):
