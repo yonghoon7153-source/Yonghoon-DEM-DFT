@@ -120,8 +120,8 @@
       valid: true,
       maxBudgetEok: bestHouseWon / 1e8,
       actualLoanEok: bestLoanWon / 1e8,
-      maxLoanDsrWon: Math.max(0, Math.round(maxLoanDsrWon)),
-      maxLoanDsrEok: Math.max(0, maxLoanDsrWon) / 1e8,
+      maxLoanDsrWon: Math.max(0, Math.floor(maxLoanDsrWon)),
+      maxLoanDsrEok: Math.max(0, Math.floor(maxLoanDsrWon)) / 1e8,
       closingEok: closingWon / 1e8,
       closingPct,
       stressRate,
@@ -159,8 +159,8 @@
     const ltvFrac = Number(plan.ltvPct || 70) / 100;
     const tierCapWon = p <= 15 ? 6e8 : p <= 25 ? 4e8 : 2e8;
     const dsrCapWon = Number.isFinite(Number(plan.maxLoanDsrWon))
-      ? Math.max(0, Math.round(Number(plan.maxLoanDsrWon)))
-      : Math.max(0, Math.round(Number(bundle.primary.maxLoanDsrWon || 0)));
+      ? Math.max(0, Math.floor(Number(plan.maxLoanDsrWon)))
+      : Math.max(0, Math.floor(Number(bundle.primary.maxLoanDsrWon || 0)));
     const maxLoanWon = Math.max(0, Math.min(Math.round(houseWon * ltvFrac), tierCapWon, dsrCapWon));
     const estLoanWon = Math.min(loanNeededWon, maxLoanWon);
     const gapCashWon = Math.max(0, loanNeededWon - estLoanWon);
@@ -623,22 +623,79 @@
     const tabBtns = Array.from(document.querySelectorAll("[data-re-tab]"));
 
     const WATCH_KEY = "re_watchlist_v1";
+    const WATCH_ITEM_PREFIX = "re_watchlist_item_v1:";
+    const getWatchMem = () => {
+      if (!window.__RE_WATCHLIST_MEM || !(window.__RE_WATCHLIST_MEM instanceof Map)) {
+        window.__RE_WATCHLIST_MEM = new Map();
+      }
+      return window.__RE_WATCHLIST_MEM;
+    };
     let activeTab = "all";
     let viewMode = "table";
     const watchlist = new Set();
     function reloadWatchlistFromStorage() {
       watchlist.clear();
+      const known = new Set();
       try {
         const rawW = localStorage.getItem(WATCH_KEY);
         if (rawW) {
           const arrW = JSON.parse(rawW);
-          if (Array.isArray(arrW)) arrW.forEach((k) => { if (typeof k === "string" && k) watchlist.add(k); });
+          if (Array.isArray(arrW)) {
+            arrW.forEach((k) => {
+              if (typeof k === "string" && k) {
+                watchlist.add(k);
+                known.add(k);
+              }
+            });
+          }
         }
       } catch (_) {}
+      // R30-03: 지역별 독립 키(re_watchlist_item_v1:<kb>)로 동시 다중 탭 쓰기 경합 손실 0건!
+      try {
+        if (typeof localStorage.length === "number" && typeof localStorage.key === "function") {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (typeof key === "string" && key.startsWith(WATCH_ITEM_PREFIX)) {
+              const kb = key.slice(WATCH_ITEM_PREFIX.length);
+              if (kb) known.add(kb);
+            }
+          }
+        }
+      } catch (_) {}
+      if (Array.isArray(rows)) rows.forEach((r) => { if (r && r.kb_code) known.add(String(r.kb_code)); });
+      const mem = getWatchMem();
+      mem.forEach((_, k) => known.add(k));
+      known.forEach((kb) => {
+        try {
+          const v = localStorage.getItem(WATCH_ITEM_PREFIX + kb);
+          if (v === "1") watchlist.add(kb);
+          else if (v === "0") watchlist.delete(kb);
+        } catch (_) {}
+      });
+      // R30-05: localStorage 차단·쿼터 초과 시 메모리 폴백 보존!
+      mem.forEach((saved, kb) => {
+        if (saved) watchlist.add(kb);
+        else watchlist.delete(kb);
+      });
     }
     reloadWatchlistFromStorage();
-    function persistWatchlist() {
-      try { localStorage.setItem(WATCH_KEY, JSON.stringify(Array.from(watchlist))); } catch (_) {}
+    function persistWatchlistItem(kb, nextSaved) {
+      let persisted = false;
+      try {
+        localStorage.setItem(WATCH_ITEM_PREFIX + kb, nextSaved ? "1" : "0");
+        persisted = true;
+      } catch (_) {}
+      const mem = getWatchMem();
+      if (persisted) {
+        mem.delete(kb);
+        reloadWatchlistFromStorage();
+        try { localStorage.setItem(WATCH_KEY, JSON.stringify(Array.from(watchlist))); } catch (_) {}
+      } else {
+        mem.set(kb, Boolean(nextSaved));
+        if (nextSaved) watchlist.add(kb);
+        else watchlist.delete(kb);
+      }
+      return persisted;
     }
 
     const SORT_META = {
@@ -1147,6 +1204,51 @@
       });
     }
 
+    const updateStarButtonsInPlace = (targetKb) => {
+      const hosts = [tbody, cardsEl].filter(Boolean);
+      hosts.forEach((host) => {
+        if (typeof host.querySelectorAll !== "function") return;
+        const sel = targetKb ? `[data-re-star="${targetKb}"]` : "[data-re-star]";
+        host.querySelectorAll(sel).forEach((btn) => {
+          const k = btn.getAttribute("data-re-star");
+          if (!k) return;
+          const on = watchlist.has(k);
+          btn.classList.toggle("saved", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.textContent = on ? "★" : "☆";
+          const rowObj = rows.find((r) => r && r.kb_code === k);
+          if (rowObj && rowObj.name) {
+            btn.setAttribute("aria-label", `${rowObj.name} 관심 지역 ${on ? "해제" : "추가"}`);
+          }
+        });
+      });
+      syncTabCounts();
+    };
+
+    const renderPreservingFocus = () => {
+      const ae = typeof document !== "undefined" ? document.activeElement : null;
+      let fMeta = null;
+      const inTbody = Boolean(ae && tbody && typeof tbody.contains === "function" && tbody.contains(ae));
+      const inCards = Boolean(ae && cardsEl && typeof cardsEl.contains === "function" && cardsEl.contains(ae));
+      if (ae && (inTbody || inCards) && typeof ae.getAttribute === "function") {
+        const sk = ae.getAttribute("data-re-star");
+        const ok = ae.getAttribute("data-open-re-region");
+        if (sk) fMeta = { kind: "star", kb: sk };
+        else if (ok) fMeta = { kind: "open", kb: ok };
+      }
+      render();
+      if (fMeta && ae && ae.isConnected === false) {
+        const activeHost = (viewMode === "card" && cardsEl) ? cardsEl : tbody;
+        let nextEl = null;
+        if (activeHost && typeof activeHost.querySelector === "function") {
+          nextEl = fMeta.kind === "star"
+            ? (activeHost.querySelector(`[data-re-star="${fMeta.kb}"]`) || activeHost.querySelector("[data-re-star]") || activeHost.querySelector(".re-scr-open-btn"))
+            : (activeHost.querySelector(`.re-scr-open-btn[data-open-re-region="${fMeta.kb}"]`) || activeHost.querySelector(".re-scr-open-btn"));
+        }
+        focusSafely(nextEl || qEl || sortEl || moreBtn || sidoEl);
+      }
+    };
+
     const handleStarClick = (ev) => {
       const star = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("[data-re-star]") : null;
       if (!star) return false;
@@ -1154,31 +1256,45 @@
       ev.stopPropagation();
       const kb = star.getAttribute("data-re-star");
       if (kb) {
-        // P2-04: 다중 탭 경합 손실 방지 — 저장 전 최신 localStorage를 다시 읽어 해당 키만 원자적으로 토글!
+        // R30-03/05/06: 지역별 키 원자적 토글 + 스토리지 차단 시 메모리 보존 + 제자리 갱신(이중 리빌드·포커스 유실 0건)!
         reloadWatchlistFromStorage();
         const nextSaved = !watchlist.has(kb);
-        if (nextSaved) watchlist.add(kb);
-        else watchlist.delete(kb);
-        persistWatchlist();
+        const persisted = persistWatchlistItem(kb, nextSaved);
         try {
           if (typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
-            window.dispatchEvent(new CustomEvent("re:watchlistchange", { detail: { kb, saved: nextSaved } }));
+            window.dispatchEvent(new CustomEvent("re:watchlistchange", { detail: { kb, saved: nextSaved, persisted, source: "screener" } }));
           }
         } catch (_) {}
-        render();
+        if (activeTab === "watchlist") {
+          renderPreservingFocus();
+        } else {
+          updateStarButtonsInPlace(kb);
+        }
       }
       return true;
     };
     if (tbody) tbody.addEventListener("click", handleStarClick, true);
     if (cardsEl) cardsEl.addEventListener("click", handleStarClick, true);
-    window.addEventListener("re:watchlistchange", () => {
+    window.addEventListener("re:watchlistchange", (ev) => {
+      const det = ev && ev.detail ? ev.detail : null;
+      if (det && det.source === "screener") return;
       reloadWatchlistFromStorage();
-      render();
+      if (activeTab === "watchlist") {
+        renderPreservingFocus();
+      } else {
+        updateStarButtonsInPlace(det && det.kb ? det.kb : null);
+      }
     });
     window.addEventListener("storage", (ev) => {
-      if (!ev || ev.key === WATCH_KEY || ev.key === null) {
+      const k = ev ? ev.key : null;
+      if (!ev || k === null || k === WATCH_KEY || (typeof k === "string" && k.startsWith(WATCH_ITEM_PREFIX))) {
         reloadWatchlistFromStorage();
-        render();
+        if (activeTab === "watchlist") {
+          renderPreservingFocus();
+        } else {
+          const singleKb = typeof k === "string" && k.startsWith(WATCH_ITEM_PREFIX) ? k.slice(WATCH_ITEM_PREFIX.length) : null;
+          updateStarButtonsInPlace(singleKb);
+        }
       }
     });
 
@@ -1209,6 +1325,7 @@
 
     function applyRegionsPayload(items, entries) {
       rows = Array.isArray(items) ? items : [];
+      reloadWatchlistFromStorage();
       extraSearchByKb = {};
       (Array.isArray(entries) ? entries : []).forEach((e) => {
         if (!e || !e.kb) return;

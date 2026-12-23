@@ -15,35 +15,116 @@
   const STAGE_H = 740;
   const COS_LAT = Math.cos((37.5 * Math.PI) / 180);
   const RE_WATCHLIST_KEY = "re_watchlist_v1";
+  const RE_WATCH_ITEM_PREFIX = "re_watchlist_item_v1:";
   const RE_RECENT_KEY = "re_recent_v1";
 
-  function readReWatchlist() {
-    const s = new Set();
+  function getWatchlistMemMap() {
+    if (typeof window === "undefined") return new Map();
+    if (!window.__RE_WATCHLIST_MEM || !(window.__RE_WATCHLIST_MEM instanceof Map)) {
+      window.__RE_WATCHLIST_MEM = new Map();
+    }
+    return window.__RE_WATCHLIST_MEM;
+  }
+
+  function getSafeStorage() {
     try {
-      if (typeof localStorage === "undefined") return s;
-      const raw = localStorage.getItem(RE_WATCHLIST_KEY);
-      if (raw) {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr)) arr.forEach((k) => { if (typeof k === "string" && k) s.add(k); });
+      return typeof localStorage !== "undefined" ? localStorage : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function readReWatchlist(extraKbs) {
+    const s = new Set();
+    const known = new Set();
+    const storage = getSafeStorage();
+    let scannedStorageKeys = false;
+    if (storage) {
+      try {
+        const raw = storage.getItem(RE_WATCHLIST_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            arr.forEach((k) => {
+              if (typeof k === "string" && k) {
+                s.add(k);
+                known.add(k);
+              }
+            });
+          }
+        }
+      } catch (_) {}
+      // R30-03: 지역별 독립 키(re_watchlist_item_v1:<kb>)로 동시 다중 탭 쓰기 경합 손실 0건!
+      try {
+        if (typeof storage.length === "number" && typeof storage.key === "function") {
+          scannedStorageKeys = true;
+          for (let i = 0; i < storage.length; i++) {
+            const key = storage.key(i);
+            if (typeof key === "string" && key.startsWith(RE_WATCH_ITEM_PREFIX)) {
+              const kb = key.slice(RE_WATCH_ITEM_PREFIX.length);
+              if (kb) known.add(kb);
+            }
+          }
+        }
+      } catch (_) {}
+    }
+    if (!scannedStorageKeys && state && state.regionsList) {
+      const rLen = typeof readStrictArrayLen === "function" ? readStrictArrayLen(state.regionsList) : -1;
+      for (let i = 0; i < rLen; i++) {
+        const desc = Object.getOwnPropertyDescriptor(state.regionsList, i);
+        const r = desc && "value" in desc ? desc.value : null;
+        if (r && typeof r === "object" && typeof r.kb_code === "string" && r.kb_code) known.add(r.kb_code);
       }
-    } catch (_) {}
+    }
+    if (Array.isArray(extraKbs)) {
+      extraKbs.forEach((k) => { if (typeof k === "string" && k) known.add(k); });
+    }
+    const mem = getWatchlistMemMap();
+    mem.forEach((_, k) => known.add(k));
+    if (storage) {
+      known.forEach((kb) => {
+        try {
+          const v = storage.getItem(RE_WATCH_ITEM_PREFIX + kb);
+          if (v === "1") s.add(kb);
+          else if (v === "0") s.delete(kb);
+        } catch (_) {}
+      });
+    }
+    // R30-05: localStorage 차단 시 메모리 폴백 보존
+    mem.forEach((saved, kb) => {
+      if (saved) s.add(kb);
+      else s.delete(kb);
+    });
     return s;
   }
 
   function toggleReWatchlist(kb) {
-    const s = readReWatchlist();
     if (!kb) return false;
+    const s = readReWatchlist([kb]);
     const next = !s.has(kb);
-    if (next) s.add(kb);
-    else s.delete(kb);
+    let persisted = false;
+    const storage = getSafeStorage();
     try {
-      if (typeof localStorage !== "undefined") {
-        localStorage.setItem(RE_WATCHLIST_KEY, JSON.stringify(Array.from(s)));
+      if (storage) {
+        storage.setItem(RE_WATCH_ITEM_PREFIX + kb, next ? "1" : "0");
+        persisted = true;
       }
     } catch (_) {}
+    const mem = getWatchlistMemMap();
+    if (persisted) {
+      mem.delete(kb);
+      const merged = readReWatchlist([kb]);
+      try {
+        if (storage) {
+          storage.setItem(RE_WATCHLIST_KEY, JSON.stringify(Array.from(merged)));
+        }
+      } catch (_) {}
+    } else {
+      mem.set(kb, next);
+    }
     try {
       if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
-        window.dispatchEvent(new CustomEvent("re:watchlistchange", { detail: { kb, saved: next } }));
+        window.dispatchEvent(new CustomEvent("re:watchlistchange", { detail: { kb, saved: next, persisted, source: "drawer" } }));
       }
     } catch (_) {}
     return next;
@@ -65,10 +146,23 @@
     if (typeof document === "undefined") return;
     const bar = document.getElementById("re-recent-bar");
     if (!bar) return;
+    // R30-06: 타 탭 storage 동기화·재렌더 시 #re-recent-bar 내부 키보드 포커스 유실 0건!
+    const ae = document.activeElement;
+    let focusInfo = null;
+    if (ae && typeof bar.contains === "function" && bar.contains(ae)) {
+      if (ae.id === "re-recent-clear") focusInfo = { isClear: true };
+      else if (typeof ae.getAttribute === "function" && ae.getAttribute("data-re-recent-kb")) {
+        focusInfo = { kb: ae.getAttribute("data-re-recent-kb") };
+      }
+    }
     const items = readRecentRegions();
     if (!items.length) {
       bar.hidden = true;
       bar.innerHTML = "";
+      if (focusInfo) {
+        const fb = document.getElementById("re-map-search") || document.getElementById("re-map-stage");
+        if (fb && typeof fb.focus === "function") { try { fb.focus(); } catch (_) {} }
+      }
       return;
     }
     bar.hidden = false;
@@ -89,6 +183,14 @@
         renderRecentRegionsBar();
       });
     }
+    if (focusInfo) {
+      let restoreEl = null;
+      if (focusInfo.isClear) restoreEl = clr || bar.querySelector("[data-re-recent-kb]");
+      else if (focusInfo.kb) restoreEl = bar.querySelector(`[data-re-recent-kb="${focusInfo.kb}"]`) || bar.querySelector("[data-re-recent-kb]") || clr;
+      if (restoreEl && typeof restoreEl.focus === "function") {
+        try { restoreEl.focus(); } catch (_) {}
+      }
+    }
   }
 
   function syncOpenDrawerStarUi() {
@@ -96,7 +198,7 @@
     const sb = document.getElementById("re-drawer-star");
     const curKb = state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode;
     if (!sb || !curKb) return;
-    const savedNow = readReWatchlist().has(curKb);
+    const savedNow = readReWatchlist([curKb]).has(curKb);
     sb.classList.toggle("saved", savedNow);
     sb.setAttribute("aria-pressed", savedNow ? "true" : "false");
     const rName = typeof sb.getAttribute === "function" ? sb.getAttribute("data-region-name") : "";
@@ -105,8 +207,31 @@
   }
 
   function handleReStorageSync(ev) {
-    if (!ev || ev.key === RE_WATCHLIST_KEY || ev.key === null) syncOpenDrawerStarUi();
-    if (!ev || ev.key === RE_RECENT_KEY || ev.key === null) renderRecentRegionsBar();
+    const k = ev ? ev.key : null;
+    if (!ev || k === null || k === RE_WATCHLIST_KEY || (typeof k === "string" && k.startsWith(RE_WATCH_ITEM_PREFIX))) {
+      syncOpenDrawerStarUi();
+    }
+    if (!ev || k === null || k === RE_RECENT_KEY) {
+      renderRecentRegionsBar();
+    }
+  }
+
+  function ensureWatchlistSyncListeners() {
+    if (state.watchlistSyncCleanup || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+    window.addEventListener("re:watchlistchange", syncOpenDrawerStarUi);
+    window.addEventListener("storage", handleReStorageSync);
+    state.watchlistSyncCleanup = () => {
+      try { window.removeEventListener("re:watchlistchange", syncOpenDrawerStarUi); } catch (_) {}
+      try { window.removeEventListener("storage", handleReStorageSync); } catch (_) {}
+      state.watchlistSyncCleanup = null;
+    };
+  }
+
+  function teardownWatchlistSyncListeners() {
+    if (typeof state.watchlistSyncCleanup === "function") {
+      try { state.watchlistSyncCleanup(); } catch (_) {}
+      state.watchlistSyncCleanup = null;
+    }
   }
 
   function recordRecentRegion(kb, name, sido) {
@@ -168,8 +293,8 @@
       const ltvFrac = Number(plan.ltvPct || 70) / 100;
       const tierCapWon = p <= 15 ? 6e8 : p <= 25 ? 4e8 : 2e8;
       const dsrCapWon = Number.isFinite(Number(plan.maxLoanDsrWon))
-        ? Math.max(0, Math.round(Number(plan.maxLoanDsrWon)))
-        : Math.max(0, Math.round(Number(b.primary.maxLoanDsrWon || 0)));
+        ? Math.max(0, Math.floor(Number(plan.maxLoanDsrWon)))
+        : Math.max(0, Math.floor(Number(b.primary.maxLoanDsrWon || 0)));
       const maxLoanWon = Math.max(0, Math.min(Math.round(houseWon * ltvFrac), tierCapWon, dsrCapWon));
       const estLoanWon = Math.min(loanNeededWon, maxLoanWon);
       const gapCashWon = Math.max(0, loanNeededWon - estLoanWon);
@@ -6292,23 +6417,45 @@
           const onPick = (ev) => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
             clearPeekState();
-            const nowTs = Date.now();
-            const prevClick = state && state._lastDongPolyClick;
-            const isQuickSecond = Boolean(
-              ev && ev.type === "click" &&
-              prevClick &&
-              prevClick.kb === initialKb &&
-              prevClick.name === dp.name &&
-              (nowTs - prevClick.at) <= 420
-            );
-            if (state) {
-              state._lastDongPolyClick = isQuickSecond ? null : { kb: initialKb, name: dp.name, at: nowTs };
-              if (isQuickSecond) {
-                state._autoZoomDongDbl = { wx: lx, wy: ly };
+            let targetMatched = matchedName;
+            let focusDongName = dp.name;
+            if (ev && ev.type === "click") {
+              const nowTs = Date.now();
+              const cxEv = Number(ev.clientX);
+              const cyEv = Number(ev.clientY);
+              const hasPt = Number.isFinite(cxEv) && Number.isFinite(cyEv);
+              const prevClick = state && state._lastDongPolyClick;
+              const samePt = Boolean(
+                hasPt && prevClick &&
+                Number.isFinite(prevClick.clientX) && Number.isFinite(prevClick.clientY) &&
+                Math.hypot(cxEv - prevClick.clientX, cyEv - prevClick.clientY) <= 10
+              );
+              const isQuickSecond = Boolean(
+                prevClick &&
+                prevClick.kb === initialKb &&
+                (nowTs - prevClick.at) <= 420 &&
+                (prevClick.name === dp.name || samePt)
+              );
+              if (state) {
+                state._lastDongPolyClick = isQuickSecond
+                  ? null
+                  : { kb: initialKb, name: dp.name, matchedName, wx: lx, wy: ly, clientX: hasPt ? cxEv : null, clientY: hasPt ? cyEv : null, at: nowTs };
+                if (isQuickSecond) {
+                  // R30-02: 고배율(5×) 1회차 클릭 후 자동 패닝으로 인접 동이 커서 아래로 이동해도 동일 화면 좌표 2회차 클릭을 더블클릭(1× 리셋)으로 정확히 인식!
+                  const usePrev = samePt && prevClick.name !== dp.name;
+                  state._autoZoomDongDbl = { wx: usePrev ? prevClick.wx : lx, wy: usePrev ? prevClick.wy : ly };
+                  if (usePrev && prevClick.matchedName) {
+                    targetMatched = prevClick.matchedName;
+                    focusDongName = prevClick.name;
+                  }
+                }
               }
+            } else if (state) {
+              // R30-02: 키보드 Enter/Space 활성화는 마우스 더블클릭 타이머를 오염시키지 않음
+              state._lastDongPolyClick = null;
             }
             const livePolys = state && typeof state.getActiveDrawerDongs === "function" && initialKb ? state.getActiveDrawerDongs(initialKb) : seoulDongPolys;
-            selectDongInDrawer(detail, livePolys, matchedName, null, false, { type: "dongPoly", name: dp.name }, initialKb);
+            selectDongInDrawer(detail, livePolys, targetMatched, null, false, { type: "dongPoly", name: focusDongName }, initialKb);
           };
           p.addEventListener("click", onPick);
           p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(ev); } });
@@ -6318,8 +6465,32 @@
           if (state && state.peekDongKb === detail.kb_code && state.peekDongName === peekKey) {
             setPeekState(p, peekKey, hoverMsg);
           }
-          const onTogglePeek = () => {
+          const onTogglePeek = (ev) => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
+            // R30-02: 고배율(5×) 매칭 동 1회차 클릭 직후 자동 패닝으로 미매칭 인접 동이 동일 커서 좌표 아래로 이동한 경우에도 더블클릭 리셋 성립!
+            if (ev && ev.type === "click") {
+              const nowTs = Date.now();
+              const cxEv = Number(ev.clientX);
+              const cyEv = Number(ev.clientY);
+              const prevClick = state && state._lastDongPolyClick;
+              if (
+                prevClick &&
+                prevClick.kb === initialKb &&
+                prevClick.matchedName &&
+                (nowTs - prevClick.at) <= 420 &&
+                Number.isFinite(cxEv) && Number.isFinite(cyEv) &&
+                Number.isFinite(prevClick.clientX) && Number.isFinite(prevClick.clientY) &&
+                Math.hypot(cxEv - prevClick.clientX, cyEv - prevClick.clientY) <= 10
+              ) {
+                clearPeekState();
+                state._lastDongPolyClick = null;
+                state._autoZoomDongDbl = { wx: prevClick.wx, wy: prevClick.wy };
+                const livePolys = state && typeof state.getActiveDrawerDongs === "function" && initialKb ? state.getActiveDrawerDongs(initialKb) : seoulDongPolys;
+                selectDongInDrawer(detail, livePolys, prevClick.matchedName, null, false, { type: "dongPoly", name: prevClick.name }, initialKb);
+                return;
+              }
+              if (state) state._lastDongPolyClick = null;
+            }
             const willPeek = !(peekPolyEl === p);
             if (willPeek) setPeekState(p, peekKey, hoverMsg);
             else clearPeekState();
@@ -6327,7 +6498,7 @@
           };
           p.addEventListener("click", onTogglePeek);
           p.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onTogglePeek(); }
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onTogglePeek(ev); }
             else if (ev.key === "Escape" && peekPolyEl === p) {
               ev.preventDefault();
               if (typeof ev.stopPropagation === "function") ev.stopPropagation();
@@ -7504,6 +7675,17 @@
         }
         return { x: ssx, y: ssy, r: focusR };
       });
+      // 1-e) P2-02 + R30-01: 랜드마크 심볼(서울숲·은행식물원·수지생태공원 등) 점유 영역 및 지시선 장애물 반경 사전 등록 → 라벨·지시선 겹침 0건!
+      const lmPinScale = mmK <= 1.01 ? 1.0 : Math.min(1.65, Math.pow(mmK, 0.31));
+      const lmScrDots = [];
+      mmLandmarkItems.forEach((lm) => {
+        const [lsx, lsy] = toScr(lm.x, lm.y);
+        if (lsx < mmVis.minX - 12 || lsx > mmVis.maxX + 12 || lsy < mmVis.minY - 12 || lsy > mmVis.maxY + 12) return;
+        const lmPadR = 4.8 * lmPinScale + 1.2 * invPx;
+        placed.push({ x: lsx - lmPadR, y: lsy - lmPadR, w: lmPadR * 2, h: lmPadR * 2 });
+        lmScrDots.push({ x: lsx, y: lsy, r: lmPadR });
+      });
+
       const calloutLineHalfW = (Number((1 / mmK).toFixed(2)) / 2) * rMmK;
       const leaderClearsStations = (pinWorldX, pinWorldY, worldLx, worldLy) => {
         const ax = Number(pinWorldX.toFixed(2)) * rMmK + rMmTx;
@@ -7516,17 +7698,14 @@
             return false;
           }
         }
+        for (let li = 0; li < lmScrDots.length; li++) {
+          const lm = lmScrDots[li];
+          if (segPtDist(ax, ay, bx, by, lm.x, lm.y) <= lm.r + calloutLineHalfW + 0.45) {
+            return false;
+          }
+        }
         return true;
       };
-
-      // 1-e) P2-02: 랜드마크 심볼(서울숲·은행식물원 등) 점유 영역도 placed에 사전 등록 → 단지명·동이름 라벨과 겹침 0건!
-      const lmPinScale = mmK <= 1.01 ? 1.0 : Math.min(1.65, Math.pow(mmK, 0.31));
-      mmLandmarkItems.forEach((lm) => {
-        const [lsx, lsy] = toScr(lm.x, lm.y);
-        if (lsx < mmVis.minX - 12 || lsx > mmVis.maxX + 12 || lsy < mmVis.minY - 12 || lsy > mmVis.maxY + 12) return;
-        const lmPadR = 4.8 * lmPinScale + 1.2 * invPx;
-        placed.push({ x: lsx - lmPadR, y: lsy - lmPadR, w: lmPadR * 2, h: lmPadR * 2 });
-      });
 
       // 2) P1-05 + R6-P2-01 + 줌 연동 글자 확대: 평소(1.0×)엔 작고 깔끔하게, 확대(2×~5×)할수록 글씨가 자연스럽게 커지도록 배치!
       gCallouts.innerHTML = "";
@@ -8284,6 +8463,25 @@
         const [cx, cy] = mmClientToSvg(ev.clientX, ev.clientY);
         zoomAt(mmK >= 4.5 ? 1 / mmK : 1.6, cx, cy);
       };
+      const onMmBgClick = (ev) => {
+        if (svg.getAttribute("data-mm-dragging") === "1") return;
+        if (ev.target && ev.target.closest && ev.target.closest("[data-admin-dong], [data-pin-complex], .re-mm-station-dot, .re-mm-lm-pin")) return;
+        const prevClick = state && state._lastDongPolyClick;
+        const nowTs = Date.now();
+        const cxEv = Number(ev.clientX), cyEv = Number(ev.clientY);
+        if (
+          prevClick && prevClick.kb === initialKb && prevClick.matchedName &&
+          (nowTs - prevClick.at) <= 420 &&
+          Number.isFinite(cxEv) && Number.isFinite(cyEv) &&
+          Number.isFinite(prevClick.clientX) && Number.isFinite(prevClick.clientY) &&
+          Math.hypot(cxEv - prevClick.clientX, cyEv - prevClick.clientY) <= 10
+        ) {
+          state._lastDongPolyClick = null;
+          state._autoZoomDongDbl = { wx: prevClick.wx, wy: prevClick.wy };
+          const livePolys = state && typeof state.getActiveDrawerDongs === "function" && initialKb ? state.getActiveDrawerDongs(initialKb) : seoulDongPolys;
+          selectDongInDrawer(detail, livePolys, prevClick.matchedName, null, false, { type: "dongPoly", name: prevClick.name }, initialKb);
+        }
+      };
       const onMmWheel = (ev) => {
         const zoomIn = ev.deltaY < 0;
         if (!zoomIn && mmK <= 1.01 && !ev.ctrlKey && !ev.metaKey) return;
@@ -8314,6 +8512,7 @@
       onMmManaged(window, "pointercancel", onUp);
       onMmManaged(window, "krx:fontchange", onFontOrResize);
       onMmManaged(window, "resize", onFontOrResize);
+      onMmManaged(svg, "click", onMmBgClick);
       onMmManaged(svg, "dblclick", onMmDblClick);
       onMmManaged(svg, "wheel", onMmWheel, { passive: false });
     }
@@ -10941,10 +11140,10 @@
     onManaged(window, "krx:themechange", onWinThemeChange);
     onManaged(window, "krx:fontchange", onWinFontChange);
     onManaged(window, "resize", onWinResize);
-    if (!state.watchlistSyncWired) {
-      onManaged(window, "re:watchlistchange", syncOpenDrawerStarUi);
-      onManaged(window, "storage", handleReStorageSync);
-    }
+    // R30-04: 지도 마운트 성공 시 전역 동기화 리스너 소유권을 onManaged로 이관 → mapCleanup 시 0건 정리 보장!
+    teardownWatchlistSyncListeners();
+    onManaged(window, "re:watchlistchange", syncOpenDrawerStarUi);
+    onManaged(window, "storage", handleReStorageSync);
     const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
     if (mqDark && typeof mqDark.addEventListener === "function") {
       onManaged(mqDark, "change", onMqDarkChange);
@@ -11466,6 +11665,8 @@
 
   function showMapLoadErrorUi(focusRetryBtn) {
     setGeoControlsDisabled(true);
+    // R30-04: 지도 경계 로드 실패·롤백 상태에서도 열린 드로어 별표·최근 본 지역 타 탭 동기화 상시 유지!
+    ensureWatchlistSyncListeners();
     const stage = document.getElementById("re-map-stage");
     if (stage && !document.getElementById("re-map-load-error")) {
       const box = document.createElement("div");
@@ -11650,12 +11851,8 @@
       });
       state.delegatedOpenWired = true;
     }
-    // P2-04: 비지도 페이지(스크리너 등)에서도 타 탭·스크리너 관심 지역 실시간 동기화 (지도 페이지는 wireControls의 onCtrl로 mapCleanup과 생명주기 일치)
-    if (!document.getElementById("re-map-svg") && !state.watchlistSyncWired && typeof window !== "undefined" && typeof window.addEventListener === "function") {
-      window.addEventListener("re:watchlistchange", syncOpenDrawerStarUi);
-      window.addEventListener("storage", handleReStorageSync);
-      state.watchlistSyncWired = true;
-    }
+    // R30-04: 지도·스크리너 모든 페이지(초기 지오 로드 전·실패 포함)에서 관심 지역·최근 본 지역 동기화 즉시 활성화 (지도 마운트 성공 시 renderMap이 onManaged로 이관)
+    ensureWatchlistSyncListeners();
     renderRecentRegionsBar();
 
     const pIdx = loadRegionsIndex(false);

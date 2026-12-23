@@ -195,22 +195,24 @@ def _flood_bubble_interior(
     return safe_wipe, (bx_min, by_min, bx_max, by_max)
 
 
-def draw_rotated_multiline(
-    base_img: Image.Image,
+def _render_rotated_multiline_layer(
     text: str,
     font: ImageFont.FreeTypeFont,
     fill: tuple[int, int, int, int],
-    center_xy: tuple[float, float],
+    *,
     angle_deg: float = 0.0,
     spacing: int = 5,
     stroke_width: int = 0,
     stroke_fill: tuple[int, int, int, int] | None = None,
-) -> None:
-    canvas_w, canvas_h = 560, 260
+) -> Image.Image:
+    probe = ImageDraw.Draw(Image.new("RGBA", (10, 10), (0, 0, 0, 0)))
+    bbox = probe.multiline_textbbox((0, 0), text, font=font, align="center", spacing=spacing, stroke_width=stroke_width)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    diag = math.hypot(tw, th)
+    canvas_w = max(560, (int(math.ceil(diag + 80)) + 1) & ~1)
+    canvas_h = max(260, (int(math.ceil(diag + 80)) + 1) & ~1)
     tmp = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
     d = ImageDraw.Draw(tmp)
-    bbox = d.multiline_textbbox((0, 0), text, font=font, align="center", spacing=spacing, stroke_width=stroke_width)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     tx = (canvas_w - tw) / 2.0 - bbox[0]
     ty = (canvas_h - th) / 2.0 - bbox[1]
     d.multiline_text(
@@ -225,8 +227,36 @@ def draw_rotated_multiline(
     )
     if abs(angle_deg) > 0.05:
         tmp = tmp.rotate(angle_deg, resample=Image.BICUBIC, expand=False)
+    return tmp
+
+
+def _multiline_dest_xy(center_xy: tuple[float, float], canvas_size: tuple[int, int]) -> tuple[int, int]:
     cx, cy = center_xy
-    base_img.alpha_composite(tmp, (int(round(cx - canvas_w / 2.0)), int(round(cy - canvas_h / 2.0))))
+    cw, ch = canvas_size
+    return int(round(cx - cw / 2.0)), int(round(cy - ch / 2.0))
+
+
+def draw_rotated_multiline(
+    base_img: Image.Image,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    fill: tuple[int, int, int, int],
+    center_xy: tuple[float, float],
+    angle_deg: float = 0.0,
+    spacing: int = 5,
+    stroke_width: int = 0,
+    stroke_fill: tuple[int, int, int, int] | None = None,
+) -> None:
+    tmp = _render_rotated_multiline_layer(
+        text,
+        font,
+        fill,
+        angle_deg=angle_deg,
+        spacing=spacing,
+        stroke_width=stroke_width,
+        stroke_fill=stroke_fill,
+    )
+    base_img.alpha_composite(tmp, _multiline_dest_xy(center_xy, tmp.size))
 
 
 def _fit_font_size(
@@ -338,17 +368,27 @@ def _fit_font_size_in_mask(
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
         if tw > max_w or th > max_h:
             continue
+        # R30-07: 최종 draw_rotated_multiline과 100% 비트 일치하는 동일 레이어·동일 정수 스냅 좌표로 침식 마스크 누출 검증!
+        layer = _render_rotated_multiline_layer(
+            text, f, (0, 0, 0, 255), angle_deg=angle_deg, spacing=spacing,
+        )
+        alpha_full = layer.split()[3]
+        ab = alpha_full.getbbox()
+        if ab is None:
+            return f, sz, (base_cx, base_cy), True
+        ax0, ay0, ax1, ay1 = ab
+        alpha_crop = alpha_full.crop(ab)
         for ndx, ndy in offsets:
             tcx = base_cx + ndx
             tcy = base_cy + ndy
-            txt_l = Image.new("L", (mw, mh), 0)
-            td = ImageDraw.Draw(txt_l)
-            tx = (tcx - ox) - tw / 2.0 - bbox[0]
-            ty = (tcy - oy) - th / 2.0 - bbox[1]
-            td.multiline_text((tx, ty), text, font=f, fill=255, align="center", spacing=spacing)
-            if abs(angle_deg) > 0.05:
-                txt_l = txt_l.rotate(angle_deg, resample=Image.BICUBIC, center=(tcx - ox, tcy - oy), expand=False)
-            _, max_out = ImageChops.multiply(txt_l, eroded_inv).getextrema()
+            dest_x, dest_y = _multiline_dest_xy((tcx, tcy), layer.size)
+            px0 = dest_x + ax0 - ox
+            py0 = dest_y + ay0 - oy
+            px1 = dest_x + ax1 - ox
+            py1 = dest_y + ay1 - oy
+            if px0 < 0 or py0 < 0 or px1 > mw or py1 > mh:
+                continue
+            _, max_out = ImageChops.multiply(alpha_crop, eroded_inv.crop((px0, py0, px1, py1))).getextrema()
             if max_out <= 24:
                 return f, sz, (tcx, tcy), True
 

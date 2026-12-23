@@ -3997,6 +3997,13 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             fetch: async (u2) => u2.includes("capital_re.json") ? { ok: true, status: 200, json: async () => g } : undefined,
           });
           await new Promise(res => setTimeout(res, waitMs));
+          const pollLimit = Math.max(waitMs, 350);
+          while ((Date.now() - t0) < pollLimit) {
+            const curP = em.svg.querySelectorAll("path.re-region-path").length;
+            const settled = expectAccept ? (curP === 67) : Boolean(em.doc.getElementById("re-map-retry-btn"));
+            if (em.win.__R14_VALID_CALLS >= 1 && settled) break;
+            await new Promise(res => setTimeout(res, 10));
+          }
           const elapsed = Date.now() - t0;
           const pCnt = em.svg.querySelectorAll("path.re-region-path").length;
           const vCalls = em.win.__R14_VALID_CALLS;
@@ -9994,12 +10001,41 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
         in_p = Path(td) / "raw.png"
         out_p = Path(td) / "out.png"
         ov.save(in_p)
-        bad_spec = {"bubbles": [{"seed": [130, 85], "text": "초장문 테스트 텍스트가 매우 작은 말풍선 안에 절대로 들어가지 못해야 합니다", "size": 26, "min_size": 22, "margin_px": 7}]}
+        bad_spec = {"bubbles": [{"seed": [130, 85], "text": "초장문 테스트 텍스트가 매우 작은 말풍선 안에 절대로 들어가지 못해야 합니다", "font_size": 26, "min_size": 22, "margin_px": 7}]}
         with pytest.raises(ValueError, match="exceeds eroded bubble mask"):
             lc.letter_comic(in_p, bad_spec, out_p)
-        ok_spec = {"bubbles": [{"seed": [130, 85], "text": "초장문 테스트 텍스트가 매우 작은 말풍선 안에 절대로 들어가지 못해야 합니다", "size": 26, "min_size": 22, "margin_px": 7, "allow_overflow": True}]}
+        ok_spec = {"bubbles": [{"seed": [130, 85], "text": "초장문 테스트 텍스트가 매우 작은 말풍선 안에 절대로 들어가지 못해야 합니다", "font_size": 26, "min_size": 22, "margin_px": 7, "allow_overflow": True}]}
         rep_ov = lc.letter_comic(in_p, ok_spec, out_p)
         assert rep_ov["bubbles"][0]["mask_fit_ok"] is False
+
+    # R30-07: 실제 2026-12-17 버블 #6(기울기·정수 스냅 경계 케이스)에서도 프로브와 최종 draw_rotated_multiline 래스터가 100% 비트 일치(침식 외부 누출 <= 24)!
+    dec17_spec_p = ROOT / "data" / "comics" / "2026-12-17" / "letter_spec.json"
+    dec17_raw_p = ROOT / "data" / "comics" / "2026-12-17" / "raw_sheet.jpg"
+    if dec17_spec_p.exists() and dec17_raw_p.exists():
+        d17_spec = json.loads(dec17_spec_p.read_text(encoding="utf-8"))
+        d17_img = Image.open(dec17_raw_p).convert("RGB")
+        b6 = d17_spec["bubbles"][5]
+        m6, bb6 = lc._flood_bubble_interior(d17_img, tuple(b6["seed"]))
+        f6, sz6, (cx6, cy6), ok6 = lc._fit_font_size_in_mask(
+            b6["text"], lc.resolve_font(b6.get("font", "comic")), m6,
+            ((bb6[0] + bb6[2]) / 2.0, (bb6[1] + bb6[3]) / 2.0),
+            (bb6[2] - bb6[0]) * float(b6.get("width_ratio", 0.88)),
+            (bb6[3] - bb6[1]) * float(b6.get("height_ratio", 0.82)),
+            int(b6.get("font_size", 21)), min_size=int(b6.get("min_size", 10)),
+            spacing=int(b6.get("spacing", 5)), angle_deg=float(b6.get("angle", 0.0)),
+            margin_px=int(b6.get("margin_px", 7)), dx=float(b6.get("dx", 0)), dy=float(b6.get("dy", 0)),
+            lock_center=("center" in b6),
+        )
+        assert ok6 is True
+        r6 = Image.new("RGBA", d17_img.size, (0, 0, 0, 0))
+        lc.draw_rotated_multiline(r6, b6["text"], f6, (0, 0, 0, 255), (cx6, cy6), angle_deg=float(b6.get("angle", 0.0)), spacing=int(b6.get("spacing", 5)))
+        rm6 = Image.new("L", d17_img.size, 0)
+        rm6px = rm6.load()
+        for mx, my in m6:
+            rm6px[mx, my] = 255
+        er6 = rm6.filter(ImageFilter.MinFilter(size=int(b6.get("margin_px", 7)) * 2 + 1))
+        _, leak6 = ImageChops.multiply(r6.split()[3], ImageChops.invert(er6)).getextrema()
+        assert leak6 <= 24, f"R30-07 regression: Dec 17 bubble #6 final render leaked alpha={leak6} outside eroded mask"
 
     # 4) P2-06 + P2-07: 스크리너 8개 열 × 2방향(16개 정렬 옵션, signal_asc·dd2y_desc 포함) + 카드 오류 재시도 + 모바일 관심 버튼
     re_scr_html = (ROOT / "webapp" / "templates" / "re_screener.html").read_text(encoding="utf-8")
@@ -10039,12 +10075,15 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
           Object.assign(allDetails, obj);
         }
 
-        // P1-01: 212/212 단지 DSR·LTV·시가별 상한·원 단위 일치
+        // P1-01 + R30 exact annuity ceiling: 212/212 단지 DSR·LTV·시가별 상한·원 단위 일치 + 실제 렌더링 HTML 부족현금 검증!
         const ctx = { window: {}, document: { readyState: "loading", addEventListener() {}, querySelectorAll() { return []; }, getElementById() { return null; } }, localStorage: { getItem() { return null; }, setItem() {} }, console, Math, Number, String, Array, Object, JSON, Set, Map, Date, isFinite, isNaN, parseFloat, parseInt };
         ctx.window.addEventListener = () => {};
         ctx.window.dispatchEvent = () => {};
         vm.runInNewContext(deskSrc, ctx);
         const bundle = ctx.window.computeRegionBudgetBundle({ cashEok: 4.0, incomeMan: 10000, baseRate: 4.4, years: 30, loanType: "periodic", ltvMode: "first", otherAnnualMan: 0, closingPct: 3.0 });
+        // Independent exact mathematical annuity ceiling (stressRate = 4.4 + 3.0*0.4 = 5.6%, DSR 40% of 10,000만 = 4,000만/년)
+        const rStressM = (5.6 / 100) / 12, nM = 360;
+        const exactAnnuityDsrWon = (40000000 / 12) * ((Math.pow(1 + rStressM, nM) - 1) / (rStressM * Math.pow(1 + rStressM, nM)));
         let totalCx = 0, dsrViolations = 0, falseCashOnly = 0;
         let namseoulEst = null, anseongEst = null;
         for (const det of Object.values(allDetails)) {
@@ -10052,13 +10091,23 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
             for (const cx of d.complexes || []) {
               totalCx++;
               const est = ctx.window.estimateReComplexMortgage(cx.sale_eok, det.reg_status, bundle);
-              if (est.estLoanWon > est.dsrCapWon) dsrViolations++;
+              if (est.estLoanWon > exactAnnuityDsrWon) dsrViolations++;
               if (est.cashOnly && est.loanNeededWon > 0) falseCashOnly++;
               if (cx.name.includes("남서울 힐스테이트")) namseoulEst = est;
               if (cx.name.includes("우방아이유쉘") && det.name.includes("안성")) anseongEst = est;
             }
           }
         }
+        // Extract actual estimateComplexLoanHtml from re_map.js and verify rendered HTML disclosures
+        const fShIdx = mapSrc.indexOf("function formatShortfallWon(");
+        const fEstEnd = mapSrc.indexOf("\n  /* 동별 확장 지도 전용", fShIdx);
+        const estimateComplexLoanHtml = new Function("window", mapSrc.slice(fShIdx, fEstEnd) + "\nreturn estimateComplexLoanHtml;")({
+          __RE_BUDGET_BUNDLE: bundle,
+          estimateReComplexMortgage: ctx.window.estimateReComplexMortgage,
+          computeReMonthlyPayment: ctx.window.computeReMonthlyPayment,
+        });
+        const namseoulHtml = estimateComplexLoanHtml(9.64, "regulated");
+        const anseongHtml = estimateComplexLoanHtml(3.90, "non_regulated");
 
         // P2-02 + P2-03: 성남시 중원구(4113300000) 은행식물원 비겹침 + 랜드마크 라벨 표시 + 매칭 동 더블클릭 줌(1.6x)!
         const detJw = allDetails["4113300000"];
@@ -10114,23 +10163,84 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
           const bx = { x: tr.tx - tw / 2, y: tr.ty - fs * 0.96, w: tw, h: fs * 1.24 };
           for (const lb of lmBoxes) if (rectsOverlap(bx, lb)) jwLmHits++;
         }
-        // P2-03: Click matched dong twice within 420ms across SVG rebuild -> mmK zooms to >= 1.6!
-        const findMatchedPoly = (root) => {
-          let hit = null;
+        // P2-03 + R30-02: (a) 키보드 Enter 활성화는 더블클릭 타이머 미오염, (b) 1× 매칭 동 더블클릭 1.6× 확대, (c) 5× 고배율에서 자동 패닝으로 커서 아래 다른 동(매칭/미매칭)이 와도 동일 화면 좌표 2회차 클릭 시 1× 리셋!
+        const findPolys = (root) => {
+          const matched = [], unmatched = [];
           const walk = (n) => {
-            if (!n || hit) return;
-            if (n.tagName === "path" && (n.attrs.class || "").includes("re-dong-poly") && (n.attrs.class || "").includes("has-data")) { hit = n; return; }
+            if (!n) return;
+            if (n.tagName === "path" && (n.attrs.class || "").includes("re-dong-poly")) {
+              if ((n.attrs.class || "").includes("has-data")) matched.push(n);
+              else unmatched.push(n);
+            }
             (n.children || []).forEach(walk);
           };
           walk(root);
-          return hit;
+          return { matched, unmatched };
         };
-        const p1 = findMatchedPoly(box);
+        const p0s = findPolys(box);
         const kBeforeDbl = mmState.mmView ? mmState.mmView.k : 1;
-        if (p1) p1.dispatch("click");
-        const p2 = findMatchedPoly(box);
-        if (p2) p2.dispatch("click");
+        // Keydown Enter must NOT seed click timer -> subsequent single mouse click stays 1x!
+        if (p0s.matched[0]) p0s.matched[0].dispatch("keydown", { key: "Enter" });
+        const pAfterKb = findPolys(box);
+        if (pAfterKb.matched[0]) pAfterKb.matched[0].dispatch("click", { clientX: 80, clientY: 90 });
+        const kAfterKbThenClick = mmState.mmView ? mmState.mmView.k : 1;
+        // Second click on same matched dong -> zooms to 1.6x!
+        const p2s = findPolys(box);
+        if (p2s.matched[0]) p2s.matched[0].dispatch("click", { clientX: 80, clientY: 90 });
         const kAfterDbl = mmState.mmView ? mmState.mmView.k : 1;
+        // R30-02: At 5x zoom in 중원구, 1st click on matched dong at (40,110) then 2nd click at SAME (40,110) landing on a DIFFERENT dong resets to 1x!
+        mmState.mmView = { kb: "4113300000", k: 5.0, tx: -1320, ty: -430, h: 365 };
+        box = new FakeEl("div");
+        renderDongMinimap(box, detJw, ggDongs["4113300000"], null);
+        const p5xA = findPolys(box);
+        if (p5xA.matched[0]) p5xA.matched[0].dispatch("click", { clientX: 40, clientY: 110 });
+        const p5xB = findPolys(box);
+        const diffTarget = p5xB.matched.find(el => el.attrs["data-admin-dong"] !== p5xA.matched[0].attrs["data-admin-dong"]) || p5xB.unmatched[0];
+        if (diffTarget) diffTarget.dispatch("click", { clientX: 40, clientY: 110 });
+        const kAfter5xShiftDbl = mmState.mmView ? mmState.mmView.k : 5.0;
+
+        // R30-01: 모바일 330×256, 1× 용인시 수지구(4146500000)에서 모든 지시선(<line>)이 수지생태공원 등 랜드마크 중심과 비접촉(> 4.8 SVG units)!
+        const detSuji = allDetails["4146500000"];
+        const sujiBox = new FakeEl("div");
+        const mobMmDoc = {
+          createElementNS: (ns, t) => {
+            const el = new FakeEl(t);
+            el.getBoundingClientRect = () => (t === "svg" ? { left: 0, top: 0, width: 330, height: 256 } : { left: 0, top: 0, width: 330, height: 300 });
+            return el;
+          },
+          createElement: (t) => new FakeEl(t),
+          documentElement: { getAttribute: () => null },
+        };
+        const sujiState = { geo: geoMain, selectedComplexName: null, mmView: null };
+        const renderSuji = new Function(
+          "document", "window", "state", "svgEl", "polyToD", "lineToD", "rectsOverlap", "COS_LAT", "selectDongInDrawer",
+          mLms + "\n" + mapSrc.slice(iS, iE) + "\nreturn renderDongMinimap;"
+        )(mobMmDoc, { innerWidth: 375 }, sujiState, (t, a, txt) => {
+          const e = mobMmDoc.createElementNS("", t);
+          if (a) Object.entries(a).forEach(([k, v]) => { if (v != null) e.setAttribute(k, v); });
+          if (txt != null) e.textContent = String(txt);
+          return e;
+        }, polyToD, lineToD, rectsOverlap, COS_LAT, () => {});
+        renderSuji(sujiBox, detSuji, ggDongs["4146500000"], null);
+        const sInner = sujiBox.children[0].children[1];
+        const sLmG = sInner.children.find(c => (c.attrs.class || "").includes("re-mm-landmarks"));
+        const sCallG = sInner.children[sInner.children.length - 1];
+        const segDist = (ax, ay, bx, by, px, py) => {
+          const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+          const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+          return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+        };
+        const sujiLms = (sLmG ? sLmG.children[0].children : []).map(g => {
+          const t = parseTS(g.attrs.transform);
+          return { name: g.attrs["data-mm-landmark"], x: t.tx, y: t.ty };
+        });
+        let sujiLeaderHits = 0;
+        for (const ln of sCallG.children.filter(c => c.tagName === "line")) {
+          const x1 = parseFloat(ln.attrs.x1), y1 = parseFloat(ln.attrs.y1), x2 = parseFloat(ln.attrs.x2), y2 = parseFloat(ln.attrs.y2);
+          for (const lm of sujiLms) {
+            if (segDist(x1, y1, x2, y2, lm.x, lm.y) <= 4.5) sujiLeaderHits++;
+          }
+        }
 
         // P2-04 + P2-06 + P2-07: Screener 16 sorts, card retry, mobile star in .re-scr-name, cross-tab watchlist read-modify-write!
         (async () => {
@@ -10162,7 +10272,10 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
                 const out = [];
                 const walk = (n) => {
                   for (const c of n.children || []) {
-                    if (sel === "[data-sort-col]" && c.attrs["data-sort-col"]) out.push(c);
+                    const mAttr = sel.match(/^\[([^=\]]+)="([^"]+)"\]$/);
+                    if (mAttr && c.attrs[mAttr[1]] === mAttr[2]) out.push(c);
+                    else if (sel === "[data-re-star]" && c.attrs["data-re-star"]) out.push(c);
+                    else if (sel === "[data-sort-col]" && c.attrs["data-sort-col"]) out.push(c);
                     else if (sel === "[data-re-view]" && c.attrs["data-re-view"]) out.push(c);
                     else if (sel === ".re-scr-open-btn" && c._c.has("re-scr-open-btn")) out.push(c);
                     walk(c);
@@ -10174,6 +10287,7 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
               closest(){ return null; },
             };
             Object.defineProperty(e, "innerHTML", {
+              configurable: true,
               get(){ return e._ih || ""; },
               set(v){
                 e._ih = String(v); e.children = [];
@@ -10255,11 +10369,28 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
             const secondRow1 = (tbody.innerHTML.match(/data-open-re-region="(\d{10})"/) || [])[1];
             sortRes[c] = { firstSort, secondSort, changed: firstSort !== secondSort && firstRow1 !== secondRow1 };
           }
-          // P2-04: External tab adds 1120000000 to localStorage; this tab clicks star on 1111000000 -> all 3 preserved!
+          // R30-03 + R30-06: (a) True concurrent multi-tab interleaving (Tab B writes item:1120000000="1" + stale legacy array) -> Tab A clicks 1111000000 -> ALL 3 preserved! (b) In-place star update keeps focused button connected without innerHTML rebuild!
+          ls.setItem("re_watchlist_item_v1:1120000000", "1");
           ls.setItem("re_watchlist_v1", JSON.stringify(["1168000000", "1120000000"]));
-          const fakeStarTarget = { closest: (s) => (s === "[data-re-star]" ? { getAttribute: () => "1111000000" } : null) };
-          tbody.dispatch("click", { target: fakeStarTarget });
+          const starBtn1111 = tbody.children.find(c => c.attrs["data-re-star"] === "1111000000");
+          if (starBtn1111) starBtn1111.focus();
+          const ihBeforeStar = tbody._ih;
+          tbody.dispatch("click", { target: { closest: (s) => (s === "[data-re-star]" ? starBtn1111 : null) } });
+          const starInPlaceKeptFocus = Boolean(starBtn1111 && sDoc.activeElement === starBtn1111 && tbody._ih === ihBeforeStar && starBtn1111.getAttribute("aria-pressed") === "true");
           const savedAfterCrossTab = JSON.parse(ls.getItem("re_watchlist_v1") || "[]").sort();
+          // R30-03 concurrent remove + add interleaving: Tab B removes 1168000000 ("0") while legacy array still lists it!
+          ls.setItem("re_watchlist_item_v1:1168000000", "0");
+          ls.setItem("re_watchlist_v1", JSON.stringify(["1168000000", "1120000000"]));
+          const starBtn1150 = tbody.children.find(c => c.attrs["data-re-star"] === "1150000000");
+          tbody.dispatch("click", { target: { closest: (s) => (s === "[data-re-star]" ? starBtn1150 : null) } });
+          const savedAfterConcRmAdd = JSON.parse(ls.getItem("re_watchlist_v1") || "[]").sort();
+          // R30-05: Blocked localStorage (setItem throws) preserves in-memory star toggle in screener!
+          const origSetItem = ls.setItem;
+          ls.setItem = () => { throw new Error("SecurityError: storage blocked"); };
+          const starBtn1165 = tbody.children.find(c => c.attrs["data-re-star"] === "1165000000");
+          tbody.dispatch("click", { target: { closest: (s) => (s === "[data-re-star]" ? starBtn1165 : null) } });
+          const blockedStarKept = Boolean(starBtn1165 && starBtn1165.getAttribute("aria-pressed") === "true");
+          ls.setItem = origSetItem;
           // P2-01 + P2-04(drawer) + P2-05(recent+screener focus restore): Minimal map/drawer VM test!
           const mStore = new Map([["re_watchlist_v1", JSON.stringify(["1168000000"])], ["re_recent_v1", JSON.stringify([{ kb: "1168000000", name: "강남구", sido: "서울" }])]]);
           const mLs = { getItem: (k) => mStore.has(k) ? mStore.get(k) : null, setItem: (k, v) => mStore.set(k, String(v)), removeItem: (k) => mStore.delete(k) };
@@ -10299,6 +10430,11 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
                 w(e); return out;
               },
               querySelector(sel){ return e.querySelectorAll(sel)[0] || null; },
+              contains(node){
+                let cur = node;
+                while (cur) { if (cur === e) return true; cur = cur.parentNode || null; }
+                return false;
+              },
               closest(sel){
                 let cur = e;
                 while (cur) {
@@ -10311,6 +10447,7 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
               },
             };
             Object.defineProperty(e, "innerHTML", {
+              configurable: true,
               get(){ return e._ih || ""; },
               set(v){
                 e._ih = String(v);
@@ -10403,17 +10540,98 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
           mWin.closeReRegionDrawer();
           const scrFallbackToQ = mDoc.activeElement === scrQ;
 
+          // R30-04 + R30-06: Home page with #re-map-svg where capital_re.json FAILS (503) STILL syncs #re-drawer-star on storage AND preserves focus inside #re-recent-bar on storage update!
+          const mapSvgFail = mkM("svg", "re-map-svg");
+          const mapStageFail = mkM("div", "re-map-stage");
+          const mapSearchFail = mkM("input", "re-map-search");
+          const fStore = new Map([["re_watchlist_v1", "[]"], ["re_recent_v1", JSON.stringify([{ kb: kbB, name: "테스트구", sido: "서울" }])]]);
+          const fLs = {
+            get length(){ return fStore.size; },
+            key: (i) => Array.from(fStore.keys())[i] ?? null,
+            getItem: (k) => fStore.has(k) ? fStore.get(k) : null,
+            setItem: (k, v) => fStore.set(k, String(v)),
+            removeItem: (k) => fStore.delete(k),
+          };
+          const fById = { "re-map-svg": mapSvgFail, "re-map-stage": mapStageFail, "re-map-search": mapSearchFail };
+          const mkF = (tag, id = "") => { const el = mkM(tag); if (id) { el.id = id; fById[id] = el; } el.focus = () => { fDoc.activeElement = el; }; return el; };
+          const fDrawer = mkF("aside", "re-drawer"); fDrawer.hidden = true;
+          const fVeil = mkF("div", "re-drawer-veil"); fVeil.hidden = true;
+          mkF("div", "re-drawer-head");
+          mkF("div", "re-drawer-body");
+          const fRecentBar = mkF("div", "re-recent-bar");
+          const fWinL = new Map();
+          const fDoc = {
+            readyState: "complete", body: mkF("body"), documentElement: mkF("html"), activeElement: null,
+            getElementById: (id) => fById[id] || null,
+            createElement: (t) => mkF(t),
+            createElementNS: (ns, t) => mkF(t),
+            querySelectorAll: () => [],
+            addEventListener(){},
+          };
+          fDoc.body.setAttribute("data-static-build", "1");
+          // Override innerHTML button creation inside fById scope for fDrawer/fRecentBar
+          [fById["re-drawer-head"], fRecentBar].forEach((host) => {
+            Object.defineProperty(host, "innerHTML", {
+              get(){ return host._ih || ""; },
+              set(v){
+                host._ih = String(v);
+                (host.children || []).forEach(c => { c.isConnected = false; });
+                host.children = [];
+                for (const bm of host._ih.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)) {
+                  const b = mkF("button");
+                  for (const am of bm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) {
+                    b.setAttribute(am[1], am[2]);
+                    if (am[1] === "id") { b.id = am[2]; fById[am[2]] = b; }
+                  }
+                  b.textContent = bm[2];
+                  host.appendChild(b);
+                }
+              },
+            });
+          });
+          const fWin = {
+            innerWidth: 1366, location: { search: "" },
+            addEventListener: (t, fn) => { if (!fWinL.has(t)) fWinL.set(t, []); fWinL.get(t).push(fn); },
+            removeEventListener: (t, fn) => { if (fWinL.has(t)) fWinL.set(t, fWinL.get(t).filter(x => x !== fn)); },
+            dispatchEvent: (ev) => { (fWinL.get(ev.type) || []).forEach(fn => fn(ev)); },
+          };
+          vm.runInNewContext(mapSrc, {
+            window: fWin, document: fDoc, console, localStorage: fLs, URLSearchParams, CustomEvent: CE, AbortController,
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) return { ok: true, status: 200, json: async () => regionsIdx };
+              if (u.includes("capital_re.json")) return { ok: false, status: 503 };
+              if (u.includes(`/api/re/details/${sharedBkt}.json`)) return { ok: true, status: 200, json: async () => detailsByBkt[sharedBkt] };
+              return { ok: false, status: 404 };
+            },
+            setTimeout, clearTimeout, Array, Object, Number, String, Math, Boolean, Set, Map, Date,
+          });
+          await new Promise(r => setTimeout(r, 35));
+          // R30-06: Focus chip in #re-recent-bar, fire external storage event updating recent bar -> focus stays on matching rebuilt chip!
+          const chipBefore = fRecentBar.querySelector(`[data-re-recent-kb="${kbB}"]`);
+          if (chipBefore) chipBefore.focus();
+          fLs.setItem("re_recent_v1", JSON.stringify([{ kb: kbA, name: "다른구", sido: "서울" }, { kb: kbB, name: "테스트구", sido: "서울" }]));
+          (fWinL.get("storage") || []).forEach(fn => fn({ key: "re_recent_v1" }));
+          const recentStorageFocusKept = Boolean(fDoc.activeElement && fDoc.activeElement !== chipBefore && fDoc.activeElement.isConnected && fDoc.activeElement.getAttribute("data-re-recent-kb") === kbB);
+          // R30-04: Geo failed on home page, open drawer, external tab adds kbB via per-region key -> #re-drawer-star updates live!
+          await fWin.openReRegionDrawer(kbB, null, null, null);
+          fLs.setItem(`re_watchlist_item_v1:${kbB}`, "1");
+          (fWinL.get("storage") || []).forEach(fn => fn({ key: `re_watchlist_item_v1:${kbB}` }));
+          const failedGeoDrawerStarSynced = Boolean(fById["re-drawer-star"] && fById["re-drawer-star"].getAttribute("aria-pressed") === "true");
+
           console.log(JSON.stringify({
             totalCx, dsrViolations, falseCashOnly,
             namseoulGap: namseoulEst && namseoulEst.gapCashWon,
+            namseoulHtml, anseongHtml,
             anseongCashOnly: anseongEst && anseongEst.cashOnly,
             anseongNeeded: anseongEst && anseongEst.loanNeededWon,
-            jwLmCount: lmBoxes.length, jwLmLblCount, jwLmHits,
-            kBeforeDbl, kAfterDbl,
+            jwLmCount: lmBoxes.length, jwLmLblCount, jwLmHits, sujiLeaderHits,
+            kBeforeDbl, kAfterKbThenClick, kAfterDbl, kAfter5xShiftDbl,
             hasCardRetry, cardRetryRestored, starInNameCell,
-            sortRes, customWatchEvents, savedAfterCrossTab,
+            sortRes, customWatchEvents, savedAfterCrossTab, savedAfterConcRmAdd,
+            starInPlaceKeptFocus, blockedStarKept,
             hadCacheBefore, hadCacheAfter, drawerStarSynced,
             oldChipDetached, recentFocusRestored, scrFocusRestored, scrFallbackToQ,
+            recentStorageFocusKept, failedGeoDrawerStarSynced,
           }));
         })();
         """
@@ -10423,15 +10641,22 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
         assert r29_res["dsrViolations"] == 0
         assert r29_res["falseCashOnly"] == 0
         assert r29_res["namseoulGap"] is not None and r29_res["namseoulGap"] > 10_000_000
+        assert "DSR 반영" in r29_res["namseoulHtml"] and "추가 현금 약 1,228만 원 필요" in r29_res["namseoulHtml"]
+        assert "170만 원" in r29_res["anseongHtml"] and "무대출 매수 가능" not in r29_res["anseongHtml"]
         assert r29_res["anseongCashOnly"] is False and r29_res["anseongNeeded"] > 1_000_000
         assert r29_res["jwLmCount"] >= 2 and r29_res["jwLmLblCount"] >= 2 and r29_res["jwLmHits"] == 0
-        assert r29_res["kBeforeDbl"] <= 1.01 and r29_res["kAfterDbl"] >= 1.59
+        assert r29_res["sujiLeaderHits"] == 0
+        assert r29_res["kBeforeDbl"] <= 1.01 and r29_res["kAfterKbThenClick"] <= 1.01 and r29_res["kAfterDbl"] >= 1.59
+        assert r29_res["kAfter5xShiftDbl"] <= 1.01
         assert r29_res["hasCardRetry"] is True and r29_res["cardRetryRestored"] is True and r29_res["starInNameCell"] is True
         assert r29_res["sortRes"]["signal"]["secondSort"] == "signal_asc" and r29_res["sortRes"]["signal"]["changed"] is True
         assert r29_res["sortRes"]["dd2y"]["secondSort"] == "dd2y_desc" and r29_res["sortRes"]["dd2y"]["changed"] is True
         assert all(v["changed"] for v in r29_res["sortRes"].values())
         assert r29_res["customWatchEvents"] >= 1 and r29_res["savedAfterCrossTab"] == ["1111000000", "1120000000", "1168000000"]
+        assert r29_res["savedAfterConcRmAdd"] == ["1111000000", "1120000000", "1150000000"]
+        assert r29_res["starInPlaceKeptFocus"] is True and r29_res["blockedStarKept"] is True
         assert r29_res["hadCacheBefore"] is True and r29_res["hadCacheAfter"] is True
         assert r29_res["drawerStarSynced"] is True
         assert r29_res["oldChipDetached"] is True and r29_res["recentFocusRestored"] is True
         assert r29_res["scrFocusRestored"] is True and r29_res["scrFallbackToQ"] is True
+        assert r29_res["recentStorageFocusKept"] is True and r29_res["failedGeoDrawerStarSynced"] is True
