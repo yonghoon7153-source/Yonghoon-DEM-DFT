@@ -8,11 +8,12 @@
     FAKE_ORCA_PLAN   '잡이름=모드,잡이름=모드' (안 적은 잡은 ok · '*=모드' 는 전부)
     FAKE_ORCA_SLEEP  이완 한 바퀴마다 쉬는 초 (기본 0) · FAKE_ORCA_CYCLES 이완 바퀴 수 (기본 3)
     FAKE_ORCA_SHIFT  '식=eV,식=eV' — 반응 에너지를 그만큼 옮긴다 (식 = d1_gas · d1_smd · d1_cpcm · ss_gas · ss_smd · pr · ac)
+    FAKE_ORCA_E      '잡이름=Eh,잡이름=Eh' — 그 잡의 에너지를 그 수로 낸다 (다른 기계의 값과 맞대는 시험)
     FAKE_ORCA_LOG    부른 잡 이름을 이어 적을 파일
 
   모드  ok · syntax (모르는 낱말) · nohess (이완 뒤 진동수 절에서 죽음) · numhess (수치 헤시안 꼴 — 뒤에 어긋난 기하의 에너지 줄이 이어진다) ·
         smallimag (−11 cm-1) · imag (−45 cm-1) · ptransfer (양성자 하나가 옮겨 간다) · dropatom (원자 하나가 빠진다) · cn5 (물 하나가 멀어진다) ·
-        noend (정상 종료 줄 없음) · scf (SCF 미수렴) · noopt (이완 미수렴) · mpi (전송층 오류) · oldver (6.0.0) · nosolv (용매 절이 없다) ·
+        nothermo (진동수만 있고 열화학 절이 없다 — 진짜 I2 가 그랬다) · noend (정상 종료 줄 없음) · scf (SCF 미수렴) · noopt (이완 미수렴) · mpi (전송층 오류) · oldver (6.0.0) · nosolv (용매 절이 없다) ·
         killself (중간에 SIGKILL) · hang (첫 이완 바퀴 뒤 오래 쉼)
 
 ⛔ 못 하는 것: 진짜 ORCA 의 문구 · 속도 · 메모리를 보증하지 않는다. 출력 꼴은 ORCA 6.1.1 실행 기록 (SDCP Stage A 요약) · 5.0.3 출력 · 공개 파서의
@@ -50,6 +51,10 @@ def shifts():
 
 def energy(name, atoms):
     """지어낸 전자 에너지 (Eh): 원소 합 + 반응 에너지가 RX 가 되도록 옮긴 몫."""
+    for part in filter(None, os.environ.get("FAKE_ORCA_E", "").split(",")):
+        k, _, v = part.partition("=")
+        if k == name:
+            return float(v)
     e = sum(BASE[a] for a, _ in atoms)
     r = shifts()
     env = name.rsplit("_", 1)[1]
@@ -206,6 +211,9 @@ def main():
         for k, v in enumerate(fr):
             w(f"{k:6d}: {v:11.2f} cm**-1" + (" ***imaginary mode***" if v < 0 else ""))
         w("\n\n------------\nNORMAL MODES\n------------\n")
+        if mode == "nothermo":
+            w("                             ****ORCA TERMINATED NORMALLY****")
+            return 0
         zpe = sum(v for v in fr if v > 0) * 0.5 / 219474.63
         rot1, vib, tr = 0.00559 + 0.0004 * n, 0.0006 * n, 0.0165 + 0.0001 * n
         sn = 2 if name.startswith("h2o_") else 1
