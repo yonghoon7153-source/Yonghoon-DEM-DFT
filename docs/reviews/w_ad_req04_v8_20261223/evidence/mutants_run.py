@@ -41,6 +41,11 @@ MUT=[(J,'if rec.get("seed") != seed:','if False:','seed in the receipt not check
 (V,'if f > 0.03 else','if f > 3 else','time left not taken from this machine',C),
 (P,'"eta_pg_per_us": (2050.0','"eta_pg_per_us": (820.0','damping number differs from the text',C),
 (P,'STOPS, EXTRA = (10, 100, 400), (30, 200, 300)','STOPS, EXTRA = (10, 100, 400), (30, 200, 250)','stop differs from the text',C)]
+MUT+=[(V,'min(0.97, inside','min(9.7, inside','a slow stage looks like the end',C),
+(V,'int(last["step"]) - (before[-1] if before else 0)','int(last["step"])','steps of earlier stages counted into this one',C),
+(V,'        if _ours(pid, out):\n','        if True:\n','stop signals a foreign process',B),
+(V,'orphans = run and not _ours(now["pid"], out)','orphans = False','dead launcher not reported',B),
+(V,'text[:text.rfind("\\n") + 1]','text','half-written record read',C)]
 names=sys.argv[1:]; MUT=[m for m in MUT if not names or m[3] in names]
 for m in MUT: assert (WT/'scripts'/m[0]).read_text(encoding='utf-8').count(m[1])==1,m[3]
 shutil.rmtree(M,ignore_errors=True); M.mkdir(); shutil.copytree(WT/'scripts',M/'scripts',ignore=shutil.ignore_patterns('__pycache__')); (M/'docs').symlink_to(WT/'docs')

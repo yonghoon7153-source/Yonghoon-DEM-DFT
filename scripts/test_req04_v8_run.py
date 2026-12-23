@@ -305,9 +305,9 @@ class Plan(unittest.TestCase):
             p = Path(t) / "records.tsv"
             for text, want in (("step\tphase\tP_top_MPa\n100\tpress_9\t1.5\n200\tpress_9\t2.", "1.5"), ("step\tphase\tP_top_MPa\n100\tpress_9\t1.5\n200\n", None), ("step\tphase\tP_top_MPa\n", None), ("step\tph", None), ("", None)):
                 p.write_text(text, encoding="utf-8")
-                self.assertEqual(V._last_record(Path(t)).get("P_top_MPa"), want, text)
+                self.assertEqual(V._where(Path(t))[2].get("P_top_MPa"), want, text)
             p.unlink()
-            self.assertEqual(V._last_record(Path(t)), {})
+            self.assertEqual(V._where(Path(t))[2], {})
 
     def test_nine_registered_beds(self):
         c = V.registered_case()
@@ -334,12 +334,28 @@ class Plan(unittest.TestCase):
         self.assertEqual([c[0] for c in curve], [10, 30, 100, 200, 300, 400])
         self.assertTrue(all(b[1] > a[1] and b[2] > a[2] for a, b in zip(curve, curve[1:])))
         self.assertTrue(3600 < curve[-1][2] < 5400)
-        half = curve[2]
-        f = V.fraction(curve, half[1])
-        self.assertAlmostEqual(f, half[2] / curve[-1][2], places=12)
-        self.assertAlmostEqual(V.seconds_left(curve, half[1], 1000.0), 1000.0 * (1 - f) / f, places=6)
-        self.assertEqual(V.fraction(curve, 0), 0.0)
-        self.assertLessEqual(V.fraction(curve, 10 ** 9), 0.99)
+        total = curve[-1][2]
+        self.assertEqual(V.fraction(curve, 10, 0), 0.0)
+        half = V.fraction(curve, 100, 0.5 * (curve[2][1] - curve[1][1]))                       # 30 → 100 MPa 단계의 가운데
+        self.assertAlmostEqual(half, 0.5 * (curve[1][2] + curve[2][2]) / total, places=12)
+        self.assertAlmostEqual(V.seconds_left(curve, half, 1000.0), 1000.0 * (1 - half) / half, places=6)
+
+    def test_a_slow_stage_is_not_the_end(self):
+        """어떤 단계가 어림보다 몇 배 오래 걸려도, 남은 단계의 몫은 남아 있다 (등록 크기 연습에서 '95 % · 3 분' 이라 하고 25 분을 더 돌았다)."""
+        curve = V.expected(V.registered_case())
+        total = curve[-1][2]
+        for (stop, _, end), before in zip(curve, [0.0] + [c[2] for c in curve]):
+            f = V.fraction(curve, stop, 10 ** 9)
+            self.assertLess(f, end / total)
+            self.assertGreater(f, before / total)
+
+    def test_where_a_bed_is(self):
+        with tempfile.TemporaryDirectory() as t:
+            rows = [(100, "press_10"), (200, "hold_10"), (300, "hold_10"), (400, "press_30"), (500, "press_30")]
+            R.write_text(Path(t) / "records.tsv", "step\tphase\tP_top_MPa\n" + "".join(f"{s}\t{p}\t1.0\n" for s, p in rows) + "600\tpress_30\t1.")
+            self.assertEqual(V._where(Path(t))[:2], (30, 200))
+            self.assertEqual(V._where(Path(t))[2]["step"], "500")
+        self.assertEqual(V._where(Path("/nonexistent")), (None, 0, {}))
         self.assertEqual(V.queue_left([100.0, 300.0], 3, 200.0, 2), 500.0)                   # 100 → 300 → 500 · 300 → 500
         self.assertEqual(V.queue_left([], 9, 100.0, 4), 300.0)
 

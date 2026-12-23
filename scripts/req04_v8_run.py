@@ -53,44 +53,34 @@ CAP_HOURS, CAP_GB = 8.0, 4.0                                   # 침대마다의
 
 # ───────────────────────── 시간 어림 ─────────────────────────
 
-#: 쌓인 정도 (질량 ÷ 상자) → 입자 · 걸음/초 (v7.2 의 looks.txt ⑤ · 클라우드 한 코어) · 압력 → 쌓인 정도 (작은 침대)
-_SPEED = ((0.56, 1.38e6), (0.60, 6.99e5), (0.64, 5.59e5), (0.70, 5.02e5), (0.76, 4.37e5), (0.84, 4.15e5), (0.93, 3.58e5), (1.05, 3.3e5))
-_PHI = ((0.0, 0.55), (10.0, 0.601), (30.0, 0.630), (100.0, 0.736), (200.0, 0.877), (300.0, 0.965), (400.0, 1.013))
+#: 등록 크기의 연습 침대 하나 (등록하지 않은 시드 · 2026-12-24 · 클라우드 한 코어) 가 실제로 걸린 것: 압력 → 그 유지가 끝난 걸음 · 초
+_MEASURED = ((0, 0, 0), (9, 415000, 1092), (28, 554900, 1644), (90, 749900, 2482), (190, 939300, 3451), (290, 1043100, 4103), (390, 1106300, 4564))
+_MEASURED_ON = (2112, 12.0)                                    # 그 침대의 구 수 · 상자
 
 
 def _between(table, x: float) -> float:
-    if x <= table[0][0]:
-        return table[0][1]
-    for (a, u), (b, v) in zip(table, table[1:]):
-        if x <= b:
-            return u + (v - u) * (x - a) / (b - a)
-    return table[-1][1]
+    """잰 점 사이는 곧게 잇고, 끝 너머는 마지막 두 점의 기울기로."""
+    (a, u), (b, v) = next(((p, q) for p, q in zip(table, table[1:]) if x <= q[0]), table[-2:])
+    return u + (v - u) * (x - a) / (b - a)
 
 
 def expected(case: Case) -> List[Tuple[int, float, float]]:
-    """멈춤마다 (압력, 그 유지가 끝나는 걸음, 거기까지의 초) — [추정]."""
-    num = _numbers(case)
-    d = R.derive(num, 400)
-    solid, H, steps, sec, out = case.N * d["V0_um3"] / case.L_um ** 2, d["H0_um"], 0.0, 0.0, []
-    for P, v in press.plan(case.all_stops()):
-        end = solid / _between(_PHI, float(P))
-        for k in range(20):
-            n = (H - end) / 20 / (v * d["dt_us"])
-            steps, sec = steps + n, sec + 1.15 * n * case.N / _between(_SPEED, solid / (H - (k + 0.5) * (H - end) / 20))
-        n = num["hold_S1_steps"] * 1.1 + 2.0e4 * (P <= 30)
-        steps, sec, H = steps + n, sec + 1.15 * 1.25 * n * case.N / _between(_SPEED, solid / end), end
-        out.append((P, steps, sec))
-    return out
+    """멈춤마다 (압력, 그 유지가 끝나는 걸음, 거기까지의 초) — [추정].  걸음은 침대 높이에, 초는 높이 × 구 수에 비례한다."""
+    N, L = _MEASURED_ON
+    tall = (case.N / case.L_um ** 2) / (N / L ** 2)
+    return [(P, tall * _between([(m[0], m[1]) for m in _MEASURED], P), tall * case.N / N * _between([(m[0], m[2]) for m in _MEASURED], P)) for P in case.all_stops()]
 
 
-def fraction(curve, step: float) -> float:
-    """그 걸음까지 온 시간의 몫 (0 – 0.99)."""
-    return min(0.99, _between(((0.0, 0.0),) + tuple((s, t) for _, s, t in curve), float(step)) / curve[-1][2])
+def fraction(curve, stop, inside: float) -> float:
+    """지금 단계 (stop 으로 가는 중이거나 유지 중) 에서 inside 걸음을 왔을 때, 침대 전체 시간 가운데 지난 몫.
+    단계가 어림보다 오래 걸려도 그 단계의 97 % 에서 멈춘다 — 남은 단계의 몫은 늘 남는다."""
+    k = [c[0] for c in curve].index(stop)
+    s0, t0 = (curve[k - 1][1], curve[k - 1][2]) if k else (0.0, 0.0)
+    return (t0 + min(0.97, inside / (curve[k][1] - s0)) * (curve[k][2] - t0)) / curve[-1][2]
 
 
-def seconds_left(curve, step: float, elapsed: float) -> float:
+def seconds_left(curve, f: float, elapsed: float) -> float:
     """이 침대에 남은 시간 — 이 기계에서 지금까지 걸린 시간으로 (아직 이르면 표의 어림으로)."""
-    f = fraction(curve, step)
     return elapsed * (1.0 - f) / f if f > 0.03 else curve[-1][2] * (1.0 - f)
 
 
@@ -298,14 +288,19 @@ def stop_all(out: Path) -> int:
     return 1
 
 
-def _last_record(folder: Path) -> dict:
-    """온전한 마지막 기록 (쓰이는 중인 줄은 건너뛴다)."""
+def _where(folder: Path) -> tuple:
+    """(지금 단계의 압력, 그 단계에서 온 걸음, 온전한 마지막 기록) — 쓰이는 중인 줄은 건너뛴다."""
     try:
         text = (folder / "records.tsv").read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
-        return {}
+        return None, 0, {}
     lines = [ln.split("\t") for ln in text[:text.rfind("\n") + 1].splitlines()]
-    return dict(zip(lines[0], lines[-1])) if len(lines) > 1 and len(lines[-1]) == len(lines[0]) else {}
+    if len(lines) < 2 or len(lines[-1]) != len(lines[0]):
+        return None, 0, {}
+    last, k = dict(zip(lines[0], lines[-1])), lines[0].index("phase")
+    target = last["phase"].partition("_")[2]
+    before = [int(ln[0]) for ln in lines[1:] if ln[k].partition("_")[2] != target]
+    return int(target), int(last["step"]) - (before[-1] if before else 0), last
 
 
 def show_status(out: Path) -> int:
@@ -321,16 +316,15 @@ def show_status(out: Path) -> int:
     for b, _seed in case.beds:
         s = st[b]
         if s["state"] == "running":
-            r = _last_record(s["folder"])
+            stop, inside, r = _where(s["folder"])
             try:
                 spent = time.time() - json.loads((s["folder"] / "started.json").read_text(encoding="utf-8"))["time"]
             except (OSError, ValueError):
                 spent = 0.0
-            step = int(r.get("step", 0) or 0)
-            left.append(seconds_left(curve, step, spent))
-            phase, _, target = (r.get("phase") or "").partition("_")
-            where = "구를 놓는 중" if not r else f"{target} MPa " + ("에서 유지 중" if phase == "hold" else f"로 누르는 중 (지금 {float(r['P_top_MPa']):.3g} MPa)")
-            rows.append(f"  {b}  도는 중 · {where} · {100 * fraction(curve, step):.0f} % · 남은 시간 약 {span(left[-1])}")
+            f = fraction(curve, stop, inside) if r else 0.0
+            left.append(seconds_left(curve, f, spent))
+            where = "구를 놓는 중" if not r else f"{stop} MPa " + ("에서 유지 중" if r["phase"].startswith("hold") else f"로 누르는 중 (지금 {float(r['P_top_MPa']):.3g} MPa)")
+            rows.append(f"  {b}  도는 중 · {where} · {100 * f:.0f} % · 남은 시간 약 {span(left[-1])}")
         elif s["state"] == "finished":
             rows.append(f"  {b}  끝 ({span(s['seconds'])} 걸림)")
         elif s["state"] == "stopped":

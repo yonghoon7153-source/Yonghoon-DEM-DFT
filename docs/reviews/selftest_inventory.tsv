@@ -241,8 +241,8 @@ scripts/test_req03b_rerun_runner.py	--selftest	fast	none	claude	초록 32/32 · 
 scripts/test_req03b_rerun_ibb_block.py	--selftest	fast	none	claude	초록 9/9 · 9 s (실측 2026-12-09 · 이 컨테이너) — W_ad 요청3 트랙 B 재실행 ibb cpu-60 붙여넣기 블록 (생성기 scripts/make_req03b_rerun_ibb_block.py --check · 블록 docs/reviews/req03b_rerun_20261209/ibb_block.txt · 등록 초안 docs/reviews/req03b_rerun_registration_20261209.md) · 가짜 HOME · 가짜 squeue / sbatch / sacct · 가짜 LAMMPS — 블록 동기 · 꼴 (set +H · 느낌표 0 · 탭 · CR 0 · 사적 문자열 0) · 고정값 (바이너리 · ZIP · dt 핀 · 코드 sha256 · md5 넷) · 커밋 블록은 가짜 입력 거부 · 시험 빌드 check 통과 → start 한 번 → 잡 → 끝 표지 → 두 번째 start 거부 · 묶음 = 원 덤프 제외 · 같은 이름 잡 · squeue 실패 · cpu-60 몫 · 깨진 붙여넣기 = 제출 0	timeout=300
 scripts/suyoung_3d_w1h_hold_check.py	--selftest	fast	none	claude	초록 약 2 s (실측 2026-12-22 · W1H s202 유지 구간 확인 · 합성 영수증만)
 scripts/test_req04_f0_runner.py	--selftest	fast	none	claude	초록 약 4 s (실측 2026-12-23 · W_ad 요청4 펠릿 F0 실행기와 판정기 73 개 · 판정기 변이 47 가지 · LAMMPS 없음)
-scripts/test_req04_v8.py	--selftest	fast	none	claude	초록 약 8 s (실측 2026-12-23 · W_ad 요청4 펠릿 v8 제안 = 입계 면 · 접촉 몫 · 표 · 한 방향 누르기 · 당겨 보기 31 개 · LAMMPS 없음 · 봉인 면적 도구 대조 둘은 scipy 가 있을 때만)
-scripts/test_req04_v8_run.py	--selftest	fast	none	claude	초록 약 76 s (실측 2026-12-24 · W_ad 요청4 펠릿 v8 = 시작 · 끊김 · 이어 하기 · status · 모으기 · 판정 · 요청자 표 · 등록 글 31 개 · 망가뜨린 것 35 가지 모두 잡음 · LAMMPS 없음)
+scripts/test_req04_v8.py	--selftest	fast	none	claude	초록 약 8 s (실측 2026-12-23 · W_ad 요청4 펠릿 v8 제안 = 입계 면 · 접촉 몫 · 표 · 한 방향 누르기 · 당겨 보기 32 개 · LAMMPS 없음 · 봉인 면적 도구 대조 둘은 scipy 가 있을 때만)
+scripts/test_req04_v8_run.py	--selftest	fast	none	claude	초록 약 76 s (실측 2026-12-24 · W_ad 요청4 펠릿 v8 = 시작 · 끊김 · 이어 하기 · status · 모으기 · 판정 · 요청자 표 · 등록 글 33 개 · 망가뜨린 것 40 가지 모두 잡음 · LAMMPS 없음)
 scripts/make_req04_v8_block.py	--selftest	fast	none	claude	초록 약 31 s (실측 2026-12-24 · W_ad 요청4 펠릿 v8 붙여 넣는 블록 · 가짜 집에서 붙여 넣기부터 모으기까지 19 가지 · LAMMPS 없음)
 scripts/test_suyoung_3d_engine_v2.py	--selftest	fast	none	claude	초록 약 1 s (실측 2026-12-23 · Taichi 가 없으면 잠긴 옛 프로그램의 지문만 보고 나머지를 건너뜀 · Taichi 환경에서 빠른 것 49 개 약 1–5 분 · --slow 까지 61 개 약 8 분)
 scripts/test_suyoung_3d_w1h_hold_check.py	--selftest	fast	none	claude	초록 약 2 s (실측 2026-12-22 · 시험 17)

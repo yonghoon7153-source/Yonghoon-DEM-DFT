@@ -42,3 +42,10 @@ caught  wide pairs counted against the larger sphere
 caught  middle value is the smallest
 caught  gap taken over all faces
 caught  lock not handed to the beds (자물쇠를 넘기는 줄을 지움 — 처음의 것은 남아도는 줄이라 아무것도 바꾸지 않았다 · 그 줄은 지웠다)
+
+# 나중에 고친 줄에 더한 다섯 (12-24 06:5x KST)
+caught  a slow stage looks like the end
+caught  steps of earlier stages counted into this one
+caught  stop signals a foreign process
+caught  dead launcher not reported
+caught  half-written record read
