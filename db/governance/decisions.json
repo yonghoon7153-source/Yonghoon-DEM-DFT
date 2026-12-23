@@ -19639,6 +19639,63 @@
         }
       ],
       "_note": "proposed — 반박 두 곳의 처분을 카드에 반영한 뒤 사용자가 비준해야 active 가 된다. 그 전에는 UMA 도 DFT 도 돌리지 않는다."
+    },
+    {
+      "id": "D-2026-12-23-dem-req03-gb-inplane-shift",
+      "schema_version": 2,
+      "kind": "estimand",
+      "scope": "wad.dem_request03.lpscl_gb_inplane_shift",
+      "slot": "dem_req03_gb_inplane_shift",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 (Xie 2024 공개 구조 · 156 원자) 의 면내 어긋남 204 자리"
+        ],
+        "tasks": [
+          "work_of_separation_vs_inplane_shift"
+        ],
+        "methods": [
+          "UMA-s-1p1 omat (법선 이완 · Li 풀기) · QE 7.4.1 GPU PBE 단일점 여섯 (대조)"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 — 입계 010_0.25 의 면내 어긋남에 따른 분리 일의 비 (UMA 로 훑고 DFT 여섯 점으로 대조)",
+      "statement": "① 보고량은 f(τ) = W(τ) / W(가장 잘 맞물린 자리) 의 아래 10 % 값과 가운데 값이다. 면내 원시 셀 204 자리를 같은 무게로 센다. ② 입계 상태와 열린 상태를 같은 구속 (법선으로만 이완) 으로 두고 UMA 로 낸다. Li 만 세 방향으로 푼 값을 부로 같이 낸다. ③ DFT 대조: UMA 의 W 순서로 고른 다섯 자리와 열린 상태 하나의 단일점 여섯 개 — 다섯 자리 모두 |ΔW| ≤ 0.05 J/m² · 비의 어긋남 δ ≤ 0.15 · 가장 큰 자리 일치. 하나라도 못 넘으면 '분포 없음' 으로 닫고 살리지 않는다. ④ 읽는 규칙: f10 − δ ≥ 0.5 이면 DEM 의 아래쪽 민감도 (× 0.5) 가 덮는다 · f10 + δ < 0.5 이면 못 덮는다 · 사이면 구분 못 한다. ⑤ 시작 조건: 대조 계산 gbxslab 의 통과 (12-23 밤에 채워짐) 와 사용자 GO. ⑥ 010_0.25 하나의 답이고, 어긋남이 고르게 퍼졌다는 것은 가정이다. 펠릿의 입계 강도 분포로 넓히지 않는다.",
+      "rationale": "DEM 은 Xie 2024 입계 셋의 분리 일을 넣는데, 셋 다 두 알갱이가 잘 맞물린 자리에서 이완한 상태다. 냉간 압착으로 닿은 알갱이가 그 자리에 놓인다는 보장이 없어서, 어긋남이 W 를 얼마나 깎는지가 DEM 의 아래쪽 민감도 (× 0.5) 가 충분한지를 가른다. V1 이 통과해 UMA 를 훑기에 쓸 수 있고, 156 원자 SCF 는 3090 한 장에서 수렴한 적이 있어 (잡 398789) kgy 한 장으로 하루 반쯤이면 된다 (어림).",
+      "decision_state": "proposed",
+      "status": "proposed",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "이 보고량의 계산 · 도구 · 입력은 0 건이다",
+      "card": "db/properties/dem_req03_lpscl_gb_inplane_shift_estimand_2026_12_23.json",
+      "evidence": [
+        "db/properties/dem_req03_lpscl_gb_inplane_shift_estimand_2026_12_23.json",
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+        "db/raw/dem_req03_gb_xslab_2026_12_23/gbxslab_436754"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-23",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-23",
+          "state": "proposed",
+          "by": "claude",
+          "note": "사용자 12-21 'V1 뒤 카드 초안' · θ V1 통과 뒤 씀"
+        }
+      ],
+      "_note": "proposed — 사용자 비준 대기. 고를 거리 셋 (할지 · 이완 규칙 · 반박) 은 카드 §9."
     }
   ]
 }
