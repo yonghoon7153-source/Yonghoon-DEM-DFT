@@ -32085,7 +32085,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
    "title": "두 로그인의 프로세스 번호가 같을 때 status 와 rerun 이 임시 파일을 함께 써, 다른 작업의 TIMEOUT 으로 FAILED 작업의 재실행을 허가하고 PASS 까지 감",
-   "note": "고칠 방향 = 부를 때마다 따로 만든 임시 폴더 · 회계 답의 작업 번호가 물은 번호와 같을 때만 씀 · 실제 빈도 [추정] 매우 드묾 (한 사람이 한 창에서 부름) · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기)"
+   "note": "고칠 방향 = 부를 때마다 따로 만든 임시 폴더 · 회계 답의 작업 번호가 물은 번호와 같을 때만 씀 · 실제 빈도 [추정] 매우 드묾 (한 사람이 한 창에서 부름) · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223)"
   },
   {
    "id": "R3V9C-P102",
@@ -32095,27 +32095,29 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
    "title": "시작 취소가 다른 일꾼이 막 만든 빈 폴더까지 지워, 그 자리에서 끝난 시도의 기록이 뒤에 덮이거나 사라짐 (환경 교체와 단일 재시도가 겹치고 폴더 만들기의 성공 응답이 늦을 때)",
-   "note": "고칠 방향 = 자기가 만들었다는 표지가 있는 폴더만 지움 · 늦게 성공한 일꾼은 폴더 주인을 다시 확인 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기)"
+   "note": "고칠 방향 = 자기가 만들었다는 표지가 있는 폴더만 지움 · 늦게 성공한 일꾼은 폴더 주인을 다시 확인 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223)"
   },
   {
    "id": "R3V9C-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "wontfix",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
    "title": "등록된 다른 팔의 이름으로 옮겨진 기록 폴더를 보고 첫 실행을 허가 (끝 판정은 TECH_HOLD 그대로 · 원래 기록 남음)",
-   "note": "수동 오배치에서만 · 고칠 방향 = 기록 안의 팔 이름과 폴더 이름을 허가 전에 견줌 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 한계로 적자고 제안 (1저자 대기)"
+   "note": "수동 오배치에서만 · 고칠 방향 = 기록 안의 팔 이름과 폴더 이름을 허가 전에 견줌 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 한계로 적자고 제안 (1저자 대기)",
+   "decision_note": "1저자 12-23 \"셋 다 권고대로\" = 알려진 한계로 적고 고치지 않음 (손으로 폴더를 옮긴 경우 · 끝 판정은 막힘)"
   },
   {
    "id": "R3V9C-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "wontfix",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
    "title": "새 번호를 옮긴 뒤 되돌리기 전에 끊기면 번호가 .over_ 파일에만 남아 재시도가 막힘 (결과는 안 잃음)",
-   "note": "처분 제안 = 한계로 적고 되살리는 법을 안내 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 한계로 적자고 제안 (1저자 대기)"
+   "note": "처분 제안 = 한계로 적고 되살리는 법을 안내 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 한계로 적자고 제안 (1저자 대기)",
+   "decision_note": "1저자 12-23 \"셋 다 권고대로\" = 알려진 한계로 적고 고치지 않음 (결과는 잃지 않음 · 실행 기록에 번호가 남음)"
   },
   {
    "id": "R3V9A-P201",
@@ -32125,27 +32127,29 @@
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP 2200dccd · stable patch-id eca4af9f6d47 · 반입 d0e0075f9 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v291_20261222.md",
    "title": "배치 파일 쓰기가 실패하거나 끝줄이 잘려도 그대로 제출되고, --arms 가 빠지면 기본값 all 로 한 코어 잡에서 아홉 팔이 다 돈다 (판정문 표기 R3V291A-P201)",
-   "note": "고칠 방향 = 임시 파일에 쓰고 종료 코드를 본 뒤 옮김 · 세 호출부에 실패면 멈춤 · --run 은 --arms 를 꼭 받음 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §1 (P1 둘과 함께 고치자고 제안 · 1저자 대기)"
+   "note": "고칠 방향 = 임시 파일에 쓰고 종료 코드를 본 뒤 옮김 · 세 호출부에 실패면 멈춤 · --run 은 --arms 를 꼭 받음 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §1 (P1 둘과 함께 고치자고 제안 · 1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223)"
   },
   {
    "id": "R3V9A-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "wontfix",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP 2200dccd · stable patch-id eca4af9f6d47 · 반입 d0e0075f9 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v291_20261222.md",
    "title": "제출 답이 두 줄이고 첫 줄에 ; 가 있으면 둘째 번호를 못 보고 받아들인다 (판정문 표기 R3V291A-P301)",
-   "note": "한계로 적자고 제안 (작업이 스스로 번호를 적으므로 계산은 하나만 돈다) · 1저자 대기"
+   "note": "한계로 적자고 제안 (작업이 스스로 번호를 적으므로 계산은 하나만 돈다) · 1저자 대기",
+   "decision_note": "1저자 12-23 \"셋 다 권고대로\" = 알려진 한계로 적고 고치지 않음 (작업이 스스로 번호를 적어 계산은 하나만 돎)"
   },
   {
    "id": "R3V9A-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "wontfix",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP 2200dccd · stable patch-id eca4af9f6d47 · 반입 d0e0075f9 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v291_20261222.md",
    "title": "단일 재실행이 대기 중일 때 다른 환경의 재실행을 함께 낼 수 있다 (판정문 표기 R3V291A-P302)",
-   "note": "한계로 적자고 제안 (섞인 결과는 3B0_R3_TECH_HOLD 로 막힘 · 운영 = 둘을 함께 내지 않는다) · 1저자 대기"
+   "note": "한계로 적자고 제안 (섞인 결과는 3B0_R3_TECH_HOLD 로 막힘 · 운영 = 둘을 함께 내지 않는다) · 1저자 대기",
+   "decision_note": "1저자 12-23 \"셋 다 권고대로\" = 알려진 한계로 적고 고치지 않음 (섞인 결과는 3B0_R3_TECH_HOLD 로 막힘 · 운영 = 단일 재실행과 환경 교체를 함께 내지 않음)"
   },
   {
    "id": "SELF-262",
