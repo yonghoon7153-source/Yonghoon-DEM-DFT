@@ -618,7 +618,7 @@ def made_up_settings(p, spec, hold_steps=None):
 
 def made_up_receipt(p, spec, name, parts):
     k = p["packs"][spec["pack"]]
-    return dict(name=name, bed=dict(pack=spec["pack"], pack_sha256=k["sha256"], seed=k["seed"], n_se=k["n"], n_am=0, cells_per_d_se=spec["cells"], place="random"), bed_sha256="b" * 64, points=1000,
+    return dict(name=name, bed=dict(pack=spec["pack"], pack_sha256=k["sha256"], seed=k["seed"], n_se=k["n"], n_am=0, cells_per_d_se=spec["cells"], place="random"), bed_sha256="b" * 64, points=1000, surface_points=1000,
                 grid=[round(k["side_um"] * spec["cells"])] * 2 + [99], status=parts[-1]["status"], exit_code=parts[-1]["exit_code"], go_on_from=parts[-1]["go_on_from"], parts=parts)
 
 
@@ -1181,9 +1181,24 @@ class Judge(Temp):
         t = made_up_return(self.d, clatter)
         r = jd.Return(t)
         self.assertEqual(r.walk["ending"], "VALUE")
+        self.assertEqual((self.told(r, t)["mu05_y33_p1"][0], self.told(r, t)["mu05_y40_p1"][0]), ("900", "300"))
+
+    def told(self, r, t):
+        """The last three columns of the table of what stands beside the readings: highest lid pressure of a single step, unsolved nodes, lost surface points."""
         table = jd.report(r, t).split("### 함께 적는 값")[1].split("###")[0]
-        told = {q.split(" | ")[0].strip("| "): q.rstrip(" |").split(" | ")[-2:] for q in table.splitlines() if q.startswith("| mu0")}
-        self.assertEqual((told["mu05_y33_p1"][0], told["mu05_y40_p1"][0]), ("900", "300"))
+        return {q.split(" | ")[0].strip("| "): q.rstrip(" |").split(" | ")[-3:] for q in table.splitlines() if q.startswith("| mu0")}
+
+    def test_lost_surface_points_are_told(self):
+        """They only add up; the engine stops a run at one in a thousand."""
+        def lose(f):
+            f["out/beds/mu05_y33_p1.json"]["surface_points"] = 1561560
+            lines = f["out/curves/mu05_y33_p1.csv"].splitlines()
+            at, q = lines[0].split(",").index("surface_points_lost"), lines[-1].split(",")
+            lines[-1] = ",".join(q[:at] + ["781"] + q[at + 1:])
+            f["out/curves/mu05_y33_p1.csv"] = "\n".join(lines) + "\n"
+        t = made_up_return(self.d, lose)
+        r = jd.Return(t)
+        self.assertEqual((r.walk["ending"], self.told(r, t)["mu05_y33_p1"][2], self.told(r, t)["mu05_y40_p1"][2]), ("VALUE", "0.050", "0.000"))
 
     def test_the_judge_has_to_be_told_which_variant_was_registered(self):
         one, two = made_up_return(self.d), made_up_return(self.d, firm=True)
