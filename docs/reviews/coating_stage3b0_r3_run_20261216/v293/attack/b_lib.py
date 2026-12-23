@@ -43,8 +43,8 @@ case "$0" in
     ;;
 esac
 '''
-ONE_UP = 'bash "$0" "$@"; exit $?'                       # the runner's own number is 2 in the namespace
-ONE_UP_OTHER = '/bin/true; /bin/true; bash "$0" "$@"; exit $?'  # ... and 4 here
+ONE_UP = 'r=$1; shift; bash "$r" "$@"; exit $?'                       # the runner's own number is 2 in the namespace
+ONE_UP_OTHER = 'r=$1; shift; /bin/true; /bin/true; bash "$r" "$@"; exit $?'  # ... and 4 here
 
 
 def shm() -> str | None:
@@ -69,6 +69,10 @@ class Site:
         t._mkexe(b / "sacct", nap + 'j=$(printf "%s" "$*" | sed "s/.*-j //; s/ .*//")\n'
                  f'if [ -f "{d}/down" ]; then exit 1; fi\nif [ ! -s "{d}/state_$j" ]; then exit 0; fi\ns=$(cat "{d}/state_$j")\n'
                  'case "$*" in *JobID,State*) echo "$j|${s%|}" ;; *) echo "${s%|}" ;; esac\n' + nap)
+        if os.environ.get("ATK_BASH"):       # <folder with another bash in it>[:<folder with its library>]
+            other, _, lib = os.environ["ATK_BASH"].partition(":")
+            (b / "bash").symlink_to(Path(other) / "bash")
+            self.env["LD_LIBRARY_PATH"] = lib
         self.truth = {k: {v} for k, v in (states or {}).items()}
         for j, s in (states or {}).items():
             self.slurm.over(j, s)
@@ -89,7 +93,7 @@ class Site:
         self.env["S3R3_PY"] = str(w)
 
     def argv(self, cmd, other: bool = False) -> list[str]:
-        return ["unshare", "-pf", "--mount-proc", "bash", "-c", ONE_UP_OTHER if other else ONE_UP, str(self.t.RUNNER), *cmd]
+        return ["unshare", "-pf", "--mount-proc", "bash", "-c", ONE_UP_OTHER if other else ONE_UP, "above", str(self.t.RUNNER), *cmd]
 
     def sh(self, *cmd, other: bool = False, timeout: float = 300) -> subprocess.CompletedProcess:
         return subprocess.run(self.argv(cmd, other), env=self.env, capture_output=True, text=True, timeout=timeout)
@@ -117,9 +121,9 @@ class Site:
         with open(said, "wb") as fh:
             if gone:
                 # the namespace's first process ends as soon as the runner has come to its place: the kernel ends the rest of it
-                inner = ('bash "$0" "$@" & \nfor i in $(seq 1 60000); do if [ -e "$GATE/reached" ]; then exit 99; fi; '
+                inner = ('r=$1; shift; bash "$r" "$@" & \nfor i in $(seq 1 60000); do if [ -e "$GATE/reached" ]; then exit 99; fi; '
                          'if [ -z "$(jobs -r)" ]; then wait $(jobs -p) 2>/dev/null; exit 98; fi; /bin/sleep 0.005; done\n')
-                p = subprocess.Popen(["unshare", "-pf", "--mount-proc", "bash", "-c", inner, str(self.t.RUNNER), *cmd], env=env, stdout=fh, stderr=subprocess.STDOUT)
+                p = subprocess.Popen(["unshare", "-pf", "--mount-proc", "bash", "-c", inner, "above", str(self.t.RUNNER), *cmd], env=env, stdout=fh, stderr=subprocess.STDOUT)
                 rc = p.wait(timeout=600)
                 where = (g / "reached").read_text(encoding="utf-8", errors="replace").strip() if (g / "reached").exists() else ""
                 act()

@@ -6,6 +6,8 @@ Each worker is a thread; a controller lets exactly one of them go on for one req
     after    be done, and an error is reported
     late     fail now and be done at any later step of anybody (or never, when the run is over first)
     twice    be done, and be done once more at any later step (only with --twice: a server that forgot it had answered)
+    resend   be done, others go on, and be done again before the call ends; the second answer counts (only with --resend: a lost answer,
+             the client sends the request again, the server does not remember it)
 or the worker vanishes there (killed).  All workers have the same process number (four login or compute nodes).
 The arm function is a stand-in that counts itself; no MPM step is run.
 
@@ -106,6 +108,17 @@ class Worker(threading.Thread):
             r = do()
             self.ctl.late(self, kind, do)
             return r
+        if fault == "resend":          # done, the answer is lost, the client sends it again while the call still waits: the second answer counts
+            with contextlib.suppress(OSError):
+                do()
+            self.want = (kind, str(path))
+            self.ctl.back.release()    # anybody may go on in between
+            self.go.acquire()
+            self.ctl.trace.append((self.i, f"AGAIN {kind}", Path(str(path)).name, None))
+            if self.fault in ("vanish", "vanish_late"):
+                self.gone = True
+                raise Vanish
+            self.fault = None
         return do()
 
 
@@ -156,7 +169,25 @@ class Controller:
         ctl, drv = self, self.drv
         real = {n: getattr(os, n) for n in ("rename", "replace", "lstat", "listdir", "fsync", "getpid")}
         rp = {n: getattr(Path, n) for n in ("mkdir", "unlink", "rmdir", "read_bytes", "exists")}
-        real_rm, real_open = shutil.rmtree, open
+        real_open, whole_rm = open, shutil.rmtree
+
+        def real_rm(p, *a, **kw):
+            """What rmtree asks for, one request after the other: the listing, every file, the folder."""
+            w = ctl.me()
+            if w is None:                # the controller's own cleaning
+                return whole_rm(p, *a, **kw)
+            names = os.listdir(p)
+            w.inner = False
+            try:
+                for n in names:
+                    f = Path(p) / n
+                    if f.is_dir():
+                        real_rm(f)
+                    else:
+                        f.unlink()
+                Path(p).rmdir()
+            finally:
+                w.inner = True
 
         def via(kind, pick, fn):
             def f(*a, **kw):
@@ -341,13 +372,13 @@ def is_hot(ctl, want) -> bool:
                                   or "attempt_2" in Path(path).parent.name)
 
 
-def random_run(ctl, rnd, n, faults, vanish, twice) -> tuple[list, list]:
+def random_run(ctl, rnd, n, faults, vanish, twice, resend=False) -> tuple[list, list]:
     td = tempfile.mkdtemp(prefix="atk_", dir=shm())
     ws = []
     try:
         ws = ctl.begin(Path(td), n)
         left = rnd.randint(0, faults)
-        kinds = ["before", "after", "late"] + (["twice"] if twice else []) + (["vanish", "vanish_late"] if vanish else [])
+        kinds = ["before", "after", "late"] + (["twice"] if twice else []) + (["vanish", "vanish_late"] if vanish else []) + (["resend", "resend"] if resend else [])
         cur = rnd.choice(ws)
         by_priority = rnd.random() < 0.7
         stick = rnd.choice((0.0, 0.5, 0.8, 0.95))
@@ -379,17 +410,19 @@ def random_run(ctl, rnd, n, faults, vanish, twice) -> tuple[list, list]:
             fault = None
             if left and rnd.random() < (p_fault if hot else p_fault / 8):
                 fault = rnd.choice(kinds)
-                if kind in LOOKS and fault in ("late", "twice", "after"):
+                if kind in LOOKS and fault in ("late", "twice", "after", "resend"):
                     fault = "before"
                 if kind == "compute" and fault != "vanish":
                     fault = None
-                if kind == "log" and fault in ("late", "twice", "vanish_late"):
+                if kind == "log" and fault in ("late", "twice", "vanish_late", "resend"):
                     fault = "before"
                 if kind == "open" and fault in ("late", "twice", "vanish_late"):
                     fault = "after"
                 if kind in LOOKS and fault == "vanish_late":
                     fault = "vanish"
-                if fault == "twice" and kind not in ("rename", "replace", "unlink", "rmdir", "mkdir"):   # a write done twice changes nothing
+                if kind == "rmtree":         # its own requests can fail, not the word itself
+                    fault = None
+                if fault in ("twice", "resend") and kind not in ("rename", "replace", "unlink", "rmdir", "mkdir"):   # a write done twice changes nothing
                     fault = "after"
                 if kind == "exists" and fault == "before":      # the look before anything is made: the job ends with the error, as before
                     fault = None
@@ -517,6 +550,7 @@ def main() -> int:
     ap.add_argument("--faults", type=int, default=2)
     ap.add_argument("--vanish", action="store_true")
     ap.add_argument("--twice", action="store_true")
+    ap.add_argument("--resend", action="store_true")
     ap.add_argument("--core", type=int, default=3)
     ap.add_argument("--show", type=int, default=1, help="traces to print per kind of finding")
     a = ap.parse_args()
@@ -545,7 +579,7 @@ def main() -> int:
             causes: dict = {}
             while runs < a.runs and not (a.seconds and time.time() - t0 > a.seconds):
                 rnd = random.Random(f"{a.seed}:{runs}")
-                ws, bad = random_run(ctl, rnd, a.workers, a.faults, a.vanish, a.twice)
+                ws, bad = random_run(ctl, rnd, a.workers, a.faults, a.vanish, a.twice, a.resend)
                 runs += 1
                 done[len(ctl.computed)] += 1
                 for b, why in bad:
@@ -562,7 +596,7 @@ def main() -> int:
                 for what, n in sorted(c.items(), key=lambda x: (x[0].count(" + "), -x[1]))[:14]:
                     print(f"   {n:6d}  {what}")
             print("computations per run:", dict(sorted(done.items())))
-    print(f"tree={a.tree} mode={a.mode} workers={a.workers} faults={a.faults} vanish={a.vanish} twice={a.twice} runs={runs} "
+    print(f"tree={a.tree} mode={a.mode} workers={a.workers} faults={a.faults} vanish={a.vanish} twice={a.twice} resend={a.resend} runs={runs} "
           f"seconds={time.time() - t0:.0f} found={dict(sorted(tally.items()))}")
     return 0
 

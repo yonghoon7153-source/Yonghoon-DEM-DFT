@@ -17,6 +17,12 @@ import common
 from b1_pairs import kind
 
 
+def counted(s) -> list:
+    """The false lines that somebody would count: a line that was cut inside the number or the state names no state (the tool's reader and
+    the runner compare whole words) - it is shown apart."""
+    return [x for x in s.false_lines() if x[1].split()[-1] in (*s.drv.JOB_END_STATES, "RUNNING", "PENDING", "REQUEUED", "SUSPENDED", "COMPLETING")]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", default="new")
@@ -45,16 +51,18 @@ def main() -> int:
             whole = [f for f in given if f.read_text(encoding="utf-8").endswith(" --line-end\n")]
             if len(whole) != len(given):
                 bad.append("CUT_FILE_SUBMITTED")
+        if counted(s):
+            bad.append(f"FALSE_STATE {counted(s)}")
         if s.false_lines():
-            bad.append(f"FALSE_STATE {s.false_lines()}")
+            tally["(a cut accounting line that names no state was stored)"] += 1
         for m in s.run.glob("*jobid*"):
             if m.is_file() and m.read_text(encoding="utf-8").strip() not in ("999123", "700001", ""):
                 bad.append(f"NUMBER {m.name} {m.read_text(encoding='utf-8')!r}")
         last = p.stdout.strip().splitlines()[-1] if p.stdout.strip() else ""
         tally[f"rc={p.returncode} jobs={len(sub)} {last[:60]}"] += 1
         q = s.sh("status")
-        if s.false_lines():
-            bad.append(f"FALSE_STATE_AFTER {s.false_lines()}")
+        if counted(s):
+            bad.append(f"FALSE_STATE_AFTER {counted(s)}")
         if not sub:
             for _ in range(2):
                 if (s.run / ".s3r3_submitting").exists():

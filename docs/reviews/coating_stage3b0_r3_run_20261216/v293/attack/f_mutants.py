@@ -68,7 +68,21 @@ MUTANTS = [
     ("M28", "release has no folder of its own", S, "    LOCK_SENT=1\n    own_folder\n    case \"$LOCK_MARK\" in", "    LOCK_SENT=1\n    case \"$LOCK_MARK\" in", [O156]),
     ("M29", "the worker says nothing about a folder it leaves alone", T, "        there = not left and _there(at_dir) is not False", "        there = False", [N185, N189, O175]),
     ("M30", "the arm's folder is not listed before the mark is read", T, "    with contextlib.suppress(OSError, MemoryError):\n        os.listdir(at_dir.parent)\n", "", [N185]),
+    # written after the author's list was read, so that at least ten are in neither of the two lists above
+    ("M31", "after the undo, whatever stands under the attempt's name counts as this worker's left-over", T, "stays(at_dir, lambda p: os.rename(p, gone), lambda p: _is_ours(p, own))", "stays(at_dir, lambda p: os.rename(p, gone))", STARTS),
+    ("M32", "one round file for all commands", S, "    ACC_ROUND=\"$CALL/job_accounting_round\"\n    SQ_ERR=\"$CALL/squeue_err\"\n", "    ACC_ROUND=\"$OUT/.job_accounting_round\"\n    SQ_ERR=\"$CALL/squeue_err\"\n", [N180, O129, O153]),
+    ("M33", "one file for the answers of all commands", S, "    CALL=\"$made\"\n    SUBMIT_ACC=\"$CALL/answers\"\n", "    CALL=\"$made\"\n    SUBMIT_ACC=\"$RUN/.s3r3_submit_accounting\"\n", [N180, N182, O153]),
+    ("M34", "a batch file may land inside a folder of its name", S, "mv -fT \"$new\" \"$sb\"; then", "mv -f \"$new\" \"$sb\"; then", [N183]),
+    ("M35", "at the end the command's folder goes before the open submission is settled", S, "    local cut=\"$LOCK_HELD$LOCK_SENT\"\n", "    local cut=\"$LOCK_HELD$LOCK_SENT\"\n    rm -rf \"$CALL\"\n", [O156]),
+    ("M36", "the mark names the arm, not the worker", T, "own.name.encode(\"ascii\"))\n        os.rename(own, at_dir)", "aid.encode(\"ascii\"))\n        os.rename(own, at_dir)", STARTS),
+    ("M37", "the name for what is put aside is the same for all workers", T, "gone = record_hashes_path(at_dir), own.with_name(f\"{own.name}.gone\")", "gone = record_hashes_path(at_dir), own.with_name(f\".{at_dir.name}.gone\")", STARTS),
+    ("M38", "the undo of a start does not stop at a mark it cannot read a second time", T, "    if _is_ours(at_dir, own):\n        left = stays(_temporary(note)", "    if _is_ours(at_dir, own) or (_there(at_dir) and not own.exists()):\n        left = stays(_temporary(note)", STARTS),
 ]
+
+
+# the same guard is taken out, in the same or nearly the same way, by the author's list (mutants_v293.py)
+ALSO_THEIRS = {"M04": "D03", "M05": "D10", "M06": "D09", "M07": "D05", "M09": "D17", "M11": "D18", "M12": "D01", "M14": "D20", "M15": "D21", "M16": "E01", "M17": "E02",
+               "M19": "E20", "M20": "E21", "M21": "E24", "M24": "E11", "M25": "E09", "M26": "E10", "M27": "E07", "M28": "E08", "M29": "D12", "M30": "D11"}
 
 
 def run(tests: list[str], tree: Path, timeout: float) -> list[tuple[str, str, float, str]]:
@@ -107,11 +121,11 @@ def main() -> int:
         return 0
     work = Path(os.environ["COAT_ATK_WORK"]) / "mut"
     if a.baseline:
-        tests = sorted({x for m in MUTANTS if not only or m[0] in only for x in m[5]})
+        tests = sorted({x for m in MUTANTS if (m[0] in only if only else m[0] not in ALSO_THEIRS) for x in m[5]})
         for name, res, sec, why in run(tests, new, a.timeout):
             print(f"base  {name} {res} {sec:.0f} s {why}", flush=True)
     seen = 0
-    todo = [m for m in MUTANTS if not only or m[0] in only]
+    todo = [m for m in MUTANTS if (m[0] in only if only else m[0] not in ALSO_THEIRS)]
     for mid, what, file, old, neu, tests in todo:
         shutil.rmtree(work, ignore_errors=True)
         shutil.copytree(new, work, ignore=shutil.ignore_patterns("__pycache__"))
@@ -125,6 +139,9 @@ def main() -> int:
         g = subprocess.run([sys.executable, "-B", str(work / "scripts" / "make_coating_stage3b0_r3_block.py")], capture_output=True, text=True)
         if g.returncode:
             print(f"{mid}   generator refused: {(g.stdout + g.stderr)[-300:]}", flush=True)
+        if mid == "M36":     # the look compares with what the mark says now
+            p.write_text(p.read_text(encoding="utf-8").replace("read_bytes() == own.name.encode(\"ascii\")", "read_bytes() == at_dir.parent.name.encode(\"ascii\")"), encoding="utf-8")
+            subprocess.run([sys.executable, "-B", str(work / "scripts" / "make_coating_stage3b0_r3_block.py")], check=True, capture_output=True)
         got = run(tests, work, a.timeout)
         hit = [x for x in got if x[1] != "passes"]
         seen += bool(hit)
