@@ -23,7 +23,7 @@ evidenceScope: multi-source-primary
 그 전에 붙이면 '결정 원장에서 이 계산이 active 가 아니다' 를 찍고 아무것도 내지 않는다.
 
 ```bash
-set +H; M=$HOME/work/Yonghoon-DEM-DFT; S=$HOME/work/submit_gbstress.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/wad/submit_gbstress_ibb.sh > $S && echo "6c3a410afd200c70fab4b297b2ed96795b94c35dfb49d89a69d56ecb1e26f208  $S" | sha256sum -c --quiet - || { echo "⛔ 제출 스크립트를 못 받았거나 지문이 다르다 — 내지 않았다"; false; } && ACCT="${ACCT:-}" bash $S
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; S=$HOME/work/submit_gbstress.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/wad/submit_gbstress_ibb.sh > $S && echo "2a471fdf9fc7900415089157d2e33a74f0cfcc77368943d29ef5f1e56fb00d55  $S" | sha256sum -c --quiet - || { echo "⛔ 제출 스크립트를 못 받았거나 지문이 다르다 — 내지 않았다"; false; } && ACCT="${ACCT:-}" bash $S
 ```
 
 - 하는 일: 큐 · 한도 확인 → 필요한 파일만 받기 (`~/work/gbstress_tools`) → 지문 → 잡 셋 제출 → 010r2 (잡 436627) 의 앞 잡을 '110 과 이 셋' 으로 바꾸고 큐에서 다시 읽어 확인.
@@ -43,6 +43,8 @@ watch -n 30 'squeue -u "$USER"; KIND="R4 응력" VERDICT=none bash $HOME/work/gb
 | gbstr110 | 110_0.47 | 208 | 4 | 19.8 GB | 1 시간 ~ 1 시간 반 | 잡이 시작할 때 스스로 만든다 |
 | gbstr111 | 111_0.45 | 156 | 3 | 16.9 GB | 약 1 시간 | `db/inputs/dem_req03_gb_stress_2026_12_23/111_0.45` (봉인 `e9fca626d8c058ef`) |
 | gbstr010 | 010_0.25 | 156 | 3 | 16.6 GB | 약 1 시간 | `db/inputs/dem_req03_gb_stress_2026_12_23/010_0.25` (봉인 `50793b0043ae6fcb`) |
+
+잡마다 시간 한도 7 일 (우리 계정에서 잡 하나의 최대) 과 메모리 64 GB 를 적는다. 메모리를 안 적으면 노드 전체 (515 GB) 를 잡아 다른 잡과 같이 못 들어간다. 같은 크기의 지난 잡들이 실제로 쓴 것은 111 10.8 GB · 010 10.8 – 13.6 GB · 110 15.4 GB (도는 중) 였다 (12-23 ibb 의 `sacct` · `sstat`).
 
 시간은 같은 크기의 SCF (111 강체 SCF 46 분 · 51 분) 에서 어림한 것이고, 응력 계산의 몫은 재 본 적이 없다. 우리 몫이 다섯 장이라 셋은 하나씩 돈다.
 
@@ -77,7 +79,7 @@ watch -n 30 'squeue -u "$USER"; KIND="R4 응력" VERDICT=none bash $HOME/work/gb
 
 ## 7. 시험
 
-`bash tools/wad/test_submit_gbstress.sh` (가짜 홈 · 가짜 Slurm · 진짜 실행기 · 진짜 입력 만들기 도구 · 진짜 판독 도구) — 81/81. 두 스크립트의 검사를 하나씩 꺼 보는 변이 (`--mutate`) 81/81 빨강 (제출 스크립트 60 · 110 몫의 잡 21). 제출 쪽 칸은 로그인 노드의 옛 파이썬 (3.6.15 · 글자판 C) 으로도 56/56.
+`bash tools/wad/test_submit_gbstress.sh` (가짜 홈 · 가짜 Slurm · 진짜 실행기 · 진짜 입력 만들기 도구 · 진짜 판독 도구) — 83/83. 두 스크립트의 검사를 하나씩 꺼 보는 변이 (`--mutate`) 81/81 빨강 (제출 스크립트 60 · 110 몫의 잡 21). 7 일 · 64 GB 로 고친 뒤에는 닿는 경우 (c01 · c07) 의 변이만 다시 봤다 (22/22 빨강 · 새 변이 여섯 포함) — 바뀐 것이 제출 줄의 시간과 메모리뿐이라서다. 제출 쪽 칸은 로그인 노드의 옛 파이썬 (3.6.15 · 글자판 C) 으로도 56/56.
 
 ## 8. 한계
 

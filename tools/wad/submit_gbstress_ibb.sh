@@ -58,7 +58,8 @@ case "$STR2" in
   *) stop "010r2 (잡 $JR2) 가 이미 $STR2 다 — 차례를 다시 정해야 한다";;
 esac
 TL=$(sinfo -h -p rtx3090 -o %l | sort -u) || stop "sinfo 조회 실패 — 파티션 시간 한도를 못 본다"
-case "$TL" in infinite|UNLIMITED) LIMIT=UNLIMITED;; *) printf '%s\n' "$TL" | tr '\n' '|' | grep -qxE '[0-9]+-[0-9]+:[0-9]+:[0-9]+\|' || stop "파티션 rtx3090 의 시간 한도를 못 읽거나 하루보다 짧다 ('$(printf '%s' "$TL" | tr '\n' ' ')')"; LIMIT=$TL;; esac
+LIMIT=7-00:00:00; MEM=64G      # 우리 계정은 잡 하나가 7 일까지다 (더 길게 내면 AssocMaxWallDurationPerJobLimit 로 시작하지 않는다) · 메모리를 안 적으면 노드 전체를 잡는다 (같은 크기 잡들의 실측 최대 15.4 GB)
+case "$TL" in infinite|UNLIMITED) ;; *) printf '%s\n' "$TL" | tr '\n' '|' | grep -qxE '[0-9]+-[0-9]+:[0-9]+:[0-9]+\|' || stop "파티션 rtx3090 의 시간 한도를 못 읽거나 하루보다 짧다 ('$(printf '%s' "$TL" | tr '\n' ' ')')"; [ "${TL%%-*}" -ge 7 ] || LIMIT=$TL;; esac
 C=""; case "$HOME" in *,*) C="$C HOME";; esac; case "$PATH" in *,*) C="$C PATH";; esac; case "${LD_LIBRARY_PATH:-}" in *,*) C="$C LD_LIBRARY_PATH";; esac
 [ -z "$C" ] || stop "잡에 넘길 변수에 쉼표가 있다 ($C ) — Slurm 이 --export 를 쉼표로 자른다"
 LDO=$(env -i HOME="$HOME" PATH="$PATH" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" ldd "$PWX" 2>&1) || stop "ldd 가 pw.x 를 못 읽는다 (~/apps/qe-7.4.1-gpu/bin/pw.x)"
@@ -67,7 +68,7 @@ NF=$(printf '%s\n' "$LDO" | awk '/not found/ { sub(/^[ \t]+/, ""); n = ($2 == "=
 printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { f = 1 } END { exit !f }' || stop "ldd 에 libmpi 가 안 풀린다 — 실행기가 MPI 를 못 정해 시작하지 않는다"
 "$PYX" -I -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>/dev/null || stop "110 몫의 입력을 만들 python (3.8 이상 · ~/apps/miniforge3/envs/uma/bin/python) 이 없다"
 RSV=$(scontrol show res -o 2>/dev/null | grep -oE '(ReservationName|StartTime|EndTime|Nodes)=[^ ]+' | tr '\n' ' '); [ -z "$RSV" ] || say "  ⚠ 예약이 있다 (긴 한도로 낸 잡은 예약 시작 전에 못 들어갈 수 있다): $RSV"
-say "  ✓ 내도 되는 큐 · 시간 한도 $LIMIT (파티션 최대) · 잡 환경 · pw.x 라이브러리 · python"
+say "  ✓ 내도 되는 큐 · 시간 한도 $LIMIT (잡 하나의 최대) · 메모리 $MEM · 잡 환경 · pw.x 라이브러리 · python"
 
 say "== ② 파일 받기 (~/work/gbstress_tools · 다른 잡이 쓰는 폴더는 안 건드린다)"
 [ ! -e "$W" ] || [ -d "$W" ] || stop "~/work/gbstress_tools 가 폴더가 아니다"
@@ -92,12 +93,12 @@ PY
 [ "$LED" = active ] || stop "결정 원장에서 이 계산이 active 가 아니다 (${LED:-?}) — 대조 계산 통과와 차례 승인 뒤에 낸다"
 say "  ✓ 다 맞다 · 결정 active"
 
-say "== ④ 제출 — 앞 잡 ${DEP:-없음} · 시간 $LIMIT"
+say "== ④ 제출 — 앞 잡 ${DEP:-없음} · 시간 $LIMIT · 메모리 $MEM"
 ENV=REPO="$W",HOME="$HOME",PATH="$PATH",LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}",EXPECTED_PP_SUMS_SHA256=$PP
 IDS=""
 sub() {  # $1 = 잡 이름 · $2 = 장 수 · $3 = 잡마다 다른 변수 · $4 = 스크립트
   local raw j
-  raw=$(sbatch --parsable ${ACCT:+-A "$ACCT"} -J "$1" --no-requeue "--output=$JOBS/%x_%j.log" --gres=gpu:rtx3090:"$2" -c $((4 * $2)) -t "$LIMIT" ${DEP:+--dependency="$DEP"} --export=NGPU="$2","$3","$ENV" "$W/tools/wad/$4") || stop "$1 — sbatch 가 거절했다 (위 줄)"
+  raw=$(sbatch --parsable ${ACCT:+-A "$ACCT"} -J "$1" --no-requeue "--output=$JOBS/%x_%j.log" --gres=gpu:rtx3090:"$2" -c $((4 * $2)) --mem="$MEM" -t "$LIMIT" ${DEP:+--dependency="$DEP"} --export=NGPU="$2","$3","$ENV" "$W/tools/wad/$4") || stop "$1 — sbatch 가 거절했다 (위 줄)"
   j=${raw%%;*}
   printf '%s\n' "$j" | grep -qxE '[0-9]+' || { SENT="$SENT $1(?)"; stop "$1 — sbatch 응답이 이상하다 ('$raw') · 접수됐는지 모른다"; }
   SENT="$SENT $1($j)"; IDS="$IDS:$j"; say "  $1 = 잡 $j ($2 장)"

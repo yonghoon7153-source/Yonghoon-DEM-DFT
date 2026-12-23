@@ -3,7 +3,7 @@
 # test_submit_gbstress.sh — R4 응력 계산 셋의 제출 스크립트 (submit_gbstress_ibb.sh) 와 110 몫의 '입력을 스스로 만드는' 잡 (run_gb_stress_after_ibb.sbatch) 을 가짜 HOME 에서 돌려 본다
 #
 #   bash tools/wad/test_submit_gbstress.sh            # 양성 · 음성 · 실제 실행기 · 판독 도구까지
-#   bash tools/wad/test_submit_gbstress.sh --mutate   # 두 스크립트의 검사를 하나씩 끄고 빨개지는지 → '변이 k/K 빨강'
+#   bash tools/wad/test_submit_gbstress.sh --mutate   # 두 스크립트의 검사를 하나씩 끄고 빨개지는지 → '변이 k/K 빨강' (ONLY="c01 c07" 를 앞에 주면 그 경우의 변이만)
 #   KEEP=1 · ONLY="c01 c12" · VERBOSE=1 · S2_PY=<python3.6> · S2_LC=LC_ALL=C (로그인 노드의 옛 파이썬 · 글자판으로 보기)
 #
 # 진짜: 두 스크립트 · 실행기 run_gb_relax_ibb.sbatch · 런타임 lib · 감시 도구 · 봉인 입력 (111 · 010) · 회수된 111 이완 (412183) · 입력 만들기와 판독 도구 · git · ldd
@@ -148,32 +148,34 @@ refused() { [ "$RC" -ne 0 ] && has "⛔ 멈췄다 — 내지 않았다" && ! has
 part() { [ "$RC" = 12 ] && has "이미 낸 잡이 있다: $2 ·" && has "다시 붙여넣지 말고" && ! has "✅" && [ "$(nsb)" = "$3" ] && has "$1"; }   # 일부만 낸 꼴 — $1 = 까닭 · $2 = 낸 잡 · $3 = sbatch 수
 good() {  # $1 = 시간 · $2 = 앞 잡 조각 (빈칸 = 없음) · $3 = 010r2 의 새 앞 잡 (빈칸 = 안 옮김) · $4 = -A 조각 — 인자를 글자 그대로 본다
   local E="REPO=$W,HOME=$H,PATH=$PTH,LD_LIBRARY_PATH=$LD,EXPECTED_PP_SUMS_SHA256=$MOCK_PP" a="--parsable ${4:-}-J" b; b="--no-requeue --output=$JB/%x_%j.log --gres=gpu:rtx3090:"
-  printf '%s\n' "$a gbstr110 ${b}4 -c 16 -t $1 ${2:+--dependency=$2 }--export=NGPU=4,FROM=$JB/gbrlx110_436457,KEY=110_0.47,PYX=$H/apps/miniforge3/envs/uma/bin/python,$E $W/tools/wad/run_gb_stress_after_ibb.sbatch" \
-    "$a gbstr111 ${b}3 -c 12 -t $1 ${2:+--dependency=$2 }--export=NGPU=3,SRC=$W/$I/111_0.45,EXPECTED_SUMS_SHA256=$(sha256sum < "$REPO/$I/111_0.45/SHA256SUMS" | cut -c1-64),$E $W/tools/wad/run_gb_relax_ibb.sbatch" \
-    "$a gbstr010 ${b}3 -c 12 -t $1 ${2:+--dependency=$2 }--export=NGPU=3,SRC=$W/$I/010_0.25,EXPECTED_SUMS_SHA256=$(sha256sum < "$REPO/$I/010_0.25/SHA256SUMS" | cut -c1-64),$E $W/tools/wad/run_gb_relax_ibb.sbatch" > "$CUR/want"
+  printf '%s\n' "$a gbstr110 ${b}4 -c 16 --mem=64G -t $1 ${2:+--dependency=$2 }--export=NGPU=4,FROM=$JB/gbrlx110_436457,KEY=110_0.47,PYX=$H/apps/miniforge3/envs/uma/bin/python,$E $W/tools/wad/run_gb_stress_after_ibb.sbatch" \
+    "$a gbstr111 ${b}3 -c 12 --mem=64G -t $1 ${2:+--dependency=$2 }--export=NGPU=3,SRC=$W/$I/111_0.45,EXPECTED_SUMS_SHA256=$(sha256sum < "$REPO/$I/111_0.45/SHA256SUMS" | cut -c1-64),$E $W/tools/wad/run_gb_relax_ibb.sbatch" \
+    "$a gbstr010 ${b}3 -c 12 --mem=64G -t $1 ${2:+--dependency=$2 }--export=NGPU=3,SRC=$W/$I/010_0.25,EXPECTED_SUMS_SHA256=$(sha256sum < "$REPO/$I/010_0.25/SHA256SUMS" | cut -c1-64),$E $W/tools/wad/run_gb_relax_ibb.sbatch" > "$CUR/want"
   { [ -z "${3:-}" ] || echo "update JobId=436627 Dependency=$3"; } > "$CUR/want_sc"
   [ "$RC" = 0 ] && has "✅ 냈다 — gbstr110(510001) gbstr111(510002) gbstr010(510003)." && ! has "⛔" && cmp -s "$CUR/want" "$CUR/mock/sbatch_calls" && cmp -s "$CUR/want_sc" "$CUR/mock/scontrol_calls"
 }
-D14=14-00:00:00; A110=afterany:436457; N3=510001:510002:510003
+D7=7-00:00:00; A110=afterany:436457; N3=510001:510002:510003
 edit_origin() {  # $1 = 사본에서 돌릴 명령 — origin 끝 판을 고친다
   git clone -q "$CUR/origin.git" "$CUR/ed" && ( cd "$CUR/ed" && eval "$1" ) && gc "$CUR/ed" ed && git -C "$CUR/ed" push -q origin "$BR"
 }
 
 c01() { mk_case c01; local b; b=$(git -C "$H/work/wt_gbsep" rev-parse HEAD); paste "${1:-}"
-  chk "c01 110 이 돌고 010r2 가 기다린다 — 셋 다 110 뒤 (인자 그대로 · 네 장 · 세 장 · 세 장) · 010r2 는 넷 다음" good $D14 $A110 $A110:$N3
+  chk "c01 110 이 돌고 010r2 가 기다린다 — 셋 다 110 뒤 (인자 그대로 · 네 장 · 세 장 · 세 장) · 010r2 는 넷 다음" good $D7 $A110 $A110:$N3
   chk "c01 받은 파일 수 · 110 폴더와 임시 가지는 그대로" bash -c '[ "$(cd "$1" && find . -type f | wc -l)" = 16 ] && [ "$(git -C "$2" rev-parse HEAD)" = "$3" ] && [ -z "$(git -C "$2" status --porcelain)" ] && [ -z "$(git -C "$2" for-each-ref refs/gbfetch)" ]' _ "$W" "$H/work/wt_gbsep" "$b"
   chk "c01 화면 — 도는 GPU 잡 (CPU 잡은 안 센다) · 기다리는 잡 · 차례 · 감시 줄 · 홈 경로 없음" bash -c 'grep -qxF "  · 지금 도는 GPU 잡: gbrlx110(436457) w1h h9(437001)" "$1" && grep -qxF "  · 기다리는 GPU 잡: gbrlx010r2(436627)" "$1" && grep -qF "결정 active" "$1" && grep -qF "010r2 (잡 436627) 는 이제 gbstr110(510001) gbstr111(510002) gbstr010(510003) 다음이다" "$1" && grep -qF "watch_qe_chain_ibb.sh 510001" "$1" && ! grep -qF "$2" "$1"' _ "$CUR/out.txt" "$H"; }
 c02() { mk_case c02; printf '%s\n' "$QR2" "$QDEM" > "$CUR/mock/queue"; echo "RC=0 WALL_S=5" > "$JB/gbrlx110_436457/done.txt"; paste "${1:-}"
-  chk "c02 110 이 끝났으면 앞 잡 없이 낸다 · 010r2 는 셋 다음" good $D14 "" afterany:$N3
+  chk "c02 110 이 끝났으면 앞 잡 없이 낸다 · 010r2 는 셋 다음" good $D7 "" afterany:$N3
   mk_case c02b; printf '%s\n' "$QR2" > "$CUR/mock/queue"; paste "${1:-}"; chk "c02b 110 이 큐에도 없고 끝난 기록도 없다" refused "끝난 기록 (done.txt) 도 없다"
   mk_case c02c; rmdir "$JB/gbrlx110_436457"; paste "${1:-}"; chk "c02c 110 의 잡 폴더가 없다" refused "110 의 잡 폴더"
-  mk_case c02d; printf '%s\n' "436457 rtx3090 COMPLETING gbrlx110" "$QR2" > "$CUR/mock/queue"; paste "${1:-}"; chk "c02d 110 이 끝나는 중이면 아직 앞 잡으로 건다" good $D14 $A110 $A110:$N3; }
-c03() { mk_case c03; printf '%s\n' "$Q110" > "$CUR/mock/queue"; paste "${1:-}"; chk "c03 010r2 가 큐에 없으면 옮기지 않고 낸다" good $D14 $A110 ""
+  mk_case c02d; printf '%s\n' "436457 rtx3090 COMPLETING gbrlx110" "$QR2" > "$CUR/mock/queue"; paste "${1:-}"; chk "c02d 110 이 끝나는 중이면 아직 앞 잡으로 건다" good $D7 $A110 $A110:$N3; }
+c03() { mk_case c03; printf '%s\n' "$Q110" > "$CUR/mock/queue"; paste "${1:-}"; chk "c03 010r2 가 큐에 없으면 옮기지 않고 낸다" good $D7 $A110 ""
   mk_case c03b; printf '%s\n' "$QDEM" "436627 rtx3090 RUNNING gbrlx010r2" > "$CUR/mock/queue"; echo "RC=0 WALL_S=5" > "$JB/gbrlx110_436457/done.txt"; paste "${1:-}"; chk "c03b 010r2 가 이미 돌면 안 낸다" refused "010r2 (잡 436627) 가 이미 RUNNING 다"; }
 c04() { mk_case c04; printf '%s\n' "$Q110" "$QR2" "510000 rtx3090 PENDING gbstr111" > "$CUR/mock/queue"; paste "${1:-}"; chk "c04 하나라도 이미 걸려 있으면 안 낸다" refused "gbstr111 이 이미 큐에 있다 (잡 510000 · PENDING)"; }
 c05() { mk_case c05; mkdir "$JB/gbstr010_5"; paste "${1:-}"; chk "c05 이미 돈 폴더가 있으면 안 낸다" refused "이미 돈 폴더가 있다"; }
 c06() { mk_case c06; MOCK_SQ_RC=1 paste "${1:-}"; chk "c06 squeue 실패" refused "squeue 조회 실패"; chk "c06 아무것도 안 만듦" [ ! -e "$W" ]; }
-c07() { mk_case c07; MOCK_SI_OUT=infinite paste "${1:-}"; chk "c07 한도 없는 파티션이면 UNLIMITED" good UNLIMITED $A110 $A110:$N3
+c07() { mk_case c07; MOCK_SI_OUT=infinite paste "${1:-}"; chk "c07 한도 없는 파티션이어도 7 일" good $D7 $A110 $A110:$N3
+  mk_case c07d; MOCK_SI_OUT=3-00:00:00 paste "${1:-}"; chk "c07d 파티션이 7 일보다 짧으면 파티션 한도" good 3-00:00:00 $A110 $A110:$N3
+  mk_case c07f; MOCK_SI_OUT=7-00:00:00 paste "${1:-}"; chk "c07f 파티션이 꼭 7 일" good $D7 $A110 $A110:$N3
   mk_case c07b; MOCK_SI_OUT=23:59:59 paste "${1:-}"; chk "c07b 하루보다 짧은 파티션" refused "하루보다 짧다"
   mk_case c07c; MOCK_SI_OUT=$'14-00:00:00\n7-00:00:00' paste "${1:-}"; chk "c07c 한도가 두 가지" refused "시간 한도를 못 읽거나"
   mk_case c07e; MOCK_SI_RC=1 paste "${1:-}"; chk "c07e sinfo 실패" refused "시간 한도를 못"; }
@@ -181,11 +183,11 @@ c08() { mk_case c08 "ho,me"; paste "${1:-}"; chk "c08 HOME 에 쉼표" refused "
   mk_case c08c; LD="$LD:/a,b"; paste "${1:-}"; chk "c08c LD_LIBRARY_PATH 에 쉼표" refused "쉼표가 있다 ( LD_LIBRARY_PATH )"; }
 c09() { mk_case c09; LD="$H/apps/fakecuda/lib"; paste "${1:-}"; chk "c09 MPI 라이브러리를 못 찾음" refused "$TK_MPI_SO"
   mk_case c09b; rm "$H/apps/qe-7.4.1-gpu/bin/pw.x"; paste "${1:-}"; chk "c09b pw.x 없음" refused "ldd 가 pw.x 를 못 읽는다"
-  mk_case c09c; tk_install_qe "$H" "$CUR/bin" drv; paste "${1:-}"; chk "c09c GPU 드라이버만 없는 것은 봐준다 (로그인 노드)" good $D14 $A110 $A110:$N3
+  mk_case c09c; tk_install_qe "$H" "$CUR/bin" drv; paste "${1:-}"; chk "c09c GPU 드라이버만 없는 것은 봐준다 (로그인 노드)" good $D7 $A110 $A110:$N3
   mk_case c09d; tk_install_qe "$H" "$CUR/bin" nompi; paste "${1:-}"; chk "c09d libmpi 가 링크 안 된 pw.x" refused "libmpi 가 안 풀린다"
   mk_case c09e; rm "$H/apps/miniforge3/envs/uma/bin/python"; paste "${1:-}"; chk "c09e 입력을 만들 python 이 없다" refused "python (3.8 이상"
   mk_case c09f; printf '#!/bin/bash\nexit 1\n' > "$H/apps/miniforge3/envs/uma/bin/python"; paste "${1:-}"; chk "c09f python 이 옛 판이다" refused "python (3.8 이상"; }
-c10() { mk_case c10; mkdir -p "$W/tools/wad"; echo old > "$W/tools/wad/run_gb_relax_ibb.sbatch"; paste "${1:-}"; chk "c10 옛 파일이 있으면 새 판으로 덮는다" good $D14 $A110 $A110:$N3
+c10() { mk_case c10; mkdir -p "$W/tools/wad"; echo old > "$W/tools/wad/run_gb_relax_ibb.sbatch"; paste "${1:-}"; chk "c10 옛 파일이 있으면 새 판으로 덮는다" good $D7 $A110 $A110:$N3
   mk_case c10b; echo x > "$W"; paste "${1:-}"; chk "c10b 그 자리에 파일이 있다" refused "폴더가 아니다"
   mk_case c10c; rm -rf "$CUR/origin.git"; paste "${1:-}"; chk "c10c 가져오기 실패" refused "못 받았다"
   mk_case c10d; edit_origin 'git rm -q tools/electronic/watch_qe_chain_ibb.sh'; paste "${1:-}"; chk "c10d 가지에 파일이 없다" refused "파일을 못 풀었다"
@@ -201,14 +203,14 @@ import json, sys
 d = json.load(open(sys.argv[1], encoding="utf-8")); d["decisions"][1]["decision_state"] = "proposed"; json.dump(d, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False)
 P'; paste "${1:-}"; chk "c11e 결정이 active 가 아니다" refused "active 가 아니다 (proposed)"
   mk_case c11f; edit_origin 'printf "{}" > db/governance/decisions.json'; paste "${1:-}"; chk "c11f 원장을 못 읽는다" refused "active 가 아니다 (?)"; }
-c12() { mk_case c12; MOCK_SB_FAIL_AT=1 paste "${1:-}"; chk "c12 첫 잡부터 거절" refused "gbstr110 — sbatch 가 거절했다"; paste "${1:-}"; chk "c12 그 뒤 다시 붙이면 낸다" good $D14 $A110 $A110:$N3
+c12() { mk_case c12; MOCK_SB_FAIL_AT=1 paste "${1:-}"; chk "c12 첫 잡부터 거절" refused "gbstr110 — sbatch 가 거절했다"; paste "${1:-}"; chk "c12 그 뒤 다시 붙이면 낸다" good $D7 $A110 $A110:$N3
   mk_case c12b; MOCK_SB_FAIL_AT=2 paste "${1:-}"; chk "c12b 둘째에서 거절 — 이미 낸 것을 말하고 다시 붙이지 말라 · 010r2 는 안 건드림" part "gbstr111 — sbatch 가 거절했다" "gbstr110(510001)" 1; chk "c12b 010r2 그대로" [ "$(nsc)" = 0 ]
   mk_case c12c; MOCK_SB_BAD_AT=3 paste "${1:-}"; chk "c12c 셋째 응답이 이상하다 — 모른다고 말한다" part "접수됐는지 모른다" "gbstr110(510001) gbstr111(510002) gbstr010(?)" 3
-  mk_case c12d; MOCK_SB_TAIL=";ibb" paste "${1:-}"; chk "c12d '번호;클러스터' 꼴은 번호만" good $D14 $A110 $A110:$N3; }
+  mk_case c12d; MOCK_SB_TAIL=";ibb" paste "${1:-}"; chk "c12d '번호;클러스터' 꼴은 번호만" good $D7 $A110 $A110:$N3; }
 c13() { mk_case c13; MOCK_SC_FAIL=1 paste "${1:-}"; chk "c13 010r2 의 차례를 못 바꿨다" part "010r2 의 차례를 못 바꿨다" "gbstr110(510001) gbstr111(510002) gbstr010(510003)" 3
   mk_case c13b; MOCK_SC_KEEP=1 paste "${1:-}"; chk "c13b 바꿨다는데 큐에 안 보인다" part "앞 잡에 이 셋이 안 보인다" "gbstr110(510001) gbstr111(510002) gbstr010(510003)" 3
   mk_case c13c; MOCK_RES="ReservationName=maint StartTime=2027-01-02T09:00:00 EndTime=2027-01-03T09:00:00 Duration=1-00:00:00 Nodes=gpu[02-03] NodeCnt=2" paste "${1:-}"; chk "c13c 예약이 있으면 보여 준다 (그래도 낸다)" bash -c 'grep -qF "예약이 있다" "$1" && grep -qF "StartTime=2027-01-02" "$1" && grep -q "✅" "$1"' _ "$CUR/out.txt"; }
-c14() { mk_case c14; ACCTV=proj paste "${1:-}"; chk "c14 ACCT 를 주면 셋 다 -A 로 넘긴다" good $D14 $A110 $A110:$N3 "-A proj "; }
+c14() { mk_case c14; ACCTV=proj paste "${1:-}"; chk "c14 ACCT 를 주면 셋 다 -A 로 넘긴다" good $D7 $A110 $A110:$N3 "-A proj "; }
 c15() { mk_case c15; mkdir -p "$CUR/nb"; for x in "$CUR/bin"/*; do ln -s "$x" "$CUR/nb/"; done; rm "$CUR/nb/sbatch"; PTH="$CUR/nb:/usr/bin:/bin"; paste "${1:-}"; chk "c15 sbatch 가 없는 곳 (다른 기계) 이면 바로 멈춤" refused "sbatch 가 없다"; }
 
 # ── 실제로 돌려 본다 ─────────────────────────────────────────────────────────────────────────────────
@@ -291,7 +293,7 @@ c20() {  # 문서의 '붙일 줄' 그대로 — 스크립트를 가지에서 받
   [ "$(printf '%s\n' "$L" | wc -l)" = 1 ] && [ "$(grep -o "$S" <<< "$L" | wc -l)" = 1 ] || { chk "c20 붙일 줄이 한 줄이고 지금 스크립트의 지문을 담고 있다" false; return; }
   line() { ( cd "$H" && env -i HOME="$H" USER=tester PATH="$PTH" LD_LIBRARY_PATH="$LD" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1 SQ_WAIT=0 bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; RC=$?; }
   line "$L"; chk "c20 지문이 다르면 내지 않는다" bash -c '[ "$1" -ne 0 ] && [ "$2" = 0 ] && grep -qF "지문이 다르다 — 내지 않았다" "$3" && ! grep -q "== ①" "$3"' _ "$RC" "$(nsb)" "$CUR/out.txt"
-  line "${L/$S/$N}"; chk "c20 문서의 붙일 줄로 제출까지" good $D14 $A110 $A110:$N3; }
+  line "${L/$S/$N}"; chk "c20 문서의 붙일 줄로 제출까지" good $D7 $A110 $A110:$N3; }
 ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20"
 
 if [ "${1:-}" = --mutate ]; then
@@ -320,7 +322,13 @@ if [ "${1:-}" = --mutate ]; then
   mut c04 'gbstr*) stop' 'nomatch*) stop'
   mut c05 '[ -z "$OLD" ] || stop' 'true || stop'
   mut c06 'stop "squeue 조회 실패 — 큐를 못 본다"' 'true'
-  mut c07 'infinite|UNLIMITED) LIMIT=UNLIMITED;;' 'zzz) ;;'
+  mut c07 'infinite|UNLIMITED) ;;' 'zzz) ;;'
+  mut c01 'LIMIT=7-00:00:00;' 'LIMIT=$TL;'
+  mut c01 'LIMIT=7-00:00:00;' 'LIMIT=14-00:00:00;'
+  mut c07 '[ "${TL%%-*}" -ge 7 ] || LIMIT=$TL' 'true'
+  mut c01 '[ "${TL%%-*}" -ge 7 ] || LIMIT=$TL' 'LIMIT=$TL'
+  mut c01 '--mem="$MEM" ' ''
+  mut c01 'MEM=64G' 'MEM=0'
   mut c07 "grep -qxE '[0-9]+-[0-9]+:[0-9]+:[0-9]+\\|' ||" 'true ||'
   mut c08 '[ -z "$C" ] || stop' 'true || stop'
   mut c09 '[ -z "$NF" ] || stop' 'true || stop'
@@ -377,13 +385,14 @@ if [ "${1:-}" = --mutate ]; then
   red=0; n=${#MT[@]}
   one() {  # $1 = 번호 — 한 곳을 바꾸고 그 경우만 돌린다
     local o=${MO[$1]} src=$BLOCK b c=${MT[$1]}; [ "${MW[$1]}" = 0 ] || src=$WRP0
+    want "$c" || { echo "건너뜀 #$1"; return; }
     b=${src/"$o"/"${MN[$1]}"}; [ "$b" != "$src" ] || { echo "낱말 없음 #$1 ${o:0:70}"; return; }
     ok=0; bad=0; FAILED=""; SUB=""; case "$c" in c19?) SUB=$c; c=c19;; esac; "$c" "$b" > /dev/null 2>&1
     [ "$bad" -gt 0 ] && echo "빨강 #$1" || echo "⚠ 초록 #$1 ${MT[$1]} ${o:0:80}"
   }
   J=${JOBS_N:-4}; mkdir "$T/mr"
   for ((s = 0; s < J; s++)); do ( T=$T/mut$s; mkdir "$T"; for ((i = s; i < n; i += J)); do one "$i"; done > "$T/../mr/$s" 2>&1 ) & done; wait
-  cat "$T/mr/"* | grep -v '^빨강' ; red=$(cat "$T/mr/"* | grep -c '^빨강'); echo "변이 $red/$n 빨강"; [ "$red" = "$n" ]; exit
+  n=$((n - $(cat "$T/mr/"* | grep -c '^건너뜀'))); cat "$T/mr/"* | grep -v '^빨강\|^건너뜀' ; red=$(cat "$T/mr/"* | grep -c '^빨강'); echo "변이 $red/$n 빨강"; [ "$red" = "$n" ]; exit
 fi
 for c in $ALL; do want "$c" && "$c"; done
 echo "제출 스크립트 시험 $ok/$((ok + bad))${FAILED:+ · 실패$FAILED}"; [ "$bad" = 0 ]

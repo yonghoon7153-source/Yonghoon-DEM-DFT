@@ -180,7 +180,7 @@ tk_run_job() {  # $1 = sbatch_argv.<n> · $2 = JOBID · $3 = 로그 · 나머지
       -J) i=$((i + 1)); name=${A[$i]};;
       -c) i=$((i + 1)); cpus=${A[$i]};;
       -t|-A|-p|--qos|-N|-n) i=$((i + 1));;
-      --parsable|--dependency=*|--no-requeue|--output=*) ;;   # 대기 · 되돌리기 · 로그 자리는 흉내내지 않는다 (잡을 바로 돈다)
+      --parsable|--dependency=*|--no-requeue|--output=*|--mem=[0-9]*G) ;;   # 대기 · 되돌리기 · 로그 자리 · 메모리 한도는 흉내내지 않는다 (잡을 바로 돈다)
       -*) echo "tk_run_job: 흉내 못 내는 sbatch 인자 '$a'" > "$log"; return 90;;
       *) script=$a;;
     esac
@@ -295,9 +295,12 @@ _tk_selftest() {
   ( cd "$W/sub" && env -i PATH="$W/bin:/usr/bin:/bin" sbatch -J tkjob4 "$W/job.sh" > /dev/null )
   ( cd "$W/sub" && tk_run_job "$M/sbatch_argv.4" 7005 "$W/job5.log" ); r=$?
   _c "s12 ⛔음성 --export 없음 (= 기본 ALL) 거부 (rc 91)" '[ "$r" = 91 ]'
-  ( cd "$W/sub" && env -i PATH="$W/bin:/usr/bin:/bin" sbatch -J tkjob5 --mem=1G --export=OUTF=x "$W/job.sh" > /dev/null )
+  ( cd "$W/sub" && env -i PATH="$W/bin:/usr/bin:/bin" sbatch -J tkjob5 --exclusive --export=OUTF=x "$W/job.sh" > /dev/null )
   ( cd "$W/sub" && tk_run_job "$M/sbatch_argv.5" 7006 "$W/job6.log" ); r=$?
-  _c "s13 ⛔음성 흉내 못 내는 sbatch 인자 (--mem) 거부 (rc 90)" '[ "$r" = 90 ]'
+  _c "s13 ⛔음성 흉내 못 내는 sbatch 인자 (--exclusive) 거부 (rc 90)" '[ "$r" = 90 ]'
+  ( cd "$W/sub" && env -i PATH="$W/bin:/usr/bin:/bin" sbatch -J tkjob6 --mem=lots --export=OUTF=x "$W/job.sh" > /dev/null )
+  ( cd "$W/sub" && tk_run_job "$M/sbatch_argv.6" 7007 "$W/job7.log" ); r=$?
+  _c "s13b ⛔음성 --mem 이 숫자+G 꼴이 아니면 거부 (rc 90)" '[ "$r" = 90 ]'
   if [ "$(id -u)" = 0 ]; then
     : > "$W/ro"; chmod 0444 "$W/ro"
     printf '#!/bin/bash\n[ -w "$1" ] && echo W || echo RO\n' > "$W/wr.sh"

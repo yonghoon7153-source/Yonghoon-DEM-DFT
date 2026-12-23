@@ -375,7 +375,7 @@
     ⚠ 이 오기를 그대로 믿고 **한 번 우회 경로를 설계할 뻔했다** — env 하나만 물어보면 갈리는 것을
     "전부 없다" 로 적어 둔 게 원인이다. **없다고 쓸 때는 어디까지 봤는지 같이 적는다.**
   · ⚠ **MP 가 id 를 옮기는 중이다** — `mp-1211324` 로 물으면 `mp-aaacqxxk` 가 돌아온다. 기록엔 둘 다 남긴다.
-- **ibb** (학교 GPU 클러스터 · Slurm · 2026-12-03 ~ 2027-01-02): 파티션 rtx3090 (gpu02 · gpu03 · 노드마다 3090 24 GB × 4) · qos `rtx3090-5` (5 장 · 같은 계정을 DEM 도 쓴다 — 12-03 사용자: 배분 없이 바깥 컴퓨터 운영 세션이 쓰고 다른 곳은 자제 요청) · QE 7.4.1 GPU (cc86) · uma env · 잡 하나는 **한 노드 안에서만** (노드 나눔 2 배 느림 · k 풀은 노드를 넘기면 OOM · 12-02 실측) · 24 GB 넘는 잡은 한 노드 여러 장 평면파 나눔 (12-03 한 노드 4 장 실측: 3 장 대비 평면파 ×1.34 · 장마다 메모리 1/N · 한 장에 들어가면 k 풀 4 가 ×1.59 로 더 빠르다) · 주소 · 포트 · 계정은 저장소에 쓰지 않는다 · 셋업 `setup/new_server_ibb_setup.sh` · 실측 `kb/open_items.md` ibb 줄.
+- **ibb** (학교 GPU 클러스터 · Slurm · 2026-12-03 ~ 2027-01-02): 파티션 rtx3090 (gpu02 · gpu03 · 노드마다 3090 24 GB × 4) · qos `rtx3090-5` (5 장 · 같은 계정을 DEM 도 쓴다 — 12-03 사용자: 배분 없이 바깥 컴퓨터 운영 세션이 쓰고 다른 곳은 자제 요청) · QE 7.4.1 GPU (cc86) · uma env · 잡 하나는 **한 노드 안에서만** (노드 나눔 2 배 느림 · k 풀은 노드를 넘기면 OOM · 12-02 실측) · **`-t` 는 7 일까지 · `--mem` 을 꼭 적는다** (DEM 세션 12-23 · 1저자 확인: 파티션 화면은 14 일이지만 계정 한도에 걸려 `AssocMaxWallDurationPerJobLimit` 로 시작하지 않는다 · 안 적으면 노드 전체 515 GB 를 잡는다 · 우리 pw.x 3–4 장 잡의 실측 최대 15.4 GB → 64 GB · 7 일을 넘을 계산이면 이어 돌릴 준비를 먼저) · 24 GB 넘는 잡은 한 노드 여러 장 평면파 나눔 (12-03 한 노드 4 장 실측: 3 장 대비 평면파 ×1.34 · 장마다 메모리 1/N · 한 장에 들어가면 k 풀 4 가 ×1.59 로 더 빠르다) · 주소 · 포트 · 계정은 저장소에 쓰지 않는다 · 셋업 `setup/new_server_ibb_setup.sh` · 실측 `kb/open_items.md` ibb 줄.
 - **desktop WSL**: ORCA r2SCAN-3c (SDCP 분자 계열).
   · ⭐ **로컬 Windows 는 둘이다 — 블록을 낼 때 이름을 맞게 쓴다** (사용자 2026-12-01 *'여기서 하는건 hit 아니고 lab이야'* · 내가 lab 을 'hit WSL' 로 불렀다):
     **lab** = `yonghoon71@DESKTOP-IK8J81H` (Windows 사용자 Administrator · 로컬 체크아웃 `$DFT_REPO` · `dftpull` · litdb PDF 는 `~/litdb-api/litdb/inbox` · 바탕화면 '우주 관련' · api-pilots) ·
@@ -392,6 +392,7 @@
   ⛔ **`FETCH_HEAD` 는 worktree 마다 따로다** (2026-11-02 gabia) — 메인에서 `fetch` 하고 다른 worktree 에서 `checkout --detach FETCH_HEAD` 하면
   그 worktree 엔 FETCH_HEAD 가 없어 `--detach does not take a path argument 'FETCH_HEAD'` 로 멈춘다. ⇒ **있는 worktree 를 올릴 때는 `git -C $W fetch … && git -C $W checkout --detach FETCH_HEAD`** (받기와 쓰기를 같은 worktree 에서) ·
   새로 만들 때만 `git -C <메인> fetch … && git -C <메인> worktree add --detach $W FETCH_HEAD` (그 FETCH_HEAD 는 메인 것이라 맞다).
+  ⛔ **kgy 줄은 `--filter=blob:none` 사본을 새로 만들지 말고 `~/lldvar` 를 쓴다** (2026-12-23) — 옛 git 은 그 사본에서 `read-tree` · `archive` 를 하면 파일을 **하나씩** 받다가 `Too many open files` 로 멈춘다 (git 2.25.1 로 재현 · 2.43 은 안 그렇다).
   ⚠ kgy 의 `~/lldvar` 는 메인이 아니라 **`/home/kgy/Yonghoon-DEM-DFT` 의 linked worktree** 다 (`.git` 이 **파일**) — 가드는 `[ -d ~/lldvar/.git ]` 말고 `git -C ~/lldvar rev-parse --git-dir` 로 묻는다 (2026-10-12 `-d` 가드가 kgy 업로드를 막았다). gabia `/data/work/repo` 는 메인 (`.git` 폴더). push 는 두 기계 다 자격 증명을 묻는다.
 - ⛔ **tmux 창의 셸(pane pid)을 `kill -STOP` 하면 tmux 가 곧바로 그 프로세스 그룹을 CONT 한다** (2026-09-26 gabia 에서 두 번 헛발질 ·
   tmux 3.4 로 재현). 러너를 얼려 다음 점을 못 띄우게 하려면 **러너 스크립트 bash(창 셸의 자식)만** STOP 하고 `ps -o stat=` 가 `T` 인지 본다 —
