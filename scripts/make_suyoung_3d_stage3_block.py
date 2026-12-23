@@ -43,7 +43,7 @@ COMMIT, CODE_TGZ = two.COMMITS["2c"], "stage3_code.tgz"
 ENGINE = two.ENGINE
 CODE = {q: two.CODE_NOW[q] for q in (ENGINE, "scripts/suyoung_3d_am_benchmark.py", "scripts/suyoung_3d_stage4_dev.py", "scripts/additives.py")}
 VERSIONS = two.VERSIONS                             # Python, NumPy, Taichi: those of the earlier runs there
-HOURS, DISK_GB, MEMORY_MIB = 24, 40, 20000          # time limit of a job; free disk; free memory of the card before the start (the largest pool asked for: 18 GB)
+HOURS, DISK_GB, MEMORY_MIB = 24, 40, 18000          # time limit of a job; free disk; free memory of the card before the start (the largest pool asked for: 16 GB, fields 12.2 GB)
 LINKS = {1: 5, 2: 3, 3: 2}                          # jobs that follow each other in one line, by the number of lines: enough for the longest walk (about 120 hours of a card)
 SLOWER = 1.39                                       # step of the fixed engine / of the old one, registered bed on the card (block 2c, 2026-12-23: 67.9 against 48.7 ms)
 
@@ -63,7 +63,7 @@ CHECKS = dict(cells=dict(what="격자 (작은 상자 · 12 ↔ 16 칸)", runs=["
               hold=dict(what="유지 (두 배)", runs=["near", "q_hold2"], line_pct=0.5))
 # room for the colours and the lists of the contact nodes: counted in pressed pilot beds (stage3 folder, trial.md); what lacks all the same is given on the way
 ROOM = {8: dict(colours=23, list_fraction=0.8), 12: dict(colours=15, list_fraction=0.6), 16: dict(colours=12, list_fraction=0.45)}
-POOL_GB = dict(p1=12, p2=12, p3=12, small=8, wide=18, tall=12)
+POOL_GB = dict(p1=12, p2=12, p3=12, small=8, wide=16, tall=12)
 POROSITY_AT_30_MPA, HOLD_STEPS_10_UM_12_CELLS = 42.0, 95_000                                                 # for the time table alone [estimates]
 
 
@@ -92,7 +92,7 @@ def plan(tiny=None):
     lids = dict(main=dict(mach=0.01, slow_at=0.10, slow_factor=0.5, servo_kp=2.0),                             # Mach 0.01 up to 30 MPa, then 0.005; in the hold 1 % short -> Mach 1e-4
                 half=dict(mach=0.01, slow_at=0.10, slow_factor=0.25, servo_kp=4.0))                            # after 30 MPa Mach 0.0025; the way there and the hold as they are
     beds = {f"{q}@{c}": bed_numbers(q, c, PACKS[q]) for q, c in (("p1", 12), ("p2", 12), ("p3", 12), ("small", 12), ("small", 16), ("p1", 8), ("wide", 8), ("tall", 8))}
-    out = dict(label=LABEL, physics_result=False, stage=STAGE, arch="cuda", threads=None, versions=VERSIONS, memory_mib=MEMORY_MIB, code=dict(commit=COMMIT, files=dict(CODE)), env=dict(TI_FAST_MATH="0"),
+    out = dict(label=LABEL, physics_result=False, stage=STAGE, arch="cuda", threads=None, versions=VERSIONS, memory_mib=MEMORY_MIB, disk_gb=10, code=dict(commit=COMMIT, files=dict(CODE)), env=dict(TI_FAST_MATH="0"),
                engine=dict(contact_rule="simultaneous", touch_rule="local_gap", wall_touch_rule="local_gap", transfer="double"), pace=dict(beat_s=20, poll_s=20, lost_s=900), state_every_steps=10000,
                start_solid=0.30, target_gpa=0.30, damp_hold=0.05, hold_most=200000, still=dict(steps=10000, pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1), cut_um=2.0, lids=lids, packs={k: dict(v) for k, v in PACKS.items()},
                beds=beds, walk=dict(grid=list(GRID), goal_pct=11.5, mu=0.5, cells=12, first="p1", tries=2, fall_pct=0.5, mean_pct=[10.5, 12.5], each_pct=[9, 14],
@@ -110,12 +110,12 @@ def make_tiny(p, kind):
     engine's clock lets it, it stands still after 200 steps, windows and lines are wide.  kind: 'value': the walk ends with one; 'leaves': the goal lies beyond the grid."""
     import suyoung_3d_stage3_run as rn
     cells = {8: 4, 12: 4, 16: 5}
-    p.update(label=p["label"] + f" / TINY_TRIAL {kind}", arch="cpu", threads=1, memory_mib=0, state_every_steps=400, hold_most=6000, cut_um=0.3, still=dict(steps=200, pressure_mpa=[270, 330], apart_mpa=30, porosity_pct=1.5),
+    p.update(label=p["label"] + f" / TINY_TRIAL {kind}", arch="cpu", threads=1, memory_mib=0, disk_gb=0, state_every_steps=400, hold_most=6000, cut_um=0.3, still=dict(steps=200, pressure_mpa=[270, 330], apart_mpa=30, porosity_pct=1.5),
              pace=dict(beat_s=0.5, poll_s=1.0, lost_s=20.0), packs={k: dict(q, sha256=rn.pack_sha256(rn.grains(q["n"], q["side_um"], q["seed"], p["start_solid"])[0])) for k, q in TINY_PACKS.items()})
     for q in p["lids"].values():
         q["mach"] = 0.018
     w = p["walk"]
-    w.update(cells=cells[12], check_runs=[dict(q, cells=cells[q["cells"]]) for q in w["check_runs"]], mean_pct=[5, 18], each_pct=[1, 25], fall_pct=3.0)
+    w.update(goal_pct=10.0, cells=cells[12], check_runs=[dict(q, cells=cells[q["cells"]]) for q in w["check_runs"]], mean_pct=[5, 18], each_pct=[1, 25], fall_pct=3.0)
     for q in w["checks"].values():
         q["line_pct"] = 15.0
     if kind == "leaves":

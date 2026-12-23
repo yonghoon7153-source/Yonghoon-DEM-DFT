@@ -10,10 +10,14 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU, no registered 
   Judge       made-up returns of the real plan: the endings, every line missed, foreign and incomplete returns refused
   Blocks      the finished block is what the generator makes and keeps the rules; its engine is that of block 2c; what was taken over from its runner is still the same
   Paste       the block in an empty home of a stand-in cluster: writes, checks, submits nothing; lines of jobs beside other jobs; what keeps them back; stop, collect
-  Engine      (needs Taichi) the lid program of the plan in the engine's own schedule; the commands of the real plan; a tiny bed pressed, cut, gone on, held twice as long, read
+  Schedule    (needs Taichi) the lid program of the plan in the engine's own schedule; what the real plan gives the engine
+  Press       (needs Taichi) a tiny bed pressed, cut, gone on, held twice as long, read
+  EndToEnd    (slow, needs Taichi) the block with tiny beds, pasted, submitted beside other jobs, cut, a node going down, a run that breaks down; three endings; collected, judged
 
   python scripts/test_suyoung_3d_stage3.py                 all but the slow part (parts with Taichi only where it is installed)
   python scripts/test_suyoung_3d_stage3.py --selftest      the quick part alone (NumPy only)
+  python scripts/test_suyoung_3d_stage3.py --slow EndToEnd [--keep FOLDER]       about 20 minutes, two processor threads.  GPU2_TEST_PYTHON = interpreter with the versions of the
+                                                           cluster (else this one); --keep leaves the trial in FOLDER
 """
 from __future__ import annotations
 
@@ -46,7 +50,7 @@ ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 os.environ.setdefault("TI_SKIP_VERSION_CHECK", "ON")
-SELFTEST = "--selftest" in sys.argv
+SELFTEST, SLOW, KEEP = "--selftest" in sys.argv, "--slow" in sys.argv, None
 HERE_TAICHI = importlib.util.find_spec("taichi") is not None
 
 import make_suyoung_3d_stage3_block as mk  # noqa: E402
@@ -558,7 +562,7 @@ def stand_in_press(g, run):
     frames, report, profile = made_up_frames(p, spec, inner, None if base is None else base["steps_hold"])
     before = g.receipt_of(name) or dict(parts=[], go_on_from=None)
     done = json.loads((g.BEDS / before["go_on_from"]).read_text())["done"] if before["go_on_from"] else 0
-    parts, n = before["parts"], len(before["parts"]) + 1
+    parts, n = before["parts"], 1 + max([int(m.group(1)) for f in g.files_of(name) for m in [re.search(r"\.part(\d+)\.", f.name)] if m], default=0)       # as the engine counts them
     if parts and parts[-1]["schedule"] is None or not parts:
         def save(what, status, code, schedule=None):
             f = g.BEDS / f"{name}.part{n}.state_{what}.npz"
@@ -581,6 +585,8 @@ def stand_in_press(g, run):
                 if i == 30 and rec["failed"] < how["breaks"].get(run, 0):
                     save("failed_step_600", "SURFACE_POINTS_LOST: 9 of 9", 5)
                     return 5
+                if i == 35 and how["dies"].get(run, 0) > sum(q[0] == run for q in map(str.split, (g.RUN / "pressed.txt").read_text().splitlines())) - 1:
+                    raise MemoryError("made up")
                 if i == 25 and how["crowded"].get(run, 0) > dict(p["beds"][f"{spec['pack']}@{spec['cells']}"], **rec["room"])["colours"]:
                     print("COLOURS_NOT_ENOUGH: needed now SE 17; there 15")
                     return save("stopped_step_500", "COLOURS_NOT_ENOUGH: needed now SE 17; there 15", 4)
@@ -620,7 +626,7 @@ class Lanes(Temp):
         (folder / "bin/squeue").chmod(0o755)
 
     def answers(self, folder=None, **k):
-        ((folder or self.here) / "answers.json").write_text(json.dumps(dict(dict(middle=0.36, zero=0.43, seconds=0.05, runs={}, breaks={}, crowded={}, restless=None), **k)))
+        ((folder or self.here) / "answers.json").write_text(json.dumps(dict(dict(middle=0.36, zero=0.43, seconds=0.05, runs={}, breaks={}, crowded={}, dies={}, restless=None), **k)))
 
     def start(self, name, job="1", folder=None):
         folder = folder or self.here
@@ -746,6 +752,7 @@ class Lanes(Temp):
         rec = json.loads((self.here / "out/beds/mu05_y33_p1.json").read_text())
         self.assertEqual([(q["status"], q["used_to_step"]) for q in rec["parts"]][0], ("NO_END_WRITTEN", 800))
         self.assertEqual(self.item("mu05_y33_p1")["failed"], 0)                                                 # a machine that went down is no failure of the run
+        self.assertEqual([q.get("status") for q in self.item("mu05_y33_p1")["attempts"]], [None, "DONE"])
         self.assertEqual(self.judged().walk["ending"], "VALUE")
         self.assertLess(time.time() - t0, 100)
 
@@ -812,7 +819,7 @@ class Lanes(Temp):
         self.assertIn("스스로 멈춘 런: confirm_p1 (1 번) · mu05_y33_p2 (1 번)", said)
         r = self.judged()
         self.assertEqual(r.walk["ending"], "VALUE")
-        self.assertIn("스스로 멈춘 런: confirm_p1 (1 번:", jd.report(r))
+        self.assertIn("스스로 멈춘 런: confirm_p1 (1 번: SURFACE_POINTS_LOST: 9 of 9", jd.report(r))
 
     def test_a_run_that_breaks_down_twice(self):
         self.answers(breaks=dict(mu05_y33_p2=2))
@@ -825,6 +832,37 @@ class Lanes(Temp):
         self.assertEqual((code, said.splitlines()[0]), (0, "보류"))
         r = self.judged()
         self.assertEqual((r.walk["ending"], r.walk["value_gpa"]), ("HOLD", None))
+
+    def test_a_crash_is_no_failure_of_the_run(self):
+        """The program died (disk, card, a mistake of its own): the run goes on from its last state; nothing about it is held against the value."""
+        self.answers(dies=dict(mu05_y33_p3=1))
+        self.assertEqual(self.call("lane 1")[0], 0)
+        rec = self.item("mu05_y33_p3")
+        self.assertEqual((rec["status"], rec["failed"], rec["engine_name"], [q["status"] for q in rec["attempts"]]), ("DONE", 0, "mu05_y33_p3", ["CRASHED", "DONE"]))
+        self.assertIn("MemoryError: made up", rec["attempts"][0]["why"])
+        self.assertEqual([q["used_to_step"] for q in json.loads((self.here / "out/beds/mu05_y33_p3.json").read_text())["parts"]][0], 400)          # from the last state on the way
+        self.assertEqual(self.judged().walk["ending"], "VALUE")
+
+    def test_a_run_that_crashes_again_and_again(self):
+        """Two crashes in the hands of one lane: it does the rest, then says so and goes; no ending is made up of it.  The next job tries again."""
+        self.answers(dies=dict(mu05_y33_p3=3))
+        code, said = self.call("lane 1")
+        self.assertEqual(code, 1, said)
+        self.assertEqual([q[0] for q in self.pressed()].count("mu05_y33_p3"), 2)
+        self.assertEqual({q[0] for q in self.pressed()}, {"mu05_y33_p1", "mu05_y33_p2", "mu05_y33_p3", "mu00_y40_p1", "mu00_y49_p1"})          # what did not hang on it
+        self.assertEqual((self.item("mu05_y33_p3")["status"], self.call("over")[0]), ("CRASHED", 1))
+        self.assertIn("⛔ 멈춤 (세션에 알리기) — 프로그램이 두 번 죽은 런만 남음: mu05_y33_p3", self.call("status")[1])
+        code, said = self.call("lane 1", job="2")                                                             # the third crash, then it goes through
+        self.assertEqual(code, 0, said + json.dumps(self.item("mu05_y33_p3"), indent=1))
+        self.assertEqual(self.judged().walk["ending"], "VALUE")
+
+    def test_no_room_on_the_disk(self):
+        p = json.loads((self.here / "plan.json").read_text())
+        (self.here / "plan.json").write_text(json.dumps(dict(p, disk_gb=10 ** 9)))
+        code, said = self.call("lane 1")
+        self.assertEqual(code, 1)
+        self.assertIn("GB 만 남음", said)
+        self.assertFalse((self.here / "pressed.txt").exists())
 
     def test_a_lid_that_does_not_come_to_rest(self):
         self.answers(restless="mu05_y40_p3")
@@ -935,7 +973,8 @@ def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=N
         spec = todo[0]
         run, n = spec["run"], failed.get(spec["run"], 0)
         name = run if not n else f"{run}_2"
-        rec = dict(run=run, spec=spec, status="DONE" if n < 2 else "FAILED", failed=n, lost=0, engine_name=name, room={}, states=[], why="" if n < 2 else "SURFACE_POINTS_LOST", attempts=[dict(log=f"{run}.1.log", seconds=3600.0, exit_code=0, engine_name=name)])
+        rec = dict(run=run, spec=spec, status="DONE" if n < 2 else "FAILED", failed=n, engine_name=name, room={}, states=[], why="" if n < 2 else "SURFACE_POINTS_LOST",
+                   attempts=[dict(status="FAILED", why="SURFACE_POINTS_LOST: 9", seconds=0.0)] * n + ([] if n >= 2 else [dict(log=f"{run}.1.log", seconds=3600.0, exit_code=0, engine_name=name, status="DONE", why="")]))
         f[f"out/runs/{run}.json"] = rec
         f[f"out/claims/{run}.1/end.json"] = dict(status=rec["status"])
         if n >= 2:
@@ -1166,7 +1205,7 @@ class Blocks(Temp):
     def test_what_was_taken_over_is_still_the_same(self):
         """The runner travels alone, so it brings copies of small functions of the runner of block 2c along."""
         import suyoung_3d_engine_gpu2_run as two
-        for name in ("read", "sha256", "now", "of_another_plan", "fast_math_here", "arithmetic", "probe", "card", "machine_names", "clean"):
+        for name in ("sha256", "now", "of_another_plan", "fast_math_here", "arithmetic", "probe", "card", "machine_names", "clean"):
             self.assertEqual(inspect.getsource(getattr(rn, name)), inspect.getsource(getattr(two, name)), name)
         self.assertEqual(rn.ALONE, two.ALONE)
 
@@ -1671,8 +1710,182 @@ print(r['status'])
         self.assertEqual(rows(one / "plain/r.part1.frames.jsonl"), rows(one / "out/beds/r.part1.frames.jsonl"))
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+BREAKS = '''
+"""Only in the trial: the run named in FAKE_BREAK (RUN:TIMES) breaks down in the middle, so many times."""
+import json, os, sys, threading, time
+def spoil():
+    while not hasattr(sys.modules.get("suyoung_3d_engine_v2"), "run_bed"):
+        time.sleep(0.002)
+    m = sys.modules["suyoung_3d_engine_v2"]
+    frame0 = m.Engine.frame
+    def frame(self):
+        if self.steps > 600:
+            raise m.EngineStop("SURFACE_POINTS_LOST: made up")
+        return frame0(self)
+    m.Engine.frame = frame
+argv = getattr(sys, "orig_argv", [])
+if os.environ.get("FAKE_BREAK") and "press" in argv:
+    run, times = os.environ["FAKE_BREAK"].split(":")
+    if argv[-1] == run and json.load(open(f"out/runs/{run}.json"))["failed"] < int(times):
+        threading.Thread(target=spoil, daemon=True).start()
+'''
+
+
+@unittest.skipUnless(SLOW and g2.WITH_TAICHI, "slow part (--slow), needs Taichi")
+class EndToEnd(Temp):
+    """The whole way with tiny beds.  The numbers mean nothing; that the way holds together, and that what was cut comes to the same numbers, is what is tested."""
+
+    def setUp(self):
+        super().setUp()
+        if KEEP:
+            self.d = Path(KEEP) / self._testMethodName
+            shutil.rmtree(self.d, ignore_errors=True)
+            self.d.mkdir(parents=True)
+        r = subprocess.run([g2.SERVER_PYTHON, "-c", "import importlib.metadata as m, sys; print('%d.%d' % sys.version_info[:2], m.version('numpy'), m.version('taichi'))"], capture_output=True, text=True)
+        patch = mock.patch.object(mk, "VERSIONS", r.stdout.split())
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.c = Cluster(self.d / "home", f'#{chr(33)}/bin/bash\nexec "{g2.SERVER_PYTHON}" "$@"\n', FAKE_SLURM_RUNS="1", FAKE_SEATS="4", FAKE_SQUEUE_MORE=g2.OTHERS)
+        (self.d / "made_up").mkdir()
+        (self.d / "made_up/sitecustomize.py").write_text(BREAKS)
+        self.c.env["PYTHONPATH"] = str(self.d / "made_up")
+        self.addCleanup(self.stop_all)
+        self.said, self.run_ = [], self.c.home / mk.RUN_FOLDER
+
+    def stop_all(self):
+        for q in self.c.jobs().values():
+            if q["state"] in ("RUNNING", "PENDING") and q.get("pid"):
+                try:
+                    os.killpg(q["pid"], signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+        f = self.c.d / "jobs.json"
+        if f.exists():
+            f.write_text(json.dumps({k: dict(v, state="CANCELLED" if v["state"] == "PENDING" else v["state"]) for k, v in json.loads(f.read_text()).items()}))
+
+    def say(self, what, r):
+        self.said.append(f"$ {what}\n{r.stdout}{r.stderr}")
+        return r
+
+    def item(self, run):
+        return json.loads((self.run_ / f"out/runs/{run}.json").read_text())
+
+    def finish(self, kind, ending, *words):
+        r = self.say("collect", self.c.tool("collect"))
+        self.assertEqual(r.returncode, 0, "\n".join(self.said))
+        r = self.say("judge", subprocess.run([sys.executable, "-B", str(HERE / "suyoung_3d_stage3_judge.py"), str(self.run_ / "stage3_return.tgz"), "--tiny", kind], capture_output=True, text=True))
+        if KEEP:
+            (self.d / "said.txt").write_text("\n".join(self.said), encoding="utf-8")
+        back = jd.Return(self.run_ / "stage3_return.tgz", kind)
+        text = jd.report(back)
+        self.assertEqual(back.walk["ending"], ending, text)
+        for q in words:
+            self.assertIn(q, text)
+        with self.assertRaises(jd.Refused):                                                                  # never taken for a return of the cluster
+            jd.Return(self.run_ / "stage3_return.tgz")
+        return back
+
+    def paste(self, kind):
+        r = self.say(f"(block pasted · {kind})", self.c.paste(with_repository(mk.block(kind))))
+        self.assertIn("✅ 점검 모두 통과", r.stdout, r.stdout + r.stderr)
+        self.assertEqual(self.c.jobs(), {})
+
+    def test_value(self):
+        """Two cards beside another calculation.  Jobs of 100 seconds: cut again and again, the next one in the line goes on.  One run breaks down once; one node goes down.  Ends with a value."""
+        self.paste("value")
+        r = self.say("start    (jobs of 100 s, SIGTERM 15 s before; mu05_y33_p2 made to break down once)", self.c.tool("start", FAKE_LIMIT_S="100", FAKE_LEAD_S="15", FAKE_BREAK="mu05_y33_p2:1"))
+        self.assertIn("✅ 냄", r.stdout, r.stdout + r.stderr)
+        # a node goes down: every process of one job is gone in the middle of a run that has a state on the way
+        t0, killed = time.time(), None
+        while killed is None:
+            self.assertLess(time.time() - t0, 400)
+            time.sleep(0.1)
+            for f in (self.run_ / "out/runs").glob("*.json") if (self.run_ / "out/runs").exists() else []:
+                rec = json.loads(f.read_text())
+                beds = json.loads((self.run_ / f"out/beds/{rec['engine_name']}.json").read_text()) if (self.run_ / f"out/beds/{rec['engine_name']}.json").exists() else {}
+                q = self.c.jobs().get(rec["attempts"][-1]["job"] if rec["attempts"] else "", {})
+                if rec["status"] == "RUNNING" and beds.get("status") == "RUNNING" and beds.get("go_on_from") and "state_step" in beds["go_on_from"] and q.get("state") == "RUNNING" and rec["run"] != "mu05_y33_p2":
+                    killed = (rec["run"], q["id"])
+                    os.killpg(q["pid"], signal.SIGKILL)
+                    break
+        self.said.append(f"(the node of job {killed[1]} went down while it pressed {killed[0]})\n")
+        for i in range(30):
+            if i % 3 == 0:
+                self.say("status", self.c.tool("status"))
+            t0 = time.time()
+            while any(q["state"] in ("PENDING", "RUNNING") for q in self.c.jobs().values()) and time.time() - t0 < 45:
+                time.sleep(0.5)
+            if not any(q["state"] in ("PENDING", "RUNNING") for q in self.c.jobs().values()):
+                r = self.say("start", self.c.tool("start", FAKE_LIMIT_S="100", FAKE_LEAD_S="15"))                 # the lines are used up: the same words again
+                if "낼 것이 없음" in r.stdout:
+                    break
+        self.assertIn("낼 것이 없음", r.stdout, "\n".join(self.said))
+        self.say("status", self.c.tool("status"))
+        self.assertLessEqual(max(q.get("beside", 0) for q in self.c.jobs().values()), 1)                          # never more than two of ours at a time
+        self.assertEqual(self.c.calls("scancel"), [])
+        back = self.finish("value", "VALUE", "이 기계에서 만든 아주 작은 시험이다", "스스로 멈춘 런: mu05_y33_p2 (1 번")
+        rec = self.item("mu05_y33_p2")
+        self.assertEqual((rec["status"], rec["failed"], [q["exit_code"] for q in rec["attempts"]].count(5), rec["engine_name"]), ("DONE", 1, 1, "mu05_y33_p2_2"))
+        ends = {d.name: json.loads((d / "end.json").read_text())["status"] if (d / "end.json").exists() else "LOST" for d in (self.run_ / "out/claims").iterdir()}
+        self.assertIn("LOST", ends.values())
+        self.assertGreaterEqual(sum(v == "CUT" for v in ends.values()), 2, ends)
+        done = [q.rsplit(".", 1)[0] for q, v in ends.items() if v == "DONE"]
+        self.assertEqual((len(done), sorted(set(done))), (len(set(done)), sorted(back.read)))                      # every run done exactly once
+        # what was cut or lost has the numbers of the same run in one go
+        ref, compared = self.d / "in_one_go", []
+        shutil.copytree(self.run_, ref, ignore=shutil.ignore_patterns("out", "logs", "ticache", "*.tgz"))
+        for run in sorted({q.rsplit(".", 1)[0] for q, v in ends.items() if v in ("CUT", "LOST")} | {killed[0]})[:4]:
+            if self.item(run)["spec"]["lid"] == "longer":
+                continue
+            with mock.patch.object(rn, "OUT", ref / "out"):
+                rn.note(dict(rn.ledger(run), spec=self.item(run)["spec"], attempts=[{}], room=dict(list_fraction=2.0)))
+            q = subprocess.run([g2.SERVER_PYTHON, "-B", "s3_run.py", "press", run], cwd=ref, env=dict(self.c.env, TI_FAST_MATH="0", TI_SKIP_VERSION_CHECK="ON", TI_OFFLINE_CACHE_FILE_PATH=str(self.d / "cache")), capture_output=True, text=True, timeout=900)
+            self.assertEqual(q.returncode, 0, q.stdout[-800:] + q.stderr[-800:])
+            one, two = json.loads((ref / f"out/readings/{run}.json").read_text()), json.loads((self.run_ / f"out/readings/{run}.json").read_text())
+            same = lambda q: {k: v for k, v in q.items() if k not in ("read", "state", "engine_name")}
+            self.assertEqual(same(one), same(two), run)
+            with mock.patch.multiple(rn, BEDS=ref / "out/beds"):
+                a = rn.curve_text(rn.frames_of(run))
+            self.assertEqual(a, (self.run_ / f"out/curves/{self.item(run)['engine_name']}.csv").read_text(), run)
+            parts = len(json.loads((self.run_ / f"out/beds/{self.item(run)['engine_name']}.json").read_text())["parts"])
+            compared.append(f"{run}: {a.count(chr(10)) - 1} frames, {parts} parts here and 1 in one go: every number of the curve and of the reading the same")
+        self.assertTrue(compared)
+        self.said.append("\n".join(compared))
+        self.assertTrue(any("list_fraction" in self.item(q)["room"] for q in back.read), "the lists were never too short")
+        if KEEP:
+            (self.d / "said.txt").write_text("\n".join(self.said), encoding="utf-8")
+
+    def through(self, kind, **env):
+        self.paste(kind)
+        self.say("start", self.c.tool("start", **env))
+        self.c.wait(1500)
+        self.say("status", self.c.tool("status"))
+
+    def test_leaves(self):
+        """The goal lies beyond the grid: no value."""
+        self.through("leaves")
+        back = self.finish("leaves", "NOT_REACHED", "창에 못 닿음")
+        self.assertFalse([q for q in back.read if q.startswith(("confirm", "q_"))])
+
+    def test_fails(self):
+        """A run that breaks down twice: held back, nothing else is begun."""
+        self.through("value", FAKE_BREAK="mu05_y33_p2:2")
+        self.finish("value", "HOLD", "기술 실패가 다시 해도 남음: mu05_y33_p2")
+        self.assertEqual([q["exit_code"] for q in self.item("mu05_y33_p2")["attempts"]], [4, 5, 5])               # 4: its lists were too short on purpose, it got more and went on
+
+
 def main():
-    unittest.main(argv=[a for a in sys.argv if a != "--selftest"], verbosity=1)
+    global KEEP
+    argv = [a for a in sys.argv if a not in ("--selftest", "--slow")]
+    if "--keep" in argv:
+        at = argv.index("--keep")
+        KEEP = str(Path(argv[at + 1]).resolve())
+        del argv[at:at + 2]
+    if SELFTEST and len(argv) == 1:
+        argv += ["Plan", "Walk", "StandStill", "Reading", "Judge", "Blocks"]
+    unittest.main(argv=argv, verbosity=1)
 
 
 if __name__ == "__main__":

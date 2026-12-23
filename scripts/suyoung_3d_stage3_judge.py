@@ -212,7 +212,7 @@ def report(r, tgz=None):
             mean = w["arms"][arm]["mean"].get(y)
             out += f"| {words} | {y} | " + " · ".join("–" if q is None else f"{q:.2f}" for q in each) + f" | {'–' if mean is None else format(mean, '.2f')} |\n"
     zero = w["arms"]["mu00"]
-    out += f"\n- 마찰 0: " + dict(BETWEEN="11.5 % 가 이웃 두 점 사이에 듦", ENOUGH="세 점 안에 11.5 % 를 사이에 두지 못함", END_OF_GRID="격자의 끝에 닿음", BROKE="기술 실패가 다시 해도 남음", OPEN="덜 끝남", WRONG_WAY="")[zero["state"]]
+    out += f"\n- 마찰 0: " + dict(BETWEEN=f"{g['goal_pct']:g} % 가 이웃 두 점 사이에 듦", ENOUGH=f"세 점 안에 {g['goal_pct']:g} % 를 사이에 두지 못함", END_OF_GRID="격자의 끝에 닿음", BROKE="기술 실패가 다시 해도 남음", OPEN="덜 끝남", WRONG_WAY="")[zero["state"]]
     if zero["state"] == "BETWEEN":
         grid, i = g["grid"], zero["pair"]
         out += f" → 곧게 이으면 {rn.between(grid[i], zero['mean'][f'{grid[i]:.2f}'], grid[i + 1], zero['mean'][f'{grid[i + 1]:.2f}'], g['goal_pct']):g} GPa (충전 하나 · 확인하지 않은 값)"
@@ -232,7 +232,7 @@ def report(r, tgz=None):
     early = [f"{run} {q['early']}" for run, q in r.read.items() if q["early"]]
     if early:
         out += "\n- 기공이 5 %p 내려가기 전에 30 MPa 를 넘은 프레임 (느슨한 침대의 부딪힘 · 엔진의 규칙대로 판은 그대로 빨랐다): " + " · ".join(early) + "\n"
-    broke = [f"{run} ({q['failed']} 번: {(q.get('why') or '')[-160:].strip()})".replace("|", "/").replace("\n", " ") for run, q in r.runs.items() if q["failed"]]
+    broke = [f"{run} ({q['failed']} 번: {' / '.join(a.get('why', '')[:120].strip() for a in q['attempts'] if a.get('status') == 'FAILED')})".replace("|", "/").replace("\n", " ") for run, q in r.runs.items() if q["failed"]]
     if broke:
         out += "\n- 스스로 멈춘 런: " + " · ".join(broke) + "\n"
     out += "\n### 시간\n\n| 런 | 점 | 걸음 | 한 걸음 (ms) | 시간 | 카드 메모리 (GiB) |\n|---|---|---|---|---|---|\n"
@@ -243,7 +243,7 @@ def report(r, tgz=None):
         clocks = [r.json(f) for f in sorted(r.files) if re.fullmatch(rf"out/clock/{run}\.\d+\.json", f)]
         steps, used = sum(c["steps"] for c in clocks), [c["memory_used_mib"] for c in clocks if c.get("memory_used_mib")]
         points = r.read[run]["points"] if run in r.read else None
-        out += f"| {run} | {'–' if points is None else format(points, ',')} | {steps:,} | {1e3 * sum(c['steps'] * (c['s_per_step'] or 0) for c in clocks) / steps if steps else math.nan:.1f} | {spent / 3600:.2f} | {max(used) / 1024 if used else math.nan:.1f} |\n"
+        out += f"| {run} | {'–' if points is None else format(points, ',')} | {steps:,} | {1e3 * sum(c['steps'] * (c['s_per_step'] or 0) for c in clocks) / steps if steps else math.nan:.1f} | {spent / 3600:.2f} | {format(max(used) / 1024, '.1f') if used else '–'} |\n"
     out += f"\n카드 시간 모두 {total / 3600:.1f}.\n"
     if r.manifest.get("runner_sha256") != hashlib.sha256(mk.RUNNER.read_bytes()).hexdigest():
         out += "\n이 묶음을 만든 실행기는 지금 이 트리의 것과 다르다 (계획과 엔진은 같다).\n"

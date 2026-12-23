@@ -15,7 +15,8 @@ Which runs may start: walk() alone says it, from what was read so far.  It is a 
 One run, one lane: every attempt at a run is a folder of its own, out/claims/RUN.1, .2, ..; the disk makes a folder only once.  An attempt ends with end.json.  One whose job has left
 the queue without that (a node went down) is taken up again from its last state.  A lane that finds a later attempt at its run was taken for dead: it lets go at once.
 A run that breaks down (the engine stops, the target is not reached, the lid does not come to rest) is done once more from the start; its pieces have the ending _2 then.
-More colours or lists than there are is no failure: the engine says what it needs, the run goes on with that, its numbers do not depend on it.
+No failure of the run, and never counted as one: a cut, a machine that went down, a crash of the program (a full disk, a card that gives up): the run goes on from its last state; a lane
+that saw a run crash twice leaves it to others and says so.  Nor is too little room for colours or lists: the engine says what it needs, its numbers do not depend on it.
 The engine is not changed.  Three things are put around it here: the hold ends when the lid stands still; the arithmetic is looked up after Taichi's start; the floor pressure of a
 frame is handed to the lid program.
 
@@ -31,6 +32,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import socket
 import subprocess
@@ -297,7 +299,14 @@ def hold_until_still(eng, rule, asked_steps=None):
 # --- files ----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def read(path):
-    return json.loads(Path(path).read_text())
+    """A JSON file.  Another machine may be putting a new one in its place at this very moment, and a shared disk then stumbles for a second: asked again."""
+    for left in (4, 3, 2, 1, 0):
+        try:
+            return json.loads(Path(path).read_text())
+        except (OSError, ValueError):
+            if not left or not Path(path).exists():
+                raise
+            time.sleep(0.5)
 
 
 def write(path, doc):
@@ -327,7 +336,7 @@ def plan():
 
 def ledger(run):
     f = OUT / "runs" / f"{run}.json"
-    return read(f) if f.is_file() else dict(run=run, spec=None, status="NEW", failed=0, lost=0, engine_name=run, room={}, attempts=[], states=[])
+    return read(f) if f.is_file() else dict(run=run, spec=None, status="NEW", failed=0, engine_name=run, room={}, attempts=[], states=[])
 
 
 def note(rec):
@@ -501,7 +510,7 @@ def silent_for(d):
 
 
 def stands(p, run, ids):
-    """(number of the newest attempt at a run, how it stands): NEW, RUNNING, LOST (its job is gone and wrote no end), or the end it wrote: DONE, CUT, FAILED."""
+    """(number of the newest attempt at a run, how it stands): NEW, RUNNING, LOST (its job is gone and wrote no end), or the end it wrote: DONE, CUT, CRASHED, FAILED."""
     k, d = newest(run)
     if d is None:
         return 0, "NEW"
@@ -526,18 +535,23 @@ def take(run, k, lane):
     return d
 
 
-def pick(p, lane):
-    """What this lane does next: (TAKE, run, number, folder), (WAIT, words) or (GO, words)."""
+def pick(p, lane, crashed):
+    """What this lane does next: (TAKE, run, number, folder, how the attempt before stands), (WAIT, words), (GO, words) or (STUCK, words).  crashed: {run: times} in the hands of this lane."""
     w, ids = walk(p, seen_so_far()), jobs_there()
     if w["ending"]:
         return "GO", "끝: " + w["ending"]
-    free, busy = [], []
+    room = shutil.disk_usage(RUN).free / 1e9
+    if room < p["disk_gb"]:
+        return "STUCK", f"디스크에 {room:.0f} GB 만 남음 ({p['disk_gb']} GB 가 있어야 런 하나를 시작한다)"
+    free, busy, left = [], [], []
     for i, spec in enumerate(w["runs"]):
         k, how = stands(p, spec["run"], ids)
         if how == "RUNNING":
             busy.append(spec["run"])
+        elif crashed.get(spec["run"], 0) >= 2:
+            left.append(spec["run"])
         else:                                                                        # what was cut or lost first: a part of it is done already
-            free.append((not how in ("CUT", "LOST"), i, k + 1, how, spec))
+            free.append((not how in ("CUT", "LOST", "CRASHED"), i, k + 1, how, spec))
     for _, _, k, how, spec in sorted(free, key=lambda q: q[:2]):
         if how == "DONE":                                                            # its reading is on the way to this machine, or was lost: ask once more in a moment
             time.sleep(min(5.0, p["pace"]["poll_s"]))
@@ -546,6 +560,8 @@ def pick(p, lane):
         d = take(spec["run"], k, lane)
         if d is not None:
             return "TAKE", spec, k, d, how
+    if left and not busy and not free:
+        return "STUCK", "프로그램이 두 번 죽은 런만 남음: " + ", ".join(left)
     return ("GO", "남은 런은 모두 다른 카드가 돌고 있다") if w["last"] and busy else ("WAIT", "다른 카드가 끝나야 다음 런이 정해진다: " + ", ".join(busy))
 
 
@@ -571,17 +587,17 @@ def last_words(log, n=4000):
         return fh.read().decode("utf-8", "replace")
 
 
-def attempt(p, spec, k, d, how, came, child):
-    """One attempt at a run: to its reading, to a failure, to the signal, or until another lane has taken the run over.  Returns how it ended."""
+def attempt(p, spec, k, d, came, child):
+    """One attempt at a run: to its reading, to a failure, to a crash, to the signal, or until another lane has taken the run over.  Returns how it ended."""
     run, rec = spec["run"], ledger(spec["run"])
     if rec["spec"] not in (None, spec):
         raise RuntimeError(f"{run}: the walk asks for {spec}, begun as {rec['spec']}")
-    rec.update(spec=spec, status="RUNNING", lost=rec["lost"] + 1 if how == "LOST" else 0)
+    rec.update(spec=spec, status="RUNNING")
     env = dict(os.environ, **p["env"])
     for folder in ("logs", "beds", "clock", "readings", "curves"):
         (OUT / folder).mkdir(parents=True, exist_ok=True)
-    status, why = "FAILED", "the job died five times at this run" if rec["lost"] >= 5 else "asked for more room again and again"
-    for _ in range(0 if rec["lost"] >= 5 else 8):
+    status, why = "FAILED", "asked for more room again and again"
+    for _ in range(8):
         log = OUT / "logs" / f"{run}.{len(rec['attempts']) + 1}.log"
         rec["attempts"].append(dict(claim=k, job=os.environ.get("SLURM_JOB_ID"), started=now(), log=log.name, engine_name=rec["engine_name"]))
         note(rec)
@@ -595,8 +611,12 @@ def attempt(p, spec, k, d, how, came, child):
                 code = child[0].wait(p["pace"]["beat_s"])
                 break
             except subprocess.TimeoutExpired:
-                (d / "beat").touch()
-                if (CLAIMS / f"{run}.{k + 1}").exists():                              # this lane was taken for dead: the run belongs to another one now
+                try:
+                    (d / "beat").touch()
+                    gone = (CLAIMS / f"{run}.{k + 1}").exists()
+                except OSError:                                                      # the shared disk stumbles: next time
+                    gone = False
+                if gone:                                                             # this lane was taken for dead: the run belongs to another one now
                     child[0].kill()
                     child[0].wait()
                     child[0] = None
@@ -614,7 +634,9 @@ def attempt(p, spec, k, d, how, came, child):
         if not (code == 4 and more_room(said, rec)):
             told = (receipt_of(rec["engine_name"]) or {}).get("status") or ""
             why = " · ".join(q for q in ("" if told in ("OK", "RUNNING") else told, last_words(log, 600).strip()[-300:]) if q) or f"exit code {code}"
+            status = "FAILED" if code in (3, 5, NOT_STILL) else "CRASHED"
             break
+    rec["attempts"][-1].update(status=status, why=why)
     if status == "FAILED":
         rec["failed"] += 1
     if status in ("DONE", "FAILED") and receipt_of(rec["engine_name"]) is not None:
@@ -670,11 +692,11 @@ def lane(name):
         record("REFUSED", why=bad)
         print("REFUSED: " + "; ".join(bad), flush=True)
         return AT_THE_DOOR
-    waited, why = 0.0, "신호를 받음"
+    waited, why, stuck, crashed = 0.0, "신호를 받음", False, {}
     while not came:
-        got = pick(p, name)
-        if got[0] == "GO":
-            why = got[1]
+        got = pick(p, name, crashed)
+        if got[0] in ("GO", "STUCK"):
+            why, stuck = got[1], got[0] == "STUCK"
             break
         if got[0] == "WAIT":
             record("WAITING", why=got[1], waited_s=round(waited))
@@ -686,10 +708,11 @@ def lane(name):
         _, spec, k, d, how = got
         record("RUNNING", run=spec["run"], attempt=k, waited_s=round(waited))
         print(f"[{now()}] {spec['run']}: attempt {k}" + (f" (the one before: {how})" if not how == "NEW" else ""), flush=True)
-        attempt(p, spec, k, d, how, came, child)
-    record("CUT" if came else "DONE", why=why, waited_s=round(waited))
-    print(f"[{now()}] lane {name}: {'cut' if came else 'done'} · {why} · waited {waited / 60:.1f} min", flush=True)
-    return CUT if came else 0
+        if attempt(p, spec, k, d, came, child) == "CRASHED":
+            crashed[spec["run"]] = crashed.get(spec["run"], 0) + 1
+    record("STUCK" if stuck else "CUT" if came else "DONE", why=why, waited_s=round(waited))
+    print(f"[{now()}] lane {name}: {'stuck' if stuck else 'cut' if came else 'done'} · {why} · waited {waited / 60:.1f} min", flush=True)
+    return 1 if stuck else CUT if came else 0
 
 
 # --- the door ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -787,13 +810,14 @@ def measured_pace(p):
 
 def progress(p, spec, log, pace):
     """(words, hours left) of a run that is being pressed, from the last line of its log."""
-    words = [q for q in last_words(log).splitlines() if re.match(r"(load|hold) step \d+ height", q)]
-    m = re.match(r"(\w+) step (\d+) height ([\d.]+) um lid ([-\d.]+) floor ([-\d.]+) GPa .* ([\d.]+) s/step", words[-1]) if words else None
-    if not m:
+    lines = [m for q in last_words(log, 1 << 20).splitlines() for m in [re.match(r"(\w+) step (\d+) height ([\d.]+) um lid ([-\d.]+) floor ([-\d.]+) GPa .* ([\d.]+) s/step", q)] if m]
+    if not lines:
         return "준비 중 (알갱이 놓기 · 셈 준비)", hours_of(p, spec, pace)
+    m, first = lines[-1], lines[0]
     q, k = p["beds"][f"{spec['pack']}@{spec['cells']}"], p["packs"][spec["pack"]]
     solid = k["n"] * math.pi / 6 / k["side_um"] ** 2
-    h, lid, s = float(m.group(3)), 1e3 * float(m.group(4)), float(m.group(6))
+    h, lid, n = float(m.group(3)), 1e3 * float(m.group(4)), int(m.group(2)) - int(first.group(2)) + 20
+    s = q["ms"] * pace / 1e3 if n < 1000 else (float(m.group(6)) * n - float(first.group(6)) * 20) / (n - 20)          # without the first frame: it waits for the compiler
     per_step = p["lids"]["half" if spec["lid"] == "half" else "main"]
     fast, slow = (0.2 / spec["cells"] * per_step["mach"] * f for f in (1.0, per_step["slow_factor"]))
     end, knee = solid / (1 - p["walk"]["goal_pct"] / 100), solid / (1 - q["porosity_at_slow_pct"] / 100)
@@ -863,7 +887,7 @@ def status():
     names = {q for q, _ in running}
     now_ = [q for q in w["runs"] if q["run"] not in names]
     if not w["ending"]:
-        print("다음: " + (" / ".join(named(q) for q in now_[:4]) + (f" 밖에 {len(now_) - 4} 개" if len(now_) > 4 else "") if now_ else "도는 것이 끝나야 정해진다"))
+        print("다음: " + (" / ".join(named(q) for q in now_[:4]) + (f" · 그 밖에 {len(now_) - 4} 개" if len(now_) > 4 else "") if now_ else "도는 것이 끝나야 정해진다"))
         left += sum(hours_of(p, q, speed) for q in outlook(p, seen) if q["run"] not in names)
         print(f"남은 시간 [추정 · {'잰 빠르기로' if pace else '등록 침대에서 잰 빠르기로'} · 걷기가 짐작대로 끝날 때]: 카드 시간 약 {left:.0f} 시간 = 카드 하나면 {left:.0f} · 둘이면 {left / 2:.0f} · 셋이면 {left / 3:.0f} 시간쯤")
     else:
@@ -872,8 +896,8 @@ def status():
     print(f"지금까지 쓴 카드 시간 {spent / 3600:.1f} (끝난 것만) · 읽은 런 {sum('porosity_pct' in v for v in seen.values())} 개")
     for f in sorted((OUT / "lanes").glob("*.json")):
         q = read(f)
-        if q["status"] in ("REFUSED", "WAITING"):
-            print(f"  카드 줄 {q['lane']} (job {q['job']}): " + ("시작하지 못함 — " + "; ".join(q["why"]) if q["status"] == "REFUSED" else "기다리는 중 — " + q["why"]))
+        if q["status"] in ("REFUSED", "WAITING", "STUCK"):
+            print(f"  카드 줄 {q['lane']} (job {q['job']}): " + dict(REFUSED="⛔ 시작하지 못함 — ", WAITING="기다리는 중 — ", STUCK="⛔ 멈춤 (세션에 알리기) — ")[q["status"]] + (q["why"] if isinstance(q["why"], str) else "; ".join(q["why"])))
     return 0
 
 
