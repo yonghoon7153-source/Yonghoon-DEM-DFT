@@ -1,0 +1,6 @@
+sc_12c_m0.01_y0.3 state_end_load
+   shift of the centres (cells) lower layer: (+1.02 -1.82) (+1.02 -1.82) (+1.02 -1.82) (+1.02 -1.82) | upper: (-1.02 +1.82) (-1.02 +1.82) (-1.02 +1.82) (-1.02 +1.82)
+   past the middle between the centres, all sides: 2.59 % of the solid, farthest 0.53 cells
+sc_12c_m0.01_y0.3 state_step_5000
+   shift of the centres (cells) lower layer: (+0.07 -1.38) (+0.07 -1.38) (+0.07 -1.38) (+0.07 -1.38) | upper: (-0.07 +1.38) (-0.07 +1.38) (-0.07 +1.38) (-0.07 +1.38)
+   past the middle between the centres, all sides: 0.17 % of the solid, farthest 0.05 cells
