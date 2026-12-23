@@ -1,0 +1,36 @@
+as_it_is, fast_math off
+  _p2g         2 add.f64 · 189 atom.add.f32 · 2 atom.add.f64 · 2 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
+  _grid_speeds 1 atom.add.f64 · 2 cvt.ftz.f64.f32 · 1 fma.rn.f64 · 1 mul.f64 · 2 rcp.approx.ftz.f32
+  _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
+as_it_is, fast_math on
+  _p2g         2 add.f64 · 189 atom.add.f32 · 2 atom.add.f64 · 2 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
+  _grid_speeds 1 atom.add.f64 · 2 cvt.ftz.f64.f32 · 1 fma.rn.f64 · 1 mul.f64 · 2 rcp.approx.ftz.f32
+  _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
+double, fast_math off
+  _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
+  _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+  _g2p         3 add.f64 · 111 cvt.ftz.f64.f32 · 7 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 85 fma.rn.f64 · 3 mul.f64
+double, fast_math on
+  _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
+  _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+  _g2p         3 add.f64 · 111 cvt.ftz.f64.f32 · 7 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 85 fma.rn.f64 · 3 mul.f64
+reciprocal, fast_math off
+  turn_over    1 rcp.approx.ftz.f32
+reciprocal, fast_math on
+  turn_over    1 rcp.approx.ftz.f32
+true_quotient, fast_math off
+  _p2g         2 add.f64 · 189 atom.add.f32 · 2 atom.add.f64 · 2 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
+  _grid_speeds 1 atom.add.f64 · 5 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+  _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
+double_sums, fast_math off
+  _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
+  _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 fma.rn.f64 · 1 mul.f64 · 2 rcp.approx.ftz.f32
+  _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
+double_sums_true_quotient, fast_math off
+  _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
+  _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+  _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
+double_and_point_speeds, fast_math off
+  _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 138 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 87 fma.rn.f64 · 81 mul.f64
+  _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+  _g2p         3 add.f64 · 111 cvt.ftz.f64.f32 · 7 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 85 fma.rn.f64 · 3 mul.f64
