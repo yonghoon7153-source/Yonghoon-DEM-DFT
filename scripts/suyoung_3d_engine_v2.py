@@ -67,6 +67,15 @@ Runs of beds (run_bed and the command line)
   Exit code: 0 done as asked, 2 refused (nothing computed, nothing written), 3 a step limit was used up before the target or before the
   lid was free, 4 colours or lists too small, 5 other technical stop, 128 + n ended by signal n.  After 3, 4 and signals the state is saved.
 
+Transfer (Engine(transfer=..), --transfer): how points give their mass and momentum to the grid nodes and take their speed back
+  'single'          sums, division and gathering in float32, as in the old program; nodes lighter than a millionth of a point have no speed
+  'double'          mass and momentum of a node are added up and divided in float64, a point gathers its speed in float64, and such light nodes keep
+                    their speed: nothing in a step takes momentum away always on the same side.  Meant for a card.  There Taichi (1.7.3) has a
+                    float32 quotient computed as momentum x (quick 1 / mass), with fast_math on and off alike; a full node weighs the same
+                    everywhere, so an error in the last digit of 1 / mass is the same in all of them and in every step.  A float64 quotient is
+                    rounded properly.  Costs 28 bytes more per node and colour (56 instead of 28), and time.
+                    Measured and not yet measured: docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md
+
 Places are float64.  In float32 (old program) one step of a point is only about 25 times the smallest change a coordinate can make
 at 14 cells and lid Mach 0.0025: slow points move in wrong amounts and points slower than 2 % of the lid do not move at all.
 
@@ -115,6 +124,8 @@ STATE_FORMAT = 2
 NO_LOAD_GPA = 1e-4              # the old program's "lid is free"; a share of so little says nothing
 CONTACT_RULES = ("simultaneous", "legacy_pairwise")
 TOUCH_RULES = ("none", "local_gap")
+TRANSFERS = ("single", "double")            # see above
+NODE_BYTES = dict(single=28, double=56)     # of one node in one colour: speed, mass gradient, mass and, in float64, momentum
 WALLS = "floor and lid carry no friction (every rule, also in the old program)"
 REACH_CELLS = 4                 # painting: see above
 EDGE_LEAD, TIP_LEAD = 0.235, 0.35   # touch rule: a node closes 0.235 cell x slope + 0.35 cell^2 x curvature of the gap early, see _gap_slope
@@ -431,7 +442,8 @@ def default_colours(bed):
 
 
 def _room_for_colours(cells):
-    """(AM, SE) at so many cells per SE.  One field costs 0.11 GB at 8 cells of the registered bed, 0.58 GB at 14: there a card of 24 GB sets the end."""
+    """(AM, SE) at so many cells per SE.  One field costs 0.11 GB at 8 cells of the registered bed, 0.58 GB at 14: there a card of 24 GB sets the end.
+    (Twice that with transfer='double': 14 cells do not fit such a card then, 12 do.)"""
     return (8, 24) if cells < 8 else (8, 18) if cells < 12 else (6, 11)
 
 
@@ -640,16 +652,18 @@ class NodeSystem:
 @ti.data_oriented
 class Engine:
     def __init__(self, bed, contact_rule="simultaneous", touch_rule="none", wall_touch_rule="none", n_colours=None, cfl=0.20, dt=None, damping=0.0,
-                 max_sweeps=200, tol=1e-6, list_fraction=1.0, book_stops=False):
+                 max_sweeps=200, tol=1e-6, list_fraction=1.0, book_stops=False, transfer="single"):
         """n_colours: velocity fields per material (default: one per body, at most 12).  damping: v / (1 + damping) every step (the attribute may
         be changed between two calls of run, as the lid program does from phase to phase).
         list_fraction: room for nodes with contact / nodes under the starting lid.  book_stops: d_stop in the energy account
-        (one more pass over the points each step)."""
-        if contact_rule not in CONTACT_RULES or touch_rule not in TOUCH_RULES or wall_touch_rule not in TOUCH_RULES:
-            raise ValueError("unknown contact or touch rule")
+        (one more pass over the points each step).  transfer: head of the file."""
+        if contact_rule not in CONTACT_RULES or touch_rule not in TOUCH_RULES or wall_touch_rule not in TOUCH_RULES or transfer not in TRANSFERS:
+            raise ValueError("unknown contact or touch rule or transfer")
         self.legacy = self.old_mapping = contact_rule == "legacy_pairwise"
         if self.legacy and (touch_rule != "none" or wall_touch_rule != "none"):
             raise ValueError("the old rule has no touch rule")
+        if self.legacy and transfer != "single":
+            raise ValueError("the old rule goes with the old program's transfer ('single')")
         self.bed, self.contact_rule, self.touch_rule, self.wall_touch_rule = bed, contact_rule, touch_rule, wall_touch_rule
         self.gap_pairs, self.gap_walls = touch_rule == "local_gap", wall_touch_rule == "local_gap"
         self.book_stops, self.max_sweeps, self.tol = bool(book_stops) and not self.legacy, int(max_sweeps), float(tol)
@@ -674,6 +688,8 @@ class Engine:
         rho = np.array([m.rho for m in mats])
         m_ref = float(np.min(rho * bed.body_pvol))
         self.cut_grid, self.cut_contact = m_ref * 1e-6, m_ref * 1e-4              # as in the old program
+        self.transfer, self.exact = transfer, transfer == "double"
+        self.cut_speed = m_ref * 1e-12 if self.exact else self.cut_grid             # a node that weighs no more has no speed
         f32, f64, i32 = ti.f32, ti.f64, ti.i32
         grid = (self.nx, self.ny, self.nz)
         self.pos, self.np_pos = (f32, np.float32) if self.legacy else (f64, np.float64)      # places: float64, see the head of the file
@@ -682,7 +698,9 @@ class Engine:
         self.C, self.F = ti.Matrix.field(3, 3, f32, self.n_pts), ti.Matrix.field(3, 3, f32, self.n_pts)     # F holds F - 1, see _p2g
         self.body = ti.field(i32, self.n_pts)
         self.mx, self.mbody = ti.Vector.field(3, self.pos, self.n_mark), ti.field(i32, self.n_mark)
-        self.grid_v, self.grid_m = ti.Vector.field(3, f32, (self.K, *grid)), ti.field(f32, (self.K, *grid))
+        self.sum = self.gather = f64 if self.exact else f32                         # in which mass and momentum of a node, and the speed of a point, are added up
+        self.grid_v, self.grid_m = ti.Vector.field(3, f32, (self.K, *grid)), ti.field(self.sum, (self.K, *grid))
+        self.grid_p = ti.Vector.field(3, f64, (self.K, *grid)) if self.exact else self.grid_v      # momentum; in float32 the speeds then take its place
         self.grid_grad = ti.Vector.field(3, f32, (self.K, *grid))
         self.b_mu, self.b_lam, self.b_yield, self.b_vol, self.b_mass, self.b_tip = (ti.field(f32, self.n_bodies) for _ in range(6))
         self.b_colour, self.b_acc = ti.field(i32, self.n_bodies), ti.Vector.field(3, f32, self.n_bodies)
@@ -768,7 +786,7 @@ class Engine:
         dt, dx, inv_dx = self.dt, self.dx, self.inv_dx
         ti.loop_config(serialize=self.serial)
         for f, i, j, k in ti.ndrange(self.K, self.nx, self.ny, k_hi):
-            self.grid_v[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
+            self.grid_p[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
             self.grid_m[f, i, j, k] = 0.0
             self.grid_grad[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
         self.e_elastic[None] = 0.0
@@ -823,22 +841,27 @@ class Engine:
                 dpos = (ti.cast(ti.Vector([i, j, k]), ti.f32) - fx) * dx
                 weight = w[i][0] * w[j][1] * w[k][2]
                 n = self._node(base, i, j, k)
-                self.grid_v[f, n[0], n[1], n[2]] += weight * (mp_p * vp + affine @ dpos)
-                self.grid_m[f, n[0], n[1], n[2]] += weight * mp_p
+                self.grid_p[f, n[0], n[1], n[2]] += ti.cast(weight * (mp_p * vp + affine @ dpos), self.sum)
+                self.grid_m[f, n[0], n[1], n[2]] += ti.cast(weight * mp_p, self.sum)
                 self.grid_grad[f, n[0], n[1], n[2]] += mp_p * ti.Vector([gw[i][0] * w[j][1] * w[k][2], w[i][0] * gw[j][1] * w[k][2], w[i][0] * w[j][1] * gw[k][2]])
+
+    @ti.func
+    def _over(self, p, m):
+        """Speed of a node: its momentum / its mass, in the precision of the two."""
+        return p / m
 
     @ti.kernel
     def _grid_speeds(self, k_hi: ti.i32, damping: ti.f32):
         ti.loop_config(serialize=self.serial)
         for f, i, j, k in ti.ndrange(self.K, self.nx, self.ny, k_hi):
             m = self.grid_m[f, i, j, k]
-            if m > self.cut_grid:
-                gv = self.grid_v[f, i, j, k] / m
+            if m > self.cut_speed:
+                gv = self._over(self.grid_p[f, i, j, k], m)
                 if damping > 0.0:
                     g2 = gv / (1.0 + damping)
                     self.a_damping[None] += 0.5 * ti.cast(m, ti.f64) * ti.cast(gv.dot(gv) - g2.dot(g2), ti.f64)
                     gv = g2
-                self.grid_v[f, i, j, k] = gv
+                self.grid_v[f, i, j, k] = ti.cast(gv, ti.f32)
             else:
                 self.grid_v[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
 
@@ -855,7 +878,7 @@ class Engine:
             for o in range(27):
                 i, j, k = o // 9, (o // 3) % 3, o % 3
                 n = self._node(base, i, j, k)
-                self.grid_m[self.b_colour[b], n[0], n[1], n[2]] += w[i, 0] * w[j, 1] * w[k, 2] * self.b_mass[b]
+                self.grid_m[self.b_colour[b], n[0], n[1], n[2]] += ti.cast(w[i, 0] * w[j, 1] * w[k, 2] * self.b_mass[b], self.sum)
 
     # --- step 2: nodes with something to solve -----------------------------------------------------------------------------
     @ti.func
@@ -880,7 +903,7 @@ class Engine:
             self.node_q[i, j, k] = -1
             nb, nc = 0, 0
             for f in range(self.K):
-                m = self.grid_m[f, i, j, k]
+                m = ti.cast(self.grid_m[f, i, j, k], ti.f32)                        # the same number as below, where the bodies are taken one by one
                 if m > self.cut_grid:
                     nb += 1
                 if m > self.cut_contact:
@@ -909,7 +932,7 @@ class Engine:
                     for b in range(b0, b0 + nb):                                    # heaviest body first: the colours then do not matter
                         m, f = ti.cast(-1.0, ti.f32), -1
                         for g in range(self.K):
-                            mg = self.grid_m[g, i, j, k]
+                            mg = ti.cast(self.grid_m[g, i, j, k], ti.f32)
                             if mg > self.cut_grid and mg > m and (mg < m_last or (mg == m_last and g > f_last)):
                                 m, f = mg, g
                         self.ns.b_colour[b], self.ns.b_owner[b], self.ns.b_m[b] = f, -1, m
@@ -1142,7 +1165,7 @@ class Engine:
             base = ti.cast(ti.floor(Xp - 0.5), ti.i32)
             fx = ti.cast(Xp - ti.cast(base, self.pos), ti.f32)
             w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
-            new_v = ti.Vector([0.0, 0.0, 0.0])
+            sum_v = ti.Vector([0.0, 0.0, 0.0], self.gather)
             new_C = ti.Matrix.zero(ti.f32, 3, 3)
             f = self.b_colour[self.body[p]]
             for i, j, k in ti.static(ti.ndrange(3, 3, 3)):
@@ -1150,9 +1173,10 @@ class Engine:
                 weight = w[i][0] * w[j][1] * w[k][2]
                 n = self._node(base, i, j, k)
                 g_v = self.grid_v[f, n[0], n[1], n[2]]
-                new_v += weight * g_v
+                sum_v += ti.cast(weight, self.gather) * ti.cast(g_v, self.gather)
                 new_C += 4.0 * inv_dx * inv_dx * weight * g_v.outer_product(dpos)
-            self.v[p] = new_v
+            new_v = ti.cast(sum_v, ti.f32)
+            self.v[p] = ti.cast(sum_v, self.v.dtype)
             self.C[p] = new_C
             if ti.static(self.has_accel):
                 b = self.body[p]
@@ -1225,7 +1249,7 @@ class Engine:
         c = self._cell(X)
         g, before = ti.cast(b + 1, ti.f32), 0.0
         if s > 0:
-            before = self.grid_m[s - 1, c[0], c[1], c[2]]
+            before = ti.cast(self.grid_m[s - 1, c[0], c[1], c[2]], ti.f32)
         if g > before:
             ti.atomic_min(self.grid_m[s, c[0], c[1], c[2]], g)
 
@@ -1501,7 +1525,7 @@ class Engine:
 
     def settings(self):
         """What a state must have in common with the engine that goes on from it.  Not in it: colours and lists, they may grow."""
-        return dict(contact=self.contact_rule, touch=self.touch_rule, wall_touch=self.wall_touch_rule, leads=[EDGE_LEAD, TIP_LEAD], dt=self.dt, damping=self.damping_given,
+        return dict(contact=self.contact_rule, touch=self.touch_rule, wall_touch=self.wall_touch_rule, transfer=self.transfer, leads=[EDGE_LEAD, TIP_LEAD], dt=self.dt, damping=self.damping_given,
                     max_sweeps=self.max_sweeps, tol=self.tol, book_stops=self.book_stops, friction=self.bed.friction.tolist(), code_sha256=CODE_SHA256,
                     old_program_sha256=OLD_PROGRAM_SHA256, **{f"material_{i}_{m.name}_{k}": q for i, m in enumerate(self.bed.materials) for k, q in asdict(m).items() if k != "name"})
 
@@ -1531,7 +1555,7 @@ class Engine:
                 raise Refused("STATE_OF_ANOTHER_BED")
             if not bool(st["whole"]):
                 raise Refused("STATE_OF_A_FAILED_STEP: only for looking at")
-            had, was, now = [int(q) for q in st["n_colours"]], json.loads(str(st["settings"])), json.loads(json.dumps({**self.settings(), **(program or {})}))
+            had, was, now = [int(q) for q in st["n_colours"]], {"transfer": "single", **json.loads(str(st["settings"]))}, json.loads(json.dumps({**self.settings(), **(program or {})}))     # before 2026-12-23 there was only 'single'
             if any(k < h for k, h in zip(self.n_colours, had)):
                 raise Refused(f"STATE_WITH_MORE_COLOURS: {had}, now {list(self.n_colours)}")
             change = {k: [was.get(k), now.get(k)] for k in sorted(set(was) | set(now)) if was.get(k) != now.get(k) and not (k in was and was[k] is None)}      # None: not chosen yet
@@ -1745,14 +1769,14 @@ class LidSchedule:
 # 6. Runs of one bed on the disk (names of the files and exit codes: head of the file)
 # ---------------------------------------------------------------------------
 
-def memory_estimate(cells, colours, n_am=16, n_se=2555, box_um=(20.0, 20.0, 18.0), d_am_um=6.0, list_fraction=0.35):
+def memory_estimate(cells, colours, n_am=16, n_se=2555, box_um=(20.0, 20.0, 18.0), d_am_um=6.0, list_fraction=0.35, transfer="single"):
     """Bytes of the fields for the registered kind of bed, counted from the shapes above (no Taichi overhead)."""
     r_am, r_se = 0.5 * d_am_um * cells, 0.5 * cells
     pts = (n_am * r_am ** 3 + n_se * r_se ** 3) * 4.0 / 3.0 * math.pi * 8.0
     marks = (n_am * r_am ** 2 + n_se * r_se ** 2) * 4.0 * math.pi / 0.49
     nodes = box_um[0] * box_um[1] * cells ** 2 * (box_um[2] * cells + 12)
     room = list_fraction * box_um[0] * box_um[1] * cells ** 2 * (box_um[2] * cells + 0.5 * cells + 3)
-    parts = dict(points=pts * 112.0, surface_points=marks * 28.0, grid=nodes * (28.0 * colours + 4.0), lists=room * (32.0 + 2.5 * 72.0 + 2 * 76.0))
+    parts = dict(points=pts * 112.0, surface_points=marks * 28.0, grid=nodes * (float(NODE_BYTES[transfer]) * colours + 4.0), lists=room * (32.0 + 2.5 * 72.0 + 2 * 76.0))
     return dict(points_m=pts / 1e6, surface_points_m=marks / 1e6, nodes_m=nodes / 1e6, total_gb=sum(parts.values()) / 1e9, **{k + "_gb": q / 1e9 for k, q in parts.items()})
 
 
@@ -2004,6 +2028,7 @@ def main(argv=None):
     r.add_argument("--max-unload-steps", type=int, default=16000, help="limit of the opening, in steps of the old program (default 16000)")
     r.add_argument("--touch", choices=TOUCH_RULES, required=True)
     r.add_argument("--wall-touch", choices=TOUCH_RULES, required=True)
+    r.add_argument("--transfer", choices=TRANSFERS, default="single", help="precision of the way points -> grid -> points (default single; double: for a card, twice the memory of the grid)")
     r.add_argument("--colours", type=int, nargs=2, default=None, metavar=("AM", "SE"), help="default: 8 18 up to 11 cells per SE, 6 11 from 12 on (8 24 below 8)")
     r.add_argument("--stop-after", choices=PHASES, default="hold")
     r.add_argument("--renumber", type=int, default=None, help="seed: other body numbers, same bed")
@@ -2017,10 +2042,11 @@ def main(argv=None):
     m = sub.add_parser("MEMORY", help="estimate for the registered bed")
     m.add_argument("--cells", type=int, nargs="+", default=[8, 12, 14])
     m.add_argument("--colours", type=int, default=None, help="all fields together (default: those of RUN)")
+    m.add_argument("--transfer", choices=TRANSFERS, default="single")
     a = ap.parse_args(argv)
     if a.cmd == "MEMORY":
         for c in a.cells:
-            print(c, json.dumps({k: round(q, 3) for k, q in memory_estimate(c, a.colours or sum(_room_for_colours(c))).items()}))
+            print(c, json.dumps({k: round(q, 3) for k, q in memory_estimate(c, a.colours or sum(_room_for_colours(c)), transfer=a.transfer).items()}))
         return 0
     if (a.n_am == 0) != (a.se_solid_fraction is not None):
         r.error("--se-solid-fraction goes with --n-am 0, and only with it")
@@ -2033,7 +2059,7 @@ def main(argv=None):
         bed = renumber(bed, a.renumber)
     if a.shake is not None:
         bed = shake(bed, a.shake)
-    options = dict(touch_rule=a.touch, wall_touch_rule=a.wall_touch, list_fraction=a.list_fraction)
+    options = dict(touch_rule=a.touch, wall_touch_rule=a.wall_touch, list_fraction=a.list_fraction, transfer=a.transfer)
     if a.colours is not None:
         options["n_colours"] = tuple(a.colours)
     try:

@@ -42,6 +42,7 @@ of 2026-12-23; its tests were written before the repair (v2.1).
 """
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
+import functools
 import hashlib
 import importlib.util
 import inspect
@@ -101,6 +102,7 @@ def engine():
     if DOUBLE and not hasattr(eng.Engine, "made_single"):
         eng.Engine.made_single = make = eng.Engine.__init__
 
+        @functools.wraps(make)
         def init(self, *a, **k):
             make(self, *a, **(k if k.get("contact_rule") == "legacy_pairwise" else {"transfer": "double", **k}))
         eng.Engine.__init__ = init
@@ -477,22 +479,24 @@ class Transfer(TiCase):
     """On a card the ball of V0 lost 1e-8 of its momentum per step (line of V0: 2e-9), the same with fast and with precise arithmetic.  What takes momentum
     away always on the same side: docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md."""
 
-    def ball(self, cells=10, spin=1.0, mixed=None):
+    def ball(self, cells=10, spin=1.0, mixed=None, at=(0.9, 0.75, 1.0)):
         """The ball of V0, coarser.  mixed: seed; its points stored in a random order, which is nearer to the way they arrive on a card."""
         eng = self.eng
         mat = eng.Material("ball", 22.06, 0.36, 1e6, 1.0)
         cp, _ = eng.wave_speeds(mat)
         w = 0.05 * cp * 3.0 * spin
-        bed = eng.bed_from_bodies([eng.Sphere((0.9, 0.75, 1.0), 0.5, 0, velocity=(0.05 * cp, 0.02 * cp, -0.004 * cp), spin=(0.0, 0.6 * w, 0.8 * w))], materials=(mat,), friction=((0.0,),),
+        bed = eng.bed_from_bodies([eng.Sphere(at, 0.5, 0, velocity=(0.05 * cp, 0.02 * cp, -0.004 * cp), spin=(0.0, 0.6 * w, 0.8 * w))], materials=(mat,), friction=((0.0,),),
                                   box_um=(1.5, 1.5, 2.0), cells_per_um=cells, lid_um=1.95)
         if mixed is not None:
             q = np.random.default_rng(mixed).permutation(len(bed.x))
             bed = replace(bed, x=bed.x[q], v=bed.v[q], C=bed.C[q], body=bed.body[q])
         return bed
 
-    def nodes(self, bed, transfer):
-        """Mass, momentum and speed of every node after the first half of a step."""
-        sim = self.eng.Engine(bed, transfer=transfer)
+    def nodes(self, sim, bed):
+        """Mass, momentum and speed of every node after the first half of a step that starts from this bed."""
+        for f, a in ((sim.x, bed.x.astype(np.float64)), (sim.v, bed.v), (sim.C, bed.C)):
+            f.from_numpy(a)
+        sim.F.fill(0.0)
         k = sim._k_hi()
         sim._p2g(k)
         m, p = sim.grid_m.to_numpy()[0].astype(float), sim.grid_p.to_numpy()[0].astype(float)
@@ -516,25 +520,26 @@ class Transfer(TiCase):
     def test_nodes_do_not_depend_on_the_order_of_the_points(self):
         off = {}
         for transfer in ("single", "double"):
-            (m, p, _), (m2, p2, _) = (self.nodes(self.ball(mixed=q), transfer) for q in (None, 2))
+            sim = self.eng.Engine(self.ball(), transfer=transfer)
+            (m, p, _), (m2, p2, _) = (self.nodes(sim, self.ball(mixed=q)) for q in (None, 2))
             use = m > 1e-3 * m.max()
-            off[transfer] = max(np.abs(m2 / m - 1.0)[use].max(), (np.abs(p2 - p)[use].max(-1) / np.abs(p[use]).max(-1)).max())
+            off[transfer] = max(np.abs(m2[use] / m[use] - 1.0).max(), (np.abs(p2 - p)[use].max(-1) / np.abs(p[use]).max(-1)).max())
         print(f"\n  [Transfer] other order of the points: a node changes by up to {off['single']:.1e} (single), {off['double']:.1e} (double) of itself", end="")
         self.assertLess(off["double"], 1e-13)
         self.assertGreater(off["single"], 1e-8)
 
     def test_nodes_with_next_to_no_mass_keep_their_speed(self):
         """Nodes lighter than a millionth of a point were given the speed zero: they took their momentum away, in every step."""
-        bed = self.ball(spin=0.0)
+        bed = self.ball(spin=0.0, at=(0.92495, 0.77505, 1.02495))                    # here 168 of its 1,341 nodes are that light
         v0, still = bed.v[0].astype(float), {}
         for transfer in ("single", "double"):
-            m, p, v = self.nodes(bed, transfer)
+            m, p, v = self.nodes(self.eng.Engine(bed, transfer=transfer), bed)
             there = m > 1e-10 * m.max()
             still[transfer] = int((np.abs(v[there]).max(-1) == 0.0).sum())
             if transfer == "double":
                 np.testing.assert_allclose(v[there], np.broadcast_to(v0, v[there].shape), rtol=0, atol=5e-7 * np.abs(v0).max())
         self.assertEqual(still["double"], 0)
-        self.assertGreater(still["single"], 0)
+        self.assertGreater(still["single"], 100)
 
     def test_what_it_is_called_and_what_it_costs(self):
         eng = self.eng
@@ -545,7 +550,7 @@ class Transfer(TiCase):
             self.assertEqual({q.to_numpy().dtype for q in (sim.grid_p, sim.grid_m)}, {np.dtype(sums)})
             self.assertEqual(sum(q.to_numpy().nbytes for q in grids) / (sim.K * sim.nx * sim.ny * sim.nz), one)          # bytes of one node in one colour
             self.assertEqual(sim.settings()["transfer"], transfer)
-        self.assertEqual(inspect.signature(getattr(eng.Engine, "made_single", eng.Engine.__init__)).parameters["transfer"].default, "single")
+        self.assertEqual(inspect.signature(eng.Engine.__init__).parameters["transfer"].default, "single")
         now, more = (eng.memory_estimate(8, 26, transfer=q) for q in ("single", "double"))
         self.assertEqual(eng.memory_estimate(8, 26), now)
         self.assertAlmostEqual(more["total_gb"] - now["total_gb"], 28.0 * 26 * now["nodes_m"] / 1e3, places=9)
