@@ -7,6 +7,8 @@
 
 > 둘째 안 — `block3_firm.txt` md5 `2976e48ae99a0be2ab5b3b01ac820254` · `plan.json` 둘째 안 sha256 `d5acb5c853fded82ab875667a1ec048be8102a9ce5d81313529421ad970ec49f` (실행기는 같다)
 
+> ⛔ **아직 붙이지 않는다** — 두 블록 모두 유지가 길어지면 엔진이 겉면 점 때문에 스스로 멈춘다 (`registration_draft.md` §12 의 5).  그 선을 먼저 정한다.
+
 ## 0. 블록은 둘이다 — 하나만 붙인다 (⬜ 1저자가 고름 · 견줌 = `registration_draft.md` §13)
 
 | | `block3.txt` | `block3_firm.txt` |
