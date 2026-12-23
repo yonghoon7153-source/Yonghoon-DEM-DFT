@@ -1,0 +1,33 @@
+{
+ "files": {
+  "PRECAL_R1_B3_C/job_start.json": {
+   "home": 2,
+   "user": 2
+  },
+  "PRECAL_R1_B3_C/log.liggghts": {
+   "user": 1
+  },
+  "PRECAL_R1_B3_C/simulator.stdout": {
+   "user": 1
+  },
+  "PRECAL_R1_B3_C/submission.receipt.json": {
+   "home": 6,
+   "user": 6
+  },
+  "PRECAL_R1_B3_U/job_start.json": {
+   "home": 2,
+   "user": 2
+  },
+  "PRECAL_R1_B3_U/log.liggghts": {
+   "user": 1
+  },
+  "PRECAL_R1_B3_U/simulator.stdout": {
+   "user": 1
+  },
+  "PRECAL_R1_B3_U/submission.receipt.json": {
+   "home": 6,
+   "user": 6
+  }
+ },
+ "note": "counts of home path / user name / host name per file \u2014 redact before any repo intake"
+}

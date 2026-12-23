@@ -1,0 +1,68 @@
+{
+ "arms": {
+  "PRECAL_R1_B3_C": {
+   "job_id": "435178",
+   "reasons": [],
+   "verdict": "TECH_COMPLETE"
+  },
+  "PRECAL_R1_B3_U": {
+   "job_id": "435177",
+   "reasons": [],
+   "verdict": "TECH_COMPLETE"
+  }
+ },
+ "executor_sha256": "fb03075f7616cec4fafaeceaf075e6a45bb0ea4060773b7eb56949a025d21e90",
+ "files": [
+  "PRECAL_R1_B3_C/job_end.json",
+  "PRECAL_R1_B3_C/job_start.json",
+  "PRECAL_R1_B3_C/log.liggghts",
+  "PRECAL_R1_B3_C/post_manifest.tsv",
+  "PRECAL_R1_B3_C/restart_manifest.tsv",
+  "PRECAL_R1_B3_C/sacct.txt",
+  "PRECAL_R1_B3_C/simulator.stderr",
+  "PRECAL_R1_B3_C/simulator.stdout",
+  "PRECAL_R1_B3_C/slurm_PRECAL_R1_B3_C_435178.err",
+  "PRECAL_R1_B3_C/slurm_PRECAL_R1_B3_C_435178.out",
+  "PRECAL_R1_B3_C/submission.claim.json",
+  "PRECAL_R1_B3_C/submission.receipt.json",
+  "PRECAL_R1_B3_U/job_end.json",
+  "PRECAL_R1_B3_U/job_start.json",
+  "PRECAL_R1_B3_U/log.liggghts",
+  "PRECAL_R1_B3_U/post_manifest.tsv",
+  "PRECAL_R1_B3_U/restart_manifest.tsv",
+  "PRECAL_R1_B3_U/sacct.txt",
+  "PRECAL_R1_B3_U/simulator.stderr",
+  "PRECAL_R1_B3_U/simulator.stdout",
+  "PRECAL_R1_B3_U/slurm_PRECAL_R1_B3_U_435177.err",
+  "PRECAL_R1_B3_U/slurm_PRECAL_R1_B3_U_435177.out",
+  "PRECAL_R1_B3_U/submission.claim.json",
+  "PRECAL_R1_B3_U/submission.receipt.json",
+  "endcheck.json",
+  "hygiene.json",
+  "return.json"
+ ],
+ "labels": [
+  "DEVELOPMENT_DATA_ONLY",
+  "PRECAL_MAP",
+  "NOT_A_VERDICT"
+ ],
+ "map_id": "precal-map-1104",
+ "name": "보정 전 탐색 — 미보정 · 개발 자료 · 판정 아님",
+ "notes": [
+  "post dumps and restart files stay on the server (manifests only)",
+  "no readout and no map value is computed here (G4 observer · after the run)"
+ ],
+ "pack_sha256": "63f87bcb2207e92c47422418d8555c0d1550e37425fe9f549796b356fa6e8495",
+ "pair": "TECH_COMPLETE",
+ "registration": {
+  "commit": "96e5584c618ffaec41f99d6104be07af40273276",
+  "commit_note": "세션이 반입 때 적는다 (Q8 · 첫 제출 전 그 시점 커밋)",
+  "label": "개발 자료 · 결과 전 등록",
+  "pack_path": "registration/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md",
+  "repo_path": "docs/reviews/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md",
+  "sha256": "741c8537993f7f5ad6e57fc6e7c9e82932938e50f1f1d9aa23cd0e186e71eb6e"
+ },
+ "schema": "mixer_d3_r1b3_return/1",
+ "test_bundle": false,
+ "time_utc": "20261223T005248Z_2333881"
+}

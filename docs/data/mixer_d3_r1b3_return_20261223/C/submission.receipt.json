@@ -1,0 +1,28 @@
+{
+ "argv": [
+  "sbatch",
+  "--parsable",
+  "--no-requeue",
+  "--partition=cpu",
+  "--qos=cpu-60",
+  "--nodes=1",
+  "--ntasks=20",
+  "--cpus-per-task=1",
+  "--time=72:00:00",
+  "--job-name=PRECAL_R1_B3_C",
+  "--output=<집>/mixer_d3_r1b3/cases/PRECAL_R1_B3_C/logs/%x_%j.out",
+  "--error=<집>/mixer_d3_r1b3/cases/PRECAL_R1_B3_C/logs/%x_%j.err",
+  "--chdir=<집>/mixer_d3_r1b3/cases/PRECAL_R1_B3_C",
+  "--export=ALL",
+  "<집>/mixer_d3_r1b3/cases/PRECAL_R1_B3_C/run.sbatch",
+  "<집>/LIGGGHTS-PUBLIC/src/lmp_mpi",
+  "<집>/.conda/envs/myenv/bin/mpirun"
+ ],
+ "case": "PRECAL_R1_B3_C",
+ "job_id": "435178",
+ "returncode": 0,
+ "state": "SUBMITTED",
+ "stderr": "",
+ "stdout": "435178\n",
+ "time_utc": "20261221T101342Z_416945"
+}

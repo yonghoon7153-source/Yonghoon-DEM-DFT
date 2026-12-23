@@ -1,0 +1,19 @@
+{
+ "argv": [
+  "<집>/.conda/envs/myenv/bin/mpirun",
+  "--oversubscribe",
+  "--bind-to",
+  "none",
+  "-np",
+  "20",
+  "<집>/LIGGGHTS-PUBLIC/src/lmp_mpi",
+  "-in",
+  "in.mixer"
+ ],
+ "case": "PRECAL_R1_B3_C",
+ "executor_sha256": "fb03075f7616cec4fafaeceaf075e6a45bb0ea4060773b7eb56949a025d21e90",
+ "job_id": "435178",
+ "lmp_sha256": "ee2d77261bac9e7fa4e9311c8709e74bf7583a13225a5bc35a791bef9be60a3f",
+ "mpirun_sha256": "407990f94f9d3863be273b44e6e8fc96b9a015a3b14763ae0aab60857d1ee72d",
+ "start_unix": 1797848026.769073
+}
