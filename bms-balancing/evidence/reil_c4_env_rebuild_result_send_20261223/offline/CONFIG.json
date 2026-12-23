@@ -1,0 +1,69 @@
+{
+ "request_id": "REIL-C4ENV-REBUILD-RESULT",
+ "target": "a2acdba5f128d922ad7031bdced1eeeec151c316",
+ "files": [
+  ".gitignore",
+  "bms-balancing/.gitattributes",
+  "bms-balancing/docs/REIL_C4_ENV_REBUILD_RESULT_20261223.md",
+  "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md",
+  "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_CORRECTION_20261223.md",
+  "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md",
+  "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md",
+  "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md",
+  "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md",
+  "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+  "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md",
+  "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md",
+  "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md",
+  "bms-balancing/docs/REIL_C4_ENV_RESEAL_RESULT_20261201.md",
+  "bms-balancing/docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md",
+  "bms-balancing/docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md",
+  "bms-balancing/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md",
+  "bms-balancing/scripts/reil_c4_env_rebuild_run.py",
+  "bms-balancing/scripts/reil_c4_env_rebuild_harness.py",
+  "bms-balancing/scripts/reil_c4_env_reseal_run.py",
+  "bms-balancing/scripts/reil_c4_env_reseal_harness.py",
+  "bms-balancing/scripts/reil_c4_env_reseal_check.py",
+  "bms-balancing/scripts/reil_c4_env_compare.py",
+  "bms-balancing/scripts/reil_c6_profile.py",
+  "bms-balancing/scripts/reil_c4a_env_gate.py",
+  "degradation-degeneracy/tools/env_profile.py",
+  "bms-balancing/evidence/reil_p0_20261006/01_venv_constraints.txt"
+ ],
+ "dirs": [
+  "bms-balancing/evidence/reil_c4_env_rebuild_20261215",
+  "bms-balancing/evidence/reil_c4_env_rebuild_20261215_after",
+  "bms-balancing/evidence/reil_c4_env_20261124",
+  "bms-balancing/evidence/reil_c4_env_20261124_after",
+  "bms-balancing/evidence/reil_c4_env_20261013",
+  "bms-balancing/evidence/reil_c4_env_rebuild_preapproval_20261223",
+  "bms-balancing/evidence/reil_c4_env_rebuild_selftest_v5_20261222",
+  "bms-balancing/reil_c6_rebuild_20261124"
+ ],
+ "history": {
+  "commits": [
+   "a2acdba5f128d922ad7031bdced1eeeec151c316",
+   "2b6cd0e0de97acd82bcdbcf0b9cde8b7364ed514",
+   "1f8921ff58a78c23675d80686fa9bcf582996ae7",
+   "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+   "594d5f94184f22f4d4907947bc954cbd4c7bd17a"
+  ],
+  "paths": [
+   "",
+   "bms-balancing",
+   "bms-balancing/docs",
+   "bms-balancing/evidence",
+   "bms-balancing/evidence/reil_c4_env_rebuild_20261215_after",
+   "bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/main_session"
+  ],
+  "ledger": "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+  "names": {
+   "a2acdba5f128d922ad7031bdced1eeeec151c316": "결과 보고서 · 원장 §204 (검토 대상)",
+   "2b6cd0e0de97acd82bcdbcf0b9cde8b7364ed514": "실행기 커밋 밖에 남은 기록의 보존",
+   "1f8921ff58a78c23675d80686fa9bcf582996ae7": "실행기의 결과 커밋 (S10)",
+   "1b9d75b420c923a01559f36da5caa3ef4eeb7928": "승인 커밋 (원장 §203)",
+   "594d5f94184f22f4d4907947bc954cbd4c7bd17a": "승인 커밋의 부모 (원장 §202)"
+  }
+ },
+ "date_time": [2026, 12, 23, 12, 0, 0]
+}

@@ -1,0 +1,71 @@
+# 0) 해석기 (주 세션 · 2026-12-23 · 저장소 밖 새 빈 폴더에서 · 빌더는 git 객체를 읽기만)
+$ command -v python3 ; python3 --version
+/usr/local/bin/python3
+Python 3.13.18
+
+# 1) 다시 만들기 (같은 설정 · 같은 대상 커밋 → 같은 바이트여야 한다)
+$ python3 -I build_offline_generic.py CONFIG.json BASE.zip
+zip 2656221 82218ffc6046bc8936437abdf8831d712066148cf511692f9f05f0b2dbbc8104 · files 392 · trees 25 · raw bytes 7474861
+$ python3 -I add_history.py BASE.zip CONFIG.json REIL-C4ENV-REBUILD-RESULT_offline_a2acdba.zip
+zip 2708024 0cec3922b221141e26a6d83e31306c51ab4f515e3e3a433bf87b396c4d0d9408 · 바탕 항목 421 · history 커밋 5 · 트리 21
+$ python3 -I build_offline_generic.py CONFIG.json BASE2.zip
+zip 2656221 82218ffc6046bc8936437abdf8831d712066148cf511692f9f05f0b2dbbc8104 · files 392 · trees 25 · raw bytes 7474861
+$ python3 -I add_history.py BASE2.zip CONFIG.json REBUILT.zip
+zip 2708024 0cec3922b221141e26a6d83e31306c51ab4f515e3e3a433bf87b396c4d0d9408 · 바탕 항목 421 · history 커밋 5 · 트리 21
+rc=0
+REBUILT == 발송 ZIP: 같음
+
+# 2) 검토자 절차 (README 확인 1–4 · 새 빈 폴더 · 저장소 밖)
+$ python3 -I verify_offline.py REIL-C4ENV-REBUILD-RESULT_offline_a2acdba.zip WORKDIR
+1 commit ok a2acdba5f128d922ad7031bdced1eeeec151c316
+2 trees ok 25
+3 files ok 392
+4 chains ok
+4' ls-tree root lines 43
+package 2708024 0cec3922b221141e26a6d83e31306c51ab4f515e3e3a433bf87b396c4d0d9408
+rc=0
+
+# 3) 보호 tree 해시 (실행기 plan 의 19 개) 를 자료의 트리 원본만으로 대조
+$ python3 -I check_protected_trees.py WORKDIR/unz WORKDIR/unz/files/bms-balancing/scripts/reil_c4_env_rebuild_run.py
+ok bms-balancing/reil_c6_rebuild_20261013 f4384bb265cc
+ok bms-balancing/evidence/reil_c4_env_20261013 df74b0e340c2
+ok bms-balancing/evidence/reil_c4_env_20261013_outer_return 3e6808af5c90
+ok bms-balancing/evidence/reil_c4_env_compare_selftest_20261013 e8dbb40efd11
+ok bms-balancing/reil_c6_20261005 3ec46373da36
+ok bms-balancing/reil_c6_rebuild_20261006 b55f3a439e23
+ok bms-balancing/evidence/reil_p0_20261006 82a74d69c3f3
+ok bms-balancing/evidence/reil_c6_n1_20261006 fdd12a5f30dc
+ok bms-balancing/evidence/reil_c5_impl_20261006 cfea813242c2
+ok bms-balancing/evidence/reil_c5_pilot_20261006 514e4dcd284f
+ok bms-balancing/evidence/reil_c5_pilot_20261006_wrapper 6238fff9ff7b
+ok bms-balancing/evidence/reil_c4_env_reseal_pre_20261124 1e759c6a5d0e
+ok bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124 6cedd7828d7a
+ok bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124 6b29febe0afa
+ok bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130 dfa1a21a6b1d
+ok bms-balancing/evidence/reil_c4a_20261208 a0e845ce6213
+ok bms-balancing/reil_c6_rebuild_20261124 26ddf79ad449
+ok bms-balancing/evidence/reil_c4_env_20261124 c3360890de50
+ok bms-balancing/evidence/reil_c4_env_20261124_after a549bace0d81
+보호 tree 19 / 19 대조됨 · NG 0
+rc=0
+
+# 3') 이력 (README_HISTORY 의 확인 1–4 · ZIP 만 읽음)
+$ python3 -I verify_history.py REIL-C4ENV-REBUILD-RESULT_offline_a2acdba.zip bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md
+1 해시 ok · 커밋 5 · 트리 40
+2 부모 이음 ok · a2acdba5 → 2b6cd0e0 → 1f8921ff → 1b9d75b4 → 594d5f94
+3 2b6cd0e0 → a2acdba5 (결과 보고서 · 원장 §204 (검토 대상)): 바뀐 것 전부 = 바뀜 bms-balancing/.gitattributes a7e7f4f1dd9a / 더함 bms-balancing/docs/REIL_C4_ENV_REBUILD_RESULT_20261223.md 8230e0f37366 / 바뀜 bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md fc22ddf61220 / 바뀜 bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/README.txt 9ea27049293a / 더함 bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/main_session/make_result_report.py ada8e9bca16c / 더함 bms-balancing/evidence/reil_c4_env_rebuild_20261215_after/main_session/probe_vs_seal_diff.out.txt 6147dc82a1e4
+3 1f8921ff → 2b6cd0e0 (실행기 커밋 밖에 남은 기록의 보존): 바뀐 것 전부 = 더함 폴더 bms-balancing/evidence/reil_c4_env_rebuild_20261215_after 887438d47052
+3 1b9d75b4 → 1f8921ff (실행기의 결과 커밋 (S10)): 바뀐 것 전부 = 더함 폴더 bms-balancing/evidence/reil_c4_env_rebuild_20261215 1aab60c7b4b3
+3 594d5f94 → 1b9d75b4 (승인 커밋 (원장 §203)): 바뀐 것 전부 = 바뀜 bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md e10d876b017b
+4 원장 앞부분 ok · a2acdba5 844002 B · 2b6cd0e0 837818 B · 1f8921ff 837818 B · 1b9d75b4 837818 B · 594d5f94 833518 B
+$ python3 -I verify_history_negative.py REIL-C4ENV-REBUILD-RESULT_offline_a2acdba.zip verify_history.py NEG bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md
+그대로: rc 0 · 통과
+결과 커밋의 부모를 바꿈: rc 1 · 거절
+트리 한 바이트: rc 1 · 거절
+원장 앞부분 한 바이트: rc 1 · 거절
+표의 원장 크기: rc 1 · 거절
+표의 커밋 순서: rc 1 · 거절
+거절 5 / 5
+rc=0
+
+# 4) 자료 안 (주 세션 · 읽기만): 실행 기록 폴더 93 / 93 · 커밋 밖 기록 폴더 32 / 32 · 나머지 폴더도 대상 커밋의 파일 수와 같음 · 결과 보고서 sha256 ee049a49… · 제외 대상 (util · 실자료 · reviews/) 0 · ZIP 안의 MANIFEST.json · README_OFFLINE.md · TREES.txt = 이 폴더의 같은 이름 파일
