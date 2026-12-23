@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""The two paste-in blocks of GPU stage 2 of the Suyoung 3D engine v2, and what they run.  DEVELOPMENT_DATA_ONLY, physics_result false.  Never submits anything.
+"""The paste-in block 2c of GPU stage 2 of the Suyoung 3D engine v2, and what it and the two blocks before it run.  DEVELOPMENT_DATA_ONLY, physics_result false.  Never submits anything.
 
-    python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py                    write block1.txt and block2.txt, and the fingerprint into run.md
-    python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py --check            exit 1 when a block is stale or breaks a rule
+    python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py                    write block2c.txt, and its fingerprint into run.md
+    python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py --check            exit 1 when the block is stale or breaks a rule
     python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py --make-code-tgz P  the engine and the problem scripts as one tar file (for a machine that cannot read the repository)
-    python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py --tiny FOLDER      the same blocks with tiny problems on the processor (trial without a cluster)
+    python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py --tiny FOLDER      the same block with tiny problems on the processor (trial without a cluster)
 
-A block writes five files into its run folder (tool, job, runner, plan, one small script), looks at their fingerprints and then only checks.  The engine and the problem
-scripts come from the public repository at COMMIT, or from the tar file; both ways every file must have the fingerprint of CODE.
+Blocks 1 and 2 have run (2026-12-23).  Their texts stay in the folder as they were pasted and are not made any more; their plans and the fingerprints of the code they ran
+stay here, because what they brought back is judged against them.
+A block writes four files into its run folder (tool, job, runner, plan), looks at their fingerprints and then only checks.  The engine and the problem scripts come from the
+public repository at the commit named here, or from the tar file; both ways every file must have its fingerprint.
 The items and their settings stand here once: the runner reads them from plan.json, the judge (scripts/suyoung_3d_engine_gpu2_judge.py) compares what comes back with them.
 Rules of a block: first line 'set +H', no exclamation mark, no tab, no carriage return, no names, addresses, ports or accounts, bash -n and compile() pass.
 """
@@ -33,8 +35,11 @@ RUNNER = ROOT / "scripts" / "suyoung_3d_engine_gpu2_run.py"
 LABEL = "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2"
 BANG = chr(33)
 
-COMMIT = "e51fbfe62e7e262e6e5b45f707133614f8d79105"
-CODE = {
+NOW = "2c"                                          # the block that is made; 1 and 2 have run
+PASTED = {"block1.txt": "5dc45c2e6c159ed005610eed51051aaf", "block2.txt": "ad09b41dd721736792194644b732048b", "gpu2_chain.txt": "6cd1e9102052b11a07bd2c52868d6a8e"}        # md5 of the texts that stay as they are
+COMMITS = {1: "e51fbfe62e7e262e6e5b45f707133614f8d79105", 2: "e51fbfe62e7e262e6e5b45f707133614f8d79105", "2c": "4fb36e8fbf0730da389ad1fb9161d0d2440c6a74"}
+ENGINE = "scripts/suyoung_3d_engine_v2.py"
+CODE = {                                            # of blocks 1 and 2
     "scripts/suyoung_3d_engine_v2.py": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95",
     "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
     "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
@@ -53,16 +58,32 @@ CODE = {
 }
 CPU_SMALL_BED = f"{ENGINE_DIR}/known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv"          # what the processor gives for the small bed: block 2 compares with it on the spot
 CODE_2 = {CPU_SMALL_BED: "52e9e7c4929cb7c0f0d00b8ec6d5d41e34a6e60c7da6e6819def6d7772315eb1"}                # block 2 brings this along as well
+DIAGNOSIS = f"{ENGINE_DIR}/v0_drift_20261223/card_diagnosis.py"
+CODE_NOW = {                                        # of block 2c: the engine with the choice of the transfer, the known problems as they were, and the diagnosis
+    ENGINE: "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d",
+    "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+    DIAGNOSIS: "814645f3451c0338bc8e734631d2a00517261bd336fdbf9f1df52a8d5bf5d4f8",
+    f"{ENGINE_DIR}/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe",
+    f"{ENGINE_DIR}/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4",
+    f"{ENGINE_DIR}/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62",
+    f"{ENGINE_DIR}/known_solutions/v2_block.py": "b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6",
+    f"{ENGINE_DIR}/known_solutions/v3_spheres.py": "0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819",
+    f"{ENGINE_DIR}/known_solutions/v7_numbering.py": "d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6",
+    **CODE_2,
+}
 VERSIONS = ["3.10", "1.26.4", "1.7.3"]              # Python, NumPy, Taichi: those of the earlier runs there
-HOURS = {1: 6, 2: 24}
-DISK_GB = {1: 8, 2: 45}
-MEMORY_MIB = {1: 10000, 2: 12000}                   # free on the card before the start; the largest pool asked for is 9 GB (registered bed, fields 4.9 GB)
-JOBNAME = {1: "eng2a", 2: "eng2b"}
-RUN_FOLDER = {1: "suyoung3d_gpu2_b1_20261223", 2: "suyoung3d_gpu2_b2_20261223"}
-CODE_TGZ = "gpu2_code.tgz"
+HOURS, DISK_GB = 24, 45
+MEMORY_MIB = {1: 10000, 2: 12000, "2c": 15000}      # free on the card before the start; the largest pool asked for: 9 GB (registered bed, fields 4.9 GB), in 2c 12 GB (fields 7.8 GB)
+JOBNAME = "eng2c"
+RUN_FOLDER = "suyoung3d_gpu2_b2c_20261223"
+CODE_TGZ = "gpu2c_code.tgz"
 MS_PER_STEP, STEPS_REGISTERED = 48.7, 200_000       # registered bed at 8 cells on that card with fast arithmetic (block 1, job 436469); rough number of steps to its target, for estimates only
-BLOCK_1_SAID = "블록 1 은 선 13 개 가운데 12 개를 넘었다.  못 넘은 하나 = 날아가는 공의 운동량 (5.2e-05 > 1e-05).  그래서 이 블록은 정밀한 셈으로 돌고, 잡마다 이 공부터 다시 잰다"
-TIMES = f"시간 [추정] — 팔 하나 약 {MS_PER_STEP * STEPS_REGISTERED / 3.6e6:.1f} 시간 (블록 1 에서 잰 걸음마다 {MS_PER_STEP} ms × {STEPS_REGISTERED // 10000} 만 걸음).  정밀한 셈이면 많아야 그 1.5 배로 친다 (GPU 에서 잰 적 없음)"
+TIMES = f"시간 [추정] — 팔 하나 약 {MS_PER_STEP * STEPS_REGISTERED / 3.6e6:.1f} 시간 (블록 1 에서 잰 걸음마다 {MS_PER_STEP} ms × {STEPS_REGISTERED // 10000} 만 걸음).  정밀한 셈이면 많아야 그 1.5 배로 친다 (GPU 에서 잰 적 없음)"       # of block 2
+SAID_NOW = "블록 2 의 문 넷은 모두 날아가는 공의 운동량에서 멈췄다 (5.2–5.3e-05 > 선 1e-05).  이 블록은 첫 잡이 까닭을 몇 분 재고, 고친 엔진 (점과 격자 사이를 배정밀도로) 으로 같은 문을 같은 선으로 다시 묻는다.  넘은 잡만 등록 침대로 간다"
+TIMES_NOW = f"시간 [추정] — 첫 잡: 까닭 재기 5 분쯤 · 문 5 분쯤.  팔 하나 = {MS_PER_STEP * STEPS_REGISTERED / 3.6e6:.1f} 시간 × 고친 엔진이 느려지는 만큼 (잰 적 없음 · 1.2–1.6 배로 침) = 3.2–4.3 시간.  잡이 둘씩 도니 모두 8–12 시간"
+LOOK_NOW = "10 분쯤 뒤 status 에서 '까닭 재기' 와 '문' 을 먼저 본다.  ⛔ 가 있으면 다시 내지 말고 그 화면을 세션에 붙여 주기"
 LINE_BYTES = 4000                                   # a terminal in line mode (while a command runs) cuts what is longer than 4095
 TAR_MTIME = 1797984000                              # 2026-12-23T00:00:00Z, so that the tar file comes out the same every time
 
@@ -114,7 +135,7 @@ def items_of_block_1():
 
 def code_of(stage):
     """{file of the repository: sha256} that a block needs."""
-    return dict(CODE) if stage == 1 else {**CODE, **CODE_2}
+    return {1: dict(CODE), 2: {**CODE, **CODE_2}, "2c": dict(CODE_NOW)}[stage]
 
 
 def items_of_block_2():
@@ -137,6 +158,26 @@ def items_of_block_2():
                 renumber=["gate_v0_renumber", "num_renumber"], shake=["gate_v0_shake", "num_shake"]), items
 
 
+def items_of_block_2c():
+    """Block 2 once more, item for item: the same gates with the same lines, the same beds; only that every engine has transfer='double' (and the card's pool is larger for it).
+    New in the first job, before its gates: the diagnosis of the lost momentum, and the first 200 steps of the registered bed for time and memory.  Neither keeps anything back."""
+    lanes, items = items_of_block_2()
+    for q in items.values():
+        if q["kind"] == "problem":
+            q["transfer"] = "double"
+        elif q["kind"] == "bed":
+            q["args"] = with_double_transfer(q["args"])
+    probe = registered_bed("hold", "--max-frames", "10", keep_states=False)
+    new = dict(diagnosis=problem("../v0_drift_20261223/card_diagnosis.py", diagnosis=True, env=dict(TI_FAST_MATH="0")), probe=dict(probe, args=with_double_transfer(probe["args"]), env=dict(TI_FAST_MATH="0"), times_the_arms=STEPS_REGISTERED))
+    return dict(lanes, base=[*new, *lanes["base"]]), dict(new, **items)
+
+
+def with_double_transfer(args):
+    out = list(args)
+    out[out.index("--gpu-mem-gb") + 1] = "12"
+    return out + ["--transfer", "double"]
+
+
 def make_tiny(items):
     """The same items with tiny problems on one processor thread: for a trial without a cluster.  Their numbers mean nothing.
     The gates are smaller too, but met by the real lines: a coarse ball, V2 as it is, V3 at 12 cells pressed less deep, the first 30 frames of the small bed.
@@ -151,7 +192,9 @@ def make_tiny(items):
             out[out.index("--" + k) + 1] = v
         return out
     for name, q in items.items():
-        if q.get("gate"):
+        if q.get("diagnosis"):
+            q["set"] = dict(CELLS=8, SAMPLES=4, EVERY=5, STEPS=40, PARTS=2, LAST_X=12)
+        elif q.get("gate"):
             if q["script"] == "v0_flight.py":
                 q["set"] = dict(CELLS=8)
             elif q["script"] == "v3_spheres.py":
@@ -184,11 +227,11 @@ TINY_PACK = "679d057a3d2c226a3052c6c7735c6ce84875a6a51ac5f7fdf356d33647198de2"
 
 
 def plan(stage, tiny=False):
-    lanes, items = items_of_block_1() if stage == 1 else items_of_block_2()
+    lanes, items = {1: items_of_block_1, 2: items_of_block_2, "2c": items_of_block_2c}[stage]()
     if tiny:
         items = make_tiny(items)
     return dict(label=LABEL + (" / TINY_TRIAL" if tiny else ""), physics_result=False, stage=stage, arch="cpu" if tiny else "cuda", versions=VERSIONS, memory_mib=MEMORY_MIB[stage],
-                code=dict(commit=COMMIT, files=code_of(stage)), **({} if stage == 1 else dict(times=TIMES)), lanes=lanes, items=items)
+                code=dict(commit=COMMITS[stage], files=code_of(stage)), **({} if stage == 1 else dict(times=TIMES if stage == 2 else TIMES_NOW)), lanes=lanes, items=items)
 
 
 def plan_text(p):
@@ -201,23 +244,20 @@ def plan_text(p):
 # The blocks
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def fill(text, stage, tiny=False):
+def fill(text, tiny=False):
     """The marks @@NAME@@ of tool and job."""
-    lanes = plan(stage)["lanes"]
-    marks = dict(STAGE=stage, JOBNAME=JOBNAME[stage], DIR=RUN_FOLDER[stage], LANES=" ".join(lanes), TIME=f"{HOURS[stage]:02d}:00:00", TIME_S=HOURS[stage] * 3600, DISK_GB=1 if tiny else DISK_GB[stage],
-                 COMMIT=COMMIT, CODE_TGZ_SHA256=hashlib.sha256(code_tgz()).hexdigest(), PINS="\n".join(f"{v}  {k}" for k, v in code_of(stage).items()), PYTHON=VERSIONS[0], NUMPY=VERSIONS[1], TAICHI=VERSIONS[2],
-                 GO="" if stage == 1 else " --block1-seen", NO_GO_NEEDED=1 if stage == 1 else 0, SAID="" if stage == 1 else BLOCK_1_SAID, TIMES="" if stage == 1 else TIMES)
+    marks = dict(STAGE=NOW, JOBNAME=JOBNAME, DIR=RUN_FOLDER, LANES=" ".join(plan(NOW)["lanes"]), TIME=f"{HOURS:02d}:00:00", TIME_S=HOURS * 3600, DISK_GB=1 if tiny else DISK_GB, COMMIT=COMMITS[NOW], CODE_TGZ=CODE_TGZ,
+                 CODE_TGZ_SHA256=hashlib.sha256(code_tgz()).hexdigest(), PINS="\n".join(f"{v}  {k}" for k, v in code_of(NOW).items()), PYTHON=VERSIONS[0], NUMPY=VERSIONS[1], TAICHI=VERSIONS[2], SAID=SAID_NOW, TIMES=TIMES_NOW, LOOK=LOOK_NOW)
     out = re.sub(r"@@([A-Z0-9_]+)@@", lambda m: str(marks[m.group(1)]), text)
     if "@@" in out:
         raise ValueError("a mark is left")
     return out
 
 
-def files(stage, tiny=False):
-    """Everything a block writes: {name: text}."""
-    return {"gpu2_tool.sh": fill((FOLDER / "gpu2_tool.sh").read_text(encoding="utf-8"), stage, tiny), "gpu2_job.sh": fill((FOLDER / "gpu2_job.sh").read_text(encoding="utf-8"), stage, tiny),
-            "gpu2_run.py": RUNNER.read_text(encoding="utf-8"), "plan.json": plan_text(plan(stage, tiny)),
-            "volume_unit_arch.py": (FOLDER / "volume_unit_arch.py").read_text(encoding="utf-8")}
+def files(tiny=False):
+    """Everything the block writes: {name: text}."""
+    return {"gpu2_tool.sh": fill((FOLDER / "gpu2_tool.sh").read_text(encoding="utf-8"), tiny), "gpu2_job.sh": fill((FOLDER / "gpu2_job.sh").read_text(encoding="utf-8"), tiny),
+            "gpu2_run.py": RUNNER.read_text(encoding="utf-8"), "plan.json": plan_text(plan(NOW, tiny))}
 
 
 def lint(name, text):
@@ -248,14 +288,14 @@ def private(text):
     return [f"private: {m.group(0)}" for q in rules for m in [re.search(q, text, re.I)] if m]
 
 
-def block(stage, tiny=False):
+def block(tiny=False):
     """The text to paste."""
-    parts, d = files(stage, tiny), RUN_FOLDER[stage]
+    parts, d = files(tiny), RUN_FOLDER
     lines = ["set +H",
              "GPU2_REPO='<계정>/<저장소>'",
-             f"# 수영 3D 엔진 v2 · GPU 단계 ② 블록 {stage} — 파일 다섯을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료",
+             f"# 수영 3D 엔진 v2 · GPU 단계 ② 블록 {NOW} — 파일 넷을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료",
              f"# 윗줄 = 공개 저장소 이름 (코드를 정해 둔 커밋에서 받는다).  채우지 않으면 홈에 올린 {CODE_TGZ} 를 쓴다",
-             *([] if stage == 1 else [f"# {BLOCK_1_SAID}"]),
+             f"# {SAID_NOW}",
              f'GPU2_DIR="$HOME/{d}"',
              'mkdir -p "$GPU2_DIR/logs"']
     gate = []
@@ -274,21 +314,21 @@ def block(stage, tiny=False):
     return "\n".join(lines) + "\n"
 
 
-def lint_block(stage, tiny=False):
-    text = block(stage, tiny)
-    bad = [q for name, t in files(stage, tiny).items() for q in lint(name, t)] + [f"block {stage}: {q}" for q in private(text)]
+def lint_block(tiny=False):
+    text = block(tiny)
+    bad = [q for name, t in files(tiny).items() for q in lint(name, t)] + [f"block: {q}" for q in private(text)]
     if not text.startswith("set +H\n") or BANG in text or "\t" in text or "\r" in text:
-        bad.append(f"block {stage}: first line, exclamation mark, tab or carriage return")
+        bad.append("block: first line, exclamation mark, tab or carriage return")
     if shutil.which("bash") and subprocess.run(["bash", "-n"], input=text, capture_output=True, text=True).returncode:
-        bad.append(f"block {stage}: bash -n")
+        bad.append("block: bash -n")
     return bad
 
 
 def code_tgz():
-    """The files of both blocks in one tar file: the same bytes every time (stored, not compressed, so that no version of zlib plays a part)."""
+    """The files of the block in one tar file: the same bytes every time (stored, not compressed, so that no version of zlib plays a part)."""
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w", format=tarfile.USTAR_FORMAT) as tf:
-        for name in code_of(2):
+        for name in code_of(NOW):
             data, ti = (ROOT / name).read_bytes(), tarfile.TarInfo(name)
             ti.size, ti.mtime, ti.mode = len(data), TAR_MTIME, 0o644
             tf.addfile(ti, io.BytesIO(data))
@@ -299,20 +339,24 @@ def code_tgz():
     return bytes(out + struct.pack("<II", zlib.crc32(data) & 0xFFFFFFFF, len(data) & 0xFFFFFFFF))
 
 
+def of_commit(commit, name):
+    """A file as it stands in a commit; None where git cannot tell."""
+    r = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:{name}"], capture_output=True) if shutil.which("git") else None
+    return r.stdout if r is not None and r.returncode == 0 else None
+
+
 def check_code():
-    """CODE = the files of this tree; and, where git can tell, of the commit the blocks read."""
-    bad = [f"{name}: not the fingerprint in CODE" for name, want in code_of(2).items() if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != want]
-    if shutil.which("git") and subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", COMMIT], capture_output=True).returncode == 0:
-        for name, want in code_of(2).items():
-            r = subprocess.run(["git", "-C", str(ROOT), "show", f"{COMMIT}:{name}"], capture_output=True)
-            if r.returncode or hashlib.sha256(r.stdout).hexdigest() != want:
-                bad.append(f"{name}: commit {COMMIT[:9]} has another file")
+    """The code of the block = the files of this tree; and, where git can tell, of every block = that of the commit it reads."""
+    bad = [f"{name}: not the fingerprint in CODE_NOW" for name, want in code_of(NOW).items() if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != want]
+    for stage, commit in COMMITS.items():
+        if shutil.which("git") and subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", commit], capture_output=True).returncode == 0:
+            bad += [f"{name}: commit {commit[:9]} has another file than block {stage} wants" for name, want in code_of(stage).items() if hashlib.sha256(of_commit(commit, name) or b"").hexdigest() != want]
     return bad
 
 
-def with_fingerprint(guide, stage, md5):
-    """run.md names the block it is for: 'blockN.txt md5 ..'."""
-    return re.sub(rf"(`block{stage}\.txt` md5 `)[0-9a-f]{{32}}(`)", rf"\g<1>{md5}\g<2>", guide)
+def with_fingerprint(guide, md5):
+    """run.md names the block it is for: 'block2c.txt md5 ..'."""
+    return re.sub(rf"(`block{NOW}\.txt` md5 `)[0-9a-f]{{32}}(`)", rf"\g<1>{md5}\g<2>", guide)
 
 
 def main(argv=None):
@@ -324,26 +368,26 @@ def main(argv=None):
     bad = check_code()
     if a.make_code_tgz is not None and not bad:
         a.make_code_tgz.write_bytes(code_tgz())
-        print(f"wrote {a.make_code_tgz} · {len(code_of(2))} files · sha256 {hashlib.sha256(code_tgz()).hexdigest()}")
+        print(f"wrote {a.make_code_tgz} · {len(code_of(NOW))} files · sha256 {hashlib.sha256(code_tgz()).hexdigest()}")
         return 0
-    bad += [q for stage in (1, 2) for q in lint_block(stage, a.tiny is not None)]
-    guide = FOLDER / "run.md"
-    for stage in () if bad else (1, 2):
-        text, p = block(stage, a.tiny is not None), (a.tiny or FOLDER) / f"block{stage}.txt"
-        named = with_fingerprint(guide.read_text(encoding="utf-8"), stage, hashlib.md5(text.encode()).hexdigest()) if a.tiny is None else None
-        if named is not None and named != guide.read_text(encoding="utf-8"):
+    tiny, guide = a.tiny is not None, FOLDER / "run.md"
+    bad += lint_block(tiny) + [f"{q}: not as it was pasted" for q, md5 in PASTED.items() if hashlib.md5((FOLDER / q).read_bytes()).hexdigest() != md5]
+    if not bad:
+        text, p = block(tiny), (a.tiny or FOLDER) / f"block{NOW}.txt"
+        md5 = hashlib.md5(text.encode()).hexdigest()
+        said = guide.read_text(encoding="utf-8")
+        if not tiny and with_fingerprint(said, md5) != said:
             if a.check:
                 bad.append(f"run.md names another {p.name}: python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py")
             else:
-                guide.write_text(named, encoding="utf-8")
+                guide.write_text(with_fingerprint(said, md5), encoding="utf-8")
         if a.check:
             if not p.is_file() or p.read_text(encoding="utf-8") != text:
                 bad.append(f"{p.name} is stale: python3 scripts/make_suyoung_3d_engine_gpu2_blocks.py")
-                continue
         else:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text, encoding="utf-8")
-        print(f"{'in step' if a.check else 'wrote'}: {p.name} · {text.count(chr(10))} lines · {len(text.encode())} bytes · md5 {hashlib.md5(text.encode()).hexdigest()}")
+        print(f"{'read' if a.check else 'wrote'}: {p.name} · {text.count(chr(10))} lines · {len(text.encode())} bytes · md5 {md5}")
     for q in bad:
         print("NOT RIGHT:", q)
     return 1 if bad else 0

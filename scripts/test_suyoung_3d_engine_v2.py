@@ -9,6 +9,8 @@ of 2026-12-23; its tests were written before the repair (v2.1).
              the accepted 2D solver for coplanar nodes with friction, a manufactured sliding answer, renumbering, balance,
              unsolved nodes are counted, a full list stops the run
   Flight     (slow) V0, one sphere flies through the periodic boundary and spins
+  Transfer   (V0 on a card, 2026-12-23) the way points -> grid -> points in float64: a ball in flight keeps its momentum, the nodes do not depend on the
+             order of the points, nodes with next to no mass keep their speed; left alone, the engine is the one that ran before, bit for bit
   Block      V2, laterally confined block pressed through yield, against the hand solution; energy ledger of the same run
   Volume     thousands of yielding steps do not change the volume a point believes to have (float32)
   Reading    centre of a body that is wider than half the periodic box
@@ -35,9 +37,12 @@ of 2026-12-23; its tests were written before the repair (v2.1).
 
   python scripts/test_suyoung_3d_engine_v2.py --selftest           fast part
   python scripts/test_suyoung_3d_engine_v2.py --selftest --slow    all
+  python scripts/test_suyoung_3d_engine_v2.py --selftest --double  every engine of these tests with transfer='double' where nothing else is asked for (not the old rule)
   python scripts/test_suyoung_3d_engine_v2.py NodeLaw Block        chosen classes
 """
 from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
+import functools
 import hashlib
 import importlib.util
 import inspect
@@ -63,6 +68,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 SLOW = "--slow" in sys.argv or os.environ.get("SUYOUNG_ENGINE_SLOW") == "1"
+DOUBLE = "--double" in sys.argv
 
 LOCKED_SHA256 = "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de"
 # --- lines, fixed before the first run -----------------------------------------------------------------------------------
@@ -80,6 +86,8 @@ LINE_LEGACY_X_CELLS = 1e-3    # legacy rule: largest difference of a point posit
 LINE_LEGACY_P_REL = 1e-3      # legacy rule: difference of the frame lid pressure / target pressure
 LINE_LEGACY_SPRINGBACK = 0.01 # legacy rule with the old damping: springback, percentage points
 LINE_SHARE = 0.01             # share of the load inside two columns of known stiffness
+LINE_DRIFT = 2e-10            # transfer='double': part of its momentum a ball in flight may lose per step = a tenth of what V0 allows (1e-5 in 5,020 steps)
+BEFORE_SHA256 = "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95"        # the engine of GPU stage 2, blocks 1 and 2: what 'single' must stay
 
 
 SECONDS, KEPT = [], {}
@@ -91,7 +99,24 @@ def engine():
     except ImportError as exc:
         raise unittest.SkipTest("Taichi not installed") from exc
     import suyoung_3d_engine_v2 as eng
+    if DOUBLE and not hasattr(eng.Engine, "made_single"):
+        eng.Engine.made_single = make = eng.Engine.__init__
+
+        @functools.wraps(make)
+        def init(self, *a, **k):
+            make(self, *a, **(k if k.get("contact_rule") == "legacy_pairwise" else {"transfer": "double", **k}))
+        eng.Engine.__init__ = init
     return eng
+
+
+def engine_before():
+    """The engine that ran on the card on 2026-12-23, from the history of this repository; None where there is none."""
+    path, git = "scripts/suyoung_3d_engine_v2.py", lambda *a: subprocess.run(["git", "-C", str(HERE.parent), *a], capture_output=True)
+    for commit in git("log", "--format=%H", "--", path).stdout.decode().split():
+        text = git("show", f"{commit}:{path}").stdout
+        if hashlib.sha256(text).hexdigest() == BEFORE_SHA256:
+            return text
+    return None
 
 
 def load_file(name, path):
@@ -448,6 +473,138 @@ class Flight(TiCase):
         self.assertLessEqual(d_r, LINE_SHAPE_CELLS)
         self.assertEqual(fr["p_lid_gpa"], 0.0)
         self.assertEqual(fr["p_floor_gpa"], 0.0)
+
+
+class Transfer(TiCase):
+    """On a card the ball of V0 lost 1e-8 of its momentum per step (line of V0: 2e-9), the same with fast and with precise arithmetic.  What takes momentum
+    away always on the same side: docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md."""
+
+    def ball(self, cells=10, spin=1.0, mixed=None, at=(0.9, 0.75, 1.0)):
+        """The ball of V0, coarser.  mixed: seed; its points stored in a random order, which is nearer to the way they arrive on a card."""
+        eng = self.eng
+        mat = eng.Material("ball", 22.06, 0.36, 1e6, 1.0)
+        cp, _ = eng.wave_speeds(mat)
+        w = 0.05 * cp * 3.0 * spin
+        bed = eng.bed_from_bodies([eng.Sphere(at, 0.5, 0, velocity=(0.05 * cp, 0.02 * cp, -0.004 * cp), spin=(0.0, 0.6 * w, 0.8 * w))], materials=(mat,), friction=((0.0,),),
+                                  box_um=(1.5, 1.5, 2.0), cells_per_um=cells, lid_um=1.95)
+        if mixed is not None:
+            q = np.random.default_rng(mixed).permutation(len(bed.x))
+            bed = replace(bed, x=bed.x[q], v=bed.v[q], C=bed.C[q], body=bed.body[q])
+        return bed
+
+    def nodes(self, sim, bed):
+        """Mass, momentum and speed of every node after the first half of a step that starts from this bed."""
+        for f, a in ((sim.x, bed.x.astype(np.float64)), (sim.v, bed.v), (sim.C, bed.C)):
+            f.from_numpy(a)
+        sim.F.fill(0.0)
+        k = sim._k_hi()
+        sim._p2g(k)
+        m, p = sim.grid_m.to_numpy()[0].astype(float), sim.grid_p.to_numpy()[0].astype(float)
+        sim._grid_speeds(k, 0.0)
+        return m, p, sim.grid_v.to_numpy()[0].astype(float)
+
+    def test_a_ball_in_flight_keeps_its_momentum(self):
+        eng, n, lost = self.eng, 600, {}
+        for transfer in ("single", "double"):
+            eng.start("cpu", threads=1)
+            sim = eng.Engine(self.ball(mixed=1), transfer=transfer)
+            p0 = sim.frame()["momentum"]
+            sim.run(n, 0.0)
+            p = sim.frame()["momentum"]
+            lost[transfer] = (float(p @ p0 / (p0 @ p0)) - 1.0) / n
+            self.assertLessEqual(np.abs(sim.body_shape(0) - eng.Engine(self.ball(mixed=1), transfer=transfer).body_shape(0)).max() * 10, LINE_SHAPE_CELLS)
+        print(f"\n  [Transfer] change of the momentum per step: single {lost['single']:+.1e}, double {lost['double']:+.1e} (line {LINE_DRIFT:g})", end="")
+        self.assertLessEqual(abs(lost["double"]), LINE_DRIFT)
+        self.assertGreater(abs(lost["single"]), 3 * LINE_DRIFT)                                  # else this test could not tell the two apart
+
+    def test_nodes_do_not_depend_on_the_order_of_the_points(self):
+        off = {}
+        for transfer in ("single", "double"):
+            sim = self.eng.Engine(self.ball(), transfer=transfer)
+            (m, p, _), (m2, p2, _) = (self.nodes(sim, self.ball(mixed=q)) for q in (None, 2))
+            use = m > 1e-3 * m.max()
+            off[transfer] = max(np.abs(m2[use] / m[use] - 1.0).max(), (np.abs(p2 - p)[use].max(-1) / np.abs(p[use]).max(-1)).max())
+        print(f"\n  [Transfer] other order of the points: a node changes by up to {off['single']:.1e} (single), {off['double']:.1e} (double) of itself", end="")
+        self.assertLess(off["double"], 1e-13)
+        self.assertGreater(off["single"], 1e-8)
+
+    def test_nodes_with_next_to_no_mass_keep_their_speed(self):
+        """Nodes lighter than a millionth of a point were given the speed zero: they took their momentum away, in every step."""
+        bed = self.ball(spin=0.0, at=(0.92495, 0.77505, 1.02495))                    # here 168 of its 1,341 nodes are that light
+        v0, still = bed.v[0].astype(float), {}
+        for transfer in ("single", "double"):
+            m, p, v = self.nodes(self.eng.Engine(bed, transfer=transfer), bed)
+            there = m > 1e-10 * m.max()
+            still[transfer] = int((np.abs(v[there]).max(-1) == 0.0).sum())
+            if transfer == "double":
+                np.testing.assert_allclose(v[there], np.broadcast_to(v0, v[there].shape), rtol=0, atol=5e-7 * np.abs(v0).max())
+        self.assertEqual(still["double"], 0)
+        self.assertGreater(still["single"], 100)
+
+    def test_what_it_is_called_and_what_it_costs(self):
+        eng = self.eng
+        bed = little_bed(eng)
+        for transfer, sums, one in (("single", np.float32, 28), ("double", np.float64, 56)):
+            sim = eng.Engine(bed, transfer=transfer)
+            grids = {id(q): q for q in (sim.grid_p, sim.grid_v, sim.grid_m, sim.grid_grad)}.values()
+            self.assertEqual({q.to_numpy().dtype for q in (sim.grid_p, sim.grid_m)}, {np.dtype(sums)})
+            self.assertEqual(sum(q.to_numpy().nbytes for q in grids) / (sim.K * sim.nx * sim.ny * sim.nz), one)          # bytes of one node in one colour
+            self.assertEqual(sim.settings()["transfer"], transfer)
+        self.assertEqual(inspect.signature(eng.Engine.__init__).parameters["transfer"].default, "single")
+        now, more = (eng.memory_estimate(8, 26, transfer=q) for q in ("single", "double"))
+        self.assertEqual(eng.memory_estimate(8, 26), now)
+        self.assertAlmostEqual(more["total_gb"] - now["total_gb"], 28.0 * 26 * now["nodes_m"] / 1e3, places=9)
+        self.assertLess(more["total_gb"], 10.0)                                                  # the registered bed: half a card of 24 GB is left
+        with self.assertRaises(ValueError):
+            eng.Engine(bed, transfer="half")
+        with self.assertRaisesRegex(ValueError, "old rule"):
+            eng.Engine(bed, contact_rule="legacy_pairwise", transfer="double")
+
+    def test_a_state_goes_on_with_the_same_transfer(self):
+        """Bit for bit as in Restart, with contacts and other colours; a state made with the other one is refused, one from before there was a choice is 'single'."""
+        eng = self.eng
+        cp, _ = eng.wave_speeds(eng.material_se())
+        rules = dict(touch_rule="local_gap", wall_touch_rule="local_gap")
+        frames = Restart.compare(self, little_bed(eng), -0.05 * cp, dict(rules, transfer="double"), colour=[0, 4, 1, 5, 3, 2])
+        self.assertGreater(frames[-1]["nodes_three_or_more"], 0)
+        with tempfile.TemporaryDirectory() as d:
+            for a, b in (("single", "double"), ("double", "single")):
+                eng.Engine(little_bed(eng), transfer=a, **rules).save(Path(d) / f"{a}.npz")
+                with self.assertRaisesRegex(eng.Refused, f"STATE_WITH_OTHER_RULES: transfer: {a} -> {b}"):
+                    eng.Engine(little_bed(eng), transfer=b, **rules).load(Path(d) / f"{a}.npz")
+            with np.load(Path(d) / "single.npz") as st:
+                old = {k: st[k] for k in st.files}
+            settings = json.loads(str(old["settings"]))
+            del settings["transfer"]
+            np.savez(Path(d) / "old.npz", **dict(old, settings=np.array(json.dumps(settings))))
+            self.assertEqual(eng.Engine(little_bed(eng), transfer="single", **rules).load(Path(d) / "old.npz"), {})
+            with self.assertRaisesRegex(eng.Refused, "transfer: single -> double"):
+                eng.Engine(little_bed(eng), transfer="double", **rules).load(Path(d) / "old.npz")
+
+    @unittest.skipUnless(SLOW, "slow part (--slow)")
+    def test_single_is_the_engine_that_ran_before(self):
+        """Pressed bed with contacts, ball, old rule: every array of the state and every number of the frame as with the program of blocks 1 and 2."""
+        text = engine_before()
+        if text is None:
+            self.skipTest("the earlier program is not in the history of this copy")
+        with tempfile.TemporaryDirectory() as d:
+            path = list(sys.path)
+            (Path(d) / "engine_before.py").write_bytes(text)
+            before = load_file("engine_before", Path(d) / "engine_before.py")
+            sys.path[:] = path
+            cp, _ = self.eng.wave_speeds(self.eng.material_se())
+            for what, make, v, kw in (("pressed", little_bed, -0.05 * cp, dict(touch_rule="local_gap", wall_touch_rule="local_gap", book_stops=True, damping=1e-4)), ("ball", lambda _: self.ball(mixed=1), 0.0, {}),
+                                      ("old rule", lambda eng: eng.bed_from_packing(old_colours=True, mu_am_se=0.25, **LEGACY_BED), -0.05 * cp, dict(contact_rule="legacy_pairwise"))):
+                ends = []
+                for eng, more in ((before, {}), (self.eng, dict(transfer="single"))):
+                    eng.start("cpu", threads=1)
+                    sim = eng.Engine(make(eng), **kw, **more)
+                    sim.run(60, v)
+                    fr = sim.frame()
+                    ends.append({**sim.state(), **{f"frame {k}": np.asarray(q) for k, q in fr.items()}, **{f"reading {k}": np.asarray(q) for k, q in sim.readings().items()}})
+                self.assertEqual(sorted(ends[0]), sorted(ends[1]))
+                for k in ends[0]:
+                    self.assertTrue(np.array_equal(ends[0][k], ends[1][k], equal_nan=True), f"{what}: {k}")
 
 
 def hand_block(eps, mat):
@@ -1007,7 +1164,7 @@ def spring_engine(eng, each_step=None, each_frame=None, room_until=None, fail_at
     class Spring(eng.Engine):
         def __init__(self, bed, n_colours, list_fraction=1.0, **rules):
             self.bed, self.n_colours, self.list_fraction, self.damping = bed, tuple(n_colours), list_fraction, 0.0
-            self.contact_rule, self.touch_rule, self.wall_touch_rule = "simultaneous", rules["touch_rule"], rules["wall_touch_rule"]
+            self.contact_rule, self.touch_rule, self.wall_touch_rule, self.transfer = "simultaneous", rules["touch_rule"], rules["wall_touch_rule"], rules.get("transfer", "single")
             self.max_sweeps, self.tol, self.book_stops, self.legacy, self.own_colour, self.damping_given = 200, 1e-6, False, False, False, 0.0
             self.first_colour, self.n_pts, self.n_mark = np.concatenate([[0], np.cumsum(self.n_colours)]), len(bed.x), len(bed.mx)
             self.dt, self.h0, self.frames = eng.clock(bed, platen_mach=0.01)["dt"], bed.z_lid0 - bed.z_floor, 0
@@ -1171,6 +1328,18 @@ class LidProgram(unittest.TestCase):
         self.assertEqual(cli("--stop-after", "load", "--resume", str(self.d / go_on))[0], 2)                         # nothing to do
         self.assertEqual(cli("--stop-after", "unload", "--damp-hold", "0.05", "--damp-unload", "0.05", "--resume", str(self.d / go_on))[0], 0)
         self.assertEqual(cli("--stop-after", "load", "--allow-change", "because")[0], 2)                             # a reason without a state
+        told = lambda name: [q["settings"]["transfer"] for q in json.loads((self.d / f"{name}.json").read_text())["parts"]]
+        self.assertEqual(set(told("a")), {"single"})                                                                 # nothing said: as before
+        self.assertEqual(cli("--name", "b", "--stop-after", "load", "--transfer", "double")[0], 0)
+        self.assertEqual(told("b"), ["double"])
+        on = str(self.d / json.loads((self.d / "b.json").read_text())["go_on_from"])
+        self.assertRegex(cli("--name", "b", "--damp-hold", "0.05", "--resume", on)[1], "STATE_WITH_OTHER_RULES: transfer: double -> single")
+        self.assertEqual(cli("--name", "b", "--damp-hold", "0.05", "--resume", on, "--transfer", "double")[0], 0)
+        self.assertEqual(told("b"), ["double", "double"])
+        self.assertEqual(cli("--name", "c", "--stop-after", "load", "--slow-at", "0.1", "--slow-factor", "0.5", "--servo-kp", "2")[0], 0)
+        numbers = lambda name: [json.loads((self.d / f"{name}.json").read_text())["parts"][0]["settings"][k] for k in ("slow_at", "slow_factor", "servo_kp")]
+        self.assertEqual((numbers("a"), numbers("c")), ([0.75, 0.25, 0.5], [0.1, 0.5, 2.0]))
+        self.assertEqual(cli("--name", "d", "--stop-after", "load", "--slow-factor", "0")[0], 2)
 
     def test_every_phase_has_its_own_damping(self):
         """EV2A-02: hold and opening ask for their number, loading has none; the number acts as in the old program and stands in the receipt."""
@@ -1259,7 +1428,8 @@ class LidProgram(unittest.TestCase):
         self.assertEqual((a["status"], a["exit_code"]), ("MAX_FRAMES", 0))
         soft = self.bed(se=eng.material_se(sigma_y_gpa=0.2))
         other = dict(target_gpa=dict(target_gpa=0.10), platen_mach=dict(platen_mach=0.01), hold_steps=dict(hold_steps=50), damp_hold=dict(damp_hold=0.0), material_1_SE_sigma_y_gpa=dict(bed=soft),
-                     friction=dict(bed=self.bed(mu=0.3)), wall_touch=dict(engine_options=dict(self.RULES, wall_touch_rule="none")))
+                     friction=dict(bed=self.bed(mu=0.3)), wall_touch=dict(engine_options=dict(self.RULES, wall_touch_rule="none")), transfer=dict(engine_options=dict(self.RULES, transfer="double")),
+                     slow_at=dict(slow_at=0.5), slow_factor=dict(slow_factor=0.5), servo_kp=dict(servo_kp=1.0))
         for i, (key, kw) in enumerate(other.items()):
             self.refused(f"STATE_WITH_OTHER_RULES.*{key}", "early", resume=early, **kw)
             q = self.go(f"changed{i}", resume=early, allow_change="try it", max_frames=2, **kw)["parts"][-1]
@@ -1280,6 +1450,52 @@ class LidProgram(unittest.TestCase):
         r = self.go("long", hold_steps=200, resume=r["go_on_from"], allow_change="longer")
         self.assertEqual(r["parts"][-1]["changed"], {"hold_steps": [121, 200]})
         self.assertEqual(self.frames("long"), self.go("whole")["frames"])
+
+    def test_the_lid_program_is_set_from_outside(self):
+        """Stage 3 (2026-12-23) presses to a tenth of the target at full speed, on with half of it, and holds four times as firmly as before.  Nothing said: the
+        numbers of the old program, as always."""
+        eng, usual = self.eng, dict(slow_at=0.75, slow_factor=0.25, servo_kp=0.5)
+        for f in (eng.run_bed, eng.LidSchedule):
+            self.assertEqual({k: inspect.signature(f).parameters[k].default for k in usual}, usual)
+        whole, said = self.go("whole"), self.go("said", **usual)
+        self.assertEqual(self.frames("said"), whole["frames"])
+        self.assertEqual({k: whole["parts"][0]["settings"][k] for k in usual}, usual)
+
+        ours = dict(slow_at=0.10, slow_factor=0.5, servo_kp=2.0)
+        r = self.go("ours", **ours)
+        q, v_wall = r["parts"][0], r["parts"][0]["v_wall"]
+        self.assertEqual(({k: q["settings"][k] for k in ours}, r["status"]), (ours, "OK"))
+        load, hold = ([f for f in r["frames"] if f["phase"] == k] for k in ("load", "hold"))
+        bed = self.bed()
+        loose = 1.0 - bed.solid_volume() / (bed.area * (bed.z_lid0 - bed.z_floor))
+        slow = next(i for i, f in enumerate(load) if f["p_lid_gpa"] >= 0.10 * 0.12 and f["porosity"] <= loose - 0.05)                # (a bed that has not closed yet is pressed on, as ever)
+        self.assertEqual([f["lid_v"] for f in load], [-v_wall] * (slow + 1) + [-0.5 * v_wall] * (len(load) - slow - 1))
+        self.assertGreater(len(load) - slow - 1, 3)
+        before = [load[-1]["p_lid_gpa"]] + [f["p_lid_gpa"] for f in hold]
+        np.testing.assert_allclose([f["lid_v"] for f in hold], [np.clip(-2.0 * (0.12 - p) / 0.12, -1.0, 1.0) * 0.5 * v_wall for p in before[:-1]], rtol=1e-12)
+        # what the draft of stage 3 asks for: pressure 1 % short -> lid at Mach 1e-4, when Mach 0.01 is the full speed; far below the servo's own limit (Mach 0.005)
+        sch = eng.LidSchedule(target_gpa=0.30, v_wall=0.01, dt=1e-3, z_lid0=1.0, z_floor=0.0, dx=0.01, solid_volume=0.3, box_area=1.0, hold_steps=100, max_unload_steps=1, detach_confirm_steps=1, detach_rest_steps=1, **ours)
+        for p, v in ((0.99, -1e-4), (1.01, 1e-4), (0.0, -0.005), (9.0, 0.005)):
+            sch.restore(dict(sch.dump(), phase="hold", p_last=p * 0.30))
+            self.assertAlmostEqual(sch.plan()[1], v, places=12)
+        # the way at the slow speed is part of the step limit
+        steps = lambda f: eng.LidSchedule(target_gpa=0.30, v_wall=0.01, dt=1e-3, z_lid0=1.0, z_floor=0.0, dx=0.01, solid_volume=0.3, box_area=1.0, hold_steps=100, max_unload_steps=1, detach_confirm_steps=1,
+                                          detach_rest_steps=1, slow_factor=f).p["max_load_steps"]
+        self.assertAlmostEqual(steps(0.25) / steps(0.5), 2.0, delta=0.01)
+        for bad in (dict(slow_at=0.0), dict(slow_at=1.2), dict(slow_factor=0.0), dict(slow_factor=2.0), dict(servo_kp=-1.0), dict(servo_kp=math.nan)):
+            self.refused("LID_PROGRAM", "bad", **bad)
+
+        # a state from before these numbers could be set goes on with the usual ones, and with no others
+        early = self.go("early", stop_after="load", max_frames=10)["go_on_from"]
+        with np.load(self.d / early) as st:
+            old = {k: st[k] for k in st.files}
+        settings = json.loads(str(old["settings"]))
+        for k in (*usual, "transfer"):
+            del settings[k]
+        np.savez(self.d / "old.npz", **dict(old, settings=np.array(json.dumps(settings))))
+        self.refused("STATE_WITH_OTHER_RULES: servo_kp: 0.5 -> 2.0", "old", resume="old.npz", servo_kp=2.0)
+        r = self.go("old", resume="old.npz")
+        self.assertEqual((r["parts"][-1]["changed"], self.frames("old")), ({}, whole["frames"]))
 
     def test_the_program_text_is_the_one_that_was_loaded(self):
         """EV2A-11: the file changes while a run is going.  Receipt and kernels (Taichi reads their text at first use) stay with the text that was loaded."""
@@ -1671,7 +1887,7 @@ def main():
     try:
         if "--selftest" in sys.argv:
             sys.argv.remove("--selftest")
-        unittest.main(argv=[a for a in sys.argv if a != "--slow"])
+        unittest.main(argv=[a for a in sys.argv if a not in ("--slow", "--double")])
     finally:
         print("seconds (first run: with compilation):", ", ".join(f"{n} {s:.1f}" for s, n in sorted(SECONDS, reverse=True)[:12]), f"; all {sum(s for s, _ in SECONDS):.0f}")
 

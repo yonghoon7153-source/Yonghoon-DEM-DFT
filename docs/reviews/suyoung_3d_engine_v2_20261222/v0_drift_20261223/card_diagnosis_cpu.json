@@ -1,0 +1,158 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "card_diagnosis",
+ "engine_sha256": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d",
+ "inputs": {
+  "cells_per_diameter": 16,
+  "account_steps": 100,
+  "flight_steps": 2000,
+  "expected": {
+   "as_it_is": "-1.1e-8, spin -8e-9 (blocks 1 and 2)",
+   "true_quotient": "about -1.5e-9",
+   "double_sums": "off by the error of the quick 1 / mass at the exactly added masses, less 1.6e-9; any size up to 6e-8",
+   "double_sums_true_quotient": "about -1.6e-9",
+   "double": "within 2e-10",
+   "double_and_point_speeds": "as 'double'",
+   "mixed_points": "about as 'as_it_is'",
+   "no_spin": "another size: with one speed everywhere the rounding of the float32 sums repeats too (imitated: -1.2e-8 without any error of the quotient)",
+   "other_mass": "another size, perhaps another sign: the last digit of 1 / mass is another one"
+  }
+ },
+ "pass_line": {},
+ "passed": {},
+ "result": {
+  "complete": true,
+  "flights": {
+   "as_it_is": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": 3.398544001271215e-10,
+    "spin_per_step": -6.72643900397189e-10,
+    "momentum_change": 9.902348241430236e-07,
+    "ms_per_step": 24.688261564988352
+   },
+   "true_quotient": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": 3.398544001271215e-10,
+    "spin_per_step": -6.72643900397189e-10,
+    "momentum_change": 9.902348241430236e-07,
+    "ms_per_step": 27.316833684999438
+   },
+   "double_sums": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": -1.6393164062928294e-09,
+    "spin_per_step": -1.9046959222915578e-09,
+    "momentum_change": 3.0116579901496116e-06,
+    "ms_per_step": 33.45943026499299
+   },
+   "double_sums_true_quotient": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": -1.6202988171025319e-09,
+    "spin_per_step": -1.9275312984724413e-09,
+    "momentum_change": 2.969716332478038e-06,
+    "ms_per_step": 23.344823344996257
+   },
+   "double": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": -8.343523135016674e-12,
+    "spin_per_step": 1.0620959769346394e-09,
+    "momentum_change": 2.6287916679475364e-09,
+    "ms_per_step": 19.403842555002484
+   },
+   "double_and_point_speeds": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": 3.5744622776819185e-11,
+    "spin_per_step": 1.1554456625322888e-09,
+    "momentum_change": 8.124657398776252e-08,
+    "ms_per_step": 20.620275264991506
+   },
+   "mixed_points": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": -1.1066953243720302e-09,
+    "spin_per_step": -1.6842090313849069e-09,
+    "momentum_change": 1.924051822403271e-06,
+    "ms_per_step": 22.761208984993573
+   },
+   "no_spin": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": 7.138642655385945e-09,
+    "spin_per_step": null,
+    "momentum_change": 1.4446624156666842e-05,
+    "ms_per_step": 20.512059164993843
+   },
+   "other_mass": {
+    "points": 17256,
+    "steps": 2000,
+    "momentum_per_step": -3.157991752640714e-09,
+    "spin_per_step": -2.4598330740492484e-09,
+    "momentum_change": 6.174263016354731e-06,
+    "ms_per_step": 18.854002575008053
+   }
+  },
+  "reciprocal": {
+   "numbers": 8388608,
+   "too_small": 0.0,
+   "too_large": 0.0,
+   "mean_error": 1.0327922638135134e-11,
+   "mean_error_of_the_nearest": 1.0327922638135134e-11,
+   "worst_in_last_digits": 0.4999999701976776
+  },
+  "account": {
+   "steps": 100,
+   "weights": {
+    "mean": -5.383198299019316e-11,
+    "uncertainty": 3.222421760288142e-11
+   },
+   "sums": {
+    "mean": 2.1424660531722765e-09,
+    "uncertainty": 7.321480230981435e-10
+   },
+   "quotient": {
+    "mean": 6.483703888704375e-11,
+    "uncertainty": 4.7790720858813117e-11
+   },
+   "light": {
+    "mean": -9.028811459141491e-10,
+    "uncertainty": 2.5459120254918987e-11
+   },
+   "gather": {
+    "mean": -7.922737372206705e-10,
+    "uncertainty": 6.958254866650226e-11
+   },
+   "all": {
+    "mean": 4.583160200015309e-10,
+    "uncertainty": 7.195905427854206e-10
+   },
+   "all_with_transfer_double": {
+    "mean": -6.402538733450863e-11,
+    "uncertainty": 6.04085837151662e-11
+   }
+  },
+  "reciprocal_at_the_node_masses": {
+   "numbers": 101674,
+   "too_small": 0.0,
+   "too_large": 0.0,
+   "mean_error": -1.9346488894336823e-11,
+   "mean_error_of_the_nearest": -1.9346488894336823e-11,
+   "worst_in_last_digits": 0.499999038875103
+  },
+  "reciprocal_at_the_exact_node_masses": {
+   "numbers": 101674,
+   "too_small": 0.0,
+   "too_large": 0.0,
+   "mean_error": -8.762285352555968e-13,
+   "mean_error_of_the_nearest": -8.762285352555968e-13,
+   "worst_in_last_digits": 0.499999038875103
+  }
+ },
+ "fast_math": false,
+ "transfer": "double + single"
+}
