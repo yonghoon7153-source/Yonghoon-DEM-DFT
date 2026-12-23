@@ -229,11 +229,12 @@ def report(r, tgz=None):
     lines += [(f"자격 · {q['what']} · 항복 {w['nearest_gpa']:g}", f"차 ≤ {q['line_pct']:g} %p", "–" if q["difference_pct"] is None else f"{q['difference_pct']:+.2f} %p", q["met"]) for q in w["checks"]]
     if lines:
         out += "\n### 선\n\n| 무엇 | 선 | 값 | 넘었나 |\n|---|---|---|---|\n" + "".join(f"| {a} | {b} | {c} | {tick(d)} |\n" for a, b, c, d in lines)
-    out += "\n### 함께 적는 값\n\n| 런 | 마찰 · 항복 · 충전 · 칸 | 안쪽 기공 % | 전체 기공 % | 눌린 고체 몫 | 벽을 넘은 SE % (바닥 · 뚜껑) | 높이 µm | 뚜껑 · 바닥 MPa | 유지 (걸음) | 30 MPa 때 기공 % |\n" + "|---" * 10 + "|\n"
+    out += "\n### 함께 적는 값\n\n| 런 | 마찰 · 항복 · 충전 · 칸 | 안쪽 기공 % | 전체 기공 % | 눌린 고체 몫 | 벽을 넘은 SE % (바닥 · 뚜껑) | 높이 µm | 뚜껑 · 바닥 MPa | 유지 (걸음) | 30 MPa 때 기공 % | 못 푼 마디 (한 걸음에 · 멈춤의 창) |\n" + "|---" * 11 + "|\n"
     for run, q in r.read.items():
-        s, t = q["spec"], q["still"] or {}
+        s, t, n = q["spec"], q["still"] or {}, p["still"]["steps"] // 20
+        unsolved = sum(f["unsolved"] for f in r.curve(q["engine_name"])[-n:]) / (20 * n)
         out += (f"| {run} | {s['mu']:g} · {s['sy']:g} · {s['pack']} · {s['cells']} | {q['inner_pct']:.2f} | {q['whole_pct']:.2f} | {q['solid_fraction']:.4f} | {q['beyond_floor_pct']:.2f} · {q['beyond_lid_pct']:.2f} | {q['height_um']:.3f} | "
-                f"{t.get('lid_mpa', math.nan):.1f} · {t.get('floor_mpa', math.nan):.1f} | {q['steps_hold']:,} | {(q['slowed'] or {}).get('porosity_pct', math.nan):.1f} |\n")
+                f"{t.get('lid_mpa', math.nan):.1f} · {t.get('floor_mpa', math.nan):.1f} | {q['steps_hold']:,} | {(q['slowed'] or {}).get('porosity_pct', math.nan):.1f} | {unsolved:.1f} |\n")
     early = [f"{run} {q['early']}" for run, q in r.read.items() if q["early"]]
     if early:
         out += "\n- 기공이 5 %p 내려가기 전에 30 MPa 를 넘은 프레임 (느슨한 침대의 부딪힘 · 엔진의 규칙대로 판은 그대로 빨랐다): " + " · ".join(early) + "\n"
