@@ -1,7 +1,0 @@
-### b9_other_fs.py
-tree=new results on another file system rounds=25 of 4 status calls: {'in the end: the answer': 25, 'status rc=0': 100, 'stderr: cat:  ...  No such file or directory': 1}
-      what a reader saw meanwhile: {'another text': 120131, 'empty': 158384, 'not there': 2128, 'whole': 201327}
-tree=old results on another file system rounds=25 of 4 status calls: {'in the end: the answer': 25, 'status rc=0': 100}
-      what a reader saw meanwhile: {'another text': 128512, 'empty': 146672, 'whole': 194800}
-tree=new results in the run folder rounds=15 of 4 status calls: {'in the end: the answer': 15, 'status rc=0': 60}
-      what a reader saw meanwhile: {'another text': 81367, 'empty': 104459, 'whole': 145769}

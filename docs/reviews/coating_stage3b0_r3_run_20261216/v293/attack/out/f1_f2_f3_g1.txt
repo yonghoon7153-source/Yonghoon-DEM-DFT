@@ -1,66 +1,51 @@
 ### f1_late_mkdir.py --tree new
-== rerun: the first attempt ended by its own wall limit
-   the worker returned NOT_STARTED | computed: []
-   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (TimeoutError) - nothing computed
-   attempt_2 when the worker had ended: False | after the late mkdir: True []
-   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 2, 'class': 'TECH_RESOURCE'} | after it: {'allowed': False, 'reason': 'PIN_SEQUENCE_INTERLEAVED', 'class': 'TECH_TOOL'}
-== launch: the other eight arms finish, the job ends COMPLETED
-   the worker returned NOT_STARTED | computed: []
-   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=1 the start could not be recorded (TimeoutError) - nothing computed
-   attempt_1 when the worker had ended: False | after the late mkdir: True []
-   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 1} | after it: {'allowed': False, 'reason': 'OLDER_PIN_NOT_VERIFIED', 'class': 'TECH_TOOL'}
-== control: rerun, no error
+== one error: the mkdir is late
    the worker returned COMPLETE | computed: [2]
    log: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
    log: [DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
    attempt_2 when the worker had ended: True | after the late mkdir: True ['arm_receipt.json', 'owner.txt', 'run_record.json']
-   may the arm run again?  before the late mkdir: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'} | after it: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'}
+   may the arm run again?  before the late mkdir: {'allowed': False, 'reason': 'NEXT_ACTION_None'} | after it: {'allowed': False, 'reason': 'NEXT_ACTION_None'}
+== two errors: the mkdir is late, and the first record is refused
+   the worker returned NOT_STARTED | computed: []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+   attempt_2 when the worker had ended: False | after the late mkdir: True []
+   may the arm run again?  before the late mkdir: {'allowed': True} | after it: {'allowed': False, 'reason': 'PIN_SEQUENCE_INTERLEAVED'}
 
 ### f1_late_mkdir.py --tree old
-== rerun: the first attempt ended by its own wall limit
-   the worker returned NOT_STARTED | computed: []
-   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (TimeoutError) - nothing computed
-   attempt_2 when the worker had ended: False | after the late mkdir: True []
-   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 2, 'class': 'TECH_RESOURCE'} | after it: {'allowed': False, 'reason': 'PIN_SEQUENCE_INTERLEAVED', 'class': 'TECH_TOOL'}
-== launch: the other eight arms finish, the job ends COMPLETED
-   the worker returned NOT_STARTED | computed: []
-   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=1 the start could not be recorded (TimeoutError) - nothing computed
-   attempt_1 when the worker had ended: False | after the late mkdir: True []
-   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 1} | after it: {'allowed': False, 'reason': 'OLDER_PIN_NOT_VERIFIED', 'class': 'TECH_TOOL'}
-== control: rerun, no error
+== one error: the mkdir is late
    the worker returned COMPLETE | computed: [2]
    log: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
    log: [DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
    attempt_2 when the worker had ended: True | after the late mkdir: True ['arm_receipt.json', 'run_record.json']
-   may the arm run again?  before the late mkdir: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'} | after it: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'}
+   may the arm run again?  before the late mkdir: {'allowed': False, 'reason': 'NEXT_ACTION_None'} | after it: {'allowed': False, 'reason': 'NEXT_ACTION_None'}
+== two errors: the mkdir is late, and the first record is refused
+   the worker returned NOT_STARTED | computed: []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+   attempt_2 when the worker had ended: False | after the late mkdir: True []
+   may the arm run again?  before the late mkdir: {'allowed': True} | after it: {'allowed': False, 'reason': 'PIN_SEQUENCE_INTERLEAVED'}
+
+### f2_slow_spell.py --tree new, --tree old
+tree=new: the worker returned NOT_STARTED, computed []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (TimeoutError) - nothing computed
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 this could not be removed: .attempt_2.reserve.3a6b5bdf37c86798 (TimeoutError), .attempt_2.own.3a6b5bdf37c86798 (TimeoutError) - it counts as nothing
+   the server does it now: rename .attempt_2 -> attempt_2
+   the server does it now: unlink .attempt_2.reserve.3a6b5bdf3
+   the server refuses it now (ENOENT): rename .attempt_2 -> .attempt_2
+   under the attempt's name now: ['owner.txt'] | may the arm run again: {'allowed': False, 'reason': 'PIN_SEQUENCE_INTERLEAVED'}
+tree=old: the worker returned NOT_STARTED, computed []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (TimeoutError) - nothing computed
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 these could not be removed: attempt_2 (TimeoutError) - the arm stays closed (first author)
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 this could not be removed: .attempt_2.reserve.2cd611e046cf89e3 (TimeoutError) - it counts as nothing
+   the server does it now: mkdir attempt_2
+   the server does it now: unlink .attempt_2.reserve.2cd611e04
+   the server does it now: rmdir attempt_2
+   under the attempt's name now: nothing | may the arm run again: {'allowed': True}
 
 ### f2_outage.py --tree new
--- from 'mkdir attempt_2' on 1 changing request(s) late: when the worker ended [], later ['attempt_2']; the next worker: REFUSED_EXISTS
-     mkdir        <arm>
-     open         ..attempt_2.reserve.<me>.tmp
-     write        ..attempt_2.reserve.<me>.tmp
-     close        ..attempt_2.reserve.<me>.tmp
-     replace      .attempt_2.reserve.<me>
-     mkdir        .attempt_2.own.<me>
-     open         owner.txt
-     write        owner.txt
-     close        owner.txt
-     rename       attempt_2
-     mkdir        <arm>
-     open         .attempt_2.record_hashes.json.tmp
-     write        .attempt_2.record_hashes.json.tmp
-     close        .attempt_2.record_hashes.json.tmp
-     replace      attempt_2.record_hashes.json
-     mkdir        attempt_2   <-- late
-     unlink       .attempt_2.reserve.<me>
-     unlink       attempt_2.record_hashes.json
-     rename       .attempt_2.own.<me>.gone
-     rmtree       .attempt_2.own.<me>.gone
-     unlink       owner.txt
-     rmdir        .attempt_2.own.<me>.gone
-     LATE mkdir   lands
-     log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+tree=new
 -- from 'rename attempt_2' on 3 changing request(s) late: when the worker ended [], later ['attempt_2', 'attempt_2/owner.txt']; the next worker: REFUSED_EXISTS
+     mkdir        <arm>
+     mkdir        out
      mkdir        <arm>
      open         ..attempt_2.reserve.<me>.tmp
      write        ..attempt_2.reserve.<me>.tmp
@@ -77,51 +62,83 @@
      LATE unlink  lands
      LATE rename  is refused (ENOENT)
      log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
-     log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 this could not be removed: .attempt_2.reserve.14f3777030b07a83 (OSError), .attempt_2.own.14f3777030b07a83 (OSError) - it counts as nothing
-tree=new
-     1  m=1: closed, not said
+     log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 this could not be removed: .attempt_2.reserve.e8fbe6a537da014f (OSError), .attempt_2.own.e8fbe6a537da014f (OSError) - it counts as nothing
+== in order
     19  m=1: free
-     1  m=2: closed, not said
-    19  m=2: free
+     3  m=1: started all the same
+    22  m=2: free
      1  m=3: closed, not said
-     1  m=3: closed, said
-    17  m=3: free
-     1  m=3: free, but called closed
+    21  m=3: free
      1  m=4: closed, not said
-     8  m=4: closed, said
-     9  m=4: free
-     2  m=4: free, but called closed
+     7  m=4: closed, said
+    13  m=4: free
+     1  m=4: free, but called closed
      1  m=6: closed, not said
      8  m=6: closed, said
-     9  m=6: free
+    11  m=6: free
      2  m=6: free, but called closed
      1  m=all: closed, not said
      8  m=all: closed, said
-     9  m=all: free
+    11  m=all: free
      2  m=all: free, but called closed
-   closed without a word when it begins at 'mkdir attempt_2': number of late requests [1, 2]
+   closed without a word when it begins at 'rename attempt_2': number of late requests [3, 4, 6, 'all']
+== overtaken
+    20  m=1: free
+     2  m=1: started all the same
+     1  m=2: closed, not said
+    21  m=2: free
+     2  m=3: closed, not said
+    20  m=3: free
+     2  m=4: closed, not said
+     7  m=4: closed, said
+    12  m=4: free
+     1  m=4: free, but called closed
+     1  m=6: closed, not said
+     8  m=6: closed, said
+    11  m=6: free
+     2  m=6: free, but called closed
+     1  m=all: closed, not said
+     8  m=all: closed, said
+    11  m=all: free
+     2  m=all: free, but called closed
+   closed without a word when it begins at 'mkdir attempt_2': number of late requests [2, 3, 4]
    closed without a word when it begins at 'rename attempt_2': number of late requests [3, 4, 6, 'all']
 
 ### f2_outage.py --tree old
 tree=old
-     2  m=1: closed, not said
-    14  m=1: free
-     3  m=2: closed, not said
-    13  m=2: free
-     1  m=3: closed, not said
-     1  m=3: closed, said
-    12  m=3: free
-     2  m=3: free, but called closed
-     2  m=4: closed, said
-     5  m=4: free
+== in order
+    15  m=1: free
+     3  m=1: started all the same
+    18  m=2: free
+    17  m=3: free
+     1  m=3: free, but called closed
+     9  m=4: free
      9  m=4: free, but called closed
     10  m=6: closed, said
-     5  m=6: free
+     7  m=6: free
      1  m=6: free, but called closed
     10  m=all: closed, said
-     5  m=all: free
+     7  m=all: free
      1  m=all: free, but called closed
-   closed without a word when it begins at 'mkdir attempt_2': number of late requests [1, 1, 2, 2]
+== overtaken
+     1  m=1: closed, not said
+    15  m=1: free
+     2  m=1: started all the same
+     3  m=2: closed, not said
+    15  m=2: free
+     2  m=3: closed, not said
+    15  m=3: free
+     1  m=3: free, but called closed
+     1  m=4: closed, not said
+     8  m=4: free
+     9  m=4: free, but called closed
+    10  m=6: closed, said
+     7  m=6: free
+     1  m=6: free, but called closed
+    10  m=all: closed, said
+     7  m=all: free
+     1  m=all: free, but called closed
+   closed without a word when it begins at 'mkdir attempt_2': number of late requests [1, 2, 2, 3, 4]
    closed without a word when it begins at 'replace attempt_2.record_hashes.json': number of late requests [2, 3]
 
 ### f3_twice.py --tree new

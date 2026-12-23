@@ -1,42 +1,6 @@
-### n1_their_search.py <tree> late 5000 41 3 -v
-v2.9.3 (tool sha256 13ac6bc5), late, 3 workers, seed 41: 5000 orders (4984 different), 299852 steps, computed by nobody 1031 / one 3969 / more 0; wrong: {"A FOLDER WITHOUT A MARK STOOD UNDER THE ATTEMPT'S NAME": 22, 'NOBODY COMPUTED, AND THIS STAYS: attempt_2': 12} | 67 s
-  shortest: A FOLDER WITHOUT A MARK STOOD UNDER THE ATTEMPT'S NAME (order 1460): A REFUSED_EXISTS; B REFUSED_EXISTS; C NOT_STARTED
-     C: look at attempt_2
-     C: look at attempt_2.record_hashes.json
-     C: open temporary file
-     C: write temporary file
-     C: replace temporary file to .reserve
-     C: make the folder .own
-     C: open .own/owner.txt
-     C: write .own/owner.txt
-     C: rename .own to attempt_2
-     C: read attempt_2/owner.txt
-     C: open temporary file of the note
-     C: write temporary file of the note
-     C: replace temporary file of the note to attempt_2.record_hashes.json
-     C: make the folder attempt_2 [late]
-     C: read attempt_2/run_record.json
-     C: look at .reserve
-     B: look at attempt_2
-     C: remove .reserve
-     C: look at .reserve
-     C: look at .own
-     C: read attempt_2/owner.txt
-     C: look at temporary file of the note
-     C: look at attempt_2.record_hashes.json
-     C: remove attempt_2.record_hashes.json
-     A: look at attempt_2
-     C: look at attempt_2.record_hashes.json
-     C: read attempt_2/owner.txt
-     C: rename attempt_2 to .own.gone
-     C: read attempt_2/owner.txt [err]
-     C: look at .own.gone
-     C: remove .own.gone/owner.txt
-     C: remove the folder .own.gone
-     C: look at .own.gone
-     C: look at attempt_2
-     (late, C's) make the folder attempt_2
-  shortest: NOBODY COMPUTED, AND THIS STAYS: attempt_2 (order 2056): A REFUSED_EXISTS; B NOT_STARTED; C REFUSED_EXISTS
+### n1_their_search.py <tree> late 6000 41 3 -v
+v2.9.3 (tool sha256 13ac6bc5), late, 3 workers, seed 41: 6000 orders (5973 different), 360726 steps, computed by nobody 1038 / one 4962 / more 0; wrong: {"A FOLDER WITHOUT A MARK STOOD UNDER THE ATTEMPT'S NAME": 1} | 87 s
+  shortest: A FOLDER WITHOUT A MARK STOOD UNDER THE ATTEMPT'S NAME (order 2482): A REFUSED_EXISTS; B NOT_STARTED; C REFUSED_EXISTS
      B: look at attempt_2
      B: look at attempt_2.record_hashes.json
      B: open temporary file
@@ -47,15 +11,17 @@ v2.9.3 (tool sha256 13ac6bc5), late, 3 workers, seed 41: 5000 orders (4984 diffe
      B: write .own/owner.txt
      B: rename .own to attempt_2
      B: read attempt_2/owner.txt
-     C: look at attempt_2
      B: open temporary file of the note
      B: write temporary file of the note
+     A: look at attempt_2
+     C: look at attempt_2
      B: replace temporary file of the note to attempt_2.record_hashes.json
-     B: make the folder attempt_2 [late]
+     B: mkdir of attempt_2 (it is there) [late]
+     B: open attempt_2/temporary file [err]
+     B: remove attempt_2/temporary file
      B: read attempt_2/run_record.json
      B: look at .reserve
      B: remove .reserve
-     A: look at attempt_2
      B: look at .reserve
      B: look at .own
      B: read attempt_2/owner.txt
@@ -66,21 +32,19 @@ v2.9.3 (tool sha256 13ac6bc5), late, 3 workers, seed 41: 5000 orders (4984 diffe
      B: read attempt_2/owner.txt
      B: rename attempt_2 to .own.gone
      B: read attempt_2/owner.txt
+     (late, B's) mkdir of attempt_2 (it is there)
      B: look at .own.gone
      B: remove .own.gone/owner.txt
      B: remove the folder .own.gone
      B: look at .own.gone
      B: look at attempt_2
-     (late, B's) make the folder attempt_2
-
-### n1_their_search.py <tree> one 0 5 3: not run
 
 ### n2_their_model.py
-0 as written (v2.9.3) | 2 workers, up to 0 error(s): 285 states: nothing wrong
-0 as written (v2.9.3) | 2 workers, up to 1 error(s): 2181 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
-0 as written (v2.9.3) | 2 workers, up to 2 error(s): 8239 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
-0 as written (v2.9.3) | 3 workers, up to 1 error(s): 41705 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
-0 as written (v2.9.3) | 3 workers, up to 2 error(s): 212549 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
+0 as written (v2.9.3) | 2 workers, up to 0 error(s): 305 states: nothing wrong
+0 as written (v2.9.3) | 2 workers, up to 1 error(s): 2149 states: nothing wrong
+0 as written (v2.9.3) | 2 workers, up to 2 error(s): 7997 states: FOUND: a folder without a mark stands under the name
+0 as written (v2.9.3) | 3 workers, up to 1 error(s): 40745 states: nothing wrong
+0 as written (v2.9.3) | 3 workers, up to 2 error(s): 199643 states: FOUND: a folder without a mark stands under the name
 2 s
 
 ### m1_start_model.py again, as it is
@@ -158,3 +122,21 @@ FAIL: test_186_a_line_that_was_cut_computes_nothing (test_coating_mpm_stage3b0_r
 FAIL: test_186_a_line_that_was_cut_computes_nothing (test_coating_mpm_stage3b0_r3.TestR3V293Start) [by hand, without a word about the arms]
 Ran 6 tests in 64.539s
 FAILED (failures=22)
+
+### p201_read_only.py again, both versions
+== old
+a read-only file cannot be written by this process
+the launch, the file is read-only: rc 0, submitted 1, the OLDER file | watch: watch -n 30 'squeue -u "$USER"; bash <tmp>/run/r3_run.sh status'
+the launch, the file and the run folder are read-only: rc 2, submitted 0 | STOP the lock folder of this submission could not be made in <tmp>/run (no room or no permissio
+one arm, the file is read-only: rc 0, submitted 1, the OLDER file | SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator al
+one arm, the file and the run folder are read-only: rc 2, submitted 0 | STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judge
+the nine-arm change, the file is read-only: rc 0, submitted 1, the OLDER file | SUBMITTED_ENV_CHANGE job_id=700001 arms=9 attempt=2 reason=synthetic_change (judged by the
+the nine-arm change, the file and the run folder are read-only: rc 2, submitted 0 | STOP evaluator refused the environment change: ENV_CHANGE_REFUSED max_attempts_in_pin=
+== new
+a read-only file cannot be written by this process
+the launch, the file is read-only: rc 0, submitted 1, a new and whole file | watch: watch -n 30 'squeue -u "$USER"; bash <tmp>/run/r3_run.sh status'
+the launch, the file and the run folder are read-only: rc 2, submitted 0 | STOP this command could not make a folder of its own in <tmp>/run (no room or no permission the
+one arm, the file is read-only: rc 0, submitted 1, a new and whole file | SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evalua
+one arm, the file and the run folder are read-only: rc 2, submitted 0 | STOP this command could not make a folder of its own in <tmp>/run (no room or no permission there)
+the nine-arm change, the file is read-only: rc 0, submitted 1, a new and whole file | SUBMITTED_ENV_CHANGE job_id=700001 arms=9 attempt=2 reason=synthetic_change (judged 
+the nine-arm change, the file and the run folder are read-only: rc 2, submitted 0 | STOP this command could not make a folder of its own in <tmp>/run (no room or no permi
