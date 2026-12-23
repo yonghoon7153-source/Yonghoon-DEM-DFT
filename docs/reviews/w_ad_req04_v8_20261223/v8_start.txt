@@ -1,0 +1,6 @@
+# 등록 침대 아홉 — 점검이 ✅ 로 끝나고 봉인이 올라간 뒤에, 1저자가 날짜를 치는 날로 바꿔 한 번 친다
+bash ~/req04_v8/v8.sh start "1저자 GO 2026-12-24"
+# 보기 · 끊겼으면 위의 start 줄을 그대로 다시
+watch -n 30 bash ~/req04_v8/v8.sh status
+# 다 끝나면 보낼 파일 하나
+bash ~/req04_v8/v8.sh collect

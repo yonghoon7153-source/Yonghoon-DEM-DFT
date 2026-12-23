@@ -1,0 +1,26 @@
+# 등록 크기의 연습 침대 하나 (구 2,112 개 · 상자 12 µm · 등록하지 않은 시드 777 · 압력 9 · 28 · 90 · 190 · 290 · 390 MPa) 를 시작 프로그램으로 끝까지 — 진짜 LAMMPS · 12-24 05:32 – 06:48 KST
+# 등록 침대의 결과가 아니다 · 분포의 값은 적지 않는다
+
+## all · collect 의 화면
+침대 1 · 이미 끝난 것 0 · 지금 누를 것 1 · 나란히 1
+06:48 practice1: 끝
+다 끝났다 — collect 로 모으세요
+연습 (등록 침대 아님) · 끝맺음 = 완결 · 표의 상태 6 (본 3 · 참고 0 · 더 적은 압력 3)
+보낼 파일 3.1 MB · 다시 세는 데 24 초
+
+## margins.py — 한계까지 남은 여유
+  9 MPa: 201 records, deviation -0.499 % to -0.232 % (limit +-1 %), after the first quarter -0.412 to -0.232 | kinetic energy / work 1.1e-07 (limit 1e-4) | pairs 5724, a/R > 0.95: 0 = 0.000 % (limit 1 %), largest a/R 0.262 | overlap/R > 0.95: 0, largest 0.036 | density mass 0.606, union 0.605
+ 28 MPa: 201 records, deviation -0.499 % to -0.186 % (limit +-1 %), after the first quarter -0.390 to -0.186 | kinetic energy / work 5.5e-09 (limit 1e-4) | pairs 6392, a/R > 0.95: 0 = 0.000 % (limit 1 %), largest a/R 0.418 | overlap/R > 0.95: 0, largest 0.093 | density mass 0.636, union 0.635
+ 90 MPa: 201 records, deviation -0.497 % to -0.139 % (limit +-1 %), after the first quarter -0.361 to -0.139 | kinetic energy / work 1.4e-09 (limit 1e-4) | pairs 7739, a/R > 0.95: 0 = 0.000 % (limit 1 %), largest a/R 0.693 | overlap/R > 0.95: 0, largest 0.281 | density mass 0.727, union 0.724
+190 MPa: 201 records, deviation -0.499 % to -0.055 % (limit +-1 %), after the first quarter -0.288 to -0.055 | kinetic energy / work 3.7e-10 (limit 1e-4) | pairs 9521, a/R > 0.95: 0 = 0.000 % (limit 1 %), largest a/R 0.904 | overlap/R > 0.95: 0, largest 0.575 | density mass 0.861, union 0.856
+290 MPa: 201 records, deviation -0.497 % to -0.007 % (limit +-1 %), after the first quarter -0.172 to -0.007 | kinetic energy / work 1.3e-10 (limit 1e-4) | pairs 11045, a/R > 0.95: 2 = 0.018 % (limit 1 %), largest a/R 0.964 | overlap/R > 0.95: 0, largest 0.738 | density mass 0.950, union 0.936
+390 MPa: 201 records, deviation -0.473 % to -0.000 % (limit +-1 %), after the first quarter -0.019 to -0.000 | kinetic energy / work 1.2e-09 (limit 1e-4) | pairs 11737, a/R > 0.95: 14 = 0.119 % (limit 1 %), largest a/R 0.987 | overlap/R > 0.95: 0, largest 0.847 | density mass 1.005, union 0.960
+
+## 걸린 시간 (한 코어 · 네 코어가 모두 바쁜 기계)
+  9 MPa 유지 끝 · 걸음 415000 · 18 분
+ 28 MPa 유지 끝 · 걸음 554900 · 27 분
+ 90 MPa 유지 끝 · 걸음 749900 · 41 분
+190 MPa 유지 끝 · 걸음 939300 · 58 분
+290 MPa 유지 끝 · 걸음 1043100 · 68 분
+390 MPa 유지 끝 · 걸음 1106300 · 76 분
+모두 76 분 · LAMMPS 메모리 29 MB

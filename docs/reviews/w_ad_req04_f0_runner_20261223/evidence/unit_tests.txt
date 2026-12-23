@@ -1,0 +1,6 @@
+Python 3.8.20: Ran 73 tests in 3.620s  OK 
+Python 3.10.20: Ran 73 tests in 4.018s  OK 
+Python 3.11.18: Ran 73 tests in 3.422s  OK 
+Python 3.12.3: Ran 73 tests in 3.923s  OK 
+Python 3.13.18: Ran 73 tests in 3.661s  OK 
+Python 3.14.6: Ran 73 tests in 3.553s  OK 

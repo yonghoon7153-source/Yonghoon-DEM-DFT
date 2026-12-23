@@ -1,0 +1,20 @@
+      7 AttributeError: module 'req04_f0_runner' has no attribute 'BedState'
+      1 Ran 51 tests in 2.224s
+      1 FAILED (errors=12)
+      1 ERROR: test_unload_needs_quiet_bed (__main__.PlateControl.test_unload_needs_quiet_bed)
+      1 ERROR: test_unload_counts_only_consecutive_records (__main__.PlateControl.test_unload_counts_only_consecutive_records)
+      1 ERROR: test_unload (__main__.PlateControl.test_unload)
+      1 ERROR: test_union_fraction (__main__.BedReadings.test_union_fraction)
+      1 ERROR: test_step_cap_stops (__main__.PlateControl.test_step_cap_stops)
+      1 ERROR: test_speed_rule (__main__.PlateControl.test_speed_rule)
+      1 ERROR: test_slow_down_matters_when_the_plate_pushes_a_wave (__main__.PlateControl.test_slow_down_matters_when_the_plate_pushes_a_wave)
+      1 ERROR: test_seeded_start (__main__.BedReadings.test_seeded_start)
+      1 ERROR: test_rise_in_the_hold_is_recorded (__main__.PlateControl.test_rise_in_the_hold_is_recorded)
+      1 ERROR: test_press_then_hold (__main__.PlateControl.test_press_then_hold)
+      1 ERROR: test_overlap_tracker (__main__.BedReadings.test_overlap_tracker)
+      1 ERROR: test_contacts (__main__.BedReadings.test_contacts)
+      1 AttributeError: module 'req04_f0_runner' has no attribute 'union_fraction'
+      1 AttributeError: module 'req04_f0_runner' has no attribute 's0_positions'
+      1 AttributeError: module 'req04_f0_runner' has no attribute 'plate_speed'
+      1 AttributeError: module 'req04_f0_runner' has no attribute 'contact_summary'
+      1 AttributeError: module 'req04_f0_runner' has no attribute 'OverlapTracker'

@@ -1,0 +1,26 @@
+실행본 22 Jul 2025 - Update 4 · sha256 92f68b60ac8f… · 다른 숫자 (구 60 · R 0.4 µm · 25 · 60 MPa) 로만 돈다
+  맞음  거부: 없는 실행본
+  맞음  거부: 표에 없는 제작압
+  맞음  거부: 점착 · 구름 마찰을 켠 숫자
+  맞음  기술 중지: LAMMPS 가 모르는 명령
+  맞음  기술 중지: 유한하지 않은 값
+  맞음  기술 중지: 시간 상한
+  (refusals 1 s)
+  틀림  F0-1 전체 (다른 숫자) — technical_stop · 힘 출처 None · T1–T8 None · mdr True · bpm False
+  틀림  two_bodies — TechnicalStop: 이 실행본으로는 F0-1 을 끝내지 못한다 (위 줄의 mdr · bpm)
+  (two_bodies 0 s)
+  맞음  운동량: 반지름이 자라기 전 — 모든 힘의 합 = 두 판의 힘 — 기록 90 · 남는 몫 1.6e-10
+  맞음  운동량: 반지름이 자란 뒤 — 남는 몫이 10⁻⁵ 보다 작다 — 1.1e-06 (주기 경계 너머로 넘어가는 반지름이 한 걸음 늦어 꼭 0 은 아니다)
+  틀림  재시작 (MDR · 이력을 되돌려 넣음) = 이어 돈 것 — 2,000 걸음 뒤 자리 · 반지름 차 7.1e-01 µm · 압력 -0 / 54.9681866 MPa
+  맞음  알려진 결함: LAMMPS 재시작만으로는 답이 달라진다 (입자 이력이 버려진다) — 압력 -0 ↔ 54.9682 MPa → 실행기는 이어 돌리지 않는다
+  (momentum_and_restart 3 s)
+  맞음  작은 침대: 유지 기록이 모두 목표압 ± 1 % 안 — 59.42–59.81 / 60 MPa
+  맞음  작은 침대: 제하 끝 정착
+  맞음  같은 입력 = 같은 바이트 (기록 · 자리 · 접촉)
+  맞음  두 침대를 나란히 · 앞 항목의 침대를 다시 읽음
+  적음  힘은 있는데 MDR 면적이 0 인 접촉: 4 쌍 (작은 침대 둘) — 등록 §5 대로면 그 침대의 S3 가 기술 HOLD 다
+  틀림  small_beds — FileNotFoundError: readings.json
+  (small_beds 16 s)
+  틀림  bonded_lattice — TechnicalStop: LAMMPS 가 멈췄다 (in.sign · rc 1): ERROR: Illegal bond bpm command, invalid argument frame (src/src/BPM/bond_bpm_rotational.cpp:634)
+  (bonded_lattice 0 s)
+알려진 답 시험: 13 / 18 맞음 · 21 s · 틀림: F0-1 전체 (다른 숫자) / two_bodies / 재시작 (MDR · 이력을 되돌려 넣음) = 이어 돈 것 / small_beds / bonded_lattice

@@ -1,0 +1,13 @@
+# 등록 런 — 한 줄씩, 앞 줄이 '넘음' 으로 끝난 뒤에 (날짜는 치는 날로)
+bash ~/req04_f0_20261223/f0.sh start f01 "1저자 GO 2026-12-24"
+bash ~/req04_f0_20261223/f0.sh start f02 "1저자 GO 2026-12-24"
+bash ~/req04_f0_20261223/f0.sh start f03 "1저자 GO 2026-12-24"
+# 아래 --set 은 1저자가 정하는 것이다 (README 의 결정 2 · 4 · 5) — 빼면 등록 글 그대로 돈다
+bash ~/req04_f0_20261223/f0.sh start f04 "1저자 GO 2026-12-24" --set plate_slowdown=from_start
+bash ~/req04_f0_20261223/f0.sh start f05 "1저자 GO 2026-12-24"
+bash ~/req04_f0_20261223/f0.sh start f06 "1저자 GO 2026-12-24" --set energy_check_break=no
+bash ~/req04_f0_20261223/f0.sh start f07 "1저자 GO 2026-12-24" --set plate_slowdown=from_start --set s4_Z_over_solid=0.35
+# 결정 1 을 개정하면 f05 · f06 · f07 세 줄 끝에 모두 --set zero_area_contact=leave_unbonded 를 더한다
+# 보기 · 묶기
+watch -n 30 bash ~/req04_f0_20261223/f0.sh status
+bash ~/req04_f0_20261223/f0.sh bundle

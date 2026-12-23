@@ -1,0 +1,51 @@
+# mutants_run.py — 처음 돌린 결과 (35 가운데 29 를 잡음) 와, 시험을 더한 뒤 놓쳤던 것만 다시 돌린 결과
+caught  seed in the receipt not checked
+caught  start positions not checked against the seed
+caught  LAMMPS version not checked
+caught  tools not checked
+caught  numbers not checked
+caught  practice bed accepted as registered
+caught  hold band five times wider
+caught  missing hold records accepted
+caught  motion at the end of the hold ignored
+caught  extra stops made into a rule
+caught  unsettled holds accepted
+caught  open geometry accepted
+MISSED  number of spheres not checked
+caught  two LAMMPS files in one set accepted
+caught  missing beds called complete
+caught  changed files accepted
+MISSED  table written for an incomplete set
+MISSED  wide pairs counted against the larger sphere
+caught  one pair makes a row reference only
+caught  wide rows never marked
+MISSED  middle value is the smallest
+MISSED  gap taken over all faces
+caught  finished beds pressed again
+caught  a technical stop repeated by itself
+caught  a cut bed never resumed
+caught  second start accepted
+caught  registered start without a seal
+caught  registered start without a GO
+caught  seal list not compared
+MISSED  lock not handed to the beds
+caught  other LAMMPS accepted by the launcher
+caught  more than nine side by side
+caught  time left not taken from this machine
+caught  damping number differs from the text
+caught  stop differs from the text
+
+# 시험을 더한 뒤 (12-24)
+caught  number of spheres not checked
+caught  table written for an incomplete set
+caught  wide pairs counted against the larger sphere
+caught  middle value is the smallest
+caught  gap taken over all faces
+caught  lock not handed to the beds (자물쇠를 넘기는 줄을 지움 — 처음의 것은 남아도는 줄이라 아무것도 바꾸지 않았다 · 그 줄은 지웠다)
+
+# 나중에 고친 줄에 더한 다섯 (12-24 06:5x KST)
+caught  a slow stage looks like the end
+caught  steps of earlier stages counted into this one
+caught  stop signals a foreign process
+caught  dead launcher not reported
+caught  half-written record read
