@@ -1,0 +1,9 @@
+# i2_r2_smd18 - Zn binder clusters, stage probe - start i2.xyz sha256 6f99e60052b0615d
+! r2SCAN-3c TightSCF TightOpt Freq SMD(WATER) SMD18
+%pal nprocs 4 end
+%maxcore 2500
+%geom MaxIter 200 end
+* xyz 0 1
+  I      0.00000000     0.00000000     0.00000000
+  I      2.68000000     0.00000000     0.00000000
+*

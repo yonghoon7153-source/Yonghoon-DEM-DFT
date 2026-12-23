@@ -1,0 +1,22 @@
+{
+ "pid": 36205,
+ "start": 107728708,
+ "started": "12-23 15:17:31",
+ "t0": 1798006651.1282377,
+ "budget": 7,
+ "cores": 10,
+ "stages": [
+  "probe",
+  "0",
+  "1"
+ ],
+ "numhess": "none",
+ "seal": "8fd411c239ec31b794e410e7b3dcb403cf3f526602f1fad00601791ffeb18248",
+ "stage": "1",
+ "job": "zn_w5_pr_mono2_b3g_smd",
+ "job_sid": 128475,
+ "job_start": 108949703,
+ "job_t0": 1798018860.5823095,
+ "np": 7,
+ "maxcore_mb": 2500
+}
