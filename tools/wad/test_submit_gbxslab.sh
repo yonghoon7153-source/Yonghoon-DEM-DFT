@@ -170,7 +170,8 @@ c17() {  # 문서의 '붙일 줄' 그대로 — 스크립트를 가지에서 받
   line "$L"; chk "c17 지문이 다르면 내지 않는다" bash -c '[ "$1" -ne 0 ] && [ "$2" = 0 ] && grep -qF "지문이 다르다 — 내지 않았다" "$3" && ! grep -q "== ①" "$3"' _ "$RC" "$(nsb)" "$CUR/out.txt"
   line "${L/$S/$N}"; chk "c17 문서의 붙일 줄로 제출까지" good 14-00:00:00; }
 c18() {  # 돌린 뒤 문서의 '결과 올리기' 줄 그대로 → 원격에서 받아 판독까지
-  local L D N; L=$(awk '/^```bash$/ { f = 1; next } /^```$/ { f = 0 } f' "$DOC" | grep job_collect.py); mk_case c18; paste "${1:-}"; [ "$RC" = 0 ] || { chk "c18 제출" false; return; }
+  # 그 줄은 12-23 에 붙이고 끝났다 (문서는 그대로 둔다). 올리는 도구는 그 뒤 여러 폴더용으로 고쳐서 (응력 셋), 문서가 붙든 옛 지문만 지금 도구의 것으로 바꿔 끼운다.
+  local L D N P=542c25c817d5858cad9e6c8f452bc69a4185aee3286249c07d1ff6d56f824dcb; L=$(awk '/^```bash$/ { f = 1; next } /^```$/ { f = 0 } f' "$DOC" | grep job_collect.py); L=${L/$P/$(sha256sum < "$REPO/tools/lib/job_collect.py" | cut -c1-64)}; mk_case c18; paste "${1:-}"; [ "$RC" = 0 ] || { chk "c18 제출" false; return; }
   up() { ( cd "$H" && env -i HOME="$H" USER=tester PATH="$PTH" LANG="${2:-C.UTF-8}" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1 MOCK_NOW="${3:-}" bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; }
   [ "$(printf '%s\n' "$L" | wc -l)" = 1 ] || { chk "c18 결과 올리기 줄이 하나" false; return; }
   up "$L"; chk "c18 잡 폴더가 없으면 멈춘다" bash -c 'grep -qF "잡 폴더가 하나여야 한다" "$1" && grep -qF "화면을 그대로 보내" "$1"' _ "$CUR/out.txt"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# test_submit_gbstress.sh — R4 응력 계산 셋의 제출 스크립트 (submit_gbstress_ibb.sh) 와 110 몫의 '입력을 스스로 만드는' 잡 (run_gb_stress_after_ibb.sbatch) 을 가짜 HOME 에서 돌려 본다
+# test_submit_gbstress.sh — R4 응력 계산 셋의 제출 스크립트 (submit_gbstress_ibb.sh) · 110 몫의 '입력을 스스로 만드는' 잡 (run_gb_stress_after_ibb.sbatch) · 끝난 셋을 올리는 줄 (lib/job_collect.py --proof) 을 가짜 HOME 에서 돌려 본다
 #
 #   bash tools/wad/test_submit_gbstress.sh            # 양성 · 음성 · 실제 실행기 · 판독 도구까지
 #   bash tools/wad/test_submit_gbstress.sh --mutate   # 두 스크립트의 검사를 하나씩 끄고 빨개지는지 → '변이 k/K 빨강' (ONLY="c01 c07" 를 앞에 주면 그 경우의 변이만)
@@ -14,7 +14,7 @@ set -u
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1
 for k in $(env | sed -n 's/^\(GIT_CONFIG_\(COUNT\|KEY_[0-9]*\|VALUE_[0-9]*\)\)=.*/\1/p'); do unset "$k"; done
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-SCR=$REPO/tools/wad/submit_gbstress_ibb.sh; WRP=$REPO/tools/wad/run_gb_stress_after_ibb.sbatch
+SCR=$REPO/tools/wad/submit_gbstress_ibb.sh; WRP=$REPO/tools/wad/run_gb_stress_after_ibb.sbatch; COL=$REPO/tools/lib/job_collect.py
 DOC=$REPO/kb/projects/dem_req03_stress_jobs_2026_12_23.md
 I=db/inputs/dem_req03_gb_stress_2026_12_23
 Q=db/raw/dem_req03_gb_relax_stage2_2026_12_15; RAW=$REPO/$Q/gbrlx111_412183
@@ -36,7 +36,7 @@ sed -e "s/^[0-9a-f]\{64\}  P\.pbe/$(sha256sum < "$B0/pseudo/P.pbe-n-rrkjus_psl.1
     -e "s/^[0-9a-f]\{64\}  cl_pbe/$(sha256sum < "$B0/pseudo/cl_pbe_v1.4.uspp.F.UPF" | cut -c1-64)  cl_pbe/" "$REPO/$I/111_0.45/PSEUDO_SHA256" > "$B0/pp"
 cp "$B0/pp" "$B0/src/$I/111_0.45/PSEUDO_SHA256"; cp "$B0/pp" "$B0/src/$I/010_0.25/PSEUDO_SHA256"
 MOCK_PP=$(sha256sum < "$B0/pp" | cut -c1-64)
-cp "$REPO"/tools/wad/{run_gb_relax_ibb.sbatch,run_gb_stress_after_ibb.sbatch,gb_rigid_separation.py} "$B0/src/tools/wad/"; cp "$REPO/tools/lib/qe_gpu_runtime.sh" "$B0/src/tools/lib/"; cp "$REPO/tools/electronic/watch_qe_chain_ibb.sh" "$B0/src/tools/electronic/"
+cp "$REPO"/tools/wad/{run_gb_relax_ibb.sbatch,run_gb_stress_after_ibb.sbatch,gb_rigid_separation.py} "$B0/src/tools/wad/"; cp "$REPO/tools/lib/qe_gpu_runtime.sh" "$COL" "$B0/src/tools/lib/"; cp "$REPO/tools/electronic/watch_qe_chain_ibb.sh" "$B0/src/tools/electronic/"
 python3 -B - "$REPO/db/governance/decisions.json" "$DEC" > "$B0/src/db/governance/decisions.json" <<'PY' || { echo "⛔ 진짜 원장에 이 결정이 하나로 있지 않다"; exit 2; }
 import json, sys                                                  # 진짜 원장의 그 항목 (열쇠 이름이 바뀌면 여기서 안다) — 상태만 active 로
 d = [x for x in json.load(open(sys.argv[1], encoding="utf-8"))["decisions"] if sys.argv[2] in x.values()]
@@ -59,6 +59,8 @@ def put(name, t, rows, **kw):
 
 t = open(os.path.join(repo, "db/inputs/dem_req03_gb_stress_2026_12_23/111_0.45/01_stress_scf.in")).read()
 put("stress111.fake", t, g._input_rows(t), steps=[(-3068.97, 0.001, 0.5)], bfgs=False, input_name="01_stress_scf.in")
+t = open(os.path.join(repo, "db/inputs/dem_req03_gb_stress_2026_12_23/010_0.25/01_stress_scf.in")).read()
+put("stress010.fake", t, g._input_rows(t), steps=[(-3068.95, 0.001, 0.5)], bfgs=False, input_name="01_stress_scf.in")
 t = open(os.path.join(r110, "03_gb_relax.in")).read()
 rows = g._input_rows(t)
 fin = [(e, (p[0] + 0.004 * ((i % 5) - 2), p[1] - 0.003 * ((i % 3) - 1), p[2] + 0.002 * ((i % 7) - 3))) for i, (e, p) in enumerate(rows)]
@@ -66,7 +68,7 @@ put("gb110.fake", t, rows, steps=[(-4091.9, 0.03, 0.0), (-4092.0, 0.001, 0.0)], 
 put("stress110.fake", t, fin, steps=[(-4092.0, 0.001, 0.5)], bfgs=False, input_name="01_stress_scf.in")
 PY
 gc() { git -C "$1" -c user.name=t -c user.email=t@t add -A && git -C "$1" -c user.name=t -c user.email=t@t commit -q -m "$2"; }
-SCR0=$(cat "$SCR"); WRP0=$(cat "$WRP"); WSHA=$(sha256sum < "$WRP" | cut -c1-64)
+SCR0=$(cat "$SCR"); WRP0=$(cat "$WRP"); COL0=$(cat "$COL"); WSHA=$(sha256sum < "$WRP" | cut -c1-64)
 BLOCK=${SCR0//"$REAL_PP"/"$MOCK_PP"}; [ "$BLOCK" != "$SCR0" ] || { echo "⛔ PP 지문을 못 바꿔 끼웠다"; exit 2; }
 grep -qF "$WSHA  tools/wad/run_gb_stress_after_ibb.sbatch" <<< "$SCR0" || { echo "⛔ 제출 스크립트의 핀이 지금 run_gb_stress_after_ibb.sbatch 와 다르다"; exit 2; }
 echo old > "$B0/src/OLD"; git -C "$B0/src" init -q -b "$BR" && gc "$B0/src" old && rm "$B0/src/OLD" && gc "$B0/src" tip && git clone -q --bare "$B0/src" "$B0/origin.git" || exit 2
@@ -104,7 +106,7 @@ mk_case() {  # $1 = 이름 · $2 = HOME 폴더 이름
   cat > "$CUR/bin/squeue" <<X
 #!/bin/bash
 [ -n "\${MOCK_SQ_RC:-}" ] && { echo "squeue: error" >&2; exit "\$MOCK_SQ_RC"; }
-case " \$* " in *"%T %E"*) cat "$CUR/mock/dep" 2>/dev/null;; *) cat "$CUR/mock/queue";; esac
+case " \$* " in *"%T %E"*) cat "$CUR/mock/dep" 2>/dev/null;; *" -o %T "*) cat "$CUR/mock/st" 2>/dev/null;; *) cat "$CUR/mock/queue";; esac
 exit 0
 X
   cat > "$CUR/bin/scontrol" <<X
@@ -129,7 +131,7 @@ X
   PTH="$CUR/bin:/usr/local/bin:/usr/bin:/bin"; LD=$TK_LD; W=$H/work/gbstress_tools; JB=$H/work/ibb_jobs
   cat > "$H/apps/qe-7.4.1-gpu/bin/pw.x.sh" <<X
 f=\$4; n=\$(basename "\$f" .in); echo "\$n \$ESPRESSO_PSEUDO \$OMP_NUM_THREADS" >> "$CUR/pw.log"; o=\$(sed -n "s/^    outdir      = '\(.*\)'\$/\1/p" "\$f"); mkdir -p "\$o"; echo x > "\$o/wfc"
-printf '0, 9100\n' >> gpumem.csv; k=111; grep -qE "nat *= *208" "\$f" && k=110; sed "s#@PP@#\$ESPRESSO_PSEUDO#" "$B0/stress\$k.fake"
+printf '0, 9100\n' >> gpumem.csv; k=111; grep -qE "nat *= *208" "\$f" && k=110; cmp -s "\$f" "$REPO/$I/010_0.25/01_stress_scf.in" && k=010; sed "s#@PP@#\$ESPRESSO_PSEUDO#" "$B0/stress\$k.fake"
 X
 }
 paste() {  # $1 = 스크립트 글 (기본 = 진짜)
@@ -294,10 +296,37 @@ c20() {  # 문서의 '붙일 줄' 그대로 — 스크립트를 가지에서 받
   line() { ( cd "$H" && env -i HOME="$H" USER=tester PATH="$PTH" LD_LIBRARY_PATH="$LD" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1 SQ_WAIT=0 bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; RC=$?; }
   line "$L"; chk "c20 지문이 다르면 내지 않는다" bash -c '[ "$1" -ne 0 ] && [ "$2" = 0 ] && grep -qF "지문이 다르다 — 내지 않았다" "$3" && ! grep -q "== ①" "$3"' _ "$RC" "$(nsb)" "$CUR/out.txt"
   line "${L/$S/$N}"; chk "c20 문서의 붙일 줄로 제출까지" good $D7 $A110 $A110:$N3; }
-ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20"
+c21() {  # 셋을 다 돌린 뒤 문서의 '결과 올리기' 줄 그대로 → 원격에서 받아 판독 도구의 R4 관문까지 ($1 = 올리는 도구의 글 · 기본 = 진짜)
+  local L S N V j; L=$(awk '/^```bash$/ { f = 1; next } /^```$/ { f = 0 } f' "$DOC" | grep job_collect.py); S=$(sha256sum < "$COL" | cut -c1-64); mk_case c21
+  [ "$(printf '%s\n' "$L" | wc -l)" = 1 ] && [ "$(grep -o "$S" <<< "$L" | wc -l)" = 1 ] || { chk "c21 결과 올리기 줄이 하나고 지금 도구의 지문을 담고 있다" false; return; }
+  printf '%s\n' "${1:-$COL0}" > "$CUR/v.py"; export CUR_C=$CUR/v.py; cmp -s "$CUR_C" "$COL" || { edit_origin 'cp "$CUR_C" tools/lib/job_collect.py'; L=${L/$S/$(sha256sum < "$CUR_C" | cut -c1-64)}; }
+  paste; [ "$RC" = 0 ] || { chk "c21 제출" false; return; }
+  up() { ( cd "$H" && env -i HOME="$H" USER=tester PATH="$PTH" LANG="${2:-C.UTF-8}" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1 bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; }
+  up "$L"; chk "c21 아직 안 돌았으면 멈춘다" bash -c 'grep -qF "잡 폴더가 하나여야 한다 (gbstr110_*) — 지금 없음" "$1" && grep -qF "화면을 그대로 보내" "$1"' _ "$CUR/out.txt"
+  relax110; jobrun 1 510001; jobrun 2 510002; jobrun 3 510003; for j in gbstr110_510001 gbstr111_510002 gbstr010_510003; do printf 'log\n' > "$JB/$j.log"; [ -s "$JB/$j/01_stress_scf.receipt" ] || { chk "c21 $j 가 끝까지 돌았다" false; return; }
+    cp "$REPO/$I/111_0.45/PSEUDO_SHA256" "$JB/$j/"; sed -i "s/^PP_SHA256=.*/PP_SHA256=$REAL_PP/" "$JB/$j/01_stress_scf.receipt"; done      # 가짜 PP 목록을 정본으로 되돌린다 (시험용 UPF 라 목록만 다르다)
+  N=$(git -C "$CUR/origin.git" rev-parse "$BR"); echo RUNNING > "$CUR/mock/st"; up "$L"; chk "c21 하나라도 큐에 있으면 아무것도 안 올린다" bash -c 'grep -qF "아직 큐에 있다 (RUNNING)" "$1" && [ "$(git -C "$2" rev-parse "$3")" = "$4" ]' _ "$CUR/out.txt" "$CUR/origin.git" "$BR" "$N"; rm "$CUR/mock/st"
+  up "$L" C; chk "c21 셋을 커밋 하나로 올렸다 (글자판 C · 홈 경로 안 보임)" bash -c 'grep -qF "✅ 올렸다" "$1" && ! grep -q "⛔\|⚠" "$1" && ! grep -qF "$2" "$1" && [ "$(git -C "$3" rev-list --count "$5..$4")" = 1 ]' _ "$CUR/out.txt" "$H" "$CUR/origin.git" "$BR" "$N"
+  V=$CUR/got; git clone -q "file://$CUR/origin.git" "$V"; mkdir -p "$V/$Q"; cp "$REPO"/tools/wad/gb_*.py "$V/tools/wad/"; cp -r "$RAW" "$REPO/$Q/gbrlx010_402147" "$JB/gbrlx110_436457" "$V/$Q/"; sed -i "s#$(readlink -f "$H")/#~/#" "$V/$Q/gbrlx110_436457/03_gb_relax.out"
+  python3 -B - "$V" "$Q" "$REAL_PP" > "$CUR/read.txt" 2>&1 <<'PY'
+import os, sys
+v, q, pp = sys.argv[1:4]
+sys.path.insert(0, os.path.join(v, "tools/wad"))
+import gb_rigid_separation as g, gb_relax_parent_proofs as p
+s = os.path.join(v, "db/raw/dem_req03_gb_stress_2026_12_23")
+for job, rx in (("gbstr110_510001", "gbrlx110_436457"), ("gbstr111_510002", "gbrlx111_412183"), ("gbstr010_510003", "gbrlx010_402147")):
+    d, f = os.path.join(s, job), os.path.join(v, q, rx)
+    man, _, t, rows, src = g._gb_source(f)
+    r = g._read_stress(d, src["gb_out_sha256"], man, main_pp_sha=pp, ref_gb=(g._input_cell(t), rows), gb_in_txt=t)
+    print(job, r.get("pass"), r.get("state"), p.check_redaction_folder(g, d), r.get("note", ""), (r.get("runner_receipt") or {}).get("note", ""))
+print("이완 판독 안에서", g.read_relax(os.path.join(v, q, "gbrlx111_412183"), stress_dir=os.path.join(s, "gbstr111_510002"))["gates"]["R4_pressure"].get("pass"))
+PY
+  chk "c21 올라간 폴더 셋을 판독 도구의 R4 관문이 받는다 (영수증 = 가림 증명)" bash -c '[ "$(grep -c "^gbstr[01]*_[0-9]* True 통과 \[(.01_stress_scf.receipt., .가림 증명.)\]" "$1")" = 3 ] && grep -qx "이완 판독 안에서 True" "$1"' _ "$CUR/read.txt"; [ -z "${VERBOSE:-}" ] || cut -c1-300 "$CUR/read.txt" | tail -5
+  N=$(git -C "$CUR/origin.git" rev-parse "$BR"); up "$L"; chk "c21 다시 붙이면 아무것도 안 한다" bash -c 'grep -qF "✅ 같은 내용이 이미 올라가 있다" "$1" && [ "$(git -C "$2" rev-parse "$3")" = "$4" ]' _ "$CUR/out.txt" "$CUR/origin.git" "$BR" "$N"; }
+ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21"
 
 if [ "${1:-}" = --mutate ]; then
-  MT=(); MO=(); MN=(); MW=(); mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(0); }; mutw() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(1); }
+  MT=(); MO=(); MN=(); MW=(); mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(0); }; mutw() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(1); }; mutc() { MT+=("$1"); MO+=("$2"); MN+=("$3"); MW+=(2); }
   # 제출 스크립트
   mut c01 ' --no-requeue' ''
   mut c01 '-t "$LIMIT" ' '-t 1-00:00:00 '
@@ -382,9 +411,14 @@ if [ "${1:-}" = --mutate ]; then
   mutw c18 'f.write(red)' 'f.write(out)'
   mutw c18 'EXPECTED_SUMS_SHA256=$S ' 'EXPECTED_SUMS_SHA256=x '
   mutw c18 'export SRC=$M/$IN' 'export SRC=$M/$RAW'
+  # 끝난 셋을 올리는 도구 — 판독 도구가 받는 꼴 (나머지는 그 도구의 --selftest 가 본다)
+  mutc c21 'f"JOB={num} {job}"' 'f"JOB={job} {num}"'
+  mutc c21 'raw={raw[o]} red={sha(files[o])}' 'raw={sha(files[o])} red={raw[o]}'
+  mutc c21 '"".join(f"{sha(files[k])}  {k}\n" for k in sorted(files))' '"".join(f"{h}  {k}\n" for k, h in s["raw"].items())'
+  mutc c21 '(in|out|err|receipt|postcheck|tainted)' '(in|out|err)'
   red=0; n=${#MT[@]}
   one() {  # $1 = 번호 — 한 곳을 바꾸고 그 경우만 돌린다
-    local o=${MO[$1]} src=$BLOCK b c=${MT[$1]}; [ "${MW[$1]}" = 0 ] || src=$WRP0
+    local o=${MO[$1]} src=$BLOCK b c=${MT[$1]}; case ${MW[$1]} in 1) src=$WRP0;; 2) src=$COL0;; esac
     want "$c" || { echo "건너뜀 #$1"; return; }
     b=${src/"$o"/"${MN[$1]}"}; [ "$b" != "$src" ] || { echo "낱말 없음 #$1 ${o:0:70}"; return; }
     ok=0; bad=0; FAILED=""; SUB=""; case "$c" in c19?) SUB=$c; c=c19;; esac; "$c" "$b" > /dev/null 2>&1
