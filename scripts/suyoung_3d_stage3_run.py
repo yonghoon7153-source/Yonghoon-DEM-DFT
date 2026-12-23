@@ -5,7 +5,7 @@ What is asked, the lines and the endings: docs/reviews/suyoung_3d_stage3_pure_se
 
   lane NAME                 one job, one card: takes the next run that may start from the shared folder, again and again, until nothing is left for it.  SIGTERM (the queue sends it
                             before the time is up) goes on to the running bed, which saves its state; the next job goes on from there
-  over                      the ending in words; exit code 0: no run is left to start
+  over                      the ending in words; exit code 0: no run is left to start, 7: there is one
   status                    what runs, what was read, what that means, what comes next and how long it may take
   pack OUT.tgz [--partial]  everything but states and frames in one tar file, without the names of this machine
   probe cuda                does Taichi compute on the card?
@@ -43,7 +43,7 @@ import time
 RUN = Path(__file__).resolve().parent
 OUT, CODE = RUN / "out", RUN / "code"
 BEDS, CLAIMS = OUT / "beds", OUT / "claims"
-CUT, AT_THE_DOOR, NOT_STILL = 75, 3, 6              # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest
+CUT, AT_THE_DOOR, NOT_STILL, LEFT = 75, 3, 6, 7     # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest, of 'over' while runs are left
 TEXT = (".json", ".csv", ".log", ".out", ".txt")
 CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings")
 
@@ -407,6 +407,9 @@ def held(rec):
 
 def press(run):
     """Presses the bed of a run (or goes on with it) and reads it when its lid stands still.  Exit codes: 0 read; 3, 4, 5, 128 + n of the engine; 6 the lid did not come to rest."""
+    if of_another_plan():                                                            # a newer block was pasted while the job ran
+        print(of_another_plan())
+        return 2
     p, rec = plan(), ledger(run)
     spec, name = rec["spec"], rec["engine_name"]
     eng, lid, room = engine(), p["lids"]["main" if rec["spec"]["lid"] == "longer" else rec["spec"]["lid"]], dict(p["beds"][f"{spec['pack']}@{spec['cells']}"], **rec["room"])
@@ -985,7 +988,7 @@ def main(argv=None):
             return 2
         w = walk(plan(), seen_so_far())
         print(meaning(plan(), w) if w["ending"] else "남은 런이 있다")
-        return 0 if w["ending"] else 1
+        return 0 if w["ending"] else LEFT
     if a.cmd == "status":
         return status()
     if a.cmd == "pack":

@@ -90,6 +90,7 @@ read_queue(){  # Q = 우리 계정의 큐 · 실패하면 빈 것으로 읽지 �
   return 1
 }
 in_queue(){ printf '%s\n' "$Q" | awk -F'|' -v n="$1" '$2 == n {f = 1} END {exit f ? 0 : 1}'; }
+none_running(){ printf '%s\n' "$Q" | awk -F'|' -v ours="^@@JOBNAME@@_" '$2 ~ ours {n++; if ($3 == "PENDING") w++} END {exit n > w ? 1 : 0}'; }
 ours_there(){ printf '%s\n' "$Q" | awk -F'|' -v ours="^@@JOBNAME@@_" '$2 ~ ours {f = 1} END {exit f ? 0 : 1}'; }
 
 tell_queue(){  # 알리기만 한다.  막지 않는다: 자리가 없으면 우리 잡이 큐에서 기다린다
@@ -142,15 +143,17 @@ do_check(){
   return 1
 }
 
+over(){ "$PY" -B "$RUN/s3_run.py" over > "$RUN/.over" 2>&1; }  # 0 = 끝났다 · 7 = 남은 런이 있다 · 그 밖 = 읽지 못함
+
 do_start(){  # 줄마다 잡 여럿을 이어 건다 (앞 잡이 어떻게 끝나든 다음이 시작한다).  무엇을 돌지는 잡이 그때그때 공유 폴더에서 집는다
   local J k n W cards=${1:-2} sent=0
   case "$cards" in 1|2|3) ;; *) echo "⛔ 카드 수는 1 · 2 · 3 가운데 하나"; return 2;; esac
   run_checks "$cards"
   if [ "$BAD" = 0 ]; then :; else echo "⛔ 점검 $BAD 개 실패 — 내지 않음"; return 1; fi
-  "$PY" -B "$RUN/s3_run.py" over > "$RUN/.over" 2>&1
+  over
   case "$?" in
     0) echo "낼 것이 없음 — 끝: $(cat "$RUN/.over")"; echo "묶기: bash ~/@@DIR@@/s3_tool.sh collect"; return 1;;
-    1) ;;
+    7) ;;
     *) cat "$RUN/.over"; echo "⛔ 남은 일을 읽지 못함 — 내지 않음"; return 1;;
   esac
   for k in $(seq 1 "$cards"); do
@@ -191,7 +194,13 @@ do_status(){
 do_collect(){
   local ids target
   read_queue || return 1
-  if [ "${1:-}" = partial ]; then :; elif ours_there; then echo "⛔ 우리 잡이 아직 큐에 있음 — 끝난 뒤 collect (중간 것을 보내려면 collect partial)"; return 1; fi
+  if [ "${1:-}" = partial ]; then :; elif ours_there; then
+    over
+    if [ "$?" = 0 ] && none_running; then
+      echo "끝났고 도는 것이 없다 → 뒤에 걸려 있던 빈 잡을 지운다"
+      drop_waiting
+    else echo "⛔ 우리 잡이 아직 큐에 있음 — 끝난 뒤 collect (중간 것을 보내려면 collect partial)"; return 1; fi
+  fi
   if [ -s "$RUN/jobs.txt" ]; then :; else echo "⛔ 낸 기록이 없음 (jobs.txt)"; return 1; fi
   ids=$(cut -d' ' -f1 "$RUN/jobs.txt" | paste -sd, -)
   sacct -j "$ids" -n -X -P -o JobID,JobName,State,Elapsed,ExitCode,Submit,Start,End,AllocTRES > "$RUN/sacct.txt" 2> /dev/null
@@ -204,15 +213,20 @@ state_of_job(){  # $1 번호 $2 줄 → 큐에 있는 우리 잡의 상태 (번�
   printf '%s\n' "$Q" | awk -F'|' -v i="$1" -v n="${JOBNAME}_$2" '$1 == i && $2 == n {print $3}'
 }
 
-do_stop(){
+drop_waiting(){  # 우리 잡 가운데 아직 시작하지 않은 것 ($1 = 한 줄만)
   local id k rest only=${1:-}
-  read_queue || return 1
-  if [ -s "$RUN/jobs.txt" ]; then :; else echo "낸 기록이 없음 (jobs.txt)"; return 1; fi
-  while read -r id k rest; do            # 기다리는 것부터: 앞 잡이 끝나면 곧바로 시작하기 때문이다
+  while read -r id k rest; do
     if [ -n "$only" ] && [ "$k" = "$only" ] || [ -z "$only" ]; then
       if [ "$(state_of_job "$id" "$k")" = PENDING ]; then scancel --state=PENDING "$id" && echo "지움 (시작 전): job $id (줄 $k)"; fi
     fi
   done < "$RUN/jobs.txt"
+}
+
+do_stop(){
+  local id k rest only=${1:-}
+  read_queue || return 1
+  if [ -s "$RUN/jobs.txt" ]; then :; else echo "낸 기록이 없음 (jobs.txt)"; return 1; fi
+  drop_waiting "$only"                   # 기다리는 것부터: 앞 잡이 끝나면 곧바로 시작하기 때문이다
   while read -r id k rest; do
     if [ -n "$only" ] && [ "$k" = "$only" ] || [ -z "$only" ]; then
       if [ "$(state_of_job "$id" "$k")" = RUNNING ]; then scancel --batch --signal=TERM "$id" && echo "SIGTERM 보냄: job $id (줄 $k) — 상태를 저장하고 끝난다 (1 분쯤)"; fi

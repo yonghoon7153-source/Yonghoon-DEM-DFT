@@ -21,7 +21,9 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU, no registered 
 """
 from __future__ import annotations
 
+import functools
 import hashlib
+import heapq
 import importlib.util
 import inspect
 import io
@@ -70,6 +72,32 @@ class Temp(unittest.TestCase):
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+def curve(sy, middle=0.36, step=8.0):
+    """Made-up answer of a bed: 11.5 % at the yield 'middle', 8 points of porosity per step of the grid (memo of 11-12)."""
+    return 11.5 + step * math.log(sy / middle) / math.log(1.22)
+
+
+def lanes_at_work(p, cards, middle, zero):
+    """(hours until the end, hours of cards spent, hours a card waited) when the lanes take their runs as the runner does and every run takes the hours of the table."""
+    seen, running, at_work, free, t, spent, idle = {}, {}, [], {k: 0.0 for k in range(cards)}, 0.0, 0.0, 0.0
+    while True:
+        w = rn.walk(p, seen)
+        for k in sorted(free):
+            todo = [q for q in w["runs"] if q["run"] not in running]
+            if todo:
+                running[todo[0]["run"]] = todo[0]
+                heapq.heappush(at_work, (t + rn.hours_of(p, todo[0]), k, todo[0]["run"]))
+                spent += rn.hours_of(p, todo[0])
+            if todo or w["ending"] or w["last"]:
+                idle += t - free.pop(k)
+        if not at_work:
+            return t, spent, idle
+        t, k, run = heapq.heappop(at_work)
+        q = running.pop(run)
+        seen[run] = dict(porosity_pct=curve(q["sy"], middle if q["mu"] else zero))
+        free[k] = t
+
+
 class Plan(Temp):
     def test_the_numbers_are_those_of_the_registration(self):
         """Nobody can move a number of the program alone: the text says the same."""
@@ -105,7 +133,7 @@ class Plan(Temp):
             k = p["packs"][q]
             self.assertAlmostEqual(k["n"] * math.pi / 6 / (k["side_um"] ** 2 * (1 - 0.115)), height, delta=0.02 * height)
         text = (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
-        for name in ("p1", "small") if SELFTEST else ("p1", "p2", "p3", "small"):                              # the two larger ones take minutes: checked by every run before its first step
+        for name in ("small",) if SELFTEST else ("p1", "p2", "p3", "small"):                                   # the two larger ones take minutes: checked by every run before its first step
             k = p["packs"][name]
             c, height = rn.grains(k["n"], k["side_um"], k["seed"], p["start_solid"])
             self.assertEqual(rn.pack_sha256(c), k["sha256"], name)
@@ -127,6 +155,27 @@ class Plan(Temp):
             (a, h), (b, k) = here["random_pack"](n, side, side, 0.30, seed), rn.grains(n, side, seed, 0.30)
             self.assertTrue(np.array_equal(a, b) and h == k)
 
+    def test_the_table_of_the_registration(self):
+        """Steps, hours and memory of every bed, and the sums, as they stand in the text."""
+        p, text = mk.plan(), (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
+        for words, pack, cells, lid in (("본 침대 (걷기", "p1", 12, "main"), ("확인 (보간한", "p2", 12, "main"), ("마찰 0 의 팔", "p1", 12, "main"), ("자격 · 격자 (12 칸", "small", 12, "main"), ("자격 · 격자 (16 칸", "small", 16, "main"), ("자격 · 옆 크기 (바탕", "p1", 8, "main"),
+                                        ("자격 · 옆 크기 (두 배", "wide", 8, "main"), ("자격 · 높이 (두 배", "tall", 8, "main"), ("자격 · 판 반 속도", "p1", 12, "half"), ("자격 · 유지 두 배", "p1", 12, "longer")):
+            q, spec = p["beds"][f"{pack}@{cells}"], dict(pack=pack, cells=cells, lid=lid)
+            hours = rn.hours_of(p, spec)
+            row = next(r for r in text.splitlines() if r.startswith(f"| {words}")).split(" | ")
+            self.assertEqual((row[3].replace(",", ""), row[4]), (str(p["packs"][pack]["n"]), f"{q['points_m']:.1f}"), words)
+            self.assertEqual(row[5], f"{mk.memory_gb(p, pack, cells):.1f}", words)
+            self.assertAlmostEqual(float(row[6]), 1e-3 * hours * 3.6e6 / q["ms"], delta=0.51, msg=words)
+            self.assertAlmostEqual(float(row[7]), hours, delta=0.051, msg=words)
+        for middle, zero, words, one, two, three in ((0.36, 0.43, "두 점 (짐작대로)", 65, 33, 23), (0.44, 0.53, "세 점", 82, 41, 29), (0.70, 0.73, "다섯 점", 109, 59, 41)):
+            row = next(r for r in text.splitlines() if r.startswith(f"| {words}"))
+            for cards, hours in ((1, one), (2, two), (3, three)):
+                wall, spent, idle = lanes_at_work(p, cards, middle, zero)
+                self.assertAlmostEqual(wall, hours, delta=0.6, msg=f"{words} {cards}")
+                self.assertIn(str(hours), row)
+            self.assertAlmostEqual(lanes_at_work(p, 1, middle, zero)[1], one, delta=0.6)
+        self.assertLess(lanes_at_work(p, 2, 0.36, 0.43)[2], 0.1)                                              # as expected: no card waits
+
     def test_every_bed_fits_the_card(self):
         """Fields of the largest bed, counted from the shapes, and the pool asked for: well inside a card of 24 GB."""
         p = mk.plan()
@@ -139,11 +188,6 @@ class Plan(Temp):
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-def curve(sy, middle=0.36, step=8.0):
-    """Made-up answer of a bed: 11.5 % at the yield 'middle', 8 points of porosity per step of the grid (memo of 11-12)."""
-    return 11.5 + step * math.log(sy / middle) / math.log(1.22)
-
 
 class Walk(unittest.TestCase):
     """The walk is a plain function: runs read so far -> runs that may start, or the ending."""
@@ -495,6 +539,13 @@ def made_up_answer(spec, middle=0.36, zero=0.43):
 def made_up_frames(p, spec, inner_pct, base_hold=None):
     """(frames, report of the lid program, profile) of a run that ends with this inner porosity: pressed in 60 frames, the lid slower after the first frame with 30 MPa, 40 frames of a
     hold that is 5 % short, then at the target until the rule is met."""
+    need = {k: p[k] for k in ("lids", "start_solid", "target_gpa", "still", "cut_um")}
+    return json.loads(_made_up_frames(json.dumps(dict(need, packs={spec["pack"]: p["packs"][spec["pack"]]})), json.dumps(dict(spec, run="", of=None)), inner_pct, base_hold))
+
+
+@functools.lru_cache(maxsize=None)
+def _made_up_frames(plan_text, spec_text, inner_pct, base_hold):
+    p, spec = json.loads(plan_text), json.loads(spec_text)
     k, lid = p["packs"][spec["pack"]], p["lids"]["main" if spec["lid"] == "longer" else spec["lid"]]
     area, solid = k["side_um"] ** 2, k["n"] * math.pi / 6
     whole = inner_pct + 1.5
@@ -519,7 +570,7 @@ def made_up_frames(p, spec, inner_pct, base_hold=None):
     out = (solid * 0.999 - inside) / 40
     profile = dict(side_um=k["side_um"], cut_um=cut, edges_um=edges.tolist(), solid_um3=[out] * 20 + [inside / n] * n + [out] * 20, below_floor_um3=0.0004 * solid, above_lid_um3=0.0006 * solid)
     report = dict(ended="hold", reached_target=True, steps_load=1200, steps_hold=hold, still=still, slowed=slow, early=0, start_porosity_pct=100 * (1 - p["start_solid"]), still_rule=p["still"], asked_hold_steps=None if base_hold is None else 2 * base_hold)
-    return rows, report, profile
+    return json.dumps([rows, report, profile])
 
 
 def made_up_settings(p, spec, hold_steps=None):
@@ -663,7 +714,7 @@ class Lanes(Temp):
     ALL = {f"mu05_y{y}_{k}" for y in (33, 40) for k in ("p1", "p2", "p3")} | {f"confirm_{k}" for k in ("p1", "p2", "p3")} | {"mu00_y40_p1", "mu00_y49_p1", "q_cells12", "q_cells16", "q_side10", "q_side20", "q_height20", "q_slow", "q_hold2"}
 
     def test_one_lane_does_everything(self):
-        self.assertEqual(self.call("over")[0], 1)
+        self.assertEqual(self.call("over")[0], rn.LEFT)
         code, said = self.call("lane 1")
         self.assertEqual(code, 0, said)
         runs = [q[0] for q in self.pressed()]
@@ -850,7 +901,7 @@ class Lanes(Temp):
         self.assertEqual(code, 1, said)
         self.assertEqual([q[0] for q in self.pressed()].count("mu05_y33_p3"), 2)
         self.assertEqual({q[0] for q in self.pressed()}, {"mu05_y33_p1", "mu05_y33_p2", "mu05_y33_p3", "mu00_y40_p1", "mu00_y49_p1"})          # what did not hang on it
-        self.assertEqual((self.item("mu05_y33_p3")["status"], self.call("over")[0]), ("CRASHED", 1))
+        self.assertEqual((self.item("mu05_y33_p3")["status"], self.call("over")[0]), ("CRASHED", rn.LEFT))
         self.assertIn("⛔ 멈춤 (세션에 알리기) — 프로그램이 두 번 죽은 런만 남음: mu05_y33_p3", self.call("status")[1])
         code, said = self.call("lane 1", job="2")                                                             # the third crash, then it goes through
         self.assertEqual(code, 0, said + json.dumps(self.item("mu05_y33_p3"), indent=1))
@@ -886,7 +937,7 @@ class Lanes(Temp):
         self.assertEqual(self.call("lane 1")[0], 0)
         (self.here / "out/readings/confirm_p2.json").unlink()
         n = len(self.pressed())
-        self.assertEqual(self.call("over")[0], 1)
+        self.assertEqual(self.call("over")[0], rn.LEFT)
         self.assertEqual(self.call("lane 1", job="2")[0], 0)
         self.assertEqual([q[0] for q in self.pressed()[n:]], ["confirm_p2"])
         self.assertEqual(self.call("over")[0], 0)
@@ -1353,6 +1404,7 @@ class Paste(Temp):
         c.tool("start")
         self.assertEqual(self.sent(c)[8:], [("1", None), ("1", "990009"), ("1", "990010")])
         self.assertIn("아직 큐에 있음", c.tool("collect").stdout)
+        self.assertEqual(c.calls("scancel"), [])                                             # it is not over: nothing is taken away
         self.change(c, "RUNNING", "990004")
         said = c.tool("status").stdout
         self.assertRegex(said, r"카드 줄 2 · job 990004 도는 중 \d+s / 한도 24:00:00\n  카드 줄 2 · 기다리는 잡 2 개 \(앞 잡 다음\)")
@@ -1436,8 +1488,17 @@ class Paste(Temp):
         r = c.tool("start")
         self.assertIn("낼 것이 없음 — 끝: 값 있음 — 항복 0.36 GPa", r.stdout)
         self.assertEqual((r.returncode, c.calls("sbatch")), (1, []))
-        (c.home / mk.RUN_FOLDER / "jobs.txt").write_text("990001 1 t -\n")
+        # it ended while the next jobs of the line were still waiting for a card: they are taken away, the return is packed; a job that runs is waited for
+        kept = self.d / "kept"
+        (c.home / mk.RUN_FOLDER / "out").rename(kept)
+        c.tool("start 1")
+        kept.rename(c.home / mk.RUN_FOLDER / "out")
+        self.change(c, "RUNNING", "990001")
+        self.assertIn("아직 큐에 있음", c.tool("collect").stdout)
+        self.assertEqual(c.calls("scancel"), [])
+        self.change(c, "COMPLETED", "990001")
         r = c.tool("collect")
+        self.assertEqual([q.split()[1:] for q in c.calls("scancel")], [["--state=PENDING", str(990002 + i)] for i in range(4)])
         self.assertIn(f"✅ 가져올 묶음 하나: ~/{mk.RUN_FOLDER}/stage3_return.tgz", r.stdout, r.stdout + r.stderr)
         self.assertIn("끝: 값 있음", r.stdout)
 

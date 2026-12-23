@@ -100,6 +100,7 @@ read_queue(){  # Q = 우리 계정의 큐 · 실패하면 빈 것으로 읽지 �
   return 1
 }
 in_queue(){ printf '%s\n' "$Q" | awk -F'|' -v n="$1" '$2 == n {f = 1} END {exit f ? 0 : 1}'; }
+none_running(){ printf '%s\n' "$Q" | awk -F'|' -v ours="^se3_" '$2 ~ ours {n++; if ($3 == "PENDING") w++} END {exit n > w ? 1 : 0}'; }
 ours_there(){ printf '%s\n' "$Q" | awk -F'|' -v ours="^se3_" '$2 ~ ours {f = 1} END {exit f ? 0 : 1}'; }
 
 tell_queue(){  # 알리기만 한다.  막지 않는다: 자리가 없으면 우리 잡이 큐에서 기다린다
@@ -152,15 +153,17 @@ do_check(){
   return 1
 }
 
+over(){ "$PY" -B "$RUN/s3_run.py" over > "$RUN/.over" 2>&1; }  # 0 = 끝났다 · 7 = 남은 런이 있다 · 그 밖 = 읽지 못함
+
 do_start(){  # 줄마다 잡 여럿을 이어 건다 (앞 잡이 어떻게 끝나든 다음이 시작한다).  무엇을 돌지는 잡이 그때그때 공유 폴더에서 집는다
   local J k n W cards=${1:-2} sent=0
   case "$cards" in 1|2|3) ;; *) echo "⛔ 카드 수는 1 · 2 · 3 가운데 하나"; return 2;; esac
   run_checks "$cards"
   if [ "$BAD" = 0 ]; then :; else echo "⛔ 점검 $BAD 개 실패 — 내지 않음"; return 1; fi
-  "$PY" -B "$RUN/s3_run.py" over > "$RUN/.over" 2>&1
+  over
   case "$?" in
     0) echo "낼 것이 없음 — 끝: $(cat "$RUN/.over")"; echo "묶기: bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh collect"; return 1;;
-    1) ;;
+    7) ;;
     *) cat "$RUN/.over"; echo "⛔ 남은 일을 읽지 못함 — 내지 않음"; return 1;;
   esac
   for k in $(seq 1 "$cards"); do
@@ -201,7 +204,13 @@ do_status(){
 do_collect(){
   local ids target
   read_queue || return 1
-  if [ "${1:-}" = partial ]; then :; elif ours_there; then echo "⛔ 우리 잡이 아직 큐에 있음 — 끝난 뒤 collect (중간 것을 보내려면 collect partial)"; return 1; fi
+  if [ "${1:-}" = partial ]; then :; elif ours_there; then
+    over
+    if [ "$?" = 0 ] && none_running; then
+      echo "끝났고 도는 것이 없다 → 뒤에 걸려 있던 빈 잡을 지운다"
+      drop_waiting
+    else echo "⛔ 우리 잡이 아직 큐에 있음 — 끝난 뒤 collect (중간 것을 보내려면 collect partial)"; return 1; fi
+  fi
   if [ -s "$RUN/jobs.txt" ]; then :; else echo "⛔ 낸 기록이 없음 (jobs.txt)"; return 1; fi
   ids=$(cut -d' ' -f1 "$RUN/jobs.txt" | paste -sd, -)
   sacct -j "$ids" -n -X -P -o JobID,JobName,State,Elapsed,ExitCode,Submit,Start,End,AllocTRES > "$RUN/sacct.txt" 2> /dev/null
@@ -214,15 +223,20 @@ state_of_job(){  # $1 번호 $2 줄 → 큐에 있는 우리 잡의 상태 (번�
   printf '%s\n' "$Q" | awk -F'|' -v i="$1" -v n="${JOBNAME}_$2" '$1 == i && $2 == n {print $3}'
 }
 
-do_stop(){
+drop_waiting(){  # 우리 잡 가운데 아직 시작하지 않은 것 ($1 = 한 줄만)
   local id k rest only=${1:-}
-  read_queue || return 1
-  if [ -s "$RUN/jobs.txt" ]; then :; else echo "낸 기록이 없음 (jobs.txt)"; return 1; fi
-  while read -r id k rest; do            # 기다리는 것부터: 앞 잡이 끝나면 곧바로 시작하기 때문이다
+  while read -r id k rest; do
     if [ -n "$only" ] && [ "$k" = "$only" ] || [ -z "$only" ]; then
       if [ "$(state_of_job "$id" "$k")" = PENDING ]; then scancel --state=PENDING "$id" && echo "지움 (시작 전): job $id (줄 $k)"; fi
     fi
   done < "$RUN/jobs.txt"
+}
+
+do_stop(){
+  local id k rest only=${1:-}
+  read_queue || return 1
+  if [ -s "$RUN/jobs.txt" ]; then :; else echo "낸 기록이 없음 (jobs.txt)"; return 1; fi
+  drop_waiting "$only"                   # 기다리는 것부터: 앞 잡이 끝나면 곧바로 시작하기 때문이다
   while read -r id k rest; do
     if [ -n "$only" ] && [ "$k" = "$only" ] || [ -z "$only" ]; then
       if [ "$(state_of_job "$id" "$k")" = RUNNING ]; then scancel --batch --signal=TERM "$id" && echo "SIGTERM 보냄: job $id (줄 $k) — 상태를 저장하고 끝난다 (1 분쯤)"; fi
@@ -279,7 +293,7 @@ What is asked, the lines and the endings: docs/reviews/suyoung_3d_stage3_pure_se
 
   lane NAME                 one job, one card: takes the next run that may start from the shared folder, again and again, until nothing is left for it.  SIGTERM (the queue sends it
                             before the time is up) goes on to the running bed, which saves its state; the next job goes on from there
-  over                      the ending in words; exit code 0: no run is left to start
+  over                      the ending in words; exit code 0: no run is left to start, 7: there is one
   status                    what runs, what was read, what that means, what comes next and how long it may take
   pack OUT.tgz [--partial]  everything but states and frames in one tar file, without the names of this machine
   probe cuda                does Taichi compute on the card?
@@ -317,7 +331,7 @@ import time
 RUN = Path(__file__).resolve().parent
 OUT, CODE = RUN / "out", RUN / "code"
 BEDS, CLAIMS = OUT / "beds", OUT / "claims"
-CUT, AT_THE_DOOR, NOT_STILL = 75, 3, 6              # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest
+CUT, AT_THE_DOOR, NOT_STILL, LEFT = 75, 3, 6, 7     # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest, of 'over' while runs are left
 TEXT = (".json", ".csv", ".log", ".out", ".txt")
 CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings")
 
@@ -681,6 +695,9 @@ def held(rec):
 
 def press(run):
     """Presses the bed of a run (or goes on with it) and reads it when its lid stands still.  Exit codes: 0 read; 3, 4, 5, 128 + n of the engine; 6 the lid did not come to rest."""
+    if of_another_plan():                                                            # a newer block was pasted while the job ran
+        print(of_another_plan())
+        return 2
     p, rec = plan(), ledger(run)
     spec, name = rec["spec"], rec["engine_name"]
     eng, lid, room = engine(), p["lids"]["main" if rec["spec"]["lid"] == "longer" else rec["spec"]["lid"]], dict(p["beds"][f"{spec['pack']}@{spec['cells']}"], **rec["room"])
@@ -1259,7 +1276,7 @@ def main(argv=None):
             return 2
         w = walk(plan(), seen_so_far())
         print(meaning(plan(), w) if w["ending"] else "남은 런이 있다")
-        return 0 if w["ending"] else 1
+        return 0 if w["ending"] else LEFT
     if a.cmd == "status":
         return status()
     if a.cmd == "pack":
@@ -1332,8 +1349,8 @@ cat > "$S3_DIR/plan.json" <<'S3_PLAN_JSON_END'
  }
 }
 S3_PLAN_JSON_END
-S3_SUMS='3c0975320ea98cd353cb6e0856747c66  s3_tool.sh
+S3_SUMS='1ab08949b1477cffedb568650d1f64d2  s3_tool.sh
 01b2e09b34fd2ede5b4439199d04fa63  s3_job.sh
-97dacf9f0f8725bc77bdd899e2689271  s3_run.py
+5f9d898df65cc26f58c5911793997737  s3_run.py
 ba67c2fc6b0df42bf3b88694f0b59092  plan.json'
 if (cd "$S3_DIR" && printf '%s\n' "$S3_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S3_REPO" > "$S3_DIR/code_source.txt"; bash "$S3_DIR/s3_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

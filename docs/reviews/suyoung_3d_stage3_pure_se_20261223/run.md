@@ -2,7 +2,7 @@
 
 > `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `registration_draft.md` (v0.2).  **1저자의 GO 뒤에 붙인다.**
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
-> 글의 지문 (저장소 이름을 채우기 전) — `block3.txt` md5 `5829319e80151bfb5bfac50ca47aa029`
+> 글의 지문 (저장소 이름을 채우기 전) — `block3.txt` md5 `3e62591f475e7bc51c239fd94434ed39`
 
 ## 1. 붙이고 낸다
 
