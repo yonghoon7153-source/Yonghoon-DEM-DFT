@@ -7222,6 +7222,107 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             r5P101AMalformedSafe = false;
           }
         }
+        // R26B (detail.* getter mid-commit mutation): 검증(resolveOwnedDongBinding) 직후~바인딩(setActiveDrawerDongs) 직전 detail 게터가 map[kb]를 null 게터로 교체하거나 삭제해도 0폴리곤+재시도 버튼 노출·복구 보장!
+        for (const [kb265, isGg265, expPolys265] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
+          for (const detMode265 of ["replaceNullGetter", "deleteKey"]) {
+            const targetFile265 = isGg265 ? "gyeonggi_dongs.json" : "seoul_dongs.json";
+            const targetData265 = isGg265 ? gyeonggiDongs : seoulDongs;
+            let dongCalls265 = 0;
+            const em265 = runEnv({
+              fetch: async (u) => {
+                if (u.includes(targetFile265)) {
+                  dongCalls265++;
+                  return { ok: true, status: 200, json: async () => targetData265 };
+                }
+                return undefined;
+              },
+            });
+            await new Promise(r => setTimeout(r, 25));
+            await em265.win.openReRegionDrawer(kb265, null, null, null);
+            const map265 = isGg265 ? em265.win.__RE_STATE.gyeonggiDongs : em265.win.__RE_STATE.seoulDongs;
+            const saved265 = map265[kb265];
+            const detObj265 = em265.win.__RE_STATE.detailCache[kb265];
+            const origName265 = detObj265.name;
+            em265.win.closeReRegionDrawer();
+            let detMutFired = false, nullGetCalls265 = 0;
+            Object.defineProperty(detObj265, "name", {
+              configurable: true,
+              enumerable: true,
+              get() {
+                if (!detMutFired) {
+                  detMutFired = true;
+                  if (detMode265 === "replaceNullGetter") {
+                    Object.defineProperty(map265, kb265, {
+                      configurable: true,
+                      enumerable: true,
+                      get() { nullGetCalls265++; return null; },
+                    });
+                  } else {
+                    delete map265[kb265];
+                  }
+                }
+                return origName265;
+              },
+            });
+            await em265.win.openReRegionDrawer(kb265, null, null, null);
+            const cnt265 = em265.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            const bound265 = em265.win.__RE_STATE.getActiveDrawerDongs(kb265);
+            const retry265 = em265.doc.getElementById("re-dongs-retry-btn");
+            const exp265 = em265.doc.querySelector("#re-drawer-minimap .re-mm-expand-btn");
+            if (exp265) exp265.dispatch("click");
+            const cntAfterExp265 = em265.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            if (!detMutFired || cnt265 !== 0 || bound265 !== null || !retry265 || cntAfterExp265 !== 0 || nullGetCalls265 !== 0) {
+              r5P101AMalformedSafe = false;
+            }
+            if (retry265) {
+              retry265.dispatch("click");
+              await new Promise(r => setTimeout(r, 35));
+            }
+            const recCnt265 = em265.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            const recBound265 = em265.win.__RE_STATE.getActiveDrawerDongs(kb265);
+            const recCache265 = isGg265 ? em265.win.__RE_STATE.gyeonggiDongs : em265.win.__RE_STATE.seoulDongs;
+            if (dongCalls265 < 2 || recCnt265 !== expPolys265 || !recBound265 || recBound265 === saved265 || recBound265 !== recCache265[kb265]) {
+              r5P101AMalformedSafe = false;
+            }
+          }
+        }
+        // R26B (WeakSet non-Proxy cache map): 외부에서 state.gyeonggiDongs/seoulDongs를 getOwnPropertyDescriptor 트랩 Proxy로 감싸도 트랩 호출 0건 및 미소유 캐시 즉시 폐기!
+        for (const [isGg266, victimKb266, badKb266] of [[true, "4113500000", "4111700000"], [false, "1120000000", "1144000000"]]) {
+          const targetFile266 = isGg266 ? "gyeonggi_dongs.json" : "seoul_dongs.json";
+          const targetData266 = isGg266 ? gyeonggiDongs : seoulDongs;
+          let dongCalls266 = 0;
+          const em266 = runEnv({
+            fetch: async (u) => {
+              if (u.includes(targetFile266)) {
+                dongCalls266++;
+                if (dongCalls266 === 1) return { ok: true, status: 200, json: async () => targetData266 };
+                return { ok: false, status: 503 };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await em266.win.openReRegionDrawer(victimKb266, null, null, null);
+          em266.win.closeReRegionDrawer();
+          const rawMap266 = isGg266 ? em266.win.__RE_STATE.gyeonggiDongs : em266.win.__RE_STATE.seoulDongs;
+          let trapHits266 = 0;
+          const proxyMap266 = new Proxy(rawMap266, {
+            getOwnPropertyDescriptor(t, k) {
+              trapHits266++;
+              return Reflect.getOwnPropertyDescriptor(t, k);
+            },
+          });
+          if (isGg266) em266.win.__RE_STATE.gyeonggiDongs = proxyMap266;
+          else em266.win.__RE_STATE.seoulDongs = proxyMap266;
+          await em266.win.openReRegionDrawer(badKb266, null, null, null);
+          em266.win.closeReRegionDrawer();
+          await em266.win.openReRegionDrawer(victimKb266, null, null, null);
+          const cnt266 = em266.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const bound266 = em266.win.__RE_STATE.getActiveDrawerDongs(victimKb266);
+          if (trapHits266 !== 0 || dongCalls266 < 3 || cnt266 !== 0 || bound266 !== null || !em266.doc.getElementById("re-dongs-retry-btn")) {
+            r5P101AMalformedSafe = false;
+          }
+        }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
       let thCalls = 0, thThemeHits = 0;

@@ -3440,9 +3440,19 @@
     return true;
   }
 
-  // R23-P2-01/P2-02/P2-03 + R25 (R24-P2-01/P2-02/P2-03) + R26 (R25-P2-01..P2-04):
-  // 동 경계 캐시 읽기·바인딩 소유권·예외 격리 검사·2단계 원자 재구축·잔존 드로어 동기화를 단일 헬퍼로 통일!
+  // R23-P2-01/P2-02/P2-03 + R25 (R24-P2-01/P2-02/P2-03) + R26 (R25-P2-01..P2-04 + WeakSet-owned maps + validation-time binding capture):
+  // 동 경계 캐시 읽기·소유권·예외 격리 검사·2단계 원자 재구축·잔존 드로어 동기화를 단일 헬퍼로 통일!
   let _inNotifyDongCache = false;
+  const _ownedDongCacheMaps = new WeakSet();
+
+  function registerOwnedDongCache(obj) {
+    if (obj && typeof obj === "object") _ownedDongCacheMaps.add(obj);
+    return obj;
+  }
+
+  function isOwnedDongCacheMap(obj) {
+    return Boolean(obj && typeof obj === "object" && _ownedDongCacheMaps.has(obj));
+  }
 
   function safeGetOwnPropDesc(mapObj, kbCode) {
     if (!mapObj || typeof mapObj !== "object" || !kbCode) return null;
@@ -3465,7 +3475,7 @@
   }
 
   function isDongEntryStillOwned(expectedCache, isGg, kbCode, preDesc, expectedVal) {
-    if (!expectedCache || !kbCode || !preDesc) return false;
+    if (!isOwnedDongCacheMap(expectedCache) || !kbCode || !preDesc) return false;
     const curCache = isGg ? state.gyeonggiDongs : state.seoulDongs;
     if (curCache !== expectedCache) return false;
     const postDesc = safeGetOwnPropDesc(curCache, kbCode);
@@ -3479,28 +3489,24 @@
     return false;
   }
 
-  function captureDongBinding(kbCode, polys) {
-    if (!kbCode || !polys) return null;
-    const isGg = kbCode.startsWith("41");
-    const cacheObj = isGg ? state.gyeonggiDongs : state.seoulDongs;
-    if (!cacheObj || typeof cacheObj !== "object") return null;
-    const desc = safeGetOwnPropDesc(cacheObj, kbCode);
-    if (!desc) return null;
-    if ("value" in desc) {
-      if (desc.value !== polys) return null;
-      return { kbCode, isGg, cacheObj, polys, getter: null };
-    }
+  function isDongBindingStillOwned(binding) {
+    if (!binding || !binding.kbCode || !binding.polys || !binding.cacheObj) return false;
+    const liveCache = binding.isGg ? state.gyeonggiDongs : state.seoulDongs;
+    if (!isOwnedDongCacheMap(liveCache) || liveCache !== binding.cacheObj) return false;
+    const desc = safeGetOwnPropDesc(liveCache, binding.kbCode);
+    if (!desc) return false;
+    if ("value" in desc) return desc.value === binding.polys;
     if (typeof desc.get === "function") {
-      return { kbCode, isGg, cacheObj, polys, getter: desc.get };
+      return Boolean(binding.getter && desc.get === binding.getter);
     }
-    return null;
+    return false;
   }
 
   function isPolysStillBackedByLiveCache(kbCode, polys) {
     if (!polys || !kbCode) return false;
     const isGg = kbCode.startsWith("41");
     const liveCache = isGg ? state.gyeonggiDongs : state.seoulDongs;
-    if (!liveCache || typeof liveCache !== "object") return false;
+    if (!isOwnedDongCacheMap(liveCache)) return false;
     const desc = safeGetOwnPropDesc(liveCache, kbCode);
     if (!desc) return false;
     const binding = state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode
@@ -3551,14 +3557,16 @@
   }
 
   function safeCloneDongCacheWithout(mapObj, omitKey, isGg, omitMap) {
-    const next = {};
-    if (!mapObj || typeof mapObj !== "object") return { map: next, liveChanged: false };
+    const next = registerOwnedDongCache({});
+    if (!isOwnedDongCacheMap(mapObj)) {
+      return { map: next, liveChanged: false, foreign: true };
+    }
     let keys = [];
     try {
       keys = Object.keys(mapObj);
     } catch (_) {
       const liveChangedErr = Boolean(isGg != null && (isGg ? state.gyeonggiDongs : state.seoulDongs) !== mapObj);
-      return { map: next, liveChanged: liveChangedErr };
+      return { map: next, liveChanged: liveChangedErr, foreign: false };
     }
     const copiedMeta = [];
     for (let i = 0; i < keys.length; i++) {
@@ -3579,9 +3587,9 @@
         // 이웃 키의 예외 게터가 다른 정상 항목·제거·병합 경로를 중단시키지 않도록 완전 격리!
       }
     }
-    // R26 (R25-P2-04): 모든 게터 실행이 끝난 직후 라이브 캐시 동일성 및 앞서 복사된 모든 항목의 디스크립터 소유권을 2단계 원자 재검증!
+    // R26 (R25-P2-04 + WeakSet non-Proxy guarantee): 소유된 평범한 객체(mapObj)에 대해 모든 게터 종료 직후 라이브 캐시 동일성·디스크립터를 순수 원자 재검증!
     if (isGg != null && (isGg ? state.gyeonggiDongs : state.seoulDongs) !== mapObj) {
-      return { map: next, liveChanged: true };
+      return { map: next, liveChanged: true, foreign: false };
     }
     for (let i = 0; i < copiedMeta.length; i++) {
       const item = copiedMeta[i];
@@ -3592,12 +3600,19 @@
         : (typeof finalD.get === "function" && typeof item.preD.get === "function" && finalD.get === item.preD.get);
       if (stillValid) next[item.k] = item.v;
     }
-    return { map: next, liveChanged: false };
+    return { map: next, liveChanged: false, foreign: false };
   }
 
   function safeDropDongCacheKey(isGg, key, skipNotify) {
     const cur = isGg ? state.gyeonggiDongs : state.seoulDongs;
     if (!cur || typeof cur !== "object" || !key) return;
+    if (!isOwnedDongCacheMap(cur)) {
+      const freshEmpty = registerOwnedDongCache({});
+      if (isGg) state.gyeonggiDongs = freshEmpty;
+      else state.seoulDongs = freshEmpty;
+      if (!skipNotify) notifyDongCacheMutated(isGg, null);
+      return;
+    }
     let hasKey = false;
     try {
       hasKey = Object.prototype.hasOwnProperty.call(cur, key);
@@ -3635,7 +3650,7 @@
   function safeMergeDongCache(prevMap, sanitized, isGg) {
     const omitMap = sanitized && typeof sanitized === "object" ? sanitized : null;
     const cloned = safeCloneDongCacheWithout(prevMap, null, isGg, omitMap);
-    const next = cloned.liveChanged ? {} : cloned.map;
+    const next = cloned.liveChanged || cloned.foreign ? registerOwnedDongCache({}) : cloned.map;
     if (sanitized && typeof sanitized === "object") {
       Object.keys(sanitized).forEach((k) => {
         next[k] = sanitized[k];
@@ -3644,10 +3659,11 @@
     return next;
   }
 
-  function resolveOwnedDongPolys(candMap, kbCode) {
+  function resolveOwnedDongBinding(candMap, kbCode) {
     if (!kbCode) return null;
     const isGg = kbCode.startsWith("41");
     const liveCache = isGg ? state.gyeonggiDongs : state.seoulDongs;
+    if (!isOwnedDongCacheMap(liveCache)) return null;
     const preDesc = safeGetOwnPropDesc(liveCache, kbCode);
     const liveEnt = safeReadDongCacheEntry(liveCache, kbCode);
     if (!liveEnt.ok || !liveEnt.value) {
@@ -3659,6 +3675,7 @@
       return null;
     }
     if (candMap && candMap !== liveCache) {
+      if (!isOwnedDongCacheMap(candMap)) return null;
       const candEnt = safeReadDongCacheEntry(candMap, kbCode);
       if (!candEnt.ok || candEnt.value !== liveEnt.value) return null;
       if (!isDongEntryStillOwned(liveCache, isGg, kbCode, preDesc, liveEnt.value)) {
@@ -3678,18 +3695,30 @@
       notifyDongCacheMutated(isGg, kbCode);
       return null;
     }
-    return liveEnt.value;
+    const postDesc = safeGetOwnPropDesc(liveCache, kbCode);
+    if (!postDesc) {
+      notifyDongCacheMutated(isGg, kbCode);
+      return null;
+    }
+    const boundGetter = "value" in postDesc ? null : (typeof postDesc.get === "function" ? postDesc.get : null);
+    return { kbCode, isGg, cacheObj: liveCache, polys: liveEnt.value, getter: boundGetter };
+  }
+
+  function resolveOwnedDongPolys(candMap, kbCode) {
+    const binding = resolveOwnedDongBinding(candMap, kbCode);
+    return binding ? binding.polys : null;
   }
 
   function evictInvalidDongCaches() {
-    // R21-P2-01 + R22-P2-05 + R25 (R24-P2-03) + R26 (R25-P2-04): 2단계 원자 디스크립터 재검증으로 후속 게터의 선행 항목 삭제·맵 교체 시 구 항목 부활 원천 차단!
+    // R21-P2-01 + R22-P2-05 + R25 (R24-P2-03) + R26 (R25-P2-04 + WeakSet): 소유된 평범한 캐시 맵만 2단계 원자 디스크립터 재검증 후 교체, 외부/프록시 맵은 트랩 호출 없이 즉시 빈 소유 맵으로 초기화!
     const rebuildValidCache = (map, isGg) => {
       if (!map || typeof map !== "object") return map;
+      if (!isOwnedDongCacheMap(map)) return registerOwnedDongCache({});
       let keys = [];
       try {
         keys = Object.keys(map);
       } catch (_) {
-        return {};
+        return registerOwnedDongCache({});
       }
       const keptMeta = [];
       for (let i = 0; i < keys.length; i++) {
@@ -3713,9 +3742,9 @@
       }
       const curLive = isGg ? state.gyeonggiDongs : state.seoulDongs;
       if (curLive !== map) {
-        return curLive == null ? curLive : {};
+        return curLive == null ? curLive : registerOwnedDongCache({});
       }
-      const next = {};
+      const next = registerOwnedDongCache({});
       for (let i = 0; i < keptMeta.length; i++) {
         const item = keptMeta[i];
         if (isDongEntryStillOwned(map, isGg, item.k, item.preDesc, item.val)) {
@@ -4598,7 +4627,7 @@
     throwIfAborted();
     if (!hasFreshDongManifest(needSeoulKb)) return null;
     const isValidByGu = (obj) => {
-      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
+      if (!isOwnedDongCacheMap(obj) || Array.isArray(obj)) return false;
       if (needSeoulKb) {
         const preDesc = safeGetOwnPropDesc(obj, needSeoulKb);
         if (!preDesc) return false;
@@ -4694,7 +4723,7 @@
     throwIfAborted();
     if (!hasFreshDongManifest(needGgKb)) return null;
     const isValidByGu = (obj) => {
-      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
+      if (!isOwnedDongCacheMap(obj) || Array.isArray(obj)) return false;
       if (needGgKb) {
         const preDesc = safeGetOwnPropDesc(obj, needGgKb);
         if (!preDesc) return false;
@@ -7041,7 +7070,23 @@
         }
         const next = !isExp;
         if (state) state.minimapExpanded = next;
-        const ok = safeRenderDongMinimap(container, detail, expPolys, activeDongName);
+        let ok = safeRenderDongMinimap(container, detail, expPolys, activeDongName);
+        if (
+          ok &&
+          detail &&
+          detail.kb_code &&
+          typeof isPolysStillBackedByLiveCache === "function" &&
+          state &&
+          typeof state.getActiveDrawerDongs === "function"
+        ) {
+          const afterExpPolys = state.getActiveDrawerDongs(detail.kb_code);
+          if (afterExpPolys && !isPolysStillBackedByLiveCache(detail.kb_code, afterExpPolys)) {
+            if (typeof state.onDrawerDongCorrupt === "function") {
+              try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
+            }
+            ok = safeRenderDongMinimap(container, detail, null, activeDongName);
+          }
+        }
         if (detail && detail.kb_code && state && state.regionsReady && state.releaseTag && state.runId != null && typeof openRegionDrawer === "function") {
           const dTag = typeof detail.release_tag === "string" ? detail.release_tag.trim() : "";
           const dRid = typeof parseStrictRunId === "function" ? parseStrictRunId(detail.run_id) : null;
@@ -7414,6 +7459,21 @@
       : seoulDongPolys;
     const cardsBox = document.getElementById("re-drawer-complex-cards");
     if (cardsBox) renderDongComplexCards(cardsBox, detail, postMmPolys, dongName, complexName, Boolean(scrollToCard));
+    // R26 (detail.* getter mutation during pin/card render): 렌더 도중 detail 게터가 캐시 키를 삭제·교체한 경우 0-getter 체크로 즉시 무효화 + 재시도 UI 복구!
+    if (
+      mmBox &&
+      detail &&
+      detail.kb_code &&
+      typeof state.getActiveDrawerDongs === "function"
+    ) {
+      const afterCardsPolys = state.getActiveDrawerDongs(detail.kb_code);
+      if (afterCardsPolys && !isPolysStillBackedByLiveCache(detail.kb_code, afterCardsPolys)) {
+        if (typeof state.onDrawerDongCorrupt === "function") {
+          try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
+        }
+        safeRenderDongMinimap(mmBox, detail, null, dongName);
+      }
+    }
 
     // P1-10 + P1-01 + P1-04 (WCAG 2.4.11): DOM 갱신 직후 가시성을 확인해 비가시 요소 복귀·body 이탈 모두 원천 차단!
     if (resolvedTarget) {
@@ -7848,7 +7908,8 @@
       return;
     }
 
-    const seoulPolys = districtDongsMap ? resolveOwnedDongPolys(districtDongsMap, kbCode) : null;
+    const initDongBinding = districtDongsMap ? resolveOwnedDongBinding(districtDongsMap, kbCode) : null;
+    const seoulPolys = initDongBinding ? initDongBinding.polys : null;
     const verd = budgetVerdict(detail.sale_eok, detail.reg_status);
     const wowVal = detail.wow_sale_pct;
     const jWowVal = detail.wow_jeonse_pct;
@@ -7993,9 +8054,8 @@
       manifestSig: "",
       dongBinding: null,
     };
-    const setActiveDrawerDongs = (polys, sig) => {
-      const binding = polys ? captureDongBinding(kbCode, polys) : null;
-      if (polys && !binding) {
+    const setActiveDrawerDongs = (binding, sig) => {
+      if (!binding || !isDongBindingStillOwned(binding)) {
         activeSeoulPolys = null;
         activeSeoulPolysSig = "";
         if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
@@ -8004,15 +8064,15 @@
         }
         return false;
       }
-      activeSeoulPolys = polys || null;
-      activeSeoulPolysSig = polys ? (sig || getDongManifestSig(kbCode)) : "";
+      activeSeoulPolys = binding.polys;
+      activeSeoulPolysSig = sig || getDongManifestSig(kbCode);
       if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
         state.activeDrawerRelease.manifestSig = activeSeoulPolysSig;
         state.activeDrawerRelease.dongBinding = binding;
       }
-      return Boolean(activeSeoulPolys);
+      return true;
     };
-    setActiveDrawerDongs(seoulPolys, seoulPolys ? getDongManifestSig(kbCode) : "");
+    setActiveDrawerDongs(initDongBinding, initDongBinding ? getDongManifestSig(kbCode) : "");
     state.onReleaseAdvanced = (nextTag, nextRunId) => {
       if (!state.activeDrawerRelease || state.activeDrawerRelease.seq !== mySeq || mySeq !== state.drawerReqSeq) return;
       if (drawer.hidden) return;
@@ -8050,8 +8110,8 @@
           openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
           return;
         }
-        const nextPolys = reloaded ? resolveOwnedDongPolys(reloaded, kbCode) : null;
-        if (nextPolys && setActiveDrawerDongs(nextPolys, getDongManifestSig(kbCode))) {
+        const nextBinding = reloaded ? resolveOwnedDongBinding(reloaded, kbCode) : null;
+        if (nextBinding && setActiveDrawerDongs(nextBinding, getDongManifestSig(kbCode))) {
           lastAutoDongGeoRef = state.geo;
           const aeNow = typeof document !== "undefined" ? document.activeElement : null;
           const shouldRestore = Boolean(
@@ -8120,12 +8180,13 @@
       const newSig = getDongManifestSig(kbCode);
       const isGgKb = kbCode.startsWith("41");
       const cacheMapNow = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
-      const preDescNow = activeSeoulPolys ? safeGetOwnPropDesc(cacheMapNow, kbCode) : null;
-      const liveEntNow = activeSeoulPolys ? safeReadDongCacheEntry(cacheMapNow, kbCode) : null;
+      const cacheIsOwned = isOwnedDongCacheMap(cacheMapNow);
+      const preDescNow = activeSeoulPolys && cacheIsOwned ? safeGetOwnPropDesc(cacheMapNow, kbCode) : null;
+      const liveEntNow = activeSeoulPolys && cacheIsOwned ? safeReadDongCacheEntry(cacheMapNow, kbCode) : null;
       const curBindingNow = state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode
         ? state.activeDrawerRelease.dongBinding
         : null;
-      const sameCacheNow = Boolean(!curBindingNow || curBindingNow.cacheObj === cacheMapNow);
+      const sameCacheNow = Boolean(cacheIsOwned && (!curBindingNow || curBindingNow.cacheObj === cacheMapNow));
       const stillOwnedNow = Boolean(
         sameCacheNow &&
         liveEntNow &&
@@ -8135,13 +8196,16 @@
       );
       const backingEvicted = Boolean(activeSeoulPolys && !stillOwnedNow);
       const shouldDropBroken = Boolean(
-        liveEntNow &&
-        liveEntNow.present &&
-        !stillOwnedNow &&
+        (!cacheIsOwned && cacheMapNow && typeof cacheMapNow === "object") ||
         (
-          !liveEntNow.ok ||
-          !isNonEmptyReadableArray(liveEntNow.value) ||
-          (preDescNow && typeof preDescNow.get === "function")
+          liveEntNow &&
+          liveEntNow.present &&
+          !stillOwnedNow &&
+          (
+            !liveEntNow.ok ||
+            !isNonEmptyReadableArray(liveEntNow.value) ||
+            (preDescNow && typeof preDescNow.get === "function")
+          )
         )
       );
       const needsClear = Boolean(
@@ -8207,8 +8271,8 @@
             openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
             return;
           }
-          const validAuto = autoLoaded ? resolveOwnedDongPolys(autoLoaded, kbCode) : null;
-          if (validAuto && setActiveDrawerDongs(validAuto, getDongManifestSig(kbCode))) {
+          const validAutoBinding = autoLoaded ? resolveOwnedDongBinding(autoLoaded, kbCode) : null;
+          if (validAutoBinding && setActiveDrawerDongs(validAutoBinding, getDongManifestSig(kbCode))) {
             const oldRetryBtn = document.getElementById("re-dongs-retry-btn");
             const aeBeforeAuto = typeof document !== "undefined" ? document.activeElement : null;
             const wasOnRetry = Boolean(oldRetryBtn && aeBeforeAuto === oldRetryBtn);
@@ -8236,6 +8300,9 @@
       }
     };
     bindDongsRetryBtn(document.getElementById("re-dongs-retry-btn"));
+    if ((kbCode.startsWith("11") || kbCode.startsWith("41")) && !activeSeoulPolys) {
+      ensureDrawerDongsRetryNote();
+    }
 
     const tabsBox = document.getElementById("re-drawer-dong-tabs");
     if (tabsBox) {
@@ -8256,8 +8323,8 @@
           const cacheMap = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
           let curPolys = activeSeoulPolys;
           if (!curPolys && cacheMap) {
-            const ownedTabPolys = resolveOwnedDongPolys(cacheMap, kbCode);
-            if (ownedTabPolys && setActiveDrawerDongs(ownedTabPolys, getDongManifestSig(kbCode))) {
+            const ownedTabBinding = resolveOwnedDongBinding(cacheMap, kbCode);
+            if (ownedTabBinding && setActiveDrawerDongs(ownedTabBinding, getDongManifestSig(kbCode))) {
               curPolys = activeSeoulPolys;
               const slotEl = document.getElementById("re-dongs-fallback-slot");
               if (slotEl) slotEl.innerHTML = "";
