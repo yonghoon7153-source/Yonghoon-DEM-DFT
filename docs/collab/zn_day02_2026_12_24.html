@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zn 분리막 바인더 계산 2일차</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1f2937; --mut: #5b6472; --rule: #e5e7eb;
+  --head-bg: #f3f4f6; --accent: #0d9488; --good: #0f766e; --off: #b45309; --note-bg: #f0fdfa;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111827; --fg: #e5e7eb; --mut: #a3acba; --rule: #374151;
+    --head-bg: #1f2937; --accent: #2dd4bf; --good: #5eead4; --off: #fbbf24; --note-bg: #13302d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111827; --fg: #e5e7eb; --mut: #a3acba; --rule: #374151;
+  --head-bg: #1f2937; --accent: #2dd4bf; --good: #5eead4; --off: #fbbf24; --note-bg: #13302d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere;
+}
+main {
+  max-width: 48rem; margin: 0 auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1 { font-size: 1.75rem; line-height: 1.35; margin: 0 0 .4rem; text-wrap: balance; }
+h2 {
+  font-size: 1.3rem; line-height: 1.4; margin: 2.8rem 0 .8rem; padding-bottom: .35rem;
+  border-bottom: 2px solid var(--accent); text-wrap: balance;
+}
+p { margin: .7rem 0; }
+ul, ol { margin: .6rem 0; padding-left: 1.3rem; }
+li { margin: .4rem 0; }
+strong { font-weight: 650; }
+.byline { color: var(--mut); font-size: .95rem; margin: 0; }
+.summary { margin: 1.5rem 0 0; padding: .9rem 1.1rem; border-left: 4px solid var(--accent); background: var(--note-bg); border-radius: 0 8px 8px 0; }
+.summary p { margin: 0; }
+.summary p + p { margin-top: .55rem; }
+.eq { font-size: 1.05rem; margin: .9rem 0; padding: .15rem 0 .15rem 1rem; border-left: 3px solid var(--accent); }
+figure { margin: 1.6rem 0; break-inside: avoid; }
+figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.5; color: var(--mut); }
+.mol-grid, .mol-legend { background: #ffffff; color: #1f2937; font-family: Arial, Helvetica, sans-serif; }
+.mol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; padding: 12px 8px 14px; border-radius: 8px 8px 0 0; }
+.mol-grid.three { grid-template-columns: repeat(3, 1fr); }
+.mol { min-width: 0; }
+.mol svg { display: block; width: 100%; height: auto; }
+.mol-name, .mol-sub { margin: 0; text-align: center; line-height: 1.35; font-size: .82rem; }
+.mol-name { font-weight: 700; }
+.mol-sub { color: #4b5563; }
+.mol-legend { margin: 0; padding: .2rem 8px .7rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.1rem; font-size: .82rem; border-radius: 0 0 8px 8px; }
+.dot { display: inline-flex; align-items: center; gap: .3rem; }
+.dot svg { width: 14px; height: 14px; }
+.chart { background: #ffffff; color: #1f2937; padding: 14px 10px 12px; border-radius: 8px; }
+.chart svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 1rem 0; }
+th, td { border-bottom: 1px solid var(--rule); padding: .55rem .7rem .55rem 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 2px solid var(--rule); color: var(--mut); font-weight: 600; font-size: .88rem; padding-top: 0; }
+tbody th { font-weight: 650; }
+td.num { white-space: nowrap; }
+table.steps th:first-child { width: 4.6rem; }
+table.steps th:nth-child(3) { width: 42%; }
+table.steps th:nth-child(4) { width: 6.2rem; }
+table.checks th:first-child { width: 42%; }
+table.checks th:nth-child(2), table.checks th:nth-child(3) { width: 21%; }
+.ready { color: var(--good); font-weight: 650; }
+.wait { color: var(--mut); }
+.off { color: var(--off); font-weight: 650; }
+.nb { white-space: nowrap; }
+.ref { color: var(--mut); font-size: .85em; white-space: nowrap; text-decoration: none; }
+.ref:hover { text-decoration: underline; }
+ol.refs { font-size: .93rem; padding-left: 1.6rem; }
+ol.refs a { color: inherit; }
+ol.refs li:target { background: var(--note-bg); }
+@media (max-width: 600px) {
+  h1 { font-size: 1.45rem; }
+  .ref { display: inline-block; min-width: 28px; padding: 3px 0; margin: -3px -4px; text-align: center; }
+  .mol-grid { padding-left: 4px; padding-right: 4px; gap: 10px 4px; }
+  .mol-name, .mol-sub { font-size: .75rem; }
+  table thead { display: none; }
+  table, tbody, tr, th, td { display: block; width: 100%; }
+  table.steps th, table.steps td, table.checks th:first-child { width: 100%; }
+  tr { border-top: 1px solid var(--rule); padding: .65rem 0 .55rem; }
+  tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+  th, td { border: none; padding: .12rem 0; }
+  td.num { white-space: normal; }
+  td[data-k]::before { content: attr(data-k) " — "; color: var(--mut); }
+  table.steps tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; }
+  table.steps th { grid-area: 1 / 1; }
+  table.steps td { grid-column: 1 / -1; }
+  table.steps td.state { grid-area: 1 / 2; width: auto; }
+  table.steps td.until { color: var(--mut); }
+}
+@media print {
+  body { font-size: 11pt; }
+  main { padding: 0; max-width: none; }
+  h2 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Zn 분리막 바인더 계산 2일차 — 계산 방법이 맞는지 확인한 결과</h1>
+<p class="byline"><time datetime="2026-12-24">2026-12-24</time> · Zn–I₂ 전지 · MOF-808 분리막의 바인더 PVDF 와 PAA 비교</p>
+
+<section class="summary" aria-label="요약">
+<p><strong>맞은 것.</strong> 물만 두른 Zn²⁺ 는 미리 정한 기준 넷을 다 넘었다. 물이 여섯 개 붙고, 물과의 거리와 첫 물을 떼는 에너지가 문헌과 맞는다.</p>
+<p><strong>어긋난 것.</strong> 문헌의 교환 에너지를 다시 내 보는 시험은 −0.59 eV 가 나와서, 정해 둔 범위 (−0.44 ± 0.10 eV) 를 벗어났다. 까닭은 찾았다. 주변의 물을 흉내 내는 방식이 프로그램마다 조금씩 다르다.</p>
+<p><strong>그래서.</strong> 물속 에너지의 절대값은 결론에 쓰지 않는다. 같은 설정으로 계산한 바인더끼리의 차이를 쓴다.</p>
+<p><strong>다음에 할 것.</strong> 아세트산 이온을 실험값과 맞대는 계산이 돌고 있다. 그 결과까지 보고 PAA 토막으로 넘어갈지 정한다.</p>
+<p><strong>물어볼 것.</strong> PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량은 얼마인지, 전해질의 pH 를 잰 적이 있는지. 교환 에너지를 구하기 전에 필요하다.</p>
+</section>
+
+<h2 id="checks">기준과 맞대 본 결과</h2>
+<p>바인더를 넣기 전에, 답이 알려진 문제부터 풀었다. 맞다고 볼 범위는 1일차 페이지에 적은 그대로다.</p>
+<table class="checks">
+<thead><tr><th scope="col">무엇을 보나</th><th scope="col">나온 값</th><th scope="col">맞다고 보는 범위</th><th scope="col">결과</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zn²⁺ 를 둘러싼 물의 수</th><td data-k="값" class="num">6 개</td><td data-k="범위" class="num">6 개 <a class="ref" href="#ref-2">[2]</a></td><td data-k="결과" class="ready">맞음</td></tr>
+<tr><th scope="row">Zn–O 거리, 용매를 뺀 계산</th><td data-k="값" class="num">2.11 Å</td><td data-k="범위" class="num">2.11 ± 0.05 Å <a class="ref" href="#ref-1">[1]</a></td><td data-k="결과" class="ready">맞음</td></tr>
+<tr><th scope="row">Zn–O 거리, 물속 계산</th><td data-k="값" class="num">2.12 Å</td><td data-k="범위" class="num">2.05–2.15 Å <a class="ref" href="#ref-2">[2]</a></td><td data-k="결과" class="ready">맞음</td></tr>
+<tr><th scope="row">첫 물을 떼는 에너지, 용매를 뺀 계산</th><td data-k="값" class="num">+1.26 eV</td><td data-k="범위" class="num">+1.14 ± 0.15 eV <a class="ref" href="#ref-1">[1]</a></td><td data-k="결과" class="ready">맞음</td></tr>
+<tr><th scope="row">프로판산 이온의 교환 에너지, 그 논문의 방법으로</th><td data-k="값" class="num">−0.59 eV</td><td data-k="범위" class="num">−0.44 ± 0.10 eV <a class="ref" href="#ref-3">[3]</a></td><td data-k="결과" class="off">벗어남</td></tr>
+<tr><th scope="row">아세트산 이온의 교환 에너지, 우리 방법으로</th><td data-k="값" class="wait">계산 중</td><td data-k="범위">실험값 <a class="ref" href="#ref-4">[4]</a> 과의 차이를 적는다</td><td data-k="결과" class="wait">대기</td></tr>
+</tbody>
+</table>
+
+<figure>
+<!-- zn_draw:relaxed -->
+<div class="mol-grid three">
+<div class="mol"><svg viewBox="0 0 300 176" role="img" aria-label="Six waters, Zn–O(water) 2.11–2.13 Å" font-family="Arial, Helvetica, sans-serif"><g stroke-linecap="butt" fill="none"><circle cx="152.4" cy="67.6" r="5.2" fill="#f7f8f9" stroke="#9ca3af" stroke-width="0.9"/><path d="M142.9 63.4L146.6 65" stroke="#d15674" stroke-width="4.2"/><path d="M149.9 66.5L146.4 64.9" stroke="#babfc7" stroke-width="4.2"/><circle cx="116" cy="66.6" r="5.2" fill="#f7f7f9" stroke="#9ca3af" stroke-width="0.9"/><path d="M128.9 63.7L122.1 65.2" stroke="#fff" stroke-width="6.7"/><path d="M131.8 63L125.6 64.4" stroke="#d15674" stroke-width="4.2"/><path d="M120.1 65.7L125.9 64.4" stroke="#b7bcc5" stroke-width="4.2"/><circle cx="151.6" cy="133.7" r="5.2" fill="#f7f7f9" stroke="#9ca3af" stroke-width="0.9"/><circle cx="138.7" cy="61.5" r="9" fill="#d15674" stroke="#963e54" stroke-width="1"/><circle cx="136" cy="58.4" r="2.7" fill="#fff" opacity=".38"/><circle cx="206.2" cy="99.4" r="5.2" fill="#f6f7f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M146.8 133.9L148.7 133.9" stroke="#cd4a6a" stroke-width="4.2"/><path d="M150.4 133.8L148.6 133.9" stroke="#b6bbc4" stroke-width="4.2"/><path d="M204.3 91.3L205 94.5" stroke="#cc4566" stroke-width="4.2"/><path d="M205.7 97.3L205 94.3" stroke="#b4b9c2" stroke-width="4.2"/><circle cx="144.6" cy="134" r="9" fill="#cd4a6a" stroke="#94354c" stroke-width="1"/><circle cx="141.9" cy="131" r="2.7" fill="#fff" opacity=".38"/><path d="M145 73.2L143.5 70.3" stroke="#fff" stroke-width="4.9"/><path d="M149.5 81.4L140.7 65.1" stroke="#8895a6" stroke-width="2.5"/><circle cx="211.8" cy="65.4" r="5.2" fill="#f6f6f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M150.3 142.3L153.6 147" stroke="#fff" stroke-width="6.7"/><path d="M148.4 139.6L151.9 144.5" stroke="#cd4a6a" stroke-width="4.2"/><path d="M154.9 148.9L151.7 144.2" stroke="#aeb4be" stroke-width="4.2"/><path d="M206.9 78.4L209.6 71.3" stroke="#fff" stroke-width="6.7"/><path d="M206 81L208.3 74.8" stroke="#cc4566" stroke-width="4.2"/><path d="M210.3 69.4L208.1 75.2" stroke="#b0b5bf" stroke-width="4.2"/><circle cx="203.4" cy="87.8" r="9" fill="#cc4566" stroke="#933249" stroke-width="1"/><circle cx="200.7" cy="84.7" r="2.7" fill="#fff" opacity=".38"/><circle cx="157.1" cy="152.2" r="5.2" fill="#f5f6f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M150 103.9L146.4 124.2" stroke="#fff" stroke-width="4.9"/><path d="M150.9 98.8L145.8 127.6" stroke="#8491a3" stroke-width="2.5"/><path d="M169.4 87.7L193.4 87.8" stroke="#fff" stroke-width="4.9"/><path d="M165 87.7L196.4 87.8" stroke="#828fa1" stroke-width="2.5"/><circle cx="152.9" cy="87.7" r="15.5" fill="#7e8c9f" stroke="#5b6572" stroke-width="1"/><circle cx="148.3" cy="82.4" r="4.6" fill="#fff" opacity=".38"/><circle cx="88.2" cy="99.5" r="5.2" fill="#f5f6f7" stroke="#9ca3af" stroke-width="0.9"/><path d="M136.4 87.8L112.9 88" stroke="#fff" stroke-width="4.9"/><path d="M140.8 87.8L109.9 88" stroke="#7a889c" stroke-width="2.5"/><path d="M95 94.2L93.2 95.7" stroke="#fff" stroke-width="6.7"/><path d="M98.4 91.6L94.4 94.7" stroke="#c62f54" stroke-width="4.2"/><path d="M90.8 97.5L94.6 94.5" stroke="#abb1bb" stroke-width="4.2"/><circle cx="167.1" cy="23.8" r="5.2" fill="#f5f6f7" stroke="#9ca3af" stroke-width="0.9"/><path d="M155.5 71.4L158.7 51.1" stroke="#fff" stroke-width="4.9"/><path d="M154.7 76.5L159.2 47.7" stroke="#79879a" stroke-width="2.5"/><path d="M163.9 31.9L164.8 29.7" stroke="#fff" stroke-width="6.7"/><path d="M162.3 35.9L164.2 31.2" stroke="#c52b50" stroke-width="4.2"/><path d="M165.9 26.9L164.1 31.4" stroke="#a9afb9" stroke-width="4.2"/><circle cx="102.9" cy="88.1" r="9" fill="#c62f54" stroke="#8f223c" stroke-width="1"/><circle cx="100.2" cy="85" r="2.7" fill="#fff" opacity=".38"/><path d="M99.1 78.9L96 71.6" stroke="#fff" stroke-width="6.7"/><path d="M100.1 81.3L97.5 75.2" stroke="#c62f54" stroke-width="4.2"/><path d="M95.3 69.8L97.7 75.6" stroke="#a6adb7" stroke-width="4.2"/><circle cx="93.6" cy="65.9" r="5.2" fill="#f4f5f7" stroke="#9ca3af" stroke-width="0.9"/><path d="M160.9 102.1L162.4 105" stroke="#fff" stroke-width="4.9"/><path d="M156.4 94L165.2 110.1" stroke="#748297" stroke-width="2.5"/><circle cx="160.2" cy="41.2" r="9" fill="#c52b50" stroke="#8e1f3a" stroke-width="1"/><circle cx="157.5" cy="38.1" r="2.7" fill="#fff" opacity=".38"/><path d="M170.2 41.6L171.5 41.7" stroke="#fff" stroke-width="6.7"/><path d="M165.6 41.4L170.4 41.7" stroke="#c52b50" stroke-width="4.2"/><path d="M174.7 41.8L170.1 41.6" stroke="#a1a8b3" stroke-width="4.2"/><circle cx="177.8" cy="42" r="5.2" fill="#f4f5f7" stroke="#9ca3af" stroke-width="0.9"/><circle cx="167.2" cy="113.7" r="9" fill="#c11e46" stroke="#8b1632" stroke-width="1"/><circle cx="164.5" cy="110.7" r="2.7" fill="#fff" opacity=".38"/><path d="M176.9 111.2L183.5 109.4" stroke="#fff" stroke-width="6.7"/><path d="M174 111.9L180.1 110.3" stroke="#c11e46" stroke-width="4.2"/><path d="M185.6 108.9L179.8 110.4" stroke="#9fa6b1" stroke-width="4.2"/><circle cx="189.5" cy="107.8" r="5.2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="0.9"/><path d="M162.9 112.2L159 110.9" stroke="#c11e46" stroke-width="4.2"/><path d="M155.5 109.7L159.2 111" stroke="#9ca3af" stroke-width="4.2"/><circle cx="152.9" cy="108.9" r="5.2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="0.9"/></g></svg><p class="mol-name">Six waters</p><p class="mol-sub">Zn–O(water) <span class="nb">2.11–2.13 Å</span></p></div>
+<div class="mol"><svg viewBox="0 0 300 176" role="img" aria-label="One water removed, Zn–O(water) 2.03–2.09 Å" font-family="Arial, Helvetica, sans-serif"><g stroke-linecap="butt" fill="none"><circle cx="108.7" cy="86" r="5.2" fill="#f7f8f9" stroke="#9ca3af" stroke-width="0.9"/><path d="M108.5 76.4L108.6 80.2" stroke="#d05472" stroke-width="4.2"/><path d="M108.6 83.6L108.6 80" stroke="#babfc7" stroke-width="4.2"/><circle cx="113.5" cy="49.7" r="5.2" fill="#f7f7f9" stroke="#9ca3af" stroke-width="0.9"/><path d="M110.6 62.4L112.1 55.8" stroke="#fff" stroke-width="6.7"/><path d="M109.9 65.3L111.3 59.2" stroke="#d05472" stroke-width="4.2"/><path d="M112.6 53.7L111.2 59.5" stroke="#b6bcc4" stroke-width="4.2"/><circle cx="108.4" cy="72.1" r="9" fill="#d05472" stroke="#963c52" stroke-width="1"/><circle cx="105.7" cy="69.1" r="2.7" fill="#fff" opacity=".38"/><circle cx="118.9" cy="142.6" r="5.2" fill="#f6f7f8" stroke="#9ca3af" stroke-width="0.9"/><circle cx="157.3" cy="143.1" r="5.2" fill="#f6f7f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M128.4 140.1L125 141" stroke="#fff" stroke-width="6.7"/><path d="M132.2 139.1L127 140.5" stroke="#cc4667" stroke-width="4.2"/><path d="M122.3 141.7L127.3 140.4" stroke="#b3b8c2" stroke-width="4.2"/><path d="M147.6 140.3L151.3 141.4" stroke="#fff" stroke-width="6.7"/><path d="M143.9 139.2L149.2 140.8" stroke="#cc4667" stroke-width="4.2"/><path d="M153.9 142.1L148.9 140.7" stroke="#b3b8c2" stroke-width="4.2"/><path d="M123.8 80.8L117.1 77" stroke="#fff" stroke-width="4.9"/><path d="M130.7 84.7L112.7 74.6" stroke="#8794a5" stroke-width="2.5"/><circle cx="138" cy="137.5" r="9" fill="#cc4667" stroke="#93324a" stroke-width="1"/><circle cx="135.3" cy="134.5" r="2.7" fill="#fff" opacity=".38"/><circle cx="199.5" cy="101.8" r="5.2" fill="#f6f6f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M138.1 105.4L138.1 127.5" stroke="#fff" stroke-width="4.9"/><path d="M138.1 100.7L138 130.7" stroke="#828fa2" stroke-width="2.5"/><path d="M192.2 93.2L195.1 96.6" stroke="#c8385b" stroke-width="4.2"/><path d="M197.6 99.6L194.9 96.4" stroke="#afb5be" stroke-width="4.2"/><circle cx="138.1" cy="88.9" r="15.5" fill="#7d8b9e" stroke="#5a6472" stroke-width="1"/><circle cx="133.5" cy="83.6" r="4.6" fill="#fff" opacity=".38"/><path d="M154.6 89.1L178.9 89.3" stroke="#fff" stroke-width="4.9"/><path d="M150.8 89L181.6 89.3" stroke="#7d8a9e" stroke-width="2.5"/><path d="M193.3 80.4L196.7 73.2" stroke="#fff" stroke-width="6.7"/><path d="M192.1 82.7L195 76.8" stroke="#c8385b" stroke-width="4.2"/><path d="M197.5 71.5L194.8 77.1" stroke="#aab0ba" stroke-width="4.2"/><circle cx="199.4" cy="67.6" r="5.2" fill="#f5f6f7" stroke="#9ca3af" stroke-width="0.9"/><circle cx="188.9" cy="89.4" r="9" fill="#c8385b" stroke="#902842" stroke-width="1"/><circle cx="186.2" cy="86.3" r="2.7" fill="#fff" opacity=".38"/><path d="M138.6 72.4L139.1 50" stroke="#fff" stroke-width="4.9"/><path d="M138.4 77L139.2 46.9" stroke="#78869a" stroke-width="2.5"/><circle cx="139.4" cy="40" r="9" fill="#c52b50" stroke="#8e1f3a" stroke-width="1"/><circle cx="136.7" cy="37" r="2.7" fill="#fff" opacity=".38"/><path d="M124.9 98.8L123.4 99.9" stroke="#fff" stroke-width="4.9"/><path d="M132.4 93.1L118.7 103.4" stroke="#728196" stroke-width="2.5"/><path d="M129.9 36.8L124.2 34.9" stroke="#fff" stroke-width="6.7"/><path d="M132.9 37.9L127.1 35.9" stroke="#c52b50" stroke-width="4.2"/><path d="M122 34.1L127.5 36" stroke="#a3a9b4" stroke-width="4.2"/><path d="M144.3 39.1L148.7 38.2" stroke="#c52b50" stroke-width="4.2"/><path d="M152.6 37.5L148.4 38.3" stroke="#a0a7b3" stroke-width="4.2"/><circle cx="118.2" cy="32.9" r="5.2" fill="#f4f5f7" stroke="#9ca3af" stroke-width="0.9"/><circle cx="155.4" cy="36.9" r="5.2" fill="#f4f5f6" stroke="#9ca3af" stroke-width="0.9"/><circle cx="102.5" cy="126.3" r="5.2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="0.9"/><path d="M110 114.4L105.8 121" stroke="#fff" stroke-width="6.7"/><path d="M111.4 112.1L107.9 117.7" stroke="#c01a42" stroke-width="4.2"/><path d="M104.8 122.6L108.1 117.4" stroke="#a0a6b2" stroke-width="4.2"/><circle cx="115.4" cy="105.9" r="9" fill="#c01a42" stroke="#8a1330" stroke-width="1"/><circle cx="112.7" cy="102.8" r="2.7" fill="#fff" opacity=".38"/><path d="M108.5 98.6L104.8 94.7" stroke="#fff" stroke-width="6.7"/><path d="M110.8 101.1L106.7 96.8" stroke="#c01a42" stroke-width="4.2"/><path d="M103.1 92.9L107 97" stroke="#9ca3af" stroke-width="4.2"/><circle cx="100.5" cy="90.1" r="5.2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="0.9"/></g></svg><p class="mol-name">One water removed</p><p class="mol-sub">Zn–O(water) <span class="nb">2.03–2.09 Å</span></p></div>
+<div class="mol"><svg viewBox="0 0 300 176" role="img" aria-label="One water replaced, Zn–O(water) 2.14–2.19 Å, Zn–O(propionate) 2.04 Å" font-family="Arial, Helvetica, sans-serif"><g stroke-linecap="butt" fill="none"><circle cx="215" cy="70.2" r="5.2" fill="#f7f8f9" stroke="#9ca3af" stroke-width="0.9"/><circle cx="245.9" cy="101" r="5.2" fill="#f7f8f9" stroke="#9ca3af" stroke-width="0.9"/><path d="M221.4 78.4L218.9 75.1" stroke="#fff" stroke-width="6.7"/><path d="M224.1 81.8L220.3 77" stroke="#818892" stroke-width="4.2"/><path d="M216.9 72.7L220.5 77.3" stroke="#babfc7" stroke-width="4.2"/><path d="M234.6 91.8L241.1 97.1" stroke="#fff" stroke-width="6.7"/><path d="M232 89.7L237.8 94.4" stroke="#818892" stroke-width="4.2"/><path d="M243 98.6L237.5 94.2" stroke="#b9bec6" stroke-width="4.2"/><circle cx="227.2" cy="85.9" r="8.5" fill="#818892" stroke="#5d6269" stroke-width="1"/><circle cx="224.7" cy="83" r="2.5" fill="#fff" opacity=".38"/><circle cx="190" cy="125.2" r="5.2" fill="#f7f7f9" stroke="#9ca3af" stroke-width="0.9"/><path d="M233.1 78.4L236.4 74.4" stroke="#fff" stroke-width="6.7"/><path d="M230.6 81.7L234.6 76.6" stroke="#818892" stroke-width="4.2"/><path d="M238.2 72.1L234.4 76.9" stroke="#b3b8c1" stroke-width="4.2"/><path d="M209.3 101.9L220.2 92.2" stroke="#fff" stroke-width="6.7"/><path d="M206.8 104.1L222.6 90" stroke="#7d858f" stroke-width="4.2"/><path d="M196.7 115.9L193.7 120.1" stroke="#fff" stroke-width="6.7"/><path d="M199.1 112.6L195.3 117.8" stroke="#7a818c" stroke-width="4.2"/><path d="M191.9 122.5L195.5 117.5" stroke="#b6bbc4" stroke-width="4.2"/><circle cx="240.3" cy="69.5" r="5.2" fill="#f6f7f8" stroke="#9ca3af" stroke-width="0.9"/><circle cx="202.2" cy="108.2" r="8.5" fill="#7a818c" stroke="#585d65" stroke-width="1"/><circle cx="199.7" cy="105.4" r="2.5" fill="#fff" opacity=".38"/><circle cx="92" cy="61.6" r="5.2" fill="#f6f7f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M208.1 115.7L211 119.4" stroke="#fff" stroke-width="6.7"/><path d="M205.5 112.4L209.4 117.4" stroke="#7a818c" stroke-width="4.2"/><path d="M212.9 121.8L209.2 117.1" stroke="#afb5bf" stroke-width="4.2"/><path d="M182.7 95.4L194.3 103" stroke="#fff" stroke-width="6.7"/><path d="M179.8 93.5L197.2 104.9" stroke="#767e88" stroke-width="4.2"/><path d="M99.7 55.2L96.7 57.7" stroke="#cc4666" stroke-width="4.2"/><path d="M94 59.9L96.9 57.6" stroke="#b3b8c1" stroke-width="4.2"/><circle cx="126.1" cy="48.2" r="5.2" fill="#f6f7f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M113 50.6L120 49.3" stroke="#fff" stroke-width="6.7"/><path d="M110.1 51.1L116.5 50" stroke="#cc4666" stroke-width="4.2"/><path d="M122.1 48.9L116.1 50" stroke="#b0b6bf" stroke-width="4.2"/><circle cx="214.9" cy="124.3" r="5.2" fill="#f6f6f8" stroke="#9ca3af" stroke-width="0.9"/><circle cx="174.7" cy="90.2" r="8.5" fill="#727a85" stroke="#525860" stroke-width="1"/><circle cx="172.2" cy="87.3" r="2.5" fill="#fff" opacity=".38"/><path d="M174.5 80.7L174.2 68.9" stroke="#fff" stroke-width="6.7"/><path d="M174.6 83.3L174.3 74.2" stroke="#727a85" stroke-width="4.2"/><path d="M174.2 66.2L174.4 74.7" stroke="#cc4566" stroke-width="4.2"/><circle cx="103.2" cy="52.4" r="9" fill="#cc4666" stroke="#933249" stroke-width="1"/><circle cx="100.5" cy="49.4" r="2.7" fill="#fff" opacity=".38"/><circle cx="174" cy="58.9" r="9" fill="#cc4566" stroke="#933249" stroke-width="1"/><circle cx="171.3" cy="55.8" r="2.7" fill="#fff" opacity=".38"/><circle cx="92.1" cy="143.8" r="5.2" fill="#f6f6f8" stroke="#9ca3af" stroke-width="0.9"/><path d="M167.5 96.4L160.6 102.4" stroke="#fff" stroke-width="6.7"/><path d="M170 94.3L163.6 99.8" stroke="#727a85" stroke-width="4.2"/><path d="M158 104.6L164 99.5" stroke="#ca3f61" stroke-width="4.2"/><path d="M85.5 133.2L88.8 138.5" stroke="#fff" stroke-width="6.7"/><path d="M83.9 130.6L87.1 135.8" stroke="#ca3f61" stroke-width="4.2"/><path d="M90 140.4L86.9 135.5" stroke="#aeb4be" stroke-width="4.2"/><circle cx="80.2" cy="124.8" r="9" fill="#ca3f61" stroke="#912d46" stroke-width="1"/><circle cx="77.5" cy="121.7" r="2.7" fill="#fff" opacity=".38"/><circle cx="153" cy="109" r="9" fill="#ca3f61" stroke="#912d46" stroke-width="1"/><circle cx="150.3" cy="105.9" r="2.7" fill="#fff" opacity=".38"/><path d="M108.5 74.2L105.5 62.1" stroke="#fff" stroke-width="4.9"/><path d="M110.3 81.4L104.4 57.5" stroke="#808da0" stroke-width="2.5"/><path d="M71.4 129.4L68.4 131" stroke="#fff" stroke-width="6.7"/><path d="M74.9 127.6L70.2 130.1" stroke="#ca3f61" stroke-width="4.2"/><path d="M66 132.3L70.5 129.9" stroke="#aab0ba" stroke-width="4.2"/><path d="M101.2 102.3L87 117.4" stroke="#fff" stroke-width="4.9"/><path d="M104.8 98.4L84.6 120" stroke="#7e8b9e" stroke-width="2.5"/><path d="M127.4 97.1L143.9 104.8" stroke="#fff" stroke-width="4.9"/><path d="M122.5 94.9L147.1 106.3" stroke="#7d8b9e" stroke-width="2.5"/><circle cx="62.9" cy="133.9" r="5.2" fill="#f5f6f7" stroke="#9ca3af" stroke-width="0.9"/><circle cx="112.4" cy="90.2" r="15.5" fill="#79879b" stroke="#576170" stroke-width="1"/><circle cx="107.8" cy="84.9" r="4.6" fill="#fff" opacity=".38"/><circle cx="157.7" cy="47.6" r="5.2" fill="#f4f5f7" stroke="#9ca3af" stroke-width="0.9"/><path d="M122.9 77.5L137 60.3" stroke="#fff" stroke-width="4.9"/><path d="M119.7 81.4L139.1 57.7" stroke="#748397" stroke-width="2.5"/><circle cx="57.3" cy="55.6" r="5.2" fill="#f4f5f7" stroke="#9ca3af" stroke-width="0.9"/><path d="M97.3 83.5L79 75.3" stroke="#fff" stroke-width="4.9"/><path d="M102.3 85.7L75.7 73.8" stroke="#748297" stroke-width="2.5"/><path d="M147.7 51.1L151.7 49.7" stroke="#c3254c" stroke-width="4.2"/><path d="M155.2 48.5L151.4 49.8" stroke="#a7adb8" stroke-width="4.2"/><path d="M63.5 63.4L61.2 60.5" stroke="#fff" stroke-width="6.7"/><path d="M66 66.5L62.5 62.2" stroke="#c3244b" stroke-width="4.2"/><path d="M59.5 58.4L62.7 62.4" stroke="#a5acb7" stroke-width="4.2"/><path d="M115.2 106.5L116.5 114.1" stroke="#fff" stroke-width="4.9"/><path d="M113.8 98.2L117.4 119.3" stroke="#718095" stroke-width="2.5"/><circle cx="143.3" cy="52.6" r="9" fill="#c3254c" stroke="#8c1b37" stroke-width="1"/><circle cx="140.6" cy="49.5" r="2.7" fill="#fff" opacity=".38"/><circle cx="69.8" cy="71.2" r="9" fill="#c3244b" stroke="#8c1a36" stroke-width="1"/><circle cx="67.1" cy="68.2" r="2.7" fill="#fff" opacity=".38"/><path d="M138.3 44L134.5 37.6" stroke="#fff" stroke-width="6.7"/><path d="M139.7 46.4L136.4 40.8" stroke="#c3254c" stroke-width="4.2"/><path d="M133.5 35.9L136.6 41.1" stroke="#a2a9b4" stroke-width="4.2"/><circle cx="131.4" cy="32.2" r="5.2" fill="#f4f5f7" stroke="#9ca3af" stroke-width="0.9"/><path d="M63 78.6L58.3 83.7" stroke="#fff" stroke-width="6.7"/><path d="M65 76.4L60.7 81.1" stroke="#c3244b" stroke-width="4.2"/><path d="M56.9 85.2L60.9 80.8" stroke="#a2a8b3" stroke-width="4.2"/><circle cx="54.1" cy="88.3" r="5.2" fill="#f4f5f7" stroke="#9ca3af" stroke-width="0.9"/><circle cx="135.2" cy="140.5" r="5.2" fill="#f4f5f6" stroke="#9ca3af" stroke-width="0.9"/><path d="M125.4 130.9L130.7 136.1" stroke="#fff" stroke-width="6.7"/><path d="M123.4 129L128.1 133.5" stroke="#c11c45" stroke-width="4.2"/><path d="M132.2 137.5L127.8 133.2" stroke="#a1a7b3" stroke-width="4.2"/><circle cx="118.2" cy="123.9" r="9" fill="#c11c45" stroke="#8b1432" stroke-width="1"/><circle cx="115.5" cy="120.9" r="2.7" fill="#fff" opacity=".38"/><path d="M120.4 120.5L122.4 117.4" stroke="#c11c45" stroke-width="4.2"/><path d="M124.2 114.6L122.3 117.6" stroke="#9ca3af" stroke-width="4.2"/><circle cx="125.4" cy="112.6" r="5.2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="0.9"/></g></svg><p class="mol-name">One water replaced</p><p class="mol-sub">Zn–O(water) <span class="nb">2.14–2.19 Å</span></p><p class="mol-sub">Zn–O(propionate) <span class="nb">2.04 Å</span></p></div>
+</div>
+<p class="mol-legend"><span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#64748b" stroke="#485464"/></svg>Zn</span><span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#be123c" stroke="#890d2b"/></svg>O</span><span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#4b5563" stroke="#363d47"/></svg>C</span><span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#f3f4f6" stroke="#9ca3af"/></svg>H</span></p>
+<!-- /zn_draw -->
+<figcaption>Figure 1. Relaxed structures in water, all at one scale: Zn²⁺ with six waters, after one water is removed, and after one water is replaced by propionate. The first two were calculated with our main method, the third with the method of the published study [3].</figcaption>
+</figure>
+
+<h2 id="propionate">프로판산 이온은 왜 벗어났나</h2>
+<p>프로판산 이온은 PAA 의 카복실기를 흉내 낸 작은 분자다. 선행 연구 <a class="ref" href="#ref-3">[3]</a> 가 이 이온과 물 하나를 맞바꾸는 에너지를 계산했다. 같은 반응을 같은 방법으로 계산하면 같은 값이 나와야 한다.</p>
+<p class="eq">[Zn(H₂O)₆]²⁺ + CH₃CH₂COO⁻ → [Zn(H₂O)₅(CH₃CH₂COO)]⁺ + H₂O</p>
+<p>우리 값은 −0.59 eV 로 범위를 0.05 eV 벗어났다. 설정을 고쳐 값을 맞추지 않고 까닭을 찾았다. 그 논문이 쓴 프로그램에 우리 구조를 그대로 넣어 다시 계산하면 −0.50 eV 로 범위 안이다.</p>
+
+<figure>
+<!-- zn_draw:exchange_gate -->
+<div class="chart"><svg viewBox="0 0 400 194" role="img" aria-label="Exchange energy of propionate with one water on zinc: published −0.44 eV, our structures in NWChem −0.50 eV, our calculation in ORCA −0.59 eV. The accepted range fixed before the calculation is −0.54 to −0.34 eV." font-family="Arial, Helvetica, sans-serif"><rect x="227.8" y="26" width="124.8" height="128" fill="#e6f4f1"/><path d="M227.8 26V154M352.6 26V154" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3.4" fill="none"/><text x="290.2" y="18" text-anchor="middle" font-size="11.5" fill="#4b5563">accepted range, fixed beforehand</text><path d="M128 26V154" stroke="#e5e7eb" stroke-width="1"/><path d="M190.4 26V154" stroke="#e5e7eb" stroke-width="1"/><path d="M252.8 26V154" stroke="#e5e7eb" stroke-width="1"/><path d="M315.1 26V154" stroke="#e5e7eb" stroke-width="1"/><path d="M377.5 26V154" stroke="#e5e7eb" stroke-width="1"/><path d="M128 154H390" stroke="#6b7280" stroke-width="1"/><path d="M128 154v4" stroke="#6b7280" stroke-width="1"/><text x="128" y="170" text-anchor="middle" font-size="11.5" fill="#4b5563">−0.7</text><path d="M190.4 154v4" stroke="#6b7280" stroke-width="1"/><text x="190.4" y="170" text-anchor="middle" font-size="11.5" fill="#4b5563">−0.6</text><path d="M252.8 154v4" stroke="#6b7280" stroke-width="1"/><text x="252.8" y="170" text-anchor="middle" font-size="11.5" fill="#4b5563">−0.5</text><path d="M315.1 154v4" stroke="#6b7280" stroke-width="1"/><text x="315.1" y="170" text-anchor="middle" font-size="11.5" fill="#4b5563">−0.4</text><path d="M377.5 154v4" stroke="#6b7280" stroke-width="1"/><text x="377.5" y="170" text-anchor="middle" font-size="11.5" fill="#4b5563">−0.3</text><text x="259" y="189" text-anchor="middle" font-size="12" fill="#1f2937">Exchange energy (eV)</text><text x="2" y="46.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">Published value</text><text x="2" y="61" text-anchor="start" font-size="11.5" fill="#4b5563">NWChem</text><g><title>Published value, NWChem: −0.44 eV</title><circle cx="290.2" cy="48" r="6" fill="#6b7280" stroke="#fff" stroke-width="2"/></g><text x="301.2" y="52.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">−0.44</text><text x="2" y="88.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">Our structures</text><text x="2" y="103" text-anchor="start" font-size="11.5" fill="#4b5563">NWChem</text><g><title>Our structures, NWChem: −0.50 eV</title><circle cx="251.6" cy="90" r="6" fill="#6b7280" stroke="#fff" stroke-width="2"/></g><text x="262.6" y="94.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">−0.50</text><text x="2" y="130.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">Our calculation</text><text x="2" y="145" text-anchor="start" font-size="11.5" fill="#4b5563">ORCA</text><g><title>Our calculation, ORCA: −0.59 eV</title><circle cx="195.3" cy="132" r="6" fill="#0d9488" stroke="#fff" stroke-width="2"/></g><text x="184.3" y="136.5" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">−0.59</text></svg></div>
+<!-- /zn_draw -->
+<figcaption>Figure 2. Energy of replacing one water by propionate. The same structures give −0.59 eV in ORCA and −0.50 eV in NWChem, the program used in the published study [3]. The shaded band is the range accepted before the calculation.</figcaption>
+</figure>
+
+<p>구조와 방법이 같은데 프로그램만 바꿔서 0.09 eV 가 달라졌다. 나눠 보면 분자 자체의 몫은 두 프로그램이 0.01 eV 안에서 같고, 차이는 주변의 물을 흉내 내는 부분에서 나온다. 문헌 값과의 나머지 0.06 eV 는 구조가 달라서 생겼을 수 있는데, 논문에 구조가 하나만 실려 있어 확인하지 못했다.</p>
+<p>계산을 잘못 넣은 것은 아니다. 그래도 결과를 보고 나서 기준을 넓히지는 않으므로 이 줄은 '벗어남' 으로 남긴다. 프로판산 이온이 다른 각도로 붙은 모양도 하나 더 계산하고 있다. 그쪽이 더 안정하면 값은 지금보다 더 음수가 된다.</p>
+
+<h2 id="solvent">물속의 값은 설정 하나로도 움직인다</h2>
+<p>계산에서는 Zn²⁺ 에 붙은 물만 원자로 넣고, 그 바깥의 물은 균일한 매질로 대신한다. 매질은 분자의 겉면부터 시작하는데, 이 겉면은 원자마다 정해 둔 반지름으로 그린다. Zn 의 반지름이 프로그램마다 다르다. ORCA 와 NWChem 은 2.10 Å, Gaussian 과 PySCF 는 1.39 Å 이다.</p>
+<p>이 숫자 하나만 바꿔서 첫 물을 떼는 에너지를 다시 계산했다.</p>
+
+<figure>
+<!-- zn_draw:first_water -->
+<div class="chart"><svg viewBox="0 0 400 176" role="img" aria-label="Energy to remove the first water from zinc: +1.26 eV without solvent (accepted range +0.99 to +1.29); in the water model +0.52 eV with a zinc radius of 2.10 Å and +0.25 eV with 1.39 Å; published values in water run from 0.00 to +0.41 eV." font-family="Arial, Helvetica, sans-serif"><path d="M135.1 8V136" stroke="#e5e7eb" stroke-width="1"/><path d="M226.1 8V136" stroke="#e5e7eb" stroke-width="1"/><path d="M317.2 8V136" stroke="#e5e7eb" stroke-width="1"/><path d="M126 136H390" stroke="#6b7280" stroke-width="1"/><path d="M135.1 136v4" stroke="#6b7280" stroke-width="1"/><text x="135.1" y="152" text-anchor="middle" font-size="11.5" fill="#4b5563">0</text><path d="M226.1 136v4" stroke="#6b7280" stroke-width="1"/><text x="226.1" y="152" text-anchor="middle" font-size="11.5" fill="#4b5563">0.5</text><path d="M317.2 136v4" stroke="#6b7280" stroke-width="1"/><text x="317.2" y="152" text-anchor="middle" font-size="11.5" fill="#4b5563">1</text><text x="258" y="171" text-anchor="middle" font-size="12" fill="#1f2937">Energy to remove the first water (eV)</text><text x="2" y="28.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">Without solvent</text><text x="2" y="43" text-anchor="start" font-size="11.5" fill="#4b5563">gas phase</text><rect x="315.4" y="17" width="54.6" height="26" fill="#e6f4f1"/><path d="M315.4 17V43M370 17V43" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3.4" fill="none"/><g><title>Without solvent, gas phase: +1.26 eV</title><circle cx="363.7" cy="30" r="6" fill="#0d9488" stroke="#fff" stroke-width="2"/></g><text x="352.7" y="34.5" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">+1.26</text><text x="2" y="70.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">In water</text><text x="2" y="85" text-anchor="start" font-size="11.5" fill="#4b5563">continuum model</text><path d="M180 72H229.3" stroke="#0d9488" stroke-width="2" opacity=".5"/><g><title>In water, continuum model: +0.52 eV</title><circle cx="229.3" cy="72" r="6" fill="#0d9488" stroke="#fff" stroke-width="2"/></g><text x="240.3" y="76.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">+0.52</text><text x="223.3" y="91" text-anchor="start" font-size="11" fill="#4b5563">Zn 2.10 Å</text><g><title>In water, continuum model: +0.25 eV</title><circle cx="180" cy="72" r="6" fill="#0d9488" stroke="#fff" stroke-width="2"/></g><text x="169" y="76.5" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1f2937">+0.25</text><text x="186" y="91" text-anchor="end" font-size="11" fill="#4b5563">Zn 1.39 Å</text><text x="2" y="112.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">Published, in water</text><text x="2" y="127" text-anchor="start" font-size="11.5" fill="#4b5563">four solvent models</text><g><title>Published, in water, four solvent models: 0.00 to +0.41 eV</title><rect x="135.1" y="110" width="74.6" height="8" rx="4" fill="#6b7280" opacity=".6"/></g><text x="216.8" y="118.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#1f2937">0.00 to +0.41</text></svg></div>
+<!-- /zn_draw -->
+<figcaption>Figure 3. Energy of removing the first water from Zn²⁺ with six waters. Changing only the zinc radius of the solvent model moves the value in water from +0.52 to +0.25 eV. The dashed box is the accepted range. The grey bar is the spread between four solvent models, worked out from published data [1].</figcaption>
+</figure>
+
+<p>용매를 뺀 값은 프로그램을 바꿔도 0.01 eV 안에서 같다. 물속의 값은 반지름 하나로 +0.52 에서 +0.25 eV 가 된다. 문헌의 자료 <a class="ref" href="#ref-1">[1]</a> 로 셈해도 매질 모형에 따라 0.00 에서 +0.41 eV 까지 흩어진다. 어느 쪽이 실제 물에 더 가까운지는 이 비교로 알 수 없다.</p>
+
+<h2 id="reading">그래서 결과를 이렇게 읽는다</h2>
+<ul>
+<li>'첫 물을 떼는 데 0.52 eV 가 든다' 고 적지 않는다. '바인더가 붙으면 그 에너지가 얼마나 달라지나' 를 적는다.</li>
+<li>바인더끼리는 같은 프로그램, 같은 설정으로 계산한 값만 견준다.</li>
+<li>결론이 되는 차이는 Zn 반지름을 둘 다 넣어 계산해 본다. 순서가 바뀌면 '이 계산으로는 가르지 못한다' 고 적는다.</li>
+<li>음전하를 띤 –COO⁻ 와 전하가 없는 바인더를 견줄 때는 차이가 0.10 eV 를 넘어야 순서를 말한다. 1일차에 정한 0.05 eV 보다 넓히는 것이다. 프로그램만 바꿔도 0.09 eV 가 달라졌기 때문이다.</li>
+</ul>
+<p>뒤의 두 줄은 제안이고 아직 정하지 않았다. 바인더의 값이 나오기 전에 정한다.</p>
+
+<h2 id="status">지금 어디까지 왔나</h2>
+<table class="steps">
+<thead><tr><th scope="col">단계</th><th scope="col">하는 계산</th><th scope="col">나온 것과 남은 것</th><th scope="col">지금</th></tr></thead>
+<tbody>
+<tr><th scope="row">0 단계</th><td>물만 두른 Zn²⁺</td><td class="until">기준 넷을 다 넘었다</td><td class="state ready">끝</td></tr>
+<tr><th scope="row">1 단계</th><td>작은 카복실산 이온 둘을 문헌과 실험에 맞대기</td><td class="until">프로판산 이온은 범위 밖이고 까닭을 찾았다. 아세트산 이온이 남았다</td><td class="state">계산 중</td></tr>
+<tr><th scope="row">2 단계</th><td>PAA 사슬을 반복 단위 하나에서 넷까지 늘리기</td><td class="until">1 단계가 끝나면 넘어갈지 정한다</td><td class="state wait">대기</td></tr>
+<tr><th scope="row">3 단계</th><td>교환 에너지. PAA (–COOH, –COO⁻), PVDF, 셀룰로스</td><td class="until">PAA 를 어떤 상태로 쓰는지 알아야 한다</td><td class="state wait">대기</td></tr>
+<tr><th scope="row">4 – 6 단계</th><td>단계별 탈용매화 에너지, ESP 지도, 요오드종 결합 에너지</td><td class="until">3 단계 다음에 한다</td><td class="state wait">대기</td></tr>
+</tbody>
+</table>
+<p>2 단계의 시작 모양은 종류마다 스물네 개로는 모자란다. 사슬 토막으로 시험해 보니, 반씩 나눈 두 묶음이 서로 다른 '가장 낮은 모양' 을 내놓는 일이 절반쯤이었다. 그래서 이백마흔 개로 늘리려고 한다. 그러면 스무 번에 한 번쯤으로 준다. 빠른 방법으로 훑는 단계라 늘려도 시간이 많이 들지 않는다.</p>
+
+<h2 id="open">물어볼 것</h2>
+<ul>
+<li><strong>PAA</strong> — 산 그대로 쓰는지, Na⁺ 로 중화해서 쓰는지. 분자량은 얼마인지. 전해질의 pH 를 잰 값이 있으면 함께. 3 단계 전에 필요하다.</li>
+<li><strong>H 셀 원액</strong> — I₂ 와 I⁻ 를 어떤 비로 섞는지. 6 단계 전에 필요하다.</li>
+</ul>
+
+<h2 id="method">계산 방법</h2>
+<p>프로그램은 ORCA 6.1.1 이고, 물만 두른 Zn²⁺ 는 r2SCAN-3c, 프로판산 이온은 선행 연구의 방법인 B3LYP/def2-TZVPP 로 계산했다. 주변의 물은 연속 용매 모형 SMD 로 둔다. 프로그램을 바꾼 비교는 ORCA 가 낸 구조를 그대로 넣은 단일점 계산이다. 그림 2 는 NWChem 7.2.3, 그림 3 의 1.39 Å 값은 PySCF 2.15.1 로 구했다. PySCF 에 2.10 Å 를 넣으면 ORCA 와 0.01 eV 안에서 같다.</p>
+
+<h2 id="refs">참고 문헌</h2>
+<ol class="refs">
+<li id="ref-1"><a href="https://doi.org/10.1021/ct300296k"><em>J. Chem. Theory Comput.</em>, 9, 555 (2013)</a> — 물에 싸인 Zn²⁺ 를 정밀한 방법과 네 가지 매질 모형으로 계산한 방법 논문</li>
+<li id="ref-2"><a href="https://doi.org/10.1021/ct100091j"><em>J. Chem. Theory Comput.</em>, 6, 2059 (2010)</a> — 물속 Zn²⁺ 의 Zn–O 거리와 물의 수 (실험값을 옮긴 표)</li>
+<li id="ref-3"><a href="https://doi.org/10.1002/aenm.70929"><em>Adv. Energy Mater.</em>, 16, e70929 (2026)</a> — PAA 껍질을 입힌 셀룰로스 분리막의 교환 에너지</li>
+<li id="ref-4"><a href="https://doi.org/10.1016/j.abb.2016.04.010"><em>Arch. Biochem. Biophys.</em>, 611, 3 (2016)</a> — 아연과 아세트산 이온의 결합 상수 (표 1)</li>
+</ol>
+
+</main>
+</body>
+</html>

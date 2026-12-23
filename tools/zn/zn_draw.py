@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""zn_draw.py — 계산에 넣는 분자 구조 (xyz) 를 그대로 투영해 SVG 로 그린다 (Zn 배터리 N 일차 페이지의 분자 그림).
+"""zn_draw.py — 분자 구조 (xyz) 를 그대로 투영하고, 계산 출력에서 읽은 에너지를 점으로 찍어 SVG 로 그린다 (Zn 배터리 N 일차 페이지의 그림).
 
   python3 tools/zn/zn_draw.py fill  docs/collab/zn_day01_2026_12_23.html   # 표식 사이의 그림을 구조 파일에서 다시 그려 넣는다
   python3 tools/zn/zn_draw.py check docs/collab/zn_day01_2026_12_23.html   # 페이지의 그림이 지금 구조 파일과 같은가 (다르면 종료 1)
@@ -8,6 +8,8 @@
 
 페이지에는 <!-- zn_draw:이름 --> … <!-- /zn_draw --> 표식을 둔다. 이름은 아래 FIGS 의 열쇠다. 그림마다 구조 파일 이름과 투영각이
 여기 한 곳에 적혀 있어서, 구조가 바뀌면 check 가 옛 그림을 잡는다 (손으로 고친 그림도 잡는다).
+2 일차부터의 그림 (relaxed · exchange_gate · first_water) 은 올라온 원자료 (RAW · NWC · PYS) 를 읽는다. 그림에 찍히는 우리 값은 손으로 적지 않고
+출력에서 셈하고, 문헌 값과 기준 범위만 아래 표 (LIT) 에 적혀 있다.
 
 ⛔ 이 도구가 못 하는 것
   · 투영 그림이다 — 앞뒤로 누운 결합은 짧아 보인다. 그림에서 거리 · 각을 재지 않는다 (숫자는 zn_orca.py read 가 낸다).
@@ -27,6 +29,12 @@ import zn_starts as S     # noqa: E402  (xyz 읽기 · 결합 문턱을 두 벌 
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 STARTS = os.path.join(REPO, "db", "inputs", "zn_binder_cluster_2026_12_23", "starts")
+RAW = os.path.join(REPO, "db", "raw", "zn_binder_cluster_2026_12_23", "hit2_1223_190905")       # ORCA 출력 · 이완된 구조
+NWC = os.path.join(REPO, "db", "raw", "zn_nwchem_check_2026_12_23", "split.json")               # 같은 구조를 NWChem 으로
+PYS = os.path.join(REPO, "db", "raw", "zn_pyscf_check_2026_12_24", "summary.json")              # 같은 구조를 PySCF 로 (Zn 반지름 둘)
+EV = 27.211386245988
+#: 문헌 값 · 결과 전에 정한 범위 (eV) — 카드 zn_binder_cluster_estimand_2026_12_23.json 의 값 그대로.
+LIT = {"exchange": (-0.44, 0.10), "first_gas": (1.14, 0.15), "first_water": (0.00, 0.41)}
 INK, MUT, ACC = "#1f2937", "#4b5563", "#0d9488"      # MUT 는 흰 바탕 작은 글씨라 하우스 #6b7280 보다 한 단 진하다
 #: 원소 → (색 · 그림 반지름 Å). O · F 는 하우스 팔레트 (F 는 Cl 의 연두) · Zn · I 는 설계 안내 페이지와 같은 색.
 ELEM = {"C": ("#4b5563", 0.34), "H": ("#f3f4f6", 0.21), "O": ("#be123c", 0.36), "F": ("#65a30d", 0.34),
@@ -35,7 +43,8 @@ II_CUT = 3.30
 #: 구조 → (x · y · z 축 회전, 도) — 아래 stand() 로 세운 뒤에 건다. best_view 가 찾은 값을 렌더로 보고 옮겨 적었다 (그림이 기계마다 같게).
 VIEW = {"zn_w6": (25, 18, 0), "zn_w5_ac_mono": (0, -32, 0), "zn_w5_ac_mono2": (-40, -8, 0), "zn_w5_ac_chel": (56, -16, 0),
         "zn_w5_ac_mono_out": (32, -16, 0), "acetate": (-32, -32, 0), "h2o": (0, 0, 0), "paa3_rr": (56, 32, 0),
-        "paa3_coo_rr": (-24, 32, 0), "pvdf3": (-24, -8, 0), "cellobiose_me2": (16, 16, 0), "i2": (0, 0, 0), "i3m": (0, 0, 0)}
+        "paa3_coo_rr": (-24, 32, 0), "pvdf3": (-24, -8, 0), "cellobiose_me2": (16, 16, 0), "i2": (0, 0, 0), "i3m": (0, 0, 0),
+        "zn_w6_r2_smd": (25, 18, 0), "zn_w5_r2_smd": (-64, 0, 0), "zn_w5_pr_mono_b3g_smd": (0, 32, 0)}
 
 
 class Refuse(Exception):
@@ -76,8 +85,9 @@ def pieces(atoms, bs):
 
 
 def load(name, starts=STARTS, want_pieces=1):
-    """xyz → 원자. 모르는 원소 · 겹친 원자 · 덩어리 수가 다르면 그리지 않는다."""
-    atoms = S.read_xyz(os.path.join(starts, name + ".xyz"))
+    """xyz → 원자. 모르는 원소 · 겹친 원자 · 덩어리 수가 다르면 그리지 않는다. 이완된 구조는 starts 자리에 원자료 폴더를 준다."""
+    f = os.path.join(starts, name + ".xyz")
+    atoms = S.read_xyz(f if os.path.isfile(f) else os.path.join(starts, name, name + "_final.xyz"))
     bad = sorted({e for e, _ in atoms} - set(ELEM))
     if bad:
         raise Refuse(f"{name}: 색이 없는 원소 {bad}")
@@ -372,7 +382,139 @@ def fig_modes(starts=STARTS):
     return '<div class="mol-grid four">\n' + "\n".join(out) + "\n</div>"
 
 
-FIGS = {"molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes}
+# ── 2 일차: 이완된 구조와 에너지 점 그림 ──────────────────────────────────────
+def orca_energy(name, raw=RAW):
+    """정상으로 끝난 ORCA 출력의 마지막 총에너지 (Eh). 안 끝난 출력은 읽지 않는다."""
+    t = open(os.path.join(raw, name, name + ".out"), encoding="utf-8", errors="replace").read()
+    e = re.findall(r"^FINAL SINGLE POINT ENERGY\s+(-?\d+\.\d+)\s*$", t, re.M)
+    if "****ORCA TERMINATED NORMALLY****" not in t or not e:
+        raise Refuse(f"{name}: 정상으로 끝난 출력이 아니다")
+    return float(e[-1])
+
+
+def exchange_ev(raw=RAW):
+    """[Zn(H₂O)₆]²⁺ + 프로판산 이온 → [Zn(H₂O)₅(프로판산)]⁺ + H₂O 의 ΔE (eV · B3LYP/def2-TZVPP · SMD)."""
+    a, b, c, d = (orca_energy(n + "_b3g_smd", raw) for n in ("zn_w5_pr_mono", "h2o", "zn_w6", "propionate"))
+    return EV * (a + b - c - d)
+
+
+def first_water_ev(env, raw=RAW):
+    """[Zn(H₂O)₆]²⁺ → [Zn(H₂O)₅]²⁺ + H₂O 의 ΔE (eV · r2SCAN-3c · env = gas · smd · cpcm)."""
+    a, b, c = (orca_energy(f"{n}_r2_{env}", raw) for n in ("zn_w5", "h2o", "zn_w6"))
+    return EV * (a + b - c)
+
+
+def signed(v):
+    return ("+" if round(v, 2) > 0 else "−" if round(v, 2) < 0 else "") + f"{abs(v):.2f}"
+
+
+RELAXED = [("zn_w6_r2_smd", "Six waters", (6, 0)), ("zn_w5_r2_smd", "One water removed", (5, 0)),
+           ("zn_w5_pr_mono_b3g_smd", "One water replaced", (6, 1))]
+
+
+def fig_relaxed(starts=STARTS, raw=RAW):
+    """물속에서 이완된 구조 셋 — 이름표의 Zn–O 거리는 그 구조에서 잰 값이다."""
+    W, H, s = 300, 176, 25.0
+    out = []
+    for nm, title, (cn, nc) in RELAXED:
+        at = load(nm, raw)
+        sh = S.shell(at)
+        if (sh["cn"], sh["carboxyl_o"]) != (cn, nc):
+            raise Refuse(f"{nm}: 붙은 산소 {sh['cn']} · 카복실 {sh['carboxyl_o']} — 이름표 ({cn}, {nc}) 와 다르다")
+        zn = next(p for e, p in at if e == "Zn")
+        C = [p for e, p in at if e == "C"]
+        near = [(S.dist(p, zn), any(S.bonded("O", p, "C", c) for c in C)) for e, p in at if e == "O" and S.dist(p, zn) < S.CUT_FIRST]
+        wat = sorted(d for d, acid in near if not acid)
+        sub = [("Zn–O(water)", f"{wat[0]:.2f}–{wat[-1]:.2f} Å")] + [("Zn–O(propionate)", f"{d:.2f} Å") for d, acid in near if acid]
+        P = place(at, VIEW[nm])
+        a, b, c, d = extent(P)
+        if s * (b - a) > W - 8 or s * (d - c) > H - 8:
+            raise Refuse(f"{nm}: 칸보다 크다 ({s * (b - a):.0f} × {s * (d - c):.0f} px)")
+        out.append(f'<div class="mol">{svg(W, H, title + ", " + ", ".join(" ".join(t) for t in sub), centered(P, s, W / 2, H / 2))}'
+                   f'<p class="mol-name">{html.escape(title)}</p>' + "".join(f'<p class="mol-sub">{k} <span class="nb">{v}</span></p>' for k, v in sub) + "</div>")
+    return '<div class="mol-grid three">\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"])
+
+
+GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다고 보는 범위 · 문헌 점
+
+
+def dots(rows, lo, hi, ticks, title, label, band=None, col=128):
+    """가로 점 그림 — 왼쪽 칸 (col px) 에 줄 이름 두 줄, 오른쪽에 표식. rows = (굵은 이름, 곁말, 표식 목록).
+    표식 = ("our" | "ref", 값, 글, "left" | "right"[, 점 밑의 작은 글]) 점 · ("range", 낮은 값, 높은 값, 글) 막대 · ("ok", 낮은 값, 높은 값) 그 줄에만 거는 맞다고 보는 범위 ·
+    ("link", 값, 값) 잇는 줄. band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위."""
+    W, L, R, top, step = 400, col, 390, 26 if band else 8, 42
+    y1 = top + step * len(rows) + 2
+    H = y1 + 40
+
+    def x(v):
+        if not lo <= v <= hi:
+            raise Refuse(f"{v:.3f} 이 축 [{lo}, {hi}] 밖이다")
+        return L + (v - lo) * (R - L) / (hi - lo)
+
+    def zone(a, b, ya, yb):
+        return (f'<rect x="{n1(x(a))}" y="{n1(ya)}" width="{n1(x(b) - x(a))}" height="{n1(yb - ya)}" fill="{BAND}"/>'
+                f'<path d="M{n1(x(a))} {n1(ya)}V{n1(yb)}M{n1(x(b))} {n1(ya)}V{n1(yb)}" stroke="{ACC}" stroke-width="1.5" stroke-dasharray="4 3.4" fill="none"/>')
+    g = []
+    if band:
+        g.append(zone(band[0], band[1], top, y1) + text((x(band[0]) + x(band[1])) / 2, top - 8, band[2], 11.5, MUT))
+    g += [f'<path d="M{n1(x(t))} {top}V{y1}" stroke="{GRID}" stroke-width="1"/>' for t in ticks]
+    g.append(f'<path d="M{L} {y1}H{R}" stroke="{REF}" stroke-width="1"/>')
+    g += [f'<path d="M{n1(x(t))} {y1}v4" stroke="{REF}" stroke-width="1"/>' + text(x(t), y1 + 16, ("−" if t < 0 else "") + f"{abs(t):g}", 11.5, MUT) for t in ticks]
+    g.append(text((L + R) / 2, H - 5, title, 12, INK))
+    for k, (name, sub, marks) in enumerate(rows):
+        ym = top + step * (k + 0.5) + 1
+        g.append(text(2, ym - 1.5 if sub else ym + 4.5, name, 12.5, INK, True, "start") + (text(2, ym + 13, sub, 11.5, MUT, anchor="start") if sub else ""))
+        for m in marks:
+            tip = f"<title>{html.escape(name + (', ' + sub if sub else ''))}: "
+            if m[0] == "ok":
+                g.append(zone(m[1], m[2], ym - 13, ym + 13))
+            elif m[0] == "link":
+                g.append(f'<path d="M{n1(x(m[1]))} {n1(ym)}H{n1(x(m[2]))}" stroke="{ACC}" stroke-width="2" opacity=".5"/>')
+            elif m[0] == "range":
+                g.append(f'<g>{tip}{signed(m[1])} to {signed(m[2])} eV</title><rect x="{n1(x(m[1]))}" y="{n1(ym - 4)}" width="{n1(x(m[2]) - x(m[1]))}" height="8" rx="4" fill="{REF}" opacity=".6"/></g>'
+                         + text(x(m[2]) + 7, ym + 4.5, m[3], 12.5, INK, True, "start"))
+            else:
+                kind, v, t, side, *under = m
+                g.append(f'<g>{tip}{signed(v)} eV</title><circle cx="{n1(x(v))}" cy="{n1(ym)}" r="6" fill="{ACC if kind == "our" else REF}" stroke="#fff" stroke-width="2"/></g>'
+                         + text(x(v) + (11 if side == "right" else -11), ym + 4.5, t, 12.5, INK, True, "start" if side == "right" else "end")
+                         + "".join(text(x(v) + (-6 if side == "right" else 6), ym + 19, u, 11, MUT, anchor="start" if side == "right" else "end") for u in under))
+    return f'<div class="chart">{svg(W, H, label, "".join(g))}</div>'
+
+
+def fig_exchange_gate(starts=STARTS, raw=RAW, nwc=NWC):
+    """프로판산 이온의 교환 에너지 — 문헌 · 같은 프로그램으로 다시 셈한 값 · 우리 값, 그리고 결과 전에 정한 범위."""
+    import json
+    c, w = LIT["exchange"]
+    ours, nw = exchange_ev(raw), json.load(open(nwc, encoding="utf-8"))["dE_eV"]["NWChem"]["total"]
+    rows = [("Published value", "NWChem", [("ref", c, signed(c), "right")]),
+            ("Our structures", "NWChem", [("ref", nw, signed(nw), "right")]),
+            ("Our calculation", "ORCA", [("our", ours, signed(ours), "left")])]
+    return dots(rows, -0.70, -0.28, (-0.7, -0.6, -0.5, -0.4, -0.3), "Exchange energy (eV)",
+                f"Exchange energy of propionate with one water on zinc: published {signed(c)} eV, our structures in NWChem {signed(nw)} eV, our calculation in ORCA {signed(ours)} eV. "
+                f"The accepted range fixed before the calculation is {signed(c - w)} to {signed(c + w)} eV.",
+                (c - w, c + w, "accepted range, fixed beforehand"))
+
+
+def fig_first_water(starts=STARTS, raw=RAW, pys=PYS):
+    """첫 물을 떼는 에너지 — 용매를 뺀 값과, 물속에서 Zn 반지름 하나만 바꾼 두 값, 문헌의 폭. 2.10 Å 의 값은 ORCA 것 (PySCF 도 0.01 eV 안에서 같아야 그린다)."""
+    import json
+    S1 = next(v for k, v in json.load(open(pys, encoding="utf-8")).items() if k.startswith("첫_물_떼기"))
+    gas, big, small = first_water_ev("gas", raw), first_water_ev("smd", raw), S1["smd_rZn_1.39"]["PySCF"]
+    for env, o in (("gas", gas), ("smd_rZn_2.10", big)):
+        if abs(S1[env]["PySCF"] - o) > 0.01:
+            raise Refuse(f"첫 물 떼기 ({env}): 두 프로그램이 {S1[env]['PySCF'] - o:+.3f} eV 다르다 — 반지름만 바꾼 그림이라고 말할 수 없다")
+    c, w = LIT["first_gas"]
+    a, b = LIT["first_water"]
+    rows = [("Without solvent", "gas phase", [("ok", c - w, c + w), ("our", gas, signed(gas), "left")]),
+            ("In water", "continuum model", [("link", small, big), ("our", big, signed(big), "right", "Zn 2.10 Å"), ("our", small, signed(small), "left", "Zn 1.39 Å")]),
+            ("Published, in water", "four solvent models", [("range", a, b, f"{a:.2f} to {signed(b)}")])]
+    return dots(rows, -0.05, 1.4, (0, 0.5, 1.0), "Energy to remove the first water (eV)",
+                f"Energy to remove the first water from zinc: {signed(gas)} eV without solvent (accepted range {signed(c - w)} to {signed(c + w)}); in the water model {signed(big)} eV "
+                f"with a zinc radius of 2.10 Å and {signed(small)} eV with 1.39 Å; published values in water run from {a:.2f} to {signed(b)} eV.", col=126)
+
+
+FIGS = {"molecules": fig_molecules, "exchange": fig_exchange, "modes": fig_modes, "relaxed": fig_relaxed, "exchange_gate": fig_exchange_gate,
+        "first_water": fig_first_water}
 MARK = re.compile(r"(<!-- zn_draw:([a-z_]+) -->\n?)(.*?)(\n?<!-- /zn_draw -->)", re.S)
 
 
@@ -415,6 +557,42 @@ def selftest():
     e = fig_exchange()
     ok(e.count("stroke-dasharray") == 3 and e.count("<svg") == 2, "교환 그림: 두 판 · 점선 동그라미 셋 (나갈 물 · 붙은 작용기 · 나온 물)")
     ok(fig_modes().count("<svg") == 4, "꼴 넷 그림: 이름표가 실제 배위 (붙은 산소 · 카복실 산소) 와 맞는다")
+    # 2 일차 그림 — 값은 출력에서 셈하고, 점은 그 값의 자리에 찍힌다
+    ok(abs(exchange_ev() + 0.5920) < 5e-4 and abs(first_water_ev("gas") - 1.2558) < 5e-4 and abs(first_water_ev("smd") - 0.5175) < 5e-4, "원자료의 총에너지로 셈한 교환 −0.592 · 첫 물 떼기 +1.256 (기체) · +0.518 (물속) eV")
+    ok(refused(lambda: orca_energy("zn_w5_pr_mono2_b3g_smd"), "끝난 출력"), "⛔음성: 도는 중에 선 출력의 에너지는 읽지 않는다")
+    ok((signed(-0.004), signed(0.0), signed(0.126), signed(-0.59)) == ("0.00", "0.00", "+0.13", "−0.59"), "부호 붙인 두 자리 수 (0 에는 부호가 없다)")
+    r = fig_relaxed()
+    ok(r.count('class="mol"') == 3 and "2.11–2.13 Å" in r and "2.03–2.09 Å" in r and "Zn–O(propionate) 2.04 Å" in r and '<span class="nb">2.04 Å</span>' in r and "2.14–2.19 Å" in r and len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', r)) == 19 + 16 + 26,
+       "이완된 구조 셋: 이름표의 거리는 구조에서 잰 값 · 원자 수가 맞는다")
+
+    def spots(t, col):
+        return [float(v) for v in re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="{col}"', t)]
+
+    def value(t, px, lo, hi, col=128):
+        return lo + (px - col) * (hi - lo) / (390 - col)
+    e2 = fig_exchange_gate()
+    mine, refs = spots(e2, ACC), spots(e2, REF)
+    ok(len(mine) == 1 and len(refs) == 2 and abs(value(e2, mine[0], -0.70, -0.28) + 0.592) < 2e-3 and [round(value(e2, v, -0.70, -0.28), 2) for v in refs] == [-0.44, -0.50], "교환 점 그림: 우리 점 하나 · 견줄 점 둘이 제 값의 자리에 있다")
+    z = [float(v) for v in re.search(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', e2).groups()]
+    ok(abs(value(e2, z[0], -0.70, -0.28) + 0.54) < 2e-3 and abs(value(e2, z[0] + z[1], -0.70, -0.28) + 0.34) < 2e-3, "맞다고 보는 범위 −0.54 … −0.34 가 제자리다")
+    w1 = fig_first_water()
+    got = [round(value(w1, v, -0.05, 1.4, 126), 2) for v in spots(w1, ACC)]
+    ok(got == [1.26, 0.52, 0.25] and "Zn 2.10 Å" in w1 and "Zn 1.39 Å" in w1 and "0.00 to +0.41" in w1, f"첫 물 떼기 점 그림: 세 점이 제자리다 {got}")
+    ok(refused(lambda: dots([("x", "", [("our", 2.0, "2", "left")])], 0, 1, (0, 1), "t", "l"), "밖이다"), "⛔음성: 축 밖의 값은 그리지 않는다")
+    with tempfile.TemporaryDirectory() as tmp:
+        import json
+        import shutil
+        q = json.load(open(PYS, encoding="utf-8"))
+        k = next(k for k in q if k.startswith("첫_물_떼기"))
+        q[k]["smd_rZn_2.10"]["PySCF"] += 0.02
+        json.dump(q, open(os.path.join(tmp, "s.json"), "w", encoding="utf-8"))
+        ok(refused(lambda: fig_first_water(pys=os.path.join(tmp, "s.json")), "두 프로그램"), "⛔음성: 같은 반지름인데 두 프로그램이 0.01 eV 넘게 다르면 그리지 않는다")
+        for a_ in ("zn_w6_r2_smd", "zn_w5_r2_smd", "zn_w5_pr_mono_b3g_smd"):
+            os.makedirs(os.path.join(tmp, a_))
+            shutil.copy(os.path.join(RAW, a_, a_ + "_final.xyz"), os.path.join(tmp, a_))
+        ok(fig_relaxed(raw=tmp) == r, "같은 구조면 늘 같은 그림이다 (2 일차)")
+        shutil.copy(os.path.join(RAW, "zn_w6_r2_smd", "zn_w6_r2_smd_final.xyz"), os.path.join(tmp, "zn_w5_r2_smd", "zn_w5_r2_smd_final.xyz"))
+        ok(refused(lambda: fig_relaxed(raw=tmp), "이름표"), "⛔음성: 물이 여섯인 구조를 '하나 뗀 것' 으로 그리지 않는다")
     P = place(load("paa3_rr"), (0, 0, 0))
     a, b, c, d = extent(P)
     ok(b - a > d - c, "주축을 가로로 눕힌다")

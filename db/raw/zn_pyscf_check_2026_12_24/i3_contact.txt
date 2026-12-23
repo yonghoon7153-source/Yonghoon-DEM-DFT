@@ -1,0 +1,4 @@
+H...I 1.96 A (nearest C/O 2.90) conv True E - E(xTB pose) +0.000 eV · nao 267 · 522 s
+H...I 2.40 A (nearest C/O 3.34) conv True E - E(xTB pose) -1.068 eV · nao 267 · 568 s
+H...I 2.90 A (nearest C/O 3.70) conv True E - E(xTB pose) -1.413 eV · nao 267 · 471 s
+H...I 3.30 A (nearest C/O 3.95) conv True E - E(xTB pose) -1.470 eV · nao 267 · 529 s

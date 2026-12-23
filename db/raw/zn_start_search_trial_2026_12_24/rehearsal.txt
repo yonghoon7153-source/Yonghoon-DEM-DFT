@@ -1,0 +1,38 @@
+# zn_search.py run --n 1 2 3 --tact first --k 12 (종마다 시작 24 개)
+  paa1_h            14 원자 전하 +0 · 주 꼴 고른 것 A 3 · B 4 · free 24
+  zn_paa1_h         30 원자 전하 +2 · 주 꼴 고른 것 A 10 · B 12 · cn6_l1 24
+  i3_paa1_h         17 원자 전하 -1 · 주 꼴 고른 것 A 12 · B 12 · free 24
+  paa1_m            13 원자 전하 -1 · 주 꼴 고른 것 A 1 · B 1 · free 24
+  zn_paa1_m         29 원자 전하 +1 · 주 꼴 고른 것 A 11 · B 11 · cn6_l1 24
+  i3_paa1_m         16 원자 전하 -2 · 주 꼴 고른 것 A 12 · B 12 · free 24
+  paa2r_h           23 원자 전하 +0 · 주 꼴 고른 것 A 12 · B 11 · free 24
+  zn_paa2r_h        39 원자 전하 +2 · 주 꼴 고른 것 A 12 · B 12 · cn6_l1 24
+  i3_paa2r_h        26 원자 전하 -1 · 주 꼴 고른 것 A 12 · B 12 · free 24
+  paa2r_m           22 원자 전하 -1 · 주 꼴 고른 것 A 7 · B 9 · free 18 · ✗ 반쯤 붙음 (C···O) 6
+  zn_paa2r_m        38 원자 전하 +1 · 주 꼴 고른 것 A 9 · B 11 · cn6_l1 20 · ✗ 이완 실패 4
+  i3_paa2r_m        25 원자 전하 -2 · 주 꼴 고른 것 A 12 · B 12 · free 22 · ✗ 반쯤 붙음 (C···O) 2
+  paa3rr_h          32 원자 전하 +0 · 주 꼴 고른 것 A 12 · B 12 · free 24
+  zn_paa3rr_h       48 원자 전하 +2 · 주 꼴 고른 것 A 12 · B 12 · cn6_l1 24
+  i3_paa3rr_h       35 원자 전하 -1 · 주 꼴 고른 것 A 12 · B 12 · free 24
+  paa3rr_m          31 원자 전하 -1 · 주 꼴 고른 것 A 11 · B 11 · free 22 · ✗ 반쯤 붙음 (C···O) 2
+  zn_paa3rr_m       47 원자 전하 +1 · 주 꼴 고른 것 A 12 · B 12 · cn6_l1 24
+  i3_paa3rr_m       34 원자 전하 -2 · 주 꼴 고른 것 A 12 · B 12 · free 23 · ✗ 이완 실패 1
+i3_paa1_h      files 24 smiles CC(C)C(=O)O · R/S along chain ['']
+i3_paa1_m      files 24 smiles CC(C)C(=O)[O-] · R/S along chain ['']
+i3_paa2r_h     files 24 smiles CC(CC(C)C(=O)O)C(=O)O · R/S along chain ['RR', 'SS']
+i3_paa2r_m     files 24 smiles CC(CC(C)C(=O)O)C(=O)[O-] · R/S along chain ['RR', 'SS']
+i3_paa3rr_h    files 24 smiles CC(CC(CC(C)C(=O)O)C(=O)O)C(=O)O · R/S along chain ['RrS', 'SrR']
+i3_paa3rr_m    files 24 smiles CC(CC(CC(C)C(=O)O)C(=O)[O-])C(=O)O · R/S along chain ['RrS', 'SrR']
+paa1_h         files  4 smiles CC(C)C(=O)O · R/S along chain ['']
+paa1_m         files  1 smiles CC(C)C(=O)[O-] · R/S along chain ['']
+paa2r_h        files 23 smiles CC(CC(C)C(=O)O)C(=O)O · R/S along chain ['RR', 'SS']
+paa2r_m        files 16 smiles CC(CC(C)C(=O)O)C(=O)[O-] · R/S along chain ['RR', 'SS']
+paa3rr_h       files 24 smiles CC(CC(CC(C)C(=O)O)C(=O)O)C(=O)O · R/S along chain ['RrS', 'SrR']
+paa3rr_m       files 22 smiles CC(CC(CC(C)C(=O)O)C(=O)[O-])C(=O)O · R/S along chain ['RrS', 'SrR']
+zn_paa1_h      files 20 smiles CC(C)C(=O)O · R/S along chain ['']
+zn_paa1_m      files 21 smiles CC(C)C(=O)[O-] · R/S along chain ['']
+zn_paa2r_h     files 24 smiles CC(CC(C)C(=O)O)C(=O)O · R/S along chain ['RR', 'SS']
+zn_paa2r_m     files 20 smiles CC(CC(C)C(=O)O)C(=O)[O-] · R/S along chain ['RR', 'SS']
+zn_paa3rr_h    files 24 smiles CC(CC(CC(C)C(=O)O)C(=O)O)C(=O)O · R/S along chain ['RrS', 'SrR']
+zn_paa3rr_m    files 24 smiles CC(CC(CC(C)C(=O)O)C(=O)[O-])C(=O)O · R/S along chain ['RrS', 'SrR']
+checked 367 bad 0

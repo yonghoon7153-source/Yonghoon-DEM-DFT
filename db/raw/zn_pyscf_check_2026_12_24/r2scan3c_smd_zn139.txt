@@ -1,0 +1,2 @@
+zn_w6_r2_smd     rZn 1.39 conv True E -2237.800506 PySCF-ORCA -15.247 mEh · CDS 11.473 mEh · 616 s
+zn_w5_r2_smd     rZn 1.39 conv True E -2161.361197 PySCF-ORCA -25.810 mEh · CDS 9.732 mEh · 395 s

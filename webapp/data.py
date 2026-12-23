@@ -7902,6 +7902,9 @@ COLLAB_REPORTS = (
     {"slug": "zn-day01", "nav_parent": "/zn", "rel": "docs/collab/zn_day01_2026_12_23.html",
      "title": "Zn 분리막 바인더 계산 1일차 — 무엇을 어떤 순서로 계산하나", "date": "2026-12-23",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "날마다 한 장 — 1일차: 계산할 분자 · 순서 · 결과 전에 정한 확인 기준 (계산 전 · 숫자는 문헌 값과 기준만)", "earlier": ()},
+    {"slug": "zn-day02", "nav_parent": "/zn", "rel": "docs/collab/zn_day02_2026_12_24.html",
+     "title": "Zn 분리막 바인더 계산 2일차 — 계산 방법이 맞는지 확인한 결과", "date": "2026-12-24",
+     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "2일차: 물만 두른 Zn²⁺ 는 기준 넷을 넘음 · 프로판산 이온의 교환 에너지는 정해 둔 범위 밖 (까닭 = 프로그램마다 다른 연속 용매 셈법) · 바인더 값은 아직 없음", "earlier": ()},
 )
 COLLAB_BY_SLUG = {r["slug"]: r for r in COLLAB_REPORTS}
 

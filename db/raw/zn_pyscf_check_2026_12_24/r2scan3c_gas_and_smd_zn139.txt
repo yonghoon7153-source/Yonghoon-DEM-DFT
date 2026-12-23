@@ -1,0 +1,5 @@
+h2o_r2_gas       nao   34 conv True PySCF-ORCA +0.475 mEh · D4 -0.086/-0.086 · gCP 1.818/1.818 mEh · CDS ORCA None · 5 s
+h2o_r2_smd       nao   34 conv True PySCF-ORCA +0.615 mEh · D4 -0.086/-0.086 · gCP 1.831/1.831 mEh · CDS ORCA ('', '0.00230403056659') · 14 s
+zn_w5_r2_gas     nao  203 conv True PySCF-ORCA +4.770 mEh · D4 -3.164/-3.164 · gCP 19.493/17.322 mEh · CDS ORCA None · 118 s
+zn_w6_r2_gas     nao  237 conv True PySCF-ORCA +5.492 mEh · D4 -4.306/-4.306 · gCP 22.664/20.203 mEh · CDS ORCA None · 124 s
+zn_w5_r2_smd     nao  203 conv True PySCF-ORCA -25.810 mEh · D4 -3.250/-3.250 · gCP 20.596/18.281 mEh · CDS ORCA ('', '0.00973237256115') · 291 s
