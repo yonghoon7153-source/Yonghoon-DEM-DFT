@@ -1,0 +1,43 @@
+=== [SECTION 1] Target SHA-256, Line Counts, Module Constants, and Frozen Assets ===
+  docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md: lines=1069 bytes=330157 sha256=4c1f8388fd28696d433c283d42bf939d4e357fa493e85fc5ffa3029db80e0dde
+  scripts/req04_weak_boundary.py: lines=1563 bytes=98293 sha256=54644c9cb15f0654b7274998eea93dbccc9140e0dd8c808f22a0ad93971a5ada
+  scripts/test_req04_weak_boundary.py: lines=3214 bytes=286185 sha256=0b863a1b0bba5918a3fb78be8df43e67adf4036a906f432c689dc1c98f564a73
+  docs/reviews/w_ad_req04_pellet_v7_changes_20261222.md: lines=346 bytes=56530 sha256=b11e076a88f234a83566ed25573e673be7ec08061494bdc3c9f0d52c14f416d7
+  docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md: lines=184 bytes=30273 sha256=04a51fcfa431c9854f341ada2aaeb43fc6a2957d34da9952c53dec8a1d18ad80
+  docs/reviews/w_ad_req04_pellet_prereg_draft_v6_20261221.md: lines=836 bytes=216768 sha256=6fd30783887a4834c8f6a6dc4570726366297021ce6a86da3ca1abcd78f06a28
+  scripts/req03_trackb_pellet_runner.py: lines=2216 bytes=109931 sha256=e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4
+  scripts/req03_trackb_bpm_mapping.py: lines=348 bytes=14355 sha256=7769c6e93a41352df4f0b0b19663469293a18e7ef01500032e9597232602eff8
+  module_counts: REASONS=21 LABELS=12 COPY=39 TABLE=72 OUT_TABLE=70 VERDICT=16 INSIDE_VERDICT=19
+  examples_lines=46 sha256=cbc844f140cd9dbbee4f4cf83c8db6930bf38af50030f5d8dc56dd1c36bc0302
+
+=== [SECTION 2] Part A2 Direct Closure Verification (R4V7A-P201..P301) ===
+  R4V7A-P201_dup_id: no_crash=True sibling_s313_files=24 k28=('hold_2p5', 'HOLD', ['input_defect', 'survivor_mismatch', 'wcheck_tech_hold'])
+  R4V7A-P201_neg_id: no_crash=True sibling_s313_files=24 k28=('hold_2p5', 'HOLD', ['area_source_invalid', 'coefficient_mismatch', 'input_defect', 'survivor_mismatch', 'wcheck_tech_hold'])
+  R4V7A-P201_big_id_1e18: no_crash=True sibling_s313_files=24 k28=('hold_2p5', 'HOLD', ['area_source_invalid', 'coefficient_mismatch', 'input_defect', 'survivor_mismatch', 'wcheck_tech_hold'])
+  R4V7A-P202_comp_None: ('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_executable': 1, 'comparison_mpi': 1, 'comparison_dt': 1}})
+  R4V7A-P202_comp_garbage: ('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_executable': 1, 'comparison_mpi': 1, 'comparison_dt': 1}})
+  R4V7A-P202_comp_mpi_bool_True: ('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_mpi': 1}})
+  R4V7A-P202_comp_exe_mismatch: ('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_executable': 1}})
+  R4V7A-P202_comp_mpi_mismatch: ('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_mpi': 1}})
+  R4V7A-P202_comp_dt_diff_valid: ('hold_2p5', 'GO', {})
+  R4V7A-P203_neg_broken: REFUSED:face_row_range
+  R4V7A-P203_mixed_state: REFUSED:face_list_mixed
+  R4V7A-P203_non_unit=REFUSED:normal_not_unit inner_surrounded_with_n_face=REFUSED:face_list_count
+  R4V7A-P204_labels_in_sentence: pure_bond_network=True phi_gt1=True no_face=True
+  R4V7A-P301: subnormal_float=REFUSED:out_of_range neg0_signbit=1.0 no_NA_pct=True run_total_phrase=True
+
+=== [SECTION 3] Part A3 & Part B Core Verification (PA71, SELF-267, B1-B4) ===
+  PA71-03_S3_step_nan: bed_HOLD=8 W011=['input_defect', 'wcheck_tech_hold']
+  PA71-03_S3_step_float: bed_HOLD=8 W011=['input_defect', 'wcheck_tech_hold']
+  PA71-02_same_dump_twice: bed_HOLD=8
+  SELF-267_two_names: hold_211=8 hold_307=8 go_other_beds=56
+  B1_honest_incomplete: missing_W011_GO=6/8 singlebond_comp_alone_GO=2/2 multibond_comp_alone=('hold_2p5', 'HOLD', {'wcheck_tech_hold': {'comparison_pair_unconfirmed': 1}}) fail_r_no3p0_GO=6/8
+  B4_arithmetic: percents=['0 %', '100 %', '0.0200 %', '0.000000000100 %', '99.9999999999 %', '50.0 %'] near1_cap1=1.0 huge_int_main_bed_HOLD=8/8
+
+=== [SECTION 4] New Findings Direct Reproductions (P2: R4V71A-P201..P203, P3: R4V71A-P301) ===
+  R4V71A-P201a_float_record_steps: [('hold_2p5', 'GO'), ('hold_3p0', 'GO')]
+  R4V71A-P201b_nan_hold3p0_rec0_leaks_2p5_GO: [('hold_2p5', 'GO', []), ('hold_3p0', 'N/A', ['S4_not_settled'])]
+  R4V71A-P201c_nan_hold2p5_end_silences_record_order: [('hold_2p5', 'N/A', ['S4_not_settled']), ('hold_3p0', 'N/A', ['no_hold_end_dump', 'prior_hold_unsettled'])]
+  R4V71A-P202_comp_bond_twice_main_a_req_None: [('main', 'hold_2p5', 'HOLD', ['ac_source_invalid']), ('main', 'hold_3p0', 'HOLD', ['ac_source_invalid']), ('comp_fixed025', 'hold_2p5', 'GO', []), ('comp_fixed025', 'hold_3p0', 'GO', [])]
+  R4V71A-P203_unqualified_W011_GO_NA_HOLD: {'valid_forces': (6, 2, 0), 'empty_dict': (0, 0, 8), 'None_forces': (0, 0, 8), 'no_dump_sha': (6, 2, 0)}
+  R4V71A-P301: cross_W_normal_na(W011_files=0,all_15_phi_match=True) read_face_copy_dup_ij_no_nface_accepted=17
