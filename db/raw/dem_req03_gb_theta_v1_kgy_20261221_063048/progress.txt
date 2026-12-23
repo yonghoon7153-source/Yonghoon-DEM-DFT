@@ -1,0 +1,14 @@
+mode=v1-run
+stage_order=s6:V1 단일점,seal:봉인
+stage.s6=끝
+stage.seal=끝
+total=15
+done=15
+probes=2/2
+current=V1 단일점
+current_dir=.
+wall_s=20
+at=2026-12-21 06:31:38
+stage=V1 단일점
+sealed_sha256=c59dcf82fdcb721574058a0197114904a5fdde5d104083d0cbb9983994a82b62
+verdict=봉인 끝
