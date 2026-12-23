@@ -516,6 +516,19 @@ def f04_ok(p10=0.70, p100=0.80, p400=0.85):
     return {"item": "f04", "beds": [bed_ok(10, phi_after_unload=p10), bed_ok(100, phi_after_unload=p100), bed_ok(400, phi_after_unload=p400)]}
 
 
+def f05_ok():
+    return {"item": "f05", "beds": [{"P_fab_MPa": P, "n_atoms": 2112, "n_bonds": 5000, "n_position_bits_differ": 0, "n_radius_bits_differ": 0, "pairs_equal": True, "n_a_text_differ": 0}
+                                    for P in (10, 100, 400)]}
+
+
+def f06_ok():
+    return {"item": "f06", "beds": [{"P_fab_MPa": P, "trials": [{"div": 200, "fluct": 2e-4}]} for P in (10, 100, 400)]}
+
+
+def f07_ok():
+    return {"item": "f07", "beds": [{"P_fab_MPa": P, "finished": True, "holds": {"2.5": {"missed": []}, "3.0": {"missed": []}}} for P in (10, 100, 400)]}
+
+
 def state_of(mod, item, r, name=None):
     out = mod.judge(item, r)
     if name is None:
@@ -627,6 +640,25 @@ JUDGE_CASES = [
     ("f04", f04_ok, ("beds",), [], None, ST),
     ("f04", f04_ok, ("beds", 1, "hold", "P_max_MPa"), 101.1, "no_pressure_rise[P=100]", NM),
     ("f04", f04_ok, ("beds", 1, "phi_after_unload"), NAN, None, ST),
+    # F0-5 (넘김) · F0-6 (dt) · F0-7 (통과 선 없음)
+    ("f05", lambda: f05_ok(), None, None, None, M),
+    ("f05", lambda: f05_ok(), ("beds", 0, "n_position_bits_differ"), 1, None, ST),
+    ("f05", lambda: f05_ok(), ("beds", 0, "n_radius_bits_differ"), 1, None, ST),
+    ("f05", lambda: f05_ok(), ("beds", 0, "pairs_equal"), False, None, ST),
+    ("f05", lambda: f05_ok(), ("beds", 0, "n_a_text_differ"), 1, None, ST),
+    ("f05", lambda: f05_ok(), ("beds", 0, "n_bonds"), 0, None, ST),
+    ("f05", lambda: f05_ok(), ("beds",), [], None, ST),
+    ("f06", lambda: f06_ok(), None, None, None, M),
+    ("f06", lambda: f06_ok(), ("beds", 0, "trials"), [{"div": 200, "fluct": 0.001}], None, M),
+    ("f06", lambda: f06_ok(), ("beds", 0, "trials"), [{"div": 200, "fluct": 0.00100001}, {"div": 400, "fluct": 0.0005}], None, M),
+    ("f06", lambda: f06_ok(), ("beds", 0, "trials"), [{"div": 200, "fluct": 0.002}, {"div": 400, "fluct": 0.0011}], None, NM),
+    ("f06", lambda: f06_ok(), ("beds", 0, "trials"), [{"div": 200, "fluct": 0.002}], None, ST),
+    ("f06", lambda: f06_ok(), ("beds", 0, "trials"), [{"div": 100, "fluct": 0.0001}], None, ST),
+    ("f06", lambda: f06_ok(), ("beds", 0, "trials"), [{"div": 200, "fluct": NAN}], None, ST),
+    ("f07", lambda: f07_ok(), None, None, None, M),
+    ("f07", lambda: f07_ok(), ("beds", 0, "finished"), False, None, ST),
+    ("f07", lambda: f07_ok(), ("beds", 0, "holds", "2.5", "missed"), ["(ㄷ) P_plate"], None, M),
+    ("f07", lambda: f07_ok(), ("beds", 0, "holds"), {}, None, ST),
 ]
 
 
@@ -650,7 +682,7 @@ class Judge(unittest.TestCase):
         self.assertEqual(judge_failures(J), [])
 
     def test_nothing_is_met_without_readings(self):
-        for item in ("f01", "f02", "f03", "f04"):
+        for item in ("f01", "f02", "f03", "f04", "f05", "f06", "f07"):
             for r in ({}, {"item": item}, None, [], {"item": "other"}):
                 self.assertEqual(J.judge(item, r)["state"], ST, (item, r))
 
@@ -663,8 +695,16 @@ class Judge(unittest.TestCase):
         self.assertEqual(J.judge("f02", r)["state"], M)                          # 민감도 창은 표지일 뿐이다
         self.assertIn("density_proxy_mismatch[P=10]", J.judge("f04", f04_ok(p10=0.5))["flags"])
 
+    def test_hold_not_settled_is_a_flag_not_a_failure(self):
+        """F0-7 에는 통과 선이 없다 (L587): N/A 가 하나라도 나면 표지와 1저자."""
+        r = _set(f07_ok(), ("beds", 1, "holds", "3.0", "missed"), ["(ㄹ)"])
+        out = J.judge("f07", r)
+        self.assertEqual(out["state"], M)
+        self.assertIn("S4_hold_NA[P=100 · 3.0 MPa]", out["flags"])
+        self.assertEqual(J.judge("f07", f07_ok())["flags"], [])
+
     def test_every_criterion_names_its_line(self):
-        for item, r in (("f01", f01_ok()), ("f02", f02_ok()), ("f03", bed_ok()), ("f04", f04_ok())):
+        for item, r in (("f01", f01_ok()), ("f02", f02_ok()), ("f03", bed_ok()), ("f04", f04_ok()), ("f05", f05_ok()), ("f06", f06_ok()), ("f07", f07_ok())):
             for c in J.judge(item, r)["criteria"]:
                 self.assertTrue(c["line"], c["name"])
                 self.assertIn(c["quote"], DOC[c["line"] - 1], c["name"])
@@ -701,6 +741,9 @@ class Judge(unittest.TestCase):
         ("STOP if any(s == STOP for s in states)", "MET if any(s == STOP for s in states)"),
         ("NOT_MET if any(s == NOT_MET for s in states)", "MET if any(s == NOT_MET for s in states)"),
         ("math.isfinite(v)", "True"),
+        ("ENERGY_TOL = Fraction(1, 1000)", "ENERGY_TOL = Fraction(1, 100)"), ("e <= ENERGY_TOL", "e < ENERGY_TOL"), ("DIVISORS = (200, 400)", "DIVISORS = (100, 200, 400)"),
+        ("n_bonds > 0", "True"), ("moved == 0", "True"), ("grown == 0", "True"), ("texts == 0", "True"), ('flag(bed, "pairs_equal")', "True"),
+        ('if not flag(bed, "finished")', "if False"),
     ]
 
     def test_mutants_are_caught(self):
@@ -871,6 +914,97 @@ class BedReadings(unittest.TestCase):
         self.assertGreaterEqual(out["n_log_bins"], 27)
         rows.append((1, 2, 0.8, 1.0, math.pi * 0.26))
         self.assertEqual(R.contact_summary(rows, radii)["n_a_ge_R"], 1)
+
+
+
+# ───────────────────────── 6. 결합 만들기 · S4 유지 ─────────────────────────
+
+class Bonding(unittest.TestCase):
+    ATOMS = {1: (0.2, 1.0, 1.0, 0.50), 2: (1.0, 1.0, 1.0, 0.52), 3: (4.9, 1.0, 1.0, 0.55), 4: (2.0, 1.0, 1.0, 0.5)}
+    ROWS = [(1, 2, 0.8, 50.0, math.pi * 0.04), (1, 3, 0.3, 10.0, math.pi * 0.09), (2, 4, 1.0, 0.0, math.pi * 0.01)]
+
+    def build(self, rows, rule="hold"):
+        return R.build_bonds(R.registered_numbers(), self.ATOMS, rows, 5.0, 5.0, 0.28, rule)
+
+    def test_only_pairs_that_carry_force(self):
+        b = self.build(self.ROWS)
+        self.assertEqual([(x["i"], x["j"]) for x in b["bonds"]], [(1, 2), (1, 3)])
+        self.assertEqual(b["n_touching_without_force"], 1)
+        self.assertAlmostEqual(b["bonds"][1]["r0_um"], 0.3, places=12)            # 주기 경계 너머
+        self.assertEqual([x["id"] for x in b["bonds"]], [1, 2])
+
+    def test_radii_are_the_sealed_module_texts(self):
+        import req04_weak_boundary as wb
+        b = self.build(self.ROWS)
+        req = [x["a_req_um"] for x in b["bonds"]]
+        want = wb.log_radius_bins(req, [repr(0.50), repr(0.50)])
+        self.assertEqual([x["a_used_um"] for x in b["bonds"]], list(want.a_used))
+        self.assertAlmostEqual(float(req[0]), 0.2, places=12)
+        self.assertEqual(len(b["types"]), want.n_types)
+        for x in b["bonds"]:
+            t = b["types"][x["type"] - 1]
+            self.assertEqual(t.a_um, x["a_used_um"])
+            self.assertEqual("%.12e" % t.crit[0], wb.critical_force_nN(x["a_used_um"], "0.28"))
+
+    def test_shortest_period_is_the_widest_bond(self):
+        b = self.build(self.ROWS)
+        self.assertEqual(b["T_b_min_us"], min(t.T_b_us for t in b["types"]))
+        widest = max(b["types"], key=lambda t: float(t.a_um))
+        self.assertEqual(widest.T_b_us, b["T_b_min_us"])
+        # 손 답: T = 2π √(m/2 ÷ k_r) · k_r = 2 E* a
+        num = R.registered_numbers()
+        k = 2.0 * 22.06e6 / (2 * (1 - 0.356 ** 2)) * float(widest.a_um)
+        m = num["rho"] * 4 / 3 * math.pi * 0.125
+        self.assertAlmostEqual(widest.T_b_us, 2 * math.pi * math.sqrt(0.5 * m / k), delta=1e-9)
+
+    def test_force_without_area(self):
+        """MDR 은 거의 풀린 접촉에서 힘은 있는데 면적이 0 인 쌍을 낸다 — 등록대로면 그 런의 S3 는 기술 HOLD 다."""
+        rows = self.ROWS + [(1, 4, 0.9, 3.0, 0.0)]
+        with self.assertRaises(R.TechnicalStop) as e:
+            self.build(rows)
+        self.assertIn("ac_source_invalid", str(e.exception))
+        b = self.build(rows, rule="leave_unbonded")                             # 결과 전 개정이 있을 때만 고를 수 있는 길
+        self.assertEqual((len(b["bonds"]), b["n_force_without_area"]), (2, 1))
+
+    def test_too_wide_contact_is_not_moved(self):
+        rows = [(1, 2, 0.8, 50.0, math.pi * 0.2501)]
+        for rule in ("hold", "leave_unbonded"):
+            with self.assertRaises(R.TechnicalStop):
+                self.build(rows, rule)
+
+    def test_mass_is_kept(self):
+        num = R.registered_numbers()
+        text = R.bonded_data(num, self.ATOMS, self.build(self.ROWS), 5.0, 5.0)
+        rows = [ln.split() for ln in text.split("Atoms # bpm/sphere\n\n")[1].split("\n\n")[0].split("\n")]
+        for r in rows:
+            d, rho = float(r[3]), float(r[4])
+            self.assertAlmostEqual(rho * math.pi / 6 * d ** 3, 1.64 * math.pi / 6, delta=1e-13)
+            self.assertEqual(0.5 * d, self.ATOMS[int(r[0])][3])
+
+
+class HoldAtDrivingPressure(unittest.TestCase):
+    def test_two_holds_in_a_row(self):
+        bed = FakeBed(C=1.0e5, M=5000.0)
+        out = R.drive_s4(bed, (2.5, 3.0), 0.1, 10000, 0.01, 100, 20, 2000.0, 0.001, "from_start", 10 ** 7)
+        self.assertEqual([h["P_op_MPa"] for h in out["holds"]], [2.5, 3.0])
+        for h in out["holds"]:
+            self.assertEqual(h["n_records"], 101)
+            self.assertEqual(h["end_step"] - h["start_step"], 10000)
+        self.assertGreater(out["holds"][1]["start_step"], out["holds"][0]["end_step"])
+        self.assertEqual(out["holds"][1]["interval_start_step"], out["holds"][0]["end_step"])
+
+    def test_settling_is_judged_by_the_sealed_module(self):
+        """느리게 다가가는 유지는 (ㄷ) 에 걸리고 · 2.5 가 미정착이면 3.0 도 N/A 다."""
+        rec = lambda f: [(100 * k, repr(f(k)), repr(0.9 * f(k))) for k in range(0, 101)]  # noqa: E731
+        slow, flat = (lambda k: 2.5 * (1 - 0.01 * math.exp(-k / 30.0))), (lambda k: 2.5)
+        self.assertEqual(R.settle_words(rec(flat), 2.5, 0), [])
+        self.assertEqual(R.settle_words(rec(slow), 2.5, 0), ["(ㄷ) P_plate", "(ㄷ) p_vir"])
+        self.assertEqual(R.settle_words(rec(flat)[:-1], 2.5, 0), ["(ㄱ)"])
+
+    def test_virial_sign(self):
+        """핀 판의 결합 비리얼은 인장에서 양이다 — 압축 양으로 적을 때 뒤집는다 (표준 판이면 그대로)."""
+        self.assertEqual(R.compressive(120.0, tension_positive=True), -120.0)
+        self.assertEqual(R.compressive(120.0, tension_positive=False), 120.0)
 
 
 if __name__ == "__main__":
