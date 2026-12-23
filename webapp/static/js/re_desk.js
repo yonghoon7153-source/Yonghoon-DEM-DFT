@@ -120,6 +120,8 @@
       valid: true,
       maxBudgetEok: bestHouseWon / 1e8,
       actualLoanEok: bestLoanWon / 1e8,
+      maxLoanDsrWon: Math.max(0, Math.round(maxLoanDsrWon)),
+      maxLoanDsrEok: Math.max(0, maxLoanDsrWon) / 1e8,
       closingEok: closingWon / 1e8,
       closingPct,
       stressRate,
@@ -136,8 +138,57 @@
     };
   }
 
+  /**
+   * P1-01: 시뮬레이터와 100% 동일한 원(KRW) 단위·스트레스 DSR·LTV·시가별 6·4·2억 한도로 개별 단지 예상 주담대·월 원리금·부족현금 계산.
+   */
+  function estimateReComplexMortgage(saleEok, regStatus, bundle) {
+    if (!bundle || !bundle.valid || !bundle.primary) return null;
+    const p = Number(saleEok);
+    if (!Number.isFinite(p) || p <= 0) return null;
+    const cashEok = Number.isFinite(Number(bundle.cashEok)) ? Number(bundle.cashEok) : 0;
+    const closingPct = Number.isFinite(Number(bundle.primary.closingPct)) ? Number(bundle.primary.closingPct) : 3.0;
+    const rate = Number.isFinite(Number(bundle.primary.baseRate)) ? Number(bundle.primary.baseRate) : 4.4;
+    const years = Number.isFinite(Number(bundle.primary.years)) ? Number(bundle.primary.years) : 30;
+    const houseWon = Math.round(p * 1e8);
+    const cashWon = Math.round(cashEok * 1e8);
+    const totalNeedWon = Math.round(houseWon * (1 + closingPct / 100));
+    const loanNeededWon = Math.max(0, totalNeedWon - cashWon);
+    const plan = (regStatus === "regulated" || regStatus === "partial") && bundle.regPlan
+      ? bundle.regPlan
+      : (bundle.nonRegPlan || bundle.primary);
+    const ltvFrac = Number(plan.ltvPct || 70) / 100;
+    const tierCapWon = p <= 15 ? 6e8 : p <= 25 ? 4e8 : 2e8;
+    const dsrCapWon = Number.isFinite(Number(plan.maxLoanDsrWon))
+      ? Math.max(0, Math.round(Number(plan.maxLoanDsrWon)))
+      : Math.max(0, Math.round(Number(bundle.primary.maxLoanDsrWon || 0)));
+    const maxLoanWon = Math.max(0, Math.min(Math.round(houseWon * ltvFrac), tierCapWon, dsrCapWon));
+    const estLoanWon = Math.min(loanNeededWon, maxLoanWon);
+    const gapCashWon = Math.max(0, loanNeededWon - estLoanWon);
+    const monthlyMan = estLoanWon > 0 ? Math.round(monthlyPayment(estLoanWon, rate, years) / 10000) : 0;
+    return {
+      cashEok,
+      cashWon,
+      closingPct,
+      rate,
+      years,
+      houseWon,
+      totalNeedWon,
+      loanNeededWon,
+      maxLoanWon,
+      dsrCapWon,
+      estLoanWon,
+      estLoanEok: estLoanWon / 1e8,
+      gapCashWon,
+      gapCashEok: gapCashWon / 1e8,
+      monthlyMan,
+      cashOnly: loanNeededWon <= 0,
+      ltvPct: Math.round(ltvFrac * 100),
+    };
+  }
+
   window.computeReMortgagePlan = computeReMortgagePlan;
   window.computeReMonthlyPayment = monthlyPayment;
+  window.estimateReComplexMortgage = estimateReComplexMortgage;
 
   /**
    * R2-P0-01: 지역 규제 상태(regulated / partial / non_regulated)별 예산 번들 계산
@@ -575,13 +626,17 @@
     let activeTab = "all";
     let viewMode = "table";
     const watchlist = new Set();
-    try {
-      const rawW = localStorage.getItem(WATCH_KEY);
-      if (rawW) {
-        const arrW = JSON.parse(rawW);
-        if (Array.isArray(arrW)) arrW.forEach((k) => { if (typeof k === "string" && k) watchlist.add(k); });
-      }
-    } catch (_) {}
+    function reloadWatchlistFromStorage() {
+      watchlist.clear();
+      try {
+        const rawW = localStorage.getItem(WATCH_KEY);
+        if (rawW) {
+          const arrW = JSON.parse(rawW);
+          if (Array.isArray(arrW)) arrW.forEach((k) => { if (typeof k === "string" && k) watchlist.add(k); });
+        }
+      } catch (_) {}
+    }
+    reloadWatchlistFromStorage();
     function persistWatchlist() {
       try { localStorage.setItem(WATCH_KEY, JSON.stringify(Array.from(watchlist))); } catch (_) {}
     }
@@ -801,17 +856,19 @@
         }
       }
 
-      const prevRetryBtn = document.getElementById("re-scr-retry");
+      const prevRetryTbl = document.getElementById("re-scr-retry");
+      const prevRetryCard = document.getElementById("re-scr-retry-card");
       const curAe = typeof document !== "undefined" ? document.activeElement : null;
+      const onPrevRetry = Boolean(curAe && ((prevRetryTbl && curAe === prevRetryTbl) || (prevRetryCard && curAe === prevRetryCard)));
       const scrStillOnRetry = Boolean(
         !curAe ||
         (typeof document !== "undefined" && (curAe === document.body || curAe === document.documentElement)) ||
-        (prevRetryBtn && curAe === prevRetryBtn) ||
+        onPrevRetry ||
         curAe.isConnected === false
       );
       const hadScrRetryFocus = Boolean(
         (restoreFocusAfterRetry && scrStillOnRetry) ||
-        (prevRetryBtn && curAe === prevRetryBtn)
+        onPrevRetry
       );
       // P1-04 (WCAG 3.2.2): 재시도 대기 중 다른 입력란(예: 검색창 '서' 입력) 이동 시 즉시 플래그 해제 — 입력 중 포커스 탈취 0건!
       if (!scrStillOnRetry) restoreFocusAfterRetry = false;
@@ -819,9 +876,11 @@
       if (loadError) {
         if (countEl) countEl.textContent = "불러오기 실패";
         tbody.innerHTML = '<tr><td colspan="10" class="re-scr-span-cell" style="text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry" style="margin-left:8px;">다시 시도</button></td></tr>';
-        if (cardsEl) cardsEl.innerHTML = '<div class="re-panel muted" style="text-align:center;padding:24px;">지역 목록을 불러오지 못했습니다.</div>';
-        const rb = document.getElementById("re-scr-retry");
-        if (rb) {
+        if (cardsEl) cardsEl.innerHTML = '<div class="re-panel" style="grid-column:1/-1;text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry-card" style="margin-left:8px;">다시 시도</button></div>';
+        const rbTbl = document.getElementById("re-scr-retry");
+        const rbCard = document.getElementById("re-scr-retry-card");
+        [rbTbl, rbCard].forEach((rb) => {
+          if (!rb) return;
           rb.addEventListener("click", () => {
             const aeClick = typeof document !== "undefined" ? document.activeElement : null;
             if (aeClick === rb || !aeClick || aeClick === document.body) {
@@ -829,10 +888,11 @@
             }
             retryRows();
           });
-          if (hadScrRetryFocus) {
-            restoreFocusAfterRetry = false;
-            focusSafely(rb);
-          }
+        });
+        const activeRb = (viewMode === "card" && rbCard) ? rbCard : (rbTbl || rbCard);
+        if (activeRb && hadScrRetryFocus) {
+          restoreFocusAfterRetry = false;
+          focusSafely(activeRb);
         }
         return;
       }
@@ -921,10 +981,10 @@
             <tr data-open-re-region="${esc(r.kb_code)}" style="cursor:pointer;">
               <td class="td-rank re-scr-rank" data-label="순위">
                 <span class="re-scr-rank-num">${i + 1}</span>
-                <button type="button" class="star-btn${starred ? " saved" : ""}" data-re-star="${esc(r.kb_code)}" aria-pressed="${starred ? "true" : "false"}" aria-label="${esc(r.name)} 관심 지역 ${starred ? "해제" : "추가"}">${starred ? "★" : "☆"}</button>
               </td>
               <td class="td-stock re-scr-name" data-label="지역">
                 <div class="st-main">
+                  <button type="button" class="star-btn${starred ? " saved" : ""}" data-re-star="${esc(r.kb_code)}" aria-pressed="${starred ? "true" : "false"}" aria-label="${esc(r.name)} 관심 지역 ${starred ? "해제" : "추가"}">${starred ? "★" : "☆"}</button>
                   <button type="button" class="re-scr-open-btn" data-open-re-region="${esc(r.kb_code)}" aria-label="${esc(r.name)} ${esc(regMark)} — 동·단지 상세 열기">
                     <span class="st-name">${esc(r.name)}</span>
                     <span class="re-badge ${regCls}" style="padding:1px 6px;font-size:10.5px;">${esc(regMark)}</span>
@@ -1010,7 +1070,8 @@
 
       if (hadScrRetryFocus) {
         restoreFocusAfterRetry = false;
-        const firstOpenBtn = typeof tbody.querySelector === "function" ? tbody.querySelector(".re-scr-open-btn") : null;
+        const activeHost = (viewMode === "card" && cardsEl) ? cardsEl : tbody;
+        const firstOpenBtn = activeHost && typeof activeHost.querySelector === "function" ? activeHost.querySelector(".re-scr-open-btn") : null;
         focusSafely(firstOpenBtn || qEl || sortEl || moreBtn || sidoEl);
       }
     }
@@ -1093,9 +1154,17 @@
       ev.stopPropagation();
       const kb = star.getAttribute("data-re-star");
       if (kb) {
-        if (watchlist.has(kb)) watchlist.delete(kb);
-        else watchlist.add(kb);
+        // P2-04: 다중 탭 경합 손실 방지 — 저장 전 최신 localStorage를 다시 읽어 해당 키만 원자적으로 토글!
+        reloadWatchlistFromStorage();
+        const nextSaved = !watchlist.has(kb);
+        if (nextSaved) watchlist.add(kb);
+        else watchlist.delete(kb);
         persistWatchlist();
+        try {
+          if (typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
+            window.dispatchEvent(new CustomEvent("re:watchlistchange", { detail: { kb, saved: nextSaved } }));
+          }
+        } catch (_) {}
         render();
       }
       return true;
@@ -1103,15 +1172,14 @@
     if (tbody) tbody.addEventListener("click", handleStarClick, true);
     if (cardsEl) cardsEl.addEventListener("click", handleStarClick, true);
     window.addEventListener("re:watchlistchange", () => {
-      watchlist.clear();
-      try {
-        const rawW = localStorage.getItem(WATCH_KEY);
-        if (rawW) {
-          const arrW = JSON.parse(rawW);
-          if (Array.isArray(arrW)) arrW.forEach((k) => { if (typeof k === "string" && k) watchlist.add(k); });
-        }
-      } catch (_) {}
+      reloadWatchlistFromStorage();
       render();
+    });
+    window.addEventListener("storage", (ev) => {
+      if (!ev || ev.key === WATCH_KEY || ev.key === null) {
+        reloadWatchlistFromStorage();
+        render();
+      }
     });
 
     if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);

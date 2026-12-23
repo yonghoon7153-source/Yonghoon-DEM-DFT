@@ -91,6 +91,24 @@
     }
   }
 
+  function syncOpenDrawerStarUi() {
+    if (typeof document === "undefined") return;
+    const sb = document.getElementById("re-drawer-star");
+    const curKb = state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode;
+    if (!sb || !curKb) return;
+    const savedNow = readReWatchlist().has(curKb);
+    sb.classList.toggle("saved", savedNow);
+    sb.setAttribute("aria-pressed", savedNow ? "true" : "false");
+    const rName = typeof sb.getAttribute === "function" ? sb.getAttribute("data-region-name") : "";
+    if (rName) sb.setAttribute("aria-label", `${rName} 관심 지역 ${savedNow ? "해제" : "저장"}`);
+    sb.textContent = savedNow ? "★ 관심" : "☆ 관심";
+  }
+
+  function handleReStorageSync(ev) {
+    if (!ev || ev.key === RE_WATCHLIST_KEY || ev.key === null) syncOpenDrawerStarUi();
+    if (!ev || ev.key === RE_RECENT_KEY || ev.key === null) renderRecentRegionsBar();
+  }
+
   function recordRecentRegion(kb, name, sido) {
     if (!kb || !name) return;
     try {
@@ -121,38 +139,73 @@
     return pool[(idx + delta + pool.length) % pool.length] || null;
   }
 
+  function formatShortfallWon(won) {
+    const w = Math.max(0, Math.round(Number(won || 0)));
+    if (w <= 0) return "";
+    if (w >= 1e8) return `약 ${(w / 1e8).toFixed(2).replace(/\.00$/, "")}억`;
+    const man = Math.max(1, Math.round(w / 10000));
+    return `약 ${man.toLocaleString()}만 원`;
+  }
+
   function estimateComplexLoanHtml(saleEok, regStatus) {
     const b = typeof window !== "undefined" ? window.__RE_BUDGET_BUNDLE : null;
     if (!b || !b.valid || !b.primary) return "";
     const p = Number(saleEok);
     if (!Number.isFinite(p) || p <= 0) return "";
-    const cashEok = Number.isFinite(Number(b.cashEok)) ? Number(b.cashEok) : 0;
-    const closingPct = Number.isFinite(Number(b.primary.closingPct)) ? Number(b.primary.closingPct) : 3.0;
-    const rate = Number.isFinite(Number(b.primary.baseRate)) ? Number(b.primary.baseRate) : 4.4;
-    const years = Number.isFinite(Number(b.primary.years)) ? Number(b.primary.years) : 30;
-    const totalNeedEok = p * (1 + closingPct / 100);
-    const loanNeededEok = Math.max(0, totalNeedEok - cashEok);
-    if (loanNeededEok <= 0.05) {
-      return `<div class="re-complex-loan-est">💵 보유 현금(${cashEok.toFixed(1)}억) 기준 <strong>무대출 매수 가능</strong> (부대비 ${closingPct.toFixed(1)}% 포함)</div>`;
+    let est = null;
+    if (typeof window !== "undefined" && typeof window.estimateReComplexMortgage === "function") {
+      est = window.estimateReComplexMortgage(p, regStatus, b);
+    } else {
+      const cashEok = Number.isFinite(Number(b.cashEok)) ? Number(b.cashEok) : 0;
+      const closingPct = Number.isFinite(Number(b.primary.closingPct)) ? Number(b.primary.closingPct) : 3.0;
+      const rate = Number.isFinite(Number(b.primary.baseRate)) ? Number(b.primary.baseRate) : 4.4;
+      const years = Number.isFinite(Number(b.primary.years)) ? Number(b.primary.years) : 30;
+      const houseWon = Math.round(p * 1e8);
+      const cashWon = Math.round(cashEok * 1e8);
+      const totalNeedWon = Math.round(houseWon * (1 + closingPct / 100));
+      const loanNeededWon = Math.max(0, totalNeedWon - cashWon);
+      const plan = (regStatus === "regulated" || regStatus === "partial") && b.regPlan ? b.regPlan : (b.nonRegPlan || b.primary);
+      const ltvFrac = Number(plan.ltvPct || 70) / 100;
+      const tierCapWon = p <= 15 ? 6e8 : p <= 25 ? 4e8 : 2e8;
+      const dsrCapWon = Number.isFinite(Number(plan.maxLoanDsrWon))
+        ? Math.max(0, Math.round(Number(plan.maxLoanDsrWon)))
+        : Math.max(0, Math.round(Number(b.primary.maxLoanDsrWon || 0)));
+      const maxLoanWon = Math.max(0, Math.min(Math.round(houseWon * ltvFrac), tierCapWon, dsrCapWon));
+      const estLoanWon = Math.min(loanNeededWon, maxLoanWon);
+      const gapCashWon = Math.max(0, loanNeededWon - estLoanWon);
+      const calcMonthly = (typeof window !== "undefined" && typeof window.computeReMonthlyPayment === "function")
+        ? window.computeReMonthlyPayment
+        : (prinWon, rPct, yrs) => {
+            const n = Math.max(12, Math.round(yrs * 12));
+            const r = (rPct / 100) / 12;
+            if (r <= 0) return prinWon / n;
+            const f = Math.pow(1 + r, n);
+            return (prinWon * r * f) / (f - 1);
+          };
+      est = {
+        cashEok,
+        closingPct,
+        rate,
+        years,
+        estLoanWon,
+        estLoanEok: estLoanWon / 1e8,
+        gapCashWon,
+        monthlyMan: estLoanWon > 0 ? Math.round(calcMonthly(estLoanWon, rate, years) / 10000) : 0,
+        cashOnly: loanNeededWon <= 0,
+      };
     }
-    const plan = (regStatus === "regulated" || regStatus === "partial") && b.regPlan ? b.regPlan : b.nonRegPlan || b.primary;
-    const ltvFrac = (Number(plan.ltvPct || 70)) / 100;
-    const tierCapEok = p <= 15 ? 6 : p <= 25 ? 4 : 2;
-    const maxLoanEok = Math.min(p * ltvFrac, tierCapEok);
-    const estLoanEok = Math.min(loanNeededEok, maxLoanEok);
-    const gapCashEok = Math.max(0, loanNeededEok - estLoanEok);
-    const calcMonthly = (typeof window !== "undefined" && typeof window.computeReMonthlyPayment === "function")
-      ? window.computeReMonthlyPayment
-      : (prinWon, rPct, yrs) => {
-          const n = Math.max(12, Math.round(yrs * 12));
-          const r = (rPct / 100) / 12;
-          if (r <= 0) return prinWon / n;
-          const f = Math.pow(1 + r, n);
-          return (prinWon * r * f) / (f - 1);
-        };
-    const mMan = Math.round(calcMonthly(estLoanEok * 1e8, rate, years) / 10000);
-    const extraTxt = gapCashEok >= 0.1 ? ` · <span class="muted">추가 현금 약 ${gapCashEok.toFixed(1)}억 필요</span>` : "";
-    return `<div class="re-complex-loan-est">💳 현금 ${cashEok.toFixed(1)}억 기준 예상 주담대 <strong>${estLoanEok.toFixed(1)}억</strong> · <strong>월 약 ${mMan.toLocaleString()}만</strong> (${rate.toFixed(1)}%·${years}년)${extraTxt}</div>`;
+    if (!est) return "";
+    if (est.cashOnly) {
+      return `<div class="re-complex-loan-est">💵 보유 현금(${est.cashEok.toFixed(1)}억) 기준 <strong>무대출 매수 가능</strong> (부대비 ${est.closingPct.toFixed(1)}% 포함)</div>`;
+    }
+    const extraTxt = est.gapCashWon > 0 ? ` · <span class="muted">추가 현금 ${formatShortfallWon(est.gapCashWon)} 필요</span>` : "";
+    if (est.estLoanWon <= 0) {
+      return `<div class="re-complex-loan-est">💳 현금 ${est.cashEok.toFixed(1)}억 기준 <strong>DSR·규제 한도상 주담대 불가</strong>${extraTxt}</div>`;
+    }
+    const loanLabel = est.estLoanWon >= 1e8
+      ? `${(est.estLoanWon / 1e8).toFixed(2).replace(/\.00$/, "")}억`
+      : `${Math.max(1, Math.round(est.estLoanWon / 10000)).toLocaleString()}만 원`;
+    return `<div class="re-complex-loan-est">💳 현금 ${est.cashEok.toFixed(1)}억 기준 예상 주담대 <strong>${loanLabel}</strong> · <strong>월 약 ${est.monthlyMan.toLocaleString()}만</strong> (${est.rate.toFixed(1)}%·${est.years}년·DSR 반영)${extraTxt}</div>`;
   }
 
   /* 동별 확장 지도 전용 수도권 67개 구·시 대표 공원·숲·호수·산·명소 랜드마크 (서울숲·석촌호수·올림픽공원·남산타워·여의도공원·두물머리 등) */
@@ -1325,11 +1378,12 @@
     let focusedLostToOffscreen = false;
     const fontBoost = getFontBoost();
     const isNarrow = typeof window !== "undefined" && window.innerWidth <= 640;
+    const baseAt28 = Math.max(0.88, 1.0 - 0.09 * Math.log2(2.8 / 2.2));
     const denseFactor = k <= 2.2
       ? 1.0
       : k <= 2.8
         ? Math.max(0.88, 1.0 - 0.09 * Math.log2(k / 2.2))
-        : Math.min(1.58, 1.0 + 0.38 * Math.log2(k / 2.8));
+        : Math.min(1.58, baseAt28 + 0.38 * Math.log2(k / 2.8));
     const subZoomGrow = k <= 2.8 ? 1.0 : Math.min(1.48, 1.0 + 0.28 * Math.log2(k / 2.8));
     const subCssPx = (isNarrow ? 10.2 : 10.4) * subZoomGrow * fontBoost;
     const placed = [];
@@ -6235,14 +6289,29 @@
         p.addEventListener("focus", () => setMmStatus(hoverMsg));
         p.addEventListener("blur", () => setMmStatus(activeBaseStatus()));
         if (matchedName) {
-          const onPick = () => {
+          const onPick = (ev) => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
             clearPeekState();
+            const nowTs = Date.now();
+            const prevClick = state && state._lastDongPolyClick;
+            const isQuickSecond = Boolean(
+              ev && ev.type === "click" &&
+              prevClick &&
+              prevClick.kb === initialKb &&
+              prevClick.name === dp.name &&
+              (nowTs - prevClick.at) <= 420
+            );
+            if (state) {
+              state._lastDongPolyClick = isQuickSecond ? null : { kb: initialKb, name: dp.name, at: nowTs };
+              if (isQuickSecond) {
+                state._autoZoomDongDbl = { wx: lx, wy: ly };
+              }
+            }
             const livePolys = state && typeof state.getActiveDrawerDongs === "function" && initialKb ? state.getActiveDrawerDongs(initialKb) : seoulDongPolys;
             selectDongInDrawer(detail, livePolys, matchedName, null, false, { type: "dongPoly", name: dp.name }, initialKb);
           };
           p.addEventListener("click", onPick);
-          p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(); } });
+          p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(ev); } });
         } else {
           // P1-07 + P1-C: 미매칭 인접 행정동 키보드 포커스·Enter/Space 토글·드로어 수준 상태 영구 유지(확대 시 보존·어디서든 첫 Escape 해제)!
           const peekKey = `dong:${dp.name}`;
@@ -7162,9 +7231,11 @@
     // P1-10 + P2-D + 카드/동 탭 클릭 시 자동 확대·포커스 편의 기능: 동일 지역 배율 유지 + 1.0× 상태에서 카드/동 클릭 시 자연스럽게 포커스!
     const wantAutoCx = Boolean(state && state._autoFocusComplex);
     const wantAutoDong = Boolean(state && state._autoFocusDong);
+    const wantDblDong = state && state._autoZoomDongDbl ? state._autoZoomDongDbl : null;
     if (state) {
       state._autoFocusComplex = false;
       state._autoFocusDong = false;
+      state._autoZoomDongDbl = null;
     }
     let mmK = 1;
     let mmTx = 0;
@@ -7177,7 +7248,12 @@
       mmTy = Number.isFinite(state.mmView.ty) ? (prevH === H ? state.mmView.ty : (state.mmView.ty * H) / prevH) : 0;
     }
     if (!(state && state._preserveExactMmView)) {
-      if (wantAutoCx) {
+      if (wantDblDong && Number.isFinite(wantDblDong.wx) && Number.isFinite(wantDblDong.wy)) {
+        const nk = mmK >= 4.5 ? 1 : Math.min(5.0, Math.max(1.6, mmK * 1.6));
+        mmK = nk;
+        mmTx = nk <= 1.01 ? 0 : (W / 2 - wantDblDong.wx * nk);
+        mmTy = nk <= 1.01 ? 0 : (H / 2 - wantDblDong.wy * nk);
+      } else if (wantAutoCx) {
         const selPin = pinItems.find((p) => p.isSelectedCx) || null;
         if (selPin) {
           if (mmK < 2.2) mmK = 2.2;
@@ -7443,6 +7519,15 @@
         return true;
       };
 
+      // 1-e) P2-02: 랜드마크 심볼(서울숲·은행식물원 등) 점유 영역도 placed에 사전 등록 → 단지명·동이름 라벨과 겹침 0건!
+      const lmPinScale = mmK <= 1.01 ? 1.0 : Math.min(1.65, Math.pow(mmK, 0.31));
+      mmLandmarkItems.forEach((lm) => {
+        const [lsx, lsy] = toScr(lm.x, lm.y);
+        if (lsx < mmVis.minX - 12 || lsx > mmVis.maxX + 12 || lsy < mmVis.minY - 12 || lsy > mmVis.maxY + 12) return;
+        const lmPadR = 4.8 * lmPinScale + 1.2 * invPx;
+        placed.push({ x: lsx - lmPadR, y: lsy - lmPadR, w: lmPadR * 2, h: lmPadR * 2 });
+      });
+
       // 2) P1-05 + R6-P2-01 + 줌 연동 글자 확대: 평소(1.0×)엔 작고 깔끔하게, 확대(2×~5×)할수록 글씨가 자연스럽게 커지도록 배치!
       gCallouts.innerHTML = "";
       const mmCxZoom = mmK <= 1.01 ? 1.0 : Math.min(1.90, Math.pow(mmK, 0.40));
@@ -7691,7 +7776,6 @@
       // 4) 동 확장 지도 내부 랜드마크(서울숲·석촌호수·올림픽공원·남산타워·두물머리 등) 아이콘·라벨 줌 연동 확대 + 비겹침 배치!
       if (mmLandmarkItems.length) {
         gMmLmLabels.innerHTML = "";
-        const lmPinScale = mmK <= 1.01 ? 1.0 : Math.min(1.65, Math.pow(mmK, 0.31));
         const mmLmZoom = mmK <= 1.01 ? 1.0 : Math.min(2.15, Math.pow(mmK, 0.48));
         const lmCssPx = 8.8 * mmLmZoom * fBoost;
         const lmScale = (lmCssPx * invPx) / 12;
@@ -7720,9 +7804,10 @@
             const curLmFs = 12 * curLmScale;
             const curLmH = curLmFs * 1.24 + 4;
             const ltw = mmTextW(lm.name, curLmFs) * 1.06 + 8;
-            const upOff = Math.max(9, Math.round(6 * lmPinScale + curLmFs * 0.35));
-            const dnOff = Math.max(13, Math.round(6 * lmPinScale + curLmFs * 0.95));
-            const sidePad = Math.max(7, Math.round(6 * lmPinScale + 3));
+            const lmSelfR = 4.8 * lmPinScale + 1.2 * invPx;
+            const upOff = Math.max(Math.ceil(lmSelfR + curLmFs * 0.28 + 2.5), Math.round(6 * lmPinScale + curLmFs * 0.35));
+            const dnOff = Math.max(Math.ceil(lmSelfR + curLmFs * 0.96 + 2.5), Math.round(6 * lmPinScale + curLmFs * 0.95));
+            const sidePad = Math.max(Math.ceil(lmSelfR + 2.5), Math.round(6 * lmPinScale + 3));
             const lmOffsets = [
               [0, -upOff],
               [0, dnOff],
@@ -8719,6 +8804,22 @@
       }
     }
     state.lastFocusTrigger = triggerEl || (preserveState ? state.lastFocusTrigger : document.activeElement);
+    if (!preserveState) {
+      const tEl = state.lastFocusTrigger;
+      let tMeta = null;
+      if (tEl && typeof tEl.getAttribute === "function") {
+        const recentKb = tEl.getAttribute("data-re-recent-kb");
+        const openKb = tEl.getAttribute("data-open-re-region") ||
+          (typeof tEl.closest === "function" && tEl.closest("[data-open-re-region]") ? tEl.closest("[data-open-re-region]").getAttribute("data-open-re-region") : null);
+        if (recentKb) {
+          tMeta = { type: "recent", kb: recentKb };
+        } else if (openKb) {
+          const inCards = Boolean(typeof tEl.closest === "function" && tEl.closest("#re-screener-cards"));
+          tMeta = { type: "screener", kb: openKb, view: inCards ? "card" : "table" };
+        }
+      }
+      state.lastFocusTriggerMeta = tMeta;
+    }
 
     state.selectedKb = kbCode;
     state.selectedDongName = presetDong || null;
@@ -8943,12 +9044,12 @@
         throw new Error("RELEASE_MISMATCH");
       }
     } catch (err) {
-      evictDetailAndShardBucket(kbCode);
       if (state.activeDrawerPendingRefresh && state.activeDrawerPendingRefresh.seq === mySeq) {
         state.activeDrawerPendingRefresh = null;
       }
-      // R21-P2-05: 실제 취소(ctrl.signal.aborted)·순번 대체만 무시하고, 라이브 소유자의 스트림 AbortError는 정상 복구 UI(다시 시도)로 연결!
+      // R21-P2-05 + P2-01: 취소(ctrl.signal.aborted)·순번 대체된 구 요청은 후속 요청의 샤드 캐시를 무효화하지 않고 즉시 종료!
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
+      evictDetailAndShardBucket(kbCode);
       _activeDrawerSnapshot = null;
       _activeDrawerSnapshotKb = null;
       state.onDrawerDongCorrupt = null;
@@ -9014,8 +9115,8 @@
         throw new Error("INVALID_DETAIL_SNAPSHOT");
       }
     } catch (_) {
-      evictDetailAndShardBucket(kbCode);
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) return;
+      evictDetailAndShardBucket(kbCode);
       _activeDrawerSnapshot = null;
       _activeDrawerSnapshotKb = null;
       state.onDrawerDongCorrupt = null;
@@ -9098,7 +9199,7 @@
       </div>
       <div class="re-drawer-actions">
         ${navHtml}
-        <button type="button" class="icon-btn re-drawer-star-btn${isStarred ? " saved" : ""}" id="re-drawer-star" aria-pressed="${isStarred ? "true" : "false"}" aria-label="${esc(detail.name)} 관심 지역 ${isStarred ? "해제" : "저장"}">${isStarred ? "★ 관심" : "☆ 관심"}</button>
+        <button type="button" class="icon-btn re-drawer-star-btn${isStarred ? " saved" : ""}" id="re-drawer-star" data-region-name="${esc(detail.name)}" aria-pressed="${isStarred ? "true" : "false"}" aria-label="${esc(detail.name)} 관심 지역 ${isStarred ? "해제" : "저장"}">${isStarred ? "★ 관심" : "☆ 관심"}</button>
         <a class="icon-btn re-drawer-ext-btn" href="${esc(detail.naver_land_url)}" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a>
         <button type="button" class="icon-btn re-drawer-close-btn" id="re-drawer-close" aria-label="상세 닫기">✕</button>
       </div>
@@ -9680,13 +9781,36 @@
     }
     if (veil) veil.hidden = true;
     let trig = state.lastFocusTrigger;
+    const trigMeta = state.lastFocusTriggerMeta || null;
     state.lastFocusTrigger = null;
-    if (trig && trig.isConnected === false && typeof trig.getAttribute === "function") {
-      const kbAttr = trig.getAttribute("data-kb");
-      if (gRegions) {
-        trig = (kbAttr && gRegions.querySelector(`path[data-kb="${kbAttr}"]`))
-          || (state.selectedKb && gRegions.querySelector(`path[data-kb="${state.selectedKb}"]`))
-          || trig;
+    state.lastFocusTriggerMeta = null;
+    const isNonFocusContainer = Boolean(
+      trig && trig.tagName && /^(TR|ARTICLE|DIV|SECTION|TD)$/i.test(String(trig.tagName)) &&
+      !(typeof trig.getAttribute === "function" && trig.getAttribute("tabindex") != null)
+    );
+    if (trig && (trig.isConnected === false || isNonFocusContainer)) {
+      if (trigMeta && trigMeta.type === "recent") {
+        const rBar = document.getElementById("re-recent-bar");
+        if (rBar && !rBar.hidden) {
+          trig = rBar.querySelector(`[data-re-recent-kb="${trigMeta.kb}"]`) || rBar.querySelector("[data-re-recent-kb]") || trig;
+        }
+      } else if (trigMeta && trigMeta.type === "screener") {
+        const cardsBox = document.getElementById("re-screener-cards");
+        const tbodyBox = document.getElementById("re-screener-tbody");
+        const useCards = Boolean(cardsBox && cardsBox.classList && cardsBox.classList.contains("active"));
+        const targetHost = useCards ? cardsBox : tbodyBox;
+        if (targetHost && typeof targetHost.querySelector === "function") {
+          trig = targetHost.querySelector(`.re-scr-open-btn[data-open-re-region="${trigMeta.kb}"]`)
+            || targetHost.querySelector(".re-scr-open-btn")
+            || trig;
+        }
+      } else if (trig.isConnected === false && typeof trig.getAttribute === "function") {
+        const kbAttr = trig.getAttribute("data-kb");
+        if (gRegions) {
+          trig = (kbAttr && gRegions.querySelector(`path[data-kb="${kbAttr}"]`))
+            || (state.selectedKb && gRegions.querySelector(`path[data-kb="${state.selectedKb}"]`))
+            || trig;
+        }
       }
     }
     const isTrigFocusable = (el) => {
@@ -9697,12 +9821,16 @@
         if (el.getAttribute("tabindex") === "-1") return false;
       }
       if (el.style && el.style.display === "none") return false;
+      if (typeof el.closest === "function" && el.closest("[hidden]")) return false;
       return true;
     };
     if (isTrigFocusable(trig)) {
       try { trig.focus(); } catch (_) {}
     } else {
-      const fallbackEl = document.getElementById("re-map-stage") || document.getElementById("re-map-search");
+      const fallbackEl = document.getElementById("re-map-stage")
+        || document.getElementById("re-map-search")
+        || document.getElementById("re-f-q")
+        || document.getElementById("re-f-sort");
       if (fallbackEl && typeof fallbackEl.focus === "function") {
         try { fallbackEl.focus(); } catch (_) {}
       }
@@ -10813,6 +10941,10 @@
     onManaged(window, "krx:themechange", onWinThemeChange);
     onManaged(window, "krx:fontchange", onWinFontChange);
     onManaged(window, "resize", onWinResize);
+    if (!state.watchlistSyncWired) {
+      onManaged(window, "re:watchlistchange", syncOpenDrawerStarUi);
+      onManaged(window, "storage", handleReStorageSync);
+    }
     const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
     if (mqDark && typeof mqDark.addEventListener === "function") {
       onManaged(mqDark, "change", onMqDarkChange);
@@ -11518,6 +11650,13 @@
       });
       state.delegatedOpenWired = true;
     }
+    // P2-04: 비지도 페이지(스크리너 등)에서도 타 탭·스크리너 관심 지역 실시간 동기화 (지도 페이지는 wireControls의 onCtrl로 mapCleanup과 생명주기 일치)
+    if (!document.getElementById("re-map-svg") && !state.watchlistSyncWired && typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("re:watchlistchange", syncOpenDrawerStarUi);
+      window.addEventListener("storage", handleReStorageSync);
+      state.watchlistSyncWired = true;
+    }
+    renderRecentRegionsBar();
 
     const pIdx = loadRegionsIndex(false);
     const initIdxGen = state.regionsReqGen;

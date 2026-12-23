@@ -264,12 +264,12 @@ def _fit_font_size_in_mask(
     dx: float = 0.0,
     dy: float = 0.0,
     lock_center: bool = False,
-) -> tuple[ImageFont.FreeTypeFont, int, tuple[float, float]]:
+) -> tuple[ImageFont.FreeTypeFont, int, tuple[float, float], bool]:
     """곡선 말풍선 내부 픽셀 마스크를 margin_px만큼 안쪽으로 침식한 안전 영역에
-    모든 글자 픽셀이 100% 수납되는 최대 폰트 크기와 최적 중심 좌표를 계산합니다."""
+    모든 글자 픽셀이 100% 수납되는 최대 폰트 크기와 최적 중심 좌표, 수납 성공 여부를 계산합니다."""
     if not mask:
         f, sz = _fit_font_size(text, font_path, max_w, max_h, preferred, min_size=min_size, spacing=spacing)
-        return f, sz, fallback_center
+        return f, sz, fallback_center, False
 
     xs = [p[0] for p in mask]
     ys = [p[1] for p in mask]
@@ -350,9 +350,9 @@ def _fit_font_size_in_mask(
                 txt_l = txt_l.rotate(angle_deg, resample=Image.BICUBIC, center=(tcx - ox, tcy - oy), expand=False)
             _, max_out = ImageChops.multiply(txt_l, eroded_inv).getextrema()
             if max_out <= 24:
-                return f, sz, (tcx, tcy)
+                return f, sz, (tcx, tcy), True
 
-    return ImageFont.truetype(str(font_path), min_size), min_size, (base_cx, base_cy)
+    return ImageFont.truetype(str(font_path), min_size), min_size, (base_cx, base_cy), False
 
 
 def _find_bottom_frame_y(rgb_img: Image.Image) -> int:
@@ -647,8 +647,11 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
             cx, cy = b["center"]
 
         angle_deg = float(b.get("angle", 0.0))
+        mask_fit_ok = True
         if mask_for_fit is not None and b.get("mask_fit", True):
-            font_obj, used_sz, (cx, cy) = _fit_font_size_in_mask(
+            margin_px = int(b.get("margin_px", 7))
+            min_sz = int(b.get("min_size", 10))
+            font_obj, used_sz, (cx, cy), mask_fit_ok = _fit_font_size_in_mask(
                 text,
                 font_p,
                 mask_for_fit,
@@ -656,14 +659,19 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
                 max_w,
                 max_h,
                 preferred_size,
-                min_size=int(b.get("min_size", 10)),
+                min_size=min_sz,
                 spacing=spacing,
                 angle_deg=angle_deg,
-                margin_px=int(b.get("margin_px", 7)),
+                margin_px=margin_px,
                 dx=float(b.get("dx", 0)),
                 dy=float(b.get("dy", 0)),
                 lock_center=explicit_center,
             )
+            if not mask_fit_ok and not b.get("allow_overflow", False):
+                raise ValueError(
+                    f"Bubble #{idx} text exceeds eroded bubble mask even at min_size={min_sz} "
+                    f"(margin_px={margin_px}): {text!r}"
+                )
         else:
             font_obj, used_sz = _fit_font_size(
                 text,
@@ -675,7 +683,7 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
                 spacing=spacing,
             )
         draw_rotated_multiline(img, text, font_obj, ink, (cx, cy), angle_deg=angle_deg, spacing=spacing)
-        applied_bubbles.append({"idx": idx, "size": used_sz, "center": [round(cx, 1), round(cy, 1)]})
+        applied_bubbles.append({"idx": idx, "size": used_sz, "center": [round(cx, 1), round(cy, 1)], "mask_fit_ok": mask_fit_ok})
 
     # Optional crisp prop labels (phones, buttons, popups — supports feathered seamless blending & gradient)
     for lb in spec.get("labels", []):

@@ -42,8 +42,9 @@ def _find_node_argv() -> list[str] | None:
             ["wsl", "-e", "bash", "-lc", "which node"],
             capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
         )
-        if probe.returncode == 0 and probe.stdout.strip():
-            return ["wsl", "-e", "node", "-"]
+        lines = [ln.strip() for ln in (probe.stdout or "").splitlines() if ln.strip()]
+        if probe.returncode == 0 and lines:
+            return ["wsl", "-e", lines[-1], "-"]
     return None
 
 
@@ -8874,7 +8875,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         const advIds = ["re-f-sido", "re-f-zone", "re-f-reg", "re-f-max-price", "re-f-min-jr", "re-f-max-gbd", "re-f-trend"];
         const advEls = advIds.map(id => { const el = mkEl("select", id); advBox.appendChild(el); return el; });
         const thead = mkEl("thead");
-        const sortBtns = ["price", "jr", "gap", "wow", "y1", "gbd"].map(col => {
+        const sortBtns = ["signal", "price", "jr", "gap", "wow", "y1", "dd2y", "gbd"].map(col => {
           const th = mkEl("th"), b = mkEl("button");
           b.setAttribute("data-sort-col", col);
           th.appendChild(b); thead.appendChild(th); return b;
@@ -9939,8 +9940,8 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
             lo, la = float(lo_s), float(la_s)
             assert (min_lo - pad_lo) <= lo <= (max_lo + pad_lo) and (min_la - pad_la) <= la <= (max_la + pad_la)
 
-    # 3) letter_comic.py 곡선 말풍선 침식 마스크 식자기가 좁은 타원 테두리 침범 0px을 보장하는지 실측
-    from PIL import Image, ImageChops, ImageDraw
+    # 3) letter_comic.py 곡선 말풍선 침식 마스크 식자기가 침식 마진(7px) 0px 침범 + 불가 텍스트 명시 거부(ValueError)를 보장하는지 실측
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
     import importlib.util
     spec_mod = importlib.util.spec_from_file_location("letter_comic_mod", ROOT / "scripts" / "letter_comic.py")
     assert spec_mod and spec_mod.loader
@@ -9954,17 +9955,483 @@ def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
     fp = lc.resolve_font("comic")
     txt = "트럼프 AI칩 규제,\nS&P 신용등급\n강등까지…"
     bx0, by0, bx1, by1 = body_box
-    f_obj, used_sz, (fcx, fcy) = lc._fit_font_size_in_mask(
+    f_obj, used_sz, (fcx, fcy), fit_ok = lc._fit_font_size_in_mask(
         txt, fp, mask_pts, ((bx0 + bx1) / 2.0, (by0 + by1) / 2.0),
         (bx1 - bx0) * 0.88, (by1 - by0) * 0.82, 26, min_size=10, spacing=4, margin_px=7,
     )
-    assert 12 <= used_sz < 26, f"Expected shrunk curved-fit font size, got {used_sz}"
+    assert fit_ok is True and 12 <= used_sz < 26, f"Expected shrunk curved-fit font size, got {used_sz}, fit_ok={fit_ok}"
     rendered = Image.new("RGBA", ov.size, (0, 0, 0, 0))
     lc.draw_rotated_multiline(rendered, txt, f_obj, (0, 0, 0, 255), (fcx, fcy), spacing=4)
     alpha = rendered.split()[3]
-    outside = Image.new("L", ov.size, 255)
-    opx = outside.load()
+    raw_mask = Image.new("L", ov.size, 0)
+    rmpx = raw_mask.load()
     for mx, my in mask_pts:
-        opx[mx, my] = 0
-    _, max_leak = ImageChops.multiply(alpha, outside).getextrema()
-    assert max_leak == 0, f"Text leaked outside curved oval interior mask (alpha={max_leak})"
+        rmpx[mx, my] = 255
+    eroded_mask = raw_mask.filter(ImageFilter.MinFilter(size=7 * 2 + 1))
+    eroded_outside = ImageChops.invert(eroded_mask)
+    _, max_eroded_leak = ImageChops.multiply(alpha, eroded_outside).getextrema()
+    assert max_eroded_leak <= 24, f"Text leaked outside 7px eroded curved oval mask (alpha={max_eroded_leak})"
+
+    # P2-08: 회전(angle=12) 말풍선 침식 7px 무침범 + 불가능하게 긴 문구는 fits_ok=False 및 letter_comic ValueError 명시 거부!
+    f_rot, sz_rot, (rcx, rcy), rot_ok = lc._fit_font_size_in_mask(
+        txt, fp, mask_pts, ((bx0 + bx1) / 2.0, (by0 + by1) / 2.0),
+        (bx1 - bx0) * 0.88, (by1 - by0) * 0.82, 26, min_size=10, spacing=4, angle_deg=12.0, margin_px=7,
+    )
+    assert rot_ok is True and sz_rot >= 10
+    rot_rgba = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+    lc.draw_rotated_multiline(rot_rgba, txt, f_rot, (0, 0, 0, 255), (rcx, rcy), angle_deg=12.0, spacing=4)
+    _, max_rot_leak = ImageChops.multiply(rot_rgba.split()[3], eroded_outside).getextrema()
+    assert max_rot_leak <= 24, f"Rotated text leaked outside 7px eroded mask (alpha={max_rot_leak})"
+
+    _, _, _, bad_fit_ok = lc._fit_font_size_in_mask(
+        "초장문 테스트 텍스트가 매우 작은 말풍선 안에 절대로 들어가지 못해야 합니다",
+        fp, mask_pts, ((bx0 + bx1) / 2.0, (by0 + by1) / 2.0),
+        (bx1 - bx0) * 0.88, (by1 - by0) * 0.82, 26, min_size=22, spacing=4, margin_px=7,
+    )
+    assert bad_fit_ok is False
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        in_p = Path(td) / "raw.png"
+        out_p = Path(td) / "out.png"
+        ov.save(in_p)
+        bad_spec = {"bubbles": [{"seed": [130, 85], "text": "초장문 테스트 텍스트가 매우 작은 말풍선 안에 절대로 들어가지 못해야 합니다", "size": 26, "min_size": 22, "margin_px": 7}]}
+        with pytest.raises(ValueError, match="exceeds eroded bubble mask"):
+            lc.letter_comic(in_p, bad_spec, out_p)
+        ok_spec = {"bubbles": [{"seed": [130, 85], "text": "초장문 테스트 텍스트가 매우 작은 말풍선 안에 절대로 들어가지 못해야 합니다", "size": 26, "min_size": 22, "margin_px": 7, "allow_overflow": True}]}
+        rep_ov = lc.letter_comic(in_p, ok_spec, out_p)
+        assert rep_ov["bubbles"][0]["mask_fit_ok"] is False
+
+    # 4) P2-06 + P2-07: 스크리너 8개 열 × 2방향(16개 정렬 옵션, signal_asc·dd2y_desc 포함) + 카드 오류 재시도 + 모바일 관심 버튼
+    re_scr_html = (ROOT / "webapp" / "templates" / "re_screener.html").read_text(encoding="utf-8")
+    re_desk_js = (ROOT / "webapp" / "static" / "js" / "re_desk.js").read_text(encoding="utf-8")
+    for opt in (
+        "wow_desc", "wow_asc", "signal_desc", "signal_asc", "y1_desc", "y1_asc",
+        "dd2y_asc", "dd2y_desc", "price_asc", "price_desc", "jr_desc", "jr_asc",
+        "gap_asc", "gap_desc", "gbd_asc", "gbd_desc",
+    ):
+        assert f'value="{opt}"' in re_scr_html, f"Missing sort option {opt} in re_screener.html"
+    assert "re-scr-retry-card" in re_desk_js and "reloadWatchlistFromStorage" in re_desk_js
+
+    # 5) P1-01 + P2-01..P2-07 + P2-09: Node 행위 실측 (212단지 DSR·성남 중원구 랜드마크 비겹침·취소 요청 샤드 보존·동 더블클릭 줌·교차탭 관심 동기화·포커스 복원·16정렬·카드 재시도)!
+    argv_node = _find_node_argv()
+    if argv_node and argv_node[0] == "wsl":
+        assert argv_node[2].startswith("/"), f"Expected resolved absolute WSL node path, got {argv_node}"
+    if argv_node:
+        active_dir = RC.active_release_dir()
+        assert active_dir is not None
+        js_r29 = r"""
+        const fs = require("fs");
+        const path = require("path");
+        const vm = require("vm");
+        const ROOT = process.cwd();
+        const ACTIVE = process.env.RE_ACTIVE_DIR;
+        const deskSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_desk.js"), "utf8");
+        const mapSrc = fs.readFileSync(path.join(ROOT, "webapp/static/js/re_map.js"), "utf8");
+        const geoMain = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/capital_re.json"), "utf8"));
+        const ggDongs = JSON.parse(fs.readFileSync(path.join(ROOT, "webapp/static/geo/gyeonggi_dongs.json"), "utf8")).by_gu;
+        const regionsIdx = JSON.parse(fs.readFileSync(path.join(ACTIVE, "regions_index.json"), "utf8"));
+        const detailsByBkt = {};
+        const allDetails = {};
+        for (let i = 0; i < 16; i++) {
+          const bk = String(i).padStart(2, "0");
+          const obj = JSON.parse(fs.readFileSync(path.join(ACTIVE, `details/${bk}.json`), "utf8"));
+          detailsByBkt[bk] = obj;
+          Object.assign(allDetails, obj);
+        }
+
+        // P1-01: 212/212 단지 DSR·LTV·시가별 상한·원 단위 일치
+        const ctx = { window: {}, document: { readyState: "loading", addEventListener() {}, querySelectorAll() { return []; }, getElementById() { return null; } }, localStorage: { getItem() { return null; }, setItem() {} }, console, Math, Number, String, Array, Object, JSON, Set, Map, Date, isFinite, isNaN, parseFloat, parseInt };
+        ctx.window.addEventListener = () => {};
+        ctx.window.dispatchEvent = () => {};
+        vm.runInNewContext(deskSrc, ctx);
+        const bundle = ctx.window.computeRegionBudgetBundle({ cashEok: 4.0, incomeMan: 10000, baseRate: 4.4, years: 30, loanType: "periodic", ltvMode: "first", otherAnnualMan: 0, closingPct: 3.0 });
+        let totalCx = 0, dsrViolations = 0, falseCashOnly = 0;
+        let namseoulEst = null, anseongEst = null;
+        for (const det of Object.values(allDetails)) {
+          for (const d of det.dongs || []) {
+            for (const cx of d.complexes || []) {
+              totalCx++;
+              const est = ctx.window.estimateReComplexMortgage(cx.sale_eok, det.reg_status, bundle);
+              if (est.estLoanWon > est.dsrCapWon) dsrViolations++;
+              if (est.cashOnly && est.loanNeededWon > 0) falseCashOnly++;
+              if (cx.name.includes("남서울 힐스테이트")) namseoulEst = est;
+              if (cx.name.includes("우방아이유쉘") && det.name.includes("안성")) anseongEst = est;
+            }
+          }
+        }
+
+        // P2-02 + P2-03: 성남시 중원구(4113300000) 은행식물원 비겹침 + 랜드마크 라벨 표시 + 매칭 동 더블클릭 줌(1.6x)!
+        const detJw = allDetails["4113300000"];
+        class FakeEl {
+          constructor(tag) { this.tagName = tag; this.attrs = {}; this.children = []; this.textContent = ""; this.innerHTML = ""; this._ev = {}; this.classList = { _s: new Set(), add(...a){a.forEach(x=>this._s.add(x));}, remove(...a){a.forEach(x=>this._s.delete(x));}, toggle(x,f){const o=f===undefined?!this._s.has(x):Boolean(f); o?this._s.add(x):this._s.delete(x); return o;}, contains(x){return this._s.has(x);} }; }
+          setAttribute(k, v) { this.attrs[k] = String(v); if (k === "class") { this.classList._s = new Set(String(v).split(/\s+/).filter(Boolean)); } }
+          getAttribute(k) { return this.attrs[k] ?? null; }
+          removeAttribute(k) { delete this.attrs[k]; }
+          appendChild(c) { this.children.push(c); return c; }
+          addEventListener(t, fn) { (this._ev[t] = this._ev[t] || []).push(fn); }
+          dispatch(t, ev = {}) { (this._ev[t] || []).forEach(fn => fn({ type: t, stopPropagation(){}, preventDefault(){}, ...ev })); }
+          getBoundingClientRect() { return this.tagName === "svg" ? { left: 0, top: 0, width: 640, height: 365 } : { left: 0, top: 0, width: 640, height: 420 }; }
+        }
+        const mmDoc = { createElementNS: (ns, t) => new FakeEl(t), createElement: (t) => new FakeEl(t), documentElement: { getAttribute: () => null } };
+        const mmState = { geo: geoMain, selectedComplexName: null, mmView: null };
+        const svgEl = (t, a, txt) => { const e = new FakeEl(t); if (a) Object.entries(a).forEach(([k, v]) => { if (v != null) e.setAttribute(k, v); }); if (txt != null) e.textContent = String(txt); return e; };
+        const polyToD = (ps, pr) => (ps || []).map((r) => r.map((pt, i) => (i ? "L" : "M") + pr(pt[0], pt[1]).map((v) => v.toFixed(1)).join(",")).join("") + "Z").join("");
+        const lineToD = (cs, pr) => (cs || []).map((pt, i) => (i ? "L" : "M") + pr(pt[0], pt[1]).map((v) => v.toFixed(1)).join(",")).join("");
+        const rectsOverlap = (a, b) => !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+        const COS_LAT = Math.cos((37.5 * Math.PI) / 180);
+        const mLms = mapSrc.match(/const MINIMAP_LOCAL_LANDMARKS = Object\.freeze\(\{[\s\S]*?\}\);/)[0];
+        const iS = mapSrc.indexOf("function renderDongMinimap(");
+        const iE = mapSrc.indexOf("\n  function ", iS + 30);
+        let box = new FakeEl("div");
+        const selectDongInDrawer = (det, polys, dName) => {
+          box = new FakeEl("div");
+          renderDongMinimap(box, det, polys, dName);
+        };
+        const renderDongMinimap = new Function(
+          "document", "window", "state", "svgEl", "polyToD", "lineToD", "rectsOverlap", "COS_LAT", "selectDongInDrawer",
+          mLms + "\n" + mapSrc.slice(iS, iE) + "\nreturn renderDongMinimap;"
+        )(mmDoc, { innerWidth: 1366 }, mmState, svgEl, polyToD, lineToD, rectsOverlap, COS_LAT, selectDongInDrawer);
+        renderDongMinimap(box, detJw, ggDongs["4113300000"], null);
+        const gInner = box.children[0].children[1];
+        const gLm = gInner.children.find(c => (c.attrs.class || "").includes("re-mm-landmarks"));
+        const gCallouts = gInner.children[gInner.children.length - 1];
+        const parseTS = (tr) => {
+          const mt = (tr || "").match(/translate\(\s*([^,\s)]+)[,\s]+([^)]+)\)/);
+          const ms = (tr || "").match(/scale\(\s*([^,\s)]+)/);
+          return { tx: mt ? parseFloat(mt[1]) : 0, ty: mt ? parseFloat(mt[2]) : 0, sx: ms ? parseFloat(ms[1]) : 1 };
+        };
+        const mmTW = (s, fs) => { let w = 0; for (const ch of String(s || "")) w += ch.charCodeAt(0) > 0x2e80 ? fs * 1.06 : fs * 0.64; return w; };
+        const lmBoxes = (gLm ? gLm.children[0].children : []).map(g => {
+          const t = parseTS(g.attrs.transform);
+          return { name: g.attrs["data-mm-landmark"], x: t.tx - 4.0, y: t.ty - 4.0, w: 8.0, h: 8.0 };
+        });
+        const jwLmLblCount = gLm ? gLm.children[1].children.length : 0;
+        let jwLmHits = 0;
+        for (const t of gCallouts.children.filter(c => c.tagName === "text")) {
+          const tr = parseTS(t.attrs.transform);
+          const fs = 12 * tr.sx;
+          const tw = mmTW(t.textContent, fs);
+          const bx = { x: tr.tx - tw / 2, y: tr.ty - fs * 0.96, w: tw, h: fs * 1.24 };
+          for (const lb of lmBoxes) if (rectsOverlap(bx, lb)) jwLmHits++;
+        }
+        // P2-03: Click matched dong twice within 420ms across SVG rebuild -> mmK zooms to >= 1.6!
+        const findMatchedPoly = (root) => {
+          let hit = null;
+          const walk = (n) => {
+            if (!n || hit) return;
+            if (n.tagName === "path" && (n.attrs.class || "").includes("re-dong-poly") && (n.attrs.class || "").includes("has-data")) { hit = n; return; }
+            (n.children || []).forEach(walk);
+          };
+          walk(root);
+          return hit;
+        };
+        const p1 = findMatchedPoly(box);
+        const kBeforeDbl = mmState.mmView ? mmState.mmView.k : 1;
+        if (p1) p1.dispatch("click");
+        const p2 = findMatchedPoly(box);
+        if (p2) p2.dispatch("click");
+        const kAfterDbl = mmState.mmView ? mmState.mmView.k : 1;
+
+        // P2-04 + P2-06 + P2-07: Screener 16 sorts, card retry, mobile star in .re-scr-name, cross-tab watchlist read-modify-write!
+        (async () => {
+          const store = new Map([["re_watchlist_v1", JSON.stringify(["1168000000"])]]);
+          const ls = {
+            getItem: (k) => store.has(k) ? store.get(k) : null,
+            setItem: (k, v) => store.set(k, String(v)),
+            removeItem: (k) => store.delete(k),
+          };
+          const winL = new Map();
+          const byId = {};
+          const mkS = (tag, id = "") => {
+            const e = {
+              tagName: tag.toUpperCase(), id, attrs: {}, children: [], value: "", hidden: false, style: {}, _ev: {}, _c: new Set(), isConnected: true,
+              classList: {
+                add(...a){ a.forEach(x => e._c.add(x)); },
+                remove(...a){ a.forEach(x => e._c.delete(x)); },
+                toggle(x, f){ const on = f === undefined ? !e._c.has(x) : Boolean(f); on ? e._c.add(x) : e._c.delete(x); return on; },
+                contains(x){ return e._c.has(x); },
+              },
+              setAttribute(k, v){ e.attrs[k] = String(v); if (k === "id") { e.id = String(v); byId[e.id] = e; } if (k === "class") { e._c = new Set(String(v).split(/\s+/).filter(Boolean)); } },
+              getAttribute(k){ return e.attrs[k] ?? null; },
+              removeAttribute(k){ delete e.attrs[k]; },
+              appendChild(c){ e.children.push(c); return c; },
+              addEventListener(t, fn){ (e._ev[t] = e._ev[t] || []).push(fn); },
+              dispatch(t, ev = {}){ (e._ev[t] || []).forEach(fn => fn({ type: t, target: e, stopPropagation(){}, preventDefault(){}, ...ev })); },
+              focus(){ sDoc.activeElement = e; },
+              querySelectorAll(sel){
+                const out = [];
+                const walk = (n) => {
+                  for (const c of n.children || []) {
+                    if (sel === "[data-sort-col]" && c.attrs["data-sort-col"]) out.push(c);
+                    else if (sel === "[data-re-view]" && c.attrs["data-re-view"]) out.push(c);
+                    else if (sel === ".re-scr-open-btn" && c._c.has("re-scr-open-btn")) out.push(c);
+                    walk(c);
+                  }
+                };
+                walk(e); return out;
+              },
+              querySelector(sel){ return e.querySelectorAll(sel)[0] || null; },
+              closest(){ return null; },
+            };
+            Object.defineProperty(e, "innerHTML", {
+              get(){ return e._ih || ""; },
+              set(v){
+                e._ih = String(v); e.children = [];
+                for (const bm of e._ih.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)) {
+                  const b = mkS("button");
+                  for (const am of bm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1], am[2]);
+                  e.appendChild(b);
+                }
+              },
+            });
+            if (id) byId[id] = e;
+            return e;
+          };
+          const tbody = mkS("tbody", "re-screener-tbody");
+          const cards = mkS("div", "re-screener-cards");
+          const tblWrap = mkS("div", "re-table-wrap");
+          const tableEl = mkS("table", "re-screener-table");
+          const viewSw = mkS("div", "re-scr-view-switch");
+          const btnTbl = mkS("button"); btnTbl.setAttribute("data-re-view", "table"); viewSw.appendChild(btnTbl);
+          const btnCard = mkS("button"); btnCard.setAttribute("data-re-view", "card"); viewSw.appendChild(btnCard);
+          const countEl = mkS("span", "re-screener-count");
+          const sortEl = mkS("select", "re-f-sort"); sortEl.value = "wow_desc";
+          const qEl = mkS("input", "re-f-q");
+          const thead = mkS("thead");
+          const cols = ["signal", "price", "jr", "gap", "wow", "y1", "dd2y", "gbd"];
+          const colBtns = {};
+          cols.forEach(c => { const b = mkS("button"); b.setAttribute("data-sort-col", c); thead.appendChild(b); colBtns[c] = b; });
+          tableEl.appendChild(thead); tableEl.appendChild(tbody);
+          tbody.closest = (s) => (s === "table" ? tableEl : null);
+          const sDoc = {
+            readyState: "complete", body: mkS("body"), activeElement: null,
+            getElementById: (id) => byId[id] || null,
+            querySelector: (s) => (s === "#re-screener-tbody" ? tbody : null),
+            querySelectorAll: () => [],
+            addEventListener(){},
+          };
+          sDoc.body.setAttribute("data-static-build", "1");
+          let failOnce = true;
+          let customWatchEvents = 0;
+          const sWin = {
+            innerWidth: 1366,
+            __RE_STATE: { regionsList: [], regionsReady: false, regionsError: true },
+            retryLoadReRegions: async () => {
+              failOnce = false;
+              sWin.__RE_STATE = { regionsList: regionsIdx.items, regionsReady: true, regionsError: false };
+              (winL.get("re-regions-loaded") || []).forEach(fn => fn({ detail: { ok: true, count: regionsIdx.items.length } }));
+              return true;
+            },
+            addEventListener: (t, fn) => { if (!winL.has(t)) winL.set(t, []); winL.get(t).push(fn); },
+            dispatchEvent: (ev) => { if (ev && ev.type === "re:watchlistchange") customWatchEvents++; (winL.get(ev.type) || []).forEach(fn => fn(ev)); },
+            matchMedia: () => ({ matches: false, addEventListener(){} }),
+          };
+          class CE { constructor(type, init){ this.type = type; this.detail = init && init.detail; } }
+          vm.runInNewContext(deskSrc, {
+            window: sWin, document: sDoc, console, localStorage: ls, URLSearchParams, CustomEvent: CE,
+            fetch: async () => (failOnce ? { ok: false, status: 503 } : { ok: true, status: 200, json: async () => regionsIdx }),
+            setTimeout, clearTimeout, Array, Object, Number, String, Math, Boolean, Set, Map, Date,
+          });
+          await new Promise(r => setTimeout(r, 30));
+          // P2-07: Switch to card view while loadError=true -> #re-scr-retry-card exists and retries cleanly!
+          btnCard.dispatch("click");
+          const retryCardBtn = byId["re-scr-retry-card"];
+          const hasCardRetry = Boolean(retryCardBtn);
+          if (retryCardBtn) { retryCardBtn.focus(); retryCardBtn.dispatch("click"); }
+          await new Promise(r => setTimeout(r, 30));
+          const cardRetryRestored = Boolean(sDoc.activeElement && sDoc.activeElement._c && sDoc.activeElement._c.has("re-scr-open-btn") && cards.children.includes(sDoc.activeElement));
+          btnTbl.dispatch("click");
+          // P2-07: Verify .star-btn is inside td.re-scr-name (not hidden td.re-scr-rank)
+          const starInNameCell = /<td class="td-stock re-scr-name"(?:(?!<\/td>)[\s\S])*?<button type="button" class="star-btn/.test(tbody.innerHTML)
+            && !/<td class="td-rank re-scr-rank"(?:(?!<\/td>)[\s\S])*?star-btn/.test(tbody.innerHTML);
+          // P2-06: Click all 8 column sort buttons twice -> verify signal_asc and dd2y_desc work and sort reverses!
+          const sortRes = {};
+          for (const c of cols) {
+            colBtns[c].dispatch("click");
+            const firstSort = sortEl.value;
+            const firstRow1 = (tbody.innerHTML.match(/data-open-re-region="(\d{10})"/) || [])[1];
+            colBtns[c].dispatch("click");
+            const secondSort = sortEl.value;
+            const secondRow1 = (tbody.innerHTML.match(/data-open-re-region="(\d{10})"/) || [])[1];
+            sortRes[c] = { firstSort, secondSort, changed: firstSort !== secondSort && firstRow1 !== secondRow1 };
+          }
+          // P2-04: External tab adds 1120000000 to localStorage; this tab clicks star on 1111000000 -> all 3 preserved!
+          ls.setItem("re_watchlist_v1", JSON.stringify(["1168000000", "1120000000"]));
+          const fakeStarTarget = { closest: (s) => (s === "[data-re-star]" ? { getAttribute: () => "1111000000" } : null) };
+          tbody.dispatch("click", { target: fakeStarTarget });
+          const savedAfterCrossTab = JSON.parse(ls.getItem("re_watchlist_v1") || "[]").sort();
+          // P2-01 + P2-04(drawer) + P2-05(recent+screener focus restore): Minimal map/drawer VM test!
+          const mStore = new Map([["re_watchlist_v1", JSON.stringify(["1168000000"])], ["re_recent_v1", JSON.stringify([{ kb: "1168000000", name: "강남구", sido: "서울" }])]]);
+          const mLs = { getItem: (k) => mStore.has(k) ? mStore.get(k) : null, setItem: (k, v) => mStore.set(k, String(v)), removeItem: (k) => mStore.delete(k) };
+          const mById = {};
+          const mWinL = new Map();
+          const mDocL = new Map();
+          const mkM = (tag, id = "") => {
+            const e = {
+              tagName: tag.toUpperCase(), id, attrs: {}, children: [], style: {}, hidden: false, _ev: {}, _c: new Set(), isConnected: true, textContent: "",
+              classList: {
+                add(...a){ a.forEach(x => e._c.add(x)); },
+                remove(...a){ a.forEach(x => e._c.delete(x)); },
+                toggle(x, f){ const on = f === undefined ? !e._c.has(x) : Boolean(f); on ? e._c.add(x) : e._c.delete(x); return on; },
+                contains(x){ return e._c.has(x); },
+              },
+              setAttribute(k, v){ e.attrs[k] = String(v); if (k === "id") { e.id = String(v); mById[e.id] = e; } if (k === "class") { e._c = new Set(String(v).split(/\s+/).filter(Boolean)); } },
+              getAttribute(k){ return e.attrs[k] ?? null; },
+              removeAttribute(k){ delete e.attrs[k]; },
+              appendChild(c){ c.parentNode = e; e.children.push(c); return c; },
+              addEventListener(t, fn){ (e._ev[t] = e._ev[t] || []).push(fn); },
+              removeEventListener(){},
+              focus(){ mDoc.activeElement = e; },
+              scrollTo(){},
+              querySelectorAll(sel){
+                const out = [];
+                const w = (n) => {
+                  for (const c of n.children || []) {
+                    const mAttr = sel.match(/^\[([^=\]]+)="([^"]+)"\]$/);
+                    const mClsAttr = sel.match(/^\.([a-zA-Z0-9_-]+)\[([^=\]]+)="([^"]+)"\]$/);
+                    if (mAttr && c.attrs[mAttr[1]] === mAttr[2]) out.push(c);
+                    else if (mClsAttr && c._c.has(mClsAttr[1]) && c.attrs[mClsAttr[2]] === mClsAttr[3]) out.push(c);
+                    else if (sel === "[data-re-recent-kb]" && c.attrs["data-re-recent-kb"]) out.push(c);
+                    else if (sel === ".re-scr-open-btn" && c._c.has("re-scr-open-btn")) out.push(c);
+                    w(c);
+                  }
+                };
+                w(e); return out;
+              },
+              querySelector(sel){ return e.querySelectorAll(sel)[0] || null; },
+              closest(sel){
+                let cur = e;
+                while (cur) {
+                  if (sel === "[hidden]" && cur.hidden) return cur;
+                  if (sel === "[data-open-re-region]" && cur.attrs["data-open-re-region"]) return cur;
+                  if (sel === "#re-screener-cards" && cur.id === "re-screener-cards") return cur;
+                  cur = cur.parentNode || null;
+                }
+                return null;
+              },
+            };
+            Object.defineProperty(e, "innerHTML", {
+              get(){ return e._ih || ""; },
+              set(v){
+                e._ih = String(v);
+                (e.children || []).forEach(c => { c.isConnected = false; });
+                e.children = [];
+                for (const bm of e._ih.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)) {
+                  const b = mkM("button");
+                  for (const am of bm[1].matchAll(/([a-zA-Z0-9_-]+)="([^"]*)"/g)) b.setAttribute(am[1], am[2]);
+                  b.textContent = bm[2];
+                  e.appendChild(b);
+                }
+              },
+            });
+            if (id) mById[id] = e;
+            return e;
+          };
+          const drawer = mkM("aside", "re-drawer"); drawer.hidden = true;
+          const veil = mkM("div", "re-drawer-veil"); veil.hidden = true;
+          const dHead = mkM("div", "re-drawer-head");
+          const dBody = mkM("div", "re-drawer-body");
+          const recentBar = mkM("div", "re-recent-bar");
+          const scrTbody = mkM("tbody", "re-screener-tbody");
+          const scrQ = mkM("input", "re-f-q");
+          const mDoc = {
+            readyState: "complete", body: mkM("body"), documentElement: mkM("html"), activeElement: null,
+            getElementById: (id) => mById[id] || null,
+            createElement: (t) => mkM(t),
+            createElementNS: (ns, t) => mkM(t),
+            querySelectorAll: () => [],
+            addEventListener: (t, fn) => { if (!mDocL.has(t)) mDocL.set(t, []); mDocL.get(t).push(fn); },
+          };
+          mDoc.body.setAttribute("data-static-build", "1");
+          // Pick two regions sharing the exact same detail_bucket to verify P2-01 canceled request non-eviction!
+          const bktGroups = {};
+          for (const it of regionsIdx.items) (bktGroups[it.detail_bucket] = bktGroups[it.detail_bucket] || []).push(it.kb_code);
+          const sharedBkt = Object.keys(bktGroups).find(k => bktGroups[k].length >= 2);
+          const [kbA, kbB] = bktGroups[sharedBkt];
+          let rejA, shardFetches = 0;
+          const pA = new Promise((_, rej) => { rejA = rej; });
+          const mWin = {
+            innerWidth: 1366, location: { search: "" },
+            addEventListener: (t, fn) => { if (!mWinL.has(t)) mWinL.set(t, []); mWinL.get(t).push(fn); },
+            dispatchEvent: (ev) => { (mWinL.get(ev.type) || []).forEach(fn => fn(ev)); },
+          };
+          vm.runInNewContext(mapSrc, {
+            window: mWin, document: mDoc, console, localStorage: mLs, URLSearchParams, CustomEvent: CE, AbortController,
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) return { ok: true, status: 200, json: async () => regionsIdx };
+              if (u.includes(`/api/re/details/${sharedBkt}.json`)) {
+                shardFetches++;
+                if (shardFetches === 1) return pA;
+                return { ok: true, status: 200, json: async () => detailsByBkt[sharedBkt] };
+              }
+              return { ok: false, status: 404 };
+            },
+            setTimeout, clearTimeout, Array, Object, Number, String, Math, Boolean, Set, Map, Date,
+          });
+          await new Promise(r => setTimeout(r, 30));
+          // P2-01: Open kbA (hangs), immediately open kbB (succeeds & caches sharedBkt), then reject kbA -> sharedBkt MUST remain cached!
+          const reqA = mWin.openReRegionDrawer(kbA, null, null, null);
+          await new Promise(r => setTimeout(r, 10));
+          await mWin.openReRegionDrawer(kbB, null, null, null);
+          const hadCacheBefore = Boolean(mWin.__RE_STATE.detailCache[kbB] && mWin.__RE_STATE.shardCache[sharedBkt]);
+          const epochBefore = (mWin.__RE_STATE.shardEpoch && mWin.__RE_STATE.shardEpoch[sharedBkt]) || 0;
+          rejA(new Error("late network failure after cancel"));
+          await reqA;
+          await new Promise(r => setTimeout(r, 15));
+          const hadCacheAfter = Boolean(mWin.__RE_STATE.detailCache[kbB] && mWin.__RE_STATE.shardCache[sharedBkt] && ((mWin.__RE_STATE.shardEpoch && mWin.__RE_STATE.shardEpoch[sharedBkt]) || 0) === epochBefore);
+          // P2-04: storage event from another tab updates open drawer star button!
+          mLs.setItem("re_watchlist_v1", JSON.stringify([kbB]));
+          (mWinL.get("storage") || []).forEach(fn => fn({ key: "re_watchlist_v1" }));
+          const drawerStarSynced = Boolean(mById["re-drawer-star"] && mById["re-drawer-star"].getAttribute("aria-pressed") === "true");
+          mWin.closeReRegionDrawer();
+          // P2-05: Recent chip detached during openRegionDrawer -> close restores focus to new chip!
+          const oldChip = recentBar.querySelector(`[data-re-recent-kb="${kbB}"]`) || recentBar.querySelector("[data-re-recent-kb]");
+          const recentKb = oldChip ? oldChip.getAttribute("data-re-recent-kb") : kbB;
+          await mWin.openReRegionDrawer(recentKb, null, null, oldChip);
+          const oldChipDetached = Boolean(oldChip && oldChip.isConnected === false);
+          mWin.closeReRegionDrawer();
+          const recentFocusRestored = Boolean(mDoc.activeElement && mDoc.activeElement.isConnected && mDoc.activeElement.getAttribute("data-re-recent-kb") === recentKb);
+          // P2-05: Screener row button detached during re-render -> close restores focus to replacement button (or #re-f-q fallback)!
+          const oldScrBtn = mkM("button"); oldScrBtn.setAttribute("class", "re-scr-open-btn"); oldScrBtn.setAttribute("data-open-re-region", kbB);
+          scrTbody.appendChild(oldScrBtn);
+          await mWin.openReRegionDrawer(kbB, null, null, oldScrBtn);
+          scrTbody.innerHTML = `<button type="button" class="re-scr-open-btn" data-open-re-region="${kbB}">repl</button>`;
+          mWin.closeReRegionDrawer();
+          const scrFocusRestored = Boolean(mDoc.activeElement && mDoc.activeElement.isConnected && mDoc.activeElement.getAttribute("data-open-re-region") === kbB);
+          await mWin.openReRegionDrawer(kbB, null, null, oldScrBtn);
+          scrTbody.innerHTML = "";
+          mWin.closeReRegionDrawer();
+          const scrFallbackToQ = mDoc.activeElement === scrQ;
+
+          console.log(JSON.stringify({
+            totalCx, dsrViolations, falseCashOnly,
+            namseoulGap: namseoulEst && namseoulEst.gapCashWon,
+            anseongCashOnly: anseongEst && anseongEst.cashOnly,
+            anseongNeeded: anseongEst && anseongEst.loanNeededWon,
+            jwLmCount: lmBoxes.length, jwLmLblCount, jwLmHits,
+            kBeforeDbl, kAfterDbl,
+            hasCardRetry, cardRetryRestored, starInNameCell,
+            sortRes, customWatchEvents, savedAfterCrossTab,
+            hadCacheBefore, hadCacheAfter, drawerStarSynced,
+            oldChipDetached, recentFocusRestored, scrFocusRestored, scrFallbackToQ,
+          }));
+        })();
+        """
+        proc_r29 = _run_node_stdin(js_r29, path_env={"RE_ACTIVE_DIR": str(active_dir)})
+        r29_res = json.loads(proc_r29.stdout)
+        assert r29_res["totalCx"] == 212
+        assert r29_res["dsrViolations"] == 0
+        assert r29_res["falseCashOnly"] == 0
+        assert r29_res["namseoulGap"] is not None and r29_res["namseoulGap"] > 10_000_000
+        assert r29_res["anseongCashOnly"] is False and r29_res["anseongNeeded"] > 1_000_000
+        assert r29_res["jwLmCount"] >= 2 and r29_res["jwLmLblCount"] >= 2 and r29_res["jwLmHits"] == 0
+        assert r29_res["kBeforeDbl"] <= 1.01 and r29_res["kAfterDbl"] >= 1.59
+        assert r29_res["hasCardRetry"] is True and r29_res["cardRetryRestored"] is True and r29_res["starInNameCell"] is True
+        assert r29_res["sortRes"]["signal"]["secondSort"] == "signal_asc" and r29_res["sortRes"]["signal"]["changed"] is True
+        assert r29_res["sortRes"]["dd2y"]["secondSort"] == "dd2y_desc" and r29_res["sortRes"]["dd2y"]["changed"] is True
+        assert all(v["changed"] for v in r29_res["sortRes"].values())
+        assert r29_res["customWatchEvents"] >= 1 and r29_res["savedAfterCrossTab"] == ["1111000000", "1120000000", "1168000000"]
+        assert r29_res["hadCacheBefore"] is True and r29_res["hadCacheAfter"] is True
+        assert r29_res["drawerStarSynced"] is True
+        assert r29_res["oldChipDetached"] is True and r29_res["recentFocusRestored"] is True
+        assert r29_res["scrFocusRestored"] is True and r29_res["scrFallbackToQ"] is True
