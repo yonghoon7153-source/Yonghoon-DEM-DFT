@@ -548,7 +548,7 @@ def made_up_answer(spec, middle=0.36, zero=0.43):
 def made_up_frames(p, spec, inner_pct, base_hold=None):
     """(frames, report of the lid program, profile) of a run that ends with this inner porosity: pressed in 60 frames, the lid slower after the first frame with 30 MPa, 40 frames of a
     hold that is 5 % short, then at the target until the rule is met."""
-    need = {k: p[k] for k in ("lids", "start_solid", "target_gpa", "still", "cut_um")}
+    need = {k: p[k] for k in ("lids", "start_solid", "target_gpa", "still", "cut_um", "servo_mean_frames")}
     return json.loads(_made_up_frames(json.dumps(dict(need, packs={spec["pack"]: p["packs"][spec["pack"]]})), json.dumps(dict(spec, run="", of=None)), inner_pct, base_hold))
 
 
@@ -560,7 +560,7 @@ def _made_up_frames(plan_text, spec_text, inner_pct, base_hold):
     whole = inner_pct + 1.5
     end, start = solid / area / (1 - whole / 100), solid / area / p["start_solid"]
     rows, speed, slow = [], -0.0594, None
-    frame = lambda phase, h, lid_gpa, v: dict(steps=20 * (len(rows) + 1), phase=phase, lid_height_um=h, p_lid_gpa=lid_gpa, p_floor_gpa=lid_gpa - 0.0005, porosity=1 - solid / area / h, solid_fraction=solid / area / h * 0.99, lid_v=v,
+    frame = lambda phase, h, lid_gpa, v: dict(steps=20 * (len(rows) + 1), phase=phase, lid_height_um=h, p_lid_gpa=lid_gpa, p_lid_max_gpa=lid_gpa, p_floor_gpa=lid_gpa - 0.0005, porosity=1 - solid / area / h, solid_fraction=solid / area / h * 0.99, lid_v=v,
                                               p_inside_gpa=lid_gpa, e_kinetic=1e-9, unsolved=0, surface_points_lost=0, recolourings=len(rows) // 5)
     for i in range(60):
         rows.append(frame("load", start + (end - start) * (i + 1) / 60, p["target_gpa"] * ((i + 1) / 58) ** 3, speed * (1.0 if slow is None else lid["slow_factor"])))
@@ -578,7 +578,7 @@ def _made_up_frames(plan_text, spec_text, inner_pct, base_hold):
     inside = (1 - inner_pct / 100) * area * (end - 2 * cut)
     out = (solid * 0.999 - inside) / 40
     profile = dict(side_um=k["side_um"], cut_um=cut, edges_um=edges.tolist(), solid_um3=[out] * 20 + [inside / n] * n + [out] * 20, below_floor_um3=0.0004 * solid, above_lid_um3=0.0006 * solid)
-    report = dict(ended="hold", reached_target=True, steps_load=1200, steps_hold=hold, still=still, slowed=slow, early=0, start_porosity_pct=100 * (1 - p["start_solid"]), still_rule=p["still"], asked_hold_steps=None if base_hold is None else 2 * base_hold)
+    report = dict(ended="hold", reached_target=True, steps_load=1200, steps_hold=hold, still=still, slowed=slow, early=0, start_porosity_pct=100 * (1 - p["start_solid"]), still_rule=p["still"], servo_mean_frames=p["servo_mean_frames"], asked_hold_steps=None if base_hold is None else 2 * base_hold)
     return json.dumps([rows, report, profile])
 
 
@@ -1097,6 +1097,22 @@ class Judge(Temp):
         self.assertEqual(r.walk["ending"], "VALUE")
         self.assertIn("스스로 멈춘 런: mu05_y40_p2 (1 번", text)
 
+    def test_a_lid_that_clattered_shows(self):
+        """Its mean pressures may look quiet all the same.  Told in the table; not a criterion of the registration."""
+        def clatter(f):
+            lines = f["out/curves/mu05_y33_p1.csv"].splitlines()
+            at = lines[0].split(",").index("p_lid_max_gpa")
+            for i, value in ((-100, "0.9"), (-501, "1.4")):                                                    # the second one lies before the last 10,000 steps
+                q = lines[i].split(",")
+                lines[i] = ",".join(q[:at] + [value] + q[at + 1:])
+            f["out/curves/mu05_y33_p1.csv"] = "\n".join(lines) + "\n"
+        t = made_up_return(self.d, clatter)
+        r = jd.Return(t)
+        self.assertEqual(r.walk["ending"], "VALUE")
+        table = jd.report(r, t).split("### 함께 적는 값")[1].split("###")[0]
+        told = {q.split(" | ")[0].strip("| "): q.rstrip(" |").split(" | ")[-2:] for q in table.splitlines() if q.startswith("| mu0")}
+        self.assertEqual((told["mu05_y33_p1"][0], told["mu05_y40_p1"][0]), ("900", "300"))
+
     def test_every_order_in_which_the_cards_may_have_worked(self):
         """The arm without friction may be far ahead when the other one ends early; checks may be done before the confirmation: all of it had been asked for."""
         for first, more, ending in (("mu00", dict(zero=0.55), "VALUE"), ("mu00", dict(zero=0.55, middle=2.0), "NOT_REACHED"), ("mu00", dict(zero=0.55, failed=dict(mu05_y33_p1=2)), "HOLD"), ("q_", {}, "VALUE"), ("q_", dict(runs=dict(confirm_p1=20.0)), "HOLD")):
@@ -1111,7 +1127,7 @@ class Judge(Temp):
                  (lambda f: part(f).update(fast_math=None), "OTHER_ARITHMETIC"), (lambda f: part(f).update(arch="x64"), "ANOTHER_PROCESSOR"), (lambda f: part(f)["settings"].update(friction=[[0.0]]), "OTHER_SETTINGS"),
                  (lambda f: part(f)["settings"].update(material_0_SE_sigma_y_gpa=0.30), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(slow_at=0.75), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(servo_kp=0.5), "OTHER_SETTINGS"),
                  (lambda f: part(f)["settings"].update(hold_steps=400), "OTHER_SETTINGS"), (lambda f: part(f).update(changed=dict(damp_hold=[0.05, 0.0])), "OTHER_SETTINGS"),
-                 (lambda f: part(f)["schedule"].update(still_rule=dict(steps=200)), "OTHER_LID_PROGRAM"), (lambda f: part(f)["settings"].update(platen_mach=0.0025), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(damp_hold=0.0), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(wall_touch="none"), "OTHER_SETTINGS"),
+                 (lambda f: part(f)["schedule"].update(still_rule=dict(steps=200)), "OTHER_LID_PROGRAM"), (lambda f: part(f)["schedule"].update(servo_mean_frames=1), "OTHER_LID_PROGRAM"), (lambda f: part(f)["settings"].update(platen_mach=0.0025), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(damp_hold=0.0), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(wall_touch="none"), "OTHER_SETTINGS"),
                  (lambda f: f["out/beds/mu05_y33_p2.json"]["bed"].update(pack_sha256="0" * 64), "ANOTHER_PACKING"), (lambda f: f["out/beds/mu05_y33_p2.json"]["bed"].update(seed=101), "ANOTHER_PACKING"),
                  (lambda f: f["out/readings/mu05_y33_p2.json"].update(pack_sha256="0" * 64), "ANOTHER_PACKING"), (lambda f: f["out/beds/q_cells16.json"].update(grid=[60, 60, 9]), "ANOTHER_PACKING"),
                  (lambda f: f["out/readings/mu05_y33_p2.json"].update(engine_sha256="0" * 64), "ANOTHER_ENGINE"), (lambda f: f["out/readings/mu05_y33_p2.json"].update(plan_sha256="0" * 64), "ANOTHER_ENGINE"),
@@ -1554,7 +1570,7 @@ class Schedule(Temp):
 
     def lid(self, which="main", asked=None, **more):
         self.eng.LidSchedule = self.as_it_is                                                                 # a process of 'press' puts the rule around it once
-        rn.hold_until_still(self.eng, self.p["still"], asked)
+        rn.hold_until_still(self.eng, self.p["still"], self.p["servo_mean_frames"], asked)
         q = self.p["lids"][which]
         solid = 1690 * math.pi / 6 / 1000
         return self.eng.LidSchedule(**dict(dict(target_gpa=0.30, v_wall=q["mach"] * self.cp, dt=self.dt, z_lid0=4 / 120 + solid / 0.30, z_floor=4 / 120, dx=1 / 120, solid_volume=solid, box_area=1.0, hold_steps=asked or self.p["hold_most"],
@@ -1579,6 +1595,13 @@ class Schedule(Temp):
         p = 0.30 * math.exp(-(porosity - 11.5) / 13.25) - 0.02 * v
         return p, p - 0.0005
 
+    def servo(self, load, hold, fastest):
+        """1 % short: Mach 1e-4, asked of the running mean over ten frames that begins with the last frame of the pressing; never faster than the slow speed of the pressing."""
+        mean = load[-1][2]
+        for _, mach, pressure, _ in hold:
+            self.assertAlmostEqual(mach, min(fastest, max(-fastest, 0.01 * (0.30 - mean) / 0.30)), 12)
+            mean += (pressure - mean) / 10
+
     def test_fast_to_30_slower_to_300_then_held(self):
         s = self.lid()
         f, _ = self.play(s, self.bed)
@@ -1587,8 +1610,7 @@ class Schedule(Temp):
         self.assertEqual({round(q[1], 12) for q in load[:first + 1]}, {0.01})
         self.assertEqual({round(q[1], 12) for q in load[first + 1:]}, {0.005})
         self.assertTrue(all(q[2] >= 0.30 for q in load[-3:]) and not all(q[2] >= 0.30 for q in load[-4:]))
-        for (_, _, before, _), (_, mach, _, _) in zip([load[-1]] + hold, hold):                              # 1 % short: Mach 1e-4; never faster than 0.005
-            self.assertAlmostEqual(mach, min(0.005, max(-0.005, 0.01 * (0.30 - before) / 0.30)), 12)
+        self.servo(load, hold, 0.005)
         r = s.report()
         self.assertTrue(r["still"]["met"] and r["ended"] == "hold")
         self.assertEqual((r["steps_hold"], len(hold) * 20, r["early"]), (r["steps_hold"], r["steps_hold"], 0))
@@ -1596,13 +1618,43 @@ class Schedule(Temp):
         self.assertAlmostEqual(r["slowed"]["porosity_pct"], load[first][3])
         self.assertLess(r["max_load_steps"], 400_000)
 
+    def clatter(self, frames, answer):
+        """A made-up bed that answers a change of the lid's speed at once, as a wave does: 'answer' x 1 % more pressure for the speed that belongs to 1 % (Mach 1e-4).  Returns the
+        hold's pressures.  A solid block of SE would answer with 1.24; a pressed bed comes near 1 at 9 % porosity (trial.md 4)."""
+        self.p["servo_mean_frames"] = frames
+        s = self.lid()
+        still = lambda porosity: 0.30 * math.exp(-(porosity - 11.5) / 40)
+        f, _ = self.play(s, lambda q, i, v: (still(q) - (answer * 0.30 * v / self.cp / 0.01 if s.phase == "hold" else -0.01),) * 2)
+        return s, [1e3 * q[2] for q in f if q[0] == "hold"]
+
+    def test_a_lid_that_looks_at_one_frame_alone_clatters(self):
+        """The engine's servo takes the pressure of the last frame.  With the firmness of the registration (1 % short: Mach 1e-4) that runs away as soon as the bed answers with more than
+        it was asked for; seen in a pilot bed below 9 % porosity.  The same firmness, asked of the mean over about ten frames, does not."""
+        s, p = self.clatter(1, 1.1)
+        self.assertGreater(max(p) - min(p), 200)
+        self.assertFalse(s.report()["still"]["met"])
+        for answer in (0.7, 1.1, 1.24, 3.0):
+            s, p = self.clatter(10, answer)
+            self.assertTrue(s.report()["still"]["met"], answer)
+            self.assertLess(max(abs(a - b) for a, b in zip(p[50:], p[51:])), 0.05, answer)
+
+    def test_the_servo_is_as_firm_as_registered(self):
+        """A pressure that stays 1 % short: Mach 1e-4, whatever the number of frames; and the mean stands in the state."""
+        for frames in (1, 10):
+            self.p["servo_mean_frames"] = frames
+            s = self.lid()
+            f, z = self.play(s, lambda q, i, v: (0.297, 0.297) if s.phase == "hold" else self.bed(q, i, v), until=lambda s: s.s["hold"] == 4000)
+            self.assertAlmostEqual(-s.plan()[1] / self.cp, 1e-4, 9)
+            t = self.lid()
+            t.restore(json.loads(json.dumps(s.dump())))
+            self.assertEqual(t.plan(), s.plan())
+
     def test_half_speed_after_30_and_the_same_hold(self):
         f, _ = self.play(self.lid("half"), self.bed)
         load, hold = [q for q in f if q[0] == "load"], [q for q in f if q[0] == "hold"]
         first = next(i for i, q in enumerate(load) if q[2] >= 0.030)
         self.assertEqual(({round(q[1], 12) for q in load[:first + 1]}, {round(q[1], 12) for q in load[first + 1:]}), ({0.01}, {0.0025}))
-        for (_, _, before, _), (_, mach, _, _) in zip([load[-1]] + hold, hold):
-            self.assertAlmostEqual(mach, min(0.0025, max(-0.0025, 0.01 * (0.30 - before) / 0.30)), 12)
+        self.servo(load, hold, 0.0025)
 
     def test_the_old_rule_of_five_points(self):
         """The engine does not slow the lid before the porosity has fallen by 5 points.  A knock of 30 MPa in the loose bed is counted, the lid stays fast; later one slows it."""

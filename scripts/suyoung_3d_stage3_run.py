@@ -17,8 +17,8 @@ the queue without that (a node went down) is taken up again from its last state.
 A run that breaks down (the engine stops, the target is not reached, the lid does not come to rest) is done once more from the start; its pieces have the ending _2 then.
 No failure of the run, and never counted as one: a cut, a machine that went down, a crash of the program (a full disk, a card that gives up): the run goes on from its last state; a lane
 that saw a run crash twice leaves it to others and says so.  Nor is too little room for colours or lists: the engine says what it needs, its numbers do not depend on it.
-The engine is not changed.  Three things are put around it here: the hold ends when the lid stands still; the arithmetic is looked up after Taichi's start; the floor pressure of a
-frame is handed to the lid program.
+The engine is not changed.  Put around it here: the hold ends when the lid stands still; its servo looks at the mean lid pressure of about the last ten frames, not at the last one
+alone; the arithmetic is looked up after Taichi's start; the floor pressure of a frame is handed to the lid program.
 
 There is no exclamation mark in this file: it travels inside a shell block.
 """
@@ -45,7 +45,7 @@ OUT, CODE = RUN / "out", RUN / "code"
 BEDS, CLAIMS = OUT / "beds", OUT / "claims"
 CUT, AT_THE_DOOR, NOT_STILL, LEFT = 75, 3, 6, 7     # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest, of 'over' while runs are left
 TEXT = (".json", ".csv", ".log", ".out", ".txt")
-CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings")
+CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_lid_max_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings")
 
 
 # --- the walk: what has been read so far -> what may start, or how it ends --------------------------------------------------------------------------------------------
@@ -268,15 +268,18 @@ def arithmetic(eng):
     eng.RunFiles.begin = lambda self, head, entry: begin0(self, head, dict(entry, fast_math=fast_math_here()))
 
 
-def hold_until_still(eng, rule, asked_steps=None):
-    """The engine's lid program with one change: the hold ends as soon as the lid stands still.  asked_steps: it lasts exactly so long instead (the check of a hold twice as long).
-    What the rule looks at stands in the state: a run that was cut goes on as if nothing had happened."""
+def hold_until_still(eng, rule, mean_frames, asked_steps=None):
+    """The engine's lid program with two changes in the hold.  It ends as soon as the lid stands still (asked_steps: it lasts exactly so long instead, the check of a hold twice as long).
+    And its servo, as firm as registered, looks at a running mean of the lid pressure over about mean_frames frames (each new frame counts 1 / mean_frames).  The engine looks at the last
+    frame alone (= 1).  That is close to the edge: when the lid is 1 % short and sets out with Mach 1e-4, a solid block answers at once with 1.24 % more, a pressed pilot bed with about
+    0.9 % (8 and 12 cells), and with more than 1 % at 4 cells: there the lid began to clatter (trial.md 4).
+    What rule and servo look at stands in the state: a run that was cut goes on as if nothing had happened."""
     class Lid(eng.LidSchedule):
         floor = 0.0
 
         def __init__(self, **k):
             super().__init__(**k)
-            self.s.update(rows=[], still=None, slowed=None, early=0)
+            self.s.update(rows=[], still=None, slowed=None, early=0, mean=None)
 
         def update(self, z, p_mean, p_max):
             phase, slow, now_pct = self.s["phase"], self.s["slow"], 100.0 * self.porosity(z)
@@ -288,15 +291,16 @@ def hold_until_still(eng, rule, asked_steps=None):
                 elif not s["slow"] and p_mean >= self.p["slow_at"] * self.p["target_gpa"]:
                     s["early"] += 1                                                  # the old rule "not before the porosity has fallen by 5 points" kept the lid fast
                 if s["ended"] == "load":
-                    s["rows"] = [[0, None, None, now_pct]]
+                    s.update(rows=[[0, None, None, now_pct]], mean=float(p_mean))
             elif phase == "hold":
+                s["mean"] = s["p_last"] = s["mean"] + (float(p_mean) - s["mean"]) / mean_frames
                 s["rows"] = [q for q in s["rows"] if q[0] >= s["hold"] - rule["steps"]] + [[s["hold"], 1e3 * float(p_mean), 1e3 * float(Lid.floor), now_pct]]
                 s["still"] = stands_still(s["rows"], rule)
                 if asked_steps is None and s["still"]["met"] and s["phase"] == "hold":
                     self._end("hold")
 
         def report(self):
-            return dict(super().report(), still=self.s["still"], slowed=self.s["slowed"], early=self.s["early"], start_porosity_pct=100.0 * self.porosity0, still_rule=rule, asked_hold_steps=asked_steps)
+            return dict(super().report(), still=self.s["still"], slowed=self.s["slowed"], early=self.s["early"], start_porosity_pct=100.0 * self.porosity0, still_rule=rule, servo_mean_frames=mean_frames, asked_hold_steps=asked_steps)
     frame0 = eng.Engine.frame
 
     def frame(self):
@@ -431,7 +435,7 @@ def press(run):
         if state is None:
             print(f"NO_STATE: the end of the hold of {spec['of']} is not there")
             return 1
-    hold_until_still(eng, p["still"], steps if spec["lid"] == "longer" else None)
+    hold_until_still(eng, p["still"], p["servo_mean_frames"], steps if spec["lid"] == "longer" else None)
     bed, before = make_bed(eng, p, spec), receipt_of(name)
     if held(before) is None:
         if before is not None and before.get("go_on_from"):
