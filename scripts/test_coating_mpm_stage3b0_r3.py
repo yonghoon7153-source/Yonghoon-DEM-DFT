@@ -1872,6 +1872,11 @@ class TestR3Probe(unittest.TestCase):
 
 
 def _mkexe(path: Path, body: str) -> None:
+    if path.name == "sacct" and "JobID" not in body:
+        # v2.9.3 (R3V9C-P101): asked for two columns (-o JobID,State) the real sacct writes the job's number before its state; a
+        # stand-in that knows states only is asked for them, and every row gets the number that was asked for
+        body = ('case "$*" in *JobID,State*) j=$(printf "%s" "$*" | sed "s/.*-j //; s/ .*//"); a=$("$0" -n -X -P -j "$j" -o State); r=$?\n'
+                '  printf "%s\\n" "$a" | sed "/^$/d; s/^/$j|/"; exit "$r" ;;\nesac\n' + body)
     path.write_text("#" + chr(33) + "/bin/bash\n" + body, encoding="utf-8")
     path.chmod(path.stat().st_mode | stat.S_IXUSR)
 
@@ -12615,6 +12620,350 @@ class TestR3V292Submission(unittest.TestCase):
             self.assertEqual((p.returncode, slurm.submitted(), self._has(mark), (run / _V29_LOCK).exists()),
                              (2, ["700001"], "654321\n", False), p.stdout[-600:])
             self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP another submission .*nothing was submitted")
+
+
+# ---------------------------------------------------------------------------
+# Tool v2.9.3 (2026-12-23): the two verdicts of COAT3B0R3-TOOL-V291-1222 (docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md,
+# ledger R3V9C-P101 / P102, R3V9A-P201).  Two login nodes can give two commands the same process number, and the files of a round of
+# queries were named by it: the end of another job let an arm run again (P101).  A worker that gave up removed the empty attempt
+# folder another one had just made, and a worker whose answer came late did not look whose folder it was (P102).  A batch file that
+# was not written, or was cut, was submitted and run (P201).  Tests first.  Every arm function here is the stand-in: no MPM step is run.
+# ---------------------------------------------------------------------------
+
+
+def _v293_same_number(slurm: _V28Slurm, env: dict, waits: tuple, goes: tuple) -> tuple[int, int, str]:
+    """Two runner commands at once that have the same process number ($$), as on two login nodes: two subshells of one bash.  `waits`
+    is given first; in its query for job 700001 it stops until `goes` has the accounting's answer for the launch, gets its own
+    answer, and stops again until `goes` has ended (Codex account.py; the accounting answers every job alike all the time).
+    -> (exit code of `waits`, exit code of `goes`, what both said)"""
+    d = slurm.d
+    _mkexe(slurm.fake.bin / "sacct", 'j=$(printf "%s" "$*" | sed "s/.*-j //; s/ .*//")\n'
+           f'gate() {{ for i in $(seq 1 1500); do if [ -e "{d}/$1" ]; then return 0; fi; sleep 0.02; done; exit 8; }}\n'
+           'case "$SIDE:$j" in\n'
+           f'  waits:700001) touch "{d}/waiting"; gate first; cat "{d}/state_$j"; touch "{d}/second"; gate finish ;;\n'
+           f'  goes:{_V28_LAUNCH}) cat "{d}/state_$j"; touch "{d}/first"; gate second ;;\n'
+           f'  *) cat "{d}/state_$j" ;;\nesac\n')
+    pair = ('n=$1; shift; a=("${@:1:n}"); shift "$n"\n'
+            '( export SIDE=waits; source "$RUNNER" "${a[@]}" ) > "$S/said_waits" 2>&1 &\np=$!\n'
+            'for i in $(seq 1 1500); do if [ -e "$S/waiting" ]; then break; fi; sleep 0.02; done\n'
+            '( export SIDE=goes; source "$RUNNER" "$@" ) > "$S/said_goes" 2>&1\nr=$?\n'
+            'touch "$S/finish"\nwait "$p"\necho "$? $r"\n')
+    p = subprocess.run(["bash", "-c", pair, "x", str(len(waits)), *waits, *goes], env=dict(env, RUNNER=str(RUNNER), S=str(d)),
+                       capture_output=True, text=True, timeout=600)
+    assert (d / "second").exists(), "the two commands did not meet: " + p.stdout + p.stderr
+    one, two = p.stdout.split()
+    return int(one), int(two), "".join((d / f"said_{x}").read_text(encoding="utf-8") for x in ("waits", "goes"))
+
+
+class TestR3V293Submission(unittest.TestCase):
+    """R3V9C-P101 and the runner's side of R3V9A-P201."""
+
+    @staticmethod
+    def _wrong(run: Path) -> list:
+        """Every line of an accounting text in the run folder that gives the launch a state which is not its own (it FAILED)."""
+        return sorted((p.name, ln) for p in run.rglob("*") if p.is_file() and "accounting" in p.name
+                      for ln in p.read_text(encoding="utf-8").splitlines() if _V28_LAUNCH in ln and "FAILED" not in ln)
+
+    def test_180_two_commands_with_the_same_process_number(self) -> None:
+        """R3V9C-P101 (Codex account.py): the launch FAILED, which gives its arms no rerun; the late first run of R9 is over by
+        TIMEOUT.  'status' on one login node and 'rerun' of R1 on another had the same process number, and so one file for the
+        accounting's answers: the TIMEOUT was read as the launch's, R1 was submitted again and the set ended in PASS.  Expected,
+        whichever of the two waits: no submission, and nowhere a state that is another job's."""
+        drv = _drv()
+        ids = {t: drv.spec_by_tag()[t]["arm_id"] for t in TAGS}
+        again = ("rerun", "--arm", ids["R1"], *_V28_GO)
+        for what, waits, goes in (("status waits, the rerun goes on", ("status",), again), ("the rerun waits, status goes on", again, ("status",))):
+            with self.subTest(what), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v28_folder(drv, Path(td), {**_v28_done(drv, TAGS[1:8]), **_v28_cut(drv, ["R1"], env=drv.env_record())})
+                slurm.over(_V28_LAUNCH, "FAILED")
+                self.assertEqual(_rsh(env, "rerun", "--arm", ids["R9"], *_V28_GO).returncode, 0)
+                self.assertEqual(_v28_job(drv, slurm, "700001")[0], 0)
+                slurm.over("700001", "TIMEOUT")
+                rcs = _v293_same_number(slurm, env, waits, goes)
+                self.assertEqual((slurm.submitted(), dict(zip((waits[0], goes[0]), rcs))), (["700001"], {"status": 0, "rerun": 2}), rcs[2][-900:])
+                self.assertEqual(self._wrong(run), [], "a state of another job")
+                self.assertEqual(_rsh(env, "status").returncode, 0)
+                self.assertEqual(drv.load_accounting(out), {_V28_LAUNCH: "FAILED", "700001": "TIMEOUT"})
+        with self.subTest("no name in the runner is made from the process number alone"):
+            lines = [ln.strip() for ln in RUNNER.read_text(encoding="utf-8").splitlines() if "$$" in ln.split(" # ")[0] and not ln.startswith("#")]
+            self.assertEqual([ln for ln in lines if not ln.startswith("LOCK_NOTE=")], [])
+
+    def test_181_a_state_counts_only_with_the_number_that_was_asked_for(self) -> None:
+        """R3V9C-P101: only the state was asked for and given to the job in question, whoever's it was.  Expected: number and state
+        are read together; one row, and it carries the number that was asked for - anything else is no answer: nothing is recorded
+        and no rerun is allowed."""
+        drv = _drv()
+        aid, j = drv.spec_by_tag()["R1"]["arm_id"], _V28_LAUNCH
+        with tempfile.TemporaryDirectory() as td:
+            slurm, run, out, env = _v28_folder(drv, Path(td), _v28_cut(drv, ["R1"], env=drv.env_record()))
+            raw = slurm.d / "rows"
+            _mkexe(slurm.fake.bin / "sacct", f'case "$*" in *JobID,State*) cat "{raw}" ;; *) sed "s/^[^|]*|//" "{raw}" ;; esac\n')
+            for what, rows in (("another job's row", "700009|TIMEOUT"), ("a longer number", f"{j}4|TIMEOUT"), ("a shorter number", f"{j[:-1]}|TIMEOUT"),
+                               ("more digits before it", f"1{j}|TIMEOUT"), ("a step of the job", f"{j}.batch|TIMEOUT"), ("one of a job array", f"{j}_1|TIMEOUT"),
+                               ("no number", "|TIMEOUT"), ("a blank before it", f" {j}|TIMEOUT"), ("the row twice", f"{j}|TIMEOUT\n{j}|TIMEOUT"),
+                               ("another job's row beside it", f"{j}|TIMEOUT\n700009|COMPLETED"), ("only the number", f"{j}|"), ("no column", "TIMEOUT")):
+                with self.subTest(what):
+                    raw.write_text(rows + "\n", encoding="utf-8")
+                    p = _rsh(env, "status")
+                    self.assertEqual((p.returncode, drv.load_accounting(out)), (0, {}), p.stdout[-300:])
+                    p = _rsh(env, "rerun", "--arm", aid, *_V28_GO)
+                    self.assertEqual((p.returncode, slurm.submitted()), (2, []), p.stdout[-400:])
+            for rows, state in ((f"{j}|TIMEOUT", "TIMEOUT"), (f"{j}|TIMEOUT|", "TIMEOUT"), (f"{j}|CANCELLED by 1000", "CANCELLED"), (f"\n{j}|NODE_FAIL\n", "NODE_FAIL")):
+                with self.subTest(f"control: {rows!r}"):
+                    raw.write_text(rows + "\n", encoding="utf-8")
+                    p = _rsh(env, "status")
+                    self.assertEqual((p.returncode, drv.load_accounting(out)), (0, {j: state}), p.stdout[-300:])
+            self.assertEqual(_rsh(env, "rerun", "--arm", aid, *_V28_GO).returncode, 0)
+
+    def test_182_every_submission_keeps_answers_of_its_own(self) -> None:
+        """R3V9C-P101: the copy of the answers a submission was allowed on, which its job judges on, was named by the attempt and the
+        process number: a later command with the same number replaced it.  Expected: a copy for every submission, and each batch
+        file names its own."""
+        import shlex
+        drv = _drv()
+        for label, suite, cmd in _v29_kinds(drv)[1:]:
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                slurm, run, out, env = _v28_folder(drv, Path(td), suite)
+                slurm.over(_V28_LAUNCH, "TIMEOUT")
+                twice = '( source "$RUNNER" "$@" ); a=$?; echo "CANCELLED|" > "$S/state_700001"; ( source "$RUNNER" "$@" ); echo "RC $a $?"\n'
+                p = subprocess.run(["bash", "-c", twice, "x", *cmd], env=dict(env, RUNNER=str(RUNNER), S=str(slurm.d)), capture_output=True, text=True, timeout=600)
+                self.assertEqual((p.stdout.splitlines()[-1], slurm.submitted()), ("RC 0 0", ["700001", "700002"]), p.stdout[-600:])
+                named = []
+                for jid in slurm.submitted():
+                    argv = shlex.split(next(ln for ln in slurm.script(jid).splitlines() if " --run " in ln))
+                    named.append(argv[argv.index("--accounting") + 1])
+                self.assertEqual(sorted(set(named)), sorted(str(f) for f in run.glob("*.accounting.txt")), named)
+                self.assertEqual([Path(f).read_text(encoding="utf-8").splitlines() for f in named],
+                                 [[f"{_V28_LAUNCH} TIMEOUT"], [f"{_V28_LAUNCH} TIMEOUT", "700001 CANCELLED"]])
+
+    def test_183_a_batch_file_that_is_not_whole_is_not_submitted(self) -> None:
+        """R3V9A-P201 (a): none of the three submitting commands looked whether the batch file had been written: a cut one, or an older
+        one of the same name, went to sbatch.  Expected: nothing is submitted, the lock is given back, and the same command
+        submits when the file can be written."""
+        drv = _drv()
+        r1 = drv.spec_by_tag()["R1"]["arm_id"]
+        names = {"the launch": "r3_slurm.sbatch", "one arm": f"r3_rerun_{r1}_attempt_2.sbatch", "the nine-arm change": "r3_rerun_env.sbatch"}
+        for label, suite, cmd in _v29_kinds(drv):
+            for what in ("cut, and the write reports an error", "cut without a word", "a folder of that name is in the way"):
+                with self.subTest(f"{label}: {what}"), tempfile.TemporaryDirectory() as td:
+                    slurm, run, out, env = _v29_folder(drv, Path(td), suite)
+                    cat = slurm.fake.bin / "cat"   # the text of the batch file is the one thing 'cat' gets on its standard input
+                    if what.startswith("cut"):
+                        _mkexe(cat, f'if [ $# -eq 0 ]; then head -c -30; exit {int("error" in what)}; fi\nexec /bin/cat "$@"\n')
+                    else:
+                        (run / names[label]).mkdir()
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted(), (run / _V29_LOCK).exists()), (2, [], False), p.stdout[-600:])
+                    self.assertRegex(p.stdout.strip().splitlines()[-1], r"^STOP .*batch file.*nothing was submitted")
+                    if what.startswith("cut"):
+                        cat.unlink()
+                    else:
+                        (run / names[label]).rmdir()
+                    p = _rsh(env, *cmd)
+                    self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+                    self.assertEqual((run / names[label]).read_text(encoding="utf-8"), slurm.script("700001"))
+
+
+@contextlib.contextmanager
+def _v293_named(at: Path, act):
+    """act(do) stands for the one storage call that puts the attempt folder `at` under its name; do() is that call (v2.9.2: its mkdir,
+    v2.9.3: the rename of the folder the worker has made for itself)."""
+    real_mkdir, real_rename = Path.mkdir, os.rename
+
+    def mkdir(self, *a, **kw):
+        return real_mkdir(self, *a, **kw) if self != at or kw.get("exist_ok") else act(lambda: real_mkdir(self, *a, **kw))
+
+    def rename(a, b, *x, **kw):
+        return real_rename(a, b, *x, **kw) if Path(b) != at else act(lambda: real_rename(a, b, *x, **kw))
+    with mock.patch.object(Path, "mkdir", mkdir), mock.patch.object(os, "rename", rename):
+        yield
+
+
+class TestR3V293Start(unittest.TestCase):
+    """R3V9C-P102 and the tool's side of R3V9A-P201."""
+
+    @staticmethod
+    def _attempt_2(drv, td: str) -> tuple:
+        """R9's first attempt ended by its wall limit, its second one is next -> (results folder, the arm's folder, the attempt's folder)"""
+        out = Path(td) / "out"
+        _v2_write(drv, out, {"R9": [TestR3V291Start._limit(drv)]})
+        arm = out / drv.spec_by_tag()["R9"]["arm_id"]
+        return out, arm, arm / "attempt_2"
+
+    @staticmethod
+    def _shown(arm: Path) -> dict:
+        """What stands under the name of attempt 2: its folder with everything in it, and its hash note."""
+        return {f: h for f, h in _v28_snap(arm).items() if f.startswith("attempt_2")}
+
+    @staticmethod
+    def _work(drv, out: Path, job: str, ran: list, full: bool = False) -> tuple[str, str]:
+        """One worker's whole way with attempt 2 of R9; ran = the jobs whose arm function was called.  full = the job's log takes no
+        [START] line -> (what the worker returns, its log)"""
+        class Log(io.StringIO):
+            def write(self, text):
+                if full and text.startswith("[START]"):
+                    raise OSError(28, "No space left on device")
+                return super().write(text)
+
+        def make(sp, att):
+            ran.append(job)
+            return make_receipt(drv, sp["tag"], vals=s202_values()[sp["tag"]], attempt=att)
+        log = Log()
+        with _v27_arm(drv, make, job=job), contextlib.redirect_stdout(log):
+            return drv._run_one_worker((drv.spec_by_tag()["R9"], str(out), 2, None))[1], log.getvalue()
+
+    def test_184_a_start_that_fails_leaves_another_workers_folder(self) -> None:
+        """R3V9C-P102 (Codex overlap.py, undo.py): worker A's call for the attempt folder ended with an unclear error in the moment
+        worker B's folder took that name.  A removed it because it was empty; worker C made the attempt again and finished it; B,
+        whose answer came late, computed it a second time over C's records - or, its log full, removed them.  Expected, however B's
+        call ends: the attempt is computed once at most, a finished record keeps every byte, and if nothing was computed nothing
+        stays and the attempt can start later."""
+        import errno
+        drv = _drv()
+        for told in ("success", "an error"):
+            for full in (False, True):
+                with self.subTest(f"B is told late: {told}{', and its log is full' if full else ''}"), tempfile.TemporaryDirectory() as td:
+                    out, arm, at = self._attempt_2(drv, td)
+                    before, ran, lands, seen = _v28_snap(arm), [], [], {}
+
+                    def act(do):
+                        me = os.environ["SLURM_JOB_ID"]
+                        if me == "700001":   # A: B's folder takes the name now; its own call has done nothing
+                            lands.pop()()
+                            raise OSError(errno.EIO, "synthetic")
+                        if me != "700002":
+                            return do()
+                        lands.append(do)     # B: its answer is on the way while A and C go their whole way
+                        seen["A"] = self._work(drv, out, "700001", ran)
+                        seen["C"] = self._work(drv, out, "700003", ran)
+                        seen["then"] = self._shown(arm)
+                        if told == "an error":
+                            raise OSError(errno.EIO, "synthetic")
+                        return None
+                    with _v293_named(at, act):
+                        seen["B"] = self._work(drv, out, "700002", ran, full)
+                    what = {k: v for k, v in seen.items() if k != "then"}
+                    self.assertEqual(seen["A"][0], "NOT_STARTED", what)
+                    self.assertLessEqual(len(ran), 1, f"computed by {ran}: {what}")
+                    if "700003" in ran:
+                        self.assertEqual(self._shown(arm), seen["then"], f"C had finished it: {what}")
+                    if ran:
+                        fin = drv.resolve_suite(drv.load_out(out), accounting={})["per_arm"][arm.name]
+                        self.assertEqual((fin["class"], json.loads((at / drv.RUN_RECORD_NAME).read_text(encoding="utf-8"))["job_id"]), (drv.CLASS_OK, ran[0]), what)
+                    else:
+                        self.assertEqual(_v28_snap(arm), before, what)
+                        self.assertEqual((self._work(drv, out, "700004", ran)[0], ran), ("COMPLETE", ["700004"]))
+
+    def test_185_a_worker_looks_whose_folder_it_is(self) -> None:
+        """R3V9C-P102: the call for the attempt folder says that it is done, but the answer is old: the folder is not this worker's any
+        more, or it cannot be read.  Expected: the worker computes nothing, writes nothing and removes nothing there."""
+        import errno
+        drv = _drv()
+        with self.subTest("the folder was taken away by hand, and another worker has finished the attempt"), tempfile.TemporaryDirectory() as td:
+            out, arm, at = self._attempt_2(drv, td)
+            ran, seen = [], {}
+
+            def act(do):
+                do()
+                if os.environ["SLURM_JOB_ID"] == "700002":
+                    shutil.rmtree(at)
+                    seen["C"] = self._work(drv, out, "700003", ran)
+                    seen["then"] = self._shown(arm)
+            with _v293_named(at, act):
+                res, log = self._work(drv, out, "700002", ran)
+            self.assertEqual((ran, res), (["700003"], "NOT_STARTED"), log)
+            self.assertEqual(self._shown(arm), seen["then"])
+            self.assertEqual(drv.resolve_suite(drv.load_out(out), accounting={})["per_arm"][arm.name]["class"], drv.CLASS_OK)
+        with self.subTest("nothing in the folder can be read"), tempfile.TemporaryDirectory() as td:
+            out, arm, at = self._attempt_2(drv, td)
+            ran, real, there = [], Path.read_bytes, []
+
+            def read(self):
+                if self.parent == at:
+                    raise OSError(errno.EIO, "synthetic")
+                return real(self)
+
+            def act_2(do):
+                do()
+                there.append(sorted(f.name for f in at.iterdir()))
+            with _v293_named(at, act_2), mock.patch.object(Path, "read_bytes", read):
+                res, log = self._work(drv, out, "700002", ran)
+            self.assertEqual((ran, res), ([], "NOT_STARTED"), log)
+            self.assertEqual(sorted(f.name for f in at.iterdir()), there[0], "left as it is")
+            self.assertRegex(log, r"\[NOT_STARTED\] .* attempt_2 .*left alone.*the arm stays closed")
+
+    def test_186_a_line_that_was_cut_computes_nothing(self) -> None:
+        """R3V9A-P201 (b · c): the run line of a batch file, cut behind '--attempt 2', was the line of all nine arms ('--arms' had a
+        default); cut in the word of its reason, it was a change of environment for another reason.  Expected: a line that is cut
+        anywhere computes nothing, writes nothing and takes no marker.  Every cut is read by bash as Slurm would have it read; the
+        interpreter in it is a stand-in that only writes its arguments down, and the tool gets those here, with the stand-in arm."""
+        drv = _drv()
+        cut_all = _v28_cut(drv, TAGS, env=drv.env_record())   # every arm is allowed one rerun
+        kinds = {label: (suite, cmd) for label, suite, cmd in _v29_kinds(drv)}
+        kinds["one arm"] = (cut_all, kinds["one arm"][1])
+        for label, (suite, cmd) in kinds.items():
+            with self.subTest(label), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                slurm, run, out, env = _v29_folder(drv, root, suite)
+                p = _rsh(env, *cmd)
+                self.assertEqual((p.returncode, slurm.submitted()), (0, ["700001"]), p.stdout[-600:])
+                for f in run.glob("*.jobid"):
+                    f.unlink()   # the job has to write its number itself
+                if suite is None:
+                    (run / "jobid.txt").unlink()
+                fake, cuts = root / "interpreter", root / "cuts"
+                cuts.mkdir()
+                _mkexe(fake, 'printf "%s\\0" "$@" > "$CUT.args"\n')
+                txt = slurm.script("700001")
+                self.assertEqual(txt.count(f'"{env["S3R3_PY"]}" -I '), 1)
+                txt = txt.replace(f'"{env["S3R3_PY"]}" -I ', f'"{fake}" -I ')
+                self.assertNotIn(f'"{env["S3R3_PY"]}"', txt, "the real interpreter is not in what bash reads")
+                self.assertTrue(txt.endswith("\n"))
+                first = txt.index(f'"{fake}" -I ') + 1
+                for k in range(first, len(txt) + 1):
+                    (cuts / f"{k:05d}").write_text(txt[:k], encoding="utf-8")
+                subprocess.run(["bash", "-c", 'for f in "$1"/*; do CUT="$f" bash "$f"; done', "x", str(cuts)], capture_output=True, timeout=600)
+                whole = (len(txt) - 1, len(txt))   # the last line end may be missing
+                keep, before = root / "keep", _v28_snap(run)
+                shutil.copytree(run, keep)
+                known, wrong, ran = {}, [], []
+
+                def make(sp, att):
+                    ran.append(sp["tag"])
+                    return make_receipt(drv, sp["tag"], vals=s202_values()[sp["tag"]], attempt=att)
+                for k in range(first, len(txt) + 1):
+                    f = cuts / f"{k:05d}.args"
+                    argv = tuple(f.read_text(encoding="utf-8").split("\0")[:-1]) if f.exists() else None   # None: bash did not come to the interpreter
+                    if argv not in known:
+                        ran.clear()
+                        rc = 2
+                        if argv is not None:
+                            args = list(argv[2:])
+                            if "--workers" in args[:-1]:
+                                args[args.index("--workers") + 1] = "1"
+                            with _v27_arm(drv, make, job="700001"):
+                                try:
+                                    rc = drv.main(args)
+                                except SystemExit as exc:
+                                    rc = exc.code if isinstance(exc.code, int) else 1
+                        known[argv] = (rc != 0 and not ran and _v28_snap(run) == before, rc, len(ran))
+                        if _v28_snap(run) != before:
+                            shutil.rmtree(run)
+                            shutil.copytree(keep, run)
+                    if k not in whole and not known[argv][0]:
+                        wrong.append((txt[k - 40:k], *known[argv][1:]))
+                self.assertGreater(len(known), 20, "the cuts gave different lines")
+                wrong.sort(key=lambda w: -w[2])
+                self.assertEqual((len(wrong), wrong[:3]), (0, []), "cut there: (exit code, arms computed); none computed = it took the marker")
+                want = 1 if label == "one arm" else 9
+                for k in whole:
+                    argv = tuple((cuts / f"{k:05d}.args").read_text(encoding="utf-8").split("\0")[:-1])
+                    self.assertEqual(known[argv], (False, 0, want), "control: the whole line")
+        with self.subTest("by hand, without a word about the arms"), tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out"
+            with _v27_arm(drv):
+                rc = drv.main(["--run", "--out", str(out), "--workers", "1"])
+            self.assertEqual((rc, out.exists()), (2, False))
 
 
 class TestR3Readme(unittest.TestCase):
