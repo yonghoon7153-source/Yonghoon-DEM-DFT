@@ -1207,8 +1207,8 @@ body.re-drawer-locked {
   inset: 0;
   margin: auto;
   width: min(1220px, calc(100vw - 36px));
-  height: min(88vh, 840px);
-  max-height: calc(100vh - 36px);
+  height: min(90vh, 860px);
+  max-height: calc(100vh - 32px);
   z-index: 120;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1253,6 +1253,55 @@ body.re-drawer-locked {
   height: 38px;
   font-size: 12px;
   white-space: nowrap;
+}
+.re-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.re-drawer-nav-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.re-drawer-nav-btn {
+  min-width: 34px;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 720;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+.re-drawer-nav-btn + .re-drawer-nav-btn {
+  border-left: 1px solid var(--line);
+}
+.re-drawer-nav-btn:hover { background: var(--surface); color: var(--re-accent); }
+.re-drawer-nav-btn:focus-visible { outline: 2px solid var(--re-focus-ring-outer); outline-offset: -2px; }
+.re-drawer-star-btn {
+  min-height: 38px;
+  height: 38px;
+  padding: 0 11px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  gap: 4px;
+}
+.re-drawer-star-btn.saved {
+  background: var(--re-warn-bg);
+  border-color: var(--re-warn-border);
+  color: var(--re-warn-ink);
 }
 .re-drawer-close-btn {
   min-width: 38px;
@@ -1339,6 +1388,76 @@ body.re-drawer-locked {
 .re-dong-minimap-box.is-zoomed {
   touch-action: none;
 }
+.re-dong-minimap-box.is-zoomed .re-dong-minimap-svg {
+  cursor: grab;
+}
+.re-dong-minimap-svg[data-mm-dragging="1"] {
+  cursor: grabbing !important;
+}
+.re-map-svg {
+  cursor: grab;
+}
+.re-map-svg[data-panning="1"] {
+  cursor: grabbing !important;
+}
+@keyframes rePinHaloPulse {
+  0%, 100% { opacity: .78; stroke-width: 1.35px; }
+  50% { opacity: .28; stroke-width: 2.2px; }
+}
+.re-mm-pin-halo {
+  animation: rePinHaloPulse 1.8s ease-in-out infinite;
+}
+.re-recent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 11.5px;
+}
+.re-recent-bar[hidden] { display: none; }
+.re-recent-lbl {
+  color: var(--ink-3);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.re-recent-chip {
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 660;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.re-recent-chip:hover { border-color: var(--re-accent); color: var(--re-accent); }
+.re-recent-clear {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 640;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.re-recent-clear:hover { color: var(--ink); background: var(--surface); }
+.re-complex-loan-est {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  padding: 5px 9px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
 .re-mm-status {
   order: -1;
   display: flex;
@@ -1394,12 +1513,12 @@ body.re-drawer-locked {
 }
 .re-dong-minimap-svg {
   width: 100%;
-  height: 410px;
+  height: 365px;
   display: block;
   overflow: hidden;
 }
 .re-dong-minimap-box.is-expanded .re-dong-minimap-svg {
-  height: 550px;
+  height: 480px;
 }
 /* 동 확장 지도 내부 랜드마크(서울숲·석촌호수·남산타워·광교호수공원 등) 핀·라벨 */
 .re-mm-lm-pin {
@@ -2317,6 +2436,8 @@ body.re-drawer-locked {
   .re-mm-expand-btn { min-height: 38px; padding: 4px 11px; font-size: 12px; }
   .re-mm-zbtn { width: 34px; height: 34px; font-size: 16px; }
   .re-mm-key { display: none; }
+  .re-mm-hint { display: none; }
+  .re-drawer-nav-group { display: none; }
 
   /* P2-12 + P2-13: 스크리너 모바일 카드 뷰 — 접근성 트리 헤더 유지 + 실제 DOM 레이블 + colspan 전체 폭! */
   .re-scr-primary-row { grid-template-columns: 1fr auto; }
@@ -2458,5 +2579,6 @@ body[data-market="re"] .ticker-inner::-webkit-scrollbar { display: none; }
 
 /* P2-10: 모션 감소 설정은 모바일 reSheetIn 이후 최종 선언으로 데스크톱·모바일 모두 보장! */
 @media (prefers-reduced-motion: reduce) {
-  .re-drawer.open { animation: none !important; }
+  .re-drawer.open,
+  .re-mm-pin-halo { animation: none !important; }
 }

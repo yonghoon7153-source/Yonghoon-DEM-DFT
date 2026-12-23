@@ -137,6 +137,7 @@
   }
 
   window.computeReMortgagePlan = computeReMortgagePlan;
+  window.computeReMonthlyPayment = monthlyPayment;
 
   /**
    * R2-P0-01: 지역 규제 상태(regulated / partial / non_regulated)별 예산 번들 계산
@@ -146,6 +147,7 @@
    */
   function computeRegionBudgetBundle(baseOpts) {
     const ltvMode = String((baseOpts && baseOpts.ltvMode) || "first");
+    const cashEokVal = Number(baseOpts && baseOpts.cashEok);
     const primary = computeReMortgagePlan(baseOpts || {});
     if (!primary.valid) {
       return { valid: false, error: primary.error, ltvMode };
@@ -155,6 +157,7 @@
       return {
         valid: true,
         ltvMode,
+        cashEok: Number.isFinite(cashEokVal) ? cashEokVal : 0,
         perRegionDiff: true,
         primary,
         nonRegPlan: primary,
@@ -164,6 +167,7 @@
     return {
       valid: true,
       ltvMode,
+      cashEok: Number.isFinite(cashEokVal) ? cashEokVal : 0,
       perRegionDiff: false,
       primary,
       nonRegPlan: primary,
@@ -1098,6 +1102,17 @@
     };
     if (tbody) tbody.addEventListener("click", handleStarClick, true);
     if (cardsEl) cardsEl.addEventListener("click", handleStarClick, true);
+    window.addEventListener("re:watchlistchange", () => {
+      watchlist.clear();
+      try {
+        const rawW = localStorage.getItem(WATCH_KEY);
+        if (rawW) {
+          const arrW = JSON.parse(rawW);
+          if (Array.isArray(arrW)) arrW.forEach((k) => { if (typeof k === "string" && k) watchlist.add(k); });
+        }
+      } catch (_) {}
+      render();
+    });
 
     if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
 

@@ -14,6 +14,146 @@
   const STAGE_W = 1000;
   const STAGE_H = 740;
   const COS_LAT = Math.cos((37.5 * Math.PI) / 180);
+  const RE_WATCHLIST_KEY = "re_watchlist_v1";
+  const RE_RECENT_KEY = "re_recent_v1";
+
+  function readReWatchlist() {
+    const s = new Set();
+    try {
+      if (typeof localStorage === "undefined") return s;
+      const raw = localStorage.getItem(RE_WATCHLIST_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) arr.forEach((k) => { if (typeof k === "string" && k) s.add(k); });
+      }
+    } catch (_) {}
+    return s;
+  }
+
+  function toggleReWatchlist(kb) {
+    const s = readReWatchlist();
+    if (!kb) return false;
+    const next = !s.has(kb);
+    if (next) s.add(kb);
+    else s.delete(kb);
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(RE_WATCHLIST_KEY, JSON.stringify(Array.from(s)));
+      }
+    } catch (_) {}
+    try {
+      if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
+        window.dispatchEvent(new CustomEvent("re:watchlistchange", { detail: { kb, saved: next } }));
+      }
+    } catch (_) {}
+    return next;
+  }
+
+  function readRecentRegions() {
+    try {
+      if (typeof localStorage === "undefined") return [];
+      const raw = localStorage.getItem(RE_RECENT_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter((x) => x && typeof x.kb === "string" && typeof x.name === "string").slice(0, 6) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function renderRecentRegionsBar() {
+    if (typeof document === "undefined") return;
+    const bar = document.getElementById("re-recent-bar");
+    if (!bar) return;
+    const items = readRecentRegions();
+    if (!items.length) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    bar.hidden = false;
+    bar.innerHTML =
+      '<span class="re-recent-lbl">🕒 최근 본 지역:</span>' +
+      items.map((it) => `<button type="button" class="re-recent-chip" data-re-recent-kb="${esc(it.kb)}">${esc(it.name)}</button>`).join("") +
+      '<button type="button" class="re-recent-clear" id="re-recent-clear" aria-label="최근 본 지역 비우기">지우기</button>';
+    bar.querySelectorAll("[data-re-recent-kb]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kb = btn.getAttribute("data-re-recent-kb");
+        if (kb && typeof openRegionDrawer === "function") openRegionDrawer(kb, null, null, btn);
+      });
+    });
+    const clr = document.getElementById("re-recent-clear");
+    if (clr) {
+      clr.addEventListener("click", () => {
+        try { if (typeof localStorage !== "undefined") localStorage.removeItem(RE_RECENT_KEY); } catch (_) {}
+        renderRecentRegionsBar();
+      });
+    }
+  }
+
+  function recordRecentRegion(kb, name, sido) {
+    if (!kb || !name) return;
+    try {
+      if (typeof localStorage === "undefined") return;
+      const cur = readRecentRegions().filter((x) => x.kb !== kb);
+      cur.unshift({ kb: String(kb), name: String(name), sido: String(sido || "") });
+      localStorage.setItem(RE_RECENT_KEY, JSON.stringify(cur.slice(0, 6)));
+    } catch (_) {}
+    renderRecentRegionsBar();
+  }
+
+  function getSiblingRegion(kbCode, sido, delta) {
+    const rawList = state && state.regionsList;
+    const len = typeof readStrictArrayLen === "function" ? readStrictArrayLen(rawList) : (Array.isArray(rawList) ? rawList.length : -1);
+    if (len < 2) return null;
+    const allValid = [];
+    const sameSido = [];
+    for (let i = 0; i < len; i++) {
+      const r = rawList[i];
+      if (!r || typeof r !== "object" || typeof r.kb_code !== "string" || !r.kb_code) continue;
+      allValid.push(r);
+      if (r.sido === sido) sameSido.push(r);
+    }
+    const pool = sameSido.length >= 2 ? sameSido : allValid;
+    if (pool.length < 2) return null;
+    const idx = pool.findIndex((r) => r.kb_code === kbCode);
+    if (idx < 0) return null;
+    return pool[(idx + delta + pool.length) % pool.length] || null;
+  }
+
+  function estimateComplexLoanHtml(saleEok, regStatus) {
+    const b = typeof window !== "undefined" ? window.__RE_BUDGET_BUNDLE : null;
+    if (!b || !b.valid || !b.primary) return "";
+    const p = Number(saleEok);
+    if (!Number.isFinite(p) || p <= 0) return "";
+    const cashEok = Number.isFinite(Number(b.cashEok)) ? Number(b.cashEok) : 0;
+    const closingPct = Number.isFinite(Number(b.primary.closingPct)) ? Number(b.primary.closingPct) : 3.0;
+    const rate = Number.isFinite(Number(b.primary.baseRate)) ? Number(b.primary.baseRate) : 4.4;
+    const years = Number.isFinite(Number(b.primary.years)) ? Number(b.primary.years) : 30;
+    const totalNeedEok = p * (1 + closingPct / 100);
+    const loanNeededEok = Math.max(0, totalNeedEok - cashEok);
+    if (loanNeededEok <= 0.05) {
+      return `<div class="re-complex-loan-est">💵 보유 현금(${cashEok.toFixed(1)}억) 기준 <strong>무대출 매수 가능</strong> (부대비 ${closingPct.toFixed(1)}% 포함)</div>`;
+    }
+    const plan = (regStatus === "regulated" || regStatus === "partial") && b.regPlan ? b.regPlan : b.nonRegPlan || b.primary;
+    const ltvFrac = (Number(plan.ltvPct || 70)) / 100;
+    const tierCapEok = p <= 15 ? 6 : p <= 25 ? 4 : 2;
+    const maxLoanEok = Math.min(p * ltvFrac, tierCapEok);
+    const estLoanEok = Math.min(loanNeededEok, maxLoanEok);
+    const gapCashEok = Math.max(0, loanNeededEok - estLoanEok);
+    const calcMonthly = (typeof window !== "undefined" && typeof window.computeReMonthlyPayment === "function")
+      ? window.computeReMonthlyPayment
+      : (prinWon, rPct, yrs) => {
+          const n = Math.max(12, Math.round(yrs * 12));
+          const r = (rPct / 100) / 12;
+          if (r <= 0) return prinWon / n;
+          const f = Math.pow(1 + r, n);
+          return (prinWon * r * f) / (f - 1);
+        };
+    const mMan = Math.round(calcMonthly(estLoanEok * 1e8, rate, years) / 10000);
+    const extraTxt = gapCashEok >= 0.1 ? ` · <span class="muted">추가 현금 약 ${gapCashEok.toFixed(1)}억 필요</span>` : "";
+    return `<div class="re-complex-loan-est">💳 현금 ${cashEok.toFixed(1)}억 기준 예상 주담대 <strong>${estLoanEok.toFixed(1)}억</strong> · <strong>월 약 ${mMan.toLocaleString()}만</strong> (${rate.toFixed(1)}%·${years}년)${extraTxt}</div>`;
+  }
 
   /* 동별 확장 지도 전용 수도권 67개 구·시 대표 공원·숲·호수·산·명소 랜드마크 (서울숲·석촌호수·올림픽공원·남산타워·여의도공원·두물머리 등) */
   const MINIMAP_LOCAL_LANDMARKS = Object.freeze({
@@ -1187,10 +1327,11 @@
     const isNarrow = typeof window !== "undefined" && window.innerWidth <= 640;
     const denseFactor = k <= 2.2
       ? 1.0
-      : k <= 5.5
+      : k <= 2.8
         ? Math.max(0.88, 1.0 - 0.09 * Math.log2(k / 2.2))
-        : Math.min(1.08, 0.90 + 0.14 * Math.log2(k / 5.5));
-    const subCssPx = ((isNarrow ? 10.2 : 10.4) + (k > 5.0 ? Math.min(1.4, 1.1 * Math.log2(k / 5.0)) : 0)) * fontBoost;
+        : Math.min(1.58, 1.0 + 0.38 * Math.log2(k / 2.8));
+    const subZoomGrow = k <= 2.8 ? 1.0 : Math.min(1.48, 1.0 + 0.28 * Math.log2(k / 2.8));
+    const subCssPx = (isNarrow ? 10.2 : 10.4) * subZoomGrow * fontBoost;
     const placed = [];
     const showSeoul = Boolean(state.layers.seoul);
     const showGg = Boolean(state.layers.gg);
@@ -1482,48 +1623,56 @@
         const nameTxt = t1 ? t1.textContent : "";
         const valTxt = t2 ? t2.textContent : "";
         const wantVal = isSeoul ? (seoulOnly || k >= 1.95) : k >= 1.15;
-        const nameW = estimateTextW(nameTxt, nameScreenFs) * 1.08 + 8;
-        const valW = wantVal ? estimateTextW(valTxt, valScreenFs) * 1.08 + 8 : 0;
         const ownPolys = geom && geom.polys ? geom.polys : null;
         const baseAnchors = geom && geom.anchors && geom.anchors.length ? geom.anchors : [[mx0, my0]];
-        const nameWWorld = nameW / k;
-        const valWWorld = valW / k;
-        const fsNameWorld = nameScreenFs / k;
-        const fsValWorld = valScreenFs / k;
+        const regSteps = k > 2.8 ? [1.0, 0.80, 0.64] : [1.0];
 
         let chosenPos = null;
         let placedWithVal = false;
+        let chosenRegScale = regScale;
         const attempts = wantVal ? [true, false] : [false];
-        for (let ai = 0; ai < attempts.length && !chosenPos; ai++) {
-          const withV = attempts[ai];
-          const w = Math.max(nameW, withV ? valW : 0) + 5;
-          const topOff = nameScreenFs * 1.02 + 3.5;
-          const botOff = withV ? valDyLocal * regScale + valScreenFs * 0.42 + 3.5 : nameScreenFs * 0.36 + 3.5;
-          const h = topOff + botOff;
-          for (let bi = 0; bi < baseAnchors.length && !chosenPos; bi++) {
-            const bx = baseAnchors[bi][0];
-            const by = baseAnchors[bi][1];
-            const [asx, asy] = toScreenPt(bx, by);
-            const nList = bi === 0 ? nudges : [[0, 0], [0, -6], [0, 6], [-8, 0], [8, 0]];
-            for (let ni = 0; ni < nList.length; ni++) {
-              const dx = nList[ni][0];
-              const dy = nList[ni][1];
-              const wx = bx + dx / k;
-              const wy = by + dy / k;
-              // P1-03 + P2-A: 라벨 전체 글리프 폭 + 개별 글자별 경계 안전 여백이 자기 행정구역 폴리곤 안에 엄격히 들어올 때만 배치!
-              if (ownPolys) {
-                if (!rectInsidePolys(wx, wy, nameWWorld, fsNameWorld, ownPolys, nameTxt, k)) continue;
-                if (withV && !rectInsidePolys(wx, wy + (valDyLocal * regScale) / k, valWWorld, fsValWorld, ownPolys, valTxt, k)) continue;
-              }
-              const sx = asx + dx;
-              const sy = asy + dy;
-              if (sx - w / 2 < visRect.minX - 6 || sx + w / 2 > visRect.maxX + 6 || sy - topOff < visRect.minY - 6 || sy + botOff > visRect.maxY + 6) continue;
-              const box = { x: sx - w / 2, y: sy - topOff, w, h };
-              if (!placed.some((p) => rectsOverlap(p, box)) && !allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
-                placed.push(box);
-                chosenPos = [wx, wy];
-                placedWithVal = withV;
-                break;
+        for (let si = 0; si < regSteps.length && !chosenPos; si++) {
+          const curRegScale = regScale * regSteps[si];
+          const curNameFs = 14 * curRegScale;
+          const curValFs = 12 * curRegScale;
+          const nameW = estimateTextW(nameTxt, curNameFs) * 1.08 + 8;
+          const valW = wantVal ? estimateTextW(valTxt, curValFs) * 1.08 + 8 : 0;
+          const nameWWorld = nameW / k;
+          const valWWorld = valW / k;
+          const fsNameWorld = curNameFs / k;
+          const fsValWorld = curValFs / k;
+          for (let ai = 0; ai < attempts.length && !chosenPos; ai++) {
+            const withV = attempts[ai];
+            const w = Math.max(nameW, withV ? valW : 0) + 5;
+            const topOff = curNameFs * 1.02 + 3.5;
+            const botOff = withV ? valDyLocal * curRegScale + curValFs * 0.42 + 3.5 : curNameFs * 0.36 + 3.5;
+            const h = topOff + botOff;
+            for (let bi = 0; bi < baseAnchors.length && !chosenPos; bi++) {
+              const bx = baseAnchors[bi][0];
+              const by = baseAnchors[bi][1];
+              const [asx, asy] = toScreenPt(bx, by);
+              const nList = bi === 0 ? nudges : [[0, 0], [0, -6], [0, 6], [-8, 0], [8, 0]];
+              for (let ni = 0; ni < nList.length; ni++) {
+                const dx = nList[ni][0];
+                const dy = nList[ni][1];
+                const wx = bx + dx / k;
+                const wy = by + dy / k;
+                // P1-03 + P2-A: 라벨 전체 글리프 폭 + 개별 글자별 경계 안전 여백이 자기 행정구역 폴리곤 안에 엄격히 들어올 때만 배치!
+                if (ownPolys) {
+                  if (!rectInsidePolys(wx, wy, nameWWorld, fsNameWorld, ownPolys, nameTxt, k)) continue;
+                  if (withV && !rectInsidePolys(wx, wy + (valDyLocal * curRegScale) / k, valWWorld, fsValWorld, ownPolys, valTxt, k)) continue;
+                }
+                const sx = asx + dx;
+                const sy = asy + dy;
+                if (sx - w / 2 < visRect.minX - 6 || sx + w / 2 > visRect.maxX + 6 || sy - topOff < visRect.minY - 6 || sy + botOff > visRect.maxY + 6) continue;
+                const box = { x: sx - w / 2, y: sy - topOff, w, h };
+                if (!placed.some((p) => rectsOverlap(p, box)) && !allStationDotBoxes.some((d) => rectsOverlap(d, box))) {
+                  placed.push(box);
+                  chosenPos = [wx, wy];
+                  placedWithVal = withV;
+                  chosenRegScale = curRegScale;
+                  break;
+                }
               }
             }
           }
@@ -1533,7 +1682,7 @@
           return;
         }
         n.style.display = "";
-        const sc = regScale / k;
+        const sc = chosenRegScale / k;
         n.setAttribute(
           "transform",
           `translate(${chosenPos[0].toFixed(2)},${chosenPos[1].toFixed(2)}) scale(${sc.toFixed(4)})`
@@ -6736,7 +6885,7 @@
 
     // 2c. 동별 확장 지도 내부 대표 랜드마크(서울숲·석촌호수·올림픽공원·남산타워·광교호수공원·두물머리 등)
     const mmLandmarkItems = [];
-    const localLmList = (initialKb && MINIMAP_LOCAL_LANDMARKS[initialKb]) ? MINIMAP_LOCAL_LANDMARKS[initialKb] : [];
+    const localLmList = (typeof MINIMAP_LOCAL_LANDMARKS !== "undefined" && initialKb && MINIMAP_LOCAL_LANDMARKS[initialKb]) ? MINIMAP_LOCAL_LANDMARKS[initialKb] : [];
     const fallbackGeoLms = (!localLmList.length && _mmGeoSrc)
       ? _mmCopyArr(_mmGeoSrc.landmarks).filter((lm) => lm && lm.kb === initialKb)
       : [];
@@ -6946,6 +7095,9 @@
       g.appendChild(svgEl("circle", { r: isSelectedCx ? "5.0" : "4.5", fill: fillCol, stroke: "#fff", "stroke-width": "1.0" }));
       // Chrome 최소 글꼴(10px) 클램프 회피: font-size="12" + scale(0.66)로 핀 숫자가 원 중앙에 깔끔히 정착!
       g.appendChild(svgEl("text", { y: "4.2", "text-anchor": "middle", fill: "#fff", "font-size": "12", "font-weight": "700", transform: "scale(0.66)" }, String(item.idx + 1)));
+      if (isSelectedCx) {
+        g.appendChild(svgEl("circle", { class: "re-mm-pin-halo", r: "8.2", fill: "none", stroke: "#DC2626", "stroke-width": "1.35", "pointer-events": "none" }));
+      }
 
       const pinStatusMsg = `#${item.idx + 1} ${cxNameStr} · ${item.dongName} · 추정 ${cxSaleNum.toFixed(1)}억 (전세 ${cxJeonseNum.toFixed(1)}억) · ${cxStationStr}`;
       g.appendChild(svgEl("title", null, `${cxNameStr} (${item.dongName}) · 참고 ${cxSaleNum}억 / 전세 ${cxJeonseNum}억 · ${cxStationStr}`));
@@ -7007,7 +7159,13 @@
     if (isStaleRender()) return;
     container.appendChild(svg);
 
-    // P1-10 + P2-D: 동일 지역에서는 줌 배율(mmK)을 유지하되, 선택된 단지 핀이 확대 뷰 밖이면 최소 이동으로 가시 영역에 표시!
+    // P1-10 + P2-D + 카드/동 탭 클릭 시 자동 확대·포커스 편의 기능: 동일 지역 배율 유지 + 1.0× 상태에서 카드/동 클릭 시 자연스럽게 포커스!
+    const wantAutoCx = Boolean(state && state._autoFocusComplex);
+    const wantAutoDong = Boolean(state && state._autoFocusDong);
+    if (state) {
+      state._autoFocusComplex = false;
+      state._autoFocusDong = false;
+    }
     let mmK = 1;
     let mmTx = 0;
     let mmTy = 0;
@@ -7017,8 +7175,51 @@
       mmTx = Number.isFinite(state.mmView.tx) ? state.mmView.tx : 0;
       // R21-P2-06: 뷰포트 높이 불변(prevH === H) 시 불필요한 *H/prevH 부동소수점 오차(1 ULP) 없이 원본 mmTy 비트 일치 보존!
       mmTy = Number.isFinite(state.mmView.ty) ? (prevH === H ? state.mmView.ty : (state.mmView.ty * H) / prevH) : 0;
-      // R20-P2-02: 자동 세대 승급 보존 새로고침 중에는 사용자의 확대·이동 위치(mmTx, mmTy)와 포커스된 핀 가시성을 강제 리센터링으로 덮어쓰지 않고 그대로 유지!
-      if (mmK > 1.01 && !(state && state._preserveExactMmView)) {
+    }
+    if (!(state && state._preserveExactMmView)) {
+      if (wantAutoCx) {
+        const selPin = pinItems.find((p) => p.isSelectedCx) || null;
+        if (selPin) {
+          if (mmK < 2.2) mmK = 2.2;
+          mmTx = W / 2 - selPin.px * mmK;
+          mmTy = H / 2 - selPin.py * mmK;
+        }
+      } else if (wantAutoDong) {
+        if (!activeDongName) {
+          mmK = 1;
+          mmTx = 0;
+          mmTy = 0;
+        } else {
+          const dongPins = pinItems.filter((p) => p.isActiveDong);
+          if (dongPins.length) {
+            if (mmK < 1.9) {
+              let sxSum = 0, sySum = 0;
+              dongPins.forEach((p) => { sxSum += p.px; sySum += p.py; });
+              const cxD = sxSum / dongPins.length;
+              const cyD = sySum / dongPins.length;
+              mmK = 1.9;
+              mmTx = W / 2 - cxD * mmK;
+              mmTy = H / 2 - cyD * mmK;
+            } else {
+              const initVisD = mmVisibleViewBoxRect();
+              const padXD = Math.min(36, (initVisD.maxX - initVisD.minX) * 0.2);
+              const padYD = Math.min(36, (initVisD.maxY - initVisD.minY) * 0.2);
+              const anyVisD = dongPins.some((p) => {
+                const sx = p.px * mmK + mmTx, sy = p.py * mmK + mmTy;
+                return sx >= initVisD.minX + 12 && sx <= initVisD.maxX - 12 && sy >= initVisD.minY + 12 && sy <= initVisD.maxY - 12;
+              });
+              if (!anyVisD) {
+                const fp = dongPins[0];
+                const fx = fp.px * mmK + mmTx, fy = fp.py * mmK + mmTy;
+                if (fx < initVisD.minX + padXD) mmTx += initVisD.minX + padXD - fx;
+                else if (fx > initVisD.maxX - padXD) mmTx -= fx - (initVisD.maxX - padXD);
+                if (fy < initVisD.minY + padYD) mmTy += initVisD.minY + padYD - fy;
+                else if (fy > initVisD.maxY - padYD) mmTy -= fy - (initVisD.maxY - padYD);
+              }
+            }
+          }
+        }
+      } else if (mmK > 1.01) {
         const initVis = mmVisibleViewBoxRect();
         const padX = Math.min(36, (initVis.maxX - initVis.minX) * 0.2);
         const padY = Math.min(36, (initVis.maxY - initVis.minY) * 0.2);
@@ -7242,12 +7443,12 @@
         return true;
       };
 
-      // 2) P1-05 + R6-P2-01: 선택 단지(isSelectedCx) 최우선 배치 + 박스 충돌 및 역 지시선 비접촉(0건) 엄격 검사!
+      // 2) P1-05 + R6-P2-01 + 줌 연동 글자 확대: 평소(1.0×)엔 작고 깔끔하게, 확대(2×~5×)할수록 글씨가 자연스럽게 커지도록 배치!
       gCallouts.innerHTML = "";
-      const cxCssPx = (mmK >= 1.8 ? 11.0 : 10.4) * fBoost;
+      const mmCxZoom = mmK <= 1.01 ? 1.0 : Math.min(1.90, Math.pow(mmK, 0.40));
+      const cxCssPx = 10.2 * mmCxZoom * fBoost;
       const cxScale = (cxCssPx * invPx) / 12;
-      const cxStageFs = 12 * cxScale;
-      const cxH = cxStageFs * 1.24 + 5;
+      const cxSteps = mmK > 1.05 ? [1.0, 0.82, 0.68] : [1.0];
 
       const calloutQueue = ordered.slice().sort((a, b) => {
         const pa = (a.isSelectedCx ? 4 : 0) + (a.isActiveDong ? 2 : 0) + (a.isFlagship ? 1 : 0);
@@ -7274,86 +7475,96 @@
 
         let chosen = null;
         let chosenLbl = lblVariants[0];
-        for (let vi = 0; vi < lblVariants.length && !chosen; vi++) {
-          const lbl = lblVariants[vi];
-          const estW = mmTextW(lbl, cxStageFs) + 12;
-          const minLx = estW / 2 + 4;
-          const maxLx = W - estW / 2 - 4;
-          const minLy = cxStageFs + 4;
-          const maxLy = H - 5;
-          const tryPos = (rawLx, rawLy, requireCleanLeader) => {
-            const lx = Math.max(minLx, Math.min(maxLx, rawLx));
-            const ly = Math.max(minLy, Math.min(maxLy, rawLy));
-            const box = { x: lx - estW / 2, y: ly - cxStageFs * 0.96 - 2, w: estW, h: cxH };
-            if (placed.some((b) => rectsOverlap(b, box))) return null;
-            const dScr = Math.hypot(lx - sx, ly - 3 - sy);
-            const wLx = (lx - mmTx) / mmK;
-            const wLy = (ly - mmTy) / mmK;
-            const cleanLead = dScr <= 18 || leaderClearsStations(item.px, item.py, wLx, wLy);
-            if (requireCleanLeader && !cleanLead) return null;
-            return { lx, ly, box, cleanLead };
-          };
-          const candidates = [
-            { dx: 0, dy: -17 },
-            { dx: 0, dy: 23 },
-            { dx: estW / 2 + 14, dy: 3 },
-            { dx: -(estW / 2 + 14), dy: 3 },
-            { dx: estW / 2 + 14, dy: -17 },
-            { dx: -(estW / 2 + 14), dy: -17 },
-            { dx: estW / 2 + 14, dy: 22 },
-            { dx: -(estW / 2 + 14), dy: 22 },
-            { dx: 0, dy: -34 },
-            { dx: 0, dy: 38 },
-            { dx: estW / 2 + 26, dy: -31 },
-            { dx: -(estW / 2 + 26), dy: -31 },
-            { dx: estW / 2 + 26, dy: 34 },
-            { dx: -(estW / 2 + 26), dy: 34 },
-            { dx: estW / 2 + 40, dy: 3 },
-            { dx: -(estW / 2 + 40), dy: 3 },
-            { dx: 0, dy: -50 },
-            { dx: 0, dy: 54 },
-            { dx: estW / 2 + 40, dy: -26 },
-            { dx: -(estW / 2 + 40), dy: -26 },
-            { dx: estW / 2 + 40, dy: 28 },
-            { dx: -(estW / 2 + 40), dy: 28 },
-            { dx: estW / 2 + 22, dy: -48 },
-            { dx: -(estW / 2 + 22), dy: -48 },
-            { dx: estW / 2 + 22, dy: 50 },
-            { dx: -(estW / 2 + 22), dy: 50 },
-            { dx: 0, dy: -66 },
-            { dx: 0, dy: 68 },
-          ];
-          for (let ci = 0; ci < candidates.length; ci++) {
-            const hit = tryPos(sx + candidates[ci].dx, sy + candidates[ci].dy, true);
-            if (hit) {
-              chosen = hit;
-              chosenLbl = lbl;
-              break;
+        let chosenCxScale = cxScale;
+        for (let si = 0; si < cxSteps.length && !chosen; si++) {
+          const curCxScale = cxScale * cxSteps[si];
+          const cxStageFs = 12 * curCxScale;
+          const cxH = cxStageFs * 1.24 + 5;
+          const dyLift = Math.max(17, Math.round(cxStageFs * 1.45));
+          const dyDrop = Math.max(23, Math.round(cxStageFs * 1.95));
+          for (let vi = 0; vi < lblVariants.length && !chosen; vi++) {
+            const lbl = lblVariants[vi];
+            const estW = mmTextW(lbl, cxStageFs) + 12;
+            const minLx = estW / 2 + 4;
+            const maxLx = W - estW / 2 - 4;
+            const minLy = cxStageFs + 4;
+            const maxLy = H - 5;
+            const tryPos = (rawLx, rawLy, requireCleanLeader) => {
+              const lx = Math.max(minLx, Math.min(maxLx, rawLx));
+              const ly = Math.max(minLy, Math.min(maxLy, rawLy));
+              const box = { x: lx - estW / 2, y: ly - cxStageFs * 0.96 - 2, w: estW, h: cxH };
+              if (placed.some((b) => rectsOverlap(b, box))) return null;
+              const dScr = Math.hypot(lx - sx, ly - 3 - sy);
+              const wLx = (lx - mmTx) / mmK;
+              const wLy = (ly - mmTy) / mmK;
+              const cleanLead = dScr <= 18 || leaderClearsStations(item.px, item.py, wLx, wLy);
+              if (requireCleanLeader && !cleanLead) return null;
+              return { lx, ly, box, cleanLead };
+            };
+            const candidates = [
+              { dx: 0, dy: -dyLift },
+              { dx: 0, dy: dyDrop },
+              { dx: estW / 2 + 14, dy: 3 },
+              { dx: -(estW / 2 + 14), dy: 3 },
+              { dx: estW / 2 + 14, dy: -dyLift },
+              { dx: -(estW / 2 + 14), dy: -dyLift },
+              { dx: estW / 2 + 14, dy: dyDrop - 1 },
+              { dx: -(estW / 2 + 14), dy: dyDrop - 1 },
+              { dx: 0, dy: -(dyLift + 17) },
+              { dx: 0, dy: dyDrop + 15 },
+              { dx: estW / 2 + 26, dy: -(dyLift + 14) },
+              { dx: -(estW / 2 + 26), dy: -(dyLift + 14) },
+              { dx: estW / 2 + 26, dy: dyDrop + 11 },
+              { dx: -(estW / 2 + 26), dy: dyDrop + 11 },
+              { dx: estW / 2 + 40, dy: 3 },
+              { dx: -(estW / 2 + 40), dy: 3 },
+              { dx: 0, dy: -(dyLift + 33) },
+              { dx: 0, dy: dyDrop + 31 },
+              { dx: estW / 2 + 40, dy: -(dyLift + 9) },
+              { dx: -(estW / 2 + 40), dy: -(dyLift + 9) },
+              { dx: estW / 2 + 40, dy: dyDrop + 5 },
+              { dx: -(estW / 2 + 40), dy: dyDrop + 5 },
+              { dx: estW / 2 + 22, dy: -(dyLift + 31) },
+              { dx: -(estW / 2 + 22), dy: -(dyLift + 31) },
+              { dx: estW / 2 + 22, dy: dyDrop + 27 },
+              { dx: -(estW / 2 + 22), dy: dyDrop + 27 },
+              { dx: 0, dy: -(dyLift + 49) },
+              { dx: 0, dy: dyDrop + 45 },
+            ];
+            for (let ci = 0; ci < candidates.length; ci++) {
+              const hit = tryPos(sx + candidates[ci].dx, sy + candidates[ci].dy, true);
+              if (hit) {
+                chosen = hit;
+                chosenLbl = lbl;
+                chosenCxScale = curCxScale;
+                break;
+              }
             }
-          }
-          // 선택 단지가 밀집 핀·역으로 근거리 슬롯에 못 들어가면 전체 캔버스 격자 탐색으로 충돌·역지시선 0건 외부 콜아웃 배치!
-          if (!chosen && item.isSelectedCx && maxLx > minLx && maxLy > minLy) {
-            for (const reqLead of [true, false]) {
-              let bestFree = null;
-              let bestDist = 1e9;
-              const cols = 12, rows = 9;
-              for (let gx = 0; gx <= cols; gx++) {
-                const rx = minLx + ((maxLx - minLx) * gx) / cols;
-                for (let gy = 0; gy <= rows; gy++) {
-                  const ry = minLy + ((maxLy - minLy) * gy) / rows;
-                  const hit = tryPos(rx, ry, reqLead);
-                  if (!hit) continue;
-                  const d_ = Math.hypot(hit.lx - sx, hit.ly - sy);
-                  if (d_ < bestDist) {
-                    bestDist = d_;
-                    bestFree = hit;
+            // 선택 단지가 밀집 핀·역으로 근거리 슬롯에 못 들어가면 전체 캔버스 격자 탐색으로 충돌·역지시선 0건 외부 콜아웃 배치!
+            if (!chosen && item.isSelectedCx && maxLx > minLx && maxLy > minLy) {
+              for (const reqLead of [true, false]) {
+                let bestFree = null;
+                let bestDist = 1e9;
+                const cols = 12, rows = 9;
+                for (let gx = 0; gx <= cols; gx++) {
+                  const rx = minLx + ((maxLx - minLx) * gx) / cols;
+                  for (let gy = 0; gy <= rows; gy++) {
+                    const ry = minLy + ((maxLy - minLy) * gy) / rows;
+                    const hit = tryPos(rx, ry, reqLead);
+                    if (!hit) continue;
+                    const d_ = Math.hypot(hit.lx - sx, hit.ly - sy);
+                    if (d_ < bestDist) {
+                      bestDist = d_;
+                      bestFree = hit;
+                    }
                   }
                 }
-              }
-              if (bestFree) {
-                chosen = bestFree;
-                chosenLbl = lbl;
-                break;
+                if (bestFree) {
+                  chosen = bestFree;
+                  chosenLbl = lbl;
+                  chosenCxScale = curCxScale;
+                  break;
+                }
               }
             }
           }
@@ -7383,19 +7594,19 @@
               y: "0",
               "text-anchor": "middle",
               class: "re-station-label re-mm-cx-lbl" + (item.isSelectedCx ? " is-selected" : ""),
-              transform: `translate(${worldLx.toFixed(2)},${worldLy.toFixed(2)}) scale(${(cxScale / mmK).toFixed(4)})`,
+              transform: `translate(${worldLx.toFixed(2)},${worldLy.toFixed(2)}) scale(${(chosenCxScale / mmK).toFixed(4)})`,
               "pointer-events": "none",
             }, chosenLbl)
           );
         }
       });
 
-      // 3) P1-03: 각 구·시 내부 작은 동 이름 라벨 — 서울은 반드시 자기 행정동 폴리곤 내부 엄격 검증!
+      // 3) P1-03 + 줌 연동 글자 확대: 평소(1.0×)엔 작게 정돈되고, 확대할수록 동 크기에 맞춰 시원하게 커짐(좁은 동은 자동 단계 맞춤)!
       gDongLabels.innerHTML = "";
-      const dongCssPx = (mmK >= 2.2 ? 10.2 : mmK >= 1.4 ? 9.4 : 8.8) * fBoost;
+      const mmDongZoom = mmK <= 1.01 ? 1.0 : Math.min(2.45, Math.pow(mmK, 0.56));
+      const dongCssPx = 8.6 * mmDongZoom * fBoost;
       const dScale = (dongCssPx * invPx) / 12;
-      const dStageFs = 12 * dScale;
-      const dH = dStageFs * 1.24 + 5;
+      const dongSteps = mmK > 1.05 ? [1.0, 0.80, 0.64, 0.52] : [1.0];
       const dongNudgesSeoul = [
         [0, 0],
         [0, -5],
@@ -7430,30 +7641,35 @@
       ];
 
       dongLabelCands.forEach((dc) => {
-        const dw = mmTextW(dc.text, dStageFs) * 1.08 + 8;
-        const dwWorld = dw / mmK;
-        const dFsWorld = dStageFs / mmK;
         const nudges = dc.isGgCluster ? dongNudgesGg : dongNudgesSeoul;
         const anchorList = !dc.isGgCluster && dc.anchors && dc.anchors.length ? dc.anchors : [[dc.x, dc.y]];
         let chosen = null;
-        for (let ai = 0; ai < anchorList.length && !chosen; ai++) {
-          const [sx0, sy0] = toScr(anchorList[ai][0], anchorList[ai][1]);
-          if (sx0 < mmVis.minX + 4 || sx0 > mmVis.maxX - 4 || sy0 < mmVis.minY + 6 || sy0 > mmVis.maxY - 4) continue;
-          const nList = ai === 0 ? nudges : [[0, 0], [0, -5], [0, 5], [-6, 0], [6, 0]];
-          for (let ni = 0; ni < nList.length; ni++) {
-            const sx = sx0 + nList[ni][0];
-            const sy = sy0 + nList[ni][1];
-            if (sx - dw / 2 < mmVis.minX + 3 || sx + dw / 2 > mmVis.maxX - 3 || sy - dStageFs < mmVis.minY + 3 || sy + 4 > mmVis.maxY - 3) continue;
-            const wx = (sx - mmTx) / mmK;
-            const wy = (sy - mmTy) / mmK;
-            // P1-03 + P2-A: 서울 동 이름 개별 글자·경계 안전 여백이 자기 행정동 폴리곤 내부일 때만 배치!
-            if (!dc.isGgCluster && dc.polys && dc.polys.length) {
-              if (!mmRectInsidePolys(wx, wy, dwWorld, dFsWorld, dc.polys, dc.text, mmK)) continue;
-            }
-            const box = { x: sx - dw / 2, y: sy - dStageFs * 0.96 - 2, w: dw, h: dH };
-            if (!placed.some((b) => rectsOverlap(b, box))) {
-              chosen = { sx, sy, wx, wy, box };
-              break;
+        for (let si = 0; si < dongSteps.length && !chosen; si++) {
+          const curDScale = dScale * dongSteps[si];
+          const curStageFs = 12 * curDScale;
+          const curDH = curStageFs * 1.24 + 5;
+          const dw = mmTextW(dc.text, curStageFs) * 1.08 + 8;
+          const dwWorld = dw / mmK;
+          const dFsWorld = curStageFs / mmK;
+          for (let ai = 0; ai < anchorList.length && !chosen; ai++) {
+            const [sx0, sy0] = toScr(anchorList[ai][0], anchorList[ai][1]);
+            if (sx0 < mmVis.minX + 4 || sx0 > mmVis.maxX - 4 || sy0 < mmVis.minY + 6 || sy0 > mmVis.maxY - 4) continue;
+            const nList = ai === 0 ? nudges : [[0, 0], [0, -5], [0, 5], [-6, 0], [6, 0]];
+            for (let ni = 0; ni < nList.length; ni++) {
+              const sx = sx0 + nList[ni][0];
+              const sy = sy0 + nList[ni][1];
+              if (sx - dw / 2 < mmVis.minX + 3 || sx + dw / 2 > mmVis.maxX - 3 || sy - curStageFs < mmVis.minY + 3 || sy + 4 > mmVis.maxY - 3) continue;
+              const wx = (sx - mmTx) / mmK;
+              const wy = (sy - mmTy) / mmK;
+              // P1-03 + P2-A: 서울 동 이름 개별 글자·경계 안전 여백이 자기 행정동 폴리곤 내부일 때만 배치!
+              if (!dc.isGgCluster && dc.polys && dc.polys.length) {
+                if (!mmRectInsidePolys(wx, wy, dwWorld, dFsWorld, dc.polys, dc.text, mmK)) continue;
+              }
+              const box = { x: sx - dw / 2, y: sy - curStageFs * 0.96 - 2, w: dw, h: curDH };
+              if (!placed.some((b) => rectsOverlap(b, box))) {
+                chosen = { sx, sy, wx, wy, box, scale: curDScale };
+                break;
+              }
             }
           }
         }
@@ -7466,32 +7682,20 @@
             y: "0",
             "text-anchor": "middle",
             class: cls,
-            transform: `translate(${chosen.wx.toFixed(2)},${chosen.wy.toFixed(2)}) scale(${(dScale / mmK).toFixed(4)})`,
+            transform: `translate(${chosen.wx.toFixed(2)},${chosen.wy.toFixed(2)}) scale(${(chosen.scale / mmK).toFixed(4)})`,
             "pointer-events": "none",
           }, dc.text)
         );
       });
 
-      // 4) 동 확장 지도 내부 랜드마크(서울숲·석촌호수·올림픽공원·남산타워·두물머리 등) 아이콘 역스케일 + 비겹침 라벨!
+      // 4) 동 확장 지도 내부 랜드마크(서울숲·석촌호수·올림픽공원·남산타워·두물머리 등) 아이콘·라벨 줌 연동 확대 + 비겹침 배치!
       if (mmLandmarkItems.length) {
         gMmLmLabels.innerHTML = "";
-        const lmPinScale = mmK <= 1.01 ? 1.0 : Math.min(1.14, 1.0 + 0.1 * Math.log2(mmK));
-        const lmCssPx = (mmK >= 2.0 ? 10.0 : mmK >= 1.4 ? 9.4 : 8.9) * fBoost;
+        const lmPinScale = mmK <= 1.01 ? 1.0 : Math.min(1.65, Math.pow(mmK, 0.31));
+        const mmLmZoom = mmK <= 1.01 ? 1.0 : Math.min(2.15, Math.pow(mmK, 0.48));
+        const lmCssPx = 8.8 * mmLmZoom * fBoost;
         const lmScale = (lmCssPx * invPx) / 12;
-        const lmStageFs = 12 * lmScale;
-        const lmH = lmStageFs * 1.24 + 4;
-        const lmOffsets = [
-          [0, -9],
-          [0, 13],
-          [1, 3],
-          [-1, 3],
-          [0, -15],
-          [0, 19],
-          [1, -8],
-          [-1, -8],
-          [1, 11],
-          [-1, 11],
-        ];
+        const lmSteps = mmK > 1.05 ? [1.0, 0.80, 0.65] : [1.0];
         mmLandmarkItems.forEach((lm) => {
           if (mmK <= 1.01) {
             lm.g.setAttribute("transform", `translate(${lm.x.toFixed(2)},${lm.y.toFixed(2)})`);
@@ -7510,18 +7714,38 @@
             }
             return;
           }
-          const ltw = mmTextW(lm.name, lmStageFs) * 1.06 + 8;
           let picked = null;
-          for (let oi = 0; oi < lmOffsets.length; oi++) {
-            const oxSign = lmOffsets[oi][0];
-            const oyOff = lmOffsets[oi][1];
-            const cxScr = lsx + (oxSign === 0 ? 0 : oxSign * (ltw / 2 + 7));
-            const cyScr = lsy + oyOff;
-            if (cxScr - ltw / 2 < mmVis.minX + 3 || cxScr + ltw / 2 > mmVis.maxX - 3 || cyScr - lmStageFs < mmVis.minY + 3 || cyScr + 4 > mmVis.maxY - 3) continue;
-            const box = { x: cxScr - ltw / 2, y: cyScr - lmStageFs * 0.96 - 2, w: ltw, h: lmH };
-            if (!placed.some((b) => rectsOverlap(b, box))) {
-              picked = { wx: (cxScr - mmTx) / mmK, wy: (cyScr - mmTy) / mmK, box };
-              break;
+          for (let si = 0; si < lmSteps.length && !picked; si++) {
+            const curLmScale = lmScale * lmSteps[si];
+            const curLmFs = 12 * curLmScale;
+            const curLmH = curLmFs * 1.24 + 4;
+            const ltw = mmTextW(lm.name, curLmFs) * 1.06 + 8;
+            const upOff = Math.max(9, Math.round(6 * lmPinScale + curLmFs * 0.35));
+            const dnOff = Math.max(13, Math.round(6 * lmPinScale + curLmFs * 0.95));
+            const sidePad = Math.max(7, Math.round(6 * lmPinScale + 3));
+            const lmOffsets = [
+              [0, -upOff],
+              [0, dnOff],
+              [1, 3],
+              [-1, 3],
+              [0, -(upOff + 7)],
+              [0, dnOff + 7],
+              [1, -upOff],
+              [-1, -upOff],
+              [1, dnOff - 2],
+              [-1, dnOff - 2],
+            ];
+            for (let oi = 0; oi < lmOffsets.length; oi++) {
+              const oxSign = lmOffsets[oi][0];
+              const oyOff = lmOffsets[oi][1];
+              const cxScr = lsx + (oxSign === 0 ? 0 : oxSign * (ltw / 2 + sidePad));
+              const cyScr = lsy + oyOff;
+              if (cxScr - ltw / 2 < mmVis.minX + 3 || cxScr + ltw / 2 > mmVis.maxX - 3 || cyScr - curLmFs < mmVis.minY + 3 || cyScr + 4 > mmVis.maxY - 3) continue;
+              const box = { x: cxScr - ltw / 2, y: cyScr - curLmFs * 0.96 - 2, w: ltw, h: curLmH };
+              if (!placed.some((b) => rectsOverlap(b, box))) {
+                picked = { wx: (cxScr - mmTx) / mmK, wy: (cyScr - mmTy) / mmK, box, scale: curLmScale };
+                break;
+              }
             }
           }
           if (!picked) return;
@@ -7533,7 +7757,7 @@
               y: "0",
               "text-anchor": "middle",
               class: lCls,
-              transform: `translate(${picked.wx.toFixed(2)},${picked.wy.toFixed(2)}) scale(${(lmScale / mmK).toFixed(4)})`,
+              transform: `translate(${picked.wx.toFixed(2)},${picked.wy.toFixed(2)}) scale(${(picked.scale / mmK).toFixed(4)})`,
               "pointer-events": "none",
             }, lm.name)
           );
@@ -7666,6 +7890,11 @@
         pStack.appendChild(pb);
       });
       toolbar.appendChild(pStack);
+
+      const hintEl = document.createElement("span");
+      hintEl.className = "re-mm-hint";
+      hintEl.textContent = "휠·더블클릭 확대 · 드래그 이동 · 랜드마크·역 클릭";
+      toolbar.appendChild(hintEl);
 
       const ctrlRow = document.createElement("div");
       ctrlRow.className = "re-mm-ctrl-row";
@@ -7966,15 +8195,16 @@
         renderDynamicLabelsAndZoom();
       };
       const onMmDblClick = (ev) => {
-        if (ev.target && ev.target.closest && ev.target.closest('[role="button"]')) return;
+        if (ev.target && ev.target.closest && ev.target.closest("[data-pin-complex], .re-mm-station-dot, .re-mm-lm-pin")) return;
         const [cx, cy] = mmClientToSvg(ev.clientX, ev.clientY);
-        zoomAt(mmK >= 4.5 ? 1 / mmK : 1.5, cx, cy);
+        zoomAt(mmK >= 4.5 ? 1 / mmK : 1.6, cx, cy);
       };
       const onMmWheel = (ev) => {
-        if (!ev.ctrlKey && !ev.metaKey) return;
+        const zoomIn = ev.deltaY < 0;
+        if (!zoomIn && mmK <= 1.01 && !ev.ctrlKey && !ev.metaKey) return;
         ev.preventDefault();
         const [cx, cy] = mmClientToSvg(ev.clientX, ev.clientY);
-        zoomAt(ev.deltaY < 0 ? 1.22 : 1 / 1.22, cx, cy);
+        zoomAt(zoomIn ? 1.22 : 1 / 1.22, cx, cy);
       };
 
       // R28 (R27-P2-08): 닫힘·재진입으로 이미 구 세대가 된 렌더는 ResizeObserver·전역 리스너를 절대 등록하지 않음!
@@ -8134,6 +8364,7 @@
               <span>🚇 ${esc(cx.station)}</span>
               <span class="re-budget-pill ${verd.cls}">${esc(verd.txt)}</span>
             </div>
+            ${estimateComplexLoanHtml(cx.sale_eok, detail.reg_status)}
             <div class="re-complex-foot">
               <span class="muted">${esc(cx.note)}</span>
               <a class="re-complex-naver-link" href="https://search.naver.com/search.naver?query=${naverQ}" target="_blank" rel="noopener noreferrer" data-ext-link="1">네이버 시세 ↗</a>
@@ -8154,6 +8385,7 @@
         const dname = card.getAttribute("data-complex-dong");
         if (cname) {
           const livePolys = typeof state.getActiveDrawerDongs === "function" && cardsKb ? state.getActiveDrawerDongs(cardsKb) : seoulDongPolys;
+          state._autoFocusComplex = true;
           selectDongInDrawer(detail, livePolys, activeDongName || dname, cname, false, { type: "card", name: cname }, cardsKb);
         }
       };
@@ -8843,6 +9075,17 @@
       state.mmCleanup = null;
     }
 
+    recordRecentRegion(kbCode, detail.name, detail.sido);
+    const prevReg = getSiblingRegion(kbCode, detail.sido, -1);
+    const nextReg = getSiblingRegion(kbCode, detail.sido, 1);
+    const isStarred = readReWatchlist().has(kbCode);
+    const navHtml = (prevReg && nextReg)
+      ? `<div class="re-drawer-nav-group" role="group" aria-label="인접 지역 바로 넘기기">
+           <button type="button" class="re-drawer-nav-btn" id="re-drawer-prev" title="이전: ${esc(prevReg.name)}" aria-label="이전 지역 (${esc(prevReg.name)})">‹</button>
+           <button type="button" class="re-drawer-nav-btn" id="re-drawer-next" title="다음: ${esc(nextReg.name)}" aria-label="다음 지역 (${esc(nextReg.name)})">›</button>
+         </div>`
+      : "";
+
     head.innerHTML = `
       <div style="min-width:0;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:4px;">
@@ -8853,11 +9096,31 @@
         <h2 style="margin:0;font-size:1.26rem;">${esc(detail.name)}</h2>
         <div class="muted re-drawer-reg-note">${esc(detail.regulation)}</div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <div class="re-drawer-actions">
+        ${navHtml}
+        <button type="button" class="icon-btn re-drawer-star-btn${isStarred ? " saved" : ""}" id="re-drawer-star" aria-pressed="${isStarred ? "true" : "false"}" aria-label="${esc(detail.name)} 관심 지역 ${isStarred ? "해제" : "저장"}">${isStarred ? "★ 관심" : "☆ 관심"}</button>
         <a class="icon-btn re-drawer-ext-btn" href="${esc(detail.naver_land_url)}" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a>
         <button type="button" class="icon-btn re-drawer-close-btn" id="re-drawer-close" aria-label="상세 닫기">✕</button>
       </div>
     `;
+    const prevBtn = document.getElementById("re-drawer-prev");
+    if (prevBtn && prevReg) {
+      prevBtn.addEventListener("click", () => openRegionDrawer(prevReg.kb_code, null, null, state.lastFocusTrigger));
+    }
+    const nextBtn = document.getElementById("re-drawer-next");
+    if (nextBtn && nextReg) {
+      nextBtn.addEventListener("click", () => openRegionDrawer(nextReg.kb_code, null, null, state.lastFocusTrigger));
+    }
+    const starBtn = document.getElementById("re-drawer-star");
+    if (starBtn) {
+      starBtn.addEventListener("click", () => {
+        const savedNow = toggleReWatchlist(kbCode);
+        starBtn.classList.toggle("saved", savedNow);
+        starBtn.setAttribute("aria-pressed", savedNow ? "true" : "false");
+        starBtn.setAttribute("aria-label", `${detail.name} 관심 지역 ${savedNow ? "해제" : "저장"}`);
+        starBtn.textContent = savedNow ? "★ 관심" : "☆ 관심";
+      });
+    }
     const closeBtn = document.getElementById("re-drawer-close");
     if (closeBtn) {
       bindSafeCloseBtn(closeBtn);
@@ -9289,6 +9552,7 @@
             reconcileLiveDrawerOwnership(kbCode, state.selectedDongName, detail);
             return;
           }
+          state._autoFocusDong = true;
           selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" }, kbCode);
         });
       });
@@ -11034,6 +11298,32 @@
       onCtrl(veil, "click", closeRegionDrawer);
       state.drawerVeilWired = true;
     }
+
+    // 키보드 단축키: '/' 검색창 즉시 포커스 + Esc 선택역 강조 해제
+    onCtrl(document, "keydown", (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return;
+      const dr = document.getElementById("re-drawer");
+      if (dr && !dr.hidden) return;
+      const t = ev.target;
+      const tag = t && t.tagName ? String(t.tagName).toUpperCase() : "";
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(t && t.isContentEditable);
+      if (ev.key === "/" && !typing) {
+        const sIn = document.getElementById("re-map-search");
+        if (sIn && typeof sIn.focus === "function") {
+          ev.preventDefault();
+          setTimeout(() => {
+            try {
+              sIn.focus();
+              if (typeof sIn.select === "function") sIn.select();
+            } catch (_) {}
+          }, 0);
+        }
+      } else if (ev.key === "Escape" && !typing && state.selectedStationName) {
+        state.selectedStationName = null;
+        updateProgressiveDetails();
+      }
+    });
+    renderRecentRegionsBar();
     } catch (ctrlErr) {
       while (ctrlCleanups.length) {
         try { ctrlCleanups.pop()(); } catch (_) {}

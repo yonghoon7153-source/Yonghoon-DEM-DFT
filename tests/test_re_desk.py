@@ -33,6 +33,46 @@ from re_desk import (  # noqa: E402
 )
 
 
+def _find_node_argv() -> list[str] | None:
+    node = shutil.which("node")
+    if node:
+        return [node, "-"]
+    if os.name == "nt" and shutil.which("wsl"):
+        probe = subprocess.run(
+            ["wsl", "-e", "bash", "-lc", "which node"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
+        )
+        if probe.returncode == 0 and probe.stdout.strip():
+            return ["wsl", "-e", "node", "-"]
+    return None
+
+
+def _run_node_stdin(js_src: str, *, path_env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    argv = _find_node_argv()
+    if not argv:
+        pytest.skip("node runtime unavailable")
+    env = dict(os.environ)
+    if path_env:
+        env.update(path_env)
+        if argv[0] == "wsl":
+            existing = [p for p in env.get("WSLENV", "").split(":") if p]
+            for k in path_env:
+                token = f"{k}/p"
+                if token not in existing:
+                    existing.append(token)
+            env["WSLENV"] = ":".join(existing)
+    return subprocess.run(
+        argv,
+        input=js_src,
+        cwd=str(ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    )
+
+
 def _pip_ring(x: float, y: float, ring: list[list[float]]) -> bool:
     inside = False
     for i in range(len(ring) - 1):
@@ -586,8 +626,7 @@ def test_dist_public_re_manifest_matches_actual_bytes():
 
 def test_node_js_re_rules_per_region_ltv_and_200_rounding_parity():
     # R3-P1-03: stdin(input=js_script)으로 전달해 Windows 32,767자 명령줄 상한(WinError 206) 원천 해결!
-    node = shutil.which("node")
-    if not node:
+    if not _find_node_argv():
         pytest.skip("node runtime not installed on PATH")
     codes = sorted(re_cat.REGION_CATALOG.keys())
     expected_buckets = {c: re_db.detail_bucket(c) for c in codes}
@@ -663,7 +702,7 @@ def test_node_js_re_rules_per_region_ltv_and_200_rounding_parity():
       jsRound2, jsNeg3,
     }}));
     """
-    proc = subprocess.run([node, "-"], input=js_script, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
+    proc = _run_node_stdin(js_script)
     res = json.loads(proc.stdout)
     assert res["mism"] == 0
     assert res["defaultBudget"] is None
@@ -1059,8 +1098,7 @@ def test_r4_drawer_outside_main_and_ssr_bond_lag_notice(monkeypatch):
 
 def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
     """R2-P1-05/07/11 (R5): Node 실측 — 세대·[8]·타지역코드 거부, 서울 130/130 개별 행정동·연결선, 부분 금리 복원."""
-    node = shutil.which("node")
-    if not node:
+    if not _find_node_argv():
         pytest.skip("node not installed")
 
     js_probe = r"""
@@ -1213,8 +1251,7 @@ def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
       }));
     })();
     """
-    env = {**os.environ, "RE_ACTIVE_DIR": str(RC.active_release_dir())}
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", check=True)
+    proc = _run_node_stdin(js_probe, path_env={"RE_ACTIVE_DIR": str(RC.active_release_dir())})
     res = json.loads(proc.stdout)
     assert res["wrongKbErr"] == "REGION_CODE_MISMATCH"
     assert res["arrayRunIdParsed"] is None
@@ -1502,8 +1539,7 @@ def test_r6_p1_3_freeze_guards_concurrent_sheet_and_promotion_source():
 
 def test_r6_p1_4_node_static_shard_cache_eviction_and_first_retry_recovery():
     """R2-P1-05 (R6): 정적 모드 상세 검증 실패 시 오염된 shardCache 즉시 폐기 → 원본 복구 후 첫 재시도로 복구."""
-    node = shutil.which("node")
-    if not node:
+    if not _find_node_argv():
         pytest.skip("node not installed")
 
     js_probe = r"""
@@ -1553,7 +1589,7 @@ def test_r6_p1_4_node_static_shard_cache_eviction_and_first_retry_recovery():
       }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
+    proc = _run_node_stdin(js_probe)
     res = json.loads(proc.stdout)
     assert res["firstErr"] == "REGION_CODE_MISMATCH"
     assert res["shardAfterFail"] is False
@@ -1740,8 +1776,7 @@ def test_r7_p1_3_freeze_real_pre_snap_sheet_tamper_aborts(tmp_path, monkeypatch)
 
 def test_r7_p1_4_node_concurrent_same_bucket_delayed_response_and_cache_bust():
     """R2-P1-05 (R7): 동일 버킷 동시 요청(노원구·마포구) 지연 응답 재오염 차단 + 오류 후 HTTP cache:'no-store' 강제 복구."""
-    node = shutil.which("node")
-    if not node:
+    if not _find_node_argv():
         pytest.skip("node not installed")
 
     js_probe = r"""
@@ -1829,7 +1864,7 @@ def test_r7_p1_4_node_concurrent_same_bucket_delayed_response_and_cache_bust():
       }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
+    proc = _run_node_stdin(js_probe)
     res = json.loads(proc.stdout)
     assert res["err1"] == "REGION_CODE_MISMATCH"
     assert res["mapoErr"] == "CORRUPT_SHARD_PAYLOAD"
@@ -2231,8 +2266,7 @@ def test_r8_p1_4_git_manifest_comic_checksums_blocks_clean_ci_tamper_and_missing
 
 def test_r8_p1_5_node_detail_cache_epoch_and_http_json_error_first_retry():
     """R8-P1-05: 지연 마포구(18.6억) 복구 전·후 양쪽 도착순서에서 detailCache 오염 0건 + HTTP 404/503/JSON 구문오류 첫 재시도 즉시 복구."""
-    node = shutil.which("node")
-    if not node:
+    if not _find_node_argv():
         pytest.skip("node not installed")
 
     js_probe = r"""
@@ -2354,7 +2388,7 @@ def test_r8_p1_5_node_detail_cache_epoch_and_http_json_error_first_retry():
       }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
+    proc = _run_node_stdin(js_probe)
     res = json.loads(proc.stdout)
     assert res["case1Price"] == 17.6 and res["case1Cache"] == 17.6
     assert res["case2DelayedPrice"] == 17.6 and res["case2Price"] == 17.6 and res["case2Cache"] == 17.6
@@ -2473,8 +2507,7 @@ def test_ui_r2_css_and_template_accessibility_contracts():
 
 def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
     """UI Round 2~10: 리스너·검색 579/579·역 183/183·단지 212/212·툴팁 반대방향/60초 통로·드로어 비동기 6종 포커스·실렌더 라이트박스·단독 mapCleanup Node 실측 회귀."""
-    node = shutil.which("node")
-    if not node:
+    if not _find_node_argv():
         pytest.skip("node runtime unavailable")
 
     active_dir = RC.active_release_dir()
@@ -9070,8 +9103,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
       }));
     })();
     """
-    env = {**os.environ, "RE_ACTIVE_DIR": str(active_dir), "RE_COMIC_21_HTML": str(c21_html_path)}
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", check=True)
+    proc = _run_node_stdin(js_probe, path_env={"RE_ACTIVE_DIR": str(active_dir), "RE_COMIC_21_HTML": str(c21_html_path)})
     res = json.loads(proc.stdout)
     assert res["initCounts"] == [1, 1, 1, 1, 1]
     assert res["retryCounts"] == [1, 1, 1, 1, 1]
@@ -9868,3 +9900,71 @@ def test_gyeonggi_dongs_rivers_and_focus_css_contracts():
     assert _cr_over(d_stroke, d_data) >= 3.0, f"Dark representative dong border contrast too low: {_cr_over(d_stroke, d_data):.2f}"
     assert _cr_over(d_act_stroke, d_act_fill) >= 3.0, f"Dark selected dong border contrast too low: {_cr_over(d_act_stroke, d_act_fill):.2f}"
     assert _cr_over(d_fill, d_data) >= 1.5, f"Dark dong category separation too low: {_cr_over(d_fill, d_data):.2f}"
+
+
+def test_r29_modal_popup_minimap_landmarks_and_curved_bubble_fit():
+    """대형 중앙 모달 팝업(nihonchizu 스타일) + 67개 구·시 동 확장 지도 랜드마크(서울숲·석촌호수·두물머리 등) + 곡선 말풍선 마스크 식자 회귀."""
+    re_css = (ROOT / "webapp" / "static" / "css" / "re.css").read_text(encoding="utf-8")
+    re_map_js = (ROOT / "webapp" / "static" / "js" / "re_map.js").read_text(encoding="utf-8")
+    geo = json.loads((ROOT / "webapp" / "static" / "geo" / "capital_re.json").read_text(encoding="utf-8"))
+
+    # 1) 대형 중앙 모달 및 2단 분할(.re-modal-split) + 크게 확장(.is-map-expanded) + 랜드마크·편의성 스타일
+    m_drawer = re.search(r"\.re-drawer\s*\{([^}]+)\}", re_css)
+    assert m_drawer and "inset: 0;" in m_drawer.group(1) and "margin: auto;" in m_drawer.group(1)
+    assert ".re-modal-split" in re_css and ".re-modal-split.is-map-expanded" in re_css
+    assert ".re-mm-lm-pin" in re_css and ".re-mm-lm-lbl" in re_css
+    assert ".re-drawer-star-btn" in re_css and ".re-drawer-nav-btn" in re_css
+    assert ".re-recent-bar" in re_css and ".re-complex-loan-est" in re_css and ".re-mm-pin-halo" in re_css
+    assert "mmDongZoom" in re_map_js and "mmCxZoom" in re_map_js and "mmLmZoom" in re_map_js
+    assert "estimateComplexLoanHtml" in re_map_js and "recordRecentRegion" in re_map_js and "toggleReWatchlist" in re_map_js
+
+    # 2) 67/67 구·시 전체 동 확장 지도 랜드마크 커버리지 + 대표 명소(서울숲·석촌호수·올림픽공원·두물머리·세미원) 포함 및 좌표 범위 검증
+    m_lm = re.search(r"const MINIMAP_LOCAL_LANDMARKS = Object\.freeze\((\{[\s\S]*?\})\);", re_map_js)
+    assert m_lm, "MINIMAP_LOCAL_LANDMARKS missing in re_map.js"
+    blocks = dict(re.findall(r'"(\d{10})":\s*\[([\s\S]*?)\]', m_lm.group(1)))
+    assert len(blocks) == len(geo["regions"]) == 67
+    assert "서울숲" in blocks["1120000000"]
+    assert "석촌호수" in blocks["1171000000"] and "올림픽공원" in blocks["1171000000"]
+    assert "두물머리·세미원" in blocks["4183000000"] and "용문산·용문사" in blocks["4183000000"]
+    for reg in geo["regions"]:
+        kb = reg["kb_code"]
+        items = re.findall(r'lon:\s*([\d.]+),\s*lat:\s*([\d.]+)', blocks[kb])
+        assert len(items) >= 2, f"{reg['name']}({kb}) has fewer than 2 minimap landmarks"
+        pts = [pt for poly in reg["polys"] for pt in poly]
+        min_lo, max_lo = min(p[0] for p in pts), max(p[0] for p in pts)
+        min_la, max_la = min(p[1] for p in pts), max(p[1] for p in pts)
+        pad_lo = max(0.024, max_lo - min_lo) * 0.12
+        pad_la = max(0.017, max_la - min_la) * 0.14
+        for lo_s, la_s in items:
+            lo, la = float(lo_s), float(la_s)
+            assert (min_lo - pad_lo) <= lo <= (max_lo + pad_lo) and (min_la - pad_la) <= la <= (max_la + pad_la)
+
+    # 3) letter_comic.py 곡선 말풍선 침식 마스크 식자기가 좁은 타원 테두리 침범 0px을 보장하는지 실측
+    from PIL import Image, ImageChops, ImageDraw
+    import importlib.util
+    spec_mod = importlib.util.spec_from_file_location("letter_comic_mod", ROOT / "scripts" / "letter_comic.py")
+    assert spec_mod and spec_mod.loader
+    lc = importlib.util.module_from_spec(spec_mod)
+    spec_mod.loader.exec_module(lc)
+
+    ov = Image.new("RGB", (260, 180), (40, 60, 80))
+    od = ImageDraw.Draw(ov)
+    od.ellipse([20, 20, 240, 150], fill=(255, 255, 255), outline=(20, 20, 20), width=4)
+    mask_pts, body_box = lc._flood_bubble_interior(ov, (130, 85))
+    fp = lc.resolve_font("comic")
+    txt = "트럼프 AI칩 규제,\nS&P 신용등급\n강등까지…"
+    bx0, by0, bx1, by1 = body_box
+    f_obj, used_sz, (fcx, fcy) = lc._fit_font_size_in_mask(
+        txt, fp, mask_pts, ((bx0 + bx1) / 2.0, (by0 + by1) / 2.0),
+        (bx1 - bx0) * 0.88, (by1 - by0) * 0.82, 26, min_size=10, spacing=4, margin_px=7,
+    )
+    assert 12 <= used_sz < 26, f"Expected shrunk curved-fit font size, got {used_sz}"
+    rendered = Image.new("RGBA", ov.size, (0, 0, 0, 0))
+    lc.draw_rotated_multiline(rendered, txt, f_obj, (0, 0, 0, 255), (fcx, fcy), spacing=4)
+    alpha = rendered.split()[3]
+    outside = Image.new("L", ov.size, 255)
+    opx = outside.load()
+    for mx, my in mask_pts:
+        opx[mx, my] = 0
+    _, max_leak = ImageChops.multiply(alpha, outside).getextrema()
+    assert max_leak == 0, f"Text leaked outside curved oval interior mask (alpha={max_leak})"
