@@ -1,6 +1,6 @@
-# 단계 ③ 등록 초안 v0.1 — 순수 SE 로 항복 정하기 (2026-12-23 16:11 KST · 결과 0 건 · 봉인 전)
+# 단계 ③ 등록 초안 v0.1 — 순수 SE 로 항복 정하기 (2026-12-23 16:11 KST · 결과 0 건 · 봉인 전 · ✅ Q1–Q3 비준)
 
-> **지위** — `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · 1저자 확인 전.  차례 = `docs/reviews/suyoung_3d_foundation_20261222/roadmap.md` ③.  바탕 = 11-12 비준 메모 `docs/reviews/dem_redesign_direction_20261109/memo_v3_2.md` 단계 4 · 준비 노트 `notes.md`.
+> **지위** — `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · ✅ 1저자 12-23 *"셋 다 권고대로"* (§11 Q1–Q3) · 봉인 = 고친 엔진의 지문이 정해진 뒤.  차례 = `docs/reviews/suyoung_3d_foundation_20261222/roadmap.md` ③.  바탕 = 11-12 비준 메모 `docs/reviews/dem_redesign_direction_20261109/memo_v3_2.md` 단계 4 · 준비 노트 `notes.md`.
 > **여는 조건** — 엔진 고침 (`SELF-272` · 카드에서 운동량이 줄어드는 것) 이 문을 넘은 뒤.
 
 ## 1. 묻는 것 하나
@@ -87,7 +87,7 @@ LPSCl 의 실제 항복 (모델 안의 문턱이다 · 경도와의 관계는 �
 
 합 = 카드 약 51 시간.  카드 둘이면 약 25 시간, 넷이면 약 13 시간.  로드맵의 어림 (10–25 시간) 보다 크다: 멈춤까지 붙들고, 확인과 자격을 더했다.
 
-## 11. 1저자가 정할 것
+## 11. 1저자가 정한 것 — ✅ 12-23 *"셋 다 권고대로"*
 
 | # | 질문 | 권고 | 권고대로 했는데 틀렸다면 |
 |---|---|---|---|
