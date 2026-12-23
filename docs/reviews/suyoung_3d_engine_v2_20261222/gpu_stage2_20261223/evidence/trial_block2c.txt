@@ -21,7 +21,7 @@ $ start    (time limit 60 s, SIGTERM 20 s before, to the batch shell)
 ✅ 냄: job 990004 (eng2c_shake) · job 990002 다음에 시작
 
 $ status
-블록 2c · 12-23 09:15:23
+블록 2c · 12-23 10:35:50
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
@@ -32,19 +32,18 @@ $ status
   renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
   shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
-  한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
   까닭 = 아직 모름 (재는 것이 끝나지 않았다)
 [base] CUT · job 990001 · 지금까지 0.01 시간
   diagnosis        CUT             0.6 분
 [again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
-  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
   num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
 [renumber] CUT · job 990003 · 지금까지 0.01 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     CUT             0.4 분 · 2 번에 나눠
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     CUT             0.1 분
 [shake] CUT · job 990004 · 지금까지 0.01 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        CUT             0.4 분 · 2 번에 나눠
+  gate_v0_shake    DONE            0.6 분
+  num_shake        CUT             0.1 분
 
 $ start    (time limit 260 s, SIGTERM 20 s before, to every process)
 ✅ 냄: job 990005 (eng2c_base)
@@ -53,7 +52,7 @@ $ start    (time limit 260 s, SIGTERM 20 s before, to every process)
   ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2c · 12-23 09:19:59
+블록 2c · 12-23 10:40:57
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
@@ -66,30 +65,30 @@ $ status
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
   공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
   한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
-  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 3.05 → 2.68 ms
-등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 [base] CUT · job 990005 · 지금까지 0.08 시간
-  diagnosis        DONE            1.6 분 · 2 번에 나눠
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
   probe            DONE            0.4 분 · 2 번에 나눠
   gate_v0_base     DONE            0.2 분
-  gate_v2          DONE            0.6 분
-  gate_v3          CUT             1.8 분
+  gate_v2          DONE            0.7 분
+  gate_v3          CUT             0.7 분
 [again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
-  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
   num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
-[renumber] DONE · job 990006 · 지금까지 0.02 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     DONE            1.0 분 · 3 번에 나눠
-[shake] DONE · job 990007 · 지금까지 0.02 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        DONE            1.0 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
 
 $ start    (time limit 210 s, SIGTERM 20 s before, to the batch shell)
 ✅ 냄: job 990008 (eng2c_base)
   ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2c · 12-23 09:23:10
+블록 2c · 12-23 10:44:08
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
@@ -102,31 +101,31 @@ $ status
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
   공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
   한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
-  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 3.05 → 2.68 ms
-등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 [base] CUT · job 990008 · 지금까지 0.13 시간
-  diagnosis        DONE            1.6 분 · 2 번에 나눠
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
   probe            DONE            0.4 분 · 2 번에 나눠
   gate_v0_base     DONE            0.2 분
-  gate_v2          DONE            0.6 분
-  gate_v3          DONE            4.3 분 · 2 번에 나눠
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
   gate_small       CUT             0.7 분
 [again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
-  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
   num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
-[renumber] DONE · job 990006 · 지금까지 0.02 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     DONE            1.0 분 · 3 번에 나눠
-[shake] DONE · job 990007 · 지금까지 0.02 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        DONE            1.0 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
 
 $ start    (time limit 60 s, SIGTERM 20 s before, to every process)
 ✅ 냄: job 990009 (eng2c_base)
   ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2c · 12-23 09:23:51
+블록 2c · 12-23 10:44:49
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
@@ -139,109 +138,179 @@ $ status
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
   공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
   한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
-  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 3.05 → 2.68 ms
-등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 [base] CUT · job 990009 · 지금까지 0.14 시간
-  diagnosis        DONE            1.6 분 · 2 번에 나눠
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
   probe            DONE            0.4 분 · 2 번에 나눠
   gate_v0_base     DONE            0.2 분
-  gate_v2          DONE            0.6 분
-  gate_v3          DONE            4.3 분 · 2 번에 나눠
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
   gate_small       CUT             1.3 분 · 2 번에 나눠
 [again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
-  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
   num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
-[renumber] DONE · job 990006 · 지금까지 0.02 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     DONE            1.0 분 · 3 번에 나눠
-[shake] DONE · job 990007 · 지금까지 0.02 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        DONE            1.0 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
 
 $ start    (time limit 100 s, SIGTERM 20 s before, to the batch shell)
 ✅ 냄: job 990010 (eng2c_base)
   ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2c · 12-23 09:25:12
+블록 2c · 12-23 10:46:11
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
 문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
-  base      ✅ 넘음 · 정밀한 셈 · 선 6 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+  base      – 아직 (3 / 4 넘음)
   again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
   renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
   shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
   공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
   한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
-  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 3.05 → 2.68 ms
-등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 [base] CUT · job 990010 · 지금까지 0.16 시간
-  diagnosis        DONE            1.6 분 · 2 번에 나눠
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
   probe            DONE            0.4 분 · 2 번에 나눠
   gate_v0_base     DONE            0.2 분
-  gate_v2          DONE            0.6 분
-  gate_v3          DONE            4.3 분 · 2 번에 나눠
-  gate_small       DONE            2.4 분 · 3 번에 나눠
-  num_base         CUT             0.3 분 · 2 번에 나눠
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
+  gate_small       CUT             2.6 분 · 3 번에 나눠
 [again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
-  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
   num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
-[renumber] DONE · job 990006 · 지금까지 0.02 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     DONE            1.0 분 · 3 번에 나눠
-[shake] DONE · job 990007 · 지금까지 0.02 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        DONE            1.0 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
 
 $ start    (time limit 60 s, SIGTERM 20 s before, to every process)
 ✅ 냄: job 990011 (eng2c_base)
   ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2c · 12-23 09:25:53
+블록 2c · 12-23 10:46:52
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
 문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
-  base      ✅ 넘음 · 정밀한 셈 · 선 6 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+  base      – 아직 (3 / 4 넘음)
   again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
   renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
   shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
   공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
   한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
-  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 3.05 → 2.68 ms
-등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 [base] CUT · job 990011 · 지금까지 0.17 시간
-  diagnosis        DONE            1.6 분 · 2 번에 나눠
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
   probe            DONE            0.4 분 · 2 번에 나눠
   gate_v0_base     DONE            0.2 분
-  gate_v2          DONE            0.6 분
-  gate_v3          DONE            4.3 분 · 2 번에 나눠
-  gate_small       DONE            2.4 분 · 3 번에 나눠
-  num_base         DONE            0.6 분 · 3 번에 나눠
-  num_base_open    DONE            0.2 분
-  num_base_open0   CUT             0.2 분
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
+  gate_small       CUT             3.3 분 · 4 번에 나눠
 [again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
-  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
   num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
-[renumber] DONE · job 990006 · 지금까지 0.02 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     DONE            1.0 분 · 3 번에 나눠
-[shake] DONE · job 990007 · 지금까지 0.02 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        DONE            1.0 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
 
 $ start    (time limit 60 s, SIGTERM 20 s before, to the batch shell)
 ✅ 냄: job 990012 (eng2c_base)
   ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2c · 12-23 09:26:00
+블록 2c · 12-23 10:47:33
+  큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      – 아직 (3 / 4 넘음)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
+  공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
+  한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+[base] CUT · job 990012 · 지금까지 0.18 시간
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
+  probe            DONE            0.4 분 · 2 번에 나눠
+  gate_v0_base     DONE            0.2 분
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
+  gate_small       CUT             3.9 분 · 5 번에 나눠
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
+
+$ start    (time limit 60 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990013 (eng2c_base)
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
+
+$ status
+블록 2c · 12-23 10:48:14
+  큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      – 아직 (3 / 4 넘음)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
+  공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
+  한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+[base] CUT · job 990013 · 지금까지 0.19 시간
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
+  probe            DONE            0.4 분 · 2 번에 나눠
+  gate_v0_base     DONE            0.2 분
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
+  gate_small       CUT             4.6 분 · 6 번에 나눠
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
+
+$ start    (time limit 90 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990014 (eng2c_base)
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
+
+$ status
+블록 2c · 12-23 10:49:25
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
@@ -254,41 +323,79 @@ $ status
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
   공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
   한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
-  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 3.05 → 2.68 ms
-등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
-[base] DONE · job 990012 · 지금까지 0.17 시간
-  diagnosis        DONE            1.6 분 · 2 번에 나눠
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+[base] CUT · job 990014 · 지금까지 0.21 시간
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
   probe            DONE            0.4 분 · 2 번에 나눠
   gate_v0_base     DONE            0.2 분
-  gate_v2          DONE            0.6 분
-  gate_v3          DONE            4.3 분 · 2 번에 나눠
-  gate_small       DONE            2.4 분 · 3 번에 나눠
-  num_base         DONE            0.6 분 · 3 번에 나눠
-  num_base_open    DONE            0.2 분
-  num_base_open0   DONE            0.2 분 · 2 번에 나눠
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
+  gate_small       DONE            5.7 분 · 7 번에 나눠
+  num_base         CUT             0.0 분
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
+
+$ start    (time limit 90 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990015 (eng2c_base)
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
+
+$ status
+블록 2c · 12-23 10:50:23
+  큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      ✅ 넘음 · 정밀한 셈 · 선 6 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
+  공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
+  한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+[base] DONE · job 990015 · 지금까지 0.23 시간
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
+  probe            DONE            0.4 분 · 2 번에 나눠
+  gate_v0_base     DONE            0.2 분
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
+  gate_small       DONE            5.7 분 · 7 번에 나눠
+  num_base         DONE            0.7 분 · 3 번에 나눠
+  num_base_open    DONE            0.1 분
+  num_base_open0   DONE            0.2 분
   springback       DONE            0.0 분
 [again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
-  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  gate_v0_again    NOT_MET         0.6 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
   num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
-[renumber] DONE · job 990006 · 지금까지 0.02 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     DONE            1.0 분 · 3 번에 나눠
-[shake] DONE · job 990007 · 지금까지 0.02 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        DONE            1.0 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
 
-$ start    (time limit 60 s, SIGTERM 20 s before, to every process)
+$ start    (time limit 90 s, SIGTERM 20 s before, to the batch shell)
 낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect
   ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ collect
-PACKED gpu2_b2c_return.tgz · 파일 119 개 · 0.2 MB · sha256 8977c5a7ea9416b1b037fe3673728799a7e4b47bb4b2502559b1e685d51f410d · 문을 못 넘음: gate_v0_again
+PACKED gpu2_b2c_return.tgz · 파일 123 개 · 0.2 MB · sha256 d682c1f7d83d1a17ff54b8f5cc1a74cba0a3a6c687376d0444b8e8194b6f4fd3 · 문을 못 넘음: gate_v0_again
 ✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b2c_20261223/gpu2_b2c_return.tgz
 
 $ judge (one gate not met)
 # GPU 단계 ② · 블록 2c 의 판정
 
-> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 8977c5a7ea9416b1b037fe3673728799a7e4b47bb4b2502559b1e685d51f410d
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 d682c1f7d83d1a17ff54b8f5cc1a74cba0a3a6c687376d0444b8e8194b6f4fd3
 > 셈: 모두 정밀한 셈 (fast_math 끔 · 항목마다의 영수증)
 > 옮김: 모두 배정밀도 (double · 고친 엔진)
 > **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**
@@ -329,21 +436,21 @@ $ judge (one gate not met)
 
 | 비행 | 운동량 (걸음마다) | 회전 (걸음마다) | 한 걸음 (ms) | 결과 전의 짐작 |
 |---|---|---|---|---|
-| 지금 그대로 | +8.5e-09 | +7.8e-09 | 3.05 | −1.0e-08 (블록 1 · 2 에서 잼) |
-| 나눗셈만 바르게 | +8.5e-09 | +7.8e-09 | 2.57 | −1.5e-09 |
-| 합만 배정밀도 (나눗셈은 빠른 것) | -1.4e-09 | +2.0e-10 | 2.79 | 짐작하지 않음 |
-| 합과 나눗셈 | -1.9e-09 | -8.7e-10 | 2.58 | −1.6e-09 |
-| 고친 엔진 | -6.0e-10 | +4.0e-09 | 2.68 | 2e-10 안 |
-| 고친 엔진 + 점 속도도 | +9.7e-11 | +4.3e-09 | 2.46 | 2e-10 안 |
-| 점의 차례를 섞음 | -3.9e-09 | -2.0e-09 | 2.25 | 지금 그대로와 비슷 |
-| 회전 없음 | -6.0e-09 | – | 2.26 | 짐작하지 않음 |
-| 무게 1.5 배 | +6.1e-09 | +5.9e-09 | 2.26 | 짐작하지 않음 |
+| 지금 그대로 | +8.5e-09 | +7.8e-09 | 5.17 | −1.1e-08 (블록 1 · 2 에서 잼) |
+| 나눗셈만 바르게 | +8.5e-09 | +7.8e-09 | 5.49 | −1.5e-09 |
+| 합만 배정밀도 (나눗셈은 빠른 것) | -1.4e-09 | +2.0e-10 | 2.63 | 짐작하지 않음 |
+| 합과 나눗셈 | -1.9e-09 | -8.7e-10 | 2.72 | −1.6e-09 |
+| 고친 엔진 | -6.0e-10 | +4.0e-09 | 2.91 | 2e-10 안 |
+| 고친 엔진 + 점 속도도 | +9.7e-11 | +4.3e-09 | 4.77 | 2e-10 안 |
+| 점의 차례를 섞음 | -3.9e-09 | -2.0e-09 | 3.88 | 지금 그대로와 비슷 |
+| 회전 없음 | -6.0e-09 | – | 3.06 | 짐작하지 않음 |
+| 무게 1.5 배 | +6.1e-09 | +5.9e-09 | 3.26 | 짐작하지 않음 |
 
 - 이 기계의 1 ÷ x · 1 부터 2 까지의 수 4,096 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +3.8e-10 (바르게 반올림하면 +3.8e-10)
 - 이 기계의 1 ÷ x · 공의 마디 질량 277 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +1.8e-09 (바르게 반올림하면 +1.8e-09)
 - 이 기계의 1 ÷ x · 바르게 더한 마디 질량 277 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +1.6e-09 (바르게 반올림하면 +1.6e-09)
 
-- 등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+- 등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 
 ### 네 팔 — 등록 침대 (2.5 × 2.5 × 3 µm · AM 4 · SE 5 · 씨앗 101)
 
@@ -360,37 +467,37 @@ $ judge (one gate not met)
 
 | 항목 | 점 | 걸음 | 한 걸음 (ms) | 엔진 (분) | 모두 (분) |
 |---|---|---|---|---|---|
-| diagnosis | 2,176 | 380 | 3.53 | 0.8 | 1.6 |
-| probe | 3,205 | 200 | 4.95 | 0.3 | 0.4 |
-| gate_v0_base | 2,176 | 2,510 | 2.57 | 0.1 | 0.2 |
-| gate_v2 | 2,048 | 6,640 | 2.32 | 0.5 | 0.6 |
-| gate_v3 | 14,416 | 7,540 | 15.92 | 2.3 | 4.3 |
-| gate_small | 50,840 | 600 | 68.56 | 1.0 | 2.4 |
-| num_base | 3,205 | 4,230 | 6.58 | 0.5 | 0.6 |
-| num_base_open | 3,205 | 763 | 6.71 | 0.1 | 0.2 |
-| num_base_open0 | 3,205 | 763 | 8.53 | 0.2 | 0.2 |
-| gate_v0_again | 2,176 | 2,510 | 2.85 | 0.4 | 0.4 |
-| gate_v0_renumber | 2,176 | 2,510 | 2.83 | 0.4 | 0.5 |
-| num_renumber | 3,205 | 4,230 | 6.72 | 0.8 | 1.0 |
-| gate_v0_shake | 2,176 | 2,510 | 2.81 | 0.4 | 0.5 |
-| num_shake | 3,205 | 4,230 | 6.72 | 0.8 | 1.0 |
+| diagnosis | 2,176 | 380 | 5.49 | 1.3 | 2.7 |
+| probe | 3,205 | 200 | 5.45 | 0.3 | 0.4 |
+| gate_v0_base | 2,176 | 2,510 | 2.79 | 0.2 | 0.2 |
+| gate_v2 | 2,048 | 6,640 | 2.66 | 0.6 | 0.7 |
+| gate_v3 | 14,416 | 7,540 | 16.22 | 2.3 | 3.1 |
+| gate_small | 50,840 | 600 | 77.97 | 1.0 | 5.7 |
+| num_base | 3,205 | 4,230 | 7.02 | 0.5 | 0.7 |
+| num_base_open | 3,205 | 763 | 6.39 | 0.1 | 0.1 |
+| num_base_open0 | 3,205 | 763 | 6.68 | 0.1 | 0.2 |
+| gate_v0_again | 2,176 | 2,510 | 3.82 | 0.5 | 0.6 |
+| gate_v0_renumber | 2,176 | 2,510 | 3.69 | 0.5 | 0.6 |
+| num_renumber | 3,205 | 4,230 | 9.91 | 1.0 | 1.3 |
+| gate_v0_shake | 2,176 | 2,510 | 2.83 | 0.5 | 0.6 |
+| num_shake | 3,205 | 4,230 | 7.97 | 0.9 | 1.2 |
 
-모두 0.23 시간 (카드 한 장).
+모두 0.30 시간 (카드 한 장).
 
 문이 닫혔거나 앞의 것이 실패해 시작하지 않은 것: num_again
 
 
 $ start again retry    (without the made-up momentum)
-✅ 냄: job 990013 (eng2c_again)
+✅ 냄: job 990016 (eng2c_again)
 
 $ start again    (without the made-up momentum)
-✅ 냄: job 990014 (eng2c_again)
+✅ 냄: job 990017 (eng2c_again)
 
 $ start again    (without the made-up momentum)
 낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect
 
 $ status
-블록 2c · 12-23 09:27:16
+블록 2c · 12-23 10:51:35
   큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
@@ -403,34 +510,34 @@ $ status
 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)
   공 · 걸음마다 운동량의 변화: 지금 그대로 +8.5e-09 · 나눗셈만 바르게 +8.5e-09 · 합만 배정밀도 (나눗셈은 빠른 것) -1.4e-09 · 합과 나눗셈 -1.9e-09 · 고친 엔진 -6.0e-10 · 고친 엔진 + 점 속도도 +9.7e-11 · 점의 차례를 섞음 -3.9e-09 · 회전 없음 -6.0e-09 · 무게 1.5 배 +6.1e-09
   한 걸음을 나눠 보면: 나눗셈 +6.1e-11 · 단정밀도 합 -4.6e-09 · 가벼운 마디 -4.0e-10 · 모으기 -6.3e-10 · 무게 합 +6.3e-10 · 모두 -4.9e-09 · 고친 엔진의 모두 +1.2e-10
-  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 3.05 → 2.68 ms
-등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
-[base] DONE · job 990012 · 지금까지 0.17 시간
-  diagnosis        DONE            1.6 분 · 2 번에 나눠
+  까닭 = 하나로 가르지 못함 (표를 볼 것) · 한 걸음 (공): 지금 → 고친 엔진 5.17 → 2.91 ms
+등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+[base] DONE · job 990015 · 지금까지 0.23 시간
+  diagnosis        DONE            2.7 분 · 2 번에 나눠
   probe            DONE            0.4 분 · 2 번에 나눠
   gate_v0_base     DONE            0.2 분
-  gate_v2          DONE            0.6 분
-  gate_v3          DONE            4.3 분 · 2 번에 나눠
-  gate_small       DONE            2.4 분 · 3 번에 나눠
-  num_base         DONE            0.6 분 · 3 번에 나눠
-  num_base_open    DONE            0.2 분
-  num_base_open0   DONE            0.2 분 · 2 번에 나눠
+  gate_v2          DONE            0.7 분
+  gate_v3          DONE            3.1 분 · 2 번에 나눠
+  gate_small       DONE            5.7 분 · 7 번에 나눠
+  num_base         DONE            0.7 분 · 3 번에 나눠
+  num_base_open    DONE            0.1 분
+  num_base_open0   DONE            0.2 분
   springback       DONE            0.0 분
-[again] DONE · job 990014 · 지금까지 0.03 시간
-  gate_v0_again    DONE            0.6 분 · 2 번에 나눠
+[again] DONE · job 990017 · 지금까지 0.03 시간
+  gate_v0_again    DONE            0.8 분 · 2 번에 나눠
   num_again        DONE            1.0 분 · 3 번에 나눠
-[renumber] DONE · job 990006 · 지금까지 0.02 시간
-  gate_v0_renumber DONE            0.5 분
-  num_renumber     DONE            1.0 분 · 3 번에 나눠
-[shake] DONE · job 990007 · 지금까지 0.02 시간
-  gate_v0_shake    DONE            0.5 분
-  num_shake        DONE            1.0 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.03 시간
+  gate_v0_renumber DONE            0.6 분
+  num_renumber     DONE            1.3 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.03 시간
+  gate_v0_shake    DONE            0.6 분
+  num_shake        DONE            1.2 분 · 3 번에 나눠
 
 $ collect
-PACKED gpu2_b2c_return.tgz · 파일 134 개 · 0.3 MB · sha256 e50d39164008e52d665606e6eed5ab25dacd513f273f21361bbbebb4858e269c
+PACKED gpu2_b2c_return.tgz · 파일 138 개 · 0.3 MB · sha256 f1813baf24974812ebea0a0404c5901f12c9084279a25ecc4e9d4a681a1ef0f4
 ✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b2c_20261223/gpu2_b2c_return.tgz
 
-cut and gone on: beds num_base, num_again, num_renumber, num_shake; times each item before the beds was started: {'diagnosis': 2, 'probe': 2, 'gate_v0_base': 1, 'gate_v2': 1, 'gate_v3': 2, 'gate_small': 3, 'gate_v0_renumber': 1, 'gate_v0_shake': 1} (more than once only where the cut came while it ran, or where its lists had to grow)
+cut and gone on: beds num_base, num_again, num_renumber, num_shake; times each item before the beds was started: {'diagnosis': 2, 'probe': 2, 'gate_v0_base': 1, 'gate_v2': 1, 'gate_v3': 2, 'gate_small': 7, 'gate_v0_renumber': 1, 'gate_v0_shake': 1} (more than once only where the cut came while it ran, or where its lists had to grow)
 num_base: 212 frames, 4 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose), but for the 5 counts of a last step in 1 frame(s) that a part ended with
 num_again: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
 num_renumber: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
@@ -438,7 +545,7 @@ num_shake: 212 frames, 3 parts in the return, 1 in the run in one go: every numb
 room given on the way: {'num_base': {'list-fraction': [0.65]}, 'num_again': {'list-fraction': [0.65]}, 'num_renumber': {'list-fraction': [0.65]}, 'num_shake': {'list-fraction': [0.65]}}
 # GPU 단계 ② · 블록 2c 의 판정
 
-> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 e50d39164008e52d665606e6eed5ab25dacd513f273f21361bbbebb4858e269c
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 f1813baf24974812ebea0a0404c5901f12c9084279a25ecc4e9d4a681a1ef0f4
 > 셈: 모두 정밀한 셈 (fast_math 끔 · 항목마다의 영수증)
 > 옮김: 모두 배정밀도 (double · 고친 엔진)
 > **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**
@@ -483,21 +590,21 @@ room given on the way: {'num_base': {'list-fraction': [0.65]}, 'num_again': {'li
 
 | 비행 | 운동량 (걸음마다) | 회전 (걸음마다) | 한 걸음 (ms) | 결과 전의 짐작 |
 |---|---|---|---|---|
-| 지금 그대로 | +8.5e-09 | +7.8e-09 | 3.05 | −1.0e-08 (블록 1 · 2 에서 잼) |
-| 나눗셈만 바르게 | +8.5e-09 | +7.8e-09 | 2.57 | −1.5e-09 |
-| 합만 배정밀도 (나눗셈은 빠른 것) | -1.4e-09 | +2.0e-10 | 2.79 | 짐작하지 않음 |
-| 합과 나눗셈 | -1.9e-09 | -8.7e-10 | 2.58 | −1.6e-09 |
-| 고친 엔진 | -6.0e-10 | +4.0e-09 | 2.68 | 2e-10 안 |
-| 고친 엔진 + 점 속도도 | +9.7e-11 | +4.3e-09 | 2.46 | 2e-10 안 |
-| 점의 차례를 섞음 | -3.9e-09 | -2.0e-09 | 2.25 | 지금 그대로와 비슷 |
-| 회전 없음 | -6.0e-09 | – | 2.26 | 짐작하지 않음 |
-| 무게 1.5 배 | +6.1e-09 | +5.9e-09 | 2.26 | 짐작하지 않음 |
+| 지금 그대로 | +8.5e-09 | +7.8e-09 | 5.17 | −1.1e-08 (블록 1 · 2 에서 잼) |
+| 나눗셈만 바르게 | +8.5e-09 | +7.8e-09 | 5.49 | −1.5e-09 |
+| 합만 배정밀도 (나눗셈은 빠른 것) | -1.4e-09 | +2.0e-10 | 2.63 | 짐작하지 않음 |
+| 합과 나눗셈 | -1.9e-09 | -8.7e-10 | 2.72 | −1.6e-09 |
+| 고친 엔진 | -6.0e-10 | +4.0e-09 | 2.91 | 2e-10 안 |
+| 고친 엔진 + 점 속도도 | +9.7e-11 | +4.3e-09 | 4.77 | 2e-10 안 |
+| 점의 차례를 섞음 | -3.9e-09 | -2.0e-09 | 3.88 | 지금 그대로와 비슷 |
+| 회전 없음 | -6.0e-09 | – | 3.06 | 짐작하지 않음 |
+| 무게 1.5 배 | +6.1e-09 | +5.9e-09 | 3.26 | 짐작하지 않음 |
 
 - 이 기계의 1 ÷ x · 1 부터 2 까지의 수 4,096 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +3.8e-10 (바르게 반올림하면 +3.8e-10)
 - 이 기계의 1 ÷ x · 공의 마디 질량 277 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +1.8e-09 (바르게 반올림하면 +1.8e-09)
 - 이 기계의 1 ÷ x · 바르게 더한 마디 질량 277 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +1.6e-09 (바르게 반올림하면 +1.6e-09)
 
-- 등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+- 등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 
 ### 네 팔 — 등록 침대 (2.5 × 2.5 × 3 µm · AM 4 · SE 5 · 씨앗 101)
 
@@ -516,28 +623,28 @@ room given on the way: {'num_base': {'list-fraction': [0.65]}, 'num_again': {'li
 
 | 항목 | 점 | 걸음 | 한 걸음 (ms) | 엔진 (분) | 모두 (분) |
 |---|---|---|---|---|---|
-| diagnosis | 2,176 | 380 | 3.53 | 0.8 | 1.6 |
-| probe | 3,205 | 200 | 4.95 | 0.3 | 0.4 |
-| gate_v0_base | 2,176 | 2,510 | 2.57 | 0.1 | 0.2 |
-| gate_v2 | 2,048 | 6,640 | 2.32 | 0.5 | 0.6 |
-| gate_v3 | 14,416 | 7,540 | 15.92 | 2.3 | 4.3 |
-| gate_small | 50,840 | 600 | 68.56 | 1.0 | 2.4 |
-| num_base | 3,205 | 4,230 | 6.58 | 0.5 | 0.6 |
-| num_base_open | 3,205 | 763 | 6.71 | 0.1 | 0.2 |
-| num_base_open0 | 3,205 | 763 | 8.53 | 0.2 | 0.2 |
-| gate_v0_again | 2,176 | 5,020 | 4.11 | 0.6 | 0.6 |
-| num_again | 3,205 | 4,230 | 6.87 | 0.8 | 1.0 |
-| gate_v0_renumber | 2,176 | 2,510 | 2.83 | 0.4 | 0.5 |
-| num_renumber | 3,205 | 4,230 | 6.72 | 0.8 | 1.0 |
-| gate_v0_shake | 2,176 | 2,510 | 2.81 | 0.4 | 0.5 |
-| num_shake | 3,205 | 4,230 | 6.72 | 0.8 | 1.0 |
+| diagnosis | 2,176 | 380 | 5.49 | 1.3 | 2.7 |
+| probe | 3,205 | 200 | 5.45 | 0.3 | 0.4 |
+| gate_v0_base | 2,176 | 2,510 | 2.79 | 0.2 | 0.2 |
+| gate_v2 | 2,048 | 6,640 | 2.66 | 0.6 | 0.7 |
+| gate_v3 | 14,416 | 7,540 | 16.22 | 2.3 | 3.1 |
+| gate_small | 50,840 | 600 | 77.97 | 1.0 | 5.7 |
+| num_base | 3,205 | 4,230 | 7.02 | 0.5 | 0.7 |
+| num_base_open | 3,205 | 763 | 6.39 | 0.1 | 0.1 |
+| num_base_open0 | 3,205 | 763 | 6.68 | 0.1 | 0.2 |
+| gate_v0_again | 2,176 | 5,020 | 2.49 | 0.6 | 0.8 |
+| num_again | 3,205 | 4,230 | 7.90 | 0.8 | 1.0 |
+| gate_v0_renumber | 2,176 | 2,510 | 3.69 | 0.5 | 0.6 |
+| num_renumber | 3,205 | 4,230 | 9.91 | 1.0 | 1.3 |
+| gate_v0_shake | 2,176 | 2,510 | 2.83 | 0.5 | 0.6 |
+| num_shake | 3,205 | 4,230 | 7.97 | 0.9 | 1.2 |
 
-모두 0.25 시간 (카드 한 장).
+모두 0.32 시간 (카드 한 장).
 
 $ judge
 # GPU 단계 ② · 블록 2c 의 판정
 
-> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 e50d39164008e52d665606e6eed5ab25dacd513f273f21361bbbebb4858e269c
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 f1813baf24974812ebea0a0404c5901f12c9084279a25ecc4e9d4a681a1ef0f4
 > 셈: 모두 정밀한 셈 (fast_math 끔 · 항목마다의 영수증)
 > 옮김: 모두 배정밀도 (double · 고친 엔진)
 > **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**
@@ -582,21 +689,21 @@ $ judge
 
 | 비행 | 운동량 (걸음마다) | 회전 (걸음마다) | 한 걸음 (ms) | 결과 전의 짐작 |
 |---|---|---|---|---|
-| 지금 그대로 | +8.5e-09 | +7.8e-09 | 3.05 | −1.0e-08 (블록 1 · 2 에서 잼) |
-| 나눗셈만 바르게 | +8.5e-09 | +7.8e-09 | 2.57 | −1.5e-09 |
-| 합만 배정밀도 (나눗셈은 빠른 것) | -1.4e-09 | +2.0e-10 | 2.79 | 짐작하지 않음 |
-| 합과 나눗셈 | -1.9e-09 | -8.7e-10 | 2.58 | −1.6e-09 |
-| 고친 엔진 | -6.0e-10 | +4.0e-09 | 2.68 | 2e-10 안 |
-| 고친 엔진 + 점 속도도 | +9.7e-11 | +4.3e-09 | 2.46 | 2e-10 안 |
-| 점의 차례를 섞음 | -3.9e-09 | -2.0e-09 | 2.25 | 지금 그대로와 비슷 |
-| 회전 없음 | -6.0e-09 | – | 2.26 | 짐작하지 않음 |
-| 무게 1.5 배 | +6.1e-09 | +5.9e-09 | 2.26 | 짐작하지 않음 |
+| 지금 그대로 | +8.5e-09 | +7.8e-09 | 5.17 | −1.1e-08 (블록 1 · 2 에서 잼) |
+| 나눗셈만 바르게 | +8.5e-09 | +7.8e-09 | 5.49 | −1.5e-09 |
+| 합만 배정밀도 (나눗셈은 빠른 것) | -1.4e-09 | +2.0e-10 | 2.63 | 짐작하지 않음 |
+| 합과 나눗셈 | -1.9e-09 | -8.7e-10 | 2.72 | −1.6e-09 |
+| 고친 엔진 | -6.0e-10 | +4.0e-09 | 2.91 | 2e-10 안 |
+| 고친 엔진 + 점 속도도 | +9.7e-11 | +4.3e-09 | 4.77 | 2e-10 안 |
+| 점의 차례를 섞음 | -3.9e-09 | -2.0e-09 | 3.88 | 지금 그대로와 비슷 |
+| 회전 없음 | -6.0e-09 | – | 3.06 | 짐작하지 않음 |
+| 무게 1.5 배 | +6.1e-09 | +5.9e-09 | 3.26 | 짐작하지 않음 |
 
 - 이 기계의 1 ÷ x · 1 부터 2 까지의 수 4,096 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +3.8e-10 (바르게 반올림하면 +3.8e-10)
 - 이 기계의 1 ÷ x · 공의 마디 질량 277 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +1.8e-09 (바르게 반올림하면 +1.8e-09)
 - 이 기계의 1 ÷ x · 바르게 더한 마디 질량 277 개: 끝자리가 작게 틀림 0.0 % · 크게 틀림 0.0 % · 평균 치우침 +1.6e-09 (바르게 반올림하면 +1.6e-09)
 
-- 등록 침대의 처음 200 걸음: 걸음마다 4.9 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
+- 등록 침대의 처음 200 걸음: 걸음마다 5.5 ms → 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술)
 
 ### 네 팔 — 등록 침대 (2.5 × 2.5 × 3 µm · AM 4 · SE 5 · 씨앗 101)
 
@@ -615,20 +722,20 @@ $ judge
 
 | 항목 | 점 | 걸음 | 한 걸음 (ms) | 엔진 (분) | 모두 (분) |
 |---|---|---|---|---|---|
-| diagnosis | 2,176 | 380 | 3.53 | 0.8 | 1.6 |
-| probe | 3,205 | 200 | 4.95 | 0.3 | 0.4 |
-| gate_v0_base | 2,176 | 2,510 | 2.57 | 0.1 | 0.2 |
-| gate_v2 | 2,048 | 6,640 | 2.32 | 0.5 | 0.6 |
-| gate_v3 | 14,416 | 7,540 | 15.92 | 2.3 | 4.3 |
-| gate_small | 50,840 | 600 | 68.56 | 1.0 | 2.4 |
-| num_base | 3,205 | 4,230 | 6.58 | 0.5 | 0.6 |
-| num_base_open | 3,205 | 763 | 6.71 | 0.1 | 0.2 |
-| num_base_open0 | 3,205 | 763 | 8.53 | 0.2 | 0.2 |
-| gate_v0_again | 2,176 | 5,020 | 4.11 | 0.6 | 0.6 |
-| num_again | 3,205 | 4,230 | 6.87 | 0.8 | 1.0 |
-| gate_v0_renumber | 2,176 | 2,510 | 2.83 | 0.4 | 0.5 |
-| num_renumber | 3,205 | 4,230 | 6.72 | 0.8 | 1.0 |
-| gate_v0_shake | 2,176 | 2,510 | 2.81 | 0.4 | 0.5 |
-| num_shake | 3,205 | 4,230 | 6.72 | 0.8 | 1.0 |
+| diagnosis | 2,176 | 380 | 5.49 | 1.3 | 2.7 |
+| probe | 3,205 | 200 | 5.45 | 0.3 | 0.4 |
+| gate_v0_base | 2,176 | 2,510 | 2.79 | 0.2 | 0.2 |
+| gate_v2 | 2,048 | 6,640 | 2.66 | 0.6 | 0.7 |
+| gate_v3 | 14,416 | 7,540 | 16.22 | 2.3 | 3.1 |
+| gate_small | 50,840 | 600 | 77.97 | 1.0 | 5.7 |
+| num_base | 3,205 | 4,230 | 7.02 | 0.5 | 0.7 |
+| num_base_open | 3,205 | 763 | 6.39 | 0.1 | 0.1 |
+| num_base_open0 | 3,205 | 763 | 6.68 | 0.1 | 0.2 |
+| gate_v0_again | 2,176 | 5,020 | 2.49 | 0.6 | 0.8 |
+| num_again | 3,205 | 4,230 | 7.90 | 0.8 | 1.0 |
+| gate_v0_renumber | 2,176 | 2,510 | 3.69 | 0.5 | 0.6 |
+| num_renumber | 3,205 | 4,230 | 9.91 | 1.0 | 1.3 |
+| gate_v0_shake | 2,176 | 2,510 | 2.83 | 0.5 | 0.6 |
+| num_shake | 3,205 | 4,230 | 7.97 | 0.9 | 1.2 |
 
-모두 0.25 시간 (카드 한 장).
+모두 0.32 시간 (카드 한 장).
