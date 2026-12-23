@@ -1,0 +1,47 @@
+=== MXD3-EXPREQ-1223 INDEPENDENT VERIFICATION ===
+
+[1] TARGET FINGERPRINTS & RECOMPUTE CHECK
+  docs/reviews/mixer_d3_experiment_request_20261223/request.md: bytes=4977 sha256=f23ee3fe11f62227bec2f5ef3993067cb8ad0d598a771bbdfc28d63058101851
+  docs/reviews/mixer_d3_experiment_request_20261223/README.md: bytes=2446 sha256=a5746454f93f0834f61b306413f47c170ce993cc0d9309c21e10334b1689c5fb
+  docs/reviews/mixer_d3_experiment_request_20261223/make_fig.py: bytes=3904 sha256=7e5f854f5af1607796ae2daea40e36c743d5f72c1694389fd116a42a6dc04450
+  docs/reviews/mixer_d3_experiment_request_20261223/fig_request.csv: bytes=397 sha256=bbc7b3d4ec68bd87bb6491b966ad45ea724958610ba79f2460524386e525b8db
+  docs/reviews/mixer_d3_experiment_request_20261223/fig_request.png: bytes=123796 sha256=007fe8feaaf4cc9b724aa10ee12633a3e22b686b73e88fbd904c6bdf7a39060d
+  docs/reviews/mixer_d3_experiment_request_20261223/fig_request.svg: bytes=16213 sha256=9ad6e584224befe80402ff9a22aa13623742dfe1c873cebe6c65fa4b97b784ef
+  recompute_check.py: rc=0 tail='problems: 0'
+  make_fig.py (non-mutating): rc=0 csv_byte_identical=True csv_bytes=397 font_selected='DejaVu Sans' missing_glyph_warnings=41
+
+[2] A1 PRIMARY SOURCE AUDIT & 21x n=1 VS n=3 COMPARISON
+  fig_request.csv 6x3 cells exact 4-dp match: True (max_round_diff=0.000049 %)
+  R1_B3 (212.44, n=1): attached U=10.6291% (10.6%) C=20.7235% (20.7%) | clusters U=96.3788% (96.4%) C=93.0367% (93.0%)
+  B1 (0.21244, n=1) se_attached_any_frac: C-U=+0.3128%p coord_range=[-0.18, +0.83]%p (includes_0=True)
+  B1 (0.21244, n=1) se_frac_in_clusters: C-U=+0.3366%p coord_range=[-0.12, +0.79]%p (includes_0=True)
+  21x se_attached_any_frac: fig1_n1(U=10.9934%,C=14.9970%,d=+4.0037%p) vs sec4_n3(U=10.6097%,C=14.7474%,d=+4.1377%p,ci95=[+3.903,+4.372]%p,cat=practical)
+  21x se_frac_in_clusters: fig1_n1(U=74.0757%,C=72.2611%,d=-1.8146%p) vs sec4_n3(U=74.0749%,C=72.3222%,d=-1.7527%p,ci95=[-1.899,-1.607]%p,cat=direction_only)
+  B2 n=3 aggregate both_practical_directions=False
+  SJKR Bo_code/Bo_po=27/4 (6.75): Bo_code=[0.21244, 21.244, 212.44] -> Bo_po=[0.0315, 3.1473, 31.4726]
+  Real 1um SE (lab20261014 rho=1640, gamma=10 mJ/m^2): Bo_real=2.797e+06 vs CGF^2=22922.0 (parcel diameter=151.4 um)
+
+[3] MXD3EXA-P101 (P1) AFM CURVATURE & ROUGHNESS COUNTEREXAMPLES
+  Model W_AS/W_SS (flat equal-R*): r=0.10 -> 0.3162, r=1.00 -> 1.0000; thresholds: AM_P=0.5556 (r=0.30864), AM_S=0.6250 (r=0.39062)
+  flat_SE_vs_flat_NCM (Rp=2.5um)  : G_curv=1.0000 | r=0.10 -> F_ratio=0.3162 (>0.56_flip=False) | r=1.00 -> F_ratio=1.0000 (<0.56_flip=False)
+  powder_Rp0.5um_vs_SE0.5_AMP4.5  : G_curv=1.8000 | r=0.10 -> F_ratio=0.5692 (>0.56_flip=True) | r=1.00 -> F_ratio=1.8000 (<0.56_flip=False)
+  powder_Rp0.5um_vs_SE0.5_AMS2.0  : G_curv=1.6000 | r=0.10 -> F_ratio=0.5060 (>0.56_flip=False) | r=1.00 -> F_ratio=1.6000 (<0.56_flip=False)
+  powder_Rp2.5um_vs_SE0.5_AMP4.5  : G_curv=3.8571 | r=0.10 -> F_ratio=1.2197 (>0.56_flip=True) | r=1.00 -> F_ratio=3.8571 (<0.56_flip=False)
+  powder_Rp2.5um_vs_SE0.5_AMS2.0  : G_curv=2.6667 | r=0.10 -> F_ratio=0.8433 (>0.56_flip=True) | r=1.00 -> F_ratio=2.6667 (<0.56_flip=False)
+  flat_SE_vs_part_AMS2.0_Rp2.0um  : G_curv=0.5000 | r=0.10 -> F_ratio=0.1581 (>0.56_flip=False) | r=1.00 -> F_ratio=0.5000 (<0.56_flip=True)
+  Rumpf_flat_uncoated (ra_SE=20nm, ra_NCM=80nm, Rp=2.5um): geom_ratio=3.8041 | W_ratio=0.3162 -> F_ratio=1.2029 (flips >0.56 & >1.0)
+  Rumpf_flat_coated   (ra_SE=60nm, ra_cNCM=15nm, Rp=2.5um): geom_ratio=0.2706 | W_ratio=1.0000 -> F_ratio=0.2706 (flips <0.56 & <0.3)
+
+[4] MXD3EXA-P102 (P1) PRECISION GAP, BIMODAL SPLIT & COATED BRANCH
+  Precision half_width=+/-0.30: separates 0.3 vs 1.0=True ([0.00,0.60] vs [0.70,1.30]), but obs=0.50 -> [0.20,0.80] straddles 0.56 & 0.63=True
+  Intermediate W_ratio=0.59 (r=0.3481): AM_P force_ratio=1.062 (>1, SE-AM wins) vs AM_S force_ratio=0.944 (<1, SE-SE wins)
+  Coated-failure counterexample: (A=strong, B_uncoated=0.30, B_coated=0.32) -> sec3 has no coated-NCM check
+
+[5] MXD3EXA-P103 (P1) COLLINEARITY (D3K-01) & FINITE-GRID GAP
+  Collinear Jacobian (b1/a1=5.0 == b2/a2=5.0, det=0.0): Bo x3.00 (d_lnBo=+1.0986) + d_mu_r=-0.2197 -> dHR=0.0e+00, dTheta=0.0e+00 (identical T1 & T2)
+  Unsimulated map gap: Bo_code[0]=0.21244 -> Bo_code[1]=21.244 (factor=100.0x, 0 simulations inside)
+
+[6] MXD3EXA-P204 (P2) OWENS-WENDT POLAR COUNTEREXAMPLE
+  SE=(d=40,p=0), NCM=(d=4,p=36) mJ/m^2: W_AS/W_SS=0.3162 (implied r_GM=0.1000) vs true W_AA/W_SS=1.0000 (10.0x geometric-mean prediction)
+
+ALL_CHECKS_DONE
