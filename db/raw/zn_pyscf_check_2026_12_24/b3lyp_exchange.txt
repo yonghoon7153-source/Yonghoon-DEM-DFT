@@ -1,0 +1,8 @@
+h2o_b3g_smd              rZn 2.10 nao 59 conv True PySCF-ORCA +0.188 mEh · 13 s
+propionate_b3g_smd       rZn 2.10 nao 225 conv True PySCF-ORCA +0.213 mEh · 125 s
+zn_w6_b3g_smd            rZn 2.10 nao 418 conv True PySCF-ORCA +0.435 mEh · 681 s
+zn_w5_pr_mono_b3g_smd    rZn 2.10 nao 584 conv True PySCF-ORCA +0.628 mEh · 2027 s
+exchange dE, rZn 2.10: PySCF -0.587 eV · ORCA (2.10) -0.592 eV
+zn_w6_b3g_smd            rZn 1.39 nao 418 conv True PySCF-ORCA -22.802 mEh · 656 s
+zn_w5_pr_mono_b3g_smd    rZn 1.39 nao 584 conv True PySCF-ORCA -20.177 mEh · 1812 s
+exchange dE, rZn 1.39: PySCF -0.521 eV · ORCA (2.10) -0.592 eV

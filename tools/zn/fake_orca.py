@@ -2,7 +2,8 @@
 """fake_orca.py — 시험용 가짜 ORCA. **계산하지 않는다** (에너지는 판정 갈래를 시험하려고 지어낸 수다).
 
   진짜처럼 `orca <잡>.inp` 로 불려서 그 폴더에 `<잡>.xyz` 를 쓰고 ORCA 6.1.1 꼴의 출력을 표준출력으로 낸다.
-  zn_orca.py --selftest 와 test_zn_day1_block.sh 가 쓴다. 진짜 기계에 두지 않는다.
+  이완 낱말 (Opt) 이 없는 입력은 단일점 (+ 진동) 만 낸다 — 진짜처럼 수렴 줄 · 정류점 줄 · xyz 파일이 없다.
+  zn_orca.py · zn_funnel.py 의 --selftest 와 test_zn_day1_block.py 가 쓴다. 진짜 기계에 두지 않는다.
 
   환경
     FAKE_ORCA_PLAN   '잡이름=모드,잡이름=모드' (안 적은 잡은 ok · '*=모드' 는 전부)
@@ -133,7 +134,8 @@ def main():
         grp = [i for i, (a, p) in enumerate(atoms) if i == o or (a == "H" and dist(p, atoms[o][1]) < 1.25)]
         for i in grp:
             final[i] = (final[i][0], [final[i][1][k] + 1.6 * v[k] for k in range(3)])
-    cyc = int(os.environ.get("FAKE_ORCA_CYCLES", "3"))
+    opt = any("OPT" in b for b in bang)
+    cyc = int(os.environ.get("FAKE_ORCA_CYCLES", "3")) if opt else 0
 
     def scf(en, last=False):
         if solv and mode != "nosolv":
@@ -178,19 +180,24 @@ def main():
         time.sleep(float(os.environ.get("FAKE_ORCA_SLEEP", "0")))
         if mode == "hang":
             time.sleep(600)
-    if mode == "noopt":
+    if opt and mode == "noopt":
         w("       The optimization did not converge but reached the maximum\n       number of optimization cycles.\nORCA finished by error termination in GSTEP")
         return 1
-    w("\n                    ***********************HURRAY********************\n                    ***        THE OPTIMIZATION HAS CONVERGED     ***\n"
-      "                    *************************************************\n")
-    w("               *******************************************************\n"
-      "               *** FINAL ENERGY EVALUATION AT THE STATIONARY POINT ***\n"
-      f"               ***               (AFTER {cyc:4d} CYCLES)               ***\n"
-      "               *******************************************************")
+    if not opt and mode == "mpi":
+        w("[node][[1,1],0][btl_tcp.c:559] recv(23) failed: Connection reset by peer (104)\nORCA finished by error termination in LEANSCF")
+        return 1
+    if opt:
+        w("\n                    ***********************HURRAY********************\n                    ***        THE OPTIMIZATION HAS CONVERGED     ***\n"
+          "                    *************************************************\n")
+        w("               *******************************************************\n"
+          "               *** FINAL ENERGY EVALUATION AT THE STATIONARY POINT ***\n"
+          f"               ***               (AFTER {cyc:4d} CYCLES)               ***\n"
+          "               *******************************************************")
     w("---------------------------------\nCARTESIAN COORDINATES (ANGSTROEM)\n---------------------------------\n" + coords(final) + "\n")
     scf(e)
-    with open(f"{name}.xyz", "w") as f:
-        f.write(f"{len(final)}\nCoordinates from ORCA-job {name} E {e:.12f}\n" + "\n".join(f"  {a:<2s} {p[0]:20.14f} {p[1]:20.14f} {p[2]:20.14f}" for a, p in final) + "\n")
+    if opt:
+        with open(f"{name}.xyz", "w") as f:
+            f.write(f"{len(final)}\nCoordinates from ORCA-job {name} E {e:.12f}\n" + "\n".join(f"  {a:<2s} {p[0]:20.14f} {p[1]:20.14f} {p[2]:20.14f}" for a, p in final) + "\n")
     if "FREQ" in bang or "NUMFREQ" in bang:
         if mode == "nohess" and "FREQ" in bang and "NUMFREQ" not in bang:
             w("Error (ORCA_PROPERTIES): the requested analytic second derivatives are not available\nORCA finished by error termination in SCF Hessian")
@@ -210,7 +217,15 @@ def main():
         w("-----------------------\nVIBRATIONAL FREQUENCIES\n-----------------------\n\nScaling factor for frequencies =  1.000000000  (already applied!)\n")
         for k, v in enumerate(fr):
             w(f"{k:6d}: {v:11.2f} cm**-1" + (" ***imaginary mode***" if v < 0 else ""))
-        w("\n\n------------\nNORMAL MODES\n------------\n")
+        w("\n\n------------\nNORMAL MODES\n------------\n\nThese modes are the Cartesian displacements weighted by the diagonal matrix\nM(i,i)=1/sqrt(m[i]) where m[i] is the mass of the displaced atom\n"
+          "Thus, these vectors are normalized but *not* orthogonal\n")
+        at = lambda i, k: 0.0 if k < zero else float(i == (3 * n - 3 + k - zero) % (3 * n))      # 가장 낮은 모드 = 마지막 원자의 x · 다음은 y …
+        for c0 in range(0, 3 * n, 6):
+            cols = range(c0, min(c0 + 6, 3 * n))
+            w("          " + "".join(f"{k:11d}" for k in cols) + "    ")
+            for i in range(3 * n):
+                w(f"{i:7d}  " + "".join(f"{at(i, k):11.6f}" for k in cols))
+        w("\n")
         if mode == "nothermo":
             w("                             ****ORCA TERMINATED NORMALLY****")
             return 0

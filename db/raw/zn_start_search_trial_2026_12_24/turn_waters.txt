@@ -1,0 +1,5 @@
+start (120 random each): A +0.067 · B +0.029 eV above the lowest of all random starts
+round 1: A +0.067 · B +0.029 · 165 s
+round 2: A +0.066 · B +0.029 · 349 s
+round 3: A +0.066 · B +0.028 · 500 s
+round 4: A +0.066 · B +0.028 · 656 s

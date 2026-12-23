@@ -111,8 +111,8 @@ def hours(bf, ref, s, relax=1, freq=1, sp=0):
 
 
 FULL = dict(relax=8, freq=8, sp=0)
-CHECK = dict(relax=12, freq=10, sp=24)    # 확인: 카드대로 (xTB 순위로 묶음마다 넷) + 줄인 규칙이 고른 것 (겹치지 않는 몫 = 넷 · 진동 둘로 어림)
-CUT2, CUT4 = dict(relax=4, freq=2, sp=24), dict(relax=8, freq=4, sp=24)      # 단일점 순위 뒤 묶음마다 둘 (적어도) · 넷 (많아야) 만 이완
+CHECK = dict(relax=12, freq=10, sp=48)    # 확인: 카드대로 (xTB 순위로 묶음마다 넷) + 줄인 규칙이 고른 것 (겹치지 않는 몫 = 넷 · 진동 둘로 어림)
+CUT2, CUT4 = dict(relax=4, freq=2, sp=48), dict(relax=8, freq=4, sp=48)      # 묶음마다 스물넷을 단일점으로 세운 뒤 묶음마다 둘 (적어도) · 넷 (많아야) 만 이완
 
 
 def cut_plan(cut):
@@ -203,8 +203,8 @@ def selftest():
     two, four = h["줄인 깔때기 · 묶음마다 둘 이완"], h["줄인 깔때기 · 묶음마다 넷 이완"]
     chk(two < h["카드대로"] / 2 and two < four < h["카드대로"] and all(x["짧음"] < x["가운데"] < x["긺"] for v in PLANS.values() for _, _, x in plan_hours(v, ref)), "둘씩이면 카드대로의 절반보다 짧고 · 둘 < 넷 < 카드대로 · 세 벌의 차례가 맞다")
     first = plan_hours(cut_plan(CUT2)[:1], ref)[0][2]["가운데"]
-    chk(abs(first - sum(12 * hours(b, ref, "가운데", 1, 0) + 10 * hours(b, ref, "가운데", 0, 1) + hours(b, ref, "가운데", 0, 0, 24) for b in (180, 383, 288, 174, 377, 282, 645, 442))) < 1e-9
-        and len(cut_plan(CUT2)[1][1]) == 10, "확인 = 사슬 1 의 여섯 종 + n 3 둘 (착물 · 맨 –COO⁻) · 이완 열둘 · 진동 열 · 단일점 스물넷 (나머지 열과 겹치지 않는다)")
+    chk(abs(first - sum(12 * hours(b, ref, "가운데", 1, 0) + 10 * hours(b, ref, "가운데", 0, 1) + hours(b, ref, "가운데", 0, 0, 48) for b in (180, 383, 288, 174, 377, 282, 645, 442))) < 1e-9
+        and len(cut_plan(CUT2)[1][1]) == 10, "확인 = 사슬 1 의 여섯 종 + n 3 둘 (착물 · 맨 –COO⁻) · 이완 열둘 · 진동 열 · 단일점 마흔여덟 (나머지 열과 겹치지 않는다)")
     print(f"  selftest: ⭕ {ok} · ⛔ {bad}")
     return 1 if bad else 0
 
