@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-23 · managed-files: 870
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-23 · managed-files: 871
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 661건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 662건)
 - 2026-12-23 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-23 · `kb/reviews/agy_GV_reply_dem03_narrowed_contract_2026_12_22.md` — agy GV 회신 (⚑보조) — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인 (1957613ef) — 전송 조건부 GO · 새 회수 조건부 GO · θ §5 NO-GO (고치면 GO) · P0 0 · P1 2 (2 단계 글자 검사의 IPv6 두 꼴 · θ §5 의 원격 대조) · P2 6 · P3 7 · 수령 2026-12-23 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-23 · `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md` — GV 처분표 — DEM 요청문 03 회수 · push · θ 판정 블록 (좁힌 계약) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 블록 합침 (두 회신의 조건 다 넣음 · 전수 시험…
@@ -14,6 +14,7 @@
 - 2026-12-23 · `kb/projects/dem_req03_gbrlx010r2_submit_2026_12_23.md` — DEM 03 2 단계 gbrlx010r2 — 010 을 멈춘 구조에서 한 번 더 잇는 잡 · 110 뒤에 걸기 · 2026-12-23 · 붙일 수 있는 판 — 가짜 HOME 시험 70/70 · 변이 49/4…
 - 2026-12-23 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · ⏳ GV 회신 고침 판 (12-23 · Codex 12-22 '전송 …
 - 2026-12-23 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · ✅ 끝난 문서 — V1 은 12-23 에 회수 · 판정이 끝났고 (통…
+- 2026-12-23 · `kb/projects/dem_req03_xie_slab_control_2026_12_23.md` — DEM 03 대조 계산 gbxslab — Xie 의 떼어 낸 판 둘을 우리 설정으로 SCF 한 번씩 · 도는 GPU 잡 뒤에 걸기 · 2026-12-23 · 붙일 수 있는 판 — 사용자 12-23 실행 지시 ('dependen…
 - 2026-12-23 · `kb/projects/lab_wsl_shrink_dem_instructions_2026_12_23.md` — lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트) · 넘길 수 있는 판 — 확인 도구는 가짜 홈 시험 통과 · 압축 블록은…
 - 2026-12-23 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-23 · `kb/projects/zn_step0_gabia_block_2026_12_23.md` — Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계 · watch · 멈췄을 때) · ⏸ 예비 — 12-23 에 hit2 로 옮겼다 (kb/projects…
@@ -26,7 +27,6 @@
 - 2026-12-22 · `kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md` — GW 처분표 — 우주 HTCS 1호 카드 (녹는 에너지 ⑧ · cd0a03148) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 닫음 — 대조 끝 · 사용자 답 12-22 (여덟 칸 다 권고대로) …
 - 2026-12-22 · `kb/reviews/codex_GU_prompt_dem03_gt_fix_bundle_2026_12_21.md` — GU 프롬프트 — DEM 요청문 03 GT 고친 묶음 좁은 재확인: 회수는 push 안 함 · push 블록 따로 · 서식 목록 (두 회수기 같은 규칙) · 영수증 일대일 · 카드 V1 등록 쌍 · 보냄 12-21 (사용자가 Codex · agy 두 곳에 같은 글 —…
 - 2026-12-22 · `kb/reviews/codex_GU_reply_dem03_gt_fix_bundle_2026_12_21.md` — Codex GU 회신 — DEM 요청문 03 GT 고친 묶음 좁은 재확인 (7c8400ae7) — M6 (i) 조건부 GO (로컬 회수 GO · 지금 목록만 보고 push 는 NO-GO) · (iv-a) 조건부 GO (같은 전송 조건 · 등록 쌍 유지) · (iv-b) 조건부 GO (원격 · 판독 HEAD 등록 쌍 같음 · 회수 파일 목록 완전) · P0 없음 · P1 2 (서식 목록이 비는 반례 · 보기 명령을 따라도 빠지는 줄) · P2 2 (원격 기준 · 목록 완전성) · P3 (영수증 집계 · VOID_RUNS) · 수령 2026-12-21 (사용자 붙여 넣음 · 전체 회신서 + 증거…
-- 2026-12-22 · `kb/reviews/codex_GV_prompt_dem03_narrowed_contract_2026_12_22.md` — GV 프롬프트 — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인: 글자 그대로 검사 · 정한 글자 · 정한 이름 · push 전에 사람이 로그를 다 봄 · 원격 재확인 · 보냄 12-22 · Codex 회신 수령 12-22 (전송 NO-GO…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -704,7 +704,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (112)
+## projects/ (113)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -731,6 +731,7 @@
 - `kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md` — DEM 03 θ 카드 V1 단독 — ibb 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-15  (2026-12-15 · ⛔ 다시 쓰지 않음 — 412113 이 UMA 결속 거부 (rc 2 …)
 - `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16  (2026-12-23 · ✅ 끝난 문서 — V1 은 12-23 에 회수 · 판정이 끝났고 (통…)
 - `kb/projects/dem_req03_theta_v1_kgy_precheck_2026_12_18.md` — DEM 요청문 03 θ V1 (kgy) — 다시 돌리기 전 확인 블록 (리뷰 GR 실행 조건 · 읽기만)  (2026-12-21 · 블록 · 가짜 HOME 시험 끝 (GT-B 판 12-21 · 지문 8…)
+- `kb/projects/dem_req03_xie_slab_control_2026_12_23.md` — DEM 03 대조 계산 gbxslab — Xie 의 떼어 낸 판 둘을 우리 설정으로 SCF 한 번씩 · 도는 GPU 잡 뒤에 걸기 · 2026-12-23  (2026-12-23 · 붙일 수 있는 판 — 사용자 12-23 실행 지시 ('dependen…)
 - `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합)  (2026-12-09 · 진행)
 - `kb/projects/dem_request03_s6_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — §6 답 반영 · 결과 꼴 (12-08 회신 판)  (2026-12-08 · 진행)
 - `kb/projects/dem_request03_stage1_result_letter_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 1 단계 결과 (010_0.25 강체 분리 곡선 · 12-08 밤 전달 판)  (2026-12-08 · 진행)
