@@ -3440,7 +3440,59 @@
     return true;
   }
 
-  // R23-P2-01/P2-02/P2-03: 동 경계 캐시 읽기·이웃-격리 복제·제거·병합·소유권 검증을 단일 예외-격리 헬퍼로 통일!
+  // R23-P2-01/P2-02/P2-03 + R25 (R24-P2-01/P2-02/P2-03): 동 경계 캐시 읽기·소유권·이웃-격리 복제·제거·병합·잔존 드로어 동기화를 단일 예외-격리 헬퍼로 통일!
+  let _inNotifyDongCache = false;
+
+  function safeGetOwnPropDesc(mapObj, kbCode) {
+    if (!mapObj || typeof mapObj !== "object" || !kbCode) return null;
+    try {
+      return Object.getOwnPropertyDescriptor(mapObj, kbCode) || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function isDongEntryStillOwned(expectedCache, isGg, kbCode, preDesc, expectedVal) {
+    if (!expectedCache || !kbCode || !preDesc) return false;
+    const curCache = isGg ? state.gyeonggiDongs : state.seoulDongs;
+    if (curCache !== expectedCache) return false;
+    const postDesc = safeGetOwnPropDesc(curCache, kbCode);
+    if (!postDesc) return false;
+    if ("value" in postDesc) {
+      return postDesc.value === expectedVal;
+    }
+    if (typeof postDesc.get === "function") {
+      return typeof preDesc.get === "function" && postDesc.get === preDesc.get;
+    }
+    return false;
+  }
+
+  function isPolysStillBackedByLiveCache(kbCode, polys) {
+    if (!polys || !kbCode) return false;
+    const isGg = kbCode.startsWith("41");
+    const liveCache = isGg ? state.gyeonggiDongs : state.seoulDongs;
+    const desc = safeGetOwnPropDesc(liveCache, kbCode);
+    if (!desc) return false;
+    if ("value" in desc) return desc.value === polys;
+    return typeof desc.get === "function";
+  }
+
+  function notifyDongCacheMutated(isGg, mutatedKb) {
+    if (_inNotifyDongCache) return;
+    if (typeof state.invalidateRetainedDrawerGeo !== "function") return;
+    const actKb = state.activeDrawerRelease && state.activeDrawerRelease.kbCode ? state.activeDrawerRelease.kbCode : null;
+    if (!actKb) return;
+    if (actKb.startsWith("41") !== Boolean(isGg)) return;
+    if (mutatedKb && actKb !== mutatedKb) return;
+    _inNotifyDongCache = true;
+    try {
+      state.invalidateRetainedDrawerGeo();
+    } catch (_) {
+    } finally {
+      _inNotifyDongCache = false;
+    }
+  }
+
   function safeReadDongCacheEntry(mapObj, kbCode) {
     if (!mapObj || typeof mapObj !== "object" || !kbCode) return { present: false, ok: false, value: null };
     let hasKey = false;
@@ -3469,8 +3521,16 @@
     for (let i = 0; i < keys.length; i++) {
       const k = keys[i];
       if (omitKey != null && k === omitKey) continue;
+      const preD = safeGetOwnPropDesc(mapObj, k);
+      if (!preD) continue;
       try {
-        next[k] = mapObj[k];
+        const v = mapObj[k];
+        const postD = safeGetOwnPropDesc(mapObj, k);
+        if (!postD) continue;
+        const stillSame = "value" in postD
+          ? postD.value === v
+          : (typeof postD.get === "function" && typeof preD.get === "function" && postD.get === preD.get);
+        if (stillSame) next[k] = v;
       } catch (_) {
         // 이웃 키의 예외 게터가 다른 정상 항목·제거·병합 경로를 중단시키지 않도록 완전 격리!
       }
@@ -3478,7 +3538,7 @@
     return next;
   }
 
-  function safeDropDongCacheKey(isGg, key) {
+  function safeDropDongCacheKey(isGg, key, skipNotify) {
     const cur = isGg ? state.gyeonggiDongs : state.seoulDongs;
     if (!cur || typeof cur !== "object" || !key) return;
     let hasKey = false;
@@ -3488,12 +3548,23 @@
       hasKey = false;
     }
     if (!hasKey) return;
+    let replacedWholeMap = false;
     try {
       delete cur[key];
+      if (Object.prototype.hasOwnProperty.call(cur, key)) {
+        const cleaned = safeCloneDongCacheWithout(cur, key);
+        if (isGg) state.gyeonggiDongs = cleaned;
+        else state.seoulDongs = cleaned;
+        replacedWholeMap = true;
+      }
     } catch (_) {
       const cleaned = safeCloneDongCacheWithout(cur, key);
       if (isGg) state.gyeonggiDongs = cleaned;
       else state.seoulDongs = cleaned;
+      replacedWholeMap = true;
+    }
+    if (!skipNotify) {
+      notifyDongCacheMutated(isGg, replacedWholeMap ? null : key);
     }
   }
 
@@ -3511,25 +3582,42 @@
     if (!kbCode) return null;
     const isGg = kbCode.startsWith("41");
     const liveCache = isGg ? state.gyeonggiDongs : state.seoulDongs;
+    const preDesc = safeGetOwnPropDesc(liveCache, kbCode);
     const liveEnt = safeReadDongCacheEntry(liveCache, kbCode);
     if (!liveEnt.ok || !liveEnt.value) {
       if (liveEnt.present) safeDropDongCacheKey(isGg, kbCode);
       return null;
     }
+    if (!isDongEntryStillOwned(liveCache, isGg, kbCode, preDesc, liveEnt.value)) {
+      notifyDongCacheMutated(isGg, kbCode);
+      return null;
+    }
     if (candMap && candMap !== liveCache) {
       const candEnt = safeReadDongCacheEntry(candMap, kbCode);
       if (!candEnt.ok || candEnt.value !== liveEnt.value) return null;
+      if (!isDongEntryStillOwned(liveCache, isGg, kbCode, preDesc, liveEnt.value)) {
+        notifyDongCacheMutated(isGg, kbCode);
+        return null;
+      }
     }
     if (!isValidSeoulDongList(liveEnt.value, kbCode)) {
-      safeDropDongCacheKey(isGg, kbCode);
+      if (isDongEntryStillOwned(liveCache, isGg, kbCode, preDesc, liveEnt.value)) {
+        safeDropDongCacheKey(isGg, kbCode);
+      } else {
+        notifyDongCacheMutated(isGg, kbCode);
+      }
+      return null;
+    }
+    if (!isDongEntryStillOwned(liveCache, isGg, kbCode, preDesc, liveEnt.value)) {
+      notifyDongCacheMutated(isGg, kbCode);
       return null;
     }
     return liveEnt.value;
   }
 
   function evictInvalidDongCaches() {
-    // R21-P2-01 + R22-P2-05: 비설정(non-configurable) 속성 삭제 예외·변이 게터를 모두 차단하기 위해 유효 항목만 새 맵으로 원자 교체!
-    const rebuildValidCache = (map) => {
+    // R21-P2-01 + R22-P2-05 + R25 (R24-P2-03): 비설정 속성 삭제 예외·자기삭제 게터·변이 게터를 모두 차단하기 위해 소유권·유효성이 유지된 항목만 새 맵으로 원자 교체!
+    const rebuildValidCache = (map, isGg) => {
       if (!map || typeof map !== "object") return map;
       let keys = [];
       try {
@@ -3540,11 +3628,18 @@
       const next = {};
       for (let i = 0; i < keys.length; i++) {
         const k = keys[i];
+        const preDesc = safeGetOwnPropDesc(map, k);
+        if (!preDesc) continue;
         let val = null;
         let ok = false;
         try {
           val = map[k];
-          ok = isValidSeoulDongList(val, k);
+          ok = Boolean(
+            val &&
+            isDongEntryStillOwned(map, isGg, k, preDesc, val) &&
+            isValidSeoulDongList(val, k) &&
+            isDongEntryStillOwned(map, isGg, k, preDesc, val)
+          );
         } catch (_) {
           ok = false;
         }
@@ -3553,10 +3648,10 @@
       return next;
     };
     if (state.seoulDongs && typeof state.seoulDongs === "object") {
-      state.seoulDongs = rebuildValidCache(state.seoulDongs);
+      state.seoulDongs = rebuildValidCache(state.seoulDongs, false);
     }
     if (state.gyeonggiDongs && typeof state.gyeonggiDongs === "object") {
-      state.gyeonggiDongs = rebuildValidCache(state.gyeonggiDongs);
+      state.gyeonggiDongs = rebuildValidCache(state.gyeonggiDongs, true);
     }
   }
 
@@ -4428,16 +4523,25 @@
     const isValidByGu = (obj) => {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
       if (needSeoulKb) {
+        const preDesc = safeGetOwnPropDesc(obj, needSeoulKb);
+        if (!preDesc) return false;
         const ent = safeReadDongCacheEntry(obj, needSeoulKb);
         if (!ent.ok || !ent.value) return false;
-        return isValidSeoulDongList(ent.value, needSeoulKb);
+        if (!isDongEntryStillOwned(obj, false, needSeoulKb, preDesc, ent.value)) return false;
+        if (!isValidSeoulDongList(ent.value, needSeoulKb)) return false;
+        return isDongEntryStillOwned(obj, false, needSeoulKb, preDesc, ent.value);
       }
       let keys = [];
       try { keys = Object.keys(obj); } catch (_) { return false; }
       if (!keys.length) return false;
       return keys.some((k) => {
+        const preDesc = safeGetOwnPropDesc(obj, k);
+        if (!preDesc) return false;
         const ent = safeReadDongCacheEntry(obj, k);
-        return Boolean(ent.ok && ent.value && isValidSeoulDongList(ent.value, k));
+        if (!ent.ok || !ent.value) return false;
+        if (!isDongEntryStillOwned(obj, false, k, preDesc, ent.value)) return false;
+        if (!isValidSeoulDongList(ent.value, k)) return false;
+        return isDongEntryStillOwned(obj, false, k, preDesc, ent.value);
       });
     };
     if (!forceReload && isValidByGu(state.seoulDongs)) {
@@ -4445,6 +4549,7 @@
     }
     if (needSeoulKb) {
       safeDropDongCacheKey(false, needSeoulKb);
+      notifyDongCacheMutated(false, needSeoulKb);
     }
     const validateAndMerge = (d) => {
       if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
@@ -4460,6 +4565,7 @@
       if (validCount > 0 && (!needSeoulKb || Boolean(sanitized[needSeoulKb]))) {
         const prev = !forceReload && state.seoulDongs && typeof state.seoulDongs === "object" ? state.seoulDongs : null;
         state.seoulDongs = safeMergeDongCache(prev, sanitized);
+        notifyDongCacheMutated(false, null);
         return state.seoulDongs;
       }
       return null;
@@ -4513,16 +4619,25 @@
     const isValidByGu = (obj) => {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
       if (needGgKb) {
+        const preDesc = safeGetOwnPropDesc(obj, needGgKb);
+        if (!preDesc) return false;
         const ent = safeReadDongCacheEntry(obj, needGgKb);
         if (!ent.ok || !ent.value) return false;
-        return isValidSeoulDongList(ent.value, needGgKb);
+        if (!isDongEntryStillOwned(obj, true, needGgKb, preDesc, ent.value)) return false;
+        if (!isValidSeoulDongList(ent.value, needGgKb)) return false;
+        return isDongEntryStillOwned(obj, true, needGgKb, preDesc, ent.value);
       }
       let keys = [];
       try { keys = Object.keys(obj); } catch (_) { return false; }
       if (!keys.length) return false;
       return keys.some((k) => {
+        const preDesc = safeGetOwnPropDesc(obj, k);
+        if (!preDesc) return false;
         const ent = safeReadDongCacheEntry(obj, k);
-        return Boolean(ent.ok && ent.value && isValidSeoulDongList(ent.value, k));
+        if (!ent.ok || !ent.value) return false;
+        if (!isDongEntryStillOwned(obj, true, k, preDesc, ent.value)) return false;
+        if (!isValidSeoulDongList(ent.value, k)) return false;
+        return isDongEntryStillOwned(obj, true, k, preDesc, ent.value);
       });
     };
     if (!forceReload && isValidByGu(state.gyeonggiDongs)) {
@@ -4530,6 +4645,7 @@
     }
     if (needGgKb) {
       safeDropDongCacheKey(true, needGgKb);
+      notifyDongCacheMutated(true, needGgKb);
     }
     const validateAndMerge = (d) => {
       if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
@@ -4545,6 +4661,7 @@
       if (validCount > 0 && (!needGgKb || Boolean(sanitized[needGgKb]))) {
         const prev = !forceReload && state.gyeonggiDongs && typeof state.gyeonggiDongs === "object" ? state.gyeonggiDongs : null;
         state.gyeonggiDongs = safeMergeDongCache(prev, sanitized);
+        notifyDongCacheMutated(true, null);
         return state.gyeonggiDongs;
       }
       return null;
@@ -6822,7 +6939,11 @@
             ? `${mEntry.count}|${mEntry.names_hash}|${mEntry.codes_hash}|${mEntry.geom_hash}`
             : "";
           const boundSig = state.activeDrawerRelease.manifestSig;
-          if (!curSigNow || !boundSig || boundSig !== curSigNow) {
+          const backingStale = Boolean(
+            typeof isPolysStillBackedByLiveCache === "function" &&
+            !isPolysStillBackedByLiveCache(detail.kb_code, expPolys)
+          );
+          if (!curSigNow || !boundSig || boundSig !== curSigNow || backingStale) {
             expPolys = null;
             if (typeof state.onDrawerDongCorrupt === "function") {
               try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
@@ -7025,8 +7146,8 @@
         state.peekDongMsg = null;
         state.clearActivePeek = null;
         if (seoulDongPolys != null && detail && detail.kb_code) {
-          safeDropDongCacheKey(false, detail.kb_code);
-          safeDropDongCacheKey(true, detail.kb_code);
+          safeDropDongCacheKey(false, detail.kb_code, true);
+          safeDropDongCacheKey(true, detail.kb_code, true);
         }
       }
       if (container.classList) {
@@ -7127,11 +7248,11 @@
   }
 
   function selectDongInDrawer(detail, seoulDongPolys, dongName, complexName, scrollToCard, focusTarget) {
-    // R18-P1-01 + R20-P1-01/P2-03 + R21-P1-01: 빈 서명(무효화 완료)이나 누락·불일치 매니페스트에서는 이전 캡처 폴리곤 통과를 무조건 차단!
+    // R18-P1-01 + R20-P1-01/P2-03 + R21-P1-01 + R25 (R24-P2-01): 빈 서명·불일치 매니페스트·축출된 캐시 배열의 재렌더를 무조건 차단!
     if (seoulDongPolys != null && detail && detail.kb_code && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === detail.kb_code) {
       const curSigNow = getDongManifestSig(detail.kb_code);
       const boundSig = state.activeDrawerRelease.manifestSig;
-      if (!curSigNow || !boundSig || boundSig !== curSigNow) {
+      if (!curSigNow || !boundSig || boundSig !== curSigNow || !isPolysStillBackedByLiveCache(detail.kb_code, seoulDongPolys)) {
         seoulDongPolys = null;
         if (typeof state.onDrawerDongCorrupt === "function") {
           try { state.onDrawerDongCorrupt(detail.kb_code); } catch (_) {}
@@ -7889,15 +8010,32 @@
       }
       ensureDrawerDongsRetryNote();
     };
-    // R20-P1-01 + R20-P2-03 + R22-P2-01: 전체 매니페스트 서명 변경 또는 배후 캐시 배열 축출 시(서명 동일 포함) 드로어 소유 폴리곤 즉시 무효화!
+    // R20-P1-01 + R20-P2-03 + R22-P2-01 + R25 (R24-P2-01/P2-02/P2-03): 전체 매니페스트 변경·배후 캐시 축출·1회성 예외/변이 게터 시 드로어 즉시 무효화 + 결함 키 즉각 제거!
     const invalidateDisplayedDrawerPolys = () => {
       if (drawer.hidden) return false;
       const newSig = getDongManifestSig(kbCode);
-      const cacheMapNow = kbCode.startsWith("41") ? state.gyeonggiDongs : state.seoulDongs;
+      const isGgKb = kbCode.startsWith("41");
+      const cacheMapNow = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
+      const preDescNow = activeSeoulPolys ? safeGetOwnPropDesc(cacheMapNow, kbCode) : null;
       const liveEntNow = activeSeoulPolys ? safeReadDongCacheEntry(cacheMapNow, kbCode) : null;
-      const backingEvicted = Boolean(
-        activeSeoulPolys &&
-        (!liveEntNow || !liveEntNow.ok || liveEntNow.value !== activeSeoulPolys)
+      const stillOwnedNow = Boolean(
+        liveEntNow &&
+        liveEntNow.ok &&
+        liveEntNow.value === activeSeoulPolys &&
+        isDongEntryStillOwned(cacheMapNow, isGgKb, kbCode, preDescNow, activeSeoulPolys)
+      );
+      const backingEvicted = Boolean(activeSeoulPolys && !stillOwnedNow);
+      const shouldDropBroken = Boolean(
+        liveEntNow &&
+        liveEntNow.present &&
+        !stillOwnedNow &&
+        (
+          !liveEntNow.ok ||
+          !liveEntNow.value ||
+          !Array.isArray(liveEntNow.value) ||
+          liveEntNow.value.length === 0 ||
+          (preDescNow && typeof preDescNow.get === "function")
+        )
       );
       const needsClear = Boolean(
         activeSeoulPolys &&
@@ -7908,6 +8046,9 @@
       activeSeoulPolysSig = "";
       if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
         state.activeDrawerRelease.manifestSig = "";
+      }
+      if (shouldDropBroken) {
+        safeDropDongCacheKey(isGgKb, kbCode, true);
       }
       ensureDrawerDongsRetryNote();
       const mmBoxNow = document.getElementById("re-drawer-minimap");
@@ -8007,9 +8148,9 @@
           state.peekDongName = null;
           state.peekDongMsg = null;
           state.clearActivePeek = null;
-          // R18-P1-01 + R19-P1-01 + R20-P2-03: 전체 매니페스트 서명 불일치 시 구 경계 즉시 폐기 + 재시도 UI 복원(단일 읽기 보존)!
+          // R18-P1-01 + R19-P1-01 + R20-P2-03 + R25 (R24-P2-01/P2-03): 전체 매니페스트 서명·배후 캐시 소유권 불일치 시 구 경계 즉시 폐기 + 단일 소유권 리졸버로 재바인딩!
           const curSig = getDongManifestSig(kbCode);
-          if (activeSeoulPolys && (!curSig || activeSeoulPolysSig !== curSig)) {
+          if (activeSeoulPolys && (!curSig || activeSeoulPolysSig !== curSig || !isPolysStillBackedByLiveCache(kbCode, activeSeoulPolys))) {
             activeSeoulPolys = null;
             activeSeoulPolysSig = "";
             if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
@@ -8021,22 +8162,18 @@
           const cacheMap = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
           let curPolys = activeSeoulPolys;
           if (!curPolys && cacheMap) {
-            const tabEnt = safeReadDongCacheEntry(cacheMap, kbCode);
-            if (tabEnt.present) {
-              if (tabEnt.ok && tabEnt.value && isValidSeoulDongList(tabEnt.value, kbCode)) {
-                curPolys = tabEnt.value;
-                activeSeoulPolys = curPolys;
-                activeSeoulPolysSig = curSig;
-                if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
-                  state.activeDrawerRelease.manifestSig = activeSeoulPolysSig;
-                }
-                const slotEl = document.getElementById("re-dongs-fallback-slot");
-                if (slotEl) slotEl.innerHTML = "";
-                const oldBtn = document.getElementById("re-dongs-retry-btn");
-                if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
-              } else {
-                safeDropDongCacheKey(isGgKb, kbCode);
+            const ownedTabPolys = resolveOwnedDongPolys(cacheMap, kbCode);
+            if (ownedTabPolys) {
+              curPolys = ownedTabPolys;
+              activeSeoulPolys = curPolys;
+              activeSeoulPolysSig = getDongManifestSig(kbCode);
+              if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
+                state.activeDrawerRelease.manifestSig = activeSeoulPolysSig;
               }
+              const slotEl = document.getElementById("re-dongs-fallback-slot");
+              if (slotEl) slotEl.innerHTML = "";
+              const oldBtn = document.getElementById("re-dongs-retry-btn");
+              if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
             }
           }
           selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" });
