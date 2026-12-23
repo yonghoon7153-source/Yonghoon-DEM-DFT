@@ -1,0 +1,27 @@
+{
+ "schema": "job_collect/v1",
+ "job": "gbxslab_436754",
+ "state": "end",
+ "ended_ok": true,
+ "collected": "2026-12-23T20:37:45+09:00",
+ "tip": "cb286904b3f4950cd52a3218353e431fd215a6ac",
+ "input_seal": "4631ab932e916e7cd366229586827c6ed67deab52fd97a01e912927f85386e56",
+ "tool_sha256": "542c25c817d5858cad9e6c8f452bc69a4185aee3286249c07d1ff6d56f824dcb",
+ "redactions": 8,
+ "left_on_machine": [],
+ "stored_sha256": {
+  "01_xie_slab_111.err": "a9c467fc1f3fc6487342caa39fa153461ab01cf1d723b20783ae49ca047923a7",
+  "01_xie_slab_111.in": "45dfe5477add3e0351c6b2c7fe1138347596cf7617239680d7451c8a6af8be94",
+  "01_xie_slab_111.out": "fa3ae43030de99e23d8d6f3a482a1c5f00b6636315afe718d72e6deb07ecb09b",
+  "02_xie_slab_010.err": "a9c467fc1f3fc6487342caa39fa153461ab01cf1d723b20783ae49ca047923a7",
+  "02_xie_slab_010.in": "facd8448e13489def66b1d1e9fcd66debfee179fa4de1c29b148888283f021e2",
+  "02_xie_slab_010.out": "e82b3a8c4a8cd21da3eb6e8dc3504840d51ce58283d38e23968385b1a9e99a4e",
+  "RAW_SHA256SUMS": "1298141e661bfa3794e6ca5b6919da279bea94eee1470ec5675e8e328f46f5b7",
+  "SHA256SUMS": "4631ab932e916e7cd366229586827c6ed67deab52fd97a01e912927f85386e56",
+  "chain.log": "ab83f556b5ae0137510de6cd46c6d9080ebb43e83cc56545b65a8a3e028dab32",
+  "done.txt": "c3dc53dd97219b472c2697a21c4a2208187d3920f97440dc4962924f09293009",
+  "gpumem.csv": "424ec9e2da99f9903837c6b85663da736058a41b280701e3dde4508ca32a06de",
+  "manifest.json": "2c017d792e5b6e26ebe22f7c628e83efb8067e80db9dd322f37434701872e7f2",
+  "node.txt": "7cedc1d4216eba1c4e82d22d67d82bc8811a7b3be6d47851444158ddabad6137"
+ }
+}
