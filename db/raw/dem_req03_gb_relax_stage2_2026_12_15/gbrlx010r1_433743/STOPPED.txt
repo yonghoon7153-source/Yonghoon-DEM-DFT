@@ -1,0 +1,1 @@
+STOP 02_open_relax_r1 rc=4 (bfgs converged 없음 · SCF 미수렴 — 카드 R1 · 뒤 단계는 안 돌린다)

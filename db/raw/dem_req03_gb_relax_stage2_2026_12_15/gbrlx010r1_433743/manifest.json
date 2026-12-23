@@ -1,0 +1,274 @@
+{
+ "tool": "tools/wad/gb_rigid_separation.py",
+ "mode": "relax",
+ "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+ "card_key": "⏩_개정_3_2026_12_08_결과_전 (2 단계 · 1저자 12-08 밤 결정)",
+ "theta_card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+ "decision": "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+ "amend_keys": {
+  "card": [
+   "⏩_개정_3_2026_12_08_결과_전 (2 단계 · 1저자 12-08 밤 결정)",
+   "⏩_개정_5_2026_12_09_결과_전 (2 단계 이완 길 · 권고대로)"
+  ],
+  "theta_card": [
+   "⏩_개정_1_2026_12_09_결과_전 (빈칸 8 · DFT 쪽 게이트 R0–R4 · 권고대로)"
+  ]
+ },
+ "decisions": [
+  "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+  "D-2026-12-09-dem-req03-gb-sep-amend5-relax-path",
+  "D-2026-12-09-dem-req03-gb-theta-uma-amend1"
+ ],
+ "name": "010_0.25",
+ "source": "010_0.25.json",
+ "source_path": "db/inputs/dem_req03_gb_sep_2026_12_07/source/010_0.25.json",
+ "source_sha256": "0b89dcf422fd273eb44330208a372baded24279d7f2886bff1bc61537782068c",
+ "source_repo": "caneparesearch/project_grainboundary @ 1497dd208fdd (MIT)",
+ "boundary": "화학량론 쌍정 입계 (Xie 2024 공개 저장소 구조 · 이름 = 논문 셀 지수)",
+ "gb_type": "⟨110⟩ 법선 반전 입계 (Σ1)",
+ "gb_type_check": "이 도구는 입계 꼴을 확인하지 않는다 — 받은 글을 옮겨 적는다 (점검 함수는 θ 도구 gb_csl_bicrystal.py 몫)",
+ "nat": 156,
+ "area_A2": 71.838991,
+ "c0_A": 44.31703,
+ "composition": {
+  "Cl": 12,
+  "Li": 72,
+  "P": 12,
+  "S": 60
+ },
+ "reduction": null,
+ "ps4": {
+  "P": 12,
+  "S_per_P": 4,
+  "cutoff_A": 2.6,
+  "bonds_across_open_plane": 0
+ },
+ "open_interface": "셀 경계 (z = 0 ≡ c) 입계 · 데카르트 좌표 그대로 · 열린 상태 c → c + 10 Å",
+ "settings": {
+  "functional": "PBE (vdW 없음 · Xie 2024 와 같다)",
+  "ecutwfc_Ry": 52,
+  "ecutrho_Ry": 520,
+  "occupations": "smearing gaussian 0.01 Ry",
+  "conv_thr_Ry": 1e-08,
+  "mixing": "local-TF · beta 0.2 · ndim 8",
+  "electron_maxstep": 300,
+  "k_rule": "n_i = ceil(20.0 Å / |a_i|) (주) · ceil(30.0 Å / |a_i|) (탐침) · c 방향 1",
+  "pseudo": "GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P)",
+  "relax": "relax · BFGS · forc_conv_thr 1.0d-3 Ry/Bohr · etot_conv_thr 1.0d-5 Ry · nstep 200 · 셀 고정 (이온만) · tprnfor · tstress 없음 (개정 5 — R4 는 이완 뒤 stress SCF 한 번)",
+  "dipfield": "열린 상태만 · tefield · dipfield · edir 3 · eamp 0 · 진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)",
+  "rigid": "강체 점 (δ 8 · δ 10 · scf) 은 dipfield 없이 (개정 5 ② · 1 단계 17 점과 같은 꼴)",
+  "nstep": 200,
+  "rerun": "02_open_relax_r1: mixing_beta 0.1 (다시 돌리기 · 나머지 줄 그대로)"
+ },
+ "gates": {
+  "R0_mem_per_card_GB": 23.0,
+  "R2_force_eVA": 0.026,
+  "R3_tol_J_m2": 0.01,
+  "R4_B_GPa": 21.7,
+  "R4_tol_J_m2": 0.01,
+  "R5_flag_J_m2": 0.005,
+  "setting_tol_J_m2": 0.1,
+  "control_tol_meV": 2.0,
+  "G1_force_flag_eVA": 0.1,
+  "G1_force_stop_eVA": 0.3,
+  "G2_plateau_abs_J_m2": 0.005,
+  "G2_plateau_rel": 0.02,
+  "R1_rerun_beta": 0.1,
+  "R1_rerun_max": 1,
+  "R4_dc_frac": 0.01,
+  "R4_retry_ngpu": 4
+ },
+ "ref_wad_xie_J_m2": 0.28,
+ "ref_wad_xie_stage1_J_m2": 0.2817,
+ "ref_wad_note": "개정 5 ⑩ — 카드 값 0.28 J/m² 를 쓴다 (설정 점검 문턱 0.10 J/m² 에 소수 자리는 영향 없음) · 1 단계 manifest (db/raw/dem_req03_gb_sep_010_398866/manifest.json) 의 0.2817 은 원 소수로 기록",
+ "k": [
+  2,
+  3,
+  1
+ ],
+ "dipole_open": {
+  "tefield": true,
+  "dipfield": true,
+  "edir": 3,
+  "eamp": 0.0,
+  "emaxpos": 0.89877,
+  "eopreg": 0.01841,
+  "region_A": [
+   48.8185,
+   49.8185
+  ],
+  "c_A": 54.31703,
+  "clearance_A": {
+   "to_top_atom": 4.789,
+   "to_bottom_image": 4.788
+  },
+  "min_clear_rule_A": 4.0,
+  "width_A": 1.0,
+  "rule": "진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)"
+ },
+ "states": [
+  {
+   "tag": "01_gb_relax",
+   "state": "gb",
+   "delta_A": 0.0,
+   "calc": "relax",
+   "dipfield": false,
+   "dipole": null,
+   "k": [
+    2,
+    3,
+    1
+   ],
+   "run": "carried",
+   "carried": {
+    "from": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+    "in": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/01_gb_relax.in",
+    "in_sha256": "c556bae224c797bf06c0db0999005ebc44523c67cc70934dc6eea9bd07beb395",
+    "out": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/01_gb_relax.out",
+    "out_sha256": "9994b1de2a00bf7051f0583810ddc3a3de49d2d726a222309393d8d8ba33a3fb"
+   }
+  },
+  {
+   "tag": "02_open_relax_r1",
+   "state": "open",
+   "delta_A": 10.0,
+   "calc": "relax",
+   "dipfield": true,
+   "dipole": {
+    "tefield": true,
+    "dipfield": true,
+    "edir": 3,
+    "eamp": 0.0,
+    "emaxpos": 0.89877,
+    "eopreg": 0.01841,
+    "region_A": [
+     48.8185,
+     49.8185
+    ],
+    "c_A": 54.31703,
+    "clearance_A": {
+     "to_top_atom": 4.789,
+     "to_bottom_image": 4.788
+    },
+    "min_clear_rule_A": 4.0,
+    "width_A": 1.0,
+    "rule": "진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)"
+   },
+   "k": [
+    2,
+    3,
+    1
+   ],
+   "run": "here",
+   "rerun_of": {
+    "tag": "02_open_relax",
+    "from": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+    "in": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/02_open_relax.in",
+    "in_sha256": "9381a2185f664f95e5efaba7543b7aaa0e80ac9a1c0a0f0f21e65d007dd43a3a",
+    "out": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/02_open_relax.out",
+    "out_sha256": "975168e88b4e58e2f3b7a24589a9227a7e70064a77060d4de1f9183a4f8d4727",
+    "why": [
+     "bfgs converged 없음",
+     "마지막 SCF 미수렴"
+    ],
+    "carry": {
+     "carried_block": 79,
+     "n_blocks": 79,
+     "skipped_incomplete_after": 0,
+     "source": "마지막 다 쓰인 ATOMIC_POSITIONS",
+     "checks": "Program PWSCF 하나 · 원자 수 · 원소 차례 · 셀 (출력 머리 · 2e-3 Å · CELL_PARAMETERS 없음) · 단위 angstrom · 좌표 유한 · 끝까지 쓰임 · 끝구간 전체 소비 및 마지막 평가 구조 동등성"
+    },
+    "mixing_beta": 0.1
+   },
+   "first_scf_from": {
+    "tag": "02_open_relax",
+    "from": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+    "in": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/02_open_relax.in",
+    "in_sha256": "9381a2185f664f95e5efaba7543b7aaa0e80ac9a1c0a0f0f21e65d007dd43a3a",
+    "out": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/02_open_relax.out",
+    "out_sha256": "975168e88b4e58e2f3b7a24589a9227a7e70064a77060d4de1f9183a4f8d4727"
+   },
+   "start_in": {
+    "in": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/02_open_relax.in",
+    "in_sha256": "9381a2185f664f95e5efaba7543b7aaa0e80ac9a1c0a0f0f21e65d007dd43a3a"
+   }
+  }
+ ],
+ "control": {
+  "tol_meV_per_cell": 2.0,
+  "ref_dir": "db/raw/dem_req03_gb_sep_010_398866",
+  "pairs": [
+   {
+    "tag": "01_gb_relax",
+    "ref_kind": "stage1",
+    "delta_A": 0.0,
+    "ref_tag": "01_d00p00",
+    "ref_in": "db/raw/dem_req03_gb_sep_010_398866/01_d00p00.in",
+    "ref_in_sha256": "9f06fe206818a32880b570bfbb50f2c3aea5dc005df01582ecf65ab8dd9a9afc",
+    "ref_out": "db/raw/dem_req03_gb_sep_010_398866/01_d00p00.out",
+    "ref_out_sha256": "40cc51e2990fffb421c6ff2cd6a66e294c004b10bfc558219ec5113c4b7af9d4",
+    "same_input_except": "calculation · forc_conv_thr · etot_conv_thr · nstep · &IONS · prefix · outdir"
+   },
+   {
+    "tag": "02_open_relax_r1",
+    "ref_kind": "stage1",
+    "delta_A": 10.0,
+    "ref_tag": "15_d10p00",
+    "ref_in": "db/raw/dem_req03_gb_sep_010_398866/15_d10p00.in",
+    "ref_in_sha256": "aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e",
+    "ref_out": "db/raw/dem_req03_gb_sep_010_398866/15_d10p00.out",
+    "ref_out_sha256": "07b85d20947d6898683c86981eb3518182ab59cc2d0cccb9ef194a48e46374d6",
+    "same_input_except": "calculation · forc_conv_thr · etot_conv_thr · nstep · &IONS · prefix · outdir · tefield · dipfield · edir · eamp · emaxpos · eopreg"
+   }
+  ],
+  "rule": "개정 5 ⑨ — 총에너지끼리 (첫 SCF ↔ 기준) · |ΔE| ≤ 2 meV/셀 아니면 멈추고 설정 점검 · dipfield 보정 에너지는 R5 칸에 따로 (빼지 않는다)"
+ },
+ "g2": {
+  "source": "1 단계 판독",
+  "path": "db/raw/dem_req03_gb_sep_010_398866_read_2026_12_08/read_sealed_pbe.json",
+  "sha256": "2606e4bfd348ada8e17ca22537c6ab7257513afe2b6ccc47ea7f44823b069889",
+  "label": "고원 = 1 단계 (010_0.25 · 17 점 곡선) G2"
+ },
+ "w_rigid": {
+  "source": "1 단계",
+  "d10": {
+   "ref_tag": "15_d10p00",
+   "ref_in": "db/raw/dem_req03_gb_sep_010_398866/15_d10p00.in",
+   "ref_in_sha256": "aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e",
+   "ref_out": "db/raw/dem_req03_gb_sep_010_398866/15_d10p00.out",
+   "ref_out_sha256": "07b85d20947d6898683c86981eb3518182ab59cc2d0cccb9ef194a48e46374d6"
+  },
+  "d0": {
+   "ref_tag": "01_d00p00",
+   "ref_in": "db/raw/dem_req03_gb_sep_010_398866/01_d00p00.in",
+   "ref_in_sha256": "9f06fe206818a32880b570bfbb50f2c3aea5dc005df01582ecf65ab8dd9a9afc",
+   "ref_out": "db/raw/dem_req03_gb_sep_010_398866/01_d00p00.out",
+   "ref_out_sha256": "40cc51e2990fffb421c6ff2cd6a66e294c004b10bfc558219ec5113c4b7af9d4"
+  },
+  "dipfield": false,
+  "rule": "W^rigid = [E(1 단계 δ 10) − E(1 단계 δ 0)] / A (1 단계 판독과 같은 두 출력 · dipfield 없음)"
+ },
+ "symmetry_check": null,
+ "r0": {
+  "file": "R0.txt",
+  "limit_GB": 23.0,
+  "rule": "θ 개정 1 B R0 식 — 장마다 max(E_pw + 1.7, 탐침 실측 최대 + 1.1) GB ≤ LIMIT_GB (E_pw = 그 입력 · 그 장 수의 'Estimated max dynamical RAM per process') · 넘으면 다음 장 수 · 4 장도 넘으면 멈추고 묻는다",
+  "fill": "gb_rigid_separation.py r0-fill — 탐침 끝 줄 · 탐침 .in sha256 = 이 폴더 · NGPU 같음 · 단계 다 · 문턱 같음 (· 대칭)",
+  "provenance": "parent_estimate",
+  "parent": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+  "note": "부모 폴더 R0.txt 복사 (parent_estimate — 직접 탐침 아님)"
+ },
+ "chain": "02_open_relax_r1 (다시 돌리기 폴더 · 앞 상태 ['01_gb_relax'] 는 db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147 에서 옮겨 옴 · 판독이 sha256 대조) · 01_gb_relax → 02_open_relax (파일 이름 차례 · run_gb_relax_ibb.sbatch) · 한 상태라도 R1 을 못 넘으면 멈춘다 · R4 stress SCF 는 입계 이완이 끝난 뒤 새 폴더 (prepare --stress) — 개정 5 '잡_순서' 의 입계 이완 → stress SCF → 열린 이완은 실행기가 좌표를 못 이어 붙여 이 차례 뒤 stress 폴더로 돈다",
+ "rerun": {
+  "count": 1,
+  "max": 1,
+  "of": {
+   "dir": "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147",
+   "manifest_sha256": "31dc736362ce604977917ff70bd00d8bce3653815f4e88f7fe35f65361400ae0",
+   "tag": "02_open_relax"
+  },
+  "new_tag": "02_open_relax_r1",
+  "rule": "θ 개정 1 B R1 — 한 번만 · 그 상태만 mixing_beta 0.1 (나머지 그대로) · relax = 마지막 다 쓰인 ATOMIC_POSITIONS (verified-carry) · BFGS 이력 새로 (새 prefix · outdir) · SCF 점 = 처음부터 · 두 번째도 걸리면 그 입계 값 없음"
+ },
+ "input_contract": "load_structure 의 꼴 (relaxed_structures · lattice.matrix · sites[].species[0].element · abc)"
+}
