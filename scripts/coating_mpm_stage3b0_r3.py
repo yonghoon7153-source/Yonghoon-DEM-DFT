@@ -49,7 +49,7 @@ number no float holds makes a record unreadable, a damaged record says nothing a
 Tool v2.9.1 (12-22, attack review of v2.9, ledger CA29-*, docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md): a
 submitted job writes its own number into the marker of its submission before it does anything else, or computes nothing (--mark,
 claim_submission); a start refused beside an arm that is just starting looks again; a failed start leaves no empty folder.
-"""
+Tool v2.9.3 (12-23, v293/notes.md): an attempt folder carries its owner's mark (R3V9C-P102), a cut run line is refused (R3V9A-P201)."""
 from __future__ import annotations
 
 import os
@@ -1681,7 +1681,7 @@ RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
     "observer.report.phase": (1359, "R3Observer.report", '"calls_by_phase": calls_by_phase,'),
     "observer.report.call": (2023, "run_r3_arm", "rep = obs.report(core)"),
     "observer.receipt": (1940, "build_receipt", '"observer": report,'),
-    "observer.no_report": (5908, "_run_one_worker",
+    "observer.no_report": (5943, "_run_one_worker",
                            "rec = build_receipt(spec, None, None, attempt=attempt, env=env_record(), "
                            "code=code_sha256_record(),"),
     "exception.frame": (1503, "_first_repo_frame",
@@ -1693,7 +1693,7 @@ RECORD_WRITER_LINES: dict[str, tuple[int, str, str]] = {
                               '"locked_core": bool(first["first_repo_module"] in LOCKED_CORE_FILES),'),
     "exception.cause_type": (1633, "attribute_exception",
                              '"python_cause_type": type(cause).__name__ if cause is not None else None,'),
-    "exception.bare_memory": (5859, "_run_one_worker",
+    "exception.bare_memory": (5891, "_run_one_worker",
                               'bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}'),
     "key.blas_version": (846, "env_record", 'ver = str(ent.get("version", ""))'),
     "key.blas": (847, "env_record",
@@ -5823,27 +5823,59 @@ def claim_submission(mark: Path, job: Any) -> str | None:
     return None
 
 
-def _undo_start(at_dir: Path, reserve: Path, made: bool | None) -> tuple[list[str], list[str]]:
+# v2.9.3 (R3V9C-P102): whose an attempt is.  A worker makes a folder under a name of its own, puts its mark into it (that name)
+# and renames the folder to attempt_<n>.  A rename onto a folder that holds anything is refused, and every such folder holds a mark
+# from its first moment (an empty one, which no worker makes, gives way): one worker gets the name, whatever the file system answers
+# and however late, and the mark says which.
+OWNER_NAME = "owner.txt"
+
+
+def _is_ours(at_dir: Path, own: Path) -> bool:
+    """It is known that the mark in the attempt folder is this worker's.  The arm's folder is listed first, so that a network file
+    system looks again."""
+    with contextlib.suppress(OSError, MemoryError):
+        os.listdir(at_dir.parent)
+    with contextlib.suppress(OSError, MemoryError):
+        return (at_dir / OWNER_NAME).read_bytes() == own.name.encode("ascii")
+    return False
+
+
+def _there(p: Path) -> bool | None:
+    """Whether anything is there; None = it could not be looked at (os.path.lexists would say no)."""
+    try:
+        os.lstat(p)
+        return True
+    except FileNotFoundError:
+        return False
+    except (OSError, MemoryError):
+        return None
+
+
+def _undo_start(at_dir: Path, reserve: Path, own: Path) -> tuple[list[str], list[str]]:
     """v2.8 (CA27-02): a start that could not be recorded computed nothing and leaves nothing, so that the same attempt
     number starts later: the reserve, the attempt folder this worker made and its hash note.  Returns what stays: (the folder
-    and its note, which close the arm; the reserve, which counts as nothing).
-    v2.9 (R3V8C-P101): made False = this worker made no folder; whatever is there is another process's attempt.
-    v2.9.1: the note goes first and the folder last - once it is gone another worker may make the same attempt, and the note is
-    its own (CA29-07).  made None = the mkdir of the folder reported an error and may have made it all the same (CA29-05):
-    rmdir takes an empty folder only, never another worker's records."""
-    def stays(p: Path, remove: Any) -> list[str]:
-        try:
-            remove(p)
-        except FileNotFoundError:
-            pass
-        except (OSError, MemoryError) as exc:
-            if not (made is None and p == at_dir and getattr(exc, "errno", None) in (errno.ENOTEMPTY, errno.EEXIST)):
-                return [f"{p.name} ({type(exc).__name__})"]
-        return []
-    other = stays(reserve, Path.unlink)
-    if made:
-        return stays(record_hashes_path(at_dir), Path.unlink) + stays(at_dir, shutil.rmtree), other
-    return stays(at_dir, Path.rmdir) if made is None else [], other
+    and its note, which close the arm; files under this worker's own names, which count as nothing).
+    v2.9.3 (R3V9C-P102): an answer may be wrong, and a request may still be done after its error: the disk is looked at before and
+    after, nothing is asked for that is not known to be there, and what is not known to be gone stays.  What stands under the
+    attempt's name is touched only with this worker's mark in it; nobody else can take the name then.  It is given back last, by
+    one rename, and only when nothing of this worker can reach the attempt's names any more: its own folder, the file the note was
+    written to, and the note (CA29-07) are gone."""
+    def stays(p: Path, remove: Any, there: Any = _there) -> list[str]:
+        why, now = "", there(p)
+        if now:
+            try:
+                remove(p)
+            except (OSError, MemoryError) as exc:
+                why = f" ({type(exc).__name__})"
+            now = there(p)
+        return [] if now is False else [p.name + (why if now else " (cannot be looked at)")]
+    note = record_hashes_path(at_dir)
+    other = stays(reserve, Path.unlink) + stays(own, shutil.rmtree)
+    if not _is_ours(at_dir, own):
+        return [], other
+    left = stays(note.with_name(f".{note.name}.{os.getpid()}.tmp"), Path.unlink) + stays(note, Path.unlink)
+    left += [f"{at_dir.name} (left with it)"] if left else stays(at_dir, lambda p: os.rename(p, own), lambda p: _is_ours(p, own))
+    return left, other + stays(own, shutil.rmtree)
 
 
 def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
@@ -5858,8 +5890,8 @@ def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
         return aid, "REFUSED_EXISTS"
     bare_memory = {"type": "MemoryError", "first_repo_module": None, "timing": None}
     writer = AttemptWriter(at_dir)
-    reserve = at_dir.with_name(f".{at_dir.name}.reserve.{os.urandom(8).hex()}")   # v2.9: a name no other process uses
-    made: bool | None = False
+    me = os.urandom(8).hex()   # v2.9: names no other process uses
+    reserve, own = at_dir.with_name(f".{at_dir.name}.reserve.{me}"), at_dir.with_name(f".{at_dir.name}.own.{me}")
     key = env_key(env_record())
     pin = code_pin()
     job = os.environ.get("SLURM_JOB_ID")
@@ -5871,18 +5903,21 @@ def _run_one_worker(task: tuple[Any, ...]) -> tuple[str, str]:
     try:
         # v2.7: space for this attempt's records is held first (random bytes: no file system can store them smaller)
         _atomic_write_bytes(reserve, os.urandom(WRITE_RESERVE_BYTES))
-        made = None   # not known while the next call is at work (_undo_start)
-        at_dir.mkdir(parents=True)   # one process can make it: from here on the attempt, its folder and its note are ours
-        made = True
+        own.mkdir(parents=True, exist_ok=True)
+        with open(own / OWNER_NAME, "wb") as fh:
+            fh.write(own.name.encode("ascii"))
+        os.rename(own, at_dir)
+        if not _is_ours(at_dir, own):   # from here on the attempt, its folder and its note are ours, or nothing is written
+            raise FileExistsError(errno.EEXIST, "not known to be this worker's")
         writer.write(RUN_RECORD_NAME, run_record("STARTED"))
         print(f"[START] {aid} attempt={attempt} cells={spec['cells']} seed={spec['seed']} nu={spec['nu_exact']} steps={spec['planned_steps']}", flush=True)
     except (OSError, MemoryError) as exc:
-        there = made is None and isinstance(exc, FileExistsError)   # not ours, as far as this worker can know
-        left, reserve_left = _undo_start(at_dir, reserve, False if there else made)
+        left, reserve_left = _undo_start(at_dir, reserve, own)
+        there = not left and _there(at_dir) is not False   # not ours, as far as this worker can know
         print(f"[NOT_STARTED] {aid} attempt={attempt} the start could not be recorded ({type(exc).__name__}) - nothing computed", flush=True)
         if there:
-            print(f"[NOT_STARTED] {aid} attempt={attempt} {at_dir.name} was there already and is left alone (another worker's, or the file "
-                  "system lost the answer that made it): if no record comes into it, the arm stays closed (first author)", flush=True)
+            print(f"[NOT_STARTED] {aid} attempt={attempt} {at_dir.name} is there and is left alone (another worker's, or its mark cannot be "
+                  "read): if no record comes into it, the arm stays closed (first author)", flush=True)
         if left:
             print(f"[NOT_STARTED] {aid} attempt={attempt} these could not be removed: {', '.join(left)} - the arm stays closed (first author)", flush=True)
         if reserve_left:
@@ -6006,7 +6041,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--read-probe", type=Path, default=None, help="print the probe decision if it reproduces")
     ap.add_argument("--for-launch", action="store_true", help="with --read-probe: the registered launch (200 steps, nine workers, this job memory)")
     ap.add_argument("--run", action="store_true", help="run registered arms (first-author launch approval required)")
-    ap.add_argument("--arms", type=str, default="all", help="'all' or comma-separated arm ids")
+    ap.add_argument("--arms", type=str, default=None, help="with --run: 'all' or comma-separated arm ids (no default)")
     ap.add_argument("--attempt", type=int, default=1, help="attempt number = the arm's next folder number (the evaluator decides reruns)")
     ap.add_argument("--env-change-reason", type=str, default=None, help="written before opening values (environment change)")
     ap.add_argument("--evaluate-only", action="store_true", help="print the evaluation of --out")
@@ -6019,6 +6054,7 @@ def main(argv: list[str] | None = None) -> int:
                     "answers of this submission instead of --out/job_accounting.txt")
     ap.add_argument("--mark", type=Path, default=None, help="with --run: the marker of this submission in the run folder; the job "
                     "writes its own number there first, or computes nothing")
+    ap.add_argument("--line-end", action="store_true", help="with --run --mark: the last word of the line; a line without it was cut")
     ap.add_argument("--make-bundle", action="store_true", help="build the return archive (use --partial for recovery)")
     ap.add_argument("--partial", action="store_true", help="partial recovery archive")
     ap.add_argument("--hygiene-scan", type=Path, default=None, help="scan a folder for identity or address text")
@@ -6149,6 +6185,10 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("ERROR: pass one of --plan --check --geom-check --dry-bench --run --evaluate-only --verify-out "
                          "--rewrite-summary --make-bundle")
 
+    # v2.9.3 (R3V9A-P201): the line of a batch file that was cut has --mark, which stands first, but not the word that stands last
+    if a.arms is None or (a.mark is not None and (sys.argv if argv is None else argv)[-1] != "--line-end"):
+        print("STOP this line is not whole (--run needs --arms, and with --mark the last word --line-end) - nothing was computed", file=sys.stderr)
+        return 2
     ok, errs = verify_frozen_pins(REPO)
     if not ok:
         print(f"STOP TECH_HOLD frozen pins: {len(errs)} error(s)", file=sys.stderr)
