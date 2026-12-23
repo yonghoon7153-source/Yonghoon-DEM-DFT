@@ -239,6 +239,13 @@ def diagnosis_words(d):
         [f"  까닭 = {cause(d)}" + (f" · 한 걸음 (공): 지금 → 고친 엔진 {ms[0]:.2f} → {ms[1]:.2f} ms" if len(ms) == 2 and all(ms) else "")])
 
 
+def arm_words(clock, steps):
+    """What the first steps of the registered bed say about a whole arm."""
+    ms, used = 1e3 * clock["median_s_per_step"], clock.get("card_memory_used_mib")
+    return (f"등록 침대의 처음 {clock['steps']} 걸음: 걸음마다 {ms:.1f} ms" + (f" · 카드 메모리 {used / 1024:.1f} GiB" if used else "")
+            + f" → 팔 하나 약 {ms * steps / 3.6e6:.1f} 시간 ({steps // 10000} 만 걸음으로 친 산술)")
+
+
 def result_of(name):
     """What a known problem has written so far, or None."""
     f = sorted((OUT / name).glob("*.json"))
@@ -600,6 +607,8 @@ def status():
     for name in [q for q in p["items"] if p["items"][q].get("diagnosis") and ledger(q)["attempts"]]:
         print("까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)")
         print("\n".join(diagnosis_words(result_of(name) or {})))
+    for name in [q for q in p["items"] if p["items"][q].get("times_the_arms") and ledger(q)["status"] in FINISHED]:
+        print(arm_words(read(OUT / "clock" / f"{name}.{len(ledger(name)['attempts'])}.json"), p["items"][name]["times_the_arms"]))
     for lane, names in p["lanes"].items():
         f = OUT / "lanes" / f"{lane}.json"
         q = read(f) if f.is_file() else dict(status="NEW")

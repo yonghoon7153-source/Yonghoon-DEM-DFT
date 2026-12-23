@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Reads what a block of GPU stage 2 brought back and says, line by line, what was met.  DEVELOPMENT_DATA_ONLY, physics_result false.
 
-    python3 scripts/suyoung_3d_engine_gpu2_judge.py gpu2_b1_return.tgz [--save FOLDER]        one table (item, line, value, met or not) and the readings without a line
+    python3 scripts/suyoung_3d_engine_gpu2_judge.py gpu2_b2c_return.tgz [--save FOLDER]       one table (item, line, value, met or not) and the readings without a line
+    ... --diagnosis                                                                           only the diagnosis of the lost momentum, also from a return that is not finished
     ... --tiny --reference FOLDER                                                             a trial made on this machine (tiny problems, other references)
 
 The lines are those of design.md and of gpu_stage2_20261223/plan.md, written before any result; they stand in LINES and nowhere else in the code.
-Refused (exit 2, nothing is judged): files missing, changed or added; an item not finished; another plan, code, program version, processor or bed than the plan says.
+Refused (exit 2, nothing is judged): files missing, changed or added; an item not finished; another plan, code, program version, processor, transfer or bed than the plan says.
+Beds made with another arithmetic or another transfer (the engine's way points -> grid -> points) are never compared with each other.
 Exit 0: every line met.  1: at least one not met.  Needs NumPy only.
 """
 from __future__ import annotations
@@ -49,11 +51,11 @@ class Refused(RuntimeError):
 class Return:
     """The files of one tar file, after everything that can be checked without reading a result has been checked."""
 
-    def __init__(self, tgz, expected=None, tiny=False):
+    def __init__(self, tgz, expected=None, tiny=False, only_diagnosis=False):
         self.files = self._open(tgz)
         self._sums()
         self.manifest, self.plan = self.json("MANIFEST.json"), self.json("plan.json")
-        want = expected or mk.plan(self.manifest.get("stage") if self.manifest.get("stage") in (1, 2) else 1, tiny)
+        want = expected or mk.plan(self.manifest.get("stage") if self.manifest.get("stage") in mk.COMMITS else 1, tiny)
         if self.plan != want:
             other = [k for k in sorted(set(want) | set(self.plan)) if want.get(k) != self.plan.get(k)]
             raise Refused(f"ANOTHER_PLAN: not what the blocks of this tree run (different: {', '.join(other)})")
@@ -62,6 +64,8 @@ class Return:
         names = [q for lane in want["lanes"].values() for q in lane]
         self.items = {q: self.json(f"out/items/{q}.json") if f"out/items/{q}.json" in self.files else dict(status="NEW", attempts=[]) for q in names}
         state = {q: self.items[q]["status"] for q in names}
+        if only_diagnosis:
+            return
         self.not_started = rn.blocked(want, state)
         left = [q for q in names if state[q] not in rn.FINISHED + rn.STOPPED and q not in self.not_started]
         if left or self.manifest.get("complete") is not True:
@@ -73,9 +77,11 @@ class Return:
         for name, item in want["items"].items():
             if self.items[name]["status"] != "FAILED":
                 dict(problem=self._problem, bed=self._bed, volume=self._volume).get(item["kind"], lambda *_: None)(name, item)
-            asked = rn.asked_fast_math(item)
+            asked, transfer = rn.asked_fast_math(item), rn.asked_transfer(item)
             if item["kind"] in ("problem", "bed") and self.items[name]["status"] != "FAILED" and asked is not None and self.arithmetic(name) is not asked:
                 raise Refused(f"OTHER_ARITHMETIC: {name}: the plan asks for {rn.ARITHMETIC[asked]}, its receipts say {rn.ARITHMETIC.get(self.arithmetic(name), 'nothing')}")
+            if self.items[name]["status"] != "FAILED" and transfer is not None and self.transfer(name) != transfer:
+                raise Refused(f"OTHER_TRANSFER: {name}: the plan asks for {transfer}, its receipts say {self.transfer(name)}")
 
     @staticmethod
     def _open(tgz):
@@ -129,11 +135,23 @@ class Return:
             raise Refused(f"OTHER_ARITHMETIC: {name}: computed with more than one ({said})" if told else f"NOTHING_COMPUTED: {name}")
         return told.pop()
 
-    def one_arithmetic(self, names):
-        """Beds are compared only when all were made with the same arithmetic."""
+    def transfer(self, name):
+        """'single' or 'double': the engine's way points -> grid -> points, as clocks and receipt tell it.  They must agree; what does not tell is from before there was a choice."""
+        told = {q.get("transfer") or "single" for q in self._clock(name) if q["steps"]}
+        if self.plan["items"][name]["kind"] == "bed":
+            told |= {q["settings"].get("transfer", "single") for q in self.receipt(name)["parts"]}
+        if len(told) != 1:
+            raise Refused(f"OTHER_TRANSFER: {name}: computed with more than one ({', '.join(sorted(told))})" if told else f"NOTHING_COMPUTED: {name}")
+        return told.pop()
+
+    def made_alike(self, names):
+        """Beds are compared only when all were made with the same arithmetic and the same transfer."""
         made = {q: self.arithmetic(q) for q in names}
         if len(set(made.values())) > 1:
             raise Refused("DIFFERENT_ARITHMETIC: not compared: " + ", ".join(f"{k} {rn.ARITHMETIC.get(v, 'not written down')}" for k, v in made.items()))
+        made = {q: self.transfer(q) for q in names}
+        if len(set(made.values())) > 1:
+            raise Refused("DIFFERENT_TRANSFER: not compared: " + ", ".join(f"{k} {v}" for k, v in made.items()))
 
     def arithmetic_words(self):
         """With which arithmetic this return was made, for the top of the page."""
@@ -144,6 +162,15 @@ class Return:
         if len(kinds) == 1:
             return f"셈: 모두 {rn.ARITHMETIC[kinds[0]]} (fast_math {'켬' if kinds[0] else '끔'} · 항목마다의 영수증)"
         return "셈이 섞여 있다: " + " · ".join(f"{rn.ARITHMETIC.get(k, '적지 않음')} = {', '.join(q for q, v in made.items() if v is k)}" for k in kinds) if made else "셈: 계산한 항목이 없다"
+
+    def transfer_words(self):
+        """With which transfer the gates and beds were made (the diagnosis compares both kinds: that is its work)."""
+        made = {q: self.transfer(q) for q, item in self.plan["items"].items() if item["kind"] in ("problem", "bed") and not item.get("diagnosis") and self.items[q]["status"] != "FAILED"}
+        kinds = sorted(set(made.values()))
+        say = dict(single="단정밀도 (single · 옛 엔진 그대로)", double="배정밀도 (double · 고친 엔진)")
+        if len(kinds) == 1:
+            return f"옮김: 모두 {say[kinds[0]]}"
+        return "옮김이 섞여 있다: " + " · ".join(f"{k} = {', '.join(q for q, v in made.items() if v == k)}" for k in kinds) if made else "옮김: 계산한 항목이 없다"
 
     @property
     def arch(self):
@@ -167,7 +194,7 @@ class Return:
                 self.items[name] = dict(self.items[name], status="FAILED", why=rn.frames_missing(item, self.table(name)))
             return
         d = self.result(name)
-        if d["engine_sha256"] != mk.CODE["scripts/suyoung_3d_engine_v2.py"]:
+        if d["engine_sha256"] != self.plan["code"]["files"][mk.ENGINE]:
             raise Refused(f"ANOTHER_ENGINE: {name}")
         given, i = options(item), d["inputs"]
         for option, key in (("--cells", "cells_per_diameter"), ("--mach", "mach"), ("--touch", "touch_rule"), ("--wall-touch", "wall_touch_rule"), ("--start-gap", "start_gap_cells"), ("--depth-cells", "depth_cells")):
@@ -198,11 +225,13 @@ class Return:
         if not mine:
             raise Refused(f"NOT_FINISHED: {name}: no part of the run ended its {phase}")
         given = options(item)
-        want = dict(target_gpa=float(given["--target-gpa"]), platen_mach=float(given["--mach"]), hold_steps=int(given["--hold-steps"]), damp_hold=float(given["--damp-hold"]), code_sha256=mk.CODE["scripts/suyoung_3d_engine_v2.py"],
-                    old_program_sha256=mk.CODE["scripts/suyoung_3d_am_benchmark.py"], contact="legacy_pairwise" if item.get("old_rule") else "simultaneous", touch=given["--touch"], wall_touch=given["--wall-touch"],
+        want = dict(target_gpa=float(given["--target-gpa"]), platen_mach=float(given["--mach"]), hold_steps=int(given["--hold-steps"]), damp_hold=float(given["--damp-hold"]), code_sha256=self.plan["code"]["files"][mk.ENGINE],
+                    old_program_sha256=self.plan["code"]["files"]["scripts/suyoung_3d_am_benchmark.py"], contact="legacy_pairwise" if item.get("old_rule") else "simultaneous", touch=given["--touch"], wall_touch=given["--wall-touch"],
                     material_1_SE_e_gpa=22.06, material_1_SE_sigma_y_gpa=0.30, material_0_AM_e_gpa=140.0)
         if "--damp-unload" in given:
             want["damp_unload"] = float(given["--damp-unload"])
+        if self.plan["stage"] not in (1, 2):                                            # since then the lid program can be set from outside: these beds take the usual one
+            want.update(slow_at=0.75, slow_factor=0.25, servo_kp=0.5)
         for q in rec["parts"]:
             if q["arch"] != self.arch:
                 raise Refused(f"ANOTHER_PROCESSOR: {name} part {q['part']} ran on {q['arch']}")
@@ -329,7 +358,7 @@ def judge_1(r, reference):
             notes.append(f"V3 공 둘 {cells} 칸 · 뚜껑 힘의 곡선: GPU 와 CPU 의 가장 큰 차 = 가장 큰 힘의 {np.abs(mine['F_lid_GPa_cell2'] - theirs['F_lid_GPa_cell2']).max() / top:.1e} 배")
     names = [q for q in it if q.startswith("v7_")]
     if not any(broke(r, t, "A", q, f"V7 작은 침대 {q}", "번호") for q in names):
-        r.one_arithmetic(names)
+        r.made_alike(names)
         runs = {q: (r.table(q)["lid_height_um"], r.table(q)["p_lid_gpa"]) for q in names}
         D, most = numbering_rows(t, "A", runs, "v7_base", "V7: 번호만 바꾼 짝들의 평균 ≤ 되풀이한 짝과 흔든 짝 가운데 가장 큰 것")
         c = read_csv((Path(reference) / f"{it['v7_base']['cpu']}.csv").read_text())
@@ -357,13 +386,13 @@ def judge_1(r, reference):
         if not a or not b or not a["held"] or not b["held"]:
             t.put("C", f"{rule}: {grids} 칸", "읽기", "값 없음 (목표에 못 닿았거나 기술 실패)", None)
             continue
-        r.one_arithmetic(names)
+        r.made_alike(names)
         ds, dm = abs(a["held"]["solid_fraction"] - b["held"]["solid_fraction"]), abs(share(a["held"]) - share(b["held"]))
         t.put("C", f"{rule}: {grids} 칸 · 유지 끝 고체 몫", f"'가라앉음' = 차 < {LINES['settled_solid']:g}", f"차 {ds:.4f} → {'가라앉음' if ds < LINES['settled_solid'] else '아직 움직임'}", None)
         t.put("C", f"{rule}: {grids} 칸 · 유지 끝 안쪽 AM 하중 몫", f"'가라앉음' = 차 < {LINES['settled_share']:g}", f"차 {dm:.3f} → {'가라앉음' if dm < LINES['settled_share'] else '아직 움직임'}" if math.isfinite(dm) else "값 없음 (한 재료가 당기는 중)", None)
     a, b = beds.get("new08"), beds.get("new08_slow")
     if a and b and a["held"] and b["held"]:
-        r.one_arithmetic(["new08", "new08_slow"])
+        r.made_alike(["new08", "new08_slow"])
         v = [r.receipt(q)["parts"][-1]["v_wall"] for q in ("new08", "new08_slow")]
         t.put("C", f"새 규칙 {options(it['new08'])['--cells']} 칸 · 판을 느리게", "없음 (읽기)", f"판 속도 {v[1] / v[0]:.2f} 배 → 유지 끝 고체 몫 {b['held']['solid_fraction'] - a['held']['solid_fraction']:+.4f} · 안쪽 AM 몫 {share(b['held']) - share(a['held']):+.3f}", None)
     # D
@@ -401,6 +430,41 @@ def gate_rows(r, t, notes, reference):
             notes.append(f"{lane}: " + ("문을 못 넘어 등록 침대를 시작하지 않았다" if r.items[shut[0]]["status"] == "NOT_MET" else "문의 시험이 스스로 멈춰 등록 침대를 시작하지 않았다"))
 
 
+GUESSED = dict(as_it_is="−1.0e-08 (블록 1 · 2 에서 잼)", true_quotient="−1.5e-09", double_sums_true_quotient="−1.6e-09", double="2e-10 안", double_and_point_speeds="2e-10 안", mixed_points="지금 그대로와 비슷")          # plan2c.md §3, before anything of it ran on a card
+
+
+def diagnosis_text(r):
+    """The table of the diagnosis; None when the plan has none.  It has no line and takes none away, so it stands apart from the table of the lines."""
+    name = next((q for q, item in r.plan["items"].items() if item.get("diagnosis")), None)
+    if name is None:
+        return None
+    rec, f = r.items[name], [q for q in r.files if q.startswith(f"out/{name}/") and q.endswith(".json")]
+    out = "\n### 까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음)\n\n"
+    if rec["status"] != "DONE":
+        out += f"끝까지 재지 못했다 ({rec['status']}): {rec.get('why', '')[-200:].strip()}\n\n".replace("|", "/")
+    if len(f) != 1:
+        return out + "아무것도 적지 못했다.\n"
+    d = r.json(f[0])["result"]
+    out += f"**까닭 = {rn.cause(d)}** — 읽는 법은 결과 전에 정했다 (`plan2c.md` §3)\n"
+    if d.get("account"):
+        out += f"\n| 한 걸음의 몫 ({d['account']['steps']} 걸음 평균) | 걸음마다 | ± |\n|---|---|---|\n" + "".join(f"| {w} | {d['account'][k]['mean']:+.1e} | {d['account'][k]['uncertainty']:.0e} |\n" for k, w in rn.SHARES.items() if k in d["account"])
+    if d.get("flights"):
+        out += "\n| 비행 | 운동량 (걸음마다) | 회전 (걸음마다) | 한 걸음 (ms) | 결과 전의 짐작 |\n|---|---|---|---|---|\n" + "".join(
+            f"| {w} | {q['momentum_per_step']:+.1e} | {'–' if q['spin_per_step'] is None else format(q['spin_per_step'], '+.1e')} | {'–' if q['ms_per_step'] is None else format(q['ms_per_step'], '.2f')} | {GUESSED.get(k, '짐작하지 않음')} |\n"
+            for k, w in rn.FLIGHTS.items() for q in [d["flights"].get(k)] if q)
+    says = [(w, d[k]) for k, w in (("reciprocal", "1 부터 2 까지의 수"), ("reciprocal_at_the_node_masses", "공의 마디 질량"), ("reciprocal_at_the_exact_node_masses", "바르게 더한 마디 질량")) if k in d]
+    out += "\n" + "".join(f"- 이 기계의 1 ÷ x · {w} {q['numbers']:,} 개: 끝자리가 작게 틀림 {100 * q['too_small']:.1f} % · 크게 틀림 {100 * q['too_large']:.1f} % · 평균 치우침 {q['mean_error']:+.1e} (바르게 반올림하면 {q['mean_error_of_the_nearest']:+.1e})\n" for w, q in says)
+    return out
+
+
+def first_steps_text(r):
+    """Time and memory of the registered bed from its first steps, where the plan has them."""
+    for name, item in r.plan["items"].items():
+        if item.get("times_the_arms") and r.items[name]["status"] in rn.FINISHED:
+            return f"\n- {rn.arm_words(r._clock(name)[-1], item['times_the_arms'])}\n"
+    return ""
+
+
 def judge_2(r, reference):
     t, notes = Table(), []
     gate_rows(r, t, notes, reference)
@@ -410,7 +474,7 @@ def judge_2(r, reference):
         if not b["held"]:
             t.put("번호 짝", f"등록 침대 {q}", "목표에 닿고 유지 끝까지", "목표에 닿지 못함", False)
     if len(beds) == 4 and all(b["held"] for b in beds.values()):
-        r.one_arithmetic(names)
+        r.made_alike(names)
         runs = {q: pressing(r.frames(q)) for q in names}
         D, _ = numbering_rows(t, "번호 짝", runs, "num_base")
         pair = {(a, b): difference(runs[a], runs[b])[0] for i, a in enumerate(names) for b in names[i + 1:]}
@@ -421,14 +485,14 @@ def judge_2(r, reference):
         t.put("옛 값과", "고체 몫 (유지 끝)", "없음 (견줌)", f"{h['solid_fraction']:.4f} ↔ 옛 프로그램 {OLD_BED['solid_fraction']}", None)
         t.put("옛 값과", "AM 하중 몫 (침대 안쪽 · 유지 끝)", "없음 (견줌)", f"{number(h['am_share_inside'])} · 옆에 적음: 뚜껑 {number(h['am_share_lid'])} (옛 프로그램의 뚜껑 {OLD_BED['am_share_lid']}) · 바닥 {number(h['am_share_floor'])}", None)
     if "springback" not in r.not_started and not broke(r, t, "떼기", "springback", "되튐", "없음 (기록)", counts=False):
-        r.one_arithmetic(["num_base_open", "num_base_open0"])
+        r.made_alike(["num_base_open", "num_base_open0"])
         s = {f"{q['damp_unload']:g}": q for q in r.result("springback")["opened"].values()}
         t.put("떼기", "되튐 (알갱이 높이 · 옛 프로그램의 정의)", "없음 (기록)", " · ".join(f"감쇠 {k} → {q['springback_pct']:.1f} %" for k, q in sorted(s.items(), reverse=True)) + f" ↔ 옛 프로그램 {OLD_BED['springback_pct']} % (감쇠 0.05)", None)
         for q in ("num_base_open", "num_base_open0"):
             last = r.receipt(q)["parts"][-1]
             if not (last["schedule"] or {}).get("detached"):
                 notes.append(f"{q}: 뚜껑이 떨어지지 않은 채 끝났다 ({last['status']})")
-    text = f"\n### 네 팔 — 등록 침대 ({bed_words(r.plan['items']['num_base'])})\n\n" + bed_table(r, beds) + "\n### 걸음마다 걸린 시간 (가운데값)\n\n" + clock_table(r)
+    text = (diagnosis_text(r) or "") + first_steps_text(r) + f"\n### 네 팔 — 등록 침대 ({bed_words(r.plan['items']['num_base'])})\n\n" + bed_table(r, beds) + "\n### 걸음마다 걸린 시간 (가운데값)\n\n" + clock_table(r)
     lines = [q for q in t.rows if q["met"] is not None]
     missed = [q["item"] for q in lines if not q["met"]]
     return t, notes, text, f"선 {len(lines)} 개 가운데 {len(lines) - len(missed)} 개를 넘었다." + ("" if not missed else "  넘지 못한 것: " + " · ".join(missed))
@@ -472,7 +536,7 @@ def report(tgz, reference=None, tiny=False, expected=None):
     r = Return(tgz, expected, tiny)
     committed = mk.ROOT / mk.ENGINE_DIR / "known_solutions" / "out"
     t, notes, text, verdict = judge_1(r, reference or committed) if r.plan["stage"] == 1 else judge_2(r, None if tiny else committed)
-    head = f"# GPU 단계 ② · 블록 {r.plan['stage']} 의 판정\n\n> {r.plan['label']} · physics_result false · 묶음 sha256 {hashlib.sha256(Path(tgz).read_bytes()).hexdigest()}\n> {r.arithmetic_words()}\n"
+    head = f"# GPU 단계 ② · 블록 {r.plan['stage']} 의 판정\n\n> {r.plan['label']} · physics_result false · 묶음 sha256 {hashlib.sha256(Path(tgz).read_bytes()).hexdigest()}\n> {r.arithmetic_words()}\n> {r.transfer_words()}\n"
     if tiny:
         head += "> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**\n"
     out = head + f"\n**{verdict}**\n\n" + t.text() + ("\n" + "\n".join(f"- {q}" for q in notes) + "\n" if notes else "") + text
@@ -487,15 +551,20 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("tgz")
     ap.add_argument("--save", type=Path, default=None, metavar="FOLDER", help="also write judge_bN.md and judge_bN.json there")
+    ap.add_argument("--diagnosis", action="store_true", help="only the diagnosis of the lost momentum; nothing is judged, so the return need not be finished")
     ap.add_argument("--tiny", action="store_true", help="a trial made with the tiny blocks")
     ap.add_argument("--reference", type=Path, default=None, metavar="FOLDER", help="CPU results to compare with (only with --tiny)")
     a = ap.parse_args(argv)
     if a.reference is not None and not a.tiny:
         ap.error("--reference goes with --tiny: the real references are those committed in known_solutions/out")
     try:
+        if a.diagnosis:
+            words = diagnosis_text(Return(a.tgz, tiny=a.tiny, only_diagnosis=True))
+            print(words or "이 묶음의 계획에는 까닭 재기가 없다.")
+            return 0 if words else 2
         t, text, verdict, r = report(a.tgz, a.reference, a.tiny)
     except Refused as exc:
-        print(f"거부: {exc}\n아무것도 판정하지 않았다.", file=sys.stderr)
+        print(f"거부: {exc}\n아무것도 판정하지 않았다." + ("  (까닭 재기만 보려면 --diagnosis)" if "NOT_FINISHED" in str(exc) and not a.diagnosis else ""), file=sys.stderr)
         return 2
     print(text)
     if a.save is not None:
