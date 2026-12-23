@@ -1,0 +1,415 @@
+DEVELOPMENT_DATA_ONLY, physics_result false.  Tiny problems on a processor through a stand-in for Slurm: the numbers mean nothing.
+What the screen showed (from the second command on without the lines of the checks that passed, and without items not started yet).
+
+$ (block 1 pasted)
+--- 점검 · 블록 1 · 카드 한 장짜리 잡 · 시간 한도 6 시간 ---
+  ✅ 공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음
+  ✅ gpu-venv python 3.10.20 · numpy 1.26.4 · taichi 1.7.3
+  ✅ 지금 + 시간 한도 < 배정 끝 (2027-01-02 00:00 KST)
+  ✅ 디스크 여유 400 GB >= 1 GB
+  ✅ 계정 GPU: 큐에 0 장 + 이번 1 장 <= 5
+  ✅ 계정 CPU: 큐에 0 + 이번 20 <= 100
+     · 노드 1: mix · 쓸 수 있는 카드 2 (전체 4 · 빈 CPU 40)
+     · 노드 2: mix · 쓸 수 있는 카드 1 (전체 4 · 빈 CPU 20)
+  ✅ 빈 RTX 3090 3 장 >= 낼 잡 1 개
+✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b1_20261223/gpu2_tool.sh start
+
+$ start    (time limit 70 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990001 (eng2a)
+
+$ status
+블록 1 · 12-23 01:09:56
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990001 · 지금까지 0.01 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        CUT             0.2 분
+
+$ start    (time limit 60 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990002 (eng2a)
+
+$ status
+블록 1 · 12-23 01:10:37
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990002 · 지금까지 0.02 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          CUT             0.2 분
+
+$ start    (time limit 65 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990003 (eng2a)
+
+$ status
+블록 1 · 12-23 01:11:23
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990003 · 지금까지 0.04 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        CUT             0.0 분
+
+$ start    (time limit 75 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990004 (eng2a)
+
+$ status
+블록 1 · 12-23 01:12:19
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990004 · 지금까지 0.05 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        CUT             0.4 분
+
+$ start    (time limit 70 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990005 (eng2a)
+
+$ status
+블록 1 · 12-23 01:13:10
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990005 · 지금까지 0.06 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        CUT             0.3 분
+
+$ start    (time limit 80 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990006 (eng2a)
+
+$ status
+블록 1 · 12-23 01:14:16
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990006 · 지금까지 0.08 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        DONE            0.7 분 · 2 번에 나눠
+  new06            DONE            0.5 분
+  new08            CUT             0.3 분
+
+$ start    (time limit 75 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990007 (eng2a)
+
+$ status
+블록 1 · 12-23 01:15:12
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990007 · 지금까지 0.10 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        DONE            0.7 분 · 2 번에 나눠
+  new06            DONE            0.5 분
+  new08            DONE            0.7 분 · 2 번에 나눠
+  new12            CUT             0.4 분
+
+$ start    (time limit 85 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990008 (eng2a)
+
+$ status
+블록 1 · 12-23 01:16:21
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990008 · 지금까지 0.11 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        DONE            0.7 분 · 2 번에 나눠
+  new06            DONE            0.5 분
+  new08            DONE            0.7 분 · 2 번에 나눠
+  new12            DONE            1.1 분 · 2 번에 나눠
+  old06            DONE            0.3 분
+  old08            CUT             0.2 분
+
+$ start    (time limit 90 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990009 (eng2a)
+
+$ status
+블록 1 · 12-23 01:17:32
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990009 · 지금까지 0.13 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        DONE            0.7 분 · 2 번에 나눠
+  new06            DONE            0.5 분
+  new08            DONE            0.7 분 · 2 번에 나눠
+  new12            DONE            1.1 분 · 2 번에 나눠
+  old06            DONE            0.3 분
+  old08            DONE            0.4 분 · 2 번에 나눠
+  old12            DONE            0.4 분
+  new08_slow       CUT             0.6 분
+
+$ start    (time limit 90 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990010 (eng2a)
+
+$ status
+블록 1 · 12-23 01:18:44
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990010 · 지금까지 0.15 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        DONE            0.7 분 · 2 번에 나눠
+  new06            DONE            0.5 분
+  new08            DONE            0.7 분 · 2 번에 나눠
+  new12            DONE            1.1 분 · 2 번에 나눠
+  old06            DONE            0.3 분
+  old08            DONE            0.4 분 · 2 번에 나눠
+  old12            DONE            0.4 분
+  new08_slow       DONE            0.9 분 · 2 번에 나눠
+  new16            CUT             0.8 분
+
+$ start    (time limit 90 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990011 (eng2a)
+
+$ status
+블록 1 · 12-23 01:19:55
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] CUT · job 990011 · 지금까지 0.17 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        DONE            0.7 분 · 2 번에 나눠
+  new06            DONE            0.5 분
+  new08            DONE            0.7 분 · 2 번에 나눠
+  new12            DONE            1.1 분 · 2 번에 나눠
+  old06            DONE            0.3 분
+  old08            DONE            0.4 분 · 2 번에 나눠
+  old12            DONE            0.4 분
+  new08_slow       DONE            0.9 분 · 2 번에 나눠
+  new16            DONE            1.7 분 · 2 번에 나눠
+  v3_two_84_old    CUT             0.3 분
+
+$ start    (time limit 90 s, SIGTERM 20 s before, to every process)
+✅ 냄: job 990012 (eng2a)
+
+$ status
+블록 1 · 12-23 01:20:34
+  큐    eng2a 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+[b1] DONE · job 990012 · 지금까지 0.18 시간
+  tests            DONE            0.0 분
+  v0               DONE            0.3 분
+  v2               DONE            0.3 분
+  v3_two_24        DONE            0.7 분 · 2 번에 나눠
+  v7_base          DONE            0.5 분 · 2 번에 나눠
+  v7_again         DONE            0.1 분
+  v7_renumber1     DONE            0.1 분
+  v7_renumber2     DONE            0.1 분
+  v7_renumber3     DONE            0.1 분
+  v7_shake1        DONE            0.1 분
+  v7_shake2        DONE            0.1 분
+  v7_shake3        DONE            0.1 분 · 2 번에 나눠
+  volume           DONE            0.1 분
+  probe            DONE            0.3 분 · 2 번에 나눠
+  v3_two_84        DONE            0.9 분 · 2 번에 나눠
+  v3_one_84        DONE            0.7 분 · 2 번에 나눠
+  new06            DONE            0.5 분
+  new08            DONE            0.7 분 · 2 번에 나눠
+  new12            DONE            1.1 분 · 2 번에 나눠
+  old06            DONE            0.3 분
+  old08            DONE            0.4 분 · 2 번에 나눠
+  old12            DONE            0.4 분
+  new08_slow       DONE            0.9 분 · 2 번에 나눠
+  new16            DONE            1.7 분 · 2 번에 나눠
+  v3_two_84_old    DONE            0.8 분 · 2 번에 나눠
+
+$ start    (time limit 90 s, SIGTERM 20 s before, to the batch shell)
+낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect
+
+$ collect
+PACKED gpu2_b1_return.tgz · 파일 154 개 · 0.5 MB · sha256 5959053e69cd2db00e949de183e7b6f70b09ed197de060f0122abb50f4853f8b
+✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b1_20261223/gpu2_b1_return.tgz
+
+new08: 212 frames, 2 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
+new12: 267 frames, 2 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
+old08: 71 frames, 2 parts in the return, 1 in the run in one go: every number the same
+
+$ judge
+# GPU 단계 ② · 블록 1 의 판정
+
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 5959053e69cd2db00e949de183e7b6f70b09ed197de060f0122abb50f4853f8b
+> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**
+
+**선 13 개 가운데 10 개를 넘었다.  블록 2 를 열지 않는다 — 까닭을 먼저 본다: V2 응력 (손으로 푼 해와의 가장 큰 차) · V3 공 둘 8 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차) · V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일**
+
+| 부분 | 항목 | 선 | 값 | 넘었나 |
+|---|---|---|---|---|
+| A | 빠른 시험 (그 노드의 CPU) | 모두 통과 | 5 개 통과 · 1 개는 느린 시험이라 건너뜀 | 예 |
+| A | V0 운동량의 변화 | ≤ 1e-05 | 5.7e-06 (CPU 5.7e-06) | 예 |
+| A | V0 모양의 변화 | ≤ 0.02 칸 | 0.0030 칸 (CPU 0.0030) | 예 |
+| A | V2 응력 (손으로 푼 해와의 가장 큰 차) | ≤ 1 % | 2.24 % (CPU 2.24 %) | **아니오** |
+| A | V3 공 둘 8 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차) | ≤ 5 % | 5.03 % (CPU 5.03 %) | **아니오** |
+| A | V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일 | ≥ 95 % · 당기지 않음 | 86.4 % (CPU 86.4 %) · 당기지 않음 | **아니오** |
+| A | 번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근) | V7: 번호만 바꾼 짝들의 평균 ≤ 되풀이한 짝과 흔든 짝 가운데 가장 큰 것 | 번호 0, 0, 0 ↔ 되풀이 0 · 흔듦 0.0127, 0.0115, 0.0138 kPa | 예 |
+| A | 작은 침대: GPU 와 CPU 의 뚜껑 압력 차 | ≤ 되풀이한 짝과 흔든 짝 가운데 가장 큰 것 | 0 kPa ↔ 0.0138 kPa (한 프레임의 가장 큰 차 0 kPa · 끝 압력 6 MPa) | 예 |
+| A | 등록 침대 8 칸의 처음 200 걸음 (메모리 · 시간) | 멈추지 않음 (기술 조건) | 200 걸음 · 걸음마다 4.7 ms → 블록 2 의 팔 하나 약 0.3 시간 (20 만 걸음으로 친 산술 · 눌리면 더 느릴 수 있다) | 예 |
+| B | V3 공 둘 12 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차) | ≤ 5 % | 2.83 % (평균 -0.89 %) | 예 |
+| B | V3 공 둘: 8 칸보다 나쁘지 않다 | ≤ 5.03 % | 2.83 % | 예 |
+| B | V3 공 하나 (벽) 12 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차) | ≤ 5 % | 4.68 % (평균 -2.86 %) | 예 |
+| B | V3 공 하나 (벽): 8 칸보다 나쁘지 않다 | ≤ 5.56 % | 4.68 % | 예 |
+| B | V3 공 둘 · 옛 닿는 규칙 (none) | 없음 (기록) | 가장 큰 차 80.2 % · 평균 +65.0 % | – |
+| C | 새 규칙: 5 ↔ 6 칸 · 유지 끝 고체 몫 | '가라앉음' = 차 < 0.01 | 차 0.0070 → 가라앉음 | – |
+| C | 새 규칙: 5 ↔ 6 칸 · 유지 끝 안쪽 AM 하중 몫 | '가라앉음' = 차 < 0.05 | 차 0.010 → 가라앉음 | – |
+| C | 옛 규칙: 4 ↔ 5 칸 · 유지 끝 고체 몫 | '가라앉음' = 차 < 0.01 | 차 0.0106 → 아직 움직임 | – |
+| C | 옛 규칙: 4 ↔ 5 칸 · 유지 끝 안쪽 AM 하중 몫 | '가라앉음' = 차 < 0.05 | 차 0.005 → 가라앉음 | – |
+| C | 새 규칙 4 칸 · 판을 느리게 | 없음 (읽기) | 판 속도 0.53 배 → 유지 끝 고체 몫 +0.0326 · 안쪽 AM 몫 +0.051 | – |
+| D | 옛 항복 계산: 항복 한 걸음에 ln det F | 없음 (기록) | -6.05e-07 (점 사이 흩어짐 1.8e-07 · CPU −5.9e-07) · 1 만 걸음이면 부피 -0.60 % | – |
+
+- V3 공 둘 8 칸 · 뚜껑 힘의 곡선: GPU 와 CPU 의 가장 큰 차 = 가장 큰 힘의 0.0e+00 배
+
+### C 의 표 — 작은 침대 (2.5 × 2.5 × 3 µm · AM 4 · SE 5 · 씨앗 101)
+
+| 침대 | 때 | 뚜껑 압력 (GPa) | 높이 (µm) | 고체 몫 | 기공 | AM 하중 몫: 안쪽 (뚜껑 · 바닥) | 벽을 넘은 부피 % (AM · SE) 바닥 ; 뚜껑 |
+|---|---|---|---|---|---|---|---|
+| new06 (3 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1490 | 1.912 | 0.5209 | 0.4782 | 0.745 (0.589 · 0.843) | 0.00 · 0.00 ; 0.00 · 0.35 |
+| new06 (3 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0526 | 1.912 | 0.5211 | 0.4782 | 0.746 (0.217 · 0.742) | 0.00 · 0.17 ; 0.00 · 0.35 |
+| new08 (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| new08 (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| new12 (5 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1273 | 1.865 | 0.5344 | 0.4649 | 0.818 (0.630 · 0.947) | 0.00 · 0.00 ; 0.00 · 0.23 |
+| new12 (5 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0439 | 1.864 | 0.5347 | 0.4648 | 0.798 (0.395 · 0.888) | 0.00 · 0.00 ; 0.00 · 0.19 |
+| old06 (3 칸 · 옛 규칙 · 판 0.02) | 목표에 닿음 | 0.1122 | 2.640 | 0.3764 | 0.6220 | 0.772 (– · –) | 0.00 · 0.00 ; 0.00 · 0.00 |
+| old06 (3 칸 · 옛 규칙 · 판 0.02) | 유지 끝 | 0.0831 | 2.640 | 0.3766 | 0.6219 | 0.773 (– · –) | 0.00 · 0.00 ; 0.00 · 0.17 |
+| old08 (4 칸 · 옛 규칙 · 판 0.02) | 목표에 닿음 | 0.1041 | 2.530 | 0.3929 | 0.6056 | 0.751 (– · –) | 0.00 · 0.00 ; 0.00 · 0.08 |
+| old08 (4 칸 · 옛 규칙 · 판 0.02) | 유지 끝 | 0.0587 | 2.529 | 0.3933 | 0.6054 | 0.751 (– · –) | 0.00 · 0.00 ; 0.00 · 0.08 |
+| old12 (5 칸 · 옛 규칙 · 판 0.02) | 목표에 닿음 | 0.1036 | 2.463 | 0.4037 | 0.5949 | 0.748 (– · –) | 0.00 · 0.00 ; 0.00 · 0.04 |
+| old12 (5 칸 · 옛 규칙 · 판 0.02) | 유지 끝 | 0.0622 | 2.462 | 0.4039 | 0.5947 | 0.746 (– · –) | 0.00 · 0.00 ; 0.00 · 0.08 |
+| new08_slow (4 칸 · 새 규칙 · 판 0.01) | 목표에 닿음 | 0.1004 | 1.804 | 0.5522 | 0.4467 | 0.723 (0.405 · 0.676) | 0.00 · 0.08 ; 0.00 · 0.08 |
+| new08_slow (4 칸 · 새 규칙 · 판 0.01) | 유지 끝 | 0.0611 | 1.803 | 0.5525 | 0.4466 | 0.712 (0.235 · 0.667) | 0.00 · 0.08 ; 0.00 · 0.08 |
+| new16 (6 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1137 | 1.891 | 0.5272 | 0.4724 | 0.821 (0.782 · 0.848) | 0.00 · 0.00 ; 0.00 · 0.11 |
+| new16 (6 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0146 | 1.890 | 0.5277 | 0.4720 | 0.788 (0.427 · 0.814) | 0.00 · 0.00 ; 0.00 · 0.07 |
+
+옛 규칙에서는 엔진이 알갱이마다의 벽 하중을 적지 않아 뚜껑과 바닥의 몫이 비어 있다.
+
+### 걸음마다 걸린 시간 (가운데값)
+
+| 항목 | 점 | 걸음 | 한 걸음 (ms) | 엔진 (분) | 모두 (분) |
+|---|---|---|---|---|---|
+| v0 | 912 | 1,880 | 1.14 | 0.2 | 0.3 |
+| v2 | 512 | 220 | 0.92 | 0.2 | 0.3 |
+| v3_two_24 | 4,352 | 2,380 | 4.43 | 0.4 | 0.7 |
+| v7_base | 1,407 | 240 | 2.84 | 0.2 | 0.5 |
+| v7_again | 1,407 | 240 | 2.99 | 0.0 | 0.1 |
+| v7_renumber1 | 1,407 | 240 | 3.00 | 0.0 | 0.1 |
+| v7_renumber2 | 1,407 | 240 | 3.05 | 0.0 | 0.1 |
+| v7_renumber3 | 1,407 | 240 | 2.96 | 0.0 | 0.1 |
+| v7_shake1 | 1,407 | 240 | 2.90 | 0.0 | 0.1 |
+| v7_shake2 | 1,407 | 240 | 2.97 | 0.0 | 0.1 |
+| v7_shake3 | 1,407 | 240 | 3.05 | 0.0 | 0.1 |
+| probe | 3,205 | 200 | 4.74 | 0.2 | 0.3 |
+| v3_two_84 | 14,416 | 900 | 13.66 | 0.4 | 0.9 |
+| v3_one_84 | 7,208 | 580 | 6.66 | 0.3 | 0.7 |
+| new06 | 1,407 | 3,420 | 2.88 | 0.4 | 0.5 |
+| new08 | 3,205 | 4,230 | 4.86 | 0.6 | 0.7 |
+| new12 | 5,935 | 5,339 | 7.79 | 0.9 | 1.1 |
+| old06 | 1,407 | 760 | 2.33 | 0.2 | 0.3 |
+| old08 | 3,205 | 1,410 | 4.24 | 0.3 | 0.4 |
+| old12 | 5,935 | 1,599 | 7.25 | 0.4 | 0.4 |
+| new08_slow | 3,205 | 8,970 | 5.04 | 0.8 | 0.9 |
+| new16 | 10,857 | 6,374 | 12.94 | 1.6 | 1.7 |
+| v3_two_84_old | 14,416 | 1,480 | 12.78 | 0.5 | 0.8 |
+
+모두 0.18 시간 (카드 한 장).

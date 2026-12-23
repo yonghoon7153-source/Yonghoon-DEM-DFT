@@ -1,0 +1,996 @@
+set +H
+GPU2_REPO='<계정>/<저장소>'
+# 수영 3D 엔진 v2 · GPU 단계 ② 블록 2 — 파일 다섯을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료
+# 윗줄 = 공개 저장소 이름 (코드를 정해 둔 커밋에서 받는다).  채우지 않으면 홈에 올린 gpu2_code.tgz 를 쓴다
+GPU2_DIR="$HOME/suyoung3d_gpu2_b2_20261223"
+mkdir -p "$GPU2_DIR/logs"
+cat > "$GPU2_DIR/gpu2_tool.sh" <<'GPU2_GPU2_TOOL_SH_END'
+# gpu2_tool.sh — 수영 3D 엔진 v2 · GPU 단계 ② 블록 2 (점검 · 제출 · 보기 · 거두기) · 개발 자료 · physics_result false
+#   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh check                 점검만 (제출 안 함)
+#   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-passed   점검을 다시 하고 다 통과할 때만 제출 · 끊긴 뒤에도 같은 줄 (멈춘 데서 이어 간다)
+#   watch -n 30 bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh status    보기
+#   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh collect               끝난 뒤 묶음 하나 (덜 끝났으면 collect partial)
+#   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh stop                  우리 잡에 SIGTERM (상태를 저장하고 끝남)
+#   주소 · 포트 · 계정 · 노드 이름은 어디에도 찍지 않는다
+RUN=$(cd "$(dirname "$0")" && pwd)
+STAGE=2
+JOBNAME=eng2b
+LANES="base again renumber shake"
+PY=$HOME/gpu-venv/bin/python
+PART=rtx3090
+QOS=rtx3090-5
+CPU_EACH=20
+QOS_GPU_MAX=5
+QOS_CPU_MAX=100
+TIME_S=86400
+DISK_GB=45
+DEADLINE='2027-01-02 00:00:00 +0900'
+COMMIT=e51fbfe62e7e262e6e5b45f707133614f8d79105
+CODE_TGZ=gpu2_code.tgz
+CODE_TGZ_SHA256=96dc3bcff33f435899ae239b7b3d191f3a7df98faa5afd8ac40d447e7c610f06
+export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
+BAD=0
+RETRY=
+ok(){ echo "  ✅ $*"; }
+bad(){ echo "  ⛔ $*"; BAD=$((BAD + 1)); }
+name_of(){ if [ "$LANES" = "$1" ]; then echo "$JOBNAME"; else echo "${JOBNAME}_$1"; fi; }
+
+code_pins(){
+  cat <<'GPU2_PINS'
+39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95  scripts/suyoung_3d_engine_v2.py
+76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de  scripts/suyoung_3d_am_benchmark.py
+3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22  scripts/suyoung_3d_stage4_dev.py
+e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  scripts/additives.py
+a67c132c4114f468e12d61bcd69a379121b43a347084590aac69c99295305665  scripts/test_suyoung_3d_engine_v2.py
+acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
+6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
+cc07f01fa821085a319624764bff1bbad819dd2ad8fcf350dd82a9d92d5993a5  docs/reviews/suyoung_u6c_friction_candidate_20261122/manufactured_sliding.py
+4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/common.py
+e5f98f8049ba633cbbef3d2a63a686e16c3568121e40883ab99fb8ce70c4503e  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/edge_model.py
+0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/hertz_reference.json
+773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v0_flight.py
+b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v2_block.py
+0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v3_spheres.py
+d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v7_numbering.py
+GPU2_PINS
+}
+
+pins_ok(){ (cd "$RUN/code" 2> /dev/null && code_pins | sha256sum -c --quiet - > /dev/null 2>&1); }
+
+chk_code(){
+  local repo sum path t
+  if pins_ok; then ok "코드 $(code_pins | wc -l) 파일 지문 = 정해 둔 커밋"; return; fi
+  for t in "$RUN/$CODE_TGZ" "$HOME/$CODE_TGZ"; do
+    if [ -s "$t" ] && [ "$(sha256sum < "$t" | cut -c1-64)" = "$CODE_TGZ_SHA256" ]; then
+      rm -rf "$RUN/code"
+      mkdir -p "$RUN/code"
+      tar -xzf "$t" -C "$RUN/code"
+      if pins_ok; then ok "코드 묶음 $CODE_TGZ 를 풂 · 지문 맞음"; return; fi
+    fi
+  done
+  repo=$(cat "$RUN/code_source.txt" 2> /dev/null)
+  case "$repo" in
+    ''|*'<'*) bad "코드가 없음 — 블록 둘째 줄의 저장소 이름을 채우거나, 세션이 드린 $CODE_TGZ 를 홈에 올린 뒤 check 를 다시"; return;;
+  esac
+  while read -r sum path; do
+    mkdir -p "$RUN/code/$(dirname "$path")"
+    curl -fsSL --retry 3 --max-time 120 -o "$RUN/code/$path" "https://raw.githubusercontent.com/$repo/$COMMIT/$path" || { bad "공개 저장소에서 못 받음: $path"; return; }
+  done <<< "$(code_pins)"
+  if pins_ok; then ok "공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음"; else bad "받은 코드의 지문이 다름 — 바꾸지 말고 세션에 알리기"; fi
+}
+
+chk_venv(){
+  local V T P N I
+  if [ -x "$PY" ]; then :; else bad "~/gpu-venv/bin/python 없음"; return; fi
+  V=$("$PY" -c 'import importlib.metadata as m, sys; print("GPU2_VERSIONS %d.%d.%d %s %s" % (sys.version_info[0], sys.version_info[1], sys.version_info[2], m.version("numpy"), m.version("taichi")))' 2> /dev/null | grep '^GPU2_VERSIONS ' | tail -1)
+  read -r T P N I <<< "$V"
+  case "${P:-}" in 3.10.*) ;; *) bad "python 판 다름 (${P:-없음} · 기대 3.10.x)"; return;; esac
+  if [ "${N:-}" = 1.26.4 ] && [ "${I:-}" = 1.7.3 ]; then ok "gpu-venv python $P · numpy $N · taichi $I"; else bad "판 다름 (numpy ${N:-없음} · taichi ${I:-없음} · 기대 1.26.4 · 1.7.3)"; fi
+}
+
+chk_deadline(){
+  local now dl
+  now=$(date +%s)
+  dl=$(date -d "$DEADLINE" +%s 2> /dev/null)
+  case "$dl" in ''|*[^0-9]*) bad "배정 끝 시각을 계산하지 못함"; return;; esac
+  if [ $((now + TIME_S)) -le "$dl" ]; then ok "지금 + 시간 한도 < 배정 끝 (2027-01-02 00:00 KST)"; else bad "지금 + 시간 한도가 배정 끝 (2027-01-02 00:00 KST) 을 넘음"; fi
+}
+
+chk_disk(){
+  local free
+  free=$(df -Pk "$RUN" 2> /dev/null | awk 'NR == 2 {print int($4 / 1048576)}')
+  case "$free" in ''|*[^0-9]*) bad "디스크 여유를 못 읽음"; return;; esac
+  if [ "$free" -ge "$DISK_GB" ]; then ok "디스크 여유 $free GB >= $DISK_GB GB"; else bad "디스크 여유 $free GB < $DISK_GB GB"; fi
+}
+
+read_queue(){  # Q = 우리 계정의 큐 · 실패하면 빈 것으로 읽지 않는다
+  Q=$(squeue -h -u "$USER" -o '%i|%j|%T|%q|%C|%D|%b' 2> /dev/null)
+  if [ "$?" = 0 ]; then return 0; fi
+  bad "squeue 실패 — 큐를 빈 것으로 읽지 않음"
+  return 1
+}
+in_queue(){ printf '%s\n' "$Q" | awk -F'|' -v n="$1" '$2 == n {f = 1} END {exit f ? 0 : 1}'; }
+
+chk_quota(){  # $1 = 낼 잡 수
+  local UG UC
+  read -r UG UC <<< "$(printf '%s\n' "$Q" | awk -F'|' -v q="$QOS" '
+    NF >= 7 {
+      g = 0; s = $7
+      if (match(s, /gpu(:[A-Za-z0-9_.-]+)?[:=][0-9]+/)) { t = substr(s, RSTART, RLENGTH); sub(/.*[:=]/, "", t); g = t + 0 }
+      nn = $6 + 0; if (nn < 1) nn = 1
+      G += g * nn
+      if ($4 == q) C += $5
+    }
+    END { print G + 0, C + 0 }')"
+  if [ $((UG + $1)) -le "$QOS_GPU_MAX" ]; then ok "계정 GPU: 큐에 $UG 장 + 이번 $1 장 <= $QOS_GPU_MAX"; else bad "계정 GPU 자리 없음: 큐에 $UG 장 + 이번 $1 장 > $QOS_GPU_MAX"; fi
+  if [ $((UC + $1 * CPU_EACH)) -le "$QOS_CPU_MAX" ]; then ok "계정 CPU: 큐에 $UC + 이번 $(($1 * CPU_EACH)) <= $QOS_CPU_MAX"; else bad "계정 CPU 자리 없음: 큐에 $UC + 이번 $(($1 * CPU_EACH)) > $QOS_CPU_MAX"; fi
+}
+
+chk_cards(){  # $1 = 낼 잡 수
+  local S R F
+  S=$(sinfo -h -N -p "$PART" -O 'NodeList:40,StateCompact:16,CPUsState:24,Gres:48,GresUsed:64' 2> /dev/null)
+  if [ "$?" = 0 ]; then :; else bad "sinfo 실패 — 빈 카드를 확인하지 못함"; return; fi
+  R=$(printf '%s\n' "$S" | awk -v nc="$CPU_EACH" '
+    NF >= 5 {
+      n++; split($3, c, "/"); idle = c[2] + 0
+      tot = 0; if (match($4, /gpu(:[A-Za-z0-9_.-]+)?:[0-9]+/)) { t = substr($4, RSTART, RLENGTH); sub(/.*:/, "", t); tot = t + 0 }
+      used = 0; if (match($5, /gpu(:[A-Za-z0-9_.-]+)?:[0-9]+/)) { t = substr($5, RSTART, RLENGTH); sub(/.*:/, "", t); used = t + 0 }
+      free = ($2 == "idle" || $2 == "mix") ? tot - used : 0
+      room = int(idle / nc); if (free > room) free = room
+      F += free
+      printf "     · 노드 %d: %s · 쓸 수 있는 카드 %d (전체 %d · 빈 CPU %d)\n", n, $2, free, tot, idle
+    }
+    END { printf "FREE %d\n", F + 0 }')
+  printf '%s\n' "$R" | grep -v '^FREE '
+  F=$(printf '%s\n' "$R" | awk '$1 == "FREE" {print $2}')
+  if [ "${F:-0}" -ge "$1" ]; then ok "빈 RTX 3090 $F 장 >= 낼 잡 $1 개"
+  elif [ "${F:-0}" -ge 1 ]; then ok "빈 RTX 3090 $F 장 · 낼 잡 $1 개 (모자란 잡은 줄에서 기다린다)"
+  else bad "빈 RTX 3090 이 없음 — 기다렸다가 다시"; fi
+}
+
+to_do(){  # 덜 끝난 줄 가운데 (고르면 그 안에서) 큐에 없는 것
+  local open lane pick
+  open=$("$PY" -B "$RUN/gpu2_run.py" lanes $RETRY) || return 1
+  pick=" ${*:-$LANES} "
+  TODO=
+  for lane in $open; do
+    case "$pick" in *" $lane "*) ;; *) continue;; esac
+    if in_queue "$(name_of "$lane")"; then echo "  · $(name_of "$lane"): 같은 이름 잡이 이미 큐에 있음 — 내지 않음"; else TODO="$TODO $lane"; fi
+  done
+}
+
+run_checks(){
+  echo "--- 점검 · 블록 $STAGE · 카드 한 장짜리 잡 · 시간 한도 $((TIME_S / 3600)) 시간 ---"
+  mkdir -p "$RUN/logs"
+  chk_code
+  chk_venv
+  chk_deadline
+  chk_disk
+  read_queue || return
+  if [ "$BAD" = 0 ]; then to_do "$@" || bad "남은 일을 읽지 못함"; fi
+  set -- ${TODO:-}
+  if [ "$#" = 0 ]; then return; fi
+  chk_quota "$#"
+  chk_cards "$#"
+}
+
+do_check(){
+  run_checks
+  if [ "$BAD" = 0 ]; then
+    echo "✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-passed"
+    return 0
+  fi
+  echo "⛔ 점검 $BAD 개 실패 — 내지 않음"
+  return 1
+}
+
+do_start(){
+  local J lane pick= go=0 a
+  for a in "$@"; do
+    case "$a" in
+      --block1-passed) go=1;;
+      retry) RETRY=--retry;;
+      *) case " $LANES " in *" $a "*) pick="$pick $a";; *) echo "⛔ 모르는 말: $a (줄 이름 = $LANES)"; return 2;; esac;;
+    esac
+  done
+  if [ "$go" = 1 ]; then :; else
+    echo "⛔ 블록 2 는 블록 1 의 결과를 세션이 읽고 통과라고 한 뒤에만 낸다 — 그때 --block1-passed 를 붙인다.  아무것도 내지 않음"
+    return 2
+  fi
+  run_checks $pick
+  if [ "$BAD" = 0 ]; then :; else echo "⛔ 점검 $BAD 개 실패 — 내지 않음"; return 1; fi
+  if [ -n "${TODO# }" ]; then :; else echo "낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect"; return 1; fi
+  for lane in $TODO; do
+    J=$(cd "$RUN" && sbatch --parsable --job-name="$(name_of "$lane")" gpu2_job.sh "$lane" $RETRY 2> "$RUN/.sbatch_err")
+    J=${J%%;*}
+    case "$J" in ''|*[^0-9]*) echo "⛔ sbatch 실패 ($lane): $(tail -1 "$RUN/.sbatch_err" 2> /dev/null)"; return 1;; esac
+    echo "$J $lane $(date -u '+%FT%TZ') ${RETRY:-start}" >> "$RUN/jobs.txt"
+    echo "✅ 냄: job $J ($(name_of "$lane"))"
+  done
+  echo "보기: watch -n 30 bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh status"
+}
+
+do_status(){
+  local lane
+  echo "블록 $STAGE · $(date '+%m-%d %H:%M:%S')"
+  BAD=0
+  if read_queue; then
+    for lane in $LANES; do
+      if in_queue "$(name_of "$lane")"; then squeue -h -u "$USER" -n "$(name_of "$lane")" -o '  큐    %i %j %T %M / %l %r' 2> /dev/null
+      else echo "  큐    $(name_of "$lane") 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)"; fi
+    done
+  fi
+  "$PY" -B "$RUN/gpu2_run.py" status
+}
+
+do_collect(){
+  local lane ids target
+  read_queue || return 1
+  for lane in $LANES; do
+    if in_queue "$(name_of "$lane")"; then echo "⛔ $(name_of "$lane") 이 아직 큐에 있음 — 끝난 뒤 collect"; return 1; fi
+  done
+  if [ -s "$RUN/jobs.txt" ]; then :; else echo "⛔ 낸 기록이 없음 (jobs.txt)"; return 1; fi
+  ids=$(cut -d' ' -f1 "$RUN/jobs.txt" | paste -sd, -)
+  sacct -j "$ids" -n -X -P -o JobID,JobName,State,Elapsed,ExitCode,Submit,Start,End,AllocTRES > "$RUN/sacct.txt" 2> /dev/null
+  target=$RUN/gpu2_b${STAGE}_return.tgz
+  if [ "${1:-}" = partial ]; then "$PY" -B "$RUN/gpu2_run.py" pack "$target" --partial; else "$PY" -B "$RUN/gpu2_run.py" pack "$target"; fi || { echo "⛔ 묶지 않음 (덜 끝났으면 같은 start 줄로 이어 가거나 collect partial)"; return 1; }
+  echo "✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b2_20261223/gpu2_b${STAGE}_return.tgz"
+}
+
+do_stop(){
+  local id lane rest
+  read_queue || return 1
+  while read -r id lane rest; do
+    if printf '%s\n' "$Q" | awk -F'|' -v i="$id" -v n="$(name_of "$lane")" '$1 == i && $2 == n {f = 1} END {exit f ? 0 : 1}'; then
+      scancel --batch --signal=TERM "$id" && echo "SIGTERM 보냄: job $id ($lane) — 상태를 저장하고 끝난다 (1 분쯤)"
+    fi
+  done < "$RUN/jobs.txt"
+}
+
+case "${1:-}" in
+  check) do_check;;
+  start) shift; do_start "$@";;
+  status) do_status;;
+  collect) do_collect "${2:-}";;
+  stop) do_stop;;
+  *) echo "쓰는 법: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh check | start --block1-passed | status | collect [partial] | stop"; exit 2;;
+esac
+GPU2_GPU2_TOOL_SH_END
+printf '#\041/bin/bash\n' > "$GPU2_DIR/gpu2_job.sh"
+cat >> "$GPU2_DIR/gpu2_job.sh" <<'GPU2_GPU2_JOB_SH_END'
+#SBATCH --job-name=eng2b
+#SBATCH --partition=rtx3090
+#SBATCH --qos=rtx3090-5
+#SBATCH -N 1
+#SBATCH --gres=gpu:rtx3090:1
+#SBATCH --cpus-per-task=20
+#SBATCH --mem=32G
+#SBATCH --time=24:00:00
+#SBATCH --signal=B:TERM@600
+#SBATCH --deadline=2027-01-02T00:00:00
+#SBATCH --no-requeue
+#SBATCH --output=logs/%x_%j.out
+# gpu2_job.sh — 수영 3D 엔진 v2 · GPU 단계 ② 블록 2 의 잡 하나 (카드 한 장) · 개발 자료 · physics_result false
+#   내는 법   gpu2_tool.sh start 만 (손으로 sbatch 하지 말 것)
+#   끊기면   시간이 다 되기 10 분 전에 SIGTERM 이 온다 → 돌던 침대가 상태를 저장하고 끝난다 → 같은 start 줄로 다시 내면 거기서 이어 간다
+set -u
+LANE=${1:-}
+RETRY=${2:-}
+RUN=${SLURM_SUBMIT_DIR:-$PWD}
+PY=$HOME/gpu-venv/bin/python
+cd "$RUN" || { echo "실행 폴더로 못 감"; exit 3; }
+export TI_SKIP_VERSION_CHECK=ON
+export TI_OFFLINE_CACHE_FILE_PATH=$RUN/ticache/$LANE
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p "$TI_OFFLINE_CACHE_FILE_PATH"
+echo "=== GPU2 block 2 lane $LANE job ${SLURM_JOB_ID:-nojob} $(date '+%F %T') ==="
+# exec: 이 셸이 그대로 파이썬이 된다 → 줄 세우는 프로그램이 셸에 보내는 SIGTERM 을 계산이 바로 받는다 (bash 는 신호를 넘겨 주지 않는다)
+exec "$PY" -B "$RUN/gpu2_run.py" job "$LANE" $RETRY
+GPU2_GPU2_JOB_SH_END
+cat > "$GPU2_DIR/gpu2_run.py" <<'GPU2_GPU2_RUN_PY_END'
+"""The items of one GPU job, stage 2 of the Suyoung 3D engine v2: one after the other, each in a process of its own.  DEVELOPMENT_DATA_ONLY, physics_result false.
+
+The paste-in blocks (scripts/make_suyoung_3d_engine_gpu2_blocks.py) write this file as gpu2_run.py into the run folder, next to plan.json; the engine and the
+problem scripts of the fixed commit lie under code/.  What the items are for and their lines: docs/reviews/suyoung_3d_engine_v2_20261222/gpu_stage2_20261223/plan.md.
+
+  job LANE [--retry]          items of a lane that are not finished (--retry: also those that failed).  SIGTERM (the queue sends it before the time is up) goes on to the running item: a bed saves
+                              its state, anything else is simply done again.  The next job of the lane goes on from there
+  lanes [--retry]             lanes with something left to do
+  status                      one line per item
+  pack OUT.tgz [--partial]    everything but the states in one tar file, without the names of this machine
+  probe cuda                  does Taichi compute on the card?
+  problem SCRIPT ..           one known problem, unchanged, with a clock
+  bed [--old-rule] .. RUN ..  the engine's own command line with the same clock; --old-rule = the contact step of the old program (the command line cannot choose it)
+  springback ..               height of the grains at the end of the hold and after the opening
+
+Exit code of a job: 0 all items of the lane finished, 1 some failed and nothing else can be done, 3 refused at the door (nothing computed), 75 cut short: go on with another job.
+There is no exclamation mark in this file: it travels inside a shell block.
+"""
+import argparse
+import getpass
+import hashlib
+import importlib.metadata
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import socket
+import subprocess
+import sys
+import tarfile
+import time
+
+RUN = Path(__file__).resolve().parent
+OUT, CODE, BEDS = RUN / "out", RUN / "code", RUN / "out" / "beds"
+PROBLEMS = CODE / "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions"
+FINISHED = ("DONE", "NOT_REACHED")                  # NOT_REACHED: the bed used up its step limit before the target; that is an answer, not a cut
+CUT, AT_THE_DOOR = 75, 3
+TEXT = (".json", ".jsonl", ".csv", ".log", ".out", ".txt")
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def write(path, doc):
+    """Whole or not at all (four jobs may work in one folder)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    beside = path.with_name(f"{path.name}.{socket.gethostname()}.{os.getpid()}.tmp")
+    beside.write_text(doc if isinstance(doc, str) else json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    os.replace(beside, path)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for part in iter(lambda: fh.read(1 << 22), b""):
+            h.update(part)
+    return h.hexdigest()
+
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def plan():
+    return read(RUN / "plan.json")
+
+
+def ledger(name):
+    p = OUT / "items" / f"{name}.json"
+    return read(p) if p.is_file() else dict(item=name, status="NEW", attempts=[], room={}, states=[])
+
+
+def note(rec):
+    write(OUT / "items" / f"{rec['item']}.json", rec)
+
+
+def blocked(p, state):
+    """Items that are not started because something before them failed: a 'must' of their lane, or one they follow.  state: {item: status}.  (The judge asks this too.)"""
+    out = []
+    for names in p["lanes"].values():
+        over = False
+        for name in names:
+            item = p["items"][name]
+            if state[name] == "FAILED":
+                over = over or bool(item.get("must"))
+            elif state[name] not in FINISHED and (over or any(state[q] == "FAILED" or q in out for q in item.get("after", []))):
+                out.append(name)
+    return out
+
+
+def of_another_plan():
+    """What is wrong when out/ holds results of another plan (a newer block pasted over an older run): nothing of the two may be mixed."""
+    f = OUT / "plan.sha256"
+    if f.is_file() and not f.read_text().strip() == sha256(RUN / "plan.json"):
+        return "이 폴더의 out/ 에는 다른 계획으로 낸 결과가 있다 — 폴더의 이름을 바꿔 두고 블록을 다시 붙이기"
+    return None
+
+
+def states_of(p):
+    return {name: ledger(name)["status"] for names in p["lanes"].values() for name in names}
+
+
+# --- one item ----------------------------------------------------------------------------------------------------------------------------
+
+def receipt_of(engine_name):
+    p = BEDS / f"{engine_name}.json"
+    return read(p) if p.is_file() else None
+
+
+def files_of(engine_name):
+    """Files of one run of the engine (num_base, not num_base_open0)."""
+    return sorted(p for p in BEDS.glob(f"{engine_name}.*") if re.fullmatch(re.escape(engine_name) + r"\.(json|part\d+\..+)", p.name))
+
+
+def end_state(engine_name, phase):
+    """The state at the end of a phase of another run (of the last part that wrote one)."""
+    found = [(int(m.group(1)), p) for p in files_of(engine_name) for m in [re.fullmatch(re.escape(engine_name) + rf"\.part(\d+)\.state_end_{phase}\.npz", p.name)] if m]
+    return max(found)[1] if found else None
+
+
+def go_on_from(item, engine_name):
+    """State to go on from, None = from the start.  Leftovers of a start that was killed before its first state are put aside: the engine refuses a used name."""
+    rec = receipt_of(engine_name)
+    if rec is not None and rec.get("go_on_from"):
+        return BEDS / rec["go_on_from"]
+    left = files_of(engine_name)
+    if left:
+        aside = OUT / "put_aside" / f"{engine_name}.{int(time.time())}"
+        aside.mkdir(parents=True)
+        for p in left:
+            os.replace(p, aside / p.name)
+    if item.get("opens"):
+        state = end_state(item["opens"], "hold")
+        if state is None:
+            raise FileNotFoundError(f"no state at the end of the hold of {item['opens']}")
+        return state
+    return None
+
+
+def command(name, item, rec, arch):
+    """The command of the next attempt, with paths as seen from the run folder."""
+    py, clock = [sys.executable, "-B"], f"out/clock/{name}.{len(rec['attempts']) + 1}.json"
+    if item["kind"] == "tests":
+        return py + ["code/scripts/test_suyoung_3d_engine_v2.py", *item["args"], "--selftest"]
+    if item["kind"] == "volume":
+        return py + ["volume_unit_arch.py", *item["args"]]
+    if item["kind"] == "problem":
+        change = [q for k, v in item.get("set", {}).items() for q in ("--set", f"{k}={json.dumps(v)}")]
+        return py + ["gpu2_run.py", "problem", item["script"], "--clock", clock, *change, "--", "--arch", arch, "--out", f"out/{name}", *item["args"]]
+    if item["kind"] == "springback":
+        return py + ["gpu2_run.py", "springback", "--out", f"out/{name}/{name}.json", "--held", item["held"], "--opened", *item["opened"], "--bed", json.dumps(item["of"])]
+    if item["kind"] == "bed":
+        engine_name = item.get("name", name)
+        state = go_on_from(item, engine_name)
+        room = [q for k in ("list-fraction", "colours") if k in rec["room"] for q in (f"--{k}", *map(str, rec["room"][k]))]
+        return py + ["gpu2_run.py", "bed", "--clock", clock] + (["--old-rule"] if item.get("old_rule") else []) + ["--", "RUN", "--name", engine_name, "--out", "out/beds", "--arch", arch, *item["args"], *room] + (
+            ["--resume", f"out/beds/{state.name}"] if state else [])
+    raise ValueError(f"unknown kind {item['kind']}")
+
+
+def more_room(message, rec):
+    """After exit code 4 the engine says what it needs; the same run goes on with more of it (its numbers do not depend on the room).  False: nothing to do."""
+    m = re.search(r"LIST_FULL: .*?list_fraction ([\d.]+) at least", message)
+    if m:
+        rec["room"]["list-fraction"] = [round(1.3 * float(m.group(1)) + 0.05, 2)]
+        return True
+    m = re.search(r"COLOURS_NOT_ENOUGH: needed now (.+?); there ([\d, ]+)", message)
+    if m:
+        need, there = [int(q) for q in re.findall(r"(\d+)(?:,|$)", m.group(1))], [int(q) for q in m.group(2).split(",")]
+        rec["room"]["colours"] = [max(t, n + 2) if n > t else t for n, t in zip(need, there)]
+        return len(need) == len(there)
+    return False
+
+
+def last_words(log, n=4000):
+    p = Path(log)
+    if not p.is_file():
+        return ""
+    with open(p, "rb") as fh:
+        fh.seek(0, 2)
+        fh.seek(max(0, fh.tell() - n))
+        return fh.read().decode("utf-8", "replace")
+
+
+def tidy(item, engine_name):
+    """After a finished bed: the states on the way have done their work; those at the end of a phase stay, with their fingerprint in the ledger, and so does the one a later
+    run could go on from (a bed that used up its steps)."""
+    kept, last = [], (receipt_of(engine_name) or {}).get("go_on_from")
+    for p in files_of(engine_name):
+        if p.suffix == ".npz":
+            if (".state_end_" in p.name or p.name == last) and item.get("keep_states", True):
+                kept.append(dict(file=p.name, bytes=p.stat().st_size, sha256=sha256(p)))
+            else:
+                p.unlink()
+    return kept
+
+
+def run_item(name, item, arch, came, child):
+    """One item to its end, to a failure or to the signal.  Returns its record."""
+    rec = ledger(name)
+    rec["status"] = "RUNNING"
+    for q in item.get("after", []) if not rec["attempts"] else []:
+        rec["room"].update(ledger(q).get("room", {}))                                # the engine does not take a state into a run with fewer colours
+    env = dict(os.environ, ARCH=arch, OUT_JSON=f"out/{name}/{name}.json", **item.get("env", {}))
+    for folder in ("logs", "clock", "beds", name):
+        (OUT / folder).mkdir(parents=True, exist_ok=True)
+    for _ in range(8):
+        log = OUT / "logs" / f"{name}.{len(rec['attempts']) + 1}.log"
+        try:
+            cmd = command(name, item, rec, arch)
+        except FileNotFoundError as exc:
+            rec.update(status="FAILED", why=str(exc))
+            break
+        t0 = time.monotonic()
+        rec["attempts"].append(dict(job=os.environ.get("SLURM_JOB_ID"), started=now(), log=log.name, command=["python", *cmd[1:]]))
+        note(rec)
+        print(f"[{now()}] {name}: attempt {len(rec['attempts'])}", flush=True)
+        with open(log, "wb") as fh:
+            child[0] = subprocess.Popen(cmd, cwd=RUN, env=env, stdout=fh, stderr=subprocess.STDOUT)
+        if came:                                                                     # the signal came while the process was being made
+            child[0].send_signal(signal.SIGTERM)
+        code = child[0].wait()
+        rec["attempts"][-1].update(ended=now(), seconds=round(time.monotonic() - t0, 1), exit_code=code, cut=bool(came))
+        if came and not code == 0:
+            rec["status"] = "CUT"
+            break
+        engine_name = item.get("name", name)
+        said = ((receipt_of(engine_name) or {}).get("status") or "") if item["kind"] == "bed" else ""
+        if item["kind"] == "bed" and code == 4 and more_room(said + " " + last_words(log), rec):
+            continue
+        rec["status"] = "DONE" if code == 0 else "NOT_REACHED" if item["kind"] == "bed" and code == 3 else "FAILED"
+        rec["why"] = "" if code == 0 else said or last_words(log, 600).strip()[-600:]
+        if item["kind"] == "bed" and rec["status"] in FINISHED:
+            rec["states"] = tidy(item, engine_name)
+        break
+    else:
+        rec.update(status="FAILED", why="asked for more room again and again")
+    child[0] = None
+    note(rec)
+    print(f"[{now()}] {name}: {rec['status']} {rec.get('why', '')[:200]}", flush=True)
+    return rec
+
+
+# --- a job -------------------------------------------------------------------------------------------------------------------------------
+
+def probe(arch):
+    """A small sum and small singular value decompositions: which processor does Taichi really take, and does it compute?"""
+    import numpy as np
+    import taichi as ti
+    ti.init(arch=getattr(ti, arch), log_level=ti.ERROR)
+    x, s = ti.field(ti.f32, 1000), ti.field(ti.f64, ())
+
+    @ti.kernel
+    def k():
+        for i in x:
+            A = ti.Matrix([[1.0 + 1e-3 * i, 0.2, 0.0], [0.1, 1.0, 0.0], [0.0, 0.3, 2.0]])
+            U, sig, V = ti.svd(A)
+            x[i] = (U @ sig @ V.transpose() - A).norm()
+            s[None] += ti.cast(i, ti.f64)
+    k()
+    print("PROBE " + json.dumps(dict(arch=str(ti.cfg.arch).split(".")[-1], svd_error=float(np.abs(x.to_numpy()).max()), sum=float(s[None]))))
+    return 0
+
+
+def door(p, lane):
+    """What must be right before the first item: code, versions, one card, and that the card is really used (Taichi quietly takes the processor when it finds none)."""
+    arch, bad, seen = p["arch"], [], dict(lane=lane, job=os.environ.get("SLURM_JOB_ID"), time=now(), arch_wanted=p["arch"])
+    for path, want in p["code"]["files"].items():
+        if not (CODE / path).is_file() or not sha256(CODE / path) == want:
+            bad.append(f"code {path} is not that of the plan")
+    seen["versions"] = [".".join(map(str, sys.version_info[:3])), importlib.metadata.version("numpy"), importlib.metadata.version("taichi")]
+    want = p["versions"]
+    if not (seen["versions"][0].startswith(want[0] + ".") and seen["versions"][1:] == want[1:]):
+        bad.append(f"versions {seen['versions']}, wanted {want}")
+    if arch == "cuda":
+        cards = [q for q in os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",") if q]
+        if not len(cards) == 1:
+            bad.append(f"{len(cards)} cards given, 1 wanted")
+        else:
+            try:
+                r = subprocess.run(["nvidia-smi", "-i", cards[0], "--query-gpu=name,driver_version,memory.total,memory.free", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=60)
+                row = [q.strip() for q in r.stdout.strip().splitlines()[0].split(",")]
+                seen["card"] = dict(name=row[0], driver=row[1], memory_total_mib=int(row[2]), memory_free_mib=int(row[3]))
+                if seen["card"]["memory_free_mib"] < p["memory_mib"]:
+                    bad.append(f"{row[3]} MiB free on the card, {p['memory_mib']} wanted")
+            except (OSError, ValueError, IndexError, subprocess.SubprocessError) as exc:
+                seen["card"] = f"not known: {type(exc).__name__}"
+    if not bad:
+        r = subprocess.run([sys.executable, "-B", "gpu2_run.py", "probe", arch], capture_output=True, text=True, cwd=RUN)
+        m = re.search(r"^PROBE (.*)$", r.stdout, re.M)
+        seen["probe"] = json.loads(m.group(1)) if m else r.stderr.strip()[-400:]
+        if not m or not (seen["probe"]["arch"] == ("cuda" if arch == "cuda" else "x64") and seen["probe"]["svd_error"] < 1e-4 and seen["probe"]["sum"] == 499500.0):
+            bad.append(f"Taichi does not compute on '{arch}': {seen['probe']}")
+    seen["ok"], seen["trouble"] = not bad, bad
+    write(OUT / "plan.sha256", sha256(RUN / "plan.json") + "\n")
+    write(OUT / f"door.{lane}.json", seen)
+    write(RUN / f".hosts.{lane}.{os.environ.get('SLURM_JOB_ID')}", socket.gethostname() + "\n")        # never packed: only to take the name out of the texts
+    return bad
+
+
+def job(lane, retry=False):
+    p, came, child = plan(), [], [None]
+
+    def on_signal(number, _):
+        came.append(number)
+        if child[0] is not None and child[0].poll() is None:
+            child[0].send_signal(signal.SIGTERM)
+    for s in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(s, on_signal)
+    record = lambda status, **more: write(OUT / "lanes" / f"{lane}.json", dict(lane=lane, job=os.environ.get("SLURM_JOB_ID"), time=now(), status=status, **more))
+    if of_another_plan():
+        print("REFUSED: " + of_another_plan(), flush=True)
+        return AT_THE_DOOR
+    record("RUNNING")
+    bad = door(p, lane)
+    if bad:
+        record("REFUSED", why=bad)
+        print("REFUSED: " + "; ".join(bad), flush=True)
+        return AT_THE_DOOR
+    for name in p["lanes"][lane]:
+        if came:
+            break
+        if retry and ledger(name)["status"] == "FAILED" or not ledger(name)["status"] in FINISHED + ("FAILED",) and name not in blocked(p, states_of(p)):
+            run_item(name, p["items"][name], p["arch"], came, child)
+    now_, stuck = states_of(p), blocked(p, states_of(p))
+    failed = [name for name in p["lanes"][lane] if now_[name] == "FAILED"]
+    left = [name for name in p["lanes"][lane] if not now_[name] in FINISHED + ("FAILED",) and name not in stuck]
+    status = "CUT" if left else "DONE_WITH_FAILURES" if failed else "DONE"
+    record(status, left=left, failed=failed, blocked=[name for name in p["lanes"][lane] if name in stuck])
+    print(f"[{now()}] lane {lane}: {status}" + (f", left: {' '.join(left)}" if left else "") + (f", failed: {' '.join(failed)}" if failed else ""), flush=True)
+    return CUT if left else 1 if failed else 0
+
+
+def open_lanes(retry=False):
+    """Lanes with something a job could still do (with retry: failed items too)."""
+    p = plan()
+    state = states_of(p)
+    done = FINISHED if retry else FINISHED + ("FAILED",)
+    stuck = [] if retry else blocked(p, state)
+    return [lane for lane, names in p["lanes"].items() if any(not state[name] in done and name not in stuck for name in names)]
+
+
+def status():
+    p = plan()
+    stuck = blocked(p, states_of(p))
+    for lane, names in p["lanes"].items():
+        f = OUT / "lanes" / f"{lane}.json"
+        q = read(f) if f.is_file() else dict(status="NEW")
+        spent = sum(a.get("seconds", 0.0) for name in names for a in ledger(name)["attempts"])
+        print(f"[{lane}] {q['status']}" + (f" · job {q['job']}" if q.get("job") else "") + f" · 지금까지 {spent / 3600:.2f} 시간" + (f" · {'; '.join(q['why'])}" if q.get("why") else ""))
+        for name in names:
+            rec = ledger(name)
+            spent = sum(a.get("seconds", 0.0) for a in rec["attempts"])
+            line = f"  {name:<16} {rec['status']:<11} {spent / 60:7.1f} 분" + (f" · {len(rec['attempts'])} 번에 나눠" if len(rec["attempts"]) > 1 else "")
+            if rec["status"] == "RUNNING":
+                words = [w for w in last_words(OUT / "logs" / rec["attempts"][-1]["log"]).splitlines() if w.strip()]
+                line += f" · {rec['attempts'][-1]['started']} 부터" + (f"\n      {words[-1][:150]}" if words else "")
+            elif rec["status"] == "FAILED":
+                line += " · " + rec.get("why", "").replace("\n", " ")[-150:]
+            elif name in stuck:
+                line += " · 앞의 것이 실패해 시작하지 않음"
+            print(line)
+
+
+# --- what the items run -----------------------------------------------------------------------------------------------------------------------
+
+def watch(eng, places=False):
+    """A clock around the engine's run (nothing in it changes).  places: positions and mass centres of a step are read from the card once, not nine times; same numbers."""
+    seen, run0 = dict(runs=[], points=0, t0=time.perf_counter()), eng.Engine.run
+
+    def run(self, n, *a, **k):
+        t, s = time.perf_counter(), self.steps
+        try:
+            return run0(self, n, *a, **k)
+        finally:
+            if self.steps > s:
+                seen["runs"].append((self.steps - s, time.perf_counter() - t))
+                seen["points"] = self.n_pts
+    eng.Engine.run = run
+    if places:
+        points0, centre0 = eng.Engine.points, eng.Engine.body_centre
+
+        def points(self):
+            key, had = (id(self), self.steps), seen.get("places")
+            if had is None or not had[0] == key:
+                x = points0(self)
+                x.flags.writeable = False
+                had = seen["places"] = (key, x, {})
+            return had[1]
+
+        def body_centre(self, b):
+            points(self)
+            known = seen["places"][2]
+            if b not in known:
+                known[b] = centre0(self, b)
+            return known[b].copy()
+        eng.Engine.points, eng.Engine.body_centre = points, body_centre
+    return seen
+
+
+def write_clock(path, seen):
+    import taichi as ti
+    each = sorted(t / n for n, t in seen["runs"])
+    n, total = sum(q for q, _ in seen["runs"]), sum(t for _, t in seen["runs"])
+    write(path, dict(arch=str(getattr(getattr(ti, "cfg", None), "arch", None)).split(".")[-1], points=seen["points"], steps=n, engine_s=total, median_s_per_step=each[len(each) // 2] if each else None,
+                     tenth_and_ninetieth_percentile=[each[len(each) // 10], each[(9 * len(each)) // 10]] if each else None, wall_s=time.perf_counter() - seen["t0"]))
+
+
+def load_script(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def problem(script, clock, change, rest):
+    sys.path.insert(0, str(PROBLEMS))
+    import common
+    seen = watch(common.engine(), places=script == "v3_spheres.py")
+    mod = load_script(PROBLEMS / script)
+    for q in change:
+        k, v = q.split("=", 1)
+        setattr(mod, k, json.loads(v))
+    sys.argv = [script, *rest]
+    try:
+        mod.main()
+    finally:
+        write_clock(clock, seen)
+    return 0
+
+
+def choose_old_rule(eng):
+    """The engine's command line cannot choose the contact step of the old program; its functions can.  That rule never looks at the surface points, but the engine
+    stops when more than one in a thousand is lost (a small bed at 6 cells and lid Mach 0.0025 stopped so at 0.24 GPa): here they are counted, and the run goes on."""
+    make, press, frame0 = eng.bed_from_packing, eng.run_bed, eng.Engine.frame
+    eng.bed_from_packing = lambda **k: make(old_colours=True, **k)
+    eng.run_bed = lambda b, out, engine_options=None, **k: press(b, out, engine_options=dict(contact_rule="legacy_pairwise"), **k)
+
+    def frame(self):
+        lost = int(self.n_lost[None])
+        self.n_lost[None] = 0                                                        # counted anew in every step
+        return dict(frame0(self), surface_points_lost=lost)
+    eng.Engine.frame = frame
+
+
+def bed(old_rule, clock, rest):
+    sys.path.insert(0, str(CODE / "scripts"))
+    import suyoung_3d_engine_v2 as eng
+    seen = watch(eng)
+    if old_rule:
+        choose_old_rule(eng)
+    try:
+        return eng.main(rest)
+    finally:
+        write_clock(clock, seen)
+
+
+def springback(out, held, opened, of):
+    """Height of the grains as in the old program: 99.5th percentile of the points' heights, of AM or SE, whichever is higher."""
+    sys.path.insert(0, str(CODE / "scripts"))
+    import numpy as np
+    import suyoung_3d_engine_v2 as eng
+    made = eng.bed_from_packing(**of)
+    am = made.body < made.info["n_am"]
+
+    def height(path):
+        with np.load(path, allow_pickle=False) as st:
+            if not str(st["bed"]) == made.fingerprint(materials=False):
+                raise SystemExit(f"{path.name} belongs to another bed")
+            z = (st["x"][:, 2].astype(np.float64) - made.z_floor) * made.lx_um
+            return float(max(np.percentile(z[am], 99.5), np.percentile(z[np.logical_not(am)], 99.5))), float((st["host"][0] - made.z_floor) * made.lx_um)
+    h0, lid0 = height(end_state(held, "hold"))
+    res = dict(label="DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / SPRINGBACK", physics_result=False, held=held, height_held_um=h0, lid_held_um=lid0, opened={})
+    for q in opened:
+        h, lid = height(end_state(q, "unload"))
+        res["opened"][q] = dict(height_um=h, lid_um=lid, springback_pct=100.0 * (h / h0 - 1.0), damp_unload=receipt_of(q)["parts"][-1]["settings"]["damp_unload"])
+    write(out, res)
+    print(json.dumps(res))
+    return 0
+
+
+# --- bringing it home ----------------------------------------------------------------------------------------------------------------------------
+
+def machine_names():
+    """What must not leave this machine, longest first, and what stands in its place."""
+    home, words = Path.home(), {}
+    for place, instead in ((RUN, "<run>"), (home.resolve(), "~"), (home, "~")):
+        words.setdefault(str(place), instead)
+    hosts = [socket.gethostname()] + [q for f in RUN.glob(".hosts.*") for q in f.read_text().split()]
+    for q in hosts + [h.split(".")[0] for h in hosts]:
+        words.setdefault(q, "<host>")
+    for q in (getpass.getuser(), os.environ.get("USER", ""), os.environ.get("LOGNAME", ""), home.name):
+        words.setdefault(q, "<user>")
+    return sorted(((k, v) for k, v in words.items() if len(k) >= 3), key=lambda q: -len(q[0]))
+
+
+ALONE = ("(?<" + chr(33) + "[A-Za-z0-9])", "(?" + chr(33) + "[A-Za-z0-9])")          # not inside a longer word
+
+
+def clean(text, words):
+    for k, v in words:
+        if k in text:
+            text = text.replace(k, v) if "/" in k else re.sub(ALONE[0] + re.escape(k) + ALONE[1], v, text)
+    return text
+
+
+def pack(target, partial=False):
+    p = plan()
+    if of_another_plan():
+        print(of_another_plan())
+        return 1
+    state, stuck = states_of(p), blocked(p, states_of(p))
+    left, failed = [name for name, q in state.items() if not q in FINISHED + ("FAILED",) and name not in stuck], [name for name, q in state.items() if q == "FAILED"]
+    if left and not partial:
+        print(f"NOT_FINISHED (덜 끝남): {' '.join(left)}")
+        return 1
+    words, files = machine_names(), {}
+    for p1 in sorted(OUT.rglob("*")) + sorted((RUN / "logs").glob("*.out")) + [RUN / "sacct.txt", RUN / "jobs.txt", RUN / "plan.json"]:
+        if p1.is_file() and p1.suffix in TEXT and "put_aside" not in p1.parts:
+            text = p1.read_text(errors="replace")
+            files[str(p1.relative_to(RUN))] = text if p1.name == "plan.json" else clean(text, words)
+    states = [dict(q, item=name) for name in p["items"] for q in ledger(name)["states"]]
+    files["MANIFEST.json"] = json.dumps(dict(label=p["label"], physics_result=False, stage=p["stage"], made=now(), complete=not left, left=left, failed=failed, blocked=stuck, plan_sha256=sha256(RUN / "plan.json"),
+                                             runner_sha256=sha256(__file__), states_left_on_the_server=states), indent=1) + "\n"
+    leaks = [name for name, text in files.items() if not clean(name, words) == name or not clean(text, words) == text]
+    if leaks:
+        print("NAMES_OF_THIS_MACHINE_IN (계정이나 폴더 이름이 남아 묶지 않음): " + " ".join(leaks))
+        return 1
+    for name, text in files.items():                                                 # an account called like one of our own words would have spoiled a file
+        try:
+            json.loads(text) if name.endswith(".json") else None
+        except ValueError:
+            print(f"NOT_READABLE (읽을 수 없는 파일이라 묶지 않음): {name}")
+            return 1
+    files["SHA256SUMS"] = "".join(f"{hashlib.sha256(text.encode()).hexdigest()}  {name}\n" for name, text in sorted(files.items()))
+    beside = Path(str(target) + ".tmp")
+    with tarfile.open(beside, "w:gz") as tf:
+        for name, text in sorted(files.items()):
+            data, ti = text.encode(), tarfile.TarInfo(name)
+            ti.size, ti.mode, ti.mtime = len(data), 0o644, int(time.time())
+            tf.addfile(ti, io.BytesIO(data))
+    os.replace(beside, target)
+    print(f"PACKED {Path(target).name} · 파일 {len(files)} 개 · {Path(target).stat().st_size / 1e6:.1f} MB · sha256 {sha256(target)}" + (f" · 덜 끝남: {' '.join(left)}" if left else "") + (f" · 실패: {' '.join(failed)}" if failed else ""))
+    return 0
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    argv, rest = (argv[:argv.index("--")], argv[argv.index("--") + 1:]) if "--" in argv else (argv, [])
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    q = sub.add_parser("job")
+    q.add_argument("lane")
+    q.add_argument("--retry", action="store_true")
+    q = sub.add_parser("lanes")
+    q.add_argument("--retry", action="store_true")
+    sub.add_parser("status")
+    q = sub.add_parser("pack")
+    q.add_argument("target")
+    q.add_argument("--partial", action="store_true")
+    q = sub.add_parser("probe")
+    q.add_argument("arch", choices=("cuda", "cpu"))
+    q = sub.add_parser("problem")
+    q.add_argument("script")
+    q.add_argument("--clock", required=True)
+    q.add_argument("--set", action="append", default=[], metavar="NAME=JSON")
+    q = sub.add_parser("bed")
+    q.add_argument("--clock", required=True)
+    q.add_argument("--old-rule", action="store_true")
+    q = sub.add_parser("springback")
+    q.add_argument("--out", required=True)
+    q.add_argument("--held", required=True)
+    q.add_argument("--opened", nargs="+", required=True)
+    q.add_argument("--bed", required=True)
+    a = ap.parse_args(argv)
+    if a.cmd == "job":
+        return job(a.lane, a.retry)
+    if a.cmd == "lanes":
+        if of_another_plan():
+            print("  ⛔ " + of_another_plan(), file=sys.stderr)
+            return 1
+        print(" ".join(open_lanes(a.retry)))
+        return 0
+    if a.cmd == "status":
+        status()
+        return 0
+    if a.cmd == "pack":
+        return pack(a.target, a.partial)
+    if a.cmd == "probe":
+        return probe(a.arch)
+    if a.cmd == "problem":
+        return problem(a.script, a.clock, a.set, rest)
+    if a.cmd == "bed":
+        return bed(a.old_rule, a.clock, rest)
+    return springback(a.out, a.held, a.opened, json.loads(a.bed))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+GPU2_GPU2_RUN_PY_END
+cat > "$GPU2_DIR/plan.json" <<'GPU2_PLAN_JSON_END'
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2",
+ "physics_result": false,
+ "stage": 2,
+ "arch": "cuda",
+ "versions": ["3.10", "1.26.4", "1.7.3"],
+ "memory_mib": 12000,
+ "code": {"commit": "e51fbfe62e7e262e6e5b45f707133614f8d79105", "files": {"scripts/suyoung_3d_engine_v2.py": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/test_suyoung_3d_engine_v2.py": "a67c132c4114f468e12d61bcd69a379121b43a347084590aac69c99295305665", "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645", "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4", "docs/reviews/suyoung_u6c_friction_candidate_20261122/manufactured_sliding.py": "cc07f01fa821085a319624764bff1bbad819dd2ad8fcf350dd82a9d92d5993a5", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/edge_model.py": "e5f98f8049ba633cbbef3d2a63a686e16c3568121e40883ab99fb8ce70c4503e", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v2_block.py": "b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v3_spheres.py": "0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v7_numbering.py": "d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6"}},
+ "lanes": {
+  "base": ["num_base", "num_base_open", "num_base_open0", "springback"],
+  "again": ["num_again"],
+  "renumber": ["num_renumber"],
+  "shake": ["num_shake"]
+ },
+ "items": {
+  "num_base": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}},
+  "num_base_open": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "unload", "--gpu-mem-gb", "9", "--damp-unload", "0.05"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "after": ["num_base"], "name": "num_base"},
+  "num_base_open0": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "unload", "--gpu-mem-gb", "9", "--damp-unload", "0"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "after": ["num_base"], "opens": "num_base"},
+  "springback": {"kind": "springback", "after": ["num_base_open", "num_base_open0"], "held": "num_base", "opened": ["num_base", "num_base_open0"], "of": {"cells_per_d_se": 8, "seed": 101}},
+  "num_again": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}},
+  "num_renumber": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9", "--renumber", "1"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8, "renumbered": 1}},
+  "num_shake": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9", "--shake", "1"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8, "shaken": 1}}
+ }
+}
+GPU2_PLAN_JSON_END
+cat > "$GPU2_DIR/volume_unit_arch.py" <<'GPU2_VOLUME_UNIT_ARCH_PY_END'
+"""Copy of ../session_check_20261223/volume_unit.py that can also run on a GPU and writes its numbers into a small JSON.  DEVELOPMENT_DATA_ONLY.
+The locked program's yield update (its lines 4342-4371) alone, copied word for word, on points that keep yielding: how much volume does it lose per step?
+Every step: F <- (I + dtC) F with a small traceless strain increment (float32), svd, log, radial return, F = U exp(eps) V^T.
+Exact volume change = product of det(I + dtC) in float64 of the very float32 increments.
+  ARCH=cuda OUT_JSON=volume.json python volume_unit_arch.py STEPS E NU YIELD [SEED]        (only the lines with ARCH and OUT_JSON are new)"""
+import json, os, sys
+os.environ["TI_SKIP_VERSION_CHECK"] = "ON"
+import numpy as np, taichi as ti
+ti.init(arch=ti.cuda if os.environ.get("ARCH") == "cuda" else ti.cpu, default_fp=ti.f32, log_level=ti.ERROR, cpu_max_num_threads=1)
+N, STEPS = 4000, int(sys.argv[1])
+F = ti.Matrix.field(3, 3, ti.f32, N); G = ti.Matrix.field(3, 3, ti.f32, N); hit = ti.field(ti.i32, N)
+E, nu, sy = float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
+mu_p, la = E / 2 / (1 + nu), E * nu / (1 + nu) / (1 - 2 * nu)
+K = E / 3 / (1 - 2 * nu)
+y_p = sy
+@ti.kernel
+def step():
+    for p in range(N):
+        Fp = (ti.Matrix.identity(ti.f32, 3) + G[p]) @ F[p]
+        U, sig, V = ti.svd(Fp)
+        eps = ti.Vector([
+            ti.log(ti.min(ti.max(sig[0, 0], 1e-3), 1e3)),
+            ti.log(ti.min(ti.max(sig[1, 1], 1e-3), 1e3)),
+            ti.log(ti.min(ti.max(sig[2, 2], 1e-3), 1e3)),
+        ])
+        tr = (eps[0] + eps[1] + eps[2]) / 3.0
+        dev = eps - ti.Vector([tr, tr, tr])
+        dev_norm = ti.sqrt(dev[0] ** 2 + dev[1] ** 2 + dev[2] ** 2 + 1e-16)
+        y_strain = y_p / (ti.sqrt(6.0) * mu_p)
+        if dev_norm > y_strain:
+            hit[p] += 1
+            dev = dev * (y_strain / dev_norm)
+            eps_new = dev + ti.Vector([tr, tr, tr])
+            sig_new = ti.Matrix([
+                [ti.exp(eps_new[0]), 0.0, 0.0],
+                [0.0, ti.exp(eps_new[1]), 0.0],
+                [0.0, 0.0, ti.exp(eps_new[2])],
+            ])
+            Fp = U @ sig_new @ V.transpose()
+            eps = eps_new
+        F[p] = Fp
+rng = np.random.default_rng(int(sys.argv[5]) if len(sys.argv) > 5 else 0)
+def rot(n):
+    q = rng.normal(size=(n, 4)); q /= np.linalg.norm(q, axis=1)[:, None]; w, x, y, z = q.T
+    return np.stack([np.stack([1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], 1), np.stack([2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], 1), np.stack([2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)], 1)], 1)
+F.from_numpy(rot(N).astype(np.float32))                        # any elastic state, any rotation
+A = rng.normal(size=(N, 3, 3)); A = 0.5 * (A + A.transpose(0, 2, 1)) if "sym" in sys.argv else A
+A -= np.trace(A, axis1=1, axis2=2)[:, None, None] / 3 * np.eye(3)
+A *= float(os.environ.get("RATE", "1e-5")) / np.linalg.norm(A, axis=(1, 2))[:, None, None]
+G.from_numpy(A.astype(np.float32))
+g = G.to_numpy().astype(float)
+exact = np.log(np.linalg.det(np.eye(3) + g))
+burn = int(3 * sy / (6 ** 0.5 * mu_p) / float(os.environ.get("RATE", "1e-5"))) + 200
+for _ in range(burn): step()
+hit.fill(0)
+l0 = np.log(np.linalg.det(F.to_numpy().astype(float)))
+for _ in range(STEPS): step()
+l1 = np.log(np.linalg.det(F.to_numpy().astype(float)))
+h = hit.to_numpy()
+d = (l1 - l0 - STEPS * exact)
+ok = h > STEPS * 0.5
+print(f"E {E} nu {nu} sy {sy} | points {ok.sum()} yielding steps/point {h[ok].mean():.0f} | drift of ln det F per yielding step {np.mean(d[ok]/h[ok]):+.2e} (spread between points {np.std(d[ok]/h[ok]):.1e}) | after 10000: volume {1e4*np.mean(d[ok]/h[ok])*100:+.2f} %, pressure believed {-K*1e4*np.mean(d[ok]/h[ok])*1000:.0f} MPa (K {K:.1f} GPa)")
+if os.environ.get("OUT_JSON"):
+    with open(os.environ["OUT_JSON"], "w") as fh:
+        json.dump(dict(label="DEVELOPMENT_DATA_ONLY / OLD_YIELD_UPDATE_ALONE", physics_result=False, arch=str(ti.cfg.arch).split(".")[-1], steps=STEPS, e_gpa=E, nu=nu, yield_gpa=sy, points=int(ok.sum()),
+                       yielding_steps_per_point=float(h[ok].mean()), drift_of_ln_det_f_per_yielding_step=float(np.mean(d[ok] / h[ok])), spread_between_points=float(np.std(d[ok] / h[ok])), bulk_modulus_gpa=K), fh, indent=1)
+GPU2_VOLUME_UNIT_ARCH_PY_END
+GPU2_SUMS='932ab217298abb38ffa104670185756a  gpu2_tool.sh
+0e425e221c66c6f0bacb89695b35b401  gpu2_job.sh
+3fa42313cda35bebcb08e91966f3118c  gpu2_run.py
+68eefd048dc2b0b9cef859db07606d1b  plan.json
+5da14d9e78df826be8fcd415cc5faa5d  volume_unit_arch.py'
+if (cd "$GPU2_DIR" && printf '%s\n' "$GPU2_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$GPU2_REPO" > "$GPU2_DIR/code_source.txt"; bash "$GPU2_DIR/gpu2_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi
