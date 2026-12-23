@@ -8,7 +8,7 @@
 
 - 접촉 없는 면 · 힘은 있는데 면적이 0 인 쌍 · 닿았지만 힘이 없는 쌍은 몫 0 으로 목록에 남는다.  줄마다 두 구 사이의 틈 (gap_um · 닿으면 음수) 을 적는다 —
   틈이 양수인 면은 '결합 안 된 입계' 가 아니라 기공을 사이에 둔 이웃이다 (봉인 모듈의 pore_nbr 와 같은 구분).
-- a ÷ (작은 구의 반지름) > 0.8 인 면은 표지를 단다 — 원판 세기는 알갱이보다 훨씬 작은 원판의 식이다.
+- 원판 세기는 알갱이보다도 면보다도 훨씬 작은 원판의 식이다 → 표지 둘: wide = a ÷ (작은 구의 반지름) > 0.8 · covered = 몫 > 0.8 (작은 면은 a/R 가 작아도 거의 다 덮인다).
 - 분위는 봉인한 판정 모듈의 함수를 그대로 부른다 (넓이 가중 · 수 기준 · 보간 없음).
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ from req03_trackb_bpm_mapping import map_bpm_bond  # noqa: E402
 
 W_ALL = (0.11, 0.28, 0.56)                                     # 등록 v7.2 의 세 값 (그대로)
 E_GPA, NU = 22.06, 0.356                                       # 등록 v7.2 L555
-WIDE = 0.8                                                     # a ÷ 작은 구 반지름 — 이 위는 원판 식의 범위 밖 (제안)
+WIDE = 0.8                                                     # a ÷ 작은 구 반지름 · 몫 — 이 위는 원판 식의 범위 밖 (제안)
 TOL = 1.0e-12
 
 
@@ -51,7 +51,7 @@ def face_rows(cells: faces_mod.Cells, spheres: Dict[int, Tuple[float, float, flo
             raise TableError(f"면 ({f.i}, {f.j}) 의 몫이 1 을 넘는다: {share}")
         ratio = a / min(spheres[f.i][3], spheres[f.j][3])
         rows.append({"i": f.i, "j": f.j, "area": f.area, "n": f.n, "c": f.c, "kind": kind, "population": "boundary" if any(cells.plate[f.i]) or any(cells.plate[f.j]) else "inner",
-                     "gap_um": f.d - spheres[f.i][3] - spheres[f.j][3], "a_um": a, "a_over_R": ratio, "wide": ratio > WIDE, "share": min(1.0, share), "circle_um2": math.pi * a * a})
+                     "gap_um": f.d - spheres[f.i][3] - spheres[f.j][3], "a_um": a, "a_over_R": ratio, "wide": ratio > WIDE, "covered": share > WIDE, "share": min(1.0, share), "circle_um2": math.pi * a * a})
     real = [(F, A) for F, A in left.values() if F > 0.0 and A > 0.0]
     return rows, {"n_contact": sum(1 for F, A in seen.values() if F > 0.0 and A > 0.0), "n_force_without_area": sum(1 for F, A in seen.values() if F > 0.0 and A == 0.0),
                   "n_touch_without_force": sum(1 for F, _ in seen.values() if F <= 0.0), "n_contact_without_face": len(real), "area_contact_without_face_um2": math.fsum(A for _, A in real)}
@@ -85,7 +85,7 @@ def table(rows: Sequence[dict], Ws: Sequence[float] = W_ALL) -> List[dict]:
                     s, s_aw = wb.count_quantiles(S), wb.area_quantiles(S, areas)
                     line = {"population": pop, "orient": orient, "rows": which, "W_Jm2": W, "n_face": len(use), "A_face_um2": A,
                             "open_count_frac": len(shut) / len(use) if use else None, "open_area_frac": math.fsum(r["area"] for r in shut) / A if A else None,
-                            "n_wide": sum(r["wide"] for r in use), "wide_area_frac": math.fsum(r["area"] for r in use if r["wide"]) / A if A else None}
+                            "n_wide": sum(r["wide"] for r in use), "n_covered": sum(r["covered"] for r in use)}
                     for k in wb.QUANTILES:
                         line[f"share_p{k}"], line[f"share_aw_p{k}"] = share[k].value, share_aw[k].value
                         line[f"energy_aw_p{k}_Jm2"] = None if share_aw[k].value is None else W * share_aw[k].value

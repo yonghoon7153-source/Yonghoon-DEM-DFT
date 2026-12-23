@@ -145,8 +145,8 @@ def faces_of(folder: Path, P, Ws: Sequence[float] = table_mod.W_ALL) -> dict:
     if check["cut_plane_worst"] > 1.0e-11:
         check["failed"].append("cut_planes")
     name = f"P{int(P):03d}"
-    R.write_rows(Path(folder) / f"{name}_faces.tsv", ("i", "j", "area_um2", "n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um", "population", "kind", "gap_um", "a_um", "a_over_R", "wide", "share"),
-                 ({"i": str(r["i"]), "j": str(r["j"]), "area_um2": R.g17(r["area"]), "population": r["population"], "kind": r["kind"], "gap_um": R.g17(r["gap_um"]), "a_um": R.g17(r["a_um"]), "a_over_R": R.g17(r["a_over_R"]), "wide": str(int(r["wide"])),
+    R.write_rows(Path(folder) / f"{name}_faces.tsv", ("i", "j", "area_um2", "n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um", "population", "kind", "gap_um", "a_um", "a_over_R", "wide", "covered", "share"),
+                 ({"i": str(r["i"]), "j": str(r["j"]), "area_um2": R.g17(r["area"]), "population": r["population"], "kind": r["kind"], "gap_um": R.g17(r["gap_um"]), "a_um": R.g17(r["a_um"]), "a_over_R": R.g17(r["a_over_R"]), "wide": str(int(r["wide"])), "covered": str(int(r["covered"])),
                    "share": R.g17(r["share"]), **dict(zip(("n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um"), map(R.g17, r["n"] + r["c"])))} for r in rows))
     tab = table_mod.table(rows, Ws)
     density = {"density_mass": st["density_mass"], "density_union": st["density_union"]["phi"]}

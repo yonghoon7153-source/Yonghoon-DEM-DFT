@@ -190,6 +190,15 @@ class Shares(unittest.TestCase):
         side = next(r for (i, j), r in got.items() if i % 2 == 1 and j % 2 == 1)                      # 아래 줄의 옆 이웃: 1.1 떨어져 있다
         self.assertAlmostEqual(side["gap_um"], 1.1 - 0.9, places=12)
 
+    def test_two_flags_for_the_disc_law(self):
+        """작은 면은 a/R 가 0.8 밑이어도 거의 다 덮인다 — 그것도 원판 식의 범위 밖이라 표지가 따로 있어야 한다."""
+        s, L = columns(0.45, 0.55, 0.6, 1.4, a=0.7, n=5)
+        rows, _ = T.face_rows(F.tessellate(s, L, 2.2), s, [(1, 2, 0.8, 1.0, math.pi * 0.355 ** 2), (3, 4, 0.8, 1.0, math.pi * 0.2 ** 2)])
+        got = {(r["i"], r["j"]): (r["wide"], r["covered"]) for r in rows}
+        self.assertEqual((got[1, 2], got[3, 4]), ((False, True), (False, False)))
+        line = next(x for x in T.table(rows, (0.28,)) if (x["population"], x["orient"], x["rows"]) == ("boundary", "all", "all"))
+        self.assertEqual((line["n_wide"], line["n_covered"]), (0, 1))
+
     def test_never_above_one(self):
         wide = [f for f in self.c.faces if f.area > 0]
         f = min(wide, key=lambda f: f.area)
