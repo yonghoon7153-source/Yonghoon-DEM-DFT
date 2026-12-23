@@ -744,8 +744,12 @@ class Lanes(Temp):
         (folder / "jobs.txt").write_text("1 1 t -\n")
         code, said = self.call("pack back.tgz" + (" --partial" if look else ""), folder=folder)
         self.assertEqual(code, 0, said)
-        with mock.patch.object(jd.mk, "plan", lambda tiny=None: json.loads((folder / "plan.json").read_text())):
+        with self.plan_of(folder):
             return jd.Return(folder / "back.tgz", look=look)
+
+    def plan_of(self, folder):
+        """The plan of this folder in the place of the one of the block; the other variant is not it."""
+        return mock.patch.object(jd.mk, "plan", lambda tiny=None, firm=False: dict(json.loads((folder / "plan.json").read_text()), **(dict(variant="the other one") if firm else {})))
 
     ALL = {f"mu05_y{y}_{k}" for y in (33, 40) for k in ("p1", "p2", "p3")} | {f"confirm_{k}" for k in ("p1", "p2", "p3")} | {"mu00_y40_p1", "mu00_y49_p1", "q_cells12", "q_cells16", "q_side10", "q_side20", "q_height20", "q_slow", "q_hold2"}
 
@@ -797,7 +801,7 @@ class Lanes(Temp):
         for i in range(40):
             q = self.start("lane 1", job=100 + i)
             try:
-                said = q.communicate(timeout=1.7)[0]
+                said = q.communicate(timeout=1.2 + 0.35 * (i % 6))[0]                                       # at different moments, whatever the speed of the machine
             except subprocess.TimeoutExpired:
                 q.terminate()
                 said = q.communicate(timeout=60)[0]
@@ -1033,7 +1037,7 @@ class Lanes(Temp):
             names = tf.getnames()
         self.assertFalse([n for n in names if n.endswith((".npz", ".jsonl"))])
         self.assertTrue({"plan.json", "MANIFEST.json", "SHA256SUMS", "out/readings/mu05_y33_p1.json", "out/curves/mu05_y33_p1.csv", "out/beds/mu05_y33_p1.json", "out/claims/mu05_y33_p1.1/end.json"} <= set(names))
-        with mock.patch.object(jd.mk, "plan", lambda tiny=None: json.loads((self.here / "plan.json").read_text())), self.assertRaises(jd.Refused) as c:
+        with self.plan_of(self.here), self.assertRaises(jd.Refused) as c:
             jd.Return(self.here / "back.tgz")
         self.assertIn("NOT_FINISHED", str(c.exception))
         (self.here / "out/logs/mu05_y33_p1.1.log").write_text(f"at {self.here}/x by acct1234 on nodeX7\n")
