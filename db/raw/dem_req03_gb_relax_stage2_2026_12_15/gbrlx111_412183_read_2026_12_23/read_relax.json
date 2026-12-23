@@ -1,0 +1,5592 @@
+{
+ "report_schema": "gb_rigid_separation.read_relax v2 (결과 전 개정 5 · θ 개정 1 B · 2026-12-09)",
+ "read_decision": "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+ "decisions": [
+  "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+  "D-2026-12-09-dem-req03-gb-sep-amend5-relax-path",
+  "D-2026-12-09-dem-req03-gb-theta-uma-amend1"
+ ],
+ "theta_card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+ "name": "111_0.45",
+ "area_A2": 71.848872,
+ "c0_A": 43.388967,
+ "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+ "card_key": "⏩_개정_3_2026_12_08_결과_전 (2 단계 · 1저자 12-08 밤 결정)",
+ "amend_keys": {
+  "card": [
+   "⏩_개정_3_2026_12_08_결과_전 (2 단계 · 1저자 12-08 밤 결정)",
+   "⏩_개정_5_2026_12_09_결과_전 (2 단계 이완 길 · 권고대로)"
+  ],
+  "theta_card": [
+   "⏩_개정_1_2026_12_09_결과_전 (빈칸 8 · DFT 쪽 게이트 R0–R4 · 권고대로)"
+  ]
+ },
+ "structure": {
+  "name": "111_0.45",
+  "source": "111_0.45.json",
+  "source_sha256": "c18da5e40b53ec70fef10b310aec74d2484b851c940f0be595d43e53dae8a145",
+  "source_repo": "caneparesearch/project_grainboundary @ 1497dd208fdd (MIT)",
+  "nat": 156,
+  "composition": {
+   "Cl": 12,
+   "Li": 72,
+   "P": 12,
+   "S": 60
+  },
+  "area_A2": 71.848872,
+  "c0_A": 43.388967,
+  "open_interface": "셀 경계 (z = 0 ≡ c) 입계 · 데카르트 좌표 그대로 · 열린 상태 c → c + 10 Å",
+  "source_path": "db/inputs/dem_req03_gb_sep_2026_12_07/source/111_0.45.json",
+  "boundary": "화학량론 쌍정 입계 (Xie 2024 공개 저장소 구조 · 이름 = 논문 셀 지수)",
+  "gb_type": "⟨110⟩ 법선 반전 입계 (Σ1)",
+  "gb_type_check": "이 도구는 입계 꼴을 확인하지 않는다 — 받은 글을 옮겨 적는다 (점검 함수는 θ 도구 gb_csl_bicrystal.py 몫)",
+  "reduction": {
+   "translation_frac": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "tol_A": 0.05,
+   "worst_A": 0.0263,
+   "worst_atom": {
+    "index": 130,
+    "element": "Li",
+    "partner": 131
+   },
+   "pairs_0based": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     36,
+     38
+    ],
+    [
+     37,
+     39
+    ],
+    [
+     40,
+     42
+    ],
+    [
+     41,
+     43
+    ],
+    [
+     44,
+     45
+    ],
+    [
+     46,
+     47
+    ],
+    [
+     48,
+     50
+    ],
+    [
+     49,
+     51
+    ],
+    [
+     52,
+     54
+    ],
+    [
+     53,
+     55
+    ],
+    [
+     56,
+     57
+    ],
+    [
+     58,
+     59
+    ],
+    [
+     60,
+     62
+    ],
+    [
+     61,
+     63
+    ],
+    [
+     64,
+     66
+    ],
+    [
+     65,
+     67
+    ],
+    [
+     68,
+     69
+    ],
+    [
+     70,
+     71
+    ],
+    [
+     72,
+     74
+    ],
+    [
+     73,
+     75
+    ],
+    [
+     76,
+     78
+    ],
+    [
+     77,
+     79
+    ],
+    [
+     80,
+     81
+    ],
+    [
+     82,
+     83
+    ],
+    [
+     84,
+     86
+    ],
+    [
+     85,
+     87
+    ],
+    [
+     88,
+     90
+    ],
+    [
+     89,
+     91
+    ],
+    [
+     92,
+     93
+    ],
+    [
+     94,
+     95
+    ],
+    [
+     96,
+     98
+    ],
+    [
+     97,
+     99
+    ],
+    [
+     100,
+     102
+    ],
+    [
+     101,
+     103
+    ],
+    [
+     104,
+     105
+    ],
+    [
+     106,
+     107
+    ],
+    [
+     108,
+     110
+    ],
+    [
+     109,
+     111
+    ],
+    [
+     112,
+     114
+    ],
+    [
+     113,
+     115
+    ],
+    [
+     116,
+     117
+    ],
+    [
+     118,
+     119
+    ],
+    [
+     120,
+     122
+    ],
+    [
+     121,
+     123
+    ],
+    [
+     124,
+     126
+    ],
+    [
+     125,
+     127
+    ],
+    [
+     128,
+     129
+    ],
+    [
+     130,
+     131
+    ],
+    [
+     132,
+     134
+    ],
+    [
+     133,
+     135
+    ],
+    [
+     136,
+     138
+    ],
+    [
+     137,
+     139
+    ],
+    [
+     140,
+     141
+    ],
+    [
+     142,
+     143
+    ],
+    [
+     144,
+     145
+    ],
+    [
+     146,
+     147
+    ],
+    [
+     148,
+     149
+    ],
+    [
+     150,
+     151
+    ],
+    [
+     152,
+     153
+    ],
+    [
+     154,
+     155
+    ],
+    [
+     156,
+     157
+    ],
+    [
+     158,
+     159
+    ],
+    [
+     160,
+     161
+    ],
+    [
+     162,
+     163
+    ],
+    [
+     164,
+     165
+    ],
+    [
+     166,
+     167
+    ],
+    [
+     168,
+     170
+    ],
+    [
+     169,
+     171
+    ],
+    [
+     172,
+     173
+    ],
+    [
+     174,
+     175
+    ],
+    [
+     176,
+     177
+    ],
+    [
+     178,
+     180
+    ],
+    [
+     179,
+     181
+    ],
+    [
+     182,
+     183
+    ],
+    [
+     184,
+     185
+    ],
+    [
+     186,
+     187
+    ],
+    [
+     188,
+     190
+    ],
+    [
+     189,
+     191
+    ],
+    [
+     192,
+     193
+    ],
+    [
+     194,
+     195
+    ],
+    [
+     196,
+     197
+    ],
+    [
+     198,
+     200
+    ],
+    [
+     199,
+     201
+    ],
+    [
+     202,
+     203
+    ],
+    [
+     204,
+     205
+    ],
+    [
+     206,
+     207
+    ],
+    [
+     208,
+     210
+    ],
+    [
+     209,
+     211
+    ],
+    [
+     212,
+     213
+    ],
+    [
+     214,
+     215
+    ],
+    [
+     216,
+     217
+    ],
+    [
+     218,
+     220
+    ],
+    [
+     219,
+     221
+    ],
+    [
+     222,
+     223
+    ],
+    [
+     224,
+     225
+    ],
+    [
+     226,
+     227
+    ],
+    [
+     228,
+     230
+    ],
+    [
+     229,
+     231
+    ],
+    [
+     232,
+     233
+    ],
+    [
+     234,
+     235
+    ],
+    [
+     236,
+     237
+    ],
+    [
+     238,
+     240
+    ],
+    [
+     239,
+     241
+    ],
+    [
+     242,
+     243
+    ],
+    [
+     244,
+     245
+    ],
+    [
+     246,
+     247
+    ],
+    [
+     248,
+     250
+    ],
+    [
+     249,
+     251
+    ],
+    [
+     252,
+     253
+    ],
+    [
+     254,
+     255
+    ],
+    [
+     256,
+     257
+    ],
+    [
+     258,
+     260
+    ],
+    [
+     259,
+     261
+    ],
+    [
+     262,
+     263
+    ],
+    [
+     264,
+     265
+    ],
+    [
+     266,
+     267
+    ],
+    [
+     268,
+     270
+    ],
+    [
+     269,
+     271
+    ],
+    [
+     272,
+     273
+    ],
+    [
+     274,
+     275
+    ],
+    [
+     276,
+     277
+    ],
+    [
+     278,
+     280
+    ],
+    [
+     279,
+     281
+    ],
+    [
+     282,
+     283
+    ],
+    [
+     284,
+     285
+    ],
+    [
+     286,
+     287
+    ],
+    [
+     288,
+     289
+    ],
+    [
+     290,
+     291
+    ],
+    [
+     292,
+     293
+    ],
+    [
+     294,
+     295
+    ],
+    [
+     296,
+     297
+    ],
+    [
+     298,
+     299
+    ],
+    [
+     300,
+     301
+    ],
+    [
+     302,
+     303
+    ],
+    [
+     304,
+     305
+    ],
+    [
+     306,
+     307
+    ],
+    [
+     308,
+     309
+    ],
+    [
+     310,
+     311
+    ]
+   ],
+   "pick": "짝 평균 (최소 제곱으로 가장 가까운 대칭 구조 · 원자마다 짝 거리의 반만큼)",
+   "max_move_A": 0.0131,
+   "basis": "v1 · v2 = a/2 · b 다음 v2 −= 2 v1",
+   "basis_vectors_A": [
+    [
+     7.111281,
+     0.0,
+     0.0
+    ],
+    [
+     -0.147321,
+     10.103507,
+     0.0
+    ]
+   ],
+   "nat_source": 312,
+   "area_source_A2": 143.697745
+  },
+  "ps4": {
+   "P": 12,
+   "S_per_P": 4,
+   "cutoff_A": 2.6,
+   "bonds_across_open_plane": 0
+  }
+ },
+ "settings": {
+  "functional": "PBE (vdW 없음 · Xie 2024 와 같다)",
+  "ecutwfc_Ry": 52,
+  "ecutrho_Ry": 520,
+  "occupations": "smearing gaussian 0.01 Ry",
+  "conv_thr_Ry": 1e-08,
+  "mixing": "local-TF · beta 0.2 · ndim 8",
+  "electron_maxstep": 300,
+  "k_rule": "n_i = ceil(20.0 Å / |a_i|) (주) · ceil(30.0 Å / |a_i|) (탐침) · c 방향 1",
+  "pseudo": "GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P)",
+  "relax": "relax · BFGS · forc_conv_thr 1.0d-3 Ry/Bohr · etot_conv_thr 1.0d-5 Ry · nstep 200 · 셀 고정 (이온만) · tprnfor · tstress 없음 (개정 5 — R4 는 이완 뒤 stress SCF 한 번)",
+  "dipfield": "열린 상태만 · tefield · dipfield · edir 3 · eamp 0 · 진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)",
+  "rigid": "강체 점 (δ 8 · δ 10 · scf) 은 dipfield 없이 (개정 5 ② · 1 단계 17 점과 같은 꼴)",
+  "nstep": 200
+ },
+ "k": [
+  3,
+  2,
+  1
+ ],
+ "dipole_open": {
+  "tefield": true,
+  "dipfield": true,
+  "edir": 3,
+  "eamp": 0.0,
+  "emaxpos": 0.89697,
+  "eopreg": 0.01873,
+  "region_A": [
+   47.8883,
+   48.8883
+  ],
+  "c_A": 53.388967,
+  "clearance_A": {
+   "to_top_atom": 4.649,
+   "to_bottom_image": 4.649
+  },
+  "min_clear_rule_A": 4.0,
+  "width_A": 1.0,
+  "rule": "진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)"
+ },
+ "rerun": {
+  "count": 0,
+  "max": 1
+ },
+ "state_tags": {
+  "gb": "03_gb_relax",
+  "open": "04_open_relax"
+ },
+ "dem_input": {
+  "eligible": false,
+  "quantities": [],
+  "blocked_by": [
+   "setting_check",
+   "R4_pressure"
+  ],
+  "note": "필수 게이트 미통과/미결 (setting_check · R4_pressure) — DEM 기계 전달 불가 (모든 열 dem_input=no)"
+ },
+ "definitions": {
+  "W_sep_relax": {
+   "unit": "J/m^2",
+   "definition": "[E(open, relaxed, dipfield=on) - E(boundary, relaxed, dipfield=off)] / A, PBE (no vdW); a value only when R1 and R2 (QE force component) pass for both states",
+   "dipfield": "open=on,gb=off",
+   "dem_input": "no"
+  },
+  "W_sep_rigid": {
+   "unit": "J/m^2",
+   "definition": "Delta E(10 A)/A without dipfield: rigid delta 10 point minus the boundary first SCF (111, 110) or the stage-1 delta 10 and delta 0 points (010)",
+   "dipfield": "off",
+   "dem_input": "no"
+  },
+  "G2_plateau_diff": {
+   "unit": "J/m^2",
+   "definition": "|Delta E(10)/A - Delta E(8)/A| of the two rigid points (no dipfield); stage-1 G2 thresholds",
+   "dipfield": "off",
+   "dem_input": "no"
+  },
+  "R4_sigma_zz": {
+   "unit": "GPa",
+   "definition": "sigma_zz of the stress SCF (tstress, one SCF, dipfield=off) on the relaxed boundary structure",
+   "dipfield": "off",
+   "dem_input": "no"
+  },
+  "R4_correction": {
+   "unit": "J/m^2",
+   "definition": "sigma_zz^2 c / (2 B), B = 21.7 GPa (gate R4 passes if <= 0.01)",
+   "dipfield": "off",
+   "dem_input": "no"
+  },
+  "W_sep_relax_R4_after": {
+   "unit": "J/m^2",
+   "definition": "W_sep_relax (open dipfield=on, gb dipfield=off) + R4_correction (pressure estimate; gate R4 reports before and after)",
+   "dipfield": "open=on,gb=off",
+   "dem_input": "no"
+  },
+  "W_sep_relax_cscan": {
+   "unit": "J/m^2",
+   "definition": "[E(open, relaxed, dipfield=on) - E_min] / A, E_min of a quadratic E(c) through c x 0.99, c, c x 1.01 (ions-only relax, dipfield=off); only when the R4 correction exceeds 0.01",
+   "dipfield": "open=on,gb=off",
+   "dem_input": "no"
+  },
+  "W_sep_relax_D3": {
+   "unit": "J/m^2",
+   "definition": "W_sep_relax (open dipfield=on, gb dipfield=off) + [E_D3(open) - E_D3(boundary)] / A on the relaxed PBE geometries; D3(BJ) PBE two-body, post hoc, outside every gate",
+   "dipfield": "open=on,gb=off",
+   "dem_input": "no"
+  },
+  "W_sep_rigid_D3": {
+   "unit": "J/m^2",
+   "definition": "W_sep_rigid (without dipfield) + D3(BJ) two-body difference of the delta 10 and delta 0 start geometries; post hoc",
+   "dipfield": "off",
+   "dem_input": "no"
+  },
+  "R5_efield_correction": {
+   "unit": "J/m^2",
+   "definition": "|electric field correction| of the relaxed open state (dipfield=on) / A (flag if > 0.005); not subtracted",
+   "dipfield": "on",
+   "dem_input": "no"
+  },
+  "RMSD_boundary": {
+   "unit": "A",
+   "definition": "RMS displacement of the boundary state (dipfield=off), start to relaxed (in-plane minimum image)",
+   "dipfield": "off",
+   "dem_input": "no"
+  },
+  "RMSD_open": {
+   "unit": "A",
+   "definition": "RMS displacement of the open state (dipfield=on), start to relaxed (in-plane minimum image)",
+   "dipfield": "on",
+   "dem_input": "no"
+  }
+ },
+ "states": {
+  "01_rigid_d08p00": {
+   "status": "있음",
+   "job_done": true,
+   "bfgs_converged": false,
+   "max_steps": false,
+   "n_scf": 1,
+   "n_energy_lines_raw": 1,
+   "energy_nonfinite": false,
+   "n_pos_blocks": 0,
+   "n_pos_headers": 0,
+   "n_scf_headers": 1,
+   "n_init_tables": 1,
+   "nat_header": 156,
+   "nat_expected": 156,
+   "nat_header_ok": true,
+   "input_tprnfor": true,
+   "input_nstep": null,
+   "E_final_line_Ry": null,
+   "n_final_energy_lines": 0,
+   "n_scf_cycles_parsed": 1,
+   "n_scf_converged": 1,
+   "cyc_nums": [],
+   "n_bfgs_summaries": 0,
+   "bfgs_scf_cycles": null,
+   "bfgs_steps": null,
+   "scf_counter_seq_ok": true,
+   "E_first_Ry": -3068.71004165,
+   "E_last_Ry": -3068.71004165,
+   "first_scf_converged": true,
+   "last_scf_converged": true,
+   "all_scf_converged": true,
+   "n_scf_not_converged": 0,
+   "scf_cycles_ok": true,
+   "n_force_blocks": 1,
+   "n_force_blocks_pre": 1,
+   "pre_force_headers": 1,
+   "force_block_anomalous": false,
+   "post_final_energy_lines": 0,
+   "post_final_force_headers": 0,
+   "post_final_force_rows": 0,
+   "post_final_conv_lines": 0,
+   "post_final_scf_headers": 0,
+   "post_final_force_blocks": 0,
+   "first_scf_force_ok": true,
+   "final_force_block_ok": true,
+   "Fmax_norm_first_eVA": 1.3386169362062565,
+   "Fmax_comp_first_eVA": 1.117851361960094,
+   "Fmax_norm_last_eVA": 1.3386169362062565,
+   "Fmax_comp_last_eVA": 1.117851361960094,
+   "sigma_zz_kbar": null,
+   "P_kbar": null,
+   "stress_nonfinite": false,
+   "stress_inconsistent": false,
+   "n_stress_blocks": 0,
+   "efield_first_Ry": null,
+   "dipole_first": null,
+   "efield_last_Ry": null,
+   "dipole_last": null,
+   "ram_GB": 14.37,
+   "state": "rigid",
+   "delta_A": 8.0,
+   "calc": "scf",
+   "dipfield": false,
+   "run": "here"
+  },
+  "02_rigid_d10p00": {
+   "status": "있음",
+   "job_done": true,
+   "bfgs_converged": false,
+   "max_steps": false,
+   "n_scf": 1,
+   "n_energy_lines_raw": 1,
+   "energy_nonfinite": false,
+   "n_pos_blocks": 0,
+   "n_pos_headers": 0,
+   "n_scf_headers": 1,
+   "n_init_tables": 1,
+   "nat_header": 156,
+   "nat_expected": 156,
+   "nat_header_ok": true,
+   "input_tprnfor": true,
+   "input_nstep": null,
+   "E_final_line_Ry": null,
+   "n_final_energy_lines": 0,
+   "n_scf_cycles_parsed": 1,
+   "n_scf_converged": 1,
+   "cyc_nums": [],
+   "n_bfgs_summaries": 0,
+   "bfgs_scf_cycles": null,
+   "bfgs_steps": null,
+   "scf_counter_seq_ok": true,
+   "E_first_Ry": -3068.70932637,
+   "E_last_Ry": -3068.70932637,
+   "first_scf_converged": true,
+   "last_scf_converged": true,
+   "all_scf_converged": true,
+   "n_scf_not_converged": 0,
+   "scf_cycles_ok": true,
+   "n_force_blocks": 1,
+   "n_force_blocks_pre": 1,
+   "pre_force_headers": 1,
+   "force_block_anomalous": false,
+   "post_final_energy_lines": 0,
+   "post_final_force_headers": 0,
+   "post_final_force_rows": 0,
+   "post_final_conv_lines": 0,
+   "post_final_scf_headers": 0,
+   "post_final_force_blocks": 0,
+   "first_scf_force_ok": true,
+   "final_force_block_ok": true,
+   "Fmax_norm_first_eVA": 1.340771205971503,
+   "Fmax_comp_first_eVA": 1.1189448526229422,
+   "Fmax_norm_last_eVA": 1.340771205971503,
+   "Fmax_comp_last_eVA": 1.1189448526229422,
+   "sigma_zz_kbar": null,
+   "P_kbar": null,
+   "stress_nonfinite": false,
+   "stress_inconsistent": false,
+   "n_stress_blocks": 0,
+   "efield_first_Ry": null,
+   "dipole_first": null,
+   "efield_last_Ry": null,
+   "dipole_last": null,
+   "ram_GB": 14.92,
+   "state": "rigid",
+   "delta_A": 10.0,
+   "calc": "scf",
+   "dipfield": false,
+   "run": "here"
+  },
+  "03_gb_relax": {
+   "status": "있음",
+   "job_done": true,
+   "bfgs_converged": true,
+   "max_steps": false,
+   "n_scf": 72,
+   "n_energy_lines_raw": 72,
+   "energy_nonfinite": false,
+   "n_pos_blocks": 72,
+   "n_pos_headers": 72,
+   "n_scf_headers": 72,
+   "n_init_tables": 1,
+   "nat_header": 156,
+   "nat_expected": 156,
+   "nat_header_ok": true,
+   "input_tprnfor": true,
+   "input_nstep": 200,
+   "E_final_line_Ry": -3068.9768375516,
+   "n_final_energy_lines": 1,
+   "n_scf_cycles_parsed": 72,
+   "n_scf_converged": 72,
+   "cyc_nums": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "n_bfgs_summaries": 1,
+   "bfgs_scf_cycles": 72,
+   "bfgs_steps": 71,
+   "scf_counter_seq_ok": true,
+   "E_first_Ry": -3068.9737952,
+   "E_last_Ry": -3068.97683755,
+   "first_scf_converged": true,
+   "last_scf_converged": true,
+   "all_scf_converged": true,
+   "n_scf_not_converged": 0,
+   "scf_cycles_ok": true,
+   "n_force_blocks": 72,
+   "n_force_blocks_pre": 72,
+   "pre_force_headers": 72,
+   "force_block_anomalous": false,
+   "post_final_energy_lines": 0,
+   "post_final_force_headers": 0,
+   "post_final_force_rows": 0,
+   "post_final_conv_lines": 0,
+   "post_final_scf_headers": 0,
+   "post_final_force_blocks": 0,
+   "first_scf_force_ok": true,
+   "final_force_block_ok": true,
+   "Fmax_norm_first_eVA": 0.11763669686618283,
+   "Fmax_comp_first_eVA": 0.09690183610145206,
+   "Fmax_norm_last_eVA": 0.011773252100393582,
+   "Fmax_comp_last_eVA": 0.00848078756502302,
+   "sigma_zz_kbar": null,
+   "P_kbar": null,
+   "stress_nonfinite": false,
+   "stress_inconsistent": false,
+   "n_stress_blocks": 0,
+   "efield_first_Ry": null,
+   "dipole_first": null,
+   "efield_last_Ry": null,
+   "dipole_last": null,
+   "ram_GB": 12.13,
+   "state": "gb",
+   "delta_A": 0.0,
+   "calc": "relax",
+   "dipfield": false,
+   "run": "here"
+  },
+  "04_open_relax": {
+   "status": "있음",
+   "job_done": true,
+   "bfgs_converged": true,
+   "max_steps": false,
+   "n_scf": 108,
+   "n_energy_lines_raw": 108,
+   "energy_nonfinite": false,
+   "n_pos_blocks": 108,
+   "n_pos_headers": 108,
+   "n_scf_headers": 108,
+   "n_init_tables": 1,
+   "nat_header": 156,
+   "nat_expected": 156,
+   "nat_header_ok": true,
+   "input_tprnfor": true,
+   "input_nstep": 200,
+   "E_final_line_Ry": -3068.8756757005,
+   "n_final_energy_lines": 1,
+   "n_scf_cycles_parsed": 108,
+   "n_scf_converged": 108,
+   "cyc_nums": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+   ],
+   "n_bfgs_summaries": 1,
+   "bfgs_scf_cycles": 108,
+   "bfgs_steps": 107,
+   "scf_counter_seq_ok": true,
+   "E_first_Ry": -3068.70932634,
+   "E_last_Ry": -3068.8756757,
+   "first_scf_converged": true,
+   "last_scf_converged": true,
+   "all_scf_converged": true,
+   "n_scf_not_converged": 0,
+   "scf_cycles_ok": true,
+   "n_force_blocks": 108,
+   "n_force_blocks_pre": 108,
+   "pre_force_headers": 108,
+   "force_block_anomalous": false,
+   "post_final_energy_lines": 0,
+   "post_final_force_headers": 0,
+   "post_final_force_rows": 0,
+   "post_final_conv_lines": 0,
+   "post_final_scf_headers": 0,
+   "post_final_force_blocks": 0,
+   "first_scf_force_ok": true,
+   "final_force_block_ok": true,
+   "Fmax_norm_first_eVA": 1.3403408836065474,
+   "Fmax_comp_first_eVA": 1.1185113644363534,
+   "Fmax_norm_last_eVA": 0.014153700078630147,
+   "Fmax_comp_last_eVA": 0.013926129382201209,
+   "sigma_zz_kbar": null,
+   "P_kbar": null,
+   "stress_nonfinite": false,
+   "stress_inconsistent": false,
+   "n_stress_blocks": 0,
+   "efield_first_Ry": 1e-08,
+   "dipole_first": {
+    "Ry_au": -0.0035,
+    "Debye": -0.0088
+   },
+   "efield_last_Ry": 0.0,
+   "dipole_last": {
+    "Ry_au": -0.0001,
+    "Debye": -0.0002
+   },
+   "ram_GB": 14.92,
+   "state": "open",
+   "delta_A": 10.0,
+   "calc": "relax",
+   "dipfield": true,
+   "run": "here"
+  }
+ },
+ "gates": {
+  "inputs_sha256": {
+   "pass": true,
+   "bad": [],
+   "note": "입력 · manifest · R0.txt = 봉인 sha256 (도구 무결성 · 카드 게이트 아님)"
+  },
+  "runner_status": {
+   "pass": true,
+   "mode": "receipt",
+   "done_rc": 0,
+   "stopped": false,
+   "receipts": {
+    "01_rigid_d08p00": "ok",
+    "02_rigid_d10p00": "ok",
+    "03_gb_relax": "ok",
+    "04_open_relax": "ok"
+   },
+   "bad": [],
+   "note": "done.txt RC=0 · STOPPED.txt 없음 · 모든 단계 영수증(RC=0 · IN/OUT/PP/RUNTIME SHA-256) 일치"
+  },
+  "R0_mem": {
+   "limit_GB": 23.0,
+   "per_card_GB_by_ngpu": null,
+   "gpumem": {
+    "max_per_card_GiB": 20.9765625,
+    "n_samples": 180195,
+    "per_state_GiB": {
+     "01_rigid_d08p00": 20.1484375,
+     "02_rigid_d10p00": 20.92578125,
+     "03_gb_relax": 17.13671875,
+     "04_open_relax": 20.9765625
+    }
+   },
+   "ngpu": 3,
+   "per_card_GB": 16.62,
+   "result": "통과",
+   "provenance": "direct_probe",
+   "peak_over_limit": false,
+   "sealed_r0_match": true,
+   "pass": true
+  },
+  "R1_converged_01_rigid_d08p00": {
+   "pass": true,
+   "why": [],
+   "rule": "카드 R1 (scf) — 미수렴 없음 · 마지막 SCF 수렴 · JOB DONE"
+  },
+  "output_geom_01_rigid_d08p00": {
+   "pass": true,
+   "note": "강체 SCF 단일 실행 · 표시 입력명 · 셀 · 초기 원자 종/좌표 일치 (FO P1-4)"
+  },
+  "R1_converged_02_rigid_d10p00": {
+   "pass": true,
+   "why": [],
+   "rule": "카드 R1 (scf) — 미수렴 없음 · 마지막 SCF 수렴 · JOB DONE"
+  },
+  "output_geom_02_rigid_d10p00": {
+   "pass": true,
+   "note": "강체 SCF 단일 실행 · 표시 입력명 · 셀 · 초기 원자 종/좌표 일치 (FO P1-4)"
+  },
+  "R1_converged_gb": {
+   "pass": true,
+   "why": [],
+   "rule": "카드 R1 — 'bfgs converged' + 마지막 SCF 'convergence has been achieved' + JOB DONE (최대 스텝 · 중간 미수렴도 실패 — 실행기 ok_out 과 같은 규칙)"
+  },
+  "E_final_line_gb": {
+   "pass": true,
+   "Final_minus_last_Ry": -1.6002559277694672e-09,
+   "n_final_energy_lines": 1,
+   "note": "도구 무결성 (카드 게이트 아님) — 'Final energy' 줄이 하나 · 그 값 = 마지막 '!' (1e-6 Ry) · 어기면 값을 내지 않는다 (이어 붙이거나 잘린 출력)"
+  },
+  "R2_force_gb": {
+   "Fmax_comp_eVA": 0.00848078756502302,
+   "Fmax_norm_eVA": 0.011773252100393582,
+   "pass": true,
+   "rule": "QE 기준 — 마지막 힘 블록의 원자 힘 성분 최대 |F_i,α| ≤ 0.026 eV/Å (forc_conv_thr 1.0d-3 Ry/Bohr · θ 개정 1 B R2) · 원자마다 벡터 크기 최대는 기록만"
+  },
+  "output_geom_gb": {
+   "pass": true,
+   "note": "verified_carry(final_only=True) + 초기 원자 종/좌표 일치 (단일 실행 · 셀 · 원소 · 유일 끝 좌표 블록)"
+  },
+  "R1_converged_open": {
+   "pass": true,
+   "why": [],
+   "rule": "카드 R1 — 'bfgs converged' + 마지막 SCF 'convergence has been achieved' + JOB DONE (최대 스텝 · 중간 미수렴도 실패 — 실행기 ok_out 과 같은 규칙)"
+  },
+  "E_final_line_open": {
+   "pass": true,
+   "Final_minus_last_Ry": -4.997673386242241e-10,
+   "n_final_energy_lines": 1,
+   "note": "도구 무결성 (카드 게이트 아님) — 'Final energy' 줄이 하나 · 그 값 = 마지막 '!' (1e-6 Ry) · 어기면 값을 내지 않는다 (이어 붙이거나 잘린 출력)"
+  },
+  "R2_force_open": {
+   "Fmax_comp_eVA": 0.013926129382201209,
+   "Fmax_norm_eVA": 0.014153700078630147,
+   "pass": true,
+   "rule": "QE 기준 — 마지막 힘 블록의 원자 힘 성분 최대 |F_i,α| ≤ 0.026 eV/Å (forc_conv_thr 1.0d-3 Ry/Bohr · θ 개정 1 B R2) · 원자마다 벡터 크기 최대는 기록만"
+  },
+  "output_geom_open": {
+   "pass": true,
+   "note": "verified_carry(final_only=True) + 초기 원자 종/좌표 일치 (단일 실행 · 셀 · 원소 · 유일 끝 좌표 블록)"
+  },
+  "G1_force_first_scf": {
+   "Fmax_eVA": 0.11763669686618283,
+   "state": "표지",
+   "rule": "입계 상태 첫 SCF 의 힘 (원자마다 벡터 크기 · 1 단계 G1 문턱 · 기준 그대로)"
+  },
+  "R3_sign": {
+   "W_relax_minus_W_rigid_J_m2": -0.49546828124114956,
+   "pass": true
+  },
+  "R4_pressure": {
+   "pass": null,
+   "state": "stress 없음",
+   "rule": "θ 개정 1 B R4 — 입계 이완 끝 구조에서 stress SCF 한 번 · σ_zz² c / (2 B) (B 21.7 GPa) ≤ 0.01 J/m² 면 그대로 · 넘으면 그 입계만 c × (1 ± 0.01) 두 점 (이온만 이완 · 2 차 맞춤) · 보정 전 · 후 같이 · stress SCF 가 메모리로 죽으면 N = 4 로 한 번",
+   "note": "stress SCF 폴더를 안 줬다 — 입계 이완이 끝나면 prepare --stress → 돌린 뒤 read --relax --stress_dir"
+  },
+  "R5_dipole": {
+   "efield_corr_last_J_m2": 0.0,
+   "efield_corr_first_J_m2": 3.033968794473587e-08,
+   "dipole_first": {
+    "Ry_au": -0.0035,
+    "Debye": -0.0088
+   },
+   "dipole_last": {
+    "Ry_au": -0.0001,
+    "Debye": -0.0002
+   },
+   "state": "기록",
+   "final_dip_region": {
+    "pass": true,
+    "inside_atoms": 0,
+    "c_A": 53.388967,
+    "region_A": [
+     47.8883,
+     48.8883
+    ],
+    "clearance_A": {
+     "to_top_atom": 4.799,
+     "to_bottom_image": 4.801
+    },
+    "min_clear_rule_A": 4.0
+   },
+   "pass": true
+  },
+  "setting_check": {
+   "ref_wad_xie_J_m2": 0.11,
+   "ref_wad_xie_stage1_J_m2": null,
+   "pass": false,
+   "rule": "|W^relax − Xie W_ad| ≤ 0.10 J/m² · 넘으면 멈추고 설정을 본다 (판정 아님)"
+  },
+  "control_job": {
+   "pairs": [
+    {
+     "tag": "04_open_relax",
+     "ref_tag": "02_rigid_d10p00",
+     "ref_kind": "state",
+     "dE_meV": 0.0004081664771201368,
+     "R5_efield_corr_first_meV": 0.00013605693122994002
+    }
+   ],
+   "tol_meV_per_cell": 2.0,
+   "pass": true,
+   "rule": "개정 5 ⑨ — 총에너지끼리 (첫 SCF ↔ 기준) · |ΔE| ≤ 2 meV/셀 아니면 멈추고 설정 점검 · dipfield 보정 에너지는 R5 칸에 따로 (빼지 않는다)",
+   "on_fail": "멈추고 설정 점검"
+  },
+  "G2_plateau": {
+   "diff_J_m2": 0.002170137200371724,
+   "deltas_A": [
+    8.0,
+    10.0
+   ],
+   "W_rigid_J_m2": 0.8023901773314525,
+   "rigid_dipfield": false,
+   "pass": true,
+   "rule": "|ΔE(10)/A − ΔE(8)/A| (둘 다 dipfield 없음 · 1 단계 G2 식 · 문턱 절대 0.005 · 상대 2 % |W^rigid|)"
+  }
+ },
+ "verdict": "게이트 걸림: setting_check (못 본 게이트: R4_pressure)",
+ "W_sep_rigid_J_m2": 0.8023901773314525,
+ "W_sep_relax_J_m2": 0.3069218960903029,
+ "W_sep_rigid_def": {
+  "source": "강체 점",
+  "rule": "W^rigid = [E(δ 10 강체 · dipfield 없음) − E(입계 이완 첫 SCF)] / A (개정 5 ② · 1 단계와 같은 꼴)",
+  "missing": null
+ },
+ "R4_sigma_zz_GPa": null,
+ "R4_correction_J_m2": null,
+ "W_sep_relax_R4_after_J_m2": null,
+ "W_sep_relax_cscan_J_m2": null,
+ "rmsd": {
+  "03_gb_relax": {
+   "rmsd_A": 0.10166256624151501,
+   "max_A": 0.18079740915547768
+  },
+  "04_open_relax": {
+   "rmsd_A": 0.25424702457330123,
+   "max_A": 1.4387247446861464
+  }
+ },
+ "final_structures": {
+  "03_gb_relax": {
+   "lattice": {
+    "matrix": [
+     [
+      7.1112805,
+      0.0,
+      0.0
+     ],
+     [
+      -0.147321,
+      10.103507,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      43.38896653
+     ]
+    ]
+   },
+   "sites": [
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9700962167494711,
+      0.4905830587240648,
+      0.004386542476608741
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.05985739671835875,
+      0.35110825927076605,
+      0.07367020156126314
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5797698018251914,
+      0.49191670575375457,
+      0.005425431788914287
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6771448591809662,
+      0.20057965917181036,
+      0.047967539106076054
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7797880075843462,
+      0.640290998353344,
+      0.06943271016646638
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5069023686226133,
+      0.3888779630181876,
+      0.07848914129690843
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.44344225031536877,
+      1.0038811706667794,
+      0.08674136338780412
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5835494304006064,
+      0.888103133931614,
+      0.16155189767549416
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.023993987622155693,
+      0.9063989736336107,
+      0.10557118130096196
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.37257003411871076,
+      0.7088080899038325,
+      0.12961874883356436
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.29461315249782044,
+      0.16874328847399225,
+      0.14378345842799684
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.12790803052427552,
+      0.9792162452106976,
+      0.17924794472628341
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9370731568171614,
+      0.5976894627875252,
+      0.17409278101328404
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.072133982479362,
+      0.3527442394012297,
+      0.2265177053273318
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5941785568146454,
+      0.48741622100128196,
+      0.16568495462618246
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6692009257091509,
+      0.21787196786224822,
+      0.20384823658301596
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8945092646719375,
+      0.6084096546377412,
+      0.2430133308662607
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5408101468310009,
+      0.44410634370817975,
+      0.24506011473327435
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3943907141697603,
+      0.10804062324101918,
+      0.25691155196085746
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5724530843766998,
+      0.8528967539785938,
+      0.2735709616866046
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.04047776088226793,
+      0.9437773280505473,
+      0.25497332020228697
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.16978683205190032,
+      0.7176535315905656,
+      0.2961539069296657
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.43681622490222033,
+      0.09772666239554247,
+      0.32586707038583157
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.09402123629105158,
+      0.987297442472203,
+      0.33431458439948236
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7950989134388411,
+      0.6685528099104597,
+      0.35609058727216475
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.0838390204777169,
+      0.38781886535041743,
+      0.33851614539711417
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6277596827733832,
+      0.47888053089882554,
+      0.32079133445541413
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8723478568682479,
+      0.2087085966288735,
+      0.3703426972728129
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.943648179169978,
+      0.5040221658281624,
+      0.41325704383399614
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5245305522558188,
+      0.40673690927318606,
+      0.3944891684609571
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.27929457226364646,
+      0.14049861794523427,
+      0.43049961902607226
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5599066294798477,
+      0.8517618427838967,
+      0.4262838359450549
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.00704273131259026,
+      0.888764898079449,
+      0.42145674903218305
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.177438695908487,
+      0.7006783897709974,
+      0.4520026564850288
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4695818121080513,
+      0.9907051913756283,
+      0.4956182493176336
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.07940504632160275,
+      0.9920761928605584,
+      0.49456333904987343
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5800014769328359,
+      0.28455891070298656,
+      0.5043773947546937
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4899396031459257,
+      0.42369924606376774,
+      0.5736464017733773
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9700342775105915,
+      0.2829894664892101,
+      0.5054405792342803
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8727473280363185,
+      0.5743818748974985,
+      0.5479982758487703
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7701027501860731,
+      0.13462537923713025,
+      0.5693986500327922
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.04298180439179471,
+      0.38607362036766046,
+      0.5785335192080225
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.10665360569967568,
+      0.7711192224244512,
+      0.5867224945793149
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9663165387096456,
+      0.8869123095376684,
+      0.6615390372654724
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5258507987591047,
+      0.8686997782057261,
+      0.6055401156589844
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.17729897550762952,
+      0.06629736899276657,
+      0.6296577677094537
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.25533998767997135,
+      0.6063870633434509,
+      0.6437682707212432
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.42191149640394515,
+      0.7958635462914015,
+      0.6792481057165203
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6128703579012514,
+      0.17731916407837395,
+      0.6740855728097933
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.47787968849984314,
+      0.42232653508331314,
+      0.7265121093263338
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9557216649382093,
+      0.28749220954664556,
+      0.6657006172831745
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.880489786677287,
+      0.5571077344529973,
+      0.7038257674099065
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6553435936055704,
+      0.16663934813921544,
+      0.7430279631322669
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.008913464197028542,
+      0.33054751618423184,
+      0.7450999974209342
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.15579994577277778,
+      0.6665583526789263,
+      0.7569664027487497
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9776239616850769,
+      0.9219846842190539,
+      0.7735609001517281
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5094713759170783,
+      0.8309166111232466,
+      0.7549095871240149
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3801227449301377,
+      0.057307124090674656,
+      0.7961583761787746
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.11348520167834691,
+      0.6771069422132335,
+      0.8258304010035613
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4561566824479717,
+      0.7876437923782307,
+      0.83425913458142
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7550045151913408,
+      0.1064562207162325,
+      0.8562335318798847
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4660496364572062,
+      0.3872152922544618,
+      0.8385173411089311
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9218075942808909,
+      0.29587270288425593,
+      0.8207843599818508
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6780780118128789,
+      0.566429164774172,
+      0.8703218677377426
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6061573075445769,
+      0.27103782199586735,
+      0.9132983397012016
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.02544478421935882,
+      0.36811794819363214,
+      0.8945041680161909
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.27093336089002223,
+      0.6344998275648247,
+      0.9306549023604965
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9901967693649529,
+      0.9233150029390784,
+      0.9263192874140117
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5431181860491133,
+      0.8861767707688033,
+      0.9214620102844843
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.37268882871897335,
+      0.07430235972519245,
+      0.9519784765498078
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.08052852701160836,
+      0.7844033948410191,
+      0.9956253734513645
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4705311461924528,
+      0.7831591270832989,
+      0.9946284333705241
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2761787825781032,
+      0.6849801342741685,
+      0.05426627154790636
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8024253923570382,
+      0.18744025613086623,
+      0.1290823742696782
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2866866963843401,
+      0.6865116399384887,
+      0.21234872247601333
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7864633526243916,
+      0.18634942392775103,
+      0.28764928197749356
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.30280119259749294,
+      0.6872733554299513,
+      0.3709148389181511
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7761467364737415,
+      0.1850687466441108,
+      0.4457453735001418
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.27370880479129384,
+      0.08999080097633426,
+      0.5542568370295774
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7474015831034129,
+      0.5876920845801363,
+      0.6290806144236596
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.263285197835279,
+      0.08861156389558596,
+      0.71236158388168
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.763654790462637,
+      0.5885998856139754,
+      0.7876451940626576
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.24724727971920243,
+      0.08773411017580332,
+      0.8709213018584429
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7740347082219332,
+      0.5899819299476905,
+      0.9457664851599314
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.04079450105767071,
+      0.8015731924073494,
+      0.054242700802120264
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.26709426865473607,
+      0.5541145888650347,
+      0.09025566695607581
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7806596668761081,
+      0.4192618845416745,
+      0.04608095593651836
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.515926484121044,
+      0.8016984812996121,
+      0.05391930152063938
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.274881156815974,
+      0.5846063920478305,
+      0.01261470943129191
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5624975027716331,
+      0.3013650651204577,
+      0.13046987443653224
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8095360905801943,
+      0.06707153487397989,
+      0.1677511301097127
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3003643300083968,
+      0.9369969860663232,
+      0.13397065677470976
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.03250229109282278,
+      0.30868293219374227,
+      0.1288012760717857
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7895268298057867,
+      0.06570830448278998,
+      0.09048259810441722
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.0358000054164616,
+      0.7927567265900841,
+      0.21113492468565606
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.25201921760914253,
+      0.5640062381408752,
+      0.2505466094608085
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7805276272073405,
+      0.4413584680448086,
+      0.20915355086011078
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5222330503079075,
+      0.800130540860713,
+      0.21551529961734722
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.27649486963775927,
+      0.5680920127140011,
+      0.17363151068581123
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5355516078640278,
+      0.2925764340936271,
+      0.28883198132951704
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7761265948388282,
+      0.06784963181596251,
+      0.32635576107140807
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2804131168075956,
+      0.9412697700808245,
+      0.29084087071017867
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.022055828490564332,
+      0.29994060355478547,
+      0.2845280050785298
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.751898641026982,
+      0.06393017432461817,
+      0.2494358280674172
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.06287409318773302,
+      0.8011654186511673,
+      0.3695177394560543
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2896484329435177,
+      0.5656882260288433,
+      0.4095312664710293
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8005899966453759,
+      0.43690095736064716,
+      0.3660308648609797
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5329482721829155,
+      0.8084364821244742,
+      0.3711856651889699
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.30966953968503647,
+      0.5667423952197985,
+      0.33226462047746774
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5406110107956802,
+      0.3014973184855516,
+      0.44572859201954357
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7744218244138397,
+      0.08467292869693663,
+      0.48739167525177746
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.28055182107332416,
+      0.919472944374661,
+      0.45388086807007894
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.01576432070763595,
+      0.3019065431537782,
+      0.4461554531683841
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7675254864940116,
+      0.05415709408624154,
+      0.40975379426719893
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5090753071782372,
+      0.9733712014452011,
+      0.5542208471149774
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2828059893050141,
+      0.22082726921454104,
+      0.5902557236386888
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7692018961356073,
+      0.3557026897195202,
+      0.5461095371127753
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.033984999725017444,
+      0.9732515550194601,
+      0.5538819141055951
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2752312847021858,
+      0.19049242058227903,
+      0.512623668397847
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9872548197073134,
+      0.4737232873496301,
+      0.63049475932747
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7402782222130534,
+      0.7080573875981875,
+      0.6677586578737071
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.24959532272658408,
+      0.8380788760377955,
+      0.6339536242855979
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5173964934715047,
+      0.4663893687409728,
+      0.6287640926648271
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7606343088204106,
+      0.7093321070693572,
+      0.5904692310241113
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5141727400085836,
+      0.982360711335183,
+      0.7111382499457749
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.29802541243916736,
+      0.21102552374140982,
+      0.750573063400411
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7693988444591293,
+      0.3335867250747686,
+      0.7091546254259217
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.027647036196576616,
+      0.9750774186131607,
+      0.7155101600250077
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2735220962960649,
+      0.20713019602995278,
+      0.6736583422398469
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.01436830615513325,
+      0.48216232362683575,
+      0.7888595610276685
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7741787613696957,
+      0.70728230152164,
+      0.8263208799064246
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.26970412586880405,
+      0.8336640483052074,
+      0.7908119337914086
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.527981630704326,
+      0.4750913439759085,
+      0.7845364248135274
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7982776169912509,
+      0.7109265881737895,
+      0.7494178512207123
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.48709701453432636,
+      0.9737619101565427,
+      0.8695043477681099
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2602945356810902,
+      0.2093009804813319,
+      0.9095507416571786
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7493078996907595,
+      0.33811301081891665,
+      0.8660652020789212
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.017116784612982567,
+      0.9665724251193175,
+      0.871211127367223
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2401706655725536,
+      0.20826945281475037,
+      0.8322801286297427
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.009527227903083526,
+      0.473496465583683,
+      0.9457593878947824
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7756022641535447,
+      0.690395925434604,
+      0.9874094695451601
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2695588883125622,
+      0.8555858320185259,
+      0.9539040222721802
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5343824298661142,
+      0.4731390612982205,
+      0.9461614088599035
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7827543233357986,
+      0.7208837703284612,
+      0.9097770521707791
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.34783103844178503,
+      0.19877423901423535,
+      0.05449635536640656
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7268565722594053,
+      0.684192332424771,
+      0.13462684180922344
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2943081921098733,
+      0.17987467055746087,
+      0.20735352354104575
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7945790105227432,
+      0.6798247353715893,
+      0.29263472937114
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.22659461547528645,
+      0.18388135319745907,
+      0.3653946179528882
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8480426680996546,
+      0.6988014880773576,
+      0.44549779864968825
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.20223266451704003,
+      0.5761226026368864,
+      0.5544807853988774
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8229828027389774,
+      0.09089769247450415,
+      0.6345965508250145
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.25588987522997697,
+      0.5952284003663283,
+      0.7073645574037599
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7556396912183592,
+      0.0952987461878336,
+      0.7926500169143347
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3238037006042612,
+      0.5911168247223465,
+      0.8653015116652054
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7021739809213173,
+      0.07618530849733662,
+      0.9454804169427633
+     ]
+    }
+   ]
+  },
+  "04_open_relax": {
+   "lattice": {
+    "matrix": [
+     [
+      7.1112805,
+      0.0,
+      0.0
+     ],
+     [
+      -0.147321,
+      10.103507,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      53.38896653
+     ]
+    ]
+   },
+   "sites": [
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9377185367722964,
+      0.5869419012724988,
+      0.015102360064357665
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.03577005266552102,
+      0.38604721936650316,
+      0.062201110945535286
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.46452053300970375,
+      0.4062551030845032,
+      0.019231158000091
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7114365656827164,
+      0.2029780202854316,
+      0.039284110332449995
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7370438260221371,
+      0.6466259551361719,
+      0.06017183431139925
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.520008786826984,
+      0.38078916170395094,
+      0.06742026065586776
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.45759042171464964,
+      0.9894889426908893,
+      0.06833659545085785
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5859375704699517,
+      0.8780068999011927,
+      0.12948485782386243
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.03933170989267903,
+      0.897478727346851,
+      0.08105395611972338
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3653448850278105,
+      0.6989172275032819,
+      0.102929128122608
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.29356782019587735,
+      0.15689433608548,
+      0.1155512569181024
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.13352371621129894,
+      0.9637723514023399,
+      0.14393773566457535
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9366366094482236,
+      0.5867914768109728,
+      0.140868155932068
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.07237060073201426,
+      0.3413921719161475,
+      0.18342166948853283
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5915683478914794,
+      0.4793282368290535,
+      0.1347536424076947
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6675150336617022,
+      0.20834170916098738,
+      0.16446903236768837
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8979557994094026,
+      0.5981151153060021,
+      0.1970319849062641
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5433718261803125,
+      0.4358725271037076,
+      0.19882569426278798
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.39638838899574125,
+      0.10145229934516796,
+      0.20838579128607831
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5730689363321088,
+      0.8452216784726333,
+      0.22130598491096135
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.04492932330035691,
+      0.9389275545511079,
+      0.20580012874993556
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.17021910988681146,
+      0.7102047940581424,
+      0.2397962909397415
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4369670536432502,
+      0.08988942252427795,
+      0.26437443745176764
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.0936246475077244,
+      0.9804935422720052,
+      0.2708481676916251
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.79465051621825,
+      0.6630772727430189,
+      0.28914750109136456
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.08366426356663394,
+      0.3819491195977793,
+      0.27458354458430084
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.627605493922391,
+      0.47274861780171973,
+      0.260275555236525
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8723349329050516,
+      0.20282957104894372,
+      0.30062714717058975
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9430223412330935,
+      0.49962107965085784,
+      0.33542961012622546
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.522802329294791,
+      0.4013572699657653,
+      0.31999679335804515
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.27985943355482307,
+      0.13690654882507627,
+      0.35036006458917307
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5593117283253306,
+      0.8478999630821258,
+      0.34629984544860976
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.00799973676541647,
+      0.8850229516840044,
+      0.3423149937493274
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.1772942789293883,
+      0.6966803402917423,
+      0.36711092228928377
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4694726942706788,
+      0.989411865582911,
+      0.4029537962551005
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.07946661666995765,
+      0.9910917182617877,
+      0.40209172202344934
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5804221708502403,
+      0.28533578264458076,
+      0.4097446695378091
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.49061309676276466,
+      0.4268954382176407,
+      0.46639683015231426
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9704082304709479,
+      0.2836854018609578,
+      0.41060879002746264
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8725975001844598,
+      0.5781021742351442,
+      0.44558503355431034
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7700782920665563,
+      0.13789397469611292,
+      0.4623475138937101
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.04191470870490528,
+      0.3897764295407526,
+      0.4703838875901163
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.10688948788067516,
+      0.7751557742672914,
+      0.4772653064989007
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9662273429033305,
+      0.8929044484850657,
+      0.5381117078574025
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5270745634339988,
+      0.8734395720515659,
+      0.4926961188997565
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.17755053497295964,
+      0.07202711506014693,
+      0.5120705125156878
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.25529179234922905,
+      0.6117722133512651,
+      0.5235548640896309
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4223113799929007,
+      0.8021620622423482,
+      0.5524186745837727
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6128860758520487,
+      0.1851104562702832,
+      0.5483086211408633
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.47691333782046463,
+      0.4297779979268585,
+      0.5914009300209618
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9562682807638985,
+      0.29437346247199114,
+      0.5418558865424811
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8797717272107891,
+      0.5646962657421823,
+      0.5729002988269681
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6535414959670346,
+      0.1734618324013632,
+      0.6043050965609318
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.004965765456090945,
+      0.3359773973532161,
+      0.6069033055208684
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.1520560481765285,
+      0.6769760428235464,
+      0.6156487899972841
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9776494064599741,
+      0.9336225249311947,
+      0.6292777060691308
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5066821087968149,
+      0.8391366586275438,
+      0.6138720048417464
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.38245263835615645,
+      0.06665540836464012,
+      0.6482173702492158
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.11347549627627464,
+      0.6882190943402128,
+      0.6718225047331705
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4584878739352927,
+      0.7958076031421565,
+      0.6779513483382651
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7564551758758733,
+      0.11825796342794635,
+      0.6971128102730105
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4641998682497239,
+      0.3971607814692462,
+      0.6832024081362191
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9166387140978316,
+      0.3113830248843298,
+      0.668758608806133
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6846351594071738,
+      0.5762355448756555,
+      0.7097584169457045
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5924736342095004,
+      0.28572198748414784,
+      0.744355236911532
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.010828305644731508,
+      0.3777146698666117,
+      0.731641940279004
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3129584521580515,
+      0.6286475467973646,
+      0.7525287112707856
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      1.0144215243282741,
+      0.8892137694960769,
+      0.7505018779148862
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5300288780056094,
+      0.8944091297110993,
+      0.7452836944997145
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.33870606060384084,
+      0.07225270059198256,
+      0.773399170429681
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.1124952424240136,
+      0.6882236720675305,
+      0.7976061409012631
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Li",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5856656691349861,
+      0.8690480029261126,
+      0.7934786091597341
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2777995393774102,
+      0.6804855661009588,
+      0.03872642248540637
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8090825247377775,
+      0.17625555527402517,
+      0.10496659892172669
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.28654080968326884,
+      0.6777366679213465,
+      0.1714079969736399
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7868885592734558,
+      0.17905144503784676,
+      0.2333215807052634
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3022970295303759,
+      0.6824684403940138,
+      0.3011021223245994
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7761159354292297,
+      0.1820922316379847,
+      0.3621646777566871
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.27379499391690365,
+      0.09269922915874657,
+      0.4505311879896395
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7476306646882718,
+      0.5923598550087609,
+      0.5115946792630301
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.263051700247029,
+      0.09589015183539736,
+      0.5793709676365223
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7635228863168737,
+      0.59734659735476,
+      0.6412793494056795
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.24104001890362065,
+      0.09889680051688982,
+      0.7077282639919271
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "P",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7722881519807229,
+      0.5946990501120057,
+      0.7739705484143599
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.02693796319857258,
+      0.7822401959240489,
+      0.040940382863035724
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.28299526734796454,
+      0.5493916175145916,
+      0.06929412160696492
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7657722188485592,
+      0.4319254603178876,
+      0.03827036914362988
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5108124828063108,
+      0.8005225992024353,
+      0.04018450772210518
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.26453089379475503,
+      0.5760351225569498,
+      0.005620829175095104
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5662576890833143,
+      0.2873076842625041,
+      0.10749206708984034
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8175498966729232,
+      0.05481469639205476,
+      0.13606844660905634
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3037318233161133,
+      0.9282760039459566,
+      0.10663573988833307
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.03577911627336287,
+      0.3011287268074343,
+      0.1045301717961537
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7968805266730072,
+      0.05815987645675901,
+      0.07315374481739384
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.03505881533534082,
+      0.783098107855025,
+      0.17067571391515376
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.25406832982839306,
+      0.5551864566234279,
+      0.2025137037710702
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7813866847803309,
+      0.4320040933608499,
+      0.1694884843203576
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5211553567038674,
+      0.7923468140913843,
+      0.17373703839889632
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2749873859748213,
+      0.5600507702820418,
+      0.139795973158726
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5360447500197772,
+      0.2854029374156914,
+      0.23434327250312484
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.776318171307815,
+      0.06118403633510621,
+      0.2648550115247942
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.28117228606711964,
+      0.9336001170880566,
+      0.23560276431707883
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.022466775923537647,
+      0.29272670714238136,
+      0.23069518619505672
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7526788161639488,
+      0.05654864920665666,
+      0.20226248061445665
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.06244758200242912,
+      0.796415436808229,
+      0.2999795503758368
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2892086657874152,
+      0.5611039325355048,
+      0.3325121597610367
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8003058006691057,
+      0.431298543555223,
+      0.2970628340068751
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5326499024987986,
+      0.8035155915762715,
+      0.30140485351889806
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3095897649884995,
+      0.5615989584804564,
+      0.2697072870835359
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5408575751013279,
+      0.2987755017638925,
+      0.361952079842966
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7743900004133577,
+      0.08374714286831296,
+      0.39623120668973927
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.280402742116935,
+      0.9158426888406174,
+      0.3690908410341166
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.016009854149200784,
+      0.2986581099711219,
+      0.36230378182036704
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7673231874954958,
+      0.050122247572055925,
+      0.3330761331951934
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5090703284570025,
+      0.9760334472673698,
+      0.45074375986427245
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2825981481325345,
+      0.2246860844754203,
+      0.47961757900317237
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7694990785610962,
+      0.3589355281289952,
+      0.443607975855681
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.03390918048462748,
+      0.9761235333137295,
+      0.45039565486977784
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.27550374350468115,
+      0.191026135865497,
+      0.41646331158154376
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.9874940614744148,
+      0.4784286247636588,
+      0.5127204965864696
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7403243770920636,
+      0.7132475661272862,
+      0.5429870821157474
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.24957831426927496,
+      0.8435496452370449,
+      0.5156323421138154
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.517281307109301,
+      0.4713051653252678,
+      0.5112941131808794
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7606888460213775,
+      0.7137027055160153,
+      0.4801819716999868
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5138915233698781,
+      0.989540878459331,
+      0.5783453458300161
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2972796344862184,
+      0.21840511922246403,
+      0.6104291426635339
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7687409674871662,
+      0.34133013109210497,
+      0.5770963695970236
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.027471288631258688,
+      0.9822210713567082,
+      0.5820014153156525
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2735769854328496,
+      0.21373302555241466,
+      0.5478347988823675
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.015010358142616826,
+      0.49198858043053767,
+      0.6420050453746815
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7751031604693494,
+      0.7150366657438848,
+      0.672890541101096
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.26866428994986985,
+      0.8430136889299923,
+      0.6432062051866806
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5289181663382666,
+      0.4827206615287148,
+      0.6389543131956184
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7959866934355675,
+      0.7198896687358162,
+      0.6101732370806392
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.4838464389128324,
+      0.987811689000661,
+      0.7052106909288772
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.2531941199435126,
+      0.21700343853871729,
+      0.7395398579538677
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7463905463249171,
+      0.34685794533521874,
+      0.7060579649920413
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.014302556356665915,
+      0.9740718914432385,
+      0.7081650139632325
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.23264830209734774,
+      0.2203179836070782,
+      0.6766236719997435
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.02316540550234219,
+      0.4929456460613132,
+      0.7717608063352787
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7854815997294686,
+      0.6991704662945253,
+      0.807074060967031
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.28429505009314654,
+      0.8432768096463932,
+      0.7744398547210463
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.5392883472868384,
+      0.4746507499821597,
+      0.7725011798463071
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "S",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7670724589659832,
+      0.7257804483532303,
+      0.7434027360072221
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3805852149350028,
+      0.20383622264031687,
+      0.040388036016549576
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7233948398593857,
+      0.6719893415919838,
+      0.10838327872199029
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.29460761623495485,
+      0.16816534562701843,
+      0.1679812551243254
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7942933909740725,
+      0.6714741958905952,
+      0.2370341138030641
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.22632535720646998,
+      0.178458907812901,
+      0.2961983416182827
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8481027697183747,
+      0.694938910231863,
+      0.3617115475057689
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.201789512900721,
+      0.5798518588347591,
+      0.45098386334132323
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.8235948115692016,
+      0.09642300563556792,
+      0.5164966246594248
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.25573481724818814,
+      0.6035106323477581,
+      0.5756637526319243
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.7554612349035235,
+      0.10692927060871044,
+      0.6447105504235352
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.3267138036995965,
+      0.6031823489507158,
+      0.7043171397477882
+     ]
+    },
+    {
+     "species": [
+      {
+       "element": "Cl",
+       "occu": 1.0
+      }
+     ],
+     "abc": [
+      0.6693696564077324,
+      0.07136892502771561,
+      0.7723157381241034
+     ]
+    }
+   ]
+  }
+ },
+ "unseen_gates": [
+  "R4_pressure"
+ ]
+}

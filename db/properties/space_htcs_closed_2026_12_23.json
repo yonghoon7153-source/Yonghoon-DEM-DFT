@@ -1,0 +1,94 @@
+{
+  "schema": "campaign_closure/v1",
+  "kind": "closure",
+  "record_kind": "closure",
+  "id": "space-htcs-solubility-map-closed-2026-12-23",
+  "date": "2026-12-23",
+  "status": "proposed — 마감 제안 · 사용자 비준 대기",
+  "decision": "D-2026-12-23-space-htcs-closed-before-stage2",
+  "citable": false,
+  "results_seen": false,
+  "results_seen_note": "에너지 계산 0 건 (UMA 이완 0 · DFT 0 · GPU 0 시간). 본 것은 공개된 실험 보고 (회절 그림과 저자 문장) 뿐이다.",
+  "track": "우주배터리 · HTCS 하위 가지 — 1저자 = 사용자 (통지할 제3자 없음)",
+  "제목": "우주 HTCS 1호 (도펀트 등급 지도) 를 계산 없이 닫는다 — 찾은 실험 보고로는 계산이 단순한 규칙보다 나은지 가르는 시험을 만들 수 없다",
+  "닫는_카드": {
+    "path": "db/properties/space_htcs_estimand_2026_12_22.json",
+    "판": "개정 2",
+    "sha256": "fe0faf67e13803c6221f93cd25e0d5c512868aa2386e932a3e0b068f5f14214d",
+    "결정": "D-2026-12-22-space-htcs-solubility-map (proposed · 비준된 적 없음)"
+  },
+  "⚠_순서": "여는 조건은 논문 다섯을 읽기 전에 정했다 — 사용자 2026-12-23 'HTCS 모두 권고대로' (GX 대조표 3 절 ①): 라벨 표에서 '전하 × 원자번호' 와 '자리 전하 차 + 원자번호' 가 둘 다 시험에 떨어질 때만 2 단 (UMA) 을 열고, 그런 실험을 못 찾으면 닫는다. 그 조건이 안 차서 닫는다 — 결과를 보고 고른 것이 아니다.",
+  "1_확정": {
+    "논문_다섯": "Seol 2023 (Ga) · Hwang 2024 (Sn) · Kang 2023 (Sn) · Hikima 2020 · Toan 2024 (Ca · Mg · Sr · Ba · Zn · Al · Y) — litdb 조성표 41 줄 가운데 금속을 넣은 36 줄을 우리가 그림에서 따로 읽었고 36 줄 다 같았다.",
+    "라벨_잣대": "저자가 표시한 둘째 상만 센다 · 회절을 보인 시료만 단상으로 센다 · 열처리 없는 볼밀 논문 (Hikima · Toan) 은 뺀다 · 경계 = 화학식 단위당 금속 0.10 (카드 규칙 그대로)",
+    "녹음 (0.10 보다 많이 넣어도 단상 보고)": [
+      "Ag",
+      "Mg",
+      "Si",
+      "Al"
+    ],
+    "거의_안_녹음 (0.10 아래에서 둘째 상 보고)": [
+      "Y",
+      "La",
+      "Nd",
+      "Sb",
+      "Ta",
+      "Ga"
+    ],
+    "미정": [
+      "Ca",
+      "Zn",
+      "In",
+      "Sn"
+    ],
+    "다섯이_바꾼_것": "Ga 의 둘째 상 최소가 0.08 → 0.075 (라벨 그대로 · '거의 안 녹음' 쪽에서 그 금속만 넣은 보고가 처음 하나 생겼다). Sn 은 0.075 까지 표시 없음 · 0.10 부터 표시 → 경계에 걸려 미정. 다른 라벨은 그대로다.",
+    "여는_조건": "거짓 — 전하 × 원자번호는 뒤집힌 짝 0 / 24 (한도 3) 로 넘고, 자리 전하 차 + c·원자번호도 c 0.026–0.124 에서 넘는다.",
+    "잣대를_바꿔도": "네 가지 (저자 표시만 · 표시 다 · 표시 없는 봉우리까지 · 볼밀 논문까지) 에서 다 거짓이다.",
+    "찾은_범위": "검색 15 회 (12-23 · 초록까지) · 시료 줄까지 읽은 라벨 논문 16 편과 이번 다섯. '세상에 없다' 가 아니라 '이 범위에서 못 찾았다' 이다."
+  },
+  "2_허용_서술_이대로만": [
+    "Li₆PS₅Cl 계열에 금속을 넣고 열처리한 공개 보고를 저자가 표시한 둘째 상 기준으로 모으면, 화학식 단위당 0.10 보다 많이 넣어도 단상으로 보고된 금속은 넷 (Ag · Mg · Si · Al), 0.10 아래에서 둘째 상이 보고된 금속은 여섯 (Y · La · Nd · Sb · Ta · Ga) 이고 Ca · Zn · In · Sn 은 가를 수 없다. 보고마다 호스트와 같이 넣은 원소가 다르다.",
+    "이 라벨은 산화수와 원자번호만 쓰는 단순한 규칙으로도 갈린다. 계산이 이 라벨을 맞혀도 그 규칙보다 낫다는 근거가 되지 않아, 도펀트 등급 지도를 계산하지 않고 닫았다."
+  ],
+  "3_⛔_금지_서술": [
+    "'UMA 로는 도펀트의 녹는 정도를 못 맞힌다' — 계산한 적이 없다.",
+    "'X 는 녹는다 / 안 녹는다 · 격자에 들어간다 · 고용 한계 몇' 을 사실로 — 라벨은 저자의 회절 표시까지다.",
+    "'그런 실험은 없다' — 우리가 찾은 범위에서 못 찾은 것이다.",
+    "'도펀트 731 개를 스크리닝했다' · 'HTCS 를 수행했다' — 목록과 규칙만 만들었다.",
+    "Hikima 2020 과 Toan 2024 를 서로 독립인 두 번의 확인으로 세는 것.",
+    "'Ga 는 P 자리에 들어간다' · 'Sn 은 0.10 까지 들어간다' — 자리는 투입식의 가정이고 0.10 은 둘째 상이 표시된 조성이다."
+  ],
+  "4_남는_것": {
+    "도펀트_목록": "db/properties/space_htcs_designs.json (규칙으로 뽑은 (원소 · 산화수) 76 줄 · 셀 122 — 재사용 가능)",
+    "라벨_표": "kb/reviews/claude_GX_repro_2026_12_22/label_samples.csv (71 줄) + labels_1223.py (36 줄)",
+    "조성표": "litdb/_curation/cation_series_lpscl_2026_12_23.tsv",
+    "고치지_않은_판정_코드": "tools/space/htcs_designs.py 의 judge 는 GX 대조표 2 절의 결함 (대조 하나가 높으면 기준이 뒤집힘 · 빈 묶음) 을 안 고쳤다 — 다시 열기 전에는 쓰지 않는다."
+  },
+  "5_재개_조건": [
+    "같은 잣대로 읽히는 새 실험 보고가 라벨 표를 바꿔 두 단순한 규칙이 다 떨어질 때 — 지금 표에서 하나만 더 있으면 되는 것: 거의 안 녹음 쪽으로 나오면: Na · K · Rb · B · Cu / 녹음 쪽으로 나오면: In · Ba · Bi · Sb³⁺ · Hf · Gd · Dy · Ho · Er · Lu · Te⁴⁺. 그때는 개정 3 (GX 대조표 2 절 처분 전부 · 판정 코드 고침) → 사용자 비준부터다.",
+    "사용자가 다른 질문을 새로 열 때 — 새 카드로 한다 (예: 정한 도펀트 몇 개의 녹는 에너지를 DFT 로 바로 재기)."
+  ],
+  "⛔_재개_사유가_아닌_것": "경계 0.10 · 라벨 잣대 · 시험 문턱을 바꾸는 것 · 볼밀 논문을 넣는 것 (넣어도 조건은 거짓) · 다른 UMA 모델 · MP 판만 바뀐 것",
+  "6_다음": "우주배터리 트랙에서 HTCS 행은 '닫힘' 으로 두고 GPU 를 쓰지 않는다. 실험 쪽에서 위 원소 하나의 농도열 (예: Na 0.05 · 0.075 · 0.10 · 0.15 · 열처리 · 회절) 이 나오면 라벨부터 다시 센다.",
+  "재현": "python3 -I kb/reviews/claude_GX_repro_2026_12_22/labels_1223.py <저장소 뿌리>  (≈ 1 초 · 네 확인 통과)",
+  "출처": [
+    "db/properties/space_htcs_estimand_2026_12_22.json",
+    "kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md",
+    "kb/reviews/claude_GX_repro_2026_12_22/labels_1223.py",
+    "kb/reviews/claude_GX_repro_2026_12_22/label_samples.py",
+    "litdb/_curation/cation_series_lpscl_2026_12_23.tsv",
+    "litdb/papers/seol2023_ga_substitution_li6ps5cl_moisture_stability.md",
+    "litdb/papers/hwang2024_sn_substituted_argyrodite_air_stability_li_metal.md",
+    "litdb/papers/kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability.md",
+    "litdb/papers/hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling.md",
+    "litdb/papers/toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent.md"
+  ],
+  "status_history": [
+    {
+      "at": "2026-12-23",
+      "state": "proposed",
+      "by": "agent",
+      "note": "미리 정한 여는 조건이 안 차서 마감 제안 · 사용자 비준 대기"
+    }
+  ]
+}
