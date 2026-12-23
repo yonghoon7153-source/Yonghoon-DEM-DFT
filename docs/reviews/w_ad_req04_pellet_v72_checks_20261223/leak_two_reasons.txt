@@ -1,0 +1,309 @@
+leak_two_reasons.py on the module of v7.1 (commit 8f36c9efc) and of v7.2: one run of a small bed with up to two faults, all 27 break histories
+(v7.2 = the module just before commit f0a33c695, two lines of `settle` apart from it; the comparison arm once more on the committed module: the same output)
+
+######## v7.1
+== comp · usual bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 162 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 322 · together shorter than each alone: 11
+   by the reasons of the held cells:
+      2.5 exclusion_source;bond_missing_in_dump | 4 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0', '1/1 → 2/1']
+      3.0 exclusion_source;bond_missing_in_dump | 4 pictures | fewest alive at 2.5/3.0, each alone → together: ['2/1 → 2/2', '3/1 → 3/2']
+      2.5 exclusion_source;bond_missing_in_dump;input_defect · 3.0 input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0']
+      2.5 input_defect · 3.0 exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 2/1']
+      2.5 bond_missing_in_dump;input_defect · 3.0 exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 1/1']
+      2.5 (31, 34) | 3.0 held exclusion_source;bond_missing_in_dump | alive at 2.5: ['14'] of ['14'] | at 3.0: ['14'] of ['1', '14', '4']
+      2.5 (31, 34, 36) | 3.0 held exclusion_source;bond_missing_in_dump | alive at 2.5: ['146'] of ['146'] | at 3.0: ['14', '146', '16', '46'] of ['1', '14', '146', '16', '4', '46', '6']
+      2.5 (31, 36) | 3.0 held exclusion_source;bond_missing_in_dump | alive at 2.5: ['16'] of ['16'] | at 3.0: ['16'] of ['1', '16', '6']
+      2.5 (34, 36) | 3.0 held exclusion_source;bond_missing_in_dump | alive at 2.5: ['46'] of ['46'] | at 3.0: ['46'] of ['4', '46', '6']
+      2.5 held exclusion_source;bond_missing_in_dump | 3.0 () | alive at 2.5: ['14', '146', '16', '46'] of ['1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-'] of ['-']
+      2.5 held exclusion_source;bond_missing_in_dump | 3.0 (31,) | alive at 2.5: ['14', '146', '16'] of ['1', '14', '146', '16'] | at 3.0: ['1'] of ['1']
+      2.5 held exclusion_source;bond_missing_in_dump | 3.0 (34,) | alive at 2.5: ['14', '146', '46'] of ['14', '146', '4', '46'] | at 3.0: ['4'] of ['4']
+      2.5 held exclusion_source;bond_missing_in_dump | 3.0 (36,) | alive at 2.5: ['146', '16', '46'] of ['146', '16', '46', '6'] | at 3.0: ['6'] of ['6']
+      2.5 held exclusion_source;bond_missing_in_dump;input_defect | 3.0 held input_defect | alive at 2.5: ['14', '146', '16', '46'] of ['1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held input_defect | 3.0 held exclusion_source;bond_missing_in_dump;input_defect | alive at 2.5: ['14', '146', '16', '46'] of ['1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['14', '146', '16', '4', '46', '6'] of ['1', '14', '146', '16', '4', '46', '6']
+      2.5 held bond_missing_in_dump;input_defect | 3.0 held exclusion_source;bond_missing_in_dump;input_defect | alive at 2.5: ['14', '146', '16', '4', '46', '6'] of ['1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['14', '146', '16', '4', '46', '6'] of ['1', '14', '146', '16', '4', '46', '6']
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+      2.5 bond_missing_in_dump: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+      3.0 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+      3.0 bond_missing_in_dump: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+
+######## v7.2
+== comp · usual bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 184 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 169 · together shorter than each alone: 0
+   by the reasons of the held cells:
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+
+######## v7.1
+== 0.28 · usual bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 233 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 336 · together shorter than each alone: 50
+   by the reasons of the held cells:
+      2.5 no_hold_end_dump;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_normal_na;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_hold_end_dump;wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_normal_na;wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/1']
+      2.5 wcheck_normal_na;wcheck_tech_hold · 3.0 wcheck_tech_hold;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 S4_not_settled;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;exclusion_source · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/1']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0']
+      2.5 wcheck_tech_hold;survivor_mismatch · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 2/2']
+      2.5 S4_not_settled;wcheck_tech_hold · 3.0 prior_hold_unsettled;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump · 3.0 prior_hold_unsettled;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 area_source_invalid;wcheck_tech_hold · 3.0 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump · 3.0 area_source_invalid;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 coefficient_mismatch;wcheck_tech_hold · 3.0 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump · 3.0 coefficient_mismatch;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 face_list_open;wcheck_tech_hold · 3.0 face_list_open;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 face_list_open;wcheck_tech_hold;bond_missing_in_dump · 3.0 face_list_open;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 force_source_unqualified;wcheck_tech_hold · 3.0 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump · 3.0 force_source_unqualified;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_S3_reference_dump;wcheck_tech_hold · 3.0 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump · 3.0 no_S3_reference_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_hold_end_dump;wcheck_tech_hold · 3.0 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump · 3.0 no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_fail;wcheck_tech_hold · 3.0 wcheck_fail;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/1']
+      2.5 wcheck_fail;wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_fail;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 S4_not_settled;no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0']
+      2.5 wcheck_tech_hold;exclusion_source;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 2/1']
+      2.5 wcheck_tech_hold;survivor_mismatch;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 0/0']
+      2.5 S4_not_settled;wcheck_tech_hold;input_defect · 3.0 prior_hold_unsettled;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 area_source_invalid;wcheck_tech_hold;input_defect · 3.0 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 coefficient_mismatch;wcheck_tech_hold;input_defect · 3.0 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 face_list_open;wcheck_tech_hold;input_defect · 3.0 face_list_open;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 force_source_unqualified;wcheck_tech_hold;input_defect · 3.0 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_S3_reference_dump;wcheck_tech_hold;input_defect · 3.0 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_hold_end_dump;wcheck_tech_hold;input_defect · 3.0 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 1/1']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/0']
+      2.5 held no_hold_end_dump;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held no_hold_end_dump;wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['146'] of ['146'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_tech_hold | 3.0 held wcheck_tech_hold;survivor_mismatch | alive at 2.5: ['146'] of ['146'] | at 3.0: ['-', '1', '14', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held S4_not_settled;wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held no_hold_end_dump;wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold;survivor_mismatch | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch | 3.0 held wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      2.5 wcheck_fail: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      2.5 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+      3.0 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      3.0 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+
+######## v7.2
+== 0.28 · usual bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 257 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 221 · together shorter than each alone: 2
+   by the reasons of the held cells:
+      2.5 no_hold_end_dump;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_normal_na;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 held no_hold_end_dump;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      2.5 wcheck_fail: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      3.0 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+
+######## v7.1
+== 0.28 · whole bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 240 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 344 · together shorter than each alone: 48
+   by the reasons of the held cells:
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_hold_end_dump;wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_normal_na;wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/1']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 S4_not_settled;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;exclusion_source · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/1']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0']
+      2.5 wcheck_tech_hold;survivor_mismatch · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 2/2']
+      2.5 S4_not_settled;wcheck_tech_hold · 3.0 prior_hold_unsettled;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump · 3.0 prior_hold_unsettled;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 area_source_invalid;wcheck_tech_hold · 3.0 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump · 3.0 area_source_invalid;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 coefficient_mismatch;wcheck_tech_hold · 3.0 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump · 3.0 coefficient_mismatch;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 face_list_open;wcheck_tech_hold · 3.0 face_list_open;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 face_list_open;wcheck_tech_hold;bond_missing_in_dump · 3.0 face_list_open;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 force_source_unqualified;wcheck_tech_hold · 3.0 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump · 3.0 force_source_unqualified;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_S3_reference_dump;wcheck_tech_hold · 3.0 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump · 3.0 no_S3_reference_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_hold_end_dump;wcheck_tech_hold · 3.0 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump · 3.0 no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_fail;wcheck_tech_hold · 3.0 wcheck_fail;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_fail;wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_fail;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 S4_not_settled;no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0']
+      2.5 wcheck_tech_hold;exclusion_source;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 2/1']
+      2.5 wcheck_tech_hold;survivor_mismatch;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 0/0']
+      2.5 S4_not_settled;wcheck_tech_hold;input_defect · 3.0 prior_hold_unsettled;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 area_source_invalid;wcheck_tech_hold;input_defect · 3.0 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 coefficient_mismatch;wcheck_tech_hold;input_defect · 3.0 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 face_list_open;wcheck_tech_hold;input_defect · 3.0 face_list_open;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 force_source_unqualified;wcheck_tech_hold;input_defect · 3.0 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_S3_reference_dump;wcheck_tech_hold;input_defect · 3.0 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_hold_end_dump;wcheck_tech_hold;input_defect · 3.0 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_fail;wcheck_tech_hold;input_defect · 3.0 wcheck_fail;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 1/1']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/0']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held no_hold_end_dump;wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['146'] of ['146'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held S4_not_settled;wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held no_hold_end_dump;wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold;survivor_mismatch | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch | 3.0 held wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;exclusion_source | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;exclusion_source;bond_missing_in_dump | 3.0 held wcheck_tech_hold | alive at 2.5: ['14', '146', '16', '46'] of ['1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;survivor_mismatch | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      2.5 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+      3.0 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      3.0 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+
+######## v7.2
+== 0.28 · whole bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 268 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 227 · together shorter than each alone: 0
+   by the reasons of the held cells:
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      3.0 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+
+######## v7.1
+== 0.56 · usual bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 247 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 336 · together shorter than each alone: 50
+   by the reasons of the held cells:
+      2.5 no_hold_end_dump;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_normal_na;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_hold_end_dump;wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_normal_na;wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/1']
+      2.5 wcheck_normal_na;wcheck_tech_hold · 3.0 wcheck_tech_hold;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 S4_not_settled;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_tech_hold;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;exclusion_source · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/1']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump · 3.0 wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0']
+      2.5 wcheck_tech_hold;survivor_mismatch · 3.0 wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 wcheck_tech_hold · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 2/2']
+      2.5 S4_not_settled;wcheck_tech_hold · 3.0 prior_hold_unsettled;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump · 3.0 prior_hold_unsettled;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 area_source_invalid;wcheck_tech_hold · 3.0 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump · 3.0 area_source_invalid;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 coefficient_mismatch;wcheck_tech_hold · 3.0 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump · 3.0 coefficient_mismatch;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 face_list_open;wcheck_tech_hold · 3.0 face_list_open;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 face_list_open;wcheck_tech_hold;bond_missing_in_dump · 3.0 face_list_open;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 force_source_unqualified;wcheck_tech_hold · 3.0 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump · 3.0 force_source_unqualified;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_S3_reference_dump;wcheck_tech_hold · 3.0 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump · 3.0 no_S3_reference_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_hold_end_dump;wcheck_tech_hold · 3.0 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/1']
+      2.5 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump · 3.0 no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_fail;wcheck_tech_hold · 3.0 wcheck_fail;wcheck_tech_hold;bond_missing_in_dump | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/1']
+      2.5 wcheck_fail;wcheck_tech_hold;bond_missing_in_dump · 3.0 wcheck_fail;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_tech_hold;bond_missing_in_dump · 3.0 S4_not_settled;no_hold_end_dump;wcheck_tech_hold | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 2/0']
+      2.5 wcheck_tech_hold;exclusion_source;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 S4_not_settled;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;input_defect · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 2/1']
+      2.5 wcheck_tech_hold;survivor_mismatch;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 0/0']
+      2.5 S4_not_settled;wcheck_tech_hold;input_defect · 3.0 prior_hold_unsettled;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 area_source_invalid;wcheck_tech_hold;input_defect · 3.0 area_source_invalid;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 coefficient_mismatch;wcheck_tech_hold;input_defect · 3.0 coefficient_mismatch;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 face_list_open;wcheck_tech_hold;input_defect · 3.0 face_list_open;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 force_source_unqualified;wcheck_tech_hold;input_defect · 3.0 force_source_unqualified;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_S3_reference_dump;wcheck_tech_hold;input_defect · 3.0 no_S3_reference_dump;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 no_hold_end_dump;wcheck_tech_hold;input_defect · 3.0 no_hold_end_dump;wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['0/0 → 1/0']
+      2.5 wcheck_tech_hold;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/1 → 1/1']
+      2.5 wcheck_tech_hold;exclusion_source;bond_missing_in_dump;input_defect · 3.0 wcheck_tech_hold;bond_missing_in_dump;input_defect | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['1/0 → 1/0']
+      2.5 held no_hold_end_dump;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held no_hold_end_dump;wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_tech_hold | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['146'] of ['146'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_tech_hold | 3.0 held wcheck_tech_hold;survivor_mismatch | alive at 2.5: ['146'] of ['146'] | at 3.0: ['-', '1', '14', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held S4_not_settled;wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held no_hold_end_dump;wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold;bond_missing_in_dump | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump | 3.0 held wcheck_tech_hold;survivor_mismatch | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_tech_hold;bond_missing_in_dump;survivor_mismatch | 3.0 held wcheck_tech_hold | alive at 2.5: ['1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6'] | at 3.0: ['-', '1', '14', '146', '16', '4', '46', '6'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      2.5 wcheck_fail: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      2.5 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+      3.0 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      3.0 exclusion_source: alive can be ['1', '14', '146', '16', '4', '46', '6'] not ['-']
+
+######## v7.2
+== 0.56 · usual bed · 66 faults of the run, 6 of the others · 2629 sets of at most two · 44452 worlds (26531 do not apply) · 265 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 221 · together shorter than each alone: 2
+   by the reasons of the held cells:
+      2.5 no_hold_end_dump;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 wcheck_normal_na;wcheck_fail · 3.0 wcheck_fail | 1 pictures | fewest alive at 2.5/3.0, each alone → together: ['3/0 → 3/3']
+      2.5 held no_hold_end_dump;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+      2.5 held wcheck_normal_na;wcheck_fail | 3.0 held wcheck_fail | alive at 2.5: ['146'] of ['146'] | at 3.0: ['146'] of ['-', '1', '14', '146', '16', '4', '46', '6']
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      2.5 wcheck_fail: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      3.0 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+
+######## extra: wcheck_fail and wcheck_tech_hold as one word too (option merged; not in the module)
+== 0.28 · usual bed · 66 faults of the run, 7 of the others · 2702 sets of at most two · 46009 worlds (26945 do not apply) · 298 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+B  outside pictures of the run with two reasons or more: 201 · together shorter than each alone: 0
+   by the reasons of the held cells:
+   what one reason alone says (alive at the end of that hold, as last digits; all = nothing):
+      2.5 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+      3.0 wcheck_normal_na: alive can be ['146'] not ['-', '1', '14', '16', '4', '46', '6']
+
+######## extra: every fault of the run with every fault of the third main run, W 0.11 (option third, part A only)
+== 0.28 · whole bed · 66 faults of the run, 14 of the others · 924 sets of at most two · 19152 worlds (5796 do not apply) · 190 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+== 0.28 · usual bed · 66 faults of the run, 14 of the others · 924 sets of at most two · 19152 worlds (5796 do not apply) · 176 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults
+== comp · usual bed · 66 faults of the run, 14 of the others · 924 sets of at most two · 19152 worlds (5796 do not apply) · 136 s
+A  own copies and reasons the same, something else that leaves differs: 0 sets of faults

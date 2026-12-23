@@ -1,0 +1,22 @@
+../w_ad_req04_pellet_v71_recheck_20261223/second_reading.py . 1 1500   (not changed; it knows the rule of v7.1)
+{'beds': 1500, 'cells': 12000, 'bed held': 889, 'GO': 3320, 'HOLD': 7996, 'N/A': 684} | different: 83 | kinds of defects: 55 least used 35
+(second_reading_v72.py . 1 1500 none) beds that differ: [5, 23, 26, 27, 34, 54, 58, 96, 167, 176, 180, 205, 208, 277, 320, 334, 337, 342, 359, 399, 402, 404, 455, 464, 483, 496, 513, 569, 576, 599, 606, 692, 707, 728, 731, 741, 744, 760, 768, 772, 777, 788, 789, 850, 859, 864, 886, 912, 932, 937, 940, 951, 955, 974, 1000, 1008, 1013, 1023, 1056, 1060, 1061, 1064, 1098, 1099, 1106, 1107, 1165, 1216, 1228, 1233, 1255, 1271, 1285, 1301, 1314, 1329, 1335, 1365, 1373, 1456, 1478, 1488, 1493]
+
+second_reading_v72.py . 1 1500 half   (the rule about a component that only some bonds have replaced)
+DIFF 359 ['main 0.11 3p0 source fails', 'comp 0.11 3p0 event twice, other step', 'main 0.11 2p5 forces None', 'comp 0.11 3p0 dump sha']
+     (('main', '10', '211', '0.11'), 'hold_2p5') text -> module ('HOLD', 'N/A')
+     (('main', '10', '211', '0.11'), 'hold_3p0') text -> module ('HOLD', 'N/A')
+     (('main', '10', '211', '0.28'), 'hold_2p5') text -> module ('HOLD', 'GO')
+     (('main', '10', '211', '0.28'), 'hold_3p0') text -> module ('HOLD', 'GO')
+     (('main', '10', '211', '0.56'), 'hold_2p5') text -> module ('HOLD', 'GO')
+     (('main', '10', '211', '0.56'), 'hold_3p0') text -> module ('HOLD', 'GO')
+     wcheck_tech_hold text -> module (['not seen'], False)
+{'beds': 1500, 'cells': 12000, 'bed held': 960, 'GO': 2941, 'HOLD': 8412, 'N/A': 647} | different: 1 | kinds of defects: 55 least used 35
+beds that differ: [359]
+
+second_reading_v72.py . SEED BEDS both   (and the exemption of R471A-P203)
+seed 1, 1500 beds: {'beds': 1500, 'cells': 12000, 'bed held': 959, 'GO': 2945, 'HOLD': 8406, 'N/A': 649} | different: 0 | kinds of defects: 55 least used 35
+seed 2, 2500 beds: {'beds': 2500, 'cells': 20000, 'bed held': 1617, 'GO': 4685, 'N/A': 1197, 'HOLD': 14118} | different: 0 | kinds of defects: 55 least used 49
+seed 3, 2500 beds: {'beds': 2500, 'cells': 20000, 'bed held': 1660, 'GO': 4468, 'N/A': 1059, 'HOLD': 14473} | different: 0 | kinds of defects: 55 least used 56
+seed 4, 2500 beds: {'beds': 2500, 'cells': 20000, 'bed held': 1650, 'GO': 4539, 'N/A': 1044, 'HOLD': 14417} | different: 0 | kinds of defects: 55 least used 60
+seed 5, 2500 beds: {'beds': 2500, 'cells': 20000, 'bed held': 1611, 'HOLD': 14153, 'GO': 4728, 'N/A': 1119} | different: 0 | kinds of defects: 55 least used 43

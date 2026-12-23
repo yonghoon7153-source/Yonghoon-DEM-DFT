@@ -1,0 +1,182 @@
+one_place_v72.py: 175 small changes, one at a time, on the lines of the module that v7.2 wrote (L = line in commit f0a33c695), and the first test that fails
+
+First run on commit f0a33c695: 168 caught.  For the other seven (marked *) the only hit was the test that reads the text of the module, which fails for every module written back from its syntax tree: no real hit.
+Five of them were gaps of the tests, filled since (both faults at once in `settle`, no bond between inner cells, a half-read table without a dump, one radius written in two ways, one face number on two pairs);
+two mean the same (which of two whole numbers is smaller does not depend on their type).  The tool now carries the old text along as a comment, and the module written back without a change passes the whole file.
+
+  0  caught     L65 | number 1 + 1 | test_V72C103_a_cell_closes_in_exact_fractions
+  1  caught     L65 | number 10 + 1 | test_V72C103_a_cell_closes_in_exact_fractions
+  2  caught     L65 | number 12 + 1 | test_V72C103_a_cell_closes_in_exact_fractions
+  3  caught     L432 | exact dropped: exact(A) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+  4  caught     L433 | Mult turned: a * exact(x) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+  5  caught     L433 | exact dropped: exact(x) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+  6  caught     L434 | number 1 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+  7  caught     L434 | number 1 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+  8  caught     L436 | statement dropped: part[p][k].append(sign * v[k]) | test_V72C103_a_cell_closes_in_exact_fractions
+  9  caught     L436 | Mult turned: sign * v[k] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 10  caught     L440 | number 3 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 11  caught     L441 | and/or turned: not total or any((abs(_sum(sums[k])) > tol * total for k in range(2 if cells[p] else 3))) | test_V72C103_a_cell_closes_in_exact_fractions
+ 12  caught     L441 | part 1 dropped: not total or any((abs(_sum(sums[k])) > tol * total for k in range(2 if cells[p] else 3))) | test_G3_PA07_every_face_is_missed
+ 13  caught     L441 | part 2 dropped: not total or any((abs(_sum(sums[k])) > tol * total for k in range(2 if cells[p] else 3))) | test_V72C103_a_cell_closes_in_exact_fractions
+ 14  caught     L441 | not dropped: not total | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 15  caught     L441 | Gt -> GtE: abs(_sum(sums[k])) > tol * total | test_V72C103_a_cell_closes_in_exact_fractions
+ 16  caught     L441 | Mult turned: tol * total | test_V72C103_a_cell_closes_in_exact_fractions
+ 17  caught     L441 | sides turned: 2 if cells[p] else 3 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 18  caught     L441 | number 2 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 19  caught     L441 | number 3 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 20  caught     L652 | _step dropped: _step(step) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 21  caught     L652 | number 0 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 22  caught     L652 | number 0 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 23* caught     L653 | Add turned: sum((1 for r in rows if r[0] is None)) + (start is not None and _step(start) is None) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 24  caught     L653 | number 1 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 25  caught     L653 | Is -> IsNot: r[0] is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 26  caught     L653 | number 0 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 27  caught     L653 | and/or turned: start is not None and _step(start) is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 28  caught     L653 | part 1 dropped: start is not None and _step(start) is None | test_PA71_03_the_S3_step_is_a_whole_number
+ 29  caught     L653 | part 2 dropped: start is not None and _step(start) is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 30  caught     L653 | IsNot -> Is: start is not None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 31  caught     L653 | Is -> IsNot: _step(start) is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 32  caught     L653 | _step dropped: _step(start) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 33  caught     L655 | statement dropped: raise WeakBoundaryError('record_step', counts={'not_a_step': odd}) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 34  caught     L656 | _step dropped: _step(start) | test_V72C102_a_step_says_the_same_in_every_integer_type
+ 35  caught     L712 | In -> NotIn: None in p | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 36  caught     L714 | continue -> pass | test_V72A203_no_forces_from_a_source_that_failed_its_test
+ 37  caught     L715 | In -> NotIn: b in inside | test_V72A301_another_W_of_the_bed_shows_a_hold_without_breaks
+ 38* caught     L715 | number 0 + 1 | test_V72C101_what_counts_as_there
+ 39  caught     L716 | sides turned: 'na' if not D else 'exceed' if max((abs(p - q) for p, q in both.values())) * 200 > D else 'pass' | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 40  caught     L716 | not dropped: not D | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 41  caught     L716 | sides turned: 'exceed' if max((abs(p - q) for p, q in both.values())) * 200 > D else 'pass' | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 42  caught     L716 | Gt -> GtE: max((abs(p - q) for p, q in both.values())) * 200 > D | test_V72C101_an_excess_is_not_lost_with_one_value
+ 43  caught     L716 | Mult turned: max((abs(p - q) for p, q in both.values())) * 200 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 44  caught     L716 | Sub turned: p - q | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 45  caught     L716 | number 200 + 1 | test_V72C101_an_excess_is_not_lost_with_one_value
+ 46  caught     L773 | returns None: return int(x) if _is_step(x) else None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 47  caught     L773 | sides turned: int(x) if _is_step(x) else None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 48  caught     L889 | statement dropped: c.defect(exc.reason, sum(exc.counts.values()) or 1) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 49  caught     L889 | and/or turned: sum(exc.counts.values()) or 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 50  caught     L889 | part 1 dropped: sum(exc.counts.values()) or 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 51  caught     L889 | part 2 dropped: sum(exc.counts.values()) or 1 | test_G3_area_source
+ 52  caught     L889 | number 1 + 1 | test_G3_area_source
+ 53  caught     L935 | _step dropped: _step(c.ri.S3_step) | test_PA71_03_the_S3_step_is_a_whole_number
+ 54  caught     L947 | _step dropped: _step(h.dump_step) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 55  caught     L948 | and/or turned: at is None and h.dump_step is not None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 56  caught     L948 | part 1 dropped: at is None and h.dump_step is not None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 57  caught     L948 | part 2 dropped: at is None and h.dump_step is not None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 58  caught     L948 | Is -> IsNot: at is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 59  caught     L948 | IsNot -> Is: h.dump_step is not None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 60  caught     L950 | statement dropped: c.defect('dump_step') | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 61  caught     L951 | and/or turned: c.end[s] is None or not _is_sha(h.dump_sha256) or (not odd and at != c.end[s]) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 62  caught     L951 | part 1 dropped: c.end[s] is None or not _is_sha(h.dump_sha256) or (not odd and at != c.end[s]) | test_G2_force_source_and_dumps
+ 63  caught     L951 | part 2 dropped: c.end[s] is None or not _is_sha(h.dump_sha256) or (not odd and at != c.end[s]) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 64  caught     L951 | part 3 dropped: c.end[s] is None or not _is_sha(h.dump_sha256) or (not odd and at != c.end[s]) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 65  caught     L951 | Is -> IsNot: c.end[s] is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 66  caught     L951 | not dropped: not _is_sha(h.dump_sha256) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 67  caught     L951 | and/or turned: not odd and at != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 68  caught     L951 | part 1 dropped: not odd and at != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 69  caught     L951 | part 2 dropped: not odd and at != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 70  caught     L951 | not dropped: not odd | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 71  caught     L951 | NotEq -> Eq: at != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 72  caught     L955 | and/or turned: before is not None and _step(h.records[0][0]) < before | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 73  caught     L955 | part 1 dropped: before is not None and _step(h.records[0][0]) < before | test_PA71_03_the_S3_step_is_a_whole_number
+ 74  caught     L955 | part 2 dropped: before is not None and _step(h.records[0][0]) < before | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 75  caught     L955 | IsNot -> Is: before is not None | test_G1_settling
+ 76  caught     L955 | Lt -> LtE: _step(h.records[0][0]) < before | test_G1_settling
+ 77* PASSES ALL L955 | _step dropped: _step(h.records[0][0]) |
+ 78  caught     L955 | number 0 + 1 | test_G1_settling
+ 79  caught     L955 | number 0 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 80* PASSES ALL L957 | _step dropped: _step(h.records[-1][0]) |
+ 81  caught     L957 | number 1 + 1 | test_G1_settling
+ 82  caught     L957 | number 0 + 1 | test_G1_settling
+ 83  caught     L1018 | statement dropped: c.add('face_list_open', 'original_count', abs(c.original[0] - len(c.ri.faces))) | test_V72C102_a_step_says_the_same_in_every_integer_type
+ 84  caught     L1018 | Sub turned: c.original[0] - len(c.ri.faces) | test_V72C102_a_step_says_the_same_in_every_integer_type
+ 85  caught     L1018 | number 0 + 1 | test_V72C102_a_step_says_the_same_in_every_integer_type
+ 86  caught     L1055 | _step dropped: _step(ri.S3_step) | test_PA71_03_the_S3_step_is_a_whole_number
+ 87  caught     L1058 | sides turned: _step(e[1]) if isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and (e[0] in ids) else None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 88  caught     L1058 | and/or turned: isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and (e[0] in ids) | test_G6_exclusions_and_survivors
+ 89  caught     L1058 | part 1 dropped: isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and (e[0] in ids) | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+ 90  caught     L1058 | part 2 dropped: isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and (e[0] in ids) | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+ 91  caught     L1058 | part 3 dropped: isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and (e[0] in ids) | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+ 92  caught     L1058 | part 4 dropped: isinstance(e, (tuple, list)) and len(e) == 2 and _is_id(e[0]) and (e[0] in ids) | test_G6_exclusions_and_survivors
+ 93  caught     L1058 | Eq -> NotEq: len(e) == 2 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 94  caught     L1058 | number 2 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 95  caught     L1058 | number 0 + 1 | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+ 96  caught     L1058 | In -> NotIn: e[0] in ids | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 97  caught     L1058 | number 0 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 98  caught     L1058 | _step dropped: _step(e[1]) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+ 99  caught     L1058 | number 1 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+100  caught     L1059 | and/or turned: at is not None and (s3 is None or at > s3) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+101  caught     L1059 | part 1 dropped: at is not None and (s3 is None or at > s3) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+102  caught     L1059 | part 2 dropped: at is not None and (s3 is None or at > s3) | test_G6_exclusions_and_survivors
+103  caught     L1059 | IsNot -> Is: at is not None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+104  caught     L1059 | and/or turned: s3 is None or at > s3 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+105  caught     L1059 | part 1 dropped: s3 is None or at > s3 | test_PA71_03_the_S3_step_is_a_whole_number
+106  caught     L1059 | part 2 dropped: s3 is None or at > s3 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+107  caught     L1059 | Is -> IsNot: s3 is None | test_G6_exclusions_and_survivors
+108  caught     L1059 | Gt -> GtE: at > s3 | test_G6_exclusions_and_survivors
+109  caught     L1060 | statement dropped: steps.setdefault(e[0], []).append(at) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+110  caught     L1060 | number 0 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+111  caught     L1113 | and/or turned: 'no_hold_end_dump' in c.why[s] or c.end[s] is None or _step(c.ri.holds[s].dump_step) != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+112* caught     L1113 | part 1 dropped: 'no_hold_end_dump' in c.why[s] or c.end[s] is None or _step(c.ri.holds[s].dump_step) != c.end[s] | test_V72C101_what_counts_as_there
+113  caught     L1113 | part 2 dropped: 'no_hold_end_dump' in c.why[s] or c.end[s] is None or _step(c.ri.holds[s].dump_step) != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+114  caught     L1113 | part 3 dropped: 'no_hold_end_dump' in c.why[s] or c.end[s] is None or _step(c.ri.holds[s].dump_step) != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+115  caught     L1113 | In -> NotIn: 'no_hold_end_dump' in c.why[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+116  caught     L1113 | Is -> IsNot: c.end[s] is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+117  caught     L1113 | NotEq -> Eq: _step(c.ri.holds[s].dump_step) != c.end[s] | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+118  caught     L1113 | _step dropped: _step(c.ri.holds[s].dump_step) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+119  caught     L1116 | and/or turned: 'force_source_unqualified' in c.why[s] and (given is None or (rows is not None and all((row == [(None, '')] *  | test_V72A203_no_forces_from_a_source_that_failed_its_test
+120  caught     L1116 | part 1 dropped: 'force_source_unqualified' in c.why[s] and (given is None or (rows is not None and all((row == [(None, '')] *  | test_V72A203_no_forces_from_a_source_that_failed_its_test
+121  caught     L1116 | part 2 dropped: 'force_source_unqualified' in c.why[s] and (given is None or (rows is not None and all((row == [(None, '')] *  | test_V72A203_no_forces_from_a_source_that_failed_its_test
+122  caught     L1116 | In -> NotIn: 'force_source_unqualified' in c.why[s] | test_V72A203_no_forces_from_a_source_that_failed_its_test
+123  caught     L1116 | and/or turned: given is None or (rows is not None and all((row == [(None, '')] * 4 for row in rows.values()))) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+124  caught     L1116 | part 1 dropped: given is None or (rows is not None and all((row == [(None, '')] * 4 for row in rows.values()))) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+125  caught     L1116 | part 2 dropped: given is None or (rows is not None and all((row == [(None, '')] * 4 for row in rows.values()))) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+126  caught     L1116 | Is -> IsNot: given is None | test_V72A203_no_forces_from_a_source_that_failed_its_test
+127  caught     L1116 | and/or turned: rows is not None and all((row == [(None, '')] * 4 for row in rows.values())) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+128  caught     L1116 | part 1 dropped: rows is not None and all((row == [(None, '')] * 4 for row in rows.values())) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+129  caught     L1116 | part 2 dropped: rows is not None and all((row == [(None, '')] * 4 for row in rows.values())) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+130  caught     L1116 | IsNot -> Is: rows is not None | test_V72A203_no_forces_from_a_source_that_failed_its_test
+131  caught     L1116 | Eq -> NotEq: row == [(None, '')] * 4 | test_V72A203_no_forces_from_a_source_that_failed_its_test
+132  caught     L1116 | Mult turned: [(None, '')] * 4 | test_V72A203_no_forces_from_a_source_that_failed_its_test
+133  caught     L1116 | number 4 + 1 | test_V72A203_no_forces_from_a_source_that_failed_its_test
+134  caught     L1117 | statement dropped: c.unseen.discard(s) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+135  caught     L1118 | continue -> pass | test_V72A203_no_forces_from_a_source_that_failed_its_test
+136  caught     L1120 | Is -> IsNot: given is None | test_V72A203_no_forces_from_a_source_that_failed_its_test
+137  caught     L1126 | BitAnd turned: live & set(rows) - torn | test_V72A203_no_forces_from_a_source_that_failed_its_test
+138  caught     L1126 | Sub turned: set(rows) - torn | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+139  caught     L1127 | and/or turned: rows[b][k][0] is None and rows[b][k][1] != 'nonfinite' | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+140  caught     L1127 | part 1 dropped: rows[b][k][0] is None and rows[b][k][1] != 'nonfinite' | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+141  caught     L1127 | part 2 dropped: rows[b][k][0] is None and rows[b][k][1] != 'nonfinite' | test_V72C101_what_counts_as_there
+142  caught     L1127 | Is -> IsNot: rows[b][k][0] is None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+143  caught     L1127 | number 0 + 1 | test_V72A203_no_forces_from_a_source_that_failed_its_test
+144  caught     L1127 | NotEq -> Eq: rows[b][k][1] != 'nonfinite' | test_V72A203_no_forces_from_a_source_that_failed_its_test
+145  caught     L1127 | number 1 + 1 | test_V72A203_no_forces_from_a_source_that_failed_its_test
+146  caught     L1127 | number 4 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+147  caught     L1128 | Lt -> LtE: 0 < len(x) < len(here) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+148  caught     L1128 | Lt -> LtE: 0 < len(x) < len(here) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+149  caught     L1128 | number 0 + 1 | test_V72C101_a_component_is_there_for_every_living_bond_or_for_none
+150  caught     L1129 | number 0 + 1 | test_V72A203_no_forces_from_a_source_that_failed_its_test
+151  caught     L1139 | statement dropped: c.defect(f'partly_read_{comp}', n) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+152  caught     L1140 | and/or turned: torn or part | test_V72A203_no_forces_from_a_source_that_failed_its_test
+153  caught     L1140 | part 1 dropped: torn or part | test_V72A203_no_forces_from_a_source_that_failed_its_test
+154  caught     L1140 | part 2 dropped: torn or part | test_V72A203_no_forces_from_a_source_that_failed_its_test
+155  caught     L1258 | sides turned: exact(b.a_req_um) if _positive(b.a_req_um) else None | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+156* caught     L1258 | exact dropped: exact(b.a_req_um) | test_V72A202_only_radii_that_can_be_read_show_two_bonds
+157  caught     L1260 | Sub turned: len(ids) - 1 | test_V72A202_only_radii_that_can_be_read_show_two_bonds
+158  caught     L1260 | number 1 + 1 | test_V72A202_only_radii_that_can_be_read_show_two_bonds
+159  caught     L1260 | not dropped: not any((len({m[b][1] for b in ids if m.get(b, ('',))[0] == ij} - {None}) == len(ids) for m in lists)) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+160  caught     L1260 | Eq -> NotEq: len({m[b][1] for b in ids if m.get(b, ('',))[0] == ij} - {None}) == len(ids) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+161  caught     L1260 | Sub turned: {m[b][1] for b in ids if m.get(b, ('',))[0] == ij} - {None} | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+162  caught     L1260 | number 1 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+163  caught     L1260 | Eq -> NotEq: m.get(b, ('',))[0] == ij | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+164  caught     L1260 | number 0 + 1 | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+165  caught     L1261 | and/or turned: double and lists | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+166  caught     L1261 | part 1 dropped: double and lists | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+167  caught     L1261 | part 2 dropped: double and lists | test_PA71_10_the_comparison_arm_has_one_radius
+168  caught     L1500 | statement dropped: kept.append(dict(line, reasons=';'.join(why))) | test_V72C104_one_word_outside_three_names_inside
+169  caught     L1508 | returns None: return Package(files, _csv(TABLE_COLUMNS, inside), _csv(INSIDE_VERDICT_COLUMNS, kept)) | test_V72A301_another_W_of_the_bed_shows_a_hold_without_breaks
+170  caught     L1561 | and/or turned: len({r.face.face_id for r in out}) != len(out) or len({(r.face.i, r.face.j) for r in out}) != len(out) | test_V72A301_one_pair_twice_in_a_copy
+171* caught     L1561 | part 1 dropped: len({r.face.face_id for r in out}) != len(out) or len({(r.face.i, r.face.j) for r in out}) != len(out) | test_V72A301_one_pair_twice_in_a_copy
+172  caught     L1561 | part 2 dropped: len({r.face.face_id for r in out}) != len(out) or len({(r.face.i, r.face.j) for r in out}) != len(out) | test_V72A301_one_pair_twice_in_a_copy
+173  caught     L1561 | NotEq -> Eq: len({r.face.face_id for r in out}) != len(out) | test_V72A301_another_W_of_the_bed_shows_a_hold_without_breaks
+174  caught     L1561 | NotEq -> Eq: len({(r.face.i, r.face.j) for r in out}) != len(out) | test_V72A301_another_W_of_the_bed_shows_a_hold_without_breaks
+caught 173 of 175, the same in meaning 2 (77, 80)

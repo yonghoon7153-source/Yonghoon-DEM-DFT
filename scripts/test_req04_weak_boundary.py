@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""W_ad request 4 pellet registration v7.1 — tests for scripts/req04_weak_boundary.py.
+"""W_ad request 4 pellet registration v7.2 — tests for scripts/req04_weak_boundary.py.
 
     python3 scripts/test_req04_weak_boundary.py            # all tests
     python3 scripts/test_req04_weak_boundary.py --selftest # same (inventory entry point)
@@ -8,7 +8,8 @@
 
 No server, no DEM run, no measured value: every input below is made up or is one of the reviewers' hand examples.
 Test names carry the finding: C101 = R4V6C-P101 (Codex), A103 = R4V6A-P103 (Antigravity), PA01 = PA7-01 (attack review of v7);
-V71C101 = R4V7C-P101 and V71A201 = R4V7A-P201 (the two reviews of v7, fixed in v7.1).
+V71C101 = R4V7C-P101 and V71A201 = R4V7A-P201 (the two reviews of v7, fixed in v7.1); PA71_01 = PA71-01 (attack review of v7.1);
+V72C101 = R471C-P101 and V72A201 = R471A-P201 (the two reviews of v7.1, fixed in v7.2).
 `v6_*` = the rule as v6 wrote it, kept here so that each counterexample shows the wrong answer of the old rule next to the right one.
 `Text` = the whole output once more, written from the registration text alone, without any function of the module.
 """
@@ -514,9 +515,10 @@ def examples():
 
     # v7.1: the counterexamples of the two reviews of v7
     say("30", "unbonded share in the sentence: " + " | ".join(f"{a} of {b} -> {wb._percent(F(a), F(b))}" for a, b in ((1, 5001), (1, 2112), (2111, 2112), (0, 2112), (2112, 2112), (1, 2))))
-    fs = lambda b2, b3: {b: (F(1), v, F(1), F(1)) for b, v in ((1, F("0.80008")), (2, F(b2)), (3, b3 if b3 is None else F(b3)))}                  # noqa: E731
+    fs = lambda b2: {b: (F(1), v if v is None else F(v), F(1), F(1)) for b, v in ((1, b2 and "0.80008"), (2, b2), (3, b2 and "0.7"))}                  # noqa: E731
     say("31", f"W check of F_s, inner maximum 0.80008, allowed difference {float(F('0.80008') / 200)}: " + " | ".join(
-        f"boundary bond off by {d}, another one {'read' if b3 else 'not read'}: {wb.compare_pair(fs('0.9', '0.7'), fs(str(Decimal('0.9') + Decimal(d)), b3), [1])['Fs']}" for d in ("0.004000401", "0.0040004") for b3 in ("0.7", None)))
+        f"boundary bond off by {d}: {wb.compare_pair(fs('0.9'), fs(str(Decimal('0.9') + Decimal(d))), [1])['Fs']}" for d in ("0.004000401", "0.0040004"))
+        + f" | F_s of no bond of one run read: {wb.compare_pair(fs('0.9'), fs(None), [1])['Fs']}")
     cut = [F(x) for x in ("0.25", "0.11", "0.05")]
     say("32", f"three faces of 0.25, 0.11, 0.05 um2, each narrower than its bond: cut share with exact sums {float(sum(cut) / sum(cut))} | the same with doubles {math.fsum(map(float, cut)) / float(sum(cut))!r}")
     b = wb.log_radius_bins(("0.1", "0.104040000000001"), "0.5")
@@ -527,6 +529,15 @@ def examples():
     say("35", "S3 ends at 5000, the record of 5100 is in the band: " + " | ".join(f"{note}: hold ends at {end}, {' '.join(why) or 'settled'}" for note, (end, why) in (
         ("all records", wb.settle(late, "2.5")), ("5100 lost, start not looked at", wb.settle(late[1:], "2.5")), ("5100 lost", wb.settle(late[1:], "2.5", 5000)))))
     say("36", "T_b,min/200 of a bond network whose largest used radius is " + " | ".join(f"{a} um: {map_bpm_bond(a_um=a, W_Jm2=0.11).T_b_ns * 1000 / 200:.2f} ps" for a in (0.07, 0.25)))
+
+    # v7.2: the counterexamples of the two reviews of v7.1
+    say("37", f"record of step 57700, hold of 10000 steps: ends at {wb.settle([(57700 + 100 * k, '3.0', '3.0') for k in range(101)], '3.0')[0]} | added in 16 bits {(57700 + 10000) % 65536}")
+    for u, v in (("0.9025", "0.902500000005415"), ("0.90253", "0.9025300000054152")):
+        six = [(1, k, u, n) for k, n in ((2, ("1.0", "0.0", "0.0")), (4, ("0.0", "1.0", "0.0")), (5, ("0.0", "-1.0", "0.0")), (6, ("0.0", "0.0", "1.0")), (7, ("0.0", "0.0", "-1.0")))] + [(1, 3, v, ("-1.0", "0.0", "0.0"))]
+        say("38", f"cell with five faces of {u} um2 and one of {v}: open part over area {float(abs(F(u) - F(v)) / (5 * F(u) + F(v))):.13g} in exact fractions, {abs(float(u) - float(v)) / math.fsum([float(u)] * 5 + [float(v)]):.13g} in doubles"
+                  f" -> {'open' if 1 in wb.open_cells(dict.fromkeys(range(1, 8), False), six) else 'closed'}")
+    x = wb.face_record(*two_bond_face(("0.25",), "0.19634954084936204", "0.28"), "S3", "0.28")
+    say("39", f"bond of 0.25 um on a face of 0.19634954084936204 um2, W 0.28: phi {x.phi!r}, G_face written {wb.canon(x.G)}")
     return out
 
 
@@ -1197,13 +1208,14 @@ class TestDecision(Cells):
                  {k: ("N/A", {"area_source_invalid": {"a_req_not_0.25": 3}}) for k in cells_of(comp)}, key=comp)
 
     def test_G3_requested_radii(self):
-        """All three W runs of the bed carry the same bad list, so only the radius reasons are left; every bad bond is counted."""
+        """All three W runs of the bed carry the same bad list, so only the radius reasons are left; every bad bond is counted.
+        Bonds 31 and 32 join one pair, and no main run has a radius for them that can be read: nothing shows that the comparison arm has two bonds there (V72A202)."""
         bad = {31: None, 32: "nan", 33: "0.0", 34: "-0.1", 35: "0.508", 36: "0.6", 37: "x"}
         runs = two_beds()
         for k in MAIN_BED:
             runs[k] = runs[k]._replace(bonds=tuple(b._replace(a_req_um=bad.get(b.bond_id, b.a_req_um)) for b in runs[k].bonds))
         why = {"ac_source_invalid": {"ac_missing": 1, "ac_nonfinite": 1, "ac_nonpositive": 2, "ac_ge_R": 2, "ac_not_a_number": 1}}
-        self.expect("seven bad radii", runs, {k: ("HOLD", why) for k in cells_of(*MAIN_BED)})
+        self.expect("seven bad radii", runs, {**{k: ("HOLD", why) for k in cells_of(*MAIN_BED)}, **{k: ("HOLD", {"input_defect": {"bond_twice": 1}}) for k in cells_of(WHOLE_BED[3])}})
         runs = campaign()                                      # radii 0.5035 (R 0.504) and 0.519 (R 0.52): the bin value 0.5093 no longer fits into the smaller one
         for k in MAIN_BED:
             runs[k] = runs[k]._replace(bonds=tuple(b._replace(a_req_um={31: "0.5035", 37: "0.519"}.get(b.bond_id, b.a_req_um)) for b in runs[k].bonds))
@@ -1310,8 +1322,8 @@ class TestDecision(Cells):
         self.assertEqual(got, {("0.11", "hold_2p5"): "wcheck_na_breaks", ("0.11", "hold_3p0"): "wcheck_na_breaks", ("0.28", "hold_2p5"): "pass", ("0.56", "hold_2p5"): "pass",
                                ("0.28", "hold_3p0"): "wcheck_na_breaks", ("0.56", "hold_3p0"): "wcheck_na_breaks"})
         self.expect("and that alone holds nothing", runs, {})
-        for W, partner in (("0.28", "0.56"), ("0.56", "0.28")):                                     # a run whose dump is not complete is nobody's partner
-            for change in (lambda f: {b: ((None,) + v[1:] if b == 34 else v) for b, v in f.items()}, lambda f: {**f, 77: ("1.0",) * 4}):
+        for W, partner in (("0.28", "0.56"), ("0.56", "0.28")):                                     # a run without its normal forces, or with a bond nobody made, is nobody's partner
+            for change in (lambda f: {b: (None,) + v[1:] for b, v in f.items()}, lambda f: {**f, 77: ("1.0",) * 4}):
                 k, runs = ("main",) + BED + (W,), two_beds()
                 runs[k] = with_hold(runs[k], "hold_2p5", forces=change(runs[k].holds["hold_2p5"].forces))
                 got = {(c.key[3], c.state): (c.verdict, c.checked.qual[c.state]["s4_wcheck"]) for c in wb.decide(PLAN, list(runs.values()), TESTS) if c.checked and c.key[:3] == ("main",) + BED and c.key[3] != "0.11"}
@@ -1321,8 +1333,11 @@ class TestDecision(Cells):
         two, three = cells_of(RUN)
         less = lambda s, *ids: lambda r: with_hold(r, s, forces={b: v for b, v in r.holds[s].forces.items() if b not in ids})                    # noqa: E731
         self.one("two living bonds that are not in the dump", less("hold_3p0", 34, 36), self.bed_held({"events_against_dump": 2}, {"hold_3p0": {"bond_missing_in_dump": {"": 2}}}))
-        self.one("a normal force that could not be read", lambda r: with_hold(r, "hold_3p0", forces={b: ((None,) + v[1:] if b == 34 else v) for b, v in r.holds["hold_3p0"].forces.items()}),
-                 {three: ("HOLD", {"exclusion_source": {"force_source": 1}})})
+        self.one("no normal force could be read", lambda r: with_hold(r, "hold_3p0", forces={b: (None,) + v[1:] for b, v in r.holds["hold_3p0"].forces.items()}),
+                 {three: ("HOLD", {"exclusion_source": {"force_source": 8}})})
+        part = {"input_defect": {"partly_read_Fn": 1}}
+        self.one("one normal force could not be read, the others could", lambda r: with_hold(r, "hold_3p0", forces={b: ((None,) + v[1:] if b == 34 else v) for b, v in r.holds["hold_3p0"].forces.items()}),
+                 self.bed_held({"forces_not_compared": 1}, {"hold_2p5": part, "hold_3p0": {**part, "exclusion_source": {"force_source": 1}}}))
         dead = ("main",) + BED + ("0.11",)
         more = lambda s, b: lambda r: with_hold(r, s, forces={**r.holds[s].forces, b: ("1.0",) * 4})                                             # noqa: E731
         self.one("the dump still has a bond that broke", more("hold_2p5", 33), self.bed_held({"events_against_dump": 1}, {"hold_2p5": {"survivor_mismatch": {"broken_bond_in_dump": 1}}}, key=dead), key=dead)
@@ -1842,26 +1857,33 @@ class TestV71(Case):
 
     # ── R4V7C-P101 ──
     def test_V71C101_an_excess_is_an_excess_whatever_else_is_missing(self):
-        """Inner bonds 1, 2 (D = 0.80008), boundary bonds 3, 4: the allowed difference is 0.0040004.  Component by component."""
+        """Inner bonds 1, 2 (D = 0.80008), boundary bonds 3, 4: the allowed difference is 0.0040004.  Component by component, and whichever other components a run lacks.
+
+        A component is there for every bond of a run or for none (V72C101), so 'missing' is a whole component; a run that has it for some bonds only never comes this far."""
         allowed = F("0.80008") / 200
         for k, comp in enumerate(wb.COMPONENTS):
             force = lambda *c: {b: tuple(v if m == k else F(1) for m in range(4)) for b, v in enumerate(c, 1)}                        # noqa: E731
             x = force(F("0.80008"), F("0.5"), F("0.9"), F("0.7"))
             for note, diff in (("same", F(0)), ("half the allowance", allowed / 2), ("exactly the allowance", allowed), ("just above", allowed + F(1, 10 ** 12)), ("ten times", 10 * allowed)):
                 over = diff > allowed
-                for other in ("both", "x", "y", "neither"):    # which runs could read the other boundary bond
-                    for sign in (1, -1):
-                        a = force(F("0.80008"), F("0.5"), F("0.9"), F("0.7") if other in ("both", "x") else None)
-                        b = force(F("0.80008"), F("0.5"), F("0.9") + sign * diff, F("0.7") if other in ("both", "y") else None)
-                        want = "exceed" if over else "pass" if other == "both" else "na"
-                        self.assertEqual({wb.compare_pair(p, q, [1, 2])[comp] for p, q in ((a, b), (b, a))}, {want}, (comp, note, other))
-                b = force(F("0.80008"), None, F("0.9") + diff, F("0.7"))                          # an inner bond is missing: the scale itself is not known
-                self.assertEqual({wb.compare_pair(p, q, [1, 2])[comp] for p, q in ((x, b), (b, x))}, {"na"}, (comp, note))
+                lack = lambda run, gone: {b: tuple(None if m in gone else v for m, v in enumerate(row)) for b, row in run.items()}              # noqa: E731
+                for n in range(4):
+                    for gone in itertools.combinations([m for m in range(4) if m != k], n):             # the other components that one of the runs, or both, could not read at all
+                        for sign in (1, -1):
+                            y = force(F("0.80008"), F("0.5"), F("0.9") + sign * diff, F("0.7"))
+                            for a, b in ((lack(x, gone), y), (x, lack(y, gone)), (lack(x, gone), lack(y, gone))):
+                                got = wb.compare_pair(a, b, [1, 2])
+                                self.assertEqual((got[comp], {c for c in got if got[c] == "na"}), ("exceed" if over else "pass", {wb.COMPONENTS[m] for m in gone}), (comp, note, gone))
+                                self.assertEqual(wb.compare_pair(b, a, [1, 2]), got)
+                y = force(F("0.80008"), F("0.5"), F("0.9") + diff, F("0.7"))
+                for a, b in ((lack(x, (k,)), y), (x, lack(y, (k,))), (lack(x, (k,)), lack(y, (k,)))):    # the component itself is not there: it is not compared
+                    self.assertEqual(wb.compare_pair(a, b, [1, 2])[comp], "na", (comp, note))
             zero = force(F(0), F(0), F(1), F(1))
-            self.assertEqual([wb.compare_pair(zero, force(F(0), F(0), F(2), v), [1, 2])[comp] for v in (F(1), None)], ["na", "na"])   # no scale at all
+            self.assertEqual(wb.compare_pair(zero, force(F(0), F(0), F(2), F(1)), [1, 2])[comp], "na")                                    # no scale at all
 
     def test_V71C101_the_bed_is_held_when_another_bond_could_not_be_read(self):
-        """Codex's table: W 0.28 against 0.56 in the 2.5 hold, F_s of boundary bond 36 changed, F_s of boundary bond 37 read or not."""
+        """Codex's table: W 0.28 against 0.56 in the 2.5 hold, F_s of boundary bond 36 changed, F_s of boundary bond 37 read or not.
+        A dump with F_s for all bonds but one is damaged (V72C101): the bed is held whatever 36 shows."""
         def fs(b36, lost):
             def change(r):
                 f = dict(r.holds["hold_2p5"].forces)
@@ -1873,29 +1895,27 @@ class TestV71(Case):
         for b36, over in (("0.9", False), ("0.9040004", False), ("0.904000401", True), ("1.0", True)):
             for lost in (False, True):
                 got, n = self.verdicts(self.bed(W56=fs(b36, lost)))
-                self.assertEqual((set(got.values()), len(got), n), ({("HOLD", "wcheck_fail")}, 8, 0) if over else ({("GO", "")}, 8, 24), (b36, lost))
+                want = {("HOLD", "wcheck_tech_hold"), ("HOLD", "wcheck_tech_hold;input_defect")} if lost else {("HOLD", "wcheck_fail")} if over else {("GO", "")}
+                self.assertEqual((set(got.values()), len(got), n), (want, 8, 24 if want == {("GO", "")} else 0), (b36, lost))
 
     def test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess(self):
-        """Such a run (or one whose dump has a bond nobody made) is held for itself and is nobody's partner; what it shows beyond doubt on the other bonds holds the bed all the same."""
-        def change(b36, gone, inner=False):
+        """A run without any normal force (or one whose dump has a bond nobody made) is held for itself and is nobody's partner; what it shows beyond doubt in another component holds the bed all the same."""
+        def change(b36, gone=()):
             def f(r):
-                f = dict(r.holds["hold_2p5"].forces)
-                f[36] = f[36][:1] + (b36,) + f[36][2:]
-                b = 34 if inner else 37
-                f[b] = (None,) + f[b][1:]
-                if gone:
-                    del f[b]
-                return with_hold(r, "hold_2p5", forces=f)
+                f = {b: (None,) + v[1:] for b, v in r.holds["hold_2p5"].forces.items() if b not in gone}
+                return with_hold(r, "hold_2p5", forces={**f, 36: f[36][:1] + (b36,) + f[36][2:]})
             return f
-        got, n = self.verdicts(self.bed(W56=change("1.0", False)))                                # its row is there, the number could not be read
-        self.assertEqual((got["main", "0.56", "hold_2p5"], n), (("HOLD", "wcheck_fail;exclusion_source"), 0))
-        self.assertEqual({v for k, v in got.items() if k != ("main", "0.56", "hold_2p5")}, {("HOLD", "wcheck_fail")})
-        got, n = self.verdicts(self.bed(W56=change("0.9", False)))                                # no excess: only its own cell stays
-        self.assertEqual(({k: v for k, v in got.items() if v[0] != "GO"}, n), ({("main", "0.56", "hold_2p5"): ("HOLD", "exclusion_source")}, 21))
-        for b36 in ("1.0", "0.9"):                             # its row is not there: more likely broken than unread, so there is no pair and no `fail` (PA71_07)
-            got, n = self.verdicts(self.bed(W56=change(b36, True)))
-            self.assertEqual((got["main", "0.56", "hold_2p5"], n), (("HOLD", "wcheck_tech_hold;bond_missing_in_dump"), 0))
-            self.assertEqual({v for k, v in got.items() if k != ("main", "0.56", "hold_2p5")}, {("HOLD", "wcheck_tech_hold")})
+        mine = ("main", "0.56", "hold_2p5")
+        got, n = self.verdicts(self.bed(W56=change("1.0")))    # the rows are there, no normal force could be read
+        self.assertEqual((got[mine], n), (("HOLD", "wcheck_fail;survivor_dump_fault"), 0))
+        self.assertEqual({v for k, v in got.items() if k != mine}, {("HOLD", "wcheck_fail")})
+        got, n = self.verdicts(self.bed(W56=change("0.9")))    # no excess: only its own cell stays
+        self.assertEqual(({k: v for k, v in got.items() if v[0] != "GO"}, n), ({mine: ("HOLD", "survivor_dump_fault")}, 21))
+        for b36 in ("1.0", "0.9"):                             # a row is not there: more likely broken than unread, so there is no pair and no `fail` (PA71_07)
+            got, n = self.verdicts(self.bed(W56=change(b36, (37,))))
+            self.assertEqual((got[mine], n), (("HOLD", "wcheck_tech_hold;survivor_dump_fault"), 0))
+            self.assertEqual({v for k, v in got.items() if k != mine}, {("HOLD", "wcheck_tech_hold")})
+
         def stranger(b36):
             """Bond 77, which nobody made, stands in the dump of the 2.5 hold."""
             def f(r):
@@ -1903,17 +1923,12 @@ class TestV71(Case):
                 return with_hold(r, "hold_2p5", forces={**f, 36: f[36][:1] + (b36,) + f[36][2:], 77: ("1.0",) * 4})
             return f
         got, n = self.verdicts(self.bed(W56=stranger("1.0")))
-        self.assertEqual(({v for k, v in got.items() if k != ("main", "0.56", "hold_2p5")}, got["main", "0.56", "hold_2p5"], n), ({("HOLD", "wcheck_fail")}, ("HOLD", "wcheck_fail;survivor_mismatch"), 0))
+        self.assertEqual(({v for k, v in got.items() if k != mine}, got[mine], n), ({("HOLD", "wcheck_fail")}, ("HOLD", "wcheck_fail;survivor_dump_fault"), 0))
         got, n = self.verdicts(self.bed(W56=stranger("0.9")))
-        self.assertEqual(({k: v for k, v in got.items() if v[0] != "GO"}, n), ({("main", "0.56", "hold_2p5"): ("HOLD", "survivor_mismatch")}, 21))
-        got, _n = self.verdicts(self.bed(W56=change("1.0", False, inner=True)))                   # the normal force of an inner bond: no scale for F_n, and F_s of 36 still shows
-        self.assertEqual({v[1] for v in got.values()}, {"wcheck_fail", "wcheck_fail;exclusion_source"})
-
-        def no_inner(r):                                       # an inner bond without any number: no scale at all, nothing is beyond doubt
-            f = r.holds["hold_2p5"].forces
-            return with_hold(r, "hold_2p5", forces={**f, 36: f[36][:1] + ("1.0",) + f[36][2:], 34: (None,) * 4})
-        got, _n = self.verdicts(self.bed(W56=no_inner))
-        self.assertEqual({k: v for k, v in got.items() if v[0] != "GO"}, {("main", "0.56", "hold_2p5"): ("HOLD", "exclusion_source")})
+        self.assertEqual(({k: v for k, v in got.items() if v[0] != "GO"}, n), ({mine: ("HOLD", "survivor_dump_fault")}, 21))
+        nothing = lambda r: with_hold(r, "hold_2p5", forces={b: (None,) * 4 for b in r.holds["hold_2p5"].forces})                          # noqa: E731   no number at all: nothing is compared, nothing is beyond doubt
+        got, _n = self.verdicts(self.bed(W56=nothing))
+        self.assertEqual({k: v for k, v in got.items() if v[0] != "GO"}, {mine: ("HOLD", "survivor_dump_fault")})
 
     # ── R4V7C-P303 ──
     def test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared(self):
@@ -2576,7 +2591,8 @@ class TestPA71(Cells):
     def test_PA71_04_a_defect_of_the_input_holds_both_holds(self):
         two, three = wb.HOLDS
         for s in wb.HOLDS:
-            cases = {"a word nobody knows": (lambda r: with_hold(r, s, rho_class="?"), "unknown_omitted_repulsion_class"), "a text for a force": (self.force(s, 37, 2, "abc"), "force_not_a_number"),
+            cases = {"a word nobody knows": (lambda r: with_hold(r, s, rho_class="?"), "unknown_omitted_repulsion_class"),
+                     "a text for every twisting moment": (self.forces(s, lambda f: {b: v[:3] + ("abc",) for b, v in f.items()}), "force_not_a_number"),
                      "not finite": (self.force(s, 37, 2, "inf"), "nonfinite_force"), "a row cut short": (self.forces(s, lambda f: {**f, 37: f[37][:2]}), "force_row"), "no table": (lambda r: with_hold(r, s, forces=None), "forces_not_a_table"),
                      "records of the stage before": (lambda r: with_hold(r, s, records=((4000 if s == two else 15000, "0.1", "0.1"),) + r.holds[s].records), "record_order"),
                      "a list for the table": (lambda r: with_hold(r, s, forces=[1, 2]), "forces_not_a_table")}
@@ -2584,7 +2600,8 @@ class TestPA71(Cells):
                 runs = two_beds()
                 runs[self.COMP] = change(runs[self.COMP])
                 got = {k: v[0] for k, v in self.look(runs).items() if k[:4] in runs and v[0][0] != "GO"}
-                self.assertEqual({k: (v[0], v[1]["input_defect"]) for k, v in got.items()}, dict.fromkeys(cells_of(self.COMP), ("HOLD", {detail: 1})), (name, s))
+                n = {"force_not_a_number": len(runs[self.COMP].holds[s].forces or ())}.get(detail, 1)
+                self.assertEqual({k: (v[0], v[1]["input_defect"]) for k, v in got.items()}, dict.fromkeys(cells_of(self.COMP), ("HOLD", {detail: n})), (name, s))
                 self.assertEqual({n for n in wb.package(PLAN, list(runs.values()), TESTS).files if "P100_s311_W0.11_comp" in n}, set())
             for name, (change, detail) in list(cases.items())[1:5]:                                           # the dump is of another step: nothing is compared, and the list is still not in its form
                 runs = {k: r for k, r in campaign().items() if k in WHOLE_BED}
@@ -2600,7 +2617,7 @@ class TestPA71(Cells):
         full = {s: campaign()[self.OTHER].holds[s].forces for s in wb.HOLDS}
         own = {"coefficients": lambda r: r._replace(bonds=r.bonds[:-1] + (r.bonds[-1]._replace(F_rc_nN="1.0"),)), "history": self.OWN["another word for the history"], "no S3 dump": lambda r: r._replace(S3_dump_sha256=None),
                "an event of an unknown bond": self.OWN["an event of an unknown bond"], "unsettled": lambda r: with_hold(r, "hold_2p5", records=r.holds["hold_2p5"].records[:-1]), "the source fails": lambda r: r._replace(force_source="bond_local_force"),
-               "a text for a force": lambda r: r if 31 in dict(r.breaks) else self.force("hold_2p5", 31, 0, "-")(r)}
+               "a text for every normal force": self.forces("hold_2p5", lambda f: {b: ("-",) + v[1:] for b, v in f.items()})}
         for name, hold in own.items():
             outs = []
             for when in ((), ((34, 9000),), ((34, 20000),), ((36, 9000), (38, 20000))):
@@ -2637,7 +2654,7 @@ class TestPA71(Cells):
         self.assertEqual((differ, [b["n_broken_cum"] for a, b in zip(two, three) if a["phi_f"] != b["phi_f"]]), (["32"], ["1"]))                # only a face with a break can differ
 
     def test_PA71_05_what_the_name_survivor_mismatch_says(self):
-        """The text's fourth item: in the comparison arm the name may mean that a broken bond was still in the dump (so one had broken); in the main arm that holds the whole bed, and the name alone means a stranger."""
+        """Inside, the name stands for a bond nobody made and for a broken bond that is still in the dump (so one had broken; in the main arm that holds the whole bed).  Outside it is the one word of V72C104, which says neither."""
         for key, broken in ((self.COMP, 34), (WHOLE_BED[0], 33)):
             full = campaign()[self.OTHER].holds["hold_2p5"].forces
             runs = {k: r for k, r in campaign().items() if k in WHOLE_BED}
@@ -2646,6 +2663,8 @@ class TestPA71(Cells):
                 got = {k: v[0] for k, v in self.look(now).items() if k[:4] in now and v[0][0] != "GO"}
                 self.assertEqual(set(got), set(cells_of(*WHOLE_BED)) if bed else {key + ("hold_2p5",)}, (key, name))
                 self.assertIn("survivor_mismatch", got[key + ("hold_2p5",)][1])
+                out = {x["reasons"] for x in read_csv(wb.package(PLAN, list(now.values()), TESTS).files["verdicts.csv"])[1] if (x["arm"], x["P_fab_MPa"], x["seed"], x["W_Jm2"], x["state"]) == key + ("hold_2p5",)}
+                self.assertEqual(out, {"wcheck_tech_hold;survivor_dump_fault" if bed else "survivor_dump_fault"}, (key, name))
 
     # ── 06 ──
     def test_PA71_06_a_number_has_at_most_18_digits(self):
@@ -2689,12 +2708,12 @@ class TestPA71(Cells):
         self.one("with its event", lambda r: broke(r)._replace(breaks=((36, 15300),)), {})
         self.one("the event is lost", lambda r: broke(r)._replace(breaks=()), self.bed_held({"events_against_dump": 2}, {"bond_missing_in_dump": {"": 1}}))
         self.one("the same in the comparison arm", lambda r: with_hold(r, "hold_2p5", forces={b: v for b, v in r.holds["hold_2p5"].forces.items() if b != 36}), {self.COMP + ("hold_2p5",): ("HOLD", {"bond_missing_in_dump": {"": 1}})}, key=self.COMP)
-        there = lambda r: with_hold(r, "hold_2p5", forces={**r.holds["hold_2p5"].forces, 37: (None,) * 4})    # noqa: E731   its row is there, nothing in it could be read: the rule of G-S4-4 stays
-        for name, change in (("there but not read", there), ("a row that is None", lambda r: with_hold(r, "hold_2p5", forces={**r.holds["hold_2p5"].forces, 37: None}))):
-            self.one(name, change, {RUN + ("hold_2p5",): ("HOLD", {"exclusion_source": {"force_source": 1}})})
-        fail = {c: ("HOLD", {"wcheck_fail": {"hold_2p5/Fs/W0.28-W0.56": 1}}) for c in cells_of(*WHOLE_BED)}
-        fail[RUN + ("hold_2p5",)][1]["exclusion_source"] = {"force_source": 1}
-        self.one("there but not read, and an excess elsewhere", lambda r: self.force("hold_2p5", 36, 1, "1.4")(there(r)), fail)
+        there = lambda r: with_hold(r, "hold_2p5", forces={**r.holds["hold_2p5"].forces, 37: (None,) * 4})    # noqa: E731   its row is there, nothing in it could be read: a component for all bonds but one (V72C101)
+        part = {"input_defect": {f"partly_read_{c}": 1 for c in wb.COMPONENTS}}
+        damaged = self.bed_held({"forces_not_compared": 1}, {"hold_2p5": {**part, "exclusion_source": {"force_source": 1}}, "hold_3p0": part})
+        for name, change in (("there but not read", there), ("a row that is None", lambda r: with_hold(r, "hold_2p5", forces={**r.holds["hold_2p5"].forces, 37: None})),
+                             ("there but not read, and an excess elsewhere: a damaged dump is not compared", lambda r: self.force("hold_2p5", 36, 1, "1.4")(there(r)))):
+            self.one(name, change, damaged)
         inside = read_csv(wb.package(PLAN, [broke(campaign()[RUN])._replace(breaks=())], TESTS).inside)[1]
         self.assertEqual({(x["n_excluded_source"], x["exclusion_reasons"]) for x in inside if x["state"] != "S3"}, {("1", "boundary_bond:3;force_source:1;no_face:1")})
 
@@ -2708,14 +2727,18 @@ class TestPA71(Cells):
 
     # ── 08 ──
     def test_PA71_08_text_that_is_not_a_number(self):
+        """A text is a value that is not there: in one row it makes the component one that all bonds but one have (a damaged dump); in every row the component is not there, and only that run is held."""
         two, three = RUN + ("hold_2p5",), RUN + ("hold_3p0",)
-        own = {"input_defect": {"force_not_a_number": 1}}
         for text in ("", "-", "abc", " 1.0", "1,0", "1e-400", "0.10000000000000000000001", [], True):
-            for k in range(4):                                 # only that run; an unread normal force has its own reason besides
-                want = {two: ("HOLD", {**own, **({"exclusion_source": {"force_source": 1}} if k == 0 else {})}), three: ("HOLD", own)}
-                self.one((text, k), self.force("hold_2p5", 37, k, text), want)
+            for k, comp in enumerate(wb.COMPONENTS):           # an unread normal force has its own reason besides
+                unread = lambda n: {"exclusion_source": {"force_source": n}} if k == 0 else {}               # noqa: E731
+                own = {"input_defect": {"force_not_a_number": 1, f"partly_read_{comp}": 1}}
+                self.one((text, k), self.force("hold_2p5", 37, k, text), self.bed_held({"forces_not_compared": 1}, {"hold_2p5": {**own, **unread(1)}, "hold_3p0": own}))
+                own = {"input_defect": {"force_not_a_number": 8}}
+                every = self.forces("hold_2p5", lambda f: {b: v[:k] + (text,) + v[k + 1:] for b, v in f.items()})
+                self.one((text, k, "every row"), every, {two: ("HOLD", {**own, **unread(8)}), three: ("HOLD", own)})
             runs = two_beds()
-            runs[RUN] = self.force("hold_2p5", 36, 1, "1.4")(self.force("hold_2p5", 37, 1, text)(runs[RUN]))                                      # the other bonds still show an excess
+            runs[RUN] = self.force("hold_2p5", 36, 1, "1.4")(self.forces("hold_2p5", lambda f: {b: (text,) + v[1:] for b, v in f.items()})(runs[RUN]))        # the other components still show an excess
             self.assertEqual({k for k, v in self.look(runs).items() if "wcheck_fail" in v[0][1]}, set(cells_of(*WHOLE_BED)), text)
         for blown in ("nan", "inf", "-Infinity", "1e400", "-1e301", float("nan"), float("inf"), 1e305):
             self.one(blown, self.force("hold_3p0", 37, 3, blown), self.bed_held({"nonfinite_force": 1}, {"input_defect": {"nonfinite_force": 1}}))
@@ -2890,7 +2913,7 @@ class TestPA71(Cells):
                 runs[RUN] = dump(r, full)
                 outs.append(wb.package(PLAN, list(runs.values()), TESTS).files)
                 line = next(x for x in read_csv(outs[-1]["verdicts.csv"])[1] if (x["arm"], x["P_fab_MPa"], x["seed"], x["W_Jm2"], x["state"]) == RUN + ("hold_2p5",))
-                self.assertEqual((line["verdict"], line["reasons"]), ("HOLD", "exclusion_source"), (step, full))
+                self.assertEqual((line["verdict"], line["reasons"]), ("HOLD", "survivor_dump_fault"), (step, full))
         self.assertEqual({n for o in outs for n in o if o[n] != outs[0][n]}, set())
         empty = lambda b: self.forces("hold_3p0", lambda f: {**f, b: (None,) * 4})                            # noqa: E731
         self.one("an empty row of a bond nobody made", empty(77), {RUN + ("hold_3p0",): ("HOLD", {"survivor_mismatch": {"unknown_bond_in_dump": 1}})})
@@ -2944,10 +2967,10 @@ class TestPA71(Cells):
             self.assertEqual({v[0][1]["input_defect"]["particle"] for k, v in got.items() if k[:4] in runs}, {8})
 
     def test_PA71_incomplete_but_honest_input_is_not_held_more_widely(self):
-        """What the text lets through: an unread shear or moment, a pair without a partner, a run that is not there, a hold that was not run."""
+        """What the text lets through: a shear or a moment that was not read for any bond, a pair without a partner, a run that is not there, a hold that was not run."""
         two, three = wb.HOLDS
         clean = {k: r for k, r in campaign().items() if k in WHOLE_BED}
-        shear = {k: self.force(two, 37, 1, None)(r) if k == RUN else r for k, r in clean.items()}             # F_s of a boundary bond not read: that component is N/A, the cell leaves as normal_only
+        shear = {k: self.forces(two, lambda f: {b: v[:1] + (None,) + v[2:] for b, v in f.items()})(r) if k == RUN else r for k, r in clean.items()}             # F_s not read: that component is N/A, the cell leaves as normal_only
         got = {c.key + (c.state,): c for c in wb.decide(PLAN, list(shear.values()), TESTS) if c.checked}
         self.assertEqual({c.verdict for c in got.values()}, {"GO"})
         self.assertEqual({got[k + (two,)].checked.qual[two]["s4_wcheck_components"] for k in (RUN, self.OTHER)}, {"normal_only"})
@@ -2960,6 +2983,344 @@ class TestPA71(Cells):
             runs = dict(clean)
             runs[RUN] = change(runs[RUN])
             self.assertEqual({k for k, v in self.look(runs).items() if k[:4] in runs and v[0][0] != "GO"}, own)
+
+
+class Narrow(int):
+    """A whole number of 16 bits as numpy has it: a sum or a difference wraps at 65,536 (numpy warns and goes on), and a number that does not fit cannot be added to it (numpy 2)."""
+    def __new__(cls, x):
+        return super().__new__(cls, int(x) % 65536)
+
+    @staticmethod
+    def fits(x):
+        if not 0 <= int(x) < 65536:
+            raise OverflowError(f"Python integer {int(x)} out of bounds for uint16")
+        return int(x)
+
+    def __add__(self, other):
+        return Narrow(int(self) + self.fits(other))
+
+    def __sub__(self, other):
+        return Narrow(int(self) - self.fits(other))
+
+    def __rsub__(self, other):
+        return Narrow(self.fits(other) - int(self))
+    __radd__ = __add__
+
+
+class TestV72(Cells):
+    """The ten findings of the two reviews of v7.1 (R471C = Codex, R471A = Antigravity): their counterexamples, and the values next to them that have to stay."""
+    maxDiff = None
+    COMP, OTHER, TEN = WHOLE_BED[3], WHOLE_BED[2], TestV71.TEN          # the comparison run of the bed · W 0.56, the only unbroken partner of RUN (W 0.28) · the bed of Codex's probe
+    forces, force = staticmethod(TestPA71.forces), TestPA71.force
+    bed, verdicts = TestV71.bed, TestV71.verdicts
+
+    @staticmethod
+    def alone():
+        """The four runs of the bed of the trials."""
+        return {k: r for k, r in campaign().items() if k in WHOLE_BED}
+
+    def held(self, name, change, want, key=RUN, tests=TESTS):
+        """`one`, without the neighbour bed: twice as fast."""
+        runs = self.alone()
+        runs[key] = change(runs[key])
+        self.expect(name, runs, want, tests)
+
+    def own(self, key, own):
+        """What `expect` wants when only this run is held: {hold: reasons}."""
+        return {key + (s,): ("HOLD", why) for s, why in own.items() if why}
+
+    # ── R471C-P101 ──
+    def test_V72C101_a_component_is_there_for_every_living_bond_or_for_none(self):
+        """In every hold, component and run: missing for some of the living bonds = the file is damaged; missing for all of them = that component is not compared, as before."""
+        for s, (k, comp), key in itertools.product(wb.HOLDS, enumerate(wb.COMPONENTS), WHOLE_BED):
+            rows = campaign()[key].holds[s].forces
+            self.assertTrue({32, 37} < set(rows))              # an inner bond and a bond at a plate, alive in all four runs
+            unread = lambda n: {"exclusion_source": {"force_source": n}} if k == 0 else {}                    # noqa: E731
+            drop = lambda which: self.forces(s, lambda f: {b: v[:k] + (None,) + v[k + 1:] if b in which else v for b, v in f.items()})                       # noqa: E731
+            for lack in ((32,), (37,), tuple(b for b in rows if b != 32)):                                    # one bond without it · all but one
+                own = {q: {"input_defect": {f"partly_read_{comp}": len(lack)}, **(unread(len(lack)) if q == s else {})} for q in wb.HOLDS}
+                self.held((s, comp, key, lack), drop(lack), self.own(key, own) if key == self.COMP else self.bed_held({"forces_not_compared": 1}, own, key=key), key=key)
+            self.held((s, comp, key, "none"), drop(tuple(rows)), self.own(key, {s: unread(len(rows))}), key=key)
+
+    def test_V72C101_an_excess_is_not_lost_with_one_value(self):
+        """Codex: W 0.28 against 0.56 at 2.5, F_s of bond 36 just above the allowance, F_s of the inner bond 31 missing on one side.  Whatever it was, the pair fails; the bed left with 24 files."""
+        def fs(lost, b36="0.9"):
+            def change(r):
+                f = {b: v[:1] + (None,) + v[2:] if b in lost else v for b, v in r.holds["hold_2p5"].forces.items()}
+                return with_hold(r, "hold_2p5", forces={**f, 36: f[36][:1] + (b36,) + f[36][2:]})
+            return change
+        for b36, over in (("0.9", False), ("0.9040004", False), ("0.904000401", True), ("1.0", True)):
+            for lost28, lost56 in (((), ()), ((), (31,)), ((31,), ()), ((31,), (31,)), ((), (37,)), ((37,), (37,))):
+                got, n = self.verdicts(self.bed(W28=fs(lost28), W56=fs(lost56, b36)))
+                torn = {W for W, lost in (("0.28", lost28), ("0.56", lost56)) if lost}
+                want = {k: ("HOLD", "wcheck_tech_hold" + ";input_defect" * (k[0] == "main" and k[1] in torn)) if torn else ("HOLD", "wcheck_fail") if over else ("GO", "") for k in got}
+                self.assertEqual((got, n), (want, 24 if not torn and not over else 0), (b36, lost28, lost56))
+
+    def test_V72C101_what_counts_as_there(self):
+        two, three = wb.HOLDS
+        nan = {"input_defect": {"nonfinite_force": 1}}
+        self.held("a value that is not finite is a value: its own fault and no other", self.force(two, 37, 1, "nan"), self.bed_held({"nonfinite_force": 1}, nan))
+        only = self.forces(two, lambda f: {b: v[:1] + ("inf" if b == 37 else None,) + v[2:] for b, v in f.items()})
+        self.held("the only one there", only, self.bed_held({"nonfinite_force": 1, "forces_not_compared": 1}, {"input_defect": {"nonfinite_force": 1, "partly_read_Fs": 7}}))
+        self.held("a bond nobody made has none", self.forces(two, lambda f: {**f, 77: (None,) * 4}), self.own(RUN, {two: {"survivor_mismatch": {"unknown_bond_in_dump": 1}}}))
+        dead = WHOLE_BED[0]                                    # W 0.11: 33 broke before the end of 2.5
+        self.held("a bond that broke has none", self.forces(two, lambda f: {**f, 33: (None,) * 4}), {}, key=dead)
+        self.held("a run with broken bonds, one living one without its F_t", self.force(two, 37, 3, None), self.bed_held({"forces_not_compared": 1}, {"input_defect": {"partly_read_taut": 1}}, key=dead), key=dead)
+        self.held("a dump that is not there is not damaged", lambda r: with_hold(self.force(two, 37, 1, None)(r), two, dump_sha256=None), {RUN + (two,): ("N/A", {"no_hold_end_dump": {"": 1}})})
+        x = {1: (F(1),) * 4, 2: (F(1),) * 4}                   # no bond between two inner cells: there is no scale, and nothing is compared
+        self.assertEqual(wb.compare_pair(x, {**x, 2: (F(9),) * 4}, []), dict.fromkeys(wb.COMPONENTS, "na"))
+        for left, k, want in (((32,), 0, {two: {"exclusion_source": {"force_source": 1}}}), ((32,), 1, {}), ((), 1, {})):              # the last living bond is all of them
+            def few(r):
+                r = r._replace(breaks=tuple((b.bond_id, 9000) for b in r.bonds if b.bond_id not in left), holds={s: h._replace(forces={b: v for b, v in h.forces.items() if b in left}) for s, h in r.holds.items()})
+                return self.forces(two, lambda f: {b: v[:k] + (None,) + v[k + 1:] for b, v in f.items()})(r)
+            self.held((left, k), few, self.own(RUN, want))
+        torn = self.forces(two, lambda f: {**f, 37: f[37][:3], 32: f[32][:3] + (None,)})                      # a short row next to it: which number is missing there is not known, the other rows still say theirs
+        self.held("a short row as well", torn, self.bed_held({"forces_not_compared": 1}, {"input_defect": {"force_row": 1, "partly_read_taut": 1}}))
+        lost = self.forces(two, lambda f: {b: v if b != 32 else (None,) + v[1:] for b, v in f.items() if b != 37})
+        self.held("a living bond without a row as well", lost, self.bed_held({"forces_not_compared": 1}, {two: {"input_defect": {"partly_read_Fn": 1}, "exclusion_source": {"force_source": 1}, "bond_missing_in_dump": {"": 1}}, three: {"input_defect": {"partly_read_Fn": 1}}}))
+
+    # ── R471C-P102 · R471A-P201 ──
+    @staticmethod
+    def steps(r, f):
+        """Every step that comes in passed through f: S3, breaks, pressure records, dumps at the end of a hold."""
+        return r._replace(S3_step=f(r.S3_step), breaks=tuple((b, f(x)) for b, x in r.breaks),
+                          holds={s: h._replace(records=tuple((f(x), p, v) for x, p, v in h.records), dump_step=f(h.dump_step)) for s, h in r.holds.items()})
+
+    def test_V72C102_a_step_says_the_same_in_every_integer_type(self):
+        """Codex: all steps 42,000 later, the 3.0 MPa band entered at 57,700.  The hold ends at 67,700; added in 16 bits it ended at 2,164, the dump was not found and an excess in it was not seen.
+        And 60,500 later: S3 at 65,500 is the last step that fits."""
+        types = {"one record of 16 bits": lambda x: Narrow(x) if x == 57700 else x, "16 bits where they fit": lambda x: Narrow(x) if x < 65536 else x}
+        for name, f in types.items():
+            end, why = wb.settle(tuple((f(x + 42000), p, v) for x, p, v in records("hold_3p0")[2:]), "3.0", f(57600))
+            self.assertEqual((end, type(end), why), (67700, int, []), name)
+        self.assertEqual(wb.settle(tuple((x + 49900, p, v) for x, p, v in records("hold_3p0")[2:]), "3.0", Narrow(65500)), (75600, []))                             # the end of the stage before is subtracted as well
+        if np is not None:
+            types.update({T.__name__: lambda x, T=T: T(x) if x <= np.iinfo(T).max else x for T in (np.uint16, np.int32, np.uint32, np.int64, np.uint64)})
+        k = ("main",) + self.TEN + ("0.56",)
+        for later, b36, n in ((42000, None, 24), (42000, "1.0", 0), (60500, None, 24)):
+            runs = {q: self.steps(r, lambda x: x + later) for q, r in self.bed().items()}
+            if b36:
+                runs[k] = self.force("hold_3p0", 36, 1, b36)(runs[k])
+            plain = wb.package(PLAN, list(runs.values()), TESTS)
+            self.assertEqual(len(plain.files) - 1, n)
+            for name, f in types.items():
+                for some in ((k,), tuple(runs)):               # in one run · in all four
+                    self.assertEqual(wb.package(PLAN, [self.steps(r, f) if q in some else r for q, r in runs.items()], TESTS), plain, (later, b36, name, len(some)))
+        less = campaign()[RUN]._replace(face_list=(Narrow(3), campaign()[RUN].face_list[1]))                  # the number of faces is subtracted too: 15 against 3
+        self.assertEqual(self.look([less])[RUN + ("hold_2p5",)], [("HOLD", {"face_list_open": {"original_count": 12}})])
+
+    def test_V72A201_what_is_not_a_step_is_a_defect_of_its_run(self):
+        """Antigravity: steps written 5100.0, or a NaN among them, left as GO or silenced the order of the records.  One check for every step, and where a hold ends is not known without it."""
+        two, three = wb.HOLDS
+        bad_steps = (None, float("nan"), float("inf"), -float("inf"), "5100", 5100.0, 5100.5, True, -1, (5100,), F(5100))
+        rows = {s: records(s) for s in wb.HOLDS}
+        for s, unseen in ((two, 2), (three, 1)):               # at 2.5 the reading breaks off: where 3.0 begins is not known either
+            put = lambda m, bad: lambda r: with_hold(r, s, records=rows[s][:m] + ((bad,) + rows[s][m][1:],) + rows[s][m + 1:])                                  # noqa: E731
+            why = {"input_defect": {"record_step": 1}}
+            for bad in bad_steps:
+                for m in (0, 60, len(rows[s]) - 1) if bad in (None, 5100.0) else (0,):
+                    self.held((s, m, bad), put(m, bad), self.bed_held({"forces_not_compared": unseen}, why))
+                self.held((s, bad), put(0, bad), self.own(self.COMP, {q: why for q in wb.HOLDS}), key=self.COMP)
+                if bad is not None:                            # None = there is no dump (as before)
+                    step = lambda r: with_hold(r, s, dump_step=bad if bad != 5100.0 else float(END[s]))       # noqa: E731
+                    self.held((s, "dump", bad), step, self.bed_held({"forces_not_compared": 1}, {"input_defect": {"dump_step": 1}}))
+                    self.held((s, "dump", bad), step, self.own(self.COMP, {q: {"input_defect": {"dump_step": 1}} for q in wb.HOLDS}), key=self.COMP)
+            for sha256 in (sha("a dump"), None):                # no step at all: there is no dump, with a fingerprint or without; that is no defect, and nobody else is held
+                self.held((s, "no dump", sha256), lambda r: with_hold(r, s, dump_step=None, dump_sha256=sha256), {RUN + (s,): ("N/A", {"no_hold_end_dump": {"": 1}})})
+            self.held((s, "all of them"), lambda r: with_hold(r, s, records=tuple((float(x), p, v) for x, p, v in rows[s])), self.bed_held({"forces_not_compared": unseen}, {"input_defect": {"record_step": len(rows[s])}}))
+        for bad in bad_steps[1:]:                              # where the hold begins: asked of `settle` itself, `decide` never gives it anything but a step or nothing
+            self.refuse("record_step", wb.settle, rows[two], "2.5", bad)
+            self.refuse("record_step", wb.settle, ((bad,) + rows[two][0][1:],) + rows[two][1:], "2.5", bad)  # one of each does not cancel
+        for bad in bad_steps:
+            self.held(("break", bad), lambda r: r._replace(breaks=r.breaks + ((37, bad),)), self.own(RUN, {q: {"input_defect": {"break_event": 1}} for q in wb.HOLDS}))
+        # Antigravity's three
+        tail = rows[three][2:]
+        for name, change in (("every step a float", lambda r: self.steps(r, float)._replace(S3_step=5000, breaks=r.breaks)), ("nan, then 100", lambda r: with_hold(r, three, records=((float("nan"), "1.0", "1.0"), (100, "1.0", "1.0")) + tail)),
+                             ("2.5 ends in nan, 3.0 begins at 0", lambda r: with_hold(with_hold(r, two, records=rows[two][:-1] + ((float("nan"),) + rows[two][-1][1:],)), three, records=tuple((100 * m,) + x[1:] for m, x in enumerate(rows[three]))))):
+            for key in (RUN, WHOLE_BED[0]):
+                got = self.look({**self.alone(), key: change(self.alone()[key])})
+                self.assertEqual({(v[0][0], "record_step" in v[0][1].get("input_defect", {})) for k, v in got.items() if k[:4] == key}, {("HOLD", True)}, name)
+                self.assertEqual({v[0][0] for k, v in got.items() if k[:4] in WHOLE_BED}, {"HOLD"}, name)
+        runs = self.alone()                                    # an excess in a dump whose step is written 25700.0: not 'a dump of another step', which would let the neighbours leave
+        runs[self.OTHER] = with_hold(self.force(three, 36, 1, "1.4")(runs[self.OTHER]), three, dump_step=25700.0)
+        self.assertEqual({v[0][0] for k, v in self.look(runs).items() if k[:4] in runs}, {"HOLD"})
+        self.held("no fingerprint: there is no dump, and its step is still a defect", lambda r: with_hold(r, two, dump_step=5100.0, dump_sha256=None),
+                  self.own(RUN, {two: {"no_hold_end_dump": {"": 1}, "input_defect": {"dump_step": 1}}, three: {"input_defect": {"dump_step": 1}}}))
+
+    # ── R471C-P103 ──
+    def test_V72C103_a_cell_closes_in_exact_fractions(self):
+        """Codex: in doubles the list of the first line was held (1.0000003e-12) and that of the second left (0.99999876e-12); in the decimals that are written it is the other way round."""
+        run, plan, ring = TestV71.grid()
+        for u, v, closed in (("0.9025", "0.902500000005415", True), ("0.90253", "0.9025300000054152", False)):
+            self.assertEqual((wb.canon(u), wb.canon(v), abs(F(u) - F(v)) / (5 * F(u) + F(v)) <= F(1, 10 ** 12)), (u, v, closed))
+            r = from_the_area_tool(run, [f._replace(A_GB_um2=v if f.face_id == ring[0] else u) for f in run.faces])
+            got = {(c.verdict, str(c.why)) for c in wb.decide(plan, [r], TESTS) if c.checked}
+            files = wb.package(plan, [r], TESTS).files
+            self.assertEqual((got, len(files) - 1), ({("GO", "{}")}, 6) if closed else ({("HOLD", str({"face_list_open": {"open_cell": 2}}))}, 0), (u, v))
+            if closed:                                         # the reader of the copy decides with the same numbers: one digit more and it refuses
+                blob = next(x for n, x in files.items() if n.endswith("hold_2p5__faces.csv"))
+                self.assertEqual((len(wb.read_face_copy(blob, hashlib.sha256(blob).hexdigest())), blob.count(v.encode())), (99, 1))
+                more = blob.replace(v.encode(), b"0.9025000000054151")
+                self.refuse("face_list_open", wb.read_face_copy, more, hashlib.sha256(more).hexdigest())
+        # total area exactly 1, open part exactly 1e-12: still closed · one digit more: open
+        cell = lambda a, side="1e-12": [(1, 2, "0.5", ("1.0", "0.0", "0.0")), (1, 2, a, ("-1.0", "0.0", "0.0")), (1, 2, side, ("0.0", "1.0", "0.0"))]             # noqa: E731
+        for a, open_ in (("0.499999999999", []), ("0.4999999999989", [1, 2])):
+            for order in itertools.permutations(cell(a)):
+                self.assertEqual(wb.open_cells({1: False, 2: False}, order), open_, a)
+        slant = [(1, 2, "0.5", ("0.6", "0.8", "0.0")), (1, 2, "0.49999999999875", ("-0.6", "-0.8", "0.0")), (1, 2, "6.25e-13", ("0.0", "0.0", "1.0")), (1, 2, "6.25e-13", ("0.0", "0.0", "-1.0"))]
+        self.assertEqual(wb.open_cells({1: False, 2: False}, slant), [])                                      # 0.8 x 1.25e-12 of an area of 1: the limit itself, with a normal that no double writes exactly
+        for turn, at_plate in (((0, 1, 2), [1, 2]), ((2, 0, 1), [1, 2]), ((1, 2, 0), [])):                      # the open part along x, y, z: a cell at a plate is not asked for z
+            turned = [(i, j, A, tuple(n[k] for k in turn)) for i, j, A, n in cell("0.4999999999989", "5e-13")]
+            self.assertEqual([wb.open_cells({1: b, 2: b}, turned) for b in (False, True)], [[1, 2], at_plate], turn)
+
+    # ── R471C-P104 ──
+    def two_left(self, third):
+        """Codex: every bond on a face; the comparison run has two living bonds at 2.5 (31, 33), and its 3.0 dump is `third(events, forces)`."""
+        less = lambda r: r._replace(bonds=tuple(b for b in r.bonds if b.bond_id != 38), holds={s: h._replace(forces={b: v for b, v in h.forces.items() if b != 38}) for s, h in r.holds.items()})      # noqa: E731
+        runs = {k: less(r) for k, r in self.bed().items()}
+        k = ("comp_fixed025",) + self.TEN + ("0.11",)
+        full = runs[k].holds["hold_2p5"].forces
+        full = {b: full.get(b, ("1.0", "0.5", "0.05", "0.05")) for b in (31, 33)}
+        events, forces = third(tuple((b, 9000 + b) for b in range(31, 38) if b not in (31, 33)), dict(full))
+        runs[k] = with_hold(with_hold(runs[k]._replace(breaks=events), "hold_2p5", forces=full), "hold_3p0", forces=forces)
+        return wb.package(PLAN, list(runs.values()), TESTS), "P010_s211_W0.11_comp_fixed025"
+
+    def test_V72C104_two_faults_do_not_say_that_two_bonds_live(self):
+        """The normal force of 31 is not read and 33 has no row: two reasons outside meant two living bonds, so none had broken since 2.5 and phi of the held cell stood in the 2.5 file."""
+        unread = lambda v: (None,) + v[1:]                     # noqa: E731
+        worlds = {"33 broke": lambda e, f: (e + ((33, 21000),), {31: unread(f[31])}), "33 has no row": lambda e, f: (e, {31: unread(f[31])}), "31 broke": lambda e, f: (e + ((31, 21000),), {33: unread(f[33])}),
+                  "neither read": lambda e, f: (e, {b: unread(v) for b, v in f.items()}), "33 broke and a bond nobody made": lambda e, f: (e + ((33, 21000),), {31: unread(f[31]), 77: f[31]}),
+                  "both broke, one is still there": lambda e, f: (e + ((31, 21000), (33, 21000)), {33: f[33]})}
+        packs = {name: self.two_left(f) for name, f in worlds.items()}
+        first = packs["33 broke"][0].files
+        for name, (pack, run) in packs.items():
+            line = {x["state"]: (x["verdict"], x["reasons"]) for x in read_csv(pack.files["verdicts.csv"])[1] if x["run_id"] == run}
+            self.assertEqual(line, {"hold_2p5": ("GO", ""), "hold_3p0": ("HOLD", "survivor_dump_fault")}, name)
+            self.assertEqual({n for n in first if pack.files.get(n) != first[n]} | set(pack.files) ^ set(first), set(), name)                                    # every file that leaves is the same
+        inside = {name: next((x["reasons"], x["reason_counts"]) for x in read_csv(pack.inside_verdicts)[1] if (x["run_id"], x["state"]) == (run, "hold_3p0")) for name, (pack, run) in packs.items()}
+        self.assertEqual(inside, {"33 broke": ("exclusion_source", "exclusion_source/force_source:1"), "31 broke": ("exclusion_source", "exclusion_source/force_source:1"), "neither read": ("exclusion_source", "exclusion_source/force_source:2"),
+                                  "33 has no row": ("exclusion_source;bond_missing_in_dump", "exclusion_source/force_source:1;bond_missing_in_dump:1"),
+                                  "33 broke and a bond nobody made": ("exclusion_source;survivor_mismatch", "exclusion_source/force_source:1;survivor_mismatch/unknown_bond_in_dump:1"),
+                                  "both broke, one is still there": ("survivor_mismatch", "survivor_mismatch/broken_bond_in_dump:1")})
+
+    def test_V72C104_one_word_outside_three_names_inside(self):
+        """All seven mixtures of the three, in both holds of the comparison arm and next to another reason: one word, once, in the place of the reasons of the table; the names and counts stay inside."""
+        names = ("exclusion_source", "bond_missing_in_dump", "survivor_mismatch")
+        self.assertEqual(wb.ONE_WORD, dict.fromkeys(names, "survivor_dump_fault"))
+        rank = [n for n, _k, _t in wb.REASONS]
+        self.assertEqual(rank[rank.index(names[0]):][:4], list(names) + ["survivor_dump_fault"])
+        full = campaign()[self.COMP].holds
+        for s in wb.HOLDS:
+            outs = []
+            for n in range(1, 4):
+                for some in itertools.combinations(names, n):
+                    f = {b: (None,) + v[1:] if names[0] in some else v for b, v in full[s].forces.items() if names[1] not in some or b != 37}
+                    f.update({77: ("1.0",) * 4} if names[2] in some else {})
+                    for note, more in (("", lambda r: r), ("no_S3_reference_dump", lambda r: r._replace(S3_dump_sha256=None))):
+                        runs = {**self.alone(), self.COMP: more(with_hold(campaign()[self.COMP], s, forces=f))}
+                        pack = wb.package(PLAN, list(runs.values()), TESTS)
+                        pick = lambda blob: next(x for x in read_csv(blob)[1] if (x["run_id"], x["state"]) == ("P100_s311_W0.11_comp_fixed025", s))             # noqa: E731
+                        out, kept = pick(pack.files["verdicts.csv"]), pick(pack.inside_verdicts)
+                        self.assertEqual((out["verdict"], out["reasons"], kept["reasons"]), ("HOLD", ";".join(filter(None, (note, "survivor_dump_fault"))), ";".join(filter(None, (note,) + some))), (s, some))
+                        self.assertEqual({x.split(":")[0].split("/")[0] for x in kept["reason_counts"].split(";")}, set(some) | ({note} - {""}))
+                        self.assertFalse(any(x.encode() in blob for blob in pack.files.values() for x in names), (s, some))
+                        if not note:
+                            outs.append(pack.files)
+            self.assertEqual((len(outs), {n for o in outs for n in o if o[n] != outs[0][n]}), (7, set()), s)
+
+    # ── R471A-P202 ──
+    def test_V72A202_only_radii_that_can_be_read_show_two_bonds(self):
+        """31 and 32 join one pair, and both have 0.25 in the comparison arm.  Antigravity: the only main run has no radius for 31, and 'None' against '0.0693' counted as two radii."""
+        main, twice = WHOLE_BED[0], {"input_defect": {"bond_twice": 1}}
+        for bad in (None, "nan", "x", "", "-0.1", "0.0"):
+            for ids in ((31,), (32,), (31, 32)):
+                runs = {main: campaign()[main]._replace(bonds=tuple(b._replace(a_req_um=bad) if b.bond_id in ids else b for b in campaign()[main].bonds)), self.COMP: campaign()[self.COMP]}
+                got = {k: v[0] for k, v in self.look(runs).items() if k[:4] in runs}
+                self.assertEqual({k: v for k, v in got.items() if k[:4] == self.COMP}, dict.fromkeys(cells_of(self.COMP), ("HOLD", twice)), (bad, ids))
+                self.assertEqual({(v[0], "ac_source_invalid" in v[1]) for k, v in got.items() if k[:4] == main}, {("HOLD", True)}, (bad, ids))
+        same = {31: "0.07", 32: "0.0700"}                      # one radius written in two ways is one radius
+        runs = {main: campaign()[main]._replace(bonds=tuple(b._replace(a_req_um=same.get(b.bond_id, b.a_req_um)) for b in campaign()[main].bonds)), self.COMP: campaign()[self.COMP]}
+        self.assertEqual({k: v[0] for k, v in self.look(runs).items() if k[:4] == self.COMP}, dict.fromkeys(cells_of(self.COMP), ("HOLD", twice)))
+        runs = {main: campaign()[main], self.COMP: campaign()[self.COMP]}                                     # with both radii there the two bonds are two
+        self.assertEqual({v[0][0] for k, v in self.look(runs).items() if k[:4] in runs}, {"GO"})
+        runs[main] = runs[main]._replace(bonds=tuple(b._replace(a_req_um=None) if b.bond_id == 35 else b for b in runs[main].bonds))                       # a radius missing elsewhere takes nothing from 31 and 32
+        self.assertEqual({v[0][0] for k, v in self.look(runs).items() if k[:4] == self.COMP}, {"GO"})
+
+    # ── R471A-P203 ──
+    def test_V72A203_no_forces_from_a_source_that_failed_its_test(self):
+        """Antigravity: such a run is out of the pairs, and what it does not hand in cannot disagree with its dump.  It held all eight cells."""
+        two, three = wb.HOLDS
+        fails, na = {"force_source_unqualified": {"fail": 1}}, {"force_source_unqualified": {"na": 1}}
+        give = lambda f, *holds: lambda r: r._replace(force_source="bond_local_force", holds={s: h._replace(forces=f(h.forces)) if s in holds else h for s, h in r.holds.items()})               # noqa: E731
+        nothing = {"no table": lambda f: None, "an empty table": lambda f: {}, "empty rows": lambda f: {b: (None,) * 4 for b in f}, "rows that are None": lambda f: dict.fromkeys(f)}
+        no_test = wb.Tests({"dump_rebuild": FORCE_PAIRS["dump_rebuild"]}, TESTS.laguerre)
+        for key in WHOLE_BED:
+            for name, f in nothing.items():
+                for holds in ((two, three), (two,), (three,)):
+                    self.held((name, key, holds), give(f, *holds), {c: ("N/A", fails) for c in cells_of(key)}, key=key)
+                self.held((name, key, "never tested"), give(f, two, three), {c: ("N/A", na) for c in cells_of(key)}, key=key, tests=no_test)
+        some = {"one number": (lambda f: {b: ("1.0",) + (None,) * 3 if b == 31 else None for b in f}, {"input_defect": {"partly_read_Fn": 7}, "exclusion_source": {"force_source": 7}}, "forces_not_compared"),
+                "one row": (lambda f: {31: f[31]}, {"bond_missing_in_dump": {"": 7}}, "events_against_dump"), "a list": (lambda f: [], {"input_defect": {"forces_not_a_table": 1}}, "forces_not_compared"),
+                "one short row": (lambda f: {b: () if b == 31 else None for b in f}, {"input_defect": {"force_row": 1}, "exclusion_source": {"force_source": 7}}, "forces_not_compared"),
+                "one text": (lambda f: {b: ("-",) + (None,) * 3 if b == 31 else None for b in f}, {"input_defect": {"force_not_a_number": 1}, "exclusion_source": {"force_source": 8}}, None)}
+        for name, (f, why, tech) in some.items():              # something is handed in: judged as any other dump
+            both = {s: {**fails, **({"input_defect": why["input_defect"]} if "input_defect" in why else {}), **(why if s == two else {})} for s in wb.HOLDS}
+            want = self.bed_held({tech: {"events_against_dump": 7}.get(tech, 1)}, both) if tech else self.own(RUN, both)
+            self.held(name, give(f, two), want)
+        good = lambda f: lambda r: with_hold(r, two, forces=f(r.holds[two].forces))                           # noqa: E731   a source that passed owes its forces
+        self.held("no table", good(nothing["no table"]), self.bed_held({"forces_not_compared": 1}, {"input_defect": {"forces_not_a_table": 1}}))
+        self.held("an empty table", good(nothing["an empty table"]), self.bed_held({"events_against_dump": 8}, {two: {"bond_missing_in_dump": {"": 8}}}))
+        self.held("empty rows", good(nothing["empty rows"]), self.own(RUN, {two: {"exclusion_source": {"force_source": 8}}}))
+        word = lambda r: give(nothing["no table"], two, three)(r)._replace(force_source="by_hand")            # noqa: E731   a source nobody knows is a word that is not registered: the bed, as before
+        self.held("an unknown source", word, self.bed_held({"forces_not_compared": 2}, {"force_source_unqualified": {"na": 1}, "input_defect": {"unknown_force_source": 1}}))
+
+    # ── R471C-P201 · R471C-P301 · R471A-P301 ──
+    def test_V72C201_two_arms_with_the_same_content(self):
+        """All requested radii 0.25 and W 0.11 in both arms: the two S3 dumps can be the same bytes although each run made its own.  A fingerprint cannot tell that from one file read twice; both are held (a limit, named in the text)."""
+        comp = campaign()[self.COMP]
+        comp = comp._replace(bonds=tuple(b for b in comp.bonds if b.bond_id != 32), holds={s: h._replace(forces={b: v for b, v in h.forces.items() if b != 32}) for s, h in comp.holds.items()})             # one bond per pair
+        for same, want in ((False, {("GO", "")}), (True, {("HOLD", "no_S3_reference_dump;wcheck_tech_hold")})):
+            main = comp._replace(arm="main", S3_dump_sha256=comp.S3_dump_sha256 if same else sha("its own"), holds={s: h._replace(dump_sha256=sha("its own " + s)) for s, h in comp.holds.items()})
+            got, n = self.verdicts([main, comp])
+            self.assertEqual((set(got.values()), len(got), n), (want, 4, 0 if same else 12))
+
+    def test_V72C301_G_above_W_before_it_is_rounded(self):
+        f, bonds = two_bond_face(("0.25",), "0.19634954084936204", "0.28")
+        r = wb.face_record(f, bonds, "S3", "0.28")
+        self.assertEqual((r.phi, wb.canon(r.phi), wb.canon(r.G)), (1.0000000000000002, "1.0000000000000002", "0.28"))       # phi is above 1 and G is written as W
+        self.assertGreater(r.key * F(math.pi), 1)
+
+    def test_V72A301_one_pair_twice_in_a_copy(self):
+        """Antigravity: two more lines for one pair, with new face ids and opposite normals, close every cell; without the number of faces nothing saw them."""
+        _runs, pack = packaged()
+        text = pack.files["P100_s311_W0.28_main__hold_2p5__faces.csv"].decode("utf-8")
+        lines = text.split("\n")
+        read = lambda rows, *n: wb.read_face_copy(*(lambda b: (b, hashlib.sha256(b).hexdigest()))("\n".join(rows).encode("utf-8")), *n)                           # noqa: E731
+        bare = dict(zip(wb.COPY_COLUMNS, next(x for x in lines[1:-1] if ",pore_nbr," in x).split(",")))
+        turn = {c: wb.canon(-float(bare[c])) for c in ("n_x", "n_y", "n_z")}
+        line = lambda **c: ",".join(dict(bare, **c)[k] for k in wb.COPY_COLUMNS)                              # noqa: E731
+        self.assertEqual(len(read(lines)), 15)
+        self.refuse("face_list_duplicate", read, lines[:-1] + [line(face_id="99998"), line(face_id="99999", **turn), ""])
+        first, second = (dict(zip(wb.COPY_COLUMNS, x.split(","))) for x in lines[1:3])                       # one number on two pairs is refused as before
+        self.assertNotEqual((first["i"], first["j"]), (second["i"], second["j"]))
+        self.refuse("face_list_duplicate", read, lines[:2] + [",".join(dict(second, face_id=first["face_id"])[k] for k in wb.COPY_COLUMNS)] + lines[3:])
+        self.refuse("face_list_duplicate", read, lines[:-1] + [line(face_id="99998"), line(face_id="99999", **turn), ""], 17)                                      # the number of faces does not excuse it
+
+    def test_V72A301_another_W_of_the_bed_shows_a_hold_without_breaks(self):
+        """What the text names as following from `wcheck_normal_na`: W 0.11 leaves no file at all, and all its phi at 2.5 stand in the 3.0 copy of W 0.28, which lost no bond either."""
+        full = {s: campaign()[RUN].holds[s].forces for s in wb.HOLDS}
+        runs = self.alone()
+        for k in MAIN_BED:                                     # nothing broke, and at 2.5 the inner normal forces are 0
+            runs[k] = runs[k]._replace(breaks=(), holds={s: h._replace(forces={b: (("0.0",) + v[1:] if s == "hold_2p5" and b in (31, 32, 33, 34, 35) else v) for b, v in full[s].items()}) for s, h in runs[k].holds.items()})
+        k = WHOLE_BED[0]
+        runs[k] = with_hold(runs[k], "hold_3p0", dump_sha256=None)
+        pack = wb.package(PLAN, list(runs.values()), TESTS)
+        lines = {(x["run_id"], x["state"]): (x["verdict"], x["reasons"]) for x in read_csv(pack.files["verdicts.csv"])[1]}
+        self.assertEqual([lines["P100_s311_W0.11_main", s] for s in wb.HOLDS], [("N/A", "wcheck_normal_na"), ("N/A", "no_hold_end_dump")])
+        self.assertEqual([n for n in pack.files if "s311_W0.11_main" in n], [])
+        copy = read_csv(pack.files["P100_s311_W0.28_main__hold_3p0__faces.csv"])[1]
+        self.assertEqual({r["n_broken_cum"] for r in copy}, {"0"})
+        self.assertEqual([r["phi_f"] for r in copy], [wb.canon(f["phi_f"]) for f in Text.faces(runs[k], "hold_2p5")])
 
 
 class TestRegistrationText(Case):
@@ -3010,7 +3371,7 @@ class TestRegistrationText(Case):
         self.assertEqual(self.table("| 사유 | 판정 | 언제 |"), [(f"`{name}`", kind, text) for name, kind, text in wb.REASONS])
         self.assertEqual({kind for _n, kind, _t in wb.REASONS}, {"N/A", "HOLD"})
         source = (_THIS_DIR / "req04_weak_boundary.py").read_text(encoding="utf-8")
-        used = set(re.findall(r'c\.add\("(\w+)"', source)) | {"ac_source_invalid", "run_missing", "duplicate_run", "internal_only", "not_in_plan", "wcheck_tech_hold", "wcheck_fail", "wcheck_normal_na", "input_defect"}
+        used = set(re.findall(r'c\.add\("(\w+)"', source)) | {"ac_source_invalid", "run_missing", "duplicate_run", "internal_only", "not_in_plan", "wcheck_tech_hold", "wcheck_fail", "wcheck_normal_na", "input_defect", "survivor_dump_fault"}
         self.assertEqual(used, {name for name, _k, _t in wb.REASONS})         # nothing holds a cell under a name the text does not have
 
     def test_PA06_the_labels_are_the_module_labels(self):
@@ -3061,6 +3422,8 @@ class TestRegistrationText(Case):
         findings = {f"C{x}" for x in (101, 102, 103, 201, 202, 203, 204, 301, 302, 303)} | {f"A{x}" for x in (201, 202, 203, 204, 301)}
         self.assertEqual({m.group(1) for n in have for m in [re.match(r"test_V71([CA]\d{3})_", n)] if m}, findings)     # each of the fifteen findings has at least one
         self.assertEqual({m.group(1) for n in have for m in [re.match(r"test_PA71_(\d\d)_", n)] if m}, {f"{k:02d}" for k in range(1, 14)})                # and each of the thirteen of the attack on v7.1
+        self.assertEqual({n for n in have if n.startswith("test_V72")} - named, set())                               # and every test written for v7.2, at least one for each of its ten findings
+        self.assertEqual({m.group(1) for n in have for m in [re.match(r"test_V72([CA]\d{3})_", n)] if m}, {"C101", "C102", "C103", "C104", "C201", "C301", "A201", "A202", "A203", "A301"})
 
     def test_PA17_the_map_carries_the_fingerprint_of_this_text(self):
         head = self.MAP.read_text(encoding="utf-8").split("\n---\n")[0]
@@ -3141,8 +3504,7 @@ class TestRegistrationText(Case):
     def test_V71_the_rules_stand_in_the_text(self):
         """The sentences the reviewers proposed, each in the clause it belongs to."""
         G = {k: self.line(f"  - G-S4-{k} ") for k in (1, 3, 4, 6)}
-        for where, pieces in ((G[4], ("안쪽 분모를 확정할 수 있고 양수이면 먼저 양쪽 모두 읽은 결합의 최대 차를 본다.", "그 하한이 0.005 D_c 를 넘으면 미측정 경계 성분이 있어도 초과다.",
-                                      "초과를 확정하지 못하고 성분이 불완전하면 해당 항은 N/A 다.", "법선 미확인과 기술 실패는 기존 차례를 따른다.", "실패 시에는 실패 성분과 미확인 성분을 따로 기록하고",
+        for where, pieces in ((G[4], ("실패 시에는 실패 성분과 미확인 성분을 따로 기록하고",
                                       "`normal_only` 는 법선 통과 때만 쓴다", "비교 팔의 실행 설정도 같은 검사를 받는다", "dt 는 주 팔과 달라도 된다")),
                               (G[6], ("이 0 검사는 S3 원목록 길이에 적용한다", "연계 면을 가진 결합 수는 별도 기록한다")),
                               (G[1], ("구간 시작과 출력 주기에서 첫 기대 걸음을 독립 산출하고, 선두가 없으면 (ㄱ) 실패로 둔다",)), (G[3], ("면 수 · 지문이 따로 적은 원목록과 다르거나 그 기록이 없으면 기술 HOLD (`face_list_open`",)),
@@ -3159,17 +3521,16 @@ class TestRegistrationText(Case):
         """What the module does with the findings of the attack on v7.1, each in the clause it belongs to and only once there."""
         G = {k: self.line(f"  - G-S4-{k} ") for k in (1, 2, 4, 6)}
         for where, pieces in ((self.line("- **확정된 침대 결함은 다른 결함에 묻히지 않는다**"), ("런마다 · 짝마다 따로 세어 모두 모은다", "못 보았다는 것 자체를 그 침대의 `wcheck_tech_hold` 로 건다", "비교 팔 자신의 결함은 그 두 칸에만 걸고",
-                                      "㉠ 그 런의 입력이 없다 ㉡ 유지 끝 걸음의 덤프가 없다", "㉢ S3 뒤 그 유지 끝까지 등록한 꼴의 파단 사건이 있다 ㉣ 힘 출처 시험을 못 넘었다 ㉤ S3 결합이 없다", "그때도 그 런의 비유한 힘 · 설정과 목록의 어긋남은 그대로 센다", "초과가 확정되지 않는 것이다")),
-                              (self.line("- 표의 마지막 줄 [v7 · PA7-03]"), ("어느 유지의 입력에서 나왔든 그 런의 두 칸 (2.5 · 3.0) 을 다 막는다", "많아야 18 자리", "만 침대 전체의 `wcheck_tech_hold` 다", "10⁻²⁸⁰ µm² 아래 · 10²⁸⁰ µm² 위",
+                                      "㉠ 그 런의 입력이 없다 ㉡ 유지 끝 걸음의 덤프가 없다", "㉢ S3 뒤 그 유지 끝까지 등록한 꼴의 파단 사건이 있다 ㉣ 힘 출처 시험을 못 넘었다 ㉤ S3 결합이 없다", "그때도 그 런의 비유한 힘 · 설정과 목록의 어긋남은 그대로 센다")),
+                              (self.line("- 표의 마지막 줄 [v7 · PA7-03]"), ("어느 유지의 입력에서 나왔든 그 런의 두 칸 (2.5 · 3.0) 을 다 막는다", "많아야 18 자리", "은 있는 값이고, 그 자체로 침대 전체의 `wcheck_tech_hold` 다", "10⁻²⁸⁰ µm² 아래 · 10²⁸⁰ µm² 위",
                                                                               "걸음까지 같으면 한 번 끊긴 것으로 치고, 걸음이 다르면 어느 쪽도 파단으로 치지 않는다")),
-                              (G[1], ("0 이상의 정수가 아니면", "p_vir 는 창 안에서만 본다")), (G[2], ("가운데 둘의 지문이 같으면 한 파일을 두 번 읽은 것이다",)),
+                              (G[1], ("0 이상의 정수가 아니면", "p_vir 는 창 안에서만 본다")), (G[2], ("가운데 둘의 지문이 같으면 한 파일을 두 번 읽은 것으로 본다",)),
                               (G[4], ("**줄이 없는** 생존 결합은 못 읽은 결합이 아니다", "**자기 사유가 하나도 없음**", "은 비교 팔까지 네 런이 같다", "결합의 번호 · i · j 도 주 팔과 같아야 한다")),
                               (G[6], ("덤프에 줄이 없으면 `bond_missing_in_dump`", "끊긴 결합의 줄이 값 없이 남은 것은 덤프에 없는 것과 같다")),
                               (self.line("- 면 = S3 에서 센 Laguerre 면"), ("같은 쌍에 요청 반경까지 같은 결합이 둘이면 한 결합을 두 번 적은 것으로 보고",)),
                               (self.line("- 판정 목록 [v7 · PA7-01]"), ("이름의 글자 차례로 (팔 · 제작압 · 시드 · W) · 들어온 차례와 무관",)),
                               (self.line("- [v7.1 · C-P103 · 1저자 12-22 Q2]"), ("**그래도 따르는 것**", "3.0 의 누적 파단이 0 이면 넘기지 않은 2.5 칸의 결합 몫 전체가 3.0 사본과 같고, 1 이면 그 결합 하나가 2.5 유지 끝까지 끊겼는지만 모른다",
-                                                                              "`wcheck_normal_na` = 그 칸 자신이 그 유지까지 파단 0 이었다", "'점검 없음' = 넘긴 런 가운데 그 유지까지 무파단인 상대가 없다",
-                                                                              "④ 비교 팔의 `survivor_mismatch` = S3 목록에 없는 결합이 덤프에 있었거나, 사건으로는 끊긴 결합의 힘이 덤프에 남아 있었다"))):
+                                                                              "`wcheck_normal_na` = 그 칸 자신이 그 유지까지 파단 0 이었다", "'점검 없음' = 넘긴 런 가운데 그 유지까지 무파단인 상대가 없다"))):
             for piece in pieces:
                 self.assertEqual(where.count(piece), 1, piece)
 
@@ -3178,6 +3539,41 @@ class TestRegistrationText(Case):
         self.assertEqual(self.line("  - G-S4-4 ").count("서로 다른 두 침대 (제작압 · 시드) 의 면 목록이 같으면 한 침대를 두 이름으로 읽은 것이다"), 1)
         self.assertEqual(self.line("  - G-S4-3 ").count("그 W 와 §5 규칙의 계수 반경으로 다시 센 값과 다르면"), 1)
         self.assertIn("§5 규칙의 계수 반경", dict((name, text) for name, _kind, text in wb.REASONS)["coefficient_mismatch"])
+
+    def test_V72_the_rules_stand_in_the_text(self):
+        """What the module does with the ten findings on v7.1, each in the clause it belongs to and only once there; the rule it replaces is gone."""
+        G = {k: self.line(f"  - G-S4-{k} ") for k in (2, 4, 6)}
+        for where, pieces in ((self.line("- **확정된 침대 결함은 다른 결함에 묻히지 않는다**"), ("**힘 성분은 한 런의 한 유지에서 생존 결합 전부에 있거나 하나도 없다.**", "하나도 없으면 그 항만 견주지 않는다", "그 런의 `input_defect` 이고, 주 팔이면 그 침대의 `wcheck_tech_hold` 다",
+                                      "한 힘 성분이 생존 결합의 일부에만 있음", "S3 · 압력 기록 · 덤프의 걸음이나 힘 출처 이름이 등록한 꼴이 아님", "㉣ 의 런이 그 유지의 힘을 비워 두면 (힘 표가 없거나 줄이 모두 비었으면) 덤프와 견줄 것이 없다 — 어긋남으로 세지 않고 그 런의 두 칸만 넘기지 않는다")),
+                              (self.line("- 표의 마지막 줄 [v7 · PA7-03]"), ("**들어오는 걸음** (S3 기준 덤프 · 파단 사건 · 압력 기록 · 유지 끝 덤프) 은 모두 한 검사를 지난다: 참/거짓이 아닌 0 이상의 정수다.", "더하고 빼고 견주기 전에 파이썬 정수로 바꾼다", "그 값은 없는 것으로 친다")),
+                              (G[2], ("지문은 내용이 같다는 것만 말한다",)), (G[4], ("어느 한 런에 없는 성분은 견주지 않는다 (그 항 N/A).", "일부에만 있는 덤프는 짝을 만들지 않고 그 침대를 막는다")),
+                              (G[6], ("밖의 목록에는 `exclusion_source` · `bond_missing_in_dump` · `survivor_mismatch` 를 `survivor_dump_fault` 한 낱말로 적는다",)),
+                              (self.line("- 면 목록 [v7 · Q1"), ("닫힘은 정본 글자가 적은 십진수의 정확한 분수로 정한다: 성분마다 10¹² × \\|Σ A_GB n_k\\| ≤ Σ A_GB 면 닫힌 칸이다 (같으면 닫힘).",)), (self.line("| O24 |"), ("정본 십진수의 정확한 분수로 · 같으면 닫힘",)),
+                              (self.line("- 면 = S3 에서 센 Laguerre 면"), ("양수로 읽히는 요청 반경만 증거가 된다",)), (self.line("- φ_f = Σ_(그 면의 생존 결합 i)"), ("반올림 전 G_face 는 W 보다 크다 — 저장 정밀도에서는 둘이 같아 보일 수 있다",)),
+                              (self.line("| S4 | 유지 끝 덤프 |"), ("한 힘 성분은 그 결합들 전부에 있거나 하나도 없다", "하나는 예외다: W 0.11 이고 요청 반경이 모두 0.25 인 주 팔 런은 비교 팔 런과 입력이 같아")),
+                              (self.line("- 판정 목록 [v7 · PA7-01]"), ("생존 결합과 덤프에 대한 셋은 한 낱말 `survivor_dump_fault`",)),
+                              (self.line("- [v7.1 · C-P103 · 1저자 12-22 Q2]"), ("**생존 결합과 덤프에 대한 세 사유는 밖에 `survivor_dump_fault` 한 낱말로 한 번만 적는다**", "파단 0 인 유지는 같은 침대의 다른 W 런의 사본으로도 보인다", "이 낱말 하나로는 살아 있던 결합의 수도 파단의 유무도 정해지지 않는다", "③ `wcheck_fail`")),
+                              (self.line("- 자기 확인: "), ("한 쌍 (i · j) 의 면이 둘인 줄",)), (self.line("- [v7.2 · R471C-P201] 두 덤프의 지문이 같다는 것은"), ("그때도 두 팔을 막는다", "실행기는 바꾸지 않는다"))):
+            for piece in pieces:
+                self.assertEqual(where.count(piece), 1, piece)
+        text = self.REG.read_text(encoding="utf-8")
+        for gone in ("초과가 확정되지 않는 것이다", "미측정 경계 성분이 있어도 초과다", "④ 비교 팔의 `survivor_mismatch`", "같은 바이트가 될 수 없다"):
+            self.assertNotIn(gone, text)
+        for name in ("R471C-P101", "R471C-P102", "R471C-P103", "R471C-P104", "R471C-P201", "R471C-P301", "R471A-P201", "R471A-P202", "R471A-P203", "R471A-P301"):
+            self.assertRegex(text, r"\[v7\.2 · [^\]]*" + name)                                            # every finding marks the place it changed
+
+    def test_V72_the_new_numbers_in_the_text_are_what_the_module_gives(self):
+        text, out = self.REG.read_text(encoding="utf-8"), examples()
+        line = {k: [x for x in out if x.startswith(k)] for k in ("37", "38", "39")}
+        self.assertEqual({k: len(v) for k, v in line.items()}, {"37": 1, "38": 2, "39": 1})
+        ratio = [re.search(r"area ([0-9.e-]+) in exact fractions, ([0-9.e-]+) in doubles -> (\w+)", x).groups() for x in line["38"]]
+        round8 = lambda x: f"{Decimal(x) * 10 ** 12:.7f}".rstrip("0")                                       # noqa: E731   in units of 1e-12
+        want = [f"배정밀도로 셈하면 {round8(ratio[0][1])} × 10⁻¹² 이 되어 막혔다", f"비가 {round8(ratio[1][0])} × 10⁻¹² 이라 열린 칸인데, 배정밀도로는 {round8(ratio[1][1])} × 10⁻¹² 이 되어 나갔다",
+                "57700 + 10000 이 67700 이 아니라 2164 가 되어", "W 0.28 → φ 1.0000000000000002 · 적힌 G_face 0.28"]
+        self.assertEqual([x for x in want if x not in text], [])
+        self.assertEqual((abs(F("0.9025") - F("0.902500000005415")) / (5 * F("0.9025") + F("0.902500000005415")), [x[2] for x in ratio]), (F(1, 1000000000001), ["closed", "open"]))
+        self.assertIn("ends at 67700 | added in 16 bits 2164", line["37"][0])
+        self.assertIn("phi 1.0000000000000002, G_face written 0.28", line["39"][0])
 
     def test_V71_the_new_numbers_in_the_text_are_what_the_module_gives(self):
         text, share = self.REG.read_text(encoding="utf-8"), lambda a, b: wb._percent(F(a), F(b))      # noqa: E731
@@ -3192,7 +3588,7 @@ class TestRegistrationText(Case):
                 "허용 차는 0.0040004 다", "0.07 µm 면 15.48 ps · 0.25 µm 면 8.19 ps", "큰 쪽의 비 0.980392156862736 은 1/1.02 = 0.980392156862745 보다 조금 작지만 상대 오차 1.96 % 는",
                 "0.102 와 0.0980392778431 이면 요청값의 3.96 % · 작은 값의 4.04 %", "유지는 15100 에서 끝난다"]
         self.assertEqual([x for x in want if x not in text], [])
-        for n, pieces in (("31", ("0.0040004", "off by 0.004000401, another one not read: exceed", "off by 0.0040004, another one not read: na", "off by 0.0040004, another one read: pass")), ("32", ("exact sums 1.0", "1.0000000000000002")),
+        for n, pieces in (("31", ("0.0040004", "off by 0.004000401: exceed", "off by 0.0040004: pass", "F_s of no bond of one run read: na")), ("32", ("exact sums 1.0", "1.0000000000000002")),
                           ("33", ("0.980392156862736", "0.980392156862745", "1.96 %")), ("34", ("0.102 and 0.0980392778431", "3.96 %", "4.04 %")), ("35", ("ends at 15100", "5100 lost: hold ends at 15400, (ㄱ)")), ("36", ("0.07 um: 15.48 ps", "0.25 um: 8.19 ps"))):
             for piece in pieces:
                 self.assertIn(piece, line[n])
