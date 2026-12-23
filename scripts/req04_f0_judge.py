@@ -318,21 +318,24 @@ def judge_f03(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
 
 
 def judge_f04(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
-    """침대 하나.  밀도 창을 벗어나도 입력을 고치지 않는다 — 표지와 1저자."""
+    """세 침대 (10 · 100 · 400 MPa).  밀도 창을 벗어나도 입력을 고치지 않는다 — 표지와 1저자."""
+    beds = r.get("beds")
+    if not isinstance(beds, list) or sorted(int(number(b, "P_fab_MPa")) for b in beds) != sorted(PHI_WINDOW):
+        raise Missing("침대가 10 · 100 · 400 MPa 하나씩이어야 한다")
+    out: List[Criterion] = []
     flags: List[str] = []
+    for bed in beds:
+        P = int(number(bed, "P_fab_MPa"))
 
-    def window():
-        P = number(r, "P_fab_MPa")
-        if P not in PHI_WINDOW:
-            raise Missing(f"등록 창이 없는 제작압 {float(P):g}")
-        lo, hi = (exact(x) for x in PHI_WINDOW[int(P)])
-        phi = number(r, "phi_after_unload")
-        if lo <= phi <= hi:
-            return MET, f"φ {float(phi):.4f}"
-        flags.append("density_proxy_mismatch")
-        return NOT_MET, f"φ {float(phi):.4f} · 창 [{float(lo):.2f}, {float(hi):.2f}] → '밀도 대리 불일치' 표지 → 1저자"
-
-    out = _bed(r) + [guard("density_window", 572, "10 / 100 / 400 MPa → φ [0.60, 0.78] · [0.68, 0.86] · [0.78, 0.96]", window)]
+        def window():
+            lo, hi = (exact(x) for x in PHI_WINDOW[P])
+            phi = number(bed, "phi_after_unload")
+            if lo <= phi <= hi:
+                return MET, f"φ {float(phi):.4f}"
+            flags.append(f"density_proxy_mismatch[P={P}]")
+            return NOT_MET, f"φ {float(phi):.4f} · 창 [{float(lo):.2f}, {float(hi):.2f}] → '밀도 대리 불일치' 표지 → 1저자"
+        crit = _bed(bed) + [guard("density_window", 572, "10 / 100 / 400 MPa → φ [0.60, 0.78] · [0.68, 0.86] · [0.78, 0.96]", window)]
+        out += [c._replace(name=f"{c.name}[P={P}]") for c in crit]
     return out, flags, {}
 
 

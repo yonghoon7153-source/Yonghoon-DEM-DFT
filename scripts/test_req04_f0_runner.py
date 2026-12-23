@@ -512,6 +512,10 @@ def bed_ok(P=400, **kw):
     return r
 
 
+def f04_ok(p10=0.70, p100=0.80, p400=0.85):
+    return {"item": "f04", "beds": [bed_ok(10, phi_after_unload=p10), bed_ok(100, phi_after_unload=p100), bed_ok(400, phi_after_unload=p400)]}
+
+
 def state_of(mod, item, r, name=None):
     out = mod.judge(item, r)
     if name is None:
@@ -610,14 +614,19 @@ JUDGE_CASES = [
     ("f03", bed_ok, ("overlap",), {"path": "none"}, "overlap", NA_),
     ("f03", bed_ok, ("hold", "KE_over_W_last"), NAN, None, ST),
     ("f03", bed_ok, ("hold",), _set, None, ST),
-    # F0-4
-    ("f04", lambda: bed_ok(10, item="f04", phi_after_unload=0.70), None, None, "density_window", M),
-    ("f04", lambda: bed_ok(10, item="f04"), ("phi_after_unload",), 0.60, "density_window", M),
-    ("f04", lambda: bed_ok(10, item="f04"), ("phi_after_unload",), 0.5999, "density_window", NM),
-    ("f04", lambda: bed_ok(100, item="f04"), ("phi_after_unload",), 0.86, "density_window", M),
-    ("f04", lambda: bed_ok(100, item="f04"), ("phi_after_unload",), 0.8601, "density_window", NM),
-    ("f04", lambda: bed_ok(400, item="f04"), ("phi_after_unload",), 0.78, "density_window", M),
-    ("f04", lambda: bed_ok(400, item="f04"), ("P_fab_MPa",), 300, "density_window", ST),
+    # F0-4 (세 침대 · 400 MPa 는 F0-3 의 침대)
+    ("f04", lambda: f04_ok(), None, None, None, M),
+    ("f04", lambda: f04_ok(p10=0.60), None, None, "density_window[P=10]", M),
+    ("f04", lambda: f04_ok(p10=0.5999), None, None, "density_window[P=10]", NM),
+    ("f04", lambda: f04_ok(p100=0.86), None, None, "density_window[P=100]", M),
+    ("f04", lambda: f04_ok(p100=0.8601), None, None, "density_window[P=100]", NM),
+    ("f04", lambda: f04_ok(p400=0.78), None, None, "density_window[P=400]", M),
+    ("f04", lambda: f04_ok(p400=0.9601), None, None, "density_window[P=400]", NM),
+    ("f04", f04_ok, ("beds", 0, "P_fab_MPa"), 300, None, ST),
+    ("f04", f04_ok, ("beds", 0, "P_fab_MPa"), 100, None, ST),
+    ("f04", f04_ok, ("beds",), [], None, ST),
+    ("f04", f04_ok, ("beds", 1, "hold", "P_max_MPa"), 101.1, "no_pressure_rise[P=100]", NM),
+    ("f04", f04_ok, ("beds", 1, "phi_after_unload"), NAN, None, ST),
 ]
 
 
@@ -652,11 +661,10 @@ class Judge(unittest.TestCase):
         r = f02_ok(slope_unload_70_nN_per_um=90.0)
         self.assertIn("slope_windows_disagree", J.judge("f02", r)["flags"])
         self.assertEqual(J.judge("f02", r)["state"], M)                          # 민감도 창은 표지일 뿐이다
-        r = _set(bed_ok(10, item="f04"), ("phi_after_unload",), 0.5)
-        self.assertIn("density_proxy_mismatch", J.judge("f04", r)["flags"])
+        self.assertIn("density_proxy_mismatch[P=10]", J.judge("f04", f04_ok(p10=0.5))["flags"])
 
     def test_every_criterion_names_its_line(self):
-        for item, r in (("f01", f01_ok()), ("f02", f02_ok()), ("f03", bed_ok()), ("f04", bed_ok(10, item="f04", phi_after_unload=0.7))):
+        for item, r in (("f01", f01_ok()), ("f02", f02_ok()), ("f03", bed_ok()), ("f04", f04_ok())):
             for c in J.judge(item, r)["criteria"]:
                 self.assertTrue(c["line"], c["name"])
                 self.assertIn(c["quote"], DOC[c["line"] - 1], c["name"])

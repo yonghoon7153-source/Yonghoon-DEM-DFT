@@ -135,7 +135,7 @@ def registered_numbers() -> dict:
 def demo_numbers() -> dict:
     """점검용 숫자 — 등록한 침대 · 물성 · 압력이 아니다 (코드가 맞는지만 본다)."""
     num = {k: r.value for k, r in REG.items()}
-    num.update(R0_um=0.4, rho=2.0, a_fixed_um=0.18, N=60, L_um=3.2, phi0=0.52, v_S1={25: 1.5, 60: 2.5}, hold_S1_steps=2000, v_S2=1.2,
+    num.update(R0_um=0.4, rho=2.0, a_fixed_um=0.18, N=60, L_um=3.2, phi0=0.52, v_S1={25: 0.6, 60: 1.0}, eta_factor=2.5e3, hold_S1_steps=2000, v_S2=0.8,
                settle_S2_steps=1000, P_op_MPa=(4.0, 5.0), v_S4=0.3, E_GPa=15.0, nu=0.30, Y_GPa=0.15, psi_b=0.10, mu_t=0.4,
                phi_window={25: (0.0, 1.0), 60: (0.0, 1.0)}, W_F07=0.40)
     return check_numbers(num)
@@ -184,7 +184,9 @@ def derive(num: dict, P_MPa) -> dict:
     dt = num["dt_factor"] * math.sqrt(m / (kappa * GPA * R0))
     H0 = num["N"] * vol / (num["phi0"] * num["L_um"] ** 2)
     steps = H0 * (1.0 - num["phi0"]) / (v * dt) + num["hold_S1_steps"]
-    return {"P_fab_MPa": P_MPa, "v_S1": v, "m_pg": m, "V0_um3": vol, "kappa_GPa": kappa, "dt_us": dt, "H0_um": H0,
+    # 고체의 음향 임피던스 √(ρ M) · M = 구속 탄성률 — 어떤 침대의 ρc 도 이보다 크지 않다 (판 비례 계수의 잣대) [kPa ÷ (µm/µs)]
+    M = num["E_GPa"] * (1.0 - num["nu"]) / ((1.0 + num["nu"]) * (1.0 - 2.0 * num["nu"]))
+    return {"P_fab_MPa": P_MPa, "v_S1": v, "Z_solid": math.sqrt(num["rho"] * M * GPA), "m_pg": m, "V0_um3": vol, "kappa_GPa": kappa, "dt_us": dt, "H0_um": H0,
             "eta": num["eta_factor"] * (num["rho"] * 1e3) * (R0 * 1e-6) ** 2 * v * 1e9,        # kg/s → pg/µs
             "k_t": num["kt_num"] / num["kt_den"] * num["E_GPa"] * GPA * R0,
             "steps_S1": steps, "cap_S1": num["step_cap_factor"] * steps}
@@ -214,7 +216,7 @@ CHOICE_KEYS = {
     "two_sphere_print_every": lambda x: _whole(x, 1),
     "s0_grow": lambda x: _positive(x) and x < 0.05,
     "ctl_every": lambda x: _whole(x, 1) and 100 % x == 0,
-    "ctl_Z_kPa_us_per_um": lambda x: _positive(x),
+    "ctl_Z_over_solid": lambda x: _positive(x),
     "s1_slowdown": lambda x: x in ("from_start", "after_band"),
     "mc_points": lambda x: _whole(x, 1000),
     "mc_seed": lambda x: _whole(x, 1),
@@ -250,7 +252,7 @@ def load_choices(path: Path) -> dict:
 
 def demo_choices() -> dict:
     return check_choices({"two_sphere_close_um": 0.10, "two_sphere_speed_m_s": 0.05, "two_sphere_print_every": 5, "s0_grow": 0.01, "ctl_every": 20,
-                          "ctl_Z_kPa_us_per_um": 2000.0, "s1_slowdown": "from_start", "mc_points": 20000, "mc_seed": 11})
+                          "ctl_Z_over_solid": 1.0, "s1_slowdown": "from_start", "mc_points": 20000, "mc_seed": 11})
 
 
 # ───────────────────────── 3. 손으로 풀 수 있는 식 ─────────────────────────
@@ -1174,9 +1176,414 @@ def item_f02(ctx: Context) -> dict:
     return {"item": "f02", "runs": runs}
 
 
+# ───────────────────────── 9. S0–S2 침대 (F0-3 · F0-4) ─────────────────────────
+
+class BedState(NamedTuple):
+    """한 순간의 침대.  압력은 압축이 양 [MPa] · 비리얼 분모 = L² × 판 사이 높이 (등록 §6-5 의 V_bed · 판 접촉 몫은 들지 않는다)."""
+    step: int
+    H_um: float
+    P_top_MPa: float
+    P_bot_MPa: float
+    p_vir_MPa: Tuple[float, float, float]
+    KE_fJ: float                                               # 병진 + 회전
+    KE_rot_fJ: float = 0.0
+
+
+def plate_speed(P_MPa: float, target_MPa: float, H_um: float, Z: float, v_max: float, dt_us: float, n: int, clip: float) -> float:
+    """위 판 비례 되먹임 (O1) → 판 속도 [µm/µs · 위가 양]: (잰 압력 − 목표압) ÷ Z · 그 단계의 등록 속도와 '제어 걸음마다 높이의 ±0.1 %' 를 넘지 않는다."""
+    v = (P_MPa - target_MPa) * MPA / Z
+    top = min(v_max, clip * H_um / (n * dt_us))
+    return max(-top, min(top, v))
+
+
+def _row(st: BedState, phase: str, v: float, W: float) -> dict:
+    return {"step": st.step, "phase": phase, "H_um": st.H_um, "P_top_MPa": st.P_top_MPa, "P_bot_MPa": st.P_bot_MPa, "p_vir_xx_MPa": st.p_vir_MPa[0],
+            "p_vir_yy_MPa": st.p_vir_MPa[1], "p_vir_zz_MPa": st.p_vir_MPa[2], "KE_fJ": st.KE_fJ, "KE_rot_fJ": st.KE_rot_fJ, "v_plate_m_s": v, "W_top_fJ": W}
+
+
+def drive_press_hold(bed, target: float, v_press: float, hold_steps: int, band: float, every: int, ctl: int, Z: float, clip: float, slowdown: str,
+                     cap_steps: float, on_record=None) -> dict:
+    """S1: 등록 속도로 누르고 · 목표압 ± band 에 처음 든 기록 걸음부터 hold_steps 걸음 유지.
+
+    slowdown = from_start: 되먹임을 처음부터 켠다 (등록 속도가 위 끝이라 목표압 바로 앞에서만 느려진다) · after_band: 대역에 든 기록부터 켠다.
+    기록은 every 걸음마다 (S1 시작부터 센 걸음).  상한에 닿으면 기술 중지 (늘리지 않는다).
+    """
+    st, start, rows, W, s0, dP = bed.state, bed.state.step, [], 0.0, None, 0.0
+    lo, hi = target * (1.0 - band), target * (1.0 + band)
+    while s0 is None or st.step < s0 + hold_steps:
+        follow = slowdown == "from_start" or s0 is not None
+        v = plate_speed(st.P_top_MPa, target, st.H_um, Z, v_press, bed.dt, ctl, clip) if follow else -v_press
+        # 되먹임이 판 속도를 바꿀 수 있는 자리나 대역 가까이에서는 짧게 끊어 본다 (멀리서는 속도가 어차피 등록값 그대로다)
+        gap = target - st.P_top_MPa
+        near = s0 is not None or gap <= (Z * v_press / MPA if follow else band * target) + 2.0 * dP
+        n = ctl if near else every - (st.step - start) % every
+        if st.step + n - start > cap_steps:
+            raise TechnicalStop(f"S1 단계 상한 {cap_steps:.0f} 걸음에 닿았다 (압력 {st.P_top_MPa:.4g} MPa)")
+        old, st = st, bed.advance(v, n)
+        W += 0.5 * (old.P_top_MPa + st.P_top_MPa) * MPA * bed.A * (-v) * n * bed.dt
+        if (st.step - start) % every == 0:
+            if s0 is None and lo <= st.P_top_MPa <= hi:
+                s0 = st.step
+            dP = max(0.0, st.P_top_MPa - rows[-1]["P_top_MPa"]) if rows else 0.0
+            rows.append(_row(st, "press" if s0 is None else "hold", v, W))
+            if on_record:
+                on_record(st)
+    held = [r for r in rows if r["phase"] == "hold"]
+    P = [r["P_top_MPa"] for r in held]
+    return {"rows": rows, "reached": True, "W_comp_fJ": W, "steps": st.step - start,
+            "hold": {"start_step": s0, "end_step": st.step, "n_records": len(held), "n_expected": hold_steps // every + 1, "P_min_MPa": min(P), "P_max_MPa": max(P),
+                     "P_mean_MPa": sum(P) / len(P), "P_last_MPa": P[-1], "KE_over_W_last": held[-1]["KE_fJ"] / W if W > 0 else float("inf")}}
+
+
+def drive_unload(bed, v_up: float, sig_tol: float, ke_ratio: float, W_comp: float, settle_steps: int, every: int, max_records: Optional[int] = None, on_record=None) -> dict:
+    """S2: 판 압력이 sig_tol 보다 크면 등록 속도로 올리고 · 아니면 세운다 (내리지 않는다).
+    끝 = 기록마다 |σ_zz| ≤ sig_tol ∧ KE/W_comp ≤ ke_ratio 가 settle_steps 걸음 연속."""
+    st, start, rows, first = bed.state, bed.state.step, [], None
+    while first is None or st.step - first < settle_steps:
+        v = v_up if st.P_top_MPa > sig_tol else 0.0
+        st = bed.advance(v, every)
+        rows.append(_row(st, "unload", v, W_comp))
+        if on_record:
+            on_record(st)
+        good = abs(st.p_vir_MPa[2]) <= sig_tol and abs(st.P_top_MPa) <= sig_tol and st.KE_fJ <= ke_ratio * W_comp
+        first = (st.step if first is None else first) if good else None
+        if max_records is not None and len(rows) >= max_records:
+            raise TechnicalStop(f"S2 가 {max_records} 기록 안에 가라앉지 않았다")
+    return {"rows": rows, "finished": True, "settled_steps": st.step - first, "steps": st.step - start}
+
+
+class OverlapTracker:
+    """쌍마다 지금까지의 가장 큰 겹침 (LAMMPS 의 deltamax 와 같은 뜻) 을 기록마다 갱신해, 캡 전 두 쪽 겹침 ÷ 반지름의 최대를 잡는다.
+
+    LAMMPS 는 이 값을 내보내지 않는다 → 위치와 반지름에서 카드 식 (3) · (4) 로 다시 센다.  기록 (100 걸음) 사이의 꼭대기는 놓칠 수 있다 (그 폭 = `gap_note`).
+    """
+
+    def __init__(self, Lx: float, Ly: float):
+        self.Lx, self.Ly = Lx, Ly
+        self.pairs: Dict[Tuple[int, int], float] = {}
+        self.worst = {"side_over_R": 0.0, "step": None, "pair": None}
+
+    def _touching(self, atoms: Dict[int, Tuple[float, float, float, float]]):
+        cell = 2.0 * max(a[3] for a in atoms.values())
+        nx, ny = max(1, int(self.Lx / cell)), max(1, int(self.Ly / cell))
+        grid: Dict[Tuple[int, int, int], List[int]] = {}
+        where = {}
+        for i, (x, y, z, _) in atoms.items():
+            c = (int(x % self.Lx / self.Lx * nx) % nx, int(y % self.Ly / self.Ly * ny) % ny, int(math.floor(z / cell)))
+            where[i] = c
+            grid.setdefault(c, []).append(i)
+        xs, ys = sorted({-1 % nx, 0, 1 % nx}), sorted({-1 % ny, 0, 1 % ny})
+        hx, hy = 0.5 * self.Lx, 0.5 * self.Ly
+        for i, (x, y, z, r) in atoms.items():
+            cx, cy, cz = where[i]
+            for ox in xs:
+                for oy in ys:
+                    for oz in (-1, 0, 1):
+                        for j in grid.get(((cx + ox) % nx, (cy + oy) % ny, cz + oz), ()):
+                            if j <= i:
+                                continue
+                            bx, by, bz, s = atoms[j]
+                            dx, dy, dz = bx - x, by - y, bz - z
+                            dx += self.Lx if dx < -hx else -self.Lx if dx > hx else 0.0
+                            dy += self.Ly if dy < -hy else -self.Ly if dy > hy else 0.0
+                            d2 = dx * dx + dy * dy + dz * dz
+                            if d2 < (r + s) * (r + s):
+                                yield i, j, r + s - math.sqrt(d2), r, s
+
+    def add(self, step: int, atoms: Dict[int, Tuple[float, float, float, float]]) -> None:
+        now = {}
+        for i, j, delta, r, s in self._touching(atoms):
+            top = max(delta, self.pairs.get((i, j), 0.0))
+            now[(i, j)] = top
+            di, dj = side_overlaps(top, r, s)
+            x = max(di / r, dj / s)
+            if x > self.worst["side_over_R"]:
+                self.worst = {"side_over_R": x, "step": step, "pair": [i, j]}
+        self.pairs = now
+
+
+def union_fraction(spheres: Sequence[Tuple[float, float, float, float]], Lx: float, Ly: float, H: float, n: int, seed: int) -> dict:
+    """충전율 = 구들의 합집합 ÷ (L_x L_y × 판 사이 높이) — 몬테카를로 (x · y 주기 · z 0–H 안의 점만 · 등록 §6-1)."""
+    cell = max(s[3] for s in spheres)
+    nx, ny, nz = max(1, int(Lx / cell)), max(1, int(Ly / cell)), max(1, int(H / cell))
+    ax, ay, az = Lx / nx, Ly / ny, H / nz
+    grid: Dict[int, List[Tuple[float, float, float, float]]] = {}
+    for x, y, z, r in spheres:
+        x, y = x % Lx, y % Ly
+        for ix in range(int(math.floor((x - r) / ax)), int(math.floor((x + r) / ax)) + 1):
+            for iy in range(int(math.floor((y - r) / ay)), int(math.floor((y + r) / ay)) + 1):
+                sx, sy = x - (ix // nx) * Lx, y - (iy // ny) * Ly      # 그 칸에서 보이는 주기 상
+                for iz in range(max(0, int(math.floor((z - r) / az))), min(nz - 1, int(math.floor((z + r) / az))) + 1):
+                    grid.setdefault(((ix % nx) * ny + iy % ny) * nz + iz, []).append((sx, sy, z, r * r))
+    rng, inside = random.Random(seed), 0
+    rnd = rng.random
+    for _ in range(n):
+        px, py, pz = rnd() * Lx, rnd() * Ly, rnd() * H
+        for x, y, z, rr in grid.get((min(nx - 1, int(px / ax)) * ny + min(ny - 1, int(py / ay))) * nz + min(nz - 1, int(pz / az)), ()):
+            if (px - x) * (px - x) + (py - y) * (py - y) + (pz - z) * (pz - z) <= rr:
+                inside += 1
+                break
+    phi = inside / n
+    return {"phi": phi, "standard_error": math.sqrt(max(phi * (1.0 - phi), 1.0 / n) / n), "n_points": n, "seed": seed}
+
+
+def s0_positions(seed: int, N: int, L: float, H: float, R: float) -> List[Tuple[float, float, float]]:
+    """시드로 정해지는 무작위 자리 (파이썬 `random.Random` · 판에서 R 만큼 안쪽)."""
+    rng = random.Random(seed)
+    return [(rng.random() * L, rng.random() * L, R + rng.random() * (H - 2.0 * R)) for _ in range(N)]
+
+
+def contact_summary(rows: Sequence[Tuple[int, int, float, float, float]], radii: Dict[int, float]) -> dict:
+    """제하 끝 접촉 (i · j · 거리 · 법선력 · MDR 면적) → 결합 대상 (힘을 내는 쌍) 의 등가 원반경 범위 (등록 §4-3 · §6-1 · §8-2 F0-4).
+    반경 규칙은 봉인 모듈 그대로 (로그 2 % · 선형 80 은 나란한 셈)."""
+    act = [(i, j, math.sqrt(A / math.pi)) for i, j, _, F, A in rows if F > 0.0]
+    out = {"n_touching": len(rows), "n_active": len(act), "n_touching_without_force": len(rows) - len(act)}
+    lim = [min(radii[i], radii[j]) for i, j, _ in act]
+    a = [x for _, _, x in act]
+    out["n_a_ge_R"] = sum(1 for x, r in zip(a, lim) if x >= r)
+    out["n_a_nonpositive"] = sum(1 for x in a if x <= 0.0)
+    s = sorted(a)
+    out.update({k: (s[min(len(s) - 1, int(math.ceil(p * len(s))) - 1 if p else 0)] if s else None) for k, p in (("a_min_um", 0.0), ("a_p01_um", 0.01), ("a_median_um", 0.5), ("a_max_um", 1.0))})
+    out["n_log_bins"], out["radius_rules"], out["radius_reject"] = None, None, None
+    if a:
+        try:
+            out["radius_rules"] = wb.compare_radius_rules([repr(x) for x in a], [repr(r) for r in lim])
+            out["n_log_bins"] = out["radius_rules"]["log"]["n_bins"]
+        except wb.WeakBoundaryError as exc:
+            out["radius_reject"] = str(exc)                    # 등록 §5: 하나라도 걸리면 그 침대의 S3 = 기술 HOLD (F0-4 는 기록만)
+    return out
+
+
+#: MDR 입자 이력 — LAMMPS 재시작 파일을 읽으면 이 칸들이 버려진다 (`Unused restart file peratom fix info`).  재시작 파일 옆에 따로 적어 두고 되돌려 넣어야 같은 답이 난다.
+MDR_COLUMNS = ("Ro", "Vcaps", "Vgeo", "Velas", "eps_bar", "dRnumerator", "dRdenominator", "Acon0", "Acon1", "Atot", "Atot_sum", "ddelta_bar", "psi", "history_setup_flag",
+               "sigmaxx", "sigmayy", "sigmazz", "dRavg")
+
+
+def atoms_data(title: str, atoms: Dict[int, Tuple[float, float, float]], R: float, rho: float, L: float, H: float) -> str:
+    return (f"{title}\n\n{len(atoms)} atoms\n1 atom types\n\n0 {g17(L)} xlo xhi\n0 {g17(L)} ylo yhi\n{g17(-R)} {g17(H + R)} zlo zhi\n\nAtoms # sphere\n\n"
+            + "".join(f"{i} 1 {g17(2.0 * R)} {g17(rho)} {g17(x % L)} {g17(y % L)} {g17(z)}\n" for i, (x, y, z) in sorted(atoms.items())))
+
+
+def s0_pack(ctx: Context, folder: Path, d: dict, seed: int) -> Tuple[Dict[int, Tuple[float, float, float]], dict]:
+    """S0: 무작위 자리에서 서로 밀어 내 겹침을 없앤다 (기하만 · 마찰 0 · 등록 물성과 무관한 용수철).  끝 = R₀ 로 잰 겹침이 쌍 · 판 모두 0."""
+    num = ctx.num
+    R0, L, H, N = num["R0_um"], num["L_um"], d["H0_um"], num["N"]
+    R = R0 * (1.0 + ctx.choices["s0_grow"])
+    k = 0.1 * num["E_GPa"] * GPA * R0
+    m = num["rho"] * 4.0 / 3.0 * math.pi * R ** 3
+    dt = 0.05 * math.sqrt(m / k)
+    s = Session(ctx.cmd, folder, ctx.deadline, ctx.cap_gb)
+    try:
+        (folder / "start.data").write_text(atoms_data(f"f0 S0 start seed {seed}", dict(enumerate(s0_positions(seed, N, L, H, R), 1)), R, num["rho"], L, H), encoding="utf-8", newline="\n")
+        law = f"hooke {g17(k)} {g17(0.5 * math.sqrt(m * k))} damping velocity tangential linear_nohistory 0.0 0.0"
+        s.do(HEAD_MDR.format(b="p p f", cut=g17(5.0 * R0)) + f"read_data start.data\nneighbor {g17(0.5 * R0)} bin\nneigh_modify delay 0 every 1 check yes\npair_style granular\npair_coeff * * {law}\n"
+             f"region rb plane 0 0 0 0 0 1 side in units box\nregion rt plane 0 0 {g17(H)} 0 0 -1 side in units box\n"
+             f"fix wb all wall/gran/region granular {law} region rb\nfix wt all wall/gran/region granular {law} region rt\nfix in all nve/sphere\nfix vis all viscous {g17(0.05 * math.sqrt(m * k))}\n"
+             f"timestep {g17(dt)}\nthermo_modify norm no lost error\nthermo 0\nrun 0 post no")
+        s.do("compute pl all pair/local dist cutoff radius\ncompute near all reduce min c_pl inputs local\ncompute zlo all reduce min z\ncompute zhi all reduce max z\nthermo_style custom step c_near c_zlo c_zhi")
+        for _ in range(400):
+            s.do("run 250 post no")
+            step, near, zlo, zhi = s.read(["step", "c_near", "c_zlo", "c_zhi"])
+            if near >= 2.0 * R0 and zlo >= R0 and zhi <= H - R0:      # 닿는 쌍이 없으면 near 는 아주 큰 수다
+                break
+        else:
+            raise TechnicalStop("S0 겹침이 사라지지 않았다")
+        s.do("write_dump all custom packed.dump id x y z modify sort id format float %.17g")
+    finally:
+        s.close()
+    f, = read_dump(folder / "packed.dump")
+    atoms = {int(r[0]): (r[1] % L, r[2] % L, r[3]) for r in f.rows}
+    if len(atoms) != N:
+        raise TechnicalStop(f"S0 입자 수가 다르다: {len(atoms)} / {N}")
+    t = OverlapTracker(L, L)
+    t.add(0, {i: a + (R0,) for i, a in atoms.items()})
+    if t.pairs or min(a[2] for a in atoms.values()) < R0 or max(a[2] for a in atoms.values()) > H - R0:
+        raise TechnicalStop("S0 끝에 겹침이 남았다")
+    phi0 = N * d["V0_um3"] / (L * L * H)
+    if abs(phi0 - num["phi0"]) > num["phi0_tol"]:
+        raise TechnicalStop(f"S0 충전율이 등록 범위 밖이다: {phi0}")
+    return atoms, {"seed": seed, "steps": int(step), "phi0": phi0, "H0_um": H, "nearest_pair_um": near if near < 1e10 else None}
+
+
+class LammpsBed:
+    """S1–S2 를 도는 LAMMPS 한 프로세스.  판 높이는 이 객체가 정하고 LAMMPS 변수로 넘긴다."""
+
+    def __init__(self, ctx: Context, folder: Path, d: dict, atoms: Dict[int, Tuple[float, float, float]]):
+        num = ctx.num
+        self.num, self.d, self.dt, self.L, self.H0, self.H = num, d, d["dt_us"], num["L_um"], d["H0_um"], d["H0_um"]
+        self.A, self.folder = self.L ** 2, folder
+        self.s = Session(ctx.cmd, folder, ctx.deadline, ctx.cap_gb)
+        R0 = num["R0_um"]
+        (folder / "start.data").write_text(atoms_data("f0 S1 start", atoms, R0, num["rho"], self.L, self.H0), encoding="utf-8", newline="\n")
+        self.s.do(HEAD_MDR.format(b="p p f", cut=g17(4.0 * R0)) + f"read_data start.data\nneighbor {g17(0.5 * R0)} bin\nneigh_modify delay 0 every 1 check yes\n" + mdr_pair_line(num, d))
+        self._finish_setup(f"timestep {g17(self.dt)}")
+        self.state = self._look()
+
+    def _finish_setup(self, first: str) -> None:
+        wall = "granular " + mdr_model(self.num, self.d, self.num["mu_wall"])
+        self.s.do(f"{first}\nvariable zt equal {g17(self.H - self.H0)}\nregion rb plane 0 0 0 0 0 1 side in units box\nregion rt plane 0 0 {g17(self.H0)} 0 0 -1 side in units box move NULL NULL v_zt\n"
+                  f"fix wb all wall/gran/region {wall} region rb contacts\nfix wt all wall/gran/region {wall} region rt contacts\nfix in all nve/sphere\nthermo_modify norm no lost error\nthermo 0\nrun 0 post no")
+        self.s.do("compute ft all reduce sum f_wt[4]\ncompute fb all reduce sum f_wb[4]\ncompute pv all pressure NULL virial\ncompute ke all ke\ncompute er all erotate/sphere\n"
+                  "compute pl all pair/local dist force p13 cutoff radius\ncompute pp all property/local patom1 patom2 cutoff radius\n"
+                  "thermo_style custom step c_ft c_fb c_pv[1] c_pv[2] c_pv[3] c_ke c_er vol\nrun 0 post no")
+
+    def _look(self) -> BedState:
+        step, ft, fb, xx, yy, zz, ke, er, vol = self.s.read(["step", "c_ft", "c_fb", "c_pv[1]", "c_pv[2]", "c_pv[3]", "c_ke", "c_er", "vol"])
+        k = vol / (self.A * self.H) / MPA
+        return BedState(int(step), self.H, -ft / self.A / MPA, fb / self.A / MPA, (xx * k, yy * k, zz * k), ke + er, er)
+
+    def advance(self, v: float, n: int) -> BedState:
+        z = self.H - self.H0
+        self.s.do(f"variable zt equal {g17(z)}+{g17(v)}*(step-{self.state.step})*dt\nrun {n} post no")
+        self.H += v * n * self.dt
+        self.state = self._look()
+        return self.state
+
+    def atoms(self) -> Dict[int, Tuple[float, float, float, float]]:
+        self.s.do("write_dump all custom now.dump id x y z radius modify sort id format float %.17g")
+        f, = read_dump(self.folder / "now.dump")
+        return {int(r[0]): (r[1], r[2], r[3], r[4]) for r in f.rows}
+
+    def save(self, name: str) -> None:
+        """재시작 파일 + 그것이 버리는 입자 이력."""
+        self.s.do(f"write_restart {name}.restart\nwrite_dump all custom {name}.history id {' '.join('d_' + c for c in MDR_COLUMNS)} modify sort id format float %.17g")
+
+    def freeze(self) -> List[Tuple[int, int, float, float, float]]:
+        """S3 의 첫 일 (속도 · 각속도 0) 을 하고 그 순간의 접촉을 적는다 — 속도가 0 이라 힘에 감쇠가 없다."""
+        self.s.do("velocity all set 0.0 0.0 0.0\nset group all omega 0.0 0.0 0.0\nrun 0 post no\n"
+                  "write_dump all local contacts.dump c_pp[1] c_pp[2] c_pl[1] c_pl[2] c_pl[3] modify format float %.17g")
+        f, = read_dump(self.folder / "contacts.dump")
+        return [(int(min(r[0], r[1])), int(max(r[0], r[1])), r[2], r[3], r[4]) for r in f.rows]
+
+    def close(self) -> None:
+        self.s.close()
+
+
+def resume_bed(ctx: Context, folder: Path, d: dict, saved: Path, H: float) -> LammpsBed:
+    """저장한 상태에서 잇는다 — 재시작 파일을 읽은 뒤 버려진 입자 이력 열여덟 칸을 되돌려 넣는다.  실행기가 스스로 부르지 않는다 (재시도 0)."""
+    bed = LammpsBed.__new__(LammpsBed)
+    num = ctx.num
+    bed.num, bed.d, bed.dt, bed.L, bed.H0, bed.H, bed.A, bed.folder = num, d, d["dt_us"], num["L_um"], d["H0_um"], H, num["L_um"] ** 2, folder
+    bed.s = Session(ctx.cmd, folder, ctx.deadline, ctx.cap_gb)
+    hist, = read_dump(Path(str(saved) + ".history"))
+    rows = sorted(hist.rows)
+    text = f"newton off\natom_modify map array\nread_restart {saved}.restart\nneighbor {g17(0.5 * num['R0_um'])} bin\nneigh_modify delay 0 every 1 check yes\ncomm_modify vel yes cutoff {g17(4.0 * num['R0_um'])}\n"
+    for k, c in enumerate(MDR_COLUMNS, 1):
+        (folder / f"h_{c}.txt").write_text(f"{len(rows)}\n" + "".join(f"{int(r[0])} {g17(r[k])}\n" for r in rows), encoding="utf-8", newline="\n")
+        text += f"variable h_{c} atomfile h_{c}.txt\nset group all d_{c} v_h_{c}\n"
+    bed.s.do(text)
+    bed._finish_setup("")
+    bed.state = bed._look()
+    return bed
+
+
+RECORD_COLUMNS = ("step", "phase", "H_um", "P_top_MPa", "P_bot_MPa", "p_vir_xx_MPa", "p_vir_yy_MPa", "p_vir_zz_MPa", "KE_fJ", "KE_rot_fJ", "v_plate_m_s", "W_top_fJ")
+
+
+def write_rows(path: Path, columns: Sequence[str], rows: Iterable[dict]) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\t".join(columns) + "\n")
+        for r in rows:
+            f.write("\t".join(r[c] if isinstance(r[c], str) else g15(r[c]) for c in columns) + "\n")
+
+
+def bed_slopes(press: Sequence[dict], unload: Sequence[dict], low: float) -> dict:
+    """가압 · 제하 가지의 기울기 dP/dH [MPa/µm] — 최대 하중의 low 배까지 (기록만 · 통과 선 없음)."""
+    top = max(press, key=lambda r: r["P_top_MPa"])
+    P = top["P_top_MPa"]
+    up = [(-r["H_um"], r["P_top_MPa"]) for r in press if r["step"] <= top["step"] and r["P_top_MPa"] >= low * P]
+    dn = [(-r["H_um"], r["P_top_MPa"]) for r in unload if r["P_top_MPa"] >= low * P]
+    return {"n_load": len(up), "n_unload": len(dn), "load_MPa_per_um": _slope(up) if len(up) >= 4 else None, "unload_MPa_per_um": _slope(dn) if len(dn) >= 4 else None}
+
+
+def run_bed(ctx: Context, folder: Path, P: int, seed: int) -> dict:
+    """침대 하나를 S0–S2 로 돌린다 → 판정이 읽을 값과 기록."""
+    num, ch, t0 = ctx.num, ctx.choices, time.time()
+    d = derive(num, P)
+    every = num["record_every"]
+    atoms, s0 = s0_pack(ctx, folder / "S0", d, seed)
+    t1 = time.time()
+    bed = LammpsBed(ctx, folder / "S1_S2", d, atoms)
+    track = OverlapTracker(num["L_um"], num["L_um"])
+    try:
+        look = lambda st: track.add(st.step, bed.atoms())  # noqa: E731
+        s1 = drive_press_hold(bed, float(P), d["v_S1"], num["hold_S1_steps"], num["band"], every, ch["ctl_every"], ch["ctl_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["s1_slowdown"], d["cap_S1"], look)
+        t2 = time.time()
+        held = bed.atoms()
+        H_hold = bed.H
+        bed.save("hold_end")
+        s2 = drive_unload(bed, num["v_S2"], num["sig_S2_MPa"], num["ke_ratio"], s1["W_comp_fJ"], num["settle_S2_steps"], every, None, look)
+        t3 = time.time()
+        bed.save("S2_end")
+        contacts = bed.freeze()
+        free = bed.atoms()
+        H_free = bed.H
+        last = bed.state
+    finally:
+        bed.close()
+    write_rows(folder / "records.tsv", RECORD_COLUMNS, s1["rows"] + s2["rows"])
+    radii = {i: a[3] for i, a in free.items()}
+    write_rows(folder / "S2_end_atoms.tsv", ("id", "x_um", "y_um", "z_um", "R_um"),
+               ({"id": str(i), "x_um": g17(a[0]), "y_um": g17(a[1]), "z_um": g17(a[2]), "R_um": g17(a[3])} for i, a in sorted(free.items())))
+    write_rows(folder / "S2_end_contacts.tsv", ("i", "j", "dist_um", "F_n_nN", "area_um2"),
+               ({"i": str(i), "j": str(j), "dist_um": g17(x), "F_n_nN": g17(F), "area_um2": g17(A)} for i, j, x, F, A in sorted(contacts)))
+    first = next(r for r in s1["rows"] if r["phase"] == "hold")
+    ch_mc = (ch["mc_points"], ch["mc_seed"])
+    phi_hold, phi_free = (union_fraction(list(a.values()), num["L_um"], num["L_um"], H, *ch_mc) for a, H in ((held, H_hold), (free, H_free)))
+    mass = num["N"] * d["V0_um3"] / num["L_um"] ** 2
+    steps_mdr = s1["steps"] + s2["steps"]
+    out = {"item": "f03", "P_fab_MPa": P, "seed": seed, "n_nonfinite": 0, "reached": s1["reached"], "hold": s1["hold"], "unload_finished": s2["finished"], "S2_settled_steps": s2["settled_steps"],
+           "overlap": {"path": "records", "max_side_over_R": track.worst["side_over_R"], "step": track.worst["step"], "pair": track.worst["pair"], "record_every": every},
+           "phi_after_unload": phi_free["phi"], "phi_under_load": phi_hold["phi"], "phi_detail": {"under_load": phi_hold, "after_unload": phi_free, "radius": "MDR 이 바꾼 반지름", "box": "L² × 판 사이 높이"},
+           "phi_mass_under_load": mass / H_hold, "phi_mass_after_unload": mass / H_free,
+           "H_hold_um": H_hold, "H_S2_um": H_free, "recovery_pct": 100.0 * (H_free / H_hold - 1.0), "residual_p_vir_xx_yy_MPa": list(last.p_vir_MPa[:2]), "P_top_S2_end_MPa": last.P_top_MPa,
+           "I_fab": d["v_S1"] / first["H_um"] * 2.0 * num["R0_um"] * math.sqrt(num["rho"] * 1e3 / (float(P) * 1e6)), "W_comp_fJ": s1["W_comp_fJ"],
+           "R_max_um": max(radii.values()), "R_min_um": min(radii.values()), "contacts_S2_end": contact_summary(contacts, radii),
+           "slope_50": bed_slopes(s1["rows"], s2["rows"], num["slope_low"]), "slope_70": bed_slopes(s1["rows"], s2["rows"], num["slope_low_check"]),
+           "S0": s0, "steps": {"S0": s0["steps"], "S1": s1["steps"], "S2": s2["steps"]},
+           "seconds": {"S0": round(t1 - t0, 1), "S1": round(t2 - t1, 1), "S2": round(t3 - t2, 1)}, "particle_steps_per_s": num["N"] * steps_mdr / max(1e-9, t3 - t1), "peak_gb": bed.s.peak_gb}
+    for p in ("S1_S2/session.out", "S1_S2/log.lammps", "S1_S2/session.in", "S0/log.lammps"):
+        if (folder / p).exists():
+            gzip_same(folder / p)
+    for p in ("S1_S2/now.dump",):
+        if (folder / p).exists():
+            os.unlink(folder / p)
+    return out
+
+
+def item_f03(ctx: Context) -> dict:
+    """400 MPa 침대 · 시드 1 (등록 L583)."""
+    P = max(ctx.num["v_S1"])
+    return run_bed(ctx, ctx.folder, P, seed_for(P, 1) if ctx.case == "registered" else DEMO_SEED)
+
+
+def item_f04(ctx: Context) -> dict:
+    """10 · 100 MPa 침대 (시드 1) 를 나란히 돌리고, 400 MPa 는 F0-3 의 같은 침대를 읽는다 (다시 돌리지 않는다)."""
+    top = max(ctx.num["v_S1"])
+    before = json.loads((ctx.folder.parent / "f03" / "readings.json").read_text(encoding="utf-8"))
+    if before.get("P_fab_MPa") != top or before.get("item") != "f03":
+        raise Refuse("F0-3 의 읽은 값이 아니다")
+    got: Dict[int, object] = {}
+
+    def one(P):
+        try:
+            got[P] = run_bed(ctx, ctx.folder / f"P{P}", P, seed_for(P, 1) if ctx.case == "registered" else DEMO_SEED)
+        except BaseException as exc:                           # 다른 침대의 기록을 잃지 않게 여기서 받는다
+            got[P] = exc
+    ts = [threading.Thread(target=one, args=(P,)) for P in sorted(ctx.num["v_S1"]) if P != top]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    for P, r in got.items():
+        if isinstance(r, BaseException):
+            raise r if isinstance(r, (TechnicalStop, Refuse)) else TechnicalStop(f"{P} MPa 침대: {type(r).__name__}: {r}")
+    return {"item": "f04", "beds": [got[P] for P in sorted(got)] + [before]}
+
+
 # ───────────────────────── 명령줄 ─────────────────────────
 
-ITEMS = {"f01": item_f01, "f02": item_f02}
+ITEMS = {"f01": item_f01, "f02": item_f02, "f03": item_f03, "f04": item_f04}
 
 
 def run_item(ctx: Context) -> dict:
@@ -1233,7 +1640,7 @@ def show_plan() -> int:
     print("나오는 값 (제작압마다):")
     for P in sorted(num["v_S1"]):
         d = derive(num, P)
-        print(f"  {P:>4} MPa · dt {d['dt_us'] * 1e6:.2f} ps · η_n {d['eta']:.0f} pg/µs · k_t {d['k_t']:.6g} nN/µm · H₀ {d['H0_um']:.2f} µm · S1 기대 걸음 {d['steps_S1']:.3g} (상한 {d['cap_S1']:.3g}) · 시드 1 = {seed_for(P, 1)}")
+        print(f"  {P:>4} MPa · dt {d['dt_us'] * 1e6:.2f} ps · η_n {d['eta']:.0f} pg/µs · 고체 √(ρM) {d['Z_solid']:.0f} kPa/(m/s) · k_t {d['k_t']:.6g} nN/µm · H₀ {d['H0_um']:.2f} µm · S1 기대 걸음 {d['steps_S1']:.3g} (상한 {d['cap_S1']:.3g}) · 시드 1 = {seed_for(P, 1)}")
     raw = json.loads((ROOT / CHOICES_FILE).read_text(encoding="utf-8"))
     load_choices(ROOT / CHOICES_FILE)
     print(f"등록에 없는 선택 ({CHOICES_FILE} · {raw['status']}):")
