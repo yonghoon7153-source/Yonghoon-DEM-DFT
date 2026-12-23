@@ -5418,3 +5418,26 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   어긋나면 멈추고 다시 묻는다 (재시도 · 정리 0).
 - **여전히 0 (승인 밖):** 재구축 실행 (venv · pip · 내려받기 · 설치 · emit · check · 게이트 · precheck) · SP₀ 생성 · 실행기 · 하네스 · 요청서 v5 · 정정 기록의 수정 · 원장의 승인 울타리 문자열 (이 커밋에서도 0).
 - **지금 상태:** 정정 기록 효력 — COBYQA 옵션 (§182) · 재구축 요청서 v5 (이 §) · C4-B 보류 · COMSOL 보류 그대로.
+
+## §203 C4-ENV 재구축 (2a) — 실행 승인 (1저자 원문 "v5 실행 승인") · 승인 블록 (실행기가 읽는 유일한 승인) · precheck 1 회 → run 1 회 (2026-12-23T01:48:05Z)
+
+- **1저자 원문:** "v5 실행 승인" — §202 뒤 주 세션이 대화로 드린 실행 승인 요청에 대한 답이다. 그 요청은 "요청서 v5와 정정 기록 §1 문안대로 실행 승인" 을 물었고, "v5 실행 승인" 이라고만 답해도 같은 뜻으로 받는다고 적었다. 가리키는 문안 (사람 확인 ⑤) = 요청서 v5 (`docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md` · `19cc0b8a…` · 요청 커밋 `8857ebcd…`) 와
+  그 정정 기록 (`docs/REIL_C4_ENV_REBUILD_REQUEST_v5_CORRECTION_20261223.md` · sha256 `8c38ffc11276e86241877a57ea9d2f9b6ba3830c5229413cabb607ffcdeac70c` · §202 부터 효력) **§1** — 다른 요청 · 다른 판이 아니다.
+- **승인 범위 (정정 기록 §1 전문 · 요지):** D1 = (A) 옛 경로 문자열 `SP₀` 재현 · fallback 0 · 하네스 precheck 1 회 → run 1 회 · 옛 C6 봉인은 읽기만 · 새 봉인 0 · COBYQA 옵션 그대로 (1.0) · emit 1 · check 1 (합성 COBYQA 2 · Sobol 2 벌) · 네트워크는 S2 · S3 의 PyPI 뿐 ·
+  전체 1,800 s · 2,000,000,000 B · 기록 커밋은 이 브랜치의 `E2` 만 · 첫 원인에서 멈춤 · 재시도 · 판 완화 · 코드 수정 0. **승인 밖:** REIL 원자료 · `util_LFP.py` · 자료 복원 · C4-A · Phase A v2 · 옵션 v2 · C4-B · COMSOL · 재구축 venv 의 C4 · 2b 사용.
+- **승인 커밋 전에 확인한 것:** ① 블록의 `user_text` = 대화에 남은 원문 그대로 · ④ 원장 HEAD (`594d5f94184f22f4d4907947bc954cbd4c7bd17a`) 의 승인 울타리 문자열 0 · 블록의 sha 여섯 = HEAD 와 작업트리의 파일 · 요청서 sha = HEAD 와 요청 커밋의 문서 · 정정 기록 sha = HEAD 의 문서 ·
+  요청 커밋이 HEAD 의 조상 · 그 뒤 감시 경로 · 보호 tree 변경 0 · SP₀ 없음 · 블록의 꼴 (칸 11) 을 실행기의 `find_approval` 로 메모리에서 봄 (문제 0) · 저장소 밖 사본에 가짜 승인을 넣어 실행기의 사전 대조만 한 번 불러 봄 (문제 0 · 0.6 s · 주 세션의 준비 확인 · 근거 폴더 밖).
+- **확인할 계획 (결과는 대화에 적고, run 뒤 원장의 결과 § 로 옮긴다 — 그 사이 원장 · HEAD 를 바꾸지 않는다):** ② 이 커밋이 바꾼 파일 = 원장 하나 · 덧붙임만 (커밋 직후 · push 전) · ④ 울타리 문자열 1 · 도입 커밋 하나 (직후) · ③ push 뒤 HEAD = origin ·
+  v5 §E-3 4 와 정정 기록 §2 의 목록 (precheck 직전) · ⑥ precheck 의 `identity.head` = 이 커밋 (run 전) · v5 §E-3 6 과 정정 기록 §4 (run 뒤 — 하네스 프로세스의 실제 종료 상태를 본다).
+- **부르는 법:** 저장소 루트에서 `/usr/bin/python3.11 -I bms-balancing/scripts/reil_c4_env_rebuild_harness.py precheck` 1 회 (앞) → 문제 0 이면 같은 줄의 `run` 1 회 (배경 명령 · 제한 시간 2,400 s 이상). 정상이 아니면 push 하지 않고 멈춰 1저자에게 묻는다 (정리 · 복구 0).
+- **단독 사용:** precheck 직전부터 결과 확인까지 이 저장소의 작업트리 · `.git` 을 다른 무엇도 바꾸지 않는다. 주 세션은 그동안 턴을 끝내지 않고 run 이 도는 동안 이 저장소에서 git 을 부르지 않는다.
+
+```c4env-rebuild-approval
+{"kind": "C4ENV_REBUILD_EXECUTION", "decision": "APPROVED",
+ "request": {"path": "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md", "sha256": "19cc0b8ae670aa477fbc1e0c92c666bc17873e819a9176816159c428a4433224"},
+ "request_commit": "8857ebcd3d95fc2704289655ab297c3bee977d5d",
+ "runner_sha256": "d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a", "harness_sha256": "6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae",
+ "checker_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787", "profile_sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+ "gate_sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9", "env_profile_sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
+ "user_text": "v5 실행 승인"}
+```
