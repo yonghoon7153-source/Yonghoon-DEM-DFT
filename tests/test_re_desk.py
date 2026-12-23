@@ -6759,7 +6759,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         // R25 (R24-P2-02): 무효화 1회차에만 예외를 던지고 이후 원 배열을 반환하는 게터가 보존 새로고침 시 즉시 제거되어 탭 클릭·최종 커밋에서 구 배열 재사용 불가(반드시 재조회)!
         for (const [kb252, isGg252, expPolys252] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
           for (const replMode252 of ["r503", "r200"]) {
-            for (const cfg252 of (kb252 === "4111700000" ? [true] : [true, false])) {
+            for (const cfg252 of [true, false]) {
               const bkt252 = allDetails[kb252].detail_bucket;
               const idxPrev252 = JSON.parse(JSON.stringify(regionsIdx));
               idxPrev252.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
@@ -6912,6 +6912,314 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
                 r5P101AMalformedSafe = false;
               }
             }
+          }
+        }
+
+        // R26 (R25-P2-01): renderDongMinimap 원시 지오메트리 캡처 도중(4회차 재오픈 + 열린 드로어 expand/card/tab 1회차) 게터가 캐시 키를 삭제해도 미소유 배열 커밋·렌더 완전 차단!
+        for (const [kb261, isGg261, expPolys261] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
+          const targetFile261 = isGg261 ? "gyeonggi_dongs.json" : "seoul_dongs.json";
+          const targetData261 = isGg261 ? gyeonggiDongs : seoulDongs;
+          let dongCalls261 = 0;
+          const em261 = runEnv({
+            fetch: async (u) => {
+              if (u.includes(targetFile261)) {
+                dongCalls261++;
+                return { ok: true, status: 200, json: async () => targetData261 };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await em261.win.openReRegionDrawer(kb261, null, null, null);
+          const map261 = isGg261 ? em261.win.__RE_STATE.gyeonggiDongs : em261.win.__RE_STATE.seoulDongs;
+          const saved261 = map261[kb261];
+          em261.win.closeReRegionDrawer();
+          const origP261 = saved261[0].polys;
+          let r261 = 0, deleted261 = false;
+          Object.defineProperty(saved261[0], "polys", {
+            configurable: true,
+            enumerable: true,
+            get() {
+              if (++r261 === 4) {
+                delete map261[kb261];
+                deleted261 = true;
+              }
+              return origP261;
+            },
+          });
+          await em261.win.openReRegionDrawer(kb261, null, null, null);
+          const liveCache261 = isGg261 ? em261.win.__RE_STATE.gyeonggiDongs : em261.win.__RE_STATE.seoulDongs;
+          const cnt261 = em261.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const bound261 = em261.win.__RE_STATE.getActiveDrawerDongs(kb261);
+          const retryBtn261 = em261.doc.getElementById("re-dongs-retry-btn");
+          if (!deleted261 || Object.prototype.hasOwnProperty.call(liveCache261 || {}, kb261) || cnt261 !== 0 || bound261 !== null || !retryBtn261) {
+            r5P101AMalformedSafe = false;
+          }
+          if (retryBtn261) {
+            retryBtn261.dispatch("click");
+            await new Promise(r => setTimeout(r, 35));
+          }
+          const recCnt261 = em261.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const recBound261 = em261.win.__RE_STATE.getActiveDrawerDongs(kb261);
+          const recCache261 = isGg261 ? em261.win.__RE_STATE.gyeonggiDongs : em261.win.__RE_STATE.seoulDongs;
+          if (dongCalls261 < 2 || recCnt261 !== expPolys261 || !recBound261 || recBound261 === saved261 || recBound261 !== recCache261[kb261]) {
+            r5P101AMalformedSafe = false;
+          }
+        }
+        // R26 (R25-P2-01 interactive): 이미 열린 드로어의 expand/card/tab 조작 중 renderDongMinimap 첫 중첩 polys 읽기에서 키 삭제 시 즉시 0+retry!
+        for (const act261 of ["expand", "card", "tab"]) {
+          const em261i = runEnv({});
+          await new Promise(r => setTimeout(r, 25));
+          await em261i.win.openReRegionDrawer("4113500000", null, null, null);
+          const map261i = em261i.win.__RE_STATE.gyeonggiDongs;
+          const saved261i = map261i["4113500000"];
+          const origP261i = saved261i[0].polys;
+          let del261i = false;
+          Object.defineProperty(saved261i[0], "polys", {
+            configurable: true,
+            enumerable: true,
+            get() {
+              if (!del261i) {
+                delete map261i["4113500000"];
+                del261i = true;
+              }
+              return origP261i;
+            },
+          });
+          if (act261 === "expand") {
+            const eb = em261i.doc.querySelector("#re-drawer-minimap .re-mm-expand-btn");
+            if (eb) eb.dispatch("click");
+          } else if (act261 === "card") {
+            const cb = em261i.doc.querySelector("#re-drawer-complex-cards .re-complex-card");
+            if (cb) cb.dispatch("click", { target: cb });
+          } else {
+            const tb = em261i.doc.querySelector("#re-drawer-dong-tabs .re-dong-tab");
+            if (tb) tb.dispatch("click");
+          }
+          const cnt261i = em261i.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const bound261i = em261i.win.__RE_STATE.getActiveDrawerDongs("4113500000");
+          if (!del261i || cnt261i !== 0 || bound261i !== null || !em261i.doc.getElementById("re-dongs-retry-btn")) {
+            r5P101AMalformedSafe = false;
+          }
+        }
+
+        // R26 (R25-P2-02): length 접근 시 예외를 던지는 Proxy를 1회차에 반환하는 키 게터도 무효화를 중단시키지 않고 결함 키 제거 + 재조회 강제!
+        for (const [kb262, isGg262, expPolys262] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
+          for (const cfg262 of [true, false]) {
+            const bkt262 = allDetails[kb262].detail_bucket;
+            const idxPrev262 = JSON.parse(JSON.stringify(regionsIdx));
+            idxPrev262.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
+            idxPrev262.release_tag = "re_run_prev_262";
+            let relDet262, idxCalls262 = 0, dongCalls262 = 0;
+            const detGate262 = new Promise(r => { relDet262 = r; });
+            const targetFile262 = isGg262 ? "gyeonggi_dongs.json" : "seoul_dongs.json";
+            const targetData262 = isGg262 ? gyeonggiDongs : seoulDongs;
+            const em262 = runEnv({
+              fetch: async (u) => {
+                if (u.includes("/api/re/regions.json")) { idxCalls262++; return { ok: true, status: 200, json: async () => (idxCalls262 === 1 ? idxPrev262 : regionsIdx) }; }
+                if (u.includes("/api/re/details/")) {
+                  const bm = u.match(/details\/([0-9a-f]{2})\.json/);
+                  const bk = bm ? bm[1] : bkt262;
+                  if (u.includes(encodeURIComponent(regionsIdx.release_tag))) {
+                    if (bk === bkt262) await detGate262;
+                    return { ok: true, status: 200, json: async () => detailsByBkt[bk] };
+                  }
+                  const shP = JSON.parse(JSON.stringify(detailsByBkt[bk]));
+                  Object.values(shP).forEach(d => { d.run_id = idxPrev262.run_id; d.release_tag = idxPrev262.release_tag; });
+                  return { ok: true, status: 200, json: async () => shP };
+                }
+                if (u.includes(targetFile262)) {
+                  dongCalls262++;
+                  if (dongCalls262 === 1) return { ok: true, status: 200, json: async () => targetData262 };
+                  return { ok: false, status: 503 };
+                }
+                return undefined;
+              },
+            });
+            await new Promise(r => setTimeout(r, 25));
+            await em262.win.openReRegionDrawer(kb262, null, null, null);
+            const map262 = isGg262 ? em262.win.__RE_STATE.gyeonggiDongs : em262.win.__RE_STATE.seoulDongs;
+            const saved262 = map262[kb262];
+            const brokenProxy262 = new Proxy([], {
+              get(target, key, receiver) {
+                if (key === "length") throw new Error("Proxy length fault");
+                return Reflect.get(target, key, receiver);
+              },
+            });
+            let r262 = 0;
+            Object.defineProperty(map262, kb262, {
+              configurable: cfg262,
+              enumerable: true,
+              get() { return ++r262 === 1 ? brokenProxy262 : saved262; },
+            });
+            const pUp262 = em262.win.retryLoadReRegions();
+            await new Promise(r => setTimeout(r, 35));
+            const midCnt262 = em262.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            const midBound262 = em262.win.__RE_STATE.getActiveDrawerDongs(kb262);
+            const tab262 = em262.doc.querySelector("#re-drawer-dong-tabs .re-dong-tab");
+            if (tab262) tab262.dispatch("click");
+            const tabCnt262 = em262.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            relDet262();
+            await pUp262;
+            await new Promise(r => setTimeout(r, 35));
+            const finCnt262 = em262.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            const finBound262 = em262.win.__RE_STATE.getActiveDrawerDongs(kb262);
+            const liveCache262 = isGg262 ? em262.win.__RE_STATE.gyeonggiDongs : em262.win.__RE_STATE.seoulDongs;
+            if (dongCalls262 < 2 || midCnt262 !== 0 || midBound262 !== null || tabCnt262 !== 0 || finCnt262 !== 0 || finBound262 !== null || !em262.doc.getElementById("re-dongs-retry-btn") || Object.prototype.hasOwnProperty.call(liveCache262 || {}, kb262)) {
+              r5P101AMalformedSafe = false;
+            }
+          }
+        }
+
+        // R26 (R25-P2-03): 바인딩 이후 임의의 대체 getter(null 반환 또는 별도 배열 반환)로 교체되면 expand/card/tab 모두 구 배열 재렌더 0건 + 구 배열 지오메트리 읽기 0건!
+        for (const [kb263, isGg263, expPolys263] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
+          const bkt263 = allDetails[kb263].detail_bucket;
+          const idxPrev263 = JSON.parse(JSON.stringify(regionsIdx));
+          idxPrev263.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
+          idxPrev263.release_tag = "re_run_prev_263";
+          let relDet263, idxCalls263 = 0;
+          const detGate263 = new Promise(r => { relDet263 = r; });
+          const em263 = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { idxCalls263++; return { ok: true, status: 200, json: async () => (idxCalls263 === 1 ? idxPrev263 : regionsIdx) }; }
+              if (u.includes("/api/re/details/")) {
+                const bm = u.match(/details\/([0-9a-f]{2})\.json/);
+                const bk = bm ? bm[1] : bkt263;
+                if (u.includes(encodeURIComponent(regionsIdx.release_tag))) {
+                  if (bk === bkt263) await detGate263;
+                  return { ok: true, status: 200, json: async () => detailsByBkt[bk] };
+                }
+                const shP = JSON.parse(JSON.stringify(detailsByBkt[bk]));
+                Object.values(shP).forEach(d => { d.run_id = idxPrev263.run_id; d.release_tag = idxPrev263.release_tag; });
+                return { ok: true, status: 200, json: async () => shP };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await em263.win.openReRegionDrawer(kb263, null, null, null);
+          const pUp263 = em263.win.retryLoadReRegions();
+          await new Promise(r => setTimeout(r, 30));
+          const map263 = isGg263 ? em263.win.__RE_STATE.gyeonggiDongs : em263.win.__RE_STATE.seoulDongs;
+          const oldArr263 = map263[kb263];
+          const oldP263 = oldArr263[0].polys;
+          let oldGeomReads263 = 0;
+          Object.defineProperty(oldArr263[0], "polys", {
+            configurable: true,
+            enumerable: true,
+            get() { oldGeomReads263++; return oldP263; },
+          });
+          let replGetterCalls263 = 0;
+          Object.defineProperty(map263, kb263, {
+            configurable: true,
+            enumerable: true,
+            get() { replGetterCalls263++; return null; },
+          });
+          const exp263 = em263.doc.querySelector("#re-drawer-minimap .re-mm-expand-btn");
+          if (exp263) exp263.dispatch("click");
+          const cExp263 = em263.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const callsAfterExp263 = replGetterCalls263;
+          const card263 = em263.doc.querySelector("#re-drawer-complex-cards .re-complex-card");
+          if (card263) card263.dispatch("click", { target: card263 });
+          const cCard263 = em263.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const callsAfterCard263 = replGetterCalls263;
+          const tab263 = em263.doc.querySelector("#re-drawer-dong-tabs .re-dong-tab");
+          if (tab263) tab263.dispatch("click");
+          const cTab263 = em263.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const bound263 = em263.win.__RE_STATE.getActiveDrawerDongs(kb263);
+          relDet263();
+          await pUp263;
+          await new Promise(r => setTimeout(r, 35));
+          if (cExp263 !== 0 || cCard263 !== 0 || cTab263 !== 0 || callsAfterExp263 !== 0 || callsAfterCard263 !== 0 || oldGeomReads263 !== 0 || bound263 !== null) {
+            r5P101AMalformedSafe = false;
+          }
+        }
+
+        // R26 (R25-P2-04): 캐시 재구축(safeCloneDongCacheWithout·evictInvalidDongCaches) 도중 후속 키 게터가 선행 복사 키를 삭제하거나 라이브 캐시 전체를 교체해도 삭제 항목 부활 0건!
+        for (const [isGg264, victimKb, dropKb, laterKb, replWhole] of [
+          [true, "4113500000", "4111700000", "4115000000", false],
+          [false, "1120000000", "1144000000", "1121500000", false],
+          [true, "4113500000", "4111700000", "4115000000", true],
+        ]) {
+          const targetFile264 = isGg264 ? "gyeonggi_dongs.json" : "seoul_dongs.json";
+          const targetData264 = isGg264 ? gyeonggiDongs : seoulDongs;
+          let dongCalls264 = 0;
+          const em264 = runEnv({
+            fetch: async (u) => {
+              if (u.includes(targetFile264)) {
+                dongCalls264++;
+                if (dongCalls264 === 1) return { ok: true, status: 200, json: async () => targetData264 };
+                return { ok: false, status: 503 };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await em264.win.openReRegionDrawer(victimKb, null, null, null);
+          em264.win.closeReRegionDrawer();
+          const map264 = isGg264 ? em264.win.__RE_STATE.gyeonggiDongs : em264.win.__RE_STATE.seoulDongs;
+          Object.defineProperty(map264, dropKb, {
+            configurable: false,
+            enumerable: true,
+            writable: false,
+            value: null,
+          });
+          const nbr264 = map264[laterKb];
+          Object.defineProperty(map264, laterKb, {
+            configurable: true,
+            enumerable: true,
+            get() {
+              delete map264[victimKb];
+              if (replWhole) {
+                if (isGg264) em264.win.__RE_STATE.gyeonggiDongs = {};
+                else em264.win.__RE_STATE.seoulDongs = {};
+              }
+              return nbr264;
+            },
+          });
+          await em264.win.openReRegionDrawer(dropKb, null, null, null); // forces safeDropDongCacheKey reconstruction + 503
+          em264.win.closeReRegionDrawer();
+          await em264.win.openReRegionDrawer(victimKb, null, null, null); // victim must NOT be resurrected -> 0 polys + retry + fresh fetch attempt!
+          const cnt264 = em264.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const bound264 = em264.win.__RE_STATE.getActiveDrawerDongs(victimKb);
+          const liveCache264 = isGg264 ? em264.win.__RE_STATE.gyeonggiDongs : em264.win.__RE_STATE.seoulDongs;
+          if (dongCalls264 < 3 || cnt264 !== 0 || bound264 !== null || !em264.doc.getElementById("re-dongs-retry-btn") || Object.prototype.hasOwnProperty.call(liveCache264 || {}, victimKb)) {
+            r5P101AMalformedSafe = false;
+          }
+        }
+        // R26 (R25-P2-04 rebuildValidCache): 지오 재설치 중 evictInvalidDongCaches에서 후속 키 게터가 선행 검증 키 삭제 시 부활 0건!
+        {
+          const initGeo264r = JSON.parse(JSON.stringify(geoMain));
+          initGeo264r.meta.dong_manifest["1144000000"].geom_hash = "deadbeef";
+          let gCalls264r = 0;
+          const em264r = runEnv({
+            fetch: async (u) => {
+              if (u.includes("capital_re.json")) {
+                gCalls264r++;
+                return { ok: true, status: 200, json: async () => (gCalls264r === 1 ? initGeo264r : JSON.parse(JSON.stringify(geoMain))) };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await em264r.win.openReRegionDrawer("4113500000", null, null, null);
+          em264r.win.closeReRegionDrawer();
+          const map264r = em264r.win.__RE_STATE.gyeonggiDongs;
+          const nbr264r = map264r["4115000000"];
+          Object.defineProperty(map264r, "4115000000", {
+            configurable: true,
+            enumerable: true,
+            get() {
+              delete map264r["4113500000"];
+              return nbr264r;
+            },
+          });
+          await em264r.win.openReRegionDrawer("1144000000", null, null, null);
+          const mBtn264r = em264r.doc.getElementById("re-dongs-retry-btn");
+          if (mBtn264r) mBtn264r.dispatch("click"); // reloads capital_re.json -> runs evictInvalidDongCaches!
+          await new Promise(r => setTimeout(r, 45));
+          if (Object.prototype.hasOwnProperty.call(em264r.win.__RE_STATE.gyeonggiDongs || {}, "4113500000")) {
+            r5P101AMalformedSafe = false;
           }
         }
       }
