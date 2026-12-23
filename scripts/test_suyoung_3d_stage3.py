@@ -8,6 +8,9 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU, no registered 
   Reading     beds whose porosity is known without the program
   Lanes       jobs that work in one folder, with a stand-in for the engine: no run twice, cut and gone on, a dead job, one taken for dead, failures, more room, what is packed
   Judge       made-up returns of the real plan: the endings, every line missed, foreign and incomplete returns refused
+  Blocks      the finished block is what the generator makes and keeps the rules; its engine is that of block 2c; what was taken over from its runner is still the same
+  Paste       the block in an empty home of a stand-in cluster: writes, checks, submits nothing; lines of jobs beside other jobs; what keeps them back; stop, collect
+  Engine      (needs Taichi) the lid program of the plan in the engine's own schedule; the commands of the real plan; a tiny bed pressed, cut, gone on, held twice as long, read
 
   python scripts/test_suyoung_3d_stage3.py                 all but the slow part (parts with Taichi only where it is installed)
   python scripts/test_suyoung_3d_stage3.py --selftest      the quick part alone (NumPy only)
@@ -15,12 +18,16 @@ DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU, no registered 
 from __future__ import annotations
 
 import hashlib
+import importlib.util
+import inspect
 import io
 import json
 import math
 import os
 from pathlib import Path
+import pty
 import re
+import select
 import shutil
 import signal
 import subprocess
@@ -28,6 +35,7 @@ import sys
 import tarfile
 import tempfile
 import time
+import types
 import unittest
 from unittest import mock
 
@@ -39,10 +47,12 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 os.environ.setdefault("TI_SKIP_VERSION_CHECK", "ON")
 SELFTEST = "--selftest" in sys.argv
+HERE_TAICHI = importlib.util.find_spec("taichi") is not None
 
 import make_suyoung_3d_stage3_block as mk  # noqa: E402
 import suyoung_3d_stage3_judge as jd  # noqa: E402
 import suyoung_3d_stage3_run as rn  # noqa: E402
+import test_suyoung_3d_engine_gpu2 as g2  # noqa: E402  (the stand-in for Slurm)
 
 GRID = [0.22, 0.27, 0.33, 0.40, 0.49, 0.60, 0.73]
 
@@ -907,6 +917,758 @@ class Lanes(Temp):
             self.assertEqual(self.call("pack back.tgz --partial")[0], 0)
         with tarfile.open(self.here / "back.tgz") as tf:
             self.assertEqual(tf.extractfile("out/logs/mu05_y33_p1.1.log").read().decode(), "at <run>/x by <user> on <host>\n")
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=None, failed=None, stop=None):
+    """A return of the real plan with made-up numbers: the walk is played to its end (or until 'stop' runs were read).  change: last touch on the files {name: object or text}
+    before they are packed by the runner's own function."""
+    p, runs, failed, seen = json.loads(json.dumps(mk.plan())), runs or {}, failed or {}, {}
+    plan_text = json.dumps(p)
+    plan_sha = hashlib.sha256(plan_text.encode()).hexdigest()
+    f = {"plan.json": plan_text, "out/plan.sha256": plan_sha + "\n", "out/door.1.json": dict(ok=True, arch_wanted="cuda", versions=["3.10.20", "1.26.4", "1.7.3"], probe=dict(arch="cuda")), "jobs.txt": "1 1 t -\n"}
+    while stop is None or len(seen) < stop:
+        todo = [q for q in rn.walk(p, seen)["runs"] if q["run"] not in seen]
+        if not todo:
+            break
+        spec = todo[0]
+        run, n = spec["run"], failed.get(spec["run"], 0)
+        name = run if not n else f"{run}_2"
+        rec = dict(run=run, spec=spec, status="DONE" if n < 2 else "FAILED", failed=n, lost=0, engine_name=name, room={}, states=[], why="" if n < 2 else "SURFACE_POINTS_LOST", attempts=[dict(log=f"{run}.1.log", seconds=3600.0, exit_code=0, engine_name=name)])
+        f[f"out/runs/{run}.json"] = rec
+        f[f"out/claims/{run}.1/end.json"] = dict(status=rec["status"])
+        if n >= 2:
+            seen[run] = dict(failed=n)
+            continue
+        inner = runs.get(run, made_up_answer(spec, middle, zero))
+        base = None if spec["lid"] != "longer" else f[f"out/readings/{spec['of']}.json"]
+        frames, report, profile = made_up_frames(p, spec, inner, None if base is None else base["steps_hold"])
+        f[f"out/beds/{name}.json"] = made_up_receipt(p, spec, name, [made_up_part(p, spec, name, 1, 0, frames[-1]["steps"], schedule=report, arch="cuda", state=f"{name}.part1.state_end_hold.npz")])
+        f[f"out/curves/{name}.csv"] = rn.curve_text(frames)
+        f[f"out/readings/{run}.json"] = made_up_reading(p, spec, name, frames, report, profile, plan_sha)
+        f[f"out/clock/{run}.1.json"] = dict(memory_used_mib=8000, steps=frames[-1]["steps"], s_per_step=0.065)
+        seen[run] = dict(porosity_pct=f[f"out/readings/{run}.json"]["inner_pct"])
+    change(f)
+    root = Path(folder) / f"made_up_{time.time_ns()}"
+    for name, doc in f.items():
+        g = root / name
+        g.parent.mkdir(parents=True, exist_ok=True)
+        g.write_text(doc if isinstance(doc, str) else json.dumps(doc), encoding="utf-8")
+    target = root / "stage3_return.tgz"
+    with mock.patch.multiple(rn, RUN=root, OUT=root / "out", BEDS=root / "out/beds", CLAIMS=root / "out/claims"), mock.patch.dict(os.environ, HOME=str(root / "nobody"), USER="zz", LOGNAME="zz"), \
+            mock.patch("getpass.getuser", return_value="zz"), mock.patch("socket.gethostname", return_value="zz"), mock.patch("sys.stdout", io.StringIO()) as said:
+        if rn.pack(target, partial=True):
+            raise AssertionError(said.getvalue())
+    return target
+
+
+class Judge(Temp):
+    def judged(self, **k):
+        t = made_up_return(self.d, **k)
+        r = jd.Return(t)
+        return r, jd.report(r, t)
+
+    def refused(self, change, *words, **k):
+        with self.assertRaises(jd.Refused) as c:
+            jd.Return(made_up_return(self.d, change, **k))
+        for q in words:
+            self.assertIn(q, str(c.exception))
+
+    def test_a_value(self):
+        r, text = self.judged()
+        self.assertEqual((r.walk["ending"], r.walk["value_gpa"], len(r.read)), ("VALUE", 0.36, 18))
+        for words in ("## 값 있음 — 항복 0.36 GPa (모델 안의 문턱이다", "DEVELOPMENT_DATA_ONLY", "physics_result false", "| 마찰 0.5 | 0.33 | 8.30 · 7.60 · 8.10 | 8.00 |", "| 마찰 0 (고르는 데 쓰지 않음) | 0.40 |", "곧게 이으면 0.427 GPa (충전 하나 · 확인하지 않은 값)",
+                      "| 확인 · 항복 0.36 에서 충전 셋의 평균 | 10.5–12.5 % | 11.50 % | 예 |", "| 확인 · 셋 모두 | 9–14 % |", "| 자격 · 유지 (두 배) · 항복 0.33 | 차 ≤ 0.5 %p | +0.00 %p | 예 |", "카드 시간 모두 18.0", "| q_side20 | 0.5 · 0.33 · wide · 8 |"):
+            self.assertIn(words, text)
+        self.assertEqual(text.count("**아니오**"), 0)
+        self.assertNotIn("실행기는 지금 이 트리의 것과 다르다", text)
+
+    def test_the_other_endings(self):
+        r, text = self.judged(middle=2.0)
+        self.assertEqual((r.walk["ending"], r.walk["value_gpa"]), ("NOT_REACHED", None))
+        self.assertIn("## 창에 못 닿음 — 값을 내지 않는다", text)
+        for k, word in ((dict(runs=dict(q_side20=9.9)), "자격 · 옆 크기"), (dict(runs=dict(confirm_p1=13.0, confirm_p2=13.1, confirm_p3=13.2)), "확인: 충전 셋의 평균 13.10 %"), (dict(failed=dict(mu05_y40_p2=2)), "기술 실패가 다시 해도 남음: mu05_y40_p2"),
+                        (dict(runs={f"mu05_y{y}_{q}": v for y, v in ((33, 12.0), (27, 12.7)) for q in ("p1", "p2", "p3")}), "내려감")):
+            r, text = self.judged(**k)
+            self.assertEqual(r.walk["ending"], "HOLD", k)
+            self.assertIn("## 보류 — 값을 쓰지 않는다", text)
+            self.assertIn(word, text)
+        r, text = self.judged(failed=dict(mu05_y40_p2=1))                                                       # once is told and does no harm
+        self.assertEqual(r.walk["ending"], "VALUE")
+        self.assertIn("스스로 멈춘 런: mu05_y40_p2 (1 번", text)
+
+    def test_receipts_of_something_else_are_refused(self):
+        part = lambda f, name="mu05_y33_p2": f[f"out/beds/{name}.json"]["parts"][0]
+        cases = [(lambda f: part(f)["settings"].update(code_sha256="0" * 64), "ANOTHER_ENGINE"), (lambda f: part(f)["settings"].update(transfer="single"), "OTHER_TRANSFER"), (lambda f: part(f).update(fast_math=True), "OTHER_ARITHMETIC"),
+                 (lambda f: part(f).update(fast_math=None), "OTHER_ARITHMETIC"), (lambda f: part(f).update(arch="x64"), "ANOTHER_PROCESSOR"), (lambda f: part(f)["settings"].update(friction=[[0.0]]), "OTHER_SETTINGS"),
+                 (lambda f: part(f)["settings"].update(material_0_SE_sigma_y_gpa=0.30), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(slow_at=0.75), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(servo_kp=0.5), "OTHER_SETTINGS"),
+                 (lambda f: part(f)["settings"].update(platen_mach=0.0025), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(damp_hold=0.0), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(wall_touch="none"), "OTHER_SETTINGS"),
+                 (lambda f: f["out/beds/mu05_y33_p2.json"]["bed"].update(pack_sha256="0" * 64), "ANOTHER_PACKING"), (lambda f: f["out/beds/mu05_y33_p2.json"]["bed"].update(seed=101), "ANOTHER_PACKING"),
+                 (lambda f: f["out/readings/mu05_y33_p2.json"].update(pack_sha256="0" * 64), "ANOTHER_PACKING"), (lambda f: f["out/beds/q_cells16.json"].update(grid=[60, 60, 9]), "ANOTHER_PACKING"),
+                 (lambda f: f["out/readings/mu05_y33_p2.json"].update(engine_sha256="0" * 64), "ANOTHER_ENGINE"), (lambda f: f["out/readings/mu05_y33_p2.json"].update(plan_sha256="0" * 64), "ANOTHER_ENGINE"),
+                 (lambda f: f["out/door.1.json"].update(probe=dict(arch="x64")), "ANOTHER_PROCESSOR"), (lambda f: f["out/door.1.json"].update(versions=["3.10.20", "2.0.0", "1.7.3"]), "OTHER_VERSIONS"),
+                 (lambda f: f.pop("out/plan.sha256") and f.update({"plan.json": f["plan.json"].replace("11.5", "11.6")}), "ANOTHER_PLAN")]
+        for change, word in cases:
+            self.refused(change, word)
+
+    def test_another_lid_program_is_refused(self):
+        def rows(name, touch):
+            def change(f):
+                lines = f[f"out/curves/{name}.csv"].splitlines()
+                body = [dict(zip(rn.CURVE, q.split(","))) for q in lines[1:]]
+                body = touch(body) or body
+                f[f"out/curves/{name}.csv"] = "\n".join([lines[0]] + [",".join(q[k] for k in rn.CURVE) for q in body]) + "\n"
+            return change
+        never_slower = lambda b: [q.update(lid_v=b[0]["lid_v"]) for q in b if q["phase"] == "load"] and None
+        self.refused(rows("mu05_y33_p2", never_slower), "OTHER_LID_PROGRAM", "30 MPa")
+        self.refused(rows("q_slow", lambda b: [q.update(lid_v=str(2 * float(q["lid_v"]))) for q in b if q["phase"] == "load" and float(q["lid_v"]) > float(b[0]["lid_v"])] and None), "OTHER_LID_PROGRAM")
+        self.refused(rows("mu05_y33_p2", lambda b: b[:200] + b[201:]), "FRAMES_MISSING")
+        self.refused(rows("mu05_y33_p2", lambda b: b[:-1]), "FRAMES_MISSING")
+        self.refused(rows("mu05_y33_p2", lambda b: [q.update(p_lid_gpa="0.296") for q in b[-450:]] and None), "NOT_STILL")
+        self.refused(rows("mu05_y33_p2", lambda b: [q.update(p_floor_gpa="0.2985") for q in b[-450:]] and None), "READING_DIFFERS")
+        self.refused(rows("confirm_p1", lambda b: b[-1].update(lid_height_um="10.5")), "READING_DIFFERS")
+
+        def held_on(f):                                                                                       # it stood still long before the hold ended
+            name = "mu05_y33_p2"
+            r, spec = f[f"out/readings/{name}.json"], f[f"out/runs/{name}.json"]["spec"]
+            p = json.loads(f["plan.json"])
+            frames, report, profile = made_up_frames(p, spec, made_up_answer(spec), 10000)
+            f[f"out/curves/{name}.csv"] = rn.curve_text(frames)
+            f[f"out/beds/{name}.json"]["parts"][0].update(schedule=report, last_step=frames[-1]["steps"])
+            f[f"out/readings/{name}.json"] = made_up_reading(p, spec, name, frames, report, profile, r["plan_sha256"])
+        self.refused(held_on, "OTHER_LID_PROGRAM", "stood still before")
+
+        def not_twice(f):
+            f["out/readings/mu05_y33_p1.json"]["steps_hold"] += 20
+        self.refused(not_twice, "FRAMES_MISSING")
+
+    def test_the_reading_is_made_once_more(self):
+        self.refused(lambda f: f["out/readings/confirm_p2.json"].update(inner_pct=11.6), "READING_DIFFERS")
+        self.refused(lambda f: f["out/readings/confirm_p2.json"]["profile"]["solid_um3"].__setitem__(30, 1.0), "READING_DIFFERS")
+        self.refused(lambda f: f["out/readings/confirm_p2.json"]["profile"].update(cut_um=1.0), "OTHER_CUT")
+        self.refused(lambda f: f["out/readings/confirm_p2.json"].update(whole_pct=12.0), "READING_DIFFERS")
+
+        def lost(f):
+            q = f["out/readings/confirm_p2.json"]
+            q["profile"]["below_floor_um3"] -= 20.0
+        self.refused(lost, "READING_DIFFERS")
+
+    def test_runs_that_are_missing_or_that_nobody_asked_for(self):
+        def without(run):
+            def change(f):
+                for k in [k for k in f if re.search(rf"/{run}(\.|$)", k)]:
+                    del f[k]
+            return change
+        self.refused(without("confirm_p2"), "NOT_FINISHED", "confirm_p2")
+        self.refused(without("mu05_y33_p2"), "RUN_NOBODY_ASKED_FOR")                                              # what came after it hangs in the air
+        self.refused(lambda f: f.pop("out/readings/confirm_p2.json"), "MISSING")
+        self.refused(lambda f: f.pop("out/curves/confirm_p2.csv"), "MISSING")
+        self.refused(lambda f: f.pop("out/beds/confirm_p2.json"), "MISSING")
+        self.refused(lambda f: None, "NOT_FINISHED", stop=7)
+
+        def another_yield(f):
+            for name in ("out/runs/confirm_p2.json", "out/readings/confirm_p2.json"):
+                f[name]["spec"] = dict(f[name]["spec"], sy=0.37)
+            f["out/beds/confirm_p2.json"]["parts"][0]["settings"]["material_0_SE_sigma_y_gpa"] = 0.37
+        self.refused(another_yield, "OTHER_RUN_THAN_ASKED_FOR", "confirm_p2")
+
+        def stray(f):
+            for a in ("runs", "readings"):
+                f[f"out/{a}/mu05_y73_p1.json"] = dict(f[f"out/{a}/mu05_y33_p1.json"], run="mu05_y73_p1", spec=dict(f[f"out/{a}/mu05_y33_p1.json"]["spec"], run="mu05_y73_p1"))
+        self.refused(stray, "RUN_NOBODY_ASKED_FOR", "mu05_y73_p1")
+        t = made_up_return(self.d, stop=7)
+        r = jd.Return(t, look=True)
+        self.assertIn("덜 끝난 묶음 — 판정이 아니다", jd.report(r, t))
+
+    def test_changed_files_are_refused(self):
+        good = made_up_return(self.d)
+
+        def again(how):
+            with tarfile.open(good) as tf:
+                files = {m.name: tf.extractfile(m).read() for m in tf}
+            how(files)
+            t = self.d / f"changed_{time.time_ns()}.tgz"
+            with tarfile.open(t, "w:gz") as tf:
+                for name, raw in files.items():
+                    m = tarfile.TarInfo(name)
+                    m.size = len(raw)
+                    tf.addfile(m, io.BytesIO(raw))
+            return t
+        self.assertEqual(jd.Return(again(lambda f: None)).walk["ending"], "VALUE")
+        for how, word in ((lambda f: f.update({"out/readings/confirm_p1.json": f["out/readings/confirm_p1.json"].replace(b"11.", b"12.")}), "FILES_CHANGED"), (lambda f: f.update(more=b"x"), "FILES_CHANGED"), (lambda f: f.pop("MANIFEST.json"), "MISSING"),
+                          (lambda f: f.update({"../up": b"x"}), "UNEXPECTED_MEMBER")):
+            with self.assertRaises(jd.Refused) as c:
+                jd.Return(again(how))
+            self.assertIn(word, str(c.exception))
+        for cut in (good.read_bytes()[:-3000], b"", b"not a tar file"):
+            t = self.d / "cut.tgz"
+            t.write_bytes(cut)
+            with self.assertRaises(jd.Refused):
+                jd.Return(t)
+
+    def test_command_line(self):
+        run = lambda *a: subprocess.run([sys.executable, "-B", str(HERE / "suyoung_3d_stage3_judge.py"), *map(str, a)], capture_output=True, text=True)
+        r = run(made_up_return(self.d), "--save", self.d / "kept")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads((self.d / "kept/judge_stage3.json").read_text())["value_gpa"], 0.36)
+        self.assertIn("값 있음", (self.d / "kept/judge_stage3.md").read_text())
+        self.assertEqual(run(made_up_return(self.d, middle=2.0)).returncode, 1)
+        half = made_up_return(self.d, stop=5)
+        r = run(half)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("--look", r.stderr)
+        self.assertEqual(run(half, "--look").returncode, 1)
+        self.assertEqual(run(half, "--tiny", "value").returncode, 2)                                              # never taken for a trial
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class Blocks(Temp):
+    def test_finished_block_is_what_the_generator_makes(self):
+        with mock.patch("sys.stdout", io.StringIO()) as said:
+            self.assertEqual(mk.main(["--check"]), 0, said.getvalue())
+
+    def test_rules_of_a_block(self):
+        text = (mk.FOLDER / mk.BLOCK).read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("set +H\nS3_REPO='<계정>/<저장소>'\n"))
+        self.assertEqual([c for c in (chr(33), "\t", "\r") if c in text], [])
+        self.assertEqual(text.count("<계정>/<저장소>"), 1)
+        names = re.findall(r"(?m)^\s*cat\b.*<<(\S+)$", text)                                  # here-documents: the files, and the list of the code inside the tool
+        self.assertEqual((len(names), [q for q in names if not re.fullmatch(r"'\w+'", q)]), (5, []))
+        self.assertEqual(mk.lint_block(), [])
+        last = text.rstrip("\n").splitlines()[-1]
+        self.assertIn("md5sum -c", last)
+        self.assertRegex(last, r's3_tool\.sh" check;')
+        self.assertNotIn("start", last)                                                     # a block never submits
+        self.assertLess(len(text.encode()), 82_000)
+        self.assertNotIn(mk.RUN_FOLDER, "".join((g2.mk.FOLDER / q).read_text(encoding="utf-8") for q in ("block1.txt", "block2.txt", "block2c.txt")))       # another folder, other names of jobs
+        self.assertFalse(g2.mk.JOBNAME.startswith(mk.JOBNAME) or mk.JOBNAME.startswith(g2.mk.JOBNAME))
+
+    def test_lint_sees_what_must_not_be_there(self):
+        self.assertEqual(mk.lint("s3_tool.sh", "echo a\n"), [])
+        for bad in ("echo a" + chr(33) + "\n", "echo\ta\n", "echo a", "if true; then\n", "S3_X_END\n", "cd /" + "home/x\n"):
+            self.assertNotEqual(mk.lint("s3_tool.sh", bad), [], bad)
+        self.assertNotEqual(mk.lint("s3_job.sh", "echo a\n"), [])                                            # no shebang
+
+    def test_the_engine_is_that_of_block_2c(self):
+        """The one that met the lines of the known problems on the card: same files, same commit."""
+        self.assertEqual(mk.check_code(), [])
+        self.assertEqual(mk.COMMIT, g2.mk.COMMITS["2c"])
+        self.assertEqual(mk.CODE, {k: g2.mk.CODE_NOW[k] for k in mk.CODE})
+        with mock.patch.dict(mk.CODE, {"scripts/additives.py": "0" * 64}):
+            self.assertTrue(any("additives.py" in q for q in mk.check_code()))
+        a = mk.code_tgz()
+        self.assertEqual(a, mk.code_tgz())
+        with tarfile.open(fileobj=io.BytesIO(a), mode="r:gz") as tf:
+            self.assertEqual({m.name: hashlib.sha256(tf.extractfile(m).read()).hexdigest() for m in tf}, mk.CODE)
+
+    def test_what_was_taken_over_is_still_the_same(self):
+        """The runner travels alone, so it brings copies of small functions of the runner of block 2c along."""
+        import suyoung_3d_engine_gpu2_run as two
+        for name in ("read", "sha256", "now", "of_another_plan", "fast_math_here", "arithmetic", "probe", "card", "machine_names", "clean"):
+            self.assertEqual(inspect.getsource(getattr(rn, name)), inspect.getsource(getattr(two, name)), name)
+        self.assertEqual(rn.ALONE, two.ALONE)
+
+    def test_documents_name_the_block_and_the_lines_to_type(self):
+        guide = (mk.FOLDER / "run.md").read_text(encoding="utf-8")
+        self.assertIn(hashlib.md5((mk.FOLDER / mk.BLOCK).read_bytes()).hexdigest(), guide)
+        for words in (f"bash ~/{mk.RUN_FOLDER}/s3_tool.sh start\n", f"watch -n 60 bash ~/{mk.RUN_FOLDER}/s3_tool.sh status\n", f"bash ~/{mk.RUN_FOLDER}/s3_tool.sh collect\n", "DEVELOPMENT_DATA_ONLY", "physics_result: false"):
+            self.assertIn(words, guide)
+
+
+NOON = 1798081200                                   # 2026-12-24 12:00 KST; the allocation ends 204 hours later
+
+
+class Cluster(g2.Cluster):
+    """The stand-in cluster of block 2c with the commit and the folder of this block, and a clock that can be set."""
+
+    def __init__(self, folder, python, **env):
+        with mock.patch.object(g2, "mk", types.SimpleNamespace(COMMITS=dict(now=mk.COMMIT), NOW="now", RUN_FOLDER=mk.RUN_FOLDER)):
+            super().__init__(folder, python, **dict(dict(FAKE_NOW=str(NOON)), **env))
+        clock = self.d / "bin/date"
+        clock.write_text("#" + chr(33) + '/bin/bash\nif [ "$*" = "+%s" ] && [ -n "$FAKE_NOW" ]; then echo "$FAKE_NOW"; else exec /bin/date "$@"; fi\n')
+        clock.chmod(0o755)
+
+    def tool(self, words, **env):
+        return self.sh(f"bash ~/{mk.RUN_FOLDER}/s3_tool.sh {words}", **env)
+
+
+def real_block():
+    return (mk.FOLDER / mk.BLOCK).read_text(encoding="utf-8")
+
+
+def with_repository(text):
+    """What the session does before it hands the block over."""
+    assert text.count("S3_REPO='<계정>/<저장소>'") == 1
+    return text.replace("S3_REPO='<계정>/<저장소>'", "S3_REPO='someone/somewhere'")
+
+
+class Paste(Temp):
+    def cluster(self, **env):
+        return Cluster(self.d / "home", g2.SHIM, **env)
+
+    def ready(self, **env):
+        c = self.cluster(**env)
+        r = c.paste(with_repository(real_block()))
+        self.assertIn("✅ 점검 모두 통과", r.stdout, r.stdout + r.stderr)
+        return c
+
+    def sent(self, c):
+        """[(line, job it waits for)] of all submissions so far."""
+        return [(q.split()[-1], (re.search(r"--dependency=afterany:(\d+)", q) or [None, None])[1]) for q in c.calls("sbatch")]
+
+    def change(self, c, state, *numbers):
+        f = c.d / "jobs.json"
+        jobs = json.loads(f.read_text())
+        for n in numbers:
+            jobs[n]["state"] = state
+        f.write_text(json.dumps(jobs))
+
+    def test_paste_writes_checks_and_submits_nothing(self):
+        c = self.cluster()
+        r = c.paste(with_repository(real_block()))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("✅ 점검 모두 통과", r.stdout)
+        self.assertIn(f"내는 줄 (카드 둘): bash ~/{mk.RUN_FOLDER}/s3_tool.sh start\n", r.stdout)
+        self.assertNotIn("⛔", r.stdout)
+        run = c.home / mk.RUN_FOLDER
+        for name, text in mk.files().items():
+            self.assertEqual((run / name).read_text(encoding="utf-8"), text, name)
+        for name, want in mk.CODE.items():
+            self.assertEqual(hashlib.sha256((run / "code" / name).read_bytes()).hexdigest(), want)
+        self.assertEqual((len(c.calls("curl")), c.calls("sbatch") + c.calls("scancel")), (len(mk.CODE), []))
+        for name in (str(c.home), "acct1234"):                                               # no name of the machine on the screen
+            self.assertNotIn(name, r.stdout)
+        self.assertNotIn("node", r.stdout.replace("노드", ""))
+        self.assertEqual(json.loads((run / "plan.json").read_text()), json.loads(json.dumps(mk.plan())))
+        said = c.tool("status").stdout
+        for words in ("큐에 우리 잡 없음", "도는 것: 없음", "아직 없음", "다음: 걷기 · 마찰 0.5 · 항복 0.33 · 충전 1", "= 카드 하나면 "):
+            self.assertIn(words, said)
+
+    def test_paste_into_a_terminal(self):
+        """As it is really done: the text goes into an interactive shell with line editing and history, through a terminal."""
+        c = self.cluster()
+        ours, theirs = pty.openpty()
+        p = subprocess.Popen(["bash", "--norc", "--noprofile", "-i"], stdin=theirs, stdout=theirs, stderr=theirs, env=dict(c.env, TERM="xterm", PS1="$ ", PS2="> "), cwd=c.home, start_new_session=True)
+        os.close(theirs)
+        left, seen, t0 = (with_repository(real_block()) + "exit\n").encode(), b"", time.time()
+        while time.time() - t0 < 120:
+            can_read, can_write, _ = select.select([ours], [ours] if left else [], [], 1.0)
+            if can_read:
+                try:
+                    seen += os.read(ours, 65536)
+                except OSError:                                                          # the shell has gone
+                    break
+            if can_write:
+                left = left[os.write(ours, left[:512]):]
+        p.wait(30)
+        os.close(ours)
+        said = seen.decode("utf-8", "replace")
+        self.assertIn("✅ 점검 모두 통과", said, said[-1500:])
+        self.assertIsNone(re.search(r"^⛔", said, re.M))
+        for name, text in mk.files().items():
+            self.assertEqual((c.home / mk.RUN_FOLDER / name).read_text(encoding="utf-8"), text, name)
+        self.assertEqual(c.calls("sbatch"), [])
+
+    def test_damaged_paste_does_nothing(self):
+        text = with_repository(real_block())
+        at = text.index("def more_room")
+        for damaged in (text[:at] + text[at + 1:], text.replace('"goal_pct": 11.5', '"goal_pct": 11.6', 1), text.replace("--dependency=afterany", "--dependency=afterok", 1)):
+            self.assertNotEqual(damaged, text)
+            c = Cluster(self.d / f"h{hashlib.md5(damaged.encode()).hexdigest()}", g2.SHIM)
+            r = c.paste(damaged)
+            self.assertIn("붙여넣기가 깨짐", r.stdout)
+            self.assertEqual((c.calls("squeue"), c.calls("curl"), c.calls("sbatch")), ([], [], []))
+
+    def test_code_from_the_tar_file_or_a_clear_word(self):
+        c = self.cluster()
+        r = c.paste(real_block())                                                            # the name of the repository was not filled in
+        self.assertIn("코드가 없음", r.stdout)
+        self.assertEqual(c.calls("curl"), [])
+        (c.home / mk.CODE_TGZ).write_bytes(mk.code_tgz())
+        self.assertIn("✅ 점검 모두 통과", c.tool("check").stdout)
+        self.assertEqual(c.calls("curl"), [])
+        f = c.home / mk.RUN_FOLDER / "code/scripts/additives.py"
+        f.write_text(f.read_text() + "# changed\n")
+        (c.home / mk.CODE_TGZ).unlink()
+        self.assertIn("코드가 없음", c.tool("start").stdout)                                   # changed code is not run
+        self.assertEqual(c.calls("sbatch"), [])
+
+    def test_two_lines_beside_other_jobs(self):
+        """Another calculation holds three cards and has three more waiting: told, not refused.  Two lines of three jobs, one after the other whatever becomes of the one before."""
+        c = self.ready(FAKE_SQUEUE_MORE=g2.OTHERS, FAKE_SINFO="nodeA mix 0/80/0/80 gpu:rtx3090:4 gpu:rtx3090:4(IDX:0-3)")
+        r = c.tool("start")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("다른 잡: 3 장 도는 중 · 3 장 몫 기다림 / 우리 잡: 0 장 도는 중 (한도 5 장", r.stdout)
+        self.assertIn("지금 쓸 수 있는 RTX 3090 0 장", r.stdout)
+        self.assertEqual(self.sent(c), [("1", None), ("1", "990001"), ("1", "990002"), ("2", None), ("2", "990004"), ("2", "990005")])
+        self.assertEqual({q["name"] for q in c.jobs().values()}, {"se3_1", "se3_2"})
+        self.assertEqual(c.calls("scancel"), [])
+        r = c.tool("start")                                                                  # once more: they are all there already
+        self.assertIn("이미 큐에 있음", r.stdout)
+        self.assertEqual((r.returncode, len(c.calls("sbatch"))), (1, 6))
+        c.tool("start 3")                                                                    # a third card later: only its line is new
+        self.assertEqual(self.sent(c)[6:], [("3", None), ("3", "990007")])
+        self.change(c, "COMPLETED", "990001", "990002", "990003")                             # one line is used up: the same words put it on again
+        c.tool("start")
+        self.assertEqual(self.sent(c)[8:], [("1", None), ("1", "990009"), ("1", "990010")])
+        self.assertIn("아직 큐에 있음", c.tool("collect").stdout)
+        self.change(c, "RUNNING", "990004")
+        said = c.tool("status").stdout
+        self.assertRegex(said, r"카드 줄 2 · job 990004 도는 중 \d+s / 한도 24:00:00\n  카드 줄 2 · 기다리는 잡 2 개 \(앞 잡 다음\)")
+        job = (c.d / "spool_990001.sh").read_text()
+        for line in ("#SBATCH --partition=rtx3090", "#SBATCH --qos=rtx3090-5", "#SBATCH -N 1", "#SBATCH --gres=gpu:rtx3090:1", "#SBATCH --cpus-per-task=20", "#SBATCH --time=24:00:00", "#SBATCH --signal=B:TERM@600", "#SBATCH --no-requeue",
+                     "#SBATCH --deadline=2027-01-02T00:00:00", "#SBATCH --output=logs/%x_%j.out"):
+            self.assertIn(line + "\n", job)
+
+    def test_one_or_three_cards(self):
+        c = self.ready()
+        c.tool("start 1")
+        self.assertEqual(self.sent(c), [("1", None)] + [("1", str(990001 + i)) for i in range(4)])
+        c = Cluster(self.d / "three", g2.SHIM)
+        c.paste(with_repository(real_block()))
+        c.tool("start 3")
+        self.assertEqual([q for q, _ in self.sent(c)], ["1", "1", "2", "2", "3", "3"])
+        for wrong in ("start 4", "start 0", "start retry"):
+            self.assertEqual(c.tool(wrong).returncode, 2)
+
+    def test_the_end_of_the_allocation(self):
+        """Only as many jobs in a line as end before it even if each uses its whole time; none: nothing is submitted."""
+        c = self.ready()
+        end = 1798815600                                                                     # 2027-01-02 00:00 KST
+        for hours, sent in ((73, 3), (71, 2), (49, 2), (25, 1)):
+            d = Cluster(self.d / f"h{hours}", g2.SHIM, FAKE_NOW=str(end - 3600 * hours))
+            d.paste(with_repository(real_block()))
+            r = d.tool("start")
+            self.assertEqual((r.returncode, len(d.jobs())), (0, 2 * sent), r.stdout)
+            self.assertEqual("다 못 끝날 수 있다" in r.stdout, sent < 3)
+        for hours in (23, -5):
+            r = c.tool("start", FAKE_NOW=str(end - 3600 * hours))
+            self.assertIn("배정 끝 (2027-01-02 00:00 KST) 을 넘음", r.stdout)
+            self.assertEqual((r.returncode, c.jobs()), (1, {}))
+
+    def test_what_keeps_a_job_back(self):
+        c = self.ready()
+        cases = {"판 다름": dict(FAKE_VERSIONS="3.11.9 1.26.4 1.7.3"), "판 다름 ": dict(FAKE_VERSIONS="3.10.20 2.0.0 1.7.3"), "squeue 실패": dict(FAKE_SQUEUE_FAILS="1"), "디스크 여유": dict(FAKE_FREE_KB=str((mk.DISK_GB - 1) * 1048576)),
+                 "sbatch 실패": dict(FAKE_SBATCH_FAILS="1")}
+        for word, env in cases.items():
+            r = c.tool("start", **env)
+            self.assertIn(word.strip(), r.stdout, r.stdout + r.stderr)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertNotIn("✅ 냄", r.stdout)
+        self.assertEqual(c.jobs(), {})
+        r = c.tool("start", FAKE_SBATCH_FAILS="2")                                             # the second line is refused: the first goes on, the rest is for the same words again
+        self.assertEqual((r.returncode, len(c.jobs())), (1, 3))
+        self.assertIn("이미 건 3 개는 그대로 간다", r.stdout)
+        c.tool("start")
+        self.assertEqual([q["name"] for q in c.jobs().values()], ["se3_1"] * 3 + ["se3_2"] * 3)
+
+    def test_stop_touches_only_ours(self):
+        c = self.ready(FAKE_SQUEUE_MORE=g2.OTHERS)
+        self.assertIn("낸 기록이 없음", c.tool("stop").stdout)
+        c.tool("start")
+        f = c.d / "jobs.json"
+        jobs, sleepers = json.loads(f.read_text()), [subprocess.Popen(["sleep", "60"]) for _ in range(2)]
+        for n, q in zip(("990001", "990004"), sleepers):
+            self.addCleanup(q.kill)
+            jobs[n].update(state="RUNNING", pid=q.pid)
+        f.write_text(json.dumps(jobs))
+        with open(c.home / mk.RUN_FOLDER / "jobs.txt", "a") as fh:
+            fh.write("777001 1 t -\n")                                                       # a number that is not ours, written by whatever mistake
+        r = c.tool("stop 2")
+        self.assertEqual([q.split()[-1] for q in c.calls("scancel")], ["990005", "990006", "990004"])          # first those that wait: they would start as soon as the running one ends
+        self.assertIn("지움 (시작 전): job 990005 (줄 2)", r.stdout)
+        c.tool("stop")
+        self.assertEqual([q.split()[-1] for q in c.calls("scancel")][3:], ["990002", "990003", "990001", "990004"])
+        self.assertEqual(sleepers[0].wait(10), -signal.SIGTERM)
+
+    def test_nothing_left_to_start(self):
+        """After the ending the start line only says so."""
+        c = self.ready()
+        out = c.home / mk.RUN_FOLDER / "out"
+        with tarfile.open(made_up_return(self.d)) as tf:
+            for m in tf:
+                if m.name.startswith("out/"):
+                    g = c.home / mk.RUN_FOLDER / m.name
+                    g.parent.mkdir(parents=True, exist_ok=True)
+                    g.write_bytes(tf.extractfile(m).read())
+        (out / "plan.sha256").unlink(missing_ok=True)
+        r = c.tool("start")
+        self.assertIn("낼 것이 없음 — 끝: 값 있음 — 항복 0.36 GPa", r.stdout)
+        self.assertEqual((r.returncode, c.calls("sbatch")), (1, []))
+        (c.home / mk.RUN_FOLDER / "jobs.txt").write_text("990001 1 t -\n")
+        r = c.tool("collect")
+        self.assertIn(f"✅ 가져올 묶음 하나: ~/{mk.RUN_FOLDER}/stage3_return.tgz", r.stdout, r.stdout + r.stderr)
+        self.assertIn("끝: 값 있음", r.stdout)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def with_engine():
+    """The engine with the lid program of the runner around it, as one process of 'press' has it; everything is put back afterwards."""
+    import suyoung_3d_engine_v2 as eng
+    return eng, mock.patch.multiple(eng, LidSchedule=eng.LidSchedule, start=eng.start), mock.patch.object(eng.Engine, "frame", eng.Engine.frame), mock.patch.object(eng.RunFiles, "begin", eng.RunFiles.begin)
+
+
+@unittest.skipUnless(HERE_TAICHI, "Taichi not installed")
+class Schedule(Temp):
+    """The lid program without a bed: the engine's own class with the numbers of the plan, driven by made-up pressures (pure Python)."""
+
+    def setUp(self):
+        super().setUp()
+        self.eng, *patches = with_engine()
+        for q in patches:
+            q.start()
+            self.addCleanup(q.stop)
+        self.p, self.as_it_is = mk.plan(), self.eng.LidSchedule
+        se = self.eng.material_se()
+        self.cp, self.dt = self.eng.wave_speeds(se)[0], 0.2 / 120 / self.eng.wave_speeds(se)[0]                       # box units of the 10 um bed at 12 cells per um
+
+    def lid(self, which="main", asked=None, **more):
+        self.eng.LidSchedule = self.as_it_is                                                                 # a process of 'press' puts the rule around it once
+        rn.hold_until_still(self.eng, self.p["still"], asked)
+        q = self.p["lids"][which]
+        solid = 1690 * math.pi / 6 / 1000
+        return self.eng.LidSchedule(**dict(dict(target_gpa=0.30, v_wall=q["mach"] * self.cp, dt=self.dt, z_lid0=4 / 120 + solid / 0.30, z_floor=4 / 120, dx=1 / 120, solid_volume=solid, box_area=1.0, hold_steps=asked or self.p["hold_most"],
+                                                max_unload_steps=1, detach_confirm_steps=1, detach_rest_steps=1, stop_after="hold", slow_at=q["slow_at"], slow_factor=q["slow_factor"], servo_kp=q["servo_kp"]), **more))
+
+    def play(self, s, press, z=None, until=None):
+        """Frame by frame: press(porosity in %, frame, lid speed) -> lid and floor pressure in GPa.  Returns the frames: phase, Mach, pressure, porosity."""
+        z, out = s.p["z_lid0"] if z is None else z, []
+        while s.status is None and (until is None or not until(s)):
+            phase, (n, v) = s.phase, s.plan()
+            for _ in range(n):
+                z = s.move(z, v)
+            lid, floor = press(100 * s.porosity(z), len(out), v)
+            self.eng.LidSchedule.floor = floor
+            s.update(z, lid, lid)
+            out.append((phase, -v / self.cp, lid, 100 * s.porosity(z)))
+        return out, z
+
+    @staticmethod
+    def bed(porosity, i, v):
+        """A made-up bed: 30 MPa at 42 %, 300 at 11.5 %, and a share for the moving lid."""
+        p = 0.30 * math.exp(-(porosity - 11.5) / 13.25) - 0.02 * v
+        return p, p - 0.0005
+
+    def test_fast_to_30_slower_to_300_then_held(self):
+        s = self.lid()
+        f, _ = self.play(s, self.bed)
+        load, hold = [q for q in f if q[0] == "load"], [q for q in f if q[0] == "hold"]
+        first = next(i for i, q in enumerate(load) if q[2] >= 0.030)
+        self.assertEqual({round(q[1], 12) for q in load[:first + 1]}, {0.01})
+        self.assertEqual({round(q[1], 12) for q in load[first + 1:]}, {0.005})
+        self.assertTrue(all(q[2] >= 0.30 for q in load[-3:]) and not all(q[2] >= 0.30 for q in load[-4:]))
+        for (_, _, before, _), (_, mach, _, _) in zip([load[-1]] + hold, hold):                              # 1 % short: Mach 1e-4; never faster than 0.005
+            self.assertAlmostEqual(mach, min(0.005, max(-0.005, 0.01 * (0.30 - before) / 0.30)), 12)
+        r = s.report()
+        self.assertTrue(r["still"]["met"] and r["ended"] == "hold")
+        self.assertEqual((r["steps_hold"], len(hold) * 20, r["early"]), (r["steps_hold"], r["steps_hold"], 0))
+        self.assertGreaterEqual(r["steps_hold"], 10000)
+        self.assertAlmostEqual(r["slowed"]["porosity_pct"], load[first][3])
+        self.assertLess(r["max_load_steps"], 400_000)
+
+    def test_half_speed_after_30_and_the_same_hold(self):
+        f, _ = self.play(self.lid("half"), self.bed)
+        load, hold = [q for q in f if q[0] == "load"], [q for q in f if q[0] == "hold"]
+        first = next(i for i, q in enumerate(load) if q[2] >= 0.030)
+        self.assertEqual(({round(q[1], 12) for q in load[:first + 1]}, {round(q[1], 12) for q in load[first + 1:]}), ({0.01}, {0.0025}))
+        for (_, _, before, _), (_, mach, _, _) in zip([load[-1]] + hold, hold):
+            self.assertAlmostEqual(mach, min(0.0025, max(-0.0025, 0.01 * (0.30 - before) / 0.30)), 12)
+
+    def test_the_old_rule_of_five_points(self):
+        """The engine does not slow the lid before the porosity has fallen by 5 points.  A knock of 30 MPa in the loose bed is counted, the lid stays fast; later one slows it."""
+        s = self.lid()
+        f, _ = self.play(s, lambda q, i, v: (0.031, 0.0) if i in (3, 4) else self.bed(q, i, v))
+        self.assertEqual((s.report()["early"], {round(q[1], 12) for q in f[:300]}), (2, {0.01}))
+        self.assertLess(s.report()["slowed"]["porosity_pct"], 50)
+
+    def test_a_lid_that_never_rests_is_no_reading(self):
+        s = self.lid()
+        f, _ = self.play(s, lambda q, i, v: (0.30, 0.29) if s.phase == "hold" else self.bed(q, i, v))
+        self.assertEqual((s.status, s.report()["steps_hold"], s.report()["still"]["met"]), ("OK", 200000, False))
+
+    def test_cut_in_the_hold_and_gone_on(self):
+        """What the rule looks at is in the state: the same frames, the same end."""
+        whole, _ = self.play(self.lid(), self.bed)
+        s = self.lid()
+        a, z = self.play(s, self.bed, until=lambda s: s.s["hold"] == 7000)
+        t = self.lid()
+        t.restore(json.loads(json.dumps(s.dump())))
+        b, _ = self.play(t, self.bed, z)
+        self.assertEqual(a + b, whole)
+
+    def test_as_long_again(self):
+        """The check of the hold: from the end of the hold of another run, exactly as many steps once more."""
+        s = self.lid()
+        _, z = self.play(s, self.bed)
+        steps = s.report()["steps_hold"]
+        t = self.lid(asked=2 * steps)
+        t.restore(json.loads(json.dumps(s.dump())))
+        f, _ = self.play(t, self.bed, z)
+        self.assertEqual((len(f) * 20, t.report()["steps_hold"], t.report()["asked_hold_steps"], {q[0] for q in f}), (steps, 2 * steps, 2 * steps, {"hold"}))
+
+    def test_what_the_real_plan_gives_the_engine(self):
+        """Every run the walk can ask for, handed to the engine and stopped there: the numbers of the registration, at 8, 12 and 16 cells alike."""
+        eng, seen, p = self.eng, {}, json.loads(json.dumps(self.p))
+        run = self.d / "run"
+        (run / "out/runs").mkdir(parents=True)
+        (run / "code").mkdir()
+        (run / "code/scripts").symlink_to(HERE)
+        (run / "plan.json").write_text(json.dumps(p))
+
+        class Enough(Exception):
+            pass
+
+        def made(bodies, **k):
+            return types.SimpleNamespace(info={}, bodies=bodies, made=k)
+        answers = {}
+        with mock.patch.multiple(rn, RUN=run, OUT=run / "out", BEDS=run / "out/beds", CODE=run / "code"), mock.patch.object(eng, "bed_from_bodies", made), mock.patch.dict(os.environ, p["env"]), \
+                mock.patch.object(rn, "arithmetic", lambda eng: None), mock.patch.object(rn, "grains", lambda n, side, seed, solid: (np.array([[1.0, 1.0, 1.0], [1.0, 1.0, 28.9]]), 29.5)), mock.patch.object(rn, "pack_sha256", lambda c: "same"), mock.patch.object(rn, "receipt_of", lambda name: None):
+            for k in p["packs"].values():
+                k["sha256"] = "same"
+            (run / "plan.json").write_text(json.dumps(p))
+            while True:
+                w = rn.walk(p, answers)
+                if not w["runs"]:
+                    break
+                for spec in w["runs"]:
+                    answers[spec["run"]] = dict(porosity_pct=made_up_answer(spec))
+                    if spec["lid"] == "longer":
+                        continue
+                    rn.note(dict(rn.ledger(spec["run"]), spec=spec, attempts=[{}]))
+                    with mock.patch.object(eng, "start") as start, mock.patch.object(eng, "run_bed", mock.Mock(side_effect=Enough)) as press:
+                        with self.assertRaises(Enough):
+                            rn.press(spec["run"])
+                    seen[spec["run"]] = (spec, start.call_args, press.call_args)
+        self.assertEqual(len(seen), 17)
+        for name, (spec, start, press) in seen.items():
+            bed, k, side = press[0][0], press[1], p["packs"][spec["pack"]]["side_um"]
+            self.assertEqual((k["target_gpa"], k["platen_mach"], k["slow_at"], k["damp_hold"], k["stop_after"], k["state_every_steps"], k["resume"]), (0.30, 0.01, 0.10, 0.05, "hold", 10000, None))
+            self.assertEqual((k["slow_factor"], k["servo_kp"]), (0.25, 4.0) if name == "q_slow" else (0.5, 2.0))
+            self.assertEqual({q: k["engine_options"][q] for q in ("contact_rule", "touch_rule", "wall_touch_rule", "transfer")}, dict(contact_rule="simultaneous", touch_rule="local_gap", wall_touch_rule="local_gap", transfer="double"))
+            self.assertEqual((bed.made["friction"], bed.made["cells_per_um"], bed.made["box_um"], bed.made["lid_um"]), ([[spec["mu"]]], spec["cells"], (side, side, 31), 28.9 + 0.5 + 0.5 / spec["cells"]))
+            m = bed.made["materials"][0]
+            self.assertEqual((m.e_gpa, m.nu, m.sigma_y_gpa, len(bed.made["materials"])), (22.06, 0.36, spec["sy"], 1))
+            clk = eng.clock(types.SimpleNamespace(materials=(m,), body_material=np.zeros(1, int), lx_um=side, info=bed.info, cells_per_se=lambda: spec["cells"]), platen_mach=k["platen_mach"], hold_steps=k["hold_steps"])
+            self.assertEqual(clk["hold_steps_eff"], 200000, name)                                               # whatever the grid
+            self.assertAlmostEqual(clk["v_wall"] / clk["cfl_se"]["c_p"], 0.01, 12)                              # the old program's upper limit of the speed is not in the way
+            self.assertEqual(start[0], ("cuda", None, p["beds"][f"{spec['pack']}@{spec['cells']}"]["pool_gb"]))
+        self.assertEqual({q[0]["cells"] for q in seen.values()}, {8, 12, 16})
+
+
+@unittest.skipUnless(HERE_TAICHI, "Taichi not installed")
+class Press(Temp):
+    """A tiny bed with the real engine, through 'press' as a lane calls it (one processor thread: numbers repeat bit for bit)."""
+
+    def setUp(self):
+        super().setUp()
+        self.p = mk.plan("value")
+        self.spec = dict(run="r", pack="p1", cells=4, mu=0.5, sy=0.60, lid="main")                              # a hard one: its lid soon stands still
+
+    def folder(self, name, **rec):
+        run = self.d / name
+        if not run.exists():
+            (run / "out/runs").mkdir(parents=True)
+            (run / "code").mkdir()
+            (run / "code/scripts").symlink_to(HERE)
+            shutil.copy(mk.RUNNER, run / "s3_run.py")
+            (run / "plan.json").write_text(json.dumps(self.p))
+        return run
+
+    def note(self, run, spec):
+        with mock.patch.multiple(rn, OUT=run / "out"):
+            rec = rn.ledger(spec["run"])
+            rn.note(dict(rec, spec=spec, status="RUNNING", attempts=rec["attempts"] + [{}]))
+
+    def press(self, run, spec, cut_after=None):
+        self.note(run, spec)
+        env = dict(os.environ, TI_FAST_MATH="0", TI_OFFLINE_CACHE_FILE_PATH=str(Path(tempfile.gettempdir()) / "stage3_test_cache"))
+        q = subprocess.Popen([sys.executable, "-B", "s3_run.py", "press", spec["run"]], cwd=run, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if cut_after is not None:
+            t0 = time.time()
+            while q.poll() is None and sum(f.read_bytes().count(b"\n") for f in (run / "out/beds").glob("*.jsonl")) < cut_after:
+                self.assertLess(time.time() - t0, 300)
+                time.sleep(0.02)
+            q.terminate()
+        return q.communicate(timeout=900)[0], q.returncode
+
+    def test_pressed_cut_read_and_held_twice_as_long(self):
+        one, two = self.folder("one"), self.folder("two")
+        said, code = self.press(one, self.spec)
+        self.assertEqual(code, 0, said[-1500:])
+        got = json.loads((one / "out/readings/r.json").read_text())
+        rec = json.loads((one / "out/beds/r.json").read_text())
+        with mock.patch.multiple(rn, BEDS=one / "out/beds"):
+            frames = rn.frames_of("r")
+        load, hold = [q for q in frames if q["phase"] == "load"], [q for q in frames if q["phase"] == "hold"]
+        # the reading: the engine says the same of the whole bed; inside, once more from the state by hand
+        self.assertAlmostEqual(got["whole_pct"], got["engine_porosity_pct"], 5)
+        self.assertAlmostEqual(got["height_um"], frames[-1]["lid_height_um"], 9)
+        with np.load(one / "out/beds" / got["state"]["file"]) as st:
+            z = (st["x"][:, 2] * 8 - 4) / 4                                                                   # 8 cells across the box, floor at 4 cells
+            self.assertAlmostEqual(100 * (1 - 8 * math.pi / 6 * np.mean((z >= 0.3) & (z < got["height_um"] - 0.3)) / (4 * (got["height_um"] - 0.6))), got["inner_pct"], 6)
+        self.assertEqual((rec["parts"][0]["settings"]["transfer"], rec["parts"][0]["fast_math"], got["transfer"], got["fast_math"]), ("double", False, "double", False))
+        # the lid: slower right after the first frame with 30 MPa (after the 5 points), the hold ended by the rule
+        first = next(i for i, q in enumerate(load) if q["p_lid_gpa"] >= 0.030 and 100 * q["porosity"] <= got["start_porosity_pct"] - 5)
+        self.assertEqual({round(q["lid_v"] / load[0]["lid_v"], 9) for q in load[:first + 1]}, {1.0})
+        self.assertEqual({round(q["lid_v"] / load[0]["lid_v"], 9) for q in load[first + 1:]}, {0.5})
+        rows = [[0, None, None, 100 * load[-1]["porosity"]]] + [[20 * (i + 1), 1e3 * q["p_lid_gpa"], 1e3 * q["p_floor_gpa"], 100 * q["porosity"]] for i, q in enumerate(hold)]
+        self.assertEqual(rn.stands_still(rows, self.p["still"]), got["still"])
+        self.assertTrue(got["still"]["met"])
+        # cut while pressing and while holding: every number the same
+        n = len(load)
+        for cut in (n // 2, n + 3):
+            said, code = self.press(two, self.spec, cut)
+            self.assertIn(code, (143, 0), said[-1500:])
+        said, code = self.press(two, self.spec)
+        self.assertEqual(code, 0, said[-1500:])
+        with mock.patch.multiple(rn, BEDS=two / "out/beds"):
+            again = rn.frames_of("r")
+        parts = json.loads((two / "out/beds/r.json").read_text())["parts"]
+        self.assertGreaterEqual(len(parts), 2, [q["status"] for q in parts])
+        ends = {q["used_to_step"] for q in parts[:-1]}
+        of_a_step = ("nodes_one", "nodes_two", "nodes_three_or_more", "weak_normals", "pairs_without_surface_points", "list_use")          # counts of the last step alone; they are not in the state
+        self.assertEqual(len(again), len(frames))
+        for a, b in zip(again, frames):
+            self.assertEqual({k: v for k, v in a.items() if not (a["steps"] in ends and k in of_a_step)}, {k: v for k, v in b.items() if not (a["steps"] in ends and k in of_a_step)})
+        other = json.loads((two / "out/readings/r.json").read_text())
+        same = lambda q: {k: v for k, v in q.items() if k not in ("read", "state")}
+        self.assertEqual(same(other), same(got))
+        # as long again, from the end of that hold
+        longer = dict(self.spec, run="q", lid="longer", of="r")
+        said, code = self.press(one, longer)
+        self.assertEqual(code, 0, said[-1500:])
+        q = json.loads((one / "out/readings/q.json").read_text())
+        self.assertEqual((q["steps_hold"], q["steps_load"]), (2 * got["steps_hold"], got["steps_load"]))
+        with mock.patch.multiple(rn, BEDS=one / "out/beds"):
+            both = rn.frames_of("q")
+        self.assertEqual(both[:len(frames)], frames)
+        self.assertEqual(len(both), len(frames) + len(hold))
+        said, code = self.press(one, longer)                                                                 # asked once more: nothing is computed, only read
+        self.assertEqual((code, len(json.loads((one / "out/beds/q.json").read_text())["parts"])), (0, 2), said[-800:])
+
+    def test_the_engine_is_left_as_it_is(self):
+        """The same bed through the engine alone, with a hold of the same length: every number of every frame the same."""
+        one = self.folder("one")
+        self.assertEqual(self.press(one, self.spec)[1], 0)
+        got = json.loads((one / "out/readings/r.json").read_text())
+        plain = """
+import sys, json, math
+sys.path[:0] = ['.', 'code/scripts']
+import s3_run as g, suyoung_3d_engine_v2 as eng
+p, spec = g.plan(), g.ledger('r')['spec']
+eng.start('cpu', threads=1)
+lid = p['lids']['main']
+r = eng.run_bed(g.make_bed(eng, p, spec), 'plain', name='r', target_gpa=0.30, platen_mach=lid['mach'], slow_at=lid['slow_at'], slow_factor=lid['slow_factor'], servo_kp=lid['servo_kp'], stop_after='hold', hold_steps=%d, damp_hold=0.05,
+                engine_options=dict(p['engine'], n_colours=(8,), list_fraction=2.0))
+print(r['status'])
+""" % (got["steps_hold"] * 6 // 4)
+        r = subprocess.run([sys.executable, "-B", "-c", plain], cwd=one, env=dict(os.environ, TI_FAST_MATH="0", TI_OFFLINE_CACHE_FILE_PATH=str(Path(tempfile.gettempdir()) / "stage3_test_cache")), capture_output=True, text=True, timeout=900)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        rows = lambda f: [json.loads(q) for q in f.read_text().splitlines()]
+        self.assertEqual(rows(one / "plain/r.part1.frames.jsonl"), rows(one / "out/beds/r.part1.frames.jsonl"))
 
 
 def main():
