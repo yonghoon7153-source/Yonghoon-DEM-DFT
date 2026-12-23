@@ -1829,7 +1829,11 @@ class Press(Temp):
         self.assertEqual((code, len(json.loads((one / "out/beds/q.json").read_text())["parts"])), (0, 2), said[-800:])
 
     def test_the_engine_is_left_as_it_is(self):
-        """The same bed through the engine alone, with a hold of the same length: every number of every frame the same."""
+        """The same bed through the engine alone, with a hold of the same length.  With a servo that looks at the last frame alone, as the engine's does, every number of every frame is the
+        same.  With the running mean of the plan it is every number of the pressing, and of the first frame of the hold, whose speed the last frame of the pressing has set."""
+        two = self.folder("two")
+        self.assertEqual((self.p["servo_mean_frames"], self.press(two, self.spec)[1]), (10, 0))
+        self.p["servo_mean_frames"] = 1
         one = self.folder("one")
         self.assertEqual(self.press(one, self.spec)[1], 0)
         got = json.loads((one / "out/readings/r.json").read_text())
@@ -1847,7 +1851,12 @@ print(r['status'])
         r = subprocess.run([sys.executable, "-B", "-c", plain], cwd=one, env=dict(os.environ, TI_FAST_MATH="0", TI_OFFLINE_CACHE_FILE_PATH=str(Path(tempfile.gettempdir()) / "stage3_test_cache")), capture_output=True, text=True, timeout=900)
         self.assertEqual(r.returncode, 0, r.stderr[-1500:])
         rows = lambda f: [json.loads(q) for q in f.read_text().splitlines()]
-        self.assertEqual(rows(one / "plain/r.part1.frames.jsonl"), rows(one / "out/beds/r.part1.frames.jsonl"))
+        alone, mean = rows(one / "plain/r.part1.frames.jsonl"), rows(two / "out/beds/r.part1.frames.jsonl")
+        self.assertEqual(alone, rows(one / "out/beds/r.part1.frames.jsonl"))
+        n = sum(q["phase"] == "load" for q in alone) + 1
+        self.assertGreater(n, 50)
+        self.assertEqual(mean[:n], alone[:n])
+        self.assertNotEqual(mean[n], alone[n])
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
