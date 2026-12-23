@@ -2,8 +2,8 @@
 
 > `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `registration_draft.md` (v0.2).  **1저자의 GO 뒤에 붙인다.**
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
-> 지문 (저장소 이름을 채우기 전) — `block3.txt` md5 `ea66fd0f05d8a799b9465d06002da860`
-> 그 안의 계획과 실행기 — `plan.json` sha256 `70290f0bb180fe9f1e6f2db965e2cf68c19ac6d27c861cae41af8912ca81b4f8` · `s3_run.py` sha256 `7cb6cdc2fa199137e18e66798b09534629424a90618d721a7d96b2a044f79e16`
+> 지문 (저장소 이름을 채우기 전) — `block3.txt` md5 `4998a88974c537e99cc45fa1703a0e76`
+> 그 안의 계획과 실행기 — `plan.json` sha256 `70290f0bb180fe9f1e6f2db965e2cf68c19ac6d27c861cae41af8912ca81b4f8` · `s3_run.py` sha256 `8e734d435711359562f2f36cc592e7d0e10ada23624d3d2d63eac7ef70fd768a`
 
 ## 1. 붙이고 낸다
 

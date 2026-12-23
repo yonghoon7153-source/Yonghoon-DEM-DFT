@@ -419,6 +419,9 @@ def held(rec):
     return last if last.get("ended") == "hold" else None
 
 
+ENGINE_STARTS = "--- the engine starts (its clock too)"                              # in the log of an attempt; it can come twice there: more room was needed
+
+
 def press(run):
     """Presses the bed of a run (or goes on with it) and reads it when its lid stands still.  Exit codes: 0 read; 3, 4, 5, 128 + n of the engine; 6 the lid did not come to rest."""
     if of_another_plan():                                                            # a newer block was pasted while the job ran
@@ -445,6 +448,7 @@ def press(run):
         asked = steps * 6 / spec["cells"]                                            # the engine counts a hold in steps of 6 cells per SE
         if not asked == int(asked):
             raise SystemExit(f"HOLD_STEPS: {steps} steps are no whole number of steps at 6 cells")
+        print(ENGINE_STARTS, flush=True)
         eng.start(p["arch"], p["threads"], room["pool_gb"])
         try:
             got = eng.run_bed(bed, BEDS, name=name, target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"], servo_kp=lid["servo_kp"], stop_after="hold", hold_steps=int(asked),
@@ -821,8 +825,9 @@ def measured_pace(p):
 
 
 def progress(p, spec, log, pace):
-    """(words, hours left) of a run that is being pressed, from the last line of its log."""
-    lines = [m for q in last_words(log, 1 << 20).splitlines() for m in [re.match(r"(\w+) step (\d+) height ([\d.]+) um lid ([-\d.]+) floor ([-\d.]+) GPa .* ([\d.]+) s/step", q)] if m]
+    """(words, hours left) of a run that is being pressed, from the last line of its log; the speed since the engine was last started."""
+    text = last_words(log, 1 << 20)
+    lines = [m for q in text[max(0, text.rfind(ENGINE_STARTS)):].splitlines() for m in [re.match(r"(\w+) step (\d+) height ([\d.]+) um lid ([-\d.]+) floor ([-\d.]+) GPa .* ([\d.]+) s/step", q)] if m]
     if not lines:
         return "준비 중 (알갱이 놓기 · 셈 준비)", hours_of(p, spec, pace)
     m, first = lines[-1], lines[0]

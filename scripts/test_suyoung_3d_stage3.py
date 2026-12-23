@@ -1062,6 +1062,51 @@ def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=N
     return target
 
 
+class Speed(Temp):
+    """The line of the status that tells how fast a bed is being pressed and how long it still takes."""
+
+    def log(self, *starts):
+        """starts: (first step, last step, seconds of the first frame, seconds per step after it) of every start of the engine that writes into this log."""
+        out = []
+        for first, last, wait, pace in starts:
+            out += [rn.ENGINE_STARTS, "[Taichi] version 1.7.3"]
+            for step in range(first + 20, last + 1, 1000):
+                out.append(f"load step {step} height 20.000 um lid 0.0100 floor 0.0100 GPa unsolved 0 painted 3 {(wait + pace * (step - first - 20)) / (step - first):.3f} s/step")
+            out.append("LIST_FULL: nodes, bodies, pairs needed now (1, 2, 3), room (1, 1, 1): list_fraction 1.01 at least, it was 1")
+        f = self.d / "log.txt"
+        f.write_text("\n".join(out) + "\n")
+        return f
+
+    def told(self, *starts, pace=1.0):
+        p = mk.plan()
+        words, hours = rn.progress(p, dict(pack="p1", cells=12, lid="main"), self.log(*starts), pace)
+        m = re.search(r"걸음마다 (-?\d+) ms", words)
+        return words, hours, None if m is None else int(m.group(1)), p["beds"]["p1@12"]["ms"]
+
+    def test_measured_without_the_first_frame(self):
+        words, hours, ms, _ = self.told((0, 9000, 60.0, 0.080))
+        self.assertAlmostEqual(ms, 80, delta=1)
+        self.assertGreater(hours, 1)
+        self.assertIn("8,020 걸음", words)
+
+    def test_the_engine_was_started_again_in_the_same_attempt(self):
+        """More room for the lists: the engine goes on from its last state, and its clock begins anew."""
+        for first in (5120, 5100, 8000):
+            words, hours, ms, _ = self.told((0, 5100, 60.0, 0.080), (first, first + 4000, 45.0, 0.100))
+            self.assertAlmostEqual(ms, 100, delta=1)
+            self.assertGreater(hours, 1)
+
+    def test_too_early_to_tell(self):
+        """Before 1,000 steps of this start: the pace of the plan, times what the runs so far have shown."""
+        for starts in (((0, 900, 60.0, 0.080),), ((0, 5100, 60.0, 0.080), (5100, 5300, 45.0, 0.100))):
+            words, hours, ms, plan_ms = self.told(*starts, pace=1.2)
+            self.assertEqual(ms, round(1.2 * plan_ms))
+        words, hours, ms, _ = self.told((0, 0, 60.0, 0.080))
+        self.assertIn("준비 중", words)
+        words, hours, ms, _ = self.told((0, 5100, 60.0, 0.080), (5100, 5100, 45.0, 0.100))
+        self.assertEqual((ms, "준비 중" in words), (None, True))
+
+
 class Judge(Temp):
     def judged(self, **k):
         t = made_up_return(self.d, **k)
@@ -1916,6 +1961,7 @@ class EndToEnd(Temp):
 
     def say(self, what, r):
         self.said.append(f"$ {what}\n{r.stdout}{r.stderr}")
+        self.assertNotRegex(r.stdout, "걸음마다 -|약 -|nan|Traceback")                                       # no speed below zero, no time that runs backwards
         return r
 
     def item(self, run):
@@ -2033,7 +2079,7 @@ def main():
         KEEP = str(Path(argv[at + 1]).resolve())
         del argv[at:at + 2]
     if SELFTEST and len(argv) == 1:
-        argv += ["Plan", "Walk", "StandStill", "Reading", "Judge", "Blocks"]
+        argv += ["Plan", "Walk", "StandStill", "Reading", "Speed", "Judge", "Blocks"]
     unittest.main(argv=argv, verbosity=1)
 
 
