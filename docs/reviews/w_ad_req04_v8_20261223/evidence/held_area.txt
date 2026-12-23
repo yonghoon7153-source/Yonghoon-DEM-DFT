@@ -14,7 +14,7 @@
 250 MPa · 시드 777: 붙은 접촉 963 · 떨어진 것 7 · 그 넓이 = 전체의 0.02 %
 250 MPa · 시드 4242: 붙은 접촉 963 · 떨어진 것 2 · 그 넓이 = 전체의 0.00 %
 
-# 점착을 표의 W 만큼만 주었을 때 (같은 스크립트 · 점착 인자만 바꿈 · 12-24 02:2x – 02:39 KST).  0.28 · 250 MPa · 시드 777 과 0.11 · 250 MPa · 시드 4242 는 시간이 모자라 끝나지 않았다 (150 초에서 끊음)
+# 점착을 작게 했을 때 — ⚠ 두 알갱이를 떼는 에너지 W = 점착 Δγ × 2 다 (한 접촉 = 두 쪽 · 쪽마다 Δγ) → 점착 0.28 = 표의 W 0.56 · 점착 0.56 = W 1.12 · 점착 0.11 = W 0.22 (같은 스크립트 · 점착 인자만 바꿈 · 12-24 02:2x – 02:39 KST).  0.28 · 250 MPa · 시드 777 과 0.11 · 250 MPa · 시드 4242 는 시간이 모자라 끝나지 않았다 (150 초에서 끊음)
 점착 0.56 J/m² · 10 MPa seed 777: rebound 0.93 % | 536 pairs pushed at the end of the hold | ADHESIVE area kept: 97.0 % of the pairs keep all of it (>0.999), 3.0 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.006
 점착 0.56 J/m² · 10 MPa seed 4242: rebound 1.02 % | 551 pairs pushed at the end of the hold | ADHESIVE area kept: 96.0 % of the pairs keep all of it (>0.999), 3.4 % lost it completely; median 1.000, p5 1.000, p25 1.000; summed over all pairs 1.007
 점착 0.56 J/m² · 250 MPa seed 777: rebound 1.93 % | 961 pairs pushed at the end of the hold | ADHESIVE area kept: 82.7 % of the pairs keep all of it (>0.999), 4.6 % lost it completely; median 1.000, p5 0.605, p25 1.000; summed over all pairs 0.958
