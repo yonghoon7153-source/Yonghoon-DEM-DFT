@@ -12,7 +12,7 @@ COBYQA 옵션 v2 구현 요청서 v3 (순서의 2b) 의 계산 근거와 인용 
   check_request.out.txt     위의 출력 (COBYQA 원문 확인 포함)
   REQUEST_v2_to_v3.diff     요청서 v2 에서 바뀐 줄만 (빠진 줄 111 · 더한 줄 290 · 바뀌지 않은 줄은 넣지 않음)
 
-읽는 것: 커밋된 파일만. 2026-12-08 실행 기록 (evidence/reil_c4a_20261208/run/) 의 STORE_A · ROWS_A · SUPERVISOR_A · HEADER · END_RECORD · RULE_A 와 봉인 · 배열 폴더 · v1 의 등록 바이트.
+읽는 것: 커밋된 파일만. 보존된 util 사본은 열지 않는다 (sha256 은 그 값을 고정해 둔 C5 모듈의 글자에서, 크기는 파일 정보에서 본다). 2026-12-08 실행 기록 (evidence/reil_c4a_20261208/run/) 의 STORE_A · ROWS_A · SUPERVISOR_A · HEADER · END_RECORD · RULE_A 와 봉인 · 배열 폴더 · v1 의 등록 바이트.
 
 v1 때의 계산 (design_calc.py — 요청서 §4-3 의 식 전체) 과 사전 등록한 봉인 바이트 둘 (expected_v2_*.json) 은 `../reil_opts2_impl_request_20261223/`, v2 때의 계산 (design_calc_v2.py) 은
 `../reil_opts2_impl_request_v2_20261223/` 에 그대로 있다.
@@ -23,4 +23,4 @@ v1 때의 계산 (design_calc.py — 요청서 §4-3 의 식 전체) 과 사전 
   python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v3_20261223/check_request.py
 
 모형과 이 표가 판정기 v4 를 대신하지 않는다. v4 가 이 규칙대로 도는지는 승인 뒤의 시험이, 식이 실제 COBYQA 와 같은지는 시험 T2 가 처음 확인한다.
-check_request.py 가 틀린 요청서를 잡는지는, 한 군데씩 일부러 틀리게 바꾼 사본 41 개로 확인했다 (모두 rc 1 · 바꾼 자리를 문제로 적음). 그 사본은 남기지 않았다.
+check_request.py 가 틀린 요청서를 잡는지는, 한 군데씩 일부러 틀리게 바꾼 사본 43 개로 확인했다 (모두 rc 1 · 바꾼 자리를 문제로 적음). 그 사본은 남기지 않았다.

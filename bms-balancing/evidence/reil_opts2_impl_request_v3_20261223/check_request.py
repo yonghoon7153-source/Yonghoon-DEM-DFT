@@ -86,9 +86,10 @@ PINS = [
     ("evidence/reil_c4a_impl_20261208/b1/calls/NODEIDS_A.txt", None, "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378"),
     ("reil_c6_rebuild_20261013/MANIFEST.json", None, "4f12094897b53463097e78dafc0bfe5f37c1d76bb1a6266c0a907d755fb2ebdc"),
 ]
-# 오프라인 묶음에는 없을 수 있는 둘 — 있을 때만 보고, 없으면 끝에 적는다
+# 보존된 util 사본은 **열지 않는다** — sha256 은 그 값을 고정해 둔 C5 모듈의 글자에서, 크기는 파일 정보 (stat) 에서 본다
+UTIL = ("reviews/prereview_pybamm_reil_20261003/external/util_LFP.py.txt", 32909, "bdf78273d50f40ce3154d01a3ef8d36f0f5ea5ec1b04539584809d7b19b46f9c")
+# 오프라인 묶음에는 없을 수 있는 것 — 있을 때만 보고, 없으면 끝에 적는다
 OPTIONAL = [
-    ("reviews/prereview_pybamm_reil_20261003/external/util_LFP.py.txt", 32909, "bdf78273d50f40ce3154d01a3ef8d36f0f5ea5ec1b04539584809d7b19b46f9c"),
     ("evidence/reil_c4a_20261208/run/STORE_A.json", None, "9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d"),
 ]
 NEW_BYTES = ["60b3e4aa60b7ae1f3a07d6ef6ea7588d56b5fa60a841f5661089e1ca820643da",    # 고친 뒤의 tests/test_c4a_callcount.py (AE3)
@@ -105,7 +106,16 @@ for rel, size, want in PINS + OPTIONAL:
     b = (BMS / rel).read_bytes()
     ok(sha(b) == want, f"sha256 {rel}: {sha(b)}")
     ok(size is None or len(b) == size, f"크기 {rel}: {len(b)}")
-known = [w for _, _, w in PINS + OPTIONAL] + NEW_BYTES + [w for _, w in COBYQA]
+ok(UTIL[2][:8] in req and f"{UTIL[1]:,}" in req and UTIL[0] in req, "요청서의 util 사본")
+ok(f'UTIL_COPY_SHA = "{UTIL[2]}"' in (BMS / "scripts/reil_c5_pilot.py").read_text(encoding="utf-8"), "C5 모듈이 고정한 util 사본의 sha256")
+if (BMS / UTIL[0]).is_file():
+    ok((BMS / UTIL[0]).stat().st_size == UTIL[1], "util 사본의 크기")
+else:
+    skipped.append(UTIL[0])
+known = [w for _, _, w in PINS + OPTIONAL + [UTIL]] + NEW_BYTES + [w for _, w in COBYQA]
+sizes = {f"{n:,}" for _, n, _ in PINS + OPTIONAL + [UTIL] if n} | {"50,694", "55,095", "198", "204"}    # 뒤의 넷 = models.py (선택 8) · AE3 의 셋 (아래 3)
+for n in re.findall(r"(?<![\d,])(\d[\d,]*) B(?![A-Za-z0-9_])", req):
+    ok(n in sizes, f"요청서의 크기 {n} B 를 이 도구가 모른다")
 for full in re.findall(r"(?<![0-9a-f])([0-9a-f]{64})(?![0-9a-f])", req):
     ok(full in known, f"요청서의 sha256 {full} 를 이 도구가 모른다")
 for head in re.findall(r"`([0-9a-f]{8})…`", req):
