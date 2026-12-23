@@ -4,7 +4,7 @@
   "record_kind": "closure",
   "id": "space-htcs-solubility-map-closed-2026-12-23",
   "date": "2026-12-23",
-  "status": "proposed — 마감 제안 · 사용자 비준 대기",
+  "status": "closed — 사용자 (우주배터리 · 1저자 = 사용자) 비준 2026-12-23 · 결정 D-2026-12-23-space-htcs-closed-before-stage2",
   "decision": "D-2026-12-23-space-htcs-closed-before-stage2",
   "citable": false,
   "results_seen": false,
@@ -15,7 +15,8 @@
     "path": "db/properties/space_htcs_estimand_2026_12_22.json",
     "판": "개정 2",
     "sha256": "fe0faf67e13803c6221f93cd25e0d5c512868aa2386e932a3e0b068f5f14214d",
-    "결정": "D-2026-12-22-space-htcs-solubility-map (proposed · 비준된 적 없음)"
+    "결정": "D-2026-12-22-space-htcs-solubility-map (비준된 적 없음 · 12-23 대체됨)",
+    "sha256_닫힘_표시를_단_뒤": "0c09230ed7ded28cdb7c42c03385161bdb760fcdc8af756619b576864d01c516"
   },
   "⚠_순서": "여는 조건은 논문 다섯을 읽기 전에 정했다 — 사용자 2026-12-23 'HTCS 모두 권고대로' (GX 대조표 3 절 ①): 라벨 표에서 '전하 × 원자번호' 와 '자리 전하 차 + 원자번호' 가 둘 다 시험에 떨어질 때만 2 단 (UMA) 을 열고, 그런 실험을 못 찾으면 닫는다. 그 조건이 안 차서 닫는다 — 결과를 보고 고른 것이 아니다.",
   "1_확정": {
@@ -70,6 +71,7 @@
   ],
   "⛔_재개_사유가_아닌_것": "경계 0.10 · 라벨 잣대 · 시험 문턱을 바꾸는 것 · 볼밀 논문을 넣는 것 (넣어도 조건은 거짓) · 다른 UMA 모델 · MP 판만 바뀐 것",
   "6_다음": "우주배터리 트랙에서 HTCS 행은 '닫힘' 으로 두고 GPU 를 쓰지 않는다. 실험 쪽에서 위 원소 하나의 농도열 (예: Na 0.05 · 0.075 · 0.10 · 0.15 · 열처리 · 회절) 이 나오면 라벨부터 다시 센다.",
+  "7_비준": "사용자 2026-12-23 17:05 KST — 질문 '우주 HTCS 1호를 추가 계산 없이 닫고, 12월 22일 계산 카드를 더 쓰지 않는 것으로 확정할까요?' 에 'HTCS 1호 닫기'",
   "재현": "python3 -I kb/reviews/claude_GX_repro_2026_12_22/labels_1223.py <저장소 뿌리>  (≈ 1 초 · 네 확인 통과)",
   "출처": [
     "db/properties/space_htcs_estimand_2026_12_22.json",
@@ -89,6 +91,12 @@
       "state": "proposed",
       "by": "agent",
       "note": "미리 정한 여는 조건이 안 차서 마감 제안 · 사용자 비준 대기"
+    },
+    {
+      "at": "2026-12-23",
+      "state": "closed",
+      "by": "사용자",
+      "note": "비준 — 사용자 2026-12-23 17:05 KST — 질문 '우주 HTCS 1호를 추가 계산 없이 닫고, 12월 22일 계산 카드를 더 쓰지 않는 것으로 확정할까요?' 에 'HTCS 1호 닫기'"
     }
   ]
 }

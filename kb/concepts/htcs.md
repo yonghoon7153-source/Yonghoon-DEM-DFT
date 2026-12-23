@@ -1,7 +1,7 @@
 ---
 title: "HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조"
 date: 2026-12-16
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [htcs, high-throughput, screening, funnel, descriptor, cascade, li2s-cathode, concept]
 status: 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 정의하고 와봐' → 정의 정리 → '이어서 얘기해보자 ㅇㅇ' 로 카드화 · 우주배터리 하위 가지로 (12-16)
 kind: concept
@@ -85,8 +85,7 @@ HTCS (high-throughput computational screening) = 후보를 **규칙으로 많이
   ⚠ 12-22 정정: 종전 문장은 'S6 를 하면 요소 1 이 채워져 정의상 HTCS 가 된다' 였다 — S6 은 덮은 범위를 세는 감사라, 그 라이브러리에 요소 2–5 를 거는 계산은 아직 없다
   (지금 계산은 여전히 91 명단에만 걸려 있다) ⇒ 정의상 HTCS 는 우주 HTCS 카드가 이 목록을 입력으로 돌릴 때다.
   ⏩ 12-22 우주 HTCS 카드 초안 (proposed · `D-2026-12-22-space-htcs-solubility-map` · `db/properties/space_htcs_estimand_2026_12_22.json`) — 이 목록에 요소 2–5 를 처음 거는 설계다: 731 → 원소 · 산화수 76 → 셀 122 · 지표 = 녹는 에너지 · 알려진 도펀트로 자를 먼저 시험.
-  비준 · 실행 전이라 아직 위 판정 (지금 계산은 91 명단에만) 은 그대로다.
-  ⏹ 12-23 마감 제안 (`D-2026-12-23-space-htcs-closed-before-stage2` · proposed): 공개 실험 라벨로는 '계산이 단순한 규칙보다 나은가' 를 가르는 시험을 못 만들어 계산 없이 닫자는 안이다 — 닫히면 우리가 정의상 HTCS 를 한 것은 아직 없다.
+  ⏹ **12-23 닫힘** (`D-2026-12-23-space-htcs-closed-before-stage2` · 사용자 12-23 17:05 *'HTCS 1호 닫기'*): 공개 실험 라벨로는 '계산이 단순한 규칙보다 나은가' 를 가르는 시험을 못 만들어 계산 없이 닫았다 ⇒ **우리가 정의상 HTCS 를 한 것은 아직 없다** (규칙으로 뽑은 목록만 남았다 · 다시 여는 조건은 `db/properties/space_htcs_closed_2026_12_23.json`).
   ⛔ 로드맵 S6 금지 그대로 — N_auto 를 '우리가 스크리닝한 후보 수' 로 쓰지 않는다 (감사 결과이지 실행 결과가 아니다).
 - **어디에 속하나** — S6 감사 → 우주 HTCS 카드는 **우주배터리 트랙의 하위 가지**다 (사용자 12-16 · 1저자 = 사용자) — 허브 `kb/projects/space_battery_track_2026_11_29.md` §4 · §6.
 - **Li₂S 양극 도핑 0 단계** (12-16 kgy 진행 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md`) 는 자리 · 배열 축의 작은 깔때기다

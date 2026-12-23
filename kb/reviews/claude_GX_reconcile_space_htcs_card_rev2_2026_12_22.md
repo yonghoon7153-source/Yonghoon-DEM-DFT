@@ -7,7 +7,7 @@ letter: GX
 track: space-battery
 channel: claude
 kind: reconcile
-status: "대조 끝 · 사용자 답 12-23 = 다 권고대로 (6 절) · 논문 다섯을 더해 라벨을 다시 셈 → 여는 조건이 안 찼다 → 마감 제안 (8 절 · proposed · 사용자 비준 대기) · 카드는 개정 2 그대로 · 에너지 계산 0 건"
+status: "대조 끝 · 사용자 답 12-23 = 다 권고대로 (6 절) · 논문 다섯을 더해 라벨을 다시 셈 → 여는 조건이 안 찼다 → 계산 없이 닫음 (8 절 · 사용자 12-23 비준) · 에너지 계산 0 건"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -148,4 +148,5 @@ evidenceScope: multi-source-primary
   잣대를 네 가지 (저자 표시만 · 표시 다 · 표시 없는 봉우리까지 · 볼밀 논문까지) 로 바꿔도 다 거짓이라, 결론이 잣대 고르기에 달려 있지 않다.
 - 듀엣이 알린 것 가운데 라벨에 닿는 것: Ga 의 한계 문장이 한 논문 안에서 갈린다 ("above x = 0.05" 와 조성 없는 "increased gradually") — 어느 쪽으로 읽어도 둘째 상 최소가 0.10 아래라 라벨은 같다.
   Hikima 와 Toan 의 무늬가 겹쳐 보인다는 관찰은 두 논문을 어차피 안 세서 라벨에 안 닿는다. 두 논문을 독립된 두 번의 확인으로 세지 않는다.
-- **처분: 사용자 답 ① 대로 2 단을 열지 않고 마감을 제안한다** — 기록 `db/properties/space_htcs_closed_2026_12_23.json` · 결정 `D-2026-12-23-space-htcs-closed-before-stage2` (proposed · 사용자 비준 대기). 지금 표에서 라벨 하나만 더 있으면 열리는 원소는 4 절 목록 그대로다.
+- **처분: 사용자 답 ① 대로 2 단을 열지 않고 마감을 제안한다** — 기록 `db/properties/space_htcs_closed_2026_12_23.json` · 결정 `D-2026-12-23-space-htcs-closed-before-stage2`. 지금 표에서 라벨 하나만 더 있으면 열리는 원소는 4 절 목록 그대로다.
+- ✅ **닫힘** — 사용자 12-23 17:05 *'HTCS 1호 닫기'* (질문: 추가 계산 없이 닫고 12-22 계산 카드를 더 쓰지 않는다) → 마감 결정 active · 12-22 카드 결정은 대체됨 · 카드 파일 머리에 닫힘 표시 (개정 2 원문은 그대로 · 그 지문은 표시 안에).
