@@ -32568,12 +32568,17 @@
   {
    "id": "SELF-272",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "블록 2 의 문 (12-23 · 잡 436670–436673 · 1저자 화면)",
    "opened_in": "docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md",
    "title": "새 3D 엔진: 카드에서만 자유 비행의 운동량이 걸음마다 1.1e-8 씩 줄어 선 (한 바퀴 1e-5) 을 5 배 넘김 · 본 세션이 까닭 하나 (어림 나눗셈) 를 성급히 지웠다가 되살림",
-   "note": "앞선 후보 = 카드의 어림 나눗셈 (Taichi 1.7.3 은 fast_math 를 꺼도 rcp.approx 를 시킴 · 카드가 받는 명령에서 확인 → 블록 2 는 이것을 시험하지 못했고 \"틀렸다\" 는 반박은 성립하지 않음) · 단정밀도 합도 치우치지만 이 공에서는 작다 [CPU 흉내] · 고침 = 엔진 선택 transfer=double (2feb88572 · 4fb36e8fb · 고르지 않으면 비트까지 같음 = 본 세션이 따로 확인 · 공 한 바퀴 4e-7 아래 · 점 차례와 무관) · 카드에서는 아직 돌지 않음 → 블록 2c 의 첫 잡이 까닭을 재고 같은 선으로 문을 다시 묻는다 · 그때 닫는다"
+   "note": "**12-23 20:39 카드에서 가름 = 나눗셈** (운동량 ÷ 질량 · 걸음마다 -1.1e-8 의 전부) · 고친 엔진 (transfer=double) = 문 여섯 선 모두 넘음 · 운동량 6.3e-8 (선 1e-5) · 걸음마다 시간 1.39 배 (1저자 화면 · evidence/status_2c_20261223_2038.txt) → 반납 묶음을 본 뒤 닫는다.  앞의 기록: 앞선 후보 = 카드의 어림 나눗셈 (Taichi 1.7.3 은 fast_math 를 꺼도 rcp.approx 를 시킴 · 카드가 받는 명령에서 확인 → 블록 2 는 이것을 시험하지 못했고 \"틀렸다\" 는 반박은 성립하지 않음) · 단정밀도 합도 치우치지만 이 공에서는 작다 [CPU 흉내] · 고침 = 엔진 선택 transfer=double (2feb88572 · 4fb36e8fb · 고르지 않으면 비트까지 같음 = 본 세션이 따로 확인 · 공 한 바퀴 4e-7 아래 · 점 차례와 무관) · 카드에서는 아직 돌지 않음 → 블록 2c 의 첫 잡이 까닭을 재고 같은 선으로 문을 다시 묻는다 · 그때 닫는다",
+   "claimed_fixed_sha": "4fb36e8fbf0730da389ad1fb9161d0d2440c6a74",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_engine_v2.py",
+    "scripts/test_suyoung_3d_engine_gpu2.py"
+   ]
   },
   {
    "id": "EV2A-01",
