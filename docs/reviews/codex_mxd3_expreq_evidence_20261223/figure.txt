@@ -1,0 +1,12 @@
+Python 3.12.3 NumPy 2.5.5 Matplotlib 3.11.2 Pillow 13.0.0
+font digest 7a183cf1c6c56b9609fcc16eda8b5229fbc11758a21e669ec00343239b02192f
+Malgun Gothic
+csv byte_equal True
+bbc7b3d4ec68bd87bb6491b966ad45ea724958610ba79f2460524386e525b8db
+bbc7b3d4ec68bd87bb6491b966ad45ea724958610ba79f2460524386e525b8db
+png byte_equal False
+007fe8feaaf4cc9b724aa10ee12633a3e22b686b73e88fbd904c6bdf7a39060d
+8caf613a884f776757a4fcf586cb52ed76cc76e6b8a791b151b68fa52bb3b6fc
+RGB unequal pixels 103380
+bar color [37, 125, 224] different pixels 1717
+bar color [244, 114, 48] different pixels 1822

@@ -1,0 +1,45 @@
+Python 3.12.3 NumPy 2.5.5 Pillow 13.0.0
+U B3 Bo, gamma, wall, revs 212.44 0.1 0.00256 2
+C B3 Bo, gamma, wall, revs 212.44 1 0.00256 2
+paired records: bin 1, 100 frames. N0 source hash OK
+registered B, B/6.75 [('0.21244', 0.031472592592592594), ('21.244', 3.1472592592592594), ('212.44', 31.47259259259259)]
+se_attached_any_frac U / C / N0 percent, difference and coordinate range (pp)
+0.21244 8.2972932 8.6100567 7.7217572 0.3127635 -0.1781803 0.8258436
+21.244 10.9933843 14.9970451 7.7217572 4.0036608 3.9118780 4.1079489
+212.44 10.6291273 20.7234515 7.7217572 10.0943242 10.0867202 10.1025636
+se_frac_in_clusters U / C / N0 percent, difference and coordinate range (pp)
+0.21244 43.1475826 43.4841465 38.4351843 0.3365639 -0.1208173 0.7901027
+21.244 74.0756772 72.2610884 38.4351843 -1.8145888 -1.8561992 -1.7733516
+212.44 96.3787894 93.0367293 38.4351843 -3.3420601 -3.3429174 -3.3414248
+CSV matched: 6 IDs, 6 registered levels, 18 values
+B3 labels 10.6 20.7 96.4 93.0
+B3 overlap lower bound per arm (percent), from source means
+U 7.00791665826257
+C 13.76018072167653
+Separate B2 three paired seeds, README section 3 line 47, mean/sd/lo/hi (pp)
+se_attached_any_frac 4.1376994 0.0943081 3.9034252 4.3719737 vs plot 4.003660824139251
+se_frac_in_clusters -1.7527212 0.0587271 -1.8986073 -1.6068352 vs plot -1.8145888380160926
+registered gates for contact, cluster: True False
+original
+raster (831, 2078, 3)
+se_attached_any_frac axis 165.0 677.0 bar tops + N0 [507, 501, 452, 370, 459, 253, 518.5] max deviation in pixels 0.41728
+se_frac_in_clusters axis 165.0 677.0 bar tops + N0 [456, 454, 298, 307, 183, 201, 479.5] max deviation in pixels 0.71178
+re-render
+raster (831, 2078, 3)
+se_attached_any_frac axis 165.0 677.0 bar tops + N0 [507, 501, 452, 370, 459, 253, 518.5] max deviation in pixels 0.41728
+se_frac_in_clusters axis 165.0 677.0 bar tops + N0 [456, 454, 298, 307, 183, 201, 479.5] max deviation in pixels 0.71178
+Synthetic tests only, not experimental or simulation data
+mean-only strict rule vs registered interval rule
+[1, 3, 5] mean 3.0 CI -1.9682722714574865 7.9682722714574865 strict True interval False
+[-1, -3, -5] mean -3.0 CI -7.9682722714574865 1.9682722714574865 strict True interval False
+[2, 2, 2] mean 2.0 CI 2.0 2.0 strict False interval True
+[-2, -2, -2] mean -2.0 CI -2.0 -2.0 strict False interval True
+A: distinct parameters but identical observables
+H, tan(theta) 1.12 0.26
+A: fixed nuisance, finite grid, measured 1.14 / 34, synthetic widths 0.01 / 1
+b:1,3, omitted b:2 False False True
+B: ideal JKR geometry. size, k, q at tie, gamma ratio at tie, raw U, raw C, raw at q=.60
+9 1.8 0.5555555555555556 0.30864197530864196 0.5692099788303083 1.8 1.08
+4 1.6 0.625 0.39062499999999994 0.5059644256269408 1.6 0.96
+B: roughness multiplier toy U,C 0.31622776601683794 0.2
+B: same uncoated q, distinct increments [(0.6, 0.6, 0.0), (0.6, 1.0, 0.4)]
