@@ -37,7 +37,7 @@ BANG = chr(33)
 
 NOW = "2c"                                          # the block that is made; 1 and 2 have run
 PASTED = {"block1.txt": "5dc45c2e6c159ed005610eed51051aaf", "block2.txt": "ad09b41dd721736792194644b732048b", "gpu2_chain.txt": "6cd1e9102052b11a07bd2c52868d6a8e"}        # md5 of the texts that stay as they are
-COMMITS = {1: "e51fbfe62e7e262e6e5b45f707133614f8d79105", 2: "e51fbfe62e7e262e6e5b45f707133614f8d79105", "2c": "aa81102a7ca3b800046be6e27752c2ab36d5ace7"}
+COMMITS = {1: "e51fbfe62e7e262e6e5b45f707133614f8d79105", 2: "e51fbfe62e7e262e6e5b45f707133614f8d79105", "2c": "bac7da2b888f12ac7d6543c396652e49f21691b2"}
 ENGINE = "scripts/suyoung_3d_engine_v2.py"
 CODE = {                                            # of blocks 1 and 2
     "scripts/suyoung_3d_engine_v2.py": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95",
@@ -64,7 +64,7 @@ CODE_NOW = {                                        # of block 2c: the engine wi
     "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
     "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
     "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
-    DIAGNOSIS: "ad3c34b43af7e832593c8e247e10cbf3bc4b440dea3cc628016018f6c77661a9",
+    DIAGNOSIS: "1dee9ad5f27ea71c78ff4388ce1c2e421d22baf8d33feaef3bdf5224d5dde12e",
     f"{ENGINE_DIR}/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe",
     f"{ENGINE_DIR}/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4",
     f"{ENGINE_DIR}/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62",

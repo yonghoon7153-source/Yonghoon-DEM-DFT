@@ -910,6 +910,11 @@ class Runner(Temp):
         said = self.call("status")[1]
         for words in ("지금 그대로 -1.0e-08", "나눗셈만 바르게 -1.5e-09", "고친 엔진 +1.0e-11", "나눗셈 -8.5e-09", "까닭 = 나눗셈", "1.13 → 1.31 ms"):
             self.assertIn(words, said)
+        f = self.run_ / "out/diagnosis/card_diagnosis.json"
+        f.write_text(f.read_text()[:300])                                                                      # looked at while it is being written
+        code, said = self.call("status")
+        self.assertEqual(code, 0, said)
+        self.assertIn("아직 모름", said)
         go(QUOTIENT="-1e-10", TRUE="-9.6e-9")
         self.assertIn("하나로 가르지 못함", self.call("status")[1])
         code, said = go(BREAKS_OFF="1")

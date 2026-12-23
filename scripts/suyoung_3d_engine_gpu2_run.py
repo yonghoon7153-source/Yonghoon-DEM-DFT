@@ -247,9 +247,12 @@ def arm_words(clock, steps):
 
 
 def result_of(name):
-    """What a known problem has written so far, or None."""
+    """What a known problem has written so far; None: nothing yet, or it is writing at this very moment."""
     f = sorted((OUT / name).glob("*.json"))
-    return read(f[0])["result"] if len(f) == 1 else None
+    try:
+        return read(f[0])["result"] if len(f) == 1 else None
+    except (OSError, ValueError):
+        return None
 
 
 # --- items and lanes -----------------------------------------------------------------------------------------------------------------------------------------------
