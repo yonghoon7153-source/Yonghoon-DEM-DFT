@@ -85,10 +85,10 @@ $ collect
 PACKED gpu2_b2_return.tgz · 파일 81 개 · 0.3 MB · sha256 f58ed5d0219b514c71be25c56f1fc9842c9dfbb0306e1d8439f013d55b60c9eb
 ✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b2_20261223/gpu2_b2_return.tgz
 
-num_base: 212 frames, 5 parts in the return, 1 in the run in one go: every number the same
-num_again: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same
-num_renumber: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same
-num_shake: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same
+num_base: 212 frames, 5 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose), but for the 5 counts of a last step in 1 frame(s) that a part ended with
+num_again: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
+num_renumber: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
+num_shake: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
 room given on the way: {'num_base': {'list-fraction': [0.65]}, 'num_again': {'list-fraction': [0.65]}, 'num_renumber': {'list-fraction': [0.65]}, 'num_shake': {'list-fraction': [0.65]}}
 
 $ judge

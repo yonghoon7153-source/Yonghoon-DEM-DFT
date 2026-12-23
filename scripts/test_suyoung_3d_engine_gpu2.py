@@ -1055,6 +1055,23 @@ class Commands(Temp):
                     self.assertEqual({k: made[key][k] for k in q["bed"] if k not in ("renumbered", "shaken")}, {k: v for k, v in q["bed"].items() if k not in ("renumbered", "shaken")}, name)
 
 
+def same_as_in_one_go(test, back, ref, name):
+    """Compares the frames of a run in a return with those of the same run in one go; returns what was compared, in words."""
+    of_a_step = ("nodes_one", "nodes_two", "nodes_three_or_more", "weak_normals", "pairs_without_surface_points")          # counts of the last step alone; they are not in the state
+    one = [json.loads(q) for q in (ref / f"{name}.part1.frames.jsonl").read_text().splitlines()]
+    two = [f for f in back.frames(name) if f["phase"] != "unload"]
+    ends = {q["used_to_step"] for q in back.receipt(name)["parts"][:-1]}                                             # a part that ended with the last step of a frame: the next one writes the record of that frame
+    room = lambda rec: {q["list_fraction"] for q in rec["parts"]}
+    other_room = room(back.receipt(name)) != room(json.loads((ref / f"{name}.json").read_text()))                    # list_use = the used part of the room
+    drop = lambda f: {k: v for k, v in f.items() if not (k == "list_use" and other_room) and not (f["steps"] in ends and k in of_a_step)}
+    test.assertEqual(len(one), len(two), name)
+    for a, b in zip(two, one):
+        test.assertEqual(drop(a), drop(b), name)
+    cut = sum(f["steps"] in ends for f in two)
+    return (f"{name}: {len(one)} frames, {len(back.receipt(name)['parts'])} parts in the return, 1 in the run in one go: every number the same" + (", but for list_use (the room was another one on purpose)" if other_room else "")
+            + (f", but for the {len(of_a_step)} counts of a last step in {cut} frame(s) that a part ended with" if cut else ""))
+
+
 @unittest.skipUnless(SLOW and WITH_TAICHI, "slow part (--slow), needs Taichi")
 class EndToEnd(Temp):
     """The whole way at tiny size.  The numbers mean nothing; that they come back, whole and the same, is what is tested."""
@@ -1115,16 +1132,8 @@ class EndToEnd(Temp):
             r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=900)
             self.assertEqual(r.returncode, 0, r.stdout[-800:] + r.stderr[-800:])
         back = jd.Return(run / f"gpu2_b{stage}_return.tgz", tiny=True)
-        of_a_step = ("nodes_one", "nodes_two", "nodes_three_or_more", "weak_normals", "pairs_without_surface_points")      # counts of the last step alone; they are not in the state
         for name in names:
-            one = [json.loads(q) for q in (ref / f"{name}.part1.frames.jsonl").read_text().splitlines()]
-            two = [f for f in back.frames(name) if f["phase"] != "unload"]
-            ends = {q["used_to_step"] for q in back.receipt(name)["parts"][:-1]}                                     # a part that ended with the last step of a frame: the next one writes the record of that frame
-            drop = lambda f: {k: v for k, v in f.items() if k != "list_use" and not (f["steps"] in ends and k in of_a_step)}      # (the used part of the room depends on the room, nothing else does)
-            self.assertEqual(len(one), len(two), name)
-            for a, b in zip(two, one):
-                self.assertEqual(drop(a), drop(b), name)
-            self.said.append(f"{name}: {len(one)} frames, {len(back.receipt(name)['parts'])} parts in the return, 1 in the run in one go: every number the same")
+            self.said.append(same_as_in_one_go(self, back, ref, name))
         return back
 
     def references(self):
@@ -1225,11 +1234,10 @@ class EndToEnd(Temp):
         self.assertEqual(json.loads((dead / "items/num_again.json").read_text())["status"], "DONE", "\n".join(self.said))
         parts = json.loads((dead / "beds/num_again.json").read_text())["parts"]
         self.assertEqual([q["status"].split(":")[0] for q in parts], ["LIST_FULL", "ENDED_BY_SIGNAL", "NO_END_WRITTEN", "OK"])
-        of_a_step = ("list_use", "nodes_one", "nodes_two", "nodes_three_or_more", "weak_normals", "pairs_without_surface_points")
 
         def frames(folder):
             made = type("Made", (), dict(files={f"out/beds/{p.name}": p.read_bytes() for p in folder.glob("*.jsonl")}, receipt=lambda self, name: json.loads((folder / f"{name}.json").read_text())))()
-            return [{k: v for k, v in f.items() if k not in of_a_step} for f in jd.Return.frames(made, "num_again")]
+            return jd.Return.frames(made, "num_again")
         self.assertEqual(frames(dead / "beds"), frames(beds))
         self.said.append(f"after the node died: {len(frames(beds))} frames, parts {[(q['status'].split(':')[0], q['used_to_step']) for q in parts]}: every number as in the run that went on")
         if KEEP:

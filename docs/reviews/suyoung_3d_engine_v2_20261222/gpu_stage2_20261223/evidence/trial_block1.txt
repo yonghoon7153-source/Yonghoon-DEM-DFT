@@ -324,8 +324,8 @@ $ collect
 PACKED gpu2_b1_return.tgz · 파일 154 개 · 0.5 MB · sha256 5959053e69cd2db00e949de183e7b6f70b09ed197de060f0122abb50f4853f8b
 ✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b1_20261223/gpu2_b1_return.tgz
 
-new08: 212 frames, 2 parts in the return, 1 in the run in one go: every number the same
-new12: 267 frames, 2 parts in the return, 1 in the run in one go: every number the same
+new08: 212 frames, 2 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
+new12: 267 frames, 2 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
 old08: 71 frames, 2 parts in the return, 1 in the run in one go: every number the same
 
 $ judge

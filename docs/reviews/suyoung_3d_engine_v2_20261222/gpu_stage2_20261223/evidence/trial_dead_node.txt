@@ -24,19 +24,19 @@ $ start again
 ✅ 냄: job 990002 (eng2b_again)
 
 $ status (after the node died)
-블록 2 · 12-23 01:29:35
+블록 2 · 12-23 01:37:49
   큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
 [base] NEW · 지금까지 0.00 시간
 [again] RUNNING · job 990002 · 지금까지 0.01 시간
-  num_again        RUNNING         0.4 분 · 3 번에 나눠 · 2026-12-23T01:29:10Z 부터
-      load step 640 height 2.621 um lid 0.0002 floor 0.0000 GPa unsolved 0 painted 0 0.212 s/step
+  num_again        RUNNING         0.4 분 · 3 번에 나눠 · 2026-12-23T01:37:24Z 부터
+      load step 640 height 2.621 um lid 0.0002 floor 0.0000 GPa unsolved 0 painted 0 2.029 s/step
 [renumber] NEW · 지금까지 0.00 시간
 [shake] NEW · 지금까지 0.00 시간
 
 $ start again (after the node died)
 ✅ 냄: job 990001 (eng2b_again)
 
-after the node died: 212 frames, parts [('LIST_FULL', 0), ('ENDED_BY_SIGNAL', 630), ('NO_END_WRITTEN', 1440), ('OK', 4230)]: every number as in the run that went on
+after the node died: 212 frames, parts [('LIST_FULL', 0), ('ENDED_BY_SIGNAL', 639), ('NO_END_WRITTEN', 1440), ('OK', 4230)]: every number as in the run that went on
