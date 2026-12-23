@@ -1,6 +1,6 @@
 # REIL COBYQA 옵션 v2 구현 요청서 v1 (순서의 2b) — `initial_tr_radius` 0.1 · 실제 시작점 기록 · 무자료 시험 · 2026-12-23
 
-> **상태: 문서만.** 이 문서를 쓰는 동안 구현 · 시험 (수집 포함) · `emit` / `check` · 재구축 venv 의 파이썬 호출은 0 이다. 한 일은 커밋된 파일과 재구축 venv 안의 COBYQA · SciPy 원문을 읽은 것, 그리고 커밋된 파일만 읽는 순수 파이썬 계산 하나 (§3-2) 다.
+> **상태: 문서만.** 이 문서를 쓰는 동안 구현 · 시험 (수집 포함) · `emit` / `check` · 재구축 venv 의 파이썬 호출은 0 이다. 한 일은 셋이다 — 커밋된 파일과 재구축 venv 안의 COBYQA · SciPy 원문을 읽은 것, 커밋된 파일만 읽는 순수 파이썬 계산 하나 (§3-2), 이 문서의 인용을 바이트와 대조한 것 (같은 폴더의 `check_request.py`).
 > **요청 ID:** `REIL-COBYQA-OPTS-IMPL-v1` · **앞 문서:** 옵션 요청서 v2 `docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md` (`4c87812c…` · 아래에서 '옵션 v2 문서') 의 §6 순서 2b.
 > **승인되면** §7 의 절차로 구현과 무자료 시험만 한다. 최종 봉인 (순서 3) · Phase A v2 (순서 4) · C4-B (순서 5) 는 따로 요청한다.
 > **줄 번호의 기준:** 커밋 `272b4f7eb2fbdffcf3f265b229af4d629b835c37` 의 바이트. 경로는 `bms-balancing/` 기준이고, `NS` · `R` · `SP₀` 는 원장 §208 의 뜻 그대로다.
@@ -125,7 +125,7 @@ def shift_one(z, r, low=-1, high=1):          # float 와 Fraction 에 같은 �
 
 ### 4-4. 행에 더하는 칸
 
-`_run_local` (`reil_c4_h.py:807` — Phase A · B 공통) 이 모든 행에 적는다. 좌표는 호출자가 `fun` 에 넘겨받는 원 단위 자유 변수 벡터다.
+`_run_local` (`reil_c4_h.py:807` — Phase A · B 공통) 이 모든 행에 적는다. 좌표의 순서와 단위는 `fun` 이 받는 자유 변수 벡터와 같다 (원 단위).
 
 | 칸 | 값 |
 |---|---|
@@ -186,7 +186,7 @@ def shift_one(z, r, low=-1, high=1):          # float 와 Fraction 에 같은 �
 
 ### 4-9. 바꾸지 않는 것
 
-환경 게이트 · 대조기 · `degradation-degeneracy/` 전부 · `scripts/reil_c4_monitor.py` · `scripts/reil_c4e_run.py` · `scripts/reil_c4e1_launch.py` · `scripts/reil_c4_env_*` · `tests/c4a_callcount.py` · 옛 봉인과 배열 · v3 초안 셋 · 부속 A · 시작점 배열 · seed · 상자 · 제약 · 수용 · 문턱 · 인계 조건 · 다른 옵션 7.
+환경 게이트 · 대조기 · `degradation-degeneracy/` 전부 · `scripts/reil_c4_monitor.py` · `scripts/reil_c4e_run.py` · `scripts/reil_c4e1_launch.py` · `scripts/reil_c4_env_*` · `scripts/reil_c6_mutation_proof.py` (옛 C6 봉인의 변이 증명 도구 — `check` 를 기본값인 옛 세대로 부른다 · 2b 에서 돌리지 않는다) · `tests/c4a_callcount.py` · 옛 봉인과 배열 · v3 초안 셋 · 부속 A · 시작점 배열 · seed · 상자 · 제약 · 수용 · 문턱 · 인계 조건 · 다른 옵션 7.
 
 ## §5 바꿀 자리
 
