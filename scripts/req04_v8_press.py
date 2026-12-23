@@ -30,6 +30,7 @@ STOPS, EXTRA = (10, 100, 400), (30, 200, 300)                  # 등록 압력 �
 SLOW_UP_TO, SPEED = 10, (0.2, 0.5)                             # 10 MPa 까지 0.2 m/s · 그 위 0.5 m/s (v7.2 L195 의 두 값)
 Z_PLATE = 15448.0                                              # 위 판 비례 계수 [kPa ÷ (m/s)] = 고체 √(ρM) 의 2 배 — 7,724 는 450 MPa 의 침대에서 ±0.9 % 로 계속 출렁였다 (400 MPa 면 등록 한계 ±1 % 에 걸린다)
 CTL_EVERY = 20                                                 # 걸음
+ENTER = 0.005                                                  # 유지는 목표압의 ±0.5 % 에 처음 든 기록부터 센다 (판정은 그 뒤 기록 모두 ±1 %) — ±1 % 에 닿자마자 세면 첫 기록이 늘 −1 % 끝에 걸려, 한 번만 내려앉아도 침대를 버린다
 
 
 #: v8 의 숫자 → (값, 등록 글 v8 에 있는 글자).  시험이 글 · v7.2 의 숫자표와 견준다.
@@ -37,7 +38,7 @@ NUMBERS = {
     "N": (2112, "2,112"), "L_um": (12.0, "12.0 µm"), "R0_um": (0.5, "0.5 µm"), "phi0": (0.55, "0.55"), "rho": (1.64, "1.64"),
     "E_GPa": (22.06, "22.06 GPa"), "nu": (0.356, "0.356"), "Y_GPa": (0.20, "0.20 GPa"), "mu_t": (0.3, "마찰 0.3"), "dgamma": (0.0, "점착 0"),
     "stops": (STOPS, "10 · 100 · 400 MPa"), "extra": (EXTRA, "30 · 200 · 300 MPa"), "speeds": (SPEED, "10 MPa 까지 0.2 m/s · 그 위 0.5 m/s"),
-    "hold_S1_steps": (20000, "20,000 걸음"), "band": (0.01, "±1 %"), "ke_ratio": (1e-4, "10⁻⁴"), "record_every": (100, "100 걸음마다"),
+    "hold_S1_steps": (20000, "20,000 걸음"), "enter": (ENTER, "±0.5 %"), "band": (0.01, "±1 %"), "ke_ratio": (1e-4, "10⁻⁴"), "record_every": (100, "100 걸음마다"),
     "s0_grow": (0.01, "1 % 큰 반지름"), "mc_points": (200000, "점 200,000 개"),
     "eta_pg_per_us": (2050.0, "2,050 pg/µs"), "Z_plate": (Z_PLATE, "15,448"), "ctl_every": (CTL_EVERY, "20 걸음마다"),
     "W_Jm2": (table_mod.W_ALL, "0.11 · 0.28 · 0.56 J/m²"), "wide": (table_mod.WIDE, "> 0.8"), "a95": (table_mod.A95, "> 0.95"), "reference_only": (table_mod.REFERENCE_ONLY, "1 % 를 넘으면"),
@@ -118,7 +119,7 @@ def press_through(bed, stages: Sequence[Tuple[float, float]], num: dict, Z: floa
     rows, holds, W = [], [], 0.0
     for target, v in stages:
         note = (lambda st, row, t=target: on_record(st, dict(row, phase=f"{row['phase']}_{t:g}"))) if on_record else None
-        out = R.drive_press_hold(bed, float(target), v, num["hold_S1_steps"], num["band"], num["record_every"], CTL_EVERY, Z, num["plate_clip"], "from_start", cap_steps, note)
+        out = R.drive_press_hold(bed, float(target), v, num["hold_S1_steps"], ENTER, num["record_every"], CTL_EVERY, Z, num["plate_clip"], "from_start", cap_steps, note)
         for r in out["rows"]:
             r["phase"] = f"{r['phase']}_{target:g}"
         rows += out["rows"]

@@ -330,13 +330,32 @@ class Pressing(unittest.TestCase):
         self.assertEqual([s[0] for s in seen], [10, 100, 400])
         for (target, step, p), h in zip(seen, out["holds"]):
             self.assertEqual((h["n_records"], h["end_step"]), (21, step))
-            self.assertTrue(0.99 * target <= h["P_min_MPa"] and h["P_max_MPa"] <= 1.01 * target)
+            self.assertTrue(0.995 * target <= h["P_min_MPa"] and h["P_max_MPa"] <= 1.01 * target)
         self.assertGreaterEqual(min(v for _, v, _ in bed.moves), -0.5)
         first = [v for step, v, _ in bed.moves if step <= seen[0][1]]
         self.assertGreaterEqual(min(first), -0.2)
         self.assertGreater(seen[0][2], 9.9)
         heights = [r["H_um"] for r in out["rows"]]
         self.assertLess(max(b - a for a, b in zip(heights, heights[1:])), 1e-3)
+
+    def test_a_dip_right_after_the_start_does_not_void_a_bed(self):
+        """세기 시작은 목표압의 ±0.5 % 에 처음 든 기록 — 바로 다음 기록이 0.4 % 내려앉아도 ±1 % 를 벗어나지 않는다.  ±1 % 에 들자마자 세면 같은 침대가 떨어진다."""
+        def in_band(enter):
+            hit = {}
+
+            def noise(step):
+                if step % 100 == 0 and "at" not in hit and bed.still(bed.H) >= (1.0 - enter) * 100.0:
+                    hit["at"] = step
+                return -0.4 if hit.get("at") == step - 100 else 0.0
+            bed = FakeBed(C=3000.0, dt=2.0e-6, noise=noise)
+            keep, P.ENTER = P.ENTER, enter
+            try:
+                out = P.press_through(bed, [(100, 0.5)], dict(R.registered_numbers(), hold_S1_steps=2000), 15448.0, 10 ** 8, lambda *a: None)
+            finally:
+                P.ENTER = keep
+            self.assertIn("at", hit)
+            return out["holds"][0]["in_band"]
+        self.assertEqual((P.ENTER, in_band(0.005), in_band(0.01)), (0.005, True, False))
 
     def test_registered_beds_wait_for_a_registration(self):
         """v8 은 아직 등록 글이 없다 → 봉인한 시드로는 시작하지 않는다 · 작은 시험은 봉인한 시드 · 등록 압력을 거부한다."""
