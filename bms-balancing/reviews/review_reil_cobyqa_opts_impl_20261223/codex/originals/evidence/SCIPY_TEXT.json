@@ -1,0 +1,73 @@
+{
+  "source": "D:/codex_reviewdeps_20260820/scipy",
+  "installed_folder": "scipy-1.18.0.dist-info",
+  "package_subfolder": "_external/cobyqa",
+  "target": "SciPy 1.17.1, scipy/_lib/cobyqa",
+  "method": "CRLF to LF for comparison in memory. Only matching files used as source. No imports.",
+  "files": [
+    {
+      "file": "framework.py",
+      "bytes": 40140,
+      "lf_bytes": 38900,
+      "lf_sha256": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+      "check": "full_match",
+      "target_or_prefix": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109"
+    },
+    {
+      "file": "problem.py",
+      "bytes": 41499,
+      "lf_bytes": 40203,
+      "lf_sha256": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+      "check": "full_match",
+      "target_or_prefix": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d"
+    },
+    {
+      "file": "optimize/_cobyqa_py.py",
+      "bytes": 2999,
+      "lf_bytes": 2931,
+      "lf_sha256": "aa641fb3ad83d0b6259fc6c258aa5392e8f0349ab36db707fba32f76b2cc2448",
+      "check": "mismatch_text_excluded",
+      "target_or_prefix": "ff37a382"
+    },
+    {
+      "file": "optimize/_minimize.py",
+      "bytes": 54249,
+      "lf_bytes": 53050,
+      "lf_sha256": "6b20ec664e77e2f8f7d725eba541c3765ca9037e9d759b18627da9bdf8933ca6",
+      "check": "mismatch_text_excluded",
+      "target_or_prefix": "5afd3ecb"
+    },
+    {
+      "file": "settings.py",
+      "bytes": 3958,
+      "lf_bytes": 3826,
+      "lf_sha256": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+      "check": "full_match",
+      "target_or_prefix": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc"
+    },
+    {
+      "file": "main.py",
+      "bytes": 59033,
+      "lf_bytes": 57527,
+      "lf_sha256": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+      "check": "full_match",
+      "target_or_prefix": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace"
+    },
+    {
+      "file": "utils/math.py",
+      "bytes": 1688,
+      "lf_bytes": 1611,
+      "lf_sha256": "6de4fe4e26f8d5325665e7239ca8527eee1fa0e2cb6879568f909cc9185d4a5e",
+      "check": "prefix_8_match",
+      "target_or_prefix": "6de4fe4e"
+    },
+    {
+      "file": "models.py",
+      "bytes": 52225,
+      "lf_bytes": 50694,
+      "lf_sha256": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+      "check": "full_match",
+      "target_or_prefix": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520"
+    }
+  ]
+}

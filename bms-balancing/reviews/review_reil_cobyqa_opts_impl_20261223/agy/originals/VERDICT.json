@@ -1,0 +1,221 @@
+{
+  "schema": "agy-independent-review-verdict-v1",
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v1",
+  "stage": "2b_static_design_review",
+  "reviewer": "AGY",
+  "reasoning_strength": "XHigh",
+  "verdict": "ACCEPT_IF",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "a0d16b08be7ab4fd58fe814950800435ee3b092f",
+  "line_number_baseline_commit": "272b4f7eb2fbdffcf3f265b229af4d629b835c37",
+  "target_request_path": "bms-balancing/docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md",
+  "target_request_bytes": 45258,
+  "target_request_sha256": "c0e9031790d0f8829bbae6b6bc9510494cb1c7b345838bb8050c5a45886fbdbc",
+  "offline_bundle": {
+    "filename": "REIL-COBYQA-OPTS-IMPL-v1_offline_a0d16b0.zip",
+    "bytes": 1150216,
+    "sha256": "59e3b1e78c033f8506e16097583f396416e659a0d2c23ef8c75f517724185ae1",
+    "checks_1_to_4_ok": true,
+    "local_git_root_tree_match": true,
+    "root_tree": "6980fff53e391e7b1a184beed897b97d1a0a1ee8"
+  },
+  "counts": {
+    "blocking": 0,
+    "conditional": 4,
+    "nonblocking": 4,
+    "total": 8
+  },
+  "questions": {
+    "Q1": "연산과 순서가 SciPy 1.17.1 COBYQA 평문 원문(8/8 LF SHA-256 일치)과 같으며, x86_64 manylinux NumPy 개별 원소 ufunc와 Python float 간 binary64 반올림 갈림은 예상되지 않음(실제 COBYQA 런타임 확인은 승인 뒤 T2에서 처음 수행).",
+    "Q2": "AD3 정확 경계 규칙은 경계 16점의 4건 오탐을 허용 오차 없이 제거해 타당함; 정규화 binary64 고유 경계 2건(1 ULP 안쪽점의 moved=True+원단위 무변화, 극근접 내부점의 z0=-1.0 양자화)은 Phase A 봉인 배열에 없으며 주석 명기 권장(CJ-N3).",
+    "Q3": "옛 경로(C5·C4-E)의 v1 보존은 확인했으나, 판정기 v4 FRAME_RELPATHS/FRAME_COPIES(CJ-IF3), reil_c4a_run.py:_finish_a(CJ-IF4), reil_c4_h.py:_run_local 순서/래핑(CJ-IF4), test_reil_c4a.py:1466(CJ-IF2) 수정 자리가 누락됨.",
+    "Q4": "기본 구조는 동시 변조와 중앙점 옵션 변조를 잡으나, §4-7에 n_eval==0 분기, structural_partial(n_eval>=1) start_match, SOBOL/COBYQA_OPTIONS의 MANIFEST 해시 대조, 8개 옵션 전항목·accepted/documented·5개 구현파일명, v2 스키마 및 3파일 옵션 딕셔너리 전체 일치 검사가 보완되어야 함(CJ-IF3).",
+    "Q5": "test_reil_c5_pilot.py:46 os._exit(7)이 무수정 c4a_callcount.py와 충돌해 M3/M8 세션을 중단시키고(CJ-IF1), test_reil_c4a.py:1466 누락이 M8을 실패시키며(CJ-IF2), _done의 로컬 계산·test_b0_1 1-ULP 구분·T5 RED 변조 대상(x_first/x_base)·test_f2/f4 판정기 v4 FRAME 대조 보완이 필요함.",
+    "Q6": "§7 절차는 §208 재결속 규칙과 AD4 비혼입 원칙을 지키나 CJ-IF1·CJ-IF2 미수정 시 M3/M8이 멈춤에 걸림; -B/-p no:cacheprovider, 개발 실행 TMPDIR/MPLCONFIGDIR 분리, 게이트 problems 확인을 추가 권장(CJ-N1).",
+    "Q7": "후보 봉인 사전 등록(expected_v2_COBYQA_OPTIONS.json c678341e…, expected_v2_MANIFEST.json dc4a6d04…)을 NS+models.py에서 독립 재구성해 바이트 일치 및 차이 3건(W1 나) 충족을 확인함(r=0.1 합성 호출 출력 일치는 M5 실행 전 미확인).",
+    "Q8": "AD1–AD5 권고 중 반대 없음(모두 지지; AD2의 보존 util 사본 경로 적재 시험 1건 포함 인지 및 AD4의 TMPDIR/MPLCONFIGDIR 분리 권장)."
+  },
+  "claims": {
+    "L1": {
+      "status": "PARTIALLY_VERIFIED_TEXT_ONLY",
+      "korean_status": "원문 대조 확인함 / 실제 COBYQA 실행은 확인 못 함",
+      "basis": "기설치 SciPy 1.17.1 평문 8파일 LF SHA-256 8/8 일치 및 _minimize.py, _cobyqa_py.py, main.py, problem.py, models.py, utils/math.py 대조(설치·import·실행 0). 실제 실행은 T2까지 미확인."
+    },
+    "L2": {
+      "status": "VERIFIED",
+      "korean_status": "확인함",
+      "basis": "표준 라이브러리 단독 재계산으로 reil_c4_arrays_20261013/*.npy 4파일 검증: r=0.1 양 상자 128/88/0, 옮긴 좌표 49/512, 왕복 오탐 16+5=21, r=1.0 59/0/23, 경계 16점 중 4점 z0!=+-1.0, 1D 201점 183 vs 3."
+    },
+    "L3": {
+      "status": "PARTIALLY_VERIFIED_GAPS_FOUND",
+      "korean_status": "부분 확인 (누락 발견 — CJ-IF3, CJ-IF4, CJ-IF2)",
+      "basis": "대상 7파일·비수정 9파일·v3 초안 3파일·15시험 파일 전수 대조. 옛 경로(C5·C4-E) v1 보존 확인; 판정기 v4 FRAME_RELPATHS/FRAME_COPIES, _finish_a, test_reil_c4a.py:1466 누락 발견."
+    },
+    "L4": {
+      "status": "PARTIALLY_VERIFIED_BYTES_ONLY",
+      "korean_status": "사전 등록 바이트 계산 확인함 / 합성 호출 일치 예상은 확인 못 함",
+      "basis": "NS + SciPy 1.17.1 models.py(2c63e4d2…)에서 expected_v2_COBYQA_OPTIONS.json(c678341e…)·expected_v2_MANIFEST.json(dc4a6d04…) 독립 재구성 100% 일치 및 차이 3건 확인. r=0.1 합성 호출 결과는 M5 전 미확인."
+    },
+    "L5": {
+      "status": "DESIGN_NEEDS_TIGHTENING_NOT_RUN",
+      "korean_status": "설계 의도 확인함 / 명세 공백 보완 필요(CJ-IF3, CJ-IF4) · 실행은 확인 못 함",
+      "basis": "§4-7·§6-1 및 judge v3 대조. 독립 재계산·직접 옵션 대조 구조는 타당하나 n_eval==0 분기, structural_partial(n_eval>=1), MANIFEST 해시 대조, 8개 옵션 전항목·v2 스키마 대조 보완 필요."
+    },
+    "L6": {
+      "status": "PROCEDURAL_CONFLICTS_FOUND_NOT_RUN",
+      "korean_status": "재결속 규칙 부합 확인함 / M3·M8 절차 충돌 2건 발견(CJ-IF1, CJ-IF2) · 실행은 확인 못 함",
+      "basis": "§7–§8·원장 §208·c4a_callcount.py·ALLOW_A_TABLE.json 대조. §208 준수 및 AD4 격리는 맞으나 test_reil_c5_pilot.py:46 os._exit(7) 충돌(CJ-IF1)과 test_reil_c4a.py:1466 누락(CJ-IF2)으로 M3/M8 중단."
+    }
+  },
+  "findings": [
+    {
+      "id": "CJ-IF1",
+      "severity": "conditional",
+      "blocking": false,
+      "pre_m1_required": true,
+      "title": "test_reil_c5_pilot.py:46 os._exit(7)이 무수정 c4a_callcount.py와 충돌해 M3 RED 및 M8 GREEN 세션을 중단시킴",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:274-291",
+        "tests/test_reil_c5_pilot.py:45-46",
+        "tests/test_reil_c5_pilot.py:277-284",
+        "tests/c4a_callcount.py:964-975",
+        "tests/c4a_callcount.py:1538-1542"
+      ],
+      "fix": "M1 전 §6-2/§6-3에 test_reil_c5_pilot.py:46의 os._exit(7)을 os.kill(os.getpid(), signal.SIGKILL)로 바꾸고 test_05_global_stops의 K4 허용 상한에 반영(또는 계수기 호환 방안 명시).",
+      "verify": "c4a_callcount.py 아래 test_05_global_stops_end_only_owned_workers[worker_exit]가 teardown 오류·shouldstop 없이 통과하는지 확인."
+    },
+    {
+      "id": "CJ-IF2",
+      "severity": "conditional",
+      "blocking": false,
+      "pre_m1_required": true,
+      "title": "test_reil_c4a.py:1466 수정 누락(M8 GREEN 실패 확정) 및 _done/test_b0_1 1-ULP 함정",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:261-273",
+        "tests/test_reil_c4a.py:75",
+        "tests/test_reil_c4a.py:1456-1474",
+        "tests/test_reil_c4_0b2.py:189-191",
+        "tests/test_reil_c4_0b2.py:201-231"
+      ],
+      "fix": "§6-2에 test_reil_c4a.py:1466(x_first=None, x_first_note 설정) 추가, _done의 로컬 헬퍼 계산(h.predict_start 미호출) 명시, test_b0_1에서 x_base[3]=0.09999999999999998과 x_first[3]=0.1 구분 명시.",
+      "verify": "M3 RED에서 test_reil_c4a.py 기존 시험 통과 기대 일치, M8 GREEN에서 test_t17_a_zero_evaluation_solver_error_row_is_not_a_row_error 및 test_b0_1 통과 확인."
+    },
+    {
+      "id": "CJ-IF3",
+      "severity": "conditional",
+      "blocking": false,
+      "pre_m1_required": true,
+      "title": "판정기 v4 FRAME_RELPATHS/FRAME_COPIES 갱신 누락 및 start_match/options_binding 검증 공백",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:168-186",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:191-218",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:221-260",
+        "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:92-97"
+      ],
+      "fix": "§4-7에 판정기 v4 FRAME_RELPATHS/FRAME_COPIES 갱신, start_match의 n_eval==0 분기·structural_partial(n_eval>=1)·SOBOL/npy MANIFEST 해시 대조, options_binding의 COBYQA_OPTIONS MANIFEST 해시·8개 옵션 전항목·accepted/documented·5개 구현파일명·v2 스키마·3파일 옵션 전체 일치 명문화 및 test_f2/f4/t05/t06 보강.",
+      "verify": "M3 RED/M8 GREEN에서 test_f2, test_f4, test_t05_judge_start_match, test_t06_judge_options_binding 검증."
+    },
+    {
+      "id": "CJ-IF4",
+      "severity": "conditional",
+      "blocking": false,
+      "pre_m1_required": true,
+      "title": "실행기 _finish_a 누락 및 options_meta_a/_run_local/row_integrity_a fail-closed 명세 보완",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:126-159",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:191-218",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:221-260",
+        "scripts/reil_c4a_run.py:1357-1427",
+        "scripts/reil_c4a_run.py:1766-1775",
+        "scripts/reil_c4a_run.py:1828-1845",
+        "scripts/reil_c4_h.py:818-868"
+      ],
+      "fix": "§5에 _finish_a(:1828-1845) 추가 및 options_now() try/except 포획, options_meta_a/c5.env_identity/e3a.identity 엄밀화, _run_local의 opts 선행 읽기·predict_start Structural 래핑·전용 첫 평가 플래그·n_eval==0 partial note, row_integrity_a의 bool 거부·x_first_note is None(n_eval>=1)·malformed structural_partial 검사 및 T5 RED 4-5번 x_first/x_base 변조 명시.",
+      "verify": "T5/T6 단위 시험 및 끝 시점 봉인 변조 시 END_RECORD 기록 + pre_v.ok is False 검증."
+    },
+    {
+      "id": "CJ-N1",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "title": "§7-2/§7-3 실행 위생(-B, -p no:cacheprovider, 개발 실행 TMPDIR/MPLCONFIGDIR 분리, 게이트 problems 확인)",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:311-328"
+      ],
+      "fix": "기록 실행에 -B와 -p no:cacheprovider 명시, 개발 실행 캐시 폴더 분리, 게이트 rc 0 + problems == [] 병행 확인.",
+      "verify": "M2-M8 run.json 명령·게이트 원문·git status 깨끗함 확인."
+    },
+    {
+      "id": "CJ-N2",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "title": "c4a_callcount.py:84 _TARGET 정규식의 test_reil_c5_pilot/test_reil_c6_profile 모듈 별칭 검사 미포함 범위 주석",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:274-291",
+        "tests/c4a_callcount.py:84"
+      ],
+      "fix": "전역 호출 계수 및 scripts.* 별칭 검사는 정상 작동하나 두 시험 파일 자체의 별칭 검사는 제외됨을 §6-3/§9에 주석 표기.",
+      "verify": "요청서 문구 반영 확인."
+    },
+    {
+      "id": "CJ-N3",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "title": "predict_start 사전조건(RHOBEG >= RHOEND) 및 AD3 부동소수 고유 경계 2건 문서화",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:95-125",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:350",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:380"
+      ],
+      "fix": "predict_start docstring에 initial_tr_radius >= final_tr_radius 사전조건을, §9(4)에 AD3 부동소수 경계 2건을 부기.",
+      "verify": "구현 코드 docstring 및 요청서 확인."
+    },
+    {
+      "id": "CJ-N4",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "title": "HEADER implementation_basis JSON 키 호환성 명시 및 §12 AD2 표 교차 참조",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:143-159",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:207",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:289",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md:379",
+        "scripts/reil_c4a_run.py:1788",
+        "tests/test_reil_c5_pilot.py:478-482"
+      ],
+      "fix": "§4-5에 HEADER.implementation_basis 키 구조 지정, §12 AD2 표에 §6-3(test_reil_c5_pilot.py:478) 교차 참조 병기.",
+      "verify": "요청서 문구 및 HEADER.json 시험 확인."
+    }
+  ],
+  "independence": {
+    "static_only": true,
+    "repo_code_executed": false,
+    "repo_code_imported": false,
+    "network_used": false,
+    "git_write_or_fetch": false,
+    "real_data_opened": false,
+    "util_lfp_opened": false,
+    "comsol_used": false,
+    "scipy_plain_text_only": true,
+    "scipy_files_matched_req_s2": "8/8",
+    "other_reviewer_outputs_read": false,
+    "post_target_commits_read": false,
+    "window_name_note": "Main prompt specifies <검토자>_REIL-COBYQA-OPTS-IMPL-v1_review.zip using the reviewer window name (AGY). Offline supplement written for another window was bundled verbatim as SUPPLEMENT_RECEIVED.txt."
+  },
+  "preserved_non_approvals": [
+    "implementation",
+    "test_execution",
+    "emit_or_check",
+    "rebuilt_env_usage",
+    "final_seal",
+    "data_restoration",
+    "phase_a_v2",
+    "c4a_execution",
+    "c4b_execution",
+    "util_lfp_reading",
+    "comsol"
+  ]
+}

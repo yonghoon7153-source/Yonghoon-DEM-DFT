@@ -1,0 +1,282 @@
+{
+  "method": "Reconciliation of provided text and file bytes only",
+  "pins": {
+    "scripts/reil_c6_profile.py": {
+      "bytes": 15915,
+      "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    },
+    "scripts/reil_c5_pilot.py": {
+      "bytes": 47164,
+      "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+    },
+    "scripts/reil_c4_e3a.py": {
+      "bytes": 32311,
+      "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+    },
+    "scripts/reil_c4_h.py": {
+      "bytes": 72864,
+      "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+    },
+    "scripts/reil_c4_hb.py": {
+      "bytes": 85307,
+      "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+    },
+    "scripts/reil_c4a_run.py": {
+      "bytes": 137867,
+      "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+    },
+    "scripts/reil_c4a_launch.py": {
+      "bytes": 74614,
+      "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+    },
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": {
+      "bytes": 46813,
+      "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+    },
+    "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt": {
+      "bytes": 42583,
+      "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+    },
+    "scripts/reil_c4a_env_gate.py": {
+      "bytes": 21268,
+      "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+    },
+    "tests/c4a_callcount.py": {
+      "bytes": 79493,
+      "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+    },
+    "tests/test_c4a_callcount.py": {
+      "bytes": 55035,
+      "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433"
+    },
+    "evidence/reil_c4a_impl_20261208/b0/ALLOW_A_TABLE.json": {
+      "bytes": 111031,
+      "sha256": "dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76"
+    },
+    "reil_c6_rebuild_20261124/MANIFEST.json": {
+      "bytes": 954,
+      "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+    },
+    "reil_c4_arrays_20261013/MANIFEST.json": {
+      "bytes": 495,
+      "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+    },
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md": {
+      "bytes": 45258,
+      "sha256": "c0e9031790d0f8829bbae6b6bc9510494cb1c7b345838bb8050c5a45886fbdbc"
+    },
+    "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": {
+      "bytes": 22214,
+      "sha256": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8"
+    },
+    "docs/REIL_PREREQUISITES_STATUS_20261004.md": {
+      "bytes": 877272,
+      "sha256": "49a223804c228bdeb893c2d8eb9e64e36b073d89583f5eee2d04c831b20ad5da"
+    },
+    "docs/REIL_C4_ENV_REBUILD_RESULT_CORRECTION_20261223.md": {
+      "bytes": 13926,
+      "sha256": "a5bc81b6aed584eb154eb78a603ba24b0a3ebb90945e2d6946702fb96951ce36"
+    },
+    "evidence/reil_c4_env_rebinding_20261223/01_gate.json": {
+      "bytes": 3846,
+      "sha256": "2ef092e628d0a50a450e73c38b9c76d98bbd189231335d845da2b8352235c113"
+    },
+    "scripts/reil_c4_env_reseal_check.py": {
+      "bytes": 35438,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787"
+    },
+    "degradation-degeneracy/tools/env_profile.py": {
+      "bytes": 22333,
+      "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+    }
+  },
+  "gate_rc_in_record": "rc 0",
+  "gate_checks": {
+    "deb": 0,
+    "installed": 0,
+    "interpreter": 0,
+    "libc": 0,
+    "pins": 0,
+    "records": 0,
+    "seal": 0,
+    "unlisted": 0
+  },
+  "ledger_5578_5609_eq_correction_15_46": {
+    "bytes": 4353,
+    "sha256": "54785767dda4a9ccce5d94ff78a10ec79e35a3eb3b077236b7f6aca2816e4eaf"
+  },
+  "old_table_rows": 78,
+  "old_selfcheck_script_d": {
+    "bytes": 198,
+    "class": "python_script",
+    "sha256": "ae276e0e910b25b5ee31345da55ccfb67c5440ade6d06638cfd2a1dcae4d67af",
+    "source": "tests/test_c4a_callcount.py:36-41 SCRIPT_D 상수 (T16d 양성 · write_bytes)"
+  },
+  "test_functions": 27,
+  "planned_instances": 68,
+  "planned_K1_upper_sum": 371,
+  "draft_table": [
+    {
+      "line": 227,
+      "function": "test_t01_sealed_starts_have_the_registered_counts",
+      "multiplicity": 2,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 228,
+      "function": "test_t02_the_first_fun_argument_equals_the_prediction",
+      "multiplicity": 4,
+      "K1_bound_per_instance": 64
+    },
+    {
+      "line": 229,
+      "function": "test_t02_branch_values_and_their_neighbours",
+      "multiplicity": 2,
+      "K1_bound_per_instance": 56
+    },
+    {
+      "line": 230,
+      "function": "test_t03_one_dimension_keeps_more_than_three_images",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 231,
+      "function": "test_t04_three_and_four_dimensions",
+      "multiplicity": 2,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 232,
+      "function": "test_t04_clip_replacement_projection_and_fixed_stay_apart",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 233,
+      "function": "test_t05_row_integrity",
+      "multiplicity": 9,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 234,
+      "function": "test_t05_judge_start_match",
+      "multiplicity": 9,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 235,
+      "function": "test_t06_front_identity",
+      "multiplicity": 7,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 236,
+      "function": "test_t06_c5_identity_needs_explicit_options",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 237,
+      "function": "test_t06_back_check",
+      "multiplicity": 3,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 238,
+      "function": "test_t06_prepare_a_passes_the_generation",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 239,
+      "function": "test_t06_minimize_receives_the_recorded_options",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 240,
+      "function": "test_t06_judge_options_binding",
+      "multiplicity": 7,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 241,
+      "function": "test_t07_first_call_error_keeps_x_first",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 1
+    },
+    {
+      "line": 242,
+      "function": "test_t07_no_call_is_recorded_as_unobserved",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 243,
+      "function": "test_t07_structural_partial_keeps_x_first",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 1
+    },
+    {
+      "line": 244,
+      "function": "test_t07_a_partly_fixed_box",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 1
+    },
+    {
+      "line": 245,
+      "function": "test_t07_unsupported_inputs_stop",
+      "multiplicity": 6,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 246,
+      "function": "test_t08_exact_bounds_and_round_trips_are_not_moves",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 247,
+      "function": "test_f1_the_candidate_seal_is_the_registered_one",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 248,
+      "function": "test_f2_pinned_constants_match_the_committed_files",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 249,
+      "function": "test_f3_outer_v4_is_outer_v3_except_for_names",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 250,
+      "function": "test_f4_judge_v4_keeps_the_old_items",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 251,
+      "function": "test_f5_the_old_generation_is_kept",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 252,
+      "function": "test_f6_implementation_requests_are_not_execution_requests",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    },
+    {
+      "line": 253,
+      "function": "test_f7_store_and_end_record_carry_the_options",
+      "multiplicity": 1,
+      "K1_bound_per_instance": 0
+    }
+  ]
+}

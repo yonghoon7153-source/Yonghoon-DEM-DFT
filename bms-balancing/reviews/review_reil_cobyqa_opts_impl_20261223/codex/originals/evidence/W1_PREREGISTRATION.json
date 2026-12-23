@@ -1,0 +1,150 @@
+{
+  "kind": "reconstructed pre-registration only",
+  "no_solver_or_emission": true,
+  "old_payload": 10,
+  "array_payload": 5,
+  "byte_identical_arrays": 4,
+  "options": 8,
+  "synthetic_unchanged_assumed": true,
+  "diff": [
+    {
+      "name": "COBYQA_OPTIONS.json",
+      "old": {
+        "bytes": 2823,
+        "sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14"
+      },
+      "expected": {
+        "bytes": 2924,
+        "sha256": "c678341e71db1818379304dbc0fde9e517643f9e4dddf97ebd48f3188478acff"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "PROFILE.json",
+      "old": {
+        "bytes": 2728,
+        "sha256": "4fd9d29e5ec6a3f600b5506ac3a0b374c78f94478b5ce74cc1555f79aca08f52"
+      },
+      "expected": {
+        "bytes": 2728,
+        "sha256": "4fd9d29e5ec6a3f600b5506ac3a0b374c78f94478b5ce74cc1555f79aca08f52"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "REIL_C6.lock.txt",
+      "old": {
+        "bytes": 4117,
+        "sha256": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59"
+      },
+      "expected": {
+        "bytes": 4117,
+        "sha256": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "SOBOL_PHASE_A.json",
+      "old": {
+        "bytes": 2641,
+        "sha256": "887654728fc3d58c4a7c596e3254560a2d48a07dca0e1a50d7d4da007e18cc52"
+      },
+      "expected": {
+        "bytes": 2641,
+        "sha256": "887654728fc3d58c4a7c596e3254560a2d48a07dca0e1a50d7d4da007e18cc52"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "sobol_A0_their_box_seed0.npy",
+      "old": {
+        "bytes": 2176,
+        "sha256": "916ac3733713bc49618ccfdee0aa1090372d05b4cc01fabcfe89b7f40a6cd4f9"
+      },
+      "expected": {
+        "bytes": 2176,
+        "sha256": "916ac3733713bc49618ccfdee0aa1090372d05b4cc01fabcfe89b7f40a6cd4f9"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "sobol_A0_their_box_seed1.npy",
+      "old": {
+        "bytes": 2176,
+        "sha256": "0e8daccaf05476af5324fb3f4d227b3a1781fc980f19576af8f6132f0ebef445"
+      },
+      "expected": {
+        "bytes": 2176,
+        "sha256": "0e8daccaf05476af5324fb3f4d227b3a1781fc980f19576af8f6132f0ebef445"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "sobol_A1_A2_wide_box_seed0.npy",
+      "old": {
+        "bytes": 2176,
+        "sha256": "2e7ba141ddf09bac178bed803bfd82049116ede2691a5758b1055c1e730708d4"
+      },
+      "expected": {
+        "bytes": 2176,
+        "sha256": "2e7ba141ddf09bac178bed803bfd82049116ede2691a5758b1055c1e730708d4"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "sobol_A1_A2_wide_box_seed1.npy",
+      "old": {
+        "bytes": 2176,
+        "sha256": "72a3372631a51496e452a26cae3a96ad65582d8c4385bae99a749900fb88b872"
+      },
+      "expected": {
+        "bytes": 2176,
+        "sha256": "72a3372631a51496e452a26cae3a96ad65582d8c4385bae99a749900fb88b872"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "sobol_unit_seed0.npy",
+      "old": {
+        "bytes": 2176,
+        "sha256": "e8ca4cc02dfc2f8c5ad6bc906f4452991c93427df3c10b1997419b5207f34bf7"
+      },
+      "expected": {
+        "bytes": 2176,
+        "sha256": "e8ca4cc02dfc2f8c5ad6bc906f4452991c93427df3c10b1997419b5207f34bf7"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "sobol_unit_seed1.npy",
+      "old": {
+        "bytes": 2176,
+        "sha256": "870eec2c46821e153692f503066e5506fb8d0fb236657f7572c65304181b01c3"
+      },
+      "expected": {
+        "bytes": 2176,
+        "sha256": "870eec2c46821e153692f503066e5506fb8d0fb236657f7572c65304181b01c3"
+      },
+      "changed_lines": null
+    },
+    {
+      "name": "MANIFEST.json",
+      "old": {
+        "bytes": 954,
+        "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+      },
+      "expected": {
+        "bytes": 954,
+        "sha256": "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473"
+      },
+      "changed_lines": [
+        2
+      ]
+    }
+  ],
+  "fields": [
+    "options.initial_tr_radius.planned",
+    "implementation_files_sha256[scipy/_lib/cobyqa/models.py]",
+    "MANIFEST[COBYQA_OPTIONS.json]"
+  ]
+}

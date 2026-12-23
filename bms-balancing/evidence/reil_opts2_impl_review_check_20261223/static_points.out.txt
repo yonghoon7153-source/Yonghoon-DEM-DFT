@@ -1,0 +1,52 @@
+읽은 파일
+  docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v1_20261223.md · 45,258 B · c0e9031790d0f8829bbae6b6bc9510494cb1c7b345838bb8050c5a45886fbdbc
+  docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt · 46,813 B · 7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564
+  scripts/reil_c4_h.py · 72,864 B · 7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a
+  scripts/reil_c4_hb.py · 85,307 B · 8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d
+  scripts/reil_c4a_run.py · 137,867 B · 90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d
+  scripts/reil_c6_profile.py · 15,915 B · 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+  scripts/reil_c5_pilot.py · 47,164 B · 73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6
+  scripts/reil_c4a_env_gate.py · 21,268 B · ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+  tests/c4a_callcount.py · 79,493 B · d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a
+  tests/test_c4a_callcount.py · 55,035 B · 22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433
+  tests/test_reil_c4a.py · 99,114 B · 1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d
+  tests/test_reil_c5_pilot.py · 24,574 B · 2375c41d82e910ed50702f4a03a27c6f9152ff8a2d1b5f2cec0203ac5a734bac
+  tests/test_reil_c4_0b2.py · 55,375 B · 5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984
+
+둘 다 짚은 것
+맞음 | [C]CJ-IF1 · [A]CJ-IF1 | C5 시험의 가짜 util 이 계산 도중 os._exit(7) 로 끝난다 (:46)
+맞음 | [C]CJ-IF1 · [A]CJ-IF1 | 계수기는 끝 기록이 없는 자식을 음수 종료 코드일 때만 봐준다 (:963 · :974)
+맞음 | [C]CJ-IF1 · [A]CJ-IF1 | C5 의 감시는 종료 코드의 부호를 가리지 않는다 (:478–481) — 신호로 끝나도 같은 '비정상 종료'
+맞음 | [C]CJ-B6 · [A]CJ-IF2 | T17 은 평가 10 회 행의 n_eval 만 0 으로 바꾼다 — 실제 줄 1462
+아님 | [A]CJ-IF2 | 그 줄이 1466 이라는 표기
+맞음 | [C]CJ-B6 · [A]CJ-IF2 | 요청서 §6-2 의 표에 T17 의 그 줄이 없다
+맞음 | [C]CJ-B3 · [A]CJ-IF3 | 판정기 v3 도 자기 이름 목록 둘에 v3 파일 이름을 담는다 (:94–98)
+맞음 | [C]CJ-B3 · [A]CJ-IF3 | 요청서 §4-7 · §5 는 판정기의 그 두 목록을 말하지 않는다
+맞음 | [C]CJ-B1 · [A]CJ-IF3 | 요청서 §4-7 은 봉인 안쪽 파일을 MANIFEST 항목과 맞춘다고 적지 않았다 (npy 넷과 MANIFEST 자체만)
+맞음 | [C]CJ-B2 · [A]CJ-IF3 | 부분 기록의 관측 의무는 §4-5 에만 있고 §4-7 의 start_match 에는 없다
+맞음 | [C]CJ-B6 · [A]CJ-IF3 | §4-7 의 start_match 는 평가 0 인 행을 따로 말하지 않는다
+
+[Codex] 만 짚은 것
+맞음 | [C]CJ-B1 | §4-7 의 start_match 는 시작점을 그 행의 run_id 로 찾는다 (작업 번호 대조 없음)
+맞음 | [C]CJ-B1 | 감시 기록에는 작업별 unit 과 (번호 · 시작점) 이 따로 남는다
+맞음 | [C]CJ-B3 | 게시 함수는 키를 이름순으로 적고 (:243–), ROWS_A 는 실행 순으로 모은다 (_finish_a)
+맞음 | [C]CJ-B4 | 기존 가짜 minimize 는 같은 x0 만 되풀이해 부른다
+맞음 | [C]CJ-B5 | C6 의 합성 호출 기록에는 실제로 넘긴 옵션이 없다
+맞음 | [C]CJ-B5 | 건조 진입점 둘이 e3a.identity 를 부르고, §6-1 의 세대 전달 시험은 prepare_a 만 이름을 적었다
+맞음 | [C]CJ-B7 | -I 만 있고 -B 가 없는 자식: test_c4a_callcount.py 의 줄 [38, 44, 179, 197, 256, 275, 541, 599, 643, 729] · 나머지 시험 14 파일에는 0
+맞음 | [C]CJ-B7 | SCRIPT_D = 198 B · ae276e0e…
+맞음 | 우리 | 계수기는 -B 를 인자 없는 옵션으로 알아본다 — 붙여도 프로그램 종류와 코드 해시는 그대로다
+맞음 | [C]CJ-B7 | 게이트는 대조기와 NS 는 고정해 보지만 자기 sha256 은 보고만 하고 env_profile.py 는 보지 않는다
+맞음 | [C]CJ-B8 | 계수기는 순서를 지킨 부분집합을 RED 단계로 받아들이고, §8 에는 M2 의 전체 목록과 M8 을 견주는 조건이 없다
+맞음 | [C]CJ-IF2 | 오류의 출처는 오류가 난 파일로 정해진다 (h.classify) — 시험 파일에서 난 오류는 '우리 코드' 다
+
+[agy] 만 짚은 것 [대조 중]
+맞음 | [A]CJ-IF4 | 끝 식별 재해시는 예외를 잡아 적지만, §5 의 표에 _finish_a 의 그 자리 (:1828–1845) 가 없다
+맞음 | [A]CJ-IF4 | _run_local 은 행을 먼저 만들고 (acc["row"] = row) 그 뒤에 옵션을 읽는다 — 예측을 적으려면 옵션을 먼저 읽어야 한다
+맞음 | [A]CJ-IF4 | 예측 함수의 예외를 구조 오류로 감싸는 일은 바깥 run_local 이 이미 한다 (새 코드 0)
+맞음 | [A]CJ-IF4 | 지금의 옵션 대조는 봉인 표의 accepted · all_documented 를 보지 않는다
+맞음 | [A]CJ-N2 | 계수기의 별칭 검사 대상에 C5 · C6 시험 모듈이 들지 않는다 (C4 시험은 든다)
+맞음 | [A]CJ-N4 | HEADER.implementation_basis 는 지금 {"path", "note"} 꼴이다
+아님 | [A] 표기 | NS 폴더 이름이 reil_c6_rebuild_20261222 라는 표기
+
+예상과 다른 것 0
