@@ -1,0 +1,27 @@
+{
+ "tool": "gb_xie_slab_control.read v1",
+ "decision": "D-2026-12-23-dem-req03-xie-slab-control",
+ "tol_J_m2": 0.05,
+ "faces": {
+  "111_0.45": {
+   "status": "끝",
+   "pass": true,
+   "E_slab_Ry": -1534.45069507,
+   "E_gb_Ry": -3068.9737952,
+   "W_ctrl_J_m2": 0.10983734630124364,
+   "W_ad_authors_J_m2": 0.113102,
+   "diff_J_m2": -0.0032646536987563507
+  },
+  "010_0.25": {
+   "status": "끝",
+   "pass": true,
+   "E_slab_Ry": -1534.36845756,
+   "E_gb_Ry": -3068.9218729,
+   "W_ctrl_J_m2": 0.2806166581503147,
+   "W_ad_authors_J_m2": 0.281656,
+   "diff_J_m2": -0.0010393418496852935
+  }
+ },
+ "why_not": [],
+ "verdict": "설정은 맞다 (걸린 까닭은 이완 상태)"
+}

@@ -3,7 +3,7 @@ title: "DEM 03 남은 응력 계산 (카드 R4) 셋 — 110 바로 뒤에 돌리
 date: 2026-12-23
 updated: 2026-12-23
 tags: [dem, w_ad, grain-boundary, ibb, block]
-status: 준비만 — 아직 붙이지 않는다 (대조 계산 gbxslab 통과와 사용자 승인 전에는 스크립트가 스스로 멈춘다)
+status: 준비만 — 대조 계산 gbxslab 은 통과했다 (12-23 밤) · 사용자 승인을 기다린다 (승인 전에는 스크립트가 스스로 멈춘다)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -19,7 +19,7 @@ evidenceScope: multi-source-primary
 
 ## 1. 붙일 줄 (ibb 로그인 노드 · 한 번) — ⛔ 아직 붙이지 않는다
 
-붙이는 때는 셋이 다 된 뒤다: ① 대조 계산 gbxslab 이 두 면 다 통과 ② 사용자가 차례를 승인 (원장이 active) ③ 110 (잡 436457) 이 끝나기 전이 가장 좋다 (끝난 뒤에도 010r2 가 아직 안 돌면 된다).
+붙이는 때는 셋이 다 된 뒤다: ① 대조 계산 gbxslab 이 두 면 다 통과 (✅ 12-23 밤) ② 사용자가 차례를 승인 (원장이 active · ⏳ 물었다) ③ 110 (잡 436457) 이 끝나기 전이 가장 좋다 (끝난 뒤에도 010r2 가 아직 안 돌면 된다).
 그 전에 붙이면 '결정 원장에서 이 계산이 active 가 아니다' 를 찍고 아무것도 내지 않는다.
 
 ```bash

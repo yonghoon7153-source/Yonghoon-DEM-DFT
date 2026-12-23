@@ -117,11 +117,19 @@ def t_half(H):
 def t_guard(H):
     H.tm("new-session", "-d", "-s", "zn_day1", "sleep 900"); o = H.paste(H.check)
     chk("tmux zn_day1 가 이미 있다" in o and "== ①" not in o and not os.path.exists(H.W) and not H.calls() and H.alive(), "⛔음성: Zn 계산이 돌고 있으면 점검도 사본을 안 건드린다"); H.tm("kill-session", "-t", "=zn_day1")
-    H.setenv(ZN_ORCA_TEST_HOST="cores=8,load=6.5,mem=26000,disk=100"); o = H.paste(H.check); chk("기계가 바쁘다" in o and "✅" not in o and not H.calls(), "⛔음성: 기계가 바쁘면 점검도 안 돈다")
+    H.setenv(ZN_ORCA_TEST_HOST="cores=8,load=6.5,mem=26000,disk=100"); o = H.paste(H.check); chk("기계가 바쁘다" in o and "지금 CPU 를 쓰는 것: " in o and "✅" not in o and not H.calls(), "⛔음성: 기계가 바쁘면 점검도 안 돌고 무엇이 쓰는지 보여 준다")
     H.setenv(ZN_ORCA_TEST_HOST="cores=8,load=1.0,mem=26000,disk=100"); H.repin(t0.SETDIR + "/SHA256SUMS", open(os.path.join(H.src, t0.SETDIR, "SHA256SUMS"), encoding="utf-8").read() + "\n"); o = H.paste(H.check)
     chk("지문이나 비준이 안 맞는다" in o and "✅" not in o and not H.calls(), "⛔음성: 봉인 목록이 hit2 와 다르면 점검도 안 돈다")
     H.repin(t0.SETDIR + "/SHA256SUMS", open(os.path.join(REPO, t0.SETDIR, "SHA256SUMS"), encoding="utf-8").read()); H.repin("tools/zn/zn_orca.py", open(os.path.join(H.src, "tools/zn/zn_orca.py"), encoding="utf-8").read() + "# changed\n"); o = H.paste(H.check)
     chk("tools/zn/zn_orca.py: FAILED" in o and "지문이나 비준이 안 맞는다" in o and "✅" not in o and not H.calls(), "⛔음성: 러너가 hit2 의 것과 다르면 점검도 안 돈다")
+
+
+def t_shared(H):
+    """12-23 kgy 의 실제 상태 — 코어 여덟 · 부하 3.4 (다른 계정의 잡)."""
+    H.setenv(ZN_ORCA_TEST_HOST="cores=8,load=3.4,mem=49000,disk=100", FAKE_ORCA_E=hit2_e(), FAKE_ORCA_PLAN="i2_r2_smd18=nothermo"); o = H.paste(H.check)
+    np_ = {json.load(open(os.path.join(os.path.dirname(H.R), H.checks()[0], j, "receipt.json"), encoding="utf-8"))["np"] for j in PROBE} if H.calls() == PROBE else None
+    chk("✅ kgy 점검 통과" in o and np_ == {3}, f"나눠 쓰는 기계: 남는 코어 셋으로 점검이 끝까지 간다 (랭크 {np_})")
+    n = len(H.calls()); o = H.paste(); chk("기계가 바쁘다" in o and len(H.calls()) == n and not H.alive(), "⛔음성: 이어 돌리기는 남는 코어가 넷이 안 되면 시작하지 않는다")
 
 
 def t_mpi(H):
@@ -221,7 +229,7 @@ def t_pty_check(H):
     chk("\n✅ kgy 점검 통과" in o and "event not found" not in o and "syntax error" not in o and H.calls() == PROBE, "점검 줄을 사람처럼 붙이기: 대화형 셸에 붙여도 그대로 돈다")
 
 
-CASES = {"점검": (t_check, {}), "점검사람처럼": (t_pty_check, {}), "점검다름": (t_other, {}), "만들다만사본": (t_half, {}), "점검막기": (t_guard, {}), "점검MPI": (t_mpi, {}), "보통": (t_normal, {}), "세우기": (t_stop, {}), "ORCA없음": (t_noorca, {}), "결과바뀜": (t_raw, {}), "목록까지": (t_resealed, {}), "도구": (t_tools, {}), "줄": (t_line, {}),
+CASES = {"점검": (t_check, {}), "점검사람처럼": (t_pty_check, {}), "점검다름": (t_other, {}), "만들다만사본": (t_half, {}), "점검막기": (t_guard, {}), "점검나눠쓰기": (t_shared, {}), "점검MPI": (t_mpi, {}), "보통": (t_normal, {}), "세우기": (t_stop, {}), "ORCA없음": (t_noorca, {}), "결과바뀜": (t_raw, {}), "목록까지": (t_resealed, {}), "도구": (t_tools, {}), "줄": (t_line, {}),
          "바쁨": (t_busy, {"ZN_ORCA_TEST_HOST": "cores=8,load=6.5,mem=26000,disk=100"}), "사람처럼": (t_pty, {"FAKE_ORCA_SLEEP": "0.8", "FAKE_ORCA_CYCLES": "3"})}
 MUT = {
     "이미 도나": ('tmux has-session -t "=zn_day1" 2>/dev/null && stop', 'false && stop', ["세우기"]),
@@ -232,10 +240,11 @@ MUT = {
     "원격 자리": ('git -C "$W" remote set-url origin "$(git -C "$M" remote get-url origin)" && ', '', ["점검"]),
     "새 판 받기": ('git -C "$W" fetch -q origin "$B" ||', 'git -C "$W" fetch -q origin "$B~1" ||', ["점검"]),
     "점검: 지문 · 비준": ('sha256sum -c --quiet .git/zn_pins && ', '', ["점검막기"]),
-    "점검: ORCA 멈춤": (' --stages probe ) || stop', ' --stages probe ) || echo', ["점검다름"]),
+    "점검: ORCA 멈춤": (' --min_np 2 ) || stop', ' --min_np 2 ) || echo', ["점검다름"]),
     "점검: 맞대기": (' --jobs "$JOBS" --want "$WANT" || stop', ' --jobs "$JOBS" --want "$WANT" || echo', ["점검다름"]),
     "점검: 맞댈 잡 목록": (',i2_r2_smd18\n', '\n', ["점검"]),
-    "점검: 프로브만": (' --stages probe )', ' )', ["점검"]),
+    "점검: 프로브만": (' --stages probe --min_np 2 )', ' --min_np 2 )', ["점검"]),
+    "점검: 코어 문턱": (' --min_np 2 )', ' )', ["점검나눠쓰기"]),
     "점검: MPI 자리": (' = "$P/bin/mpirun" ] || stop', ' = "$P/bin/mpirun" ] || echo', ["점검MPI"]),
     "가져오기 도구 지문": ('"$SEED  $W/tools/zn/zn_seed.py" ', '', ["도구"]),
     "시작 스크립트 지문": (' "$START  $W/tools/zn/start_zn_hit2.sh"', '', ["도구"]),

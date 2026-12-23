@@ -25,16 +25,18 @@ evidenceScope: single-source
 - 까닭은 kgy 의 옛 git 이에요. 그 줄은 저장소를 '파일 내용을 빼고' 받았는데, 옛 git (2.25.1 로 여기서 재현) 은 그런 사본에서 `read-tree` 를 하면 저장소의 파일을 전부 하나씩 받아요. 새 git 은 안 그래요. 가짜 환경 시험이 새 git 으로 돌아서 못 잡았어요.
 - 이제 kgy 에 이미 있는 온전한 사본 (`~/lldvar`) 에서 계산용 사본을 만들어요. 큰 파일을 다시 받지 않고, 만들다 만 옛 사본은 옆으로 옮겨 둬요 (지워도 돼요).
 - `~/lldvar` 에서는 새 판을 받아 오기만 해요. 작업 폴더의 파일은 안 바꿔요.
+- 12-23 20:38 에 진짜 kgy 에서 처음 붙였어요. git 은 2.25.1 이 맞았고, 사본 만들기 · 지문 · 비준 확인까지 다 됐어요. 그때 다른 CPU 일이 돌고 있어서 (부하 3.4) 남는 코어가 셋뿐이라 점검 계산은 시작하지 않았어요. 점검은 코어 둘이면 되도록 고쳤어요.
 
 ## 점검 — 한 줄 (검사용 · CPU · ≈ 2 분)
 
 ```bash
-set +H; M=$HOME/lldvar; F=$HOME/work/start_zn_kgy.sh; mkdir -p $HOME/work && git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/start_zn_kgy.sh > $F && echo "7e772be24e6281fb9d520881c225b95d21bc7e19fc4a44d2c5036223c5ad2b1c  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (다른 프로그램은 건드리지 않았다)"
+set +H; M=$HOME/lldvar; F=$HOME/work/start_zn_kgy.sh; mkdir -p $HOME/work && git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/start_zn_kgy.sh > $F && echo "7496f4e6dac9ceebacbe82aac1afb91835a939ab67840a73ed98e505dd150353  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (다른 프로그램은 건드리지 않았다)"
 ```
 
 - 저장소 사본을 만들고, 물 넷과 I₂ 를 kgy 에서 실제로 돌려서 hit2 의 에너지와 맞대요. 기준은 잡마다 1e-6 Eh (0.00003 eV) 안이에요 (돌리기 전에 정했어요).
 - 끝에 `✅ kgy 점검 통과` 가 나오면 이 기계의 ORCA · MPI · 저장소 사본을 그대로 쓸 수 있어요.
 - `i2_r2_smd18` 은 화면에 ⛔ 로 나와도 괜찮아요. hit2 에서도 그랬어요: 계산은 끝났고 우리 읽기 도구가 열화학 절을 못 읽는 거예요. 맞대기에서 `같다` 로 나오면 돼요.
+- 다른 프로그램이 CPU 를 쓰고 있어도 남는 코어가 둘이면 돌아요 (작은 분자라 많아야 넷을 써요). 무엇이 CPU 를 쓰는지도 화면에 나와요.
 - 다시 붙여도 안전해요. 점검 폴더는 붙일 때마다 새로 만들어요.
 
 ## 이어 돌리기 — 한 줄 (예비)
@@ -42,7 +44,7 @@ set +H; M=$HOME/lldvar; F=$HOME/work/start_zn_kgy.sh; mkdir -p $HOME/work && git
 ⛔ **hit2 가 돌고 있으면 붙이지 않아요.** 두 기계가 같은 잡을 돌아요 (스크립트는 hit2 를 못 봐요). hit2 를 세웠고 남은 잡이 있을 때만 써요.
 
 ```bash
-set +H; M=$HOME/lldvar; F=$HOME/work/start_zn_kgy.sh; mkdir -p $HOME/work && git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/start_zn_kgy.sh > $F && echo "7e772be24e6281fb9d520881c225b95d21bc7e19fc4a44d2c5036223c5ad2b1c  $F" | sha256sum -c --quiet - && RUN=1 bash $F || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (다른 프로그램은 건드리지 않았다)"
+set +H; M=$HOME/lldvar; F=$HOME/work/start_zn_kgy.sh; mkdir -p $HOME/work && git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/start_zn_kgy.sh > $F && echo "7496f4e6dac9ceebacbe82aac1afb91835a939ab67840a73ed98e505dd150353  $F" | sha256sum -c --quiet - && RUN=1 bash $F || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (다른 프로그램은 건드리지 않았다)"
 ```
 
 - 저장소에 올린 hit2 결과 (`db/raw/zn_binder_cluster_2026_12_23/hit2_1223_190905`) 로 계산 폴더를 만들고, 남은 여섯 잡을 돌려요. 끝난 잡은 다시 안 돌아요.
@@ -77,8 +79,8 @@ set +H; R=$HOME/work/runs/zn_binder_cluster_2026_12_23; tmux kill-session -t =zn
 
 ## 시험 기록
 
-- `python3 tools/zn/test_start_zn_kgy.py` — 47/47 (진짜 hit2 결과 · 가짜 ORCA · 가짜 집 · 진짜 tmux). 새 git (2.43) 과 옛 git (2.25.1 · 파일 열기 한도 256) 으로 따로 다 돌렸어요.
+- `python3 tools/zn/test_start_zn_kgy.py` — 49/49 (진짜 hit2 결과 · 가짜 ORCA · 가짜 집 · 진짜 tmux). 새 git (2.43) 과 옛 git (2.25.1 · 파일 열기 한도 256) 으로 따로 다 돌렸어요.
 - 같은 가짜 집에서 12-23 의 첫 줄을 옛 git 으로 돌리면 kgy 에서 본 것과 같은 말 (`cannot create standard output pipe for index-pack: Too many open files`) 로 멈춰요. 시험이 그때의 실패를 되살려요.
-- 시작 스크립트의 검사 스물하나를 하나씩 꺼 보면 시험이 다 빨강이 돼요 (`--mutate`).
+- 시작 스크립트의 검사 스물둘을 하나씩 꺼 보면 시험이 다 빨강이 돼요 (`--mutate`).
 - `python3 tools/zn/zn_seed.py --selftest` — 26/26 (파이썬 3.10 · 3.13 · 3.14). 맞대기 (`--same`) 가 에너지 · 끝난 꼴 · 없는 잡 · 못 읽은 잡을 가르는지까지 봤어요.
 - 못 본 것: 진짜 kgy 의 셸 · MPI · 속도. 여기서는 접속하지 않아요 — 그래서 점검 줄이 있어요.
