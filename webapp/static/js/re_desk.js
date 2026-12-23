@@ -558,13 +558,39 @@
     const resetBtn = document.getElementById("re-scr-reset");
     const moreBtn = document.getElementById("re-scr-more-toggle");
     const advBox = document.getElementById("re-scr-adv-filters");
+    const advCntEl = document.getElementById("re-scr-adv-cnt");
     const tableEl = document.getElementById("re-screener-table");
+    const tableWrapEl = document.getElementById("re-scr-table-wrap");
+    const cardsEl = document.getElementById("re-screener-cards");
+    const viewSwitchEl = document.getElementById("re-scr-view-switch");
+    const helpBtn = document.getElementById("re-scr-help-btn");
+    const helpBox = document.getElementById("re-scr-help-box");
+    const tabBtns = Array.from(document.querySelectorAll("[data-re-tab]"));
+
+    const WATCH_KEY = "re_watchlist_v1";
+    let activeTab = "all";
+    let viewMode = "table";
+    const watchlist = new Set();
+    try {
+      const rawW = localStorage.getItem(WATCH_KEY);
+      if (rawW) {
+        const arrW = JSON.parse(rawW);
+        if (Array.isArray(arrW)) arrW.forEach((k) => { if (typeof k === "string" && k) watchlist.add(k); });
+      }
+    } catch (_) {}
+    function persistWatchlist() {
+      try { localStorage.setItem(WATCH_KEY, JSON.stringify(Array.from(watchlist))); } catch (_) {}
+    }
 
     const SORT_META = {
       wow_desc: { col: "wow", dir: "descending" },
       wow_asc: { col: "wow", dir: "ascending" },
+      signal_desc: { col: "signal", dir: "descending" },
+      signal_asc: { col: "signal", dir: "ascending" },
       y1_desc: { col: "y1", dir: "descending" },
       y1_asc: { col: "y1", dir: "ascending" },
+      dd2y_asc: { col: "dd2y", dir: "ascending" },
+      dd2y_desc: { col: "dd2y", dir: "descending" },
       price_asc: { col: "price", dir: "ascending" },
       price_desc: { col: "price", dir: "descending" },
       jr_desc: { col: "jr", dir: "descending" },
@@ -575,15 +601,18 @@
       gbd_desc: { col: "gbd", dir: "descending" },
     };
     const COL_TOGGLE = {
+      signal: ["signal_desc", "signal_asc"],
       price: ["price_asc", "price_desc"],
       jr: ["jr_desc", "jr_asc"],
       gap: ["gap_asc", "gap_desc"],
       wow: ["wow_desc", "wow_asc"],
       y1: ["y1_desc", "y1_asc"],
+      dd2y: ["dd2y_asc", "dd2y_desc"],
       gbd: ["gbd_asc", "gbd_desc"],
     };
 
     function deriveActiveChip(f) {
+      if (activeTab !== "all") return "";
       const noQ = !f.q;
       const noBase = !f.sido && !f.zone && noQ;
       if (noBase && !f.regF && !f.maxPStr && !f.minJrStr && !f.maxGbdStr && !f.trend) return "all";
@@ -599,7 +628,29 @@
       document.querySelectorAll("[data-scr-chip]").forEach((btn) => {
         const on = btn.getAttribute("data-scr-chip") === activeChip;
         btn.classList.toggle("active", on);
+        btn.classList.toggle("on", on);
         btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+
+    const syncTabCounts = () => {
+      if (!tabBtns.length) return;
+      const counts = {
+        all: rows.length,
+        rising: rows.filter((r) => r.wow_sale_pct != null && Number(r.wow_sale_pct) > 0).length,
+        seoul: rows.filter((r) => r.sido === "서울").length,
+        gg: rows.filter((r) => r.sido === "경기").length,
+        solid: rows.filter((r) => Number(r.signal_score || 0) >= 3 || Number(r.jeonse_ratio || 0) >= 55).length,
+        pullback: rows.filter((r) => r.dd_2y_pct != null && Number(r.dd_2y_pct) <= -4.0).length,
+        watchlist: rows.filter((r) => watchlist.has(r.kb_code)).length,
+      };
+      tabBtns.forEach((btn) => {
+        const tk = btn.getAttribute("data-re-tab");
+        const on = tk === activeTab;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        const cntNode = btn.querySelector(`[data-re-tab-cnt="${tk}"]`);
+        if (cntNode && tk in counts) cntNode.textContent = String(counts[tk]);
       });
     };
 
@@ -634,7 +685,7 @@
       return false;
     };
 
-    // N-01 + P1-03 (WCAG 2.4.7): <=640px↔>640px 리사이즈 시 숨겨지는 정렬 버튼(6)·세부 필터(7)·모바일 토글 버튼(1)의 활성 포커스를 가시 컨트롤로 안전 이전!
+    // N-01 + P1-03 (WCAG 2.4.7): <=640px↔>640px 리사이즈 시 숨겨지는 정렬 버튼·세부 필터(7)·모바일 토글 버튼(1)의 활성 포커스를 가시 컨트롤로 안전 이전!
     const syncMobileSortTabOrder = () => {
       const isMob = (typeof window !== "undefined" && Number(window.innerWidth || 1280) <= 640);
       const ae = typeof document !== "undefined" ? document.activeElement : null;
@@ -696,12 +747,48 @@
       };
     }
 
+    const syncViewModeUi = () => {
+      const showCard = viewMode === "card" && Boolean(cardsEl);
+      if (tableWrapEl) tableWrapEl.hidden = showCard;
+      if (cardsEl) cardsEl.classList.toggle("active", showCard);
+      if (viewSwitchEl) {
+        viewSwitchEl.querySelectorAll("[data-re-view]").forEach((b) => {
+          const on = b.getAttribute("data-re-view") === viewMode;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+    };
+
+    function scorePillClass(sc) {
+      const n = Number(sc || 0);
+      if (n >= 4) return "sc-high";
+      if (n === 3) return "sc-gold";
+      if (n === 2) return "sc-mid";
+      return "sc-low";
+    }
+
+    function ddClass(v) {
+      if (v == null || !Number.isFinite(Number(v))) return "muted";
+      const n = Number(v);
+      if (n >= -1.0) return "dd-zero";
+      if (n <= -6.0) return "dd-deep";
+      return "dd-mid";
+    }
+
     function render() {
       const f = readFilters();
       const activeChip = deriveActiveChip(f);
       syncQuickChipUi(activeChip);
+      syncTabCounts();
       syncSortHeaders(f.sortKey);
-      const hasAnyFilter = activeChip !== "all" || f.sortKey !== "wow_desc";
+      syncViewModeUi();
+      const advActiveCnt = [f.sido, f.zone, f.regF, f.maxPStr, f.minJrStr, f.maxGbdStr, f.trend].filter(Boolean).length;
+      if (advCntEl) {
+        advCntEl.hidden = advActiveCnt === 0;
+        advCntEl.textContent = advActiveCnt ? String(advActiveCnt) : "";
+      }
+      const hasAnyFilter = activeChip !== "all" || activeTab !== "all" || f.sortKey !== "wow_desc";
       if (resetBtn) {
         const wasResetFocused = !hasAnyFilter && typeof document !== "undefined" && document.activeElement === resetBtn;
         resetBtn.hidden = !hasAnyFilter;
@@ -727,7 +814,8 @@
 
       if (loadError) {
         if (countEl) countEl.textContent = "불러오기 실패";
-        tbody.innerHTML = '<tr><td colspan="9" class="re-scr-span-cell" style="text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry" style="margin-left:8px;">다시 시도</button></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="re-scr-span-cell" style="text-align:center;padding:24px;"><span class="muted">지역 목록을 불러오지 못했습니다.</span> <button type="button" class="re-pill active" id="re-scr-retry" style="margin-left:8px;">다시 시도</button></td></tr>';
+        if (cardsEl) cardsEl.innerHTML = '<div class="re-panel muted" style="text-align:center;padding:24px;">지역 목록을 불러오지 못했습니다.</div>';
         const rb = document.getElementById("re-scr-retry");
         if (rb) {
           rb.addEventListener("click", () => {
@@ -750,6 +838,12 @@
       const maxGbd = f.maxGbdStr ? Number(f.maxGbdStr) : 999;
 
       let filtered = rows.filter((r) => {
+        if (activeTab === "rising" && !(r.wow_sale_pct != null && Number(r.wow_sale_pct) > 0)) return false;
+        if (activeTab === "seoul" && r.sido !== "서울") return false;
+        if (activeTab === "gg" && r.sido !== "경기") return false;
+        if (activeTab === "solid" && !(Number(r.signal_score || 0) >= 3 || Number(r.jeonse_ratio || 0) >= 55)) return false;
+        if (activeTab === "pullback" && !(r.dd_2y_pct != null && Number(r.dd_2y_pct) <= -4.0)) return false;
+        if (activeTab === "watchlist" && !watchlist.has(r.kb_code)) return false;
         if (f.sido && r.sido !== f.sido) return false;
         if (f.zone && r.zone !== f.zone) return false;
         if (f.regF && r.reg_status !== f.regF) return false;
@@ -771,6 +865,8 @@
       const sorters = {
         wow_desc: (a, b) => numOr(b.wow_sale_pct, -999) - numOr(a.wow_sale_pct, -999),
         wow_asc: (a, b) => numOr(a.wow_sale_pct, 999) - numOr(b.wow_sale_pct, 999),
+        signal_desc: (a, b) => (numOr(b.signal_score, -1) - numOr(a.signal_score, -1)) || (numOr(b.wow_sale_pct, -999) - numOr(a.wow_sale_pct, -999)),
+        signal_asc: (a, b) => (numOr(a.signal_score, 99) - numOr(b.signal_score, 99)) || (numOr(a.wow_sale_pct, 999) - numOr(b.wow_sale_pct, 999)),
         price_desc: (a, b) => numOr(b.sale_eok, -999) - numOr(a.sale_eok, -999),
         price_asc: (a, b) => numOr(a.sale_eok, 999) - numOr(b.sale_eok, 999),
         jr_desc: (a, b) => numOr(b.jeonse_ratio, -999) - numOr(a.jeonse_ratio, -999),
@@ -779,6 +875,8 @@
         gap_desc: (a, b) => numOr(b.gap_eok, -999) - numOr(a.gap_eok, -999),
         y1_desc: (a, b) => numOr(b.y1_sale_pct, -999) - numOr(a.y1_sale_pct, -999),
         y1_asc: (a, b) => numOr(a.y1_sale_pct, 999) - numOr(b.y1_sale_pct, 999),
+        dd2y_asc: (a, b) => numOr(a.dd_2y_pct, 999) - numOr(b.dd_2y_pct, 999),
+        dd2y_desc: (a, b) => numOr(b.dd_2y_pct, -999) - numOr(a.dd_2y_pct, -999),
         gbd_asc: (a, b) => numOr(a.commute_gbd, 999) - numOr(b.commute_gbd, 999),
         gbd_desc: (a, b) => numOr(b.commute_gbd, -999) - numOr(a.commute_gbd, -999),
       };
@@ -786,7 +884,11 @@
       if (countEl) countEl.textContent = `${filtered.length}개 지역`;
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="re-scr-span-cell muted" style="text-align:center;padding:24px;">조건에 맞는 지역이 없습니다. 필터를 넓히거나 초기화해 보세요.</td></tr>';
+        const emptyMsg = activeTab === "watchlist"
+          ? "관심 지역이 아직 없습니다. 지역 옆 ★ 별표를 눌러 저장해 보세요."
+          : "조건에 맞는 지역이 없습니다. 필터를 넓히거나 초기화해 보세요.";
+        tbody.innerHTML = `<tr><td colspan="10" class="re-scr-span-cell muted" style="text-align:center;padding:28px;">${esc(emptyMsg)}</td></tr>`;
+        if (cardsEl) cardsEl.innerHTML = `<div class="re-panel muted" style="grid-column:1/-1;text-align:center;padding:28px;">${esc(emptyMsg)}</div>`;
         if (hadScrRetryFocus) {
           restoreFocusAfterRetry = false;
           focusSafely(qEl || sortEl || moreBtn || sidoEl);
@@ -802,29 +904,106 @@
           const y1v = r.y1_sale_pct;
           const yCls = y1v == null ? "muted" : y1v > 0 ? "up" : y1v < 0 ? "down" : "muted";
           const yTxt = y1v == null ? "—" : `${y1v > 0 ? "+" : ""}${Number(y1v).toFixed(1)}%`;
+          const ddv = r.dd_2y_pct;
+          const ddTxt = ddv == null ? "—" : `${Number(ddv) > 0 ? "+" : ""}${Number(ddv).toFixed(1)}%`;
+          const ddCls = ddClass(ddv);
+          const sc = Number(r.signal_score == null ? 0 : r.signal_score);
+          const scCls = scorePillClass(sc);
+          const scLbl = r.signal_label || "";
           const regMark = r.reg_status === "regulated" ? "규제" : r.reg_status === "partial" ? "일부규제" : "비규제";
           const regCls = r.reg_status === "non_regulated" ? "re-badge-live" : "re-badge-inbox";
+          const starred = watchlist.has(r.kb_code);
           return `
             <tr data-open-re-region="${esc(r.kb_code)}" style="cursor:pointer;">
-              <td class="mono muted re-scr-rank" data-label="순위">${i + 1}</td>
-              <td class="re-scr-name" data-label="지역">
-                <button type="button" class="re-scr-open-btn" data-open-re-region="${esc(r.kb_code)}" aria-label="${esc(r.name)} ${esc(regMark)} — 동·단지 상세 열기">
-                  <span style="font-weight:740;">${esc(r.name)}</span>
-                  <span class="re-badge ${regCls}" style="padding:1px 6px;font-size:10.5px;">${esc(regMark)}</span>
-                </button>
-                <div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(r.zone)} · 대표: ${esc(r.top_dong)} (${esc(r.top_complex)})</div>
+              <td class="td-rank re-scr-rank" data-label="순위">
+                <span class="re-scr-rank-num">${i + 1}</span>
+                <button type="button" class="star-btn${starred ? " saved" : ""}" data-re-star="${esc(r.kb_code)}" aria-pressed="${starred ? "true" : "false"}" aria-label="${esc(r.name)} 관심 지역 ${starred ? "해제" : "추가"}">${starred ? "★" : "☆"}</button>
               </td>
-              <td class="num" data-label="84㎡ 추정가"><span class="re-mob-lbl">84㎡ 추정가</span><strong>${Number(r.sale_eok).toFixed(1)}억</strong><div class="muted" style="font-size:11px;">평당 ${Number(r.pyeong_man).toLocaleString()}만</div></td>
-              <td class="num" data-label="전세 참고"><span class="re-mob-lbl">전세 참고</span><span>${Number(r.jeonse_eok).toFixed(1)}억</span></td>
-              <td class="num" data-label="전세가율"><span class="re-mob-lbl">전세가율</span><strong>${Number(r.jeonse_ratio).toFixed(1)}%</strong></td>
-              <td class="num" data-label="갭"><span class="re-mob-lbl">갭</span><span>${Number(r.gap_eok).toFixed(1)}억</span></td>
-              <td class="num ${wCls}" data-label="KB 주간"><span class="re-mob-lbl">KB 주간</span><strong>${esc(wTxt)}</strong></td>
-              <td class="num ${yCls}" data-label="1년 변동"><span class="re-mob-lbl">1년 변동</span><span>${esc(yTxt)}</span></td>
-              <td class="num muted" data-label="강남역"><span class="re-mob-lbl">강남역</span><span>${esc(r.commute_gbd)}분</span></td>
+              <td class="td-stock re-scr-name" data-label="지역">
+                <div class="st-main">
+                  <button type="button" class="re-scr-open-btn" data-open-re-region="${esc(r.kb_code)}" aria-label="${esc(r.name)} ${esc(regMark)} — 동·단지 상세 열기">
+                    <span class="st-name">${esc(r.name)}</span>
+                    <span class="re-badge ${regCls}" style="padding:1px 6px;font-size:10.5px;">${esc(regMark)}</span>
+                  </button>
+                </div>
+                <div class="st-sub">${esc(r.zone)} · ${esc(r.top_dong)} (${esc(r.top_complex)})</div>
+              </td>
+              <td class="col-score" data-label="흐름">
+                <span class="re-mob-lbl">흐름</span>
+                <span class="score-pill ${scCls}" title="${esc(scLbl || "입지·흐름 점수")}">${sc}/5</span>
+              </td>
+              <td class="num mono" data-label="84㎡ 추정가">
+                <span class="re-mob-lbl">84㎡ 추정가</span>
+                <strong>${Number(r.sale_eok).toFixed(1)}억</strong>
+                <div class="st-sub">평당 ${Number(r.pyeong_man).toLocaleString()}만</div>
+              </td>
+              <td class="num mono" data-label="전세가율">
+                <span class="re-mob-lbl">전세가율</span>
+                <strong>${Number(r.jeonse_ratio).toFixed(1)}%</strong>
+                <div class="st-sub">전세 ${Number(r.jeonse_eok).toFixed(1)}억</div>
+              </td>
+              <td class="num mono" data-label="갭"><span class="re-mob-lbl">갭</span><span>${Number(r.gap_eok).toFixed(1)}억</span></td>
+              <td class="num mono ${wCls}" data-label="KB 주간"><span class="re-mob-lbl">KB 주간</span><strong>${esc(wTxt)}</strong></td>
+              <td class="num mono ${yCls}" data-label="1년 변동"><span class="re-mob-lbl">1년 변동</span><span>${esc(yTxt)}</span></td>
+              <td class="num mono ${ddCls}" data-label="2년 고점"><span class="re-mob-lbl">2년 고점</span><span>${esc(ddTxt)}</span></td>
+              <td class="num mono muted" data-label="강남역"><span class="re-mob-lbl">강남역</span><span>${esc(r.commute_gbd)}분</span></td>
             </tr>
           `;
         })
         .join("");
+
+      if (cardsEl) {
+        cardsEl.innerHTML = filtered
+          .map((r) => {
+            const wv = r.wow_sale_pct;
+            const wCls = wv == null ? "muted" : wv > 0 ? "up" : wv < 0 ? "down" : "muted";
+            const wTxt = wv == null ? "—" : `${wv > 0 ? "+" : ""}${Number(wv).toFixed(2)}%`;
+            const y1v = r.y1_sale_pct;
+            const yCls = y1v == null ? "muted" : y1v > 0 ? "up" : y1v < 0 ? "down" : "muted";
+            const yTxt = y1v == null ? "—" : `${y1v > 0 ? "+" : ""}${Number(y1v).toFixed(1)}%`;
+            const ddv = r.dd_2y_pct;
+            const ddTxt = ddv == null ? "—" : `${Number(ddv) > 0 ? "+" : ""}${Number(ddv).toFixed(1)}%`;
+            const sc = Number(r.signal_score == null ? 0 : r.signal_score);
+            const scCls = scorePillClass(sc);
+            const regMark = r.reg_status === "regulated" ? "규제" : r.reg_status === "partial" ? "일부규제" : "비규제";
+            const regCls = r.reg_status === "non_regulated" ? "re-badge-live" : "re-badge-inbox";
+            const starred = watchlist.has(r.kb_code);
+            return `
+              <article class="stock-card re-scr-card" data-open-re-region="${esc(r.kb_code)}">
+                <div class="sc-top">
+                  <div style="min-width:0;">
+                    <div class="st-main">
+                      <button type="button" class="star-btn${starred ? " saved" : ""}" data-re-star="${esc(r.kb_code)}" aria-pressed="${starred ? "true" : "false"}" aria-label="${esc(r.name)} 관심 지역 ${starred ? "해제" : "추가"}">${starred ? "★" : "☆"}</button>
+                      <button type="button" class="re-scr-open-btn" data-open-re-region="${esc(r.kb_code)}" aria-label="${esc(r.name)} ${esc(regMark)} — 동·단지 상세 열기">
+                        <span class="st-name">${esc(r.name)}</span>
+                        <span class="re-badge ${regCls}" style="padding:1px 6px;font-size:10.5px;">${esc(regMark)}</span>
+                      </button>
+                    </div>
+                    <div class="st-sub" style="margin-top:3px;">${esc(r.zone)} · ${esc(r.top_dong)} (${esc(r.top_complex)})</div>
+                  </div>
+                  <div class="sc-price-box">
+                    <div class="sc-close">${Number(r.sale_eok).toFixed(1)}억</div>
+                    <div class="st-sub">평당 ${Number(r.pyeong_man).toLocaleString()}만</div>
+                  </div>
+                </div>
+                <div class="sc-scores">
+                  <span class="score-pill ${scCls}">흐름 ${sc}/5 · ${esc(r.signal_label || "참고")}</span>
+                  <span class="tag-pill tag-mkt">전세 ${Number(r.jeonse_eok).toFixed(1)}억</span>
+                  <span class="tag-pill tag-mkt">강남 ${esc(r.commute_gbd)}분</span>
+                </div>
+                <div class="sc-dd-row">
+                  <div class="sc-dd-item"><span>KB 주간</span><b class="${wCls}">${esc(wTxt)}</b></div>
+                  <div class="sc-dd-item"><span>1년 변동</span><b class="${yCls}">${esc(yTxt)}</b></div>
+                  <div class="sc-dd-item"><span>2년 고점</span><b class="${ddClass(ddv)}">${esc(ddTxt)}</b></div>
+                  <div class="sc-dd-item"><span>전세가율</span><b>${Number(r.jeonse_ratio).toFixed(1)}%</b></div>
+                  <div class="sc-dd-item"><span>갭</span><b>${Number(r.gap_eok).toFixed(1)}억</b></div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
       if (hadScrRetryFocus) {
         restoreFocusAfterRetry = false;
         const firstOpenBtn = typeof tbody.querySelector === "function" ? tbody.querySelector(".re-scr-open-btn") : null;
@@ -844,6 +1023,7 @@
     }
 
     function resetAllFilters() {
+      activeTab = "all";
       clearFilterControls();
       if (sortEl) sortEl.value = "wow_desc";
       render();
@@ -856,6 +1036,7 @@
           resetAllFilters();
           return;
         }
+        activeTab = "all";
         clearFilterControls();
         if (key === "non_reg" && regEl) regEl.value = "non_regulated";
         else if (key === "under10" && maxPriceEl) maxPriceEl.value = "10";
@@ -872,6 +1053,51 @@
         render();
       });
     });
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.getAttribute("data-re-tab") || "all";
+        if (activeTab === "pullback" && sortEl) sortEl.value = "dd2y_asc";
+        else if (activeTab === "solid" && sortEl) sortEl.value = "signal_desc";
+        else if (activeTab === "rising" && sortEl) sortEl.value = "wow_desc";
+        render();
+      });
+    });
+
+    if (viewSwitchEl) {
+      viewSwitchEl.querySelectorAll("[data-re-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          viewMode = btn.getAttribute("data-re-view") === "card" ? "card" : "table";
+          syncViewModeUi();
+        });
+      });
+    }
+
+    if (helpBtn && helpBox) {
+      helpBtn.addEventListener("click", () => {
+        const next = helpBox.hidden;
+        helpBox.hidden = !next;
+        helpBtn.setAttribute("aria-expanded", next ? "true" : "false");
+        helpBtn.classList.toggle("on", next);
+      });
+    }
+
+    const handleStarClick = (ev) => {
+      const star = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("[data-re-star]") : null;
+      if (!star) return false;
+      ev.preventDefault();
+      ev.stopPropagation();
+      const kb = star.getAttribute("data-re-star");
+      if (kb) {
+        if (watchlist.has(kb)) watchlist.delete(kb);
+        else watchlist.add(kb);
+        persistWatchlist();
+        render();
+      }
+      return true;
+    };
+    if (tbody) tbody.addEventListener("click", handleStarClick, true);
+    if (cardsEl) cardsEl.addEventListener("click", handleStarClick, true);
 
     if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
 

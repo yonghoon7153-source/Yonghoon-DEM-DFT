@@ -373,8 +373,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5224,126.9101,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=영등포구+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   },
   "1138000000": {
     "kb_code": "1138000000",
@@ -696,8 +696,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6199,126.9290,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=은평구+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   },
   "4113100000": {
     "kb_code": "4113100000",
@@ -998,8 +998,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4356,127.1043,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 수정구+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   },
   "4145000000": {
     "kb_code": "4145000000",
@@ -1306,8 +1306,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5226,127.2063,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=하남시+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   },
   "4143000000": {
     "kb_code": "4143000000",
@@ -1582,8 +1582,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3624,126.9897,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=의왕시+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   },
   "4146300000": {
     "kb_code": "4146300000",
@@ -1859,8 +1859,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2672,127.1216,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=용인시 기흥구+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   },
   "4155000000": {
     "kb_code": "4155000000",
@@ -2111,7 +2111,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0349,127.3030,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안성시+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   }
 }

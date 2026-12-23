@@ -459,7 +459,7 @@ def test_p1_watcher_recovery_missing_run_id_and_commit_ancestry_superseded(tmp_p
     shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
 
     def _git(*args):
-        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True)
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
         return r.stdout.strip()
 
     _git("init", "-b", "todaykospi")
@@ -548,6 +548,8 @@ exit 0
             ],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=20,
             check=False,
         )
@@ -619,14 +621,14 @@ def test_p1_faq_kv_concurrency_legacy_delete_and_1001_scale():
         cmd = ["node", str(harness)]
     elif os.name == "nt" and shutil.which("wsl"):
         wsl_path = "/mnt/" + harness.drive[0].lower() + harness.as_posix()[2:]
-        probe = subprocess.run(["wsl", "-e", "bash", "-lc", "which node"], capture_output=True, text=True, check=False)
+        probe = subprocess.run(["wsl", "-e", "bash", "-lc", "which node"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
         if probe.returncode != 0:
             pytest.skip("Node.js runtime unavailable")
         cmd = ["wsl", "-e", "bash", "-lc", f"node '{wsl_path}'"]
     else:
         pytest.skip("Node.js runtime unavailable")
 
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30, check=False)
     assert res.returncode == 0, f"FAQ KV harness failed:\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
     assert "ALL_FAQ_KV_HARNESS_TESTS_PASSED" in res.stdout
 
@@ -795,7 +797,7 @@ def test_p1_watcher_reservation_lock_unrelated_head_and_31min_delay(tmp_path):
     shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
 
     def _git(*args):
-        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout.strip()
 
     _git("init", "-b", "todaykospi")
     _git("config", "user.email", "test@local")
@@ -843,7 +845,7 @@ def test_p1_watcher_reservation_lock_unrelated_head_and_31min_delay(tmp_path):
                 "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
                 "-MaxMismatchChecks", "3", "-MutexName", mutex_name, "-AllowOffHours", "-Once",
             ],
-            capture_output=True, text=True, timeout=20, check=False,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20, check=False,
         )
 
     state_file = repo / "data" / "sensor_state.json"
@@ -987,7 +989,7 @@ def test_p1_watcher_continuous_reservation_exit_and_same_run_other_request_rejec
     shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
 
     def _git(*args):
-        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout.strip()
 
     _git("init", "-b", "todaykospi")
     _git("config", "user.email", "test@local")
@@ -1042,7 +1044,7 @@ def test_p1_watcher_continuous_reservation_exit_and_same_run_other_request_rejec
                 "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
                 "-MutexName", mutex_name, "-AllowOffHours",
             ],
-            capture_output=True, text=True, timeout=15, check=False,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15, check=False,
         )
         assert r_cont.returncode == 1, f"Expected natural exit 1 in continuous mode, got {r_cont.returncode}"
         assert len(batch_log.read_text(encoding="utf-8").splitlines()) == 1, "Continuous mode must NOT enter a 2nd batch!"
@@ -1093,7 +1095,7 @@ def test_p1_watcher_continuous_reservation_exit_and_same_run_other_request_rejec
                     "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
                     "-MaxMismatchChecks", "3", "-MutexName", mutex_name, "-AllowOffHours", "-Once",
                 ],
-                capture_output=True, text=True, timeout=15, check=False,
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15, check=False,
             )
             assert r_chk.returncode == 0
         st_final = json.loads(state_file.read_text(encoding="utf-8-sig"))
@@ -1185,7 +1187,7 @@ def test_p1_watcher_noop_publisher_after_external_commit_marks_external_run_obse
     shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
 
     def _git(*args):
-        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout.strip()
 
     _git("init", "-b", "todaykospi")
     _git("config", "user.email", "test@local")
@@ -1263,7 +1265,7 @@ exit 0
                 "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
                 "-MutexName", mutex_name, "-AllowOffHours", "-Once",
             ],
-            capture_output=True, text=True, timeout=20, check=False,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20, check=False,
         )
         assert r.returncode == 0
         st = json.loads(state_file.read_text(encoding="utf-8-sig"))
@@ -1326,7 +1328,7 @@ def test_r21_p1_05_watcher_dryrun_truly_no_side_effects(tmp_path):
                 "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
                 "-MutexName", mutex_name, "-AllowOffHours", "-Once", "-DryRun",
             ],
-            capture_output=True, text=True, timeout=20, check=False,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20, check=False,
         )
         assert r.returncode == 0, f"stdout={r.stdout}\nstderr={r.stderr}"
         assert "[DryRun]" in r.stdout

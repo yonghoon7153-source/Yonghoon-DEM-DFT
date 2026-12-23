@@ -15,6 +15,330 @@
   const STAGE_H = 740;
   const COS_LAT = Math.cos((37.5 * Math.PI) / 180);
 
+  /* 동별 확장 지도 전용 수도권 67개 구·시 대표 공원·숲·호수·산·명소 랜드마크 (서울숲·석촌호수·올림픽공원·남산타워·여의도공원·두물머리 등) */
+  const MINIMAP_LOCAL_LANDMARKS = Object.freeze({
+    "1111000000": [
+      { name: "경복궁", kind: "spot", icon: "🏛️", lon: 126.9770, lat: 37.5796, desc: "조선 법궁 · 광화문·서촌 도심 명소" },
+      { name: "창덕궁·북촌", kind: "spot", icon: "🏛️", lon: 126.9910, lat: 37.5818, desc: "유네스코 세계유산 고궁 · 한옥마을" },
+      { name: "낙산공원", kind: "park", icon: "🌲", lon: 127.0075, lat: 37.5806, desc: "한양도성 성곽길 · 서울 야경 명소" },
+      { name: "인왕산", kind: "park", icon: "⛰️", lon: 126.9585, lat: 37.5849, desc: "도심 조망 숲세권 등산로" },
+    ],
+    "1114000000": [
+      { name: "덕수궁·시청", kind: "spot", icon: "🏛️", lon: 126.9752, lat: 37.5658, desc: "정동 돌담길 · 도심 중심 광장" },
+      { name: "DDP", kind: "spot", icon: "🏛️", lon: 127.0095, lat: 37.5665, desc: "동대문디자인플라자 · 문화·전시 허브" },
+      { name: "남산골한옥마을", kind: "park", icon: "🌲", lon: 126.9946, lat: 37.5592, desc: "충무로 남산 북측 전통 공원" },
+    ],
+    "1117000000": [
+      { name: "남산타워", kind: "spot", icon: "🗼", lon: 126.9882, lat: 37.5512, desc: "서울 중심 남산 조망 랜드마크" },
+      { name: "용산공원·박물관", kind: "park", icon: "🌲", lon: 126.9804, lat: 37.5239, desc: "용산가족공원 · 국립중앙박물관" },
+      { name: "이촌한강공원", kind: "lake", icon: "🏞️", lon: 126.9708, lat: 37.5168, desc: "한강변 산책로 · 노들섬 인접" },
+      { name: "효창공원", kind: "park", icon: "🌲", lon: 126.9598, lat: 37.5453, desc: "효창동 도심 녹지 공원" },
+    ],
+    "1120000000": [
+      { name: "서울숲", kind: "park", icon: "🌲", lon: 127.0375, lat: 37.5444, desc: "성수동 한강변 대표 대형 생태숲 공원" },
+      { name: "응봉산 팔각정", kind: "park", icon: "⛰️", lon: 127.0297, lat: 37.5484, desc: "한강·중랑천 합류부 조망 명소" },
+      { name: "살곶이체육공원", kind: "lake", icon: "🏞️", lon: 127.0495, lat: 37.5535, desc: "중랑천·청계천 수변 공원" },
+    ],
+    "1121500000": [
+      { name: "어린이대공원", kind: "park", icon: "🌲", lon: 127.0815, lat: 37.5482, desc: "능동 대규모 도심 숲·산책 공원" },
+      { name: "아차산 생태공원", kind: "park", icon: "⛰️", lon: 127.1012, lat: 37.5525, desc: "광장동 아차산 둘레길·한강 조망" },
+      { name: "뚝섬한강공원", kind: "lake", icon: "🏞️", lon: 127.0699, lat: 37.5295, desc: "자양동 한강 수변 문화공원" },
+    ],
+    "1123000000": [
+      { name: "배봉산 근린공원", kind: "park", icon: "🌲", lon: 127.0630, lat: 37.5821, desc: "전농·휘경동 숲세권 둘레길" },
+      { name: "홍릉숲", kind: "park", icon: "🌲", lon: 127.0434, lat: 37.5936, desc: "청량리·회기 연구단지 수목원" },
+      { name: "답십리공원", kind: "park", icon: "🌲", lon: 127.0545, lat: 37.5715, desc: "답십리동 주거지 인접 도심 공원" },
+    ],
+    "1126000000": [
+      { name: "용마폭포공원", kind: "park", icon: "⛰️", lon: 127.0897, lat: 37.5735, desc: "면목동 용마산 자락 암벽 폭포공원" },
+      { name: "중랑캠핑숲", kind: "park", icon: "🌲", lon: 127.1095, lat: 37.6048, desc: "망우동 가족 캠핑·숲 공원" },
+      { name: "봉화산", kind: "park", icon: "⛰️", lon: 127.0882, lat: 37.6085, desc: "신내·묵동 둘레길 근린공원" },
+    ],
+    "1129000000": [
+      { name: "북한산 정릉", kind: "park", icon: "⛰️", lon: 126.9985, lat: 37.6145, desc: "정릉계곡 · 북한산국립공원 진입로" },
+      { name: "개운산공원", kind: "park", icon: "🌲", lon: 127.0238, lat: 37.5956, desc: "안암·돈암동 도심 숲 공원" },
+      { name: "성북천", kind: "lake", icon: "🏞️", lon: 127.0185, lat: 37.5868, desc: "성신여대·보문동 수변 산책로" },
+    ],
+    "1130500000": [
+      { name: "북서울꿈의숲", kind: "park", icon: "🌲", lon: 127.0412, lat: 37.6205, desc: "강북 대표 대형 녹지·전망대·아트센터" },
+      { name: "북한산 우이령", kind: "park", icon: "⛰️", lon: 127.0065, lat: 37.6512, desc: "우이동 북한산국립공원 둘레길" },
+    ],
+    "1132000000": [
+      { name: "도봉산", kind: "park", icon: "⛰️", lon: 127.0195, lat: 37.6875, desc: "북한산국립공원 도봉지구 명산" },
+      { name: "서울창포원", kind: "park", icon: "🌲", lon: 127.0472, lat: 37.6894, desc: "도봉산역 인근 생태 식물원" },
+      { name: "초안산공원", kind: "park", icon: "🌲", lon: 127.0385, lat: 37.6488, desc: "창동·쌍문동 숲세권 근린공원" },
+    ],
+    "1135000000": [
+      { name: "불암산 힐링타운", kind: "park", icon: "⛰️", lon: 127.0875, lat: 37.6635, desc: "중계·상계동 불암산 나비정원·숲길" },
+      { name: "경춘선숲길", kind: "park", icon: "🌲", lon: 127.0845, lat: 37.6245, desc: "공릉·화랑대 철도공원 산책로" },
+      { name: "수락산", kind: "park", icon: "⛰️", lon: 127.0725, lat: 37.6852, desc: "상계동 북부 등산·계곡 명소" },
+    ],
+    "1138000000": [
+      { name: "은평한옥마을", kind: "spot", icon: "🏛️", lon: 126.9388, lat: 37.6412, desc: "진관동 북한산 자락 한옥 문화마을" },
+      { name: "봉산 편백숲", kind: "park", icon: "🌲", lon: 126.9045, lat: 37.6095, desc: "구산·역촌동 편백 치유의숲" },
+      { name: "불광천", kind: "lake", icon: "🏞️", lon: 126.9155, lat: 37.5912, desc: "응암·증산동 벚꽃 수변 산책로" },
+    ],
+    "1141000000": [
+      { name: "안산 자락길", kind: "park", icon: "⛰️", lon: 126.9442, lat: 37.5762, desc: "무장애 숲길 · 연희·홍제동 숲세권" },
+      { name: "독립공원", kind: "spot", icon: "🏛️", lon: 126.9562, lat: 37.5743, desc: "서대문형무소역사관 · 독립문" },
+      { name: "홍제천 폭포", kind: "lake", icon: "🏞️", lon: 126.9375, lat: 37.5815, desc: "홍은·연희동 수변 카페·산책로" },
+    ],
+    "1144000000": [
+      { name: "월드컵공원·하늘공원", kind: "park", icon: "🌲", lon: 126.8855, lat: 37.5683, desc: "상암동 대규모 생태공원·억새 명소" },
+      { name: "경의선숲길", kind: "park", icon: "🌲", lon: 126.9242, lat: 37.5598, desc: "연남·대흥·염리동 선형 도심 공원" },
+      { name: "망원한강공원", kind: "lake", icon: "🏞️", lon: 126.8942, lat: 37.5558, desc: "망원·합정동 한강 수변 공원" },
+    ],
+    "1147000000": [
+      { name: "서서울호수공원", kind: "lake", icon: "🏞️", lon: 126.8305, lat: 37.5276, desc: "신월동 호수·소리분수 대형 공원" },
+      { name: "파리공원", kind: "park", icon: "🌲", lon: 126.8762, lat: 37.5349, desc: "목동 신시가지 중심 테마 공원" },
+      { name: "안양천 생태공원", kind: "lake", icon: "🏞️", lon: 126.8815, lat: 37.5218, desc: "목동·신정동 수변 자전거길" },
+    ],
+    "1150000000": [
+      { name: "서울식물원", kind: "park", icon: "🌲", lon: 126.8351, lat: 37.5695, desc: "마곡지구 50만㎡ 대형 호수·식물원" },
+      { name: "김포공항", kind: "spot", icon: "✈️", lon: 126.7944, lat: 37.5587, desc: "5중 환승 교통·항공 허브" },
+      { name: "우장산공원", kind: "park", icon: "🌲", lon: 126.8435, lat: 37.5515, desc: "화곡·우장산동 숲세권 근린공원" },
+    ],
+    "1153000000": [
+      { name: "푸른수목원", kind: "park", icon: "🌲", lon: 126.8240, lat: 37.4828, desc: "항동 서울 최초 시립 생태수목원" },
+      { name: "고척스카이돔", kind: "spot", icon: "🏛️", lon: 126.8671, lat: 37.4982, desc: "고척동 국내 최초 돔구장·문화공연" },
+      { name: "안양천·도림천", kind: "lake", icon: "🏞️", lon: 126.8845, lat: 37.5065, desc: "신도림·구로동 수변 산책로" },
+    ],
+    "1154500000": [
+      { name: "호암산·금천폭포", kind: "park", icon: "⛰️", lon: 126.9125, lat: 37.4565, desc: "시흥동 관악산 자락 숲길·폭포공원" },
+      { name: "안양천 벚꽃길", kind: "lake", icon: "🏞️", lon: 126.8855, lat: 37.4658, desc: "독산·가산동 수변 산책로" },
+      { name: "가산디지털단지", kind: "spot", icon: "🏛️", lon: 126.8825, lat: 37.4795, desc: "G밸리 IT·지식산업센터 업무지구" },
+    ],
+    "1156000000": [
+      { name: "여의도공원", kind: "park", icon: "🌲", lon: 126.9225, lat: 37.5262, desc: "여의도 중심 대형 도심 숲 공원" },
+      { name: "더현대·여의도한강", kind: "lake", icon: "🏞️", lon: 126.9318, lat: 37.5272, desc: "한강 벚꽃·IFC·더현대서울 랜드마크" },
+      { name: "선유도공원", kind: "park", icon: "🌲", lon: 126.9001, lat: 37.5435, desc: "양화동 한강 생태 물의공원" },
+      { name: "영등포공원", kind: "park", icon: "🌲", lon: 126.9102, lat: 37.5152, desc: "영등포·문래동 도심 녹지 쉼터" },
+    ],
+    "1159000000": [
+      { name: "보라매공원", kind: "park", icon: "🌲", lon: 126.9195, lat: 37.4933, desc: "신대방동 대규모 호수·잔디 공원" },
+      { name: "국립서울현충원", kind: "park", icon: "🌲", lon: 126.9735, lat: 37.5008, desc: "동작·흑석동 수양벚꽃·대형 녹지" },
+      { name: "사육신역사공원", kind: "park", icon: "🌲", lon: 126.9485, lat: 37.5132, desc: "노량진 한강 조망 언덕 공원" },
+    ],
+    "1162000000": [
+      { name: "관악산 공원", kind: "park", icon: "⛰️", lon: 126.9555, lat: 37.4535, desc: "서울 남부 대표 명산 · 계곡·둘레길" },
+      { name: "낙성대공원", kind: "park", icon: "🌲", lon: 126.9597, lat: 37.4712, desc: "봉천·낙성대동 역사·녹지 공원" },
+      { name: "별빛내린천", kind: "lake", icon: "🏞️", lon: 126.9295, lat: 37.4842, desc: "신림·봉천동 도림천 수변 산책로" },
+    ],
+    "1165000000": [
+      { name: "반포한강공원", kind: "lake", icon: "🏞️", lon: 126.9958, lat: 37.5105, desc: "세빛섬·달빛무지개분수 한강벨트" },
+      { name: "예술의전당", kind: "spot", icon: "🏛️", lon: 127.0142, lat: 37.4785, desc: "서초동 대한민국 대표 공연·미술 복합단지" },
+      { name: "양재시민의숲", kind: "park", icon: "🌲", lon: 127.0358, lat: 37.4712, desc: "양재동 울창한 메타세쿼이아 대형 숲" },
+      { name: "서리풀공원", kind: "park", icon: "🌲", lon: 127.0012, lat: 37.4932, desc: "방배·서초동 도심 숲세권 산책로" },
+    ],
+    "1168000000": [
+      { name: "선정릉", kind: "park", icon: "🌲", lon: 127.0489, lat: 37.5089, desc: "삼성·역삼동 유네스코 왕릉 도심 숲" },
+      { name: "코엑스·봉은사", kind: "spot", icon: "🏛️", lon: 127.0588, lat: 37.5126, desc: "삼성동 국제교류복합지구 · 별마당도서관" },
+      { name: "도산공원", kind: "park", icon: "🌲", lon: 127.0352, lat: 37.5244, desc: "압구정·신사동 도심 문화·산책 공원" },
+      { name: "양재천·대모산", kind: "park", icon: "🌲", lon: 127.0622, lat: 37.4848, desc: "개포·도곡동 수변·숲세권 벨트" },
+    ],
+    "1171000000": [
+      { name: "석촌호수", kind: "lake", icon: "🏞️", lon: 127.1028, lat: 37.5086, desc: "잠실 벚꽃 호수 산책로 랜드마크" },
+      { name: "롯데월드타워", kind: "spot", icon: "🗼", lon: 127.1025, lat: 37.5125, desc: "국내 최고층 123층 잠실 랜드마크" },
+      { name: "올림픽공원", kind: "park", icon: "🌲", lon: 127.1215, lat: 37.5207, desc: "방이동 43만평 대형 생태·조각 공원" },
+      { name: "잠실한강공원", kind: "lake", icon: "🏞️", lon: 127.0825, lat: 37.5177, desc: "잠실동 한강변 수변 공원" },
+    ],
+    "1174000000": [
+      { name: "일자산 허브천문공원", kind: "park", icon: "🌲", lon: 127.1525, lat: 37.5335, desc: "둔촌·길동 허브정원·숲길 공원" },
+      { name: "광나루한강·암사유적", kind: "lake", icon: "🏞️", lon: 127.1265, lat: 37.5565, desc: "암사동 선사유적지·한강 자전거공원" },
+      { name: "고덕수변생태공원", kind: "park", icon: "🌲", lon: 127.1635, lat: 37.5695, desc: "고덕동 한강변 대규모 생태숲" },
+    ],
+    "4111100000": [
+      { name: "만석공원", kind: "lake", icon: "🏞️", lon: 126.9965, lat: 37.3025, desc: "송죽·정자동 호수 산책·미술관 공원" },
+      { name: "광교산", kind: "park", icon: "⛰️", lon: 127.0185, lat: 37.3265, desc: "수원 북부 대표 숲세권 명산" },
+    ],
+    "4111300000": [
+      { name: "서호공원", kind: "lake", icon: "🏞️", lon: 126.9868, lat: 37.2802, desc: "화서·서둔동 천년 저수지 호수공원" },
+      { name: "일월수목원", kind: "park", icon: "🌲", lon: 126.9725, lat: 37.2865, desc: "천천·구운동 시립 식물원·호수" },
+    ],
+    "4111500000": [
+      { name: "수원화성·행궁", kind: "spot", icon: "🏛️", lon: 127.0138, lat: 37.2820, desc: "유네스코 세계유산 성곽 · 행리단길" },
+      { name: "팔달산", kind: "park", icon: "⛰️", lon: 127.0082, lat: 37.2785, desc: "수원 원도심 중심 성곽 숲길" },
+    ],
+    "4111700000": [
+      { name: "광교호수공원", kind: "lake", icon: "🏞️", lon: 127.0665, lat: 37.2828, desc: "원천·신대호수 수도권 남부 대표 호수공원" },
+      { name: "경기도청 신청사", kind: "spot", icon: "🏛️", lon: 127.0535, lat: 37.2892, desc: "광교중앙역 경기융합타운 행정 허브" },
+      { name: "삼성디지털시티", kind: "spot", icon: "🏛️", lon: 127.0558, lat: 37.2562, desc: "매탄·원천동 대규모 IT 연구단지" },
+    ],
+    "4113100000": [
+      { name: "남한산성 공원", kind: "park", icon: "⛰️", lon: 127.1655, lat: 37.4585, desc: "단대·산성동 유네스코 도립공원" },
+      { name: "위례수변공원", kind: "park", icon: "🌲", lon: 127.1415, lat: 37.4685, desc: "창곡동 위례신도시 중심 녹지" },
+    ],
+    "4113300000": [
+      { name: "대원공원", kind: "park", icon: "🌲", lon: 127.1465, lat: 37.4342, desc: "하대원·성남동 도심 대형 녹지 공원" },
+      { name: "은행식물원", kind: "park", icon: "🌲", lon: 127.1665, lat: 37.4555, desc: "은행동 남한산성 자락 숲 체험원" },
+    ],
+    "4113500000": [
+      { name: "율동공원", kind: "lake", icon: "🏞️", lon: 127.1512, lat: 37.3788, desc: "분당 대표 대형 저수지 호수공원" },
+      { name: "분당중앙공원", kind: "park", icon: "🌲", lon: 127.1255, lat: 37.3765, desc: "수내·서현동 분당 중심 숲 공원" },
+      { name: "판교테크노밸리", kind: "spot", icon: "🏛️", lon: 127.1088, lat: 37.4018, desc: "삼평동 대한민국 IT·AI 핵심 클러스터" },
+      { name: "탄천 수변공원", kind: "lake", icon: "🏞️", lon: 127.1155, lat: 37.3605, desc: "정자·미금동 분당 종단 자전거·산책로" },
+    ],
+    "4115000000": [
+      { name: "직동근린공원", kind: "park", icon: "🌲", lon: 127.0355, lat: 37.7375, desc: "의정부동 북한산 자락 도심 숲 공원" },
+      { name: "민락천·부용산", kind: "park", icon: "🌲", lon: 127.0885, lat: 37.7435, desc: "민락지구 수변·숲세권 산책로" },
+    ],
+    "4117100000": [
+      { name: "안양예술공원", kind: "park", icon: "🌲", lon: 126.9235, lat: 37.4185, desc: "삼성산 계곡 야외 공공예술 숲 공원" },
+      { name: "수리산", kind: "park", icon: "⛰️", lon: 126.8985, lat: 37.3735, desc: "안양·군포 서남부 대표 도립공원" },
+    ],
+    "4117300000": [
+      { name: "평촌중앙공원", kind: "park", icon: "🌲", lon: 126.9595, lat: 37.3905, desc: "평촌 신도시 중심 대형 잔디·분수 공원" },
+      { name: "학의천", kind: "lake", icon: "🏞️", lon: 126.9685, lat: 37.3982, desc: "인덕원·관양동 수변 산책로" },
+    ],
+    "4119000000": [
+      { name: "상동호수공원", kind: "lake", icon: "🏞️", lon: 126.7475, lat: 37.5015, desc: "상동 식물원 수피아·호수 산책 공원" },
+      { name: "부천중앙공원", kind: "park", icon: "🌲", lon: 126.7662, lat: 37.4955, desc: "중동 신도시 중심 숲 공원" },
+      { name: "부천자연생태공원", kind: "park", icon: "🌲", lon: 126.8115, lat: 37.5055, desc: "춘의동 식물원·무릉도원 수목원" },
+    ],
+    "4121000000": [
+      { name: "광명동굴", kind: "spot", icon: "🏛️", lon: 126.8650, lat: 37.4258, desc: "가학산 수도권 대표 동굴 테마파크" },
+      { name: "도덕산 출렁다리", kind: "park", icon: "⛰️", lon: 126.8625, lat: 37.4692, desc: "철산·광명동 숲세권 산책 명소" },
+    ],
+    "4122000000": [
+      { name: "삼성 평택캠퍼스", kind: "spot", icon: "🏛️", lon: 127.0580, lat: 37.0410, desc: "고덕국제신도시 초대형 반도체 생산거점" },
+      { name: "배다리생태공원", kind: "lake", icon: "🏞️", lon: 127.1065, lat: 37.0085, desc: "죽백·소사벌지구 호수 생태공원" },
+      { name: "평택호 관광단지", kind: "lake", icon: "🏞️", lon: 126.9255, lat: 36.9355, desc: "현덕면 호수 수변 예술공원" },
+    ],
+    "4125000000": [
+      { name: "소요산", kind: "park", icon: "⛰️", lon: 127.0795, lat: 37.9475, desc: "경기 북부 대표 단풍 명산" },
+      { name: "자연휴양림", kind: "park", icon: "🌲", lon: 127.1155, lat: 37.9025, desc: "탑동동 가족 산림 치유 숲" },
+    ],
+    "4127100000": [
+      { name: "안산갈대습지공원", kind: "park", icon: "🌲", lon: 126.8425, lat: 37.2745, desc: "사동 시화호 대규모 생태 습지공원" },
+      { name: "노적봉 폭포공원", kind: "park", icon: "🌲", lon: 126.8545, lat: 37.3195, desc: "성포동 인공폭포·장미원 도심 공원" },
+    ],
+    "4127300000": [
+      { name: "안산호수공원", kind: "lake", icon: "🏞️", lon: 126.8245, lat: 37.3025, desc: "고잔신도시 대규모 호수·갈대 공원" },
+      { name: "화랑유원지", kind: "lake", icon: "🏞️", lon: 126.8115, lat: 37.3262, desc: "초지동 경기도미술관·호수 공원" },
+    ],
+    "4128100000": [
+      { name: "북한산성", kind: "park", icon: "⛰️", lon: 126.9505, lat: 37.6565, desc: "효자동 북한산국립공원 대표 등산로" },
+      { name: "행주산성", kind: "spot", icon: "🏛️", lon: 126.8255, lat: 37.5975, desc: "한강 조망 역사 공원·수변길" },
+      { name: "스타필드·창릉천", kind: "spot", icon: "🏛️", lon: 126.8955, lat: 37.6468, desc: "삼송지구 대형 쇼핑·수변 생활권" },
+    ],
+    "4128500000": [
+      { name: "일산호수공원", kind: "lake", icon: "🏞️", lon: 126.7660, lat: 37.6562, desc: "장항동 아시아 최대급 인공 호수공원" },
+      { name: "정발산공원", kind: "park", icon: "🌲", lon: 126.7745, lat: 37.6602, desc: "일산 중심 아람누리 인접 숲 공원" },
+    ],
+    "4128700000": [
+      { name: "킨텍스", kind: "spot", icon: "🏛️", lon: 126.7458, lat: 37.6688, desc: "대화동 국제전시장 · GTX-A 킨텍스역" },
+      { name: "일산호수공원", kind: "lake", icon: "🏞️", lon: 126.7595, lat: 37.6615, desc: "주엽·대화동 호수공원 서측 진입로" },
+    ],
+    "4129000000": [
+      { name: "서울대공원", kind: "park", icon: "🌲", lon: 127.0172, lat: 37.4275, desc: "막계동 청계산 자락 대형 동물원·호수·숲" },
+      { name: "국립과천과학관", kind: "spot", icon: "🏛️", lon: 127.0055, lat: 37.4385, desc: "과천동 대형 과학문화 랜드마크" },
+      { name: "정부과천청사", kind: "spot", icon: "🏛️", lon: 126.9896, lat: 37.4265, desc: "중앙·별양동 행정·교통 핵심 거점" },
+    ],
+    "4131000000": [
+      { name: "구리한강시민공원", kind: "lake", icon: "🏞️", lon: 127.1395, lat: 37.5765, desc: "토평동 유채꽃·코스모스 한강 수변공원" },
+      { name: "동구릉", kind: "park", icon: "🌲", lon: 127.1315, lat: 37.6195, desc: "인창동 유네스코 조선왕릉 대형 숲" },
+      { name: "장자호수공원", kind: "lake", icon: "🏞️", lon: 127.1385, lat: 37.5905, desc: "교문·수택동 생태 호수 산책로" },
+    ],
+    "4136000000": [
+      { name: "물의정원", kind: "lake", icon: "🏞️", lon: 127.3055, lat: 37.5305, desc: "조안면 북한강 수변 꽃길 생태공원" },
+      { name: "다산중앙공원", kind: "park", icon: "🌲", lon: 127.1575, lat: 37.6245, desc: "다산신도시 중심 선형 녹지 공원" },
+      { name: "광릉숲", kind: "park", icon: "🌲", lon: 127.1755, lat: 37.7525, desc: "유네스코 생물권보전지역 원시림" },
+    ],
+    "4137000000": [
+      { name: "물향기수목원", kind: "park", icon: "🌲", lon: 127.0585, lat: 37.1675, desc: "수청동 경기도립 대표 생태수목원" },
+      { name: "고인돌공원", kind: "park", icon: "🌲", lon: 127.0435, lat: 37.1745, desc: "세교신도시 인접 역사·숲 공원" },
+    ],
+    "4139000000": [
+      { name: "갯골생태공원", kind: "lake", icon: "🏞️", lon: 126.7835, lat: 37.3895, desc: "장곡동 수도권 유일 내만 갯골 생태공원" },
+      { name: "배곧생명공원", kind: "park", icon: "🌲", lon: 126.7275, lat: 37.3675, desc: "배곧신도시 해안 조망 대형 공원" },
+      { name: "은계호수공원", kind: "lake", icon: "🏞️", lon: 126.7985, lat: 37.4425, desc: "은계지구 수변 산책·상권 중심" },
+    ],
+    "4141000000": [
+      { name: "철쭉동산", kind: "park", icon: "🌲", lon: 126.9255, lat: 37.3525, desc: "산본신도시 대표 봄꽃·녹지 공원" },
+      { name: "초막골생태공원", kind: "park", icon: "🌲", lon: 126.9155, lat: 37.3485, desc: "수리산 자락 가족 생태·캠핑 공원" },
+      { name: "반월호수", kind: "lake", icon: "🏞️", lon: 126.8985, lat: 37.3265, desc: "둔대동 둘레길 수변 호수공원" },
+    ],
+    "4143000000": [
+      { name: "백운호수", kind: "lake", icon: "🏞️", lon: 127.0015, lat: 37.3765, desc: "학의동 백운밸리 수변 산책·전망 호수" },
+      { name: "왕송호수", kind: "lake", icon: "🏞️", lon: 126.9495, lat: 37.3135, desc: "초평동 레일바이크·생태습지 호수" },
+      { name: "청계산", kind: "park", icon: "⛰️", lon: 127.0285, lat: 37.4025, desc: "청계동 숲세권 등산 명산" },
+    ],
+    "4145000000": [
+      { name: "미사경정공원", kind: "lake", icon: "🏞️", lon: 127.2035, lat: 37.5585, desc: "미사강변도시 한강변 대규모 호수·겹벚꽃 공원" },
+      { name: "스타필드하남", kind: "spot", icon: "🏛️", lon: 127.2238, lat: 37.5455, desc: "신장동 수도권 동부 초대형 복합쇼핑몰" },
+      { name: "검단산", kind: "park", icon: "⛰️", lon: 127.2455, lat: 37.5235, desc: "팔당호·한강 조망 대표 등산 명산" },
+    ],
+    "4146100000": [
+      { name: "에버랜드", kind: "spot", icon: "🏛️", lon: 127.2025, lat: 37.2942, desc: "포곡읍 대한민국 대표 테마파크" },
+      { name: "용인자연휴양림", kind: "park", icon: "🌲", lon: 127.2655, lat: 37.3145, desc: "모현읍 정광산 산림 휴양 공원" },
+      { name: "반도체 국가산단", kind: "spot", icon: "🏛️", lon: 127.2550, lat: 37.1850, desc: "남사·원삼 국가 반도체 메가 클러스터" },
+    ],
+    "4146300000": [
+      { name: "기흥호수공원", kind: "lake", icon: "🏞️", lon: 127.1085, lat: 37.2325, desc: "공세·하갈동 10km 순환 수변 호수공원" },
+      { name: "한국민속촌", kind: "spot", icon: "🏛️", lon: 127.1168, lat: 37.2588, desc: "보라동 전통 문화 테마파크" },
+    ],
+    "4146500000": [
+      { name: "수지생태공원", kind: "park", icon: "🌲", lon: 127.0785, lat: 37.3345, desc: "신봉·성복동 광교산 자락 생태숲" },
+      { name: "성복천·정평천", kind: "lake", icon: "🏞️", lon: 127.0825, lat: 37.3195, desc: "풍덕천·성복동 수변 산책로" },
+    ],
+    "4148000000": [
+      { name: "운정호수공원", kind: "lake", icon: "🏞️", lon: 126.7625, lat: 37.7235, desc: "운정신도시 중심 대형 호수공원" },
+      { name: "헤이리예술마을", kind: "spot", icon: "🏛️", lon: 126.6985, lat: 37.7895, desc: "탄현면 문화·예술 복합마을" },
+      { name: "임진각평화누리", kind: "park", icon: "🌲", lon: 126.7405, lat: 37.8895, desc: "문산읍 대규모 잔디 언덕·안보관광" },
+    ],
+    "4150000000": [
+      { name: "설봉공원·호수", kind: "lake", icon: "🏞️", lon: 127.4285, lat: 37.2775, desc: "관고동 이천 대표 호수·도자 예술공원" },
+      { name: "SK하이닉스", kind: "spot", icon: "🏛️", lon: 127.4885, lat: 37.2435, desc: "부발읍 반도체 핵심 생산·연구 거점" },
+    ],
+    "4155000000": [
+      { name: "안성팜랜드", kind: "park", icon: "🌲", lon: 127.1935, lat: 36.9925, desc: "공도읍 대규모 초원·체험 목장 공원" },
+      { name: "금광호수", kind: "lake", icon: "🏞️", lon: 127.3255, lat: 37.0085, desc: "금광면 박두진 문학길 수변 호수" },
+    ],
+    "4157000000": [
+      { name: "라베니체·중앙공원", kind: "lake", icon: "🏞️", lon: 126.6785, lat: 37.6435, desc: "장기동 한강신도시 수로·호수 공원" },
+      { name: "야생조류생태공원", kind: "park", icon: "🌲", lon: 126.7015, lat: 37.6585, desc: "운양동 한강변 수도권 최대 조류 생태숲" },
+      { name: "문수산성", kind: "park", icon: "⛰️", lon: 126.5485, lat: 37.7425, desc: "월곶면 강화해협 조망 산성 숲길" },
+    ],
+    "4159000000": [
+      { name: "동탄호수공원", kind: "lake", icon: "🏞️", lon: 127.1055, lat: 37.1695, desc: "동탄2신도시 남부 루나분수 대형 호수공원" },
+      { name: "동탄센트럴파크", kind: "park", icon: "🌲", lon: 127.0785, lat: 37.2045, desc: "동탄1신도시 중심 녹지 공원" },
+      { name: "융건릉", kind: "park", icon: "🌲", lon: 126.9915, lat: 37.2115, desc: "안녕동 유네스코 조선왕릉 소나무숲" },
+    ],
+    "4161000000": [
+      { name: "화담숲", kind: "park", icon: "🌲", lon: 127.2935, lat: 37.3375, desc: "도척면 단풍·모노레일 생태수목원" },
+      { name: "남한산성", kind: "park", icon: "⛰️", lon: 127.1855, lat: 37.4795, desc: "남한산성면 세계유산 산성 숲" },
+      { name: "팔당호·경안천습지", kind: "lake", icon: "🏞️", lon: 127.2985, lat: 37.4685, desc: "퇴촌면 철새·수변 생태공원" },
+    ],
+    "4163000000": [
+      { name: "옥정호수공원", kind: "lake", icon: "🏞️", lon: 127.0905, lat: 37.8265, desc: "옥정신도시 중심 대형 호수공원" },
+      { name: "나리농원", kind: "park", icon: "🌲", lon: 127.0685, lat: 37.7985, desc: "광사동 천일홍·핑크뮬리 꽃 공원" },
+      { name: "장흥유원지", kind: "park", icon: "🌲", lon: 126.9565, lat: 37.7235, desc: "장흥면 아트파크·계곡 숲 휴양지" },
+    ],
+    "4165000000": [
+      { name: "포천아트밸리", kind: "spot", icon: "🏛️", lon: 127.2365, lat: 37.9245, desc: "신북면 천주호 절벽 문화예술공원" },
+      { name: "산정호수", kind: "lake", icon: "🏞️", lon: 127.3215, lat: 38.0675, desc: "영북면 명성산 자락 대표 호수 명소" },
+      { name: "국립수목원", kind: "park", icon: "🌲", lon: 127.1685, lat: 37.7565, desc: "소흘읍 광릉숲 국가 대표 수목원" },
+    ],
+    "4167000000": [
+      { name: "신륵사·남한강", kind: "lake", icon: "🏞️", lon: 127.6545, lat: 37.2995, desc: "천송동 남한강변 천년고찰·수변공원" },
+      { name: "세종대왕릉(영릉)", kind: "park", icon: "🌲", lon: 127.6035, lat: 37.3085, desc: "세종대왕면 유네스코 왕릉 숲" },
+    ],
+    "4180000000": [
+      { name: "재인폭포", kind: "lake", icon: "🏞️", lon: 127.0925, lat: 38.0785, desc: "한탄강 세계지질공원 주상절리 폭포" },
+      { name: "전곡리유적", kind: "park", icon: "🌲", lon: 127.0655, lat: 38.0115, desc: "전곡읍 선사박물관 대규모 잔디 공원" },
+    ],
+    "4182000000": [
+      { name: "아침고요수목원", kind: "park", icon: "🌲", lon: 127.3525, lat: 37.7445, desc: "상면 축령산 자락 사계절 정원 수목원" },
+      { name: "자라섬", kind: "park", icon: "🌲", lon: 127.5155, lat: 37.8135, desc: "가평읍 북한강 재즈·꽃정원 생태섬" },
+      { name: "청평호", kind: "lake", icon: "🏞️", lon: 127.4385, lat: 37.7325, desc: "청평면 북한강 수변 휴양 호수" },
+    ],
+    "4183000000": [
+      { name: "두물머리·세미원", kind: "lake", icon: "🏞️", lon: 127.3165, lat: 37.5335, desc: "양서면 남·북한강 합류 연꽃정원 명소" },
+      { name: "용문산·용문사", kind: "park", icon: "⛰️", lon: 127.5715, lat: 37.5495, desc: "용문면 천년 은행나무 산림 휴양지" },
+      { name: "들꽃수목원", kind: "park", icon: "🌲", lon: 127.4695, lat: 37.4955, desc: "양평읍 남한강변 야생화 생태정원" },
+    ],
+  });
+
   function esc(v) {
     // R20-P2-01: 비정상 객체({toString:null})·심볼의 암묵적 원시 변환 TypeError 원천 차단!
     if (v == null || typeof v === "object" || typeof v === "symbol") return "";
@@ -4210,22 +4534,26 @@
       return md5Bucket16(code);
     };
     const isValidShardEntry = (keyCode, entry, bucketCheck, tagCheck, runIdCheck) => {
-      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
-      const eKb = typeof entry.kb_code === "string" ? entry.kb_code.trim() : "";
-      const eBkt = typeof entry.detail_bucket === "string" ? entry.detail_bucket.trim() : "";
-      const eTag = typeof entry.release_tag === "string" ? entry.release_tag.trim() : "";
-      const eRid = parseStrictRunId(entry.run_id);
-      const wantTag = tagCheck != null ? tagCheck : state.releaseTag;
-      const wantRid = runIdCheck != null ? runIdCheck : state.runId;
-      const wantBkt = bucketCheck != null ? bucketCheck : expectedBucket;
-      return (
-        eKb === String(keyCode) &&
-        eBkt === String(wantBkt) &&
-        Boolean(wantTag) &&
-        wantRid != null &&
-        eTag === String(wantTag) &&
-        eRid === Number(wantRid)
-      );
+      try {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+        const eKb = typeof entry.kb_code === "string" ? entry.kb_code.trim() : "";
+        const eBkt = typeof entry.detail_bucket === "string" ? entry.detail_bucket.trim() : "";
+        const eTag = typeof entry.release_tag === "string" ? entry.release_tag.trim() : "";
+        const eRid = parseStrictRunId(entry.run_id);
+        const wantTag = tagCheck != null ? tagCheck : state.releaseTag;
+        const wantRid = runIdCheck != null ? runIdCheck : state.runId;
+        const wantBkt = bucketCheck != null ? bucketCheck : expectedBucket;
+        return (
+          eKb === String(keyCode) &&
+          eBkt === String(wantBkt) &&
+          Boolean(wantTag) &&
+          wantRid != null &&
+          eTag === String(wantTag) &&
+          eRid === Number(wantRid)
+        );
+      } catch (_) {
+        return false;
+      }
     };
     const invalidateBucket = (bktToClear) => {
       const targetBkt = bktToClear || expectedBucket;
@@ -4264,8 +4592,7 @@
         cMeta.runId === state.runId &&
         isValidShardEntry(kbCode, cached, expectedBucket, state.releaseTag, state.runId);
       if (cacheOk) return cached;
-      delete state.detailCache[kbCode];
-      delete curMeta[kbCode];
+      invalidateBucket(expectedBucket);
     }
 
     let detail = null;
@@ -6401,6 +6728,113 @@
     }
     dongLabelCands.sort((a, b) => b.priority - a.priority);
 
+    const gMmLandmarks = svgEl("g", { class: "re-mm-landmarks", "clip-path": "url(#re-mm-clip)" });
+    const gMmLmPins = svgEl("g", { class: "re-mm-lm-pins" });
+    const gMmLmLabels = svgEl("g", { class: "re-mm-lm-labels" });
+    gMmLandmarks.appendChild(gMmLmPins);
+    gMmLandmarks.appendChild(gMmLmLabels);
+
+    // 2c. 동별 확장 지도 내부 대표 랜드마크(서울숲·석촌호수·올림픽공원·남산타워·광교호수공원·두물머리 등)
+    const mmLandmarkItems = [];
+    const localLmList = (initialKb && MINIMAP_LOCAL_LANDMARKS[initialKb]) ? MINIMAP_LOCAL_LANDMARKS[initialKb] : [];
+    const fallbackGeoLms = (!localLmList.length && _mmGeoSrc)
+      ? _mmCopyArr(_mmGeoSrc.landmarks).filter((lm) => lm && lm.kb === initialKb)
+      : [];
+    const rawLms = localLmList.length ? localLmList : fallbackGeoLms;
+    if (rawLms.length) {
+      const lmColorOf = (k) => (k === "lake" ? "#0284C7" : k === "spot" ? "#B45309" : "#15803D");
+      const lmSeen = new Set();
+      rawLms.forEach((lm) => {
+        if (!lm || typeof lm.lon !== "number" || typeof lm.lat !== "number" || !lm.name) return;
+        const nm = String(lm.name).trim();
+        if (!nm || lmSeen.has(nm)) return;
+        lmSeen.add(nm);
+        if (lm.lon < effMinLon || lm.lon > effMaxLon || lm.lat < effMinLat || lm.lat > effMaxLat) return;
+        const pt = proj(lm.lon, lm.lat);
+        let lx = pt[0], ly = pt[1];
+        if (!Number.isFinite(lx) || !Number.isFinite(ly)) return;
+        // 단지 핀 또는 지하철 역과 바짝 겹치면 9px 이격 보정 (지도 영역 내부 유지)
+        for (let tries = 0; tries < 2; tries++) {
+          let hit = false;
+          for (let pi = 0; pi < pinItems.length; pi++) {
+            const dx = lx - pinItems[pi].px, dy = ly - pinItems[pi].py;
+            const d = Math.hypot(dx, dy);
+            if (d < 10.5) {
+              const ang = d > 0.1 ? Math.atan2(dy, dx) : -Math.PI / 4;
+              lx = Math.max(10, Math.min(W - 10, pinItems[pi].px + Math.cos(ang) * 11.2));
+              ly = Math.max(10, Math.min(H - 10, pinItems[pi].py + Math.sin(ang) * 11.2));
+              hit = true;
+            }
+          }
+          for (let si = 0; si < mmStationDots.length; si++) {
+            const dx = lx - mmStationDots[si].x, dy = ly - mmStationDots[si].y;
+            const d = Math.hypot(dx, dy);
+            if (d < 7.5) {
+              const ang = d > 0.1 ? Math.atan2(dy, dx) : Math.PI / 4;
+              lx = Math.max(10, Math.min(W - 10, mmStationDots[si].x + Math.cos(ang) * 8.2));
+              ly = Math.max(10, Math.min(H - 10, mmStationDots[si].y + Math.sin(ang) * 8.2));
+              hit = true;
+            }
+          }
+          if (!hit) break;
+        }
+        const kind = lm.kind === "lake" ? "lake" : lm.kind === "spot" ? "spot" : "park";
+        const icon = lm.icon || (kind === "lake" ? "🏞️" : kind === "spot" ? "🏛️" : "🌲");
+        const desc = lm.desc ? String(lm.desc) : "지역 대표 랜드마크";
+        const lmMsg = `${icon} ${nm} · ${desc}`;
+        const lmKey = `lm:${nm}`;
+        const gLm = svgEl("g", {
+          class: `re-mm-lm-pin re-mm-lm--${kind}`,
+          transform: `translate(${lx.toFixed(2)},${ly.toFixed(2)})`,
+          tabindex: "0",
+          role: "button",
+          "aria-pressed": "false",
+          "aria-label": `${nm} 랜드마크 (${desc})`,
+          "data-mm-landmark": nm,
+        });
+        const col = lmColorOf(kind);
+        // 선명한 벡터 마름모/원 배지 (이모지 폰트 편차 없이 공원·호수·명소 구분!)
+        if (kind === "park") {
+          gLm.appendChild(svgEl("circle", { r: "3.4", fill: col, stroke: "#fff", "stroke-width": "0.95" }));
+          gLm.appendChild(svgEl("path", { d: "M0,-2.0 L1.6,0.7 L-1.6,0.7 Z M0,0.6 L0,1.9", fill: "#fff", stroke: "#fff", "stroke-width": "0.45", "stroke-linejoin": "round" }));
+        } else if (kind === "lake") {
+          gLm.appendChild(svgEl("circle", { r: "3.4", fill: col, stroke: "#fff", "stroke-width": "0.95" }));
+          gLm.appendChild(svgEl("path", { d: "M-1.7,0.4 Q-0.85,-0.9 0,0.4 T1.7,0.4", fill: "none", stroke: "#fff", "stroke-width": "0.85", "stroke-linecap": "round" }));
+        } else {
+          gLm.appendChild(svgEl("polygon", { points: "0,-3.9 3.6,0 0,3.9 -3.6,0", fill: col, stroke: "#fff", "stroke-width": "0.9" }));
+          gLm.appendChild(svgEl("circle", { r: "1.05", fill: "#fff" }));
+        }
+        gLm.appendChild(svgEl("title", null, lmMsg));
+        if (state && state.peekDongKb === detail.kb_code && state.peekDongName === lmKey) {
+          setPeekState(gLm, lmKey, lmMsg);
+        }
+        const onToggleLm = (ev) => {
+          if (svg.getAttribute("data-mm-dragging") === "1") return;
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          const willPeek = !(peekPolyEl === gLm);
+          if (willPeek) setPeekState(gLm, lmKey, lmMsg);
+          else clearPeekState();
+          setMmStatus(activeBaseStatus());
+        };
+        gLm.addEventListener("mouseenter", () => setMmStatus(lmMsg));
+        gLm.addEventListener("mouseleave", () => setMmStatus(activeBaseStatus()));
+        gLm.addEventListener("focus", () => setMmStatus(lmMsg));
+        gLm.addEventListener("blur", () => setMmStatus(activeBaseStatus()));
+        gLm.addEventListener("click", onToggleLm);
+        gLm.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onToggleLm(ev); }
+          else if (ev.key === "Escape" && peekPolyEl === gLm) {
+            ev.preventDefault();
+            if (typeof ev.stopPropagation === "function") ev.stopPropagation();
+            clearPeekState();
+            setMmStatus(defaultStatusLabel);
+          }
+        });
+        gMmLmPins.appendChild(gLm);
+        mmLandmarkItems.push({ g: gLm, x: lx, y: ly, name: nm, kind });
+      });
+    }
+
     const gDongLabels = svgEl("g", { class: "re-mm-dong-labels" });
     const gAnchors = svgEl("g");
     const gPins = svgEl("g");
@@ -6532,7 +6966,8 @@
       pinGroups.push({ g, item });
     });
 
-    // gInner 자식 순서 엄수: polygons -> river -> gDongLabels -> gAnchors -> gPins(length-2) -> gCallouts(length-1)
+    // gInner 자식 순서 엄수: polygons -> river -> subway -> gMmLandmarks -> gDongLabels(len-4) -> gAnchors(len-3) -> gPins(len-2) -> gCallouts(len-1)
+    if (mmLandmarkItems.length) gInner.appendChild(gMmLandmarks);
     gInner.appendChild(gDongLabels);
     gInner.appendChild(gAnchors);
     gInner.appendChild(gPins);
@@ -7036,6 +7471,74 @@
           }, dc.text)
         );
       });
+
+      // 4) 동 확장 지도 내부 랜드마크(서울숲·석촌호수·올림픽공원·남산타워·두물머리 등) 아이콘 역스케일 + 비겹침 라벨!
+      if (mmLandmarkItems.length) {
+        gMmLmLabels.innerHTML = "";
+        const lmPinScale = mmK <= 1.01 ? 1.0 : Math.min(1.14, 1.0 + 0.1 * Math.log2(mmK));
+        const lmCssPx = (mmK >= 2.0 ? 10.0 : mmK >= 1.4 ? 9.4 : 8.9) * fBoost;
+        const lmScale = (lmCssPx * invPx) / 12;
+        const lmStageFs = 12 * lmScale;
+        const lmH = lmStageFs * 1.24 + 4;
+        const lmOffsets = [
+          [0, -9],
+          [0, 13],
+          [1, 3],
+          [-1, 3],
+          [0, -15],
+          [0, 19],
+          [1, -8],
+          [-1, -8],
+          [1, 11],
+          [-1, 11],
+        ];
+        mmLandmarkItems.forEach((lm) => {
+          if (mmK <= 1.01) {
+            lm.g.setAttribute("transform", `translate(${lm.x.toFixed(2)},${lm.y.toFixed(2)})`);
+          } else {
+            lm.g.setAttribute("transform", `translate(${lm.x.toFixed(2)},${lm.y.toFixed(2)}) scale(${(lmPinScale / mmK).toFixed(4)})`);
+          }
+          const [lsx, lsy] = toScr(lm.x, lm.y);
+          const lmInView = lsx >= mmVis.minX + 2 && lsx <= mmVis.maxX - 2 && lsy >= mmVis.minY + 2 && lsy <= mmVis.maxY - 2;
+          lm.g.setAttribute("tabindex", lmInView ? "0" : "-1");
+          if (lmInView) {
+            if (typeof lm.g.removeAttribute === "function") lm.g.removeAttribute("aria-hidden");
+          } else {
+            lm.g.setAttribute("aria-hidden", "true");
+            if (document && document.activeElement === lm.g && container && typeof container.focus === "function") {
+              try { container.focus({ preventScroll: true }); } catch (_) { try { container.focus(); } catch (__) {} }
+            }
+            return;
+          }
+          const ltw = mmTextW(lm.name, lmStageFs) * 1.06 + 8;
+          let picked = null;
+          for (let oi = 0; oi < lmOffsets.length; oi++) {
+            const oxSign = lmOffsets[oi][0];
+            const oyOff = lmOffsets[oi][1];
+            const cxScr = lsx + (oxSign === 0 ? 0 : oxSign * (ltw / 2 + 7));
+            const cyScr = lsy + oyOff;
+            if (cxScr - ltw / 2 < mmVis.minX + 3 || cxScr + ltw / 2 > mmVis.maxX - 3 || cyScr - lmStageFs < mmVis.minY + 3 || cyScr + 4 > mmVis.maxY - 3) continue;
+            const box = { x: cxScr - ltw / 2, y: cyScr - lmStageFs * 0.96 - 2, w: ltw, h: lmH };
+            if (!placed.some((b) => rectsOverlap(b, box))) {
+              picked = { wx: (cxScr - mmTx) / mmK, wy: (cyScr - mmTy) / mmK, box };
+              break;
+            }
+          }
+          if (!picked) return;
+          placed.push(picked.box);
+          const lCls = "re-mm-lm-lbl" + (lm.kind === "lake" ? " re-mm-lm-lbl--lake" : lm.kind === "spot" ? " re-mm-lm-lbl--spot" : "");
+          gMmLmLabels.appendChild(
+            svgEl("text", {
+              x: "0",
+              y: "0",
+              "text-anchor": "middle",
+              class: lCls,
+              transform: `translate(${picked.wx.toFixed(2)},${picked.wy.toFixed(2)}) scale(${(lmScale / mmK).toFixed(4)})`,
+              "pointer-events": "none",
+            }, lm.name)
+          );
+        });
+      }
     }
 
     renderDynamicLabelsAndZoom();
@@ -7087,6 +7590,8 @@
 
       if (isStaleRender()) return;
       container.classList.toggle("is-expanded", isExp);
+      const splitWrapMm = typeof container.closest === "function" ? container.closest(".re-modal-split") : null;
+      if (splitWrapMm && splitWrapMm.classList) splitWrapMm.classList.toggle("is-map-expanded", isExp);
       container.setAttribute("tabindex", "0");
       container.setAttribute("role", "region");
       container.setAttribute("aria-label", `${detailNameStr} 동별 확장 지도 (방향키 이동, +/− 확대, 0 초기화)`);
@@ -7099,27 +7604,40 @@
       statusTextEl.className = "re-mm-status-text";
       statusTextEl.textContent = activeBaseStatus();
       statusBar.appendChild(statusTextEl);
-      if (cleanDongPolys && cleanDongPolys.length) {
+      if ((cleanDongPolys && cleanDongPolys.length) || mmLandmarkItems.length) {
         const keyWrap = document.createElement("span");
         keyWrap.className = "re-mm-key";
-        const k1 = document.createElement("span");
-        k1.className = "re-mm-key-item";
-        const s1 = document.createElement("span");
-        s1.className = "re-mm-key-sw re-mm-key-sw--data";
-        const l1 = document.createElement("span");
-        l1.textContent = "대표 동";
-        k1.appendChild(s1);
-        k1.appendChild(l1);
-        const k2 = document.createElement("span");
-        k2.className = "re-mm-key-item";
-        const s2 = document.createElement("span");
-        s2.className = "re-mm-key-sw re-mm-key-sw--other";
-        const l2 = document.createElement("span");
-        l2.textContent = "인접 동";
-        k2.appendChild(s2);
-        k2.appendChild(l2);
-        keyWrap.appendChild(k1);
-        keyWrap.appendChild(k2);
+        if (cleanDongPolys && cleanDongPolys.length) {
+          const k1 = document.createElement("span");
+          k1.className = "re-mm-key-item";
+          const s1 = document.createElement("span");
+          s1.className = "re-mm-key-sw re-mm-key-sw--data";
+          const l1 = document.createElement("span");
+          l1.textContent = "대표 동";
+          k1.appendChild(s1);
+          k1.appendChild(l1);
+          const k2 = document.createElement("span");
+          k2.className = "re-mm-key-item";
+          const s2 = document.createElement("span");
+          s2.className = "re-mm-key-sw re-mm-key-sw--other";
+          const l2 = document.createElement("span");
+          l2.textContent = "인접 동";
+          k2.appendChild(s2);
+          k2.appendChild(l2);
+          keyWrap.appendChild(k1);
+          keyWrap.appendChild(k2);
+        }
+        if (mmLandmarkItems.length) {
+          const k3 = document.createElement("span");
+          k3.className = "re-mm-key-item";
+          const s3 = document.createElement("span");
+          s3.className = "re-mm-key-sw re-mm-key-sw--lm";
+          const l3 = document.createElement("span");
+          l3.textContent = "랜드마크";
+          k3.appendChild(s3);
+          k3.appendChild(l3);
+          keyWrap.appendChild(k3);
+        }
         statusBar.appendChild(keyWrap);
       }
       container.appendChild(statusBar);
@@ -7510,6 +8028,8 @@
         container.classList.remove("is-zoomed");
         container.classList.remove("is-expanded");
       }
+      const splitWrapErr = typeof container.closest === "function" ? container.closest(".re-modal-split") : null;
+      if (splitWrapErr && splitWrapErr.classList) splitWrapErr.classList.remove("is-map-expanded");
       if (typeof container.removeAttribute === "function") {
         container.removeAttribute("tabindex");
         container.removeAttribute("role");
@@ -7548,6 +8068,8 @@
         container.classList.remove("is-zoomed");
         container.classList.remove("is-expanded");
       }
+      const splitWrapErr = typeof container.closest === "function" ? container.closest(".re-modal-split") : null;
+      if (splitWrapErr && splitWrapErr.classList) splitWrapErr.classList.remove("is-map-expanded");
       if (typeof container.removeAttribute === "function") {
         container.removeAttribute("tabindex");
         container.removeAttribute("role");
@@ -8091,6 +8613,29 @@
     }
     remapStaleKbFromIndex();
 
+    const evictDetailAndShardBucket = (targetKb) => {
+      const regMetaSnap = state.regionsByCode && state.regionsByCode[targetKb];
+      const snapBkt = (regMetaSnap && typeof regMetaSnap.detail_bucket === "string" && regMetaSnap.detail_bucket) || md5Bucket16(targetKb);
+      if (state.shardCache && Object.prototype.hasOwnProperty.call(state.shardCache, snapBkt)) {
+        try { delete state.shardCache[snapBkt]; } catch (__) {}
+      }
+      const snapEpochs = state.shardEpoch || (state.shardEpoch = {});
+      const snapBusts = state.shardBust || (state.shardBust = {});
+      snapEpochs[snapBkt] = (snapEpochs[snapBkt] || 0) + 1;
+      snapBusts[snapBkt] = Date.now();
+      const snapMetaMap = state.detailCacheMeta || (state.detailCacheMeta = {});
+      if (state.detailCache && typeof state.detailCache === "object") {
+        Object.keys(state.detailCache).forEach((k) => {
+          const km = state.regionsByCode && state.regionsByCode[k];
+          const kbkt = (km && typeof km.detail_bucket === "string" && km.detail_bucket) || (snapMetaMap[k] && snapMetaMap[k].bucket) || md5Bucket16(k);
+          if (k === targetKb || kbkt === snapBkt) {
+            try { delete state.detailCache[k]; } catch (__) {}
+            try { delete snapMetaMap[k]; } catch (__) {}
+          }
+        });
+      }
+    };
+
     const detailMatchesConfirmedRelease = (det) => {
       if (!det || typeof det !== "object" || Array.isArray(det)) return false;
       if (!state.regionsReady || !state.releaseTag || state.runId == null) return false;
@@ -8166,11 +8711,14 @@
         throw new Error("RELEASE_MISMATCH");
       }
     } catch (err) {
+      evictDetailAndShardBucket(kbCode);
       if (state.activeDrawerPendingRefresh && state.activeDrawerPendingRefresh.seq === mySeq) {
         state.activeDrawerPendingRefresh = null;
       }
       // R21-P2-05: 실제 취소(ctrl.signal.aborted)·순번 대체만 무시하고, 라이브 소유자의 스트림 AbortError는 정상 복구 UI(다시 시도)로 연결!
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
+      _activeDrawerSnapshot = null;
+      _activeDrawerSnapshotKb = null;
       state.onDrawerDongCorrupt = null;
       state.activeDrawerRelease = null;
       state.activeDrawerDongRetrySeq = null;
@@ -8234,26 +8782,7 @@
         throw new Error("INVALID_DETAIL_SNAPSHOT");
       }
     } catch (_) {
-      const regMetaSnap = state.regionsByCode && state.regionsByCode[kbCode];
-      const snapBkt = (regMetaSnap && typeof regMetaSnap.detail_bucket === "string" && regMetaSnap.detail_bucket) || md5Bucket16(kbCode);
-      if (state.shardCache && Object.prototype.hasOwnProperty.call(state.shardCache, snapBkt)) {
-        try { delete state.shardCache[snapBkt]; } catch (__) {}
-      }
-      const snapEpochs = state.shardEpoch || (state.shardEpoch = {});
-      const snapBusts = state.shardBust || (state.shardBust = {});
-      snapEpochs[snapBkt] = (snapEpochs[snapBkt] || 0) + 1;
-      snapBusts[snapBkt] = Date.now();
-      const snapMetaMap = state.detailCacheMeta || (state.detailCacheMeta = {});
-      if (state.detailCache && typeof state.detailCache === "object") {
-        Object.keys(state.detailCache).forEach((k) => {
-          const km = state.regionsByCode && state.regionsByCode[k];
-          const kbkt = (km && typeof km.detail_bucket === "string" && km.detail_bucket) || (snapMetaMap[k] && snapMetaMap[k].bucket) || md5Bucket16(k);
-          if (k === kbCode || kbkt === snapBkt) {
-            try { delete state.detailCache[k]; } catch (__) {}
-            try { delete snapMetaMap[k]; } catch (__) {}
-          }
-        });
-      }
+      evictDetailAndShardBucket(kbCode);
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) return;
       _activeDrawerSnapshot = null;
       _activeDrawerSnapshotKb = null;
@@ -8358,58 +8887,64 @@
     const ddTxt = detail.dd_2y_pct == null ? "—" : `${Number(detail.dd_2y_pct).toFixed(1)}%`;
 
     body.innerHTML = `
-      <div class="re-kpi-grid">
-        <div class="re-kpi">
-          <div class="re-kpi-label">84㎡ 지역 추정 참고가 (${esc(detail.price_ref_date || "2026-12")})</div>
-          <div class="re-kpi-val">${Number(detail.sale_eok).toFixed(2)}억</div>
-          <div class="re-kpi-sub">평당 약 ${Number(detail.pyeong_man).toLocaleString()}만 · <span class="${wowCls}">KB 주간 ${esc(wowTxt)}</span></div>
-        </div>
-        <div class="re-kpi">
-          <div class="re-kpi-label">전세 참고 · 비율 · 갭</div>
-          <div class="re-kpi-val">${Number(detail.jeonse_eok).toFixed(2)}억 <span style="font-size:.88rem;font-weight:650;">(${Number(detail.jeonse_ratio).toFixed(1)}%)</span></div>
-          <div class="re-kpi-sub">갭 ${Number(detail.gap_eok).toFixed(1)}억 · <span class="${jWowCls}">KB 전세 ${esc(jWowTxt)}</span></div>
-        </div>
-        <div class="re-kpi">
-          <div class="re-kpi-label">KB 실측 1년 · 2년 고점 대비</div>
-          <div class="re-kpi-val">${esc(y1Txt)}</div>
-          <div class="re-kpi-sub">4주 ${esc(m1Txt)} · 2년 고점比 ${esc(ddTxt)}</div>
-        </div>
-        <div class="re-kpi">
-          <div class="re-kpi-label">업무지구 출퇴근 · 내 예산 매칭</div>
-          <div class="re-kpi-sub" style="margin-top:0;margin-bottom:5px;">강남 ${esc(detail.commute_gbd)}분 · 광화문 ${esc(detail.commute_cbd)}분 · 여의도 ${esc(detail.commute_ybd)}분</div>
-          <span class="re-budget-pill ${verd.cls}">${esc(verd.txt)}</span>
-          <div class="muted" style="font-size:11px;margin-top:4px;">${fitSummaryHtml}</div>
-        </div>
-      </div>
+      <div class="re-modal-split${preSwapExpanded ? " is-map-expanded" : ""}">
+        <div class="re-modal-map-col">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <strong style="font-size:.98rem;">🗺️ 동별 확장 지도 · 랜드마크 &amp; 주요 아파트 단지 (${allCxs.length}개)</strong>
+              <span class="muted" style="font-size:11.5px;">동·지하철·랜드마크·단지 연동</span>
+            </div>
+            <div id="re-dongs-fallback-slot">${seoulDongsMissingNotice}</div>
+            <div class="re-dong-minimap-box" id="re-drawer-minimap"></div>
+            <div class="re-dong-tabs" id="re-drawer-dong-tabs" style="margin-top:9px;">${dongTabsHtml}</div>
+          </div>
 
-      <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-          <strong style="font-size:.96rem;">🗺️ 동별 확장 지도 &amp; 주요 아파트 단지 (${allCxs.length}개)</strong>
-          <span class="muted" style="font-size:11.5px;">동·지하철·단지 상호 연동</span>
+          <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2);">
+            <div style="font-size:12px;font-weight:720;margin-bottom:4px;">💡 초보자 입지 한줄 요약</div>
+            <div style="font-size:13px;line-height:1.52;color:var(--ink-2);">${esc(detail.beginner_tip)}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;">${linesHtml}${hwHtml}${brHtml}</div>
+          </div>
         </div>
-        <div id="re-dongs-fallback-slot">${seoulDongsMissingNotice}</div>
-        <div class="re-dong-minimap-box" id="re-drawer-minimap"></div>
-        <div class="re-dong-tabs" id="re-drawer-dong-tabs" style="margin-top:9px;">${dongTabsHtml}</div>
-      </div>
 
-      <div id="re-drawer-complex-cards" style="display:grid;gap:10px;"></div>
+        <div class="re-modal-info-col">
+          <div class="re-kpi-grid">
+            <div class="re-kpi">
+              <div class="re-kpi-label">84㎡ 지역 추정 참고가 (${esc(detail.price_ref_date || "2026-12")})</div>
+              <div class="re-kpi-val">${Number(detail.sale_eok).toFixed(2)}억</div>
+              <div class="re-kpi-sub">평당 약 ${Number(detail.pyeong_man).toLocaleString()}만 · <span class="${wowCls}">KB 주간 ${esc(wowTxt)}</span></div>
+            </div>
+            <div class="re-kpi">
+              <div class="re-kpi-label">전세 참고 · 비율 · 갭</div>
+              <div class="re-kpi-val">${Number(detail.jeonse_eok).toFixed(2)}억 <span style="font-size:.88rem;font-weight:650;">(${Number(detail.jeonse_ratio).toFixed(1)}%)</span></div>
+              <div class="re-kpi-sub">갭 ${Number(detail.gap_eok).toFixed(1)}억 · <span class="${jWowCls}">KB 전세 ${esc(jWowTxt)}</span></div>
+            </div>
+            <div class="re-kpi">
+              <div class="re-kpi-label">KB 실측 1년 · 2년 고점 대비</div>
+              <div class="re-kpi-val">${esc(y1Txt)}</div>
+              <div class="re-kpi-sub">4주 ${esc(m1Txt)} · 2년 고점比 ${esc(ddTxt)}</div>
+            </div>
+            <div class="re-kpi">
+              <div class="re-kpi-label">업무지구 출퇴근 · 내 예산 매칭</div>
+              <div class="re-kpi-sub" style="margin-top:0;margin-bottom:5px;">강남 ${esc(detail.commute_gbd)}분 · 광화문 ${esc(detail.commute_cbd)}분 · 여의도 ${esc(detail.commute_ybd)}분</div>
+              <span class="re-budget-pill ${verd.cls}">${esc(verd.txt)}</span>
+              <div class="muted" style="font-size:11px;margin-top:4px;">${fitSummaryHtml}</div>
+            </div>
+          </div>
 
-      <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2);">
-        <div style="font-size:12px;font-weight:720;margin-bottom:4px;">💡 초보자 입지 한줄 요약</div>
-        <div style="font-size:13px;line-height:1.52;color:var(--ink-2);">${esc(detail.beginner_tip)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;">${linesHtml}${hwHtml}${brHtml}</div>
-      </div>
+          <div id="re-drawer-complex-cards" style="display:grid;gap:10px;"></div>
 
-      <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2);">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px;">
-          <strong style="font-size:.92rem;">📈 KB부동산 실측 52주 매매·전세 지수</strong>
-          <span style="font-size:12px;white-space:nowrap;"><span class="re-trend-leg-sale">— 매매</span> · <span class="re-trend-leg-jeonse">-- 전세</span></span>
+          <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px;">
+              <strong style="font-size:.92rem;">📈 KB부동산 실측 52주 매매·전세 지수</strong>
+              <span style="font-size:12px;white-space:nowrap;"><span class="re-trend-leg-sale">— 매매</span> · <span class="re-trend-leg-jeonse">-- 전세</span></span>
+            </div>
+            ${render52wTrendSvg(detail)}
+          </div>
+
+          <div class="muted" style="font-size:11.5px;line-height:1.48;">
+            ※ 주간 변동률·52주 시계열은 KB부동산 데이터허브 실측 지수이며, 구·동·단지별 84㎡ 가격은 기준일(${esc(detail.price_ref_date || "2026-12")}) 큐레이션 기준가에 KB 최근 4주 변동률(±8% 상한)을 연동한 <strong>입문 참고가</strong>입니다. 실제 매수·전세 계약 전 네이버 부동산·국토부 실거래가 공개시스템에서 동·층·향별 시세를 직접 확인하세요.
+          </div>
         </div>
-        ${render52wTrendSvg(detail)}
-      </div>
-
-      <div class="muted" style="font-size:11.5px;line-height:1.48;">
-        ※ 주간 변동률·52주 시계열은 KB부동산 데이터허브 실측 지수이며, 구·동·단지별 84㎡ 가격은 기준일(${esc(detail.price_ref_date || "2026-12")}) 큐레이션 기준가에 KB 최근 4주 변동률(±8% 상한)을 연동한 <strong>입문 참고가</strong>입니다. 실제 매수·전세 계약 전 네이버 부동산·국토부 실거래가 공개시스템에서 동·층·향별 시세를 직접 확인하세요.
       </div>
     `;
 
@@ -8432,7 +8967,7 @@
     _activeDrawerSnapshotKb = kbCode;
     const setActiveDrawerDongs = (binding, sig) => {
       const liveSig = getDongManifestSig(kbCode);
-      if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) {
+      if (drawer.hidden || !state.activeDrawerRelease || state.activeDrawerRelease.kbCode !== kbCode || state.activeDrawerRelease.seq !== mySeq) {
         activeSeoulPolys = null;
         activeSeoulPolysSig = "";
         return false;
@@ -8560,8 +9095,10 @@
     };
     // R20-P1-01 + R20-P2-03 + R22-P2-01 + R25 (R24-P2-01/P2-02/P2-03) + R26 (R25-P2-02): 전체 매니페스트 변경·배후 캐시 축출·1회성 예외/읽기불가 프록시/변이 게터 시 드로어 즉시 무효화 + 결함 키 즉각 제거!
     const invalidateDisplayedDrawerPolys = () => {
-      if (drawer.hidden) return false;
+      if (drawer.hidden || !state.activeDrawerRelease || state.activeDrawerRelease.kbCode !== kbCode || state.activeDrawerRelease.seq !== mySeq) return false;
+      const invReqSeq = state.drawerReqSeq;
       const newSig = getDongManifestSig(kbCode);
+      if (drawer.hidden || state.drawerReqSeq !== invReqSeq || !state.activeDrawerRelease || state.activeDrawerRelease.kbCode !== kbCode || state.activeDrawerRelease.seq !== mySeq) return false;
       const isGgKb = kbCode.startsWith("41");
       const cacheMapNow = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
       const cacheIsOwned = isOwnedDongCacheMap(cacheMapNow);
@@ -8600,6 +9137,7 @@
         (!newSig || activeSeoulPolysSig !== newSig || backingEvicted)
       );
       if (!needsClear) return false;
+      if (drawer.hidden || state.drawerReqSeq !== invReqSeq || !state.activeDrawerRelease || state.activeDrawerRelease.kbCode !== kbCode || state.activeDrawerRelease.seq !== mySeq) return false;
       setActiveDrawerDongs(null, "");
       if (shouldDropBroken) {
         safeDropDongCacheKey(isGgKb, kbCode, true);
@@ -8700,11 +9238,11 @@
           const tabSelGen = state.drawerSelectGen || 0;
           const tabMmGen = state.mmRenderGen || 0;
           const isTabDead = () => Boolean(
-            mySeq !== state.drawerReqSeq ||
             state.drawerReqSeq !== tabReqSeq ||
             drawer.hidden ||
             !state.activeDrawerRelease ||
             state.activeDrawerRelease.kbCode !== kbCode ||
+            state.activeDrawerRelease.seq !== mySeq ||
             (state.drawerSelectGen || 0) !== tabSelGen ||
             (state.mmRenderGen || 0) !== tabMmGen
           );

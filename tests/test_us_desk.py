@@ -1373,5 +1373,5 @@ def test_us_r5_deep_boundaries_and_real_execution(tmp_path):
             "runReal({ id: 'VIX', change_pct: -14.67, session: '', observed_at: '' });"
             "if (msEl.hidden !== true || msEl.textContent !== '' || moEl.hidden !== true) process.exit(2);"
         )
-        nr = subprocess.run([node_bin, "-e", node_code], capture_output=True, text=True, timeout=10)
+        nr = subprocess.run([node_bin, "-e", node_code], capture_output=True, text=True, encoding="utf-8", timeout=10)
         assert nr.returncode == 0

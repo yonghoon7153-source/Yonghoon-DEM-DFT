@@ -2487,5 +2487,5 @@ def test_codex63_r22_hardening_all_p0_p1_p2(tmp_path, monkeypatch):
             "if (fn(noCount, snap, 'run118_1') !== false) process.exit(3);\n"
             "console.log('P2_02_OK');\n"
         )
-        res_node = subprocess.run([node_bin, "-e", js_probe], capture_output=True, text=True, timeout=15, check=False)
+        res_node = subprocess.run([node_bin, "-e", js_probe], capture_output=True, text=True, encoding="utf-8", timeout=15, check=False)
         assert res_node.returncode == 0 and "P2_02_OK" in res_node.stdout, res_node.stderr

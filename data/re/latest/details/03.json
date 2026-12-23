@@ -367,8 +367,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5505,127.1467,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강동구+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   },
   "4122000000": {
     "kb_code": "4122000000",
@@ -622,7 +622,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.0157,126.9949,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=평택시+아파트+시세+실거래가",
-    "run_id": 20,
-    "release_tag": "re_run_0020_20261223"
+    "run_id": 21,
+    "release_tag": "re_run_0021_20261223"
   }
 }

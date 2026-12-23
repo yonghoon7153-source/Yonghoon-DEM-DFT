@@ -18,7 +18,7 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 import math
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -246,6 +246,113 @@ def _fit_font_size(
         if tw <= max_w and th <= max_h:
             return f, sz
     return ImageFont.truetype(str(font_path), min_size), min_size
+
+
+def _fit_font_size_in_mask(
+    text: str,
+    font_path: Path,
+    mask: set[tuple[int, int]],
+    fallback_center: tuple[float, float],
+    max_w: float,
+    max_h: float,
+    preferred: int,
+    *,
+    min_size: int = 10,
+    spacing: int = 5,
+    angle_deg: float = 0.0,
+    margin_px: int = 7,
+    dx: float = 0.0,
+    dy: float = 0.0,
+    lock_center: bool = False,
+) -> tuple[ImageFont.FreeTypeFont, int, tuple[float, float]]:
+    """곡선 말풍선 내부 픽셀 마스크를 margin_px만큼 안쪽으로 침식한 안전 영역에
+    모든 글자 픽셀이 100% 수납되는 최대 폰트 크기와 최적 중심 좌표를 계산합니다."""
+    if not mask:
+        f, sz = _fit_font_size(text, font_path, max_w, max_h, preferred, min_size=min_size, spacing=spacing)
+        return f, sz, fallback_center
+
+    xs = [p[0] for p in mask]
+    ys = [p[1] for p in mask]
+    pad = max(12, int(margin_px) + 6)
+    ox = min(xs) - pad
+    oy = min(ys) - pad
+    mw = (max(xs) - min(xs) + 1) + pad * 2
+    mh = (max(ys) - min(ys) + 1) + pad * 2
+
+    raw_mask_img = Image.new("L", (mw, mh), 0)
+    mpx = raw_mask_img.load()
+    for mx, my in mask:
+        mpx[mx - ox, my - oy] = 255
+
+    # Erode inward from curved bubble borders & narrow tail neck (fallback smoothly if bubble is tiny)
+    eroded_img = raw_mask_img
+    for m_try in (int(margin_px), max(4, int(margin_px) - 2), 3, 2, 1):
+        if m_try <= 0:
+            break
+        cand = raw_mask_img.filter(ImageFilter.MinFilter(size=m_try * 2 + 1))
+        if cand.getbbox() is not None:
+            eroded_img = cand
+            break
+
+    eroded_inv = ImageChops.invert(eroded_img)
+
+    # Center naturally inside the widest plump body of the eroded interior (tail is already eroded away)
+    if lock_center:
+        base_cx, base_cy = fallback_center
+    else:
+        eb = eroded_img.getbbox()
+        if eb is not None:
+            ex0, ey0, ex1, ey1 = eb
+            epx = eroded_img.load()
+            erows: list[tuple[int, int, int]] = []
+            for ry in range(ey0, ey1):
+                rlo = None
+                rhi = None
+                for rx in range(ex0, ex1):
+                    if epx[rx, ry] > 128:
+                        if rlo is None:
+                            rlo = rx
+                        rhi = rx
+                if rlo is not None and rhi is not None:
+                    erows.append((ry, rlo, rhi))
+            if erows:
+                max_erw = max(rhi - rlo + 1 for _, rlo, rhi in erows)
+                plump = [r for r in erows if (rhi := r[2]) - (rlo := r[1]) + 1 >= max_erw * 0.42] or erows
+                ecx = (min(r[1] for r in plump) + max(r[2] for r in plump)) / 2.0 + ox
+                ecy = (min(r[0] for r in plump) + max(r[0] for r in plump)) / 2.0 + oy
+                base_cx = ecx + dx
+                base_cy = ecy + dy
+            else:
+                base_cx, base_cy = fallback_center
+        else:
+            base_cx, base_cy = fallback_center
+
+    offsets = [(0.0, 0.0)] if lock_center else [
+        (0.0, 0.0), (0.0, -2.0), (0.0, 2.0), (0.0, -4.0), (0.0, 4.0),
+        (-2.0, 0.0), (2.0, 0.0), (-3.0, -2.0), (3.0, -2.0), (-3.0, 2.0), (3.0, 2.0),
+    ]
+    probe = ImageDraw.Draw(Image.new("L", (10, 10), 0))
+    for sz in range(preferred, min_size - 1, -1):
+        f = ImageFont.truetype(str(font_path), sz)
+        bbox = probe.multiline_textbbox((0, 0), text, font=f, align="center", spacing=spacing)
+        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        if tw > max_w or th > max_h:
+            continue
+        for ndx, ndy in offsets:
+            tcx = base_cx + ndx
+            tcy = base_cy + ndy
+            txt_l = Image.new("L", (mw, mh), 0)
+            td = ImageDraw.Draw(txt_l)
+            tx = (tcx - ox) - tw / 2.0 - bbox[0]
+            ty = (tcy - oy) - th / 2.0 - bbox[1]
+            td.multiline_text((tx, ty), text, font=f, fill=255, align="center", spacing=spacing)
+            if abs(angle_deg) > 0.05:
+                txt_l = txt_l.rotate(angle_deg, resample=Image.BICUBIC, center=(tcx - ox, tcy - oy), expand=False)
+            _, max_out = ImageChops.multiply(txt_l, eroded_inv).getextrema()
+            if max_out <= 24:
+                return f, sz, (tcx, tcy)
+
+    return ImageFont.truetype(str(font_path), min_size), min_size, (base_cx, base_cy)
 
 
 def _find_bottom_frame_y(rgb_img: Image.Image) -> int:
@@ -505,6 +612,7 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
         preferred_size = int(b.get("font_size", 21))
         font_p = resolve_font(b.get("weight", "comic"))
 
+        mask_for_fit: set[tuple[int, int]] | None = None
         if wipe_mode == "flood":
             seed = tuple(b["seed"])
             mask, body_box = _flood_bubble_interior(
@@ -513,6 +621,7 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
                 white_thresh=int(b.get("white_thresh", 225)),
                 max_radius=int(b.get("max_radius", 240)),
             )
+            mask_for_fit = mask
             px_rgba = img.load()
             for mx, my in mask:
                 px_rgba[mx, my] = fill_bg
@@ -533,19 +642,39 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
             max_w = float(b.get("max_w", 240))
             max_h = float(b.get("max_h", 90))
 
-        if b.get("center"):
+        explicit_center = bool(b.get("center"))
+        if explicit_center:
             cx, cy = b["center"]
 
-        font_obj, used_sz = _fit_font_size(
-            text,
-            font_p,
-            max_w,
-            max_h,
-            preferred_size,
-            min_size=int(b.get("min_size", 10)),
-            spacing=spacing,
-        )
-        draw_rotated_multiline(img, text, font_obj, ink, (cx, cy), angle_deg=float(b.get("angle", 0.0)), spacing=spacing)
+        angle_deg = float(b.get("angle", 0.0))
+        if mask_for_fit is not None and b.get("mask_fit", True):
+            font_obj, used_sz, (cx, cy) = _fit_font_size_in_mask(
+                text,
+                font_p,
+                mask_for_fit,
+                (cx, cy),
+                max_w,
+                max_h,
+                preferred_size,
+                min_size=int(b.get("min_size", 10)),
+                spacing=spacing,
+                angle_deg=angle_deg,
+                margin_px=int(b.get("margin_px", 7)),
+                dx=float(b.get("dx", 0)),
+                dy=float(b.get("dy", 0)),
+                lock_center=explicit_center,
+            )
+        else:
+            font_obj, used_sz = _fit_font_size(
+                text,
+                font_p,
+                max_w,
+                max_h,
+                preferred_size,
+                min_size=int(b.get("min_size", 10)),
+                spacing=spacing,
+            )
+        draw_rotated_multiline(img, text, font_obj, ink, (cx, cy), angle_deg=angle_deg, spacing=spacing)
         applied_bubbles.append({"idx": idx, "size": used_sz, "center": [round(cx, 1), round(cy, 1)]})
 
     # Optional crisp prop labels (phones, buttons, popups — supports feathered seamless blending & gradient)

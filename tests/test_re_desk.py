@@ -663,7 +663,7 @@ def test_node_js_re_rules_per_region_ltv_and_200_rounding_parity():
       jsRound2, jsNeg3,
     }}));
     """
-    proc = subprocess.run([node, "-"], input=js_script, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    proc = subprocess.run([node, "-"], input=js_script, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
     res = json.loads(proc.stdout)
     assert res["mism"] == 0
     assert res["defaultBudget"] is None
@@ -1214,7 +1214,7 @@ def test_r4_node_re_map_gen_guard_pins_130_and_partial_live_rates():
     })();
     """
     env = {**os.environ, "RE_ACTIVE_DIR": str(RC.active_release_dir())}
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, check=True)
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", check=True)
     res = json.loads(proc.stdout)
     assert res["wrongKbErr"] == "REGION_CODE_MISMATCH"
     assert res["arrayRunIdParsed"] is None
@@ -1553,7 +1553,7 @@ def test_r6_p1_4_node_static_shard_cache_eviction_and_first_retry_recovery():
       }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
     res = json.loads(proc.stdout)
     assert res["firstErr"] == "REGION_CODE_MISMATCH"
     assert res["shardAfterFail"] is False
@@ -1829,7 +1829,7 @@ def test_r7_p1_4_node_concurrent_same_bucket_delayed_response_and_cache_bust():
       }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
     res = json.loads(proc.stdout)
     assert res["err1"] == "REGION_CODE_MISMATCH"
     assert res["mapoErr"] == "CORRUPT_SHARD_PAYLOAD"
@@ -2354,7 +2354,7 @@ def test_r8_p1_5_node_detail_cache_epoch_and_http_json_error_first_retry():
       }));
     })();
     """
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, check=True)
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", check=True)
     res = json.loads(proc.stdout)
     assert res["case1Price"] == 17.6 and res["case1Cache"] == 17.6
     assert res["case2DelayedPrice"] == 17.6 and res["case2Price"] == 17.6 and res["case2Cache"] == 17.6
@@ -9071,7 +9071,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
     })();
     """
     env = {**os.environ, "RE_ACTIVE_DIR": str(active_dir), "RE_COMIC_21_HTML": str(c21_html_path)}
-    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, check=True)
+    proc = subprocess.run([node, "-"], input=js_probe, cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", check=True)
     res = json.loads(proc.stdout)
     assert res["initCounts"] == [1, 1, 1, 1, 1]
     assert res["retryCounts"] == [1, 1, 1, 1, 1]
