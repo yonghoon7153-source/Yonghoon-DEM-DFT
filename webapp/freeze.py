@@ -865,7 +865,12 @@ def _build_dist_unlocked() -> Path:
 
         files = [p for p in DIST.rglob("*") if p.is_file()]
         total_mb = sum(p.stat().st_size for p in files) / (1024 * 1024)
-        print(f"dist/ 빌드 완료 — 파일 {len(files)}개, 총 {total_mb:.2f} MB")
+        if hasattr(sys.stdout, "reconfigure"):
+            try:
+                sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+        print(f"dist/ 빌드 완료 - 파일 {len(files)}개, 총 {total_mb:.2f} MB")
         return DIST
     finally:
         re_pub_stack.close()

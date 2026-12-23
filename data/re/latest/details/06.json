@@ -338,8 +338,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5248,126.8553,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=양천구+아파트+시세+실거래가",
-    "run_id": 19,
-    "release_tag": "re_run_0019_20261223"
+    "run_id": 20,
+    "release_tag": "re_run_0020_20261223"
   },
   "1150000000": {
     "kb_code": "1150000000",
@@ -674,8 +674,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5616,126.8228,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강서구+아파트+시세+실거래가",
-    "run_id": 19,
-    "release_tag": "re_run_0019_20261223"
+    "run_id": 20,
+    "release_tag": "re_run_0020_20261223"
   },
   "1126000000": {
     "kb_code": "1126000000",
@@ -1002,8 +1002,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5978,127.0931,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=중랑구+아파트+시세+실거래가",
-    "run_id": 19,
-    "release_tag": "re_run_0019_20261223"
+    "run_id": 20,
+    "release_tag": "re_run_0020_20261223"
   },
   "4113300000": {
     "kb_code": "4113300000",
@@ -1276,8 +1276,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4332,127.1636,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=성남시 중원구+아파트+시세+실거래가",
-    "run_id": 19,
-    "release_tag": "re_run_0019_20261223"
+    "run_id": 20,
+    "release_tag": "re_run_0020_20261223"
   },
   "4121000000": {
     "kb_code": "4121000000",
@@ -1582,8 +1582,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4457,126.8648,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광명시+아파트+시세+실거래가",
-    "run_id": 19,
-    "release_tag": "re_run_0019_20261223"
+    "run_id": 20,
+    "release_tag": "re_run_0020_20261223"
   },
   "4111500000": {
     "kb_code": "4111500000",
@@ -1840,8 +1840,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.2772,127.0163,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=수원시 팔달구+아파트+시세+실거래가",
-    "run_id": 19,
-    "release_tag": "re_run_0019_20261223"
+    "run_id": 20,
+    "release_tag": "re_run_0020_20261223"
   },
   "4141000000": {
     "kb_code": "4141000000",
@@ -2098,7 +2098,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3432,126.9212,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=군포시+아파트+시세+실거래가",
-    "run_id": 19,
-    "release_tag": "re_run_0019_20261223"
+    "run_id": 20,
+    "release_tag": "re_run_0020_20261223"
   }
 }

@@ -1,0 +1,194 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "footer": "투자 권유가 아닙니다. · 2026-12-23 수도권 부동산 데스크",
+  "footer_size": 14,
+  "footer_rgba": [76, 82, 92, 255],
+  "bubbles": [
+    {
+      "seed": [115, 107],
+      "text": "올해 서울 청약\n6,410가구로\n+59.9%?!",
+      "font_size": 21,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [329, 132],
+      "text": "드디어 집값 숨통\n트이는 건가?!",
+      "font_size": 21,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 5
+    },
+    {
+      "seed": [517, 118],
+      "text": "청약 공고는\n늘었는데 2년 내\n입주는 줄었어.",
+      "font_size": 21,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [728, 123],
+      "text": "1,879→1,345가구!\n당장 살 집은\n더 빡빡해.",
+      "font_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [117, 504],
+      "text": "그럼 잠시\n오피스텔 월세로\n버텨볼까…",
+      "font_size": 21,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [293, 524],
+      "text": "서울 평균\n96.8만 원?!\n월세 79.1%?!",
+      "font_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [535, 508],
+      "text": "2026 10대 건설사\n도시정비 수주\n77조 2천억!",
+      "font_size": 22,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [122, 905],
+      "text": "우와! 77조면\n내년 새 아파트\n쏟아지겠네요!",
+      "font_size": 21,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [325, 895],
+      "text": "수주≠착공!\n공사비·이주\n시차가 길어요.",
+      "font_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [514, 902],
+      "text": "청약·수주는\n역대급인데\n입주·월세는…",
+      "font_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    },
+    {
+      "seed": [724, 914],
+      "text": "서울 16.42억!\n삼각김밥부터\n챙기자!",
+      "font_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.82,
+      "spacing": 4
+    }
+  ],
+  "screens": [
+    {
+      "quad": [[290.4, 234.6], [318.8, 234.7], [320.6, 291.3], [294.1, 292.2]],
+      "bg_rgba": [248, 250, 252, 255],
+      "pad_x": 3,
+      "pad_y": 5,
+      "gap": 4,
+      "badge": {
+        "text": "서울청약",
+        "size": 8,
+        "px": 4,
+        "py": 2,
+        "radius": 3,
+        "bg": [26, 77, 122, 255],
+        "fill": [255, 255, 255, 255]
+      },
+      "title": {
+        "text": "6,410가구",
+        "size": 9,
+        "weight": "bold",
+        "fill": [30, 41, 59, 255]
+      },
+      "value": {
+        "text": "+59.9%",
+        "size": 10,
+        "weight": "bold",
+        "fill": [194, 48, 48, 255]
+      }
+    },
+    {
+      "quad": [[253.4, 607.9], [349.0, 597.2], [349.0, 696.8], [253.3, 687.1]],
+      "bg_rgba": [252, 252, 249, 255],
+      "pad_x": 6,
+      "pad_y": 7,
+      "gap": 5,
+      "badge": {
+        "text": "서울 오피스텔",
+        "size": 11,
+        "px": 7,
+        "py": 3,
+        "radius": 4,
+        "bg": [30, 58, 95, 255],
+        "fill": [255, 255, 255, 255]
+      },
+      "title": {
+        "text": "평균 월세",
+        "size": 12,
+        "weight": "bold",
+        "fill": [51, 65, 85, 255]
+      },
+      "value": {
+        "text": "96.8만 원",
+        "size": 18,
+        "weight": "bold",
+        "fill": [194, 48, 48, 255]
+      },
+      "subtitle": {
+        "text": "월세 비중 79.1%",
+        "size": 10,
+        "weight": "bold",
+        "fill": [71, 85, 105, 255]
+      }
+    },
+    {
+      "quad": [[542.5, 665.7], [700.5, 665.7], [700.6, 778.2], [542.5, 773.3]],
+      "bg_rgba": [253, 253, 250, 255],
+      "pad_x": 10,
+      "pad_y": 9,
+      "gap": 6,
+      "badge": {
+        "text": "2026 도시정비",
+        "size": 13,
+        "px": 10,
+        "py": 4,
+        "radius": 5,
+        "bg": [15, 107, 87, 255],
+        "fill": [255, 255, 255, 255]
+      },
+      "title": {
+        "text": "10대 건설사 수주",
+        "size": 14,
+        "weight": "bold",
+        "fill": [51, 65, 85, 255]
+      },
+      "value": {
+        "text": "77조 2천억",
+        "size": 24,
+        "weight": "bold",
+        "fill": [24, 52, 92, 255]
+      },
+      "subtitle": {
+        "text": "압구정·여의도·목동·성수 39%",
+        "size": 11,
+        "weight": "bold",
+        "fill": [100, 116, 139, 255]
+      }
+    }
+  ]
+}

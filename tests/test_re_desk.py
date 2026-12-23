@@ -7505,10 +7505,16 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
         }
 
         // R28 (Layer-2 via live saved[0].polys & dong_manifest): R27-P2-01(지연선택 후 삭제)·P2-03(새 동 유지)·P2-04(확대 포커스 복구)·P2-08(렌더 중 닫힘 리스너 누수 0)·P2-09(매니페스트 공백패딩 즉시 차단)!
+        const cloneDongsFetch283 = (cloneGeo) => async (u) => {
+          if (cloneGeo && u.includes("capital_re.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+          if (u.includes("gyeonggi_dongs.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(gyeonggiDongs)) };
+          if (u.includes("seoul_dongs.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(seoulDongs)) };
+          return undefined;
+        };
         for (const [kb283, isGg283, expPolys283] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
           // 1) R27-P2-01 + P2-03: saved[0].polys가 2번째 동 탭을 먼저 클릭한 뒤 map[kb]를 삭제해도 2번째 동 상태를 유지한 채 0폴리곤+재시도 정합화!
           {
-            const em283a = runEnv({});
+            const em283a = runEnv({ fetch: cloneDongsFetch283(false) });
             await new Promise(r => setTimeout(r, 25));
             await em283a.win.openReRegionDrawer(kb283, null, null, null);
             const map283a = isGg283 ? em283a.win.__RE_STATE.gyeonggiDongs : em283a.win.__RE_STATE.seoulDongs;
@@ -7548,7 +7554,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           }
           // 2) R27-P2-04: Expand 포커스 후 saved[0].polys가 중첩 액션 없이 키 삭제 시 새 Expand 버튼으로 포커스 복원!
           {
-            const em283b = runEnv({});
+            const em283b = runEnv({ fetch: cloneDongsFetch283(false) });
             await new Promise(r => setTimeout(r, 25));
             await em283b.win.openReRegionDrawer(kb283, null, null, null);
             const map283b = isGg283 ? em283b.win.__RE_STATE.gyeonggiDongs : em283b.win.__RE_STATE.seoulDongs;
@@ -7576,7 +7582,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           }
           // 3) R27-P2-08: Expand 중 saved[0].polys가 closeReRegionDrawer() 호출 시 리스너 누수 0건 + resize 후에도 mmView === null 유지!
           {
-            const em283c = runEnv({});
+            const em283c = runEnv({ fetch: cloneDongsFetch283(false) });
             await new Promise(r => setTimeout(r, 25));
             await em283c.win.openReRegionDrawer(kb283, null, null, null);
             const map283c = isGg283 ? em283c.win.__RE_STATE.gyeonggiDongs : em283c.win.__RE_STATE.seoulDongs;
@@ -7603,12 +7609,7 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
           }
           // 4) R27-P2-09: saved[0].polys가 state.geo.meta.dong_manifest[kb].geom_hash에 공백을 추가해도 즉시 0폴리곤+재시도 차단!
           {
-            const em283d = runEnv({
-              fetch: async (u) => {
-                if (u.includes("capital_re.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
-                return undefined;
-              },
-            });
+            const em283d = runEnv({ fetch: cloneDongsFetch283(true) });
             await new Promise(r => setTimeout(r, 25));
             await em283d.win.openReRegionDrawer(kb283, null, null, null);
             const map283d = isGg283 ? em283d.win.__RE_STATE.gyeonggiDongs : em283d.win.__RE_STATE.seoulDongs;
