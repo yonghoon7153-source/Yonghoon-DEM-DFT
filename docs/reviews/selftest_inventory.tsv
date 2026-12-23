@@ -244,5 +244,6 @@ scripts/test_req04_f0_runner.py	--selftest	fast	none	claude	초록 약 4 s (실�
 scripts/test_req04_v8.py	--selftest	fast	none	claude	초록 약 8 s (실측 2026-12-23 · W_ad 요청4 펠릿 v8 제안 = 입계 면 · 접촉 몫 · 표 · 한 방향 누르기 · 당겨 보기 32 개 · LAMMPS 없음 · 봉인 면적 도구 대조 둘은 scipy 가 있을 때만)
 scripts/test_req04_v8_run.py	--selftest	fast	none	claude	초록 약 76 s (실측 2026-12-24 · W_ad 요청4 펠릿 v8 = 시작 · 끊김 · 이어 하기 · status · 모으기 · 판정 · 요청자 표 · 등록 글 34 개 · 망가뜨린 것 40 가지 모두 잡음 · LAMMPS 없음)
 scripts/make_req04_v8_block.py	--selftest	fast	none	claude	초록 약 31 s (실측 2026-12-24 · W_ad 요청4 펠릿 v8 붙여 넣는 블록 · 가짜 집에서 붙여 넣기부터 모으기까지 19 가지 · LAMMPS 없음)
+scripts/test_suyoung_3d_stage3.py	--selftest	fast	none	claude	초록 61/61 · 약 25 s (실측 2026-12-24 · numpy 만) — 단계 ③ 순수 SE 의 항복: 다음에 돌 런을 정하는 함수 · 멈춤 규칙 · 답을 아는 읽기 · 판정기 · 계획과 시간표가 등록 글과 같은지 · 붙일 블록이 만든 것과 같은지.  표지 없이 부르면 잡 여럿이 한 폴더에서 · 붙이기 (흉내 낸 Slurm) 까지 약 5 분 · Taichi 가 있으면 작은 침대까지 · --slow = 블록을 끝까지 약 15 분
 scripts/test_suyoung_3d_engine_v2.py	--selftest	fast	none	claude	초록 약 1 s (실측 2026-12-23 · Taichi 가 없으면 잠긴 옛 프로그램의 지문만 보고 나머지를 건너뜀 · Taichi 환경에서 빠른 것 49 개 약 1–5 분 · --slow 까지 61 개 약 8 분)
 scripts/test_suyoung_3d_w1h_hold_check.py	--selftest	fast	none	claude	초록 약 2 s (실측 2026-12-22 · 시험 17)

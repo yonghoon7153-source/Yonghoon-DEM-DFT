@@ -1,5 +1,6 @@
 # 단계 ③ 순수 SE 로 재료값 정하기 — 준비 노트 (2026-12-23 · 결과 0 건 · 등록 전)
 
+> → 12-23 밤: 실행기 · 판정기 · 붙일 글이 준비됐다.  등록할 글 = `registration_draft.md` v0.2 · 붙이는 법 `run.md` · 시험 기록 `trial.md`.  시간은 이 노트 §5 가 아니라 등록 글 §10 을 본다.
 > **지위** — `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · 등록 문서가 아니다.  차례 = `docs/reviews/suyoung_3d_foundation_20261222/roadmap.md` 의 ③.  바탕 설계 = 11-12 비준 메모 `docs/reviews/dem_redesign_direction_20261109/memo_v3_2.md` 단계 4 (L483–540).
 
 ## 1. 이미 정해진 것 (다시 묻지 않는다)

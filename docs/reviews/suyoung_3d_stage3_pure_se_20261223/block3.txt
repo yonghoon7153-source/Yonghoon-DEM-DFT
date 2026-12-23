@@ -1,0 +1,1371 @@
+set +H
+S3_REPO='<계정>/<저장소>'
+# 수영 3D 엔진 단계 ③ · 순수 SE 의 항복 — 파일 넷을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료
+# 윗줄 = 공개 저장소 이름 (코드를 정해 둔 커밋에서 받는다).  채우지 않으면 홈에 올린 stage3_code.tgz 를 쓴다
+S3_DIR="$HOME/suyoung3d_stage3_se_20261224"
+mkdir -p "$S3_DIR/logs"
+cat > "$S3_DIR/s3_tool.sh" <<'S3_S3_TOOL_SH_END'
+# s3_tool.sh — 수영 3D 단계 ③ 순수 SE 의 항복 (점검 · 제출 · 보기 · 거두기) · 개발 자료 · physics_result false
+#   bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh check                 점검만 (제출 안 함)
+#   bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh start                 점검을 다시 하고 다 통과할 때만 제출 — 카드 둘로 (start 1 · start 3 = 하나 · 셋) · 끊긴 뒤에도 같은 줄 (멈춘 데서 이어 간다)
+#   watch -n 60 bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh status    보기
+#   bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh collect               끝난 뒤 묶음 하나 (도는 중에 중간 것을 보내려면 collect partial)
+#   bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh stop                  우리 잡만: 기다리는 것은 지우고 도는 것에는 SIGTERM (상태를 저장하고 끝남) · stop 2 = 둘째 줄만
+#   다른 잡이 큐에 있어도 막지 않는다 (자리가 없으면 우리 잡이 큐에서 기다린다) · 이름이 se3_ 로 시작하지 않는 잡은 건드리지 않는다
+#   주소 · 포트 · 계정 · 노드 이름은 어디에도 찍지 않는다
+RUN=$(cd "$(dirname "$0")" && pwd)
+JOBNAME=se3
+PY=$HOME/gpu-venv/bin/python
+PART=rtx3090
+CPU_EACH=20
+QOS_GPU_MAX=5
+TIME_S=86400
+DISK_GB=40
+SAID='순수 SE 침대를 300 MPa 로 눌러 뚜껑이 멈춘 때의 안쪽 기공이 11.5 % 가 되는 항복을 찾는다.  걷기 (격자 한 칸씩 · 충전 셋) → 곧게 이은 값 → 그 값으로 확인 → 자격 다섯.  무엇을 돌지는 잡이 읽은 값을 보고 스스로 정한다'
+DEADLINE='2027-01-02 00:00:00 +0900'
+COMMIT=4fb36e8fbf0730da389ad1fb9161d0d2440c6a74
+CODE_TGZ=stage3_code.tgz
+CODE_TGZ_SHA256=1307d4d6d7fe28f1b8fe49b5e876aeca519406224d36eb81d9597251c8e4a028
+export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
+BAD=0
+ok(){ echo "  ✅ $*"; }
+bad(){ echo "  ⛔ $*"; BAD=$((BAD + 1)); }
+links_of(){ case "$1" in 1) echo 5;; 2) echo 3;; *) echo 2;; esac; }
+
+code_pins(){
+  cat <<'S3_PINS'
+4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d  scripts/suyoung_3d_engine_v2.py
+76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de  scripts/suyoung_3d_am_benchmark.py
+3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22  scripts/suyoung_3d_stage4_dev.py
+e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  scripts/additives.py
+S3_PINS
+}
+
+pins_ok(){ (cd "$RUN/code" 2> /dev/null && code_pins | sha256sum -c --quiet - > /dev/null 2>&1); }
+
+chk_code(){
+  local repo sum path t
+  if pins_ok; then ok "코드 $(code_pins | wc -l) 파일 지문 = 정해 둔 커밋"; return; fi
+  for t in "$RUN/$CODE_TGZ" "$HOME/$CODE_TGZ"; do
+    if [ -s "$t" ] && [ "$(sha256sum < "$t" | cut -c1-64)" = "$CODE_TGZ_SHA256" ]; then
+      rm -rf "$RUN/code"
+      mkdir -p "$RUN/code"
+      tar -xzf "$t" -C "$RUN/code"
+      if pins_ok; then ok "코드 묶음 $CODE_TGZ 를 풂 · 지문 맞음"; return; fi
+    fi
+  done
+  repo=$(cat "$RUN/code_source.txt" 2> /dev/null)
+  case "$repo" in
+    ''|*'<'*) bad "코드가 없음 — 블록 둘째 줄의 저장소 이름을 채우거나, 세션이 드린 $CODE_TGZ 를 홈에 올린 뒤 check 를 다시"; return;;
+  esac
+  while read -r sum path; do
+    mkdir -p "$RUN/code/$(dirname "$path")"
+    curl -fsSL --retry 3 --max-time 120 -o "$RUN/code/$path" "https://raw.githubusercontent.com/$repo/$COMMIT/$path" || { bad "공개 저장소에서 못 받음: $path"; return; }
+  done <<< "$(code_pins)"
+  if pins_ok; then ok "공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음"; else bad "받은 코드의 지문이 다름 — 바꾸지 말고 세션에 알리기"; fi
+}
+
+chk_venv(){
+  local V T P N I
+  if [ -x "$PY" ]; then :; else bad "~/gpu-venv/bin/python 없음"; return; fi
+  V=$("$PY" -c 'import importlib.metadata as m, sys; print("GPU2_VERSIONS %d.%d.%d %s %s" % (sys.version_info[0], sys.version_info[1], sys.version_info[2], m.version("numpy"), m.version("taichi")))' 2> /dev/null | grep '^GPU2_VERSIONS ' | tail -1)
+  read -r T P N I <<< "$V"
+  case "${P:-}" in 3.10.*) ;; *) bad "python 판 다름 (${P:-없음} · 기대 3.10.x)"; return;; esac
+  if [ "${N:-}" = 1.26.4 ] && [ "${I:-}" = 1.7.3 ]; then ok "gpu-venv python $P · numpy $N · taichi $I"; else bad "판 다름 (numpy ${N:-없음} · taichi ${I:-없음} · 기대 1.26.4 · 1.7.3)"; fi
+}
+
+chk_deadline(){  # 줄 하나에 잡을 몇 개까지 이어 걸 수 있나 (잡마다 한도를 다 써도 배정 안에 끝나는 만큼) → FIT
+  local now dl
+  FIT=0
+  now=$(date +%s)
+  dl=$(date -d "$DEADLINE" +%s 2> /dev/null)
+  case "$dl" in ''|*[^0-9]*) bad "배정 끝 시각을 계산하지 못함"; return;; esac
+  if [ "$dl" -gt "$now" ]; then FIT=$(((dl - now) / TIME_S)); fi
+  if [ "$FIT" -ge "$1" ]; then FIT=$1; ok "지금 + 잡 $1 개를 이어 도는 시간 < 배정 끝 (2027-01-02 00:00 KST)"
+  elif [ "$FIT" -ge 1 ]; then ok "배정 끝 (2027-01-02 00:00 KST) 까지 줄마다 잡 $FIT 개만 이어 걸 수 있다 (보통은 $1 개) — 다 못 끝날 수 있다"
+  else bad "지금 + 시간 한도가 배정 끝 (2027-01-02 00:00 KST) 을 넘음"; fi
+}
+
+chk_disk(){
+  local free
+  free=$(df -Pk "$RUN" 2> /dev/null | awk 'NR == 2 {print int($4 / 1048576)}')
+  case "$free" in ''|*[^0-9]*) bad "디스크 여유를 못 읽음"; return;; esac
+  if [ "$free" -ge "$DISK_GB" ]; then ok "디스크 여유 $free GB >= $DISK_GB GB"; else bad "디스크 여유 $free GB < $DISK_GB GB"; fi
+}
+
+read_queue(){  # Q = 우리 계정의 큐 · 실패하면 빈 것으로 읽지 않는다
+  Q=$(squeue -h -u "$USER" -o '%i|%j|%T|%q|%C|%D|%b' 2> /dev/null)
+  if [ "$?" = 0 ]; then return 0; fi
+  bad "squeue 실패 — 큐를 빈 것으로 읽지 않음"
+  return 1
+}
+in_queue(){ printf '%s\n' "$Q" | awk -F'|' -v n="$1" '$2 == n {f = 1} END {exit f ? 0 : 1}'; }
+none_running(){ printf '%s\n' "$Q" | awk -F'|' -v ours="^se3_" '$2 ~ ours {n++; if ($3 == "PENDING") w++} END {exit n > w ? 1 : 0}'; }
+ours_there(){ printf '%s\n' "$Q" | awk -F'|' -v ours="^se3_" '$2 ~ ours {f = 1} END {exit f ? 0 : 1}'; }
+
+tell_queue(){  # 알리기만 한다.  막지 않는다: 자리가 없으면 우리 잡이 큐에서 기다린다
+  printf '%s\n' "$Q" | awk -F'|' -v ours="^se3_" -v most="$QOS_GPU_MAX" '
+    NF >= 7 {
+      g = 0; s = $7
+      if (match(s, /gpu(:[A-Za-z0-9_.-]+)?[:=][0-9]+/)) { t = substr(s, RSTART, RLENGTH); sub(/.*[:=]/, "", t); g = t + 0 }
+      nn = $6 + 0; if (nn < 1) nn = 1
+      N[($2 ~ ours ? "ours" : "other") ($3 == "RUNNING" ? "run" : "wait")] += g * nn
+    }
+    END { printf "  · 이 계정의 카드 — 다른 잡: %d 장 도는 중 · %d 장 몫 기다림 / 우리 잡: %d 장 도는 중 (한도 %d 장 · 넘는 것은 큐에서 기다린다)\n", N["otherrun"], N["otherwait"], N["oursrun"], most }'
+}
+
+tell_cards(){
+  local S
+  S=$(sinfo -h -N -p "$PART" -O 'NodeList:40,StateCompact:16,CPUsState:24,Gres:48,GresUsed:64' 2> /dev/null)
+  if [ "$?" = 0 ]; then :; else echo "  · 빈 카드는 읽지 못함 (sinfo 실패 · 막지 않음)"; return; fi
+  printf '%s\n' "$S" | awk -v nc="$CPU_EACH" '
+    NF >= 5 {
+      n++; split($3, c, "/"); idle = c[2] + 0
+      tot = 0; if (match($4, /gpu(:[A-Za-z0-9_.-]+)?:[0-9]+/)) { t = substr($4, RSTART, RLENGTH); sub(/.*:/, "", t); tot = t + 0 }
+      used = 0; if (match($5, /gpu(:[A-Za-z0-9_.-]+)?:[0-9]+/)) { t = substr($5, RSTART, RLENGTH); sub(/.*:/, "", t); used = t + 0 }
+      free = ($2 == "idle" || $2 == "mix") ? tot - used : 0
+      room = int(idle / nc); if (free > room) free = room
+      F += free
+    }
+    END { printf "  · 지금 쓸 수 있는 RTX 3090 %d 장 (노드 %d 개) — 없으면 큐에서 기다린다\n", F + 0, n }'
+}
+
+run_checks(){  # $1 = 카드 몇 장으로
+  echo "--- 점검 · 단계 ③ · 카드 $1 장으로 · 잡마다 한 장 · 시간 한도 $((TIME_S / 3600)) 시간 ---"
+  echo "$SAID"
+  mkdir -p "$RUN/logs"
+  chk_code
+  chk_venv
+  chk_deadline "$(links_of "$1")"
+  chk_disk
+  read_queue || return
+  tell_queue
+  tell_cards
+}
+
+do_check(){
+  run_checks 2
+  if [ "$BAD" = 0 ]; then
+    echo "✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄 (카드 둘): bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh start"
+    return 0
+  fi
+  echo "⛔ 점검 $BAD 개 실패 — 내지 않음"
+  return 1
+}
+
+over(){ "$PY" -B "$RUN/s3_run.py" over > "$RUN/.over" 2>&1; }  # 0 = 끝났다 · 7 = 남은 런이 있다 · 그 밖 = 읽지 못함
+
+do_start(){  # 줄마다 잡 여럿을 이어 건다 (앞 잡이 어떻게 끝나든 다음이 시작한다).  무엇을 돌지는 잡이 그때그때 공유 폴더에서 집는다
+  local J k n W cards=${1:-2} sent=0
+  case "$cards" in 1|2|3) ;; *) echo "⛔ 카드 수는 1 · 2 · 3 가운데 하나"; return 2;; esac
+  run_checks "$cards"
+  if [ "$BAD" = 0 ]; then :; else echo "⛔ 점검 $BAD 개 실패 — 내지 않음"; return 1; fi
+  over
+  case "$?" in
+    0) echo "낼 것이 없음 — 끝: $(cat "$RUN/.over")"; echo "묶기: bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh collect"; return 1;;
+    7) ;;
+    *) cat "$RUN/.over"; echo "⛔ 남은 일을 읽지 못함 — 내지 않음"; return 1;;
+  esac
+  for k in $(seq 1 "$cards"); do
+    if in_queue "${JOBNAME}_$k"; then echo "  · ${JOBNAME}_$k: 이미 큐에 있음 — 그대로 둠"; continue; fi
+    W=
+    for n in $(seq 1 "$FIT"); do
+      J=$(cd "$RUN" && sbatch --parsable ${W:+--dependency=afterany:$W} --job-name="${JOBNAME}_$k" s3_job.sh "$k" 2> "$RUN/.sbatch_err")
+      J=${J%%;*}
+      case "$J" in ''|*[^0-9]*) echo "⛔ sbatch 실패 (줄 $k 의 $n 번째): $(tail -1 "$RUN/.sbatch_err" 2> /dev/null)"; echo "   이미 건 $sent 개는 그대로 간다 · 까닭을 본 뒤 같은 start 줄을 다시"; return 1;; esac
+      echo "$J $k $(date -u '+%FT%TZ') ${W:--}" >> "$RUN/jobs.txt"
+      sent=$((sent + 1))
+      if [ "$n" = 1 ]; then echo "✅ 냄: job $J (${JOBNAME}_$k)"; else echo "     이어서 job $J (job $W 다음 · 앞에서 다 끝나면 바로 끝난다)"; fi
+      W=$J
+    done
+  done
+  if [ "$sent" = 0 ]; then echo "새로 낸 것 없음 — 모두 이미 큐에 있다"; return 1; fi
+  echo "보기: watch -n 60 bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh status"
+}
+
+do_status(){
+  local k
+  echo "단계 ③ 순수 SE 의 항복 · $(date '+%m-%d %H:%M:%S') · 개발 자료"
+  BAD=0
+  if read_queue; then
+    for k in 1 2 3; do
+      if in_queue "${JOBNAME}_$k"; then
+        squeue -h -u "$USER" -n "${JOBNAME}_$k" -o '%i %T %M %l %r' 2> /dev/null | awk -v k="$k" '
+          $2 == "RUNNING" {printf "  카드 줄 %s · job %s 도는 중 %s / 한도 %s\n", k, $1, $3, $4; next}
+          {w[++n] = $1; why = $5}
+          END {if (n) printf "  카드 줄 %s · 기다리는 잡 %d 개 (%s)\n", k, n, why == "Dependency" ? "앞 잡 다음" : why}'
+      fi
+    done
+    if ours_there; then :; else echo "  큐에 우리 잡 없음 (아래에 남은 것이 있으면 같은 start 줄)"; fi
+  fi
+  "$PY" -B "$RUN/s3_run.py" status
+}
+
+do_collect(){
+  local ids target
+  read_queue || return 1
+  if [ "${1:-}" = partial ]; then :; elif ours_there; then
+    over
+    if [ "$?" = 0 ] && none_running; then
+      echo "끝났고 도는 것이 없다 → 뒤에 걸려 있던 빈 잡을 지운다"
+      drop_waiting
+    else echo "⛔ 우리 잡이 아직 큐에 있음 — 끝난 뒤 collect (중간 것을 보내려면 collect partial)"; return 1; fi
+  fi
+  if [ -s "$RUN/jobs.txt" ]; then :; else echo "⛔ 낸 기록이 없음 (jobs.txt)"; return 1; fi
+  ids=$(cut -d' ' -f1 "$RUN/jobs.txt" | paste -sd, -)
+  sacct -j "$ids" -n -X -P -o JobID,JobName,State,Elapsed,ExitCode,Submit,Start,End,AllocTRES > "$RUN/sacct.txt" 2> /dev/null
+  target=$RUN/stage3_return.tgz
+  if [ "${1:-}" = partial ]; then target=$RUN/stage3_return_partial.tgz; "$PY" -B "$RUN/s3_run.py" pack "$target" --partial; else "$PY" -B "$RUN/s3_run.py" pack "$target"; fi || { echo "⛔ 묶지 않음 (덜 끝났으면 같은 start 줄로 이어 가거나 collect partial)"; return 1; }
+  echo "✅ 가져올 묶음 하나: ~/suyoung3d_stage3_se_20261224/$(basename "$target")"
+}
+
+state_of_job(){  # $1 번호 $2 줄 → 큐에 있는 우리 잡의 상태 (번호와 이름이 둘 다 맞을 때만)
+  printf '%s\n' "$Q" | awk -F'|' -v i="$1" -v n="${JOBNAME}_$2" '$1 == i && $2 == n {print $3}'
+}
+
+drop_waiting(){  # 우리 잡 가운데 아직 시작하지 않은 것 ($1 = 한 줄만)
+  local id k rest only=${1:-}
+  while read -r id k rest; do
+    if [ -n "$only" ] && [ "$k" = "$only" ] || [ -z "$only" ]; then
+      if [ "$(state_of_job "$id" "$k")" = PENDING ]; then scancel --state=PENDING "$id" && echo "지움 (시작 전): job $id (줄 $k)"; fi
+    fi
+  done < "$RUN/jobs.txt"
+}
+
+do_stop(){
+  local id k rest only=${1:-}
+  read_queue || return 1
+  if [ -s "$RUN/jobs.txt" ]; then :; else echo "낸 기록이 없음 (jobs.txt)"; return 1; fi
+  drop_waiting "$only"                   # 기다리는 것부터: 앞 잡이 끝나면 곧바로 시작하기 때문이다
+  while read -r id k rest; do
+    if [ -n "$only" ] && [ "$k" = "$only" ] || [ -z "$only" ]; then
+      if [ "$(state_of_job "$id" "$k")" = RUNNING ]; then scancel --batch --signal=TERM "$id" && echo "SIGTERM 보냄: job $id (줄 $k) — 상태를 저장하고 끝난다 (1 분쯤)"; fi
+    fi
+  done < "$RUN/jobs.txt"
+}
+
+case "${1:-}" in
+  check) do_check;;
+  start) do_start "${2:-}";;
+  status) do_status;;
+  collect) do_collect "${2:-}";;
+  stop) do_stop "${2:-}";;
+  *) echo "쓰는 법: bash ~/suyoung3d_stage3_se_20261224/s3_tool.sh check | start [1|2|3] | status | collect [partial] | stop [1|2|3]"; exit 2;;
+esac
+S3_S3_TOOL_SH_END
+printf '#\041/bin/bash\n' > "$S3_DIR/s3_job.sh"
+cat >> "$S3_DIR/s3_job.sh" <<'S3_S3_JOB_SH_END'
+#SBATCH --job-name=se3
+#SBATCH --partition=rtx3090
+#SBATCH --qos=rtx3090-5
+#SBATCH -N 1
+#SBATCH --gres=gpu:rtx3090:1
+#SBATCH --cpus-per-task=20
+#SBATCH --mem=32G
+#SBATCH --time=24:00:00
+#SBATCH --signal=B:TERM@600
+#SBATCH --deadline=2027-01-02T00:00:00
+#SBATCH --no-requeue
+#SBATCH --output=logs/%x_%j.out
+# s3_job.sh — 수영 3D 단계 ③ 순수 SE 의 항복 · 잡 하나 (카드 한 장) · 개발 자료 · physics_result false
+#   내는 법   s3_tool.sh start 만 (손으로 sbatch 하지 말 것)
+#   하는 일   공유 폴더에서 '다음에 돌 수 있는 런' 을 하나 집어 돌리고, 끝나면 또 집는다.  집을 것이 없으면 끝난다
+#   끊기면   시간이 다 되기 10 분 전에 SIGTERM 이 온다 → 돌던 침대가 상태를 저장하고 끝난다 → 뒤에 걸린 잡이 거기서 이어 간다
+set -u
+LANE=${1:-}
+RUN=${SLURM_SUBMIT_DIR:-$PWD}
+PY=$HOME/gpu-venv/bin/python
+cd "$RUN" || { echo "실행 폴더로 못 감"; exit 3; }
+export TI_SKIP_VERSION_CHECK=ON
+export TI_OFFLINE_CACHE_FILE_PATH=$RUN/ticache/$LANE
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p "$TI_OFFLINE_CACHE_FILE_PATH"
+echo "=== stage 3 lane $LANE job ${SLURM_JOB_ID:-nojob} $(date '+%F %T') ==="
+# exec: 이 셸이 그대로 파이썬이 된다 → 줄 세우는 프로그램이 셸에 보내는 SIGTERM 을 계산이 바로 받는다 (bash 는 신호를 넘겨 주지 않는다)
+exec "$PY" -B "$RUN/s3_run.py" lane "$LANE"
+S3_S3_JOB_SH_END
+cat > "$S3_DIR/s3_run.py" <<'S3_S3_RUN_PY_END'
+"""Stage 3 of the Suyoung 3D engine: at which yield value of the solid electrolyte (SE) has a pressed bed of SE alone the porosity of the laboratory?  DEVELOPMENT_DATA_ONLY, physics_result false.
+
+The paste-in block (scripts/make_suyoung_3d_stage3_block.py) writes this file as s3_run.py into the run folder, next to plan.json; the engine of the fixed commit lies under code/.
+What is asked, the lines and the endings: docs/reviews/suyoung_3d_stage3_pure_se_20261223/registration_draft.md.
+
+  lane NAME                 one job, one card: takes the next run that may start from the shared folder, again and again, until nothing is left for it.  SIGTERM (the queue sends it
+                            before the time is up) goes on to the running bed, which saves its state; the next job goes on from there
+  over                      the ending in words; exit code 0: no run is left to start, 7: there is one
+  status                    what runs, what was read, what that means, what comes next and how long it may take
+  pack OUT.tgz [--partial]  everything but states and frames in one tar file, without the names of this machine
+  probe cuda                does Taichi compute on the card?
+  press RUN                 one run in a process of its own: press, hold until the lid stands still, read
+
+Which runs may start: walk() alone says it, from what was read so far.  It is a plain function; the judge asks it too.
+One run, one lane: every attempt at a run is a folder of its own, out/claims/RUN.1, .2, ..; the disk makes a folder only once.  An attempt ends with end.json.  One whose job has left
+the queue without that (a node went down) is taken up again from its last state.  A lane that finds a later attempt at its run was taken for dead: it lets go at once.
+A run that breaks down (the engine stops, the target is not reached, the lid does not come to rest) is done once more from the start; its pieces have the ending _2 then.
+No failure of the run, and never counted as one: a cut, a machine that went down, a crash of the program (a full disk, a card that gives up): the run goes on from its last state; a lane
+that saw a run crash twice leaves it to others and says so.  Nor is too little room for colours or lists: the engine says what it needs, its numbers do not depend on it.
+The engine is not changed.  Put around it here: the hold ends when the lid stands still; its servo looks at the mean lid pressure of about the last ten frames, not at the last one
+alone; the arithmetic is looked up after Taichi's start; the floor pressure of a frame is handed to the lid program.
+
+There is no exclamation mark in this file: it travels inside a shell block.
+"""
+import argparse
+import getpass
+import hashlib
+import importlib.metadata
+import io
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import tarfile
+import time
+
+RUN = Path(__file__).resolve().parent
+OUT, CODE = RUN / "out", RUN / "code"
+BEDS, CLAIMS = OUT / "beds", OUT / "claims"
+CUT, AT_THE_DOOR, NOT_STILL, LEFT = 75, 3, 6, 7     # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest, of 'over' while runs are left
+TEXT = (".json", ".csv", ".log", ".out", ".txt")
+CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_lid_max_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings")
+
+
+# --- the walk: what has been read so far -> what may start, or how it ends --------------------------------------------------------------------------------------------
+
+CHECK_WORDS = dict(q_cells12="자격 · 격자 12 칸 (작은 상자)", q_cells16="자격 · 격자 16 칸 (작은 상자)", q_side10="자격 · 옆 10 µm (8 칸)", q_side20="자격 · 옆 20 µm (8 칸)", q_height20="자격 · 높이 20 µm (8 칸)",
+                   q_slow="자격 · 판 반 속도", q_hold2="자격 · 유지 두 배")
+
+
+def named(run):
+    """The name of a run in words: mu05_y33_p2 -> 마찰 0.5 · 항복 0.33 · 충전 2."""
+    a, *b = run.split("_")
+    return CHECK_WORDS.get(run) or (f"확인 · 충전 {b[0][1:]}" if a == "confirm" else f"마찰 {int(a[2:]) / 10:g} · 항복 0.{b[0][1:]} · 충전 {b[1][1:]}")
+
+
+def between(a, pa, b, pb, goal):
+    """Yield at which the straight line in log(yield) through (a, pa) and (b, pb) passes the goal, to three figures."""
+    return float(f"{a * (b / a) ** (0.5 if pa == pb else (goal - pa) / (pb - pa)):.3g}")
+
+
+def walk(p, seen):
+    """The registered way (registration_draft.md 6 to 8).  p: the plan.  seen: {run: {porosity_pct: inner porosity}} of the runs that were read, {run: {failed: times}} of those that
+    broke down.  Returns runs (may start now, most urgent first), ending (None, VALUE, NOT_REACHED, HOLD), why, value_gpa, nearest_gpa, the arms, the confirmation, the checks,
+    and last: whatever comes out, no other run will open (but a second try)."""
+    w, out = p["walk"], dict(ending=None, why=[], value_gpa=None, nearest_gpa=None, runs=[], last=False, arms={}, confirm=None, checks=[])
+    grid, goal = w["grid"], w["goal_pct"]
+
+    def told(run):
+        q = seen.get(run, {}).get("porosity_pct")
+        return q if isinstance(q, (int, float)) and math.isfinite(q) else None
+    broke = lambda run: told(run) is None and seen.get(run, {}).get("failed", 0) >= w["tries"]
+    spec = lambda run, pack, sy, **k: dict(dict(run=run, pack=pack, cells=w["cells"], mu=w["mu"], sy=sy, lid="main"), **k)
+
+    def climb(name):
+        """One arm: from its start one step at a time, softer when too porous, harder when too dense, until the goal lies between two neighbours."""
+        a, mean, each = w["arms"][name], {}, {}
+        named = lambda d: {f"{grid[i]:.2f}": q for i, q in sorted(d.items())}
+        say = lambda state, **k: dict(k, state=state, mean=named(mean), each=named(each))
+        i = grid.index(a["start"])
+        while True:
+            runs = [spec(f"{name}_y{round(100 * grid[i]):02d}_{q}", q, grid[i], mu=a["mu"]) for q in a["packs"]]
+            each[i] = [told(q["run"]) for q in runs]
+            if any(broke(q["run"]) for q in runs):
+                return say("BROKE", lost=[q["run"] for q in runs if broke(q["run"])])
+            if None in each[i]:
+                return say("OPEN", runs=[q for q, v in zip(runs, each[i]) if v is None])
+            mean[i] = sum(each[i]) / len(runs)
+            pairs = [k for k in (i - 1, i) if k in mean and k + 1 in mean]
+            wrong = [k for k in pairs if mean[k] - mean[k + 1] > w["fall_pct"]]
+            if wrong and a["mu"] == w["mu"]:
+                return say("WRONG_WAY", pair=wrong[0])
+            around = [k for k in pairs if mean[k] <= goal <= mean[k + 1]]
+            if around:
+                return say("BETWEEN", pair=around[0])
+            if len(mean) >= a["most"]:
+                return say("ENOUGH")
+            i += -1 if mean[i] > goal else 1
+            if not 0 <= i < len(grid):
+                return say("END_OF_GRID", soft=i < 0)
+
+    def end(ending, *why):
+        out.update(ending=ending, why=list(why), runs=[])
+        return out
+    fell = lambda a, pa, b, pb: f"항복을 {a:g} 에서 {b:g} GPa 로 키웠는데 기공이 {pa:.2f} 에서 {pb:.2f} % 로 {pa - pb:.2f} %p 내려감 (선 {w['fall_pct']:g})"
+    main, zero = (climb(q) for q in w["arms"])
+    out["arms"] = dict(zip(w["arms"], (main, zero)))
+    also = zero.get("runs", [])
+    if main["state"] == "BROKE":
+        return end("HOLD", "기술 실패가 다시 해도 남음: " + " / ".join(map(named, main["lost"])))
+    if main["state"] == "END_OF_GRID":
+        return end("NOT_REACHED", f"격자의 {'무른' if main['soft'] else '단단한'} 끝 {grid[0] if main['soft'] else grid[-1]:.2f} GPa 에서도 평균 기공이 {goal:g} % 보다 {'크다' if main['soft'] else '작다'}")
+    if main["state"] == "OPEN":
+        out["runs"] = main["runs"] + also
+        return out
+    k = main["pair"]
+    (a, pa), (b, pb) = ((grid[j], main["mean"][f"{grid[j]:.2f}"]) for j in (k, k + 1))
+    if main["state"] == "WRONG_WAY":
+        return end("HOLD", fell(a, pa, b, pb))
+    # the goal lies between a and b: the value, its confirmation with every packing, the checks at the walked point next to it
+    value = out["value_gpa"] = between(a, pa, b, pb, goal)
+    near = out["nearest_gpa"] = min((a, b), key=lambda q: abs(math.log(q / value)))
+    base = f"{next(iter(w['arms']))}_y{round(100 * near):02d}_{w['first']}"
+    confirm = [spec(f"confirm_{q}", q, value) for q in w["arms"]["mu05"]["packs"]]
+    checks = {q["run"]: spec(q["run"], q["pack"], near, cells=q["cells"], lid=q["lid"], **(dict(of=base) if q["lid"] == "longer" else {})) for q in w["check_runs"]}
+    todo, why, got = confirm + also + list(checks.values()), [], [told(q["run"]) for q in confirm]
+    if None not in got:
+        m, (lo, hi), (least, most) = sum(got) / len(got), w["mean_pct"], w["each_pct"]
+        why += [] if lo <= m <= hi else [f"확인: 충전 셋의 평균 {m:.2f} % 가 {lo:g}–{hi:g} % 밖"]
+        why += [] if all(least <= q <= most for q in got) else [f"확인: {least:g}–{most:g} % 밖의 충전이 있음 ({' · '.join(f'{q:.2f}' for q in got)} %)"]
+        why += [fell(*q) for q in ((a, pa, value, m), (value, m, b, pb)) if q[0] < q[2] and q[1] - q[3] > w["fall_pct"]]
+        out["confirm"] = dict(mean=m, each=got, met=not why)
+    for name, q in w["checks"].items():
+        one, two = (told(base if r == "near" else r) for r in q["runs"])
+        d = None if one is None or two is None else two - one
+        out["checks"].append(dict(name=name, what=q["what"], line_pct=q["line_pct"], difference_pct=d, met=None if d is None else abs(d) <= q["line_pct"]))
+        why += [f"자격 · {q['what']}: 안쪽 기공이 {d:+.2f} %p 다름 (선 {q['line_pct']:g})"] if d is not None and abs(d) > q["line_pct"] else []
+    lost = [q["run"] for q in confirm + list(checks.values()) if broke(q["run"])]
+    why += ["기술 실패가 다시 해도 남음: " + " / ".join(map(named, lost))] if lost else []
+    if why:
+        return end("HOLD", *why)
+    left = [q for q in todo if told(q["run"]) is None]
+    if not left:
+        return end("VALUE")
+    out.update(runs=left, last=not zero["state"] == "OPEN" or len(zero["mean"]) + 1 >= w["arms"]["mu00"]["most"])
+    return out
+
+
+def outlook(p, seen):
+    """The runs still to come if the next answers are as expected (so many points of porosity per step of the grid from the last answer, or from the guess of the registration).  For the time alone."""
+    seen, todo, g = {k: dict(v) for k, v in seen.items()}, [], p["walk"]["guess"]
+    while True:
+        w = walk(p, seen)
+        if not w["runs"]:
+            return todo
+        for q in w["runs"]:
+            arm = q["run"].split("_")[0]
+            at = {float(y): m for y, m in w["arms"][arm]["mean"].items()} if arm in w["arms"] else {}
+            y = min(at, key=lambda s: abs(math.log(s / q["sy"])), default=None)
+            y0, m0 = (y, at[y]) if at else (g["yield_gpa"].get(arm, q["sy"]), p["walk"]["goal_pct"])
+            near = seen.get(f"mu05_y{round(100 * q['sy']):02d}_{p['walk']['first']}", {}).get("porosity_pct")
+            todo.append(q)
+            seen[q["run"]] = dict(porosity_pct=near if q["lid"] in ("half", "longer") else m0 + g["pct_per_step"] * math.log(q["sy"] / y0) / math.log(1.22))
+
+
+# --- when the lid stands still, and what is read then -------------------------------------------------------------------------------------------------------------------
+
+def stands_still(rows, rule):
+    """The registered rule over the last rule['steps'] steps of the hold.  rows: [steps of hold so far, mean lid pressure, mean floor pressure of the frame (MPa), porosity at its
+    end (%)], the first one for its porosity alone.  Means of lid and of floor each inside the window, the two not further apart than allowed, largest porosity less smallest."""
+    to = rows[-1][0]
+    start = to - rule["steps"]
+    out = dict(met=False, from_step=start, to_step=to)
+    if start < rows[0][0]:
+        return out
+    at = [q for q in rows if q[0] >= start]
+    lid, floor = (sum(q[k] for q in at if q[0] > start) / sum(q[0] > start for q in at) for k in (1, 2))
+    change, (lo, hi) = max(q[3] for q in at) - min(q[3] for q in at), rule["pressure_mpa"]
+    out.update(lid_mpa=lid, floor_mpa=floor, porosity_change_pct=change)
+    out["met"] = bool(lo <= lid <= hi and lo <= floor <= hi and abs(lid - floor) <= rule["apart_mpa"] and change <= rule["porosity_pct"] + 1e-12)
+    return out
+
+
+def porosities(z_um, volume_um3, height_um, side_um, cut_um):
+    """Porosity of a bed from the heights of its points above the floor and the volume each of them had before the pressing.
+    inner: the registered value, between cut_um above the floor and cut_um below the lid.  whole: between floor and lid; solid that a wall lets through counts as solid of the bed.
+    The profile (solid by height) has the two cuts among its edges: the inner value can be had from it once more."""
+    import numpy as np
+    z, v, thick = np.asarray(z_um, float), np.asarray(volume_um3, float), height_um - 2.0 * cut_um
+    if not thick > 0:
+        raise ValueError(f"a bed of {height_um:.3f} um has nothing left between the cuts")
+    n = max(1, round(thick / 0.1))
+    edges = np.concatenate([np.linspace(0.0, cut_um, 21)[:-1], np.linspace(cut_um, height_um - cut_um, n + 1)[:-1], np.linspace(height_um - cut_um, height_um, 21)])
+    solid, area, total = np.histogram(z, bins=edges, weights=v)[0], side_um ** 2, float(v.sum())
+    below, above = float(v[z < 0].sum()), float(v[z > height_um].sum())
+    return dict(height_um=float(height_um), inner_pct=100.0 * (1.0 - float(solid[20:20 + n].sum()) / (area * thick)), whole_pct=100.0 * (1.0 - total / (area * height_um)),
+                beyond_floor_pct=100.0 * below / total, beyond_lid_pct=100.0 * above / total,
+                profile=dict(side_um=float(side_um), cut_um=float(cut_um), edges_um=[round(q, 9) for q in edges.tolist()], solid_um3=[round(q, 9) for q in solid.tolist()], below_floor_um3=below, above_lid_um3=above))
+
+
+# --- the beds -----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def grains(n, side_um, seed, solid, d=1.0, clear=0.02):
+    """n grains one after the other at random places without overlap (periodic x, y); refuses when it cannot place all.  Returns centres and height (random_pack of se_bed.py)."""
+    import numpy as np
+    lx = ly = side_um
+    lz = n * math.pi / 6 * d ** 3 / (solid * lx * ly)
+    rng, P, k = np.random.default_rng(seed), np.empty((n, 3)), 0
+    for _ in range(4000 * n):
+        q = np.array([rng.uniform(0, lx), rng.uniform(0, ly), rng.uniform(d / 2 + clear, lz - d / 2 - clear)])
+        e = P[:k] - q
+        e[:, 0] -= lx * np.round(e[:, 0] / lx)
+        e[:, 1] -= ly * np.round(e[:, 1] / ly)
+        if k == 0 or (e ** 2).sum(1).min() >= (d + clear) ** 2:
+            P[k] = q
+            k += 1
+            if k == n:
+                return P, lz
+    raise SystemExit(f"REFUSED: only {k} of {n} grains placed")
+
+
+def pack_sha256(centres):
+    import numpy as np
+    return hashlib.sha256(np.ascontiguousarray(centres).tobytes()).hexdigest()
+
+
+def make_bed(eng, p, spec):
+    k, cells = p["packs"][spec["pack"]], spec["cells"]
+    c, height = grains(k["n"], k["side_um"], k["seed"], p["start_solid"])
+    if not pack_sha256(c) == k["sha256"]:
+        raise SystemExit(f"ANOTHER_PACKING: {spec['pack']}: its grains are not where the plan has them")
+    bed = eng.bed_from_bodies([eng.Sphere(tuple(q), 0.5, 0) for q in c], materials=(eng.material_se(sigma_y_gpa=spec["sy"]),), friction=[[spec["mu"]]], box_um=(k["side_um"], k["side_um"], math.ceil(height) + 1),
+                              cells_per_um=cells, lid_um=float(c[:, 2].max()) + 0.5 + 0.5 / cells)
+    bed.info.update(d_se_um=1.0, place="random", pack=spec["pack"], pack_sha256=k["sha256"], seed=k["seed"], n_se=len(c), n_am=0, cells_per_d_se=cells)
+    return bed
+
+
+def engine():
+    sys.path.insert(0, str(CODE / "scripts"))
+    import suyoung_3d_engine_v2 as eng
+    return eng
+
+
+def fast_math_here():
+    """What Taichi has in this process; None where it cannot tell."""
+    import taichi as ti
+    q = getattr(getattr(ti, "cfg", None), "fast_math", None)
+    return None if q is None else bool(q)
+
+
+def arithmetic(eng):
+    """Looks up the arithmetic right after Taichi's start and writes it into every part of the engine's receipts.  A process that was told to compute precisely and finds the
+    fast arithmetic on stops there, before its first step."""
+    start0, begin0 = eng.start, eng.RunFiles.begin
+
+    def start(*a, **k):
+        start0(*a, **k)
+        asked = os.environ.get("TI_FAST_MATH")
+        if asked and not fast_math_here() is bool(int(asked)):
+            raise SystemExit(f"OTHER_ARITHMETIC: asked for with TI_FAST_MATH={asked}, but Taichi computes with fast_math={fast_math_here()}")
+    eng.start = start
+    eng.RunFiles.begin = lambda self, head, entry: begin0(self, head, dict(entry, fast_math=fast_math_here()))
+
+
+def hold_until_still(eng, rule, mean_frames, asked_steps=None):
+    """The engine's lid program with two changes in the hold.  It ends as soon as the lid stands still (asked_steps: it lasts exactly so long instead, the check of a hold twice as long).
+    And its servo, as firm as registered, looks at a running mean of the lid pressure over about mean_frames frames (each new frame counts 1 / mean_frames).  The engine looks at the last
+    frame alone (= 1).  That is close to the edge: when the lid is 1 % short and sets out with Mach 1e-4, a solid block answers at once with 1.24 % more, a pressed pilot bed with about
+    0.9 % (8 and 12 cells), and with more than 1 % at 4 cells: there the lid began to clatter (trial.md 4).
+    What rule and servo look at stands in the state: a run that was cut goes on as if nothing had happened."""
+    class Lid(eng.LidSchedule):
+        floor = 0.0
+
+        def __init__(self, **k):
+            super().__init__(**k)
+            self.s.update(rows=[], still=None, slowed=None, early=0, mean=None)
+
+        def update(self, z, p_mean, p_max):
+            phase, slow, now_pct = self.s["phase"], self.s["slow"], 100.0 * self.porosity(z)
+            super().update(z, p_mean, p_max)
+            s = self.s
+            if phase == "load":
+                if s["slow"] and not slow:
+                    s["slowed"] = dict(step=s["load"], lid_mpa=1e3 * p_mean, porosity_pct=now_pct)
+                elif not s["slow"] and p_mean >= self.p["slow_at"] * self.p["target_gpa"]:
+                    s["early"] += 1                                                  # the old rule "not before the porosity has fallen by 5 points" kept the lid fast
+                if s["ended"] == "load":
+                    s.update(rows=[[0, None, None, now_pct]], mean=float(p_mean))
+            elif phase == "hold":
+                s["mean"] = s["p_last"] = s["mean"] + (float(p_mean) - s["mean"]) / mean_frames
+                s["rows"] = [q for q in s["rows"] if q[0] >= s["hold"] - rule["steps"]] + [[s["hold"], 1e3 * float(p_mean), 1e3 * float(Lid.floor), now_pct]]
+                s["still"] = stands_still(s["rows"], rule)
+                if asked_steps is None and s["still"]["met"] and s["phase"] == "hold":
+                    self._end("hold")
+
+        def report(self):
+            return dict(super().report(), still=self.s["still"], slowed=self.s["slowed"], early=self.s["early"], start_porosity_pct=100.0 * self.porosity0, still_rule=rule, servo_mean_frames=mean_frames, asked_hold_steps=asked_steps)
+    frame0 = eng.Engine.frame
+
+    def frame(self):
+        out = frame0(self)
+        Lid.floor = out["p_floor_gpa"]
+        return out
+    eng.LidSchedule, eng.Engine.frame = Lid, frame
+
+
+# --- files ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def read(path):
+    """A JSON file.  Another machine may be putting a new one in its place at this very moment, and a shared disk then stumbles for a second: asked again."""
+    for left in (4, 3, 2, 1, 0):
+        try:
+            return json.loads(Path(path).read_text())
+        except (OSError, ValueError):
+            if not left or not Path(path).exists():
+                raise
+            time.sleep(0.5)
+
+
+def write(path, doc):
+    """Whole or not at all (several jobs work in one folder)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    beside = path.with_name(f"{path.name}.{socket.gethostname()}.{os.getpid()}.tmp")
+    beside.write_text(doc if isinstance(doc, str) else json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    os.replace(beside, path)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for part in iter(lambda: fh.read(1 << 22), b""):
+            h.update(part)
+    return h.hexdigest()
+
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def plan():
+    return read(RUN / "plan.json")
+
+
+def ledger(run):
+    f = OUT / "runs" / f"{run}.json"
+    return read(f) if f.is_file() else dict(run=run, spec=None, status="NEW", failed=0, engine_name=run, room={}, attempts=[], states=[])
+
+
+def note(rec):
+    write(OUT / "runs" / f"{rec['run']}.json", rec)
+
+
+def reading_of(run):
+    f = OUT / "readings" / f"{run}.json"
+    return read(f) if f.is_file() else None
+
+
+def seen_so_far():
+    """What the walk asks for: the porosity of every run that was read, and how often one broke down."""
+    out = {}
+    for f in sorted((OUT / "runs").glob("*.json")):
+        rec = read(f)
+        got = reading_of(rec["run"]) if rec["status"] == "DONE" else None
+        out[rec["run"]] = dict(failed=rec["failed"], **({} if got is None else dict(porosity_pct=got["inner_pct"])))
+    return out
+
+
+def of_another_plan():
+    """What is wrong when out/ holds results of another plan (a newer block pasted over an older run): nothing of the two may be mixed."""
+    f = OUT / "plan.sha256"
+    if f.is_file() and not f.read_text().strip() == sha256(RUN / "plan.json"):
+        return "이 폴더의 out/ 에는 다른 계획으로 낸 결과가 있다 — 폴더의 이름을 바꿔 두고 블록을 다시 붙이기"
+    return None
+
+
+def receipt_of(name):
+    f = BEDS / f"{name}.json"
+    return read(f) if f.is_file() else None
+
+
+def files_of(name):
+    """Files of one run of the engine (confirm_p1, not confirm_p1_2)."""
+    return sorted(f for f in BEDS.glob(f"{name}.*") if re.fullmatch(re.escape(name) + r"\.(json|part\d+\..+)", f.name))
+
+
+def end_state(name):
+    """The state at the end of the hold (of the last part that wrote one)."""
+    found = [(int(m.group(1)), f) for f in files_of(name) for m in [re.fullmatch(re.escape(name) + r"\.part(\d+)\.state_end_hold\.npz", f.name)] if m]
+    return max(found)[1] if found else None
+
+
+def frames_of(name):
+    """All frames of a run in the order of its steps (read_frames of the engine: of a part that another went on from only those up to that state)."""
+    out = []
+    for q in receipt_of(name)["parts"]:
+        f = BEDS / q["frames"]
+        for line in f.read_text().splitlines() if f.is_file() and not q["used_to_step"] == 0 else []:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                break
+            if q["used_to_step"] is None or row["steps"] <= q["used_to_step"]:
+                out.append(row)
+    return out
+
+
+# --- one run, in a process of its own --------------------------------------------------------------------------------------------------------------------------------------
+
+def held(rec):
+    """The lid program's report of a run whose hold is over, else None."""
+    last = ((rec or {}).get("parts") or [{}])[-1].get("schedule") or {}
+    return last if last.get("ended") == "hold" else None
+
+
+ENGINE_STARTS = "--- the engine starts (its clock too)"                              # in the log of an attempt; it can come twice there: more room was needed
+
+
+def press(run):
+    """Presses the bed of a run (or goes on with it) and reads it when its lid stands still.  Exit codes: 0 read; 3, 4, 5, 128 + n of the engine; 6 the lid did not come to rest."""
+    if of_another_plan():                                                            # a newer block was pasted while the job ran
+        print(of_another_plan())
+        return 2
+    p, rec = plan(), ledger(run)
+    spec, name = rec["spec"], rec["engine_name"]
+    eng, lid, room = engine(), p["lids"]["main" if rec["spec"]["lid"] == "longer" else rec["spec"]["lid"]], dict(p["beds"][f"{spec['pack']}@{spec['cells']}"], **rec["room"])
+    arithmetic(eng)
+    steps, state, more = p["hold_most"], None, {}
+    if spec["lid"] == "longer":                                                      # the hold of another run, as long again
+        first = ledger(spec["of"])["engine_name"]
+        steps, state, more = 2 * held(receipt_of(first))["steps_hold"], end_state(first), dict(allow_change="the same hold twice as long (check of the registration)")
+        if state is None:
+            print(f"NO_STATE: the end of the hold of {spec['of']} is not there")
+            return 1
+    hold_until_still(eng, p["still"], p["servo_mean_frames"], steps if spec["lid"] == "longer" else None)
+    bed, before = make_bed(eng, p, spec), receipt_of(name)
+    if held(before) is None:
+        if before is not None and before.get("go_on_from"):
+            state = BEDS / before["go_on_from"]
+        else:
+            put_aside(name)
+        asked = steps * 6 / spec["cells"]                                            # the engine counts a hold in steps of 6 cells per SE
+        if not asked == int(asked):
+            raise SystemExit(f"HOLD_STEPS: {steps} steps are no whole number of steps at 6 cells")
+        print(ENGINE_STARTS, flush=True)
+        eng.start(p["arch"], p["threads"], room["pool_gb"])
+        try:
+            got = eng.run_bed(bed, BEDS, name=name, target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"], servo_kp=lid["servo_kp"], stop_after="hold", hold_steps=int(asked),
+                              damp_hold=p["damp_hold"], state_every_steps=p["state_every_steps"], resume=None if state is None else str(state), **more,
+                              engine_options=dict(p["engine"], n_colours=(room["colours"],), list_fraction=room["list_fraction"]))
+        except eng.EngineStop as stop:                                               # before the first step: refused, or too few colours for the bed as it is
+            print(stop)
+            return stop.exit_code
+        write(OUT / "clock" / f"{run}.{len(rec['attempts'])}.json", dict(memory_used_mib=memory_used(p["arch"]), steps=got["parts"][-1]["last_step"] - got["parts"][-1]["first_step"] + 1, s_per_step=got["parts"][-1].get("s_per_step")))
+        if got["exit_code"]:
+            print(got["status"])
+            return got["exit_code"]
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)                                    # what is left takes a minute
+    done = receipt_of(name)
+    if spec["lid"] == "longer" or held(done)["still"]["met"]:
+        write(OUT / "readings" / f"{run}.json", reading(eng, bed, p, spec, name, done))
+        return 0
+    q = held(done)["still"]
+    print(f"NOT_STILL: after {held(done)['steps_hold']} steps of hold: lid {q.get('lid_mpa', math.nan):.2f}, floor {q.get('floor_mpa', math.nan):.2f} MPa, porosity moved by {q.get('porosity_change_pct', math.nan):.3f} points in the last {p['still']['steps']}")
+    return NOT_STILL
+
+
+def put_aside(name):
+    """Leftovers of a start that was killed before its first state: the engine refuses a used name."""
+    left = files_of(name)
+    if left:
+        aside = OUT / "put_aside" / f"{name}.{int(time.time())}.{os.getpid()}"
+        aside.mkdir(parents=True)
+        for f in left:
+            os.replace(f, aside / f.name)
+
+
+def reading(eng, bed, p, spec, name, rec):
+    """The registered reading of a run whose lid stands still, from the state at the end of its hold."""
+    import numpy as np
+    path, last, report = end_state(name), rec["parts"][-1], held(rec)
+    with np.load(path, allow_pickle=False) as st:
+        if not str(st["bed"]) == bed.fingerprint(materials=False):
+            raise SystemExit(f"STATE_OF_ANOTHER_BED: {path.name}")
+        z, height, steps = (st["x"][:, 2].astype(float) - bed.z_floor) * bed.lx_um, (float(st["host"][0]) - bed.z_floor) * bed.lx_um, int(st["host"][1])
+    end = next(q for q in reversed(frames_of(name)) if q["steps"] == steps)
+    return dict(label=p["label"], physics_result=False, run=spec["run"], spec=spec, engine_name=name, plan_sha256=sha256(RUN / "plan.json"), engine_sha256=last["settings"]["code_sha256"], transfer=last["settings"]["transfer"],
+                fast_math=last.get("fast_math"), pack_sha256=rec["bed"]["pack_sha256"], bed_sha256=rec["bed_sha256"], points=rec["points"], steps=steps, steps_load=report["steps_load"], steps_hold=report["steps_hold"],
+                still=report["still"], slowed=report["slowed"], early=report["early"], start_porosity_pct=report["start_porosity_pct"], **porosities(z, bed.body_pvol[bed.body] * bed.lx_um ** 3, height, bed.lx_um, p["cut_um"]), solid_fraction=end["solid_fraction"],
+                engine_porosity_pct=100.0 * end["porosity"], state=dict(file=path.name, bytes=path.stat().st_size, sha256=sha256(path)), read=now())
+
+
+def memory_used(arch):
+    try:
+        return int(card("memory.used")[0]) if arch == "cuda" else None               # the fields are still there; nobody else is on the card
+    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+        return None
+
+
+# --- one lane: a job with one card --------------------------------------------------------------------------------------------------------------------------------------------
+
+def jobs_there():
+    """Numbers of our jobs in the queue; None when the queue does not answer sensibly (this very job must be among them)."""
+    try:
+        r = subprocess.run(["squeue", "-h", "-u", getpass.getuser(), "-o", "%i"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    ids = set(r.stdout.split())
+    return ids if r.returncode == 0 and os.environ.get("SLURM_JOB_ID", "") in ids else None
+
+
+def newest(run):
+    """(number, folder) of the newest attempt at a run; (0, None): nobody has begun it."""
+    found = [(int(d.name.rsplit(".", 1)[1]), d) for d in CLAIMS.glob(f"{run}.*") if d.name.rsplit(".", 1)[1].isdigit()]
+    return max(found, default=(0, None))
+
+
+def silent_for(d):
+    """Seconds since the last sign of life of an attempt, by the clock of the disk (machines may disagree about the time)."""
+    probe, beat = CLAIMS / f".clock.{os.getpid()}", d / "beat"
+    probe.touch()
+    t = probe.stat().st_mtime
+    probe.unlink()
+    return t - (beat if beat.exists() else d).stat().st_mtime
+
+
+def stands(p, run, ids):
+    """(number of the newest attempt at a run, how it stands): NEW, RUNNING, LOST (its job is gone and wrote no end), or the end it wrote: DONE, CUT, CRASHED, FAILED."""
+    k, d = newest(run)
+    if d is None:
+        return 0, "NEW"
+    if (d / "end.json").exists():
+        return k, read(d / "end.json")["status"]
+    job = read(d / "who.json").get("job") if (d / "who.json").exists() else None
+    if ids is not None and job:
+        return k, "RUNNING" if job in ids else "LOST"
+    return k, "LOST" if silent_for(d) > p["pace"]["lost_s"] else "RUNNING"
+
+
+def take(run, k, lane):
+    """The k-th attempt at a run for this lane, or None when another was quicker."""
+    d = CLAIMS / f"{run}.{k}"
+    CLAIMS.mkdir(parents=True, exist_ok=True)
+    try:
+        d.mkdir()
+    except FileExistsError:
+        return None
+    write(d / "who.json", dict(lane=lane, job=os.environ.get("SLURM_JOB_ID"), time=now()))
+    (d / "beat").touch()
+    return d
+
+
+def pick(p, lane, crashed):
+    """What this lane does next: (TAKE, run, number, folder, how the attempt before stands), (WAIT, words), (GO, words) or (STUCK, words).  crashed: {run: times} in the hands of this lane."""
+    w, ids = walk(p, seen_so_far()), jobs_there()
+    if w["ending"]:
+        return "GO", "끝: " + w["ending"]
+    room = shutil.disk_usage(RUN).free / 1e9
+    if room < p["disk_gb"]:
+        return "STUCK", f"디스크에 {room:.0f} GB 만 남음 ({p['disk_gb']} GB 가 있어야 런 하나를 시작한다)"
+    free, busy, left = [], [], []
+    for i, spec in enumerate(w["runs"]):
+        k, how = stands(p, spec["run"], ids)
+        if how == "RUNNING":
+            busy.append(spec["run"])
+        elif crashed.get(spec["run"], 0) >= 2:
+            left.append(spec["run"])
+        else:                                                                        # what was cut or lost first: a part of it is done already
+            free.append((not how in ("CUT", "LOST", "CRASHED"), i, k + 1, how, spec))
+    for _, _, k, how, spec in sorted(free, key=lambda q: q[:2]):
+        if how == "DONE":                                                            # its reading is on the way to this machine, or was lost: ask once more in a moment
+            time.sleep(min(5.0, p["pace"]["poll_s"]))
+            if spec["run"] in {q for q, v in seen_so_far().items() if "porosity_pct" in v}:
+                return "WAIT", f"값이 막 들어왔다: {named(spec['run'])}"
+        d = take(spec["run"], k, lane)
+        if d is not None:
+            return "TAKE", spec, k, d, how
+    if left and not busy and not free:
+        return "STUCK", "프로그램이 두 번 죽은 런만 남음: " + " / ".join(map(named, left))
+    return ("GO", "남은 런은 모두 다른 카드가 돌고 있다") if w["last"] and busy else ("WAIT", "다른 카드가 끝나야 다음 런이 정해진다: " + " / ".join(map(named, busy)))
+
+
+def more_room(message, rec):
+    """After exit code 4 the engine says what it needs; the same run goes on with more of it (its numbers do not depend on the room).  False: nothing to do."""
+    m = re.search(r"list_fraction ([\d.]+) at least, it was ([\d.]+)", message)
+    if m:
+        rec["room"]["list_fraction"] = round(max(1.3 * float(m.group(1)), 1.3 * float(m.group(2))), 2)
+        return True
+    m = re.search(r"COLOURS_NOT_ENOUGH: needed now SE (\d+); there (\d+)", message)
+    if m:
+        rec["room"]["colours"] = max(int(m.group(1)), int(m.group(2))) + 2
+    return bool(m)
+
+
+def last_words(log, n=4000):
+    f = Path(log)
+    if not f.is_file():
+        return ""
+    with open(f, "rb") as fh:
+        fh.seek(0, 2)
+        fh.seek(max(0, fh.tell() - n))
+        return fh.read().decode("utf-8", "replace")
+
+
+def attempt(p, spec, k, d, came, child):
+    """One attempt at a run: to its reading, to a failure, to a crash, to the signal, or until another lane has taken the run over.  Returns how it ended."""
+    run, rec = spec["run"], ledger(spec["run"])
+    if rec["spec"] not in (None, spec):
+        raise RuntimeError(f"{run}: the walk asks for {spec}, begun as {rec['spec']}")
+    rec.update(spec=spec, status="RUNNING")
+    env = dict(os.environ, **p["env"])
+    for folder in ("logs", "beds", "clock", "readings", "curves"):
+        (OUT / folder).mkdir(parents=True, exist_ok=True)
+    status, why = "CRASHED", "asked for more room again and again"
+    for _ in range(8):
+        log = OUT / "logs" / f"{run}.{len(rec['attempts']) + 1}.log"
+        rec["attempts"].append(dict(claim=k, job=os.environ.get("SLURM_JOB_ID"), started=now(), log=log.name, engine_name=rec["engine_name"]))
+        note(rec)
+        t0 = time.monotonic()
+        with open(log, "wb") as fh:
+            child[0] = subprocess.Popen([sys.executable, "-B", "s3_run.py", "press", run], cwd=RUN, env=env, stdout=fh, stderr=subprocess.STDOUT)
+        if came:                                                                     # the signal came while the process was being made
+            child[0].send_signal(signal.SIGTERM)
+        while True:
+            try:
+                code = child[0].wait(p["pace"]["beat_s"])
+                break
+            except subprocess.TimeoutExpired:
+                try:
+                    (d / "beat").touch()
+                    gone = (CLAIMS / f"{run}.{k + 1}").exists()
+                except OSError:                                                      # the shared disk stumbles: next time
+                    gone = False
+                if gone:                                                             # this lane was taken for dead: the run belongs to another one now
+                    child[0].kill()
+                    child[0].wait()
+                    child[0] = None
+                    print(f"[{now()}] {run}: another lane has taken it over", flush=True)
+                    return "TAKEN"
+        child[0] = None
+        rec["attempts"][-1].update(ended=now(), seconds=round(time.monotonic() - t0, 1), exit_code=code, cut=bool(came))
+        said = ((receipt_of(rec["engine_name"]) or {}).get("status") or "") + " " + last_words(log)
+        if code == 0 and reading_of(run) is not None:
+            status, why = "DONE", ""
+            break
+        if came and not code == 0:
+            status, why = "CUT", ""
+            break
+        if not (code == 4 and more_room(said, rec)):
+            told = (receipt_of(rec["engine_name"]) or {}).get("status") or ""
+            why = " · ".join(q for q in ("" if told in ("OK", "RUNNING") else told, last_words(log, 600).strip()[-300:]) if q) or f"exit code {code}"
+            status = "FAILED" if code in (3, 5, NOT_STILL) else "CRASHED"
+            break
+    rec["attempts"][-1].update(status=status, why=why)
+    if status == "FAILED":
+        rec["failed"] += 1
+    if status in ("DONE", "FAILED") and receipt_of(rec["engine_name"]) is not None:
+        write(OUT / "curves" / f"{rec['engine_name']}.csv", curve_text(frames_of(rec["engine_name"])))
+        rec["states"] = [q for q in rec["states"] if (BEDS / q["file"]).exists()] + tidy(p, spec, rec["engine_name"], status)
+    if status == "FAILED" and rec["failed"] < p["walk"]["tries"]:
+        rec.update(engine_name=f"{run}_{rec['failed'] + 1}")
+    rec.update(status=status, why=why)
+    note(rec)
+    write(d / "end.json", dict(status=status, time=now(), job=os.environ.get("SLURM_JOB_ID")))
+    print(f"[{now()}] {run}: {status} {why[:200]}", flush=True)
+    return status
+
+
+def curve_text(frames):
+    """The frames in short, one line each: what the judge needs of them."""
+    cell = lambda q: "" if q is None else f"{q:.9g}" if isinstance(q, float) else str(q)
+    return "\n".join([",".join(CURVE)] + [",".join(cell(q[k]) for k in CURVE) for q in frames]) + "\n"
+
+
+def tidy(p, spec, name, status):
+    """After a run: of its states only the one at the end of the hold stays, where it is needed again (the first packing on the way, for the longer hold; the confirmation); of a failed one the last."""
+    keep = status == "FAILED" or spec["run"].startswith("confirm") or (spec["run"].startswith("mu05") and spec["pack"] == p["walk"]["first"])
+    last, kept = (receipt_of(name) or {}).get("go_on_from"), []
+    for f in files_of(name):
+        if f.suffix == ".npz":
+            if keep and f.name == last:
+                kept.append(dict(file=f.name, bytes=f.stat().st_size, sha256=sha256(f)))
+            else:
+                f.unlink()
+    return kept
+
+
+def lane(name):
+    p, came, child = plan(), [], [None]
+
+    def on_signal(number, _):
+        came.append(number)
+        if child[0] is not None and child[0].poll() is None:
+            child[0].send_signal(signal.SIGTERM)
+    for s in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(s, on_signal)
+    record = lambda status, **k: write(OUT / "lanes" / f"{name}.json", dict(lane=name, job=os.environ.get("SLURM_JOB_ID"), time=now(), status=status, **k))
+    if of_another_plan():
+        print("REFUSED: " + of_another_plan(), flush=True)
+        return AT_THE_DOOR
+    if walk(p, seen_so_far())["ending"]:
+        print("nothing left to do: " + walk(p, seen_so_far())["ending"], flush=True)
+        return 0
+    record("AT_THE_DOOR")
+    bad = door(p, name)
+    if bad:
+        record("REFUSED", why=bad)
+        print("REFUSED: " + "; ".join(bad), flush=True)
+        return AT_THE_DOOR
+    waited, why, stuck, crashed = 0.0, "신호를 받음", False, {}
+    while not came:
+        got = pick(p, name, crashed)
+        if got[0] in ("GO", "STUCK"):
+            why, stuck = got[1], got[0] == "STUCK"
+            break
+        if got[0] == "WAIT":
+            record("WAITING", why=got[1], waited_s=round(waited))
+            t0 = time.monotonic()
+            while not came and time.monotonic() - t0 < p["pace"]["poll_s"]:
+                time.sleep(0.2)
+            waited += time.monotonic() - t0
+            continue
+        _, spec, k, d, how = got
+        record("RUNNING", run=spec["run"], attempt=k, waited_s=round(waited))
+        print(f"[{now()}] {spec['run']}: attempt {k}" + (f" (the one before: {how})" if not how == "NEW" else ""), flush=True)
+        if attempt(p, spec, k, d, came, child) == "CRASHED":
+            crashed[spec["run"]] = crashed.get(spec["run"], 0) + 1
+    record("STUCK" if stuck else "CUT" if came else "DONE", why=why, waited_s=round(waited))
+    print(f"[{now()}] lane {name}: {'stuck' if stuck else 'cut' if came else 'done'} · {why} · waited {waited / 60:.1f} min", flush=True)
+    return 1 if stuck else CUT if came else 0
+
+
+# --- the door ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def probe(arch):
+    """A small sum and small singular value decompositions: which processor does Taichi really take, and does it compute?"""
+    import numpy as np
+    import taichi as ti
+    ti.init(arch=getattr(ti, arch), log_level=ti.ERROR)
+    x, s = ti.field(ti.f32, 1000), ti.field(ti.f64, ())
+
+    @ti.kernel
+    def k():
+        for i in x:
+            A = ti.Matrix([[1.0 + 1e-3 * i, 0.2, 0.0], [0.1, 1.0, 0.0], [0.0, 0.3, 2.0]])
+            U, sig, V = ti.svd(A)
+            x[i] = (U @ sig @ V.transpose() - A).norm()
+            s[None] += ti.cast(i, ti.f64)
+    k()
+    print("PROBE " + json.dumps(dict(arch=str(ti.cfg.arch).split(".")[-1], svd_error=float(np.abs(x.to_numpy()).max()), sum=float(s[None]))))
+    return 0
+
+
+def card(query):
+    """Words of nvidia-smi about the one card of this job."""
+    cards = [q for q in os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",") if q]
+    r = subprocess.run(["nvidia-smi", "-i", cards[0], f"--query-gpu={query}", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=60)
+    return [q.strip() for q in r.stdout.strip().splitlines()[0].split(",")]
+
+
+def door(p, name):
+    """What must be right before the first run: code, versions, one card, and that the card is really used (Taichi quietly takes the processor when it finds none)."""
+    arch, bad, seen = p["arch"], [], dict(lane=name, job=os.environ.get("SLURM_JOB_ID"), time=now(), arch_wanted=p["arch"])
+    for path, want in p["code"]["files"].items():
+        if not (CODE / path).is_file() or not sha256(CODE / path) == want:
+            bad.append(f"code {path} is not that of the plan")
+    seen["versions"] = [".".join(map(str, sys.version_info[:3])), importlib.metadata.version("numpy"), importlib.metadata.version("taichi")]
+    want = p["versions"]
+    if not (seen["versions"][0].startswith(want[0] + ".") and seen["versions"][1:] == want[1:]):
+        bad.append(f"versions {seen['versions']}, wanted {want}")
+    if arch == "cuda":
+        cards = [q for q in os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",") if q]
+        if not len(cards) == 1:
+            bad.append(f"{len(cards)} cards given, 1 wanted")
+        else:
+            try:
+                row = card("name,driver_version,memory.total,memory.free")
+                seen["card"] = dict(name=row[0], driver=row[1], memory_total_mib=int(row[2]), memory_free_mib=int(row[3]))
+                if seen["card"]["memory_free_mib"] < p["memory_mib"]:
+                    bad.append(f"{row[3]} MiB free on the card, {p['memory_mib']} wanted")
+            except (OSError, ValueError, IndexError, subprocess.SubprocessError) as exc:
+                seen["card"] = f"not known: {type(exc).__name__}"
+    if not bad:
+        r = subprocess.run([sys.executable, "-B", "s3_run.py", "probe", arch], capture_output=True, text=True, cwd=RUN)
+        m = re.search(r"^PROBE (.*)$", r.stdout, re.M)
+        seen["probe"] = json.loads(m.group(1)) if m else r.stderr.strip()[-400:]
+        if not m or not (seen["probe"]["arch"] == ("cuda" if arch == "cuda" else "x64") and seen["probe"]["svd_error"] < 1e-4 and seen["probe"]["sum"] == 499500.0):
+            bad.append(f"Taichi does not compute on '{arch}': {seen['probe']}")
+    seen["ok"], seen["trouble"] = not bad, bad
+    write(OUT / "plan.sha256", sha256(RUN / "plan.json") + "\n")
+    write(OUT / f"door.{name}.json", seen)
+    write(RUN / f".hosts.{name}.{os.environ.get('SLURM_JOB_ID')}", socket.gethostname() + "\n")        # never packed: only to take the name out of the texts
+    return bad
+
+
+# --- what the screen says ------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def in_full(spec):
+    """The name of a run and the yield it takes, where the name does not say it."""
+    return named(spec["run"]) + ("" if spec["run"].startswith("mu") else f" · 항복 {spec['sy']:g}")
+
+
+def hours_of(p, spec, pace=1.0):
+    """Hours of a whole run: the steps of the plan (its table) x its time per step; pace: how much slower than the plan the runs so far were."""
+    q = p["beds"][f"{spec['pack']}@{spec['cells']}"]
+    steps = q["steps_hold"] if spec["lid"] == "longer" else q["steps_load"] + q["steps_hold"] + (q["steps_half_more"] if spec["lid"] == "half" else 0)
+    return steps * q["ms"] * pace / 3.6e6
+
+
+def measured_pace(p):
+    """Seconds spent / seconds of the plan, over the runs that were read; None: none yet."""
+    spent = expected = 0.0
+    for f in sorted((OUT / "readings").glob("*.json")):
+        q, rec = read(f), ledger(f.stem)
+        steps = q["steps_hold"] // 2 if q["spec"]["lid"] == "longer" else q["steps"]
+        spent += sum(a.get("seconds", 0.0) for a in rec["attempts"] if a["engine_name"] == q["engine_name"])
+        expected += steps * p["beds"][f"{q['spec']['pack']}@{q['spec']['cells']}"]["ms"] / 1e3
+    return spent / expected if expected else None
+
+
+def progress(p, spec, log, pace):
+    """(words, hours left) of a run that is being pressed, from the last line of its log; the speed since the engine was last started."""
+    text = last_words(log, 1 << 20)
+    lines = [m for q in text[max(0, text.rfind(ENGINE_STARTS)):].splitlines() for m in [re.match(r"(\w+) step (\d+) height ([\d.]+) um lid ([-\d.]+) floor ([-\d.]+) GPa .* ([\d.]+) s/step", q)] if m]
+    if not lines:
+        return "준비 중 (알갱이 놓기 · 셈 준비)", hours_of(p, spec, pace)
+    m, first = lines[-1], lines[0]
+    q, k = p["beds"][f"{spec['pack']}@{spec['cells']}"], p["packs"][spec["pack"]]
+    solid = k["n"] * math.pi / 6 / k["side_um"] ** 2
+    h, lid, n = float(m.group(3)), 1e3 * float(m.group(4)), int(m.group(2)) - int(first.group(2)) + 20
+    s = q["ms"] * pace / 1e3 if n < 1000 else (float(m.group(6)) * n - float(first.group(6)) * 20) / (n - 20)          # without the first frame: it waits for the compiler
+    per_step = p["lids"]["half" if spec["lid"] == "half" else "main"]
+    fast, slow = (0.2 / spec["cells"] * per_step["mach"] * f for f in (1.0, per_step["slow_factor"]))
+    end, knee = solid / (1 - p["walk"]["goal_pct"] / 100), solid / (1 - q["porosity_at_slow_pct"] / 100)
+    left = q["steps_hold"] if m.group(1) == "hold" else q["steps_hold"] + max(0.0, h - max(knee, end)) / fast + max(0.0, min(h, knee) - end) / slow
+    what = "유지 중 (뚜껑이 멈추기를 기다림)" if m.group(1) == "hold" else "누르는 중"
+    return f"{what} · {int(m.group(2)):,} 걸음 · 높이 {h:.2f} µm · 기공 {100 * (1 - solid / h):.1f} % · 뚜껑 {lid:.0f} MPa · 걸음마다 {1e3 * s:.0f} ms", left * s / 3600
+
+
+ENDINGS = dict(VALUE="값 있음", NOT_REACHED="창에 못 닿음", HOLD="보류")
+
+
+def table_words(p, w):
+    """What was read on the way, one line per yield."""
+    out = []
+    for arm, words in zip(p["walk"]["arms"], ("마찰 0.5", "마찰 0  ")):
+        for y, each in w["arms"][arm]["each"].items():
+            if any(q is not None for q in each):
+                mean = w["arms"][arm]["mean"].get(y)
+                out.append(f"  {words} · 항복 {y}   " + " · ".join("–" if q is None else f"{q:.2f}" for q in each) + (f"  → 평균 {mean:.2f}" if mean is not None and len(each) > 1 else ""))
+    return out
+
+
+def meaning(p, w):
+    """What the readings so far say, in words."""
+    goal, a = p["walk"]["goal_pct"], w["arms"]["mu05"]
+    if w["ending"]:
+        return ENDINGS[w["ending"]] + (f" — 항복 {w['value_gpa']:g} GPa" if w["ending"] == "VALUE" else "") + "".join(f"\n    · {q}" for q in w["why"])
+    if w["value_gpa"] is not None:
+        done = "" if w["confirm"] is None else f" · 확인 평균 {w['confirm']['mean']:.2f} %"
+        return f"{goal:g} % 가 두 점 사이에 들었다 → 곧게 이은 값 {w['value_gpa']:g} GPa{done} · 자격은 {w['nearest_gpa']:g} GPa 에서"
+    if not a["mean"]:
+        return "아직 없음"
+    y, m = (list(a["mean"].items())[0 if list(a["mean"].values())[0] > goal else -1])
+    return f"항복 {y} 에서 평균 {m:.2f} % — {goal:g} % 보다 {'커서 한 칸 무르게' if m > goal else '작아서 한 칸 단단하게'} 간다"
+
+
+def status():
+    p = plan()
+    if of_another_plan():
+        print(of_another_plan())
+        return 1
+    seen, ids = seen_so_far(), None
+    w, pace, running, left = walk(p, seen), measured_pace(p), [], 0.0
+    speed = pace or 1.0
+    for f in sorted((OUT / "runs").glob("*.json")):
+        rec = read(f)
+        if rec["status"] == "RUNNING" and not (newest(rec["run"])[1] / "end.json").exists():
+            words, hours = progress(p, rec["spec"], OUT / "logs" / rec["attempts"][-1]["log"], speed)
+            quiet = silent_for(newest(rec["run"])[1])
+            running.append((rec["run"], f"  {in_full(rec['spec'])} — {words} · 이 런은 약 {hours:.1f} 시간 더" + (f"\n      ⚠ {quiet / 60:.0f} 분째 소식이 없다 — 그 잡이 큐에 없으면 다른 카드가 이어받는다" if quiet > p["pace"]["lost_s"] else "")))
+            left += hours
+    print("도는 것" + ("" if running else ": 없음"))
+    print("\n".join(q for _, q in running)) if running else None
+    rows = table_words(p, w)
+    print(f"읽은 것 — 안쪽 기공 % (충전 1 · 2 · 3) · 찾는 값 {p['walk']['goal_pct']:g}" + ("" if rows else ": 아직 없음"))
+    print("\n".join(rows)) if rows else None
+    if w["confirm"] or any(q["met"] is not None for q in w["checks"]):
+        if w["confirm"]:
+            print(f"  확인 · 항복 {w['value_gpa']:g}   " + " · ".join(f"{q:.2f}" for q in w["confirm"]["each"]) + f"  → 평균 {w['confirm']['mean']:.2f}")
+        for q in w["checks"]:
+            if q["met"] is not None:
+                print(f"  자격 · {q['what']}: 차 {q['difference_pct']:+.2f} %p (선 {q['line_pct']:g}) {'✅' if q['met'] else '⛔'}")
+    print("지금까지의 뜻: " + meaning(p, w))
+    broke = [f"{named(q)} ({v['failed']} 번)" for q, v in seen.items() if v["failed"]]
+    if broke:
+        print("스스로 멈춘 런: " + " / ".join(broke) + " — 한 번은 저절로 다시 한다")
+    names = {q for q, _ in running}
+    now_ = [q for q in w["runs"] if q["run"] not in names]
+    if not w["ending"]:
+        print("다음: " + (" / ".join(in_full(q) for q in now_[:4]) + (f" · 그 밖에 {len(now_) - 4} 개" if len(now_) > 4 else "") if now_ else "도는 것이 끝나야 정해진다"))
+        left += sum(hours_of(p, q, speed) for q in outlook(p, seen) if q["run"] not in names)
+        print(f"남은 시간 [추정 · {'잰 빠르기로' if pace else '등록 침대에서 잰 빠르기로'} · 걷기가 짐작대로 끝날 때]: 카드 시간 약 {left:.0f} 시간 = 카드 하나면 {left:.0f} · 둘이면 {left / 2:.0f} · 셋이면 {left / 3:.0f} 시간쯤")
+    else:
+        print("더 시작할 런이 없다 → collect" + (" (도는 것이 끝난 뒤)" if running else ""))
+    spent = sum(a.get("seconds", 0.0) for f in (OUT / "runs").glob("*.json") for a in read(f)["attempts"])
+    print(f"지금까지 쓴 카드 시간 {spent / 3600:.1f} (끝난 것만) · 읽은 런 {sum('porosity_pct' in v for v in seen.values())} 개")
+    for f in sorted((OUT / "lanes").glob("*.json")):
+        q = read(f)
+        if q["status"] in ("REFUSED", "WAITING", "STUCK"):
+            print(f"  카드 줄 {q['lane']} (job {q['job']}): " + dict(REFUSED="⛔ 시작하지 못함 — ", WAITING="기다리는 중 — ", STUCK="⛔ 멈춤 (세션에 알리기) — ")[q["status"]] + (q["why"] if isinstance(q["why"], str) else "; ".join(q["why"])))
+    return 0
+
+
+# --- bringing it home ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def machine_names():
+    """What must not leave this machine, longest first, and what stands in its place."""
+    home, words = Path.home(), {}
+    for place, instead in ((RUN, "<run>"), (home.resolve(), "~"), (home, "~")):
+        words.setdefault(str(place), instead)
+    hosts = [socket.gethostname()] + [q for f in RUN.glob(".hosts.*") for q in f.read_text().split()]
+    for q in hosts + [h.split(".")[0] for h in hosts]:
+        words.setdefault(q, "<host>")
+    for q in (getpass.getuser(), os.environ.get("USER", ""), os.environ.get("LOGNAME", ""), home.name):
+        words.setdefault(q, "<user>")
+    return sorted(((k, v) for k, v in words.items() if len(k) >= 3), key=lambda q: -len(q[0]))
+
+
+ALONE = ("(?<" + chr(33) + "[A-Za-z0-9])", "(?" + chr(33) + "[A-Za-z0-9])")          # not inside a longer word
+
+
+def clean(text, words):
+    for k, v in words:
+        if k in text:
+            text = text.replace(k, v) if "/" in k else re.sub(ALONE[0] + re.escape(k) + ALONE[1], v, text)
+    return text
+
+
+def pack(target, partial=False):
+    p = plan()
+    if of_another_plan():
+        print(of_another_plan())
+        return 1
+    w = walk(p, seen_so_far())
+    if not w["ending"] and not partial:
+        print("NOT_FINISHED (덜 끝남): 아직 돌 런이 있다 — " + " / ".join(named(q["run"]) for q in w["runs"]))
+        return 1
+    words, files = machine_names(), {}
+    for f in sorted(OUT.rglob("*")) + sorted((RUN / "logs").glob("*.out")) + [RUN / "sacct.txt", RUN / "jobs.txt", RUN / "plan.json"]:
+        if f.is_file() and f.suffix in TEXT and "put_aside" not in f.parts:
+            text = f.read_text(errors="replace")
+            files[str(f.relative_to(RUN))] = text if f.name == "plan.json" else clean(text, words)
+    stay = [dict(file=f.name, bytes=f.stat().st_size) for f in sorted(BEDS.glob("*")) if f.suffix in (".npz", ".jsonl")]
+    files["MANIFEST.json"] = json.dumps(dict(label=p["label"], physics_result=False, stage=p["stage"], made=now(), complete=bool(w["ending"]), ending=w["ending"], plan_sha256=sha256(RUN / "plan.json"), runner_sha256=sha256(__file__),
+                                             left_on_the_server=stay), indent=1) + "\n"
+    leaks = [name for name, text in files.items() if not clean(name, words) == name or not clean(text, words) == text]
+    if leaks:
+        print("NAMES_OF_THIS_MACHINE_IN (계정이나 폴더 이름이 남아 묶지 않음): " + " ".join(leaks))
+        return 1
+    for name, text in files.items():                                                 # an account called like one of our own words would have spoiled a file
+        try:
+            json.loads(text) if name.endswith(".json") else None
+        except ValueError:
+            print(f"NOT_READABLE (읽을 수 없는 파일이라 묶지 않음): {name}")
+            return 1
+    files["SHA256SUMS"] = "".join(f"{hashlib.sha256(text.encode()).hexdigest()}  {name}\n" for name, text in sorted(files.items()))
+    beside = Path(str(target) + ".tmp")
+    with tarfile.open(beside, "w:gz") as tf:
+        for name, text in sorted(files.items()):
+            data, ti = text.encode(), tarfile.TarInfo(name)
+            ti.size, ti.mode, ti.mtime = len(data), 0o644, int(time.time())
+            tf.addfile(ti, io.BytesIO(data))
+    os.replace(beside, target)
+    print(f"PACKED {Path(target).name} · 파일 {len(files)} 개 · {Path(target).stat().st_size / 1e6:.1f} MB · sha256 {sha256(target)} · " + (f"끝: {ENDINGS[w['ending']]}" if w["ending"] else "덜 끝남 (중간 묶음)"))
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("lane").add_argument("name")
+    sub.add_parser("over")
+    sub.add_parser("status")
+    q = sub.add_parser("pack")
+    q.add_argument("target")
+    q.add_argument("--partial", action="store_true")
+    sub.add_parser("probe").add_argument("arch", choices=("cuda", "cpu"))
+    sub.add_parser("press").add_argument("run")
+    a = ap.parse_args(argv)
+    if a.cmd == "lane":
+        return lane(a.name)
+    if a.cmd == "over":
+        if of_another_plan():
+            print("⛔ " + of_another_plan())
+            return 2
+        w = walk(plan(), seen_so_far())
+        print(meaning(plan(), w) if w["ending"] else "남은 런이 있다")
+        return 0 if w["ending"] else LEFT
+    if a.cmd == "status":
+        return status()
+    if a.cmd == "pack":
+        return pack(a.target, a.partial)
+    if a.cmd == "probe":
+        return probe(a.arch)
+    return press(a.run)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+S3_S3_RUN_PY_END
+cat > "$S3_DIR/plan.json" <<'S3_PLAN_JSON_END'
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE3_PURE_SE",
+ "physics_result": false,
+ "stage": "3",
+ "arch": "cuda",
+ "threads": null,
+ "versions": ["3.10", "1.26.4", "1.7.3"],
+ "memory_mib": 18000,
+ "disk_gb": 10,
+ "code": {"commit": "4fb36e8fbf0730da389ad1fb9161d0d2440c6a74", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a"}},
+ "env": {"TI_FAST_MATH": "0"},
+ "engine": {"contact_rule": "simultaneous", "touch_rule": "local_gap", "wall_touch_rule": "local_gap", "transfer": "double"},
+ "pace": {"beat_s": 60, "poll_s": 60, "lost_s": 900},
+ "state_every_steps": 10000,
+ "start_solid": 0.3,
+ "target_gpa": 0.3,
+ "damp_hold": 0.05,
+ "hold_most": 200000,
+ "servo_mean_frames": 10,
+ "still": {"steps": 10000, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1},
+ "cut_um": 2.0,
+ "lids": {
+  "main": {"mach": 0.01, "slow_at": 0.1, "slow_factor": 0.5, "servo_kp": 2.0},
+  "half": {"mach": 0.01, "slow_at": 0.1, "slow_factor": 0.25, "servo_kp": 4.0}
+ },
+ "packs": {
+  "p1": {"n": 1690, "side_um": 10.0, "seed": 200003, "sha256": "f958da4a451f3f6f0b7c8b79b3a978164d5ddc7e4bf75a5ca47f50c57852e53f"},
+  "p2": {"n": 1690, "side_um": 10.0, "seed": 200009, "sha256": "0a1e9a640306f4979779674bd5e6f1af8187814fe4110eb226182808dcaf3781"},
+  "p3": {"n": 1690, "side_um": 10.0, "seed": 200017, "sha256": "c4f489630c37cc44e43dc15736304ea508e0067b46d8ee3a2f220b1d6aeb6789"},
+  "small": {"n": 211, "side_um": 5.0, "seed": 200003, "sha256": "88bdd07995e932b08681cdd9d4f1307b93e03e893ef5d0fb8de801fbd594b180"},
+  "wide": {"n": 6761, "side_um": 20.0, "seed": 200003, "sha256": "1f60842ec9fb8f01e3c2a5ea4a5c333b0e7d88770509ce60ad622c8964e3ccde"},
+  "tall": {"n": 3380, "side_um": 10.0, "seed": 200003, "sha256": "b530476b0de8ae44135ede858f238ff4f2fa05b6dd4a6ee778410d159728b228"}
+ },
+ "beds": {
+  "p1@12": {"colours": 15, "list_fraction": 0.6, "pool_gb": 12, "points_m": 12.23, "steps_load": 149000, "steps_half_more": 63000, "steps_hold": 95000, "ms": 64.8, "porosity_at_slow_pct": 42.0},
+  "p2@12": {"colours": 15, "list_fraction": 0.6, "pool_gb": 12, "points_m": 12.23, "steps_load": 149000, "steps_half_more": 63000, "steps_hold": 95000, "ms": 64.8, "porosity_at_slow_pct": 42.0},
+  "p3@12": {"colours": 15, "list_fraction": 0.6, "pool_gb": 12, "points_m": 12.23, "steps_load": 149000, "steps_half_more": 63000, "steps_hold": 95000, "ms": 64.8, "porosity_at_slow_pct": 42.0},
+  "small@12": {"colours": 15, "list_fraction": 0.6, "pool_gb": 8, "points_m": 1.53, "steps_load": 74000, "steps_half_more": 32000, "steps_hold": 47000, "ms": 10.5, "porosity_at_slow_pct": 42.0},
+  "small@16": {"colours": 12, "list_fraction": 0.45, "pool_gb": 8, "points_m": 3.62, "steps_load": 99000, "steps_half_more": 42000, "steps_hold": 63000, "ms": 21.1, "porosity_at_slow_pct": 42.0},
+  "p1@8": {"colours": 23, "list_fraction": 0.8, "pool_gb": 12, "points_m": 3.62, "steps_load": 99000, "steps_half_more": 42000, "steps_hold": 63000, "ms": 21.2, "porosity_at_slow_pct": 42.0},
+  "wide@8": {"colours": 23, "list_fraction": 0.8, "pool_gb": 16, "points_m": 14.5, "steps_load": 99000, "steps_half_more": 42000, "steps_hold": 63000, "ms": 76.3, "porosity_at_slow_pct": 42.0},
+  "tall@8": {"colours": 23, "list_fraction": 0.8, "pool_gb": 12, "points_m": 7.25, "steps_load": 198000, "steps_half_more": 84000, "steps_hold": 127000, "ms": 39.6, "porosity_at_slow_pct": 42.0}
+ },
+ "walk": {
+  "grid": [0.22, 0.27, 0.33, 0.4, 0.49, 0.6, 0.73],
+  "goal_pct": 11.5,
+  "mu": 0.5,
+  "cells": 12,
+  "first": "p1",
+  "tries": 2,
+  "fall_pct": 0.5,
+  "mean_pct": [10.5, 12.5],
+  "each_pct": [9, 14],
+  "arms": {"mu05": {"mu": 0.5, "start": 0.33, "packs": ["p1", "p2", "p3"], "most": 7}, "mu00": {"mu": 0.0, "start": 0.4, "packs": ["p1"], "most": 3}},
+  "check_runs": [{"run": "q_slow", "pack": "p1", "cells": 12, "lid": "half"}, {"run": "q_height20", "pack": "tall", "cells": 8, "lid": "main"}, {"run": "q_side20", "pack": "wide", "cells": 8, "lid": "main"}, {"run": "q_hold2", "pack": "p1", "cells": 12, "lid": "longer"}, {"run": "q_side10", "pack": "p1", "cells": 8, "lid": "main"}, {"run": "q_cells16", "pack": "small", "cells": 16, "lid": "main"}, {"run": "q_cells12", "pack": "small", "cells": 12, "lid": "main"}],
+  "checks": {"cells": {"what": "격자 (작은 상자 · 12 ↔ 16 칸)", "runs": ["q_cells12", "q_cells16"], "line_pct": 1.0}, "side": {"what": "옆 크기 (8 칸 · 10 ↔ 20 µm)", "runs": ["q_side10", "q_side20"], "line_pct": 1.0}, "height": {"what": "높이 (8 칸 · 10 ↔ 20 µm)", "runs": ["q_side10", "q_height20"], "line_pct": 1.0}, "speed": {"what": "판 속도 (30 MPa 뒤 절반)", "runs": ["near", "q_slow"], "line_pct": 0.5}, "hold": {"what": "유지 (두 배)", "runs": ["near", "q_hold2"], "line_pct": 0.5}},
+  "guess": {"yield_gpa": {"mu05": 0.36, "mu00": 0.43}, "pct_per_step": 8.0}
+ }
+}
+S3_PLAN_JSON_END
+S3_SUMS='1ab08949b1477cffedb568650d1f64d2  s3_tool.sh
+01b2e09b34fd2ede5b4439199d04fa63  s3_job.sh
+5bec3fea2a4c48843a56c9b5beb198e2  s3_run.py
+666659e44fe3cc0ebe3bf9695612c6a5  plan.json'
+if (cd "$S3_DIR" && printf '%s\n' "$S3_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S3_REPO" > "$S3_DIR/code_source.txt"; bash "$S3_DIR/s3_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi
