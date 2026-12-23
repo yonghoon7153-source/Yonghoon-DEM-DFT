@@ -9,7 +9,8 @@
     python3 scripts/req04_f0_runner.py check --lmp <실행본>                    # 봉인 · 숫자 · 실행본 점검 (등록 런 없음)
     python3 scripts/req04_f0_runner.py known --lmp <실행본> --out <새 폴더>      # 다른 숫자로 알려진 답 시험 (등록 런 없음)
     python3 scripts/req04_f0_runner.py f01 --lmp <실행본> --out <폴더> --choices <파일> --go "1저자 GO 2026-12-24" --cap-hours 1 --cap-gb 4
-    (f02 · f03 · f04 도 같은 꼴)
+    (f02 … f07 도 같은 꼴 · 넘음이 아닌 앞 항목을 두고 가려면 1저자가 `--despite f04` 처럼 이름을 댄다)
+    python3 scripts/req04_f0_runner.py status --out <폴더>  ·  bundle --out <폴더>
 
 - F0 의 등록 런은 `--go` (1저자의 말과 날짜) · 자원 상한 · 등록에 없는 선택 파일이 모두 있을 때만 시작한다.  앞 항목이 넘음이 아니면 거부한다.
 - 빠진 값 · 비유한 값 · 이미 있는 폴더 = 거부 (rc 2).  도는 중 실패 = 기술 중지 (rc 3) — 스스로 다시 돌리지 않는다.
@@ -623,13 +624,16 @@ def read_go(text) -> str:
 ORDER = ("f01", "f02", "f03", "f04", "f05", "f06", "f07")
 
 
-def require_before(out: Path, item: str) -> None:
-    """앞 항목이 모두 등록 숫자로 넘음이어야 다음 항목을 시작한다."""
+def require_before(out: Path, item: str, despite: Sequence[str] = ()) -> None:
+    """앞 항목이 모두 등록 숫자로 넘음이어야 다음 항목을 시작한다.  despite = 1저자가 '못 넘음 · N/A 인데도 가자' 고 이름을 댄 앞 항목 (기술 중지는 안 된다)."""
+    unknown = sorted(set(despite) - set(ORDER[:ORDER.index(item)]))
+    if unknown:
+        raise Refuse(f"--despite 에 앞 항목이 아닌 이름이 있다: {unknown}")
     for before in ORDER[:ORDER.index(item)]:
         p = Path(out) / before / "verdict.json"
         try:
             v = json.loads(p.read_text(encoding="utf-8"))
-            ok = v["item"] == before and v["case"] == "registered" and v["state"] == judge_mod.MET
+            ok = v["item"] == before and v["case"] == "registered" and (v["state"] == judge_mod.MET or before in despite and v["state"] in (judge_mod.NOT_MET, judge_mod.NA))
             word = v["state"]
         except (OSError, ValueError, KeyError, TypeError):
             ok, word = False, "판정이 없다"
@@ -1239,7 +1243,7 @@ def drive_press_hold(bed, target: float, v_press: float, hold_steps: int, band: 
         near = s0 is not None or gap <= (Z * v_press / MPA if follow else band * target) + 2.0 * dP
         n = ctl if near else every - (st.step - start) % every
         if st.step + n - start > cap_steps:
-            raise TechnicalStop(f"S1 단계 상한 {cap_steps:.0f} 걸음에 닿았다 (압력 {st.P_top_MPa:.4g} MPa)")
+            raise TechnicalStop(f"단계 상한 {cap_steps:.0f} 걸음에 닿았다 (목표 {target:g} · 지금 {st.P_top_MPa:.4g} MPa)")
         old, st = st, bed.advance(v, n)
         W += 0.5 * (old.P_top_MPa + st.P_top_MPa) * MPA * bed.A * (-v) * n * bed.dt
         if (st.step - start) % every == 0:
@@ -1248,7 +1252,7 @@ def drive_press_hold(bed, target: float, v_press: float, hold_steps: int, band: 
             dP = max(0.0, st.P_top_MPa - rows[-1]["P_top_MPa"]) if rows else 0.0
             rows.append(_row(st, "press" if s0 is None else "hold", v, W))
             if on_record:
-                on_record(st)
+                on_record(st, rows[-1])
     held = [r for r in rows if r["phase"] == "hold"]
     P = [r["P_top_MPa"] for r in held]
     return {"rows": rows, "reached": True, "W_comp_fJ": W, "steps": st.step - start,
@@ -1265,7 +1269,7 @@ def drive_unload(bed, v_up: float, sig_tol: float, ke_ratio: float, W_comp: floa
         st = bed.advance(v, every)
         rows.append(_row(st, "unload", v, W_comp))
         if on_record:
-            on_record(st)
+            on_record(st, rows[-1])
         good = abs(st.p_vir_MPa[2]) <= sig_tol and abs(st.P_top_MPa) <= sig_tol and st.KE_fJ <= ke_ratio * W_comp
         first = (st.step if first is None else first) if good else None
         if max_records is not None and len(rows) >= max_records:
@@ -1501,6 +1505,21 @@ def resume_bed(ctx: Context, folder: Path, d: dict, saved: Path, H: float) -> La
 RECORD_COLUMNS = ("step", "phase", "H_um", "P_top_MPa", "P_bot_MPa", "p_vir_xx_MPa", "p_vir_yy_MPa", "p_vir_zz_MPa", "KE_fJ", "KE_rot_fJ", "v_plate_m_s", "W_top_fJ")
 
 
+class RecordFile:
+    """기록을 도는 동안 한 줄씩 남긴다 (끊겨도 거기까지는 남고 · 진행을 밖에서 볼 수 있다)."""
+
+    def __init__(self, path: Path, columns: Sequence[str]):
+        self.columns, self.f = columns, open(path, "w", encoding="utf-8", newline="\n")
+        self.f.write("\t".join(columns) + "\n")
+
+    def add(self, r: dict) -> None:
+        self.f.write("\t".join(r[c] if isinstance(r[c], str) else g15(r[c]) for c in self.columns) + "\n")
+        self.f.flush()
+
+    def close(self) -> None:
+        self.f.close()
+
+
 def write_rows(path: Path, columns: Sequence[str], rows: Iterable[dict]) -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\t".join(columns) + "\n")
@@ -1526,8 +1545,12 @@ def run_bed(ctx: Context, folder: Path, P: int, seed: int) -> dict:
     t1 = time.time()
     bed = LammpsBed(ctx, folder / "S1_S2", d, atoms)
     track = OverlapTracker(num["L_um"], num["L_um"])
+    book = RecordFile(folder / "records.tsv", RECORD_COLUMNS)
+
+    def look(st, row):
+        book.add(row)
+        track.add(st.step, bed.atoms())
     try:
-        look = lambda st: track.add(st.step, bed.atoms())  # noqa: E731
         s1 = drive_press_hold(bed, float(P), d["v_S1"], num["hold_S1_steps"], num["band"], every, ch["ctl_every"], ch["ctl_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["s1_slowdown"], d["cap_S1"], look)
         t2 = time.time()
         held = bed.atoms()
@@ -1542,7 +1565,7 @@ def run_bed(ctx: Context, folder: Path, P: int, seed: int) -> dict:
         last = bed.state
     finally:
         bed.close()
-    write_rows(folder / "records.tsv", RECORD_COLUMNS, s1["rows"] + s2["rows"])
+        book.close()
     radii = {i: a[3] for i, a in free.items()}
     write_rows(folder / "S2_end_atoms.tsv", ("id", "x_um", "y_um", "z_um", "R_um"),
                ({"id": str(i), "x_um": g17(a[0]), "y_um": g17(a[1]), "z_um": g17(a[2]), "R_um": g17(a[3])} for i, a in sorted(free.items())))
@@ -1662,12 +1685,12 @@ def settle_words(records: Sequence[Tuple[int, str, str]], P_op: float, start: in
     return wb.settle(records, repr(float(P_op)), start)[1]
 
 
-def drive_s4(bed, P_ops: Sequence[float], v: float, hold_steps: int, band: float, every: int, ctl: int, Z: float, clip: float, slowdown: str, cap_steps: float, on_hold_end=None) -> dict:
+def drive_s4(bed, P_ops: Sequence[float], v: float, hold_steps: int, band: float, every: int, ctl: int, Z: float, clip: float, slowdown: str, cap_steps: float, on_hold_end=None, on_record=None) -> dict:
     """구동압 유지 둘을 잇달아: 처음 대역에 든 기록부터 hold_steps 걸음 · 늘리지 않는다 (등록 §4-1 S4)."""
     holds, rows = [], []
     for P in P_ops:
         begin = bed.state.step
-        out = drive_press_hold(bed, P, v, hold_steps, band, every, ctl, Z, clip, slowdown, cap_steps)
+        out = drive_press_hold(bed, P, v, hold_steps, band, every, ctl, Z, clip, slowdown, cap_steps, on_record)
         h = out["hold"]
         for r in out["rows"]:
             r["phase"] = f"{r['phase']}_{P:g}"
@@ -1874,6 +1897,7 @@ def item_f07(ctx: Context) -> dict:
         d = derive(num, P)
         dt = b["T_b_min_us"] / divs[P]
         run = BondedBed(ctx, sub, atoms, b, bed["H_S2_um"], dt, bool(sign))
+        book = RecordFile(sub / "records.tsv", RECORD_COLUMNS)
         try:
             run.s.do(f"write_dump all custom S3.dump {BPM_ATOM_COLUMNS} modify sort id format float %.15g")
             S3, = read_dump(sub / "S3.dump")
@@ -1883,10 +1907,10 @@ def item_f07(ctx: Context) -> dict:
             back_um = bed["H_S2_um"] - bed["H_hold_um"]
             cap = num["step_cap_factor"] * (max(back_um, 0.0) / (num["v_S4"] * dt) + num["hold_S4_steps"])
             got = drive_s4(run, num["P_op_MPa"], num["v_S4"], num["hold_S4_steps"], num["band"], num["record_every"], ch["ctl_every"], ch["s4_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["s1_slowdown"], cap,
-                           lambda p: ends.update({f"{p:.1f}": run.hold_end(p, ref)}))
+                           lambda p: ends.update({f"{p:.1f}": run.hold_end(p, ref)}), lambda st, row: book.add(row))
         finally:
             run.s.close()
-        write_rows(sub / "records.tsv", RECORD_COLUMNS, got["rows"])
+            book.close()
         broken = [(int(r[0]), int(r[1]), int(r[2])) for f in read_dump(sub / "broken.dump") for r in f.rows]
         holds = {}
         for h in got["holds"]:
@@ -1946,10 +1970,12 @@ def start_registered(a) -> int:
     if faults:
         raise Refuse("봉인이 그대로가 아니다: " + " / ".join(faults))
     num = registered_numbers()
-    require_before(Path(a.out), a.item)
+    despite = [x for x in (a.despite or "").split(",") if x]
+    require_before(Path(a.out), a.item, despite)
     need_file(a.lmp, "실행본")
     folder = new_folder(Path(a.out) / a.item)
     ctx = Context(a.item, "registered", num, choices, a.lmp, folder, a.cap_hours, a.cap_gb, a.mpi or "", go)
+    ctx.extra["despite"] = despite
     verdict = run_item(ctx)
     print("\n".join(judge_mod.lines(verdict)))
     return {judge_mod.MET: 0, judge_mod.NOT_MET: 1, judge_mod.NA: 1, judge_mod.STOP: 3}[verdict["state"]]
@@ -1972,6 +1998,46 @@ def show_plan() -> int:
     return 0
 
 
+def show_status(out: Path) -> int:
+    """항목마다 판정 · 도는 침대의 마지막 기록 한 줄."""
+    for item in ORDER:
+        d = out / item
+        if not d.is_dir():
+            print(f"  {item}  –  아직")
+            continue
+        try:
+            v = json.loads((d / "verdict.json").read_text(encoding="utf-8"))
+            print(f"  {item}  {judge_mod.WORDS[v['state']]}" + (f" — {v['reason']}" if v.get("reason") else "") + (f" · 표지 {' · '.join(v['flags'])}" if v.get("flags") else ""))
+            continue
+        except (OSError, ValueError, KeyError):
+            print(f"  {item}  …  도는 중이거나 끊겼다 (판정 파일이 없다)")
+        for p in sorted(d.rglob("records.tsv")):
+            ls = p.read_text(encoding="utf-8").splitlines()
+            if len(ls) > 1:
+                r = dict(zip(ls[0].split("\t"), ls[-1].split("\t")))
+                print(f"       {p.parent.relative_to(out)}: {r['phase']} · 걸음 {r['step']} · 높이 {float(r['H_um']):.4f} µm · 판 압력 {float(r['P_top_MPa']):.4g} MPa · 마지막 기록 {time.time() - p.stat().st_mtime:.0f} 초 전")
+    return 0
+
+
+def make_bundle(out: Path) -> int:
+    """돌려받을 묶음 하나 (재시작 파일 제외) — 같은 내용이면 같은 바이트."""
+    import tarfile
+    dst = out.parent / (out.name + "_bundle.tar.gz")
+    if dst.exists():
+        raise Refuse(f"이미 있는 묶음이다: {dst.name}")
+
+    def plain(t):
+        t.uid = t.gid = t.mtime = 0
+        t.uname = t.gname = ""
+        return t
+    with open(dst, "wb") as fo, gzip.GzipFile(filename="", mode="wb", fileobj=fo, compresslevel=6, mtime=0) as z, tarfile.open(fileobj=z, mode="w") as tar:
+        for p in sorted(out.rglob("*")):
+            if p.is_file() and p.suffix != ".restart":
+                tar.add(p, arcname=f"{out.name}/{p.relative_to(out).as_posix()}", filter=plain)
+    print(f"묶음 {dst.name} · {dst.stat().st_size / 1e6:.1f} MB · sha256 {sha256(dst)}")
+    return 0
+
+
 def show_check(a) -> int:
     bad = seal_faults(ROOT)
     print("봉인: " + ("그대로" if not bad else " / ".join(bad)))
@@ -1990,12 +2056,13 @@ def show_check(a) -> int:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("item", choices=["plan", "check", "known"] + list(ORDER))
+    ap.add_argument("item", choices=["plan", "check", "known", "status", "bundle"] + list(ORDER))
     ap.add_argument("--lmp", help="LAMMPS 실행본")
     ap.add_argument("--mpi", default="", help='두 프로세서 시험에만 쓰는 앞말 (예: "mpiexec -n") · 없으면 그 시험은 N/A')
     ap.add_argument("--out", help="결과 폴더 (항목마다 새 폴더를 만든다)")
     ap.add_argument("--choices", help="등록에 없는 선택 파일")
     ap.add_argument("--go", help='1저자의 말: "1저자 GO YYYY-MM-DD"')
+    ap.add_argument("--despite", default="", help="넘음이 아닌 앞 항목을 두고 가는 1저자의 결정 (예: f04 · 쉼표로 잇는다) — 영수증에 남는다")
     ap.add_argument("--cap-hours", type=float, help="잠정 자원 상한 (시간)")
     ap.add_argument("--cap-gb", type=float, help="잠정 자원 상한 (메모리 GB)")
     a = ap.parse_args(argv)
@@ -2004,6 +2071,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return show_plan()
         if a.item == "check":
             return show_check(a)
+        if a.item in ("status", "bundle"):
+            if not a.out or not Path(a.out).is_dir():
+                raise Refuse("--out 폴더가 없다")
+            return show_status(Path(a.out)) if a.item == "status" else make_bundle(Path(a.out))
         if a.item == "known":
             from req04_f0_known import main as known_main
             return known_main(a)

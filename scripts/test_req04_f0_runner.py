@@ -212,6 +212,24 @@ class GoGuard(unittest.TestCase):
             with self.assertRaises(R.Refuse):
                 R.require_before(t, "f02")
 
+    def test_first_author_may_go_on_past_a_named_item(self):
+        """못 넘음 · N/A 를 두고 가는 것은 이름을 댄 때만 · 기술 중지는 안 된다 · 없는 이름은 거부."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / "f01").mkdir()
+            put = lambda state: (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "registered", "state": state}))  # noqa: E731
+            for state, ok in (("not_met", True), ("na", True), ("technical_stop", False)):
+                put(state)
+                with self.assertRaises(R.Refuse):
+                    R.require_before(t, "f02")
+                if ok:
+                    R.require_before(t, "f02", ["f01"])
+                else:
+                    with self.assertRaises(R.Refuse):
+                        R.require_before(t, "f02", ["f01"])
+            with self.assertRaises(R.Refuse):
+                R.require_before(t, "f02", ["f03"])
+
     def test_existing_output_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t) / "f01"
