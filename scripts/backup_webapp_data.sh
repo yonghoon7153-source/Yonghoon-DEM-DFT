@@ -122,11 +122,13 @@ case "$DST" in
     ;;
 esac
 echo "[백업] rsync 중… (원본 파일 $_n_src)"
+#  ⚠ 2026-12-23 실측 — 웹앱 폴더 안의 가상환경 (`.venv/bin/python3.12` 링크) 에서 DrvFs 가 `symlink … not permitted` 로
+#    거부해 자료가 다 옮겨지고도 rc 23 이 났다.  가상환경은 다시 만들 수 있는 것이라 백업하지 않는다.
 #  ⚠ 실패 경로를 **버리지 않는다** — 앞선 판은 tail 에 묻혀 무엇이 안 됐는지 알 수 없었다.
 _ERR="$(mktemp)"
 rsync "${RS[@]}" --delete --info=stats2 "$SRC/" "$DST/" \
   --exclude '.last_backup' --exclude 'dem_webapp.log' --exclude 'dem_webapp.pid' \
-  --exclude '__pycache__/' --exclude '*.pyc' \
+  --exclude '__pycache__/' --exclude '*.pyc' --exclude '.venv/' --exclude 'venv/' \
   2> >(tee "$_ERR" >&2)
 _RC=$?
 if [ "$_RC" != 0 ]; then
