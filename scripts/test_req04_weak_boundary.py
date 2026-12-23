@@ -3079,6 +3079,18 @@ class TestV72(Cells):
         lost = self.forces(two, lambda f: {b: v if b != 32 else (None,) + v[1:] for b, v in f.items() if b != 37})
         self.held("a living bond without a row as well", lost, self.bed_held({"forces_not_compared": 1}, {two: {"input_defect": {"partly_read_Fn": 1}, "exclusion_source": {"force_source": 1}, "bond_missing_in_dump": {"": 1}}, three: {"input_defect": {"partly_read_Fn": 1}}}))
 
+    def test_V72_a_component_with_a_value_that_is_not_finite_is_not_compared(self):
+        """SELF-271 (the session's second reading): the value holds the bed; an excess in the same component is not named any more, one in another component still is."""
+        two, excess = wb.HOLDS[0], (32, 1, "1.1")
+        for more, names in (((), {"wcheck_fail"}), (((37, 1, "nan"),), {"wcheck_tech_hold", "input_defect"}), (((37, 2, "nan"),), {"wcheck_tech_hold", "input_defect", "wcheck_fail"})):
+            runs = self.alone()
+            for bond, k, x in (excess,) + more:
+                runs[RUN] = self.force(two, bond, k, x)(runs[RUN])
+            cells = [c for c in wb.decide(PLAN, runs.values(), TESTS) if c.key in runs]
+            self.assertEqual(({c.verdict for c in cells}, {w for c in cells for w in c.why}, len(cells)), ({"HOLD"}, names, 8), more)
+        text = TestRegistrationText.REG.read_text(encoding="utf-8")
+        self.assertEqual(text.count("비유한 값이 하나라도 낀 성분은 견주지 않는다"), 1)
+
     # ── R471C-P102 · R471A-P201 ──
     @staticmethod
     def steps(r, f):

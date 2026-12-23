@@ -31814,102 +31814,157 @@
   {
    "id": "R471C-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
    "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
    "title": "W 점검에서 안쪽 결합 하나의 전단 힘이 한쪽 런에서만 비면 이미 확정된 초과를 못 보고 GO (0 → 24 파일)",
-   "note": "실제 덤프는 네 성분을 한 줄에 적어 하나만 빌 수 없다 (세션 판단) · 고칠 방향 = 성분은 모든 결합에 있거나 하나도 없거나 — 일부만 비면 입력 결함 · 침대 기술 HOLD · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "실제 덤프는 네 성분을 한 줄에 적어 하나만 빌 수 없다 (세션 판단) · 고칠 방향 = 성분은 모든 결합에 있거나 하나도 없거나 — 일부만 비면 입력 결함 · 침대 기술 HOLD · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471C-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
    "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
    "title": "압력 기록의 걸음 하나가 16 비트 정수면 유지 끝 걸음의 덧셈이 넘쳐 (67,700 → 2,164) 그 런의 초과가 비교에서 빠짐",
-   "note": "고칠 방향 = 들어오는 걸음을 모두 검사하고 파이썬 정수로 바꿈 · R471A-P201 과 같은 자리 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "고칠 방향 = 들어오는 걸음을 모두 검사하고 파이썬 정수로 바꿈 · R471A-P201 과 같은 자리 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471C-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
    "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
    "title": "칸 닫힘의 선 10⁻¹² 바로 위아래에서 배정밀도 반올림 때문에 GO 와 HOLD 가 양쪽으로 뒤집힘",
-   "note": "실제 오차는 선보다 300 배 작다 (합성 침대 셋) · 고칠 방향 = 정확한 분수로 견줌 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "실제 오차는 선보다 300 배 작다 (합성 침대 셋) · 고칠 방향 = 정확한 분수로 견줌 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471C-P104",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
    "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
    "title": "막은 칸의 바깥 사유 두 낱말이 함께 나가면 생존 결합이 둘 이상이라는 말이 되어, 앞 유지의 사본에서 막은 칸의 φ 가 되살아남",
-   "note": "덤프에 줄이 빠진 입력에서만 · 고칠 방향 = 바깥에는 한 낱말로 합침 (자세한 것은 안에만 · 1저자 Q2 대기) · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "덤프에 줄이 빠진 입력에서만 · 고칠 방향 = 바깥에는 한 낱말로 합침 (자세한 것은 안에만 · 1저자 Q2 대기) · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471C-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "wontfix",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
    "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
    "title": "두 팔의 덤프 내용이 정말로 같을 때도 한 파일을 두 번 읽은 것으로 막음 (W 0.11 · 반경 0.25)",
-   "note": "처분 제안 = 알려진 한계로 적음 (실행기는 바꾸지 않는다) · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "처분 제안 = 알려진 한계로 적음 (실행기는 바꾸지 않는다) · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
+   "decision_note": "고치지 않고 한계로 적음 (등록 §12 · L204 · L487) — 지문은 내용이 같다는 것만 말하므로 두 팔의 내용이 정말 같을 때도 막는다 · 실행기는 바꾸지 않는다 · 1저자 12-23 \"펠릿 셋 권고대로\""
   },
   {
    "id": "R471C-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
    "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
    "title": "φ > 1 인 면에서 저장된 G 가 W 와 같아 보일 수 있음 (끝자리)",
-   "note": "문장 하나 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "문장 하나 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471A-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
    "title": "압력 기록과 유지 끝 덤프의 걸음이 실수나 NaN 이어도 검사하지 않아 순서 검사가 꺼짐",
-   "note": "R471C-P102 와 함께 고침 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "R471C-P102 와 함께 고침 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471A-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
    "title": "주 팔의 요청 반경이 비면 비교 팔의 \"한 결합을 두 번\" 검사가 통과됨",
-   "note": "고칠 방향 = 읽을 수 있는 반경만 셈 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "고칠 방향 = 읽을 수 있는 반경만 셈 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471A-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
    "title": "힘 출처가 자격 미달인 런이 힘을 비워 두면 침대 여덟 칸이 모두 HOLD (두 칸만 빠져야 함)",
-   "note": "실제로 있을 수 있는 입력 (세션 판단) · 고칠 방향 = 자격 미달 출처의 빈 힘은 덤프와의 어긋남으로 세지 않음 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "실제로 있을 수 있는 입력 (세션 판단) · 고칠 방향 = 자격 미달 출처의 빈 힘은 덤프와의 어긋남으로 세지 않음 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "R471A-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
    "title": "L499 ①–② 에 같은 침대 다른 W 런의 사본으로 되살아나는 경우가 없음 · 사본 읽기가 같은 쌍 두 줄을 받음",
-   "note": "문장 하나 · 검사 하나 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+   "note": "문장 하나 · 검사 하나 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md · 12-23 v7.2 에서 고침 (시험 먼저 `9c5c29cb0` → `f0a33c695`) · 본 세션 둘째 읽기 = 침대 15,600 에서 글과 모듈 어긋남 0",
+   "claimed_fixed_sha": "f0a33c695",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_checks_20261223/rerun_reviews.txt",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/outputs.txt"
+   ]
   },
   {
    "id": "CA29-01",
@@ -32475,6 +32530,21 @@
    "opened_in": "docs/session_20260923_progress.md",
    "title": "받을 사람과 잴 사람이 있는지 묻지 않고 믹서 D3 실험 요청문을 쓰고 두 창 반박까지 돌렸다",
    "note": "원인 = 11-04 계획의 다음 칸 (2 단계) 이라는 이유로 이어 씀 · 읽는 사람을 \"승인하실 분과 측정하실 분\" 으로 비워 둔 채 넘어감 · 처방 = 남에게 보낼 글은 쓰기 전에 받는 사람 · 지금 필요한 까닭부터 1저자에게 한 줄로 확인한다 · 요청문은 보류 · **14:48 둘째 지적** (1저자 *\"근데 이런게 있겠냐고 · 왜 혼자 상상하지 · afm같은경우에 가루를 탐침에 넣는기기가 어케 있겠냐 · 다 ssrm 이런걸로 하는데\"*) = 장비가 있는지도 묻지 않았다 · SE 입자 탐침 AFM = 세션이 논문에서 가져온 방법을 11-23 기록에 \"1저자가 할 수 있다\" 로 옮겨 적은 것 (1저자 원문 없음) → B = 지금 잴 길이 없음 (뺄지 말지는 정하지 않음 · 1저자 *\"그냥 기록만 해둬봐 우선\"* · 세션이 먼저 \"뺌\" 으로 적은 것을 되돌림) · 다시 여는 조건 = 1저자가 먼저 말할 때 · 앞으로 실험을 적을 때 = 랩에서 실제로 하는 측정인지 먼저 묻고, 논문에서 본 방법이면 \"논문의 방법 · 랩에 있는지 모름\" 으로 적는다 · 옛 자리 (논지 문서 `docs/hetero_thesis.md` 의 탐침 줄 · D3 설계 두 판) 는 그대로 두되 이 줄이 앞선다"
+  },
+  {
+   "id": "SELF-271",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "본 세션 (12-23 · 펠릿 v7.2 의 둘째 읽기)",
+   "opened_in": "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/README.md",
+   "title": "펠릿 v7.2: 비유한 값과 확정된 초과가 같은 성분에 있으면 사유에 wcheck_fail 이 남지 않는데 글이 그것을 말하지 않음 (여덟 칸은 어느 쪽이든 HOLD)",
+   "note": "규칙을 더하지 않고 L489 에 한 문장 + 시험 하나 (모듈은 그대로)",
+   "claimed_fixed_sha": "0000000",
+   "evidence_tests": [
+    "scripts/test_req04_weak_boundary.py",
+    "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/nonfinite_next_to_excess.py"
+   ]
   },
   {
    "id": "EV2A-01",

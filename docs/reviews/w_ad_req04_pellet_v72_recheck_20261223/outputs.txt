@@ -1,0 +1,32 @@
+== second_reading.py (seed: result) — three at a time, 1,300 beds each, every 9th bed also packaged
+31 {'beds': 1300, 'cells': 10400, 'bed held': 825, 'HOLD': 7485, 'rows outside': 1160, 'one word': 36, 'GO': 2394, 'N/A': 521} | different: 0 | kinds of defects: 63 least used 17 rc 0 
+32 {'beds': 1300, 'cells': 10400, 'bed held': 811, 'GO': 2452, 'N/A': 554, 'HOLD': 7394, 'rows outside': 1160, 'one word': 39} | different: 0 | kinds of defects: 63 least used 20 rc 0 
+33 {'beds': 1300, 'cells': 10400, 'bed held': 795, 'HOLD': 7232, 'rows outside': 1160, 'one word': 31, 'N/A': 597, 'GO': 2571} | different: 0 | kinds of defects: 63 least used 28 rc 0 
+41 {'beds': 1300, 'cells': 10400, 'bed held': 821, 'HOLD': 7427, 'rows outside': 1160, 'one word': 39, 'GO': 2449, 'N/A': 524} | different: 0 | kinds of defects: 63 least used 23 rc 0 
+42 {'beds': 1300, 'cells': 10400, 'bed held': 815, 'HOLD': 7411, 'rows outside': 1160, 'one word': 36, 'GO': 2434, 'N/A': 555} | different: 0 | kinds of defects: 63 least used 20 rc 0 
+43 {'beds': 1300, 'cells': 10400, 'bed held': 796, 'GO': 2586, 'N/A': 543, 'rows outside': 1160, 'one word': 39, 'HOLD': 7271} | different: 0 | kinds of defects: 63 least used 23 rc 0 
+51 {'beds': 1300, 'cells': 10400, 'bed held': 863, 'HOLD': 7680, 'GO': 2196, 'rows outside': 1160, 'one word': 37, 'N/A': 524} | different: 0 | kinds of defects: 63 least used 31 rc 0 
+52 {'beds': 1300, 'cells': 10400, 'bed held': 819, 'HOLD': 7396, 'rows outside': 1160, 'one word': 41, 'GO': 2418, 'N/A': 586} | different: 0 | kinds of defects: 63 least used 29 rc 0 
+53 {'beds': 1300, 'cells': 10400, 'bed held': 803, 'HOLD': 7313, 'rows outside': 1160, 'one word': 40, 'GO': 2487, 'N/A': 600} | different: 0 | kinds of defects: 63 least used 28 rc 0 
+61 {'beds': 1300, 'cells': 10400, 'bed held': 794, 'HOLD': 7273, 'rows outside': 1160, 'one word': 34, 'GO': 2538, 'N/A': 589} | different: 0 | kinds of defects: 63 least used 29 rc 0 
+62 {'beds': 1300, 'cells': 10400, 'bed held': 835, 'GO': 2381, 'N/A': 537, 'rows outside': 1160, 'one word': 31, 'HOLD': 7482} | different: 0 | kinds of defects: 63 least used 21 rc 0 
+63 {'beds': 1300, 'cells': 10400, 'bed held': 844, 'HOLD': 7442, 'rows outside': 1160, 'one word': 39, 'GO': 2376, 'N/A': 582} | different: 0 | kinds of defects: 63 least used 33 rc 0 
+== control: the module and the text of the reviewed v7.1 (8f36c9efc)
+{'beds': 400, 'cells': 3200, 'bed held': 259, 'GO': 714, 'N/A': 153, 'HOLD': 2333} | different: 40 | kinds of defects: 63 least used 6
+rc 1
+== closure_exact.py . 1 20000
+cells 20000 · closed 14649 · open 5351 · exactly at the limit 366 · module differs from the decimals 0 · doubles would differ 4952
+== closure_exact.py on v7.1 (control) 1 4000
+cells 4000 · closed 2942 · open 1058 · exactly at the limit 72 · module differs from the decimals 932 · doubles would differ 1015
+== nonfinite_next_to_excess.py .
+boundary bonds [36, 37, 38]
+exceed alone (bond 33 Fs +0.5) | ['HOLD'] | ['wcheck_fail']
+nonfinite alone (bond 37 Fs nan) | ['HOLD'] | ['input_defect', 'wcheck_tech_hold']
+both, same component | ['HOLD'] | ['input_defect', 'wcheck_tech_hold']
+both, other component | ['HOLD'] | ['input_defect', 'wcheck_fail', 'wcheck_tech_hold']
+== the suite
+Ran 179 tests in 93.386s
+
+OK
+rc 0
+Python 3.11.18 NumPy 2.4.6
