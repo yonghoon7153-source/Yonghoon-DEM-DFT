@@ -1,0 +1,25 @@
+# 0) 해석기 (주 세션 · 2026-12-23 · 저장소 밖 새 빈 폴더에서 · 빌더는 git 객체를 읽기만)
+$ command -v python3 ; python3 --version
+/usr/local/bin/python3
+Python 3.13.18
+
+# 1) 다시 만들기 (같은 설정 · 같은 대상 커밋 → 같은 바이트여야 한다)
+$ python3 -I build_offline_generic.py CONFIG.json REIL-COBYQA-OPTS-IMPL-v2_offline_481c0bb.zip
+zip 4623837 a6501aa92496af78690b8ca1e95ee20eee0c6c5591bfd5593e42646a790d97c7 · files 137 · trees 23 · raw bytes 33777691
+$ python3 -I build_offline_generic.py CONFIG.json REBUILT.zip
+zip 4623837 a6501aa92496af78690b8ca1e95ee20eee0c6c5591bfd5593e42646a790d97c7 · files 137 · trees 23 · raw bytes 33777691
+rc=0
+REBUILT == 발송 ZIP: 같음
+
+# 2) 검토자 절차 (README 확인 1–4 · 새 빈 폴더 · 저장소 밖)
+$ python3 -I verify_offline.py REIL-COBYQA-OPTS-IMPL-v2_offline_481c0bb.zip WORKDIR
+1 commit ok 481c0bb2bcd8c575c96e280f82de9387f4227a2a
+2 trees ok 23
+3 files ok 137
+4 chains ok
+4' ls-tree root lines 43
+package 4623837 a6501aa92496af78690b8ca1e95ee20eee0c6c5591bfd5593e42646a790d97c7
+rc=0
+
+# 3) 자료 안 (주 세션 · 읽기만): 폴더 8 개의 파일 수 = 대상 커밋의 파일 수 · 요청서 sha256 de3c74f3… · 바꿀 파일 12 개 (스크립트 7 · 시험 5) 의 크기와 sha256 = 요청서 §2 · 제외 대상 (util · 실자료 · reviews/) 0 · ZIP 안의 MANIFEST.json · README_OFFLINE.md · TREES.txt = 이 폴더의 같은 이름 파일
+# 4) 푼 자리에서 근거 도구 둘 (주 세션 · 시스템 파이썬 3.11 · 검토자는 돌리지 않는다): design_calc_v2.py → 보존한 출력과 같은 바이트 · check_request.py → rc 0 · 확인 620 · 문제 0 (이 자리에 없어 바이트를 보지 못한 것 ['reviews/prereview_pybamm_reil_20261003/external/util_LFP.py.txt'])
