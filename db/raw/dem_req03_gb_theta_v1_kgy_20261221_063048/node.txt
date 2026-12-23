@@ -1,0 +1,12 @@
+기계   공유 RTX 3090 한 장 (Slurm 없음 · tmux gbthv1)
+0, NVIDIA GeForce RTX 3090, 560.35.03, 24576 MiB
+MODE=v1-run PLANE=- CPU=4 HF_HUB_OFFLINE=1
+python 3.11.15 · torch 2.8.0+cu128 · fairchem-core 2.21.0 · ase 3.29.0 · numpy 2.4.6
+commit 1f129979f2b316cdb724f419aa4bd73598ee0c65 · 드라이버 sha256 453321564222ef769f6cba98ef85366daa121319f69c023646e0469e3915fd56
+실행기 sha256 e26c1da775374e9c0698be8b1a5f6853a460063f5ae03cc42ce92f6402b5b651
+코드 사본 sha256 목록 54c3da6244a69d5dcbbbbe1eef0712166169fde8412a3918f89ff51bd18f0418 (블록 핀 · 시작 직전 다시 대조)
+체크포인트 ~/.cache/fairchem/models--facebook--UMA/snapshots/be2896459a03fcde05e20d2fcefd11f450601fce/checkpoints/uma-s-1p1.pt · 1173759575 B · sha256 07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a (원장 기준_체크포인트)
+GPU 문턱 합계 ≤ 8000 MiB · 계산 프로세스마다 < 1024 MiB · 시작 때 NVIDIA GeForce RTX 3090 · 합계 4260 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4260/60 · 4260/61 · 4260/58)
+GPU 제한 갈래 — 계산 프로세스 조회 막힘 (종료 1 · 'Process-level GPU information is restricted.') · 카드 합계 ≤ 8000 MiB · 표본 3 개 (5 초 간격 · 메모리 + 사용률 한 조회) 마다 메모리 ≤ 8000 MiB · 사용률 ≤ 100 % (사용자 결정 12-17 '합계와 사용률' · 12-21 V1 한 번 사용률 조건 뺌 = 100 · D-2026-12-21-dem-req03-gb-theta-uma-amend6-v1-util-gate-off)
+시작 2026-12-21T06:30:48+0900
+GPU 제한 갈래 (드라이버 직전) — 계산 프로세스 조회 막힘 (종료 1 · 'Process-level GPU information is restricted.') · NVIDIA GeForce RTX 3090 · 합계 4260 / 24576 MiB · 계산 프로세스 조회 막힘 → 표본 3 개 (메모리 MiB / 사용률 %: 4260/60 · 4260/60 · 4260/62)
