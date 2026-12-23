@@ -32,6 +32,7 @@ import errno
 import hashlib
 import json
 import os
+import pathlib
 import random
 import re
 import shutil
@@ -105,9 +106,10 @@ class Worker(threading.Thread):
             self.ctl.late(self, kind, do)
             raise EIO()
         if fault == "twice":
-            r = do()
-            self.ctl.late(self, kind, do)
-            return r
+            try:
+                return do()
+            finally:
+                self.ctl.late(self, kind, do)
         if fault == "resend":          # done, the answer is lost, the client sends it again while the call still waits: the second answer counts
             with contextlib.suppress(OSError):
                 do()
@@ -123,7 +125,7 @@ class Worker(threading.Thread):
 
 
 CHANGES = ("mkdir", "open", "write", "close", "fsync", "replace", "rename", "unlink", "rmdir", "rmtree")
-LOOKS = ("exists", "lstat", "listdir", "read")
+LOOKS = ("exists", "lstat", "listdir", "read", "is_dir")
 
 
 class Controller:
@@ -168,7 +170,9 @@ class Controller:
     def patched(self):
         ctl, drv = self, self.drv
         real = {n: getattr(os, n) for n in ("rename", "replace", "lstat", "listdir", "fsync", "getpid")}
-        rp = {n: getattr(Path, n) for n in ("mkdir", "unlink", "rmdir", "read_bytes", "exists")}
+        # mkdir is met at the system call, not at Path.mkdir: with exist_ok that swallows an error when the folder is there (is_dir)
+        rp = {n: getattr(Path, n) for n in ("unlink", "rmdir", "read_bytes", "exists", "is_dir")}
+        real_mkdir = os.mkdir
         real_open, whole_rm = open, shutil.rmtree
 
         def real_rm(p, *a, **kw):
@@ -259,6 +263,10 @@ class Controller:
               mock.patch.object(drv, "code_pin", lambda *a, **k: self.pin), mock.patch.object(drv, "env_record", lambda: self.env),
               mock.patch.object(drv, "WRITE_RESERVE_BYTES", 64), mock.patch.dict(os.environ, {"SLURM_JOB_ID": "0"})]
         ps += [mock.patch.object(Path, n, via({"read_bytes": "read"}.get(n, n), 0, f)) for n, f in rp.items()]
+        mk = via("mkdir", 0, real_mkdir)
+        ps.append(mock.patch.object(os, "mkdir", mk))
+        if hasattr(pathlib, "_NormalAccessor"):      # Python 3.10: pathlib has its own reference to the system call
+            ps.append(mock.patch.object(pathlib._NormalAccessor, "mkdir", staticmethod(mk)))
         if hasattr(drv, "_PROCESS"):
             ps.append(mock.patch.object(drv, "_PROCESS", "x"))
         with contextlib.ExitStack() as st:

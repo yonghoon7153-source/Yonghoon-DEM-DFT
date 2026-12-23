@@ -85,7 +85,8 @@ ALSO_THEIRS = {"M04": "D03", "M05": "D10", "M06": "D09", "M07": "D05", "M09": "D
                "M19": "E20", "M20": "E21", "M21": "E24", "M24": "E11", "M25": "E09", "M26": "E10", "M27": "E07", "M28": "E08", "M29": "D12", "M30": "D11"}
 
 
-# the tests that start the runner, or a worker (for a mutant that its own tests do not see)
+# the tests that start the runner, or a worker (for a mutant that its own tests do not see; test_163 needs a file that the copy of the tree
+# does not have and fails there for that reason alone, whatever the mutant)
 WIDE = {S: ["TestR3Runner", "TestR3V2Accounting", "TestR3V24Accounting", "TestR3V27Accounting", "TestR3V28Submission", "TestR3V28Rules", "TestR3V29Submission",
             "TestR3V291Submission", "TestR3V292Submission", "TestR3V293Submission"],
         T: ["TestR3V27HonestCuts", "TestR3V27WriteBinding", "TestR3V28Start", "TestR3V29Records", "TestR3V291Start", "TestR3V293Start"]}

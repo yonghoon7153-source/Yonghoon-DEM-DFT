@@ -3,11 +3,16 @@ s404 is integrated by nothing, no server is asked, nothing is submitted.
 
 tree(rev)  the files the tool, its runner and its tests need, taken from one commit into a folder of their own (git archive)
 load(rev)  that commit's test module (its stand-ins: _v27_arm, _V28Slurm, _v28_folder, _rsh ...) and the tool, imported from there
+
+Every script here runs from a clean state: python3 <script> --tree new | old (Python 3.10 or newer, NumPy; root for the PID and mount
+namespaces of the b.. scripts and g1).  COAT_ATK_WORK = a folder to keep the two trees in between scripts; without it a temporary one.
 """
 from __future__ import annotations
 
+import atexit
 import importlib
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -30,13 +35,18 @@ docs/data/coating_stage3b0_20261213 docs/reviews/coating_stage3b0_r2_run_2026121
 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md""".split() + [f"{KIT}/{f}" for f in ("r3_run.sh", "r3_block.txt", "README.md")]
 
 
+if not os.environ.get("COAT_ATK_WORK"):
+    os.environ["COAT_ATK_WORK"] = tempfile.mkdtemp(prefix="coat_atk_")
+    atexit.register(shutil.rmtree, os.environ["COAT_ATK_WORK"], ignore_errors=True)
+
+
 def rev_of(name: str) -> str:
     return {"new": NEW, "old": OLD}.get(name, name)
 
 
 def tree(name: str, where: str | None = None) -> Path:
     """The files of one commit in <where>/<name> (kept and used again when it is there)."""
-    base = Path(where or os.environ.get("COAT_ATK_WORK") or tempfile.mkdtemp(prefix="coat_atk_"))
+    base = Path(where or os.environ["COAT_ATK_WORK"])
     d = base / name
     if not (d / PATHS[0]).is_file():
         d.mkdir(parents=True, exist_ok=True)

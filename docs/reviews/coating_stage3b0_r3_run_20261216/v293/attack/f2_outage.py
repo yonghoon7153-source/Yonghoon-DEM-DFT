@@ -1,7 +1,8 @@
 """F2: one cause, several requests.  For a while the file server is slow for everything that changes something: from the k-th changing request
 of a worker's start on, m of them in a row report a time-out - and are done afterwards, in the order in which they were sent.  Looking
 (lstat, listing, reading) goes on as usual (served from memory).  One worker, then - after everything has been done - a second one of the
-same attempt.
+same attempt.  Two servers: 'in order' = what was late is done before the first later request that is answered in time; 'overtaken' = it
+is done after the worker has ended.
 
 For every k and m: is the attempt's name taken afterwards although nothing was computed, and did the first worker's log say so?
 
@@ -24,9 +25,17 @@ def main() -> int:
     ap.add_argument("--show", type=int, default=1, help="examples for every request it can begin with")
     a = ap.parse_args()
     _t, drv, ctl = st.make(a.tree)
+    print(f"tree={a.tree}")
+    with ctl.patched():
+        for fifo in (True, False):
+            one_server(ctl, fifo, a.show)
+    return 0
+
+
+def one_server(ctl, fifo: bool, show: int) -> None:
     tally: collections.Counter = collections.Counter()
     where: dict = {}
-    with ctl.patched():
+    if True:
         for m in (1, 2, 3, 4, 6, 1000):
             for k in range(1, 60):
                 td = tempfile.mkdtemp(prefix="atk_", dir=st.shm())
@@ -43,6 +52,9 @@ def main() -> int:
                             # a file cannot be opened, written or closed later on by a request alone: it just fails
                             fault = "before" if kind in ("open", "write", "close", "fsync", "rmtree") else "late"
                             hit = hit or f"{kind} {st.short(Path(path).name)}"
+                        elif fifo and n >= k + m:
+                            while ctl.pending:
+                                ctl.land(0)
                     if kind == "compute":
                         break                      # the start went well: the endings are not looked at here
                     ctl.resume(w, fault)
@@ -68,7 +80,7 @@ def main() -> int:
                 tally[f"m={'all' if m == 1000 else m}: {res}"] += 1
                 if res == "closed, not said":
                     where.setdefault(hit, []).append("all" if m == 1000 else m)
-                    if len(where[hit]) <= a.show:
+                    if len(where[hit]) <= show and fifo:
                         print(f"-- from '{hit}' on {m} changing request(s) late: when the worker ended {before}, later {after}; the next worker: {other.result}")
                         for i, kind, what, f in ctl.trace:
                             if i == 0 and kind not in st.LOOKS:
@@ -78,12 +90,11 @@ def main() -> int:
                 for x in ws:
                     x.join(5)
                 shutil.rmtree(td, ignore_errors=True)
-    print(f"tree={a.tree}")
+    print(f"== {'in order' if fifo else 'overtaken'}")
     for key, v in sorted(tally.items()):
         print(f"  {v:4d}  {key}")
     for hit, ms in sorted(where.items()):
         print(f"   closed without a word when it begins at '{hit}': number of late requests {ms}")
-    return 0
 
 
 if __name__ == "__main__":
