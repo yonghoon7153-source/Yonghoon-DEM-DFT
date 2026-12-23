@@ -323,8 +323,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5602,126.9965,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=중구+아파트+시세+실거래가",
-    "run_id": 18,
-    "release_tag": "re_run_0018_20261223"
+    "run_id": 19,
+    "release_tag": "re_run_0019_20261223"
   },
   "4136000000": {
     "kb_code": "4136000000",
@@ -633,8 +633,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6630,127.2432,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=남양주시+아파트+시세+실거래가",
-    "run_id": 18,
-    "release_tag": "re_run_0018_20261223"
+    "run_id": 19,
+    "release_tag": "re_run_0019_20261223"
   },
   "4127100000": {
     "kb_code": "4127100000",
@@ -892,8 +892,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3153,126.8707,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=안산시 상록구+아파트+시세+실거래가",
-    "run_id": 18,
-    "release_tag": "re_run_0018_20261223"
+    "run_id": 19,
+    "release_tag": "re_run_0019_20261223"
   },
   "4139000000": {
     "kb_code": "4139000000",
@@ -1150,8 +1150,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3864,126.7838,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=시흥시+아파트+시세+실거래가",
-    "run_id": 18,
-    "release_tag": "re_run_0018_20261223"
+    "run_id": 19,
+    "release_tag": "re_run_0019_20261223"
   },
   "4161000000": {
     "kb_code": "4161000000",
@@ -1406,7 +1406,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4029,127.3013,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=광주시+아파트+시세+실거래가",
-    "run_id": 18,
-    "release_tag": "re_run_0018_20261223"
+    "run_id": 19,
+    "release_tag": "re_run_0019_20261223"
   }
 }

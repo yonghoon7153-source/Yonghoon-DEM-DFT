@@ -1,11 +1,11 @@
 {
   "meta": {
-    "run_id": 18,
+    "run_id": 19,
     "as_of_date": "2026-12-23",
     "kb_week_date": "2026-12-14",
     "kb_month_date": "2026-11",
-    "release_tag": "re_run_0018_20261223",
-    "generated_at": "2026-12-23 10:01:05",
+    "release_tag": "re_run_0019_20261223",
+    "generated_at": "2026-12-23 10:10:02",
     "region_count": 67,
     "seoul_count": 25,
     "gg_count": 42,
@@ -68,12 +68,12 @@
     {
       "id": "KR5Y",
       "name": "국고채 5년",
-      "close": 3.56,
-      "change_pct": 0.003,
+      "close": 3.57,
+      "change_pct": 0.009,
       "chg_unit": "%p",
       "unit": "%",
       "source": "네이버금융 채권",
-      "observed_at": "2026-12-23 10:00",
+      "observed_at": "2026-12-23 10:08",
       "session": "실시간"
     },
     {
@@ -118,7 +118,7 @@
     "ok": true,
     "valid_count": 4,
     "is_fallback": false,
-    "as_of": "2026-12-23 10:01",
+    "as_of": "2026-12-23 10:10",
     "bok_base_rate": 3.25,
     "bok_rate_date": "2026-11-26",
     "cofix_new": 3.74,
@@ -167,7 +167,7 @@
     },
     "kr1y": 3.64,
     "kr3y": 3.48,
-    "kr5y": 3.56,
+    "kr5y": 3.57,
     "kr10y": 3.67,
     "bonds": {
       "kr1y": {
@@ -185,8 +185,8 @@
         "name": "국고채 3년",
         "reuters": "KR3YT=RR",
         "value": 3.48,
-        "change": 0.0,
-        "observed_at": "2026-12-23 09:58",
+        "change": 0.007,
+        "observed_at": "2026-12-23 10:09",
         "source": "네이버금융 채권",
         "is_fallback": false
       },
@@ -194,9 +194,9 @@
         "id": "KR5Y",
         "name": "국고채 5년",
         "reuters": "KR5YT=RR",
-        "value": 3.56,
-        "change": 0.003,
-        "observed_at": "2026-12-23 10:00",
+        "value": 3.57,
+        "change": 0.009,
+        "observed_at": "2026-12-23 10:08",
         "source": "네이버금융 채권",
         "is_fallback": false
       },
@@ -205,8 +205,8 @@
         "name": "국고채 10년",
         "reuters": "KR10YT=RR",
         "value": 3.67,
-        "change": 0.015,
-        "observed_at": "2026-12-23 10:01",
+        "change": 0.021,
+        "observed_at": "2026-12-23 10:08",
         "source": "네이버금융 채권",
         "is_fallback": false
       }
@@ -214,17 +214,17 @@
     "mortgage_bands": [
       {
         "kind": "주담대 5년 주기형 (30년 기준)",
-        "benchmark": "금융채 5년 연동 추정 (국고 5년 3.56% + 가산폭 참고)",
-        "low": 4.21,
-        "high": 5.56,
+        "benchmark": "금융채 5년 연동 추정 (국고 5년 3.57% + 가산폭 참고)",
+        "low": 4.22,
+        "high": 5.57,
         "stress_ratio": "30년 만기 40% 반영 (+1.20%p)",
         "note": "수도권 3.00%p 스트레스 기준에서 한도 확보에 가장 유리"
       },
       {
         "kind": "주담대 5년 혼합형 (30년 기준)",
         "benchmark": "금융채 5년 연동 추정 (참고 밴드)",
-        "low": 4.31,
-        "high": 5.66,
+        "low": 4.32,
+        "high": 5.67,
         "stress_ratio": "30년 만기 80% 반영 (+2.40%p)",
         "note": "주기형 대비 스트레스 가산 비중이 2배 높아 한도 축소"
       },
