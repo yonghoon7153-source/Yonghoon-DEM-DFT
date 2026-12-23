@@ -7872,6 +7872,8 @@
         try { state.mmCleanup(); } catch (_) {}
         state.mmCleanup = null;
       }
+      state.mmRenderGen = (state.mmRenderGen || 0) + 1;
+      state.drawerSelectGen = (state.drawerSelectGen || 0) + 1;
       state.minimapExpanded = false;
       state.mmView = null;
     }

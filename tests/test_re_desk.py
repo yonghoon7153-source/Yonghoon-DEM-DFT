@@ -7634,6 +7634,52 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
               r5P101AMalformedSafe = false;
             }
           }
+          // 5) R28-openOther: Expand 중 saved[0].polys가 다른 구 openReRegionDrawer() 호출 시 이전 렌더 즉시 중단·리스너 누수 0건·신규 구 정상 표시!
+          {
+            const otherKb283 = kb283 === "1168000000" ? "1165000000" : "1168000000";
+            const em283e = runEnv({ fetch: cloneDongsFetch283(false) });
+            await new Promise(r => setTimeout(r, 25));
+            await em283e.win.openReRegionDrawer(kb283, null, null, null);
+            const map283e = isGg283 ? em283e.win.__RE_STATE.gyeonggiDongs : em283e.win.__RE_STATE.seoulDongs;
+            const saved283e = map283e[kb283];
+            const origP283e = saved283e[0].polys;
+            let fired283e = false, pOther283e = null;
+            Object.defineProperty(saved283e[0], "polys", {
+              configurable: true,
+              enumerable: true,
+              get() {
+                if (!fired283e) {
+                  fired283e = true;
+                  pOther283e = em283e.win.openReRegionDrawer(otherKb283, null, null, null);
+                }
+                return origP283e;
+              },
+            });
+            const exp283e = em283e.doc.querySelector("#re-drawer-minimap .re-mm-expand-btn");
+            if (exp283e) exp283e.dispatch("click");
+            if (pOther283e) await pOther283e;
+            await new Promise(r => setTimeout(r, 20));
+            const mm283e = em283e.doc.getElementById("re-drawer-minimap");
+            const openResize283e = em283e.winL.get("resize")?.size || 0;
+            const openSvgOk283e = (
+              fired283e &&
+              em283e.win.__RE_STATE.selectedKb === otherKb283 &&
+              Boolean(em283e.win.__RE_STATE.activeDrawerRelease) &&
+              em283e.win.__RE_STATE.activeDrawerRelease.kbCode === otherKb283 &&
+              mm283e.querySelectorAll("svg").length === 1 &&
+              openResize283e === 2
+            );
+            em283e.win.closeReRegionDrawer();
+            em283e.resizeStage(1280, 760, 520);
+            if (
+              !openSvgOk283e ||
+              (em283e.winL.get("resize")?.size || 0) !== 1 ||
+              em283e.win.__RE_STATE.mmCleanup !== null ||
+              em283e.win.__RE_STATE.mmView !== null
+            ) {
+              r5P101AMalformedSafe = false;
+            }
+          }
         }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
