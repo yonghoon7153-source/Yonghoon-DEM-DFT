@@ -1,0 +1,7 @@
+indicator,se_se_force_over_weight,weak_ncm_percent,equal_ncm_percent,no_attraction_percent
+se_attached_any_frac,0.21244,8.2973,8.6101,7.7218
+se_attached_any_frac,21.244,10.9934,14.9970,7.7218
+se_attached_any_frac,212.44,10.6291,20.7235,7.7218
+se_frac_in_clusters,0.21244,43.1476,43.4841,38.4352
+se_frac_in_clusters,21.244,74.0757,72.2611,38.4352
+se_frac_in_clusters,212.44,96.3788,93.0367,38.4352
