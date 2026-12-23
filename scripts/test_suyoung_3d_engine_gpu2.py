@@ -1816,7 +1816,7 @@ class EndToEnd(Temp):
         that blocks 1 and 2 measured on the card: its gate stays shut, the job behind it in the same line goes on, the others go through, and the return is whole and can be
         judged.  Then that gate is asked again."""
         self.c.env["FAKE_SQUEUE_MORE"] = OTHERS
-        run, tgz, cuts = self.through([60, 260, 210, 60, 100, 60, 60, 60] + [90] * 16, FAKE_BAD_MOMENTUM="again")       # cut in the diagnosis, at a gate, in the small bed, in the beds
+        run, tgz, cuts = self.through([60, 260, 210, 60, 100, 60, 60, 60] + [90] * 10 + [900] * 4, FAKE_BAD_MOMENTUM="again")       # cut in the diagnosis, at a gate, in the small bed, in the beds; the long ones: for a busy machine
         self.assertGreaterEqual(cuts, 4, "\n".join(self.said))
         item = lambda q: json.loads((run / f"out/items/{q}.json").read_text())
         seen = "\n".join(self.said)

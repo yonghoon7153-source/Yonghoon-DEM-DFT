@@ -12,7 +12,9 @@ difference could make the loss of momentum.  Prints change of the momentum and o
   sums    f32, f64  mass and momentum of the nodes
   gather  f32 (one rounding per multiply-add, as on a card), f64, or 'around': float32 differences from the middle node
   light   0: nodes lighter than a millionth of a point have no speed (the engine as it was), v: they keep it
-The ground case is checked to be the engine itself, bit for bit.       usage: card_imitation.py > card_imitation.txt      (about 15 minutes)"""
+  fused   weights and what a point gives with fused multiply-adds (one rounding for a x b + c), term by term as in the text that Taichi hands to a card (card_code.py)
+The ground case is checked to be the engine itself, bit for bit.       usage: card_imitation.py > card_imitation.txt      (about 15 minutes)
+                                                                       card_imitation.py fused     only the cases whose name has this word"""
 import os
 from pathlib import Path
 import sys
@@ -30,8 +32,8 @@ eng = common.engine()
 
 @ti.data_oriented
 class Card(eng.Engine):
-    def ready(self, order="points", divide="true", sums="f32", gather="plain", light="0"):
-        self.divide, self.low, self.how = divide.split()[0], float(divide.split()[1]) if " " in divide else 0.0, gather
+    def ready(self, order="points", divide="true", sums="f32", gather="plain", light="0", fused=False):
+        self.divide, self.low, self.how, self.fused = divide.split()[0], float(divide.split()[1]) if " " in divide else 0.0, gather, fused
         n, rng, grid = self.n_pts, np.random.default_rng(0), (self.nx, self.ny, self.nz)
         self.bottom = self.cut_grid * (1e-6 if light == "v" else 1.0)
         self.pm, self.pa = ti.Vector.field(3, ti.f32, n), ti.Matrix.field(3, 3, ti.f32, n)
@@ -51,6 +53,11 @@ class Card(eng.Engine):
         self.turn.from_numpy(self.lists[0])
         return self
 
+    @ti.func
+    def ma(self, a, b, c):
+        """a x b + c, rounded once (the product of two float32 numbers is exact in float64)."""
+        return ti.cast(ti.cast(a, ti.f64) * ti.cast(b, ti.f64) + ti.cast(c, ti.f64), ti.f32)
+
     @ti.kernel
     def points_first(self):
         """The part of a step that is the same everywhere: strain, stress, what a point has to give (engine: first half of _p2g, elastic)."""
@@ -65,7 +72,11 @@ class Card(eng.Engine):
             self.F[p] = H
             s, mu, la = eps[0] + eps[1] + eps[2], self.b_mu[b], self.b_lam[b]
             tau = U @ ti.Matrix([[2.0 * mu * eps[0] + la * s, 0.0, 0.0], [0.0, 2.0 * mu * eps[1] + la * s, 0.0], [0.0, 0.0, 2.0 * mu * eps[2] + la * s]]) @ U.transpose()
-            self.pa[p] = -dt * self.b_vol[b] * 4.0 * inv_dx * inv_dx * tau + self.b_mass[b] * self.C[p]
+            if ti.static(self.fused):
+                for r, q in ti.static(ti.ndrange(3, 3)):
+                    self.pa[p][r, q] = self.ma(self.b_mass[b], self.C[p][r, q], -dt * self.b_vol[b] * 4.0 * inv_dx * inv_dx * tau[r, q])
+            else:
+                self.pa[p] = -dt * self.b_vol[b] * 4.0 * inv_dx * inv_dx * tau + self.b_mass[b] * self.C[p]
             self.pm[p] = self.b_mass[b] * self.v[p]
 
     @ti.kernel
@@ -78,9 +89,18 @@ class Card(eng.Engine):
             p, o = self.turn[e] // 27, self.turn[e] % 27
             i, j, k = o // 9, (o // 3) % 3, o % 3
             base, fx, w = self._stencil(self.x[p] * self.inv_dx)
-            weight, n = w[i, 0] * w[j, 1] * w[k, 2], self._node(base, i, j, k)
-            self.gp[n] += ti.cast(weight * (self.pm[p] + self.pa[p] @ ((ti.cast(ti.Vector([i, j, k]), ti.f32) - fx) * self.dx)), self.add)
-            self.gm[n] += ti.cast(weight * self.b_mass[self.body[p]], self.add)
+            n = self._node(base, i, j, k)
+            if ti.static(self.fused):
+                for q in ti.static(range(3)):
+                    w[1, q] = self.ma(-(fx[q] - 1.0), fx[q] - 1.0, 0.75)
+                weight, d, m = w[i, 0] * w[j, 1] * w[k, 2], (ti.cast(ti.Vector([i, j, k]), ti.f32) - fx) * self.dx, self.b_mass[self.body[p]]
+                for q in ti.static(range(3)):
+                    self.gp[n][q] += ti.cast(weight * self.ma(m, self.v[p][q], self.ma(d[2], self.pa[p][q, 2], self.ma(d[1], self.pa[p][q, 1], d[0] * self.pa[p][q, 0]))), self.add)
+                self.gm[n] += ti.cast(m * weight, self.add)
+            else:
+                weight = w[i, 0] * w[j, 1] * w[k, 2]
+                self.gp[n] += ti.cast(weight * (self.pm[p] + self.pa[p] @ ((ti.cast(ti.Vector([i, j, k]), ti.f32) - fx) * self.dx)), self.add)
+                self.gm[n] += ti.cast(weight * self.b_mass[self.body[p]], self.add)
 
     @ti.kernel
     def speeds(self):
@@ -105,6 +125,8 @@ class Card(eng.Engine):
             base = ti.cast(ti.floor(Xp - 0.5), ti.i32)
             fx = ti.cast(Xp - ti.cast(base, self.pos), ti.f32)
             w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
+            if ti.static(self.fused):
+                w[1] = ti.Vector([self.ma(-(fx[q] - 1.0), fx[q] - 1.0, 0.75) for q in range(3)])
             v, v64, C, mid = ti.Vector([0.0, 0.0, 0.0]), ti.Vector([0.0, 0.0, 0.0], ti.f64), ti.Matrix.zero(ti.f32, 3, 3), self.gv[self._node(base, 1, 1, 1)]
             for i, j, k in ti.static(ti.ndrange(3, 3, 3)):
                 weight, g = w[i][0] * w[j][1] * w[k][2], self.gv[self._node(base, i, j, k)]
@@ -150,11 +172,13 @@ def main():
         ("float64 sums", dict(sums="f64", **rest), {}), ("float64 sums, gather in float64", dict(sums="f64", gather="f64"), {}), ("float64 sums, light nodes keep their speed", dict(sums="f64", gather="f32", light="v"), {}),
         ("all three (= transfer 'double')", dict(sums="f64", gather="f64", light="v"), {}), ("the same, gather around the middle node", dict(sums="f64", gather="around", light="v"), {}),
         ("order card, float32 sums, the rest as 'double'", dict(order="card", gather="f64", light="v"), {}), ("float64 sums, but 1 / mass low by 0.115", dict(sums="f64", divide="low 0.115", gather="f64", light="v"), {}),
+        ("fused, order card, float32 sums, true quotient", dict(order="card", fused=True, **rest), {}), ("fused, order card, 1 / mass low by 0.115 of its last digit", dict(order="card", divide="low 0.115", fused=True, **rest), {}),
+        ("fused, as 'double' (= the engine of block 2c on a card)", dict(sums="f64", gather="f64", light="v", fused=True), {}), ("fused, as 'double', no spin", dict(sums="f64", gather="f64", light="v", fused=True), dict(spin=0.0)),
         ("no spin", dict(order="points", **rest), dict(spin=0.0)), ("no spin, order card", dict(order="card", **rest), dict(spin=0.0)), ("no spin, as 'double'", dict(sums="f64", gather="f64", light="v"), dict(spin=0.0))]
-    for name, how, ball in cases:
+    for name, how, ball in [q for q in cases if len(sys.argv) < 2 or sys.argv[1] in q[0]]:
         eng.start("cpu", 1)
         f = d.fly(Card(d.the_ball(eng, **ball)).ready(**how))
-        print(f"{name:55s} momentum {f['momentum_per_step']:+.2e}   spin " + ("-" if f["spin_per_step"] is None else f"{f['spin_per_step']:+.2e}"), flush=True)
+        print(f"{name:60s} momentum {f['momentum_per_step']:+.2e}   spin " + ("-" if f["spin_per_step"] is None else f"{f['spin_per_step']:+.2e}"), flush=True)
 
 
 if __name__ == "__main__":

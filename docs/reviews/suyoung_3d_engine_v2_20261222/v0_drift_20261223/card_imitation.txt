@@ -22,3 +22,8 @@ float64 sums, but 1 / mass low by 0.115                 momentum -8.40e-09   spi
 no spin                                                 momentum +6.15e-10   spin -
 no spin, order card                                     momentum -1.24e-08   spin -
 no spin, as 'double'                                    momentum -1.71e-10   spin -
+afterwards, the same script once more: card_imitation.py fused
+fused, order card, float32 sums, true quotient               momentum -1.79e-09   spin -2.41e-09
+fused, order card, 1 / mass low by 0.115 of its last digit   momentum -9.66e-09   spin -9.92e-09
+fused, as 'double' (= the engine of block 2c on a card)      momentum +4.33e-11   spin +1.17e-09
+fused, as 'double', no spin                                  momentum +3.03e-10   spin -
