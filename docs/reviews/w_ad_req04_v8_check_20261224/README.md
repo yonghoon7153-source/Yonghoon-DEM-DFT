@@ -1,6 +1,6 @@
 # 펠릿 v8 의 넓이 도구 — 본 세션의 따로 확인 (2026-12-24 · 개발 자료)
 
-> `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  대상 = 가지 `tmp/req04-f0-1223` 의 `scripts/req04_v8_faces.py` (커밋 `817801196` · 아직 합치지 않음).
+> `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  대상 = 가지 `tmp/req04-f0-1223` 의 `req04_v8_faces.py` (아직 합치지 않은 도구 · 합칠 때 같은 파일인지 다시 본다).
 
 도구는 면을 다각형으로 잘라 정확식으로 넓이를 낸다.  여기서는 그 식을 쓰지 않고, 두 구 사이의 평면에 점 57,600 개를 깔아 **다른 어느 구보다 이 둘에 가까운 점** 을 셌다 (`faces_mc.py` · 약 35 초).
 
