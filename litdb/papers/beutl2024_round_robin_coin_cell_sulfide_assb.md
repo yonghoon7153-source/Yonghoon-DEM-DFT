@@ -20,11 +20,11 @@
 ## 0. 결론 먼저 — 우리 질문 (10-14b ①–⑤) 에 대한 답
 
 **한 문장**: 같은 NEI Li₆PS₅Cl 분말 · NMC90505 · C65 · Li 박을 네 기관 (대학 1 · 연구소 2 · 산업체 1) 에 나눠 보내 같은 지시서로 **CR2032 코인셀 (작동 압력 ≈0.2 MPa — ref [15] 인용)** 을 만들어 잰 round robin 이다 — 저자 결론은 *"parameters for the electrolyte, like the ionic conductivity, are rather reproducible, others, like cell performance or cycling stability are not"* (p.16).
-우리에게 값진 것은 그 결론보다 둘이다: **(i)** 펠릿 상대밀도의 분모 **"crystallographic density of Li6PS5Cl is 1.64 g cm−3" [10,37]** (p.9) 가 결정학 산술 (Z = 4 · a ≈ 9.86 Å → **1.86 g/cm³**) 과 12 % 어긋난다 — 정본 litdb 에서 1.64 를 인쇄한 카드들 가운데 **"결정학" 라벨과 인용 번호가 함께 붙은 첫 사례** (정본 grep 기준 · §3-3) · **(ii)** 같은 펠릿을 **전극 접촉 규약만 바꿔** 재면 σ_ion 이 0.3–0.4 → 1.0–1.8 mS/cm 로 움직인다 — **기관 차 (×1.33) 보다 규약 차 (×2.5–5.5) 가 크다** (Table 2 · p.9).
+우리에게 값진 것은 그 결론보다 둘이다: **(i)** 펠릿 상대밀도의 분모 **"crystallographic density of Li6PS5Cl is 1.64 g cm−3" [10,37]** (p.9) 가 결정학 산술 (Z = 4 · a ≈ 9.86 Å → **1.86 g/cm³**) 과 12 % 어긋난다 — 정본 litdb 에서 1.64 를 인쇄한 카드들 가운데 **"결정학" 라벨과 인용 번호가 함께 붙은 사례** (먼저 쓴 곳은 같은 그룹의 `tron2023_lpscl_ccd_ambient_pressure` · §3-3 정정) · **(ii)** 같은 분말 · 같은 성형압 (360 MPa) 의 펠릿을 **전극 접촉 규약을 바꿔** 재면 σ_ion 이 0.3–0.4 → 1.0–1.8 mS/cm 로 움직인다 — **기관 차 (×1.33) 보다 규약 차 (×2.5–5.5) 가 크다** (Table 2 · p.9 · ⚠ co-press 는 **RC3 한 기관**뿐 · 셀 수는 본문에 없음 · 같은 기관의 보통 Al/C 0.4 와 견주면 표 값으로 ×4.5 · 본문 값으로 ×2.5 [우리 산술]).
 
 | 우리 질문 (10-14b) | 이 논문이 주는 것 | 표지 · 쪽 |
 |---|---|---|
-| ① SE 진밀도 1.64 의 출처 | **라벨 = "crystallographic"** (두 번: p.5 [37] · p.9 [10,37]) · **측정 없음** (비중병 · 기체 없음 — 펠릿은 질량 / 기하 부피 겉보기 밀도만) · 격자상수 정련 없음 (XRD 를 Li₇PS₆ JCPDS 34-0688 카드와 대조만) · [37] = Zhou … Nazar, *ACS Energy Lett* 2019, 4, 265 · [10] = Tron, Hamid, Zhang, Beutl, *Nanomaterials* 2023, 13, 327 — **두 원문 미확보 → 1.64 의 계산 근거 [미확인]** · 결정학 산술 1.859–1.860 g/cm³ (Z 4 · a 9.8591–9.8614 Å) → **1.64 는 결정학 밀도가 아니다** (a 10.28 Å 이어야 1.64) · 같은 이름 NEI "fine" 진밀도 1.87 (Frankenberg 2025) · Ohno 2020 비중병 1.874 · Ohno 랩 D 펠릿 기하 밀도 1.655 > 1.64 | [인쇄] p.3 · p.5 · p.9 · [우리 산술] §3-3 |
+| ① SE 진밀도 1.64 의 출처 | **라벨 = "crystallographic"** (두 번: p.5 [37] · p.9 [10,37]) · **측정 없음** (비중병 · 기체 없음 — 펠릿은 질량 / 기하 부피 겉보기 밀도만) · 격자상수 정련 없음 (XRD 를 Li₇PS₆ JCPDS 34-0688 카드와 대조만) · [37] = Zhou … Nazar, *ACS Energy Lett* 2019, 4, 265 · [10] = Tron, Hamid, Zhang, Beutl, *Nanomaterials* 2023, 13, 327 — **[37] 은 `zhou2019_solvent_engineered_argyrodite_li6ps5x_conductivity` 카드로 확인 (2026-12-23 갱신): SI p.S4 에 1.64 가 *"theoretical density"* 로 인쇄 · 계산 · 인용 · 측정 근거 없음 → 1.64 의 계산 근거는 거기서도 [미확인]** · [10] 은 SI 에 1.64 없음 · 본문 미확인 (`tron2023_rational_cathode_composite_optimization_lpscl` 카드) · 결정학 산술 1.859–1.860 g/cm³ (Z 4 · a 9.8591–9.8614 Å) → **1.64 는 결정학 밀도가 아니다** (a 10.28 Å 이어야 1.64) · 같은 이름 NEI "fine" 진밀도 1.87 (Frankenberg 2025) · Ohno 2020 비중병 1.874 · Ohno 랩 D 펠릿 기하 밀도 1.655 > 1.64 | [인쇄] p.3 · p.5 · p.9 · [우리 산술] §3-3 |
 | ② 펠릿 제작 · 측정 조건 | NEI "LPSCl fine" · "∼1 µm particle size" (D50 [미확인]) · **100 mg · ⌀10 mm 경화강 다이 · 360 MPa · 3 min (본문) / ">2.9 tons for 2 mins" (Fig 4) · 실온 냉간 · Ar** · hot press 없음 · 두께 ≈0.8 mm = **다이에서 꺼낸 뒤** 자유 펠릿 (측정 도구 [미확인]) · 겉보기 밀도 "1.6–1.50" (p.5) / "at least 1.49" (p.9) g/cm³ · 상대밀도 >91 · >94 · >93 · >93 % (Table 2, 1.64 기준) · 공극 숫자 없음 → **ε = 2.4–9.1 % (TD 1.64) ↔ 14.0–19.9 % (TD 1.86)** | [인쇄] p.3–5 · p.9 · Fig 4 · [우리 산술] §3-2 |
 | ③ σ_ion ↔ 압력 · 온도 | **압력 · 온도 계열 없음** (성형 360 MPa 한 값 · bilayer 예압 50 MPa · 측정 25 °C 한 값 · Ea 없음) · 측정 중 압력 = 코인셀 ≈0.2 MPa ([15] 인용) · 봉합 4.9 MPa 는 크림퍼 설정 · **pressure-invariant 주장 없음** · 대신 **전극 접촉 효과**: SS · Al/C 0.3–0.4 → Al/C 360 MPa co-press 1.8 (Table 2) / "1 × 10⁻³" (본문) mS/cm · Li 전극 R_b+gb → 0.51–0.70 mS/cm [우리 산술] | [인쇄] p.3 · p.8–10 · Table 2 · 4 |
 | ④ 측정 재현성 | 기관당 **한 값** · **SD · 오차막대 없음 · 기관당 시료 수 n [미확인]** (그림은 "Cell 1") · σ_SS 4 기관 0.3 · 0.4 · 0.3 · 0.3 → 평균 0.325 ± 0.050 (CV 15 %) — ⚠ **한 자리 반올림 해상도** · 셀 쪽 CV: C/20 15 % → C/10 32 % → C/5 이상 덴드라이트 · EIS 1 MHz–1 Hz · 50 mV · ZView · R_b + (R_gb‖CPE) + (R_int‖CPE) + W · 정상 상태 판정 기준 [미확인] · **σ_e (DC 분극) 측정 없음** — SBE/DBE 비 2.77 에 직접 자료는 없고, **접촉 규약 차 (×2.5–5.5) 가 2.77 과 같은 크기**라는 것이 주는 교훈 (§7-2 ④) | [인쇄] Table 1–7 · p.8–16 · [우리 산술] §3-8 |
@@ -100,7 +100,7 @@
 
 ### 3-3. ★★ "결정학 밀도 1.64" 의 정체 — 우리 질문 ①
 - [인쇄] 두 문장 (위 표) — 라벨은 둘 다 **"crystallographic"**, 인용은 p.5 = [37] · p.9 = [10,37].  이 논문은 격자상수를 정련하지 않았고 (XRD 를 카드와 대조만, p.3) 진밀도를 재지 않았다 → **1.64 는 이 논문 안에서 계산 · 측정된 값이 아니다**.
-- [인쇄 p.17] [37] = *L. Zhou, K.-H. Park, X. Sun, F. Lalère, T. Adermann, P. Hartmann, L. Nazar, ACS Energy Lett 2019, 4, 265.* · [10] = *A. Tron, R. Hamid, N. Zhang, A. Beutl, Nanomaterials 2023, 13, 327.* (교신 저자 그룹 자기 인용).  두 원문 다 litdb 정본 카드 없음 — **1.64 가 거기서 어떻게 나왔는지 [미확인]**.
+- [인쇄 p.17] [37] = *L. Zhou, K.-H. Park, X. Sun, F. Lalère, T. Adermann, P. Hartmann, L. Nazar, ACS Energy Lett 2019, 4, 265.* · [10] = *A. Tron, R. Hamid, N. Zhang, A. Beutl, Nanomaterials 2023, 13, 327.* (교신 저자 그룹 자기 인용).  ↳ 갱신 (2026-12-23): 둘 다 이제 카드가 있다.  [37] = `zhou2019_solvent_engineered_argyrodite_li6ps5x_conductivity` — SI p.S4 에 1.64 가 *"theoretical density"* 로 인쇄 · 계산 · 인용 · 측정 근거 없음 → "crystallographic" 라벨은 [37] 에 없다.  [10] = `tron2023_rational_cathode_composite_optimization_lpscl` — SI 에는 1.64 가 없고 본문은 아직 못 봤다 [미확인].  (두 카드의 글로 확인 · Zhou 2019 원문은 이번에 다시 열지 않음)
 - [우리 산술] 결정학 밀도 = Z·M/(N_A·a³), Z = 4 (F-43m argyrodite), M(Li₆PS₅Cl) = 268.36 g/mol:
 
 | a (Å) · 출처 (정본 카드) | ρ_cryst (g/cm³) |
@@ -113,7 +113,7 @@
 - 실측 진밀도 (정본 카드): Ohno 2020 dataset D 비중병 **1.874** (Table S6) · **같은 이름 NEI "fine" LPSCl 진밀도 1.87** (`frankenberg2025…` p.4 · p.12 — 측정법은 카드에 없음) → 결정학 · 실측 둘 다 ≈1.86–1.87 ⇒ **1.64 는 결정학 밀도도, 이 분말 이름의 진밀도도 아니다** [우리 산술 · 정본 카드 값].
 - 반례 한 점 [우리 산술]: Ohno 2020 랩 D 의 Li₆PS₅Cl 펠릿 (720 MPa 단축) **기하 밀도 1.655 g/cm³** (정본 카드 Table S6) — 1.64 를 진밀도로 쓰면 이 펠릿의 공극은 **−0.9 %** (불가능) · 1.86 이면 11 % (그 카드의 상대밀도 89 % 와 같음).  배치는 다르다 (Giessen 합성).
 - 이 논문 안의 두 번째 흔적 [우리 산술]: 양극 조성 *"57:40:3 wt% or 65:31:4 vol% of NMC:Li6PS5Cl:C65"* (p.6) — ρ_NMC 4.8 · ρ_C65 2.0 (둘 다 이 논문에 없음 · 가정) 로 환산하면 **NMC 31.4 : SE 64.6 : C 4.0 vol% (ρ_SE 1.64)** · 34.0 : 61.7 : 4.3 (ρ_SE 1.86) → 인쇄 vol% 는 **ρ_SE ≈1.64 로 계산**됐고 **이름 순서가 뒤바뀌었다** (65 = SE · 31 = NMC; ρ_NMC 4.7–4.85 · ρ_C 1.8–2.2 범위에서도 SE 64.2–64.8 %).
-- 이 카드의 위치: 정본 카드에서 1.64 를 인쇄한 곳 — `bazzoun2025_dem_parameter_sensitivity_assb_cathode` (Table 2 · stated) · `bazzoun2026_dem_fem_rnm_ionic` (재료 파라미터) · `lee2025_heckel…` (SI p.3 *"calculated"*) · `lee2026_lpscl_coating_thickness_ncm811` (SI 식) · `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact` (SI 식 2) — 카드들에 근거가 적힌 것은 없다 (작업 브랜치 `docs/reviews/dem_protocol_gen2_plan_draft_20261014.md` §3 집계 + 이 카드 grep).  ~~**"crystallographic" 라벨과 인용 번호를 함께 준 것은 이 논문이 처음**이다 (정본 grep 기준).~~ ⛔ 정정 (2026-10-14 · 같은 묶음 색인 때): 같은 그룹의 `tron2023_lpscl_ccd_ambient_pressure` (2023-10 출판 · 이 논문보다 이르다) 가 먼저 *"crystallographic density of 1.64"* 를 쓰고 인용 ref 22 = Doux 2020 (*Adv. Energy Mater.* 10, 1903253) 을 붙였다 — 그런데 Doux 2020 은 이론밀도 1.860 을 쓴다 (정본 doux2020 카드 · 원문 직접 확인 전).  같은 그룹이 같은 1.64 에 서로 다른 인용 (Doux 2020 ↔ 이 논문의 [37] Zhou 2019 · [10] Tron 2023 *Nanomaterials*) 을 붙인다.  ⇒ 다음 한 걸음 = [37] · [10] 원문 (본문 + SI) 에서 1.64 를 찾는 것.  거기에도 없으면 공급사 자료 · 데이터베이스 값 같은 공통 상류를 의심할 수 있다 [추정 — 확인 안 됨].
+- 이 카드의 위치: 정본 카드에서 1.64 를 인쇄한 곳 — `bazzoun2025_dem_parameter_sensitivity_assb_cathode` (Table 2 · stated) · `bazzoun2026_dem_fem_rnm_ionic` (재료 파라미터) · `lee2025_heckel…` (SI p.3 *"calculated"*) · `lee2026_lpscl_coating_thickness_ncm811` (SI 식) · `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact` (SI 식 2) — 카드들에 근거가 적힌 것은 없다 (작업 브랜치 `docs/reviews/dem_protocol_gen2_plan_draft_20261014.md` §3 집계 + 이 카드 grep).  ~~**"crystallographic" 라벨과 인용 번호를 함께 준 것은 이 논문이 처음**이다 (정본 grep 기준).~~ ⛔ 정정 (2026-10-14 · 같은 묶음 색인 때): 같은 그룹의 `tron2023_lpscl_ccd_ambient_pressure` (2023-10 출판 · 이 논문보다 이르다) 가 먼저 *"crystallographic density of 1.64"* 를 쓰고 인용 ref 22 = Doux 2020 (*Adv. Energy Mater.* 10, 1903253) 을 붙였다 — 그런데 Doux 2020 은 이론밀도 1.860 을 쓴다 (정본 doux2020 카드 · 원문 직접 확인 전).  같은 그룹이 같은 1.64 에 서로 다른 인용 (Doux 2020 ↔ 이 논문의 [37] Zhou 2019 · [10] Tron 2023 *Nanomaterials*) 을 붙인다.  ⇒ 다음 한 걸음 = [37] · [10] 원문 (본문 + SI) 에서 1.64 를 찾는 것.  거기에도 없으면 공급사 자료 · 데이터베이스 값 같은 공통 상류를 의심할 수 있다 [추정 — 확인 안 됨].  ↳ 갱신 (2026-12-23): [37] 에서 찾았다 — SI p.S4 *"theoretical density"* · 근거 없음 (§3-3 위 줄).  남은 것은 [10] 본문.
 
 ### 3-4. ★ σ_ion — Table 2 · Fig 5 · Li 전극 값 (p.8–10)
 **Table 2 [인쇄 p.9]** (단위 ×10⁻³ S/cm · 25 °C · 측정 중 압력 = 코인셀 · 두께 ≈0.8 mm):
@@ -131,7 +131,8 @@
 - 식 (1) [인쇄 p.8]: σ = l / ((R_b + R_gb) × A) — R_int (전극/SE 계면) 와 W 는 뺀다.
 - **Fig 5 [판독 · 우리 산술]** (RC3): (a) SS\|SE\|SS — 삽입 그림의 첫 고주파 점 Z′ ≈0.29 kΩ·cm² 에서 이미 −Z″ ≈0.5 → **실축 절편이 1 MHz 창 밖** · 호가 ≈1.0–1.1 kΩ·cm² 까지 간 뒤 차단 스파이크 (주 그림 −Z″ ≈900 kΩ·cm² 까지).  Table 2 의 0.3 mS/cm 는 l = 0.8 mm 에서 R_b + R_gb ≈ **0.27 kΩ·cm²** — 보이는 호 (≈0.3 → 1.0) 의 대부분은 R_int 로 배정됐을 것 [추정 — 맞춤 값 미공개].  범례 오기 "SS \| LPSCl \| SE".  (b) co-press Al/C — 고주파 절편 ≈**0.085–0.087 kΩ·cm²** → l = 0.8 mm 면 σ ≈ **0.92–0.94 mS/cm** = 본문 "1 × 10⁻³" 와 맞고 **표의 1.8 은 l ≈1.5 mm 여야 나온다** (100 mg 이면 ρ ≈0.83 — 불가) [우리 산술].
 - **Li 전극 (Li\|LPSCl\|Li)**: Table 4 R_b+gb 0 h = **125 Ω cm² (RC2 · RC3 같은 값)** → l = 0.8 mm 면 **0.64 mS/cm** · 전 범위 114–157 → 0.51–0.70 mS/cm [우리 산술].  저자: 옴 법칙 (박리-도금 과전압) 으로 **7.6 × 10⁻⁴ S/cm**, *"in good agreement with the EIS data and suggesting that the ionic conductivity also depends on the nature of the electrodes"* · *"tighter contact between the electrolyte and the ductile Li electrodes compared to the stiffer SS and Al/C electrodes"* (p.10).  검산 [우리 산술]: 20–25 mV @ 0.15 mA/cm² → 총 ASR 133–167 Ω cm² ≈ R_b+gb + R_int (0 h 144–154 Ω cm², Table 4) ✓ — 그러나 7.6 × 10⁻⁴ 는 ≈105 Ω cm² (≈16 mV) 를 요구 → **인쇄 숫자로 재현 안 됨** (그들이 쓴 η · l [미확인]).
-- ⇒ **같은 분말 · 같은 성형 · 같은 두께**에서 접촉 규약만 바뀐 값: SS · Al/C **0.3–0.4** → Li **0.5–0.7** [우리 산술] → co-press Al/C **0.9–1.8** mS/cm — 기관 차 (0.3 ↔ 0.4) 보다 크다.
+- ⇒ **같은 분말 · 같은 공칭 성형압 (360 MPa)** 에서 전극 규약에 따라 갈린 값: SS · Al/C **0.3–0.4** → Li **0.5–0.7** [우리 산술] → co-press Al/C **0.9–1.8** mS/cm (RC3 한 기관) — 기관 차 (0.3 ↔ 0.4) 보다 크다.  ⚠ co-press 시료가 같은 펠릿인지 · 다시 누른 것인지 · 그 두께와 밀도는 본문에 없다 [미확인 · SI 못 봄] — 접촉만의 효과로 떼어 낼 수 없다 (저자 표현도 *"suggesting that the co-pressing … improves the mechanical contact"* · p.9).
+- **저자 결론도 같은 방향이다** [인쇄 p.9–10 · p.13 첫 항목]: 이온전도도는 *"the quality of the electrodes used as blocking electrodes (surface morphology, impurities, coatings, etc.) and the way that they are placed and pressed on both side of SE"* 에 달리고, 얻은 밀도는 가압 장치 · 장비에 달릴 수 있다 (p.13 은 *"probably related to"* 로 조심스럽다).
 
 ### 3-5. Li\|LPSCl\|Li 박리-도금 · 계면 안정성 (Table 3 · 4 · Fig 6 · 7 · p.10)
 - 조건 [인쇄 Table 1 · p.8]: 1 h OCV → **150 µA/cm²** · 반주기 2 h (= 0.3 mAh/cm²) · 한계 ±1 V · 50 사이클 · 25 °C.
@@ -148,7 +149,7 @@
 | 120 | 157 | 114 | 21 | 41 |
 
 - 본문: R_int 는 *"at least for the first 120 h"* 크게 안 바뀌고, 그 뒤 계면층 형성으로 커져 *"up to 131 Ohm cm2 after 480 h"* (p.10) · 결론: *"stable for at least 200 h with a small increment of 10 Ohm cm2 in Rint, obtaining an area specific resistance of 20 Ohm cm2"* (p.16) — **120 h ↔ 200 h · RC3 R_int 27–41 ↔ "20" 불일치**.
-- **Fig 7 [판독]**: 저주파 끝 RC2 ≈0.20 (0 h) → 0.23 (48 h) → 0.26 (120 h) → 0.33 (150 h) → 0.36 kΩ·cm² (200 h) · RC3 ≈0.18–0.21 (0–120 h) → 0.27 (200 h) → **0.45 kΩ·cm² (480 h)**.  RC2 는 R_b+gb 자체도 +26 % (0 → 120 h) — RC3 는 −9 %.
+- **Fig 7 [판독]**: 저주파 꼬리 끝 RC2 ≈0.21 (0 h) → 0.23 (48 h) → 0.26 (120 h) → 0.33 (150 h) → 0.36 kΩ·cm² (200 h) · RC3 ≈0.20–0.21 (0–120 h) → 0.28 (200 h) → **0.48 kΩ·cm² (480 h)** (호가 끝나는 자리로 읽으면 480 h ≈0.44) [판독 ±0.01 · 정정 2026-12-23: 앞 판의 480 h 0.45 는 호 끝을 읽은 값이라 다른 점과 기준이 섞였다].  RC2 는 R_b+gb 자체도 +26 % (0 → 120 h) — RC3 는 −9 %.
 
 ### 3-6. CCD — 임계 전류밀도 (Table 5 · Fig 8 · p.8 · p.10–12)
 - 절차 [인쇄 p.8]: 부하 1 mAh/cm² 기준 · 10 (C/100) → 20 (C/50) → 50 (C/20) → 100 (C/10) → 200 (C/5) → 500 (C/2) → 1000 (1C) → 2000 (2C) µA/cm² · 각 1 h 도금 / 1 h 박리.
@@ -159,7 +160,7 @@
 - 저자 결론: 낮은 내부 압력 (0.2 MPa) 의 **Li/SE 접촉 (계면 저항) 이 주 병목** · 보통은 사이클 중 고압 (*"up to 10 MPa"*) 으로 푼다 · 대안 = 부드러운 계면층 (p.12).
 
 ### 3-7. NMC90505\|LPSCl\|Li 전지 (Table 6 · 7 · Fig 9 · 10 · p.8 · p.13)
-- 양극 [인쇄 p.6 · Fig 4c]: NMC:LPSCl:C65 = **57:40:3 wt%** · 막자 사발 손 혼합 (*"no sequential mixing … to ensure high reproducibility"*) · 1 g 준비 · **10 mg (= 5.7 + 4 + 0.3 mg)** 을 50 MPa · 30 s 예압한 SE 100 mg 위에 펴고 **360 MPa · 2–3 min** 동시 가압 → bilayer (Fig 3) · Li ⌀8 mm 한쪽.
+- 양극 [인쇄 p.6 · Fig 4c]: NMC:LPSCl:C65 = **57:40:3 wt%** · 막자 사발 손 혼합 **10–15 분** [Fig 4c 그림 글자] (*"no sequential mixing … to ensure high reproducibility"*) · 1 g 준비 · **10 mg (= 5.7 + 4 + 0.3 mg)** 을 50 MPa · 30 s 예압한 SE 100 mg 위에 펴고 **360 MPa · 2–3 min** 동시 가압 → bilayer (Fig 3) · Li ⌀8 mm 한쪽.
 - 로딩 [우리 산술]: 5.7 mg × 210 mAh/g / 0.7854 cm² = **1.52 mAh/cm²** → Fig 10 의 "1.5" 와 맞고 **Fig 9 캡션 "2.0 mA h cm⁻²" 는 13.1 mg 이어야** · 본문 C/20 = 75 µA/cm² (p.8, 1.5 기준) ↔ 100 µA/cm² (p.13, 2.0 기준).
 - **Table 6 [인쇄]** (2 번째 사이클 충전/방전, mAh/g): C/20 — RC1 125/122 · RC2 145/142 · RC3 146/144 · RC4 114/102 · C/10 — 124/99 · 120/100 · 120/118 · 56/50 · C/5 이상 — RC1–3 *"Dendrites during charging"* · RC4 21/20.
 - **Table 7 [인쇄]** (C/20 수명, 충전/방전 mAh/g): 1 사이클 RC1 182/125 · RC2 225/175 · RC3 229/175 · RC4 211/115 · 3 사이클 116/117 · 160/158 · 165/163 · 105/104 · 5 사이클 – · 148/146 · 153/148 · – · 마지막 116/117 (3rd) · 140/137 (13th) · 116/86 (7th) · 105/104 (3rd).
@@ -237,7 +238,7 @@
 | 4 | (a) 이온전도도 (b) Li 도금 · CCD (c) 율 · 수명 셀의 공정 상자 (톤 · 시간 · 질량 인쇄) + 적층 모식도 (d) 대칭셀 조립 사진 6 단계 | ★ 지시서 원본 — 2.9 t ≈ 362 MPa · 0.4 t ≈ 50 MPa [우리 산술] · 양극 10 mg = 5.7 + 4 + 0.3 mg |
 | 5 | Nyquist (RC3) (a) SS\|SE\|SS (b) co-press Al/C\|SE\|Al/C + 등가회로 | ★★ 접촉 규약이 "bulk" 절편을 바꾼다 · (a) 는 1 MHz 창에서 bulk 절편 미도달 · (b) 절편 ≈0.086 kΩ·cm² → ≈0.93 mS/cm [판독 · 우리 산술] |
 | 6 | Li\|LPSCl\|Li 0.15 mA/cm² 박리-도금 (RC1 · RC2 · RC3, 각 Cell 1) | RC2 ≈177 h 단락 [판독] — 펠릿 품질 (결함) 이 밀도 하한 (RC2 > 94 % 로 가장 높음) 과 따로 논다 |
-| 7 | Li\|LPSCl\|Li EIS 시간 변화 (RC2 0–200 h · RC3 0–480 h) | 계면 저항 성장 · 저주파 끝 0.20 → 0.36 / 0.18 → 0.45 kΩ·cm² [판독] |
+| 7 | Li\|LPSCl\|Li EIS 시간 변화 (RC2 0–200 h · RC3 0–480 h) | 계면 저항 성장 · 저주파 꼬리 끝 0.21 → 0.36 (RC2) / 0.21 → 0.48 (RC3) kΩ·cm² [판독] |
 | 8 | CCD 계단 (C/100 → 2C, RC2 파랑 · RC3 회색) | CCD 200 µA/cm² · 그 위 불안정 |
 | 9 | 율 (RC1–4): 방전용량 · CE vs 사이클 + 전압 곡선 | 셀 수준 흩어짐 (C/10 CV 32 % [우리 산술]) |
 | 10 | C/20 수명 (RC1–3): 방전용량 · CE + 전압 곡선 | ⚠ (a) RC1 = Fig 9a 와 같은 자료로 보임 [판독 · 숫자화] |
@@ -277,14 +278,14 @@
 **① SE 진밀도 1.64 의 출처** — §3-3.
 - 이 논문의 1.64 = *"crystallographic density"* 라벨 · 인용 [37] (p.5) · [10,37] (p.9) · 측정 · 계산 기록 없음 (p.4 측정법 = 질량 / 기하 부피만) · 격자상수 없음 (p.3).
 - 결정학 산술 1.859–1.860 g/cm³ (정본 세 카드의 a) · 비중병 1.874 (Ohno D) · NEI "fine" 진밀도 1.87 (Frankenberg) · Ohno D 펠릿 기하 밀도 1.655 > 1.64 → **1.64 는 "결정학" 이 아니고, 진밀도로 쓰면 실측 펠릿이 음의 공극이 되는 경우까지 있다** [우리 산술].  이 논문이 "cell history" 근거로 인용한 Ohno 2020 [63] 은 같은 Li₆PS₅Cl 에 이론밀도 **1.86** 을 쓴다 (정본 카드 Table S1).
-- 사슬의 다음 고리 = [37] Zhou 2019 (*ACS Energy Lett* 4, 265) · [10] Tron 2023 (*Nanomaterials* 13, 327) 원문 확인 — **이 PDF 로는 닫히지 않는다 [미확인]**.
+- 사슬의 다음 고리 = [37] Zhou 2019 (*ACS Energy Lett* 4, 265) · [10] Tron 2023 (*Nanomaterials* 13, 327) 원문 확인 — **이 PDF 로는 닫히지 않는다**.  ↳ 갱신 (2026-12-23): [37] 은 `zhou2019_solvent_engineered_argyrodite_li6ps5x_conductivity` 카드로 확인 (SI p.S4 에 1.64 가 *"theoretical density"* 로 인쇄 · 계산 · 인용 · 측정 근거 없음) · 남은 것은 [10] 본문 [미확인].
 - ⇒ 세대 2 D10 (SE 1.64) 의 한정어 *"진밀도 미확인 — 결정학 1.86 과 12 % 차"* 는 이 논문으로 **강화**된다 (라벨이 붙어 퍼진 값이 산술과 어긋남).
 
 **② 펠릿 제작 · 측정 조건** — §3-2 · §4-1 표가 답.  요지: NEI "fine" ≈1 µm (D50 없음 · 응집체) · 100 mg · ⌀10 mm 경화강 · 360 MPa · 3 min (그림 2 min) · 실온 냉간 · Ar · 두께 ≈0.8 mm (**꺼낸 뒤**) · ρ 1.49–1.60 · **ε 2.4–9.1 % (1.64) / 14.0–19.9 % (1.86)** [우리 산술].
 
 **③ σ_ion ↔ 압력 · 온도** — 압력 · 온도 계열 **없음** · hot pressing **없음** · pressure-invariant 주장 **없음**.  있는 것:
 - 성형압 360 MPa 한 값 · 측정 25 °C 한 값 · 측정 중 압력 ≈0.2 MPa (인용) — 저자는 이 낮은 압력을 *"avoid the fabrication of too optimistic data"* 로 정당화 (p.8) 하고, 성능 열세를 *"low pressure applied during operation"* 탓으로 돌린다 (p.13).
-- **전극 접촉 규약 효과 (같은 펠릿 계열)**: SS · Al/C 0.3–0.4 → Li 0.5–0.7 [우리 산술] → co-press Al/C 0.9–1.8 mS/cm.  ★ 해석 [추정]: 차단 전극과 SE 가 점 접촉이면 접촉점 주위 SE 안의 **협착 (spreading) 저항**이 생기고, 그 영역은 SE 자신이라 **완화 시간 (ε/σ) 이 bulk 와 같아 주파수로 갈라지지 않는다** → "bulk" 절편 · 호에 섞여 σ 를 낮게 읽게 한다.  co-press 는 접촉 면적을 키워 그 몫을 줄인다.  = 우리 Holm R_c = 1/(2σa) 가 **전극/펠릿 경계에서** 나타난 것 — 우리 FULL ↔ CF 차 (접촉망 내부) 의 실험 쪽 그림자다.  ⚠ 정량 비교 아님 (CF/FULL 배수는 모델 내부 민감도 — L2 판정 `SELF-24` · `L2-07`).
+- **전극 접촉 규약 효과 (같은 분말 · 같은 공칭 성형압 · co-press 는 RC3 한 기관 · 같은 펠릿인지는 [미확인])**: SS · Al/C 0.3–0.4 → Li 0.5–0.7 [우리 산술] → co-press Al/C 0.9–1.8 mS/cm.  ★ 해석 [추정]: 차단 전극과 SE 가 점 접촉이면 접촉점 주위 SE 안의 **협착 (spreading) 저항**이 생기고, 그 영역은 SE 자신이라 **완화 시간 (ε/σ) 이 bulk 와 같아 주파수로 갈라지지 않는다** → "bulk" 절편 · 호에 섞여 σ 를 낮게 읽게 한다.  co-press 는 접촉 면적을 키워 그 몫을 줄인다.  = 우리 Holm R_c = 1/(2σa) 가 **전극/펠릿 경계에서** 나타난 것 — 우리 FULL ↔ CF 차 (접촉망 내부) 의 실험 쪽 그림자다.  ⚠ 정량 비교 아님 (CF/FULL 배수는 모델 내부 민감도 — L2 판정 `SELF-24` · `L2-07`).
 - 문헌 맥락 (정본 카드): Ohno 2020 — 같은 배치 Li₆PS₅Cl 이 8 데이터셋 0.44–2.98 mS/cm · 주 원인 = 측정 중 압력 · Cronau 2021 µC-LPSCl 적층압 ≥146 MPa 평탄 2.88–3.46 (판독) · Doux 2020 NEI LPSCl 370 MPa 펠릿 2–2.5 mS/cm.  이 논문의 코인셀 SS 값 0.3–0.4 는 **그 분포의 아래 바깥** — "측정 압력 ↓ → σ ↓" 방향과 맞는다 (재료 · 배치는 다르다).
 
 **④ 측정 재현성 — 그리고 SBE · DBE σ_e 비 2.77 을 다시 재야 하나**
@@ -317,7 +318,7 @@
 ---
 
 ## 8. 적용 인사이트 (내 연구에 어떻게)
-1. **1.64 의 사슬 추적** — 이 논문이 준 [37] · [10] 을 읽는 것이 진밀도 질문 (세대 2 D10 · 랩 펠릿 공극) 의 가장 싼 다음 걸음.  그 전까지 모든 공극을 **TD 1.64 · 1.86 두 줄로** 적는다 (§3-2 표 꼴).
+1. **1.64 의 사슬 추적** — 이 논문이 준 [37] · [10] 가운데 [37] 은 읽었다 (`zhou2019_solvent_engineered_argyrodite_li6ps5x_conductivity` · 1.64 는 근거 없는 *"theoretical density"* · 2026-12-23 갱신).  남은 걸음은 [10] 본문이다.  진밀도 질문 (세대 2 D10 · 랩 펠릿 공극) 은 아직 안 닫혔으니 모든 공극을 **TD 1.64 · 1.86 두 줄로** 적는다 (§3-2 표 꼴).
 2. **같은 기하 이웃점** — 0.1 g · ⌀10 mm · 360 MPa → 0.80–0.85 mm (함축).  1저자 랩 펠릿 (300 MPa) 두께를 잴 때 이 범위와 상태 (꺼낸 뒤) 를 나란히 적으면 TD 논쟁과 별개로 "분말 · 공정이 비슷한가" 를 먼저 본다.
 3. **σ₀ 근거 고르기** — 코인셀 · 차단 전극 값 (0.3–0.4) 은 접촉 지배라 σ₀ 근거에서 뺀다 · co-press (0.9–1.8) 처럼 접촉을 만든 값만 σ₀ 1.5 mS/cm 와 같은 층으로 본다.
 4. **σ_e 비 2.77** — 재측정보다 먼저 kgy 측정 조건 대조 (전극 · 압력 · 두께) · 비를 쓰려면 두 두께 + 반복 3.
@@ -326,9 +327,9 @@
 7. **"1 µm" SE 는 응집체** — DEM SE 크기 선택 · 연화 해석에서 1 차 입자와 다짐 단위를 구분해 적는다.
 
 ## 9. 인용 가능 문장 (deck/paper용 — 표지 그대로)
-- "In a four-laboratory round robin with the same NEI Li₆PS₅Cl powder and protocol (100 mg, Ø10 mm, 360 MPa, coin cells at ≈0.2 MPa stack pressure as cited from their ref. 15), stainless-steel blocking electrodes gave 0.3–0.4 mS cm⁻¹ in every laboratory, whereas Al/C electrodes co-pressed at 360 MPa gave 1.8 mS cm⁻¹ (Table 2; the text states 1 × 10⁻³ S cm⁻¹) — the electrode-contact protocol moved the result more than the laboratory did (Beutl et al., *Electrochem. Sci. Adv.* 2024, 4, e2400004)."
+- "In a four-laboratory round robin with the same NEI Li₆PS₅Cl powder and protocol (100 mg, Ø10 mm, 360 MPa, coin cells at ≈0.2 MPa stack pressure as cited from their ref. 15), stainless-steel blocking electrodes gave 0.3–0.4 mS cm⁻¹ in every laboratory, whereas Al/C electrodes co-pressed at 360 MPa, tested in one laboratory only (RC3), gave 1.8 mS cm⁻¹ (Table 2; the text states 1 × 10⁻³ S cm⁻¹) — in that laboratory the electrode-contact protocol moved the result more than the spread between laboratories (Beutl et al., *Electrochem. Sci. Adv.* 2024, 4, e2400004)."
 - "Their '>90 % relative density' (≥1.49 g cm⁻³) is computed against 1.64 g cm⁻³, labelled crystallographic; with Z = 4 and a ≈ 9.86 Å the crystallographic density of Li₆PS₅Cl is ≈1.86 g cm⁻³, so the same pellets are 80–86 % dense, i.e. 14–20 % porous [our arithmetic]."
-- 국문: *"같은 NEI Li₆PS₅Cl 펠릿 (100 mg · ⌀10 mm · 360 MPa) 을 네 기관이 코인셀로 재면 σ_ion 은 0.3–0.4 mS/cm 로 모이지만, 전극을 360 MPa 로 함께 누르면 1–1.8 mS/cm 가 된다 (Beutl 2024).  같은 논문의 '상대밀도 > 90 %' 는 결정학 밀도라 부른 1.64 g/cm³ 기준이며, 결정학 산술 (≈1.86) 로는 80–86 % 다."*
+- 국문: *"같은 NEI Li₆PS₅Cl 펠릿 (100 mg · ⌀10 mm · 360 MPa) 을 네 기관이 코인셀로 재면 σ_ion 은 0.3–0.4 mS/cm 로 모이지만, 한 기관 (RC3) 이 전극을 360 MPa 로 함께 눌러 잰 값은 1.8 mS/cm (Table 2 · 본문은 1 × 10⁻³ S/cm) 다 — 다른 세 기관은 이 규약의 값이 없다 (n.d.) (Beutl 2024).  같은 논문의 '상대밀도 > 90 %' 는 결정학 밀도라 부른 1.64 g/cm³ 기준이며, 결정학 산술 (≈1.86) 로는 80–86 % 다."*
 
 ## 10. 주의/한계 (over-claim 방지 · 원문 비판)
 **본문 안 불일치 · 오기 (인용 전 반드시 확인)**
@@ -362,7 +363,7 @@
 | 15 | A. Tron, A. Orue, P. López-Aranguren, A. Beutl, *J Electrochem Soc* 2023, 170, 100525. | ★ 코인셀 0.2 MPa 의 출처 · CCD "hidden parameters" — 같은 묶음 10-14b `tron2023_lpscl_ccd_ambient_pressure` 로 카드화 중 (정본 미등록) |
 | 25 | J.-M. Doux, Y. Yang, D. H. S. Tan, H. Nguyen, E. A. Wu, X. Wang, A. Banerjeea, Y. S. Meng, *J Mater Chem A* 2020, 8, 5049. | 압력 셀 설계 — ⚠ 정본 `doux2020_stack_pressure_assb` (Adv. Energy Mater.) 와 **다른 논문** · 미 digest |
 | 36 | S. Randau, D. A. Weber, O. Kötz, R. Koerver, P. Braun, A. Weber, E. Ivers-Tiffée, T. Adermann, J. Kulisch, W. G. Zeier, F. H. Richter, J. Janek, *Nat Energy* 2020, 5, 259. | 성능 기준선 (*"inferior performance to reported values"*) · 낮은 종횡비 펠릿 |
-| 37 | L. Zhou, K.-H. Park, X. Sun, F. Lalère, T. Adermann, P. Hartmann, L. Nazar, *ACS Energy Lett* 2019, 4, 265. | ★★ 1.64 인용 사슬 (p.5 · p.9) — INDEX.md 실험값 시트 No.3 에 행만 있음 (카드 없음) |
+| 37 | L. Zhou, K.-H. Park, X. Sun, F. Lalère, T. Adermann, P. Hartmann, L. Nazar, *ACS Energy Lett* 2019, 4, 265. | ★★ 1.64 인용 사슬 (p.5 · p.9) — 카드 = `zhou2019_solvent_engineered_argyrodite_li6ps5x_conductivity` (2026-12-23 갱신) |
 | 38 | Supplier Data-Polyetheretherketone (PEEK) (Goodfellow), azom.com ArticleID=1882 | PEEK 압축강도 118–130 MPa (다이 재료) |
 | 42 | P. Vadhva, J. Hu, M. J. Johnson, R. Stocker, M. Braglia, D. J. L. Brett, A. J. E. Rettie, *ChemElectroChem* 2021, 8, 1930. | SSB EIS 50 mV 진폭의 근거 |
 | 44 | A. Orue Mendizabal, M. Cheddadi, A. Tron, A. Beutl, P. López-Aranguren, *ACS Appl Energy Mater* 2023, 6, 11030. | ★ co-press 접촉 효과 · 등가회로의 근거 (p.8–9) |

@@ -908,3 +908,13 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - [듀엣 · 12-22] (낮음) Tiraboschi G, Gresh N, Giessner-Prettre C, Pedersen LG, Deerfield DW, J Comput Chem 2000;21:1011–1039 — 물 여섯 세 배치와 전하 띤 리간드의 Zn²⁺ 덩어리 에너지 — 없음
 - [듀엣 · 12-22] D. Brahma, N. V. S. Avula, S. Balasubramanian, J. Phys. Chem. B 130, 6412 (2026) — ZnCl₂ 수용액 착물의 수화 · 동역학 MD (심사 거친 같은 주제) — 없음
 - [듀엣 · 12-22] (낮음) Z. Xu et al., J. Phys. Chem. B 129, 2259 (2025) — ZnCl₂ 용액의 미세구조와 물성 · 전도도 꼭대기 농도 확인 — 없음
+- [듀엣 · 12-23] Rosenbach C, Walther F, Ruhl J, Hartmann M, Hendriks TA, Ohno S, Janek J, Zeier WG, Adv Energy Mater 2023;13:2203673 — 할라이드 · 황화물 전해질의 화학적 비호환을 처음 보인 셀 · merola2026 이 가공 열 몫을 의심한 상대 — 없음
+- [듀엣 · 12-23] Panchal AA, Pennebaker TNT, Sebti E, Li Y, Li Y, Clément RJ, Canepa P, ACS Energy Lett 2024;9:5935–5944 — 할라이드 이층 분리막의 반응 엔탈피 정의 · merola2026 `Table S4` 의 빈칸 — 없음
+- [듀엣 · 12-23] Pennebaker T, Sebti E, Panchal A, et al., ChemRxiv 2025, 10.26434/chemrxiv-2025-chtzv — 이중 전해질 짝 고르기 (프리프린트) — 없음
+- [듀엣 · 12-23] Samanta S, Bera S, Biswas RK, Mondal S, Mandal L, Banerjee A, ACS Energy Lett 2024;9:3683–3693 — 중심 금속에 따른 할라이드 \| Li6PS5Cl 호환성 · LZC 판정이 cha2024 와 merola2026 에서 다른 까닭 — 없음
+- [듀엣 · 12-23] (낮음) Jin F, Fadillah L, Nguyen HQ, et al., Chem Mater 2024;36:6017–6026 — Li3InCl6 를 입힌 NCA + Li6PS5Cl 셀 · 할라이드를 코팅으로만 쓸 때 — 없음
+- [듀엣 · 12-23] R. Liu, A. C. Thakur, M. K. Phuthi, S. Koo, J. Qi, T. W. Ko, A. S. Rosen, and S. P. Ong, Matcalc: A workflow harness for materials property calculation and benchmarking (2026), arXiv:2611.40407 — 무기 고체 MLIP 의 실험 벤치마크 정의 · qu2026_chi0 표 IV 의 원전 — 카드 없음 확인
+- [듀엣 · 12-23] L. Barroso-Luque, M. Shuaibi, X. Fu, B. M. Wood, M. Dzamba, M. Gao, A. Rizvi, C. L. Zitnick, and Z. W. Ulissi, Open materials 2024 (omat24) inorganic materials dataset and models (2024), arXiv:2410.12771 — UMA omat 과 χ0 PBE 헤드의 공통 학습 자료 · 황화물 비율 확인 — 카드 없음 확인
+- [듀엣 · 12-23] S. Mannan, V. Bihani, C. Gonzales, K. L. K. Lee, N. N. Gosvami, S. Ranu, S. Miret, and N. M. A. Krishnan, Uniffbench: Evaluating universal machine learning force fields against experimental measurements (2026), arXiv:2508.05762 — 계산 점수와 실험 일치가 갈리는 근거 — 카드 없음 확인
+- [듀엣 · 12-23] A. D. Kaplan, R. Liu, J. Qi, T. W. Ko, B. Deng, J. Riebesell, G. Ceder, K. A. Persson, and S. P. Ong, A foundational potential energy surface dataset for materials (2025), arXiv:2503.04070 — MatPES r2SCAN 라벨의 원전 — 카드 없음 확인
+- [듀엣 · 12-23] (낮음) T. Kreiman, Y. Bai, F. Atieh, E. Weaver, E. Qu, and A. S. Krishnapriyan, Transformers discover molecular structure without graph priors, arXiv preprint arXiv:2510.02259 (2025) — 그래프 없는 MLIP 의 앞 논문 — 카드 없음 확인

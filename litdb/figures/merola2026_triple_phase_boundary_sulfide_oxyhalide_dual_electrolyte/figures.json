@@ -1,0 +1,1615 @@
+{
+ "slug": "merola2026_triple_phase_boundary_sulfide_oxyhalide_dual_electrolyte",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-23",
+ "sources": [
+  "Triple-phase boundary instability.pdf",
+  "Sup) Triple-phase boundary instability.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Cell setup schematics (A) Schematic representation of the three cell setups used in this work with single-crystalline NCM as the active material (gray) for the positive electrode and In/InLi alloy as the negative electrode. The schematic of the cells is not on a real scale. For a better understanding of the cell design, the thickness (l) of each component is documented on the right-hand side. (B) Composition of the cell setups used in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.1,
+    96.6,
+    550.2,
+    393.3
+   ],
+   "w": 2093,
+   "h": 1237,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.735,
+   "bbox_tool": [
+    47.1,
+    43.1,
+    551.2,
+    334.6
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Long-term cycling of all-sulfide-based SSBs (A) Charge and discharge curves of an all-sulfide-based cell setup I. The potential profiles present the 1st, 2nd, 10th, and then every 10th cycle up to the 100th cycle. (B) Average specific charge capacity (qch) and Coulomb effciency over the cycle numbers. The error bars were calculated from triplicate measurements. (C) Schematic representation of the cell and degradation at the sulfide|NCM interface as the main reason for capacity loss. Cells cycled at 25◦C, 80 MPa, and 0.3C between 2.0 and 3.7 V vs. In/InLi.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.8,
+    96.6,
+    556.9,
+    306.6
+   ],
+   "w": 2093,
+   "h": 876,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.854,
+   "bbox_tool": [
+    53.8,
+    43.1,
+    557.9,
+    248.0
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Long-term cycling of sulfide|(oxy)halide monolayer and bilayer separator SSBs and the detrimental effect of the triple-phase boundary (A–F) Average charge capacity (qch) and Coulomb efficiency over the cycle number of cell setups II (up) and III (down) with (A) LIC, (B) LSC, (C) LZC, (D) LNOC, (E) LTOC, and (F) LZOC. Cells cycled at 25◦C, 80 MPa, and 0.3C between 2.0 and 3.7 V vs. In/InLi. (G) Comparison between the capacity retention of cell setups I, II, and III. The error bars were calculated from duplicate or triplicate measurements. (H) Schematic representation of the triple-phase boundary interface. Such an interface is only present in cell setup II, as it is located at the sulfide separator|(oxy)halide positive electrode interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.1,
+    96.6,
+    550.3,
+    560.5
+   ],
+   "w": 2093,
+   "h": 1934,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.832,
+   "bbox_tool": [
+    47.1,
+    43.1,
+    551.3,
+    483.0
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Comparison of the impedance evolution upon long-term cycling of sulfide|(oxy)halide monolayer and bilayer separator SSBs (A) The equivalent circuit used to fit the impedance spectra.32,41–43 (B) Representative impedance spectra after the 1st and 100th charge step for cell setup II with LIC as halide SE. (C and D) Average resistance increase of the (C) separator (Rsep) and (D) positive electrode (Rpos.el.) as a function of cycle number for cell setups II and III. The darker data points represent setup III. The error bars were calculated from duplicate or triplicate measurements. (E) Summary of the conclusions from the impedance analysis.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.8,
+    96.6,
+    556.9,
+    608.1
+   ],
+   "w": 2093,
+   "h": 2132,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.88,
+   "bbox_tool": [
+    53.8,
+    43.1,
+    558.3,
+    540.0
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Effect of the electrochemical static aging on the triple-phase boundary (A and B) Cycling conditions for (A) the results presented in Figure 3 without electrochemical aging (short rest) and (B) with electrochemical static aging. (C and D) Average charge capacity (qch) and Coulomb efficiency over the cycle number for cell setups (C) II and (D) III during electrochemical static aging. (E and F) Average resistance increase of the positive electrode (Rpos.el.) as a function of cycle number for cell setups (E) II and (F) III during electrochemical static aging. Cells cycled at 25◦C, 80 MPa, and 0.3C between 2.0 and 3.7 V vs. In/InLi. The dashed lines represent the data with a short rest step from Figures 3 and 4. The error bars were calculated from duplicate or triplicate measurements. (G) Schematic of the conclusions drawn from the electrochemical static aging study.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.8,
+    96.5,
+    556.9,
+    479.7
+   ],
+   "w": 2093,
+   "h": 1597,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.86,
+   "bbox_tool": [
+    53.8,
+    43.1,
+    557.9,
+    402.2
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Ex situ XPS analysis to identify the electrochemical degradation products at the triple-phase boundary (A) Schematic illustration of the sample preparation procedure for XPS analysis of the triple-phase boundary. (B) Photograph of the cells immediately after retrieval from the cell housing. (C–E) XPS spectra of (C) LIC-, (D) LZC-, and (E) LNOC-based samples acquired at the pristine SE (i), the cycled NCM|SE interface (ii), and the cycled triple-phase boundary (iii). All cycled cells with setup II were measured after 100 cycles. (F) Schematic representation of the XPS measurement locations. (G) Summary schematic of the identified degradation products at the NCM|sulfide, NCM|(oxy)halide, and triple-phase boundary interfaces. Here, P2Sx = P2S5, Li2P2S6, and Li4P2S7; POx = Li3PO4 and Li2Sn with 3 ≤n ≤8.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.1,
+    96.6,
+    550.2,
+    601.5
+   ],
+   "w": 2093,
+   "h": 2105,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.777,
+   "bbox_tool": [
+    47.1,
+    43.1,
+    551.2,
+    513.8
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 12,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Operando XPS analysis for understanding the degradation mechanism at the triple-phase boundary (A and B) (A) Simplified schematic representation of the operando XPS cell setup and (B) corresponding top-view photograph. The composite WE is composed of LPSCl (yellow), LIC (green), carbon fibers (CFs), and carbon black (CB). (C) X-ray beam-induced secondary electron image (SXI) of the analyzed region. (D) Constant current-constant voltage (CC-CV) polarization profile of the operando cell. (E and F) XPS spectra and corresponding relative component fractions for the (E) In 3d5/2 and (F) S 2p regions. (G and H) (G) Chamber pressure and (H) MS signal of the operando measurement. (I) Schematic illustration of the proposed degradation mechanism at the triple-phase boundary.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.1,
+    96.6,
+    550.2,
+    710.7
+   ],
+   "w": 2093,
+   "h": 2560,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.761,
+   "bbox_tool": [
+    47.1,
+    43.1,
+    551.2,
+    623.7
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 13,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Comparison of the energy and power densities among the different cell setups and representative literature cases (A–C) (A) Comparison of cell thickness (l), (B) gravimetric, and (C) volumetric energy (Em, Ev) and power (Pm, Pv) densities of the cells reported in this work with representative literature cases.19,20,25–27,30,32,43,57,81,82 Cell setups I in red symbols, cell setups II in yellow symbols, and cell setups III in green symbols. The energy and power densities were calculated as described by Randau et al.83",
+   "rotated_deg": 0,
+   "bbox": [
+    54.8,
+    96.6,
+    556.9,
+    297.1
+   ],
+   "w": 2093,
+   "h": 836,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.876,
+   "bbox_tool": [
+    53.8,
+    43.1,
+    557.9,
+    248.0
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Ionic properties of solid electrolytes. Ionic conductivities (σion) of (A) Li3InCl6 (LIC), (B) Li2Sc2/3Cl4 (LSC), (C) Li2ZrCl6 (LZC), (D) LiNbOCl4 (LNOC), (E) LiTaOCl4 (LTOC), (F) Li1.75ZrO0.5Cl4.75 (LZOC), and (G) Li6PS5Cl (LPSCl). (H) Comparison of the σion measured in this work with representative literature data.S1–S13 In each impedance spectrum, it is also reported the maximum/apex frequency.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.9,
+    541.8
+   ],
+   "w": 2004,
+   "h": 1880,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.911,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    548.9,
+    475.6
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. X-ray diffractograms of the materials. XRD patterns of (A) single crystal LiNi0.82Co0.11Mn0.07O2 (NCM), (B) Li6PS5Cl (LPSCl), (C) Li3InCl6 (LIC), (D) Li2Sc2/3Cl4 (LSC), (E) Li2ZrCl6 (LZC), (F) LiNbOCl4 (LNOC), (G) LiTaOCl4 (LTOC), and (H) Li1.75ZrO0.5Cl4.75 (LZOC). The data related to the NCM were collected after heat treatment at 250 °C for 12 hr in a static vacuum. While the data related to the LIC were collected after heat treatment at 200 °C for 1 hr in a static vacuum. The asterisk (*) and the cross (×) identify the main LiCl (ICSD: 27981) and InOCl (ICSD: 24058) reflexes, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.9,
+    591.6
+   ],
+   "w": 2004,
+   "h": 2087,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.91,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    548.9,
+    501.8
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Particle size distribution of the materials. SEM images of (A) single crystal LiNi0.82Co0.11Mn0.07O2 (NCM), (B) Li6PS5Cl (LPSCl), (C) Li3InCl6 (LIC), (D) Li2Sc2/3Cl4 (LSC), (E) Li2ZrCl6 (LZC), and (F) LiNbOCl4 (LNOC), (G) LiTaOCl4 (LTOC), and (H) Li1.75ZrO0.5Cl4.75 (LZOC). (I) Distribution of particle diameter of each material obtained from SEM pictures. The number of particles considered for each material is reported as n.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.9,
+    654.1
+   ],
+   "w": 2004,
+   "h": 2348,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.613,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    548.9,
+    587.8
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Volume fraction analysis of the positive electrode composite. (A) 3D reconstructions of the pristine positive electrode with Li6PS5Cl (LPSCl) as SE. (B) Contribution from NCM (green), sulfide-based SE (LPSCl, blue), and pores (orange).",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.8,
+    299.3
+   ],
+   "w": 2004,
+   "h": 870,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.791,
+   "bbox_tool": [
+    172.1,
+    89.9,
+    439.9,
+    256.1
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 9,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Cell cycling parameters of all-sulfide-based SSB. The areal mass loading (ρloading), areal capacity loading (Cloading), and current density (i) of cell setups I reported in Figure 2. The number of cells considered for the analysis is reported as n. All cells were cycled at 25 °C, 80 MPa of pressure, and between 2.0-3.7 V vs. In/InLi (i.e., 2.6-4.3 V vs. Li+/Li).",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.9,
+    225.8
+   ],
+   "w": 2004,
+   "h": 563,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.907,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    394.5,
+    171.1
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Charge/Discharge curves of mono- and bi-layer separator SSBs. Capacity vs. Voltage plots of setups II (up) and III (down) reported in Figure 3 for (A) Li3InCl6 (LIC), (B) Li2Sc2/3Cl4 (LSC), (C) Li2ZrCl6 (LZC), (D) LiNbOCl4 (LNOC), (E) LiTaOCl4 (LTOC), and (F) Li1.75ZrO0.5Cl4.75 (LZOC). The figures present the 1st, 2nd, 10th, 20th, 30th, 40th, 50th, 60th, 70th, 80th, 90th and 100th curve. The cell cycling parameters are reported in each graph. The number of cells considered for the analysis is reported as n. All cells were cycled at 25 °C, 80 MPa of stack pressure, and between 2.0-3.7 V vs. In/InLi (i.e., 2.6-4.3 V vs. Li+/Li).",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    92.9,
+    547.9,
+    658.2
+   ],
+   "w": 2004,
+   "h": 2357,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.837,
+   "bbox_tool": [
+    66.0,
+    91.9,
+    548.9,
+    568.3
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 11,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Contribution from the negative electrode|separator interface. Evolution of the RIn/InLi|sep interface over the cycle number for (A) not normalized values and (B) normalized values by the area of the cells (0.785 cm2). The 0.785 cm2 was also used to normalize the literature value, as the same cell setup was adopted in the reported works.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.8,
+    315.7
+   ],
+   "w": 2004,
+   "h": 938,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.835,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    494.6,
+    260.9
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 12,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Distribution of relaxation times (DRT) analysis. DRT analysis of the representative impedance data shown in Figure 4B for the cell setup with Li3InCl6 (LIC) as halide SE.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.8,
+    444.3
+   ],
+   "w": 2004,
+   "h": 1474,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.783,
+   "bbox_tool": [
+    206.7,
+    89.9,
+    405.3,
+    401.0
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 12,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Impedance analysis of all-sulfide-based setup I. Contribution of the average (A) Rsep (B) Rpos.el. over the cycle number for the all-sulfide-based setup I. The dashed lines represent the average values for setup II already reported in Figures 4C and 4D.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    489.2,
+    547.8,
+    680.2
+   ],
+   "w": 2004,
+   "h": 797,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.881,
+   "bbox_tool": [
+    66.0,
+    488.2,
+    548.8,
+    636.5
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 14,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Electrochemical static aging: charge/discharge curves of mono- and bi-layer separator SSBs. Capacity vs Voltage plot of (A) cell setup II and (B) cell setup III reported in Figure 5 with Li3InCl6 (LIC), Li2ZrCl6 (LZC), LiNbOCl4 (LNOC) as (oxy)halide SEs. The figures present the 1st, 2nd, 10th, 20th, 30th, 40th, 50th, 60th, 70th, 80th, 90th and 100th curve. The cell cycling parameters are reported in each graph. The number of cells considered for the analysis is reported as n. All cells were cycled at 25 °C, 80 MPa of stack pressure, and between 2.0-3.7 V vs. In/InLi (i.e., 2.6-4.3 V vs. Li+/Li).",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    114.7,
+    547.9,
+    663.6
+   ],
+   "w": 2004,
+   "h": 2287,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.881,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    495.6,
+    573.6
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 15,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Electrochemical static aging: all-sulfide-based setup I. (A) Charge and discharge curves of all-sulfide-based setup I with a detailed description of the cycling parameters. The figure presents the 1st, 2nd, 10th, 20th, 30th, 40th, 50th, 60th, 70th, 80th, 90th and 100th curve. (B) Average specific charge capacity qch and Coulomb efficiency, and (C) resistance contribution of the positive electrode (Rpos.el.) over the cycle numbers. The number of cells considered for the analysis is reported as n. All cells were cycled at 25 °C, 80 MPa of stack pressure, and between 2.0-3.7 V vs. In/InLi (i.e., 2.6-4.3 V vs. Li+/Li). The dashed lines represent the data with a short rest step from Figures 2 and S9b.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    67.0,
+    547.9,
+    311.1
+   ],
+   "w": 2004,
+   "h": 1018,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.86,
+   "bbox_tool": [
+    66.0,
+    66.0,
+    548.9,
+    210.2
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 15,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Electrochemical static aging: performance comparison. Comparison between the capacity retention of setups I, II, and III with and without electrochemical static aging.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    332.3,
+    547.6,
+    574.2
+   ],
+   "w": 2003,
+   "h": 1009,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.871,
+   "bbox_tool": [
+    150.8,
+    331.3,
+    460.9,
+    530.9
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 16,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Sputtering test to assess the sputtering damage. Effect of (A) Ar+ and (B) Gas Cluster Ion Beam (GCIB) sputtering on a Nb 3d and Cl 2p regions of the LiNbOCl4 (LNOC) reference powder sample. The sputtering damage is visible as an increasing signal at lower binding energies (highlighted area).",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.9,
+    347.6
+   ],
+   "w": 2004,
+   "h": 1071,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.868,
+   "bbox_tool": [
+    66.0,
+    66.0,
+    522.3,
+    292.8
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 17,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Ex situ XPS analysis: O 1s regions. Analysis of the O 1s region for the (A) LIC-, (B) LZC, and (C) LNOC-based system. All the cycled samples were measured after 100 cycles (Figure 3). The measurement points at XPS are schematically reported in Figure 6f.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    112.1,
+    547.7,
+    492.1
+   ],
+   "w": 2003,
+   "h": 1584,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.723,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    548.8,
+    437.3
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 18,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Ex situ XPS analysis: S 2p regions. Analysis of the S 2p region for the (A) LIC-, (B) LZC, and (C) LNOC-based system. All the cycled samples were measured after 100 cycles (Figure 3). The measurement points at XPS are schematically reported in Figure 6F.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    368.7,
+    547.7,
+    644.5
+   ],
+   "w": 2003,
+   "h": 1150,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.782,
+   "bbox_tool": [
+    66.0,
+    346.8,
+    548.8,
+    589.0
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 19,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Ex situ XPS analysis: P 2p regions. Analysis of the P 2p region for the (A) LIC-, (B) LZC, and (C) LNOC-based system. All the cycled samples were measured after 100 cycles (Figure 3). The measurement points at XPS are schematically reported in Figure 6F.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    390.0,
+    547.7,
+    658.7
+   ],
+   "w": 2003,
+   "h": 1121,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.791,
+   "bbox_tool": [
+    66.0,
+    368.2,
+    548.9,
+    603.9
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 20,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Ex situ XPS analysis: Cl 2p regions. Analysis of the Cl 2p region for the (A) LIC-, (B) LZC, and (C) LNOC-based system. All the cycled samples were measured after 100 cycles (Figure 3). The measurement points at XPS are schematically reported in Figure 6f.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    310.6,
+    547.7,
+    672.6
+   ],
+   "w": 2003,
+   "h": 1509,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.789,
+   "bbox_tool": [
+    66.0,
+    288.8,
+    534.4,
+    617.9
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 23,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Ex situ ToF-SIMS on a cryo-polished sample. (A) Ion-induced secondary Electron image (SE) of the ion-polished cross-section of a cycled LIC-based cell setup II. (B) ToF-SIMS overlay imaging of the triple phase boundary. (C) Secondary ion images of negatively charged fragments of S2−, InS2−, and InCl2−. This measurement was performed on a cross-section obtained with ion polishing under vacuum and cryogenic conditions (< 10 Pa, −100 °C).",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.8,
+    388.4
+   ],
+   "w": 2004,
+   "h": 1241,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.602,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    474.8,
+    322.2
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 23,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Ex situ ToF-SIMS on a room temperature polished sample. (A) ToF-SIMS overlay imaging of the triple-phase boundary of a LIC-based cell setup II. Secondary ion images of negatively charged fragments of (B) S2−, (C) InS2−+ InS−, and (D) InCl4−. This measurement was performed on a cross-section obtained with ion polishing under vacuum and room temperature (< 10 Pa, 25 °C). However, due to the high-energy ions, the local temperature during polishing was much higher than 25 °C, as it was not possible to control it.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    388.4,
+    547.9,
+    569.2
+   ],
+   "w": 2004,
+   "h": 754,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.582,
+   "bbox_tool": [
+    66.0,
+    387.4,
+    548.9,
+    491.5
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 25,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Mass spectrometer reference. m/z = 16 and 32 fragments for (A) pure O2 reference measurement and (B) during the operando XPS experiment.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.7,
+    320.6
+   ],
+   "w": 2004,
+   "h": 958,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.877,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    548.9,
+    276.8
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 26,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Active area during operando XPS. Cumulative charge during operando XPS experiment for (A) triple-phase boundary composite (LPSCl:LIC:carbon) and (B) composite without LIC (LPSCl:carbon). The mass of materials used to prepare each composite is reported in each graph.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.7,
+    294.7
+   ],
+   "w": 2004,
+   "h": 850,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.894,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    474.1,
+    240.0
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 26,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. Control operando XPS analysis. (A) Constant current–constant voltage (CC–CV) polarization profile of the operando cell. (B) XPS spectra and corresponding relative component fractions for the S 2p region. (C) Chamber pressure and (D) mass spectrometer signal of the operando measurement.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    294.7,
+    547.8,
+    707.3
+   ],
+   "w": 2004,
+   "h": 1720,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.869,
+   "bbox_tool": [
+    137.2,
+    293.7,
+    474.0,
+    652.4
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 28,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. Na-based sulfide|oxyhalide SSB. (A) Schematic representation of the cell setups. Long-term cycling performances of (B) cell setup II and (C) cell setup III. The number of cells considered for the analysis is reported as n. All cells were cycled at 25 °C, 80 MPa of pressure, and between 2.3-4.0 V vs. Na-Sn alloy.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    90.9,
+    547.9,
+    487.4
+   ],
+   "w": 2004,
+   "h": 1653,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.86,
+   "bbox_tool": [
+    66.0,
+    66.4,
+    548.9,
+    432.5
+   ],
+   "recrop": "2026-12-23 litdb-curator: 도구 크롭에 캡션이 없고 쪽 머리글 (본문) · 빈 여백이 있어 그림 + 캡션을 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 6,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Overview of the volume fraction of the positive electrode composite. The nominal volume fraction (Φi,nom) was calculated knowing the mass of the material used for the ball milling step and its density (see Table S2). Components Volume fraction FIB-SEM Nominal volume Recalculated nominal volume fraction (Φi*) NCM 55 61 58 LPSCl 40 39 38 Porosity 5 - - tomography (Φi,FIB-SEM) fraction (Φi,nom)",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    322.2,
+    547.5,
+    456.3
+   ],
+   "w": 2003,
+   "h": 560,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.662,
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 6,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Details of the materials mass and density for preparing the composite positive electrode. In this table, a detailed list of the materials masses used to prepare the composite electrodes is reported. For the mixing procedure, see the Methods section in the main text. Positive electrode composite Materials Mass (m) / g Density (ρ) / g∙cm-3 Mass ratio / % Volume ratio / % NCM 0.215 4.63 82 61 LPSCl 0.045 1.64 18 39 NCM 0.185 4.63 75 61 LIC 0.065 2.59 25 39 NCM 0.200 4.63 78 62 LSC 0.058 2.17 22 38 NCM 0.185 4.63 75 62 LZC 0.063 2.56 25 38 NCM 0.200 4.63 75 64 LNOC 0.065 2.67 25 36 NCM 0.200 4.63 73 64 LTOC 0.075 3.10 27 36 NCM 0.200 4.63 75 61 LZOC 0.065 2.40 25 39",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    456.7,
+    547.9,
+    722.5
+   ],
+   "w": 2004,
+   "h": 1109,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.514,
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 11,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Example of parameters of the fitted impedance. Resistance, capacitance, α-values, time constant, and apex frequencies of the assigned processes in the Nyquist plots shown in Figure 4B for the cell setup with Li3InCl6 (LIC) as halide SE. Cycle: 1st 10th 20th 30th 40th 50th 60th 70th 80th 90th 100th Separator R1 / Ω 16 16 16 17 17 16 16 16 16 16 15 R2 / Ω 10 10 10 10 10 11 11 11 11 11 12 C2 / F 7.6∙10−1 0 7.6∙10−1 0 7.6∙10−1 0 1.9∙10−9 1.9∙10−9 1.8∙10−9 1.8∙10−9 1.7∙10−9 1.8∙10−9 1.7∙10−9 1.5∙10−9 α2 0.9 0.9 0.9 0.9 0.9 0.9 0.9 0.9 0.9 0.9 0.9 τ2 / s 8.0∙10−9 8.0∙10−9 8.0∙10−9 1.9∙10−9 2.0∙10−9 2.0∙10−9 1.9∙10−9 1.9∙10−9 2.0∙10−9 2.0∙10−9 1.9∙10−9 f2 / Hz 1.9∙107 1.9∙107 1.9∙107 8.1∙106 7.8∙106 7.9∙106 8.0∙106 8.0∙106 7.7∙106 7.7∙106 8.3∙106 R1+2 / Ω 26 26 26 27 27 27 27 27 27 27 27 Positive electrode R3 / Ω 9 6 7 8 11 17 27 36 50 62 72 C3 / F 3.2∙10−7 9.2∙10−7 9.6∙10−7 8.8∙10−7 ",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    339.9,
+    547.3,
+    713.9
+   ],
+   "w": 2002,
+   "h": 1559,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.479,
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 22,
+   "file": "tab_S4.png",
+   "caption": "Table S4. First-principles calculations results. Possible simplified reaction pathways and their reaction enthalpies (∆rH) obtained by using the Materials Project Database.S39 Possible simplified reaction pathway ∆rH / kJ∙mol−1 0.375 Li6PS5Cl + 0.625 Li3InCl6 → 0.375 InPS4 + 0.135 LiInS2 + 4.125 LiCl −109 0.444 Li6PS5Cl + 0.556 Li2ZrCl6 → 0.222 Zr(PS3)2 + 0.222 ZrS3 + 0.111 ZrS2 + 3.778 LiCl −96 0.417 Li6PS5Cl + 0.583 LiNbOCl4 → 0.056 Nb2PS10 + 0.097 Nb(PS4)2 + 0.083 Li2P2O7 + 0.375 NbS2 + 2.750 LiCl −144",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    361.3,
+    547.6,
+    506.4
+   ],
+   "w": 2003,
+   "h": 605,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.583,
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 한 장씩 열어 봄 — 패널 · 캡션 다 · 이웃 본문 · 쪽 머리글 없음"
+  },
+  {
+   "key": "g1",
+   "kind": "figure",
+   "label": "graphical_abstract",
+   "page": 1,
+   "file": "ga.png",
+   "caption": "그래픽 초록 (첫 쪽 · 번호 없음) — 제목 줄과 다른 글은 빼고 그림만",
+   "rotated_deg": 0,
+   "bbox": [
+    52,
+    190,
+    345,
+    484
+   ],
+   "w": 1222,
+   "h": 1226,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.761,
+   "manual_crop": "2026-12-23 litdb-curator: 그래픽 초록 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 열어 봄"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "eq_S1",
+   "page": 2,
+   "file": "eq_S1.png",
+   "caption": "Eq. S1, SI p.2: σ_ion = 1/ρ_ion, ρ_ion = R_tot·A/t — 펠릿 이온전도도 (A 0.785 cm² · R_tot = 모든 저항의 합)",
+   "rotated_deg": 0,
+   "bbox": [
+    190,
+    676,
+    540,
+    711
+   ],
+   "w": 1459,
+   "h": 147,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.961,
+   "manual_crop": "2026-12-23 litdb-curator: 번호 붙은 식 하나 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "eS2",
+   "kind": "equation",
+   "label": "eq_S2",
+   "page": 8,
+   "file": "eq_S2.png",
+   "caption": "Eq. S2, SI p.8: 평균 x̄ = Σx_i/n",
+   "rotated_deg": 0,
+   "bbox": [
+    190,
+    146,
+    540,
+    178
+   ],
+   "w": 1459,
+   "h": 134,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.97,
+   "manual_crop": "2026-12-23 litdb-curator: 번호 붙은 식 하나 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "eS3",
+   "kind": "equation",
+   "label": "eq_S3",
+   "page": 8,
+   "file": "eq_S3.png",
+   "caption": "Eq. S3, SI p.8: 두 개일 때 오차 = |x₂ − x₁|/2",
+   "rotated_deg": 0,
+   "bbox": [
+    190,
+    222,
+    540,
+    250.5
+   ],
+   "w": 1459,
+   "h": 119,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.966,
+   "manual_crop": "2026-12-23 litdb-curator: 번호 붙은 식 하나 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "eS4",
+   "kind": "equation",
+   "label": "eq_S4",
+   "page": 8,
+   "file": "eq_S4.png",
+   "caption": "Eq. S4, SI p.8: 세 개 이상일 때 오차 = 표본 표준편차 √[Σ(x_i − x̄)²/(n−1)]",
+   "rotated_deg": 0,
+   "bbox": [
+    190,
+    285,
+    540,
+    336
+   ],
+   "w": 1459,
+   "h": 213,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.968,
+   "manual_crop": "2026-12-23 litdb-curator: 번호 붙은 식 하나 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p4_three_cell_setups",
+   "page": 4,
+   "file": "txt_p4_three_cell_setups.png",
+   "caption": "세 셀 구성의 정의 — I 전 황화물 · II 단층 분리막 · III 이층 분리막",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    538,
+    299,
+    655
+   ],
+   "w": 1044,
+   "h": 489,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.867,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p4_42_cells_80mpa_03c",
+   "page": 4,
+   "file": "txt_p4_42_cells_80mpa_03c.png",
+   "caption": "42 셀 · 25 °C · 80 MPa · 0.3C (1C = 200 mAh/g) · 2.0–3.7 V vs In/InLi · 두 번 또는 세 번 반복",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    670,
+    550,
+    738
+   ],
+   "w": 1045,
+   "h": 284,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.82,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p5_tpb_definition",
+   "page": 5,
+   "file": "txt_p5_tpb_definition.png",
+   "caption": "삼상 경계의 정의 — 황화물과 할라이드의 접촉 가운데 활물질 가까이 · 셀 II 에만 · 셀 I · III 로 두 상 계면을 배제하는 논리",
+   "rotated_deg": 0,
+   "bbox": [
+    306,
+    537.5,
+    557,
+    703
+   ],
+   "w": 1046,
+   "h": 691,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.814,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p7_rposel_scope",
+   "page": 7,
+   "file": "txt_p7_rposel_scope.png",
+   "caption": "R_pos.el. = R3 + R4 가 무엇을 다 담는가 — 계면 · 전하 이동 · 중간층 · 전극|분리막 사이 기하 수축까지",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     55,
+     658.7,
+     306,
+     738
+    ],
+    [
+     306,
+     612.5,
+     557,
+     692
+    ]
+   ],
+   "w": 1046,
+   "h": 663,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.822,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p8_rsep_sigma_and_rposel",
+   "page": 8,
+   "file": "txt_p8_rsep_sigma_and_rposel.png",
+   "caption": "R_sep 증가 (산화할라이드에서는 안 보임) 와 R_pos.el. 을 삼상 경계로 돌리는 결론 문단",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    385.6,
+    299,
+    615.2
+   ],
+   "w": 1044,
+   "h": 958,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.805,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p8_setup3_delamination_no_xps",
+   "page": 8,
+   "file": "txt_p8_setup3_delamination_no_xps.png",
+   "caption": "셀 III 은 황화물|할라이드 층간에서 모두 벗겨져 XPS 를 못 쟀다 · 여섯 가운데 셋 (LIC · LZC · LNOC) 만 XPS",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    427.8,
+    550,
+    636.8
+   ],
+   "w": 1045,
+   "h": 872,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.802,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p8_aging_only_tpb",
+   "page": 8,
+   "file": "txt_p8_aging_only_tpb.png",
+   "caption": "정적 노화 — 셀 I 은 slight · 셀 III 은 변화 없음이라는 서술과 삼상 경계 단독 귀속",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    241.8,
+    550,
+    331.5
+   ],
+   "w": 1045,
+   "h": 375,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.823,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p11_first_principles_binary_no_ncm",
+   "page": 11,
+   "file": "txt_p11_first_principles_binary_no_ncm.png",
+   "caption": "반응 엔탈피 — 이성분 상 평형으로 한정 · NCM 을 넣지 않음",
+   "rotated_deg": 0,
+   "bbox": [
+    55,
+    406.2,
+    306,
+    516
+   ],
+   "w": 1046,
+   "h": 458,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.814,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p11_operando_carbon_model",
+   "page": 11,
+   "file": "txt_p11_operando_carbon_model.png",
+   "caption": "operando 모형 — LPSCl + LIC + 탄소 · NCM 없음 · NCM 부피 변화의 접촉 문제를 피함",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     55,
+     605,
+     306,
+     738
+    ],
+    [
+     306,
+     97,
+     557,
+     132.6
+    ]
+   ],
+   "w": 1046,
+   "h": 704,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.821,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p11_potential_thresholds",
+   "page": 11,
+   "file": "txt_p11_potential_thresholds.png",
+   "caption": "전위별 산물 — 3.0 V >10 % · 4.0 V >25 % · 4.3 V 부터 InCl₃ 와 S₈/Li₂Sₙ · 되돌려도 남음",
+   "rotated_deg": 0,
+   "bbox": [
+    306,
+    373.3,
+    557,
+    516.2
+   ],
+   "w": 1046,
+   "h": 596,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.826,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p11_mz32_assignment",
+   "page": 11,
+   "file": "txt_p11_mz32_assignment.png",
+   "caption": "m/z 32 를 황 기체로 돌리는 근거 — 순수 O₂ 비 2.75 대 operando 7.25",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     306,
+     516.2,
+     557,
+     738
+    ],
+    [
+     55,
+     306,
+     306,
+     363.5,
+     13
+    ]
+   ],
+   "w": 1046,
+   "h": 1165,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.812,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭 (두 단 · 두 쪽에 걸친 문단 → 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p13_control_and_mechanism",
+   "page": 13,
+   "file": "txt_p13_control_and_mechanism.png",
+   "caption": "LIC 없는 대조 실험과 제안 메커니즘 · 활물질이 촉매 몫을 한다는 추정",
+   "rotated_deg": 0,
+   "bbox": [
+    55,
+    362.9,
+    306,
+    682
+   ],
+   "w": 1046,
+   "h": 1330,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.821,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p14_mitigation_strategies",
+   "page": 14,
+   "file": "txt_p14_mitigation_strategies.png",
+   "caption": "삼상 경계를 줄이는 세 갈래 — 분리막 코팅 · 할라이드 입힌 활물질 + 황화물 · 불소화 할라이드",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    165.2,
+    299,
+    369
+   ],
+   "w": 1044,
+   "h": 850,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.841,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p14_ncm_composition_methods",
+   "page": 14,
+   "file": "txt_p14_ncm_composition_methods.png",
+   "caption": "재료 — 방법 절의 NCM 조성은 Co0.07Mn0.11 (결과 · SI 는 Co0.11Mn0.07) · d10/d50/d90 1.7/3.3/6.1 μm",
+   "rotated_deg": 0,
+   "bbox": [
+    299.5,
+    306,
+    550,
+    463
+   ],
+   "w": 1045,
+   "h": 655,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.831,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p15_cell_assembly_mass_pressure",
+   "page": 15,
+   "file": "txt_p15_cell_assembly_mass_pressure.png",
+   "caption": "셀 조립 — LPSCl 60 mg · 할라이드 층 질량 여섯 · 3 t (375 MPa) 3 분 · 스탬프 교체",
+   "rotated_deg": 0,
+   "bbox": [
+    55,
+    286,
+    306,
+    484
+   ],
+   "w": 1046,
+   "h": 826,
+   "dpi": 300,
+   "src": "Triple-phase boundary instability.pdf",
+   "blank": 0.813,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_sp7_volume_fraction_note",
+   "page": 7,
+   "file": "txt_sp7_volume_fraction_note.png",
+   "caption": "SI p.7 노트 S3 — FIB-SEM 부피 분율과 명목값의 차이를 기공으로 고쳐 ~10 % 안",
+   "rotated_deg": 0,
+   "bbox": [
+    67,
+    67,
+    548,
+    235
+   ],
+   "w": 2005,
+   "h": 701,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.866,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_sp20_p2p_binding_energies",
+   "page": 20,
+   "file": "txt_sp20_p2p_binding_energies.png",
+   "caption": "SI p.20 — P–O 봉우리 139.9 eV 라는 인쇄값 (그림은 ≈133.8) · LNOC 의 P 2p",
+   "rotated_deg": 0,
+   "bbox": [
+    67,
+    115.5,
+    548,
+    287.5
+   ],
+   "w": 2005,
+   "h": 717,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.843,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_sp22_lzc_smallest_dh_lowest_retention",
+   "page": 22,
+   "file": "txt_sp22_lzc_smallest_dh_lowest_retention.png",
+   "caption": "SI p.22 노트 S12 — 반응 엔탈피가 가장 작은 LZC 가 셀에서는 가장 낮은 유지율 · 계산이 뺀 것 네 가지",
+   "rotated_deg": 0,
+   "bbox": [
+    67,
+    113,
+    548,
+    360
+   ],
+   "w": 2005,
+   "h": 1030,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.867,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_sp24_ins2_location_and_diffusion",
+   "page": 24,
+   "file": "txt_sp24_ins2_location_and_diffusion.png",
+   "caption": "SI p.24 — InS₂⁻ 가 삼상 경계에 mainly 있다는 서술과 분리막 안에서도 나왔다는 인정",
+   "rotated_deg": 0,
+   "bbox": [
+    67,
+    67,
+    548,
+    167
+   ],
+   "w": 2005,
+   "h": 417,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.827,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_sp33_operando_composite_500mpa",
+   "page": 33,
+   "file": "txt_sp33_operando_composite_500mpa.png",
+   "caption": "SI p.33 — operando 복합체 질량 (LPSCl 21 · LIC 34 · Super-P 5 · VGCF 2 mg) · 등방 500 MPa 10 분",
+   "rotated_deg": 0,
+   "bbox": [
+    67,
+    110,
+    548,
+    278
+   ],
+   "w": 2005,
+   "h": 701,
+   "dpi": 300,
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "blank": 0.864,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 litdb-curator: 식 · 문단은 접촉 시트로 열어 봄 — 첫 · 끝 줄 다 있음 · 옆 단 섞임 없음"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "Triple-phase boundary instability.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "Sup) Triple-phase boundary instability.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 4,
+   "caption_below": false
+  }
+ ]
+}
