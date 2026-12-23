@@ -180,7 +180,7 @@ tk_run_job() {  # $1 = sbatch_argv.<n> · $2 = JOBID · $3 = 로그 · 나머지
       -J) i=$((i + 1)); name=${A[$i]};;
       -c) i=$((i + 1)); cpus=${A[$i]};;
       -t|-A|-p|--qos|-N|-n) i=$((i + 1));;
-      --parsable) ;;
+      --parsable|--dependency=*|--no-requeue|--output=*) ;;   # 대기 · 되돌리기 · 로그 자리는 흉내내지 않는다 (잡을 바로 돈다)
       -*) echo "tk_run_job: 흉내 못 내는 sbatch 인자 '$a'" > "$log"; return 90;;
       *) script=$a;;
     esac
