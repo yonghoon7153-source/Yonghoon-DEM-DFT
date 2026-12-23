@@ -100,3 +100,25 @@
 어긋나는 사실은 없음. 헷갈릴 것: OMat24 의 UMA 값은 `uma2026…` 카드가 UMA-S (1.1 구조) 11.3 · 57.1, 이 카드가 UMA-S-1.2.1 16.86 · 62.3 이다 (모델 · 분할이 다름).
 
 한계: 견준 두 카드의 값은 그 PDF 로 다시 보지 않았고, 고친 뒤에 새 검토자가 카드 전체를 다시 읽지는 않았다 (고친 줄만 원문과 맞춤).
+
+## 양이온 치환 Li6PS5Cl 다섯 편 (N-249 – N-253 · 2026-12-23)
+
+카드를 쓰지도 검토하지도 않은 새 비교자 둘이 두 쪽 카드를 끝까지 읽었다. 처짐 0 · 기존 카드 본문은 고치지 않았다.
+
+| 새 카드 | 견준 카드 | 판정 | 나은 점 | 처진 점 → 보강 |
+|---|---|---|---|---|
+| `seol2023_ga_substitution_li6ps5cl_moisture_stability` | `zhang2020_al_substitution_li6ps5br_argyrodite` | **비슷함** (보강 뒤) | 조성 여섯을 15 칸 표로 · 저자 한계 문장 아홉을 전부 모음 · 저자 표시와 판독을 나눔 · 주장별 증거 세기 표 | zhang 에 있는 '전구체가 다 남았을 때의 wt%' 가 없었음 → §4-2 에 0.6–3.2 wt% (Fig. 1a 문턱과 견줌) |
+| 〃 | `taklu2021_cucl_dualdoping_air_stability_argyrodite` | **나음** | 값마다 표지 (taklu 는 0 / 20) · 원문 비판 12 항 · Q&A · [미확인] | taklu 는 CV 를 회차 · 전압별로 읽음 → §6d 표 (Fig. 10 여섯 조성 · 안쪽 그림 축이 x 0 만 두 배 확대) · H₂S 를 다른 물질과 견준 줄이 없었음 → §6c 두 줄 (물 수지로 본 유량 하한 · Hwang p.5 의 ≈21 배) · 고주파 저항 "slightly higher" ↔ 40 % (p.5 · Fig. 5) |
+| `hwang2024_sn_substituted_argyrodite_air_stability_li_metal` | `hartel2024_transition_metal_substitution_argyrodite_structure_transport` | **비슷함** (보강 뒤) | 정련 좌표로 Li 합 · P–S · 48h 거리를 되셈 · 무늬끼리의 어긋남을 a 와 견줌 · 짝 논문 표 | hartel 의 Ea ↔ 전인자 상쇄 셈이 없었음 → §4a (A ≈66 → 5.8 S/cm · Fig. 2c · 2d) · 둘째 상 양의 셈이 없었음 → §5b 7 (위쪽 끝 5.0–19.1 wt%) · 장비 둘 → §11 |
+| 〃 | `wu2026_ta_argyrodite_selfpassivating` | **비슷함** (보강 뒤) | 표지 (wu 4 / 20) · 우리 값과 섞지 않음 · 짧고 찾기 쉬움 | wu 의 계면 절이 더 깊음 → §7 에 S 2p 읽기 (사이클 전 대조군의 아황산염 · 황산염 · p.7 · Fig. S7a) · 대칭 셀 면저항 나눔 (Fig. 4d · 4e) · CV 전압 구간 (p.6) · §9 ⑫ 에 2p 짝 비. 논증 사슬 표는 안 넣음 (§6 · §9 와 같은 내용) |
+| `kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability` | `choi2022_cl_al_codoping_li6ps5cl_argyrodite` | **비슷함** (보강 뒤) | 봉우리 이동을 각마다 재어 시료 높이와 가름 (§7c) · H₂S 차이가 첫 1 분에 난다는 되읽기 · 줄이 짧음 | choi 의 앞인자 되셈 · 검출 하한이 없었음 → §4a (σ₀ ≈61 → 7.8 S/cm) · §7b (Sn 이 든 상의 위쪽 끝 2.5–9.9 wt%) |
+| 〃 | `taklu2021_cucl_dualdoping_air_stability_argyrodite` | **나음** | 표지 · 위치 · 원문 비판 11 항 · 안 적힌 것 목록 | taklu 의 계면 저항 자료는 이 논문에 없음 → 대신 전압을 면저항으로 바꿔 Q6 에 (450 ↔ 60 Ω·cm² · Fig. 7) |
+| `hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling` | `choi2022_cl_al_codoping_li6ps5cl_argyrodite` | **비슷함** (보강 뒤) | 조성 14 줄 × 15 칸 표 · 저자 표시와 판독을 나눔 · 저항과 σ 로 두께를 온도마다 되셈 · 짝 논문 표 | choi 의 앞인자 되셈이 없었음 → §6a (σ₀ ≈1.2 → 25 S/cm · 50 °C · p.3–4) · 검출 하한 이야기가 없었음 → §5.2 에 넣은 염의 무게 몫 (표시된 둘 6.3 · 7.5 wt% ↔ 표시 없는 쪽 최대 2.9) |
+| 〃 | `hartel2024_transition_metal_substitution_argyrodite_structure_transport` | **비슷함** (보강 뒤) | 짧고 찾기 쉬움 · 봉우리 이동의 분해능 셈 (§5.3) · [미확인] 목록 | hartel 의 정련 · 원자료 깊이는 원문에 없는 것이라 해당 없음. 저자의 문헌 비교와 저자 주장 하나가 빠져 있었음 → §6b 에 50 °C 문헌값 다섯 (p.4) · §9 ⑥ 에 'Li₂S 양은 σ 에 영향 없음' (p.5) 과 받칠 시료가 없다는 것 |
+| `toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent` | `zhang2020_al_substitution_li6ps5br_argyrodite` | **비슷함** (보강 뒤) | a₀ ↔ d 가 한 숫자임을 셈으로 보임 · 식 (5) 를 다시 그려 그림과 맞춤 · 조성마다 어떤 자료가 있나 표 | zhang 의 전구체 wt% 가 없었음 → §5.2 (0.2–4.1 wt%) · 앞인자 셈이 없었음 → §6a (≈0.8 → 280 S/cm · 25 °C). 이 논문이 기대는 ref 12 가 바로 zhang 카드인데 그 카드의 비판이 안 이어져 있었음 → §5.3 (격자 · p.4) · §12-4 (Ea · p.7) |
+| 〃 | `wu2026_ta_argyrodite_selfpassivating` | **비슷함** (보강 뒤) | 표지 · 우리 값과 섞지 않음 · 짧은 원문 문제 13 항 | 논증 고리마다 판정한 표는 저쪽이 낫다 → 안 넣음 (§8 표 · §9 ⑤–⑨ 와 같은 내용) |
+
+- 1–3 번: 소수가 든 줄 20 개 표본 (같은 규칙의 자동 셈 · 표 머리와 절 제목까지 · 보강 뒤 · 표지 / 위치): seol 15 / 16 · hwang 14 / 16 · kang 15 / 13 (zhang 12 / 17 · taklu 0 / 12 · hartel 8 / 10 · wu 4 / 12 · choi 11 / 16). 사람이 센 앞 표와 세는 법이 달라 서로 견주지 않는다. ±3 은 흔들린다.
+- 4 · 5 번: 소수가 든 줄 20 개 표본 (같은 규칙의 자동 셈 · 표 머리와 절 제목까지 · 보강 뒤 · 표지 / 위치): hikima 12 / 13 · toan 14 / 14 (choi 8 / 14 · hartel 6 / 13 · zhang 12 / 14 · wu 8 / 10). compare_123 과 세는 규칙이 똑같지 않아 두 표를 견주지 않는다. ±3 은 흔들린다.
+
+비교하다 새로 찾아 고친 것: P1 3 (hikima2020 의 Zn 상관 0.77 이 재는 법을 안 밝힘 · toan2024 §5.4 의 짐작 · hikima2020 §7 의 암시) · P2 9. 보강한 줄 77 개는 다른 새 에이전트가 원문과 다시 맞췄고 (맞음 70 · P1 2 · P2 8 → 고침), 카드 전체를 다시 읽지는 않았다. 기존 카드의 값은 그 PDF 로 보지 않았다.
