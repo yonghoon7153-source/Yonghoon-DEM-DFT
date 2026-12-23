@@ -3,7 +3,7 @@ title: Zn 배터리 첫 점검 — hit2 CPU ORCA 한 줄 (ORCA 옮기기 · 0 ·
 date: 2026-12-23
 updated: 2026-12-23
 tags: [zn-battery, Zn 배터리, orca, cpu, hit2, paste-blocks, step0, step1]
-status: ⏹ hit2 에서는 끝 (12-23 19:08 에 세우고 결과를 올림 · 9a52db1e0) · 남은 잡은 kgy 에서 (kb/projects/zn_step0_kgy_block_2026_12_23.md) · 여기 줄은 다시 붙이지 않는다
+status: ⏩ 12-23 19:08 에 세우고 결과를 올림 (9a52db1e0) → hit2 가 돌아와 여기서 다시 잇는다 (줄 = 세운 뒤 이어 돌리기) · kgy 줄은 예비 (둘 다 돌리지 않는다)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -40,6 +40,15 @@ set +H; A=$HOME/apps; W=$HOME/work/zn_day1_repo; B=claude/friendly-meitner-lldva
 ```
 
 다시 붙여도 안전해요 — ORCA 는 또 옮기지 않고, 끝난 잡은 다시 안 돌고, 꺼진 잡만 처음부터 다시 돌아요.
+
+## 세운 뒤 이어 돌리기 — 한 줄 (12-23 저녁)
+
+세웠다가 다시 켠 hit2 에서 이 줄만 붙이면 돼요. 계산 폴더와 ORCA 가 그대로 있어서 옮길 것도, 비밀번호를 물을 것도 없어요. 끝난 잡은 건너뛰고 꺼진 잡부터 돌아요.
+가짜 집에서 세우기 → tmux 서버 닫기 (재부팅 흉내) → 이 줄 → 끝까지 돌려 봤어요 (끝나 있던 14 잡은 다시 안 돌고 22 잡이 다 끝남).
+
+```sh
+set +H; W=$HOME/work/zn_day1_repo; B=claude/friendly-meitner-lldvar; git -C $W fetch -q --depth 1 origin $B && git -C $W show FETCH_HEAD:tools/zn/start_zn_hit2.sh > $W/.git/start_zn_hit2.sh && echo "d926ba0a04b50beb4a6c6d418e03abb5915b54ea2e4bdac25b5ba35226e6cacc  $W/.git/start_zn_hit2.sh" | sha256sum -c --quiet - && bash $W/.git/start_zn_hit2.sh || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (계산 결과는 그대로 있다)"
+```
 
 ## watch — 한 줄
 

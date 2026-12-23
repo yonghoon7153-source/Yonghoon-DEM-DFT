@@ -3,7 +3,7 @@ title: "Zn 배터리 1일차 이어서 — hit2 에서 세운 ORCA 점검을 kgy
 date: 2026-12-23
 updated: 2026-12-23
 tags: [zn, orca, kgy, runbook]
-status: 사용 중
+status: ⏸ 예비 — hit2 가 돌아와서 hit2 에서 잇는다 (12-23 · 둘 다 돌리지 않는다)
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: high
@@ -18,6 +18,8 @@ evidenceScope: single-source
 ---
 
 # Zn 배터리 1일차 이어서 — kgy 의 CPU 에서
+
+> ⏸ **지금은 붙이지 않아요.** 이 줄을 만든 직후 hit2 가 돌아와서 (사용자 12-23 *'hit2 복귀됐는데 그냥 hit2에서 진행할까?'*) hit2 에서 이어 돌려요 (`kb/projects/zn_step0_hit2_block_2026_12_23.md` '세운 뒤 이어 돌리기'). hit2 를 또 꺼야 할 때 쓰는 예비예요. 두 기계에서 같이 돌리지 않아요.
 
 hit2 를 잠시 꺼야 해서 (사용자 12-23 19:04) 거기서 돌던 첫 점검을 세우고 결과를 올렸어요. 남은 잡은 kgy 에서 이어 돌려요 (사용자 *'kgy 끝나서 kgy에서 해도 될듯 이어서'*).
 
