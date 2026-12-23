@@ -109,6 +109,7 @@
     onGeoInstalled: null,
     _preserveExactMmView: false,
     mmRenderGen: 0,
+    mmLastFallbackFromGen: 0,
     drawerSelectGen: 0,
     seoulDongs: null,
     gyeonggiDongs: null,
@@ -3527,6 +3528,76 @@
     return false;
   }
 
+  // R28 (R27-P2-09): 배후 캐시 소유권 + 4필드 엄격 매니페스트 서명을 단일 검증기로 통일!
+  function isActiveDrawerDongsStillValid(kbCode, polys) {
+    if (!kbCode || !polys) return false;
+    if (!isPolysStillBackedByLiveCache(kbCode, polys)) return false;
+    if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
+      const curSig = getDongManifestSig(kbCode);
+      const boundSig = state.activeDrawerRelease.manifestSig;
+      if (!curSig || !boundSig || boundSig !== curSig) return false;
+    }
+    return true;
+  }
+
+  // R28 (R27-P2-01/P2-03/P2-05/P2-08/P2-09): 지연·재진입·예외·매니페스트 변조 경로에서도 열린 드로어 상태를 현재 선택 동 기준으로 일괄 정합화!
+  function reconcileLiveDrawerOwnership(kb, fallbackDongName, fallbackDetail) {
+    const effKb = kb || (state.activeDrawerRelease && state.activeDrawerRelease.kbCode) || null;
+    if (!effKb || !state.activeDrawerRelease || state.activeDrawerRelease.kbCode !== effKb) return false;
+    const drawerEl = typeof document !== "undefined" ? document.getElementById("re-drawer") : null;
+    if (drawerEl && drawerEl.hidden) return false;
+    const liveActiveNow = typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(effKb) : null;
+    if (!liveActiveNow || isActiveDrawerDongsStillValid(effKb, liveActiveNow)) return false;
+    if (typeof state.onDrawerDongCorrupt === "function") {
+      try { state.onDrawerDongCorrupt(effKb); } catch (_) {}
+    }
+    const mmNow = typeof document !== "undefined" ? document.getElementById("re-drawer-minimap") : null;
+    const curDong = state.selectedDongName !== undefined ? state.selectedDongName : (fallbackDongName || null);
+    const detToUse = (state.activeDrawerRelease && state.activeDrawerRelease.detailSnapshot) || fallbackDetail;
+    if (mmNow && detToUse) {
+      safeRenderDongMinimap(mmNow, detToUse, null, curDong);
+    }
+    return true;
+  }
+
+  // R28: 드로어 오픈 시 detail 객체를 비노출 순수 불변 데이터 스냅샷으로 1회 심층 복사(오픈 이후 외부 detailCache/이벤트 객체 변조 완전 격리)!
+  function snapshotDetailForDrawer(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      throw new Error("INVALID_DETAIL_SNAPSHOT");
+    }
+    const cloneVal = (val, depth, seen) => {
+      if (val === null || val === undefined) return val;
+      const t = typeof val;
+      if (t === "string" || t === "number" || t === "boolean") return val;
+      if (t !== "object" || depth > 8) return undefined;
+      if (seen.has(val)) throw new Error("CYCLIC_DETAIL_SNAPSHOT");
+      seen.add(val);
+      try {
+        if (Array.isArray(val)) {
+          const len = readStrictArrayLen(val);
+          if (len < 0) throw new Error("INVALID_DETAIL_ARRAY");
+          const out = new Array(len);
+          for (let i = 0; i < len; i++) {
+            out[i] = cloneVal(val[i], depth + 1, seen);
+          }
+          return out;
+        }
+        const out = {};
+        const keys = Object.getOwnPropertyNames(val);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
+          const cv = cloneVal(val[k], depth + 1, seen);
+          if (cv !== undefined) out[k] = cv;
+        }
+        return out;
+      } finally {
+        seen.delete(val);
+      }
+    };
+    return cloneVal(raw, 0, new Set());
+  }
+
   function notifyDongCacheMutated(isGg, mutatedKb) {
     if (_inNotifyDongCache) return;
     if (typeof state.invalidateRetainedDrawerGeo !== "function") return;
@@ -4605,11 +4676,24 @@
 
   // R20-P2-03 + R21-P2-02 + R22-P2-02: 패딩 없는 정규 4필드 매니페스트 서명만 허용(검증·렌더·서명 단일 규칙 통일)!
   function getDongManifestSig(kbCode) {
-    if (!kbCode || !isActiveGeoValidated(state.geo)) return "";
-    const mm = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
-    const m = mm ? mm[kbCode] : null;
-    if (!isCompleteManifestEntry(m)) return "";
-    return `${m.count}|${m.names_hash}|${m.codes_hash}|${m.geom_hash}`;
+    if (!kbCode) return "";
+    try {
+      if (!isActiveGeoValidated(state.geo)) return "";
+      const mm = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
+      const m = mm ? mm[kbCode] : null;
+      if (!m || typeof m !== "object" || Array.isArray(m)) return "";
+      const cnt = m.count;
+      const nh = m.names_hash;
+      const ch = m.codes_hash;
+      const gh = m.geom_hash;
+      const isStrict = (v) => typeof v === "string" && v.length > 0 && v === v.trim();
+      if (typeof cnt !== "number" || !Number.isSafeInteger(cnt) || cnt <= 0 || !isStrict(nh) || !isStrict(ch) || !isStrict(gh)) {
+        return "";
+      }
+      return `${cnt}|${nh}|${ch}|${gh}`;
+    } catch (_) {
+      return "";
+    }
   }
 
   async function ensureSeoulDongs(signal, expectKb, forceReload) {
@@ -4889,6 +4973,11 @@
     const isStaleRender = () => Boolean(state && state.mmRenderGen !== myMmGen);
     let initialKb = null;
     try { initialKb = detail && detail.kb_code ? detail.kb_code : null; } catch (_) {}
+    if (!initialKb && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode) {
+      initialKb = state.activeDrawerRelease.kbCode;
+    }
+    // R28 (R27-P2-02): 초기 detail.kb_code 읽기 도중 재진입 렌더·닫힘이 발생했으면 DOM/리스너 초기화 전 즉시 중단!
+    if (isStaleRender()) return;
     const initialBinding = (
       seoulDongPolys != null &&
       initialKb &&
@@ -5190,13 +5279,19 @@
           }
         }
       }
-      // R26 (R25-P2-01) + R27 (R26-P2-04): 원시 지오메트리 캡처 완료 직후(SVG 렌더 전) 재진입 세대·디스크립터 소유권 재검증!
-      if (isStaleRender()) return;
+      // R26 (R25-P2-01) + R27 (R26-P2-04) + R28 (R27-P2-01/P2-09): 원시 지오메트리 캡처 완료 직후(SVG 렌더 전) 재진입 세대·소유권·매니페스트 서명 재검증!
+      if (isStaleRender()) {
+        if (typeof reconcileLiveDrawerOwnership === "function") {
+          reconcileLiveDrawerOwnership(initialKb, activeDongName, detail);
+        }
+        return;
+      }
       const lostAfterRaw = Boolean(
         initialKb &&
-        typeof isPolysStillBackedByLiveCache === "function" &&
         (
-          !isPolysStillBackedByLiveCache(initialKb, seoulDongPolys) ||
+          (typeof isActiveDrawerDongsStillValid === "function"
+            ? !isActiveDrawerDongsStillValid(initialKb, seoulDongPolys)
+            : (typeof isPolysStillBackedByLiveCache === "function" && !isPolysStillBackedByLiveCache(initialKb, seoulDongPolys))) ||
           (initialBinding && typeof isDongBindingStillOwned === "function" && !isDongBindingStillOwned(initialBinding))
         )
       );
@@ -5644,8 +5739,8 @@
           const onPick = () => {
             if (svg.getAttribute("data-mm-dragging") === "1") return;
             clearPeekState();
-            const livePolys = state && typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(detail.kb_code) : seoulDongPolys;
-            selectDongInDrawer(detail, livePolys, matchedName, null, false, { type: "dongPoly", name: dp.name });
+            const livePolys = state && typeof state.getActiveDrawerDongs === "function" && initialKb ? state.getActiveDrawerDongs(initialKb) : seoulDongPolys;
+            selectDongInDrawer(detail, livePolys, matchedName, null, false, { type: "dongPoly", name: dp.name }, initialKb);
           };
           p.addEventListener("click", onPick);
           p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(); } });
@@ -6405,8 +6500,8 @@
         if (svg.getAttribute("data-mm-dragging") === "1") return;
         if (ev && ev.stopPropagation) ev.stopPropagation();
         clearPeekState();
-        const livePolys = state && typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(detail.kb_code) : seoulDongPolys;
-        selectDongInDrawer(detail, livePolys, item.dongName, cx.name, true, { type: "pin", name: cx.name });
+        const livePolys = state && typeof state.getActiveDrawerDongs === "function" && initialKb ? state.getActiveDrawerDongs(initialKb) : seoulDongPolys;
+        selectDongInDrawer(detail, livePolys, item.dongName, cxNameStr, true, { type: "pin", name: cxNameStr }, initialKb);
       };
       g.addEventListener("click", onPickCx);
       g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPickCx(ev); } });
@@ -6420,17 +6515,26 @@
     gInner.appendChild(gPins);
     gInner.appendChild(gCallouts);
     svg.appendChild(gInner);
-    // R27 (R26-P2-04): DOM 부착 직전 재진입 렌더 세대·원 바인딩 소유권 최종 검증 — 중첩 탭/무효화 완료 후 구 SVG 중복 부착 원천 차단!
-    if (isStaleRender()) return;
-    if (cleanDongPolys != null && initialKb && typeof isPolysStillBackedByLiveCache === "function") {
-      const lostBeforeAttach =
-        !isPolysStillBackedByLiveCache(initialKb, seoulDongPolys) ||
-        Boolean(initialBinding && typeof isDongBindingStillOwned === "function" && !isDongBindingStillOwned(initialBinding));
+    // R27 (R26-P2-04) + R28 (R27-P2-01/P2-04/P2-09): DOM 부착 직전 재진입 세대·원 바인딩·매니페스트 서명 최종 검증!
+    if (isStaleRender()) {
+      if (typeof reconcileLiveDrawerOwnership === "function") {
+        reconcileLiveDrawerOwnership(initialKb, activeDongName, detail);
+      }
+      return;
+    }
+    if (cleanDongPolys != null && initialKb) {
+      const lostBeforeAttach = Boolean(
+        (typeof isActiveDrawerDongsStillValid === "function"
+          ? !isActiveDrawerDongsStillValid(initialKb, seoulDongPolys)
+          : (typeof isPolysStillBackedByLiveCache === "function" && !isPolysStillBackedByLiveCache(initialKb, seoulDongPolys))) ||
+        (initialBinding && typeof isDongBindingStillOwned === "function" && !isDongBindingStillOwned(initialBinding))
+      );
       if (lostBeforeAttach) {
         if (state && typeof state.onDrawerDongCorrupt === "function") {
           try { state.onDrawerDongCorrupt(initialKb); } catch (_) {}
         }
         if (!isStaleRender()) {
+          if (state) state.mmLastFallbackFromGen = myMmGen;
           renderDongMinimap(container, detail, null, activeDongName);
         }
         return;
@@ -7087,6 +7191,9 @@
         // R19-P1-01 + R20-P1-01/P2-03 + R21-P1-01/P2-02 + R18-P1-02 + R27 (R26-P2-01/P2-04):
         // 라이브 드로어 폴리곤 참조·4필드 매니페스트 서명 재검증 + detail 메타데이터 읽기 포함 전체 finally 소유권 정합화 + 재진입 세대 보존!
         let kbRef = initialKb;
+        if (!kbRef && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode) {
+          kbRef = state.activeDrawerRelease.kbCode;
+        }
         if (!kbRef && detail) {
           try { kbRef = detail.kb_code || null; } catch (_) { kbRef = null; }
         }
@@ -7108,8 +7215,9 @@
             : "";
           const boundSig = state.activeDrawerRelease.manifestSig;
           const backingStale = Boolean(
-            typeof isPolysStillBackedByLiveCache === "function" &&
-            !isPolysStillBackedByLiveCache(kbRef, expPolys)
+            typeof isActiveDrawerDongsStillValid === "function"
+              ? !isActiveDrawerDongsStillValid(kbRef, expPolys)
+              : (typeof isPolysStillBackedByLiveCache === "function" && !isPolysStillBackedByLiveCache(kbRef, expPolys))
           );
           if (!curSigNow || !boundSig || boundSig !== curSigNow || backingStale) {
             expPolys = null;
@@ -7128,6 +7236,14 @@
         let postRenderGen = preExpGen;
         let wasSuperseded = false;
         const reconcileExpOwnership = () => {
+          if (typeof reconcileLiveDrawerOwnership === "function") {
+            const didRec = reconcileLiveDrawerOwnership(kbRef, activeDongName, detail);
+            if (didRec) {
+              ok = true;
+              postRenderGen = state ? (state.mmRenderGen || 0) : postRenderGen;
+            }
+            return;
+          }
           if (
             kbRef &&
             typeof isPolysStillBackedByLiveCache === "function" &&
@@ -7139,7 +7255,8 @@
               if (typeof state.onDrawerDongCorrupt === "function") {
                 try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
               }
-              ok = safeRenderDongMinimap(container, detail, null, activeDongName);
+              const curDongExp = state.selectedDongName !== undefined ? state.selectedDongName : activeDongName;
+              ok = safeRenderDongMinimap(container, detail, null, curDongExp);
               postRenderGen = state ? (state.mmRenderGen || 0) : postRenderGen;
             }
           }
@@ -7147,7 +7264,12 @@
         try {
           ok = safeRenderDongMinimap(container, detail, expPolys, activeDongName);
           postRenderGen = state ? (state.mmRenderGen || 0) : expectedExpGen;
-          if (state && postRenderGen !== expectedExpGen) {
+          const isOwnInternalFallback = Boolean(
+            state &&
+            postRenderGen === expectedExpGen + 1 &&
+            state.mmLastFallbackFromGen === expectedExpGen
+          );
+          if (state && postRenderGen !== expectedExpGen && !isOwnInternalFallback) {
             wasSuperseded = true;
           }
           if (!wasSuperseded && kbRef && state && state.regionsReady && state.releaseTag && state.runId != null && typeof openRegionDrawer === "function") {
@@ -7277,7 +7399,10 @@
         }
       };
 
-      const onFontOrResize = () => renderDynamicLabelsAndZoom();
+      const onFontOrResize = () => {
+        if (isStaleRender()) return;
+        renderDynamicLabelsAndZoom();
+      };
       const onMmDblClick = (ev) => {
         if (ev.target && ev.target.closest && ev.target.closest('[role="button"]')) return;
         const [cx, cy] = mmClientToSvg(ev.clientX, ev.clientY);
@@ -7290,6 +7415,8 @@
         zoomAt(ev.deltaY < 0 ? 1.22 : 1 / 1.22, cx, cy);
       };
 
+      // R28 (R27-P2-08): 닫힘·재진입으로 이미 구 세대가 된 렌더는 ResizeObserver·전역 리스너를 절대 등록하지 않음!
+      if (isStaleRender()) return;
       addMmClean(() => {
         if (dragResetTimer) {
           clearTimeout(dragResetTimer);
@@ -7317,6 +7444,9 @@
       if (isStaleRender()) {
         while (mmCleanups.length) {
           try { mmCleanups.pop()(); } catch (_) {}
+        }
+        if (typeof reconcileLiveDrawerOwnership === "function") {
+          reconcileLiveDrawerOwnership(initialKb, activeDongName, detail);
         }
         return;
       }
@@ -7387,10 +7517,15 @@
     }
   }
 
-  function renderDongComplexCards(cardsBox, detail, seoulDongPolys, activeDongName, highlightComplexName, scrollToCard, expectedSelGen) {
+  function renderDongComplexCards(cardsBox, detail, seoulDongPolys, activeDongName, highlightComplexName, scrollToCard, expectedSelGen, knownKb) {
+    let cardsKb = knownKb || (state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode) || null;
+    if (!cardsKb && detail) {
+      try { cardsKb = detail.kb_code || null; } catch (_) {}
+    }
     const dongs = detail.dongs || [];
     const targetDongs = activeDongName ? dongs.filter((d) => d.name === activeDongName) : dongs;
     if (!targetDongs.length) {
+      if (expectedSelGen != null && state && state.drawerSelectGen !== expectedSelGen) return;
       cardsBox.innerHTML = '<div class="muted">등록된 대표 동·단지 정보가 없습니다.</div>';
       return;
     }
@@ -7452,8 +7587,8 @@
         const cname = card.getAttribute("data-complex-name");
         const dname = card.getAttribute("data-complex-dong");
         if (cname) {
-          const livePolys = typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(detail.kb_code) : seoulDongPolys;
-          selectDongInDrawer(detail, livePolys, activeDongName || dname, cname, false, { type: "card", name: cname });
+          const livePolys = typeof state.getActiveDrawerDongs === "function" && cardsKb ? state.getActiveDrawerDongs(cardsKb) : seoulDongPolys;
+          selectDongInDrawer(detail, livePolys, activeDongName || dname, cname, false, { type: "card", name: cname }, cardsKb);
         }
       };
       card.addEventListener("click", onSelectCard);
@@ -7468,35 +7603,28 @@
     }
   }
 
-  function selectDongInDrawer(detail, seoulDongPolys, dongName, complexName, scrollToCard, focusTarget) {
+  function selectDongInDrawer(detail, seoulDongPolys, dongName, complexName, scrollToCard, focusTarget, knownKb) {
     const mySelGen = state ? (state.drawerSelectGen = (state.drawerSelectGen || 0) + 1) : 1;
     const isStaleSelect = () => Boolean(state && state.drawerSelectGen !== mySelGen);
-    let kbRef = null;
-    try { kbRef = detail && detail.kb_code ? detail.kb_code : null; } catch (_) {}
+    let kbRef = knownKb || (state.activeDrawerRelease && state.activeDrawerRelease.kbCode) || null;
+    if (!kbRef && detail) {
+      try { kbRef = detail.kb_code || null; } catch (_) {}
+    }
+    if (!kbRef && state.selectedKb) kbRef = state.selectedKb;
     let mmOk = false;
     let mmBox = null;
     let cardsBox = null;
     let tabsBox = null;
     let resolvedTarget = focusTarget || null;
     const reconcileSelectOwnership = () => {
-      if (isStaleSelect() || !kbRef || typeof state.getActiveDrawerDongs !== "function") return;
-      const liveActiveNow = state.getActiveDrawerDongs(kbRef);
-      if (liveActiveNow && !isPolysStillBackedByLiveCache(kbRef, liveActiveNow)) {
-        if (typeof state.onDrawerDongCorrupt === "function") {
-          try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
-        }
-        const mmNow = mmBox || document.getElementById("re-drawer-minimap");
-        if (mmNow && !isStaleSelect()) {
-          mmOk = safeRenderDongMinimap(mmNow, detail, null, dongName);
-        }
+      if (reconcileLiveDrawerOwnership(kbRef, dongName, detail) && !isStaleSelect()) {
+        mmOk = true;
       }
     };
     try {
-      // R18-P1-01 + R20-P1-01/P2-03 + R21-P1-01 + R25 (R24-P2-01): 빈 서명·불일치 매니페스트·축출된 캐시 배열의 재렌더를 무조건 차단!
+      // R18-P1-01 + R20-P1-01/P2-03 + R21-P1-01 + R25 (R24-P2-01) + R28 (R27-P2-09): 빈 서명·불일치 매니페스트·축출된 캐시 배열의 재렌더를 무조건 차단!
       if (seoulDongPolys != null && kbRef && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbRef) {
-        const curSigNow = getDongManifestSig(kbRef);
-        const boundSig = state.activeDrawerRelease.manifestSig;
-        if (!curSigNow || !boundSig || boundSig !== curSigNow || !isPolysStillBackedByLiveCache(kbRef, seoulDongPolys)) {
+        if (!isActiveDrawerDongsStillValid(kbRef, seoulDongPolys)) {
           seoulDongPolys = null;
           if (typeof state.onDrawerDongCorrupt === "function") {
             try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
@@ -7515,7 +7643,7 @@
           dRid = null;
         }
         if (isStaleSelect()) return;
-        if (seoulDongPolys != null && !isPolysStillBackedByLiveCache(kbRef, seoulDongPolys)) {
+        if (seoulDongPolys != null && !isActiveDrawerDongsStillValid(kbRef, seoulDongPolys)) {
           seoulDongPolys = null;
           if (typeof state.onDrawerDongCorrupt === "function") {
             try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
@@ -7584,7 +7712,7 @@
       cardsBox = document.getElementById("re-drawer-complex-cards");
       if (cardsBox) {
         try {
-          renderDongComplexCards(cardsBox, detail, postMmPolys, dongName, complexName, Boolean(scrollToCard), mySelGen);
+          renderDongComplexCards(cardsBox, detail, postMmPolys, dongName, complexName, Boolean(scrollToCard), mySelGen, kbRef);
         } catch (_) {
           if (!isStaleSelect()) {
             cardsBox.innerHTML = '<div class="muted" style="padding:12px;font-size:12.5px;">대표 단지 카드를 초기화하지 못했습니다.</div>';
@@ -8031,6 +8159,40 @@
     }
 
     const initDongBinding = districtDongsMap ? resolveOwnedDongBinding(districtDongsMap, kbCode) : null;
+    let safeDetail = null;
+    try {
+      safeDetail = snapshotDetailForDrawer(detail);
+    } catch (_) {
+      if (state.detailCache && Object.prototype.hasOwnProperty.call(state.detailCache, kbCode)) {
+        try { delete state.detailCache[kbCode]; } catch (__) {}
+      }
+      if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) return;
+      state.onDrawerDongCorrupt = null;
+      state.activeDrawerRelease = null;
+      state.activeDrawerDongRetrySeq = null;
+      state.invalidateRetainedDrawerGeo = null;
+      state.getActiveDrawerDongs = null;
+      state.onReleaseAdvanced = null;
+      state.onGeoInstalled = null;
+      if (state.mmCleanup) {
+        try { state.mmCleanup(); } catch (__) {}
+        state.mmCleanup = null;
+      }
+      body.innerHTML = `
+        <div style="padding:24px;text-align:center;display:grid;gap:10px;justify-items:center;">
+          <div class="muted">상세 데이터를 불러오지 못했습니다.</div>
+          <button type="button" class="re-pill active" id="re-drawer-retry">다시 시도</button>
+        </div>
+      `;
+      const rb = document.getElementById("re-drawer-retry");
+      if (rb) {
+        rb.addEventListener("click", () => openRegionDrawer(kbCode, presetDong, presetComplex, state.lastFocusTrigger));
+        if (typeof rb.focus === "function") { try { rb.focus(); } catch (__) {} }
+      }
+      return;
+    }
+    if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) return;
+    detail = safeDetail;
     const seoulPolys = initDongBinding ? initDongBinding.polys : null;
     const verd = budgetVerdict(detail.sale_eok, detail.reg_status);
     const wowVal = detail.wow_sale_pct;
@@ -8175,9 +8337,11 @@
       seq: mySeq,
       manifestSig: "",
       dongBinding: null,
+      detailSnapshot: detail,
     };
     const setActiveDrawerDongs = (binding, sig) => {
-      if (!binding || !isDongBindingStillOwned(binding)) {
+      const liveSig = getDongManifestSig(kbCode);
+      if (!binding || !liveSig || !isDongBindingStillOwned(binding)) {
         activeSeoulPolys = null;
         activeSeoulPolysSig = "";
         if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
@@ -8187,7 +8351,7 @@
         return false;
       }
       activeSeoulPolys = binding.polys;
-      activeSeoulPolysSig = sig || getDongManifestSig(kbCode);
+      activeSeoulPolysSig = sig && sig === liveSig ? sig : liveSig;
       if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
         state.activeDrawerRelease.manifestSig = activeSeoulPolysSig;
         state.activeDrawerRelease.dongBinding = binding;
@@ -8438,9 +8602,8 @@
           state.peekDongName = null;
           state.peekDongMsg = null;
           state.clearActivePeek = null;
-          // R18-P1-01 + R19-P1-01 + R20-P2-03 + R25 (R24-P2-01/P2-03) + R26 (R25-P2-03): 전체 매니페스트 서명·바인딩 소유권 불일치 시 구 경계 즉시 폐기 + 단일 소유권 리졸버로 재바인딩!
-          const curSig = getDongManifestSig(kbCode);
-          if (activeSeoulPolys && (!curSig || activeSeoulPolysSig !== curSig || !isPolysStillBackedByLiveCache(kbCode, activeSeoulPolys))) {
+          // R18-P1-01 + R19-P1-01 + R20-P2-03 + R25 (R24-P2-01/P2-03) + R26 (R25-P2-03) + R28 (R27-P2-09): 전체 매니페스트 서명·바인딩 소유권 불일치 시 구 경계 즉시 폐기 + 단일 소유권 리졸버로 재바인딩!
+          if (activeSeoulPolys && !isActiveDrawerDongsStillValid(kbCode, activeSeoulPolys)) {
             setActiveDrawerDongs(null, "");
             ensureDrawerDongsRetryNote();
           }
@@ -8457,7 +8620,7 @@
               if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
             }
           }
-          selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" });
+          selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" }, kbCode);
         });
       });
     }
@@ -8469,13 +8632,14 @@
     const holdExactView = Boolean(preserveState && preSwapMmView && preSwapMmView.kb === kbCode);
     if (holdExactView) state._preserveExactMmView = true;
     try {
-      selectDongInDrawer(detail, activeSeoulPolys, effDong, effComplex, Boolean(!preserveState && effComplex), preSwapFocus);
+      selectDongInDrawer(detail, activeSeoulPolys, effDong, effComplex, Boolean(!preserveState && effComplex), preSwapFocus, kbCode);
     } finally {
       if (holdExactView) state._preserveExactMmView = false;
     }
 
-    // P0-03: 지역 선택 시 시뮬레이터 규제지역 LTV 안내 동기화 이벤트 발송
-    window.dispatchEvent(new CustomEvent("re-region-selected", { detail }));
+    if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) return;
+    // P0-03: 지역 선택 시 시뮬레이터 규제지역 LTV 안내 동기화 이벤트 발송(독립 스냅샷 전달로 오픈 드로어 격리 유지!)
+    window.dispatchEvent(new CustomEvent("re-region-selected", { detail: snapshotDetailForDrawer(detail) }));
   }
 
   function setDrawerBackgroundInert(isOpen) {
@@ -8539,8 +8703,10 @@
   }
 
   function closeRegionDrawer() {
-    // R2-P2-05: 닫는 즉시 요청 순번 증가 → 지연된 Promise.all 응답이 닫힌 뒤 이벤트를 발송하지 못하게 원천 차단!
+    // R2-P2-05 + R28 (R27-P2-08): 닫는 즉시 요청·미니맵·선택 순번을 모두 증가시켜 진행 중·지연된 렌더 및 리스너 누수를 원천 차단!
     state.drawerReqSeq += 1;
+    state.mmRenderGen = (state.mmRenderGen || 0) + 1;
+    state.drawerSelectGen = (state.drawerSelectGen || 0) + 1;
     state.onDrawerDongCorrupt = null;
     state.activeDrawerRelease = null;
     state.activeDrawerDongRetrySeq = null;
