@@ -2424,9 +2424,9 @@
       state.proj = null;
       state.regionSvgGeom = {};
       clearValidatedGeoEntries();
-      // R20-P2-04: 이중 폴트 등 모든 지오 해제 경로에서 구 동 캐시 축출 및 열린 드로어 즉시 무효화를 중앙화!
+      // R20-P2-04 + R22-P2-05: 이중 폴트·삭제 불가 캐시 등 모든 지오 해제 경로에서 예외 격리 축출 및 열린 드로어 즉시 무효화를 보장!
       if (hadGeoBeforeClear) {
-        evictInvalidDongCaches();
+        try { evictInvalidDongCaches(); } catch (_) {}
         if (typeof state.onGeoInstalled === "function") {
           try { state.onGeoInstalled(); } catch (_) {}
         }
@@ -3409,7 +3409,7 @@
       state.geoSnapshot = null;
       state.geoSnapshotSource = null;
       clearValidatedGeoEntries();
-      evictInvalidDongCaches();
+      try { evictInvalidDongCaches(); } catch (_) {}
       if (typeof state.onGeoInstalled === "function") {
         try { state.onGeoInstalled(); } catch (_) {}
       }
@@ -3441,28 +3441,35 @@
   }
 
   function evictInvalidDongCaches() {
-    // R21-P2-01: 캐시 항목별 예외를 완전 격리해 변이 게터가 축출·지오 설치 알림을 중단시키지 못하게 차단!
-    if (state.seoulDongs && typeof state.seoulDongs === "object") {
-      Object.keys(state.seoulDongs).forEach((k) => {
+    // R21-P2-01 + R22-P2-05: 비설정(non-configurable) 속성 삭제 예외·변이 게터를 모두 차단하기 위해 유효 항목만 새 맵으로 원자 교체!
+    const rebuildValidCache = (map) => {
+      if (!map || typeof map !== "object") return map;
+      let keys = [];
+      try {
+        keys = Object.keys(map);
+      } catch (_) {
+        return {};
+      }
+      const next = {};
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        let val = null;
         let ok = false;
         try {
-          ok = isValidSeoulDongList(state.seoulDongs[k], k);
+          val = map[k];
+          ok = isValidSeoulDongList(val, k);
         } catch (_) {
           ok = false;
         }
-        if (!ok) delete state.seoulDongs[k];
-      });
+        if (ok) next[k] = val;
+      }
+      return next;
+    };
+    if (state.seoulDongs && typeof state.seoulDongs === "object") {
+      state.seoulDongs = rebuildValidCache(state.seoulDongs);
     }
     if (state.gyeonggiDongs && typeof state.gyeonggiDongs === "object") {
-      Object.keys(state.gyeonggiDongs).forEach((k) => {
-        let ok = false;
-        try {
-          ok = isValidSeoulDongList(state.gyeonggiDongs[k], k);
-        } catch (_) {
-          ok = false;
-        }
-        if (!ok) delete state.gyeonggiDongs[k];
-      });
+      state.gyeonggiDongs = rebuildValidCache(state.gyeonggiDongs);
     }
   }
 
@@ -3719,9 +3726,9 @@
       if (seLen > 0) {
         for (let si = 0; si < seLen; si++) {
           const se = seRaw[si];
-          // R19-P2-05 + R20-P2-01 + R21-P2-03: 검색 표시·선택 전 필드를 수신 시점부터 엄격 타입 정규화하고 목적지(유효 kb 또는 유효 좌표) 없는 불활성 항목을 원천 제외!
+          // R19-P2-05 + R20-P2-01 + R21-P2-03 + R22-P2-03: 고유 속성(hasOwnProperty)으로만 유효 지역 코드를 판별해 toString 등 상속 속성 유입 원천 차단!
           if (se && typeof se === "object" && !Array.isArray(se) && typeof se.label === "string" && se.label.trim()) {
-            const validKb = typeof se.kb === "string" && Boolean(nextByCode[se.kb]) ? se.kb : null;
+            const validKb = typeof se.kb === "string" && Object.prototype.hasOwnProperty.call(nextByCode, se.kb) ? se.kb : null;
             const hasCoords =
               typeof se.lon === "number" && Number.isFinite(se.lon) && se.lon >= 124 && se.lon <= 132 &&
               typeof se.lat === "number" && Number.isFinite(se.lat) && se.lat >= 33 && se.lat <= 40;
@@ -3791,6 +3798,18 @@
       }
     };
     throwIfAborted();
+    // R22-P2-04: 세대 승급 재시도(genHops/_retried) 진입 시 진행 중 보존 새로고침 마커(activeDrawerPendingRefresh)의 세대도 즉시 동기화!
+    if (
+      state.activeDrawerPendingRefresh &&
+      state.activeDrawerPendingRefresh.kbCode === kbCode &&
+      state.activeDrawerPendingRefresh.seq === state.drawerReqSeq &&
+      !(signal && signal.aborted) &&
+      state.releaseTag &&
+      state.runId != null
+    ) {
+      state.activeDrawerPendingRefresh.releaseTag = String(state.releaseTag);
+      state.activeDrawerPendingRefresh.runId = Number(state.runId);
+    }
     const isStatic = document.body.getAttribute("data-static-build") === "1";
     const regMeta = state.regionsByCode[kbCode];
     const expectedBucket = (regMeta && typeof regMeta.detail_bucket === "string" && regMeta.detail_bucket) || md5Bucket16(kbCode);
@@ -4122,8 +4141,9 @@
     return (h >>> 0).toString(16).padStart(8, "0");
   }
 
-  // R21-P2-02: 4개 매니페스트 필드(count·names_hash·codes_hash·geom_hash) 모두 완전 구비 필수!
+  // R21-P2-02 + R22-P2-02: 4개 매니페스트 필드(count·names_hash·codes_hash·geom_hash) 모두 공백 패딩 없는 정규 문자열로 완전 구비 필수!
   function isCompleteManifestEntry(m) {
+    const isStrictHash = (v) => typeof v === "string" && v.length > 0 && v === v.trim();
     return Boolean(
       m &&
       typeof m === "object" &&
@@ -4131,9 +4151,9 @@
       typeof m.count === "number" &&
       Number.isSafeInteger(m.count) &&
       m.count > 0 &&
-      typeof m.names_hash === "string" && m.names_hash.trim() &&
-      typeof m.codes_hash === "string" && m.codes_hash.trim() &&
-      typeof m.geom_hash === "string" && m.geom_hash.trim()
+      isStrictHash(m.names_hash) &&
+      isStrictHash(m.codes_hash) &&
+      isStrictHash(m.geom_hash)
     );
   }
 
@@ -4292,13 +4312,13 @@
     return keys.length >= 67 && keys.every((k) => isCompleteManifestEntry(mm[k]));
   }
 
-  // R20-P2-03 + R21-P2-02: 4필드(count·names_hash·codes_hash·geom_hash) 완비된 전체 매니페스트 서명만 허용(누락·빈 해시는 즉시 무효)!
+  // R20-P2-03 + R21-P2-02 + R22-P2-02: 패딩 없는 정규 4필드 매니페스트 서명만 허용(검증·렌더·서명 단일 규칙 통일)!
   function getDongManifestSig(kbCode) {
     if (!kbCode || !isActiveGeoValidated(state.geo)) return "";
     const mm = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
     const m = mm ? mm[kbCode] : null;
     if (!isCompleteManifestEntry(m)) return "";
-    return `${m.count}|${m.names_hash.trim()}|${m.codes_hash.trim()}|${m.geom_hash.trim()}`;
+    return `${m.count}|${m.names_hash}|${m.codes_hash}|${m.geom_hash}`;
   }
 
   async function ensureSeoulDongs(signal, expectKb, forceReload) {
@@ -4330,8 +4350,18 @@
     if (!forceReload && isValidByGu(state.seoulDongs)) {
       return state.seoulDongs;
     }
-    if (needSeoulKb && state.seoulDongs && state.seoulDongs[needSeoulKb] && !isValidSeoulDongList(state.seoulDongs[needSeoulKb], needSeoulKb)) {
-      delete state.seoulDongs[needSeoulKb];
+    if (needSeoulKb && state.seoulDongs && Object.prototype.hasOwnProperty.call(state.seoulDongs, needSeoulKb)) {
+      let okS = false;
+      try { okS = isValidSeoulDongList(state.seoulDongs[needSeoulKb], needSeoulKb); } catch (_) { okS = false; }
+      if (!okS) {
+        try {
+          delete state.seoulDongs[needSeoulKb];
+        } catch (_) {
+          const nextS = {};
+          Object.keys(state.seoulDongs).forEach((k) => { if (k !== needSeoulKb) nextS[k] = state.seoulDongs[k]; });
+          state.seoulDongs = nextS;
+        }
+      }
     }
     const validateAndMerge = (d) => {
       if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
@@ -4407,8 +4437,18 @@
     if (!forceReload && isValidByGu(state.gyeonggiDongs)) {
       return state.gyeonggiDongs;
     }
-    if (needGgKb && state.gyeonggiDongs && state.gyeonggiDongs[needGgKb] && !isValidSeoulDongList(state.gyeonggiDongs[needGgKb], needGgKb)) {
-      delete state.gyeonggiDongs[needGgKb];
+    if (needGgKb && state.gyeonggiDongs && Object.prototype.hasOwnProperty.call(state.gyeonggiDongs, needGgKb)) {
+      let okG = false;
+      try { okG = isValidSeoulDongList(state.gyeonggiDongs[needGgKb], needGgKb); } catch (_) { okG = false; }
+      if (!okG) {
+        try {
+          delete state.gyeonggiDongs[needGgKb];
+        } catch (_) {
+          const nextG = {};
+          Object.keys(state.gyeonggiDongs).forEach((k) => { if (k !== needGgKb) nextG[k] = state.gyeonggiDongs[k]; });
+          state.gyeonggiDongs = nextG;
+        }
+      }
     }
     const validateAndMerge = (d) => {
       if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
@@ -4805,25 +4845,26 @@
           throw new Error("INVALID_DONG_MANIFEST_MISSING");
         }
         if (mmMan) {
+          const isStrictMmHash = (v) => typeof v === "string" && v.length > 0 && v === v.trim();
           if (
             typeof mmMan.count !== "number" || !Number.isSafeInteger(mmMan.count) || mmMan.count !== dLen ||
-            typeof mmMan.names_hash !== "string" || !mmMan.names_hash.trim() ||
-            typeof mmMan.codes_hash !== "string" || !mmMan.codes_hash.trim() ||
-            typeof mmMan.geom_hash !== "string" || !mmMan.geom_hash.trim()
+            !isStrictMmHash(mmMan.names_hash) ||
+            !isStrictMmHash(mmMan.codes_hash) ||
+            !isStrictMmHash(mmMan.geom_hash)
           ) {
             throw new Error("INVALID_DONG_MANIFEST_INCOMPLETE");
           }
           mmNames.sort();
-          if (_mmFnv1a(mmNames.join("|")) !== mmMan.names_hash.trim()) {
+          if (_mmFnv1a(mmNames.join("|")) !== mmMan.names_hash) {
             throw new Error("INVALID_DONG_MANIFEST_NAMES");
           }
           if (mmCodes.length !== dLen) throw new Error("INVALID_DONG_MANIFEST_CODES");
           mmCodes.sort();
-          if (_mmFnv1a(mmCodes.join("|")) !== mmMan.codes_hash.trim()) {
+          if (_mmFnv1a(mmCodes.join("|")) !== mmMan.codes_hash) {
             throw new Error("INVALID_DONG_MANIFEST_CODES");
           }
           mmGeoms.sort();
-          if (_mmFnv1a(mmGeoms.join("|")) !== mmMan.geom_hash.trim()) {
+          if (_mmFnv1a(mmGeoms.join("|")) !== mmMan.geom_hash) {
             throw new Error("INVALID_DONG_MANIFEST_GEOM");
           }
         }
@@ -6689,14 +6730,15 @@
         if (expPolys != null && detail && detail.kb_code && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === detail.kb_code) {
           const mmNow = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
           const mEntry = mmNow && mmNow[detail.kb_code] && typeof mmNow[detail.kb_code] === "object" && !Array.isArray(mmNow[detail.kb_code]) ? mmNow[detail.kb_code] : null;
+          const isStrictExpHash = (v) => typeof v === "string" && v.length > 0 && v === v.trim();
           const curSigNow = (
             mEntry &&
             typeof mEntry.count === "number" && Number.isSafeInteger(mEntry.count) && mEntry.count > 0 &&
-            typeof mEntry.names_hash === "string" && mEntry.names_hash.trim() &&
-            typeof mEntry.codes_hash === "string" && mEntry.codes_hash.trim() &&
-            typeof mEntry.geom_hash === "string" && mEntry.geom_hash.trim()
+            isStrictExpHash(mEntry.names_hash) &&
+            isStrictExpHash(mEntry.codes_hash) &&
+            isStrictExpHash(mEntry.geom_hash)
           )
-            ? `${mEntry.count}|${mEntry.names_hash.trim()}|${mEntry.codes_hash.trim()}|${mEntry.geom_hash.trim()}`
+            ? `${mEntry.count}|${mEntry.names_hash}|${mEntry.codes_hash}|${mEntry.geom_hash}`
             : "";
           const boundSig = state.activeDrawerRelease.manifestSig;
           if (!curSigNow || !boundSig || boundSig !== curSigNow) {
@@ -6902,8 +6944,19 @@
         state.peekDongMsg = null;
         state.clearActivePeek = null;
         if (seoulDongPolys != null && detail && detail.kb_code) {
-          if (state.seoulDongs && state.seoulDongs[detail.kb_code]) delete state.seoulDongs[detail.kb_code];
-          if (state.gyeonggiDongs && state.gyeonggiDongs[detail.kb_code]) delete state.gyeonggiDongs[detail.kb_code];
+          const dropKey = (mapObj, k) => {
+            if (!mapObj || typeof mapObj !== "object" || !Object.prototype.hasOwnProperty.call(mapObj, k)) return mapObj;
+            try {
+              delete mapObj[k];
+              return mapObj;
+            } catch (_) {
+              const copy = {};
+              Object.keys(mapObj).forEach((ok) => { if (ok !== k) copy[ok] = mapObj[ok]; });
+              return copy;
+            }
+          };
+          if (state.seoulDongs) state.seoulDongs = dropKey(state.seoulDongs, detail.kb_code);
+          if (state.gyeonggiDongs) state.gyeonggiDongs = dropKey(state.gyeonggiDongs, detail.kb_code);
         }
       }
       if (container.classList) {
@@ -7763,13 +7816,18 @@
       }
       ensureDrawerDongsRetryNote();
     };
-    // R20-P1-01 + R20-P2-03: 현재 표시 중인 드로어의 행정동 스냅샷을 전체 매니페스트 서명 기준으로 동기 무효화(보존 새로고침 대기 중에도 즉시 동작)!
+    // R20-P1-01 + R20-P2-03 + R22-P2-01: 전체 매니페스트 서명 변경 또는 배후 캐시 배열 축출 시(서명 동일 포함) 드로어 소유 폴리곤 즉시 무효화!
     const invalidateDisplayedDrawerPolys = () => {
       if (drawer.hidden) return false;
       const newSig = getDongManifestSig(kbCode);
+      const cacheMapNow = kbCode.startsWith("41") ? state.gyeonggiDongs : state.seoulDongs;
+      const backingEvicted = Boolean(
+        activeSeoulPolys &&
+        (!cacheMapNow || !Object.prototype.hasOwnProperty.call(cacheMapNow, kbCode) || cacheMapNow[kbCode] !== activeSeoulPolys)
+      );
       const needsClear = Boolean(
         activeSeoulPolys &&
-        (!newSig || activeSeoulPolysSig !== newSig)
+        (!newSig || activeSeoulPolysSig !== newSig || backingEvicted)
       );
       if (!needsClear) return false;
       activeSeoulPolys = null;
@@ -7885,11 +7943,20 @@
             }
             ensureDrawerDongsRetryNote();
           }
-          const cacheMap = kbCode.startsWith("41") ? state.gyeonggiDongs : state.seoulDongs;
+          const isGgKb = kbCode.startsWith("41");
+          const cacheMap = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
           let curPolys = activeSeoulPolys;
-          if (!curPolys && cacheMap && cacheMap[kbCode]) {
-            if (isValidSeoulDongList(cacheMap[kbCode], kbCode)) {
-              curPolys = cacheMap[kbCode];
+          if (!curPolys && cacheMap && Object.prototype.hasOwnProperty.call(cacheMap, kbCode)) {
+            let validCached = false;
+            let cachedVal = null;
+            try {
+              cachedVal = cacheMap[kbCode];
+              validCached = isValidSeoulDongList(cachedVal, kbCode);
+            } catch (_) {
+              validCached = false;
+            }
+            if (validCached) {
+              curPolys = cachedVal;
               activeSeoulPolys = curPolys;
               activeSeoulPolysSig = curSig;
               if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
@@ -7900,7 +7967,14 @@
               const oldBtn = document.getElementById("re-dongs-retry-btn");
               if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
             } else {
-              delete cacheMap[kbCode];
+              try {
+                delete cacheMap[kbCode];
+              } catch (_) {
+                const copyM = {};
+                Object.keys(cacheMap).forEach((k) => { if (k !== kbCode) copyM[k] = cacheMap[k]; });
+                if (isGgKb) state.gyeonggiDongs = copyM;
+                else state.seoulDongs = copyM;
+              }
             }
           }
           selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" });
@@ -8120,10 +8194,10 @@
         complex: null,
       });
     });
-    // 2. P1-05 + R19-P2-05 + R20-P2-01 + R21-P2-03: 117개 전체 동 + 212개 전체 아파트 단지 (유효 목적지·표시 필드 엄격 정규화)
+    // 2. P1-05 + R19-P2-05 + R20-P2-01 + R21-P2-03 + R22-P2-03: 고유 속성(hasOwnProperty)으로만 유효 지역 코드 인정!
     (state.searchEntriesFromApi || []).forEach((e) => {
       if (e && typeof e === "object" && !Array.isArray(e) && typeof e.label === "string" && e.label.trim()) {
-        const validKb = typeof e.kb === "string" && state.regionsByCode && Boolean(state.regionsByCode[e.kb]) ? e.kb : null;
+        const validKb = typeof e.kb === "string" && state.regionsByCode && Object.prototype.hasOwnProperty.call(state.regionsByCode, e.kb) ? e.kb : null;
         const hasCoords =
           typeof e.lon === "number" && Number.isFinite(e.lon) && e.lon >= 124 && e.lon <= 132 &&
           typeof e.lat === "number" && Number.isFinite(e.lat) && e.lat >= 33 && e.lat <= 40;
@@ -9304,7 +9378,7 @@
         closeResults(true);
         searchInput.value = h.label;
         syncClearBtn();
-        if (h.kb) {
+        if (h.kb && typeof h.kb === "string" && /^(11|41)\d{8}$/.test(h.kb)) {
           state.selectedStationName = null;
           const gr = state.geo && Array.isArray(state.geo.regions) ? state.geo.regions.find((x) => x.kb_code === h.kb) : null;
           if (gr && gRegions && state.proj) {
