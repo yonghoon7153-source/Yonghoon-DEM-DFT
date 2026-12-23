@@ -9,7 +9,7 @@
     python3 scripts/req04_f0_runner.py check --lmp <실행본>                    # 봉인 · 숫자 · 실행본 점검 (등록 런 없음)
     python3 scripts/req04_f0_runner.py known --lmp <실행본> --out <새 폴더>      # 다른 숫자로 알려진 답 시험 (등록 런 없음)
     python3 scripts/req04_f0_runner.py f01 --lmp <실행본> --out <폴더> --choices <파일> --go "1저자 GO 2026-12-24" --cap-hours 1 --cap-gb 4
-    (f02 … f07 도 같은 꼴 · 넘음이 아닌 앞 항목을 두고 가려면 1저자가 `--despite f04` 처럼 이름을 댄다)
+    (f02 … f07 도 같은 꼴 · 선택 파일과 다르게 정한 칸은 `--set 칸=값` · 넘음이 아닌 앞 항목을 두고 가려면 `--despite f04` 처럼 이름을 댄다)
     python3 scripts/req04_f0_runner.py status --out <폴더>  ·  bundle --out <폴더>
 
 - F0 의 등록 런은 `--go` (1저자의 말과 날짜) · 자원 상한 · 등록에 없는 선택 파일이 모두 있을 때만 시작한다.  앞 항목이 넘음이 아니면 거부한다.
@@ -34,6 +34,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from pathlib import Path
 from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
 
@@ -218,7 +219,7 @@ CHOICE_KEYS = {
     "s0_grow": lambda x: _positive(x) and x < 0.05,
     "ctl_every": lambda x: _whole(x, 1) and 100 % x == 0,
     "ctl_Z_over_solid": lambda x: _positive(x),
-    "s1_slowdown": lambda x: x in ("from_start", "after_band"),
+    "plate_slowdown": lambda x: x in ("from_start", "after_band"),
     "zero_area_contact": lambda x: x in ("hold", "leave_unbonded"),
     "s4_plate": lambda x: x in ("touching_ride",),
     "s4_Z_over_solid": lambda x: _positive(x),
@@ -246,18 +247,29 @@ def check_choices(values: dict) -> dict:
     return dict(values)
 
 
-def load_choices(path: Path) -> dict:
+def load_choices(path: Path, sets: Sequence[str] = ()) -> dict:
+    """선택 파일 + start 줄의 `--set 칸=값` (1저자가 파일과 다르게 정한 것 · 영수증에 남는다)."""
     try:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
         values = {k: v["value"] for k, v in raw["choices"].items()}
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         raise Refuse(f"선택 파일을 읽지 못했다: {type(exc).__name__}: {exc}")
+    named = set()
+    for word in sets:
+        key, eq, text = word.partition("=")
+        if not eq or key not in CHOICE_KEYS or key in named:
+            raise Refuse(f"--set 은 '칸=값' 하나씩이다 (모르는 칸 · 두 번 적은 칸은 거부): {word!r}")
+        named.add(key)
+        try:
+            values[key] = json.loads(text)
+        except ValueError:
+            values[key] = text
     return check_choices(values)
 
 
 def demo_choices() -> dict:
     return check_choices({"two_sphere_close_um": 0.10, "two_sphere_speed_m_s": 0.05, "two_sphere_print_every": 5, "s0_grow": 0.01, "ctl_every": 20,
-                          "ctl_Z_over_solid": 1.0, "s1_slowdown": "from_start", "zero_area_contact": "leave_unbonded", "s4_plate": "touching_ride", "s4_Z_over_solid": 0.35, "energy_check_break": "no", "mc_points": 20000, "mc_seed": 11})
+                          "ctl_Z_over_solid": 1.0, "plate_slowdown": "from_start", "zero_area_contact": "leave_unbonded", "s4_plate": "touching_ride", "s4_Z_over_solid": 0.35, "energy_check_break": "no", "mc_points": 20000, "mc_seed": 11})
 
 
 # ───────────────────────── 3. 손으로 풀 수 있는 식 ─────────────────────────
@@ -1280,7 +1292,7 @@ def drive_unload(bed, v_up: float, sig_tol: float, ke_ratio: float, W_comp: floa
 class OverlapTracker:
     """쌍마다 지금까지의 가장 큰 겹침 (LAMMPS 의 deltamax 와 같은 뜻) 을 기록마다 갱신해, 캡 전 두 쪽 겹침 ÷ 반지름의 최대를 잡는다.
 
-    LAMMPS 는 이 값을 내보내지 않는다 → 위치와 반지름에서 카드 식 (3) · (4) 로 다시 센다.  기록 (100 걸음) 사이의 꼭대기는 놓칠 수 있다 (그 폭 = `gap_note`).
+    LAMMPS 는 이 값을 내보내지 않는다 → 위치와 반지름에서 카드 식 (3) · (4) 로 다시 센다.  기록 (100 걸음) 사이의 꼭대기는 놓칠 수 있다 — 그 사이 판이 움직인 거리 (`plate_travel_per_record_um`) 를 같이 적는다.
     """
 
     def __init__(self, Lx: float, Ly: float):
@@ -1551,7 +1563,7 @@ def run_bed(ctx: Context, folder: Path, P: int, seed: int) -> dict:
         book.add(row)
         track.add(st.step, bed.atoms())
     try:
-        s1 = drive_press_hold(bed, float(P), d["v_S1"], num["hold_S1_steps"], num["band"], every, ch["ctl_every"], ch["ctl_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["s1_slowdown"], d["cap_S1"], look)
+        s1 = drive_press_hold(bed, float(P), d["v_S1"], num["hold_S1_steps"], num["band"], every, ch["ctl_every"], ch["ctl_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["plate_slowdown"], d["cap_S1"], look)
         t2 = time.time()
         held = bed.atoms()
         H_hold = bed.H
@@ -1576,8 +1588,9 @@ def run_bed(ctx: Context, folder: Path, P: int, seed: int) -> dict:
     phi_hold, phi_free = (union_fraction(list(a.values()), num["L_um"], num["L_um"], H, *ch_mc) for a, H in ((held, H_hold), (free, H_free)))
     mass = num["N"] * d["V0_um3"] / num["L_um"] ** 2
     steps_mdr = s1["steps"] + s2["steps"]
+    # 유한하지 않은 값 · 잃어버린 입자는 읽는 자리에서 기술 중지가 된다 → 여기까지 왔으면 0 이다
     out = {"item": "f03", "P_fab_MPa": P, "seed": seed, "n_nonfinite": 0, "reached": s1["reached"], "hold": s1["hold"], "unload_finished": s2["finished"], "S2_settled_steps": s2["settled_steps"],
-           "overlap": {"path": "records", "max_side_over_R": track.worst["side_over_R"], "step": track.worst["step"], "pair": track.worst["pair"], "record_every": every},
+           "overlap": {"path": "records", "max_side_over_R": track.worst["side_over_R"], "step": track.worst["step"], "pair": track.worst["pair"], "record_every": every, "plate_travel_per_record_um": d["v_S1"] * every * d["dt_us"]},
            "phi_after_unload": phi_free["phi"], "phi_under_load": phi_hold["phi"], "phi_detail": {"under_load": phi_hold, "after_unload": phi_free, "radius": "MDR 이 바꾼 반지름", "box": "L² × 판 사이 높이"},
            "phi_mass_under_load": mass / H_hold, "phi_mass_after_unload": mass / H_free,
            "H_hold_um": H_hold, "H_S2_um": H_free, "recovery_pct": 100.0 * (H_free / H_hold - 1.0), "residual_p_vir_xx_yy_MPa": list(last.p_vir_MPa[:2]), "P_top_S2_end_MPa": last.P_top_MPa,
@@ -1657,7 +1670,7 @@ def build_bonds(num: dict, atoms: Dict[int, Tuple[float, float, float, float]], 
 
 
 def bonded_data(num: dict, atoms: Dict[int, Tuple[float, float, float, float]], b: dict, L: float, H: float) -> str:
-    """bpm/sphere 자료 — 위치 · 반지름은 그대로, 밀도로 질량을 지킨다 (ρ = 1.64 (R₀/R)³ · 등록 L588 줄의 F0-5)."""
+    """bpm/sphere 자료 — 위치 · 반지름은 그대로, 밀도로 질량을 지킨다 (ρ = 1.64 (R₀/R)³ · 등록 L585)."""
     R0, rho, pad = num["R0_um"], num["rho"], 2.0 * num["R0_um"]
     most = max((sum(1 for x in b["bonds"] if i in (x["i"], x["j"])) for i in ({x["i"] for x in b["bonds"]} | {x["j"] for x in b["bonds"]})), default=1) if len(b["bonds"]) < 200 else 40
     return (f"f0 bonded bed\n\n{len(atoms)} atoms\n{len(b['bonds'])} bonds\n1 atom types\n{len(b['types'])} bond types\n{most} extra bond per atom\n{2 * most} extra special per atom\n\n"
@@ -1686,11 +1699,11 @@ def settle_words(records: Sequence[Tuple[int, str, str]], P_op: float, start: in
 
 
 def drive_s4(bed, P_ops: Sequence[float], v: float, hold_steps: int, band: float, every: int, ctl: int, Z: float, clip: float, slowdown: str, cap_steps: float, on_hold_end=None, on_record=None) -> dict:
-    """구동압 유지 둘을 잇달아: 처음 대역에 든 기록부터 hold_steps 걸음 · 늘리지 않는다 (등록 §4-1 S4)."""
-    holds, rows = [], []
+    """구동압 유지 둘을 잇달아: 처음 대역에 든 기록부터 hold_steps 걸음 · 늘리지 않는다 (등록 §4-1 S4) · 상한은 두 유지를 합쳐 건다."""
+    holds, rows, stage = [], [], bed.state.step
     for P in P_ops:
         begin = bed.state.step
-        out = drive_press_hold(bed, P, v, hold_steps, band, every, ctl, Z, clip, slowdown, cap_steps, on_record)
+        out = drive_press_hold(bed, P, v, hold_steps, band, every, ctl, Z, clip, slowdown, cap_steps - (begin - stage), on_record)
         h = out["hold"]
         for r in out["rows"]:
             r["phase"] = f"{r['phase']}_{P:g}"
@@ -1739,7 +1752,11 @@ def prepare(ctx: Context, P: int, where: Path, bed: dict, sub: Path) -> Tuple[di
     b = build_bonds(ctx.num, atoms, contacts, L, L, ctx.num["W_F07"], ctx.choices["zero_area_contact"])
     sub.mkdir(parents=True, exist_ok=True)
     (sub / "bonded.data").write_text(bonded_data(ctx.num, atoms, b, L, bed["H_S2_um"]), encoding="utf-8", newline="\n")
-    write_rows(sub / "bond_table.tsv", ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um"), ({k: (g17(x[k]) if k == "r0_um" else str(x[k])) for k in ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um")} for x in b["bonds"]))
+    table = sub / "bond_table.tsv"
+    write_rows(table, ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um"), ({k: (g17(x[k]) if k == "r0_um" else str(x[k])) for k in ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um")} for x in b["bonds"]))
+    first = ctx.folder.parent / "f05" / sub.name / table.name
+    if ctx.item != "f05" and not (first.is_file() and first.read_bytes() == table.read_bytes()):
+        raise TechnicalStop(f"{P} MPa: F0-5 가 만든 결합 표와 다르다 — 같은 침대와 같은 선택이어야 한다")
     return atoms, b
 
 
@@ -1905,16 +1922,16 @@ def item_f07(ctx: Context) -> dict:
             ref.write_text(dump_text("S3 기준 덤프", S3, b["bonds"], {}), encoding="utf-8", newline="\n")
             ends: Dict[str, dict] = {}
             back_um = bed["H_S2_um"] - bed["H_hold_um"]
-            cap = num["step_cap_factor"] * (max(back_um, 0.0) / (num["v_S4"] * dt) + num["hold_S4_steps"])
-            got = drive_s4(run, num["P_op_MPa"], num["v_S4"], num["hold_S4_steps"], num["band"], num["record_every"], ch["ctl_every"], ch["s4_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["s1_slowdown"], cap,
-                           lambda p: ends.update({f"{p:.1f}": run.hold_end(p, ref)}), lambda st, row: book.add(row))
+            cap = num["step_cap_factor"] * (max(back_um, 0.0) / (num["v_S4"] * dt) + len(num["P_op_MPa"]) * num["hold_S4_steps"])      # L212 (O3)
+            got = drive_s4(run, num["P_op_MPa"], num["v_S4"], num["hold_S4_steps"], num["band"], num["record_every"], ch["ctl_every"], ch["s4_Z_over_solid"] * d["Z_solid"], num["plate_clip"], ch["plate_slowdown"], cap,
+                           lambda p: ends.update({repr(float(p)): run.hold_end(p, ref)}), lambda st, row: book.add(row))
         finally:
             run.s.close()
             book.close()
         broken = [(int(r[0]), int(r[1]), int(r[2])) for f in read_dump(sub / "broken.dump") for r in f.rows]
         holds = {}
         for h in got["holds"]:
-            key = f"{h['P_op_MPa']:.1f}"
+            key = repr(float(h["P_op_MPa"]))
             end, = read_dump(sub / f"hold_{h['P_op_MPa']:g}.dump")
             left = {(x["i"], x["j"]) for x in b["bonds"]} - {(min(i, j), max(i, j)) for t, i, j in broken if t <= h["end_step"]}
             alive = [x for x in b["bonds"] if (x["i"], x["j"]) in left]
@@ -1926,6 +1943,37 @@ def item_f07(ctx: Context) -> dict:
             if (sub / name).exists():
                 gzip_same(sub / name)
     return {"item": "f07", "beds": out}
+
+
+# ───────────────────────── 11. 사람이 읽는 기록 줄 (판정 아님) ─────────────────────────
+
+def _bed_notes(b: dict) -> List[str]:
+    c, h = b["contacts_S2_end"], b["hold"]
+    a = lambda k: "없음" if c[k] is None else f"{c[k]:.4f}"  # noqa: E731
+    lin = (c["radius_rules"] or {}).get("linear80", {})
+    return [f"{b['P_fab_MPa']} MPa (시드 {b['seed']}) · 유지 {h['P_min_MPa']:.4g}–{h['P_max_MPa']:.4g} MPa · 걸음 S0 {b['steps']['S0']} · S1 {b['steps']['S1']} · S2 {b['steps']['S2']} · {sum(b['seconds'].values()) / 60:.0f} 분 · {b['peak_gb']:.2f} GB",
+            f"   φ (구들의 합집합) 누른 채 {b['phi_under_load']:.4f} · 뺀 뒤 {b['phi_after_unload']:.4f} ± {b['phi_detail']['after_unload']['standard_error']:.4f} · 높이 되돌아옴 {b['recovery_pct']:.2f} % · 남은 옆 응력 {b['residual_p_vir_xx_yy_MPa'][0]:.3g} · {b['residual_p_vir_xx_yy_MPa'][1]:.3g} MPa · I_fab {b['I_fab']:.2e}",
+            f"   요청 반경 [µm] 최소 {a('a_min_um')} · p01 {a('a_p01_um')} · 중앙 {a('a_median_um')} · 최대 {a('a_max_um')} · 힘을 내는 쌍 {c['n_active']} / 닿은 쌍 {c['n_touching']} · 반지름 이상 {c['n_a_ge_R']} · 면적 0 {c['n_a_nonpositive']}"
+            f" · 로그 구간 {c['n_log_bins']}" + (f" · 선형 80 {json.dumps(lin, ensure_ascii=False)}" if lin else "") + (f" · ⚠ S3 거부 사유 {c['radius_reject']}" if c["radius_reject"] else "")]
+
+
+def notes(item: str, r: dict) -> List[str]:
+    """등록이 '적는다' 고 한 값 (L581–L587).  통과 선이 없는 값이라 판정에는 들지 않는다."""
+    if item == "f01":
+        t = r.get("twosphere_T1_T8")
+        return [f"실행본 {r['build']['version']} · T1–T8 " + (f"{t['n_pass']} / {t['n_cases']}" if t else "안 돌림")]
+    if item == "f02":
+        return [f"η_n {x['eta_pg_per_us']:.0f} pg/µs · δ_Y 한 쪽 {x['delta_Y_side_um']} µm (A.14 {x['delta_Y_A14_side_um']} · A.22 {x['delta_Y_A22_side_um']} → {x['delta_Y_closer_to']}) · 소산 {x['D_fJ']:.6g} / 한 일 {x['W_load_fJ']:.6g} fJ · 꼭대기 접촉 반지름 {x['a_c_at_peak_um']:.4f} µm"
+                for x in r["runs"]]
+    if item in ("f03", "f04"):
+        return [ln for b in (r["beds"] if item == "f04" else [r]) for ln in _bed_notes(b)]
+    if item == "f05":
+        return [f"{b['P_fab_MPa']} MPa · 구 {b['n_atoms']} · 결합 {b['n_bonds']} (종류 {b['n_bond_types']}) · 힘 없이 닿은 쌍 {b['n_touching_without_force']} · 면적 0 이라 결합하지 않은 쌍 {b['n_force_without_area']} · 가장 짧은 주기 {b['T_b_min_ns']:.4g} ns" for b in r["beds"]]
+    if item == "f06":
+        return [f"{b['P_fab_MPa']} MPa · " + " · ".join(f"T_b,min/{t['div']}: 요동 {t['fluct']:.2e} · dt {t['dt_ps']:.3g} ps · {t['steps_per_s']:.0f} 걸음/초 · 끊김 {t['n_bonds_broken']}" for t in b["trials"])
+                + f" · 잰 걸음 {b['steps_measured']} · MDR {b['particle_steps_per_s_mdr']:.3g} 입자·걸음/초 · 기록 {b['output_bytes_bed'] / 1e6:.1f} MB" for b in r["beds"]] + ["재지 않은 것: " + " · ".join(r["not_measured"])]
+    return [f"{b['P_fab_MPa']} MPa · {p} MPa 유지: 대역까지 {h['steps_to_band']} 걸음 · 판 압력 평균 {h['window']['P_plate_mean_MPa']:.5g} ± {h['window']['P_plate_std_MPa']:.2g} · 반쪽 차 판 {h['window']['P_plate_half_drift_rel']:.1e} · 비리얼 {h['window']['p_vir_half_drift_rel']:.1e} · 끊김 {h['n_broken_in_interval']} · 남은 결합 {h['n_bonds_alive']}"
+            for b in r["beds"] for p, h in b["holds"].items()]
 
 
 # ───────────────────────── 명령줄 ─────────────────────────
@@ -1940,8 +1988,13 @@ def run_item(ctx: Context) -> dict:
         readings = ITEMS[ctx.item](ctx)
         write_json(ctx.folder / "readings.json", readings)
         verdict = judge_mod.judge(ctx.item, readings)
+        verdict["notes"] = notes(ctx.item, readings) if verdict["criteria"] else []
     except TechnicalStop as exc:
         verdict = {"item": ctx.item, "state": judge_mod.STOP, "reason": str(exc), "criteria": [], "flags": [], "paths": {}}
+    except Exception as exc:                                   # 판정 파일 없이 죽지 않는다.  자세한 줄은 화면 (기록 밖) 에만 — 개인 경로가 들어 있을 수 있다
+        traceback.print_exc()
+        why = str(exc) if isinstance(exc, Refuse) else type(exc).__name__
+        verdict = {"item": ctx.item, "state": judge_mod.STOP, "reason": f"실행기가 멈췄다: {why} ({traceback.extract_tb(exc.__traceback__)[-1].name})", "criteria": [], "flags": [], "paths": {}}
     verdict["case"] = ctx.case
     state = verdict["state"]
     write_json(ctx.folder / "verdict.json", verdict)
@@ -1965,7 +2018,7 @@ def start_registered(a) -> int:
             raise Refuse(f"잠정 자원 상한이 있어야 한다: {name}")
     if not a.choices or not a.lmp or not a.out:
         raise Refuse("--choices · --lmp · --out 이 모두 있어야 한다")
-    choices = load_choices(Path(a.choices))
+    choices = load_choices(Path(a.choices), a.sets)
     faults = seal_faults(ROOT)
     if faults:
         raise Refuse("봉인이 그대로가 아니다: " + " / ".join(faults))
@@ -1975,9 +2028,9 @@ def start_registered(a) -> int:
     need_file(a.lmp, "실행본")
     folder = new_folder(Path(a.out) / a.item)
     ctx = Context(a.item, "registered", num, choices, a.lmp, folder, a.cap_hours, a.cap_gb, a.mpi or "", go)
-    ctx.extra["despite"] = despite
+    ctx.extra.update(despite=despite, choices_set_on_start_line=a.sets)
     verdict = run_item(ctx)
-    print("\n".join(judge_mod.lines(verdict)))
+    print("\n".join(judge_mod.lines(verdict) + (["  기록 (판정 아님):"] + ["    " + x for x in verdict["notes"]] if verdict.get("notes") else [])))
     return {judge_mod.MET: 0, judge_mod.NOT_MET: 1, judge_mod.NA: 1, judge_mod.STOP: 3}[verdict["state"]]
 
 
@@ -2062,6 +2115,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--out", help="결과 폴더 (항목마다 새 폴더를 만든다)")
     ap.add_argument("--choices", help="등록에 없는 선택 파일")
     ap.add_argument("--go", help='1저자의 말: "1저자 GO YYYY-MM-DD"')
+    ap.add_argument("--set", action="append", default=[], dest="sets", metavar="칸=값", help="선택 파일과 다르게 정한 칸 (예: plate_slowdown=from_start) — 1저자의 결정 · 영수증에 남는다")
     ap.add_argument("--despite", default="", help="넘음이 아닌 앞 항목을 두고 가는 1저자의 결정 (예: f04 · 쉼표로 잇는다) — 영수증에 남는다")
     ap.add_argument("--cap-hours", type=float, help="잠정 자원 상한 (시간)")
     ap.add_argument("--cap-gb", type=float, help="잠정 자원 상한 (메모리 GB)")

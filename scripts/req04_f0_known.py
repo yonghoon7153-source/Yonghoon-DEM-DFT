@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 import time
 from pathlib import Path
 from typing import Callable, List, Tuple
@@ -42,7 +43,9 @@ def two_bodies(a, out: Path, rep: Report) -> None:
     ctx = context(a, "f01", out / "f01")
     v = R.run_item(ctx)
     r = json.loads((ctx.folder / "readings.json").read_text(encoding="utf-8"))
-    rep.check("F0-1 전체 (다른 숫자)", v["state"] == J.MET, f"{v['state']} · 힘 출처 {v['paths'].get('force_source')} · T1–T8 {r['twosphere_T1_T8']}")
+    rep.check("F0-1 전체 (다른 숫자)", v["state"] == J.MET, f"{v['state']} · 힘 출처 {v['paths'].get('force_source')} · T1–T8 {r.get('twosphere_T1_T8')} · mdr {r['build']['mdr_line_ok']} · bpm {r['build']['bpm_line_ok']}")
+    if "records" not in r:
+        raise R.TechnicalStop("이 실행본으로는 F0-1 을 끝내지 못한다 (위 줄의 mdr · bpm)")
     c = r["records"]["bond_cases"]
     u = c["inside_tension"]["r_um"] - c["inside_tension"]["r0_um"]
     k = c["inside_tension"]["known_Fn_nN"] / u
@@ -100,6 +103,24 @@ def small_beds(a, out: Path, rep: Report) -> None:
     for b in json.loads((ctx6.folder / "readings.json").read_text(encoding="utf-8"))["beds"]:
         t = b["trials"][-1]
         rep.check(f"결합망 에너지 {b['P_fab_MPa']} MPa: 요동 ≤ 10⁻³", t["fluct"] <= num["energy_tol"], f"T_b,min/{t['div']} · {t['fluct']:.1e}")
+
+
+    # F0-7 을 끝까지: 이 작은 침대는 아주 무르다 (몇 MPa 를 못 버틴다) → 낮은 압력 둘 · 그만큼 작은 되먹임 계수 · 결합이 몇 개 끊기는 채로
+    ctx7 = context(a, "f07", out / "beds" / "f07", s4_Z_over_solid=0.05)
+    shutil.copytree(out / "f01", out / "beds" / "f01")
+    ctx7.num = dict(ctx7.num, v_S4=0.1, P_op_MPa=(0.15, 0.18))
+    R.run_item(ctx7)
+    r7 = json.loads((ctx7.folder / "readings.json").read_text(encoding="utf-8"))
+    for b in r7["beds"]:
+        hs = list(b["holds"].values())
+        rep.check(f"구동압 유지 {b['P_fab_MPa']} MPa 침대: 두 유지를 끝까지 · 101 기록씩", b["finished"] and [h["n_records"] for h in hs] == [101, 101])
+        rep.check(f"구동압 유지 {b['P_fab_MPa']} MPa 침대: 살아남은 결합 = 처음 − 끊긴 줄 (유지마다)", all(h["survivors_agree"] and h["n_bonds_alive"] == b["n_bonds_S3"] - h["n_broken_so_far"] for h in hs) and hs[-1]["n_broken_so_far"] > 0,
+                  f"처음 {b['n_bonds_S3']} · 끊김 {hs[0]['n_broken_so_far']} → {hs[-1]['n_broken_so_far']} · 유지 끝 가장 큰 깨짐 값 {max(h['B_max_at_end'] for h in hs):.2f}")
+        rep.check(f"구동압 유지 {b['P_fab_MPa']} MPa 침대: 유지 끝 덤프 둘이 S3 기준 덤프의 지문을 담는다",
+                  all(f"S3_reference_sha256 {R.sha256(ctx7.folder / ('P%d' % b['P_fab_MPa']) / 'S3_reference.txt')}" in (ctx7.folder / ("P%d" % b["P_fab_MPa"]) / f"hold_{h['P_op_MPa']:g}.txt").read_text(encoding="utf-8") for h in hs))
+    for item, r in (("f03", r), ("f04", {"beds": beds}), ("f07", r7)):
+        for ln in R.notes(item, r):
+            print("  적음  " + ln)
 
 
 def _fresh_bed(a, folder: Path, P: int, choices=None) -> Tuple[R.Context, dict, R.LammpsBed]:
@@ -273,7 +294,7 @@ def main(a) -> int:
         t = time.time()
         try:
             part(a, out, rep)
-        except (R.TechnicalStop, R.Refuse) as exc:
+        except Exception as exc:                               # 한 묶음이 죽어도 나머지를 본다 — 죽은 것은 틀림이다
             rep.check(part.__name__, False, f"{type(exc).__name__}: {exc}")
         print(f"  ({part.__name__} {time.time() - t:.0f} s)", flush=True)
     bad = [r["name"] for r in rep.rows if not r["ok"]]

@@ -396,7 +396,7 @@ def judge_f06(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
 
 
 def judge_f07(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
-    """통과 선이 없다 — 끝까지 돌았는지만 보고, 정착하지 못한 유지는 표지로 단다."""
+    """통과 선이 없다 — 끝까지 돌았는지만 보고, 정착하지 못한 유지는 표지로 단다 (2.5 가 미정착이면 3.0 도 N/A · L202)."""
     out: List[Criterion] = []
     flags: List[str] = []
     for bed in _beds(r):
@@ -408,8 +408,16 @@ def judge_f07(r) -> Tuple[List[Criterion], List[str], Dict[str, str]]:
             holds = bed.get("holds")
             if not isinstance(holds, dict) or len(holds) != 2 or not all(isinstance(h.get("missed"), list) for h in holds.values()):
                 raise Missing("유지 둘의 정착 기록이 없다")
-            flags.extend(f"S4_hold_NA[P={P} · {p} MPa]" for p, h in holds.items() if h["missed"])
-            return MET, " · ".join(f"{p} MPa: " + ("정착" if not h["missed"] else "N/A " + " ".join(h["missed"])) for p, h in holds.items())
+            words, prior = [], False
+            for p in sorted(holds, key=float):
+                missed = list(holds[p]["missed"])
+                if prior:
+                    missed.insert(0, "prior_hold_unsettled")
+                if missed:
+                    flags.append(f"S4_hold_NA[P={P} · {p} MPa]")
+                    prior = True
+                words.append(f"{p} MPa: " + ("N/A " + " ".join(missed) if missed else "정착"))
+            return MET, " · ".join(words)
         out.append(guard(f"ran[P={P}]", 587, "기술 시험 — 통과 · 실패 선이 없다", ran))
     return out, flags, {}
 
