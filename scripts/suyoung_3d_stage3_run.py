@@ -50,6 +50,16 @@ CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_floor_gpa", "porosit
 
 # --- the walk: what has been read so far -> what may start, or how it ends --------------------------------------------------------------------------------------------
 
+CHECK_WORDS = dict(q_cells12="자격 · 격자 12 칸 (작은 상자)", q_cells16="자격 · 격자 16 칸 (작은 상자)", q_side10="자격 · 옆 10 µm (8 칸)", q_side20="자격 · 옆 20 µm (8 칸)", q_height20="자격 · 높이 20 µm (8 칸)",
+                   q_slow="자격 · 판 반 속도", q_hold2="자격 · 유지 두 배")
+
+
+def named(run):
+    """The name of a run in words: mu05_y33_p2 -> 마찰 0.5 · 항복 0.33 · 충전 2."""
+    a, *b = run.split("_")
+    return CHECK_WORDS.get(run) or (f"확인 · 충전 {b[0][1:]}" if a == "confirm" else f"마찰 {int(a[2:]) / 10:g} · 항복 0.{b[0][1:]} · 충전 {b[1][1:]}")
+
+
 def between(a, pa, b, pb, goal):
     """Yield at which the straight line in log(yield) through (a, pa) and (b, pb) passes the goal, to three figures."""
     return float(f"{a * (b / a) ** (0.5 if pa == pb else (goal - pa) / (pb - pa)):.3g}")
@@ -103,7 +113,7 @@ def walk(p, seen):
     out["arms"] = dict(zip(w["arms"], (main, zero)))
     also = zero.get("runs", [])
     if main["state"] == "BROKE":
-        return end("HOLD", "기술 실패가 다시 해도 남음: " + ", ".join(main["lost"]))
+        return end("HOLD", "기술 실패가 다시 해도 남음: " + " / ".join(map(named, main["lost"])))
     if main["state"] == "END_OF_GRID":
         return end("NOT_REACHED", f"격자의 {'무른' if main['soft'] else '단단한'} 끝 {grid[0] if main['soft'] else grid[-1]:.2f} GPa 에서도 평균 기공이 {goal:g} % 보다 {'크다' if main['soft'] else '작다'}")
     if main["state"] == "OPEN":
@@ -132,7 +142,7 @@ def walk(p, seen):
         out["checks"].append(dict(name=name, what=q["what"], line_pct=q["line_pct"], difference_pct=d, met=None if d is None else abs(d) <= q["line_pct"]))
         why += [f"자격 · {q['what']}: 안쪽 기공이 {d:+.2f} %p 다름 (선 {q['line_pct']:g})"] if d is not None and abs(d) > q["line_pct"] else []
     lost = [q["run"] for q in confirm + list(checks.values()) if broke(q["run"])]
-    why += ["기술 실패가 다시 해도 남음: " + ", ".join(lost)] if lost else []
+    why += ["기술 실패가 다시 해도 남음: " + " / ".join(map(named, lost))] if lost else []
     if why:
         return end("HOLD", *why)
     left = [q for q in todo if told(q["run"]) is None]
@@ -420,7 +430,7 @@ def press(run):
         steps, state, more = 2 * held(receipt_of(first))["steps_hold"], end_state(first), dict(allow_change="the same hold twice as long (check of the registration)")
         if state is None:
             print(f"NO_STATE: the end of the hold of {spec['of']} is not there")
-            return 5
+            return 1
     hold_until_still(eng, p["still"], steps if spec["lid"] == "longer" else None)
     bed, before = make_bed(eng, p, spec), receipt_of(name)
     if held(before) is None:
@@ -559,13 +569,13 @@ def pick(p, lane, crashed):
         if how == "DONE":                                                            # its reading is on the way to this machine, or was lost: ask once more in a moment
             time.sleep(min(5.0, p["pace"]["poll_s"]))
             if spec["run"] in {q for q, v in seen_so_far().items() if "porosity_pct" in v}:
-                return "WAIT", f"{spec['run']} 의 값이 막 들어왔다"
+                return "WAIT", f"값이 막 들어왔다: {named(spec['run'])}"
         d = take(spec["run"], k, lane)
         if d is not None:
             return "TAKE", spec, k, d, how
     if left and not busy and not free:
-        return "STUCK", "프로그램이 두 번 죽은 런만 남음: " + ", ".join(left)
-    return ("GO", "남은 런은 모두 다른 카드가 돌고 있다") if w["last"] and busy else ("WAIT", "다른 카드가 끝나야 다음 런이 정해진다: " + ", ".join(busy))
+        return "STUCK", "프로그램이 두 번 죽은 런만 남음: " + " / ".join(map(named, left))
+    return ("GO", "남은 런은 모두 다른 카드가 돌고 있다") if w["last"] and busy else ("WAIT", "다른 카드가 끝나야 다음 런이 정해진다: " + " / ".join(map(named, busy)))
 
 
 def more_room(message, rec):
@@ -599,7 +609,7 @@ def attempt(p, spec, k, d, came, child):
     env = dict(os.environ, **p["env"])
     for folder in ("logs", "beds", "clock", "readings", "curves"):
         (OUT / folder).mkdir(parents=True, exist_ok=True)
-    status, why = "FAILED", "asked for more room again and again"
+    status, why = "CRASHED", "asked for more room again and again"
     for _ in range(8):
         log = OUT / "logs" / f"{run}.{len(rec['attempts']) + 1}.log"
         rec["attempts"].append(dict(claim=k, job=os.environ.get("SLURM_JOB_ID"), started=now(), log=log.name, engine_name=rec["engine_name"]))
@@ -783,14 +793,9 @@ def door(p, name):
 
 # --- what the screen says ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-CHECK_WORDS = dict(q_cells12="자격 · 격자 12 칸 (작은 상자)", q_cells16="자격 · 격자 16 칸 (작은 상자)", q_side10="자격 · 옆 10 µm (8 칸)", q_side20="자격 · 옆 20 µm (8 칸)", q_height20="자격 · 높이 20 µm (8 칸)",
-                   q_slow="자격 · 판 반 속도", q_hold2="자격 · 유지 두 배")
-
-
-def named(spec):
-    if spec["run"] in CHECK_WORDS:
-        return f"{CHECK_WORDS[spec['run']]} · 항복 {spec['sy']:g}"
-    return f"{'확인' if spec['run'].startswith('confirm') else '걷기'} · 마찰 {spec['mu']:g} · 항복 {spec['sy']:g} · 충전 {spec['pack'][1:]}"
+def in_full(spec):
+    """The name of a run and the yield it takes, where the name does not say it."""
+    return named(spec["run"]) + ("" if spec["run"].startswith("mu") else f" · 항복 {spec['sy']:g}")
 
 
 def hours_of(p, spec, pace=1.0):
@@ -870,7 +875,7 @@ def status():
         if rec["status"] == "RUNNING" and not (newest(rec["run"])[1] / "end.json").exists():
             words, hours = progress(p, rec["spec"], OUT / "logs" / rec["attempts"][-1]["log"], speed)
             quiet = silent_for(newest(rec["run"])[1])
-            running.append((rec["run"], f"  {named(rec['spec'])} — {words} · 이 런은 약 {hours:.1f} 시간 더" + (f"\n      ⚠ {quiet / 60:.0f} 분째 소식이 없다 — 그 잡이 큐에 없으면 다른 카드가 이어받는다" if quiet > p["pace"]["lost_s"] else "")))
+            running.append((rec["run"], f"  {in_full(rec['spec'])} — {words} · 이 런은 약 {hours:.1f} 시간 더" + (f"\n      ⚠ {quiet / 60:.0f} 분째 소식이 없다 — 그 잡이 큐에 없으면 다른 카드가 이어받는다" if quiet > p["pace"]["lost_s"] else "")))
             left += hours
     print("도는 것" + ("" if running else ": 없음"))
     print("\n".join(q for _, q in running)) if running else None
@@ -884,13 +889,13 @@ def status():
             if q["met"] is not None:
                 print(f"  자격 · {q['what']}: 차 {q['difference_pct']:+.2f} %p (선 {q['line_pct']:g}) {'✅' if q['met'] else '⛔'}")
     print("지금까지의 뜻: " + meaning(p, w))
-    broke = [f"{q} ({v['failed']} 번)" for q, v in seen.items() if v["failed"]]
+    broke = [f"{named(q)} ({v['failed']} 번)" for q, v in seen.items() if v["failed"]]
     if broke:
-        print("스스로 멈춘 런: " + " · ".join(broke) + " — 한 번은 저절로 다시 한다")
+        print("스스로 멈춘 런: " + " / ".join(broke) + " — 한 번은 저절로 다시 한다")
     names = {q for q, _ in running}
     now_ = [q for q in w["runs"] if q["run"] not in names]
     if not w["ending"]:
-        print("다음: " + (" / ".join(named(q) for q in now_[:4]) + (f" · 그 밖에 {len(now_) - 4} 개" if len(now_) > 4 else "") if now_ else "도는 것이 끝나야 정해진다"))
+        print("다음: " + (" / ".join(in_full(q) for q in now_[:4]) + (f" · 그 밖에 {len(now_) - 4} 개" if len(now_) > 4 else "") if now_ else "도는 것이 끝나야 정해진다"))
         left += sum(hours_of(p, q, speed) for q in outlook(p, seen) if q["run"] not in names)
         print(f"남은 시간 [추정 · {'잰 빠르기로' if pace else '등록 침대에서 잰 빠르기로'} · 걷기가 짐작대로 끝날 때]: 카드 시간 약 {left:.0f} 시간 = 카드 하나면 {left:.0f} · 둘이면 {left / 2:.0f} · 셋이면 {left / 3:.0f} 시간쯤")
     else:
@@ -936,7 +941,7 @@ def pack(target, partial=False):
         return 1
     w = walk(p, seen_so_far())
     if not w["ending"] and not partial:
-        print("NOT_FINISHED (덜 끝남): 아직 돌 런이 있다 — " + ", ".join(q["run"] for q in w["runs"]))
+        print("NOT_FINISHED (덜 끝남): 아직 돌 런이 있다 — " + " / ".join(named(q["run"]) for q in w["runs"]))
         return 1
     words, files = machine_names(), {}
     for f in sorted(OUT.rglob("*")) + sorted((RUN / "logs").glob("*.out")) + [RUN / "sacct.txt", RUN / "jobs.txt", RUN / "plan.json"]:

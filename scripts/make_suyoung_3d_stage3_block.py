@@ -93,7 +93,7 @@ def plan(tiny=None):
                 half=dict(mach=0.01, slow_at=0.10, slow_factor=0.25, servo_kp=4.0))                            # after 30 MPa Mach 0.0025; the way there and the hold as they are
     beds = {f"{q}@{c}": bed_numbers(q, c, PACKS[q]) for q, c in (("p1", 12), ("p2", 12), ("p3", 12), ("small", 12), ("small", 16), ("p1", 8), ("wide", 8), ("tall", 8))}
     out = dict(label=LABEL, physics_result=False, stage=STAGE, arch="cuda", threads=None, versions=VERSIONS, memory_mib=MEMORY_MIB, disk_gb=10, code=dict(commit=COMMIT, files=dict(CODE)), env=dict(TI_FAST_MATH="0"),
-               engine=dict(contact_rule="simultaneous", touch_rule="local_gap", wall_touch_rule="local_gap", transfer="double"), pace=dict(beat_s=20, poll_s=20, lost_s=900), state_every_steps=10000,
+               engine=dict(contact_rule="simultaneous", touch_rule="local_gap", wall_touch_rule="local_gap", transfer="double"), pace=dict(beat_s=60, poll_s=60, lost_s=900), state_every_steps=10000,
                start_solid=0.30, target_gpa=0.30, damp_hold=0.05, hold_most=200000, still=dict(steps=10000, pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1), cut_um=2.0, lids=lids, packs={k: dict(v) for k, v in PACKS.items()},
                beds=beds, walk=dict(grid=list(GRID), goal_pct=11.5, mu=0.5, cells=12, first="p1", tries=2, fall_pct=0.5, mean_pct=[10.5, 12.5], each_pct=[9, 14],
                                     arms=dict(mu05=dict(mu=0.5, start=0.33, packs=["p1", "p2", "p3"], most=len(GRID)), mu00=dict(mu=0.0, start=0.40, packs=["p1"], most=3)),

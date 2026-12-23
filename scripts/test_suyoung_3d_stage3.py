@@ -217,6 +217,10 @@ class Walk(unittest.TestCase):
         spread = dict(p1=0.3, p2=-0.4, p3=0.1)
         return lambda q: more[q["run"]] if q["run"] in more else curve(q["sy"], middle if q["mu"] else zero) + (spread.get(q["pack"], 0.0) if q["cells"] == 12 and q["pack"] != "small" else 0.0)
 
+    def test_every_run_has_a_name_in_words(self):
+        self.assertEqual([rn.named(q) for q in ("mu05_y33_p2", "mu00_y40_p1", "confirm_p3", "q_hold2")], ["마찰 0.5 · 항복 0.33 · 충전 2", "마찰 0 · 항복 0.40 · 충전 1", "확인 · 충전 3", "자격 · 유지 두 배"])
+        self.assertEqual(set(rn.CHECK_WORDS), {q["run"] for q in self.p["walk"]["check_runs"]})
+
     def test_the_first_runs(self):
         w = rn.walk(self.p, {})
         self.assertEqual([(q["run"], q["pack"], q["cells"], q["mu"], q["sy"], q["lid"]) for q in w["runs"]],
@@ -867,7 +871,7 @@ class Lanes(Temp):
         self.assertEqual([q[1] for q in self.pressed() if q[0] in ("mu05_y33_p2", "confirm_p1")], ["mu05_y33_p2", "mu05_y33_p2_2", "confirm_p1", "confirm_p1_2"])
         self.assertEqual((self.item("mu05_y33_p2")["status"], self.item("mu05_y33_p2")["failed"]), ("DONE", 1))
         said = self.call("status")[1]
-        self.assertIn("스스로 멈춘 런: confirm_p1 (1 번) · mu05_y33_p2 (1 번)", said)
+        self.assertIn("스스로 멈춘 런: 확인 · 충전 1 (1 번) / 마찰 0.5 · 항복 0.33 · 충전 2 (1 번)", said)
         r = self.judged()
         self.assertEqual(r.walk["ending"], "VALUE")
         self.assertIn("스스로 멈춘 런: confirm_p1 (1 번: SURFACE_POINTS_LOST: 9 of 9", jd.report(r))
@@ -902,7 +906,7 @@ class Lanes(Temp):
         self.assertEqual([q[0] for q in self.pressed()].count("mu05_y33_p3"), 2)
         self.assertEqual({q[0] for q in self.pressed()}, {"mu05_y33_p1", "mu05_y33_p2", "mu05_y33_p3", "mu00_y40_p1", "mu00_y49_p1"})          # what did not hang on it
         self.assertEqual((self.item("mu05_y33_p3")["status"], self.call("over")[0]), ("CRASHED", rn.LEFT))
-        self.assertIn("⛔ 멈춤 (세션에 알리기) — 프로그램이 두 번 죽은 런만 남음: mu05_y33_p3", self.call("status")[1])
+        self.assertIn("⛔ 멈춤 (세션에 알리기) — 프로그램이 두 번 죽은 런만 남음: 마찰 0.5 · 항복 0.33 · 충전 3", self.call("status")[1])
         code, said = self.call("lane 1", job="2")                                                             # the third crash, then it goes through
         self.assertEqual(code, 0, said + json.dumps(self.item("mu05_y33_p3"), indent=1))
         self.assertEqual(self.judged().walk["ending"], "VALUE")
@@ -961,8 +965,8 @@ class Lanes(Temp):
             time.sleep(0.05)
         said = self.call("status")[1]
         os.killpg(q.pid, signal.SIGKILL)
-        for words in ("도는 것\n  걷기 · 마찰 0.5 · 항복 0.33 · 충전 1 — 누르는 중 · 800 걸음 · 높이 ", "이 런은 약 ", "읽은 것 — 안쪽 기공 % (충전 1 · 2 · 3) · 찾는 값 11.5: 아직 없음", "지금까지의 뜻: 아직 없음",
-                      "다음: 걷기 · 마찰 0.5 · 항복 0.33 · 충전 2 / 걷기 · 마찰 0.5 · 항복 0.33 · 충전 3 / 걷기 · 마찰 0 · 항복 0.4 · 충전 1", "남은 시간 [추정 · 등록 침대에서 잰 빠르기로"):
+        for words in ("도는 것\n  마찰 0.5 · 항복 0.33 · 충전 1 — 누르는 중 · 800 걸음 · 높이 ", "이 런은 약 ", "읽은 것 — 안쪽 기공 % (충전 1 · 2 · 3) · 찾는 값 11.5: 아직 없음", "지금까지의 뜻: 아직 없음",
+                      "다음: 마찰 0.5 · 항복 0.33 · 충전 2 / 마찰 0.5 · 항복 0.33 · 충전 3 / 마찰 0 · 항복 0.40 · 충전 1", "남은 시간 [추정 · 등록 침대에서 잰 빠르기로"):
             self.assertIn(words, said)
 
     def test_another_plan_in_the_same_folder(self):
@@ -1010,9 +1014,9 @@ class Lanes(Temp):
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=None, failed=None, stop=None):
+def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=None, failed=None, stop=None, first=""):
     """A return of the real plan with made-up numbers: the walk is played to its end (or until 'stop' runs were read).  change: last touch on the files {name: object or text}
-    before they are packed by the runner's own function."""
+    before they are packed by the runner's own function.  first: runs whose name begins so are done before all others, as soon as they may start."""
     p, runs, failed, seen = json.loads(json.dumps(mk.plan())), runs or {}, failed or {}, {}
     plan_text = json.dumps(p)
     plan_sha = hashlib.sha256(plan_text.encode()).hexdigest()
@@ -1021,7 +1025,7 @@ def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=N
         todo = [q for q in rn.walk(p, seen)["runs"] if q["run"] not in seen]
         if not todo:
             break
-        spec = todo[0]
+        spec = next((q for q in todo if first and q["run"].startswith(first)), todo[0])
         run, n = spec["run"], failed.get(spec["run"], 0)
         name = run if not n else f"{run}_2"
         rec = dict(run=run, spec=spec, status="DONE" if n < 2 else "FAILED", failed=n, engine_name=name, room={}, states=[], why="" if n < 2 else "SURFACE_POINTS_LOST",
@@ -1078,7 +1082,7 @@ class Judge(Temp):
         r, text = self.judged(middle=2.0)
         self.assertEqual((r.walk["ending"], r.walk["value_gpa"]), ("NOT_REACHED", None))
         self.assertIn("## 창에 못 닿음 — 값을 내지 않는다", text)
-        for k, word in ((dict(runs=dict(q_side20=9.9)), "자격 · 옆 크기"), (dict(runs=dict(confirm_p1=13.0, confirm_p2=13.1, confirm_p3=13.2)), "확인: 충전 셋의 평균 13.10 %"), (dict(failed=dict(mu05_y40_p2=2)), "기술 실패가 다시 해도 남음: mu05_y40_p2"),
+        for k, word in ((dict(runs=dict(q_side20=9.9)), "자격 · 옆 크기"), (dict(runs=dict(confirm_p1=13.0, confirm_p2=13.1, confirm_p3=13.2)), "확인: 충전 셋의 평균 13.10 %"), (dict(failed=dict(mu05_y40_p2=2)), "기술 실패가 다시 해도 남음: 마찰 0.5 · 항복 0.40 · 충전 2"),
                         (dict(runs={f"mu05_y{y}_{q}": v for y, v in ((33, 12.0), (27, 12.7)) for q in ("p1", "p2", "p3")}), "내려감")):
             r, text = self.judged(**k)
             self.assertEqual(r.walk["ending"], "HOLD", k)
@@ -1088,12 +1092,21 @@ class Judge(Temp):
         self.assertEqual(r.walk["ending"], "VALUE")
         self.assertIn("스스로 멈춘 런: mu05_y40_p2 (1 번", text)
 
+    def test_every_order_in_which_the_cards_may_have_worked(self):
+        """The arm without friction may be far ahead when the other one ends early; checks may be done before the confirmation: all of it had been asked for."""
+        for first, more, ending in (("mu00", dict(zero=0.55), "VALUE"), ("mu00", dict(zero=0.55, middle=2.0), "NOT_REACHED"), ("mu00", dict(zero=0.55, failed=dict(mu05_y33_p1=2)), "HOLD"), ("q_", {}, "VALUE"), ("q_", dict(runs=dict(confirm_p1=20.0)), "HOLD")):
+            r, _ = self.judged(first=first, **more)
+            self.assertEqual(r.walk["ending"], ending)
+            if first == "mu00":
+                self.assertEqual(sum(q.startswith("mu00") for q in r.read), 3)
+
     def test_receipts_of_something_else_are_refused(self):
         part = lambda f, name="mu05_y33_p2": f[f"out/beds/{name}.json"]["parts"][0]
         cases = [(lambda f: part(f)["settings"].update(code_sha256="0" * 64), "ANOTHER_ENGINE"), (lambda f: part(f)["settings"].update(transfer="single"), "OTHER_TRANSFER"), (lambda f: part(f).update(fast_math=True), "OTHER_ARITHMETIC"),
                  (lambda f: part(f).update(fast_math=None), "OTHER_ARITHMETIC"), (lambda f: part(f).update(arch="x64"), "ANOTHER_PROCESSOR"), (lambda f: part(f)["settings"].update(friction=[[0.0]]), "OTHER_SETTINGS"),
                  (lambda f: part(f)["settings"].update(material_0_SE_sigma_y_gpa=0.30), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(slow_at=0.75), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(servo_kp=0.5), "OTHER_SETTINGS"),
-                 (lambda f: part(f)["settings"].update(platen_mach=0.0025), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(damp_hold=0.0), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(wall_touch="none"), "OTHER_SETTINGS"),
+                 (lambda f: part(f)["settings"].update(hold_steps=400), "OTHER_SETTINGS"), (lambda f: part(f).update(changed=dict(damp_hold=[0.05, 0.0])), "OTHER_SETTINGS"),
+                 (lambda f: part(f)["schedule"].update(still_rule=dict(steps=200)), "OTHER_LID_PROGRAM"), (lambda f: part(f)["settings"].update(platen_mach=0.0025), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(damp_hold=0.0), "OTHER_SETTINGS"), (lambda f: part(f)["settings"].update(wall_touch="none"), "OTHER_SETTINGS"),
                  (lambda f: f["out/beds/mu05_y33_p2.json"]["bed"].update(pack_sha256="0" * 64), "ANOTHER_PACKING"), (lambda f: f["out/beds/mu05_y33_p2.json"]["bed"].update(seed=101), "ANOTHER_PACKING"),
                  (lambda f: f["out/readings/mu05_y33_p2.json"].update(pack_sha256="0" * 64), "ANOTHER_PACKING"), (lambda f: f["out/beds/q_cells16.json"].update(grid=[60, 60, 9]), "ANOTHER_PACKING"),
                  (lambda f: f["out/readings/mu05_y33_p2.json"].update(engine_sha256="0" * 64), "ANOTHER_ENGINE"), (lambda f: f["out/readings/mu05_y33_p2.json"].update(plan_sha256="0" * 64), "ANOTHER_ENGINE"),
@@ -1167,9 +1180,12 @@ class Judge(Temp):
             for a in ("runs", "readings"):
                 f[f"out/{a}/mu05_y73_p1.json"] = dict(f[f"out/{a}/mu05_y33_p1.json"], run="mu05_y73_p1", spec=dict(f[f"out/{a}/mu05_y33_p1.json"]["spec"], run="mu05_y73_p1"))
         self.refused(stray, "RUN_NOBODY_ASKED_FOR", "mu05_y73_p1")
-        t = made_up_return(self.d, stop=7)
+        def just_read(f):                                                                                     # packed at the moment between a reading and its entry in the ledger
+            f["out/runs/confirm_p1.json"].update(status="RUNNING")
+        t = made_up_return(self.d, just_read, stop=7)
         r = jd.Return(t, look=True)
         self.assertIn("덜 끝난 묶음 — 판정이 아니다", jd.report(r, t))
+        self.assertNotIn("confirm_p1", r.read)
 
     def test_changed_files_are_refused(self):
         good = made_up_return(self.d)
@@ -1333,7 +1349,7 @@ class Paste(Temp):
         self.assertNotIn("node", r.stdout.replace("노드", ""))
         self.assertEqual(json.loads((run / "plan.json").read_text()), json.loads(json.dumps(mk.plan())))
         said = c.tool("status").stdout
-        for words in ("큐에 우리 잡 없음", "도는 것: 없음", "아직 없음", "다음: 걷기 · 마찰 0.5 · 항복 0.33 · 충전 1", "= 카드 하나면 "):
+        for words in ("큐에 우리 잡 없음", "도는 것: 없음", "아직 없음", "다음: 마찰 0.5 · 항복 0.33 · 충전 1", "= 카드 하나면 "):
             self.assertIn(words, said)
 
     def test_paste_into_a_terminal(self):
@@ -1933,7 +1949,7 @@ class EndToEnd(Temp):
     def test_fails(self):
         """A run that breaks down twice: held back, nothing else is begun."""
         self.through("value", FAKE_BREAK="mu05_y33_p2:2")
-        self.finish("value", "HOLD", "기술 실패가 다시 해도 남음: mu05_y33_p2")
+        self.finish("value", "HOLD", "기술 실패가 다시 해도 남음: 마찰 0.5 · 항복 0.33 · 충전 2")
         self.assertEqual([q["exit_code"] for q in self.item("mu05_y33_p2")["attempts"]], [4, 5, 5])               # 4: its lists were too short on purpose, it got more and went on
 
 

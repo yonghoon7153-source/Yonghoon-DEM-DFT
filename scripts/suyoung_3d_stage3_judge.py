@@ -58,7 +58,7 @@ class Return:
         self.read = {run: self._run(run) for run, q in self.runs.items() if q["status"] == "DONE"}
         need(self.runs, "NOTHING_CAME_BACK")
         stray = [q for q in self.files if q.startswith("out/readings/") and Path(q).stem not in self.read]
-        need(not stray, "READING_WITHOUT_ITS_RUN", *stray[:3])
+        need(look or not stray, "READING_WITHOUT_ITS_RUN", *stray[:3])                    # (a return packed while lanes work may catch one between its reading and its entry)
         self.seen = {run: dict(failed=q["failed"], **(dict(porosity_pct=self.read[run]["inner_pct"]) if run in self.read else {})) for run, q in self.runs.items()}
         self.walk = rn.walk(self.plan, self.seen)
         self._as_the_walk_says()
@@ -120,7 +120,7 @@ class Return:
         se = dict(name="SE", e_gpa=22.06, nu=0.36, sigma_y_gpa=spec["sy"], rho=1.0)
         want = dict(code_sha256=p["code"]["files"][mk.ENGINE], old_program_sha256=p["code"]["files"]["scripts/suyoung_3d_am_benchmark.py"], transfer=p["engine"]["transfer"], contact=p["engine"]["contact_rule"],
                     touch=p["engine"]["touch_rule"], wall_touch=p["engine"]["wall_touch_rule"], friction=[[spec["mu"]]], target_gpa=p["target_gpa"], platen_mach=lid["mach"], slow_at=lid["slow_at"], slow_factor=lid["slow_factor"],
-                    servo_kp=lid["servo_kp"], damp_hold=p["damp_hold"], **{f"material_0_SE_{q}": v for q, v in se.items() if q != "name"})
+                    servo_kp=lid["servo_kp"], damp_hold=p["damp_hold"], **({} if spec["lid"] == "longer" else dict(hold_steps=p["hold_most"] * 6 // spec["cells"])), **{f"material_0_SE_{q}": v for q, v in se.items() if q != "name"})
         for q in receipt["parts"]:
             need(q["arch"] == self.arch, "ANOTHER_PROCESSOR", run, q["arch"])
             need(q["settings"].get("code_sha256") == want["code_sha256"], "ANOTHER_ENGINE", run)
@@ -128,6 +128,7 @@ class Return:
             need(q.get("fast_math") is False, "OTHER_ARITHMETIC", run, f"fast_math {q.get('fast_math')}")
             for key, v in want.items():
                 need(q["settings"].get(key) == v, "OTHER_SETTINGS", run, f"{key} = {q['settings'].get(key)}, the plan says {v}")
+            need(set(q.get("changed") or {}) <= ({"hold_steps"} if spec["lid"] == "longer" else set()), "OTHER_SETTINGS", run, f"changed on the way: {q.get('changed')}")
         need((got["engine_sha256"], got["transfer"], got["fast_math"], got["plan_sha256"]) == (want["code_sha256"], want["transfer"], False, self.manifest["plan_sha256"]), "ANOTHER_ENGINE", run, "the reading says otherwise")
         bed = dict(pack=spec["pack"], pack_sha256=k["sha256"], seed=k["seed"], n_se=k["n"], n_am=0, cells_per_d_se=spec["cells"], place="random")
         need({q: receipt["bed"].get(q) for q in bed} == bed and got["pack_sha256"] == k["sha256"] and receipt["bed_sha256"] == got["bed_sha256"] and receipt["grid"][0] == round(k["side_um"] * spec["cells"]), "ANOTHER_PACKING", run)
@@ -139,6 +140,7 @@ class Return:
         """The lid did what the registration says: fast to 30 MPa, slower to 300, then held until it stood still (or twice as long)."""
         p, report, rows = self.plan, rn.held(receipt), self.curve(got["engine_name"])
         need(report is not None and rows, "NOT_FINISHED", run, "its hold has no end")
+        need(report["still_rule"] == p["still"], "OTHER_LID_PROGRAM", run, f"it asked for {report['still_rule']}")
         steps = [q["steps"] for q in rows]
         need(steps[0] == 20 and all(b - a == 20 for a, b in zip(steps, steps[1:])) and steps[-1] == got["steps"] == receipt["parts"][-1]["last_step"], "FRAMES_MISSING", run, f"{len(steps)} frames, last step {steps[-1]:g}")
         load, hold = [q for q in rows if q["phase"] == "load"], [q for q in rows if q["phase"] == "hold"]
@@ -172,15 +174,18 @@ class Return:
         need(abs(everything - k["n"] * math.pi / 6) < 1e-3 * k["n"], "SOLID_MISSING", run)
 
     def _as_the_walk_says(self):
-        """Every run that was begun was one the walk had asked for, as it had asked for it."""
-        known, asked = {}, {}
-        while True:
-            for q in rn.walk(self.plan, known)["runs"]:
-                asked[q["run"]] = q
-            new = {q: self.seen[q] for q in asked if q in self.seen and q not in known}
-            if not new:
-                break
-            known.update(new)
+        """Every run that was begun was one the walk had asked for, as it had asked for it.  The two arms are played one by one: with several cards one may be far ahead when the
+        other brings the ending, and what its cards had begun until then had been asked for."""
+        asked, zero = {}, lambda run: run.startswith("mu00")
+        for arm in (zero, lambda run: not zero(run)):
+            known = {}
+            while True:
+                for q in rn.walk(self.plan, known)["runs"]:
+                    asked[q["run"]] = q
+                new = {q: self.seen[q] for q in asked if arm(q) and q in self.seen and q not in known}
+                if not new:
+                    break
+                known.update(new)
         for run, q in self.runs.items():
             need(run in asked, "RUN_NOBODY_ASKED_FOR", run)
             need(q["spec"] == json.loads(json.dumps(asked[run])), "OTHER_RUN_THAN_ASKED_FOR", run)
