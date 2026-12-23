@@ -11,6 +11,7 @@
 | `gv_lists_after.sh` · `.txt` | **고친 판** 회수 블록의 목록 줄 넷이 조회 실패에서 멈추나 → 12/12 | `bash gv_lists_after.sh <저장소 뿌리> <커밋 \| 폴더>` |
 | `gv_agy_points.py` · `.txt` | agy 가 짚은 칸을 문서에서 꺼낸 블록 글로 다시 봄 → 고친 판 148/148 (Codex 고침까지만 든 판은 80/148) | `python3 gv_agy_points.py <저장소 뿌리>` (≈ 5 초) |
 | `line_111.txt` · `line_theta.txt` | 사용자에게 준 push 두 줄의 틀 (`@COMMIT@` 만 합친 커밋 40 자로) | — |
+| `line_010r1_fetch.txt` · `r1_failed_shape.py` | 010r1 로컬 회수 한 줄 + 확인: SCF 가 수렴 못 해 끝난 잡 (끝 코드 4 · 영수증 0 · 사후 검사 1) 을 회수 블록이 받아 주고 push · 판독 문까지 지난다 → 5/5 (영수증을 꼭 찾게 깨면 빨강) | `python3 r1_failed_shape.py <저장소 뿌리>` (≈ 15 초) |
 | `gv_lines.sh` · `.txt` | 그 두 줄을 가짜 기계의 대화형 창에 붙여 넣어 끝까지 (맞는 글자 · 틀린 글자 · 블록이 다름 · 못 받음) → 10/10 (진짜 GitHub 로는 안 나가게 막고 돌린다) | `bash gv_lines.sh <저장소 뿌리> <커밋 \| 폴더>` (≈ 20 초) |
 
 ## 옛 판의 결과 — Codex 가 짚은 일곱 가지 다 맞다 (agy 가 짚은 것은 대조표 3 절)
