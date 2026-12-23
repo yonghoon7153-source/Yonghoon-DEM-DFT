@@ -380,6 +380,7 @@
 | **[Ou24GB]** 🔧🔴 **Li₆PS₅Cl 벌크 (질서 · 50 % Cl/S 무질서 · 무작위 1 배열) + 입계 Σ3(1¯12)[110] · Σ3(¯111)[110] · Σ5(001)[001] 의 Li 확산 — VASP PBE 라벨 MTP 레벨 18 (807 변수 · 품질 단계 능동 학습) · LAMMPS 16 000+ 원자 · NVE 5 ns** · Ea 384 · 216 · GB 270–369 meV · D(300 K, 외삽) 0.012 · 2.203 · GB 0.026–0.307 ×10⁻⁷ cm²/s · γ 0.11–0.30 J/m² · δ 16.7–28.8 Å · Λ 21.808×10⁻³ Li/Å³ (Schlenker 2020 역산) · ⚠ DaRUS GB 셀 면내 a 10.246 ↔ 이완 벌크 9.954 Å (+2.9 %) · 초과 부피 '< 1 Å' 기준 셀 미기재 · 인용 [22] ↔ [9] 뒤바뀜 · 300 K 값 전부 외삽 · ⛔ GB D 를 δ · 외삽 단서 없이 · ⛔ 표 V σ 를 '계산 전도도' 로 (§A 1 행 · §J-19 · §J-126) | Yongliang Ou\* · Yuji Ikeda\* · Lena Scholz · Sergiy Divinski · Felix Fritzen · **Blazej Grabowski** (Stuttgart · Münster · **외부** · [Ou26MS] 의 같은 그룹 선행편) 2024 ***Phys. Rev. Materials* 8, 115407** (DOI 10.1103/PhysRevMaterials.8.115407 · 접수 2024-07-31 · 출판 2024-11-21 · Editors' Suggestion · arXiv:2407.04126v2 대조 · DaRUS 10.18419/darus-4510) — "Atomistic modeling of bulk and grain boundary diffusion in solid electrolyte Li6PS5Cl using machine-learning interatomic potentials" | ✅ `papers/ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning.md` (2026-12-21 · 듀엣 세션 · 크롭 50 전부 실독 · DaRUS zip 둘 직접 셈) — 판정 §J-126 | DFT (VASP PBE) + MTP MLIP + MD (실험 0) |
 | **[Ther26OBX]** 🔧🔴 **실험 실온 Li 이온전도도 599 (조성 · 공간군 · 격자 전부) + CIF 321 큐레이션 데이터셋 · ML 기준 7 종 · 계산 0** · 반복 측정 48 묶음 122 개 log₁₀ σ RMSD 0.63 · MAD 0.41 [인쇄 · csv 재셈 0.630 · 0.408] · 시험 MAE RF 1.59 · GNN 2.52–3.08 ≈ 중앙값 2.81 · Li₆PS₅Cl 세 행 2.05 · 1.3 · 0.033 mS/cm [자료 셈 · 62 배] · ⚠ 검열값 37 개 −15 로 점수 · CIF 26 개 조성 어긋남 (아지로다이트 `9yt` Li 1.9 배) · 공개 CIF 는 N(0, 0.01) 잡음판 · ⛔ OBELiX σ 를 우리 MD σ 와 같은 표에 · ⛔ 공개 CIF 를 출발 구조로 (§A 1 행 · §J-127) | Félix Therrien† · Jamal Abou Haibeh† · … · Yoshua Bengio · **Hongyu Guo\*** · **Alex Hernández-García\*** · **Homin Shin\*** (Mila · McGill · U. Montréal · NRC Canada · **외부**) 2026 ***Digital Discovery* 5, 910–918** (DOI 10.1039/d5dd00441a · 접수 2025-10-01 · 수락 2025-12-23 · CC BY 4.0 · arXiv:2502.14234v2 대조 · 1저자 csv 599 행 · CIF 321 직접 셈) — "OBELiX: a curated dataset of crystal structures and experimentally measured ionic conductivities for lithium solid-state electrolytes" | ✅ `papers/therrien2026_obelix_li_sse_experimental_rt_conductivity_cif_dataset_ml_benchmark.md` (2026-12-21 · 듀엣 세션 · 크롭 30 전부 실독) — 판정 §J-127 | 데이터셋 (문헌 실험값) + ML (DFT · MD 0) |
 | **[Wei26LTOC]** 🔧🔴 **LiTaOCl₄ 산염화물의 준안정성 · W 치환 (SSW + G-HPNN + PBE-D3)** · E_hull 10.7 → 7.8 → 7.5 meV/atom [인쇄] 의 대부분은 WOCl₄ 희석 · 혼합선 대비 −0.79 (W 25 %) · +1.02 (50 %) [카드 산술 · 0 K · 배열 하나] · σ(300 K MD) 32.0 → 20.5 → 15.5 mS/cm · 오차 막대 없음 · Li 배열만으로 3.6–7.6 · PAW 만으로 5.6 meV/atom · ⛔ argyrodite 아님 · 물성 4 축 금지 (§J-132 에만) | **Yi-Wen Wei** / L. Chen / W.-Z. Zhu / **Zhi-Pan Liu\*** / **Cheng Shang\*** (푸단대 · SIOC CAS · **외부** · ⚠ 다른 Wei 카드들과 다른 사람) 2026 ***J. Phys. Chem. Lett.*** (ASAP · 권 · 쪽 미배정), DOI 10.1021/acs.jpclett.6c03628 — "**Competing-Phase Compatibility Governs Metastability and Ion Transport in LiTaOCl4-Type Solid Electrolytes**" · 혼합선 대조 · 배열 표본 · MLIP hull 순서 뒤집힘의 실례 | ✅ `papers/wei2026_litaocl4_competing_phase_compatibility_w_substitution_metastability.md` | DFT+MD (산염화물 · 외부) |
+| **[Qu26chi0]** 🔧 **그래프 없는 범용 MLIP χ0 (스케일링 법칙 · 1.62 B Teacher + 증류 L · M · S) · 무기 고체는 UMA-S-1.2.1 과 이기고 짐 · 고체 전해질 · 확산 검증 0 · ⛔ 물성 4 축 금지** | Qu · Kreiman · Lee · Thakur · Bai · Krishnapriyan 2026 arXiv:2612.35451v1 (동료심사 전) — "χ0: Empirical Laws Guide Atomistic Modeling at Scale" | ✅ `papers/qu2026_chi0_empirical_scaling_laws_graph_free_mlip.md` — 판정 §J-133 | MLIP 방법 (범용 모델 · 엔진 후보) |
 
 ---
 
@@ -1672,6 +1673,7 @@
 | **[Peng26HT]** 🔧 | `peng2026_ht_ml_magus_phonon_screening_li2y8br9_li_conductor` — **범용 MLIP (SevenNet MF-OMPA · 재학습 없음) 하나로 이완 · 포논 · MD 까지 민 구조 생성 깔때기** (Peng/Aghoghovbia/Hu, ***J. Phys. Chem. C* 2026 ASAP**, DOI 10.1021/acs.jpcc.6c05845). MLP-MD 통과 3 중 AIMD 확인 1 · 힘 RMSE 는 그 판정을 가르지 못함 (후보 셋 · 탈락 둘의 AIMD 길이 미기재). ⚠ 전하 균형 · 띠틈 · 상온 σ 없음 → 아래 **J-131** 에만, A–D 축 금지 |
 | **[Wei26LTOC]** 🔧 | `wei2026_litaocl4_competing_phase_compatibility_w_substitution_metastability` — **LiTaOCl₄ 산염화물 전역 탐색 (SSW · LASP · G-HPNN) → PBE-D3 hull → W 치환 → 300–450 K MLIP-MD** (Wei/Chen/Zhu/Liu/Shang · 푸단대, ***J. Phys. Chem. Lett.* 2026 ASAP**, DOI 10.1021/acs.jpclett.6c03628 · 본문 8 pp + SI 37 pp). E_hull 표 · 총에너지 183 개를 공개해 되짚을 수 있다 (재셈 10.68 / 7.85 / 7.46 일치). ⚠ **비-argyrodite · 실험 0 · σ 오차 막대 없음 · 희석과 안정화를 안 가름** → 아래 **J-132** 에만, A–D 축 금지 · DEM 행 없음 |
 | **[Solov26PIMD]** 🔧 | `solovykh2026_mtp_pimd_ipi_active_learning_nqe_lih_si_thermal_expansion` — **MTP (MLIP-2) × 경로적분 MD (i-PI) 능동 학습 · 핵양자효과 · LiH · Si 열팽창 · MatterSim 대조** (Solovykh/Rybin/Novikov/Shapeev, ***Comput. Phys. Commun.* 319, 109902 (2026)** · arXiv:2505.14245 대조) · ⛔ argyrodite 아님 · 물성 4 축 금지 → 아래 **J-123** 에만 (2026-12-21 전수조사로 J-0 행 보탬) |
+| **[Qu26chi0]** 🔧 | `qu2026_chi0_empirical_scaling_laws_graph_free_mlip` — **그래프 없는 트랜스포머 범용 MLIP + 학습 스케일링 법칙** (Eric Qu · Tobias Kreiman · Kelvin Lee · Atul Thakur · Yutong Bai · Aditi S. Krishnapriyan · UC Berkeley · NVIDIA · LBNL, **arXiv:2612.35451v1** (2026-12-21 · **동료심사 전**) · 33 pp · SI 없음). OMat24 검증 Teacher 11.81 meV/atom · 62.6 meV/Å ↔ UMA-S-1.2.1 16.86 · 62.3 · MatCalc r2SCAN 5 칸 4 승 1 패 · 실험 8 칸 (MedAE) 4 승 4 패 [본문 · 저자 벤치마크 · 상대 값은 순위표]. ⚠ **황화물 · 확산 · 고체–고체 계면 0** → 아래 **J-133** 에만 등장, A–D 축 금지 · 속도는 비주기 물방울 · 비교된 UMA 는 우리 1.1 이 아니라 1.2.1 · DEM 행 없음 |
 
 ### J-0b. ★★ [UMA] 우리 계산기의 사양서 — 원논문 대조 (2026-08-25 신설)
 
@@ -8630,6 +8632,23 @@ A–D 4축 행 금지. 아래는 **판정**과 **우리 위치**뿐이다.
 ⛔ 인용 금지 — '7.8 → 7.5 로 더 안정' · 차례 그림의 12.4 → 15.5 (실험 ↔ 계산) · 이 σ · E_hull 을 우리 계산값과 한 표에 · 'W 치환이 합성을 쉽게 한다' (실험 0).
 
 ✅ 가져올 것 — 치환 E_hull 표의 혼합선 열 · E_hull 불확도 예산 세 줄 (배열 · PAW/범함수 · MLIP) · 저온 직접 MD 는 Li 수 · 시간 · MSD 끝값을 같이 적기.
+
+### J-133. 🔧🔴 **방법 원전 — [Qu26chi0] 그래프 없는 범용 MLIP χ0 (arXiv:2612.35451v1 · 미심사): 분자 · 용매 계면에서는 UMA 를 앞서나 무기 고체에서는 이기고 지며 (OMat24 힘 62.6 ↔ 62.3 meV/Å · 실험 8 칸 4 승 4 패), 황화물 · 확산 · 고체–고체 계면 검증은 0 — UMA-s-1p1 `omat` 을 바꿀 근거 없음 · 쓰려면 회전 시험 · NVE · 같은 DFT 프레임 단일점부터** (2026-12-23 신설)
+
+> 📎 출처: `papers/qu2026_chi0_empirical_scaling_laws_graph_free_mlip.md` (크롭 67 장 전부 실독 · 표 I–VIII 옮겨 적음 · 표 IX 152 줄 재셈). ⛔ 우리 물질 값 0 — A–D 물성 4축에 행을 만들지 않는다. 문헌 수치는 소환값이고 전부 저자 벤치마크 (제3자 확인 없음). 우리 값은 위치만. 이웃 = [UMA] (J-0b) · [Agarwal26AD] · [Kim26reEWC] (J-124) · [Yoo26JET] (J-118).
+
+| 항목 | [Qu26chi0] | 우리 (방법만 · 값은 위치만) | 판정 |
+|---|---|---|---|
+| 비교 상대 | UMA-S-1.2.1 (재료 줄) · 1.1 은 OC20/OC25 와 비용 표에만 | UMA-s-1p1 `omat` (`our_dft_baseline.md`) | ⚠ 우리 버전과 직접 견준 재료 값 없음 |
+| 이론 수준 | PBE 헤드 (OMat24 · sAlex25) · 분산 없음 · r2SCAN 헤드 따로 | `omat` = OMat24 PBE | ⚠ 라벨이 겹침 — 둘이 맞아도 독립 확인 아님 |
+| 고체 정확도 | E 11.81 ↔ 16.86 meV/atom · F 62.6 ↔ 62.3 meV/Å (Table V) · C_p · α_V · K_T · γ · κ 는 UMA 가 낫다 (Table IV) | `kb/results/uma_force_accuracy_li3ps4_2026_08_19.md` · `db/properties/uma_force_benchmark.json` | 🟡 비슷 · 황화물 근거 아님 |
+| 회전 대칭 | 학습됨 · 코사인 0.986–0.995 (3 × 10²¹ FLOPs · 직접 힘) [판독] · 결정 평가는 점군 대칭화 | UMA 는 구조로 보장 | 🔴 도입 전 회전 시험 필수 · 무질서 셀은 점군이 낮아 대칭화 도움 작음 |
+| 에너지 보존 | 고정밀 모드 10⁻⁶ eV/atom/ps (조건 없음) · bf16 은 샘 | UMA-S NVE 통과 | ⚠ 우리 셀 · 온도에서 재기 전에는 MD 금지 |
+| 장거리 | 30 Å 머리는 비주기계만 · 고체는 층마다 6 Å | 층마다 6 Å | 이득 없음 |
+| 속도 | S 는 UMA Nitro 의 ≈ 7–10 배 · 고정밀 S ↔ Nitro 는 ≈ 4 배 [판독] · 비주기 물 | — | ⛔ 주기 고체로 옮기지 않는다 |
+| 미세조정 | LoRA 16 + 새 헤드 · 5k 스텝 '한 시간' (GPU 수 없음) · MAD 는 100k | 미세조정 0 회 | 🟡 방법만 참고 (J-124 의 망각 문제를 얼린 가중치로 비켜 감) |
+
+⛔ 인용 금지 — '전해질에서 검증' (`Fig. 3c` 는 액체 밀도) · '10 배 빠르고 더 정확' · 실험 칸을 MAE 로. ✅ 가져올 것 — MLIP 비교 표에 정밀도 모드 · 주기성 · 회전 횟수 칸.
 
 ---
 

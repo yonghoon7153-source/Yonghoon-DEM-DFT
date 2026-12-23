@@ -1,0 +1,1787 @@
+{
+ "slug": "qu2026_chi0_empirical_scaling_laws_graph_free_mlip",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-23",
+ "sources": [
+  "main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "FIG. 1: The χ0 framework: a systematic approach to scaling atomistic modeling establishes a new speed–accuracy Pareto frontier. We develop a new recipe for training atomistic models at scale by studying compute, data, and architecture together. Top left: Empirical scaling laws guide model size and hyperparameter choices as a function of compute. Top middle: Estimates of how hard each chemistry is to learn inform data sampling. Top right: Prior work has shown that graph-free models can learn atomic interactions [1] and attention-based MLIPs can capture long-range behavior [2]. Building on this, we develop a graph-free architecture without edge features that efficiently leverages modern hardware and learns atomic locality. These components enable a single set of weights to model molecules, materials, catalysts, and beyond. Bottom: We distill from the resulting χ0 Teacher model, which estab",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    52.4,
+    562.3,
+    538.9
+   ],
+   "w": 2169,
+   "h": 2077,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.339,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "FIG. 2: χ0 achieves state-of-the-art performance on the OMol25 leaderboard and outperforms previous MLIPs across coupled-cluster and experimental evaluations. We evaluate χ0 on the OMol25 leaderboard, which spans diverse chemical environments, including high-spin systems, charged systems, and long-range interactions. χ0 achieves significantly lower errors than UMA and outperforms models trained only on OMol25, with particularly strong performance on evaluations involving high spin and charge. We also show a representative subset of coupled-cluster and experimental evaluations, where χ0 achieves lower errors than UMA and outperforms models trained only on molecules or models explicitly designed to handle charge and spin. We provide the full results for all the coupled-cluster and experimental evaluations in Table IX.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    52.0,
+    550.1,
+    544.7
+   ],
+   "w": 2116,
+   "h": 2103,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.673,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "FIG. 3: χ0 accurately predicts liquid densities in nanosecond-scale NPT simulations. We run NPT simulations at 298K and 1atm for 1 ns to estimate the liquid densities using χ0. We compare χ0’s predicted densities to experimental values. a) Liquid densities (experimental data from Weber et al. [39]). At the OMol25 level of theory, χ0 is more accurate than UMA. Both models exhibit a systematic density bias, which, consistent with prior work, likely arises from the VV10 dispersion correction in the original labels. b) Fine-tuning on D4-corrected data reduces the bias. c) Electrolyte densities (experimental data from Amin et al. [40]). χ0 also accurately predicts electrolyte densities compared to experiment. The small student χ0 model (χ0 S), which is distilled from the Teacher (χ0 T), achieves the lowest errors on average across both benchmarks, while being 10× faster than UMA-1.2.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    52.2,
+    561.8,
+    412.7
+   ],
+   "w": 2167,
+   "h": 1552,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.864,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "FIG. 4: Comparing molecular crystal predictions against experimental values. We compare predictions from χ0’s OMol and OMC heads to the experimental values in X23b [41]. The OMol dataset is at a higher level of theory than OMC and results in better lattice energy predictions, while the OMC head receives stress supervision during training and results in better volume predictions. The distilled χ0 models have low error, while being significantly faster than the UMA-S-1.2.1 (10×) and MACE-POLAR-L models (100×). a) b) Experiment 1B atom Simulation with χ0 1B atoms, no PBC 3 4 Position [ ˚A] 2 Height vacuum 2 1 0 0 surface O–O peak 1 O–O O–O peak 2 O–H peak H–H peak O–O peak 1 O–O O–O peak 2 O–H peak H–H peak min min ≈267 nm",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    54.9,
+    562.5,
+    277.1
+   ],
+   "w": 2168,
+   "h": 976,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.839,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "FIG. 5: χ0 simulates 1 billion atoms of water. As a proof-of-concept to test how far we can scale simulations with χ0 on modern hardware, we simulate 1B atoms of water (about 267nm across) on a GB300 NVL72 rack. As a first check that the model produces physically meaningful results at this scale, we compare the resulting radial distribution function against experiment [47]. While much remains to be tested, this demonstration suggests that χ0 can simulate systems several orders of magnitude larger than the structures in its training data.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    291.7,
+    562.3,
+    501.0
+   ],
+   "w": 2168,
+   "h": 922,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.795,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "FIG. 6: Modeling interactions at solid-liquid interfaces with χ0. a) We predict pseudo-solvation energies by calculating the difference in adsorption energies in solvent and in vacuum, following Sahoo et al. [48]. χ0 halves the error in predicted solvation energies compared to UMA models, and also beats eSEN-md-d, a non-conservative model that was trained only on OC25. b) We also evaluate the model’s predictions of solvated surface-reaction barriers. We study molecules adsorbed on metal surfaces in explicit water that undergo bond cleavage to form surface-bound fragments, such as OH∗→O ∗+H∗and CO∗→C ∗+O∗, where * denotes surface adsorption. We run nudged elastic band calculations with DFT to get a reference transition state and activation barrier connecting the relaxed reactant and product structures. χ0 achieves a mean barrier MAE of 34.1 meV, compared with 57.6 meV for UMA-S-1.2.1—a 40",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    54.9,
+    561.4,
+    308.6
+   ],
+   "w": 2165,
+   "h": 1107,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.753,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "FIG. 7: Performance on materials evaluations. We report χ0’s errors against the r2SCAN and experimental references from MatCalc [54]. χ0 achieves the lowest errors on average across the r2SCAN references. χ0 is among the best on the experimental targets, although all models have relatively high error compared to experiment for many tasks. Unlike UMA and other models, which fine-tune all their weights for r2SCAN and thereby require further fine-tuning to predict at other levels of theory, we adapt χ0 with an additional r2SCAN prediction head in under an hour (5k steps). This preserves the pretrained weights and their general capabilities across other tasks and levels of theory.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    52.0,
+    561.8,
+    310.7
+   ],
+   "w": 2167,
+   "h": 1128,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.672,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "FIG. 8: χ0 learns locality at each layer. During training, we allow gradients to propagate to the envelope function, enabling the model to learn during training the shape and cutoff of its interactions. a) We plot χ0’s learned cutoff at each layer. Even though cutoffs are initialized at 5˚A, the model naturally expands the receptive field in certain layers and shrinks it in others. b) We visualize the interactions at different layers on a molecule. Thicker and darker lines represent stronger learned interaction by the model (including q · k and the bias).",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    51.8,
+    299.3,
+    524.9
+   ],
+   "w": 1072,
+   "h": 2021,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.889,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "FIG. 9: Empirical laws dictate the subsampling of different chemistries during training. We train one model with a separate output head for each chemistry subset (molecules, materials, catalysts, etc.) for 100k steps, on a mixture in which every subset contributes the same number of atoms. For each subset, we fit a power law to its training error and predict how many steps it will take to reach a target, set to half the error of the best existing model on that subset. The more steps needed to reach the target, the more challenging the chemistry is and the more we sample it during training. We also discount the sampling of datasets with many correlated frames. This informs our data sampling rate, balancing progress on each chemistry during training.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    51.8,
+    562.1,
+    295.0
+   ],
+   "w": 2168,
+   "h": 1063,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.764,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "FIG. 10: Empirical laws guide model training. We train models of varying sizes for different numbers of steps on CommonChem. (a) For a fixed compute budget, evaluation loss follows a parabolic IsoFLOP curve, revealing an optimal tradeoff between model size and training steps. (b) The optimal model size follows a power law with compute, predicting an optimal size of 1.6B parameters for our compute budget. Considering only periodic systems, the power law predicts a larger optimal model size of 2.3B parameters compared to the 1.5B predicted for molecules. (c) The average cosine similarity between forces predicted on differently rotated inputs improves with increased training resources. (d) The non-conservativeness of the predicted force field during direct force pre-training, measured by the ratio of the antisymmetric to symmetric components of the force Jacobian, decreases with increased t",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    51.8,
+    560.6,
+    473.5
+   ],
+   "w": 2161,
+   "h": 1807,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.907,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 11,
+   "file": "fig_11.png",
+   "caption": "FIG. 11: χ0 efficiently leverages modern hardware during both training and inference. a) We report Model FLOPs Utilization (MFU) during training and inference which measures what fraction of the hardware’s maximum theoretical floating point operations is actually used by the model. χ0 is up to 50× more effective at using modern hardware than UMA. As computing chips improve in performance, models that fully take advantage of modern hardware have the most to gain. b) We report MD simulation speed in ns / day using a 1 fs timestep and gradient-based prediction on water droplets of increasing size. The χ0 students are 2.5 −10× faster than UMA-S-1.2 (Nitro), and the Teacher matches its speed. χ0 also fits over 100× more atoms on one GPU than UMA and MACE-POLAR-L (crosses mark the first size that runs out of memory). c-e) Tensor cores are responsible for a large fraction of the throughput on m",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    54.0,
+    561.8,
+    543.1
+   ],
+   "w": 2166,
+   "h": 2088,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.866,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 24,
+   "file": "fig_12.png",
+   "caption": "FIG. 12: Molecular dynamics and free energy estimation at solid–liquid interfaces. (a) Axial oxygen (ρO) and hydrogen (ρH) molar density profiles at a solvated metal interface from 100 ps NVT trajectories at 298 K, compared against AIMD [97]. (b) Free energy profiles for CO dimerization into adsorbed OCCO on solvated Cu(100) as a function of C–C distance dCC, sampled via metadynamics at 300 K with zero or two Cs cations and compared against the AIMD reference of Kristoffersen and Chan [53].",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    55.2,
+    561.8,
+    291.1
+   ],
+   "w": 2167,
+   "h": 1033,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.901,
+   "manual_crop": "2026-12-23 litdb-curator: 도구 크롭은 캡션이 빠지고 일부는 쪽 번호 · 옆 단 글이 섞여 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 23,
+   "file": "tab_1.png",
+   "caption": "TABLE I: OMol25 leaderboard results. Energy MAE per task (lower is better; best in bold, second best underlined). Avg. rank is the mean rank across the seven tasks among the models shown (1 = best). Each χ0 entry corresponds to the single run submitted to the leaderboard. Models in the bottom block are trained only on OMol25, whereas UMA and χ0 are trained jointly across multiple chemical domains.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    52.0,
+    559.7,
+    263.9
+   ],
+   "w": 2156,
+   "h": 933,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.913,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 23,
+   "file": "tab_2.png",
+   "caption": "TABLE II: X23b molecular crystal results. Lattice-energy MAE (Elatt, kcal/mol) and relaxed cell-volume MAPE (V , %) against experimental references from X23b [41] (best in bold, second best underlined).",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    278.6,
+    536.2,
+    436.3
+   ],
+   "w": 2058,
+   "h": 707,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.932,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 24,
+   "file": "tab_3.png",
+   "caption": "TABLE III: Catalysis evaluations. MAE against DFT for OC25 adsorption energies in solvent and vacuum, the resulting pseudo-solvation energy, and forward activation barriers from CI-NEB calculations on solvated surface bond-cleavage reactions (best in bold, second best underlined).",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    305.8,
+    555.1,
+    475.0
+   ],
+   "w": 2137,
+   "h": 755,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.937,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 25,
+   "file": "tab_4.png",
+   "caption": "TABLE IV: MatCalc r2SCAN and experimental evaluations. Per-property errors on MatCalc [54] (best in bold, second best underlined). Baseline values are those of the MatCalc leaderboard as of December 15, 2026. The r2SCAN targets report MAE for formation energy (Ef), structure-matcher fingerprint distance (dfp), constant-pressure heat capacity (Cp), lattice thermal conductivity (κL), and surface adsorption energy (Eads). Experimental targets report median absolute error (MedAE) for formation enthalpy (∆Hf), lattice parameter (a), volumetric thermal expansion (αV ), isothermal bulk modulus (KT ), Gr¨uneisen parameter (γ), thermal conductivity (κ), and bulk (K) and shear (G) moduli.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    51.8,
+    562.1,
+    256.3
+   ],
+   "w": 2167,
+   "h": 902,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.882,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 25,
+   "file": "tab_5.png",
+   "caption": "TABLE V: Validation errors on the training datasets. Per-atom energy, total energy, and force MAEs for the four conservative χ0 models (T, L, M, S) and UMA-S-1.2.1 (UMA) across the official validation splits of CommonChem, evaluated with the corresponding dataset head or task (best per row in bold). All values come from unweighted structure-level averages over the full split, with UMA evaluated in TF32 via fairchem.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    271.0,
+    560.9,
+    517.5
+   ],
+   "w": 2161,
+   "h": 1077,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.903,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 26,
+   "file": "tab_6.png",
+   "caption": "TABLE VI: χ0 model sizes. Large, Medium, and Small are distilled from the Teacher and differ only in depth, width, and attention head count. Active parameters count the weights used in a single forward pass (backbone, one output head, and one dataset embedding, with any LoRA adapter merged). Periodic systems mask out the long-range attention heads (Section B 2) and therefore use fewer active parameters than molecules.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    51.8,
+    559.4,
+    185.8
+   ],
+   "w": 2156,
+   "h": 608,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.918,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 27,
+   "file": "tab_7.png",
+   "caption": "TABLE VII: Multi-task setup of CommonChem. Each dataset defines its own dataset embedding, elemental reference energies, and energy normalizer (µd, σd) shared across its subsets, with PBE+U reusing the OMat24 statistics. Datasets using the same density functional share an output head and supervised loss weights (λE, λF , λS). We list each subset’s integer sampling weight w (repetitions per pass over the mixture), structure count N (in millions), and pre-filtering share of pre-training atoms (Section C 1). The three heads above the bottom rule are trained jointly during pre-training; the remaining four are added via post-hoc fine-tuning with either a frozen backbone (PBE+U, dispersion-free) or LoRA adapters (r2SCAN). †Analytical dispersion (D3 or D4) is subtracted from energy, force, and stress labels prior to training so these datasets can share the base functional’s head; the dispersion",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    52.0,
+    562.3,
+    468.2
+   ],
+   "w": 2169,
+   "h": 1784,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.919,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t8",
+   "kind": "table",
+   "label": "8",
+   "page": 28,
+   "file": "tab_8.png",
+   "caption": "TABLE VIII: Training stages and compute cost. “Direct” stages predict forces and stresses from output heads; “gradient” stages differentiate total energy. Medium and Small are distilled in one joint run, whose GPU-hours are listed under Medium. FLOPs for χ0 are 6ND (direct) and 12ND (gradient), with N active parameters and D atoms processed, excluding the Teacher forward pass during distillation. H100-equivalent GPU-hours scale GPU-hours by each GPU’s peak dense bf16 throughput relative to an H100 (H200: 1.0; B300: 2.27; GB200 and GB300: 2.53). UMA settings and GPU-hours are from Wood et al. [9]; values marked ≈are our estimates.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.0,
+    52.0,
+    562.3,
+    327.5
+   ],
+   "w": 2168,
+   "h": 1198,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.896,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t9",
+   "kind": "table",
+   "label": "9",
+   "page": 31,
+   "file": "tab_9.png",
+   "caption": "TABLE IX: Full list of molecular benchmark errors. Mean absolute error (MAE) and signed-error standard deviation (in parentheses), in kcal/mol, across each benchmark (n data points; best MAE per row in bold, second best underlined). T, L, M, and S denote the χ0 Teacher, Large, Medium, and Small models; UMA-S is UMA-S-1.2.1, MACE-P is MACE-POLAR-L, eSEN is eSEN-md-d, AScAIP is AllScAIP, and PET and SO3LR are the large OMol25-trained variants.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.9,
+    52.6,
+    557.4,
+    674.9
+   ],
+   "w": 2148,
+   "h": 2643,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.875,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t9p32",
+   "kind": "table",
+   "label": "9 (p.32)",
+   "page": 32,
+   "file": "tab_9_p32.png",
+   "caption": "Table IX (continued) Dataset n Citation χ0 T χ0 L χ0 M χ0 S UMA-S UMA-M MACE-P eSEN AScAIP PET SO3LR S22 22 [93, 160] 0.25(0.33) 0.24(0.31) 0.24(0.30) 0.25(0.35) 0.24(0.30) 0.25(0.33) 0.23(0.32) 0.24(0.33) 0.28(0.36) 0.26(0.35) 0.48(0.66) S66 66 [93, 161] 0.16(0.18) 0.16(0.18) 0.15(0.18) 0.17(0.22) 0.16(0.18) 0.18(0.19) 0.12(0.15) 0.17(0.19) 0.17(0.18) 0.15(0.18) 0.51(0.48) S66Rel7 462 [93, 161] 0.10(0.14) 0.10(0.14) 0.10(0.14) 0.11(0.17) 0.10(0.15) 0.10(0.16) 0.09(0.13) 0.10(0.15) 0.10(0.14) 0.09(0.12) 0.23(0.35) Shields38 38 [93, 162] 1.20(0.65) 1.23(0.66) 1.18(0.64) 1.19(0.63) 1.24(0.66) 1.29(0.68) 1.11(0.62) 1.18(0.64) 1.24(0.67) 1.12(0.63) 4.02(1.95) SW49Bind22 22 [93, 163] 0.47(0.37) 0.51(0.43) 0.35(0.33) 0.40(0.43) 0.58(0.44) 0.52(0.41) 0.53(0.40) 0.28(0.31) 0.35(0.38) 0.42(0.41) 2.21(0.99) SW49Rel28 28 [93, 163] 0.40(0.43) 0.46(0.49) 0.35(0.39) 0.46(0.42) 0.44(0.49) 0.43(0.45) 0.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.9,
+    52.8,
+    556.2,
+    672.7
+   ],
+   "w": 2143,
+   "h": 2633,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.875,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "t9p33",
+   "kind": "table",
+   "label": "9 (p.33)",
+   "page": 33,
+   "file": "tab_9_p33.png",
+   "caption": "Table IX (continued) Dataset n Citation χ0 T χ0 L χ0 M χ0 S UMA-S UMA-M MACE-P eSEN AScAIP PET SO3LR CPOSS209 absolute 209 [43, 209] 2.70(1.46) 1.73(1.42) 1.62(1.41) 2.94(1.55) 4.74(1.64) 5.26(1.70) 1.06(1.41) 4.48(2.18) 2.90(1.64) 1.85(1.44) 4.14(2.30) CPOSS209 relative 209 [43, 209] 0.45(1.02) 0.46(1.04) 0.47(1.03) 0.47(1.05) 0.52(1.06) 0.51(1.06) 0.46(1.01) 0.48(1.04) 0.59(1.02) 0.42(1.03) 0.71(1.22) QUID 96 [210] 0.62(0.41) 0.63(0.42) 0.61(0.44) 0.59(0.45) 0.66(0.47) 0.69(0.46) 0.26(0.33) 0.61(0.43) 0.67(0.48) 0.61(0.41) 0.58(0.77) PLF547 547 [211] 0.35(0.67) 0.40(0.76) 0.49(0.88) 0.56(0.93) 0.45(0.87) 0.82(1.84) 0.47(0.76) 0.91(1.91) 0.60(1.03) 0.61(1.10) 0.93(1.72) NCIA-IHB100x10 1000 [212] 0.30(0.39) 0.30(0.39) 0.41(1.02) 0.46(0.92) 0.37(0.59) 3.14(5.93) 0.38(0.49) 2.03(3.54) 0.90(1.38) 0.37(0.48) 2.86(4.20) PLA15 15 [211] 10.3(3.50) 10.2(3.24) 9.36(4.55) 9.08(6.93) 14.4(4.28) 13.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.9,
+    52.8,
+    546.4,
+    154.3
+   ],
+   "w": 2102,
+   "h": 473,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.872,
+   "manual_crop": "2026-12-23 litdb-curator: 도구가 쪽 전체 또는 영역 없음 (Table III) 으로 처리해 손으로 다시 자름 (캡션 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 7,
+   "file": "eq_1.png",
+   "caption": "Eq. (1) 어텐션 갱신: softmax[QKᵀ + B(r/r_c, A)]V — 기하 편향 B 를 더한 표준 어텐션 (A = 단위 격자)",
+   "rotated_deg": 0,
+   "bbox": [
+    374.1,
+    390.0,
+    561.3,
+    401.8
+   ],
+   "w": 830,
+   "h": 99,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.944,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 7,
+   "file": "eq_2.png",
+   "caption": "Eq. (2) 스칼라 편향 B_ij = log Σ_L exp(R_ijL + C_ijL) — 주기 영상 L 에 대한 log-sum-exp (비주기 계는 한 항)",
+   "rotated_deg": 0,
+   "bbox": [
+    386.8,
+    503.1,
+    561.3,
+    524.5
+   ],
+   "w": 777,
+   "h": 139,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.966,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 7,
+   "file": "eq_3.png",
+   "caption": "Eq. (3) 반경 컷오프 항 R_ijL = m[1 − ε(‖r_ijL‖/r_c)] (m < 0 고정 · 부록 m = −23)",
+   "rotated_deg": 0,
+   "bbox": [
+    331.4,
+    579.3,
+    561.3,
+    603.3
+   ],
+   "w": 1008,
+   "h": 150,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.966,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e04",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 7,
+   "file": "eq_4.png",
+   "caption": "Eq. (4) 반경–각도 문 C_ijL — 반경 기저 φ_ρ × 구면조화 Y_α 를 원자 특징 투영 u_i · w_j 로 가중",
+   "rotated_deg": 0,
+   "bbox": [
+    332.1,
+    607.1,
+    561.3,
+    634.7
+   ],
+   "w": 1005,
+   "h": 165,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.952,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e05",
+   "kind": "equation",
+   "label": "eq5",
+   "page": 9,
+   "file": "eq_5.png",
+   "caption": "Eq. (5) 총에너지 E = Σ_i [e_ref,d(z_i) + μ_d + σ_d sinh(ε_i)] — 원자마다 sinh 를 먼저 걸고 더해 크기 확장성 유지",
+   "rotated_deg": 0,
+   "bbox": [
+    97.2,
+    515.9,
+    298.3,
+    545.2
+   ],
+   "w": 888,
+   "h": 172,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.962,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e06",
+   "kind": "equation",
+   "label": "eq6",
+   "page": 9,
+   "file": "eq_6.png",
+   "caption": "Eq. (6) 에너지 표적 압축 Ẽ = arcsinh((E/N − ē_ref,d − μ_d)/σ_d)",
+   "rotated_deg": 0,
+   "bbox": [
+    112.0,
+    613.8,
+    298.3,
+    638.5
+   ],
+   "w": 826,
+   "h": 153,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.952,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e07",
+   "kind": "equation",
+   "label": "eq7",
+   "page": 9,
+   "file": "eq_7.png",
+   "caption": "Eq. (7) 힘 표적 압축 T(f_i) = (f_i/‖f_i‖) arcsinh(‖f_i‖/σ_d) — 방향 보존",
+   "rotated_deg": 0,
+   "bbox": [
+    96.0,
+    642.5,
+    298.3,
+    666.5
+   ],
+   "w": 893,
+   "h": 150,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.95,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e08",
+   "kind": "equation",
+   "label": "eq8",
+   "page": 9,
+   "file": "eq_8.png",
+   "caption": "Eq. (8) 에너지 손실 L_E — 배치 구조 평균 절댓값",
+   "rotated_deg": 0,
+   "bbox": [
+    338.4,
+    373.8,
+    561.3,
+    399.7
+   ],
+   "w": 979,
+   "h": 158,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.967,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e09",
+   "kind": "equation",
+   "label": "eq9",
+   "page": 9,
+   "file": "eq_9.png",
+   "caption": "Eq. (9) 힘 손실 L_F — 배치 모든 원자의 힘 오차 벡터 길이 평균",
+   "rotated_deg": 0,
+   "bbox": [
+    338.4,
+    405.4,
+    561.3,
+    435.4
+   ],
+   "w": 979,
+   "h": 175,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.949,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq10",
+   "page": 9,
+   "file": "eq_10.png",
+   "caption": "Eq. (10) 지도 손실 L_sup = λ_E L_E + λ_F L_F + λ_S L_S",
+   "rotated_deg": 0,
+   "bbox": [
+    332.6,
+    441.0,
+    561.3,
+    451.3
+   ],
+   "w": 1003,
+   "h": 93,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.957,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq11",
+   "page": 12,
+   "file": "eq_11.png",
+   "caption": "Eq. (11) 증류 손실 L = L_sup + λ Σ‖W h_S − h_T‖² / Σ‖h_T − h̄_T‖² — 마지막 층 원자 임베딩 맞춤",
+   "rotated_deg": 0,
+   "bbox": [
+    105.1,
+    131.2,
+    298.3,
+    163.4
+   ],
+   "w": 855,
+   "h": 184,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.948,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eqB1",
+   "page": 26,
+   "file": "eq_B1.png",
+   "caption": "Eq. (B1) 초기 임베딩 h⁽⁰⁾ — 원소 임베딩 + 국소 기하 g_i + 자료 임베딩 D_t + 전하–스핀 c",
+   "rotated_deg": 0,
+   "bbox": [
+    73.6,
+    711.2,
+    298.3,
+    724.6
+   ],
+   "w": 986,
+   "h": 106,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.937,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eqB2",
+   "page": 26,
+   "file": "eq_B2.png",
+   "caption": "Eq. (B2) 이웃 밀도 0 차 모멘트 n_im",
+   "rotated_deg": 0,
+   "bbox": [
+    345.1,
+    336.4,
+    561.3,
+    364.2
+   ],
+   "w": 951,
+   "h": 166,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.964,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eqB3",
+   "page": 26,
+   "file": "eq_B3.png",
+   "caption": "Eq. (B3) 이웃 밀도 1 차 모멘트 m_im ∈ R³",
+   "rotated_deg": 0,
+   "bbox": [
+    340.8,
+    368.9,
+    561.3,
+    396.7
+   ],
+   "w": 969,
+   "h": 166,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.956,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eqB4",
+   "page": 26,
+   "file": "eq_B4.png",
+   "caption": "Eq. (B4) 모멘트 투영 s_i = W_s log(1 + n_i) · V_i = W_v M_i",
+   "rotated_deg": 0,
+   "bbox": [
+    325.9,
+    498.0,
+    561.3,
+    509.6
+   ],
+   "w": 1031,
+   "h": 98,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.939,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eqB5",
+   "page": 26,
+   "file": "eq_B5.png",
+   "caption": "Eq. (B5) 기하 임베딩 g_i — 두 모멘트 묶음 (6 Å · 30 Å) 을 이어 2 층 MLP",
+   "rotated_deg": 0,
+   "bbox": [
+    324.0,
+    599.5,
+    561.3,
+    612.0
+   ],
+   "w": 1039,
+   "h": 102,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.933,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eqB6",
+   "page": 26,
+   "file": "eq_B6.png",
+   "caption": "Eq. (B6) 전하 Q · 스핀 다중도 S 전역 임베딩 c",
+   "rotated_deg": 0,
+   "bbox": [
+    334.3,
+    714.0,
+    561.3,
+    724.6
+   ],
+   "w": 996,
+   "h": 94,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.927,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eqB7",
+   "page": 27,
+   "file": "eq_B7.png",
+   "caption": "Eq. (B7) 어텐션 부분층 h′ = h + N(Attn(N(h)))",
+   "rotated_deg": 0,
+   "bbox": [
+    119.2,
+    651.0,
+    298.3,
+    663.0
+   ],
+   "w": 796,
+   "h": 100,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.945,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eqB8",
+   "page": 27,
+   "file": "eq_B8.png",
+   "caption": "Eq. (B8) MLP 부분층 h″ = h′ + N(MLP(N(h′)))",
+   "rotated_deg": 0,
+   "bbox": [
+    116.8,
+    667.2,
+    298.3,
+    679.2
+   ],
+   "w": 806,
+   "h": 100,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.94,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eqB9",
+   "page": 28,
+   "file": "eq_B9.png",
+   "caption": "Eq. (B9) 방향 값 d_i = Σ_j a_ij p(r_ij) — 1–3 차 데카르트 단항식 19 개의 어텐션 가중 합",
+   "rotated_deg": 0,
+   "bbox": [
+    136.3,
+    450.4,
+    298.3,
+    473.2
+   ],
+   "w": 725,
+   "h": 145,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.965,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "e21",
+   "kind": "equation",
+   "label": "eqC1",
+   "page": 29,
+   "file": "eq_C1.png",
+   "caption": "Eq. (C1) 실제 학습의 에너지 손실 — 구조마다 (전체 원자 수 / 중원자 수) 로 가중",
+   "rotated_deg": 0,
+   "bbox": [
+    73.2,
+    527.3,
+    298.3,
+    553.7
+   ],
+   "w": 988,
+   "h": 160,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.949,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용하는 식 — 손 크롭 (식 번호 포함)",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "p1_abstract",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "근거 문단: 초록 — 경험 법칙 · 단일 가중치 · 증류 · 미세조정 한 시간 미만 · 10 억 원자 · 모델 공개",
+   "rotated_deg": 0,
+   "bbox": [
+    109.1,
+    131.4,
+    507.5,
+    286.2
+   ],
+   "w": 1710,
+   "h": 695,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.846,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "p2_release_url",
+   "page": 2,
+   "file": "txt_p2_release_url.png",
+   "caption": "근거 문단: 에너지 · 힘 너머 범용 모델 지향 + 모델 · 코드 공개 주소",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    611.7,
+    299.2,
+    722.1
+   ],
+   "w": 1071,
+   "h": 510,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.863,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "p4_densities_vv10_d4",
+   "page": 4,
+   "file": "txt_p4_densities_vv10_d4.png",
+   "caption": "근거 문단: 액체 · 전해질 밀도 NPT · 분자 학습에 응력 라벨 없음 · 분산 보정 편향",
+   "rotated_deg": 0,
+   "bbox": [
+    53.5,
+    701.3,
+    299.7,
+    725.5
+   ],
+   "w": 1077,
+   "h": 793,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.869,
+   "manual_crop": "2026-12-23 검토 에이전트: 문장 가운데서 잘려 앞뒤를 이어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음",
+   "bbox_parts": [
+    {
+     "page": 4,
+     "bbox": [
+      53.5,
+      701.3,
+      299.7,
+      725.5
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      316.5,
+      438.9,
+      562.7,
+      588.3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "p6_r2scan_lora_one_hour",
+   "page": 6,
+   "file": "txt_p6_r2scan_lora_one_hour.png",
+   "caption": "근거 문단: MatCalc 결과 서술 · r2SCAN LoRA 한 시간 (5k 스텝) · 기본 가중치 보존",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    554.3,
+    299.9,
+    724.0
+   ],
+   "w": 1074,
+   "h": 969,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.861,
+   "bbox_parts": [
+    {
+     "page": 6,
+     "bbox": [
+      54.2,
+      554.3,
+      299.9,
+      724.0
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      317.2,
+      333.9,
+      562.9,
+      377.6
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "p6_bulk_data_limited",
+   "page": 6,
+   "file": "txt_p6_bulk_data_limited.png",
+   "caption": "근거 문단: 무기 벌크는 자료가 모자란 영역 · 모든 모델이 실험과 큰 오차 · 계산 벤치 ≠ 실험",
+   "rotated_deg": 0,
+   "bbox": [
+    317.2,
+    379.7,
+    562.2,
+    595.5
+   ],
+   "w": 1071,
+   "h": 949,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.865,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "p8_long_range_nonperiodic_only",
+   "page": 8,
+   "file": "txt_p8_long_range_nonperiodic_only.png",
+   "caption": "근거 문단: 단거리 머리 6 Å (모든 계) · 장거리 머리 30 Å (비주기 계만) · NVE 매끈함 · 각도 문 제거 영향 (OMat24 · OC20)",
+   "rotated_deg": 0,
+   "bbox": [
+    53.5,
+    547.7,
+    299.7,
+    725.5
+   ],
+   "w": 1077,
+   "h": 1575,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.879,
+   "manual_crop": "2026-12-23 검토 에이전트: 문장 가운데서 잘려 앞뒤를 이어 다시 자름 · 첫 줄 앞쪽의 이웃 문장 끝은 흰칠",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음",
+   "bbox_parts": [
+    {
+     "page": 8,
+     "bbox": [
+      53.5,
+      547.7,
+      299.7,
+      725.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      316.5,
+      53.9,
+      562.7,
+      237.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "p8_difficulty_sampling",
+   "page": 8,
+   "file": "txt_p8_difficulty_sampling.png",
+   "caption": "근거 문단: 난이도 표본법 — 100k 스텝 · 거듭제곱 맞춤 · 표적 = 최고 모델 오차의 절반 · CommonChem",
+   "rotated_deg": 0,
+   "bbox": [
+    317.2,
+    300.9,
+    562.2,
+    608.6
+   ],
+   "w": 1071,
+   "h": 1332,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.853,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "p10_optimal_sizes",
+   "page": 10,
+   "file": "txt_p10_optimal_sizes.png",
+   "caption": "근거 문단: IsoFLOP · 최적 1.6B · 분자 1.5B 아래 · 주기계 2B 위 · 두 가지 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    499.2,
+    299.9,
+    724.1
+   ],
+   "w": 1074,
+   "h": 1390,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.861,
+   "bbox_parts": [
+    {
+     "page": 10,
+     "bbox": [
+      54.2,
+      499.2,
+      299.9,
+      724.1
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      317.4,
+      499.7,
+      562.2,
+      589.2
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "p12_precision_scaling",
+   "page": 12,
+   "file": "txt_p12_precision_scaling.png",
+   "caption": "근거 문단: bf16 활성값 = 힘 오차 세 자릿수 · 고정밀 모드 NVE 10⁻⁶ eV/atom/ps · 12–90 % 가속 · O(N) · 10 억 원자 72 GPU",
+   "rotated_deg": 0,
+   "bbox": [
+    317.2,
+    147.7,
+    562.2,
+    478.6
+   ],
+   "w": 1071,
+   "h": 1429,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.851,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p13_data_matters",
+   "page": 13,
+   "file": "txt_p13_data_matters.png",
+   "caption": "근거 문단: 자료 품질 · 다양성 — 무기 벌크는 구조와 무관하게 어려움",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    194.4,
+    299.2,
+    420.9
+   ],
+   "w": 1071,
+   "h": 994,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.852,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p13_matbench_critique",
+   "page": 13,
+   "file": "txt_p13_matbench_critique.png",
+   "caption": "근거 문단: Matbench Discovery 포화 · hull 10 meV/atom 안 절반이 판정 뒤집힘",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    645.2,
+    299.2,
+    722.0
+   ],
+   "w": 1071,
+   "h": 1051,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.857,
+   "bbox_parts": [
+    {
+     "page": 13,
+     "bbox": [
+      54.2,
+      645.2,
+      299.2,
+      722.0
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      317.2,
+      55.1,
+      562.2,
+      211.4
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p23_p24_density_protocol",
+   "page": 23,
+   "file": "txt_p23_p24_density_protocol.png",
+   "caption": "근거 문단: 밀도 MD 프로토콜 — 62 액체 · 16 전해질 상자 · 50 ps NVT + 1 ns NPT · 마지막 500 ps · UMA 는 저자 직접 실행",
+   "rotated_deg": 0,
+   "bbox": [
+    317.2,
+    600.1,
+    562.2,
+    724.5
+   ],
+   "w": 1071,
+   "h": 925,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.859,
+   "bbox_parts": [
+    {
+     "page": 23,
+     "bbox": [
+      317.2,
+      600.1,
+      562.2,
+      724.5
+     ]
+    },
+    {
+     "page": 24,
+     "bbox": [
+      54.4,
+      500.7,
+      299.2,
+      579.1
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p24_table9_large_errors",
+   "page": 24,
+   "file": "txt_p24_table9_large_errors.png",
+   "caption": "근거 문단: 표 IX 큰 오차의 두 가지 까닭 — 범함수 자체 오차 · 고스핀/다가 이온에서 모델 오차",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    611.7,
+    299.2,
+    724.5
+   ],
+   "w": 1071,
+   "h": 520,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.859,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p24_p25_interface_md",
+   "page": 24,
+   "file": "txt_p24_p25_interface_md.png",
+   "caption": "근거 문단: 고체–액체 계면 NVT 프로토콜 · AIMD 와 분산 처리가 다름",
+   "rotated_deg": 0,
+   "bbox": [
+    317.2,
+    634.4,
+    562.9,
+    723.9
+   ],
+   "w": 1074,
+   "h": 868,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.861,
+   "bbox_parts": [
+    {
+     "page": 24,
+     "bbox": [
+      317.2,
+      634.4,
+      562.9,
+      723.9
+     ]
+    },
+    {
+     "page": 25,
+     "bbox": [
+      54.4,
+      542.9,
+      299.2,
+      642.5
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p26_matcalc_symmetrize",
+   "page": 26,
+   "file": "txt_p26_matcalc_symmetrize.png",
+   "caption": "근거 문단: MatCalc 프로토콜 — r2SCAN(MatPES) 헤드 · 분산 보정 없음 · 힘 · 응력을 점군으로 대칭화",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    236.9,
+    299.2,
+    337.9
+   ],
+   "w": 1071,
+   "h": 471,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.86,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p26_validation_protocol",
+   "page": 26,
+   "file": "txt_p26_validation_protocol.png",
+   "caption": "근거 문단: 표 V 프로토콜 — 구조당 한 번 (OMol25 만 회전 여덟 번) · UMA-S-1.2.1 fairchem",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    387.7,
+    299.2,
+    488.7
+   ],
+   "w": 1071,
+   "h": 471,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.862,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p27_head_groups_cutoffs",
+   "page": 27,
+   "file": "txt_p27_head_groups_cutoffs.png",
+   "caption": "근거 문단: 머리 묶음 (6 Å / 30 Å · 주기계는 장거리 끔) · m = −23 · 끝 0.5 Å 감쇠",
+   "rotated_deg": 0,
+   "bbox": [
+    316.5,
+    495.0,
+    562.7,
+    725.5
+   ],
+   "w": 1077,
+   "h": 1169,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.875,
+   "manual_crop": "2026-12-23 검토 에이전트: 문장 가운데서 잘려 앞뒤를 이어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음",
+   "bbox_parts": [
+    {
+     "page": 27,
+     "bbox": [
+      316.5,
+      495.0,
+      562.7,
+      725.5
+     ]
+    },
+    {
+     "page": 28,
+     "bbox": [
+      53.5,
+      352.6,
+      299.7,
+      386.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p28_corpus_filter_augment",
+   "page": 28,
+   "file": "txt_p28_corpus_filter_augment.png",
+   "caption": "근거 문단: 5.43 억 구조 · 370 억 원자 · 범함수별 몫 61/15/24 % · 350 원자 · 50 eV/Å 거르기 · 무작위 SO(3) 회전",
+   "rotated_deg": 0,
+   "bbox": [
+    317.2,
+    493.4,
+    562.2,
+    724.1
+   ],
+   "w": 1071,
+   "h": 1011,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.869,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "p29_additional_heads",
+   "page": 29,
+   "file": "txt_p29_additional_heads.png",
+   "caption": "근거 문단: 추가 헤드 — r2SCAN LoRA rank 16 (MatPES 5k · MAD-1.6 100k 스텝) · PBE+U 배정 규칙 · 분산 제외 ωB97M",
+   "rotated_deg": 0,
+   "bbox": [
+    317.2,
+    379.7,
+    562.2,
+    605.5
+   ],
+   "w": 1071,
+   "h": 991,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.865,
+   "manual_crop": "2026-12-23 litdb-curator: 카드가 인용한 근거 문단 — 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "p30_scaling_eval_difficulty",
+   "page": 29,
+   "file": "txt_p30_scaling_eval_difficulty.png",
+   "caption": "근거 문단: 스케일링 평가 손실 정의 · 외삽 1.6B (분자 1.5 · 주기 2.3) · 난이도 실험은 앞선 모델판 · 범함수 안 가중은 손 조정",
+   "rotated_deg": 0,
+   "bbox": [
+    316.5,
+    655.5,
+    562.7,
+    725.5
+   ],
+   "w": 1077,
+   "h": 1508,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.862,
+   "manual_crop": "2026-12-23 검토 에이전트: 문장 가운데서 잘려 앞뒤를 이어 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음",
+   "bbox_parts": [
+    {
+     "page": 29,
+     "bbox": [
+      316.5,
+      655.5,
+      562.7,
+      725.5
+     ]
+    },
+    {
+     "page": 30,
+     "bbox": [
+      53.5,
+      53.6,
+      299.7,
+      329.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x21",
+   "kind": "text",
+   "label": "p6_platinum_gold_metadynamics",
+   "page": 6,
+   "file": "txt_p6_platinum_gold_metadynamics.png",
+   "caption": "근거 문단: 계면 MD 서술 — 백금 · 금 계면이라 적고 Fig. 12 를 가리킴 · 메타동역학 8 ns 까지",
+   "rotated_deg": 0,
+   "bbox": [
+    53.5,
+    389.7,
+    299.7,
+    505.0
+   ],
+   "w": 1077,
+   "h": 532,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.869,
+   "manual_crop": "2026-12-23 검토 에이전트: 카드 비판의 근거 문단을 새로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x22",
+   "kind": "text",
+   "label": "p25_metadynamics_protocol",
+   "page": 25,
+   "file": "txt_p25_metadynamics_protocol.png",
+   "caption": "근거 문단: CO 이량화 메타동역학 조건 (Cu(100) 48 원자 · 아래 24 고정 · 물 30 · Nosé–Hoover 300 K) · AIMD 기준 곡선도 유한 표본",
+   "rotated_deg": 0,
+   "bbox": [
+    53.5,
+    655.5,
+    299.7,
+    725.5
+   ],
+   "w": 1077,
+   "h": 937,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.862,
+   "bbox_parts": [
+    {
+     "page": 25,
+     "bbox": [
+      53.5,
+      655.5,
+      299.7,
+      725.5
+     ]
+    },
+    {
+     "page": 25,
+     "bbox": [
+      316.5,
+      541.8,
+      562.7,
+      680.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-23 검토 에이전트: 카드 비판의 근거 문단을 새로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  },
+  {
+   "key": "x23",
+   "kind": "text",
+   "label": "p4_x23b_omc_d3bj",
+   "page": 4,
+   "file": "txt_p4_x23b_omc_d3bj.png",
+   "caption": "근거 문단: X23b 비교 — OMC 헤드를 PBE+D3(BJ) 수준이라 적음 · 헤드별 강약",
+   "rotated_deg": 0,
+   "bbox": [
+    316.5,
+    598.3,
+    562.7,
+    725.5
+   ],
+   "w": 1077,
+   "h": 581,
+   "dpi": 300,
+   "src": "main.pdf",
+   "blank": 0.864,
+   "manual_crop": "2026-12-23 검토 에이전트: 카드 비판의 근거 문단을 새로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-23 검토 에이전트가 한 장씩 원 크기로 열어 봄 — 잘림 · 이웃 본문 · 쪽 번호 섞임 없음"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [
+  {
+   "kind": "table",
+   "label": "9",
+   "keys": [
+    "t9",
+    "t9p32",
+    "t9p33"
+   ],
+   "pages": [
+    31,
+    32,
+    33
+   ],
+   "files": [
+    "tab_9.png",
+    "tab_9_p32.png",
+    "tab_9_p33.png"
+   ],
+   "src": [
+    "main.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_missing_check": "2026-12-23: 도구가 놓친 Table III 은 손 크롭으로 채움 — 그림 1–12 · 표 I–IX (라벨은 아라비아 숫자 1–9 · 표 IX 는 p.31–33 세 장) 전부 있음 · 식 (1)–(11) · (B1)–(B9) · (C1) 전부 있음"
+}
