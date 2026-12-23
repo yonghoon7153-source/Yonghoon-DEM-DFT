@@ -17,6 +17,8 @@ QOS_GPU_MAX=5
 QOS_CPU_MAX=100
 TIME_S=@@TIME_S@@
 DISK_GB=@@DISK_GB@@
+SAID='@@SAID@@'
+TIMES='@@TIMES@@'
 DEADLINE='2027-01-02 00:00:00 +0900'
 COMMIT=@@COMMIT@@
 CODE_TGZ=gpu2_code.tgz
@@ -140,6 +142,7 @@ to_do(){  # 덜 끝난 줄 가운데 (고르면 그 안에서) 큐에 없는 것
 
 run_checks(){
   echo "--- 점검 · 블록 $STAGE · 카드 한 장짜리 잡 · 시간 한도 $((TIME_S / 3600)) 시간 ---"
+  if [ -n "$SAID" ]; then echo "$SAID"; echo "$TIMES"; fi
   mkdir -p "$RUN/logs"
   chk_code
   chk_venv
@@ -167,13 +170,14 @@ do_start(){
   local J lane pick= go=@@NO_GO_NEEDED@@ a
   for a in "$@"; do
     case "$a" in
-      --block1-passed) go=1;;
+      --block1-seen) go=1;;
       retry) RETRY=--retry;;
       *) case " $LANES " in *" $a "*) pick="$pick $a";; *) echo "⛔ 모르는 말: $a (줄 이름 = $LANES)"; return 2;; esac;;
     esac
   done
   if [ "$go" = 1 ]; then :; else
-    echo "⛔ 블록 2 는 블록 1 의 결과를 세션이 읽고 통과라고 한 뒤에만 낸다 — 그때 --block1-passed 를 붙인다.  아무것도 내지 않음"
+    echo "$SAID"
+    echo "⛔ 이것을 알고 낸다는 뜻으로 --block1-seen 을 붙인다.  아무것도 내지 않음"
     return 2
   fi
   run_checks $pick
@@ -187,6 +191,7 @@ do_start(){
     echo "✅ 냄: job $J ($(name_of "$lane"))"
   done
   echo "보기: watch -n 30 bash ~/@@DIR@@/gpu2_tool.sh status"
+  if [ -n "$SAID" ]; then echo "5 분쯤 뒤 '문' 네 줄을 먼저 본다.  ⛔ 가 있으면 다시 내지 말고 그 줄을 세션에 알리기"; fi
 }
 
 do_status(){

@@ -2,12 +2,13 @@ set +H
 GPU2_REPO='<계정>/<저장소>'
 # 수영 3D 엔진 v2 · GPU 단계 ② 블록 2 — 파일 다섯을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료
 # 윗줄 = 공개 저장소 이름 (코드를 정해 둔 커밋에서 받는다).  채우지 않으면 홈에 올린 gpu2_code.tgz 를 쓴다
+# 블록 1 은 선 13 개 가운데 12 개를 넘었다.  못 넘은 하나 = 날아가는 공의 운동량 (5.2e-05 > 1e-05).  그래서 이 블록은 정밀한 셈으로 돌고, 잡마다 이 공부터 다시 잰다
 GPU2_DIR="$HOME/suyoung3d_gpu2_b2_20261223"
 mkdir -p "$GPU2_DIR/logs"
 cat > "$GPU2_DIR/gpu2_tool.sh" <<'GPU2_GPU2_TOOL_SH_END'
 # gpu2_tool.sh — 수영 3D 엔진 v2 · GPU 단계 ② 블록 2 (점검 · 제출 · 보기 · 거두기) · 개발 자료 · physics_result false
 #   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh check                 점검만 (제출 안 함)
-#   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-passed   점검을 다시 하고 다 통과할 때만 제출 · 끊긴 뒤에도 같은 줄 (멈춘 데서 이어 간다)
+#   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-seen   점검을 다시 하고 다 통과할 때만 제출 · 끊긴 뒤에도 같은 줄 (멈춘 데서 이어 간다)
 #   watch -n 30 bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh status    보기
 #   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh collect               끝난 뒤 묶음 하나 (덜 끝났으면 collect partial)
 #   bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh stop                  우리 잡에 SIGTERM (상태를 저장하고 끝남)
@@ -24,10 +25,12 @@ QOS_GPU_MAX=5
 QOS_CPU_MAX=100
 TIME_S=86400
 DISK_GB=45
+SAID='블록 1 은 선 13 개 가운데 12 개를 넘었다.  못 넘은 하나 = 날아가는 공의 운동량 (5.2e-05 > 1e-05).  그래서 이 블록은 정밀한 셈으로 돌고, 잡마다 이 공부터 다시 잰다'
+TIMES='시간 [추정] — 팔 하나 약 2.7 시간 (블록 1 에서 잰 걸음마다 48.7 ms × 20 만 걸음).  정밀한 셈이면 많아야 그 1.5 배로 친다 (GPU 에서 잰 적 없음)'
 DEADLINE='2027-01-02 00:00:00 +0900'
 COMMIT=e51fbfe62e7e262e6e5b45f707133614f8d79105
 CODE_TGZ=gpu2_code.tgz
-CODE_TGZ_SHA256=96dc3bcff33f435899ae239b7b3d191f3a7df98faa5afd8ac40d447e7c610f06
+CODE_TGZ_SHA256=16294f40e663be9dbb2f992773fb4a7efdeeec82d510d144a3d9d3f097025a3a
 export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
 BAD=0
 RETRY=
@@ -52,6 +55,7 @@ e5f98f8049ba633cbbef3d2a63a686e16c3568121e40883ab99fb8ce70c4503e  docs/reviews/s
 b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v2_block.py
 0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v3_spheres.py
 d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v7_numbering.py
+52e9e7c4929cb7c0f0d00b8ec6d5d41e34a6e60c7da6e6819def6d7772315eb1  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv
 GPU2_PINS
 }
 
@@ -161,6 +165,7 @@ to_do(){  # 덜 끝난 줄 가운데 (고르면 그 안에서) 큐에 없는 것
 
 run_checks(){
   echo "--- 점검 · 블록 $STAGE · 카드 한 장짜리 잡 · 시간 한도 $((TIME_S / 3600)) 시간 ---"
+  if [ -n "$SAID" ]; then echo "$SAID"; echo "$TIMES"; fi
   mkdir -p "$RUN/logs"
   chk_code
   chk_venv
@@ -177,7 +182,7 @@ run_checks(){
 do_check(){
   run_checks
   if [ "$BAD" = 0 ]; then
-    echo "✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-passed"
+    echo "✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-seen"
     return 0
   fi
   echo "⛔ 점검 $BAD 개 실패 — 내지 않음"
@@ -188,13 +193,14 @@ do_start(){
   local J lane pick= go=0 a
   for a in "$@"; do
     case "$a" in
-      --block1-passed) go=1;;
+      --block1-seen) go=1;;
       retry) RETRY=--retry;;
       *) case " $LANES " in *" $a "*) pick="$pick $a";; *) echo "⛔ 모르는 말: $a (줄 이름 = $LANES)"; return 2;; esac;;
     esac
   done
   if [ "$go" = 1 ]; then :; else
-    echo "⛔ 블록 2 는 블록 1 의 결과를 세션이 읽고 통과라고 한 뒤에만 낸다 — 그때 --block1-passed 를 붙인다.  아무것도 내지 않음"
+    echo "$SAID"
+    echo "⛔ 이것을 알고 낸다는 뜻으로 --block1-seen 을 붙인다.  아무것도 내지 않음"
     return 2
   fi
   run_checks $pick
@@ -208,6 +214,7 @@ do_start(){
     echo "✅ 냄: job $J ($(name_of "$lane"))"
   done
   echo "보기: watch -n 30 bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh status"
+  if [ -n "$SAID" ]; then echo "5 분쯤 뒤 '문' 네 줄을 먼저 본다.  ⛔ 가 있으면 다시 내지 말고 그 줄을 세션에 알리기"; fi
 }
 
 do_status(){
@@ -253,7 +260,7 @@ case "${1:-}" in
   status) do_status;;
   collect) do_collect "${2:-}";;
   stop) do_stop;;
-  *) echo "쓰는 법: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh check | start --block1-passed | status | collect [partial] | stop"; exit 2;;
+  *) echo "쓰는 법: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh check | start --block1-seen | status | collect [partial] | stop"; exit 2;;
 esac
 GPU2_GPU2_TOOL_SH_END
 printf '#\041/bin/bash\n' > "$GPU2_DIR/gpu2_job.sh"
@@ -297,14 +304,20 @@ problem scripts of the fixed commit lie under code/.  What the items are for and
   job LANE [--retry]          items of a lane that are not finished (--retry: also those that failed).  SIGTERM (the queue sends it before the time is up) goes on to the running item: a bed saves
                               its state, anything else is simply done again.  The next job of the lane goes on from there
   lanes [--retry]             lanes with something left to do
-  status                      one line per item
+  status                      first the gates, one line per lane; then one line per item
   pack OUT.tgz [--partial]    everything but the states in one tar file, without the names of this machine
   probe cuda                  does Taichi compute on the card?
   problem SCRIPT ..           one known problem, unchanged, with a clock
   bed [--old-rule] .. RUN ..  the engine's own command line with the same clock; --old-rule = the contact step of the old program (the command line cannot choose it)
   springback ..               height of the grains at the end of the hold and after the opening
 
-Exit code of a job: 0 all items of the lane finished, 1 some failed and nothing else can be done, 3 refused at the door (nothing computed), 75 cut short: go on with another job.
+Arithmetic: an item with TI_FAST_MATH=0 in its 'env' computes precisely (Taichi's fast_math off).  The process that computes looks up after Taichi's start what it really
+has, stops if that is not what was asked for, and writes it into clock, receipt and ledger.
+Gate: an item with 'gate' is a known problem that is judged here as soon as it is computed, by the lines and the code of the judge (known_lines).  When a line is not met, or
+the problem breaks down, nothing after it in its lane is started.  A gate that was met with the arithmetic asked for is not asked again when the job goes on.
+
+Exit code of a job: 0 all items of the lane finished, 1 some failed and nothing else can be done, 3 refused at the door (nothing computed), 4 its gate stayed shut (nothing
+after it was started), 75 cut short: go on with another job.
 There is no exclamation mark in this file: it travels inside a shell block.
 """
 import argparse
@@ -314,6 +327,7 @@ import importlib.metadata
 import importlib.util
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -328,7 +342,8 @@ RUN = Path(__file__).resolve().parent
 OUT, CODE, BEDS = RUN / "out", RUN / "code", RUN / "out" / "beds"
 PROBLEMS = CODE / "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions"
 FINISHED = ("DONE", "NOT_REACHED")                  # NOT_REACHED: the bed used up its step limit before the target; that is an answer, not a cut
-CUT, AT_THE_DOOR = 75, 3
+STOPPED = ("FAILED", "NOT_MET")                     # FAILED: it broke down.  NOT_MET: a gate was computed and a line was not met
+CUT, AT_THE_DOOR, SHUT = 75, 3, 4
 TEXT = (".json", ".jsonl", ".csv", ".log", ".out", ".txt")
 
 
@@ -370,16 +385,117 @@ def note(rec):
     write(OUT / "items" / f"{rec['item']}.json", rec)
 
 
+# --- lines of the known problems: the runner asks them at a gate, the judge over the whole return.  One number, one code -------------------------------------------
+
+LINES = dict(momentum=1e-5, shape_cells=0.02,       # [design V0]
+             block_stress=0.01,                     # [design V2]
+             sphere_force=0.05,                     # [design V3], against the finite-element force (decision Q2 of 2026-12-23), from 2 cells of depth on
+             work_back=0.95,                        # [design V5]
+             gpu_cpu_mpa=0.1)                       # [plan.md 1 A, settled 2026-12-23 before any result] 1/30 of the 1 % at which a pressure of 0.30 GPa is read
+V7_FRAMES = 360                                     # of the script v7_numbering.py, new rule
+
+
+def largest(values):
+    """The largest, or no number at all when one of them is none (max() would pass over it)."""
+    values = [float(q) for q in values]
+    return max(values) if all(math.isfinite(q) for q in values) else math.nan
+
+
+def read_csv(text):
+    import numpy as np
+    rows = [q for q in text.splitlines() if q and not q.startswith("#")]
+    a = np.array([[float(c) for c in q.split(",")] for q in rows[1:]])
+    return {k: a[:, i] for i, k in enumerate(rows[0].split(","))}
+
+
+def difference(a, b):
+    """(root mean square, largest) difference of the lid pressure of run b from run a, GPa, at the same lid height, over the pressing.  a, b = (heights falling, pressures).
+    Where both have the same heights this is the frame-by-frame difference of V7."""
+    import numpy as np
+    (ha, pa), (hb, pb) = ((np.asarray(q, float) for q in r) for r in (a, b))
+    use = (hb <= ha.max()) & (hb >= ha.min())
+    d = pb[use] - np.interp(-hb[use], -ha, pa)
+    return float(np.sqrt(np.mean(d ** 2))), float(np.abs(d).max())
+
+
+def frames_missing(item, table):
+    """Words when the small bed stopped before its last frame, else None.  (Its script says so in its log and ends as if nothing had happened.)"""
+    n = len(table["p_lid_gpa"])
+    return f"{n} 프레임에서 멈춤" if n < item.get("set", {}).get("FRAMES", V7_FRAMES) else None
+
+
+def known_lines(item, result, cpu=None, more=""):
+    """The lines of one known problem: [{item, line, value, met}].  result: 'result' of its receipt, for the small bed its table; cpu: the same of the processor (the small
+    bed needs it, for the others it is told beside the value); more: words after the value."""
+    q, c = result, cpu
+    beside = lambda words: f" (CPU {words(c)})" if c is not None else ""
+    row = lambda name, line, value, met: dict(item=name, line=line, value=value + more, met=bool(met))
+    if item["script"] == "v0_flight.py":
+        p = lambda d: f"{d['momentum_change']:.1e}"
+        return [row("V0 운동량의 변화", f"≤ {LINES['momentum']:g}", p(q) + beside(p), q["momentum_change"] <= LINES["momentum"]),
+                row("V0 모양의 변화", f"≤ {LINES['shape_cells']:g} 칸", f"{q['shape_cells']:.4f} 칸" + beside(lambda d: f"{d['shape_cells']:.4f}"), q["shape_cells"] <= LINES["shape_cells"])]
+    if item["script"] == "v2_block.py":
+        worst = lambda d: largest([d["lid_worst"], d["floor_worst"]])
+        return [row("V2 응력 (손으로 푼 해와의 가장 큰 차)", f"≤ {100 * LINES['block_stress']:g} %", f"{100 * worst(q):.2f} %" + beside(lambda d: f"{100 * worst(d):.2f} %"), worst(q) <= LINES["block_stress"])]
+    if item["script"] == "v3_spheres.py":
+        cells = item["args"][item["args"].index("--cells") + 1]
+        back, pulls = q.get("work_back", math.nan), q.get("lowest_lid_load", math.nan) < 0 or not q.get("lid_load_at_end", math.nan) == 0        # (missing when it stopped while pressing)
+        return [row(f"V3 공 둘 {cells} 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차)", f"≤ {100 * LINES['sphere_force']:g} %", f"{100 * q['worst_against_fe']:.2f} %" + beside(lambda d: f"{100 * d['worst_against_fe']:.2f} %"),
+                    q["worst_against_fe"] <= LINES["sphere_force"] and not q["stopped"]),
+                row("V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일", f"≥ {100 * LINES['work_back']:g} % · 당기지 않음",
+                    f"{100 * back:.1f} %" + beside(lambda d: f"{100 * d['work_back']:.1f} %") + f" · {'당김' if pulls else '당기지 않음'}" if math.isfinite(back) else f"떼지 못하고 멈춤: {q['stopped'][:60]}",
+                    back >= LINES["work_back"] and not pulls)]
+    if item["script"] == "v7_numbering.py":
+        rms, top = difference((c["lid_height_um"], c["p_lid_gpa"]), (q["lid_height_um"], q["p_lid_gpa"]))
+        return [row("작은 침대: GPU 와 CPU 의 뚜껑 압력 차", f"≤ {LINES['gpu_cpu_mpa']:g} MPa", f"{1e6 * rms:.3g} kPa (한 프레임의 가장 큰 차 {1e6 * top:.3g} kPa · 끝 압력 {1e3 * c['p_lid_gpa'][:len(q['p_lid_gpa'])][-20:].mean():.0f} MPa)",
+                    1e3 * rms <= LINES["gpu_cpu_mpa"])]
+    raise ValueError(f"no lines for {item['script']}")
+
+
+# --- which arithmetic ---------------------------------------------------------------------------------------------------------------------------------------------
+
+ARITHMETIC = {True: "빠른 셈", False: "정밀한 셈"}
+
+
+def asked_fast_math(item):
+    """What the plan asks of this item: False = precise (TI_FAST_MATH=0 in its surroundings), None = nothing, Taichi's own setting."""
+    q = item.get("env", {}).get("TI_FAST_MATH")
+    return None if q is None else bool(int(q))
+
+
+def fast_math_here():
+    """What Taichi has in this process; None where it cannot tell."""
+    import taichi as ti
+    q = getattr(getattr(ti, "cfg", None), "fast_math", None)
+    return None if q is None else bool(q)
+
+
+def arithmetic(eng):
+    """Looks up the arithmetic right after Taichi's start and writes it into every part of the engine's receipts.  A process that was told to compute precisely and finds the
+    fast arithmetic on stops there, before its first step."""
+    start0, begin0 = eng.start, eng.RunFiles.begin
+
+    def start(*a, **k):
+        start0(*a, **k)
+        asked = os.environ.get("TI_FAST_MATH")
+        if asked and not fast_math_here() is bool(int(asked)):
+            raise SystemExit(f"OTHER_ARITHMETIC: asked for with TI_FAST_MATH={asked}, but Taichi computes with fast_math={fast_math_here()}")
+    eng.start = start
+    eng.RunFiles.begin = lambda self, head, entry: begin0(self, head, dict(entry, fast_math=fast_math_here()))
+
+
+# --- items and lanes -----------------------------------------------------------------------------------------------------------------------------------------------
+
 def blocked(p, state):
-    """Items that are not started because something before them failed: a 'must' of their lane, or one they follow.  state: {item: status}.  (The judge asks this too.)"""
+    """Items that are not started because something before them failed: a 'must' or a gate of their lane, or one they follow.  state: {item: status}.  (The judge asks this too.)"""
     out = []
     for names in p["lanes"].values():
         over = False
         for name in names:
             item = p["items"][name]
-            if state[name] == "FAILED":
-                over = over or bool(item.get("must"))
-            elif state[name] not in FINISHED and (over or any(state[q] == "FAILED" or q in out for q in item.get("after", []))):
+            if state[name] in STOPPED:
+                over = over or bool(item.get("must") or item.get("gate"))
+            elif state[name] not in FINISHED and (over or any(state[q] in STOPPED or q in out for q in item.get("after", []))):
                 out.append(name)
     return out
 
@@ -392,8 +508,21 @@ def of_another_plan():
     return None
 
 
+def state_of(name, item):
+    """Status of an item.  A gate counts as met only with its lines on record and with the arithmetic that is asked for now; else it has still to be asked."""
+    rec, asked = ledger(name), asked_fast_math(item)
+    if item.get("gate") and rec["status"] == "DONE" and not (rec.get("lines") and all(q["met"] for q in rec["lines"]) and (asked is None or rec.get("fast_math") is asked)):
+        return "NEW"
+    return rec["status"]
+
+
 def states_of(p):
-    return {name: ledger(name)["status"] for names in p["lanes"].values() for name in names}
+    return {name: state_of(name, p["items"][name]) for names in p["lanes"].values() for name in names}
+
+
+def shut_gates(p, lane):
+    """The gates of a lane that keep the rest of it from being started."""
+    return [name for name in p["lanes"][lane] if p["items"][name].get("gate") and state_of(name, p["items"][name]) in STOPPED]
 
 
 # --- one item ----------------------------------------------------------------------------------------------------------------------------
@@ -491,10 +620,24 @@ def tidy(item, engine_name):
     return kept
 
 
+def ask_at_the_gate(name, item):
+    """The lines of the judge, asked of what this problem has just written."""
+    f = sorted((OUT / name).glob("*.csv" if item["script"] == "v7_numbering.py" else "*.json"))
+    if not len(f) == 1:
+        raise ValueError(f"{len(f)} results in out/{name}, 1 wanted")
+    if f[0].suffix == ".json":
+        return known_lines(item, read(f[0])["result"])
+    table = read_csv(f[0].read_text())
+    if frames_missing(item, table):
+        raise ValueError(frames_missing(item, table))
+    return known_lines(item, table, cpu=read_csv((CODE / item["cpu_file"]).read_text()))
+
+
 def run_item(name, item, arch, came, child):
     """One item to its end, to a failure or to the signal.  Returns its record."""
     rec = ledger(name)
     rec["status"] = "RUNNING"
+    rec.pop("lines", None)
     for q in item.get("after", []) if not rec["attempts"] else []:
         rec["room"].update(ledger(q).get("room", {}))                                # the engine does not take a state into a run with fewer colours
     env = dict(os.environ, ARCH=arch, OUT_JSON=f"out/{name}/{name}.json", **item.get("env", {}))
@@ -526,6 +669,18 @@ def run_item(name, item, arch, came, child):
             continue
         rec["status"] = "DONE" if code == 0 else "NOT_REACHED" if item["kind"] == "bed" and code == 3 else "FAILED"
         rec["why"] = "" if code == 0 else said or last_words(log, 600).strip()[-600:]
+        if item["kind"] in ("problem", "bed"):
+            clock, asked = OUT / "clock" / f"{name}.{len(rec['attempts'])}.json", asked_fast_math(item)
+            rec["fast_math"] = read(clock).get("fast_math") if clock.is_file() else None
+            if rec["status"] in FINISHED and asked is not None and not rec["fast_math"] is asked:
+                rec.update(status="FAILED", why=f"OTHER_ARITHMETIC: fast_math={rec['fast_math']} in the clock, {asked} asked for")
+        if item.get("gate") and rec["status"] == "DONE":
+            try:
+                rec["lines"] = ask_at_the_gate(name, item)
+                rec["why"] = " · ".join(f"{q['item']} {q['value']} (선 {q['line']})" for q in rec["lines"] if not q["met"])
+                rec["status"] = "NOT_MET" if rec["why"] else "DONE"
+            except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:
+                rec.update(status="FAILED", why=str(exc) if isinstance(exc, ValueError) else f"no answer at the gate: {type(exc).__name__}: {exc}")
         if item["kind"] == "bed" and rec["status"] in FINISHED:
             rec["states"] = tidy(item, engine_name)
         break
@@ -616,29 +771,62 @@ def job(lane, retry=False):
     for name in p["lanes"][lane]:
         if came:
             break
-        if retry and ledger(name)["status"] == "FAILED" or not ledger(name)["status"] in FINISHED + ("FAILED",) and name not in blocked(p, states_of(p)):
+        state = states_of(p)
+        if retry and state[name] in STOPPED or not state[name] in FINISHED + STOPPED and name not in blocked(p, state):
             run_item(name, p["items"][name], p["arch"], came, child)
-    now_, stuck = states_of(p), blocked(p, states_of(p))
+    now_, stuck, shut = states_of(p), blocked(p, states_of(p)), shut_gates(p, lane)
     failed = [name for name in p["lanes"][lane] if now_[name] == "FAILED"]
-    left = [name for name in p["lanes"][lane] if not now_[name] in FINISHED + ("FAILED",) and name not in stuck]
-    status = "CUT" if left else "DONE_WITH_FAILURES" if failed else "DONE"
-    record(status, left=left, failed=failed, blocked=[name for name in p["lanes"][lane] if name in stuck])
-    print(f"[{now()}] lane {lane}: {status}" + (f", left: {' '.join(left)}" if left else "") + (f", failed: {' '.join(failed)}" if failed else ""), flush=True)
-    return CUT if left else 1 if failed else 0
+    left = [name for name in p["lanes"][lane] if not now_[name] in FINISHED + STOPPED and name not in stuck]
+    status = "CUT" if left else ("GATE_NOT_MET" if now_[shut[0]] == "NOT_MET" else "GATE_BROKE_DOWN") if shut else "DONE_WITH_FAILURES" if failed else "DONE"
+    record(status, left=left, failed=failed, gate=shut, blocked=[name for name in p["lanes"][lane] if name in stuck])
+    print(f"[{now()}] lane {lane}: {status}" + (f", left: {' '.join(left)}" if left else "") + (f", gate: {' '.join(shut)}" if shut else "") + (f", failed: {' '.join(failed)}" if failed else ""), flush=True)
+    return CUT if left else SHUT if shut else 1 if failed else 0
 
 
 def open_lanes(retry=False):
-    """Lanes with something a job could still do (with retry: failed items too)."""
+    """Lanes with something a job could still do (with retry: failed items and gates that were not met too)."""
     p = plan()
     state = states_of(p)
-    done = FINISHED if retry else FINISHED + ("FAILED",)
+    done = FINISHED if retry else FINISHED + STOPPED
     stuck = [] if retry else blocked(p, state)
     return [lane for lane, names in p["lanes"].items() if any(not state[name] in done and name not in stuck for name in names)]
+
+
+def at_the_gate(p, lane):
+    """How a lane stands in front of its gates, in one line; None = it has none."""
+    names = [name for name in p["lanes"][lane] if p["items"][name].get("gate")]
+    state, shut = {name: state_of(name, p["items"][name]) for name in names}, shut_gates(p, lane)
+    if not names:
+        return None
+    how = lambda name: f"{ARITHMETIC[ledger(name)['fast_math']]} · " if ledger(name).get("fast_math") in ARITHMETIC else ""
+    if shut:
+        what, why = ("못 넘음", "") if state[shut[0]] == "NOT_MET" else ("문의 시험이 스스로 멈춤", f"{shut[0]}: ")
+        return f"⛔ {what} · {how(shut[0])}{why}{ledger(shut[0])['why'].strip().splitlines()[-1][-200:]} → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다"
+    if all(q == "DONE" for q in state.values()):
+        lines = [q for name in names for q in ledger(name)["lines"]]
+        return f"✅ 넘음 · {how(names[0])}선 {len(lines)} 개 모두 · {lines[0]['item']} {lines[0]['value']} (선 {lines[0]['line']})"
+    met = sum(q == "DONE" for q in state.values())
+    return f"… 재는 중 ({met} / {len(names)} 넘음)" if "RUNNING" in state.values() else f"– 아직 ({met} / {len(names)} 넘음)" if met or "CUT" in state.values() else "– 아직"
+
+
+def hours_left(words, about_steps):
+    """From the last line of a bed that is being pressed: hours to about_steps at the pace so far.  None: not pressing, or nothing to go by."""
+    m = re.match(r"load step (\d+) .* ([\d.]+) s/step$", words.strip())
+    if not m or not about_steps or int(m.group(1)) >= about_steps:
+        return None
+    return (about_steps - int(m.group(1))) * float(m.group(2)) / 3600
 
 
 def status():
     p = plan()
     stuck = blocked(p, states_of(p))
+    gates = {lane: at_the_gate(p, lane) for lane in p["lanes"]}
+    if any(gates.values()):
+        print("문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다")
+        for lane, words in gates.items():
+            print(f"  {lane:<9} {words}")
+        if p.get("times"):
+            print(p["times"])
     for lane, names in p["lanes"].items():
         f = OUT / "lanes" / f"{lane}.json"
         q = read(f) if f.is_file() else dict(status="NEW")
@@ -650,11 +838,12 @@ def status():
             line = f"  {name:<16} {rec['status']:<11} {spent / 60:7.1f} 분" + (f" · {len(rec['attempts'])} 번에 나눠" if len(rec["attempts"]) > 1 else "")
             if rec["status"] == "RUNNING":
                 words = [w for w in last_words(OUT / "logs" / rec["attempts"][-1]["log"]).splitlines() if w.strip()]
-                line += f" · {rec['attempts'][-1]['started']} 부터" + (f"\n      {words[-1][:150]}" if words else "")
-            elif rec["status"] == "FAILED":
+                left = hours_left(words[-1] if words else "", p["items"][name].get("about_steps"))
+                line += f" · {rec['attempts'][-1]['started']} 부터" + (f"\n      {words[-1][:150]}" if words else "") + (f"\n      지금 빠르기면 누르기 끝까지 약 {left:.1f} 시간 더 [추정]" if left else "")
+            elif rec["status"] in STOPPED:
                 line += " · " + rec.get("why", "").replace("\n", " ")[-150:]
             elif name in stuck:
-                line += " · 앞의 것이 실패해 시작하지 않음"
+                line += " · 문이 닫혀 시작하지 않음" if shut_gates(p, lane) else " · 앞의 것이 실패해 시작하지 않음"
             print(line)
 
 
@@ -698,7 +887,7 @@ def write_clock(path, seen):
     import taichi as ti
     each = sorted(t / n for n, t in seen["runs"])
     n, total = sum(q for q, _ in seen["runs"]), sum(t for _, t in seen["runs"])
-    write(path, dict(arch=str(getattr(getattr(ti, "cfg", None), "arch", None)).split(".")[-1], points=seen["points"], steps=n, engine_s=total, median_s_per_step=each[len(each) // 2] if each else None,
+    write(path, dict(arch=str(getattr(getattr(ti, "cfg", None), "arch", None)).split(".")[-1], fast_math=fast_math_here(), points=seen["points"], steps=n, engine_s=total, median_s_per_step=each[len(each) // 2] if each else None,
                      tenth_and_ninetieth_percentile=[each[len(each) // 10], each[(9 * len(each)) // 10]] if each else None, wall_s=time.perf_counter() - seen["t0"]))
 
 
@@ -712,7 +901,9 @@ def load_script(path):
 def problem(script, clock, change, rest):
     sys.path.insert(0, str(PROBLEMS))
     import common
-    seen = watch(common.engine(), places=script == "v3_spheres.py")
+    seen, write0 = watch(common.engine(), places=script == "v3_spheres.py"), common.write
+    arithmetic(common.engine())
+    common.write = lambda *a, **k: write0(*a, **k, fast_math=fast_math_here())
     mod = load_script(PROBLEMS / script)
     for q in change:
         k, v = q.split("=", 1)
@@ -743,6 +934,7 @@ def bed(old_rule, clock, rest):
     sys.path.insert(0, str(CODE / "scripts"))
     import suyoung_3d_engine_v2 as eng
     seen = watch(eng)
+    arithmetic(eng)
     if old_rule:
         choose_old_rule(eng)
     try:
@@ -806,7 +998,7 @@ def pack(target, partial=False):
         print(of_another_plan())
         return 1
     state, stuck = states_of(p), blocked(p, states_of(p))
-    left, failed = [name for name, q in state.items() if not q in FINISHED + ("FAILED",) and name not in stuck], [name for name, q in state.items() if q == "FAILED"]
+    left, failed, not_met = [name for name, q in state.items() if not q in FINISHED + STOPPED and name not in stuck], *([name for name, q in state.items() if q == word] for word in STOPPED)
     if left and not partial:
         print(f"NOT_FINISHED (덜 끝남): {' '.join(left)}")
         return 1
@@ -816,7 +1008,7 @@ def pack(target, partial=False):
             text = p1.read_text(errors="replace")
             files[str(p1.relative_to(RUN))] = text if p1.name == "plan.json" else clean(text, words)
     states = [dict(q, item=name) for name in p["items"] for q in ledger(name)["states"]]
-    files["MANIFEST.json"] = json.dumps(dict(label=p["label"], physics_result=False, stage=p["stage"], made=now(), complete=not left, left=left, failed=failed, blocked=stuck, plan_sha256=sha256(RUN / "plan.json"),
+    files["MANIFEST.json"] = json.dumps(dict(label=p["label"], physics_result=False, stage=p["stage"], made=now(), complete=not left, left=left, failed=failed, not_met=not_met, blocked=stuck, plan_sha256=sha256(RUN / "plan.json"),
                                              runner_sha256=sha256(__file__), states_left_on_the_server=states), indent=1) + "\n"
     leaks = [name for name, text in files.items() if not clean(name, words) == name or not clean(text, words) == text]
     if leaks:
@@ -836,7 +1028,8 @@ def pack(target, partial=False):
             ti.size, ti.mode, ti.mtime = len(data), 0o644, int(time.time())
             tf.addfile(ti, io.BytesIO(data))
     os.replace(beside, target)
-    print(f"PACKED {Path(target).name} · 파일 {len(files)} 개 · {Path(target).stat().st_size / 1e6:.1f} MB · sha256 {sha256(target)}" + (f" · 덜 끝남: {' '.join(left)}" if left else "") + (f" · 실패: {' '.join(failed)}" if failed else ""))
+    print(f"PACKED {Path(target).name} · 파일 {len(files)} 개 · {Path(target).stat().st_size / 1e6:.1f} MB · sha256 {sha256(target)}" + (f" · 덜 끝남: {' '.join(left)}" if left else "") + (f" · 실패: {' '.join(failed)}" if failed else "")
+          + (f" · 문을 못 넘음: {' '.join(not_met)}" if not_met else ""))
     return 0
 
 
@@ -875,6 +1068,10 @@ def main(argv=None):
         if of_another_plan():
             print("  ⛔ " + of_another_plan(), file=sys.stderr)
             return 1
+        p = plan()
+        for lane in [] if a.retry else p["lanes"]:
+            if shut_gates(p, lane):
+                print(f"  ⛔ {lane}: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)", file=sys.stderr)
         print(" ".join(open_lanes(a.retry)))
         return 0
     if a.cmd == "status":
@@ -902,21 +1099,29 @@ cat > "$GPU2_DIR/plan.json" <<'GPU2_PLAN_JSON_END'
  "arch": "cuda",
  "versions": ["3.10", "1.26.4", "1.7.3"],
  "memory_mib": 12000,
- "code": {"commit": "e51fbfe62e7e262e6e5b45f707133614f8d79105", "files": {"scripts/suyoung_3d_engine_v2.py": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/test_suyoung_3d_engine_v2.py": "a67c132c4114f468e12d61bcd69a379121b43a347084590aac69c99295305665", "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645", "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4", "docs/reviews/suyoung_u6c_friction_candidate_20261122/manufactured_sliding.py": "cc07f01fa821085a319624764bff1bbad819dd2ad8fcf350dd82a9d92d5993a5", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/edge_model.py": "e5f98f8049ba633cbbef3d2a63a686e16c3568121e40883ab99fb8ce70c4503e", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v2_block.py": "b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v3_spheres.py": "0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v7_numbering.py": "d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6"}},
+ "code": {"commit": "e51fbfe62e7e262e6e5b45f707133614f8d79105", "files": {"scripts/suyoung_3d_engine_v2.py": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/test_suyoung_3d_engine_v2.py": "a67c132c4114f468e12d61bcd69a379121b43a347084590aac69c99295305665", "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645", "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4", "docs/reviews/suyoung_u6c_friction_candidate_20261122/manufactured_sliding.py": "cc07f01fa821085a319624764bff1bbad819dd2ad8fcf350dd82a9d92d5993a5", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/edge_model.py": "e5f98f8049ba633cbbef3d2a63a686e16c3568121e40883ab99fb8ce70c4503e", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v2_block.py": "b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v3_spheres.py": "0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v7_numbering.py": "d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv": "52e9e7c4929cb7c0f0d00b8ec6d5d41e34a6e60c7da6e6819def6d7772315eb1"}},
+ "times": "시간 [추정] — 팔 하나 약 2.7 시간 (블록 1 에서 잰 걸음마다 48.7 ms × 20 만 걸음).  정밀한 셈이면 많아야 그 1.5 배로 친다 (GPU 에서 잰 적 없음)",
  "lanes": {
-  "base": ["num_base", "num_base_open", "num_base_open0", "springback"],
-  "again": ["num_again"],
-  "renumber": ["num_renumber"],
-  "shake": ["num_shake"]
+  "base": ["gate_v0_base", "gate_v2", "gate_v3", "gate_small", "num_base", "num_base_open", "num_base_open0", "springback"],
+  "again": ["gate_v0_again", "num_again"],
+  "renumber": ["gate_v0_renumber", "num_renumber"],
+  "shake": ["gate_v0_shake", "num_shake"]
  },
  "items": {
-  "num_base": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}},
-  "num_base_open": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "unload", "--gpu-mem-gb", "9", "--damp-unload", "0.05"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "after": ["num_base"], "name": "num_base"},
-  "num_base_open0": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "unload", "--gpu-mem-gb", "9", "--damp-unload", "0"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "after": ["num_base"], "opens": "num_base"},
-  "springback": {"kind": "springback", "after": ["num_base_open", "num_base_open0"], "held": "num_base", "opened": ["num_base", "num_base_open0"], "of": {"cells_per_d_se": 8, "seed": 101}},
-  "num_again": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}},
-  "num_renumber": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9", "--renumber", "1"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8, "renumbered": 1}},
-  "num_shake": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9", "--shake", "1"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8, "shaken": 1}}
+  "gate_v0_base": {"kind": "problem", "script": "v0_flight.py", "args": [], "cpu": "v0_flight", "gate": true, "env": {"TI_FAST_MATH": "0"}},
+  "gate_v2": {"kind": "problem", "script": "v2_block.py", "args": ["--wall-touch", "local_gap"], "cpu": "v2_block_16c_wall-local_gap", "gate": true, "env": {"TI_FAST_MATH": "0"}},
+  "gate_v3": {"kind": "problem", "script": "v3_spheres.py", "args": ["--problem", "two", "--cells", "24", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.01", "--depth-cells", "4.2", "--unload"], "cpu": "v3_two_24c_pair-local_gap_wall-local_gap_unload", "gate": true, "env": {"TI_FAST_MATH": "0"}},
+  "gate_small": {"kind": "problem", "script": "v7_numbering.py", "args": ["--run", "base", "--touch", "local_gap", "--wall-touch", "local_gap"], "cpu": "v7_base_pair-local_gap_wall-local_gap", "gate": true, "cpu_file": "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv", "env": {"TI_FAST_MATH": "0"}},
+  "gate_v0_again": {"kind": "problem", "script": "v0_flight.py", "args": [], "cpu": "v0_flight", "gate": true, "env": {"TI_FAST_MATH": "0"}},
+  "gate_v0_renumber": {"kind": "problem", "script": "v0_flight.py", "args": [], "cpu": "v0_flight", "gate": true, "env": {"TI_FAST_MATH": "0"}},
+  "gate_v0_shake": {"kind": "problem", "script": "v0_flight.py", "args": [], "cpu": "v0_flight", "gate": true, "env": {"TI_FAST_MATH": "0"}},
+  "num_base": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "env": {"TI_FAST_MATH": "0"}, "about_steps": 200000},
+  "num_base_open": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "unload", "--gpu-mem-gb", "9", "--damp-unload", "0.05"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "after": ["num_base"], "name": "num_base", "env": {"TI_FAST_MATH": "0"}},
+  "num_base_open0": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "unload", "--gpu-mem-gb", "9", "--damp-unload", "0"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "after": ["num_base"], "opens": "num_base", "env": {"TI_FAST_MATH": "0"}},
+  "springback": {"kind": "springback", "after": ["num_base_open", "num_base_open0"], "held": "num_base", "opened": ["num_base", "num_base_open0"], "of": {"cells_per_d_se": 8, "seed": 101}, "env": {"TI_FAST_MATH": "0"}},
+  "num_again": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8}, "env": {"TI_FAST_MATH": "0"}, "about_steps": 200000},
+  "num_renumber": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9", "--renumber", "1"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8, "renumbered": 1}, "env": {"TI_FAST_MATH": "0"}, "about_steps": 200000},
+  "num_shake": {"kind": "bed", "args": ["--cells", "8", "--seed", "101", "--lx", "20", "--ly", "20", "--lz", "18", "--d-am", "6", "--n-am", "16", "--touch", "local_gap", "--wall-touch", "local_gap", "--mach", "0.0025", "--target-gpa", "0.30", "--hold-steps", "400", "--damp-hold", "0.05", "--stop-after", "hold", "--gpu-mem-gb", "9", "--shake", "1"], "bed": {"kind": "packing", "n_am": 16, "n_se": 2555, "seed": 101, "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c", "cells_per_d_se": 8, "shaken": 1}, "env": {"TI_FAST_MATH": "0"}, "about_steps": 200000}
  }
 }
 GPU2_PLAN_JSON_END
@@ -988,9 +1193,9 @@ if os.environ.get("OUT_JSON"):
         json.dump(dict(label="DEVELOPMENT_DATA_ONLY / OLD_YIELD_UPDATE_ALONE", physics_result=False, arch=str(ti.cfg.arch).split(".")[-1], steps=STEPS, e_gpa=E, nu=nu, yield_gpa=sy, points=int(ok.sum()),
                        yielding_steps_per_point=float(h[ok].mean()), drift_of_ln_det_f_per_yielding_step=float(np.mean(d[ok] / h[ok])), spread_between_points=float(np.std(d[ok] / h[ok])), bulk_modulus_gpa=K), fh, indent=1)
 GPU2_VOLUME_UNIT_ARCH_PY_END
-GPU2_SUMS='932ab217298abb38ffa104670185756a  gpu2_tool.sh
+GPU2_SUMS='9ce3d10eec124aff5772d8b6cbe495ad  gpu2_tool.sh
 0e425e221c66c6f0bacb89695b35b401  gpu2_job.sh
-3fa42313cda35bebcb08e91966f3118c  gpu2_run.py
-68eefd048dc2b0b9cef859db07606d1b  plan.json
+c7b9b530205177d102ab7e03dd2ff8e4  gpu2_run.py
+07dcb1af43c5b3b9daf633500601a61a  plan.json
 5da14d9e78df826be8fcd415cc5faa5d  volume_unit_arch.py'
 if (cd "$GPU2_DIR" && printf '%s\n' "$GPU2_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$GPU2_REPO" > "$GPU2_DIR/code_source.txt"; bash "$GPU2_DIR/gpu2_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

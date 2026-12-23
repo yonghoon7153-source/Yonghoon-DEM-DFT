@@ -253,7 +253,7 @@ class Blocks(Temp):
             self.assertIn("md5sum -c", last)
             self.assertRegex(last, r'gpu2_tool\.sh" check;')
             self.assertNotIn("start", last)                                                 # a block never submits
-            self.assertLess(len(text.encode()), 70_000)
+            self.assertLess(len(text.encode()), 80_000)
 
     def test_lint_sees_what_must_not_be_there(self):
         good = "echo a\n"
@@ -488,6 +488,7 @@ class Paste(Temp):
         self.assertIn("계정 GPU 자리 없음", r.stdout)                                            # four at once do not fit; two do
         r = c.tool(2, "start --block1-seen base shake", FAKE_SQUEUE_MORE="x|other|RUNNING|rtx3090-5|20|1|gres/gpu:rtx3090:2")
         self.assertEqual([q.split()[-3:] for q in c.calls("sbatch")], [["--job-name=eng2b_base", "gpu2_job.sh", "base"], ["--job-name=eng2b_shake", "gpu2_job.sh", "shake"]], r.stdout)
+        self.assertIn("'문' 네 줄을 먼저 본다", r.stdout)
         r = c.tool(2, "start --block1-seen")
         self.assertEqual([q.split()[-1] for q in c.calls("sbatch")], ["base", "shake", "again", "renumber"])
         said = c.tool(2, "status").stdout
@@ -801,9 +802,11 @@ class Runner(Temp):
             said = self.call("status")[1]
             self.assertRegex(said, r"(?m)^  x +⛔ 못 넘음 .*운동량의 변화 " + ("5\\.2e-05" if bad == "5.2e-5" else "nan") + r".*1e-05.*등록 침대는 시작하지 않았다")
             self.assertRegex(said, r"(?m)^  y +– 아직")
+            self.assertRegex(said, r"(?m)^  one +NEW .*문이 닫혀 시작하지 않음")
             r = subprocess.run([sys.executable, "-B", "-c", self.go, "lanes"], cwd=self.run_, capture_output=True, text=True)
             self.assertEqual(r.stdout, "y\n")                                                                 # closed is closed: the same line starts nothing there
             self.assertIn("x: 문을 못 넘어 닫혀 있음", r.stderr)
+            self.assertNotIn("retry", r.stderr)                                                               # asking again and again until it passes is not for the person at the screen
             self.assertEqual(self.call("job", "x")[0], rn.SHUT)
             self.assertEqual(len(self.item("gate")["attempts"]), 1)
         self.assertEqual(self.call("job", "y")[0], 0)                                                         # the other lane has a gate of its own
@@ -1105,6 +1108,7 @@ class Judge(Temp):
         self.assertEqual([k for k, v in met.items() if v is False], ["V0 운동량의 변화 · again"])
         self.assertIn("again: 문을 못 넘어 등록 침대를 시작하지 않았다", text)
         self.assertNotIn("번호만 바꾼 짝", text)                                                                # there are no four beds to compare
+        self.assertIn("문이 닫혔거나 앞의 것이 실패해 시작하지 않은 것: num_again", text)
         self.assertIn("| num_base (", text)                                                                   # what did run is shown
         met, text, _ = self.judged(2, gate_not_met("base"))
         self.assertIs(met["V0 운동량의 변화 · base"], False)
@@ -1532,7 +1536,7 @@ class EndToEnd(Temp):
         """The ball of the job 'again' first gets the momentum of block 1: its gate stays shut, the others go through, and the return is whole and can be judged.
         Then that gate is asked again."""
         go = " --block1-seen"
-        run, tgz, cuts = self.through(2, go, [45, 330, 60, 55, 60, 55] + [70] * 12, FAKE_BAD_MOMENTUM="again")
+        run, tgz, cuts = self.through(2, go, [60, 200, 100, 60, 60, 60, 60] + [90] * 12, FAKE_BAD_MOMENTUM="again")       # cut at a gate, in the small bed, in the beds
         self.assertGreaterEqual(cuts, 3, "\n".join(self.said))
         item = lambda q: json.loads((run / f"out/items/{q}.json").read_text())
         seen = "\n".join(self.said)
