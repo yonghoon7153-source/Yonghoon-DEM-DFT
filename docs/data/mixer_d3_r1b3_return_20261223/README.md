@@ -1,7 +1,7 @@
 # 믹서 D3 탐색 팔 R1_B3 — 회수 영수증 (2026-12-23 · 보정 전 탐색 · 미보정 · 개발 자료 · 판정 아님)
 
 > **무엇** — 등록 (`docs/reviews/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md` · 핀 `96e5584c6`) 한 짝의 끝 확인과 회수 기록이다.  **혼합 · 군집 · 접촉 값은 아직 계산하지도 열지도 않았다.**  표지 = `DEVELOPMENT_DATA_ONLY` · `PRECAL_MAP` · `NOT_A_VERDICT` · 지도 `precal-map-1104`.
-> **어디서** — 1저자가 ibb 에서 `endcheck` · `collect` 를 돌리고 `d3_r1b3_return.tar.gz` (sha256 `bc3da62371db2d1114ca9ff2a0d0490f81e1bd7781aa1c58e7ab37b9fb6b0e73` · 28 항목 · 경로 이탈과 링크 0 · 안의 `SHA256SUMS` 27 줄 모두 맞음) 를 올렸다.  덤프 (팔마다 234 장 · 약 5.6 GB) 와 restart 는 서버에만 있다.
+> **어디서** — 1저자가 ibb 에서 `endcheck` · `collect` 를 돌리고 `d3_r1b3_return.tar.gz` (sha256 `bc3da62371db2d1114ca9ff2a0d0490f81e1bd7781aa1c58e7ab37b9fb6b0e73` · 28 항목 · 경로 이탈과 링크 0 · 안의 `SHA256SUMS` 27 줄 모두 맞음) 를 올렸다.  덤프 (팔마다 234 장 · 약 5.1 GB · 처음에 5.6 GB 로 적은 것은 틀렸다 = 채우기 전 장이 작다) 와 restart 는 서버에만 있다.
 > **가린 것** — 집 경로 · 계정 이름.  파일마다 원본과 사본의 sha256 = `MASKED.tsv`.
 
 ## 1. 끝 확인
@@ -21,7 +21,7 @@
 
 ## 2. 다음
 
-1. **판독** — 관측기 `scripts/mixer_precal_map_readout.py` 를 ibb 에서 돌린다 (덤프가 거기 있다).  판정 범주 · 문턱은 없다.  블록은 준비 중.
+1. **판독** — 관측기 `scripts/mixer_precal_map_readout.py` 를 ibb 에서 돌린다 (덤프가 거기 있다).  판정 범주 · 문턱은 없다.  ✅ 블록 = `docs/reviews/mixer_d3_exploration_arm_launch_20261221/readout_block/` (실행 = 1저자).
 2. 판독 값을 지도 (R1_B1 · R1_B2 옆) 에 적은 뒤, 실험 승인 요청 글을 쓴다 (원장 `SELF-254`).
 
 ## 3. 말하지 않을 것
