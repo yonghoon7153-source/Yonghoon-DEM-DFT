@@ -3440,6 +3440,93 @@
     return true;
   }
 
+  // R23-P2-01/P2-02/P2-03: 동 경계 캐시 읽기·이웃-격리 복제·제거·병합·소유권 검증을 단일 예외-격리 헬퍼로 통일!
+  function safeReadDongCacheEntry(mapObj, kbCode) {
+    if (!mapObj || typeof mapObj !== "object" || !kbCode) return { present: false, ok: false, value: null };
+    let hasKey = false;
+    try {
+      hasKey = Object.prototype.hasOwnProperty.call(mapObj, kbCode);
+    } catch (_) {
+      return { present: false, ok: false, value: null };
+    }
+    if (!hasKey) return { present: false, ok: false, value: null };
+    try {
+      return { present: true, ok: true, value: mapObj[kbCode] };
+    } catch (_) {
+      return { present: true, ok: false, value: null };
+    }
+  }
+
+  function safeCloneDongCacheWithout(mapObj, omitKey) {
+    const next = {};
+    if (!mapObj || typeof mapObj !== "object") return next;
+    let keys = [];
+    try {
+      keys = Object.keys(mapObj);
+    } catch (_) {
+      return next;
+    }
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (omitKey != null && k === omitKey) continue;
+      try {
+        next[k] = mapObj[k];
+      } catch (_) {
+        // 이웃 키의 예외 게터가 다른 정상 항목·제거·병합 경로를 중단시키지 않도록 완전 격리!
+      }
+    }
+    return next;
+  }
+
+  function safeDropDongCacheKey(isGg, key) {
+    const cur = isGg ? state.gyeonggiDongs : state.seoulDongs;
+    if (!cur || typeof cur !== "object" || !key) return;
+    let hasKey = false;
+    try {
+      hasKey = Object.prototype.hasOwnProperty.call(cur, key);
+    } catch (_) {
+      hasKey = false;
+    }
+    if (!hasKey) return;
+    try {
+      delete cur[key];
+    } catch (_) {
+      const cleaned = safeCloneDongCacheWithout(cur, key);
+      if (isGg) state.gyeonggiDongs = cleaned;
+      else state.seoulDongs = cleaned;
+    }
+  }
+
+  function safeMergeDongCache(prevMap, sanitized) {
+    const next = safeCloneDongCacheWithout(prevMap, null);
+    if (sanitized && typeof sanitized === "object") {
+      Object.keys(sanitized).forEach((k) => {
+        next[k] = sanitized[k];
+      });
+    }
+    return next;
+  }
+
+  function resolveOwnedDongPolys(candMap, kbCode) {
+    if (!kbCode) return null;
+    const isGg = kbCode.startsWith("41");
+    const liveCache = isGg ? state.gyeonggiDongs : state.seoulDongs;
+    const liveEnt = safeReadDongCacheEntry(liveCache, kbCode);
+    if (!liveEnt.ok || !liveEnt.value) {
+      if (liveEnt.present) safeDropDongCacheKey(isGg, kbCode);
+      return null;
+    }
+    if (candMap && candMap !== liveCache) {
+      const candEnt = safeReadDongCacheEntry(candMap, kbCode);
+      if (!candEnt.ok || candEnt.value !== liveEnt.value) return null;
+    }
+    if (!isValidSeoulDongList(liveEnt.value, kbCode)) {
+      safeDropDongCacheKey(isGg, kbCode);
+      return null;
+    }
+    return liveEnt.value;
+  }
+
   function evictInvalidDongCaches() {
     // R21-P2-01 + R22-P2-05: 비설정(non-configurable) 속성 삭제 예외·변이 게터를 모두 차단하기 위해 유효 항목만 새 맵으로 원자 교체!
     const rebuildValidCache = (map) => {
@@ -4340,28 +4427,24 @@
     if (!hasFreshDongManifest(needSeoulKb)) return null;
     const isValidByGu = (obj) => {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
-      const keys = Object.keys(obj);
-      if (!keys.length) return false;
       if (needSeoulKb) {
-        return isValidSeoulDongList(obj[needSeoulKb], needSeoulKb);
+        const ent = safeReadDongCacheEntry(obj, needSeoulKb);
+        if (!ent.ok || !ent.value) return false;
+        return isValidSeoulDongList(ent.value, needSeoulKb);
       }
-      return keys.some((k) => isValidSeoulDongList(obj[k], k));
+      let keys = [];
+      try { keys = Object.keys(obj); } catch (_) { return false; }
+      if (!keys.length) return false;
+      return keys.some((k) => {
+        const ent = safeReadDongCacheEntry(obj, k);
+        return Boolean(ent.ok && ent.value && isValidSeoulDongList(ent.value, k));
+      });
     };
     if (!forceReload && isValidByGu(state.seoulDongs)) {
       return state.seoulDongs;
     }
-    if (needSeoulKb && state.seoulDongs && Object.prototype.hasOwnProperty.call(state.seoulDongs, needSeoulKb)) {
-      let okS = false;
-      try { okS = isValidSeoulDongList(state.seoulDongs[needSeoulKb], needSeoulKb); } catch (_) { okS = false; }
-      if (!okS) {
-        try {
-          delete state.seoulDongs[needSeoulKb];
-        } catch (_) {
-          const nextS = {};
-          Object.keys(state.seoulDongs).forEach((k) => { if (k !== needSeoulKb) nextS[k] = state.seoulDongs[k]; });
-          state.seoulDongs = nextS;
-        }
-      }
+    if (needSeoulKb) {
+      safeDropDongCacheKey(false, needSeoulKb);
     }
     const validateAndMerge = (d) => {
       if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
@@ -4375,8 +4458,8 @@
         }
       });
       if (validCount > 0 && (!needSeoulKb || Boolean(sanitized[needSeoulKb]))) {
-        const prev = !forceReload && state.seoulDongs && typeof state.seoulDongs === "object" ? state.seoulDongs : {};
-        state.seoulDongs = Object.assign({}, prev, sanitized);
+        const prev = !forceReload && state.seoulDongs && typeof state.seoulDongs === "object" ? state.seoulDongs : null;
+        state.seoulDongs = safeMergeDongCache(prev, sanitized);
         return state.seoulDongs;
       }
       return null;
@@ -4429,26 +4512,24 @@
     if (!hasFreshDongManifest(needGgKb)) return null;
     const isValidByGu = (obj) => {
       if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
-      const keys = Object.keys(obj);
+      if (needGgKb) {
+        const ent = safeReadDongCacheEntry(obj, needGgKb);
+        if (!ent.ok || !ent.value) return false;
+        return isValidSeoulDongList(ent.value, needGgKb);
+      }
+      let keys = [];
+      try { keys = Object.keys(obj); } catch (_) { return false; }
       if (!keys.length) return false;
-      if (needGgKb) return isValidSeoulDongList(obj[needGgKb], needGgKb);
-      return keys.some((k) => isValidSeoulDongList(obj[k], k));
+      return keys.some((k) => {
+        const ent = safeReadDongCacheEntry(obj, k);
+        return Boolean(ent.ok && ent.value && isValidSeoulDongList(ent.value, k));
+      });
     };
     if (!forceReload && isValidByGu(state.gyeonggiDongs)) {
       return state.gyeonggiDongs;
     }
-    if (needGgKb && state.gyeonggiDongs && Object.prototype.hasOwnProperty.call(state.gyeonggiDongs, needGgKb)) {
-      let okG = false;
-      try { okG = isValidSeoulDongList(state.gyeonggiDongs[needGgKb], needGgKb); } catch (_) { okG = false; }
-      if (!okG) {
-        try {
-          delete state.gyeonggiDongs[needGgKb];
-        } catch (_) {
-          const nextG = {};
-          Object.keys(state.gyeonggiDongs).forEach((k) => { if (k !== needGgKb) nextG[k] = state.gyeonggiDongs[k]; });
-          state.gyeonggiDongs = nextG;
-        }
-      }
+    if (needGgKb) {
+      safeDropDongCacheKey(true, needGgKb);
     }
     const validateAndMerge = (d) => {
       if (!d || !d.by_gu || typeof d.by_gu !== "object" || Array.isArray(d.by_gu)) return null;
@@ -4462,8 +4543,8 @@
         }
       });
       if (validCount > 0 && (!needGgKb || Boolean(sanitized[needGgKb]))) {
-        const prev = !forceReload && state.gyeonggiDongs && typeof state.gyeonggiDongs === "object" ? state.gyeonggiDongs : {};
-        state.gyeonggiDongs = Object.assign({}, prev, sanitized);
+        const prev = !forceReload && state.gyeonggiDongs && typeof state.gyeonggiDongs === "object" ? state.gyeonggiDongs : null;
+        state.gyeonggiDongs = safeMergeDongCache(prev, sanitized);
         return state.gyeonggiDongs;
       }
       return null;
@@ -6944,19 +7025,8 @@
         state.peekDongMsg = null;
         state.clearActivePeek = null;
         if (seoulDongPolys != null && detail && detail.kb_code) {
-          const dropKey = (mapObj, k) => {
-            if (!mapObj || typeof mapObj !== "object" || !Object.prototype.hasOwnProperty.call(mapObj, k)) return mapObj;
-            try {
-              delete mapObj[k];
-              return mapObj;
-            } catch (_) {
-              const copy = {};
-              Object.keys(mapObj).forEach((ok) => { if (ok !== k) copy[ok] = mapObj[ok]; });
-              return copy;
-            }
-          };
-          if (state.seoulDongs) state.seoulDongs = dropKey(state.seoulDongs, detail.kb_code);
-          if (state.gyeonggiDongs) state.gyeonggiDongs = dropKey(state.gyeonggiDongs, detail.kb_code);
+          safeDropDongCacheKey(false, detail.kb_code);
+          safeDropDongCacheKey(true, detail.kb_code);
         }
       }
       if (container.classList) {
@@ -7465,20 +7535,22 @@
       detail = res[0];
       districtDongsMap = res[1];
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
-      // R17-P1-01/P1-02 + R18-P1-03 + R20-P1-03: 사전검사 실패 여부와 무관하게 최종 커밋 전 최신 지오 유효성·진행 중 지오·세대 상승을 모두 재평가해 행정동 누락 0건!
+      // R17-P1-01/P1-02 + R18-P1-03 + R20-P1-03 + R23-P2-01/P2-03: 라이브 캐시 소유권·예외 격리 단일 조회로 축출된 구 배열 재바인딩 및 5회차 게터 예외 차단!
       for (let syncTry = 0; syncTry < 4; syncTry++) {
+        let ownedNow = districtDongsMap ? resolveOwnedDongPolys(districtDongsMap, kbCode) : null;
         if (
           detail &&
-          (!districtDongsMap || !isValidSeoulDongList(districtDongsMap[kbCode], kbCode)) &&
+          !ownedNow &&
           state.geoPromise &&
           (!isActiveGeoValidated(state.geo) || !hasFreshDongManifest(kbCode))
         ) {
           await awaitLatestGeoForActiveConsumer(ctrl.signal, false);
           if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
+          ownedNow = districtDongsMap ? resolveOwnedDongPolys(districtDongsMap, kbCode) : null;
         }
         if (
           detail &&
-          (!districtDongsMap || !isValidSeoulDongList(districtDongsMap[kbCode], kbCode)) &&
+          !ownedNow &&
           isActiveGeoValidated(state.geo) &&
           hasFreshDongManifest(kbCode) &&
           state.geo !== dongAttemptedGeo
@@ -7487,6 +7559,7 @@
           districtDongsMap = await ensureDistrictDongs(ctrl.signal, kbCode);
           if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted) return;
           dongAttemptedGeo = (state.geo && state.geo === geoForTry && isActiveGeoValidated(state.geo)) ? state.geo : null;
+          ownedNow = districtDongsMap ? resolveOwnedDongPolys(districtDongsMap, kbCode) : null;
         }
         if (detail && !detailMatchesConfirmedRelease(detail)) {
           detail = await loadRegionDetail(kbCode, ctrl.signal, false);
@@ -7495,7 +7568,7 @@
         }
         if (
           detail &&
-          (!districtDongsMap || !isValidSeoulDongList(districtDongsMap[kbCode], kbCode)) &&
+          !ownedNow &&
           state.geoPromise &&
           (!isActiveGeoValidated(state.geo) || !hasFreshDongManifest(kbCode))
         ) {
@@ -7562,7 +7635,7 @@
       return;
     }
 
-    const seoulPolys = districtDongsMap && isValidSeoulDongList(districtDongsMap[kbCode], kbCode) ? districtDongsMap[kbCode] : null;
+    const seoulPolys = districtDongsMap ? resolveOwnedDongPolys(districtDongsMap, kbCode) : null;
     const verd = budgetVerdict(detail.sale_eok, detail.reg_status);
     const wowVal = detail.wow_sale_pct;
     const jWowVal = detail.wow_jeonse_pct;
@@ -7743,7 +7816,7 @@
           openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
           return;
         }
-        const nextPolys = reloaded && isValidSeoulDongList(reloaded[kbCode], kbCode) ? reloaded[kbCode] : null;
+        const nextPolys = reloaded ? resolveOwnedDongPolys(reloaded, kbCode) : null;
         if (nextPolys) {
           activeSeoulPolys = nextPolys;
           activeSeoulPolysSig = getDongManifestSig(kbCode);
@@ -7821,9 +7894,10 @@
       if (drawer.hidden) return false;
       const newSig = getDongManifestSig(kbCode);
       const cacheMapNow = kbCode.startsWith("41") ? state.gyeonggiDongs : state.seoulDongs;
+      const liveEntNow = activeSeoulPolys ? safeReadDongCacheEntry(cacheMapNow, kbCode) : null;
       const backingEvicted = Boolean(
         activeSeoulPolys &&
-        (!cacheMapNow || !Object.prototype.hasOwnProperty.call(cacheMapNow, kbCode) || cacheMapNow[kbCode] !== activeSeoulPolys)
+        (!liveEntNow || !liveEntNow.ok || liveEntNow.value !== activeSeoulPolys)
       );
       const needsClear = Boolean(
         activeSeoulPolys &&
@@ -7889,7 +7963,7 @@
             openRegionDrawer(kbCode, state.selectedDongName, state.selectedComplexName, state.lastFocusTrigger, { preserveInteractiveState: true });
             return;
           }
-          const validAuto = autoLoaded && isValidSeoulDongList(autoLoaded[kbCode], kbCode) ? autoLoaded[kbCode] : null;
+          const validAuto = autoLoaded ? resolveOwnedDongPolys(autoLoaded, kbCode) : null;
           if (validAuto) {
             activeSeoulPolys = validAuto;
             activeSeoulPolysSig = getDongManifestSig(kbCode);
@@ -7946,34 +8020,22 @@
           const isGgKb = kbCode.startsWith("41");
           const cacheMap = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
           let curPolys = activeSeoulPolys;
-          if (!curPolys && cacheMap && Object.prototype.hasOwnProperty.call(cacheMap, kbCode)) {
-            let validCached = false;
-            let cachedVal = null;
-            try {
-              cachedVal = cacheMap[kbCode];
-              validCached = isValidSeoulDongList(cachedVal, kbCode);
-            } catch (_) {
-              validCached = false;
-            }
-            if (validCached) {
-              curPolys = cachedVal;
-              activeSeoulPolys = curPolys;
-              activeSeoulPolysSig = curSig;
-              if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
-                state.activeDrawerRelease.manifestSig = activeSeoulPolysSig;
-              }
-              const slotEl = document.getElementById("re-dongs-fallback-slot");
-              if (slotEl) slotEl.innerHTML = "";
-              const oldBtn = document.getElementById("re-dongs-retry-btn");
-              if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
-            } else {
-              try {
-                delete cacheMap[kbCode];
-              } catch (_) {
-                const copyM = {};
-                Object.keys(cacheMap).forEach((k) => { if (k !== kbCode) copyM[k] = cacheMap[k]; });
-                if (isGgKb) state.gyeonggiDongs = copyM;
-                else state.seoulDongs = copyM;
+          if (!curPolys && cacheMap) {
+            const tabEnt = safeReadDongCacheEntry(cacheMap, kbCode);
+            if (tabEnt.present) {
+              if (tabEnt.ok && tabEnt.value && isValidSeoulDongList(tabEnt.value, kbCode)) {
+                curPolys = tabEnt.value;
+                activeSeoulPolys = curPolys;
+                activeSeoulPolysSig = curSig;
+                if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
+                  state.activeDrawerRelease.manifestSig = activeSeoulPolysSig;
+                }
+                const slotEl = document.getElementById("re-dongs-fallback-slot");
+                if (slotEl) slotEl.innerHTML = "";
+                const oldBtn = document.getElementById("re-dongs-retry-btn");
+                if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
+              } else {
+                safeDropDongCacheKey(isGgKb, kbCode);
               }
             }
           }

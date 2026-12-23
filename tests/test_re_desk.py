@@ -6495,6 +6495,167 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             r5P101AMalformedSafe = false;
           }
         }
+
+        // R24 (R23-P2-01): 보류된 보존 새로고침(영통 run 16→17) 도중 3회차 polys 예외로 캐시 축출 시 구 배열 재바인딩 차단(503이면 0+재시도 유지, 200이면 실제 재조회 후 신규 배열 바인딩)!
+        for (const replGgMode of ["gg503", "gg200"]) {
+          const ytBkt24 = allDetails["4111700000"].detail_bucket;
+          const idx16_24 = JSON.parse(JSON.stringify(regionsIdx));
+          idx16_24.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
+          idx16_24.release_tag = "re_run_prev_16";
+          const initGeo24 = JSON.parse(JSON.stringify(geoMain));
+          initGeo24.meta.dong_manifest["1144000000"].geom_hash = "deadbeef";
+          let relCap24, relDet17_24, i24 = 0, g24 = 0, gg24 = 0;
+          const capG24 = new Promise(r => { relCap24 = r; });
+          const detG24 = new Promise(r => { relDet17_24 = r; });
+          const emEvRebind = runEnv({
+            fetch: async (u) => {
+              if (u.includes("/api/re/regions.json")) { i24++; return { ok: true, status: 200, json: async () => (i24 === 1 ? idx16_24 : regionsIdx) }; }
+              if (u.includes("capital_re.json")) {
+                g24++;
+                if (g24 === 1) return { ok: true, status: 200, json: async () => initGeo24 };
+                await capG24;
+                return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+              }
+              if (u.includes("/api/re/details/")) {
+                const bktM = u.match(/details\/([0-9a-f]{2})\.json/);
+                const bk = bktM ? bktM[1] : ytBkt24;
+                if (u.includes(encodeURIComponent(regionsIdx.release_tag))) {
+                  if (bk === ytBkt24) await detG24;
+                  return { ok: true, status: 200, json: async () => detailsByBkt[bk] };
+                }
+                const sh16 = JSON.parse(JSON.stringify(detailsByBkt[bk]));
+                Object.values(sh16).forEach(d => { d.run_id = idx16_24.run_id; d.release_tag = idx16_24.release_tag; });
+                return { ok: true, status: 200, json: async () => sh16 };
+              }
+              if (u.includes("gyeonggi_dongs.json")) {
+                gg24++;
+                if (gg24 === 1) return { ok: true, status: 200, json: async () => gyeonggiDongs };
+                if (replGgMode === "gg503") return { ok: false, status: 503 };
+                return { ok: true, status: 200, json: async () => gyeonggiDongs };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await emEvRebind.win.openReRegionDrawer("4111700000", null, null, null);
+          emEvRebind.win.closeReRegionDrawer();
+          await emEvRebind.win.openReRegionDrawer("1144000000", null, null, null);
+          const mR24 = emEvRebind.doc.getElementById("re-dongs-retry-btn");
+          if (mR24) mR24.dispatch("click");
+          await new Promise(r => setTimeout(r, 15));
+          emEvRebind.win.closeReRegionDrawer();
+          await emEvRebind.win.openReRegionDrawer("4111700000", null, null, null);
+          const evictedArr24 = emEvRebind.win.__RE_STATE.gyeonggiDongs["4111700000"];
+          const ytItem24 = evictedArr24[1];
+          const ytOrig24 = ytItem24.polys;
+          let ytR24 = 0;
+          Object.defineProperty(ytItem24, "polys", {
+            configurable: true,
+            enumerable: true,
+            get() { ytR24++; if (ytR24 === 3) throw new Error("Read 3 fault only"); return ytOrig24; },
+          });
+          const ytTb24 = emEvRebind.doc.querySelector("#re-drawer-dong-tabs .re-dong-tab");
+          if (ytTb24) ytTb24.dispatch("click"); // read 1
+          const pUp24 = emEvRebind.win.retryLoadReRegions(); // confirms run 17, holds detail (runInitialDongs read 2!)
+          await new Promise(r => setTimeout(r, 20));
+          relCap24(); // evictInvalidDongCaches read 3 throws -> evicts Yeongtong -> 12 -> 0!
+          await new Promise(r => setTimeout(r, 25));
+          const midCnt24 = emEvRebind.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          relDet17_24();
+          await pUp24;
+          await new Promise(r => setTimeout(r, 35));
+          const finCnt24 = emEvRebind.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          const liveBound24 = emEvRebind.win.__RE_STATE.getActiveDrawerDongs && emEvRebind.win.__RE_STATE.getActiveDrawerDongs("4111700000");
+          if (replGgMode === "gg503") {
+            if (midCnt24 !== 0 || finCnt24 !== 0 || liveBound24 !== null || !emEvRebind.doc.getElementById("re-dongs-retry-btn")) {
+              r5P101AMalformedSafe = false;
+            }
+          } else {
+            if (midCnt24 !== 0 || gg24 < 2 || finCnt24 !== 12 || !liveBound24 || liveBound24 === evictedArr24 || emEvRebind.win.__RE_STATE.gyeonggiDongs["4111700000"] !== liveBound24) {
+              r5P101AMalformedSafe = false;
+            }
+          }
+        }
+
+        // R24 (R23-P2-02): 이웃 키(4111700000)가 비설정 예외 게터이고 대상 키(4113500000)가 비설정 null이어도 드로어 오픈·재시도·병합 모두 정상 동작(6핀 보존 + 22/22 복구)!
+        {
+          let gg232 = 0;
+          const emNbrThrow = runEnv({
+            fetch: async (u) => {
+              if (u.includes("gyeonggi_dongs.json")) {
+                gg232++;
+                if (gg232 === 1) return { ok: true, status: 200, json: async () => gyeonggiDongs };
+                if (gg232 === 2) return { ok: false, status: 503 };
+                return { ok: true, status: 200, json: async () => gyeonggiDongs };
+              }
+              return undefined;
+            },
+          });
+          await new Promise(r => setTimeout(r, 25));
+          await emNbrThrow.win.openReRegionDrawer("4111700000", null, null, null);
+          emNbrThrow.win.closeReRegionDrawer();
+          Object.defineProperty(emNbrThrow.win.__RE_STATE.gyeonggiDongs, "4111700000", {
+            configurable: false,
+            enumerable: true,
+            get() { throw new Error("Throwing non-configurable neighbor"); },
+          });
+          Object.defineProperty(emNbrThrow.win.__RE_STATE.gyeonggiDongs, "4113500000", {
+            configurable: false,
+            enumerable: true,
+            writable: false,
+            value: null,
+          });
+          await emNbrThrow.win.openReRegionDrawer("4113500000", null, null, null); // gg232=2 (503) -> 6 pins + retry!
+          const pinsOn503 = emNbrThrow.doc.getElementById("re-drawer-minimap").querySelectorAll("[data-pin-complex]").length;
+          const rBtn232 = emNbrThrow.doc.getElementById("re-dongs-retry-btn");
+          if (rBtn232) rBtn232.dispatch("click"); // gg232=3 (200) -> 22/22!
+          await new Promise(r => setTimeout(r, 35));
+          const finPolys232 = emNbrThrow.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+          if (emNbrThrow.doc.getElementById("re-drawer-retry") || pinsOn503 !== 6 || !rBtn232 || gg232 < 3 || finPolys232 !== 22) {
+            r5P101AMalformedSafe = false;
+          }
+        }
+
+        // R24 (R23-P2-03): 요청된 캐시 키 자체(경기 4113500000·서울 1120000000)에 즉시 예외 및 2~5회차 예외 게터를 설치해도 미처리 거부·로딩 고착 0건 및 정상 복구!
+        for (const [kb233, isGg233, expPolys233] of [["4113500000", true, 22], ["1120000000", false, 17]]) {
+          for (const failOnRead of [1, 2, 3, 5]) {
+            const emKeyThrow = runEnv({});
+            await new Promise(r => setTimeout(r, 25));
+            await emKeyThrow.win.openReRegionDrawer(kb233, null, null, null);
+            const mapObj233 = isGg233 ? emKeyThrow.win.__RE_STATE.gyeonggiDongs : emKeyThrow.win.__RE_STATE.seoulDongs;
+            const origArr233 = mapObj233[kb233];
+            emKeyThrow.win.closeReRegionDrawer();
+            let kReads233 = 0;
+            Object.defineProperty(mapObj233, kb233, {
+              configurable: true,
+              enumerable: true,
+              get() {
+                kReads233++;
+                if (kReads233 >= failOnRead) throw new Error(`Key getter throw at read ${kReads233}`);
+                return origArr233;
+              },
+            });
+            let uncaught233 = false;
+            try {
+              await emKeyThrow.win.openReRegionDrawer(kb233, null, null, null);
+            } catch (_) {
+              uncaught233 = true;
+            }
+            const bodyTxt233 = (emKeyThrow.doc.getElementById("re-drawer-body").innerHTML || "");
+            const stuckLoading = bodyTxt233.includes("불러오는 중");
+            const rBtn233 = emKeyThrow.doc.getElementById("re-dongs-retry-btn");
+            if (rBtn233) {
+              rBtn233.dispatch("click");
+              await new Promise(r => setTimeout(r, 35));
+            }
+            const polys233 = emKeyThrow.doc.getElementById("re-drawer-minimap")
+              ? emKeyThrow.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length
+              : 0;
+            if (uncaught233 || stuckLoading || emKeyThrow.doc.getElementById("re-drawer-retry") || polys233 !== expPolys233) {
+              r5P101AMalformedSafe = false;
+            }
+          }
+        }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
       let thCalls = 0, thThemeHits = 0;
