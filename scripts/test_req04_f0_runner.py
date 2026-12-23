@@ -1,0 +1,709 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""펠릿 F0 실행기 · 판정기의 시험 (LAMMPS 없이 · 표준 라이브러리만).
+
+    python3 scripts/test_req04_f0_runner.py              # 전부
+    python3 scripts/test_req04_f0_runner.py --selftest   # 같은 것 (등재 진입점)
+
+LAMMPS 로 하는 알려진 답 시험 (다른 숫자의 두 구 · 작은 침대) 은 실행기의 `known --lmp <실행본>` 이다.
+여기 입력은 모두 지어낸 것이거나 손으로 푼 답이다.  등록한 F0 런은 돌리지 않는다.
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+import re
+import stat
+import sys
+import tempfile
+import time
+import types
+import unittest
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+ROOT = _HERE.parent
+sys.path.insert(0, str(_HERE))
+
+import req04_f0_judge as J  # noqa: E402
+import req04_f0_runner as R  # noqa: E402
+
+DOC = (ROOT / R.REG_DOC).read_text(encoding="utf-8").split("\n")
+
+
+# ───────────────────────── 1. 등록 숫자 ─────────────────────────
+
+class RegisteredNumbers(unittest.TestCase):
+    """코드의 숫자마다 등록 글의 줄을 가리킨다 — 그 줄에 그 글자가 있어야 한다."""
+
+    def test_every_number_points_to_its_line(self):
+        self.assertGreater(len(R.REG), 40)
+        for key, reg in R.REG.items():
+            self.assertIn(reg.text, DOC[reg.line - 1], f"{key}: 등록 L{reg.line} 에 '{reg.text}' 가 없다")
+
+    def test_values_read_back_from_the_text(self):
+        """값을 코드가 아니라 글에서 다시 읽는다 (대표 열넷)."""
+        def num(key, pattern):
+            m = re.search(pattern, DOC[R.REG[key].line - 1])
+            return float(m.group(1).replace(",", ""))
+        reg = {k: v.value for k, v in R.REG.items()}
+        self.assertEqual(reg["N"], num("N", r"\| ([\d,]+) \|"))
+        self.assertEqual(reg["L_um"], num("L_um", r"\| ([\d.]+) µm \|"))
+        self.assertEqual(reg["phi0"], num("phi0", r"\| ([\d.]+) ± "))
+        self.assertEqual(reg["phi0_tol"], num("phi0_tol", r"± ([\d.]+) \|"))
+        self.assertEqual(reg["v_S2"], num("v_S2", r"\| ([\d.]+) m/s \|"))
+        self.assertEqual(reg["v_S4"], num("v_S4", r"\| ([\d.]+) m/s \|"))
+        self.assertEqual(reg["E_GPa"], num("E_GPa", r"\| ([\d.]+) GPa"))
+        self.assertEqual(reg["nu"], num("nu", r"GPa · ([\d.]+) \|"))
+        self.assertEqual(reg["Y_GPa"], num("Y_GPa", r"\| ([\d.]+) GPa"))
+        self.assertEqual(reg["psi_b"], num("psi_b", r"\| ψ_b \| ([\d.]+) \|"))
+        self.assertEqual(reg["mu_t"], num("mu_t", r"\| ([\d.]+) \(벽"))
+        self.assertEqual(reg["x_gt"], num("x_gt", r"x_γ,t = ([\d.]+) \("))
+        self.assertEqual(reg["overlap_max"], num("overlap_max", r"δ\^max_geo / R ≤ ([\d.]+)"))
+        self.assertEqual(reg["dt_factor"], num("dt_factor", r"Δt = ([\d.]+)√"))
+        self.assertEqual(reg["step_cap_factor"], num("step_cap_factor", r"기대 걸음의 (\d) 배"))
+        self.assertEqual(reg["zeta_damp"], num("zeta_damp", r"\| ([\d.]+) \(주\)"))
+
+    def test_speed_and_window_tables(self):
+        line = DOC[R.REG["v_S1"].line - 1]
+        self.assertIn("10 MPa → 0.2 m/s · 100 · 400 MPa → 0.5 m/s", line)
+        self.assertEqual(R.REG["v_S1"].value, {10: 0.2, 100: 0.5, 400: 0.5})
+        line = DOC[R.REG["phi_window"].line - 1]
+        self.assertIn("10 / 100 / 400 MPa → φ [0.60, 0.78] · [0.68, 0.86] · [0.78, 0.96]", line)
+        self.assertEqual(R.REG["phi_window"].value, {10: (0.60, 0.78), 100: (0.68, 0.86), 400: (0.78, 0.96)})
+
+    def test_derived_numbers_match_the_text(self):
+        num = R.registered_numbers()
+        d = R.derive(num, 400)
+        self.assertAlmostEqual(d["dt_us"] * 1e6, 20.75, delta=0.005)          # L567
+        self.assertAlmostEqual(d["eta"], 2050.0, places=6)                     # L563 · pg/µs
+        self.assertAlmostEqual(R.derive(num, 10)["eta"], 820.0, places=6)
+        self.assertAlmostEqual(d["H0_um"], 13.96, delta=0.01)                  # §4-1 산술 줄
+        self.assertAlmostEqual(d["kappa_GPa"], 25.53, delta=0.01)              # L567
+        self.assertAlmostEqual(d["m_pg"] * 1e-15 * 1e16, 8.587, delta=0.002)   # 8.587e-16 kg
+        self.assertAlmostEqual(d["k_t"], 2.0 / 7.0 * 22.06e6 * 0.5, places=3)
+        self.assertAlmostEqual(d["steps_S1"], 6.26e5, delta=2e3)               # L215
+        self.assertAlmostEqual(R.derive(num, 10)["steps_S1"], 1.53e6, delta=5e3)
+        self.assertAlmostEqual(d["cap_S1"], 1.88e6, delta=5e3)
+        self.assertAlmostEqual(R.derive(num, 10)["cap_S1"], 4.60e6, delta=2e4)
+
+    def test_contact_stiffness_constant_built_in(self):
+        """t_p 50 은 LAMMPS 입력이 아니라 소스에 박힌 값이다 — 실행기는 값을 적기만 한다."""
+        self.assertEqual(R.REG["t_p"].value, 50)
+        self.assertNotIn("50.0", R.mdr_pair_line(R.registered_numbers(), R.derive(R.registered_numbers(), 10)))
+
+    def test_seeds_come_from_the_sealed_file(self):
+        self.assertEqual(R.seed_for(400, 1), 100103)
+        self.assertEqual(R.seed_for(10, 1), 100003)
+        self.assertEqual(R.seed_for(100, 3), 100069)
+        with self.assertRaises(R.Refuse):
+            R.seed_for(300, 1)
+        with self.assertRaises(R.Refuse):
+            R.seed_for(400, 4)
+
+    def test_seal_is_checked(self):
+        self.assertEqual(R.seal_faults(ROOT), [])
+        with tempfile.TemporaryDirectory() as t:
+            self.assertTrue(R.seal_faults(Path(t)))
+
+
+class OtherNumbers(unittest.TestCase):
+    """점검용 숫자는 등록 숫자와 겹치지 않는다 (물성 · 크기 · 압력 · 시드)."""
+
+    def test_demo_keys_and_values(self):
+        reg, demo = R.registered_numbers(), R.demo_numbers()
+        self.assertEqual(set(reg), set(demo))
+        for key in ("N", "L_um", "R0_um", "rho", "E_GPa", "nu", "Y_GPa", "psi_b", "mu_t", "phi0", "v_S1", "v_S2", "v_S4", "W_F07"):
+            self.assertNotEqual(reg[key], demo[key], key)
+        self.assertFalse(set(demo["v_S1"]) & set(reg["v_S1"]))
+        self.assertNotIn(R.DEMO_SEED, [R.seed_for(p, b) for p in (10, 100, 400) for b in (1, 2, 3)])
+
+    def test_missing_or_bad_number_is_refused(self):
+        num = R.demo_numbers()
+        del num["psi_b"]
+        with self.assertRaises(R.Refuse):
+            R.check_numbers(num)
+        for bad in (float("nan"), float("inf"), "0.2", None, True):
+            num = R.demo_numbers()
+            num["Y_GPa"] = bad
+            with self.assertRaises(R.Refuse, msg=repr(bad)):
+                R.check_numbers(num)
+        num = R.demo_numbers()
+        num["extra"] = 1.0
+        with self.assertRaises(R.Refuse):
+            R.check_numbers(num)
+
+
+class Choices(unittest.TestCase):
+    """등록에 없는 숫자는 파일로만 받는다 — 빠지거나 남는 칸 · 비유한 값은 거부."""
+
+    def setUp(self):
+        self.good = json.loads((ROOT / R.CHOICES_FILE).read_text(encoding="utf-8"))
+
+    def test_committed_file_loads(self):
+        c = R.load_choices(ROOT / R.CHOICES_FILE)
+        self.assertEqual(set(c), set(R.CHOICE_KEYS))
+
+    def _write(self, t, obj):
+        p = Path(t) / "c.json"
+        p.write_text(json.dumps(obj), encoding="utf-8")
+        return p
+
+    def test_missing_extra_nonfinite(self):
+        with tempfile.TemporaryDirectory() as t:
+            for key in R.CHOICE_KEYS:
+                bad = json.loads(json.dumps(self.good))
+                del bad["choices"][key]
+                with self.assertRaises(R.Refuse, msg=key):
+                    R.load_choices(self._write(t, bad))
+            bad = json.loads(json.dumps(self.good))
+            bad["choices"]["another"] = {"value": 1, "unit": "-", "why": "x"}
+            with self.assertRaises(R.Refuse):
+                R.load_choices(self._write(t, bad))
+            bad = json.loads(json.dumps(self.good))
+            bad["choices"]["two_sphere_close_um"]["value"] = float("nan")
+            with self.assertRaises(R.Refuse):
+                R.load_choices(self._write(t, bad))
+            bad = json.loads(json.dumps(self.good))
+            bad["choices"]["s1_slowdown"]["value"] = "sometimes"
+            with self.assertRaises(R.Refuse):
+                R.load_choices(self._write(t, bad))
+        with self.assertRaises(R.Refuse):
+            R.load_choices(Path("/nonexistent/choices.json"))
+
+
+class GoGuard(unittest.TestCase):
+    """등록 런은 1저자의 GO 글과 자원 상한 없이는 시작하지 않는다."""
+
+    def test_go_text(self):
+        self.assertEqual(R.read_go("1저자 GO 2026-12-24"), "1저자 GO 2026-12-24")
+        for bad in (None, "", "GO", "1저자 GO", "1저자 GO 2026-13-40", "1저자 go 2026-12-24", "1저자 GO 2026-12-24 아마"):
+            with self.assertRaises(R.Refuse, msg=repr(bad)):
+                R.read_go(bad)
+
+    def test_registered_items_need_go_and_caps(self):
+        with tempfile.TemporaryDirectory() as t:
+            for item in ("f01", "f02", "f03", "f04"):
+                for extra in ([], ["--go", "1저자 GO 2026-12-24"], ["--cap-hours", "1", "--cap-gb", "4"],
+                              ["--go", "GO", "--cap-hours", "1", "--cap-gb", "4"],
+                              ["--go", "1저자 GO 2026-12-24", "--cap-hours", "nan", "--cap-gb", "4"]):
+                    argv = [item, "--lmp", "/bin/true", "--out", str(Path(t) / "o"), "--choices", str(ROOT / R.CHOICES_FILE)] + extra
+                    self.assertEqual(R.main(argv), 2, (item, extra))
+                    self.assertFalse((Path(t) / "o").exists(), (item, extra))
+
+    def test_order_of_items(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            with self.assertRaises(R.Refuse):
+                R.require_before(t, "f02")
+            (t / "f01").mkdir()
+            (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "registered", "state": "met"}))
+            R.require_before(t, "f02")
+            for state in ("not_met", "technical_stop", "na", "??"):
+                (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "registered", "state": state}))
+                with self.assertRaises(R.Refuse, msg=state):
+                    R.require_before(t, "f02")
+            (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "demo", "state": "met"}))
+            with self.assertRaises(R.Refuse):
+                R.require_before(t, "f02")
+
+    def test_existing_output_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "f01"
+            p.mkdir()
+            (p / "x").write_text("1")
+            with self.assertRaises(R.Refuse):
+                R.new_folder(p)
+
+
+# ───────────────────────── 2. 손으로 푼 답 ─────────────────────────
+
+class ContactLaw(unittest.TestCase):
+    """MDR 탄성 가지의 닫힌식 ↔ Hertz · 항복 변위."""
+
+    def test_small_overlap_is_hertz(self):
+        E, nu, rad = 15.0, 0.30, 0.4
+        for total, tol in ((2e-5, 1e-5), (2e-4, 1e-4), (1e-3, 5e-4)):
+            h = R.hertz_pair_nN(total, rad, E, nu)
+            m = R.mdr_elastic_nN(total / 2.0, rad, E, nu)
+            self.assertLess(abs(m / h - 1.0), tol)
+        # 손 답: F = (4/3) E* √R* δ^1.5 , E* = E/(2(1-ν²)) = 8.2417582 GPa, R* = 0.2 µm, δ = 1e-3 µm
+        hand = 4.0 / 3.0 * 8.241758241758241e6 * math.sqrt(0.2) * (1e-3) ** 1.5
+        self.assertAlmostEqual(R.hertz_pair_nN(1e-3, rad, E, nu), hand, delta=1e-9 * hand)
+
+    def test_second_order_term(self):
+        """MDR 탄성 가지는 Hertz 보다 약 0.075 δ/R 만큼 작다 (전개한 다음 항)."""
+        E, nu, rad = 15.0, 0.30, 0.4
+        side = 0.01
+        r = R.mdr_elastic_nN(side, rad, E, nu) / R.hertz_pair_nN(2 * side, rad, E, nu) - 1.0
+        self.assertAlmostEqual(r, -0.075 * side / rad, delta=0.02 * 0.075 * side / rad)
+
+    def test_yield_displacement_two_prints(self):
+        E, nu, rad, Y = 15.0, 0.30, 0.4, 0.15
+        for expo in (4.4, 1.1):
+            d = R.yield_side_um(rad, E, nu, Y, expo)
+            p = 4.0 * E / (1 - nu * nu) * math.sqrt(d / rad) / (3.0 * math.pi)
+            self.assertAlmostEqual(p, Y * (1.75 * math.exp(-expo * d / rad) + 1.0), delta=1e-10)
+        self.assertGreater(R.yield_side_um(rad, E, nu, Y, 1.1), R.yield_side_um(rad, E, nu, Y, 4.4))
+
+    def test_uncapped_side_overlap(self):
+        """카드 식 (3) · (4) = 교차 원의 양쪽 뚜껑 높이."""
+        for ri, rj, dist in ((0.5, 0.5, 0.8), (0.4, 0.6, 0.7), (0.6, 0.4, 0.7), (0.45, 0.55, 0.999)):
+            di, dj = R.side_overlaps(ri + rj - dist, ri, rj)
+            hi = (dist * dist + ri * ri - rj * rj) / (2 * dist)
+            self.assertAlmostEqual(di, ri - hi, places=12)
+            self.assertAlmostEqual(dj, rj - (dist - hi), places=12)
+            self.assertAlmostEqual(di + dj, ri + rj - dist, places=12)
+        with self.assertRaises(ValueError):
+            R.side_overlaps(1.2, 0.5, 0.5)
+
+
+class BondRebuild(unittest.TestCase):
+    """덤프에서 다시 만드는 결합 네 성분 — 닫힌 답."""
+    K = (1.0e7, 4.0e6, 2.0e5, 3.0e5)
+    I = (1.0, 0.0, 0.0, 0.0)
+
+    def go(self, ri, rf, q1=I, q2=I):
+        return R.bond_components(ri, rf, q1, q2, *self.K)
+
+    def test_pure_stretch_sign(self):
+        """인장이 양, 압축이 음."""
+        fn, fs, tb, tt, e = self.go((0.8, 0, 0), (0.803, 0, 0))
+        self.assertAlmostEqual(fn, 1.0e7 * 0.003, delta=1e-6)
+        self.assertLess(max(abs(fs), abs(tb), abs(tt)), 1e-6)
+        self.assertAlmostEqual(e, 0.5 * 1.0e7 * 0.003 ** 2, delta=1e-9)
+        fn, *_ = self.go((0.8, 0, 0), (0.797, 0, 0))
+        self.assertAlmostEqual(fn, -1.0e7 * 0.003, delta=1e-6)
+
+    def test_pure_shear(self):
+        g, r = 1.0e-3, 0.8
+        fn, fs, tb, tt, _ = self.go((r, 0, 0), (r * math.cos(g), r * math.sin(g), 0))
+        self.assertLess(abs(fn), 1e-6)
+        self.assertAlmostEqual(fs, 4.0e6 * r * g, delta=1e-6 * 4.0e6 * r * g)
+        self.assertLess(max(abs(tb), abs(tt)), 1e-6)
+
+    @staticmethod
+    def quat(axis, angle):
+        n = math.sqrt(sum(a * a for a in axis))
+        s = math.sin(angle / 2) / n
+        return (math.cos(angle / 2), axis[0] * s, axis[1] * s, axis[2] * s)
+
+    def test_pure_twist_and_bend(self):
+        """서로 반대로 반씩 돌리면 평균 틀이 그대로다: 축 둘레 = 비틀림 · 가로축 둘레 = 굽힘."""
+        w = 8.0e-4
+        for axis, tb0, tt0 in (((1, 0, 0), 0.0, 2.0e5 * w), ((0, 0, 1), 3.0e5 * w, 0.0), ((0, 1, 0), 3.0e5 * w, 0.0)):
+            fn, fs, tb, tt, _ = self.go((0.8, 0, 0), (0.8, 0, 0), self.quat(axis, -w / 2), self.quat(axis, w / 2))
+            self.assertLess(max(abs(fn), abs(fs)), 1e-6)
+            self.assertAlmostEqual(tb, tb0, delta=1e-5 * 160)
+            self.assertAlmostEqual(tt, tt0, delta=1e-5 * 160)
+
+    def test_rigid_rotation_gives_nothing(self):
+        q = self.quat((0.3, -0.5, 0.8), 0.7)
+        ri = (0.5, 0.4, -0.3)
+        rf = R.rotate(q, ri)
+        out = self.go(ri, rf, q, q)
+        self.assertLess(max(abs(x) for x in out[:4]), 1e-5)
+
+    def test_all_four_together(self):
+        """늘임 · 밀림 · 굽힘 · 비틀림을 같이 준 짝의 닫힌 답 (평균 틀 = 단위 회전)."""
+        r0, u, g, w, b = 0.8, 0.002, 1.2e-3, 9e-4, math.radians(40)
+        er = (math.cos(g), math.sin(g), 0.0)
+        axis = tuple(math.cos(b) * er[k] + math.sin(b) * (0.0, 0.0, 1.0)[k] for k in range(3))
+        fn, fs, tb, tt, _ = self.go((r0, 0, 0), tuple((r0 + u) * x for x in er), self.quat(axis, -w / 2), self.quat(axis, w / 2))
+        c, s = math.cos(w / 4), math.sin(w / 4)
+        tau = math.atan2(s * math.cos(b), c)
+        p2 = (s * math.sin(b)) ** 2
+        want = (1.0e7 * u, 4.0e6 * (r0 + u) * g, 3.0e5 * 2 * math.acos((1 - p2) - p2 * math.cos(2 * tau)), 2.0e5 * 4 * tau)
+        for got, k in zip((fn, fs, tb, tt), want):
+            self.assertAlmostEqual(got, k, delta=1e-6 * abs(k))
+
+    def test_minimum_image(self):
+        self.assertEqual(R.minimum_image((4.6, -0.2, 1.0), 5.0, 5.0), (4.6 - 5.0, -0.2, 1.0))
+        self.assertEqual(R.minimum_image((-2.6, 2.6, -9.0), 5.0, 5.0), (-2.6 + 5.0, 2.6 - 5.0, -9.0))
+
+
+class TwoSphereReduction(unittest.TestCase):
+    """두 구 곡선 → 읽은 값 (지어낸 곡선 · 손 답)."""
+
+    def curve(self, slope_up=100.0, slope_down=300.0, peak=1.0, eta_v=0.0, n=2000):
+        """가압 F = slope_up x · 제하 F = peak 에서 slope_down 으로 0 까지 (면적은 탄성 꼴)."""
+        rows, rad = [], 0.4
+        for k in range(n + 1):
+            x = peak / slope_up * k / n
+            rows.append(("load", k, 2 * rad - x, slope_up * x + eta_v, math.pi * (x / 2) * rad, rad, rad))
+        x0 = peak / slope_up
+        for k in range(1, n + 1):
+            x = x0 - x0 * k / n
+            f = max(0.0, peak - slope_down * (x0 - x))
+            rows.append(("unload", n + k, 2 * rad - x, f - (eta_v if f > 0 else 0.0), math.pi * (x / 2) * rad, rad, rad))
+        return rows
+
+    def test_slopes_work_and_residual(self):
+        num = R.demo_numbers()
+        out = R.reduce_two_sphere(self.curve(), num, eta=0.0, v_close=0.01)
+        self.assertAlmostEqual(out["slope_load_50_nN_per_um"], 100.0, delta=1e-6)
+        self.assertAlmostEqual(out["slope_unload_50_nN_per_um"], 300.0, delta=1e-6)
+        self.assertAlmostEqual(out["slope_unload_70_nN_per_um"], 300.0, delta=1e-6)
+        x0 = 0.01
+        self.assertAlmostEqual(out["W_load_fJ"], 0.5 * 1.0 * x0, delta=1e-9)
+        self.assertAlmostEqual(out["W_recovered_fJ"], 0.5 * 1.0 / 300.0, delta=1e-5)
+        self.assertAlmostEqual(out["D_fJ"], 0.5 * x0 - 0.5 / 300.0, delta=1e-5)
+        self.assertAlmostEqual(out["residual_overlap_um"], x0 - 1.0 / 300.0, delta=2e-5)
+        self.assertGreaterEqual(out["n_unload_50"], 4)
+
+    def test_damping_is_taken_out_before_hertz(self):
+        """힘 = Hertz + η v 인 가압 기록이면 감쇠를 뺀 오차는 0 에 가깝고, 안 뺀 오차는 크다."""
+        num = R.demo_numbers()
+        rad, E, nu, eta, v = num["R0_um"], num["E_GPa"], num["nu"], 900.0, 0.03
+        rows = []
+        for k in range(0, 401):
+            x = 1e-3 * k / 400
+            rows.append(("load", k, 2 * rad - x, R.hertz_pair_nN(x, rad, E, nu) + (eta * v if k else 0.0), math.pi * x / 2 * rad, rad, rad))
+        for k in range(1, 401):
+            x = 1e-3 * (400 - k) / 400
+            rows.append(("unload", 400 + k, 2 * rad - x, R.hertz_pair_nN(x, rad, E, nu) - eta * v, math.pi * x / 2 * rad, rad, rad))
+        out = R.reduce_two_sphere(rows, num, eta=eta, v_close=v)
+        self.assertLess(out["hertz_rel_err_max"], 1e-9)
+        self.assertGreater(out["hertz_rel_err_max_with_damping"], 0.05)
+        self.assertIsNone(out["delta_Y_side_um"])                              # 항복이 없는 곡선
+
+    def test_yield_from_the_area(self):
+        """항복 뒤 면적 = π(2δR − δ²) + c_A 에서 δ_Y 를 되찾는다."""
+        num = R.demo_numbers()
+        rad, dy = num["R0_um"], 0.0011
+        cA = math.pi * (dy * dy - dy * rad)
+        rows = []
+        for k in range(0, 1001):
+            s = 0.004 * k / 1000
+            A = math.pi * s * rad if s < dy else math.pi * (2 * s * rad - s * s) + cA
+            rows.append(("load", k, 2 * rad - 2 * s, 1000.0 * s, A, rad, rad))
+        for k in range(1, 1001):
+            s = 0.004 * (1000 - k) / 1000
+            rows.append(("unload", 1000 + k, 2 * rad - 2 * s, max(0.0, 4.0 - 3000.0 * (0.004 - s)), 1e-3, rad, rad))
+        out = R.reduce_two_sphere(rows, num, eta=0.0, v_close=0.01)
+        self.assertAlmostEqual(out["delta_Y_side_um"], dy, delta=1e-9)
+
+    def test_nonfinite_is_counted_not_dropped(self):
+        rows = self.curve()
+        rows[5] = rows[5][:3] + (float("nan"),) + rows[5][4:]
+        out = R.reduce_two_sphere(rows, R.demo_numbers(), eta=0.0, v_close=0.01)
+        self.assertEqual(out["n_nonfinite"], 1)
+        self.assertEqual(J.judge("f02", {"item": "f02", "runs": [out, out]})["state"], J.STOP)
+
+
+# ───────────────────────── 3. LAMMPS 를 모는 부분 (가짜 LAMMPS) ─────────────────────────
+
+FAKE = """#!{py}
+import re, sys, time
+mode = {mode!r}
+n = 0
+for line in sys.stdin:
+    line = line.rstrip("\\n")
+    if mode == "error" and line.startswith("bad"):
+        print("ERROR: Unknown command: bad (src/input.cpp:1)"); sys.stdout.flush(); sys.exit(1)
+    if mode == "die" and line.startswith("run"):
+        sys.exit(139)
+    if mode == "hang" and line.startswith("run"):
+        time.sleep(60)
+    m = re.match(r'print "(.*)"$', line)
+    if m:
+        t = m.group(1)
+        t = t.replace("$(step:%.17g)", "100").replace("$(c_x:%.17g)", {value!r})
+        print(t); sys.stdout.flush()
+"""
+
+
+def fake_lmp(folder, mode="ok", value="1.25"):
+    p = Path(folder) / ("lmp_" + mode + "_" + re.sub(r"\W", "", value))
+    p.write_text(FAKE.format(py=sys.executable, mode=mode, value=value), encoding="utf-8")
+    p.chmod(p.stat().st_mode | stat.S_IXUSR)
+    return str(p)
+
+
+class Session(unittest.TestCase):
+    def test_reads_numbers_and_logs_every_command(self):
+        with tempfile.TemporaryDirectory() as t:
+            s = R.Session([fake_lmp(t)], Path(t) / "run", deadline=time.time() + 30, cap_gb=8.0)
+            s.do("units micro\nrun 10")
+            self.assertEqual(s.read(["step", "c_x"]), [100.0, 1.25])
+            s.close()
+            log = (Path(t) / "run" / "session.in").read_text()
+            self.assertIn("units micro\nrun 10\n", log)
+
+    def test_error_line_death_and_deadline_stop(self):
+        with tempfile.TemporaryDirectory() as t:
+            for mode, cmd, word in (("error", "bad 1", "ERROR"), ("die", "run 1", "끝났다"), ("hang", "run 1", "자원 상한")):
+                s = R.Session([fake_lmp(t, mode)], Path(t) / mode, deadline=time.time() + 1.5, cap_gb=8.0)
+                with self.assertRaises(R.TechnicalStop) as e:
+                    s.do(cmd)
+                self.assertIn(word, str(e.exception))
+                s.close()
+
+    def test_nonfinite_reading_stops(self):
+        with tempfile.TemporaryDirectory() as t:
+            for value in ("nan", "inf", "-inf", "1e400"):
+                s = R.Session([fake_lmp(t, "ok", value)], Path(t) / ("v" + value), deadline=time.time() + 30, cap_gb=8.0)
+                with self.assertRaises(R.TechnicalStop, msg=value):
+                    s.read(["c_x"])
+                s.close()
+
+
+class DumpReading(unittest.TestCase):
+    TEXT = ("ITEM: TIMESTEP\n7\nITEM: NUMBER OF ATOMS\n2\nITEM: BOX BOUNDS pp pp ff\n0 5\n0 5\n-1 8\n"
+            "ITEM: ATOMS id x radius\n2 1.5 0.4\n1 0.5 0.4\n")
+
+    def test_custom(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "a.dump"
+            p.write_text(self.TEXT)
+            f, = R.read_dump(p)
+            self.assertEqual((f.step, f.box, f.columns), (7, ((0.0, 5.0), (0.0, 5.0), (-1.0, 8.0)), ("id", "x", "radius")))
+            self.assertEqual(f.rows, [(2.0, 1.5, 0.4), (1.0, 0.5, 0.4)])
+            p.write_text(self.TEXT.replace("0.5 0.4", "nan 0.4"))
+            with self.assertRaises(R.TechnicalStop):
+                R.read_dump(p)
+            p.write_text("\n".join(self.TEXT.split("\n")[:-2]) + "\n")          # 한 줄 모자란 덤프
+            with self.assertRaises(R.TechnicalStop):
+                R.read_dump(p)
+
+
+# ───────────────────────── 4. 판정기 ─────────────────────────
+
+def f01_ok():
+    k = "1.5"
+    return {"item": "f01",
+            "build": {"packages": ["BPM", "GRANULAR"], "mdr_line_ok": True, "bpm_line_ok": True, "is_pin_binary": False},
+            "twosphere_T1_T8": {"n_cases": 18, "n_pass": 18},
+            "force_pairs": {"bond_local_force": [["Fn", k, "1.2"], ["Fn", "-1.5", "-1.2"], ["Fn_moving", k, "2.0"], ["engpot0", "0", "1e9"]],
+                            "dump_rebuild": [["Fn", k, k], ["Fn", "-1.5", "-1.5"], ["Fs", k, k], ["taub", k, k], ["taut", k, k]]},
+            "eta_pairs": [["normal", "24.0", "24.0"], ["tangential", "8.0", "8.0"]],
+            "area_pairs": [["elastic", "0.01", "0.01"]],
+            "overlap_pairs": [["side", "0.05", "0.05"]],
+            "active_contact_flag": {"n_pressed": 1, "n_flagged_pressed": 1, "n_released": 1, "n_flagged_released": 0},
+            "S3_reference_dump": True, "hold_end_dump": True,
+            "store_local": {"ranks": 2, "crosses_rank_boundary": True, "n_broken": 1, "n_lines": 1},
+            "event_energy_recordable": False, "damping_work_output": False}
+
+
+def f02_run(**kw):
+    r = {"eta_pg_per_us": 820.0, "n_nonfinite": 0, "slope_load_50_nN_per_um": 100.0, "slope_unload_50_nN_per_um": 300.0,
+         "slope_load_70_nN_per_um": 100.0, "slope_unload_70_nN_per_um": 300.0, "n_load_50": 10, "n_unload_50": 10, "n_load_70": 8, "n_unload_70": 8,
+         "residual_overlap_um": 0.05, "W_load_fJ": 10.0, "W_recovered_fJ": 4.0, "D_fJ": 6.0, "hertz_rel_err_max": 0.0002,
+         "n_elastic_rows": 300, "delta_Y_side_um": 0.0013, "delta_Y_closer_to": "A.14"}
+    r.update(kw)
+    return r
+
+
+def f02_ok(**kw):
+    return {"item": "f02", "runs": [f02_run(**kw), f02_run(eta_pg_per_us=2050.0)]}
+
+
+def bed_ok(P=400, **kw):
+    r = {"item": "f03", "P_fab_MPa": P, "n_nonfinite": 0, "reached": True,
+         "hold": {"n_records": 201, "n_expected": 201, "P_min_MPa": 0.991 * P, "P_max_MPa": 1.009 * P, "KE_over_W_last": 1e-7},
+         "unload_finished": True, "S2_settled_steps": 5000,
+         "overlap": {"path": "records", "max_side_over_R": 0.6}, "phi_after_unload": 0.85}
+    r.update(kw)
+    return r
+
+
+def state_of(mod, item, r, name=None):
+    out = mod.judge(item, r)
+    if name is None:
+        return out["state"]
+    return {c["name"]: c["state"] for c in out["criteria"]}[name]
+
+
+def _set(d, path, value):
+    d = json.loads(json.dumps(d))
+    x = d
+    for k in path[:-1]:
+        x = x[k]
+    if value is _set:
+        del x[path[-1]]
+    else:
+        x[path[-1]] = value
+    return d
+
+
+NAN = float("nan")
+M, NM, ST, NA_ = "met", "not_met", "technical_stop", "na"
+
+# (항목, 만드는 법, 고칠 칸, 넣을 값, 볼 기준 (None = 전체), 기대)
+JUDGE_CASES = [
+    # F0-1
+    ("f01", f01_ok, None, None, None, M),
+    ("f01", f01_ok, ("build", "packages"), ["GRANULAR"], "both_in_build", ST),
+    ("f01", f01_ok, ("build", "mdr_line_ok"), False, "both_in_build", ST),
+    ("f01", f01_ok, ("build", "bpm_line_ok"), False, "both_in_build", ST),
+    ("f01", f01_ok, ("twosphere_T1_T8", "n_pass"), 17, "T1_T8", ST),
+    ("f01", f01_ok, ("twosphere_T1_T8", "n_cases"), 17, "T1_T8", ST),
+    ("f01", f01_ok, ("twosphere_T1_T8",), None, "T1_T8", ST),
+    ("f01", lambda: _set(f01_ok(), ("build", "is_pin_binary"), True), ("twosphere_T1_T8",), None, "T1_T8", NA_),
+    ("f01", f01_ok, None, None, "force_source", M),
+    ("f01", f01_ok, ("force_pairs", "dump_rebuild", 0, 2), "1.5000015", "force_source", M),
+    ("f01", f01_ok, ("force_pairs", "dump_rebuild", 0, 2), "1.5000016", "force_source", NA_),
+    ("f01", f01_ok, ("force_pairs", "dump_rebuild", 0, 2), "-1.5", "force_source", NA_),
+    ("f01", f01_ok, ("eta_pairs", 0, 2), "24.000024", "eta_path", M),
+    ("f01", f01_ok, ("eta_pairs", 0, 2), "24.000025", "eta_path", ST),
+    ("f01", f01_ok, ("eta_pairs",), [], "eta_path", ST),
+    ("f01", f01_ok, ("eta_pairs",), [["normal", "24.0", "24.0"]], "eta_path", ST),
+    ("f01", f01_ok, ("active_contact_flag", "n_flagged_released"), 1, "active_contact_flag", ST),
+    ("f01", f01_ok, ("active_contact_flag", "n_flagged_pressed"), 0, "active_contact_flag", ST),
+    ("f01", f01_ok, ("active_contact_flag", "n_released"), 0, "active_contact_flag", ST),
+    ("f01", f01_ok, ("S3_reference_dump",), False, "S3_reference_dump", ST),
+    ("f01", f01_ok, ("hold_end_dump",), False, "hold_end_dump", ST),
+    ("f01", f01_ok, ("area_pairs", 0, 2), "0.0101", "contact_area_path", NM),
+    ("f01", f01_ok, ("overlap_pairs",), [], "overlap_path", NA_),
+    ("f01", f01_ok, ("store_local", "n_lines"), 2, "store_local_once", NM),
+    ("f01", f01_ok, ("store_local", "ranks"), 1, "store_local_once", NA_),
+    ("f01", f01_ok, ("event_energy_recordable",), True, "event_energy", M),
+    ("f01", f01_ok, None, None, "event_energy", NA_),
+    ("f01", f01_ok, None, None, "damping_work", NA_),
+    # F0-2
+    ("f02", f02_ok, None, None, None, M),
+    ("f02", f02_ok, ("runs", 0, "n_nonfinite"), 1, None, ST),
+    ("f02", f02_ok, ("runs", 0, "slope_unload_50_nN_per_um"), 100.0, None, NM),
+    ("f02", f02_ok, ("runs", 0, "slope_unload_50_nN_per_um"), 100.1, None, M),
+    ("f02", f02_ok, ("runs", 0, "n_unload_50"), 3, None, NA_),
+    ("f02", f02_ok, ("runs", 0, "n_load_50"), 3, None, NA_),
+    ("f02", f02_ok, ("runs", 0, "n_unload_50"), 4, None, M),
+    ("f02", f02_ok, ("runs", 0, "residual_overlap_um"), 0.0, None, NM),
+    ("f02", f02_ok, ("runs", 0, "residual_overlap_um"), 1e-6, None, M),
+    ("f02", f02_ok, ("runs", 0, "hertz_rel_err_max"), 0.01, None, M),
+    ("f02", f02_ok, ("runs", 0, "hertz_rel_err_max"), 0.0100001, None, NM),
+    ("f02", f02_ok, ("runs", 0, "n_elastic_rows"), 0, None, ST),
+    ("f02", f02_ok, ("runs", 0, "D_fJ"), 0.0, None, M),
+    ("f02", f02_ok, ("runs", 0, "D_fJ"), -1e-9, None, NM),
+    ("f02", f02_ok, ("runs", 0, "D_fJ"), 10.0, None, M),
+    ("f02", f02_ok, ("runs", 0, "D_fJ"), 10.0001, None, NM),
+    ("f02", f02_ok, ("runs", 0, "delta_Y_side_um"), None, None, NM),
+    ("f02", f02_ok, ("runs", 0, "hertz_rel_err_max"), NAN, None, ST),
+    ("f02", f02_ok, ("runs", 0, "hertz_rel_err_max"), _set, None, ST),
+    ("f02", f02_ok, ("runs",), [f02_run()], None, ST),
+    ("f02", f02_ok, ("runs", 1, "eta_pg_per_us"), 820.0, None, ST),
+    # F0-3
+    ("f03", bed_ok, None, None, None, M),
+    ("f03", bed_ok, ("n_nonfinite",), 1, None, ST),
+    ("f03", bed_ok, ("reached",), False, "reach", NM),
+    ("f03", bed_ok, ("hold", "P_min_MPa"), 396.0, "hold_in_band", M),
+    ("f03", bed_ok, ("hold", "P_min_MPa"), 395.9, "hold_in_band", NM),
+    ("f03", bed_ok, ("hold", "P_max_MPa"), 404.0, "hold_in_band", M),
+    ("f03", bed_ok, ("hold", "P_max_MPa"), 404.1, "hold_in_band", NM),
+    ("f03", bed_ok, ("hold", "P_max_MPa"), 404.0, "no_pressure_rise", M),
+    ("f03", bed_ok, ("hold", "P_max_MPa"), 404.1, "no_pressure_rise", NM),
+    ("f03", bed_ok, ("hold", "P_min_MPa"), 100.0, "no_pressure_rise", M),
+    ("f03", bed_ok, ("hold", "n_records"), 200, "hold_in_band", NM),
+    ("f03", bed_ok, ("hold", "KE_over_W_last"), 1e-4, "hold_quiet", M),
+    ("f03", bed_ok, ("hold", "KE_over_W_last"), 1.001e-4, "hold_quiet", NM),
+    ("f03", bed_ok, ("unload_finished",), False, "unload_to_the_end", NM),
+    ("f03", bed_ok, ("S2_settled_steps",), 4900, "unload_to_the_end", NM),
+    ("f03", bed_ok, ("overlap", "max_side_over_R"), 0.95, "overlap", M),
+    ("f03", bed_ok, ("overlap", "max_side_over_R"), 0.9501, "overlap", NM),
+    ("f03", bed_ok, ("overlap",), {"path": "none"}, "overlap", NA_),
+    ("f03", bed_ok, ("hold", "KE_over_W_last"), NAN, None, ST),
+    ("f03", bed_ok, ("hold",), _set, None, ST),
+    # F0-4
+    ("f04", lambda: bed_ok(10, item="f04", phi_after_unload=0.70), None, None, "density_window", M),
+    ("f04", lambda: bed_ok(10, item="f04"), ("phi_after_unload",), 0.60, "density_window", M),
+    ("f04", lambda: bed_ok(10, item="f04"), ("phi_after_unload",), 0.5999, "density_window", NM),
+    ("f04", lambda: bed_ok(100, item="f04"), ("phi_after_unload",), 0.86, "density_window", M),
+    ("f04", lambda: bed_ok(100, item="f04"), ("phi_after_unload",), 0.8601, "density_window", NM),
+    ("f04", lambda: bed_ok(400, item="f04"), ("phi_after_unload",), 0.78, "density_window", M),
+    ("f04", lambda: bed_ok(400, item="f04"), ("P_fab_MPa",), 300, "density_window", ST),
+]
+
+
+def judge_failures(mod):
+    bad = []
+    for k, (item, make, path, value, name, want) in enumerate(JUDGE_CASES):
+        r = make()
+        if path is not None:
+            r = _set(r, path, value)
+        try:
+            got = state_of(mod, item, r, name)
+        except Exception as exc:                               # 판정기가 죽으면 그것도 틀린 것이다
+            got = type(exc).__name__
+        if got != want:
+            bad.append((k, item, path, value, name, want, got))
+    return bad
+
+
+class Judge(unittest.TestCase):
+    def test_cases(self):
+        self.assertEqual(judge_failures(J), [])
+
+    def test_nothing_is_met_without_readings(self):
+        for item in ("f01", "f02", "f03", "f04"):
+            for r in ({}, {"item": item}, None, [], {"item": "other"}):
+                self.assertEqual(J.judge(item, r)["state"], ST, (item, r))
+
+    def test_flags(self):
+        r = f02_ok(hertz_rel_err_max=0.02)
+        self.assertIn("eta_verdicts_differ", J.judge("f02", r)["flags"])
+        self.assertNotIn("eta_verdicts_differ", J.judge("f02", f02_ok())["flags"])
+        r = f02_ok(slope_unload_70_nN_per_um=90.0)
+        self.assertIn("slope_windows_disagree", J.judge("f02", r)["flags"])
+        self.assertEqual(J.judge("f02", r)["state"], M)                          # 민감도 창은 표지일 뿐이다
+        r = _set(bed_ok(10, item="f04"), ("phi_after_unload",), 0.5)
+        self.assertIn("density_proxy_mismatch", J.judge("f04", r)["flags"])
+
+    def test_every_criterion_names_its_line(self):
+        for item, r in (("f01", f01_ok()), ("f02", f02_ok()), ("f03", bed_ok()), ("f04", bed_ok(10, item="f04", phi_after_unload=0.7))):
+            for c in J.judge(item, r)["criteria"]:
+                self.assertTrue(c["line"], c["name"])
+                self.assertIn(c["quote"], DOC[c["line"] - 1], c["name"])
+
+    def test_consequences_follow_the_registration(self):
+        out = J.judge("f01", f01_ok())
+        self.assertEqual(out["paths"]["force_source"], "dump_rebuild")
+        good = _set(f01_ok(), ("force_pairs", "bond_local_force"), [["Fn", "1", "1"], ["Fn", "-1", "-1"], ["Fn_moving", "1", "1"], ["engpot0", "0", "0"]])
+        self.assertEqual(J.judge("f01", good)["paths"]["force_source"], "bond_local_force")
+        worst = _set(f01_ok(), ("force_pairs", "dump_rebuild"), [])
+        self.assertEqual(J.judge("f01", worst)["paths"]["force_source"], "N/A")
+
+    # 변이 — 판정기의 한 글자를 바꾸면 위 표에서 하나는 걸려야 한다
+    MUTANTS = [
+        ("<= Fraction(1, 100)", "< Fraction(1, 100)"), ("<= Fraction(1, 100)", "<= Fraction(1, 50)"),
+        ("> Fraction(0)  # residual", ">= Fraction(0)  # residual"),
+        ("unload > load", "unload >= load"), ("unload > load", "unload < load"),
+        ("0 <= D <= W", "0 < D <= W"), ("0 <= D <= W", "0 <= D < W"), ("0 <= D <= W", "D <= W"), ("0 <= D <= W", "0 <= D"),
+        ("< MIN_POINTS", "<= MIN_POINTS"), ("MIN_POINTS = 4", "MIN_POINTS = 3"),
+        ("BAND = Fraction(1, 100)", "BAND = Fraction(2, 100)"), ("BAND = Fraction(1, 100)", "BAND = Fraction(1, 1000)"),
+        ("low >= P * (1 - BAND)", "low > P * (1 - BAND)"), ("high <= P * (1 + BAND)  # hold", "high < P * (1 + BAND)  # hold"),
+        ("high <= P * (1 + BAND)  # hold", "True  # hold"),
+        ("high <= P * (1 + BAND)  # rise", "high < P * (1 + BAND)  # rise"), ("high <= P * (1 + BAND)  # rise", "low >= P * (1 - BAND)  # rise"),
+        ("KE_LIMIT = Fraction(1, 10 ** 4)", "KE_LIMIT = Fraction(1, 10 ** 3)"), ("<= KE_LIMIT", "< KE_LIMIT"),
+        ("OVERLAP_LIMIT = Fraction(95, 100)", "OVERLAP_LIMIT = Fraction(96, 100)"), ("<= OVERLAP_LIMIT", "< OVERLAP_LIMIT"),
+        ("SETTLE_STEPS = 5000", "SETTLE_STEPS = 4000"),
+        ("lo <= phi <= hi", "lo < phi <= hi"), ("lo <= phi <= hi", "lo <= phi < hi"), ("lo <= phi <= hi", "lo <= phi"),
+        ("n_pass == n_cases == T_CASES", "n_pass == n_cases"), ("n_pass == n_cases == T_CASES", "n_cases == T_CASES"),
+        ("REL = Fraction(1, 10 ** 6)", "REL = Fraction(1, 10 ** 5)"),
+        ("n_flagged_released == 0", "True"), ("n_flagged_pressed == n_pressed", "True"),
+        ("n_records == n_expected", "True"),
+        ("if n_nonfinite != 0:", "if False:"),
+        ('if len(runs) != 2:', 'if False:'),
+        ("STOP if any(s == STOP for s in states)", "MET if any(s == STOP for s in states)"),
+        ("NOT_MET if any(s == NOT_MET for s in states)", "MET if any(s == NOT_MET for s in states)"),
+        ("math.isfinite(v)", "True"),
+    ]
+
+    def test_mutants_are_caught(self):
+        src = (_HERE / "req04_f0_judge.py").read_text(encoding="utf-8")
+        missed = []
+        for old, new in self.MUTANTS:
+            self.assertIn(old, src, f"변이 자리가 없다: {old}")
+            mod = types.ModuleType("mutant")
+            mod.__file__ = str(_HERE / "req04_f0_judge.py")
+            sys.modules["mutant"] = mod                         # NamedTuple 이 자기 모듈을 찾는다
+            exec(compile(src.replace(old, new), "mutant", "exec"), mod.__dict__)
+            if not judge_failures(mod):
+                missed.append((old, new))
+        self.assertEqual(missed, [])
+
+
+if __name__ == "__main__":
+    random.seed(0)
+    argv = [a for a in sys.argv if a != "--selftest"] if "--selftest" in sys.argv else sys.argv
+    unittest.main(argv=argv)
