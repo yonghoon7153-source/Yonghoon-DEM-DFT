@@ -258,7 +258,8 @@ g_r3() {
   home r3 "$T/base_good.git"; run r3 "$START" FAKE_UMA_SLOW=0.02; local R i p; R=$(Rof r3); for i in $(seq 60); do [ "$(recs r3)" -ge 5 ] && break; sleep 1; done
   p="$(cat "$R/runner.pid" "$R"/uma_s*.pid | tr '\n' ' ')"; kill -9 $p 2>/dev/null; sleep 1; TMUX_TMPDIR=$T/r3/tm tmux kill-server 2>/dev/null; printf '{"schema": "li2s_s06_uma/v1", "task": "잘린' >> "$(ls "$R"/uma/tasks.s0of2.jsonl)"
   watch_ r3 | grep -q '표시 없이 사라졌다 (S0-6 노트'; say "r3 러너가 죽으면 watch 가 경고한다" $?
-  run r3 "$START"; done_ r3 400; [ -e "$R/END.txt" ] && [ "$(cat "$R"/uma/*.jsonl | grep -c '"state": "ok"')" = 155 ]; say "r3b 시작 줄을 다시 → 잘린 꼬리를 치우고 나머지만 돌아 끝" $?
+  touch "$R/PAUSE_NOW"      # 러너가 죽은 뒤에 남은 멈춤 요청 — 다시 붙이면 지우고 이어 돌아야 한다
+  run r3 "$START"; done_ r3 400; [ -e "$R/END.txt" ] && [ "$(cat "$R"/uma/*.jsonl | grep -c '"state": "ok"')" = 155 ]; say "r3b 시작 줄을 다시 → 잘린 꼬리 · 남은 멈춤 요청을 치우고 나머지만 돌아 끝" $?
 }
 g_f() {
   home f "$T/base_good.git"; run f "$START" FAKE_QE_MODE=vc_mp_2286=bfgs_failed FAKE_UMA_BAD=mp-13; local R; R=$(Rof f); done_ f 400
