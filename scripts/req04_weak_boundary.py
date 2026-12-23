@@ -850,8 +850,8 @@ class Checked:
         self.geo: Dict[int, List[str]] = {}                    # S3 결합 전부 → 기하 사유
         self.run: Optional[Run] = None                         # 표 · 사본을 만드는 면 · 결합 (다 읽혔을 때만)
         self.rows: Dict[str, Dict[int, list]] = {}             # 유지 → 받은 힘 표의 줄 전부 (`_force_row`)
-        self.forces: Dict[str, Dict[int, tuple]] = {}          # 유지 → 생존 결합마다 힘 네 성분 (못 읽은 것 = None)
-        self.unseen = set(HOLDS)                               # 아직 견줄 수 있게 읽지 못한 유지.  글이 빼는 것 (유지 끝 덤프 없음 · 결합 없음) 이면 지운다 — 남으면 '있는데 못 봄'
+        self.forces: Dict[str, Dict[int, tuple]] = {}          # 유지 → 생존 결합마다 힘 네 성분 (없는 성분 = 모든 결합에서 None)
+        self.unseen = set(HOLDS)                               # 아직 견줄 수 있게 읽지 못한 유지.  글이 빼는 것 (유지 끝 덤프 없음 · 결합 없음 · 자격 없는 힘 출처의 빈 힘) 이면 지운다 — 남으면 '있는데 못 봄'
         self.bed: Dict[str, int] = {}                          # 이 런의 입력이 말하는 침대 전체의 결함 (주 팔일 때 `_check_bed` 가 침대에 건다)
 
     def add(self, reason: str, detail: str = "", n: int = 1, states: Sequence[str] = HOLDS) -> None:
@@ -927,7 +927,7 @@ def _forces(c: Checked, _tests: Tests, _n: int) -> None:
         if kinds["nonfinite"]:
             c.defect("nonfinite_force", kinds["nonfinite"])
             c.bed_fault("nonfinite_force", kinds["nonfinite"])
-        if kinds["unreadable"]:                                # 읽을 수 없는 글자 = 그 런의 결함 · 값은 못 읽은 것으로 두고 견준다
+        if kinds["unreadable"]:                                # 읽을 수 없는 글자 = 그 런의 결함 · 그 값은 없는 것으로 친다 (일부 결합에만 남은 성분은 `_end_state` 가 상한 덤프로 본다)
             c.defect("force_not_a_number", kinds["unreadable"])
 
 
@@ -1106,7 +1106,9 @@ def _bonds(c: Checked, _tests: Tests, _n: int) -> None:
 
 
 def _end_state(c: Checked, _tests: Tests, _n: int) -> None:
-    """유지 끝 덤프의 힘 ↔ 파단 사건으로 센 생존 결합.  견줄 수 있게 읽은 유지만 `unseen` 에서 지운다."""
+    """유지 끝 덤프의 힘 ↔ 파단 사건으로 센 생존 결합.  견줄 수 있게 읽은 유지와 글이 빼는 유지 (시험을 못 넘은 출처가 힘도 비웠다) 만 `unseen` 에서 지운다.
+
+    힘 성분은 생존 결합 전부에 있거나 하나도 없다: 일부에만 있으면 상한 덤프다 (그 런의 입력 결함 · 주 팔이면 침대 · §7-4)."""
     if not c.broken or not _is_step(c.ri.S3_step) or c.ri.force_source not in FORCE_SOURCES:
         return
     for s in HOLDS:
@@ -1517,7 +1519,7 @@ def _whole_number(text: str, least: int) -> int:
 
 def read_face_copy(data: bytes, sha256: str, n_face: Optional[int] = None) -> List[FaceRecord]:
     """면 사본 하나만으로 다시 센다: 해시 → 열 → 한 칸의 줄인가 → 줄마다 범위 (번호 ≥ 1 · 수 ≥ 0 · i < j · |n| = 1) 와 목록에서 다시 센 φ_f · σ_face · G_face →
-    겹친 면 · 결합 → 빠진 면 (면 수 · 열린 칸).
+    겹친 면 (번호 · 한 쌍 i · j) · 결합 → 빠진 면 (면 수 · 열린 칸).
 
     sha256 = 판정 목록 (`verdicts.csv`) 의 `faces_sha256` · n_face = 그 칸의 표에서 방위 all · 행 all_faces 두 줄 (inner · boundary) 의 `n_face` 합.
     받은 파일에서 다시 센 지문만 넣고 n_face 를 빼면 사본 하나로는 모르는 누락이 있다 — A n 이 서로 상쇄되는 면이 함께 빠진 것 · 경계 입자로만 둘러싸인

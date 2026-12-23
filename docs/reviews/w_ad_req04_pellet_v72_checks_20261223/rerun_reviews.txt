@@ -1,0 +1,77 @@
+The programs of the two reviews of v7.1, unchanged: every line of their output that is not the same on the module of v7.1 (<) and of v7.2 (>).  Left out: the lines with size and fingerprint of the files.
+
+== codex_req04p_v71_evidence_20261223/check.py
+-- line 9
+< missing or set 37 None ({'GO': 8}, 24) '' normal_only
+< missing or set 31 None ({'GO': 8}, 24) '' normal_only
+> missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+> missing or set 31 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+-- line 14
+< both missing; large common value possible ({'GO': 8}, 24)
+> both missing; large common value possible ({'HOLD': 8}, 0)
+-- line 17
+< missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+< missing or set 31 None ({'GO': 8}, 24) '' normal_only
+> missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+> missing or set 31 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+-- line 22
+< both missing; large common value possible ({'GO': 8}, 24)
+> both missing; large common value possible ({'HOLD': 8}, 0)
+-- line 25
+< missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+< missing or set 31 None ({'GO': 8}, 24) '' normal_only
+> missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+> missing or set 31 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+-- line 30
+< both missing; large common value possible ({'GO': 8}, 24)
+> both missing; large common value possible ({'HOLD': 8}, 0)
+-- line 35
+< None one steps_valid True end 2164 [] dump 67700 ({'GO': 7, 'N/A': 1}, 21) 'no_hold_end_dump' ['overflow encountered in scalar add']
+< None chunk steps_valid True end 2164 [] dump 67700 ({'GO': 7, 'N/A': 1}, 21) 'no_hold_end_dump' ['overflow encountered in scalar add']
+> None one steps_valid True end 67700 [] dump 67700 ({'GO': 8}, 24) '' []
+> None chunk steps_valid True end 67700 [] dump 67700 ({'GO': 8}, 24) '' []
+-- line 39
+< 1.0 one steps_valid True end 2164 [] dump 67700 ({'GO': 7, 'N/A': 1}, 21) 'no_hold_end_dump' ['overflow encountered in scalar add']
+< 1.0 chunk steps_valid True end 2164 [] dump 67700 ({'GO': 7, 'N/A': 1}, 21) 'no_hold_end_dump' ['overflow encountered in scalar add']
+> 1.0 one steps_valid True end 67700 [] dump 67700 ({'HOLD': 8}, 0) 'wcheck_fail' []
+> 1.0 chunk steps_valid True end 67700 [] dump 67700 ({'HOLD': 8}, 0) 'wcheck_fail' []
+-- line 43
+< 0.9025 0.902500000005415 exact ratio 1/1000000000001 9.99999999999e-13 expect GO float 1.0000003287721742e-12 actual [('hold_2p5', 'HOLD', ['face_list_open']), ('hold_3p0', 'HOLD', ['face_list_open'])] ({'HOLD': 2}, 0)
+< 0.90253 0.9025300000054152 exact ratio 6769/6768975000006769 1.000003693320367e-12 expect HOLD float 9.999875909210377e-13 actual [('hold_2p5', 'GO', []), ('hold_3p0', 'GO', [])] ({'GO': 2}, 6)
+> 0.9025 0.902500000005415 exact ratio 1/1000000000001 9.99999999999e-13 expect GO float 1.0000003287721742e-12 actual [('hold_2p5', 'GO', []), ('hold_3p0', 'GO', [])] ({'GO': 2}, 6)
+> 0.90253 0.9025300000054152 exact ratio 6769/6768975000006769 1.000003693320367e-12 expect HOLD float 9.999875909210377e-13 actual [('hold_2p5', 'HOLD', ['face_list_open']), ('hold_3p0', 'HOLD', ['face_list_open'])] ({'HOLD': 2}, 0)
+-- line 47
+< public GO HOLD exclusion_source inside phi 0.14652950809653884
+< public GO HOLD exclusion_source inside phi 0.29305901619307767
+< public GO HOLD exclusion_source;bond_missing_in_dump inside phi 0.29305901619307767
+< one reason, two histories: same files True
+< changed files when both reasons ['verdicts.csv']
+> public GO HOLD survivor_dump_fault inside phi 0.14652950809653884
+> public HOLD HOLD survivor_dump_fault;input_defect inside phi 0.29305901619307767
+> public GO HOLD survivor_dump_fault inside phi 0.29305901619307767
+> one reason, two histories: same files False
+> changed files when both reasons []
+-- line 71
+< missing_row ({'HOLD': 8}, 0) C 'wcheck_tech_hold;bond_missing_in_dump' neighbor 'wcheck_tech_hold'
+> missing_row ({'HOLD': 8}, 0) C 'wcheck_tech_hold;survivor_dump_fault' neighbor 'wcheck_tech_hold'
+
+== agy_req04p_v71_evidence_20261223/verify_req04p_v71.py (its last line through rerun_agy.py)
+-- line 2
+<   module_counts: REASONS=21 LABELS=12 COPY=39 TABLE=72 OUT_TABLE=70 VERDICT=16 INSIDE_VERDICT=19
+<   examples_lines=46 sha256=cbc844f140cd9dbbee4f4cf83c8db6930bf38af50030f5d8dc56dd1c36bc0302
+>   module_counts: REASONS=22 LABELS=12 COPY=39 TABLE=72 OUT_TABLE=70 VERDICT=16 INSIDE_VERDICT=19
+>   examples_lines=50 sha256=f45108a7f9b39cdbeea3f62c1f111282ea928c14f9ea19cb2b29a147db531255
+-- line 30
+<   R4V71A-P201a_float_record_steps: [('hold_2p5', 'GO'), ('hold_3p0', 'GO')]
+<   R4V71A-P201b_nan_hold3p0_rec0_leaks_2p5_GO: [('hold_2p5', 'GO', []), ('hold_3p0', 'N/A', ['S4_not_settled'])]
+<   R4V71A-P201c_nan_hold2p5_end_silences_record_order: [('hold_2p5', 'N/A', ['S4_not_settled']), ('hold_3p0', 'N/A', ['no_hold_end_dump', 'prior_hold_unsettled'])]
+<   R4V71A-P202_comp_bond_twice_main_a_req_None: [('main', 'hold_2p5', 'HOLD', ['ac_source_invalid']), ('main', 'hold_3p0', 'HOLD', ['ac_source_invalid']), ('comp_fixed025', 'hold_2p5', 'GO', []), ('comp_fixed025', 'hold_3p0', 'GO', [])]
+<   R4V71A-P203_unqualified_W011_GO_NA_HOLD: {'valid_forces': (6, 2, 0), 'empty_dict': (0, 0, 8), 'None_forces': (0, 0, 8), 'no_dump_sha': (6, 2, 0)}
+<   R4V71A-P301: cross_W_normal_na(W011_files=0,all_15_phi_match=True) read_face_copy_dup_ij_no_nface_accepted=17
+>   R4V71A-P201a_float_record_steps: [('hold_2p5', 'HOLD'), ('hold_3p0', 'HOLD')]
+>   R4V71A-P201b_nan_hold3p0_rec0_leaks_2p5_GO: [('hold_2p5', 'HOLD', ['input_defect', 'wcheck_tech_hold']), ('hold_3p0', 'HOLD', ['input_defect', 'wcheck_tech_hold'])]
+>   R4V71A-P201c_nan_hold2p5_end_silences_record_order: [('hold_2p5', 'HOLD', ['input_defect', 'wcheck_tech_hold']), ('hold_3p0', 'HOLD', ['input_defect', 'wcheck_tech_hold'])]
+>   R4V71A-P202_comp_bond_twice_main_a_req_None: [('main', 'hold_2p5', 'HOLD', ['ac_source_invalid']), ('main', 'hold_3p0', 'HOLD', ['ac_source_invalid']), ('comp_fixed025', 'hold_2p5', 'HOLD', ['input_defect']), ('comp_fixed025', 'hold_3p0', 'HOLD', ['input_defect'])]
+>   R4V71A-P203_unqualified_W011_GO_NA_HOLD: {'valid_forces': (6, 2, 0), 'empty_dict': (6, 2, 0), 'None_forces': (6, 2, 0), 'no_dump_sha': (6, 2, 0)}
+>   (the copy with one pair twice is refused: face_list_duplicate)
+>   R4V71A-P301: cross_W_normal_na(W011_files=0,all_15_phi_match=True) read_face_copy_dup_ij_no_nface_accepted=0

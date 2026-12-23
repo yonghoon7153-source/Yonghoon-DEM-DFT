@@ -1,0 +1,47 @@
+The whole test file (178 tests) on every Python version
+red = the tests of v7.2 on the module, text and map of v7.1 (commit 9c5c29cb0) · green = commit f0a33c695 · last = the commit of this folder (six more assertions than in the red commit, five comments of the module)
+
+3.8.20   red   Ran 178 tests in 50.670s | FAILED (failures=24, errors=1, skipped=1)
+3.8.20   green Ran 178 tests in 67.847s | OK (skipped=1)
+3.8.20   last  Ran 178 tests in 74.155s | OK (skipped=1)
+3.11.18  red   Ran 178 tests in 51.761s | FAILED (failures=24, errors=1)
+3.11.18  green Ran 178 tests in 59.230s | OK
+3.11.18  last  Ran 178 tests in 64.163s | OK
+3.12.3   red   Ran 178 tests in 43.981s | FAILED (failures=24, errors=1, skipped=1)
+3.12.3   green Ran 178 tests in 52.517s | OK (skipped=1)
+3.12.3   last  Ran 178 tests in 59.459s | OK (skipped=1)
+3.13.18  red   Ran 178 tests in 40.114s | FAILED (failures=24, errors=1)
+3.13.18  green Ran 178 tests in 49.117s | OK
+3.13.18  last  Ran 178 tests in 56.914s | OK
+3.14.6   red   Ran 178 tests in 39.410s | FAILED (failures=24, errors=1, skipped=1)
+3.14.6   green Ran 178 tests in 47.250s | OK (skipped=1)
+3.14.6   last  Ran 178 tests in 53.084s | OK (skipped=1)
+
+skipped on 3.8 (needs Python 3.10+) and on 3.12 and 3.14 (no numpy here): the one test that runs the runner itself
+
+red on every version (names):
+ERROR test_V72C104_one_word_outside_three_names_inside
+FAIL test_G3_requested_radii
+FAIL test_G6_exclusions_and_survivors
+FAIL test_PA01_PA03_the_reasons_are_the_module_reasons
+FAIL test_PA71_05_what_the_name_survivor_mismatch_says
+FAIL test_PA71_07_a_living_bond_that_is_not_in_the_dump
+FAIL test_PA71_08_text_that_is_not_a_number
+FAIL test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+FAIL test_PA71_the_rules_stand_in_the_text
+FAIL test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+FAIL test_V71C101_the_bed_is_held_when_another_bond_could_not_be_read
+FAIL test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+FAIL test_V72A202_only_radii_that_can_be_read_show_two_bonds
+FAIL test_V72A203_no_forces_from_a_source_that_failed_its_test
+FAIL test_V72A301_one_pair_twice_in_a_copy
+FAIL test_V72C101_a_component_is_there_for_every_living_bond_or_for_none
+FAIL test_V72C101_an_excess_is_not_lost_with_one_value
+FAIL test_V72C101_what_counts_as_there
+FAIL test_V72C102_a_step_says_the_same_in_every_integer_type
+FAIL test_V72C103_a_cell_closes_in_exact_fractions
+FAIL test_V72C104_two_faults_do_not_say_that_two_bonds_live
+FAIL test_V72_the_new_numbers_in_the_text_are_what_the_module_gives
+FAIL test_V72_the_rules_stand_in_the_text
+FAIL test_every_test_named_in_the_map_exists
+FAIL test_printed_examples_are_the_output_of_this_file

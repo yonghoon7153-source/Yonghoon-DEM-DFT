@@ -1,0 +1,255 @@
+mutants_v72.py on commit f0a33c695 (0 = the module itself; every other line = one wrong implementation and the first test that fails)
+
+== v72: new: one or more per guard of v7.2, class TestV72 only
+0 passes all | control | 
+ 1 caught     | C101 some bonds lack it: the component is not compared (as in v7 and, for inner bonds, v7.1) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+ 2 caught     | C101 some bonds lack it: the others are compared | test_V72A203_no_forces_from_a_source_that_failed_its_test
+ 3 caught     | C101 a defect of the run that does not hold the bed | test_V72A203_no_forces_from_a_source_that_failed_its_test
+ 4 caught     | C101 the bed is held, the run has no defect | test_V72A203_no_forces_from_a_source_that_failed_its_test
+ 5 caught     | C101 the normal force is not looked at | test_V72A203_no_forces_from_a_source_that_failed_its_test
+ 6 caught     | C101 only the normal force is looked at | test_V72C101_a_component_is_there_for_every_living_bond_or_for_none
+ 7 caught     | C101 a value that is not finite is not there | test_V72C101_what_counts_as_there
+ 8 caught     | C101 the rows of bonds that broke count | test_V72C101_what_counts_as_there
+ 9 caught     | C101 the rows of bonds nobody made count | test_V72C101_what_counts_as_there
+10 caught     | C101 only bonds between inner cells count | test_V72A203_no_forces_from_a_source_that_failed_its_test
+11 caught     | C101 only in a run without a break | test_V72C101_a_component_is_there_for_every_living_bond_or_for_none
+12 caught     | C101 the last living bond without it is a damaged dump | test_V72C101_what_counts_as_there
+13 caught     | C101 one bond without it is let through | test_V72C101_a_component_is_there_for_every_living_bond_or_for_none
+14 caught     | C101 all but one without it is 'none' | test_V72A203_no_forces_from_a_source_that_failed_its_test
+15 caught     | C101 counted once per component | test_V72A203_no_forces_from_a_source_that_failed_its_test
+16 caught     | C101 only the hold in which it was found | test_V72A203_no_forces_from_a_source_that_failed_its_test
+17 caught     | C101 two runs that lack it at the same bond | test_V72A203_no_forces_from_a_source_that_failed_its_test
+18 caught     | C102 a record keeps the type it came in | test_V72C102_a_step_says_the_same_in_every_integer_type
+19 caught     | C102 converted after the 10,000 steps were added | test_V72C102_a_step_says_the_same_in_every_integer_type
+20 caught     | C102 the step of S3 keeps its type | test_V72C102_a_step_says_the_same_in_every_integer_type
+21 caught     | C102 the number of faces keeps its type | test_V72C102_a_step_says_the_same_in_every_integer_type
+22 caught     | A201 the steps of the records are not checked | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+23 caught     | A201 only the first of them | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+24 caught     | C102 the start of the hold keeps its type | test_V72C102_a_step_says_the_same_in_every_integer_type
+25 caught     | A201 the start of the hold is not checked | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+26 caught     | A201 a step that is no step makes the hold unsettled | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+27 caught     | A201 one defect, however many | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+28 caught     | A201 the step of the dump is compared as it came (as in v7.1) | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+29 caught     | A201 a dump step that is no step is a dump of another step | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+30 caught     | A201 … is no defect | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+31 caught     | A201 … and the dump is judged all the same | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+32 caught     | A201 no dump step is a defect | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+33 caught     | A201 the step of a break is not checked | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+34 caught     | C103 in doubles (as in v7.1) | test_V72C103_a_cell_closes_in_exact_fractions
+35 caught     | C103 the limit itself is open | test_V72C103_a_cell_closes_in_exact_fractions
+36 caught     | C103 the limit is the double 1e-12 | test_V72C103_a_cell_closes_in_exact_fractions
+37 caught     | C103 the normal is a double | test_V72C103_a_cell_closes_in_exact_fractions
+38 caught     | C103 the area is a double | test_V72C103_a_cell_closes_in_exact_fractions
+39 caught     | C103 a cell at a plate is asked for z | test_V72A201_what_is_not_a_step_is_a_defect_of_its_run
+40 caught     | C104 three names outside (as in v7.1) | test_V72C104_one_word_outside_three_names_inside
+41 caught     | C104 survivor_mismatch keeps its name | test_V72C104_one_word_outside_three_names_inside
+42 caught     | C104 the word once for each of them | test_V72C104_one_word_outside_three_names_inside
+43 caught     | C104 one word inside as well | test_V72C104_one_word_outside_three_names_inside
+44 caught     | A202 a radius that cannot be read is another radius (as in v7.1) | test_V72A202_only_radii_that_can_be_read_show_two_bonds
+45 caught     | A202 0 and less are radii | test_V72A202_only_radii_that_can_be_read_show_two_bonds
+46 caught     | A202 one radius is enough | test_V72A202_only_radii_that_can_be_read_show_two_bonds
+47 caught     | A202 a list with one bad radius shows nothing at all | test_V72A202_only_radii_that_can_be_read_show_two_bonds
+48 caught     | A203 it owes its forces (as in v7.1) | test_V72A203_no_forces_from_a_source_that_failed_its_test
+49 caught     | A203 only a missing table is nothing | test_V72A203_no_forces_from_a_source_that_failed_its_test
+50 caught     | A203 a missing table is still a defect | test_V72A203_no_forces_from_a_source_that_failed_its_test
+51 caught     | A203 any source may leave them out | test_V72A203_no_forces_from_a_source_that_failed_its_test
+52 caught     | A203 what it hands in is not looked at | test_V72A203_no_forces_from_a_source_that_failed_its_test
+53 caught     | A203 a short row is an empty row | test_V72A203_no_forces_from_a_source_that_failed_its_test
+54 caught     | A203 a text is an empty row | test_V72A203_no_forces_from_a_source_that_failed_its_test
+55 caught     | A203 the hold stays 'not compared' | test_V72A203_no_forces_from_a_source_that_failed_its_test
+56 caught     | A301 a pair may have two faces in a copy (as in v7.1) | test_V72A301_one_pair_twice_in_a_copy
+v72: caught 56 of 56 (0-56 of 56)
+
+== v71b: the 83 of the fixes after the internal attack, class TestPA71
+0 passes all | control | 
+ 1 caught     | 01 a dump that could not be compared holds nothing | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+ 2 caught     | 01 only the hold of 2.5 can be 'not compared' | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+ 3 caught     | 01 a run given twice is taken out of the bed (as in v7.1) | test_PA71_01_a_run_given_twice
+ 4 caught     | 01 a run given twice does not hold the bed | test_PA71_01_a_run_given_twice
+ 5 caught     | 01 the reasons of the bed are not listed for a run given twice | test_PA71_01_a_run_given_twice
+ 6 caught     | 01 the own reasons of one of the two are taken over | test_PA71_01_a_run_given_twice
+ 7 caught     | 01 numbers that are not finite count only in a dump with a fingerprint | test_PA71_01_where_the_text_takes_a_run_out_of_the_pairs
+ 8 caught     | 01 no pair is looked at once the bed has a technical fault (as in v7.1) | test_PA71_01_a_run_given_twice
+ 9 caught     | 01 two inputs of one run are a pair | test_PA71_01_a_run_given_twice
+10 caught     | 01 a list with a wrong pair is compared | test_PA71_01_the_same_bad_list_in_every_run_does_not_stop_the_count
+11 caught     | 01 an event before S3 is a break (as in v7.1) | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+12 caught     | 01 half a step is a step | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+13 caught     | 01 an event of another form is no defect | test_PA71_01_defects_of_a_run_that_can_be_compared_stay_its_own
+14 caught     | 01 the first of two breaks of one bond counts (as in v7.1) | test_PA71_01_one_break_reported_twice
+15 caught     | 01 a break reported twice is no break | test_PA71_01_one_break_reported_twice
+16 caught     | 01 a break reported twice is no defect | test_PA71_01_one_break_reported_twice
+17 caught     | 01 malformed rows count only in a usable dump | test_PA71_04_a_defect_of_the_input_holds_both_holds
+18 caught     | 01 a hold that was not read is a defect | test_PA71_04_a_defect_of_the_input_holds_both_holds
+19 caught     | 01 where the hold ends is not known, and the dump is judged all the same | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+20 caught     | 01 a source nobody knows was compared | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+21 caught     | 02 nobody looks (as in v7.1) | test_PA71_01_all_pairs_of_a_small_set_of_defects
+22 caught     | 02 only inside a bed | test_PA71_02_one_file_in_two_places
+23 caught     | 02 the S3 dumps are not looked at | test_PA71_02_one_file_in_two_places
+24 caught     | 02 the bed of the main arm is not held | test_PA71_01_all_pairs_of_a_small_set_of_defects
+25 caught     | 02 a second S3 dump holds nothing by itself | test_PA71_02_one_file_in_two_places
+26 caught     | 02 internal runs count as well | test_PA71_02_one_file_in_two_places
+27 caught     | 02 runs without any bond count as well | test_PA71_02_one_file_in_two_places
+28 caught     | 02 two missing fingerprints are the same | test_PA71_01_where_the_text_takes_a_run_out_of_the_pairs
+29 caught     | 03 it is not looked at | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+30 caught     | 03 any number is a step | test_PA71_01_a_fault_of_the_bed_is_not_lost_by_a_second_defect
+31 caught     | 03 True is a step | test_PA71_03_the_S3_step_is_a_whole_number
+32 caught     | 03 0 is no step | test_PA71_03_the_S3_step_is_a_whole_number
+33 caught     | 04 an unknown word holds one cell (as in v7.1) | test_PA71_04_a_defect_of_the_input_holds_both_holds
+34 caught     | 04 the order of the records holds one cell (as in v7.1) | test_PA71_04_a_defect_of_the_input_holds_both_holds
+35 caught     | 04 a number that is not finite holds one cell of the comparison arm | test_PA71_04_a_defect_of_the_input_holds_both_holds
+36 caught     | 04 a text holds one cell | test_PA71_04_a_defect_of_the_input_holds_both_holds
+37 caught     | 04 a short row holds one cell | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+38 caught     | 05 a held run is a partner (as in v7.1) | test_PA71_05_the_neighbours_say_nothing_about_a_held_run
+39 caught     | 05 one of the two without a reason is enough | test_PA71_05_the_neighbours_say_nothing_about_a_held_run
+40 caught     | 05 a reason at the other hold counts as well | test_PA71_05_a_pass_needs_a_partner_that_leaves
+41 caught     | 06 a number of any size (as in v7.1) | test_PA71_06_a_number_has_at_most_18_digits
+42 caught     | 06 17 digits | test_PA71_06_a_number_has_at_most_18_digits
+43 caught     | 06 an area of any size (as in v7.1) | test_PA71_06_an_area_no_number_can_carry
+44 caught     | 06 an area has to be of a real size | test_PA71_06_an_area_no_number_can_carry
+45 caught     | 07 not in the dump = not read (as in v7.1) | test_PA71_07_a_living_bond_that_is_not_in_the_dump
+46 caught     | 07 it does not hold the bed | test_PA71_01_all_pairs_of_a_small_set_of_defects
+47 caught     | 07 a dead bond in the dump does not hold the bed | test_PA71_07_events_and_dump_have_to_agree
+48 caught     | 07 the bond is not among the counted reasons | test_PA71_07_a_living_bond_that_is_not_in_the_dump
+49 caught     | 08 a text is a number that is not finite (as in v7.1) | test_PA71_04_a_defect_of_the_input_holds_both_holds
+50 caught     | 08 a text is simply not read | test_PA71_04_a_defect_of_the_input_holds_both_holds
+51 caught     | 08 1e400 is a text | test_PA71_08_text_that_is_not_a_number
+52 caught     | 08 1e-400 is not finite | test_PA71_08_text_that_is_not_a_number
+53 caught     | 08 rows of bonds nobody made are not read | test_PA71_08_text_that_is_not_a_number
+54 caught     | 09 the particle tables are not compared (as in v7.1) | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+55 caught     | 09 the face lists are not compared (as in v7.1) | test_PA71_09_the_runs_of_a_bed_have_one_bed
+56 caught     | 09 the records of the area tool are not compared | test_PA71_09_the_runs_of_a_bed_have_one_bed
+57 caught     | 09 the comparison arm is left out: particles | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+58 caught     | 09 the comparison arm is left out: faces | test_PA71_09_the_runs_of_a_bed_have_one_bed
+59 caught     | 09 the comparison arm is left out: records | test_PA71_09_the_runs_of_a_bed_have_one_bed
+60 caught     | 09 the plate flag is not in the fingerprint | test_PA71_09_the_runs_of_a_bed_have_one_bed
+61 caught     | 09 the radius is not in the fingerprint | test_PA71_09_the_runs_of_a_bed_have_one_bed
+62 caught     | 09 the order of the particles is in the fingerprint | test_PA71_09_the_runs_of_a_bed_have_one_bed
+63 caught     | 09 a missing record is another record | test_PA71_09_the_runs_of_a_bed_have_one_bed
+64 caught     | 09 the bonds of the comparison arm are not compared | test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm
+65 caught     | 09 only their numbers are compared | test_PA71_09_the_comparison_arm_has_the_bonds_of_the_main_arm
+66 caught     | 10 a bond may be written twice (as in v7.1) | test_PA71_10_a_bond_written_twice
+67 caught     | 10 a pair has one bond | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+68 caught     | 10 another spelling is another bond | test_PA71_10_a_bond_written_twice
+69 caught     | 10 the literal rule for the comparison arm too | test_PA71_01_a_dump_that_is_there_but_cannot_be_compared_holds_the_bed
+70 caught     | 10 the comparison arm is not looked at | test_PA71_10_a_bond_written_twice
+71 caught     | 10 alone it is let through | test_PA71_10_the_comparison_arm_has_one_radius
+72 caught     | 10 the main arm need not have two radii | test_PA71_10_a_bond_written_twice
+73 caught     | 11 no word about bonds without a face | test_PA71_11_bonds_without_a_face_are_named_on_every_file
+74 caught     | 11 those on a face without area are left out | test_PA71_11_bonds_without_a_face_are_named_on_every_file
+75 caught     | 12 the order in which the runs came | test_PA71_12_the_order_of_the_runs_says_nothing
+76 caught     | 13 an empty row of a dead bond is in the dump (as in v7.1) | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+77 caught     | 13 a dead bond with one number left is empty | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+78 caught     | 13 an empty row of a bond nobody made is not there | test_PA71_13_a_dead_bond_without_a_value_is_not_in_the_dump
+79 caught     | 13 the inside table does not say what left (as in v7.1) | test_PA71_13_the_inside_table_has_what_left
+80 caught     | 13 p_vir has to be there before the band as well (as in v7.1) | test_PA71_13_p_vir_is_read_inside_the_window_only
+81 caught     | 13 an unread p_vir inside the window breaks off | test_PA71_13_p_vir_is_read_inside_the_window_only
+82 caught     | 13 only Python's own true and false (as in v7.1) | test_PA71_13_the_flags_of_the_area_tool
+83 caught     | 13 an array of flags is a flag | test_PA71_13_the_flags_of_the_area_tool
+v71b: caught 83 of 83 (0-83 of 83)
+
+== v71: the 72 of v7.1, classes TestV71 and TestDecision
+0 passes all | identity (control) | 
+ 1 caught     | C101 one missing bond makes the component na (as in v7) | test_V71C101_the_bed_is_held_when_another_bond_could_not_be_read
+ 2 caught     | C101 the scale is taken from the inner bonds that could be read | test_V71C101_the_bed_is_held_when_another_bond_could_not_be_read
+ 3 caught     | C101 exactly the allowance counts as an excess | test_V71C101_an_excess_is_an_excess_whatever_else_is_missing
+ 4 caught     | C101 nothing beyond the allowance, a bond missing: pass | test_G4_W_check
+ 5 caught     | C101 only inner bonds are looked at for the difference | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 6 caught     | C101 a run without one normal force is not looked at | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 7 caught     | C101 a dump with an unknown bond is not looked at | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 8 caught     | C101 a run without one normal force counts as a partner | test_V71C101_a_run_that_lacks_a_normal_force_still_shows_its_excess
+ 9 caught     | C303 a failure keeps the words of a pass | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+10 caught     | C303 the cells of a failing bed keep their own words | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+11 caught     | C303 only what exceeded is named | test_V71C303_a_failure_names_what_exceeded_and_what_was_not_compared
+12 caught     | C102 one decimal (as in v7) | test_V71C102_a_small_share_is_not_written_as_nothing
+13 caught     | C102 rounded twice | test_V71C102_a_small_share_is_not_written_as_nothing
+14 caught     | C102 through a double | test_V71C102_a_small_share_is_not_written_as_nothing
+15 caught     | C102 ties away from zero | test_V71C102_a_small_share_is_not_written_as_nothing
+16 caught     | C102 nearly all is written as 100 % | test_V71C102_a_small_share_is_not_written_as_nothing
+17 caught     | C102 two digits | test_V71C102_a_small_share_is_not_written_as_nothing
+18 caught     | C102 trailing zeros dropped | test_V71C102_a_small_share_is_not_written_as_nothing
+19 caught     | C102 the area share uses the number of faces | test_V71C102_the_sentence_of_the_bed_with_a_sliver_of_an_unbonded_face
+20 caught     | C103 the counts leave with the verdict list (as in v7) | test_V71C103_the_verdict_list_has_reasons_and_no_counts
+21 caught     | C103 the counts stand in the reasons | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+22 caught     | C103 the number of bonds of the list leaves | test_V71C103_the_verdict_list_has_reasons_and_no_counts
+23 caught     | C103 the counts are lost inside as well | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+24 caught     | C201 empty = no bond on a face | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+25 caught     | C201 bonds on a face = all bonds | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+26 caught     | C201 a pair without area counts as a face | test_V71C201_the_list_of_bonds_is_what_can_be_empty
+27 caught     | C202 the start is not looked at (as in v7) | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+28 caught     | C202 one missing record is let through | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+29 caught     | C202 the record 100 steps after the start is refused | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+30 caught     | C202 only the 2.5 hold has a start | test_V71C202_the_first_records_are_expected_where_the_stage_begins
+31 caught     | C202 the 3.0 stage is counted from the end of S3 | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+32 caught     | C203 closed cells are enough (as in v7) | test_V71A203_three_ways_to_spoil_a_copy
+33 caught     | C203 a list without a record of the original is let through | test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count
+34 caught     | C203 the module fills the record in from the list it was given | test_V71A203_three_ways_to_spoil_a_copy
+35 caught     | C203 only the number of faces is compared | test_V71A203_three_ways_to_spoil_a_copy
+36 caught     | C203 only the fingerprint is compared | test_V71A203_three_ways_to_spoil_a_copy
+37 caught     | C203 the fingerprint is of the numbers of the faces only | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+38 caught     | C203 the fingerprint depends on the order of the list | test_V71C203_a_ring_of_faces_that_cancel_is_missed_by_its_count
+39 caught     | C203 the reader does not compare the number of faces | test_V71A203_three_ways_to_spoil_a_copy
+40 caught     | C204 a sum of doubles over a double (as in v7) | test_V71C204_the_cut_share_is_never_above_one
+41 caught     | C204 the two columns differ where nothing was cut | test_V71C204_the_cut_share_is_never_above_one
+42 caught     | C204 the uncut share is cut too | test_V71C204_the_cut_share_is_never_above_one
+43 caught     | C204 phi itself is cut | test_V71A204_the_sentences_carry_the_two_conditions
+44 caught     | A201 the same bond id twice builds a table (as in v7) | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+45 caught     | A201 a bond id of -1 or 0 is an id | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+46 caught     | A201 True is an id | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+47 caught     | A201 the id of a face is not looked at | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+48 caught     | A201 the id of a particle is not looked at | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+49 caught     | A201 a name that is no text stops everything | test_V71A201_a_bad_id_holds_its_run_and_nothing_stops
+50 caught     | A202 the setup of the comparison arm is not looked at (as in v7) | test_V71A202_the_setup_of_the_comparison_arm
+51 caught     | A202 only its form is looked at | test_V71A202_the_setup_of_the_comparison_arm
+52 caught     | A202 the comparison arm needs the dt of the main arm | test_V71A202_the_setup_of_the_comparison_arm
+53 caught     | A202 its setup holds the main arm too | test_V71A202_the_setup_of_the_comparison_arm
+54 caught     | A202 True processes | test_V71A202_the_setup_of_the_comparison_arm
+55 caught     | A202 whole numbers of numpy are refused | test_V71A202_the_setup_of_the_comparison_arm
+56 caught     | A203 a negative number of broken bonds is read | test_V71A203_three_ways_to_spoil_a_copy
+57 caught     | A203 signs, blanks and other digits are read | test_V71A203_three_ways_to_spoil_a_copy
+58 caught     | A203 a normal of any length is read | test_V71A203_three_ways_to_spoil_a_copy
+59 caught     | A203 lines of two cells are read | test_V71A203_three_ways_to_spoil_a_copy
+60 caught     | A203 one bond on two faces is read | test_V71A203_three_ways_to_spoil_a_copy
+61 caught     | A203 a header without lines is read | test_V71A203_three_ways_to_spoil_a_copy
+62 caught     | A203 i > j is read | test_V71A203_three_ways_to_spoil_a_copy
+63 caught     | A204 no word about the repulsion | test_V71A204_the_sentences_carry_the_two_conditions
+64 caught     | A204 only pure_bond_network gets the word | test_V71A204_the_sentences_carry_the_two_conditions
+65 caught     | A204 the word also where nothing was left out | test_V71A204_the_sentences_carry_the_two_conditions
+66 caught     | A204 no word about wide faces | test_V71A204_the_sentences_carry_the_two_conditions
+67 caught     | A204 wide faces are counted among the inner faces only | test_V71A204_the_sentences_carry_the_two_conditions
+68 caught     | A301 minus zero stays | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+69 caught     | A301 a tiny double passes where its text does not | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+70 caught     | A301 N/A is followed by % | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+71 caught     | A301 the label does not say that it speaks of the run | test_V71A301_minus_zero_tiny_numbers_and_the_written_NA
+72 caught     | a sum of doubles with the built-in sum | test_V71_no_float_goes_through_the_built_in_sum
+v71: caught 72 of 72 (0-72 of 72)
+
+== old: the 27 of the attack on v7, the whole test file
+0 passes all | identity (control) | 
+ 1 caught     | P_op of the two holds swapped (2.5 <-> 3.0) | test_G1_settling
+ 2 caught     | face copy: seed and P_fab swapped | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 3 caught     | table: seed and P_fab swapped | test_PA02_the_sentence_has_both_rows_and_both_weights
+ 4 caught     | table: W_Jm2 always 0.56 | test_PA02_the_sentence_has_both_rows_and_both_weights
+ 5 caught     | n_face_phi_gt1 counts phi <= 1 | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 6 caught     | n_face_multi_bond counts <= 1 bond | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 7 caught     | n_face_bonded always 0 | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 8 caught     | q_flags always empty | test_PA10_every_column_of_every_file_is_what_the_text_says
+ 9 caught     | comparison arm is never handed over | test_PA02_every_sentence_says_what_its_table_says
+10 caught     | a clean run with nothing excluded is refused | test_G6_a_run_with_nothing_to_exclude
+11 caught     | bond list digest depends on bond order | test_PA16_one_number_has_one_text
+12 caught     | orientation edge 0.8652 instead of 0.866 | test_orientation_edges_are_the_written_numbers
+13 caught     | orientation edge 0.4995 instead of 0.5 | test_orientation_edges_are_the_written_numbers
+14 caught     | same bond id on two faces accepted | test_refuses_records_that_do_not_fit
+15 caught     | tie at a bin edge goes down | test_PA12_edges_of_the_rule
+16 caught     | 2 % limit strict (<) | test_PA03_every_bad_radius_is_counted_in_any_order
+17 caught     | na_reason dropped from the table | test_C106_PA09_the_inside_table_keeps_both_pairs
+18 caught     | reader does not check the header | test_PA07_the_reader_misses_no_line
+19 caught     | boundary faces counted as inner in ub (row says boundary_row) | test_PA10_every_column_of_every_file_is_what_the_text_says
+20 caught     | phi_area_total from req radius | test_PA10_every_column_of_every_file_is_what_the_text_says
+21 caught     | sigma quantiles named wrongly (phi values under sigma) | test_PA02_the_sentence_has_both_rows_and_both_weights
+22 caught     | P_fab blank allowed | test_A101_every_required_column_and_the_sentence
+23 caught     | GO accepted when settled = prior_hold_unsettled | test_G1_settling
+24 caught     | GO accepted when force sign test = fail | test_G2_force_source_and_dumps
+25 caught     | GO accepted for D2 and aux_zeta0 | test_nothing_is_dropped_without_a_reason
+26 caught     | unknown W-check word accepted | test_C104_normal_only_needs_a_normal_that_was_compared
+27 caught     | n_excluded_source blank/other accepted | test_G6_exclusions_and_survivors
+old: caught 27 of 27 (0-27 of 27)

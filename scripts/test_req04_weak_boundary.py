@@ -3066,6 +3066,9 @@ class TestV72(Cells):
         dead = WHOLE_BED[0]                                    # W 0.11: 33 broke before the end of 2.5
         self.held("a bond that broke has none", self.forces(two, lambda f: {**f, 33: (None,) * 4}), {}, key=dead)
         self.held("a run with broken bonds, one living one without its F_t", self.force(two, 37, 3, None), self.bed_held({"forces_not_compared": 1}, {"input_defect": {"partly_read_taut": 1}}, key=dead), key=dead)
+        self.held("a dump that is not there is not damaged", lambda r: with_hold(self.force(two, 37, 1, None)(r), two, dump_sha256=None), {RUN + (two,): ("N/A", {"no_hold_end_dump": {"": 1}})})
+        x = {1: (F(1),) * 4, 2: (F(1),) * 4}                   # no bond between two inner cells: there is no scale, and nothing is compared
+        self.assertEqual(wb.compare_pair(x, {**x, 2: (F(9),) * 4}, []), dict.fromkeys(wb.COMPONENTS, "na"))
         for left, k, want in (((32,), 0, {two: {"exclusion_source": {"force_source": 1}}}), ((32,), 1, {}), ((), 1, {})):              # the last living bond is all of them
             def few(r):
                 r = r._replace(breaks=tuple((b.bond_id, 9000) for b in r.bonds if b.bond_id not in left), holds={s: h._replace(forces={b: v for b, v in h.forces.items() if b in left}) for s, h in r.holds.items()})
@@ -3127,6 +3130,7 @@ class TestV72(Cells):
             self.held((s, "all of them"), lambda r: with_hold(r, s, records=tuple((float(x), p, v) for x, p, v in rows[s])), self.bed_held({"forces_not_compared": unseen}, {"input_defect": {"record_step": len(rows[s])}}))
         for bad in bad_steps[1:]:                              # where the hold begins: asked of `settle` itself, `decide` never gives it anything but a step or nothing
             self.refuse("record_step", wb.settle, rows[two], "2.5", bad)
+            self.refuse("record_step", wb.settle, ((bad,) + rows[two][0][1:],) + rows[two][1:], "2.5", bad)  # one of each does not cancel
         for bad in bad_steps:
             self.held(("break", bad), lambda r: r._replace(breaks=r.breaks + ((37, bad),)), self.own(RUN, {q: {"input_defect": {"break_event": 1}} for q in wb.HOLDS}))
         # Antigravity's three
@@ -3234,6 +3238,9 @@ class TestV72(Cells):
                 got = {k: v[0] for k, v in self.look(runs).items() if k[:4] in runs}
                 self.assertEqual({k: v for k, v in got.items() if k[:4] == self.COMP}, dict.fromkeys(cells_of(self.COMP), ("HOLD", twice)), (bad, ids))
                 self.assertEqual({(v[0], "ac_source_invalid" in v[1]) for k, v in got.items() if k[:4] == main}, {("HOLD", True)}, (bad, ids))
+        same = {31: "0.07", 32: "0.0700"}                      # one radius written in two ways is one radius
+        runs = {main: campaign()[main]._replace(bonds=tuple(b._replace(a_req_um=same.get(b.bond_id, b.a_req_um)) for b in campaign()[main].bonds)), self.COMP: campaign()[self.COMP]}
+        self.assertEqual({k: v[0] for k, v in self.look(runs).items() if k[:4] == self.COMP}, dict.fromkeys(cells_of(self.COMP), ("HOLD", twice)))
         runs = {main: campaign()[main], self.COMP: campaign()[self.COMP]}                                     # with both radii there the two bonds are two
         self.assertEqual({v[0][0] for k, v in self.look(runs).items() if k[:4] in runs}, {"GO"})
         runs[main] = runs[main]._replace(bonds=tuple(b._replace(a_req_um=None) if b.bond_id == 35 else b for b in runs[main].bonds))                       # a radius missing elsewhere takes nothing from 31 and 32
@@ -3294,6 +3301,9 @@ class TestV72(Cells):
         line = lambda **c: ",".join(dict(bare, **c)[k] for k in wb.COPY_COLUMNS)                              # noqa: E731
         self.assertEqual(len(read(lines)), 15)
         self.refuse("face_list_duplicate", read, lines[:-1] + [line(face_id="99998"), line(face_id="99999", **turn), ""])
+        first, second = (dict(zip(wb.COPY_COLUMNS, x.split(","))) for x in lines[1:3])                       # one number on two pairs is refused as before
+        self.assertNotEqual((first["i"], first["j"]), (second["i"], second["j"]))
+        self.refuse("face_list_duplicate", read, lines[:2] + [",".join(dict(second, face_id=first["face_id"])[k] for k in wb.COPY_COLUMNS)] + lines[3:])
         self.refuse("face_list_duplicate", read, lines[:-1] + [line(face_id="99998"), line(face_id="99999", **turn), ""], 17)                                      # the number of faces does not excuse it
 
     def test_V72A301_another_W_of_the_bed_shows_a_hold_without_breaks(self):

@@ -1,0 +1,13 @@
+Python 3.11.18 wrote the input: 924240 bytes, sha256 16fa19c912a8696108e18dc09006d96ec5bebf8b4b7fe7859ef9deb367268d1a
+Python 3.8.20  input 16fa19c912a8 | clean: 217 files, 4132031 bytes, 58f91212e436f403b276d7afc011615e811ef801d6db5e5bbed98030468e64c3 (inside e391e99a8a2edde7) | mixed: 214 files, 4108629 bytes, 8ddf0aacd34cd7ce6d1e484c6b8a2059ad4ce938c8e9dab571dfe200622254a3 (inside 82f874ef5f063fab)
+Python 3.11.18 input 16fa19c912a8 | clean: 217 files, 4132031 bytes, 58f91212e436f403b276d7afc011615e811ef801d6db5e5bbed98030468e64c3 (inside e391e99a8a2edde7) | mixed: 214 files, 4108629 bytes, 8ddf0aacd34cd7ce6d1e484c6b8a2059ad4ce938c8e9dab571dfe200622254a3 (inside 82f874ef5f063fab)
+Python 3.12.3  input 16fa19c912a8 | clean: 217 files, 4132031 bytes, 58f91212e436f403b276d7afc011615e811ef801d6db5e5bbed98030468e64c3 (inside e391e99a8a2edde7) | mixed: 214 files, 4108629 bytes, 8ddf0aacd34cd7ce6d1e484c6b8a2059ad4ce938c8e9dab571dfe200622254a3 (inside 82f874ef5f063fab)
+Python 3.13.18 input 16fa19c912a8 | clean: 217 files, 4132031 bytes, 58f91212e436f403b276d7afc011615e811ef801d6db5e5bbed98030468e64c3 (inside e391e99a8a2edde7) | mixed: 214 files, 4108629 bytes, 8ddf0aacd34cd7ce6d1e484c6b8a2059ad4ce938c8e9dab571dfe200622254a3 (inside 82f874ef5f063fab)
+Python 3.14.6  input 16fa19c912a8 | clean: 217 files, 4132031 bytes, 58f91212e436f403b276d7afc011615e811ef801d6db5e5bbed98030468e64c3 (inside e391e99a8a2edde7) | mixed: 214 files, 4108629 bytes, 8ddf0aacd34cd7ce6d1e484c6b8a2059ad4ce938c8e9dab571dfe200622254a3 (inside 82f874ef5f063fab)
+(v7.1: the same digests, ../w_ad_req04_pellet_v71b_checks_20261222/same_bytes.txt; file by file no difference)
+
+A synthetic bed of the registered size (full_size_bed_v71.py run):
+Python 3.11.18: 15878 faces, 10432 bonds | 8 cells GO in 47.2 s, peak 427 MB
+MB per cell: faces.csv 13.517 (gz 1.898), table.csv 0.022 (gz 0.005), sentences.txt 0.011 (gz 0.001) | 72 cells 0.98 GB (gz 0.14)
+sha256 of all files together ad4502f43332de6c5578d70941feecb20251f328dd28a0f469195b699d2b1f7a
+(v7.1: the same sha256 of all files)
