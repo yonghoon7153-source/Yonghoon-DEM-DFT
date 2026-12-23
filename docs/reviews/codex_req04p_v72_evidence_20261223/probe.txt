@@ -1,0 +1,47 @@
+Python 3.12.14 NumPy 2.3.5
+101 GO HOLD NA, number of support files, public reasons
+0.904000399 complete (8, 0, 0) 24 ['']
+0.904000399 one (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.904000399 same_id_both (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.904000399 all_C (8, 0, 0) 24 ['']
+0.904000399 all_C_but_one (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.904000399 comp_only (6, 2, 0) 18 ['', 'input_defect']
+0.9040004 complete (8, 0, 0) 24 ['']
+0.9040004 one (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.9040004 same_id_both (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.9040004 all_C (8, 0, 0) 24 ['']
+0.9040004 all_C_but_one (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.9040004 comp_only (6, 2, 0) 18 ['', 'input_defect']
+0.904000401 complete (0, 8, 0) 0 ['wcheck_fail']
+0.904000401 one (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.904000401 same_id_both (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.904000401 all_C (8, 0, 0) 24 ['']
+0.904000401 all_C_but_one (0, 8, 0) 0 ['wcheck_tech_hold', 'wcheck_tech_hold;input_defect']
+0.904000401 comp_only (0, 8, 0) 0 ['wcheck_fail', 'wcheck_fail;input_defect']
+102 mixed-width end crossing and event at end vs end+1
+65536 0 0 71236 (8, 0, 0) all bytes equal True
+65536 0 1 71236 (0, 8, 0) all bytes equal True
+65536 1 0 71236 (8, 0, 0) all bytes equal True
+65536 1 1 71236 (0, 8, 0) all bytes equal True
+4294967296 0 0 4294972996 (8, 0, 0) all bytes equal True
+4294967296 0 1 4294972996 (0, 8, 0) all bytes equal True
+4294967296 1 0 4294972996 (8, 0, 0) all bytes equal True
+4294967296 1 1 4294972996 (0, 8, 0) all bytes equal True
+9223372036854775808 0 0 9223372036854781508 (8, 0, 0) all bytes equal True
+9223372036854775808 0 1 9223372036854781508 (0, 8, 0) all bytes equal True
+9223372036854775808 1 0 9223372036854781508 (8, 0, 0) all bytes equal True
+9223372036854775808 1 1 9223372036854781508 (0, 8, 0) all bytes equal True
+103 fixed-point oracle, central cell, 6 different neighbours, signed normals
+central cell checks 594 differences 0
+equality, registered default vs explicit Fraction vs legacy float, central open? [False, False, True]
+legacy float exactly 4951760157141521/4951760157141521099596496896 below registered tolerance True
+103 full grid and fresh copy, |v-u|/(5u+v) vs 1e-12
+u,v 0.999999999999 1.0000000000049998 residual -0.0001999999999998 verdicts ['GO', 'GO'] files 6 fresh faces [99, 99]
+u,v 0.999999999999 1.000000000005 residual 0E-12 verdicts ['GO', 'GO'] files 6 fresh faces [99, 99]
+u,v 0.999999999999 1.0000000000050002 residual 0.0001999999999998 verdicts ['HOLD', 'HOLD'] files 0 fresh faces []
+104 all public bytes, 3 independent inner bonds, 27 histories, either hold hidden
+comp_fixed025 hold_2p5 (histories, hidden phi levels) per visible subset [(1, 1), (2, 2), (2, 2), (2, 2), (4, 3), (4, 3), (4, 3), (8, 4)] extra fault combinations byte-equal 92
+comp_fixed025 hold_3p0 (histories, hidden phi levels) per visible subset [(1, 1), (2, 2), (2, 2), (2, 2), (4, 3), (4, 3), (4, 3), (8, 4)] extra fault combinations byte-equal 52
+main hold_2p5 (histories, hidden phi levels) per visible subset [(1, 1), (2, 2), (2, 2), (2, 2), (4, 4), (4, 4), (4, 4), (8, 8)] extra fault combinations byte-equal 0
+main hold_3p0 (histories, hidden phi levels) per visible subset [(1, 1), (2, 2), (2, 2), (2, 2), (4, 4), (4, 4), (4, 4), (8, 8)] extra fault combinations byte-equal 0
+OK

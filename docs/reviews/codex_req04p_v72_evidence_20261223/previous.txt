@@ -1,0 +1,75 @@
+Python 3.12.14 numpy 2.3.5
+campaigns [217, 214]
+columns 16 19
+honest subsets [(1, ({'GO': 2}, 6)), (2, ({'GO': 2}, 6)), (3, ({'GO': 4}, 12)), (4, ({'GO': 2}, 6)), (5, ({'GO': 4}, 12)), (6, ({'GO': 4}, 12)), (7, ({'GO': 6}, 18)), (8, ({'HOLD': 2}, 0)), (9, ({'GO': 4}, 12)), (10, ({'GO': 4}, 12)), (11, ({'GO': 6}, 18)), (12, ({'GO': 4}, 12)), (13, ({'GO': 6}, 18)), (14, ({'GO': 6}, 18)), (15, ({'GO': 8}, 24))]
+percent ['0 %', '0.0200 %', '0.0473 %', '99.999 %', '100 %']
+ONE-SIDED INNER VALUE
+known 0.4 K 10001/12500 conditional max D 10001/12500 bound 10001/2500000
+id36 0.9040004 delta 10001/2500000 excess over conditional bound 0
+missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+missing or set 31 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+missing or set 31 0.4 ({'GO': 8}, 24) '' four
+missing or set 31 1.0 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+missing or set 31 1000.0 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+both missing; large common value possible ({'HOLD': 8}, 0)
+completion 1000 on both sides ({'GO': 8}, 24)
+id36 0.904000401 delta 4000401/1000000000 excess over conditional bound 1/1000000000
+missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+missing or set 31 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+missing or set 31 0.4 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+missing or set 31 1.0 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+missing or set 31 1000.0 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+both missing; large common value possible ({'HOLD': 8}, 0)
+completion 1000 on both sides ({'GO': 8}, 24)
+id36 1.0 delta 1/10 excess over conditional bound 239999/2500000
+missing or set 37 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+missing or set 31 None ({'HOLD': 8}, 0) 'wcheck_tech_hold;input_defect' na
+missing or set 31 0.4 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+missing or set 31 1.0 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+missing or set 31 1000.0 ({'HOLD': 8}, 0) 'wcheck_fail' exceed:Fs
+both missing; large common value possible ({'HOLD': 8}, 0)
+completion 1000 on both sides ({'GO': 8}, 24)
+STEP TYPES
+None int steps_valid True end 67700 [] dump 67700 ({'GO': 8}, 24) '' []
+None wide steps_valid True end 67700 [] dump 67700 ({'GO': 8}, 24) '' []
+None one steps_valid True end 67700 [] dump 67700 ({'GO': 8}, 24) '' []
+None chunk steps_valid True end 67700 [] dump 67700 ({'GO': 8}, 24) '' []
+1.0 int steps_valid True end 67700 [] dump 67700 ({'HOLD': 8}, 0) 'wcheck_fail' []
+1.0 wide steps_valid True end 67700 [] dump 67700 ({'HOLD': 8}, 0) 'wcheck_fail' []
+1.0 one steps_valid True end 67700 [] dump 67700 ({'HOLD': 8}, 0) 'wcheck_fail' []
+1.0 chunk steps_valid True end 67700 [] dump 67700 ({'HOLD': 8}, 0) 'wcheck_fail' []
+CLOSURE O24
+full [('hold_2p5', 'GO', []), ('hold_3p0', 'GO', [])] ring removed old mark [('hold_2p5', 'HOLD', ['face_list_open']), ('hold_3p0', 'HOLD', ['face_list_open'])]
+0.9025 0.902500000005415 exact ratio 1/1000000000001 9.99999999999e-13 expect GO float 1.0000003287721742e-12 actual [('hold_2p5', 'GO', []), ('hold_3p0', 'GO', [])] ({'GO': 2}, 6)
+0.90253 0.9025300000054152 exact ratio 6769/6768975000006769 1.000003693320367e-12 expect HOLD float 9.999875909210377e-13 actual [('hold_2p5', 'HOLD', ['face_list_open']), ('hold_3p0', 'HOLD', ['face_list_open'])] ({'HOLD': 2}, 0)
+DISCLOSURE
+all on faces baseline ({'GO': 8}, 24)
+public GO HOLD survivor_dump_fault inside phi 0.14652950809653884
+public HOLD HOLD survivor_dump_fault;input_defect inside phi 0.29305901619307767
+public GO HOLD survivor_dump_fault inside phi 0.29305901619307767
+one reason, two histories: same files False
+changed files when both reasons []
+S external inner 5 3 2 0.2857142857142857 1.34 0.29305901619307767
+S external boundary 2 2 2 0.2857142857142857 4.3706576270949835 0.0
+T reconstructed from S 0.2930590161930777
+table reasons S boundary_bond:2
+S faces still bonded [('104', '1', '0.7853981633974483'), ('107', '1', '1.7849958259032916')]
+T phi = S phi, every face True
+old channel identical outside True inside differs True
+DIGEST IDENTITY
+S3 same digest False ({'GO': 4}, 12) '' ''
+S3 same digest True ({'HOLD': 4}, 0) 'no_S3_reference_dump;wcheck_tech_hold' 'no_S3_reference_dump;wcheck_tech_hold'
+last digit 1.0000000000000002 0.28 False
+B2 genuine omissions versus additional defects
+absent ({'GO': 6}, 18) C 'run_missing' neighbor ''
+other_step ({'GO': 7, 'N/A': 1}, 21) C 'no_hold_end_dump' neighbor ''
+confirmed_break ({'GO': 8}, 24) C '' neighbor ''
+no_source ({'GO': 6, 'N/A': 2}, 18) C 'force_source_unqualified' neighbor ''
+no_S3 ({'HOLD': 8}, 0) C 'no_S3_bond;wcheck_tech_hold' neighbor 'wcheck_tech_hold'
+S3_step_NaN ({'HOLD': 8}, 0) C 'wcheck_tech_hold;input_defect' neighbor 'wcheck_tech_hold'
+partial_window ({'HOLD': 8}, 0) C 'S4_not_settled;wcheck_fail' neighbor 'wcheck_fail'
+missing_row ({'HOLD': 8}, 0) C 'wcheck_tech_hold;survivor_dump_fault' neighbor 'wcheck_tech_hold'
+PA71-09 comparison-only discrepancy
+dt ({'GO': 8}, 24)
+mpi ({'GO': 6, 'HOLD': 2}, 18)
+R ({'HOLD': 8}, 0)
