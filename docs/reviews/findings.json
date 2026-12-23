@@ -32540,7 +32540,7 @@
    "opened_in": "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/README.md",
    "title": "펠릿 v7.2: 비유한 값과 확정된 초과가 같은 성분에 있으면 사유에 wcheck_fail 이 남지 않는데 글이 그것을 말하지 않음 (여덟 칸은 어느 쪽이든 HOLD)",
    "note": "규칙을 더하지 않고 L489 에 한 문장 + 시험 하나 (모듈은 그대로)",
-   "claimed_fixed_sha": "0000000",
+   "claimed_fixed_sha": "542debc25",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v72_recheck_20261223/nonfinite_next_to_excess.py"
