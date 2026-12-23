@@ -1,0 +1,38 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / KNOWN_PROBLEM",
+ "physics_result": false,
+ "problem": "v2_block_16c_wall-local_gap",
+ "engine_sha256": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95",
+ "inputs": {
+  "material": {
+   "name": "SE",
+   "e_gpa": 22.06,
+   "nu": 0.36,
+   "sigma_y_gpa": 0.3,
+   "rho": 1.0
+  },
+  "height_cells": 16,
+  "mach": 0.0005,
+  "wall_touch_rule": "local_gap"
+ },
+ "pass_line": "|p / p_hand - 1| <= 0.01 for 0.004 <= |e| <= 0.04",
+ "passed": {
+  "V2": true
+ },
+ "result": {
+  "points": 2048,
+  "steps": 6640,
+  "lid_worst": 0.0054247047603174225,
+  "floor_worst": 0.005959685159375949,
+  "lid_mean": -0.0007163360957453115,
+  "floor_mean": -0.0007027307871757173,
+  "walls_give_way_cells": {
+   "e=0.004": 0.0017,
+   "e=0.01": 0.0054,
+   "e=0.02": 0.0207,
+   "e=0.04": 0.0371
+  },
+  "ledger_left_over": 0.00018104346909297847,
+  "plastic_share": 0.15600037598820743
+ }
+}

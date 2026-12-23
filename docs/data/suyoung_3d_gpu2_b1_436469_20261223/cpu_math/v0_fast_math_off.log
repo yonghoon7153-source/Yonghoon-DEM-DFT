@@ -1,0 +1,13 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+turn 0.10 momentum 8.1e-07 spin 6.1e-07 shape 0.0128 cell surface points 0.0128 cell energy -6.5e-04
+turn 0.20 momentum 9.5e-07 spin 3.2e-07 shape 0.0024 cell surface points 0.0025 cell energy -8.0e-05
+turn 0.30 momentum 1.1e-06 spin 7.4e-07 shape 0.0098 cell surface points 0.0098 cell energy -4.6e-04
+turn 0.40 momentum 9.7e-07 spin 1.1e-06 shape 0.0057 cell surface points 0.0057 cell energy -2.0e-04
+turn 0.50 momentum 8.1e-07 spin 1.7e-06 shape 0.0068 cell surface points 0.0068 cell energy -3.0e-04
+turn 0.60 momentum 7.1e-07 spin 2.3e-06 shape 0.0082 cell surface points 0.0082 cell energy -3.5e-04
+turn 0.70 momentum 7.8e-07 spin 2.8e-06 shape 0.0049 cell surface points 0.0049 cell energy -2.3e-04
+turn 0.80 momentum 4.6e-07 spin 3.5e-06 shape 0.0095 cell surface points 0.0094 cell energy -4.7e-04
+turn 0.90 momentum 4.4e-07 spin 4.0e-06 shape 0.0044 cell surface points 0.0044 cell energy -2.2e-04
+turn 1.00 momentum 8.8e-07 spin 4.0e-06 shape 0.0093 cell surface points 0.0093 cell energy -5.0e-04
+{"problem": "v0_flight", "passed": {"V0": true}, "result": {"points": 17256, "steps": 5020, "turns": 0.9986972679016435, "momentum_change": 1.0654787342207382e-06, "spin_change": 4.014711237500967e-06, "shape_cells": 0.0128213727009312, "surface_points_cells": 0.012815057992003887, "kinetic_energy_change": -0.0004983338133062176, "wall_load": 0.0}}

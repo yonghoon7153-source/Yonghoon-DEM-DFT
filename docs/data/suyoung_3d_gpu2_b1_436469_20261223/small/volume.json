@@ -1,0 +1,14 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / OLD_YIELD_UPDATE_ALONE",
+ "physics_result": false,
+ "arch": "cuda",
+ "steps": 4000,
+ "e_gpa": 22.06,
+ "nu": 0.36,
+ "yield_gpa": 0.3,
+ "points": 3999,
+ "yielding_steps_per_point": 3996.742685671418,
+ "drift_of_ln_det_f_per_yielding_step": -7.526801450813677e-08,
+ "spread_between_points": 1.085325823273524e-07,
+ "bulk_modulus_gpa": 26.261904761904756
+}

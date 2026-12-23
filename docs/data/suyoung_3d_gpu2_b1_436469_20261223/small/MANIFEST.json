@@ -1,0 +1,110 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2",
+ "physics_result": false,
+ "stage": 1,
+ "made": "2026-12-23T05:03:05Z",
+ "complete": true,
+ "left": [],
+ "failed": [],
+ "blocked": [],
+ "plan_sha256": "07a6b831528631a3a9613aef23d2c46088d8623b9ef078786376928c4b159e12",
+ "runner_sha256": "e9098dfc2b2e9baac3287634dd003ad9b202ffc32111f5dd3d0c928d47c9735c",
+ "states_left_on_the_server": [
+  {
+   "file": "new06.part1.state_end_hold.npz",
+   "bytes": 5727785,
+   "sha256": "a5eca610380ae2707daa9305e3bf4ebc073242c80877110c3dd36fb004714817",
+   "item": "new06"
+  },
+  {
+   "file": "new06.part1.state_end_load.npz",
+   "bytes": 5727777,
+   "sha256": "4443fd8664b3e788a01ea70b7282cf5594e44704bdab5210640a1d52b81947e9",
+   "item": "new06"
+  },
+  {
+   "file": "new08.part1.state_end_hold.npz",
+   "bytes": 13330797,
+   "sha256": "ce8133525c64c8566ceec6d248d970c0fc52ccf5d844a33514081a240bf10ec2",
+   "item": "new08"
+  },
+  {
+   "file": "new08.part1.state_end_load.npz",
+   "bytes": 13330789,
+   "sha256": "317643982f0318f1ef0d6c8677b3ca33f8e8512e5d232fe065976fce6cef7108",
+   "item": "new08"
+  },
+  {
+   "file": "new12.part1.state_end_hold.npz",
+   "bytes": 44415701,
+   "sha256": "e5efa98616ce73138ab7cac949cf55beb16c4e7c87ab26fcfca53b872d5460a8",
+   "item": "new12"
+  },
+  {
+   "file": "new12.part1.state_end_load.npz",
+   "bytes": 44415701,
+   "sha256": "7a75c29b833c143d2ff325b330b5af9386a32cc88b9453b6f66c621227fcd686",
+   "item": "new12"
+  },
+  {
+   "file": "old06.part1.state_end_hold.npz",
+   "bytes": 5006765,
+   "sha256": "586dcb31164157045cb38c0c01bead6856877e0d2a4ebb98253f3fefac90e60b",
+   "item": "old06"
+  },
+  {
+   "file": "old06.part1.state_end_load.npz",
+   "bytes": 5006761,
+   "sha256": "3e9038189405d5de5a72e846042c87015d7bf1210cefd7ec27fedf38c2f31124",
+   "item": "old06"
+  },
+  {
+   "file": "old08.part1.state_end_hold.npz",
+   "bytes": 11697869,
+   "sha256": "7f1148b7a71c0cfad4aab48a4f945be254b729e232374e65b71bb325559727f1",
+   "item": "old08"
+  },
+  {
+   "file": "old08.part1.state_end_load.npz",
+   "bytes": 11697865,
+   "sha256": "afda671da368d81745679726df7b72fe28c79906681571ea5f2fc3afd535969d",
+   "item": "old08"
+  },
+  {
+   "file": "old12.part1.state_end_hold.npz",
+   "bytes": 39137417,
+   "sha256": "e1f4a51aff34d801cd4eee181b58054f976bee6ae94a1bb2b33a5befe13f2753",
+   "item": "old12"
+  },
+  {
+   "file": "old12.part1.state_end_load.npz",
+   "bytes": 39137413,
+   "sha256": "5b9e2536544dcb73d4fea03eb9b6815e41e58967cfcc5fdcb94371951937268d",
+   "item": "old12"
+  },
+  {
+   "file": "new08_slow.part1.state_end_hold.npz",
+   "bytes": 13330885,
+   "sha256": "e05d6c5f67348f731d07398e6bef72b20c2afe6bddae52e584decf5dce0adee9",
+   "item": "new08_slow"
+  },
+  {
+   "file": "new08_slow.part1.state_end_load.npz",
+   "bytes": 13330881,
+   "sha256": "5b28fce6b6fcbf317ea8a18d642103e2bf9439af79ab3b7ac06e773ca440096c",
+   "item": "new08_slow"
+  },
+  {
+   "file": "new16.part1.state_end_hold.npz",
+   "bytes": 105201469,
+   "sha256": "09f49415a5a8216d575cb38064f0269e721629b011ac6d5f4c83560531ac2040",
+   "item": "new16"
+  },
+  {
+   "file": "new16.part1.state_end_load.npz",
+   "bytes": 105201461,
+   "sha256": "d405e5250389d34634ade31029ef256bf75682deafffd5c7b3d62e40f35c6bbc",
+   "item": "new16"
+  }
+ ]
+}

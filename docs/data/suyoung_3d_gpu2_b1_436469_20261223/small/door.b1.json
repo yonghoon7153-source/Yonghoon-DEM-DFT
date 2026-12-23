@@ -1,0 +1,24 @@
+{
+ "lane": "b1",
+ "job": "436469",
+ "time": "2026-12-23T01:56:04Z",
+ "arch_wanted": "cuda",
+ "versions": [
+  "3.10.20",
+  "1.26.4",
+  "1.7.3"
+ ],
+ "card": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "driver": "570.124.06",
+  "memory_total_mib": 24576,
+  "memory_free_mib": 24135
+ },
+ "probe": {
+  "arch": "cuda",
+  "svd_error": 2.8803428904211614e-06,
+  "sum": 499500.0
+ },
+ "ok": true,
+ "trouble": []
+}
