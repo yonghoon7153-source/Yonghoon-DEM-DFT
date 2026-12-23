@@ -30960,7 +30960,7 @@
    "found_by": "코팅 r3 도구 v2.7 독립 공격 검토 (조수 · 12-22 · 고친 사람 아님 · 판정은 v27 기록 읽기 전 · 합침 3af234451 대상 · Codex 아님)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v27/preattack_20261222/REPORT.md",
    "title": "재실행을 낸 뒤 status 한 번이 회계 답을 못 받으면 회계 파일이 비고, 그때 시작한 잡의 --run 이 허가된 실행을 거절 → 다시 낼 수도 없음 (한 번뿐인 아홉 팔 교체도) — v2.7 이 새로 만든 길 (v2.6 은 돌았음)",
-   "note": "cx/a3 · a4 · 세션 = 출력 확인 · 고칠 방향 = 제출할 때 읽은 회계를 그 시도 몫으로 얼려 잡이 읽게 · 큐를 떠났고 시도 폴더가 없는 제출은 다시 낼 수 있게 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 제출마다 그 명령이 받은 회계 답의 사본을 잡의 가드가 읽음 · 끝난 잡이고 시도가 없으면 다시 제출 · test_144–147 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 보충 §4 의 8 (시도를 남기지 않은 제출은 세지 않음) 을 받음 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P101 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md",
+   "note": "cx/a3 · a4 · 세션 = 출력 확인 · 고칠 방향 = 제출할 때 읽은 회계를 그 시도 몫으로 얼려 잡이 읽게 · 큐를 떠났고 시도 폴더가 없는 제출은 다시 낼 수 있게 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 제출마다 그 명령이 받은 회계 답의 사본을 잡의 가드가 읽음 · 끝난 잡이고 시도가 없으면 다시 제출 · test_144–147 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 보충 §4 의 8 (시도를 남기지 않은 제출은 세지 않음) 을 받음 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P101 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 R3V9C-P101",
    "claimed_fixed_sha": "d7b1ee7fa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -30975,7 +30975,7 @@
    "found_by": "코팅 r3 도구 v2.7 독립 공격 검토 (조수 · 12-22 · 고친 사람 아님 · 판정은 v27 기록 읽기 전 · 합침 3af234451 대상 · Codex 아님)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v27/preattack_20261222/REPORT.md",
    "title": "시작 기록을 쓰다 저장이 한 번 실패하면 'nothing computed' 라고 찍고 빈 시도 폴더를 남겨 그 팔이 영구히 닫힘 (회수본에서는 거꾸로 '한 번 다시 허락')",
-   "note": "cx/a11 · a11b · a1b · a8 · 고칠 방향 = 시작을 못 적은 시도는 흔적 없이 되돌림 · 시작한 적 없는 팔은 첫 실행을 낼 수 있게 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 시작을 못 적으면 흔적을 지움 · 시작 못 한 팔의 첫 실행 길 (first_run_refusal) · test_149 · 150 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 보충 §4 의 6 (시작 못 한 팔의 첫 실행) 을 받음 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P102 · P103 · R3V8A-P101 · P203 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md",
+   "note": "cx/a11 · a11b · a1b · a8 · 고칠 방향 = 시작을 못 적은 시도는 흔적 없이 되돌림 · 시작한 적 없는 팔은 첫 실행을 낼 수 있게 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 시작을 못 적으면 흔적을 지움 · 시작 못 한 팔의 첫 실행 길 (first_run_refusal) · test_149 · 150 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · ✅ 1저자 12-22 \"모두 권고대로\" = 보충 §4 의 6 (시작 못 한 팔의 첫 실행) 을 받음 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P102 · P103 · R3V8A-P101 · P203 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 R3V9C-P102 · P201",
    "claimed_fixed_sha": "d7b1ee7fa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -31019,17 +31019,19 @@
   {
    "id": "CA27-05",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "코팅 r3 도구 v2.7 독립 공격 검토 (조수 · 12-22 · 고친 사람 아님 · 판정은 v27 기록 읽기 전 · 합침 3af234451 대상 · Codex 아님)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v27/preattack_20261222/REPORT.md",
    "title": "보충 v27 §1 예시 셋 · §2 둘째 문장을 도구가 꼴 검사로 하지 않음 (쓰는 순간의 해시로만 지킴)",
-   "note": "cx/d1 · 처분 = 보충 문장에 '꼴 검사가 아니라 해시로 지킨다' 를 적음 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 보충 §1 · §2 에 꼴 검사가 아니라 해시로 지킨다고 적음 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P301 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md",
+   "note": "cx/d1 · 처분 = 보충 문장에 '꼴 검사가 아니라 해시로 지킨다' 를 적음 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 보충 §1 · §2 에 꼴 검사가 아니라 해시로 지킨다고 적음 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P301 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "d7b1ee7fa",
    "evidence_tests": [
     "docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v28/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CA27-06",
@@ -31073,7 +31075,7 @@
    "found_by": "코팅 r3 도구 v2.7 독립 공격 검토 (조수 · 12-22 · 고친 사람 아님 · 판정은 v27 기록 읽기 전 · 합침 3af234451 대상 · Codex 아님)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v27/preattack_20261222/REPORT.md",
    "title": "팔이 도는 중에 code 폴더를 새 판으로 바꾸면 영수증만 새 핀이 되어 끝난 팔이 TECH-도구 (v2.6 도 같음)",
-   "note": "cx/a7 · 처분 = 운영 문장 (도는 동안 code 폴더를 바꾸지 않는다) · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 노트 §3 · 실행 README §5 의 3 에 운영 문장 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = 운영 문장 (도구가 막지는 않음) → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md",
+   "note": "cx/a7 · 처분 = 운영 문장 (도는 동안 code 폴더를 바꾸지 않는다) · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 노트 §3 · 실행 README §5 의 3 에 운영 문장 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = 운영 문장 (도구가 막지는 않음) → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 운영 전제 (보충)",
    "claimed_fixed_sha": "d7b1ee7fa",
    "evidence_tests": [
     "docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md",
@@ -31139,7 +31141,7 @@
    "found_by": "코팅 r3 도구 v2.7 독립 공격 검토 (조수 · 12-22 · 고친 사람 아님 · 판정은 v27 기록 읽기 전 · 합침 3af234451 대상 · Codex 아님)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v27/preattack_20261222/REPORT.md",
    "title": "문장: record_note 는 TECH 요약에 안 나옴 · '한 바이트라도' 는 기록 둘에만 맞음 · 첫 발사에서 시작 못 한 팔을 내는 명령이 없음",
-   "note": "cx/d2 · a16 · 뒤엣것은 CA27-02 와 함께 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 보충 §4 의 2 · 4 · 첫 실행 길은 CA27-02 와 함께 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P103 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md",
+   "note": "cx/d2 · a16 · 뒤엣것은 CA27-02 와 함께 · 고칠 판 = v2.8 (시험 먼저) → 두 창 좁은 재확인 · ✅ 12-22 도구 v2.8 = 보충 §4 의 2 · 4 · 첫 실행 길은 CA27-02 와 함께 · 합침 8674f970b · 닫힘 확인 = 두 창 좁은 재확인 · 12-22 두 창 = 부분 · 남은 칸 = R3V8C-P103 → 도구 v2.9 (0c1e11ec4) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 보충 §4 잔여",
    "claimed_fixed_sha": "d7b1ee7fa",
    "evidence_tests": [
     "docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md",
@@ -31184,7 +31186,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP f54f11d9 · stable patch-id 8b9046b04206 · 반입 795e55dfa)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v28_20261222.md",
    "title": "겹친 같은 재실행 명령이 시도 하나를 두 번 제출 · 저장 실패가 겹치면 한 일꾼이 다른 일꾼의 끝난 결과 (영수증 · 해시) 를 지움",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · CA27-01 · 02 의 남은 칸 · 고칠 방향 = 제출은 한 번에 하나 · 일꾼은 자기가 만든 것만 지움 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · CA27-01 · 02 의 남은 칸 · 고칠 방향 = 제출은 한 번에 하나 · 일꾼은 자기가 만든 것만 지움 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 R3V9C-P102",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -31194,17 +31196,19 @@
   {
    "id": "R3V8C-P102",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP f54f11d9 · stable patch-id 8b9046b04206 · 반입 795e55dfa)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v28_20261222.md",
    "title": "폴더만 만들고 끊긴 빈 시도가 부분 묶음에서 사라져, 옮긴 폴더가 원본이 막은 재실행을 허락함",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · CA27-02 의 남은 칸 · 고칠 방향 = 빈 시도도 옮기고 팔마다 번호 · 부류 · 허가를 원본과 비교 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · CA27-02 의 남은 칸 · 고칠 방향 = 빈 시도도 옮기고 팔마다 번호 · 부류 · 허가를 원본과 비교 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "R3V8C-P103",
@@ -31214,7 +31218,7 @@
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP f54f11d9 · stable patch-id 8b9046b04206 · 반입 795e55dfa)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v28_20261222.md",
    "title": "첫 실행 허가가 훼손된 다른 팔의 실행 기록 (잡 번호 · 환경 열쇠) 을 근거로 씀",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · CA27-02 · 12 의 남은 칸 · 고칠 방향 = 모든 시도가 해시 · 기록 · 핀 · 환경까지 확인될 때만 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · CA27-02 · 12 의 남은 칸 · 고칠 방향 = 모든 시도가 해시 · 기록 · 핀 · 환경까지 확인될 때만 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 R3V9C-P201",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -31224,47 +31228,53 @@
   {
    "id": "R3V8C-P201",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP f54f11d9 · stable patch-id 8b9046b04206 · 반입 795e55dfa)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v28_20261222.md",
    "title": "기록에 1e400 이 있으면 정해진 거부 대신 ValueError 로 끝남 (거짓 PASS 없음)",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · 고칠 방향 = 읽을 때 무한대가 되는 수를 거부 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · 고칠 방향 = 읽을 때 무한대가 되는 수를 거부 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "R3V8C-P202",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP f54f11d9 · stable patch-id 8b9046b04206 · 반입 795e55dfa)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v28_20261222.md",
    "title": "회계 파일의 저장과 격리가 모두 실패해도 status 가 성공으로 끝나고 옛 TIMEOUT 이 남음 (실행기 재실행은 막힘)",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · 고칠 방향 = 둘 다 실패하면 status 실패 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · 고칠 방향 = 둘 다 실패하면 status 실패 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "R3V8C-P301",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP f54f11d9 · stable patch-id 8b9046b04206 · 반입 795e55dfa)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v28_20261222.md",
    "title": "보충 v27 §2 의 원문 열쇠 무공백 문장이 도구가 하는 일 (쓴 뒤 바뀐 것만 앎) 보다 셈",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · 고칠 방향 = 보충 문장 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18 · 3.10.20) · 고칠 계획 docs/reviews/coating_r3_v29_fix_plan_20261222.md (⬜ 1저자 비준 · agy 판정 기다림) · 고칠 방향 = 보충 문장 · ✅ 12-22 도구 v2.9 (시험 먼저 959bdefbf · 고침 0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "HC-P101",
@@ -31444,7 +31454,7 @@
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP 86d143f3 · stable patch-id eba457b2fac4 · 반입 882c18c94 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v28_20261222.md",
    "title": "첫 실행 허가가 해시 대조를 하지 않아 훼손 · 삭제된 다른 팔 기록, 등록 밖 폴더만으로도 허락함 (일곱 상태 · 제출까지)",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 R3V9C-P201",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -31454,77 +31464,87 @@
   {
    "id": "R3V8A-P102",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP 86d143f3 · stable patch-id eba457b2fac4 · 반입 882c18c94 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v28_20261222.md",
    "title": "요청서의 재현 스크립트 attack_replay.sh 가 Python 3.14 (forkserver) 에서 대역을 잃고 등록 팔 아홉의 진짜 계산을 시작함 (s404 일곱 팔 · 6 분 뒤 강제 종료 · 완주 0 · 본 값 0)",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "R3V8A-P201",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP 86d143f3 · stable patch-id eba457b2fac4 · 반입 882c18c94 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v28_20261222.md",
    "title": "훼손된 시도 2 의 회계 상태가 시도 1 로 번져 요약의 교체 자격과 옛 실행 부류가 바뀜 (판정은 그대로)",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "R3V8A-P202",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP 86d143f3 · stable patch-id eba457b2fac4 · 반입 882c18c94 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v28_20261222.md",
    "title": "잘린 요약에서 --verify-out 이 정해진 답 대신 예외로 끝남",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "R3V8A-P203",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP 86d143f3 · stable patch-id eba457b2fac4 · 반입 882c18c94 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v28_20261222.md",
    "title": "시작 중 강제 종료로 남은 빈 시도가 부분 묶음에서 빠져 회수본의 답이 반대",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "R3V8A-P301",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V28-1222 · 리뷰 핀 bcd069816 · ZIP 86d143f3 · stable patch-id eba457b2fac4 · 반입 882c18c94 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v28_20261222.md",
    "title": "재실행 거부 줄이 평가기의 끝 코드 대신 0 을 적음",
-   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인",
+   "note": "12-22 반입 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v28_20261222.md · ✅ 도구 v2.9 (0c1e11ec4) · 닫힘 확인 = 마지막 두 창 좁은 재확인 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0c1e11ec4",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v29/notes.md"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "SELF-261",
@@ -31894,62 +31914,70 @@
   {
    "id": "CA29-01",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "끝난 작업을 \"제출된 적 없음\" 으로 읽어 끝난 아홉 팔을 묶을 수 없거나 끊긴 팔이 재실행을 잃음",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CA29-02",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "대기열에 있는 발사를 자물쇠가 없을 때 어느 명령도 기록하지 못함",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CA29-03",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "번호를 적는 중에 디스크가 차면 빈 표지가 남아 그 제출이 끝까지 막힘",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CA29-04",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "함께 시작한 첫 실행들이 서로를 훼손된 기록으로 보고 거절 (v2.9 에서 새로)",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CA29-05",
@@ -31959,7 +31987,7 @@
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "폴더는 만들어졌는데 오류가 돌아오면 빈 폴더가 남아 팔이 닫힘 (v2.9 에서 새로)",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 R3V9C-P102",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
@@ -31969,62 +31997,70 @@
   {
    "id": "CA29-06",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "겹친 release 둘 가운데 늦은 쪽이 새 제출의 자물쇠를 지워 같은 시도가 두 번 제출됨 (v2.9 에서 새로)",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CA29-07",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "시작을 되돌릴 때 폴더를 먼저 지워 둘째 일꾼의 해시 쪽지가 사라질 수 있음",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CA29-08",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · v2.9 `0c1e11ec4` ↔ v2.8 `bcd069816`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v29/attack_20261222/REPORT.md",
    "title": "운영자를 잘못 안내하는 문구 다섯",
-   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 고칠 계획 docs/reviews/coating_r3_v291_fix_plan_20261222.md (1저자 12-22 Q1 안) · 12-22 v2.9.1 에서 고침 (시험 먼저 `314fadc66` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v291/notes.md) · 세션이 재현 스크립트를 새 도구에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "0e14e2afa",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v291/mutants_v291.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CK291-01",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "짧은 확인 (고치지 않은 다른 조수 · v2.9.1 `0e14e2afa`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v292/check_20261222/REPORT.md",
    "title": "start 가 디스크를 먼저 보고 대기열에 나중에 물어, 그 사이 시작했다가 끊긴 발사의 번호를 치움 — 아홉 팔이 재실행을 잃음 (기록은 온전)",
-   "note": "12-22 우리 재현 = 같은 출력 · 12-22 v2.9.2 에서 고침 (실행기만 · 시험 먼저 `9bd8a814d` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v292/notes.md) · 세션이 재현 스크립트를 고친 실행기에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 12-22 v2.9.2 에서 고침 (실행기만 · 시험 먼저 `9bd8a814d` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v292/notes.md) · 세션이 재현 스크립트를 고친 실행기에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 닫힘 (그 반례에 한정 · docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md)",
    "claimed_fixed_sha": "56d93e07f",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v292/mutants_v292.py"
-   ]
+   ],
+   "verified_sha": "9f4d23eda",
+   "verified_by": "codex"
   },
   {
    "id": "CK291-02",
@@ -32034,12 +32070,52 @@
    "found_by": "짧은 확인 (고치지 않은 다른 조수 · v2.9.1 `0e14e2afa`)",
    "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v292/check_20261222/REPORT.md",
    "title": "다른 로그인 노드에서 늦게 돌아온 명령이 표지에 지금 있는 번호 (돌고 있는 작업의 것) 를 치움 — 그 작업이 끊기면 재실행을 잃음 (기록은 온전)",
-   "note": "12-22 우리 재현 = 같은 출력 · 12-22 v2.9.2 에서 고침 (실행기만 · 시험 먼저 `9bd8a814d` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v292/notes.md) · 세션이 재현 스크립트를 고친 실행기에서 다시 돌림",
+   "note": "12-22 우리 재현 = 같은 출력 · 12-22 v2.9.2 에서 고침 (실행기만 · 시험 먼저 `9bd8a814d` · 노트 docs/reviews/coating_stage3b0_r3_run_20261216/v292/notes.md) · 세션이 재현 스크립트를 고친 실행기에서 다시 돌림 · 12-23 Codex COAT3B0R3-TOOL-V291-1222 = 부분 → 남은 몫 R3V9C-P202",
    "claimed_fixed_sha": "56d93e07f",
    "evidence_tests": [
     "scripts/test_coating_mpm_stage3b0_r3.py",
     "docs/reviews/coating_stage3b0_r3_run_20261216/v292/mutants_v292.py"
    ]
+  },
+  {
+   "id": "R3V9C-P101",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
+   "title": "두 로그인의 프로세스 번호가 같을 때 status 와 rerun 이 임시 파일을 함께 써, 다른 작업의 TIMEOUT 으로 FAILED 작업의 재실행을 허가하고 PASS 까지 감",
+   "note": "고칠 방향 = 부를 때마다 따로 만든 임시 폴더 · 회계 답의 작업 번호가 물은 번호와 같을 때만 씀 · 실제 빈도 [추정] 매우 드묾 (한 사람이 한 창에서 부름) · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분"
+  },
+  {
+   "id": "R3V9C-P102",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
+   "title": "시작 취소가 다른 일꾼이 막 만든 빈 폴더까지 지워, 그 자리에서 끝난 시도의 기록이 뒤에 덮이거나 사라짐 (환경 교체와 단일 재시도가 겹치고 폴더 만들기의 성공 응답이 늦을 때)",
+   "note": "고칠 방향 = 자기가 만들었다는 표지가 있는 폴더만 지움 · 늦게 성공한 일꾼은 폴더 주인을 다시 확인 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분"
+  },
+  {
+   "id": "R3V9C-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
+   "title": "등록된 다른 팔의 이름으로 옮겨진 기록 폴더를 보고 첫 실행을 허가 (끝 판정은 TECH_HOLD 그대로 · 원래 기록 남음)",
+   "note": "수동 오배치에서만 · 고칠 방향 = 기록 안의 팔 이름과 폴더 이름을 허가 전에 견줌 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분"
+  },
+  {
+   "id": "R3V9C-P202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
+   "title": "새 번호를 옮긴 뒤 되돌리기 전에 끊기면 번호가 .over_ 파일에만 남아 재시도가 막힘 (결과는 안 잃음)",
+   "note": "처분 제안 = 한계로 적고 되살리는 법을 안내 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분"
   },
   {
    "id": "SELF-262",
