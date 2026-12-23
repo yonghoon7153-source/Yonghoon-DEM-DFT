@@ -1,0 +1,155 @@
+### f1_late_mkdir.py --tree new
+== rerun: the first attempt ended by its own wall limit
+   the worker returned NOT_STARTED | computed: []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (TimeoutError) - nothing computed
+   attempt_2 when the worker had ended: False | after the late mkdir: True []
+   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 2, 'class': 'TECH_RESOURCE'} | after it: {'allowed': False, 'reason': 'PIN_SEQUENCE_INTERLEAVED', 'class': 'TECH_TOOL'}
+== launch: the other eight arms finish, the job ends COMPLETED
+   the worker returned NOT_STARTED | computed: []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=1 the start could not be recorded (TimeoutError) - nothing computed
+   attempt_1 when the worker had ended: False | after the late mkdir: True []
+   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 1} | after it: {'allowed': False, 'reason': 'OLDER_PIN_NOT_VERIFIED', 'class': 'TECH_TOOL'}
+== control: rerun, no error
+   the worker returned COMPLETE | computed: [2]
+   log: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
+   log: [DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
+   attempt_2 when the worker had ended: True | after the late mkdir: True ['arm_receipt.json', 'owner.txt', 'run_record.json']
+   may the arm run again?  before the late mkdir: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'} | after it: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'}
+
+### f1_late_mkdir.py --tree old
+== rerun: the first attempt ended by its own wall limit
+   the worker returned NOT_STARTED | computed: []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (TimeoutError) - nothing computed
+   attempt_2 when the worker had ended: False | after the late mkdir: True []
+   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 2, 'class': 'TECH_RESOURCE'} | after it: {'allowed': False, 'reason': 'PIN_SEQUENCE_INTERLEAVED', 'class': 'TECH_TOOL'}
+== launch: the other eight arms finish, the job ends COMPLETED
+   the worker returned NOT_STARTED | computed: []
+   log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=1 the start could not be recorded (TimeoutError) - nothing computed
+   attempt_1 when the worker had ended: False | after the late mkdir: True []
+   may the arm run again?  before the late mkdir: {'allowed': True, 'next_attempt': 1} | after it: {'allowed': False, 'reason': 'OLDER_PIN_NOT_VERIFIED', 'class': 'TECH_TOOL'}
+== control: rerun, no error
+   the worker returned COMPLETE | computed: [2]
+   log: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
+   log: [DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
+   attempt_2 when the worker had ended: True | after the late mkdir: True ['arm_receipt.json', 'run_record.json']
+   may the arm run again?  before the late mkdir: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'} | after it: {'allowed': False, 'reason': 'NEXT_ACTION_None', 'class': 'OK'}
+
+### f2_outage.py --tree new
+-- from 'mkdir attempt_2' on 1 changing request(s) late: when the worker ended [], later ['attempt_2']; the next worker: REFUSED_EXISTS
+     mkdir        <arm>
+     open         ..attempt_2.reserve.<me>.tmp
+     write        ..attempt_2.reserve.<me>.tmp
+     close        ..attempt_2.reserve.<me>.tmp
+     replace      .attempt_2.reserve.<me>
+     mkdir        .attempt_2.own.<me>
+     open         owner.txt
+     write        owner.txt
+     close        owner.txt
+     rename       attempt_2
+     mkdir        <arm>
+     open         .attempt_2.record_hashes.json.tmp
+     write        .attempt_2.record_hashes.json.tmp
+     close        .attempt_2.record_hashes.json.tmp
+     replace      attempt_2.record_hashes.json
+     mkdir        attempt_2   <-- late
+     unlink       .attempt_2.reserve.<me>
+     unlink       attempt_2.record_hashes.json
+     rename       .attempt_2.own.<me>.gone
+     rmtree       .attempt_2.own.<me>.gone
+     unlink       owner.txt
+     rmdir        .attempt_2.own.<me>.gone
+     LATE mkdir   lands
+     log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+-- from 'rename attempt_2' on 3 changing request(s) late: when the worker ended [], later ['attempt_2', 'attempt_2/owner.txt']; the next worker: REFUSED_EXISTS
+     mkdir        <arm>
+     open         ..attempt_2.reserve.<me>.tmp
+     write        ..attempt_2.reserve.<me>.tmp
+     close        ..attempt_2.reserve.<me>.tmp
+     replace      .attempt_2.reserve.<me>
+     mkdir        .attempt_2.own.<me>
+     open         owner.txt
+     write        owner.txt
+     close        owner.txt
+     rename       attempt_2   <-- late
+     unlink       .attempt_2.reserve.<me>   <-- late
+     rename       .attempt_2.own.<me>.gone   <-- late
+     LATE rename  lands
+     LATE unlink  lands
+     LATE rename  is refused (ENOENT)
+     log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+     log: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 this could not be removed: .attempt_2.reserve.14f3777030b07a83 (OSError), .attempt_2.own.14f3777030b07a83 (OSError) - it counts as nothing
+tree=new
+     1  m=1: closed, not said
+    19  m=1: free
+     1  m=2: closed, not said
+    19  m=2: free
+     1  m=3: closed, not said
+     1  m=3: closed, said
+    17  m=3: free
+     1  m=3: free, but called closed
+     1  m=4: closed, not said
+     8  m=4: closed, said
+     9  m=4: free
+     2  m=4: free, but called closed
+     1  m=6: closed, not said
+     8  m=6: closed, said
+     9  m=6: free
+     2  m=6: free, but called closed
+     1  m=all: closed, not said
+     8  m=all: closed, said
+     9  m=all: free
+     2  m=all: free, but called closed
+   closed without a word when it begins at 'mkdir attempt_2': number of late requests [1, 2]
+   closed without a word when it begins at 'rename attempt_2': number of late requests [3, 4, 6, 'all']
+
+### f2_outage.py --tree old
+tree=old
+     2  m=1: closed, not said
+    14  m=1: free
+     3  m=2: closed, not said
+    13  m=2: free
+     1  m=3: closed, not said
+     1  m=3: closed, said
+    12  m=3: free
+     2  m=3: free, but called closed
+     2  m=4: closed, said
+     5  m=4: free
+     9  m=4: free, but called closed
+    10  m=6: closed, said
+     5  m=6: free
+     1  m=6: free, but called closed
+    10  m=all: closed, said
+     5  m=all: free
+     1  m=all: free, but called closed
+   closed without a word when it begins at 'mkdir attempt_2': number of late requests [1, 1, 2, 2]
+   closed without a word when it begins at 'replace attempt_2.record_hashes.json': number of late requests [2, 3]
+
+### f3_twice.py --tree new
+A: NOT_STARTED | its last request: rename attempt_2 -> .attempt_2.own.2d94...
+C: COMPLETE | computed by ['700002'] | the arm is ('OK', [], ['attempt_2', 'attempt_2.record_hashe'])
+the second copy of 'rename attempt_2 -> .attempt_2.own.2d94...': done
+afterwards the arm is ('TECH_TOOL', ['RECORD_MISSING_AFTER_WRITE:arm_receipt.json@attempt_2', 'ATTEMPT_PIN_UNKNOWN'], ['.attempt_2.own.2d9477b', 'attempt_2.record_hashe'])
+
+### f3_twice.py --tree old
+A: NOT_STARTED | its last request: rmdir attempt_2
+C: COMPLETE | computed by ['700002'] | the arm is ('OK', [], ['attempt_2', 'attempt_2.record_hashe'])
+the second copy of 'rmdir attempt_2': refused (ENOTEMPTY)
+afterwards the arm is ('OK', [], ['attempt_2', 'attempt_2.record_hashe'])
+
+### g1_two_bundles.py --tree new
+BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=05c9be03776cd3981a89d8661dd99cb8775edc39be67a1804ac6139777c74ec0
+   A: process number 1, exit code 0
+STOP bundle failed (FileNotFoundError)
+   B: process number 1, exit code 2
+   sha256 that A told:  ['05c9be03776cd3981a89d8661dd99cb8775edc39be67a1804ac6139777c74ec0'] 
+   sha256 of the archive: 6c8ad03e3fd5d5774a63244bba59e193600821aecaadcebfe51545a7a5daf137 -> ANOTHER FILE
+   the archive that lies there is readable, written on the machine with ['"mem_total_gb": 754']
+
+### g1_two_bundles.py --tree old
+BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=5169ff9d49cd0aaf073a97186d725ec06eb482cfee7e022508aabbb07fa000f9
+   A: process number 1, exit code 0
+STOP bundle failed (FileNotFoundError)
+   B: process number 1, exit code 2
+   sha256 that A told:  ['5169ff9d49cd0aaf073a97186d725ec06eb482cfee7e022508aabbb07fa000f9'] 
+   sha256 of the archive: aa832fad2529846b58f40a23903d15ec87b8839d086b7b6f9569f04e036d53d6 -> ANOTHER FILE
+   the archive that lies there is readable, written on the machine with ['"mem_total_gb": 754']

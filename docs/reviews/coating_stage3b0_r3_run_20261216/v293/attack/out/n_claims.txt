@@ -1,0 +1,160 @@
+### n1_their_search.py <tree> late 5000 41 3 -v
+v2.9.3 (tool sha256 13ac6bc5), late, 3 workers, seed 41: 5000 orders (4984 different), 299852 steps, computed by nobody 1031 / one 3969 / more 0; wrong: {"A FOLDER WITHOUT A MARK STOOD UNDER THE ATTEMPT'S NAME": 22, 'NOBODY COMPUTED, AND THIS STAYS: attempt_2': 12} | 67 s
+  shortest: A FOLDER WITHOUT A MARK STOOD UNDER THE ATTEMPT'S NAME (order 1460): A REFUSED_EXISTS; B REFUSED_EXISTS; C NOT_STARTED
+     C: look at attempt_2
+     C: look at attempt_2.record_hashes.json
+     C: open temporary file
+     C: write temporary file
+     C: replace temporary file to .reserve
+     C: make the folder .own
+     C: open .own/owner.txt
+     C: write .own/owner.txt
+     C: rename .own to attempt_2
+     C: read attempt_2/owner.txt
+     C: open temporary file of the note
+     C: write temporary file of the note
+     C: replace temporary file of the note to attempt_2.record_hashes.json
+     C: make the folder attempt_2 [late]
+     C: read attempt_2/run_record.json
+     C: look at .reserve
+     B: look at attempt_2
+     C: remove .reserve
+     C: look at .reserve
+     C: look at .own
+     C: read attempt_2/owner.txt
+     C: look at temporary file of the note
+     C: look at attempt_2.record_hashes.json
+     C: remove attempt_2.record_hashes.json
+     A: look at attempt_2
+     C: look at attempt_2.record_hashes.json
+     C: read attempt_2/owner.txt
+     C: rename attempt_2 to .own.gone
+     C: read attempt_2/owner.txt [err]
+     C: look at .own.gone
+     C: remove .own.gone/owner.txt
+     C: remove the folder .own.gone
+     C: look at .own.gone
+     C: look at attempt_2
+     (late, C's) make the folder attempt_2
+  shortest: NOBODY COMPUTED, AND THIS STAYS: attempt_2 (order 2056): A REFUSED_EXISTS; B NOT_STARTED; C REFUSED_EXISTS
+     B: look at attempt_2
+     B: look at attempt_2.record_hashes.json
+     B: open temporary file
+     B: write temporary file
+     B: replace temporary file to .reserve
+     B: make the folder .own
+     B: open .own/owner.txt
+     B: write .own/owner.txt
+     B: rename .own to attempt_2
+     B: read attempt_2/owner.txt
+     C: look at attempt_2
+     B: open temporary file of the note
+     B: write temporary file of the note
+     B: replace temporary file of the note to attempt_2.record_hashes.json
+     B: make the folder attempt_2 [late]
+     B: read attempt_2/run_record.json
+     B: look at .reserve
+     B: remove .reserve
+     A: look at attempt_2
+     B: look at .reserve
+     B: look at .own
+     B: read attempt_2/owner.txt
+     B: look at temporary file of the note
+     B: look at attempt_2.record_hashes.json
+     B: remove attempt_2.record_hashes.json
+     B: look at attempt_2.record_hashes.json
+     B: read attempt_2/owner.txt
+     B: rename attempt_2 to .own.gone
+     B: read attempt_2/owner.txt
+     B: look at .own.gone
+     B: remove .own.gone/owner.txt
+     B: remove the folder .own.gone
+     B: look at .own.gone
+     B: look at attempt_2
+     (late, B's) make the folder attempt_2
+
+### n1_their_search.py <tree> one 0 5 3: not run
+
+### n2_their_model.py
+0 as written (v2.9.3) | 2 workers, up to 0 error(s): 285 states: nothing wrong
+0 as written (v2.9.3) | 2 workers, up to 1 error(s): 2181 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
+0 as written (v2.9.3) | 2 workers, up to 2 error(s): 8239 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
+0 as written (v2.9.3) | 3 workers, up to 1 error(s): 41705 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
+0 as written (v2.9.3) | 3 workers, up to 2 error(s): 212549 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
+2 s
+
+### m1_start_model.py again, as it is
+0 as written (v2.9.3) | 3 workers, up to 0 error(s): 4025 states: nothing wrong
+0 as written (v2.9.3) | 3 workers, up to 1 error(s): 34865 states: nothing wrong
+0 as written (v2.9.3) | 3 workers, up to 2 error(s): 159896 states: nothing wrong
+0 as written (v2.9.3) | 3 workers, up to 3 error(s): 448061 states: nothing wrong
+0 as written (v2.9.3) | 4 workers, up to 2 error(s): 3291065 states: nothing wrong
+1 v2.9.2: the folder is made by mkdir and is empty; after an unclear error an empty folder is removed | 3 workers, up to 1 error(s): 9144 states: FOUND: a finished attempt's folder or note is gone or 
+2 the attempt's folder is given back before the note is removed | 2 workers, up to 1 error(s): 1941 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while
+3 whose folder it is, is looked at before the worker's own folder is destroyed | 2 workers, up to 1 error(s): 1547 states: FOUND: nobody computed, and the name is not free (one error at most, nobody k
+4 the folder is given back although the note could not be removed | 2 workers, up to 2 error(s): 6595 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes whi
+5 the note's removal is asked for without looking whether there is one | 2 workers, up to 2 error(s): 7063 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker compute
+6 the file the note was written to is not looked at | 2 workers, up to 2 error(s): 6673 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder 
+7 what stands under the name is taken back without looking for the mark | 2 workers, up to 1 error(s): 4130 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker comput
+8 what could not be looked at counts as gone (os.path.lexists; the first draft of v2.9.3) | 2 workers, up to 3 error(s): 15026 states: FOUND: a finished attempt's folder or note is gone or another one
+9 what could not be looked at is asked to be removed | 2 workers, up to 3 error(s): 14832 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folde
+10 the worker's own folder is emptied under its first name (the second draft of v2.9.3) | 2 workers, up to 1 error(s): 2081 states: FOUND: a folder without a mark stands under the name; nobody compute
+LIMIT: as written, on a storage that may do a request a second time later | 2 workers, up to 2 error(s): 10753 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker com
+49 s
+
+real	0m49.351s
+user	0m47.978s
+sys	0m0.511s
+
+### the light test set, Python 3.10.20, in four parts
+part 1/4: of 191 tests ran 48, failures 0, errors 0, skipped 0, 240 s
+part 2/4: of 191 tests ran 48, failures 0, errors 0, skipped 1, 236 s
+part 3/4: of 191 tests ran 48, failures 0, errors 0, skipped 0, 186 s
+part 4/4: of 191 tests ran 47, failures 0, errors 0, skipped 0, 160 s
+
+### the verdicts' scripts again on this version
+== account.py
+common_pid False serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+common_pid True serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+== codex_overlap.py
+EEXIST B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+== codex_undo.py
+EEXIST B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+
+### the new tests on the version before (without test_183)
+FAIL: test_180_two_commands_with_the_same_process_number (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [status waits, the rerun goes on]
+FAIL: test_180_two_commands_with_the_same_process_number (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [the rerun waits, status goes on]
+FAIL: test_180_two_commands_with_the_same_process_number (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [no name in the runner is made from the process number alone]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [another job's row]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [a longer number]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [a shorter number]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [more digits before it]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [a step of the job]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [one of a job array]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [no number]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [a blank before it]
+FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [no column]
+FAIL: test_182_every_submission_keeps_answers_of_its_own (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [one arm]
+FAIL: test_182_every_submission_keeps_answers_of_its_own (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [the nine-arm change]
+FAIL: test_184_a_start_that_fails_leaves_another_workers_folder (test_coating_mpm_stage3b0_r3.TestR3V293Start) [B is told late: success]
+FAIL: test_184_a_start_that_fails_leaves_another_workers_folder (test_coating_mpm_stage3b0_r3.TestR3V293Start) [B is told late: success, and its log is full]
+FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder was taken away by hand, and another worker has finished the attempt]
+FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [nothing in the folder can be read]
+FAIL: test_186_a_line_that_was_cut_computes_nothing (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the launch]
+FAIL: test_186_a_line_that_was_cut_computes_nothing (test_coating_mpm_stage3b0_r3.TestR3V293Start) [one arm]
+FAIL: test_186_a_line_that_was_cut_computes_nothing (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the nine-arm change]
+FAIL: test_186_a_line_that_was_cut_computes_nothing (test_coating_mpm_stage3b0_r3.TestR3V293Start) [by hand, without a word about the arms]
+Ran 6 tests in 64.539s
+FAILED (failures=22)

@@ -28,12 +28,16 @@ def main() -> int:
     a = ap.parse_args()
     t, drv = common.load(a.tree)
     sp = drv.spec_by_tag()["R9"]
-    r1 = {"R9": [t.TestR3V291Start._limit(drv)]}            # the first attempt ended by its own wall limit: one rerun is allowed
-    for which in ("the first mkdir of the attempt folder by the writer", "control: no error"):
+    done8 = {x: [t._v2_att(drv, x, 1, vals=t.s202_values(), env=drv.env_record())] for x in t.TAGS if x != "R9"}
+    for atts in done8.values():
+        atts[0]["run_record"]["job_id"] = "700001"
+    for which, n, first in (("rerun: the first attempt ended by its own wall limit", 2, {"R9": [t.TestR3V291Start._limit(drv)]}),
+                            ("launch: the other eight arms finish, the job ends COMPLETED", 1, done8),
+                            ("control: rerun, no error", 2, {"R9": [t.TestR3V291Start._limit(drv)]})):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "out"
-            t._v2_write(drv, out, r1)
-            at = out / sp["arm_id"] / "attempt_2"
+            t._v2_write(drv, out, first)
+            at = out / sp["arm_id"] / f"attempt_{n}"
             real, late, hit = Path.mkdir, [], []
 
             def mkdir(self, *x, **kw):
@@ -50,21 +54,20 @@ def main() -> int:
                 return t.make_receipt(drv, spec["tag"], vals=t.s202_values()[spec["tag"]], attempt=att)
             log = io.StringIO()
             with t._v27_arm(drv, make, job="700001"), mock.patch.object(Path, "mkdir", mkdir), contextlib.redirect_stdout(log):
-                res = drv._run_one_worker((sp, str(out), 2, None))[1]
+                res = drv._run_one_worker((sp, str(out), n, None))[1]
             there = at.exists()
+            ask = lambda: {k: v for k, v in drv.rerun_allowed(drv.load_out(out), sp["arm_id"], accounting={"700001": "COMPLETED"}).items() if k != "guide"}  # noqa: E731
+            before = ask()
             for do in late:
                 do()
             print(f"== {which}")
             print("   the worker returned", res, "| computed:", ran)
             for ln in log.getvalue().strip().splitlines():
                 print("   log:", ln[:330])
-            print("   attempt_2 when the worker had ended:", there, "| after the late mkdir:", at.is_dir(), sorted(x.name for x in at.iterdir()) if at.is_dir() else "")
-            with mock.patch.object(drv, "env_record", lambda e=drv.env_record(): dict(e)):
-                inp = drv.load_out(out)
-                fin = drv.resolve_suite(inp, accounting={})["per_arm"][sp["arm_id"]]
-                print("   evaluator:", fin["class"], (fin.get("tech_reasons") or [])[:3], "next:", fin.get("next_action"), "| rerun:", drv.rerun_allowed(inp, sp["arm_id"], accounting={}))
+            print(f"   attempt_{n} when the worker had ended:", there, "| after the late mkdir:", at.is_dir(), sorted(x.name for x in at.iterdir()) if at.is_dir() else "")
+            print("   may the arm run again?  before the late mkdir:", before, "| after it:", ask())
             with t._v27_arm(drv, make, job="700002"), contextlib.redirect_stdout(log):
-                print("   the next worker of attempt 2:", drv._run_one_worker((sp, str(out), 2, None))[1])
+                print(f"   the next worker of attempt {n}:", drv._run_one_worker((sp, str(out), n, None))[1])
     return 0
 
 

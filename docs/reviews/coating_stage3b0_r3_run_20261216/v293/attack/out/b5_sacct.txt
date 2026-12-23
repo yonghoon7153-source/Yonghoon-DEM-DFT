@@ -1,0 +1,51 @@
+### b5_sacct.py, bash 5.2
+ok  nothing                                      recorded=-              rerun=refused   state=SQUEUE_ERROR_RC_1
+ok  nothing, exit 1                              recorded=-              rerun=refused   state=ACCOUNTING_QUERY_FAILED_RC_1
+ok  one honest row                               recorded=TIMEOUT        rerun=submitted state=LEFT_QUEUE_ACCOUNTING_TIMEOUT
+ok  honest row, no line end                      recorded=TIMEOUT        rerun=submitted state=LEFT_QUEUE_ACCOUNTING_TIMEOUT
+ok  honest row, trailing separator (-p)          recorded=TIMEOUT        rerun=submitted state=LEFT_QUEUE_ACCOUNTING_TIMEOUT
+ok  honest cancelled row                         recorded=CANCELLED      rerun=submitted state=LEFT_QUEUE_ACCOUNTING_CANCELLED
+ok  honest cancelled row, trailing separator     recorded=CANCELLED      rerun=submitted state=LEFT_QUEUE_ACCOUNTING_CANCELLED
+ok  honest out of memory                         recorded=OUT_OF_MEMORY  rerun=-         state=LEFT_QUEUE_ACCOUNTING_OUT_OF_MEMORY
+ok  honest node failure                          recorded=NODE_FAIL      rerun=-         state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL
+ok  honest row, exit 1                           recorded=-              rerun=refused   state=ACCOUNTING_QUERY_FAILED_RC_1
+ok  blank lines round it                         recorded=TIMEOUT        rerun=submitted state=LEFT_QUEUE_ACCOUNTING_TIMEOUT
+ok  still running                                recorded=RUNNING        rerun=refused   state=LEFT_QUEUE_ACCOUNTING_RUNNING
+ok  two rows, another job second                 recorded=-              rerun=refused   state=ACCOUNTING_AMBIGUOUS_LINES_2
+ok  two rows, another job first                  recorded=-              rerun=refused   state=ACCOUNTING_AMBIGUOUS_LINES_2
+ok  the same row twice                           recorded=-              rerun=refused   state=ACCOUNTING_AMBIGUOUS_LINES_2
+ok  a requeued job: two states                   recorded=-              rerun=refused   state=ACCOUNTING_AMBIGUOUS_LINES_2
+ok  another job                                  recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  batch step                                   recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  extern step                                  recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  array task                                   recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  array, pending part                          recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  het job part                                 recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  longer number                                recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  shorter number                               recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  digit before                                 recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  leading zero                                 recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  column order changed                         recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  only the state                               recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  only the number                              recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  only the number and the separator            recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  three columns                                recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  number twice                                 recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  CR LF                                        recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  blank before the number                      recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  blank round the separator                    recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  tab instead of the separator                 recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  padded columns (no -P)                       recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  cut state                                    recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  a header                                     recorded=-              rerun=refused   state=ACCOUNTING_AMBIGUOUS_LINES_2
+ok  a warning on stdout                          recorded=-              rerun=refused   state=ACCOUNTING_AMBIGUOUS_LINES_2
+ok  a NUL inside                                 recorded=TIMEOUT        rerun=submitted state=LEFT_QUEUE_ACCOUNTING_TIMEOUT
+ok  pattern characters                           recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  a glob for the number                        recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  lower case                                   recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  cancelled by a name                          recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+ok  wide digits                                  recorded=-              rerun=refused   state=ACCOUNTING_UNKNOWN_STATE
+tree=new cases=46 wrong=0
+
+### b5_sacct.py, bash 4.3
+tree=new cases=46 wrong=0

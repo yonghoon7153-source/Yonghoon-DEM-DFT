@@ -85,6 +85,12 @@ ALSO_THEIRS = {"M04": "D03", "M05": "D10", "M06": "D09", "M07": "D05", "M09": "D
                "M19": "E20", "M20": "E21", "M21": "E24", "M24": "E11", "M25": "E09", "M26": "E10", "M27": "E07", "M28": "E08", "M29": "D12", "M30": "D11"}
 
 
+# the tests that start the runner, or a worker (for a mutant that its own tests do not see)
+WIDE = {S: ["TestR3Runner", "TestR3V2Accounting", "TestR3V24Accounting", "TestR3V27Accounting", "TestR3V28Submission", "TestR3V28Rules", "TestR3V29Submission",
+            "TestR3V291Submission", "TestR3V292Submission", "TestR3V293Submission"],
+        T: ["TestR3V27HonestCuts", "TestR3V27WriteBinding", "TestR3V28Start", "TestR3V29Records", "TestR3V291Start", "TestR3V293Start"]}
+
+
 def run(tests: list[str], tree: Path, timeout: float) -> list[tuple[str, str, float, str]]:
     env = {k: v for k, v in os.environ.items() if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")}
     env.update(USER="tester", S3R3_SKIP_HEAVY="1", PYTHONPATH=str(tree / "scripts"))
@@ -102,7 +108,7 @@ def run(tests: list[str], tree: Path, timeout: float) -> list[tuple[str, str, fl
             sub = re.findall(r"^(?:FAIL|ERROR): .*$", txt, re.M)
             err = [ln for ln in txt.splitlines() if re.match(r"(AssertionError|\w+Error|\w+Exception)", ln)]
             why = f"{len(sub)} sub-case(s); first: {sub[0][:170] if sub else '-'} || {err[0][:260] if err else '-'}"
-        out.append((x.split('.')[1][:8], res, time.time() - t0, why))
+        out.append((x.split('.')[1][:8] if "." in x else x, res, time.time() - t0, why))
     return out
 
 
@@ -111,6 +117,7 @@ def main() -> int:
     ap.add_argument("--only", default="")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--baseline", action="store_true", help="the unchanged tree first")
+    ap.add_argument("--wide", action="store_true", help="every test class that starts the runner (or a worker)")
     ap.add_argument("--timeout", type=float, default=900)
     a = ap.parse_args()
     new = common.tree("new")
@@ -142,7 +149,7 @@ def main() -> int:
         if mid == "M36":     # the look compares with what the mark says now
             p.write_text(p.read_text(encoding="utf-8").replace("read_bytes() == own.name.encode(\"ascii\")", "read_bytes() == at_dir.parent.name.encode(\"ascii\")"), encoding="utf-8")
             subprocess.run([sys.executable, "-B", str(work / "scripts" / "make_coating_stage3b0_r3_block.py")], check=True, capture_output=True)
-        got = run(tests, work, a.timeout)
+        got = run(WIDE[file] if a.wide else tests, work, a.timeout)
         hit = [x for x in got if x[1] != "passes"]
         seen += bool(hit)
         print(f"{mid} {'seen ' if hit else 'NOT SEEN'} {what}", flush=True)

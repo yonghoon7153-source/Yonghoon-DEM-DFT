@@ -21,12 +21,11 @@ import a1_steps as st
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", default="new")
-    ap.add_argument("--show", type=int, default=2)
+    ap.add_argument("--show", type=int, default=1, help="examples for every request it can begin with")
     a = ap.parse_args()
     _t, drv, ctl = st.make(a.tree)
     tally: collections.Counter = collections.Counter()
     where: dict = {}
-    shown = 0
     with ctl.patched():
         for m in (1, 2, 3, 4, 6, 1000):
             for k in range(1, 60):
@@ -69,8 +68,7 @@ def main() -> int:
                 tally[f"m={'all' if m == 1000 else m}: {res}"] += 1
                 if res == "closed, not said":
                     where.setdefault(hit, []).append("all" if m == 1000 else m)
-                    if shown < a.show:
-                        shown += 1
+                    if len(where[hit]) <= a.show:
                         print(f"-- from '{hit}' on {m} changing request(s) late: when the worker ended {before}, later {after}; the next worker: {other.result}")
                         for i, kind, what, f in ctl.trace:
                             if i == 0 and kind not in st.LOOKS:
