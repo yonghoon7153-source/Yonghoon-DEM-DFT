@@ -1,0 +1,162 @@
+{
+ "header": [
+  "DEVELOPMENT_DATA_ONLY",
+  "PRECAL_MAP",
+  "NOT_A_VERDICT"
+ ],
+ "name": "보정 전 탐색 — 미보정 · 개발 자료 · 판정 아님",
+ "map_id": "precal-map-1104",
+ "schema": "mixer_d3_r1b3_readout_receipt/1",
+ "registered": null,
+ "execution_authorized": false,
+ "note": "무엇을 읽었는지만 적는다 — 값은 readout.json 에만 있다",
+ "bundle": "production",
+ "pair": "R1_B3",
+ "plan": {
+  "path": "docs/reviews/mixer_d3_exploration_arm_prereg_draft_v3_20261221.md",
+  "sha256": "741c8537993f7f5ad6e57fc6e7c9e82932938e50f1f1d9aa23cd0e186e71eb6e",
+  "commit": "96e5584c618ffaec41f99d6104be07af40273276",
+  "label": "개발 자료 · 결과 전 등록"
+ },
+ "status": "OK",
+ "codes": [],
+ "reasons": [],
+ "arms": {
+  "U": {
+   "case": "PRECAL_R1_B3_U",
+   "job": "435177",
+   "files": {
+    "in.mixer": "caa3cda3179602a16215295ac170737124919e42d43aa58ad5a31670c7576745",
+    "deck_meta.json": "d0135c16fd7372c0d5e7a9ad56d198cd097434cba6a0da24c88561c8eb1ed5fd",
+    "log.liggghts": "a546b507ebcb864640fa0f32853bac82520ba401d84a6877ea34411021ec13bd",
+    "job_start.json": "cb3c2d0aa4caed76abcf38f2cb0bcd2f1e2cec8ac40dfe73db9e8a2e7852e157",
+    "job_end.json": "60121998545fa11738b859247fe7b6f9fcbf0e32172d041f67655c2b7ee3ac7b",
+    "submission.receipt.json": "169062e31cef4987d711f9a4e6672e8aa9763f528b801247bbe74ba8bd9425a4"
+   },
+   "frames": {
+    "count": 234,
+    "same_count": 234,
+    "bytes": 5067909541,
+    "receipt_sha256": "c7fa8f88a22ba0cd3ef0e5806e16d54288235b3aec348e27d93300c6027121a8",
+    "same_as_receipt": true,
+    "differ": []
+   },
+   "used": {
+    "count": 101,
+    "first_step": 1121184,
+    "last_step": 7683408,
+    "digest": "4b05419d23c7e0eaf3634b87f432eaf80962a2bdf5ccdb6324102c29db23b27c",
+    "same_as_receipt": true
+   },
+   "read_status": "OK",
+   "read_codes": []
+  },
+  "C": {
+   "case": "PRECAL_R1_B3_C",
+   "job": "435178",
+   "files": {
+    "in.mixer": "26bf0b8c9f90225be813025650678b8e16697cbab415981201e07f1259431d62",
+    "deck_meta.json": "755215549c0288d9c2770bcd313fd388b8111733d139c8c6025fbcf9da32777c",
+    "log.liggghts": "0a4e7306b34568c9cfbd230f4c8ca4fab3e760e8e746d7bb73b8b537d5e0c7a0",
+    "job_start.json": "f1a9407c8f354b0a0d2f4db583f2a00f55b87b2c891c2d60a165138b80f835d8",
+    "job_end.json": "8f0c90f0136b09c40367994f76c879185f1e43b08fa92a93b520894a2e55a4b6",
+    "submission.receipt.json": "419fda4d03cebc43810e2a080d2bb9030a64f2e368a08a0f58cd0ac45fe6b88c"
+   },
+   "frames": {
+    "count": 234,
+    "same_count": 234,
+    "bytes": 5069847429,
+    "receipt_sha256": "a0b986ea6667b15f31fc1348c9fe9d4c53a3e406368c6bc6985ad1ea60d2810a",
+    "same_as_receipt": true,
+    "differ": []
+   },
+   "used": {
+    "count": 101,
+    "first_step": 1121184,
+    "last_step": 7683408,
+    "digest": "f6eff00b0d2cedeff07c53f1789568ae4335bde1bb017ade38fff670feeb1185",
+    "same_as_receipt": true
+   },
+   "read_status": "OK",
+   "read_codes": []
+  }
+ },
+ "e0": {
+  "case": "PRECAL_E0",
+  "job": "366423",
+  "source": "folder",
+  "files": {
+   "in.mixer": "8b588b24117ab77bf72d93662237268b401f714df8515d62ef7b964d01c6e718",
+   "deck_meta.json": "498b941c898ea963ae50d931dc1fb71e164f6b5082436f661d1a474ea8ae80d3",
+   "log.liggghts": "26ec53c72a7c647de6769845962481161554cc7b98e9c853b3c5f205e34d956c",
+   "post/mix_1121000.liggghts": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea"
+  },
+  "same_as_receipt": true
+ },
+ "n0": {
+  "case": "PRECAL_N0",
+  "job": "367547",
+  "path": "docs/reviews/nonrint_go_returns_20261120/n0/observation_receipt.json",
+  "sha256": "04e7526e70dc767e0787525f5230aefadea26dcc1063aea64d19dd6b4906f980"
+ },
+ "cells": {
+  "path": "docs/reviews/mixer_precal_map_draft_evidence_20261104/proposed_cells.tsv",
+  "sha256": "19d04a93f362d4a8d62f46c1f392bd7712694023b53efb62d8c0b182d610c511"
+ },
+ "read_tool": {
+  "command": "read --pair R1_B3",
+  "rc": 0,
+  "screen": [
+   "DEVELOPMENT_DATA_ONLY PRECAL_MAP NOT_A_VERDICT",
+   "status=OK codes=-",
+   "U status=OK codes=-",
+   "C status=OK codes=-",
+   "out_sha256=64383c11d095c459b5af71a584aaaeb5999abfca2aeda338dcd0b790bc5a3b02"
+  ],
+  "stderr_tail": "",
+  "out_sha256": "64383c11d095c459b5af71a584aaaeb5999abfca2aeda338dcd0b790bc5a3b02"
+ },
+ "job": {
+  "slurm_job_id": "436522",
+  "run": "read_1",
+  "partition": "cpu",
+  "qos": "cpu-60",
+  "cpus": 2,
+  "started_unix": 1797992337.204842,
+  "verify_s": 24.8,
+  "read_s": 171.0,
+  "read_peak_rss_mb": 1311,
+  "elapsed_s": 197.8
+ },
+ "runtime": {
+  "python": "3.10.20",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3"
+ },
+ "tools": {
+  "d3read.py": "6580e9bb53f185b71208c80d524f494b247111784767d5cfdfd085f294a306be",
+  "d3read.sh": "9c6b16d6144c9eead66639a5daffa517961ada158e307d238dad958af83182ab",
+  "bundle/docs/reviews/mixer_precal_map_draft_evidence_20261104/proposed_cells.tsv": "19d04a93f362d4a8d62f46c1f392bd7712694023b53efb62d8c0b182d610c511",
+  "bundle/docs/reviews/nonrint_go_returns_20261120/n0/observation_receipt.json": "04e7526e70dc767e0787525f5230aefadea26dcc1063aea64d19dd6b4906f980",
+  "bundle/pins.json": "7df94dbcfb52b19f5b9fdd5bdbc191f910e628abe37c6b81f6c2a43f3cab56f1",
+  "bundle/receipts/C/post_manifest.tsv": "a0b986ea6667b15f31fc1348c9fe9d4c53a3e406368c6bc6985ad1ea60d2810a",
+  "bundle/receipts/U/post_manifest.tsv": "c7fa8f88a22ba0cd3ef0e5806e16d54288235b3aec348e27d93300c6027121a8",
+  "bundle/scripts/make_mixer_deck.py": "dc253bc8319077bc1e41635ae30ec588eb4a14c899db075e064192c4ef9cf6f7",
+  "bundle/scripts/make_mixer_resume.py": "b0930cd7704fa2298578c147ccdb5f4e38780c867193a221783affc2cd82279e",
+  "bundle/scripts/measure_bed_aspect.py": "b3ab8d59561f0a28d920f0e81cb590ca98391a3b81410ca619bf97f0e63d7880",
+  "bundle/scripts/measure_mixing_index.py": "4375ec56c39ac997b9eca4d0bf30feb8ded06456a722329550230c1e0867c31a",
+  "bundle/scripts/mixer_contact_reader.py": "6cba281e6c72ca8317117542a0e706d75ce8eea63ed9094e7e7292c2c1f6b6de",
+  "bundle/scripts/mixer_deck_diff.py": "3642fd8bec56c6d55fbb602950338be248792bb4ea5d25ab95b981bc2fe335b3",
+  "bundle/scripts/mixer_deck_readback.py": "791f72e96bd72d1ad118d347e5dbfdc5fd67e8b30e2ee602c6fbf7109f37091a",
+  "bundle/scripts/mixer_precal_map_readout.py": "babe6c8ad26c523bf1fece902b80b5bc3a4c289b4396082ad7d0a627e9fe06b5",
+  "bundle/scripts/mixer_precal_observe.py": "bb2f322987fa6eb2e49159e6cc1447f5264036fc9cd84b3f4d59a60ffbc63710",
+  "bundle/scripts/mixer_precal_prepare.py": "6e2eb695b702f71c4bfb1bc32c6bf8643e7f0b0a93df59ec6f4310aeca5514c6"
+ },
+ "records": {
+  "docs/reviews/mixer_d3_exploration_arm_launch_20261221/launch_manifest.json": "09280e28871f1636f3cc307055b6edff51739a450e9a50abaf164def9dd2abe5",
+  "docs/data/mixer_d3_r1b3_return_20261223/SHA256SUMS": "edddb345c7b13142bd2a407049e93303eef9d14f98378944de4734d05a33c483",
+  "docs/data/mixer_e0_pilot_20261116_return/receipt.json": "6b00895f113776c811cf7885d02db8fc31a6a92ace9ab50191f24b83a86f7da7",
+  "docs/data/mixer_e0_pilot_20261116_return/case_inventory.json": "14a86fb2a02b55cbba6f5d2f50ea66a6641a5105cd0d10268679a723a0f2b3d2"
+ },
+ "masked": []
+}

@@ -1,0 +1,59 @@
+ok   status
+ok   whole numerators se_frac_in_clusters
+ok   whole numerators se_attached_any_frac
+ok   whole numerators se_attached_frac_AM_P
+ok   whole numerators se_attached_frac_AM_S
+ok   whole numerators largest_frac
+ok   whole numerators se_per_am_AM_P
+ok   whole numerators se_per_am_AM_S
+ok   union of the two AM kinds U · SE touching both kinds 0.173 %
+ok   contacts >= touching SE U
+ok   union of the two AM kinds C · SE touching both kinds 0.188 %
+ok   contacts >= touching SE C
+ok   union of the two AM kinds N0 · SE touching both kinds 0.362 %
+ok   contacts >= touching SE N0
+ok   C_minus_U se_frac_in_clusters
+ok   U_minus_N0 se_frac_in_clusters
+ok   C_minus_U se_attached_any_frac
+ok   U_minus_N0 se_attached_any_frac
+ok   C_minus_U se_attached_frac_AM_P
+ok   U_minus_N0 se_attached_frac_AM_P
+ok   C_minus_U se_attached_frac_AM_S
+ok   U_minus_N0 se_attached_frac_AM_S
+ok   C_minus_U se_per_am_AM_P
+ok   U_minus_N0 se_per_am_AM_P
+ok   C_minus_U se_per_am_AM_S
+ok   U_minus_N0 se_per_am_AM_S
+ok   C_minus_U largest_frac
+ok   U_minus_N0 largest_frac
+ok   C_minus_U mean_size_number
+ok   U_minus_N0 mean_size_number
+ok   N0 receipt sha256
+ok   N0 numbers stand in the receipt
+ok   pointed-to file R1_B1
+ok   pointed-to file R1_B2
+ok   same window as B1
+
+the r = 0.10 row of the map (one seed 32452843, second turn, 100 frames; per cent; description only)
+se_frac_in_clusters | N0 38.44
+  Bo_code 0.21244  U 43.15  C 43.48  C-U +0.34  coordinate range [-0.12, +0.79]  cannot tell apart
+  Bo_code 21.244   U 74.08  C 72.26  C-U -1.81  coordinate range [-1.86, -1.77]
+  Bo_code 212.44   U 96.38  C 93.04  C-U -3.34  coordinate range [-3.34, -3.34]
+se_attached_any_frac | N0 7.72
+  Bo_code 0.21244  U 8.30  C 8.61  C-U +0.31  coordinate range [-0.18, +0.83]  cannot tell apart
+  Bo_code 21.244   U 10.99  C 15.00  C-U +4.00  coordinate range [+3.91, +4.11]
+  Bo_code 212.44   U 10.63  C 20.72  C-U +10.09  coordinate range [+10.09, +10.10]
+se_attached_frac_AM_P  N0 3.89 | B1 U 4.13 C 4.37 | B2 (not in the pointed-to file) | B3 U 5.12 C 10.01
+se_attached_frac_AM_S  N0 4.20 | B1 U 4.51 C 4.61 | B2 (not in the pointed-to file) | B3 U 5.68 C 10.90
+se_per_am_AM_P         N0 29.63 | B1 U 31.37 C 33.08 | B2 (not in the pointed-to file) | B3 U 38.36 C 74.50
+se_per_am_AM_S         N0 6.25 | B1 U 6.70 C 6.83 | B2 (not in the pointed-to file) | B3 U 8.20 C 15.55
+largest_frac           N0 19.25 | B1 U 25.59 C 25.84 | B2 (not in the pointed-to file) | B3 U 88.38 C 80.06
+mean_size_number       N0 1.53 | B1 U 1.66 C 1.67 | B2 (not in the pointed-to file) | B3 U 18.38 C 10.44
+M 16x16x4      N0 0.897 | B1 U 0.873 C 0.891 | B3 U 0.490 C 0.564
+ok   M N0 as in the B1 file [16, 16, 4]
+M 12x12x3      N0 0.958 | B1 U 0.949 C 0.968 | B3 U 0.747 C 0.723
+ok   M N0 as in the B1 file [12, 12, 3]
+M 8x8x2        N0 0.860 | B1 U 0.837 C 0.846 | B3 U 0.720 C 0.725
+ok   M N0 as in the B1 file [8, 8, 2]
+
+problems: 0
