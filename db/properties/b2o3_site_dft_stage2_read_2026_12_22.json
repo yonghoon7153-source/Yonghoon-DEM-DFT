@@ -1,0 +1,422 @@
+{
+ "kind": "b2o3_site_dft_stage2_read/v1",
+ "card": {
+  "path": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+  "sha256": "3ec30f9e2e452ffa375390af5415e93abc4cecbde51486476c7007a54ffa79cd"
+ },
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "tool": {
+  "path": "tools/doping/b2o3_site_stage2.py",
+  "sha256": "0637a8bc6676a3a890d5f08164230ae698334fc852310111ffc69b4100d8f8a3"
+ },
+ "pins": {
+  "tools/doping/b2o3_site_dft.py": "3f2bbb56c420e481503d64b602afc992fba2231489810bea8a20fbe303a2c068",
+  "tools/doping/b2o3_bo_dft.py": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b",
+  "tools/doping/b2o3_bo_readout.py": "872d91f7508ad21c3d67f373bee228bd894994b731a77f69525818db3a8967cf"
+ },
+ "readings": {
+  "①_(a) 조건": "보정 전 + 2² 조합이 k [3,3,1] · [4,4,1] 두 묶음 모두에서 같은 자리를 |D| ≥ 0.10 으로 가리킬 때만 (a) · 싣는 값 = |ΔD| > 0.02 면 [4,4,1] · 아니면 [3,3,1] 의 보정 전 D",
+  "②_EOS": "이완 모델 하나라도 |P| > 2 GPa → 판정 안 함 (그 셀 EOS 먼저) · 조합이 갈리면 (b) (그 셀 EOS 로 풀지는 사용자 결정)",
+  "③_탐침_대상": "보정 전 · 네 조합에서 자리 최저가 된 구조 전부 (보통 둘 · 많아야 셋)",
+  "④_탐침_응력": "tstress 를 켠다 — 탐침의 P 는 기록만 · 압력 어림은 이완의 P",
+  "⑤_G3": "'O–P 꼴만으로 낸 D' 는 단일점 수준으로만 있다 (이완 셋이 모두 O–B 가족) — 기록 · 판정 아님",
+  "⑥_(b) 문장": "(b) 가 |D| < 0.10 때문이 아니면 카드의 (b) 문장을 쓰지 않는다 — 사용자에게 묻는다"
+ },
+ "reactions": {
+  "B-P": "host + B2O3 + 5 Li2S -> [B-P] + 2 Li3PS4",
+  "B-Li": "host + B2O3 -> [B-Li] + 3 Li2S",
+  "reference": "Li2S / Li3PS4 exchange (B-Li = 0)"
+ },
+ "raw": {
+  "SHA256SUMS_sha256": "47c465185ed86c1d9fc1a7c271b9ee292e79335b57bf5a99b4d9d21ff75551d8",
+  "relax_plan_sha256": "cc30a22c0dd128df13838e3cdf3da7f936c2a6e70db5e047586cc6a6f8c02851",
+  "ref_plan_sha256": "152f9297ca6ab7521d034f49136c5ab3d88e4408114df95b578ebe6c6df8d956",
+  "sp_read_sha256": "c236beb5413c87d486656ff9eecd0aa69de4b2dde69bf5052912eb9ac5c81338"
+ },
+ "gates": {
+  "G1": "이완 3/3 bfgs 수렴 · 기준상 4/4 vc-relax 수렴 + 최종 scf · 단일점 12 (sp_read_v2 기록) · UMA 24 수렴은 pick_dft 가 앞에서 걸었다 (manifest sha256 결속)",
+  "G2": {
+   "relax": {
+    "BMP_04_OB": "같은 바이트",
+    "BMLi_01_OB": "같은 바이트",
+    "BMP_00_OB": "같은 바이트"
+   },
+   "ref": {
+    "Li2S_mp-1153": "같은 바이트",
+    "Li3PS4_mp-985583": "같은 바이트",
+    "Li3PS4_mp-2646995": "같은 바이트",
+    "Li3PS4_mp-1097036": "같은 바이트"
+   }
+  },
+  "G2_pseudo": "계획 기록 + 출력의 MD5 · Zval (실물은 이 기계에 없다)"
+ },
+ "k_main": [
+  3,
+  3,
+  1
+ ],
+ "relaxed": [
+  {
+   "name": "BMP_04_OB",
+   "dir": "r1_BMP_04_OB",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_04",
+   "nat": 128,
+   "E_eV": -35808.55320351349,
+   "P_GPa": -0.414,
+   "V_A3": 2436.330003077836,
+   "bfgs": {
+    "scf_cycles": 125,
+    "steps": 124
+   },
+   "force_max_comp_RyBohr": 0.00076621,
+   "nk": 5,
+   "wall": "7d 5h55m",
+   "scf_out_sha256": "dc80c07191ea4e56efe493414a3cd719976d1727282816f1b2855f25517c21d4",
+   "E_minus_single_point_eV": 0.07037585585203487,
+   "structure": {
+    "end_o_partners": [
+     "B",
+     "B",
+     "B"
+    ],
+    "end_motif": "O-B",
+    "end_b_shells": [
+     "O2S1",
+     "O1S2"
+    ],
+    "uma_end_motif": "O-B",
+    "b_moved_in_dft_relax_A": [
+     0.545,
+     0.381
+    ],
+    "b_moved_from_october_site_A": [
+     1.521,
+     1.399
+    ],
+    "P_not_4_coordinated": 0
+   }
+  },
+  {
+   "name": "BMLi_01_OB",
+   "dir": "r2_BMLi_01_OB",
+   "site": "B-Li",
+   "family": "O-B",
+   "base": "BMLi_01",
+   "nat": 120,
+   "E_eV": -34204.37404496418,
+   "P_GPa": -0.5429999999999999,
+   "V_A3": 2436.330003077836,
+   "bfgs": {
+    "scf_cycles": 133,
+    "steps": 132
+   },
+   "force_max_comp_RyBohr": 0.00068651,
+   "nk": 5,
+   "wall": "6d12h55m",
+   "scf_out_sha256": "5139b78c3c119b2aded1722382ee7e676eaaa21d30242070a2c6b9d9d475d86f",
+   "E_minus_single_point_eV": -0.17429069765057648,
+   "structure": {
+    "end_o_partners": [
+     "BP",
+     "BP",
+     "BP"
+    ],
+    "end_motif": "mixed",
+    "end_b_shells": [
+     "O2S1",
+     "O1S2"
+    ],
+    "uma_end_motif": "mixed",
+    "b_moved_in_dft_relax_A": [
+     0.194,
+     0.156
+    ],
+    "b_moved_from_october_site_A": [
+     1.414,
+     1.505
+    ],
+    "P_not_4_coordinated": 0
+   }
+  },
+  {
+   "name": "BMP_00_OB",
+   "dir": "r3_BMP_00_OB",
+   "site": "B-P",
+   "family": "O-B",
+   "base": "BMP_00",
+   "nat": 128,
+   "E_eV": -35808.67960285163,
+   "P_GPa": -0.315,
+   "V_A3": 2436.330003077836,
+   "bfgs": {
+    "scf_cycles": 182,
+    "steps": 181
+   },
+   "force_max_comp_RyBohr": 0.00044643,
+   "nk": 5,
+   "wall": "10d 0h48m",
+   "scf_out_sha256": "6f99550a5154993418ea497d8d7a29fe6dc04703fa7597b6078fb27f577e0f89",
+   "E_minus_single_point_eV": -0.27052009156614076,
+   "structure": {
+    "end_o_partners": [
+     "B",
+     "B",
+     "B"
+    ],
+    "end_motif": "O-B",
+    "end_b_shells": [
+     "O1S2",
+     "O2S1"
+    ],
+    "uma_end_motif": "O-B",
+    "b_moved_in_dft_relax_A": [
+     0.193,
+     0.208
+    ],
+    "b_moved_from_october_site_A": [
+     1.268,
+     0.8
+    ],
+    "P_not_4_coordinated": 0
+   }
+  }
+ ],
+ "references": [
+  {
+   "name": "Li2S_mp-1153",
+   "formula": "Li2S",
+   "mp": "mp-1153",
+   "n_fu": 1,
+   "k": [
+    4,
+    4,
+    4
+   ],
+   "E_eV": -725.7358107864108,
+   "P_GPa": 0.002,
+   "V_A3": 46.481459030982975,
+   "bfgs": {
+    "scf_cycles": 5,
+    "steps": 4
+   },
+   "force_max_comp_RyBohr": 3.1e-07,
+   "final_minus_last_bfgs_meV_per_atom": -0.005260867991697285,
+   "final_conv_thr": 1e-10,
+   "nk": 36,
+   "wall": "24.77s",
+   "scf_out_sha256": "b9d821c5429ae720dc4068f6abc72077dc11ef88a91d4ab7c618651d992d2cc4",
+   "E_eV_per_fu": -725.7358107864108
+  },
+  {
+   "name": "Li3PS4_mp-1097036",
+   "formula": "Li3PS4",
+   "mp": "mp-1097036",
+   "n_fu": 4,
+   "k": [
+    3,
+    2,
+    2
+   ],
+   "E_eV": -8402.862855782623,
+   "P_GPa": 0.001,
+   "V_A3": 658.6832040096518,
+   "bfgs": {
+    "scf_cycles": 19,
+    "steps": 18
+   },
+   "force_max_comp_RyBohr": 0.00035348,
+   "final_minus_last_bfgs_meV_per_atom": -0.013384600593353845,
+   "final_conv_thr": 1e-10,
+   "nk": 8,
+   "wall": "19m40.15s",
+   "scf_out_sha256": "1367a99d489027abcb4ca20e0088a2da5965ea11551c9fbfbdd4075fb148d557",
+   "E_eV_per_fu": -2100.715713945656
+  },
+  {
+   "name": "Li3PS4_mp-2646995",
+   "formula": "Li3PS4",
+   "mp": "mp-2646995",
+   "n_fu": 1,
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "E_eV": -2100.7870254310074,
+   "P_GPa": -0.03,
+   "V_A3": 159.05344680947832,
+   "bfgs": {
+    "scf_cycles": 6,
+    "steps": 5
+   },
+   "force_max_comp_RyBohr": 0.00020623,
+   "final_minus_last_bfgs_meV_per_atom": 0.001207505255816604,
+   "final_conv_thr": 1e-10,
+   "nk": 14,
+   "wall": "1m 7.95s",
+   "scf_out_sha256": "ea569f4aef40d95d2f50523e4345fde27a8a00319c466f284482cba371bebfa8",
+   "E_eV_per_fu": -2100.7870254310074
+  },
+  {
+   "name": "Li3PS4_mp-985583",
+   "formula": "Li3PS4",
+   "mp": "mp-985583",
+   "n_fu": 4,
+   "k": [
+    3,
+    2,
+    2
+   ],
+   "E_eV": -8403.353756673632,
+   "P_GPa": -0.015,
+   "V_A3": 664.4138882316995,
+   "bfgs": {
+    "scf_cycles": 14,
+    "steps": 13
+   },
+   "force_max_comp_RyBohr": 0.00036486,
+   "final_minus_last_bfgs_meV_per_atom": -0.015527497316686636,
+   "final_conv_thr": 1e-10,
+   "nk": 8,
+   "wall": "15m 3.79s",
+   "scf_out_sha256": "2da3e24b58b8a3eac35abed3fb7c3cdaa42d34f33321c935841e0a4380e541cb",
+   "E_eV_per_fu": -2100.838439168408
+  }
+ ],
+ "reference_used": {
+  "Li2S": "Li2S_mp-1153",
+  "Li3PS4": "Li3PS4_mp-985583",
+  "E_eV_per_fu": {
+   "Li2S": -725.7358107864108,
+   "Li3PS4": -2100.838439168408
+  },
+  "Li3PS4_above_lowest_eV_per_fu": {
+   "Li3PS4_mp-985583": 0.0,
+   "Li3PS4_mp-2646995": 0.05141373740070776,
+   "Li3PS4_mp-1097036": 0.12272522275225128
+  }
+ },
+ "within_site": {
+  "B-P": {
+   "relaxed_order": [
+    "BMP_00_OB",
+    "BMP_04_OB"
+   ],
+   "relaxed": 2,
+   "second_minus_first_eV": 0.12639933814352844
+  },
+  "B-Li": {
+   "relaxed_order": [
+    "BMLi_01_OB"
+   ],
+   "relaxed": 1,
+   "second_minus_first_eV": null
+  }
+ },
+ "pressure": {
+  "P_GPa": {
+   "BMP_04_OB": -0.414,
+   "BMLi_01_OB": -0.5429999999999999,
+   "BMP_00_OB": -0.315
+  },
+  "max_abs_GPa": 0.5429999999999999,
+  "limit_GPa": 2.0
+ },
+ "D_k331": [
+  {
+   "B_GPa": null,
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.047974966492802196,
+   "table_2D_eV_per_B2O3": -0.09594993298560439,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 21.7,
+    "B-Li": 21.7
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.013703859764973458,
+   "table_2D_eV_per_B2O3": -0.027407719529946917,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 21.7,
+    "B-Li": 32.5
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.030868948321767675,
+   "table_2D_eV_per_B2O3": -0.06173789664353535,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 32.5,
+    "B-Li": 21.7
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.007927323597868963,
+   "table_2D_eV_per_B2O3": -0.015854647195737925,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 32.5,
+    "B-Li": 32.5
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.02509241215466318,
+   "table_2D_eV_per_B2O3": -0.05018482430932636,
+   "lower_site": null
+  }
+ ],
+ "before_kprobe": {
+  "code": "b",
+  "lower_site": null,
+  "why": [
+   "k 3 3 1: 보정 전 |D| < 0.10 eV/B"
+  ],
+  "판정_아님": "k 탐침 전 — 판정은 verdict 에서만 (카드 4)"
+ },
+ "G3_single_point": {
+  "D_O-P_only": 0.1308311205566497,
+  "D_O-B_only": -0.10710857417234365,
+  "D_both": -0.10710857417234365,
+  "lower_site": {
+   "D_O-P_only": "B-Li",
+   "D_O-B_only": "B-P",
+   "D_both": "B-P"
+  },
+  "O_motif_changes_lean": true,
+  "relaxed_families": [
+   "O-B"
+  ],
+  "O-B_minus_O-P_eV": {
+   "B-P": -1.242243456399592,
+   "B-Li": -0.7663640669416054
+  },
+  "spread_12_eV": {
+   "B-P": 1.4125791151163867,
+   "B-Li": 2.6578684780324693
+  },
+  "note": "'O–P 꼴만으로 낸 D' 는 단일점 수준으로만 있다 (이완 셋이 모두 O–B 가족) — 기록 · 판정 아님 · 단일점은 UMA 구조 · UMA 셀 그대로 (이완 값과 섞지 않는다)"
+ }
+}

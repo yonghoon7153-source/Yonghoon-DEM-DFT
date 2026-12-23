@@ -17,7 +17,7 @@ claimType: mixed
 evidenceScope: multi-source-primary
 ---
 
-요청: `kb/reviews/codex_GV_prompt_dem03_narrowed_contract_2026_12_22.md` (Codex 와 같은 글 · 서로의 회신은 안 붙임) · 증거 `kb/reviews/agy_GV_reply_evidence_2026_12_22/` · 대조표 `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md`
+요청: `kb/reviews/codex_GV_prompt_dem03_narrowed_contract_2026_12_22.md` (Codex 와 같은 글 · 서로의 회신은 안 붙임) · 증거 `kb/reviews/agy_GV_reply_evidence_2026_12_22/` · 대조표 claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md (작성 중 — 고친 블록을 합칠 때 같이 올린다)
 
 > ⚑보조 — agy 판정은 Codex 판정과 같은 무게로 '확인됨' 처리하지 않는다 (반박 두 곳 규칙). 아래는 증거 ZIP 의 회신 마크다운 원문 그대로 · 맨 아래 부록은 사용자가 붙여 넣은 agy 창 요약 (업로드 경로만 뺌).
 > 원문의 줄 번호 · 지문은 `1957613ef` 기준이다 — 고친 블록의 지문은 대조표에.
