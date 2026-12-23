@@ -157,6 +157,8 @@ LINES = [
     (RUN, 1764, 1774, r"options = dict\(h\.OPTIONS\)"), (RUN, 1765, 1771, r"c5\.check_options\("),
     (RUN, 1788, 1788, r"\"implementation_basis\": \{\"path\": IMPL_REQUEST"), (RUN, 1795, 1795, r"\"options\": \{\"sealed_sha256\""),
     (RUN, 1802, 1803, r"^    return \{\"out\": out(?s:.*)\"rehash\": lambda"), (RUN, 1813, None, r"^def _finish_a\("),
+    (RUN, 1891, 1891, r"\{SUPERVISOR_NAME\} if rec\[\"calls\"\] else set\(\)"),
+    (JU, 477, 488, r"wave 0 이면 파일이 없을 수 있다(?s:.*)elif wave0:\n\s+lines = \[\]"),
     (RUN, 1834, 1837, r"prep\[\"rehash\"\]\(\)(?s:.*)except Exception"), (RUN, 1834, 1844, r"pre_v = "), (RUN, 1844, 1844, r"pre_v = \{\"ok\": "),
     (RUN, 1849, 1849, r"pub = publish_store_a\("), (RUN, 1901, None, r"END_SCHEMA"),
     (LA, 9, 9, r"reil_c6_rebuild_20261124"), (LA, 51, 52, r"^SEAL = .*\n^SEAL_MANIFEST_SHA256 = "), (LA, 54, 54, r"^C6_LOCK_SHA256 = "),
@@ -263,7 +265,7 @@ sec_b = o2.split("\nB. ")[1].split("  2 차원 상자")[0]
 ok(sec_b.count(" → ") == 12 and "기대값 12 개" in req, "문턱의 기대값 12")
 small = re.search(r"^SMALL = \[(.*?)\]", (V2 / "design_calc_v2.py").read_text(encoding="utf-8"), re.M).group(1)
 ok(" · ".join(f"`{u}`" for u in re.findall(r"\"([^\"]+)\"", small)) in req, "작은 unit 표의 이름 열하나")
-jm, ft = ((HERE / f"{n}_v3.out.txt").read_text(encoding="utf-8") for n in ("judge_model", "field_table"))
+jm, ft, rr = ((HERE / f"{n}_v3.out.txt").read_text(encoding="utf-8") for n in ("judge_model", "field_table", "random_runs"))
 rc = (BMS / "evidence/reil_opts2_impl_v2_review_check_20261223/rule_model.out.txt").read_text(encoding="utf-8")
 PAIRS3 = [
     (jm, ["A. 정상 기록 17 — 모두 받아들여야 한다 (앞의 7 은 폴더 시험에도 쓴다)"], ["정상 기록 17 (드물지만 정상인 중지까지) | 두 항목 모두 참"], "정상 기록 17"),
@@ -277,6 +279,9 @@ PAIRS3 = [
     (ft, ["시험이 판정기 v4 와 견주는 것 1320 (거부 1281 · 받아들임 39)"], ["모두 1,320 — 거부 1,281 · 받아들임 39"], "등록한 기대값"),
     (ft, ["4. 확인을 하나씩 뺀 판정기 141 — 거부 경우가 알아챔 71 · 칸 표가 더 알아챔 65 · 알아채지 못함 5"],
      ["칸 표까지 더하면 136. 남은 5 는", "확인 141 가운데 136 은 빼면", "나머지 5 (`options_file` 둘 · `npy_files` 셋)"], "하나씩 빼기"),
+    (rr, ["A. 무작위 정상 실행 1000 — 두 항목 모두 참 1000 · 잘못 거부 0\n", "섞인 것: 행 1,098,880 ·"], ["무작위로 만든 정상 실행 1,000 (", "— 행 1,098,880) | 두 항목 모두 참 · 잘못 거부 0 |"], "무작위 정상 실행"),
+    (rr, ["B. 같은 실행에 변조 하나씩 1000 (변조의 종류 35) — 적힌 항목이 거짓 1000 · 놓침 0\n"],
+     ["그 실행마다 변조 하나 (기록의 사본끼리 맞춰 바꾼 35 종류) | 적힌 항목이 모두 거짓 · 놓침 0 |", "거부 경우 89 와 무작위 변조 35 종류 (§3-4)"], "무작위 변조"),
     (rc, ["A2 에 A0 의 배열을 씀: 다른 작업 — 작은 표 0 / 1280 · 전체 표 1408 / 7040", "마지막 한 글자로 읽음: 다른 작업 — 작은 표 0 / 1280 · 전체 표 640 / 7040"],
      ["작은 표에서는 어긋난 작업 0, 전체에서는 1,408 과 640"], "줄이지 않은 계획"),
 ]
