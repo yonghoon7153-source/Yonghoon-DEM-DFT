@@ -1242,13 +1242,15 @@ def drive_press_hold(bed, target: float, v_press: float, hold_steps: int, band: 
                      cap_steps: float, on_record=None) -> dict:
     """S1: 등록 속도로 누르고 · 목표압 ± band 에 처음 든 기록 걸음부터 hold_steps 걸음 유지.
 
-    slowdown = from_start: 되먹임을 처음부터 켠다 (등록 속도가 위 끝이라 목표압 바로 앞에서만 느려진다) · after_band: 대역에 든 기록부터 켠다.
+    slowdown = from_start: 되먹임을 처음부터 켠다 (등록 속도가 위 끝이라 목표압 바로 앞에서만 느려진다) · after_band: 압력이 대역 아래 끝에 처음 닿을 때부터 켠다
+    (기록이 아니라 읽을 때마다 본다 — 단단한 침대는 기록 100 걸음 사이에 대역을 건너뛸 수 있고, 그러면 끝없이 누르게 된다).
     기록은 every 걸음마다 (S1 시작부터 센 걸음).  상한에 닿으면 기술 중지 (늘리지 않는다).
     """
-    st, start, rows, W, s0, dP = bed.state, bed.state.step, [], 0.0, None, 0.0
+    st, start, rows, W, s0, dP, touched = bed.state, bed.state.step, [], 0.0, None, 0.0, False
     lo, hi = target * (1.0 - band), target * (1.0 + band)
     while s0 is None or st.step < s0 + hold_steps:
-        follow = slowdown == "from_start" or s0 is not None
+        touched = touched or st.P_top_MPa >= lo
+        follow = slowdown == "from_start" or touched
         v = plate_speed(st.P_top_MPa, target, st.H_um, Z, v_press, bed.dt, ctl, clip) if follow else -v_press
         # 되먹임이 판 속도를 바꿀 수 있는 자리나 대역 가까이에서는 짧게 끊어 본다 (멀리서는 속도가 어차피 등록값 그대로다)
         gap = target - st.P_top_MPa

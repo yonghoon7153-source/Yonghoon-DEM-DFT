@@ -931,6 +931,22 @@ class PlateControl(unittest.TestCase):
         out = press(bed, target=100.0, slow="from_start", Z=R.derive(num, 100)["Z_solid"])
         self.assertGreater(len({v for step, v, _ in bed.moves if step <= out["hold"]["start_step"]}), 1)
 
+    def test_a_stiff_bed_cannot_jump_over_the_band(self):
+        """기록 (100 걸음) 사이에 압력이 대역을 건너뛰는 단단한 침대: 등록 속도로 누르기는 어느 읽음이든 대역 아래 끝에 닿으면 끝난다 (끝없이 누르지 않는다)."""
+        for way in ("after_band", "from_start"):
+            bed = FakeBed(C=6.0e6, M=2.0e4, H0=10.0)      # 기록 하나에 약 0.6 MPa (대역 너비 0.08)
+            peak = []
+            keep = bed.advance
+
+            def advance(v, n, keep=keep, peak=peak):
+                st = keep(v, n)
+                peak.append(st.P_top_MPa)
+                return st
+            bed.advance = advance
+            out = press(bed, target=4.0, v=0.3, slow=way, cap=200000, Z=2000.0)
+            self.assertEqual(out["hold"]["n_records"], 21, way)
+            self.assertLess(max(peak), 3 * 4.0, way)
+
     def test_step_cap_stops(self):
         with self.assertRaises(R.TechnicalStop) as e:
             press(FakeBed(C=1e-6), cap=5000)
