@@ -72,8 +72,9 @@ Transfer (Engine(transfer=..), --transfer): how points give their mass and momen
   'double'          mass and momentum of a node are added up and divided in float64, a point gathers its speed in float64, and such light nodes keep
                     their speed: nothing in a step takes momentum away always on the same side (with fast_math on the compiler rearranges the
                     float32 terms, and 3e-10 per step was left; 1e-11 with it off).  Meant for a card.  There Taichi (1.7.3) has a float32 quotient
-                    computed as momentum x (quick 1 / mass), with fast_math on and off alike; a full node weighs the same everywhere, so an error
-                    in the last digit of 1 / mass is the same in all of them and in every step.  A float64 quotient is rounded properly.  Sums of
+                    computed as momentum x (quick 1 / mass), with fast_math on and off alike.  Full nodes weigh nearly the same, so their 1 / mass
+                    crowd into a narrow stretch of numbers: where the quick value errs to one side there, nearly all nodes err alike, in every
+                    step (the leading candidate; not yet measured on a card).  A float64 quotient is rounded properly.  Sums of
                     float32 numbers are exact in float64, so the order in which the points arrive does not matter either.  Costs 28 bytes more
                     per node and colour (56 instead of 28), and time.
                     Measured and not yet measured: docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md

@@ -2,9 +2,12 @@
 """Which instructions does a card get for the engine's step?  Needs Taichi and a C compiler, no card.  DEVELOPMENT_DATA_ONLY.
 
 Taichi hands the text of every kernel (PTX) to the driver library.  Here a stand-in for that library takes the text, writes it down and computes nothing; it says it is a card of the
-kind in the server (compute capability 8.6).  So this is the very text that Taichi 1.7.3 makes for that card.  Counted: quotients, additions into the grid, float64 arithmetic.
-  card_code.py        table for the engine (transfer single / double, fast_math off / on) and for the variants of card_diagnosis.py"""
+kind in the server (compute capability 8.6).  So this is the very text that Taichi 1.7.3 makes for that card.  Counted: quotients, additions into the grid, float64 arithmetic;
+shown: the lines that turn the momentum of a node into its speed; compared line by line: what does fast_math change?
+  card_code.py        table for the engine (transfer single / double, fast_math off / on) and for the variants of card_diagnosis.py; at the end: how much memory
+                      Taichi asks this card for with the registered bed, and how much of it its data structures take (its own trace log)"""
 import collections
+import difflib
 import os
 from pathlib import Path
 import re
@@ -24,7 +27,7 @@ DRIVER = r'''
 static int modules = 0;
 static int none(const void *p) { return (size_t)p < 4096; }
 static void copy(void *a, const void *b, size_t n) { if (none(a)) return; if (none(b)) memset(a, 0, n); else memcpy(a, b, n); }
-static int room(void **p, size_t n) { *p = mmap(0, n + 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0); return *p == MAP_FAILED ? 2 : 0; }
+static int room(void **p, size_t n) { fprintf(stderr, "ASKED %zu\n", n); *p = mmap(0, n + 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0); return *p == MAP_FAILED ? 2 : 0; }
 F(cuGetErrorName, int e, const char **s) { *s = "stand-in"; return 0; }
 F(cuGetErrorString, int e, const char **s) { *s = "stand-in"; return 0; }
 F(cuDriverGetVersion, int *v) { *v = 12080; return 0; }
@@ -66,8 +69,15 @@ def make(what):
     import card_diagnosis as d
     import common
     init = ti.init
-    ti.init = lambda **k: init(**{**k, "offline_cache": False})
+    ti.init = lambda **k: init(**{**k, "offline_cache": False, **({"log_level": ti.TRACE} if what.startswith("memory") else {})})
     eng = common.engine()
+    if what.startswith("memory"):
+        _, transfer, pool = what.split()
+        eng.start("cuda", None, float(pool))
+        sim = eng.Engine(eng.bed_from_packing(), touch_rule="local_gap", wall_touch_rule="local_gap", list_fraction=0.35, transfer=transfer)
+        sim._p2g(20)
+        print("points", sim.n_pts)
+        return
     eng.start("cuda", None, 2.0)
     if what == "reciprocal":
         return d.reciprocals(eng, np.ones(8, np.float32))
@@ -81,6 +91,7 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         (Path(t) / "driver.c").write_text(DRIVER)
         subprocess.run(["cc", "-shared", "-fPIC", "-w", "-o", f"{t}/libcuda.so", f"{t}/driver.c"], check=True)
+        texts = {}
         for what, fast in [("as_it_is", 0), ("as_it_is", 1), ("double", 0), ("double", 1), ("reciprocal", 0), ("reciprocal", 1), ("true_quotient", 0), ("double_sums", 0), ("double_sums_true_quotient", 0), ("double_and_point_speeds", 0)]:
             out = Path(t) / f"{what}{fast}"
             out.mkdir()
@@ -92,6 +103,25 @@ def main():
                 m = re.search(r"\.entry (_p2g|_grid_speeds|_g2p|turn_over)", text)
                 if m:
                     print(f"  {m.group(1):13s}" + " · ".join(f"{n} {k}" for k, n in sorted(collections.Counter(re.findall(COUNTED, text)).items())))
+                    texts[what, m.group(1), fast] = lines = text.splitlines()
+                    if m.group(1) == "_grid_speeds":
+                        at = next(i for i, q in enumerate(lines) if "\trcp." in q)
+                        print("      momentum / mass:  " + "  ".join(re.sub(r"\s+", " ", q).strip() for q in lines[at:at + 4]))
+        print("the text with fast_math off against the text with it on (the lines of momentum / mass are the same; other sums are taken in another order)")
+        for what, kernel, fast in texts:
+            if not fast and (what, kernel, 1) in texts:
+                a, b = texts[what, kernel, 0], texts[what, kernel, 1]
+                other = sum(q[:1] in "+-" and q[:3] not in ("+++", "---") for q in difflib.unified_diff(a, b, n=0, lineterm=""))
+                print(f"  {what:12s}{kernel:13s}" + (f"the same, all {len(a)} lines" if a == b else f"{other} lines taken out or put in, of {len(a)}"))
+        print("memory for the registered bed at 8 cells per SE")
+        for transfer, pool in (("single", 9), ("double", 12)):                    # as blocks 2 and 2c ask for it
+            out = Path(t) / f"memory_{transfer}"
+            out.mkdir()
+            env = dict(os.environ, LD_LIBRARY_PATH=t, CARD_CODE=str(out), TI_FAST_MATH="0", TI_SKIP_VERSION_CHECK="ON", PYTHONDONTWRITEBYTECODE="1")
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve()), f"memory {transfer} {pool}"], env=env, capture_output=True, text=True)
+            asked, held = ([int(q) for q in re.findall(pattern, r.stdout + r.stderr)] for pattern in (r"ASKED (\d+)", r"[Aa]llocating data structure of size (\d+)"))
+            print(f"  {transfer}: " + (f"asked for {sum(asked) / 2 ** 30:.2f} GiB, the largest piece {max(asked) / 2 ** 30:.2f}; its data structures take {sum(held) / 1e9:.2f} GB of that; "
+                                       + " ".join(q for q in r.stdout.splitlines() if q.startswith("points")) if r.returncode == 0 else r.stderr[-300:]))
 
 
 if __name__ == "__main__":

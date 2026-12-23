@@ -1,18 +1,22 @@
 as_it_is, fast_math off
   _p2g         2 add.f64 · 189 atom.add.f32 · 2 atom.add.f64 · 2 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
   _grid_speeds 1 atom.add.f64 · 2 cvt.ftz.f64.f32 · 1 fma.rn.f64 · 1 mul.f64 · 2 rcp.approx.ftz.f32
+      momentum / mass:  rcp.approx.ftz.f32 %f15, %f1;  mul.ftz.f32 %f25, %f12, %f15;  mul.ftz.f32 %f26, %f13, %f15;  mul.ftz.f32 %f27, %f14, %f15;
   _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
 as_it_is, fast_math on
   _p2g         2 add.f64 · 189 atom.add.f32 · 2 atom.add.f64 · 2 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
   _grid_speeds 1 atom.add.f64 · 2 cvt.ftz.f64.f32 · 1 fma.rn.f64 · 1 mul.f64 · 2 rcp.approx.ftz.f32
+      momentum / mass:  rcp.approx.ftz.f32 %f15, %f1;  mul.ftz.f32 %f25, %f12, %f15;  mul.ftz.f32 %f26, %f13, %f15;  mul.ftz.f32 %f27, %f14, %f15;
   _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
 double, fast_math off
   _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
   _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+      momentum / mass:  rcp.rn.f64 %fd21, %fd2;  mul.f64 %fd35, %fd18, %fd21;  mul.f64 %fd36, %fd19, %fd21;  mul.f64 %fd37, %fd20, %fd21;
   _g2p         3 add.f64 · 111 cvt.ftz.f64.f32 · 7 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 85 fma.rn.f64 · 3 mul.f64
 double, fast_math on
   _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
   _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+      momentum / mass:  rcp.rn.f64 %fd21, %fd2;  mul.f64 %fd35, %fd18, %fd21;  mul.f64 %fd36, %fd19, %fd21;  mul.f64 %fd37, %fd20, %fd21;
   _g2p         3 add.f64 · 111 cvt.ftz.f64.f32 · 7 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 85 fma.rn.f64 · 3 mul.f64
 reciprocal, fast_math off
   turn_over    1 rcp.approx.ftz.f32
@@ -21,16 +25,31 @@ reciprocal, fast_math on
 true_quotient, fast_math off
   _p2g         2 add.f64 · 189 atom.add.f32 · 2 atom.add.f64 · 2 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
   _grid_speeds 1 atom.add.f64 · 5 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+      momentum / mass:  rcp.rn.f64 %fd21, %fd2;  mul.f64 %fd35, %fd21, %fd18;  mul.f64 %fd36, %fd21, %fd19;  mul.f64 %fd37, %fd21, %fd20;
   _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
 double_sums, fast_math off
   _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
   _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 fma.rn.f64 · 1 mul.f64 · 2 rcp.approx.ftz.f32
+      momentum / mass:  rcp.approx.ftz.f32 %f16, %f15;  mul.ftz.f32 %f26, %f12, %f16;  mul.ftz.f32 %f27, %f13, %f16;  mul.ftz.f32 %f28, %f14, %f16;
   _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
 double_sums_true_quotient, fast_math off
   _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 110 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 6 fma.rn.f64
   _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+      momentum / mass:  rcp.rn.f64 %fd21, %fd2;  mul.f64 %fd35, %fd18, %fd21;  mul.f64 %fd36, %fd19, %fd21;  mul.f64 %fd37, %fd20, %fd21;
   _g2p         3 add.f64 · 3 cvt.ftz.f64.f32 · 4 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 7 fma.rn.f64
 double_and_point_speeds, fast_math off
   _p2g         2 add.f64 · 81 atom.add.f32 · 110 atom.add.f64 · 138 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 2 div.approx.ftz.f32 · 87 fma.rn.f64 · 81 mul.f64
   _grid_speeds 1 atom.add.f64 · 1 cvt.ftz.f64.f32 · 3 cvt.rn.ftz.f32.f64 · 5 fma.rn.f64 · 9 mul.f64 · 2 rcp.rn.f64
+      momentum / mass:  rcp.rn.f64 %fd21, %fd2;  mul.f64 %fd35, %fd18, %fd21;  mul.f64 %fd36, %fd19, %fd21;  mul.f64 %fd37, %fd20, %fd21;
   _g2p         3 add.f64 · 111 cvt.ftz.f64.f32 · 7 cvt.rn.ftz.f32.f64 · 1 div.rn.f64 · 85 fma.rn.f64 · 3 mul.f64
+the text with fast_math off against the text with it on (the lines of momentum / mass are the same; other sums are taken in another order)
+  as_it_is    _p2g         3610 lines taken out or put in, of 2439
+  as_it_is    _grid_speeds 14 lines taken out or put in, of 186
+  as_it_is    _g2p         1397 lines taken out or put in, of 1227
+  double      _p2g         3456 lines taken out or put in, of 2577
+  double      _grid_speeds 18 lines taken out or put in, of 186
+  double      _g2p         1617 lines taken out or put in, of 1338
+  reciprocal  turn_over    the same, all 55 lines
+memory for the registered bed at 8 cells per SE
+  single: asked for 9.00 GiB, the largest piece 9.00; its data structures take 4.71 GB of that; points 12802895
+  double: asked for 12.00 GiB, the largest piece 12.00; its data structures take 7.42 GB of that; points 12802895

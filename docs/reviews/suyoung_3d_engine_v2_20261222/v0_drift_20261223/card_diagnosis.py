@@ -28,7 +28,7 @@ CELLS = 16                      # per diameter, as in V0
 SAMPLES, EVERY = 100, 10        # account: so many single steps, one after every so many steps of the flight
 STEPS, PARTS = 2000, 10         # flights: 0.4 of a turn
 LAST_X = 23                     # reciprocal: 2^23 numbers = every float32 from 1 to 2
-EXPECTED = dict(as_it_is="-1.0e-8 (blocks 1 and 2)", true_quotient="about -1.5e-9", double_sums="off by the error of the quick 1 / mass at the exactly added masses, less 1.6e-9; any size up to 6e-8",
+EXPECTED = dict(as_it_is="-1.1e-8, spin -8e-9 (blocks 1 and 2)", true_quotient="about -1.5e-9", double_sums="off by the error of the quick 1 / mass at the exactly added masses, less 1.6e-9; any size up to 6e-8",
                 double_sums_true_quotient="about -1.6e-9", double="within 2e-10", double_and_point_speeds="as 'double'", mixed_points="about as 'as_it_is'",
                 no_spin="another size: with one speed everywhere the rounding of the float32 sums repeats too (imitated: -1.2e-8 without any error of the quotient)",
                 other_mass="another size, perhaps another sign: the last digit of 1 / mass is another one")      # if the quotient is the cause; from the same step on a processor (README.md of this folder)
