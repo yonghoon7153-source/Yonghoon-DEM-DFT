@@ -13,6 +13,7 @@ from __future__ import annotations
 import math
 from typing import Dict, List, NamedTuple, Sequence, Tuple
 
+REACH_MAX = 10.0                                               # µm — 이웃을 찾는 거리의 끝.  이보다 먼 이웃이 있어야 닫히는 칸은 눌린 침대가 아니다
 AREA_FLOOR = 1.0e-12                                           # µm² — 꼭짓점에서 스치기만 한 '면' (반올림 크기) 은 면으로 치지 않는다
 
 
@@ -144,12 +145,12 @@ def _polygon(near, skip, Ri: float, base, u, v, first) -> List[Tuple[float, floa
 def tessellate(spheres: Dict[int, Tuple[float, float, float, float]], L: float, H: float, reach: float = 2.5) -> Cells:
     """구 {번호: (x, y, z, R)} → 면 · 칸 부피 · 판에 닿은 넓이 · 닫힘 점검."""
     _check(spheres, L, H)
-    for _ in range(12):
+    while reach <= REACH_MAX:
         got = _try(spheres, L, H, reach)
         if got is not None:
             return got
         reach *= 1.4
-    raise FacesError("칸이 닫히지 않는다 — 구가 너무 성기다")
+    raise FacesError(f"{REACH_MAX:g} µm 안의 이웃만으로 닫히지 않는 칸이 있다 — 구가 너무 성기거나 자리가 잘못됐다")
 
 
 def _try(spheres, L: float, H: float, reach: float):

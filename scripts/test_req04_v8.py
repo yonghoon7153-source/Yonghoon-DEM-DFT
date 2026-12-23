@@ -130,6 +130,15 @@ class Tessellation(unittest.TestCase):
         vol = F.tessellate(s, 4.8, 3.4).volume
         self.assertLess(max(rel(vol[i + 1], float(v)) for i, v in enumerate(old["vol_hull"])), 1e-10)
 
+    def test_gives_up_instead_of_grinding(self):
+        """이웃을 찾는 거리는 10 µm 까지만 늘린다 — 닫히지 않는 침대에서 끝없이 돌지 않고 말한다."""
+        seen, real = [], F._try
+        self.addCleanup(setattr, F, "_try", real)
+        F._try = lambda s, L, H, reach: seen.append(reach)
+        with self.assertRaises(F.FacesError):
+            F.tessellate(random_bed(8), 4.8, 3.4)
+        self.assertTrue(all(b > a for a, b in zip(seen, seen[1:])) and seen[0] == 2.5 and seen[-1] <= F.REACH_MAX == 10.0)
+
     def test_bad_input_is_refused(self):
         s = random_bed(8)
         for bad in ({}, {1: s[1]}, {**s, 3: (0.1, 0.1, float("nan"), 0.5)}, {**s, 3: (0.1, 0.1, 1.0, 0.0)}, {**s, 3: (0.1, 0.1, 9.0, 0.5)}, {**s, 3: s[4]}):
@@ -236,8 +245,8 @@ class Table(unittest.TestCase):
         self.s = random_bed(3)
         self.c = F.tessellate(self.s, 4.8, 3.4)
         rng = random.Random(5)
-        con = [(f.i, f.j, f.d, 1.0, rng.uniform(0.0, 0.3)) for f in self.c.faces if f.area > 0 and rng.random() < 0.6]
-        self.rows, self.info = T.face_rows(self.c, self.s, con)
+        self.con = [(f.i, f.j, f.d, 1.0, rng.uniform(0.0, 0.3)) for f in self.c.faces if f.d < self.s[f.i][3] + self.s[f.j][3]]
+        self.rows, self.info = T.face_rows(self.c, self.s, self.con)
 
     def test_quantiles_are_the_sealed_ones(self):
         t = T.table(self.rows, (0.28,))
@@ -264,6 +273,15 @@ class Table(unittest.TestCase):
         a, b = ([x for x in t if x["W_Jm2"] == W and x["rows"] == "bonded" and x["population"] == "inner"][0] for W in (0.11, 0.56))
         self.assertLess(rel(b["strength_aw_p50_MPa"] / a["strength_aw_p50_MPa"], math.sqrt(0.56 / 0.11)), 1e-12)             # T ∝ √W
         self.assertEqual(a["share_aw_p50"], b["share_aw_p50"])
+
+    def test_a_lost_contact_is_found(self):
+        """겹친 두 구가 접촉 목록에 없으면 목록이 새어 나간 것이다 · 자리와 접촉의 거리가 다르면 서로 다른 순간의 파일이다."""
+        self.assertGreater(len(self.con), 100)
+        rows, _ = T.face_rows(self.c, self.s, self.con[1:])
+        self.assertEqual(T.closed(self.c, rows)["failed"], ["overlaps_are_listed"])
+        i, j, d, force, A = self.con[0]
+        with self.assertRaises(T.TableError):
+            T.face_rows(self.c, self.s, [(i, j, d + 1.0e-6, force, A)] + self.con[1:])
 
     def test_checks_say_what_is_closed(self):
         ok = T.closed(self.c, self.rows)

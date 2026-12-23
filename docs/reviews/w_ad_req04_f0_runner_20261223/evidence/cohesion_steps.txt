@@ -1,0 +1,28 @@
+# cohesion_steps.py 의 화면 그대로 — 접촉 하나 · 등록하지 않은 숫자 · 점착 4.5 J/m² · 같은 길을 걸음 수만 바꿔 뗀다
+## 핀 판 (stable_30Sep2026_update1) 그대로
+elastic peak 0.8 dY   held radius would give 243.01 nN
+  unload in    250 steps (0.333 m/s): largest pull LAMMPS 20.418 nN | source rule replayed 20.418 nN (adhesive radius 0.447 of the largest)
+  unload in   1000 steps (0.0833 m/s): largest pull LAMMPS 2.5525 nN | source rule replayed 2.5525 nN (adhesive radius 0.224 of the largest)
+  unload in   4000 steps (0.0208 m/s): largest pull LAMMPS 0.31907 nN | source rule replayed 0.31907 nN (adhesive radius 0.112 of the largest)
+  unload in  16000 steps (0.00521 m/s): largest pull LAMMPS 0.039884 nN | source rule replayed 0.039884 nN (adhesive radius 0.056 of the largest)
+  unload in  64000 steps (0.0013 m/s): largest pull LAMMPS 0.0049856 nN | source rule replayed 0.0049856 nN (adhesive radius 0.028 of the largest)
+plastic peak 0.05 um   held radius would give 85672 nN
+  unload in    250 steps (15.3 m/s): largest pull LAMMPS 87569 nN | source rule replayed 85647 nN (adhesive radius 0.975 of the largest)
+  unload in   1000 steps (3.82 m/s): largest pull LAMMPS 75653 nN | source rule replayed 73902 nN (adhesive radius 0.824 of the largest)
+  unload in   4000 steps (0.954 m/s): largest pull LAMMPS 39638 nN | source rule replayed 39235 nN (adhesive radius 0.511 of the largest)
+  unload in  16000 steps (0.239 m/s): largest pull LAMMPS 15786 nN | source rule replayed 15558 nN (adhesive radius 0.269 of the largest)
+  unload in  64000 steps (0.0596 m/s): largest pull LAMMPS 5833.1 nN | source rule replayed 5632.6 nN (adhesive radius 0.136 of the largest)
+
+## 같은 소스에서 한 줄만 고친 사본: if (history_update) *aAdh_offset = MAX(aAdh, a_fac * a_na);  (원문 = a_fac * a_na;)
+elastic peak 0.8 dY   held radius would give 243.01 nN
+  unload in    250 steps (0.333 m/s): largest pull LAMMPS 240.07 nN 
+  unload in   1000 steps (0.0833 m/s): largest pull LAMMPS 242.31 nN 
+  unload in   4000 steps (0.0208 m/s): largest pull LAMMPS 242.86 nN 
+  unload in  16000 steps (0.00521 m/s): largest pull LAMMPS 243 nN 
+  unload in  64000 steps (0.0013 m/s): largest pull LAMMPS 243.04 nN 
+plastic peak 0.05 um   held radius would give 85672 nN
+  unload in    250 steps (15.3 m/s): largest pull LAMMPS 87569 nN 
+  unload in   1000 steps (3.82 m/s): largest pull LAMMPS 87603 nN 
+  unload in   4000 steps (0.954 m/s): largest pull LAMMPS 87603 nN 
+  unload in  16000 steps (0.239 m/s): largest pull LAMMPS 87603 nN 
+  unload in  64000 steps (0.0596 m/s): largest pull LAMMPS 87604 nN 

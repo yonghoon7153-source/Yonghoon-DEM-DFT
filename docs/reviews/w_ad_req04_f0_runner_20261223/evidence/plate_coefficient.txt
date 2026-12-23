@@ -1,0 +1,8 @@
+# plate_coefficient.py 의 화면 그대로 — 450 MPa 에서 멈춘 작은 침대 (구 200 개 · 시드 12345) 를 이어 6,000 걸음 · Z = 판 되먹임 계수 ÷ 고체의 √(ρM) (7,724 kPa per m/s)
+450 MPa Z 1.0 x solid, every 20 steps, speed limit 2.0: first 1000 steps 0.9629-1.0357 | last 1000 steps 0.9630-1.0343 | last speeds -2.000..1.998 | KE 1.6e+02
+450 MPa Z 1.0 x solid, every 20 steps, speed limit 0.5: first 1000 steps 0.9911-1.0089 | last 1000 steps 0.9912-1.0089 | last speeds -0.500..0.500 | KE 13
+450 MPa Z 1.0 x solid, every 10 steps, speed limit 0.5: first 1000 steps 0.9891-1.0145 | last 1000 steps 0.9897-1.0142 | last speeds -0.500..0.500 | KE 6.1
+450 MPa Z 1.0 x solid, every  5 steps, speed limit 0.5: first 1000 steps 0.9857-1.0137 | last 1000 steps 0.9907-1.0124 | last speeds -0.500..0.500 | KE 3.9
+450 MPa Z 1.5 x solid, every 20 steps, speed limit 0.5: first 1000 steps 0.9937-1.0051 | last 1000 steps 1.0000-1.0000 | last speeds -0.000..0.000 | KE 2.6
+450 MPa Z 2.0 x solid, every 20 steps, speed limit 0.5: first 1000 steps 0.9942-1.0044 | last 1000 steps 1.0000-1.0000 | last speeds -0.000..0.000 | KE 2.6
+450 MPa Z 3.0 x solid, every 20 steps, speed limit 0.5: first 1000 steps 0.9947-1.0056 | last 1000 steps 1.0000-1.0000 | last speeds -0.000..0.000 | KE 2.6

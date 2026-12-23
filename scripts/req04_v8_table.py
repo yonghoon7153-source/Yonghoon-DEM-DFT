@@ -28,6 +28,7 @@ W_ALL = (0.11, 0.28, 0.56)                                     # 등록 v7.2 의
 E_GPA, NU = 22.06, 0.356                                       # 등록 v7.2 L555
 WIDE = 0.8                                                     # a ÷ 작은 구 반지름 · 몫 — 이 위는 원판 식의 범위 밖 (제안)
 TOL = 1.0e-12
+SAME = 1.0e-9                                                  # µm — 자리에서 센 거리와 접촉 목록의 거리가 이보다 다르면 같은 순간이 아니다
 
 
 class TableError(ValueError):
@@ -37,9 +38,12 @@ class TableError(ValueError):
 def face_rows(cells: faces_mod.Cells, spheres: Dict[int, Tuple[float, float, float, float]], contacts: Sequence[Tuple[int, int, float, float, float]]) -> Tuple[List[dict], dict]:
     """면마다 한 줄 + 목록에 넣을 수 없는 것들의 수.  contacts = (i < j, 거리, 법선력, 접촉 면적 p13) — 속도 0 에서 읽은 것."""
     seen: Dict[Tuple[int, int], Tuple[float, float]] = {}
+    apart = {(f.i, f.j): f.d for f in cells.faces}
     for i, j, dist, F, A in contacts:
         if i not in spheres or j not in spheres or not i < j or (i, j) in seen or not all(map(math.isfinite, (dist, F, A))) or A < 0.0:
             raise TableError(f"접촉 ({i}, {j}) 이 꼴이 아니다")
+        if abs(apart.get((i, j), dist) - dist) > SAME:
+            raise TableError(f"접촉 ({i}, {j}) 의 거리가 자리와 다르다 — 자리와 접촉이 같은 순간의 것이 아니다")
         seen[i, j] = (F, A)
     rows, left = [], dict(seen)
     for f in cells.faces:
@@ -102,5 +106,6 @@ def closed(cells: faces_mod.Cells, rows: Sequence[dict]) -> dict:
              "share_between_0_and_1": all(0.0 <= r["share"] <= 1.0 for r in rows), "faces_in_table": len(rows) == len(cells.faces),
              "areas_add_up": abs(math.fsum(r["area"] for r in rows) - area) <= TOL * area,
              "inside_not_more_than_circle": all(r["share"] * r["area"] <= r["circle_um2"] * (1.0 + 1e-9) + 1e-15 for r in rows),
-             "nothing_without_a_contact": all(r["share"] == 0.0 for r in rows if r["kind"] != "contact")}
+             "nothing_without_a_contact": all(r["share"] == 0.0 for r in rows if r["kind"] != "contact"),
+             "overlaps_are_listed": all(r["gap_um"] > -SAME for r in rows if r["kind"] == "no_contact")}
     return dict(c, failed=sorted(k for k, ok in tests.items() if not ok))
