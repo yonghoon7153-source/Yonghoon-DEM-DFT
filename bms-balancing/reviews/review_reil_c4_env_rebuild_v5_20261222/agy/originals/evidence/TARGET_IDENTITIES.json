@@ -1,0 +1,267 @@
+{
+  "request_id": "REIL-C4ENV-REBUILD-v5",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "8857ebcd3d95fc2704289655ab297c3bee977d5d",
+  "identities": {
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md": {
+      "bytes": 42537,
+      "lines": 206,
+      "sha256": "19cc0b8ae670aa477fbc1e0c92c666bc17873e819a9176816159c428a4433224"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md": {
+      "bytes": 35622,
+      "lines": 177,
+      "sha256": "b1e7cf18ae4493dda88d78ef24119508f5d9ce6c407bfbdf3038f423f0543634"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": {
+      "bytes": 30419,
+      "lines": 143,
+      "sha256": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": {
+      "bytes": 8072,
+      "lines": 54,
+      "sha256": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": {
+      "bytes": 61931,
+      "lines": 424,
+      "sha256": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7"
+    },
+    "bms-balancing/scripts/reil_c4_env_rebuild_run.py": {
+      "bytes": 165034,
+      "lines": 2034,
+      "sha256": "d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a"
+    },
+    "bms-balancing/scripts/reil_c4_env_rebuild_harness.py": {
+      "bytes": 30982,
+      "lines": 475,
+      "sha256": "6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae"
+    },
+    "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md": {
+      "bytes": 810065,
+      "lines": 5314,
+      "sha256": "9d54eb9aabf02a24691183e90f71e3d6a7910e8da7cd865af90b908695bb925b"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": {
+      "bytes": 35438,
+      "lines": 583,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787"
+    },
+    "bms-balancing/scripts/reil_c6_profile.py": {
+      "bytes": 15915,
+      "lines": 260,
+      "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    },
+    "bms-balancing/scripts/reil_c4a_env_gate.py": {
+      "bytes": 21268,
+      "lines": 450,
+      "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+    },
+    "degradation-degeneracy/tools/env_profile.py": {
+      "bytes": 22333,
+      "lines": 417,
+      "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+    },
+    "bms-balancing/.gitattributes": {
+      "bytes": 54078,
+      "lines": 372,
+      "sha256": "52136bbde597658ba8a96e59576a5aacdb2b4b7a3c3ff90b49e15645168c72ea"
+    }
+  },
+  "foreign_git_env_body_identical": true,
+  "shared_consts_ast_identical": true,
+  "protected_trees_checked": 19,
+  "protected_trees_mismatches": [],
+  "protected_files_checked": 18,
+  "protected_files_mismatches": [],
+  "protected_diff_v4_v5": [],
+  "v4_diffs": {
+    "run": {
+      "exact_byte_match": true,
+      "recorded_bytes": 49856,
+      "recorded_sha256": "84f6ef7e0d154d40905deb2ae29857f1c49e7f19e911900892f03928d82103dc",
+      "plus_excl_hdr": 150,
+      "minus_excl_hdr": 50
+    },
+    "harness": {
+      "exact_byte_match": true,
+      "recorded_bytes": 12520,
+      "recorded_sha256": "867fb9cd371c5f6b52b19d77c7bf1359629fc8024f72f883a04ce88274303340",
+      "plus_excl_hdr": 58,
+      "minus_excl_hdr": 18
+    }
+  },
+  "selftest_v5": {
+    "tracked_count": 54,
+    "disk_count": 54,
+    "symlinks": [],
+    "total_bytes": 1227630,
+    "tree_sha": "73fbda5fdfd68593ab215d1863c65604df44880e"
+  },
+  "readme_s9_verified": {
+    "checked_count": 53,
+    "mismatches": [],
+    "missing_from_table": [],
+    "extra_in_table": []
+  },
+  "mutation_exact_recount": {
+    "chunks": [
+      {
+        "chunk": 1,
+        "quick": false,
+        "muts": 81,
+        "caught": 81,
+        "exp_fail": 147,
+        "exp_unreached": 0,
+        "exp_other": 0,
+        "bonus_muts": 19,
+        "bonus_cases": 602
+      },
+      {
+        "chunk": 2,
+        "quick": false,
+        "muts": 81,
+        "caught": 81,
+        "exp_fail": 156,
+        "exp_unreached": 0,
+        "exp_other": 0,
+        "bonus_muts": 23,
+        "bonus_cases": 650
+      },
+      {
+        "chunk": 3,
+        "quick": false,
+        "muts": 81,
+        "caught": 81,
+        "exp_fail": 146,
+        "exp_unreached": 0,
+        "exp_other": 0,
+        "bonus_muts": 27,
+        "bonus_cases": 183
+      },
+      {
+        "chunk": 4,
+        "quick": false,
+        "muts": 80,
+        "caught": 80,
+        "exp_fail": 141,
+        "exp_unreached": 0,
+        "exp_other": 0,
+        "bonus_muts": 20,
+        "bonus_cases": 449
+      }
+    ],
+    "controls": [
+      {
+        "chunk": 1,
+        "ok": true,
+        "rc": 0,
+        "counts": {
+          "PASS": 279,
+          "FAIL": 0,
+          "UNREACHED": 0
+        }
+      },
+      {
+        "chunk": 2,
+        "ok": true,
+        "rc": 0,
+        "counts": {
+          "PASS": 279,
+          "FAIL": 0,
+          "UNREACHED": 0
+        }
+      },
+      {
+        "chunk": 3,
+        "ok": true,
+        "rc": 0,
+        "counts": {
+          "PASS": 279,
+          "FAIL": 0,
+          "UNREACHED": 0
+        }
+      },
+      {
+        "chunk": 4,
+        "ok": true,
+        "rc": 0,
+        "counts": {
+          "PASS": 279,
+          "FAIL": 0,
+          "UNREACHED": 0
+        }
+      }
+    ],
+    "total_muts": 323,
+    "unique_muts": 323,
+    "caught": 323,
+    "exp_total": 590,
+    "exp_fail": 590,
+    "exp_unreached": 0,
+    "exp_other": 0,
+    "bonus_muts": 89,
+    "bonus_cases": 1884,
+    "bonus_unreached": 0,
+    "errors_total": 0,
+    "markers_total": 0,
+    "stderr_total": 0
+  },
+  "meta_audit_9_of_9_repo_index_status_invariant": true,
+  "ledger_fence_a13": {
+    "exact_line_count": 0,
+    "substr_count": 0,
+    "git_log_S_commits": []
+  },
+  "v5_e2_template_check": {
+    "keys_exact_11": true,
+    "request_keys_exact_2": true,
+    "request_path_match": true,
+    "runner_sha_match": true,
+    "harness_sha_match": true,
+    "checker_sha_match": true,
+    "profile_sha_match": true,
+    "gate_sha_match": true,
+    "env_profile_sha_match": true
+  },
+  "v5_e1_approved_target_match": true,
+  "cited_lines_check": {
+    "run_foreign_git_env": [
+      377,
+      388
+    ],
+    "har_foreign_git_env": [
+      100,
+      111
+    ],
+    "run_git": [
+      470,
+      486
+    ],
+    "run_child_env": [
+      615,
+      626
+    ],
+    "run_find_approval": [
+      777,
+      835
+    ],
+    "run_require_plain_repo": [
+      926,
+      938
+    ],
+    "run_checks": [
+      941,
+      1109
+    ],
+    "run_precheck_record_problems": [
+      1158,
+      1189
+    ],
+    "run_publish_text": [
+      1909,
+      1931
+    ]
+  }
+}

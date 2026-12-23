@@ -1,0 +1,10 @@
+start 2026-12-23T01:14:28Z
+HEAD 71f05f8f656ec68c9481affefefe1514e25cb714 · index 950be883a96f2e55 · status 줄 0 · SP0 없음
+repro_ch rc 0 · stdout 8466 B · stderr 0 B
+HEAD 71f05f8f656ec68c9481affefefe1514e25cb714 · index 950be883a96f2e55 · status 줄 0 · SP0 없음
+end 2026-12-23T01:14:49Z
+work 폴더에 남은 것 0
+1031240fe9f2fc599a781659980429bcd36184123f9ac8e4f288f60ece27c777  repro_ch.py
+d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a  bms-balancing/scripts/reil_c4_env_rebuild_run.py
+6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae  bms-balancing/scripts/reil_c4_env_rebuild_harness.py
+f3454d909f249efc5b33de4eebede94d7656010c9ec746f168d4402879e9845a  bms-balancing/evidence/reil_c4_env_rebuild_selftest_v5_20261222/sandbox_lib.py

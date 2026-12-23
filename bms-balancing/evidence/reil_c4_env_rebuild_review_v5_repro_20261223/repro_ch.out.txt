@@ -1,0 +1,79 @@
+runner d3366812723a2d86 harness 6e811441b6b5ef1b git version 2.43.0
+
+== CH-IF1 (1) 요청서의 작업트리 사본만 바뀜 (스테이지 · 커밋 안 함) — 대조: 바뀐 것 없음 · 같은 변경을 스테이지 · 실행기 파일 · 보호 파일
+  바뀐 것 없음 · precheck_rc=0 · 문제=0 · status_줄=0 · run_rc=0 · ok=True · 커밋이 바꾼 파일=E2 뿐
+  요청서만 · precheck_rc=0 · 문제=0 · status_줄=1 · run_rc=0 · ok=True · 커밋이 바꾼 파일=E2 뿐
+  요청서 + 스테이지 · precheck_rc=2 · 문제=1 · status_줄=1
+  하네스 파일 · precheck_rc=2 · 문제=2 · status_줄=1
+  보호 파일 · precheck_rc=2 · 문제=1 · status_줄=1
+
+== CH-IF1 (2) 같은 커밋의 다른 가지 (sideX) 로 HEAD 를 옮김 — 언제 옮기면 무엇이 막나
+  S10 의 첫 git 앞에서 옮기고 그대로 둠 · precheck_rc=0 · run_rc=1 · 묶은_가지=그대로 · HEAD_의_가지=sideX · 사람_확인_sha_일치=False · ok=False · publish_state=None · reset=None · e2_left=None · staged_after=키 없음
+      첫 원인: S10: 'RuntimeError: 게시 직전 확인: HEAD 의 가지 — 묶은 것과 다르다 · 게시하지 않는다 (게시 0 · index 그대로 · CF-B1 · MS-2) · 읽은 값: 가지 refs/heads/master = c8f6a892' · S10 시작 HEAD = 묶은 HEAD: True
+  S10 의 첫 git 앞에서 옮기고 commit-tree 앞에서 되돌림 · precheck_rc=0 · run_rc=0 · 묶은_가지=새 커밋 · HEAD_의_가지=master · 사람_확인_sha_일치=True · ok=True · publish_state=게시됨 · reset=True · e2_left=0 · staged_after=목록 0
+      첫 원인: None · S10 시작 HEAD = 묶은 HEAD: True
+  update-ref 바로 앞에서 옮김 (T105 꼴) · precheck_rc=0 · run_rc=1 · 묶은_가지=새 커밋 · HEAD_의_가지=sideX · 사람_확인_sha_일치=False · ok=False · publish_state=게시됨 · reset=None · e2_left=None · staged_after=키 없음
+      첫 원인: S10: 'RuntimeError: 게시됐지만 HEAD 가 새 커밋이 아니다 · HEAD 의 가지가 묶은 가지가 아니다 — 사람이 확인할 때까지 push 하지 않는다 · 커밋 824fae1aa7d13daff189e080200e8326ce9478' · S10 시작 HEAD = 묶은 HEAD: True
+  맞춤 (reset) 바로 앞에서 옮김 — 게시 뒤 읽기 다음 · precheck_rc=0 · run_rc=1 · 묶은_가지=새 커밋 · HEAD_의_가지=sideX · 사람_확인_sha_일치=False · ok=False · publish_state=게시됨 · reset=True · e2_left=61 · staged_after=목록 61
+      첫 원인: S10: "RuntimeError: 게시 뒤 기본 index 에 E2 차이 (61 · ['bms-balancing/evidence/reil_c4_env_rebuild_SANDBOX/00_approval.json', 'bms-balancing/e" · S10 시작 HEAD = 묶은 HEAD: True
+  관측 (diff --cached) 바로 뒤에서 옮김 — 마지막 git 다음 · precheck_rc=0 · run_rc=0 · 묶은_가지=새 커밋 · HEAD_의_가지=sideX · 사람_확인_sha_일치=False · ok=True · publish_state=게시됨 · reset=True · e2_left=0 · staged_after=목록 0
+      첫 원인: None · S10 시작 HEAD = 묶은 HEAD: True
+
+== CH-IF1 (3) 저장소 설정의 칸 하나씩 — 무엇이 시작을 막나 (precheck)
+  filter.zz.smudge · precheck_rc=0 · 이름이_거부문에=False
+  filter.zz.clean · precheck_rc=2 · 이름이_거부문에=True
+  filter.zz.process · precheck_rc=2 · 이름이_거부문에=True
+  diff.zz.textconv · precheck_rc=2 · 이름이_거부문에=True
+  diff.zz.command · precheck_rc=0 · 이름이_거부문에=False
+  filter.zz.required · precheck_rc=0 · 이름이_거부문에=False
+
+== CH-IF2 (a) 11_after_commit.json 은 다 썼는데 그 뒤 마지막 로그 한 줄 ('S10 done') 만 쓰지 못함
+  대조 (다 씀) · precheck_rc=0 · 하네스_rc=0 · 바깥_기록_rc=0 · rc_runner=0 · 손_확인_안내=False · 기록=온전 · ok=True · publish_state=게시됨 · reset=True · e2_left=0 · staged_after=목록 0
+  마지막 로그만 실패 · precheck_rc=0 · 하네스_rc=1 · 바깥_기록_rc=1 · rc_runner=1 · 손_확인_안내=True · 기록=온전 · ok=True · publish_state=게시됨 · reset=True · e2_left=0 · staged_after=목록 0
+      stderr 끝 줄: 'S10 의 기록 쓰기가 예외로 끝났다 — 11_after_commit.json 이 없거나 불완전할 수 있다 (STOP.json 도 · 다시 쓰지 않는다 · rc 1 · 사람이 확인할 때까지 push 하지 않는다) · 커밋 140d2ec6f776c5deb4ba5775b991e57d61289f57 은 가지 refs/heads/master 에 게시됐다 · 실제 index 의 E2 맞춤 끝남 (관측: E2 차이 0): OSError: [Errno 28] No space left on device'
+
+== CH-IF2 (b) (c) 하네스 프로세스의 종료 상태 — 바깥 기록 · 마지막 요약 줄이 따로 · 함께 실패 (가짜 실행기 rc 0)
+  바깥 기록 씀 · 요약 줄 씀 · 종료_상태=0 · 바깥_기록=있음 (rc 0 · manual_check null) · stderr_안내=False · traceback=False
+  바깥 기록 씀 · 요약 줄 실패 (full) · 종료_상태=120 · 바깥_기록=있음 (rc 0 · manual_check null) · stderr_안내=False · traceback=True
+  바깥 기록 씀 · 요약 줄 실패 (pipe) · 종료_상태=120 · 바깥_기록=있음 (rc 0 · manual_check null) · stderr_안내=False · traceback=True
+  바깥 기록 실패 · 요약 줄 씀 · 종료_상태=1 · 바깥_기록=없음 · stderr_안내=True · traceback=False
+  바깥 기록 실패 · 요약 줄 실패 (full) · 종료_상태=120 · 바깥_기록=없음 · stderr_안내=True · traceback=True
+  바깥 기록 실패 · 요약 줄 실패 (pipe) · 종료_상태=120 · 바깥_기록=없음 · stderr_안내=True · traceback=True
+
+== CH-IF2 (d) real_index_staged_after 의 세 꼴 — 정상 · 관측 실패 · 관측까지 가지 않음 (맞춤 실패)
+  정상 · run_rc=0 · 기록=온전 · ok=True · publish_state=게시됨 · reset=True · e2_left=0 · staged_after=목록 0
+  관측 실패 · run_rc=1 · 기록=온전 · ok=False · publish_state=게시됨 · reset=True · e2_left=None · staged_after=None
+  맞춤 실패 (관측 미도달) · run_rc=1 · 기록=온전 · ok=False · publish_state=게시됨 · reset=False · e2_left=None · staged_after=키 없음
+
+== CH-N2 (1) 실행기의 git 호출마다 '시스템 · 사용자 설정을 닫는 env' 가 있었나 (정상 precheck + run 한 번)
+  호출 · precheck_rc=0 · run_rc=0 · 전체=76 · 닫힘=73 · 열림=3
+      열림: config --bool commit.gpgsign
+      열림: commit-tree 9fc7d43da677eadc8759fdd1f442744b5316c95a -p 8282
+      열림: update-ref -m REIL C4-ENV 재구축 S10 (E2 만 · 기대 HEAD 대조) refs/h
+
+== CH-N2 (2) 운영 계획의 단계 argv — '-B' 가 있나 (계획을 읽기만 · 실행 0)
+  S1 · 단계=01_venv · 시작=python3.11 · I=True · B=False · DONTWRITE=None
+  S2 · 단계=02_download_science · 시작=venv python · I=True · B=False · DONTWRITE=None
+  S3 · 단계=03_download_test · 시작=venv python · I=True · B=False · DONTWRITE=None
+  S4 · 단계=04a_wheels_science · 시작=python3.11 · I=True · B=True · DONTWRITE=None
+  S4 · 단계=04b_wheels_test · 시작=python3.11 · I=True · B=True · DONTWRITE=None
+  S5 · 단계=05_install_science · 시작=venv python · I=True · B=False · DONTWRITE=None
+  S6 · 단계=06_install_test · 시작=venv python · I=True · B=False · DONTWRITE=None
+  S7 · 단계=07_emit · 시작=venv python · I=False · B=False · DONTWRITE=1
+  S8 · 단계=08_check · 시작=venv python · I=False · B=False · DONTWRITE=1
+  S9 · 단계=09a_records · 시작=python3.11 · I=True · B=True · DONTWRITE=None
+  S9 · 단계=09b_seal · 시작=python3.11 · I=True · B=True · DONTWRITE=None
+  S9 · 단계=09d_env_gate · 시작=python3.11 · I=True · B=True · DONTWRITE=None
+  S0 · 단계=bundled · 시작=python3.11 · I=True · B=True
+
+== CH-N1 (1) v5 근거 폴더의 실행 기록 (meta) 에 무엇이 몇 번 적혀 있나 (읽기만)
+  실행 기록 · 개수=9 · 칸_수_꼴=[(1, 0, 1, 1, 1)] · 칸=(repo_head · repo_head_end · repo_start · repo_end · repo_code_same) · 시작_HEAD=['d867abdd06d5']
+  README §9 · 줄=53 · sha_글자_수=[12] · 폴더_파일=54
+
+== CH-N1 (2) 그 사이 HEAD 가 움직였나 — 이 저장소의 reflog (읽기만 · 이 컨테이너에만 있는 기록)
+  71f05f8f656e · 2026-12-22T17:02:03+00:00
+  8857ebcd3d95 · 2026-12-22T17:01:23+00:00
+  d867abdd06d5 · 2026-12-22T10:04:18+00:00
+  기록 시각 (10:04:33Z → 16:59:00Z) 안의 HEAD 이동 · 수=0
+
+SP0 absent: True

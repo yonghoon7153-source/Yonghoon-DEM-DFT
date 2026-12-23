@@ -1,0 +1,684 @@
+{
+  "basis": "Submitted evidence only. Static text and byte comparisons, no execution of programs from the submission.",
+  "evidence_dir": "evidence/reil_c4_env_rebuild_selftest_v5_20261222/",
+  "folder_files": 54,
+  "folder_bytes": 1227630,
+  "inventory_hash_prefix_and_size_matches": 53,
+  "meta": {
+    "green_repro_new": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 8336,
+        "sha256": "cbe8340298cc3bc42bc3f9873ec073eea1115e34a126c604c42f4c745811845a"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T10:04:33Z",
+      "end_utc": "2026-12-22T10:05:10Z"
+    },
+    "mutation_proof_r5_1": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 34311,
+        "sha256": "4b97eb98a1dacc21099e5ea1262e610727d9caf4d9a94086270050714529926a"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T10:06:37Z",
+      "end_utc": "2026-12-22T11:22:25Z"
+    },
+    "mutation_proof_r5_2": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 35521,
+        "sha256": "66db86b762296d942774573585fc01e3bb87c9c6cb7e2d64696837c1b20304a8"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T12:13:41Z",
+      "end_utc": "2026-12-22T13:23:36Z"
+    },
+    "mutation_proof_r5_3": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 34458,
+        "sha256": "d1ce7f243b39eae2a4c8b939c0f1965baa358c22ddcb65f4caf547469c72a9c2"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T14:35:26Z",
+      "end_utc": "2026-12-22T15:52:25Z"
+    },
+    "mutation_proof_r5_4": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 33731,
+        "sha256": "6c05a515d9610ed087f319aca33d36ef2363c43345237fc4a8ac831c9b126a02"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T15:47:16Z",
+      "end_utc": "2026-12-22T16:59:00Z"
+    },
+    "probe_git_facts": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 3239,
+        "sha256": "825f947b17b06a343de2979f7895c5a1a45bd907074ba0e1ff08de0beb5f7e28"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T10:04:33Z",
+      "end_utc": "2026-12-22T10:04:34Z"
+    },
+    "probe_own_config": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 623,
+        "sha256": "c238cf151295cf07e6c9d4a909d796ef85fd6432aaa2e8fa5f431fa64807dfde"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T10:04:33Z",
+      "end_utc": "2026-12-22T10:04:35Z"
+    },
+    "red_repro_v4": {
+      "rc": 1,
+      "stdout": {
+        "bytes": 13974,
+        "sha256": "6c4ef9f4c23b9528fa49cca5089bbf09077afa316dcb5e1562e5843fe3cbc4d1"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T10:04:33Z",
+      "end_utc": "2026-12-22T10:05:17Z"
+    },
+    "selftest_runner": {
+      "rc": 0,
+      "stdout": {
+        "bytes": 88986,
+        "sha256": "ba7492b3204707a325fa3dbcf33a7ba14016c3285dc6b50331ccee99bfbe6355"
+      },
+      "inputs": 21,
+      "index_sha": "eee964732fbd919dd26d6cab8cd7055cb0503b604b93ef492e1c044b5d0c9ed4",
+      "start_utc": "2026-12-22T10:05:17Z",
+      "end_utc": "2026-12-22T10:06:27Z"
+    }
+  },
+  "reported_start_head": "d867abdd06d5bb4d4d1ef02a1902fffaae1c4e3b",
+  "end_head_recorded_in_meta": false,
+  "repo_state_note": "run_logged.py:53–55,68–80. Index hash and status lines at both endpoints. Two script SHA values at entry plus equality flag. No second HEAD value.",
+  "stderr_bytes_all": 0,
+  "red_v4": {
+    "PASS": 2,
+    "FAIL": 31
+  },
+  "green_v5": {
+    "PASS": 33
+  },
+  "selftest": {
+    "batches": 16,
+    "passed": 279,
+    "v4_ids_retained": 228,
+    "repro_ids_included": 33,
+    "new_other": {
+      "T122e": 45,
+      "T123a": 79,
+      "T123b": 114,
+      "T124a": 148,
+      "T124c": 186,
+      "T124b": 223,
+      "T125": 261,
+      "T119a": 294,
+      "T126": 295,
+      "T119b": 329,
+      "T120a": 363,
+      "T120b": 364,
+      "T121": 398,
+      "T127": 431,
+      "T122a": 466,
+      "T122b": 500,
+      "T122c": 533,
+      "T122d": 566
+    }
+  },
+  "R5_line_map": {
+    "R5-B1a": {
+      "v4_red": "FAIL",
+      "red_line": 3,
+      "green_line": 3,
+      "selftest_line": 463
+    },
+    "R5-B1b": {
+      "v4_red": "FAIL",
+      "red_line": 4,
+      "green_line": 4,
+      "selftest_line": 497
+    },
+    "R5-B1c": {
+      "v4_red": "FAIL",
+      "red_line": 5,
+      "green_line": 5,
+      "selftest_line": 531
+    },
+    "R5-B1d": {
+      "v4_red": "FAIL",
+      "red_line": 6,
+      "green_line": 6,
+      "selftest_line": 564
+    },
+    "R5-B1e": {
+      "v4_red": "PASS",
+      "red_line": 7,
+      "green_line": 7,
+      "selftest_line": 43
+    },
+    "R5-B1f": {
+      "v4_red": "FAIL",
+      "red_line": 8,
+      "green_line": 8,
+      "selftest_line": 77
+    },
+    "R5-B1g": {
+      "v4_red": "FAIL",
+      "red_line": 9,
+      "green_line": 9,
+      "selftest_line": 112
+    },
+    "R5-B1h": {
+      "v4_red": "FAIL",
+      "red_line": 10,
+      "green_line": 10,
+      "selftest_line": 146
+    },
+    "R5-B1i": {
+      "v4_red": "FAIL",
+      "red_line": 11,
+      "green_line": 11,
+      "selftest_line": 183
+    },
+    "R5-B1j": {
+      "v4_red": "FAIL",
+      "red_line": 12,
+      "green_line": 12,
+      "selftest_line": 184
+    },
+    "R5-B2a": {
+      "v4_red": "FAIL",
+      "red_line": 13,
+      "green_line": 13,
+      "selftest_line": 221
+    },
+    "R5-B2b": {
+      "v4_red": "FAIL",
+      "red_line": 14,
+      "green_line": 14,
+      "selftest_line": 259
+    },
+    "R5-B2c": {
+      "v4_red": "FAIL",
+      "red_line": 15,
+      "green_line": 15,
+      "selftest_line": 293
+    },
+    "R5-B2d": {
+      "v4_red": "FAIL",
+      "red_line": 16,
+      "green_line": 16,
+      "selftest_line": 327
+    },
+    "R5-B2e": {
+      "v4_red": "PASS",
+      "red_line": 17,
+      "green_line": 17,
+      "selftest_line": 328
+    },
+    "R5-B2f": {
+      "v4_red": "FAIL",
+      "red_line": 18,
+      "green_line": 18,
+      "selftest_line": 361
+    },
+    "R5-B2g": {
+      "v4_red": "FAIL",
+      "red_line": 19,
+      "green_line": 19,
+      "selftest_line": 362
+    },
+    "R5-IF1a": {
+      "v4_red": "FAIL",
+      "red_line": 20,
+      "green_line": 20,
+      "selftest_line": 396
+    },
+    "R5-IF1b": {
+      "v4_red": "FAIL",
+      "red_line": 21,
+      "green_line": 21,
+      "selftest_line": 397
+    },
+    "R5-IF1c": {
+      "v4_red": "FAIL",
+      "red_line": 22,
+      "green_line": 22,
+      "selftest_line": 430
+    },
+    "R5-IF1d": {
+      "v4_red": "FAIL",
+      "red_line": 23,
+      "green_line": 23,
+      "selftest_line": 464
+    },
+    "R5-IF1e": {
+      "v4_red": "FAIL",
+      "red_line": 24,
+      "green_line": 24,
+      "selftest_line": 465
+    },
+    "R5-IF1f": {
+      "v4_red": "FAIL",
+      "red_line": 25,
+      "green_line": 25,
+      "selftest_line": 498
+    },
+    "R5-IF1g": {
+      "v4_red": "FAIL",
+      "red_line": 26,
+      "green_line": 26,
+      "selftest_line": 499
+    },
+    "R5-X1": {
+      "v4_red": "FAIL",
+      "red_line": 27,
+      "green_line": 27,
+      "selftest_line": 532
+    },
+    "R5-X2": {
+      "v4_red": "FAIL",
+      "red_line": 28,
+      "green_line": 28,
+      "selftest_line": 565
+    },
+    "R5-X3": {
+      "v4_red": "FAIL",
+      "red_line": 29,
+      "green_line": 29,
+      "selftest_line": 44
+    },
+    "R5-X4": {
+      "v4_red": "FAIL",
+      "red_line": 30,
+      "green_line": 30,
+      "selftest_line": 78
+    },
+    "R5-X5": {
+      "v4_red": "FAIL",
+      "red_line": 31,
+      "green_line": 31,
+      "selftest_line": 113
+    },
+    "R5-X6": {
+      "v4_red": "FAIL",
+      "red_line": 32,
+      "green_line": 32,
+      "selftest_line": 147
+    },
+    "R5-X7": {
+      "v4_red": "FAIL",
+      "red_line": 33,
+      "green_line": 33,
+      "selftest_line": 185
+    },
+    "R5-X8": {
+      "v4_red": "FAIL",
+      "red_line": 34,
+      "green_line": 34,
+      "selftest_line": 222
+    },
+    "R5-X9": {
+      "v4_red": "FAIL",
+      "red_line": 35,
+      "green_line": 35,
+      "selftest_line": 260
+    }
+  },
+  "probe_git_facts": {
+    "lines": "3–36",
+    "rows": 34,
+    "reported_differences": 0
+  },
+  "probe_own_config": "lines 4–6, signer 1",
+  "mutations": {
+    "declared": 323,
+    "recounted": 323,
+    "controls": 4,
+    "unique_target_matches": 332,
+    "expected_FAIL": 590,
+    "expected_UNREACHED": 0,
+    "additional_FAIL": 1884,
+    "with_additional": 89,
+    "v4_exact": 213,
+    "retired": [
+      "F21",
+      "F22"
+    ],
+    "moved_or_updated": [
+      "F12",
+      "F17",
+      "F18",
+      "F19",
+      "F20",
+      "F23",
+      "F35",
+      "F37",
+      "F38",
+      "F39",
+      "F63",
+      "M20",
+      "N28",
+      "N29",
+      "X38",
+      "X41",
+      "X73"
+    ],
+    "expectations_extended": [
+      "F17",
+      "F18",
+      "F20",
+      "F23",
+      "F35",
+      "F37",
+      "M20",
+      "N28",
+      "X41",
+      "X73"
+    ],
+    "new": "H01–H93",
+    "groups": [
+      {
+        "shard": 1,
+        "control": "279/279",
+        "mutants": 81,
+        "expected_FAIL": 147,
+        "unreached": 0,
+        "additional_FAIL": 602,
+        "mutants_with_additional": 19,
+        "summary": {
+          "bytes": 66018,
+          "sha256": "051e893c7ac58f6f058f8b6de60534b2519e88e5378f5e2b390fe4e016ffc652"
+        }
+      },
+      {
+        "shard": 2,
+        "control": "279/279",
+        "mutants": 81,
+        "expected_FAIL": 156,
+        "unreached": 0,
+        "additional_FAIL": 650,
+        "mutants_with_additional": 23,
+        "summary": {
+          "bytes": 67629,
+          "sha256": "1f6730c7834e4a6cf8e3cf686a2e6c020804a31b024f7f5f67a60dab0a314497"
+        }
+      },
+      {
+        "shard": 3,
+        "control": "279/279",
+        "mutants": 81,
+        "expected_FAIL": 146,
+        "unreached": 0,
+        "additional_FAIL": 183,
+        "mutants_with_additional": 27,
+        "summary": {
+          "bytes": 60951,
+          "sha256": "74c461cad4c52eead9f9e85cc2a2d2ac537a23e879f38165642636a08227e0a5"
+        }
+      },
+      {
+        "shard": 4,
+        "control": "279/279",
+        "mutants": 80,
+        "expected_FAIL": 141,
+        "unreached": 0,
+        "additional_FAIL": 449,
+        "mutants_with_additional": 20,
+        "summary": {
+          "bytes": 63360,
+          "sha256": "7f86a9d8648107bc25a3f5c7aa1e7458f0b30335e19f9ab91ad916a3760b6bf0"
+        }
+      }
+    ],
+    "case_to_mutation": {
+      "R5-B1a": [
+        "F17",
+        "H04",
+        "H06",
+        "H15",
+        "H17"
+      ],
+      "R5-B1b": [
+        "F18",
+        "H03",
+        "H05",
+        "H14",
+        "H16",
+        "H18"
+      ],
+      "R5-B1c": [],
+      "R5-B1d": [
+        "H07",
+        "H08"
+      ],
+      "R5-B1e": [],
+      "R5-B1f": [
+        "H33"
+      ],
+      "R5-B1g": [
+        "H34"
+      ],
+      "R5-B1h": [
+        "H36"
+      ],
+      "R5-B1i": [
+        "H19",
+        "H22",
+        "H23",
+        "H24"
+      ],
+      "R5-B1j": [],
+      "R5-B2a": [
+        "H44"
+      ],
+      "R5-B2b": [
+        "H44"
+      ],
+      "R5-B2c": [
+        "H32"
+      ],
+      "R5-B2d": [
+        "H32"
+      ],
+      "R5-B2e": [],
+      "R5-B2f": [
+        "H44"
+      ],
+      "R5-B2g": [
+        "H45"
+      ],
+      "R5-IF1a": [
+        "H48",
+        "H49"
+      ],
+      "R5-IF1b": [
+        "H48",
+        "H50"
+      ],
+      "R5-IF1c": [
+        "H51",
+        "H54",
+        "X73"
+      ],
+      "R5-IF1d": [
+        "H67",
+        "H77"
+      ],
+      "R5-IF1e": [
+        "H67",
+        "H68",
+        "H69"
+      ],
+      "R5-IF1f": [
+        "H71"
+      ],
+      "R5-IF1g": [
+        "H71"
+      ],
+      "R5-X1": [
+        "H64",
+        "H65"
+      ],
+      "R5-X2": [
+        "H31"
+      ],
+      "R5-X3": [
+        "H40",
+        "H41",
+        "H42",
+        "H43"
+      ],
+      "R5-X4": [
+        "H43",
+        "H80"
+      ],
+      "R5-X5": [
+        "H81",
+        "H82",
+        "H83"
+      ],
+      "R5-X6": [
+        "H40",
+        "H80",
+        "H81",
+        "H82",
+        "H84"
+      ],
+      "R5-X7": [
+        "H86",
+        "H87",
+        "H88"
+      ],
+      "R5-X8": [
+        "H89"
+      ],
+      "R5-X9": [
+        "H90",
+        "H91",
+        "H92",
+        "H93",
+        "M20"
+      ],
+      "T119a": [
+        "H01",
+        "H03",
+        "H05",
+        "H07",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H14"
+      ],
+      "T119b": [
+        "H02",
+        "H04",
+        "H06",
+        "H08",
+        "H13",
+        "H15"
+      ],
+      "T120a": [
+        "H32",
+        "H33",
+        "H34",
+        "H35",
+        "H36",
+        "H37",
+        "H38",
+        "H39",
+        "H86",
+        "H87",
+        "H88",
+        "N28"
+      ],
+      "T120b": [
+        "F20",
+        "H19",
+        "H20",
+        "H21",
+        "H22",
+        "H23",
+        "H24",
+        "H25",
+        "H26",
+        "H27",
+        "H28",
+        "H29",
+        "H30",
+        "H31",
+        "X41"
+      ],
+      "T121": [
+        "H48",
+        "H62",
+        "H63"
+      ],
+      "T122a": [
+        "F35",
+        "H66",
+        "H77"
+      ],
+      "T122b": [
+        "H67",
+        "H68",
+        "H70"
+      ],
+      "T122c": [
+        "H72",
+        "H73",
+        "H75"
+      ],
+      "T122d": [
+        "H76"
+      ],
+      "T122e": [
+        "F35",
+        "F37",
+        "H74"
+      ],
+      "T123a": [
+        "H40",
+        "H43"
+      ],
+      "T123b": [],
+      "T124a": [
+        "H47"
+      ],
+      "T124b": [
+        "H46"
+      ],
+      "T124c": [
+        "H85"
+      ],
+      "T125": [
+        "H28",
+        "H29",
+        "H30"
+      ],
+      "T126": [],
+      "T127": [
+        "H53"
+      ]
+    },
+    "method": "Read declaration list as text tokens. Match each edit source once, each expected ID to log and summary, shard membership to --only, summaries to aggregate digests. No imports from evidence or altered scripts."
+  }
+}

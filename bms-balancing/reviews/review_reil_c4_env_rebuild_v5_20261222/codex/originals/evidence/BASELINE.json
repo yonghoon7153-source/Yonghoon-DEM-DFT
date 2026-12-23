@@ -1,0 +1,149 @@
+{
+  "offline": {
+    "target": "8857ebcd3d95fc2704289655ab297c3bee977d5d",
+    "root": "d985c168bce84aa6a4e6c2cb6db465c59201e67f",
+    "trees": 25,
+    "verified_blobs": 451,
+    "zip_entries": 480,
+    "zip_sha256": "7501c8e810902053684602d2cdd4b2db004b2a7aea605406519218198afa32f5",
+    "git_hash_object": true,
+    "prompt_sha256": "68211125ff822d9a413fd7f705bd6ad4197421d18d5edf73dab206a01efafaec",
+    "supplement_sha256": "f1cbc6d478369d633374f11efb029b06568180f47912210d20f0fc8a307dbed8",
+    "files": {
+      "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md": "19cc0b8ae670aa477fbc1e0c92c666bc17873e819a9176816159c428a4433224",
+      "bms-balancing/scripts/reil_c4_env_rebuild_harness.py": "6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae",
+      "bms-balancing/scripts/reil_c4_env_rebuild_run.py": "d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a"
+    }
+  },
+  "archive_bytes": 2752254,
+  "archive_file": "REIL-C4ENV-REBUILD-v5_offline_8857ebc.zip",
+  "manifest": {
+    "bytes": 348477,
+    "sha256": "2f7d8d4b887d0b7e553d131cf749d6ef0eaf9e9ac39c0c61b05a7c3b2782d265"
+  },
+  "intake_checks": "README_OFFLINE 1–4. Exact names, no links or unsafe paths, sizes, independent CRC32, SHA-256, git hash-object read-only, Git raw object headers and root-to-blob chains. No checkout or history audit.",
+  "target_parent_oid_only": "d867abdd06d5bb4d4d1ef02a1902fffaae1c4e3b",
+  "request_docs": {
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": {
+      "bytes": 61931,
+      "sha256": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7"
+    },
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": {
+      "bytes": 8072,
+      "sha256": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640"
+    },
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": {
+      "bytes": 30419,
+      "sha256": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2"
+    },
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md": {
+      "bytes": 35622,
+      "sha256": "b1e7cf18ae4493dda88d78ef24119508f5d9ce6c407bfbdf3038f423f0543634"
+    },
+    "docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md": {
+      "bytes": 42537,
+      "sha256": "19cc0b8ae670aa477fbc1e0c92c666bc17873e819a9176816159c428a4433224"
+    }
+  },
+  "ledger_sha256": "9d54eb9aabf02a24691183e90f71e3d6a7910e8da7cd865af90b908695bb925b",
+  "ledger_sections": {
+    "196": 5183,
+    "197": 5205,
+    "198": 5262,
+    "199": 5282
+  },
+  "ledger_fence_count": 0,
+  "approval_template_field_count": 11,
+  "approval_template_verified_source_sha256": {
+    "runner": "d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a",
+    "harness": "6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae",
+    "checker": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+    "profile": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+    "gate": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+    "env_profile": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+  },
+  "v4_archive": {
+    "bytes": 2376357,
+    "sha256": "415fa4fde7d88601f611c7c8a99515091374f6d602c3a9c98cbb980f501add32"
+  },
+  "v4_target": "90a915c87419289774d5a79e3773c11f6db5f4b6",
+  "byte_equal_unified_diffs": {
+    "rebuild_run_vs_v4": {
+      "v4": {
+        "bytes": 152222,
+        "sha256": "e6a43431959192dd02c75ef14caac45d5ea5816646b2a289110230fcf5da87a4"
+      },
+      "v5": {
+        "bytes": 165034,
+        "sha256": "d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a"
+      },
+      "added": 150,
+      "removed": 50,
+      "diff": {
+        "bytes": 49856,
+        "sha256": "84f6ef7e0d154d40905deb2ae29857f1c49e7f19e911900892f03928d82103dc"
+      }
+    },
+    "rebuild_harness_vs_v4": {
+      "v4": {
+        "bytes": 27297,
+        "sha256": "c9e7219eafce5a86438995e531ed07f3db2266ef072994624dfac2487499a528"
+      },
+      "v5": {
+        "bytes": 30982,
+        "sha256": "6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae"
+      },
+      "added": 58,
+      "removed": 18,
+      "diff": {
+        "bytes": 12520,
+        "sha256": "867fb9cd371c5f6b52b19d77c7bf1359629fc8024f72f883a04ce88274303340"
+      }
+    }
+  },
+  "protected_trees_matched_in_raw_parent": {
+    "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
+    "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+    "bms-balancing/evidence/reil_c4_env_20261013_outer_return": "3e6808af5c902d882f133fd8d910cd12be3a8291",
+    "bms-balancing/evidence/reil_c4_env_compare_selftest_20261013": "e8dbb40efd11176c8a7f33201cbfa0eb8d5b1759",
+    "bms-balancing/reil_c6_20261005": "3ec46373da366265242e92df9c6e112e5ff100e0",
+    "bms-balancing/reil_c6_rebuild_20261006": "b55f3a439e23bd41626d64bbb40b8221571f8690",
+    "bms-balancing/evidence/reil_p0_20261006": "82a74d69c3f3cad363d6f120fe0e88658af0a496",
+    "bms-balancing/evidence/reil_c6_n1_20261006": "fdd12a5f30dc52242e0553b6b616c463a264fe54",
+    "bms-balancing/evidence/reil_c5_impl_20261006": "cfea813242c2d47f559a3807c5bab1bb63f3e183",
+    "bms-balancing/evidence/reil_c5_pilot_20261006": "514e4dcd284f831a92e158ad4542136cc455f018",
+    "bms-balancing/evidence/reil_c5_pilot_20261006_wrapper": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
+    "bms-balancing/evidence/reil_c4_env_reseal_pre_20261124": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
+    "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+    "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",
+    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130": "dfa1a21a6b1d7541fd850e9c12cac6790ce2d064",
+    "bms-balancing/evidence/reil_c4a_20261208": "a0e845ce621397e4a1073fa90a7c117325673942",
+    "bms-balancing/reil_c6_rebuild_20261124": "26ddf79ad449eb0906cb38fd42e157d812d578df",
+    "bms-balancing/evidence/reil_c4_env_20261124": "c3360890de50ab257e081bbc31256e87fef33b18",
+    "bms-balancing/evidence/reil_c4_env_20261124_after": "a549bace0d813492b44518aecd20962fa6ffa193"
+  },
+  "protected_files_matched_sha256": {
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md": "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791",
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0",
+    "bms-balancing/scripts/reil_c6_profile.py": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+    "degradation-degeneracy/tools/env_profile.py": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
+    "bms-balancing/scripts/reil_c4_env_compare.py": "eff94d3dfd4b3d31c7a19e440dfb968734dab1afb16b584c2fdee354100695e0",
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e",
+    "bms-balancing/scripts/reil_c4_env_reseal_run.py": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+    "bms-balancing/scripts/reil_c4_env_reseal_harness.py": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+    "bms-balancing/docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md": "ecd18aeddb108f38aac22246bc7361f0c245a947e2640c54b28ebc12b8661f99",
+    "bms-balancing/docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v3_20261216.md": "c4581723faca5cce6a5a3ff8df74126867c29d95f784e885966dae51d5f9b6c2",
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v4_20261221.md": "b1e7cf18ae4493dda88d78ef24119508f5d9ce6c407bfbdf3038f423f0543634",
+    "bms-balancing/evidence/reil_p0_20261006/01_venv_constraints.txt": "db63333bdaf1835444a86187215ed7faf06897eb8a247c667ed167a5ee1dc772",
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+    "bms-balancing/scripts/reil_c4a_env_gate.py": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+  },
+  "c5_omitted_blob_oid_only": "0e5a9f3a83ca419d311f27e0a63d9f0f7ade0d6b",
+  "v5_selftest_tree": "73fbda5fdfd68593ab215d1863c65604df44880e",
+  "foreign_git_env_same_logic": true,
+  "foreign_git_env_only_diff": "docstring run:380 vs HAR:103",
+  "note": "Tree names from raw parents do not attest to omitted file contents. No approved block generated."
+}
