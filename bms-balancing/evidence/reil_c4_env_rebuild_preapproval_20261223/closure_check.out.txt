@@ -1,0 +1,14 @@
+정정 기록 19457 B 105 줄 8c38ffc11276e86241877a57ea9d2f9b6ba3830c5229413cabb607ffcdeac70c
+OK  IF1 시점 · Codex 글귀 있음 True · 줄 [34, 35] 
+OK  IF1 파일 · Codex 글귀 있음 True · 줄 [53, 57, 75] 
+OK  IF1 설정 · Codex 글귀 있음 True · 줄 [54, 56] 
+OK  IF1 확인 · Codex 글귀 있음 True · 줄 [75, 77, 78, 79, 80, 81, 82, 83, 85] 
+OK  IF2 로그 · Codex 글귀 있음 True · 줄 [59, 91] 
+OK  IF2 요약 · Codex 글귀 있음 True · 줄 [58, 60, 92] 
+OK  IF2 겹침 · Codex 글귀 있음 True · 줄 [60, 94] 
+OK  IF2 관측 · Codex 글귀 있음 True · 줄 [62, 96, 97] 
+OK  IF2 안내 · Codex 글귀 있음 True · 줄 [58] 
+OK  IF2 확인 · Codex 글귀 있음 True · 줄 [42, 87, 91, 92, 94, 96, 97] 
+OK  N1 · Codex 글귀 있음 True · 줄 [63, 64] 
+OK  N2 · Codex 글귀 있음 True · 줄 [65, 66] 
+항목 12 · 대조한 글귀 53 · 안 맞음 0

@@ -372,3 +372,5 @@ evidence/reil_c4_env_rebuild_send_v5_20261222/** -text
 reviews/review_reil_c4_env_rebuild_v5_20261222/** -text
 # 2026-12-23: REIL-C4ENV-REBUILD-v5 회신 지적의 주 세션 확인 (임시 샌드박스 · 스크립트 · 출력 · 앞뒤 상태 · 재구축 실행 아님 · 원장 §201) — bytes 그대로
 evidence/reil_c4_env_rebuild_review_v5_repro_20261223/** -text
+# 2026-12-23: REIL-C4ENV-REBUILD-v5 실행 승인을 묻기 전의 확인 (읽기만 · 원장 §202)
+evidence/reil_c4_env_rebuild_preapproval_20261223/** -text

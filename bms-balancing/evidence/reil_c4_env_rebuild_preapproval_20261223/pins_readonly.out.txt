@@ -1,0 +1,20 @@
+plan.repo /home/user/Yonghoon-DEM-DFT | sp exists: False | sp parent dir: True
+rev-parse rc 0 ['/home/user/Yonghoon-DEM-DFT', '/home/user/Yonghoon-DEM-DFT/.git', '/home/user/Yonghoon-DEM-DFT/.git', '/home/user/Yonghoon-DEM-DFT/.git/index', 'da0b3554753a13971ef57e956be75238d5751e07', 'da0b3554753a13971ef57e956be75238d5751e07', 'refs/heads/claude/14-gate-code-review-9qkx05'] 0.004s
+trees 19 files 18 bad so far []
+dpkg -V rc 0 '??5??????   /usr/lib/python3.11/ensurepip/_bundled/pip-24.0-py3-none-any.whl\n'
+PIP_CERT set: True | is file: True
+GIT_* names: 11 | foreign: []
+replace refs: 0 0 | grafts: False | filter/textconv config: []
+index entries: 18256 | hidden flags: 0 | submodules: 0 | commit-graph: False
+git: git version 2.43.0
+~/.netrc: False | E2 exists: False
+free bytes ok: True 59482001408
+log -S: rc 0 lines 0 0.38s 
+status all: rc 0 lines 0 0.05s 
+config gpgsign: rc 0 lines 1 0.00s true
+config hooksPath: rc 1 lines 0 0.00s 
+config worktree: rc 1 lines 0 0.00s 
+config fsmonitor: rc 1 lines 0 0.00s 
+PYTHON*: ['PYTHONUNBUFFERED'] | kept: ('PYTHONUNBUFFERED',) | LD_*: [] | __pycache__: []
+system modules: 672 | without a valid .pyc: {'config-3.11-x86_64-linux-gnu': 1, 'distutils': 47, 'lib2to3': 73}
+BAD []
