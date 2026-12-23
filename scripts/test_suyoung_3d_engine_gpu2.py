@@ -1133,6 +1133,22 @@ class Judge(Temp):
             gate_not_met("again", momentum=2e-6)(f)
         self.refused(2, closed_for_nothing, "GATE_DIFFERS: gate_v0_again")
 
+        def another_line(f):                                                                                  # shut as it should be, but the record blames the other line
+            gate_not_met("again")(f)
+            for q, met in zip(f["out/items/gate_v0_again.json"]["lines"], (True, False)):
+                q["met"] = met
+        self.refused(2, another_line, "GATE_DIFFERS: gate_v0_again")
+
+        def went_on_all_the_same(f):                                                                          # the record knows that the line was not met, and the bed ran
+            slow(f)
+            f["out/items/gate_v0_shake.json"]["lines"][0]["met"] = False
+        self.refused(2, went_on_all_the_same, "NOT_FINISHED")                                                  # the runner itself does not count such a gate as met
+
+        def shut_all_the_same(f):                                                                             # marked as not met, although its lines and its numbers are
+            closed_for_nothing(f)
+            f["out/items/gate_v0_again.json"]["lines"][0]["met"] = True
+        self.refused(2, shut_all_the_same, "GATE_DIFFERS: gate_v0_again")
+
     def test_the_arithmetic_is_told_and_never_mixed(self):
         self.assertIn("적지 않았다", self.judged(1)[1].splitlines()[3])                                          # the runner of block 1 did not write it yet
         self.refused(2, lambda f: f["out/clock/num_again.1.json"].update(fast_math=True), "OTHER_ARITHMETIC: num_again")

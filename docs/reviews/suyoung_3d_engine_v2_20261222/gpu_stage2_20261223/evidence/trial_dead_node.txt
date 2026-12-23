@@ -1,8 +1,10 @@
 DEVELOPMENT_DATA_ONLY, physics_result false.  Tiny problems on a processor through a stand-in for Slurm: the numbers mean nothing.
-What the screen showed (from the second command on without the lines of the checks that passed, and without items not started yet).
+What the screen showed (from the second command on without the lines of the checks that passed and without items not started yet).  The momentum of the ball of the job 'again' was made up until 'retry'.
 
 $ (block 2 pasted)
 --- 점검 · 블록 2 · 카드 한 장짜리 잡 · 시간 한도 24 시간 ---
+블록 1 은 선 13 개 가운데 12 개를 넘었다.  못 넘은 하나 = 날아가는 공의 운동량 (5.2e-05 > 1e-05).  그래서 이 블록은 정밀한 셈으로 돌고, 잡마다 이 공부터 다시 잰다
+시간 [추정] — 팔 하나 약 2.7 시간 (블록 1 에서 잰 걸음마다 48.7 ms × 20 만 걸음).  정밀한 셈이면 많아야 그 1.5 배로 친다 (GPU 에서 잰 적 없음)
   ✅ 공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음
   ✅ gpu-venv python 3.10.20 · numpy 1.26.4 · taichi 1.7.3
   ✅ 지금 + 시간 한도 < 배정 끝 (2027-01-02 00:00 KST)
@@ -12,7 +14,7 @@ $ (block 2 pasted)
      · 노드 1: mix · 쓸 수 있는 카드 2 (전체 4 · 빈 CPU 40)
      · 노드 2: mix · 쓸 수 있는 카드 1 (전체 4 · 빈 CPU 20)
   ✅ 빈 RTX 3090 3 장 · 낼 잡 4 개 (모자란 잡은 줄에서 기다린다)
-✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-passed
+✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-seen
 
 $ start again
 ✅ 냄: job 990001 (eng2b_again)
@@ -24,19 +26,26 @@ $ start again
 ✅ 냄: job 990002 (eng2b_again)
 
 $ status (after the node died)
-블록 2 · 12-23 01:37:49
+블록 2 · 12-23 06:11:15
   큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      – 아직
+  again     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  renumber  – 아직
+  shake     – 아직
 [base] NEW · 지금까지 0.00 시간
-[again] RUNNING · job 990002 · 지금까지 0.01 시간
-  num_again        RUNNING         0.4 분 · 3 번에 나눠 · 2026-12-23T01:37:24Z 부터
-      load step 640 height 2.621 um lid 0.0002 floor 0.0000 GPa unsolved 0 painted 0 2.029 s/step
+[again] RUNNING · job 990002 · 지금까지 0.02 시간
+  gate_v0_again    DONE            0.5 분
+  num_again        RUNNING         0.5 분 · 3 번에 나눠 · 2026-12-23T06:10:38Z 부터
+      load step 640 height 2.621 um lid 0.0002 floor 0.0000 GPa unsolved 0 painted 0 0.191 s/step
+      지금 빠르기면 누르기 끝까지 약 10.6 시간 더 [추정]
 [renumber] NEW · 지금까지 0.00 시간
 [shake] NEW · 지금까지 0.00 시간
 
 $ start again (after the node died)
 ✅ 냄: job 990001 (eng2b_again)
 
-after the node died: 212 frames, parts [('LIST_FULL', 0), ('ENDED_BY_SIGNAL', 639), ('NO_END_WRITTEN', 1440), ('OK', 4230)]: every number as in the run that went on
+after the node died: 212 frames, parts [('LIST_FULL', 0), ('ENDED_BY_SIGNAL', 624), ('NO_END_WRITTEN', 1440), ('OK', 4230)]: every number as in the run that went on
