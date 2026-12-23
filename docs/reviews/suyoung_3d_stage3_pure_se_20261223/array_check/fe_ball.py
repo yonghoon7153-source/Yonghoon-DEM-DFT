@@ -64,7 +64,7 @@ def main():
     for k, t, d in (("--n", int, 8), ("--nr", int, 6), ("--mach", float, 0.004), ("--e", float, 22.06), ("--nu", float, 0.36), ("--sy", float, 0.30), ("--to", float, 0.95),
                     ("--damp", float, 0.5), ("--cfl", float, 0.6)):
         p.add_argument(k, type=t, default=d)
-    p.add_argument("--side", choices=("die", "free"), default="die"); p.add_argument("--out", required=True)
+    p.add_argument("--side", choices=("die", "free", "iso_sc", "iso_fcc"), default="die"); p.add_argument("--out", required=True)
     a = p.parse_args()
     x, el = ball(a.n, a.nr)
     X = x[el]
@@ -77,8 +77,12 @@ def main():
     v = np.zeros_like(x); s = np.zeros(det.shape + (3, 3)); I = np.eye(3)
     edges = np.array([(0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7)])
     lid, V = 0.5, a.mach * c
+    iso = a.side.startswith("iso")
+    # iso: planes all round come in together; every one of them is a mirror plane of the lattice (cubic: 6 neighbours, face-centred cubic: 12)
+    N = np.eye(3) if a.side == "iso_sc" else np.array([[1, 1, 0], [1, 0, 1], [0, 1, 1]]) / math.sqrt(2)
+    kv = 1.0 if a.side == "iso_sc" else 1 / math.sqrt(2)                 # volume of the eighth of the cell = kv d^3
     lids, rows, acc, sidef, t0, step, tnow, work = lid, [], 0.0, 0.0, time.time(), 0, 0.0, 0.0
-    lid_end = math.pi / 6 / a.to / 2 if a.side == "die" else 0.5 * (1 - a.to)
+    lid_end = math.pi / 6 / a.to / 2 if a.side == "die" else 0.5 * (1 - a.to) if a.side == "free" else (math.pi / 48 / kv / a.to) ** (1 / 3)
     tacc, hmark = 0.0, 0.5
     dh = (0.5 - lid_end) / 120
     dt = 0.0
@@ -104,9 +108,19 @@ def main():
         for i in range(3): v[sym[i], i] = 0
         new = x + dt * v
         lid -= vl * dt
-        hit = new[:, 2] > lid
-        F = (mass[hit] * (new[hit, 2] - lid)).sum() / dt ** 2
-        new[hit, 2] = lid; v[hit, 2] = (lid - x[hit, 2]) / dt
+        if iso:
+            F, free = 0.0, new.copy()
+            for _ in range(6):
+                for nn in N:
+                    q = new @ nn - lid; h = q > 0
+                    F += (mass[h] * q[h]).sum() / dt ** 2
+                    new[h] -= q[h, None] * nn
+            hit = (new != free).any(1)
+            v[hit] = (new[hit] - x[hit]) / dt
+        else:
+            hit = new[:, 2] > lid
+            F = (mass[hit] * (new[hit, 2] - lid)).sum() / dt ** 2
+            new[hit, 2] = lid; v[hit, 2] = (lid - x[hit, 2]) / dt
         S = 0.0
         if a.side == "die":
             for i in (0, 1):
@@ -120,9 +134,9 @@ def main():
             print("STOP a brick turned inside out at height %.4f" % (2 * lid)); break
         if hmark - lid >= dh:
             flat = 1 - 2 * lid
-            dens = math.pi / 6 / (2 * lid)
+            dens = math.pi / 48 / (kv * lid ** 3) if iso else math.pi / 6 / (2 * lid)
             ke = 0.5 * (mass * (v * v).sum(1)).sum()
-            rows.append(dict(height=2 * lid, flat=flat, D=dens, p_lid=acc / tacc / 0.25, f_ball=4 * acc / tacc, p_side=sidef / tacc / (0.5 * lid) if a.side == "die" else None,
+            rows.append(dict(height=2 * lid, flat=flat, D=dens, p_lid=acc / tacc / (3 * kv * lid ** 2 if iso else 0.25), f_ball=4 * acc / tacc, p_side=sidef / tacc / (0.5 * lid) if a.side == "die" else None,
                              contact=float((hit).sum()), ke_over_work=ke / max(work, 1e-30), vol=float(det.sum() / V0.sum()), step=step))
             acc = sidef = tacc = 0.0; hmark = lid
             if len(rows) % 10 == 0:
