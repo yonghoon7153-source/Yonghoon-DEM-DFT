@@ -7323,6 +7323,215 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
             r5P101AMalformedSafe = false;
           }
         }
+
+        // R27 (R26-P2-01): Expand 도중 detail.run_id / detail.release_tag 게터가 map[kb]를 삭제하거나 null 게터로 교체해도 즉시 0폴리곤+재시도 복구 (12/12)!
+        for (const [kb271, isGg271] of [["4113500000", true], ["4111700000", true], ["1120000000", false]]) {
+          for (const prop271 of ["run_id", "release_tag"]) {
+            for (const mode271 of ["delete", "nullGetter"]) {
+              const em271 = runEnv({});
+              await new Promise(r => setTimeout(r, 25));
+              await em271.win.openReRegionDrawer(kb271, null, null, null);
+              const map271 = isGg271 ? em271.win.__RE_STATE.gyeonggiDongs : em271.win.__RE_STATE.seoulDongs;
+              const det271 = em271.win.__RE_STATE.detailCache[kb271];
+              const origVal271 = det271[prop271];
+              let fired271 = false, nullCalls271 = 0;
+              Object.defineProperty(det271, prop271, {
+                configurable: true,
+                enumerable: true,
+                get() {
+                  if (!fired271) {
+                    fired271 = true;
+                    if (mode271 === "delete") {
+                      delete map271[kb271];
+                    } else {
+                      Object.defineProperty(map271, kb271, {
+                        configurable: true,
+                        enumerable: true,
+                        get() { nullCalls271++; return null; },
+                      });
+                    }
+                  }
+                  return origVal271;
+                },
+              });
+              const expBtn271 = em271.doc.querySelector("#re-drawer-minimap .re-mm-expand-btn");
+              if (expBtn271) expBtn271.dispatch("click");
+              const cnt271 = em271.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+              const bound271 = em271.win.__RE_STATE.getActiveDrawerDongs(kb271);
+              if (!fired271 || cnt271 !== 0 || bound271 !== null || !em271.doc.getElementById("re-dongs-retry-btn") || nullCalls271 !== 0) {
+                r5P101AMalformedSafe = false;
+              }
+            }
+          }
+        }
+
+        // R27 (R26-P2-02): 보존 새로고침 중 기존 데이터 속성을 1회차 saved·2회차 fresh 반환 게터로 교체해도 즉시 구 배열 무효화(0폴리곤+재시도) 후 완료 시 fresh 바인딩 (6/6)!
+        for (const [kb272, isGg272, expPolys272] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
+          for (const cfg272 of [true, false]) {
+            const bkt272 = allDetails[kb272].detail_bucket;
+            const idxPrev272 = JSON.parse(JSON.stringify(regionsIdx));
+            idxPrev272.run_id = Math.max(1, Number(regionsIdx.run_id) - 1);
+            idxPrev272.release_tag = "re_run_prev_272";
+            let relDet272, idxCalls272 = 0;
+            const detGate272 = new Promise(r => { relDet272 = r; });
+            const em272 = runEnv({
+              fetch: async (u) => {
+                if (u.includes("/api/re/regions.json")) { idxCalls272++; return { ok: true, status: 200, json: async () => (idxCalls272 === 1 ? idxPrev272 : regionsIdx) }; }
+                if (u.includes("/api/re/details/")) {
+                  const bm = u.match(/details\/([0-9a-f]{2})\.json/);
+                  const bk = bm ? bm[1] : bkt272;
+                  if (u.includes(encodeURIComponent(regionsIdx.release_tag))) {
+                    if (bk === bkt272) await detGate272;
+                    return { ok: true, status: 200, json: async () => detailsByBkt[bk] };
+                  }
+                  const shP = JSON.parse(JSON.stringify(detailsByBkt[bk]));
+                  Object.values(shP).forEach(d => { d.run_id = idxPrev272.run_id; d.release_tag = idxPrev272.release_tag; });
+                  return { ok: true, status: 200, json: async () => shP };
+                }
+                return undefined;
+              },
+            });
+            await new Promise(r => setTimeout(r, 25));
+            await em272.win.openReRegionDrawer(kb272, null, null, null);
+            const map272 = isGg272 ? em272.win.__RE_STATE.gyeonggiDongs : em272.win.__RE_STATE.seoulDongs;
+            const saved272 = map272[kb272];
+            const fresh272 = JSON.parse(JSON.stringify(saved272));
+            let reads272 = 0;
+            Object.defineProperty(map272, kb272, {
+              configurable: cfg272,
+              enumerable: true,
+              get() { return ++reads272 === 1 ? saved272 : fresh272; },
+            });
+            const pUp272 = em272.win.retryLoadReRegions();
+            await new Promise(r => setTimeout(r, 35));
+            const midCnt272 = em272.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            const midBound272 = em272.win.__RE_STATE.getActiveDrawerDongs(kb272);
+            const midRetry272 = Boolean(em272.doc.getElementById("re-dongs-retry-btn"));
+            relDet272();
+            await pUp272;
+            await new Promise(r => setTimeout(r, 35));
+            const finCnt272 = em272.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+            const finBound272 = em272.win.__RE_STATE.getActiveDrawerDongs(kb272);
+            if (midCnt272 !== 0 || midBound272 !== null || !midRetry272 || finCnt272 !== expPolys272 || finBound272 !== fresh272 || finBound272 === saved272) {
+              r5P101AMalformedSafe = false;
+            }
+          }
+        }
+
+        // R27 (R26-P2-03): 카드 렌더 중 cx.households 게터가 map[kb]를 삭제·null 게터 교체 후 예외를 던져도 finally 소유권 정합화로 0폴리곤+재시도 보장!
+        for (const [kb273, isGg273] of [["4113500000", true], ["4111700000", true], ["1120000000", false]]) {
+          for (const act273 of ["card", "tab", "pin"]) {
+            for (const mode273 of ["delete", "nullGetter"]) {
+              const em273 = runEnv({});
+              await new Promise(r => setTimeout(r, 25));
+              await em273.win.openReRegionDrawer(kb273, null, null, null);
+              const map273 = isGg273 ? em273.win.__RE_STATE.gyeonggiDongs : em273.win.__RE_STATE.seoulDongs;
+              const det273 = em273.win.__RE_STATE.detailCache[kb273];
+              const cx273 = det273.dongs[0].complexes[0];
+              const origHh273 = cx273.households;
+              let fired273 = false, nullCalls273 = 0, uncaught273 = false;
+              Object.defineProperty(cx273, "households", {
+                configurable: true,
+                enumerable: true,
+                get() {
+                  if (!fired273) {
+                    fired273 = true;
+                    if (mode273 === "delete") delete map273[kb273];
+                    else {
+                      Object.defineProperty(map273, kb273, {
+                        configurable: true,
+                        enumerable: true,
+                        get() { nullCalls273++; return null; },
+                      });
+                    }
+                    throw new Error("card read failed");
+                  }
+                  return origHh273;
+                },
+              });
+              try {
+                if (act273 === "card") {
+                  const el = em273.doc.querySelector("#re-drawer-complex-cards .re-complex-card");
+                  if (el) el.dispatch("click", { target: el });
+                } else if (act273 === "tab") {
+                  const el = em273.doc.querySelector("#re-drawer-dong-tabs .re-dong-tab");
+                  if (el) el.dispatch("click");
+                } else {
+                  const el = em273.doc.querySelector("#re-drawer-minimap [data-pin-complex]");
+                  if (el) el.dispatch("click");
+                }
+              } catch (_) {
+                uncaught273 = true;
+              }
+              const cnt273 = em273.doc.getElementById("re-drawer-minimap").querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+              const bound273 = em273.win.__RE_STATE.getActiveDrawerDongs(kb273);
+              if (!fired273 || uncaught273 || cnt273 !== 0 || bound273 !== null || !em273.doc.getElementById("re-dongs-retry-btn") || nullCalls273 !== 0) {
+                r5P101AMalformedSafe = false;
+              }
+            }
+          }
+        }
+
+        // R27 (R26-P2-04): 핀 렌더 중 cx.station 게터가 map[kb] 삭제 + 동기 재진입(탭 클릭 또는 invalidateRetainedDrawerGeo) 시 구 SVG 중복 부착 0건(SVG 1개·0폴리곤·확대버튼 1개)!
+        for (const [kb274, isGg274, expPolys274] of [["4113500000", true, 22], ["4111700000", true, 12], ["1120000000", false, 17]]) {
+          for (const act274 of ["expand", "card", "tab"]) {
+            for (const nested274 of ["nestedTab", "nestedInvalidate"]) {
+              const em274 = runEnv({});
+              await new Promise(r => setTimeout(r, 25));
+              await em274.win.openReRegionDrawer(kb274, null, null, null);
+              const map274 = isGg274 ? em274.win.__RE_STATE.gyeonggiDongs : em274.win.__RE_STATE.seoulDongs;
+              const det274 = em274.win.__RE_STATE.detailCache[kb274];
+              const cx274 = det274.dongs[0].complexes[0];
+              const origSt274 = cx274.station;
+              let fired274 = false;
+              Object.defineProperty(cx274, "station", {
+                configurable: true,
+                enumerable: true,
+                get() {
+                  if (!fired274) {
+                    fired274 = true;
+                    delete map274[kb274];
+                    if (nested274 === "nestedTab") {
+                      const tb = em274.doc.querySelector("#re-drawer-dong-tabs .re-dong-tab");
+                      if (tb) tb.dispatch("click");
+                    } else if (typeof em274.win.__RE_STATE.invalidateRetainedDrawerGeo === "function") {
+                      em274.win.__RE_STATE.invalidateRetainedDrawerGeo();
+                    }
+                  }
+                  return origSt274;
+                },
+              });
+              if (act274 === "expand") {
+                const el = em274.doc.querySelector("#re-drawer-minimap .re-mm-expand-btn");
+                if (el) el.dispatch("click");
+              } else if (act274 === "card") {
+                const el = em274.doc.querySelector("#re-drawer-complex-cards .re-complex-card");
+                if (el) el.dispatch("click", { target: el });
+              } else {
+                const el = em274.doc.querySelector("#re-drawer-dong-tabs .re-dong-tab");
+                if (el) el.dispatch("click");
+              }
+              const mmEl274 = em274.doc.getElementById("re-drawer-minimap");
+              const svgs274 = mmEl274.querySelectorAll("svg");
+              const expBtns274 = mmEl274.querySelectorAll(".re-mm-expand-btn");
+              const polys274 = mmEl274.querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+              const bound274 = em274.win.__RE_STATE.getActiveDrawerDongs(kb274);
+              const rBtn274 = em274.doc.getElementById("re-dongs-retry-btn");
+              if (!fired274 || svgs274.length !== 1 || expBtns274.length !== 1 || polys274 !== 0 || bound274 !== null || !rBtn274) {
+                r5P101AMalformedSafe = false;
+              }
+              if (rBtn274) {
+                rBtn274.dispatch("click");
+                await new Promise(r => setTimeout(r, 35));
+              }
+              const recSvgs274 = mmEl274.querySelectorAll("svg").length;
+              const recPolys274 = mmEl274.querySelectorAll("path.re-dong-poly[data-admin-dong]").length;
+              if (recSvgs274 !== 1 || recPolys274 !== expPolys274) {
+                r5P101AMalformedSafe = false;
+              }
+            }
+          }
+        }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!
       let thCalls = 0, thThemeHits = 0;
