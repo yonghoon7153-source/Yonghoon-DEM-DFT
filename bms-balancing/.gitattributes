@@ -379,3 +379,5 @@ evidence/reil_c4_env_rebuild_result_send_20261223/** -text
 reviews/review_reil_c4_env_rebuild_result_20261223/** -text
 # 2026-12-23: REIL-C4ENV-REBUILD-RESULT 회신 지적의 주 세션 확인 (저장소의 기록만 읽음 · 재구축 환경은 보지 않음 · 스크립트 · 출력 · 원장 §206) — bytes 그대로
 evidence/reil_c4_env_rebuild_result_review_check_20261223/** -text
+# 2026-12-23: C4-ENV 재결속 직전의 환경 게이트 1 회 (고치지 않은 게이트 · 읽기만 · 보고서 원문 · 출력 · rc · 원장 §207 AC3) — bytes 그대로
+evidence/reil_c4_env_rebinding_20261223/** -text
