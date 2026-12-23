@@ -1,5 +1,5 @@
 # 놓은 뒤 접촉이 붙들고 있는 넓이 (점착 반지름) 를 눌린 순간과 견준다 — 곁 확인.  다시 돌리려면 리포 맨 위에서:
-#   python3 held_area.py <점착의 한 줄을 고친 LAMMPS 사본> <새 폴더> 10:777 10:4242 20:777 20:4242 250:777 250:4242        (압력:등록하지 않은 시드 · 구 200 개)
+#   python3 held_area.py <점착의 한 줄을 고친 LAMMPS 사본> <새 폴더> <점착 J/m²> 10:777 10:4242 …        (압력:등록하지 않은 시드 · 구 200 개)
 # 점착 반지름은 LAMMPS 가 화면에 내지 않는 접촉 이력이라 재시작 파일에서 읽는다 (이력의 순서 = 핀 판 fix_granular_mdr.h 의 HistoryIndex).
 # reads the contact history out of a LAMMPS restart file (serial run): {(i,j): 27+ history values}
 import struct, sys
@@ -42,7 +42,7 @@ import sys, shutil, math, time
 sys.path.insert(0,'scripts')
 import req04_f0_runner as R, req04_v8_press as V
 from pathlib import Path
-LMP=sys.argv[1]; base=Path(sys.argv[2]); base.mkdir(parents=True,exist_ok=True); G=8.9
+LMP=sys.argv[1]; base=Path(sys.argv[2]); base.mkdir(parents=True,exist_ok=True); G=float(sys.argv.pop(3))
 def model(num,d,mu):
     return (f"mdr {R.g17(num['E_GPa']*R.GPA)} {R.g17(num['nu'])} {R.g17(num['Y_GPa']*R.GPA)} {R.g17(G*1e3 if mu>0 else 0.0)} {R.g17(num['psi_b'])} {R.g17(d['eta'])} damping mdr 2 tangential linear_history {R.g17(d['k_t'])} {R.g17(num['x_gt'])} {R.g17(mu)}")
 R.mdr_model=model

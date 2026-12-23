@@ -157,6 +157,12 @@ class Pool(Base):
                     self.assertEqual(sums[n[len("req04_v8/"):]], hashlib.sha256(z.extractfile(n).read()).hexdigest(), n)
         self.assertEqual(sum(n.endswith("_atoms.tsv") for n in names), 3 * 6)
         self.assertTrue({"req04_v8/verdict.json", "req04_v8/table.csv", "req04_v8/summary.csv"} <= set(names))
+        with contextlib.redirect_stdout(io.StringIO()) as o:                             # 받은 쪽: 파일 하나로 처음부터 다시 센다
+            self.assertEqual(J.main([str(tar), "--rehearsal", "200:3", "--write", str(self.tmp / "again")]), 0)
+        self.assertIn("완결", o.getvalue())
+        with tarfile.open(tar) as z:
+            for n in ("table.csv", "summary.csv", "verdict.json"):
+                self.assertEqual(z.extractfile("req04_v8/" + n).read(), (self.tmp / "again" / n).read_bytes(), n)
         rc, text = self.rehearse()                                                       # 다시 쳐도 끝난 침대는 다시 누르지 않는다
         self.assertEqual((rc, len(self.tries())), (0, 3), text)
 
@@ -218,6 +224,18 @@ class Pool(Base):
                 p.kill()
         rc, text = self.go("status", "--out", self.out)
         self.assertIn("끊긴 침대 2", text.split("\n")[0])
+
+    def test_a_bundle_cannot_write_outside_its_folder(self):
+        for name, kind in (("../evil.txt", tarfile.REGTYPE), ("/evil.txt", tarfile.REGTYPE), ("req04_v8/link", tarfile.SYMTYPE)):
+            tar = self.tmp / "bad.tar.gz"
+            with tarfile.open(tar, "w:gz") as z:
+                m = tarfile.TarInfo(name)
+                m.type, m.linkname = kind, "/etc/passwd" if kind == tarfile.SYMTYPE else ""
+                z.addfile(m, io.BytesIO(b""))
+            with contextlib.redirect_stderr(io.StringIO()) as e:
+                self.assertEqual(J.main([str(tar), "--rehearsal", "200:3"]), 2, name)
+            self.assertIn("받지 않는 이름", e.getvalue())
+        self.assertFalse((self.tmp.parent / "evil.txt").exists())
 
     def test_beds_outlive_a_dead_launcher(self):
         """시작한 프로그램만 죽으면 도는 침대는 계속 돈다: 그동안 새로 시작하지 않고 · status 가 그렇게 말하고 · stop 은 남은 침대를 멈춘다."""
