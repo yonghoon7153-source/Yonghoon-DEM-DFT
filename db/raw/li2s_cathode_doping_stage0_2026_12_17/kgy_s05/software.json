@@ -1,0 +1,8 @@
+{
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "tool": "ba7c2888509ba01f",
+ "fairchem": "2.21.0",
+ "ase": "3.29.0",
+ "qe": "7.4.1",
+ "neb": "7.4.1"
+}

@@ -1,0 +1,8 @@
+{
+ "mode": "S05",
+ "records": 6,
+ "jobs": 6,
+ "outputs": 6,
+ "collect": true,
+ "verdict": "판정 S0-5 기준 채움 (잡 6/6 ok — 끝점 이완 2 (+ S0-4 E4 공유 2) · NEB no-CI → CI 2 경로 수렴 · 안장점 하나 · 구경꾼 ≤ 0.8 Å) — G0 ⑥ 숫자 판정은 아직 (S0-6 · S0-7 뒤 · 판독기 gate_g0)"
+}

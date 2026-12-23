@@ -1,0 +1,40 @@
+{
+ "schema": "li2s_s045_run/v1",
+ "stage": "S05",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "src_sums": "c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa",
+ "plan_sha256": "45eb0affae80364e33000d93e0bc6e89d231080e762f953fa0c1d419fa78d2a3",
+ "n_jobs": 6,
+ "settings": {
+  "ecut_Ry": [
+   60.0,
+   480.0
+  ],
+  "smearing": "gaussian",
+  "degauss_Ry": 0.005,
+  "kdens": 0.04,
+  "relax": "ions only (bfgs) · fixed cell host.dft 3×3×3 · forc_conv_thr 1e-3 Ry/bohr · tstress",
+  "relax_nstep": 50,
+  "images": 7,
+  "path_thr": 0.05,
+  "nstep_path": 100,
+  "neb_stages": "no-CI → CI auto (restart)"
+ },
+ "s03_sums": "dea09f578c2b0362de7c2ab61afc040f690ccc383322983b9ee532a3a59a2778",
+ "plan4_sha256": "d8b3e2342869edb22da621538b0345ccc10302df816963739da61659ed7bc615",
+ "shared": {
+  "Zr": {
+   "e4_job": "E4_Zr8c",
+   "record_sha256": "f1ef829803f73d6a5a977abf4c0a211c8ea9539a019fdb13eadb1f9959d2a307",
+   "relax_out_sha256": "661ab55db2a57bb60a65bb0f34dab612cf9cd740e58ee8824b446a1b1fbc5edb",
+   "geometry_hash": "960559d3b58a1c075e6dcd8413ec6b64384a505c30db0fbcaed8752614ff2880"
+  },
+  "CuI": {
+   "e4_job": "E4_CuI",
+   "record_sha256": "ae982c82313b94529841437968c078e2293bd3a6a73c03c40a6c7231abb39c98",
+   "relax_out_sha256": "2250aac6719503f56b0b1961438ce32f9353ed00c9e61eb70fd52c2559eb7511",
+   "geometry_hash": "6f76c6583e8fcfa9fe922324d4f5ac0d4904ac90919c03c993c21c63cb69d48b"
+  }
+ },
+ "created": "2026-12-18T09:21:09"
+}

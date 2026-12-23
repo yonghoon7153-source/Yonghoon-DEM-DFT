@@ -1,0 +1,9 @@
+MODE=S05
+JOBS=6
+JOB_LIST=EP_Zr_final EP_CuI_final NEB_Zr_noCI NEB_Zr_CI NEB_CuI_noCI NEB_CuI_CI
+OUT_EP_Zr_final=EP_Zr_final/relax.out
+OUT_EP_CuI_final=EP_CuI_final/relax.out
+OUT_NEB_Zr_noCI=NEB_Zr/neb.out
+OUT_NEB_Zr_CI=NEB_Zr/neb_ci.out
+OUT_NEB_CuI_noCI=NEB_CuI/neb.out
+OUT_NEB_CuI_CI=NEB_CuI/neb_ci.out

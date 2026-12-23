@@ -1,0 +1,6 @@
+EP_Zr_final	ok	—	BFGS 0	k 14	12.28 GB	조각 1	벽시계 1464.82 s	
+EP_CuI_final	ok	—	BFGS 3	k 14	12.61 GB	조각 1	벽시계 3461.72 s	
+NEB_Zr_noCI	ok	—	반복 36	상 출력 7	11.52 GB	조각 1	벽시계 177060.0 s	
+NEB_Zr_CI	ok	—	반복 44	상 출력 7	11.52 GB	조각 1	벽시계 34860.0 s	
+NEB_CuI_noCI	ok	—	반복 18	상 출력 7	12.61 GB	조각 1	벽시계 95040.0 s	
+NEB_CuI_CI	ok	—	반복 32	상 출력 7	12.61 GB	조각 1	벽시계 62160.0 s	

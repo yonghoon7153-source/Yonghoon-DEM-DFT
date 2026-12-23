@@ -1,0 +1,66 @@
+{
+ "jobs": [
+  {
+   "job": "EP_CuI_final",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 3461.72,
+   "bfgs_steps": 3,
+   "iterations": null,
+   "ram": "12.61 GB"
+  },
+  {
+   "job": "EP_Zr_final",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 1464.82,
+   "bfgs_steps": 0,
+   "iterations": null,
+   "ram": "12.28 GB"
+  },
+  {
+   "job": "NEB_CuI_CI",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 62160.0,
+   "bfgs_steps": null,
+   "iterations": 32,
+   "ram": "12.61 GB"
+  },
+  {
+   "job": "NEB_CuI_noCI",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 95040.0,
+   "bfgs_steps": null,
+   "iterations": 18,
+   "ram": "12.61 GB"
+  },
+  {
+   "job": "NEB_Zr_CI",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 34860.0,
+   "bfgs_steps": null,
+   "iterations": 44,
+   "ram": "11.52 GB"
+  },
+  {
+   "job": "NEB_Zr_noCI",
+   "state": "ok",
+   "n_segments": 1,
+   "wall_s": 177060.0,
+   "bfgs_steps": null,
+   "iterations": 36,
+   "ram": "11.52 GB"
+  }
+ ],
+ "used_s": 374227,
+ "used_gpu_h": 103.952,
+ "gpu": {
+  "mem_used_MiB_max": 18501,
+  "samples": 13175,
+  "failed_samples": 0,
+  "failed_states": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "job": "NEB_Zr_CI",
+ "input": "neb_ci.in",
+ "input_sha256": "c3f1403fd6f0660931b0a29273aff8903842de4928bf2665d7181d510db64e79",
+ "initial_geometry_hash": "960559d3b58a1c075e6dcd8413ec6b64384a505c30db0fbcaed8752614ff2880",
+ "final_geometry_hash": "bf04b771cd2ece59339fa2737499f8e514af1c172872d100d8826b6a66449bbe",
+ "initial_source": "S0-4 E4_Zr8c (shared/)",
+ "final_source": "EP_Zr_final",
+ "moving_atom": 32,
+ "moving_disp_A": 2.639575,
+ "other_max_disp_A": 0.239785
+}

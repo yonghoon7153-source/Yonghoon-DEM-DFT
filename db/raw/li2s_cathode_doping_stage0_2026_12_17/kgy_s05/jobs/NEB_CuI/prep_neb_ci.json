@@ -1,0 +1,12 @@
+{
+ "job": "NEB_CuI_CI",
+ "input": "neb_ci.in",
+ "input_sha256": "c4086cc346dddf2af14e4b90e4e3857339afd97e9d4cda4cc50b422c31383e7e",
+ "initial_geometry_hash": "6f76c6583e8fcfa9fe922324d4f5ac0d4904ac90919c03c993c21c63cb69d48b",
+ "final_geometry_hash": "6744d70c7530d7016ea695848508f7322df0b39298ad1ebccbec93cb5d670a4c",
+ "initial_source": "S0-4 E4_CuI (shared/)",
+ "final_source": "EP_CuI_final",
+ "moving_atom": 34,
+ "moving_disp_A": 2.249692,
+ "other_max_disp_A": 0.250602
+}
