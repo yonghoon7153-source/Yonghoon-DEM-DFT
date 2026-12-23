@@ -3,7 +3,7 @@ title: 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 �
 date: 2026-11-29
 updated: 2026-12-22
 tags: [우주배터리, space-battery, lpscl, thermal-cycling, mission-model, track-hub]
-status: 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · HTCS 하위 가지 (12-16) · 우주 HTCS 카드 초안 개정 2 (12-22 · proposed · 재확인 GX 두 회신 대조 끝 12-22: Codex 조건부 GO · agy ⚑보조 NO-GO · 사용자 답 기다림)
+status: 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · HTCS 하위 가지 (12-16) · 우주 HTCS 카드 초안 개정 2 (12-22 · proposed · 재확인 GX 두 회신 대조 끝 12-22: Codex 조건부 GO · agy ⚑보조 NO-GO · 사용자 답 12-23 = 여섯 칸 다 권고대로 → 라벨 논문부터 (GPU 0))
 confidence: medium
 verificationStatus: unverified
 explored: false

@@ -1,0 +1,25 @@
+=== 5.1 SHELL OPTIONS & ENV HYGIENE MATRIX ===
+  [clean_C] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [set_C_noclob] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [set_u_nounset] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [set_e_errexit] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [set_pipefail] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [set_a_allexp] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [ifs_colon] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [shopts_all] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [globignore] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [ro_globignore] collect_rc=1 push_rc=N/A | c_last=⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · ~/work/wt_fetc
+  [git_dir_evil] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [ro_git_dir] collect_rc=1 push_rc=N/A | c_last=⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · ~/work/wt_fetc
+  [umask_0000] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [umask_0077] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [gpgsign_true] collect_rc=1 push_rc=N/A | c_last=⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · ~/work/wt_fetc
+  [autocrlf_true] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [quotepath_off] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [push_refspec] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [python_env] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+  [interactive_alias] collect_rc=0 push_rc=0 | c_last=✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회
+
+=== 5.2 FAILED-GATE CLEANUP TESTS ===
+  [gv_fail_step6] rc=1 | wt_left=NO | local_ref_created=NO | gbfetch_refs_left=0
+  [check_fail_step5] rc=1 | wt_left=YES | local_ref_created=NO | gbfetch_refs_left=0

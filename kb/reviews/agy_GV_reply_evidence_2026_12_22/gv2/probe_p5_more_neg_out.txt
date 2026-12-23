@@ -1,0 +1,36 @@
+=== 1. §5 Baseline happy path ===
+  happy -> rc=0 | residual_refs='' | == ③ v1-judge (실행 판 375eddcc0b12 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+
+=== 2. §5 Adversarial bypass tests ===
+  5A stale_HEAD_origin_closed  -> rc=0 | == ③ v1-judge (실행 판 375eddcc0b12 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5B local_unpushed_forge_card -> rc=0 | == ③ v1-judge (실행 판 3ab01c99b99c 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5C wt_dir_symlink            -> rc=0 | == ③ v1-judge (실행 판 3ab01c99b99c 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5D wt_node_rawsums_symlinks  -> rc=0 | == ③ v1-judge (실행 판 659e9bf63240 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5E cc_exec_mode_100755       -> rc=0 | == ③ v1-judge (실행 판 0ca2ffe8eca5 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5F cc_symlink_120000_on_disk -> rc=0 | == ③ v1-judge (실행 판 0ca2ffe8eca5 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5G cc_missing_done_progress  -> rc=0 | == ③ v1-judge (실행 판 14b510730b73 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5H wt_tampered_driver_dft    -> rc=0 (should pass via $JC isolation) | == ③ v1-judge (실행 판 14b510730b73 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  5I wt_tampered_ledger        -> rc=1 (should fail) | ⛔ 작업 파일 원장 기준_체크포인트가 실행 판 14b510730b73 의 원장 blob 과 다르다 (미커밋 · 바뀐 원장) — 판정하지 않는다 (GN P2-6) 
+  5J wt_seal_symlink           -> rc=1 (should fail at h64) | ⛔ 봉인 sha256 이 적은 값 · 옆 .sha256 과 다르다 | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)
+  5K wt_extra_file             -> rc=1 (should fail) | ⛔ 작업 트리의 회수 폴더가 회수 커밋 blob 과 다르다 (바뀐 · 더한 · 빠진 파일) | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남
+
+=== 3. §5 Shell hygiene tests ===
+  IFS_colon_noclobber_noglob_nocasematch   -> rc=0 | == ③ v1-judge (실행 판 14b510730b73 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  set_eu_pipefail                          -> rc=0 | == ③ v1-judge (실행 판 bd9657e3e22f 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  LC_ALL_C                                 -> rc=0 | == ③ v1-judge (실행 판 bd9657e3e22f 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  inherited_GIT_DIR                        -> rc=0 | == ③ v1-judge (실행 판 bd9657e3e22f 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  readonly_GLOBIGNORE                      -> rc=1 | ⛔ 부른 셸의 GLOBIGNORE · GIT_* 를 못 풀었다 (읽기 전용) — 새 셸에서 다시 | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 
+  GIT_CONFIG_GLOBAL_insteadOf              -> rc=1 (hijacked origin fetch!) | ⛔ origin claude/friendly-meitner-lldvar 를 못 받았다 (이 세션 전용 ref) | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 
+=== Extra §5 edge-case probes ===
+  origin_DST_modified_stale_HEAD -> rc=0 | == ③ v1-judge (실행 판 bd9657e3e22f 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게
+  HEAD_status_closed           -> rc=1 | ⛔ 카드 V1_기록_봉인 과 다르다 (status) | ⛔ HEAD 의 카드 V1_기록_봉인 (런 · 봉인_sha256) 이 이 런 · 이 sha256 이 아니다
+  HEAD_status_null             -> rc=1 | ⛔ 카드 V1_기록_봉인 과 다르다 (status) | ⛔ HEAD 의 카드 V1_기록_봉인 (런 · 봉인_sha256) 이 이 런 · 이 sha256 이 아니다
+  HEAD_status_int1             -> rc=1 | ⛔ 카드 V1_기록_봉인 과 다르다 (status) | ⛔ HEAD 의 카드 V1_기록_봉인 (런 · 봉인_sha256) 이 이 런 · 이 sha256 이 아니다
+  HEAD_status_active_pending   -> rc=1 | ⛔ 카드 V1_기록_봉인 과 다르다 (status) | ⛔ HEAD 의 카드 V1_기록_봉인 (런 · 봉인_sha256) 이 이 런 · 이 sha256 이 아니다
+  wrong_branch                   -> rc=1 | ⛔ 가지 claude/friendly-meitner-lldvar 위가 아니다 (다른 가지 · 떨어진 HEAD) — 그 가지로 옮긴 뒤 다시 | ⛔ 멈췄다 — 마지
+  detached_HEAD                  -> rc=1 | ⛔ 가지 claude/friendly-meitner-lldvar 위가 아니다 (다른 가지 · 떨어진 HEAD) — 그 가지로 옮긴 뒤 다시 | ⛔ 멈췄다 — 마지
+  O_broken_symlink               -> rc=1 | == ③ v1-judge (실행 판 be326d9d504d 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ|  | stderr=mkdir: cannot create directory ‘db/raw/dem_req03_gb_theta_v1
+  CC_not_on_origin               -> rc=1 | ⛔ 회수 커밋이 origin claude/friendly-meitner-lldvar 에 없다 (이 클론에서만 만든 커밋) | ⛔ 멈췄다 — 마지막 '==' 줄이 
+  DST_modified_after_CC          -> rc=1 | ⛔ HEAD 의 회수 폴더가 회수 커밋의 폴더와 다르다 (뒤 커밋이 바꿨다) | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)
+  RAW_SHA256SUMS_missing_line    -> rc=1 | ⛔ RAW_SHA256SUMS 가 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256) — 판정하지 않는다 | ⛔ 멈췄다 — 마지막 '==' 
+  dup_key_in_LEDGER              -> rc=1 | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다) | ⛔ 원장 기준_체크포인트.sha256 을 못 읽었다 (ValueError) | stderr=⛔ 원장 기준_체크포인트.sha256 을 못 읽었다 (ValueError)

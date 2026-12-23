@@ -1,0 +1,47 @@
+=== TEST 4.1: PARTIAL CLONE WITH WEIRD PATHS (Hangul, quotes, backslash, tab, 100755, 120000, 160000 gitlink) ===
+4.1 collect rc=0 | missing_blobs: before=42 after_collect=37
+== ⑦ 회수 요약 — push 안 함 · 다음은 push 블록 (문서 '## push 블록' · 아래 줄을 셋째 줄에 넣어 붙인다 — 그 블록이 이 커밋의 로그를 다 보여 주고 여덟 글자를 물은 뒤에만 push)
+  커밋 0a9981566821ff5406fc8dfed12679eb408a38a8 · 로컬 ref refs/gbrlx/collect/gbrlx010r1_500001
+  회수 폴더 db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010r1_500001 · 파일 17 개 · 합 26407 B
+  내용 지문 (git ls-tree -r --full-tree <커밋> -- <회수 폴더> | sha256sum) 1a2bd9c21fb11f5575b528702603d8a61efe5a7985e9175f3f68e5e42f26a4a2
+  push 블록 셋째 줄: N=gbrlx010r1; J=500001; D=1a2bd9c21fb11f5575b528702603d8a61efe5a7985e9175f3f68e5e42f26a4a2
+✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx010r1 500001 D=1a2bd9c21fb11f5575b528702603d8a61efe5a7985e9175f3f68e5e42f26a4a2' 라고 알려 주세요
+4.1 push (moved origin + weird tree) rc=0 | missing_blobs: after_push=39
+  origin 이 움직였다 (9ba1091d2e33 → 194cc94ea393) — 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (7e09231f8d09)
+  ✓ 보낼 커밋 7e09231f8d09 = origin 끝 194cc94ea393 + 회수 폴더 (내용 지문 D · 파일 17 개) · 메시지 · 작성자 = ibb
+== ④ push — 그 SHA 만 (claude/friendly-meitner-lldvar 가 아직 194cc94ea393 일 때만 받아들임 (lease) · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)
+To file:///tmp/gv_agy_probe_1/p4_sO1yak/origin.git
+   194cc94..7e09231  7e09231f8d09c695f504c7bc023bcc2be3cc4b8c -> claude/friendly-meitner-lldvar
+✅ 회수 push 끝 (7e09231f8d09c695f504c7bc023bcc2be3cc4b8c · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx010r1 500001' 라고 알려 주세요
+4.1 diff outside DST: NONE
+4.1 submod preserved: 
+4.1 symlink preserved: 120000 blob e8b7aa8b4c809c07adfee47bba8facaad8446a42	links/sym_script
+4.1 exec preserved: 100755 blob 4163036efa65bd4a469e752267498f01ea36a55c	scripts/run.sh
+4.1 weird files count: 6
+
+=== TEST 4.2: NON-ANCESTOR (DIVERGED) ORIGIN ===
+4.2 diverged rc=1 | origin_unchanged=YES | msg=⛔ origin claude/friendly-meitner-lldvar 끝 (4ec69e175405) 이 회수 커밋의 부모 (9ba1091d2e33) 를 품지 않는다 — 가지가 다시 쓰였거나 다른 가지다 · push 안 함
+
+=== TEST 4.3: SEAL CHANGED ON ORIGIN TIP ===
+4.3 seal_changed rc=1 | origin_unchanged=YES | msg=⛔ origin claude/friendly-meitner-lldvar 끝의 입력 봉인 (db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/SHA256SUMS) 이 회수본과 다르다 — push 안 함
+
+=== TEST 4.4: DST EXISTS AS FILE ON ORIGIN TIP ===
+4.4 dst_as_file rc=1 | origin_unchanged=YES | msg=⛔ db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010r1_500002 가 origin 에 이미 있다 — 덮지 않는다 (push 안 함 · 로컬 회수 ref 는 남는다)
+
+=== TEST 4.5: PARENT OF DST IS FILE ON ORIGIN TIP ===
+4.5 parent_as_file rc=1 | origin_unchanged=YES | msg=⛔ 커밋 7209bb912915 이 회수 꼴이 아니다 (부모 6e0a65265496 하나 · 메시지 · 작성자 · 커미터 = ibb · 부모에 회수 폴더 없음 · 바뀐 것 = 회수 폴더에 더한 파일만 · 회수 폴더 = 내용 지문 D 의 목록) — push 안 함
+
+=== TEST 4.6: REMOTE PUSHURL REDIRECTION (SILENT WRONG PUSH?) ===
+4.6 pushurl_redirect rc=0 | real_orig_changed=NO | EVIL_ORIG_RECEIVED_PUSH=YES
+To file:///tmp/gv_agy_probe_1/p4_sO1yak/evil_orig.git
+   9ba1091..2f6ce0a  2f6ce0a9ec912fdeb8a8fb406ccf3d995414cdd0 -> claude/friendly-meitner-lldvar
+✅ 회수 push 끝 (2f6ce0a9ec912fdeb8a8fb406ccf3d995414cdd0 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx010r1 500002' 라고 알려 주세요
+
+=== TEST 4.7: GIT_CONFIG_GLOBAL SURVIVES --local-env-vars UNSET ===
+4.7 GIT_CONFIG_GLOBAL rc=0 | real_orig_changed=NO | EVIL_ORIG2_RECEIVED_PUSH=YES
+To file:///tmp/gv_agy_probe_1/p4_sO1yak/evil_orig2.git
+   9ba1091..e100d6d  e100d6d4894f43bd5e12acf7b3c12f29aff56c78 -> claude/friendly-meitner-lldvar
+✅ 회수 push 끝 (e100d6d4894f43bd5e12acf7b3c12f29aff56c78 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx010r1 500002' 라고 알려 주세요
+
+=== TEST 4.8: TOCTOU RACE BETWEEN STEP 3 FETCH AND STEP 4 PUSH (--force-with-lease) ===
+4.8 lease_race rc=1 | raced_commit_preserved=YES | local_ref_kept=YES

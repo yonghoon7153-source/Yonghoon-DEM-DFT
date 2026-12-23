@@ -1,0 +1,53 @@
+  valid_baseline                      rc=0 | == chain.log (1 줄) | == 안 보인 파일 1 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS
+  char_nul                            rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_esc_ansi                       rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_bs                             rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_vt_ff                          rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_c1_csi                         rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_c1_nel                         rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_bidi_rlo                       rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_bidi_lri                       rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_zwsp                           rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_bom                            rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_ls_ps                          rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_nbsp                           rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_fullwidth_digit                rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_var_sel_fe0f                   rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_cr_progress_allowed            rc=0 | == chain.log (1 줄) | == 안 보인 파일 1 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS
+  char_tab_allowed                    rc=0 | == chain.log (1 줄) | == 안 보인 파일 1 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS
+  char_combining_macron               rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  char_invalid_utf8                   rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_leading_dash                     rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_leading_dot                      rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_double_dot_txt                   rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_upper_LOG                        rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_upper_JSON                       rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_subdir                           rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_exec_mode_100755                 rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_symlink_120000                   rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_arbitrary_csv_hidden             rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS 
+  fn_arbitrary_json_string_hidden     rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS 
+  fn_step_dot_dot_out                 rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): 01_..out RAW_SH
+  fn_step_in_incomplete               rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): 01_step.in.inco
+  fn_step_receipt_incomplete          rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): 01_step.receipt
+  fn_step_tainted_incomplete          rc=0 | == 01_step.tainted.incomplete_20261222_120000 (1 줄) | == 안 보인 파일 1 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS
+  fn_pseudo_local_tainted             rc=0 | == chain.log (1 줄) | == 안 보인 파일 1 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS
+  fn_slurm_default_out                rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  fn_MANIFEST_bare                    rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  json_nan                            rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS 
+  json_inf                            rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS 
+  json_dup_keys                       rc=0 | == chain.log (1 줄) | == 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS 
+  json_trailing_bytes                 rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  json_broken                         rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_missing                         rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_star_binary                     rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_dot_slash                       rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_backslash_esc                   rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_dup_line                        rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_upper_hex                       rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_crlf                            rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_no_trailing_nl                  rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_extra_blank_nl                  rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_self_entry                      rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  raw_unsorted_valid                  rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 
+  no_viewable_logs                    rc=1 | ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요) | 

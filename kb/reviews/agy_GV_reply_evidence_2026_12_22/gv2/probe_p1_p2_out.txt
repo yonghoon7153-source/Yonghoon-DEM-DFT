@@ -1,0 +1,72 @@
+=== 0. Consistency check §4 vs §4-1 ===
+GV identical: True
+NMR identical: True
+VWR identical: True
+CR identical: True
+
+=== 1. RX decoded JSON scanning tests ===
+  obj_key_ip.json              -> rc=1 | ⛔ IP 주소 남음 (obj_key_ip.json) 
+  obj_key_esc_host.json        -> rc=1 | ⛔ 호스트 이름 남음 (obj_key_esc_host.json) 
+  obj_key_esc_user.json        -> rc=1 | ⛔ 계정 이름 남음 (obj_key_esc_user.json) 
+  obj_key_esc_home.json        -> rc=1 | ⛔ 홈 경로 남음 (obj_key_esc_home.json) 
+  nested_arr_obj.json          -> rc=1 | ⛔ IP 주소 남음 (nested_arr_obj.json) 
+  dup_key_first_bad.json       -> rc=1 | ⛔ IP 주소 남음 (dup_key_first_bad.json) 
+  nan_with_esc_ip.json         -> rc=1 | ⛔ IP 주소 남음 (nan_with_esc_ip.json) 
+  UPPER.JSON                   -> rc=0 | (PASS) 
+  non_json.log                 -> rc=0 | (PASS) 
+  non_json.csv                 -> rc=0 | (PASS) 
+  broken_with_esc.json         -> rc=0 | (PASS) 
+  esc_ctrl_only.json           -> rc=0 | (PASS) 
+  ipv6_glued_prefix.log        -> rc=0 | (PASS) 
+  ipv6_glued_suffix.log        -> rc=0 | (PASS) 
+  ipv6_comp_suffix.log         -> rc=0 | (PASS) 
+  ipv6_host_coloncolon.log     -> rc=0 | (PASS) 
+  ipv6_normal.log              -> rc=1 | ⛔ IP 주소 남음 (ipv6_normal.log) 
+  ipv6_glued_in_json.json      -> rc=0 | (PASS) 
+  ipv4_glued.log               -> rc=1 | ⛔ IP 주소 남음 (ipv4_glued.log) 
+  kgy_ok_name.log              -> rc=1 | ⛔ 호스트 이름 남음 (kgy_ok_name.log) 
+  kgy_in_other_word.log        -> rc=1 | ⛔ 호스트 이름 남음 (kgy_in_other_word.log) 
+  kgy_bare.log                 -> rc=1 | ⛔ 호스트 이름 남음 (kgy_bare.log) 
+  cr_progress_with_ip.log      -> rc=1 | ⛔ IP 주소 남음 (cr_progress_with_ip.log) 
+  cr_progress_clean.log        -> rc=0 | (PASS) 
+
+=== 2. RX redaction with symlinked HOME and CR ===
+  red rc=0, text='a=~/work\nb=~/apps\nc=~\n', post-scan rc=0 
+
+=== 3. GV gate tests on realistic 13+1 V1 files & adversarial mutations ===
+  realistic_13+1_ok: rc=0, lines=30, err=''
+    == chain.log (2 줄)
+    == done.txt (1 줄)
+    == gates.txt (4 줄)
+    == node.txt (5 줄)
+    == preflight.log (1 줄)
+    == progress.txt (6 줄)
+    == run.log (3 줄)
+    == 안 보인 파일 7 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): RAW_SHA256SUMS gpu_ours.csv gpu_util.csv gpumem.csv progress.json v1_uma_energies.json v1_uma_energies.json.sha256
+
+=== 4. LC_ALL=C + PYTHONCOERCECLOCALE=0 + PYTHONUTF8=0 (Python 3.6 simulation) ===
+  gv() under LC_ALL=C PYTHONUTF8=0: rc=0, identical_output=True, err=''
+  CR under LC_ALL=C PYTHONUTF8=0 (fail print): rc=1, out=b'\xe2\x9b\x94 \xec\xb9\xb4\xeb\x93\x9c V1_\xea\xb8\xb0\xeb\xa1\x9d_\xeb\xb4\x89\xec\x9d\xb8 \xea\xb3\xbc \xeb\x8b\xa4\xeb\xa5\xb4\xeb\x8b\xa4 (status)\n', err=b''
+
+=== 5. GV negative & edge cases ===
+  json_nan_inf_progress    -> rc=0 | == chain.log (2 줄)
+  json_dupkey_progress     -> rc=0 | == chain.log (2 줄)
+  json_broken_progress     -> rc=1 | progress.json — JSON 으로 안 읽힌다
+  upper_JSON               -> rc=1 | 'PROGRESS.JSON' — 정한 파일 이름 · 꼴이 아니다
+  bad_name_extra.err       -> rc=1 | 'extra.err' — 정한 파일 이름 · 꼴이 아니다
+  bad_name_run.tainted     -> rc=1 | 'run.tainted' — 정한 파일 이름 · 꼴이 아니다
+  bad_name_job.out         -> rc=1 | 'job.out' — 정한 파일 이름 · 꼴이 아니다
+  bad_name_MANIFEST        -> rc=1 | 'MANIFEST' — 정한 파일 이름 · 꼴이 아니다
+  bad_name_.redaction_proof -> rc=1 | '.redaction_proof' — 정한 파일 이름 · 꼴이 아니다
+  odd_char_U0304           -> rc=1 | run.log:1 — 정한 글자 밖 U+0304
+  ansi_esc                 -> rc=1 | run.log:1 — 정한 글자 밖 U+001B
+  zwsp_U200B               -> rc=1 | run.log:1 — 정한 글자 밖 U+200B
+  bidi_U202E               -> rc=1 | run.log:1 — 정한 글자 밖 U+202E
+  bad_utf8                 -> rc=1 | run.log:1 — UTF-8 글이 아니다
+  json_literal_esc_u001b   -> rc=0 | == chain.log (2 줄)
+  exec_mode_100755         -> rc=1 | 'run.log' — 정한 파일 이름 · 꼴이 아니다
+  symlink_120000           -> rc=1 | 'gpu_util.csv' — 정한 파일 이름 · 꼴이 아니다
+  rawsums_truncated        -> rc=1 | RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256 · 줄 수)
+  rawsums_crlf             -> rc=1 | RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256 · 줄 수)
+  no_viewable_logs         -> rc=1 | 보일 로그가 하나도 없다 — 회수 폴더 꼴이 아니다
+  escape_bs_cr_tab         -> rc=0 | ['run.log:1  a\\\\b\\tc\\rd\\\\r\\\\t']

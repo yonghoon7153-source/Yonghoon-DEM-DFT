@@ -1,0 +1,23 @@
+=== 1. §5 Baseline happy path ===
+  happy -> rc=0 | residual_refs='' | == ③ v1-judge (실행 판 02ad6aba77de 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+
+=== 2. §5 Adversarial bypass tests ===
+  5A stale_HEAD_origin_closed  -> rc=0 | == ③ v1-judge (실행 판 f12da2d0b34a 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5B local_unpushed_forge_card -> rc=0 | == ③ v1-judge (실행 판 f12da2d0b34a 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5C wt_dir_symlink            -> rc=0 | == ③ v1-judge (실행 판 c04b37ce4c86 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5D wt_node_rawsums_symlinks  -> rc=0 | == ③ v1-judge (실행 판 c04b37ce4c86 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5E cc_exec_mode_100755       -> rc=0 | == ③ v1-judge (실행 판 457234d60c96 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5F cc_symlink_120000_on_disk -> rc=0 | == ③ v1-judge (실행 판 457234d60c96 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5G cc_missing_done_progress  -> rc=0 | == ③ v1-judge (실행 판 9e69952af41f 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| · RMSE 는 게이트 표 JSON 
+  5H wt_tampered_driver_dft    -> rc=0 (should pass via $JC isolation) | == ③ v1-judge (실행 판 9e69952af41f 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  5I wt_tampered_ledger        -> rc=1 (should fail) | ⛔ 작업 파일 원장 기준_체크포인트가 실행 판 9e69952af41f 의 원장 blob 과 다르다 (미커밋 · 바뀐 원장) — 판정하지 않는다 (GN P2-6) 
+  5J wt_seal_symlink           -> rc=1 (should fail at h64) | ⛔ 봉인 sha256 이 적은 값 · 옆 .sha256 과 다르다 | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남겼다)
+  5K wt_extra_file             -> rc=1 (should fail) | ⛔ 작업 트리의 회수 폴더가 회수 커밋 blob 과 다르다 (바뀐 · 더한 · 빠진 파일) | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 안 남
+
+=== 3. §5 Shell hygiene tests ===
+  IFS_colon_noclobber_noglob_nocasematch   -> rc=0 | == ③ v1-judge (실행 판 215b7c7e59dc 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  set_eu_pipefail                          -> rc=0 | == ③ v1-judge (실행 판 215b7c7e59dc 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  LC_ALL_C                                 -> rc=0 | == ③ v1-judge (실행 판 215b7c7e59dc 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  inherited_GIT_DIR                        -> rc=0 | == ③ v1-judge (실행 판 215b7c7e59dc 에서 꺼낸 판정 사본 — 작업 트리 코드 · 자료가 아니다) — 화면은 통과 / 못 넘음만 · |Δ| 
+  readonly_GLOBIGNORE                      -> rc=1 | ⛔ 부른 셸의 GLOBIGNORE · GIT_* 를 못 풀었다 (읽기 전용) — 새 셸에서 다시 | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (게이트 표를 
+  GIT_CONFIG_GLOBAL_insteadOf              -> rc=1 (hijacked origin fetch!) | ⛔ origin claude/friendly-meitner-lldvar 를 못 받았다 (이 세션 전용 ref) | ⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 

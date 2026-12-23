@@ -1,0 +1,24 @@
+BASELINE_COMMIT: 1957613ef222c36d6bb527d26259e782a9e34abe
+BASELINE_CLEAN : True
+OLD_COMMIT     : 39c993af304118fe7f011b4ce2821dc808cd8a2d
+OLD_CLEAN      : True
+
+=== BLOCK FINGERPRINTS (1957613ef) ===
+  kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md | ## 블록        | L250-686 (437L) | 31e07e2d44790a0e == 31e07e2d44790a0e (True)
+  kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md | ## push 블록   | L694-781 ( 88L) | f8f44d03466603b7 == f8f44d03466603b7 (True)
+  kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md | ## 4.        | L250-572 (323L) | 3653a2b472a84b68 == 3653a2b472a84b68 (True)
+  kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md | ## 4-1.      | L590-710 (121L) | 0d22dd450a64a2eb == 0d22dd450a64a2eb (True)
+  kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md | ## 5.        | L731-842 (112L) | fd6ab14db1e8c64b == fd6ab14db1e8c64b (True)
+  kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md | ## 2.        | L125-189 ( 65L) | 801c2c20fc9261da == 801c2c20fc9261da (True)
+
+=== OLD BLOCK FINGERPRINTS (39c993af3) ===
+  kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md | ## 블록        | L439-1312 (874L) | b940f561ac8b974b == b940f561ac8b974b (True)
+  kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md | ## 4.        | L285-954 (670L) | 2f4e2bc8dea73e93 == 2f4e2bc8dea73e93 (True)
+
+=== BASELINE TEST SUITES REPRODUCED AT 1957613ef ===
+  tools/wad/test_stage2_fetch_block_v2.sh     : PASS 357/357
+  tools/wad/test_gbrlx010_rerun_e2e.sh        : PASS 79/79
+  tools/wad/test_gbrlx111_preserve_block.sh   : PASS 16/16
+  tools/wad/test_theta_v1_kgy_block.sh        : PASS 461/461 (with ase venv)
+  tools/wad/theta_v1_kgy_pins.py --selftest   : PASS 81/81
+  tools/wad/test_theta_v1_kgy_precheck.sh     : PASS 74/74

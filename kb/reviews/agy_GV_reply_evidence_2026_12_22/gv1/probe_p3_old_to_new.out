@@ -1,0 +1,66 @@
+Extracted: old_collect=b940f561ac8b974b, new_collect=31e07e2d44790a0e, new_push=f8f44d03466603b7
+Origin setup: evac=220390aeb, friendly=1957613ef
+
+============================================================
+CASE: 111_full (clone=full, job=gbrlx111_412183, mode=ok)
+============================================================
+OLD collect rc=0
+  커밋 efa8fe7b7631fb25e61971681a495208e615bb77 · 로컬 ref refs/gbrlx/collect/gbrlx111_412183
+  회수 폴더 db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_412183 · 파일 29 개 · 합 60442 B
+  내용 지문 (git ls-tree -r --full-tree <커밋> -- <회수 폴더> | sha256sum) d21a763d5864546984cc4f8c41692bce349b1f7ce00233e4e54ce703e09009c6
+  push 블록 셋째 줄: N=gbrlx111; J=412183; D=d21a763d5864546984cc4f8c41692bce349b1f7ce00233e4e54ce703e09009c6
+  ⚠ 서식 목록 9 줄 (파일 2 개 · 가드 0 · 못 읽은 서식 0) — ibb 에서 아래 '보는 법' 으로 그 줄만 보고 괜찮을 때만 push 블록을 붙여요 (줄 내용은 이 세션에 붙이지 않아요)
+    파일:줄 chain.log:1 chain.log:2 chain.log:3 chain.log:4 chain.log:5 chain.log:6 chain.log:7 chain.log:8 r0_gate.txt:1
+    파일별 chain.log 8 · r0_gate.txt 1
+    보는 법 (ibb 에서 · 한글 음절 말고 ASCII 밖 글자 · 제어 글자는 \u{…} 로 찍음 · 결과는 이 세션에 붙이지 않음):
+      gbv() { git -C ~/work/Yonghoon-DEM-DFT show "refs/gbrlx/collect/gbrlx111_412183:db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_412183/$1" | python3 -I -c 'import sys;w={int(x) for x in sys.argv[1:]};o=sys.stdout.buffer;[o.write(("%d: %s\n"%(i,"".join(c if " "<=c<="~" or "\uac00"<=c<="\ud7a3" else "\\u{%x}"%ord(c) for c in l.decode("utf-8","surrogateescape")))).encode("utf-8")) for i,l in enumerate(sys.stdin.buffer.read().split(b"\n"),1) if i in w]' "${@:2}"; }
+      gbv chain.log 1 2 3 4 5 6 7 8
+      gbv r0_gate.txt 1
+✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 412183 D=d21a763d5864546984cc4f8c41692bce349b1f7ce00233e4e54ce703e09009c6 서식 9 줄' 이라고 알려 주세요
+Extracted D=d21a763d5864546984cc4f8c41692bce349b1f7ce00233e4e54ce703e09009c6
+NEW push (EOF dry) rc=1 | origin_unchanged=YES
+Captured VH=7ca797df
+NEW push (with VH) rc=0
+sacct_412183.txt:2  412183|gbrlx111|COMPLETED|0:0|01:23:45|2026-12-22T01:00:00|2026-12-22T02:23:45
+== 안 보인 파일 17 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): 01_rigid_d08p00.in 01_rigid_d08p00.out 01_rigid_d08p00.receipt 02_rigid_d10p00.in 02_rigid_d10p00.out 02_rigid_d10p00.receipt 03_gb_relax.in 03_gb_relax.out 03_gb_relax.receipt 04_open_relax.in 04_open_relax.out 04_open_relax.receipt PSEUDO_SHA256 RAW_SHA256SUMS SHA256SUMS gpumem.csv manifest.json
+── 위 로그를 읽어 주세요. 공개 저장소에 두면 안 되는 것 (비밀번호 · 다른 사람 이름 · 모르는 주소) 이 없으면 여덟 글자 7ca797df 를 치고 Enter, 있으면 그냥 다른 글자를 치고 이 세션에 '로그 이상 <파일:줄>' 만 알려 주세요
+== ③ origin claude/friendly-meitner-lldvar 끝 (이 세션 전용 ref 로 받아 SHA 고정 · 받은 SHA = 원격 가지 (ls-remote) 일 때만 쓰고 지움 · FETCH_HEAD 안 씀) → 회수 커밋의 부모를 품음 · 입력 봉인 (SHA256SUMS) 이 회수본과 같음 · 회수 폴더 없음 → 끝 = 부모면 그 커밋 · 움직였으면 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (꼴 · 지문 다시 대조)
+  origin 이 움직였다 (220390aeb234 → 1957613ef222) — 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (642c41fc2112)
+  ✓ 보낼 커밋 642c41fc2112 = origin 끝 1957613ef222 + 회수 폴더 (내용 지문 D · 파일 29 개) · 메시지 · 작성자 = ibb
+== ④ push — 그 SHA 만 (claude/friendly-meitner-lldvar 가 아직 1957613ef222 일 때만 받아들임 (lease) · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)
+To file:///tmp/gv_agy_probe_1/p3_m1J2Pw/origin.git
+   1957613ef..642c41fc2  642c41fc2112e286769c5a7a0b88de0b053662f5 -> claude/friendly-meitner-lldvar
+✅ 회수 push 끝 (642c41fc2112e286769c5a7a0b88de0b053662f5 · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 412183' 라고 알려 주세요
+VERIFY: parent==1957613ef=YES | n_added=29 | non_dst_changes=0 | hangul_diff=0 | fsck_errs=0 | local_ref=DELETED
+PARTIAL_BLOBS_MISSING: before=0 after_old_collect=0 after_new_push=0
+
+============================================================
+CASE: 111_partial (clone=partial, job=gbrlx111_412183, mode=ok)
+============================================================
+OLD collect rc=0
+  커밋 9403ca609285e3f6deebeba677d1db876a33ac9f · 로컬 ref refs/gbrlx/collect/gbrlx111_412183
+  회수 폴더 db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_412183 · 파일 29 개 · 합 60442 B
+  내용 지문 (git ls-tree -r --full-tree <커밋> -- <회수 폴더> | sha256sum) 978cd7a858a86b8f4a7bff771e6f0abfb86ba85224fc592be31c2fabdc090ac2
+  push 블록 셋째 줄: N=gbrlx111; J=412183; D=978cd7a858a86b8f4a7bff771e6f0abfb86ba85224fc592be31c2fabdc090ac2
+  ⚠ 서식 목록 9 줄 (파일 2 개 · 가드 0 · 못 읽은 서식 0) — ibb 에서 아래 '보는 법' 으로 그 줄만 보고 괜찮을 때만 push 블록을 붙여요 (줄 내용은 이 세션에 붙이지 않아요)
+    파일:줄 chain.log:1 chain.log:2 chain.log:3 chain.log:4 chain.log:5 chain.log:6 chain.log:7 chain.log:8 r0_gate.txt:1
+    파일별 chain.log 8 · r0_gate.txt 1
+    보는 법 (ibb 에서 · 한글 음절 말고 ASCII 밖 글자 · 제어 글자는 \u{…} 로 찍음 · 결과는 이 세션에 붙이지 않음):
+      gbv() { git -C ~/work/Yonghoon-DEM-DFT show "refs/gbrlx/collect/gbrlx111_412183:db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx111_412183/$1" | python3 -I -c 'import sys;w={int(x) for x in sys.argv[1:]};o=sys.stdout.buffer;[o.write(("%d: %s\n"%(i,"".join(c if " "<=c<="~" or "\uac00"<=c<="\ud7a3" else "\\u{%x}"%ord(c) for c in l.decode("utf-8","surrogateescape")))).encode("utf-8")) for i,l in enumerate(sys.stdin.buffer.read().split(b"\n"),1) if i in w]' "${@:2}"; }
+      gbv chain.log 1 2 3 4 5 6 7 8
+      gbv r0_gate.txt 1
+✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 커밋 끝 gbrlx111 412183 D=978cd7a858a86b8f4a7bff771e6f0abfb86ba85224fc592be31c2fabdc090ac2 서식 9 줄' 이라고 알려 주세요
+Extracted D=978cd7a858a86b8f4a7bff771e6f0abfb86ba85224fc592be31c2fabdc090ac2
+NEW push (EOF dry) rc=1 | origin_unchanged=YES
+Captured VH=1c257ad3
+NEW push (with VH) rc=0
+sacct_412183.txt:2  412183|gbrlx111|COMPLETED|0:0|01:23:45|2026-12-22T01:00:00|2026-12-22T02:23:45
+== 안 보인 파일 17 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): 01_rigid_d08p00.in 01_rigid_d08p00.out 01_rigid_d08p00.receipt 02_rigid_d10p00.in 02_rigid_d10p00.out 02_rigid_d10p00.receipt 03_gb_relax.in 03_gb_relax.out 03_gb_relax.receipt 04_open_relax.in 04_open_relax.out 04_open_relax.receipt PSEUDO_SHA256 RAW_SHA256SUMS SHA256SUMS gpumem.csv manifest.json
+── 위 로그를 읽어 주세요. 공개 저장소에 두면 안 되는 것 (비밀번호 · 다른 사람 이름 · 모르는 주소) 이 없으면 여덟 글자 1c257ad3 를 치고 Enter, 있으면 그냥 다른 글자를 치고 이 세션에 '로그 이상 <파일:줄>' 만 알려 주세요
+== ③ origin claude/friendly-meitner-lldvar 끝 (이 세션 전용 ref 로 받아 SHA 고정 · 받은 SHA = 원격 가지 (ls-remote) 일 때만 쓰고 지움 · FETCH_HEAD 안 씀) → 회수 커밋의 부모를 품음 · 입력 봉인 (SHA256SUMS) 이 회수본과 같음 · 회수 폴더 없음 → 끝 = 부모면 그 커밋 · 움직였으면 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (꼴 · 지문 다시 대조)
+  origin 이 움직였다 (220390aeb234 → 1957613ef222) — 새 끝 위에 같은 회수 폴더로 커밋 하나 다시 (fb90a808022d)
+  ✓ 보낼 커밋 fb90a808022d = origin 끝 1957613ef222 + 회수 폴더 (내용 지문 D · 파일 29 개) · 메시지 · 작성자 = ibb
+== ④ push — 그 SHA 만 (claude/friendly-meitner-lldvar 가 아직 1957613ef222 일 때만 받아들임 (lease) · 태그 안 보냄 · 인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)
+To file:///tmp/gv_agy_probe_1/p3_m1J2Pw/origin.git
+   1957613ef..fb90a8080  fb90a808022d74dd94d678c6ea337e0204b03b9f -> claude/friendly-meitner-lldvar
+✅ 회수 push 끝 (fb90a808022d74dd94d678c6ea337e0204b03b9f · 로컬 회수 ref 지움) — 이 세션에 '회수 끝 gbrlx111 412183' 라고 알려 주세요

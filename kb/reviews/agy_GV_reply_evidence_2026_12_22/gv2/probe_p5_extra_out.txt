@@ -1,0 +1,17 @@
+=== 1. Re-check ok_name in gates.txt when host=kgy & user=kgy ===
+  gates.txt (names='testuser', hosts='kgy.example.invalid kgy') -> rc=0 
+  gates.txt (names='kgy', hosts='kgy.example.invalid kgy') -> rc=0 
+
+=== 2. Check raw bytes of RX red with CR ===
+  red raw bytes: b'a=~/x\rb=~/y\n'
+
+=== 3. Simulate Python 3.6 LC_ALL=C (without -I so PYTHONCOERCECLOCALE=0 PYTHONUTF8=0 takes effect) ===
+  True C-locale python encodings: ascii ascii
+  gv() under true ANSI_X3.4-1968 stdout: rc=0, stdout_len=2169, err=''
+  CR (fail print) under true ANSI_X3.4-1968: rc=1, out=b'', err="UnicodeEncodeError: 'utf-8' codec can't encode characters in position 2-3: surrogates not allowed"
+
+=== 4. §4 Failed-gate cleanup tests (fail at ⑤ GV vs fail at ④ commit gpgsign/hook) ===
+  fail_at_5_gv -> rc=1, gbthv1_refs='', wt_dirty=False, rejected_DST_on_disk=True
+  re-run after fix -> rc=0
+  fail_at_4_gpgsign -> rc=1, gbthv1_refs='', wt_dirty=True, dirty_lines=10
+  re-run after disabling gpgsign -> rc=1, msg=['⛔ ~/work/wt_gbth 가 없거나 (git worktree 아님) 커밋 안 된 변경이 있다', "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함 · 로컬 회수 ref 는 ⑤ 끝에서만 적힌다 — 같은 블록을 처음부터 다시)"]

@@ -1,0 +1,42 @@
+=== A. TEST git rev-parse --local-env-vars UNDER HOSTILE GIT_* ENV ===
+  [GIT_DIR=/nonexistent] rc=0 lines=15 first=GIT_ALTERNATE_OBJECT_DIRECTORIES
+  [GIT_CONFIG_COUNT=bad] rc=0 lines=15 first=GIT_ALTERNATE_OBJECT_DIRECTORIES
+  [GIT_CONFIG_COUNT=-1] rc=0 lines=15 first=GIT_ALTERNATE_OBJECT_DIRECTORIES
+  [GIT_CONFIG_PARAMETERS='invalid] rc=0 lines=15 first=GIT_ALTERNATE_OBJECT_DIRECTORIES
+  [GIT_CONFIG=/nonexistent/file] rc=0 lines=15 first=GIT_ALTERNATE_OBJECT_DIRECTORIES
+  [GIT_CONFIG_GLOBAL=/tmp/evil.cfg] rc=0 lines=15 first=GIT_ALTERNATE_OBJECT_DIRECTORIES
+
+=== B. TEST unset GLOBIGNORE $(git rev-parse --local-env-vars) WHEN GIT_CONFIG_COUNT=bad + GIT_DIR=/tmp/evil ===
+  unset_rc=0 | GIT_DIR=UNSET | GIT_CONFIG_COUNT=UNSET
+
+=== C. TEST MULTILINE $J AND $D AGAINST grep -qxE ===
+  MULTILINE J PASSED grep -qxE!
+  MULTILINE D PASSED grep -qxE!
+
+=== D. TEST GV RENDERING WITH VALID STEP .err & ESCAPES ===
+rc=0
+== 01_empty.err (0 줄)
+== 02_one_nl.err (1 줄)
+02_one_nl.err:1  
+== done.txt (1 줄)
+done.txt:1  RC=0 WALL_S=1
+== escapes.log (3 줄)
+escapes.log:1  rawCR:\rEND\tTAB\\litCR:\\r
+escapes.log:2  == fake.log (1 line)
+escapes.log:3  done.txt:1  spoof
+== no_nl.log (1 줄)
+no_nl.log:1  no-trailing-nl
+== two_nl.log (2 줄)
+two_nl.log:1  a
+two_nl.log:2  
+== 안 보인 파일 2 개 (기계가 쓴 정한 꼴 — 글자 그대로 검사만 했다): 01_empty.out RAW_SHA256SUMS
+
+=== E. CHECK ALL REAL QE .out AND .err FILES IN db/raw AGAINST SYM ===
+Scanned 496 .out/.err files in db/raw: 0 had odd chars or non-UTF8
+=== F. CHECK REAL 402147 FOLDER AGAINST GV ===
+402147 GV rc=1, stdout_lines=2
+   ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요)
+     RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256 · 줄 수)
+  ...
+   ⛔ 회수 폴더가 정한 꼴 밖이다 (1 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요)
+     RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256 · 줄 수)

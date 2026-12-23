@@ -1,13 +1,13 @@
 ---
 title: "GX 처분표 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) · Codex (조건부 GO) · agy (⚑보조 · NO-GO · 지금 닫기) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분"
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [review, space-battery, htcs, screening, solubility, uma, estimand-card, reconcile, codex, agy]
 letter: GX
 track: space-battery
 channel: claude
 kind: reconcile
-status: "대조 끝 · 엇갈린 여섯 칸 사용자 답 기다림 · 카드는 아직 안 고침 (개정 2 그대로 · proposed · 에너지 계산 0 건)"
+status: "대조 끝 · 여섯 칸 사용자 답 12-23 = 다 권고대로 (6 절) · 다음 = 라벨 논문 찾기 (GPU 0) → 여는 조건 → 개정 3 또는 마감 · 카드는 아직 안 고침 (개정 2 그대로 · proposed · 에너지 계산 0 건)"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -98,6 +98,15 @@ evidenceScope: multi-source-primary
    - 안 열리면: 마감 기록 (라벨 표는 남긴다 · 재개 조건 = 단순한 규칙을 떨어뜨리는 새 실험 라벨) → 사용자 비준.
 4. 판정 코드는 열릴 때만 고친다. 그 전에는 `judge` 를 쓰지 않는다.
 
-## 6. 사용자 답
+## 6. 사용자 답 (2026-12-23 *"HTCS 모두 권고대로"*)
 
-(기다림)
+여섯 칸 다 3 절의 권고대로다. 카드 비준이 아니다 (비준은 여는 조건을 본 뒤 개정 3 이나 마감 기록으로 따로 여쭙는다).
+
+| 칸 | 정한 것 |
+|---|---|
+| ① 2 단 | 논문부터 (GPU 0). '전하 × 원자번호' 와 '자리 전하 차 + 원자번호' 가 **둘 다** 시험에서 떨어지는 라벨 표일 때만 2 단을 연다. 그런 실험을 못 찾으면 닫는다 |
+| ② 라벨 잣대 | 저자가 표시한 둘째 상만 세고, 회절을 보인 시료만 단상으로 센다 → Ca 미정 · Ga 거의 안 녹음 (4 대 6 · 우연 389/18900) |
+| ③ 되풀이 · 세 열 | 지금 규칙 그대로 |
+| ④ 미정 원소 (Ca · Zn · In) | 후보 자리에서 뺀다 · 지도에는 남긴다 |
+| ⑤ 같이 넣은 판 | 4 단 규칙을 정한 뒤로 옮긴다 |
+| ⑥ '볼밀을 포함해도 안 바뀐다' | 지운다 |

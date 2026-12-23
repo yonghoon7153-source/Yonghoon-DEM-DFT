@@ -1,0 +1,22 @@
+=== 1. REPRODUCE USER!=id -un ACCOUNT LEAK IN NEW COLLECT ===
+  USER=staleuser (real id -un = realacct) with 'realacct' in .out -> collect rc=0 | ✅ 회수 커밋 끝 (push 안 함 · 임시 worktree 지움) — 이 세션에 '회수 �
+
+=== 2. P3: OLD COLLECT ALLOWS notes.md (AND NO sacct) -> NEW PUSH REFUSES CLEARLY ===
+  old_collect with notes.md + no sacct: OK (D=14b7ecfb6620...)
+  new_push on old commit with notes.md: rc=1
+== ② 정한 파일 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 (아니면 멈춤) → 자유 형식 로그 (.log · .txt · .err) 를 다 보여 줌 — 커밋 ebff171da56c 에서 바로 · 자르지 않음 · CR · 탭은 \r · \t 로
+⛔ 회수 폴더가 정한 꼴 밖이다 (2 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요)
+  'notes.md' — 정한 파일 이름 · 꼴이 아니다
+  RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256 · 줄 수)
+
+=== 3. P3: OLD COLLECT WITHOUT sacct (clean job) -> NEW PUSH ALLOWS ===
+  old_collect(no sacct) -> new_push: rc=0 | ✅ 회수 push 끝 (c3c5211347688e8368555b2bfdbf7c0d6282670b · 로컬 회수 r
+
+=== 4. VERIFY git remote get-url --all vs --push --all FIX ===
+  [normal] MATCH
+  [single_pushurl] MISMATCH (CAUGHT!)
+  [multi_pushurl] MISMATCH (CAUGHT!)
+  [pushInsteadOf] MISMATCH (CAUGHT!)
+
+=== 5. VERIFY TARGET CHECKOUTS UNTOUCHED ===
+Clean checkouts verified.

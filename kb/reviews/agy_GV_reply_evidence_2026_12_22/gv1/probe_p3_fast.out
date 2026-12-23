@@ -1,0 +1,11 @@
+=== P3 MATRIX: OLD COLLECT (39c993af3) -> NEW PUSH (1957613ef) ===
+  [111_full] old_collect=OK -> new_push rc=0 (expect=ALLOW) | n_added=29 non_dst=0 evac_unchanged=YES ref=GONE | partial_miss: old=0 push=0
+  [111_partial] old_collect=OK -> new_push rc=0 (expect=ALLOW) | n_added=29 non_dst=0 evac_unchanged=YES ref=GONE | partial_miss: old=51 push=51
+  [010r1_ok_partial] old_collect=OK -> new_push rc=0 (expect=ALLOW) | n_added=17 non_dst=0 evac_unchanged=YES ref=GONE | partial_miss: old=51 push=51
+  [010r1_post_partial] old_collect=OK -> new_push rc=0 (expect=ALLOW) | n_added=18 non_dst=0 evac_unchanged=YES ref=GONE | partial_miss: old=51 push=51
+  [110_post_partial] old_collect=OK -> new_push rc=0 (expect=ALLOW) | n_added=30 non_dst=0 evac_unchanged=YES ref=GONE | partial_miss: old=51 push=51
+  [110_incomp_partial] old_collect=OK -> new_push rc=0 (expect=ALLOW) | n_added=32 non_dst=0 evac_unchanged=YES ref=GONE | partial_miss: old=51 push=51
+  [111_no_proof_stop] old_collect=OK -> new_push rc=0 (expect=ALLOW) | n_added=17 non_dst=0 evac_unchanged=YES ref=GONE | partial_miss: old=51 push=51
+  [old_stray_filename] OLD collect FAILED rc=1: ⛔ 회수 파일 이름이 인계 규약 꼴 ([A-Za-z0-9_.-] · 앞 '-' · '.' 아님) 이 아니다 — 판독이 거부한다 (회수 안 함 · 원본은 잡 폴더에 그대로) (파일:줄 notes(1).log(파일 이름))
+  [old_ansi_esc_char] old_collect=OK -> new_push REFUSED (expect=REFUSE) rc=1 | orig_unchanged=YES | msg=== ② 정한 파일 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 (아니면 멈춤) → 자유 형식 로그 (.log · .txt · .err) 를 다 보여 줌 — 커밋 35a7a3eab4
+  [old_broken_json] old_collect=OK -> new_push REFUSED (expect=REFUSE) rc=1 | orig_unchanged=YES | msg=== ② 정한 파일 이름 · 정한 글자 · JSON 꼴 · RAW_SHA256SUMS = 파일 다 (아니면 멈춤) → 자유 형식 로그 (.log · .txt · .err) 를 다 보여 줌 — 커밋 d7991f7508

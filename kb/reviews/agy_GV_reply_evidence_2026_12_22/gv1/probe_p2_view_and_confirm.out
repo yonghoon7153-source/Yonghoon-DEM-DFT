@@ -1,0 +1,28 @@
+=== 2.1 GV RENDERING & ESCAPING PROBES ===
+rc=1 VH=ca45f4a9
+⛔ 회수 폴더가 정한 꼴 밖이다 (3 곳) — push 안 함 (이 화면을 이 세션에 붙여 주세요)
+  'empty.err' — 정한 파일 이름 · 꼴이 아니다
+  'one_nl.err' — 정한 파일 이름 · 꼴이 아니다
+  RAW_SHA256SUMS — 회수 폴더의 다른 파일 다와 하나씩 맞지 않는다 (이름 · sha256 · 줄 수)
+
+Trailing-NL VH collision: no_nl=bd29cbf9 with_nl=bd29cbf9 same=True
+Hidden .csv content change: vh_c=daa2b1e4 vh_d=daa2b1e4 same=True
+
+=== 2.2 CONFIRMATION READ LOOP EDGE CASES ===
+  [eof_empty] -> REJECT()
+  [only_blanks_then_eof] -> REJECT()
+  [blanks_then_vh] -> ACCEPT
+  [crlf_spaces_vh] -> ACCEPT
+  [split_spaces_vh] -> ACCEPT
+  [vh_no_nl_eof] -> ACCEPT
+  [vh_spaces_no_nl_eof] -> REJECT(  1a2b3c4d  )
+  [wrong_then_vh] -> REJECT(wrong)
+  [vh_plus_extra] -> REJECT(1a2b3c4dextra)
+
+=== 2.3 TEST git remote get-url --push WITH pushurl & pushInsteadOf ===
+normal:      fetch=https://example.invalid/real/repo.git | push=https://example.invalid/real/repo.git
+pushurl:     fetch=https://example.invalid/real/repo.git | push=https://example.invalid/evil/repo.git
+pushInstead: fetch=https://example.invalid/real/repo.git | push=https://example.invalid/evil2/repo.git
+
+=== 2.4 TEST SPOOFED USER ENV VAR IN COLLECT ===
+id -un vs USER=fakeother check in L313: U=${USER:-$(id -un)} -> uses USER without checking id -un!
