@@ -597,3 +597,8 @@ post_v04/eval_w1h.json	absent	-	Wave 1H v0.4 평가 결과 파일 이름 (계산
 09_watch/cer.json	external	sha256:d2a141654ce13454dbd59c256740e952009c3f2df35cbb11dd45fd34aa19d729	Codex 판정문 원문 그대로 (12-16 EP04-R5-S9C-1216 반입 · docs/avi/ep04_mpm/review/external_review_codex_r5.md) — 동결 꾸러미 EP04_R5_S9C_bundle.zip (sha256 c83b20f1… · 리포 밖 작업 폴더) 안 상대 경로 (받아쓰기 대조 · 읽는 꼴 CER 1.48 %) · 꾸러미 MANIFEST.sha256 1,248 행과 같은 해시 · 판정문 바이트는 고치지 않음
 attack/a8.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v28_evidence_20261222/attack/a8.txt (같은 파일)	Codex 판정문 원문 그대로 (12-22 COAT3B0R3-TOOL-V28-1222 반입 · 증거 폴더 기준 상대 표기)
 attack/a9.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v28_evidence_20261222/attack/a9.txt (같은 파일)	Codex 판정문 원문 그대로 (12-22 COAT3B0R3-TOOL-V28-1222 반입 · 증거 폴더 기준 상대 표기)
+E/account.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/account.txt (같은 파일)	Codex 판정문 원문 그대로 (12-23 COAT3B0R3-TOOL-V291-1222 반입 · 판정문이 증거 폴더를 E 로 줄여 적음)
+E/overlap.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.txt (같은 파일)	Codex 판정문 원문 그대로 (12-23 COAT3B0R3-TOOL-V291-1222 반입 · 판정문이 증거 폴더를 E 로 줄여 적음)
+E/undo.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.txt (같은 파일)	Codex 판정문 원문 그대로 (12-23 COAT3B0R3-TOOL-V291-1222 반입 · 판정문이 증거 폴더를 E 로 줄여 적음)
+E/edges.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/edges.txt (같은 파일)	Codex 판정문 원문 그대로 (12-23 COAT3B0R3-TOOL-V291-1222 반입 · 판정문이 증거 폴더를 E 로 줄여 적음)
+E/official.txt	external	리포 안 docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/official.txt (같은 파일)	Codex 판정문 원문 그대로 (12-23 COAT3B0R3-TOOL-V291-1222 반입 · 판정문이 증거 폴더를 E 로 줄여 적음)
