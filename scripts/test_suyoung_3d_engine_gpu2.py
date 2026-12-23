@@ -508,6 +508,7 @@ from pathlib import Path
 CODE_SHA256 = "x"
 class Engine:
     n_pts, steps, n_lost = 7, 0, {None: 0}
+    def __init__(self, transfer="single"): self.transfer = transfer if not os.environ.get("DEAF") else "single"
     def frame(self): return dict(stop=self.n_lost[None] > 5, surface_points_lost=self.n_lost[None])
     def run(self, n, v=0.0):
         time.sleep(float(os.environ.get("STEP_S", "0.002"))); self.steps += n
@@ -521,15 +522,15 @@ def run_bed(b, out, engine_options=None, **k): return dict(b, options=engine_opt
 def main(argv):
     ap = argparse.ArgumentParser(); ap.add_argument("cmd")
     for k in ("--name", "--out", "--arch", "--resume"): ap.add_argument(k)
-    ap.add_argument("--frames", type=int, default=30); ap.add_argument("--list-fraction", type=float, default=1.0); ap.add_argument("--colours", type=int, nargs=2, default=[4, 9]); ap.add_argument("--stop-after", default="hold")
+    ap.add_argument("--frames", type=int, default=30); ap.add_argument("--list-fraction", type=float, default=1.0); ap.add_argument("--colours", type=int, nargs=2, default=[4, 9]); ap.add_argument("--stop-after", default="hold"); ap.add_argument("--transfer", default="single")
     a = ap.parse_args(argv)
     came = []; signal.signal(signal.SIGTERM, lambda n, _: came.append(n))
     start(a.arch)
     d = Path(a.out); r = d / f"{a.name}.json"
     rec = json.loads(r.read_text()) if r.exists() else dict(parts=[])
     if rec["parts"] and not a.resume: print("RUN_EXISTS", file=sys.stderr); return 2
-    n = len(rec["parts"]) + 1; me = RunFiles(rec).begin({}, dict(part=n, frames=f"{a.name}.part{n}.frames.jsonl", status="RUNNING", used_to_step=None))
-    sim = Engine(); state = json.loads(Path(a.resume).read_text()) if a.resume else dict(done=0)
+    n = len(rec["parts"]) + 1; me = RunFiles(rec).begin({}, dict(part=n, frames=f"{a.name}.part{n}.frames.jsonl", status="RUNNING", used_to_step=None, settings=dict(transfer=a.transfer)))
+    sim = Engine(a.transfer); state = json.loads(Path(a.resume).read_text()) if a.resume else dict(done=0)
     done = state["done"] if a.stop_after == state.get("phase", a.stop_after) else 0
     if a.colours[1] < state.get("colours", 0): print("STATE_WITH_MORE_COLOURS", file=sys.stderr); return 2
     def save(what, status, code):
@@ -559,6 +560,19 @@ def main():
     eng = common.engine(); eng.start(a.arch); eng.Engine().run(20)
     if os.environ.get("BREAKS"): raise RuntimeError("made up")
     common.write("v0_flight", a.out, {}, {}, dict(momentum_change=float(os.environ.get("MOMENTUM", "1.1e-6")), shape_cells=0.0128), {})
+'''
+DIAGNOSIS = '''
+"""Stand-in for the diagnosis: chooses the transfer itself, writes after every part, may break off in the middle."""
+import argparse, os, common
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--arch"); ap.add_argument("--out"); a = ap.parse_args()
+    eng = common.engine(); eng.start(a.arch); res = dict(complete=False, flights={}, account=dict(steps=2, **{k: dict(mean=v, uncertainty=1e-10) for k, v in dict(weights=0.0, sums=1e-10, quotient=float(os.environ.get("QUOTIENT", "-8.5e-9")), light=-8e-10, gather=-7e-10, all=-1e-8, all_with_transfer_double=1e-11).items()}))
+    for name, transfer, slope in (("as_it_is", "single", -1e-8), ("true_quotient", "single", float(os.environ.get("TRUE", "-1.5e-9"))), ("double", "double", 1e-11)):
+        eng.Engine(transfer).run(20)
+        res["flights"][name] = dict(momentum_per_step=slope, spin_per_step=slope, ms_per_step=1.13 if transfer == "single" else 1.31)
+        common.write("card_diagnosis", a.out, {}, {}, res, {})
+        if os.environ.get("BREAKS_OFF"): raise RuntimeError("made up")
+    common.write("card_diagnosis", a.out, {}, {}, dict(res, complete=True), {})
 '''
 SMALL_BED = '''
 """Stand-in for the small bed: the committed table of the processor, a little louder, or cut short."""
@@ -592,6 +606,7 @@ class Runner(Temp):
         shutil.copy(ROOT / mk.ENGINE_DIR / "known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv", known / "out/small.csv")
         (known / "v0_flight.py").write_text(FLIGHT)
         (known / "v7_numbering.py").write_text(SMALL_BED)
+        (known / "diagnosis.py").write_text(DIAGNOSIS)
         self.go = "import sys; sys.path.insert(0, '.'); import gpu2_run as g; g.door = lambda p, lane: []; sys.exit(g.main(sys.argv[1:]))"
 
     def plan(self, lanes, **items):
@@ -756,6 +771,65 @@ class Runner(Temp):
         self.assertEqual(json.loads((self.run_ / "out/clock/one.1.json").read_text())["steps"], 0)             # it stopped before its first step
         self.assertFalse((self.run_ / "out/beds/one.json").exists())
         self.assertFalse((self.run_ / "out/ball/v0_flight.json").exists())
+
+    def test_the_engines_say_which_transfer_they_have(self):
+        """Asked for per item: a known problem gets it from the runner (its script does not know of it), a bed on its command line.  Told by the engines that ran, not by what was
+        asked; another one than asked for is a failure, at a gate too."""
+        double = dict(self.GATE, gate=False, transfer="double")
+        lanes, items = dict(x=["plain", "ball", "bed", "other"]), dict(plain=dict(double, transfer=None), ball=double, bed=dict(args=["--transfer", "double"]))
+        self.plan(lanes, **items)
+        self.assertEqual(self.call("job", "x")[0], 0)
+        read = lambda q: json.loads((self.run_ / "out" / q).read_text())
+        self.assertEqual([self.item(q)["transfer"] for q in lanes["x"]], ["single", "double", "double", "single"])
+        self.assertEqual([read(f"clock/{q}.1.json")["transfer"] for q in lanes["x"]], ["single", "double", "double", "single"])
+        self.assertEqual([read(f"{q}/v0_flight.json")["transfer"] for q in ("plain", "ball")], ["single", "double"])
+        shutil.rmtree(self.run_ / "out")
+        self.plan(dict(x=["gate", "one"], y=["bed"]), gate=dict(self.GATE, transfer="double"), bed=items["bed"])
+        self.assertEqual([self.call("job", lane, DEAF="1")[0] for lane in "xy"], [rn.SHUT, 1])
+        for q in ("gate", "bed"):
+            self.assertEqual(self.item(q)["status"], "FAILED")
+            self.assertIn("OTHER_TRANSFER: single, double asked for", self.item(q)["why"])
+        self.assertEqual(self.call("job", "x", "--retry")[0], 0)
+        self.assertEqual(self.call("lanes")[1], "\n")
+        rec = self.item("gate")                                                                               # met, but by another engine than the one asked for now
+        (self.run_ / "out/items/gate.json").write_text(json.dumps(dict(rec, transfer="single")))
+        self.assertEqual(self.call("lanes")[1], "x\n")
+
+    def test_the_diagnosis_is_told_and_keeps_nothing_back(self):
+        """Its numbers stand on the screen as soon as they are there; when it breaks off, what it had comes home and the gates are asked all the same."""
+        d = dict(kind="problem", script="diagnosis.py", args=[], env=self.PRECISE, diagnosis=True)
+
+        def go(**env):
+            shutil.rmtree(self.run_ / "out", ignore_errors=True)
+            self.plan(dict(x=["diagnosis", "gate", "one"]), diagnosis=d, gate=self.GATE)
+            return self.call("job", "x", **env)
+        code, said = go()
+        self.assertEqual(code, 0, said)
+        self.assertEqual(self.item("diagnosis")["transfer"], "double + single")
+        said = self.call("status")[1]
+        for words in ("지금 그대로 -1.0e-08", "나눗셈만 바르게 -1.5e-09", "고친 엔진 +1.0e-11", "나눗셈 -8.5e-09", "까닭 = 나눗셈", "1.13 → 1.31 ms"):
+            self.assertIn(words, said)
+        go(QUOTIENT="-1e-10", TRUE="-9.6e-9")
+        self.assertIn("하나로 가르지 못함", self.call("status")[1])
+        code, said = go(BREAKS_OFF="1")
+        self.assertEqual((code, [self.item(q)["status"] for q in ("diagnosis", "gate", "one")]), (1, ["FAILED", "DONE", "DONE"]), said)
+        self.assertIn("아직 모름", self.call("status")[1])
+        self.assertIn("실패: diagnosis", self.call("pack", "r.tgz")[1])
+        with tarfile.open(self.run_ / "r.tgz") as tf:
+            self.assertEqual(list(json.loads(tf.extractfile("out/diagnosis/card_diagnosis.json").read())["result"]["flights"]), ["as_it_is"])
+        go(MOMENTUM="5e-5")                                                                                    # a gate that stays shut: the diagnosis comes home too
+        self.assertIn("문을 못 넘음: gate", self.call("pack", "r.tgz")[1])
+        with tarfile.open(self.run_ / "r.tgz") as tf:
+            self.assertTrue(json.loads(tf.extractfile("out/diagnosis/card_diagnosis.json").read())["result"]["complete"])
+
+    def test_which_cause_the_numbers_name(self):
+        """The rule of plan2c.md: the part of the step that carries two thirds of the loss, and only when making the quotient true agrees with it."""
+        def d(quotient, sums, true, lost=-1e-8, **more):
+            part = lambda q: dict(mean=q, uncertainty=0.0)
+            return dict(dict(account=dict(quotient=part(quotient), sums=part(sums), all=part(lost)), flights={k: dict(momentum_per_step=q) for k, q in (("as_it_is", lost), ("true_quotient", true))}), **more)
+        for words, q in (("나눗셈", d(-8.5e-9, 1e-10, -1.5e-9)), ("단정밀도 합", d(1e-10, -8.5e-9, -1.0e-8)), ("하나로 가르지 못함", d(-8.5e-9, 1e-10, -9e-9)), ("하나로 가르지 못함", d(-5e-9, -4e-9, -5e-9)), ("하나로 가르지 못함", d(math.nan, 0.0, -1e-9)),
+                         ("되풀이되지 않음", d(-1e-9, 0.0, -1e-9, lost=-1.5e-9)), ("아직 모름", d(-8.5e-9, 1e-10, -1.5e-9, flights={})), ("아직 모름", dict(flights={}))):
+            self.assertIn(words, rn.cause(q), q)
 
     def lanes_with_gates(self):
         self.plan(dict(x=["gate", "one"], y=["gate_y", "two"]), gate=self.GATE, gate_y=self.GATE, one=dict(env=self.PRECISE, args=["--frames", "150"]), two=dict(env=self.PRECISE))

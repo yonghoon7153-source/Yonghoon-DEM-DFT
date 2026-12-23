@@ -6,7 +6,7 @@ problem scripts of the fixed commit lie under code/.  What the items are for and
   job LANE [--retry]          items of a lane that are not finished (--retry: also those that failed).  SIGTERM (the queue sends it before the time is up) goes on to the running item: a bed saves
                               its state, anything else is simply done again.  The next job of the lane goes on from there
   lanes [--retry]             lanes with something left to do
-  status                      first the gates, one line per lane; then one line per item
+  status                      first the gates, one line per lane, and what the diagnosis found; then one line per item
   pack OUT.tgz [--partial]    everything but the states in one tar file, without the names of this machine
   probe cuda                  does Taichi compute on the card?
   problem SCRIPT ..           one known problem, unchanged, with a clock
@@ -15,6 +15,10 @@ problem scripts of the fixed commit lie under code/.  What the items are for and
 
 Arithmetic: an item with TI_FAST_MATH=0 in its 'env' computes precisely (Taichi's fast_math off).  The process that computes looks up after Taichi's start what it really
 has, stops if that is not what was asked for, and writes it into clock, receipt and ledger.
+Transfer: whether the engine's way points -> grid -> points is in float32 ('single') or float64 ('double').  A bed is told on its command line, a known problem by this runner
+('transfer' in the item; its script does not know of the choice).  Every engine that runs is asked which one it has: that stands in clock and ledger, another one than asked for is
+a failure, and a gate counts as met only for the transfer asked for now.
+Diagnosis: an item with 'diagnosis' measures causes, it has no line.  It keeps nothing back, whatever becomes of it, and what it wrote before breaking off is packed.
 Gate: an item with 'gate' is a known problem that is judged here as soon as it is computed, by the lines and the code of the judge (known_lines).  When a line is not met, or
 the problem breaks down, nothing after it in its lane is started.  A gate that was met with the arithmetic asked for is not asked again when the job goes on.
 
@@ -186,6 +190,61 @@ def arithmetic(eng):
     eng.RunFiles.begin = lambda self, head, entry: begin0(self, head, dict(entry, fast_math=fast_math_here()))
 
 
+# --- which transfer -----------------------------------------------------------------------------------------------------------------------------------------------
+
+def asked_transfer(item):
+    """What the plan asks of the engines of this item: 'single' or 'double'; None = nothing (a script that chooses itself, or a plan of before there was a choice)."""
+    a = item.get("args", [])
+    return a[a.index("--transfer") + 1] if "--transfer" in a else item.get("transfer")
+
+
+def choose_transfer(eng, transfer):
+    """Every engine that the known problem makes in this process."""
+    make = eng.Engine.__init__
+
+    def init(self, *a, **k):
+        make(self, *a, **dict({"transfer": transfer}, **k))
+    eng.Engine.__init__ = init
+
+
+# --- the diagnosis ------------------------------------------------------------------------------------------------------------------------------------------------
+
+FLIGHTS = dict(as_it_is="지금 그대로", true_quotient="나눗셈만 바르게", double_sums="합만 배정밀도 (나눗셈은 빠른 것)", double_sums_true_quotient="합과 나눗셈", double="고친 엔진",
+               double_and_point_speeds="고친 엔진 + 점 속도도", mixed_points="점의 차례를 섞음", no_spin="회전 없음", other_mass="무게 1.5 배")
+SHARES = dict(quotient="나눗셈", sums="단정밀도 합", light="가벼운 마디", gather="모으기", weights="무게 합", all="모두", all_with_transfer_double="고친 엔진의 모두")
+
+
+def cause(d):
+    """Which cause do the numbers of the diagnosis name?  The rule was written before anything of it ran on a card (plan2c.md): the loss is that of blocks 1 and 2 again
+    (at least half of it), one part of the step carries two thirds of it, and the flight in which only the quotient is made true agrees (a third is left, or two thirds)."""
+    flights, share = d.get("flights", {}), {k: q["mean"] for k, q in d.get("account", {}).items() if isinstance(q, dict)}
+    if not ("as_it_is" in flights and "true_quotient" in flights and share):
+        return "아직 모름 (재는 것이 끝나지 않았다)"
+    lost, left = (flights[k]["momentum_per_step"] for k in ("as_it_is", "true_quotient"))
+    if not abs(lost) >= 5e-9:
+        return f"줄어듦이 되풀이되지 않음 (걸음마다 {lost:+.1e})"
+    if share["quotient"] / lost >= 2 / 3 and abs(left) <= abs(lost) / 3:
+        return "나눗셈 (운동량 ÷ 질량)"
+    if share["sums"] / lost >= 2 / 3 and left / lost >= 2 / 3:
+        return "단정밀도 합"
+    return "하나로 가르지 못함 (표를 볼 것)"
+
+
+def diagnosis_words(d):
+    """Three lines for the screen."""
+    f, a = d.get("flights", {}), d.get("account", {})
+    ms = [f[k]["ms_per_step"] for k in ("as_it_is", "double") if k in f]
+    return (["  공 · 걸음마다 운동량의 변화: " + " · ".join(f"{w} {f[k]['momentum_per_step']:+.1e}" for k, w in FLIGHTS.items() if k in f)] if f else []) + (
+        ["  한 걸음을 나눠 보면: " + " · ".join(f"{w} {a[k]['mean']:+.1e}" for k, w in SHARES.items() if k in a)] if a else []) + (
+        [f"  까닭 = {cause(d)}" + (f" · 한 걸음 (공): 지금 → 고친 엔진 {ms[0]:.2f} → {ms[1]:.2f} ms" if len(ms) == 2 and all(ms) else "")])
+
+
+def result_of(name):
+    """What a known problem has written so far, or None."""
+    f = sorted((OUT / name).glob("*.json"))
+    return read(f[0])["result"] if len(f) == 1 else None
+
+
 # --- items and lanes -----------------------------------------------------------------------------------------------------------------------------------------------
 
 def blocked(p, state):
@@ -211,9 +270,9 @@ def of_another_plan():
 
 
 def state_of(name, item):
-    """Status of an item.  A gate counts as met only with its lines on record and with the arithmetic that is asked for now; else it has still to be asked."""
-    rec, asked = ledger(name), asked_fast_math(item)
-    if item.get("gate") and rec["status"] == "DONE" and not (rec.get("lines") and all(q["met"] for q in rec["lines"]) and (asked is None or rec.get("fast_math") is asked)):
+    """Status of an item.  A gate counts as met only with its lines on record and with the arithmetic and the transfer that are asked for now; else it has still to be asked."""
+    rec, asked, transfer = ledger(name), asked_fast_math(item), asked_transfer(item)
+    if item.get("gate") and rec["status"] == "DONE" and not (rec.get("lines") and all(q["met"] for q in rec["lines"]) and (asked is None or rec.get("fast_math") is asked) and (transfer is None or rec.get("transfer") == transfer)):
         return "NEW"
     return rec["status"]
 
@@ -273,7 +332,7 @@ def command(name, item, rec, arch):
         return py + ["volume_unit_arch.py", *item["args"]]
     if item["kind"] == "problem":
         change = [q for k, v in item.get("set", {}).items() for q in ("--set", f"{k}={json.dumps(v)}")]
-        return py + ["gpu2_run.py", "problem", item["script"], "--clock", clock, *change, "--", "--arch", arch, "--out", f"out/{name}", *item["args"]]
+        return py + ["gpu2_run.py", "problem", item["script"], "--clock", clock, *(["--transfer", item["transfer"]] if item.get("transfer") else []), *change, "--", "--arch", arch, "--out", f"out/{name}", *item["args"]]
     if item["kind"] == "springback":
         return py + ["gpu2_run.py", "springback", "--out", f"out/{name}/{name}.json", "--held", item["held"], "--opened", *item["opened"], "--bed", json.dumps(item["of"])]
     if item["kind"] == "bed":
@@ -372,10 +431,13 @@ def run_item(name, item, arch, came, child):
         rec["status"] = "DONE" if code == 0 else "NOT_REACHED" if item["kind"] == "bed" and code == 3 else "FAILED"
         rec["why"] = "" if code == 0 else said or last_words(log, 600).strip()[-600:]
         if item["kind"] in ("problem", "bed"):
-            clock, asked = OUT / "clock" / f"{name}.{len(rec['attempts'])}.json", asked_fast_math(item)
-            rec["fast_math"] = read(clock).get("fast_math") if clock.is_file() else None
+            clock, asked, transfer = OUT / "clock" / f"{name}.{len(rec['attempts'])}.json", asked_fast_math(item), asked_transfer(item)
+            told = read(clock) if clock.is_file() else {}
+            rec.update(fast_math=told.get("fast_math"), transfer=told.get("transfer"))
             if rec["status"] in FINISHED and asked is not None and not rec["fast_math"] is asked:
                 rec.update(status="FAILED", why=f"OTHER_ARITHMETIC: fast_math={rec['fast_math']} in the clock, {asked} asked for")
+            elif rec["status"] in FINISHED and transfer is not None and not rec["transfer"] == transfer:
+                rec.update(status="FAILED", why=f"OTHER_TRANSFER: {rec['transfer']}, {transfer} asked for")
         if item.get("gate") and rec["status"] == "DONE":
             try:
                 rec["lines"] = ask_at_the_gate(name, item)
@@ -415,6 +477,13 @@ def probe(arch):
     return 0
 
 
+def card(query):
+    """Words of nvidia-smi about the one card of this job."""
+    cards = [q for q in os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",") if q]
+    r = subprocess.run(["nvidia-smi", "-i", cards[0], f"--query-gpu={query}", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=60)
+    return [q.strip() for q in r.stdout.strip().splitlines()[0].split(",")]
+
+
 def door(p, lane):
     """What must be right before the first item: code, versions, one card, and that the card is really used (Taichi quietly takes the processor when it finds none)."""
     arch, bad, seen = p["arch"], [], dict(lane=lane, job=os.environ.get("SLURM_JOB_ID"), time=now(), arch_wanted=p["arch"])
@@ -431,8 +500,7 @@ def door(p, lane):
             bad.append(f"{len(cards)} cards given, 1 wanted")
         else:
             try:
-                r = subprocess.run(["nvidia-smi", "-i", cards[0], "--query-gpu=name,driver_version,memory.total,memory.free", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=60)
-                row = [q.strip() for q in r.stdout.strip().splitlines()[0].split(",")]
+                row = card("name,driver_version,memory.total,memory.free")
                 seen["card"] = dict(name=row[0], driver=row[1], memory_total_mib=int(row[2]), memory_free_mib=int(row[3]))
                 if seen["card"]["memory_free_mib"] < p["memory_mib"]:
                     bad.append(f"{row[3]} MiB free on the card, {p['memory_mib']} wanted")
@@ -529,6 +597,9 @@ def status():
             print(f"  {lane:<9} {words}")
         if p.get("times"):
             print(p["times"])
+    for name in [q for q in p["items"] if p["items"][q].get("diagnosis") and ledger(q)["attempts"]]:
+        print("까닭 재기 — 공이 카드에서 걸음마다 잃는 운동량 (선 없음 · V0 의 선은 걸음마다 2e-09 꼴)")
+        print("\n".join(diagnosis_words(result_of(name) or {})))
     for lane, names in p["lanes"].items():
         f = OUT / "lanes" / f"{lane}.json"
         q = read(f) if f.is_file() else dict(status="NEW")
@@ -553,7 +624,7 @@ def status():
 
 def watch(eng, places=False):
     """A clock around the engine's run (nothing in it changes).  places: positions and mass centres of a step are read from the card once, not nine times; same numbers."""
-    seen, run0 = dict(runs=[], points=0, t0=time.perf_counter()), eng.Engine.run
+    seen, run0 = dict(runs=[], points=0, transfer=set(), t0=time.perf_counter()), eng.Engine.run
 
     def run(self, n, *a, **k):
         t, s = time.perf_counter(), self.steps
@@ -563,6 +634,7 @@ def watch(eng, places=False):
             if self.steps > s:
                 seen["runs"].append((self.steps - s, time.perf_counter() - t))
                 seen["points"] = self.n_pts
+                seen["transfer"].add(getattr(self, "transfer", "single"))
     eng.Engine.run = run
     if places:
         points0, centre0 = eng.Engine.points, eng.Engine.body_centre
@@ -585,11 +657,21 @@ def watch(eng, places=False):
     return seen
 
 
+def told_transfer(seen):
+    return " + ".join(sorted(seen["transfer"])) or None
+
+
 def write_clock(path, seen):
     import taichi as ti
+    arch, used = str(getattr(getattr(ti, "cfg", None), "arch", None)).split(".")[-1], None
+    if arch == "cuda":
+        try:
+            used = int(card("memory.used")[0])                                       # the fields are still there; nobody else is on the card
+        except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+            pass
     each = sorted(t / n for n, t in seen["runs"])
     n, total = sum(q for q, _ in seen["runs"]), sum(t for _, t in seen["runs"])
-    write(path, dict(arch=str(getattr(getattr(ti, "cfg", None), "arch", None)).split(".")[-1], fast_math=fast_math_here(), points=seen["points"], steps=n, engine_s=total, median_s_per_step=each[len(each) // 2] if each else None,
+    write(path, dict(arch=arch, fast_math=fast_math_here(), transfer=told_transfer(seen), card_memory_used_mib=used, points=seen["points"], steps=n, engine_s=total, median_s_per_step=each[len(each) // 2] if each else None,
                      tenth_and_ninetieth_percentile=[each[len(each) // 10], each[(9 * len(each)) // 10]] if each else None, wall_s=time.perf_counter() - seen["t0"]))
 
 
@@ -600,12 +682,14 @@ def load_script(path):
     return mod
 
 
-def problem(script, clock, change, rest):
+def problem(script, clock, change, rest, transfer=None):
     sys.path.insert(0, str(PROBLEMS))
     import common
     seen, write0 = watch(common.engine(), places=script == "v3_spheres.py"), common.write
     arithmetic(common.engine())
-    common.write = lambda *a, **k: write0(*a, **k, fast_math=fast_math_here())
+    if transfer:
+        choose_transfer(common.engine(), transfer)
+    common.write = lambda *a, **k: write0(*a, **k, fast_math=fast_math_here(), transfer=told_transfer(seen))
     mod = load_script(PROBLEMS / script)
     for q in change:
         k, v = q.split("=", 1)
@@ -755,6 +839,7 @@ def main(argv=None):
     q.add_argument("script")
     q.add_argument("--clock", required=True)
     q.add_argument("--set", action="append", default=[], metavar="NAME=JSON")
+    q.add_argument("--transfer", choices=("single", "double"), default=None)
     q = sub.add_parser("bed")
     q.add_argument("--clock", required=True)
     q.add_argument("--old-rule", action="store_true")
@@ -784,7 +869,7 @@ def main(argv=None):
     if a.cmd == "probe":
         return probe(a.arch)
     if a.cmd == "problem":
-        return problem(a.script, a.clock, a.set, rest)
+        return problem(a.script, a.clock, a.set, rest, a.transfer)
     if a.cmd == "bed":
         return bed(a.old_rule, a.clock, rest)
     return springback(a.out, a.held, a.opened, json.loads(a.bed))

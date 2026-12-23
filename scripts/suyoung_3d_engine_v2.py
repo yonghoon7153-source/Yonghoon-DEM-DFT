@@ -70,10 +70,12 @@ Runs of beds (run_bed and the command line)
 Transfer (Engine(transfer=..), --transfer): how points give their mass and momentum to the grid nodes and take their speed back
   'single'          sums, division and gathering in float32, as in the old program; nodes lighter than a millionth of a point have no speed
   'double'          mass and momentum of a node are added up and divided in float64, a point gathers its speed in float64, and such light nodes keep
-                    their speed: nothing in a step takes momentum away always on the same side.  Meant for a card.  There Taichi (1.7.3) has a
-                    float32 quotient computed as momentum x (quick 1 / mass), with fast_math on and off alike; a full node weighs the same
-                    everywhere, so an error in the last digit of 1 / mass is the same in all of them and in every step.  A float64 quotient is
-                    rounded properly.  Costs 28 bytes more per node and colour (56 instead of 28), and time.
+                    their speed: nothing in a step takes momentum away always on the same side (with fast_math on the compiler rearranges the
+                    float32 terms, and 3e-10 per step was left; 1e-11 with it off).  Meant for a card.  There Taichi (1.7.3) has a float32 quotient
+                    computed as momentum x (quick 1 / mass), with fast_math on and off alike; a full node weighs the same everywhere, so an error
+                    in the last digit of 1 / mass is the same in all of them and in every step.  A float64 quotient is rounded properly.  Sums of
+                    float32 numbers are exact in float64, so the order in which the points arrive does not matter either.  Costs 28 bytes more
+                    per node and colour (56 instead of 28), and time.
                     Measured and not yet measured: docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md
 
 Places are float64.  In float32 (old program) one step of a point is only about 25 times the smallest change a coordinate can make
