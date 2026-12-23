@@ -1,0 +1,19 @@
+{
+ "areas": {
+  "science": {
+   "problems": [],
+   "records": 30,
+   "rel": "venv/lib/python3.11/site-packages",
+   "rows_hashless": 5301
+  },
+  "test_tools": {
+   "problems": [],
+   "records": 4,
+   "rel": "pytest_t",
+   "rows_hashless": 440
+  }
+ },
+ "note": "해시 없는 줄 = RECORD 의 둘째 칸이 빈 줄 · 경로는 영역 기준 · 바이트 identity 는 보지 않는다",
+ "ok": true,
+ "problems": []
+}

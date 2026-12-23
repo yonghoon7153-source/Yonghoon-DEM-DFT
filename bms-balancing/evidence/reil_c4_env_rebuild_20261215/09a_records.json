@@ -1,0 +1,665 @@
+{
+ "adoption_hold": false,
+ "adoption_hold_reasons": [],
+ "allowed_only": true,
+ "dists": {
+  "science/about-time-4.2.1.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [
+    {
+     "disk": [
+      "sha256=o_-3eZYgLX8zFLQWGhZh-5wJKsh4r0OR550wGu3BWGY",
+      "1084"
+     ],
+     "own_row": [
+      "sha256=UQdRLB-VXWaPYOmujOz0Qv2Wu19FsABts9bJ2RKFWS0",
+      "1084"
+     ],
+     "owner_row": [
+      "sha256=o_-3eZYgLX8zFLQWGhZh-5wJKsh4r0OR550wGu3BWGY",
+      "1084"
+     ],
+     "path": "../../../LICENSE"
+    }
+   ],
+   "hashed_rows_checked": 12,
+   "key": "about-time-4.2.1.RECORD",
+   "new_raw_sha256": "7e007728245e156a5b97d1eba416d1126044c4281215e9f4328dce4023c50342",
+   "new_text_sha256": "e5a630322aead38c00d7d20ca0050eb7cd2024eb035505a6ef7bab8e5329f0bd",
+   "old_raw_sha256": "7e007728245e156a5b97d1eba416d1126044c4281215e9f4328dce4023c50342",
+   "old_text_sha256": "e5a630322aead38c00d7d20ca0050eb7cd2024eb035505a6ef7bab8e5329f0bd",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 19
+  },
+  "science/alive-progress-3.3.0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 36,
+   "key": "alive-progress-3.3.0.RECORD",
+   "new_raw_sha256": "0ed8e90c80ab1ca8c272859a6e65ec10cff4fc0f915fac57b7a21debdc89f699",
+   "new_text_sha256": "00c80da0799ae100798d538d9946e030259eae3b2b39cb70f99e7ff6ac7e9be8",
+   "old_raw_sha256": "0ed8e90c80ab1ca8c272859a6e65ec10cff4fc0f915fac57b7a21debdc89f699",
+   "old_text_sha256": "00c80da0799ae100798d538d9946e030259eae3b2b39cb70f99e7ff6ac7e9be8",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 66
+  },
+  "science/autograd-1.9.1.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 41,
+   "key": "autograd-1.9.1.RECORD",
+   "new_raw_sha256": "942b3d62a1f5b6c3a1fa0e32d40e1968ac103270be32f34d0999adf910dce56e",
+   "new_text_sha256": "4e20971527b9bf4571582f8ad0e59c1c7a9b908d698f0f5cbbbcccf9b468b07b",
+   "old_raw_sha256": "942b3d62a1f5b6c3a1fa0e32d40e1968ac103270be32f34d0999adf910dce56e",
+   "old_text_sha256": "4e20971527b9bf4571582f8ad0e59c1c7a9b908d698f0f5cbbbcccf9b468b07b",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 79
+  },
+  "science/cffi-2.1.1.RECORD": {
+   "changed_rows": [
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=5oB6SCPM16UyvfSM9PwnCERMrehNzEAxbW1ODxxaJV0",
+      "315"
+     ],
+     "old": [
+      "sha256=trYQ5_yokWuNaZsR0_oiSXBon4myQCrkVQxotR3W8n4",
+      "315"
+     ],
+     "path": "../../../bin/cffi-gen-src"
+    }
+   ],
+   "explained_collisions": [],
+   "hashed_rows_checked": 32,
+   "key": "cffi-2.1.1.RECORD",
+   "new_raw_sha256": "3fc49761a2f2ec9c0f3afb01c0096a49f52f3d0783b9e69ceb7cce21d88e230d",
+   "new_text_sha256": "c3d7f258245bf8518c84d054d6280bb858f28c0538dd9429b2c9abf362989d57",
+   "old_raw_sha256": "c69055c3bae2b9f5cb08f10b77efe8d17a4fa8a2467e5d2236485ae5751654a3",
+   "old_text_sha256": "aeccd2bde993f93078c41487373649f80fbf9aa8e5207c222e41f71628507fdf",
+   "problems": [],
+   "raw_identical": false,
+   "rows": 53
+  },
+  "science/cma-4.5.0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 35,
+   "key": "cma-4.5.0.RECORD",
+   "new_raw_sha256": "87f1bccb68147a9164eca07366f013b2ad6d4622658ff645e7209dab6f22e72a",
+   "new_text_sha256": "b3d98d0842be1b0915b0854bf66308d6fdd3f1bbbd694a1e0f94afa5e72680bd",
+   "old_raw_sha256": "87f1bccb68147a9164eca07366f013b2ad6d4622658ff645e7209dab6f22e72a",
+   "old_text_sha256": "b3d98d0842be1b0915b0854bf66308d6fdd3f1bbbd694a1e0f94afa5e72680bd",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 66
+  },
+  "science/contourpy-1.3.3.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 24,
+   "key": "contourpy-1.3.3.RECORD",
+   "new_raw_sha256": "031a29cf132ef40af92f7cedc416dcbb0697cf901a27e3b7fe1bb62aa4c35ee6",
+   "new_text_sha256": "f64770812b948e954eeb76f82c937bc5133fdd72026b30501e6a15d91c322189",
+   "old_raw_sha256": "031a29cf132ef40af92f7cedc416dcbb0697cf901a27e3b7fe1bb62aa4c35ee6",
+   "old_text_sha256": "f64770812b948e954eeb76f82c937bc5133fdd72026b30501e6a15d91c322189",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 42
+  },
+  "science/cycler-0.12.1.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 7,
+   "key": "cycler-0.12.1.RECORD",
+   "new_raw_sha256": "ebf24fc90f3cc6915a6629cd50fc70b0706e9c530dba9fa65d585c3821c714e4",
+   "new_text_sha256": "564b9fd56f9f1730196522406a8ac8766040b69bc979b97b325e05f3490f6108",
+   "old_raw_sha256": "ebf24fc90f3cc6915a6629cd50fc70b0706e9c530dba9fa65d585c3821c714e4",
+   "old_text_sha256": "564b9fd56f9f1730196522406a8ac8766040b69bc979b97b325e05f3490f6108",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 9
+  },
+  "science/deprecated-1.3.1.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 9,
+   "key": "deprecated-1.3.1.RECORD",
+   "new_raw_sha256": "d2568f91afd67844ce401f392b6d6b2f3de2f96a7c1cee7f140022732355d2bf",
+   "new_text_sha256": "2d83577d876285800c273d6212ea91aff315fa70915329cfc72487861ec0ee8e",
+   "old_raw_sha256": "d2568f91afd67844ce401f392b6d6b2f3de2f96a7c1cee7f140022732355d2bf",
+   "old_text_sha256": "2d83577d876285800c273d6212ea91aff315fa70915329cfc72487861ec0ee8e",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 14
+  },
+  "science/et-xmlfile-2.0.0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 10,
+   "key": "et-xmlfile-2.0.0.RECORD",
+   "new_raw_sha256": "b594ad08f9d9b9edb4cc01e8bd90f15a4864be081df90bfe43d6a2225d354fd5",
+   "new_text_sha256": "d317f82e92dcc9a3bc806879cc75aee30b5ca8246f1c877bf0cc4e56660a9278",
+   "old_raw_sha256": "b594ad08f9d9b9edb4cc01e8bd90f15a4864be081df90bfe43d6a2225d354fd5",
+   "old_text_sha256": "d317f82e92dcc9a3bc806879cc75aee30b5ca8246f1c877bf0cc4e56660a9278",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 14
+  },
+  "science/fonttools-4.66.1.RECORD": {
+   "changed_rows": [
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=9kAfTZRDn5sVvJKhSu2mMRNuKVh1nbYMYsf-gqa0BIs",
+      "317"
+     ],
+     "old": [
+      "sha256=TQizhb1xn-b8wgB00c9l7fqj-GNqSp8rGnmDPpqJy3s",
+      "317"
+     ],
+     "path": "../../../bin/fonttools"
+    },
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=ZmgOGSebXGeTpTrH2exZTtLEnJs7zZ-Tgau-UsGR5Nk",
+      "314"
+     ],
+     "old": [
+      "sha256=l7SQQFzOb5EP9-v093xqNLKXyYB_OaZFZHRdcamNgmM",
+      "314"
+     ],
+     "path": "../../../bin/pyftmerge"
+    },
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=tx8rg0Q_woLNe8MgG1q0fq93yPBoMPeEQ9Omi2MPOOs",
+      "315"
+     ],
+     "old": [
+      "sha256=JM06AJDTGugCO1tg9-c6AsoGk7-d8q-RzRUeX8ih8wk",
+      "315"
+     ],
+     "path": "../../../bin/pyftsubset"
+    },
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=kw6KyWrNDTwA6fjQIxE_-sxAYO25dpQmp0xBwcYsszs",
+      "312"
+     ],
+     "old": [
+      "sha256=OILn-4ITtnAiv98ZurYHGtGvTdvNaedWJdTje0r0j6o",
+      "312"
+     ],
+     "path": "../../../bin/ttx"
+    }
+   ],
+   "explained_collisions": [],
+   "hashed_rows_checked": 367,
+   "key": "fonttools-4.66.1.RECORD",
+   "new_raw_sha256": "ebfeb26012b92340ef9fb4ac95c64df77ac6877482fc38baadaa3afbd21d7b28",
+   "new_text_sha256": "085de68865ac8c6f1c25f8a7affb382e3de97b4d4f3a192255d0278f76dadee3",
+   "old_raw_sha256": "b99cbd55bcd420709f7d0c0915a221309d57c0ea1fb1b64250a70f4b69ebd806",
+   "old_text_sha256": "f2fa180c9035d11eafc39e158ba95ce2b08ffe454e7a516b53d1600101f6c86d",
+   "problems": [],
+   "raw_identical": false,
+   "rows": 709
+  },
+  "science/graphemeu-0.7.2.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 11,
+   "key": "graphemeu-0.7.2.RECORD",
+   "new_raw_sha256": "bf2b7f9a906da2241700fca7d9aee52ec8692a78496d69e8500159fd405a3050",
+   "new_text_sha256": "7f4f7cdd31ef1116e87b5889a6fae96cd12a3bdfd8dc232aec4d7b8324657b30",
+   "old_raw_sha256": "bf2b7f9a906da2241700fca7d9aee52ec8692a78496d69e8500159fd405a3050",
+   "old_text_sha256": "7f4f7cdd31ef1116e87b5889a6fae96cd12a3bdfd8dc232aec4d7b8324657b30",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 17
+  },
+  "science/kiwisolver-1.5.1.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 10,
+   "key": "kiwisolver-1.5.1.RECORD",
+   "new_raw_sha256": "249e78ebd2c25ddb5ee2044978e36f353a71cab2c7dc3206f89add955c0cd2d5",
+   "new_text_sha256": "026de1a2707ce8f1e3fe8d90ad0e3c2e837ff2c0b4a00b4e866fc80dfca35c0a",
+   "old_raw_sha256": "249e78ebd2c25ddb5ee2044978e36f353a71cab2c7dc3206f89add955c0cd2d5",
+   "old_text_sha256": "026de1a2707ce8f1e3fe8d90ad0e3c2e837ff2c0b4a00b4e866fc80dfca35c0a",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 13
+  },
+  "science/matplotlib-3.11.2.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 602,
+   "key": "matplotlib-3.11.2.RECORD",
+   "new_raw_sha256": "125790d9fe7910068375eb4ff02cb22d5a1493ee4a6ef11a786c53acbe70a9af",
+   "new_text_sha256": "0026be91603fd8f235c3e77b10a6645b41edc6a30cb2488b8889450b1f7dbee6",
+   "old_raw_sha256": "125790d9fe7910068375eb4ff02cb22d5a1493ee4a6ef11a786c53acbe70a9af",
+   "old_text_sha256": "0026be91603fd8f235c3e77b10a6645b41edc6a30cb2488b8889450b1f7dbee6",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 892
+  },
+  "science/moocore-0.3.2.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 81,
+   "key": "moocore-0.3.2.RECORD",
+   "new_raw_sha256": "fb382da4af9ef3b0910db1d9182b957a28403c571881d6e12a153d1b88bc4036",
+   "new_text_sha256": "3ace139e19bb5b90916f9c73c7f3ac9d96bf0d7607e7b2c6d3b84653c8c85e94",
+   "old_raw_sha256": "fb382da4af9ef3b0910db1d9182b957a28403c571881d6e12a153d1b88bc4036",
+   "old_text_sha256": "3ace139e19bb5b90916f9c73c7f3ac9d96bf0d7607e7b2c6d3b84653c8c85e94",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 88
+  },
+  "science/numpy-2.4.6.RECORD": {
+   "changed_rows": [
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=dSho8rX75CYX9PRY_9h6pW1Tje_aG68Xmcn-_WO_fnE",
+      "316"
+     ],
+     "old": [
+      "sha256=w4tvDjaz3IHpF6mvJnqQ2j178dXoqNVvVIceAkvY5fs",
+      "316"
+     ],
+     "path": "../../../bin/f2py"
+    },
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=r1PeuVwsGPoYdqrEjBhwckXCvJ2wz7sR89msddh0-qA",
+      "316"
+     ],
+     "old": [
+      "sha256=3TGhmOnaf0jUnWwDEPTm7yI7yMAjAqu8uKQuMuYBDZs",
+      "316"
+     ],
+     "path": "../../../bin/numpy-config"
+    }
+   ],
+   "explained_collisions": [],
+   "hashed_rows_checked": 1045,
+   "key": "numpy-2.4.6.RECORD",
+   "new_raw_sha256": "c95ca2131632164ac4b290f6871f291d44d1cccbc5174e7bd59f1e4d319dee62",
+   "new_text_sha256": "8f17ded4acf7ee95757e083a62ee609b570ba9b183d049d848ba148a75e9295b",
+   "old_raw_sha256": "a8dddc0436e2d02346df595e391bc07ee592977d473b678cf88cd2b0e6c1d633",
+   "old_text_sha256": "f9cec8b8ba1006d9fd3d4ab83feae32be8f7a99b01ececa7f19c20221b397185",
+   "problems": [],
+   "raw_identical": false,
+   "rows": 1533
+  },
+  "science/openpyxl-3.1.5.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 196,
+   "key": "openpyxl-3.1.5.RECORD",
+   "new_raw_sha256": "6140d75a8b5fe3e31553b5cfe275092919a5b8f98796462f9dcf6aaacdefb2bf",
+   "new_text_sha256": "2b7f886697d3afd17f12a98eb9386fad66d98f5fece698ce30abb925b74b24bd",
+   "old_raw_sha256": "6140d75a8b5fe3e31553b5cfe275092919a5b8f98796462f9dcf6aaacdefb2bf",
+   "old_text_sha256": "2b7f886697d3afd17f12a98eb9386fad66d98f5fece698ce30abb925b74b24bd",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 387
+  },
+  "science/packaging-26.3.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 29,
+   "key": "packaging-26.3.RECORD",
+   "new_raw_sha256": "d809e069eb5ed0248f046e18502bd4ccd13a417d8e1112079952ddf4433a213d",
+   "new_text_sha256": "194236f63fa503ef6bc832807d7f1a28f6b8c645a208880d557244ef4941adbc",
+   "old_raw_sha256": "d809e069eb5ed0248f046e18502bd4ccd13a417d8e1112079952ddf4433a213d",
+   "old_text_sha256": "194236f63fa503ef6bc832807d7f1a28f6b8c645a208880d557244ef4941adbc",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 52
+  },
+  "science/pandas-3.0.5.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 1522,
+   "key": "pandas-3.0.5.RECORD",
+   "new_raw_sha256": "96954a7ad93d07b06af1e5ddae5d01fbd5e4f76745cd3ae0d7740904fc186914",
+   "new_text_sha256": "0cf9ba06ee2488a8c75425c84415686ef5489a9e72feebb75f40d124bf574e98",
+   "old_raw_sha256": "96954a7ad93d07b06af1e5ddae5d01fbd5e4f76745cd3ae0d7740904fc186914",
+   "old_text_sha256": "0cf9ba06ee2488a8c75425c84415686ef5489a9e72feebb75f40d124bf574e98",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 2944
+  },
+  "science/pillow-12.3.0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 140,
+   "key": "pillow-12.3.0.RECORD",
+   "new_raw_sha256": "e461dc0d98542d21e42633fd14ad4d19463ba9ef2e8ffa41b28c1c2f0d3dd9e7",
+   "new_text_sha256": "d67571156a1abfdcb25fbb895cdd005a3d59c4d1a9c11f253febdd84419d1e93",
+   "old_raw_sha256": "e461dc0d98542d21e42633fd14ad4d19463ba9ef2e8ffa41b28c1c2f0d3dd9e7",
+   "old_text_sha256": "d67571156a1abfdcb25fbb895cdd005a3d59c4d1a9c11f253febdd84419d1e93",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 238
+  },
+  "science/pip-24.0.RECORD": {
+   "changed_rows": [
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=4De3CZSa89Bi7s7ApPVf5xkrXRjp0dLBD6BpSdJLmo4",
+      "325"
+     ],
+     "old": [
+      "sha256=dZGUaPcSiolN2ty4W3ir0zb4RU2xZOAiqlCV1FZhWUU",
+      "325"
+     ],
+     "path": "../../../bin/pip"
+    },
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=4De3CZSa89Bi7s7ApPVf5xkrXRjp0dLBD6BpSdJLmo4",
+      "325"
+     ],
+     "old": [
+      "sha256=dZGUaPcSiolN2ty4W3ir0zb4RU2xZOAiqlCV1FZhWUU",
+      "325"
+     ],
+     "path": "../../../bin/pip3"
+    },
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=4De3CZSa89Bi7s7ApPVf5xkrXRjp0dLBD6BpSdJLmo4",
+      "325"
+     ],
+     "old": [
+      "sha256=dZGUaPcSiolN2ty4W3ir0zb4RU2xZOAiqlCV1FZhWUU",
+      "325"
+     ],
+     "path": "../../../bin/pip3.11"
+    },
+    {
+     "kind": "declared",
+     "new": [
+      "sha256=EtCzPV1HGcSG65jK42uCJO7zOhjjTOo_q8vcC6Q8Btk",
+      "273525"
+     ],
+     "old": [
+      "sha256=eU0Dn_3yd8BH4m8sfVj4Glhl2KDrcCSg-sEWT-pNJ88",
+      "281617"
+     ],
+     "path": "pip/_vendor/certifi/cacert.pem"
+    }
+   ],
+   "explained_collisions": [],
+   "hashed_rows_checked": 528,
+   "key": "pip-24.0.RECORD",
+   "new_raw_sha256": "7373534cbd78f81ad9d1f18639f6f929872487addbed969c7373921e6ceca71a",
+   "new_text_sha256": "bb79cc4642bfbe8a70c998535d5e24326dc46743e48bbf2b88a55845523a4e06",
+   "old_raw_sha256": "fd4446fff5069cf2faa7a2396da8a584ead23b5d64b210dd50e597f3213fb874",
+   "old_text_sha256": "a50889fadbc82d0dbfcdf0a80712ca2e9f8500bf5b78298d84a77c5b839efb97",
+   "problems": [],
+   "raw_identical": false,
+   "rows": 1024
+  },
+  "science/platformdirs-4.12.3.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 18,
+   "key": "platformdirs-4.12.3.RECORD",
+   "new_raw_sha256": "f37653b599a7f9eaf77c28a3486384c1d647148095fa3b0b0c521dcbfb3c0c65",
+   "new_text_sha256": "3eba3c2695f62422e40c76466cecd43fb2add054bf3f8ad294cdb245fba3b7da",
+   "old_raw_sha256": "f37653b599a7f9eaf77c28a3486384c1d647148095fa3b0b0c521dcbfb3c0c65",
+   "old_text_sha256": "3eba3c2695f62422e40c76466cecd43fb2add054bf3f8ad294cdb245fba3b7da",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 31
+  },
+  "science/pycparser-3.0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 13,
+   "key": "pycparser-3.0.RECORD",
+   "new_raw_sha256": "422460c1a116078dd249b6fde592def7d049f04d33149ac8dbaf5425a185268f",
+   "new_text_sha256": "5192a85147780baa9341bf63a3b42e3b818d5c7ca219779bae4888f1bf78b6ab",
+   "old_raw_sha256": "422460c1a116078dd249b6fde592def7d049f04d33149ac8dbaf5425a185268f",
+   "old_text_sha256": "5192a85147780baa9341bf63a3b42e3b818d5c7ca219779bae4888f1bf78b6ab",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 21
+  },
+  "science/pymoo-0.6.2.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 344,
+   "key": "pymoo-0.6.2.RECORD",
+   "new_raw_sha256": "39e28ef36092960211c40e24138a42a242a4e67b184e4ce2245e345eeb11c3de",
+   "new_text_sha256": "633df478f7ce4559affac716e8f4b13b3bcd8a552e7da27bba539780e1fe1a50",
+   "old_raw_sha256": "39e28ef36092960211c40e24138a42a242a4e67b184e4ce2245e345eeb11c3de",
+   "old_text_sha256": "633df478f7ce4559affac716e8f4b13b3bcd8a552e7da27bba539780e1fe1a50",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 661
+  },
+  "science/pyparsing-3.3.3.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 23,
+   "key": "pyparsing-3.3.3.RECORD",
+   "new_raw_sha256": "c4c2f096bacdd7bab9d2eb3ab6642536b27f50652d799f56bbf7ac14e12d0af3",
+   "new_text_sha256": "c4acc104075f051ef5cdbf737bb7c31190df3e9e75c3689f191f14760a29486f",
+   "old_raw_sha256": "c4c2f096bacdd7bab9d2eb3ab6642536b27f50652d799f56bbf7ac14e12d0af3",
+   "old_text_sha256": "c4acc104075f051ef5cdbf737bb7c31190df3e9e75c3689f191f14760a29486f",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 41
+  },
+  "science/python-dateutil-2.9.0.post0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 25,
+   "key": "python-dateutil-2.9.0.post0.RECORD",
+   "new_raw_sha256": "2d07914d24c0e9ff27be7ab8be3924c0b036ccf24d7df1a50db22e10a8263e22",
+   "new_text_sha256": "ea009219f435165e7013386035f57b84d75e0676dec16cefcf99db3310324aa2",
+   "old_raw_sha256": "2d07914d24c0e9ff27be7ab8be3924c0b036ccf24d7df1a50db22e10a8263e22",
+   "old_text_sha256": "ea009219f435165e7013386035f57b84d75e0676dec16cefcf99db3310324aa2",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 44
+  },
+  "science/scipy-1.17.1.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 1426,
+   "key": "scipy-1.17.1.RECORD",
+   "new_raw_sha256": "4cd9d4db7fbf310e5d9f26a88bc5fd0aca93a95cf23a23f178287a3c7e3580a0",
+   "new_text_sha256": "b8ea386fea9f83a6696fb52817f71582fb1174192a306225bc87ea13177b1b64",
+   "old_raw_sha256": "4cd9d4db7fbf310e5d9f26a88bc5fd0aca93a95cf23a23f178287a3c7e3580a0",
+   "old_text_sha256": "b8ea386fea9f83a6696fb52817f71582fb1174192a306225bc87ea13177b1b64",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 2400
+  },
+  "science/seaborn-0.13.2.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 59,
+   "key": "seaborn-0.13.2.RECORD",
+   "new_raw_sha256": "df2fa7ae8360c56d2db59814663b816eaff8156f899ffc43a38b2626c01cdee6",
+   "new_text_sha256": "b5cce8a692a943b3e43ef2ff5eb9bc8ba5f385270817460962fb03b8b6c7eab8",
+   "old_raw_sha256": "df2fa7ae8360c56d2db59814663b816eaff8156f899ffc43a38b2626c01cdee6",
+   "old_text_sha256": "b5cce8a692a943b3e43ef2ff5eb9bc8ba5f385270817460962fb03b8b6c7eab8",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 114
+  },
+  "science/setuptools-79.0.1.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 515,
+   "key": "setuptools-79.0.1.RECORD",
+   "new_raw_sha256": "1502c7cf29900fe22505e616345266a0deb0330ad03b9bb8b4d07a82fdb997dc",
+   "new_text_sha256": "96f9fb80ff93050d980e9f489b3483c7e290aeae8d8e87ec4691380d69e8d642",
+   "old_raw_sha256": "1502c7cf29900fe22505e616345266a0deb0330ad03b9bb8b4d07a82fdb997dc",
+   "old_text_sha256": "96f9fb80ff93050d980e9f489b3483c7e290aeae8d8e87ec4691380d69e8d642",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 873
+  },
+  "science/six-1.17.0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 6,
+   "key": "six-1.17.0.RECORD",
+   "new_raw_sha256": "6eca8f3767a4e15a8317acec57d36e1248342e307b4a20bebbbfa713befaa539",
+   "new_text_sha256": "b4da9e24e598662bf65a3e2314bf54cb7d88a8cb29e42b5dfcb50d6bb746b777",
+   "old_raw_sha256": "6eca8f3767a4e15a8317acec57d36e1248342e307b4a20bebbbfa713befaa539",
+   "old_text_sha256": "b4da9e24e598662bf65a3e2314bf54cb7d88a8cb29e42b5dfcb50d6bb746b777",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 8
+  },
+  "science/wrapt-2.5.0.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 22,
+   "key": "wrapt-2.5.0.RECORD",
+   "new_raw_sha256": "1f984967b4e3e90ad6bfaf5901225a879abed84762fed828fa3e972bd9f688f2",
+   "new_text_sha256": "45ac0eb79f6c494ec65a01112053725fcb27c323ffaa340701f00affebf74de0",
+   "old_raw_sha256": "1f984967b4e3e90ad6bfaf5901225a879abed84762fed828fa3e972bd9f688f2",
+   "old_text_sha256": "45ac0eb79f6c494ec65a01112053725fcb27c323ffaa340701f00affebf74de0",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 37
+  },
+  "test_tools/iniconfig-2.3.0.dist-info.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 11,
+   "key": "iniconfig-2.3.0.dist-info.RECORD",
+   "new_raw_sha256": "f4f03ab270b3343a56dd8085d5e4395344066766e01aafaa46c9d79e985f5d87",
+   "new_text_sha256": "3d7deebfd20d2dd52356632074cb700264095e8f0ed223bcc8fb9f8e2bb1d547",
+   "old_raw_sha256": "f4f03ab270b3343a56dd8085d5e4395344066766e01aafaa46c9d79e985f5d87",
+   "old_text_sha256": "3d7deebfd20d2dd52356632074cb700264095e8f0ed223bcc8fb9f8e2bb1d547",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 16
+  },
+  "test_tools/pluggy-1.6.0.dist-info.RECORD": {
+   "changed_rows": [],
+   "explained_collisions": [],
+   "hashed_rows_checked": 15,
+   "key": "pluggy-1.6.0.dist-info.RECORD",
+   "new_raw_sha256": "4e521d5efdf38f58bc3f76f918a04c0f15a6a4d2ee1700953ad72f5ea6e13d1f",
+   "new_text_sha256": "1ffffc0adc26190e55196190e6e375996645f392994f8eda29cef85bbe23d1ed",
+   "old_raw_sha256": "4e521d5efdf38f58bc3f76f918a04c0f15a6a4d2ee1700953ad72f5ea6e13d1f",
+   "old_text_sha256": "1ffffc0adc26190e55196190e6e375996645f392994f8eda29cef85bbe23d1ed",
+   "problems": [],
+   "raw_identical": true,
+   "rows": 24
+  },
+  "test_tools/pygments-2.21.0.dist-info.RECORD": {
+   "changed_rows": [
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=KV1FoSHt45e7ZIVNjQ6CqYDacHXznegggRuZ01D3E2k",
+      "315"
+     ],
+     "old": [
+      "sha256=_RrArI06osazgbQYYRuAtfDBrTeZc_3xToixz0fuYP8",
+      "315"
+     ],
+     "path": "../../bin/pygmentize"
+    }
+   ],
+   "explained_collisions": [],
+   "hashed_rows_checked": 351,
+   "key": "pygments-2.21.0.dist-info.RECORD",
+   "new_raw_sha256": "e4163ffbd23fc1e7c4ad818dbe0e32eeea2ad6a69c3b3eee091995f7cf3144a2",
+   "new_text_sha256": "62734de9574edafd8942d543df3cbd503fd4ad3e70981637778add563426359e",
+   "old_raw_sha256": "2003430842cec5c34589bb7bfd78ac923c1b72bd8044f997eb72091b885ee9e5",
+   "old_text_sha256": "e7f18a8196b4815a975a11d8f042dceaab9dc0d206e4f334d34ca5de15cf47e5",
+   "problems": [],
+   "raw_identical": false,
+   "rows": 695
+  },
+  "test_tools/pytest-9.1.1.dist-info.RECORD": {
+   "changed_rows": [
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=Zs92ksqnYxAZ3h0xvruqBVi_EhenETcOjVtFHKDVD2A",
+      "331"
+     ],
+     "old": [
+      "sha256=CqH3ZhQT8hFuHHfMSUh3rMyh9xYzZwrQEWEOVhgFbDo",
+      "331"
+     ],
+     "path": "../../bin/py.test"
+    },
+    {
+     "kind": "wrapper",
+     "new": [
+      "sha256=Zs92ksqnYxAZ3h0xvruqBVi_EhenETcOjVtFHKDVD2A",
+      "331"
+     ],
+     "old": [
+      "sha256=CqH3ZhQT8hFuHHfMSUh3rMyh9xYzZwrQEWEOVhgFbDo",
+      "331"
+     ],
+     "path": "../../bin/pytest"
+    }
+   ],
+   "explained_collisions": [],
+   "hashed_rows_checked": 92,
+   "key": "pytest-9.1.1.dist-info.RECORD",
+   "new_raw_sha256": "5cf2a88b5c6e87ad559574974b2f6cb84498237c52394803feed74d639a479ad",
+   "new_text_sha256": "6a8bc71eba8b138efae85e0b9effc6770ad6bacabecdbd5446949b7a76a72287",
+   "old_raw_sha256": "fd1ff04ead3a920a8488083b77459a53867190e6138c887ef9805942cf4f5440",
+   "old_text_sha256": "b31faf6dcfe04c71ba4dae23c7910f2ea08606efbf56652b47c678c6377388f4",
+   "problems": [],
+   "raw_identical": false,
+   "rows": 174
+  }
+ },
+ "dists_with_changed_rows": [
+  "science/cffi-2.1.1.RECORD",
+  "science/fonttools-4.66.1.RECORD",
+  "science/numpy-2.4.6.RECORD",
+  "science/pip-24.0.RECORD",
+  "test_tools/pygments-2.21.0.dist-info.RECORD",
+  "test_tools/pytest-9.1.1.dist-info.RECORD"
+ ],
+ "mode": "records",
+ "observations": {
+  "science": {
+   "files_not_in_any_record": 0,
+   "note": "관측 — rc 판정에 쓰지 않는다 (옛 세대에 같은 관측이 없어 기준이 없다). 실행 경로 관련 (.pth .py .pyc .pyo .so .pyd · .so.<판>) 은 adoption_hold 로 올린다 — 결과 검토에서 처분하고, 일반 잉여 파일로 묵인하지 않는다",
+   "scanned": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/lib/python3.11/site-packages",
+   "unlisted": []
+  },
+  "test_tools": {
+   "files_not_in_any_record": 0,
+   "note": "관측 — rc 판정에 쓰지 않는다 (옛 세대에 같은 관측이 없어 기준이 없다). 실행 경로 관련 (.pth .py .pyc .pyo .so .pyd · .so.<판>) 은 adoption_hold 로 올린다 — 결과 검토에서 처분하고, 일반 잉여 파일로 묵인하지 않는다",
+   "scanned": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/pytest_t",
+   "unlisted": []
+  }
+ },
+ "problems": [],
+ "tool_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+ "wrapper_rows_changed": 13
+}

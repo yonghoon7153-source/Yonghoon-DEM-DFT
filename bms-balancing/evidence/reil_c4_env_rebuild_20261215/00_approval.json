@@ -1,0 +1,20 @@
+{
+ "approval_block": {
+  "checker_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+  "decision": "APPROVED",
+  "env_profile_sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
+  "gate_sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+  "harness_sha256": "6e811441b6b5ef1bc3426c62887228d863b08b314d585854bd4b7da660a063ae",
+  "kind": "C4ENV_REBUILD_EXECUTION",
+  "profile_sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+  "request": {
+   "path": "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v5_20261222.md",
+   "sha256": "19cc0b8ae670aa477fbc1e0c92c666bc17873e819a9176816159c428a4433224"
+  },
+  "request_commit": "8857ebcd3d95fc2704289655ab297c3bee977d5d",
+  "runner_sha256": "d3366812723a2d86cda4b3ee9cd6c11ad515fa51b2accccdcab23ae5cf65825a",
+  "user_text": "v5 실행 승인"
+ },
+ "approval_commit": "1b9d75b420c923a01559f36da5caa3ef4eeb7928",
+ "t0_utc": "2026-12-23T01:48:49.502Z"
+}
