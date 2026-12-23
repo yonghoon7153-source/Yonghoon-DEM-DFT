@@ -7680,6 +7680,76 @@ def test_ui_r2_node_map_lifecycle_search_and_minimap_invariants(tmp_path):
               r5P101AMalformedSafe = false;
             }
           }
+          // 6) R28b: 전역 activeDrawerRelease.detailSnapshot 비노출·샤드 캐시 재시도 무효화·kb_code 불일치 차단·geom_hash 재진입(닫힘/중첩탭/삭제/예외)·탭 재바인딩 재진입 차단!
+          {
+            let detFetch283f = 0;
+            const em283f = runEnv({
+              fetch: async (u) => {
+                if (u.includes("capital_re.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(geoMain)) };
+                if (u.includes("gyeonggi_dongs.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(gyeonggiDongs)) };
+                if (u.includes("seoul_dongs.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(seoulDongs)) };
+                const dm = u.match(/\/api\/re\/details\/(\d\d)\.json/);
+                if (dm) { detFetch283f++; return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(detailsByBkt[dm[1]])) }; }
+                return undefined;
+              },
+            });
+            await new Promise(r => setTimeout(r, 25));
+            await em283f.win.openReRegionDrawer(kb283, null, null, null);
+            const rel283f = em283f.win.__RE_STATE.activeDrawerRelease;
+            if (!rel283f || ("detailSnapshot" in rel283f)) r5P101AMalformedSafe = false;
+            const fBefore = detFetch283f;
+            const c283f = em283f.win.__RE_STATE.detailCache[kb283];
+            em283f.win.closeReRegionDrawer();
+            Object.defineProperty(c283f.dongs[0].complexes[0], "households", { configurable: true, enumerable: true, get() { throw new Error("r28b shard throw"); } });
+            await em283f.win.openReRegionDrawer(kb283, null, null, null);
+            const rb283f = em283f.doc.getElementById("re-drawer-retry");
+            if (!rb283f) r5P101AMalformedSafe = false;
+            else {
+              rb283f.dispatch("click");
+              await new Promise(r => setTimeout(r, 35));
+              if (em283f.doc.getElementById("re-drawer-retry") || detFetch283f <= fBefore) r5P101AMalformedSafe = false;
+            }
+            // kb_code mismatch during snapshot fails closed
+            const c283f2 = em283f.win.__RE_STATE.detailCache[kb283];
+            em283f.win.closeReRegionDrawer();
+            let kbRd283 = 0;
+            Object.defineProperty(c283f2, "kb_code", { configurable: true, enumerable: true, get() { return ++kbRd283 === 3 ? "1168000000" : kb283; } });
+            await em283f.win.openReRegionDrawer(kb283, null, null, null);
+            if (!em283f.doc.getElementById("re-drawer-retry") || em283f.win.__RE_STATE.getActiveDrawerDongs !== null) r5P101AMalformedSafe = false;
+            // Fresh open + throwing manifest count on Expand must be caught and render 0 polygons + retry
+            const rb283f2 = em283f.doc.getElementById("re-drawer-retry");
+            if (rb283f2) { rb283f2.dispatch("click"); await new Promise(r => setTimeout(r, 35)); }
+            const m283f = em283f.win.__RE_STATE.geo.meta.dong_manifest[kb283];
+            const origCnt283 = m283f.count;
+            Object.defineProperty(m283f, "count", { configurable: true, enumerable: true, get() { throw new Error("r28b manifest throw"); } });
+            let uncaughtExp283 = false;
+            try {
+              const eBtn283f = em283f.doc.querySelector("#re-drawer-minimap .re-mm-expand-btn");
+              if (eBtn283f) eBtn283f.dispatch("click");
+            } catch (_) {
+              uncaughtExp283 = true;
+            }
+            Object.defineProperty(m283f, "count", { configurable: true, enumerable: true, writable: true, value: origCnt283 });
+            const mm283f = em283f.doc.getElementById("re-drawer-minimap");
+            if (uncaughtExp283 || mm283f.querySelectorAll("path.re-dong-poly[data-admin-dong]").length !== 0 || !em283f.doc.getElementById("re-dongs-retry-btn")) {
+              r5P101AMalformedSafe = false;
+            }
+            // Tab rebinding close via saved[0].polys must stay closed with 0 leaked listeners
+            const map283f = isGg283 ? em283f.win.__RE_STATE.gyeonggiDongs : em283f.win.__RE_STATE.seoulDongs;
+            const saved283f = map283f[kb283];
+            const origP283f = saved283f[0].polys;
+            let tabClsFired = false;
+            Object.defineProperty(saved283f[0], "polys", {
+              configurable: true, enumerable: true,
+              get() { if (!tabClsFired) { tabClsFired = true; em283f.win.closeReRegionDrawer(); } return origP283f; },
+            });
+            const t1_283f = em283f.doc.querySelectorAll("#re-drawer-dong-tabs .re-dong-tab")[1];
+            if (t1_283f) t1_283f.dispatch("click");
+            em283f.resizeStage(1280, 760, 520);
+            if (!tabClsFired || !em283f.doc.getElementById("re-drawer").hidden || em283f.win.__RE_STATE.mmCleanup !== null || em283f.win.__RE_STATE.mmView !== null || (em283f.winL.get("resize")?.size || 0) !== 1) {
+              r5P101AMalformedSafe = false;
+            }
+          }
         }
       }
       // One-shot exception during theme listener registration (pre AND post-registration fault) + double-fault rollback recovery -> retry UI & subsequent drawer fetch auto-restores map!

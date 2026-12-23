@@ -3528,14 +3528,19 @@
     return false;
   }
 
-  // R28 (R27-P2-09): 배후 캐시 소유권 + 4필드 엄격 매니페스트 서명을 단일 검증기로 통일!
+  // R28 (R27-P2-09): 배후 캐시 소유권 + 4필드 엄격 매니페스트 서명을 단일 검증기로 통일(매니페스트 게터 내부 삭제까지 후행 재검증)!
+  let _activeDrawerSnapshot = null;
+  let _activeDrawerSnapshotKb = null;
+
   function isActiveDrawerDongsStillValid(kbCode, polys) {
     if (!kbCode || !polys) return false;
     if (!isPolysStillBackedByLiveCache(kbCode, polys)) return false;
     if (state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbCode) {
-      const curSig = getDongManifestSig(kbCode);
       const boundSig = state.activeDrawerRelease.manifestSig;
+      const curSig = getDongManifestSig(kbCode);
+      if (!state.activeDrawerRelease || state.activeDrawerRelease.kbCode !== kbCode) return false;
       if (!curSig || !boundSig || boundSig !== curSig) return false;
+      if (!isPolysStillBackedByLiveCache(kbCode, polys)) return false;
     }
     return true;
   }
@@ -3546,14 +3551,32 @@
     if (!effKb || !state.activeDrawerRelease || state.activeDrawerRelease.kbCode !== effKb) return false;
     const drawerEl = typeof document !== "undefined" ? document.getElementById("re-drawer") : null;
     if (drawerEl && drawerEl.hidden) return false;
+    const startReqSeq = state.drawerReqSeq;
     const liveActiveNow = typeof state.getActiveDrawerDongs === "function" ? state.getActiveDrawerDongs(effKb) : null;
     if (!liveActiveNow || isActiveDrawerDongsStillValid(effKb, liveActiveNow)) return false;
+    // 매니페스트 게터가 드로어를 닫았거나 다른 구로 전환했으면 재렌더를 중단!
+    if (
+      state.drawerReqSeq !== startReqSeq ||
+      (drawerEl && drawerEl.hidden) ||
+      !state.activeDrawerRelease ||
+      state.activeDrawerRelease.kbCode !== effKb
+    ) {
+      return false;
+    }
     if (typeof state.onDrawerDongCorrupt === "function") {
       try { state.onDrawerDongCorrupt(effKb); } catch (_) {}
     }
+    if (
+      state.drawerReqSeq !== startReqSeq ||
+      (drawerEl && drawerEl.hidden) ||
+      !state.activeDrawerRelease ||
+      state.activeDrawerRelease.kbCode !== effKb
+    ) {
+      return false;
+    }
     const mmNow = typeof document !== "undefined" ? document.getElementById("re-drawer-minimap") : null;
     const curDong = state.selectedDongName !== undefined ? state.selectedDongName : (fallbackDongName || null);
-    const detToUse = (state.activeDrawerRelease && state.activeDrawerRelease.detailSnapshot) || fallbackDetail;
+    const detToUse = (_activeDrawerSnapshotKb === effKb && _activeDrawerSnapshot) || fallbackDetail;
     if (mmNow && detToUse) {
       safeRenderDongMinimap(mmNow, detToUse, null, curDong);
     }
@@ -6529,6 +6552,12 @@
           : (typeof isPolysStillBackedByLiveCache === "function" && !isPolysStillBackedByLiveCache(initialKb, seoulDongPolys))) ||
         (initialBinding && typeof isDongBindingStillOwned === "function" && !isDongBindingStillOwned(initialBinding))
       );
+      if (isStaleRender()) {
+        if (typeof reconcileLiveDrawerOwnership === "function") {
+          reconcileLiveDrawerOwnership(initialKb, activeDongName, detail);
+        }
+        return;
+      }
       if (lostBeforeAttach) {
         if (state && typeof state.onDrawerDongCorrupt === "function") {
           try { state.onDrawerDongCorrupt(initialKb); } catch (_) {}
@@ -6540,6 +6569,7 @@
         return;
       }
     }
+    if (isStaleRender()) return;
     container.appendChild(svg);
 
     // P1-10 + P2-D: 동일 지역에서는 줌 배율(mmK)을 유지하되, 선택된 단지 핀이 확대 뷰 밖이면 최소 이동으로 가시 영역에 표시!
@@ -7188,8 +7218,12 @@
       expBtn.textContent = isExp ? "✕ 작게" : "⛶ 크게";
       expBtn.title = isExp ? "동 지도 기본 크기로 축소" : "동 지도 크게 확대해 보기";
       expBtn.addEventListener("click", () => {
-        // R19-P1-01 + R20-P1-01/P2-03 + R21-P1-01/P2-02 + R18-P1-02 + R27 (R26-P2-01/P2-04):
-        // 라이브 드로어 폴리곤 참조·4필드 매니페스트 서명 재검증 + detail 메타데이터 읽기 포함 전체 finally 소유권 정합화 + 재진입 세대 보존!
+        // R19-P1-01 + R20-P1-01/P2-03 + R21-P1-01/P2-02 + R18-P1-02 + R27 + R28:
+        // 사전 검증 전체를 try/finally로 보호하고, 매니페스트 게터 재진입(닫힘·전환·탭)·예외·소유권 변경을 일괄 차단!
+        const drawerElExp = typeof document !== "undefined" ? document.getElementById("re-drawer") : null;
+        const expReqSeq = state ? state.drawerReqSeq : 0;
+        const expSelGen = state ? (state.drawerSelectGen || 0) : 0;
+        const expEntryMmGen = state ? (state.mmRenderGen || 0) : 0;
         let kbRef = initialKb;
         if (!kbRef && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode) {
           kbRef = state.activeDrawerRelease.kbCode;
@@ -7197,43 +7231,17 @@
         if (!kbRef && detail) {
           try { kbRef = detail.kb_code || null; } catch (_) { kbRef = null; }
         }
-        let expPolys = state && typeof state.getActiveDrawerDongs === "function" && kbRef
-          ? state.getActiveDrawerDongs(kbRef)
-          : seoulDongPolys;
-        if (expPolys != null && kbRef && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbRef) {
-          const mmNow = state.geo && state.geo.meta && state.geo.meta.dong_manifest ? state.geo.meta.dong_manifest : null;
-          const mEntry = mmNow && mmNow[kbRef] && typeof mmNow[kbRef] === "object" && !Array.isArray(mmNow[kbRef]) ? mmNow[kbRef] : null;
-          const isStrictExpHash = (v) => typeof v === "string" && v.length > 0 && v === v.trim();
-          const curSigNow = (
-            mEntry &&
-            typeof mEntry.count === "number" && Number.isSafeInteger(mEntry.count) && mEntry.count > 0 &&
-            isStrictExpHash(mEntry.names_hash) &&
-            isStrictExpHash(mEntry.codes_hash) &&
-            isStrictExpHash(mEntry.geom_hash)
-          )
-            ? `${mEntry.count}|${mEntry.names_hash}|${mEntry.codes_hash}|${mEntry.geom_hash}`
-            : "";
-          const boundSig = state.activeDrawerRelease.manifestSig;
-          const backingStale = Boolean(
-            typeof isActiveDrawerDongsStillValid === "function"
-              ? !isActiveDrawerDongsStillValid(kbRef, expPolys)
-              : (typeof isPolysStillBackedByLiveCache === "function" && !isPolysStillBackedByLiveCache(kbRef, expPolys))
-          );
-          if (!curSigNow || !boundSig || boundSig !== curSigNow || backingStale) {
-            expPolys = null;
-            if (typeof state.onDrawerDongCorrupt === "function") {
-              try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
-            }
-          }
-        }
-        const next = !isExp;
-        if (state) state.minimapExpanded = next;
-        const preExpGen = state ? (state.mmRenderGen || 0) : 0;
-        const expectedExpGen = preExpGen + 1;
+        const isExpDrawerDead = () => Boolean(
+          (state && state.drawerReqSeq !== expReqSeq) ||
+          (drawerElExp && drawerElExp.hidden) ||
+          !state ||
+          !state.activeDrawerRelease ||
+          (kbRef && state.activeDrawerRelease.kbCode !== kbRef)
+        );
         let ok = false;
         let dTag = "";
         let dRid = null;
-        let postRenderGen = preExpGen;
+        let postRenderGen = expEntryMmGen;
         let wasSuperseded = false;
         const reconcileExpOwnership = () => {
           if (typeof reconcileLiveDrawerOwnership === "function") {
@@ -7262,6 +7270,42 @@
           }
         };
         try {
+          if (isExpDrawerDead()) {
+            wasSuperseded = true;
+            return;
+          }
+          let expPolys = state && typeof state.getActiveDrawerDongs === "function" && kbRef
+            ? state.getActiveDrawerDongs(kbRef)
+            : seoulDongPolys;
+          if (expPolys != null && kbRef && state && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbRef) {
+            const stillValid = typeof isActiveDrawerDongsStillValid === "function"
+              ? isActiveDrawerDongsStillValid(kbRef, expPolys)
+              : (typeof isPolysStillBackedByLiveCache === "function" && isPolysStillBackedByLiveCache(kbRef, expPolys));
+            if (
+              isExpDrawerDead() ||
+              (state && ((state.drawerSelectGen || 0) !== expSelGen || (state.mmRenderGen || 0) !== expEntryMmGen))
+            ) {
+              wasSuperseded = true;
+              return;
+            }
+            if (!stillValid) {
+              expPolys = null;
+              if (typeof state.onDrawerDongCorrupt === "function") {
+                try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
+              }
+            }
+          }
+          if (
+            isExpDrawerDead() ||
+            (state && ((state.drawerSelectGen || 0) !== expSelGen || (state.mmRenderGen || 0) !== expEntryMmGen))
+          ) {
+            wasSuperseded = true;
+            return;
+          }
+          const next = !isExp;
+          if (state) state.minimapExpanded = next;
+          const preExpGen = state ? (state.mmRenderGen || 0) : 0;
+          const expectedExpGen = preExpGen + 1;
           ok = safeRenderDongMinimap(container, detail, expPolys, activeDongName);
           postRenderGen = state ? (state.mmRenderGen || 0) : expectedExpGen;
           const isOwnInternalFallback = Boolean(
@@ -7269,7 +7313,7 @@
             postRenderGen === expectedExpGen + 1 &&
             state.mmLastFallbackFromGen === expectedExpGen
           );
-          if (state && postRenderGen !== expectedExpGen && !isOwnInternalFallback) {
+          if (isExpDrawerDead() || (state && postRenderGen !== expectedExpGen && !isOwnInternalFallback)) {
             wasSuperseded = true;
           }
           if (!wasSuperseded && kbRef && state && state.regionsReady && state.releaseTag && state.runId != null && typeof openRegionDrawer === "function") {
@@ -7280,14 +7324,14 @@
               dTag = "";
               dRid = null;
             }
-            if (state && state.mmRenderGen !== postRenderGen) {
+            if (isExpDrawerDead() || (state && state.mmRenderGen !== postRenderGen)) {
               wasSuperseded = true;
             }
           }
         } finally {
           reconcileExpOwnership();
         }
-        if (wasSuperseded) return;
+        if (wasSuperseded || isExpDrawerDead()) return;
         if (kbRef && dTag && dRid != null && state && state.regionsReady && state.releaseTag && state.runId != null && typeof openRegionDrawer === "function") {
           if (dTag !== String(state.releaseTag) || dRid !== Number(state.runId)) {
             const pend = state.activeDrawerPendingRefresh;
@@ -7605,30 +7649,43 @@
 
   function selectDongInDrawer(detail, seoulDongPolys, dongName, complexName, scrollToCard, focusTarget, knownKb) {
     const mySelGen = state ? (state.drawerSelectGen = (state.drawerSelectGen || 0) + 1) : 1;
+    const myReqSeq = state ? state.drawerReqSeq : 0;
+    const drawerElSel = typeof document !== "undefined" ? document.getElementById("re-drawer") : null;
     const isStaleSelect = () => Boolean(state && state.drawerSelectGen !== mySelGen);
     let kbRef = knownKb || (state.activeDrawerRelease && state.activeDrawerRelease.kbCode) || null;
     if (!kbRef && detail) {
       try { kbRef = detail.kb_code || null; } catch (_) {}
     }
     if (!kbRef && state.selectedKb) kbRef = state.selectedKb;
+    const isSelectDead = () => Boolean(
+      isStaleSelect() ||
+      (state && state.drawerReqSeq !== myReqSeq) ||
+      (drawerElSel && drawerElSel.hidden) ||
+      (state && state.activeDrawerRelease && kbRef && state.activeDrawerRelease.kbCode !== kbRef) ||
+      (state && !state.activeDrawerRelease && kbRef && state.selectedKb !== kbRef)
+    );
     let mmOk = false;
     let mmBox = null;
     let cardsBox = null;
     let tabsBox = null;
     let resolvedTarget = focusTarget || null;
     const reconcileSelectOwnership = () => {
-      if (reconcileLiveDrawerOwnership(kbRef, dongName, detail) && !isStaleSelect()) {
+      if (reconcileLiveDrawerOwnership(kbRef, dongName, detail) && !isSelectDead()) {
         mmOk = true;
       }
     };
     try {
+      if (isSelectDead()) return;
       // R18-P1-01 + R20-P1-01/P2-03 + R21-P1-01 + R25 (R24-P2-01) + R28 (R27-P2-09): 빈 서명·불일치 매니페스트·축출된 캐시 배열의 재렌더를 무조건 차단!
       if (seoulDongPolys != null && kbRef && state.activeDrawerRelease && state.activeDrawerRelease.kbCode === kbRef) {
-        if (!isActiveDrawerDongsStillValid(kbRef, seoulDongPolys)) {
+        const validInit = isActiveDrawerDongsStillValid(kbRef, seoulDongPolys);
+        if (isSelectDead()) return;
+        if (!validInit) {
           seoulDongPolys = null;
           if (typeof state.onDrawerDongCorrupt === "function") {
             try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
           }
+          if (isSelectDead()) return;
         }
       }
       // R18-P1-02 + R20-P1-01 + R27 (R26-P2-01/P2-03): 열린 드로어 탭·핀·재시도 콜백이 구 세대 상세를 렌더하려 하면 최신 세대로 재동기화!
@@ -7642,13 +7699,15 @@
           dTag = "";
           dRid = null;
         }
-        if (isStaleSelect()) return;
+        if (isSelectDead()) return;
         if (seoulDongPolys != null && !isActiveDrawerDongsStillValid(kbRef, seoulDongPolys)) {
+          if (isSelectDead()) return;
           seoulDongPolys = null;
           if (typeof state.onDrawerDongCorrupt === "function") {
             try { state.onDrawerDongCorrupt(kbRef); } catch (_) {}
           }
         }
+        if (isSelectDead()) return;
         if (dTag && dRid != null && (dTag !== String(state.releaseTag) || dRid !== Number(state.runId))) {
           const pend = state.activeDrawerPendingRefresh;
           const alreadyRefreshing = Boolean(pend && pend.kbCode === kbRef && pend.releaseTag === String(state.releaseTag) && pend.runId === Number(state.runId));
@@ -7705,7 +7764,7 @@
       }
       mmBox = document.getElementById("re-drawer-minimap");
       mmOk = mmBox ? safeRenderDongMinimap(mmBox, detail, seoulDongPolys, dongName) : false;
-      if (isStaleSelect()) return;
+      if (isSelectDead()) return;
       const postMmPolys = typeof state.getActiveDrawerDongs === "function" && kbRef
         ? state.getActiveDrawerDongs(kbRef)
         : seoulDongPolys;
@@ -7714,16 +7773,16 @@
         try {
           renderDongComplexCards(cardsBox, detail, postMmPolys, dongName, complexName, Boolean(scrollToCard), mySelGen, kbRef);
         } catch (_) {
-          if (!isStaleSelect()) {
+          if (!isSelectDead()) {
             cardsBox.innerHTML = '<div class="muted" style="padding:12px;font-size:12.5px;">대표 단지 카드를 초기화하지 못했습니다.</div>';
           }
         }
       }
-      if (isStaleSelect()) return;
+      if (isSelectDead()) return;
     } finally {
       reconcileSelectOwnership();
     }
-    if (isStaleSelect()) return;
+    if (isSelectDead()) return;
 
     // P1-10 + P1-01 + P1-04 (WCAG 2.4.11): DOM 갱신 직후 가시성을 확인해 비가시 요소 복귀·body 이탈 모두 원천 차단!
     if (resolvedTarget) {
@@ -7874,6 +7933,8 @@
       }
       state.mmRenderGen = (state.mmRenderGen || 0) + 1;
       state.drawerSelectGen = (state.drawerSelectGen || 0) + 1;
+      _activeDrawerSnapshot = null;
+      _activeDrawerSnapshotKb = null;
       state.minimapExpanded = false;
       state.mmView = null;
     }
@@ -8164,11 +8225,38 @@
     let safeDetail = null;
     try {
       safeDetail = snapshotDetailForDrawer(detail);
+      if (
+        !safeDetail ||
+        typeof safeDetail.kb_code !== "string" ||
+        safeDetail.kb_code.trim() !== String(kbCode) ||
+        !detailMatchesConfirmedRelease(safeDetail)
+      ) {
+        throw new Error("INVALID_DETAIL_SNAPSHOT");
+      }
     } catch (_) {
-      if (state.detailCache && Object.prototype.hasOwnProperty.call(state.detailCache, kbCode)) {
-        try { delete state.detailCache[kbCode]; } catch (__) {}
+      const regMetaSnap = state.regionsByCode && state.regionsByCode[kbCode];
+      const snapBkt = (regMetaSnap && typeof regMetaSnap.detail_bucket === "string" && regMetaSnap.detail_bucket) || md5Bucket16(kbCode);
+      if (state.shardCache && Object.prototype.hasOwnProperty.call(state.shardCache, snapBkt)) {
+        try { delete state.shardCache[snapBkt]; } catch (__) {}
+      }
+      const snapEpochs = state.shardEpoch || (state.shardEpoch = {});
+      const snapBusts = state.shardBust || (state.shardBust = {});
+      snapEpochs[snapBkt] = (snapEpochs[snapBkt] || 0) + 1;
+      snapBusts[snapBkt] = Date.now();
+      const snapMetaMap = state.detailCacheMeta || (state.detailCacheMeta = {});
+      if (state.detailCache && typeof state.detailCache === "object") {
+        Object.keys(state.detailCache).forEach((k) => {
+          const km = state.regionsByCode && state.regionsByCode[k];
+          const kbkt = (km && typeof km.detail_bucket === "string" && km.detail_bucket) || (snapMetaMap[k] && snapMetaMap[k].bucket) || md5Bucket16(k);
+          if (k === kbCode || kbkt === snapBkt) {
+            try { delete state.detailCache[k]; } catch (__) {}
+            try { delete snapMetaMap[k]; } catch (__) {}
+          }
+        });
       }
       if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) return;
+      _activeDrawerSnapshot = null;
+      _activeDrawerSnapshotKb = null;
       state.onDrawerDongCorrupt = null;
       state.activeDrawerRelease = null;
       state.activeDrawerDongRetrySeq = null;
@@ -8339,10 +8427,16 @@
       seq: mySeq,
       manifestSig: "",
       dongBinding: null,
-      detailSnapshot: detail,
     };
+    _activeDrawerSnapshot = detail;
+    _activeDrawerSnapshotKb = kbCode;
     const setActiveDrawerDongs = (binding, sig) => {
       const liveSig = getDongManifestSig(kbCode);
+      if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) {
+        activeSeoulPolys = null;
+        activeSeoulPolysSig = "";
+        return false;
+      }
       if (!binding || !liveSig || !isDongBindingStillOwned(binding)) {
         activeSeoulPolys = null;
         activeSeoulPolysSig = "";
@@ -8360,7 +8454,9 @@
       }
       return true;
     };
-    setActiveDrawerDongs(initDongBinding, initDongBinding ? getDongManifestSig(kbCode) : "");
+    const preInitSelGen = state.drawerSelectGen || 0;
+    setActiveDrawerDongs(initDongBinding);
+    if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden) return;
     state.onReleaseAdvanced = (nextTag, nextRunId) => {
       if (!state.activeDrawerRelease || state.activeDrawerRelease.seq !== mySeq || mySeq !== state.drawerReqSeq) return;
       if (drawer.hidden) return;
@@ -8600,21 +8696,50 @@
       tabsBox.querySelectorAll(".re-dong-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           const dn = btn.getAttribute("data-dong") || null;
+          const tabReqSeq = state.drawerReqSeq;
+          const tabSelGen = state.drawerSelectGen || 0;
+          const tabMmGen = state.mmRenderGen || 0;
+          const isTabDead = () => Boolean(
+            mySeq !== state.drawerReqSeq ||
+            state.drawerReqSeq !== tabReqSeq ||
+            drawer.hidden ||
+            !state.activeDrawerRelease ||
+            state.activeDrawerRelease.kbCode !== kbCode ||
+            (state.drawerSelectGen || 0) !== tabSelGen ||
+            (state.mmRenderGen || 0) !== tabMmGen
+          );
+          if (isTabDead()) return;
           state.peekDongKb = null;
           state.peekDongName = null;
           state.peekDongMsg = null;
           state.clearActivePeek = null;
-          // R18-P1-01 + R19-P1-01 + R20-P2-03 + R25 (R24-P2-01/P2-03) + R26 (R25-P2-03) + R28 (R27-P2-09): 전체 매니페스트 서명·바인딩 소유권 불일치 시 구 경계 즉시 폐기 + 단일 소유권 리졸버로 재바인딩!
+          // R18-P1-01 + R19-P1-01 + R20-P2-03 + R25 (R24-P2-01/P2-03) + R26 (R25-P2-03) + R28: 재진입(닫힘·전환·중첩탭·확대) 즉시 중단 + 매니페스트/캐시 정합화!
           if (activeSeoulPolys && !isActiveDrawerDongsStillValid(kbCode, activeSeoulPolys)) {
+            if (isTabDead()) {
+              reconcileLiveDrawerOwnership(kbCode, state.selectedDongName, detail);
+              return;
+            }
             setActiveDrawerDongs(null, "");
             ensureDrawerDongsRetryNote();
+          }
+          if (isTabDead()) {
+            reconcileLiveDrawerOwnership(kbCode, state.selectedDongName, detail);
+            return;
           }
           const isGgKb = kbCode.startsWith("41");
           const cacheMap = isGgKb ? state.gyeonggiDongs : state.seoulDongs;
           let curPolys = activeSeoulPolys;
           if (!curPolys && cacheMap) {
             const ownedTabBinding = resolveOwnedDongBinding(cacheMap, kbCode);
-            if (ownedTabBinding && setActiveDrawerDongs(ownedTabBinding, getDongManifestSig(kbCode))) {
+            if (isTabDead()) {
+              reconcileLiveDrawerOwnership(kbCode, state.selectedDongName, detail);
+              return;
+            }
+            if (ownedTabBinding && setActiveDrawerDongs(ownedTabBinding)) {
+              if (isTabDead()) {
+                reconcileLiveDrawerOwnership(kbCode, state.selectedDongName, detail);
+                return;
+              }
               curPolys = activeSeoulPolys;
               const slotEl = document.getElementById("re-dongs-fallback-slot");
               if (slotEl) slotEl.innerHTML = "";
@@ -8622,11 +8747,16 @@
               if (oldBtn && typeof oldBtn.remove === "function") oldBtn.remove();
             }
           }
+          if (isTabDead()) {
+            reconcileLiveDrawerOwnership(kbCode, state.selectedDongName, detail);
+            return;
+          }
           selectDongInDrawer(detail, curPolys, dn, null, false, { type: "dongTab", name: dn || "" }, kbCode);
         });
       });
     }
 
+    if (mySeq !== state.drawerReqSeq || ctrl.signal.aborted || drawer.hidden || (state.drawerSelectGen || 0) !== preInitSelGen) return;
     if (preserveState) {
       state.minimapExpanded = preSwapExpanded;
       state.mmView = preSwapMmView;
@@ -8709,6 +8839,8 @@
     state.drawerReqSeq += 1;
     state.mmRenderGen = (state.mmRenderGen || 0) + 1;
     state.drawerSelectGen = (state.drawerSelectGen || 0) + 1;
+    _activeDrawerSnapshot = null;
+    _activeDrawerSnapshotKb = null;
     state.onDrawerDongCorrupt = null;
     state.activeDrawerRelease = null;
     state.activeDrawerDongRetrySeq = null;

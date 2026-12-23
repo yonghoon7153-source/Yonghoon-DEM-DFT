@@ -1,8 +1,6 @@
 ﻿# run_re_daily.ps1 — 수도권 부동산 데스크 매일 10:10 KST 자동 수집·인박스 연동·빌드·배포
 # (Codex Dots가 10:00 KST경 Google Drive RE\inbox\YYYY-MM-DD\kei_realestate_YYYY-MM-DD.json 저장 후 자동 반영)
 $ErrorActionPreference = "Stop"
-$env:PYTHONUTF8 = "1"
-$env:PYTHONIOENCODING = "utf-8"
 
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
