@@ -39,7 +39,7 @@ def rel(a, b):
     return abs(a - b) / max(abs(b), 1e-300)
 
 
-def random_bed(seed, n=60, L=3.2, H=3.4, r=(0.40, 0.55), gap=0.45):
+def random_bed(seed, n=130, L=4.8, H=3.4, r=(0.40, 0.55), gap=0.45):
     """서로 너무 가깝지 않은 무작위 구 (반지름이 저마다 다르다)."""
     rng, out = random.Random(seed), {}
     while len(out) < n:
@@ -81,42 +81,39 @@ class Tessellation(unittest.TestCase):
         """부피 합 = 상자 · 칸마다 Σ A n = 0 · 어느 높이로 잘라도 투영 넓이의 합이 꼭 1."""
         for seed in (1, 2, 3):
             s = random_bed(seed)
-            c = F.tessellate(s, 3.2, 3.4)
+            c = F.tessellate(s, 4.8, 3.4)
             self.assertLess(c.checks["volume_closure"], 1e-12)
             self.assertLess(c.checks["cell_closure_max"], 1e-12)
             self.assertLess(c.checks["plate_area_closure"], 1e-12)
             self.assertEqual(c.checks["n_empty_cells"], 0)
             z = sorted(p[2] for p in s.values())
             for cut in (z[5] + 1e-6, z[20] + 1e-6, 1.7, z[-6] - 1e-6):
-                if self._splits(c, s, cut):
-                    self.assertAlmostEqual(F.cut_plane(c, s, cut, 3.2), 1.0, places=11)
-
-    @staticmethod
-    def _splits(c, s, cut):
-        return all(c.plate[i][0] == 0.0 or s[i][2] < cut for i in s) and all(c.plate[i][1] == 0.0 or s[i][2] > cut for i in s)
+                self.assertAlmostEqual(F.cut_plane(c, s, cut, 4.8), 1.0, places=11)
+            gone = c._replace(faces=[f for f in c.faces if f != max(c.faces, key=lambda f: f.area * abs(f.n[2]))])      # 면 하나를 빼면 어느 자름면에서든 드러난다
+            self.assertGreater(max(abs(F.cut_plane(gone, s, 0.5 * (a + b), 4.8) - 1.0) for a, b in zip(z, z[1:])), 1e-3)
 
     def test_a_big_sphere_takes_more(self):
         """한 구의 반지름만 키우면 그 칸만 커지고 부피 합은 그대로다."""
         s = random_bed(4)
-        a = F.tessellate(s, 3.2, 3.4)
+        a = F.tessellate(s, 4.8, 3.4)
         s2 = dict(s)
         s2[7] = s[7][:3] + (s[7][3] + 0.03,)
-        b = F.tessellate(s2, 3.2, 3.4)
+        b = F.tessellate(s2, 4.8, 3.4)
         self.assertGreater(b.volume[7], a.volume[7])
         self.assertTrue(all(b.volume[i] <= a.volume[i] + 1e-12 for i in s if i != 7))
 
     def test_periodic_images(self):
         """x · y 로 통째로 옮겨도 (상자를 넘어 감아도) 면의 넓이가 같다."""
         s = random_bed(5)
-        moved = {i: ((p[0] + 1.37) % 3.2, (p[1] + 2.91) % 3.2) + p[2:] for i, p in s.items()}
-        a, b = ({(f.i, f.j): f.area for f in F.tessellate(q, 3.2, 3.4).faces} for q in (s, moved))
+        moved = {i: ((p[0] + 1.37) % 4.8, (p[1] + 2.91) % 4.8) + p[2:] for i, p in s.items()}
+        a, b = ({(f.i, f.j): f.area for f in F.tessellate(q, 4.8, 3.4).faces} for q in (s, moved))
         self.assertEqual({k for k, x in a.items() if x > 1e-9}, {k for k, x in b.items() if x > 1e-9})
         self.assertLess(max(abs(a[k] - b.get(k, 0.0)) for k in a), 1e-11)
 
     def test_far_neighbours_are_not_missed(self):
         """큰 빈 곳이 있으면 먼 이웃까지 찾는다: 처음 거리를 아주 짧게 잡아도 같은 답."""
         s = {i: p for i, p in random_bed(6).items() if i % 3}
-        a, b = F.tessellate(s, 3.2, 3.4, reach=0.9), F.tessellate(s, 3.2, 3.4, reach=5.0)
+        a, b = F.tessellate(s, 4.8, 3.4, reach=0.9), F.tessellate(s, 4.8, 3.4, reach=5.0)
         self.assertLess(a.checks["volume_closure"], 1e-12)
         self.assertEqual([(f.i, f.j) for f in a.faces], [(f.i, f.j) for f in b.faces])
         self.assertLess(max(abs(x.area - y.area) for x, y in zip(a.faces, b.faces)), 1e-12)
@@ -124,19 +121,19 @@ class Tessellation(unittest.TestCase):
     @unittest.skipIf(AR is None, "scipy 가 없다")
     def test_equal_spheres_reproduce_the_sealed_tool(self):
         s = {i: p[:3] + (0.5,) for i, p in random_bed(7).items()}
-        mine = {(f.i, f.j): f.area for f in F.tessellate(s, 3.2, 3.4).faces if f.area > 1e-9}
-        old = AR.tessellate(np.array([s[i][:3] for i in sorted(s)]), 3.2, 3.2, 0.0, 3.4)
+        mine = {(f.i, f.j): f.area for f in F.tessellate(s, 4.8, 3.4).faces if f.area > 1e-9}
+        old = AR.tessellate(np.array([s[i][:3] for i in sorted(s)]), 4.8, 4.8, 0.0, 3.4)
         theirs = {(a + 1, b + 1): f["area"] for (a, b), f in old["faces"].items() if f["area"] > 1e-9}
         self.assertEqual(set(mine), set(theirs))
         self.assertLess(max(rel(mine[k], theirs[k]) for k in mine), 1e-9)
-        vol = F.tessellate(s, 3.2, 3.4).volume
+        vol = F.tessellate(s, 4.8, 3.4).volume
         self.assertLess(max(rel(vol[i + 1], float(v)) for i, v in enumerate(old["vol_hull"])), 1e-10)
 
     def test_bad_input_is_refused(self):
         s = random_bed(8)
-        for bad in ({}, {1: s[1]}, dict(s, **{3: (0.1, 0.1, float("nan"), 0.5)}), dict(s, **{3: (0.1, 0.1, 1.0, 0.0)}), dict(s, **{3: (0.1, 0.1, 9.0, 0.5)}), dict(s, **{3: s[4]})):
+        for bad in ({}, {1: s[1]}, {**s, 3: (0.1, 0.1, float("nan"), 0.5)}, {**s, 3: (0.1, 0.1, 1.0, 0.0)}, {**s, 3: (0.1, 0.1, 9.0, 0.5)}, {**s, 3: s[4]}):
             with self.assertRaises(F.FacesError, msg=len(bad)):
-                F.tessellate(bad, 3.2, 3.4)
+                F.tessellate(bad, 4.8, 3.4)
 
 
 class CircleInFace(unittest.TestCase):
@@ -157,7 +154,7 @@ class CircleInFace(unittest.TestCase):
 
     @unittest.skipIf(AR is None, "scipy 가 없다")
     def test_same_as_the_sealed_function(self):
-        for f in F.tessellate(random_bed(9), 3.2, 3.4).faces[:150]:
+        for f in F.tessellate(random_bed(9), 4.8, 3.4).faces[:150]:
             for r in (0.1, 0.3, 0.5, 0.9):
                 self.assertAlmostEqual(F.circle_inside(f.poly, r), AR.circle_polygon_area(r, np.array(f.poly)), places=12)
 
@@ -191,7 +188,7 @@ class Shares(unittest.TestCase):
         rows, _ = T.face_rows(self.c, self.s, [(f.i, f.j, f.d, 1.0, math.pi * 0.44 ** 2)])
         for r in rows:
             self.assertTrue(0.0 <= r["share"] <= 1.0)
-        big, _ = T.face_rows(F.tessellate(random_bed(3), 3.2, 3.4), random_bed(3), [(f.i, f.j, f.d, 1.0, 0.44) for f in F.tessellate(random_bed(3), 3.2, 3.4).faces])
+        big, _ = T.face_rows(F.tessellate(random_bed(3), 4.8, 3.4), random_bed(3), [(f.i, f.j, f.d, 1.0, 0.44) for f in F.tessellate(random_bed(3), 4.8, 3.4).faces])
         self.assertEqual(max(r["share"] for r in big), 1.0)
 
     def test_contact_without_a_face_is_counted(self):
@@ -220,7 +217,7 @@ class Shares(unittest.TestCase):
 class Table(unittest.TestCase):
     def setUp(self):
         self.s = random_bed(3)
-        self.c = F.tessellate(self.s, 3.2, 3.4)
+        self.c = F.tessellate(self.s, 4.8, 3.4)
         rng = random.Random(5)
         con = [(f.i, f.j, f.d, 1.0, rng.uniform(0.0, 0.3)) for f in self.c.faces if f.area > 0 and rng.random() < 0.6]
         self.rows, self.info = T.face_rows(self.c, self.s, con)
