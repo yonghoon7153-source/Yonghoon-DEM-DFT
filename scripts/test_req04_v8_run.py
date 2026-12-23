@@ -300,6 +300,16 @@ class Pool(Base):
 
 
 class Plan(unittest.TestCase):
+    def test_a_half_written_record_is_skipped(self):
+        """status 가 읽는 순간 마지막 줄이 쓰이는 중일 수 있다 → 온전한 마지막 줄을 쓴다."""
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "records.tsv"
+            for text, want in (("step\tphase\tP_top_MPa\n100\tpress_9\t1.5\n200\tpress_9\t2.", "1.5"), ("step\tphase\tP_top_MPa\n100\tpress_9\t1.5\n200\n", None), ("step\tphase\tP_top_MPa\n", None), ("step\tph", None), ("", None)):
+                p.write_text(text, encoding="utf-8")
+                self.assertEqual(V._last_record(Path(t)).get("P_top_MPa"), want, text)
+            p.unlink()
+            self.assertEqual(V._last_record(Path(t)), {})
+
     def test_nine_registered_beds(self):
         c = V.registered_case()
         self.assertEqual((c.N, c.L_um, c.stops, c.extra), (2112, 12.0, (10, 100, 400), (30, 200, 300)))

@@ -10,7 +10,8 @@
 1. 세션: `python3 scripts/make_req04_v8_block.py --check` 가 '그대로' 인지 보고 → `python3 scripts/make_req04_v8_block.py --seal "1저자 2026-12-24 … 비준"` → 커밋 · 원격에 올림.  글이나 도구를 한 글자라도 고쳤으면 먼저 `python3 scripts/make_req04_v8_block.py` 로 블록을 다시 만든다.
 2. 1저자: `v8_block.txt` 를 통째로 붙인다 (**점검만** · 약 3 분 · 침대 0).
 3. 1저자: `v8_start.txt` 의 start 줄을 한 번 친다 (날짜는 치는 날로).  봉인이 원격 가지에 없으면 시작하지 않는다.
-4. 다 끝나면 collect 줄 → 파일 하나 (약 25 MB [추정]) 와 지문 → 세션은 `python3 scripts/req04_v8_judge.py <그 파일>` 로 여기서 다시 센다.
+4. 다 끝나면 collect 줄 → 파일 하나 (약 30 MB [추정]) 와 지문 → 세션은 `python3 scripts/req04_v8_judge.py <그 파일>` 로 여기서 다시 센다.
+5. 기술 중지로 멈춘 침대는 스스로 다시 눌리지 않는다.  까닭을 고치고 1저자가 정한 뒤, 그 침대 폴더 (`out/beds/bedN`) 의 이름을 바꿔 두고 start 줄을 다시 친다.
 
 ## 2. 시험한 것
 

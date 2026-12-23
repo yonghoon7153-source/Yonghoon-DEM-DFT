@@ -299,11 +299,13 @@ def stop_all(out: Path) -> int:
 
 
 def _last_record(folder: Path) -> dict:
+    """온전한 마지막 기록 (쓰이는 중인 줄은 건너뛴다)."""
     try:
-        lines = (folder / "records.tsv").read_text(encoding="utf-8").splitlines()
-        return dict(zip(lines[0].split("\t"), lines[-1].split("\t"))) if len(lines) > 1 else {}
-    except OSError:
+        text = (folder / "records.tsv").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
         return {}
+    lines = [ln.split("\t") for ln in text[:text.rfind("\n") + 1].splitlines()]
+    return dict(zip(lines[0], lines[-1])) if len(lines) > 1 and len(lines[-1]) == len(lines[0]) else {}
 
 
 def show_status(out: Path) -> int:
