@@ -588,7 +588,7 @@ def _made_up_frames(plan_text, spec_text, inner_pct, base_hold):
     end, start = solid / area / (1 - whole / 100), solid / area / p["start_solid"]
     rows, speed, slow = [], -0.0594, None
     frame = lambda phase, h, lid_gpa, v: dict(steps=20 * (len(rows) + 1), phase=phase, lid_height_um=h, p_lid_gpa=lid_gpa, p_lid_max_gpa=lid_gpa, p_floor_gpa=lid_gpa - 0.0005, porosity=1 - solid / area / h, solid_fraction=solid / area / h * 0.99, lid_v=v,
-                                              p_inside_gpa=lid_gpa, e_kinetic=1e-9, unsolved=0, surface_points_lost=0, recolourings=len(rows) // 5)
+                                              p_inside_gpa=lid_gpa, e_kinetic=1e-9, unsolved=0, surface_points_lost=0, pairs_without_surface_points=0, recolourings=len(rows) // 5)
     for i in range(60):
         rows.append(frame("load", start + (end - start) * (i + 1) / 60, p["target_gpa"] * ((i + 1) / 58) ** 3, speed * (1.0 if slow is None else lid["slow_factor"])))
         if slow is None and rows[-1]["p_lid_gpa"] >= lid["slow_at"] * p["target_gpa"]:
@@ -744,8 +744,12 @@ class Lanes(Temp):
         (folder / "jobs.txt").write_text("1 1 t -\n")
         code, said = self.call("pack back.tgz" + (" --partial" if look else ""), folder=folder)
         self.assertEqual(code, 0, said)
-        with mock.patch.object(jd.mk, "plan", lambda tiny=None: json.loads((folder / "plan.json").read_text())):
+        with self.plan_of(folder):
             return jd.Return(folder / "back.tgz", look=look)
+
+    def plan_of(self, folder):
+        """The plan of this folder in the place of the one of the block; the other variant is not it."""
+        return mock.patch.object(jd.mk, "plan", lambda tiny=None, firm=False: dict(json.loads((folder / "plan.json").read_text()), **(dict(variant="the other one") if firm else {})))
 
     ALL = {f"mu05_y{y}_{k}" for y in (33, 40) for k in ("p1", "p2", "p3")} | {f"confirm_{k}" for k in ("p1", "p2", "p3")} | {"mu00_y40_p1", "mu00_y49_p1", "q_cells12", "q_cells16", "q_side10", "q_side20", "q_height20", "q_slow", "q_hold2"}
 
@@ -797,7 +801,7 @@ class Lanes(Temp):
         for i in range(40):
             q = self.start("lane 1", job=100 + i)
             try:
-                said = q.communicate(timeout=1.7)[0]
+                said = q.communicate(timeout=1.2 + 0.35 * (i % 6))[0]                                       # at different moments, whatever the speed of the machine
             except subprocess.TimeoutExpired:
                 q.terminate()
                 said = q.communicate(timeout=60)[0]
@@ -1033,7 +1037,7 @@ class Lanes(Temp):
             names = tf.getnames()
         self.assertFalse([n for n in names if n.endswith((".npz", ".jsonl"))])
         self.assertTrue({"plan.json", "MANIFEST.json", "SHA256SUMS", "out/readings/mu05_y33_p1.json", "out/curves/mu05_y33_p1.csv", "out/beds/mu05_y33_p1.json", "out/claims/mu05_y33_p1.1/end.json"} <= set(names))
-        with mock.patch.object(jd.mk, "plan", lambda tiny=None: json.loads((self.here / "plan.json").read_text())), self.assertRaises(jd.Refused) as c:
+        with self.plan_of(self.here), self.assertRaises(jd.Refused) as c:
             jd.Return(self.here / "back.tgz")
         self.assertIn("NOT_FINISHED", str(c.exception))
         (self.here / "out/logs/mu05_y33_p1.1.log").write_text(f"at {self.here}/x by acct1234 on nodeX7\n")
@@ -1087,6 +1091,34 @@ def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=N
         if rn.pack(target, partial=True):
             raise AssertionError(said.getvalue())
     return target
+
+
+class LostPoints(unittest.TestCase):
+    """Surface points that have left their grain tell no node anything any more.  The engine stops a run at one in a thousand; the plan lets more go, counts them and tells."""
+
+    class Engine:
+        """As much of the engine as the guard looks at."""
+
+        def __init__(self, lost, marks=5544):
+            self.n_lost, self.n_mark = {None: lost}, marks
+
+        def frame(self):
+            if self.n_lost[None] > 1e-3 * self.n_mark:
+                raise RuntimeError(f"SURFACE_POINTS_LOST: {self.n_lost[None]} of {self.n_mark}")
+            return dict(surface_points_lost=self.n_lost[None], p_floor_gpa=0.25)
+
+    def test_counted_up_to_the_share_of_the_plan(self):
+        eng = types.SimpleNamespace(Engine=type("E", (self.Engine,), {}))
+        rn.count_lost(eng, mk.plan()["lost_share"])
+        for lost in (0, 5, 6, 166):
+            self.assertEqual(eng.Engine(lost).frame(), dict(surface_points_lost=lost, p_floor_gpa=0.25))
+        with self.assertRaises(RuntimeError) as c:
+            eng.Engine(167).frame()
+        self.assertEqual(str(c.exception), "SURFACE_POINTS_LOST: 167 of 5544")                                  # beyond it the engine stops as always, with the true number
+
+    def test_the_text_names_the_share(self):
+        self.assertEqual([mk.plan(firm=q)["lost_share"] for q in (False, True)], [0.03, 0.03])
+        self.assertIn("겉면 점을 백에 셋 넘게 잃음", (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8"))
 
 
 class Speed(Temp):
@@ -1217,6 +1249,22 @@ class Judge(Temp):
         self.refused(lambda f: f["out/beds/mu05_y33_p1.json"]["parts"][0]["settings"].update(servo_kp=2.0), "OTHER_SETTINGS", "servo_kp", firm=True)
         with mock.patch("sys.stdout", io.StringIO()), mock.patch("sys.stderr", io.StringIO()):
             self.assertEqual([jd.main([str(one)]), jd.main([str(two), "--firm"]), jd.main([str(two)]), jd.main([str(one), "--firm"])], [0, 0, 2, 2])
+
+    def test_holes_in_contacts_are_told(self):
+        """Lost points that are spread do no harm; a contact that has lost its middle does (trial.md 4-6).  Its nodes find no surface point in reach: the mean number of such pairs per frame, in
+        the first and in the last 10,000 steps of the hold."""
+        def hole(f):
+            lines = f["out/curves/mu05_y33_p1.csv"].splitlines()
+            at = lines[0].split(",").index("pairs_without_surface_points")
+            for i in range(-400, 0):
+                q = lines[i].split(",")
+                lines[i] = ",".join(q[:at] + ["24"] + q[at + 1:])
+            f["out/curves/mu05_y33_p1.csv"] = "\n".join(lines) + "\n"
+        t = made_up_return(self.d, hole)
+        text = jd.report(jd.Return(t), t).split("### 겉면 점")[1].split("###")[0]
+        row = lambda run: next(q for q in text.splitlines() if q.startswith(f"| {run} |"))
+        self.assertTrue(row("mu05_y33_p1").endswith("→ 19.2 |"), row("mu05_y33_p1"))
+        self.assertTrue(row("mu05_y40_p1").endswith("| 0.0 → 0.0 |"), row("mu05_y40_p1"))
 
     def test_every_order_in_which_the_cards_may_have_worked(self):
         """The arm without friction may be far ahead when the other one ends early; checks may be done before the confirmation: all of it had been asked for."""
@@ -1987,6 +2035,33 @@ class Press(Temp):
         said, code = self.press(one, longer)                                                                 # asked once more: nothing is computed, only read
         self.assertEqual((code, len(json.loads((one / "out/beds/q.json").read_text())["parts"])), (0, 2), said[-800:])
 
+    def test_lost_surface_points_with_the_real_engine(self):
+        """Three of two grains' surface points put where their grain is out of reach.  The bare engine stops; the runner counts them and goes on."""
+        code = """
+import sys, json
+sys.path.insert(0, %r)
+import numpy as np, suyoung_3d_engine_v2 as eng, suyoung_3d_stage3_run as rn
+eng.start('cpu', threads=1)
+out = []
+for guard in (False, True):
+    bed = eng.bed_from_bodies([eng.Sphere((1.0, 1.0, 0.6), 0.5, 0), eng.Sphere((1.0, 1.0, 1.7), 0.5, 0)], materials=(eng.material_se(),), friction=[[0.5]], box_um=(2.0, 2.0, 4), cells_per_um=4, lid_um=2.4)
+    sim = eng.Engine(bed, contact_rule='simultaneous', touch_rule='local_gap', wall_touch_rule='local_gap', n_colours=(2,), list_fraction=2.0, transfer='double')
+    m = sim.mx.to_numpy()
+    m[:3, 2] += 0.8
+    sim.mx.from_numpy(m)
+    if guard:
+        rn.count_lost(eng, 0.05)
+    sim.run(20, 0.0, lambda z, v: z, [])
+    try:
+        out.append(sim.frame()['surface_points_lost'])
+    except eng.EngineStop as stop:
+        out.append(str(stop).split(':')[0])
+print(json.dumps(out))
+""" % str(HERE)
+        r = subprocess.run([sys.executable, "-B", "-c", code], env=dict(os.environ, TI_FAST_MATH="0", TI_OFFLINE_CACHE_FILE_PATH=str(Path(tempfile.gettempdir()) / "stage3_test_cache")), capture_output=True, text=True, timeout=300)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        self.assertEqual(json.loads(r.stdout.splitlines()[-1]), ["SURFACE_POINTS_LOST", 3])
+
     def test_the_engine_is_left_as_it_is(self):
         """The same bed through the engine alone, with a hold of the same length.  With a servo that looks at the last frame alone, as the engine's does, every number of every frame is the
         same.  With the running mean of the plan it is every number of the pressing, and of the first frame of the hold, whose speed the last frame of the pressing has set."""
@@ -2193,7 +2268,7 @@ def main():
         KEEP = str(Path(argv[at + 1]).resolve())
         del argv[at:at + 2]
     if SELFTEST and len(argv) == 1:
-        argv += ["Plan", "Walk", "StandStill", "Reading", "Speed", "Judge", "Blocks"]
+        argv += ["Plan", "Walk", "StandStill", "Reading", "LostPoints", "Speed", "Judge", "Blocks"]
     unittest.main(argv=argv, verbosity=1)
 
 

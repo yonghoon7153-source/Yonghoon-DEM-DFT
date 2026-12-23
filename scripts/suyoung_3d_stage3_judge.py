@@ -240,6 +240,13 @@ def report(r, tgz=None):
         lost = 100 * window[-1]["surface_points_lost"] / r.json(f"out/beds/{q['engine_name']}.json")["surface_points"]
         out += (f"| {run} | {s['mu']:g} · {s['sy']:g} · {s['pack']} · {s['cells']} | {q['inner_pct']:.2f} | {q['whole_pct']:.2f} | {q['solid_fraction']:.4f} | {q['beyond_floor_pct']:.2f} · {q['beyond_lid_pct']:.2f} | {q['height_um']:.3f} | "
                 f"{t.get('lid_mpa', math.nan):.1f} · {t.get('floor_mpa', math.nan):.1f} | {q['steps_hold']:,} | {(q['slowed'] or {}).get('porosity_pct', math.nan):.1f} | {most:.0f} | {unsolved:.1f} | {lost:.3f} |\n")
+    out += ("\n### 겉면 점\n\n잃은 점이 닿은 면에 흩어져 있으면 침대가 달라지지 않는다.  한 닿은 면에 몰려 구멍이 나면 두 알갱이가 그 자리에서 파고들어 기공이 낮게 읽힌다 (`trial.md` §4-6).  구멍이 나면 '겉면 점이 없는 쌍' 이 는다.\n\n"
+            "| 런 | 잃은 몫 (%) | 겉면 점이 없는 쌍 (프레임마다 · 유지의 처음 1 만 걸음 → 마지막 1 만 걸음) |\n|---|---|---|\n")
+    for run, q in r.read.items():
+        hold = [f["pairs_without_surface_points"] for f in r.curve(q["engine_name"]) if f["phase"] == "hold"]
+        n = min(p["still"]["steps"] // 20, len(hold))
+        share = 100 * r.curve(q["engine_name"])[-1]["surface_points_lost"] / r.json(f"out/beds/{q['engine_name']}.json")["surface_points"]
+        out += f"| {run} | {share:.3f} | {sum(hold[:n]) / n:.1f} → {sum(hold[-n:]) / n:.1f} |\n"
     early = [f"{run} {q['early']}" for run, q in r.read.items() if q["early"]]
     if early:
         out += "\n- 기공이 5 %p 내려가기 전에 30 MPa 를 넘은 프레임 (느슨한 침대의 부딪힘 · 엔진의 규칙대로 판은 그대로 빨랐다): " + " · ".join(early) + "\n"
