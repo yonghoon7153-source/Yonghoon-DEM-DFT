@@ -267,6 +267,11 @@ class Walk(unittest.TestCase):
         self.assertEqual(rn.between(0.33, 11.5, 0.40, 13.5, 11.5), 0.33)
         self.assertEqual(rn.between(0.33, 11.5, 0.40, 11.5, 11.5), float(f"{math.sqrt(0.33 * 0.40):.3g}"))                    # both exactly there: the middle of the two
 
+    def test_near_means_near_in_log_yield(self):
+        """0.364 lies between 0.33 and 0.40 nearer to 0.33 on a ruler, nearer to 0.40 in log(yield)."""
+        w = rn.walk(self.p, {f"mu05_y{y}_{k}": dict(porosity_pct=v) for y, v in ((33, 9.5), (40, 13.42)) for k in ("p1", "p2", "p3")})
+        self.assertEqual((w["value_gpa"], w["nearest_gpa"]), (0.364, 0.40))
+
     def test_both_ends_of_the_grid(self):
         w, order = self.go(self.usual(0.15, zero=0.43))
         self.assertEqual((w["ending"], w["value_gpa"]), ("NOT_REACHED", None))
@@ -1142,9 +1147,13 @@ class Judge(Temp):
             f[f"out/readings/{name}.json"] = made_up_reading(p, spec, name, frames, report, profile, r["plan_sha256"])
         self.refused(held_on, "OTHER_LID_PROGRAM", "stood still before")
 
-        def not_twice(f):
-            f["out/readings/mu05_y33_p1.json"]["steps_hold"] += 20
-        self.refused(not_twice, "FRAMES_MISSING")
+        def not_twice(f):                                                                                     # a longer hold, whole in itself, but not twice that of its run
+            spec, sha = f["out/runs/q_hold2.json"]["spec"], f["out/readings/q_hold2.json"]["plan_sha256"]
+            frames, report, profile = made_up_frames(json.loads(f["plan.json"]), spec, made_up_answer(spec), 10020)
+            f["out/curves/q_hold2.csv"] = rn.curve_text(frames)
+            f["out/beds/q_hold2.json"]["parts"][0].update(schedule=report, last_step=frames[-1]["steps"])
+            f["out/readings/q_hold2.json"] = made_up_reading(json.loads(f["plan.json"]), spec, "q_hold2", frames, report, profile, sha)
+        self.refused(not_twice, "OTHER_LID_PROGRAM", "20040 steps of hold, twice 10000 wanted")
 
     def test_the_reading_is_made_once_more(self):
         self.refused(lambda f: f["out/readings/confirm_p2.json"].update(inner_pct=11.6), "READING_DIFFERS")
