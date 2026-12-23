@@ -34,7 +34,7 @@ cp "$REPO/$I"/* "$B0/src/$I/"; REAL_PP=$(sha256sum < "$REPO/$I/PSEUDO_SHA256" | 
 sed -i -e "s/^[0-9a-f]\{64\}  P\.pbe/$(sha256sum < "$B0/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF" | cut -c1-64)  P.pbe/" \
        -e "s/^[0-9a-f]\{64\}  cl_pbe/$(sha256sum < "$B0/pseudo/cl_pbe_v1.4.uspp.F.UPF" | cut -c1-64)  cl_pbe/" "$B0/src/$I/PSEUDO_SHA256"
 MOCK_PP=$(sha256sum < "$B0/src/$I/PSEUDO_SHA256" | cut -c1-64)
-cp "$REPO/tools/wad/run_gb_sep_ibb.sbatch" "$B0/src/tools/wad/"; cp "$REPO/tools/lib/qe_gpu_runtime.sh" "$B0/src/tools/lib/"; cp "$REPO/tools/electronic/watch_qe_chain_ibb.sh" "$B0/src/tools/electronic/"
+cp "$REPO/tools/wad/run_gb_sep_ibb.sbatch" "$B0/src/tools/wad/"; cp "$REPO/tools/lib/qe_gpu_runtime.sh" "$REPO/tools/lib/job_collect.py" "$B0/src/tools/lib/"; cp "$REPO/tools/electronic/watch_qe_chain_ibb.sh" "$B0/src/tools/electronic/"
 python3 -B - "$REPO/db/governance/decisions.json" "$DEC" > "$B0/src/db/governance/decisions.json" <<'PY' || { echo "⛔ 진짜 원장에 이 결정이 하나로 있지 않다"; exit 2; }
 import json, sys                                                  # 진짜 원장의 그 항목 그대로 (열쇠 이름이 바뀌면 여기서 안다)
 d = [x for x in json.load(open(sys.argv[1], encoding="utf-8"))["decisions"] if sys.argv[2] in x.values()]
@@ -169,7 +169,18 @@ c17() {  # 문서의 '붙일 줄' 그대로 — 스크립트를 가지에서 받
       bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; RC=$?; }
   line "$L"; chk "c17 지문이 다르면 내지 않는다" bash -c '[ "$1" -ne 0 ] && [ "$2" = 0 ] && grep -qF "지문이 다르다 — 내지 않았다" "$3" && ! grep -q "== ①" "$3"' _ "$RC" "$(nsb)" "$CUR/out.txt"
   line "${L/$S/$N}"; chk "c17 문서의 붙일 줄로 제출까지" good 14-00:00:00; }
-ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17"
+c18() {  # 돌린 뒤 문서의 '결과 올리기' 줄 그대로 → 원격에서 받아 판독까지
+  local L D N; L=$(awk '/^```bash$/ { f = 1; next } /^```$/ { f = 0 } f' "$DOC" | grep job_collect.py); mk_case c18; paste "${1:-}"; [ "$RC" = 0 ] || { chk "c18 제출" false; return; }
+  up() { ( cd "$H" && env -i HOME="$H" USER=tester PATH="$PTH" LANG="${2:-C.UTF-8}" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1 MOCK_NOW="${3:-}" bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; }
+  [ "$(printf '%s\n' "$L" | wc -l)" = 1 ] || { chk "c18 결과 올리기 줄이 하나" false; return; }
+  up "$L"; chk "c18 잡 폴더가 없으면 멈춘다" bash -c 'grep -qF "잡 폴더가 하나여야 한다" "$1" && grep -qF "화면을 그대로 보내" "$1"' _ "$CUR/out.txt"
+  ( cd "$H" && tk_run_job "$CUR/mock/sbatch_argv.1" 510001 "$CUR/run.log" ); printf 'log\n' > "$H/work/ibb_jobs/gbxslab_510001.log"
+  up "$L" C.UTF-8 RUNNING; chk "c18 아직 큐에 있으면 멈춘다" has "아직 큐에 있다 (RUNNING)"
+  up "$L" C; chk "c18 올렸다 (글자판 C · Slurm 기록 폴더 옆 .log 는 안 걸린다)" bash -c 'grep -qF "✅ 올렸다" "$1" && ! grep -q "⛔" "$1" && ! grep -qF "$2" "$1"' _ "$CUR/out.txt" "$H"
+  git clone -q "file://$CUR/origin.git" "$CUR/got"; D=$CUR/got/db/raw/dem_req03_gb_xslab_2026_12_23/gbxslab_510001
+  python3 -B "$REPO/tools/wad/gb_xie_slab_control.py" read --dir "$D" --input "$REPO/$I" --json "$CUR/read.json" > "$CUR/read.txt" 2>&1; chk "c18 올라간 폴더를 판독 도구가 읽는다" grep -q "설정은 맞다" "$CUR/read.txt"
+  N=$(git -C "$CUR/origin.git" rev-parse "$BR"); up "$L"; chk "c18 다시 붙이면 아무것도 안 한다" bash -c 'grep -qF "이미 올라가 있다" "$1" && [ "$(git -C "$2" rev-parse "$3")" = "$4" ]' _ "$CUR/out.txt" "$CUR/origin.git" "$BR" "$N"; }
+ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18"
 
 if [ "${1:-}" = --mutate ]; then
   MT=(); MO=(); MN=(); mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); }

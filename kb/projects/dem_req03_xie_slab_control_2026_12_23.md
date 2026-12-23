@@ -36,6 +36,17 @@ set +H; M=$HOME/work/Yonghoon-DEM-DFT; S=$HOME/work/submit_gbxslab.sh; git -C $M
 watch -n 30 'squeue -u "$USER"; KIND="Xie 판 대조" VERDICT=none bash $HOME/work/gbxslab_tools/tools/electronic/watch_qe_chain_ibb.sh <JOBID>'
 ```
 
+### 끝난 뒤 — 결과 올리기 (한 번 · 맨 끝에 GitHub 아이디와 토큰을 묻는다)
+
+감시 화면에 두 판이 다 끝난 것이 보이면 (또는 큐에서 사라지면) 붙인다. 다시 붙여도 된다 (같은 내용이면 아무것도 안 한다).
+
+```bash
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; C=$HOME/work/job_collect.py; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/lib/job_collect.py > $C && echo "542c25c817d5858cad9e6c8f452bc69a4185aee3286249c07d1ff6d56f824dcb  $C" | sha256sum -c --quiet - && python3 -I $C --src $HOME/work/ibb_jobs/gbxslab_*/ --dest db/raw/dem_req03_gb_xslab_2026_12_23 --seal 4631ab932e916e7cd366229586827c6ed67deab52fd97a01e912927f85386e56 --repo $M || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (계산 결과는 그대로 있다)"
+```
+
+- 도구 `tools/lib/job_collect.py`: 끝났는지 (done.txt · 큐) 와 입력 봉인을 보고 → 출력을 골라 홈 폴더 · 계정 · 컴퓨터 이름 · IP 를 가리고 → 따로 짠 누출 검사 → 가지 끝에 새 폴더 하나만 더한 커밋을 만들어 올린다. 저장소 사본의 작업 폴더는 안 건드린다.
+- 자리: `db/raw/dem_req03_gb_xslab_2026_12_23/gbxslab_<JOBID>/` (입력 봉인 SHA256SUMS 는 글자 그대로 · 원본 지문 = RAW_SHA256SUMS · 올린 글 지문 = COLLECT.json). 잡이 멈췄어도 올라간다 (Slurm 기록을 같이 담는다).
+
 ## 2. 무엇을 재나
 
 | 면 | 판 (저자 구조 · 우리 설정으로 새로) | 입계 (이미 있는 우리 값 · 저자 구조 그대로) | 저자 총에너지로 다시 낸 W_ad |
@@ -58,4 +69,3 @@ watch -n 30 'squeue -u "$USER"; KIND="Xie 판 대조" VERDICT=none bash $HOME/wo
 
 - 차이가 0.05 를 넘으면 까닭 (유사퍼텐셜 · 컷오프 · k) 까지는 못 가른다.
 - 110 은 없다 (판 104 원자 · 한 장에 안 든다). 110 의 설정 점검이 걸리면 따로 정한다.
-- 끝난 뒤 회수하는 줄은 아직 없다 — 잡이 끝나기 전에 만들어 이 문서에 적는다.
