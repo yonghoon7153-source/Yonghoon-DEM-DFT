@@ -588,7 +588,7 @@ def _made_up_frames(plan_text, spec_text, inner_pct, base_hold):
     end, start = solid / area / (1 - whole / 100), solid / area / p["start_solid"]
     rows, speed, slow = [], -0.0594, None
     frame = lambda phase, h, lid_gpa, v: dict(steps=20 * (len(rows) + 1), phase=phase, lid_height_um=h, p_lid_gpa=lid_gpa, p_lid_max_gpa=lid_gpa, p_floor_gpa=lid_gpa - 0.0005, porosity=1 - solid / area / h, solid_fraction=solid / area / h * 0.99, lid_v=v,
-                                              p_inside_gpa=lid_gpa, e_kinetic=1e-9, unsolved=0, surface_points_lost=0, recolourings=len(rows) // 5)
+                                              p_inside_gpa=lid_gpa, e_kinetic=1e-9, unsolved=0, surface_points_lost=0, pairs_without_surface_points=0, recolourings=len(rows) // 5)
     for i in range(60):
         rows.append(frame("load", start + (end - start) * (i + 1) / 60, p["target_gpa"] * ((i + 1) / 58) ** 3, speed * (1.0 if slow is None else lid["slow_factor"])))
         if slow is None and rows[-1]["p_lid_gpa"] >= lid["slow_at"] * p["target_gpa"]:
@@ -1249,6 +1249,22 @@ class Judge(Temp):
         self.refused(lambda f: f["out/beds/mu05_y33_p1.json"]["parts"][0]["settings"].update(servo_kp=2.0), "OTHER_SETTINGS", "servo_kp", firm=True)
         with mock.patch("sys.stdout", io.StringIO()), mock.patch("sys.stderr", io.StringIO()):
             self.assertEqual([jd.main([str(one)]), jd.main([str(two), "--firm"]), jd.main([str(two)]), jd.main([str(one), "--firm"])], [0, 0, 2, 2])
+
+    def test_holes_in_contacts_are_told(self):
+        """Lost points that are spread do no harm; a contact that has lost its middle does (trial.md 4-6).  Its nodes find no surface point in reach: the mean number of such pairs per frame, in
+        the first and in the last 10,000 steps of the hold."""
+        def hole(f):
+            lines = f["out/curves/mu05_y33_p1.csv"].splitlines()
+            at = lines[0].split(",").index("pairs_without_surface_points")
+            for i in range(-400, 0):
+                q = lines[i].split(",")
+                lines[i] = ",".join(q[:at] + ["24"] + q[at + 1:])
+            f["out/curves/mu05_y33_p1.csv"] = "\n".join(lines) + "\n"
+        t = made_up_return(self.d, hole)
+        text = jd.report(jd.Return(t), t).split("### 겉면 점")[1].split("###")[0]
+        row = lambda run: next(q for q in text.splitlines() if q.startswith(f"| {run} |"))
+        self.assertTrue(row("mu05_y33_p1").endswith("→ 19.2 |"), row("mu05_y33_p1"))
+        self.assertTrue(row("mu05_y40_p1").endswith("| 0.0 → 0.0 |"), row("mu05_y40_p1"))
 
     def test_every_order_in_which_the_cards_may_have_worked(self):
         """The arm without friction may be far ahead when the other one ends early; checks may be done before the confirmation: all of it had been asked for."""

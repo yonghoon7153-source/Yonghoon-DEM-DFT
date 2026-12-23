@@ -334,7 +334,7 @@ OUT, CODE = RUN / "out", RUN / "code"
 BEDS, CLAIMS = OUT / "beds", OUT / "claims"
 CUT, AT_THE_DOOR, NOT_STILL, LEFT = 75, 3, 6, 7     # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest, of 'over' while runs are left
 TEXT = (".json", ".csv", ".log", ".out", ".txt")
-CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_lid_max_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings")
+CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_lid_max_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings", "pairs_without_surface_points")
 
 
 # --- the walk: what has been read so far -> what may start, or how it ends --------------------------------------------------------------------------------------------
@@ -1382,6 +1382,6 @@ cat > "$S3_DIR/plan.json" <<'S3_PLAN_JSON_END'
 S3_PLAN_JSON_END
 S3_SUMS='1ab08949b1477cffedb568650d1f64d2  s3_tool.sh
 01b2e09b34fd2ede5b4439199d04fa63  s3_job.sh
-8cf8affa97ce29ca7d25fdf6cbbb13bf  s3_run.py
+4b481c76a1e541aa8dc41e8e8399f9dd  s3_run.py
 2f71e63005870349cd4015fd4929c520  plan.json'
 if (cd "$S3_DIR" && printf '%s\n' "$S3_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S3_REPO" > "$S3_DIR/code_source.txt"; bash "$S3_DIR/s3_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

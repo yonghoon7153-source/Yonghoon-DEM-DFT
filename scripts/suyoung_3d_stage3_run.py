@@ -46,7 +46,7 @@ OUT, CODE = RUN / "out", RUN / "code"
 BEDS, CLAIMS = OUT / "beds", OUT / "claims"
 CUT, AT_THE_DOOR, NOT_STILL, LEFT = 75, 3, 6, 7     # exit codes: of a lane that was cut, of one that was refused, of a bed whose lid did not come to rest, of 'over' while runs are left
 TEXT = (".json", ".csv", ".log", ".out", ".txt")
-CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_lid_max_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings")
+CURVE = ("steps", "phase", "lid_height_um", "p_lid_gpa", "p_lid_max_gpa", "p_floor_gpa", "porosity", "solid_fraction", "lid_v", "p_inside_gpa", "e_kinetic", "unsolved", "surface_points_lost", "recolourings", "pairs_without_surface_points")
 
 
 # --- the walk: what has been read so far -> what may start, or how it ends --------------------------------------------------------------------------------------------
