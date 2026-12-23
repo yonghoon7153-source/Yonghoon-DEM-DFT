@@ -6,6 +6,7 @@
 
 등록 침대를 돌려 본 값이 아니다.  되돌아옴 · 구동압까지의 거리는 모르므로 범위로 적는다.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -14,7 +15,8 @@ import req04_f0_runner as R  # noqa: E402
 
 num = R.registered_numbers()
 N = num["N"]
-MDR = [(0.56, 1.38e6), (0.60, 8.47e5), (0.64, 6.46e5), (0.70, 5.69e5), (0.76, 4.82e5), (0.84, 4.07e5), (0.93, 3.58e5)]      # looks.txt ⑤: 쌓인 정도 → 입자·걸음/초
+MDR = [(float(a), float(b)) for a, b in re.findall(r"쌓인 정도 \(질량 ÷ 상자\) ([\d.]+) .*?→ ([\d.e+]+) 입자", (Path(__file__).with_name("looks.txt")).read_text(encoding="utf-8"))]      # looks.txt ⑤: 쌓인 정도 → 입자·걸음/초
+assert len(MDR) == 7
 RECORD = 1.15                                                  # 기록 일 (겹침 다시 세기) 의 몫
 SHORT = 1.25                                                   # 20 걸음씩 끊어 도는 구간의 덧짐
 BPM = 1.0e6                                                    # 결합 격자 2,016 개 · 20 걸음씩

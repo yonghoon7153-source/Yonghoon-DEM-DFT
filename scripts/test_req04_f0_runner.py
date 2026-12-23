@@ -1139,6 +1139,8 @@ class Bonding(unittest.TestCase):
         self.assertIn("ac_source_invalid", str(e.exception))
         b = self.build(rows, rule="leave_unbonded")                             # 결과 전 개정이 있을 때만 고를 수 있는 길
         self.assertEqual((len(b["bonds"]), b["n_force_without_area"]), (2, 1))
+        self.assertAlmostEqual(b["force_share_without_area"], 3.0 / 63.0, places=14)
+        self.assertEqual(self.build(self.ROWS)["force_share_without_area"], 0.0)
 
     def test_later_items_must_build_the_same_bonds(self):
         """F0-6 · F0-7 의 결합 표가 F0-5 와 한 글자라도 다르면 멈춘다."""

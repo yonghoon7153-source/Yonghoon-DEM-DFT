@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""선택값 (choices_proposed.json) 을 고른 근거 — 등록하지 않은 숫자의 작은 시험 다섯.  등록 침대의 결과가 아니다.
+"""선택값 (choices_proposed.json) 을 고른 근거 — 등록하지 않은 숫자의 작은 시험 일곱.  등록 침대의 결과가 아니다.
 
     python3 looks.py <실행본> <새 폴더> > looks.txt
 
-① 판을 세우는 법 두 가지 ② 되먹임 계수 ③ S4 되먹임 계수 (손 답이 있는 결합 격자) ④ 힘은 있는데 면적이 0 인 접촉 ⑤ 빠르기.
+① 판을 세우는 법 두 가지 ② 되먹임 계수 ③ S4 되먹임 계수 (손 답이 있는 결합 격자) ④ 힘은 있는데 면적이 0 인 접촉 ⑤ 빠르기
+⑥ 에너지 점검에서 결합을 끊기게 둘 때와 안 둘 때 ⑦ S0 (겹침 없는 처음 자리 · 등록 크기 · 등록하지 않은 시드).
 ①② 는 구 200 개 (상자 5 µm) · 압력 7 · 20 · 330 MPa 다 — 기록하는 것은 '압력 ÷ 목표압' 뿐이고 밀도 · 접촉 반지름은 찍지 않는다.
 """
 import math
@@ -105,3 +106,22 @@ try:
             last, lam, pyt = bed.state.step, 0.0, 0.0
 finally:
     bed.close()
+
+say("⑥ F0-6 에너지 점검 — 결합이 끊기게 둘 때 (yes) 와 안 둘 때 (no) · 구 60 개 · 60 MPa 침대 · 10⁴ 걸음 · 등록 선 1e-3")
+num = R.demo_numbers()
+ctx = context("energy_bed", num)
+bed = R.run_bed(ctx, ctx.folder, 60, R.DEMO_SEED)
+for word in ("yes", "no"):
+    c = R.Context("f05", "demo", num, dict(R.demo_choices(), energy_check_break=word), LMP, R.new_folder(OUT / f"energy_{word}"), 2.0, 4.0)
+    atoms, b = R.prepare(c, 60, ctx.folder, bed, c.folder / "P60")
+    say(f"  {word:<3} → " + " · ".join(f"T_b,min/{t['div']}: 요동 {t['fluct']:.1e} (끊김 {t['n_bonds_broken']})" for t in (R.energy_trial(c, c.folder / "P60", atoms, b, div) for div in (200, 400))))
+
+say("⑦ S0 — 구 2,112 개 · 상자 12 µm · 등록하지 않은 시드 여섯 (자리만 · 누르지 않음)")
+num = R.registered_numbers()
+ctx, d = context("s0", num), R.derive(num, 400)
+taken = {R.seed_for(P, k) for P in (10, 100, 400) for k in (1, 2, 3)}
+for seed in (777, 12345, 4242, 31, 2718, 161803):
+    assert seed not in taken
+    t = time.time()
+    _, s0 = R.s0_pack(ctx, ctx.folder / str(seed), d, seed)
+    say(f"  시드 {seed:<6} → 겹침 0 · 충전율 {s0['phi0']:.4f} · 가장 가까운 두 중심 {s0['nearest_pair_um']:.4f} µm · {s0['steps']} 걸음 · {time.time() - t:.1f} 초")

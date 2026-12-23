@@ -1,8 +1,6 @@
-Python 3.8.20: Ran 70 tests in 3.671s  OK 
-Python 3.10.20: Ran 70 tests in 3.543s  OK 
-Python 3.11.18: Ran 70 tests in 3.312s  OK 
-Python 3.12.3: Ran 70 tests in 3.366s  OK 
-Python 3.13.18: Ran 70 tests in 3.145s  OK 
-Python 3.14.6: Ran 70 tests in 3.113s  OK 
-Python 3.8.20 · 알려진 답 시험: 50 / 51 맞음 · 37 s · 틀림: F0-1 전체 (다른 숫자)
-Python 3.14.6 · 알려진 답 시험: 51 / 51 맞음 · 35 s
+Python 3.8.20: Ran 73 tests in 3.620s  OK 
+Python 3.10.20: Ran 73 tests in 4.018s  OK 
+Python 3.11.18: Ran 73 tests in 3.422s  OK 
+Python 3.12.3: Ran 73 tests in 3.923s  OK 
+Python 3.13.18: Ran 73 tests in 3.661s  OK 
+Python 3.14.6: Ran 73 tests in 3.553s  OK 

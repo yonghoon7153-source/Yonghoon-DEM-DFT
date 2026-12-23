@@ -1702,6 +1702,7 @@ def build_bonds(num: dict, atoms: Dict[int, Tuple[float, float, float, float]], 
     """
     active = sorted((i, j, A) for i, j, _, F, A in contacts if F > 0.0)
     n_zero = sum(1 for _, _, A in active if A <= 0.0)
+    share = sum(F for *_, F, A in contacts if F > 0.0 and A <= 0.0) / max(sum(F for *_, F, _ in contacts if F > 0.0), 1e-300)
     if zero_area == "leave_unbonded":
         active = [x for x in active if x[2] > 0.0]
     a_req = [repr(math.sqrt(max(A, 0.0) / math.pi)) for _, _, A in active]
@@ -1717,7 +1718,7 @@ def build_bonds(num: dict, atoms: Dict[int, Tuple[float, float, float, float]], 
         d = minimum_image(tuple(atoms[j][c] - atoms[i][c] for c in range(3)), Lx, Ly)
         t = names.index(used) + 1
         bonds.append(bond_row(k, i, j, t, types[t - 1], _norm(d), req))
-    return {"bonds": bonds, "types": types, "T_b_min_us": min(t.T_b_us for t in types), "n_bins": bins.n_bins, "rel_err_max": float(bins.rel_err_max), "n_force_without_area": n_zero,
+    return {"bonds": bonds, "types": types, "T_b_min_us": min(t.T_b_us for t in types), "n_bins": bins.n_bins, "rel_err_max": float(bins.rel_err_max), "n_force_without_area": n_zero, "force_share_without_area": share,
             "n_touching_without_force": sum(1 for c in contacts if not c[3] > 0.0)}
 
 
@@ -1843,7 +1844,8 @@ def item_f05(ctx: Context) -> dict:
         m0 = ctx.num["rho"] * 4.0 / 3.0 * math.pi * ctx.num["R0_um"] ** 3
         out.append({"P_fab_MPa": P, "n_atoms": len(atoms) - len(lost), "n_bonds": len(got), "n_position_bits_differ": moved + len(lost), "n_radius_bits_differ": grown + len(lost), "pairs_equal": got == want,
                     "n_a_text_differ": texts, "energy_at_creation_fJ": zero[0], "largest_force_at_creation_nN": max(map(abs, zero[1:])), "mass_rel_err_max": max(abs(r["mass"] / m0 - 1.0) for r in t.values()),
-                    "n_bond_types": len(b["types"]), "n_bins": b["n_bins"], "T_b_min_ns": b["T_b_min_us"] * 1e3, "n_touching_without_force": b["n_touching_without_force"], "n_force_without_area": b["n_force_without_area"]})
+                    "n_bond_types": len(b["types"]), "n_bins": b["n_bins"], "T_b_min_ns": b["T_b_min_us"] * 1e3, "n_touching_without_force": b["n_touching_without_force"], "n_force_without_area": b["n_force_without_area"],
+                    "force_share_without_area": b["force_share_without_area"]})
     return {"item": "f05", "beds": out}
 
 
@@ -2023,7 +2025,7 @@ def notes(item: str, r: dict) -> List[str]:
     if item in ("f03", "f04"):
         return [ln for b in (r["beds"] if item == "f04" else [r]) for ln in _bed_notes(b)]
     if item == "f05":
-        return [f"{b['P_fab_MPa']} MPa · 구 {b['n_atoms']} · 결합 {b['n_bonds']} (종류 {b['n_bond_types']}) · 힘 없이 닿은 쌍 {b['n_touching_without_force']} · 면적 0 이라 결합하지 않은 쌍 {b['n_force_without_area']} · 가장 짧은 주기 {b['T_b_min_ns']:.4g} ns" for b in r["beds"]]
+        return [f"{b['P_fab_MPa']} MPa · 구 {b['n_atoms']} · 결합 {b['n_bonds']} (종류 {b['n_bond_types']}) · 힘 없이 닿은 쌍 {b['n_touching_without_force']} · 면적 0 이라 결합하지 않은 쌍 {b['n_force_without_area']} (힘의 {b['force_share_without_area']:.2%}) · 가장 짧은 주기 {b['T_b_min_ns']:.4g} ns" for b in r["beds"]]
     if item == "f06":
         return [f"{b['P_fab_MPa']} MPa · " + " · ".join(f"T_b,min/{t['div']}: 요동 {t['fluct']:.2e} · dt {t['dt_ps']:.3g} ps · {t['steps_per_s']:.0f} 걸음/초 · 끊김 {t['n_bonds_broken']}" for t in b["trials"])
                 + f" · 잰 걸음 {b['steps_measured']} · MDR {b['particle_steps_per_s_mdr']:.3g} 입자·걸음/초 · 기록 {b['output_bytes_bed'] / 1e6:.1f} MB" for b in r["beds"]] + ["재지 않은 것: " + " · ".join(r["not_measured"])]
