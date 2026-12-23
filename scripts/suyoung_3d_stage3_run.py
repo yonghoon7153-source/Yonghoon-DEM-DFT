@@ -18,7 +18,8 @@ A run that breaks down (the engine stops, the target is not reached, the lid doe
 No failure of the run, and never counted as one: a cut, a machine that went down, a crash of the program (a full disk, a card that gives up): the run goes on from its last state; a lane
 that saw a run crash twice leaves it to others and says so.  Nor is too little room for colours or lists: the engine says what it needs, its numbers do not depend on it.
 The engine is not changed.  Put around it here: the hold ends when the lid stands still; its servo looks at the mean lid pressure of about the last ten frames, not at the last one
-alone; the arithmetic is looked up after Taichi's start; the floor pressure of a frame is handed to the lid program.
+alone; the arithmetic is looked up after Taichi's start; the floor pressure of a frame is handed to the lid program; surface points that left their grain are counted up to the share of
+the plan before they stop a run.
 
 There is no exclamation mark in this file: it travels inside a shell block.
 """
@@ -268,6 +269,19 @@ def arithmetic(eng):
     eng.RunFiles.begin = lambda self, head, entry: begin0(self, head, dict(entry, fast_math=fast_math_here()))
 
 
+def count_lost(eng, share):
+    """Surface points that have left their grain tell no node anything any more, and they only add up.  The engine stops a run at one in a thousand; up to this share they are counted here and
+    the run goes on (dense pure SE at 6 cells: 0.4 % after a hold of 60,000 steps; what that does to a bed: trial.md 4)."""
+    frame0 = eng.Engine.frame
+
+    def frame(self):
+        lost, bearable = int(self.n_lost[None]), int(1e-3 * self.n_mark)
+        if bearable < lost <= share * self.n_mark:
+            self.n_lost[None] = bearable                                             # counted anew in every step
+        return dict(frame0(self), surface_points_lost=lost)
+    eng.Engine.frame = frame
+
+
 def hold_until_still(eng, rule, mean_frames, asked_steps=None):
     """The engine's lid program with two changes in the hold.  It ends as soon as the lid stands still (asked_steps: it lasts exactly so long instead, the check of a hold twice as long).
     And its servo, as firm as registered, looks at a running mean of the lid pressure over about mean_frames frames (each new frame counts 1 / mean_frames).  The engine looks at the last
@@ -431,6 +445,7 @@ def press(run):
     spec, name = rec["spec"], rec["engine_name"]
     eng, lid, room = engine(), p["lids"]["main" if rec["spec"]["lid"] == "longer" else rec["spec"]["lid"]], dict(p["beds"][f"{spec['pack']}@{spec['cells']}"], **rec["room"])
     arithmetic(eng)
+    count_lost(eng, p["lost_share"])
     steps, state, more = p["hold_most"], None, {}
     if spec["lid"] == "longer":                                                      # the hold of another run, as long again
         first = ledger(spec["of"])["engine_name"]

@@ -1093,6 +1093,34 @@ def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=N
     return target
 
 
+class LostPoints(unittest.TestCase):
+    """Surface points that have left their grain tell no node anything any more.  The engine stops a run at one in a thousand; the plan lets more go, counts them and tells."""
+
+    class Engine:
+        """As much of the engine as the guard looks at."""
+
+        def __init__(self, lost, marks=5544):
+            self.n_lost, self.n_mark = {None: lost}, marks
+
+        def frame(self):
+            if self.n_lost[None] > 1e-3 * self.n_mark:
+                raise RuntimeError(f"SURFACE_POINTS_LOST: {self.n_lost[None]} of {self.n_mark}")
+            return dict(surface_points_lost=self.n_lost[None], p_floor_gpa=0.25)
+
+    def test_counted_up_to_the_share_of_the_plan(self):
+        eng = types.SimpleNamespace(Engine=type("E", (self.Engine,), {}))
+        rn.count_lost(eng, mk.plan()["lost_share"])
+        for lost in (0, 5, 6, 55):
+            self.assertEqual(eng.Engine(lost).frame(), dict(surface_points_lost=lost, p_floor_gpa=0.25))
+        with self.assertRaises(RuntimeError) as c:
+            eng.Engine(56).frame()
+        self.assertEqual(str(c.exception), "SURFACE_POINTS_LOST: 56 of 5544")                                  # beyond it the engine stops as always, with the true number
+
+    def test_the_text_names_the_share(self):
+        self.assertEqual([mk.plan(firm=q)["lost_share"] for q in (False, True)], [0.01, 0.01])
+        self.assertIn("겉면 점을 백에 하나 넘게 잃음", (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8"))
+
+
 class Speed(Temp):
     """The line of the status that tells how fast a bed is being pressed and how long it still takes."""
 
@@ -1991,6 +2019,33 @@ class Press(Temp):
         said, code = self.press(one, longer)                                                                 # asked once more: nothing is computed, only read
         self.assertEqual((code, len(json.loads((one / "out/beds/q.json").read_text())["parts"])), (0, 2), said[-800:])
 
+    def test_lost_surface_points_with_the_real_engine(self):
+        """Three of two grains' surface points put where their grain is out of reach.  The bare engine stops; the runner counts them and goes on."""
+        code = """
+import sys, json
+sys.path.insert(0, %r)
+import numpy as np, suyoung_3d_engine_v2 as eng, suyoung_3d_stage3_run as rn
+eng.start('cpu', threads=1)
+out = []
+for guard in (False, True):
+    bed = eng.bed_from_bodies([eng.Sphere((1.0, 1.0, 0.6), 0.5, 0), eng.Sphere((1.0, 1.0, 1.7), 0.5, 0)], materials=(eng.material_se(),), friction=[[0.5]], box_um=(2.0, 2.0, 4), cells_per_um=4, lid_um=2.4)
+    sim = eng.Engine(bed, contact_rule='simultaneous', touch_rule='local_gap', wall_touch_rule='local_gap', n_colours=(2,), list_fraction=2.0, transfer='double')
+    m = sim.mx.to_numpy()
+    m[:3, 2] += 0.8
+    sim.mx.from_numpy(m)
+    if guard:
+        rn.count_lost(eng, 0.05)
+    sim.run(20, 0.0, lambda z, v: z, [])
+    try:
+        out.append(sim.frame()['surface_points_lost'])
+    except eng.EngineStop as stop:
+        out.append(str(stop).split(':')[0])
+print(json.dumps(out))
+""" % str(HERE)
+        r = subprocess.run([sys.executable, "-B", "-c", code], env=dict(os.environ, TI_FAST_MATH="0", TI_OFFLINE_CACHE_FILE_PATH=str(Path(tempfile.gettempdir()) / "stage3_test_cache")), capture_output=True, text=True, timeout=300)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        self.assertEqual(json.loads(r.stdout.splitlines()[-1]), ["SURFACE_POINTS_LOST", 3])
+
     def test_the_engine_is_left_as_it_is(self):
         """The same bed through the engine alone, with a hold of the same length.  With a servo that looks at the last frame alone, as the engine's does, every number of every frame is the
         same.  With the running mean of the plan it is every number of the pressing, and of the first frame of the hold, whose speed the last frame of the pressing has set."""
@@ -2197,7 +2252,7 @@ def main():
         KEEP = str(Path(argv[at + 1]).resolve())
         del argv[at:at + 2]
     if SELFTEST and len(argv) == 1:
-        argv += ["Plan", "Walk", "StandStill", "Reading", "Speed", "Judge", "Blocks"]
+        argv += ["Plan", "Walk", "StandStill", "Reading", "LostPoints", "Speed", "Judge", "Blocks"]
     unittest.main(argv=argv, verbosity=1)
 
 
