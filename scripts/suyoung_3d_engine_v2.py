@@ -126,6 +126,8 @@ CONTACT_RULES = ("simultaneous", "legacy_pairwise")
 TOUCH_RULES = ("none", "local_gap")
 TRANSFERS = ("single", "double")            # see above
 NODE_BYTES = dict(single=28, double=56)     # of one node in one colour: speed, mass gradient, mass and, in float64, momentum
+LID_PROGRAM = dict(slow_at=0.75, slow_factor=0.25, servo_kp=0.5)         # of the old program; see LidSchedule
+AT_FIRST = dict(LID_PROGRAM, transfer="single")                         # settings that states of before 2026-12-23 do not name: there was no choice
 WALLS = "floor and lid carry no friction (every rule, also in the old program)"
 REACH_CELLS = 4                 # painting: see above
 EDGE_LEAD, TIP_LEAD = 0.235, 0.35   # touch rule: a node closes 0.235 cell x slope + 0.35 cell^2 x curvature of the gap early, see _gap_slope
@@ -1555,7 +1557,8 @@ class Engine:
                 raise Refused("STATE_OF_ANOTHER_BED")
             if not bool(st["whole"]):
                 raise Refused("STATE_OF_A_FAILED_STEP: only for looking at")
-            had, was, now = [int(q) for q in st["n_colours"]], {"transfer": "single", **json.loads(str(st["settings"]))}, json.loads(json.dumps({**self.settings(), **(program or {})}))     # before 2026-12-23 there was only 'single'
+            had, was, now = [int(q) for q in st["n_colours"]], json.loads(str(st["settings"])), json.loads(json.dumps({**self.settings(), **(program or {})}))
+            was = {**{k: q for k, q in AT_FIRST.items() if k in now}, **was}
             if any(k < h for k, h in zip(self.n_colours, had)):
                 raise Refused(f"STATE_WITH_MORE_COLOURS: {had}, now {list(self.n_colours)}")
             change = {k: [was.get(k), now.get(k)] for k in sorted(set(was) | set(now)) if was.get(k) != now.get(k) and not (k in was and was[k] is None)}      # None: not chosen yet
@@ -1662,12 +1665,15 @@ def clock(bed, *, platen_mach, hold_steps=400, max_unload_steps=16000, detach_fr
 class LidSchedule:
     """Old program's rules, frame by frame: press with v_wall, from slow_at x target with slow_factor x v_wall, until three frames in a
     row are at the target; hold with a proportional servo; open with v_wall until the lid has been free for a while.
+    Servo: lid speed = servo_kp x (missing part of the target) x slow_factor x v_wall, never faster than slow_factor x v_wall.
     max_load_steps=None: as many as it takes to close the bed (lid down to the height of the grains without pores) at the slow speed."""
 
     def __init__(self, *, target_gpa, v_wall, dt, z_lid0, z_floor, dx, solid_volume, box_area, hold_steps, max_unload_steps, detach_confirm_steps, detach_rest_steps,
-                 max_load_steps=None, substeps=20, slow_at=0.75, slow_factor=0.25, servo_kp=0.5, detach_gpa=1e-4, stop_after="unload"):
+                 max_load_steps=None, substeps=20, slow_at=LID_PROGRAM["slow_at"], slow_factor=LID_PROGRAM["slow_factor"], servo_kp=LID_PROGRAM["servo_kp"], detach_gpa=1e-4, stop_after="unload"):
         if stop_after not in PHASES:
             raise ValueError(f"stop_after: {PHASES}")
+        if not (0.0 < slow_at <= 1.0 and 0.0 < slow_factor <= 1.0 and 0.0 <= servo_kp < math.inf):
+            raise Refused(f"LID_PROGRAM: slow_at {slow_at} and slow_factor {slow_factor} lie above 0 and up to 1, servo_kp {servo_kp} is not negative")
         if max_load_steps is None:
             way = z_lid0 - z_floor - solid_volume / box_area
             max_load_steps = (math.ceil(max(way, 0.0) / (slow_factor * v_wall * dt) / substeps) + 3) * substeps
@@ -1924,10 +1930,11 @@ def _frame_row(bed, sim, sch, fr, phase, lid_v):
 
 
 def run_bed(bed, out_dir, *, name, target_gpa, platen_mach, engine_options, stop_after="hold", hold_steps=400, damp_hold=None, damp_unload=None, max_load_steps=None,
-            max_unload_steps=16000, state_every_steps=5000, resume=None, allow_change=None, max_frames=None):
+            max_unload_steps=16000, slow_at=LID_PROGRAM["slow_at"], slow_factor=LID_PROGRAM["slow_factor"], servo_kp=LID_PROGRAM["servo_kp"], state_every_steps=5000, resume=None, allow_change=None, max_frames=None):
     """Press one bed, hold it, open the lid.  Returns the receipt and, under 'frames', the frames of this part.
     damp_hold, damp_unload: damping of the phase as in the old program (its damp_unload acts in hold and opening: every grid speed / (1 + c) in each
     step); no default, a phase that runs needs its number; loading has none.  max_load_steps=None: from the bed (LidSchedule).
+    slow_at, slow_factor, servo_kp: when the lid slows down, to what part of its speed, how firmly the hold holds (LidSchedule).
     state_every_steps: a state on the way every so many steps, 0 = none.  resume: a state; repeat the settings, they are compared with the state's."""
     if engine_options.get("damping"):
         raise ValueError("damping belongs to a phase here: damp_hold, damp_unload")
@@ -1945,8 +1952,9 @@ def run_bed(bed, out_dir, *, name, target_gpa, platen_mach, engine_options, stop
         clk = clock(bed, platen_mach=platen_mach, hold_steps=hold_steps, max_unload_steps=max_unload_steps)
         sch = LidSchedule(target_gpa=target_gpa, v_wall=clk["v_wall"], dt=sim.dt, z_lid0=bed.z_lid0, z_floor=bed.z_floor, dx=bed.dx, solid_volume=bed.solid_volume(),
                           box_area=bed.area, hold_steps=clk["hold_steps_eff"], max_load_steps=max_load_steps, max_unload_steps=clk["max_unload_steps_eff"],
-                          detach_confirm_steps=clk["detach_confirm_steps_target"], detach_rest_steps=clk["detach_extra_steps_target"], stop_after=stop_after)
-        program, change = dict(target_gpa=float(target_gpa), platen_mach=float(platen_mach), hold_steps=int(hold_steps), **{f"damp_{k}": q for k, q in damp.items()}), {}
+                          detach_confirm_steps=clk["detach_confirm_steps_target"], detach_rest_steps=clk["detach_extra_steps_target"], stop_after=stop_after,
+                          slow_at=slow_at, slow_factor=slow_factor, servo_kp=servo_kp)
+        program, change = dict(target_gpa=float(target_gpa), platen_mach=float(platen_mach), hold_steps=int(hold_steps), **{k: sch.p[k] for k in LID_PROGRAM}, **{f"damp_{k}": q for k, q in damp.items()}), {}
         if resume is not None:
             sch.restore(notes["schedule"])
             change = sim.load(resume, program=program, allow_change=allow_change)
@@ -2025,6 +2033,9 @@ def main(argv=None):
     r.add_argument("--damp-hold", type=float, default=None, help="needed when the hold runs: part of critical damping, 0 = none (locked program: 0.05)")
     r.add_argument("--damp-unload", type=float, default=None, help="needed when the lid is opened (locked program: 0.05)")
     r.add_argument("--max-load-steps", type=int, default=None, help="default: enough to close the bed at the slow lid speed")
+    for k, text in (("slow_at", "part of the target from which the lid is slower"), ("slow_factor", "slower: this part of the lid speed, also the fastest the hold may move"),
+                    ("servo_kp", "firmness of the hold: lid speed = this x missing part of the target x the slow speed")):
+        r.add_argument("--" + k.replace("_", "-"), type=float, default=LID_PROGRAM[k], help=f"{text} (default {LID_PROGRAM[k]}, as in the old program)")
     r.add_argument("--max-unload-steps", type=int, default=16000, help="limit of the opening, in steps of the old program (default 16000)")
     r.add_argument("--touch", choices=TOUCH_RULES, required=True)
     r.add_argument("--wall-touch", choices=TOUCH_RULES, required=True)
@@ -2064,7 +2075,7 @@ def main(argv=None):
         options["n_colours"] = tuple(a.colours)
     try:
         rec = run_bed(bed, a.out, name=a.name, target_gpa=a.target_gpa, platen_mach=a.mach, stop_after=a.stop_after, hold_steps=a.hold_steps, damp_hold=a.damp_hold, damp_unload=a.damp_unload,
-                      max_load_steps=a.max_load_steps, max_unload_steps=a.max_unload_steps, state_every_steps=a.state_every_steps, resume=a.resume, allow_change=a.allow_change, max_frames=a.max_frames, engine_options=options)
+                      max_load_steps=a.max_load_steps, max_unload_steps=a.max_unload_steps, slow_at=a.slow_at, slow_factor=a.slow_factor, servo_kp=a.servo_kp, state_every_steps=a.state_every_steps, resume=a.resume, allow_change=a.allow_change, max_frames=a.max_frames, engine_options=options)
     except EngineStop as stop:                                                      # before the first step: refused, or too few colours for the bed as it is
         print(stop, file=sys.stderr)
         return stop.exit_code

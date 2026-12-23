@@ -1466,7 +1466,9 @@ class LidProgram(unittest.TestCase):
         q, v_wall = r["parts"][0], r["parts"][0]["v_wall"]
         self.assertEqual(({k: q["settings"][k] for k in ours}, r["status"]), (ours, "OK"))
         load, hold = ([f for f in r["frames"] if f["phase"] == k] for k in ("load", "hold"))
-        slow = next(i for i, f in enumerate(load) if f["p_lid_gpa"] >= 0.10 * 0.12)
+        bed = self.bed()
+        loose = 1.0 - bed.solid_volume() / (bed.area * (bed.z_lid0 - bed.z_floor))
+        slow = next(i for i, f in enumerate(load) if f["p_lid_gpa"] >= 0.10 * 0.12 and f["porosity"] <= loose - 0.05)                # (a bed that has not closed yet is pressed on, as ever)
         self.assertEqual([f["lid_v"] for f in load], [-v_wall] * (slow + 1) + [-0.5 * v_wall] * (len(load) - slow - 1))
         self.assertGreater(len(load) - slow - 1, 3)
         before = [load[-1]["p_lid_gpa"]] + [f["p_lid_gpa"] for f in hold]
