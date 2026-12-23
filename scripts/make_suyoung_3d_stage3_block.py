@@ -3,7 +3,8 @@
 Never submits anything.
 
     python3 scripts/make_suyoung_3d_stage3_block.py                    write block3.txt, and its fingerprint into run.md
-    python3 scripts/make_suyoung_3d_stage3_block.py --check            exit 1 when the block is stale or breaks a rule
+    python3 scripts/make_suyoung_3d_stage3_block.py --firm             the same for the second variant, block3_firm.txt: the servo of the hold twice as firm (FIRM below)
+    python3 scripts/make_suyoung_3d_stage3_block.py --check            exit 1 when one of the two blocks is stale or breaks a rule
     python3 scripts/make_suyoung_3d_stage3_block.py --make-code-tgz P  the engine as one tar file (for a machine that cannot read the repository)
     python3 scripts/make_suyoung_3d_stage3_block.py --tiny KIND FOLDER the same block with tiny beds on the processor (trial without a cluster; KIND: value, leaves)
 
@@ -66,6 +67,9 @@ ROOM = {8: dict(colours=23, list_fraction=0.8), 12: dict(colours=15, list_fracti
 POOL_GB = dict(p1=12, p2=12, p3=12, small=8, wide=16, tall=12)
 SERVO_MEAN_FRAMES = 10                              # the servo of the hold looks at the mean over about so many frames of 20 steps; 1 = the last frame alone, as the engine does (it can clatter: trial.md 4)
 POROSITY_AT_30_MPA, HOLD_STEPS_10_UM_12_CELLS = 42.0, 95_000                                                 # for the time table alone [estimates]
+# The second variant, prepared for the first author to choose from before any result (registration_draft.md 13): twice as firm, and the mean over twice as many frames, without which a
+# servo so firm is not safe from clattering (hold_model.py).  One runner, one folder, other numbers in the plan.  hold_steps: for the time table alone [estimate].
+FIRM = dict(block="block3_firm.txt", times=2.0, mean_frames=20, hold_steps=62_000, words="둘째 안 · 유지의 되먹임 두 배 (1 % 모자라면 Mach 2 × 10⁻⁴ · 스무 프레임쯤의 평균)")
 
 
 def memory_gb(p, pack, cells):
@@ -77,7 +81,7 @@ def memory_gb(p, pack, cells):
     return (pts * 112.0 + marks * 28.0 + layer * (height * cells + 12) * (56.0 * q["colours"] + 4.0) + q["list_fraction"] * layer * (height * cells + 0.5 * cells + 3) * (32.0 + 2.5 * 72.0 + 2 * 76.0)) / 1e9
 
 
-def bed_numbers(pack, cells, k, lid=None):
+def bed_numbers(pack, cells, k, hold=HOLD_STEPS_10_UM_12_CELLS):
     """Room and rough time of one bed: steps from the way of the lid, time per step from block 1 (2.0 + 3.65 ms per million points) x what the fixed engine costs more."""
     solid = k["n"] * math.pi / 6 / k["side_um"] ** 2
     start, slow, end = solid / 0.30, solid / (1 - POROSITY_AT_30_MPA / 100), solid / (1 - 0.115)
@@ -85,20 +89,24 @@ def bed_numbers(pack, cells, k, lid=None):
     million = k["n"] * math.pi / 6 * 8 * cells ** 3 / 1e6
     round_ = lambda q: int(round(q, -3))
     return dict(ROOM[cells], pool_gb=POOL_GB[pack], points_m=round(million, 2), steps_load=round_((start - slow) / fast + (slow - end) / (0.5 * fast)), steps_half_more=round_((slow - end) / (0.5 * fast)),
-                steps_hold=round_(HOLD_STEPS_10_UM_12_CELLS * end / 10.0 * cells / 12), ms=round(SLOWER * (2.0 + 3.65 * million), 1), porosity_at_slow_pct=POROSITY_AT_30_MPA)
+                steps_hold=round_(hold * end / 10.0 * cells / 12), ms=round(SLOWER * (2.0 + 3.65 * million), 1), porosity_at_slow_pct=POROSITY_AT_30_MPA)
 
 
-def plan(tiny=None):
-    """tiny: None, or the kind of a trial on this machine (see make_tiny)."""
+def plan(tiny=None, firm=False):
+    """tiny: None, or the kind of a trial on this machine (see make_tiny).  firm: the second variant (see FIRM)."""
     lids = dict(main=dict(mach=0.01, slow_at=0.10, slow_factor=0.5, servo_kp=2.0),                             # Mach 0.01 up to 30 MPa, then 0.005; in the hold 1 % short -> Mach 1e-4
                 half=dict(mach=0.01, slow_at=0.10, slow_factor=0.25, servo_kp=4.0))                            # after 30 MPa Mach 0.0025; the way there and the hold as they are
-    beds = {f"{q}@{c}": bed_numbers(q, c, PACKS[q]) for q, c in (("p1", 12), ("p2", 12), ("p3", 12), ("small", 12), ("small", 16), ("p1", 8), ("wide", 8), ("tall", 8))}
+    beds = {f"{q}@{c}": bed_numbers(q, c, PACKS[q], *([FIRM["hold_steps"]] if firm else [])) for q, c in (("p1", 12), ("p2", 12), ("p3", 12), ("small", 12), ("small", 16), ("p1", 8), ("wide", 8), ("tall", 8))}
     out = dict(label=LABEL, physics_result=False, stage=STAGE, arch="cuda", threads=None, versions=VERSIONS, memory_mib=MEMORY_MIB, disk_gb=10, code=dict(commit=COMMIT, files=dict(CODE)), env=dict(TI_FAST_MATH="0"),
                engine=dict(contact_rule="simultaneous", touch_rule="local_gap", wall_touch_rule="local_gap", transfer="double"), pace=dict(beat_s=60, poll_s=60, lost_s=900), state_every_steps=10000,
                start_solid=0.30, target_gpa=0.30, damp_hold=0.05, hold_most=200000, servo_mean_frames=SERVO_MEAN_FRAMES, still=dict(steps=10000, pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1), cut_um=2.0, lids=lids, packs={k: dict(v) for k, v in PACKS.items()},
                beds=beds, walk=dict(grid=list(GRID), goal_pct=11.5, mu=0.5, cells=12, first="p1", tries=2, fall_pct=0.5, mean_pct=[10.5, 12.5], each_pct=[9, 14],
                                     arms=dict(mu05=dict(mu=0.5, start=0.33, packs=["p1", "p2", "p3"], most=len(GRID)), mu00=dict(mu=0.0, start=0.40, packs=["p1"], most=3)),
                                     check_runs=[dict(q) for q in CHECK_RUNS], checks={k: dict(v) for k, v in CHECKS.items()}, guess=dict(yield_gpa=dict(mu05=0.36, mu00=0.43), pct_per_step=8.0)))
+    if firm:
+        out.update(variant=FIRM["words"], servo_mean_frames=FIRM["mean_frames"])
+        for q in lids.values():
+            q["servo_kp"] *= FIRM["times"]
     return out if tiny is None else make_tiny(out, tiny)
 
 
@@ -141,19 +149,20 @@ def plan_text(p):
 SAID = "순수 SE 침대를 300 MPa 로 눌러 뚜껑이 멈춘 때의 안쪽 기공이 11.5 % 가 되는 항복을 찾는다.  걷기 (격자 한 칸씩 · 충전 셋) → 곧게 이은 값 → 그 값으로 확인 → 자격 다섯.  무엇을 돌지는 잡이 읽은 값을 보고 스스로 정한다"
 
 
-def fill(text, tiny=None):
+def fill(text, tiny=None, firm=False):
     """The marks @@NAME@@ of tool and job."""
     marks = dict(JOBNAME=JOBNAME, DIR=RUN_FOLDER, TIME=f"{HOURS:02d}:00:00", TIME_S=HOURS * 3600, DISK_GB=1 if tiny else DISK_GB, COMMIT=COMMIT, CODE_TGZ=CODE_TGZ, CODE_TGZ_SHA256=hashlib.sha256(code_tgz()).hexdigest(),
-                 PINS="\n".join(f"{v}  {k}" for k, v in CODE.items()), PYTHON=VERSIONS[0], NUMPY=VERSIONS[1], TAICHI=VERSIONS[2], SAID=SAID, **{f"LINKS{k}": v for k, v in LINKS.items()})
+                 PINS="\n".join(f"{v}  {k}" for k, v in CODE.items()), PYTHON=VERSIONS[0], NUMPY=VERSIONS[1], TAICHI=VERSIONS[2], SAID=SAID + (f".  {FIRM['words']}" if firm else ""), **{f"LINKS{k}": v for k, v in LINKS.items()})
     out = re.sub(r"@@([A-Z0-9_]+)@@", lambda m: str(marks[m.group(1)]), text)
     if "@@" in out:
         raise ValueError("a mark is left")
     return out
 
 
-def files(tiny=None):
+def files(tiny=None, firm=False):
     """Everything the block writes: {name: text}."""
-    return {"s3_tool.sh": fill((FOLDER / "s3_tool.sh").read_text(encoding="utf-8"), tiny), "s3_job.sh": fill((FOLDER / "s3_job.sh").read_text(encoding="utf-8"), tiny), "s3_run.py": RUNNER.read_text(encoding="utf-8"), "plan.json": plan_text(plan(tiny))}
+    return {"s3_tool.sh": fill((FOLDER / "s3_tool.sh").read_text(encoding="utf-8"), tiny, firm), "s3_job.sh": fill((FOLDER / "s3_job.sh").read_text(encoding="utf-8"), tiny, firm), "s3_run.py": RUNNER.read_text(encoding="utf-8"),
+            "plan.json": plan_text(plan(tiny, firm))}
 
 
 def lint(name, text):
@@ -162,17 +171,17 @@ def lint(name, text):
     return bad + ([f"{name}: end mark of a file inside"] if re.search(r"^S3_\w+_END$", text, re.M) else [])
 
 
-def block(tiny=None):
+def block(tiny=None, firm=False):
     """The text to paste."""
     d = RUN_FOLDER
     lines = ["set +H",
              "S3_REPO='<계정>/<저장소>'",
-             "# 수영 3D 엔진 단계 ③ · 순수 SE 의 항복 — 파일 넷을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료",
+             f"# 수영 3D 엔진 단계 ③ · 순수 SE 의 항복{' · 둘째 안 (되먹임 두 배)' if firm else ''} — 파일 넷을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료",
              f"# 윗줄 = 공개 저장소 이름 (코드를 정해 둔 커밋에서 받는다).  채우지 않으면 홈에 올린 {CODE_TGZ} 를 쓴다",
              f'S3_DIR="$HOME/{d}"',
              'mkdir -p "$S3_DIR/logs"']
     gate = []
-    for name, text in files(tiny).items():
+    for name, text in files(tiny, firm).items():
         end, body = "S3_" + re.sub(r"\W", "_", name).upper() + "_END", text
         if text.startswith("#" + BANG):
             first, body = text.split("\n", 1)
@@ -187,9 +196,9 @@ def block(tiny=None):
     return "\n".join(lines) + "\n"
 
 
-def lint_block(tiny=None):
-    text = block(tiny)
-    bad = [q for name, t in files(tiny).items() for q in lint(name, t)] + [f"block: {q}" for q in two.private(text)]
+def lint_block(tiny=None, firm=False):
+    text = block(tiny, firm)
+    bad = [q for name, t in files(tiny, firm).items() for q in lint(name, t)] + [f"block: {q}" for q in two.private(text)]
     if not text.startswith("set +H\n") or BANG in text or "\t" in text or "\r" in text:
         bad.append("block: first line, exclamation mark, tab or carriage return")
     if shutil.which("bash") and subprocess.run(["bash", "-n"], input=text, capture_output=True, text=True).returncode:
@@ -221,16 +230,18 @@ def check_code():
 
 
 def with_fingerprint(guide):
-    """run.md names the block it is for, the plan and the runner in it: `block3.txt` md5 `..` and so on."""
-    parts = files()
-    for name, kind, text in ((BLOCK, "md5", block()), ("plan.json", "sha256", parts["plan.json"]), ("s3_run.py", "sha256", parts["s3_run.py"])):
-        guide = re.sub(rf"(`{re.escape(name)}` {kind} `)[0-9a-f]+(`)", rf"\g<1>{hashlib.new(kind, text.encode()).hexdigest()}\g<2>", guide)
+    """run.md names the blocks it is for, their plans and the runner in both: `block3.txt` md5 `..` and so on."""
+    parts, others = files(), files(firm=True)
+    for name, kind, text in ((f"`{BLOCK}` md5", "md5", block()), ("`plan.json` sha256", "sha256", parts["plan.json"]), ("`s3_run.py` sha256", "sha256", parts["s3_run.py"]),
+                             (f"`{FIRM['block']}` md5", "md5", block(firm=True)), ("`plan.json` 둘째 안 sha256", "sha256", others["plan.json"])):
+        guide = re.sub(rf"({re.escape(name)} `)[0-9a-f]+(`)", rf"\g<1>{hashlib.new(kind, text.encode()).hexdigest()}\g<2>", guide)
     return guide
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="compare with the files instead of writing them")
+    ap.add_argument("--check", action="store_true", help="compare with the files instead of writing them (both variants)")
+    ap.add_argument("--firm", action="store_true", help="the second variant: the servo of the hold twice as firm")
     ap.add_argument("--make-code-tgz", type=Path, default=None, metavar="P", help="write the engine as one tar file")
     ap.add_argument("--tiny", nargs=2, default=None, metavar=("KIND", "FOLDER"), help="write the block of a trial on this machine")
     a = ap.parse_args(argv)
@@ -240,26 +251,34 @@ def main(argv=None):
         print(f"wrote {a.make_code_tgz} · {len(CODE)} files · sha256 {hashlib.sha256(code_tgz()).hexdigest()}")
         return 0
     kind, guide = a.tiny[0] if a.tiny else None, FOLDER / "run.md"
-    bad += lint_block(kind)
+    for firm in (False, True) if a.check and not a.tiny else (a.firm,):
+        bad += one_block(a, kind, guide, firm) if not bad else []
+    for q in bad:
+        print("NOT RIGHT:", q)
+    return 1 if bad else 0
+
+
+def one_block(a, kind, guide, firm):
+    """Writes one of the blocks (or compares it with its file).  Returns what is not right."""
+    bad = lint_block(kind, firm)
     if not bad:
-        text, f = block(kind), (Path(a.tiny[1]) if a.tiny else FOLDER) / BLOCK
+        name = FIRM["block"] if firm else BLOCK
+        text, f = block(kind, firm), (Path(a.tiny[1]) if a.tiny else FOLDER) / name
         md5 = hashlib.md5(text.encode()).hexdigest()
         said = guide.read_text(encoding="utf-8") if guide.is_file() else ""
         if kind is None and with_fingerprint(said) != said:
             if a.check:
-                bad.append(f"run.md names another {BLOCK}: python3 scripts/make_suyoung_3d_stage3_block.py")
+                bad.append("run.md names other blocks: python3 scripts/make_suyoung_3d_stage3_block.py")
             else:
                 guide.write_text(with_fingerprint(said), encoding="utf-8")
         if a.check:
             if not f.is_file() or f.read_text(encoding="utf-8") != text:
-                bad.append(f"{BLOCK} is stale: python3 scripts/make_suyoung_3d_stage3_block.py")
+                bad.append(f"{name} is stale: python3 scripts/make_suyoung_3d_stage3_block.py" + (" --firm" if firm else ""))
         else:
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(text, encoding="utf-8")
         print(f"{'read' if a.check else 'wrote'}: {f.name} · {text.count(chr(10))} lines · {len(text.encode())} bytes · md5 {md5}")
-    for q in bad:
-        print("NOT RIGHT:", q)
-    return 1 if bad else 0
+    return bad
 
 
 if __name__ == "__main__":

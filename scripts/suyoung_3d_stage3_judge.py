@@ -45,10 +45,11 @@ def need(ok, word, *more):
 class Return:
     """The files of one tar file, after everything that can be checked without weighing a result has been checked."""
 
-    def __init__(self, tgz, tiny=None, look=False):
+    def __init__(self, tgz, tiny=None, look=False, firm=False):
         self.files = self._open(tgz)
         self._sums()
-        self.manifest, self.plan, want = self.json("MANIFEST.json"), self.json("plan.json"), json.loads(json.dumps(mk.plan(tiny)))
+        self.manifest, self.plan, want = self.json("MANIFEST.json"), self.json("plan.json"), json.loads(json.dumps(mk.plan(tiny, firm)))
+        need(not self.plan == json.loads(json.dumps(mk.plan(tiny, not firm))), "ANOTHER_PLAN", f"it is what {mk.BLOCK if firm else mk.FIRM['block']} runs" + (", and --firm was given" if firm else "; if that one was registered: --firm"))
         need(self.plan == want, "ANOTHER_PLAN", "not what the block of this tree runs (different: " + ", ".join(k for k in sorted(set(want) | set(self.plan)) if want.get(k) != self.plan.get(k)) + ")")
         need(self.manifest.get("label") == want["label"] and self.manifest.get("physics_result") is False and self.manifest.get("stage") == want["stage"], "ANOTHER_LABEL")
         self.arch = "cuda" if self.plan["arch"] == "cuda" else "x64"
@@ -204,6 +205,8 @@ def report(r, tgz=None):
     g = p["walk"]
     out = "# 단계 ③ 순수 SE 의 항복 — 판정\n\n"
     out += f"> {p['label']} · physics_result false" + (f" · 묶음 sha256 {hashlib.sha256(Path(tgz).read_bytes()).hexdigest()}" if tgz else "") + "\n> 기준 = `docs/reviews/suyoung_3d_stage3_pure_se_20261223/registration_draft.md` 그대로 · 정밀한 셈 · 고친 엔진 (배정밀도로 옮김)\n"
+    if p.get("variant"):
+        out += f"> {p['variant']} · 등록 글 §13\n"
     if p["arch"] != "cuda":
         out += "> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**\n"
     if w["ending"]:
@@ -263,9 +266,10 @@ def main(argv=None):
     ap.add_argument("--save", type=Path, default=None, metavar="FOLDER", help="also write judge_stage3.md and judge_stage3.json there")
     ap.add_argument("--look", action="store_true", help="a return that is not finished: the readings so far, no ending")
     ap.add_argument("--tiny", default=None, metavar="KIND", help="a trial made with the tiny beds")
+    ap.add_argument("--firm", action="store_true", help="the second variant was registered (block3_firm.txt: the servo of the hold twice as firm)")
     a = ap.parse_args(argv)
     try:
-        r = Return(a.tgz, a.tiny, a.look)
+        r = Return(a.tgz, a.tiny, a.look, a.firm)
         text = report(r, a.tgz)
     except Refused as exc:
         print(f"거부: {exc}\n아무것도 판정하지 않았다." + ("  (읽은 것만 보려면 --look)" if "NOT_FINISHED" in str(exc) else ""), file=sys.stderr)

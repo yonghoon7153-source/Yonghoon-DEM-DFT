@@ -53,16 +53,22 @@ def growth(answer, frames, left, trip):
     return float(np.abs(np.roots(c)).max())
 
 
+def left_by_the_damping():
+    """What the damping of the hold leaves of a wave after one round trip.  damp_hold: part of critical for the first mode (its period: two round trips) of the bed as it was poured, about
+    three times as high as pressed: so it takes a third of what it would take if it went by the pressed height."""
+    return math.exp(-math.pi * P["damp_hold"] * P["start_solid"] / (1 - 0.115))
+
+
 def clatter():
     e, nu = 22.06, 0.36
     stiff, short = e * (1 - nu) / ((1 + nu) * (1 - 2 * nu)), 0.01 * P["target_gpa"]
     solid = stiff * LID["servo_kp"] * LID["slow_factor"] * LID["mach"] * 0.01 / short                               # stress of a plane wave = (density x speed^2) x (lid speed / wave speed)
-    damped = math.exp(-math.pi * P["damp_hold"])                                                                 # damp_hold: part of critical for the first mode, whose period is two round trips
-    print(f"a solid block answers a lid that is 1 % short and sets out as registered with {solid:.2f} %; after one round trip the damping of the hold alone leaves {damped:.2f} of a wave")
+    damped = left_by_the_damping()
+    print(f"a solid block answers a lid that is 1 % short and sets out as registered with {solid:.2f} %; after one round trip the damping of the hold alone leaves {damped:.3f} of a wave")
     for firm in (1.0, 2.0):
         for frames in (1, 2, 4, 10, 20):
-            print(f"servo x {firm:g}, mean over {frames:2d} frames: growth per frame, solid block, trips of 11, 35, 47, 70, 94 frames:  no wave comes back "
-                  f"{growth(firm * solid, frames, 0.0, 70):.3f}  |  only the hold's damping  " + " ".join(f"{growth(firm * solid, frames, damped, t):.4f}" for t in (11, 35, 47, 70, 94)))
+            print(f"servo x {firm:g}, mean over {frames:2d} frames: growth per frame, solid block, trips of 11, 35, 47, 70, 94 frames:  no wave comes back " + f"{growth(firm * solid, frames, 0.0, 70):.3f}" + "".join(
+                f"  |  {words} " + " ".join(f"{growth(firm * solid, frames, q * damped, t):.4f}" for t in (11, 35, 47, 70, 94)) for words, q in (("a tenth lost besides", 0.9), ("only the hold's damping", 1.0))))
 
 
 if __name__ == "__main__":

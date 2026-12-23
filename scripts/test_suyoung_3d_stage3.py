@@ -98,6 +98,9 @@ def lanes_at_work(p, cards, middle, zero):
         free[k] = t
 
 
+FIRM_HOURS = ((0.36, 0.43, "두 점 (짐작대로)", 0, 0, 0), (0.44, 0.53, "세 점", 0, 0, 0), (0.70, 0.73, "다섯 점", 0, 0, 0))          # hours of the second variant: one, two, three cards
+
+
 class Plan(Temp):
     def test_the_numbers_are_those_of_the_registration(self):
         """Nobody can move a number of the program alone: the text says the same."""
@@ -155,9 +158,33 @@ class Plan(Temp):
             (a, h), (b, k) = here["random_pack"](n, side, side, 0.30, seed), rn.grains(n, side, seed, 0.30)
             self.assertTrue(np.array_equal(a, b) and h == k)
 
+    def test_the_second_variant(self):
+        """A servo twice as firm that looks at twice as many frames: nothing else is different, and the text says so before any result."""
+        one, two = mk.plan(), mk.plan(firm=True)
+        self.assertEqual({k for k in two if one.get(k) != two[k]}, {"variant", "lids", "servo_mean_frames", "beds"})
+        self.assertEqual((set(one) - set(two), set(two) - set(one), one["servo_mean_frames"], two["servo_mean_frames"]), (set(), {"variant"}, 10, 20))
+        for k, lid in two["lids"].items():
+            self.assertEqual(dict(lid, servo_kp=lid["servo_kp"] / 2), one["lids"][k])
+            self.assertAlmostEqual(0.01 * lid["servo_kp"] * lid["mach"] * lid["slow_factor"], 2e-4, 15)
+        for k, q in two["beds"].items():                                                                       # the hold of the time table
+            self.assertEqual(dict(q, steps_hold=0), dict(one["beds"][k], steps_hold=0))
+            self.assertLess(q["steps_hold"], one["beds"][k]["steps_hold"])
+        text = (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
+        self.assertEqual(text.count("## 13. "), 1)
+        for words in ("Mach 2 × 10⁻⁴", "스무 프레임", mk.FIRM["block"]):
+            self.assertIn(words, text.split("## 13. ")[1])
+        self.assertIn("`servo_kp 2`", text.split("## 13. ")[0])
+
     def test_the_table_of_the_registration(self):
         """Steps, hours and memory of every bed, and the sums, as they stand in the text."""
-        p, text = mk.plan(), (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
+        text = (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
+        self.table(mk.plan(), text.split("## 13. ")[0], ((0.36, 0.43, "두 점 (짐작대로)", 65, 33, 23), (0.44, 0.53, "세 점", 82, 41, 29), (0.70, 0.73, "다섯 점", 109, 59, 41)))
+
+    def test_the_table_of_the_second_variant(self):
+        text = (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
+        self.table(mk.plan(firm=True), text.split("## 13. ")[1], FIRM_HOURS)
+
+    def table(self, p, text, sums):
         for words, pack, cells, lid in (("본 침대 (걷기", "p1", 12, "main"), ("확인 (보간한", "p2", 12, "main"), ("마찰 0 의 팔", "p1", 12, "main"), ("자격 · 격자 (12 칸", "small", 12, "main"), ("자격 · 격자 (16 칸", "small", 16, "main"), ("자격 · 옆 크기 (바탕", "p1", 8, "main"),
                                         ("자격 · 옆 크기 (두 배", "wide", 8, "main"), ("자격 · 높이 (두 배", "tall", 8, "main"), ("자격 · 판 반 속도", "p1", 12, "half"), ("자격 · 유지 두 배", "p1", 12, "longer")):
             q, spec = p["beds"][f"{pack}@{cells}"], dict(pack=pack, cells=cells, lid=lid)
@@ -167,7 +194,7 @@ class Plan(Temp):
             self.assertEqual(row[5], f"{mk.memory_gb(p, pack, cells):.1f}", words)
             self.assertAlmostEqual(float(row[6]), 1e-3 * hours * 3.6e6 / q["ms"], delta=0.51, msg=words)
             self.assertAlmostEqual(float(row[7]), hours, delta=0.051, msg=words)
-        for middle, zero, words, one, two, three in ((0.36, 0.43, "두 점 (짐작대로)", 65, 33, 23), (0.44, 0.53, "세 점", 82, 41, 29), (0.70, 0.73, "다섯 점", 109, 59, 41)):
+        for middle, zero, words, one, two, three in sums:
             row = next(r for r in text.splitlines() if r.startswith(f"| {words}"))
             for cards, hours in ((1, one), (2, two), (3, three)):
                 wall, spent, idle = lanes_at_work(p, cards, middle, zero)
@@ -1019,10 +1046,10 @@ class Lanes(Temp):
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=None, failed=None, stop=None, first=""):
+def made_up_return(folder, change=lambda f: None, middle=0.36, zero=0.43, runs=None, failed=None, stop=None, first="", firm=False):
     """A return of the real plan with made-up numbers: the walk is played to its end (or until 'stop' runs were read).  change: last touch on the files {name: object or text}
     before they are packed by the runner's own function.  first: runs whose name begins so are done before all others, as soon as they may start."""
-    p, runs, failed, seen = json.loads(json.dumps(mk.plan())), runs or {}, failed or {}, {}
+    p, runs, failed, seen = json.loads(json.dumps(mk.plan(firm=firm))), runs or {}, failed or {}, {}
     plan_text = json.dumps(p)
     plan_sha = hashlib.sha256(plan_text.encode()).hexdigest()
     f = {"plan.json": plan_text, "out/plan.sha256": plan_sha + "\n", "out/door.1.json": dict(ok=True, arch_wanted="cuda", versions=["3.10.20", "1.26.4", "1.7.3"], probe=dict(arch="cuda")), "jobs.txt": "1 1 t -\n"}
@@ -1115,7 +1142,7 @@ class Judge(Temp):
 
     def refused(self, change, *words, **k):
         with self.assertRaises(jd.Refused) as c:
-            jd.Return(made_up_return(self.d, change, **k))
+            jd.Return(made_up_return(self.d, change, **k), firm=k.get("firm", False))
         for q in words:
             self.assertIn(q, str(c.exception))
 
@@ -1157,6 +1184,24 @@ class Judge(Temp):
         table = jd.report(r, t).split("### 함께 적는 값")[1].split("###")[0]
         told = {q.split(" | ")[0].strip("| "): q.rstrip(" |").split(" | ")[-2:] for q in table.splitlines() if q.startswith("| mu0")}
         self.assertEqual((told["mu05_y33_p1"][0], told["mu05_y40_p1"][0]), ("900", "300"))
+
+    def test_the_judge_has_to_be_told_which_variant_was_registered(self):
+        one, two = made_up_return(self.d), made_up_return(self.d, firm=True)
+        with self.assertRaises(jd.Refused) as c:
+            jd.Return(two)
+        self.assertIn("ANOTHER_PLAN", str(c.exception))
+        self.assertIn("--firm", str(c.exception))
+        with self.assertRaises(jd.Refused) as c:
+            jd.Return(one, firm=True)
+        self.assertIn("ANOTHER_PLAN", str(c.exception))
+        self.assertIn(mk.BLOCK, str(c.exception))
+        r = jd.Return(two, firm=True)
+        self.assertEqual((r.walk["ending"], r.walk["value_gpa"]), ("VALUE", 0.36))
+        self.assertIn(mk.FIRM["words"], jd.report(r, two))
+        self.assertNotIn("둘째 안", jd.report(jd.Return(one), one))
+        self.refused(lambda f: f["out/beds/mu05_y33_p1.json"]["parts"][0]["settings"].update(servo_kp=2.0), "OTHER_SETTINGS", "servo_kp", firm=True)
+        with mock.patch("sys.stdout", io.StringIO()), mock.patch("sys.stderr", io.StringIO()):
+            self.assertEqual([jd.main([str(one)]), jd.main([str(two), "--firm"]), jd.main([str(two)]), jd.main([str(one), "--firm"])], [0, 0, 2, 2])
 
     def test_every_order_in_which_the_cards_may_have_worked(self):
         """The arm without friction may be far ahead when the other one ends early; checks may be done before the confirmation: all of it had been asked for."""
@@ -1306,13 +1351,26 @@ class Blocks(Temp):
             self.assertEqual(mk.main(["--check"]), 0, said.getvalue())
 
     def test_rules_of_a_block(self):
-        text = (mk.FOLDER / mk.BLOCK).read_text(encoding="utf-8")
+        for firm in (False, True):
+            self.rules((mk.FOLDER / (mk.FIRM["block"] if firm else mk.BLOCK)).read_text(encoding="utf-8"), firm)
+
+    def test_what_the_two_blocks_have_in_common(self):
+        """One runner, one job file; the tool says which variant it is; the plan differs as Plan.test_the_second_variant says."""
+        one, two = mk.files(), mk.files(firm=True)
+        self.assertEqual([k for k in one if one[k] != two[k]], ["s3_tool.sh", "plan.json"])
+        differ = [(a, b) for a, b in zip(one["s3_tool.sh"].splitlines(), two["s3_tool.sh"].splitlines()) if a != b]
+        self.assertEqual(len(differ), 1)
+        self.assertIn(mk.FIRM["words"], differ[0][1])
+        self.assertEqual(len(one["s3_tool.sh"].splitlines()), len(two["s3_tool.sh"].splitlines()))
+        self.assertIn("둘째 안", mk.block(firm=True).splitlines()[2])
+
+    def rules(self, text, firm):
         self.assertTrue(text.startswith("set +H\nS3_REPO='<계정>/<저장소>'\n"))
         self.assertEqual([c for c in (chr(33), "\t", "\r") if c in text], [])
         self.assertEqual(text.count("<계정>/<저장소>"), 1)
         names = re.findall(r"(?m)^\s*cat\b.*<<(\S+)$", text)                                  # here-documents: the files, and the list of the code inside the tool
         self.assertEqual((len(names), [q for q in names if not re.fullmatch(r"'\w+'", q)]), (5, []))
-        self.assertEqual(mk.lint_block(), [])
+        self.assertEqual(mk.lint_block(firm=firm), [])
         last = text.rstrip("\n").splitlines()[-1]
         self.assertIn("md5sum -c", last)
         self.assertRegex(last, r's3_tool\.sh" check;')
@@ -1351,6 +1409,9 @@ class Blocks(Temp):
         self.assertIn(hashlib.md5((mk.FOLDER / mk.BLOCK).read_bytes()).hexdigest(), guide)
         for name in ("plan.json", "s3_run.py"):
             self.assertIn(f"`{name}` sha256 `{hashlib.sha256(mk.files()[name].encode()).hexdigest()}`", guide)
+        self.assertIn(f"`{mk.FIRM['block']}` md5 `{hashlib.md5((mk.FOLDER / mk.FIRM['block']).read_bytes()).hexdigest()}`", guide)
+        self.assertIn(f"`plan.json` 둘째 안 sha256 `{hashlib.sha256(mk.files(firm=True)['plan.json'].encode()).hexdigest()}`", guide)
+        self.assertIn("--firm", guide)
         for words in (f"bash ~/{mk.RUN_FOLDER}/s3_tool.sh start\n", f"watch -n 60 bash ~/{mk.RUN_FOLDER}/s3_tool.sh status\n", f"bash ~/{mk.RUN_FOLDER}/s3_tool.sh collect\n", "DEVELOPMENT_DATA_ONLY", "physics_result: false"):
             self.assertIn(words, guide)
 
@@ -1423,6 +1484,21 @@ class Paste(Temp):
         said = c.tool("status").stdout
         for words in ("큐에 우리 잡 없음", "도는 것: 없음", "아직 없음", "다음: 마찰 0.5 · 항복 0.33 · 충전 1", "= 카드 하나면 "):
             self.assertIn(words, said)
+
+    def test_the_second_variant_and_never_both(self):
+        """The same lines to type.  Pasted over a folder in which runs of the other variant have begun it starts nothing."""
+        c = self.ready()
+        run = c.home / mk.RUN_FOLDER
+        rn.write(run / "out/plan.sha256", rn.sha256(run / "plan.json") + "\n")
+        r = c.paste(with_repository(mk.block(firm=True)))
+        self.assertIn(mk.FIRM["words"], r.stdout)
+        self.assertEqual(json.loads((run / "plan.json").read_text()), json.loads(json.dumps(mk.plan(firm=True))))
+        r = c.tool("start")
+        self.assertIn("다른 계획으로 낸 결과가 있다", r.stdout)
+        self.assertEqual((r.returncode == 0, c.calls("sbatch")), (False, []))
+        (run / "out/plan.sha256").unlink()
+        r = c.tool("start")
+        self.assertEqual((r.returncode, len(c.calls("sbatch"))), (0, 6), r.stdout)
 
     def test_paste_into_a_terminal(self):
         """As it is really done: the text goes into an interactive shell with line editing and history, through a terminal."""
@@ -1682,6 +1758,29 @@ class Schedule(Temp):
             s, p = self.clatter(10, answer)
             self.assertTrue(s.report()["still"]["met"], answer)
             self.assertLess(max(abs(a - b) for a, b in zip(p[50:], p[51:])), 0.05, answer)
+
+    def test_twice_as_firm_it_needs_twice_the_frames(self):
+        """The second variant.  What may keep a wave going is the firmness divided by the frames of the mean: 2 / 20 has the same margin as 1 / 10, 2 / 10 half of it (hold_model.py)."""
+        self.p = mk.plan(firm=True)
+        self.assertEqual((self.p["servo_mean_frames"], self.p["lids"]["main"]["servo_kp"]), (20, 4.0))
+        for answer in (0.7, 1.24, 3.0):
+            s, p = self.clatter(20, answer)
+            self.assertTrue(s.report()["still"]["met"], answer)
+            self.assertLess(max(abs(a - b) for a, b in zip(p[100:], p[101:])), 0.05, answer)
+        s, p = self.clatter(1, 0.7)                                                                          # the last frame alone: now even a bed runs away that was quiet before
+        self.assertFalse(s.report()["still"]["met"])
+        sys.path.insert(0, str(mk.FOLDER))
+        self.addCleanup(sys.path.remove, str(mk.FOLDER))
+        import hold_model
+        damped = hold_model.left_by_the_damping()
+        self.assertAlmostEqual(damped, 0.948, 3)
+        for trip in (11, 35, 47, 70, 94):                                                                    # a solid block of SE: the hardest bed
+            one, two, less = (hold_model.growth(1.24 * firm, frames, 0.9 * damped, trip) for firm, frames in ((1, 10), (2, 20), (2, 10)))
+            self.assertLess(one, 1.0)                                                                        # quiet, if a wave loses a tenth on its way down and up besides the damping of the hold
+            self.assertLess(two, 1.0)
+            self.assertAlmostEqual(one, two, 3)
+            self.assertGreater(less, 1.0)
+            self.assertGreater(hold_model.growth(1.24, 10, damped, trip), 1.0)                               # with that damping alone it is not: said in trial.md
 
     def test_the_servo_is_as_firm_as_registered(self):
         """A pressure that stays 1 % short: Mach 1e-4, whatever the number of frames; and the mean stands in the state."""
