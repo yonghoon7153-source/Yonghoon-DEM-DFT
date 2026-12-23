@@ -6513,5 +6513,43 @@
   "pdfs": [
    "χ0 Empirical Laws Guide Atomistic Modeling at Scale.pdf"
   ]
+ },
+ "seol2023_ga_substitution_li6ps5cl_moisture_stability": {
+  "figures": 36,
+  "generated": "2026-12-23",
+  "pdfs": [
+   "1. Enhancing the moisture stability and electrochemical performances of Li6PS5Cl solid electrolytes through Ga substitution.pdf"
+  ]
+ },
+ "hwang2024_sn_substituted_argyrodite_air_stability_li_metal": {
+  "figures": 40,
+  "generated": "2026-12-23",
+  "pdfs": [
+   "2. Synergistic effect of Sn-substituted argyrodite solid electrolyte with enhanced air stability and Li metal compatibility for all-solid-state Li metal batteries.pdf",
+   "2. Sup Synergistic effect of Sn-substituted argyrodite solid electrolyte with enhanced air stability and Li metal compatibility for all-solid-state Li metal batteries.pdf"
+  ]
+ },
+ "kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability": {
+  "figures": 25,
+  "generated": "2026-12-23",
+  "pdfs": [
+   "3. Sn-Substituted Argyrodite Li6PS5Cl Solid Electrolyte for Improving Interfacial and Atmospheric Stability.pdf"
+  ]
+ },
+ "hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling": {
+  "figures": 27,
+  "generated": "2026-12-23",
+  "pdfs": [
+   "4. High ionic conductivity of multivalent cation doped Li6PS5Cl solid electrolytes synthesized by mechanical milling.pdf",
+   "4. Sup High ionic conductivity of multivalent cation doped Li6PS5Cl solid electrolytes synthesized by mechanical milling.pdf"
+  ]
+ },
+ "toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent": {
+  "figures": 39,
+  "generated": "2026-12-23",
+  "pdfs": [
+   "5. AC conductivity study of mechanochemically synthesized solid electrolytes of Li6−aMannPS5Cl M  Ca, Mg, Ba, Zn, Al, Y.pdf",
+   "5. Sup AC conductivity study of mechanochemically synthesized solid electrolytes of Li6−aMannPS5Cl M  Ca, Mg, Ba, Zn, Al, Y.pdf"
+  ]
  }
 }
