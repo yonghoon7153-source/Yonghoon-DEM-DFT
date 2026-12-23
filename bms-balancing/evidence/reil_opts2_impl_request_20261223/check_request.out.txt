@@ -1,0 +1,4 @@
+design_calc.out.txt sha256 348e80e387c2c2bcffd7110e93799acba2542dbb1e4c90442b8796c6538febec
+새 시험 함수 27 · 시험 이름 68 · COBYQA 호출의 합 371
+COBYQA 원문 확인함
+확인 257 · 문제 0
