@@ -16,6 +16,7 @@ import json
 import math
 import random
 import re
+import shutil
 import stat
 import sys
 import tempfile
@@ -168,11 +169,55 @@ class Choices(unittest.TestCase):
             with self.assertRaises(R.Refuse):
                 R.load_choices(self._write(t, bad))
             bad = json.loads(json.dumps(self.good))
-            bad["choices"]["s1_slowdown"]["value"] = "sometimes"
+            bad["choices"]["plate_slowdown"]["value"] = "sometimes"
             with self.assertRaises(R.Refuse):
                 R.load_choices(self._write(t, bad))
         with self.assertRaises(R.Refuse):
             R.load_choices(Path("/nonexistent/choices.json"))
+
+
+    def test_file_keeps_the_registered_reading(self):
+        """등록 글이 말하는 네 칸은 글 그대로 둔다 — 벗어나는 값은 start 줄에 --set 으로 보이게 적어야 한다."""
+        c = R.load_choices(ROOT / R.CHOICES_FILE)
+        for key, want, line, text in (("plate_slowdown", "after_band", 195, "S1 내내 같은 속도"), ("s4_Z_over_solid", c["ctl_Z_over_solid"], 587, "계수 = F0-3 에서 정한 값"),
+                                      ("zero_area_contact", "hold", 666, "대체 · 삭제 · 끌어 옮김 없음"), ("energy_check_break", "yes", 586, "등록 r2 §3-6 꼴")):
+            self.assertEqual(c[key], want, key)
+            self.assertIn(text, DOC[line - 1], key)
+
+    def test_set_words_on_the_start_line(self):
+        path = ROOT / R.CHOICES_FILE
+        c = R.load_choices(path, ["plate_slowdown=from_start", "s4_Z_over_solid=0.35", "ctl_every=10"])
+        self.assertEqual((c["plate_slowdown"], c["s4_Z_over_solid"], c["ctl_every"]), ("from_start", 0.35, 10))
+        for bad in (["plate_slowdown"], ["=1"], ["nope=1"], ["plate_slowdown=sometimes"], ["ctl_every=7"], ["s4_Z_over_solid=nan"], ["s4_Z_over_solid=NaN"], ["s4_Z_over_solid=-1"],
+                    ["plate_slowdown=from_start", "plate_slowdown=after_band"]):
+            with self.assertRaises(R.Refuse, msg=bad):
+                R.load_choices(path, bad)
+
+
+class Crash(unittest.TestCase):
+    def test_a_crash_is_a_technical_stop(self):
+        """예상 밖 오류 · 도는 중의 거부도 판정 파일을 남긴다 (넘음이 아니라 기술 중지)."""
+        def boom(ctx):
+            raise KeyError("/some/private/path")
+
+        def refuse(ctx):
+            raise R.Refuse("앞 항목의 값이 아니다")
+        for bad in (boom, refuse):
+            with tempfile.TemporaryDirectory() as t:
+                ctx = R.Context("f01", "demo", R.demo_numbers(), R.demo_choices(), fake_lmp(t), R.new_folder(Path(t) / "f01"), 0.1, 1.0)
+                keep = dict(R.ITEMS)
+                try:
+                    R.ITEMS["f01"] = bad
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        v = R.run_item(ctx)
+                finally:
+                    R.ITEMS.update(keep)
+                self.assertEqual(v["state"], ST)
+                text = (ctx.folder / "verdict.json").read_text(encoding="utf-8")
+                self.assertNotIn("/some/private/path", text)
+                self.assertTrue(json.loads(text)["reason"])
+                for name in ("receipt.json", "SHA256SUMS"):
+                    self.assertTrue((ctx.folder / name).is_file(), name)
 
 
 class GoGuard(unittest.TestCase):
@@ -677,11 +722,31 @@ JUDGE_CASES = [
     ("f07", lambda: f07_ok(), ("beds", 0, "finished"), False, None, ST),
     ("f07", lambda: f07_ok(), ("beds", 0, "holds", "2.5", "missed"), ["(ㄷ) P_plate"], None, M),
     ("f07", lambda: f07_ok(), ("beds", 0, "holds"), {}, None, ST),
+    ("f07", lambda: f07_ok(), ("beds", 0, "holds", "2.5", "missed"), None, None, ST),
+]
+
+
+#: (항목 · 만드는 법 · 바꿀 자리 · 값 · 나와야 할 표지 전부)
+FLAG_CASES = [
+    ("f02", lambda: f02_ok(), None, None, []),
+    ("f02", lambda: f02_ok(hertz_rel_err_max=0.02), None, None, ["eta_verdicts_differ"]),
+    ("f04", lambda: f04_ok(p10=0.5), None, None, ["density_proxy_mismatch[P=10]"]),
+    ("f07", lambda: f07_ok(), None, None, []),
+    ("f07", lambda: f07_ok(), ("beds", 1, "holds", "3.0", "missed"), ["(ㄹ)"], ["S4_hold_NA[P=100 · 3.0 MPa]"]),
+    ("f07", lambda: f07_ok(), ("beds", 1, "holds", "2.5", "missed"), ["(ㄷ) p_vir"], ["S4_hold_NA[P=100 · 2.5 MPa]", "S4_hold_NA[P=100 · 3.0 MPa]"]),
 ]
 
 
 def judge_failures(mod):
     bad = []
+    for k, (item, make, path, value, want) in enumerate(FLAG_CASES):
+        r = make() if path is None else _set(make(), path, value)
+        try:
+            got = mod.judge(item, r)["flags"]
+        except Exception as exc:
+            got = type(exc).__name__
+        if got != want:
+            bad.append((k, item, path, value, "flags", want, got))
     for k, (item, make, path, value, name, want) in enumerate(JUDGE_CASES):
         r = make()
         if path is not None:
@@ -720,6 +785,13 @@ class Judge(unittest.TestCase):
         self.assertEqual(out["state"], M)
         self.assertIn("S4_hold_NA[P=100 · 3.0 MPa]", out["flags"])
         self.assertEqual(J.judge("f07", f07_ok())["flags"], [])
+
+    def test_second_hold_falls_with_the_first(self):
+        """2.5 MPa 유지가 미정착이면 3.0 MPa 유지도 N/A 다 (L202 · `prior_hold_unsettled`)."""
+        out = J.judge("f07", _set(f07_ok(), ("beds", 1, "holds", "2.5", "missed"), ["(ㄷ) P_plate"]))
+        self.assertEqual(out["flags"], ["S4_hold_NA[P=100 · 2.5 MPa]", "S4_hold_NA[P=100 · 3.0 MPa]"])
+        self.assertEqual(sum("prior_hold_unsettled" in c["note"] for c in out["criteria"]), 1)
+        self.assertIn("prior_hold_unsettled", DOC[202 - 1])
 
     def test_every_criterion_names_its_line(self):
         for item, r in (("f01", f01_ok()), ("f02", f02_ok()), ("f03", bed_ok()), ("f04", f04_ok()), ("f05", f05_ok()), ("f06", f06_ok()), ("f07", f07_ok())):
@@ -761,7 +833,7 @@ class Judge(unittest.TestCase):
         ("math.isfinite(v)", "True"),
         ("ENERGY_TOL = Fraction(1, 1000)", "ENERGY_TOL = Fraction(1, 100)"), ("e <= ENERGY_TOL", "e < ENERGY_TOL"), ("DIVISORS = (200, 400)", "DIVISORS = (100, 200, 400)"),
         ("n_bonds > 0", "True"), ("moved == 0", "True"), ("grown == 0", "True"), ("texts == 0", "True"), ('flag(bed, "pairs_equal")', "True"),
-        ('if not flag(bed, "finished")', "if False"),
+        ('if not flag(bed, "finished")', "if False"), ("if prior:", "if False:"),
     ]
 
     def test_mutants_are_caught(self):
@@ -843,6 +915,21 @@ class PlateControl(unittest.TestCase):
         late = press(FakeBed(Zb=2.0), slow="after_band")
         self.assertGreaterEqual(early["hold"]["P_min_MPa"], 49.5)
         self.assertLess(late["hold"]["P_min_MPa"], 49.5)
+
+    def test_at_400_both_ways_press_at_the_registered_speed(self):
+        """Z v 가 1 % P 보다 작으면 (400 MPa · 0.5 m/s) 되먹임을 처음부터 켜도 대역 앞에서 느려지지 않는다 — F0-3 은 이 선택과 무관하다."""
+        num = R.registered_numbers()
+        zv = {P: R.derive(num, P)["Z_solid"] * num["v_S1"][P] / 1000.0 for P in num["v_S1"]}
+        self.assertLess(zv[400], 0.01 * 400)
+        self.assertGreater(zv[100], 0.01 * 100)
+        self.assertGreater(zv[10], 0.01 * 10)
+        for way in ("from_start", "after_band"):
+            bed = FakeBed(C=3000.0)
+            out = press(bed, target=400.0, slow=way, Z=R.derive(num, 400)["Z_solid"])
+            self.assertEqual({v for step, v, _ in bed.moves if step <= out["hold"]["start_step"]}, {-0.5}, way)
+        bed = FakeBed(C=3000.0)
+        out = press(bed, target=100.0, slow="from_start", Z=R.derive(num, 100)["Z_solid"])
+        self.assertGreater(len({v for step, v, _ in bed.moves if step <= out["hold"]["start_step"]}), 1)
 
     def test_step_cap_stops(self):
         with self.assertRaises(R.TechnicalStop) as e:
@@ -984,6 +1071,26 @@ class Bonding(unittest.TestCase):
         b = self.build(rows, rule="leave_unbonded")                             # 결과 전 개정이 있을 때만 고를 수 있는 길
         self.assertEqual((len(b["bonds"]), b["n_force_without_area"]), (2, 1))
 
+    def test_later_items_must_build_the_same_bonds(self):
+        """F0-6 · F0-7 의 결합 표가 F0-5 와 한 글자라도 다르면 멈춘다."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            R.write_rows(t / "S2_end_atoms.tsv", ("id", "x_um", "y_um", "z_um", "R_um"),
+                         ({"id": str(i), "x_um": R.g17(a[0]), "y_um": R.g17(a[1]), "z_um": R.g17(a[2]), "R_um": R.g17(a[3])} for i, a in self.ATOMS.items()))
+            R.write_rows(t / "S2_end_contacts.tsv", ("i", "j", "dist_um", "F_n_nN", "area_um2"),
+                         ({"i": str(r[0]), "j": str(r[1]), "dist_um": R.g17(r[2]), "F_n_nN": R.g17(r[3]), "area_um2": R.g17(r[4])} for r in self.ROWS))
+            ctx = lambda item: types.SimpleNamespace(item=item, num=dict(R.registered_numbers(), L_um=5.0), choices=R.demo_choices(), folder=t / item)  # noqa: E731
+            go = lambda item: R.prepare(ctx(item), 10, t, {"H_S2_um": 2.0}, t / item / "P10")  # noqa: E731
+            with self.assertRaises(R.TechnicalStop):                             # F0-5 의 표가 없다
+                go("f06")
+            go("f05")
+            shutil.rmtree(t / "f06")
+            go("f06")
+            table = t / "f05" / "P10" / "bond_table.tsv"
+            table.write_text(table.read_text(encoding="utf-8").replace("0.2", "0.3", 1), encoding="utf-8")
+            with self.assertRaises(R.TechnicalStop):
+                go("f07")
+
     def test_too_wide_contact_is_not_moved(self):
         rows = [(1, 2, 0.8, 50.0, math.pi * 0.2501)]
         for rule in ("hold", "leave_unbonded"):
@@ -1010,6 +1117,14 @@ class HoldAtDrivingPressure(unittest.TestCase):
             self.assertEqual(h["end_step"] - h["start_step"], 10000)
         self.assertGreater(out["holds"][1]["start_step"], out["holds"][0]["end_step"])
         self.assertEqual(out["holds"][1]["interval_start_step"], out["holds"][0]["end_step"])
+
+    def test_one_stage_limit_for_both_holds(self):
+        """S4 는 한 단계다 — 상한 (기대 걸음의 3 배 · L212) 은 두 유지를 합친 걸음에 건다."""
+        go = lambda cap: R.drive_s4(FakeBed(C=1.0e5, M=5000.0), (2.5, 3.0), 0.1, 10000, 0.01, 100, 20, 2000.0, 0.001, "from_start", cap)  # noqa: E731
+        need = go(10 ** 7)["holds"][-1]["end_step"]
+        go(need)
+        with self.assertRaises(R.TechnicalStop):
+            go(need - 100)
 
     def test_settling_is_judged_by_the_sealed_module(self):
         """느리게 다가가는 유지는 (ㄷ) 에 걸리고 · 2.5 가 미정착이면 3.0 도 N/A 다."""

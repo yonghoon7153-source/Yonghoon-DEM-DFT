@@ -1,0 +1,11 @@
+      1 Ran 69 tests in 3.300s
+      1 FAILED (failures=5, errors=4)
+      1 FAIL: test_second_hold_falls_with_the_first (__main__.Judge.test_second_hold_falls_with_the_first)
+      1 FAIL: test_one_stage_limit_for_both_holds (__main__.HoldAtDrivingPressure.test_one_stage_limit_for_both_holds)
+      1 FAIL: test_mutants_are_caught (__main__.Judge.test_mutants_are_caught)
+      1 FAIL: test_later_items_must_build_the_same_bonds (__main__.Bonding.test_later_items_must_build_the_same_bonds)
+      1 FAIL: test_cases (__main__.Judge.test_cases)
+      1 ERROR: test_set_words_on_the_start_line (__main__.Choices.test_set_words_on_the_start_line)
+      1 ERROR: test_missing_extra_nonfinite (__main__.Choices.test_missing_extra_nonfinite)
+      1 ERROR: test_file_keeps_the_registered_reading (__main__.Choices.test_file_keeps_the_registered_reading)
+      1 ERROR: test_a_crash_is_a_technical_stop (__main__.Crash.test_a_crash_is_a_technical_stop)
