@@ -2,10 +2,10 @@
 
 > `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `registration_draft.md` (v0.2).  **1저자의 GO 뒤에 붙인다.**
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
-> 지문 (저장소 이름을 채우기 전) — `block3.txt` md5 `dc1c043bba5099d9a57225cbf66969d2`
-> 그 안의 계획과 실행기 — `plan.json` sha256 `505485bdd6617713ed2099d0cb07bc93243838e2fc894ca73284cc932f5e3547` · `s3_run.py` sha256 `31b23f953069695eebcc3cfcc87067ce9c0fe9a03848c2339e051c401978acbb`
+> 지문 (저장소 이름을 채우기 전) — `block3.txt` md5 `76c6988ec73418291a521ff8573074a8`
+> 그 안의 계획과 실행기 — `plan.json` sha256 `369cec2bb0a0523f0239cddbe3db3788e9fd3e89f9731de917667d237b480d07` · `s3_run.py` sha256 `81aeea17803eef421709c743f88324a85b59d0ac01983dee5c30a588f81d9c82`
 
-> 둘째 안 — `block3_firm.txt` md5 `8f610a9319724e974cb109a21d2c7aa9` · `plan.json` 둘째 안 sha256 `3e13340401c712be1282faaa684426b8e25e50346feebf5c3dd3f14d992b52df` (실행기는 같다)
+> 둘째 안 — `block3_firm.txt` md5 `3c98a6d10845c4688dca7671bab3fa61` · `plan.json` 둘째 안 sha256 `e6f3056c26f6d790adfd1a8a281208275b4f801624530de81f3c566f2c5fd1b7` (실행기는 같다)
 
 > ⛔ **아직 붙이지 않는다** — 두 블록 모두 유지가 길어지면 엔진이 겉면 점 때문에 스스로 멈춘다 (`registration_draft.md` §12 의 5).  그 선을 먼저 정한다.
 

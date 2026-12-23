@@ -559,7 +559,7 @@ def arithmetic(eng):
 
 def count_lost(eng, share):
     """Surface points that have left their grain tell no node anything any more, and they only add up.  The engine stops a run at one in a thousand; up to this share they are counted here and
-    the run goes on (dense pure SE at 6 cells: 0.4 % after a hold of 60,000 steps; what that does to a bed: trial.md 4)."""
+    the run goes on (a dense bed of pure SE loses about 0.008 % per 1,000 steps of its hold, at 6, 8 and 12 cells; what that does to a bed: trial.md 4-6)."""
     frame0 = eng.Engine.frame
 
     def frame(self):
@@ -1338,7 +1338,7 @@ cat > "$S3_DIR/plan.json" <<'S3_PLAN_JSON_END'
  "damp_hold": 0.05,
  "hold_most": 200000,
  "servo_mean_frames": 20,
- "lost_share": 0.01,
+ "lost_share": 0.03,
  "still": {"steps": 10000, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1},
  "cut_um": 2.0,
  "lids": {
@@ -1383,6 +1383,6 @@ cat > "$S3_DIR/plan.json" <<'S3_PLAN_JSON_END'
 S3_PLAN_JSON_END
 S3_SUMS='821351c6e08887bb0fb8b3ac6d5b25c6  s3_tool.sh
 01b2e09b34fd2ede5b4439199d04fa63  s3_job.sh
-e58bbd7a34c1d5255795f4781e12688d  s3_run.py
-2cd73b85730235c9bbbb3bb92a469ad1  plan.json'
+8cf8affa97ce29ca7d25fdf6cbbb13bf  s3_run.py
+b2aeb32234ee054867e1bf54eb61cc49  plan.json'
 if (cd "$S3_DIR" && printf '%s\n' "$S3_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S3_REPO" > "$S3_DIR/code_source.txt"; bash "$S3_DIR/s3_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

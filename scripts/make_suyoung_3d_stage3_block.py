@@ -66,7 +66,7 @@ CHECKS = dict(cells=dict(what="격자 (작은 상자 · 12 ↔ 16 칸)", runs=["
 ROOM = {8: dict(colours=23, list_fraction=0.8), 12: dict(colours=15, list_fraction=0.6), 16: dict(colours=12, list_fraction=0.45)}
 POOL_GB = dict(p1=12, p2=12, p3=12, small=8, wide=16, tall=12)
 SERVO_MEAN_FRAMES = 10                              # the servo of the hold looks at the mean over about so many frames of 20 steps; 1 = the last frame alone, as the engine does (it can clatter: trial.md 4)
-LOST_SHARE = 0.01                                   # so many of its surface points a run may lose before it stops (the engine: 0.001)
+LOST_SHARE = 0.03                                   # so many of its surface points a run may lose before it stops (the engine: 0.001); so many taken away on purpose did not change a pilot bed (trial.md 4-6)
 POROSITY_AT_30_MPA, HOLD_STEPS_10_UM_12_CELLS = 42.0, 95_000                                                 # for the time table alone [estimates]
 # The second variant, prepared for the first author to choose from before any result (registration_draft.md 13): twice as firm, and the mean over twice as many frames, without which a
 # servo so firm is not safe from clattering (hold_model.py).  One runner, one folder, other numbers in the plan.  hold_steps: for the time table alone [estimate].

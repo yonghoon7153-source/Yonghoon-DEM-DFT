@@ -271,7 +271,7 @@ def arithmetic(eng):
 
 def count_lost(eng, share):
     """Surface points that have left their grain tell no node anything any more, and they only add up.  The engine stops a run at one in a thousand; up to this share they are counted here and
-    the run goes on (dense pure SE at 6 cells: 0.4 % after a hold of 60,000 steps; what that does to a bed: trial.md 4)."""
+    the run goes on (a dense bed of pure SE loses about 0.008 % per 1,000 steps of its hold, at 6, 8 and 12 cells; what that does to a bed: trial.md 4-6)."""
     frame0 = eng.Engine.frame
 
     def frame(self):

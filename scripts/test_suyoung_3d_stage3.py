@@ -1110,15 +1110,15 @@ class LostPoints(unittest.TestCase):
     def test_counted_up_to_the_share_of_the_plan(self):
         eng = types.SimpleNamespace(Engine=type("E", (self.Engine,), {}))
         rn.count_lost(eng, mk.plan()["lost_share"])
-        for lost in (0, 5, 6, 55):
+        for lost in (0, 5, 6, 166):
             self.assertEqual(eng.Engine(lost).frame(), dict(surface_points_lost=lost, p_floor_gpa=0.25))
         with self.assertRaises(RuntimeError) as c:
-            eng.Engine(56).frame()
-        self.assertEqual(str(c.exception), "SURFACE_POINTS_LOST: 56 of 5544")                                  # beyond it the engine stops as always, with the true number
+            eng.Engine(167).frame()
+        self.assertEqual(str(c.exception), "SURFACE_POINTS_LOST: 167 of 5544")                                  # beyond it the engine stops as always, with the true number
 
     def test_the_text_names_the_share(self):
-        self.assertEqual([mk.plan(firm=q)["lost_share"] for q in (False, True)], [0.01, 0.01])
-        self.assertIn("겉면 점을 백에 하나 넘게 잃음", (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8"))
+        self.assertEqual([mk.plan(firm=q)["lost_share"] for q in (False, True)], [0.03, 0.03])
+        self.assertIn("겉면 점을 백에 셋 넘게 잃음", (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8"))
 
 
 class Speed(Temp):
