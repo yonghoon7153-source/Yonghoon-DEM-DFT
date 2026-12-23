@@ -32,9 +32,10 @@ LINES = dict(momentum=1e-5, shape_cells=0.02,       # [design V0]
              block_stress=0.01,                     # [design V2]
              sphere_force=0.05,                     # [design V3], against the finite-element force (decision Q2 of 2026-12-23), from 2 cells of depth on
              work_back=0.95,                        # [design V5]
-             settled_solid=0.01, settled_share=0.05)        # [Wave 1G, 1H] last two grids; what is called settled, not a pass line
+             settled_solid=0.01, settled_share=0.05,        # [Wave 1G, 1H] last two grids; what is called settled, not a pass line
+             gpu_cpu_mpa=0.1)                       # [plan.md §1 A, settled 2026-12-23 before any result] 1/30 of the 1 % at which a pressure of 0.30 GPa is read
 OTHER_ROUNDING_KPA = 1.35                           # V7 bed on a CPU with and without fast_math: what another way of rounding alone does (trial.md); a remark, not a line
-BY_LUCK = 3.0                                       # a miss of the numbering line by less than this factor also comes by luck (plan.md); a remark, not a line
+BY_LUCK = 3.0                                       # a miss of the numbering line by no more than this factor also comes by luck (plan.md §4): it stays a miss, but block 2 may open
 OLD_BED = dict(solid_fraction=0.7327, am_share_lid=0.763, springback_pct=10.9)             # old program, registered bed, seed 101, 8 cells: checklist.md rows 2, 4 (read at the lid) and 38
 STEPS_REGISTERED = 200_000                          # rough number of steps of one registered run at 8 cells, for the time estimate only
 V7_FRAMES = 360                                     # of the script v7_numbering.py, new rule
@@ -295,6 +296,7 @@ def numbering_rows(t, part, runs, base, line="번호만 바꾼 짝의 차 ≤ �
     ratio = mine / most if most else math.inf if mine else 0.0
     t.put(part, "번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근)", line, f"번호 {say([k for k in D if 'renumber' in k])} ↔ 되풀이 {say([k for k in D if 'again' in k])} · 흔듦 {say([k for k in D if 'shake' in k])} kPa"
           + ("" if met else f" · {ratio:.1f} 배" + (" (운으로도 나오는 크기)" if ratio <= BY_LUCK else " (운으로 보기 어렵다)") if math.isfinite(mine + most) else " · 숫자가 아닌 압력이 있음"), bool(met))
+    t.rows[-1]["by_luck"] = not met and math.isfinite(mine + most) and ratio <= BY_LUCK
     return D, most
 
 
@@ -330,8 +332,8 @@ def judge_1(r, reference):
         D, most = numbering_rows(t, "A", runs, "v7_base", "V7: 번호만 바꾼 짝들의 평균 ≤ 되풀이한 짝과 흔든 짝 가운데 가장 큰 것")
         c = read_csv((Path(reference) / f"{it['v7_base']['cpu']}.csv").read_text())
         rms, top = difference((c["lid_height_um"], c["p_lid_gpa"]), runs["v7_base"])
-        t.put("A", "작은 침대: GPU 와 CPU 의 뚜껑 압력 차", "≤ 되풀이한 짝과 흔든 짝 가운데 가장 큰 것", f"{1e6 * rms:.3g} kPa ↔ {1e6 * most:.3g} kPa (한 프레임의 가장 큰 차 {1e6 * top:.3g} kPa · 끝 압력 {1e3 * c['p_lid_gpa'][-20:].mean():.0f} MPa)"
-              + ("" if rms <= most else f" · 참고: CPU 에서 빠른 셈만 꺼도 {OTHER_ROUNDING_KPA} kPa"), rms <= most)
+        t.put("A", "작은 침대: GPU 와 CPU 의 뚜껑 압력 차", f"≤ {LINES['gpu_cpu_mpa']:g} MPa", f"{1e6 * rms:.3g} kPa (한 프레임의 가장 큰 차 {1e6 * top:.3g} kPa · 끝 압력 {1e3 * c['p_lid_gpa'][-20:].mean():.0f} MPa) · 견줄 크기: 흔든 짝 {1e6 * most:.3g} · CPU 에서 빠른 셈만 끔 {OTHER_ROUNDING_KPA} kPa",
+              1e3 * rms <= LINES["gpu_cpu_mpa"])
     if not broke(r, t, "A", "probe", "등록 침대 8 칸의 처음 200 걸음", "멈추지 않음 (기술 조건)"):
         s = r._clock("probe")[-1]["median_s_per_step"]
         t.put("A", "등록 침대 8 칸의 처음 200 걸음 (메모리 · 시간)", "멈추지 않음 (기술 조건)", f"{r.frames('probe')[-1]['steps']} 걸음 · 걸음마다 {1e3 * s:.1f} ms → 블록 2 의 팔 하나 약 {s * STEPS_REGISTERED / 3600:.1f} 시간 ({STEPS_REGISTERED // 10000} 만 걸음으로 친 산술 · 눌리면 더 느릴 수 있다)", True)
@@ -370,7 +372,9 @@ def judge_1(r, reference):
     text += "\n### 걸음마다 걸린 시간 (가운데값)\n\n" + clock_table(r)
     lines = [q for q in t.rows if q["met"] is not None]
     missed = [q["item"] for q in lines if not q["met"]]
-    verdict = f"선 {len(lines)} 개 가운데 {len(lines) - len(missed)} 개를 넘었다.  " + ("블록 2 를 열 수 있다." if not missed else "블록 2 를 열지 않는다 — 까닭을 먼저 본다: " + " · ".join(missed))
+    shut = [q["item"] for q in lines if not q["met"] and not q.get("by_luck")]
+    verdict = f"선 {len(lines)} 개 가운데 {len(lines) - len(missed)} 개를 넘었다.  " + ("블록 2 를 열지 않는다 — 까닭을 먼저 본다: " + " · ".join(missed) if shut else "블록 2 를 열 수 있다." + (
+        "  (번호 줄은 못 넘음 — 운으로도 나오는 크기라 막지 않는다.  블록 2 가 등록 침대로 다시 잰다.)" if missed else ""))
     return t, notes, text, verdict
 
 
