@@ -27,9 +27,9 @@ DISK_GB=45
 SAID='블록 2 의 문 넷은 모두 날아가는 공의 운동량에서 멈췄다 (5.2–5.3e-05 > 선 1e-05).  이 블록은 첫 잡이 까닭을 몇 분 재고, 고친 엔진 (점과 격자 사이를 배정밀도로) 으로 같은 문을 같은 선으로 다시 묻는다.  넘은 잡만 등록 침대로 간다'
 TIMES='시간 [추정] — 첫 잡: 까닭 재기 5 분쯤 · 문 5 분쯤.  팔 하나 = 2.7 시간 × 고친 엔진이 느려지는 만큼 (잰 적 없음 · 1.2–1.6 배로 침) = 3.2–4.3 시간.  잡이 둘씩 도니 모두 8–12 시간'
 DEADLINE='2027-01-02 00:00:00 +0900'
-COMMIT=bac7da2b888f12ac7d6543c396652e49f21691b2
+COMMIT=4fb36e8fbf0730da389ad1fb9161d0d2440c6a74
 CODE_TGZ=gpu2c_code.tgz
-CODE_TGZ_SHA256=c9e4891cc60df7b9b63a8d14f82d16b580c939b8895c341258d2a89e8fd0a20d
+CODE_TGZ_SHA256=6bc768a0ebd10029a8ac8a96c34ecd511b0ec359b7ba10237508180253a7dc95
 export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
 BAD=0
 RETRY=
@@ -39,11 +39,11 @@ name_of(){ if [ "$LANES" = "$1" ]; then echo "$JOBNAME"; else echo "${JOBNAME}_$
 
 code_pins(){
   cat <<'GPU2_PINS'
-cb8a00a1cd697c033ec1ab6d6ce9341302296f5a25a030810498b7c30729bb60  scripts/suyoung_3d_engine_v2.py
+4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d  scripts/suyoung_3d_engine_v2.py
 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de  scripts/suyoung_3d_am_benchmark.py
 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22  scripts/suyoung_3d_stage4_dev.py
 e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  scripts/additives.py
-1dee9ad5f27ea71c78ff4388ce1c2e421d22baf8d33feaef3bdf5224d5dde12e  docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/card_diagnosis.py
+814645f3451c0338bc8e734631d2a00517261bd336fdbf9f1df52a8d5bf5d4f8  docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/card_diagnosis.py
 4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/common.py
 0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/hertz_reference.json
 773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62  docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v0_flight.py
@@ -1198,7 +1198,7 @@ cat > "$GPU2_DIR/plan.json" <<'GPU2_PLAN_JSON_END'
  "arch": "cuda",
  "versions": ["3.10", "1.26.4", "1.7.3"],
  "memory_mib": 15000,
- "code": {"commit": "bac7da2b888f12ac7d6543c396652e49f21691b2", "files": {"scripts/suyoung_3d_engine_v2.py": "cb8a00a1cd697c033ec1ab6d6ce9341302296f5a25a030810498b7c30729bb60", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/card_diagnosis.py": "1dee9ad5f27ea71c78ff4388ce1c2e421d22baf8d33feaef3bdf5224d5dde12e", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v2_block.py": "b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v3_spheres.py": "0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v7_numbering.py": "d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv": "52e9e7c4929cb7c0f0d00b8ec6d5d41e34a6e60c7da6e6819def6d7772315eb1"}},
+ "code": {"commit": "4fb36e8fbf0730da389ad1fb9161d0d2440c6a74", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/card_diagnosis.py": "814645f3451c0338bc8e734631d2a00517261bd336fdbf9f1df52a8d5bf5d4f8", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v2_block.py": "b7fd8de12060f2036d97c02ab3ed22a9c5ccfb3c9bca3d0dc0b1fc2211a06eb6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v3_spheres.py": "0763a50b907c0d50b58d95931ee01108cd5c2a8c3b458d8c47335f26c1023819", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/v7_numbering.py": "d131eb18d4c5083bdb0d52cd81004ffae249dcec2cbacc51897cab4fecec45d6", "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv": "52e9e7c4929cb7c0f0d00b8ec6d5d41e34a6e60c7da6e6819def6d7772315eb1"}},
  "times": "시간 [추정] — 첫 잡: 까닭 재기 5 분쯤 · 문 5 분쯤.  팔 하나 = 2.7 시간 × 고친 엔진이 느려지는 만큼 (잰 적 없음 · 1.2–1.6 배로 침) = 3.2–4.3 시간.  잡이 둘씩 도니 모두 8–12 시간",
  "lanes": {
   "base": ["diagnosis", "probe", "gate_v0_base", "gate_v2", "gate_v3", "gate_small", "num_base", "num_base_open", "num_base_open0", "springback"],
@@ -1226,8 +1226,8 @@ cat > "$GPU2_DIR/plan.json" <<'GPU2_PLAN_JSON_END'
  }
 }
 GPU2_PLAN_JSON_END
-GPU2_SUMS='36947dfb17bc65d62a5d6004e2d67790  gpu2_tool.sh
+GPU2_SUMS='f3b221079708d8bbe22666dbd8ea7efe  gpu2_tool.sh
 c81a594856722cfc742516734be1bd84  gpu2_job.sh
 13d7dbb745ffca7a44335a2d5b1995f4  gpu2_run.py
-2bf68ecfb106bdc33eff04e2c8abf2d7  plan.json'
+c44e51e0e7c6c34cba52e2dab5e6ac48  plan.json'
 if (cd "$GPU2_DIR" && printf '%s\n' "$GPU2_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$GPU2_REPO" > "$GPU2_DIR/code_source.txt"; bash "$GPU2_DIR/gpu2_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

@@ -37,7 +37,7 @@ BANG = chr(33)
 
 NOW = "2c"                                          # the block that is made; 1 and 2 have run
 PASTED = {"block1.txt": "5dc45c2e6c159ed005610eed51051aaf", "block2.txt": "ad09b41dd721736792194644b732048b", "gpu2_chain.txt": "6cd1e9102052b11a07bd2c52868d6a8e"}        # md5 of the texts that stay as they are
-COMMITS = {1: "e51fbfe62e7e262e6e5b45f707133614f8d79105", 2: "e51fbfe62e7e262e6e5b45f707133614f8d79105", "2c": "bac7da2b888f12ac7d6543c396652e49f21691b2"}
+COMMITS = {1: "e51fbfe62e7e262e6e5b45f707133614f8d79105", 2: "e51fbfe62e7e262e6e5b45f707133614f8d79105", "2c": "4fb36e8fbf0730da389ad1fb9161d0d2440c6a74"}
 ENGINE = "scripts/suyoung_3d_engine_v2.py"
 CODE = {                                            # of blocks 1 and 2
     "scripts/suyoung_3d_engine_v2.py": "39245fcc429d49211950a4f3fa26f7d5b10c79b1805a73975cb06708695bdf95",
@@ -60,11 +60,11 @@ CPU_SMALL_BED = f"{ENGINE_DIR}/known_solutions/out/v7_base_pair-local_gap_wall-l
 CODE_2 = {CPU_SMALL_BED: "52e9e7c4929cb7c0f0d00b8ec6d5d41e34a6e60c7da6e6819def6d7772315eb1"}                # block 2 brings this along as well
 DIAGNOSIS = f"{ENGINE_DIR}/v0_drift_20261223/card_diagnosis.py"
 CODE_NOW = {                                        # of block 2c: the engine with the choice of the transfer, the known problems as they were, and the diagnosis
-    ENGINE: "cb8a00a1cd697c033ec1ab6d6ce9341302296f5a25a030810498b7c30729bb60",
+    ENGINE: "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d",
     "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
     "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
     "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
-    DIAGNOSIS: "1dee9ad5f27ea71c78ff4388ce1c2e421d22baf8d33feaef3bdf5224d5dde12e",
+    DIAGNOSIS: "814645f3451c0338bc8e734631d2a00517261bd336fdbf9f1df52a8d5bf5d4f8",
     f"{ENGINE_DIR}/known_solutions/common.py": "4d692070d3a1fdba20adbc10b01a9f8aae67e5742fba463c1318fca76fe65cfe",
     f"{ENGINE_DIR}/known_solutions/hertz_reference.json": "0875a74a0f90ef64c7f2082f5f219e478a1469550bf16dbfe288ece6912b2ea4",
     f"{ENGINE_DIR}/known_solutions/v0_flight.py": "773325ada128e8d31d89a19669666ab0ae002b08d2106aeaa75a8f1ff6bafc62",

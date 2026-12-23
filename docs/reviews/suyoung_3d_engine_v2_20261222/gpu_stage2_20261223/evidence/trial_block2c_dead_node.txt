@@ -1,0 +1,48 @@
+DEVELOPMENT_DATA_ONLY, physics_result false.  Tiny problems on a processor through a stand-in for Slurm: the numbers mean nothing.
+The job 'again' alone: stopped by the tool, gone on; and a copy of its folder taken while it ran, as after a node went down.
+
+$ (block 2c pasted)
+--- 점검 · 블록 2c · 카드 한 장짜리 잡 · 시간 한도 24 시간 ---
+블록 2 의 문 넷은 모두 날아가는 공의 운동량에서 멈췄다 (5.2–5.3e-05 > 선 1e-05).  이 블록은 첫 잡이 까닭을 몇 분 재고, 고친 엔진 (점과 격자 사이를 배정밀도로) 으로 같은 문을 같은 선으로 다시 묻는다.  넘은 잡만 등록 침대로 간다
+시간 [추정] — 첫 잡: 까닭 재기 5 분쯤 · 문 5 분쯤.  팔 하나 = 2.7 시간 × 고친 엔진이 느려지는 만큼 (잰 적 없음 · 1.2–1.6 배로 침) = 3.2–4.3 시간.  잡이 둘씩 도니 모두 8–12 시간
+  ✅ 공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음
+  ✅ gpu-venv python 3.10.20 · numpy 1.26.4 · taichi 1.7.3
+  ✅ 지금 + 시간 한도 둘 (잡이 둘씩 이어진다) < 배정 끝 (2027-01-02 00:00 KST)
+  ✅ 디스크 여유 400 GB >= 1 GB
+  · 이 계정의 카드 — 다른 잡: 0 장 도는 중 · 0 장 몫 기다림 / 우리 잡: 0 장 도는 중 · 0 장 몫 기다림 (한도 5 장 · 넘는 것은 큐에서 기다린다)
+  · 지금 쓸 수 있는 RTX 3090 3 장 (노드 2 개) — 없으면 큐에서 기다린다
+✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2c_20261223/gpu2_tool.sh start
+
+$ start again
+✅ 냄: job 990001 (eng2c_again)
+
+$ stop
+SIGTERM 보냄: job 990001 (again) — 상태를 저장하고 끝난다 (1 분쯤)
+
+$ start again
+✅ 냄: job 990002 (eng2c_again)
+
+$ status (after the node died)
+블록 2c · 12-23 09:32:09
+  큐    eng2c_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2c_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      – 아직
+  again     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 1.3e-07 (선 ≤ 1e-05)
+  renumber  – 아직
+  shake     – 아직
+[base] NEW · 지금까지 0.00 시간
+[again] RUNNING · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    DONE            0.4 분
+  num_again        RUNNING         0.4 분 · 3 번에 나눠 · 2026-12-23T09:31:43Z 부터
+      load step 640 height 2.621 um lid 0.0002 floor 0.0000 GPa unsolved 0 painted 0 0.277 s/step
+      지금 빠르기면 누르기 끝까지 약 15.3 시간 더 [추정]
+[renumber] NEW · 지금까지 0.00 시간
+[shake] NEW · 지금까지 0.00 시간
+
+$ start again (after the node died)
+✅ 냄: job 990001 (eng2c_again)
+
+after the node died: 212 frames, parts [('LIST_FULL', 0), ('ENDED_BY_SIGNAL', 632), ('NO_END_WRITTEN', 1440), ('OK', 4230)]: every number as in the run that went on

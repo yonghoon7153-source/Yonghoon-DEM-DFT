@@ -430,7 +430,7 @@ def gate_rows(r, t, notes, reference):
             notes.append(f"{lane}: " + ("문을 못 넘어 등록 침대를 시작하지 않았다" if r.items[shut[0]]["status"] == "NOT_MET" else "문의 시험이 스스로 멈춰 등록 침대를 시작하지 않았다"))
 
 
-GUESSED = dict(as_it_is="−1.0e-08 (블록 1 · 2 에서 잼)", true_quotient="−1.5e-09", double_sums_true_quotient="−1.6e-09", double="2e-10 안", double_and_point_speeds="2e-10 안", mixed_points="지금 그대로와 비슷")          # plan2c.md §3, before anything of it ran on a card
+GUESSED = dict(as_it_is="−1.1e-08 (블록 1 · 2 에서 잼)", true_quotient="−1.5e-09", double_sums_true_quotient="−1.6e-09", double="2e-10 안", double_and_point_speeds="2e-10 안", mixed_points="지금 그대로와 비슷")          # plan2c.md §3, before anything of it ran on a card
 
 
 def diagnosis_text(r):

@@ -1816,7 +1816,7 @@ class EndToEnd(Temp):
         that blocks 1 and 2 measured on the card: its gate stays shut, the job behind it in the same line goes on, the others go through, and the return is whole and can be
         judged.  Then that gate is asked again."""
         self.c.env["FAKE_SQUEUE_MORE"] = OTHERS
-        run, tgz, cuts = self.through([60, 260, 120, 60, 200, 100, 60, 60, 60, 60] + [90] * 14, FAKE_BAD_MOMENTUM="again")       # cut in the diagnosis, at a gate, in the small bed, in the beds
+        run, tgz, cuts = self.through([60, 260, 210, 60, 100, 60, 60, 60] + [90] * 16, FAKE_BAD_MOMENTUM="again")       # cut in the diagnosis, at a gate, in the small bed, in the beds
         self.assertGreaterEqual(cuts, 4, "\n".join(self.said))
         item = lambda q: json.loads((run / f"out/items/{q}.json").read_text())
         seen = "\n".join(self.said)
@@ -1829,7 +1829,8 @@ class EndToEnd(Temp):
         self.assertFalse(list((run / "out/beds").glob("num_again*")))
         found = item("diagnosis")
         self.assertEqual((found["status"], found["attempts"][0]["cut"], item("probe")["status"]), ("DONE", True, "DONE"))                         # cut in the middle, done again
-        self.assertRegex(seen, r"까닭 = 줄어듦이 되풀이되지 않음")                                                      # a processor divides exactly: there is nothing to find here
+        self.assertRegex(seen, r"까닭 = (줄어듦이|하나로|나눗셈|단정밀도)")                                              # forty steps of a coarse ball are noise: which one, says nothing
+        self.assertEqual(set(json.loads((run / "out/diagnosis/card_diagnosis.json").read_text())["result"]["flights"]), set(rn.FLIGHTS))
         self.assertRegex(seen, r"등록 침대의 처음 200 걸음: 걸음마다 ")
         with mock.patch.object(jd.mk, "VERSIONS", self.versions):
             t, text, verdict, _ = jd.report(tgz, tiny=True)
