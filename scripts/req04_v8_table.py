@@ -14,10 +14,11 @@
 from __future__ import annotations
 
 import math
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import req04_v8_faces as faces_mod  # noqa: E402
@@ -28,6 +29,7 @@ W_ALL = (0.11, 0.28, 0.56)                                     # 등록 v7.2 의
 E_GPA, NU = 22.06, 0.356                                       # 등록 v7.2 L555
 WIDE = 0.8                                                     # a ÷ 작은 구 반지름 · 몫 — 이 위는 원판 식의 범위 밖 (제안)
 TOL = 1.0e-12
+A95, REFERENCE_ONLY = 0.95, 0.01                               # 접촉 반지름 ÷ 작은 구 반지름 > 0.95 인 쌍이 그 침대의 1 % 를 넘으면 그 줄은 참고로만
 SAME = 1.0e-9                                                  # µm — 자리에서 센 거리와 접촉 목록의 거리가 이보다 다르면 같은 순간이 아니다
 
 
@@ -109,3 +111,86 @@ def closed(cells: faces_mod.Cells, rows: Sequence[dict]) -> dict:
              "nothing_without_a_contact": all(r["share"] == 0.0 for r in rows if r["kind"] != "contact"),
              "overlaps_are_listed": all(r["gap_um"] > -SAME for r in rows if r["kind"] == "no_contact")}
     return dict(c, failed=sorted(k for k, ok in tests.items() if not ok))
+
+
+# ───────────────────────── 요청자 표 ─────────────────────────
+
+#: 압력 → (문헌의 충전율 · 그 값의 상태 · 등록 v7.2 §8 에 있는 글자).  맞추지 않는다 — 모형의 밀도 옆에 놓기만 한다.
+LITERATURE = {
+    10: (0.70, "10 MPa · 누르는 중 · 다른 조성 · 분모 1.87", "10 MPa ε ≈ 0.30"),
+    100: (0.775, "100 MPa · 놓은 뒤 · 알갱이 약 10 µm · 분모 1.64", "0.775 / 0.832 / 0.889"),
+    200: (0.832, "220 MPa · 놓은 뒤 · 알갱이 약 10 µm · 분모 1.64", "0.775 / 0.832 / 0.889"),
+    300: (0.737, "300 MPa · 누르는 중 · 알갱이 4 µm (40 µm 는 0.871)", "26.3 % (4 µm) … 12.9 % (40 µm)"),
+    400: (0.889, "400 MPa · 놓은 뒤 · 알갱이 약 10 µm · 분모 1.64 (누르는 중의 실측은 0.96 · 다른 조성 · 분모 1.87)", "400 MPa ε ≈ 0.04"),
+}
+NA = "N/A"
+WORDS_IN_TABLE = {"main", "reference_only", "extra", "registered", "all", "bonded", NA} | set(wb.POPULATIONS) | set(wb.ORIENT_BINS)
+_Q = tuple(f"{name}_p{k}{unit}" for name, unit in (("share", ""), ("share_aw", ""), ("energy_aw", "_Jm2"), ("strength", "_MPa"), ("strength_aw", "_MPa")) for k in wb.QUANTILES)
+_LIMITS = {"W_basis": wb.W_BASIS, "bonding_fraction_basis": wb.BONDING_FRACTION_BASIS, "limit_statement": wb.LIMIT_STATEMENT}
+REQUESTER_COLUMNS = (("P_MPa", "stop", "use", "use_reason", "bed", "seed", "population", "orient", "rows", "W_Jm2", "n_face", "A_face_um2", "open_count_frac", "open_area_frac", "open_gap_median_um") + _Q
+                     + ("n_wide", "n_covered", "n_pairs", "n_pairs_a95", "n_pairs_over_cap", "n_contact_without_face", "settled", "density_mass", "density_union", "density_literature", "density_literature_note") + tuple(_LIMITS))
+_SPREAD = ("open_area_frac", "share_aw_p10", "share_aw_p50", "share_aw_p90", "energy_aw_p10_Jm2", "energy_aw_p50_Jm2", "strength_aw_p10_MPa", "strength_aw_p50_MPa", "strength_aw_p90_MPa", "density_union")
+SUMMARY_COLUMNS = (("P_MPa", "stop", "n_bed", "n_reference_only", "population", "rows", "W_Jm2") + tuple(f"{c}_{w}" for c in _SPREAD for w in ("min", "mid", "max")) + ("density_literature", "density_literature_note") + tuple(_LIMITS))
+
+
+def use_of(kind: str, settled: bool, n_a95: int, n_pairs: int) -> Tuple[str, str]:
+    """그 줄을 어떻게 쓰나 → (낱말, 까닭).  한 쌍이 넘었다고 침대를 버리지 않는다."""
+    why = ([] if settled else ["유지가 가라앉지 않았다"]) + (["a/R > 0.95 인 쌍이 1 % 를 넘는다"] if n_a95 > REFERENCE_ONLY * n_pairs else [])
+    return ("extra" if kind == "extra" else "reference_only" if why else "main"), " · ".join(why)
+
+
+def lines_of(rows: Sequence[dict], Ws: Sequence[float] = W_ALL) -> List[dict]:
+    """한 상태의 표 줄 + 접촉 없는 면의 틈 (가운데 값)."""
+    out = table(rows, Ws)
+    for line in out:
+        gaps = sorted(r["gap_um"] for r in rows if r["population"] == line["population"] and r["share"] == 0.0 and (line["orient"] == "all" or wb.orient_bin(repr(r["n"][2])) == line["orient"]))
+        line["open_gap_median_um"] = gaps[(len(gaps) - 1) // 2] if gaps and line["rows"] == "all" else None
+    return out
+
+
+def _say(x) -> str:
+    return NA if x is None else x if isinstance(x, str) else ("yes" if x else "no") if isinstance(x, bool) else str(x) if isinstance(x, int) else f"{x:.6g}"
+
+
+def _literature(P) -> dict:
+    value, note, _ = LITERATURE.get(P, (None, "이 압력의 값이 없다", ""))
+    return {"density_literature": _say(value), "density_literature_note": note}
+
+
+def requester_rows(states: Iterable[dict]) -> List[Dict[str, str]]:
+    """침대 × 멈춤마다 줄 전부 (글자로)."""
+    out = []
+    for st in sorted(states, key=lambda s: (s["P_MPa"], s["bed"])):
+        for line in st["lines"]:
+            row = {c: _say(line.get(c, st.get(c))) for c in REQUESTER_COLUMNS if c not in _LIMITS}
+            out.append({**row, "stop": st["kind"], **_literature(st["P_MPa"]), **_LIMITS})
+    return out
+
+
+def summary_rows(states: Iterable[dict]) -> List[Dict[str, str]]:
+    """압력 × 집단 × (면 전부 · 붙은 면) × W — 침대들의 가장 작은 값 · 가운데 값 · 가장 큰 값 (모든 방위)."""
+    groups: Dict[tuple, List[Tuple[dict, dict]]] = {}
+    for st in states:
+        for line in st["lines"]:
+            if line["orient"] == "all":
+                groups.setdefault((st["P_MPa"], line["population"], line["rows"], line["W_Jm2"]), []).append((st, line))
+    out = []
+    for (P, pop, which, W), got in sorted(groups.items()):
+        row = {"P_MPa": _say(P), "stop": got[0][0]["kind"], "n_bed": str(len(got)), "n_reference_only": str(sum(st["use"] == "reference_only" for st, _ in got)), "population": pop, "rows": which, "W_Jm2": _say(W)}
+        for c in _SPREAD:
+            x = sorted(v for v in (line.get(c, st.get(c)) for st, line in got) if v is not None)
+            for w, v in zip(("min", "mid", "max"), (x[0], x[(len(x) - 1) // 2], x[-1]) if x else (None,) * 3):
+                row[f"{c}_{w}"] = _say(v)
+        out.append({**row, **_literature(P), **_LIMITS})
+    return out
+
+
+def csv_text(columns: Sequence[str], rows: Iterable[Dict[str, str]]) -> str:
+    """따옴표가 필요 없는 CSV (UTF-8 · LF)."""
+    out = [",".join(columns)]
+    for row in rows:
+        cells = [row[c] for c in columns]
+        if any(re.search(r'[",\r\n]', x) for x in cells):
+            raise TableError(f"칸에 구분 글자가 있다: {[x for x in cells if re.search(chr(44), x)][:1]}")
+        out.append(",".join(cells))
+    return "\n".join(out) + "\n"

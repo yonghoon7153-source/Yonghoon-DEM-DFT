@@ -1,0 +1,162 @@
+set +H
+mkdir -p ~/req04_v8
+cat > ~/req04_v8/v8.sh <<'V8_SH_EOF'
+# v8.sh — W_ad 요청문_04 펠릿 v8: 입계가 제작압마다 얼마나 세게 붙어 있나 · 연구실 PC
+#   check    bash ~/req04_v8/v8.sh check                          점검만 (등록 침대 없음 · 약 4 분)
+#   start    bash ~/req04_v8/v8.sh start "1저자 GO 2026-12-24"     등록 침대 아홉을 뒤에서 나란히 (끝난 침대는 건너뛴다)
+#   status   bash ~/req04_v8/v8.sh status                         어디까지 왔나 · 남은 시간
+#   stop     bash ~/req04_v8/v8.sh stop                           멈추기 (다시 start 하면 이어진다)
+#   collect  bash ~/req04_v8/v8.sh collect                        판정하고 보낼 파일 하나로
+#   LAMMPS 가 다른 자리에 있으면 check 앞에 LMP=<자리> 를 붙인다
+set -u
+RUN=$HOME/req04_v8
+CODE=$RUN/code
+OUT=$RUN/out
+PY=${PY:-python3}
+REF=claude/stoic-knuth-NObVQ
+export PYTHONDONTWRITEBYTECODE=1
+BAD=0
+ok(){ echo "  ✅ $*"; }
+bad(){ echo "  ⛔ $*"; BAD=$((BAD + 1)); }
+
+sums(){
+  cat <<'V8_SHA_EOF'
+5b1b748b6f0d9c3e5ca7508f5d94e354df16624790b38e1446c9e4c883942a85  scripts/req04_v8_run.py
+ef503bb0570e7f886be776d5300f17244fd5de4937d0e8fb584d3823709fcb1d  scripts/req04_v8_press.py
+dc020b3ba10f07efde9f389f5ccab1596896f8299dac7e4bf437f7b9ccd8608d  scripts/req04_v8_faces.py
+d5aa6df019ef1a0dd3fffa25209bca564cc38b611db8047f65718d7c87c5ab35  scripts/req04_v8_table.py
+af91dfd401e1751a6cfba854a2422cb951bd1abd2cb0a17949c57d9090e9baef  scripts/req04_v8_judge.py
+b9d8614ea1602e70f1f1ee526cfed757b20c9a2c1fd6fff1fb5f1cc0471656b5  scripts/req04_f0_runner.py
+ba8be6cb994817168a96c8a92ebc5cc3a308d4678eb252b32fdc5a508994e6fe  scripts/req04_f0_judge.py
+739b71e23aff5f172e08cfb36841969f1c1b6992768fb155879fe63711b5e764  scripts/req04_weak_boundary.py
+7769c6e93a41352df4f0b0b19663469293a18e7ef01500032e9597232602eff8  scripts/req03_trackb_bpm_mapping.py
+714bef1c95e5e46402c56175b12dd9eec93c20f3adfbbcb0843ca8f09e4db2d2  scripts/check_req04_seal.py
+fab6bbb3fcadb9724b1a1eaa33112c4a7f4b422baf035852514ae37bb76a1d47  docs/reviews/w_ad_req04_f0_runner_20261223/choices_proposed.json
+43847f2d5189beb8ada33745422ef0e69e44e02f9e34fb5e80b6ceb313da90e5  docs/reviews/w_ad_req04_pellet_prereg_v8_20261224.md
+532d52e70d670d5e8451b57e11fd1a225ef063e8c227ef9e99de5f860a648008  docs/reviews/w_ad_req04_pellet_seal_20261223/seeds.tsv
+3aadea2950f2c3a8d0b9e4a7bc637031bca353858d5c02207955788277796a74  docs/reviews/w_ad_req04_v8_20261223/known_small_bed.json
+740670dddbdeab579af78d82d2ad8896805fcb0ad7b2c1296cc1e539f7077dbd  docs/reviews/w_ad_req04_v8_20261223/to_requester.md
+73f06bee4d0f312f00af0d828de8cda868bd4cf3ac7ca2813bcf7ffe1dc67391  scripts/req04_v8_pull.py
+7556d1861241a0186a0c40a1a949297e5350cfaf3be1f877987267f01c25a152  scripts/req04_f0_known.py
+b45485613c99961525e71bea78445640daebf3e9c1223fc0b27c5b9cc9968f36  scripts/test_req04_v8.py
+ee115e8d3cc55e769968ad3c5c22ee01046eac5f143e64b5962c36516c142380  scripts/test_req04_v8_run.py
+06ce4c8c72cbc0fda4a8cabbe425025110e8ee96e2463b69b8a79fa1d410e4d4  scripts/test_req04_f0_runner.py
+2449d2f1f2fa1163e3dc4b2a66620abbecfa30e306cd9d02336f69bf1f33e232  scripts/req03_trackb_twosphere.py
+e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4  scripts/req03_trackb_pellet_runner.py
+cb827dd4e28f51dcde3ece727e6dba362db83644fa374bfc80d9a26f22719661  docs/reviews/w_ad_req04_pellet_prereg_draft_v7_20261222.md
+V8_SHA_EOF
+}
+same(){ (cd "$1" 2> /dev/null && sums | sha256sum -c --quiet - > /dev/null 2>&1); }
+
+repo(){
+  local d url
+  for d in "$HOME"/*/ "$HOME"/*/*/; do
+    url=$(git -C "$d" remote get-url origin 2> /dev/null) || continue
+    case "$url" in *DEM-DFT|*DEM-DFT.git|*DEM-DFT/) echo "$d"; return;; esac
+  done
+}
+
+get_code(){
+  local r ref got=0
+  if same "$CODE"; then ok "코드 23 파일 지문 모두 맞음 (이미 있음)"; return; fi
+  r=$(repo)
+  if [ -z "$r" ]; then bad "리포 사본을 집 폴더에서 못 찾음"; return; fi
+  for ref in "$REF" "$REF-backup"; do
+    git -C "$r" fetch -q origin "$ref" 2> /dev/null || continue
+    got=1
+    rm -rf "$RUN/code.new"
+    mkdir -p "$RUN/code.new"
+    git -C "$r" archive FETCH_HEAD $(sums | awk '{print $2}') 2> /dev/null | tar -x -C "$RUN/code.new" 2> /dev/null
+    if same "$RUN/code.new"; then
+      rm -rf "$CODE"
+      mv "$RUN/code.new" "$CODE"
+      ok "코드 23 파일을 꺼냄 · 지문 모두 맞음"
+      return
+    fi
+  done
+  rm -rf "$RUN/code.new"
+  if [ "$got" = 0 ]; then bad "원격에서 가지를 받지 못했다 ($REF) — 인터넷 · 권한을 보고 다시"; return; fi
+  bad "원격 가지의 파일이 이 블록의 지문과 다르다 — 바꾸지 말고 세션에 알려 주세요"
+}
+
+get_seal(){
+  local r ref
+  r=$(repo)
+  rm -f "$RUN/seal.txt"
+  [ -n "$r" ] || return 1
+  for ref in "$REF" "$REF-backup"; do
+    git -C "$r" fetch -q origin "$ref" 2> /dev/null || continue
+    if git -C "$r" show "FETCH_HEAD:docs/reviews/w_ad_req04_v8_seal/SHA256SUMS" > "$RUN/seal.new" 2> /dev/null && [ "$(cat "$RUN/seal.new")" = "$(sums)" ]; then mv "$RUN/seal.new" "$RUN/seal.txt"; return 0; fi
+  done
+  rm -f "$RUN/seal.new"
+  return 1
+}
+
+find_lmp(){
+  local p
+  if [ -n "${LMP:-}" ]; then echo "$LMP"; return; fi
+  for p in "$HOME"/src/lammps/src/lmp_serial "$HOME"/src/lammps/src/lmp_* "$HOME"/src/lammps/build*/lmp*; do
+    if [ -f "$p" ] && [ -x "$p" ] && (cd "$CODE" && "$PY" scripts/req04_v8_run.py check --lmp "$p") > /dev/null 2>&1; then echo "$p"; return; fi
+  done
+}
+
+step(){
+  local name=$1 want=$2 log
+  shift 2
+  log=$RUN/logs/check_$name.log
+  if (cd "$CODE" && "$@") > "$log" 2>&1 && grep -q "$want" "$log"; then ok "$name: $(grep "$want" "$log" | tail -1)"; else bad "$name: $(tail -1 "$log")  (전체 = $log)"; fi
+}
+
+check(){
+  local lmp free disk
+  echo "펠릿 v8 점검 — 등록 침대는 하나도 누르지 않는다 (약 4 분)"
+  mkdir -p "$RUN/logs"
+  rm -f "$RUN/checked"
+  get_code
+  if [ "$BAD" -gt 0 ]; then return 1; fi
+  if "$PY" -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then ok "파이썬 $("$PY" -c 'import platform; print(platform.python_version())')"; else bad "파이썬 3.10 이상이어야 한다 — PY=<자리> 를 앞에 붙여 다시"; return 1; fi
+  step 도구시험 "^OK" "$PY" scripts/test_req04_v8.py
+  step 시작과판정시험 "^OK" "$PY" scripts/test_req04_v8_run.py
+  lmp=$(find_lmp)
+  if [ -n "$lmp" ]; then
+    echo "  LAMMPS = $lmp"
+    step 실행본 "^실행본" "$PY" scripts/req04_v8_run.py check --lmp "$lmp"
+    rm -rf "$RUN/known"
+    step 알려진답 "^알려진 답" "$PY" scripts/req04_v8_run.py known --lmp "$lmp" --out "$RUN/known"
+  else
+    bad "등록 판의 LAMMPS 를 ~/src/lammps 에서 못 찾음 — LMP=<자리> 를 앞에 붙여 다시"
+  fi
+  free=$(awk '/MemAvailable/{printf "%d", $2/1048576}' /proc/meminfo)
+  disk=$(df -Pk "$RUN" | awk 'NR==2{printf "%d", $4/1048576}')
+  if [ "$free" -ge 3 ] && [ "$disk" -ge 5 ]; then ok "남은 메모리 $free GB · 남은 디스크 $disk GB"; else bad "남은 메모리 $free GB · 남은 디스크 $disk GB (3 · 5 이상이어야 함)"; fi
+  if [ "$BAD" -gt 0 ]; then echo "⛔ $BAD 곳이 걸렸다 — 시작하지 않는다"; return 1; fi
+  grep "^기계" "$RUN/logs/check_실행본.log"
+  echo "$lmp" > "$RUN/lmp.txt"
+  sums | sha256sum | awk '{print $1}' > "$RUN/checked"
+  echo "✅ 점검 끝.  등록 침대는 아직 없다.  시작 = start 줄 (1저자)"
+}
+
+start(){
+  local go=${1:-} log
+  if [ "$(cat "$RUN/checked" 2> /dev/null)" = "$(sums | sha256sum | awk '{print $1}')" ] && same "$CODE"; then :; else echo "⛔ 먼저 check 를 끝까지 통과해야 한다"; return 2; fi
+  if get_seal; then :; else echo "⛔ 이 도구와 글의 봉인이 원격 가지에 없다 — 1저자가 비준하고 세션이 봉인을 올린 뒤에 시작한다"; return 2; fi
+  mkdir -p "$RUN/logs"
+  log=$RUN/logs/start_$(date +%m%d_%H%M%S).log
+  cd "$CODE" || return 2
+  setsid nohup nice "$PY" scripts/req04_v8_run.py all --lmp "$(cat "$RUN/lmp.txt")" --out "$OUT" --go "$go" --seal "$RUN/seal.txt" > "$log" 2>&1 < /dev/null &
+  sleep 4
+  cat "$log"
+  if grep -q "^침대" "$log"; then :; else return 2; fi
+  echo "▶ 뒤에서 돈다.  이 창은 닫아도 된다."
+  echo "  다만 창을 모두 닫으면 윈도가 리눅스를 통째로 끌 수 있다 → 창 하나는 작게 남겨 두고, 윈도 절전을 꺼 두세요."
+  echo "  꺼졌으면 같은 start 줄을 다시 치면 된다 (끝난 침대는 건너뛴다).  보기 = bash ~/req04_v8/v8.sh status"
+}
+
+case "${1:-}" in
+  check) check;;
+  start) shift; start "$@";;
+  status|stop|collect) cd "$CODE" && "$PY" scripts/req04_v8_run.py "$1" --out "$OUT";;
+  *) echo "check · start \"1저자 GO 날짜\" · status · stop · collect";;
+esac
+V8_SH_EOF
+bash ~/req04_v8/v8.sh check

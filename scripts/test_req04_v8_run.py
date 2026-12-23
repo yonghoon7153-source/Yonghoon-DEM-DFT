@@ -198,7 +198,7 @@ class Pool(Base):
             rc, text = self.go("status", "--out", self.out)
             self.assertIn("도는 중", text.split("\n")[0])
             self.assertIn("남은 시간", text)
-            self.assertEqual(text.count("기다림"), 1, text)
+            self.assertEqual(sum(ln.endswith("기다림") for ln in text.split("\n")), 1, text)
             rc, text = self.rehearse()
             self.assertEqual(rc, 2, text)
             self.assertIn("이미 도는 중", text)
@@ -270,15 +270,28 @@ class Plan(unittest.TestCase):
         self.assertAlmostEqual(V.seconds_left(curve, half[1], 1000.0), 1000.0 * (1 - f) / f, places=6)
         self.assertEqual(V.fraction(curve, 0), 0.0)
         self.assertLessEqual(V.fraction(curve, 10 ** 9), 0.99)
-        self.assertAlmostEqual(V.queue_left([100.0, 300.0], 3, 200.0, 2), 700.0 if False else V.queue_left([300.0, 100.0], 3, 200.0, 2))
         self.assertEqual(V.queue_left([100.0, 300.0], 3, 200.0, 2), 500.0)                   # 100 → 300 → 500 · 300 → 500
+        self.assertEqual(V.queue_left([], 9, 100.0, 4), 300.0)
 
 
-class JudgeSet(Base):
-    """끝맺음 = 완결 · 미완 · 보류 (까닭) — 침대 셋을 한 번 만들어 두고, 하나씩 망가뜨린 사본을 판정한다."""
+_REAL_FACES, _SEEN = P.faces_of, {}
+
+
+def remembered_faces(folder, stop, *a, **k):
+    """같은 내용의 상태 파일이면 면을 다시 세지 않는다 (시험을 빠르게 할 뿐 — 바뀐 파일은 늘 새로 센다)."""
+    names = [Path(folder) / f"P{int(stop):03d}_{w}" for w in ("atoms.tsv", "contacts.tsv", "state.json")]
+    key = tuple(R.sha256(n) for n in names)
+    if key not in _SEEN:
+        _SEEN[key] = _REAL_FACES(folder, stop, *a, **k)
+    return _SEEN[key]
+
+
+class MadeBeds(Base):
+    """침대 셋을 한 번 만들어 두고, 하나씩 망가뜨린 사본을 판정한다."""
 
     @classmethod
     def setUpClass(cls):
+        P.faces_of = remembered_faces
         cls.keep = tempfile.TemporaryDirectory()
         home = Path(cls.keep.name)
         prog = home / "v8_standin.py"
@@ -290,6 +303,7 @@ class JudgeSet(Base):
 
     @classmethod
     def tearDownClass(cls):
+        P.faces_of = _REAL_FACES
         cls.keep.cleanup()
 
     def judged(self, hurt=None, reseal=True, only_first=True):
@@ -326,6 +340,10 @@ class JudgeSet(Base):
             R.write_text(p, "\n".join("\t".join(r) for r in rows) + "\n")
         return hurt
 
+
+class JudgeSet(MadeBeds):
+    """끝맺음 = 완결 · 미완 · 보류 (까닭)."""
+
     def test_good_set_is_complete(self):
         v = self.judged(only_first=False)
         self.assertEqual((v["ending"], v["reasons"]), ("complete", []))
@@ -354,7 +372,7 @@ class JudgeSet(Base):
                 ("유지 기록이 모자람", self.records(lambda r: None if r["phase"] == f"hold_{later}" and int(r["step"]) % 700 == 0 else r), "가라앉지"),
                 ("유지 끝에 아직 움직임", self.records(lambda r: dict(r, KE_fJ="1e9") if r["phase"] == f"hold_{later}" else r), "가라앉지"),
                 ("접촉 한 줄이 빠짐", lambda f: (lambda p: R.write_text(p, "\n".join(p.read_text(encoding="utf-8").splitlines()[:-1]) + "\n"))(f / f"P{later:03d}_contacts.tsv"), "점검"),
-                ("구 한 줄이 빠짐", lambda f: (lambda p: R.write_text(p, "\n".join(p.read_text(encoding="utf-8").splitlines()[:-1]) + "\n"))(f / f"P{later:03d}_atoms.tsv"), "구"),
+                ("구 한 줄이 빠짐", lambda f: (lambda p: R.write_text(p, "\n".join(p.read_text(encoding="utf-8").splitlines()[:-1]) + "\n"))(f / f"P{later:03d}_atoms.tsv"), "셀 수 없다"),
                 ("멈춤 파일이 없음", lambda f: (f / f"P{later:03d}_contacts.tsv").unlink(), "파일"),
                 ("기술 중지", self.edit("receipt.json", lambda d: d.update(state="stopped", reason="단계 상한")), "단계 상한"),
                 ("GO 없는 등록 침대 흉내", self.edit("receipt.json", lambda d: d.update(case="registered")), "연습")):
@@ -403,10 +421,7 @@ class JudgeSet(Base):
         self.assertIn("가라앉지", T.use_of("extra", False, 0, 200)[1])
 
 
-class RequesterTable(JudgeSet):
-    def test_what_is_refused(self):
-        pass
-
+class RequesterTable(MadeBeds):
     def rows(self):
         v = self.judged(only_first=False)
         return v, T.requester_rows(v["states"]), T.summary_rows(v["states"])
@@ -472,7 +487,7 @@ class Text(unittest.TestCase):
         for must in ("share", "table.csv", "summary.csv", "0"):
             self.assertIn(must, text)
         for c in re.findall(r"`([a-z_A-Z0-9]+)`", text):
-            if c not in ("table", "summary"):
+            if c not in ("_min", "_mid", "_max"):
                 self.assertTrue(c in T.REQUESTER_COLUMNS or c in T.SUMMARY_COLUMNS or c in T.WORDS_IN_TABLE, c)
 
 

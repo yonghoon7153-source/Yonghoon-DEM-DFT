@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""펠릿 v8 제안 — 침대 하나를 한 방향으로만 누르며 10 · 100 · 400 MPa 에서 멈춰 상태를 적는다 (제하 · 다시 누르기 · 결합망 없음).
+"""펠릿 v8 — 침대 하나를 한 방향으로만 누르며 멈춤마다 상태를 적는다 (제하 · 다시 누르기 · 결합망 없음).
 
     python3 scripts/req04_v8_press.py plan                                                              # 차례 · 속도 · 걸음 어림
-    python3 scripts/req04_v8_press.py small --lmp <실행본> --out <새 폴더> --seed 777 --stops 20,100,250    # 작은 침대 (등록하지 않은 시드 · 압력)
+    python3 scripts/req04_v8_press.py small --lmp <실행본> --out <새 폴더> --seed 777 --stops 20,90,250     # 작은 침대 (등록하지 않은 시드 · 압력)
     python3 scripts/req04_v8_press.py faces --out <그 폴더>                                               # 멈춤마다 입계 면 · 몫 · 표 (LAMMPS 없음)
 
-몫: 보이드 연속체가 '어느 입계부터 손상되나' 를 답할 때 쓸 약한 입계 분포.  **제안 단계다** — 등록 글이 없으므로 봉인한 시드의 침대 (`bed`) 는 시작을 거부한다.
+몫: 보이드 연속체가 '어느 입계부터 손상되나' 를 답할 때 쓸 약한 입계 분포.  등록 시드의 침대 아홉은 `req04_v8_run.py` 로만 시작한다 (여기의 `bed` 는 거부한다).
 접촉 법칙 · 숫자 · 판 되먹임 · LAMMPS 를 모는 부분은 v7.2 실행기 (`req04_f0_runner.py`) 를 그대로 부른다.
 """
 from __future__ import annotations
@@ -18,17 +18,72 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import req04_f0_runner as R  # noqa: E402
 import req04_v8_faces as faces_mod  # noqa: E402
 import req04_v8_table as table_mod  # noqa: E402
 
-STOPS = (10, 100, 400)
+REG_DOC = "docs/reviews/w_ad_req04_pellet_prereg_v8_20261224.md"
+STOPS, EXTRA = (10, 100, 400), (30, 200, 300)                  # 등록 압력 · 지나가며 더 적는 압력 (규칙을 더하지 않는다)
 SLOW_UP_TO, SPEED = 10, (0.2, 0.5)                             # 10 MPa 까지 0.2 m/s · 그 위 0.5 m/s (v7.2 L195 의 두 값)
 Z_PLATE = 15448.0                                              # 위 판 비례 계수 [kPa ÷ (m/s)] = 고체 √(ρM) 의 2 배 — 7,724 는 450 MPa 의 침대에서 ±0.9 % 로 계속 출렁였다 (400 MPa 면 등록 한계 ±1 % 에 걸린다)
 CTL_EVERY = 20                                                 # 걸음
+
+
+#: v8 의 숫자 → (값, 등록 글 v8 에 있는 글자).  시험이 글 · v7.2 의 숫자표와 견준다.
+NUMBERS = {
+    "N": (2112, "2,112"), "L_um": (12.0, "12.0 µm"), "R0_um": (0.5, "0.5 µm"), "phi0": (0.55, "0.55"), "rho": (1.64, "1.64"),
+    "E_GPa": (22.06, "22.06 GPa"), "nu": (0.356, "0.356"), "Y_GPa": (0.20, "0.20 GPa"), "mu_t": (0.3, "마찰 0.3"), "dgamma": (0.0, "점착 0"),
+    "stops": (STOPS, "10 · 100 · 400 MPa"), "extra": (EXTRA, "30 · 200 · 300 MPa"), "speeds": (SPEED, "10 MPa 까지 0.2 m/s · 그 위 0.5 m/s"),
+    "hold_S1_steps": (20000, "20,000 걸음"), "band": (0.01, "±1 %"), "ke_ratio": (1e-4, "10⁻⁴"), "record_every": (100, "100 걸음마다"),
+    "eta_pg_per_us": (2050.0, "2,050 pg/µs"), "Z_plate": (Z_PLATE, "15,448"), "ctl_every": (CTL_EVERY, "20 걸음마다"),
+    "W_Jm2": (table_mod.W_ALL, "0.11 · 0.28 · 0.56 J/m²"), "wide": (table_mod.WIDE, "> 0.8"), "a95": (table_mod.A95, "> 0.95"), "reference_only": (table_mod.REFERENCE_ONLY, "1 % 를 넘으면"),
+}
+
+
+class Case(NamedTuple):
+    """한 묶음: 등록 침대 아홉이거나, 같은 길을 가는 연습."""
+    name: str                                                  # registered · rehearsal
+    N: int
+    L_um: float
+    beds: Tuple[Tuple[str, int], ...]                          # (이름, 시드)
+    stops: Tuple[int, ...]
+    extra: Tuple[int, ...]
+
+    def all_stops(self) -> Tuple[int, ...]:
+        return tuple(sorted(self.stops + self.extra))
+
+
+def registered_case() -> Case:
+    """봉인한 시드 아홉 — bed1 … bed9 = 시드 표의 위에서 아래 차례.  침대마다 압력을 모두 거친다 (시드 표의 제작압 칸은 v7.2 의 묶음 이름일 뿐이다)."""
+    seeds = [R.seed_for(P, k) for P in STOPS for k in (1, 2, 3)]
+    return Case("registered", NUMBERS["N"][0], NUMBERS["L_um"][0], tuple((f"bed{n}", s) for n, s in enumerate(seeds, 1)), STOPS, EXTRA)
+
+
+def rehearsal_case(word: str) -> Case:
+    """연습: "구 수:침대 수" (200 이나 2112 · 침대 1–4).  등록하지 않은 시드와 압력만 쓴다."""
+    box, seeds = {200: 5.0, 2112: 12.0}, (777, 4242, 31337, 271828)
+    try:
+        N, n = (int(x) for x in word.split(":"))
+        L = box[N]
+    except (ValueError, KeyError):
+        raise R.Refuse(f"연습은 200:3 이나 2112:1 꼴이다 (받은 것 {word!r})")
+    if not 1 <= n <= len(seeds):
+        raise R.Refuse(f"연습 침대는 1–{len(seeds)} 개다")
+    return Case("rehearsal", N, L, tuple((f"practice{k + 1}", s) for k, s in enumerate(seeds[:n])), (9, 90, 390), (28, 190, 290))
+
+
+def numbers_of(case: Case) -> dict:
+    """영수증에 적고 판정기가 견주는 숫자 전부."""
+    out = {k: v for k, (v, _) in NUMBERS.items() if k not in ("N", "L_um", "stops", "extra", "speeds", "W_Jm2", "wide", "a95", "reference_only")}
+    return dict(out, N=case.N, L_um=case.L_um, stops_MPa=list(case.stops), extra_MPa=list(case.extra), speeds_m_s=list(SPEED))
+
+
+def v8_choices() -> dict:
+    """등록에 숫자가 없던 자리 (S0 만드는 법 · 충전율 셈의 표본) 는 v7.2 의 선택 파일 그대로 · 판은 처음부터 되먹임."""
+    return R.check_choices(dict(R.load_choices(R.ROOT / R.CHOICES_FILE), ctl_Z_over_solid=2.0, plate_slowdown="from_start"))
 
 
 def plan(stops: Sequence[float]) -> List[Tuple[float, float]]:
@@ -61,7 +116,8 @@ def press_through(bed, stages: Sequence[Tuple[float, float]], num: dict, Z: floa
     """멈춤마다: 등록 속도로 누르고 (목표압 앞에서만 느려짐) → 등록 유지 → 적기.  되돌아가지 않는다."""
     rows, holds, W = [], [], 0.0
     for target, v in stages:
-        out = R.drive_press_hold(bed, float(target), v, num["hold_S1_steps"], num["band"], num["record_every"], CTL_EVERY, Z, num["plate_clip"], "from_start", cap_steps, on_record)
+        note = (lambda st, row, t=target: on_record(st, dict(row, phase=f"{row['phase']}_{t:g}"))) if on_record else None
+        out = R.drive_press_hold(bed, float(target), v, num["hold_S1_steps"], num["band"], num["record_every"], CTL_EVERY, Z, num["plate_clip"], "from_start", cap_steps, note)
         for r in out["rows"]:
             r["phase"] = f"{r['phase']}_{target:g}"
         rows += out["rows"]
@@ -132,8 +188,8 @@ def press_bed(ctx: R.Context, folder: Path, seed: int, stops: Sequence[float], s
     return out
 
 
-def faces_of(folder: Path, P, Ws: Sequence[float] = table_mod.W_ALL) -> dict:
-    """멈춤 하나 → 면 목록 · 표 · 닫힘 점검."""
+def faces_of(folder: Path, P, Ws: Sequence[float] = table_mod.W_ALL, save: bool = True) -> dict:
+    """멈춤 하나 → 면 목록 · 표 · 닫힘 점검.  save = 면 목록과 표를 그 폴더에 남긴다."""
     atoms, contacts, st = read_state(folder, P)
     t = time.time()
     cells = faces_mod.tessellate(atoms, st["L_um"], st["H_um"])
@@ -144,6 +200,10 @@ def faces_of(folder: Path, P, Ws: Sequence[float] = table_mod.W_ALL) -> dict:
     check["cut_plane_worst"] = max(abs(c - 1.0) for c in cuts)
     if check["cut_plane_worst"] > 1.0e-11:
         check["failed"].append("cut_planes")
+    if sum(1 for c in contacts if c[3] > 0.0) != st["n_push"]:
+        check["failed"].append("number_of_contacts")
+    if not save:
+        return {"P_MPa": P, "check": check, "info": info, "rows": rows, "atoms": atoms, "contacts": contacts, "state": st}
     name = f"P{int(P):03d}"
     R.write_rows(Path(folder) / f"{name}_faces.tsv", ("i", "j", "area_um2", "n_x", "n_y", "n_z", "c_x_um", "c_y_um", "c_z_um", "population", "kind", "gap_um", "a_um", "a_over_R", "wide", "covered", "share"),
                  ({"i": str(r["i"]), "j": str(r["j"]), "area_um2": R.g17(r["area"]), "population": r["population"], "kind": r["kind"], "gap_um": R.g17(r["gap_um"]), "a_um": R.g17(r["a_um"]), "a_over_R": R.g17(r["a_over_R"]), "wide": str(int(r["wide"])), "covered": str(int(r["covered"])),
@@ -155,7 +215,7 @@ def faces_of(folder: Path, P, Ws: Sequence[float] = table_mod.W_ALL) -> dict:
 
 
 def sealed_seeds() -> set:
-    return {R.seed_for(P, k) for P in STOPS for k in (1, 2, 3)}
+    return {s for _, s in registered_case().beds}
 
 
 def small_numbers(N: int, L: float) -> dict:
@@ -189,7 +249,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
             print(f"  {r['P_MPa']:>4} MPa · 면 {r['check']['n_faces']} · 접촉 {r['info']['n_contact']} · 점검 " + ("모두 닫힘" if not r["check"]["failed"] else "걸림: " + " · ".join(r["check"]["failed"])) + f" · {r['seconds']} 초")
         return 1 if bad else 0
     if a.what == "bed":
-        raise R.Refuse("v8 은 등록 글이 없다 — 봉인한 시드의 침대는 1저자가 새 등록을 비준한 뒤에만 시작한다")
+        raise R.Refuse("등록 시드의 침대는 여기서 시작하지 않는다 — 1저자의 GO 와 봉인을 보는 req04_v8_run.py 로만")
     if a.seed is None or not a.lmp:
         raise R.Refuse("--seed 와 --lmp 가 있어야 한다")
     if a.seed in sealed_seeds():
