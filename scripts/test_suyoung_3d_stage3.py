@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""Tests of stage 3 of the Suyoung 3D engine (the yield value of SE from pressed pure-SE beds): the walk, the stop rule, the reading, the lanes, the block, the judge.
+DEVELOPMENT_DATA_ONLY, physics_result false.  No cluster, no GPU, no registered run.
+
+  Plan        the numbers of the plan are those of the registration text; the packings have their fingerprints; what a bed needs of the card fits
+  Walk        what has been read so far -> which runs may start, or how it ends: made-up answers of every kind
+  StandStill  when the lid stands still: made-up holds
+  Reading     beds whose porosity is known without the program
+
+  python scripts/test_suyoung_3d_stage3.py                 all but the slow part (parts with Taichi only where it is installed)
+  python scripts/test_suyoung_3d_stage3.py --selftest      the quick part alone (NumPy only)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+os.environ.setdefault("TI_SKIP_VERSION_CHECK", "ON")
+SELFTEST = "--selftest" in sys.argv
+
+import make_suyoung_3d_stage3_block as mk  # noqa: E402
+import suyoung_3d_stage3_run as rn  # noqa: E402
+
+GRID = [0.22, 0.27, 0.33, 0.40, 0.49, 0.60, 0.73]
+
+
+class Temp(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(prefix="stage3_")
+        self.addCleanup(t.cleanup)
+        self.d = Path(t.name)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class Plan(Temp):
+    def test_the_numbers_are_those_of_the_registration(self):
+        """Nobody can move a number of the program alone: the text says the same."""
+        p, text = mk.plan(), (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
+        w, lid = p["walk"], p["lids"]["main"]
+        self.assertEqual((w["grid"], w["goal_pct"], w["mean_pct"], w["each_pct"], w["fall_pct"], w["tries"]), (GRID, 11.5, [10.5, 12.5], [9, 14], 0.5, 2))
+        self.assertEqual(w["arms"], dict(mu05=dict(mu=0.5, start=0.33, packs=["p1", "p2", "p3"], most=len(GRID)), mu00=dict(mu=0.0, start=0.40, packs=["p1"], most=3)))
+        self.assertIn(" · ".join(f"{q:.2f}" for q in GRID) + " GPa", text)
+        for words in ("마찰 0.5 는 0.33, 마찰 0 은 0.40 에서 시작", "평균이 10.5–12.5 % 이고 셋 모두 9–14 % 안", "0.5 %p 넘게 내려감", "297–303 MPa", "3 MPa 이하", "0.1 %p 이하", "20 만 걸음", "200003 · 200009 · 200017",
+                      "2 µm (알갱이 둘) 씩", "DEVELOPMENT_DATA_ONLY", "physics_result: false"):
+            self.assertIn(words, text)
+        self.assertEqual({k: (q["line_pct"], q["runs"]) for k, q in w["checks"].items()}, dict(cells=(1.0, ["q_cells12", "q_cells16"]), side=(1.0, ["q_side10", "q_side20"]), height=(1.0, ["q_side10", "q_height20"]),
+                                                                                              speed=(0.5, ["near", "q_slow"]), hold=(0.5, ["near", "q_hold2"])))
+        self.assertEqual(p["still"], dict(steps=10000, pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1))
+        self.assertEqual((p["hold_most"], p["cut_um"], p["target_gpa"], p["damp_hold"], p["start_solid"]), (200000, 2.0, 0.30, 0.05, 0.30))
+        self.assertAlmostEqual(lid["slow_at"] * p["target_gpa"], 0.030, 12)                                   # 30 MPa
+        self.assertEqual((lid["mach"], lid["mach"] * lid["slow_factor"]), (0.01, 0.005))
+        self.assertAlmostEqual(0.01 * lid["servo_kp"] * lid["mach"] * lid["slow_factor"], 1e-4, 15)               # 1 % short -> Mach 1e-4
+        half = p["lids"]["half"]                                                                             # the slow part of the way at half the speed; the way to 30 MPa and the hold as they are
+        self.assertEqual((half["mach"], half["slow_at"], half["mach"] * half["slow_factor"]), (0.01, lid["slow_at"], 0.0025))
+        self.assertAlmostEqual(0.01 * half["servo_kp"] * half["mach"] * half["slow_factor"], 1e-4, 15)
+        self.assertIn("DEVELOPMENT_DATA_ONLY", p["label"])
+        self.assertIs(p["physics_result"], False)
+        self.assertEqual((p["engine"]["transfer"], p["engine"]["contact_rule"], p["engine"]["touch_rule"], p["engine"]["wall_touch_rule"], p["env"]), ("double", "simultaneous", "local_gap", "local_gap", dict(TI_FAST_MATH="0")))
+
+    def test_the_packings(self):
+        """Seeds: the smallest primes above two hundred thousand.  Grains: as many as make the pressed height of the table; the first seed for every bed of the checks."""
+        p = mk.plan()
+        prime = lambda n: n > 1 and all(n % q for q in range(2, int(math.isqrt(n)) + 1))
+        self.assertEqual([p["packs"][q]["seed"] for q in ("p1", "p2", "p3")], [n for n in range(200001, 200100) if prime(n)][:3])
+        self.assertEqual({k: (q["n"], q["side_um"], q["seed"]) for k, q in p["packs"].items()}, dict(p1=(1690, 10.0, 200003), p2=(1690, 10.0, 200009), p3=(1690, 10.0, 200017), small=(211, 5.0, 200003), wide=(6761, 20.0, 200003), tall=(3380, 10.0, 200003)))
+        for q, height in dict(p1=10, small=5, wide=10, tall=20).items():
+            k = p["packs"][q]
+            self.assertAlmostEqual(k["n"] * math.pi / 6 / (k["side_um"] ** 2 * (1 - 0.115)), height, delta=0.02 * height)
+        text = (mk.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
+        for name in ("p1", "small") if SELFTEST else ("p1", "p2", "p3", "small"):                              # the two larger ones take minutes: checked by every run before its first step
+            k = p["packs"][name]
+            c, height = rn.grains(k["n"], k["side_um"], k["seed"], p["start_solid"])
+            self.assertEqual(rn.pack_sha256(c), k["sha256"], name)
+            self.assertAlmostEqual(k["n"] * math.pi / 6 / (k["side_um"] ** 2 * height), 0.30, 12)
+            self.assertTrue(0.5 < c[:, 2].min() and c[:, 2].max() < height - 0.5)
+            d = c[:, None] - c[None]
+            d[..., :2] -= k["side_um"] * np.round(d[..., :2] / k["side_um"])
+            r = np.sqrt((d ** 2).sum(-1)) + 9.0 * np.eye(len(c))
+            self.assertGreaterEqual(r.min(), 1.02)                                                           # no two grains touch
+        for name, k in p["packs"].items():
+            self.assertIn(k["sha256"], text, name)
+
+    def test_the_packing_is_that_of_the_pilot(self):
+        """Grain for grain what se_bed.py of the draft makes (its text up to the command line)."""
+        text = (mk.FOLDER / "se_bed.py").read_text()
+        here = dict(np=np, math=math)
+        exec(text[text.index("def random_pack"):text.index("p = argparse")], here)
+        for n, side, seed in ((60, 3.0, 5), (24, 2.5, 101)):
+            (a, h), (b, k) = here["random_pack"](n, side, side, 0.30, seed), rn.grains(n, side, seed, 0.30)
+            self.assertTrue(np.array_equal(a, b) and h == k)
+
+    def test_every_bed_fits_the_card(self):
+        """Fields of the largest bed, counted from the shapes, and the pool asked for: well inside a card of 24 GB."""
+        p = mk.plan()
+        need = {q: mk.memory_gb(p, *q.split("@")) for q in p["beds"]}
+        for q, gb in need.items():
+            self.assertLess(1.15 * gb, p["beds"][q]["pool_gb"], q)
+            self.assertLessEqual(p["beds"][q]["pool_gb"], 18, q)
+        self.assertGreater(24576 - 1500, p["memory_mib"])
+        self.assertGreater(p["memory_mib"], 1024 * max(q["pool_gb"] for q in p["beds"].values()))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def curve(sy, middle=0.36, step=8.0):
+    """Made-up answer of a bed: 11.5 % at the yield 'middle', 8 points of porosity per step of the grid (memo of 11-12)."""
+    return 11.5 + step * math.log(sy / middle) / math.log(1.22)
+
+
+class Walk(unittest.TestCase):
+    """The walk is a plain function: runs read so far -> runs that may start, or the ending."""
+
+    def setUp(self):
+        self.p = mk.plan()
+
+    def go(self, answer, lanes=1, seen=None):
+        """Plays the whole game: takes what the walk allows (so many at a time), answers, asks again.  answer(run) -> porosity, or None = it breaks down.  Returns (last word of the walk, order of the runs)."""
+        seen, order = {} if seen is None else seen, []
+        for _ in range(99):
+            w = rn.walk(self.p, seen)
+            if w["ending"]:
+                self.assertEqual(w["runs"], [])
+                return w, order
+            self.assertTrue(w["runs"], "nothing to do and no ending")
+            for q in w["runs"][:lanes]:
+                order.append(q["run"])
+                got = answer(q)
+                if got is None:
+                    seen[q["run"]] = dict(failed=seen.get(q["run"], {}).get("failed", 0) + 1)
+                else:
+                    seen[q["run"]] = dict(porosity_pct=got)
+        self.fail("it does not end")
+
+    def usual(self, middle=0.36, zero=0.43, **more):
+        spread = dict(p1=0.3, p2=-0.4, p3=0.1)
+        return lambda q: more[q["run"]] if q["run"] in more else curve(q["sy"], middle if q["mu"] else zero) + (spread.get(q["pack"], 0.0) if q["cells"] == 12 and q["pack"] != "small" else 0.0)
+
+    def test_the_first_runs(self):
+        w = rn.walk(self.p, {})
+        self.assertEqual([(q["run"], q["pack"], q["cells"], q["mu"], q["sy"], q["lid"]) for q in w["runs"]],
+                         [(f"mu05_y33_{k}", k, 12, 0.5, 0.33, "main") for k in ("p1", "p2", "p3")] + [("mu00_y40_p1", "p1", 12, 0.0, 0.40, "main")])
+        self.assertEqual((w["ending"], w["value_gpa"], w["last"]), (None, None, False))
+
+    def test_a_walk_that_ends_with_a_value(self):
+        for lanes in (1, 2, 3, 9):
+            w, order = self.go(self.usual(), lanes)
+            self.assertEqual((w["ending"], w["why"]), ("VALUE", []))
+            self.assertAlmostEqual(w["value_gpa"], 0.36, delta=0.002)                                        # the made-up curve is straight in log(yield): the straight line finds it
+            self.assertEqual(w["value_gpa"], float(f"{w['value_gpa']:.3g}"))
+            self.assertEqual(w["nearest_gpa"], 0.33)
+            self.assertEqual(sorted(order), sorted([f"mu05_y{y}_{k}" for y in (33, 40) for k in ("p1", "p2", "p3")] + [f"confirm_{k}" for k in ("p1", "p2", "p3")] + ["mu00_y40_p1", "mu00_y49_p1"]
+                                                   + ["q_cells12", "q_cells16", "q_side10", "q_side20", "q_height20", "q_slow", "q_hold2"]))
+            self.assertEqual([q["met"] for q in w["checks"]], [True] * 5)
+            self.assertEqual(sorted(w["arms"]["mu05"]["mean"]), ["0.33", "0.40"])
+
+    def test_softer_when_too_porous_harder_when_too_dense(self):
+        """More porous than 11.5 %: one step softer.  Denser: one step harder.  One step at a time, and no further than the first pair around 11.5."""
+        for middle, walked in ((0.36, [33, 40]), (0.30, [27, 33]), (0.245, [22, 27, 33]), (0.44, [33, 40, 49]), (0.70, [33, 40, 49, 60, 73])):
+            w, order = self.go(self.usual(middle, zero=0.43))
+            seen = []
+            for q in order:
+                m = re.fullmatch(r"mu05_y(\d\d)_p1", q)
+                seen += [int(m.group(1))] if m else []
+            self.assertEqual(sorted(seen), walked, middle)
+            self.assertEqual(seen, walked if walked[0] == 33 else walked[::-1])
+            self.assertAlmostEqual(w["value_gpa"], middle, delta=0.003 * 2)
+
+    def test_the_specs_of_the_checks(self):
+        seen = {f"mu05_y{y}_{k}": dict(porosity_pct=v) for y, v in ((33, 9.5), (40, 13.0)) for k in ("p1", "p2", "p3")}
+        w = rn.walk(self.p, seen)
+        value = float(f"{0.33 * (0.40 / 0.33) ** ((11.5 - 9.5) / 3.5):.3g}")
+        self.assertEqual((w["value_gpa"], w["nearest_gpa"]), (value, 0.40))
+        got = {q["run"]: (q["pack"], q["cells"], q["mu"], q["sy"], q["lid"], q.get("of")) for q in w["runs"]}
+        self.assertEqual(got, {**{f"confirm_{k}": (k, 12, 0.5, value, "main", None) for k in ("p1", "p2", "p3")}, "mu00_y40_p1": ("p1", 12, 0.0, 0.40, "main", None), "q_cells12": ("small", 12, 0.5, 0.40, "main", None),
+                               "q_cells16": ("small", 16, 0.5, 0.40, "main", None), "q_side10": ("p1", 8, 0.5, 0.40, "main", None), "q_side20": ("wide", 8, 0.5, 0.40, "main", None), "q_height20": ("tall", 8, 0.5, 0.40, "main", None),
+                               "q_slow": ("p1", 12, 0.5, 0.40, "half", None), "q_hold2": ("p1", 12, 0.5, 0.40, "longer", "mu05_y40_p1")})
+        self.assertEqual([q["run"] for q in w["runs"]][:4], ["confirm_p1", "confirm_p2", "confirm_p3", "mu00_y40_p1"])          # these first: what fails there makes the checks needless
+
+    def test_the_window_and_the_straight_line(self):
+        self.assertEqual(rn.between(0.33, 9.5, 0.40, 13.5, 11.5), float(f"{math.sqrt(0.33 * 0.40):.3g}"))
+        self.assertEqual(rn.between(0.33, 11.5, 0.40, 13.5, 11.5), 0.33)
+        self.assertEqual(rn.between(0.33, 11.5, 0.40, 11.5, 11.5), float(f"{math.sqrt(0.33 * 0.40):.3g}"))                    # both exactly there: the middle of the two
+
+    def test_both_ends_of_the_grid(self):
+        w, order = self.go(self.usual(0.15, zero=0.43))
+        self.assertEqual((w["ending"], w["value_gpa"]), ("NOT_REACHED", None))
+        self.assertEqual({q for q in order if q.startswith("mu05")}, {f"mu05_y{y}_{k}" for y in (22, 27, 33) for k in ("p1", "p2", "p3")})
+        self.assertIn("0.22", w["why"][0])
+        self.assertFalse([q for q in order if q.startswith(("confirm", "q_"))])
+        w, order = self.go(self.usual(1.2, zero=0.43))
+        self.assertEqual((w["ending"], w["value_gpa"]), ("NOT_REACHED", None))
+        self.assertIn("0.73", w["why"][0])
+
+    def test_exactly_at_the_goal(self):
+        """11.5 itself lies between: no second reading of the rule, and no endless walk."""
+        w, _ = self.go(lambda q: 11.5 if q["sy"] == 0.33 and q["mu"] else self.usual(0.33)(q))
+        self.assertEqual((w["ending"], w["value_gpa"], w["nearest_gpa"]), ("VALUE", 0.33, 0.33))
+
+    def test_answers_that_go_the_wrong_way(self):
+        """A higher yield and more than 0.5 points less porosity: held back.  Up to 0.5: goes on."""
+        base = {f"mu05_y33_{k}": 12.0 for k in ("p1", "p2", "p3")}
+        w, _ = self.go(self.usual(0.36, **base, **{f"mu05_y27_{k}": 12.6 for k in ("p1", "p2", "p3")}))
+        self.assertEqual(w["ending"], "HOLD")
+        self.assertRegex(w["why"][0], r"0\.27.*0\.33.*0\.60 %p")
+        w, _ = self.go(self.usual(0.26, **base, **{f"mu05_y27_{k}": 12.5 for k in ("p1", "p2", "p3")}, **{f"confirm_{k}": 11.5 for k in ("p1", "p2", "p3")}, q_slow=10.9, q_hold2=10.9))
+        self.assertNotIn("HOLD", w["ending"] if w["ending"] != "HOLD" else " ".join(w["why"]).replace("내려", "HOLD"))        # not for this reason
+        # the confirmation belongs to the row of answers too: softer grid point 11.4, value in between 10.8
+        w, _ = self.go(self.usual(0.36, **{f"mu05_y33_{k}": 11.4 for k in ("p1", "p2", "p3")}, **{f"mu05_y40_{k}": 13.4 for k in ("p1", "p2", "p3")}, **{f"confirm_{k}": 10.8 for k in ("p1", "p2", "p3")}))
+        self.assertEqual(w["ending"], "HOLD")
+        self.assertRegex(" ".join(w["why"]), r"내려")
+
+    def test_a_confirmation_outside(self):
+        for each, why in ((dict(p1=12.7, p2=12.6, p3=12.5), "평균"), (dict(p1=14.1, p2=9.5, p3=11.0), "9–14"), (dict(p1=10.4, p2=10.4, p3=10.5), "평균")):
+            w, order = self.go(self.usual(**{f"confirm_{k}": v for k, v in each.items()}), lanes=1)
+            self.assertEqual(w["ending"], "HOLD", each)
+            self.assertRegex(" ".join(w["why"]), why)
+            self.assertFalse([q for q in order if q.startswith("q_")])                                         # nothing of the checks was spent on it with one card
+        w, _ = self.go(self.usual(confirm_p1=12.5, confirm_p2=12.5, confirm_p3=12.5))                             # the ends of the window belong to it
+        self.assertEqual(w["ending"], "VALUE")
+
+    def test_every_check_can_hold_the_value_back(self):
+        near = curve(0.33) + 0.3
+        for run, line, name in (("q_cells16", 1.0, "격자"), ("q_side20", 1.0, "옆 크기"), ("q_height20", 1.0, "높이"), ("q_slow", 0.5, "판 속도"), ("q_hold2", 0.5, "유지")):
+            base = dict(q_cells16=curve(0.33), q_side20=curve(0.33), q_height20=curve(0.33)).get(run, near)
+            for d in (line + 0.01, -line - 0.01):
+                w, _ = self.go(self.usual(**{run: base + d}))
+                self.assertEqual(w["ending"], "HOLD", run)
+                self.assertIn(name, " ".join(w["why"]))
+                self.assertEqual([q["name"] for q in w["checks"] if q["met"] is False], [dict(q_cells16="cells", q_side20="side", q_height20="height", q_slow="speed", q_hold2="hold")[run]])
+            w, _ = self.go(self.usual(**{run: base + line - 1e-9}))
+            self.assertEqual(w["ending"], "VALUE", run)
+
+    def test_a_run_that_breaks_down_is_done_once_more(self):
+        times = {}
+
+        def once(q):
+            times[q["run"]] = times.get(q["run"], 0) + 1
+            return None if q["run"] in ("mu05_y33_p2", "q_side20") and times[q["run"]] == 1 else self.usual()(q)
+        w, order = self.go(once)
+        self.assertEqual((w["ending"], order.count("mu05_y33_p2"), order.count("q_side20"), order.count("mu05_y33_p1")), ("VALUE", 2, 2, 1))
+
+    def test_a_run_that_breaks_down_twice_holds_everything_back(self):
+        for run in ("mu05_y33_p2", "mu05_y40_p1", "confirm_p3", "q_cells12", "q_hold2"):
+            w, order = self.go(lambda q: None if q["run"] == run else self.usual()(q))
+            self.assertEqual((w["ending"], order.count(run)), ("HOLD", 2), run)
+            self.assertIn("기술 실패", " ".join(w["why"]))
+            self.assertIsNone(w["value_gpa"] if run.startswith("mu05") else None)
+
+    def test_the_arm_without_friction_never_chooses(self):
+        """Two or three points of the first packing; whatever comes out of it, the value and the ending stay."""
+        plain, _ = self.go(self.usual())
+        for zero, points in ((0.43, ["0.40", "0.49"]), (0.36, ["0.33", "0.40"]), (0.30, ["0.27", "0.33", "0.40"]), (0.20, ["0.27", "0.33", "0.40"]), (0.55, ["0.40", "0.49", "0.60"]), (9.0, ["0.40", "0.49", "0.60"])):
+            w, order = self.go(self.usual(zero=zero))
+            self.assertEqual((w["ending"], w["value_gpa"], sorted(w["arms"]["mu00"]["mean"])), ("VALUE", plain["value_gpa"], points), zero)
+        w, order = self.go(lambda q: None if q["mu"] == 0 else self.usual()(q))                                 # it breaks down twice: told, not held against the value
+        self.assertEqual((w["ending"], w["value_gpa"], order.count("mu00_y40_p1"), w["arms"]["mu00"]["state"]), ("VALUE", plain["value_gpa"], 2, "BROKE"))
+        w, _ = self.go(lambda q: {0.40: 11.0, 0.49: 9.0, 0.60: 8.0}[q["sy"]] if q["mu"] == 0 else self.usual()(q))        # goes the wrong way there: told as well
+        self.assertEqual((w["ending"], w["arms"]["mu00"]["state"]), ("VALUE", "ENOUGH"))
+
+    def test_a_run_that_is_missing(self):
+        """A point of the grid counts only when all its packings were read; what is missing is asked for again, and nothing behind it starts."""
+        seen = {f"mu05_y33_{k}": dict(porosity_pct=9.0) for k in ("p1", "p3")}
+        seen["mu00_y40_p1"] = dict(porosity_pct=10.0)
+        w = rn.walk(self.p, seen)
+        self.assertEqual([q["run"] for q in w["runs"]], ["mu05_y33_p2", "mu00_y49_p1"])
+        seen.update({q: dict(porosity_pct=13.0) for q in ("mu05_y40_p1", "mu05_y40_p2", "mu05_y40_p3", "confirm_p1", "q_slow")})        # answers of runs that could not have started yet do not help
+        w = rn.walk(self.p, seen)
+        self.assertEqual(([q["run"] for q in w["runs"]], w["value_gpa"]), (["mu05_y33_p2", "mu00_y49_p1"], None))
+
+    def test_numbers_that_are_none(self):
+        for bad in (math.nan, math.inf, None):
+            w = rn.walk(self.p, {f"mu05_y33_{k}": dict(porosity_pct=bad) for k in ("p1", "p2", "p3")})
+            self.assertEqual([q["run"] for q in w["runs"][:3]], ["mu05_y33_p1", "mu05_y33_p2", "mu05_y33_p3"])           # not a reading
+
+    def test_the_function_only_reads(self):
+        seen = {f"mu05_y33_{k}": dict(porosity_pct=9.0) for k in ("p1", "p2", "p3")}
+        before = json.dumps([self.p, seen], sort_keys=True)
+        self.assertEqual(rn.walk(self.p, seen), rn.walk(self.p, seen))
+        self.assertEqual(json.dumps([self.p, seen], sort_keys=True), before)
+
+    def test_when_nothing_else_can_open(self):
+        """'last' tells a card without work that it may go home: no answer can open a new run any more (but a second try)."""
+        rng = np.random.default_rng(3)
+        for game in range(60):
+            seen, middle, zero, closed = {}, rng.uniform(0.2, 0.8), rng.uniform(0.2, 0.9), None
+            while True:
+                w = rn.walk(self.p, seen)
+                if w["ending"]:
+                    break
+                names = {q["run"] for q in w["runs"]}
+                if closed is not None:
+                    self.assertLessEqual(names, closed, game)
+                if w["last"]:
+                    closed = names
+                q = w["runs"][rng.integers(len(w["runs"]))]
+                seen[q["run"]] = dict(porosity_pct=curve(q["sy"], middle if q["mu"] else zero) + rng.normal(0, 0.1))
+
+    def test_random_games_always_end(self):
+        """Any answers at all, runs that break down, several at a time: it ends, asks for no run twice that was read, and never leaves the grid."""
+        rng = np.random.default_rng(1)
+        ends = set()
+        for game in range(300):
+            seen, asked = {}, []
+            wild = rng.random() < 0.5
+            middle = rng.uniform(0.15, 1.0)
+
+            def answer(q):
+                asked.append(q)
+                if rng.random() < 0.04:
+                    return None
+                return rng.uniform(0, 30) if wild else curve(q["sy"], middle) + rng.normal(0, 0.15)
+            w, order = self.go(answer, int(rng.integers(1, 5)), seen)
+            ends.add(w["ending"])
+            for q in asked:
+                self.assertTrue(q["sy"] in GRID or 0.22 <= q["sy"] <= 0.73)
+            self.assertLessEqual(max(order.count(q) for q in set(order)), 2)
+            self.assertLessEqual(len({q for q in order if q.startswith("mu00")}), 3)
+        self.assertEqual(ends, {"VALUE", "HOLD", "NOT_REACHED"})
+
+    def test_what_is_still_to_come(self):
+        """For the time estimate: the runs left if the next answers are as expected."""
+        todo = [q["run"] for q in rn.outlook(self.p, {})]
+        self.assertEqual(len(todo), len(set(todo)))
+        self.assertEqual({q for q in todo if q.startswith(("confirm", "q_"))}, {"confirm_p1", "confirm_p2", "confirm_p3", *(q for v in self.p["walk"]["checks"].values() for q in v["runs"] if q != "near")})
+        self.assertTrue(16 <= len(todo) <= 22, todo)
+        w, order = self.go(self.usual())
+        seen = {q: dict(porosity_pct=11.5) for q in order}
+        self.assertEqual(rn.outlook(self.p, seen), [])
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class StandStill(unittest.TestCase):
+    """The last ten thousand steps of a hold, frame by frame: means of lid and floor pressure, porosity at the end of the frame."""
+    RULE = dict(steps=10000, pressure_mpa=[297, 303], apart_mpa=3, porosity_pct=0.1)
+
+    def rows(self, lid=300.0, floor=300.0, first=12.0, last=12.0, steps=10000):
+        n = steps // 20
+        return [[0, None, None, first]] + [[20 * (i + 1), lid, floor, first + (last - first) * (i + 1) / n] for i in range(n)]
+
+    def met(self, **k):
+        return rn.stands_still(self.rows(**k), self.RULE)["met"]
+
+    def test_all_three(self):
+        self.assertTrue(self.met())
+        self.assertTrue(self.met(lid=297.0, floor=297.0) and self.met(lid=303.0, floor=303.0))                     # the ends belong to it
+        self.assertTrue(self.met(lid=300.0, floor=297.0) and self.met(first=12.0, last=11.9 + 1e-9))
+        for wrong in (dict(lid=296.99, floor=298.0), dict(lid=298.0, floor=296.99), dict(lid=303.01, floor=302.0), dict(lid=302.0, floor=303.01), dict(lid=301.6, floor=298.5), dict(first=12.0, last=11.89), dict(first=12.0, last=12.11)):
+            self.assertFalse(self.met(**wrong), wrong)
+
+    def test_not_before_ten_thousand_steps(self):
+        self.assertFalse(self.met(steps=9980))
+        self.assertTrue(self.met(steps=10000))
+        self.assertFalse(rn.stands_still([[0, None, None, 12.0]], self.RULE)["met"])
+
+    def test_only_the_last_ten_thousand_count(self):
+        rows = self.rows(first=14.0, last=12.0) + [[10000 + q[0], *q[1:]] for q in self.rows()[1:]]
+        got = rn.stands_still(rows, self.RULE)
+        self.assertTrue(got["met"])
+        self.assertEqual((got["from_step"], got["to_step"]), (10000, 20000))
+        self.assertFalse(rn.stands_still(rows[:-1], self.RULE)["met"])
+
+    def test_the_change_is_the_largest_in_the_stretch(self):
+        """A lid that goes down and comes back has moved."""
+        rows = self.rows()
+        rows[250][3] = 11.85
+        got = rn.stands_still(rows, self.RULE)
+        self.assertFalse(got["met"])
+        self.assertAlmostEqual(got["porosity_change_pct"], 0.15)
+
+    def test_a_pressure_that_is_no_number(self):
+        rows = self.rows()
+        rows[100][1] = math.nan
+        self.assertFalse(rn.stands_still(rows, self.RULE)["met"])
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def cap_volume(h, r=0.5):
+    """Volume of a ball of radius r below a plane that cuts it at height h above its lowest point."""
+    h = min(max(h, 0.0), 2 * r)
+    return math.pi * h * h * (3 * r - h) / 3
+
+
+class Reading(unittest.TestCase):
+    """Beds whose porosity is known without the program."""
+
+    def test_layers(self):
+        """Full layers and gaps: 10 x 10 um, lid at 10 um, 2 um cut off at both ends.  Inside (2 to 8): solid from 2 to 3, 3.5 to 6 and 7 to 8 = 4.5 of 6 um."""
+        h = (np.arange(200) + 0.5) * 0.05
+        there = (h < 3) | ((h > 3.5) & (h < 6)) | (h > 7)
+        z = np.repeat(h[there], 400)
+        got = rn.porosities(z, np.full(len(z), 100 * 0.05 / 400), 10.0, 10.0, 2.0)
+        self.assertAlmostEqual(got["inner_pct"], 25.0, 9)
+        self.assertAlmostEqual(got["whole_pct"], 15.0, 9)
+        self.assertEqual((got["beyond_floor_pct"], got["beyond_lid_pct"]), (0.0, 0.0))
+
+    def test_full_and_empty(self):
+        z = np.repeat((np.arange(200) + 0.5) * 0.05, 4)
+        self.assertAlmostEqual(rn.porosities(z, np.full(len(z), 25 * 0.05 / 4), 10.0, 5.0, 2.0)["inner_pct"], 0.0, 9)
+        near_the_walls = z[(z < 2) | (z > 8)]
+        self.assertEqual(rn.porosities(near_the_walls, np.full(len(near_the_walls), 25 * 0.05 / 4), 10.0, 5.0, 2.0)["inner_pct"], 100.0)
+
+    def test_beyond_the_walls(self):
+        """A tenth of the solid behind the floor, a fifth behind the lid: counted as solid of the whole bed, told, and not inside."""
+        z = np.concatenate([np.full(10, -0.1), np.full(70, 5.0), np.full(20, 10.2)])
+        got = rn.porosities(z, np.full(100, 5.0), 10.0, 10.0, 2.0)
+        self.assertAlmostEqual(got["beyond_floor_pct"], 10.0)
+        self.assertAlmostEqual(got["beyond_lid_pct"], 20.0)
+        self.assertAlmostEqual(got["whole_pct"], 50.0)
+        self.assertAlmostEqual(got["inner_pct"], 100 * (1 - 350 / 600))
+
+    def test_the_profile_says_the_same(self):
+        rng = np.random.default_rng(4)
+        z, v = rng.uniform(-0.05, 10.3, 20000), rng.uniform(0.01, 0.04, 20000)
+        got = rn.porosities(z, v, 10.17, 10.0, 2.0)
+        q = got["profile"]
+        edges, solid = np.array(q["edges_um"]), np.array(q["solid_um3"])
+        inside = (edges[:-1] > 2 - 1e-9) & (edges[1:] < 8.17 + 1e-9)
+        self.assertAlmostEqual(100 * (1 - solid[inside].sum() / (100 * 6.17)), got["inner_pct"], 9)
+        self.assertAlmostEqual(solid.sum() + q["below_floor_um3"] + q["above_lid_um3"], v.sum(), 6)
+        self.assertAlmostEqual(100 * (1 - v[(z >= 2) & (z < 8.17)].sum() / (100 * 6.17)), got["inner_pct"], 9)
+
+    def test_too_low_a_bed_is_not_read(self):
+        with self.assertRaises(ValueError):
+            rn.porosities(np.ones(3), np.ones(3), 4.0, 5.0, 2.0)
+
+    def test_balls_at_known_places(self):
+        """The first packing itself, not pressed, sampled as the engine does it (two points per cell and axis, the volume of a ball shared out): the solid between two planes is a sum of cut balls."""
+        p = mk.plan()
+        k = p["packs"]["small" if SELFTEST else "p1"]
+        c, height = rn.grains(k["n"], k["side_um"], k["seed"], p["start_solid"])
+        for cells in (8, 12):
+            o = (np.arange(-cells, cells) + 0.5) * 0.5 / cells
+            off = np.stack(np.meshgrid(o, o, o, indexing="ij"), -1).reshape(-1, 3)
+            off = off[(off ** 2).sum(1) <= 0.25]
+            z = (c[:, 2][:, None] + off[:, 2][None, :]).ravel()
+            got = rn.porosities(z, np.full(len(z), math.pi / 6 / len(off)), height, k["side_um"], 2.0)
+            solid = sum(cap_volume(height - 2.0 - (q - 0.5)) - cap_volume(2.0 - (q - 0.5)) for q in c[:, 2])
+            exact = 100 * (1 - solid / (k["side_um"] ** 2 * (height - 4.0)))
+            self.assertAlmostEqual(got["inner_pct"], exact, delta=0.03 if k["side_um"] > 5 else 0.05)
+            self.assertAlmostEqual(got["whole_pct"], 70.0, 9)
+
+
+def main():
+    unittest.main(argv=[a for a in sys.argv if a != "--selftest"], verbosity=1)
+
+
+if __name__ == "__main__":
+    main()
