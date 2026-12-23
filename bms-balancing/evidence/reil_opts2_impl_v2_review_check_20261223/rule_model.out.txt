@@ -1,0 +1,91 @@
+A. 정상 기록 (앞의 일곱이 요청서 v2 §6-1 의 받아들임) — 요청서 v2 §4-7 의 규칙 (v2) 과 최소 정정을 넣은 규칙 (고친 것)
+  waves_zero: wave 0 · 인계 0
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  complete: wave 4 · 인계 10
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  stopped: wave 3 · 인계 8
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  no_call_row: wave 4 · 인계 10
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  stopped_no_call_partial: wave 3 · 인계 8
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  rho_precondition: wave 3 · 인계 9
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  last_wave_not_started: wave 4 · 인계 9
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  first_wave_stop_no_call (첫 wave · 평가 전 부분 기록 하나 · 나머지는 못 돌려받음): wave 1 · 인계 0
+     v2: start_match 거짓 (8 · S8 관측 일치가 있음) · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  partial_with_nan (부분 기록의 fun 이 NaN): wave 3 · 인계 8
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  first_notice_failed (감시 하한 0 · 부분 기록의 평가 수 1): wave 3 · 인계 8
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  stop_rule_event (작업 번호가 없는 구조 사건): wave 3 · 인계 8
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  two_partials: wave 3 · 인계 8
+     v2: start_match 참 · options_binding 참 · 고친 것: start_match 참 · options_binding 참
+  NaN 이 든 기록을 두 파일에서 따로 읽었을 때 — dict 째 == True · 칸마다 == False · 정본 글자 비교 True (표준 json 은 NaN 을 늘 같은 객체로 돌려주고, dict 의 == 는 같은 객체를 같다고 본다)
+  정수 1 과 true — dict 째 == True · 정본 글자 비교 False
+B. §6-1 의 거부 경우 42 를 '한 군데 바꾼다' 의 뜻 셋으로 — 올바른 판정기에서 시험의 단언 (그 항목만 거짓 · 걸린 번호) 이 깨지는 경우
+  ㄱ. STORE_A 만: 12 / 42
+     x_base_and_x_first_changed → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     x_first_only → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     moved_flag_only → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     no_call_with_value → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     no_call_without_note → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     no_call_but_converged → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     evaluated_without_value → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     partial_x_base_and_x_first_changed → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     partial_missing_in_row → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     partial_no_call_with_value → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 참
+     one_row → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 거짓 (6 · O6 완료 행)
+     one_partial → start_match 거짓 (5 · S5 ROWS_A = STORE_A) · options_binding 거짓 (6 · O6 부분 기록)
+  ㄴ. STORE_A 와 ROWS_A: 1 / 42
+     one_partial → start_match 거짓 (7 · S7 두 사본이 같음) · options_binding 거짓 (6 · O6 부분 기록)
+  ㄷ. 부분 기록은 감시 줄까지 셋: 0 / 42
+C. 두 창이 든 반례와 우리 것 — v2 규칙이 받아들이는가 · 고친 규칙이 어디서 거부하는가
+  [C]CJ-B2 부분 기록 속 작업 번호만 바꿈 (세 사본)
+     v2: 받아들임 · 고친 것: start_match 거짓 (7 · S7 + 부분: task_id) · options_binding 참 · 기대 start_match 7 맞음
+  [A]CK-IF2 부분 기록 속 x0 만 바꿈 (세 사본)
+     v2: 받아들임 · 고친 것: start_match 거짓 (7 · S7 + 부분: x0) · options_binding 참 · 기대 start_match 7 맞음
+  [C]CJ-B2 감시 하한 3 인데 평가 수를 지우고 미관측으로 (세 사본)
+     v2: 받아들임 · 고친 것: start_match 거짓 (7 · S7 + 부분: 평가 수 ≥ 감시 하한) · options_binding 참 · 기대 start_match 7 맞음
+  [C]CJ-B2 한 사본의 정수 1 을 true 로
+     v2: 받아들임 · 고친 것: start_match 거짓 (7 · S7 두 사본이 같음) · options_binding 참 · 기대 start_match 7 맞음
+  [C]CK-B2 분모가 0 인데 ρ 가 돈 기록
+     v2: 받아들임 · 고친 것: start_match 거짓 (2 · S2 + 돈 ρ 의 선행 조건) · options_binding 참 · 기대 start_match 2 맞음
+  [C]CK-B2 적힌 분모 하나만 다름
+     v2: 받아들임 · 고친 것: start_match 거짓 (2 · S2 + ρ 의 분모) · options_binding 참 · 기대 start_match 2 맞음
+  [C]CK-B3 완료한 wave 의 호출 표지만 false
+     v2: 받아들임 · 고친 것: start_match 거짓 (4 · S4 + 부르지 않은 줄의 모양) · options_binding 참 · 기대 start_match 4 맞음
+  [C]CK-B5 비용 규칙의 maxfev 만 1024
+     v2: 받아들임 · 고친 것: start_match 참 · options_binding 거짓 (3 · O3 + 규칙의 maxfev) · 기대 options_binding 3 맞음
+  [A]CK-N1 options_error 칸이 없음
+     v2: 받아들임 · 고친 것: start_match 참 · options_binding 거짓 (3 · O3 + options_error 칸이 있음) · 기대 options_binding 3 맞음
+  [A]CK-N1 wave 0 인데 준비 마감을 넘기지 않았음
+     v2: 받아들임 · 고친 것: start_match 거짓 (8 · S8 + wave 0 의 근거) · options_binding 참 · 기대 start_match 8 맞음
+  [A]CK-N1 wave 0 인데 미실행 목록이 있음
+     v2: 받아들임 · 고친 것: start_match 거짓 (8 · S8 + wave 0 의 근거) · options_binding 참 · 기대 start_match 8 맞음
+  [우리] 마지막 줄에만 중지를 적고 뒤의 ρ 를 숨김 (끝 기록에는 중지 없음)
+     v2: 받아들임 · 고친 것: start_match 거짓 (2 · S2 + 중지가 끝 기록과 같음) · options_binding 참 · 기대 start_match 2 맞음
+D. 확인을 하나씩 뺀 판정기 — 시험의 단언이 하나도 깨지지 않으면 그 확인은 시험이 붙잡지 못한다 (확인의 수는 이 모형이 나눈 단위다)
+  v2 의 규칙 · 거부 42 · 정상 7 · ㄱ. STORE_A 만: 확인 91 가운데 71 이 빠져도 모두 통과 (ㄷ 보다 더 놓치는 것 11)
+     O6 부분 기록 · O6 완료 행 · S5 작업 번호의 순서 · S6 start_moved · S6 x_base · S6 x_first = x_base
+     S6 평가 0 은 solver_error · S6 평가 0 은 x_first null · S6 평가 0 은 까닭 있음 · S7 두 사본이 같음 · S7 부분: x_base
+  v2 의 규칙 · 거부 42 · 정상 7 · ㄴ. STORE_A 와 ROWS_A: 확인 91 가운데 62 이 빠져도 모두 통과 (ㄷ 보다 더 놓치는 것 2)
+     O6 부분 기록 · S7 부분: x_base
+  v2 의 규칙 · 거부 42 · 정상 7 · ㄷ. 부분 기록은 감시 줄까지 셋: 확인 91 가운데 60 이 빠져도 모두 통과
+  고친 규칙 · 거부 42 + 반례 12 + 칸마다 하나씩 71 · 정상 12: 확인 112 가운데 5 (같은 것을 겹쳐 보는 확인이라 하나쯤 빠져도 해가 없다)
+     O1 옵션 표 = MANIFEST 의 항목 · O1 옵션 표 = 적어 둔 값 · S1 npy_in_arr · S1 npy_in_box · S1 npy_in_seal
+  v2 의 규칙을 그대로 두고 칸마다 하나씩의 기록 71 만 더해도 60 → 7 로 준다 (남는 것은 겹쳐 보는 확인: O1 옵션 표 = MANIFEST 의 항목 · O1 옵션 표 = 적어 둔 값 · S1 npy_in_arr · S1 npy_in_box · S1 npy_in_seal · S8 관측 일치가 있음 · S8 대조한 행이 있음). 그때 새로 붙잡히는 53:
+     O2 all_documented · O2 이름 여덟 · O3 END_RECORD.generation · O3 END_RECORD.seal_manifest_sha256 · O3 END_RECORD.sealed_sha256 · O3 HEADER.generation
+     O3 HEADER.seal_manifest_sha256 · O3 HEADER.sealed_sha256 · O3 STORE_A.generation · O3 STORE_A.seal_manifest_sha256 · O3 STORE_A.sealed_sha256 · O3 options_error
+     O4 identity 의 MANIFEST · S2 J_Vs 의 까닭 · S2 planned_units · S2 ρ 미실행의 까닭 · S2 중지는 마지막 줄에만 · S4 first_unit
+     S4 n_tasks · S4 task_ids · S4 task_unit · S4 wave · S4 worker_assignment · S4 줄 수
+     S5 objective · S5 region · S5 row · S5 run_id · S5 seed · S5 unit
+     S5 unit 집합 · S5 worker · S5 x0 · S6 start_fixed · S6 start_moved_any · S6 start_projected
+     S6 관측한 행의 까닭 null · S6 평가 수의 형 · S6 형 · S7 partial 은 dict · S7 부분: start_fixed · S7 부분: start_moved
+     S7 부분: start_moved_any · S7 부분: start_projected · S7 부분: x_first = x_base · S7 부분: 관측한 행의 까닭 null · S7 부분: 평가 0 은 x_first null · S7 부분: 평가 0 은 까닭 있음
+     S7 부분: 평가 수의 형 · S7 부분: 형 · S7 항목의 작업이 계획에 · S7 행의 상태 · S8 인계 unit 완료 128
+E. 작은 unit 표가 놓치는 계획의 오류 — 잘못 읽는 판정기 둘을 작은 표 (11) 와 전체 표 (77) 에서 바른 계획과 견줌
+  A2 에 A0 의 배열을 씀: 다른 작업 — 작은 표 0 / 1280 · 전체 표 1408 / 7040
+  셀 번호를 마지막 한 글자로 읽음: 다른 작업 — 작은 표 0 / 1280 · 전체 표 640 / 7040

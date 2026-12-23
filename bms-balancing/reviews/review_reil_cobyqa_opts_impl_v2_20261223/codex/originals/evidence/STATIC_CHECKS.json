@@ -1,0 +1,880 @@
+{
+  "role": "Independent text, byte and arithmetic checks. No candidate or evidence code executed. Predicted exceptions only.",
+  "pins": {
+    "scripts/reil_c4a_env_gate.py": {
+      "line": 51,
+      "bytes": 21268,
+      "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+      "compared_digits": 64
+    },
+    "scripts/reil_c4_env_reseal_check.py": {
+      "line": 51,
+      "bytes": 35438,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+      "compared_digits": 64
+    },
+    "degradation-degeneracy/tools/env_profile.py": {
+      "line": 51,
+      "bytes": 22333,
+      "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
+      "compared_digits": 64
+    },
+    "scripts/reil_c6_profile.py": {
+      "line": 57,
+      "bytes": 15915,
+      "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+      "compared_digits": 8
+    },
+    "scripts/reil_c5_pilot.py": {
+      "line": 57,
+      "bytes": 47164,
+      "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6",
+      "compared_digits": 8
+    },
+    "scripts/reil_c4_e3a.py": {
+      "line": 57,
+      "bytes": 32311,
+      "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3",
+      "compared_digits": 8
+    },
+    "scripts/reil_c4_h.py": {
+      "line": 57,
+      "bytes": 72864,
+      "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a",
+      "compared_digits": 8
+    },
+    "scripts/reil_c4_hb.py": {
+      "line": 57,
+      "bytes": 85307,
+      "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d",
+      "compared_digits": 8
+    },
+    "scripts/reil_c4a_run.py": {
+      "line": 57,
+      "bytes": 137867,
+      "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d",
+      "compared_digits": 8
+    },
+    "scripts/reil_c4a_launch.py": {
+      "line": 57,
+      "bytes": 74614,
+      "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d",
+      "compared_digits": 8
+    },
+    "tests/test_c4a_callcount.py": {
+      "line": 59,
+      "bytes": 55035,
+      "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433",
+      "compared_digits": 8
+    },
+    "tests/test_reil_c4a.py": {
+      "line": 59,
+      "bytes": 99114,
+      "sha256": "1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d",
+      "compared_digits": 8
+    },
+    "tests/test_reil_c4_0b2.py": {
+      "line": 59,
+      "bytes": 55375,
+      "sha256": "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984",
+      "compared_digits": 8
+    },
+    "tests/test_reil_c5_pilot.py": {
+      "line": 59,
+      "bytes": 24574,
+      "sha256": "2375c41d82e910ed50702f4a03a27c6f9152ff8a2d1b5f2cec0203ac5a734bac",
+      "compared_digits": 8
+    },
+    "tests/test_reil_c6_profile.py": {
+      "line": 59,
+      "bytes": 8776,
+      "sha256": "628dc45581c5f3ca9c970ff4d26969fa73189fa78a8d0eb018987a6bd5549be1",
+      "compared_digits": 8
+    },
+    "reil_c6_rebuild_20261124/MANIFEST.json": {
+      "line": 52,
+      "bytes": 954,
+      "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+      "compared_digits": 64
+    },
+    "evidence/reil_opts2_impl_request_20261223/expected_v2_COBYQA_OPTIONS.json": {
+      "bytes": 2924,
+      "sha256": "c678341e71db1818379304dbc0fde9e517643f9e4dddf97ebd48f3188478acff"
+    },
+    "evidence/reil_opts2_impl_request_20261223/expected_v2_MANIFEST.json": {
+      "bytes": 954,
+      "sha256": "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473"
+    }
+  },
+  "ledger_map": [
+    {
+      "row": 1,
+      "ledger_line": 5679,
+      "request_line": 545,
+      "topic": "판정",
+      "addressed_at": "AE1 — 이 문서",
+      "codex": []
+    },
+    {
+      "row": 2,
+      "ledger_line": 5680,
+      "request_line": 546,
+      "topic": "설계의 뼈대 (예측식 · `AD3` · 셈 · 사전 등록)",
+      "addressed_at": "그대로 (§4-1 – §4-3)",
+      "codex": []
+    },
+    {
+      "row": 3,
+      "ledger_line": 5681,
+      "request_line": 547,
+      "topic": "**C5 시험의 급종료** — `tests/test_reil_c5_pilot.py:46` 이 계산 도중 `os._exit(7)`",
+      "addressed_at": "AE2 — §6-2 의 두 줄 · 줄어드는 것과 신호 수를 적음",
+      "codex": [
+        "CJ-IF1"
+      ]
+    },
+    {
+      "row": 4,
+      "ledger_line": 5682,
+      "request_line": 548,
+      "topic": "**평가 0 인 행의 기존 시험** (T17 · `tests/test_reil_c4a.py:1462`)",
+      "addressed_at": "§6-2 의 T17 줄 · §4-5 의 '세는 수'",
+      "codex": [
+        "CJ-B6"
+      ]
+    },
+    {
+      "row": 5,
+      "ledger_line": 5683,
+      "request_line": 549,
+      "topic": "**판정기 자신의 파일 이름 목록 둘** (v3 :94–98)",
+      "addressed_at": "§4-7 첫 항목 · §5 · `test_f2_frame_lists_agree`",
+      "codex": [
+        "CJ-B3"
+      ]
+    },
+    {
+      "row": 6,
+      "ledger_line": 5684,
+      "request_line": 550,
+      "topic": "**두 작업의 번호와 시작점 묶음을 맞바꾼 기록**",
+      "addressed_at": "§4-7 의 3–5 · T5 `pair_swap` 등 · §3-3 의 실제 기록 대조",
+      "codex": [
+        "CJ-B1"
+      ]
+    },
+    {
+      "row": 7,
+      "ledger_line": 5685,
+      "request_line": 551,
+      "topic": "**봉인 안쪽 파일의 바이트**",
+      "addressed_at": "§4-7 의 1 과 옵션 표 · `box_file` · `npy_file` · `options_file`",
+      "codex": [
+        "CJ-B1"
+      ]
+    },
+    {
+      "row": 8,
+      "ledger_line": 5686,
+      "request_line": 552,
+      "topic": "**구조 중지의 부분 기록** 의 시작점",
+      "addressed_at": "§4-5 의 P3 · §4-7 의 7 · T5 의 부분 기록 경우",
+      "codex": [
+        "CJ-B2"
+      ]
+    },
+    {
+      "row": 9,
+      "ledger_line": 5687,
+      "request_line": 553,
+      "topic": "평가 0 인 행의 갈래 · 본 행 / 관측 일치 / 미관측을 나눠 세기",
+      "addressed_at": "§4-5 의 표와 '세는 수' · §4-7 의 6 · 8",
+      "codex": [
+        "CJ-B6"
+      ]
+    },
+    {
+      "row": 10,
+      "ledger_line": 5688,
+      "request_line": 554,
+      "topic": "**행의 순서** — `ROWS_A` 는 실행 순, `STORE_A` 는 이름순",
+      "addressed_at": "§4-7 의 5 · `complete` (뒤 wave 가 있는 정상 폴더) · `row_order_in_unit`",
+      "codex": [
+        "CJ-B3"
+      ]
+    },
+    {
+      "row": 11,
+      "ledger_line": 5689,
+      "request_line": 555,
+      "topic": "판정기 시험의 정상 기준 · 중앙에서 시작하는 행",
+      "addressed_at": "§6-1 '바탕 폴더' · 항목 17 을 이름으로 단언 · 거부는 걸린 번호까지 단언 · 중앙은 따로",
+      "codex": [
+        "CJ-B3"
+      ]
+    },
+    {
+      "row": 12,
+      "ledger_line": 5690,
+      "request_line": 556,
+      "topic": "옵션 항목이 견줄 칸",
+      "addressed_at": "§4-7 의 옵션 표 · `one_value_everywhere` 등 15 경우",
+      "codex": []
+    },
+    {
+      "row": 13,
+      "ledger_line": 5691,
+      "request_line": 557,
+      "topic": "**첫 호출 기록의 시험** — 덮어쓰기 · 같은 버퍼 보관 · 예측 베끼기를 못 잡음",
+      "addressed_at": "§4-4 의 코드 · T2 의 네 시험",
+      "codex": [
+        "CJ-B4"
+      ]
+    },
+    {
+      "row": 14,
+      "ledger_line": 5692,
+      "request_line": 558,
+      "topic": "갈래 문턱과 고정 폭의 '같음 · 양옆'",
+      "addressed_at": "T3 의 두 시험 (기대값은 §3-3)",
+      "codex": [
+        "CJ-B4"
+      ]
+    },
+    {
+      "row": 15,
+      "ledger_line": 5693,
+      "request_line": 559,
+      "topic": "**봉인을 만드는 합성 호출에만 옛 반경이 남는 경우**",
+      "addressed_at": "§4-1 · `test_t06_the_synthetic_call_uses_the_generation`",
+      "codex": [
+        "CJ-B5"
+      ]
+    },
+    {
+      "row": 16,
+      "ledger_line": 5694,
+      "request_line": 560,
+      "topic": "건조 진입점 둘과 `DRY_OPTIONS` 의 세대",
+      "addressed_at": "§4-6 · T6 의 두 시험",
+      "codex": [
+        "CJ-B5"
+      ]
+    },
+    {
+      "row": 17,
+      "ledger_line": 5695,
+      "request_line": 561,
+      "topic": "RED 의 예외 종류가 대역 오류의 자리에 달림",
+      "addressed_at": "§7-1 의 M1 ② 와 M3 의 비교 · T7 의 출처 고정",
+      "codex": [
+        "CJ-IF2"
+      ]
+    },
+    {
+      "row": 18,
+      "ledger_line": 5696,
+      "request_line": 562,
+      "topic": "끝에서 옵션을 다시 읽을 때의 예외 (`_finish_a` · §5 표에 없음)",
+      "addressed_at": "§4-5 '끝의 다시 읽기' · §5 · `test_f7_options_read_again_at_the_end`",
+      "codex": []
+    },
+    {
+      "row": 19,
+      "ledger_line": 5697,
+      "request_line": 563,
+      "topic": "옵션 메타 · 식별 함수의 거부 조건",
+      "addressed_at": "§4-5 의 네 조건 · §4-6 · T6 의 두 시험",
+      "codex": []
+    },
+    {
+      "row": 20,
+      "ledger_line": 5698,
+      "request_line": 564,
+      "topic": "`_run_local` 의 순서와 예외 감싸기",
+      "addressed_at": "§4-4 의 코드 · 감싸기는 시험으로 고정",
+      "codex": []
+    },
+    {
+      "row": 21,
+      "ledger_line": 5699,
+      "request_line": 565,
+      "topic": "행 무결성의 형 검사 · T5 의 변조 대상 · `_done` 의 계산 · `test_b0_1` 의 네 번째 좌표",
+      "addressed_at": "§4-5 '형' · §6-2 의 `_done` · `test_b0_1` · T5 는 `x_first` · `x_base` 를 바꾼다",
+      "codex": []
+    },
+    {
+      "row": 22,
+      "ledger_line": 5700,
+      "request_line": 566,
+      "topic": "**격리 자식의 `-B`**",
+      "addressed_at": "AE3 — §6-2 · §6-3 의 허용표",
+      "codex": [
+        "CJ-B7"
+      ]
+    },
+    {
+      "row": 23,
+      "ledger_line": 5701,
+      "request_line": 567,
+      "topic": "게이트 앞의 고정 식별 확인",
+      "addressed_at": "§7-2 의 순서와 분류 표",
+      "codex": [
+        "CJ-B7"
+      ]
+    },
+    {
+      "row": 24,
+      "ledger_line": 5702,
+      "request_line": 568,
+      "topic": "**GREEN 이 전체 시험을 돌았다는 증거**",
+      "addressed_at": "§7-1 의 M1 ① · M2 · §8 의 2 · 6 · 7",
+      "codex": [
+        "CJ-B8"
+      ]
+    },
+    {
+      "row": 25,
+      "ledger_line": 5703,
+      "request_line": 569,
+      "topic": "개발 실행의 기록 분리 · 횟수와 시간 다시 세기",
+      "addressed_at": "AE4 — §7-3 · §8 의 9",
+      "codex": [
+        "CJ-B8"
+      ]
+    },
+    {
+      "row": 26,
+      "ledger_line": 5704,
+      "request_line": 570,
+      "topic": "§9 의 4 \"1 ULP\"",
+      "addressed_at": "§9 의 4 · T8",
+      "codex": [
+        "CJ-N1"
+      ]
+    },
+    {
+      "row": 27,
+      "ledger_line": 5705,
+      "request_line": 571,
+      "topic": "첫 반경 ≥ 마지막 반경의 전제 · 부동소수 이웃 값의 예",
+      "addressed_at": "§4-3 의 두 항목",
+      "codex": []
+    },
+    {
+      "row": 28,
+      "ledger_line": 5706,
+      "request_line": 572,
+      "topic": "계수기 별칭 검사의 범위 · `implementation_basis` 의 꼴 · `AD2` 와 §6-3 의 교차 참조",
+      "addressed_at": "§9 의 12 · §4-5 의 `opts_path` · §12 의 `AD2`",
+      "codex": []
+    }
+  ],
+  "gate_log": {
+    "rc": 0,
+    "checks": [
+      "deb",
+      "installed",
+      "interpreter",
+      "libc",
+      "pins",
+      "records",
+      "seal",
+      "unlisted"
+    ],
+    "ok": true,
+    "problems": 0
+  },
+  "new_tests": [
+    {
+      "line": 331,
+      "name": "test_t01_sealed_starts_have_the_registered_counts",
+      "params": 2,
+      "k1_total": 0
+    },
+    {
+      "line": 332,
+      "name": "test_t02_the_first_fun_argument_equals_the_prediction",
+      "params": 4,
+      "k1_total": 256
+    },
+    {
+      "line": 333,
+      "name": "test_t02_branch_values_and_their_neighbours",
+      "params": 2,
+      "k1_total": 112
+    },
+    {
+      "line": 334,
+      "name": "test_t02_a_reused_buffer_and_later_calls_keep_the_first_point",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 335,
+      "name": "test_t02_a_failed_first_progress_notice_keeps_x_first",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 336,
+      "name": "test_t03_one_dimension_keeps_more_than_three_images",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 337,
+      "name": "test_t03_thresholds_and_their_neighbours",
+      "params": 4,
+      "k1_total": 0
+    },
+    {
+      "line": 338,
+      "name": "test_t03_fixed_width_is_strict",
+      "params": 3,
+      "k1_total": 0
+    },
+    {
+      "line": 339,
+      "name": "test_t04_three_and_four_dimensions",
+      "params": 2,
+      "k1_total": 0
+    },
+    {
+      "line": 340,
+      "name": "test_t04_clip_replacement_projection_and_fixed_stay_apart",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 341,
+      "name": "test_t05_row_integrity",
+      "params": 25,
+      "k1_total": 0
+    },
+    {
+      "line": 342,
+      "name": "test_t05_structural_partials_are_mapped",
+      "params": 6,
+      "k1_total": 0
+    },
+    {
+      "line": 343,
+      "name": "test_t05_judge_accepts_normal_folders",
+      "params": 6,
+      "k1_total": 0
+    },
+    {
+      "line": 344,
+      "name": "test_t05_judge_start_match_refuses",
+      "params": 26,
+      "k1_total": 0
+    },
+    {
+      "line": 345,
+      "name": "test_t05_judge_without_checked_rows",
+      "params": 2,
+      "k1_total": 0
+    },
+    {
+      "line": 346,
+      "name": "test_t05_judge_center_row_needs_the_options_item",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 347,
+      "name": "test_t06_front_identity",
+      "params": 9,
+      "k1_total": 0
+    },
+    {
+      "line": 348,
+      "name": "test_t06_c5_identity_needs_explicit_options",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 349,
+      "name": "test_t06_back_check",
+      "params": 8,
+      "k1_total": 0
+    },
+    {
+      "line": 350,
+      "name": "test_t06_prepare_a_passes_the_generation",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 351,
+      "name": "test_t06_dry_entries_pass_the_generation",
+      "params": 2,
+      "k1_total": 0
+    },
+    {
+      "line": 352,
+      "name": "test_t06_the_synthetic_call_uses_the_generation",
+      "params": 2,
+      "k1_total": 0
+    },
+    {
+      "line": 353,
+      "name": "test_t06_dry_options_are_fixed",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 354,
+      "name": "test_t06_minimize_receives_the_recorded_options",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 355,
+      "name": "test_t06_judge_options_binding_refuses",
+      "params": 15,
+      "k1_total": 0
+    },
+    {
+      "line": 356,
+      "name": "test_t07_first_call_error_keeps_x_first",
+      "params": 1,
+      "k1_total": 1
+    },
+    {
+      "line": 357,
+      "name": "test_t07_no_call_is_recorded_as_unobserved",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 358,
+      "name": "test_t07_a_structural_error_before_any_call",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 359,
+      "name": "test_t07_structural_partial_keeps_x_first",
+      "params": 1,
+      "k1_total": 1
+    },
+    {
+      "line": 360,
+      "name": "test_t07_a_partly_fixed_box",
+      "params": 1,
+      "k1_total": 1
+    },
+    {
+      "line": 361,
+      "name": "test_t07_unsupported_inputs_are_refused",
+      "params": 6,
+      "k1_total": 0
+    },
+    {
+      "line": 362,
+      "name": "test_t07_an_unsupported_input_stops_with_a_partial",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 363,
+      "name": "test_t08_exact_bounds_and_round_trips_are_not_moves",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 364,
+      "name": "test_f1_the_candidate_seal_is_the_registered_one",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 365,
+      "name": "test_f2_pinned_constants_match_the_committed_files",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 366,
+      "name": "test_f2_frame_lists_agree",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 367,
+      "name": "test_f3_outer_v4_is_outer_v3_except_for_names",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 368,
+      "name": "test_f4_judge_v4_keeps_the_old_items",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 369,
+      "name": "test_f5_the_old_generation_is_kept",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 370,
+      "name": "test_f6_implementation_requests_are_not_execution_requests",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 371,
+      "name": "test_f7_store_and_end_record_carry_the_options",
+      "params": 1,
+      "k1_total": 0
+    },
+    {
+      "line": 372,
+      "name": "test_f7_options_read_again_at_the_end",
+      "params": 2,
+      "k1_total": 0
+    },
+    {
+      "line": 373,
+      "name": "test_f8_the_judge_unit_table_matches_the_plan",
+      "params": 1,
+      "k1_total": 0
+    }
+  ],
+  "added_files": {
+    "tests/test_reil_c5_pilot.py": {
+      "test_01_exact_residuals_are_rationals_and_the_tolerance_is_inclusive": 1,
+      "test_01_witness_priority_and_nonfinite": 1,
+      "test_01_termination_classes_keep_converged_budget_and_others_apart": 1,
+      "test_02_util_error_during_optimization_is_a_local_solver_error_counted_with_the_failing_call": 1,
+      "test_02_an_error_inside_scipy_outside_the_objective_is_local_with_optimizer_origin": 1,
+      "test_02_structural_errors_from_util_stop_the_pilot": 3,
+      "test_02_an_error_in_our_own_wrapper_is_structural": 1,
+      "test_02_a_reeval_error_keeps_the_returned_point_and_is_its_own_reason": 1,
+      "test_02_unknown_option_warning_is_fail_closed": 1,
+      "test_02_classification_table_without_running_a_solver": 1,
+      "test_03_nonfinite_is_passed_through_unchanged_and_counted": 1,
+      "test_04_all_runs_complete_without_a_global_stop": 1,
+      "test_04_a_stop_before_start_leaves_every_run_not_started": 1,
+      "test_04_the_measurement_boundary_interrupts_and_keeps_what_was_secured": 1,
+      "test_04_returned_but_not_reevaluated_is_its_own_state_and_keeps_the_point": 1,
+      "test_04_record_deadline_or_write_failure_is_record_incomplete_and_keeps_written_files": 1,
+      "test_05_global_stops_end_only_owned_workers": 7,
+      "test_06_identity_passes_without_computation_and_leaves_the_full_check_not_run": 1,
+      "test_06_identity_tampering_is_refused": 6,
+      "test_06_options_equal_the_sealed_c6_table_and_a_change_is_named": 1,
+      "test_06_pilot_arrays_are_compared_byte_for_byte_with_the_seal": 1,
+      "test_06_run_plan_is_fixed_by_run_number_and_bad_starts_are_refused": 1,
+      "test_07_git_state_records_head_and_raw_porcelain_and_own_output_is_split": 1,
+      "test_07_a_source_change_during_the_run_is_detected": 1,
+      "test_08_runs_and_reeval_use_fresh_deep_copies_and_the_original_is_unchanged": 1,
+      "test_09_summary_partitions_every_run_and_keeps_censored_apart": 1,
+      "test_10_data_paths_are_refused_in_this_stage": 1,
+      "test_10_fixture_starts_are_four_points_in_the_box_and_deterministic": 1,
+      "test_10_the_cell_rule_picks_row_1_from_the_p0_result_and_refuses_another": 1,
+      "test_10_the_preserved_util_copy_loads_by_path_after_its_sha_and_static_check": 1
+    },
+    "tests/test_reil_c6_profile.py": {
+      "test_explained_collision_outside_site_packages_is_recorded_not_fatal": 1,
+      "test_without_dist_identity_even_the_known_license_collision_is_fatal": 1,
+      "test_an_executable_outside_site_packages_is_fatal_even_when_another_record_matches_the_disk": 1,
+      "test_the_same_license_with_another_version_or_record_is_fatal": 4,
+      "test_the_reversed_direction_is_fatal": 1,
+      "test_other_spellings_of_the_path_are_fatal": 3,
+      "test_a_third_claimant_is_fatal": 1,
+      "test_mismatch_inside_site_packages_is_fatal_even_when_another_record_matches_the_disk": 1,
+      "test_outside_mismatch_without_another_claimant_is_fatal": 1,
+      "test_outside_collision_whose_disk_bytes_match_no_claimant_is_fatal": 1,
+      "test_check_passes_on_unchanged_seal_next_to_the_human_records": 1,
+      "test_check_fails_when_sealed_bytes_differ_from_a_fresh_emit_even_with_a_consistent_manifest": 1,
+      "test_check_fails_when_a_manifest_entry_is_dropped": 1,
+      "test_check_fails_on_an_unexpected_extra_file": 1,
+      "test_emit_leaves_no_manifest_when_cobyqa_is_not_accepted": 1
+    }
+  },
+  "old_collection": {
+    "source": "evidence/reil_c4a_impl_20261208/b1/calls/NODEIDS_A.txt",
+    "sha256": "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378",
+    "by_file": {
+      "tests/test_c4a_callcount.py": 42,
+      "tests/test_reil_c4_0a.py": 26,
+      "tests/test_reil_c4_0a_fix.py": 14,
+      "tests/test_reil_c4_0b1.py": 51,
+      "tests/test_reil_c4_0b1_fix.py": 15,
+      "tests/test_reil_c4_0b1_fix2.py": 5,
+      "tests/test_reil_c4_0b2.py": 43,
+      "tests/test_reil_c4_0b2_fix.py": 5,
+      "tests/test_reil_c4e.py": 21,
+      "tests/test_reil_c4e1_launch.py": 33,
+      "tests/test_reil_c4e_fix.py": 6,
+      "tests/test_reil_c4a.py": 91
+    }
+  },
+  "green_expected": 566,
+  "red_expected": 390,
+  "red_if_table_holds": {
+    "AttributeError": 39,
+    "KeyError": 23,
+    "AssertionError": 32,
+    "pass_expected": 237,
+    "FileNotFoundError": 55,
+    "TypeError": 4
+  },
+  "k1_new": 371,
+  "ae3_in_memory": {
+    "lines": [
+      38,
+      44,
+      179,
+      197,
+      256,
+      275,
+      541,
+      599,
+      643,
+      729
+    ],
+    "bytes": 55095,
+    "sha256": "60b3e4aa60b7ae1f3a07d6ef6ea7588d56b5fa60a841f5661089e1ca820643da",
+    "script_d_bytes": 204,
+    "script_d_sha256": "9937e96f14c16f182833e4cb9878030347754f7566e66b4d499f20f5436ca99c"
+  },
+  "scipy_local_text": {
+    "root": "D:/codex_reviewdeps_20260820/scipy",
+    "installed": "scipy-1.18.0.dist-info",
+    "core": "_external/cobyqa",
+    "hash": "SHA-256 after CRLF to LF. Selected line numbers only for full matches. Eight-digit prefix alone excluded.",
+    "files": [
+      {
+        "file": "framework.py",
+        "bytes": 40140,
+        "lf_sha": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+        "target": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+        "prefix_matches": true,
+        "full_match": true,
+        "lines": [
+          74,
+          146,
+          158,
+          164,
+          554,
+          589,
+          687,
+          810,
+          1109,
+          1110,
+          1164,
+          1174,
+          1197
+        ]
+      },
+      {
+        "file": "models.py",
+        "bytes": 52225,
+        "lf_sha": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+        "target": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+        "prefix_matches": true,
+        "full_match": true,
+        "lines": [
+          35,
+          46,
+          48,
+          52,
+          53,
+          59,
+          63,
+          64,
+          156,
+          172,
+          298
+        ]
+      },
+      {
+        "file": "main.py",
+        "bytes": 59033,
+        "lf_sha": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+        "target": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+        "prefix_matches": true,
+        "full_match": true,
+        "lines": [
+          881
+        ]
+      },
+      {
+        "file": "utils/math.py",
+        "bytes": 1688,
+        "lf_sha": "6de4fe4e26f8d5325665e7239ca8527eee1fa0e2cb6879568f909cc9185d4a5e",
+        "target": "6de4fe4e",
+        "prefix_matches": true,
+        "full_match": false,
+        "lines": []
+      },
+      {
+        "file": "optimize/_minimize.py",
+        "bytes": 54249,
+        "lf_sha": "6b20ec664e77e2f8f7d725eba541c3765ca9037e9d759b18627da9bdf8933ca6",
+        "target": "5afd3ecb",
+        "prefix_matches": false,
+        "full_match": false,
+        "lines": []
+      },
+      {
+        "file": "problem.py",
+        "bytes": 41499,
+        "lf_sha": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+        "target": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+        "prefix_matches": true,
+        "full_match": true,
+        "lines": [
+          54,
+          124,
+          125,
+          151,
+          163,
+          407,
+          691,
+          695,
+          699,
+          700,
+          706,
+          710,
+          713,
+          717,
+          720,
+          722,
+          736,
+          745,
+          751,
+          759,
+          761,
+          778,
+          932,
+          1145,
+          1146
+        ]
+      },
+      {
+        "file": "settings.py",
+        "bytes": 3958,
+        "lf_sha": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+        "target": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+        "prefix_matches": true,
+        "full_match": true,
+        "lines": []
+      },
+      {
+        "file": "optimize/_cobyqa_py.py",
+        "bytes": 2999,
+        "lf_sha": "aa641fb3ad83d0b6259fc6c258aa5392e8f0349ab36db707fba32f76b2cc2448",
+        "target": "ff37a382",
+        "prefix_matches": false,
+        "full_match": false,
+        "lines": []
+      }
+    ]
+  }
+}

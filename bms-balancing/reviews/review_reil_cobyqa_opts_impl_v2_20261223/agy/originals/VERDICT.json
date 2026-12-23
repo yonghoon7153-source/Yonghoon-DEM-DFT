@@ -1,0 +1,249 @@
+{
+  "schema": "agy-independent-review-verdict-v2",
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v2",
+  "stage": "2b_static_design_review_v2",
+  "reviewer": "AGY",
+  "reasoning_strength": "XHigh",
+  "verdict": "ACCEPT_IF",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "481c0bb2bcd8c575c96e280f82de9387f4227a2a",
+  "root_tree": "ea15185031be6203a89522b105bde92399b27637",
+  "line_number_baseline_commit": "272b4f7eb2fbdffcf3f265b229af4d629b835c37",
+  "target_request_path": "bms-balancing/docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md",
+  "target_request_bytes": 87188,
+  "target_request_sha256": "de3c74f3fe02e5f602c5d95323eb04a82e2f7699e0588e47f915c6d6104e79ad",
+  "offline_bundle": {
+    "filename": "REIL-COBYQA-OPTS-IMPL-v2_offline_481c0bb.zip",
+    "bytes": 4623837,
+    "sha256": "a6501aa92496af78690b8ca1e95ee20eee0c6c5591bfd5593e42646a790d97c7",
+    "checks_1_to_4_ok": true,
+    "trees_verified": 23,
+    "files_verified": 137,
+    "local_git_root_tree_match": true
+  },
+  "counts": {
+    "v1_agy_total": 8,
+    "v1_agy_closed": 8,
+    "v1_agy_partial": 0,
+    "v1_agy_open": 0,
+    "blocking": 0,
+    "conditional": 2,
+    "nonblocking": 3,
+    "new_findings_total": 5
+  },
+  "v1_agy_closures": {
+    "CJ-IF1": {
+      "status": "CLOSED",
+      "table_rows": [
+        3
+      ],
+      "note": "AE2 채택 · test_reil_c5_pilot.py:46 SIGKILL 전환 및 :301-305 단언 추가"
+    },
+    "CJ-IF2": {
+      "status": "CLOSED",
+      "table_rows": [
+        4,
+        21
+      ],
+      "note": "test_reil_c4a.py:1462 수정 · _done 로컬 계산 · test_b0_1 1-ULP 구분 반영"
+    },
+    "CJ-IF3": {
+      "status": "CLOSED",
+      "table_rows": [
+        5,
+        7,
+        8,
+        9,
+        12
+      ],
+      "note": "판정기 v4 FRAME 목록 · 봉인 내부 해시 · 부분 기록 · 0평가 분기 · 옵션 6규칙 반영 (신규 v2 세부는 CK-IF1/CK-IF2로 분리)"
+    },
+    "CJ-IF4": {
+      "status": "CLOSED",
+      "table_rows": [
+        13,
+        18,
+        19,
+        20,
+        21
+      ],
+      "note": "_finish_a 끝 재읽기 · options_meta_a 4조건 · _run_local 순서/전용 표지/래핑 T7 · row_integrity_a 엄격 형 검사 반영"
+    },
+    "CJ-N1": {
+      "status": "CLOSED",
+      "table_rows": [
+        22,
+        23,
+        25
+      ],
+      "note": "AE3 -B · §7-2 -p no:cacheprovider/네 식별/문제 목록 · AE4 개발 실행 캐시 분리 반영"
+    },
+    "CJ-N2": {
+      "status": "CLOSED",
+      "table_rows": [
+        28
+      ],
+      "note": "§9(12) c4a_callcount.py:84 _TARGET 별칭 검사 제외 범위 명시"
+    },
+    "CJ-N3": {
+      "status": "CLOSED",
+      "table_rows": [
+        27
+      ],
+      "note": "§4-3 main.py:983-988 반경 전제 및 AD3 이웃값 2건 명시"
+    },
+    "CJ-N4": {
+      "status": "CLOSED",
+      "table_rows": [
+        28
+      ],
+      "note": "§4-5 implementation_basis.opts_path 및 §12 AD2 교차 참조 반영"
+    }
+  },
+  "questions": {
+    "Q1": "전역 중지·EXCEEDED_900·J_D 분모 부재·last_wave_not_started·고정 입력 자료 관문 모두 정상 실행 오거부 없음 확인; 단 NaN 포함 structural_partial의 _canon 비교와 supervise_called=False 줄의 structural 키 부재 처리를 §4-5/§4-7에 명시 필요(CK-IF2).",
+    "Q2": "§9(7) 외 큰 사각지대는 없으나 partial 안의 신원 키(task_id/run_id/unit/x0) 계획 대조(CK-IF2), waves==0 예외의 not_run/prep_exceeded 확인 및 options_binding 규칙 3의 키 집합·options_error 키 존재 확인(CK-N1) 보강 권장.",
+    "Q3": "reil_c4_monitor.py(worker_loop:157-160, _states:165-177) 반환 꼴과 기본 일치; 단 reil_c4_h.py:854 fun=NaN 보존 때문에 파이썬 ==는 정상 partial을 오거부하므로 _canon 비교 필요, supervise_called=False 줄에 structural 키 없음도 규칙 7에 반영 필요(CK-IF2).",
+    "Q4": "대부분 격리 성립하나 partial_x_base_and_x_first_changed·partial_no_call_with_value 및 one_partial에서 SUPERVISOR_A.jsonl structural[].partial을 함께 바꾸지 않으면 규칙 7a가 7b 누락을 가리거나 one_partial에서 start_match도 거짓이 되어 M8 실패(CK-IF1).",
+    "Q5": "15개 시험·17개 스크립트 전수 대조 결과 §6-2 누락으로 깨질 기존 시험 0건(AE2/AE3 모두 c4a_callcount.py 호환); test_t06_front_identity RED만 M1 확정 시 실제 호출 형태(AttributeError vs TypeError) 일치 확인 권장(CK-N2).",
+    "Q6": "§7-2 무효·보류·rc 2 구분은 원장 §208과 100% 일치하며 §7-3(AE4) 재계수도 정직한 실행기 운영 하에 견고함; run_stage.py에서 게이트 kind·8검사명 확인 및 미시작 크래시 폴더 상한 산정·단조 시계·fsync 권장(CK-N3).",
+    "Q7": "원장 §211 표 28줄과 [A] v1 지적 8건 모두 v2에 반영되어 닫힘(미닫힘 0건).",
+    "Q8": "§12 AD1·AD2·AD3·AD5 권고와 단서 모두 반대 없음(전부 지지)."
+  },
+  "claims": {
+    "L1": {
+      "status": "VERIFIED",
+      "korean_status": "확인함",
+      "basis": "원장 §211 28줄 ↔ 요청서 v2 §11 (가) 28줄 및 본문 각 절 1:1 대조 완료([A] 8/8 닫힘, [C] 11/11 반영 확인)."
+    },
+    "L2": {
+      "status": "VERIFIED_ON_20261208_CODE_NOT_RUN",
+      "korean_status": "확인함 (실제 기록 대조) / 판정기 코드 미구현·시작점 칸 미포함 확인 못 함",
+      "basis": "표준 라이브러리 독립 재현: 2026-12-08 unit 77·미실행 22(J_Vs ENDPOINT_GATE)·wave 12·행 7,040 어긋남 0, ROWS_A==STORE_A(계획순), 이름순 대비 6,656/7,040 차이, J0 22/22 일치. 판정기 v4 미구현·시작점 7칸은 v1 기록에 없음."
+    },
+    "L3": {
+      "status": "DESIGN_VERIFIED_MINOR_TIGHTENING",
+      "korean_status": "설계·계산 확인함 / 국소 보완 2건(CK-IF1, CK-IF2) · 실행은 확인 못 함",
+      "basis": "§4-7·§9(7)·design_calc_v2·reil_c4_hb·reil_c4a_run 대조. 맞바꿈/숨김 탐지와 §9(7) 한계는 타당하나 partial 신원 키 및 NaN-안전 비교(CK-IF2), waves==0 not_run(CK-N1) 보완 권장. 실행 미확인."
+    },
+    "L4": {
+      "status": "VERIFIED",
+      "korean_status": "확인함 (수정 자리 누락 0 · 옛 경로 보존 확인)",
+      "basis": "17스크립트·15시험·v3 초안 3파일 전수 심볼 스캔: §5·§6-2 누락 0, 옛 경로(C5·C4-E·mutation_proof) v1 보존, AE3 10줄 -B 바이트(55,095 B 60b3e4aa…)·SCRIPT_D(204 B 9937e96f…) 일치."
+    },
+    "L5": {
+      "status": "COUNTS_VERIFIED_TEST_SPEC_COND_NOT_RUN",
+      "korean_status": "설계 수량 확인함 / 규칙 7·one_partial 동기화 보완 필요(CK-IF1) · 실행은 확인 못 함",
+      "basis": "43함수·151이름·K1 371·전체 566(352+151+43+20)·RED 390 AST/NODEIDS_A 대조 일치; 단 CK-IF1 미반영 시 규칙 7a가 7b 누락을 가리거나 one_partial이 M8에서 실패. 실제 RED/GREEN 미실행."
+    },
+    "L6": {
+      "status": "DESIGN_VERIFIED_NOT_RUN",
+      "korean_status": "§208·AE4 설계 합치 확인함 / 실행은 확인 못 함",
+      "basis": "§7–§8·원장 §208·§212·reil_c4a_env_gate.py·01_gate.json 대조: 무효/보류/rc 2 3분류 및 dev/01-20 재계수 합치(CK-N3 세목 권장). 도구 미구현·미실행."
+    }
+  },
+  "findings": [
+    {
+      "id": "CK-IF1",
+      "severity": "conditional",
+      "blocking": false,
+      "pre_m1_required": true,
+      "title": "판정기 변조 시험(T5 규칙 7 · T6 one_partial/one_row)의 SUPERVISOR_A·STORE_A·ROWS_A 동시 수정 규격 누락",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:257",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:344",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:355",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:388",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:392"
+      ],
+      "fix": "M1 전 §6-1에 partial_x_base_and_x_first_changed·partial_no_call_with_value·one_partial은 STORE_A·ROWS_A·SUPERVISOR_A structural[].partial 셋을 동일 수정하고 규칙 7 시작점·무호출 경우는 reason(또는 7a/7b 분리)까지 단언하며, 규칙 6·8 및 one_row는 STORE_A·ROWS_A를 함께 수정하도록 명시.",
+      "verify": "M1 시험 코드에서 세 파일 동시 수정 및 reason 단언 확인, M8 GREEN에서 T5 26건·T6 15건 통과 확인."
+    },
+    {
+      "id": "CK-IF2",
+      "severity": "conditional",
+      "blocking": false,
+      "pre_m1_required": true,
+      "title": "§4-5 P3 · §4-7 규칙 7의 NaN 포함 structural_partial _canon 비교, supervise_called=False 처리, partial 신원 키 대조 명시",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:216",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:257",
+        "scripts/reil_c4_h.py:854-875",
+        "scripts/reil_c4_monitor.py:129-139",
+        "scripts/reil_c4_monitor.py:157-178",
+        "scripts/reil_c4a_run.py:197-216",
+        "scripts/reil_c4a_run.py:1114"
+      ],
+      "fix": "P3과 판정기 규칙 7의 partial 동등 비교를 _canon 정본 JSON 문자열 비교로 명시하고, 규칙 7에 supervise_called=False 줄 처리(structural 키 부재 + partial 0건), task_id bool/중복 금지, partial의 task_id/run_id/unit/x0 계획 대조를 명시.",
+      "verify": "NaN 포함 정상 structural_partial 및 last_wave_not_started 통과와 partial 신원 변조 거부 시험 확인."
+    },
+    {
+      "id": "CK-N1",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "title": "§4-7 규칙 8 waves==0 예외(not_run/prep_exceeded) 및 options_binding 규칙 3(options_error 키 존재·maxfev) 엄밀화",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:259",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:271",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:392"
+      ],
+      "fix": "waves==0 예외에 STORE_A.not_run=={} 및 prep_exceeded is True 추가, 규칙 3에 HEADER.options 키 집합(maxfev==2000 비-bool int) 및 null(er, 'options_error') 확인.",
+      "verify": "판정기 v4 코드 및 T5/T6 시험 확인."
+    },
+    {
+      "id": "CK-N2",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "title": "test_t06_front_identity RED 예외형 메모 및 bool_in_vector 양쪽 벡터 확인",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:347",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:384",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:390"
+      ],
+      "fix": "M1 RED 기대 목록 확정 시 test_t06_front_identity 실제 호출 예외형(AttributeError vs TypeError) 일치 확인 및 bool_in_vector의 x_base/x_first 양쪽 검증 확인.",
+      "verify": "M1 기대 목록과 M3 RED 출력 대조."
+    },
+    {
+      "id": "CK-N3",
+      "severity": "nonblocking",
+      "blocking": false,
+      "pre_m1_required": false,
+      "title": "§7-2/§7-3 run_stage.py 게이트 스키마 확인 및 개발 실행 크래시 시간 산정 세목",
+      "locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:474",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md:496",
+        "scripts/reil_c4a_env_gate.py:400-438"
+      ],
+      "fix": "run_stage.py에서 게이트 kind·8검사명 집합·tool_error 부재 확인, 개발 실행 INDEX.jsonl flush+fsync·미시작 크래시 폴더 1,800 s 산정·단조 시계 비음수/유한 경과시간 확인 반영.",
+      "verify": "M0 자가 시험 및 check_records.py 검증."
+    }
+  ],
+  "independence": {
+    "static_only": true,
+    "repo_code_executed": false,
+    "repo_code_imported": false,
+    "network_used": false,
+    "git_write_or_fetch": false,
+    "real_data_opened": false,
+    "util_lfp_opened": false,
+    "comsol_used": false,
+    "other_reviewer_outputs_read": false,
+    "post_target_commits_read": false,
+    "window_name_note": "Main prompt specifies <검토자>_REIL-COBYQA-OPTS-IMPL-v2_review.zip using the reviewer window name (AGY). Offline supplement written for another window was bundled verbatim as SUPPLEMENT_RECEIVED.txt."
+  },
+  "preserved_non_approvals": [
+    "implementation",
+    "test_execution",
+    "emit_or_check",
+    "rebuilt_env_usage",
+    "final_seal",
+    "data_restoration",
+    "phase_a_v2",
+    "c4a_execution",
+    "c4b_execution",
+    "util_lfp_reading",
+    "comsol"
+  ]
+}

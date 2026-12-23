@@ -1,0 +1,293 @@
+{
+  "scope": {
+    "A2_rows": 1408,
+    "cell_10_rows": 640,
+    "overlap": 128,
+    "basis": "Only the historical input order and unit identities. These cohorts are both absent from request line 399."
+  },
+  "flag_flip": {
+    "line": 1,
+    "completed": 5632,
+    "all_seven_equal": true,
+    "before_called_count": 12,
+    "after_called_count": 11,
+    "unchanged_post_checks": 0,
+    "end_runner_count_unchanged": true
+  },
+  "copy_type_control": {
+    "row_index": 1,
+    "key": "task_id",
+    "original": 1,
+    "other": true,
+    "ordinary_dict_equal": true,
+    "identical_type": false,
+    "qualification": "Conditional on comparing by Python == without first checking both individual types."
+  },
+  "partial_identity_example": [
+    {
+      "task_id": 0,
+      "unit": "J_V|A0|0",
+      "objective": "J_V",
+      "worker": 0,
+      "row": 0,
+      "run_id": 0,
+      "seed": 0,
+      "x0": [
+        0.8049747942946852,
+        1.0784721311181784,
+        0.4295391631964594,
+        0.663762946613133
+      ]
+    },
+    {
+      "task_id": 384,
+      "unit": "J_D|A0|0",
+      "objective": "J_D",
+      "worker": 0,
+      "row": 0,
+      "run_id": 0,
+      "seed": 0,
+      "x0": [
+        0.8049747942946852,
+        1.0784721311181784,
+        0.4295391631964594,
+        0.663762946613133
+      ]
+    }
+  ],
+  "rho": {
+    "unit": "rho|A0|0",
+    "in_prior_handoff": true,
+    "den_before": [
+      0.007361234051041796,
+      0.009931550701110079
+    ],
+    "dependency_after": 0.0,
+    "row_index": 384
+  },
+  "exact_edges": [
+    {
+      "box": "A0_their_box",
+      "axis0": 0,
+      "x": 0.6,
+      "side": -1,
+      "z": -1.0000000000000002,
+      "delta_z": 2.220446049250313e-16,
+      "back": 0.6000000000000001,
+      "ulp": 1.0
+    },
+    {
+      "box": "A0_their_box",
+      "axis0": 0,
+      "x": 1.1,
+      "side": 1,
+      "z": 0.9999999999999998,
+      "delta_z": 2.220446049250313e-16,
+      "back": 1.1,
+      "ulp": 0.0
+    },
+    {
+      "box": "A0_their_box",
+      "axis0": 1,
+      "x": 0.5,
+      "side": -1,
+      "z": -1.0,
+      "delta_z": 0.0,
+      "back": 0.5,
+      "ulp": 0.0
+    },
+    {
+      "box": "A0_their_box",
+      "axis0": 1,
+      "x": 1.1,
+      "side": 1,
+      "z": 1.0,
+      "delta_z": 0.0,
+      "back": 1.1,
+      "ulp": 0.0
+    },
+    {
+      "box": "A0_their_box",
+      "axis0": 2,
+      "x": 0.005,
+      "side": -1,
+      "z": -1.0,
+      "delta_z": 0.0,
+      "back": 0.0050000000000000044,
+      "ulp": 5.0
+    },
+    {
+      "box": "A0_their_box",
+      "axis0": 2,
+      "x": 0.5,
+      "side": 1,
+      "z": 1.0,
+      "delta_z": 0.0,
+      "back": 0.5,
+      "ulp": 0.0
+    },
+    {
+      "box": "A0_their_box",
+      "axis0": 3,
+      "x": 0.0,
+      "side": -1,
+      "z": -1.0,
+      "delta_z": 0.0,
+      "back": 0.0,
+      "ulp": 0.0
+    },
+    {
+      "box": "A0_their_box",
+      "axis0": 3,
+      "x": 1.0,
+      "side": 1,
+      "z": 1.0,
+      "delta_z": 0.0,
+      "back": 1.0,
+      "ulp": 0.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 0,
+      "x": 0.3,
+      "side": -1,
+      "z": -1.0000000000000002,
+      "delta_z": 2.220446049250313e-16,
+      "back": 0.30000000000000004,
+      "ulp": 1.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 0,
+      "x": 1.5,
+      "side": 1,
+      "z": 1.0,
+      "delta_z": 0.0,
+      "back": 1.5,
+      "ulp": 0.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 1,
+      "x": 0.3,
+      "side": -1,
+      "z": -1.0000000000000002,
+      "delta_z": 2.220446049250313e-16,
+      "back": 0.30000000000000004,
+      "ulp": 1.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 1,
+      "x": 1.5,
+      "side": 1,
+      "z": 1.0,
+      "delta_z": 0.0,
+      "back": 1.5,
+      "ulp": 0.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 2,
+      "x": -0.5,
+      "side": -1,
+      "z": -1.0,
+      "delta_z": 0.0,
+      "back": -0.5,
+      "ulp": 0.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 2,
+      "x": 1.5,
+      "side": 1,
+      "z": 1.0,
+      "delta_z": 0.0,
+      "back": 1.5,
+      "ulp": 0.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 3,
+      "x": -0.5,
+      "side": -1,
+      "z": -1.0,
+      "delta_z": 0.0,
+      "back": -0.5,
+      "ulp": 0.0
+    },
+    {
+      "box": "A1_A2_wide_box",
+      "axis0": 3,
+      "x": 1.5,
+      "side": 1,
+      "z": 1.0,
+      "delta_z": 0.0,
+      "back": 1.5,
+      "ulp": 0.0
+    }
+  ],
+  "w1": {
+    "expected_payloads": 10,
+    "unchanged": 9,
+    "changed": "COBYQA_OPTIONS.json",
+    "allowed_option_deltas_only": true,
+    "synthetic_call_record_unchanged": true,
+    "candidate_not_created": true
+  },
+  "metadata": {
+    "header": 2000,
+    "header_options": 2000,
+    "passed": "2000",
+    "illustrative_not_observed": {
+      "n_rem": 100,
+      "unit_cost": 0.02,
+      "workers": 4,
+      "budget_after_now": 750,
+      "projection_1024": 512.0,
+      "projection_2000": 1000.0,
+      "assumption": "At least eight eligible samples, no other stop or format issue, time in seconds."
+    }
+  },
+  "label": "Reviewer-side static data comparisons and arithmetic. Hypotheticals are not findings in the source historical run. No v4 judge runs.",
+  "skip_logic": [
+    {
+      "case": "J_V moved to endpoint gate",
+      "rule2": "reject because J_V must run"
+    },
+    {
+      "case": "J_D moved to data gate",
+      "rule2": "reject even if rho on same cell is withheld correctly"
+    },
+    {
+      "case": "J_D and rho both on data gate",
+      "rule2": "two independent reasons to reject, weak test for J_D alone"
+    },
+    {
+      "case": "eligible rho hidden without stop",
+      "rule2": "reject"
+    },
+    {
+      "case": "eligible rho hidden before a later stop",
+      "rule2": "reject, later stop cannot justify earlier omission"
+    },
+    {
+      "case": "eligible rho hidden after consistent invented prior stop",
+      "rule2": "indistinguishable if all relevant evidence fabricated, request section 9.7"
+    }
+  ],
+  "first_wave_stop": {
+    "case": "logical boundary only, not in historical data",
+    "waves": 1,
+    "completed": 0,
+    "partial_checked": 1,
+    "partial_n_eval": 0,
+    "partial_x_first": null,
+    "partial_note_nonempty": true,
+    "no_other_observed": true,
+    "handoff": [],
+    "global_observed_nonzero": false,
+    "every_handed_off_unit_has_observation": true,
+    "prior_plan_assumptions": "Unfinished tasks accounted for. Global stop at first wave, subsequent rho withheld. Prediction and options present."
+  }
+}

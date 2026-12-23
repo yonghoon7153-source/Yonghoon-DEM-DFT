@@ -1,0 +1,83 @@
+읽은 파일
+  docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md · 87,188 B · de3c74f3fe02e5f602c5d95323eb04a82e2f7699e0588e47f915c6d6104e79ad
+  docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt · 46,813 B · 7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564
+  scripts/reil_c4_h.py · 72,864 B · 7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a
+  scripts/reil_c4_hb.py · 85,307 B · 8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d
+  scripts/reil_c4_monitor.py · 21,546 B · e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b
+  scripts/reil_c4a_run.py · 137,867 B · 90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d
+  scripts/reil_c4_e3a.py · 32,311 B · 33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3
+  scripts/reil_c5_pilot.py · 47,164 B · 73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6
+  scripts/reil_c4a_launch.py · 74,614 B · 69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d
+  scripts/reil_c4a_env_gate.py · 21,268 B · ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+  tests/c4a_callcount.py · 79,493 B · d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a
+  tests/test_reil_c4a.py · 99,114 B · 1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d
+  tests/test_reil_c5_pilot.py · 24,574 B · 2375c41d82e910ed50702f4a03a27c6f9152ff8a2d1b5f2cec0203ac5a734bac
+  evidence/reil_c4a_20261208/run/HEADER.json · 28,078 B · 2b5f2dde7c44d4da7036555d57cdd76d85f3073edd4792a37d9079aaad987cc2
+  evidence/reil_c4a_20261208/run/STORE_A.json · 13,224,168 B · 9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d
+  evidence/reil_c4a_20261208/run/SUPERVISOR_A.jsonl · 4,269,435 B · c496f5aa2d93e7a189915cc42c44ec77f8d16e452e0636cd2abf36a6820472ce
+  evidence/reil_c4a_20261208/run/END_RECORD.json · 14,131 B · 2e270f4bf9ef84d83e0c7b7ab01f00682abac0efa02c5047e238720568aefe58
+  evidence/reil_c4a_20261208/run/RULE_A.json · 5,938,531 B · e065518add7f5c23849024bbc77763b597fe7bf6f5fb3acd56861cb5d7b9967a
+  evidence/reil_c4a_impl_20261208/c/calls/CALLS_GREEN_A.json · 470,503 B · c7cff8fb08ea1d5f17ad24093e072dab7524a8f82fc0c357f9c966dbe0542bb0
+
+시험 목록의 수 ([C] Q5 · [A] Q5)
+  `test_t05_row_integrity` 25 → 받아들이는 7 KeyError (세는 수) · 거부하는 18 AssertionError
+  `test_t05_structural_partials_are_mapped` 6 → `normal` 통과 · 나머지 5 AssertionError
+  새 시험 151 · K1 합 371 · 새 시험의 실패 예상 {'AttributeError': 39, 'KeyError': 23, 'AssertionError': 31, 'FileNotFoundError': 55, 'TypeError': 2} · §6-2 까지 더한 것 {'AttributeError': 39, 'KeyError': 23, 'AssertionError': 32, 'FileNotFoundError': 55, 'TypeError': 4} = 153 · 통과 예상 237
+맞음 | [C] Q5 | RED 390 가운데 실패 예상 153 = FileNotFoundError 55 · AttributeError 39 · AssertionError 32 · KeyError 23 · TypeError 4
+맞음 | 둘 다 | 새 이름 151 · K1 합 371
+
+둘 다 짚은 것
+맞음 | [C]CJ-B3 · [A]CK-IF1 | 바꾸는 파일을 적은 거부 경우는 pair_swap 하나뿐이다 ('두 파일에서 함께')
+맞음 | [C]CJ-B3 · [A]CK-IF1 | 규칙 7 안에 '사본의 짝' 과 '부분 기록의 시작점' 이 같은 번호로 묶여 있다
+맞음 | [C]CJ-B2 · [A]CK-IF2 | 규칙 5 의 신원 대조는 완료 행만 말하고, 규칙 7 은 부분 기록 속의 신원을 말하지 않는다
+맞음 | [C]CK-B5 · [A]CK-N1 | 옵션 항목 3 은 HEADER.options 의 maxfev 를 빼고 견주고, 그 값이 2000 인지 보는 곳은 없다
+맞음 | [C]CJ-IF2 · [A]CK-N2 | 지금의 e3a.identity 에는 gen 인자가 없다 (def identity(*, venv, seal, manifest_sha256, env_identity=None) -> dict:) — 글자로 넘기면 AttributeError 가 아니라 TypeError 다
+맞음 | [C]CJ-B8 · [A]CK-N3 | §7-3 의 다시 세기는 색인과 폴더만 견주고 gates/ 의 원문을 말하지 않는다
+
+[Codex] 만 짚은 것
+맞음 | [C]CJ-B2 | 작업 0 과 384 는 J_V|A0|0 · J_D|A0|0 이고 여섯 칸 (run_id · seed · region · row · worker · x0) 이 같다
+맞음 | [C]CJ-B2 | 그렇게 시작점까지 같은 짝이 있는 행이 4,224 / 7,040
+맞음 | [C]CJ-B2 | 규칙 7 은 평가 수가 없으면 0 으로 보고, 감시가 따로 적은 하한 (n_eval_observed) 과 견주지 않는다
+맞음 | [C]CJ-B2 | 평가 수는 진행 통지보다 먼저 늘어난다 — 정상이면 평가 수 ≥ 감시 하한 (같을 필요는 없다)
+맞음 | [C]CK-B1 | 규칙 8 의 끝 문장은 관측 일치가 하나도 없으면 거짓인데, §9 의 6 ② 는 '완료 행도 돌려받은 부분 기록도 하나도 없는 실행' 만 밝힌다
+맞음 | [C]CK-B2 | 규칙 2 는 돌지 않은 ρ 의 까닭만 본다 — 돈 ρ 의 선행 조건과 분모 (rho_denominators) 를 말하지 않는다
+맞음 | [C]CK-B2 | C4-B 의 코드는 STORE_A 에 적힌 분모를 그대로 읽는다 (hb :959 · :1217)
+맞음 | [C]CK-B2 | 판정기 v3 도 분모를 보지 않는다
+  2026-12-08 기록의 분모: {'rho|A0|0': True, 'rho|A0|1': True, 'rho|A0|10': True, 'rho|A0|2': True, 'rho|A0|3': True, 'rho|A0|4': True, 'rho|A0|5': True, 'rho|A0|6': True, 'rho|A0|7': True, 'rho|A0|8': True, 'rho|A0|9': True}
+맞음 | [C]CK-B2 | 그 기록에 적힌 분모 열하나는 행에서 다시 구한 값과 모두 같다 (지난 실행의 문제가 아니라 규칙의 빈칸이다)
+맞음 | [우리] | ρ 행의 값은 max(J_V ÷ 분모, J_D ÷ 분모) 와 정확히 같다 (1,408 행) — 적힌 분모가 실제로 쓰인 것인지까지 행에서 볼 수 있다
+맞음 | [C]CK-B3 | 규칙 4 의 일곱 칸에 supervise_called 가 없다
+맞음 | [C]CK-B3 | 판정기 v3 의 cleanup 은 supervise_called 가 참인 줄만 골라 본다 (:527)
+맞음 | [C]CK-B3 | 지난 기록은 줄 12 · 모두 부름 · 끝 기록의 부른 횟수 12 · 첫 wave 의 완료 행 5,632
+맞음 | [C]CK-B4 | 작은 unit 표 11 의 영역 ['A0', 'A1'] · 행 번호 [0, 1, 2] — 전체에는 A2 1,408 행 · 10 번 행 640 이 있다
+맞음 | [C]CK-B4 | 줄이지 않은 표를 보는 test_f8 은 unit 이름 77 과 순서만 견준다
+맞음 | [C]CK-B5 | 비용 규칙의 maxfev 는 따로 적힌다 — 지난 기록은 HEADER 2000 · HEADER.options 2000 · 규칙 12 줄 모두 {2000}
+맞음 | [C]CK-B5 | 100 행 × 0.02 s ÷ 작업자 4 의 예상: maxfev 2000 이면 1000 s (상한 900 s 초과) · 1024 면 512 s (이내)
+맞음 | [C]CK-B6 | launcher 는 승인 문제를 모은 뒤 (:959) 구현 요청서의 경로를 따로 본다 (:963) — 승인 블록이 없으면 경로 확인이 없어도 거부된다
+맞음 | [C]CK-B6 | 기존 시험이 그 이름을 쓰는 줄 [1, 44, 971, 1196] (1 은 머리 글 · 44 는 이름) 가운데 단언 둘은 argv 에 없다는 것만 본다
+맞음 | [C]CJ-B8 | 계수기는 결과를 시험 이름 아래 단계마다 적고, 돌지 않은 것은 '기록이 하나도 없는 이름' 으로 센다 (:1553 · :1632)
+맞음 | [C]CJ-B8 | 끝까지 못 돈 까닭 (stopped) 은 ok 와 따로 적힌다 (:1631)
+맞음 | [C]CJ-B8 | 지난 GREEN 은 세 단계를 모두 가진 이름 352 / 352 · stopped None · exit 0 (지난 실행은 온전했다)
+맞음 | [C]CJ-IF2 | 계수기는 난 자리에 줄 번호까지 적는데 요청서 M1 은 파일과 함수만 견준다고 적었다 (where = f"{last.path}:{last.lineno + 1}:{last.name}")
+맞음 | [C]CJ-IF2 | prepare_a 는 식별에서 난 예외를 모두 잡아 C4AStop 으로 바꾼다 — 가짜 함수 안의 단언이 그 안에 묻힌다
+맞음 | [C]CK-IF1 | 계수기는 fork 자식마다 시작 기록이 정확히 하나여야 한다 (:959)
+맞음 | [C]CK-IF1 | C5 는 작업자를 띄운 바로 다음 바퀴부터 멈출 수 있다 — 두 자식이 시작 기록을 남겼는지 기다리지 않는다
+맞음 | [C]CK-IF2 | matplotlib 캐시가 비면 가짜 util 을 부르는 시험이 fc-list 를 띄우고 계수기가 막는다 (원장 §153 – §154)
+맞음 | [C]CK-IF2 | §7-3 은 개발 실행의 MPLCONFIGDIR 를 다른 폴더로 나누면서, 거기에 글꼴 캐시를 어떻게 두는지는 말하지 않는다
+
+[agy] 만 짚은 것 [대조 중]
+맞음 | [A]CK-IF2 | 요청서는 두 사본이 '같은 내용' 이어야 한다고만 적고 견주는 방법을 정하지 않았다
+맞음 | [A]CK-IF2 | 정상 반환의 fun 은 구조 중지 (알 수 없는 옵션 · 미분류 종료) 보다 먼저 적힌다 — 부분 기록에 비유한 값이 들 수 있다
+맞음 | [우리] | 감시가 돌려주는 두 사본은 같은 객체다 (한 dict 를 두 곳에 둔다) — dict 째 == 로는 NaN 이 있어도 같다고 나온다 (rule_model.py 의 A)
+맞음 | [A]CK-IF2 · [C]CK-B3 | 부르지 않은 wave 의 줄에는 structural 칸이 없고 행은 모두 NOT_STARTED · unit 은 INCOMPLETE 다
+맞음 | [A]CK-N1 | 규칙 8 의 wave 0 예외는 not_run 과 prep_exceeded 를 말하지 않는다
+맞음 | [A]CK-N3 | 게이트 보고서에는 종류 칸 (C4A_ENV_GATE) 이 있는데 §7-2 의 '통과의 뜻' 은 그 칸을 말하지 않는다
+
+[agy] 회신의 줄 번호 (내용은 맞고 자리만 다르다)
+아님 | [A] 표기 | scripts/reil_c4_monitor.py · _jsonable 을 129 줄로 적음 (실제 148)
+아님 | [A] 표기 | scripts/reil_c4_monitor.py · worker_loop 을 157 줄로 적음 (실제 162)
+아님 | [A] 표기 | scripts/reil_c4_monitor.py · _states 을 165 줄로 적음 (실제 193)
+아님 | [A] 표기 | scripts/reil_c4a_run.py · _plain 을 197 줄로 적음 (실제 225)
+아님 | [A] 표기 | scripts/reil_c4a_run.py · _canon 을 216 줄로 적음 (실제 248)
+
+예상과 다른 것 0

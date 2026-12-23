@@ -1,0 +1,223 @@
+{
+  "source": "evidence/reil_c4a_20261208/run/",
+  "method": "Commit-linked artifacts, independent ordinal reconstruction, binary64 arrays and equality checks. No runner or judge invocation. Historical data lacks v2 observations.",
+  "units_planned": 77,
+  "units_gate_excluded": 22,
+  "all_excluded_J_Vs": true,
+  "gate_accepted_rows": 0,
+  "units_present": 55,
+  "handoff_set_matches": true,
+  "wave_checks": [
+    {
+      "wave": 1,
+      "n_tasks": 5632,
+      "first_unit": "J_V|A0|0",
+      "task_ids": [
+        0,
+        5631
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 2,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|0",
+      "task_ids": [
+        5632,
+        5759
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 3,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|1",
+      "task_ids": [
+        5760,
+        5887
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 4,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|2",
+      "task_ids": [
+        5888,
+        6015
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 5,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|3",
+      "task_ids": [
+        6016,
+        6143
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 6,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|4",
+      "task_ids": [
+        6144,
+        6271
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 7,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|5",
+      "task_ids": [
+        6272,
+        6399
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 8,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|6",
+      "task_ids": [
+        6400,
+        6527
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 9,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|7",
+      "task_ids": [
+        6528,
+        6655
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 10,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|8",
+      "task_ids": [
+        6656,
+        6783
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 11,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|9",
+      "task_ids": [
+        6784,
+        6911
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    },
+    {
+      "wave": 12,
+      "n_tasks": 128,
+      "first_unit": "rho|A0|10",
+      "task_ids": [
+        6912,
+        7039
+      ],
+      "all_three_maps_match": true,
+      "supervised": true,
+      "row_mismatches": 0
+    }
+  ],
+  "all_completed": 7040,
+  "per_row_legacy_options_equal": 8,
+  "mismatches_plan_order": 0,
+  "misplaced_units_in_lexical_order": 52,
+  "mismatches_lexical_order": 6656,
+  "minima_match": 22,
+  "denominator_pairs_equal": 11,
+  "v2_x_first_in_legacy": 0,
+  "supervisor_keys": [
+    "wave",
+    "n_tasks",
+    "first_unit",
+    "task_ids",
+    "task_unit",
+    "task_run_x0",
+    "worker_assignment"
+  ],
+  "analytical_controls": {
+    "swap_run_and_x0_for_first_two_task_ids": [
+      [
+        "run_id",
+        "x0"
+      ],
+      [
+        "run_id",
+        "x0"
+      ]
+    ],
+    "swap_first_two_units_equal_taskid_count": 0,
+    "one_way_skip_counterexample": {
+      "unit": "J_D|A0|0",
+      "valid_task": 384,
+      "original_J0": 0.009931550701110079,
+      "if_its_value_is_zero_J0": 0,
+      "rho_in_existing_plan": true,
+      "new_J0_qualifies": false,
+      "original_value": 0.011067711924651414
+    },
+    "same_region_same_seed_index": [
+      [
+        0,
+        "J_V|A0|0"
+      ],
+      [
+        384,
+        "J_D|A0|0"
+      ]
+    ],
+    "first_vector_equal_at_0_384": true
+  },
+  "row0_start_fields_absent": [
+    "x_first",
+    "x_first_note",
+    "x_base",
+    "start_fixed",
+    "start_projected",
+    "start_moved",
+    "start_moved_any"
+  ],
+  "intake_note": "The first reviewer lookup treated the two unit_seed arrays as physical arrays. Physical arrays limited to four by both manifests. Both unit_seed arrays checked against NS only.",
+  "data_references": {
+    "HEADER.json": "2b5f2dde7c44d4da7036555d57cdd76d85f3073edd4792a37d9079aaad987cc2",
+    "SUPERVISOR_A.jsonl": "c496f5aa2d93e7a189915cc42c44ec77f8d16e452e0636cd2abf36a6820472ce",
+    "STORE_A.json": "9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d",
+    "ROWS_A.json": "c84a6be7f95116b218ca1125f4f7c8ea941104ef701562c93a0c993cad30212d",
+    "END_RECORD.json": "2e270f4bf9ef84d83e0c7b7ab01f00682abac0efa02c5047e238720568aefe58"
+  }
+}

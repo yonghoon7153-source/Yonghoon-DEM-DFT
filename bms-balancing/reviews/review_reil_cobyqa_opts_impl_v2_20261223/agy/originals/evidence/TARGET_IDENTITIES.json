@@ -1,0 +1,275 @@
+{
+  "schema": "agy-target-identities-v2",
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v2",
+  "target_commit": "481c0bb2bcd8c575c96e280f82de9387f4227a2a",
+  "root_tree": "ea15185031be6203a89522b105bde92399b27637",
+  "line_number_baseline_commit": "272b4f7eb2fbdffcf3f265b229af4d629b835c37",
+  "offline_bundle": {
+    "filename": "REIL-COBYQA-OPTS-IMPL-v2_offline_481c0bb.zip",
+    "bytes": 4623837,
+    "sha256": "a6501aa92496af78690b8ca1e95ee20eee0c6c5591bfd5593e42646a790d97c7",
+    "check1_commit_ok": true,
+    "check2_trees_count": 23,
+    "check2_trees_ok": true,
+    "check3_files_count": 137,
+    "check3_files_ok": true,
+    "check4_merkle_ok": true,
+    "local_git_root_tree_match": true
+  },
+  "received_inputs": {
+    "PROMPT_RECEIVED.txt": {
+      "bytes": 7937,
+      "sha256": "9f27105983483c0caf1b01ddbdbf84654bdde22f639e5a9ec5b528f3e066b5d2"
+    },
+    "SUPPLEMENT_RECEIVED.txt": {
+      "bytes": 3443,
+      "sha256": "d85f314ace4177ec99fd1082ad09f451d847de9bda8d570d2a37e612a411488f"
+    }
+  },
+  "primary_targets": {
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md": {
+      "bytes": 87188,
+      "sha256": "de3c74f3fe02e5f602c5d95323eb04a82e2f7699e0588e47f915c6d6104e79ad",
+      "lines": 604
+    },
+    "evidence/reil_opts2_impl_request_v2_20261223": [
+      {
+        "name": "check_request.out.txt",
+        "bytes": 479,
+        "sha256": "ed6a441ad64546b3728c406641d93549e950fe80bd2e22d4f3c413ab0319e5e2"
+      },
+      {
+        "name": "check_request.py",
+        "bytes": 29863,
+        "sha256": "106bde31ebcce459db95bdcc517f8f6bae63eee09c03ac7df00ad5beaea20283"
+      },
+      {
+        "name": "design_calc_v2.out.txt",
+        "bytes": 7882,
+        "sha256": "fb0c47f541315f0b2f36efa39a0fe337c947b80417df4aaa922c127062d755ab"
+      },
+      {
+        "name": "design_calc_v2.py",
+        "bytes": 26761,
+        "sha256": "451625364832380072c2f471a1ff021e08fe55aba459944300cfefde4ffbedac"
+      },
+      {
+        "name": "README.txt",
+        "bytes": 1811,
+        "sha256": "4ada61f077da64853dc3ea99b04c45caa813c392e1ce5ac8bbfee0247fb28680"
+      }
+    ],
+    "evidence/reil_c4a_20261208": [
+      {
+        "rel": "07_phase_a.judge.json",
+        "bytes": 33374,
+        "sha256": "ee3a9fa95b0d3fc202b3a1ff0abe70ebbe059fec8b5e3172430361d3fcf3a660"
+      },
+      {
+        "rel": "run/COUNTS.json",
+        "bytes": 5531,
+        "sha256": "c76f224ddc3bd1e1378a266b1ceec383bf5b9ad15dc1b95799bf9078e1c5384a"
+      },
+      {
+        "rel": "run/END_RECORD.json",
+        "bytes": 14131,
+        "sha256": "2e270f4bf9ef84d83e0c7b7ab01f00682abac0efa02c5047e238720568aefe58"
+      },
+      {
+        "rel": "run/HEADER.json",
+        "bytes": 28078,
+        "sha256": "2b5f2dde7c44d4da7036555d57cdd76d85f3073edd4792a37d9079aaad987cc2"
+      },
+      {
+        "rel": "run/IDENTITY.json",
+        "bytes": 14484,
+        "sha256": "ede801e554f9ca1aa3e9585b64e95621ae9dada24c0a4ff1f643bab0545ab23c"
+      },
+      {
+        "rel": "run/ROW_INTEGRITY_A.json",
+        "bytes": 7296,
+        "sha256": "583c23b8f9065e1eb549b61e802d331d9da3920e8b41a8d84888f48f27d24b81"
+      },
+      {
+        "rel": "run/ROWS_A.json",
+        "bytes": 12611237,
+        "sha256": "c84a6be7f95116b218ca1125f4f7c8ea941104ef701562c93a0c993cad30212d"
+      },
+      {
+        "rel": "run/STORE_A.json",
+        "bytes": 13224168,
+        "sha256": "9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d"
+      },
+      {
+        "rel": "run/SUPERVISOR_A.jsonl",
+        "bytes": 4269435,
+        "sha256": "c496f5aa2d93e7a189915cc42c44ec77f8d16e452e0636cd2abf36a6820472ce"
+      },
+      {
+        "rel": "run/WARNINGS.json",
+        "bytes": 651,
+        "sha256": "de246991c75468163415654508e7732cd649d5c3ff3754ca1528aec936001541"
+      }
+    ]
+  },
+  "independent_checks": {
+    "run_20261208": {
+      "planned_units_eq_77": true,
+      "n_waves": 12,
+      "n_waves_plan": 12,
+      "n_rows": 7040,
+      "n_not_run": 22,
+      "not_run_all_jvs_endpoint": true,
+      "sup_mismatches": [],
+      "row_id_mismatches": 0,
+      "rows_eq_exec_order": true,
+      "unit_pos_diffs_name_vs_exec": 52,
+      "row_diffs_name_vs_rows_a": 6656,
+      "j0_recomp_matches": "22/22",
+      "states_dist": {
+        "COMPLETED": 7040
+      },
+      "terms_dist": {
+        "converged": 5141,
+        "solver_error": 1899
+      },
+      "neval0_count": 0,
+      "judge_2026_item_ids": [
+        "overall.values",
+        "overall.phase_a_args",
+        "phase_a.frame",
+        "launch.epoch",
+        "outer.start_kind_step",
+        "outer.start_argv",
+        "outer.start_launcher",
+        "outer.start_session_leader",
+        "outer.start_allow",
+        "outer.start_deadline",
+        "outer.start_window",
+        "outer.start_budget",
+        "outer.rc",
+        "outer.end",
+        "outer.absent.outer_error.json",
+        "outer.absent.outer_start.json.tmp",
+        "outer.absent.outer_end.json.tmp",
+        "outer.absent.outer_rc.txt.tmp",
+        "outer.absent.outer_error.json.tmp",
+        "outer.absent.kill.json",
+        "outer.absent.leftover_2.json",
+        "outer.empty.outer_stderr.txt",
+        "outer.empty.wrapper_output.txt",
+        "outer.stdout_summary",
+        "watch.calls",
+        "watch.chain",
+        "watch.published",
+        "watch.no_tmp",
+        "leftover.1",
+        "leftover.not_frozen",
+        "meta.present",
+        "meta.identity",
+        "meta.launcher",
+        "meta.stage",
+        "meta.precheck_ok",
+        "meta.postcheck",
+        "meta.errors",
+        "meta.child_started",
+        "meta.child_rc",
+        "meta.child_group_empty",
+        "meta.child_deadline",
+        "meta.child_errors",
+        "meta.head_unchanged",
+        "phase_a.run_files",
+        "phase_a.counts",
+        "phase_a.row_integrity",
+        "phase_a.store_a",
+        "phase_a.warnings",
+        "phase_a.supervisor_lines",
+        "phase_a.cleanup",
+        "phase_a.approval_binding",
+        "phase_a.validity_separate",
+        "phase_a.post_checks",
+        "phase_a.check4",
+        "phase_a.check5",
+        "phase_a.section_unchanged",
+        "phase_a.handoff"
+      ],
+      "judge_2026_phase_a_items": [
+        "phase_a.frame",
+        "phase_a.run_files",
+        "phase_a.counts",
+        "phase_a.row_integrity",
+        "phase_a.store_a",
+        "phase_a.warnings",
+        "phase_a.supervisor_lines",
+        "phase_a.cleanup",
+        "phase_a.approval_binding",
+        "phase_a.validity_separate",
+        "phase_a.post_checks",
+        "phase_a.check4",
+        "phase_a.check5",
+        "phase_a.section_unchanged",
+        "phase_a.handoff"
+      ]
+    },
+    "ae3_test_c4a_callcount_simulation": {
+      "old_bytes": 55035,
+      "old_sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433",
+      "new_bytes": 55095,
+      "new_sha256": "60b3e4aa60b7ae1f3a07d6ef6ea7588d56b5fa60a841f5661089e1ca820643da",
+      "replaced_lines": [
+        38,
+        44,
+        179,
+        197,
+        256,
+        275,
+        541,
+        599,
+        643,
+        729
+      ]
+    },
+    "test_counts": {
+      "old_20261208_nodeids": 352,
+      "new_opts2_funcs": 43,
+      "new_opts2_nodeids": 151,
+      "c5_funcs": 30,
+      "c5_nodeids": 43,
+      "c6_funcs": 15,
+      "c6_nodeids": 20,
+      "green_total": 566,
+      "red_total": 390
+    },
+    "gate_sample": {
+      "file": "evidence/reil_c4_env_rebinding_20261223/01_gate.json",
+      "top_keys": [
+        "basis",
+        "checks",
+        "elapsed_s",
+        "ended_utc",
+        "kind",
+        "observed",
+        "ok",
+        "plan",
+        "started_utc",
+        "tool_sha256"
+      ],
+      "check_names": [
+        "deb",
+        "installed",
+        "interpreter",
+        "libc",
+        "pins",
+        "records",
+        "seal",
+        "unlisted"
+      ],
+      "one_check_keys": [
+        "info",
+        "n_problems",
+        "ok",
+        "problems"
+      ]
+    }
+  }
+}
