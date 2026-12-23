@@ -31549,7 +31549,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "W 점검에서 다른 결합 하나의 결측이 이미 확인된 초과를 지워 넘기면 안 되는 침대가 GO 가 됨",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 세션이 따로 짠 반례로 확인 (v7 = 틀림 · v7.1 = 맞음)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 세션이 따로 짠 반례로 확인 (v7 = 틀림 · v7.1 = 맞음) · 12-23 REQ04P-V71-1223 = Codex 부분 → 남은 몫 R471C-P101 · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -31559,18 +31559,20 @@
   {
    "id": "R4V7C-P102",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-102",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "결과 문장의 미결합 몫 백분율이 소수 한 자리 반올림이라 작은 양수가 0.0 % 로 나감",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 세션이 따로 짠 반례로 확인 (v7 = 틀림 · v7.1 = 맞음)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 세션이 따로 짠 반례로 확인 (v7 = 틀림 · v7.1 = 맞음) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7C-P103",
@@ -31581,7 +31583,7 @@
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "외부 판정 목록의 사유별 개수로 HOLD 칸의 누적 파단 수와 φ 를 복원할 수 있음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 세션이 따로 짠 반례로 확인 (v7 = 틀림 · v7.1 = 맞음)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 세션이 따로 짠 반례로 확인 (v7 = 틀림 · v7.1 = 맞음) · 12-23 REQ04P-V71-1223 = Codex 부분 → 남은 몫 R471C-P104 · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -31591,114 +31593,128 @@
   {
    "id": "R4V7C-P201",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-201",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "결합 0 검사가 세는 결합의 범위가 글에서 하나로 정해지지 않음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7C-P202",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-202",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "압력 기록의 첫 줄 누락을 알지 못해 대역 진입을 늦게 잡음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7C-P203",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-203",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "면적 벡터가 상쇄되는 면 여럿의 누락을 닫힘 검사가 알지 못함",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7C-P204",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-204",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "1 로 자른 보조값이 마지막 자리에서 1 을 넘음 (판정 무관)",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7C-P301",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-301",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "MDR 접촉 면적과 결합 면적의 등식이 두 곳에 남음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7C-P302",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-302",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "12 자리 중심에서 이상식의 하한 · 이동 방향 설명이 정확하지 않음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7C-P303",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "external_id": "R04V7-303",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP d4412006 · stable patch-id b50f7fbdcb59 · 반입 aa75d1b7c)",
    "opened_in": "docs/reviews/codex_review_req04p_v7_20261222.md",
    "title": "법선이 초과로 실패한 짝에 normal_only 표지가 붙음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (Python 3.11.18) · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자 · agy 판정 기다림) · 봉인 전 · 실행 0 · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "R4V7A-P201",
@@ -31708,7 +31724,7 @@
    "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
    "title": "중복 · 음수 결합 번호 입력에서 HOLD 대신 예외로 묶음 전체가 멈춤",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 12-23 agy REQ04P-V71-1223 = 닫힘 (Antigravity 표지 · Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -31723,7 +31739,7 @@
    "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
    "title": "비교 팔의 실행 설정을 검사하지 않고 코어 수의 참/거짓을 받음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 12-23 agy REQ04P-V71-1223 = 닫힘 (Antigravity 표지 · Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -31738,7 +31754,7 @@
    "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
    "title": "넘긴 사본만의 검증이 가려진 면 누락 · 음수 파단 수 · 단위 아닌 법선을 못 잡음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 12-23 agy REQ04P-V71-1223 = 닫힘 (Antigravity 표지 · Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -31753,7 +31769,7 @@
    "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
    "title": "반발력을 뺀 결합망 값이라는 한정과 φ > 1 면의 존재가 결과 문장과 표지에 없음",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 12-23 agy REQ04P-V71-1223 = 닫힘 (Antigravity 표지 · Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -31768,12 +31784,112 @@
    "found_by": "Antigravity 반박 창 (REQ04P-V7-1222 · 리뷰 핀 a70064b38 · ZIP 43985fa7 · stable patch-id cf062aa6043c · 반입 d6919de5f · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_req04p_v7_20261222.md",
    "title": "−0.0 · 아주 작은 수 · N/A 뒤의 % 등 서식",
-   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md)",
+   "note": "12-22 반입 · 우리 재현 = 같은 출력 (3.14.6) · 대조표 docs/reviews/rebuttal_compare_req04p_v7_20261222.md · 고칠 계획 docs/reviews/w_ad_req04_pellet_v71_fix_plan_20261222.md (⬜ 1저자) · 12-22 v7.1 에서 고침 (시험 먼저 `66a119712` · 노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md) · 12-23 agy REQ04P-V71-1223 = 닫힘 (Antigravity 표지 · Codex verified 아님) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "8e49b3cfa",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_checks_20261222/mutants_v71.py"
    ]
+  },
+  {
+   "id": "R471C-P101",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
+   "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
+   "title": "W 점검에서 안쪽 결합 하나의 전단 힘이 한쪽 런에서만 비면 이미 확정된 초과를 못 보고 GO (0 → 24 파일)",
+   "note": "실제 덤프는 네 성분을 한 줄에 적어 하나만 빌 수 없다 (세션 판단) · 고칠 방향 = 성분은 모든 결합에 있거나 하나도 없거나 — 일부만 비면 입력 결함 · 침대 기술 HOLD · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471C-P102",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
+   "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
+   "title": "압력 기록의 걸음 하나가 16 비트 정수면 유지 끝 걸음의 덧셈이 넘쳐 (67,700 → 2,164) 그 런의 초과가 비교에서 빠짐",
+   "note": "고칠 방향 = 들어오는 걸음을 모두 검사하고 파이썬 정수로 바꿈 · R471A-P201 과 같은 자리 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471C-P103",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
+   "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
+   "title": "칸 닫힘의 선 10⁻¹² 바로 위아래에서 배정밀도 반올림 때문에 GO 와 HOLD 가 양쪽으로 뒤집힘",
+   "note": "실제 오차는 선보다 300 배 작다 (합성 침대 셋) · 고칠 방향 = 정확한 분수로 견줌 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471C-P104",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
+   "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
+   "title": "막은 칸의 바깥 사유 두 낱말이 함께 나가면 생존 결합이 둘 이상이라는 말이 되어, 앞 유지의 사본에서 막은 칸의 φ 가 되살아남",
+   "note": "덤프에 줄이 빠진 입력에서만 · 고칠 방향 = 바깥에는 한 낱말로 합침 (자세한 것은 안에만 · 1저자 Q2 대기) · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471C-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
+   "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
+   "title": "두 팔의 덤프 내용이 정말로 같을 때도 한 파일을 두 번 읽은 것으로 막음 (W 0.11 · 반경 0.25)",
+   "note": "처분 제안 = 알려진 한계로 적음 (실행기는 바꾸지 않는다) · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471C-P301",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP acceb388 · stable patch-id 89903594de26 · 반입 e940e4176)",
+   "opened_in": "docs/reviews/codex_review_req04p_v71_20261223.md",
+   "title": "φ > 1 인 면에서 저장된 G 가 W 와 같아 보일 수 있음 (끝자리)",
+   "note": "문장 하나 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471A-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
+   "title": "압력 기록과 유지 끝 덤프의 걸음이 실수나 NaN 이어도 검사하지 않아 순서 검사가 꺼짐",
+   "note": "R471C-P102 와 함께 고침 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471A-P202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
+   "title": "주 팔의 요청 반경이 비면 비교 팔의 \"한 결합을 두 번\" 검사가 통과됨",
+   "note": "고칠 방향 = 읽을 수 있는 반경만 셈 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471A-P203",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
+   "title": "힘 출처가 자격 미달인 런이 힘을 비워 두면 침대 여덟 칸이 모두 HOLD (두 칸만 빠져야 함)",
+   "note": "실제로 있을 수 있는 입력 (세션 판단) · 고칠 방향 = 자격 미달 출처의 빈 힘은 덤프와의 어긋남으로 세지 않음 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
+  },
+  {
+   "id": "R471A-P301",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · REQ04P-V71-1223 · 리뷰 핀 8f36c9efc · ZIP dd9e4381 · stable patch-id a2dde3c3933d · 반입 5bfbbc265 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_req04p_v71_20261223.md",
+   "title": "L499 ①–② 에 같은 침대 다른 W 런의 사본으로 되살아나는 경우가 없음 · 사본 읽기가 같은 쌍 두 줄을 받음",
+   "note": "문장 하나 · 검사 하나 · 12-23 세션 재현 = 같음 · 고칠 판 = v7.2 (1저자 확인 뒤 · 시험 먼저) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md"
   },
   {
    "id": "CA29-01",
@@ -31983,7 +32099,7 @@
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "침대 전체를 막아야 할 결함 (W 초과 · 비유한 힘 · 다른 실행본) 이, 그 런에 둘째 결함이 있거나 같은 런이 두 번 들어오면 사라져 나머지 칸이 GO 로 나감 (v7 에도 있음)",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · 12-23 REQ04P-V71-1223 = Codex 부분 → 남은 몫 R471C-P101 · P102 (agy = 닫힘) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -31994,18 +32110,20 @@
   {
    "id": "PA71-02",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "같은 덤프 파일 (sha256 같음) 을 두 런이나 두 유지로 읽어도 GO 이고 W 점검이 통과로 적힘",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-03",
@@ -32015,7 +32133,7 @@
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "S3 끝 걸음이 NaN 이면 첫 압력 기록 검사가 꺼져 지난 회차의 반례가 다시 GO",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · 12-23 REQ04P-V71-1223 = agy 부분 → 남은 몫 R471A-P201 (Codex = 닫힘) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -32026,98 +32144,110 @@
   {
    "id": "PA71-04",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "input_defect 가 등록 글 (L480) 은 그 런의 HOLD 인데 네 경우에 한 유지만 HOLD",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-05",
    "severity": "P1",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "막은 칸의 φ 전부를 이웃 런의 W 점검 낱말에서 정확히 되살릴 수 있음 (6/6)",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-06",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "19 자리 번호 하나가 decide 뒤에 package 를 멈춰 모든 침대의 파일이 안 나옴",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-07",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "파단 사건 한 줄이 빠지면 여덟 칸이 wcheck_fail 이라는 틀린 이름으로 HOLD (v7.1 에서 새로)",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-08",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "읽지 못한 힘 글자를 비유한 값으로 세어 침대 전체를 HOLD",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-09",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "한 침대의 런들이 같은 면 목록 · 입자 표를 쓰는지 견주지 않음 (비교 런을 바꿔 넣어도 GO)",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-10",
@@ -32127,7 +32257,7 @@
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "결합 목록이 두 번씩 들어오면 φ · σ · G 가 두 배로 GO",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · 12-23 REQ04P-V71-1223 = agy 부분 → 남은 몫 R471A-P202 (Codex = 닫힘) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
@@ -32138,65 +32268,73 @@
   {
    "id": "PA71-11",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "면 없는 결합이 표의 열에만 있고 표지 · 문장에 없음",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-12",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "verdicts.csv 가 D2 · D3 런의 입력 차례를 따름",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "PA71-13",
    "severity": "P3",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "내부 공격 검토 (고치지 않은 조수 · 펠릿 v7.1 `ac4f26db2`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_attack_20261222/REPORT.md",
    "title": "L497 의 바이트 같음 문장 · 글과 모듈의 작은 차이 · 표현 (보고서 13–15)",
-   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전",
+   "note": "12-22 반입 · 정상 입력 2,318 칸 다시 셈 = 어긋남 0 · 두 창에 보내기 전에 고침 (세션 정함: 글이 말하는 쪽 = 더 엄한 쪽 · 1저자에게 알림) · 12-23 고침 = 시험 먼저 `5bb221693` → 모듈 · 등록 `ca37a19f8` (노트 docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md 7 절) · 세션 재확인 = 따로 쓴 채점기로 무작위 결함 침대 28,000 (칸 224,000) 어긋남 0 (같은 노트 8 절) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "ca37a19f8",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71b_checks_20261222/mutants_v71b.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/second_reading.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "SELF-267",
    "severity": "P2",
-   "status": "claimed_fixed",
+   "status": "verified",
    "owner": "claude",
    "found_by": "본 세션 재확인 (12-23 · 펠릿 v7.1 `edd530d07`)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_v71_notes_20261222.md",
    "title": "저장해 둔 한 침대를 두 이름 (다른 시드 · 다른 제작압) 으로 읽어도 72 칸이 모두 GO 이고 침대 수가 3 으로 나감 — 네 런이 서로 같아 침대 안 대조로는 안 보임",
-   "note": "입력이 틀렸을 때만 난다 (실행기의 표가 S2 끝 상태 파일을 잘못 가리킨 경우) · 고침 = 두 침대의 면 목록 지문이 같으면 두 침대를 다 막음 · 시험 먼저 `023692b4f` · 깨끗한 계획의 바이트는 그대로 · 두 침대의 이름이 통째로 바뀐 것은 모듈이 모른다 → 등록 §8 ⑤ (실행기가 S2 끝 상태의 sha256 을 적는다) · 두 창 재확인 전",
+   "note": "입력이 틀렸을 때만 난다 (실행기의 표가 S2 끝 상태 파일을 잘못 가리킨 경우) · 고침 = 두 침대의 면 목록 지문이 같으면 두 침대를 다 막음 · 시험 먼저 `023692b4f` · 깨끗한 계획의 바이트는 그대로 · 두 침대의 이름이 통째로 바뀐 것은 모듈이 모른다 → 등록 §8 ⑤ (실행기가 S2 끝 상태의 sha256 을 적는다) · 두 창 재확인 전 · ✅ 12-23 Codex REQ04P-V71-1223 = 닫힘 (그 지적의 범위에 한정) · 대조표 docs/reviews/rebuttal_compare_req04p_v71_20261223.md",
    "claimed_fixed_sha": "0bc8d1975",
    "evidence_tests": [
     "scripts/test_req04_weak_boundary.py",
     "docs/reviews/w_ad_req04_pellet_v71_recheck_20261223/one_bed_two_names.py"
-   ]
+   ],
+   "verified_sha": "e940e4176",
+   "verified_by": "codex"
   },
   {
    "id": "SELF-268",
