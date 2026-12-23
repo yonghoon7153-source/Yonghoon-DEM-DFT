@@ -1,0 +1,8 @@
+칸 77 / 77 · 다른 칸 5
+   elapsed_s | 실행 때 1.264 | 지금 8.017
+   ended_utc | 실행 때 2026-12-23T01:49:25.795+00:00 | 지금 2026-12-23T06:04:13.062+00:00
+   observed.boot_utc | 실행 때 2026-12-23T01:37:51.000+00:00 | 지금 2026-12-23T06:02:36.000+00:00
+   observed.uname_release | 실행 때 6.18.44-fc-v4990 | 지금 6.18.44-fc-v5705
+   started_utc | 실행 때 2026-12-23T01:49:24.531+00:00 | 지금 2026-12-23T06:04:05.045+00:00
+대상 {'deb': (True, 0), 'installed': (True, 0), 'interpreter': (True, 0), 'libc': (True, 0), 'pins': (True, 0), 'records': (True, 0), 'seal': (True, 0), 'unlisted': (True, 0)}
+ok True · 대상별 결과가 다른 칸 []
