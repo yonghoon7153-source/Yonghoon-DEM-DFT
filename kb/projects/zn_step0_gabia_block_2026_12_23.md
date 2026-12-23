@@ -3,7 +3,7 @@ title: Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계 · watch
 date: 2026-12-23
 updated: 2026-12-23
 tags: [zn-battery, Zn 배터리, orca, cpu, gabia, paste-blocks, step0, step1]
-status: 블록 준비 (결과 전 · 계산 0 건) · 카드 비준 뒤에 붙인다 · 블록 지문 6eb368eb3e278f3c
+status: 블록 준비 (결과 전 · 계산 0 건) · 카드 비준됨 (사용자 12-23) — 붙이면 된다 · 블록 지문 6eb368eb3e278f3c
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -15,7 +15,7 @@ evidenceScope: single-source
 
 # Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계)
 
-트랙 Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) · 카드 `db/properties/zn_binder_cluster_estimand_2026_12_23.json` (proposed — **사용자가 비준한 뒤에 붙여요** · 블록이 결정 원장을 읽고 비준 전이면 시작하지 않아요) ·
+트랙 Zn 배터리 (1저자 = 채정 · 계산 쪽 결정 = 사용자) · 카드 `db/properties/zn_binder_cluster_estimand_2026_12_23.json` (**사용자 비준 12-23** · 블록이 결정 원장에서 비준과 카드 해시를 읽어 확인하고, 아니면 시작하지 않아요) ·
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 입력 `db/inputs/zn_binder_cluster_2026_12_23/` (봉인 `8fd411c239ec31b7…` · 잡 22 개).
 **결과 전** — 이 노트에는 우리 에너지 · 구조 값이 없어요. 아래 기준은 값을 보기 전에 카드에 적은 것이에요.
 
