@@ -1336,6 +1336,10 @@ class LidProgram(unittest.TestCase):
         self.assertRegex(cli("--name", "b", "--damp-hold", "0.05", "--resume", on)[1], "STATE_WITH_OTHER_RULES: transfer: double -> single")
         self.assertEqual(cli("--name", "b", "--damp-hold", "0.05", "--resume", on, "--transfer", "double")[0], 0)
         self.assertEqual(told("b"), ["double", "double"])
+        self.assertEqual(cli("--name", "c", "--stop-after", "load", "--slow-at", "0.1", "--slow-factor", "0.5", "--servo-kp", "2")[0], 0)
+        numbers = lambda name: [json.loads((self.d / f"{name}.json").read_text())["parts"][0]["settings"][k] for k in ("slow_at", "slow_factor", "servo_kp")]
+        self.assertEqual((numbers("a"), numbers("c")), ([0.75, 0.25, 0.5], [0.1, 0.5, 2.0]))
+        self.assertEqual(cli("--name", "d", "--stop-after", "load", "--slow-factor", "0")[0], 2)
 
     def test_every_phase_has_its_own_damping(self):
         """EV2A-02: hold and opening ask for their number, loading has none; the number acts as in the old program and stands in the receipt."""
@@ -1424,7 +1428,8 @@ class LidProgram(unittest.TestCase):
         self.assertEqual((a["status"], a["exit_code"]), ("MAX_FRAMES", 0))
         soft = self.bed(se=eng.material_se(sigma_y_gpa=0.2))
         other = dict(target_gpa=dict(target_gpa=0.10), platen_mach=dict(platen_mach=0.01), hold_steps=dict(hold_steps=50), damp_hold=dict(damp_hold=0.0), material_1_SE_sigma_y_gpa=dict(bed=soft),
-                     friction=dict(bed=self.bed(mu=0.3)), wall_touch=dict(engine_options=dict(self.RULES, wall_touch_rule="none")), transfer=dict(engine_options=dict(self.RULES, transfer="double")))
+                     friction=dict(bed=self.bed(mu=0.3)), wall_touch=dict(engine_options=dict(self.RULES, wall_touch_rule="none")), transfer=dict(engine_options=dict(self.RULES, transfer="double")),
+                     slow_at=dict(slow_at=0.5), slow_factor=dict(slow_factor=0.5), servo_kp=dict(servo_kp=1.0))
         for i, (key, kw) in enumerate(other.items()):
             self.refused(f"STATE_WITH_OTHER_RULES.*{key}", "early", resume=early, **kw)
             q = self.go(f"changed{i}", resume=early, allow_change="try it", max_frames=2, **kw)["parts"][-1]
@@ -1445,6 +1450,50 @@ class LidProgram(unittest.TestCase):
         r = self.go("long", hold_steps=200, resume=r["go_on_from"], allow_change="longer")
         self.assertEqual(r["parts"][-1]["changed"], {"hold_steps": [121, 200]})
         self.assertEqual(self.frames("long"), self.go("whole")["frames"])
+
+    def test_the_lid_program_is_set_from_outside(self):
+        """Stage 3 (2026-12-23) presses to a tenth of the target at full speed, on with half of it, and holds four times as firmly as before.  Nothing said: the
+        numbers of the old program, as always."""
+        eng, usual = self.eng, dict(slow_at=0.75, slow_factor=0.25, servo_kp=0.5)
+        for f in (eng.run_bed, eng.LidSchedule):
+            self.assertEqual({k: inspect.signature(f).parameters[k].default for k in usual}, usual)
+        whole, said = self.go("whole"), self.go("said", **usual)
+        self.assertEqual(self.frames("said"), whole["frames"])
+        self.assertEqual({k: whole["parts"][0]["settings"][k] for k in usual}, usual)
+
+        ours = dict(slow_at=0.10, slow_factor=0.5, servo_kp=2.0)
+        r = self.go("ours", **ours)
+        q, v_wall = r["parts"][0], r["parts"][0]["v_wall"]
+        self.assertEqual(({k: q["settings"][k] for k in ours}, r["status"]), (ours, "OK"))
+        load, hold = ([f for f in r["frames"] if f["phase"] == k] for k in ("load", "hold"))
+        slow = next(i for i, f in enumerate(load) if f["p_lid_gpa"] >= 0.10 * 0.12)
+        self.assertEqual([f["lid_v"] for f in load], [-v_wall] * (slow + 1) + [-0.5 * v_wall] * (len(load) - slow - 1))
+        self.assertGreater(len(load) - slow - 1, 3)
+        before = [load[-1]["p_lid_gpa"]] + [f["p_lid_gpa"] for f in hold]
+        np.testing.assert_allclose([f["lid_v"] for f in hold], [np.clip(-2.0 * (0.12 - p) / 0.12, -1.0, 1.0) * 0.5 * v_wall for p in before[:-1]], rtol=1e-12)
+        # what the draft of stage 3 asks for: pressure 1 % short -> lid at Mach 1e-4, when Mach 0.01 is the full speed; far below the servo's own limit (Mach 0.005)
+        sch = eng.LidSchedule(target_gpa=0.30, v_wall=0.01, dt=1e-3, z_lid0=1.0, z_floor=0.0, dx=0.01, solid_volume=0.3, box_area=1.0, hold_steps=100, max_unload_steps=1, detach_confirm_steps=1, detach_rest_steps=1, **ours)
+        for p, v in ((0.99, -1e-4), (1.01, 1e-4), (0.0, -0.005), (9.0, 0.005)):
+            sch.restore(dict(sch.dump(), phase="hold", p_last=p * 0.30))
+            self.assertAlmostEqual(sch.plan()[1], v, places=12)
+        # the way at the slow speed is part of the step limit
+        steps = lambda f: eng.LidSchedule(target_gpa=0.30, v_wall=0.01, dt=1e-3, z_lid0=1.0, z_floor=0.0, dx=0.01, solid_volume=0.3, box_area=1.0, hold_steps=100, max_unload_steps=1, detach_confirm_steps=1,
+                                          detach_rest_steps=1, slow_factor=f).p["max_load_steps"]
+        self.assertAlmostEqual(steps(0.25) / steps(0.5), 2.0, delta=0.01)
+        for bad in (dict(slow_at=0.0), dict(slow_at=1.2), dict(slow_factor=0.0), dict(slow_factor=2.0), dict(servo_kp=-1.0), dict(servo_kp=math.nan)):
+            self.refused("LID_PROGRAM", "bad", **bad)
+
+        # a state from before these numbers could be set goes on with the usual ones, and with no others
+        early = self.go("early", stop_after="load", max_frames=10)["go_on_from"]
+        with np.load(self.d / early) as st:
+            old = {k: st[k] for k in st.files}
+        settings = json.loads(str(old["settings"]))
+        for k in (*usual, "transfer"):
+            del settings[k]
+        np.savez(self.d / "old.npz", **dict(old, settings=np.array(json.dumps(settings))))
+        self.refused("STATE_WITH_OTHER_RULES: servo_kp: 0.5 -> 2.0", "old", resume="old.npz", servo_kp=2.0)
+        r = self.go("old", resume="old.npz")
+        self.assertEqual((r["parts"][-1]["changed"], self.frames("old")), ({}, whole["frames"]))
 
     def test_the_program_text_is_the_one_that_was_loaded(self):
         """EV2A-11: the file changes while a run is going.  Receipt and kernels (Taichi reads their text at first use) stay with the text that was loaded."""
