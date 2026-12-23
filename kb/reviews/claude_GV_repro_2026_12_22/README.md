@@ -1,14 +1,19 @@
-# GV — Codex 회신의 우리 재현 (2026-12-22 · 처분은 agy 회신이 온 뒤 대조표에)
+# GV — 두 회신의 우리 재현 (2026-12-22 Codex · 2026-12-23 agy ⚑보조) + 고친 블록의 우리 확인
 
-회신: Codex `kb/reviews/codex_GV_reply_dem03_narrowed_contract_2026_12_22.md`. agy 회신은 아직 안 왔다.
+회신: Codex `kb/reviews/codex_GV_reply_dem03_narrowed_contract_2026_12_22.md` · agy (⚑보조) `kb/reviews/agy_GV_reply_dem03_narrowed_contract_2026_12_22.md` · 처분 `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md`.
 리뷰어 코드를 가져오지 않고, 블록을 문서 (`1957613ef`) 에서 그대로 꺼내 임시 저장소에서 돌렸다. 자료는 다 합성이고 진짜 원격 · 장비 · 값은 안 썼다.
 
 | 파일 | 무엇 | 돌리는 법 |
 |---|---|---|
 | `gv_push.sh` · `.txt` | push 블록 둘을 일곱 칸에서: 멀쩡 · 보내는 곳이 다름 · 보내는 곳 둘 · 안 보이는 파일에 주소 · 보기를 못 찍음 (0 줄 · 1 줄) · 전송 뒤 로컬 ref 를 못 지움 | `bash gv_push.sh <저장소 뿌리>` (≈ 20 초) |
 | `gv_lists.sh` · `.txt` | 2 단계 회수 블록의 목록 줄 셋 (크기 · 제외 · 색인) 이 조회 실패를 알아채나 | `bash gv_lists.sh <저장소 뿌리>` (≈ 1 초) |
+| `gv_push_after.sh` · `.txt` | **고친 판** push 블록 둘 × 열네 칸 (진짜 git + 가짜 ssh · 고친 사람의 시험 도구를 안 쓴다) → 28/28 (옛 판 `1957613ef` 은 2/28) | `bash gv_push_after.sh <저장소 뿌리> <커밋 \| 폴더>` (≈ 20 초) |
+| `gv_lists_after.sh` · `.txt` | **고친 판** 회수 블록의 목록 줄 넷이 조회 실패에서 멈추나 → 12/12 | `bash gv_lists_after.sh <저장소 뿌리> <커밋 \| 폴더>` |
+| `gv_agy_points.py` · `.txt` | agy 가 짚은 칸을 문서에서 꺼낸 블록 글로 다시 봄 → 고친 판 148/148 (Codex 고침까지만 든 판은 80/148) | `python3 gv_agy_points.py <저장소 뿌리>` (≈ 5 초) |
+| `line_111.txt` · `line_theta.txt` | 사용자에게 준 push 두 줄의 틀 (`@COMMIT@` 만 합친 커밋 40 자로) | — |
+| `gv_lines.sh` · `.txt` | 그 두 줄을 가짜 기계의 대화형 창에 붙여 넣어 끝까지 (맞는 글자 · 틀린 글자 · 블록이 다름 · 못 받음) → 10/10 (진짜 GitHub 로는 안 나가게 막고 돌린다) | `bash gv_lines.sh <저장소 뿌리> <커밋 \| 폴더>` (≈ 20 초) |
 
-## 결과 — 일곱 가지 다 맞다
+## 옛 판의 결과 — Codex 가 짚은 일곱 가지 다 맞다 (agy 가 짚은 것은 대조표 3 절)
 
 | Codex | 우리 재현 |
 |---|---|

@@ -1,0 +1,158 @@
+== ① 2 단계 글자 검사의 주소 (회수 rd.py · push lc.py)
+  ✓ 회수 'peer node1.2001:db8::7'                                                            잡음
+  ✓ 회수 'peer node1.2001::7'                                                                잡음
+  ✓ 회수 'hosta.2001::7'                                                                     잡음
+  ✓ 회수 'server0.fe80::1'                                                                   잡음
+  ✓ 회수 'v6.::1'                                                                            잡음
+  ✓ 회수 'x.::1'                                                                             잡음
+  ✓ 회수 '2001:db8::1234cpu'                                                                 잡음
+  ✓ 회수 '2001:db8::1234end'                                                                 잡음
+  ✓ 회수 '2001:db8::1234err'                                                                 잡음
+  ✓ 회수 '2001:db8::1234a'                                                                   잡음
+  ✓ 회수 '2001:0db8:0:0:0:0:0:1234abc'                                                       잡음
+  ✓ 회수 'node2001:0db8:0000:0000:0000:0000:0000:0001'                                       잡음
+  ✓ 회수 'cafe2001:0db8:0000:0000:0000:0000:0000:0001'                                       잡음
+  ✓ 회수 '2001:db8::deadbeef'                                                                잡음
+  ✓ 회수 '2001:db8::1node'                                                                   잡음
+  ✓ 회수 '[2001:db8::7]:22'                                                                  잡음
+  ✓ 회수 'peer=2001:db8::7.conf'                                                             잡음
+  ✓ 회수 'FE80::1%eth0'                                                                      잡음
+  ✓ 회수 '::ffff:192.0.2.1'                                                                  잡음
+  ✓ 회수 'x2001::7'                                                                          잡음
+  ✓ 회수 'std::vector' (주소 아님)                                                               지나감
+  ✓ 회수 'obj::add' (주소 아님)                                                                  지나감
+  ✓ 회수 'torch::jit::decode' (주소 아님)                                                        지나감
+  ✓ 회수 'std::__cxx11::basic_string' (주소 아님)                                                지나감
+  ✓ 회수 'c10::Error' (주소 아님)                                                                지나감
+  ✓ 회수 '12:34:56' (주소 아님)                                                                  지나감
+  ✓ 회수 '2026-12-23T01:05:47+0900' (주소 아님)                                                  지나감
+  ✓ 회수 'f.f90:12:34: error' (주소 아님)                                                        지나감
+  ✓ 회수 'v.7.4.1 starts' (주소 아님)                                                            지나감
+  ✓ 회수 'at 1.0E-02: 3' (주소 아님)                                                             지나감
+  ✓ 회수 '00:1a:2b:3c:4d:5e' (주소 아님)                                                         지나감
+  ✓ 회수 '10:20:30:40' (주소 아님)                                                               지나감
+  ✓ push 'peer node1.2001:db8::7'                                                          잡음
+  ✓ push 'peer node1.2001::7'                                                              잡음
+  ✓ push 'hosta.2001::7'                                                                   잡음
+  ✓ push 'server0.fe80::1'                                                                 잡음
+  ✓ push 'v6.::1'                                                                          잡음
+  ✓ push 'x.::1'                                                                           잡음
+  ✓ push '2001:db8::1234cpu'                                                               잡음
+  ✓ push '2001:db8::1234end'                                                               잡음
+  ✓ push '2001:db8::1234err'                                                               잡음
+  ✓ push '2001:db8::1234a'                                                                 잡음
+  ✓ push '2001:0db8:0:0:0:0:0:1234abc'                                                     잡음
+  ✓ push 'node2001:0db8:0000:0000:0000:0000:0000:0001'                                     잡음
+  ✓ push 'cafe2001:0db8:0000:0000:0000:0000:0000:0001'                                     잡음
+  ✓ push '2001:db8::deadbeef'                                                              잡음
+  ✓ push '2001:db8::1node'                                                                 잡음
+  ✓ push '[2001:db8::7]:22'                                                                잡음
+  ✓ push 'peer=2001:db8::7.conf'                                                           잡음
+  ✓ push 'FE80::1%eth0'                                                                    잡음
+  ✓ push '::ffff:192.0.2.1'                                                                잡음
+  ✓ push 'x2001::7'                                                                        잡음
+  ✓ push 'std::vector' (주소 아님)                                                             지나감
+  ✓ push 'obj::add' (주소 아님)                                                                지나감
+  ✓ push 'torch::jit::decode' (주소 아님)                                                      지나감
+  ✓ push 'std::__cxx11::basic_string' (주소 아님)                                              지나감
+  ✓ push 'c10::Error' (주소 아님)                                                              지나감
+  ✓ push '12:34:56' (주소 아님)                                                                지나감
+  ✓ push '2026-12-23T01:05:47+0900' (주소 아님)                                                지나감
+  ✓ push 'f.f90:12:34: error' (주소 아님)                                                      지나감
+  ✓ push 'v.7.4.1 starts' (주소 아님)                                                          지나감
+  ✓ push 'at 1.0E-02: 3' (주소 아님)                                                           지나감
+  ✓ push '00:1a:2b:3c:4d:5e' (주소 아님)                                                       지나감
+  ✓ push '10:20:30:40' (주소 아님)                                                             지나감
+== ② θ 글자 검사 (RX scan · 진짜 부르는 꼴)
+  RX §4 = §4-1 True
+  ✓ run.log 'peer node1.2001:db8::7'                                                       잡음
+  ✓ run.log 'peer node1.2001::7'                                                           잡음
+  ✓ run.log 'hosta.2001::7'                                                                잡음
+  ✓ run.log 'server0.fe80::1'                                                              잡음
+  ✓ run.log 'v6.::1'                                                                       잡음
+  ✓ run.log 'x.::1'                                                                        잡음
+  ✓ run.log '2001:db8::1234cpu'                                                            잡음
+  ✓ run.log '2001:db8::1234end'                                                            잡음
+  ✓ run.log '2001:db8::1234err'                                                            잡음
+  ✓ run.log '2001:db8::1234a'                                                              잡음
+  ✓ run.log '2001:0db8:0:0:0:0:0:1234abc'                                                  잡음
+  ✓ run.log 'node2001:0db8:0000:0000:0000:0000:0000:0001'                                  잡음
+  ✓ run.log 'cafe2001:0db8:0000:0000:0000:0000:0000:0001'                                  잡음
+  ✓ run.log '2001:db8::deadbeef'                                                           잡음
+  ✓ run.log '2001:db8::1node'                                                              잡음
+  ✓ run.log '[2001:db8::7]:22'                                                             잡음
+  ✓ run.log 'peer=2001:db8::7.conf'                                                        잡음
+  ✓ run.log 'FE80::1%eth0'                                                                 잡음
+  ✓ run.log '::ffff:192.0.2.1'                                                             잡음
+  ✓ run.log 'x2001::7'                                                                     잡음
+  ✓ run.log 'ip2001:0db8:0000:0000:0000:0000:0000:0001'                                    잡음
+  ✓ run.log '2001:0db8:0000:0000:0000:0000:0000:0001z'                                     잡음
+  ✓ run.log '2001:db8::1z'                                                                 잡음
+  ✓ run.log 'host::ffff:c000:0201'                                                         잡음
+  ✓ run.log 'peer_fe80::7'                                                                 잡음
+  ✓ run.log 'ip192.0.2.1z'                                                                 잡음
+  ✓ progress.json 안 'ip2001:0db8:0000:0000:0000:0000:0000:0001'                            잡음
+  ✓ run.log 'std::vector' (주소 아님)                                                          지나감
+  ✓ run.log 'obj::add' (주소 아님)                                                             지나감
+  ✓ run.log 'torch::jit::decode' (주소 아님)                                                   지나감
+  ✓ run.log 'c10::Error' (주소 아님)                                                           지나감
+  ✓ run.log 'c10d::TCPStore' (주소 아님)                                                       지나감
+  ✓ run.log 'at::cuda::Device' (주소 아님)                                                     지나감
+  ✓ run.log '12:34:56' (주소 아님)                                                             지나감
+  ✓ run.log '2026-12-23T01:05:47+0900' (주소 아님)                                             지나감
+  ✓ run.log 'f.py:12:34: warning' (주소 아님)                                                  지나감
+  ✓ run.log '00:1a:2b:3c:4d:5e' (주소 아님)                                                    지나감
+  ✓ run.log '10:20:30:40' (주소 아님)                                                          지나감
+== ③ 마지막 문 (GV) 의 JSON · 이름 규칙
+  GV 네 자리 같음 True
+  ✓ 2 단계 맞는 JSON                                                                           지나감
+  ✓ 2 단계 JSON 배열                                                                           지나감
+  ✓ 2 단계 manifest.json = {"x": NaN}                                                        잡음
+  ✓ 2 단계 manifest.json = {"x": Infinity}                                                   잡음
+  ✓ 2 단계 manifest.json = {"x": 1, "x": 2}                                                  잡음
+  ✓ 2 단계 manifest.json = {"a": [{"k": 1, "k": 1}]}                                         잡음
+  ✓ 2 단계 manifest.json = "freeform text"                                                   잡음
+  ✓ 2 단계 manifest.json = 3                                                                 잡음
+  ✓ 2 단계 manifest.json = null                                                              잡음
+  ✓ θ 맞는 JSON                                                                              지나감
+  ✓ θ JSON 배열                                                                              지나감
+  ✓ θ progress.json = {"x": NaN}                                                           잡음
+  ✓ θ progress.json = {"x": Infinity}                                                      잡음
+  ✓ θ progress.json = {"x": 1, "x": 2}                                                     잡음
+  ✓ θ progress.json = {"a": [{"k": 1, "k": 1}]}                                            잡음
+  ✓ θ progress.json = "freeform text"                                                      잡음
+  ✓ θ progress.json = 3                                                                    잡음
+  ✓ θ progress.json = null                                                                 잡음
+  NMR 회수 = push True
+  ✓ 2 단계 이름 notes.json                                                                     잡음
+  ✓ 2 단계 이름 people.csv                                                                     잡음
+  ✓ 2 단계 이름 01_x.in.incomplete_20261223_010101                                             잡음
+  ✓ 2 단계 이름 01_x.tainted.incomplete_20261223_010101                                        잡음
+  ✓ 2 단계 이름 resume.json                                                                    잡음
+  ✓ 2 단계 이름 manifest.json (쓰는 이름)                                                          지나감
+  ✓ 2 단계 이름 gpumem.csv (쓰는 이름)                                                             지나감
+  ✓ 2 단계 이름 01_x.in (쓰는 이름)                                                                지나감
+  ✓ 2 단계 이름 01_x.out.incomplete_20261223_010101 (쓰는 이름)                                    지나감
+  ✓ 2 단계 이름 01_x.err.incomplete_20261223_010101 (쓰는 이름)                                    지나감
+  ✓ 2 단계 이름 01_x.receipt.incomplete_20261223_010101 (쓰는 이름)                                지나감
+  ✓ 2 단계 이름 01_x.postcheck (쓰는 이름)                                                         지나감
+  ✓ 2 단계 이름 01_x.tainted (쓰는 이름)                                                           지나감
+  ✓ 2 단계 이름 node.txt (쓰는 이름)                                                               지나감
+  ✓ 2 단계 이름 R0.txt (쓰는 이름)                                                                 지나감
+  ✓ 2 단계 이름 collect_1.txt (쓰는 이름)                                                          지나감
+  ✓ 2 단계 이름 SHA256SUMS (쓰는 이름)                                                             지나감
+  ✓ 2 단계 이름 exit_stop.log (쓰는 이름)                                                          지나감
+== ④ 셸 머리가 물려받은 GIT_CONFIG_GLOBAL · SYSTEM · NOSYSTEM 을 푸나 (블록 다섯)
+  ✓ 2 단계 회수                                                                                잡음
+  ✓ 2 단계 push                                                                              잡음
+  ✓ θ §4                                                                                   잡음
+  ✓ θ §4-1                                                                                 잡음
+  ✓ θ §5                                                                                   잡음
+== ⑤ 여러 줄 J · D · EXP (꼴 검사)
+  ✓ 2 단계 회수 J                                                                              잡음
+  ✓ 2 단계 push J                                                                            잡음
+  ✓ 2 단계 push D                                                                            잡음
+== ⑥ 옛 $USER — 회수 글자 검사가 진짜 계정 (id -un) 을 보나
+  ✓ 2 단계 회수                                                                                잡음
+  ✓ 2 단계 push                                                                              잡음
+맞음 148/148

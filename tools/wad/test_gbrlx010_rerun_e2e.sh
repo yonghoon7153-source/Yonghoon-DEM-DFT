@@ -225,6 +225,22 @@ EOF
 printf '#!/bin/bash\necho gpu03\n' > "$T/bin/hostname"
 mkdir -p "$T/binlogin" && printf '#!/bin/bash\necho ibbtestlogin\n' > "$T/binlogin/hostname" && chmod +x "$T/binlogin/hostname"   # 회수 블록 v2 는 로그인 노드에서 (계산 노드 gpu03 ≠ — v2 는 로그인 노드 호스트 이름 누출을 본다)
 chmod +x "$T/bin/"* "$T/mpi/bin/mpirun"
+cat > "$T/binlogin/getent" <<EOF   # 12-22 Codex GV 회신 — push 블록이 passwd 의 홈을 읽는다 (못 읽으면 멈춘다): 가짜 계정 한 줄 · 그 밖은 진짜
+#!/bin/bash
+[ "\$1 \$2" = "passwd $TUSER" ] || exec $(command -v getent) "\$@"
+echo "$TUSER:x:1000:1000::$H:/bin/bash"
+EOF
+cat > "$T/binlogin/id" <<EOF   # 12-23 agy GV 회신 (P2-4) — 두 블록이 계정을 셸의 USER 보다 id -un 에서 먼저 읽는다: 'id -un' 만 가짜 계정 · 그 밖은 진짜
+#!/bin/bash
+[ "\$*" = "-un" ] || exec $(command -v id) "\$@"
+echo "$TUSER"
+EOF
+cat > "$T/binlogin/git" <<EOF   # 12-22 Codex GV 회신 — push 블록이 보내기 직전에 origin 주소가 우리 GitHub 저장소 하나인지 본다: 'remote get-url' 이 찍는 가짜 원격 경로만 그 주소로 바꿔 찍는다 (그 밖은 진짜 git)
+#!/bin/bash
+case " \$* " in *" remote get-url "*) o=\$($(command -v git) "\$@") || exit; printf '%s\n' "\${o//"$T/origin.git"/https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git}"; exit 0;; esac
+exec $(command -v git) "\$@"
+EOF
+chmod +x "$T/binlogin/"*
 
 # ── 5. 402147 의 실행기를 그대로 (NGPU 3 · CPU 12 · 입력 = 실제 봉인 폴더 사본) ──
 cp -r "$REPO/$INP" "$T/src010"
