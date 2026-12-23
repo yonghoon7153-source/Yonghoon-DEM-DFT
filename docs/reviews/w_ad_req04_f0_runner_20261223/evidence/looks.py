@@ -59,7 +59,7 @@ for slow, f in [(w, x) for w in ("after_band", "from_start") for x in (1.0, 0.7,
     b = R.build_bonds(num, atoms, contacts, L, L, 0.40, "hold")
     sub = ctx.folder / "S4"
     sub.mkdir()
-    (sub / "bonded.data").write_text(R.bonded_data(num, atoms, b, L, H), encoding="utf-8")
+    R.write_text(sub / "bonded.data", R.bonded_data(num, atoms, b, L, H))
     run = R.BondedBed(ctx, sub, atoms, b, H, b["T_b_min_us"] / 200, True)
     try:
         got = R.drive_s4(run, num["P_op_MPa"], num["v_S4"], 10000, 0.01, 100, 20, f * R.derive(R.demo_numbers(), 60)["Z_solid"], 0.001, slow, 1e6)

@@ -22,10 +22,10 @@ bad(){ echo "  ⛔ $*"; BAD=$((BAD + 1)); }
 
 sums(){
   cat <<'F0_SHA_EOF'
-f10ebdab9d8e510529bac08129407bf74869f4ad2e104cba39d4c54f769d33da  scripts/req04_f0_runner.py
+abaf0480235504cf4cd3e0c02bd9a1b2613f9496622eded32dff8c9b81e87d60  scripts/req04_f0_runner.py
 ba8be6cb994817168a96c8a92ebc5cc3a308d4678eb252b32fdc5a508994e6fe  scripts/req04_f0_judge.py
-81a8815648764c7947114a1a42f8221b73e162cabd72e96f7b8584dfcb1fea31  scripts/req04_f0_known.py
-f0d5f05a5fa4683c95a8ae433812cf20d6b95908f6e0262a61cc880eb53820e3  scripts/test_req04_f0_runner.py
+7556d1861241a0186a0c40a1a949297e5350cfaf3be1f877987267f01c25a152  scripts/req04_f0_known.py
+7fb60daf282e0bdd0758f742e546faca0151616e9e1f680957747ff697975aac  scripts/test_req04_f0_runner.py
 739b71e23aff5f172e08cfb36841969f1c1b6992768fb155879fe63711b5e764  scripts/req04_weak_boundary.py
 828a294f44c8c4152086211c594f6ac9f5fd933586310dcc5012e9bdcf469481  scripts/test_req04_weak_boundary.py
 3f387c7c232c028e293e268a5625e234a19991a368213d47a613d7accff9d07c  scripts/req04_area_ratio.py

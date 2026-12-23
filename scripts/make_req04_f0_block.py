@@ -148,10 +148,12 @@ START_TEXT = '''# 등록 런 — 한 줄씩, 앞 줄이 '넘음' 으로 끝난 �
 bash ~/req04_f0_20261223/f0.sh start f01 "1저자 GO 2026-12-24"
 bash ~/req04_f0_20261223/f0.sh start f02 "1저자 GO 2026-12-24"
 bash ~/req04_f0_20261223/f0.sh start f03 "1저자 GO 2026-12-24"
-bash ~/req04_f0_20261223/f0.sh start f04 "1저자 GO 2026-12-24"
+# 아래 --set 은 1저자가 정하는 것이다 (README 의 결정 2 · 4 · 5) — 빼면 등록 글 그대로 돈다
+bash ~/req04_f0_20261223/f0.sh start f04 "1저자 GO 2026-12-24" --set plate_slowdown=from_start
 bash ~/req04_f0_20261223/f0.sh start f05 "1저자 GO 2026-12-24"
-bash ~/req04_f0_20261223/f0.sh start f06 "1저자 GO 2026-12-24"
-bash ~/req04_f0_20261223/f0.sh start f07 "1저자 GO 2026-12-24"
+bash ~/req04_f0_20261223/f0.sh start f06 "1저자 GO 2026-12-24" --set energy_check_break=no
+bash ~/req04_f0_20261223/f0.sh start f07 "1저자 GO 2026-12-24" --set plate_slowdown=from_start --set s4_Z_over_solid=0.35
+# 결정 1 을 개정하면 f05 · f06 · f07 세 줄 끝에 모두 --set zero_area_contact=leave_unbonded 를 더한다
 # 보기 · 묶기
 watch -n 30 bash ~/req04_f0_20261223/f0.sh status
 bash ~/req04_f0_20261223/f0.sh bundle
@@ -192,6 +194,8 @@ if name in ("test_req04_weak_boundary.py", "test_req04_f0_runner.py"):
     print("OK"); sys.exit(0)
 if name == "req04_f0_runner.py" and a[1] in ("check", "known"):
     print("실행본 가짜" if a[1] == "check" else "알려진 답 시험: 1 / 1 맞음 · 1 s"); sys.exit(0)
+if name == "req04_f0_runner.py" and os.environ.get("FAKE_RUN"):
+    d = os.path.join(a[a.index("--out") + 1], a[1]); os.makedirs(d); open(os.path.join(d, "argv.txt"), "w", encoding="utf-8").write(chr(10).join(a[1:])); sys.exit(0)
 sys.argv = a
 sys.path.insert(0, os.path.dirname(os.path.abspath(a[0])))
 runpy.run_path(a[0], run_name="__main__")
@@ -245,6 +249,16 @@ def selftest() -> int:
             note(f"GO 글이 {go or '없으면'} → 거부", "거부" in r.stdout and not (home / "req04_f0_20261223/out/f01").exists(), r.stdout)
         r = sh(f0 + 'start f03 "1저자 GO 2026-12-24"')
         note("앞 항목이 없으면 거부", "앞 항목 f01" in r.stdout and not (home / "req04_f0_20261223/out/f03").exists(), r.stdout)
+        env["FAKE_RUN"] = "1"
+        for item in ("f01", "f03"):
+            r = sh(f0 + f'start {item} "1저자 GO 2026-12-24" --set plate_slowdown=from_start --set s4_Z_over_solid=0.35')
+            p = home / "req04_f0_20261223/out" / item / "argv.txt"
+            got = p.read_text(encoding="utf-8").split("\n") if p.is_file() else []
+            note(f"{item} 의 start 줄이 GO · 상한 · --set 을 그대로 넘긴다", got[:1] == [item] and "1저자 GO 2026-12-24" in got and got[-4:] == ["--set", "plate_slowdown=from_start", "--set", "s4_Z_over_solid=0.35"]
+                 and got[got.index("--cap-gb") + 1] == "4" and (item != "f03" or "뒤에서 시작했다" in r.stdout), r.stdout + " ".join(got))
+        r = sh(f0 + 'start f03 "1저자 GO 2026-12-24"')
+        note("결과 폴더가 있으면 다시 돌리지 않는다", "이미 있다" in r.stdout, r.stdout)
+        del env["FAKE_RUN"]
         code = home / "req04_f0_20261223/code/scripts/req04_f0_judge.py"
         code.write_text(code.read_text(encoding="utf-8").replace("95, 100", "99, 100"), encoding="utf-8")
         r = sh(f0 + 'start f01 "1저자 GO 2026-12-24"')
@@ -265,8 +279,9 @@ def main() -> int:
         ok = BLOCK.is_file() and BLOCK.read_text(encoding="utf-8") == text and START.is_file() and START.read_text(encoding="utf-8") == START_TEXT
         print("블록: " + ("그대로" if ok else "낡았다 — 다시 만든다"))
         return 0 if ok else 1
-    BLOCK.write_text(text, encoding="utf-8", newline="\n")
-    START.write_text(START_TEXT, encoding="utf-8", newline="\n")
+    for path, body in ((BLOCK, text), (START, START_TEXT)):
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(body)
     print(f"썼다: {BLOCK.relative_to(ROOT)} ({len(text.encode())} 바이트) · {START.relative_to(ROOT)}")
     return 0
 

@@ -241,6 +241,19 @@ class GoGuard(unittest.TestCase):
                     self.assertIn("거부", err.getvalue())
                     self.assertFalse((Path(t) / "o").exists(), (item, extra))
 
+    def test_old_python_is_refused_before_anything_is_made(self):
+        """F0-1 이 부르는 T1–T8 프로그램 (고치지 않는 파일) 이 파이썬 3.10 부터 돈다."""
+        with tempfile.TemporaryDirectory() as t:
+            argv = ["f01", "--lmp", "/bin/true", "--out", str(Path(t) / "o"), "--choices", str(ROOT / R.CHOICES_FILE), "--go", "1저자 GO 2026-12-24", "--cap-hours", "1", "--cap-gb", "4"]
+            keep, R.PYTHON_NOW = R.PYTHON_NOW, (3, 9)
+            try:
+                with contextlib.redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(R.main(argv), 2)
+            finally:
+                R.PYTHON_NOW = keep
+            self.assertIn("파이썬 3.10", err.getvalue())
+            self.assertFalse((Path(t) / "o").exists())
+
     def test_order_of_items(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

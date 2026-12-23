@@ -54,6 +54,9 @@ PIN_VERSION = "30 Sep 2026 - Update 1"
 PIN_LMP_SHA256 = "228499ff3f0e7efa6c12d0d0a7026bcd087cb0adb643d4549e89235969e6bb67"      # 요청 3 (트랙 B) 이 쓴 실행본
 
 
+PYTHON_NOW = sys.version_info[:2]
+
+
 class Refuse(Exception):
     """시작하지 않는다 — 입력이 등록이나 계약과 다르다 (rc 2)."""
 
@@ -192,6 +195,12 @@ def derive(num: dict, P_MPa) -> dict:
             "eta": num["eta_factor"] * (num["rho"] * 1e3) * (R0 * 1e-6) ** 2 * v * 1e9,        # kg/s → pg/µs
             "k_t": num["kt_num"] / num["kt_den"] * num["E_GPa"] * GPA * R0,
             "steps_S1": steps, "cap_S1": num["step_cap_factor"] * steps}
+
+
+def need_python() -> None:
+    """등록 런 · 알려진 답 시험은 파이썬 3.10 부터 — F0-1 이 부르는 T1–T8 프로그램 (고치지 않는 파일) 이 그렇다."""
+    if PYTHON_NOW < (3, 10):
+        raise Refuse(f"파이썬 3.10 이상이어야 한다 (지금 {PYTHON_NOW[0]}.{PYTHON_NOW[1]})")
 
 
 def seal_faults(root: Path) -> List[str]:
@@ -400,7 +409,7 @@ def _env() -> dict:
 def run_deck(cmd: Sequence[str], folder: Path, name: str, text: str, deadline: float, expect_error: bool = False) -> str:
     """덱 하나를 끝까지 돌리고 화면 글을 돌려준다.  실패 · 시간 넘김 = 기술 중지 (expect_error 면 거부되는지를 본다)."""
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / name).write_text(text, encoding="utf-8", newline="\n")
+    write_text(folder / name, text)
     try:
         p = subprocess.run(list(cmd) + ["-log", name + ".log", "-in", name], cwd=folder, env=_env(), stdin=subprocess.DEVNULL,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, timeout=max(1.0, deadline - time.time()))
@@ -408,7 +417,7 @@ def run_deck(cmd: Sequence[str], folder: Path, name: str, text: str, deadline: f
         raise TechnicalStop(f"자원 상한 (시간) 에 닿았다: {name}")
     except OSError as exc:
         raise TechnicalStop(f"실행본을 못 띄웠다: {exc}")
-    (folder / (name + ".out")).write_text(p.stdout, encoding="utf-8", newline="\n")
+    write_text(folder / (name + ".out"), p.stdout)
     bad = p.returncode != 0 or "ERROR" in p.stdout
     if bad and not expect_error:
         tail = [x for x in p.stdout.splitlines() if "ERROR" in x][:2] or p.stdout.splitlines()[-2:]
@@ -580,9 +589,15 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def write_text(path: Path, text: str) -> None:
+    """줄 끝은 어디서나 LF (파이썬 3.8 부터 · `Path.write_text` 의 newline 은 3.10 부터다)."""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def write_json(path: Path, obj) -> None:
     tmp = Path(str(path) + ".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+    write_text(tmp, json.dumps(obj, ensure_ascii=False, indent=1, allow_nan=False) + "\n")
     os.replace(tmp, path)
 
 
@@ -596,7 +611,7 @@ def gzip_same(path: Path) -> None:
 
 def write_sums(folder: Path) -> None:
     files = sorted(p for p in Path(folder).rglob("*") if p.is_file() and p.name != "SHA256SUMS")
-    (Path(folder) / "SHA256SUMS").write_text("".join(f"{sha256(p)}  {p.relative_to(folder).as_posix()}\n" for p in files), encoding="utf-8", newline="\n")
+    write_text(Path(folder) / "SHA256SUMS", "".join(f"{sha256(p)}  {p.relative_to(folder).as_posix()}\n" for p in files))
 
 
 CODE_FILES = ("scripts/req04_f0_runner.py", "scripts/req04_f0_judge.py", "scripts/req04_weak_boundary.py", "scripts/req03_trackb_bpm_mapping.py",
@@ -837,7 +852,7 @@ def f01_bonds(ctx: Context) -> Tuple[dict, dict]:
     data, deck, info = bond_deck(ctx.num)
     d = ctx.folder / "bond"
     d.mkdir(parents=True, exist_ok=True)
-    (d / "bonds.data").write_text(data, encoding="utf-8", newline="\n")
+    write_text(d / "bonds.data", data)
     ctx.deck("bond", "in.bonds", deck)
     ref, = read_dump(d / "ref.dump")
     now, = read_dump(d / "now.dump")
@@ -961,8 +976,8 @@ def f01_mdr(ctx: Context) -> Tuple[dict, dict]:
         atoms += [f"{2 * k - 1} 1 {g17(2 * R0)} {g17(num['rho'])} 0 {g17(yy)} 0", f"{2 * k} 1 {g17(2 * (R2 if k == 3 else R0))} {g17(num['rho'])} {g17(x)} {g17(yy)} 0"]
     folder = ctx.folder / "mdr"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "mdr.data").write_text(f"f0 mdr cases\n\n10 atoms\n1 atom types\n\n{g17(-L)} {g17(L)} xlo xhi\n0 {g17(5 * L)} ylo yhi\n{g17(-L)} {g17(L)} zlo zhi\n\nAtoms # sphere\n\n"
-                                     + "\n".join(atoms) + "\n", encoding="utf-8", newline="\n")
+    write_text(folder / "mdr.data", f"f0 mdr cases\n\n10 atoms\n1 atom types\n\n{g17(-L)} {g17(L)} xlo xhi\n0 {g17(5 * L)} ylo yhi\n{g17(-L)} {g17(L)} zlo zhi\n\nAtoms # sphere\n\n"
+                                     + "\n".join(atoms) + "\n")
     m, vb = 2000, big / (2000 * dt)                            # 4 · 5 번 짝을 big 만큼 누른다
     back = 1000                                                # 5 번은 그 반을 되돌린다
     out = "c_pp[1] c_pp[2] c_pl[1] c_pl[2] c_pl[3] c_pl[4]"
@@ -1043,7 +1058,7 @@ def f01_t18(ctx: Context) -> Optional[dict]:
     out = ctx.folder / "t18"
     p = subprocess.run([sys.executable, str(_HERE / "req03_trackb_twosphere.py"), "--lmp", ctx.lmp, "--out-dir", str(out)], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                        stderr=subprocess.STDOUT, universal_newlines=True, env=dict(_env(), PYTHONDONTWRITEBYTECODE="1"), timeout=max(1.0, ctx.deadline - time.time()))
-    (ctx.folder / "t18.out").write_text(p.stdout, encoding="utf-8", newline="\n")
+    write_text(ctx.folder / "t18.out", p.stdout)
     try:
         r = json.loads((out / "req03_trackB_twosphere_results.json").read_text(encoding="utf-8"))
         return {"n_cases": int(r["n_cases"]), "n_pass": int(r["n_pass"])}
@@ -1069,10 +1084,10 @@ def item_f01(ctx: Context) -> dict:
     r["force_pairs"] = pairs
     rows = [bond_row(p["bond"], p["i"], p["j"], p["type"], bonds["info"]["types"][p["type"]], p["r0"], repr(num["a_fixed_um"])) for p in bonds["info"]["place"].values()]
     ref_text = dump_text("S3 기준 덤프", bonds["ref"], rows, {})
-    (ctx.folder / "S3_reference.txt").write_text(ref_text, encoding="utf-8", newline="\n")
+    write_text(ctx.folder / "S3_reference.txt", ref_text)
     pv = bonds["cases"]["virial_kPa"]
     hold_text = dump_text("유지 끝 덤프", bonds["now"], rows, {"S3_reference_sha256": sha256(ctx.folder / "S3_reference.txt"), "stress_kPa_lammps_sign": " ".join(map(g15, pv))})
-    (ctx.folder / "hold_end.txt").write_text(hold_text, encoding="utf-8", newline="\n")
+    write_text(ctx.folder / "hold_end.txt", hold_text)
     n = len(bonds["now"].rows)
     r["S3_reference_dump"], r["hold_end_dump"] = check_dump_text(ref_text, n, len(rows)), check_dump_text(hold_text, n, len(rows))
     mdr, rec = f01_mdr(ctx)
@@ -1413,7 +1428,7 @@ def s0_pack(ctx: Context, folder: Path, d: dict, seed: int) -> Tuple[Dict[int, T
     dt = 0.05 * math.sqrt(m / k)
     s = Session(ctx.cmd, folder, ctx.deadline, ctx.cap_gb)
     try:
-        (folder / "start.data").write_text(atoms_data(f"f0 S0 start seed {seed}", dict(enumerate(s0_positions(seed, N, L, H, R), 1)), R, num["rho"], L, H), encoding="utf-8", newline="\n")
+        write_text(folder / "start.data", atoms_data(f"f0 S0 start seed {seed}", dict(enumerate(s0_positions(seed, N, L, H, R), 1)), R, num["rho"], L, H))
         law = f"hooke {g17(k)} {g17(0.5 * math.sqrt(m * k))} damping velocity tangential linear_nohistory 0.0 0.0"
         s.do(HEAD_MDR.format(b="p p f", cut=g17(5.0 * R0)) + f"read_data start.data\nneighbor {g17(0.5 * R0)} bin\nneigh_modify delay 0 every 1 check yes\npair_style granular\npair_coeff * * {law}\n"
              f"region rb plane 0 0 0 0 0 1 side in units box\nregion rt plane 0 0 {g17(H)} 0 0 -1 side in units box\n"
@@ -1453,7 +1468,7 @@ class LammpsBed:
         self.A, self.folder = self.L ** 2, folder
         self.s = Session(ctx.cmd, folder, ctx.deadline, ctx.cap_gb)
         R0 = num["R0_um"]
-        (folder / "start.data").write_text(atoms_data("f0 S1 start", atoms, R0, num["rho"], self.L, self.H0), encoding="utf-8", newline="\n")
+        write_text(folder / "start.data", atoms_data("f0 S1 start", atoms, R0, num["rho"], self.L, self.H0))
         self.s.do(HEAD_MDR.format(b="p p f", cut=g17(4.0 * R0)) + f"read_data start.data\nneighbor {g17(0.5 * R0)} bin\nneigh_modify delay 0 every 1 check yes\n" + mdr_pair_line(num, d))
         self._finish_setup(f"timestep {g17(self.dt)}")
         self.state = self._look()
@@ -1508,7 +1523,7 @@ def resume_bed(ctx: Context, folder: Path, d: dict, saved: Path, H: float) -> La
     rows = sorted(hist.rows)
     text = f"newton off\natom_modify map array\nread_restart {saved}.restart\nneighbor {g17(0.5 * num['R0_um'])} bin\nneigh_modify delay 0 every 1 check yes\ncomm_modify vel yes cutoff {g17(4.0 * num['R0_um'])}\n"
     for k, c in enumerate(MDR_COLUMNS, 1):
-        (folder / f"h_{c}.txt").write_text(f"{len(rows)}\n" + "".join(f"{int(r[0])} {g17(r[k])}\n" for r in rows), encoding="utf-8", newline="\n")
+        write_text(folder / f"h_{c}.txt", f"{len(rows)}\n" + "".join(f"{int(r[0])} {g17(r[k])}\n" for r in rows))
         text += f"variable h_{c} atomfile h_{c}.txt\nset group all d_{c} v_h_{c}\n"
     bed.s.do(text)
     bed._finish_setup("")
@@ -1753,7 +1768,7 @@ def prepare(ctx: Context, P: int, where: Path, bed: dict, sub: Path) -> Tuple[di
     L = ctx.num["L_um"]
     b = build_bonds(ctx.num, atoms, contacts, L, L, ctx.num["W_F07"], ctx.choices["zero_area_contact"])
     sub.mkdir(parents=True, exist_ok=True)
-    (sub / "bonded.data").write_text(bonded_data(ctx.num, atoms, b, L, bed["H_S2_um"]), encoding="utf-8", newline="\n")
+    write_text(sub / "bonded.data", bonded_data(ctx.num, atoms, b, L, bed["H_S2_um"]))
     table = sub / "bond_table.tsv"
     write_rows(table, ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um"), ({k: (g17(x[k]) if k == "r0_um" else str(x[k])) for k in ("id", "i", "j", "type", "r0_um", "a_req_um", "a_used_um")} for x in b["bonds"]))
     first = ctx.folder.parent / "f05" / sub.name / table.name
@@ -1786,7 +1801,7 @@ def item_f05(ctx: Context) -> dict:
         texts = sum(1 for r, u in zip(table, again.a_used) if r[6] != u) + abs(len(table) - len(b["bonds"]))
         zero = [float(x) for x in (sub / "zero.txt").read_text(encoding="utf-8").split()]
         S3, = read_dump(sub / "S3.dump")
-        (sub / "S3_reference.txt").write_text(dump_text("S3 기준 덤프", S3, b["bonds"], {}), encoding="utf-8", newline="\n")
+        write_text(sub / "S3_reference.txt", dump_text("S3 기준 덤프", S3, b["bonds"], {}))
         m0 = ctx.num["rho"] * 4.0 / 3.0 * math.pi * ctx.num["R0_um"] ** 3
         out.append({"P_fab_MPa": P, "n_atoms": len(atoms) - len(lost), "n_bonds": len(got), "n_position_bits_differ": moved + len(lost), "n_radius_bits_differ": grown + len(lost), "pairs_equal": got == want,
                     "n_a_text_differ": texts, "energy_at_creation_fJ": zero[0], "largest_force_at_creation_nN": max(map(abs, zero[1:])), "mass_rel_err_max": max(abs(r["mass"] / m0 - 1.0) for r in t.values()),
@@ -1880,7 +1895,7 @@ class BondedBed:
         alive, = read_dump(self.folder / f"{name}_bonds.dump")
         left = {(int(min(r[0], r[1])), int(max(r[0], r[1]))) for r in alive.rows}
         bonds = [x for x in self.b["bonds"] if (x["i"], x["j"]) in left]
-        (self.folder / f"{name}.txt").write_text(dump_text("유지 끝 덤프", f, bonds, {"P_op_MPa": g15(P), "S3_reference_sha256": sha256(reference), "stress_MPa_tension_positive_xx_yy_zz_xy_xz_yz": " ".join(map(g15, stress))}), encoding="utf-8", newline="\n")
+        write_text(self.folder / f"{name}.txt", dump_text("유지 끝 덤프", f, bonds, {"P_op_MPa": g15(P), "S3_reference_sha256": sha256(reference), "stress_MPa_tension_positive_xx_yy_zz_xy_xz_yz": " ".join(map(g15, stress))}))
         return {"n_bonds_alive": len(bonds), "stress_MPa": stress}
 
 
@@ -1921,7 +1936,7 @@ def item_f07(ctx: Context) -> dict:
             run.s.do(f"write_dump all custom S3.dump {BPM_ATOM_COLUMNS} modify sort id format float %.15g")
             S3, = read_dump(sub / "S3.dump")
             ref = sub / "S3_reference.txt"
-            ref.write_text(dump_text("S3 기준 덤프", S3, b["bonds"], {}), encoding="utf-8", newline="\n")
+            write_text(ref, dump_text("S3 기준 덤프", S3, b["bonds"], {}))
             ends: Dict[str, dict] = {}
             back_um = bed["H_S2_um"] - bed["H_hold_um"]
             cap = num["step_cap_factor"] * (max(back_um, 0.0) / (num["v_S4"] * dt) + len(num["P_op_MPa"]) * num["hold_S4_steps"])      # L212 (O3)
@@ -2015,6 +2030,7 @@ def need_file(path: str, what: str) -> str:
 def start_registered(a) -> int:
     """등록 런 하나 (F0-1 … ).  모자란 것이 있으면 폴더도 만들지 않는다."""
     go = read_go(a.go)
+    need_python()
     for name, x in (("--cap-hours", a.cap_hours), ("--cap-gb", a.cap_gb)):
         if x is None or not math.isfinite(x) or x <= 0:
             raise Refuse(f"잠정 자원 상한이 있어야 한다: {name}")
@@ -2094,6 +2110,7 @@ def make_bundle(out: Path) -> int:
 
 
 def show_check(a) -> int:
+    need_python()
     bad = seal_faults(ROOT)
     print("봉인: " + ("그대로" if not bad else " / ".join(bad)))
     registered_numbers()

@@ -214,14 +214,14 @@ def bonded_lattice(a, out: Path, rep: Report) -> None:
     b = R.build_bonds(num, atoms, contacts, L, L, num["W_F07"], "hold")
     sub = ctx.folder / "S4"
     sub.mkdir()
-    (sub / "bonded.data").write_text(R.bonded_data(num, atoms, b, L, H), encoding="utf-8", newline="\n")
+    R.write_text(sub / "bonded.data", R.bonded_data(num, atoms, b, L, H))
     sign = R.bond_virial_sign(ctx)
     run = R.BondedBed(ctx, sub, atoms, b, H, b["T_b_min_us"] / 200, sign)
     try:
         run.s.do(f"write_dump all custom S3.dump {R.BPM_ATOM_COLUMNS} modify sort id format float %.15g")
         S3, = R.read_dump(sub / "S3.dump")
         ref = sub / "S3_reference.txt"
-        ref.write_text(R.dump_text("S3 기준 덤프", S3, b["bonds"], {}), encoding="utf-8", newline="\n")
+        R.write_text(ref, R.dump_text("S3 기준 덤프", S3, b["bonds"], {}))
         ends = {}
         Z = ctx.choices["s4_Z_over_solid"] * R.derive(R.demo_numbers(), 60)["Z_solid"]
         got = R.drive_s4(run, num["P_op_MPa"], num["v_S4"], num["hold_S4_steps"], num["band"], 100, 20, Z, num["plate_clip"], "from_start", 1e6, lambda p: ends.update({p: (run.hold_end(p, ref), run.state, run.H)}))
@@ -286,6 +286,7 @@ def refusals(a, out: Path, rep: Report) -> None:
 def main(a) -> int:
     if not a.lmp or not a.out:
         raise R.Refuse("--lmp 와 --out 이 있어야 한다")
+    R.need_python()
     out = R.new_folder(Path(a.out))
     rep, t0 = Report(), time.time()
     f = R.lammps_facts([R.need_file(a.lmp, "실행본")], out)
@@ -295,7 +296,8 @@ def main(a) -> int:
         try:
             part(a, out, rep)
         except Exception as exc:                               # 한 묶음이 죽어도 나머지를 본다 — 죽은 것은 틀림이다
-            rep.check(part.__name__, False, f"{type(exc).__name__}: {exc}")
+            what = Path(str(exc.filename)).name if isinstance(exc, OSError) and exc.filename else exc
+            rep.check(part.__name__, False, f"{type(exc).__name__}: {what}")
         print(f"  ({part.__name__} {time.time() - t:.0f} s)", flush=True)
     bad = [r["name"] for r in rep.rows if not r["ok"]]
     R.write_json(out / "known.json", {"lammps": f, "checks": rep.rows, "n": len(rep.rows), "n_bad": len(bad), "seconds": round(time.time() - t0, 1),

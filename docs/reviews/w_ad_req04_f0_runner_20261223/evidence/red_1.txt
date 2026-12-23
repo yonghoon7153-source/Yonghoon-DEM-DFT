@@ -1,4 +1,4 @@
-  File "/tmp/claude-0/s/384979410663/scratchpad/wt_f0/scripts/test_req04_f0_runner.py", line 29, in <module>
+  File "scripts/test_req04_f0_runner.py", line 29, in <module>
     import req04_f0_judge as J  # noqa: E402
     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 ModuleNotFoundError: No module named 'req04_f0_judge'
