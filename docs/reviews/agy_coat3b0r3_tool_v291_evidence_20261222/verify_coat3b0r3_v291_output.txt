@@ -1,0 +1,33 @@
+=== [SECTION 1] Target Fingerprints, Block Check, and Frozen Assets ===
+  scripts/coating_mpm_stage3b0_r3.py: lines=6211 bytes=337979 sha256=52b0b5169a20770c4e24c28ff9006b9f71b65b18e0f233f04f19105ffdfcfe04
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh: lines=1252 bytes=52732 sha256=116d81d6d5e636d401947343a6fa448a20bfe0c268f4412de12c85fb807f2ebe
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt: lines=1260 bytes=53431 sha256=a980b11eb566dd0fa321120a0694afc9e9633096fac17e6a474248987cd4efa0
+  scripts/test_coating_mpm_stage3b0_r3.py: lines=12631 bytes=828033 sha256=ce55e0ee259eca5bd1c2a7dfdb622f1b61615114fb4efefaae6d0052e6027ae3
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md: lines=58 bytes=14586 sha256=d171e3351b9e2d8f01728ef92d3836ab50cfc9f3785de752eda4615b69c142d5
+  docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md: lines=533 bytes=150765 sha256=e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md: lines=33 bytes=4737 sha256=b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227
+  r3_run.sh_md5=b71e7c36270dcfeedcde5d41b873cf3b block_check_rc=0 block_check_out=CHECK_OK r3_block.txt md5=b71e7c36270dcfeedcde5d41b873cf3b pins=20
+  locked_upstream_ok=True errs=0 frozen_pins_ok=True errs=0
+
+=== [SECTION 2] Q1 Direct Closure Verification (agy v2.8: R3V8A-P101..P301) ===
+  R3V8A-P101: 2A=OTHER_ARM_RECORDS_NOT_CLEAN(probs=1) 2B1=OTHER_ARM_RECORDS_NOT_CLEAN 2B2=OTHER_ARM_RECORDS_NOT_CLEAN 2C=(ref=OTHER_ARM_RECORDS_NOT_CLEAN,rsh_rc=2,sbatch=0) 2D=OTHER_ARM_RECORDS_NOT_CLEAN 2E=OTHER_ARM_RECORDS_NOT_CLEAN 2F=UNEXPECTED_ARM_FOLDER
+  R3V8A-P102: default_start_method=forkserver cx_common_uses_fork=True v27_arm_9workers=(rc=0,receipts=9,real_engine_calls=0)
+  R3V8A-P201: a1_job_states={} verdict=3B0_R3_TECH_HOLD env_change_allowed=False
+  R3V8A-P202: rc=2 stderr_len=0 pass=False errors=['summary_unreadable:JSONDecodeError']
+  R3V8A-P203: rc1=0 has_no_record=True src_rerun=False(OLDER_PIN_NOT_VERIFIED) res_rerun=False(OLDER_PIN_NOT_VERIFIED) verdict_eq=True rebundle_rc=0 rebundle_bytes_eq=True
+  R3V8A-P301: rsh_rc=2 has_rc2=True has_rc0=False
+
+=== [SECTION 3] Q1 Direct Closure Verification (CA29-01..08 & CK291-01..02) ===
+  CA29-01_03_claim: empty_claimed=True dup_refused=True no_job_refused=True garb_before=None garb_claimed=True garb_after=700003
+  CA29-01_lost_launch: job_rc=0 marker_now=700001 release_rc=0 release_line=RELEASED the open submission was made: job 700001 bundle_rc=0 bundle_ok=True
+  CA29-04_just_starting: open_hash_is_just_starting=True sibling_wait_rc=0 r9_receipt=True
+  CA29-05_07_undo: none_empty=(left=[],exists=False) none_nonempty=(left=[],kept=True) made_true_order=[('unlink', '.attempt_1.reserve.z'), ('unlink', 'attempt_1.record_hashes.json'), ('rmtree', 'attempt_1')]
+  CA29-08: shown_name=copy_2026.12.22_of_R1 ro_dir=(rc=2,no_longer_count=True) ro_file=(rc=2,still_stand=True)
+  CK291-01: first_start_rc=0 second_start_rc=2 jobid_kept=700001 over_files=0 rerun_after_rc=0
+  CK291-02: node2_rc=0 node1_rc=2 jobid_kept=700002 over_700001=700001 late_job_rcs=[2] out_unchanged=True rerun_700002_rc=0
+
+=== [SECTION 4] Q2/Q3 Stress & New Findings Direct Reproductions ===
+  Q2_json_strict: bad={'1e400': 'REJECTED', '-1e400': 'REJECTED', '2**63': 'REJECTED', '-2**63-1': 'REJECTED', '5000_digits': 'REJECTED'} int64_bounds_ok=True pinned_jsons_ok=True
+  R3V291A-P201: a_ro_sbatch_rc=0(sbatch_calls=1) b_cut_rerun_R1=(submit_rc=0,job_rc=0,computed_arms=9/9) c_cut_env_reason=(job_rc=0,verdict=3B0_R3_PASS,reason=upg)
+  R3V291A-P301_clean_job_id: plain_2lines=(rc=1,out=) cluster_2lines=(rc=0,out=700001)
+  R3V291A-P302_concurrent_rerun_env: rerun_rc=0 rerun_env_rc=0 queued_jobs=['700001', '700002'] mixed_eval_verdict=3B0_R3_TECH_HOLD
