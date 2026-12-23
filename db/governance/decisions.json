@@ -19054,6 +19054,68 @@
         }
       ],
       "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다."
+    },
+    {
+      "id": "D-2026-12-23-dem-req03-gbrlx010-rerun-r1-amend3-second-continuation",
+      "schema_version": 2,
+      "kind": "policy",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_gbrlx010_rerun_r1_amend3_second_continuation",
+      "amends": [
+        "D-2026-12-15-dem-req03-gbrlx010-rerun-r1"
+      ],
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 의 열린 이완 02_open_relax 하나 — gbrlx010 (402147) → gbrlx010r1 (433743) → gbrlx010r2"
+        ],
+        "tasks": [
+          "relaxed_separation_work"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · 열린 상태 dipfield · BFGS relax"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 2 단계 — 010r1 결과 전 개정 ③ (제안): 010 열린 이완을 한 번 더 (마지막) 잇는다 · SCF 문턱을 카드 값 1e-8 에 고정 · BFGS 이력 이어받기 · 110 다음 차례",
+      "statement": "① 010r1 (ibb 433743) 의 02_open_relax_r1 이 카드 R1 에 걸렸다 — SCF 48 개는 수렴 · 49 번째가 300 반복 안에 문턱에 못 닿음 · 구조 이완은 진행 중이었다. 카드 R1 의 '한 번만' 을 010_0.25 의 이 열린 이완 하나에 한해 두 번까지로 넓힌다. 이 잇기 (gbrlx010r2) 가 마지막이다 — R1 이나 시간 한도에 또 걸리면 010 은 값 없음으로 닫고 더 잇지 않는다. ② 바꾸는 입력 줄은 여섯이다: &IONS upscale = 1.0d0 (QE 기본 100 · 수렴 근처에서 SCF 문턱을 1e-8 → 1e-10 으로 자동으로 조이는 기능을 끈다 → 문턱은 카드 값 conv_thr 1.0d-8 에 머문다) · mixing_beta 0.1 → 0.2 (카드 원래 값) · electron_maxstep 300 → 500 · restart_mode = 'restart' · prefix · outdir. 셀 · 원자 · k · cutoff · conv_thr · 힘 · 에너지 문턱 · dipfield · smearing 은 그대로다. ③ 시작 좌표 = 010r1 출력의 마지막 다 쓰인 ATOMIC_POSITIONS (verified-carry). 010r1 이 남긴 상태에서 BFGS 이력 (.bfgs) 과 전하밀도 · 구조 (.save) 를 옮겨 쓴다 (파동함수 · 섞기 이력은 안 옮긴다). 이력 파일은 세는 수 두 칸만 바꾼다 (SCF 수 48 → 0 · BFGS 걸음 수 47 → 1) — 실행기와 판독기가 출력의 SCF 번호를 1 부터 세기 때문이다. 좌표 · 기울기 · 에너지 · 역헤시안은 그대로 둔다. 상태가 온전하지 않으면 (파일 없음 · 좌표가 새 입력과 다름 · 세는 수가 48 · 47 이 아님) 제출하지 않고 묻는다. ④ 차례 = 110 (436457) 이 큐를 떠난 뒤 (정상 종료든 실패든) 자동 시작 (Slurm 의존 afterany) · 3 장 · 한 번에 하나는 그대로. 110 을 이어 돌리는 입력 (메모리로 멈출 때) 은 이 결정에 들지 않는다 — 따로 묻는다. ⑤ 010r2 판독 길 (두 번째 잇기의 사슬 · 바뀐 줄 · 상태 기록 대조) 은 W 를 보기 전에 판독기에 넣고 시험한다. 그 전까지 판독기는 010r2 를 거부한다. ⑥ 111 · 110 의 규칙 (upscale 기본 · 다시 돌리기 한 번) 과 W · G 게이트 · 문턱은 바꾸지 않는다.",
+      "rationale": "원인 (사용자가 돌린 보기 전용 줄 · 셈과 힘만 · W 안 봄): QE 는 걸음마다 SCF 문턱을 conv_thr × MIN(1, 에너지 오차/(문턱 × upscale), 힘 오차/(문턱 × upscale)) 로 조이고 바닥이 conv_thr/upscale 이다 (QE 7.4.1 PW/src/move_ions.f90 240–243 줄). 010r1 의 마지막 문턱은 1–3e-10 Ry 였고, 멈춘 49 번째 SCF 는 카드 문턱 1e-8 을 ≈ 100–130 반복에 이미 지났지만 295 반복에서 2.5e-9 에 머물렀다. 즉 멈춘 까닭은 카드 문턱이 아니라 자동으로 조여진 문턱이다. β 0.2 로 돌린 첫 잡 (402147) 은 SCF 79 개가 다 수렴했고 1e-8 까지 평균 39 · 최대 68 반복이었다 — β 0.1 이 오히려 느렸다 (끝 문턱까지 마지막 열 개 평균 ≈ 80). 문턱 1e-8 의 영향: 총에너지 1e-8 Ry = 1.4e-7 eV → 이 넓이 (71.84 Å²) 에서 W 에 ≈ 3e-8 J/m² (R3 허용 0.01 J/m²) · 첫 잡이 1e-8 문턱으로 푼 두 SCF 의 'Total SCF correction' 은 2.4e-4 · 2.8e-4 Ry/Bohr 로 힘 문턱 1e-3 보다 작고 QE 가 그 보정을 힘에 더한다. 이력을 잇는 까닭: 010r1 은 이력 없이 새로 시작해 첫 잡이 멈출 때의 힘 오차 (≈ 2.2–3.3e-3) 를 되찾는 데만 ≈ 40 걸음을 썼다. 재시작이 이력 · 밀도 · 좌표를 읽는 길은 QE 7.4.1 원본에서 확인했다 (hinit0.f90 · potinit.f90 · bfgs_module.f90 · read_conf_from_file.f90). 세는 수는 QE 안에서 출력 번호와 '첫 걸음인가' 판단에만 쓰인다 — SCF 수 0 은 첫 걸음의 에너지 감소 검사를 한 번 건너뛰게 하고, 걸음 수 1 은 이력을 쓰는 보통 걸음으로 들어가게 한다. ibb 는 01-02 까지라 걸음 수를 줄이는 쪽이 안전하다.",
+      "decision_state": "proposed",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "2 단계 W 0 건 · 010r1 은 SCF 반복 수 · SCF 문턱 · 힘 오차 · 걸음마다의 에너지 차 (수렴 지표) 만 봤다 — 총에너지 · W 는 안 봤다",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "tools/wad/run_gb_relax_ibb.sbatch",
+        "tools/wad/gb_rigid_separation.py",
+        "db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1/02_open_relax_r1.in",
+        "db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147/02_open_relax.out"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-23",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-23",
+          "state": "proposed",
+          "by": "claude",
+          "note": "한 번 더 잇기 (권고 · 110 다음 차례 · 결과 전) / 값 없이 닫기 (카드 원래 규칙)"
+        }
+      ],
+      "_note": "비준 전이다 — 사용자 12-23 '110 기존꺼 이어서 할 수 있게 처리해놔' 를 '110 다음에 010 을 이어 돌릴 준비를 해 둬라' 로 읽고 준비만 한다. 설정 (②③) 은 그 뒤에 정한 Claude 제안이라 사용자가 본 적이 없다. active 가 되기 전에는 제출하지 않는다 (제출 블록이 이 원장을 읽어 active 가 아니면 멈춘다)."
     }
   ]
 }
