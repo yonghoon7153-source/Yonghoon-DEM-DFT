@@ -6,14 +6,12 @@ tags: [zn, orca, kgy, runbook]
 status: ⏸ 예비 — hit2 가 돌아와서 hit2 에서 잇는다 (12-23 · 둘 다 돌리지 않는다)
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
-confidence: high
-verificationStatus: verified
-verifiedAt: 2026-12-23
-verifiedBy: self
+confidence: medium
+verificationStatus: unverified
 explored: false
 authoredBy: agent
 effort: medium
-claimType: procedural
+claimType: prescriptive
 evidenceScope: single-source
 ---
 
