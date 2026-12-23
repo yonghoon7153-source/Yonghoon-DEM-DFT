@@ -6,7 +6,7 @@
 
 ## 장 서문 — Ni가 많을수록 격자는 크게 줄지만 열화 연결은 상관 수준이다
 
-*읽기 카드 8편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 8편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
 
 층상 Ni-rich 양극에서 Ni 비율이 오르면 충전 중 격자 부피 수축이 커진다는 결과는 네 편의 측정이 같은 방향으로 받친다. 수축의 큰 몫은 깊은 충전에서 c축이 무너지면서 생긴다. [근거: Ishidzu K. et al. 2016 (`ishidzu2016_ncm-ni-fraction-lattice-volume-change-cycle-fade`); de Biasi L. et al. 2017 (`debiasi2017_ncm-ni-content-operando-xrd-lattice-volume-energy-density`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking`); Kondrakov A.O. et al. 2017 (`kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft`)]
 

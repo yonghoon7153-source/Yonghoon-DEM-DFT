@@ -4,73 +4,73 @@
 
 > 무음극(anode-free) 셀의 Li 석출 · 박리와 공극, 합금 · Ag–C · 탄소 인터레이어, Li 금속의 역학(탄성 · 소성 · 크리프)과 전해질 침투, 적층압.
 
-## 장 서문 — 무음극 셀의 성패는 계면 접촉과 Li 흐름이 가른다
+## 장 서문 — 무음극 Li의 석출과 박리는 압력과 계면이 함께 정한다
 
-*읽기 카드 18편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-06 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 21편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-23*
 
-무음극 셀은 충전 때 Li를 집전체와 고체전해질 사이에 석출시킨다. 방전 끝에는 그 Li를 거의 다 벗겨 내야 한다. [근거: Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`)]
+이 논문들의 공통 질문은 세 가지다. 무음극 셀과 Li 금속 음극에서 Li가 어디에 쌓이는지, 박리 때 접촉을 어떻게 잃는지, 고체전해질로 언제 파고드는지다. [근거: Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`); Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Kazyak et al. 2020 (`kazyak2020_li_penetration_ceramic_se_operando_microscopy`)]
 
-이 과정의 고장은 세 가지로 모인다. 첫째는 낮은 응력에서 흐르는 Li 금속의 성질이고, 둘째는 박리 끝에 접촉이 끊기며 생기는 공극이며, 셋째는 Li가 고체전해질 속으로 들어가는 침투다. [근거: Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`); Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`); Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Kazyak et al. 2020 (`kazyak2020_li_penetration_ceramic_se_operando_microscopy`); Sandoval et al. 2025 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free`)]
+Li는 아주 낮은 응력에서 항복하고 크리프한다. 그래서 적층압이 높으면 Li가 전해질 공극으로 흘러 단락하고, 낮으면 박리 끝에 공극이 남는다. [근거: Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`); Doux et al. 2020 (`doux2020_stack_pressure_assb`); Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`)]
 
-적층압과 유지 시간, 합금 층과 탄소 층이 석출을 고르게 하고 공극을 닫는다는 실험이 쌓였다. 그러나 많은 결과가 셀 하나와 조건 하나에서 나와, 기전은 아직 해석 단계에 머문다. [근거: Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`); Sandoval et al. 2025 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free`); Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`); Shi et al. 2026 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`); Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`)]
+합금 인터레이어, 탄소층 점착, 다공 집전체가 해법으로 나왔다. 그러나 대부분 셀 하나, 조건 하나의 결과여서 기전은 아직 해석 단계다. [근거: Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`); Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`); Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`); Kang et al. 2026 (`kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode`); Lee et al. 2026 (`lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb`)]
 
-### 압력과 Li 크리프
+### 적층압과 Li 크리프
 
-적층압은 접촉을 만들지만, 지나치면 Li를 고체전해질 공극으로 밀어 넣는다. Doux et al. 2020은 Li₆PS₅Cl 대칭셀에서 적층압이 높을수록 단락이 빨라졌다고 적었다. 같은 셀이 5 MPa에서는 1000 h 넘게 단락하지 않았다. 원문은 cold-press 펠릿에 남은 공극으로 Li가 creep해 단락이 생긴다고 해석했다. 반대로 압력이 낮으면 계면 저항이 발목을 잡는다. Tron et al. 2023은 상압에 가까운 상용 셀에서 CCD를 0.05–0.10 mA cm⁻²로 적고, 높은 계면 저항을 주된 병목으로 보았다. [근거: Doux et al. 2020 (`doux2020_stack_pressure_assb`); Tron et al. 2023 (`tron2023_lpscl_ccd_ambient_pressure`)]
+적층압은 접촉을 만들지만, 높으면 Li를 전해질 공극으로 밀어 넣는다. Masias et al. 2019는 실온 다결정 Li의 0.2 % offset 인장 항복을 0.73–0.81 MPa로 쟀다. Doux et al. 2020은 Li₆PS₅Cl 펠릿에 남은 공극으로 Li가 creep해 단락한다고 보았다. 이 대칭셀은 5 MPa에서 1000 h 넘게 단락이 없었지만, 25 MPa에서는 약 48 h 만에 단락했다. [근거: Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`); Doux et al. 2020 (`doux2020_stack_pressure_assb`)]
 
-Shi et al. 2026은 압력의 크기 대신 시간을 변수로 삼았다. 반주기마다 영전류 유지를 넣자 CCD가 커져, 8 MPa에서 5 h 유지한 최고 셀이 4.8 mA/cm²에 이르렀다. 문헌 Li 항복 0.7–0.8 MPa를 넣은 접촉 FEM은 공극이 수 초 안에 닫힌다고 냈지만, 관찰한 닫힘은 수 시간이 걸렸다. 원문은 닫힘을 Li의 Coble 확산 크리프로 해석했다. Masias et al. 2019는 실온 인장 크리프를 전위 상승 율속으로 해석해, 두 논문이 지목한 Li 크리프 기전이 서로 다르다. [근거: Shi et al. 2026 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`); Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`)]
+압력의 크기만이 아니라 유지 시간과 양극의 변형도 Li 계면의 접촉을 바꾼다는 보고가 있다. Shi et al. 2026에서는 8 MPa에서 반주기마다 영전류 유지를 넣었고, 이 조건에서 가장 좋은 셀의 CCD가 4.8 mA/cm²였다. 원문은 수 시간에 걸친 계면 공극 닫힘을 Li의 Coble 확산 크리프로 해석했다. 검토 측은 이 해석을 직접 측정이 없는 가설로 본다. Moradi et al. 2025에서는 1 MPa에서 충전 때 수축하는 양극을 쓴 셀만 방전 중 공극 징후를 보이지 않았다. 팽창하는 양극을 쓴 셀은 1 mA/cm²를 넘자 공극 징후를 보였다. [근거: Shi et al. 2026 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`); Moradi et al. 2025 (`moradi2025_cathode_chemomechanics_textured_lco_li_metal_voiding_low_stack_pressure`)]
 
-### 박리 끝의 공극
+### 석출 위치를 정하는 것
 
-무음극 셀에만 있는 고장은 박리 끝에 Li가 국부적으로 고갈되며 생기는 공극이다. Sandoval et al. 2023은 박리 뒤 맨 Cu의 계면 저항 R₂가 3.5에서 27 Ω cm²로 커졌다고 적었다. 같은 조건에서 Ag 층의 R₂는 사이클마다 1 Ω cm² 미만씩만 늘었다. 원문은 전체 전류가 낮아도 이 공극이 생긴다고 보고, 무음극 고유의 공극이라 불렀다. Sandoval et al. 2025의 Perspective를 검토한 측은 이 기전이 인용 논문 한 편에 기대고 있다고 지적한다. [근거: Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`)]
+합금 인터레이어는 Li 핵생성 과전압 골을 없애고 석출을 고르게 한다는 데 결과가 모인다. Sandoval et al. 2023은 Cu 위 Au·Ag 100 nm 층이 맨 Cu의 18 mV 핵 과전압 골을 없앴다고 적었다. 셀은 LPSC 셀이다. Haslam et al. 2025는 LLZO 위에서 Li 높낮이 편차가 ±17.5에서 ±3.5 µm로 줄었다고 적었다. 다만 이 연구는 대조 셀만 확산 접합했다. 그래서 검토 측은 이 효과를 합금 층과 비접합이 함께 낸 효과로 본다. 합금 층 자체는 막으로 남지 않는다. Au는 Li–Au 입자로 쪼개지고, Ag는 Li에 녹는다. Spencer-Jolly et al. 2023에서 Ag는 CCD를 올리지 않았다. 원문은 Ag의 효과를 집전체 쪽 석출층을 균일하게 만드는 데로 한정했다. [근거: Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`); Spencer-Jolly et al. 2023 (`spencerjolly2023_ag_graphite_interlayer_operando_xrd`)]
 
-공극이 자라는 모습은 실험과 모형에서 서로 다른 양으로 보고되었다. Kazyak et al. 2020은 무압력 Al-LLZO 셀을 깊게 탈리하는 동안 커패시턴스가 0.5–0.8 mAh/cm²에서 급락했다고 적었다. 탈리 쪽 단면에서는 공극이 보였다. Wang et al. 2020은 탈리 뒤 단면에 간극이 생겼다가 재도금하면 원래 모양으로 돌아왔다고 적었다. Chatterjee et al. 2025의 Na 상장 모델에서는 가장자리에 몰린 플럭스 때문에 공극이 계면을 따라 가속하며 자랐다. 검토 측은 이 모델에서 계면 폭을 0.5에서 0.7 µm로 넓히기만 해도 공극 크기가 13 % 줄어든다고 지적한다. [근거: Kazyak et al. 2020 (`kazyak2020_li_penetration_ceramic_se_operando_microscopy`); Wang et al. 2020 (`wang2020_lithium_free_insitu_plating_llzo`); Chatterjee et al. 2025 (`chatterjee2025_diffuse_interface_metal_anode_void_model`)]
+Li가 어느 계면에 쌓이는지는 인터레이어와 고체전해질 사이의 결합 세기에 달려 있다는 결과가 있다. Liao et al. 2025는 탄소층과 Li₆PS₅Cl 사이 계면 인성 Γ가 ≈10 J m⁻²를 넘으면 Li가 집전체 쪽에만 석출된다고 적었다. lamination 압을 올리자 Γ는 9 ± 2에서 41 ± 5 J m⁻²로 올랐다. 검토 측은 Γ를 탄소/PVDF 층 안의 소산을 포함한 실용 인성으로 본다. 또 문턱을 가두는 측정 구간이 넓다고 본다. Song et al. 2026에서는 Ag가 없는 층에서 Li가 전해질 쪽에 쌓였고, Ag를 넣은 층에서는 집전체 쪽에 쌓였다. [근거: Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`); Song et al. 2026 (`song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb`)]
 
-### 합금 층과 결정립
+### 공극과 Li 침투
 
-Au와 Ag 층이 Li 핵 과전압 골을 없애고 석출을 고르게 한다는 점에서 두 실험이 같은 방향을 가리킨다. Sandoval et al. 2023은 LPSC 반쪽 셀의 10 사이클 평균 CE가 Ag 99.06 %, Au 99.12 %였다고 적었다. Haslam et al. 2025는 LLZO 셀에서 Li 높낮이 편차가 ±17.5에서 ±3.5 µm로 줄었다고 적었다. 검토 측은 Haslam et al. 2025가 대조 셀만 확산 접합해, 합금 층의 효과와 비접합의 효과를 가를 수 없다고 본다. Au 입자가 남는 자리도 논문마다 다르다. Sandoval et al. 2023은 두 계면에 약 반씩, Haslam et al. 2025는 Cu|Li 계면을 따라, Becker et al. 2026은 Li 층 속에 흩어져 남았다고 적었다. [근거: Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`); Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`)]
+박리 끝의 접촉 손실은 무음극 셀에만 있는 고장으로 정리된다. Sandoval et al. 2023에서 박리 뒤 맨 Cu의 계면 저항 R₂는 3.5에서 27 Ω cm²로 커졌다. Ag 층에서는 조금씩만 늘었다. 원문은 이를 남은 Li 섬에 전류가 몰려 생긴 수축 저항으로 해석했다. 원문은 이 저항이 전체 전류가 낮아도 생긴다고 보았다. Chatterjee et al. 2025는 Na | NBA 상장 모델을 풀었다. 이 모델에서도 공극은 가장자리에 몰린 플럭스 때문에 계면을 따라 팬케이크 꼴로 자랐다. 검토 측은 계면 폭을 조금 넓히기만 해도 공극 크기가 13 % 줄어든다고 지적한다. 검토 측은 이 차이가 결정립계 효과보다 크다고 본다. [근거: Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`); Chatterjee et al. 2025 (`chatterjee2025_diffuse_interface_metal_anode_void_model`)]
 
-석출 Li의 결정립은 층 두께와 합금 층에 따라 달라졌다. Becker et al. 2025는 강철 위에서 면용량을 늘리자 평균 결정립 폭이 16 µm에서 194 µm로 커졌다고 적었다. 전류밀도를 바꿨을 때는 폭이 일관되게 줄지 않았다. Becker et al. 2026은 평균 결정립 폭이 Ti 위 136 µm에서 Au와 Ag 위 30 µm로 줄었다고 적었다. Haslam et al. 2025에 대해서는, 검토 측이 평균 차가 표준편차 안에 있어 결정립이 작아졌다기보다 분포가 넓어졌다고 본다. [근거: Becker et al. 2025 (`becker2025_li_microstructure_steel_lpscl_anode_free`); Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`); Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`)]
+Li가 고체전해질 속으로 들어갈 때는 기존 공극을 채우기보다 새 균열을 연다는 관찰이 산화물과 황화물 모두에서 나왔다. Kazyak et al. 2020은 Al-LLZO에서 흔한 침투 형태가 Li로 찬 균열이라고 보고했다. 이 균열은 전류에 비례해 자랐고, 단락 전에는 Li를 되돌려 뺄 수 있었다. Sandoval et al. 2025의 operando CT 연구에서 굵은 분말 Li₆PS₅Cl 셀은 기공 옆에 Li로 찬 새 균열을 냈다. 한 주기 뒤 이 셀의 쿨롱 효율은 79.9 %였다. 검토 측은 두 논문의 근거가 간접적이라고 본다. LLZO 쪽은 기계적 구동의 근거가 정성적이고, CT 쪽은 균열 속이 Li라는 판정을 회색값이 아니라 기하 정황에 기댔다는 것이다. Doux et al. 2020은 이와 달리 Li가 펠릿의 기존 공극으로 creep한다고 해석했다. [근거: Kazyak et al. 2020 (`kazyak2020_li_penetration_ceramic_se_operando_microscopy`); Sandoval et al. 2025 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free`); Doux et al. 2020 (`doux2020_stack_pressure_assb`)]
 
-### 탄소 층과 Ag의 몫
+### 석출 Li의 결정립
 
-탄소 층에서는 계면 점착이 Li 석출 위치를 정한다는 결과가 나왔다. Liao et al. 2025는 lamination 압을 올리자 탄소/LPSCl 계면 인성 Γ가 9 ± 2에서 41 ± 5 J m⁻²로 올랐다고 적었다. Γ가 ≈10 J m⁻²를 넘으면 Li는 집전체 쪽에만 석출됐다. 검토 측은 Γ가 탄소/PVDF 층 안의 소산까지 포함한 실용 인성이라고 본다. 또 문턱을 가두는 측정점이 성기다고 지적한다. [근거: Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`)]
+석출 Li의 결정립 크기는 전류보다 층 두께와 금속 층의 합금 거동에 더 크게 좌우된다는 결과가 나왔다. Becker et al. 2025는 강철 위에서 전류밀도를 고정하고 면용량을 늘렸다. 이때 평균 결정립 폭은 16 µm에서 194 µm로 커졌다. 면용량을 맞추고 전류만 바꾼 시편들에서는 폭 분포가 서로 겹쳤다. Becker et al. 2026은 Ti 위에서 136 µm이던 평균 폭이 Au와 Ag 층 위에서 30 µm로 줄었다고 보고했다. [근거: Becker et al. 2025 (`becker2025_li_microstructure_steel_lpscl_anode_free`); Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`)]
 
-Ag가 하는 일은 단락 억제보다 석출층을 고르게 하는 쪽으로 좁혀진다. Spencer-Jolly et al. 2023은 Li가 흑연에 먼저 들어간 뒤 Ag와 화학적으로 합금된다고 보였다. 흑연 단독층과 Ag–흑연층은 같은 전류에서 단락했다. Kang et al. 2026은 Ag–C만 둔 셀의 압력 요동 ΔP가 2.3 MPa로 Li 금속 셀의 2.4 MPa와 거의 같았다고 적었다. 다공 CNF 층 20 µm를 더하자 ΔP는 1.6 MPa로 내려갔다. [근거: Spencer-Jolly et al. 2023 (`spencerjolly2023_ag_graphite_interlayer_operando_xrd`); Kang et al. 2026 (`kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode`)]
+Haslam et al. 2025는 같은 Au·Ag 층의 효과를 LLZO 위에서 보았고, 결론은 더 약하다. 평균 결정립 폭은 Au 37.8 ± 26.0 µm, Ag 33.6 ± 18.7 µm, 맨 Cu 40.8 ± 8.9 µm였다. 검토 측은 평균 차가 표준편차 안에 들어 결정립 분포가 넓어졌다고까지만 말할 수 있다고 본다. 두 연구 모두 조건마다 셀이 하나다. Becker et al. 2026에서 Bi 위 평균이 크게 나온 것도 결정립 하나에 기댄다고 검토 측은 지적한다. [근거: Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`); Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`)]
 
-### Li가 SE에 드는 길
+### 저압 운전과 압력 요동
 
-Li가 고체전해질에 들어가는 길을 두고 두 해석이 엇갈린다. 하나는 기존 공극으로 흐른다는 해석이고, 다른 하나는 새 균열을 연다는 관찰이다. Doux et al. 2020은 상대밀도 82.1 %의 LPSCl 펠릿에서 Li가 입자 사이 공극으로 creep해 돌출부를 만든다고 해석했다. Sandoval et al. 2025의 operando CT에서는 굵은 분말 셀의 Li가 원래 기공을 채우지 않고 그 옆에 새 균열을 냈다. 다만 원문은 Li가 원래 기공으로 자라는 경우를 배제하지 않았다. Kazyak et al. 2020도 Al-LLZO에서 흔한 침투 형태가 Li로 찬 균열이라고 적었다. 검토 측은 두 연구의 균열 해석에 모두 단서를 단다. CT의 'Li로 찬 균열'은 기하 정황으로 추론한 것이고, Kazyak et al. 2020의 기계적 구동 근거는 정성적이라는 것이다. [근거: Doux et al. 2020 (`doux2020_stack_pressure_assb`); Sandoval et al. 2025 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free`); Kazyak et al. 2020 (`kazyak2020_li_penetration_ceramic_se_operando_microscopy`)]
+운전 적층압을 낮출 때 무엇을 압력으로 부르는지부터 논문마다 다르다. Sandoval et al. 2025의 Perspective는 제조 압착, 실험실 운전 적층압, 실용 한계를 서로 다른 층위로 나눴다. 이 Perspective는 실용 셀에서는 > ~1 MPa를 걸기 어렵다고 적었다. Tron et al. 2023은 스택압이 0.20–0.28 MPa인 상용 셀에서 Li₆PS₅Cl의 CCD를 0.05–0.10 mA cm−2로 적었다. 이 연구에서는 셀 지그와 Li 표면 피막이 CCD 값을 크게 흔들었다. Lee et al. 2026과 Song et al. 2026은 높은 압력으로 압착해 셀을 만든 뒤 코인셀을 저압으로 운전했다. 두 연구 모두 운전 중 압력을 실측하지 않았다. [근거: Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`); Tron et al. 2023 (`tron2023_lpscl_ccd_ambient_pressure`); Lee et al. 2026 (`lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb`); Song et al. 2026 (`song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb`)]
 
-같은 전해질에서도 분말에 따라 침투 양상이 갈렸다. Sandoval et al. 2025의 고운 분말 셀은 0.5 mA cm⁻²에서 평평한 Li 막을 쌓다가, 고전류에서 가장자리 필라멘트로 단락했다. 굵은 분말 셀은 한 주기 뒤 쿨롱 효율이 79.9 %였고, 새 균열 부피의 ≈ 20 %가 남았다. 검토 측은 세 셀이 분말 출처, 입도, 두께, 인터레이어를 함께 바꿨으므로 이 결과를 상관으로만 본다. Hamann et al. 2026의 LLZO 시뮬레이션은 다공 계면이 계면 과전압을 낮춰 CCD를 올린다고 적었다. 반면 다공층과 치밀층의 경계에서는 국소 이온전류가 커졌다. 이 결과에는 실험 대조가 없다. [근거: Sandoval et al. 2025 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free`); Hamann et al. 2026 (`hamann2026_llzo_bilayer_porosity_asr_dendrite_ccd`)]
+다공층이 석출 Li를 받아 압력 요동을 줄이는지는 결과가 엇갈린다. Kang et al. 2026은 Ag–C층 위에 CNF 20 µm를 더했다. 그러자 몰드 셀의 압력 요동이 2.3에서 1.6 MPa로 줄었다. Lee et al. 2026의 하중 기록을 검토 측이 비교했다. 탄소 천 셀은 평균 압력이 처음보다 낮게 끝났지만, 한 사이클 안의 압력 폭은 니켈박 셀보다 컸다. Song et al. 2026에서도 중간층을 넣은 셀이 더 큰 압력 요동을 보였다. 원문은 이를 접촉이 유지되어 부피 변화가 더 잘 전달된 결과로 해석했다. 검토 측은 하중 셀이 양극과 음극의 변형이 틀에 함께 전달된 값을 잰다고 보고, 이 값을 국소 응력과 구별한다. [근거: Kang et al. 2026 (`kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode`); Lee et al. 2026 (`lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb`); Song et al. 2026 (`song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| 실온 다결정 Li 영률(초음파) | 7.82 GPa | Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`) |
+| 실온 다결정 Li 영률, 초음파 | 7.82 GPa | Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`) |
 | 실온 Li 0.2 % offset 인장 항복 | 0.73–0.81 MPa | Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`) |
-| 실온 Li 인장 크리프 응력 지수 | n = 6.56 | Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`) |
-| LPSCl Li 대칭셀 5 MPa 무단락 시간 | >1000 h | Doux et al. 2020 (`doux2020_stack_pressure_assb`) |
-| 상압 셀 Li₆PS₅Cl CCD | 0.05–0.10 mA cm⁻² | Tron et al. 2023 (`tron2023_lpscl_ccd_ambient_pressure`) |
-| 8 MPa·5 h 유지 최고 CCD | 4.8 mA/cm² | Shi et al. 2026 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`) |
-| 탄소/LPSCl 인성(400 MPa 압착) | 41 ± 5 J m⁻² | Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`) |
+| Li\|LPSCl 대칭셀 5 MPa 무단락 시간 | >1000 h | Doux et al. 2020 (`doux2020_stack_pressure_assb`) |
+| 상압 셀 Li₆PS₅Cl CCD | 0.05–0.10 mA cm−2 | Tron et al. 2023 (`tron2023_lpscl_ccd_ambient_pressure`) |
+| 탄소/LPSCl 계면 인성, 400 MPa 압착 | 41 ± 5 J m⁻² | Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`) |
+| 8 MPa 5 h 영전류 유지 최고 CCD | 4.8 mA/cm² | Shi et al. 2026 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`) |
 | Au·Ag 층 위 석출 Li 결정립 폭 | 30 µm | Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`) |
+| 굵은 분말 LPSCl 셀 쿨롱 효율 | 79.9 % | Sandoval et al. 2025 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free`) |
 
 ### 아직 열린 문제
 
-- 실온 Li 크리프의 기전은 정해지지 않았다. Masias et al. 2019는 실온 한 점만 재 활성화 에너지를 얻지 못했다. Shi et al. 2026이 내세운 Coble 확산 크리프는 검토 측이 직접 측정 없는 가설로 본다. [근거: Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`); Shi et al. 2026 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`)]
-- Li와 집전체, Li와 고체전해질 사이의 열역학 점착은 비어 있다. Wang et al. 2020의 박리 점착 1–10 J m⁻²는 원문 스스로 상한이라 했다. Liao et al. 2025의 Γ는 소산을 포함한 실용 인성이다. Wang et al. 2020이 0으로 둔 Li–CC, Li–SE 점착 두 항은 우리 DFT가 낼 수 있는 항이다. [근거: Wang et al. 2020 (`wang2020_lithium_free_insitu_plating_llzo`); Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`)]
-- 합금 층이 결정립을 잘게 하는지는 두께, 덮임, 접합 조건과 섞여 있다. Becker et al. 2026은 전류 밀도를 어느 면적으로 나눴는지 적지 않았다. Haslam et al. 2025는 접합 유무가 함께 바뀌었다. 입계가 많은 얇은 층에서 Li를 더 많이 빼낼 수 있는지도 검증되지 않았다고 검토 측은 본다. [근거: Becker et al. 2026 (`becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free`); Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`); Becker et al. 2025 (`becker2025_li_microstructure_steel_lpscl_anode_free`)]
-- LLZO에서 얻은 침투와 도금 결과가 LPSCl에 얼마나 들어맞는지는 열려 있다. Wang et al. 2020의 CE가 원리상 100 %라는 주장은 Li 금속에서 환원되는 LPSCl에는 성립하지 않는다. 도금 위치가 균열 끝으로 바뀌는지는 Kazyak et al. 2020이 남긴 우리 쪽 열린 질문이다. [근거: Wang et al. 2020 (`wang2020_lithium_free_insitu_plating_llzo`); Kazyak et al. 2020 (`kazyak2020_li_penetration_ceramic_se_operando_microscopy`); Hamann et al. 2026 (`hamann2026_llzo_bilayer_porosity_asr_dendrite_ccd`)]
+- Ag 인터레이어가 실제로 무엇을 바꾸는지는 아직 갈린다. Sandoval et al. 2023은 CE와 박리 끝 접촉이 좋아졌다고 보았다. Spencer-Jolly et al. 2023에서는 Ag가 CCD를 올리지 않았다. 합금이 박리 끝에 계면으로 돌아온다는 기전은 박리 뒤 단면 없이 내린 해석이다. Haslam et al. 2025는 합금 층의 효과를 비접합의 효과와 가르지 못했다. [근거: Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`); Spencer-Jolly et al. 2023 (`spencerjolly2023_ag_graphite_interlayer_operando_xrd`); Haslam et al. 2025 (`haslam2025_alloying_interlayers_li_morphology_microstructure_anode_free`)]
+- 적층압 아래에서 계면 공극을 닫는 Li 변형 기전은 정해지지 않았다. Masias et al. 2019는 실온 한 온도에서만 전위 상승 크리프를 재서 활성화 에너지가 없다. Shi et al. 2026은 고전 소성이라면 공극이 수 초 안에 닫혀야 한다며 Coble 확산 크리프를 제안했다. 검토 측은 이 제안을 자릿수 일치에 기댄 가설로 본다. [근거: Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`); Shi et al. 2026 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation`)]
+- 하중 셀로 잰 압력 요동이 줄어드는 것이 좋은 신호인지 정해지지 않았다. Kang et al. 2026은 요동 감소를 설계의 이득으로 해석했다. Song et al. 2026은 요동 증가를 접촉 유지의 결과로 해석했다. [근거: Kang et al. 2026 (`kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode`); Song et al. 2026 (`song2026_mxene_si_ag_dual_seed_interlayer_chemomech_low_stack_pressure_sulfide_assb`); Lee et al. 2026 (`lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb`)]
+- 우리 쪽 열린 질문이 하나 있다. LLZO에서는 도금이 균열 밑동부터 시작했다. 우리 LPSCl은 Li와 만나 Li₃P를 포함한 계면상을 만들므로, 도금 위치가 균열 끝으로 바뀌는지가 열려 있다. [근거: Kazyak et al. 2020 (`kazyak2020_li_penetration_ceramic_se_operando_microscopy`)]
 
 ### 먼저 읽을 논문
 
-1. Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`) — 무음극 셀의 세 과제, 압력의 세 층위, 인터레이어를 한 번에 정리한 Perspective라 지도 구실을 한다.
-2. Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`) — 다른 논문들이 인용하는 Li 금속의 탄성, 항복, 크리프 값의 원전이다.
-3. Doux et al. 2020 (`doux2020_stack_pressure_assb`) — 적층압이 Li creep과 단락을 정한다는 출발점을 LPSCl에서 실험으로 세웠다.
-4. Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`) — LPSC 무음극 셀에서 합금 층의 효과와 박리 끝 접촉 손실을 함께 다뤄 뒤의 인터레이어 논문들과 견줄 기준이 된다.
-5. Sandoval et al. 2025 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free`) — LPSCl 셀의 석출과 박리를 3D로 보여 줘, 공극과 균열의 엇갈림을 읽는 근거가 된다.
+1. Sandoval et al. 2025 (`sandoval2025_electro_chemo_mechanics_anode_free_ssb`) — 무음극 셀의 추가 과제와 압력의 세 층위를 정리한 Perspective라 다른 논문들의 위치를 먼저 잡아 준다.
+2. Masias et al. 2019 (`masias2019_li_metal_elastic_plastic_creep_properties`) — 뒤의 논문들이 기대는 Li 항복과 크리프 값의 원전이다.
+3. Doux et al. 2020 (`doux2020_stack_pressure_assb`) — 적층압이 Li creep과 단락을 어떻게 잇는지 LPSCl에서 실험으로 정한 기준점이다.
+4. Sandoval et al. 2023 (`sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free`) — LPSC 무음극 셀에서 합금 층의 효과와 박리 끝 접촉 손실을 함께 다뤄 인터레이어 논문들의 출발점이 된다.
+5. Liao et al. 2025 (`liao2025_interfacial_adhesion_li_plating_carbon_interlayer`) — Li 석출 위치를 계면 인성이라는 정량 역학 값과 연결했다.
 
 ## 이 장의 논문 (21편)
 

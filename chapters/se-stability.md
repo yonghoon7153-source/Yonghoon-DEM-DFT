@@ -4,73 +4,73 @@
 
 > 전기화학 창과 분해 반응, 열 · 수분 · 공기 안정성.
 
-## 장 서문 — 황화물 전해질의 겉보기 안정은 계면이 만든다
+## 장 서문 — 황화물 창은 좁고 겉보기 안정은 분해 경로가 정한다
 
-*읽기 카드 20편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 21편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-23*
 
-계산들은 황화물 고체전해질의 열역학 창이 좁고, 이 전해질이 Li 금속, 고전압, 수분과 만나면 분해된다고 본다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`); Zhu · Mo 2020 (`zhu2020_air_stable_se_design_principles`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`)]
+Li grand potential 상도로 계산하면 Li₆PS₅Cl을 비롯한 황화물 고체전해질은 Li 금속 쪽과 고전압 쪽 모두에서 분해되고, 안정한 창은 좁다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`)]
 
-실험에서 보이는 더 넓은 창과 긴 수명은 네 가지 설명으로 갈린다. 분해층 부동태화, 골격을 유지한 (탈)리튬화, 기계 구속, 전자를 막는 코팅이다. 어느 설명이 지배하는지는 장벽 계산과 직접 측정이 없어 아직 정해지지 않았다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`); Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`); Deng et al. 2026 (`deng2026_polysulfate_layer_moisture_oxidation_lpsc`); Qian et al. 2026 (`qian2026_decanoate_coating_lpscl_moisture_interface`)]
+실험에서 보이는 더 넓은 창은 세 가지로 설명된다. 전자절연 분해층의 부동태화, 골격을 유지한 (탈)리튬화, 분해 팽창을 막는 기계적 구속이다. 이 설명들은 서로 갈린다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`); Wu et al. 2018 (`wu2018_core_shell_lsps_cl_mechanical_constriction_esw`); Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`)]
 
-수분과 건조 기체 열화에서는 Cl이 많은 아지로다이트가 더 빨리 무너진다는 실험이 나왔다. 검토 측은 이를 설명하는 DFT 기전이 관측을 받치지 못한다고 본다. [근거: He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`); Zhang et al. 2026 (`zhang2026_odoping_argyrodite_o2_co2_dry_air`)]
+수분, 공기, 열 안정성은 계산과 실험이 첫 반응 자리와 발열 순서를 좁혀 가는 단계에 있다. Cl-rich 조성이 더 빨리 열화하는 이유는 아직 정해지지 않았다. [근거: Zhu · Mo 2020 (`zhu2020_air_stable_se_design_principles`); Hyun et al. 2025 (`hyun_han_argyrodite_moisture_degradation_design_principles`); Kim et al. 2026 (`kim2026_moisture_surface_degradation_lpscl_dryroom`); He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`); Zhang et al. 2026 (`zhang2026_odoping_argyrodite_o2_co2_dry_air`); Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`)]
 
-### 창을 어떻게 정의하나
+### 열역학 창의 크기
 
-직접 분해를 가정한 열역학 계산은 황화물 전해질의 창을 좁게 본다. Zhu et al. 2015는 grand potential 상도로 Li₆PS₅Cl의 창을 1.71–2.01 V로 계산했다. Schwietert et al. 2021은 같은 정의의 분해 창을 1.72–2.01 V로 다시 얻었다. Richards et al. 2016은 thiophosphate의 예측 안정창을 2–2.5 V로 적었다. 검토 측은 Richards et al. 2016의 Li₆PS₅Cl 창이 Zhu et al. 2015와 양 끝 모두 ~0.3 V 어긋난다고 보고, 전압은 hull 세대를 따라 움직이며 산물의 큰 화학만 유지된다고 판단한다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`); Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`)]
+Li grand potential 상도로 계산한 황화물의 창은 좁다. Zhu et al. 2015는 Li₆PS₅Cl의 창을 1.71–2.01 V로, Li₇P₃S₁₁의 창을 0.03 V로 계산했다. Schwietert et al. 2021은 같은 방식으로 Li₆PS₅Cl의 분해 창을 1.72–2.01 V로 다시 얻었다. Richards et al. 2016은 thiophosphate의 예측 안정창을 2–2.5 V로 적었다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`); Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`)]
 
-Schwietert 연구진은 분해보다 먼저 골격을 유지한 (탈)리튬화가 일어난다고 보고, 이 경로로 더 넓은 창을 제시했다. Schwietert et al. 2020은 중간상 생성 전압이 만드는 1.16 V 창이 dC/dV 실측 1.25 V와 맞는다고 적었다. Schwietert et al. 2021은 Li₆PS₅Cl의 고유 창을 1.11–2.19 V로 계산했고, 대부분의 계에서 고유 창이 분해 창보다 넓었다. LLTO와 LATP에서는 반대로 고유 창이 더 좁았다. 검토 측은 두 논문 모두 직접 분해가 운동학적으로 억제된다는 가정에 장벽 계산이 없다고 본다. [근거: Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`)]
+이 창의 수치는 계산 규약과 hull 세대에 묶여 있다. Jain et al. 2011은 금속은 GGA로, 전이금속 산화물은 GGA+U로 계산하고 이원 산화물 실험값으로 둘의 에너지 기준을 맞추는 혼합 보정을 세웠다. 원문은 이 조정값을 U나 O₂ 기준 에너지가 바뀌면 다시 맞춰야 한다고 명시했다. 검토 측은 Zhu et al. 2015의 창이 E_hull을 0으로 둔 규약에서 나왔다고 본다. 또 산화 쪽에서는 S²⁻가 산화되어 음이온 보정이 상쇄되지 않으므로 hull 세대에 민감하다고 본다. 검토 측은 Richards et al. 2016의 Li₆PS₅Cl 창이 Zhu et al. 2015와 양 끝 모두 ~0.3 V 어긋난다고 보며, 세대가 바뀌어도 유지되는 것은 분해산물의 큰 화학이라고 판단한다. [근거: Jain et al. 2011 (`jain2011_formation_enthalpies_mixing_gga_ggau_calibration`); Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`)]
 
-### 겉보기 창을 넓히는 것
+### 넓은 겉보기 창의 근원
 
-분해가 스스로 멈추는지는 분해산물이 전자를 통하는지에 달렸다는 설명이 먼저 나왔다. Zhu et al. 2015는 산물이 Li₂S, Li₃P, LiCl 같은 Li 이원 화합물이면 분해가 멈추고, Li–Ge 합금이나 환원된 티타네이트처럼 전자를 통하면 분해가 벌크로 이어진다고 적었다. Richards et al. 2016도 Li₃PS₄가 Li 금속과 반응해 Li₂S와 Li₃P 층을 만들고, 이온전도체인 Li₃P가 분해를 멈추면서 전도를 유지한다고 적었다. 두 논문 모두 산물의 전자절연성은 정성적으로 판정했다. Mistry et al. 2026은 분해물이 액체에 녹아 빠지면 반응이 이어진다고 해석했고, 에테르 전해액에서 계면 저항이 ∼25 Ω cm²에서 ∼2000 Ω cm²로 커졌다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`); Mistry et al. 2026 (`mistry2026_slei_argyrodite_ionic_liquid_quasi_solid_lis`)]
+겉보기 창이 계산 창보다 넓은 이유를 두고 원문들의 설명이 갈린다. Zhu et al. 2015는 분해산물이 전자절연인 Li 이원 화합물이면 계면층이 분해를 멈추고, 여기에 분해 과전압이 더해진다고 적었다. Schwietert et al. 2020은 Li₆PS₅Cl이 분해 전에 골격을 유지한 채 먼저 (탈)리튬화된다고 적었다. 원문은 이 과정이 만드는 1.16 V 폭의 창이 실측 1.25 V와 맞는다고 보았다. Schwietert et al. 2021은 이 방식을 열두 종으로 넓혀 Li₆PS₅Cl의 고유 창을 1.11–2.19 V로 얻었다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`)]
 
-구속 앙상블 계산은 분해 부피 팽창에 드는 기계 에너지가 분해를 억제해 창을 넓힌다고 본다. Fitzhugh et al. 2021은 계면상이 더 분해하지 않는 임계 유효 탄성률 K_crit를 정의하고, 대리모형으로 K_crit가 낮은 코팅 조성을 제안했다. Gil-González et al. 2022는 LPSCl1.5의 창이 무구속 1.70–2.40 V에서 K_eff=20 GPa의 0.80–4.30 V로 넓어진다고 적었다. 원문은 분해 interphase의 전자저항이 조성과 무관하다는 근거로 창을 정하는 것이 전자 절연이 아니라 기계 구속이라고 결론지었고, 이 점에서 Zhu et al. 2015의 부동태화 설명과 갈린다. 검토 측은 Fitzhugh et al. 2021의 설계값이 직접 계산으로 확인되지 않았고 측정된 프리피크가 모형과 반대 방향으로 움직였다고 본다. [근거: Fitzhugh et al. 2021 (`fitzhugh2021_sei_design_constrained_ensemble`); Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`); Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`)]
+Wu et al. 2018과 Gil-González et al. 2022는 분해산물의 부피 팽창을 막는 기계적 구속을 창이 넓어지는 요인으로 든다. Gil-González et al. 2022는 LPSCl1.5의 창이 무구속에서 1.70–2.40 V이고 K_eff=20 GPa에서 0.80–4.30 V라고 적었다. 원문은 분해층의 전자저항이 조성과 무관하게 비슷하다는 점을 들어, 창을 정하는 것은 전자 절연이 아니라 구속이라고 결론지었다. 이 결론은 전자절연 부동태화를 근원으로 둔 Zhu et al. 2015와 갈린다. 검토 측은 Schwietert et al. 2020과 2021의 간접 경로 주장에 장벽 계산이 없고, Wu et al. 2018의 셸 팽창 억제도 직접 관측되지 않았다고 본다. [근거: Wu et al. 2018 (`wu2018_core_shell_lsps_cl_mechanical_constriction_esw`); Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`); Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`)]
 
-### 산화와 양극 계면
+### 치환과 코팅의 효과
 
-산화 쪽 불안정이 황 음이온에서 시작한다는 데 계산과 실험이 모인다. Richards et al. 2016은 전해질의 산화 한계를 음이온이 지배하고, thiophosphate가 산화물 양극과 섞이면 인산염과 전이금속 황화물이 생긴다고 적었다. Banik et al. 2022는 Si·Ge 치환과 I 치환에서도 VBM 위치와 실효 산화 onset이 비슷했고, VBM을 비결합 S 3p 상태가 지배한다고 보였다. Wang et al. 2026은 황화물 전해질과의 화학 반응에너지를 인산염·황화물 양극에서 0.00 ~ −261 meV/atom, 산화물 양극에서 −175 ~ −963 meV/atom으로 계산했다. 검토 측은 Wang et al. 2026의 결과가 색으로만 제시되어 값이 아니라 산물 목록과 순위만 가져다 쓸 수 있다고 본다. [근거: Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`); Banik et al. 2022 (`banik2022_substitutions_oxidative_stability_argyrodite`); Wang et al. 2026 (`wang2026_interface_stability_kinetics_sulfide_assb`)]
+치환은 산화 시작 전압보다 그 뒤에 흐르는 분해 전류를 바꾼다. Banik et al. 2022는 P를 Si나 Ge로, Cl을 I로 바꿔도 VBM을 비결합 S 3p 상태가 차지하므로 산화 onset이 비슷하다고 적었다. Wu et al. 2018에서 소성 온도가 다른 일곱 시료의 산화 시작 전압은 2.87–3.20 V로 비슷했다. 반면 2.5–5 V 구간의 분해 전류 적분값은 0.25–188 VA g⁻¹로 크게 갈렸다. [근거: Banik et al. 2022 (`banik2022_substitutions_oxidative_stability_argyrodite`); Wu et al. 2018 (`wu2018_core_shell_lsps_cl_mechanical_constriction_esw`)]
 
-코팅은 산화 개시 전위를 옮기지 않고 전자 전달을 막아 분해를 줄인다. Deng et al. 2026의 poly(sulfate) 층은 전자전도도를 5.69×10⁻⁹에서 7.84×10⁻¹⁰ S/cm로 낮췄지만, 검토 측은 LSV 개시전위가 개질 전후 거의 같다고 본다. Qian et al. 2026도 데칸산 코팅의 산화 안정성 개선을 창 확대가 아니라 전자 전달 차단으로 돌렸다. Sundar et al. 2025는 산화물 코팅의 성능을 분해산물의 이온·전자 전도도가 가장 잘 예측한다고 보았고, MgO 코팅의 전자전도도 비를 0.11로 적었다. 검토 측은 Deng et al. 2026의 장기 수명이 낮은 양극 로딩과 높은 스택압에서 나왔다고 본다. [근거: Deng et al. 2026 (`deng2026_polysulfate_layer_moisture_oxidation_lpsc`); Qian et al. 2026 (`qian2026_decanoate_coating_lpscl_moisture_interface`); Sundar et al. 2025 (`sundar2025_oxide_coating_screening_lpscl`)]
+유기 코팅을 다룬 두 편은 산화 억제를 창의 확대가 아니라 전자 전달 차단으로 설명한다. Deng et al. 2026은 전자전도도가 7.84×10⁻¹⁰ S/cm로 낮아진 것을 산화 억제의 기구로 보았다. 검토 측은 이 논문의 LSV 개시전위가 개질 전후 거의 같고, 헤드라인 수명이 낮은 양극 로딩과 180 MPa에서 나왔다고 지적한다. Qian et al. 2026도 데칸산 코팅의 이득을 전자 절연성 층에 돌렸고, 150 사이클 유지율 96 %를 얻었다. Sundar et al. 2025는 산화물 코팅의 성능이 계면 분해산물의 이온과 전자 전도도로 가장 잘 예측된다고 보았으며, MgO 코팅의 전자전도도 비는 0.11이었다. [근거: Deng et al. 2026 (`deng2026_polysulfate_layer_moisture_oxidation_lpsc`); Qian et al. 2026 (`qian2026_decanoate_coating_lpscl_moisture_interface`); Sundar et al. 2025 (`sundar2025_oxide_coating_screening_lpscl`)]
 
-### 수분과 공기 열화
+### 수분과 공기 반응
 
-계산들은 수분 열화의 출발점을 P–O 결합 형성과 PS₄의 S 상태에서 찾는다. Zhu · Mo 2020은 Li₃PS₄가 Li₃PO₄를 만들며 −0.608 eV로 자발 분해하는 반면, Li₂S는 기준 조건에서 +0.225 eV/H₂O로 버틴다고 계산했다. 같은 논문은 Li–M–S 조성 가운데 수분과 0 V 환원에 함께 안정한 조성이 없다고 적었다. Hyun et al. 2025는 Li₆PS₅Cl(001) 표면에서 H₂O 해리가 율속 단계이고 ΔG_L이 0.534 eV라고 계산했으며, PS₄의 S가 가진 비결합 3p를 원인으로 지목했다. Kim et al. 2026은 S를 O로 바꾸는 첫 치환이 자유 S(4d)가 아니라 PS₄의 S(16e)에서 일어나며 16e가 0.380 eV/O 더 유리하다고 보였다. [근거: Zhu · Mo 2020 (`zhu2020_air_stable_se_design_principles`); Hyun et al. 2025 (`hyun_han_argyrodite_moisture_degradation_design_principles`); Kim et al. 2026 (`kim2026_moisture_surface_degradation_lpscl_dryroom`)]
+수분 열화의 구동력과 첫 반응 자리는 계산으로 상당히 좁혀져 있다. Zhu · Mo 2020은 Li₃PO₄ 형성 구동력을 thiophosphate 수분 민감성의 근원으로 보았다. 원문은 Li₃PS₄의 가수분해가 −0.608 eV로 자발적이고, Li 황화물 가운데 수분과 환원에 함께 안정한 조성은 없다고 적었다. Hyun et al. 2025는 Li₆PS₅Cl(001)에서 율속 단계가 H₂O 해리이고 ΔG_L이 0.534 eV라고 계산했으며, 원인으로 PS₄의 S가 가진 비결합 3p를 지목했다. Kim et al. 2026은 S를 O로 바꾸는 첫 치환이 PS₄의 S(16e)에서 일어나고 4d보다 0.380 eV/O 유리하다고 계산했다. 같은 논문은 dry-room 3일 노출에서 이온전도도가 36.1 % 떨어진 것을 확인했다. [근거: Zhu · Mo 2020 (`zhu2020_air_stable_se_design_principles`); Hyun et al. 2025 (`hyun_han_argyrodite_moisture_degradation_design_principles`); Kim et al. 2026 (`kim2026_moisture_surface_degradation_lpscl_dryroom`)]
 
-Cl 함량이 높은 아지로다이트가 수분과 건조 기체에 더 약하다는 실험이 두 편 나왔다. He, Zhang, Yue et al. 2026은 1000 ppm H₂O에서 30 min 뒤 아지로다이트 잔존 투영 면적이 Cl1.5에서 20.8–31.3 %, Cl1.0에서 63.2–75 %라고 적었다. Zhang et al. 2026은 O₂ 1 h 뒤 σ 유지율이 Li₅.₄PS₄.₄Cl₁.₆에서 49.4 %, Li₆PS₅Cl에서 76.1 %라고 적었다. 두 논문은 기전을 다르게 댔다. He, Zhang, Yue et al. 2026은 표면 반응이 Cl을 바깥으로 끌어내 남은 공공이 격자를 무너뜨린다고 보았고, Zhang et al. 2026은 PS₃Cl 단위의 약한 P–Cl 결합을 원인으로 들었으나, 검토 측은 두 논문의 DFT 근거가 모두 관측을 받치지 못한다고 본다. [근거: He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`); Zhang et al. 2026 (`zhang2026_odoping_argyrodite_o2_co2_dry_air`)]
+Cl을 늘린 아지로다이트가 수분과 건조 기체에 더 약하다는 실험 방향은 두 편이 같지만, 기전 설명은 다르다. He et al. 2026에서 수분 노출 뒤 아지로다이트로 남은 투영 면적은 Cl1.5가 20.8–31.3 %, Cl1.0이 63.2–75 %였다. 원문은 Cl이 표면으로 빠져나가고 Cl 결핍 내부가 무너진다고 해석했다. Zhang et al. 2026에서는 O₂ 노출 뒤 Li₅.₄PS₄.₄Cl₁.₆의 σ 유지율이 49.4 %로 Li₆PS₅Cl보다 낮았다. 원문은 그 원인을 PS₃Cl 단위의 약한 P–Cl 결합으로 돌렸다. 검토 측은 He et al. 2026의 DFT 장벽이 관측 시간척도를 설명하지 못하고, Zhang et al. 2026의 P–Cl 기전에도 구조 근거가 없다고 본다. [근거: He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`); Zhang et al. 2026 (`zhang2026_odoping_argyrodite_o2_co2_dry_air`)]
 
-### 열 안정과 열폭주
+### 열과 전지 속 분해
 
-물질 단독의 열안정성은 Li₆PS₅Cl이 비교한 황화물 가운데 가장 높다. Wang et al. 2022는 밀봉 석영관 가열에서 Li₇P₃S₁₁이 ~300 °C부터 황을 석출했고, Li₆PS₅Cl은 800 °C까지 불순물 피크가 없었다고 적었다. 원문은 결합에너지 서술자 Th′가 이 서열을 재현한다고 보았다. 검토 측은 Th′의 식에 Li–Cl 항이 없어 Cl을 품은 Li₆PS₅Cl이 가장 안정하다는 실측을 설명하지 못한다고 본다. [근거: Wang et al. 2022 (`wang2022_sulfide_thermal_stability_th_descriptor`)]
+열안정은 전해질 단독보다 충전된 양극 계면에서 먼저 무너진다. Wang et al. 2022의 밀봉 석영관 가열에서 Li₆PS₅Cl은 800 °C까지 불순물 피크 없이 결정구조를 유지했고, 비교한 황화물 가운데 가장 안정했다. Wu et al. 2026에서 4.5 V로 충전한 셀은 163.0 ± 8.5 °C에서 자기발열을 시작했다. 원문은 첫 발열을 충전 중 생긴 계면 분해물이 양극 격자산소와 반응한 결과로 해석했다. 미리 산화한 전해질을 쓰면 첫 발열이 새 전해질보다 컸다. [근거: Wang et al. 2022 (`wang2022_sulfide_thermal_stability_th_descriptor`); Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`)]
 
-셀 수준의 열폭주는 충전 중 생긴 계면 분해물에서 시작된다. Wu et al. 2026은 4.5 V까지 충전한 셀의 자기발열이 163.0 ± 8.5 °C에서 검출되며, 첫 발열이 계면 분해물과 양극 격자산소의 반응이라고 해석했다. 양극 안 전해질을 Li₄GeS₄로 바꾸자 첫 발열량은 381.8 ± 16.4 J g⁻¹에서 99.9 ± 9.3 J g⁻¹로 줄었지만 셀은 여전히 열폭주했다. Ling et al. 2026의 FG 중간층과 CuO₁₋ₓ도 ARC 런어웨이 개시는 늦췄지만 최고 온도는 바꾸지 못했다. 두 논문에서 계면 처방은 열폭주를 늦췄을 뿐 없애지 못했다. [근거: Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`); Ling et al. 2026 (`ling2026_dual_thermal_stabilization_fg_cuox`)]
+계면을 바꾼 처방은 열폭주를 늦추었지만 없애지는 못했다. Ling et al. 2026의 FG 중간층과 CuO₁₋ₓ를 쓴 셀은 ARC 런어웨이 개시를 174.6에서 196.0 °C로 늦췄다. 그러나 최고 온도는 509.4와 509.2 °C로 같았다. Wu et al. 2026에서 양극에 섞는 전해질을 Li₄GeS₄로 바꾸자 첫 발열량은 줄었지만, 셀은 여전히 열폭주했다. [근거: Ling et al. 2026 (`ling2026_dual_thermal_stabilization_fg_cuox`); Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| Li₆PS₅Cl 열역학 창, MP-2015 hull | 1.71–2.01 V | Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`) |
-| Li₆PS₅Cl 고유 창, (탈)리튬화 전압 | 1.11–2.19 V | Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`) |
-| LPSC-C 전극 실용 창, dC/dV | 1.25 V | Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`) |
-| LPSCl1.5 구속 창, K_eff 20 GPa | 0.80–4.30 V | Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`) |
+| Li₆PS₅Cl 열역학 창 (MP-2015 hull) | 1.71–2.01 V | Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`) |
+| Li₆PS₅Cl 고유 창 ((탈)리튬화) | 1.11–2.19 V | Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`) |
+| LPSC-C 전극 실용 창 (dC/dV) | 1.25 V | Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`) |
+| LPSCl1.5 구속 창 (K_eff 20 GPa) | 0.80–4.30 V | Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`) |
 | Li₃PS₄ 가수분해 반응에너지 | −0.608 eV | Zhu · Mo 2020 (`zhu2020_air_stable_se_design_principles`) |
 | LPSCl(001) 무도핑 율속 ΔG_L | 0.534 eV | Hyun et al. 2025 (`hyun_han_argyrodite_moisture_degradation_design_principles`) |
-| Cl1.5 수분 30 min 잔존 면적 | 20.8–31.3 % | He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`) |
-| 만충 LPSC 복합양극 첫 발열량 | 381.8 ± 16.4 J g⁻¹ | Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`) |
+| Cl1.5 30 min 잔존 투영 면적 | 20.8–31.3 % | He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`) |
+| 4.5 V 충전 셀 자기발열 개시 | 163.0 ± 8.5 °C | Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`) |
 
 ### 아직 열린 문제
 
-- 골격을 유지한 (탈)리튬화가 직접 분해보다 먼저 일어난다는 주장에는 장벽 계산이 없다. 검토 측은 Schwietert et al. 2020과 Schwietert et al. 2021 모두 NEB나 전이상태 계산이 없다고 보고, 실측 1.25 V가 동역학 창일 수 있다고 본다. [근거: Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`)]
-- 겉보기 창을 정하는 것이 분해층의 전자절연인지 기계 구속인지는 카드 사이에서 갈린다. Zhu et al. 2015는 부동태화를, Gil-González et al. 2022는 구속을 지목했다. 검토 측 판단으로 Fitzhugh et al. 2021의 측정 프리피크는 모형과 반대 방향으로 움직였다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`); Fitzhugh et al. 2021 (`fitzhugh2021_sei_design_constrained_ensemble`)]
-- 수분 열화가 어느 S에서 시작하고 왜 Cl 함량에 따라 빨라지는지는 계산으로 정해지지 않았다. Kim et al. 2026은 PS₄의 S(16e)를 첫 자리로 보았고, He, Zhang, Yue et al. 2026은 Cl 이동을, Zhang et al. 2026은 P–Cl 결합을 원인으로 댔다. Hyun et al. 2025의 Sb 무효 결론은 실험 보고와 충돌한 채 남아 있다. [근거: Kim et al. 2026 (`kim2026_moisture_surface_degradation_lpscl_dryroom`); He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`); Zhang et al. 2026 (`zhang2026_odoping_argyrodite_o2_co2_dry_air`); Hyun et al. 2025 (`hyun_han_argyrodite_moisture_degradation_design_principles`)]
-- 방전한 셀이 열폭주하는 경로는 밝혀지지 않았다. Wu et al. 2026은 방전한 셀 안에서 어떤 반응이 폭주로 이어졌는지 밝히지 않았다. 분해물이 실제 전지에서 부동태층으로 남는지도 열려 있다. Mistry et al. 2026의 분해물 용해 해석은 침지한 액체를 분석하지 않아 직접 확인되지 않았다. [근거: Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`); Mistry et al. 2026 (`mistry2026_slei_argyrodite_ionic_liquid_quasi_solid_lis`)]
+- 겉보기 창을 넓히는 것이 부동태화인지, 골격을 유지한 (탈)리튬화인지, 기계적 구속인지를 가를 측정이 없다. 검토 측은 간접 경로의 장벽이 NEB나 전이상태로 계산되지 않았고, 셸의 팽창 억제도 직접 관측되지 않았다고 본다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`); Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`); Wu et al. 2018 (`wu2018_core_shell_lsps_cl_mechanical_constriction_esw`); Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`)]
+- 분해산물의 전자전도성 판정은 정성적이다. 검토 측은 Zhu et al. 2015와 Richards et al. 2016의 부동태화 판정이 정성적이라고 보고, Wang et al. 2026이 Ni₃S₂나 금속 Ni 같은 산물의 전자전도성을 판정하지 않았다고 지적한다. [근거: Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`); Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`); Wang et al. 2026 (`wang2026_interface_stability_kinetics_sulfide_assb`)]
+- Cl 함량의 득실은 안정성 축마다 다르다. Gil-González et al. 2022는 구속 아래에서 Cl 치환이 창을 넓힌다고 보았다. He et al. 2026과 Zhang et al. 2026은 Cl-rich 조성이 수분과 O₂에 더 약하다고 보고했다. 그 기전은 검토 측이 어느 쪽도 받아들이지 않았고, Hyun et al. 2025의 ΔG_L도 전이상태 장벽이 아니다. [근거: Gil-González et al. 2022 (`gilgonzalez2022_synergistic_cl_constricted_esw`); He, Zhang, Yue et al. 2026 (`he2026_cryo4dstem_chloride_migration_moisture_argyrodite`); Zhang et al. 2026 (`zhang2026_odoping_argyrodite_o2_co2_dry_air`); Hyun et al. 2025 (`hyun_han_argyrodite_moisture_degradation_design_principles`)]
+- 방전한 셀 안에서 어떤 반응이 열폭주로 이어지는지는 Wu et al. 2026에서 밝혀지지 않았다. 계면 처방은 개시를 늦췄지만 최고 온도를 낮추지는 못했다. [근거: Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`); Ling et al. 2026 (`ling2026_dual_thermal_stabilization_fg_cuox`)]
 
 ### 먼저 읽을 논문
 
-1. Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`) — grand potential로 창을 정의하고 부동태화로 겉보기 창을 설명한 출발점이라 다른 논문이 모두 이 값과 논리를 기준으로 삼는다.
-2. Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`) — 분해 창과 고유 창을 한 틀에서 12종에 계산해 창 정의의 갈림을 한 번에 보여 준다.
-3. Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`) — 혼합 분율 최소화로 양극, Li 금속과의 계면 반응을 다뤄 산화와 양극 계면 논의의 기반이 된다.
-4. Zhu · Mo 2020 (`zhu2020_air_stable_se_design_principles`) — grand potential 장치를 수분 축으로 돌려 황화물의 수분과 환원 안정성이 함께 성립하지 않음을 보인다.
-5. Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`) — 충전 중 생긴 계면 분해물이 열폭주의 첫 발열을 이끈다는 실험으로 전기화학 안정성과 열 안정성을 잇는다.
+1. Zhu et al. 2015 (`zhu2015_esw_grand_potential_origin`) — grand potential 창의 정의, Li₆PS₅Cl 분해산물, 부동태화 논리가 뒤의 모든 논문의 기준점이다.
+2. Richards et al. 2016 (`richards2016_interface_stability_pseudobinary`) — 전해질과 전극의 혼합 분율을 최소화하는 계면 반응성 틀을 세워 양극 조합과 코팅 논의의 출발점이 된다.
+3. Schwietert et al. 2020 (`schwietert2020_redox_activity_vs_electrochemical_stability`) — 골격을 유지한 (탈)리튬화로 계산 창과 실측 창의 차이를 설명하는 대안을 실험과 함께 제시한다.
+4. Schwietert et al. 2021 (`schwietert2021_intrinsic_vs_decomposition_window_sse`) — 분해 창과 고유 창을 열두 종에서 나란히 계산해 두 설명의 적용 범위를 보여 준다.
+5. Zhu · Mo 2020 (`zhu2020_air_stable_se_design_principles`) — 수분 안정성을 같은 열역학 장치로 전수 계산해 수분과 공기 갈래를 읽는 기준이 된다.
 
 ## 이 장의 논문 (21편)
 

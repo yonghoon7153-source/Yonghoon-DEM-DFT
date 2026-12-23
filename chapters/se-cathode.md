@@ -1,78 +1,77 @@
 # 양극 계면과 코팅
 
-전해질 · 계면 · 장 `se-cathode` · 논문 49편 · 읽기 카드 49편
+전해질 · 계면 · 장 `se-cathode` · 논문 50편 · 읽기 카드 50편
 
 > 양극 활물질과 전해질 사이의 반응, 코팅 물질 선정, 고전압 구동.
 
-## 장 서문 — 양극 코팅은 반응을 막는 만큼 수송을 내준다
+## 장 서문 — 황화물 계면은 반응하고 코팅은 수송을 대가로 막는다
 
-*읽기 카드 45편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 50편을 엮어 쓴 글 · 항목 30개 중 29개 검증 통과 · 2026-12-23*
 
-황화물 고체전해질과 산화물 양극은 맞붙이면 열역학적으로 크게 반응한다. 그 원인은 O와 S 음이온의 불일치와 탈리튬된 양극 쪽으로 모인다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Nolan et al. 2019 (`nolan2019_chemistries_stable_high_energy_cathodes`); Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`)]
+산화물 양극과 황화물 고체전해질은 맞닿기만 해도 열역학적으로 강하게 반응한다. 이 반응을 무엇으로, 얼마나 두껍게 막을지가 여기 모인 논문들의 공통 질문이다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`); Xiao et al. 2019 (`xiao2019_cathode_coating_screening`)]
 
-계산 스크리닝은 양쪽에 안정한 코팅으로 폴리음이온 산화물, 특히 Li₃PO₄ 계열을 거듭 골랐다. 실험은 LiNbO₃, LTO, 할라이드, 산소결핍 ZrO₂ 코팅으로 수명과 계면 저항이 나아지는 것을 보였다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`); Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`); Kim et al. 2025 (`kim2025_lto_pald_conformal_coating_nca`); Cha et al. 2024 (`cha2024_dualcompatible_halide_ncm_lpscl_interface`)]
+계산 스크리닝은 폴리음이온 산화물 쪽으로 후보군을 좁혔다. 실험은 LiNbO₃, LTO, 할라이드, 고분자 코팅이 여러 조건에서 수명을 늘린다는 것을 보였다. [근거: Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Kim et al. 2026 (`kim2026_hts_li3sc2po43_coating_midni_ncm`); Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`); Kim et al. 2025 (`kim2025_lto_pald_conformal_coating_nca`); Cha et al. 2024 (`cha2024_dualcompatible_halide_ncm_lpscl_interface`); Lee et al. 2026 (`lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm`)]
 
-그러나 보호층이 두꺼워지면 이온과 전자의 수송을 잃는다. 자주 기전으로 불리는 공간전하층은 아직 어느 논문에서도 정량되지 않았다. [근거: Kim et al. 2025 (`kim2025_lto_pald_conformal_coating_nca`); Lee et al. 2026 (`lee2026_lpscl_coating_thickness_ncm811`); Clausnitzer et al. 2024 (`clausnitzer2024_degradation_mechanisms_cathode_llzo`); Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`); Chen et al. 2024 (`chen2024_space_charge_layer_ncm_linbo3_lpscl`)]
+아직 정량되지 않은 문제가 셋 남았다. 코팅이 수송을 얼마나 깎는지, 전해질 분해량이 성능과 어떻게 이어지는지, 공간전하층이 실제로 얼마나 큰지다. [근거: Hu et al. 2024 (`hu2024_amorphous_lif_coating_lco_lpscl_interface`); Zuo et al. 2023 (`zuo2022_chlorination_cathode_interface`); Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`); Chen et al. 2024 (`chen2024_space_charge_layer_ncm_linbo3_lpscl`)]
 
-### 맨 계면은 왜 반응하나
+### 계면은 왜 반응하나
 
-코팅 없이는 황화물과 산화물 양극이 크게 반응한다는 데 닫힌계 열역학 계산들이 일치한다. Zhu et al. 2016은 황화물–LCO 상호 반응 에너지를 −340 ~ −564 meV/atom으로, 산화물 전해질–LCO 값을 0 ~ −53 meV/atom으로 적었다. 원문은 그 원인을 Co가 아니라 O와 S 음이온 화학퍼텐셜의 불일치로 보았다. Park et al. 2026은 황화물 일곱 종과 양극 열 종의 평균을 −332 meV/atom으로 계산했다. 원문은 반응성을 전해질보다 양극 화학이 좌우한다고 적었다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`)]
+맨 계면의 반응 구동력은 어느 계산에서나 크게 나온다. Zhu 2016은 황화물과 LiCoO₂의 닫힌계 상호 반응 에너지를 −340 ~ −564 meV/atom으로 계산했다. 같은 계산에서 산화물 전해질과 LiCoO₂는 0 ~ −53 meV/atom이었고, 원문은 원인을 O와 S 음이온 화학퍼텐셜의 불일치로 보았다. Park 2026은 황화물 전해질 일곱 종과 양극 열 종의 코팅 없는 쌍에서 평균 −332 meV/atom을 얻었고, 반응성은 전해질보다 양극 화학이 좌우한다고 적었다. Nolan 2019는 탈리튬 양극이 병목이며 Li 함량이 높은 접촉물질과의 반응이 가장 큰 제약이라고 정리했다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`); Nolan et al. 2019 (`nolan2019_chemistries_stable_high_energy_cathodes`)]
 
-충전된 양극일수록 제약이 커진다는 데서도 계산들이 같은 방향을 가리킨다. Zhu et al. 2016에서 Li₃PS₄–LCO 값은 −405 meV/atom이었고, 충전 상태 Li₀.₅CoO₂와의 값은 −564 meV/atom이었다. Nolan et al. 2019는 접촉 고체 236종을 양극 여덟 상태와 맞댔다. 원문은 탈리튬 양극이 Li가 많은 물질과 반응하는 것을 가장 큰 제약으로 정리했다. Nolan et al. 2021은 가넷 LLZO와 NMC의 반응도 Li 화학퍼텐셜 불일치에서 온다고 보았다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Nolan et al. 2019 (`nolan2019_chemistries_stable_high_energy_cathodes`); Nolan et al. 2021 (`nolan2021_garnet_cathode_coating`)]
+원자 수준 계산은 같은 계면에서 Li 고갈과 양이온 교환이 에너지상 내리막임을 보였다. Haruyama 2014는 LCO(110)|β-Li₃PS₄ 계면 LP2 자리의 Li 공공 형성에너지를 1.44 eV로 계산했고, 이는 벌크의 3.2 eV보다 낮다. Haruyama 2017은 같은 계면에서 Co↔P 교환이 −2.18 eV로 발열이고, 두 벌크 사이에서는 +1.98 eV로 흡열이라고 보였다. Okuno 2020은 산화물 전해질과 LTO 버퍼가 이런 낮은 형성에너지 자리를 줄인다고 적었다. 검토 측은 이 결론을 방향까지만 믿을 수 있다고 본다. [근거: Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`); Haruyama et al. 2017 (`haruyama2017_cation_mixing_co_diffusion_lco_lps`); Okuno et al. 2020 (`okuno2020_sulfide_vs_oxide_electrolyte_cathode_interfaces`)]
 
 ### 코팅을 고르는 기준
 
-계산 스크리닝은 양극과 전해질 양쪽과의 반응 에너지를 거름망으로 쓰고, 그 끝에는 폴리음이온 산화물이 거듭 남는다. Xiao et al. 2019는 104,082종을 네 게이트로 걸러 184종을 남겼고, 산화물 생존자는 거의 폴리음이온 산화물이었다. Park et al. 2026은 반응성 프로파일로 군집을 나눈 뒤 O와 B, P, Si 폴리음이온 조성을 설계영역으로 골랐다. Zhu et al. 2016에서 Li₃PO₄는 네 상대와의 반응 에너지가 모두 0이었다. 검토 측은 Nolan et al. 2019 데이터에서도 Li₃PO₄를 실질적 승자로 본다. [근거: Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`); Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Nolan et al. 2019 (`nolan2019_chemistries_stable_high_energy_cathodes`)]
+스크리닝 논문들은 비슷한 반응에너지 식을 쓰지만 무대가 다르다. Aykol 2014와 Aykol 2016은 LiPF₆ 액체 전해질의 HF 포획을 기준으로 코팅을 골랐다. 그래서 그 추천 목록을 HF가 없는 황화물 계로 옮길 수 없다. Xiao 2019는 104,082종을 네 게이트로 걸러 184종을 남겼고, 끝까지 남은 산화물은 거의 전부 폴리음이온 산화물이었다. Park 2026도 O와 B/P/Si 폴리음이온 조성이 양극과 전해질 양쪽에 온건하다고 보아 같은 방향을 가리킨다. [근거: Aykol et al. 2014 (`aykol2014_cathode_coating_thermodynamics`); Aykol et al. 2016 (`aykol2016_ht_cathode_coating_design`); Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`)]
 
-표준 코팅인 LiNbO₃는 이 거름망에서 황화물 쪽 반응 때문에 걸린다. LiNbO₃와 Li₃PS₄의 반응 에너지를 Zhu et al. 2016은 −155 meV/atom으로, Xiao et al. 2019는 −164 meV/atom으로 계산했다. Kim et al. 2026은 LiNbO₃가 LPSCl 계면 문턱을 근소하게 넘어 탈락했다고 적었고, 구속이 양극보다 황화물 전해질 쪽에 있다고 보았다. 판정 문턱은 논문마다 다르다. Fitzhugh et al. 2019는 50 meV atom⁻¹을, Xiao et al. 2019는 100 meV/atom을 썼다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Kim et al. 2026 (`kim2026_hts_li3sc2po43_coating_midni_ncm`); Fitzhugh et al. 2019 (`fitzhugh2019_ht_functionally_stable_interfaces_sulfide`)]
-
-### 원자 단위 계면 기전
-
-정적 DFT 계면 계산은 황화물 쪽 Li가 쉽게 빠지는 자리와 Co↔P 교환을 기전 후보로 내놓았다. Haruyama et al. 2014에서 LCO|LPS 계면 LP2 자리의 Li 공공 형성에너지는 1.44 eV였고, 벌크 LPS 값은 3.2 eV였다. Haruyama et al. 2017은 계면 Co↔P 교환이 조사한 열여섯 조합 모두에서 발열이라고 계산했다. 같은 교환은 벌크끼리 일어나면 +1.98 eV로 흡열이었다. Okuno et al. 2020은 산화물 전해질과 LTO 버퍼가 형성에너지가 낮은 자리를 줄인다고 적었다. [근거: Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`); Haruyama et al. 2017 (`haruyama2017_cation_mixing_co_diffusion_lco_lps`); Okuno et al. 2020 (`okuno2020_sulfide_vs_oxide_electrolyte_cathode_interfaces`)]
-
-MLIP 분자동역학은 같은 계면을 시간축으로 보았지만, 정적 계산과 어긋나는 지점이 있다. Hu et al. 2024의 LCO/Li₆PS₅Cl 궤적에서는 S–O 교환이 즉시 일어났지만 Co↔P 교환 산물은 나오지 않았다. 원문은 그 반응을 운동학적으로 불확실하다고 해석했다. Ncube et al. 2026은 Li↔Co 치환에너지를 LGPS에서 −1.109 eV로 적었다. 검토 측은 이 값이 정의가 있는 Haruyama 2017과 부호가 어긋난다고 본다. Guo 2025는 범용 MLIP로 충전 계면의 Li 고갈과 양이온 상호확산을 보였지만, 검토 측은 남는 것이 정성 기전의 존재 증명이라고 본다. [근거: Hu et al. 2024 (`hu2024_amorphous_lif_coating_lco_lpscl_interface`); Haruyama et al. 2017 (`haruyama2017_cation_mixing_co_diffusion_lco_lps`); Ncube et al. 2026 (`ncube2026_ionic_interdiffusion_lco_lgps_multiscale`); Guo 2025 (`guo2025_kinetic_cathode_se_interface`)]
+판정 문턱과 마지막 선택 기준은 논문마다 다르다. 문턱은 Fitzhugh 2019가 50 meV atom⁻¹, Park 2026이 −50 meV/atom, Kim 2026이 −100 meV/atom이다. Kim 2026에서는 LiNbO₃가 LPSCl 계면 문턱을 근소하게 넘어 탈락했다. 같은 논문에서 최종 선택을 가른 것은 계면 열역학이 아니라 Li 전도도였다. Nolan 2021은 선정에 이온전도도를 넣지 않았고, 검토 측은 후보 전도도가 10⁻⁷ S/cm 이하라고 지적한다. [근거: Fitzhugh et al. 2019 (`fitzhugh2019_ht_functionally_stable_interfaces_sulfide`); Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`); Kim et al. 2026 (`kim2026_hts_li3sc2po43_coating_midni_ncm`); Nolan et al. 2021 (`nolan2021_garnet_cathode_coating`)]
 
 ### 보호와 수송의 맞교환
 
-코팅을 두껍게 하면 수명은 늘지만 초기 용량이나 전자 전도를 잃는 경향이 여러 편에서 반복된다. Kim et al. 2025에서 분체 ALD LTO 막이 두꺼워지자 100사이클 유지율은 48 %에서 90 %로 올랐고, 첫 방전 용량은 줄었다. LPSCl 껍질 두께를 바꾼 Lee et al. 2026에서는 유효 이온전도도가 317 nm에서 가장 높았다. 같은 논문에서 유효 전자전도도는 두께가 늘수록 계속 줄었다. Choi et al. 2026에서는 화학양론 ZrO₂ 코팅이 전자 절연 장벽이 되어 계면 저항이 192.9 Ω까지 커졌다. [근거: Kim et al. 2025 (`kim2025_lto_pald_conformal_coating_nca`); Lee et al. 2026 (`lee2026_lpscl_coating_thickness_ncm811`); Choi et al. 2026 (`choi2026_bzox_dry_zro2x_nmc_shell_coating`)]
+코팅을 두껍게 하면 보호는 늘고 수송은 준다는 결과가 계산과 실험에서 함께 나왔다. Kim 2025의 분체 ALD LTO는 두께가 늘수록 유지율이 48 %에서 90 %로 올랐다. 같은 시료들의 첫 방전 용량은 179.8에서 136.6 mAh g⁻¹로 줄었다. Hu 2024의 MD에서 a-LiF는 두께에 따라 부반응을 억제했지만, 가장 두꺼운 층에서는 규칙 Li–F 사면체가 생겨 확산이 줄었다. LPSCl 껍질 두께를 다룬 Lee et al. 2026에서는 유효 이온전도도가 최대점을 보였고, 유효 전자전도도는 두께에 따라 단조로 줄었다. [근거: Kim et al. 2025 (`kim2025_lto_pald_conformal_coating_nca`); Hu et al. 2024 (`hu2024_amorphous_lif_coating_lco_lpscl_interface`); Lee et al. 2026 (`lee2026_lpscl_coating_thickness_ncm811`)]
 
-두께 효과를 따로 떼어 낸 실험은 아직 없다. Bong et al. 2023에서 300사이클 유지율은 무코팅 26.5 %에서 가장 두껍고 고른 LiNbO₃ 코팅의 85.1 %로 올랐다. 다만 두께와 균일도가 코팅 횟수 하나에 묶여 함께 바뀌었다. 검토 측은 이득의 대부분이 무코팅에서 가장 얇은 코팅으로 가는 첫 단계에서 나온다고 본다. Clausnitzer et al. 2024는 용량 손실을 정하는 것이 막의 옴 저항보다 Li 확산도라고 보았고, 100 nm 막의 확산도가 1·10⁻¹² cm²/s보다 크게 낮으면 안 된다는 문턱을 제시했다. [근거: Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`); Clausnitzer et al. 2024 (`clausnitzer2024_degradation_mechanisms_cathode_llzo`)]
+코팅이 얼마나 얇아야 하는지는 카드끼리 엇갈린다. Nisar 2021은 코팅이 10 nm 아래여야 한다고 권고했지만, 검토 측은 그 권고가 원문 자신의 식에서 유도되지 않는다고 본다. Bong 2023은 가장 두껍고 고른 LiNbO₃ 코팅에서 300사이클 유지율이 26.5 %에서 85.1 %로 올랐다고 적었다. 검토 측은 이 결과에서 두께와 균일도가 한 공정 변수에 묶여 있다고 본다. Clausnitzer 2024는 가넷 복합양극에서 막의 Li 확산도가 용량 손실을 지배한다고 보고, 막 확산도 문턱을 1·10⁻¹² cm²/s로 제시했다. [근거: Nisar et al. 2021 (`nisar2021_cathode_coating_review_critical_thickness`); Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`); Clausnitzer et al. 2024 (`clausnitzer2024_degradation_mechanisms_cathode_llzo`)]
 
-### 고전압과 전해질 산화
+### 분해를 줄이면 좋은가
 
-고전압에서 황화물 전해질의 산화는 코팅으로 없앤다기보다 경로를 바꾸거나 고르게 만든다고 해석된다. Kang et al. 2025에서 LPSCl 건식 코팅 쪽은 기생반응이 더 많았지만 더 균일했고, 200 사이클 유지율이 15.0 % 더 높았다. 검토 측은 Qian et al. 2025의 LiPO₂F₂ 코팅이 산화 개시 전압을 옮긴 것이 아니라 산화 경로를 막았다고 읽는다. Du et al. 2022는 2.0 V 방전하한에서 충전 때 생긴 −S⁰−가 사라졌다고 보고했다. 검토 측은 그중 가역인 것이 황 채널뿐이라고 본다. [근거: Kang et al. 2025 (`kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb`); Qian et al. 2025 (`qian2025_lipo2f2_coating_stable_cei`); Du et al. 2022 (`du2022_lmro_lpscl_reversible_redox_assb`)]
+전해질 분해가 줄어야 셀 성능이 좋아진다는 관계는 여러 결과에서 성립하지 않는다. Bong 2023에서 부분 피복 시료는 무코팅보다 SE 분해산물이 많았는데도 수명이 길었다. Kang 2025는 LPSCl 건식 코팅이 기생반응을 더 많이, 그러나 고르게 일으켜 200 사이클 용량유지율을 15.0 % 높였다고 보고했다. 검토 측은 그 이로움이 보호막이 아니라 균일한 SOC 강하에서 온다고 본다. Zuo 2023에서 Li₅.₅PS₄.₅Cl₁.₅는 Li₆PS₅Cl보다 더 분해되었지만, 정전압 홀드 중 계면저항 증가율은 13.2에서 8.9 Ω h⁻⁰·⁵로 낮았다. [근거: Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`); Kang et al. 2025 (`kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb`); Zuo et al. 2023 (`zuo2022_chlorination_cathode_interface`)]
 
-코팅이 지킬 수 있는 범위는 양극 자체의 안정성과 코팅 물질의 화학적 궁합이 정한다. Wei et al. 2023에서 LiNbO₃ 코팅의 이득은 3.9 V 창에서 가장 컸다. 4.2 V 창에서는 LiCoO₂의 비가역 상전이가 열화를 지배했다. Cha et al. 2024에서는 NCM, LPSCl과 모두 호환된 Li₂ZrCl₆만 계면저항을 20.1 Ω·cm²로 낮췄다. Qi et al. 2025는 4.5 V에서 할라이드 셀은 장기에, 황화물 셀은 첫 사이클에 무너진다고 적었다. [근거: Wei et al. 2023 (`wei2023_linbo3_coating_cutoff_voltage_lco_argyrodite`); Cha et al. 2024 (`cha2024_dualcompatible_halide_ncm_lpscl_interface`); Qi et al. 2025 (`qi2025_high_voltage_limits_halide_sulfide_assb`)]
+분해와 성능이 어긋나는 사례는 산화 안정성과 코팅의 전자 전도에서도 나온다. 할로겐-rich argyrodite를 다룬 Lee et al. 2026은 산화 안정성이 나쁜 조성이 기계 물성과 접착 덕분에 셀에서 가장 좋았다고 적었다. Nisar 2021은 전고체에서 코팅 요건이 전자 전도에서 전자 절연으로 뒤집힌다고 정리했다. Choi 2026에서는 절연성 WZO의 계면 저항이 192.9 Ω까지 컸고, 산소결핍 BZOx는 55.2 Ω로 저항을 유지하면서 초기 CE를 69.6에서 77.5 %로 올렸다. 다만 용량 유지율 자체는 WZO가 가장 높았다. [근거: Lee et al. 2026 (`lee2026_mechanical_halogen_argyrodite_drycoating`); Nisar et al. 2021 (`nisar2021_cathode_coating_review_critical_thickness`); Choi et al. 2026 (`choi2026_bzox_dry_zro2x_nmc_shell_coating`)]
+
+### 고전압에서 깨지는 곳
+
+충전 상한을 올리면 열화가 어디서 오는지가 바뀐다. Wei 2023에서 LiNbO₃ 코팅의 이득은 3.9 V(vs Li-In)에서 가장 컸다. 4.2 V에서는 LiCoO₂의 비가역 상전이가 열화를 지배해 코팅으로 막지 못했다. Qi 2025는 4.5 V에서 할라이드 셀은 장기에, 황화물 셀은 첫 사이클에 크게 무너진다고 보고했다. Du 2022는 LMRO 셀의 2.0 V 방전하한에서 충전 중 생긴 −S⁰−가 사라진다고 적었고, 검토 측은 가역인 것이 황 채널뿐이라고 본다. [근거: Wei et al. 2023 (`wei2023_linbo3_coating_cutoff_voltage_lco_argyrodite`); Qi et al. 2025 (`qi2025_high_voltage_limits_halide_sulfide_assb`); Du et al. 2022 (`du2022_lmro_lpscl_reversible_redox_assb`)]
+
+고전압 처방은 전해질이 고전위에 닿지 않게 하는 쪽으로 모인다. Son 2025는 LiCl–4Li₂TiF₆ 차폐층으로 LNMO 양극을 구동했다. 다만 산화 안정 한계 >6.7 V는 계산값이고, CV로는 5.5 V까지만 확인했다. Cha 2024는 NCM, LPSCl 양쪽과 호환되는 Li₂ZrCl₆만 계면저항을 74.4에서 20.1 Ω·cm²로 줄였다고 적었다. Qian 2025의 LiPO₂F₂ 코팅에 대해 검토 측은 산화 개시 전압을 옮긴 것이 아니라 산화 경로를 막은 것으로 읽어야 한다고 본다. [근거: Son et al. 2025 (`son2025_fivevolt_assb`); Cha et al. 2024 (`cha2024_dualcompatible_halide_ncm_lpscl_interface`); Qian et al. 2025 (`qian2025_lipo2f2_coating_stable_cei`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
 | 황화물–LCO 닫힌계 상호 반응 에너지 | −340 ~ −564 meV/atom | Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`) |
-| 황화물 SE–양극 70쌍 평균 반응에너지 | −332 meV/atom | Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`) |
-| LiNbO₃–Li₃PS₄ 닫힌계 반응 에너지 | −155 meV/atom | Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`) |
+| 코팅 없는 황화물–양극 쌍 평균 반응에너지 | −332 meV/atom | Park et al. 2026 (`park2026_ml_framework_stable_interfaces_assb`) |
 | LCO\|LPS 계면 LP2 Li 공공 형성에너지 | 1.44 eV | Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`) |
 | LCO\|LPS 계면 Co2↔P3 교환에너지 | −2.18 eV | Haruyama et al. 2017 (`haruyama2017_cation_mixing_co_diffusion_lco_lps`) |
-| 100 nm 계면 막 Li 확산도 문턱 | 1·10⁻¹² cm²/s | Clausnitzer et al. 2024 (`clausnitzer2024_degradation_mechanisms_cathode_llzo`) |
 | LiNbO₃ 코팅 NCM523 300사이클 유지율 | 85.1 % | Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`) |
-| Li₂ZrCl₆ 코팅 NCM 계면저항 | 20.1 Ω·cm² | Cha et al. 2024 (`cha2024_dualcompatible_halide_ncm_lpscl_interface`) |
+| 10 nm LTO 코팅 NCA 첫 방전 용량 | 136.6 mAh g⁻¹ | Kim et al. 2025 (`kim2025_lto_pald_conformal_coating_nca`) |
+| 가넷 복합양극 계면막 확산도 문턱 | 1·10⁻¹² cm²/s | Clausnitzer et al. 2024 (`clausnitzer2024_degradation_mechanisms_cathode_llzo`) |
+| Li₂TiF₆ 산화 안정 한계(계산) | >6.7 V | Son et al. 2025 (`son2025_fivevolt_assb`) |
 
 ### 아직 열린 문제
 
-- 공간전하층은 여러 편이 기전으로 부르지만, 그 두께, 전위, Debye 길이를 정량한 논문은 없다. 검토 측은 Haruyama et al. 2014와 Chen et al. 2024 모두에서 SCL이 한 번도 측정되거나 계산되지 않았다고 본다. 검토 측은 Wang et al. 2026 리뷰의 공간전하층 서술에 부호 오류가 있다고도 본다. [근거: Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`); Chen et al. 2024 (`chen2024_space_charge_layer_ncm_linbo3_lpscl`); Wang et al. 2026 (`wang2026_lirich_mn_cathode_solid_state_review`)]
-- Li₃InCl₆가 양극 계면에 이로운지에 대한 판정이 엇갈린다. Cha et al. 2024에서 Li₃InCl₆ 코팅은 LPSCl과 분해해 100 사이클 유지율이 무코팅보다 낮았다. Lu et al. 2024에서는 Li₃InCl₆를 코팅과 catholyte로 겸한 셀이 저온에서 가장 좋았다. 우리는 LIC|LPSCl 접촉면적이 판정을 뒤집는다는 화해 가설을 두고 있다. [근거: Cha et al. 2024 (`cha2024_dualcompatible_halide_ncm_lpscl_interface`); Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`)]
-- 0 K 열역학이 예측한 분해가 MD 궤적에서 나타나지 않는 경우가 있다. Kim et al. 2026은 같은 Li₃Sc₂(PO₄)₃‖NCM523 계면에 대해 표에는 분해 생성물을 적었지만, MD에서는 반응성이 무시할 만하다고 결론지었다. 검토 측은 MD에서 깨지지 않은 것이 열역학 예측을 반증하지 않는다고 본다. Hu et al. 2024의 궤적에도 Haruyama et al. 2017이 계산한 Co↔P 교환 산물은 나오지 않았다. [근거: Kim et al. 2026 (`kim2026_hts_li3sc2po43_coating_midni_ncm`); Hu et al. 2024 (`hu2024_amorphous_lif_coating_lco_lpscl_interface`); Haruyama et al. 2017 (`haruyama2017_cation_mixing_co_diffusion_lco_lps`)]
-- 양쪽에 안정한 코팅이 Li를 충분히 나르는지는 비어 있다. Nolan et al. 2021의 후보 코팅은 문헌 전도도가 10⁻⁷ S/cm 이하였다. Xiao et al. 2019는 V_ox가 5 V 이상이려면 Li 분율이 0.20 이하여야 한다는 맞교환을 적었다. Kim et al. 2026이 고른 코팅도 전도도 신뢰구간이 0.01에서 2.4 mS/cm로 넓다. [근거: Nolan et al. 2021 (`nolan2021_garnet_cathode_coating`); Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Kim et al. 2026 (`kim2026_hts_li3sc2po43_coating_midni_ncm`)]
+- Li₃InCl₆의 판정이 두 논문에서 갈린다. Lu 2024는 Li₃InCl₆ catholyte 셀이 저온에서 가장 잘 버틴다고 판정했다. Cha 2024의 LIC 코팅은 100 사이클 유지율이 80.8 %로 맨 NCM의 83.1 %보다 낮았다. 우리는 LIC|LPSCl 접촉면적이 판정을 뒤집는다는 화해 가설을 두고 있으며, 이 가설은 아직 검증되지 않았다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`); Cha et al. 2024 (`cha2024_dualcompatible_halide_ncm_lpscl_interface`)]
+- 0 K 반응 열역학은 계면상이 얼마나 빨리, 얼마나 두껍게 자라는지 말하지 못한다. Ncube 2026은 interphase가 하루 안에 μm 두께로 자란다고 적었지만, 검토 측은 정성적 서사까지만 받아들인다. Barai 2021의 박리 계산도 계 사이의 순서만 쓸 수 있다. Kim 2026에서는 Table S3이 분해 생성물을 적었는데 MD는 반응성이 무시할 만하다고 결론해, 열역학과 MD가 엇갈린다. [근거: Ncube et al. 2026 (`ncube2026_ionic_interdiffusion_lco_lgps_multiscale`); Barai et al. 2021 (`barai2021_delamination_cathode_llzo_multiscale`); Kim et al. 2026 (`kim2026_hts_li3sc2po43_coating_midni_ncm`); Guo 2025 (`guo2025_kinetic_cathode_se_interface`)]
+- 복합양극 안의 고체전해질 입도는 최적값이 정해지지 않았다. Calpa 2019에서는 작은 Li₇P₃S₁₁의 첫 방전이 154 대 46 mAh g⁻¹로 높았지만 계면 저항도 컸다. Kawaguchi 2026은 큰 SE와 작은 SE의 우열이 SOC 20 % 근처에서 뒤집힌다고 보고했다. Tron 2023은 순수 전해질 펠릿의 이온 전도도만으로는 용량 순위를 설명할 수 없다고 적었다. [근거: Calpa et al. 2019 (`calpa2019_small_li7p3s11_liquid_phase_composite_cathode`); Kawaguchi et al. 2026 (`kawaguchi2026_se_size_soc_dependent_cathode_resistance`); Tron et al. 2023 (`tron2023_rational_cathode_composite_optimization_lpscl`)]
 
 ### 먼저 읽을 논문
 
-1. Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`) — 황화물과 LCO의 반응을 음이온 불일치로 설명하고, 닫힌계와 전위 아래 계산 틀을 함께 세운 출발점이다.
-2. Xiao et al. 2019 (`xiao2019_cathode_coating_screening`) — 황화물 고체전지용 코팅을 네 게이트로 거른 깔때기의 원형으로, 폴리음이온 산화물이 왜 남는지를 보여 준다.
-3. Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`) — Li 공공 형성에너지와 단일 계면 슬랩이라는 원자 단위 지표가 여기서 시작되고, SCL 정량의 공백도 함께 드러난다.
-4. Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`) — LiNbO₃ 코팅 두께와 수명, 계면 저항을 황화물 풀셀에서 연결한 실험이고, 두께와 균일도가 묶이는 함정도 보여 준다.
-5. Clausnitzer et al. 2024 (`clausnitzer2024_degradation_mechanisms_cathode_llzo`) — 계면 막의 옴 저항과 Li 확산도를 갈라 코팅과 열화층에 공통으로 쓸 정량 문턱을 준다.
+1. Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`) — 황화물과 LiCoO₂ 계면이 왜 반응하는지를 음이온 불일치로 설명해 이후 계산 논문들이 기대는 기준 틀을 준다.
+2. Xiao et al. 2019 (`xiao2019_cathode_coating_screening`) — 게이트를 차례로 거는 코팅 스크리닝의 원형이고, 폴리음이온 산화물이 남는 이유를 설명한다.
+3. Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`) — 단일 계면 슬랩과 Li 공공 형성에너지라는 원자 수준 지표의 출발점이며, 공간전하층 주장이 어디까지 근거를 갖는지 보여 준다.
+4. Kim et al. 2025 (`kim2025_lto_pald_conformal_coating_nca`) — 같은 코팅의 두께만 바꿔 보호 이득과 용량 손실을 함께 잰 실험이라 맞교환 문제를 구체적으로 보여 준다.
+5. Wei et al. 2023 (`wei2023_linbo3_coating_cutoff_voltage_lco_argyrodite`) — 충전 상한을 바꾸면 코팅 이득이 커지다가 양극 상전이 때문에 무너지는 과정을 한 계에서 보여 준다.
 
-## 이 장의 논문 (49편)
+## 이 장의 논문 (50편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -122,6 +121,7 @@ MLIP 분자동역학은 같은 계면을 시간축으로 보았지만, 정적 �
 | `lee2026_mechanical_halogen_argyrodite_drycoating` | Lee et al. 2026 | Beyond Electrochemistry: Tailoring Mechanical Properties of Halogen-Substituted Argyrodites for Conformal Dry Coating and Enhanced Battery Performance | 할로겐-rich argyrodite는 산화 안정성이 나쁜데도 기계 물성과 접착이 커서 NCM 건식 코팅이 잘 되고 셀 성능이 가장 좋다. |
 | `lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm` | Lee et al. 2026 | Polymer‐Modified Li₆PS₅Cl Solid Electrolyte for Stable High‐Voltage Operation of All‐Solid‐State Batteries | 전해질에 고분자 1 wt%를 입히자 Li 기준 4.5 V에서 둘째 회차 대비 100회 용량 유지율이 88.7 %에서 96.1 %로 높아졌다. |
 | `liu2026_ccto_colossal_dielectric_interlayer_dry_lpscl` | Liu et al. 2026 | Colossal-dielectric cathode interface engineering enables interfacial stability in dry-processed Li6PS5Cl solid-state batteries | CCTO를 섞은 얇은 이온겔 중간층이 끝없는 충전을 없애지만, 격리 효과 대부분은 CCTO 없는 겔로도 나온다. |
+| `merola2026_triple_phase_boundary_sulfide_oxyhalide_dual_electrolyte` | Merola et al. 2026 | Triple-phase boundary instability as a key degradation factor in sulfide\|(oxy)halide dual-electrolyte solid-state batteries | 황화물 분리막과 할라이드 복합 양극 사이에 할라이드 층을 넣자 여섯 조합 모두에서 100회째 용량 유지율이 높아졌다. |
 | `ncube2026_ionic_interdiffusion_lco_lgps_multiscale` | Ncube et al. 2026 | Ionic interdiffusion at cathode\|solid-electrolyte interface: A machine learning–assisted multiscale investigation and mitigation strategies | LCO\|LGPS는 상온에서 Co·O가 넘어가 interphase를 만들고, LNTO는 이를 막지만 단단해서 계면 박리를 부른다. |
 | `park2026_ml_framework_stable_interfaces_assb` | Park et al. 2026 | Machine‐Learning Framework for Designing Stable Interfaces in All‐Solid‐State Lithium‐Ion Batteries | 황화물 SE와 산화물 양극은 그대로 붙이면 강하게 반응하고, O 중심 폴리음이온 코팅이 양쪽 반응을 함께 낮춘다. |
 | `wang2026_lirich_mn_cathode_solid_state_review` | Wang et al. 2026 | Recent progress and perspectives of lithium-rich manganese-based cathodes for high-energy-density solid-state batteries | LRM의 고용량은 격자산소 활성화에 기대고, 그 산소 화학이 전해질 족마다 다른 열화 경로로 계면을 무너뜨린다고 정리했다. |

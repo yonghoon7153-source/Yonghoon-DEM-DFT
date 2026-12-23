@@ -6,7 +6,7 @@
 
 ## 장 서문 — 작은 SE는 양극 공극을 줄이지만 밀링은 SE의 σ를 깎는다
 
-*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01*
 
 SE를 활물질보다 작게 하면 복합양극의 공극이 줄고 용량이 오른다는 방향은 단면 관찰, 셀 실험, DEM에서 거듭 나왔다. [근거: Sakuda et al. 2016 (`sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking`); Shi et al. 2019 (`shi2019_high_am_loading_particle_size_assb`); Schlautmann et al. 2023 (`schlautmann2023_se_particle_size_composite_transport`); Jeong et al. 2024 (`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`); Lin et al. 2025 (`lin2025_submicron_lpscl_cathode_li_kinetics`); Zhou et al. 2025 (`tailored_cathode_microstructure_low_pressure_assb`)]
 

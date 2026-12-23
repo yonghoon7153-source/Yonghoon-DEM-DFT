@@ -4,73 +4,72 @@
 
 > 위 묶음에 들지 않은 DEM 축 문헌. 저장소 인덱스에서도 '기타'로 남아 있다.
 
-## 장 서문 — 전체 값이 맞아도 분포와 다른 지표는 따로 움직인다
+## 장 서문 — 한 지표가 맞아도 분포와 다른 성능은 따로 봐야 한다
 
-*읽기 카드 10편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 11편을 엮어 쓴 글 · 항목 29개 중 29개 검증 통과 · 2026-12-23*
 
-전체 값이 측정과 맞을 때 입자별 분포도 정해지는지가 토너 대전과 LFP 입도분포의 다입자 계산을 잇는 질문이다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`)]
+저장소에서 '기타'로 남은 열한 편은 대전 DEM, 단섬유 인장, 다공 전극의 반응 분포, 양극 코팅, 우주 실증, 셀 모델 도구, 흐름전지 전극, 입도 역산, 전해질 기계학습, 분리막에 흩어져 있다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Ozkan et al. 2010 (`ozkan2010_vgcnf_mechanical_properties_tensile`); Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`); Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`)]
 
-토너 간 전달 계수는 총전하를 거의 바꾸지 않고 주로 개별 전하분포를 바꿨으며, 전압곡선에서 역산한 LFP 입도분포는 영상과 대조되지 않았다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`)]
+여러 논문에서 되풀이되는 결과는 총량이나 한 지표가 맞아도 분포나 다른 성능까지 맞지는 않는다는 것이다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`); Park et al. 2026 (`park2026_ceramic_pp_separator`)]
 
-코팅, 전해질, 분리막 실험에서는 첫 용량, 쿨롱효율, 이온전도가 앞선 쪽이 수명이나 단락 저항에서 뒤처진 경우가 나왔다. [근거: Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`); Park et al. 2026 (`park2026_ceramic_pp_separator`)]
+검토 측은 여러 논문의 수치가 잰 계와 조건에 묶여 있다고 본다. 우리 황화물 복합양극 계산에는 수치보다 방법의 뼈대를 가져올 수 있다. [근거: Ozkan et al. 2010 (`ozkan2010_vgcnf_mechanical_properties_tensile`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Park et al. 2026 (`park2026_ceramic_pp_separator`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`); Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`)]
 
-### 일치가 말하는 것
+### 총량과 분포
 
-다입자 계산이 전체 값을 맞혔다는 사실만으로 입자별 분포가 확인되지는 않는다. Yoshida et al. 2003에서 토너 간 전하전달 계수를 낮추자 계산한 질량당 총전하는 거의 그대로였지만 개별 전하분포는 측정에 가까워졌다. 검토 측은 이 분포 비교를 토너 간 계수의 유일한 값을 찾은 결과로 보지 않는다. Eizenhammer et al. 2026은 C/50 반쪽셀 곡선에서 입도분포를 역산했고 그 분포를 영상과 비교하지 않았다. 검토 측은 유일한 검증이 DFN 매개변수 세트와 함께 맞춘 풀셀 전압 적합이라고 본다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`)]
+총량이 맞는다는 사실은 입자별 분포가 맞는다는 증거가 되지 않는다. Yoshida et al. 2003에서는 벽과의 전달 계수가 토너의 질량당 총전하를, 토너끼리의 전달 계수가 주로 개별 전하분포를 바꾸었다. 검토 측이 그림에서 읽은 30 s의 총전하는 실험에서 약 −9.7 nC/g, 계산에서 약 −9.4 nC/g이다. 토너 간 계수를 낮추자 총전하는 거의 그대로였지만 분포는 측정 분포에 더 가까워졌다. 검토 측은 이 비교를 계수의 유일한 값을 찾은 결과로 보지 않으며, 원문은 분포의 통계적 적합도를 보고하지 않았다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`)]
 
-지상과 궤도, 예측과 실측의 일치도 비교한 지표와 조건 안에서만 말할 수 있다. Miyazawa et al. 2025는 궤도 팩의 용량 감소폭이 약 2 %로 지상 대조의 약 3 %와 비슷했다고 보고했다. 검토 측은 셀 온도에 따른 용량 차이가 이 열화 신호와 비슷한 크기여서 온도 보정 없이는 정량 일치를 말하기 어렵다고 본다. Lee et al. 2026에서 DNN이 예측한 CE 서열은 실측과 같았지만, 검토 측은 CE 서열과 용량 유지 서열이 다르다고 지적한다. 풀셀 평균 CE가 두 번째로 높았던 DBE:Toluene은 20사이클 만에 80 %로 떨어졌다. [근거: Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`); Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`)]
+전극 안에서도 어디서 반응하는지는 평균 거동만으로 드러나지 않는다. Wang · Tang 2020의 P2D 계산에서는 평형전위 곡선이 평탄하면 좁은 반응대가 이동했고, 가파르면 두께 전반이 함께 반응했다. 검토 측은 농도가 가장 높은 곳과 지금 반응이 가장 빠른 곳을 구별해야 한다고 본다. Eizenhammer et al. 2026은 C/50 반쪽셀 전압 곡선에서 LFP 입도분포를 역산해 모드 반경 34.48 nm를 얻었다. 검토 측은 이 분포가 SEM이나 TEM 영상으로 검증되지 않았다고 본다. [근거: Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`)]
 
-### 평형전위의 기울기
+### 지표 사이의 교환
 
-평형전위 곡선의 기울기가 다공성 양극 안에서 반응이 퍼지는 방식을 정한다. Wang · Tang 2020의 계산에서 LFP 양극은 반응률이 가장 높은 지점이 분리막에서 집전체 쪽으로 이동했고, NMC111 양극은 방전 초기에 두께 전반이 고르게 반응했다. 기울기만 바꾼 가상 양극에서도 곡선이 평탄하면 좁은 반응대가 이동했고 가파르면 두께 전반이 함께 반응했다. 원문은 리튬이 더 들어간 곳의 평형전위가 떨어져 먼저 반응한 곳의 후속 반응이 억제된다고 해석했다. 5 C에서 기울기 1 V 양극의 방전 종료 시 전극 이용률은 0.001 V 양극보다 상대적으로 103% 높았다. [근거: Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`)]
+한 지표에서 앞선 선택이 다른 지표에서 뒤처지는 사례가 여러 계에서 나왔다. Park et al. 2026에서 DB-PP는 이온전도가 가장 높았지만 800 µm Li 연속 도금에서 46 h에 단락됐다. Lee et al. 2026에서 DBE:Toluene은 풀셀 평균 CE 99.88 %로 두 번째였지만 20사이클 만에 80 %로 떨어졌다. Choi et al. 2024에서 첫 방전 용량이 가장 컸던 백색 코팅은 100회 뒤 유지율이 45.2%로 무피복 양극보다 낮았다. [근거: Park et al. 2026 (`park2026_ceramic_pp_separator`); Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`)]
 
-LFP 평탄부가 서서히 오르는 모양에는 입도분포가 새겨져 있다. Eizenhammer et al. 2026에서는 스피노달 간극이 입자 크기마다 달라 작은 입자가 낮은 전위에서 먼저, 큰 입자가 나중에 분해된다. 원문은 C/50 탈리튬 곡선 하나에 다섯 파라미터를 맞춰 모드 반경 34.48 nm를 얻었다. 검토 측은 절대 크기가 문헌 상수 L_c와 Δμ_gap,∞에 묶여 있어 크기 값을 측정값처럼 인용하기 어렵다고 본다. Wang · Tang 2020이 평탄한 곡선을 좁은 반응대의 조건으로 다뤘다면, Eizenhammer et al. 2026은 평탄부의 기울기를 입도분포의 신호로 읽었다. [근거: Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`); Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`)]
+교환을 다루는 방식은 논문마다 다르다. Park et al. 2026은 스퍼터 Al₂O₃ 초박막으로 기공구조를 그대로 두고 이온전도를 0.982에서 1.254 mS/cm로 올렸으며 단락시간도 늘렸다. Balasubramanian et al. 2026은 탄소펠트에서 표면적이 큰 전극은 δV̄에, 투과율이 큰 전극은 CA에 유리하다고 적었다. Choi et al. 2024는 같은 공정의 백색 코팅을 대조군에 두어 공통된 표면 보호와 코팅 재료에 따른 차이를 나눴다. 방전 펄스의 평균 순간 전압 강하는 백색 코팅 전극이 흑색 코팅 전극의 4.03배였다. [근거: Park et al. 2026 (`park2026_ceramic_pp_separator`); Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`)]
 
-### 엇갈리는 지표
+### 맞춘 값과 검증 범위
 
-한 성질의 우위가 다른 성질의 우위로 이어지지 않는 예가 재료와 코팅에서 나타난다. Ozkan et al. 2010에서 고온 처리한 탄소 나노섬유 등급(HHT-LD)은 표면 잔사를 제거한 등급(PS)보다 곧게 편 뒤의 평균 축 인장 탄성률이 약 35% 높았다. 그러나 외경 기준 평균 공칭 파단강도는 HHT-LD가 2.35 GPa로 PS의 2.90 GPa보다 낮았다. Choi et al. 2024에서는 첫 방전 용량이 가장 컸던 백색 지르코니아 코팅이 무피복 양극보다도 낮은 용량 유지율을 보였다. 첫 방전 용량이 가장 작았던 흑색 코팅의 유지율은 87.5%로 가장 높았다. [근거: Ozkan et al. 2010 (`ozkan2010_vgcnf_mechanical_properties_tensile`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`)]
+모델 보정 논문들은 절차가 작동함을 보였지만 실제 전지 예측의 오차는 대부분 보고하지 않았다. Planden et al. 2025의 PyBOP은 합성 자료에 넣은 음극 입자 확산계수 3.3e-14 m²/s와 접점 저항 10 mΩ을 참값 부근에서 되찾았다. 검토 측은 자료를 만든 모델과 맞춘 모델이 같아 실제 전지 예측까지 시험한 것은 아니라고 본다. Raynaud 2025의 BattMo는 수반 계산으로 보정과 형상 최적화를 지원한다고 적었지만 예측 오차와 보정 시간은 싣지 않았다. Eizenhammer et al. 2026은 풀셀 방전을 < 14 mV로 재현했다고 적었지만, 검토 측은 이 검증이 DFN 매개변수 세트와 함께 맞춘 결과라고 본다. [근거: Planden et al. 2025 (`planden2025_pybop_battery_model_parameterisation_design_optimisation`); Raynaud 2025 (`raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`)]
 
-다공 구조에서는 같은 특성이 한 지표를 돕고 다른 지표를 해쳤다. 미심사 프리프린트인 Balasubramanian et al. 2026의 탄소펠트 계산에서는 섬유가 얇고 밀도가 높을수록 비표면적이 커지고 투과율이 작아졌다. 원문은 표면적이 큰 전극이 평균 초기 전위 감소율 δV̄에, 투과율이 큰 전극이 대류 표면적 CA에 유리하다고 적었다. Park et al. 2026에서는 이온전도가 가장 높은 건식 이축연신 PP 분리막(DB-PP)이 800 µm Li 연속 도금에서 46 h 만에 단락됐다. 원문은 같은 기공연결성이 덴드라이트의 통로가 된다고 보고 이온수송과 단락 저항을 trade-off 관계로 적었다. [근거: Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`); Park et al. 2026 (`park2026_ceramic_pp_separator`)]
+실증 시험과 다패러다임 계산에서도 비교의 기준점이 쟁점이다. Miyazawa et al. 2025는 궤도 팩의 용량 감소가 약 2 %로 지상 대조의 약 3 %와 비슷했다고 보고했다. 검토 측은 궤도 팩의 첫 측정값이 원문이 기준으로 삼은 회차의 값보다 낮았다고 지적한다. 궤도 팩의 기본 특성 시험에서 셀 온도에 따른 용량 차이는 ≈ 2.4 %였고, 검토 측은 온도 보정 없이 정량 일치를 말하기 어렵다고 본다. Balasubramanian et al. 2026은 실험 검증 없이 kMC 결과를 LBM에 일방으로 결합했고, 검토 측은 그림이 본문 서술과 어긋나는 예외를 세 곳 짚었다. [근거: Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`); Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`)]
 
-### 코팅이 바꾼 것
+### 다른 계의 값
 
-코팅의 효과는 공정이나 기공구조를 그대로 둔 비교에서 가려졌다. Choi et al. 2024는 같은 건식 전단 공정과 질량비로 입힌 백색 지르코니아를 흑색 지르코니아 코팅의 대조군으로 썼다. 이 비교에서 가스 억제는 두 코팅에 공통이었고, 방전 중 순간 전압 강하는 백색 코팅 전극에서 더 컸다. Park et al. 2026의 Al₂O₃ 초박막은 기공구조를 거의 바꾸지 않은 채 이온전도를 0.982에서 1.254 mS/cm로, 단락시간을 46에서 77 h로 늘렸다. 원문은 SEI 원소 비율이 비슷했다는 점을 들어 이 개선을 SEI 화학이 아닌 균질한 Li flux 분포로 설명한다. [근거: Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Park et al. 2026 (`park2026_ceramic_pp_separator`)]
+여러 논문의 값은 잰 계와 조건에 묶여 있어 우리 복합양극 계산에 그대로 들어가지 않는다. Ozkan et al. 2010의 축 인장 탄성률은 곧게 편 단섬유에서 PS 180 ± 60 GPa, HHT-LD 245 ± 52 GPa였다. 우리 DEM의 유효 접촉 강성은 입자 재배열과 입계 미끄럼, 미세 파괴를 묶어 나타내므로 단섬유 인장값에 맞추지 않는다. Choi et al. 2024의 광학 갭이나 원자 이동 장벽은 우리 압밀 계산에서 눌린 입자 사이의 접촉저항이나 역학 상수로 넣을 근거가 없다. Park et al. 2026의 이온전도도는 액체전해질을 머금은 고분자 분리막의 값이라 고체전해질 접촉망의 σ_ionic과 이름만 같고 물리가 다르다. [근거: Ozkan et al. 2010 (`ozkan2010_vgcnf_mechanical_properties_tensile`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Park et al. 2026 (`park2026_ceramic_pp_separator`)]
 
-코팅의 기전을 받치는 계산은 코팅 내부의 한 경로나 특정 형상에 한정된다. Choi et al. 2024의 계산에서 리튬 이동 장벽은 흑색 모형이 0.8 eV로 백색 모형의 1.4 eV보다 낮았다. 이 경로는 코팅 재료 안에 머물고 코팅과 양극의 경계를 가로지르지 않는다. 검토 측은 두 모형의 결정성과 산소 수가 함께 달라 장벽 차이 전부를 산소 빈자리만의 효과로 돌릴 수 없다고 본다. Cho et al. 2026의 DFT 결합은 monolayer 흡착에서 PAA-GO가 비교 조합보다 강했지만, bilayer intercalation 형상에서는 CMC-GO가 PAA-GO보다 강했다. [근거: Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Cho et al. 2026 (`cho2026_eipc_zn_anode_azib`)]
+전극 반응과 셀 모델의 계산도 액체 전해질을 바탕으로 한다. Wang · Tang 2020의 유효 이온전도도는 액체가 기공을 채운 양극의 값이라 검토 측은 고체 복합 양극에 옮길 수 없다고 본다. Planden et al. 2025에서 맞춘 접점 저항은 고체 전해질의 입자 접촉이나 적층압 효과를 검증한 값이 아니다. Raynaud 2025의 BattMo도 액체 전해질용 DFN이 바탕이라 입자 접촉 저항이나 적층압을 다룬다는 근거가 되지 않는다. Miyazawa et al. 2025는 Li₆PS₅X의 X를 밝히지 않아 우리 계산의 Li₆PS₅Cl과 같은 조성이라고 단정할 수 없다. [근거: Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`); Planden et al. 2025 (`planden2025_pybop_battery_model_parameterisation_design_optimisation`); Raynaud 2025 (`raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox`); Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`)]
 
-### 우리 계산과의 거리
+### 옮길 수 있는 방법
 
-우리 계산으로 옮길 수 있는 것은 주로 수치가 아니라 방법의 뼈대다. 우리 믹서 DEM에는 Yoshida et al. 2003처럼 벽 충돌과 입자 간 충돌을 구별하고 충돌한 자리에 전하를 남기는 방식을 적용할 수 있다. 고용체이고 반경이 µm 수준인 우리 NCM811에서는 Eizenhammer et al. 2026의 입도분포 역산이 원리적으로 안 된다. 대신 그 층화 역변환 표본은 실측 연속 입도분포를 우리 DEM의 입자 템플릿으로 바꾸는 규약이 될 수 있다. Balasubramanian et al. 2026의 kMC, RBF, LBM 일방 결합은 우리 DEM의 단계 결합과 구조가 같고 되먹임이 없다는 한계도 같다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`); Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`)]
+수치 대신 방법의 뼈대를 가져올 수 있는 논문이 여럿 있다. Yoshida et al. 2003처럼 벽 충돌과 입자 간 충돌을 구별하고 충돌한 자리에 전하를 남기는 방식은 우리 믹서 DEM에 적용할 수 있다. Eizenhammer et al. 2026의 층화 역변환 표본은 실측 연속 PSD를 우리 DEM의 K개 입자 템플릿으로 바꾸는 규약이 될 수 있다. 다만 우리 NCM811은 고용체이고 반경이 µm 수준이라 그 역산 자체는 원리적으로 안 된다. Balasubramanian et al. 2026의 kMC, RBF, LBM 일방 결합은 우리 DEM 단계 결합과 구조가 같고 되먹임이 없다는 한계도 같다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`); Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`)]
 
-수치는 잰 조건에 묶여 있어 우리 황화물 복합양극 계산에 그대로 들어가지 않는다. Ozkan et al. 2010의 탄성률은 곧게 편 단섬유의 축 인장값이어서, 입자 재배열과 입계 미끄럼, 미세 파괴를 묶어 나타내는 우리 DEM의 유효 접촉 강성을 이 값에 맞추지 않는다. 검토 측은 Wang · Tang 2020과 Park et al. 2026의 이온전도도가 액체를 머금은 전극이나 분리막의 값이라 고체 복합양극으로 옮길 수 없다고 본다. Choi et al. 2024의 광학 갭과 리튬 이동 장벽은 우리 압밀 계산에서 눌린 입자 사이의 접촉저항이나 역학 상수로 넣을 근거가 없다. Miyazawa et al. 2025는 Li₆PS₅X의 X를 밝히지 않아 우리 계산의 Li₆PS₅Cl과 같은 조성이라고 단정할 수 없다. [근거: Ozkan et al. 2010 (`ozkan2010_vgcnf_mechanical_properties_tensile`); Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`); Park et al. 2026 (`park2026_ceramic_pp_separator`); Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`); Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`)]
+계산 설계와 데이터 해석의 틀도 빌릴 수 있다. Wang · Tang 2020을 따라 우리 계산에서 유효 이온·전자 전도도와 방전 전류를 고정한 채 실측 평형전위 곡선과 평탄화한 곡선이 내는 반응 폭을 비교할 수 있다. 기울기를 바꿔도 저전류 중앙 피크의 위치와 폭, 수명이 그대로라면 평형전위 피드백만으로 설명한다는 가설은 약해진다. Lee et al. 2026에서 Linear 모델은 train RMSE 0.16에서 test 3.05로 무너졌다. 우리 47-dopant cascade 결과는 표본이 이보다 작으므로 트리 기반 모델과 교차검증에 SHAP을 얹는 것이 현실적이다. [근거: Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`); Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| 토너 30 s 질량당 총전하 실험값(그림 판독) | 약 −9.7 nC/g | Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`) |
-| HHT-LD 단섬유 축 인장 탄성률(직선화 후) | 245 ± 52 GPa | Ozkan et al. 2010 (`ozkan2010_vgcnf_mechanical_properties_tensile`) |
-| 기울기 1 V 양극의 5 C 이용률 상대 증가 | 103% | Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`) |
-| 흑색 코팅 NMC811의 100회 뒤 유지율 | 87.5% | Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`) |
-| ISS 궤도 팩의 노출 기간과 사이클 | 434일 · 562 사이클 | Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`) |
-| LFP 역산 입도분포 모드 반경(C/50) | 34.48 nm | Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`) |
-| MeTHF:TTE 전해질 Li–Cu 실측 CE | 99.72 % | Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`) |
-| C-DB-PP 단락시간(800 µm Li 도금) | 77 h | Park et al. 2026 (`park2026_ceramic_pp_separator`) |
+| HHT-LD 단섬유 축 인장 탄성률 | 245 ± 52 GPa | Ozkan et al. 2010 (`ozkan2010_vgcnf_mechanical_properties_tensile`) |
+| 가상 양극 5 C 이용률 상대 증가 | 103% | Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`) |
+| 흑색 코팅 양극 100회 유지율(4.3 V) | 87.5% | Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`) |
+| 황화물 단셀 120 °C 2100 h 보관 유지율 | 81 % | Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`) |
+| PyBOP 설계 후 질량당 방전 에너지 | 381.9 Wh/kg | Planden et al. 2025 (`planden2025_pybop_battery_model_parameterisation_design_optimisation`) |
+| LFP 역산 PSD 모드 반경(C/50) | 34.48 nm | Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`) |
+| MeTHF:TTE Li–Cu 실측 Aurbach CE | 99.72 % | Lee et al. 2026 (`lee2026_eecfp_dnn_electrolyte_ce_lmb`) |
+| C-DB-PP 단락시간(800 µm Li‖Cu) | 77 h | Park et al. 2026 (`park2026_ceramic_pp_separator`) |
 
 ### 아직 열린 문제
 
-- 입자별 분포를 정하는 계수와 크기가 측정에서 하나로 정해지는지는 아직 답이 없다. 검토 측은 토너 분포 비교를 토너 간 계수의 유일한 값을 찾은 결과로 보지 않는다. LFP 입도분포의 절대 크기는 문헌 상수 L_c와 Δμ_gap,∞에 묶여 있다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`); Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`)]
-- 저전류 NMC811에서 반응이 집전체 쪽에서 시작한 뒤 중앙에서 계속 가장 빠르다는 관측을 평형전위 피드백만으로 설명할 수 있는지는 열려 있다. 검토 측은 Wang · Tang 2020의 반쪽전지 계산이 이 관측을 입증하지 않는다고 본다. 우리 계산에서 기울기를 바꿔도 중앙 피크의 위치와 폭, 수명이 그대로라면 이 가설은 약해진다. [근거: Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`)]
-- 지상 시험으로 궤도 수명을 정량 추정할 수 있는지는 정해지지 않았다. 궤도에서 시험한 팩은 하나였고 오차막대도 없었다. 달의 낮과 밤을 모사한 충방전에서 용량이 줄어든 원인은 원문이 사후 분석 과제로 남겼다. [근거: Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`)]
-- 탄소펠트의 표면적과 투과율이 서로 다른 지표를 좌우한다는 경향은 실험으로 검증되지 않았다. 원문은 옴 효과와 양방향 결합이 빠졌다고 인정했고, 우리 DEM의 단계 결합에도 되먹임이 없다는 같은 한계가 있다. [근거: Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`)]
+- 저전류 NMC811에서 반응이 집전체 쪽에서 시작한 뒤 중앙에서 계속 가장 빠르다는 관측은 아직 설명되지 않았다. 검토 측은 Wang · Tang 2020의 반쪽전지 계산이 이 관측을 입증하지 않는다고 보며, 같은 시간창의 깊이별 농도 변화량으로 피크 궤적을 추적해야 한다고 본다. [근거: Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`)]
+- Yoshida et al. 2003에서 표면 자리 수에 따른 차이가 작았다는 결과는 PP의 질량당 총전하에 한정된다. 입자별 전하분포나 표면 전하 무늬가 수렴하는지는 검토되지 않았고, 토너 간 전달 계수의 유일한 값도 정해지지 않았다. [근거: Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`)]
+- Miyazawa et al. 2025의 달 낮밤 모사 시험에서 용량이 뚜렷이 줄어든 원인은 사후 분석 과제로 남았다. 원문은 12 사이클 뒤 용량이 첫 회의 70 %를 넘었다고 보고했지만, 검토 측은 그림 판독으로는 ≈ 69–70 %라 확인하기 어렵다고 본다. [근거: Miyazawa et al. 2025 (`miyazawa2025_iss_assb_demo`)]
+- Eizenhammer et al. 2026의 역산 입도분포는 절대 크기가 문헌 상수 L_c와 Δμ_gap,∞에 묶여 있다. 검토 측은 반경 불확도가 원문의 < 5 %가 아니라 −8.7 / +10.5 %라고 본다. [근거: Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`)]
 
 ### 먼저 읽을 논문
 
-1. Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`) — DEM 계산을 질량당 총전하와 개별 전하분포 두 층에서 측정과 대조해 전체 값의 일치가 무엇을 말하는지 가장 직접 보여 준다.
-2. Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`) — 평형전위 곡선의 기울기만 바꾼 대조로 반응 분포의 원인을 가려, 우리 계산에서 실측 곡선과 평탄화한 곡선을 견주는 설계로 이어진다.
-3. Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`) — 입도분포를 다입자모델에 넣는 표본 방법과 그 검증의 한계를 함께 보여 우리 DEM의 입자 템플릿 논의로 이어진다.
-4. Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`) — 미심사 프리프린트이지만 kMC, RBF, LBM 일방 결합이 우리 DEM의 단계 결합과 구조가 같아 결합 가정이 깨지는 곳을 표시하는 방법을 참고할 수 있다.
-5. Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`) — 같은 공정으로 입힌 백색 코팅을 대조군으로 둔 설계가 가스 억제와 분극 감소를 따로 평가하는 틀을 보여 준다.
+1. Wang · Tang 2020 (`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`) — 반응이 전극 두께 어디서 일어나는지를 평형전위 곡선과 수송 저항으로 나눠 설명해 우리 NCM811 관측과 바로 대조된다.
+2. Yoshida et al. 2003 (`yoshida2003_toner_electrostatic_charge_distribution_metal_contact`) — 벽 충돌과 입자 간 충돌을 나눈 DEM 구성과 총량과 분포의 차이를 함께 보여 주는 이 장의 유일한 DEM 논문이다.
+3. Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`) — 실측 입도분포를 대표입자 표본으로 바꾸는 규약과 입자 수 수렴 점검이 우리 DEM 템플릿에 옮길 방법의 뼈대다.
+4. Planden et al. 2025 (`planden2025_pybop_battery_model_parameterisation_design_optimisation`) — 합성 자료로 보정 절차를 검증하는 방식과 그 한계가 뒤의 BattMo, 입도 역산 논문의 검증 범위를 읽는 기준이 된다.
 
 ## 이 장의 논문 (11편)
 

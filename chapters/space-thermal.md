@@ -4,73 +4,73 @@
 
 > 저온 방치 뒤 회복, 열사이클, 고온 구동, 적층압, 열팽창 불일치 아래에서 전지가 어떻게 바뀌는가.
 
-## 장 서문 — 극한 온도의 손실은 대개 계면과 접촉에서 생긴다
+## 장 서문 — 영하의 용량 손실은 계면과 접촉이 가른다
 
-*읽기 카드 17편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-05 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 18편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-23*
 
-극한 열환경에서 전고체전지가 어디서 성능을 잃는지 물은 연구들은 대체로 벌크 전해질보다 전극 계면과 접촉을 지목한다. 저온에서는 양극 계면, 음극 중간층, 리튬 금속 계면이 차례로 병목으로 드러났다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`); Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`); Hong et al. 2025 (`hong2025_assb_extreme_cold`)]
+극한 열환경에서 전고체전지가 용량을 잃는 이유로, 여기 모인 논문들은 전해질 벌크보다 양극 계면, 음극 중간층, 압력에 따른 접촉을 더 자주 지목한다. 다만 영하에서 무엇이 율속 단계인지는 셀 설계에 따라 달라지며, 합의는 아직 없다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`); Lee et al. 2027 (`lee2027_low_temperature_assb_review_se_cathode_anode_strategies`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`); Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`)]
 
-−60 °C 부근의 작동은 보고됐지만 모두 낮은 전류에서 얻은 결과다. 저온 방치 뒤 상온 회복과 실제 열사이클은 이 장의 논문들이 아직 직접 시험하지 않았다. [근거: Hong et al. 2025 (`hong2025_assb_extreme_cold`); Rustomji et al. 2017 (`rustomji2017_liquefied_gas_electrolytes`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`); Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`); Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`)]
+영하 셀 시험은 −60 °C까지 보고됐지만 대부분 저율이거나 짧은 사이클이다. 저온 보관 뒤 상온 회복과 열사이클은 직접 시험한 결과가 없다. [근거: Hong et al. 2025 (`hong2025_assb_extreme_cold`); Lee et al. 2027 (`lee2027_low_temperature_assb_review_se_cathode_anode_strategies`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`); Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`)]
 
-고온 쪽에서는 계면 분해물이 전극 안으로 퍼지고 가열 시 첫 발열을 일으킨다는 결과가 쌓였다. 적층압은 낮출수록 입증된 사이클 범위가 짧아진다. [근거: Zhang et al. 2023 (`zhang2023_cryotem_tm_interdiffusion_se_poisoning`); Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`); Qin et al. 2025 (`qin2025_self_pressure_sic_anode`); Yan et al. 2026 (`yan2026_lif_libo2_si_anode_no_external_pressure`)]
+고온 쪽에서는 충방전 중 계면 분해물이 쌓인다는 결과가 나왔다. 이 분해물은 열폭주의 첫 발열에도 참여한다. [근거: Zhang et al. 2023 (`zhang2023_cryotem_tm_interdiffusion_se_poisoning`); Aktekin et al. 2024 (`aktekin2024_operando_xps_lpscl_decomposition`); Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`)]
 
-### 저온 병목의 위치
+### 영하의 율속 단계
 
-−30 °C 전고체전지에서 용량을 막는 곳은 양극 계면이라는 결과가 있다. Lu et al. 2024(전고체 셀)는 Ni90 양극과 Li₆PS₅Cl 사이 계면이 다른 세 셀을 30 °C에서 −30 °C까지 돌렸고, 옴 저항과 복합양극 저항의 활성화에너지는 세 셀이 거의 같았다. 계면 활성화에너지는 맨 셀 60.19 kJ mol⁻¹, LIC 셀 25.79 kJ mol⁻¹였고, −30 °C 용량비는 2.1 %와 26.9 %였다. 다만 원문은 세 셀의 차이가 계면 하나뿐이라고 적었지만 LIC 셀은 catholyte와 분리막까지 LIC로 바꿨다. 검토 측은 세 셀이 30 °C로 돌아오면 용량을 모두 회복하므로 저온 손실이 비가역 열화가 아닌 동역학 제약이라고 본다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`)]
+영하 전고체전지의 병목은 한 곳에 고정되지 않고, 한 계면을 고치면 다른 곳으로 옮겨간다. Lu et al. 2024는 Ni90 양극과 Li₆PS₅Cl로 만든 세 셀에서 양극 계면만 바꿨다. 그 결과 계면 활성화에너지는 60.19에서 41.39, 25.79 kJ mol⁻¹로 낮아졌다. −30 °C 용량비도 같은 순서로 2.1, 11.8, 26.9 %였다. 원문은 계면을 고친 뒤에는 율속이 전해질 입계로 넘어간다고 적었다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`)]
 
-무음극 파우치에서는 음극 중간층이 저온 병목이었다. Kim et al. 2026은 Ag–C 파우치의 첫 방전용량이 5 °C에서 50 mAh/g으로 떨어졌고, 양극만 따로 시험하면 감소가 작았다고 적었다. 5 °C 첫 충전에서는 은의 합금화가 느려져 리튬이 탄소층 안에 불균일하게 쌓이고 골격이 갈라졌다. 첫 충전만 45 °C에서 한 셀은 같은 저온에서 ≈ 173 mAh/g을 냈다. 검토 측은 두 단계 사이에 보관 기간이 없었으므로 장기 보관 뒤에도 이 효과가 남는다는 근거는 아니라고 본다. [근거: Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`)]
+Lee et al. 2027이 모은 사례에서는 병목이 반대 방향으로도 움직였다. 전해질층을 요오드계로 바꾼 셀에서는 병목이 양극 쪽 접촉으로 옮겨갔고, 리뷰는 율속 단계에 아직 합의가 없다고 적었다. 음극도 병목이 될 수 있다. Kim et al. 2026의 무음극 파우치는 첫 방전용량이 45 °C의 200 mAh/g에서 5 °C의 50 mAh/g로 줄었고, 용량을 제한한 쪽은 주로 음극이었다. 5 °C 첫 충전에서는 은이 합금화되지 않았고 리튬이 탄소층 안에 쌓이면서 골격이 갈라졌다. [근거: Lee et al. 2027 (`lee2027_low_temperature_assb_review_se_cathode_anode_strategies`); Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`)]
 
-### 극저온 저율 작동
+### 전도도와 셀 용량
 
-극저온 작동의 기준점은 액체 전해액에서 먼저 나왔고, 쓸 수 있는 용량은 전류에 따라 크게 갈렸다. Rustomji et al. 2017의 액화가스 리튬 금속 전지는 −60 °C에서 C/10으로 충방전해 +25 °C 방전용량의 60.6%를 냈다. 율속을 높이자 용량은 거의 사라졌고 C/10으로 되돌리자 다시 나타났다. Lu et al. 2024(FAN 전해액)의 LiFSI/FAN은 −70 °C에서 11.9 mS cm⁻¹를 보였고, 검토 측은 장기 무감쇠가 −50 °C 결과라는 점을 강조한다. 검토 측은 두 연구 모두 같은 조건의 전고체전지와 셀을 직접 비교하지 않았다고 본다. [근거: Rustomji et al. 2017 (`rustomji2017_liquefied_gas_electrolytes`); Lu et al. 2024 (`lu2024_ligand_channel_ultrafast_li_conduction`)]
+전해질 전도도가 저온에서 유지돼도 셀이 꺼낼 수 있는 용량은 전류에 크게 좌우된다. Hong et al. 2025의 비정질 전해질은 25 °C에서 5.91 mS cm⁻¹, −60 °C에서 0.07 mS cm⁻¹였고, 그 사이에서 Arrhenius 직선을 이뤘다. 같은 −60 °C에서 셀의 첫 방전 용량은 18 mA g⁻¹에서 51.94 mAh g⁻¹였고, 7.2 mA g⁻¹에서는 100.77 mAh g⁻¹였다. 검토 측은 200 h 넘는 충방전 동안 용량이 ≈52에서 ≈20 mAh g⁻¹로 줄었다고 읽었다. 같은 조건의 결정질 전해질 대조가 없어, 검토 측은 비정질 구조만의 효과를 가려냈다고 보지 않는다. [근거: Hong et al. 2025 (`hong2025_assb_extreme_cold`)]
 
-전고체 쪽에서는 Hong et al. 2025가 입계 없는 비정질 전해질로 −60 °C 충방전을 보였다. 전해질 펠릿의 전도도는 냉각할수록 줄었지만 저온에서 감소세가 갑자기 가팔라지지 않았다. −60 °C 셀의 첫 방전용량은 18 mA g⁻¹에서 51.94 mAh g⁻¹, 7.2 mA g⁻¹에서 100.77 mAh g⁻¹였다. 원문은 200 h 넘게 충방전했다고 보고했지만, 검토 측은 전압 곡선에서 읽은 용량이 끝 무렵 크게 줄었다고 본다. 이 온도는 챔버 설정값이고 셀 온도를 열전대로 직접 재지 않았다. [근거: Hong et al. 2025 (`hong2025_assb_extreme_cold`)]
+액체 기준점 두 편도 전해질 수송과 셀 성능을 구분한다. Rustomji et al. 2017의 액화가스 전지는 −60 °C, C/10에서 +25 °C 방전용량의 60.6%를 냈다. 그러나 율속을 높이자 용량이 거의 사라졌고, 저항 성분 R2가 579.00 Ω·cm²까지 커졌다. FAN 전해액을 쓴 Lu et al. 2024는 −70 °C에서 11.9 mS cm⁻¹를 보였고, 파우치는 −65 °C에서 0.62 Ah를 냈다. 두 결과 모두 같은 조건의 전고체 완전셀과 비교하지 않았다. 검토 측은 FAN 파우치의 장기 무감쇠가 −50 °C 결과라고 지적한다. [근거: Rustomji et al. 2017 (`rustomji2017_liquefied_gas_electrolytes`); Lu et al. 2024 (`lu2024_ligand_channel_ultrafast_li_conduction`)]
 
-### 적층압은 얼마나
+### 압력과 접촉 유지
 
-리튬 금속 음극에서는 온도와 운전 중 적층압이 함께 박리 한계를 올렸다. Spencer Jolly et al. 2021에서 1 MPa, 25 °C 셀은 첫 단계인 0.25 mA cm⁻²에서 이미 분극이 커졌고, 5 MPa와 80 °C에서는 2.5 mA cm⁻²까지 안정했다. 형성 때 강하게 눌러도 운전 중 압력을 풀면 박리 중 접촉이 유지되지 않았다. −20 °C에서는 휴지 계면의 전하전달 저항이 압력을 높일수록 계속 줄었지만, 검토 측은 원문이 적은 평탄 지점을 저온 운전 문턱으로 보지 않는다. −20 °C 박리 시험은 하지 않았다. [근거: Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`)]
+리튬 금속 계면에서는 온도와 운전 중 적층압이 함께 박리 한계를 정한다. Spencer Jolly et al. 2021에서 1 MPa, 25 °C 셀은 첫 단계인 0.25 mA cm⁻²에서 이미 분극이 커졌다. 반면 5 MPa, 80 °C 셀은 2.5 mA cm⁻²까지 안정했다. 100 MPa로 압착한 뒤 압력을 푼 셀은 실패했고, 5 MPa를 유지하자 안정했다. −20 °C에서 잰 값은 박리 전류가 아니라 휴지 계면의 저항이다. 검토 측은 저항 곡선이 평탄해지는 ≈12 MPa를 저온 운전의 문턱으로 보지 않는다. [근거: Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`)]
 
-실리콘 음극 셀은 외압을 낮출수록 입증된 사이클 범위가 짧아졌다. Qin et al. 2025의 황화물 반쪽셀은 100 MPa에서 700 cycle을 기록했지만 2 MPa에서 보인 것은 8 cycle이었다. 외압 0 MPa에서 장기 구동한 전셀은 황화물이 아닌 복합 고분자 전해질을 썼다. Yan et al. 2026의 코인 전셀은 외압 장치 없이 100 cycle 뒤 73.3 %를 유지했고, 15 MPa 가압 전셀은 96.4 %를 유지했다. 검토 측은 코인셀의 스프링과 스페이서가 적층압을 가했으므로 이를 0 MPa로 인용하지 않는다. [근거: Qin et al. 2025 (`qin2025_self_pressure_sic_anode`); Yan et al. 2026 (`yan2026_lif_libo2_si_anode_no_external_pressure`)]
+Si 음극에서 보고된 저압 운전은 전해질과 셀 형식에 따라 다르게 읽어야 한다. Qin et al. 2025가 0 MPa에서 700 cycle 후 79.2 %를 유지한 전셀은 황화물이 아니라 복합 고분자 전해질을 썼다. 황화물 반쪽셀의 최저압 결과는 2 MPa에서 8 cycle이었다. Yan et al. 2026의 코인 전셀은 외압 장치 없이 73.3 %를 유지했지만, 15 MPa 가압 전셀은 96.4 %를 유지했다. 검토 측은 코인셀 스프링이 가한 적층압을 0 MPa로 인용하지 말라고 본다. 400 Wh kg⁻¹급을 계산한 Kim et al. 2025도 30 MPa에서 시험했다. [근거: Qin et al. 2025 (`qin2025_self_pressure_sic_anode`); Yan et al. 2026 (`yan2026_lif_libo2_si_anode_no_external_pressure`); Kim et al. 2025 (`kim2025_si_sulfide_ssb_energy_density`)]
 
-### 분해물과 발열
+### 열팽창과 응력
 
-계면 분해물은 접촉면에 머물지 않고 전극 안쪽까지 흔적을 남겼다. Zhang et al. 2023은 45 °C에서 충방전한 무코팅 양극과 Li₆PS₅Cl 단면에서 약 10 nm 분해층을 보았고, 양극 이차입자에서 >500 nm 떨어진 전해질에서도 Ni·Co·Mn을 검출했다. 검토 측은 이 거리가 단면에 투영된 위치라서 이동 거리나 확산계수를 정할 수 없다고 본다. 환원 쪽에서는 Aktekin et al. 2024가 Li 석출 전인 1.75 V vs Li⁺/Li에서 이미 Li₂S 신호가 커졌다고 보고했다. 검토 측은 이 값을 평형 환원 한계가 아니라 전위 계단에서 환원이 검출된 값으로 본다. [근거: Zhang et al. 2023 (`zhang2023_cryotem_tm_interdiffusion_se_poisoning`); Aktekin et al. 2024 (`aktekin2024_operando_xps_lpscl_decomposition`)]
+전극 사이 온도차가 만드는 열팽창 응력은 적층압 없이도 균열을 키울 수 있다는 계산이 나왔다. Pei et al. 2025의 LLZO 모델에서는 등온과 +30 K일 때 균열이 20 MPa까지 거의 자라지 않았고, 30 MPa에서 자랐다. 음극이 더 뜨거운 −30 K에서는 적층압을 가하지 않아도 균열이 자랐다. 원문은 −40 K에서 덴드라이트 최전방 거리의 등온 대비 증가율을 +892 %로 적었다. 검토 측은 이 결과가 전극 경계 온도를 고정한 계산이므로 열사이클의 근거가 될 수 없다고 본다. 또 열팽창계수 같은 물성값이 제시되지 않아 재현하기 어렵다고 본다. [근거: Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`)]
 
-충전된 황화물 셀을 가열하면 첫 발열은 충전 중 생긴 계면 분해물에서 시작한다고 Wu et al. 2026은 결론지었다. 4.5 V 충전 셀은 163.0 ± 8.5 °C에서 자기발열이 검출됐고 231.7 ± 2.6 °C에서 열폭주 판정에 이르렀다. 미리 산화한 전해질을 섞은 탈리튬 양극에서 첫 발열이 더 컸고 SO₂ 신호가 뚜렷했다. 양극 쪽 전해질을 Li₄GeS₄로 바꾸자 첫 발열은 줄었지만 열폭주는 지연됐을 뿐 사라지지 않았다. 검토 측은 만충 양극에서 확인한 반응 순서로 방전한 셀의 열폭주까지 설명할 수는 없다고 본다. [근거: Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`)]
+입자 수준의 응력은 DEM 두 편이 다뤘지만, 둘 다 온도를 넣지 않았다. Alabdali et al.는 단축 375 MPa 압밀이 입자에 큰 응력을 주는 반면, 5 MPa 등방 압밀에서는 응력이 6–16 MPa에 머문다고 적었다. So et al. 2022는 SE 코팅 시 25 MPa에서 SE percolation이 90 %를 넘었고, 혼합 방식은 360 MPa가 필요하다고 적었다. 온도 쪽 물성으로는 D'Amore et al. 2022가 Li₆PS₅Cl의 298 K 부피 열팽창 계수를 6.55 × 10⁻⁵ K⁻¹로 계산했다. 우리는 이런 열팽창계수 계산으로 비등온 모델의 물성값을 마련할 수 있다. 또 입자 모형에 탈압 뒤 냉각 단계를 더해 수축 차이에 따른 접촉 손실을 물을 수 있다. [근거: Alabdali et al. (`dem_mechanical_stresses_ssb_electrode_cycling`); So et al. 2022 (`so2022_dem_compaction_coated_particles_assb`); D'Amore et al. 2022 (`damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0`); Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`); Lee et al. 2027 (`lee2027_low_temperature_assb_review_se_cathode_anode_strategies`)]
 
-### 계산이 닿는 범위
+### 고온 열화와 발열
 
-입자 모델 두 편은 압밀 방식이 응력과 수송 경로를 바꾼다는 추세를 냈지만 절대 전도도는 주지 않는다. Alabdali et al.은 LPSCl과 NMC532 복합양극에서 등방 압밀이 6–16 MPa 입자 응력으로 단축 375 MPa와 비슷한 전도도를 낸다고 적었다. So et al. 2022는 SE 코팅이 25 MPa에서 SE percolation >90 %를 내지만 저압에서는 AM끼리의 전자 접촉을 가린다고 보았다. 검토 측은 두 모델 모두 σ 절대값을 풀지 않았다고 보고, 앞의 모델은 소성과 균열이 없는 탄성 접촉이라 추세만 믿는다. [근거: Alabdali et al. (`dem_mechanical_stresses_ssb_electrode_cycling`); So et al. 2022 (`so2022_dem_compaction_coated_particles_assb`)]
+고온이나 고전압 구동에서는 계면 분해물이 계면 너머까지 퍼져 쌓인다. Zhang et al. 2023은 45 °C, 81 MPa에서 충방전한 셀에서 약 10 nm 두께의 분해층을 관찰했다. 같은 셀에서 양극 입자로부터 500 nm 넘게 떨어진 전해질에서도 Ni·Co·Mn이 검출됐다. Aktekin et al. 2024는 Li 석출 전인 1.75 V vs Li⁺/Li에서 이미 Li₂S 신호가 커졌다고 보고했다. 2–4 V에서는 이 환원물이 다시 산화됐다. 검토 측은 Zhang et al. 2023의 운전 온도가 45 °C 하나뿐이어서 온도가 금속 이동을 얼마나 가속했는지는 알 수 없다고 본다. [근거: Zhang et al. 2023 (`zhang2023_cryotem_tm_interdiffusion_se_poisoning`); Aktekin et al. 2024 (`aktekin2024_operando_xps_lpscl_decomposition`)]
 
-열팽창 불일치와 계면 장벽을 다룬 계산은 입력값이나 정의에 빈칸이 있다. D'Amore et al. 2022는 Li₆PS₅Cl의 부피 열팽창 계수를 298 K에서 6.55 × 10⁻⁵ K⁻¹로 계산했지만, 검토 측은 이 구조가 무질서를 평균한 구조가 아니라고 본다. Pei et al. 2025는 음극이 더 뜨거운 LLZO 모델에서 적층압 없이도 균열이 자랐다고 보고했지만 열팽창계수와 열전도도 값을 제시하지 않았다. 검토 측은 전극 경계 온도를 고정한 이 계산을 저온 열사이클의 근거로 쓸 수 없다고 본다. Lu et al. 2024(전고체 셀)의 site-energy 장벽도 안장점을 넘지 않는 자리에너지 차이라서 검토 측은 활성화에너지로 옮기지 말라고 본다. [근거: D'Amore et al. 2022 (`damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0`); Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`); Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`)]
+Wu et al. 2026은 충전 중 생긴 분해물이 열폭주의 첫 발열을 시작한다고 결론지었다. 4.5 V 충전 셀의 자기발열은 163.0 ± 8.5 °C에서 검출됐다. 새 전해질 조합의 첫 발열량은 149.2 J/g이었고, 미리 산화한 전해질 조합은 495.8 ± 47.6 J/g이었다. 양극에 섞는 전해질을 Li₄GeS₄로 바꾸자 첫 발열은 줄었지만, 셀은 324.0 ± 9.1 °C에서 여전히 열폭주했다. 우리는 충전 상한 4.25 V와 4.5 V에서 생기는 산화 분해물의 양을 비교해, 상한을 낮출 때 첫 발열 원료가 줄어드는지 검토할 수 있다. [근거: Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| LIC 셀 −30 °C 용량비(30 °C 대비) | 26.9 % | Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`) |
-| 비정질 전해질 펠릿 −60 °C 전도도 | 0.07 mS cm⁻¹ | Hong et al. 2025 (`hong2025_assb_extreme_cold`) |
-| LiFSI/FAN 전해액 −70 °C 전도도 | 11.9 mS cm⁻¹ | Lu et al. 2024 (`lu2024_ligand_channel_ultrafast_li_conduction`) |
-| Li 금속 5 MPa·80 °C 안정 전류밀도 | 2.5 mA cm⁻² | Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`) |
-| Ag–C 파우치 첫 방전용량(45/25/5 °C) | 200 / 175 / 50 mAh/g | Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`) |
+| LIC 셀 양극 계면 활성화에너지 | 25.79 kJ mol⁻¹ | Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`) |
+| 비정질 전해질 −60 °C 이온전도도 | 0.07 mS cm⁻¹ | Hong et al. 2025 (`hong2025_assb_extreme_cold`) |
+| FAN 전해액 −70 °C 총 이온전도도 | 11.9 mS cm⁻¹ | Lu et al. 2024 (`lu2024_ligand_channel_ultrafast_li_conduction`) |
+| 리튬 5 MPa, 80 °C 안정 박리 전류 | 2.5 mA cm⁻² | Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`) |
+| Ag–C 활성화 셀 5 °C 250사이클 유지율 | 87 % | Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`) |
+| Li₆PS₅Cl 298 K 부피 열팽창 계수 | 6.55 × 10⁻⁵ K⁻¹ | D'Amore et al. 2022 (`damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0`) |
 | 4.5 V 충전 셀 자기발열 개시 온도 | 163.0 ± 8.5 °C | Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`) |
-| 무가압 Si–흑연 코인 전셀 100 cycle 유지율 | 73.3 % | Yan et al. 2026 (`yan2026_lif_libo2_si_anode_no_external_pressure`) |
-| Li₆PS₅Cl 부피 열팽창 계수(298 K) | 6.55 × 10⁻⁵ K⁻¹ | D'Amore et al. 2022 (`damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0`) |
+| 0 MPa 고분자 전셀 700 cycle 유지율 | 79.2 % | Qin et al. 2025 (`qin2025_self_pressure_sic_anode`) |
 
 ### 아직 열린 문제
 
-- 저온에 방치했다가 상온으로 되돌렸을 때 용량과 접촉이 회복되는지는 아직 시험되지 않았다. Hong et al. 2025는 저온 보관 뒤 상온 회복을 보지 않았고, Kim et al. 2026은 활성화와 저온 운전 사이에 보관 기간을 두지 않았다. Spencer Jolly et al. 2021의 −20 °C 결과는 휴지 계면의 저항 변화일 뿐 회복을 입증하지 않는다. 장비 쪽에서도 JEIO TECH 사양은 5 °C 미만 연속 운전을 제한하며 −20 °C에서의 허용 시간을 밝히지 않았다. [근거: Hong et al. 2025 (`hong2025_assb_extreme_cold`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`); Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`); JEIO TECH TC3-ME-065 온도 챔버 공식 사양 — JEIO … (`jeio_tc3_me_065`)]
-- LIC 계면이 저온에 가장 좋다는 Lu et al. 2024(전고체 셀)의 판정은 우리 그룹 cha2024 결과와 갈린다. cha2024에서 LIC 나노코팅은 100사이클 유지 80.8 %로 맨 NCM 83.1 %보다 나빴고, 우리는 LIC|LPSCl 접촉면적이 판정을 뒤집는다는 화해 가설을 두고 있다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`)]
-- 황화물 셀을 몇 MPa까지 낮춰 장기 운전할 수 있는지는 정해지지 않았다. Qin et al. 2025의 2 MPa 결과는 반쪽셀 8 cycle이고, Yan et al. 2026의 무가압 코인셀은 운전 중 적층압 값을 밝히지 않았다. 검토 측은 Pei et al. 2025의 10 MPa 권고가 리튬 소성과 크리프가 빠진 산화물 모델에서 나왔으므로 황화물 설계값으로 옮길 근거가 없다고 본다. [근거: Qin et al. 2025 (`qin2025_self_pressure_sic_anode`); Yan et al. 2026 (`yan2026_lif_libo2_si_anode_no_external_pressure`); Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`)]
-- Kim et al. 2025의 장기 용량 감소를 지배한 전극이 어느 쪽인지는 원문과 검토 측이 엇갈린다. 원문은 양극 계면 반응과 입자 균열을 주원인으로 지목했다. 검토 측은 기준전극으로 두 전극을 나눈 임피던스에서 전하이동 피크가 실리콘 쪽에서 더 컸으므로 양극 지배를 단정할 수 없다고 본다. [근거: Kim et al. 2025 (`kim2025_si_sulfide_ssb_energy_density`)]
+- 영하에서 어느 과정이 율속 단계인지는 셀마다 답이 다르다. Lu et al. 2024는 Li₃InCl₆를 가장 좋은 계면으로 판정했다. 반면 우리 그룹 cha2024에서는 LIC 나노코팅의 100사이클 유지율이 80.8 %로, 맨 NCM의 83.1 %보다 나빴다. 우리는 LIC|LPSCl 접촉면적이 이 판정을 뒤집는다는 화해 가설을 두고 있다. [근거: Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`); Lee et al. 2027 (`lee2027_low_temperature_assb_review_se_cathode_anode_strategies`)]
+- 저온 보관 뒤 상온 회복은 어느 논문에서도 직접 시험하지 않았다. Hong et al. 2025에는 저온 보관 뒤 회복 시험이 없다. Kim et al. 2026의 활성화 효과는 보관 기간 없이 확인한 결과다. Spencer Jolly et al. 2021의 −20 °C 측정은 휴지 저항만 다뤘다. 장비 쪽에서도 JEIO TECH 사양표는 5 °C 미만 연속 운전 시간을 명시하지 않는다. 그래서 검토 측은 −20 °C 장기 방치를 공칭 범위만으로 정할 수 없다고 본다. [근거: Hong et al. 2025 (`hong2025_assb_extreme_cold`); Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`); Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`); JEIO TECH TC3-ME-065 온도 챔버 공식 사양 — JEIO … (`jeio_tc3_me_065`)]
+- 황화물 셀이 저압에서 오래 버티는지는 아직 근거가 약하다. 2 MPa 결과는 대조 음극 없는 반쪽셀 8 cycle이다. 외압 장치 없는 코인셀은 실제 적층압이 밝혀지지 않았다. 검토 측은 산화물 모델에서 나온 10 MPa 권고를 황화물 셀 설계값으로 옮길 근거가 없다고 본다. [근거: Qin et al. 2025 (`qin2025_self_pressure_sic_anode`); Yan et al. 2026 (`yan2026_lif_libo2_si_anode_no_external_pressure`); Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`)]
+- 열사이클 중 수축 차이와 사이클 응력이 접촉을 얼마나 잃게 하는지는 계산과 실험 모두 비어 있다. Pei et al. 2025는 경계 온도를 고정했을 뿐이다. 우리 DEM도 제조 시점의 압밀 응력장만 계산해 왔다. [근거: Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`); Alabdali et al. (`dem_mechanical_stresses_ssb_electrode_cycling`); Lee et al. 2027 (`lee2027_low_temperature_assb_review_se_cathode_anode_strategies`)]
 
 ### 먼저 읽을 논문
 
-1. Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`) — 저온 손실을 벌크와 계면으로 나눠 보는 실험 틀과 그 한계를 가장 분명히 보여 준다.
-2. Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`) — 온도와 운전 중 적층압이 리튬 계면 안정성을 함께 정한다는 기준 데이터를 준다.
-3. Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`) — 음극 중간층이 저온 병목이 되는 경우와 첫 충전 온도로 이를 바꾸는 운용안을 보여 준다.
-4. Hong et al. 2025 (`hong2025_assb_extreme_cold`) — 전고체 셀의 −60 °C 작동 기준점과 그 증거가 닿는 범위를 보여 준다.
-5. Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`) — 고온 쪽 끝인 열폭주가 계면 분해물에서 시작한다는 반응 순서를 정리한다.
+1. Lee et al. 2027 (`lee2027_low_temperature_assb_review_se_cathode_anode_strategies`) — 영하 전고체전지의 병목을 전하 수송, 부반응, 접촉으로 나눈 틀을 주고, 표가 어느 온도와 조건까지 닿는지 알려 준다.
+2. Lu et al. 2024 (`lu2024_lowtemp_assb_li2zro3_interface`) — 같은 셀에서 계면만 바꿔 저온 율속이 양극 계면에서 전해질 입계로 옮겨가는 것을 DRT와 Arrhenius로 보여 준다.
+3. Spencer Jolly et al. 2021 (`spencerjolly2021_li_anode_voiding_temperature`) — 온도와 운전 중 적층압이 리튬 접촉 유지를 어떻게 함께 정하는지 가장 직접적으로 측정했다.
+4. Kim et al. 2026 (`kim2026_agc_anodeless_lowtemp_pouch`) — 저온 병목이 음극 중간층에 있을 수 있음을 보이고, 첫 충전 온도로 이를 피하는 운용안을 제시한다.
+5. Wu et al. 2026 (`wu2026_sulfide_assb_dual_stage_thermal_runaway`) — 고온 쪽 끝에서 계면 분해물이 열폭주 첫 발열으로 이어지는 순서를 분리해 보여 준다.
 
 ## 이 장의 논문 (18편)
 

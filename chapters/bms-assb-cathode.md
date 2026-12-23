@@ -6,7 +6,7 @@
 
 ## 장 서문 — 복합양극의 접촉 손실은 아직 다른 손실과 갈리지 않는다
 
-*읽기 카드 21편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 21편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
 
 고체전지 복합양극의 용량과 율을 막는 것이 이온 수송인지, 전자 수송인지, 계면 반응인지, 접촉인지를 실험과 계산이 함께 묻는다. [근거: Zhang W. et al. 2017 (`zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb`); Li Z. et al. 2020 (`li2020_synchrotron-operando-depth-profiling-soc-gradients-thick-nmc811`); Neumann A. et al. 2020 (`neumann2020_interfacial-effects-thiophosphate-assb-model`); Naik K.G. et al. 2022 (`naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map`); Clausnitzer et al. 2023 (`clausnitzer2023_optimizing-composite-cathode-structure-resolved`); Yanev et al. 2024 (`yanev2024_resistive-diffusive-limitations-thiophosphate-composite-cathode`)]
 
@@ -86,8 +86,8 @@ GITT 확산계수로 계산한 고체전해질 피복률도 같은 구조의 숫
 | `nam2018_dry_vs_slurry_mixed_electrode_binder_coverage_premixing_pouch` | Nam et al. 2018 | Toward practical all-solid-state lithium-ion batteries with high energy density and safety: Comparative study for electrodes fabricated by dry- and slurry-mixing processes | 같은 조성에서 바인더 슬러리 시트는 무바인더 손혼합 전극보다 고체 전해질 피복률과 0.1C 용량이 낮고, 예비 혼합은 저율에서만 이를 덜어 준다. |
 | `strauss2018_cam_particle_size_inactive_ncm622_electronic_percolation` | Strauss et al. 2018 | Impact of Cathode Material Particle Size on the Capacity of Bulk-Type All-Solid-State Batteries | 탄소 없는 NCM622와 β-Li₃PS₄ 복합 양극에서는 2차 입자가 작을수록 입자 사이 전자 경로가 이어져 비활성 입자가 줄고 용량이 커진다. |
 | `bielefeld2019_microstructural_modeling_composite_cathode` | Bielefeld et al. 2019 | Microstructural Modeling of Composite Cathodes for All-Solid-State Batteries | 작은 AM 입자와 낮은 공극률이 이온·전자 클러스터 연결을 돕고, 두께는 얇은 전극에서만 겉보기 차이를 낸다. |
-| `bielefeld2020_effective_ionic_conductivity_binder` | Bielefeld et al. 2019 | Modeling Effective Ionic Conductivity and Binder Influence in Composite Cathodes for All-Solid-State Batteries | 연속체 전도 계산으로 AM 분율, 입경, 공극, 바인더가 유효 이온전도도와 τ²를 좌우함을 정량했다. |
 | `shi2019_high_am_loading_particle_size_assb` | Shi et al. 2019 | High Active Material Loading in All‐Solid‐State Battery Electrode via Particle Size Optimization | 양극 이용률은 CAM 로딩과 입자 크기비 λ에 함께 달리고, 고로딩에서는 SE를 CAM보다 작게 하는 것이 가장 결정적이다. |
+| `bielefeld2020_effective_ionic_conductivity_binder` | Bielefeld et al. 2020 | Modeling Effective Ionic Conductivity and Binder Influence in Composite Cathodes for All-Solid-State Batteries | 연속체 전도 계산으로 AM 분율, 입경, 공극, 바인더가 유효 이온전도도와 τ²를 좌우함을 정량했다. |
 | `li2020_synchrotron-operando-depth-profiling-soc-gradients-thick-nmc811` | Li Z. et al. 2020 | Synchrotron Operando Depth Profiling Studies of State-of-Charge Gradients in Thick Li(Ni0.8Mn0.1Co0.1)O2 Cathode Films | 170 µm NMC811 필름을 깊이별로 회절해 보니 이온 수송 한계로 집전체 쪽 층이 늦고, 방전 초기에도 충전을 이어 갔다. |
 | `neumann2020_interfacial-effects-thiophosphate-assb-model` | Neumann A. et al. 2020 | Analysis of Interfacial Effects in All-Solid-State Batteries with Thiophosphate Solid Electrolytes | CT 기반 3D 모의에서 이용률을 막은 것은 리튬화된 NMC622의 낮은 전자 전도도였고, 표면 박리는 고율 과전압만 키웠다. |
 | `barai2021_delamination_cathode_llzo_multiscale` | Barai et al. 2021 | Investigation of Delamination-Induced Performance Decay at the Cathode/LLZO Interface | 박리는 양극 SOC 변화에 따른 수축 하나로 생기고, 그 세기는 Li 부분몰부피와 전해질 영률이 정한다. |

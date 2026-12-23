@@ -319,6 +319,7 @@ su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR S
 su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR SOH 추정,bms,건강 예측과 머신러닝,Su 열거 셀 수,count,Su 데이터셋,12,12,12,셀,,stated,verified,904,12셀(25 °C 8 + 35 °C 2 + 45 °C 2),,우리 manifests 패턴과 불일치,
 su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR SOH 추정,bms,건강 예측과 머신러닝,셀 수,count,Su 데이터셋,8,8,8,,25 °C,stated,verified,904,25 °C 8,,,
 su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR SOH 추정,bms,건강 예측과 머신러닝,셀 수,count,Su 데이터셋,2,2,2,,35 °C,stated,verified,904,35 °C 2,,,
+su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR SOH 추정,bms,건강 예측과 머신러닝,셀 수,count,Su 데이터셋,2,2,2,,45 °C,stated,verified,904,45 °C 2,,,
 su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR SOH 추정,bms,건강 예측과 머신러닝,파일 수,count,우리 데이터,176,176,176,파일,,unknown,verified,905,(ii) 176 파일이,,12셀 × 9 state + 12 용량 = 120 과 맞지 않음,
 su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR SOH 추정,bms,건강 예측과 머신러닝,예상 파일 수,count,Su 열거 기준,120,120,120,,,derived_by_digest,verified,906,12셀 × 9 state + 12 용량 = 120,,176 파일과 불일치,
 su2024_drt-soh-health-features,Su et al. 2024,DRT 유래 health feature와 GPR SOH 추정,bms,건강 예측과 머신러닝,DRT 정규화 강도 λ,simulation_setting,DRT,1E-3,0.001,0.001,,DRTtools RBF 기본값,stated,verified,910,λ=1E-3·DRTtools RBF 기본값,,이 정보만으로는 완전 재현이 어렵다,

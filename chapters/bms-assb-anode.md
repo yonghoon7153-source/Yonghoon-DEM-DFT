@@ -6,7 +6,7 @@
 
 ## 장 서문 — Li-In 영점과 운전 압력 요구치는 원전이 흐리다
 
-*읽기 카드 19편을 엮어 쓴 글 · 항목 31개 중 31개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 19편을 엮어 쓴 글 · 항목 31개 중 31개 검증 통과 · 2026-12-07*
 
 황화물 고체전지의 음극 연구는 Li-In 상대극의 전위를 상수로 두고, 운전 압력은 낮추는 쪽으로 움직여 왔다. [근거: Yanev et al. 2024 (`yanev2024_li-in-alloy-anode-kinetic-limitations`); Xu H. et al. 2024 (`xu2024_pressure-effects-countermeasures-ssb-review`); Zhang et al. 2025 (`zhang2025_low-pressure-assb-challenges-strategies-review`)]
 
