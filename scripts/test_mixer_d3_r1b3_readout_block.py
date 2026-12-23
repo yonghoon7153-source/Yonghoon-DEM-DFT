@@ -318,7 +318,13 @@ CRASH_TOOL = STUB_HEAD + b'''
 raise RuntimeError("SYNTHETIC crash under " + sys.argv[sys.argv.index("--u") + 1] + " value 0.123456")
 '''
 HANG_TOOL = STUB_HEAD + b'''
-time.sleep(600)
+time.sleep(60)
+'''
+OTHER_TOOL = STUB_HEAD + b'''
+arm = dict(status="OK", codes=[], reasons=[], provenance=dict(inputs={"run/in.mixer": "0" * 64}, frames=dict(
+    count=101, first_step=1, last_step=2, step_sha256_list_digest="0" * 64)))
+out = dict(header=["DEVELOPMENT_DATA_ONLY", "PRECAL_MAP", "NOT_A_VERDICT"], status="OK", codes=[], reasons=[], arms=dict(U=arm, C=arm))
+open(sys.argv[sys.argv.index("--out") + 1], "w").write(json.dumps(out) + "\\n")
 '''
 LEAK_TOOL = STUB_HEAD + b'''
 a = sys.argv
@@ -349,13 +355,14 @@ class Template:
         (self.home / 'mixer_d3_r1b3/receipts').mkdir()
         self.e0 = self.home / 'SYNTHETIC_e0root/B/cases/PRECAL_E0'
         extra = {'post/mix_1000.liggghts': b'SYNTHETIC early E0 frame\n', 'restart/a.bin': b'SYNTHETIC'}
-        arc = tgz_bytes([('run/' + k, v) for k, v in sorted(dict(e0, **extra).items())] + [('source/x.txt', b'SYNTHETIC\n')])
+        self.members = [('run/' + k, v) for k, v in sorted(dict(e0, **extra).items())]
+        arc = tgz_bytes(self.members + [('source/x.bin', hashlib.sha256(b'SYNTHETIC').digest())])
         if variant != 'archive':
             put(self.e0, dict(e0, **extra))
         else:
             put(self.home / 'SYNTHETIC_e0root/returns', {'e0_full_result.tar.gz': arc})
         self.e0_bytes, self.archive = e0, arc
-        tool = {'crash': CRASH_TOOL, 'hang': HANG_TOOL, 'leak': LEAK_TOOL}.get(variant) \
+        tool = {'crash': CRASH_TOOL, 'hang': HANG_TOOL, 'leak': LEAK_TOOL, 'other': OTHER_TOOL}.get(variant) \
             or patched_read_tool(e0, e0_pins=variant != 'refuse')
         src = self.dir / 'spec'
         put(src, {'tool.py': tool, 'U.tsv': manifest_bytes(self.arms['U']), 'C.tsv': manifest_bytes(self.arms['C'])})
@@ -501,6 +508,7 @@ class Base(unittest.TestCase):
             got = codes_of(r.text)
             self.assertEqual(r.returncode, 2, r.text)
             self.assertIsNotNone(got, r.text)
+            self.assertTrue(r.text.rstrip('\n').split('\n')[-1].startswith('STOP codes='), r.text)
             self.assertIn(code, got, r.text)
             if only:
                 self.assertEqual(got, [code], r.text)
@@ -583,7 +591,7 @@ class BlockText(Base):
         tpl = template()
         r = tpl.install
         self.assertEqual(r.returncode, 0, r.text)
-        self.assertRegex(r.text, r'(?m)^CHECK_OK arms=2 dumps=468 e0=folder$')
+        self.assertEqual(r.text.rstrip('\n').split('\n')[-1], 'CHECK_OK arms=2 dumps=468 e0=folder')
         self.assertTrue(r.text.startswith(LABELS), r.text[:200])
         self.assertIn(NAME, r.text.split('\n')[0])
         for a in 'UC':
@@ -635,6 +643,26 @@ class BlockText(Base):
         r = s.bash_block(s.tpl.block)                               # 망가진 꾸러미는 다시 풀린다
         self.assertIn('CHECK_OK', r.text)
         self.assertEqual(sha_file(p), read_tool().APPROVED_OBSERVER_SHA256['measure_bed_aspect'])
+
+    def test_10_the_committed_block_itself_in_an_empty_home(self):
+        s = Scene(template(), how='empty')
+        self.addCleanup(shutil.rmtree, str(s.root), True)
+        r = s.bash_block(BLOCK)
+        self.assertIn('bundle=production', r.text)
+        self.assertIn('CHECK_TOOLS bundle=ok files=15 observer=ok', r.text)
+        self.assertEqual(codes_of(r.text), ['case_missing', 'e0_missing'], r.text)
+        self.assertEqual(s.calls(), [])
+        self.assertEqual(codes_of(s.cmd('start').text), ['case_missing', 'e0_missing'])
+        self.assertFalse((s.dest / 'runs').exists())
+
+    def test_09_readme_names_this_block(self):
+        t = (BLOCK_DIR / 'README.md').read_text(encoding='utf-8')
+        self.assertTrue(hashlib.md5(BLOCK.read_bytes()).hexdigest() in t, 'README names another block')
+        self.assertIn(LABELS, t)
+        self.assertIn(NAME, t)
+        at = [t.index('d3read.sh ' + c) for c in ('start', 'status', 'show')]
+        self.assertEqual(at, sorted(at))
+        self.assertLess(t.index('bash ~/block_d3read.txt'), at[0])
 
     def test_08_public_text(self):
         files = sorted(p for p in BLOCK_DIR.iterdir() if p.is_file()) + [Path(__file__)]
@@ -699,7 +727,7 @@ class Pins(Base):
                 change(d)
                 with self.assertRaises(SystemExit):
                     mb.build(ret=d)
-        self.assertEqual(mb.build(), BLOCK.read_text(encoding='utf-8'))
+        self.assertEqual(mb.build(like=BLOCK.read_text(encoding='utf-8')), BLOCK.read_text(encoding='utf-8'))
 
 
 def flip_text(p):
@@ -878,10 +906,16 @@ class Start(Base):
                 self.assertEqual(codes_of(s.cmd('start').text), ['previous_run'])
                 self.assertEqual(len(s.calls()), 1)
 
-    def test_06_the_job_step_does_not_run_outside_a_job(self):
+    def test_06_the_job_step_runs_once_and_only_inside_a_job(self):
         s = self.scene()
+        s.cmd('start', FAKE_SBATCH_DEFER='1')
         before = s.tree()
         r = s.cmd('job', '--run-dir', str(s.run_dir()))
+        self.assertEqual((r.returncode, codes_of(r.text)), (2, ['not_in_job']), r.text)
+        self.assertEqual(s.tree(), before)
+        (s.run_dir() / 'out').mkdir()                                # 이미 쓴 판 — 같은 잡이 다시 돌아도 덮지 않는다
+        before = s.tree()
+        r = s.cmd('job', '--run-dir', str(s.run_dir()), SLURM_JOB_ID='700001')
         self.assertEqual((r.returncode, codes_of(r.text)), (2, ['not_in_job']), r.text)
         self.assertEqual(s.tree(), before)
 
@@ -951,6 +985,8 @@ class GoodRun(Base):
             self.assertTrue(t.startswith(LABELS), t[:120])
         rec = s.receipt()
         self.assertEqual((rec['name'], rec['map_id'], rec['registered'], rec['execution_authorized']), (NAME, MAP_ID, None, False))
+        reg = json.loads((LAUNCH / 'launch_manifest.json').read_bytes().decode('utf-8'))['registration']
+        self.assertEqual(rec['plan'], dict(path=reg['repo_path'], sha256=reg['sha256'], commit=reg['commit'], label=reg['label']))
 
     def test_05_no_value_on_any_screen(self):
         s = good()
@@ -1041,7 +1077,7 @@ class DamagedData(Base):
         self.assertEqual((rec['status'], rec['codes']), ('NOT_READ', [code]))
         self.assertIsNone(s.readout())
         sh = s.cmd('show')
-        self.assertRegex(sh.text, r'(?m)^READ status=NOT_READ codes=%s$' % code)
+        self.assertRegex(sh.text, r'(?m)^READ status=NOT_READ codes=%s\n⛔ ' % code)
         self.assertRegex(sh.text, r'(?m)^OUT_TGZ [0-9a-f]{64}  ~/')
         self.assertEqual(decimals(sh.text), [])
         self.assertEqual(len(s.calls()), 1)
@@ -1078,8 +1114,10 @@ class DamagedData(Base):
                            ('case_files', 'echo >> %s/log.liggghts' % u),
                            ('case_missing', 'mv %s $HOME/moved' % c),
                            ('e0_file', 'echo >> $HOME/SYNTHETIC_e0root/B/cases/PRECAL_E0/' + E0_FRAME),
-                           ('bundle', 'echo >> $HOME/%s/bundle/scripts/mixer_contact_reader.py' % DEST)):
-            with self.subTest(code):
+                           ('e0_file', 'printf Z | dd of=$HOME/SYNTHETIC_e0root/B/cases/PRECAL_E0/%s bs=1 seek=400 conv=notrunc 2>/dev/null' % E0_FRAME),
+                           ('bundle', 'echo >> $HOME/%s/bundle/scripts/mixer_contact_reader.py' % DEST),
+                           ('bundle', 'echo "# changed" >> $HOME/%s/d3read.py' % DEST)):
+            with self.subTest(hook):
                 s = self.scene()
                 s.cmd('start', FAKE_SBATCH_HOOK=hook)
                 self.assertNotRead(s, code)
@@ -1133,6 +1171,29 @@ class ToolSaysNo(Base):
         self.assertEqual((rec['status'], rec['codes']), ('READ_FAILED', ['read_timeout']))
         self.assertLess(time.time() - t, 120)
 
+    def test_08_refusal_before_any_output_keeps_its_code(self):
+        """The real tool, given a folder without the observer, writes no JSON file: its code comes from its screen."""
+        m = load(TOOL, 'd3read_for_unit_test')
+        run = Path(tempfile.mkdtemp(prefix='call_', dir=str(tmp_root())))
+        (run / 'out').mkdir()
+        r = subprocess.run([TOOL_PY, '-I', '-B', '-X', 'utf8', str(READ_TOOL), 'read', '--observer', str(run), '--reference', str(run), '--out',
+                            str(run / 'out/readout.json')], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        call = dict(rc=r.returncode, screen=r.stdout.decode('utf-8').splitlines(), out_sha256=None)
+        self.assertEqual(m.read_outcome(run, call), ('REFUSED', ['observer_pin'], None))
+        self.assertEqual(m.read_outcome(run, dict(call, screen=call['screen'][:1])), ('READ_FAILED', ['read_crashed'], None))
+        self.assertEqual(m.read_outcome(run, dict(call, rc=-9)), ('READ_FAILED', ['read_crashed'], None))
+        (run / 'out/readout.json').write_text('{"header": ["OTHER"]}')
+        self.assertEqual(m.read_outcome(run, dict(call, rc=0)), ('READ_FAILED', ['read_output'], None))
+
+    def test_07_time_is_always_left_to_pack(self):
+        m = load(TOOL, 'd3read_for_unit_test')
+        d, h, mi, s = re.fullmatch(r'(\d+)-(\d+):(\d+):(\d+)', m.WALL).groups()
+        self.assertEqual(m.WALL_S, int(d) * 86400 + int(h) * 3600 + int(mi) * 60 + int(s))
+        limit = Pins('pins').pins()['limits']['read_timeout_s']
+        for elapsed, want in ((0, limit), (2400, m.WALL_S - 600 - 2400), (m.WALL_S, 1)):
+            self.assertEqual(m.read_limit(dict(limits=dict(read_timeout_s=limit)), elapsed), want)
+        self.assertLess(limit + 600, m.WALL_S)
+
     def test_05_a_path_or_account_in_the_json_is_masked_and_recorded(self):
         s, rec, shown = self.run_variant('leak')
         raw = (s.run_dir() / 'out/readout.json').read_text(encoding='utf-8')
@@ -1142,6 +1203,12 @@ class ToolSaysNo(Base):
         self.assertEqual(rec['masked'][0]['sha256_original'], rec['read_tool']['out_sha256'])
         self.assertEqual(json.loads(raw)['status'], 'INCOMPLETE')
         self.assertEqual((rec['status'], rec['codes']), ('INCOMPLETE', ['leak_test']))
+
+
+    def test_06_a_result_from_other_bytes_is_not_an_ok_read(self):
+        s, rec, shown = self.run_variant('other')
+        self.assertEqual((rec['status'], rec['codes']), ('READ_FAILED', ['used_files']))
+        self.assertRegex(shown, r'(?m)^READ_ARM %s .* used_receipts=differ$' % CASES['U'])
 
 
 # ═════════════════════════════════ E0 찾기 = 혼합지수 블록과 같은 법 ═════════════════════════════════
@@ -1164,6 +1231,19 @@ class E0Search(Base):
         s.cmd('start')
         rec = s.receipt()
         self.assertEqual((rec['status'], rec['codes']), ('NOT_READ', ['e0_archive']))
+
+    def test_05_archive_with_another_extra_file(self):
+        """The four files inside are right, but the archive is not the recorded one."""
+        s = self.scene('archive')
+        p = s.home / 'SYNTHETIC_e0root/returns/e0_full_result.tar.gz'
+        size = p.stat().st_size
+        other = next(a for a in (tgz_bytes(s.tpl.members + [('source/x.bin', hashlib.sha256(b'%d' % i).digest())]) for i in range(400))
+                     if len(a) == size)
+        p.write_bytes(other)
+        s.cmd('start')
+        rec = s.receipt()
+        self.assertEqual((rec['status'], rec['codes']), ('NOT_READ', ['e0_archive']))
+        self.assertIsNone(s.readout())
 
     def test_03_same_answer_as_the_mixing_blocks_search(self):
         mix = load(MIXING_TOOL, 'mixer_b2_mixing_for_block_test')
