@@ -1,0 +1,280 @@
+### Python 3.10.20
+python 3.10.20 numpy 1.26.4 tree=new with=-
+== first: start; one arm stops at its wall limit, one could not start (full disk); both again; summary; archive.
+   bash 5.2.21(1)-release
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  start again while it waits: rc=2 STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for that job (no line) - when the accounting names its end, run th
+   ok  status while it waits: rc=0 STATUS state=PENDING job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  the job's exit code: 0
+   ok  status when it is over: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=8/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle-partial: rc=0 BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=8/9 record_faults=0 sha256=07c17a684fcddda9543c0aef4dcb01d217b306967446ab21995df1e8e468d7c8
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [2, 2]
+   ok  the unpacked folder says what the run folder says: True
+   ok  may run again / for the first time: {'R1': True, 'R9': True}
+   ok  rerun R1: rc=0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  rerun R9: rc=0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=1 (this arm only; the evaluator allowed it)
+   ok  job of R1: 0
+   ok  job of R9: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=2 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED rerun_sta
+   ok  summary: rc=0 SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=83ca4212f001931529a4688ec86893c0689a269ae632364d7f36aeef38322bdf
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+python 3.10.20 with=- ways=first bad=0
+
+### Python 3.10.20, further ways
+python 3.10.20 numpy 1.26.4 tree=new with=-
+== node: the node is lost while the arms run, and with it the software environment: nine arms once more in another one.
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  the node is lost: 77
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  one arm again, in another environment: rc=2 STOP evaluator refused the rerun: RERUN_REFUSED reason=RERUN_ENV_DIFFERS hint=--env-change-check (rc=2) - judged on the answers above; if they do not name the end of the 
+   ok  rerun-env: rc=0 SUBMITTED_ENV_CHANGE job_id=700002 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)
+   ok  rerun-env again while it waits: rc=2 STOP the nine-arm environment change (once) was already submitted as job 700002, and this command got no end state for that job (no line) - when the accounting names its 
+   ok  its job: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED summary=y
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=42ce935da8a47083e500e62c5b09a4de06859ff429ff8f3d21c55845d1d12a66
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+== cancelled: the launch is cancelled before it started; the same command again.
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  start again: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  its job: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700002 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=6634a89749c5a40ce9254a9a8a7a49aad1ecf5d4cc990c58caf04427ee7bdc22
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+== upgrade: the folder was made by the version before (check, probe record, start, what a killed command of it left); its job never started; then
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start (version before): rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  status (new kit): rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_CANCELLED squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  start again (new kit): rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  its job: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700002 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=701d749529d37e95230dc4facd7cb5e3bfbe2c93022294fc7b4d5c1a16832816
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+== upgrade_pending: the same, but the old job is still waiting when the kit is replaced, and starts afterwards (its run line has no end word).
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start (version before): rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  the old job starts with the new tool: it computes nothing: (2, [])
+      it said: STOP this line is not whole (--run needs --arms, and with --mark the last word --line-end) - nothing was computed
+   ok  start again (new kit): rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  its job: 0
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=a89729f6c227da33f6d94863cfb53841fc3575c24607afc8abab3615d90ff8b0
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+python 3.10.20 with=- ways=node,cancelled,upgrade,upgrade_pending bad=0
+
+### Python 3.10.20, nine reruns
+python 3.10.20 numpy 1.26.4 tree=new with=-
+== nine: the node is lost, the environment is not: each of the nine arms again, one after the other.
+   bash 5.2.21(1)-release
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  the node is lost: 77
+   ok  rerun R1: rc=0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R1: 0
+   ok  rerun R2: rc=0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C24_MU50_DT24H_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R2: 0
+   ok  rerun R3: rc=0 SUBMITTED_RERUN job_id=700004 arm=S3B0R3_C36_MU50_DT36H_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R3: 0
+   ok  rerun R4: rc=0 SUBMITTED_RERUN job_id=700005 arm=S3B0R3_C18_MU50_DT36H_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R4: 0
+   ok  rerun R5: rc=0 SUBMITTED_RERUN job_id=700006 arm=S3B0R3_C24_MU50_DT24Q_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R5: 0
+   ok  rerun R6: rc=0 SUBMITTED_RERUN job_id=700007 arm=S3B0R3_C36_MU50_DT36Q_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R6: 0
+   ok  rerun R7: rc=0 SUBMITTED_RERUN job_id=700008 arm=S3B0R3_C36_MU50_DT36H_S202 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R7: 0
+   ok  rerun R8: rc=0 SUBMITTED_RERUN job_id=700009 arm=S3B0R3_C36_MU50_DT36H_S101 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R8: 0
+   ok  rerun R9: rc=0 SUBMITTED_RERUN job_id=700010 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  job of R9: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=9 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED rerun_sta
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=49ed99c62fdd2148c0383ee50bc2f70f5a47bfd8ff95a2490acb765b895f7f0f
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+python 3.10.20 with=- ways=nine bad=0
+
+### Python 3.10.20, umask 077, no hard links, results on another file system
+python 3.10.20 numpy 1.26.4 tree=new with=umask,nolinks,otherfs
+== first: start; one arm stops at its wall limit, one could not start (full disk); both again; summary; archive.
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  start again while it waits: rc=2 STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for that job (no line) - when the accounting names its end, run th
+   ok  status while it waits: rc=0 STATUS state=PENDING job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  the job's exit code: 0
+   ok  status when it is over: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=8/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle-partial: rc=0 BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=8/9 record_faults=0 sha256=07c17a684fcddda9543c0aef4dcb01d217b306967446ab21995df1e8e468d7c8
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [2, 2]
+   ok  the unpacked folder says what the run folder says: True
+   ok  may run again / for the first time: {'R1': True, 'R9': True}
+   ok  rerun R1: rc=0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  rerun R9: rc=0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=1 (this arm only; the evaluator allowed it)
+   ok  job of R1: 0
+   ok  job of R9: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=2 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED rerun_sta
+   ok  summary: rc=0 SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=e2f015c0337e913773955480494e949af914f7802b87179de7b6d51c01164d31
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+== node: the node is lost while the arms run, and with it the software environment: nine arms once more in another one.
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  the node is lost: 77
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  one arm again, in another environment: rc=2 STOP evaluator refused the rerun: RERUN_REFUSED reason=RERUN_ENV_DIFFERS hint=--env-change-check (rc=2) - judged on the answers above; if they do not name the end of the 
+   ok  rerun-env: rc=0 SUBMITTED_ENV_CHANGE job_id=700002 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)
+   ok  rerun-env again while it waits: rc=2 STOP the nine-arm environment change (once) was already submitted as job 700002, and this command got no end state for that job (no line) - when the accounting names its 
+   ok  its job: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED summary=y
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=f721134b89ffc43e75b598e7993dadf96a7bba2b55c434f4e11230b33c141a01
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+python 3.10.20 with=umask,nolinks,otherfs ways=first,node bad=0
+
+### Python 3.14.6
+python 3.14.6 numpy 2.5.5 tree=new with=-
+== first: start; one arm stops at its wall limit, one could not start (full disk); both again; summary; archive.
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  start again while it waits: rc=2 STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for that job (no line) - when the accounting names its end, run th
+   ok  status while it waits: rc=0 STATUS state=PENDING job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  the job's exit code: 0
+   ok  status when it is over: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=8/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle-partial: rc=0 BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=8/9 record_faults=0 sha256=9ae002b8c42edf6d685b8864279681d9d56b552c81e9e98ce6fa295b96dc3545
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [2, 2]
+   ok  the unpacked folder says what the run folder says: True
+   ok  may run again / for the first time: {'R1': True, 'R9': True}
+   ok  rerun R1: rc=0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  rerun R9: rc=0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=1 (this arm only; the evaluator allowed it)
+   ok  job of R1: 0
+   ok  job of R9: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=2 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED rerun_sta
+   ok  summary: rc=0 SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=b18f4237629b1791ab5e1afc65cf3e92f94fb07d6b7a2a5f3c16b1afa6e23084
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+== node: the node is lost while the arms run, and with it the software environment: nine arms once more in another one.
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  the node is lost: 77
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  one arm again, in another environment: rc=2 STOP evaluator refused the rerun: RERUN_REFUSED reason=RERUN_ENV_DIFFERS hint=--env-change-check (rc=2) - judged on the answers above; if they do not name the end of the 
+   ok  rerun-env: rc=0 SUBMITTED_ENV_CHANGE job_id=700002 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)
+   ok  rerun-env again while it waits: rc=2 STOP the nine-arm environment change (once) was already submitted as job 700002, and this command got no end state for that job (no line) - when the accounting names its 
+   ok  its job: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED summary=y
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=e5fc989263bfde6c8821f7d5d071be923aa2562e48e37f97854b93fda4a97843
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+== cancelled: the launch is cancelled before it started; the same command again.
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  start again: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  its job: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700002 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=c3a105455ac546dd0a9147c1e2e808ed2f9238242b8b474ac7f2386604709425
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+== upgrade: the folder was made by the version before (check, probe record, start, what a killed command of it left); its job never started; then
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start (version before): rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  status (new kit): rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_CANCELLED squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  start again (new kit): rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  its job: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700002 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=c70bee3661184352f7c2f47f856f7dc8f69bbb7701afd9a480ed4b6b8726c86f
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+python 3.14.6 with=- ways=first,node,cancelled,upgrade bad=0
+
+### bash 4.3
+python 3.10.20 numpy 1.26.4 tree=new with=-
+== first: start; one arm stops at its wall limit, one could not start (full disk); both again; summary; archive.
+   bash 4.3.48(1)-release
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  start again while it waits: rc=2 STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for that job (no line) - when the accounting names its end, run th
+   ok  status while it waits: rc=0 STATUS state=PENDING job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  the job's exit code: 0
+   ok  status when it is over: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=8/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle-partial: rc=0 BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=8/9 record_faults=0 sha256=07c17a684fcddda9543c0aef4dcb01d217b306967446ab21995df1e8e468d7c8
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [2, 2]
+   ok  the unpacked folder says what the run folder says: True
+   ok  may run again / for the first time: {'R1': True, 'R9': True}
+   ok  rerun R1: rc=0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  rerun R9: rc=0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=1 (this arm only; the evaluator allowed it)
+   ok  job of R1: 0
+   ok  job of R9: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=2 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED rerun_sta
+   ok  summary: rc=0 SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=8fd75aeb145a58f166776156194603289362c371f2dc31b3699a011ef647ec96
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+python 3.10.20 with=- ways=first bad=0
+
+### bash 4.4
+python 3.10.20 numpy 1.26.4 tree=new with=-
+== first: start; one arm stops at its wall limit, one could not start (full disk); both again; summary; archive.
+   bash 4.4.20(1)-release
+   ok  block + check: rc=0 CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+   ok  start: rc=0 watch: watch -n 30 'squeue -u "$USER"; bash <run>/r3_run.sh status'
+   ok  start again while it waits: rc=2 STOP the launch (one per folder) was already submitted as job 700001, and this command got no end state for that job (no line) - when the accounting names its end, run th
+   ok  status while it waits: rc=0 STATUS state=PENDING job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+   ok  the job's exit code: 0
+   ok  status when it is over: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=8/9 reruns=0 summary=yes probe=LAUNCH_OK
+   ok  bundle-partial: rc=0 BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=8/9 record_faults=0 sha256=07c17a684fcddda9543c0aef4dcb01d217b306967446ab21995df1e8e468d7c8
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [2, 2]
+   ok  the unpacked folder says what the run folder says: True
+   ok  may run again / for the first time: {'R1': True, 'R9': True}
+   ok  rerun R1: rc=0 SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+   ok  rerun R9: rc=0 SUBMITTED_RERUN job_id=700003 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=1 (this arm only; the evaluator allowed it)
+   ok  job of R1: 0
+   ok  job of R9: 0
+   ok  status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=2 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED rerun_sta
+   ok  summary: rc=0 SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+   ok  bundle: rc=0 BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=06312bbfa208703f335785054a5f20486faf5e281190f050d7852eebbe052a17
+   ok  no owner's mark or private name in the archive: []
+   ok  --verify-out there, by the deployed copy and the repository's: [0, 0]
+   ok  the unpacked folder says what the run folder says: True
+   ok  verdict in the unpacked archive: 3B0_R3_PASS
+python 3.10.20 with=- ways=first bad=0

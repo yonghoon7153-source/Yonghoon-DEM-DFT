@@ -1,0 +1,11 @@
+### b2_gone.py --kind one
+tree=new kind=one: 729 simple commands, 134 places tried
+tree=new kind=one places=134 seconds=192 {'own folders left=0': 28, 'own folders left=1': 106, 'status:0 rerun:0': 88, 'status:0 rerun:2': 7, 'status:0 rerun:2 release:0': 17, 'status:0 rerun:2 release:0 rerun:0': 22}
+
+### b2_gone.py --kind nine
+tree=new kind=nine: 697 simple commands, 53 places tried
+tree=new kind=nine places=53 seconds=159 {'own folders left=0': 12, 'own folders left=1': 41, 'status:0 rerun-env:0': 34, 'status:0 rerun-env:2': 3, 'status:0 rerun-env:2 release:0': 7, 'status:0 rerun-env:2 release:0 rerun-env:0': 9}
+
+### b2_gone.py --kind launch
+tree=new kind=launch: 649 simple commands, 44 places tried
+tree=new kind=launch places=44 seconds=134 {'own folders left=0': 17, 'own folders left=1': 27, 'status:0 start:0': 19, 'status:0 start:2': 4, 'status:0 start:2 release:0': 8, 'status:0 start:2 release:0 start:0': 13}

@@ -1,0 +1,86 @@
+=== story 1: one arm stops at its wall limit, and gets its one rerun
+$ r3_run.sh check
+   rc 0: CHECK_OK run_dir_marker=OK workers=9 cpus=9 limit_s=128700
+      ok  rc 0
+$ r3_run.sh start --confirm-first-author-go --confirm-dft-notified --confirm-r2-hold-sealed
+   rc 0: SUBMITTED job_id=700001 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+      ok  rc 0
+$ r3_run.sh status
+   rc 0: STATUS state=PENDING job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+      ok  rc 0
+  job 700001: --run --mark <jobid.txt> --out <out> --workers 9 --limit-s 128700 --attempt 1 --arms all --line-end
+   ends with 0
+      ok  the job ends with 0
+      ok  nine arms, one mark in every attempt folder
+$ r3_run.sh status
+   rc 0: STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=0 summary=yes probe=LAUNCH_OK
+      ok  rc 0
+      ok  arms_done=9/9
+$ r3_run.sh start --confirm-first-author-go --confirm-dft-notified --confirm-r2-hold-sealed
+   rc 2: STOP a job id is already recorded in this folder and arms have started (one launch per folder) - use status / rerun
+      ok  rc 2
+$ r3_run.sh rerun --arm S3B0R3_C18_MU50_DT36_S404 --confirm-first-author-go --confirm-dft-notified
+   rc 2: STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+      ok  rc 2
+$ r3_run.sh rerun --arm S3B0R3_C48_MU50_DT48H_S404 --confirm-first-author-go --confirm-dft-notified
+   rc 0: SUBMITTED_RERUN job_id=700002 arm=S3B0R3_C48_MU50_DT48H_S404 attempt=2 (this arm only; the evaluator allowed it)
+      ok  rc 0
+  job 700002: --run --mark <rerun_S3B0R3_C48_MU50_DT48H_S404_attempt_2.jobid> --out <out> --workers 1 --limit-s 128700 --attempt 2 --arms S3B0R3_C48_MU50_DT48H_S404 --accounting <rerun_S3B0R3_C48_MU50_DT48H_S404_attempt_2.yQx4s87Mwx.accounting.txt> --line-end
+   ends with 0
+      ok  the rerun's job ends with 0
+$ r3_run.sh rerun --arm S3B0R3_C48_MU50_DT48H_S404 --confirm-first-author-go --confirm-dft-notified
+   rc 2: STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_None (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same command again when they do
+      ok  rc 2
+$ r3_run.sh status
+   rc 0: STATUS state=LEFT_QUEUE_ACCOUNTING_COMPLETED squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED summary=yes probe=LAUNCH_OK
+      ok  rc 0
+      ok  two submissions in all
+$ r3_run.sh summary
+   rc 0: SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+      ok  rc 0
+$ r3_run.sh bundle
+   rc 0: BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=845a9230e8496f851da015b1a97859c61d8334bca8842231df8c2f1d73b559ea
+      ok  rc 0
+      ok  the archive verifies and says PASS (synthetic numbers)
+$ r3_run.sh bundle-partial
+   rc 0: BUNDLED_PARTIAL file=r3_partial_receipt.tgz class=partial_or_unverified arms=9/9 record_faults=0 sha256=776824fec65c5a76972ddd1de27895c731bbca66c0953b0816a493dd65cd7fa1
+      ok  rc 0
+      ok  no temporary file or folder is left
+=== story 2: the node is lost with all nine arms, and the software environment is another one by now
+$ r3_run.sh start --confirm-first-author-go --confirm-dft-notified --confirm-r2-hold-sealed
+   rc 0: SUBMITTED job_id=700001 arms=9 workers=9 cpus=9 time=36:00:00 qos=cpu-60 (largest arms first)
+      ok  rc 0
+  job 700001: --run --mark <jobid.txt> --out <out> --workers 9 --limit-s 128700 --attempt 1 --arms all --line-end
+   ends with 1
+      ok  the job is lost
+      ok  nine start records, no receipt
+$ r3_run.sh status
+   rc 0: STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=0/9 reruns=0 summary=no probe=LAUNCH_OK
+      ok  rc 0
+$ r3_run.sh bundle
+   rc 2: STOP bundle content validation failed (incomplete:S3B0R3_C18_MU50_DT36_S404; incomplete:S3B0R3_C24_MU50_DT24H_S404; incomplete:S3B0R3_C36_MU50_DT36H_S404; incomplete:S3B0R3_C18_MU50_DT36H_S404; incomplete:S3B0R3_C24_MU50_DT24Q_S404; incomplete:S3B0R3_C36_MU50_DT36Q_S404) - use bundle-partial for recovery
+      ok  rc 2
+$ r3_run.sh rerun-env --reason synthetic_change --confirm-first-author-go --confirm-dft-notified --confirm-env-change
+   rc 0: SUBMITTED_ENV_CHANGE job_id=700002 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)
+      ok  rc 0
+  job 700002: --run --mark <rerun_env.jobid> --out <out> --workers 9 --limit-s 128700 --attempt 2 --arms all --env-change-reason synthetic_change --accounting <rerun_env.TH4EXShu2S.accounting.txt> --line-end
+   ends with 0
+      ok  the change's job ends with 0
+$ r3_run.sh rerun-env --reason synthetic_change --confirm-first-author-go --confirm-dft-notified --confirm-env-change
+   rc 2: STOP evaluator refused the environment change: ENV_CHANGE_REFUSED max_attempts_in_pin=2 reasons=AN_ARM_ALREADY_RAN_TWICE_IN_THIS_PIN (아홉 팔 환경 교체 불가 · 남은 TECH = 3B0_R3_TECH_HOLD),NOT_ONLY_FIRST_RUN:R1,NOT_ONLY_FIRST_RUN:R2,NOT_ONLY_FIRST_RUN:R3 - judged on the answers above; if they do not name the end of the first runs' job, run
+      ok  rc 2
+$ r3_run.sh status
+   rc 0: STATUS state=LEFT_QUEUE_ACCOUNTING_NODE_FAIL squeue_error=Invalid job id specified job=700001 arms_done=9/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_COMPLETED summary=yes probe=LAUNCH_OK
+      ok  rc 0
+      ok  the reason and the launch's end stand in the records: synthetic_change {'700001': 'NODE_FAIL'}
+      ok  two submissions in all
+$ r3_run.sh summary
+   rc 0: SUMMARY_WRITTEN file=r3_summary.json earlier_one=r3_summary.json.old_1
+      ok  rc 0
+$ r3_run.sh bundle
+   rc 0: BUNDLED file=r3_receipt.tgz class=verified_complete arms=9/9 record_faults=0 sha256=5e73f1cd7df2273517222e16f5c04874e3836678d87637cac072993a23f38b71
+      ok  rc 0
+      ok  the archive verifies and says PASS (synthetic numbers)
+      ok  no temporary file or folder is left, but those of the lost workers ['.attempt_1.reserve.0aa8eca2b0a19a64', '.attempt_1.reserve.136a771952771306', '.attempt_1.reserve.1b2de93f3a710ca6', '.attempt_1.reserve.3cfe947bbadb21d0', '.attempt_1.reserve.69b62e2a694be720', '.attempt_1.reserve.75240fdf793ea9bd', '.attempt_1.reserve.7fd260999f6ec1f1', '.attempt_1.reserve.d7106781eebe4f99', '.attempt_1.reserve.d977d1a609d2117a']
+=== everything as wanted
+rc 0

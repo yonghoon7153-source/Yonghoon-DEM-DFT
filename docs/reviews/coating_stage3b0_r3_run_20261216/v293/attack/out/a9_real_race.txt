@@ -1,0 +1,3 @@
+### a9_real_race.py
+tree=new rounds=28 jobs=3 errors=0.0 seconds=26 {"ARMS COMPUTED TWICE": 0, "arms computed once": 252, "job ended with 0": 84, "whole": 252}
+tree=new rounds=70 jobs=4 errors=0.05 seconds=60 {"ARMS COMPUTED TWICE": 0, "arms computed once": 610, "job ended with 0": 280, "name taken, nothing computed": 4, "own records, an ending is missing (its own error)": 145, "whole": 465}

@@ -1,0 +1,141 @@
+# 새 시험 일곱 (180-186) 을 고치지 않은 도구 · 실행기 (v2.9.2 · 도구 sha256 52b0b516… · 실행기 md5 b71e7c36…) 에 돌린 것 — 실패한 경우마다 첫 줄만
+# 'B is told late: an error' 두 경우 (184) 와 'only the number' · 'the row twice' · 'another job's row beside it' (181) 는 고치기 전에도 통과한다 = 대조
+
+## Python 3.10.20 · NumPy 1.26.4
+FAIL test_180_two_commands_with_the_same_process_number [status waits, the rerun goes on]
+     AssertionError: Tuples differ: (['700001', '700002'], {'status': 0, 'rerun': 0}) != (['700001'], {'status': 0, 'rerun': 2})
+FAIL test_180_two_commands_with_the_same_process_number [the rerun waits, status goes on]
+     AssertionError: Lists differ: [('job_accounting_history.txt', '2026-12-23T05:29:11Z 999123 TIMEOUT')] != []
+FAIL test_180_two_commands_with_the_same_process_number [no name in the runner is made from the process number alone]
+     AssertionError: Lists differ: ['SUBMIT_ACC="$RUN/.s3r3_submit_accounting[322 chars]$$"'] != []
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [another job's row]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a longer number]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a shorter number]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [more digits before it]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a step of the job]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [one of a job array]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [no number]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a blank before it]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [no column]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_182_every_submission_keeps_answers_of_its_own [one arm]
+     AssertionError: Lists differ: [['999123 TIMEOUT', '700001 CANCELLED'], ['999123 TIMEOUT', '700001 CANCELLED']] != [['999123 TIMEOUT'], ['999123 TIMEOUT', '700001 CANCELLED']]
+FAIL test_182_every_submission_keeps_answers_of_its_own [the nine-arm change]
+     AssertionError: Lists differ: [['999123 TIMEOUT', '700001 CANCELLED'], ['999123 TIMEOUT', '700001 CANCELLED']] != [['999123 TIMEOUT'], ['999123 TIMEOUT', '700001 CANCELLED']]
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the launch: cut, and the write reports an error]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the launch: cut without a word]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the launch: a folder of that name is in the way]
+     AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [one arm: cut, and the write reports an error]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [one arm: cut without a word]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [one arm: a folder of that name is in the way]
+     AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the nine-arm change: cut, and the write reports an error]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the nine-arm change: cut without a word]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the nine-arm change: a folder of that name is in the way]
+     AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+FAIL test_184_a_start_that_fails_leaves_another_workers_folder [B is told late: success]
+     AssertionError: 2 not less than or equal to 1 : computed by ['700003', '700002']: {'A': ('NOT_STARTED', '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed\n'), 'C': ('COMPLETE', '[START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425\n[DONE
+FAIL test_184_a_start_that_fails_leaves_another_workers_folder [B is told late: success, and its log is full]
+     AssertionError: {} != {'attempt_2': None, 'attempt_2/arm_receipt[267 chars]c69'}
+FAIL test_185_a_worker_looks_whose_folder_it_is [the folder was taken away by hand, and another worker has finished the attempt]
+     AssertionError: Tuples differ: (['700003', '700002'], 'COMPLETE') != (['700003'], 'NOT_STARTED')
+FAIL test_185_a_worker_looks_whose_folder_it_is [nothing in the folder can be read]
+     AssertionError: Tuples differ: (['700002'], 'COMPLETE') != ([], 'NOT_STARTED')
+FAIL test_186_a_line_that_was_cut_computes_nothing [the launch]
+     AssertionError: Tuples differ: (15, [('t "<tmp>/run/out" --wor[115 chars] 9)]) != (0, [])
+     -  [('t "<tmp>/run/out" --workers 9', 0, 9),
+FAIL test_186_a_line_that_was_cut_computes_nothing [one arm]
+     AssertionError: Tuples differ: (39, [('--workers 1 --limit-s 128700 --att[115 chars] 1)]) != (0, [])
+     -  [('--workers 1 --limit-s 128700 --attempt 2', 0, 9),
+FAIL test_186_a_line_that_was_cut_computes_nothing [the nine-arm change]
+     AssertionError: Tuples differ: (34, [('tempt 2 --arms all --env-change-re[115 chars] 9)]) != (0, [])
+     -  [('tempt 2 --arms all --env-change-reason s', 0, 9),
+FAIL test_186_a_line_that_was_cut_computes_nothing [by hand, without a word about the arms]
+     AssertionError: Tuples differ: (0, True) != (2, False)
+Ran 7 tests in 35.220s
+FAILED (failures=31)
+
+## Python 3.14.6 · NumPy 2.5.5
+FAIL test_180_two_commands_with_the_same_process_number [status waits, the rerun goes on]
+     AssertionError: Tuples differ: (['700001', '700002'], {'status': 0, 'rerun': 0}) != (['700001'], {'status': 0, 'rerun': 2})
+FAIL test_180_two_commands_with_the_same_process_number [the rerun waits, status goes on]
+     AssertionError: Lists differ: [('job_accounting_history.txt', '2026-12-23T05:29:47Z 999123 TIMEOUT')] != []
+FAIL test_180_two_commands_with_the_same_process_number [no name in the runner is made from the process number alone]
+     AssertionError: Lists differ: ['SUBMIT_ACC="$RUN/.s3r3_submit_accounting[322 chars]$$"'] != []
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [another job's row]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a longer number]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a shorter number]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [more digits before it]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a step of the job]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [one of a job array]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [no number]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [a blank before it]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_181_a_state_counts_only_with_the_number_that_was_asked_for [no column]
+     AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+FAIL test_182_every_submission_keeps_answers_of_its_own [one arm]
+     AssertionError: Lists differ: [['999123 TIMEOUT', '700001 CANCELLED'], ['999123 TIMEOUT', '700001 CANCELLED']] != [['999123 TIMEOUT'], ['999123 TIMEOUT', '700001 CANCELLED']]
+FAIL test_182_every_submission_keeps_answers_of_its_own [the nine-arm change]
+     AssertionError: Lists differ: [['999123 TIMEOUT', '700001 CANCELLED'], ['999123 TIMEOUT', '700001 CANCELLED']] != [['999123 TIMEOUT'], ['999123 TIMEOUT', '700001 CANCELLED']]
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the launch: cut, and the write reports an error]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the launch: cut without a word]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the launch: a folder of that name is in the way]
+     AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [one arm: cut, and the write reports an error]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [one arm: cut without a word]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [one arm: a folder of that name is in the way]
+     AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the nine-arm change: cut, and the write reports an error]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the nine-arm change: cut without a word]
+     AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+FAIL test_183_a_batch_file_that_is_not_whole_is_not_submitted [the nine-arm change: a folder of that name is in the way]
+     AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+FAIL test_184_a_start_that_fails_leaves_another_workers_folder [B is told late: success]
+     AssertionError: 2 not less than or equal to 1 : computed by ['700003', '700002']: {'A': ('NOT_STARTED', '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed\n'), 'C': ('COMPLETE', '[START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425\n[DONE
+FAIL test_184_a_start_that_fails_leaves_another_workers_folder [B is told late: success, and its log is full]
+     AssertionError: {} != {'attempt_2': None, 'attempt_2/arm_receipt[267 chars]b9a'}
+FAIL test_185_a_worker_looks_whose_folder_it_is [the folder was taken away by hand, and another worker has finished the attempt]
+     AssertionError: Tuples differ: (['700003', '700002'], 'COMPLETE') != (['700003'], 'NOT_STARTED')
+FAIL test_185_a_worker_looks_whose_folder_it_is [nothing in the folder can be read]
+     AssertionError: Tuples differ: (['700002'], 'COMPLETE') != ([], 'NOT_STARTED')
+FAIL test_186_a_line_that_was_cut_computes_nothing [the launch]
+     AssertionError: Tuples differ: (15, [('t "<tmp>/run/out" --wor[115 chars] 9)]) != (0, [])
+     -  [('t "<tmp>/run/out" --workers 9', 0, 9),
+FAIL test_186_a_line_that_was_cut_computes_nothing [one arm]
+     AssertionError: Tuples differ: (39, [('--workers 1 --limit-s 128700 --att[115 chars] 1)]) != (0, [])
+     -  [('--workers 1 --limit-s 128700 --attempt 2', 0, 9),
+FAIL test_186_a_line_that_was_cut_computes_nothing [the nine-arm change]
+     AssertionError: Tuples differ: (34, [('tempt 2 --arms all --env-change-re[115 chars] 9)]) != (0, [])
+     -  [('tempt 2 --arms all --env-change-reason s', 0, 9),
+FAIL test_186_a_line_that_was_cut_computes_nothing [by hand, without a word about the arms]
+     AssertionError: Tuples differ: (0, True) != (2, False)
+Ran 7 tests in 51.131s
+FAILED (failures=31)
+

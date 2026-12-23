@@ -1,0 +1,16 @@
+### d_block.py --tree new
+ok  generator --check: rc=0 CHECK_OK r3_block.txt md5=1528fe947654018f4eca9dc453d5aa8f pins=20
+ok  bangs in the block: 0
+ok  no tab, no carriage return
+ok  no control characters
+ok  first line = set +H
+ok  one quoted here-document, closed once
+    here-documents inside the runner that are expanded there (wanted): ['    done <<SHA_LIST', '    printf \'#\\041/bin/bash\\n\' > "$new" && cat >> "$new" <<SBATCH_EOF || rm -f "$new"']
+ok  longest line 481 bytes (a terminal takes 4095)
+ok  pasted into bash: the installed runner has the repository's bytes
+ok  and may be started
+ok  its check ran (rc 2): CHECK_STOP failures=3 - nothing launched
+ok  files written: ['coating_r3_20261216/.s3r3_stage_marker', 'coating_r3_20261216/r3_run.sh']
+ok  the gate asks for the repository's md5 1528fe947654018f4eca9dc453d5aa8f
+ok  a paste that lost 40 lines somewhere never starts the runner (0 started)
+tree=new bad=0

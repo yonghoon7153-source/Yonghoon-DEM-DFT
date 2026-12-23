@@ -1,0 +1,24 @@
+### b4_b6_folder.py --tree new
+== B4
+   another user, status: rc=2 STATUS state=ACCOUNTING_QUERY_FAILED_RC_126 squeue_error= job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+      1 lines on stderr; accounting now: '999123 TIMEOUT\n'
+   the owner, status: rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=0 summary=no probe=none
+      0 lines on stderr; accounting now: '999123 TIMEOUT\n'
+   mktemp fails: status rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error= job=999123 arms_done=8/ recorded=- | rerun rc=2 jobs=[] STOP this command could not make a folder of its own in <run> (no room or no permission there) - nothing was submitted | left []
+   mktemp gives a path that is no folder: status rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error= job=999123 arms_done=8/ recorded=- | rerun rc=2 jobs=[] STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judged on the answers above; if they do not nam | left []
+   mktemp gives one and the same existing folder: status rc=0 STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified recorded=['999123', 'TIMEOUT'] | rerun rc=0 jobs=['700001'] SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it) | left []
+== B7
+   check           rc=0 new names in the run folder: []
+   status          rc=0 new names in the run folder: []
+   summary         rc=0 new names in the run folder: []
+   bundle-partial  rc=0 new names in the run folder: ['r3_partial_receipt.tgz']
+   release         rc=0 new names in the run folder: []
+   nonsense        rc=2 new names in the run folder: []
+   rerun           rc=0 new names in the run folder: ['r3_rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.sbatch', 'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.1JlxcO3ISe.accounting.txt', 'rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.jobid']
+== B6
+   places=82 of 82
+     16  ok  rc=0 jobs=1 SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 
+     46  ok  rc=2 jobs=0 STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX
+      8  ok  rc=2 jobs=0 STOP the answers of this submission could not be stored
+      7  ok  rc=2 jobs=0 STOP the batch file r3_rerun_S3B0R3_C18_MU50_DT36_S404_attempt_2.sbatc
+      5  ok  rc=2 jobs=1 STOP job 700001 was submitted, but its number could not be recorded in

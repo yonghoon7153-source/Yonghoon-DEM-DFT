@@ -1,0 +1,428 @@
+# 두 창의 스크립트 — 고치기 전 (v2.9.2) 과 뒤 (v2.9.3 · 커밋 3b25d7164 의 파일 (도구 sha256 13ac6bc5… · 실행기 md5 1528fe94…))
+== account.py unchanged, v2.9.2, Python 3.10.20
+common_pid False serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+common_pid True serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 0 0 submissions ['700001', '700002']
+standin_starts 1 prior_in_record {'999123': 'TIMEOUT'} verdict 3B0_R3_PASS
+fresh {'999123': 'FAILED', '700002': 'COMPLETED', '700001': 'TIMEOUT'} verdict_after_clean_query 3B0_R3_PASS
+summary_rc 0 bundle_rc 0
+-- rc 0
+== account.py unchanged, v2.9.3, Python 3.10.20
+common_pid False serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+common_pid True serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+-- rc 0
+== edges.py unchanged, v2.9.2, Python 3.10.20
+control requested R7 runner 0 standin_starts 1 verdict 3B0_R3_PASS
+unknown requested R8 runner 2 standin_starts 0 verdict 3B0_R3_TECH_HOLD
+run_record_problems ['RUN_RECORD_ARM_ID']
+registered requested R8 runner 0 standin_starts 1 verdict 3B0_R3_TECH_HOLD
+stop_after_mv False old_rc 2 active 700002 aside None status 0 seen TIMEOUT rerun 0 partial 0
+stop_after_mv True old_rc -9 active None aside 700002 status 0 seen None rerun 2 partial 0
+-- rc 0
+== edges.py unchanged, v2.9.3, Python 3.10.20
+control requested R7 runner 0 standin_starts 1 verdict 3B0_R3_PASS
+unknown requested R8 runner 2 standin_starts 0 verdict 3B0_R3_TECH_HOLD
+run_record_problems ['RUN_RECORD_ARM_ID']
+registered requested R8 runner 0 standin_starts 1 verdict 3B0_R3_TECH_HOLD
+stop_after_mv False old_rc 2 active 700002 aside None status 0 seen TIMEOUT rerun 0 partial 0
+stop_after_mv True old_rc -9 active None aside 700002 status 0 seen None rerun 2 partial 0
+-- rc 0
+== overlap.py unchanged, v2.9.2, Python 3.10.20
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_TECH_HOLD
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== overlap.py unchanged, v2.9.3, Python 3.10.20
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 94, in <module>
+    trial(err,full)
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 86, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+AssertionError: STOP this line is not whole (--run needs --arms, and with --mark the last word --line-end) - nothing was computed
+
+-- rc 1
+== overlap.py unchanged, --line-end added to its lines (originals.py), v2.9.3, Python 3.10.20
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/coating_stage3b0_r3_run_20261216/v293/evidence/scripts/originals.py", line 27, in <module>
+    runpy.run_path(str(script), run_name="__main__")
+  File "<python>/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "<python>/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "<python>/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 94, in <module>
+    trial(err,full)
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 86, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+AssertionError: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
+[DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
+R3_RUN_DONE arms=1 attempt=2 receipts=1 workers_done=1
+
+-- rc 1
+== codex_overlap.py (the same story for both versions), v2.9.2, Python 3.10.20
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_TECH_HOLD
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== codex_overlap.py (the same story for both versions), v2.9.3, Python 3.10.20
+EEXIST B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== undo.py unchanged, v2.9.2, Python 3.10.20
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== undo.py unchanged, v2.9.3, Python 3.10.20
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 92, in <module>
+    trial(err,full)
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 84, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+AssertionError: STOP this line is not whole (--run needs --arms, and with --mark the last word --line-end) - nothing was computed
+
+-- rc 1
+== undo.py unchanged, --line-end added to its lines (originals.py), v2.9.3, Python 3.10.20
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/coating_stage3b0_r3_run_20261216/v293/evidence/scripts/originals.py", line 27, in <module>
+    runpy.run_path(str(script), run_name="__main__")
+  File "<python>/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "<python>/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "<python>/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 92, in <module>
+    trial(err,full)
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 84, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+AssertionError: _DT24Q_S404 attempt=2 cells=24 seed=404 nu=1/4 steps=140425
+[DONE] S3B0R3_C24_MU50_DT24Q_S404 attempt=2 status=COMPLETE
+[START] S3B0R3_C24_MU50_DT24H_S404 attempt=2 cells=24 seed=404 nu=1/2 steps=70213
+[DONE] S3B0R3_C24_MU50_DT24H_S404 attempt=2 status=COMPLETE
+[START] S3B0R3_C18_MU50_DT36H_S404 attempt=2 cells=18 seed=404 nu=1/4 steps=105319
+[DONE] S3B0R3_C18_MU50_DT36H_S404 attempt=2 status=COMPLETE
+[START] S3B0R3_C18_MU50_DT36_S404 attempt=2 cells=18 seed=404 nu=1/2 steps=52660
+[DONE] S3B0R3_C18_MU50_DT36_S404 attempt=2 status=COMPLETE
+R3_RUN_DONE arms=9 attempt=2 receipts=9 workers_done=9
+
+-- rc 1
+== codex_undo.py (the same story for both versions), v2.9.2, Python 3.10.20
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== codex_undo.py (the same story for both versions), v2.9.3, Python 3.10.20
+EEXIST B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== account.py unchanged, v2.9.2, Python 3.14.6
+common_pid False serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+common_pid True serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 0 0 submissions ['700001', '700002']
+standin_starts 1 prior_in_record {'999123': 'TIMEOUT'} verdict 3B0_R3_PASS
+fresh {'999123': 'FAILED', '700002': 'COMPLETED', '700001': 'TIMEOUT'} verdict_after_clean_query 3B0_R3_PASS
+summary_rc 0 bundle_rc 0
+-- rc 0
+== account.py unchanged, v2.9.3, Python 3.14.6
+common_pid False serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+common_pid True serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+-- rc 0
+== edges.py unchanged, v2.9.2, Python 3.14.6
+control requested R7 runner 0 standin_starts 1 verdict 3B0_R3_PASS
+unknown requested R8 runner 2 standin_starts 0 verdict 3B0_R3_TECH_HOLD
+run_record_problems ['RUN_RECORD_ARM_ID']
+registered requested R8 runner 0 standin_starts 1 verdict 3B0_R3_TECH_HOLD
+stop_after_mv False old_rc 2 active 700002 aside None status 0 seen TIMEOUT rerun 0 partial 0
+stop_after_mv True old_rc -9 active None aside 700002 status 0 seen None rerun 2 partial 0
+-- rc 0
+== edges.py unchanged, v2.9.3, Python 3.14.6
+control requested R7 runner 0 standin_starts 1 verdict 3B0_R3_PASS
+unknown requested R8 runner 2 standin_starts 0 verdict 3B0_R3_TECH_HOLD
+run_record_problems ['RUN_RECORD_ARM_ID']
+registered requested R8 runner 0 standin_starts 1 verdict 3B0_R3_TECH_HOLD
+stop_after_mv False old_rc 2 active 700002 aside None status 0 seen TIMEOUT rerun 0 partial 0
+stop_after_mv True old_rc -9 active None aside 700002 status 0 seen None rerun 2 partial 0
+-- rc 0
+== overlap.py unchanged, v2.9.2, Python 3.14.6
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_TECH_HOLD
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== overlap.py unchanged, v2.9.3, Python 3.14.6
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 94, in <module>
+    trial(err,full)
+    ~~~~~^^^^^^^^^^
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 86, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+           ^^^^^^^^^^^^^^^
+AssertionError: STOP this line is not whole (--run needs --arms, and with --mark the last word --line-end) - nothing was computed
+
+-- rc 1
+== overlap.py unchanged, --line-end added to its lines (originals.py), v2.9.3, Python 3.14.6
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/coating_stage3b0_r3_run_20261216/v293/evidence/scripts/originals.py", line 27, in <module>
+    runpy.run_path(str(script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 94, in <module>
+    trial(err,full)
+    ~~~~~^^^^^^^^^^
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/overlap.py", line 86, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+           ^^^^^^^^^^^^^^^
+AssertionError: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
+[DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
+R3_RUN_DONE arms=1 attempt=2 receipts=1 workers_done=1
+
+-- rc 1
+== codex_overlap.py (the same story for both versions), v2.9.2, Python 3.14.6
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_TECH_HOLD
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== codex_overlap.py (the same story for both versions), v2.9.3, Python 3.14.6
+EEXIST B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== undo.py unchanged, v2.9.2, Python 3.14.6
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== undo.py unchanged, v2.9.3, Python 3.14.6
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 92, in <module>
+    trial(err,full)
+    ~~~~~^^^^^^^^^^
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 84, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+           ^^^^^^^^^^^^^^^
+AssertionError: STOP this line is not whole (--run needs --arms, and with --mark the last word --line-end) - nothing was computed
+
+-- rc 1
+== undo.py unchanged, --line-end added to its lines (originals.py), v2.9.3, Python 3.14.6
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/coating_stage3b0_r3_run_20261216/v293/evidence/scripts/originals.py", line 27, in <module>
+    runpy.run_path(str(script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 92, in <module>
+    trial(err,full)
+    ~~~~~^^^^^^^^^^
+  File "<tree>/docs/reviews/codex_coat3b0r3_tool_v291_evidence_20261222/undo.py", line 84, in trial
+    assert rc == 0 and log, s.getvalue()[-600:]
+           ^^^^^^^^^^^^^^^
+AssertionError: _DT24Q_S404 attempt=2 cells=24 seed=404 nu=1/4 steps=140425
+[DONE] S3B0R3_C24_MU50_DT24Q_S404 attempt=2 status=COMPLETE
+[START] S3B0R3_C24_MU50_DT24H_S404 attempt=2 cells=24 seed=404 nu=1/2 steps=70213
+[DONE] S3B0R3_C24_MU50_DT24H_S404 attempt=2 status=COMPLETE
+[START] S3B0R3_C18_MU50_DT36H_S404 attempt=2 cells=18 seed=404 nu=1/4 steps=105319
+[DONE] S3B0R3_C18_MU50_DT36H_S404 attempt=2 status=COMPLETE
+[START] S3B0R3_C18_MU50_DT36_S404 attempt=2 cells=18 seed=404 nu=1/2 steps=52660
+[DONE] S3B0R3_C18_MU50_DT36_S404 attempt=2 status=COMPLETE
+R3_RUN_DONE arms=9 attempt=2 receipts=9 workers_done=9
+
+-- rc 1
+== codex_undo.py (the same story for both versions), v2.9.2, Python 3.14.6
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, True], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== codex_undo.py (the same story for both versions), v2.9.3, Python 3.14.6
+EEXIST B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full True B_mark 800001 [['A_undo', 'mark', 'B_dir_survives', True], ['A', 0, True]]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD
+-- rc 0
+== verify_coat3b0r3_v291.py unchanged, v2.9.2, Python 3.14.6
+=== [SECTION 1] Target Fingerprints, Block Check, and Frozen Assets ===
+  scripts/coating_mpm_stage3b0_r3.py: lines=6211 bytes=337979 sha256=52b0b5169a20770c4e24c28ff9006b9f71b65b18e0f233f04f19105ffdfcfe04
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh: lines=1252 bytes=52732 sha256=116d81d6d5e636d401947343a6fa448a20bfe0c268f4412de12c85fb807f2ebe
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt: lines=1260 bytes=53431 sha256=a980b11eb566dd0fa321120a0694afc9e9633096fac17e6a474248987cd4efa0
+  scripts/test_coating_mpm_stage3b0_r3.py: lines=12631 bytes=828033 sha256=ce55e0ee259eca5bd1c2a7dfdb622f1b61615114fb4efefaae6d0052e6027ae3
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md: lines=58 bytes=14586 sha256=d171e3351b9e2d8f01728ef92d3836ab50cfc9f3785de752eda4615b69c142d5
+  docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md: lines=533 bytes=150765 sha256=e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md: lines=33 bytes=4737 sha256=b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227
+  r3_run.sh_md5=b71e7c36270dcfeedcde5d41b873cf3b block_check_rc=0 block_check_out=CHECK_OK r3_block.txt md5=b71e7c36270dcfeedcde5d41b873cf3b pins=20
+  locked_upstream_ok=True errs=0 frozen_pins_ok=True errs=0
+
+=== [SECTION 2] Q1 Direct Closure Verification (agy v2.8: R3V8A-P101..P301) ===
+  R3V8A-P101: 2A=OTHER_ARM_RECORDS_NOT_CLEAN(probs=1) 2B1=OTHER_ARM_RECORDS_NOT_CLEAN 2B2=OTHER_ARM_RECORDS_NOT_CLEAN 2C=(ref=OTHER_ARM_RECORDS_NOT_CLEAN,rsh_rc=2,sbatch=0) 2D=OTHER_ARM_RECORDS_NOT_CLEAN 2E=OTHER_ARM_RECORDS_NOT_CLEAN 2F=UNEXPECTED_ARM_FOLDER
+  R3V8A-P102: default_start_method=forkserver cx_common_uses_fork=True v27_arm_9workers=(rc=0,receipts=9,real_engine_calls=0)
+  R3V8A-P201: a1_job_states={} verdict=3B0_R3_TECH_HOLD env_change_allowed=False
+  R3V8A-P202: rc=2 stderr_len=0 pass=False errors=['summary_unreadable:JSONDecodeError']
+  R3V8A-P203: rc1=0 has_no_record=True src_rerun=False(OLDER_PIN_NOT_VERIFIED) res_rerun=False(OLDER_PIN_NOT_VERIFIED) verdict_eq=True rebundle_rc=0 rebundle_bytes_eq=True
+  R3V8A-P301: rsh_rc=2 has_rc2=True has_rc0=False
+
+=== [SECTION 3] Q1 Direct Closure Verification (CA29-01..08 & CK291-01..02) ===
+  CA29-01_03_claim: empty_claimed=True dup_refused=True no_job_refused=True garb_before=None garb_claimed=True garb_after=700003
+  CA29-01_lost_launch: job_rc=0 marker_now=700001 release_rc=0 release_line=RELEASED the open submission was made: job 700001 bundle_rc=0 bundle_ok=True
+  CA29-04_just_starting: open_hash_is_just_starting=True sibling_wait_rc=0 r9_receipt=True
+  CA29-05_07_undo: none_empty=(left=[],exists=False) none_nonempty=(left=[],kept=True) made_true_order=[('unlink', '.attempt_1.reserve.z'), ('unlink', 'attempt_1.record_hashes.json'), ('rmtree', 'attempt_1')]
+  CA29-08: shown_name=copy_2026.12.22_of_R1 ro_dir=(rc=2,no_longer_count=True) ro_file=(rc=2,still_stand=True)
+  CK291-01: first_start_rc=0 second_start_rc=2 jobid_kept=700001 over_files=0 rerun_after_rc=0
+  CK291-02: node2_rc=0 node1_rc=2 jobid_kept=700002 over_700001=700001 late_job_rcs=[2] out_unchanged=True rerun_700002_rc=0
+
+=== [SECTION 4] Q2/Q3 Stress & New Findings Direct Reproductions ===
+  Q2_json_strict: bad={'1e400': 'REJECTED', '-1e400': 'REJECTED', '2**63': 'REJECTED', '-2**63-1': 'REJECTED', '5000_digits': 'REJECTED'} int64_bounds_ok=True pinned_jsons_ok=True
+  R3V291A-P201: a_ro_sbatch_rc=0(sbatch_calls=1) b_cut_rerun_R1=(submit_rc=0,job_rc=0,computed_arms=9/9) c_cut_env_reason=(job_rc=0,verdict=3B0_R3_PASS,reason=upg)
+  R3V291A-P301_clean_job_id: plain_2lines=(rc=1,out=) cluster_2lines=(rc=0,out=700001)
+  R3V291A-P302_concurrent_rerun_env: rerun_rc=0 rerun_env_rc=0 queued_jobs=['700001', '700002'] mixed_eval_verdict=3B0_R3_TECH_HOLD
+-- rc 0
+== verify_coat3b0r3_v291.py unchanged, v2.9.3, Python 3.14.6
+=== [SECTION 1] Target Fingerprints, Block Check, and Frozen Assets ===
+  scripts/coating_mpm_stage3b0_r3.py: lines=6256 bytes=340723 sha256=13ac6bc56788e63c8993b927fe9f05a082ab812f2f581ae2b59e1bea46fbbedb
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh: lines=1280 bytes=54710 sha256=3b240b024dde966da61da825ff9cff392f4a8eb3934737252133d04943af105d
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt: lines=1288 bytes=55409 sha256=d02bde4e681b63657d35e126444b2551f8984a38c2a4210f9b88b10fb9cf8df6
+  scripts/test_coating_mpm_stage3b0_r3.py: lines=13210 bytes=866971 sha256=4e54f64105848153f6cc4bdb384ab9190835c4b838c3efb89ff45e2126a93d4a
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md: lines=58 bytes=14586 sha256=d171e3351b9e2d8f01728ef92d3836ab50cfc9f3785de752eda4615b69c142d5
+  docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md: lines=533 bytes=150765 sha256=e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md: lines=33 bytes=4737 sha256=b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227
+  r3_run.sh_md5=1528fe947654018f4eca9dc453d5aa8f block_check_rc=0 block_check_out=CHECK_OK r3_block.txt md5=1528fe947654018f4eca9dc453d5aa8f pins=20
+  locked_upstream_ok=True errs=0 frozen_pins_ok=True errs=0
+
+=== [SECTION 2] Q1 Direct Closure Verification (agy v2.8: R3V8A-P101..P301) ===
+  R3V8A-P101: 2A=OTHER_ARM_RECORDS_NOT_CLEAN(probs=1) 2B1=OTHER_ARM_RECORDS_NOT_CLEAN 2B2=OTHER_ARM_RECORDS_NOT_CLEAN 2C=(ref=OTHER_ARM_RECORDS_NOT_CLEAN,rsh_rc=2,sbatch=0) 2D=OTHER_ARM_RECORDS_NOT_CLEAN 2E=OTHER_ARM_RECORDS_NOT_CLEAN 2F=UNEXPECTED_ARM_FOLDER
+  R3V8A-P102: default_start_method=forkserver cx_common_uses_fork=True v27_arm_9workers=(rc=0,receipts=9,real_engine_calls=0)
+  R3V8A-P201: a1_job_states={} verdict=3B0_R3_TECH_HOLD env_change_allowed=False
+  R3V8A-P202: rc=2 stderr_len=0 pass=False errors=['summary_unreadable:JSONDecodeError']
+  R3V8A-P203: rc1=0 has_no_record=True src_rerun=False(OLDER_PIN_NOT_VERIFIED) res_rerun=False(OLDER_PIN_NOT_VERIFIED) verdict_eq=True rebundle_rc=0 rebundle_bytes_eq=True
+  R3V8A-P301: rsh_rc=2 has_rc2=True has_rc0=False
+
+=== [SECTION 3] Q1 Direct Closure Verification (CA29-01..08 & CK291-01..02) ===
+  CA29-01_03_claim: empty_claimed=True dup_refused=True no_job_refused=True garb_before=None garb_claimed=True garb_after=700003
+  CA29-01_lost_launch: job_rc=2 marker_now=None release_rc=0 release_line=RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again bundle_rc=2 bundle_ok=False
+  CA29-04_just_starting: open_hash_is_just_starting=True sibling_wait_rc=0 r9_receipt=True
+Traceback (most recent call last):
+  File "<tree>/docs/reviews/agy_coat3b0r3_tool_v291_evidence_20261222/verify_coat3b0r3_v291.py", line 598, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<tree>/docs/reviews/agy_coat3b0r3_tool_v291_evidence_20261222/verify_coat3b0r3_v291.py", line 357, in main
+    l_emp, r_emp = drv._undo_start(d_emp, res_emp, None)
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<tree>/scripts/coating_mpm_stage3b0_r3.py", line 5878, in _undo_start
+    note, gone = record_hashes_path(at_dir), own.with_name(f"{own.name}.gone")
+                                             ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'with_name'
+-- rc 1
+== verify_coat3b0r3_v291.py unchanged, the third argument of _undo_start translated (originals.py), v2.9.3, Python 3.14.6
+=== [SECTION 1] Target Fingerprints, Block Check, and Frozen Assets ===
+  scripts/coating_mpm_stage3b0_r3.py: lines=6256 bytes=340723 sha256=13ac6bc56788e63c8993b927fe9f05a082ab812f2f581ae2b59e1bea46fbbedb
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh: lines=1280 bytes=54710 sha256=3b240b024dde966da61da825ff9cff392f4a8eb3934737252133d04943af105d
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt: lines=1288 bytes=55409 sha256=d02bde4e681b63657d35e126444b2551f8984a38c2a4210f9b88b10fb9cf8df6
+  scripts/test_coating_mpm_stage3b0_r3.py: lines=13210 bytes=866971 sha256=4e54f64105848153f6cc4bdb384ab9190835c4b838c3efb89ff45e2126a93d4a
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md: lines=58 bytes=14586 sha256=d171e3351b9e2d8f01728ef92d3836ab50cfc9f3785de752eda4615b69c142d5
+  docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md: lines=533 bytes=150765 sha256=e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md: lines=33 bytes=4737 sha256=b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227
+  r3_run.sh_md5=1528fe947654018f4eca9dc453d5aa8f block_check_rc=0 block_check_out=CHECK_OK r3_block.txt md5=1528fe947654018f4eca9dc453d5aa8f pins=20
+  locked_upstream_ok=True errs=0 frozen_pins_ok=True errs=0
+
+=== [SECTION 2] Q1 Direct Closure Verification (agy v2.8: R3V8A-P101..P301) ===
+  R3V8A-P101: 2A=OTHER_ARM_RECORDS_NOT_CLEAN(probs=1) 2B1=OTHER_ARM_RECORDS_NOT_CLEAN 2B2=OTHER_ARM_RECORDS_NOT_CLEAN 2C=(ref=OTHER_ARM_RECORDS_NOT_CLEAN,rsh_rc=2,sbatch=0) 2D=OTHER_ARM_RECORDS_NOT_CLEAN 2E=OTHER_ARM_RECORDS_NOT_CLEAN 2F=UNEXPECTED_ARM_FOLDER
+  R3V8A-P102: default_start_method=forkserver cx_common_uses_fork=True v27_arm_9workers=(rc=0,receipts=9,real_engine_calls=0)
+  R3V8A-P201: a1_job_states={} verdict=3B0_R3_TECH_HOLD env_change_allowed=False
+  R3V8A-P202: rc=2 stderr_len=0 pass=False errors=['summary_unreadable:JSONDecodeError']
+  R3V8A-P203: rc1=0 has_no_record=True src_rerun=False(OLDER_PIN_NOT_VERIFIED) res_rerun=False(OLDER_PIN_NOT_VERIFIED) verdict_eq=True rebundle_rc=0 rebundle_bytes_eq=True
+  R3V8A-P301: rsh_rc=2 has_rc2=True has_rc0=False
+
+=== [SECTION 3] Q1 Direct Closure Verification (CA29-01..08 & CK291-01..02) ===
+  CA29-01_03_claim: empty_claimed=True dup_refused=True no_job_refused=True garb_before=None garb_claimed=True garb_after=700003
+  CA29-01_lost_launch: job_rc=2 marker_now=None release_rc=0 release_line=RELEASED no job of this submission is in the queue and none has started here, so nothing was computed - the same command may be given again bundle_rc=2 bundle_ok=False
+  CA29-04_just_starting: open_hash_is_just_starting=True sibling_wait_rc=0 r9_receipt=True
+  CA29-05_07_undo: none_empty=(left=[],exists=True) none_nonempty=(left=[],kept=True) made_true_order=[('unlink', '.attempt_1.reserve.z')]
+  CA29-08: shown_name=copy_2026.12.22_of_R1 ro_dir=(rc=2,no_longer_count=True) ro_file=(rc=2,still_stand=True)
+  CK291-01: first_start_rc=0 second_start_rc=2 jobid_kept=700001 over_files=0 rerun_after_rc=0
+  CK291-02: node2_rc=0 node1_rc=2 jobid_kept=700002 over_700001=700001 late_job_rcs=[2] out_unchanged=True rerun_700002_rc=0
+
+=== [SECTION 4] Q2/Q3 Stress & New Findings Direct Reproductions ===
+  Q2_json_strict: bad={'1e400': 'REJECTED', '-1e400': 'REJECTED', '2**63': 'REJECTED', '-2**63-1': 'REJECTED', '5000_digits': 'REJECTED'} int64_bounds_ok=True pinned_jsons_ok=True
+  R3V291A-P201: a_ro_sbatch_rc=0(sbatch_calls=1) b_cut_rerun_R1=(submit_rc=0,job_rc=2,computed_arms=0/9) c_cut_env_reason=(job_rc=2,verdict=3B0_R3_TECH_HOLD,reason=None)
+  R3V291A-P301_clean_job_id: plain_2lines=(rc=1,out=) cluster_2lines=(rc=0,out=700001)
+  R3V291A-P302_concurrent_rerun_env: rerun_rc=0 rerun_env_rc=0 queued_jobs=['700001', '700002'] mixed_eval_verdict=3B0_R3_TECH_HOLD
+-- rc 0
+== agy_verify_v293.py (three places changed, see its head), v2.9.3, Python 3.14.6
+=== [SECTION 1] Target Fingerprints, Block Check, and Frozen Assets ===
+  scripts/coating_mpm_stage3b0_r3.py: lines=6256 bytes=340723 sha256=13ac6bc56788e63c8993b927fe9f05a082ab812f2f581ae2b59e1bea46fbbedb
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh: lines=1280 bytes=54710 sha256=3b240b024dde966da61da825ff9cff392f4a8eb3934737252133d04943af105d
+  docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt: lines=1288 bytes=55409 sha256=d02bde4e681b63657d35e126444b2551f8984a38c2a4210f9b88b10fb9cf8df6
+  scripts/test_coating_mpm_stage3b0_r3.py: lines=13210 bytes=866971 sha256=4e54f64105848153f6cc4bdb384ab9190835c4b838c3efb89ff45e2126a93d4a
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v27_20261222.md: lines=58 bytes=14586 sha256=d171e3351b9e2d8f01728ef92d3836ab50cfc9f3785de752eda4615b69c142d5
+  docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md: lines=533 bytes=150765 sha256=e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039
+  docs/reviews/coating_stage3b0_r3_registration_addendum_v25_20261221.md: lines=33 bytes=4737 sha256=b8978be7bb61f85fce7fc48264589cf4be563368385b49d90cd64a674c53e227
+  r3_run.sh_md5=1528fe947654018f4eca9dc453d5aa8f block_check_rc=0 block_check_out=CHECK_OK r3_block.txt md5=1528fe947654018f4eca9dc453d5aa8f pins=20
+  locked_upstream_ok=True errs=0 frozen_pins_ok=True errs=0
+
+=== [SECTION 2] Q1 Direct Closure Verification (agy v2.8: R3V8A-P101..P301) ===
+  R3V8A-P101: 2A=OTHER_ARM_RECORDS_NOT_CLEAN(probs=1) 2B1=OTHER_ARM_RECORDS_NOT_CLEAN 2B2=OTHER_ARM_RECORDS_NOT_CLEAN 2C=(ref=OTHER_ARM_RECORDS_NOT_CLEAN,rsh_rc=2,sbatch=0) 2D=OTHER_ARM_RECORDS_NOT_CLEAN 2E=OTHER_ARM_RECORDS_NOT_CLEAN 2F=UNEXPECTED_ARM_FOLDER
+  R3V8A-P102: default_start_method=forkserver cx_common_uses_fork=True v27_arm_9workers=(rc=0,receipts=9,real_engine_calls=0)
+  R3V8A-P201: a1_job_states={} verdict=3B0_R3_TECH_HOLD env_change_allowed=False
+  R3V8A-P202: rc=2 stderr_len=0 pass=False errors=['summary_unreadable:JSONDecodeError']
+  R3V8A-P203: rc1=0 has_no_record=True src_rerun=False(OLDER_PIN_NOT_VERIFIED) res_rerun=False(OLDER_PIN_NOT_VERIFIED) verdict_eq=True rebundle_rc=0 rebundle_bytes_eq=True
+  R3V8A-P301: rsh_rc=2 has_rc2=True has_rc0=False
+
+=== [SECTION 3] Q1 Direct Closure Verification (CA29-01..08 & CK291-01..02) ===
+  CA29-01_03_claim: empty_claimed=True dup_refused=True no_job_refused=True garb_before=None garb_claimed=True garb_after=700003
+  CA29-01_lost_launch: job_rc=0 marker_now=700001 release_rc=0 release_line=RELEASED the open submission was made: job 700001 bundle_rc=0 bundle_ok=True
+  CA29-04_just_starting: open_hash_is_just_starting=True sibling_wait_rc=0 r9_receipt=True
+  CA29-05_07_undo: none_empty=(left=[],exists=True) none_nonempty=(left=[],kept=True) made_true_order=[('unlink', '.attempt_1.reserve.z'), ('unlink', 'attempt_1.record_hashes.json'), ('rename', 'attempt_1', '.attempt_1.own.z.gone'), ('rmtree', '.attempt_1.own.z.gone')]
+  CA29-08: shown_name=copy_2026.12.22_of_R1 ro_dir=(rc=2,no_longer_count=True) ro_file=(rc=2,still_stand=True)
+  CK291-01: first_start_rc=0 second_start_rc=2 jobid_kept=700001 over_files=0 rerun_after_rc=0
+  CK291-02: node2_rc=0 node1_rc=2 jobid_kept=700002 over_700001=700001 late_job_rcs=[2] out_unchanged=True rerun_700002_rc=0
+
+=== [SECTION 4] Q2/Q3 Stress & New Findings Direct Reproductions ===
+  Q2_json_strict: bad={'1e400': 'REJECTED', '-1e400': 'REJECTED', '2**63': 'REJECTED', '-2**63-1': 'REJECTED', '5000_digits': 'REJECTED'} int64_bounds_ok=True pinned_jsons_ok=True
+  R3V291A-P201: a_ro_sbatch_rc=0(sbatch_calls=1,stale_file_submitted=False) b_cut_rerun_R1=(submit_rc=0,job_rc=2,computed_arms=0/9) c_cut_env_reason=(job_rc=2,verdict=3B0_R3_TECH_HOLD,reason=None)
+  R3V291A-P301_clean_job_id: plain_2lines=(rc=1,out=) cluster_2lines=(rc=0,out=700001)
+  R3V291A-P302_concurrent_rerun_env: rerun_rc=0 rerun_env_rc=0 queued_jobs=['700001', '700002'] mixed_eval_verdict=3B0_R3_TECH_HOLD
+-- rc 0
