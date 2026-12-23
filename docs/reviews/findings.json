@@ -32670,162 +32670,242 @@
   {
    "id": "MXRQC-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id cec82cd8c375 · 반입 801764018)",
    "opened_in": "docs/reviews/codex_review_mxd3_expreq_20261223.md",
    "title": "A (Hausner 비 · 안식각) 로 우리 분말의 자리 하나를 정한다고 읽힌다 — 두 시험은 정해 둔 조건 아래 함께 맞는 후보를 남길 뿐이다 (판정문 표기 MXD3-P101)",
-   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침"
+   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQC-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id cec82cd8c375 · 반입 801764018)",
    "opened_in": "docs/reviews/codex_review_mxd3_expreq_20261223.md",
    "title": "B 의 측정비를 0.56 과 견주어 힘의 우열을 정한다 — 0.56 은 같은 곡률로 환산한 비라 상대면의 곡률 · 거칠기를 정하지 않으면 행이 뒤집힌다 (판정문 표기 MXD3-P102)",
-   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침"
+   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQC-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id cec82cd8c375 · 반입 801764018)",
    "opened_in": "docs/reviews/codex_review_mxd3_expreq_20261223.md",
    "title": "시드 하나와 비코팅면만으로 다음 연구 방향을 고른다 (§3 의 표 · 16 · 32 행) (판정문 표기 MXD3-P103)",
-   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침"
+   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id cec82cd8c375 · 반입 801764018)",
    "opened_in": "docs/reviews/codex_review_mxd3_expreq_20261223.md",
    "title": "21 배의 세 시드 문장에 평균과 구간 · 재개한 세 팔 · 회수 시점 예외가 빠졌다 (판정문 표기 MXD3-P201)",
-   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침"
+   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQC-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id cec82cd8c375 · 반입 801764018)",
    "opened_in": "docs/reviews/codex_review_mxd3_expreq_20261223.md",
    "title": "그림만 보아서는 보정 전 · 한 배치 · 함께 바뀌는 힘 · 겹침 미확인을 알 수 없다 (판정문 표기 MXD3-P202)",
-   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침"
+   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQC-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id cec82cd8c375 · 반입 801764018)",
    "opened_in": "docs/reviews/codex_review_mxd3_expreq_20261223.md",
    "title": "덩어리에 남아 있다는 말이 같은 알갱이의 체류로 읽히고 두 지표가 겹쳐 세는 것을 말하지 않는다 (판정문 표기 MXD3-P203)",
-   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침"
+   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQC-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id cec82cd8c375 · 반입 801764018)",
    "opened_in": "docs/reviews/codex_review_mxd3_expreq_20261223.md",
    "title": "승인하실 분이 무엇을 승인하는지 첫 문단에서 드러나지 않는다 (판정문 표기 MXD3-P301)",
-   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침"
+   "note": "고칠 글 = 판정문의 교체 문안 · agy 판정이 오면 함께 고침",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "AFM 시료의 곡률 · 거칠기를 정하지 않아 측정비와 접착일 비가 섞이고 판정이 뒤집힐 수 있다 (판정문 표기 MXD3EXA-P101)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "요구한 정밀도와 갈림 값이 맞지 않고, 코팅 표면과 중간값의 갈래가 없다 (판정문 표기 MXD3EXA-P102)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "A 로 마찰이 갈리고 자리가 하나로 정해진다고 적었다 (판정문 표기 MXD3EXA-P103)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "A 를 먼저 열어 보고 B 를 정하면 맹검이 깨진다 (판정문 표기 MXD3EXA-P201)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "그림의 21 배 (한 번) 와 §4 의 21 배 (세 번) 를 구별하지 않는다 (판정문 표기 MXD3EXA-P202)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "모형 입자의 크기 · 겹침 미확인 · 계산에 없는 것의 한정이 빠졌다 (판정문 표기 MXD3EXA-P203)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "표면 에너지로 바꾸는 가정과 탐침의 눌림 · 오염 확인이 빠졌다 (판정문 표기 MXD3EXA-P204)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "그림만 떼면 보정 전 · 한 번 계산임을 알 수 없고, 한글 글꼴이 없으면 깨진 그림이 그대로 나온다 (판정문 표기 MXD3EXA-P301)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   },
   {
    "id": "MXRQA-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (MXD3-EXPREQ-1223 · 리뷰 핀 73f871507 · stable patch-id 0da72be14cfd · 반입 eda0377cd · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_mxd3_expreq_20261223.md",
    "title": "NCM 두 크기가 예고 없이 나오고 같은 말이 되풀이된다 (판정문 표기 MXD3EXA-P302)",
-   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   "note": "요청문 2판에서 고침 · 대조표 docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md",
+   "claimed_fixed_sha": "42c85dfe5",
+   "evidence_tests": [
+    "docs/reviews/mixer_d3_experiment_request_20261223/request.md (2판)",
+    "docs/reviews/rebuttal_compare_mxd3_expreq_20261223.md"
+   ]
   }
  ]
 }
