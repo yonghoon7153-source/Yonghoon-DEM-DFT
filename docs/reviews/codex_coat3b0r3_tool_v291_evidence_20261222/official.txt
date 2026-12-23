@@ -1,0 +1,353 @@
+test_19_all_exited_expected_calls_and_neg (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_19_all_exited_expected_calls_and_neg) ... ok
+test_20_early_stops_first_separation (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_20_early_stops_first_separation) ... ok
+test_21_exception_attribution_table (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_21_exception_attribution_table) ... ok
+test_22_attempt_limit_and_environment_change (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_22_attempt_limit_and_environment_change) ... ok
+test_01_arm_table_names_and_dt_bits (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_01_arm_table_names_and_dt_bits) ... ok
+test_02_steps_phases_and_bounds (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_02_steps_phases_and_bounds) ... ok
+test_03_labels_and_notes (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_03_labels_and_notes) ... ok
+test_115_located_on_step_failure_explains_its_own_call (scripts.test_coating_mpm_stage3b0_r3.TestR3B2LostCall.test_115_located_on_step_failure_explains_its_own_call)
+R3RC-P301, added with the fix (b2_notes): a MemoryError caught inside on_step of one call (located: step · phase ... ok
+test_112_pinch_samples_stored_as_pairs (scripts.test_coating_mpm_stage3b0_r3.TestR3B2PinchPairs.test_112_pinch_samples_stored_as_pairs)
+R3FX-P301 (Codex signals.py cut1-3): a signal inside the PINCH dt append of call k (after the dt, before the ... ok
+test_110_real_in_step_signal_cut_with_its_record_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3B2RealSignal.test_110_real_in_step_signal_cut_with_its_record_is_tech_resource)
+R3R3-P201 with the re-check's M55 (the IN_STEP waiver had no test with a real record): a signal raised inside ... ok
+test_111_real_cut_points_keep_their_class (scripts.test_coating_mpm_stage3b0_r3.TestR3B2RealSignal.test_111_real_cut_points_keep_their_class)
+Codex cuts.py (the five honest cut points stay TECH-resource) + R3FX-P301 (a signal between the two PINCH ... ok
+test_114_postloop_disk_index_and_first_pinch_step (scripts.test_coating_mpm_stage3b0_r3.TestR3B2RecordBoundaries.test_114_postloop_disk_index_and_first_pinch_step)
+G, record side (Codex edges.py: the L1407 and L2306 mutants lived through the v2.3 tests): a post-loop input's ... ok
+test_107_record_identity_reason_order_uniqueness_site_key (scripts.test_coating_mpm_stage3b0_r3.TestR3B2RecordIdentity.test_107_record_identity_reason_order_uniqueness_site_key)
+R3V23-P104 (Codex records.py; reopened R3T-P105 · P106, the rest of R3PA-P101 · R3RC-P101): a record is repeat ... ok
+test_106_step_chain_signs_and_kernel_cum_d_c (scripts.test_coating_mpm_stage3b0_r3.TestR3B2SignPropagation.test_106_step_chain_signs_and_kernel_cum_d_c)
+R3V23-P103 (Codex records.py · sums.py): one projection call's non-finite values propagate with their signs - a ... ok
+test_109_signal_waiver_only_for_a_cut_call_the_receipt_binds (scripts.test_coating_mpm_stage3b0_r3.TestR3B2SignalWaiver.test_109_signal_waiver_only_for_a_cut_call_the_receipt_binds)
+R3R3-P201 (P1, Codex signals.py; R3RC-P301's widening): the waiver of a cut call is granted only when the receipt ... ok
+test_113_honest_observer_and_kernel_blade_sums_share_null_ness (scripts.test_coating_mpm_stage3b0_r3.TestR3B2StoredSums.test_113_honest_observer_and_kernel_blade_sums_share_null_ness)
+R3R2-P203 subcase (Codex Q4 · sums.py): with no counted observer error the observer adds the kernel's own ... ok
+test_108_twin_window_fields_and_positive_row_maximum (scripts.test_coating_mpm_stage3b0_r3.TestR3B2TwinsAndMaximum.test_108_twin_window_fields_and_positive_row_maximum)
+R3V23-P105 (Codex records.py): the observer writes each window's maximum mean twice from one dict (loads_observed ... ok
+test_13_each_crosscheck_tamper_is_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3CrossChecks.test_13_each_crosscheck_tamper_is_tech_tool) ... ok
+test_14_swaps_aggregates_versus_row_checks (scripts.test_coating_mpm_stage3b0_r3.TestR3CrossChecks.test_14_swaps_aggregates_versus_row_checks)
+R3P-201 / R3VC-P203: aggregates cannot see an order-only swap; row checks see the w-only swap and the ... ok
+test_50_frozen_assets_unchanged_and_pinned (scripts.test_coating_mpm_stage3b0_r3.TestR3Frozen.test_50_frozen_assets_unchanged_and_pinned) ... ok
+test_04_s404_record_strict_reproduction (scripts.test_coating_mpm_stage3b0_r3.TestR3Geometry.test_04_s404_record_strict_reproduction) ... ok
+test_48_static_hygiene_and_no_selftest_flag (scripts.test_coating_mpm_stage3b0_r3.TestR3Hygiene.test_48_static_hygiene_and_no_selftest_flag) ... ok
+test_49_smoke_outputs_have_no_runtime_identity (scripts.test_coating_mpm_stage3b0_r3.TestR3Hygiene.test_49_smoke_outputs_have_no_runtime_identity) ... ok
+test_05_la_b_quantization_measured_increment (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_05_la_b_quantization_measured_increment)
+R3P-202: the expected verdict follows the measured net increment, not the injection target. ... ok
+test_06_la_b_judged_by_direct_comparison_not_ratio (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_06_la_b_judged_by_direct_comparison_not_ratio)
+R3A-202: (b) = n_viol_b from the in-call comparison; the ratio is a record aid only (1-ULP edge). ... ok
+test_07_la_a_sum_partials_and_order (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_07_la_a_sum_partials_and_order) ... ok
+test_08_la_injection_seen_identically_and_judged_by_measurement (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_08_la_injection_seen_identically_and_judged_by_measurement) ... ok
+test_09_contact_step_injection_below_dissipation_is_invisible (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_09_contact_step_injection_below_dissipation_is_invisible)
+Section 8-9 blind spot (PA-P208): an injection larger than the (b) limit hidden by the same projection's ... ok
+test_10_se_se_subprojection_injection_fails_a_only (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_10_se_se_subprojection_injection_fails_a_only) ... ok
+test_11_one_step_nan_is_tech_arm_and_repeat_is_fail (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_11_one_step_nan_is_tech_arm_and_repeat_is_fail) ... ok
+test_12_full_crosscheck_on_four_phase_contact_smoke (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_12_full_crosscheck_on_four_phase_contact_smoke) ... ok
+test_40_prelaunch_rule_formula_only (scripts.test_coating_mpm_stage3b0_r3.TestR3Probe.test_40_prelaunch_rule_formula_only) ... ok
+test_52_readme_states_rules_labels_and_scope (scripts.test_coating_mpm_stage3b0_r3.TestR3Readme.test_52_readme_states_rules_labels_and_scope) ... ok
+test_37_replay_keys_and_record_only (scripts.test_coating_mpm_stage3b0_r3.TestR3Replay.test_37_replay_keys_and_record_only) ... ok
+test_51_run_path_plumbing_with_tiny_phases (scripts.test_coating_mpm_stage3b0_r3.TestR3RunPath.test_51_run_path_plumbing_with_tiny_phases)
+--run for the nine registered ids with tiny schedules on a stand-in core (0 MPM steps for every seed). ... ok
+test_51b_run_path_real_tiny_control_seeds_only (scripts.test_coating_mpm_stage3b0_r3.TestR3RunPath.test_51b_run_path_real_tiny_control_seeds_only)
+Real short integration through the worker pool for R7 (s202) and R8 (s101): 2 + 1 + 1 + 1 steps each. ... ok
+test_41_block_sync_md5_and_pins (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_41_block_sync_md5_and_pins) ... ok
+test_42_code_tgz_complete_neutral_and_reproducible (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_42_code_tgz_complete_neutral_and_reproducible) ... ok
+test_43_runner_marker_generic_env_and_start_guards (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_43_runner_marker_generic_env_and_start_guards) ... ok
+test_44_status_self_241_and_no_gate_values (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_44_status_self_241_and_no_gate_values) ... ok
+test_45_probe_tiny_real_and_once_per_folder (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_45_probe_tiny_real_and_once_per_folder) ... ok
+test_46_bundle_full_partial_reproducible (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_46_bundle_full_partial_reproducible) ... ok
+test_47_rerun_single_arm_guarded_by_evaluator (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_47_rerun_single_arm_guarded_by_evaluator) ... ok
+test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table) ... ok
+test_34_priority_tech_output_and_no_leak (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_34_priority_tech_output_and_no_leak) ... ok
+test_35_summary_is_overwritten_atomically (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_35_summary_is_overwritten_atomically) ... ok
+test_36_input_rejection (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_36_input_rejection) ... ok
+test_15_bool_flags_false_versus_type_errors (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_15_bool_flags_false_versus_type_errors) ... ok
+test_16_nan_inf_neginf_normal_null_and_missing_are_separated (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_16_nan_inf_neginf_normal_null_and_missing_are_separated) ... ok
+test_17_repeat_same_bits_is_fail_otherwise_second_judged (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_17_repeat_same_bits_is_fail_otherwise_second_judged) ... ok
+test_18_one_step_w_blade_nan_is_tech_arm_not_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_18_one_step_w_blade_nan_is_tech_arm_not_tool) ... ok
+test_30_pinch_nan_loads_are_derived_not_fail_or_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_30_pinch_nan_loads_are_derived_not_fail_or_tool)
+R3VA-P201 + R3WC-P201. ... ok
+test_31_sanitize_records_at_depth_zero_only (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_31_sanitize_records_at_depth_zero_only)
+R3VA-P301: the frozen sanitizer recurses through its module name; one NaN = one record. ... ok
+test_32_gc1_overlay_null_and_reason_outputs (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_32_gc1_overlay_null_and_reason_outputs)
+R3A-204 / R3VA-P302 / R3WA-P302 (GC-1 unit) + section 6-3. ... ok
+test_27_extra_call_memory_error_is_resource_arithmetic_is_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_27_extra_call_memory_error_is_resource_arithmetic_is_tool) ... ok
+test_28_real_projection_error_propagates_as_tech_arm (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_28_real_projection_error_propagates_as_tech_arm) ... ok
+test_29_lock_check_wrapped_cause_is_kept (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_29_lock_check_wrapped_cause_is_kept) ... ok
+test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail) ... ok
+test_24_ke_flag_operands_decide_arm_versus_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_24_ke_flag_operands_decide_arm_versus_tool) ... ok
+test_25_fsum_overflow_in_frozen_postloop_is_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_25_fsum_overflow_in_frozen_postloop_is_tech_tool)
+R3WA-P302: frozen r2 L626 math.fsum raises OverflowError on huge finite values -> finite input -> TECH-tool. ... ok
+test_26_finite_exit_plus_same_step_nan_w_is_tech_arm (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_26_finite_exit_plus_same_step_nan_w_is_tech_arm)
+R3VC-P302: a finite-coordinate PINCH exit with a non-finite w_blade at the same step is TECH-arm first. ... ok
+test_78_run_refuses_a_repeated_arm_id_before_any_work (scripts.test_coating_mpm_stage3b0_r3.TestR3V21ArmsList.test_78_run_refuses_a_repeated_arm_id_before_any_work)
+R3PA-P306: --arms with the same id twice is refused before the output folder or any worker. ... ok
+test_76_patterns_refuse_a_trailing_line_break (scripts.test_coating_mpm_stage3b0_r3.TestR3V21LineEnds.test_76_patterns_refuse_a_trailing_line_break)
+R3PA-P301: the five patterns (job id · reason · record site · hex64 · attempt folder) end at the end of the ... ok
+test_74_on_step_memory_error_is_resource_with_its_place (scripts.test_coating_mpm_stage3b0_r3.TestR3V21ObserverOnStep.test_74_on_step_memory_error_is_resource_with_its_place)
+R3PA-P201: 'MemoryError = 어디서 났든 TECH-자원' (section 6-4) - a MemoryError inside on_step (the row's node ... ok
+test_75_rerun_in_another_software_environment (scripts.test_coating_mpm_stage3b0_r3.TestR3V21RerunEnv.test_75_rerun_in_another_software_environment)
+R3PA-P202: TECH-arm '같은 입력 · 같은 환경으로 한 번 다시' and the viewing boundary (another environment = all ... ok
+test_72_return_and_observer_records_point_at_stored_nulls (scripts.test_coating_mpm_stage3b0_r3.TestR3V21ReturnRecords.test_72_return_and_observer_records_point_at_stored_nulls)
+R3PA-P101 (return / observer sites): '반환값은 동결 정제기가 이미 null 로 바꿔 있다' (section 6-4) - a core / ... ok
+test_77_row_integer_fields_are_native_ints (scripts.test_coating_mpm_stage3b0_r3.TestR3V21RowInts.test_77_row_integer_fields_are_native_ints)
+R3PA-P303: a positive row's step, phase step and node count are native ints (not bool, not an integral float). ... ok
+test_71_step_record_bound_to_phase_table_and_calls (scripts.test_coating_mpm_stage3b0_r3.TestR3V21StepRecords.test_71_step_record_bound_to_phase_table_and_calls)
+R3PA-P101 (step site): a step record names a registered phase, one of the six read places (K_before · ... ok
+test_73_record_defect_twice_is_tech_hold_not_gate_fail (scripts.test_coating_mpm_stage3b0_r3.TestR3V21SuiteRecords.test_73_record_defect_twice_is_tech_hold_not_gate_fail)
+R3PA-P101 suite form (C04f · C10s): the same defective record on attempts 1 and 2 = 3B0_R3_TECH_HOLD with the ... ok
+test_83_env_change_refused_when_first_runs_are_in_an_older_pin (scripts.test_coating_mpm_stage3b0_r3.TestR3V22EnvChangeAfterToolFix.test_83_env_change_refused_when_first_runs_are_in_an_older_pin)
+N2 (recheck (e), P2): the nine-arm environment change is counted in one pin with the first runs (section 6-4 ... ok
+test_86_fail_stands_notes_reach_the_summary (scripts.test_coating_mpm_stage3b0_r3.TestR3V22EnvNotes.test_86_fail_stands_notes_reach_the_summary)
+N6 (recheck P3, reading (c)): a FAIL that stands next to another software environment (a single-arm rerun in ... ok
+test_87_honest_records_keep_their_class (scripts.test_coating_mpm_stage3b0_r3.TestR3V22HonestForms.test_87_honest_records_keep_their_class)
+Recheck honest controls (H1-H7, with H5' = H5's honest chain; a MemoryError counted without a place; the wall ... ok
+test_84_normal_null_and_message_patterns_end_at_the_string_end (scripts.test_coating_mpm_stage3b0_r3.TestR3V22LineEnds.test_84_normal_null_and_message_patterns_end_at_the_string_end)
+N4 (recheck P3): the normal-null list and the frozen post-loop message patterns end at the end of the string ... ok
+test_85_observer_integer_fields_are_native_ints (scripts.test_coating_mpm_stage3b0_r3.TestR3V22ObserverInts.test_85_observer_integer_fields_are_native_ints)
+N5 (recheck P3): the observer's call counts, per-phase counts and maximum positions are native ints (a ... ok
+test_81_observer_record_only_at_a_leaf_that_can_be_nonfinite (scripts.test_coating_mpm_stage3b0_r3.TestR3V22ObserverLeaves.test_81_observer_record_only_at_a_leaf_that_can_be_nonfinite)
+N1 (iii) (recheck B4, P1): an observer record points at a stored null the observer's own arithmetic can have ... ok
+test_82_return_record_at_a_non_float_leaf (scripts.test_coating_mpm_stage3b0_r3.TestR3V22ReturnLeaves.test_82_return_record_at_a_non_float_leaf)
+N1 (iv) (recheck B3, P1): domain_exit_info holds a phase name, integer steps / disk ids and a reason string, ... ok
+test_80_step_record_chain_of_one_projection_call (scripts.test_coating_mpm_stage3b0_r3.TestR3V22StepChainLinks.test_80_step_record_chain_of_one_projection_call)
+N1 (ii) (recheck B1c · B2a · B2b, P1): one projection call is one chain of reads - a non-finite j_bn / j_bt ... ok
+test_79_nonfinite_w_blade_record_needs_nonfinite_sums (scripts.test_coating_mpm_stage3b0_r3.TestR3V22StepChainSums.test_79_nonfinite_w_blade_record_needs_nonfinite_sums)
+N1 (i) (recheck B1a · B1b, P1): a w_blade NaN / +inf step record is the cause of non-finite positive sums - ... ok
+test_88_new_record_defects_twice_are_tech_hold (scripts.test_coating_mpm_stage3b0_r3.TestR3V22SuiteRecords.test_88_new_record_defects_twice_are_tech_hold)
+N1 suite form: the recheck's B1a (R7) · B4 (R3) · B3 (R8) on attempts 1 and 2 = 3B0_R3_TECH_HOLD with those ... ok
+test_94_observer_leaf_rule_gaps (scripts.test_coating_mpm_stage3b0_r3.TestR3V23LeafGaps.test_94_observer_leaf_rule_gaps)
+R3R2-P301 (recheck RC2-04, P3: three mutants the v2.2 tests let live): (M14) the L-B ratio is a leaf the ... ok
+test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_92_return_record_at_a_per_disk_leaf_null_or_finite_by_construction)
+R3R2-P202 (recheck RC2-02; N1's remaining per-disk cells): the kernel fills a disk's separation_* fields only ... ok
+test_93_per_disk_record_defects_twice_are_tech_hold (scripts.test_coating_mpm_stage3b0_r3.TestR3V23PerDiskLeaves.test_93_per_disk_record_defects_twice_are_tech_hold)
+RC2-02 suite form (recheck cx_v22_chain C2): R7 (core record at an ATTACHED disk's separation_ke) and R3 (r2 ... ok
+test_89_signal_cut_last_call_is_tech_resource (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_89_signal_cut_last_call_is_tech_resource)
+R3R2-P201 (recheck RC2-01: P3 in the report, P2 by its class rule; a v2.2 regression): the worker's SIGTERM ... ok
+test_90_signal_cut_real_observer_records_agree (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_90_signal_cut_real_observer_records_agree)
+R3R2-P201 with the real observer (fake projection, no engine): a TerminationSignal raised inside on_step of ... ok
+test_91_signal_cut_suite_reruns_that_arm_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V23SignalCut.test_91_signal_cut_suite_reruns_that_arm_once)
+R3R2-P201 suite form (recheck cx_v22_rc01_suite): R7 attempt 1 = the exception receipt a signal leaves inside ... ok
+test_100_accounting_state_field_read_exactly (scripts.test_coating_mpm_stage3b0_r3.TestR3V24Accounting.test_100_accounting_state_field_read_exactly)
+Codex surface.py: TIMEOUT2| · TIMEOUT|9 · T1IMEOUT · 'TIMEOUT OTHER' were read TIMEOUT (TECH-resource, rerun ... ok
+test_101_queue_state_exact_and_probe_status_display_only (scripts.test_coating_mpm_stage3b0_r3.TestR3V24Accounting.test_101_queue_state_exact_and_probe_status_display_only)
+The squeue state decides whether the accounting is asked (a job still in the queue is not): it is read ... ok
+test_104_check_stops_on_an_incomplete_environment_key (scripts.test_coating_mpm_stage3b0_r3.TestR3V24CheckStop.test_104_check_stops_on_an_incomplete_environment_key)
+R3V23-Q701 (ratified Q4): --check built the environment record but ignored it, so an incomplete key still ... ok
+test_95_ineligible_second_run_is_tech_tool_at_every_stage (scripts.test_coating_mpm_stage3b0_r3.TestR3V24EnvChange.test_95_ineligible_second_run_is_tech_tool_at_every_stage)
+V23-P101 (Codex old_C_HOLD_no_TECH · old_TECH_TOOL_same_pin): a second run whose old run has no unresolved ... ok
+test_96_eligible_change_is_judged_on_the_new_run (scripts.test_coating_mpm_stage3b0_r3.TestR3V24EnvChange.test_96_eligible_change_is_judged_on_the_new_run)
+V23-P102 · ratified Q1 (registration L363 '판정 = 새 판'): an approved nine-arm change of an old run with an ... ok
+test_97_eligibility_one_function_before_and_after (scripts.test_coating_mpm_stage3b0_r3.TestR3V24EnvChange.test_97_eligibility_one_function_before_and_after)
+V23-P101 (Codex: '첫 9팔만 분리해 현 핀 · 이전 판 TECH · TOOL 부재 · 시도 한도 · 열쇠를 사전과 사후에 같은 ... ok
+test_98_another_software_key_without_an_eligible_change_is_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V24EnvChange.test_98_another_software_key_without_an_eligible_change_is_tech_tool)
+Ratified Q2 (Codex Q5 (c)): an arm whose judged run is in another software key without an eligible nine-arm ... ok
+test_99_both_runs_raw_records_are_kept (scripts.test_coating_mpm_stage3b0_r3.TestR3V24EnvChange.test_99_both_runs_raw_records_are_kept)
+Codex Q7-1 '첫 시도와 두 번째 시도 모두의 원시 기록을 보존': the nine-arm change writes attempt_2 beside each ... ok
+test_105_launch_probe_read_refuses_float_seed_and_non_positive_memory (scripts.test_coating_mpm_stage3b0_r3.TestR3V24LaunchProbe.test_105_launch_probe_read_refuses_float_seed_and_non_positive_memory)
+R3V23-P301 (Codex surv4188 · surv4208): the launch-side probe read refuses a stored seed that is not an int ... ok
+test_102_summary_run_fields_have_their_written_form (scripts.test_coating_mpm_stage3b0_r3.TestR3V24SummaryForms.test_102_summary_run_fields_have_their_written_form)
+R3V23-P201 (reopened R3T-P110; Codex surface.py): the three run fields a summary may carry beyond the ... ok
+test_103_env_key_field_forms_are_a_structured_tech_hold (scripts.test_coating_mpm_stage3b0_r3.TestR3V24SummaryForms.test_103_env_key_field_forms_are_a_structured_tech_hold)
+R3V23-P202 (Codex reeval.py env{}): a software field of a recorded environment key that is not of its form (a ... ok
+test_116_locked_core_exception_place_on_the_phase_schedule (scripts.test_coating_mpm_stage3b0_r3.TestR3V25PlaceAndKey.test_116_locked_core_exception_place_on_the_phase_schedule)
+R3RC4-P101 (RC4-01 TECH-arm places; the rest of R3T-P105 · R3V23-P104): a locked-core IN_STEP exception names a ... ok
+test_117_signal_and_writer_forms_without_records (scripts.test_coating_mpm_stage3b0_r3.TestR3V25PlaceAndKey.test_117_signal_and_writer_forms_without_records)
+R3RC4-P101 (RC4-01 signal / writer forms; recheck (나) PRE_STEP rows): attribute_exception writes phase · phase ... ok
+test_118_env_change_key_uses_the_tool_key_rule (scripts.test_coating_mpm_stage3b0_r3.TestR3V25PlaceAndKey.test_118_env_change_key_uses_the_tool_key_rule)
+R3RC4-P102 (RC4-02): the nine-arm environment change needs a changed Python / NumPy / BLAS (registration L363 ... ok
+test_119_runner_guards_refuse_a_whitespace_only_key_change (scripts.test_coating_mpm_stage3b0_r3.TestR3V25PlaceAndKey.test_119_runner_guards_refuse_a_whitespace_only_key_change)
+R3RC4-P102 (RC4-02, the recheck's [미확인] run path): the runner's two entries ask the same function before any ... ok
+test_120_observer_counters_of_the_writer_form (scripts.test_coating_mpm_stage3b0_r3.TestR3V26RecordForm.test_120_observer_counters_of_the_writer_form)
+R3RC5-P101 (RC5-01; recheck counter_attacks Q02-Q07, place_attacks O05 · O07): R3Observer writes its three call ... ok
+test_121_one_counter_check_at_the_three_readers (scripts.test_coating_mpm_stage3b0_r3.TestR3V26RecordForm.test_121_one_counter_check_at_the_three_readers)
+R3RC5-P101 (RC5-01): the three readers of the observer counters ask the same form check - the IN_STEP binding ... ok
+test_122_exception_frame_cause_and_locked_core_forms (scripts.test_coating_mpm_stage3b0_r3.TestR3V26RecordForm.test_122_exception_frame_cause_and_locked_core_forms)
+R3RC5-P102 (RC5-02; recheck place_attacks L01 · C01 · C02) and the P3 note (L06 - L08): attribute_exception ... ok
+test_123_env_change_key_of_the_writer_form (scripts.test_coating_mpm_stage3b0_r3.TestR3V26RecordForm.test_123_env_change_key_of_the_writer_form)
+R3RC5-P103 (RC5-03; recheck key_attacks B · C · F rows): env_record writes the software key from ... ok
+test_124_runner_guards_refuse_a_key_of_another_form (scripts.test_coating_mpm_stage3b0_r3.TestR3V26RecordForm.test_124_runner_guards_refuse_a_key_of_another_form)
+R3RC5-P103 (RC5-03, the run path): the --run guard and --env-change-check (the runner's rerun-env asks it) ... ok
+test_125_record_form_rules_cite_their_writer_lines (scripts.test_coating_mpm_stage3b0_r3.TestR3V26RecordForm.test_125_record_form_rules_cite_their_writer_lines)
+v2.6: every rule of the record-form table names writer lines; each citation (line, innermost def / class, ... ok
+test_126_record_form_problems_unit (scripts.test_coating_mpm_stage3b0_r3.TestR3V26RecordForm.test_126_record_form_problems_unit)
+v2.6: record_form_problems on each rule's edges and on the writers' own records (R3Observer.report, a stand-in ... ok
+test_129_a_later_query_never_leaves_an_older_state (scripts.test_coating_mpm_stage3b0_r3.TestR3V27Accounting.test_129_a_later_query_never_leaves_an_older_state)
+Codex edges.py: in one folder TIMEOUT2| (refused) -> TIMEOUT| (allowed) -> TIMEOUT2| · TIMEOUT| with rc 1 · ... ok
+test_130_every_recorded_job_is_asked_and_the_rerun_asks_first (scripts.test_coating_mpm_stage3b0_r3.TestR3V27Accounting.test_130_every_recorded_job_is_asked_and_the_rerun_asks_first)
+The first job and a rerun job are asked in one round: a job without a confirmed state loses its line while ... ok
+test_131_the_state_a_permission_was_given_on_stays_with_that_attempt (scripts.test_coating_mpm_stage3b0_r3.TestR3V27Accounting.test_131_the_state_a_permission_was_given_on_stays_with_that_attempt)
+An allowed rerun is judged on the state its --run guard read (kept with attempt 2 when it starts): a later ... ok
+test_139_the_return_bundle_carries_and_checks_the_hashes (scripts.test_coating_mpm_stage3b0_r3.TestR3V27Bundle.test_139_the_return_bundle_carries_and_checks_the_hashes)
+Formal: every attempt's hash file is in the archive, the restored set evaluates and verifies as the source. ... ok
+test_132_a_lost_dwell_sample_is_resource_wherever_it_falls (scripts.test_coating_mpm_stage3b0_r3.TestR3V27DwellSamples.test_132_a_lost_dwell_sample_is_resource_wherever_it_falls)
+Codex dwell.py on a shorter smoke run (12c, s202, 30 PINCH and 20 DWELL steps; not an arm): one MemoryError ... ok
+test_135_a_worker_stopped_at_any_write_boundary (scripts.test_coating_mpm_stage3b0_r3.TestR3V27HonestCuts.test_135_a_worker_stopped_at_any_write_boundary)
+The real worker, cut dead (os._exit in a forked child) before and after every atomic rename it makes.  A ... ok
+test_136_a_full_disk_and_a_memory_error_while_writing (scripts.test_coating_mpm_stage3b0_r3.TestR3V27HonestCuts.test_136_a_full_disk_and_a_memory_error_while_writing)
+The receipt cannot be written: MemoryError = TECH-resource wherever it occurs (L343 · L346), and a write ... ok
+test_137_the_scheduler_signal_after_the_arm_returned (scripts.test_coating_mpm_stage3b0_r3.TestR3V27HonestCuts.test_137_the_scheduler_signal_after_the_arm_returned)
+SIGTERM (wall time, cancel) comes with a grace time before the kill: from the arm's return on it no longer ... ok
+test_138_parallel_workers_a_finished_set_and_a_rerun (scripts.test_coating_mpm_stage3b0_r3.TestR3V27HonestCuts.test_138_parallel_workers_a_finished_set_and_a_rerun)
+Nine arms over a pool of three worker processes: every attempt has its own hash file and closes; a second ... ok
+test_143_an_error_or_a_signal_at_every_line_of_the_endings (scripts.test_coating_mpm_stage3b0_r3.TestR3V27HonestCuts.test_143_an_error_or_a_signal_at_every_line_of_the_endings)
+The windows between the renames as well: a MemoryError, then a SIGTERM, at every line of the tool that runs from ... ok
+test_127_a_new_pin_does_not_wipe_the_older_history (scripts.test_coating_mpm_stage3b0_r3.TestR3V27PinBoundary.test_127_a_new_pin_does_not_wipe_the_older_history)
+Codex history.py: an older-pin label defect of R1 in environment A, then R1 in the fixed pin in B, was PASS ... ok
+test_128_permission_and_evaluation_agree_on_every_short_history (scripts.test_coating_mpm_stage3b0_r3.TestR3V27PinBoundary.test_128_permission_and_evaluation_agree_on_every_short_history)
+One arm's history over up to three runs (class · pin · software environment · pin proven) and one more clean ... ok
+test_140_a_pin_of_another_form_is_a_structured_hold (scripts.test_coating_mpm_stage3b0_r3.TestR3V27SummaryAndForms.test_140_a_pin_of_another_form_is_a_structured_hold)
+R3V6C-P201 (Codex keys.py): the input pin of a second run of the nine-arm change that is a list or a table ... ok
+test_141_the_summary_keeps_its_labels_and_the_tool_that_wrote_it (scripts.test_coating_mpm_stage3b0_r3.TestR3V27SummaryAndForms.test_141_the_summary_keeps_its_labels_and_the_tool_that_wrote_it)
+R3V6C-P202 (Codex summary.py; the rest of R3T-P110): a summary is verified type by type (physics_result 0 is ... ok
+test_142_names_read_the_same_on_every_python (scripts.test_coating_mpm_stage3b0_r3.TestR3V27SummaryAndForms.test_142_names_read_the_same_on_every_python)
+R3V6A-P203: every code object this interpreter compiles from a locked file has a name the reader accepts (from ... ok
+test_133_the_nine_edited_records_stop (scripts.test_coating_mpm_stage3b0_r3.TestR3V27WriteBinding.test_133_the_nine_edited_records_stop)
+The nine counterexamples of the two windows, each written by the tool's writer, then edited on disk, then ... ok
+test_134_any_changed_byte_a_removed_record_or_hash_stops (scripts.test_coating_mpm_stage3b0_r3.TestR3V27WriteBinding.test_134_any_changed_byte_a_removed_record_or_hash_stops)
+Both directions around the hash file.  Edited: another text of the same content, one changed byte in the run ... ok
+test_151_a_second_run_after_a_tool_fault_closes_the_arm (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Rules.test_151_a_second_run_after_a_tool_fault_closes_the_arm)
+CA27-06 (c1 · c2): after a TECH-tool the same pin gives no second run (the tool is fixed first, L342 · L357); a run ... ok
+test_152_the_summary_is_written_again_from_the_records (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Rules.test_152_the_summary_is_written_again_from_the_records)
+CA27-07 (a13 · a14): only the last write (r3_summary.json) was lost, or a new tool version was installed after the ... ok
+test_153_a_stopped_status_leaves_no_answer_for_a_later_one (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Rules.test_153_a_stopped_status_leaves_no_answer_for_a_later_one)
+CA27-10 (a9): a status call stopped in the middle (the recommended watch, Ctrl-C) left its round file with the ... ok
+test_154_a_smoke_run_refuses_the_gate_seed (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Rules.test_154_a_smoke_run_refuses_the_gate_seed)
+CA27-13: the guard of this test module is on only under unittest; an evidence script that imported the module ran ... ok
+test_149_a_start_that_cannot_be_recorded_leaves_nothing (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Start.test_149_a_start_that_cannot_be_recorded_leaves_nothing)
+CA27-02 (a11 · a8): one storage operation fails between the attempt's folder and its start record; the tool says ... ok
+test_150_the_first_run_of_an_arm_that_never_started (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Start.test_150_the_first_run_of_an_arm_that_never_started)
+CA27-02 · CA27-12 (a16): an arm whose start could not be recorded has no attempt at all, and no command could start ... ok
+test_144_an_allowed_run_starts_whatever_a_later_query_answers (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Submission.test_144_an_allowed_run_starts_whatever_a_later_query_answers)
+CA27-01 (a3 · a4; new in v2.7): the rerun was allowed on the launch's TIMEOUT and submitted; one later status ... ok
+test_145_a_permission_is_judged_on_its_own_commands_answers (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Submission.test_145_a_permission_is_judged_on_its_own_commands_answers)
+CA27-01 · CA27-10: between the command's own queries and the evaluator's answer another status round may land in ... ok
+test_146_a_submission_that_recorded_no_attempt_is_made_again (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Submission.test_146_a_submission_that_recorded_no_attempt_is_made_again)
+CA27-01 (e2e second case): a rerun cancelled while it waited, or refused by its own guard, left its marker; the ... ok
+test_147_a_launch_that_started_no_arm_is_made_again (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Submission.test_147_a_launch_that_started_no_arm_is_made_again)
+CA27-01 · CA27-02 for the launch itself: a launch cancelled while it waited (or whose nine starts could not be ... ok
+test_148_no_submission_is_run_again_by_slurm_itself (scripts.test_coating_mpm_stage3b0_r3.TestR3V28Submission.test_148_no_submission_is_run_again_by_slurm_itself)
+CA27-03 (a6; conditional on the cluster's setting): after a node failure Slurm may run the same job again; its ... ok
+test_174_runs_that_start_together (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Start.test_174_runs_that_start_together)
+CA29-04 (b5 · b1; new in v2.9): the first runs of arms that never started were allowed and submitted; while one job was ... ok
+test_175_an_error_after_the_folder_was_made (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Start.test_175_an_error_after_the_folder_was_made)
+CA29-05 (b7 · b2; new in v2.9): test_149's sweep with one difference - the storage operation is done and then reports an ... ok
+test_176_the_note_goes_first_and_the_folder_last (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Start.test_176_the_note_goes_first_and_the_folder_last)
+CA29-07 (b3): a start that failed took back its folder first and its hash note second.  Between the two another worker could ... ok
+test_177_what_the_tool_says (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Start.test_177_what_the_tool_says)
+CA29-08 (4 · 5; b4 · c2): a leftover reserve file, which counts as nothing, was said to close the arm; the name of a folder ... ok
+test_164_a_finished_job_nobody_wrote_down (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_164_a_finished_job_nobody_wrote_down)
+CA29-01 (a1): sbatch had accepted the job, the command was cut before it could write the number down, and the job was ... ok
+test_165_a_cut_job_nobody_wrote_down (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_165_a_cut_job_nobody_wrote_down)
+CA29-01 (a1 killed_nodefail · a5 · a14): the same, and the job was cut (time limit, node, cancelled, memory) with the ... ok
+test_166_a_job_the_queue_shows_too_late (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_166_a_job_the_queue_shows_too_late)
+CA29-02 (a9 · a2): the command ended, or 'release' was given, while its sbatch was still at work: the queue had no such ... ok
+test_167_of_two_jobs_of_one_submission_one_computes (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_167_of_two_jobs_of_one_submission_one_computes)
+CA29-06 and the double submission behind CA29-02: whichever of the two jobs started first ran the attempt; the folder ... ok
+test_168_two_jobs_that_start_at_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_168_two_jobs_that_start_at_once)
+The two jobs of test_167 meet at the moment they write their number down, each in a process of its own: on an ordinary ... ok
+test_169_a_marker_without_a_number (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_169_a_marker_without_a_number)
+CA29-03 (a3 · a10): the disk was full at the moment the number was written down: a marker of 0 bytes stayed, and from ... ok
+test_170_a_number_that_cannot_be_written_down (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_170_a_number_that_cannot_be_written_down)
+The job whose number nobody has written down, and a file system that refuses one storage operation of the writing (each in ... ok
+test_171_the_older_marker_is_set_aside_before_the_new_job_exists (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_171_the_older_marker_is_set_aside_before_the_new_job_exists)
+A submission made again (test_146 · 147): the number of the older job, over, stood in the marker until sbatch had ... ok
+test_172_two_releases_at_the_same_time (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_172_two_releases_at_the_same_time)
+CA29-06 (a6): 'release' in one terminal waits for a slow queue; 'release' in another one is answered, and the submission is ... ok
+test_173_what_the_runner_says (scripts.test_coating_mpm_stage3b0_r3.TestR3V291Submission.test_173_what_the_runner_says)
+CA29-08 (1 - 3) and the ends of CA29-01: messages that sent the operator in a circle or into a second launch. ... ok
+test_178_a_launch_that_starts_and_is_lost_while_start_asks (scripts.test_coating_mpm_stage3b0_r3.TestR3V292Submission.test_178_a_launch_that_starts_and_is_lost_while_start_asks)
+CK291-01: 'start', given again while the launch waited, looked for attempts first and asked the queue and the accounting ... ok
+test_179_a_command_that_comes_back_late (scripts.test_coating_mpm_stage3b0_r3.TestR3V292Submission.test_179_a_command_that_comes_back_late)
+CK291-02: a command had read the marker of an older job (over) and waited for a slow queue; on another login node, where ... ok
+test_157_a_worker_removes_only_what_it_made (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Records.test_157_a_worker_removes_only_what_it_made)
+Codex probes C: two jobs of one attempt; the start of the first fails at one storage operation while a second ... ok
+test_158_a_restored_folder_says_what_the_source_says (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Records.test_158_a_restored_folder_says_what_the_source_says)
+Codex probes B: a worker stopped after it had made the attempt folder and before its first record; the partial ... ok
+test_159_a_first_run_needs_the_whole_record_of_the_others (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Records.test_159_a_first_run_needs_the_whole_record_of_the_others)
+Codex probes A: an arm that never started; the job number (or the environment key) in the run record of another ... ok
+test_160_a_number_no_float_holds_is_a_damaged_record (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Records.test_160_a_number_no_float_holds_is_a_damaged_record)
+Codex probes E · paths: 1e400 is read as infinity; every command that then wrote the value down ended with an ... ok
+test_162_a_damaged_record_says_nothing_about_other_attempts (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Records.test_162_a_damaged_record_says_nothing_about_other_attempts)
+agy P201: the accounting states a rerun was allowed on are noted in its run record and count for the attempts ... ok
+test_163_the_stand_in_arm_reaches_every_worker (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Records.test_163_the_stand_in_arm_reaches_every_worker)
+agy P102: with Python 3.14's default the nine workers of a replay script imported the tool anew and began to ... ok
+test_155_the_same_command_twice_at_once (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Submission.test_155_the_same_command_twice_at_once)
+Codex probes D: the marker was written only after sbatch had answered, so the same rerun given again in the ... ok
+test_156_a_submission_whose_answer_is_lost (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Submission.test_156_a_submission_whose_answer_is_lost)
+sbatch answers with an error although the job was accepted, or the command is stopped while it waits (Ctrl-C, a ... ok
+test_161_status_says_that_the_accounting_could_not_be_stored (scripts.test_coating_mpm_stage3b0_r3.TestR3V29Submission.test_161_status_says_that_the_accounting_could_not_be_stored)
+R3V8C-P202 (Codex status.py): neither the new round nor the older file could be renamed; status printed the new ... ok
+test_61_accounting_failure_not_recorded (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Accounting.test_61_accounting_failure_not_recorded)
+R3T-P109 (Codex T109 · SELF-241): a failed or ambiguous accounting query never grants a rerun. ... ok
+test_62_bundle_roundtrip_keeps_class_and_exposure (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Bundle.test_62_bundle_roundtrip_keeps_class_and_exposure)
+R3T-P110 (Codex T110 · agy P2-03) + R3T-P204 (agy P2-02): a verified bundle restores to the same summary. ... ok
+test_54_counters_and_row_cap_range_checked (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Counters.test_54_counters_and_row_cap_range_checked)
+R3T-P102 (Codex T102 · agy P1-03): impossible counters and row bookkeeping are record defects (TECH_TOOL). ... ok
+test_53_derived_exemption_scoped_to_window_phase_and_path (scripts.test_coating_mpm_stage3b0_r3.TestR3V2DerivedScope.test_53_derived_exemption_scoped_to_window_phase_and_path)
+R3T-P101 (Codex T101 · agy P1-04 · R3WC-P201 · R3VA-P201): only cells derived from the non-finite cause skip. ... ok
+test_69_environment_change_runner_and_plan (scripts.test_coating_mpm_stage3b0_r3.TestR3V2EnvChange.test_69_environment_change_runner_and_plan)
+R3T-P107 Q5 (minimal): the nine-arm environment change - runner form, evaluator guards, plan edges. ... ok
+test_70_record_forms_pins_and_cli_guards (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Forms.test_70_record_forms_pins_and_cli_guards)
+v2 checks beyond the two windows' counterexamples (each removable check is seen by a test, R3T-P202). ... ok
+test_68_gate_fail_paths_and_s9_pairs (scripts.test_coating_mpm_stage3b0_r3.TestR3V2GatePaths.test_68_gate_fail_paths_and_s9_pairs)
+R3T-P202 (Codex T202 · agy P2-06 N01-N05): each gate FAIL path and each S9 pair is seen by a test. ... ok
+test_65_early_exit_and_det_fail_gate_report (scripts.test_coating_mpm_stage3b0_r3.TestR3V2GateReport.test_65_early_exit_and_det_fail_gate_report)
+R3T-P113 (agy P1-02 · P3-02): cells emptied by a confirmed cause are 'not computable', not a gate FAIL. ... ok
+test_60_start_binds_probe_to_current_launch (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Launch.test_60_start_binds_probe_to_current_launch)
+R3T-P108 (Codex T108 · agy P2-01) + R3T-P302 (agy P3-01): the launch rule uses the launch's own values. ... ok
+test_66_locked_core_list_independent (scripts.test_coating_mpm_stage3b0_r3.TestR3V2LockedCore.test_66_locked_core_list_independent)
+R3T-P203 (Codex T203 · Q4): 'locked core' = the 15 frozen runtime modules, written out independently. ... ok
+test_64_missing_required_keys_are_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V2MissingKeys.test_64_missing_required_keys_are_tech_tool)
+R3T-P112 (agy P1-01): a missing key is a record defect, never an L FAIL by an empty all(). ... ok
+test_55_observer_frame_and_extra_call_errors (scripts.test_coating_mpm_stage3b0_r3.TestR3V2ObserverErrors.test_55_observer_frame_and_extra_call_errors)
+R3T-P103 (Codex T103) + R3T-P205 (agy P2-04): observation failures keep their own class; derived cells only. ... ok
+test_56_postloop_cause_matches_failing_disk (scripts.test_coating_mpm_stage3b0_r3.TestR3V2PostLoopCause.test_56_postloop_cause_matches_failing_disk)
+R3T-P104 (Codex T104): a post-loop exception is derived only when the failing place holds the non-finite input. ... ok
+test_67_deploy_return_repo_roundtrip (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Relay.test_67_deploy_return_repo_roundtrip)
+R3T-P201 (Codex T201) + R3T-P110: deployed bundle -> return archive -> pinned repository give the same answer. ... ok
+test_58_repeat_fail_needs_complete_evidence (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Repeat.test_58_repeat_fail_needs_complete_evidence)
+R3T-P106 (Codex T106 · agy P2-05 ③): a repeat is FAIL only on complete, matching evidence. ... ok
+test_57_run_record_checked_with_and_without_receipt (scripts.test_coating_mpm_stage3b0_r3.TestR3V2RunRecord.test_57_run_record_checked_with_and_without_receipt)
+R3T-P105 (Codex T105 · agy P3-02): run record identity, labels, key, cause and pins are checked always. ... ok
+test_63_no_test_integrates_s404 (scripts.test_coating_mpm_stage3b0_r3.TestR3V2S404Guard.test_63_no_test_integrates_s404)
+R3T-P111 (Codex T111 / SELF-246): the module guard is installed and refuses the s404 seed on the real core. ... ok
+test_59_attempt_pin_env_sequence_suite_level (scripts.test_coating_mpm_stage3b0_r3.TestR3V2Sequence.test_59_attempt_pin_env_sequence_suite_level)
+R3T-P107 (Codex T107 · agy P2-05 ① ② ④): attempts, pins and environments are checked over the whole suite. ... ok
+test_38_wrapper_bit_equal_12c (scripts.test_coating_mpm_stage3b0_r3.TestR3WrapperBitEqual.test_38_wrapper_bit_equal_12c) ... ok
+test_39_wrapper_bit_equal_18_24_36_48c (scripts.test_coating_mpm_stage3b0_r3.TestR3WrapperBitEqual.test_39_wrapper_bit_equal_18_24_36_48c) ... skipped 'heavy grid smoke skipped (S3R3_SKIP_HEAVY=1)'
+
+----------------------------------------------------------------------
+Ran 180 tests in 252.604s
+
+OK (skipped=1)
+{
+  "pass": false,
+  "errors": [
+    "S3B0R3_C18_MU50_DT36_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C24_MU50_DT24H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C18_MU50_DT36H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C24_MU50_DT24Q_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36Q_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S202:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S101:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C48_MU50_DT48H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "summary_field:arms"
+  ]
+}
+{
+  "pass": false,
+  "errors": [
+    "S3B0R3_C18_MU50_DT36_S404:absent",
+    "S3B0R3_C24_MU50_DT24H_S404:absent",
+    "S3B0R3_C36_MU50_DT36H_S404:absent",
+    "S3B0R3_C18_MU50_DT36H_S404:absent",
+    "S3B0R3_C24_MU50_DT24Q_S404:absent",
+    "S3B0R3_C36_MU50_DT36Q_S404:absent",
+    "S3B0R3_C36_MU50_DT36H_S202:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S101:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C48_MU50_DT48H_S404:absent",
+    "summary_field:arms"
+  ]
+}

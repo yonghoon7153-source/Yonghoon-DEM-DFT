@@ -1,0 +1,6 @@
+control requested R7 runner 0 standin_starts 1 verdict 3B0_R3_PASS
+unknown requested R8 runner 2 standin_starts 0 verdict 3B0_R3_TECH_HOLD
+run_record_problems ['RUN_RECORD_ARM_ID']
+registered requested R8 runner 0 standin_starts 1 verdict 3B0_R3_TECH_HOLD
+stop_after_mv False old_rc 2 active 700002 aside None status 0 seen TIMEOUT rerun 0 partial 0
+stop_after_mv True old_rc -9 active None aside 700002 status 0 seen None rerun 2 partial 0

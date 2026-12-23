@@ -1,0 +1,6 @@
+EEXIST B_log_full False B_mark 800001 [['A_undo', False, 'B_dir_survives', True], ['A', 0, 9, 0]]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_PASS
+EIO B_log_full False B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE True job_left 800001 receipt_exists True note_exists True final 3B0_R3_TECH_HOLD
+EIO B_log_full True B_mark 800001 [['A_undo', None, 'B_dir_survives', False], ['A', 0, 9, 0], ['C_finished', '700002', True, '3B0_R3_PASS']]
+B_R9_DONE False job_left None receipt_exists False note_exists False final 3B0_R3_TECH_HOLD

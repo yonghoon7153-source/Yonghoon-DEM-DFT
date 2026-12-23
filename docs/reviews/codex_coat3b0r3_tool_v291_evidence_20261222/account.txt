@@ -1,0 +1,7 @@
+common_pid False serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 2 0 submissions ['700001']
+common_pid True serial_rerun_rc 2 truth {'999123': 'FAILED', '700001': 'TIMEOUT'} before 3B0_R3_TECH_HOLD
+overlap_rc(rerun,status) 0 0 submissions ['700001', '700002']
+standin_starts 1 prior_in_record {'999123': 'TIMEOUT'} verdict 3B0_R3_PASS
+fresh {'999123': 'FAILED', '700002': 'COMPLETED', '700001': 'TIMEOUT'} verdict_after_clean_query 3B0_R3_PASS
+summary_rc 0 bundle_rc 0
