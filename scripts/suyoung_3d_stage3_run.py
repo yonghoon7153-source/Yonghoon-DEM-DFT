@@ -284,7 +284,7 @@ def hold_until_still(eng, rule, asked_steps=None):
                     self._end("hold")
 
         def report(self):
-            return dict(super().report(), still=self.s["still"], slowed=self.s["slowed"], early=self.s["early"], still_rule=rule, asked_hold_steps=asked_steps)
+            return dict(super().report(), still=self.s["still"], slowed=self.s["slowed"], early=self.s["early"], start_porosity_pct=100.0 * self.porosity0, still_rule=rule, asked_hold_steps=asked_steps)
     frame0 = eng.Engine.frame
 
     def frame(self):
@@ -462,7 +462,7 @@ def reading(eng, bed, p, spec, name, rec):
     end = next(q for q in reversed(frames_of(name)) if q["steps"] == steps)
     return dict(label=p["label"], physics_result=False, run=spec["run"], spec=spec, engine_name=name, plan_sha256=sha256(RUN / "plan.json"), engine_sha256=last["settings"]["code_sha256"], transfer=last["settings"]["transfer"],
                 fast_math=last.get("fast_math"), pack_sha256=rec["bed"]["pack_sha256"], bed_sha256=rec["bed_sha256"], points=rec["points"], steps=steps, steps_load=report["steps_load"], steps_hold=report["steps_hold"],
-                still=report["still"], slowed=report["slowed"], early=report["early"], **porosities(z, bed.body_pvol[bed.body] * bed.lx_um ** 3, height, bed.lx_um, p["cut_um"]), solid_fraction=end["solid_fraction"],
+                still=report["still"], slowed=report["slowed"], early=report["early"], start_porosity_pct=report["start_porosity_pct"], **porosities(z, bed.body_pvol[bed.body] * bed.lx_um ** 3, height, bed.lx_um, p["cut_um"]), solid_fraction=end["solid_fraction"],
                 engine_porosity_pct=100.0 * end["porosity"], state=dict(file=path.name, bytes=path.stat().st_size, sha256=sha256(path)), read=now())
 
 
@@ -612,7 +612,8 @@ def attempt(p, spec, k, d, how, came, child):
             status, why = "CUT", ""
             break
         if not (code == 4 and more_room(said, rec)):
-            why = last_words(log, 600).strip()[-400:] or said.strip()[:400]
+            told = (receipt_of(rec["engine_name"]) or {}).get("status") or ""
+            why = " · ".join(q for q in ("" if told in ("OK", "RUNNING") else told, last_words(log, 600).strip()[-300:]) if q) or f"exit code {code}"
             break
     if status == "FAILED":
         rec["failed"] += 1
@@ -636,7 +637,7 @@ def curve_text(frames):
 
 def tidy(p, spec, name, status):
     """After a run: of its states only the one at the end of the hold stays, where it is needed again (the first packing on the way, for the longer hold; the confirmation); of a failed one the last."""
-    keep = status == "FAILED" or spec["run"].startswith("confirm") or (spec["pack"] == p["walk"]["first"] and spec["mu"] == p["walk"]["mu"] and spec["cells"] == p["walk"]["cells"] and spec["lid"] == "main")
+    keep = status == "FAILED" or spec["run"].startswith("confirm") or (spec["run"].startswith("mu05") and spec["pack"] == p["walk"]["first"])
     last, kept = (receipt_of(name) or {}).get("go_on_from"), []
     for f in files_of(name):
         if f.suffix == ".npz":

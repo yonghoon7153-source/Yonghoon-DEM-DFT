@@ -5,7 +5,7 @@ Never submits anything.
     python3 scripts/make_suyoung_3d_stage3_block.py                    write block3.txt, and its fingerprint into run.md
     python3 scripts/make_suyoung_3d_stage3_block.py --check            exit 1 when the block is stale or breaks a rule
     python3 scripts/make_suyoung_3d_stage3_block.py --make-code-tgz P  the engine as one tar file (for a machine that cannot read the repository)
-    python3 scripts/make_suyoung_3d_stage3_block.py --tiny KIND FOLDER the same block with tiny beds on the processor (trial without a cluster; KIND: value, leaves, fails)
+    python3 scripts/make_suyoung_3d_stage3_block.py --tiny KIND FOLDER the same block with tiny beds on the processor (trial without a cluster; KIND: value, leaves)
 
 The registered numbers (docs/reviews/suyoung_3d_stage3_pure_se_20261223/registration_draft.md) stand here once: the runner reads them from plan.json, the judge compares what comes back
 with them.  The block is made like block 2c of GPU stage 2 (scripts/make_suyoung_3d_engine_gpu2_blocks.py): it writes four files into its run folder, looks at their fingerprints and
@@ -16,14 +16,17 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
-from unittest import mock
+import tarfile
+import zlib
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -59,7 +62,7 @@ CHECKS = dict(cells=dict(what="격자 (작은 상자 · 12 ↔ 16 칸)", runs=["
               height=dict(what="높이 (8 칸 · 10 ↔ 20 µm)", runs=["q_side10", "q_height20"], line_pct=1.0), speed=dict(what="판 속도 (30 MPa 뒤 절반)", runs=["near", "q_slow"], line_pct=0.5),
               hold=dict(what="유지 (두 배)", runs=["near", "q_hold2"], line_pct=0.5))
 # room for the colours and the lists of the contact nodes: counted in pressed pilot beds (stage3 folder, trial.md); what lacks all the same is given on the way
-ROOM = {8: dict(colours=24, list_fraction=0.8), 12: dict(colours=18, list_fraction=0.6), 16: dict(colours=14, list_fraction=0.45)}
+ROOM = {8: dict(colours=23, list_fraction=0.8), 12: dict(colours=15, list_fraction=0.6), 16: dict(colours=12, list_fraction=0.45)}
 POOL_GB = dict(p1=12, p2=12, p3=12, small=8, wide=18, tall=12)
 POROSITY_AT_30_MPA, HOLD_STEPS_10_UM_12_CELLS = 42.0, 95_000                                                 # for the time table alone [estimates]
 
@@ -85,7 +88,7 @@ def bed_numbers(pack, cells, k, lid=None):
 
 
 def plan(tiny=None):
-    """tiny: None, or the kind of a trial on this machine: value, leaves, fails (see make_tiny)."""
+    """tiny: None, or the kind of a trial on this machine (see make_tiny)."""
     lids = dict(main=dict(mach=0.01, slow_at=0.10, slow_factor=0.5, servo_kp=2.0),                             # Mach 0.01 up to 30 MPa, then 0.005; in the hold 1 % short -> Mach 1e-4
                 half=dict(mach=0.01, slow_at=0.10, slow_factor=0.25, servo_kp=4.0))                            # after 30 MPa Mach 0.0025; the way there and the hold as they are
     beds = {f"{q}@{c}": bed_numbers(q, c, PACKS[q]) for q, c in (("p1", 12), ("p2", 12), ("p3", 12), ("small", 12), ("small", 16), ("p1", 8), ("wide", 8), ("tall", 8))}
@@ -98,11 +101,29 @@ def plan(tiny=None):
     return out if tiny is None else make_tiny(out, tiny)
 
 
-TINY_PACKS = {}
+TINY_PACKS = dict(                                  # beds of 8 to 18 grains, four cells across a grain: they take half a minute on one processor thread
+    p1=dict(n=8, side_um=2.0, seed=1), p2=dict(n=8, side_um=2.0, seed=2), p3=dict(n=8, side_um=2.0, seed=3), small=dict(n=8, side_um=2.0, seed=4), wide=dict(n=18, side_um=3.0, seed=2), tall=dict(n=16, side_um=2.0, seed=1))
 
 
 def make_tiny(p, kind):
-    raise NotImplementedError
+    """The same plan with tiny beds on one processor thread, for a trial without a cluster.  Its numbers mean nothing: the beds are one or two grains high, the lid is as fast as the
+    engine's clock lets it, it stands still after 200 steps, windows and lines are wide.  kind: 'value': the walk ends with one; 'leaves': the goal lies beyond the grid."""
+    import suyoung_3d_stage3_run as rn
+    cells = {8: 4, 12: 4, 16: 5}
+    p.update(label=p["label"] + f" / TINY_TRIAL {kind}", arch="cpu", threads=1, memory_mib=0, state_every_steps=400, hold_most=6000, cut_um=0.3, still=dict(steps=200, pressure_mpa=[270, 330], apart_mpa=30, porosity_pct=1.5),
+             pace=dict(beat_s=0.5, poll_s=1.0, lost_s=20.0), packs={k: dict(q, sha256=rn.pack_sha256(rn.grains(q["n"], q["side_um"], q["seed"], p["start_solid"])[0])) for k, q in TINY_PACKS.items()})
+    for q in p["lids"].values():
+        q["mach"] = 0.018
+    w = p["walk"]
+    w.update(cells=cells[12], check_runs=[dict(q, cells=cells[q["cells"]]) for q in w["check_runs"]], mean_pct=[5, 18], each_pct=[1, 25], fall_pct=3.0)
+    for q in w["checks"].values():
+        q["line_pct"] = 15.0
+    if kind == "leaves":
+        w.update(grid=w["grid"][:4], goal_pct=30.0)
+        w["arms"]["mu05"]["most"] = 4
+    p["beds"] = {f"{q}@{c}": dict(colours=TINY_PACKS[q]["n"], list_fraction=0.5 if q == "p2" else 2.0, pool_gb=1, points_m=0.002, steps_load=4000, steps_half_more=1500, steps_hold=600, ms=5.0, porosity_at_slow_pct=50.0)
+                 for q in TINY_PACKS for c in sorted(set(cells.values()))}                                      # too little room for the lists of p2 on purpose: the runner has to give more
+    return p
 
 
 def plan_text(p):
@@ -110,3 +131,132 @@ def plan_text(p):
     line = lambda q: json.dumps(q, ensure_ascii=False)
     many = lambda k, v: "{\n" + ",\n".join(f"  {line(i)}: {line(q)}" for i, q in v.items()) + "\n }" if k in ("walk", "packs", "beds", "lids") else line(v)
     return "{\n" + ",\n".join(f" {line(k)}: {many(k, v)}" for k, v in p.items()) + "\n}\n"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The block
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+SAID = "순수 SE 침대를 300 MPa 로 눌러 뚜껑이 멈춘 때의 안쪽 기공이 11.5 % 가 되는 항복을 찾는다.  걷기 (격자 한 칸씩 · 충전 셋) → 곧게 이은 값 → 그 값으로 확인 → 자격 다섯.  무엇을 돌지는 잡이 읽은 값을 보고 스스로 정한다"
+
+
+def fill(text, tiny=None):
+    """The marks @@NAME@@ of tool and job."""
+    marks = dict(JOBNAME=JOBNAME, DIR=RUN_FOLDER, TIME=f"{HOURS:02d}:00:00", TIME_S=HOURS * 3600, DISK_GB=1 if tiny else DISK_GB, COMMIT=COMMIT, CODE_TGZ=CODE_TGZ, CODE_TGZ_SHA256=hashlib.sha256(code_tgz()).hexdigest(),
+                 PINS="\n".join(f"{v}  {k}" for k, v in CODE.items()), PYTHON=VERSIONS[0], NUMPY=VERSIONS[1], TAICHI=VERSIONS[2], SAID=SAID, **{f"LINKS{k}": v for k, v in LINKS.items()})
+    out = re.sub(r"@@([A-Z0-9_]+)@@", lambda m: str(marks[m.group(1)]), text)
+    if "@@" in out:
+        raise ValueError("a mark is left")
+    return out
+
+
+def files(tiny=None):
+    """Everything the block writes: {name: text}."""
+    return {"s3_tool.sh": fill((FOLDER / "s3_tool.sh").read_text(encoding="utf-8"), tiny), "s3_job.sh": fill((FOLDER / "s3_job.sh").read_text(encoding="utf-8"), tiny), "s3_run.py": RUNNER.read_text(encoding="utf-8"), "plan.json": plan_text(plan(tiny))}
+
+
+def lint(name, text):
+    """What is wrong with one of the files, by the rules of block 2c (which knows its own job file by name)."""
+    bad = [q.replace("gpu2_job.sh", name) for q in two.lint("gpu2_job.sh" if name == "s3_job.sh" else name, text)]
+    return bad + ([f"{name}: end mark of a file inside"] if re.search(r"^S3_\w+_END$", text, re.M) else [])
+
+
+def block(tiny=None):
+    """The text to paste."""
+    d = RUN_FOLDER
+    lines = ["set +H",
+             "S3_REPO='<계정>/<저장소>'",
+             "# 수영 3D 엔진 단계 ③ · 순수 SE 의 항복 — 파일 넷을 쓰고 지문이 맞을 때만 점검한다 (내지 않는다 · 내는 줄은 따로) · 개발 자료",
+             f"# 윗줄 = 공개 저장소 이름 (코드를 정해 둔 커밋에서 받는다).  채우지 않으면 홈에 올린 {CODE_TGZ} 를 쓴다",
+             f'S3_DIR="$HOME/{d}"',
+             'mkdir -p "$S3_DIR/logs"']
+    gate = []
+    for name, text in files(tiny).items():
+        end, body = "S3_" + re.sub(r"\W", "_", name).upper() + "_END", text
+        if text.startswith("#" + BANG):
+            first, body = text.split("\n", 1)
+            lines += [f"printf '#\\041{first[2:]}\\n' > \"$S3_DIR/{name}\"", f"cat >> \"$S3_DIR/{name}\" <<'{end}'"]
+        else:
+            lines += [f"cat > \"$S3_DIR/{name}\" <<'{end}'"]
+        lines += [body + end]
+        gate.append(f"{hashlib.md5(text.encode()).hexdigest()}  {name}")
+    lines += ["S3_SUMS='" + "\n".join(gate) + "'",
+              'if (cd "$S3_DIR" && printf \'%s\\n\' "$S3_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf \'%s\\n\' "$S3_REPO" > "$S3_DIR/code_source.txt"; bash "$S3_DIR/s3_tool.sh" check; '
+              'else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi']
+    return "\n".join(lines) + "\n"
+
+
+def lint_block(tiny=None):
+    text = block(tiny)
+    bad = [q for name, t in files(tiny).items() for q in lint(name, t)] + [f"block: {q}" for q in two.private(text)]
+    if not text.startswith("set +H\n") or BANG in text or "\t" in text or "\r" in text:
+        bad.append("block: first line, exclamation mark, tab or carriage return")
+    if shutil.which("bash") and subprocess.run(["bash", "-n"], input=text, capture_output=True, text=True).returncode:
+        bad.append("block: bash -n")
+    return bad
+
+
+def code_tgz():
+    """The engine files in one tar file: the same bytes every time (stored, not compressed, so that no version of zlib plays a part)."""
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w", format=tarfile.USTAR_FORMAT) as tf:
+        for name in CODE:
+            data, ti = (ROOT / name).read_bytes(), tarfile.TarInfo(name)
+            ti.size, ti.mtime, ti.mode = len(data), two.TAR_MTIME, 0o644
+            tf.addfile(ti, io.BytesIO(data))
+    data, out = buf.getvalue(), bytearray(b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\xff")
+    for at in range(0, len(data), 65535):
+        part = data[at:at + 65535]
+        out += bytes([at + 65535 >= len(data)]) + struct.pack("<HH", len(part), len(part) ^ 0xFFFF) + part
+    return bytes(out + struct.pack("<II", zlib.crc32(data) & 0xFFFFFFFF, len(data) & 0xFFFFFFFF))
+
+
+def check_code():
+    """The engine of the block = the files of this tree, and, where git can tell, those of the commit it reads."""
+    bad = [f"{name}: not the fingerprint in CODE" for name, want in CODE.items() if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != want]
+    if shutil.which("git") and subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", COMMIT], capture_output=True).returncode == 0:
+        bad += [f"{name}: commit {COMMIT[:9]} has another file" for name, want in CODE.items() if hashlib.sha256(two.of_commit(COMMIT, name) or b"").hexdigest() != want]
+    return bad
+
+
+def with_fingerprint(guide, md5):
+    """run.md names the block it is for: 'block3.txt md5 ..'."""
+    return re.sub(rf"(`{re.escape(BLOCK)}` md5 `)[0-9a-f]{{32}}(`)", rf"\g<1>{md5}\g<2>", guide)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true", help="compare with the files instead of writing them")
+    ap.add_argument("--make-code-tgz", type=Path, default=None, metavar="P", help="write the engine as one tar file")
+    ap.add_argument("--tiny", nargs=2, default=None, metavar=("KIND", "FOLDER"), help="write the block of a trial on this machine")
+    a = ap.parse_args(argv)
+    bad = check_code()
+    if a.make_code_tgz is not None and not bad:
+        a.make_code_tgz.write_bytes(code_tgz())
+        print(f"wrote {a.make_code_tgz} · {len(CODE)} files · sha256 {hashlib.sha256(code_tgz()).hexdigest()}")
+        return 0
+    kind, guide = a.tiny[0] if a.tiny else None, FOLDER / "run.md"
+    bad += lint_block(kind)
+    if not bad:
+        text, f = block(kind), (Path(a.tiny[1]) if a.tiny else FOLDER) / BLOCK
+        md5 = hashlib.md5(text.encode()).hexdigest()
+        said = guide.read_text(encoding="utf-8") if guide.is_file() else ""
+        if kind is None and with_fingerprint(said, md5) != said:
+            if a.check:
+                bad.append(f"run.md names another {BLOCK}: python3 scripts/make_suyoung_3d_stage3_block.py")
+            else:
+                guide.write_text(with_fingerprint(said, md5), encoding="utf-8")
+        if a.check:
+            if not f.is_file() or f.read_text(encoding="utf-8") != text:
+                bad.append(f"{BLOCK} is stale: python3 scripts/make_suyoung_3d_stage3_block.py")
+        else:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(text, encoding="utf-8")
+        print(f"{'read' if a.check else 'wrote'}: {f.name} · {text.count(chr(10))} lines · {len(text.encode())} bytes · md5 {md5}")
+    for q in bad:
+        print("NOT RIGHT:", q)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
