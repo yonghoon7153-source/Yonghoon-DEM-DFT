@@ -1,0 +1,11 @@
+JOB=412183 gbrlx111 · 회수 2026-12-22T07:47:42Z
+RUNNER=현행 실행기 꼴 (receipt · postcheck · pseudo_local) — 실행기 sha256 은 회수에서 못 잰다 (제출 블록 기록)
+DONE=RC=0 WALL_S=300393
+STOPPED=없음
+SEAL=SHA256SUMS sha256 42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2 · sha256sum -c 통과
+PP_LOCAL=ok (회수 시각의 참고 기록 — 실행 당시 증거 아님 · 잡 폴더 pseudo_local · PSEUDO_SHA256)
+PP_SOURCE=가리기 전 확인 · PP 줄 16 개 = 잡 폴더 실제 경로/pseudo_local · 원소별 파일 = 입력 ATOMIC_SPECIES · PSEUDO_SHA256 목록
+BOUND=4 (영수증 4 · 사후 검사 0 · 가리기 전 결속 확인 · redaction_proof.txt 4 줄 = 가림이 바꾼 출력 · 안 바뀐 출력은 OUT_SHA256 직접 일치)
+TAINTED=없음
+EXIT_LEFT=없음
+SKIPPED=pseudo_local(d) 

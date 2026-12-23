@@ -1,0 +1,1 @@
+NGPU=3 PER_CARD_GB=16.62 LIMIT_GB=23 RESULT=통과 BASIS=탐침 잡 401923 — 장마다 max(E_pw + 1.7, 실측 최대 + 1.1) GB · 4 단계 중 최대 · 다 통과 (θ 개정 1 B R0) · r0-fill: r0_probe.txt sha256 5338eb276936
