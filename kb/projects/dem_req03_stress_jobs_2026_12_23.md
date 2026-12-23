@@ -1,9 +1,9 @@
 ---
-title: "DEM 03 남은 응력 계산 (카드 R4) 셋 — 110 바로 뒤에 돌리고 010r2 는 그 뒤로 · 준비만 · 2026-12-23"
+title: "DEM 03 남은 응력 계산 (카드 R4) 셋 — 110 바로 뒤에 돌리고 010r2 는 그 뒤로 · 2026-12-23"
 date: 2026-12-23
 updated: 2026-12-23
 tags: [dem, w_ad, grain-boundary, ibb, block]
-status: 준비만 — 대조 계산 gbxslab 은 통과했다 (12-23 밤) · 사용자 승인을 기다린다 (승인 전에는 스크립트가 스스로 멈춘다)
+status: 붙여도 된다 — 대조 계산 통과 · 사용자 승인 (12-23 20:50 '응력 먼저 승인') · 아직 제출 확인 전
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -15,12 +15,12 @@ evidenceScope: multi-source-primary
 
 # DEM 03 남은 응력 계산 (카드 R4) 셋
 
-허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` · 카드 개정 3 · 5 · 6 의 R4 · 차례 제안 `D-2026-12-23-dem-req03-stress-before-010r2` (**proposed** — 아직 사용자 승인 아님).
+허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` · 카드 개정 3 · 5 · 6 의 R4 · 차례 결정 `D-2026-12-23-dem-req03-stress-before-010r2` (**active** — 사용자 12-23 20:50 *'응력 먼저 승인'*).
 
-## 1. 붙일 줄 (ibb 로그인 노드 · 한 번) — ⛔ 아직 붙이지 않는다
+## 1. 붙일 줄 (ibb 로그인 노드 · 한 번) — ✅ 붙여도 된다 (110 이 끝나기 전에)
 
-붙이는 때는 셋이 다 된 뒤다: ① 대조 계산 gbxslab 이 두 면 다 통과 (✅ 12-23 밤) ② 사용자가 차례를 승인 (원장이 active · ⏳ 물었다) ③ 110 (잡 436457) 이 끝나기 전이 가장 좋다 (끝난 뒤에도 010r2 가 아직 안 돌면 된다).
-그 전에 붙이면 '결정 원장에서 이 계산이 active 가 아니다' 를 찍고 아무것도 내지 않는다.
+붙이는 때는 셋이 다 된 뒤다: ① 대조 계산 gbxslab 이 두 면 다 통과 (✅ 12-23 밤) ② 사용자가 차례를 승인 (✅ 12-23 20:50 · 원장이 active) ③ 110 (잡 436457) 이 끝나기 전이 가장 좋다 (끝난 뒤에도 010r2 가 아직 안 돌면 된다).
+스크립트는 받은 판의 원장에서 이 결정이 active 인지 스스로 다시 본다.
 
 ```bash
 set +H; M=$HOME/work/Yonghoon-DEM-DFT; S=$HOME/work/submit_gbstress.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/wad/submit_gbstress_ibb.sh > $S && echo "2a471fdf9fc7900415089157d2e33a74f0cfcc77368943d29ef5f1e56fb00d55  $S" | sha256sum -c --quiet - || { echo "⛔ 제출 스크립트를 못 받았거나 지문이 다르다 — 내지 않았다"; false; } && ACCT="${ACCT:-}" bash $S

@@ -1,0 +1,24 @@
+start h2o
+title "h2o"
+memory total 2200 mb
+charge 0
+geometry units angstrom noautosym noautoz nocenter
+  O -0.00000001994666 0.00000000000000 -0.00717126057353
+  H 0.76018611043082 0.00000000000000 0.58433713823477
+  H -0.76018609048416 0.00000000000000 0.58433712233877
+end
+basis spherical
+  * library def2-tzvpp
+end
+dft
+  xc b3lyp
+  grid fine
+  convergence energy 1e-7
+  iterations 100
+  noprint "final vectors analysis"
+end
+cosmo
+  do_cosmo_smd true
+  solvent water
+end
+task dft energy
