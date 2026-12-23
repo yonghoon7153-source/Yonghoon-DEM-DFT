@@ -6,14 +6,20 @@ problem scripts of the fixed commit lie under code/.  What the items are for and
   job LANE [--retry]          items of a lane that are not finished (--retry: also those that failed).  SIGTERM (the queue sends it before the time is up) goes on to the running item: a bed saves
                               its state, anything else is simply done again.  The next job of the lane goes on from there
   lanes [--retry]             lanes with something left to do
-  status                      one line per item
+  status                      first the gates, one line per lane; then one line per item
   pack OUT.tgz [--partial]    everything but the states in one tar file, without the names of this machine
   probe cuda                  does Taichi compute on the card?
   problem SCRIPT ..           one known problem, unchanged, with a clock
   bed [--old-rule] .. RUN ..  the engine's own command line with the same clock; --old-rule = the contact step of the old program (the command line cannot choose it)
   springback ..               height of the grains at the end of the hold and after the opening
 
-Exit code of a job: 0 all items of the lane finished, 1 some failed and nothing else can be done, 3 refused at the door (nothing computed), 75 cut short: go on with another job.
+Arithmetic: an item with TI_FAST_MATH=0 in its 'env' computes precisely (Taichi's fast_math off).  The process that computes looks up after Taichi's start what it really
+has, stops if that is not what was asked for, and writes it into clock, receipt and ledger.
+Gate: an item with 'gate' is a known problem that is judged here as soon as it is computed, by the lines and the code of the judge (known_lines).  When a line is not met, or
+the problem breaks down, nothing after it in its lane is started.  A gate that was met with the arithmetic asked for is not asked again when the job goes on.
+
+Exit code of a job: 0 all items of the lane finished, 1 some failed and nothing else can be done, 3 refused at the door (nothing computed), 4 its gate stayed shut (nothing
+after it was started), 75 cut short: go on with another job.
 There is no exclamation mark in this file: it travels inside a shell block.
 """
 import argparse
@@ -23,6 +29,7 @@ import importlib.metadata
 import importlib.util
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -37,7 +44,8 @@ RUN = Path(__file__).resolve().parent
 OUT, CODE, BEDS = RUN / "out", RUN / "code", RUN / "out" / "beds"
 PROBLEMS = CODE / "docs/reviews/suyoung_3d_engine_v2_20261222/known_solutions"
 FINISHED = ("DONE", "NOT_REACHED")                  # NOT_REACHED: the bed used up its step limit before the target; that is an answer, not a cut
-CUT, AT_THE_DOOR = 75, 3
+STOPPED = ("FAILED", "NOT_MET")                     # FAILED: it broke down.  NOT_MET: a gate was computed and a line was not met
+CUT, AT_THE_DOOR, SHUT = 75, 3, 4
 TEXT = (".json", ".jsonl", ".csv", ".log", ".out", ".txt")
 
 
@@ -79,16 +87,117 @@ def note(rec):
     write(OUT / "items" / f"{rec['item']}.json", rec)
 
 
+# --- lines of the known problems: the runner asks them at a gate, the judge over the whole return.  One number, one code -------------------------------------------
+
+LINES = dict(momentum=1e-5, shape_cells=0.02,       # [design V0]
+             block_stress=0.01,                     # [design V2]
+             sphere_force=0.05,                     # [design V3], against the finite-element force (decision Q2 of 2026-12-23), from 2 cells of depth on
+             work_back=0.95,                        # [design V5]
+             gpu_cpu_mpa=0.1)                       # [plan.md 1 A, settled 2026-12-23 before any result] 1/30 of the 1 % at which a pressure of 0.30 GPa is read
+V7_FRAMES = 360                                     # of the script v7_numbering.py, new rule
+
+
+def largest(values):
+    """The largest, or no number at all when one of them is none (max() would pass over it)."""
+    values = [float(q) for q in values]
+    return max(values) if all(math.isfinite(q) for q in values) else math.nan
+
+
+def read_csv(text):
+    import numpy as np
+    rows = [q for q in text.splitlines() if q and not q.startswith("#")]
+    a = np.array([[float(c) for c in q.split(",")] for q in rows[1:]])
+    return {k: a[:, i] for i, k in enumerate(rows[0].split(","))}
+
+
+def difference(a, b):
+    """(root mean square, largest) difference of the lid pressure of run b from run a, GPa, at the same lid height, over the pressing.  a, b = (heights falling, pressures).
+    Where both have the same heights this is the frame-by-frame difference of V7."""
+    import numpy as np
+    (ha, pa), (hb, pb) = ((np.asarray(q, float) for q in r) for r in (a, b))
+    use = (hb <= ha.max()) & (hb >= ha.min())
+    d = pb[use] - np.interp(-hb[use], -ha, pa)
+    return float(np.sqrt(np.mean(d ** 2))), float(np.abs(d).max())
+
+
+def frames_missing(item, table):
+    """Words when the small bed stopped before its last frame, else None.  (Its script says so in its log and ends as if nothing had happened.)"""
+    n = len(table["p_lid_gpa"])
+    return f"{n} 프레임에서 멈춤" if n < item.get("set", {}).get("FRAMES", V7_FRAMES) else None
+
+
+def known_lines(item, result, cpu=None, more=""):
+    """The lines of one known problem: [{item, line, value, met}].  result: 'result' of its receipt, for the small bed its table; cpu: the same of the processor (the small
+    bed needs it, for the others it is told beside the value); more: words after the value."""
+    q, c = result, cpu
+    beside = lambda words: f" (CPU {words(c)})" if c is not None else ""
+    row = lambda name, line, value, met: dict(item=name, line=line, value=value + more, met=bool(met))
+    if item["script"] == "v0_flight.py":
+        p = lambda d: f"{d['momentum_change']:.1e}"
+        return [row("V0 운동량의 변화", f"≤ {LINES['momentum']:g}", p(q) + beside(p), q["momentum_change"] <= LINES["momentum"]),
+                row("V0 모양의 변화", f"≤ {LINES['shape_cells']:g} 칸", f"{q['shape_cells']:.4f} 칸" + beside(lambda d: f"{d['shape_cells']:.4f}"), q["shape_cells"] <= LINES["shape_cells"])]
+    if item["script"] == "v2_block.py":
+        worst = lambda d: largest([d["lid_worst"], d["floor_worst"]])
+        return [row("V2 응력 (손으로 푼 해와의 가장 큰 차)", f"≤ {100 * LINES['block_stress']:g} %", f"{100 * worst(q):.2f} %" + beside(lambda d: f"{100 * worst(d):.2f} %"), worst(q) <= LINES["block_stress"])]
+    if item["script"] == "v3_spheres.py":
+        cells = item["args"][item["args"].index("--cells") + 1]
+        back, pulls = q.get("work_back", math.nan), q.get("lowest_lid_load", math.nan) < 0 or not q.get("lid_load_at_end", math.nan) == 0        # (missing when it stopped while pressing)
+        return [row(f"V3 공 둘 {cells} 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차)", f"≤ {100 * LINES['sphere_force']:g} %", f"{100 * q['worst_against_fe']:.2f} %" + beside(lambda d: f"{100 * d['worst_against_fe']:.2f} %"),
+                    q["worst_against_fe"] <= LINES["sphere_force"] and not q["stopped"]),
+                row("V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일", f"≥ {100 * LINES['work_back']:g} % · 당기지 않음",
+                    f"{100 * back:.1f} %" + beside(lambda d: f"{100 * d['work_back']:.1f} %") + f" · {'당김' if pulls else '당기지 않음'}" if math.isfinite(back) else f"떼지 못하고 멈춤: {q['stopped'][:60]}",
+                    back >= LINES["work_back"] and not pulls)]
+    if item["script"] == "v7_numbering.py":
+        rms, top = difference((c["lid_height_um"], c["p_lid_gpa"]), (q["lid_height_um"], q["p_lid_gpa"]))
+        return [row("작은 침대: GPU 와 CPU 의 뚜껑 압력 차", f"≤ {LINES['gpu_cpu_mpa']:g} MPa", f"{1e6 * rms:.3g} kPa (한 프레임의 가장 큰 차 {1e6 * top:.3g} kPa · 끝 압력 {1e3 * c['p_lid_gpa'][:len(q['p_lid_gpa'])][-20:].mean():.0f} MPa)",
+                    1e3 * rms <= LINES["gpu_cpu_mpa"])]
+    raise ValueError(f"no lines for {item['script']}")
+
+
+# --- which arithmetic ---------------------------------------------------------------------------------------------------------------------------------------------
+
+ARITHMETIC = {True: "빠른 셈", False: "정밀한 셈"}
+
+
+def asked_fast_math(item):
+    """What the plan asks of this item: False = precise (TI_FAST_MATH=0 in its surroundings), None = nothing, Taichi's own setting."""
+    q = item.get("env", {}).get("TI_FAST_MATH")
+    return None if q is None else bool(int(q))
+
+
+def fast_math_here():
+    """What Taichi has in this process; None where it cannot tell."""
+    import taichi as ti
+    q = getattr(getattr(ti, "cfg", None), "fast_math", None)
+    return None if q is None else bool(q)
+
+
+def arithmetic(eng):
+    """Looks up the arithmetic right after Taichi's start and writes it into every part of the engine's receipts.  A process that was told to compute precisely and finds the
+    fast arithmetic on stops there, before its first step."""
+    start0, begin0 = eng.start, eng.RunFiles.begin
+
+    def start(*a, **k):
+        start0(*a, **k)
+        asked = os.environ.get("TI_FAST_MATH")
+        if asked and not fast_math_here() is bool(int(asked)):
+            raise SystemExit(f"OTHER_ARITHMETIC: asked for with TI_FAST_MATH={asked}, but Taichi computes with fast_math={fast_math_here()}")
+    eng.start = start
+    eng.RunFiles.begin = lambda self, head, entry: begin0(self, head, dict(entry, fast_math=fast_math_here()))
+
+
+# --- items and lanes -----------------------------------------------------------------------------------------------------------------------------------------------
+
 def blocked(p, state):
-    """Items that are not started because something before them failed: a 'must' of their lane, or one they follow.  state: {item: status}.  (The judge asks this too.)"""
+    """Items that are not started because something before them failed: a 'must' or a gate of their lane, or one they follow.  state: {item: status}.  (The judge asks this too.)"""
     out = []
     for names in p["lanes"].values():
         over = False
         for name in names:
             item = p["items"][name]
-            if state[name] == "FAILED":
-                over = over or bool(item.get("must"))
-            elif state[name] not in FINISHED and (over or any(state[q] == "FAILED" or q in out for q in item.get("after", []))):
+            if state[name] in STOPPED:
+                over = over or bool(item.get("must") or item.get("gate"))
+            elif state[name] not in FINISHED and (over or any(state[q] in STOPPED or q in out for q in item.get("after", []))):
                 out.append(name)
     return out
 
@@ -101,8 +210,21 @@ def of_another_plan():
     return None
 
 
+def state_of(name, item):
+    """Status of an item.  A gate counts as met only with its lines on record and with the arithmetic that is asked for now; else it has still to be asked."""
+    rec, asked = ledger(name), asked_fast_math(item)
+    if item.get("gate") and rec["status"] == "DONE" and not (rec.get("lines") and all(q["met"] for q in rec["lines"]) and (asked is None or rec.get("fast_math") is asked)):
+        return "NEW"
+    return rec["status"]
+
+
 def states_of(p):
-    return {name: ledger(name)["status"] for names in p["lanes"].values() for name in names}
+    return {name: state_of(name, p["items"][name]) for names in p["lanes"].values() for name in names}
+
+
+def shut_gates(p, lane):
+    """The gates of a lane that keep the rest of it from being started."""
+    return [name for name in p["lanes"][lane] if p["items"][name].get("gate") and state_of(name, p["items"][name]) in STOPPED]
 
 
 # --- one item ----------------------------------------------------------------------------------------------------------------------------
@@ -200,10 +322,24 @@ def tidy(item, engine_name):
     return kept
 
 
+def ask_at_the_gate(name, item):
+    """The lines of the judge, asked of what this problem has just written."""
+    f = sorted((OUT / name).glob("*.csv" if item["script"] == "v7_numbering.py" else "*.json"))
+    if not len(f) == 1:
+        raise ValueError(f"{len(f)} results in out/{name}, 1 wanted")
+    if f[0].suffix == ".json":
+        return known_lines(item, read(f[0])["result"])
+    table = read_csv(f[0].read_text())
+    if frames_missing(item, table):
+        raise ValueError(frames_missing(item, table))
+    return known_lines(item, table, cpu=read_csv((CODE / item["cpu_file"]).read_text()))
+
+
 def run_item(name, item, arch, came, child):
     """One item to its end, to a failure or to the signal.  Returns its record."""
     rec = ledger(name)
     rec["status"] = "RUNNING"
+    rec.pop("lines", None)
     for q in item.get("after", []) if not rec["attempts"] else []:
         rec["room"].update(ledger(q).get("room", {}))                                # the engine does not take a state into a run with fewer colours
     env = dict(os.environ, ARCH=arch, OUT_JSON=f"out/{name}/{name}.json", **item.get("env", {}))
@@ -235,6 +371,18 @@ def run_item(name, item, arch, came, child):
             continue
         rec["status"] = "DONE" if code == 0 else "NOT_REACHED" if item["kind"] == "bed" and code == 3 else "FAILED"
         rec["why"] = "" if code == 0 else said or last_words(log, 600).strip()[-600:]
+        if item["kind"] in ("problem", "bed"):
+            clock, asked = OUT / "clock" / f"{name}.{len(rec['attempts'])}.json", asked_fast_math(item)
+            rec["fast_math"] = read(clock).get("fast_math") if clock.is_file() else None
+            if rec["status"] in FINISHED and asked is not None and not rec["fast_math"] is asked:
+                rec.update(status="FAILED", why=f"OTHER_ARITHMETIC: fast_math={rec['fast_math']} in the clock, {asked} asked for")
+        if item.get("gate") and rec["status"] == "DONE":
+            try:
+                rec["lines"] = ask_at_the_gate(name, item)
+                rec["why"] = " · ".join(f"{q['item']} {q['value']} (선 {q['line']})" for q in rec["lines"] if not q["met"])
+                rec["status"] = "NOT_MET" if rec["why"] else "DONE"
+            except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:
+                rec.update(status="FAILED", why=str(exc) if isinstance(exc, ValueError) else f"no answer at the gate: {type(exc).__name__}: {exc}")
         if item["kind"] == "bed" and rec["status"] in FINISHED:
             rec["states"] = tidy(item, engine_name)
         break
@@ -325,29 +473,62 @@ def job(lane, retry=False):
     for name in p["lanes"][lane]:
         if came:
             break
-        if retry and ledger(name)["status"] == "FAILED" or not ledger(name)["status"] in FINISHED + ("FAILED",) and name not in blocked(p, states_of(p)):
+        state = states_of(p)
+        if retry and state[name] in STOPPED or not state[name] in FINISHED + STOPPED and name not in blocked(p, state):
             run_item(name, p["items"][name], p["arch"], came, child)
-    now_, stuck = states_of(p), blocked(p, states_of(p))
+    now_, stuck, shut = states_of(p), blocked(p, states_of(p)), shut_gates(p, lane)
     failed = [name for name in p["lanes"][lane] if now_[name] == "FAILED"]
-    left = [name for name in p["lanes"][lane] if not now_[name] in FINISHED + ("FAILED",) and name not in stuck]
-    status = "CUT" if left else "DONE_WITH_FAILURES" if failed else "DONE"
-    record(status, left=left, failed=failed, blocked=[name for name in p["lanes"][lane] if name in stuck])
-    print(f"[{now()}] lane {lane}: {status}" + (f", left: {' '.join(left)}" if left else "") + (f", failed: {' '.join(failed)}" if failed else ""), flush=True)
-    return CUT if left else 1 if failed else 0
+    left = [name for name in p["lanes"][lane] if not now_[name] in FINISHED + STOPPED and name not in stuck]
+    status = "CUT" if left else ("GATE_NOT_MET" if now_[shut[0]] == "NOT_MET" else "GATE_BROKE_DOWN") if shut else "DONE_WITH_FAILURES" if failed else "DONE"
+    record(status, left=left, failed=failed, gate=shut, blocked=[name for name in p["lanes"][lane] if name in stuck])
+    print(f"[{now()}] lane {lane}: {status}" + (f", left: {' '.join(left)}" if left else "") + (f", gate: {' '.join(shut)}" if shut else "") + (f", failed: {' '.join(failed)}" if failed else ""), flush=True)
+    return CUT if left else SHUT if shut else 1 if failed else 0
 
 
 def open_lanes(retry=False):
-    """Lanes with something a job could still do (with retry: failed items too)."""
+    """Lanes with something a job could still do (with retry: failed items and gates that were not met too)."""
     p = plan()
     state = states_of(p)
-    done = FINISHED if retry else FINISHED + ("FAILED",)
+    done = FINISHED if retry else FINISHED + STOPPED
     stuck = [] if retry else blocked(p, state)
     return [lane for lane, names in p["lanes"].items() if any(not state[name] in done and name not in stuck for name in names)]
+
+
+def at_the_gate(p, lane):
+    """How a lane stands in front of its gates, in one line; None = it has none."""
+    names = [name for name in p["lanes"][lane] if p["items"][name].get("gate")]
+    state, shut = {name: state_of(name, p["items"][name]) for name in names}, shut_gates(p, lane)
+    if not names:
+        return None
+    how = lambda name: f"{ARITHMETIC[ledger(name)['fast_math']]} · " if ledger(name).get("fast_math") in ARITHMETIC else ""
+    if shut:
+        what, why = ("못 넘음", "") if state[shut[0]] == "NOT_MET" else ("문의 시험이 스스로 멈춤", f"{shut[0]}: ")
+        return f"⛔ {what} · {how(shut[0])}{why}{ledger(shut[0])['why'].strip().splitlines()[-1][-200:]} → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다"
+    if all(q == "DONE" for q in state.values()):
+        lines = [q for name in names for q in ledger(name)["lines"]]
+        return f"✅ 넘음 · {how(names[0])}선 {len(lines)} 개 모두 · {lines[0]['item']} {lines[0]['value']} (선 {lines[0]['line']})"
+    met = sum(q == "DONE" for q in state.values())
+    return f"… 재는 중 ({met} / {len(names)} 넘음)" if "RUNNING" in state.values() else f"– 아직 ({met} / {len(names)} 넘음)" if met or "CUT" in state.values() else "– 아직"
+
+
+def hours_left(words, about_steps):
+    """From the last line of a bed that is being pressed: hours to about_steps at the pace so far.  None: not pressing, or nothing to go by."""
+    m = re.match(r"load step (\d+) .* ([\d.]+) s/step$", words.strip())
+    if not m or not about_steps or int(m.group(1)) >= about_steps:
+        return None
+    return (about_steps - int(m.group(1))) * float(m.group(2)) / 3600
 
 
 def status():
     p = plan()
     stuck = blocked(p, states_of(p))
+    gates = {lane: at_the_gate(p, lane) for lane in p["lanes"]}
+    if any(gates.values()):
+        print("문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다")
+        for lane, words in gates.items():
+            print(f"  {lane:<9} {words}")
+        if p.get("times"):
+            print(p["times"])
     for lane, names in p["lanes"].items():
         f = OUT / "lanes" / f"{lane}.json"
         q = read(f) if f.is_file() else dict(status="NEW")
@@ -359,11 +540,12 @@ def status():
             line = f"  {name:<16} {rec['status']:<11} {spent / 60:7.1f} 분" + (f" · {len(rec['attempts'])} 번에 나눠" if len(rec["attempts"]) > 1 else "")
             if rec["status"] == "RUNNING":
                 words = [w for w in last_words(OUT / "logs" / rec["attempts"][-1]["log"]).splitlines() if w.strip()]
-                line += f" · {rec['attempts'][-1]['started']} 부터" + (f"\n      {words[-1][:150]}" if words else "")
-            elif rec["status"] == "FAILED":
+                left = hours_left(words[-1] if words else "", p["items"][name].get("about_steps"))
+                line += f" · {rec['attempts'][-1]['started']} 부터" + (f"\n      {words[-1][:150]}" if words else "") + (f"\n      지금 빠르기면 누르기 끝까지 약 {left:.1f} 시간 더 [추정]" if left else "")
+            elif rec["status"] in STOPPED:
                 line += " · " + rec.get("why", "").replace("\n", " ")[-150:]
             elif name in stuck:
-                line += " · 앞의 것이 실패해 시작하지 않음"
+                line += " · 문이 닫혀 시작하지 않음" if shut_gates(p, lane) else " · 앞의 것이 실패해 시작하지 않음"
             print(line)
 
 
@@ -407,7 +589,7 @@ def write_clock(path, seen):
     import taichi as ti
     each = sorted(t / n for n, t in seen["runs"])
     n, total = sum(q for q, _ in seen["runs"]), sum(t for _, t in seen["runs"])
-    write(path, dict(arch=str(getattr(getattr(ti, "cfg", None), "arch", None)).split(".")[-1], points=seen["points"], steps=n, engine_s=total, median_s_per_step=each[len(each) // 2] if each else None,
+    write(path, dict(arch=str(getattr(getattr(ti, "cfg", None), "arch", None)).split(".")[-1], fast_math=fast_math_here(), points=seen["points"], steps=n, engine_s=total, median_s_per_step=each[len(each) // 2] if each else None,
                      tenth_and_ninetieth_percentile=[each[len(each) // 10], each[(9 * len(each)) // 10]] if each else None, wall_s=time.perf_counter() - seen["t0"]))
 
 
@@ -421,7 +603,9 @@ def load_script(path):
 def problem(script, clock, change, rest):
     sys.path.insert(0, str(PROBLEMS))
     import common
-    seen = watch(common.engine(), places=script == "v3_spheres.py")
+    seen, write0 = watch(common.engine(), places=script == "v3_spheres.py"), common.write
+    arithmetic(common.engine())
+    common.write = lambda *a, **k: write0(*a, **k, fast_math=fast_math_here())
     mod = load_script(PROBLEMS / script)
     for q in change:
         k, v = q.split("=", 1)
@@ -452,6 +636,7 @@ def bed(old_rule, clock, rest):
     sys.path.insert(0, str(CODE / "scripts"))
     import suyoung_3d_engine_v2 as eng
     seen = watch(eng)
+    arithmetic(eng)
     if old_rule:
         choose_old_rule(eng)
     try:
@@ -515,7 +700,7 @@ def pack(target, partial=False):
         print(of_another_plan())
         return 1
     state, stuck = states_of(p), blocked(p, states_of(p))
-    left, failed = [name for name, q in state.items() if not q in FINISHED + ("FAILED",) and name not in stuck], [name for name, q in state.items() if q == "FAILED"]
+    left, failed, not_met = [name for name, q in state.items() if not q in FINISHED + STOPPED and name not in stuck], *([name for name, q in state.items() if q == word] for word in STOPPED)
     if left and not partial:
         print(f"NOT_FINISHED (덜 끝남): {' '.join(left)}")
         return 1
@@ -525,7 +710,7 @@ def pack(target, partial=False):
             text = p1.read_text(errors="replace")
             files[str(p1.relative_to(RUN))] = text if p1.name == "plan.json" else clean(text, words)
     states = [dict(q, item=name) for name in p["items"] for q in ledger(name)["states"]]
-    files["MANIFEST.json"] = json.dumps(dict(label=p["label"], physics_result=False, stage=p["stage"], made=now(), complete=not left, left=left, failed=failed, blocked=stuck, plan_sha256=sha256(RUN / "plan.json"),
+    files["MANIFEST.json"] = json.dumps(dict(label=p["label"], physics_result=False, stage=p["stage"], made=now(), complete=not left, left=left, failed=failed, not_met=not_met, blocked=stuck, plan_sha256=sha256(RUN / "plan.json"),
                                              runner_sha256=sha256(__file__), states_left_on_the_server=states), indent=1) + "\n"
     leaks = [name for name, text in files.items() if not clean(name, words) == name or not clean(text, words) == text]
     if leaks:
@@ -545,7 +730,8 @@ def pack(target, partial=False):
             ti.size, ti.mode, ti.mtime = len(data), 0o644, int(time.time())
             tf.addfile(ti, io.BytesIO(data))
     os.replace(beside, target)
-    print(f"PACKED {Path(target).name} · 파일 {len(files)} 개 · {Path(target).stat().st_size / 1e6:.1f} MB · sha256 {sha256(target)}" + (f" · 덜 끝남: {' '.join(left)}" if left else "") + (f" · 실패: {' '.join(failed)}" if failed else ""))
+    print(f"PACKED {Path(target).name} · 파일 {len(files)} 개 · {Path(target).stat().st_size / 1e6:.1f} MB · sha256 {sha256(target)}" + (f" · 덜 끝남: {' '.join(left)}" if left else "") + (f" · 실패: {' '.join(failed)}" if failed else "")
+          + (f" · 문을 못 넘음: {' '.join(not_met)}" if not_met else ""))
     return 0
 
 
@@ -584,6 +770,10 @@ def main(argv=None):
         if of_another_plan():
             print("  ⛔ " + of_another_plan(), file=sys.stderr)
             return 1
+        p = plan()
+        for lane in [] if a.retry else p["lanes"]:
+            if shut_gates(p, lane):
+                print(f"  ⛔ {lane}: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)", file=sys.stderr)
         print(" ".join(open_lanes(a.retry)))
         return 0
     if a.cmd == "status":

@@ -28,17 +28,13 @@ if str(HERE) not in sys.path:
 import make_suyoung_3d_engine_gpu2_blocks as mk  # noqa: E402
 import suyoung_3d_engine_gpu2_run as rn  # noqa: E402
 
-LINES = dict(momentum=1e-5, shape_cells=0.02,       # [design V0]
-             block_stress=0.01,                     # [design V2]
-             sphere_force=0.05,                     # [design V3], against the finite-element force (decision Q2 of 2026-12-23), from 2 cells of depth on
-             work_back=0.95,                        # [design V5]
-             settled_solid=0.01, settled_share=0.05,        # [Wave 1G, 1H] last two grids; what is called settled, not a pass line
-             gpu_cpu_mpa=0.1)                       # [plan.md §1 A, settled 2026-12-23 before any result] 1/30 of the 1 % at which a pressure of 0.30 GPa is read
+LINES = dict(rn.LINES,                             # those of the known problems: the runner asks them at the gates of block 2, with the same code (rn.known_lines)
+             settled_solid=0.01, settled_share=0.05)        # [Wave 1G, 1H] last two grids; what is called settled, not a pass line
 OTHER_ROUNDING_KPA = 1.35                           # V7 bed on a CPU with and without fast_math: what another way of rounding alone does (trial.md); a remark, not a line
 BY_LUCK = 3.0                                       # a miss of the numbering line by no more than this factor also comes by luck (plan.md §4): it stays a miss, but block 2 may open
 OLD_BED = dict(solid_fraction=0.7327, am_share_lid=0.763, springback_pct=10.9)             # old program, registered bed, seed 101, 8 cells: checklist.md rows 2, 4 (read at the lid) and 38
-STEPS_REGISTERED = 200_000                          # rough number of steps of one registered run at 8 cells, for the time estimate only
-V7_FRAMES = 360                                     # of the script v7_numbering.py, new rule
+STEPS_REGISTERED = mk.STEPS_REGISTERED              # rough number of steps of one registered run at 8 cells, for the time estimate only
+difference, read_csv, largest = rn.difference, rn.read_csv, rn.largest
 PLAIN = re.compile(r"[\w.<>+/-]+")
 
 
@@ -67,7 +63,7 @@ class Return:
         self.items = {q: self.json(f"out/items/{q}.json") if f"out/items/{q}.json" in self.files else dict(status="NEW", attempts=[]) for q in names}
         state = {q: self.items[q]["status"] for q in names}
         self.not_started = rn.blocked(want, state)
-        left = [q for q in names if state[q] not in rn.FINISHED + ("FAILED",) and q not in self.not_started]
+        left = [q for q in names if state[q] not in rn.FINISHED + rn.STOPPED and q not in self.not_started]
         if left or self.manifest.get("complete") is not True:
             raise Refused(f"NOT_FINISHED: {', '.join(left) or 'the manifest says so'}")
         for q in self.not_started:
@@ -77,6 +73,9 @@ class Return:
         for name, item in want["items"].items():
             if self.items[name]["status"] != "FAILED":
                 dict(problem=self._problem, bed=self._bed, volume=self._volume).get(item["kind"], lambda *_: None)(name, item)
+            asked = rn.asked_fast_math(item)
+            if item["kind"] in ("problem", "bed") and self.items[name]["status"] != "FAILED" and asked is not None and self.arithmetic(name) is not asked:
+                raise Refused(f"OTHER_ARITHMETIC: {name}: the plan asks for {rn.ARITHMETIC[asked]}, its receipts say {rn.ARITHMETIC.get(self.arithmetic(name), 'nothing')}")
 
     @staticmethod
     def _open(tgz):
@@ -120,6 +119,32 @@ class Return:
         if not v[0].startswith(w[0] + ".") or v[1:] != w[1:]:
             raise Refused(f"OTHER_VERSIONS: lane {lane}: {v}, wanted {w}")
 
+    def arithmetic(self, name):
+        """True: Taichi's fast arithmetic, False: precise, None: not written down (the runner of block 1).  Clocks of all its processes and all parts of its receipt must agree."""
+        told = {q.get("fast_math") for q in self._clock(name) if q["steps"]}
+        if self.plan["items"][name]["kind"] == "bed":
+            told |= {q.get("fast_math") for q in self.receipt(name)["parts"]}
+        if len(told) != 1:
+            said = ", ".join(sorted(rn.ARITHMETIC.get(q, "nothing") for q in told))
+            raise Refused(f"OTHER_ARITHMETIC: {name}: computed with more than one ({said})" if told else f"NOTHING_COMPUTED: {name}")
+        return told.pop()
+
+    def one_arithmetic(self, names):
+        """Beds are compared only when all were made with the same arithmetic."""
+        made = {q: self.arithmetic(q) for q in names}
+        if len(set(made.values())) > 1:
+            raise Refused("DIFFERENT_ARITHMETIC: not compared: " + ", ".join(f"{k} {rn.ARITHMETIC.get(v, 'not written down')}" for k, v in made.items()))
+
+    def arithmetic_words(self):
+        """With which arithmetic this return was made, for the top of the page."""
+        made = {q: self.arithmetic(q) for q, item in self.plan["items"].items() if item["kind"] in ("problem", "bed") and self.items[q]["status"] != "FAILED"}
+        if set(made.values()) == {None}:
+            return "셈: 이 묶음의 실행기는 적지 않았다 — 따로 끄지 않았으니 Taichi 의 기본 (빠른 셈 · fast_math 켬)"
+        kinds = sorted(set(made.values()), key=str)
+        if len(kinds) == 1:
+            return f"셈: 모두 {rn.ARITHMETIC[kinds[0]]} (fast_math {'켬' if kinds[0] else '끔'} · 항목마다의 영수증)"
+        return "셈이 섞여 있다: " + " · ".join(f"{rn.ARITHMETIC.get(k, '적지 않음')} = {', '.join(q for q, v in made.items() if v is k)}" for k in kinds) if made else "셈: 계산한 항목이 없다"
+
     @property
     def arch(self):
         return "cuda" if self.plan["arch"] == "cuda" else "x64"
@@ -138,8 +163,8 @@ class Return:
             f = [q for q in self.files if q.startswith(f"out/{name}/v7_") and q.endswith(".csv")]
             if len(f) != 1 or f"/v7_{item['args'][1]}_pair-" not in f[0]:
                 raise Refused(f"MISSING: the frames of {name}")
-            if len(self.table(name)["p_lid_gpa"]) < item.get("set", {}).get("FRAMES", V7_FRAMES):                       # that script says so in its log and ends as if nothing had happened
-                self.items[name] = dict(self.items[name], status="FAILED", why=f"{len(self.table(name)['p_lid_gpa'])} 프레임에서 멈춤")
+            if rn.frames_missing(item, self.table(name)):
+                self.items[name] = dict(self.items[name], status="FAILED", why=rn.frames_missing(item, self.table(name)))
             return
         d = self.result(name)
         if d["engine_sha256"] != mk.CODE["scripts/suyoung_3d_engine_v2.py"]:
@@ -229,36 +254,15 @@ def same(a, b):
         return str(a) == str(b)
 
 
-def read_csv(text):
-    rows = [q for q in text.splitlines() if q and not q.startswith("#")]
-    a = np.array([[float(c) for c in q.split(",")] for q in rows[1:]])
-    return {k: a[:, i] for i, k in enumerate(rows[0].split(","))}
-
-
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # What the numbers say
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-def difference(a, b):
-    """(root mean square, largest) difference of the lid pressure of run b from run a, GPa, at the same lid height, over the pressing.  a, b = (heights falling, pressures).
-    Where both have the same heights this is the frame-by-frame difference of V7."""
-    (ha, pa), (hb, pb) = ((np.asarray(q, float) for q in r) for r in (a, b))
-    use = (hb <= ha.max()) & (hb >= ha.min())
-    d = pb[use] - np.interp(-hb[use], -ha, pa)
-    return float(np.sqrt(np.mean(d ** 2))), float(np.abs(d).max())
-
 
 def pressing(frames):
     """(lid heights, lid pressures) of the loading frames; a height that comes twice (lid at its lowest place) counts once."""
     h, p = (np.array([f[k] for f in frames if f["phase"] == "load"]) for k in ("lid_height_um", "p_lid_gpa"))
     keep = np.concatenate([[True], np.diff(h) < 0])
     return h[keep], p[keep]
-
-
-def largest(values):
-    """The largest, or no number at all when one of them is none (max() would pass over it)."""
-    values = [float(q) for q in values]
-    return max(values) if all(math.isfinite(q) for q in values) else math.nan
 
 
 def number(q, digits=3):
@@ -271,6 +275,10 @@ class Table:
 
     def put(self, part, item, line, value, met):
         self.rows.append(dict(part=part, item=item, line=line, value=value, met=met))
+
+    def add(self, part, rows):
+        for q in rows:
+            self.put(part, q["item"], q["line"], q["value"], q["met"])
 
     def text(self):
         say = {True: "예", False: "**아니오**", None: "–"}
@@ -302,38 +310,30 @@ def numbering_rows(t, part, runs, base, line="번호만 바꾼 짝의 차 ≤ �
 
 def judge_1(r, reference):
     t, notes, cpu, it = Table(), [], lambda stem: json.loads((Path(reference) / f"{stem}.json").read_text()), r.plan["items"]
+    known = lambda name: t.add("A", rn.known_lines(it[name], r.result(name)["result"], cpu=cpu(it[name]["cpu"])["result"]))
     # A: the card gives what the processor gives
     if not broke(r, t, "A", "tests", "빠른 시험", "모두 통과"):
         log = r.files[f"out/logs/{r.items['tests']['attempts'][-1]['log']}"].decode(errors="replace")
         ran, skipped = re.search(r"^Ran (\d+) tests? in", log, re.M), re.search(r"^OK(?: \(skipped=(\d+)\))?", log, re.M)
         t.put("A", "빠른 시험 (그 노드의 CPU)", "모두 통과", f"{int(ran.group(1)) - int(skipped.group(1) or 0)} 개 통과 · {skipped.group(1) or 0} 개는 느린 시험이라 건너뜀" if ran and skipped else "시험의 끝 줄이 없음", bool(ran and skipped))
     if not broke(r, t, "A", "v0", "V0 공 하나가 날고 돈다", "운동량 · 모양"):
-        q, c = r.result("v0")["result"], cpu(it["v0"]["cpu"])["result"]
-        t.put("A", "V0 운동량의 변화", f"≤ {LINES['momentum']:g}", f"{q['momentum_change']:.1e} (CPU {c['momentum_change']:.1e})", q["momentum_change"] <= LINES["momentum"])
-        t.put("A", "V0 모양의 변화", f"≤ {LINES['shape_cells']:g} 칸", f"{q['shape_cells']:.4f} 칸 (CPU {c['shape_cells']:.4f})", q["shape_cells"] <= LINES["shape_cells"])
+        known("v0")
     if not broke(r, t, "A", "v2", "V2 옆이 막힌 덩어리", "응력"):
-        q, c = r.result("v2")["result"], cpu(it["v2"]["cpu"])["result"]
-        w, v = largest([q["lid_worst"], q["floor_worst"]]), largest([c["lid_worst"], c["floor_worst"]])
-        t.put("A", "V2 응력 (손으로 푼 해와의 가장 큰 차)", f"≤ {100 * LINES['block_stress']:g} %", f"{100 * w:.2f} % (CPU {100 * v:.2f} %)", w <= LINES["block_stress"])
+        known("v2")
     cells = options(it["v3_two_24"])["--cells"]
     if not broke(r, t, "A", "v3_two_24", f"V3 공 둘 {cells} 칸", "힘"):
-        q, c = r.result("v3_two_24")["result"], cpu(it["v3_two_24"]["cpu"])["result"]
-        t.put("A", f"V3 공 둘 {cells} 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차)", f"≤ {100 * LINES['sphere_force']:g} %", f"{100 * q['worst_against_fe']:.2f} % (CPU {100 * c['worst_against_fe']:.2f} %)", q["worst_against_fe"] <= LINES["sphere_force"] and not q["stopped"])
-        back, pulls = q.get("work_back", math.nan), q.get("lowest_lid_load", math.nan) < 0 or q.get("lid_load_at_end", math.nan) != 0        # (missing when it stopped while pressing)
-        t.put("A", "V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일", f"≥ {100 * LINES['work_back']:g} % · 당기지 않음", f"{100 * back:.1f} % (CPU {100 * c['work_back']:.1f} %) · {'당김' if pulls else '당기지 않음'}" if math.isfinite(back) else f"떼지 못하고 멈춤: {q['stopped'][:60]}",
-              back >= LINES["work_back"] and not pulls)
+        known("v3_two_24")
         mine, theirs = r.table("v3_two_24"), read_csv((Path(reference) / f"{it['v3_two_24']['cpu']}.csv").read_text())
         if len(mine["d_cells"]) == len(theirs["d_cells"]):
             top = np.abs(theirs["F_lid_GPa_cell2"]).max()
             notes.append(f"V3 공 둘 {cells} 칸 · 뚜껑 힘의 곡선: GPU 와 CPU 의 가장 큰 차 = 가장 큰 힘의 {np.abs(mine['F_lid_GPa_cell2'] - theirs['F_lid_GPa_cell2']).max() / top:.1e} 배")
     names = [q for q in it if q.startswith("v7_")]
     if not any(broke(r, t, "A", q, f"V7 작은 침대 {q}", "번호") for q in names):
+        r.one_arithmetic(names)
         runs = {q: (r.table(q)["lid_height_um"], r.table(q)["p_lid_gpa"]) for q in names}
         D, most = numbering_rows(t, "A", runs, "v7_base", "V7: 번호만 바꾼 짝들의 평균 ≤ 되풀이한 짝과 흔든 짝 가운데 가장 큰 것")
         c = read_csv((Path(reference) / f"{it['v7_base']['cpu']}.csv").read_text())
-        rms, top = difference((c["lid_height_um"], c["p_lid_gpa"]), runs["v7_base"])
-        t.put("A", "작은 침대: GPU 와 CPU 의 뚜껑 압력 차", f"≤ {LINES['gpu_cpu_mpa']:g} MPa", f"{1e6 * rms:.3g} kPa (한 프레임의 가장 큰 차 {1e6 * top:.3g} kPa · 끝 압력 {1e3 * c['p_lid_gpa'][-20:].mean():.0f} MPa) · 견줄 크기: 흔든 짝 {1e6 * most:.3g} · CPU 에서 빠른 셈만 끔 {OTHER_ROUNDING_KPA} kPa",
-              1e3 * rms <= LINES["gpu_cpu_mpa"])
+        t.add("A", rn.known_lines(it["v7_base"], r.table("v7_base"), cpu=c, more=f" · 견줄 크기: 흔든 짝 {1e6 * most:.3g} · CPU 에서 빠른 셈만 끔 {OTHER_ROUNDING_KPA} kPa"))
     if not broke(r, t, "A", "probe", "등록 침대 8 칸의 처음 200 걸음", "멈추지 않음 (기술 조건)"):
         s = r._clock("probe")[-1]["median_s_per_step"]
         t.put("A", "등록 침대 8 칸의 처음 200 걸음 (메모리 · 시간)", "멈추지 않음 (기술 조건)", f"{r.frames('probe')[-1]['steps']} 걸음 · 걸음마다 {1e3 * s:.1f} ms → 블록 2 의 팔 하나 약 {s * STEPS_REGISTERED / 3600:.1f} 시간 ({STEPS_REGISTERED // 10000} 만 걸음으로 친 산술 · 눌리면 더 느릴 수 있다)", True)
@@ -357,11 +357,13 @@ def judge_1(r, reference):
         if not a or not b or not a["held"] or not b["held"]:
             t.put("C", f"{rule}: {grids} 칸", "읽기", "값 없음 (목표에 못 닿았거나 기술 실패)", None)
             continue
+        r.one_arithmetic(names)
         ds, dm = abs(a["held"]["solid_fraction"] - b["held"]["solid_fraction"]), abs(share(a["held"]) - share(b["held"]))
         t.put("C", f"{rule}: {grids} 칸 · 유지 끝 고체 몫", f"'가라앉음' = 차 < {LINES['settled_solid']:g}", f"차 {ds:.4f} → {'가라앉음' if ds < LINES['settled_solid'] else '아직 움직임'}", None)
         t.put("C", f"{rule}: {grids} 칸 · 유지 끝 안쪽 AM 하중 몫", f"'가라앉음' = 차 < {LINES['settled_share']:g}", f"차 {dm:.3f} → {'가라앉음' if dm < LINES['settled_share'] else '아직 움직임'}" if math.isfinite(dm) else "값 없음 (한 재료가 당기는 중)", None)
     a, b = beds.get("new08"), beds.get("new08_slow")
     if a and b and a["held"] and b["held"]:
+        r.one_arithmetic(["new08", "new08_slow"])
         v = [r.receipt(q)["parts"][-1]["v_wall"] for q in ("new08", "new08_slow")]
         t.put("C", f"새 규칙 {options(it['new08'])['--cells']} 칸 · 판을 느리게", "없음 (읽기)", f"판 속도 {v[1] / v[0]:.2f} 배 → 유지 끝 고체 몫 {b['held']['solid_fraction'] - a['held']['solid_fraction']:+.4f} · 안쪽 AM 몫 {share(b['held']) - share(a['held']):+.3f}", None)
     # D
@@ -378,14 +380,37 @@ def judge_1(r, reference):
     return t, notes, text, verdict
 
 
-def judge_2(r):
+def gate_rows(r, t, notes, reference):
+    """The gates once more, by the code the runner used on the spot.  Its verdict must be the one the numbers give."""
+    for lane, names in r.plan["lanes"].items():
+        for name in [q for q in names if r.plan["items"][q].get("gate") and q not in r.not_started]:
+            item, rec = r.plan["items"][name], r.items[name]
+            tag = f" · {lane}" if item["script"] == "v0_flight.py" else ""
+            if broke(r, t, f"문 · {lane}", name, f"{name}: 계산", "멈추지 않음"):
+                continue
+            if item["script"] == "v7_numbering.py":
+                rows = rn.known_lines(item, r.table(name), cpu=read_csv((mk.ROOT / item["cpu_file"]).read_text()))
+            else:
+                f = None if reference is None else Path(reference) / f"{item['cpu']}.json"
+                rows = rn.known_lines(item, r.result(name)["result"], cpu=json.loads(f.read_text())["result"] if f else None)
+            if [(q["item"], q["met"]) for q in rows] != [(q["item"], q["met"]) for q in rec.get("lines", [])] or (rec["status"] == "DONE") != all(q["met"] for q in rows):
+                raise Refused(f"GATE_DIFFERS: {name}: the runner wrote {rec['status']}, the numbers say {[(q['item'], q['met']) for q in rows]}")
+            t.add(f"문 · {lane}", [dict(q, item=q["item"] + tag) for q in rows])
+        shut = [q for q in names if r.plan["items"][q].get("gate") and r.items[q]["status"] in rn.STOPPED and q not in r.not_started]
+        if shut:
+            notes.append(f"{lane}: " + ("문을 못 넘어 등록 침대를 시작하지 않았다" if r.items[shut[0]]["status"] == "NOT_MET" else "문의 시험이 스스로 멈춰 등록 침대를 시작하지 않았다"))
+
+
+def judge_2(r, reference):
     t, notes = Table(), []
+    gate_rows(r, t, notes, reference)
     names = ("num_base", "num_again", "num_renumber", "num_shake")
-    beds = {q: reading(r, q) for q in names if not broke(r, t, "번호 짝", q, f"등록 침대 {q}", "유지 끝까지")}
+    beds = {q: reading(r, q) for q in names if q not in r.not_started and not broke(r, t, "번호 짝", q, f"등록 침대 {q}", "유지 끝까지")}
     for q, b in beds.items():
         if not b["held"]:
             t.put("번호 짝", f"등록 침대 {q}", "목표에 닿고 유지 끝까지", "목표에 닿지 못함", False)
     if len(beds) == 4 and all(b["held"] for b in beds.values()):
+        r.one_arithmetic(names)
         runs = {q: pressing(r.frames(q)) for q in names}
         D, _ = numbering_rows(t, "번호 짝", runs, "num_base")
         pair = {(a, b): difference(runs[a], runs[b])[0] for i, a in enumerate(names) for b in names[i + 1:]}
@@ -395,7 +420,8 @@ def judge_2(r):
         h = beds["num_base"]["held"]
         t.put("옛 값과", "고체 몫 (유지 끝)", "없음 (견줌)", f"{h['solid_fraction']:.4f} ↔ 옛 프로그램 {OLD_BED['solid_fraction']}", None)
         t.put("옛 값과", "AM 하중 몫 (침대 안쪽 · 유지 끝)", "없음 (견줌)", f"{number(h['am_share_inside'])} · 옆에 적음: 뚜껑 {number(h['am_share_lid'])} (옛 프로그램의 뚜껑 {OLD_BED['am_share_lid']}) · 바닥 {number(h['am_share_floor'])}", None)
-    if not broke(r, t, "떼기", "springback", "되튐", "없음 (기록)", counts=False):
+    if "springback" not in r.not_started and not broke(r, t, "떼기", "springback", "되튐", "없음 (기록)", counts=False):
+        r.one_arithmetic(["num_base_open", "num_base_open0"])
         s = {f"{q['damp_unload']:g}": q for q in r.result("springback")["opened"].values()}
         t.put("떼기", "되튐 (알갱이 높이 · 옛 프로그램의 정의)", "없음 (기록)", " · ".join(f"감쇠 {k} → {q['springback_pct']:.1f} %" for k, q in sorted(s.items(), reverse=True)) + f" ↔ 옛 프로그램 {OLD_BED['springback_pct']} % (감쇠 0.05)", None)
         for q in ("num_base_open", "num_base_open0"):
@@ -444,15 +470,16 @@ def clock_table(r):
 
 def report(tgz, reference=None, tiny=False, expected=None):
     r = Return(tgz, expected, tiny)
-    t, notes, text, verdict = judge_1(r, reference or mk.ROOT / mk.ENGINE_DIR / "known_solutions" / "out") if r.plan["stage"] == 1 else judge_2(r)
-    head = f"# GPU 단계 ② · 블록 {r.plan['stage']} 의 판정\n\n> {r.plan['label']} · physics_result false · 묶음 sha256 {hashlib.sha256(Path(tgz).read_bytes()).hexdigest()}\n"
+    committed = mk.ROOT / mk.ENGINE_DIR / "known_solutions" / "out"
+    t, notes, text, verdict = judge_1(r, reference or committed) if r.plan["stage"] == 1 else judge_2(r, None if tiny else committed)
+    head = f"# GPU 단계 ② · 블록 {r.plan['stage']} 의 판정\n\n> {r.plan['label']} · physics_result false · 묶음 sha256 {hashlib.sha256(Path(tgz).read_bytes()).hexdigest()}\n> {r.arithmetic_words()}\n"
     if tiny:
         head += "> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**\n"
     out = head + f"\n**{verdict}**\n\n" + t.text() + ("\n" + "\n".join(f"- {q}" for q in notes) + "\n" if notes else "") + text
     if r.manifest.get("runner_sha256") != hashlib.sha256(mk.RUNNER.read_bytes()).hexdigest():
         out += "\n이 묶음을 만든 실행기는 지금 이 트리의 것과 다르다 (항목과 코드는 같다).\n"
     if r.not_started:
-        out += f"\n앞의 것이 실패해 시작하지 않은 것: {', '.join(r.not_started)}\n"
+        out += f"\n{'앞의 것이 실패해' if r.plan['stage'] == 1 else '문이 닫혔거나 앞의 것이 실패해'} 시작하지 않은 것: {', '.join(r.not_started)}\n"
     return t, out, verdict, r
 
 

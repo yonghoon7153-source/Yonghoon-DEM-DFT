@@ -1,8 +1,10 @@
 DEVELOPMENT_DATA_ONLY, physics_result false.  Tiny problems on a processor through a stand-in for Slurm: the numbers mean nothing.
-What the screen showed (from the second command on without the lines of the checks that passed, and without items not started yet).
+What the screen showed (from the second command on without the lines of the checks that passed and without items not started yet).  The momentum of the ball of the job 'again' was made up until 'retry'.
 
 $ (block 2 pasted)
 --- 점검 · 블록 2 · 카드 한 장짜리 잡 · 시간 한도 24 시간 ---
+블록 1 은 선 13 개 가운데 12 개를 넘었다.  못 넘은 하나 = 날아가는 공의 운동량 (5.2e-05 > 1e-05).  그래서 이 블록은 정밀한 셈으로 돌고, 잡마다 이 공부터 다시 잰다
+시간 [추정] — 팔 하나 약 2.7 시간 (블록 1 에서 잰 걸음마다 48.7 ms × 20 만 걸음).  정밀한 셈이면 많아야 그 1.5 배로 친다 (GPU 에서 잰 적 없음)
   ✅ 공개 저장소의 정해 둔 커밋에서 코드를 받음 · 지문 맞음
   ✅ gpu-venv python 3.10.20 · numpy 1.26.4 · taichi 1.7.3
   ✅ 지금 + 시간 한도 < 배정 끝 (2027-01-02 00:00 KST)
@@ -12,80 +14,281 @@ $ (block 2 pasted)
      · 노드 1: mix · 쓸 수 있는 카드 2 (전체 4 · 빈 CPU 40)
      · 노드 2: mix · 쓸 수 있는 카드 1 (전체 4 · 빈 CPU 20)
   ✅ 빈 RTX 3090 3 장 · 낼 잡 4 개 (모자란 잡은 줄에서 기다린다)
-✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-passed
+✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/suyoung3d_gpu2_b2_20261223/gpu2_tool.sh start --block1-seen
 
-$ start --block1-passed    (time limit 50 s, SIGTERM 20 s before, to the batch shell)
+$ start --block1-seen    (time limit 60 s, SIGTERM 20 s before, to the batch shell)
 ✅ 냄: job 990001 (eng2b_base)
 ✅ 냄: job 990002 (eng2b_again)
 ✅ 냄: job 990003 (eng2b_renumber)
 ✅ 냄: job 990004 (eng2b_shake)
 
 $ status
-블록 2 · 12-23 01:25:29
+블록 2 · 12-23 06:00:42
   큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      – 아직 (1 / 4 넘음)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
 [base] CUT · job 990001 · 지금까지 0.01 시간
-  num_base         CUT             0.5 분 · 2 번에 나눠
-[again] CUT · job 990002 · 지금까지 0.01 시간
-  num_again        CUT             0.5 분 · 2 번에 나눠
+  gate_v0_base     DONE            0.4 분
+  gate_v2          CUT             0.2 분
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
 [renumber] CUT · job 990003 · 지금까지 0.01 시간
-  num_renumber     CUT             0.5 분 · 2 번에 나눠
+  gate_v0_renumber DONE            0.4 분
+  num_renumber     CUT             0.4 분 · 2 번에 나눠
 [shake] CUT · job 990004 · 지금까지 0.01 시간
-  num_shake        CUT             0.5 분 · 2 번에 나눠
+  gate_v0_shake    DONE            0.4 분
+  num_shake        CUT             0.4 분 · 2 번에 나눠
 
-$ start --block1-passed    (time limit 45 s, SIGTERM 20 s before, to every process)
+$ start --block1-seen    (time limit 200 s, SIGTERM 20 s before, to every process)
 ✅ 냄: job 990005 (eng2b_base)
-✅ 냄: job 990006 (eng2b_again)
-✅ 냄: job 990007 (eng2b_renumber)
-✅ 냄: job 990008 (eng2b_shake)
+✅ 냄: job 990006 (eng2b_renumber)
+✅ 냄: job 990007 (eng2b_shake)
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2 · 12-23 01:26:20
+블록 2 · 12-23 06:03:44
   큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
-[base] CUT · job 990005 · 지금까지 0.01 시간
-  num_base         DONE            0.8 분 · 3 번에 나눠
-  num_base_open    CUT             0.1 분
-[again] DONE · job 990006 · 지금까지 0.01 시간
-  num_again        DONE            0.8 분 · 3 번에 나눠
-[renumber] DONE · job 990007 · 지금까지 0.01 시간
-  num_renumber     DONE            0.8 분 · 3 번에 나눠
-[shake] DONE · job 990008 · 지금까지 0.01 시간
-  num_shake        DONE            0.8 분 · 3 번에 나눠
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      – 아직 (3 / 4 넘음)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+[base] CUT · job 990005 · 지금까지 0.06 시간
+  gate_v0_base     DONE            0.4 분
+  gate_v2          DONE            0.8 분 · 2 번에 나눠
+  gate_v3          DONE            2.1 분
+  gate_small       CUT             0.3 분
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
+[renumber] DONE · job 990006 · 지금까지 0.02 시간
+  gate_v0_renumber DONE            0.4 분
+  num_renumber     DONE            0.9 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.02 시간
+  gate_v0_shake    DONE            0.4 분
+  num_shake        DONE            0.9 분 · 3 번에 나눠
 
-$ start --block1-passed    (time limit 55 s, SIGTERM 20 s before, to the batch shell)
+$ start --block1-seen    (time limit 100 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990008 (eng2b_base)
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
+
+$ status
+블록 2 · 12-23 06:05:05
+  큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      ✅ 넘음 · 정밀한 셈 · 선 6 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+[base] CUT · job 990008 · 지금까지 0.08 시간
+  gate_v0_base     DONE            0.4 분
+  gate_v2          DONE            0.8 분 · 2 번에 나눠
+  gate_v3          DONE            2.1 분
+  gate_small       DONE            1.3 분 · 2 번에 나눠
+  num_base         CUT             0.4 분 · 2 번에 나눠
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
+[renumber] DONE · job 990006 · 지금까지 0.02 시간
+  gate_v0_renumber DONE            0.4 분
+  num_renumber     DONE            0.9 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.02 시간
+  gate_v0_shake    DONE            0.4 분
+  num_shake        DONE            0.9 분 · 3 번에 나눠
+
+$ start --block1-seen    (time limit 60 s, SIGTERM 20 s before, to every process)
 ✅ 냄: job 990009 (eng2b_base)
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ status
-블록 2 · 12-23 01:26:41
+블록 2 · 12-23 06:05:46
   큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
   큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
-[base] DONE · job 990009 · 지금까지 0.02 시간
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      ✅ 넘음 · 정밀한 셈 · 선 6 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+[base] CUT · job 990009 · 지금까지 0.09 시간
+  gate_v0_base     DONE            0.4 분
+  gate_v2          DONE            0.8 분 · 2 번에 나눠
+  gate_v3          DONE            2.1 분
+  gate_small       DONE            1.3 분 · 2 번에 나눠
   num_base         DONE            0.8 분 · 3 번에 나눠
-  num_base_open    DONE            0.2 분 · 2 번에 나눠
-  num_base_open0   DONE            0.1 분
-  springback       DONE            0.0 분
-[again] DONE · job 990006 · 지금까지 0.01 시간
-  num_again        DONE            0.8 분 · 3 번에 나눠
-[renumber] DONE · job 990007 · 지금까지 0.01 시간
-  num_renumber     DONE            0.8 분 · 3 번에 나눠
-[shake] DONE · job 990008 · 지금까지 0.01 시간
-  num_shake        DONE            0.8 분 · 3 번에 나눠
+  num_base_open    DONE            0.1 분
+  num_base_open0   CUT             0.1 분
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
+[renumber] DONE · job 990006 · 지금까지 0.02 시간
+  gate_v0_renumber DONE            0.4 분
+  num_renumber     DONE            0.9 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.02 시간
+  gate_v0_shake    DONE            0.4 분
+  num_shake        DONE            0.9 분 · 3 번에 나눠
 
-$ start --block1-passed    (time limit 50 s, SIGTERM 20 s before, to every process)
+$ start --block1-seen    (time limit 60 s, SIGTERM 20 s before, to the batch shell)
+✅ 냄: job 990010 (eng2b_base)
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
+
+$ status
+블록 2 · 12-23 06:05:56
+  큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      ✅ 넘음 · 정밀한 셈 · 선 6 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  again     ⛔ 못 넘음 · 정밀한 셈 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05) → 이 잡은 여기서 끝났다.  등록 침대는 시작하지 않았다
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+[base] DONE · job 990010 · 지금까지 0.09 시간
+  gate_v0_base     DONE            0.4 분
+  gate_v2          DONE            0.8 분 · 2 번에 나눠
+  gate_v3          DONE            2.1 분
+  gate_small       DONE            1.3 분 · 2 번에 나눠
+  num_base         DONE            0.8 분 · 3 번에 나눠
+  num_base_open    DONE            0.1 분
+  num_base_open0   DONE            0.2 분 · 2 번에 나눠
+  springback       DONE            0.0 분
+[again] GATE_NOT_MET · job 990002 · 지금까지 0.01 시간
+  gate_v0_again    NOT_MET         0.4 분 · V0 운동량의 변화 5.2e-05 (선 ≤ 1e-05)
+  num_again        NEW             0.0 분 · 문이 닫혀 시작하지 않음
+[renumber] DONE · job 990006 · 지금까지 0.02 시간
+  gate_v0_renumber DONE            0.4 분
+  num_renumber     DONE            0.9 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.02 시간
+  gate_v0_shake    DONE            0.4 분
+  num_shake        DONE            0.9 분 · 3 번에 나눠
+
+$ start --block1-seen    (time limit 60 s, SIGTERM 20 s before, to every process)
 낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect
+  ⛔ again: 문을 못 넘어 닫혀 있음 — 다시 내지 말고 세션에 알리기 (까닭은 status)
 
 $ collect
-PACKED gpu2_b2_return.tgz · 파일 81 개 · 0.3 MB · sha256 f58ed5d0219b514c71be25c56f1fc9842c9dfbb0306e1d8439f013d55b60c9eb
+PACKED gpu2_b2_return.tgz · 파일 103 개 · 0.2 MB · sha256 e4db6c891045b7041d417c723ce654ff1f1e9f896537bfbfdd6a997e22462a44 · 문을 못 넘음: gate_v0_again
 ✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b2_20261223/gpu2_b2_return.tgz
 
-num_base: 212 frames, 5 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose), but for the 5 counts of a last step in 1 frame(s) that a part ended with
+$ judge (one gate not met)
+# GPU 단계 ② · 블록 2 의 판정
+
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 e4db6c891045b7041d417c723ce654ff1f1e9f896537bfbfdd6a997e22462a44
+> 셈: 모두 정밀한 셈 (fast_math 끔 · 항목마다의 영수증)
+> **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**
+
+**선 12 개 가운데 11 개를 넘었다.  넘지 못한 것: V0 운동량의 변화 · again**
+
+| 부분 | 항목 | 선 | 값 | 넘었나 |
+|---|---|---|---|---|
+| 문 · base | V0 운동량의 변화 · base | ≤ 1e-05 | 3.6e-06 | 예 |
+| 문 · base | V0 모양의 변화 · base | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 문 · base | V2 응력 (손으로 푼 해와의 가장 큰 차) | ≤ 1 % | 0.60 % | 예 |
+| 문 · base | V3 공 둘 12 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차) | ≤ 5 % | 3.34 % | 예 |
+| 문 · base | V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일 | ≥ 95 % · 당기지 않음 | 96.6 % · 당기지 않음 | 예 |
+| 문 · base | 작은 침대: GPU 와 CPU 의 뚜껑 압력 차 | ≤ 0.1 MPa | 0.0287 kPa (한 프레임의 가장 큰 차 0.077 kPa · 끝 압력 11 MPa) | 예 |
+| 문 · again | V0 운동량의 변화 · again | ≤ 1e-05 | 5.2e-05 | **아니오** |
+| 문 · again | V0 모양의 변화 · again | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 문 · renumber | V0 운동량의 변화 · renumber | ≤ 1e-05 | 3.6e-06 | 예 |
+| 문 · renumber | V0 모양의 변화 · renumber | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 문 · shake | V0 운동량의 변화 · shake | ≤ 1e-05 | 3.6e-06 | 예 |
+| 문 · shake | V0 모양의 변화 · shake | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 떼기 | 되튐 (알갱이 높이 · 옛 프로그램의 정의) | 없음 (기록) | 감쇠 0.05 → 5.0 % · 감쇠 0 → 9.9 % ↔ 옛 프로그램 10.9 % (감쇠 0.05) | – |
+
+- again: 문을 못 넘어 등록 침대를 시작하지 않았다
+
+### 네 팔 — 등록 침대 (2.5 × 2.5 × 3 µm · AM 4 · SE 5 · 씨앗 101)
+
+| 침대 | 때 | 뚜껑 압력 (GPa) | 높이 (µm) | 고체 몫 | 기공 | AM 하중 몫: 안쪽 (뚜껑 · 바닥) | 벽을 넘은 부피 % (AM · SE) 바닥 ; 뚜껑 |
+|---|---|---|---|---|---|---|---|
+| num_base (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_base (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_renumber (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_renumber (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_shake (4 칸 · 새 규칙 · 판 0.02) | 목표에 닿음 | 0.1206 | 1.918 | 0.5196 | 0.4797 | 0.720 (0.624 · 0.841) | 0.00 · 0.08 ; 0.00 · 0.16 |
+| num_shake (4 칸 · 새 규칙 · 판 0.02) | 유지 끝 | 0.0380 | 1.917 | 0.5199 | 0.4795 | 0.661 (0.236 · 0.733) | 0.00 · 0.08 ; 0.00 · 0.16 |
+
+### 걸음마다 걸린 시간 (가운데값)
+
+| 항목 | 점 | 걸음 | 한 걸음 (ms) | 엔진 (분) | 모두 (분) |
+|---|---|---|---|---|---|
+| gate_v0_base | 2,176 | 2,510 | 2.44 | 0.3 | 0.4 |
+| gate_v2 | 2,048 | 6,640 | 2.25 | 0.5 | 0.8 |
+| gate_v3 | 14,416 | 7,540 | 13.44 | 1.9 | 2.1 |
+| gate_small | 50,840 | 600 | 60.41 | 0.8 | 1.3 |
+| num_base | 3,205 | 4,230 | 5.85 | 0.6 | 0.8 |
+| num_base_open | 3,205 | 763 | 5.96 | 0.1 | 0.1 |
+| num_base_open0 | 3,205 | 763 | 5.81 | 0.1 | 0.2 |
+| gate_v0_again | 2,176 | 2,510 | 2.45 | 0.3 | 0.4 |
+| gate_v0_renumber | 2,176 | 2,510 | 2.47 | 0.3 | 0.4 |
+| num_renumber | 3,205 | 4,230 | 6.21 | 0.7 | 0.9 |
+| gate_v0_shake | 2,176 | 2,510 | 2.48 | 0.3 | 0.4 |
+| num_shake | 3,205 | 4,230 | 6.12 | 0.7 | 0.9 |
+
+모두 0.14 시간 (카드 한 장).
+
+문이 닫혔거나 앞의 것이 실패해 시작하지 않은 것: num_again
+
+
+$ start --block1-seen again retry    (without the made-up momentum)
+✅ 냄: job 990011 (eng2b_again)
+
+$ start --block1-seen again    (without the made-up momentum)
+✅ 냄: job 990012 (eng2b_again)
+
+$ start --block1-seen again    (without the made-up momentum)
+낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect
+
+$ status
+블록 2 · 12-23 06:07:06
+  큐    eng2b_base 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_again 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_renumber 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+  큐    eng2b_shake 없음 (끝났거나 끊김 — 아래에 남은 것이 있으면 같은 start 줄)
+문 — 잡마다 등록 침대 앞에서 날아가는 공부터 다시 잰다.  못 넘으면 그 잡은 거기서 끝난다
+  base      ✅ 넘음 · 정밀한 셈 · 선 6 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  again     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  renumber  ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+  shake     ✅ 넘음 · 정밀한 셈 · 선 2 개 모두 · V0 운동량의 변화 3.6e-06 (선 ≤ 1e-05)
+[base] DONE · job 990010 · 지금까지 0.09 시간
+  gate_v0_base     DONE            0.4 분
+  gate_v2          DONE            0.8 분 · 2 번에 나눠
+  gate_v3          DONE            2.1 분
+  gate_small       DONE            1.3 분 · 2 번에 나눠
+  num_base         DONE            0.8 분 · 3 번에 나눠
+  num_base_open    DONE            0.1 분
+  num_base_open0   DONE            0.2 분 · 2 번에 나눠
+  springback       DONE            0.0 분
+[again] DONE · job 990012 · 지금까지 0.02 시간
+  gate_v0_again    DONE            0.6 분 · 2 번에 나눠
+  num_again        DONE            0.9 분 · 3 번에 나눠
+[renumber] DONE · job 990006 · 지금까지 0.02 시간
+  gate_v0_renumber DONE            0.4 분
+  num_renumber     DONE            0.9 분 · 3 번에 나눠
+[shake] DONE · job 990007 · 지금까지 0.02 시간
+  gate_v0_shake    DONE            0.4 분
+  num_shake        DONE            0.9 분 · 3 번에 나눠
+
+$ collect
+PACKED gpu2_b2_return.tgz · 파일 118 개 · 0.3 MB · sha256 a5cd1edf666de2ebb8c37fe08eec193bbe64c039473ef8fa35019b3d356814a1
+✅ 가져올 묶음 하나: ~/suyoung3d_gpu2_b2_20261223/gpu2_b2_return.tgz
+
+cut and gone on: beds num_base, num_again, num_renumber, num_shake; times each gate was asked: {'gate_v0_base': 1, 'gate_v2': 2, 'gate_v3': 1, 'gate_small': 2, 'gate_v0_renumber': 1, 'gate_v0_shake': 1} (more than once only where the cut came while it was asked)
+num_base: 212 frames, 4 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose), but for the 5 counts of a last step in 1 frame(s) that a part ended with
 num_again: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
 num_renumber: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
 num_shake: 212 frames, 3 parts in the return, 1 in the run in one go: every number the same, but for list_use (the room was another one on purpose)
@@ -94,20 +297,33 @@ room given on the way: {'num_base': {'list-fraction': [0.65]}, 'num_again': {'li
 $ judge
 # GPU 단계 ② · 블록 2 의 판정
 
-> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 f58ed5d0219b514c71be25c56f1fc9842c9dfbb0306e1d8439f013d55b60c9eb
+> DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2 / GPU_STAGE2 / TINY_TRIAL · physics_result false · 묶음 sha256 a5cd1edf666de2ebb8c37fe08eec193bbe64c039473ef8fa35019b3d356814a1
+> 셈: 모두 정밀한 셈 (fast_math 끔 · 항목마다의 영수증)
 > **이 기계에서 만든 아주 작은 시험이다 — 값에 뜻이 없다**
 
-**선 1 개 가운데 1 개를 넘었다.**
+**선 13 개 가운데 13 개를 넘었다.**
 
 | 부분 | 항목 | 선 | 값 | 넘었나 |
 |---|---|---|---|---|
-| 번호 짝 | 번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근) | 번호만 바꾼 짝의 차 ≤ 되풀이한 짝과 흔든 짝의 차 가운데 가장 큰 것 | 번호 0 ↔ 되풀이 0 · 흔듦 0.0917 kPa | 예 |
-| 번호 짝 | 같은 네 팔의 여섯 짝 모두 (둘째 읽기) | 없음 (운을 가리려고 함께 적음) | 번호가 낀 세 짝의 평균 0.0306 ↔ 끼지 않은 세 짝의 가장 큰 것 0.0917 kPa | – |
+| 문 · base | V0 운동량의 변화 · base | ≤ 1e-05 | 3.6e-06 | 예 |
+| 문 · base | V0 모양의 변화 · base | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 문 · base | V2 응력 (손으로 푼 해와의 가장 큰 차) | ≤ 1 % | 0.60 % | 예 |
+| 문 · base | V3 공 둘 12 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차) | ≤ 5 % | 3.34 % | 예 |
+| 문 · base | V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일 | ≥ 95 % · 당기지 않음 | 96.6 % · 당기지 않음 | 예 |
+| 문 · base | 작은 침대: GPU 와 CPU 의 뚜껑 압력 차 | ≤ 0.1 MPa | 0.0287 kPa (한 프레임의 가장 큰 차 0.077 kPa · 끝 압력 11 MPa) | 예 |
+| 문 · again | V0 운동량의 변화 · again | ≤ 1e-05 | 3.6e-06 | 예 |
+| 문 · again | V0 모양의 변화 · again | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 문 · renumber | V0 운동량의 변화 · renumber | ≤ 1e-05 | 3.6e-06 | 예 |
+| 문 · renumber | V0 모양의 변화 · renumber | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 문 · shake | V0 운동량의 변화 · shake | ≤ 1e-05 | 3.6e-06 | 예 |
+| 문 · shake | V0 모양의 변화 · shake | ≤ 0.02 칸 | 0.0046 칸 | 예 |
+| 번호 짝 | 번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근) | 번호만 바꾼 짝의 차 ≤ 되풀이한 짝과 흔든 짝의 차 가운데 가장 큰 것 | 번호 0 ↔ 되풀이 0 · 흔듦 0.0947 kPa | 예 |
+| 번호 짝 | 같은 네 팔의 여섯 짝 모두 (둘째 읽기) | 없음 (운을 가리려고 함께 적음) | 번호가 낀 세 짝의 평균 0.0316 ↔ 끼지 않은 세 짝의 가장 큰 것 0.0947 kPa | – |
 | 옛 값과 | 고체 몫 (유지 끝) | 없음 (견줌) | 0.5199 ↔ 옛 프로그램 0.7327 | – |
 | 옛 값과 | AM 하중 몫 (침대 안쪽 · 유지 끝) | 없음 (견줌) | 0.661 · 옆에 적음: 뚜껑 0.236 (옛 프로그램의 뚜껑 0.763) · 바닥 0.733 | – |
 | 떼기 | 되튐 (알갱이 높이 · 옛 프로그램의 정의) | 없음 (기록) | 감쇠 0.05 → 5.0 % · 감쇠 0 → 9.9 % ↔ 옛 프로그램 10.9 % (감쇠 0.05) | – |
 
-- 한 프레임의 가장 큰 차: num_again 0 kPa · num_renumber 0 kPa · num_shake 0.494 kPa
+- 한 프레임의 가장 큰 차: num_again 0 kPa · num_renumber 0 kPa · num_shake 0.716 kPa
 
 ### 네 팔 — 등록 침대 (2.5 × 2.5 × 3 µm · AM 4 · SE 5 · 씨앗 101)
 
@@ -126,11 +342,18 @@ $ judge
 
 | 항목 | 점 | 걸음 | 한 걸음 (ms) | 엔진 (분) | 모두 (분) |
 |---|---|---|---|---|---|
-| num_base | 3,205 | 4,230 | 6.10 | 0.6 | 0.8 |
-| num_base_open | 3,205 | 763 | 6.00 | 0.1 | 0.2 |
-| num_base_open0 | 3,205 | 763 | 6.05 | 0.1 | 0.1 |
-| num_again | 3,205 | 4,230 | 6.05 | 0.6 | 0.8 |
-| num_renumber | 3,205 | 4,230 | 6.02 | 0.6 | 0.8 |
-| num_shake | 3,205 | 4,230 | 6.08 | 0.6 | 0.8 |
+| gate_v0_base | 2,176 | 2,510 | 2.44 | 0.3 | 0.4 |
+| gate_v2 | 2,048 | 6,640 | 2.25 | 0.5 | 0.8 |
+| gate_v3 | 14,416 | 7,540 | 13.44 | 1.9 | 2.1 |
+| gate_small | 50,840 | 600 | 60.41 | 0.8 | 1.3 |
+| num_base | 3,205 | 4,230 | 5.85 | 0.6 | 0.8 |
+| num_base_open | 3,205 | 763 | 5.96 | 0.1 | 0.1 |
+| num_base_open0 | 3,205 | 763 | 5.81 | 0.1 | 0.2 |
+| gate_v0_again | 2,176 | 5,020 | 2.22 | 0.5 | 0.6 |
+| num_again | 3,205 | 4,230 | 7.60 | 0.7 | 0.9 |
+| gate_v0_renumber | 2,176 | 2,510 | 2.47 | 0.3 | 0.4 |
+| num_renumber | 3,205 | 4,230 | 6.21 | 0.7 | 0.9 |
+| gate_v0_shake | 2,176 | 2,510 | 2.48 | 0.3 | 0.4 |
+| num_shake | 3,205 | 4,230 | 6.12 | 0.7 | 0.9 |
 
-모두 0.06 시간 (카드 한 장).
+모두 0.16 시간 (카드 한 장).
