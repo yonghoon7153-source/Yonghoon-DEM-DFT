@@ -1,17 +1,18 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-23 · managed-files: 873
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-23 · managed-files: 874
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 664건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 665건)
 - 2026-12-23 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 - 2026-12-23 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-23 · `kb/reviews/agy_GV_reply_dem03_narrowed_contract_2026_12_22.md` — agy GV 회신 (⚑보조) — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인 (1957613ef) — 전송 조건부 GO · 새 회수 조건부 GO · θ §5 NO-GO (고치면 GO) · P0 0 · P1 2 (2 단계 글자 검사의 IPv6 두 꼴 · θ §5 의 원격 대조) · P2 6 · P3 7 · 수령 2026-12-23 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-23 · `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md` — GV 처분표 — DEM 요청문 03 회수 · push · θ 판정 블록 (좁힌 계약) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 블록 합침 (두 회신의 조건 다 넣음 · 전수 시험…
 - 2026-12-23 · `kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md` — GX 처분표 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) · Codex (조건부 GO) · agy (⚑보조 · NO-GO · 지금 닫기) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 12-23 = 다 권고대로 (6 절) · 논문…
+- 2026-12-23 · `kb/projects/agc_li_diffusion_track_2026_12_23.md` — Ag–C 리튬 확산 (태영) — 리튬이 든 탄소와 Li–Ag 합금 곁에서 Li 가 움직이는 길 (2026-12-23 개설) · 계획 · 카드 초안 (proposed) · 반박 GY (Codex ·…
 - 2026-12-23 · `kb/projects/dem_req03_gbrlx010r2_submit_2026_12_23.md` — DEM 03 2 단계 gbrlx010r2 — 010 을 멈춘 구조에서 한 번 더 잇는 잡 · 110 뒤에 걸기 · 2026-12-23 · 붙일 수 있는 판 — 가짜 HOME 시험 70/70 · 변이 49/4…
 - 2026-12-23 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1 · gbrlx010r2) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · 붙일 수 있는 판 (12-23 저녁 · gbrlx010r2 를 더함 …
 - 2026-12-23 · `kb/projects/dem_req03_stress_jobs_2026_12_23.md` — DEM 03 남은 응력 계산 (카드 R4) 셋 — 110 바로 뒤에 돌리고 010r2 는 그 뒤로 · 2026-12-23 · 냈다 (12-23 21:04 · 436859 · 436860 · 43…
@@ -26,7 +27,6 @@
 - 2026-12-22 · `kb/reviews/agy_GU_reply_dem03_gt_fix_bundle_2026_12_21.md` — agy GU 회신 (⚑보조) — DEM 요청문 03 GT 고친 묶음 재확인 (7c8400ae7) — (i) 2 단계 회수 + push NO-GO · (iv-a) θ §4 · §4-1 NO-GO · (iv-b) §5 조건부 GO · (iv-c) V1 런 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-22 · `kb/reviews/agy_GW_reply_space_htcs_card_2026_12_22.md` — agy GW 회신 (⚑보조) — 우주 HTCS 1호 카드 (녹는 에너지 ⑧ · cd0a03148) — NO-GO · P0 11 (섞임 열이 호스트 Li 를 얼려 둠 · 두 변수 지름길이 시험을 통과 · 두 배 셀과 호스트 항 · 자리별 실패 규칙 · 경쟁상 LP · 되풀이 시험의 빈틈 · W · Al 라벨 · 후보 규칙 · 4 단 시점 · 속도 시험이 대조를 먼저 봄 · '사용자에게 묻는다' 출구) · P1 10 · P2 6 · Q1–Q13 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-22 · `kb/reviews/agy_GX_reply_space_htcs_card_rev2_2026_12_22.md` — agy GX 회신 (⚑보조) — 우주 HTCS 1호 카드 개정 2 (3b889b39f) — NO-GO · 지금 닫기 권고 · P0 4 (라벨과 실험 조건의 섞임 · 등급 기준의 한쪽만 고침 · 경쟁상 규칙 · 되풀이 시험의 최댓값) · P1 7 · P2 5 · Q1–Q9 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신서 + 증거…
-- 2026-12-22 · `kb/reviews/claude_GU_reconcile_dem03_gt_fix_bundle_2026_12_22.md` — GU 처분표 — DEM 요청문 03 GT 고친 묶음 (7c8400ae7) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 12-22 (셋 다 권고대로 — 좁힌 계약 ·…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -704,11 +704,12 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (115)
+## projects/ (116)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
 - `kb/projects/PRESENTATION_digital_twin_overview.md` — AI 계산 기반 스크리닝 플랫폼 — 발표용 종합 정리 (구: Digital Twin)
+- `kb/projects/agc_li_diffusion_track_2026_12_23.md` — Ag–C 리튬 확산 (태영) — 리튬이 든 탄소와 Li–Ag 합금 곁에서 Li 가 움직이는 길 (2026-12-23 개설)  (2026-12-23 · 계획 · 카드 초안 (proposed) · 반박 GY (Codex ·…)
 - `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용)  (2026-12-02 · ✅ 최종 인계 ZIP 보냄 12-02 (sha256 a25b7682……)
 - `kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md` — b2o3 B·O 배치 12a/12b (띠틈 · DOS/PDOS) — kgy 로 당겨 돌리기 검토 · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 개정 7 비준 (12-01 · 운영값 · 도구 지문 · 상한 230 …)
 - `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 도구 · 블록 준비 (결과 전 · 2 번 후보 이완 · 12 단계 결…)
@@ -936,4 +937,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 896개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 897개 (정본 목록: litdb/INDEX.md)

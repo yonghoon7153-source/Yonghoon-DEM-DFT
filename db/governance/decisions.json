@@ -19565,6 +19565,80 @@
         "근거_발화": "사용자 2026-12-23 20:50 KST — 질문 '110(436457)이 끝난 바로 뒤에 응력 계산 셋(gbstr110 · gbstr111 · gbstr010)을 돌리고, 기다리는 010r2(436627)를 그 뒤로 옮기는 것을 승인하시겠어요?' 에 '응력 먼저 승인'",
         "decision_digest": "sha256:af60cc715cc1135e09a51dd50857bd3b586d959063725beb66581de303ed6dda"
       }
+    },
+    {
+      "id": "D-2026-12-23-agc-li-diffusion",
+      "schema_version": 2,
+      "kind": "estimand",
+      "record_kind": "prereg",
+      "scope": "agc_layer.li_diffusion.lithiated_carbon_li_ag",
+      "slot": "agc_li_diffusion_path_energy_by_place_and_lithiation",
+      "applies_to": {
+        "systems": [
+          "Ag–C 층의 이상화 모형 — LiC₁₂ · LiC₆ (0001) 면 · LiAg · Li₃Ag · Li 의 면과 덩어리 · 탄소 면과 합금이 맞닿은 틈"
+        ],
+        "tasks": [
+          "li_migration_barrier",
+          "li_carrier_formation_energy",
+          "percolation_path_energy"
+        ],
+        "methods": [
+          "UMA-s-1p1 + D3(BJ) — 자리 찾기 · NEB · MD",
+          "QE 7.4.1 GPU PBE + D3(BJ) 52/520 Ry — 작은 셀 확인"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "Ag–C 리튬 확산 (요청 = 태영 · 1저자 = 태영으로 보고 적음 · 사용자 확인 대기 · 계산 쪽 결정 = 사용자) — 리튬이 든 탄소 면 · Li–Ag 합금 면 · 둘이 맞닿은 틈에서 Li 가 움직이는 데 드는 에너지 × 리튬화 세 상태 · 결과 전 규칙",
+      "statement": "카드 db/properties/agc_li_diffusion_estimand_2026_12_23.json 이 내용이다. 모형 열둘 (탄소 면 셋 · 합금 면 셋 · 맞닿은 틈 셋 · 덩어리 셋) 에서 리튬 여분 하나와 빈자리 하나가 다니는 길의 그물을 UMA 로 만들고, 면 안 두 방향으로 이어지는 가장 낮은 안장 (E_perc) 에서 E_m (운반자가 이미 있을 때) 과 Q = E_f + E_m (새로 만들어야 할 때) 을 낸다. DFT 는 24 GB 에 드는 작은 셀에서 UMA 의 어긋남을 잰다. 순서는 Q 와 E_m 각각에서 차 0.10 eV 이상 · 네 줄의 부호가 같을 때만 쓰고, 조건 없는 문장은 두 값의 순서가 같을 때만 쓴다. 은 분율은 부피 몫과 Hashin–Shtrikman 두 한계의 띠로만 보이고 예측이라 부르지 않는다. 확산 계수의 절대값은 내지 않는다. 0 단계 대조를 못 넘거나 상한 (320 GPU 시간) 에 닿으면 멈추고 사용자가 정한다.",
+      "rationale": "태영 요청 (12-23 · 사용자 전달) — 리튬이 든 탄소의 계면에서 Li 확산을, 은 분율과 리튬화 정도에 따른 경향으로. 본보기로 든 두 논문이 DFT 로 낸 것은 확산 계수가 아니라 이동 장벽이고 (Yuan 2026 은 길 하나씩 · Kim 2026 은 3–11 원자 덩어리 셀), 은 분율의 경향은 장벽만으로 정해지지 않는다 (Ag:C 1:3 이면 합금이 고체 부피의 6–17 %). 사용자 (12-23): '관련해서 확인해보고 이것도 계획을 짜보고 codex, agy 리뷰 받고 진행해보자 용훈 포메이션에 또 별도로 넣으면 좋을듯' · '이 시뮬 관련해서는 그럼 kgy에서 하면 될듯'.",
+      "decision_state": "proposed",
+      "results_seen": false,
+      "results_seen_note": "이 카드의 모형으로 낸 에너지 0 건. 본 것: 문헌 장벽 (소환값) · 우리 옛 값 (LiC₆ 위 · 그래핀 위와 틈의 Li 한 홉) · 셀 맞춤 · 메모리 · 부피 몫의 기하 셈 (db/inputs/agc_li_diffusion_2026_12_23/cells_check.json).",
+      "card": "db/properties/agc_li_diffusion_estimand_2026_12_23.json",
+      "card_sha256": "68c95c4cb921e65313a2926f0d040bd190369c8fcf57ea9576dd9e4b195b7945",
+      "evidence": [
+        "db/inputs/agc_li_diffusion_2026_12_23/cells_check.py",
+        "db/inputs/agc_li_diffusion_2026_12_23/cells_check.json",
+        "kb/projects/agc_li_diffusion_track_2026_12_23.md",
+        "db/properties/diffusion.json",
+        "db/properties/vgcf_hbn_neb.json",
+        "db/properties/wad_agc_li_matcher_gap_2026_12_23.json",
+        "litdb/papers/yuan2026_flux_matching_coble_creep_nanoporous_bi_c_interlayer.md",
+        "litdb/papers/kim2026_agc_anodeless_lowtemp_pouch.md",
+        "litdb/papers/park2025_li_kinetics_agc_porous_interlayer_reservoir_free.md",
+        "litdb/papers/spencerjolly2023_ag_graphite_interlayer_operando_xrd.md",
+        "litdb/papers/lu2026_li_ag_interface_thermodynamics_kinetics.md"
+      ],
+      "reopen_criteria": [
+        "태영이 상 · 탄소 · 층 구성을 바꾼다",
+        "우리 도구의 셈이 틀린 것이 드러난다",
+        "기준으로 쓴 문헌 값이 정정된다",
+        "'면이나 덮임을 하나 더 봤다' · 바라던 경향이 안 나왔다는 것은 재개 사유가 아니다"
+      ],
+      "track": {
+        "name": "Ag–C 리튬 확산",
+        "first_author": "태영 (요청자 · 사용자 확인 대기) — 사용자는 계산 담당 · 계산 쪽 결정은 '사용자' 로 적는다"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-23",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-23",
+          "state": "proposed",
+          "by": "claude",
+          "note": "초안 — 카드 · 셀 셈 · 허브를 같이 냄 · 에너지 계산 0 건 · 반박 GY (Codex · agy) 요청 전 · 비준 기록 없음"
+        }
+      ],
+      "_note": "proposed — 반박 두 곳의 처분을 카드에 반영한 뒤 사용자가 비준해야 active 가 된다. 그 전에는 UMA 도 DFT 도 돌리지 않는다."
     }
   ]
 }

@@ -1,0 +1,258 @@
+{
+ "schema": "agc_li_diffusion_cells_check/v1",
+ "date": "2026-12-23",
+ "energies_computed": 0,
+ "lattice_note": "0 단계 전 어림 격자: LiC6 · LiC12 √3 셀 4.30 Å · Li 3.43 · LiAg 3.17 · Li3Ag 6.404 (bcc 로 3.202) Å",
+ "contact_cells_uma": {
+  "LiC6|Li3Ag(110)": [
+   {
+    "area_A2": 208.2,
+    "strain_pct": 2.77,
+    "atoms": 400,
+    "alloy_planes": 5
+   },
+   {
+    "area_A2": 320.3,
+    "strain_pct": 1.23,
+    "atoms": 620,
+    "alloy_planes": 5
+   }
+  ],
+  "LiC6|Li3Ag(111)": [
+   {
+    "area_A2": 208.2,
+    "strain_pct": 1.16,
+    "atoms": 392,
+    "alloy_planes": 11
+   }
+  ],
+  "LiC12|LiAg(110)": [
+   {
+    "area_A2": 256.2,
+    "strain_pct": 2.07,
+    "atoms": 500,
+    "alloy_planes": 5
+   },
+   {
+    "area_A2": 288.2,
+    "strain_pct": 1.74,
+    "atoms": 560,
+    "alloy_planes": 5
+   }
+  ],
+  "LiC12|LiAg(111)": [
+   {
+    "area_A2": 208.2,
+    "strain_pct": 0.17,
+    "atoms": 392,
+    "alloy_planes": 11
+   }
+  ],
+  "LiC6|Li(110)": [
+   {
+    "area_A2": 128.1,
+    "strain_pct": 2.36,
+    "atoms": 235,
+    "alloy_planes": 5
+   },
+   {
+    "area_A2": 224.2,
+    "strain_pct": 0.8,
+    "atoms": 415,
+    "alloy_planes": 5
+   }
+  ],
+  "LiC6|Li(111)": [
+   {
+    "area_A2": 64.1,
+    "strain_pct": 2.36,
+    "atoms": 110,
+    "alloy_planes": 10
+   },
+   {
+    "area_A2": 144.1,
+    "strain_pct": 0.52,
+    "atoms": 250,
+    "alloy_planes": 10
+   }
+  ]
+ },
+ "largest_strain_pct": {
+  "uma": 2.77,
+  "dft_small": 5.04
+ },
+ "stage1_gpu_h_estimate": {
+  "start_grid": 21.6,
+  "hops": 19.5,
+  "md": 30.5,
+  "other_face_end_state": 12.5,
+  "registry_layer_strain_host": 3.0,
+  "total": 87.0
+ },
+ "dft_cells": [
+  {
+   "cell": "graphite(0001) 4x4 · 3 sheets + Li",
+   "atoms": 97,
+   "electrons": 387,
+   "V_A3": 1828.5,
+   "gpu_est_GB": 15.7,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "LiC12(0001) 2x2 · 3 sheets (one filled, one empty gallery) + Li",
+   "atoms": 77,
+   "electrons": 303,
+   "V_A3": 1413.0,
+   "gpu_est_GB": 10.9,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "LiC6(0001) 2x2 · 4 sheets + Li",
+   "atoms": 109,
+   "electrons": 423,
+   "V_A3": 1671.7,
+   "gpu_est_GB": 14.7,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "LiAg(110) 3x2 · 5 planes + Li",
+   "atoms": 61,
+   "electrons": 663,
+   "V_A3": 2043.5,
+   "gpu_est_GB": 17.6,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "Li3Ag(111) 2x2 · 12 planes + Li",
+   "atoms": 49,
+   "electrons": 339,
+   "V_A3": 1787.8,
+   "gpu_est_GB": 15.0,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "Li3Ag(110) 1x2 · 5 planes + Li",
+   "atoms": 41,
+   "electrons": 283,
+   "V_A3": 1395.3,
+   "gpu_est_GB": 11.3,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "Li(110) 3x3 · 7 planes + Li",
+   "atoms": 64,
+   "electrons": 192,
+   "V_A3": 2212.6,
+   "gpu_est_GB": 20.4,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "bulk LiAg 3x3x3 (one Li vacancy)",
+   "atoms": 53,
+   "electrons": 591,
+   "V_A3": 860.1,
+   "gpu_est_GB": 7.2,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "bulk Li3Ag primitive 3x3x3 (one Li vacancy)",
+   "atoms": 107,
+   "electrons": 753,
+   "V_A3": 1772.8,
+   "gpu_est_GB": 18.8,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "bulk Li 3x3x3 (one vacancy)",
+   "atoms": 53,
+   "electrons": 159,
+   "V_A3": 1089.5,
+   "gpu_est_GB": 9.5,
+   "alloy_strain_pct": 0.0
+  },
+  {
+   "cell": "LiC6 | Li3Ag(111) 2x2 · 2 sheets · 8 planes + Li",
+   "atoms": 85,
+   "electrons": 431,
+   "V_A3": 1783.8,
+   "gpu_est_GB": 15.0,
+   "alloy_strain_pct": -5.04
+  },
+  {
+   "cell": "LiC6 | Li3Ag(111) 2x2 · 3 sheets · 12 planes + Li",
+   "atoms": 129,
+   "electrons": 651,
+   "V_A3": 2264.2,
+   "gpu_est_GB": 21.3,
+   "alloy_strain_pct": -5.04
+  },
+  {
+   "cell": "LiC12 | LiAg(111) 2x2 · 3 sheets · 12 planes + Li",
+   "atoms": 125,
+   "electrons": 831,
+   "V_A3": 2228.3,
+   "gpu_est_GB": 20.2,
+   "alloy_strain_pct": -4.08
+  },
+  {
+   "cell": "LiC6 2x2 | Li(111) r3xr3 · 3 sheets · 10 planes + Li",
+   "atoms": 111,
+   "electrons": 405,
+   "V_A3": 2165.7,
+   "gpu_est_GB": 19.1,
+   "alloy_strain_pct": 2.36
+  }
+ ],
+ "memory_reference": {
+  "cell": "2L|2L graphene gap + Li (129 atoms) — 이 3090 에서 실제로 돌았다 (60/480 Ry)",
+  "gpu_est_GB_at_52_520": 23.2
+ },
+ "silver_share": {
+  "1:9": {
+   "start": {
+    "alloy_volume_share": 0.02,
+    "separated_silver_factor": 1.06
+   },
+   "mid": {
+    "alloy_volume_share": 0.034,
+    "separated_silver_factor": 1.11
+   },
+   "end": {
+    "alloy_volume_share": 0.064,
+    "separated_silver_factor": 1.21
+   }
+  },
+  "1:3": {
+   "start": {
+    "alloy_volume_share": 0.057,
+    "separated_silver_factor": 1.18
+   },
+   "mid": {
+    "alloy_volume_share": 0.096,
+    "separated_silver_factor": 1.32
+   },
+   "end": {
+    "alloy_volume_share": 0.171,
+    "separated_silver_factor": 1.62
+   }
+  },
+  "1:1": {
+   "start": {
+    "alloy_volume_share": 0.153,
+    "separated_silver_factor": 1.54
+   },
+   "mid": {
+    "alloy_volume_share": 0.241,
+    "separated_silver_factor": 1.95
+   },
+   "end": {
+    "alloy_volume_share": 0.382,
+    "separated_silver_factor": 2.85
+   }
+  }
+ },
+ "threshold": {
+  "kT_ln10_298K_eV": 0.0592,
+  "factor_at_0.10_eV": 49.0
+ }
+}
