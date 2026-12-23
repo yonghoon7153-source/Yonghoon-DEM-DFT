@@ -3122,6 +3122,8 @@ class TestV72(Cells):
                     step = lambda r: with_hold(r, s, dump_step=bad if bad != 5100.0 else float(END[s]))       # noqa: E731
                     self.held((s, "dump", bad), step, self.bed_held({"forces_not_compared": 1}, {"input_defect": {"dump_step": 1}}))
                     self.held((s, "dump", bad), step, self.own(self.COMP, {q: {"input_defect": {"dump_step": 1}} for q in wb.HOLDS}), key=self.COMP)
+            for sha256 in (sha("a dump"), None):                # no step at all: there is no dump, with a fingerprint or without; that is no defect, and nobody else is held
+                self.held((s, "no dump", sha256), lambda r: with_hold(r, s, dump_step=None, dump_sha256=sha256), {RUN + (s,): ("N/A", {"no_hold_end_dump": {"": 1}})})
             self.held((s, "all of them"), lambda r: with_hold(r, s, records=tuple((float(x), p, v) for x, p, v in rows[s])), self.bed_held({"forces_not_compared": unseen}, {"input_defect": {"record_step": len(rows[s])}}))
         for bad in bad_steps[1:]:                              # where the hold begins: asked of `settle` itself, `decide` never gives it anything but a step or nothing
             self.refuse("record_step", wb.settle, rows[two], "2.5", bad)
