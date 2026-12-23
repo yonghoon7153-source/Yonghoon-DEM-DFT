@@ -216,8 +216,9 @@ class Walk(unittest.TestCase):
         w, _ = self.go(self.usual(0.36, **base, **{f"mu05_y27_{k}": 12.6 for k in ("p1", "p2", "p3")}))
         self.assertEqual(w["ending"], "HOLD")
         self.assertRegex(w["why"][0], r"0\.27.*0\.33.*0\.60 %p")
-        w, _ = self.go(self.usual(0.26, **base, **{f"mu05_y27_{k}": 12.5 for k in ("p1", "p2", "p3")}, **{f"confirm_{k}": 11.5 for k in ("p1", "p2", "p3")}, q_slow=10.9, q_hold2=10.9))
-        self.assertNotIn("HOLD", w["ending"] if w["ending"] != "HOLD" else " ".join(w["why"]).replace("내려", "HOLD"))        # not for this reason
+        half = {f"mu05_y27_{k}": 12.5 for k in ("p1", "p2", "p3")}                                            # up to half a point is allowed: the walk goes on to its value
+        w, order = self.go(self.usual(0.26, **base, **half, **{f"confirm_{k}": 11.5 for k in ("p1", "p2", "p3")}, q_slow=12.5, q_hold2=12.5))
+        self.assertEqual((w["ending"], w["nearest_gpa"], "mu05_y22_p1" in order), ("VALUE", 0.27, True))
         # the confirmation belongs to the row of answers too: softer grid point 11.4, value in between 10.8
         w, _ = self.go(self.usual(0.36, **{f"mu05_y33_{k}": 11.4 for k in ("p1", "p2", "p3")}, **{f"mu05_y40_{k}": 13.4 for k in ("p1", "p2", "p3")}, **{f"confirm_{k}": 10.8 for k in ("p1", "p2", "p3")}))
         self.assertEqual(w["ending"], "HOLD")
@@ -368,11 +369,11 @@ class StandStill(unittest.TestCase):
         self.assertFalse(rn.stands_still([[0, None, None, 12.0]], self.RULE)["met"])
 
     def test_only_the_last_ten_thousand_count(self):
-        rows = self.rows(first=14.0, last=12.0) + [[10000 + q[0], *q[1:]] for q in self.rows()[1:]]
+        rows = self.rows(first=12.3, last=12.3)[:-1] + [[10000 + q[0], 300.0, 300.0, 12.0] for q in self.rows()]
         got = rn.stands_still(rows, self.RULE)
         self.assertTrue(got["met"])
         self.assertEqual((got["from_step"], got["to_step"]), (10000, 20000))
-        self.assertFalse(rn.stands_still(rows[:-1], self.RULE)["met"])
+        self.assertFalse(rn.stands_still(rows[:-1], self.RULE)["met"])                                        # one frame earlier the stretch still begins at 12.3 %
 
     def test_the_change_is_the_largest_in_the_stretch(self):
         """A lid that goes down and comes back has moved."""
