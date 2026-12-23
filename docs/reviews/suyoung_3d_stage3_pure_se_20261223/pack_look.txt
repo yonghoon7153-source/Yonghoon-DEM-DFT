@@ -1,0 +1,10 @@
+old generator 25x25x15 asked 0.45 got 0.403: n 7220  solid fraction 0.424  nearest neighbour 1.062 / 1.121 / 1.192 um  global Q6 0.503 (random for 60509 bonds 0.004)
+   g(r) 1.0-2.4 step 0.1: 0.11 5.26 1.24 2.19 0.36 0.00 0.00 0.02 1.75 1.51 0.00 1.98 2.74 1.53
+old generator 12x12x20 asked 0.45 got 0.412: n 2268  solid fraction 0.427  nearest neighbour 1.067 / 1.119 / 1.181 um  global Q6 0.505 (random for 22680 bonds 0.007)
+   g(r) 1.0-2.4 step 0.1: 0.11 5.30 0.82 2.82 0.05 0.00 0.00 0.00 1.99 1.28 0.00 1.32 3.80 1.06
+old generator 10x10x25 asked 0.35 got 0.328: n 1568  solid fraction 0.339  nearest neighbour 1.143 / 1.211 / 1.278 um  global Q6 0.557 (random for 13090 bonds 0.009)
+   g(r) 1.0-2.4 step 0.1: 0.00 0.30 5.42 1.05 2.53 0.46 0.00 0.00 0.00 0.39 2.76 0.36 0.02 2.63
+old generator 4x4x11 asked 0.35 got 0.167: n 56  solid fraction 0.179  nearest neighbour 1.348 / 1.391 / 1.480 um  global Q6 0.988 (random for 40 bonds 0.158)
+   g(r) 1.0-2.4 step 0.1: 0.00 0.00 0.00 1.01 1.43 5.73 1.71 0.00 0.00 1.22 1.11 0.00 0.00 0.12
+random sequential 10x10x25 asked 0.33 (338960 tries): n 1576  solid fraction 0.330  nearest neighbour 1.000 / 1.029 / 1.239 um  global Q6 0.020 (random for 9696 bonds 0.010)
+   g(r) 1.0-2.4 step 0.1: 2.45 1.65 1.28 1.14 0.99 0.90 0.91 0.93 0.94 0.97 1.03 1.05 1.09 1.03
