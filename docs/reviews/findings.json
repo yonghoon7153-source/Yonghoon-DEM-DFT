@@ -32154,22 +32154,32 @@
   {
    "id": "R3V9C-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
    "title": "두 로그인의 프로세스 번호가 같을 때 status 와 rerun 이 임시 파일을 함께 써, 다른 작업의 TIMEOUT 으로 FAILED 작업의 재실행을 허가하고 PASS 까지 감",
-   "note": "고칠 방향 = 부를 때마다 따로 만든 임시 폴더 · 회계 답의 작업 번호가 물은 번호와 같을 때만 씀 · 실제 빈도 [추정] 매우 드묾 (한 사람이 한 창에서 부름) · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223)"
+   "note": "고칠 방향 = 부를 때마다 따로 만든 임시 폴더 · 회계 답의 작업 번호가 물은 번호와 같을 때만 씀 · 실제 빈도 [추정] 매우 드묾 (한 사람이 한 창에서 부름) · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223) · **v2.9.3 에서 고침 (12-23)**: 도구 · 실행기 83246e62c + 3b25d7164 · 본 세션이 다시 돌림 (가벼운 시험 191/191 · 창의 증거 프로그램 = 막힘) · 고치지 않은 조수의 공격 = 닫힘 (P1 0 · 걸음 차례 294,029 에 두 번 계산 0 · 잃은 기록 0)",
+   "claimed_fixed_sha": "3b25d7164",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/"
+   ]
   },
   {
    "id": "R3V9C-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP ab30d0e9 · stable patch-id fc6c3a5ada21 · 반입 9f4d23eda)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_tool_v291_20261222.md",
    "title": "시작 취소가 다른 일꾼이 막 만든 빈 폴더까지 지워, 그 자리에서 끝난 시도의 기록이 뒤에 덮이거나 사라짐 (환경 교체와 단일 재시도가 겹치고 폴더 만들기의 성공 응답이 늦을 때)",
-   "note": "고칠 방향 = 자기가 만들었다는 표지가 있는 폴더만 지움 · 늦게 성공한 일꾼은 폴더 주인을 다시 확인 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223)"
+   "note": "고칠 방향 = 자기가 만들었다는 표지가 있는 폴더만 지움 · 늦게 성공한 일꾼은 폴더 주인을 다시 확인 · 12-23 세션 재현 = 네 스크립트 출력이 기록과 같음 · agy 판정을 기다려 함께 처분 · 12-23 agy 판정 도착 (GO · 이 겹침은 만들어 보지 않음) → 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §3 = 고치자고 제안 (1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223) · **v2.9.3 에서 고침 (12-23)**: 도구 · 실행기 83246e62c + 3b25d7164 · 본 세션이 다시 돌림 (가벼운 시험 191/191 · 창의 증거 프로그램 = 막힘) · 고치지 않은 조수의 공격 = 닫힘 (P1 0 · 걸음 차례 294,029 에 두 번 계산 0 · 잃은 기록 0)",
+   "claimed_fixed_sha": "3b25d7164",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/"
+   ]
   },
   {
    "id": "R3V9C-P201",
@@ -32196,12 +32206,17 @@
   {
    "id": "R3V9A-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 창 (COAT3B0R3-TOOL-V291-1222 · 리뷰 핀 7b00ad6a8 · ZIP 2200dccd · stable patch-id eca4af9f6d47 · 반입 d0e0075f9 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_tool_v291_20261222.md",
    "title": "배치 파일 쓰기가 실패하거나 끝줄이 잘려도 그대로 제출되고, --arms 가 빠지면 기본값 all 로 한 코어 잡에서 아홉 팔이 다 돈다 (판정문 표기 R3V291A-P201)",
-   "note": "고칠 방향 = 임시 파일에 쓰고 종료 코드를 본 뒤 옮김 · 세 호출부에 실패면 멈춤 · --run 은 --arms 를 꼭 받음 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §1 (P1 둘과 함께 고치자고 제안 · 1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223)"
+   "note": "고칠 방향 = 임시 파일에 쓰고 종료 코드를 본 뒤 옮김 · 세 호출부에 실패면 멈춤 · --run 은 --arms 를 꼭 받음 · 대조표 docs/reviews/rebuttal_compare_coat3b0r3v291_20261223.md §1 (P1 둘과 함께 고치자고 제안 · 1저자 대기) · ✅ 1저자 12-23 \"셋 다 권고대로\" = 좁게 고침 (시험 먼저 · 조수 가지 tmp/coat-v293-1223) · **v2.9.3 에서 고침 (12-23)**: 도구 · 실행기 83246e62c + 3b25d7164 · 본 세션이 다시 돌림 (가벼운 시험 191/191 · 창의 증거 프로그램 = 막힘) · 고치지 않은 조수의 공격 = 닫힘 (P1 0 · 걸음 차례 294,029 에 두 번 계산 0 · 잃은 기록 0)",
+   "claimed_fixed_sha": "3b25d7164",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b0_r3.py",
+    "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/"
+   ]
   },
   {
    "id": "R3V9A-P301",
@@ -32568,12 +32583,17 @@
   {
    "id": "SELF-272",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "블록 2 의 문 (12-23 · 잡 436670–436673 · 1저자 화면)",
    "opened_in": "docs/reviews/suyoung_3d_engine_v2_20261222/v0_drift_20261223/README.md",
-   "title": "새 3D 엔진: 카드에서만 자유 비행의 운동량이 걸음마다 1e-8 씩 줄어 선 (한 바퀴 1e-5) 을 5 배 넘김 · 빠른 셈을 꺼도 같음 (앞의 까닭 추정이 틀림)",
-   "note": "까닭 후보 = 격자에 모을 때의 단정밀도 합 [추정] · 침대에는 거의 닿지 않으나 고친 뒤에 간다 · 다음 = 카드 한 장 몇 분짜리 가르기와 배정밀도 합 (시험 먼저)"
+   "title": "새 3D 엔진: 카드에서만 자유 비행의 운동량이 걸음마다 1.1e-8 씩 줄어 선 (한 바퀴 1e-5) 을 5 배 넘김 · 본 세션이 까닭 하나 (어림 나눗셈) 를 성급히 지웠다가 되살림",
+   "note": "**12-23 20:39 카드에서 가름 = 나눗셈** (운동량 ÷ 질량 · 걸음마다 -1.1e-8 의 전부) · 고친 엔진 (transfer=double) = 문 여섯 선 모두 넘음 · 운동량 6.3e-8 (선 1e-5) · 걸음마다 시간 1.39 배 (1저자 화면 · evidence/status_2c_20261223_2038.txt) → 반납 묶음을 본 뒤 닫는다.  앞의 기록: 앞선 후보 = 카드의 어림 나눗셈 (Taichi 1.7.3 은 fast_math 를 꺼도 rcp.approx 를 시킴 · 카드가 받는 명령에서 확인 → 블록 2 는 이것을 시험하지 못했고 \"틀렸다\" 는 반박은 성립하지 않음) · 단정밀도 합도 치우치지만 이 공에서는 작다 [CPU 흉내] · 고침 = 엔진 선택 transfer=double (2feb88572 · 4fb36e8fb · 고르지 않으면 비트까지 같음 = 본 세션이 따로 확인 · 공 한 바퀴 4e-7 아래 · 점 차례와 무관) · 카드에서는 아직 돌지 않음 → 블록 2c 의 첫 잡이 까닭을 재고 같은 선으로 문을 다시 묻는다 · 그때 닫는다",
+   "claimed_fixed_sha": "4fb36e8fbf0730da389ad1fb9161d0d2440c6a74",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_engine_v2.py",
+    "scripts/test_suyoung_3d_engine_gpu2.py"
+   ]
   },
   {
    "id": "EV2A-01",
@@ -33018,13 +33038,13 @@
   },
   {
    "id": "SELF-273",
-   "severity": "P2",
+   "severity": "P3",
    "status": "open",
    "owner": "claude",
    "found_by": "1저자 12-23 19:1x (*\"ㄴㄴ 한 잡 14일이야\"* · *\"다시 복귀시켜\"*)",
    "opened_in": "docs/session_20260923_progress.md",
-   "title": "옛 기록 (한 잡 7 일) 을 근거로 DFT 잡의 시간 한도를 줄이라고 권했고, 도는 잡의 한도는 사용자가 다시 늘릴 수 없다는 것을 말하지 않았다",
-   "note": "436754 (GPU 1 장) 이 14 일 요청으로 AssocMaxWallDurationPerJobLimit 에 막힌 것을 보고 12-02 관리자 답 (연속 최대 7 일) 대로 7 일로 줄이는 줄을 줌 → 1저자가 치자 바로 시작 → 되돌릴 수 없는 값이 됨 · 그 계산에 며칠이 필요한지 묻지 않음 · 남의 (DFT 쪽) 잡이라 먼저 알리라고 적으면서 명령을 같이 줌 · 처방 = 되돌릴 수 없는 명령은 그 사실을 명령 앞에 적고, 필요한 값을 먼저 묻는다 · 날짜가 지난 기록으로 한도를 단정하지 않고 지금 값을 읽는 줄부터 준다"
+   "title": "DFT 잡의 시간 한도를 줄이라고 권하면서, 도는 잡의 한도는 사용자가 다시 늘릴 수 없다는 것을 말하지 않았다",
+   "note": "436754 (GPU 1 장) 이 14 일 요청으로 AssocMaxWallDurationPerJobLimit 에 막힌 것을 보고 12-02 관리자 답 (연속 최대 7 일) 대로 7 일로 줄이는 줄을 줌 → 1저자가 치자 바로 시작 → 되돌릴 수 없는 값이 됨 · 그 계산에 며칠이 필요한지 묻지 않음 · 남의 (DFT 쪽) 잡이라 먼저 알리라고 적으면서 명령을 같이 줌 · 처방 = 되돌릴 수 없는 명령은 그 사실을 명령 앞에 적고, 필요한 값을 먼저 묻는다 · 날짜가 지난 기록으로 한도를 단정하지 않고 지금 값을 읽는 줄부터 준다 · **19:26 = 한도 7 일은 맞았다** (1저자 *\"아 너말이 맞다 7일이야\"*) — 남는 잘못은 되돌릴 수 없다는 말과 필요한 시간을 묻는 일을 빠뜨린 것"
   },
   {
    "id": "SELF-274",
@@ -33035,6 +33055,72 @@
    "opened_in": "docs/reviews/w_ad_req04_pellet_unload_check_20261223/README.md",
    "title": "펠릿 등록 v7.2: 누르는 동안 점착 0 이라 놓을 때 침대가 풀린다 — 본 세션이 이것을 보지 않은 채 봉인을 권했다",
    "note": "작은 침대 (구 200 개 · 등록 밖 압력) 에서 되돌아옴 250 MPa 10.7 % · 450 MPa 14.5 % ↔ 실측 1.8 · 2.8 % · 접촉의 절반이 힘을 잃어 '결합 없는 입계' 가 모형 탓으로 늘어남 = 넘길 숫자 그 자체 · 등록은 근거 논문의 접촉 법칙을 쓰면서 점착만 0 으로 뺐고 (L157), 네 회차의 두 창 반박과 본 세션의 대조가 모두 글과 규칙만 보고 침대를 하나도 눌러 보지 않음 · 고침 = 개정 1 (1저자 12-23 비준 · 점착 8.9 J/m² · 되돌아옴 5 % 점검) · 처방 = 새 물리 단계가 든 등록은 봉인을 권하기 전에 등록 밖 숫자의 작은 계산으로 그 단계를 한 번 끝까지 돌려 실측과 견준다"
+  },
+  {
+   "id": "CK293-01",
+   "severity": "P2",
+   "status": "wontfix",
+   "owner": "claude",
+   "found_by": "고치지 않은 조수의 공격 (12-23 · v2.9.3 · tmp/coat-v293-attack-1223)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/",
+   "title": "아주 드문 저장 장치 시간 초과에서, 되돌린 시작이 나중에 시도 이름을 차지해 팔이 닫힌다 (v2.9.3 에서 새로)",
+   "note": "폴더 이름 바꾸기와 그다음 두 요청이 모두 시간 초과로 답하고 나중에 차례로 이루어질 때만 · attempt_2 에 표식만 남고 재실행이 거부됨 (계산 0 · 기록 0) · 로그는 아무것도 아니라고 적음 · 시간 초과를 내는 마운트가 아니면 나지 않는다 [추론] · f2_slow_spell.py · f2_outage.py",
+   "decision_note": "1저자 11-16 규칙 (P2 · P3 = 알려진 한계로 적고 계속) · 12-23 \"셋 다 권고대로\" (셋만 좁게 고침) — 틀린 결과나 잃는 기록이 아니다 · 운영 = 발사 전 서버의 마운트 꼴을 한 줄로 본다 (hard 면 해당 없음) · 닫힌 팔은 1저자가 폴더를 보고 정한다"
+  },
+  {
+   "id": "CK293-02",
+   "severity": "P3",
+   "status": "wontfix",
+   "owner": "claude",
+   "found_by": "고치지 않은 조수의 공격 (12-23 · v2.9.3 · tmp/coat-v293-attack-1223)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/",
+   "title": "기록마다 부르는 폴더 만들기가 늦게 이루어지면 표식 없는 빈 폴더가 남아 팔이 닫히고 로그가 말하지 않는다 (옛 판도 같음)",
+   "note": "오류 둘이 겹쳐야 한다 · f1_late_mkdir.py",
+   "decision_note": "1저자 11-16 규칙 (P2 · P3 = 알려진 한계로 적고 계속) · 12-23 \"셋 다 권고대로\" (셋만 좁게 고침) — 틀린 결과나 잃는 기록이 아니다"
+  },
+  {
+   "id": "CK293-03",
+   "severity": "P3",
+   "status": "wontfix",
+   "owner": "claude",
+   "found_by": "고치지 않은 조수의 공격 (12-23 · v2.9.3 · tmp/coat-v293-attack-1223)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/",
+   "title": "이미 이루어진 마지막 이름 바꾸기를 저장 장치가 한 번 더 하면 다음 일꾼의 끝난 폴더가 옮겨진다 (기록에 적은 한계 · 폴더 쪽은 새로)",
+   "note": "f3_twice.py · 팔은 TECH_TOOL 로 멈춤",
+   "decision_note": "1저자 11-16 규칙 (P2 · P3 = 알려진 한계로 적고 계속) · 12-23 \"셋 다 권고대로\" (셋만 좁게 고침) — 틀린 결과나 잃는 기록이 아니다"
+  },
+  {
+   "id": "CK293-04",
+   "severity": "P3",
+   "status": "wontfix",
+   "owner": "claude",
+   "found_by": "고치지 않은 조수의 공격 (12-23 · v2.9.3 · tmp/coat-v293-attack-1223)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/",
+   "title": "프로세스 번호가 같은 두 노드가 같은 순간에 묶음을 만들면 이름은 하나인데 내용이 바뀐다 (옛 판도 같음)",
+   "note": "기록은 다치지 않고 다시 만들면 된다 · g1_two_bundles.py",
+   "decision_note": "1저자 11-16 규칙 (P2 · P3 = 알려진 한계로 적고 계속) · 12-23 \"셋 다 권고대로\" (셋만 좁게 고침) — 틀린 결과나 잃는 기록이 아니다"
+  },
+  {
+   "id": "CK293-05",
+   "severity": "P3",
+   "status": "wontfix",
+   "owner": "claude",
+   "found_by": "고치지 않은 조수의 공격 (12-23 · v2.9.3 · tmp/coat-v293-attack-1223)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/",
+   "title": "놓기 명령의 프로세스 번호가 적힌 번호와 우연히 같으면 자기를 도는 명령으로 본다 (옛 판도 같음)",
+   "note": "한 번 더 치면 된다 · b8_release_same_number.py",
+   "decision_note": "1저자 11-16 규칙 (P2 · P3 = 알려진 한계로 적고 계속) · 12-23 \"셋 다 권고대로\" (셋만 좁게 고침) — 틀린 결과나 잃는 기록이 아니다"
+  },
+  {
+   "id": "CK293-06",
+   "severity": "P3",
+   "status": "wontfix",
+   "owner": "claude",
+   "found_by": "고치지 않은 조수의 공격 (12-23 · v2.9.3 · tmp/coat-v293-attack-1223)",
+   "opened_in": "docs/reviews/coating_stage3b0_r3_run_20261216/v293/attack/",
+   "title": "결과 폴더가 다른 파일 시스템을 가리키는 링크면 회계 파일이 잠깐 비어 보인다 (v2.9.3 에서 새로)",
+   "note": "등록한 폴더 꼴은 링크를 쓰지 않는다 · b9_other_fs.py",
+   "decision_note": "1저자 11-16 규칙 (P2 · P3 = 알려진 한계로 적고 계속) · 12-23 \"셋 다 권고대로\" (셋만 좁게 고침) — 틀린 결과나 잃는 기록이 아니다"
   }
  ]
 }

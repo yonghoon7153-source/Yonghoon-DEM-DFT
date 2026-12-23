@@ -1,0 +1,136 @@
+### mutants that are only in this list
+base  test_129 passes 2 s 
+base  test_153 passes 2 s 
+base  test_149 passes 6 s 
+base  test_175 passes 6 s 
+base  test_176 passes 1 s 
+base  test_184 passes 1 s 
+base  test_185 passes 1 s 
+base  test_186 passes 13 s 
+base  test_188 passes 1 s 
+base  test_189 passes 1 s 
+base  test_190 passes 1 s 
+base  test_180 passes 8 s 
+base  test_181 passes 18 s 
+base  test_182 passes 6 s 
+base  test_183 passes 35 s 
+base  test_157 passes 22 s 
+base  test_156 passes 72 s 
+M01 seen  any owner's mark counts as one's own
+       test_185 FAILS (1 s) 1 sub-case(s); first: FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder was taken away by hand, and another worker has finished the at || AssertionError: Tuples differ: (['700003', '700002'], 'COMPLETE') != (['700003'], 'NOT_STARTED')
+       test_157 FAILS (18 s) 52 sub-case(s); first: FAIL: test_157_a_worker_removes_only_what_it_made (test_coating_mpm_stage3b0_r3.TestR3V29Records) [nothing fails at storage operation 1] || AssertionError: {'att[608 chars]fd22'} != {'att[608 chars]fd22', 'attempt_2.record_hashes.json': '9489c0[55 chars]9da'}
+M02 seen  the mark is put into the folder after it has its name
+       test_184 FAILS (1 s) 2 sub-case(s); first: FAIL: test_184_a_start_that_fails_leaves_another_workers_folder (test_coating_mpm_stage3b0_r3.TestR3V293Start) [B is told late: an error] || AssertionError: {'att[265 chars]66eea319c84682f75bd84ca720044d7b8dabb734a6', 'attempt_2': None} != {'att[265 chars]66eea319c84682f75bd84ca720044d7b8dabb734a6'}
+       test_185 FAILS (1 s) 2 sub-case(s); first: FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder was taken away by hand, and another worker has finished the at || AssertionError: Tuples differ: (['700003', '700002'], 'COMPLETE') != (['700003'], 'NOT_STARTED')
+       test_188 FAILS (1 s) 1 sub-case(s); first: FAIL: test_188_what_a_worker_that_gives_up_leaves (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder gets its name while it is taken apart] || AssertionError: Tuples differ: ('NOT_STARTED', [], {'.attempt_2.own.413dffd86f39d617.gone': No[313 chars]a6'}) != ('NOT_STARTED', [], {'attempt_1': None, 'attempt_1/arm_receipt.[267 chars]a6'})
+       test_149 FAILS (8 s) 12 sub-case(s); first: FAIL: test_149_a_start_that_cannot_be_recorded_leaves_nothing (test_coating_mpm_stage3b0_r3.TestR3V28Start) [attempt 1, EIO at storage operation 10] || AssertionError: {'attempt_1': None} != {}
+       test_157 FAILS (20 s) 8 sub-case(s); first: FAIL: test_157_a_worker_removes_only_what_it_made (test_coating_mpm_stage3b0_r3.TestR3V29Records) [ENOSPC at storage operation 8] || AssertionError: Tuples differ: ({'at[274 chars]c84682f75bd84ca720044d7b8dabb734a6', 'attempt_2': None}, False) != ({'at[274 chars]c84682f75bd84ca720044d7b8dabb734a6'}, False)
+       test_175 FAILS (8 s) 13 sub-case(s); first: FAIL: test_175_an_error_after_the_folder_was_made (test_coating_mpm_stage3b0_r3.TestR3V291Start) [attempt 1, OSError after ['rename to attempt_1']] || AssertionError: {'attempt_1': None} != {}
+M03 seen  a mark that cannot be read counts as one's own
+       test_185 FAILS (2 s) 1 sub-case(s); first: FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [nothing in the folder can be read] || AssertionError: Tuples differ: (['700002'], 'COMPLETE') != ([], 'NOT_STARTED')
+       test_188 FAILS (1 s) 5 sub-case(s); first: FAIL: test_188_what_a_worker_that_gives_up_leaves (test_coating_mpm_stage3b0_r3.TestR3V293Start) [every removal reports an error] || AssertionError: 2 != 1 : [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+       test_189 FAILS (2 s) 1 sub-case(s); first: FAIL: test_189_a_look_that_fails_is_no_answer (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the mark, every time: MemoryError] || AssertionError: Tuples differ: ('NOT_STARTED', [], False) != ('NOT_STARTED', [], True)
+       test_149 FAILS (10 s) 1 sub-case(s); first: FAIL: test_149_a_start_that_cannot_be_recorded_leaves_nothing (test_coating_mpm_stage3b0_r3.TestR3V28Start) [control: an attempt another process has started in the meanti || AssertionError: False is not true
+       test_175 FAILS (6 s) 4 sub-case(s); first: FAIL: test_175_an_error_after_the_folder_was_made (test_coating_mpm_stage3b0_r3.TestR3V291Start) [another worker's attempt is there, an error: left alone] || AssertionError: Tuples differ: ('NOT[435 chars]cc09'}) != ('NOT[435 chars]cc09', 'attempt_2.record_hashes.json': '063f78[56 chars]f0'})
+M08 seen  the private folder stays where its rename can still find it
+       test_184 FAILS (1 s) 3 sub-case(s); first: FAIL: test_184_a_start_that_fails_leaves_another_workers_folder (test_coating_mpm_stage3b0_r3.TestR3V293Start) [B is told late: success, and its log is full] || AssertionError: {'.attempt_2.own.3297f668847e5baf': None, '[420 chars]d07'} != {'attempt_1': None, 'attempt_1/arm_receipt.[266 chars]d07'}
+       test_188 FAILS (1 s) 2 sub-case(s); first: FAIL: test_188_what_a_worker_that_gives_up_leaves (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder gets its name after the error] || AssertionError: Tuples differ: ('NOT[323 chars]dd07', 'attempt_2': None, 'attempt_2/owner.txt[66 chars]b2'}) != ('NOT[323 chars]dd07'})
+       test_149 FAILS (7 s) 18 sub-case(s); first: FAIL: test_149_a_start_that_cannot_be_recorded_leaves_nothing (test_coating_mpm_stage3b0_r3.TestR3V28Start) [attempt 1, EIO at storage operation 9] || AssertionError: {'.attempt_1.own.66a63360573253d7': None} != {}
+       test_157 FAILS (17 s) 29 sub-case(s); first: FAIL: test_157_a_worker_removes_only_what_it_made (test_coating_mpm_stage3b0_r3.TestR3V29Records) [nothing fails at storage operation 1] || AssertionError: {'.attempt_2.own.8e08174bfc51e940': None, '[825 chars]a87'} != {'attempt_1': None, 'attempt_1/arm_receipt.[671 chars]a87'}
+       test_175 FAILS (6 s) 14 sub-case(s); first: FAIL: test_175_an_error_after_the_folder_was_made (test_coating_mpm_stage3b0_r3.TestR3V291Start) [attempt 1, OSError after ['mkdir .attempt_1.o']] || AssertionError: {'.attempt_1.own.25848df5c204b93c': None} != {}
+M10 seen  'cannot be looked at' is 'not there'
+       test_189 FAILS (1 s) 4 sub-case(s); first: FAIL: test_189_a_look_that_fails_is_no_answer (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the note, after its removal has reported an error: OSError] || AssertionError: Tuples differ: ('NOT_STARTED', [], False) != ('NOT_STARTED', [], True)
+M13 seen  the end word counts when it is shortened
+       test_186 FAILS (17 s) 3 sub-case(s); first: FAIL: test_186_a_line_that_was_cut_computes_nothing (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the launch] || AssertionError: Tuples differ: (5, [('it-s 128700 --attempt 1 --arms all [114 chars] 9)]) != (0, [])
+M18 seen  the number may be the beginning of a longer one
+       test_181 FAILS (14 s) 4 sub-case(s); first: FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [a longer number] || AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+M22 NOT SEEN the batch file is written in its place (no rename)
+       test_183 passes (24 s) 
+M23 seen  the copy of the answers is named by the attempt alone
+       test_182 FAILS (5 s) 1 sub-case(s); first: FAIL: test_182_every_submission_keeps_answers_of_its_own (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [one arm] || AssertionError: Lists differ: [['999123 TIMEOUT', '700001 CANCELLED'], ['999123 TIMEOUT', '700001 CANCELLED']] != [['999123 TIMEOUT'], ['999123 TIMEOUT', '700001 CANCELLED']]
+M31 NOT SEEN after the undo, whatever stands under the attempt's name counts as this worker's left-over
+       test_184 passes (1 s) 
+       test_185 passes (1 s) 
+       test_188 passes (1 s) 
+       test_189 passes (1 s) 
+       test_190 passes (1 s) 
+       test_149 passes (6 s) 
+       test_157 passes (17 s) 
+       test_175 passes (6 s) 
+       test_176 passes (1 s) 
+M32 NOT SEEN one round file for all commands
+       test_180 passes (8 s) 
+       test_129 passes (3 s) 
+       test_153 passes (3 s) 
+M33 NOT SEEN one file for the answers of all commands
+       test_180 passes (8 s) 
+       test_182 passes (6 s) 
+       test_153 passes (3 s) 
+M34 seen  a batch file may land inside a folder of its name
+       test_183 FAILS (34 s) 3 sub-case(s); first: FAIL: test_183_a_batch_file_that_is_not_whole_is_not_submitted (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [the launch: a folder of that name is in the way] || AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+M35 seen  at the end the command's folder goes before the open submission is settled
+       test_156 FAILS (59 s) 5 sub-case(s); first: FAIL: test_156_a_submission_whose_answer_is_lost (test_coating_mpm_stage3b0_r3.TestR3V29Submission) [the launch: accepted, then stopped by SIGINT] || AssertionError: Tuples differ: (None, True) != ('700001\n', False)
+M36 seen  the mark names the arm, not the worker
+       test_185 FAILS (1 s) 1 sub-case(s); first: FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder was taken away by hand, and another worker has finished the at || AssertionError: Tuples differ: (['700003', '700002'], 'COMPLETE') != (['700003'], 'NOT_STARTED')
+       test_157 FAILS (11 s) 52 sub-case(s); first: FAIL: test_157_a_worker_removes_only_what_it_made (test_coating_mpm_stage3b0_r3.TestR3V29Records) [nothing fails at storage operation 1] || AssertionError: {'att[608 chars]9b87'} != {'att[608 chars]9b87', 'attempt_2.record_hashes.json': 'dbd2a1[55 chars]27c'}
+M37 seen  the name for what is put aside is the same for all workers
+       test_188 FAILS (1 s) 1 sub-case(s); first: FAIL: test_188_what_a_worker_that_gives_up_leaves (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the removal of the folder stops half-way] || AssertionError: Regex didn't match: '\\[NOT_STARTED\\] .*\\.attempt_2\\.own\\..*counts as nothing' not found in '[NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed\n[
+M38 seen  the undo of a start does not stop at a mark it cannot read a second time
+       test_185 FAILS (1 s) 1 sub-case(s); first: FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder was taken away by hand, and another worker has finished the at || AssertionError: {'att[294 chars]3fd7'} != {'att[294 chars]3fd7', 'attempt_2.record_hashes.json': 'c2621c[55 chars]43f'}
+       test_149 FAILS (5 s) 1 sub-case(s); first: FAIL: test_149_a_start_that_cannot_be_recorded_leaves_nothing (test_coating_mpm_stage3b0_r3.TestR3V28Start) [control: an attempt another process has started in the meanti || AssertionError: False is not true
+       test_157 FAILS (12 s) 52 sub-case(s); first: FAIL: test_157_a_worker_removes_only_what_it_made (test_coating_mpm_stage3b0_r3.TestR3V29Records) [nothing fails at storage operation 1] || AssertionError: {'att[608 chars]8a0a'} != {'att[608 chars]8a0a', 'attempt_2.record_hashes.json': '4a6b5a[55 chars]5a4'}
+       test_175 FAILS (4 s) 2 sub-case(s); first: FAIL: test_175_an_error_after_the_folder_was_made (test_coating_mpm_stage3b0_r3.TestR3V291Start) [another worker's attempt is there, an error: left alone] || AssertionError: Tuples differ: ('NOT[435 chars]0b9b'}) != ('NOT[435 chars]0b9b', 'attempt_2.record_hashes.json': '2ca505[56 chars]a6'})
+mutants=17 seen=13
+
+### the four that the tests named for them do not see, against every test class that starts the runner or a worker (test_163 fails in the copy for want of a file)
+M22 NOT SEEN the batch file is written in its place (no rename)
+       TestR3Runner passes (17 s) 
+       TestR3V2Accounting passes (3 s) 
+       TestR3V24Accounting passes (8 s) 
+       TestR3V27Accounting passes (7 s) 
+       TestR3V28Submission passes (33 s) 
+       TestR3V28Rules passes (11 s) 
+       TestR3V29Submission passes (54 s) 
+       TestR3V291Submission passes (151 s) 
+       TestR3V292Submission passes (16 s) 
+       TestR3V293Submission passes (47 s) 
+M31 seen  after the undo, whatever stands under the attempt's name counts as this worker's left-over
+       TestR3V29Records FAILS (21 s) 1 sub-case(s); first: ERROR: test_163_the_stand_in_arm_reaches_every_worker (test_coating_mpm_stage3b0_r3.TestR3V29Records) [the attack scripts' loader asks for it by name as well] || FileNotFoundError: [Errno 2] No such file or directory: '<work>/mut/docs/reviews/coating_stage3b0_r3_run_20261216/v27/preattack_20261222/cx/common.py'
+M32 seen  one round file for all commands
+       TestR3V27Accounting FAILS (6 s) 1 sub-case(s); first: FAIL: test_130_every_recorded_job_is_asked_and_the_rerun_asks_first (test_coating_mpm_stage3b0_r3.TestR3V27Accounting) [a second status call while the first one asks for  || AssertionError: {'999555': 'COMPLETED'} != {'999123': 'TIMEOUT', '999555': 'COMPLETED'}
+M33 seen  one file for the answers of all commands
+       TestR3V28Submission FAILS (36 s) 2 sub-case(s); first: FAIL: test_146_a_submission_that_recorded_no_attempt_is_made_again (test_coating_mpm_stage3b0_r3.TestR3V28Submission) [one arm: nothing half-written is left] || AssertionError: Lists differ: ['.s3r3_submit_accounting'] != []
+mutants=4 seen=3
+
+### mutants that the author's list has as well
+M05 seen  the attempt folder is emptied in its place, not put aside first
+       test_188 FAILS (1 s) 1 sub-case(s); first: FAIL: test_188_what_a_worker_that_gives_up_leaves (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the removal of the folder stops half-way] || AssertionError: Tuples differ: ('NOT_STARTED', [], {'attempt_2': None}) != ('NOT_STARTED', [], {})
+       test_175 FAILS (3 s) 1 sub-case(s); first: FAIL: test_175_an_error_after_the_folder_was_made (test_coating_mpm_stage3b0_r3.TestR3V291Start) [the folder cannot be taken back either: it is named, and the arm is clos || AssertionError: Tuples differ: ('NOT_STARTED', False) != ('NOT_STARTED', Tru
+       test_176 FAILS (1 s) 2 sub-case(s); first: FAIL: test_176_the_note_goes_first_and_the_folder_last (test_coating_mpm_stage3b0_r3.TestR3V291Start) [attempt 1] || AssertionError: Tuples differ: ('NOT_STARTED', []) != ('NOT_STARTED', [66])
+M07 seen  the file on its way to the note is not looked for
+       test_188 FAILS (1 s) 1 sub-case(s); first: FAIL: test_188_what_a_worker_that_gives_up_leaves (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the note is written after the error] || AssertionError: Tuples differ: ('NOT[323 chars]b6da', 'attempt_2.record_hashes.json': '18a6af[56 chars]8e'}) != 
+       test_189 FAILS (1 s) 1 sub-case(s); first: FAIL: test_189_a_look_that_fails_is_no_answer (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the file the note was written to: OSError] || AssertionError: Tuples differ: ('NOT_STARTED', [], False) != ('NOT_STARTED', [], True)
+M09 seen  the private folder is emptied under its first name
+       test_188 FAILS (1 s) 1 sub-case(s); first: FAIL: test_188_what_a_worker_that_gives_up_leaves (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder gets its name while it is taken apart] || AssertionError: Tuples differ: ('NOT[286 chars]78afde7efc2b16bf70c367efb08f62bae7e3b9e5a', 'attempt
+M11 seen  a temporary name is made from the process number alone
+       test_190 FAILS (1 s) 3 sub-case(s); first: FAIL: test_190_a_late_rename_meets_a_worker_with_the_same_process_number (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the next worker has just opened its file number 1 || AssertionError: Tuples differ: ('NOT_STARTED', [], [], False) != ('COMPLETE'
+M12 seen  the worker does not look again after its rename
+       test_185 FAILS (1 s) 2 sub-case(s); first: FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the folder was taken away by hand, and another worker has finished the at || AssertionError: Tuples differ: (['700003', '700002'], 'COMPLETE') != (['7000
+       test_189 FAILS (1 s) 1 sub-case(s); first: FAIL: test_189_a_look_that_fails_is_no_answer (test_coating_mpm_stage3b0_r3.TestR3V293Start) [the mark, once: MemoryError] || AssertionError: Tuples differ: ('NOT_STARTED', [], True) != ('NOT_STARTED', [], False)
+M16 seen  the command's folder is named by its process number
+       test_180 FAILS (5 s) 1 sub-case(s); first: FAIL: test_180_two_commands_with_the_same_process_number (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [no name in the runner is made from the process number alone] || AssertionError: Lists differ: ['made="$RUN/.s3r3_call.$$"; mkdir -p "$made" 
+       test_182 FAILS (4 s) 2 sub-case(s); first: FAIL: test_182_every_submission_keeps_answers_of_its_own (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [one arm] || AssertionError: Lists differ: [['999123 TIMEOUT', '700001 CANCELLED'], ['999123 TIMEOUT', '700001 CANCELLED']] != [['999123 TIME
+       test_187 FAILS (4 s) 3 sub-case(s); first: FAIL: test_187_a_command_that_cannot_make_a_folder_of_its_own (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [the launch] || AssertionError: Tuples differ: (0, ['700001']) != (2, [])
+M17 seen  a row counts whoever's it is (the number is cut off)
+       test_181 FAILS (5 s) 9 sub-case(s); first: FAIL: test_181_a_state_counts_only_with_the_number_that_was_asked_for (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [another job's row] || AssertionError: Tuples differ: (0, {'999123': 'TIMEOUT'}) != (0, {})
+M19 seen  the end of the batch file is not read again
+       test_183 FAILS (19 s) 3 sub-case(s); first: FAIL: test_183_a_batch_file_that_is_not_whole_is_not_submitted (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [the launch: cut without a word] || AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+M20 seen  an error while the batch file is written is not looked at
+       test_183 FAILS (19 s) 3 sub-case(s); first: FAIL: test_183_a_batch_file_that_is_not_whole_is_not_submitted (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [the launch: whole to look at, but the write reports an || AssertionError: Tuples differ: (0, ['700001'], False) != (2, [], False)
+M21 seen  rerun submits whatever write_sbatch says
+       test_183 FAILS (19 s) 4 sub-case(s); first: FAIL: test_183_a_batch_file_that_is_not_whole_is_not_submitted (test_coating_mpm_stage3b0_r3.TestR3V293Submission) [one arm: cut, and the write reports an error] || AssertionError: Tuples differ: (0, [], False) != (2, [], False)
+M28 seen  release has no folder of its own
+       test_156 FAILS (36 s) 5 sub-case(s); first: FAIL: test_156_a_submission_whose_answer_is_lost (test_coating_mpm_stage3b0_r3.TestR3V29Submission) [the launch: accepted, then the command is killed at once] || AssertionError: 2 != 0 : STOP the queue has the job s3b0r3 as 700001, but its number co
+M30 seen  the arm's folder is not listed before the mark is read
+       test_185 FAILS (1 s) 1 sub-case(s); first: FAIL: test_185_a_worker_looks_whose_folder_it_is (test_coating_mpm_stage3b0_r3.TestR3V293Start) [a client that knows the new folder only after it has listed the arm's fol || AssertionError: Tuples differ: ([], 'NOT_STARTED') != (['700002'], 'COMPLETE
+mutants=12 seen=12

@@ -1,0 +1,42 @@
+Attack on tool v2.9.3 (diff 50480b9a3..ce714a3a5), written from the diff and the code only.
+Not opened before this list was written and tried: v293/notes.md, v293/evidence/, v293/mutants_v293.py.
+DEVELOPMENT_DATA_ONLY - every arm function is a stand-in, s404 is integrated by nothing, no server, no real submission.
+
+A. Whose an attempt is (tool: _run_one_worker, _undo_start, _is_ours, _there, _temporary)
+ A1 own step explorer over the real worker function: 2-4 workers, every storage request is one step, any order of steps,
+    and for each request: fails before it is done / done and then an error / an error now and done at any later step.
+    Must hold: one computation per attempt; the bytes of a finished attempt never change; what a worker says agrees with the
+    disk; nothing silent closes the arm.
+ A2 a worker that vanishes at every step, with and without one request of its still on the way
+ A3 a request that is done twice (the second time later, after a good answer)
+ A4 the last step of the undo is now a rename of a folder that is not empty (before: rmdir / rmtree): late, twice, unread
+ A5 the private folder cannot be put aside or looked at, and its first rename still arrives
+ A6 the mark cannot be read once / always: what is lost compared with the version before
+ A7 readers beside the mark: load_out, evaluate, verify, bundle, bundle-partial, unpack; attempt folder with the mark only;
+    left-over hidden folders and files of a killed worker
+ A8 attempt folders of the version before (no mark), empty folders
+ A9 umask 077, no hard links, results folder on another file system than the run folder (link), Python 3.10 and 3.14
+B. Runner, two commands at once
+ B1 REAL equal process numbers: each command in a PID namespace of its own ($$ = 1 in both), all pairs of
+    status / rerun / rerun-env / start / release / summary / bundle, random waits in the stand-in Slurm.  Must hold: every
+    line of every accounting text is a true answer for that job; no submission the evaluator refuses; same campaign on the
+    version before must show the finding (else the campaign is blind)
+ B2 kill at every step of a command (inside a PID namespace, own child only), then the usual next commands
+ B3 full disk / no inodes: a small tmpfs as run folder, room taken away at every size
+ B4 mktemp missing, failing, printing something else; run folder without write permission (other user)
+ B5 sacct: nothing, two lines, other job, suffix .batch _1 +0, column order, CRLF, state only, number only, blanks, trailing |,
+    exit code with text, honest forms ('CANCELLED by <uid>')
+ B6 the one-day cleaning takes the folder of a command that is still at work
+ B7 what stays in the run folder after every command (own folder, accounting copies)
+ B8 old bash
+C. Batch files
+ C1 every prefix of all three generated files read by bash with a stand-in interpreter, its arguments given to the tool with
+    the stand-in arms: nothing computed, no marker, no file
+ C2 write / rename fails at every point; old read-only file, folder, link in the way; short write without an error
+ C3 the end word where a value stands (--reason --line-end), abbreviations, words behind it
+D. Block: --check, installed bytes = repository, a paste that was cut, no bang / tab, quoted here-document, README's numbers
+E. Honest flows with the real runner and the stand-in arms, both Python versions: start, one arm cut and rerun, first run of an
+    arm that never started, environment change, summary, bundle, unpack and verify; and the same on a folder of the version before
+F. Tests: at least ten mutants of my own, each against the test that should see it, with the reason of the failure; every old test
+    whose expectation changed: is the old hole still seen by it?
+G. Next to the diff: other temporary names made from the process number alone (archive writer), two bundles at once

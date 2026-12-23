@@ -1,0 +1,17 @@
+# R3V9A-P201 (a): 같은 이름의 읽기 전용 옛 배치 파일이 있을 때 (p201_read_only.py · 파일 권한을 넘는 힘을 뺀 관리자)
+== v2.9.2, Python 3.14.6
+a read-only file cannot be written by this process
+the launch, the file is read-only: rc 0, submitted 1, the OLDER file | watch: watch -n 30 'squeue -u "$USER"; bash <tmp>/run/r3_run.sh status'
+the launch, the file and the run folder are read-only: rc 2, submitted 0 | STOP the lock folder of this submission could not be made in <tmp>/run (no room or no permission there) - nothing was submitted
+one arm, the file is read-only: rc 0, submitted 1, the OLDER file | SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+one arm, the file and the run folder are read-only: rc 2, submitted 0 | STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judged on the answers above; if they do not name the end
+the nine-arm change, the file is read-only: rc 0, submitted 1, the OLDER file | SUBMITTED_ENV_CHANGE job_id=700001 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)
+the nine-arm change, the file and the run folder are read-only: rc 2, submitted 0 | STOP evaluator refused the environment change: ENV_CHANGE_REFUSED max_attempts_in_pin=1 reasons=OLD_RUN_TECH_TOOL guide=TECH-도구 = 환경 교체가 아니라 도구를 고친 새
+== v2.9.3, Python 3.14.6
+a read-only file cannot be written by this process
+the launch, the file is read-only: rc 0, submitted 1, a new and whole file | watch: watch -n 30 'squeue -u "$USER"; bash <tmp>/run/r3_run.sh status'
+the launch, the file and the run folder are read-only: rc 2, submitted 0 | STOP this command could not make a folder of its own in <tmp>/run (no room or no permission there) - nothing was submitted
+one arm, the file is read-only: rc 0, submitted 1, a new and whole file | SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 attempt=2 (this arm only; the evaluator allowed it)
+one arm, the file and the run folder are read-only: rc 2, submitted 0 | STOP this command could not make a folder of its own in <tmp>/run (no room or no permission there) - nothing was submitted
+the nine-arm change, the file is read-only: rc 0, submitted 1, a new and whole file | SUBMITTED_ENV_CHANGE job_id=700001 arms=9 attempt=2 reason=synthetic_change (judged by the new runs; first-run receipts kept)
+the nine-arm change, the file and the run folder are read-only: rc 2, submitted 0 | STOP this command could not make a folder of its own in <tmp>/run (no room or no permission there) - nothing was submitted

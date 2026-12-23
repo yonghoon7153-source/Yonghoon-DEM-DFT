@@ -1,9 +1,10 @@
 # gpu2_tool.sh — 수영 3D 엔진 v2 · GPU 단계 ② 블록 @@STAGE@@ (점검 · 제출 · 보기 · 거두기) · 개발 자료 · physics_result false
 #   bash ~/@@DIR@@/gpu2_tool.sh check                 점검만 (제출 안 함)
-#   bash ~/@@DIR@@/gpu2_tool.sh start@@GO@@   점검을 다시 하고 다 통과할 때만 제출 · 끊긴 뒤에도 같은 줄 (멈춘 데서 이어 간다)
+#   bash ~/@@DIR@@/gpu2_tool.sh start                 점검을 다시 하고 다 통과할 때만 제출 — 남은 잡을 두 줄로 건다 (동시에 많아야 카드 둘) · 끊긴 뒤에도 같은 줄 (멈춘 데서 이어 간다)
 #   watch -n 30 bash ~/@@DIR@@/gpu2_tool.sh status    보기
 #   bash ~/@@DIR@@/gpu2_tool.sh collect               끝난 뒤 묶음 하나 (덜 끝났으면 collect partial)
-#   bash ~/@@DIR@@/gpu2_tool.sh stop                  우리 잡에 SIGTERM (상태를 저장하고 끝남)
+#   bash ~/@@DIR@@/gpu2_tool.sh stop                  우리 잡만: 기다리는 것은 지우고 도는 것에는 SIGTERM (상태를 저장하고 끝남)
+#   다른 잡이 큐에 있어도 막지 않는다 (자리가 없으면 우리 잡이 큐에서 기다린다) · 이름이 @@JOBNAME@@_ 로 시작하지 않는 잡은 건드리지 않는다
 #   주소 · 포트 · 계정 · 노드 이름은 어디에도 찍지 않는다
 RUN=$(cd "$(dirname "$0")" && pwd)
 STAGE=@@STAGE@@
@@ -11,17 +12,15 @@ JOBNAME=@@JOBNAME@@
 LANES="@@LANES@@"
 PY=$HOME/gpu-venv/bin/python
 PART=rtx3090
-QOS=rtx3090-5
 CPU_EACH=20
 QOS_GPU_MAX=5
-QOS_CPU_MAX=100
 TIME_S=@@TIME_S@@
 DISK_GB=@@DISK_GB@@
 SAID='@@SAID@@'
 TIMES='@@TIMES@@'
 DEADLINE='2027-01-02 00:00:00 +0900'
 COMMIT=@@COMMIT@@
-CODE_TGZ=gpu2_code.tgz
+CODE_TGZ=@@CODE_TGZ@@
 CODE_TGZ_SHA256=@@CODE_TGZ_SHA256@@
 export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
 BAD=0
@@ -74,7 +73,7 @@ chk_deadline(){
   now=$(date +%s)
   dl=$(date -d "$DEADLINE" +%s 2> /dev/null)
   case "$dl" in ''|*[^0-9]*) bad "배정 끝 시각을 계산하지 못함"; return;; esac
-  if [ $((now + TIME_S)) -le "$dl" ]; then ok "지금 + 시간 한도 < 배정 끝 (2027-01-02 00:00 KST)"; else bad "지금 + 시간 한도가 배정 끝 (2027-01-02 00:00 KST) 을 넘음"; fi
+  if [ $((now + 2 * TIME_S)) -le "$dl" ]; then ok "지금 + 시간 한도 둘 (잡이 둘씩 이어진다) < 배정 끝 (2027-01-02 00:00 KST)"; else bad "지금 + 시간 한도 둘이 배정 끝 (2027-01-02 00:00 KST) 을 넘음"; fi
 }
 
 chk_disk(){
@@ -92,26 +91,22 @@ read_queue(){  # Q = 우리 계정의 큐 · 실패하면 빈 것으로 읽지 �
 }
 in_queue(){ printf '%s\n' "$Q" | awk -F'|' -v n="$1" '$2 == n {f = 1} END {exit f ? 0 : 1}'; }
 
-chk_quota(){  # $1 = 낼 잡 수
-  local UG UC
-  read -r UG UC <<< "$(printf '%s\n' "$Q" | awk -F'|' -v q="$QOS" '
+tell_queue(){  # 알리기만 한다.  막지 않는다: 자리가 없으면 우리 잡이 큐에서 기다린다
+  printf '%s\n' "$Q" | awk -F'|' -v ours="^@@JOBNAME@@_" -v most="$QOS_GPU_MAX" '
     NF >= 7 {
       g = 0; s = $7
       if (match(s, /gpu(:[A-Za-z0-9_.-]+)?[:=][0-9]+/)) { t = substr(s, RSTART, RLENGTH); sub(/.*[:=]/, "", t); g = t + 0 }
       nn = $6 + 0; if (nn < 1) nn = 1
-      G += g * nn
-      if ($4 == q) C += $5
+      N[($2 ~ ours ? "ours" : "other") ($3 == "RUNNING" ? "run" : "wait")] += g * nn
     }
-    END { print G + 0, C + 0 }')"
-  if [ $((UG + $1)) -le "$QOS_GPU_MAX" ]; then ok "계정 GPU: 큐에 $UG 장 + 이번 $1 장 <= $QOS_GPU_MAX"; else bad "계정 GPU 자리 없음: 큐에 $UG 장 + 이번 $1 장 > $QOS_GPU_MAX"; fi
-  if [ $((UC + $1 * CPU_EACH)) -le "$QOS_CPU_MAX" ]; then ok "계정 CPU: 큐에 $UC + 이번 $(($1 * CPU_EACH)) <= $QOS_CPU_MAX"; else bad "계정 CPU 자리 없음: 큐에 $UC + 이번 $(($1 * CPU_EACH)) > $QOS_CPU_MAX"; fi
+    END { printf "  · 이 계정의 카드 — 다른 잡: %d 장 도는 중 · %d 장 몫 기다림 / 우리 잡: %d 장 도는 중 · %d 장 몫 기다림 (한도 %d 장 · 넘는 것은 큐에서 기다린다)\n", N["otherrun"], N["otherwait"], N["oursrun"], N["ourswait"], most }'
 }
 
-chk_cards(){  # $1 = 낼 잡 수
-  local S R F
+tell_cards(){
+  local S
   S=$(sinfo -h -N -p "$PART" -O 'NodeList:40,StateCompact:16,CPUsState:24,Gres:48,GresUsed:64' 2> /dev/null)
-  if [ "$?" = 0 ]; then :; else bad "sinfo 실패 — 빈 카드를 확인하지 못함"; return; fi
-  R=$(printf '%s\n' "$S" | awk -v nc="$CPU_EACH" '
+  if [ "$?" = 0 ]; then :; else echo "  · 빈 카드는 읽지 못함 (sinfo 실패 · 막지 않음)"; return; fi
+  printf '%s\n' "$S" | awk -v nc="$CPU_EACH" '
     NF >= 5 {
       n++; split($3, c, "/"); idle = c[2] + 0
       tot = 0; if (match($4, /gpu(:[A-Za-z0-9_.-]+)?:[0-9]+/)) { t = substr($4, RSTART, RLENGTH); sub(/.*:/, "", t); tot = t + 0 }
@@ -119,14 +114,8 @@ chk_cards(){  # $1 = 낼 잡 수
       free = ($2 == "idle" || $2 == "mix") ? tot - used : 0
       room = int(idle / nc); if (free > room) free = room
       F += free
-      printf "     · 노드 %d: %s · 쓸 수 있는 카드 %d (전체 %d · 빈 CPU %d)\n", n, $2, free, tot, idle
     }
-    END { printf "FREE %d\n", F + 0 }')
-  printf '%s\n' "$R" | grep -v '^FREE '
-  F=$(printf '%s\n' "$R" | awk '$1 == "FREE" {print $2}')
-  if [ "${F:-0}" -ge "$1" ]; then ok "빈 RTX 3090 $F 장 >= 낼 잡 $1 개"
-  elif [ "${F:-0}" -ge 1 ]; then ok "빈 RTX 3090 $F 장 · 낼 잡 $1 개 (모자란 잡은 줄에서 기다린다)"
-  else bad "빈 RTX 3090 이 없음 — 기다렸다가 다시"; fi
+    END { printf "  · 지금 쓸 수 있는 RTX 3090 %d 장 (노드 %d 개) — 없으면 큐에서 기다린다\n", F + 0, n }'
 }
 
 to_do(){  # 덜 끝난 줄 가운데 (고르면 그 안에서) 큐에 없는 것
@@ -150,48 +139,59 @@ run_checks(){
   chk_disk
   read_queue || return
   if [ "$BAD" = 0 ]; then to_do "$@" || bad "남은 일을 읽지 못함"; fi
-  set -- ${TODO:-}
-  if [ "$#" = 0 ]; then return; fi
-  chk_quota "$#"
-  chk_cards "$#"
+  tell_queue
+  tell_cards
 }
 
 do_check(){
   run_checks
   if [ "$BAD" = 0 ]; then
-    echo "✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/@@DIR@@/gpu2_tool.sh start@@GO@@"
+    echo "✅ 점검 모두 통과 — 아직 아무것도 내지 않았다.  내는 줄: bash ~/@@DIR@@/gpu2_tool.sh start"
     return 0
   fi
   echo "⛔ 점검 $BAD 개 실패 — 내지 않음"
   return 1
 }
 
-do_start(){
-  local J lane pick= go=@@NO_GO_NEEDED@@ a
+ours_in_queue(){  # 큐에 있는 우리 잡의 번호, 낸 차례대로
+  local lane
+  for lane in $LANES; do printf '%s\n' "$Q" | awk -F'|' -v n="$(name_of "$lane")" '$2 == n {print $1}'; done | sort -n
+}
+
+ends_of_lines(){  # 그 가운데 뒤에 이어진 것이 없는 것 = 줄의 끝 (jobs.txt 의 다섯째 칸 = 그 잡이 기다리는 잡)
+  ours_in_queue | awk -v f="$RUN/jobs.txt" '
+    { here[$1] = 1; id[++n] = $1 }
+    END {
+      while ((getline line < f) > 0) { split(line, c, " "); if ((c[1] in here) && (c[5] in here)) followed[c[5]] = 1 }
+      for (i = 1; i <= n; i++) if (id[i] in followed) continue; else print id[i]
+    }'
+}
+
+do_start(){  # 두 줄로 건다: 줄마다 앞 잡이 끝나야 (어떻게 끝나든) 다음이 시작한다 → 동시에 많아야 카드 둘
+  local J lane a W n=0 pick= last0= last1=
   for a in "$@"; do
     case "$a" in
-      --block1-seen) go=1;;
       retry) RETRY=--retry;;
       *) case " $LANES " in *" $a "*) pick="$pick $a";; *) echo "⛔ 모르는 말: $a (줄 이름 = $LANES)"; return 2;; esac;;
     esac
   done
-  if [ "$go" = 1 ]; then :; else
-    echo "$SAID"
-    echo "⛔ 이것을 알고 낸다는 뜻으로 --block1-seen 을 붙인다.  아무것도 내지 않음"
-    return 2
-  fi
   run_checks $pick
   if [ "$BAD" = 0 ]; then :; else echo "⛔ 점검 $BAD 개 실패 — 내지 않음"; return 1; fi
   if [ -n "${TODO# }" ]; then :; else echo "낼 것이 없음 (끝났거나 큐에 있음) — status 로 보기 · 끝났으면 collect"; return 1; fi
+  set -- $(ends_of_lines)                # 이미 걸린 우리 잡이 있으면 그 줄의 끝에 잇는다 · 한 줄만 있으면 첫 잡은 새 줄로 (바로 시작)
+  if [ "$#" -ge 2 ]; then shift $(($# - 2)); last0=$1; last1=$2; elif [ "$#" = 1 ]; then last1=$1; fi
   for lane in $TODO; do
-    J=$(cd "$RUN" && sbatch --parsable --job-name="$(name_of "$lane")" gpu2_job.sh "$lane" $RETRY 2> "$RUN/.sbatch_err")
+    if [ $((n % 2)) = 0 ]; then W=$last0; else W=$last1; fi
+    J=$(cd "$RUN" && sbatch --parsable ${W:+--dependency=afterany:$W} --job-name="$(name_of "$lane")" gpu2_job.sh "$lane" $RETRY 2> "$RUN/.sbatch_err")
     J=${J%%;*}
-    case "$J" in ''|*[^0-9]*) echo "⛔ sbatch 실패 ($lane): $(tail -1 "$RUN/.sbatch_err" 2> /dev/null)"; return 1;; esac
-    echo "$J $lane $(date -u '+%FT%TZ') ${RETRY:-start}" >> "$RUN/jobs.txt"
-    echo "✅ 냄: job $J ($(name_of "$lane"))"
+    case "$J" in ''|*[^0-9]*) echo "⛔ sbatch 실패 ($lane): $(tail -1 "$RUN/.sbatch_err" 2> /dev/null)"; echo "   이미 건 $n 개는 그대로 간다 · 까닭을 본 뒤 같은 start 줄로 나머지를 건다"; return 1;; esac
+    echo "$J $lane $(date -u '+%FT%TZ') ${RETRY:-start} ${W:--}" >> "$RUN/jobs.txt"
+    echo "✅ 냄: job $J ($(name_of "$lane"))${W:+ · job $W 다음에 시작}"
+    if [ $((n % 2)) = 0 ]; then last0=$J; else last1=$J; fi
+    n=$((n + 1))
   done
   echo "보기: watch -n 30 bash ~/@@DIR@@/gpu2_tool.sh status"
-  if [ -n "$SAID" ]; then echo "5 분쯤 뒤 '문' 네 줄을 먼저 본다.  ⛔ 가 있으면 다시 내지 말고 그 줄을 세션에 알리기"; fi
+  echo "@@LOOK@@"
 }
 
 do_status(){
@@ -221,13 +221,19 @@ do_collect(){
   echo "✅ 가져올 묶음 하나: ~/@@DIR@@/gpu2_b${STAGE}_return.tgz"
 }
 
+state_of_job(){  # $1 번호 $2 줄 이름 → 큐에 있는 우리 잡의 상태 (번호와 이름이 둘 다 맞을 때만)
+  printf '%s\n' "$Q" | awk -F'|' -v i="$1" -v n="$(name_of "$2")" '$1 == i && $2 == n {print $3}'
+}
+
 do_stop(){
   local id lane rest
   read_queue || return 1
+  if [ -s "$RUN/jobs.txt" ]; then :; else echo "낸 기록이 없음 (jobs.txt)"; return 1; fi
+  while read -r id lane rest; do         # 기다리는 것부터: 앞 잡이 끝나면 곧바로 시작하기 때문이다
+    if [ "$(state_of_job "$id" "$lane")" = PENDING ]; then scancel --state=PENDING "$id" && echo "지움 (시작 전): job $id ($lane)"; fi
+  done < "$RUN/jobs.txt"
   while read -r id lane rest; do
-    if printf '%s\n' "$Q" | awk -F'|' -v i="$id" -v n="$(name_of "$lane")" '$1 == i && $2 == n {f = 1} END {exit f ? 0 : 1}'; then
-      scancel --batch --signal=TERM "$id" && echo "SIGTERM 보냄: job $id ($lane) — 상태를 저장하고 끝난다 (1 분쯤)"
-    fi
+    if [ "$(state_of_job "$id" "$lane")" = RUNNING ]; then scancel --batch --signal=TERM "$id" && echo "SIGTERM 보냄: job $id ($lane) — 상태를 저장하고 끝난다 (1 분쯤)"; fi
   done < "$RUN/jobs.txt"
 }
 
@@ -237,5 +243,5 @@ case "${1:-}" in
   status) do_status;;
   collect) do_collect "${2:-}";;
   stop) do_stop;;
-  *) echo "쓰는 법: bash ~/@@DIR@@/gpu2_tool.sh check | start@@GO@@ | status | collect [partial] | stop"; exit 2;;
+  *) echo "쓰는 법: bash ~/@@DIR@@/gpu2_tool.sh check | start | status | collect [partial] | stop"; exit 2;;
 esac

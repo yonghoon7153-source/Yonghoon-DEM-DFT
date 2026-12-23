@@ -25,6 +25,8 @@ cat >> ~/coating_r3_20261216/r3_run.sh <<'S3R3_RUN_EOF'
 # that is over before anyone asked is found by it.  release leaves what is another command's by now.
 # Tool v2.9.2 (CK291-01 / 02): start looks for attempts again after the queue and the accounting have answered; an older job's
 # number is set aside only while the marker still holds it: the number of a job that has started stays where it is asked for.
+# Tool v2.9.3 (R3V9C-P101, R3V9A-P201): every command keeps its queries and answers in a folder of its own, not under its process
+# number; an accounting row counts only with the job number that was asked for; a batch file is read again before it is submitted.
 # Tool v2 (R3T-P108 / P302): start re-applies the probe rule with this launch's workers and job memory (200 probe steps,
 # s202, this registration); rerun passes the same pre-submit checks as start; the driver runs in isolated mode (-I);
 # only the job number of a multi-cluster sbatch answer is kept.
@@ -72,7 +74,7 @@ export BLIS_NUM_THREADS=1
 ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
 
 PINNED_SHA256="
-52b0b5169a20770c4e24c28ff9006b9f71b65b18e0f233f04f19105ffdfcfe04  scripts/coating_mpm_stage3b0_r3.py
+13ac6bc56788e63c8993b927fe9f05a082ab812f2f581ae2b59e1bea46fbbedb  scripts/coating_mpm_stage3b0_r3.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
@@ -453,18 +455,18 @@ do_probe() {
     esac
 }
 
-# --mark stands first behind --run: a batch file that was cut by a full disk has it or computes nothing
+# --mark stands first behind --run and --line-end last: with a line that was cut the tool computes nothing (v2.9.3, R3V9A-P201).
+# The file is written in this command's own folder, its end is read again, and then it takes its name.  0 = it stands there.
 write_sbatch() {
     local sb="$1" cpus="$2" workers="$3" arms_arg="$4" attempt="$5" jname="$6" env_reason="${7:-}" acc="${8:-}"
-    local env_arg="" acc_arg=""
+    local env_arg="" acc_arg="" new="$CALL/batch"
     if [ -n "$env_reason" ]; then
         env_arg=" --env-change-reason ${env_reason}"
     fi
     if [ -n "$acc" ]; then
         acc_arg=" --accounting \"${acc}\""
     fi
-    printf '#\041/bin/bash\n' > "$sb"
-    cat >> "$sb" <<SBATCH_EOF
+    printf '#\041/bin/bash\n' > "$new" && cat >> "$new" <<SBATCH_EOF || rm -f "$new"
 #SBATCH --job-name=${jname}
 #SBATCH --partition=${SLURM_PARTITION}
 #SBATCH --qos=${SLURM_QOS}
@@ -485,18 +487,44 @@ export VECLIB_MAXIMUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 export BLIS_NUM_THREADS=1
 
-"${PY}" -I "${DRIVER}" --run --mark "${RUN}/${LOCK_MARK}" --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}${env_arg}${acc_arg}
+"${PY}" -I "${DRIVER}" --run --mark "${RUN}/${LOCK_MARK}" --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}${env_arg}${acc_arg} --line-end
 SBATCH_EOF
+    if [ "$(tail -c 11 "$new" 2>/dev/null)" = "--line-end" ] && mv -fT "$new" "$sb"; then
+        return 0
+    fi
+    echo "STOP the batch file ${sb##*/} could not be written whole (no room or no permission in ${RUN}) - nothing was submitted"
+    return 2
 }
 
 # v2.8 (CA27-01): the answers this very command got from the queue and the accounting (do_status writes them here as well).
 # The shared file can be replaced by any other status call at any time; a submission is judged on this copy, and its
 # job's guard reads the copy kept beside the marker.
-SUBMIT_ACC="$RUN/.s3r3_submit_accounting.$$"
+# v2.9.3 (R3V9C-P101): these files, those of a round of queries and all others on their way to a name are in a folder that mktemp has
+# made for this command alone: a command on another login node may have the same process number.  Until it is made CALL is no folder,
+# and nothing can be written there.  It goes with the command (on_exit); one that a killed command left is read by nobody, and is
+# removed after a day.
+CALL="$RUN/.s3r3_call.none/none"
+SUBMIT_ACC="$CALL/answers"
+ACC_ROUND="$CALL/job_accounting_round"
+SQ_ERR="/dev/null"
+
+own_folder() {
+    local made
+    if [ -d "$CALL" ]; then
+        return 0
+    fi
+    find "$RUN/" -maxdepth 1 -type d -name '.s3r3_call.*' -mmin +1440 -exec rm -rf {} + 2>/dev/null
+    made="$(mktemp -d "$RUN/.s3r3_call.XXXXXXXXXX" 2>/dev/null)" || return 2
+    CALL="$made"
+    SUBMIT_ACC="$CALL/answers"
+    ACC_ROUND="$CALL/job_accounting_round"
+    SQ_ERR="$CALL/squeue_err"
+}
 
 # This command's own round of queries, into SUBMIT_ACC; its result line is shown, or why there is none.
 own_answers() {
     local now
+    own_folder || { echo "STOP this command could not make a folder of its own in ${RUN} (no room or no permission there) - nothing was submitted"; return 2; }
     if now="$(do_status "$SUBMIT_ACC")"; then
         printf '%s\n' "$now" | tail -n 1
         return 0
@@ -528,7 +556,7 @@ submission_over() {
 # The job number under the marker's name: whole or not at all (another name first, v2.9.1, CA29-03) and never over another job's (a
 # job of this submission may have written its own, --mark).  0 = the marker holds this number, 3 = another job's, 1 = none.
 record_submission() {
-    local mark="$1" jid="$2" new="$1.new_$$" now
+    local mark="$1" jid="$2" new="$CALL/number" now
     now="$(marker_number "$mark")"
     if [ -z "$now" ]; then
         printf '%s\n' "$jid" 2>/dev/null > "$new"
@@ -694,6 +722,7 @@ set_marker_aside() {
 # holds the lock and the submission may be made: no job of it is recorded (or that job is over, submission_over) or queued.
 take_submission() {
     local ids
+    own_folder || { echo "STOP this command could not make a folder of its own in ${RUN} (no room or no permission there) - nothing was submitted"; return 2; }
     if mkdir "$SUBMIT_LOCK" 2>/dev/null; then
         :
     else
@@ -784,6 +813,7 @@ do_release() {
     fi
     LOCK_HELD=1
     LOCK_SENT=1
+    own_folder
     case "$LOCK_MARK" in
         jobid.txt|rerun_env.jobid|rerun_S3B0R3_*_attempt_*.jobid) : ;;
         *) LOCK_SENT=0 ;;    # cut before the note was whole: sbatch comes after it, so nothing was sent
@@ -803,7 +833,7 @@ on_exit() {
     if settle_submission && [ "$cut" = "11" ] && [ -z "$SENT_ID" ]; then
         echo "  NOTE ${NO_JOB}"
     fi
-    rm -f "$SUBMIT_ACC"
+    rm -rf "$CALL"
 }
 
 any_attempt() {
@@ -902,7 +932,7 @@ do_start() {
     mkdir -p "$OUT"
     take_submission "$JOB_NAME" "jobid.txt" "the launch (one per folder)" || return 2
     local sb="$RUN/r3_slurm.sbatch"
-    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 1 "$LOCK_JOB"
+    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 1 "$LOCK_JOB" || return 2
     send_submission "$sb" || return 2
     echo "SUBMITTED job_id=${SENT_ID} arms=9 workers=${WORKERS} cpus=${CPUS} time=${SLURM_TIME} qos=${SLURM_QOS} (largest arms first)"
     echo "watch: watch -n 30 'squeue -u \"\$USER\"; bash ${RUN}/r3_run.sh status'"
@@ -964,9 +994,9 @@ do_rerun() {
     fi
     local name="rerun_${arm}_attempt_${att}"
     take_submission "${JOB_NAME}r_${arm}_${att}" "${name}.jobid" "attempt ${att} of this arm" || return 2
-    local sb="$RUN/r3_${name}.sbatch" acc="$RUN/${name}.$$.accounting.txt"
+    local sb="$RUN/r3_${name}.sbatch" acc="$RUN/${name}.${CALL##*.}.accounting.txt"
     mv -f "$SUBMIT_ACC" "$acc" || { echo "STOP the answers of this submission could not be stored"; return 2; }
-    write_sbatch "$sb" 1 1 "$arm" "$att" "$LOCK_JOB" "" "$acc"
+    write_sbatch "$sb" 1 1 "$arm" "$att" "$LOCK_JOB" "" "$acc" || return 2
     send_submission "$sb" || return 2
     echo "SUBMITTED_RERUN job_id=${SENT_ID} arm=${arm} attempt=${att} (this arm only; the evaluator allowed it)"
     return 0
@@ -1024,9 +1054,9 @@ do_rerun_env() {
             ;;
     esac
     take_submission "${JOB_NAME}e" "rerun_env.jobid" "the nine-arm environment change (once)" || return 2
-    local sb="$RUN/r3_rerun_env.sbatch" acc="$RUN/rerun_env.$$.accounting.txt"
+    local sb="$RUN/r3_rerun_env.sbatch" acc="$RUN/rerun_env.${CALL##*.}.accounting.txt"
     mv -f "$SUBMIT_ACC" "$acc" || { echo "STOP the answers of this submission could not be stored"; return 2; }
-    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 2 "$LOCK_JOB" "$clean" "$acc"
+    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 2 "$LOCK_JOB" "$clean" "$acc" || return 2
     send_submission "$sb" || return 2
     echo "SUBMITTED_ENV_CHANGE job_id=${SENT_ID} arms=9 attempt=2 reason=${clean} (judged by the new runs; first-run receipts kept)"
     return 0
@@ -1035,15 +1065,10 @@ do_rerun_env() {
 # v2.7 (R3V6C-P107): one round of queries = one new accounting file.  Every recorded job is asked again; only a state
 # confirmed in this round gets its line, so an empty answer, a failed query, an unknown state or a job seen in the queue
 # leaves no older state behind (no rerun permission from a stale TIMEOUT).  The replaced text goes to
-# job_accounting_history.txt.  The round is collected under this process's own name ($$ is the same in its subshells)
+# job_accounting_history.txt.  The round is collected in this command's own folder (own_folder)
 # and takes the file's name in one step, so two status calls at the same time never mix their answers.
-ACC_ROUND="$OUT/.job_accounting_round.$$"
-SQ_ERR="$RUN/.s3r3_squeue_err.$$"
-SACCT_OUT="$RUN/.s3r3_sacct_out.$$"
-
 accounting_round_end() {
     local cur="$OUT/job_accounting.txt" copy="${1:-}" now
-    rm -f "$SQ_ERR" "$SACCT_OUT"
     if [ -n "$copy" ] && [ -f "$ACC_ROUND" ]; then
         cat "$ACC_ROUND" > "$copy"
     fi
@@ -1088,7 +1113,7 @@ accounting_round_end() {
 }
 
 job_state() {
-    local jid="$1" q_out q_rc q q_line q_n err acc acc_line acc_rc acc_n
+    local jid="$1" q_out q_rc q q_line q_n err acc acc_out="" acc_line acc_rc acc_n
     q_out="$(squeue -h -j "$jid" -o '%T' 2>"$SQ_ERR")"
     q_rc=$?
     # v2.4 (R3V23-P106): the queue answer decides whether the accounting is asked, so it is read exactly as well -
@@ -1109,12 +1134,15 @@ job_state() {
     acc_rc=0
     acc_n=0
     if command -v sacct >/dev/null 2>&1; then
-        sacct -n -X -P -j "$jid" -o State > "$SACCT_OUT" 2>/dev/null
+        acc_out="$(sacct -n -X -P -j "$jid" -o JobID,State 2>/dev/null)"
         acc_rc=$?
-        acc_n="$(awk 'NF' "$SACCT_OUT" 2>/dev/null | wc -l | tr -d '[:space:]')"
+        acc_n="$(printf '%s\n' "$acc_out" | awk 'NF' | wc -l | tr -d '[:space:]')"
         # v2.4 (R3V23-P106): the whole line, not a filtered first word (TIMEOUT2| was read TIMEOUT before)
-        acc_line="$(awk 'NF {print; exit}' "$SACCT_OUT" 2>/dev/null)"
-        acc="$(exact_state "$acc_line" || true)"
+        acc_line="$(printf '%s\n' "$acc_out" | awk 'NF {print; exit}')"
+        # v2.9.3 (R3V9C-P101): a state is this job's only behind this job's number
+        case "$acc_line" in
+            "${jid}|"*) acc="$(exact_state "${acc_line#"${jid}|"}" || true)" ;;
+        esac
     fi
     if [ "$acc_rc" -ne 0 ]; then
         echo "state=ACCOUNTING_QUERY_FAILED_RC_${acc_rc} squeue_error=${err}"
@@ -1157,8 +1185,8 @@ do_status() {
         return 2
     fi
     echo "ACTIVE run_dir=${RUN} code_dir=${CODE} out_dir=${OUT} marker=OK"
-    # v2.8 (CA27-10): a round starts empty - a stopped status call may have left its file under this process number
-    rm -f "$ACC_ROUND"
+    # a round starts empty (v2.8, CA27-10): the folder is new.  Without one the answers are shown and cannot be stored
+    own_folder
     if [ -n "$copy" ]; then
         : > "$copy"
     fi
@@ -1257,4 +1285,4 @@ case "$cmd" in
 esac
 exit $?
 S3R3_RUN_EOF
-if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = b71e7c36270dcfeedcde5d41b873cf3b ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 1528fe947654018f4eca9dc453d5aa8f ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi

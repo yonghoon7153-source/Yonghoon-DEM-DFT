@@ -1,0 +1,8 @@
+### c1_prefix.py --tree new
+launch  files read by bash=3164 interpreter started=372 different lines=151 whole ones that ran=6 wrong=11
+     cut, then the end word: 11, e.g. (bytes before the end, text, exit code, arms) [(-14, 'rkers 9 --limit-s 128700 --attempt 1 --arms a', 2, 0), (-13, 'kers 9 --limit-s 128700 --attempt 1 --arms al', 2, 0), (-12, 'ers 9 --limit-s 128700 --attempt 1 --arms all', 0, 9)]
+one     files read by bash=3960 interpreter started=520 different lines=221 whole ones that ran=6 wrong=35
+     cut, then the end word: 35, e.g. (bytes before the end, text, exit code, arms) [(-146, 'rkers 1 --limit-s 128700 --attempt 2 --arms S', 2, 0), (-145, 'kers 1 --limit-s 128700 --attempt 2 --arms S3', 2, 0), (-144, 'ers 1 --limit-s 128700 --attempt 2 --arms S3B', 2, 0)]
+nine    files read by bash=3652 interpreter started=580 different lines=247 whole ones that ran=6 wrong=30
+     cut, then the end word: 30, e.g. (bytes before the end, text, exit code, arms) [(-129, 'rkers 9 --limit-s 128700 --attempt 2 --arms a', 2, 0), (-128, 'kers 9 --limit-s 128700 --attempt 2 --arms al', 2, 0), (-127, 'ers 9 --limit-s 128700 --attempt 2 --arms all', 2, 0)]
+tree=new cut lines that did something: 0

@@ -1,0 +1,20 @@
+### c2_short.py --kind one
+tree=new kind=one
+    13  (a cut accounting line that names no state was stored)
+     5  rc=0 jobs=1 SUBMITTED_RERUN job_id=700001 arm=S3B0R3_C18_MU50_DT36_S404 
+    14  rc=2 jobs=0 STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_
+    15  rc=2 jobs=0 STOP the batch file r3_rerun_S3B0R3_C18_MU50_DT36_S404_attem
+    17  rc=2 jobs=0 STOP this submission could not be noted in the run folder -
+
+### c2_short.py --kind nine
+tree=new kind=nine
+     2  (a cut accounting line that names no state was stored)
+     3  rc=0 jobs=1 SUBMITTED_ENV_CHANGE job_id=700001 arms=9 attempt=2 reason=s
+     3  rc=2 jobs=0 STOP evaluator refused the environment change: ENV_CHANGE_RE
+     9  rc=2 jobs=0 STOP the batch file r3_rerun_env.sbatch could not be written
+
+### c2_short.py --kind launch
+tree=new kind=launch
+     5  rc=0 jobs=1 watch: watch -n 30 'squeue -u "$USER"; bash <tmp>
+     7  rc=2 jobs=0 STOP the batch file r3_slurm.sbatch could not be written who
+     3  rc=2 jobs=0 STOP this submission could not be noted in the run folder -

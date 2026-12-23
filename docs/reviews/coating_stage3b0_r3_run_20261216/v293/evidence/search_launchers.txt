@@ -1,0 +1,24 @@
+# 번호가 같은 두 명령의 걸음 섞기 (l1_same_number.py · 진짜 실행기 둘) · 커밋 3b25d7164 의 파일 (도구 sha256 13ac6bc5… · 실행기 md5 1528fe94…)
+v2.9.3 (r3_run.sh md5 1528fe94), failed, three, seed 0: 1494 orders (1399 different), 155144 steps (alone: {'a': 43, 'b': 61}); exit codes {"{'status_a': 0, 'rerun_b': 2}": 1494}; wrong: 0 | 569 s
+v2.9.3 (r3_run.sh md5 1528fe94), failed, hang, seed 0: 106 orders (102 different), 11016 steps (alone: {'a': 43, 'b': 61}); exit codes {"{'status_a': 0, 'rerun_b': 2}": 106}; wrong: 0 | 44 s
+v2.9.3 (r3_run.sh md5 1528fe94), failed, grid, seed 1: 700 orders (623 different), 72722 steps (alone: {'a': 43, 'b': 61}); exit codes {"{'status_a': 0, 'rerun_b': 2}": 700}; wrong: 0 | 268 s
+v2.9.3 (r3_run.sh md5 1528fe94), failed, random, seed 2: 400 orders (400 different), 41540 steps (alone: {'a': 43, 'b': 61}); exit codes {"{'status_a': 0, 'rerun_b': 2}": 400}; wrong: 0 | 136 s
+v2.9.3 (r3_run.sh md5 1528fe94), twice, hang, seed 0: 162 orders (161 different), 21817 steps (alone: {'a': 91, 'b': 69}); exit codes {"{'rerun_a': 2, 'rerun_b': 0}": 70, "{'rerun_a': 0, 'rerun_b': 2}": 92}; wrong: 0 | 68 s
+v2.9.3 (r3_run.sh md5 1528fe94), twice, grid, seed 3: 300 orders (243 different), 39698 steps (alone: {'a': 91, 'b': 69}); exit codes {"{'rerun_a': 0, 'rerun_b': 2}": 173, "{'rerun_a': 2, 'rerun_b': 0}": 127}; wrong: 0 | 129 s
+
+# 같은 탐색을 고치기 전 실행기 (v2.9.2) 에
+v2.9.2 (r3_run.sh md5 b71e7c36), failed, three, seed 0: 2362 orders (2239 different), 249195 steps (alone: {'a': 44, 'b': 61}); exit codes {"{'status_a': 0, 'rerun_b': 2}": 2349, "{'status_a': 0, 'rerun_b': 0}": 13}; wrong: {'A WRONG STATE IN the history': 16, 'A WRONG STATE IN the current accounting': 44, 'A WRONG STATE IN the answers of a submission': 13, 'SUBMITTED 1': 13} | 884 s
+  shortest: A WRONG STATE IN the history: plan ('three', 'b', 39, 15)
+  shortest: A WRONG STATE IN the current accounting: plan ('three', 'a', 18, 40)
+  shortest: A WRONG STATE IN the answers of a submission: plan ('three', 'a', 28, 26)
+  shortest: SUBMITTED 1: plan ('three', 'a', 28, 26)
+v2.9.2 (r3_run.sh md5 b71e7c36), failed, grid, seed 1: 300 orders (285 different), 31565 steps (alone: {'a': 44, 'b': 61}); exit codes {"{'status_a': 0, 'rerun_b': 2}": 300}; wrong: {'A WRONG STATE IN the history': 10} | 125 s
+  shortest: A WRONG STATE IN the history: plan ('a', 17, 41)
+
+# 앞 회차의 탐색 (v292/check_20261222/s/ 의 e14_interleave.py · e12_other_node.py) 을 이 판에
+e14 한 팔: one arm, seed 2: 147 rounds, {'cut': 24, 'done': 22, 'ended by commands': 49, 'hangs': 165, 'jobs': 138, 'killed': 52, 'rounds': 147, 'runs': 30, 'runs, then cut': 55, 'steps': 26149}, wrong 0 | 110 s
+e14 한 팔 · 옛 번호가 있는 폴더: one arm, older marker, seed 2: 121 rounds, {'cut': 19, 'done': 26, 'ended by commands': 41, 'hangs': 133, 'jobs': 233, 'killed': 29, 'rounds': 121, 'runs': 28, 'runs, then cut': 33, 'steps': 22241}, wrong 0 | 110 s
+e14 발사 · 옛 번호가 있는 폴더: the launch, older marker, seed 11: 55 rounds, {'cut': 8, 'done': 13, 'ended by commands': 19, 'hangs': 63, 'jobs': 187, 'killed': 23, 'rounds': 55, 'runs': 9, 'runs, then cut': 16, 'steps': 10496}, wrong 0 | 111 s
+e14 아홉 팔 교체: the nine-arm change, seed 5: 150 rounds, {'cut': 26, 'done': 28, 'ended by commands': 50, 'hangs': 180, 'jobs': 143, 'killed': 55, 'rounds': 150, 'runs': 21, 'runs, then cut': 52, 'steps': 26348}, wrong 0 | 110 s
+e12 다른 로그인 노드 · 한 팔: one arm, 700002 runs: 8 places, wrong 0 | 16 s
+e12 다른 로그인 노드 · 발사: the launch, 700002 cut: 8 places, wrong 0 | 73 s

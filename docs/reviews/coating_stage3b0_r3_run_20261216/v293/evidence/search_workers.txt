@@ -1,0 +1,40 @@
+# 시작의 모형 (m1_start_model.py) 과 진짜 일꾼의 걸음 섞기 (w1_workers.py) · 커밋 3b25d7164 의 파일 (도구 sha256 13ac6bc5… · 실행기 md5 1528fe94…) · v2.9.2 줄 = 고치기 전 도구
+0 as written (v2.9.3) | 3 workers, up to 0 error(s): 4025 states: nothing wrong
+0 as written (v2.9.3) | 3 workers, up to 1 error(s): 34865 states: nothing wrong
+0 as written (v2.9.3) | 3 workers, up to 2 error(s): 159896 states: nothing wrong
+0 as written (v2.9.3) | 3 workers, up to 3 error(s): 448061 states: nothing wrong
+0 as written (v2.9.3) | 4 workers, up to 2 error(s): 3291065 states: nothing wrong
+1 v2.9.2: the folder is made by mkdir and is empty; after an unclear error an empty folder is removed | 3 workers, up to 1 error(s): 9144 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own; more than one worker computes; nobody computed, and the name is not free (one error at most, nobody killed)
+2 the attempt's folder is given back before the note is removed | 2 workers, up to 1 error(s): 1941 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own
+3 whose folder it is, is looked at before the worker's own folder is destroyed | 2 workers, up to 1 error(s): 1547 states: FOUND: nobody computed, and the name is not free (one error at most, nobody killed)
+4 the folder is given back although the note could not be removed | 2 workers, up to 2 error(s): 6595 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own
+5 the note's removal is asked for without looking whether there is one | 2 workers, up to 2 error(s): 7063 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own
+6 the file the note was written to is not looked at | 2 workers, up to 2 error(s): 6673 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own
+7 what stands under the name is taken back without looking for the mark | 2 workers, up to 1 error(s): 4130 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own; nobody computed, and the name is not free (one error at most, nobody killed)
+8 what could not be looked at counts as gone (os.path.lexists; the first draft of v2.9.3) | 2 workers, up to 3 error(s): 15026 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own
+9 what could not be looked at is asked to be removed | 2 workers, up to 3 error(s): 14832 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own
+10 the worker's own folder is emptied under its first name (the second draft of v2.9.3) | 2 workers, up to 1 error(s): 2081 states: FOUND: a folder without a mark stands under the name; nobody computed, and the name is not free (one error at most, nobody killed)
+LIMIT: as written, on a storage that may do a request a second time later | 2 workers, up to 2 error(s): 10753 states: FOUND: a finished attempt's folder or note is gone or another one's; a worker computes while the folder or the note is not its own
+35 s
+v2.9.3 (tool sha256 13ac6bc5), one, 3 workers, seed 5: 10080 orders (2462 different), 409611 steps, computed by nobody 676 / one 9404 / more 0; wrong: 0 | 98 s
+v2.9.3 (tool sha256 13ac6bc5), back, 3 workers, seed 7: 25110 orders (11574 different), 1112814 steps, computed by nobody 2443 / one 22667 / more 0; wrong: 0 | 291 s
+v2.9.3 (tool sha256 13ac6bc5), every2, 3 workers, seed 0: 24840 orders (3462 different), 955530 steps, computed by nobody 0 / one 24840 / more 0; wrong: 0 | 265 s
+v2.9.3 (tool sha256 13ac6bc5), plain, 3 workers, seed 11: 10000 orders (9129 different), 580347 steps, computed by nobody 0 / one 10000 / more 0; wrong: 0 | 195 s
+v2.9.3 (tool sha256 13ac6bc5), errors, 3 workers, seed 21: 20000 orders (19656 different), 1161333 steps, computed by nobody 2360 / one 17640 / more 0; wrong: 0 | 350 s
+v2.9.3 (tool sha256 13ac6bc5), errors, one process number for all, 3 workers, seed 51: 10000 orders (9913 different), 584226 steps, computed by nobody 1135 / one 8865 / more 0; wrong: 0 | 180 s
+v2.9.3 (tool sha256 13ac6bc5), late, 3 workers, seed 41: 20000 orders (19665 different), 1155655 steps, computed by nobody 3370 / one 16630 / more 0; wrong: 0 | 380 s
+v2.9.3 (tool sha256 13ac6bc5), late, one process number for all, 3 workers, seed 61: 20000 orders (19635 different), 1155136 steps, computed by nobody 3430 / one 16570 / more 0; wrong: 0 | 368 s
+v2.9.3 (tool sha256 13ac6bc5), storm, 3 workers, seed 93: 10000 orders (9970 different), 527555 steps, computed by nobody 3899 / one 6101 / more 0; wrong: 0 | 147 s
+v2.9.3 (tool sha256 13ac6bc5), storm, one process number for all, 3 workers, seed 94: 10000 orders (9982 different), 526410 steps, computed by nobody 3770 / one 6230 / more 0; wrong: 0 | 160 s
+v2.9.3 (tool sha256 13ac6bc5), dead, 3 workers, seed 31: 10000 orders (9752 different), 487280 steps, computed by nobody 1591 / one 8409 / more 0; wrong: 0 | 153 s
+v2.9.3 (tool sha256 13ac6bc5), errors, 2 workers, seed 71: 10000 orders (9013 different), 454272 steps, computed by nobody 1632 / one 8368 / more 0; wrong: 0 | 116 s
+v2.9.3 (tool sha256 13ac6bc5), late, 4 workers, seed 81: 10000 orders (9997 different), 692573 steps, computed by nobody 1301 / one 8699 / more 0; wrong: 0 | 211 s
+v2.9.2 (tool sha256 52b0b516), one, 3 workers, seed 5: 10080 orders (1517 different), 315722 steps, computed by nobody 583 / one 9491 / more 6; wrong: {'COMPUTED TWICE': 6, 'A FINISHED ATTEMPT WAS CHANGED OR REMOVED': 6, 'THE RECORDS ARE NOT THOSE OF THE WORKER THAT COMPUTED, OR DO NOT FIT THEIR HASH NOTE': 6, 'NOBODY COMPUTED, AND THIS STAYS: attempt_2': 4} | 105 s
+  shortest: COMPUTED TWICE (order 375): A NOT_STARTED; B COMPLETE; C COMPLETE
+  shortest: A FINISHED ATTEMPT WAS CHANGED OR REMOVED (order 375): A NOT_STARTED; B COMPLETE; C COMPLETE
+  shortest: THE RECORDS ARE NOT THOSE OF THE WORKER THAT COMPUTED, OR DO NOT FIT THEIR HASH NOTE (order 375): A NOT_STARTED; B COMPLETE; C COMPLETE
+  shortest: NOBODY COMPUTED, AND THIS STAYS: attempt_2 (order 8261): A NOT_STARTED; B REFUSED_EXISTS; C REFUSED_EXISTS
+v2.9.2 (tool sha256 52b0b516), errors, 3 workers, seed 21: 10000 orders (9601 different), 359176 steps, computed by nobody 834 / one 9155 / more 11; wrong: {'COMPUTED TWICE': 11, 'A FINISHED ATTEMPT WAS CHANGED OR REMOVED': 11, 'THE RECORDS ARE NOT THOSE OF THE WORKER THAT COMPUTED, OR DO NOT FIT THEIR HASH NOTE': 4} | 102 s
+  shortest: COMPUTED TWICE (order 7870): A COMPLETE; B NOT_STARTED; C COMPLETE
+  shortest: A FINISHED ATTEMPT WAS CHANGED OR REMOVED (order 7870): A COMPLETE; B NOT_STARTED; C COMPLETE
+  shortest: THE RECORDS ARE NOT THOSE OF THE WORKER THAT COMPUTED, OR DO NOT FIT THEIR HASH NOTE (order 1917): A NOT_STARTED; B COMPLETE; C COMPLETE

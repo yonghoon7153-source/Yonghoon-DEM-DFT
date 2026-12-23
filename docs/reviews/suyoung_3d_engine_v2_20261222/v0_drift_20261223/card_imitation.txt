@@ -1,0 +1,29 @@
+fast_math off; the ground case is the engine, bit for bit: True
+the engine as it was, one thread                        momentum +1.41e-09   spin +7.97e-10
+order points                                            momentum +1.63e-09   spin +4.17e-10
+order card                                              momentum -1.52e-09   spin -2.03e-09
+order loose                                             momentum -9.55e-10   spin -1.31e-09
+order mixed                                             momentum -1.35e-09   spin -1.66e-09
+order points, quotient by a rounded 1 / mass            momentum +1.56e-09   spin +5.14e-10
+order card, quotient by a rounded 1 / mass              momentum -1.74e-09   spin -2.07e-09
+order loose, quotient by a rounded 1 / mass             momentum -1.26e-09   spin -1.55e-09
+order card, 1 / mass low by 0.05 of its last digit      momentum -4.94e-09   spin -5.14e-09
+order card, 1 / mass low by 0.1 of its last digit       momentum -8.78e-09   spin -9.34e-09
+order card, 1 / mass low by 0.115 of its last digit     momentum -9.80e-09   spin -1.05e-08
+order card, 1 / mass low by 0.15 of its last digit      momentum -1.26e-08   spin -1.35e-08
+order card, 1 / mass low by 0.25 of its last digit      momentum -2.01e-08   spin -2.10e-08
+float64 sums                                            momentum -1.60e-09   spin -1.88e-09
+float64 sums, gather in float64                         momentum -8.45e-10   spin -1.17e-09
+float64 sums, light nodes keep their speed              momentum -7.55e-10   spin +3.37e-10
+all three (= transfer 'double')                         momentum +4.13e-11   spin +1.11e-09
+the same, gather around the middle node                 momentum +3.61e-12   spin +1.09e-09
+order card, float32 sums, the rest as 'double'          momentum -1.66e-10   spin +5.88e-10
+float64 sums, but 1 / mass low by 0.115                 momentum -8.40e-09   spin -7.53e-09
+no spin                                                 momentum +6.15e-10   spin -
+no spin, order card                                     momentum -1.24e-08   spin -
+no spin, as 'double'                                    momentum -1.71e-10   spin -
+afterwards, the same script once more: card_imitation.py fused
+fused, order card, float32 sums, true quotient               momentum -1.79e-09   spin -2.41e-09
+fused, order card, 1 / mass low by 0.115 of its last digit   momentum -9.66e-09   spin -9.92e-09
+fused, as 'double' (= the engine of block 2c on a card)      momentum +4.33e-11   spin +1.17e-09
+fused, as 'double', no spin                                  momentum +3.03e-10   spin -

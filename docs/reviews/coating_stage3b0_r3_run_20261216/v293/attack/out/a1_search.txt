@@ -1,0 +1,425 @@
+### one fault at every request of one worker, 2 workers, this version
+-- first RAISED: request 1 of worker 0 = before, the others at +0, late one lands at +0: RAISED OSError: [Errno 5] synthetic
+   results: {0: 'RAISED OSError: [Errno 5] synthetic', 1: 'COMPLETE'}
+     2  RAISED: exists attempt_2 = before -> RAISED OSError: [Errno 5] synthetic
+     2  RAISED: exists attempt_2.record_hashes.json = before -> RAISED OSError: [Errno 5] synthetic
+tree=new mode=one workers=2 faults=2 vanish=False twice=False resend=False runs=19294 seconds=98 found={'RAISED': 4}
+
+### the same, version before
+-- first RAISED: request 1 of worker 0 = before, the others at +0, late one lands at +0: RAISED OSError: [Errno 5] synthetic
+   results: {0: 'RAISED OSError: [Errno 5] synthetic', 1: 'COMPLETE'}
+-- first SILENT: request 10 of worker 0 = late, the others at +3, late one lands at +3: stays: ['attempt_2']
+   results: {0: 'NOT_STARTED', 1: 'REFUSED_EXISTS'}
+     2  RAISED: exists attempt_2 = before -> RAISED OSError: [Errno 5] synthetic
+     2  RAISED: exists attempt_2.record_hashes.json = before -> RAISED OSError: [Errno 5] synthetic
+     1  SILENT: mkdir attempt_2 = late -> stays: ['attempt_2']
+tree=old mode=one workers=2 faults=2 vanish=False twice=False resend=False runs=13450 seconds=59 found={'RAISED': 4, 'SILENT': 1}
+
+### one fault, 3 workers, this version
+-- first RAISED: request 1 of worker 0 = before, the others at +0, late one lands at +0: RAISED OSError: [Errno 5] synthetic
+   results: {0: 'RAISED OSError: [Errno 5] synthetic', 1: 'COMPLETE', 2: 'REFUSED_EXISTS'}
+     2  RAISED: exists attempt_2 = before -> RAISED OSError: [Errno 5] synthetic
+     2  RAISED: exists attempt_2.record_hashes.json = before -> RAISED OSError: [Errno 5] synthetic
+tree=new mode=one workers=3 faults=2 vanish=False twice=False resend=False runs=19333 seconds=93 found={'RAISED': 4}
+
+### one fault or one death, 2 workers, this version
+-- first RAISED: request 1 of worker 0 = before, the others at +0, late one lands at +0: RAISED OSError: [Errno 5] synthetic
+   results: {0: 'RAISED OSError: [Errno 5] synthetic', 1: 'COMPLETE'}
+     2  RAISED: exists attempt_2 = before -> RAISED OSError: [Errno 5] synthetic
+     2  RAISED: exists attempt_2.record_hashes.json = before -> RAISED OSError: [Errno 5] synthetic
+tree=new mode=one workers=2 faults=2 vanish=True twice=False resend=False runs=19633 seconds=83 found={'RAISED': 4}
+
+### random, 3 workers, up to 3 faults, version before (control: is the search blind?)
+computations per run: {0: 7087, 1: 21208, 2: 19}
+tree=old mode=random workers=3 faults=3 vanish=False twice=False resend=False runs=28314 seconds=150 found={'CLOSED': 531, 'DAMAGED': 3, 'DAMAGED_BY_ITS_OWN_FAULTS': 8, 'LEFT': 2390, 'LOST': 19, 'OWN_LATE_WRITE': 27, 'SILENT': 170, 'TWO': 19}
+
+### its first case of two computations
+-- TWO in run 11:2746: computed by [2, 1]
+   [('TWO', 'computed by [2, 1]'), ('LOST', "worker 2 (COMPLETE) had finished: {'attempt_2.record_hashes.json': ('f949923e', '246236c4')}")]
+   results: {0: 'NOT_STARTED', 1: 'COMPLETE', 2: 'COMPLETE'} computed: [2, 1]
+     w0 unlink     .attempt_2.reserve.09b9677937d67638
+     w0 rmdir      attempt_2
+     w2 replace    attempt_2.record_hashes.json
+     w1 close      ..attempt_2.reserve.5af5ebba77f71c0c.4242.tmp
+     w1 replace    .attempt_2.reserve.5af5ebba77f71c0c
+     w1 mkdir      attempt_2
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w2 mkdir      attempt_2
+     w1 open       .attempt_2.record_hashes.json.4242.tmp
+     w1 write      .attempt_2.record_hashes.json.4242.tmp
+     w2 is_dir     attempt_2
+     w1 close      .attempt_2.record_hashes.json.4242.tmp
+     w2 open       .run_record.json.4242.tmp
+     w2 write      .run_record.json.4242.tmp
+     w2 close      .run_record.json.4242.tmp
+     w2 replace    run_record.json
+     w2 log        START
+     w2 compute    ARM
+     w2 unlink     .attempt_2.reserve.272ac5ea3de850cc
+     w1 replace    attempt_2.record_hashes.json
+     w2 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w2 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w2 open       .attempt_2.record_hashes.json.4242.tmp
+     w2 write      .attempt_2.record_hashes.json.4242.tmp
+     w2 close      .attempt_2.record_hashes.json.4242.tmp
+     w1 mkdir      attempt_2
+     w2 replace    attempt_2.record_hashes.json
+     w2 mkdir      attempt_2
+     w1 is_dir     attempt_2
+     w1 open       .run_record.json.4242.tmp
+     w2 is_dir     attempt_2
+     w2 open       .arm_receipt.json.4242.tmp
+     w2 write      .arm_receipt.json.4242.tmp
+     w1 write      .run_record.json.4242.tmp
+     w1 close      .run_record.json.4242.tmp
+     w1 replace    run_record.json
+     w1 log        START
+     w1 compute    ARM
+     w1 unlink     .attempt_2.reserve.5af5ebba77f71c0c
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w2 close      .arm_receipt.json.4242.tmp
+     w2 replace    arm_receipt.json
+     w2 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w2 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w2 open       .attempt_2.record_hashes.json.4242.tmp
+     w2 write      .attempt_2.record_hashes.json.4242.tmp
+     w1 open       .attempt_2.record_hashes.json.4242.tmp
+     w1 write      .attempt_2.record_hashes.json.4242.tmp
+     w1 close      .attempt_2.record_hashes.json.4242.tmp
+     w1 replace    attempt_2.record_hashes.json
+     w1 mkdir      attempt_2
+     w1 is_dir     attempt_2
+     w1 open       .arm_receipt.json.4242.tmp
+     w1 write      .arm_receipt.json.4242.tmp
+     w2 close      .attempt_2.record_hashes.json.4242.tmp
+     w2 replace    attempt_2.record_hashes.json
+     w1 close      .arm_receipt.json.4242.tmp
+     w1 replace    arm_receipt.json
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w1 open       .attempt_2.record_hashes.json.4242.tmp
+     w1 write      .attempt_2.record_hashes.json.4242.tmp
+     w1 close      .attempt_2.record_hashes.json.4242.tmp
+     w1 replace    attempt_2.record_hashes.json
+     w1 mkdir      attempt_2
+     w1 is_dir     attempt_2
+     w1 open       .run_record.json.4242.tmp
+     w1 write      .run_record.json.4242.tmp
+     w1 close      .run_record.json.4242.tmp
+     w1 replace    run_record.json
+     w2 unlink     .attempt_2.record_hashes.json.4242.tmp
+     w2 read       run_record.json
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w1 open       .attempt_2.record_hashes.json.4242.tmp
+     w1 write      .attempt_2.record_hashes.json.4242.tmp
+     w1 close      .attempt_2.record_hashes.json.4242.tmp
+     w1 replace    attempt_2.record_hashes.json
+     log w0: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+     log w1: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
+     log w1: [DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
+     log w2: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
+     log w2: [STORAGE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 run record ending or its hash note not written (FileNotFoundError)
+     log w2: [DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
+
+### random, 3 workers, up to 3 faults, this version
+computations per run: {0: 12505, 1: 73162}
+tree=new mode=random workers=3 faults=3 vanish=False twice=False resend=False runs=85667 seconds=600 found={'CLOSED': 2876, 'DAMAGED_BY_ITS_OWN_FAULTS': 6, 'LEFT': 4005, 'OWN_LATE_WRITE': 4, 'SILENT': 19}
+
+### random, 4 workers, up to 4 faults, deaths, this version
+causes of CLOSED: 411 different sets of faults; the smallest and most frequent:
+       42  read owner.txt=before + read owner.txt=before
+       32  open .attempt_2.record_hashes.json.tmp=after + read owner.txt=before
+       20  open .run_record.json.tmp=after + read owner.txt=before
+       20  lstat .attempt_2.record_hashes.json.tmp=before + open .attempt_2.record_hashes.json.tmp=after
+       18  lstat attempt_2.record_hashes.json=before + open .attempt_2.record_hashes.json.tmp=after
+       17  lstat attempt_2.record_hashes.json=before + read owner.txt=before
+       17  read owner.txt=before + rename attempt_2=after
+       15  is_dir attempt_2=before + read owner.txt=before
+       13  open .attempt_2.record_hashes.json.tmp=before + read owner.txt=before
+       13  lstat .attempt_2.record_hashes.json.tmp=before + rename attempt_2=after
+       13  is_dir attempt_2=before + lstat attempt_2.record_hashes.json=before
+       13  lstat .attempt_2.record_hashes.json.tmp=before + read owner.txt=before
+       10  lstat attempt_2.record_hashes.json=before + open .run_record.json.tmp=after
+       10  read owner.txt=before + replace attempt_2.record_hashes.json=after
+computations per run: {0: 18061, 1: 66567}
+tree=new mode=random workers=4 faults=4 vanish=True twice=False resend=False runs=84628 seconds=420 found={'CLOSED': 877, 'LEFT': 1258, 'OWN_LATE_WRITE': 3}
+
+### random, 3 workers, up to 3 faults, answers lost and requests sent again, deaths, this version
+causes of CLOSED: 376 different sets of faults; the smallest and most frequent:
+       42  read owner.txt=before + read owner.txt=before
+       29  lstat .attempt_2.record_hashes.json.tmp=before + read owner.txt=before
+       22  read owner.txt=before + rename attempt_2=resend
+       20  lstat attempt_2.record_hashes.json=before + read owner.txt=before
+       18  open .attempt_2.record_hashes.json.tmp=after + read owner.txt=before
+       17  read owner.txt=before + write .attempt_2.record_hashes.json.tmp=after
+       16  read owner.txt=before + rename attempt_2=after
+       15  lstat attempt_2.record_hashes.json=before + open .run_record.json.tmp=after
+       13  is_dir attempt_2=before + read owner.txt=before
+       12  lstat attempt_2.record_hashes.json=before + open .attempt_2.record_hashes.json.tmp=after
+       11  lstat attempt_2.record_hashes.json=before + write .run_record.json.tmp=after
+       11  lstat .attempt_2.record_hashes.json.tmp=before + write .attempt_2.record_hashes.json.tmp=after
+       11  lstat attempt_2.record_hashes.json=before + rename attempt_2=resend
+       11  lstat .attempt_2.record_hashes.json.tmp=before + rename attempt_2=resend
+causes of DAMAGED_BY_ITS_OWN_FAULTS: 2 different sets of faults; the smallest and most frequent:
+        1  read arm_receipt.json=before + replace arm_receipt.json=after
+        1  replace attempt_2.record_hashes.json=late + write .attempt_2.record_hashes.json.tmp=before
+causes of SILENT: 2 different sets of faults; the smallest and most frequent:
+        1  is_dir attempt_2=before + mkdir attempt_2=late
+        1  mkdir .attempt_2.own.<me>=before + mkdir attempt_2=late + open .run_record.json.tmp=after
+computations per run: {0: 12068, 1: 53406}
+tree=new mode=random workers=3 faults=3 vanish=True twice=False resend=True runs=65474 seconds=300 found={'CLOSED': 843, 'DAMAGED_BY_ITS_OWN_FAULTS': 2, 'LEFT': 1449, 'SILENT': 2}
+
+### random, 3 workers, a request may be done a second time after its answer, this version
+causes of CLOSED: 451 different sets of faults; the smallest and most frequent:
+       46  read owner.txt=before + read owner.txt=before
+       26  lstat .attempt_2.record_hashes.json.tmp=before + read owner.txt=before
+       21  open .attempt_2.record_hashes.json.tmp=after + read owner.txt=before
+       19  is_dir attempt_2=before + read owner.txt=before
+       19  is_dir attempt_2=before + lstat attempt_2.record_hashes.json=before
+       18  lstat attempt_2.record_hashes.json=before + read owner.txt=before
+       15  read owner.txt=before + write .attempt_2.record_hashes.json.tmp=after
+       15  close .attempt_2.record_hashes.json.tmp=after + read owner.txt=before
+       15  lstat attempt_2.record_hashes.json=before + open .attempt_2.record_hashes.json.tmp=after
+       13  read owner.txt=before + rename attempt_2=after
+       13  open .run_record.json.tmp=after + read owner.txt=before
+       11  lstat attempt_2.record_hashes.json=before + open .run_record.json.tmp=after
+       11  lstat attempt_2.record_hashes.json=before + rename attempt_2=after
+       11  lstat .attempt_2.record_hashes.json.tmp=before + open .attempt_2.record_hashes.json.tmp=after
+causes of DAMAGED_BY_ITS_OWN_FAULTS: 1 different sets of faults; the smallest and most frequent:
+        1  open .attempt_2.record_hashes.json.tmp=after + open .attempt_2.record_hashes.json.tmp=after + replace attempt_2.record_hashes.json=twice
+causes of LOST: 7 different sets of faults; the smallest and most frequent:
+        2  close .attempt_2.record_hashes.json.tmp=after + rename .attempt_2.own.<me>.gone=twice
+        1  rename .attempt_2.own.<me>.gone=twice + write .attempt_2.record_hashes.json.tmp=late
+        1  rename .attempt_2.own.<me>.gone=twice + write .attempt_2.record_hashes.json.tmp=after + write .attempt_2.record_hashes.json.tmp=late
+        1  open .run_record.json.tmp=after + rename .attempt_2.own.<me>.gone=twice + unlink .run_record.json.tmp=before
+        1  is_dir <arm>=before + lstat .attempt_2.own.<me>=before + rename .attempt_2.own.<me>.gone=twice
+        1  lstat .attempt_2.own.<me>=before + open .attempt_2.record_hashes.json.tmp=after + rename .attempt_2.own.<me>.gone=twice
+        1  lstat .attempt_2.own.<me>=before + open .run_record.json.tmp=before + rename .attempt_2.own.<me>.gone=twice
+causes of SILENT: 5 different sets of faults; the smallest and most frequent:
+        1  is_dir attempt_2=before + mkdir attempt_2=twice
+        1  mkdir attempt_2=twice + open .run_record.json.tmp=after
+        1  mkdir attempt_2=twice + unlink .run_record.json.tmp=before + write .run_record.json.tmp=after
+        1  mkdir .attempt_2.own.<me>=twice + read owner.txt=before + rename attempt_2=late
+        1  is_dir attempt_2=before + mkdir attempt_2=twice + rename attempt_2=before
+computations per run: {0: 4258, 1: 26473}
+tree=new mode=random workers=3 faults=3 vanish=False twice=True resend=False runs=30731 seconds=150 found={'CLOSED': 949, 'DAMAGED_BY_ITS_OWN_FAULTS': 1, 'LEFT': 1366, 'LOST': 8, 'OWN_LATE_WRITE': 3, 'SILENT': 5}
+
+### the same, version before
+causes of CLOSED: 259 different sets of faults; the smallest and most frequent:
+      100  mkdir attempt_2=late
+       19  is_dir attempt_2=before + unlink attempt_2.record_hashes.json=before
+       18  open .attempt_2.record_hashes.json.tmp=after + rmdir attempt_2=before
+       14  rmdir attempt_2=before + write .attempt_2.record_hashes.json.tmp=after
+       13  mkdir attempt_2=twice + write .attempt_2.record_hashes.json.tmp=after
+       13  rmdir attempt_2=before + write .attempt_2.record_hashes.json.tmp=late
+       13  is_dir attempt_2=before + rmdir attempt_2=before
+       10  open .run_record.json.tmp=after + unlink attempt_2.record_hashes.json=before
+        8  open .attempt_2.record_hashes.json.tmp=before + rmdir attempt_2=before
+        8  open .run_record.json.tmp=after + rmdir attempt_2=before
+        8  mkdir attempt_2=after + rmdir attempt_2=before
+        7  mkdir attempt_2=late + rmdir attempt_2=before
+        7  close .attempt_2.record_hashes.json.tmp=late + rmdir attempt_2=before
+        7  mkdir attempt_2=twice + open .attempt_2.record_hashes.json.tmp=after
+causes of DAMAGED: 2 different sets of faults; the smallest and most frequent:
+        2  mkdir attempt_2=before
+        1  mkdir attempt_2=before + rmdir attempt_2=after
+causes of DAMAGED_BY_ITS_OWN_FAULTS: 4 different sets of faults; the smallest and most frequent:
+        2  read arm_receipt.json=before + replace arm_receipt.json=after
+        1  mkdir attempt_2=before + open .run_record.json.tmp=after
+        1  open .attempt_2.record_hashes.json.tmp=after + replace attempt_2.record_hashes.json=late
+        1  read arm_receipt.json=before + replace arm_receipt.json=after + replace attempt_2.record_hashes.json=twice
+causes of LOST: 9 different sets of faults; the smallest and most frequent:
+       10  mkdir attempt_2=before
+        4  mkdir attempt_2=late
+        2  mkdir <arm>=twice + mkdir attempt_2=late
+        2  mkdir attempt_2=before + rmdir attempt_2=after
+        2  mkdir attempt_2=before + rmdir attempt_2=twice
+        1  mkdir <arm>=before + mkdir attempt_2=before
+        1  mkdir attempt_2=before + mkdir out=after
+        1  close .attempt_2.record_hashes.json.tmp=after + mkdir attempt_2=before + open .attempt_2.record_hashes.json.tmp=after
+        1  mkdir <arm>=after + mkdir attempt_2=after + mkdir attempt_2=before
+causes of SILENT: 157 different sets of faults; the smallest and most frequent:
+       37  mkdir attempt_2=late
+       12  is_dir attempt_2=before + mkdir attempt_2=twice
+        8  mkdir attempt_2=late + open .attempt_2.record_hashes.json.tmp=after
+        7  mkdir attempt_2=twice + open .run_record.json.tmp=after
+        7  mkdir attempt_2=late + write .run_record.json.tmp=after
+        6  close .attempt_2.record_hashes.json.tmp=before + mkdir attempt_2=late
+        5  mkdir attempt_2=late + open .run_record.json.tmp=after
+        5  close .attempt_2.record_hashes.json.tmp=after + mkdir attempt_2=twice
+        5  is_dir attempt_2=before + mkdir attempt_2=late
+        4  mkdir attempt_2=late + write .attempt_2.record_hashes.json.tmp=before
+        4  mkdir attempt_2=twice + open .attempt_2.record_hashes.json.tmp=after
+        4  close .run_record.json.tmp=after + mkdir attempt_2=twice
+        3  mkdir attempt_2=after + mkdir attempt_2=late
+        3  mkdir attempt_2=twice + write .run_record.json.tmp=before
+causes of TWO: 8 different sets of faults; the smallest and most frequent:
+       11  mkdir attempt_2=before
+        7  mkdir attempt_2=late
+        3  mkdir attempt_2=before + rmdir attempt_2=after
+        1  mkdir <arm>=twice + mkdir attempt_2=late
+        1  mkdir <arm>=before + mkdir attempt_2=before
+        1  mkdir attempt_2=before + rmdir attempt_2=twice
+        1  mkdir attempt_2=before + mkdir out=after
+        1  mkdir <arm>=after + mkdir attempt_2=after + mkdir attempt_2=before
+computations per run: {0: 9594, 1: 31351, 2: 26}
+tree=old mode=random workers=3 faults=3 vanish=False twice=True resend=False runs=40971 seconds=150 found={'CLOSED': 627, 'DAMAGED': 3, 'DAMAGED_BY_ITS_OWN_FAULTS': 5, 'LEFT': 3299, 'LOST': 24, 'OWN_LATE_WRITE': 52, 'SILENT': 281, 'TWO': 26}
+
+### a case that closes the arm without a word
+-- SILENT in run 21:1428: stays: ['attempt_2']
+   [('SILENT', "stays: ['attempt_2']")]
+   results: {0: 'REFUSED_EXISTS', 1: 'REFUSED_EXISTS', 2: 'NOT_STARTED'} computed: []
+     w2 exists     attempt_2
+     w2 exists     attempt_2.record_hashes.json
+     w2 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w2 mkdir      out
+     w2 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w2 open       ..attempt_2.reserve.f08c6660492683c5.4242.p000000000000002.tmp
+     w2 write      ..attempt_2.reserve.f08c6660492683c5.4242.p000000000000002.tmp
+     w2 close      ..attempt_2.reserve.f08c6660492683c5.4242.p000000000000002.tmp
+     w2 replace    .attempt_2.reserve.f08c6660492683c5
+     w2 mkdir      .attempt_2.own.f08c6660492683c5
+     w2 open       owner.txt
+     w2 write      owner.txt
+     w2 close      owner.txt
+     w2 rename     attempt_2
+     w2 listdir    S3B0R3_C48_MU50_DT48H_S404
+     w2 read       owner.txt
+     w2 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w2 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w2 open       .attempt_2.record_hashes.json.4242.p000000000000002.tmp
+     w2 write      .attempt_2.record_hashes.json.4242.p000000000000002.tmp
+     w2 close      .attempt_2.record_hashes.json.4242.p000000000000002.tmp
+     w0 exists     attempt_2
+     w1 exists     attempt_2
+     w2 replace    attempt_2.record_hashes.json
+     w2 mkdir      attempt_2   <-- late
+     w2 is_dir     attempt_2
+     w2 open       .run_record.json.4242.p000000000000002.tmp
+     w2 write      .run_record.json.4242.p000000000000002.tmp
+     w2 close      .run_record.json.4242.p000000000000002.tmp
+     w2 replace    run_record.json   <-- late
+     w2 unlink     .run_record.json.4242.p000000000000002.tmp
+     w2 read       run_record.json
+     w2 lstat      .attempt_2.reserve.f08c6660492683c5
+     w2 unlink     .attempt_2.reserve.f08c6660492683c5
+     w2 lstat      .attempt_2.reserve.f08c6660492683c5
+     w2 lstat      .attempt_2.own.f08c6660492683c5
+     w2 listdir    S3B0R3_C48_MU50_DT48H_S404
+     w2 read       owner.txt
+     w2 lstat      .attempt_2.record_hashes.json.4242.p000000000000002.tmp
+     w2 lstat      attempt_2.record_hashes.json
+     w2 unlink     attempt_2.record_hashes.json
+     w2 lstat      attempt_2.record_hashes.json
+     w2 listdir    S3B0R3_C48_MU50_DT48H_S404
+     w2 read       owner.txt
+     w2 rename     .attempt_2.own.f08c6660492683c5.gone
+     w2 listdir    S3B0R3_C48_MU50_DT48H_S404
+     w2 read       owner.txt
+     w2 lstat      .attempt_2.own.f08c6660492683c5.gone
+     w2 rmtree     .attempt_2.own.f08c6660492683c5.gone
+     w2 is_dir     owner.txt
+     w2 unlink     owner.txt
+     w2 rmdir      .attempt_2.own.f08c6660492683c5.gone
+     w2 lstat      .attempt_2.own.f08c6660492683c5.gone   <-- before
+     w2 lstat      attempt_2
+     w2 LATE replace is refused (ENOENT)
+     w2 LATE mkdir lands
+     log w0: [REFUSE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 folder exists (attempts are never overwritten)
+     log w1: [REFUSE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 folder exists (attempts are never overwritten)
+     log w2: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+     log w2: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 this could not be removed: .attempt_2.own.f08c6660492683c5.gone (cannot be looked at) - it counts as nothing
+
+### a second copy of an answered request takes a finished attempt away
+-- LOST in run 41:2087: worker 1 (COMPLETE) had finished: {'attempt_2': ('folder', '-'), 'attempt_2/arm_receipt.json': ('c969141f', '-'), 'attempt_2/owner.txt': ('d1247648', '-'), 'attempt_2/run_record.json': ('14396c21', '-')}
+   [('LOST', "worker 1 (COMPLETE) had finished: {'attempt_2': ('folder', '-'), 'attempt_2/arm_receipt.json': ('c969141f', '-'), 'attempt_2/owner.txt': ('d1247648', '-'), 'attempt_2/run_record.json': ('14396c21', '-')}")]
+   results: {0: 'NOT_STARTED', 1: 'COMPLETE', 2: 'NOT_STARTED'} computed: [1]
+     w2 read       owner.txt
+     w2 rename     .attempt_2.own.c31a349bbbbdbc28.gone   <-- twice
+     w2 listdir    S3B0R3_C48_MU50_DT48H_S404
+     w2 read       owner.txt
+     w2 lstat      .attempt_2.own.c31a349bbbbdbc28.gone
+     w2 rmtree     .attempt_2.own.c31a349bbbbdbc28.gone
+     w2 is_dir     owner.txt
+     w2 unlink     owner.txt
+     w2 rmdir      .attempt_2.own.c31a349bbbbdbc28.gone
+     w2 lstat      .attempt_2.own.c31a349bbbbdbc28.gone
+     w2 lstat      attempt_2
+     w1 exists     attempt_2
+     w1 exists     attempt_2.record_hashes.json
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w1 open       ..attempt_2.reserve.5e7ae8c32d85fd7d.4242.p000000000000001.tmp
+     w1 write      ..attempt_2.reserve.5e7ae8c32d85fd7d.4242.p000000000000001.tmp
+     w1 close      ..attempt_2.reserve.5e7ae8c32d85fd7d.4242.p000000000000001.tmp
+     w1 replace    .attempt_2.reserve.5e7ae8c32d85fd7d
+     w1 mkdir      .attempt_2.own.5e7ae8c32d85fd7d
+     w1 open       owner.txt
+     w1 write      owner.txt
+     w1 close      owner.txt
+     w1 rename     attempt_2
+     w1 listdir    S3B0R3_C48_MU50_DT48H_S404
+     w1 read       owner.txt
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w1 open       .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 write      .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 close      .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 replace    attempt_2.record_hashes.json
+     w1 mkdir      attempt_2
+     w1 is_dir     attempt_2
+     w1 open       .run_record.json.4242.p000000000000001.tmp
+     w1 write      .run_record.json.4242.p000000000000001.tmp
+     w1 close      .run_record.json.4242.p000000000000001.tmp
+     w1 replace    run_record.json
+     w1 log        START
+     w1 compute    ARM
+     w1 unlink     .attempt_2.reserve.5e7ae8c32d85fd7d
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w1 open       .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 write      .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 close      .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 replace    attempt_2.record_hashes.json
+     w1 mkdir      attempt_2
+     w1 is_dir     attempt_2
+     w1 open       .arm_receipt.json.4242.p000000000000001.tmp
+     w1 write      .arm_receipt.json.4242.p000000000000001.tmp
+     w1 close      .arm_receipt.json.4242.p000000000000001.tmp
+     w1 replace    arm_receipt.json
+     w1 mkdir      S3B0R3_C48_MU50_DT48H_S404
+     w1 is_dir     S3B0R3_C48_MU50_DT48H_S404
+     w1 open       .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 write      .attempt_2.record_hashes.json.4242.p000000000000001.tmp   <-- after
+     w1 unlink     .attempt_2.record_hashes.json.4242.p000000000000001.tmp
+     w1 read       run_record.json
+     w0 open       owner.txt
+     w0 write      owner.txt
+     w0 close      owner.txt
+     w0 rename     attempt_2
+     w0 lstat      .attempt_2.reserve.2f7a85c119cae9b1
+     w0 unlink     .attempt_2.reserve.2f7a85c119cae9b1
+     w0 lstat      .attempt_2.reserve.2f7a85c119cae9b1
+     w0 lstat      .attempt_2.own.2f7a85c119cae9b1
+     w0 rename     .attempt_2.own.2f7a85c119cae9b1.gone
+     w0 lstat      .attempt_2.own.2f7a85c119cae9b1
+     w0 listdir    S3B0R3_C48_MU50_DT48H_S404
+     w0 read       owner.txt
+     w0 lstat      .attempt_2.own.2f7a85c119cae9b1.gone
+     w0 rmtree     .attempt_2.own.2f7a85c119cae9b1.gone
+     w0 is_dir     owner.txt
+     w0 unlink     owner.txt
+     w0 rmdir      .attempt_2.own.2f7a85c119cae9b1.gone
+     w0 lstat      .attempt_2.own.2f7a85c119cae9b1.gone
+     w0 lstat      attempt_2
+     w2 LATE write is refused (closed file)
+     w2 LATE rename lands
+     log w0: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed
+     log w0: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 attempt_2 is there and is left alone (another worker's, or its mark cannot be read): if no record comes into it, the arm stays closed (first author)
+     log w1: [START] S3B0R3_C48_MU50_DT48H_S404 attempt=2 cells=48 seed=404 nu=1/2 steps=140425
+     log w1: [STORAGE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 run record ending or its hash note not written (OSError)
+     log w1: [DONE] S3B0R3_C48_MU50_DT48H_S404 attempt=2 status=COMPLETE
+     log w2: [NOT_STARTED] S3B0R3_C48_MU50_DT48H_S404 attempt=2 the start could not be recorded (OSError) - nothing computed

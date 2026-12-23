@@ -1,0 +1,31 @@
+### b1_cross.py --tree new --pair p101
+tree=new pair=p101: hot places {'rerun': 84, 'status': 67}
+tree=new pair=p101 runs=382 seconds=901 {'rerun:2 status:0': 382}
+
+### b1_cross.py --tree new --pair one
+tree=new pair=one: hot places {'rerun': 82, 'status': 43}
+tree=new pair=one runs=276 seconds=500 {'rerun:0 rerun:2': 106, 'rerun:0 status:0': 170}
+
+### b1_cross.py --tree new --pair nine
+tree=new pair=nine: hot places {'rerun-env': 82, 'status': 43}
+tree=new pair=nine runs=202 seconds=301 {'rerun-env:0 rerun-env:2': 68, 'rerun-env:0 status:0': 134}
+
+### b1_cross.py --tree new --pair launch
+tree=new pair=launch: hot places {'status': 14, 'start': 38}
+tree=new pair=launch runs=224 seconds=304 {'start:0 start:2': 83, 'start:0 status:0': 141}
+
+### b1_cross.py --tree old --pair p101
+tree=old pair=p101: hot places {'rerun': 75, 'status': 61}
+-- FALSE_STATE in run 5:9: [('out/job_accounting_history.txt', '2026-12-23T10:52:39Z 999123 TIMEOUT')]
+     rerun (rc=2) stopped at [(1101, 'acc=""'), (1039, 'local cur="$OUT/job_accounting.txt" copy="${1:-}" now'), (1041, '[ -f "$ACC_ROUND" ]')]
+        said: ['STATUS state=LEFT_QUEUE_ACCOUNTING_FAILED squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_TIMEOUT summary=yes probe=none', "STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same comma
+     status (rc=0) stopped at [(1104, 'acc_n=0'), (1108, 'awk \'NF\' "$SACCT_OUT" 2> /dev/null'), (1111, 'acc="$(exact_state "$acc_line" || true)"')]
+        said: ['ACTIVE run_dir=<tmp>/run code_dir=<work>/old out_dir=<tmp>/run/out marker=OK', 'STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_TIMEOUT summary=yes probe=none']
+     order of turns: [1, 0, 1, 0, 1, 0, 0, 1]
+-- FALSE_STATE in run 5:30: [('out/job_accounting_history.txt', '2026-12-23T10:53:09Z 999123 TIMEOUT')]
+     rerun (rc=2) stopped at [(1125, 'echo "state=LEFT_QUEUE_ACCOUNTING_${acc} squeue_error=${err}"'), (1100, 'err="$(head -n 1 "$SQ_ERR" 2> /dev/null | sed \'s/.*error: //\' | tr -cd'), (1122, 'mkdir -p "$OUT"')]
+        said: ['STATUS state=LEFT_QUEUE_ACCOUNTING_FAILED squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_TIMEOUT summary=yes probe=none', "STOP evaluator refused the rerun: RERUN_REFUSED reason=NEXT_ACTION_FIX_TOOL_NEW_PIN (rc=2) - judged on the answers above; if they do not name the end of the arm's job (or of the launch, for a first run), run the same comma
+     status (rc=0) stopped at [(1100, 'err="$(head -n 1 "$SQ_ERR" 2> /dev/null | sed \'s/.*error: //\' | tr -cd'), (1108, 'awk \'NF\' "$SACCT_OUT" 2> /dev/null')]
+        said: ['ACTIVE run_dir=<tmp>/run code_dir=<work>/old out_dir=<tmp>/run/out marker=OK', 'STATUS state=LEFT_QUEUE_ACCOUNTING_TIMEOUT squeue_error=Invalid job id specified job=999123 arms_done=8/9 reruns=1 rerun_state=LEFT_QUEUE_ACCOUNTING_TIMEOUT summary=yes probe=none']
+     order of turns: [1, 0, 1, 0, 0, 1, 0]
+tree=old pair=p101 runs=343 seconds=301 {'FALSE_STATE': 6, 'rerun:2 status:0': 343}

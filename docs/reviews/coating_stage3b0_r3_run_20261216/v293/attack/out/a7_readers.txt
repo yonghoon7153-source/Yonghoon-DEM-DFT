@@ -1,0 +1,24 @@
+### a7_readers.py --tree new
+ok  nine finished arms, no marks (written by the version before) | full archive: the unpacked folder says the same: True
+      verdict 3B0_R3_PASS, R9 = ([1], 'OK', None, False, None, 'NEXT_ACTION_None')
+ok  nine finished arms, each with its mark | full archive: the unpacked folder says the same: True
+ok  nine finished arms, each with its mark | judged like 'nine finished arms, no marks (written by the version before)': True
+      verdict 3B0_R3_PASS, R9 = ([1], 'OK', None, False, None, 'NEXT_ACTION_None')
+ok  R9 cut by its wall limit | full archive: the unpacked folder says the same: True
+      verdict 3B0_R3_TECH_HOLD, R9 = ([1], 'TECH_RESOURCE', 'RERUN_ONCE', True, 2, None)
+ok  R9 cut, and private left-overs of a killed second start | full archive: the unpacked folder says the same: True
+ok  R9 cut, and private left-overs of a killed second start | judged like 'R9 cut by its wall limit': True
+      verdict 3B0_R3_TECH_HOLD, R9 = ([1], 'TECH_RESOURCE', 'RERUN_ONCE', True, 2, None)
+ok  R9 cut, second start killed: an empty folder (version before) | partial archive: the unpacked folder says the same: True
+      verdict 3B0_R3_TECH_HOLD, R9 = ([1, 2], 'TECH_TOOL', 'CLOSED_TECH_HOLD', False, None, 'PIN_SEQUENCE_INTERLEAVED')
+ok  R9 cut, second start killed: a folder with the mark only | partial archive: the unpacked folder says the same: True
+ok  R9 cut, second start killed: a folder with the mark only | judged like 'R9 cut, second start killed: an empty folder (version before)': True
+      verdict 3B0_R3_TECH_HOLD, R9 = ([1, 2], 'TECH_TOOL', 'CLOSED_TECH_HOLD', False, None, 'PIN_SEQUENCE_INTERLEAVED')
+ok  R9 never started | partial archive: the unpacked folder says the same: True
+      verdict 3B0_R3_TECH_HOLD, R9 = ([], 'TECH_TOOL', 'CLOSED_TECH_HOLD', False, None, 'LAUNCH_JOB_NOT_OVER')
+ok  R9 never started, private left-overs of a killed start | partial archive: the unpacked folder says the same: True
+ok  R9 never started, private left-overs of a killed start | judged like 'R9 never started': True
+      verdict 3B0_R3_TECH_HOLD, R9 = ([], 'TECH_TOOL', 'CLOSED_TECH_HOLD', False, None, 'LAUNCH_JOB_NOT_OVER')
+ok  R9's first start killed: a folder with the mark only | partial archive: the unpacked folder says the same: True
+      verdict 3B0_R3_TECH_HOLD, R9 = ([1], 'TECH_TOOL', 'CLOSED_TECH_HOLD', False, None, 'OLDER_PIN_NOT_VERIFIED')
+tree=new cases=9 bad=0
