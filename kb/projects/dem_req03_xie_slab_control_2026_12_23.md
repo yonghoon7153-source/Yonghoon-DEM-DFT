@@ -1,9 +1,9 @@
 ---
-title: "DEM 03 대조 계산 gbxslab — Xie 의 떼어 낸 판 둘을 우리 설정으로 SCF 한 번씩 · 도는 GPU 잡 뒤에 걸기 · 2026-12-23"
+title: "DEM 03 대조 계산 gbxslab — Xie 의 떼어 낸 판 둘을 우리 설정으로 SCF 한 번씩 · 한 장 · 바로 · 2026-12-23"
 date: 2026-12-23
 updated: 2026-12-23
 tags: [dem, w_ad, grain-boundary, ibb, block]
-status: 붙일 수 있는 판 — 사용자 12-23 실행 지시 ('dependency로 걸어둬봐') · 아직 제출 확인 전
+status: 붙일 수 있는 판 — 사용자 12-23 실행 지시 (16:48 '걸어둬봐' · 16:58 '바로 해도 될듯') · 아직 제출 확인 전
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -16,20 +16,21 @@ evidenceScope: multi-source-primary
 # DEM 03 대조 계산 gbxslab — Xie 의 떼어 낸 판 둘
 
 허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §31 · 결정 `D-2026-12-23-dem-req03-xie-slab-control` (**active**) · 카드 개정 8.
-사용자 12-23 16:48: 실행 질문을 통째로 인용하고 *'근데 지금 dem에서 쓰고 있어서 dependency로 걸어둬봐'*.
+사용자 12-23 16:48: 실행 질문을 통째로 인용하고 *'근데 지금 dem에서 쓰고 있어서 dependency로 걸어둬봐'* → 16:58 큐 화면 (도는 잡은 110 하나 · 네 장) 과 함께 *'아니다 지금 자리남았으니까 2개 … 바로 해도 될듯'*.
+⇒ 결정 ⑤ 의 시작 조건 (도는 GPU 잡 가운데 먼저 끝나는 것 뒤) 은 DEM 잡이 먼저 끝나 이미 찼다. 그래서 앞 잡을 걸지 않고 바로 낸다. 판 둘은 한 장에서 차례로 돈다 (우리 몫 다섯 장 가운데 110 이 네 장을 써서 남은 것이 한 장이다).
 
 ## 1. 붙일 줄 (ibb 로그인 노드 · 한 번)
 
 ```bash
-set +H; M=$HOME/work/Yonghoon-DEM-DFT; S=$HOME/work/submit_gbxslab.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/wad/submit_gbxslab_ibb.sh > $S && echo "3fb0e7723582874906e6de071ef3f286f6ac86f2a242eab491f38473ff500a04  $S" | sha256sum -c --quiet - || { echo "⛔ 제출 스크립트를 못 받았거나 지문이 다르다 — 내지 않았다"; false; } && ACCT="${ACCT:-}" bash $S
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; S=$HOME/work/submit_gbxslab.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/wad/submit_gbxslab_ibb.sh > $S && echo "50cf538cf049e7c04d8da92eb921a6d0e4f8a9cdab2543bd9e1bee53fa89e197  $S" | sha256sum -c --quiet - || { echo "⛔ 제출 스크립트를 못 받았거나 지문이 다르다 — 내지 않았다"; false; } && ACCT="${ACCT:-}" bash $S
 ```
 
 - 하는 일: 큐 · 한도 확인 → 필요한 파일만 받기 (`~/work/gbxslab_tools`) → 지문 → `sbatch`. 다른 잡이 쓰는 폴더는 건드리지 않는다.
-- 앞 잡: 지금 `rtx3090` 파티션에서 **도는** 이 계정의 잡 (DEM · 110) 을 찾아 **먼저 끝나는 것 뒤에** 저절로 시작하게 건다 (`--dependency=afterany:A?afterany:B`). 도는 잡이 없으면 바로 시작한다.
+- 앞 잡은 없다. 한 장이 비어 있으면 바로 시작하고, 그새 자리가 찼으면 Slurm 이 세워 뒀다가 한 장이 나는 대로 저절로 시작한다.
 - 한 장 · CPU 4 · 시간 한도는 파티션 최대 · 실행기는 1 단계 것 그대로 (`b1bf2a2df76de076`).
 - 다시 붙여도 된다: 큐에 있거나 이미 돈 폴더가 있으면 내지 않는다. 다만 'sbatch 응답이 이상하다' 가 나오면 다시 붙이지 않고 화면을 보낸다.
 
-끝나면 `✅ 걸어 뒀다 (gbxslab = 잡 …)` 와 감시 줄이 나온다:
+끝나면 `✅ 냈다 (gbxslab = 잡 …)` 와 감시 줄이 나온다:
 
 ```bash
 watch -n 30 'squeue -u "$USER"; KIND="Xie 판 대조" VERDICT=none bash $HOME/work/gbxslab_tools/tools/electronic/watch_qe_chain_ibb.sh <JOBID>'
@@ -57,5 +58,4 @@ watch -n 30 'squeue -u "$USER"; KIND="Xie 판 대조" VERDICT=none bash $HOME/wo
 
 - 차이가 0.05 를 넘으면 까닭 (유사퍼텐셜 · 컷오프 · k) 까지는 못 가른다.
 - 110 은 없다 (판 104 원자 · 한 장에 안 든다). 110 의 설정 점검이 걸리면 따로 정한다.
-- 카드가 비었을 때 기다리던 DEM 잡이 먼저 들어가면 그 뒤로 밀린다 (Slurm 이 정한다).
 - 끝난 뒤 회수하는 줄은 아직 없다 — 잡이 끝나기 전에 만들어 이 문서에 적는다.

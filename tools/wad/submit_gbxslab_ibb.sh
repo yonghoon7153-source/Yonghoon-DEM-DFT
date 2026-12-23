@@ -2,11 +2,11 @@
 # submit_gbxslab_ibb.sh — DEM 03 대조 계산 gbxslab (RTX 3090 한 장): Xie 2024 의 떼어 낸 판 둘 (111 · 010) 을 저자 구조 그대로 우리 설정으로 SCF 한 번씩.
 #   ibb 로그인 노드에서 사용자가 한 번 붙여넣는다 (부르는 줄 = kb/projects/dem_req03_xie_slab_control_2026_12_23.md).
 #   하는 일: 큐 · 한도 확인 → 필요한 파일만 받기 (~/work/gbxslab_tools — 다른 잡이 쓰는 폴더는 안 건드린다) → 지문 → 제출.
-#   앞 잡: 지금 GPU 파티션에서 도는 이 계정의 잡 (DEM · 110) 가운데 **먼저 끝나는 것** 뒤에 저절로 시작한다 (--dependency=afterany:A?afterany:B ·
-#     사용자 2026-12-23 '지금 dem에서 쓰고 있어서 dependency로 걸어둬봐'). 도는 잡이 없으면 바로 시작한다.
+#   앞 잡은 걸지 않는다 — DEM 잡이 끝나 한 장이 비었다 (사용자 2026-12-23 '지금 자리남았으니까 … 바로 해도 될듯' · 110 이 네 장 · 우리 몫은 다섯 장).
+#     그새 자리가 차면 Slurm 이 세워 뒀다가 (우리 몫 다섯 장 한도) 한 장이 나는 대로 저절로 시작한다.
 #   시간 한도: 파티션이 주는 최대 (사용자 2026-12-23 'time limit 걸지마').
 #   다시 붙여넣어도 된다 — 큐에 gbxslab 이 있거나 이미 돈 폴더가 있으면 내지 않는다.
-#   못 하는 것: 앞 잡이 끝난 뒤 카드를 누가 먼저 잡는지 (기다리던 DEM 잡이 먼저 들어가면 그 뒤로 밀린다 — Slurm 이 정한다) · 판독 (gb_xie_slab_control.py read).
+#   못 하는 것: 자리가 언제 나는지는 Slurm 이 정한다 · 판독 (gb_xie_slab_control.py read).
 set -u
 B=claude/friendly-meitner-lldvar
 DEC=D-2026-12-23-dem-req03-xie-slab-control
@@ -22,16 +22,15 @@ stop() { say "⛔ $*"; say "⛔ 멈췄다 — 내지 않았다 (이 화면을 �
 say "== ① 큐 · 한도 · 잡에 넘길 환경 (아직 아무것도 안 건드림)"
 for x in squeue sinfo sbatch python3 git sha256sum ldd awk; do command -v "$x" >/dev/null 2>&1 || stop "$x 가 없다 (ibb 로그인 노드에서 붙여넣는다)"; done
 SQ=$(squeue -u "$USER" -h -o '%i %P %T %j') || stop "squeue 조회 실패 — 큐를 못 본다"
-DEP=""; RUNS=""; WAITS=""
+RUNS=""; WAITS=""
 while read -r id part st name; do
   [ -n "$id" ] || continue
   case "$name" in gbxslab*) stop "gbxslab 이 이미 큐에 있다 (잡 $id · $st) — 한 번만 낸다";; esac
   [ "$part" = rtx3090 ] || continue
   case "$st" in PENDING) WAITS="$WAITS $name($id)"; continue;; COMPLETING) continue;; esac
-  printf '%s\n' "$id" | grep -qxE '[0-9]+(_[0-9]+)?' || stop "도는 잡의 번호 꼴을 못 읽는다 ($id)"
-  DEP="${DEP:+$DEP?}afterany:$id"; RUNS="$RUNS $name($id)"
+  RUNS="$RUNS $name($id)"
 done <<< "$SQ"
-if [ -n "$DEP" ]; then say "  · 지금 도는 GPU 잡:$RUNS — 이 가운데 먼저 끝나는 것 뒤에 시작하게 건다"; else say "  · 지금 도는 GPU 잡이 없다 — 기다리지 않고 자리가 나는 대로 시작한다"; fi
+say "  · 지금 도는 GPU 잡:${RUNS:- 없음} — 기다리지 않는다 (한 장이 비어 있으면 바로 시작)"
 [ -z "$WAITS" ] || say "  · 기다리는 다른 GPU 잡:$WAITS"
 OLD=$(cd "$JOBS" 2>/dev/null && ls -d gbxslab_* 2>/dev/null | head -3 | tr '\n' ' '); [ -z "$OLD" ] || stop "이미 돈 폴더가 있다 ($OLD) — 두 번 돌리지 않는다"
 TL=$(sinfo -h -p rtx3090 -o %l | sort -u) || stop "sinfo 조회 실패 — 파티션 시간 한도를 못 본다"
@@ -66,13 +65,13 @@ PY
 [ "$LED" = active ] || stop "결정 원장에서 이 계산이 active 가 아니다 (${LED:-?})"
 say "  ✓ 다 맞다 · 결정 active"
 
-say "== ④ 제출 — gbxslab · 한 장 · CPU 4 · 시간 $LIMIT${DEP:+ · 도는 잡 가운데 하나가 끝난 뒤}"
-J_RAW=$(sbatch --parsable ${ACCT:+-A "$ACCT"} -J gbxslab ${DEP:+"--dependency=$DEP"} --no-requeue "--output=$JOBS/%x_%j.log" --gres=gpu:rtx3090:1 -c 4 -t "$LIMIT" --export=NGPU=1,SRC="$W/$I",REPO="$W",HOME="$HOME",PATH="$PATH",LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" "$W/tools/wad/run_gb_sep_ibb.sbatch") || stop "sbatch 가 거절했다 (위 줄)"
+say "== ④ 제출 — gbxslab · 한 장 · CPU 4 · 시간 $LIMIT"
+J_RAW=$(sbatch --parsable ${ACCT:+-A "$ACCT"} -J gbxslab --no-requeue "--output=$JOBS/%x_%j.log" --gres=gpu:rtx3090:1 -c 4 -t "$LIMIT" --export=NGPU=1,SRC="$W/$I",REPO="$W",HOME="$HOME",PATH="$PATH",LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" "$W/tools/wad/run_gb_sep_ibb.sbatch") || stop "sbatch 가 거절했다 (위 줄)"
 J=${J_RAW%%;*}
 printf '%s\n' "$J" | grep -qxE '[0-9]+' || { say "⛔ sbatch 응답이 이상하다 ('$J_RAW') — 접수됐는지 모른다. 다시 붙여넣지 말고 이 화면을 보내 주세요"; exit 11; }
 sleep "${SQ_WAIT:-3}"
 NOW=$(squeue -h -j "$J" -o '%T · 까닭 %r · 시간 한도 %l' 2>/dev/null)
 say "  잡 $J · ${NOW:-큐 상태는 아직 안 보인다}"
 case "$NOW" in *Limit*\ ·\ 시간*|*Never*|*Invalid*) say "  ⚠ 이 까닭이면 저절로 시작하지 않을 수 있다 — 이 화면을 보내 주세요";; esac
-say "✅ 걸어 뒀다 (gbxslab = 잡 $J). 볼 때:"
+say "✅ 냈다 (gbxslab = 잡 $J). 볼 때:"
 say "watch -n 30 'squeue -u \"\$USER\"; KIND=\"Xie 판 대조\" VERDICT=none bash \$HOME/work/gbxslab_tools/tools/electronic/watch_qe_chain_ibb.sh $J'"

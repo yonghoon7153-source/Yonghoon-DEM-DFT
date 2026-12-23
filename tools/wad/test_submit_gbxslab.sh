@@ -8,7 +8,7 @@
 #
 # 진짜: 제출 스크립트 · 실행기 run_gb_sep_ibb.sbatch · 런타임 lib · 감시 도구 · 봉인 입력 · 판독 도구 · 결정 원장의 그 항목 · git · ldd · sha256sum
 # 가짜: HOME · bare origin · squeue · sinfo · scontrol · sbatch · pw.x (진짜 ELF — stage2_submit_testkit.sh) · mpirun · nvidia-smi · P/Cl UPF
-# 못 하는 것: ibb 의 진짜 Slurm ('?' 로 이은 앞 잡 · 카드가 빌 때 누가 먼저 들어가는지) · 진짜 pw.x 의 메모리와 수렴 ·
+# 못 하는 것: ibb 의 진짜 Slurm (자리가 언제 나는지) · 진짜 pw.x 의 메모리와 수렴 ·
 #   정본 P/Cl UPF (저장소에 없다 — PP 목록 지문만 가짜 값으로 바꿔 끼운다)
 # =============================================================================
 set -u
@@ -65,7 +65,7 @@ chk() {
     [ -z "${VERBOSE:-}" ] || tail -14 "$CUR/out.txt" | sed 's/^/      │ /'
   fi
 }
-Q110='436457 rtx3090 RUNNING gbrlx110'; QDEM='437001 rtx3090 RUNNING w1h h9'; BOTH='--dependency=afterany:436457?afterany:437001'
+Q110='436457 rtx3090 RUNNING gbrlx110'; QDEM='437001 rtx3090 RUNNING w1h h9'
 mk_case() {  # $1 = 이름 · $2 = HOME 폴더 이름
   CUR=$T/$1; H=$CUR/${2:-home}; chmod -R u+w "$CUR" 2>/dev/null; rm -rf "$CUR"; mkdir -p "$H/work/ibb_jobs"
   cp -r "$B0/origin.git" "$CUR/origin.git"; git clone -q --filter=blob:none --no-checkout "file://$CUR/origin.git" "$H/work/Yonghoon-DEM-DFT" 2>/dev/null
@@ -99,26 +99,26 @@ paste() {  # $1 = 스크립트 글 (기본 = 진짜)
 has() { grep -aqF -- "$1" "$CUR/out.txt"; }
 nsb() { wc -l < "$CUR/mock/sbatch_calls" | tr -d ' '; }
 refused() { [ "$RC" -ne 0 ] && has "⛔ 멈췄다 — 내지 않았다" && ! has "✅" && [ "$(nsb)" = 0 ] && has "$1"; }
-good() {  # $1 = 앞 잡 조각 (빈칸이면 없음) · $2 = 시간 · $3 = -A 조각
-  [ "$RC" = 0 ] && has "✅ 걸어 뒀다 (gbxslab = 잡 510001)" && ! has "⛔" && [ "$(nsb)" = 1 ] \
-    && [ "$(tail -1 "$CUR/mock/sbatch_calls")" = "--parsable ${3:-}-J gbxslab ${1:+$1 }--no-requeue --output=$H/work/ibb_jobs/%x_%j.log --gres=gpu:rtx3090:1 -c 4 -t $2 --export=NGPU=1,SRC=$W/$I,REPO=$W,HOME=$H,PATH=$PTH,LD_LIBRARY_PATH=$LD $W/tools/wad/run_gb_sep_ibb.sbatch" ]
+good() {  # $1 = 시간 · $2 = -A 조각 — 인자를 글자 그대로 본다 (앞 잡 --dependency 가 붙으면 빨강)
+  [ "$RC" = 0 ] && has "✅ 냈다 (gbxslab = 잡 510001)" && ! has "⛔" && [ "$(nsb)" = 1 ] \
+    && [ "$(tail -1 "$CUR/mock/sbatch_calls")" = "--parsable ${2:-}-J gbxslab --no-requeue --output=$H/work/ibb_jobs/%x_%j.log --gres=gpu:rtx3090:1 -c 4 -t $1 --export=NGPU=1,SRC=$W/$I,REPO=$W,HOME=$H,PATH=$PTH,LD_LIBRARY_PATH=$LD $W/tools/wad/run_gb_sep_ibb.sbatch" ]
 }
 edit_origin() {  # $1 = 사본에서 돌릴 명령 — origin 끝 판을 고친다
   git clone -q "$CUR/origin.git" "$CUR/ed" && ( cd "$CUR/ed" && eval "$1" ) && gc "$CUR/ed" ed && git -C "$CUR/ed" push -q origin "$BR"
 }
 
 c01() { mk_case c01; local b; b=$(git -C "$H/work/wt_gbsep" rev-parse HEAD); paste "${1:-}"
-  chk "c01 DEM 과 110 이 돌고 있으면 먼저 끝나는 쪽 뒤 — 인자 그대로 ('?' · 한 장 · CPU 4 · 14 일)" good "$BOTH" 14-00:00:00
+  chk "c01 다른 잡이 돌고 있어도 기다리지 않는다 — 인자 그대로 (앞 잡 없음 · 한 장 · CPU 4 · 14 일)" good 14-00:00:00
   chk "c01 받은 파일은 아홉 · 110 폴더와 임시 가지는 그대로" bash -c '[ "$(cd "$1" && find . -type f | wc -l)" = 9 ] && [ "$(git -C "$2" rev-parse HEAD)" = "$3" ] && [ -z "$(git -C "$2" status --porcelain)" ] && [ -z "$(git -C "$2" for-each-ref refs/gbfetch)" ]' _ "$W" "$H/work/wt_gbsep" "$b"
-  chk "c01 화면 — 도는 잡 이름 · 결정 · 감시 줄 · 대기 까닭" bash -c 'grep -qF "gbrlx110(436457)" "$1" && grep -qF "w1h h9(437001)" "$1" && grep -qF "결정 active" "$1" && grep -qF "watch_qe_chain_ibb.sh 510001" "$1" && grep -qF "까닭 Dependency" "$1" && ! grep -qF "$2" "$1"' _ "$CUR/out.txt" "$H"; }
-c02() { mk_case c02; : > "$CUR/mock/queue"; paste "${1:-}"; chk "c02 도는 GPU 잡이 없으면 기다리지 않는다" good "" 14-00:00:00; chk "c02 그 말을 화면에" has "지금 도는 GPU 잡이 없다"; }
-c03() { mk_case c03; printf '%s\n' "$QDEM" "436627 rtx3090 PENDING gbrlx010r2" "412127 cpu RUNNING w1h_t16" "5 rtx3090 COMPLETING old" "88_3 rtx3090 RUNNING arr" > "$CUR/mock/queue"; paste "${1:-}"
-  chk "c03 대기 · CPU · 끝나는 중인 잡은 안 기다리고 배열 잡 번호는 그대로" good "--dependency=afterany:437001?afterany:88_3" 14-00:00:00; chk "c03 기다리는 GPU 잡을 알려 준다" has "기다리는 다른 GPU 잡: gbrlx010r2(436627)"
-  mk_case c03b; printf '%s\n' "88_[1-9] rtx3090 RUNNING arr" > "$CUR/mock/queue"; paste "${1:-}"; chk "c03b 번호 꼴을 모르면 안 낸다" refused "번호 꼴을 못 읽는다"; }
+  chk "c01 화면 — 도는 잡 이름 · 결정 · 감시 줄 · 큐 상태" bash -c 'grep -qF "gbrlx110(436457)" "$1" && grep -qF "w1h h9(437001)" "$1" && grep -qF "결정 active" "$1" && grep -qF "watch_qe_chain_ibb.sh 510001" "$1" && grep -qF "까닭 Dependency" "$1" && ! grep -qF "$2" "$1"' _ "$CUR/out.txt" "$H"; }
+c02() { mk_case c02; : > "$CUR/mock/queue"; paste "${1:-}"; chk "c02 도는 GPU 잡이 없어도 같다" good 14-00:00:00; chk "c02 그 말을 화면에" has "지금 도는 GPU 잡: 없음"; }
+c03() { mk_case c03; printf '%s\n' "$QDEM" "436627 rtx3090 PENDING gbrlx010r2" "412127 cpu RUNNING w1h_t16" "5 rtx3090 COMPLETING old" "88_[1-9] rtx3090 PENDING arr" > "$CUR/mock/queue"; paste "${1:-}"
+  chk "c03 대기 · CPU · 끝나는 중 · 배열 잡이 섞여 있어도 낸다" good 14-00:00:00
+  chk "c03 도는 GPU 잡과 기다리는 GPU 잡을 나눠 보여 준다" bash -c 'grep -qF "지금 도는 GPU 잡: w1h h9(437001) —" "$1" && grep -qxF "  · 기다리는 다른 GPU 잡: gbrlx010r2(436627) arr(88_[1-9])" "$1"' _ "$CUR/out.txt"; }
 c04() { mk_case c04; printf '%s\n' "$Q110" "510000 rtx3090 PENDING gbxslab" > "$CUR/mock/queue"; paste "${1:-}"; chk "c04 이미 걸려 있으면 안 낸다" refused "gbxslab 이 이미 큐에 있다 (잡 510000 · PENDING)"; }
 c05() { mk_case c05; mkdir "$H/work/ibb_jobs/gbxslab_5"; paste "${1:-}"; chk "c05 이미 돈 폴더가 있으면 안 낸다" refused "이미 돈 폴더가 있다"; }
 c06() { mk_case c06; MOCK_SQ_RC=1 paste "${1:-}"; chk "c06 squeue 실패" refused "squeue 조회 실패"; chk "c06 아무것도 안 만듦" [ ! -e "$W" ]; }
-c07() { mk_case c07; MOCK_SI_OUT=infinite paste "${1:-}"; chk "c07 한도 없는 파티션이면 UNLIMITED" good "$BOTH" UNLIMITED
+c07() { mk_case c07; MOCK_SI_OUT=infinite paste "${1:-}"; chk "c07 한도 없는 파티션이면 UNLIMITED" good UNLIMITED
   mk_case c07b; MOCK_SI_OUT=23:59:59 paste "${1:-}"; chk "c07b 하루보다 짧은 파티션" refused "하루보다 짧다"
   mk_case c07c; MOCK_SI_OUT=$'14-00:00:00\n7-00:00:00' paste "${1:-}"; chk "c07c 한도가 두 가지" refused "시간 한도를 못 읽거나"
   mk_case c07d; MOCK_SI_EMPTY=1 paste "${1:-}"; chk "c07d 한도가 빈칸" refused "시간 한도를 못 읽거나"
@@ -128,9 +128,9 @@ c08() { mk_case c08 "ho,me"; paste "${1:-}"; chk "c08 HOME 에 쉼표" refused "
   mk_case c08c; LD="$LD:/a,b"; paste "${1:-}"; chk "c08c LD_LIBRARY_PATH 에 쉼표" refused "쉼표가 있다 ( LD_LIBRARY_PATH )"; }
 c09() { mk_case c09; LD="$H/apps/fakecuda/lib"; paste "${1:-}"; chk "c09 MPI 라이브러리를 못 찾음" refused "$TK_MPI_SO"
   mk_case c09b; rm "$H/apps/qe-7.4.1-gpu/bin/pw.x"; paste "${1:-}"; chk "c09b pw.x 없음" refused "ldd 가 pw.x 를 못 읽는다"
-  mk_case c09c; tk_install_qe "$H" "$CUR/bin" drv; paste "${1:-}"; chk "c09c GPU 드라이버만 없는 것은 봐준다 (로그인 노드)" good "$BOTH" 14-00:00:00
+  mk_case c09c; tk_install_qe "$H" "$CUR/bin" drv; paste "${1:-}"; chk "c09c GPU 드라이버만 없는 것은 봐준다 (로그인 노드)" good 14-00:00:00
   mk_case c09d; tk_install_qe "$H" "$CUR/bin" nompi; paste "${1:-}"; chk "c09d libmpi 가 링크 안 된 pw.x" refused "libmpi 가 안 풀린다"; }
-c10() { mk_case c10; mkdir -p "$W/tools/wad"; echo old > "$W/tools/wad/run_gb_sep_ibb.sbatch"; paste "${1:-}"; chk "c10 옛 파일이 있으면 새 판으로 덮는다" good "$BOTH" 14-00:00:00
+c10() { mk_case c10; mkdir -p "$W/tools/wad"; echo old > "$W/tools/wad/run_gb_sep_ibb.sbatch"; paste "${1:-}"; chk "c10 옛 파일이 있으면 새 판으로 덮는다" good 14-00:00:00
   mk_case c10b; echo x > "$W"; paste "${1:-}"; chk "c10b 그 자리에 파일이 있다" refused "폴더가 아니다"
   mk_case c10c; rm -rf "$CUR/origin.git"; paste "${1:-}"; chk "c10c 가져오기 실패" refused "못 받았다"
   mk_case c10d; edit_origin 'git rm -q tools/electronic/watch_qe_chain_ibb.sh'; paste "${1:-}"; chk "c10d 가지에 파일이 없다" refused "파일을 못 풀었다"
@@ -143,13 +143,13 @@ c11() { local f; for f in tools/wad/run_gb_sep_ibb.sbatch tools/lib/qe_gpu_runti
   mk_case c11d; echo x >> "$H/work/pseudo/s_pbe_v1.4.uspp.F.UPF"; paste "${1:-}"; chk "c11d 공용 UPF 가 바뀌었다" refused "UPF 가 목록과 다르다"
   mk_case c11e; edit_origin 'sed -i "s/\"decision_state\": \"active\", \"status\"/\"decision_state\": \"proposed\", \"status\"/" db/governance/decisions.json && grep -q proposed\", db/governance/decisions.json'; paste "${1:-}"; chk "c11e 결정이 active 가 아니다" refused "active 가 아니다 (proposed)"
   mk_case c11f; edit_origin 'printf "{}" > db/governance/decisions.json'; paste "${1:-}"; chk "c11f 원장을 못 읽는다" refused "active 가 아니다 (?)"; }
-c12() { mk_case c12; MOCK_SB_FAIL=1 paste "${1:-}"; chk "c12 sbatch 가 거절" refused "sbatch 가 거절했다"; paste "${1:-}"; chk "c12 그 뒤 다시 붙이면 낸다" good "$BOTH" 14-00:00:00
+c12() { mk_case c12; MOCK_SB_FAIL=1 paste "${1:-}"; chk "c12 sbatch 가 거절" refused "sbatch 가 거절했다"; paste "${1:-}"; chk "c12 그 뒤 다시 붙이면 낸다" good 14-00:00:00
   mk_case c12b; MOCK_SB_OUT="Submitted batch job 5" paste "${1:-}"; chk "c12b 응답이 이상하면 '모른다' (끝 코드 11 · 다시 붙이지 말라)" bash -c '[ "$1" = 11 ] && grep -qF "다시 붙여넣지 말고" "$2" && ! grep -q "✅" "$2"' _ "$RC" "$CUR/out.txt"
-  mk_case c12c; MOCK_SB_OUT="510001;ibb" paste "${1:-}"; chk "c12c '번호;클러스터' 꼴은 번호만" good "$BOTH" 14-00:00:00; }
+  mk_case c12c; MOCK_SB_OUT="510001;ibb" paste "${1:-}"; chk "c12c '번호;클러스터' 꼴은 번호만" good 14-00:00:00; }
 c13() { mk_case c13; MOCK_NOW="PENDING · 까닭 QOSMaxWallDurationPerJobLimit · 시간 한도 14-00:00:00" paste "${1:-}"; chk "c13 시간 한도 때문에 못 도는 대기면 알린다" has "저절로 시작하지 않을 수 있다"
   mk_case c13b; paste "${1:-}"; chk "c13b 보통 대기 (Dependency) 는 안 알린다" bash -c '! grep -q "저절로 시작하지" "$1"' _ "$CUR/out.txt"
   mk_case c13c; MOCK_RES="ReservationName=maint StartTime=2027-01-02T09:00:00 EndTime=2027-01-03T09:00:00 Duration=1-00:00:00 Nodes=gpu[02-03] NodeCnt=2" paste "${1:-}"; chk "c13c 예약이 있으면 보여 준다 (그래도 낸다)" bash -c 'grep -qF "예약이 있다" "$1" && grep -qF "StartTime=2027-01-02" "$1" && grep -q "✅" "$1"' _ "$CUR/out.txt"; }
-c14() { mk_case c14; ACCTV=proj paste "${1:-}"; chk "c14 ACCT 를 주면 -A 로 넘긴다" good "$BOTH" 14-00:00:00 "-A proj "; }
+c14() { mk_case c14; ACCTV=proj paste "${1:-}"; chk "c14 ACCT 를 주면 -A 로 넘긴다" good 14-00:00:00 "-A proj "; }
 c15() { mk_case c15; mkdir -p "$CUR/nb"; for x in "$CUR/bin"/*; do ln -s "$x" "$CUR/nb/"; done; rm "$CUR/nb/sbatch"; PTH="$CUR/nb:/usr/bin:/bin"; paste "${1:-}"; chk "c15 sbatch 가 없는 곳 (다른 기계) 이면 바로 멈춤" refused "sbatch 가 없다"; }
 c16() { mk_case c16; paste "${1:-}"; [ "$RC" = 0 ] || { chk "c16 제출" false; return; }
   local J=$H/work/ibb_jobs/gbxslab_510001 r
@@ -168,14 +168,12 @@ c17() {  # 문서의 '붙일 줄' 그대로 — 스크립트를 가지에서 받
   line() { ( cd "$H" && env -i HOME="$H" USER=tester PATH="$PTH" LD_LIBRARY_PATH="$LD" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1 SQ_WAIT=0 MOCK_NOW="PENDING · 까닭 Dependency · 시간 한도 14-00:00:00" \
       bash --norc --noprofile -c "$1" ) > "$CUR/out.txt" 2>&1; RC=$?; }
   line "$L"; chk "c17 지문이 다르면 내지 않는다" bash -c '[ "$1" -ne 0 ] && [ "$2" = 0 ] && grep -qF "지문이 다르다 — 내지 않았다" "$3" && ! grep -q "== ①" "$3"' _ "$RC" "$(nsb)" "$CUR/out.txt"
-  line "${L/$S/$N}"; chk "c17 문서의 붙일 줄로 제출까지" good "$BOTH" 14-00:00:00; }
+  line "${L/$S/$N}"; chk "c17 문서의 붙일 줄로 제출까지" good 14-00:00:00; }
 ALL="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17"
 
 if [ "${1:-}" = --mutate ]; then
   MT=(); MO=(); MN=(); mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); }
-  mut c01 '${DEP:+"--dependency=$DEP"} ' ''
-  mut c01 '"${DEP:+$DEP?}afterany:$id"' '"${DEP:+$DEP,}afterany:$id"'
-  mut c01 'afterany:$id' 'afterok:$id'
+  mut c01 '-J gbxslab --no' '-J gbxslab --dependency=afterany:436457 --no'
   mut c01 ' --no-requeue' ''
   mut c01 '-t "$LIMIT" --export' '-t 1-00:00:00 --export'
   mut c01 'W=$HOME/work/gbxslab_tools;' 'W=$HOME/work/wt_gbsep;'
@@ -184,7 +182,7 @@ if [ "${1:-}" = --mutate ]; then
   mut c03 '[ "$part" = rtx3090 ] || continue' 'true'
   mut c03 'PENDING) WAITS="$WAITS $name($id)"; continue;;' ''
   mut c03 ' COMPLETING) continue;;' ''
-  mut c03 "printf '%s\\n' \"\$id\" | grep -qxE '[0-9]+(_[0-9]+)?' ||" 'true ||'
+  mut c03 'RUNS="$RUNS $name($id)"' ''
   mut c04 'gbxslab*) stop' 'nomatch*) stop'
   mut c05 '[ -z "$OLD" ] || stop' 'true || stop'
   mut c06 'stop "squeue 조회 실패 — 큐를 못 본다"' 'true'
