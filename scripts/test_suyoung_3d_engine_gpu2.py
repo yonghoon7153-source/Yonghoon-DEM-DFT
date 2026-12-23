@@ -6,11 +6,11 @@ No cluster and no GPU: a small stand-in for Slurm (below, SLURM) that really sta
   Blocks      the finished blocks are what the generator makes, keep the rules, name the files of the fixed commit
   Paste       a block in an empty home: writes, checks, submits nothing; damaged paste, wrong versions, full queue, no card, no room: nothing is submitted
   Runner      with a stand-in for the engine: cut and gone on, ended without a word, more room, step limit, failure, what is not started after a failure, another plan in
-              the folder, what is packed
+              the folder, what is packed; precise arithmetic asked for and not got; a gate that is met, not met, broken, and not asked twice
   Judge       made-up returns of the real plans: every line met, every line missed, incomplete and foreign returns refused
   Commands    (needs Taichi) every command of the real plans is understood by the program it is for
   EndToEnd    (slow, needs Taichi) both blocks at tiny size on one processor thread, pasted, submitted, cut again and again, gone on, collected, judged; the beds that
-              were cut have the same numbers, bit for bit, as beds that ran through
+              were cut have the same numbers, bit for bit, as beds that ran through; in block 2 one job meets a made-up bad momentum at its gate
 
   python scripts/test_suyoung_3d_engine_gpu2.py                 all but the slow part (Taichi parts only where Taichi is installed)
   python scripts/test_suyoung_3d_engine_gpu2.py --slow          all, about 25 minutes.  GPU2_TEST_PYTHON = interpreter with the versions of the cluster (else this one)
@@ -271,7 +271,9 @@ class Blocks(Temp):
         a = mk.code_tgz()
         self.assertEqual(a, mk.code_tgz())
         with tarfile.open(fileobj=io.BytesIO(a), mode="r:gz") as tf:
-            self.assertEqual({m.name: hashlib.sha256(tf.extractfile(m).read()).hexdigest() for m in tf}, mk.CODE)
+            self.assertEqual({m.name: hashlib.sha256(tf.extractfile(m).read()).hexdigest() for m in tf}, mk.code_of(2))
+        self.assertEqual(mk.code_of(1), mk.CODE)
+        self.assertEqual({**mk.CODE, **mk.code_of(2)}, mk.code_of(2))                                          # one tar file serves both blocks
         with self.assertRaises(Exception):
             jd.Return(io.BytesIO(a))
 
@@ -287,7 +289,6 @@ class Blocks(Temp):
         self.assertEqual((opt["num_base_open"]["--damp-unload"], opt["num_base_open0"]["--damp-unload"]), ("0.05", "0"))
         self.assertEqual(p2["items"]["num_base_open0"]["opens"], "num_base")
         self.assertEqual([opt[f"v3_{q}_84"]["--cells"] for q in ("two", "one")], ["84", "84"])
-        self.assertEqual(p2["lanes"], dict(base=["num_base", "num_base_open", "num_base_open0", "springback"], again=["num_again"], renumber=["num_renumber"], shake=["num_shake"]))
         same = lambda q: [a for a in p2["items"][q]["args"]]
         self.assertEqual(same("num_base"), same("num_again"))
         self.assertEqual(same("num_renumber"), same("num_base") + ["--renumber", "1"])
@@ -297,12 +298,61 @@ class Blocks(Temp):
             self.assertFalse(p["physics_result"])
             self.assertIn("DEVELOPMENT_DATA_ONLY", p["label"])
 
+    def test_the_plan_of_block_1_is_the_one_that_ran(self):
+        """Job 436469 ran it on 2026-12-23; its return can be judged as long as this stays."""
+        ran = json.loads((ROOT / "docs/data/suyoung_3d_gpu2_b1_436469_20261223/small/plan.json").read_text())
+        self.assertEqual(mk.plan(1), ran)
+
+    def test_block_2_asks_at_a_gate_and_computes_precisely(self):
+        p = mk.plan(2)
+        self.assertEqual(p["lanes"], dict(base=["gate_v0_base", "gate_v2", "gate_v3", "gate_small", "num_base", "num_base_open", "num_base_open0", "springback"], again=["gate_v0_again", "num_again"],
+                                          renumber=["gate_v0_renumber", "num_renumber"], shake=["gate_v0_shake", "num_shake"]))
+        self.assertEqual({name: q["env"] for name, q in p["items"].items()}, {name: dict(TI_FAST_MATH="0") for name in p["items"]})
+        self.assertEqual([name for name, q in p["items"].items() if q.get("gate")], [name for name in p["items"] if name.startswith("gate_")])
+        self.assertTrue(all(q["kind"] == "bed" or name == "springback" for name, q in p["items"].items() if not q.get("gate")))
+        asked = lambda q: (q["script"], q["args"])
+        one = mk.plan(1)["items"]
+        for lane in p["lanes"]:
+            self.assertEqual(asked(p["items"][f"gate_v0_{lane}"]), asked(one["v0"]))                         # the same problems as in block 1, word for word
+        self.assertEqual([asked(p["items"][q]) for q in ("gate_v2", "gate_v3", "gate_small")], [asked(one[q]) for q in ("v2", "v3_two_24", "v7_base")])
+        self.assertEqual(p["code"]["files"], {**mk.CODE, p["items"]["gate_small"]["cpu_file"]: "52e9e7c4929cb7c0f0d00b8ec6d5d41e34a6e60c7da6e6819def6d7772315eb1"})
+        for tiny in (False, True):                                                                            # the trial asks at the same gates by the same lines
+            self.assertEqual([(name, q.get("gate"), q.get("env")) for name, q in mk.plan(2, tiny)["items"].items()], [(name, q.get("gate"), q.get("env")) for name, q in p["items"].items()])
+
+    def test_what_block_2_computes_has_not_changed(self):
+        """Fingerprint of the items of block 2 before block 1 ran.  New: the gates, and with which arithmetic."""
+        beds = {name: {k: v for k, v in q.items() if k not in ("env", "about_steps")} for name, q in mk.plan(2)["items"].items() if not q.get("gate")}
+        self.assertEqual(hashlib.sha256(json.dumps(beds, sort_keys=True).encode()).hexdigest(), "bfdd1f2d021e5cb3c0dd529f203792bd373bd0236a9eedae40b1139ec9b91619")
+
+    def test_the_block_says_what_block_1_missed(self):
+        ran = json.loads((ROOT / "docs/data/suyoung_3d_gpu2_b1_436469_20261223/judge_b1.json").read_text())
+        missed = [q for q in ran["rows"] if q["met"] is False]
+        self.assertEqual([q["item"] for q in missed], ["V0 운동량의 변화"])
+        for words in ("13 개 가운데 12 개", "운동량", "5.2e-05", "1e-05", "정밀한 셈"):
+            self.assertIn(words, mk.BLOCK_1_SAID)
+        self.assertIn(missed[0]["value"].split()[0], mk.BLOCK_1_SAID)
+        text = real_blocks()[2]
+        self.assertGreaterEqual(text.count(mk.BLOCK_1_SAID), 2)                                               # at the top of the block, and on the screen of the tool
+        self.assertNotIn("block1-passed", text)                                                              # it did not pass every line
+        self.assertNotIn("block1-passed", (mk.FOLDER / "run.md").read_text(encoding="utf-8"))
+
+    def test_documents_name_the_blocks_and_the_times(self):
+        run, plan = ((mk.FOLDER / q).read_text(encoding="utf-8") for q in ("run.md", "plan.md"))
+        self.assertIn(hashlib.md5(real_blocks()[2].encode()).hexdigest(), run)
+        for words in ("48.7 ms", "2.7 시간", "TI_FAST_MATH=0", "[추정]"):
+            self.assertIn(words, plan)
+        self.assertIn("2.7 시간", run)
+        self.assertIn("5.2 × 10⁻⁵", plan)
+        self.assertIn("선은 옮기지 않는다", plan)
+
     def test_the_lines_are_those_of_the_plan(self):
         """The numbers of the judge stand in plan.md as well; nobody can move one alone."""
         text = (mk.FOLDER / "plan.md").read_text(encoding="utf-8")
         for words in ("10⁻⁵", "0.02 칸", "1 %", "5 %", "95 %", "< 0.01", "< 0.05", "1.47 %", "3.75 %", "0.1 MPa", "3 배 안", "DEVELOPMENT_DATA_ONLY", "physics_result: false"):
             self.assertIn(words, text)
         self.assertEqual(jd.LINES, dict(momentum=1e-5, shape_cells=0.02, block_stress=0.01, sphere_force=0.05, work_back=0.95, settled_solid=0.01, settled_share=0.05, gpu_cpu_mpa=0.1))
+        self.assertEqual({k: jd.LINES[k] for k in rn.LINES}, rn.LINES)                                        # the gate asks with the numbers of the judge
+        self.assertEqual(set(jd.LINES) - set(rn.LINES), {"settled_solid", "settled_share"})
         self.assertEqual(jd.BY_LUCK, 3.0)
         out = mk.ROOT / mk.ENGINE_DIR / "known_solutions" / "out"
         for name, worst in (("two", "1.47 %"), ("one", "3.75 %")):
@@ -330,15 +380,16 @@ class Paste(Temp):
             run = c.home / mk.RUN_FOLDER[stage]
             for name, text in mk.files(stage).items():
                 self.assertEqual((run / name).read_text(encoding="utf-8"), text, name)
-            for name, want in mk.CODE.items():
+            for name, want in mk.code_of(stage).items():
                 self.assertEqual(hashlib.sha256((run / "code" / name).read_bytes()).hexdigest(), want)
-            self.assertEqual(len(c.calls("curl")), len(mk.CODE))
+            self.assertEqual(len(c.calls("curl")), len(mk.code_of(stage)))
+            self.assertEqual(mk.BLOCK_1_SAID in r.stdout, stage == 2)
             self.assertEqual(c.calls("sbatch"), [])
             self.assertNotIn(str(c.home), r.stdout)                                          # no name of the machine on the screen
             self.assertNotIn("acct1234", r.stdout)
             r = c.paste(with_repository(real_blocks()[stage]))                               # once more: the code is there already
             self.assertIn("✅ 점검 모두 통과", r.stdout)
-            self.assertEqual(len(c.calls("curl")), len(mk.CODE))
+            self.assertEqual(len(c.calls("curl")), len(mk.code_of(stage)))
 
     def test_paste_into_a_terminal(self):
         """As it is really done: the text goes into an interactive shell with line editing and history, through a terminal."""
@@ -430,15 +481,21 @@ class Paste(Temp):
         c = self.ready(2)
         r = c.tool(2, "start")
         self.assertEqual((r.returncode, c.calls("sbatch")), (2, []))
-        self.assertIn("블록 1 의 결과를 세션이 읽고", r.stdout)
-        r = c.tool(2, "start --block1-passed", FAKE_SQUEUE_MORE="x|other|RUNNING|rtx3090-5|20|1|gres/gpu:rtx3090:2")
+        self.assertIn("--block1-seen", r.stdout)
+        self.assertIn(mk.BLOCK_1_SAID, r.stdout)
+        self.assertEqual(c.tool(2, "start --block1-passed").returncode, 2)                                     # the word of before block 1 ran
+        r = c.tool(2, "start --block1-seen", FAKE_SQUEUE_MORE="x|other|RUNNING|rtx3090-5|20|1|gres/gpu:rtx3090:2")
         self.assertIn("계정 GPU 자리 없음", r.stdout)                                            # four at once do not fit; two do
-        r = c.tool(2, "start --block1-passed base shake", FAKE_SQUEUE_MORE="x|other|RUNNING|rtx3090-5|20|1|gres/gpu:rtx3090:2")
+        r = c.tool(2, "start --block1-seen base shake", FAKE_SQUEUE_MORE="x|other|RUNNING|rtx3090-5|20|1|gres/gpu:rtx3090:2")
         self.assertEqual([q.split()[-3:] for q in c.calls("sbatch")], [["--job-name=eng2b_base", "gpu2_job.sh", "base"], ["--job-name=eng2b_shake", "gpu2_job.sh", "shake"]], r.stdout)
-        r = c.tool(2, "start --block1-passed")
+        r = c.tool(2, "start --block1-seen")
         self.assertEqual([q.split()[-1] for q in c.calls("sbatch")], ["base", "shake", "again", "renumber"])
+        said = c.tool(2, "status").stdout
+        for lane in mk.plan(2)["lanes"]:
+            self.assertRegex(said, rf"(?m)^  {lane} +– 아직")                                                    # the gates, one line each, before anything else of the runner
+        self.assertIn("2.7 시간", said)
         self.assertIn("--time=24:00:00", (c.d / "spool_990001.sh").read_text())
-        self.assertEqual(c.tool(2, "start --block1-passed nonsense").returncode, 2)
+        self.assertEqual(c.tool(2, "start --block1-seen nonsense").returncode, 2)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -454,6 +511,10 @@ class Engine:
     def run(self, n, v=0.0):
         time.sleep(float(os.environ.get("STEP_S", "0.002"))); self.steps += n
 class bed: pass
+def start(arch="cpu", threads=None, gpu_mem_gb=None): pass
+class RunFiles:
+    def __init__(self, rec): self.rec = rec
+    def begin(self, head, entry): self.rec["parts"].append(entry); return entry
 def bed_from_packing(**k): return k
 def run_bed(b, out, engine_options=None, **k): return dict(b, options=engine_options, **k)
 def main(argv):
@@ -462,10 +523,11 @@ def main(argv):
     ap.add_argument("--frames", type=int, default=30); ap.add_argument("--list-fraction", type=float, default=1.0); ap.add_argument("--colours", type=int, nargs=2, default=[4, 9]); ap.add_argument("--stop-after", default="hold")
     a = ap.parse_args(argv)
     came = []; signal.signal(signal.SIGTERM, lambda n, _: came.append(n))
+    start(a.arch)
     d = Path(a.out); r = d / f"{a.name}.json"
     rec = json.loads(r.read_text()) if r.exists() else dict(parts=[])
     if rec["parts"] and not a.resume: print("RUN_EXISTS", file=sys.stderr); return 2
-    n = len(rec["parts"]) + 1; me = dict(part=n, frames=f"{a.name}.part{n}.frames.jsonl", status="RUNNING", used_to_step=None); rec["parts"].append(me)
+    n = len(rec["parts"]) + 1; me = RunFiles(rec).begin({}, dict(part=n, frames=f"{a.name}.part{n}.frames.jsonl", status="RUNNING", used_to_step=None))
     sim = Engine(); state = json.loads(Path(a.resume).read_text()) if a.resume else dict(done=0)
     done = state["done"] if a.stop_after == state.get("phase", a.stop_after) else 0
     if a.colours[1] < state.get("colours", 0): print("STATE_WITH_MORE_COLOURS", file=sys.stderr); return 2
@@ -488,6 +550,30 @@ def main(argv):
 '''
 
 
+FLIGHT = '''
+"""Stand-in for V0: the numbers it is told to have."""
+import argparse, os, common
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--arch"); ap.add_argument("--out"); a = ap.parse_args()
+    eng = common.engine(); eng.start(a.arch); eng.Engine().run(20)
+    if os.environ.get("BREAKS"): raise RuntimeError("made up")
+    common.write("v0_flight", a.out, {}, {}, dict(momentum_change=float(os.environ.get("MOMENTUM", "1.1e-6")), shape_cells=0.0128), {})
+'''
+SMALL_BED = '''
+"""Stand-in for the small bed: the committed table of the processor, a little louder, or cut short."""
+import argparse, os, common
+from pathlib import Path
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--arch"); ap.add_argument("--out"); ap.add_argument("--run"); a = ap.parse_args()
+    eng = common.engine(); eng.start(a.arch); eng.Engine().run(20)
+    rows = (Path(__file__).parent / "out/small.csv").read_text().splitlines()
+    more = float(os.environ.get("LOUDER", "0"))
+    body = [",".join([q.split(",")[0], repr(float(q.split(",")[1]) + more), *q.split(",")[2:]]) for q in rows[2:]][:int(os.environ.get("FRAMES", "360"))]
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    (Path(a.out) / "v7_base.csv").write_text("\\n".join(rows[:2] + body) + "\\n")
+'''
+
+
 class Runner(Temp):
     """Everything of the runner but the engine."""
 
@@ -498,7 +584,13 @@ class Runner(Temp):
         (self.run_ / "logs").mkdir()
         shutil.copy(HERE / "suyoung_3d_engine_gpu2_run.py", self.run_ / "gpu2_run.py")
         (self.run_ / "code/scripts/suyoung_3d_engine_v2.py").write_text(STAND_IN)
-        (self.run_ / "code/scripts/taichi.py").write_text("import types\ncfg = types.SimpleNamespace(arch='Arch.x64')\n")
+        (self.run_ / "code/scripts/taichi.py").write_text("import os, types\ncfg = types.SimpleNamespace(arch='Arch.x64', fast_math=os.environ.get('TI_FAST_MATH') != '0' or bool(os.environ.get('STUBBORN')))\n")
+        known = self.run_ / "code" / mk.ENGINE_DIR / "known_solutions"
+        (known / "out").mkdir(parents=True)
+        shutil.copy(ROOT / mk.ENGINE_DIR / "known_solutions/common.py", known)
+        shutil.copy(ROOT / mk.ENGINE_DIR / "known_solutions/out/v7_base_pair-local_gap_wall-local_gap.csv", known / "out/small.csv")
+        (known / "v0_flight.py").write_text(FLIGHT)
+        (known / "v7_numbering.py").write_text(SMALL_BED)
         self.go = "import sys; sys.path.insert(0, '.'); import gpu2_run as g; g.door = lambda p, lane: []; sys.exit(g.main(sys.argv[1:]))"
 
     def plan(self, lanes, **items):
@@ -640,6 +732,120 @@ class Runner(Temp):
         p = json.loads((self.run_ / "plan.json").read_text())
         self.assertEqual(rn.blocked(p, dict(broken1="DONE", one="DONE", broken2="FAILED", two="NEW", broken3="FAILED", after3="NEW", three="NEW")), ["two", "after3"])
 
+    PRECISE = dict(TI_FAST_MATH="0")
+    GATE = dict(kind="problem", script="v0_flight.py", args=[], gate=True, env=PRECISE)
+
+    def test_the_child_says_which_arithmetic_it_has(self):
+        """Asked for per item, looked up in the child after Taichi has started, written into clock, receipt and ledger."""
+        self.plan(dict(x=["one", "two", "ball"]), one=dict(env=self.PRECISE), ball=dict(self.GATE, gate=False))
+        self.assertEqual(self.call("job", "x")[0], 0)
+        read = lambda q: json.loads((self.run_ / "out" / q).read_text())
+        self.assertEqual([read(f"clock/{q}.1.json")["fast_math"] for q in ("one", "two", "ball")], [False, True, False])
+        self.assertEqual([read(f"beds/{q}.json")["parts"][0]["fast_math"] for q in ("one", "two")], [False, True])
+        self.assertIs(read("ball/v0_flight.json")["fast_math"], False)
+        self.assertEqual([self.item(q)["fast_math"] for q in ("one", "two", "ball")], [False, True, False])
+
+    def test_precise_arithmetic_asked_for_and_not_got(self):
+        self.plan(dict(x=["one", "ball", "two"]), one=dict(env=self.PRECISE), ball=dict(self.GATE, gate=False))
+        code, said = self.call("job", "x", STUBBORN="1")
+        self.assertEqual(code, 1, said)
+        self.assertEqual([self.item(q)["status"] for q in ("one", "ball", "two")], ["FAILED", "FAILED", "DONE"])
+        for q in ("one", "ball"):
+            self.assertIn("OTHER_ARITHMETIC", self.item(q)["why"])
+        self.assertEqual(json.loads((self.run_ / "out/clock/one.1.json").read_text())["steps"], 0)             # it stopped before its first step
+        self.assertFalse((self.run_ / "out/beds/one.json").exists())
+        self.assertFalse((self.run_ / "out/ball/v0_flight.json").exists())
+
+    def lanes_with_gates(self):
+        self.plan(dict(x=["gate", "one"], y=["gate_y", "two"]), gate=self.GATE, gate_y=self.GATE, one=dict(env=self.PRECISE, args=["--frames", "150"]), two=dict(env=self.PRECISE))
+
+    def test_a_gate_that_is_met_is_not_asked_again(self):
+        self.lanes_with_gates()
+        self.assertRegex(self.call("status")[1], r"(?m)^  x +– 아직")
+        p, t0 = self.start("job", "x", STEP_S="0.02"), time.time()
+        while time.time() - t0 < 30 and not list((self.run_ / "out/beds").glob("one.part1.frames.jsonl")):
+            time.sleep(0.02)
+        p.terminate()
+        p.communicate(timeout=60)
+        self.assertEqual((p.returncode, self.item("gate")["status"], self.item("one")["status"]), (rn.CUT, "DONE", "CUT"))
+        self.assertEqual([(q["item"], q["met"]) for q in self.item("gate")["lines"]], [("V0 운동량의 변화", True), ("V0 모양의 변화", True)])
+        said = self.call("status")[1]
+        self.assertRegex(said, r"(?m)^  x +✅ 넘음 .*운동량의 변화 1\.1e-06")
+        self.assertIn("정밀한 셈", said)
+        code, said = self.call("job", "x")                                                                    # goes on: the bed, not the gate
+        self.assertEqual((code, self.item("one")["status"], len(self.item("gate")["attempts"])), (0, "DONE", 1), said)
+        self.assertEqual([f["steps"] for f in self.frames("one")], list(range(1, 151)))
+
+        rec = self.item("gate")                                                                               # met, but with another arithmetic than the one asked for now
+        (self.run_ / "out/items/gate.json").write_text(json.dumps(dict(rec, fast_math=True)))
+        self.assertEqual(self.call("lanes")[1].split("\n")[0], "x y")
+        self.assertEqual(self.call("job", "x")[0], 0)
+        self.assertEqual((len(self.item("gate")["attempts"]), self.item("gate")["fast_math"], len(self.item("one")["attempts"])), (2, False, 2))
+
+    def test_a_job_cut_at_its_gate_asks_there_again(self):
+        self.lanes_with_gates()
+        with mock.patch.multiple(rn, RUN=self.run_, OUT=self.run_ / "out", BEDS=self.run_ / "out/beds"):
+            rn.note(dict(rn.ledger("gate"), status="CUT", attempts=[dict(cut=True, seconds=1.0)]))
+        self.assertEqual(self.call("job", "x")[0], 0)
+        self.assertEqual((self.item("gate")["status"], len(self.item("gate")["attempts"]), self.item("one")["status"]), ("DONE", 2, "DONE"))
+
+    def test_a_gate_that_is_not_met_closes_its_lane(self):
+        for bad in ("5.2e-5", "nan"):
+            shutil.rmtree(self.run_ / "out", ignore_errors=True)
+            self.lanes_with_gates()
+            code, said = self.call("job", "x", MOMENTUM=bad)
+            self.assertEqual((code, self.item("gate")["status"]), (rn.SHUT, "NOT_MET"), said)
+            self.assertFalse((self.run_ / "out/items/one.json").exists())
+            self.assertFalse(list((self.run_ / "out/beds").glob("one*")))
+            self.assertEqual(json.loads((self.run_ / "out/lanes/x.json").read_text())["status"], "GATE_NOT_MET")
+            said = self.call("status")[1]
+            self.assertRegex(said, r"(?m)^  x +⛔ 못 넘음 .*운동량의 변화 " + ("5\\.2e-05" if bad == "5.2e-5" else "nan") + r".*1e-05.*등록 침대는 시작하지 않았다")
+            self.assertRegex(said, r"(?m)^  y +– 아직")
+            r = subprocess.run([sys.executable, "-B", "-c", self.go, "lanes"], cwd=self.run_, capture_output=True, text=True)
+            self.assertEqual(r.stdout, "y\n")                                                                 # closed is closed: the same line starts nothing there
+            self.assertIn("x: 문을 못 넘어 닫혀 있음", r.stderr)
+            self.assertEqual(self.call("job", "x")[0], rn.SHUT)
+            self.assertEqual(len(self.item("gate")["attempts"]), 1)
+        self.assertEqual(self.call("job", "y")[0], 0)                                                         # the other lane has a gate of its own
+        code, said = self.call("pack", "r.tgz")                                                               # that is a whole answer: it can come home
+        self.assertEqual(code, 0, said)
+        self.assertIn("문을 못 넘음: gate", said)
+        with tarfile.open(self.run_ / "r.tgz") as tf:
+            man = json.loads(tf.extractfile("MANIFEST.json").read())
+        self.assertEqual((man["complete"], man["not_met"], man["blocked"], man["failed"]), (True, ["gate"], ["one"], []))
+        self.assertEqual(self.call("lanes", "--retry")[1].split("\n")[0], "x")
+        self.assertEqual(self.call("job", "x", "--retry")[0], 0)
+        self.assertEqual([self.item(q)["status"] for q in ("gate", "one")], ["DONE", "DONE"])
+
+    def test_a_gate_that_breaks_down_closes_its_lane_too(self):
+        self.lanes_with_gates()
+        code, said = self.call("job", "x", BREAKS="1")
+        self.assertEqual((code, self.item("gate")["status"]), (rn.SHUT, "FAILED"), said)
+        self.assertFalse((self.run_ / "out/items/one.json").exists())
+        self.assertEqual(json.loads((self.run_ / "out/lanes/x.json").read_text())["status"], "GATE_BROKE_DOWN")
+        self.assertRegex(self.call("status")[1], r"(?m)^  x +⛔ .*스스로 멈춤.*등록 침대는 시작하지 않았다")
+        code, said = self.call("job", "y", STUBBORN="1")                                                      # fast arithmetic at a gate that asks for the precise one
+        self.assertEqual((code, self.item("gate_y")["status"]), (rn.SHUT, "FAILED"), said)
+        self.assertIn("OTHER_ARITHMETIC", self.item("gate_y")["why"])
+
+    def test_the_small_bed_at_the_gate(self):
+        """Against the committed table of the processor, by the line and the code of the judge; a bed that stopped early is no answer."""
+        gate = dict(self.GATE, script="v7_numbering.py", args=["--run", "base"], cpu_file=f"{mk.ENGINE_DIR}/known_solutions/out/small.csv")
+        for env, status, words in ((dict(), "DONE", "0 kPa"), (dict(LOUDER="9e-5"), "DONE", "90 kPa"), (dict(LOUDER="1.1e-4"), "NOT_MET", "110 kPa"), (dict(FRAMES="200"), "FAILED", "200 프레임에서 멈춤")):
+            shutil.rmtree(self.run_ / "out", ignore_errors=True)
+            self.plan(dict(x=["gate", "one"]), gate=gate)
+            code, said = self.call("job", "x", **env)
+            rec = self.item("gate")
+            self.assertEqual((code, rec["status"]), (0 if status == "DONE" else rn.SHUT, status), said)
+            self.assertIn(words, rec["lines"][0]["value"] if status == "DONE" else rec["why"])
+
+    def test_time_left(self):
+        words = "load step 100000 height 12.000 um lid 0.0120 floor 0.0110 GPa unsolved 0 painted 1 0.050 s/step"
+        self.assertAlmostEqual(rn.hours_left(words, 200000), 100000 * 0.050 / 3600)
+        for no in (words.replace("load", "hold"), words.replace("100000", "210000"), "[Taichi] Starting on arch=cuda", ""):
+            self.assertIsNone(rn.hours_left(no, 200000))
+        self.assertIsNone(rn.hours_left(words, None))
+
     def test_opening_from_the_same_state_twice(self):
         self.plan(dict(x=["num", "num_open", "num_open0"]), num_open=dict(name="num", after=["num"], args=["--stop-after", "unload"]), num_open0=dict(opens="num", after=["num"], args=["--stop-after", "unload"]))
         code, said = self.call("job", "x")
@@ -718,6 +924,24 @@ class Runner(Temp):
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+GATE_ITEMS = {"v0_flight.py": ["V0 운동량의 변화", "V0 모양의 변화"], "v2_block.py": ["V2 응력 (손으로 푼 해와의 가장 큰 차)"], "v7_numbering.py": ["작은 침대: GPU 와 CPU 의 뚜껑 압력 차"],
+              "v3_spheres.py": ["V3 공 둘 24 칸: 힘 ↔ 유한요소 (2 칸부터 가장 큰 차)", "V5 같은 공 둘을 눌렀다 떼기: 되돌아온 일"]}
+
+
+def gate_not_met(lane, momentum=5.2e-5):
+    """Change of a made-up return of block 2: the ball of this lane lost too much momentum, and nothing after it was started."""
+    def change(f):
+        gate, names = f"gate_v0_{lane}", mk.plan(2)["lanes"][lane]
+        f[f"out/{gate}/v0_flight.json"]["result"].update(momentum_change=momentum)
+        rec = f[f"out/items/{gate}.json"]
+        rec.update(status="NOT_MET", why="V0 운동량의 변화")
+        rec["lines"][0]["met"] = False
+        for name in names[names.index(gate) + 1:]:
+            for k in [k for k in f if re.match(rf"out/(items|clock|beds|logs)/{name}\.|out/{name}/", k)]:
+                del f[k]
+    return change
+
+
 def made_up_return(folder, stage, change=lambda f: None):
     """A return of the real plan with made-up numbers that meet every line.  change: last touch on the files {name: object or text} before they are packed."""
     p = mk.plan(stage)
@@ -731,14 +955,14 @@ def made_up_return(folder, stage, change=lambda f: None):
         f[f"out/logs/{name}.1.log"] = "Ran 54 tests in 200.1s\n\nOK (skipped=11)\n" if q["kind"] == "tests" else "done\n"
         opt = jd.options(q)
         if q["kind"] in ("problem", "bed"):
-            f[f"out/clock/{name}.1.json"] = dict(arch=arch, points=1000, steps=400, engine_s=1.0, median_s_per_step=0.0025)
+            f[f"out/clock/{name}.1.json"] = dict(arch=arch, points=1000, steps=400, engine_s=1.0, median_s_per_step=0.0025, **({} if stage == 1 else dict(fast_math=False)))
         if q["kind"] == "volume":
             f[f"out/{name}/{name}.json"] = dict(arch=arch, steps=int(q["args"][0]), drift_of_ln_det_f_per_yielding_step=-6.1e-7, spread_between_points=1e-7)
         elif q["kind"] == "springback":
             f[f"out/{name}/{name}.json"] = dict(opened={e: dict(springback_pct=s, damp_unload=c) for e, s, c in (("num_base", 12.0, 0.05), ("num_base_open0", 31.0, 0.0))})
         elif q["kind"] == "problem" and q["script"] == "v7_numbering.py":
             text = (ref / "v7_base_pair-local_gap_wall-local_gap.csv").read_text().splitlines()
-            shift = dict(base=0.0, again=3e-7, renumber1=2e-7, renumber2=1e-7, renumber3=2.5e-7, shake1=3.5e-7, shake2=2e-7, shake3=1e-7)[name[3:]]
+            shift = dict(base=0.0, again=3e-7, renumber1=2e-7, renumber2=1e-7, renumber3=2.5e-7, shake1=3.5e-7, shake2=2e-7, shake3=1e-7)[name[3:] if name.startswith("v7_") else "base"]
             rows = [r.split(",") for r in text[2:]]
             f[f"out/{name}/v7_{opt['--run']}_pair-local_gap_wall-local_gap.csv"] = "\n".join(text[:2] + [",".join([r[0], f"{float(r[1]) + 1e-7 + shift:.10g}", *r[2:]]) for r in rows]) + "\n"
         elif q["kind"] == "problem":
@@ -754,6 +978,9 @@ def made_up_return(folder, stage, change=lambda f: None):
             f[f"out/{name}/{d['problem']}.json"] = d
         elif q["kind"] == "bed":
             made_up_bed(f, p, name, q, opt, arch)
+        if q.get("gate"):                                                                                    # as the runner writes it
+            lines = [dict(item=i, line="", value="", met=True) for i in GATE_ITEMS[q["script"]]]
+            f[f"out/items/{name}.json"].update(fast_math=False, lines=lines)
     change(f)
     root = Path(folder) / f"made_up_{time.time_ns()}"
     for name, doc in f.items():
@@ -781,7 +1008,8 @@ def made_up_bed(f, p, name, q, opt, arch):
     load = [frame(20 * (i + 1), "load", 5.5 - 0.01 * i, 0.30 * (i / 299.0) ** 3 + wobble * math.sin(i)) for i in range(300)]
     hold = [frame(6000 + 20 * (i + 1), "hold", 2.51, 0.28) for i in range(5)]
     opened = [frame(6100 + 20 * (i + 1), "unload", 2.51 + 0.02 * i, max(0.0, 0.28 - 0.1 * i)) for i in range(6)]
-    part = lambda n, run, frames, status, ended: dict(v_wall=6.0 * float(opt["--mach"]), part=n, run=run, id=f"{run}{n}", frames=f"{run}.part{n}.frames.jsonl", status=status, arch=arch, settings=settings, used_to_step=frames[-1]["steps"], last_step=frames[-1]["steps"], schedule=dict(ended=ended, detached=ended == "unload"))
+    told = {} if p["stage"] == 1 else dict(fast_math=False)
+    part = lambda n, run, frames, status, ended: dict(told, v_wall=6.0 * float(opt["--mach"]), part=n, run=run, id=f"{run}{n}", frames=f"{run}.part{n}.frames.jsonl", status=status, arch=arch, settings=settings, used_to_step=frames[-1]["steps"], last_step=frames[-1]["steps"], schedule=dict(ended=ended, detached=ended == "unload"))
     text = lambda frames: "".join(json.dumps(q) + "\n" for q in frames)
     if name == "probe":
         parts, load = [part(1, engine_name, load[:10], "MAX_FRAMES", None)], load[:10]
@@ -846,9 +1074,80 @@ class Judge(Temp):
     def test_block_2_all_met(self):
         met, text, verdict = self.judged(2)
         lines = [q for q in met.values() if q is not None]
-        self.assertEqual(lines, [True], text)
+        self.assertEqual((len(lines), all(lines)), (13, True), text)                                          # 6 at the gate of the first job, 2 at each of the others, 1 numbering
+        self.assertIn("선 13 개 가운데 13 개를 넘었다", verdict)
+        for lane in ("base", "again", "renumber", "shake"):
+            self.assertIn(f"| 문 · {lane} | V0 운동량의 변화 · {lane} | ≤ 1e-05 | 2.5e-06 (CPU 2.5e-06) | 예 |", text)
+        self.assertIn("정밀한 셈", text.splitlines()[3])                                                       # with which arithmetic: at the top
         self.assertIn("감쇠 0.05 → 12.0 % · 감쇠 0 → 31.0 %", text)
         self.assertIn("0.8200 ↔ 옛 프로그램 0.7327", text)
+
+    def test_what_came_home_from_block_1(self):
+        """The shared lines over the recorded results of job 436469 give the recorded table, word for word."""
+        D = ROOT / "docs/data/suyoung_3d_gpu2_b1_436469_20261223"
+        rows, it, ref = {q["item"]: q for q in json.loads((D / "judge_b1.json").read_text())["rows"]}, mk.plan(1)["items"], ROOT / mk.ENGINE_DIR / "known_solutions/out"
+        for name, file in (("v0", "v0_flight"), ("v2", "v2_block_16c_wall-local_gap"), ("v3_two_24", "v3_two_24c_pair-local_gap_wall-local_gap_unload")):
+            got = rn.known_lines(it[name], json.loads((D / f"small/{file}.json").read_text())["result"], cpu=json.loads((ref / f"{it[name]['cpu']}.json").read_text())["result"])
+            for q in got:
+                self.assertEqual({k: rows[q["item"]][k] for k in ("item", "line", "value", "met")}, q)
+        self.assertEqual([q["met"] for q in rn.known_lines(it["v0"], json.loads((D / "small/v0_flight.json").read_text())["result"])], [False, True])
+
+    def test_the_gate_and_the_judge_ask_with_one_number(self):
+        q = dict(momentum_change=2.5e-6, shape_cells=0.0128)
+        self.assertTrue(all(k["met"] for k in rn.known_lines(mk.plan(2)["items"]["gate_v0_base"], q)))
+        with mock.patch.dict(rn.LINES, momentum=1e-6):                                                        # moved in one place, moved in both
+            self.assertFalse(rn.known_lines(mk.plan(2)["items"]["gate_v0_base"], q)[0]["met"])
+            self.assertFalse(self.judged(1)[0]["V0 운동량의 변화"])
+
+    def test_a_gate_that_was_not_met(self):
+        met, text, verdict = self.judged(2, gate_not_met("again"))
+        self.assertIs(met["V0 운동량의 변화 · again"], False)
+        self.assertEqual([k for k, v in met.items() if v is False], ["V0 운동량의 변화 · again"])
+        self.assertIn("again: 문을 못 넘어 등록 침대를 시작하지 않았다", text)
+        self.assertNotIn("번호만 바꾼 짝", text)                                                                # there are no four beds to compare
+        self.assertIn("| num_base (", text)                                                                   # what did run is shown
+        met, text, _ = self.judged(2, gate_not_met("base"))
+        self.assertIs(met["V0 운동량의 변화 · base"], False)
+        self.assertNotIn("V2 응력", " ".join(met))                                                             # the rest of that gate was not asked either
+
+        def broke_down(f):
+            gate_not_met("shake")(f)
+            f["out/items/gate_v0_shake.json"].update(status="FAILED", why="RuntimeError: made up")
+            f["out/items/gate_v0_shake.json"].pop("lines")
+            del f["out/gate_v0_shake/v0_flight.json"]
+        met, text, _ = self.judged(2, broke_down)
+        self.assertIn("기술 실패: RuntimeError: made up", text)
+        self.assertIn("shake: 문의 시험이 스스로 멈춰 등록 침대를 시작하지 않았다", text)
+
+    def test_the_gate_must_agree_with_the_judge(self):
+        """A bed that ran although its ball was too slow, or a verdict of the runner that the numbers do not bear out: not judged."""
+        def slow(f):
+            f["out/gate_v0_shake/v0_flight.json"]["result"].update(momentum_change=5.2e-5)
+        self.refused(2, slow, "GATE_DIFFERS: gate_v0_shake")
+
+        def closed_for_nothing(f):
+            gate_not_met("again", momentum=2e-6)(f)
+        self.refused(2, closed_for_nothing, "GATE_DIFFERS: gate_v0_again")
+
+    def test_the_arithmetic_is_told_and_never_mixed(self):
+        self.assertIn("적지 않았다", self.judged(1)[1].splitlines()[3])                                          # the runner of block 1 did not write it yet
+        self.refused(2, lambda f: f["out/clock/num_again.1.json"].update(fast_math=True), "OTHER_ARITHMETIC: num_again")
+        self.refused(2, lambda f: f["out/clock/gate_v0_base.1.json"].update(fast_math=True), "OTHER_ARITHMETIC: gate_v0_base")
+        self.refused(2, lambda f: f["out/clock/num_again.1.json"].pop("fast_math"), "OTHER_ARITHMETIC: num_again")
+        self.refused(2, lambda f: f["out/beds/num_shake.json"]["parts"][0].update(fast_math=True), "OTHER_ARITHMETIC: num_shake")
+
+        def all_told(f, but=()):
+            for k in f:
+                if k.startswith("out/clock/"):
+                    f[k]["fast_math"] = k.split("/")[2].split(".")[0] not in but
+                elif re.fullmatch(r"out/beds/\w+\.json", k):
+                    for q in f[k]["parts"]:
+                        q["fast_math"] = k.split("/")[2].split(".")[0] not in but
+        met, text, _ = self.judged(1, all_told)
+        self.assertIn("빠른 셈", text.splitlines()[3])
+        for one in ("v7_renumber2", "new12", "old08", "new08_slow"):                                           # two beds made with different ones are not compared
+            self.refused(1, lambda f: all_told(f, but=(one,)), "DIFFERENT_ARITHMETIC")
+        self.assertIn("셈이 섞여", self.judged(1, lambda f: all_told(f, but=("v3_one_84",)))[1].splitlines()[3])     # not compared with anything: told
 
     def test_every_line_can_be_missed(self):
         def result(name, **new):
@@ -898,7 +1197,7 @@ class Judge(Temp):
             k = "out/beds/num_renumber.part1.frames.jsonl"
             f[k] = "".join(json.dumps(dict(q, p_lid_gpa=q["p_lid_gpa"] + 1e-4)) + "\n" for q in map(json.loads, f[k].splitlines()))
         met, text, _ = self.judged(2, numbers_matter)
-        self.assertEqual([m for m in met.values() if m is not None], [False])
+        self.assertEqual([k for k, m in met.items() if m is False], ["번호만 바꾼 짝 (뚜껑 압력 차의 평균 제곱근)"])
         self.assertIn("운으로 보기 어렵다", text)
 
     def test_a_failure_is_told_not_refused(self):
@@ -1052,6 +1351,28 @@ class Commands(Temp):
         self.assertEqual((seen["num_base_open"]["run"]["damp_unload"], seen["num_base_open0"]["run"]["damp_unload"], seen["num_base_open"]["run"]["stop_after"]), (0.05, 0.0, "unload"))
         self.assertEqual((seen["new16"]["make"]["cells_per_d_se"], seen["new16"]["make"]["lx_um"], seen["new08_slow"]["run"]["platen_mach"], seen["probe"]["run"]["max_frames"]), (16, 4.0, 0.00125, 10))
         self.assertEqual(seen["v3_two_84"], ("cuda", 1, 4.0))
+        self.assertEqual({seen[q][0] for q in seen if q.startswith("gate_")}, {"cuda"})
+        self.assertEqual(len([q for q in seen if q.startswith("gate_")]), 7)
+
+    def test_the_real_taichi_obeys_or_the_run_stops(self):
+        """TI_FAST_MATH=0 reaches Taichi and the receipt of the engine; a Taichi that computes fast all the same stops the run before its first step."""
+        run = self.d / "run"
+        (run / "code").mkdir(parents=True)
+        (run / "code/scripts").symlink_to(HERE)
+        shutil.copy(HERE / "suyoung_3d_engine_gpu2_run.py", run / "gpu2_run.py")
+        bed = ["bed", "--clock", "clock.json", "--", "RUN", "--name", "b", "--arch", "cpu", *mk.plan(2, tiny=True)["items"]["num_again"]["args"], "--list-fraction", "3", "--max-frames", "1"]
+        stubborn = "import sys, taichi as ti; i = ti.init; ti.init = lambda **k: i(**k, fast_math=True); sys.path.insert(0, '.'); import gpu2_run as g; sys.argv[0] = 'gpu2_run.py'; sys.exit(g.main(sys.argv[1:]))"
+        for out, start, env, told in (("precise", ["gpu2_run.py"], dict(TI_FAST_MATH="0"), False), ("as_it_is", ["gpu2_run.py"], {}, True), ("stubborn", ["-c", stubborn], dict(TI_FAST_MATH="0"), None)):
+            env = dict({k: v for k, v in os.environ.items() if k != "TI_FAST_MATH"}, TI_OFFLINE_CACHE_FILE_PATH=str(self.d / "cache"), **env)
+            r = subprocess.run([sys.executable, "-B", *start, *bed, "--out", out], cwd=run, env=env, capture_output=True, text=True, timeout=600)
+            if told is None:
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("OTHER_ARITHMETIC", r.stderr)
+                self.assertFalse((run / out).exists())
+            else:
+                self.assertEqual(r.returncode, 0, r.stdout[-800:] + r.stderr[-800:])
+                self.assertIs(json.loads((run / out / "b.json").read_text())["parts"][0]["fast_math"], told)
+                self.assertIs(json.loads((run / "clock.json").read_text())["fast_math"], told)
 
     def test_the_beds_are_those_of_the_plan(self):
         import suyoung_3d_engine_v2 as eng
@@ -1083,6 +1404,21 @@ def same_as_in_one_go(test, back, ref, name):
             + (f", but for the {len(of_a_step)} counts of a last step in {cut} frame(s) that a part ended with" if cut else ""))
 
 
+BAD_MOMENTUM = '''
+"""Only in the trial: after the ball of the lane named in FAKE_BAD_MOMENTUM has flown, its result gets the momentum that block 1 measured on the card."""
+import atexit, json, os, sys
+from pathlib import Path
+def spoil():
+    f = Path("out") / f"gate_v0_{os.environ['FAKE_BAD_MOMENTUM']}" / "v0_flight.json"
+    if "v0_flight.py" in sys.argv + getattr(sys, "orig_argv", []) and f"out/gate_v0_{os.environ['FAKE_BAD_MOMENTUM']}" in getattr(sys, "orig_argv", []) and f.is_file():
+        d = json.loads(f.read_text())
+        d["result"]["momentum_change"] = 5.2421859808851035e-05
+        f.write_text(json.dumps(d))
+if os.environ.get("FAKE_BAD_MOMENTUM"):
+    atexit.register(spoil)
+'''
+
+
 @unittest.skipUnless(SLOW and WITH_TAICHI, "slow part (--slow), needs Taichi")
 class EndToEnd(Temp):
     """The whole way at tiny size.  The numbers mean nothing; that they come back, whole and the same, is what is tested."""
@@ -1101,6 +1437,9 @@ class EndToEnd(Temp):
         self.patch.start()
         self.addCleanup(self.patch.stop)
         self.c = Cluster(self.d / "home", shim, FAKE_SLURM_RUNS="1", FAKE_SEATS="2")
+        (self.d / "made_up").mkdir()
+        (self.d / "made_up/sitecustomize.py").write_text(BAD_MOMENTUM)
+        self.c.env["PYTHONPATH"] = str(self.d / "made_up")
         self.addCleanup(self.stop_all)
         self.said = []
 
@@ -1114,14 +1453,14 @@ class EndToEnd(Temp):
         self.said.append(f"$ {what}\n{r.stdout}{r.stderr}")
         return r
 
-    def through(self, stage, go, limits):
+    def through(self, stage, go, limits, **env):
         """Pastes, submits, lets the time limit cut the jobs, submits again with the same line until nothing is left.  Returns how many times something was cut."""
         r = self.say(f"(block {stage} pasted)", self.c.paste(with_repository(mk.block(stage, tiny=True))))
         self.assertIn("✅ 점검 모두 통과", r.stdout, r.stdout + r.stderr)
         self.assertEqual(self.c.jobs(), {})
         for i, limit in enumerate(limits):
             to_all = dict(FAKE_SIGNAL_ALL="1") if i % 2 else {}                                                  # both ways a queue may send it
-            r = self.say(f"start{go}    (time limit {limit} s, SIGTERM {20} s before, to {'every process' if to_all else 'the batch shell'})", self.c.tool(stage, "start" + go, FAKE_LIMIT_S=str(limit), **to_all))
+            r = self.say(f"start{go}    (time limit {limit} s, SIGTERM {20} s before, to {'every process' if to_all else 'the batch shell'})", self.c.tool(stage, "start" + go, FAKE_LIMIT_S=str(limit), **to_all, **env))
             if "낼 것이 없음" in r.stdout:
                 break
             self.assertIn("✅ 냄", r.stdout, r.stdout + r.stderr)
@@ -1140,7 +1479,7 @@ class EndToEnd(Temp):
         for name in names:
             q = p["items"][name]
             cmd = [SERVER_PYTHON, "-B", str(run / "gpu2_run.py"), "bed", "--clock", str(self.d / "c.json"), *(["--old-rule"] if q.get("old_rule") else []), "--", "RUN", "--name", name, "--out", str(ref), "--arch", "cpu", *q["args"], "--list-fraction", "3"]
-            r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=900)
+            r = subprocess.run(cmd, env=dict(env, **q.get("env", {})), capture_output=True, text=True, timeout=900)
             self.assertEqual(r.returncode, 0, r.stdout[-800:] + r.stderr[-800:])
         back = jd.Return(run / f"gpu2_b{stage}_return.tgz", tiny=True)
         for name in names:
@@ -1181,7 +1520,7 @@ class EndToEnd(Temp):
             t, text, verdict, r = jd.report(tgz, ref, tiny=True)
         met = {q["item"]: q["met"] for q in t.rows}
         self.assertTrue(met["작은 침대: GPU 와 CPU 의 뚜껑 압력 차"], text)                                            # processor against processor: zero
-        self.assertIn("0 kPa ↔", next(q["value"] for q in t.rows if q["item"].startswith("작은 침대: GPU")))
+        self.assertTrue(next(q["value"] for q in t.rows if q["item"].startswith("작은 침대: GPU")).startswith("0 kPa ("), text)
         self.assertIn("값에 뜻이 없다", text)
         self.assertIn("작은 침대 (2.5 × 2.5 × 3 µm", text)
         with self.assertRaises(jd.Refused):                                                                             # never taken for a return of the cluster
@@ -1190,20 +1529,51 @@ class EndToEnd(Temp):
         self.finish(1, tgz, "--reference", ref)
 
     def test_block_2(self):
-        run, tgz, cuts = self.through(2, " --block1-passed", [50, 45, 55, 50, 60, 55] + [70] * 12)
+        """The ball of the job 'again' first gets the momentum of block 1: its gate stays shut, the others go through, and the return is whole and can be judged.
+        Then that gate is asked again."""
+        go = " --block1-seen"
+        run, tgz, cuts = self.through(2, go, [45, 330, 60, 55, 60, 55] + [70] * 12, FAKE_BAD_MOMENTUM="again")
         self.assertGreaterEqual(cuts, 3, "\n".join(self.said))
-        cut_beds = [q for q in ("num_base", "num_again", "num_renumber", "num_shake") if len(json.loads((run / f"out/items/{q}.json").read_text())["attempts"]) > 1]
+        item = lambda q: json.loads((run / f"out/items/{q}.json").read_text())
+        seen = "\n".join(self.said)
+        self.assertEqual(item("gate_v0_again")["status"], "NOT_MET")
+        self.assertRegex(seen, r"(?m)^  again +⛔ 못 넘음 .*운동량의 변화 5\.2e-05.*등록 침대는 시작하지 않았다")
+        self.assertRegex(seen, r"(?m)^  shake +✅ 넘음 ")
+        self.assertFalse(list((run / "out/beds").glob("num_again*")))
+        with mock.patch.object(jd.mk, "VERSIONS", self.versions):
+            t, text, verdict, _ = jd.report(tgz, tiny=True)
+        self.assertEqual([q["item"] for q in t.rows if q["met"] is False], ["V0 운동량의 변화 · again"], text)
+        self.assertIn("again: 문을 못 넘어 등록 침대를 시작하지 않았다", text)
+        self.say("judge (one gate not met)", subprocess.run([sys.executable, "-B", str(HERE / "suyoung_3d_engine_gpu2_judge.py"), str(tgz), "--tiny"], capture_output=True, text=True))
+        before = {q: len(item(q)["attempts"]) for q in ("gate_v0_base", "gate_v2", "gate_v3", "gate_small", "gate_v0_renumber", "gate_v0_shake")}
+
+        for i in range(6):                                                                                     # the same gate once more, now with the ball as it flies
+            r = self.say(f"start{go} again{' retry' if i == 0 else ''}    (without the made-up momentum)", self.c.tool(2, f"start{go} again{' retry' if i == 0 else ''}", FAKE_LIMIT_S="75"))
+            if "낼 것이 없음" in r.stdout:
+                break
+            self.c.wait()
+        self.say("status", self.c.tool(2, "status"))
+        self.assertEqual((item("gate_v0_again")["status"], item("num_again")["status"]), ("DONE", "DONE"), "\n".join(self.said))
+        self.assertEqual(self.say("collect", self.c.tool(2, "collect")).returncode, 0)
+
+        cut_beds = [q for q in ("num_base", "num_again", "num_renumber", "num_shake") if any(a.get("cut") for a in item(q)["attempts"])]
         self.assertTrue(cut_beds)
-        back = self.compare_with_an_uncut_run(run, cut_beds, 2)
+        for q, n in before.items():                                                                            # a gate that was met is not asked again when its job goes on
+            rec = item(q)
+            self.assertEqual((rec["status"], len(rec["attempts"]), [a.get("cut") for a in rec["attempts"]]), ("DONE", n, [True] * (n - 1) + [False]), q)
+        self.said.append(f"cut and gone on: beds {', '.join(cut_beds)}; times each gate was asked: {before} (more than once only where the cut came while it was asked)")
+        back = self.compare_with_an_uncut_run(run, ["num_base", "num_again", "num_renumber", "num_shake"], 2)
+        self.assertEqual({back.arithmetic(q) for q in back.items if q != "springback"}, {False})
         start = [next(q["used_to_step"] for q in reversed(back.receipt(name)["parts"]) if q["settings"]["damp_unload"] is None) for name in ("num_base_open", "num_base_open0")]
         self.assertEqual(start[0], start[1])                                                                            # both openings from the same end of the hold
-        more = {q: json.loads((run / f"out/items/{q}.json").read_text())["room"] for q in ("num_base", "num_again", "num_renumber", "num_shake")}
+        more = {q: item(q)["room"] for q in ("num_base", "num_again", "num_renumber", "num_shake")}
         self.assertTrue(all("list-fraction" in q for q in more.values()), more)                                          # the lists were too short on the way: stopped, given more, gone on, same numbers
         self.said.append(f"room given on the way: {more}")
         t, text, verdict, r = jd.report(tgz, tiny=True)
         self.assertIn("감쇠 0.05 →", text)
         self.assertIn("감쇠 0 →", text)
-        self.assertTrue(next(q["met"] for q in t.rows if q["item"].startswith("번호만 바꾼 짝")), text)                      # one thread: other numbers, same answer to the bit
+        self.assertEqual([q["item"] for q in t.rows if q["met"] is False], [], text)                                     # every gate, and the numbering: one thread, other numbers, same answer to the bit
+        self.assertIn("정밀한 셈", text.splitlines()[3])
         self.said.append(text)
         self.finish(2, tgz)
 
@@ -1223,7 +1593,7 @@ class EndToEnd(Temp):
                     return part
                 self.assertLess(time.time() - t0, 180, f"part {part}")
                 time.sleep(0.05)
-        r = self.say("start again", self.c.tool(2, "start --block1-passed again"))
+        r = self.say("start again", self.c.tool(2, "start --block1-seen again"))
         self.assertIn("✅ 냄", r.stdout, r.stdout + r.stderr)
         stopped = until(30)
         r = self.say("stop", self.c.tool(2, "stop"))
@@ -1231,7 +1601,7 @@ class EndToEnd(Temp):
         self.c.wait()
         rec = json.loads((beds / "num_again.json").read_text())
         self.assertEqual((rec["status"], rec["exit_code"]), ("ENDED_BY_SIGNAL: 15", 143))
-        self.say("start again", self.c.tool(2, "start --block1-passed again"))
+        self.say("start again", self.c.tool(2, "start --block1-seen again"))
         until(45, after=stopped)
         other = Cluster(self.d / "after_the_node_died", (self.c.home / "gpu-venv/bin/python").read_text(), FAKE_SLURM_RUNS="1")
         shutil.copytree(run, other.home / mk.RUN_FOLDER[2], ignore=shutil.ignore_patterns("*.tmp", "ticache"))
@@ -1240,7 +1610,7 @@ class EndToEnd(Temp):
         self.assertEqual(json.loads((dead / "beds/num_again.json").read_text())["status"], "RUNNING")
         r = self.say("status (after the node died)", other.tool(2, "status"))
         self.assertRegex(r.stdout, r"eng2b_again 없음")
-        self.say("start again (after the node died)", other.tool(2, "start --block1-passed again"))
+        self.say("start again (after the node died)", other.tool(2, "start --block1-seen again"))
         other.wait()
         self.assertEqual(json.loads((dead / "items/num_again.json").read_text())["status"], "DONE", "\n".join(self.said))
         parts = json.loads((dead / "beds/num_again.json").read_text())["parts"]
@@ -1250,6 +1620,7 @@ class EndToEnd(Temp):
             made = type("Made", (), dict(files={f"out/beds/{p.name}": p.read_bytes() for p in folder.glob("*.jsonl")}, receipt=lambda self, name: json.loads((folder / f"{name}.json").read_text())))()
             return jd.Return.frames(made, "num_again")
         self.assertEqual(frames(dead / "beds"), frames(beds))
+        self.assertEqual([len(json.loads((q / "items/gate_v0_again.json").read_text())["attempts"]) for q in (run / "out", dead)], [1, 1])       # met once in this folder: not asked again, there or here
         self.said.append(f"after the node died: {len(frames(beds))} frames, parts {[(q['status'].split(':')[0], q['used_to_step']) for q in parts]}: every number as in the run that went on")
         if KEEP:
             (self.d / "said.txt").write_text("\n".join(self.said), encoding="utf-8")
