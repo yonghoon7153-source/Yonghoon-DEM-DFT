@@ -1,0 +1,127 @@
+A. 정상 기록 17 — 모두 받아들여야 한다 (앞의 7 은 폴더 시험에도 쓴다)
+  complete: start_match 참 · options_binding 참 · 대조 1280 (관측 일치 1280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped: start_match 참 · options_binding 참 · 대조 1030 (관측 일치 1029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 121
+  no_call_row: start_match 참 · options_binding 참 · 대조 1280 (관측 일치 1279 · 미관측 1 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_no_call_partial: start_match 참 · options_binding 참 · 대조 1030 (관측 일치 1029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 1) · 돌려받지 못함 1 · 시작 안 함 121
+  rho_precondition: start_match 참 · options_binding 참 · 대조 1152 (관측 일치 1152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  last_wave_not_started: start_match 참 · options_binding 참 · 대조 1152 (관측 일치 1152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 128
+  first_wave_stop_no_call: start_match 참 · options_binding 참 · 대조 1 (관측 일치 0 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 1) · 돌려받지 못함 3 · 시작 안 함 892
+  waves_zero: start_match 참 · options_binding 참 · 볼 행 없음
+  zero_denominator_rho_not_run: start_match 참 · options_binding 참 · 대조 1152 (관측 일치 1152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  first_wave_stop_midway: start_match 참 · options_binding 참 · 대조 301 (관측 일치 300 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 592
+  stopped_after_all_rows_finished: start_match 참 · options_binding 참 · 대조 896 (관측 일치 896 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  measurement_deadline: start_match 참 · options_binding 참 · 대조 1029 (관측 일치 1029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  late_structural_after_the_deadline: start_match 참 · options_binding 참 · 대조 1030 (관측 일치 1029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 121
+  partial_with_nan: start_match 참 · options_binding 참 · 대조 1030 (관측 일치 1029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 121
+  first_notice_failed: start_match 참 · options_binding 참 · 대조 1030 (관측 일치 1029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 121
+  stop_rule_event: start_match 참 · options_binding 참 · 대조 1029 (관측 일치 1029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 2 · 시작 안 함 121
+  two_partials: start_match 참 · options_binding 참 · 대조 1031 (관측 일치 1029 · 미관측 0 · 부분 기록 2, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 120
+B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야 한다 ([ ] 안은 바꾼 기록 · 해시는 그 뒤에 맞춘다)
+  폴더의 사본으로도 보는 것 41
+    box_file: start_match 거짓 1 box_file · options_binding 참 [재료]
+    npy_file: start_match 거짓 1 npy_files (봉인 MANIFEST) · options_binding 참 [재료]
+    arrays_manifest: start_match 거짓 1 arrays_manifest · options_binding 참 [재료]
+    unit_hidden_wrong_reason: start_match 거짓 2 not_run_reason (J_V · J_D) · options_binding 참 [기록을 다시 만듦]
+    unit_hidden_data_gate: start_match 거짓 2 not_run_reason (J_V · J_D) · options_binding 참 [기록을 다시 만듦]
+    rho_hidden: start_match 거짓 2 rho_not_run_without_cause · options_binding 참 [기록을 다시 만듦]
+    rho_hidden_before_the_stop: start_match 거짓 2 rho_not_run_without_cause · options_binding 참 [기록을 다시 만듦]
+    supervisor_x0: start_match 거짓 4 line_plan (task_run_x0) · options_binding 참 [SUPERVISOR_A]
+    pair_swap: start_match 거짓 5 row_identity (run_id) · options_binding 참 [STORE_A · ROWS_A]
+    unit_swap: start_match 거짓 5 task_order · options_binding 참 [STORE_A · ROWS_A]
+    row_order_in_unit: start_match 거짓 5 task_order · options_binding 참 [STORE_A · ROWS_A]
+    duplicate_row: start_match 거짓 5 task_order · options_binding 참 [STORE_A · ROWS_A]
+    missing_row: start_match 거짓 5 task_order · options_binding 참 [STORE_A · ROWS_A]
+    rows_a_only: start_match 거짓 5 rows_copy · options_binding 참 [ROWS_A]
+    x_base_and_x_first_changed: start_match 거짓 6 start_value (x_base) · options_binding 참 [STORE_A · ROWS_A]
+    x_first_only: start_match 거짓 6 first_call (값) · options_binding 참 [STORE_A · ROWS_A]
+    moved_flag_only: start_match 거짓 6 start_value (start_moved) · options_binding 참 [STORE_A · ROWS_A]
+    no_call_with_value: start_match 거짓 6 no_call_value · options_binding 참 [STORE_A · ROWS_A]
+    no_call_without_note: start_match 거짓 6 no_call_note · options_binding 참 [STORE_A · ROWS_A]
+    no_call_but_converged: start_match 거짓 6 no_call_termination · options_binding 참 [STORE_A · ROWS_A]
+    evaluated_without_value: start_match 거짓 6 first_call (형) · options_binding 참 [STORE_A · ROWS_A]
+    partial_x_base_and_x_first_changed: start_match 거짓 7 partial_start_value (x_base) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    partial_missing_in_row: start_match 거짓 7 pair (두 사본이 같음) · options_binding 참 [STORE_A · ROWS_A]
+    partial_missing_in_line: start_match 거짓 7 pair (행마다 항목 하나) · options_binding 참 [SUPERVISOR_A]
+    partial_no_call_with_value: start_match 거짓 7 partial_no_call_value · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    unit_never_observed: start_match 거짓 8 handoff_unobserved · options_binding 참 [기록을 다시 만듦]
+    seal_manifest: start_match 거짓 1 seal_manifest · options_binding 거짓 1 seal_manifest [재료]
+    options_file: start_match 참 · options_binding 거짓 1 options_file (적어 둔 값) [재료]
+    planned_value: start_match 참 · options_binding 거짓 2 planned [STORE_A · HEADER · END_RECORD · 재료 · 고정값 둘]
+    documented_false: start_match 참 · options_binding 거짓 2 documented [STORE_A · HEADER · END_RECORD · 재료 · 고정값 둘]
+    accepted_false: start_match 참 · options_binding 거짓 2 accepted [STORE_A · HEADER · END_RECORD · 재료 · 고정값 둘]
+    implementation_names: start_match 참 · options_binding 거짓 2 implementation [STORE_A · HEADER · END_RECORD · 재료 · 고정값 둘]
+    header_options: start_match 참 · options_binding 거짓 3 meta (HEADER) [HEADER]
+    store_options: start_match 참 · options_binding 거짓 3 meta (STORE_A) [STORE_A]
+    end_options: start_match 참 · options_binding 거짓 3 meta (END_RECORD) [END_RECORD]
+    one_value_everywhere: start_match 참 · options_binding 거짓 3 meta (HEADER) [STORE_A · ROWS_A · HEADER · END_RECORD]
+    header_generation: start_match 참 · options_binding 거짓 4 identity (세대) [HEADER]
+    store_schema_v1: start_match 참 · options_binding 거짓 5 schema (STORE_A) [STORE_A]
+    end_schema_v1: start_match 참 · options_binding 거짓 5 schema (END_RECORD) [END_RECORD]
+    one_row: start_match 참 · options_binding 거짓 6 row_options [STORE_A · ROWS_A]
+    one_partial: start_match 참 · options_binding 거짓 6 partial_options [STORE_A · ROWS_A · SUPERVISOR_A]
+  확인 함수를 바로 불러서만 보는 것 48
+    data_unit_hidden_alone: start_match 거짓 2 not_run_reason (J_V · J_D) · options_binding 참 [기록을 다시 만듦]
+    rho_run_on_a_zero_denominator: start_match 거짓 2 rho_run_without_precondition · options_binding 참 [STORE_A · ROWS_A]
+    denominator_changed: start_match 거짓 2 rho_denominators (값) · options_binding 참 [STORE_A]
+    call_flag_only: start_match 거짓 4 uncalled_line (까닭 = 중지) · options_binding 참 [SUPERVISOR_A]
+    partial_task_id_changed: start_match 거짓 7 partial_identity (task_id) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    partial_count_erased: start_match 거짓 7 partial_eval_bound · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    rule_maxfev: start_match 참 · options_binding 거짓 3 maxfev (RULE_A.rules) [RULE_A]
+    record_file_changed_later: start_match 거짓 1 record_files (STORE_A.json) · options_binding 거짓 1 record_files (STORE_A.json) [재료]
+    waves_zero_without_the_deadline: start_match 거짓 2 waves_zero (준비가 마감을 넘김) · options_binding 참 [기록을 다시 만듦]
+    waves_zero_with_leftovers: start_match 거짓 2 waves_zero (모두 비었음) · options_binding 참 [기록을 다시 만듦]
+    deadline_flag_with_waves: start_match 거짓 2 waves_zero (wave 가 있으면 준비가 마감 안) · options_binding 참 [END_RECORD]
+    stop_only_in_the_last_line: start_match 거짓 2 stop (끝 기록과 같음) · options_binding 참 [기록을 다시 만듦]
+    stop_in_an_earlier_line: start_match 거짓 2 stop (마지막 줄에만) · options_binding 참 [SUPERVISOR_A]
+    stop_without_a_cause: start_match 거짓 2 stop (까닭이 있음) · options_binding 참 [기록을 다시 만듦]
+    stop_seen_by_the_monitor_only: start_match 거짓 2 stop (감시의 중지와 같음) · options_binding 참 [SUPERVISOR_A]
+    unknown_name_among_the_not_run: start_match 거짓 2 not_run_reason (표 밖의 이름) · options_binding 참 [STORE_A]
+    rho_hidden_as_a_gate: start_match 거짓 2 not_run_reason (ρ) · options_binding 참 [STORE_A]
+    denominator_for_a_rho_that_did_not_run: start_match 거짓 2 rho_denominators (이름) · options_binding 참 [STORE_A]
+    rho_value_does_not_follow_the_denominators: start_match 거짓 2 rho_value · options_binding 참 [STORE_A · ROWS_A]
+    next_task_id_is_short: start_match 거짓 3 next_task_id · options_binding 참 [STORE_A]
+    one_line_missing: start_match 거짓 4 line_count · options_binding 참 [SUPERVISOR_A · END_RECORD · RULE_A]
+    call_flag_and_count: start_match 거짓 4 uncalled_line (까닭 = 중지) · options_binding 참 [SUPERVISOR_A · END_RECORD · RULE_A]
+    uncalled_wave_marked_as_called: start_match 거짓 4 called_line (구조 목록이 있음) · options_binding 참 [SUPERVISOR_A · END_RECORD · RULE_A]
+    uncalled_line_with_a_structural_list: start_match 거짓 4 uncalled_line (구조 목록이 없음) · options_binding 참 [SUPERVISOR_A]
+    finished_rows_in_an_uncalled_wave: start_match 거짓 4 uncalled_line (행이 모두 시작 안 함) · options_binding 참 [SUPERVISOR_A · END_RECORD · RULE_A]
+    unfinished_rows_without_a_stop: start_match 거짓 4 missing_stop · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A · END_RECORD]
+    finished_unit_marked_incomplete: start_match 거짓 4 unit_verdict (미완 표시) · options_binding 참 [SUPERVISOR_A]
+    call_count_only: start_match 거짓 4 call_counts (부른 수) · options_binding 거짓 3 maxfev (규칙 기록의 수) [END_RECORD]
+    rows_of_a_unit_that_did_not_run: start_match 거짓 5 unit_set · options_binding 참 [STORE_A]
+    true_in_x_base: start_match 거짓 6 start_type (x_base) · options_binding 참 [STORE_A · ROWS_A]
+    true_in_x_first: start_match 거짓 6 first_call (형) · options_binding 참 [STORE_A · ROWS_A]
+    partial_x0_changed: start_match 거짓 7 partial_identity (x0) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    partial_copies_differ_in_type: start_match 거짓 7 pair (두 사본이 같음) · options_binding 참 [SUPERVISOR_A]
+    entry_twice: start_match 거짓 7 pair (행마다 항목 하나) · options_binding 참 [SUPERVISOR_A]
+    entry_number_is_true: start_match 거짓 7 entry_task (번호의 형) · options_binding 참 [기록을 다시 만듦]
+    entry_for_a_task_of_an_earlier_wave: start_match 거짓 7 entry_task (그 wave 의 작업) · options_binding 참 [SUPERVISOR_A]
+    partial_on_a_finished_row: start_match 거짓 7 pair (행의 상태) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    entry_moved_to_an_earlier_line: start_match 거짓 4 missing_stop · options_binding 참 [SUPERVISOR_A]
+    entry_without_partial: start_match 거짓 7 entry_partial · options_binding 참 [SUPERVISOR_A]
+    returned_partial_without_a_number: start_match 거짓 7 entry_task (번호 없는 항목에 부분 기록 없음) · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    returned_partial_erased_everywhere: start_match 거짓 7 structural_missing · options_binding 참 [STORE_A · ROWS_A · SUPERVISOR_A]
+    finished_unit_dropped_from_the_handoff: start_match 거짓 8 handoff_list (인계) · options_binding 참 [END_RECORD]
+    unfinished_unit_in_the_handoff: start_match 거짓 8 handoff_list (인계) · options_binding 참 [END_RECORD]
+    nothing_checked: start_match 거짓 8 nothing_checked · options_binding 참 [기록을 다시 만듦]
+    first_wave_not_started: start_match 거짓 8 nothing_checked · options_binding 참 [기록을 다시 만듦]
+    all_documented_false: start_match 참 · options_binding 거짓 2 all_documented [STORE_A · HEADER · END_RECORD · 재료 · 고정값 둘]
+    options_error_without_a_field: start_match 참 · options_binding 거짓 3 options_error [END_RECORD]
+    identity_with_problems: start_match 참 · options_binding 거짓 4 identity (문제 없음) [HEADER]
+C. 확인을 하나씩 뺀 판정기 — 모형이 나눈 확인 141 (시작점 112 · 옵션 29) 가운데 위의 거부 89 만으로는 70 을 알아채지 못한다. 칸 표의 경우를 더하면 어떻게 되는지는 field_table_v3.py 가 본다
+     옵션 1 options_file (MANIFEST 의 항목) · 옵션 1 options_file (적어 둔 값) · 옵션 1 record_files (HEADER.json) · 옵션 1 record_files (RULE_A.json) · 옵션 3 maxfev (HEADER)
+     옵션 3 maxfev (HEADER.options) · 옵션 3 maxfev (RULE_A.rules) · 옵션 3 maxfev (RULE_A.waves) · 옵션 3 maxfev (부르지 않은 wave) · 옵션 4 identity (맞아야 할 MANIFEST)
+     옵션 4 identity (읽은 MANIFEST) · 시작점 1 npy_files (배열 MANIFEST) · 시작점 1 npy_files (봉인 MANIFEST) · 시작점 1 npy_files (상자 파일) · 시작점 1 record_files (ROWS_A.json)
+     시작점 2 not_run_reason (J_Vs) · 시작점 2 planned_units · 시작점 2 stop (감시의 중지와 같음) · 시작점 2 stop (끝 기록과 같음) · 시작점 4 call_counts (wave 의 수)
+     시작점 4 called_line (까닭 칸은 null) · 시작점 4 line_plan (first_unit) · 시작점 4 line_plan (n_tasks) · 시작점 4 line_plan (task_ids) · 시작점 4 line_plan (task_unit)
+     시작점 4 line_plan (wave) · 시작점 4 line_plan (worker_assignment) · 시작점 4 uncalled_line (까닭 = 중지) · 시작점 4 uncalled_line (표지) · 시작점 4 unit_verdict (이름)
+     시작점 5 row_identity (objective) · 시작점 5 row_identity (region) · 시작점 5 row_identity (row) · 시작점 5 row_identity (run_id) · 시작점 5 row_identity (seed)
+     시작점 5 row_identity (unit) · 시작점 5 row_identity (worker) · 시작점 5 row_identity (x0) · 시작점 5 row_state · 시작점 6 eval_count
+     시작점 6 first_call_note · 시작점 6 start_type (start_fixed) · 시작점 6 start_type (start_moved) · 시작점 6 start_type (start_moved_any) · 시작점 6 start_type (start_projected)
+     시작점 6 start_value (start_fixed) · 시작점 6 start_value (start_moved_any) · 시작점 6 start_value (start_projected) · 시작점 7 partial_eval_count · 시작점 7 partial_first_call (값)
+     시작점 7 partial_first_call (형) · 시작점 7 partial_first_call_note · 시작점 7 partial_identity (objective) · 시작점 7 partial_identity (region) · 시작점 7 partial_identity (row)
+     시작점 7 partial_identity (run_id) · 시작점 7 partial_identity (seed) · 시작점 7 partial_identity (unit) · 시작점 7 partial_identity (worker) · 시작점 7 partial_no_call_note
+     시작점 7 partial_start_type (start_fixed) · 시작점 7 partial_start_type (start_moved) · 시작점 7 partial_start_type (start_moved_any) · 시작점 7 partial_start_type (start_projected) · 시작점 7 partial_start_type (x_base)
+     시작점 7 partial_start_value (start_fixed) · 시작점 7 partial_start_value (start_moved) · 시작점 7 partial_start_value (start_moved_any) · 시작점 7 partial_start_value (start_projected) · 시작점 8 handoff_list (뺀 것)
+D. 2026-12-08 실행 기록 전체 (새 칸만 계산해 채움)
+  start_match 참 · options_binding 참 · {"checked": 7040, "observed": 7040, "unobserved": 0, "partials": 0, "partials_unobserved": 0, "not_returned": 0, "not_started": 0}

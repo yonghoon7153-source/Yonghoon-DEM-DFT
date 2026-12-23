@@ -1,0 +1,2746 @@
+{
+"뜻": "칸마다 '값 · 형 · 빠짐' 을 바꿨을 때의 결과 (항목 번호 이름). 둘이면 바탕 기록에서 그 칸의 처음 자리와 마지막 자리. '읽지 못함' 은 번호를 보지 않는다",
+"본다": {
+"STORE_A||next_task_id": {
+"바탕": "stopped",
+"값": "start_match 3 next_task_id",
+"형": "start_match 3 next_task_id",
+"빠짐": "start_match 3 next_task_id"
+},
+"STORE_A||not_run": {
+"바탕": "stopped",
+"값": "start_match 2 rho_denominators",
+"형": "start_match 읽지 못함",
+"빠짐": "start_match 읽지 못함"
+},
+"STORE_A||not_run.<unit>.category": {
+"바탕": "stopped",
+"값": "start_match 2 not_run_reason",
+"형": "start_match 2 not_run_reason",
+"빠짐": "start_match 2 not_run_reason"
+},
+"STORE_A||planned_units": {
+"바탕": "stopped",
+"값": "start_match 2 planned_units",
+"형": "start_match 2 planned_units",
+"빠짐": "start_match 읽지 못함"
+},
+"STORE_A||planned_units[]": {
+"바탕": "stopped",
+"값": "start_match 2 planned_units",
+"형": "start_match 2 planned_units"
+},
+"STORE_A||rho_denominators": {
+"바탕": "stopped",
+"값": "start_match 2 rho_denominators",
+"형": "start_match 2 rho_denominators",
+"빠짐": "start_match 읽지 못함"
+},
+"STORE_A||rho_denominators.<unit>": {
+"바탕": "stopped",
+"값": "start_match 2 rho_denominators",
+"형": "start_match 2 rho_denominators",
+"빠짐": "start_match 2 rho_denominators"
+},
+"STORE_A||rho_denominators.<unit>[]": {
+"바탕": "stopped",
+"값": "start_match 2 rho_denominators",
+"형": "start_match 2 rho_denominators"
+},
+"STORE_A||schema": {
+"바탕": "stopped",
+"값": "options_binding 5 schema",
+"형": "options_binding 5 schema",
+"빠짐": "options_binding 5 schema"
+},
+"STORE_A||options": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"STORE_A||options.generation": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"STORE_A||options.sealed_sha256": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"STORE_A||options.seal_manifest_sha256": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"STORE_A||options.passed": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"STORE_A||options.passed.<옵션>": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"STORE_A||phase_a": {
+"바탕": "stopped",
+"값": "start_match 4 unit_verdict",
+"형": "options_binding 읽지 못함 + start_match 읽지 못함",
+"빠짐": "options_binding 읽지 못함 + start_match 읽지 못함"
+},
+"STORE_A||phase_a.<unit>": {
+"바탕": "stopped",
+"값": [
+"start_match 2 rho_run_without_precondition",
+"start_match 5 task_order"
+],
+"형": "options_binding 읽지 못함 + start_match 읽지 못함",
+"빠짐": [
+"start_match 2 rho_run_without_precondition",
+"start_match 4 unit_verdict"
+]
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].objective": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].options_received": {
+"바탕": "stopped",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].options_received.<옵션>": {
+"바탕": "stopped",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].region": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].row": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].run_id": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].seed": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].state": {
+"바탕": "stopped",
+"값": [
+"start_match 2 rho_run_without_precondition",
+"start_match 4 missing_stop"
+],
+"형": [
+"start_match 2 rho_run_without_precondition",
+"start_match 4 missing_stop"
+],
+"빠짐": [
+"start_match 2 rho_run_without_precondition",
+"start_match 4 missing_stop"
+]
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].task_id": {
+"바탕": "stopped",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].unit": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].worker": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x0": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x0[]": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x_base": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x_base[]": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].start_moved": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].start_moved[]": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].start_moved_any": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].start_fixed": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].start_projected": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x_first": {
+"바탕": "stopped",
+"값": "start_match 6 first_call",
+"형": "start_match 6 first_call",
+"빠짐": "start_match 6 first_call"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x_first[]": {
+"바탕": "stopped",
+"값": "start_match 6 first_call",
+"형": "start_match 6 first_call"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x_first_note": {
+"바탕": "stopped",
+"값": "start_match 6 first_call_note",
+"형": "start_match 6 first_call_note",
+"빠짐": "start_match 6 first_call_note"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].objective": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].options_received": {
+"바탕": "stopped",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].options_received.<옵션>": {
+"바탕": "stopped",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].region": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].row": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].run_id": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].seed": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].state": {
+"바탕": "stopped",
+"값": [
+"start_match 2 rho_run_without_precondition",
+"start_match 4 missing_stop"
+],
+"형": [
+"start_match 2 rho_run_without_precondition",
+"start_match 4 missing_stop"
+],
+"빠짐": [
+"start_match 2 rho_run_without_precondition",
+"start_match 4 missing_stop"
+]
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].task_id": {
+"바탕": "stopped",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].unit": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].worker": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x0": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x0[]": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x_base": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x_base[]": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].start_moved": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].start_moved[]": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].start_moved_any": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].start_fixed": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].start_projected": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x_first": {
+"바탕": "stopped",
+"값": "start_match 6 first_call",
+"형": "start_match 6 first_call",
+"빠짐": "start_match 6 first_call"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x_first[]": {
+"바탕": "stopped",
+"값": "start_match 6 first_call",
+"형": "start_match 6 first_call"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x_first_note": {
+"바탕": "stopped",
+"값": "start_match 6 first_call_note",
+"형": "start_match 6 first_call_note",
+"빠짐": "start_match 6 first_call_note"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].components": {
+"바탕": "stopped",
+"값": "start_match 읽지 못함",
+"형": "start_match 2 rho_value",
+"빠짐": "start_match 2 rho_value"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].objective": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].options_received": {
+"바탕": "stopped",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].options_received.<옵션>": {
+"바탕": "stopped",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].region": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].row": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].run_id": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].seed": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].state": {
+"바탕": "stopped",
+"값": [
+"start_match 4 missing_stop",
+"start_match 5 row_state"
+],
+"형": [
+"start_match 4 missing_stop",
+"start_match 5 row_state"
+],
+"빠짐": [
+"start_match 4 missing_stop",
+"start_match 5 row_state"
+]
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].task_id": {
+"바탕": "stopped",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].unit": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].worker": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].x0": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].x0[]": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].x_base": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].x_base[]": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].start_moved": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].start_moved[]": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].start_moved_any": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].start_fixed": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].start_projected": {
+"바탕": "stopped",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].x_first": {
+"바탕": "stopped",
+"값": "start_match 6 first_call",
+"형": "start_match 6 first_call",
+"빠짐": "start_match 6 first_call"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].x_first[]": {
+"바탕": "stopped",
+"값": "start_match 6 first_call",
+"형": "start_match 6 first_call"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].x_first_note": {
+"바탕": "stopped",
+"값": "start_match 6 first_call_note",
+"형": "start_match 6 first_call_note",
+"빠짐": "start_match 6 first_call_note"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].task_id": {
+"바탕": "stopped",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].worker": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].state": {
+"바탕": "stopped",
+"값": "start_match 5 row_state",
+"형": "start_match 5 row_state",
+"빠짐": "start_match 5 row_state"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].n_eval_observed": {
+"바탕": "stopped",
+"값": "start_match 7 partial_eval_bound",
+"형": "start_match 7 partial_eval_bound",
+"빠짐": "start_match 7 partial_eval_bound"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "options_binding 6 partial_options + start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.task_id": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.run_id": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.unit": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.objective": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.region": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.row": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.seed": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x0": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x0[]": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.worker": {
+"바탕": "stopped",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.options_received": {
+"바탕": "stopped",
+"값": "options_binding 6 partial_options",
+"형": "options_binding 6 partial_options",
+"빠짐": "options_binding 6 partial_options"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.options_received.<옵션>": {
+"바탕": "stopped",
+"값": "options_binding 6 partial_options",
+"형": "options_binding 6 partial_options",
+"빠짐": "options_binding 6 partial_options"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x_base": {
+"바탕": "stopped",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x_base[]": {
+"바탕": "stopped",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.start_moved": {
+"바탕": "stopped",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.start_moved[]": {
+"바탕": "stopped",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.start_moved_any": {
+"바탕": "stopped",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.start_fixed": {
+"바탕": "stopped",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.start_projected": {
+"바탕": "stopped",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x_first": {
+"바탕": "stopped",
+"값": "start_match 7 partial_first_call",
+"형": "start_match 7 partial_first_call",
+"빠짐": "start_match 7 partial_first_call"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x_first[]": {
+"바탕": "stopped",
+"값": "start_match 7 partial_first_call",
+"형": "start_match 7 partial_first_call"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.x_first_note": {
+"바탕": "stopped",
+"값": "start_match 7 partial_first_call_note",
+"형": "start_match 7 partial_first_call_note",
+"빠짐": "start_match 7 partial_first_call_note"
+},
+"STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].task_id": {
+"바탕": "stopped",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].worker": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].state": {
+"바탕": "stopped",
+"값": "start_match 5 row_state",
+"형": "start_match 5 row_state",
+"빠짐": "start_match 5 row_state"
+},
+"STORE_A|시작 안 함|phase_a.<unit>[].task_id": {
+"바탕": "stopped",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|시작 안 함|phase_a.<unit>[].worker": {
+"바탕": "stopped",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|시작 안 함|phase_a.<unit>[].state": {
+"바탕": "stopped",
+"값": "start_match 5 row_state",
+"형": "start_match 5 row_state",
+"빠짐": "start_match 5 row_state"
+},
+"ROWS_A||rows": {
+"바탕": "stopped",
+"값": "start_match 5 rows_copy",
+"형": "start_match 5 rows_copy",
+"빠짐": "start_match 읽지 못함"
+},
+"SUPERVISOR_A|부른 wave|[].first_unit": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].global_stop": {
+"바탕": "stopped",
+"값": "start_match 2 stop",
+"형": "start_match 2 stop",
+"빠짐": "start_match 2 stop"
+},
+"SUPERVISOR_A|부른 wave|[].global_stop_returned": {
+"바탕": "stopped",
+"값": "start_match 2 stop",
+"형": "start_match 2 stop",
+"빠짐": "start_match 읽지 못함"
+},
+"SUPERVISOR_A|부른 wave|[].n_tasks": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].reason": {
+"바탕": "stopped",
+"값": "start_match 4 called_line",
+"형": "start_match 4 called_line",
+"빠짐": "start_match 4 called_line"
+},
+"SUPERVISOR_A|부른 wave|[].structural": {
+"바탕": "stopped",
+"값": [
+"start_match 4 missing_stop",
+"start_match 7 pair"
+],
+"형": "start_match 4 called_line",
+"빠짐": "start_match 4 called_line"
+},
+"SUPERVISOR_A|부른 wave|[].supervise_called": {
+"바탕": "stopped",
+"값": "start_match 4 uncalled_line",
+"형": "start_match 4 uncalled_line",
+"빠짐": "start_match 읽지 못함"
+},
+"SUPERVISOR_A|부른 wave|[].task_ids": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].task_ids[]": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].units": {
+"바탕": "stopped",
+"값": "start_match 4 unit_verdict",
+"형": "start_match 4 unit_verdict",
+"빠짐": "start_match 4 unit_verdict"
+},
+"SUPERVISOR_A|부른 wave|[].units.<unit>": {
+"바탕": "stopped",
+"값": [
+"start_match 읽지 못함",
+"start_match 4 unit_verdict"
+],
+"형": "start_match 읽지 못함",
+"빠짐": "start_match 4 unit_verdict"
+},
+"SUPERVISOR_A|완료 unit|[].units.<unit>.p4_ok": {
+"바탕": "stopped",
+"값": "start_match 8 handoff_list",
+"형": "start_match 8 handoff_list",
+"빠짐": "start_match 8 handoff_list"
+},
+"SUPERVISOR_A|완료 unit|[].units.<unit>.p5": {
+"바탕": "stopped",
+"값": "start_match 8 handoff_list",
+"형": "start_match 8 handoff_list",
+"빠짐": "start_match 읽지 못함"
+},
+"SUPERVISOR_A|부른 wave|[].wave": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].task_unit": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].task_unit.<번호>": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].task_run_x0": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].task_run_x0.<번호>": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].task_run_x0.<번호>[]": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].task_run_x0.<번호>[][]": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].worker_assignment": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].worker_assignment.<번호>": {
+"바탕": "stopped",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].task_id": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 entry_task",
+"빠짐": "start_match 7 entry_task"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 entry_partial",
+"빠짐": "start_match 7 entry_partial"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.task_id": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.run_id": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.unit": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.objective": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.region": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.row": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.seed": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.x0": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.x0[]": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.worker": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.t_start": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.options_received": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.options_received.<옵션>": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.x_base": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.x_base[]": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.start_moved": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.start_moved[]": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.start_moved_any": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.start_fixed": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.start_projected": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.x_first": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.x_first[]": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.x_first_note": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.n_nonfinite": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.warnings": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.warnings[]": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.warnings_n_total": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.warnings_n_distinct": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.warnings_distinct_exact": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.warnings_n_truncated": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.warnings_n_overflow": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.n_eval": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error.kind": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error.origin": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error.stage": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error.type": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error.message": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error.traceback": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"SUPERVISOR_A|부른 wave|[].structural[].partial.stop_error.traceback[]": {
+"바탕": "stopped",
+"값": "start_match 7 pair",
+"형": "start_match 7 pair"
+},
+"SUPERVISOR_A|미완 unit|[].units.<unit>.p5": {
+"바탕": "stopped",
+"값": "start_match 4 unit_verdict",
+"형": "start_match 4 unit_verdict",
+"빠짐": "start_match 4 unit_verdict"
+},
+"HEADER||identity": {
+"바탕": "stopped",
+"값": "options_binding 4 identity",
+"형": "options_binding 4 identity",
+"빠짐": "options_binding 읽지 못함"
+},
+"HEADER||identity.manifest_sha256_actual": {
+"바탕": "stopped",
+"값": "options_binding 4 identity",
+"형": "options_binding 4 identity",
+"빠짐": "options_binding 4 identity"
+},
+"HEADER||identity.manifest_sha256_expected": {
+"바탕": "stopped",
+"값": "options_binding 4 identity",
+"형": "options_binding 4 identity",
+"빠짐": "options_binding 4 identity"
+},
+"HEADER||identity.ok": {
+"바탕": "stopped",
+"값": "options_binding 4 identity",
+"형": "options_binding 4 identity",
+"빠짐": "options_binding 4 identity"
+},
+"HEADER||identity.problems": {
+"바탕": "stopped",
+"값": "options_binding 4 identity",
+"형": "options_binding 4 identity",
+"빠짐": "options_binding 4 identity"
+},
+"HEADER||identity.options_generation": {
+"바탕": "stopped",
+"값": "options_binding 4 identity",
+"형": "options_binding 4 identity",
+"빠짐": "options_binding 4 identity"
+},
+"HEADER||maxfev": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 3 maxfev"
+},
+"HEADER||options": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"HEADER||options.generation": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"HEADER||options.sealed_sha256": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"HEADER||options.seal_manifest_sha256": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"HEADER||options.passed": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"HEADER||options.passed.<옵션>": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"HEADER||options.maxfev": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 3 maxfev"
+},
+"END_RECORD||handoff": {
+"바탕": "stopped",
+"값": "start_match 읽지 못함",
+"형": "start_match 읽지 못함",
+"빠짐": "start_match 읽지 못함"
+},
+"END_RECORD||handoff.units": {
+"바탕": "stopped",
+"값": "start_match 8 handoff_list",
+"형": "start_match 8 handoff_list",
+"빠짐": "start_match 읽지 못함"
+},
+"END_RECORD||handoff.units[]": {
+"바탕": "stopped",
+"값": "start_match 8 handoff_list",
+"형": "start_match 8 handoff_list"
+},
+"END_RECORD||handoff.excluded": {
+"바탕": "stopped",
+"값": "start_match 8 handoff_list",
+"형": "start_match 읽지 못함",
+"빠짐": "start_match 읽지 못함"
+},
+"END_RECORD||prep_exceeded": {
+"바탕": "stopped",
+"값": "start_match 2 waves_zero",
+"형": "start_match 2 waves_zero",
+"빠짐": "start_match 읽지 못함"
+},
+"END_RECORD||records_before_end.files.HEADER.json": {
+"바탕": "stopped",
+"값": "options_binding 1 record_files",
+"형": "options_binding 1 record_files",
+"빠짐": "options_binding 1 record_files"
+},
+"END_RECORD||records_before_end.files.ROWS_A.json": {
+"바탕": "stopped",
+"값": "start_match 1 record_files",
+"형": "start_match 1 record_files",
+"빠짐": "start_match 1 record_files"
+},
+"END_RECORD||records_before_end.files.RULE_A.json": {
+"바탕": "stopped",
+"값": "options_binding 1 record_files",
+"형": "options_binding 1 record_files",
+"빠짐": "options_binding 1 record_files"
+},
+"END_RECORD||records_before_end.files.STORE_A.json": {
+"바탕": "stopped",
+"값": "options_binding 1 record_files + start_match 1 record_files",
+"형": "options_binding 1 record_files + start_match 1 record_files",
+"빠짐": "options_binding 1 record_files + start_match 1 record_files"
+},
+"END_RECORD||runner": {
+"바탕": "stopped",
+"값": "start_match 4 call_counts",
+"형": "options_binding 읽지 못함 + start_match 2 stop",
+"빠짐": "options_binding 읽지 못함 + start_match 읽지 못함"
+},
+"END_RECORD||runner.calls": {
+"바탕": "stopped",
+"값": "start_match 4 call_counts",
+"형": "start_match 4 call_counts",
+"빠짐": "start_match 4 call_counts"
+},
+"END_RECORD||runner.persistent_stop": {
+"바탕": "stopped",
+"값": "start_match 2 stop",
+"형": "start_match 2 stop",
+"빠짐": "start_match 2 stop"
+},
+"END_RECORD||runner.supervise_calls": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev + start_match 4 call_counts",
+"형": "start_match 4 call_counts",
+"빠짐": "options_binding 읽지 못함 + start_match 4 call_counts"
+},
+"END_RECORD||runner.supervisor_lines": {
+"바탕": "stopped",
+"값": "start_match 4 call_counts",
+"형": "start_match 4 call_counts",
+"빠짐": "start_match 4 call_counts"
+},
+"END_RECORD||schema": {
+"바탕": "stopped",
+"값": "options_binding 5 schema",
+"형": "options_binding 5 schema",
+"빠짐": "options_binding 5 schema"
+},
+"END_RECORD||validity": {
+"바탕": "stopped",
+"값": "start_match 읽지 못함",
+"형": "start_match 읽지 못함",
+"빠짐": "start_match 읽지 못함"
+},
+"END_RECORD||validity.valid": {
+"바탕": "stopped",
+"값": "start_match 8 handoff_list",
+"형": "start_match 8 handoff_list",
+"빠짐": "start_match 읽지 못함"
+},
+"END_RECORD||waves": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev + start_match 4 call_counts",
+"형": "start_match 4 call_counts",
+"빠짐": "options_binding 읽지 못함 + start_match 읽지 못함"
+},
+"END_RECORD||options": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"END_RECORD||options.generation": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"END_RECORD||options.sealed_sha256": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"END_RECORD||options.seal_manifest_sha256": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"END_RECORD||options.passed": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"END_RECORD||options.passed.<옵션>": {
+"바탕": "stopped",
+"값": "options_binding 3 meta",
+"형": "options_binding 3 meta",
+"빠짐": "options_binding 3 meta"
+},
+"END_RECORD||options_error": {
+"바탕": "stopped",
+"값": "options_binding 3 options_error",
+"형": "options_binding 3 options_error",
+"빠짐": "options_binding 3 options_error"
+},
+"RULE_A||waves": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 읽지 못함",
+"빠짐": "options_binding 읽지 못함"
+},
+"RULE_A|부른 wave|waves[].supervise_called": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 3 maxfev"
+},
+"RULE_A|부른 wave|waves[].stop_rule.params.maxfev": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 3 maxfev"
+},
+"RULE_A||rules": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 읽지 못함",
+"빠짐": "options_binding 읽지 못함"
+},
+"RULE_A||rules[].params.maxfev": {
+"바탕": "stopped",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 3 maxfev"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].n_eval": {
+"바탕": "no_call_row",
+"값": "start_match 6 first_call",
+"형": "start_match 6 eval_count",
+"빠짐": "start_match 6 eval_count"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].objective": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].options_received": {
+"바탕": "no_call_row",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].options_received.<옵션>": {
+"바탕": "no_call_row",
+"값": "options_binding 6 row_options",
+"형": "options_binding 6 row_options",
+"빠짐": "options_binding 6 row_options"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].region": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].row": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].run_id": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].seed": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].state": {
+"바탕": "no_call_row",
+"값": "start_match 2 rho_run_without_precondition",
+"형": "start_match 2 rho_run_without_precondition",
+"빠짐": "start_match 2 rho_run_without_precondition"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].task_id": {
+"바탕": "no_call_row",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].termination": {
+"바탕": "no_call_row",
+"값": "start_match 6 no_call_termination",
+"형": "start_match 6 no_call_termination",
+"빠짐": "start_match 6 no_call_termination"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].unit": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].worker": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].x0": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].x0[]": {
+"바탕": "no_call_row",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].x_base": {
+"바탕": "no_call_row",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].x_base[]": {
+"바탕": "no_call_row",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].start_moved": {
+"바탕": "no_call_row",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].start_moved[]": {
+"바탕": "no_call_row",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].start_moved_any": {
+"바탕": "no_call_row",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].start_fixed": {
+"바탕": "no_call_row",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].start_projected": {
+"바탕": "no_call_row",
+"값": "start_match 6 start_value",
+"형": "start_match 6 start_type",
+"빠짐": "start_match 6 start_type"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].x_first": {
+"바탕": "no_call_row",
+"값": "start_match 6 no_call_value",
+"형": "start_match 6 no_call_value",
+"빠짐": "start_match 6 no_call_value"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].wave": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].n_tasks": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].first_unit": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_ids": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_ids[]": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_unit": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_unit.<번호>": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_run_x0": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_run_x0.<번호>": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_run_x0.<번호>[]": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].task_run_x0.<번호>[][]": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].worker_assignment": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].worker_assignment.<번호>": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 line_plan",
+"형": "start_match 4 line_plan",
+"빠짐": "start_match 4 line_plan"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].units": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 unit_verdict",
+"형": "start_match 4 unit_verdict",
+"빠짐": "start_match 4 unit_verdict"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].units.<unit>": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 unit_verdict",
+"형": "start_match 읽지 못함",
+"빠짐": "start_match 4 unit_verdict"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].global_stop_returned": {
+"바탕": "last_wave_not_started",
+"값": "start_match 2 stop",
+"형": "start_match 2 stop",
+"빠짐": "start_match 읽지 못함"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].supervise_called": {
+"바탕": "last_wave_not_started",
+"값": "start_match 2 stop",
+"형": "start_match 4 uncalled_line",
+"빠짐": "start_match 읽지 못함"
+},
+"SUPERVISOR_A|부르지 않은 wave|[].reason": {
+"바탕": "last_wave_not_started",
+"값": "start_match 4 uncalled_line",
+"형": "start_match 4 uncalled_line",
+"빠짐": "start_match 4 uncalled_line"
+},
+"RULE_A|부르지 않은 wave|waves[].stop_rule": {
+"바탕": "last_wave_not_started",
+"값": "options_binding 3 maxfev",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 3 maxfev"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].task_id": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 5 task_order",
+"형": "start_match 5 task_order",
+"빠짐": "start_match 5 task_order"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].worker": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 5 row_identity",
+"형": "start_match 5 row_identity",
+"빠짐": "start_match 5 row_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].state": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 5 row_state",
+"형": "start_match 5 row_state",
+"빠짐": "start_match 5 row_state"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].n_eval_observed": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_eval_bound",
+"형": "start_match 7 partial_eval_bound",
+"빠짐": "start_match 7 partial_eval_bound"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 pair",
+"형": "options_binding 6 partial_options + start_match 7 pair",
+"빠짐": "start_match 7 pair"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.task_id": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.run_id": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.unit": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.objective": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.region": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.row": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.seed": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.x0": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.x0[]": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.worker": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_identity",
+"형": "start_match 7 partial_identity",
+"빠짐": "start_match 7 partial_identity"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.options_received": {
+"바탕": "stopped_no_call_partial",
+"값": "options_binding 6 partial_options",
+"형": "options_binding 6 partial_options",
+"빠짐": "options_binding 6 partial_options"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.options_received.<옵션>": {
+"바탕": "stopped_no_call_partial",
+"값": "options_binding 6 partial_options",
+"형": "options_binding 6 partial_options",
+"빠짐": "options_binding 6 partial_options"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.x_base": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.x_base[]": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.start_moved": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.start_moved[]": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.start_moved_any": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.start_fixed": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.start_projected": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_start_value",
+"형": "start_match 7 partial_start_type",
+"빠짐": "start_match 7 partial_start_type"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.x_first": {
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_no_call_value",
+"형": "start_match 7 partial_no_call_value",
+"빠짐": "start_match 7 partial_no_call_value"
+}
+},
+"일부만 본다": {
+"STORE_A||not_run.<unit>": {
+"까닭": "까닭의 글자",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "start_match 읽지 못함",
+"빠짐": [
+"start_match 2 not_run_reason",
+"start_match 2 rho_denominators"
+]
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_eval": {
+"까닭": "평가 수의 크기",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "start_match 6 eval_count",
+"빠짐": "start_match 6 eval_count"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].value": {
+"까닭": "분모가 되지 않은 값",
+"바탕": "stopped",
+"값": [
+"start_match 2 rho_denominators",
+"받아들임"
+],
+"형": [
+"start_match 2 rho_denominators",
+"받아들임"
+],
+"빠짐": "start_match 읽지 못함"
+},
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].witness": {
+"까닭": "분모가 되지 않은 값",
+"바탕": "stopped",
+"값": [
+"start_match 2 rho_denominators",
+"받아들임"
+],
+"형": [
+"start_match 2 rho_denominators",
+"받아들임"
+],
+"빠짐": [
+"start_match 2 rho_denominators",
+"받아들임"
+]
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].n_eval": {
+"까닭": "평가 수의 크기",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "start_match 6 eval_count",
+"빠짐": "start_match 6 eval_count"
+},
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].value": {
+"까닭": "분모가 되지 않은 값",
+"바탕": "stopped",
+"값": "받아들임",
+"형": [
+"start_match 읽지 못함",
+"받아들임"
+],
+"빠짐": [
+"start_match 읽지 못함",
+"받아들임"
+]
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].components.J_V": {
+"까닭": "ρ 의 값",
+"바탕": "stopped",
+"값": "start_match 2 rho_value",
+"형": [
+"받아들임",
+"start_match 읽지 못함"
+],
+"빠짐": "start_match 읽지 못함"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].components.J_D": {
+"까닭": "ρ 의 값",
+"바탕": "stopped",
+"값": "start_match 2 rho_value",
+"형": [
+"받아들임",
+"start_match 읽지 못함"
+],
+"빠짐": "start_match 읽지 못함"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].n_eval": {
+"까닭": "평가 수의 크기",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "start_match 6 eval_count",
+"빠짐": "start_match 6 eval_count"
+},
+"STORE_A|완료 · ρ|phase_a.<unit>[].value": {
+"까닭": "ρ 의 값",
+"바탕": "stopped",
+"값": "start_match 2 rho_value",
+"형": [
+"받아들임",
+"start_match 2 rho_value"
+],
+"빠짐": "start_match 읽지 못함"
+},
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_eval": {
+"까닭": "부분 기록의 평가 수",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "start_match 7 partial_eval_count",
+"빠짐": "start_match 7 partial_eval_bound"
+},
+"SUPERVISOR_A|부른 wave|[].post_checks": {
+"까닭": "사후 검사",
+"바탕": "stopped",
+"값": [
+"start_match 2 stop",
+"받아들임"
+],
+"형": [
+"start_match 2 stop",
+"받아들임"
+],
+"빠짐": [
+"start_match 2 stop",
+"받아들임"
+]
+},
+"END_RECORD||handoff.excluded.<unit>": {
+"까닭": "까닭의 글자",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "받아들임",
+"빠짐": "start_match 8 handoff_list"
+},
+"END_RECORD||records_before_end": {
+"까닭": "유효성의 조각",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "options_binding 읽지 못함 + start_match 읽지 못함",
+"빠짐": "options_binding 읽지 못함 + start_match 읽지 못함"
+},
+"END_RECORD||records_before_end.files": {
+"까닭": "다른 파일의 해시",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "options_binding 읽지 못함 + start_match 읽지 못함",
+"빠짐": "options_binding 읽지 못함 + start_match 읽지 못함"
+},
+"RULE_A|부른 wave|waves[].stop_rule": {
+"까닭": "비용 규칙의 기록",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "options_binding 읽지 못함",
+"빠짐": "options_binding 3 maxfev"
+},
+"RULE_A|부른 wave|waves[].stop_rule.params": {
+"까닭": "비용 규칙의 기록",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 3 maxfev"
+},
+"RULE_A||rules[].params": {
+"까닭": "비용 규칙의 기록",
+"바탕": "stopped",
+"값": "받아들임",
+"형": "options_binding 3 maxfev",
+"빠짐": "options_binding 읽지 못함"
+},
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].x_first_note": {
+"까닭": "까닭의 글자",
+"바탕": "no_call_row",
+"값": "받아들임",
+"형": "start_match 6 no_call_note",
+"빠짐": "start_match 6 no_call_note"
+},
+"RULE_A|부르지 않은 wave|waves[].supervise_called": {
+"까닭": "부르지 않은 wave 의 표지",
+"바탕": "last_wave_not_started",
+"값": "options_binding 3 maxfev",
+"형": "받아들임",
+"빠짐": "받아들임"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.x_first_note": {
+"까닭": "까닭의 글자",
+"바탕": "stopped_no_call_partial",
+"값": "받아들임",
+"형": "start_match 7 partial_no_call_note",
+"빠짐": "start_match 7 partial_no_call_note"
+},
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.n_eval": {
+"까닭": "부분 기록의 평가 수",
+"바탕": "stopped_no_call_partial",
+"값": "start_match 7 partial_first_call",
+"형": "start_match 7 partial_eval_count",
+"빠짐": "받아들임"
+}
+},
+"보지 않는다": {
+"까닭의 글자": [
+"END_RECORD||handoff.excluded.<unit>[]",
+"STORE_A||not_run.<unit>.reason"
+],
+"분모가 되지 않은 값": [
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].witness",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].value",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].witness"
+],
+"ρ 의 값": [
+"STORE_A|완료 · ρ|phase_a.<unit>[].witness"
+],
+"실험 값": [
+"STORE_A|완료 · ρ|phase_a.<unit>[].active",
+"STORE_A|완료 · ρ|phase_a.<unit>[].active.bounds",
+"STORE_A|완료 · ρ|phase_a.<unit>[].active.bounds[][]",
+"STORE_A|완료 · ρ|phase_a.<unit>[].active.g",
+"STORE_A|완료 · ρ|phase_a.<unit>[].feasibility_class",
+"STORE_A|완료 · ρ|phase_a.<unit>[].fun",
+"STORE_A|완료 · ρ|phase_a.<unit>[].n_out_NE",
+"STORE_A|완료 · ρ|phase_a.<unit>[].n_out_PE",
+"STORE_A|완료 · ρ|phase_a.<unit>[].reeval_error",
+"STORE_A|완료 · ρ|phase_a.<unit>[].residuals",
+"STORE_A|완료 · ρ|phase_a.<unit>[].residuals.box",
+"STORE_A|완료 · ρ|phase_a.<unit>[].residuals.box_by_coord",
+"STORE_A|완료 · ρ|phase_a.<unit>[].residuals.box_by_coord[]",
+"STORE_A|완료 · ρ|phase_a.<unit>[].residuals.g",
+"STORE_A|완료 · ρ|phase_a.<unit>[].x",
+"STORE_A|완료 · ρ|phase_a.<unit>[].x[]",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].active",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].active.bounds",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].active.bounds[][]",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].active.g",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].components",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].feasibility_class",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].fun",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_NE",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_PE",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].reeval_error",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].residuals",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].residuals.box",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].residuals.box_by_coord",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].residuals.box_by_coord[]",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].residuals.g",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].x[]",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].active",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].active.bounds",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].active.bounds[][]",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].active.g",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].components",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].feasibility_class",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].fun",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_NE",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_PE",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].reeval_error",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].residuals",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].residuals.box",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].residuals.box_by_coord",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].residuals.box_by_coord[]",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].residuals.g",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x[]",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].active",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].components",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].feasibility_class",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].fun",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].n_out_NE",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].n_out_PE",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].reeval_error",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].residuals",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].x"
+],
+"최적화기의 보고": [
+"STORE_A|완료 · ρ|phase_a.<unit>[].error",
+"STORE_A|완료 · ρ|phase_a.<unit>[].message",
+"STORE_A|완료 · ρ|phase_a.<unit>[].n_nonfinite",
+"STORE_A|완료 · ρ|phase_a.<unit>[].nfev",
+"STORE_A|완료 · ρ|phase_a.<unit>[].nit",
+"STORE_A|완료 · ρ|phase_a.<unit>[].status",
+"STORE_A|완료 · ρ|phase_a.<unit>[].termination",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].error",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].message",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].n_nonfinite",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].nfev",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].nit",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].status",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].termination",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].error",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].message",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_nonfinite",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].nfev",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].nit",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].status",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].termination",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error.kind",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error.message",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error.origin",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error.stage",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error.traceback",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error.traceback[]",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].error.type",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].message",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].n_nonfinite",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].nfev",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].nit",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].status"
+],
+"행의 시각과 자원": [
+"STORE_A|완료 · ρ|phase_a.<unit>[].cpu",
+"STORE_A|완료 · ρ|phase_a.<unit>[].t_end",
+"STORE_A|완료 · ρ|phase_a.<unit>[].t_start",
+"STORE_A|완료 · ρ|phase_a.<unit>[].t_start_rel",
+"STORE_A|완료 · ρ|phase_a.<unit>[].wall",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].cpu",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].t_end",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].t_start",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].t_start_rel",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].wall",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].cpu",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].t_end",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].t_start",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].t_start_rel",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].wall",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].cpu",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].t_end",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].t_start",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].t_start_rel",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].wall"
+],
+"경고": [
+"STORE_A|완료 · ρ|phase_a.<unit>[].warnings",
+"STORE_A|완료 · ρ|phase_a.<unit>[].warnings[]",
+"STORE_A|완료 · ρ|phase_a.<unit>[].warnings_distinct_exact",
+"STORE_A|완료 · ρ|phase_a.<unit>[].warnings_n_distinct",
+"STORE_A|완료 · ρ|phase_a.<unit>[].warnings_n_overflow",
+"STORE_A|완료 · ρ|phase_a.<unit>[].warnings_n_total",
+"STORE_A|완료 · ρ|phase_a.<unit>[].warnings_n_truncated",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings[]",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_distinct_exact",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_n_distinct",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_n_overflow",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_n_total",
+"STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_n_truncated",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings[]",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_distinct_exact",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_n_distinct",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_n_overflow",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_n_total",
+"STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_n_truncated",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings[]",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_distinct_exact",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_n_distinct",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_n_overflow",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_n_total",
+"STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_n_truncated"
+],
+"부분 기록의 나머지": [
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.n_nonfinite",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error.kind",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error.message",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error.origin",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error.stage",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error.traceback",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error.traceback[]",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.stop_error.type",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.t_start",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.warnings",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.warnings[]",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.warnings_distinct_exact",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.warnings_n_distinct",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.warnings_n_overflow",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.warnings_n_total",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.warnings_n_truncated",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_nonfinite",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error.kind",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error.message",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error.origin",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error.stage",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error.traceback",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error.traceback[]",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.stop_error.type",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.t_start",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings[]",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_distinct_exact",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_n_distinct",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_n_overflow",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_n_total",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.warnings_n_truncated"
+],
+"중단 행의 설명": [
+"STORE_A|시작 안 함|phase_a.<unit>[].interrupt_reason",
+"STORE_A|시작 안 함|phase_a.<unit>[].t_start_rel",
+"STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].elapsed_s",
+"STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].interrupt_reason",
+"STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].n_eval_observed",
+"STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].t_start_rel",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].elapsed_s",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].interrupt_reason",
+"STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].t_start_rel",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].elapsed_s",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].interrupt_reason",
+"STORE_A|중단 · 부분 기록|phase_a.<unit>[].t_start_rel"
+],
+"실행 순서의 기록": [
+"STORE_A||events",
+"STORE_A||events[].category",
+"STORE_A||events[].denominators",
+"STORE_A||events[].denominators[]",
+"STORE_A||events[].key",
+"STORE_A||events[].kind",
+"STORE_A||events[].reasons",
+"STORE_A||events[].seq",
+"STORE_A||seq"
+],
+"요약": [
+"STORE_A||summaries",
+"STORE_A||summaries.<unit>",
+"STORE_A||summaries.<unit>.J0",
+"STORE_A||summaries.<unit>.argmin_run_id",
+"STORE_A||summaries.<unit>.complete",
+"STORE_A||summaries.<unit>.expected",
+"STORE_A||summaries.<unit>.invalid_by_reason",
+"STORE_A||summaries.<unit>.n_rows",
+"STORE_A||summaries.<unit>.n_valid",
+"STORE_A||summaries.<unit>.per_seed_min",
+"STORE_A||summaries.<unit>.per_seed_min.<번호>",
+"STORE_A||summaries.<unit>.ranked_run_ids",
+"STORE_A||summaries.<unit>.ranked_run_ids[]",
+"STORE_A||summaries.<unit>.termination_counts",
+"STORE_A||summaries.<unit>.termination_counts.converged",
+"STORE_A||summaries.<unit>.unfit",
+"STORE_A||summaries.<unit>.x_hat",
+"STORE_A||summaries.<unit>.x_hat[]"
+],
+"행 무결성의 사본": [
+"STORE_A||row_integrity",
+"STORE_A||row_integrity.ok",
+"STORE_A||row_integrity.units",
+"STORE_A||row_integrity.units.<unit>",
+"STORE_A||row_integrity.units.<unit>.integrity_ok",
+"STORE_A||row_integrity.units.<unit>.legit_incomplete",
+"STORE_A||row_integrity.units.<unit>.n_planned",
+"STORE_A||row_integrity.units.<unit>.n_rows",
+"STORE_A||row_integrity.units.<unit>.structural"
+],
+"행 목록의 설명": [
+"ROWS_A||n_rows",
+"ROWS_A||order"
+],
+"정리": [
+"SUPERVISOR_A|부른 wave|[].drain_ok",
+"SUPERVISOR_A|부른 wave|[].owned_alive_after"
+],
+"사후 검사": [
+"SUPERVISOR_A|부르지 않은 wave|[].post_checks",
+"SUPERVISOR_A|부른 wave|[].post_checks[].check",
+"SUPERVISOR_A|부른 wave|[].post_checks[].task_id",
+"SUPERVISOR_A|부른 wave|[].post_checks[].unit",
+"SUPERVISOR_A|부른 wave|[].post_checks[].value",
+"SUPERVISOR_A|부른 wave|[].post_checks[].value.item",
+"SUPERVISOR_A|부른 wave|[].post_checks[].wave"
+],
+"미완 unit 의 P4": [
+"SUPERVISOR_A|미완 unit|[].units.<unit>.p4_ok"
+],
+"감시의 시각 · 표본 · 한도": [
+"SUPERVISOR_A|부르지 않은 wave|[].remaining",
+"SUPERVISOR_A|부르지 않은 wave|[].t0",
+"SUPERVISOR_A|부르지 않은 wave|[].t0_utc",
+"SUPERVISOR_A|부른 wave|[].deadline_rel",
+"SUPERVISOR_A|부른 wave|[].exitcodes",
+"SUPERVISOR_A|부른 wave|[].exitcodes.<번호>",
+"SUPERVISOR_A|부른 wave|[].limits",
+"SUPERVISOR_A|부른 wave|[].limits.disk_free",
+"SUPERVISOR_A|부른 wave|[].limits.disk_gap",
+"SUPERVISOR_A|부른 wave|[].limits.disk_new",
+"SUPERVISOR_A|부른 wave|[].limits.grace",
+"SUPERVISOR_A|부른 wave|[].limits.measure",
+"SUPERVISOR_A|부른 wave|[].limits.rss",
+"SUPERVISOR_A|부른 wave|[].limits.rss_gap",
+"SUPERVISOR_A|부른 wave|[].remaining",
+"SUPERVISOR_A|부른 wave|[].samples",
+"SUPERVISOR_A|부른 wave|[].samples.disk",
+"SUPERVISOR_A|부른 wave|[].samples.disk[].error",
+"SUPERVISOR_A|부른 wave|[].samples.disk[].gap_since_valid",
+"SUPERVISOR_A|부른 wave|[].samples.disk[].latency",
+"SUPERVISOR_A|부른 wave|[].samples.disk[].t_after",
+"SUPERVISOR_A|부른 wave|[].samples.disk[].t_before",
+"SUPERVISOR_A|부른 wave|[].samples.disk[].value",
+"SUPERVISOR_A|부른 wave|[].samples.disk[].value[]",
+"SUPERVISOR_A|부른 wave|[].samples.rss",
+"SUPERVISOR_A|부른 wave|[].samples.rss[].error",
+"SUPERVISOR_A|부른 wave|[].samples.rss[].gap_since_valid",
+"SUPERVISOR_A|부른 wave|[].samples.rss[].latency",
+"SUPERVISOR_A|부른 wave|[].samples.rss[].t_after",
+"SUPERVISOR_A|부른 wave|[].samples.rss[].t_before",
+"SUPERVISOR_A|부른 wave|[].samples.rss[].value",
+"SUPERVISOR_A|부른 wave|[].t0",
+"SUPERVISOR_A|부른 wave|[].t0_utc",
+"SUPERVISOR_A|부른 wave|[].t_return",
+"SUPERVISOR_A|부른 wave|[].t_stop",
+"SUPERVISOR_A|부른 wave|[].worker_deadline",
+"SUPERVISOR_A|부른 wave|[].worker_end",
+"SUPERVISOR_A|부른 wave|[].worker_end.<번호>",
+"SUPERVISOR_A|부른 wave|[].worker_end.<번호>.t",
+"SUPERVISOR_A|부른 wave|[].workers",
+"SUPERVISOR_A|부른 wave|[].workers.<번호>",
+"SUPERVISOR_A|부른 wave|[].workers.<번호>.pid",
+"SUPERVISOR_A|부른 wave|[].workers.<번호>.t"
+],
+"구조 중지의 설명": [
+"SUPERVISOR_A|부른 wave|[].structural[].kind",
+"SUPERVISOR_A|부른 wave|[].structural[].message",
+"SUPERVISOR_A|부른 wave|[].structural[].origin",
+"SUPERVISOR_A|부른 wave|[].structural[].stage",
+"SUPERVISOR_A|부른 wave|[].structural[].t",
+"SUPERVISOR_A|부른 wave|[].structural[].traceback",
+"SUPERVISOR_A|부른 wave|[].structural[].traceback[]",
+"SUPERVISOR_A|부른 wave|[].structural[].type"
+],
+"셈": [
+"END_RECORD||counts_for_validity",
+"END_RECORD||counts_for_validity.plan_units_missing_from_store",
+"END_RECORD||counts_for_validity.row_count_mismatch",
+"END_RECORD||counts_for_validity.unaccounted_runs",
+"END_RECORD||counts_for_validity.unaccounted_units"
+],
+"게시": [
+"END_RECORD||store_publish",
+"END_RECORD||store_publish.bytes",
+"END_RECORD||store_publish.error",
+"END_RECORD||store_publish.ok",
+"END_RECORD||store_publish.path",
+"END_RECORD||store_publish.sha256"
+],
+"유효성의 설명": [
+"END_RECORD||validity.reasons",
+"END_RECORD||validity_scope"
+],
+"유효성의 조각": [
+"END_RECORD||deadlines",
+"END_RECORD||deadlines.D_clean",
+"END_RECORD||deadlines.D_meas",
+"END_RECORD||deadlines.D_prep",
+"END_RECORD||deadlines.D_rec",
+"END_RECORD||deadlines.t_a0",
+"END_RECORD||deadlines.t_rec0",
+"END_RECORD||deadlines.t_run0",
+"END_RECORD||pre",
+"END_RECORD||pre.ok",
+"END_RECORD||pre.problems",
+"END_RECORD||records_before_end.expected",
+"END_RECORD||records_before_end.expected[]",
+"END_RECORD||records_before_end.file_set_ok",
+"END_RECORD||records_before_end.names",
+"END_RECORD||records_before_end.names[]",
+"END_RECORD||records_before_end.record_state",
+"END_RECORD||row_integrity_ok",
+"END_RECORD||runner.line_errors",
+"END_RECORD||runner.ok",
+"END_RECORD||runner.problems",
+"END_RECORD||runner.supervise_errors"
+],
+"다른 파일의 해시": [
+"END_RECORD||records_before_end.files.<파일>"
+],
+"실험 결과의 요약": [
+"END_RECORD||experiment",
+"END_RECORD||experiment.executed_runs",
+"END_RECORD||experiment.global_stops",
+"END_RECORD||experiment.not_run",
+"END_RECORD||experiment.not_run.<unit>",
+"END_RECORD||experiment.not_run.<unit>.category",
+"END_RECORD||experiment.not_run.<unit>.reason",
+"END_RECORD||experiment.note",
+"END_RECORD||experiment.persistent_stop",
+"END_RECORD||experiment.post_checks",
+"END_RECORD||experiment.run_states",
+"END_RECORD||experiment.run_states.COMPLETED",
+"END_RECORD||experiment.stage_a",
+"END_RECORD||experiment.stage_a.called",
+"END_RECORD||experiment.stage_a.error",
+"END_RECORD||experiment.stage_a.result",
+"END_RECORD||experiment.stage_a.result.planned",
+"END_RECORD||experiment.stage_a.result.planned[]",
+"END_RECORD||experiment.stage_a.result.rho",
+"END_RECORD||experiment.stage_a.result.rho[].complete",
+"END_RECORD||experiment.stage_a.result.rho[].denominators",
+"END_RECORD||experiment.stage_a.result.rho[].denominators[]",
+"END_RECORD||experiment.stage_a.result.rho[].status",
+"END_RECORD||experiment.stage_a.result.wave1",
+"END_RECORD||experiment.stage_a.result.wave1[]",
+"END_RECORD||experiment.stage_a.stop",
+"END_RECORD||experiment.unfit_units",
+"END_RECORD||experiment.unit_classes",
+"END_RECORD||experiment.unit_classes.미완 (기타)",
+"END_RECORD||experiment.unit_classes.미착수",
+"END_RECORD||experiment.unit_classes.완료",
+"END_RECORD||experiment.unit_classes.착수 뒤 중단",
+"END_RECORD||experiment.unit_verdicts",
+"END_RECORD||experiment.unit_verdicts.<unit>"
+],
+"끝 기록의 설명": [
+"END_RECORD||kind",
+"END_RECORD||stderr_bytes_at_end",
+"END_RECORD||stderr_bytes_at_end.bytes",
+"END_RECORD||stderr_bytes_at_end.note",
+"END_RECORD||stderr_bytes_at_end.regular_file"
+],
+"비용 규칙의 기록": [
+"RULE_A||note",
+"RULE_A||post_checks",
+"RULE_A||post_checks[].check",
+"RULE_A||post_checks[].task_id",
+"RULE_A||post_checks[].unit",
+"RULE_A||post_checks[].value",
+"RULE_A||post_checks[].value.item",
+"RULE_A||post_checks[].wave",
+"RULE_A||rules[].closed_at",
+"RULE_A||rules[].closed_at.<unit>",
+"RULE_A||rules[].closed_units",
+"RULE_A||rules[].closed_units[]",
+"RULE_A||rules[].errors",
+"RULE_A||rules[].n_calls",
+"RULE_A||rules[].params.deadline_rel",
+"RULE_A||rules[].params.min_samples",
+"RULE_A||rules[].params.n_tasks",
+"RULE_A||rules[].params.n_workers",
+"RULE_A||rules[].params.rules",
+"RULE_A||rules[].params.rules.cost",
+"RULE_A||rules[].params.rules.errors",
+"RULE_A||rules[].params.rules.priority",
+"RULE_A||rules[].params.rules.samples",
+"RULE_A||rules[].params.rules.unit",
+"RULE_A||rules[].params.tick_fields",
+"RULE_A||rules[].params.tick_fields[]",
+"RULE_A||rules[].params.unit_limit_s",
+"RULE_A||rules[].params.units",
+"RULE_A||rules[].params.units[]",
+"RULE_A||rules[].params.wave_id",
+"RULE_A||rules[].stop",
+"RULE_A||rules[].ticks",
+"RULE_A||rules[].ticks[][]",
+"RULE_A||rules[].unit_reasons",
+"RULE_A||units",
+"RULE_A||units.<unit>",
+"RULE_A|미완 unit|units.<unit>.p4_ok",
+"RULE_A|미완 unit|units.<unit>.p5",
+"RULE_A|부르지 않은 wave|waves[].p4_failures",
+"RULE_A|부르지 않은 wave|waves[].p5_units",
+"RULE_A|부르지 않은 wave|waves[].p5_units.<unit>",
+"RULE_A|부르지 않은 wave|waves[].p5_units.<unit>.basis",
+"RULE_A|부르지 않은 wave|waves[].p5_units.<unit>.verdict",
+"RULE_A|부르지 않은 wave|waves[].reason",
+"RULE_A|부르지 않은 wave|waves[].wave",
+"RULE_A|부른 wave|waves[].p4_failures",
+"RULE_A|부른 wave|waves[].p5_units",
+"RULE_A|부른 wave|waves[].p5_units.<unit>",
+"RULE_A|부른 wave|waves[].p5_units.<unit>.basis",
+"RULE_A|부른 wave|waves[].p5_units.<unit>.basis.first_start_rel",
+"RULE_A|부른 wave|waves[].p5_units.<unit>.basis.last_end_rel",
+"RULE_A|부른 wave|waves[].p5_units.<unit>.basis.limit_s",
+"RULE_A|부른 wave|waves[].p5_units.<unit>.basis.span_s",
+"RULE_A|부른 wave|waves[].p5_units.<unit>.verdict",
+"RULE_A|부른 wave|waves[].stop_rule.closed_at",
+"RULE_A|부른 wave|waves[].stop_rule.closed_at.<unit>",
+"RULE_A|부른 wave|waves[].stop_rule.closed_units",
+"RULE_A|부른 wave|waves[].stop_rule.closed_units[]",
+"RULE_A|부른 wave|waves[].stop_rule.errors",
+"RULE_A|부른 wave|waves[].stop_rule.n_calls",
+"RULE_A|부른 wave|waves[].stop_rule.params.deadline_rel",
+"RULE_A|부른 wave|waves[].stop_rule.params.min_samples",
+"RULE_A|부른 wave|waves[].stop_rule.params.n_tasks",
+"RULE_A|부른 wave|waves[].stop_rule.params.n_workers",
+"RULE_A|부른 wave|waves[].stop_rule.params.rules",
+"RULE_A|부른 wave|waves[].stop_rule.params.rules.cost",
+"RULE_A|부른 wave|waves[].stop_rule.params.rules.errors",
+"RULE_A|부른 wave|waves[].stop_rule.params.rules.priority",
+"RULE_A|부른 wave|waves[].stop_rule.params.rules.samples",
+"RULE_A|부른 wave|waves[].stop_rule.params.rules.unit",
+"RULE_A|부른 wave|waves[].stop_rule.params.tick_fields",
+"RULE_A|부른 wave|waves[].stop_rule.params.tick_fields[]",
+"RULE_A|부른 wave|waves[].stop_rule.params.unit_limit_s",
+"RULE_A|부른 wave|waves[].stop_rule.params.units",
+"RULE_A|부른 wave|waves[].stop_rule.params.units[]",
+"RULE_A|부른 wave|waves[].stop_rule.params.wave_id",
+"RULE_A|부른 wave|waves[].stop_rule.stop",
+"RULE_A|부른 wave|waves[].stop_rule.ticks",
+"RULE_A|부른 wave|waves[].stop_rule.ticks[][]",
+"RULE_A|부른 wave|waves[].stop_rule.unit_reasons",
+"RULE_A|부른 wave|waves[].wave",
+"RULE_A|완료 unit|units.<unit>.p4_ok",
+"RULE_A|완료 unit|units.<unit>.p5"
+],
+"승인과 결속의 사본": [
+"HEADER||approval",
+"HEADER||approval.approval",
+"HEADER||approval.approval.decision",
+"HEADER||approval.approval.execution_request",
+"HEADER||approval.approval.execution_request.path",
+"HEADER||approval.approval.execution_request.sha256",
+"HEADER||approval.approval.kind",
+"HEADER||approval.approval.scope",
+"HEADER||approval.approval.user_text",
+"HEADER||approval.binding",
+"HEADER||approval.binding.approval_scope",
+"HEADER||approval.binding.disk_every_s",
+"HEADER||approval.binding.inputs",
+"HEADER||approval.binding.inputs.<파일>",
+"HEADER||approval.binding.inputs.<파일>.bytes",
+"HEADER||approval.binding.inputs.<파일>.sha256",
+"HEADER||approval.binding.limits_a",
+"HEADER||approval.binding.limits_a.disk_free",
+"HEADER||approval.binding.limits_a.disk_gap",
+"HEADER||approval.binding.limits_a.disk_new",
+"HEADER||approval.binding.limits_a.grace",
+"HEADER||approval.binding.limits_a.rss",
+"HEADER||approval.binding.limits_a.rss_gap",
+"HEADER||approval.binding.n_workers",
+"HEADER||approval.binding.paths",
+"HEADER||approval.binding.paths.data",
+"HEADER||approval.binding.paths.evidence",
+"HEADER||approval.binding.paths.work",
+"HEADER||approval.binding.sources_a",
+"HEADER||approval.binding.sources_a.path",
+"HEADER||approval.binding.sources_a.sha256",
+"HEADER||approval.binding.sources_a_frame",
+"HEADER||approval.binding.sources_a_frame.path",
+"HEADER||approval.binding.sources_a_frame.sha256",
+"HEADER||approval.binding.tick_s",
+"HEADER||approval.binding.times_s",
+"HEADER||approval.binding.times_s.child_wait",
+"HEADER||approval.binding.times_s.clean",
+"HEADER||approval.binding.times_s.measure",
+"HEADER||approval.binding.times_s.prep",
+"HEADER||approval.binding.times_s.record",
+"HEADER||approval.binding.times_s.remaining_min",
+"HEADER||approval.binding.times_s.unit",
+"HEADER||approval.ledger_sha256",
+"HEADER||approval.request_sha256",
+"HEADER||approval.section_sha256",
+"HEADER||approval_section",
+"HEADER||consumed_binding",
+"HEADER||consumed_binding.approval_scope",
+"HEADER||consumed_binding.disk_every_s",
+"HEADER||consumed_binding.inputs",
+"HEADER||consumed_binding.inputs.<파일>",
+"HEADER||consumed_binding.inputs.<파일>.bytes",
+"HEADER||consumed_binding.inputs.<파일>.sha256",
+"HEADER||consumed_binding.limits_a",
+"HEADER||consumed_binding.limits_a.disk_free",
+"HEADER||consumed_binding.limits_a.disk_gap",
+"HEADER||consumed_binding.limits_a.disk_new",
+"HEADER||consumed_binding.limits_a.grace",
+"HEADER||consumed_binding.limits_a.rss",
+"HEADER||consumed_binding.limits_a.rss_gap",
+"HEADER||consumed_binding.n_workers",
+"HEADER||consumed_binding.paths",
+"HEADER||consumed_binding.paths.data",
+"HEADER||consumed_binding.paths.evidence",
+"HEADER||consumed_binding.paths.work",
+"HEADER||consumed_binding.sources_a",
+"HEADER||consumed_binding.sources_a.path",
+"HEADER||consumed_binding.sources_a.sha256",
+"HEADER||consumed_binding.sources_a_frame",
+"HEADER||consumed_binding.sources_a_frame.path",
+"HEADER||consumed_binding.sources_a_frame.sha256",
+"HEADER||consumed_binding.tick_s",
+"HEADER||consumed_binding.times_s",
+"HEADER||consumed_binding.times_s.child_wait",
+"HEADER||consumed_binding.times_s.clean",
+"HEADER||consumed_binding.times_s.measure",
+"HEADER||consumed_binding.times_s.prep",
+"HEADER||consumed_binding.times_s.record",
+"HEADER||consumed_binding.times_s.remaining_min",
+"HEADER||consumed_binding.times_s.unit",
+"HEADER||disk_every_s",
+"HEADER||execution_request",
+"HEADER||execution_request.path",
+"HEADER||execution_request.sha256",
+"HEADER||ledger",
+"HEADER||limits_a",
+"HEADER||limits_a.disk_free",
+"HEADER||limits_a.disk_gap",
+"HEADER||limits_a.disk_new",
+"HEADER||limits_a.grace",
+"HEADER||limits_a.rss",
+"HEADER||limits_a.rss_gap",
+"HEADER||n_workers",
+"HEADER||sources",
+"HEADER||sources.files",
+"HEADER||sources.files.<파일>",
+"HEADER||sources.files.<파일>.bytes",
+"HEADER||sources.files.<파일>.sha256",
+"HEADER||sources.path",
+"HEADER||sources.sha256",
+"HEADER||tick_s",
+"HEADER||times_s",
+"HEADER||times_s.child_wait",
+"HEADER||times_s.clean",
+"HEADER||times_s.measure",
+"HEADER||times_s.prep",
+"HEADER||times_s.record",
+"HEADER||times_s.remaining_min",
+"HEADER||times_s.unit"
+],
+"실행기가 읽은 입력의 기록": [
+"HEADER||arrays",
+"HEADER||arrays.arrays_dir",
+"HEADER||arrays.arrays_json_c6_manifest_sha256",
+"HEADER||arrays.arrays_json_c6_note",
+"HEADER||arrays.c6_direct_match",
+"HEADER||arrays.c6_direct_match.<파일>",
+"HEADER||arrays.c6_manifest_sha256",
+"HEADER||arrays.manifest_sha256",
+"HEADER||h_arrays",
+"HEADER||identity.record",
+"HEADER||identity.record.executable",
+"HEADER||identity.record.lock_sha256_now",
+"HEADER||identity.record.prefix",
+"HEADER||identity.record.profile_sha256_now",
+"HEADER||identity.record.seal_manifest_sha256",
+"HEADER||identity.record.venv",
+"HEADER||identity.record.version",
+"HEADER||identity.seal_path",
+"HEADER||inputs_start",
+"HEADER||inputs_start.<파일>",
+"HEADER||inputs_start.<파일>.bytes",
+"HEADER||inputs_start.<파일>.expected",
+"HEADER||inputs_start.<파일>.expected.bytes",
+"HEADER||inputs_start.<파일>.expected.sha256",
+"HEADER||inputs_start.<파일>.ok",
+"HEADER||inputs_start.<파일>.path",
+"HEADER||inputs_start.<파일>.sha256"
+],
+"자료 쪽 식별": [
+"HEADER||consumed",
+"HEADER||consumed.halfcell",
+"HEADER||consumed.models",
+"HEADER||consumed.models.<번호>",
+"HEADER||gates",
+"HEADER||gates.<번호>",
+"HEADER||gates.<번호>.V_first",
+"HEADER||gates.<번호>.V_last",
+"HEADER||gates.<번호>.accepted",
+"HEADER||gates.<번호>.c_a",
+"HEADER||gates.<번호>.c_b",
+"HEADER||gates.<번호>.dev_first",
+"HEADER||gates.<번호>.dev_last",
+"HEADER||gates.<번호>.nu",
+"HEADER||p0_binding",
+"HEADER||p0_binding.NE",
+"HEADER||p0_binding.NE.q_NE_hc_max_record_only",
+"HEADER||p0_binding.PE",
+"HEADER||p0_binding.PE.max_q",
+"HEADER||p0_binding.PE.n_q_PE_hc",
+"HEADER||p0_binding.equal",
+"HEADER||p0_binding.references",
+"HEADER||p0_binding.references[].Q_first",
+"HEADER||p0_binding.references[].Q_last",
+"HEADER||p0_binding.references[].V_first",
+"HEADER||p0_binding.references[].V_last",
+"HEADER||p0_binding.references[].cell_idx",
+"HEADER||p0_binding.references[].kind",
+"HEADER||p0_binding.references[].n_points",
+"HEADER||p0_binding.references[].sheet",
+"HEADER||p0_binding.references[].step_idx",
+"HEADER||p0_binding.rows",
+"HEADER||p0_binding.rows[].Q_exp_max",
+"HEADER||p0_binding.rows[].Q_first",
+"HEADER||p0_binding.rows[].V_first",
+"HEADER||p0_binding.rows[].V_last",
+"HEADER||p0_binding.rows[].cell_idx",
+"HEADER||p0_binding.rows[].n_points",
+"HEADER||p0_binding.rows[].row",
+"HEADER||p0_binding.rows[].sheet",
+"HEADER||p0_binding.rows[].step_idx",
+"HEADER||util_file",
+"HEADER||xlsx"
+],
+"실행의 자리와 설명": [
+"HEADER||argv",
+"HEADER||argv[]",
+"HEADER||blas_env",
+"HEADER||blas_env.MKL_NUM_THREADS",
+"HEADER||blas_env.OMP_NUM_THREADS",
+"HEADER||blas_env.OPENBLAS_NUM_THREADS",
+"HEADER||cwd",
+"HEADER||deadlines",
+"HEADER||deadlines.D_clean",
+"HEADER||deadlines.D_meas",
+"HEADER||deadlines.D_prep",
+"HEADER||deadlines.D_rec",
+"HEADER||deadlines.t_a0",
+"HEADER||deadlines.t_rec0",
+"HEADER||deadlines.t_run0",
+"HEADER||evidence",
+"HEADER||identity.full_c6_check",
+"HEADER||identity.note",
+"HEADER||implementation_basis",
+"HEADER||implementation_basis.note",
+"HEADER||implementation_basis.opts_path",
+"HEADER||implementation_basis.path",
+"HEADER||kind",
+"HEADER||out",
+"HEADER||prepare_elapsed_s",
+"HEADER||record_files",
+"HEADER||record_files[]",
+"HEADER||start_utc",
+"HEADER||t_a0",
+"HEADER||units",
+"HEADER||units[]",
+"HEADER||work"
+]
+},
+"까닭": {
+"평가 수의 크기": "0 인지 아닌지만 쓴다 (관측과 미관측을 가른다). 형과 있음은 본다. 센 수가 맞는지는 판정기가 알 수 없다",
+"부분 기록의 평가 수": "감시가 본 하한 이상이면 받는다. 첫 통지가 실패하면 하한이 실제보다 작다",
+"까닭의 글자": "비어 있지 않은 글자면 받는다. 분류나 이름은 따로 본다",
+"분모가 되지 않은 값": "ρ 의 분모를 바꾸지 않는 `value` · `witness` 는 보이지 않는다 (최소가 아닌 행 · ρ 가 돌지 않은 행 번호). 목적함수를 다시 계산하지 않는다",
+"ρ 의 값": "값이 같은 정수 (1.0 과 1) 는 같게 본다. 증인의 판정은 잔차에서 나오므로 다시 계산하지 않으면 알 수 없다",
+"실험 값": "목적함수 · 잔차 · 해는 다시 계산해야 맞는지 안다. 판정기는 계산하지 않는다 (C4-B 가 행에서 다시 만든다)",
+"최적화기의 보고": "끝난 까닭과 오류의 설명이다. 평가 수 0 인 행의 `termination` 만 6 이 본다. 나머지는 run-a 의 행 무결성이 보고 그 결과를 현행 항목이 본다",
+"행의 시각과 자원": "시작점 · 옵션과 무관하다",
+"경고": "집계 (WARNINGS.json) 를 현행 항목이 본다",
+"부분 기록의 나머지": "세 곳의 사본이 서로 같은지만 본다 (7 의 `pair`). 여기서는 세 곳을 함께 바꿨다",
+"중단 행의 설명": "볼 시작점이 없는 행이다. 부분 기록이 있으면 평가 수의 하한만 쓴다",
+"실행 순서의 기록": "사건의 목록이다. 셈은 현행 항목이 COUNTS.json 에서 본다",
+"요약": "C4-B 는 이 칸을 쓰지 않고 행에서 다시 만들어 덮어쓴다",
+"행 무결성의 사본": "원본 (ROW_INTEGRITY_A.json) 을 현행 항목이 본다",
+"행 목록의 설명": "행의 내용 전체를 5 가 STORE_A 와 견준다",
+"정리": "현행 항목이 본다",
+"사후 검사": "종류와 P4 는 현행 항목이 본다. 목록이 비었는지는 2 가 본다 — 감시가 이미 중지를 적은 wave 에서는 그것이 까닭이라 목록을 보지 않는다",
+"미완 unit 의 P4": "완료하지 않은 unit 은 어차피 인계되지 않는다",
+"감시의 시각 · 표본 · 한도": "시작점 · 옵션과 무관하다",
+"구조 중지의 설명": "번호와 부분 기록만 본다 (7)",
+"셈": "현행 항목이 본다",
+"게시": "현행 항목이 STORE_A 의 바이트와 견준다",
+"유효성의 설명": "`valid` 는 8 이 쓴다. 있음과 형은 현행 항목이 본다",
+"유효성의 조각": "run-a 가 `validity.valid` 를 정할 때 모은 값이다. 판정기는 모은 값을 8 에서 쓰고, 원근거는 현행 항목이 파일에서 다시 본다",
+"다른 파일의 해시": "새 두 항목이 읽는 네 파일만 견준다. 나머지는 현행 항목이 내용을 읽는다",
+"실험 결과의 요약": "행과 감시 줄에서 다시 볼 수 있는 값이다. 있음만 현행 항목이 본다",
+"끝 기록의 설명": "글자와 크기다",
+"비용 규칙의 기록": "`maxfev` 와 수만 본다 (3). P4 와 P5 의 판정은 감시 줄에서 본다",
+"부르지 않은 wave 의 표지": "true 가 아니면 부르지 않은 것으로 읽는다. 감시 줄의 표지는 4 가 형까지 본다",
+"승인과 결속의 사본": "원본 (원장의 승인 블록 · 요청서의 결속 블록 · 소스 목록) 을 현행 항목이 직접 본다",
+"실행기가 읽은 입력의 기록": "봉인과 배열은 판정기가 고정 바이트에서 직접 읽고 (1), 행의 `x0` 를 그것과 견준다 (5)",
+"자료 쪽 식별": "시작점 · 옵션과 무관하다. 자료의 바이트는 launcher 가 본다",
+"실행의 자리와 설명": "경로 · 시각 · 글자 · 이름의 사본이다 (unit 이름은 STORE_A 에서 본다)"
+}
+}
