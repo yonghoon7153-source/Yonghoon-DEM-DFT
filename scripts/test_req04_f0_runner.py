@@ -14,6 +14,7 @@ import contextlib
 import io
 import json
 import math
+import platform
 import random
 import re
 import shutil
@@ -220,6 +221,39 @@ class Crash(unittest.TestCase):
                     self.assertTrue((ctx.folder / name).is_file(), name)
 
 
+class Binding(unittest.TestCase):
+    """영수증과 항목 사이의 묶음 (등록 L548 ② · ⑤)."""
+
+    def test_receipt_names_the_machine_without_its_name(self):
+        m = R.machine_facts()
+        self.assertGreater(m["cores"], 0)
+        self.assertGreater(m["mem_total_gb"], 0)
+        self.assertGreaterEqual(m["mem_total_gb"], m["mem_available_gb"])
+        self.assertTrue(set(m) <= {"cores", "mem_total_gb", "mem_available_gb", "system", "machine", "libc"})
+        self.assertNotIn(platform.node(), json.dumps(m)) if platform.node() else None
+
+    def test_later_items_read_only_what_the_earlier_item_wrote(self):
+        """앞 항목이 남긴 지문 (SHA256SUMS) 과 한 바이트라도 다르면 멈춘다."""
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "f03"
+            d.mkdir()
+            (d / "readings.json").write_text('{"item": "f03"}\n', encoding="utf-8")
+            (d / "S2_end_atoms.tsv").write_text("id\n1\n", encoding="utf-8")
+            with self.assertRaises(R.TechnicalStop):                             # 지문 목록이 없다
+                R.verified(d, ["readings.json"])
+            R.write_sums(d)
+            self.assertEqual(R.verified(d, ["S2_end_atoms.tsv"]), {"S2_end_atoms.tsv": R.sha256(d / "S2_end_atoms.tsv")})
+            self.assertEqual(R.readings_of(d), {"item": "f03"})
+            with self.assertRaises(R.TechnicalStop):                             # 목록에 없는 파일
+                R.verified(d, ["other.tsv"])
+            (d / "S2_end_atoms.tsv").write_text("id\n2\n", encoding="utf-8")
+            with self.assertRaises(R.TechnicalStop):
+                R.verified(d, ["S2_end_atoms.tsv"])
+            (d / "readings.json").write_text('{"item": "f03" }\n', encoding="utf-8")
+            with self.assertRaises(R.TechnicalStop):
+                R.readings_of(d)
+
+
 class GoGuard(unittest.TestCase):
     """등록 런은 1저자의 GO 글과 자원 상한 없이는 시작하지 않는다."""
 
@@ -261,12 +295,17 @@ class GoGuard(unittest.TestCase):
                 R.require_before(t, "f02")
             (t / "f01").mkdir()
             (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "registered", "state": "met"}))
+            with self.assertRaises(R.Refuse):                                    # 그 항목이 남긴 지문이 없다 (손으로 만든 판정)
+                R.require_before(t, "f02")
+            R.write_sums(t / "f01")
             R.require_before(t, "f02")
             for state in ("not_met", "technical_stop", "na", "??"):
                 (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "registered", "state": state}))
+                R.write_sums(t / "f01")
                 with self.assertRaises(R.Refuse, msg=state):
                     R.require_before(t, "f02")
             (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "demo", "state": "met"}))
+            R.write_sums(t / "f01")
             with self.assertRaises(R.Refuse):
                 R.require_before(t, "f02")
 
@@ -278,6 +317,7 @@ class GoGuard(unittest.TestCase):
             put = lambda state: (t / "f01" / "verdict.json").write_text(json.dumps({"item": "f01", "case": "registered", "state": state}))  # noqa: E731
             for state, ok in (("not_met", True), ("na", True), ("technical_stop", False)):
                 put(state)
+                R.write_sums(t / "f01")
                 with self.assertRaises(R.Refuse):
                     R.require_before(t, "f02")
                 if ok:

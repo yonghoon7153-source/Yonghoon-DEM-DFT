@@ -60,7 +60,7 @@ F0_SHA_EOF
 same(){ (cd "$1" 2> /dev/null && sums | sha256sum -c --quiet - > /dev/null 2>&1); }
 
 get_code(){
-  local d url repo="" ref
+  local d url repo="" ref got=0
   if same "$CODE"; then ok "코드 @N@ 파일 sha256 모두 맞음 (이미 있음)"; return; fi
   for d in "$HOME"/*/; do
     url=$(git -C "$d" remote get-url origin 2> /dev/null) || continue
@@ -69,6 +69,7 @@ get_code(){
   if [ -z "$repo" ]; then bad "리포 사본을 집 폴더에서 못 찾음"; return; fi
   for ref in "$REF" "$REF-backup"; do
     git -C "$repo" fetch -q origin "$ref" 2> /dev/null || continue
+    got=1
     rm -rf "$RUN/code.new"
     mkdir -p "$RUN/code.new"
     git -C "$repo" archive FETCH_HEAD $(sums | awk '{print $2}') 2> /dev/null | tar -x -C "$RUN/code.new" 2> /dev/null
@@ -80,6 +81,7 @@ get_code(){
     fi
   done
   rm -rf "$RUN/code.new"
+  if [ "$got" = 0 ]; then bad "원격에서 가지를 받지 못했다 ($REF) — 인터넷 · 권한을 보고 다시"; return; fi
   bad "원격 가지의 파일이 이 블록의 sha256 과 다르다 — 바꾸지 말고 세션에 알려 주세요"
 }
 
@@ -234,6 +236,10 @@ def selftest() -> int:
         env.update(HOME=str(home), PY=str(wrap), LMP=str(lmp))
         sh = lambda s: subprocess.run(["bash"], input=s, env=env, cwd=str(home), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)  # noqa: E731
         f0 = "bash ~/req04_f0_20261223/f0.sh "
+        moved = origin.rename(origin.with_name("gone"))
+        r = sh(text)
+        note("원격에 닿지 못하면 그렇게 말한다", "받지 못했다" in r.stdout and "✅ 점검 끝" not in r.stdout, r.stdout)
+        moved.rename(origin)
         r = sh(text)
         note("원격에 파일이 없으면 멈춘다", "sha256 과 다르다" in r.stdout and "✅ 점검 끝" not in r.stdout, r.stdout)
         r = sh(f0 + 'start f01 "1저자 GO 2026-12-24"')

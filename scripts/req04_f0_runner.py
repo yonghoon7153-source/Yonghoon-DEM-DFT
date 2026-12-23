@@ -614,6 +614,38 @@ def write_sums(folder: Path) -> None:
     write_text(Path(folder) / "SHA256SUMS", "".join(f"{sha256(p)}  {p.relative_to(folder).as_posix()}\n" for p in files))
 
 
+def verified(item_folder: Path, names: Sequence[str]) -> Dict[str, str]:
+    """그 항목이 끝날 때 남긴 지문 (SHA256SUMS) 과 견준다 → {이름: sha256}.  목록이 없거나 다르면 기술 중지 (등록 L548 ⑤)."""
+    folder = Path(item_folder)
+    try:
+        sums = {n: h for h, n in (ln.split("  ", 1) for ln in (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines())}
+        now = {n: sha256(folder / n) for n in names}
+    except (OSError, ValueError):
+        raise TechnicalStop(f"{folder.name}: 지문 목록이나 파일이 없다")
+    off = [n for n in names if sums.get(n) != now[n]]
+    if off:
+        raise TechnicalStop(f"{folder.name}: 그 항목이 남긴 지문과 다르다: {' · '.join(off)}")
+    return now
+
+
+def readings_of(item_folder: Path) -> dict:
+    """앞 항목의 읽은 값 — 지문이 맞을 때만."""
+    verified(item_folder, ["readings.json"])
+    return json.loads((Path(item_folder) / "readings.json").read_text(encoding="utf-8"))
+
+
+def machine_facts() -> dict:
+    """실행 기계 — 이름 없이 코어 · 메모리 · C 라이브러리만 (등록 L548 ②)."""
+    mem = {}
+    try:
+        with open("/proc/meminfo") as f:
+            mem = {ln.split(":")[0]: round(int(ln.split()[1]) / 1048576.0, 1) for ln in f if ln.startswith(("MemTotal", "MemAvailable"))}
+    except (OSError, ValueError, IndexError):
+        pass
+    return {"cores": os.cpu_count(), "mem_total_gb": mem.get("MemTotal", 0.0), "mem_available_gb": mem.get("MemAvailable", 0.0), "system": platform.system(), "machine": platform.machine(),
+            "libc": " ".join(platform.libc_ver())}
+
+
 CODE_FILES = ("scripts/req04_f0_runner.py", "scripts/req04_f0_judge.py", "scripts/req04_weak_boundary.py", "scripts/req03_trackb_bpm_mapping.py",
               "scripts/req03_trackb_twosphere.py", "scripts/check_req04_seal.py", REG_DOC)
 
@@ -662,8 +694,11 @@ def require_before(out: Path, item: str, despite: Sequence[str] = ()) -> None:
             v = json.loads(p.read_text(encoding="utf-8"))
             ok = v["item"] == before and v["case"] == "registered" and (v["state"] == judge_mod.MET or before in despite and v["state"] in (judge_mod.NOT_MET, judge_mod.NA))
             word = v["state"]
+            verified(p.parent, ["verdict.json"])
         except (OSError, ValueError, KeyError, TypeError):
             ok, word = False, "판정이 없다"
+        except TechnicalStop as exc:
+            ok, word = False, str(exc)
         if not ok:
             raise Refuse(f"앞 항목 {before} 이 넘음이 아니다 ({word}) — 1저자가 정한 뒤에 간다")
 
@@ -688,7 +723,7 @@ class Context:
         return {"item": self.item, "case": self.case, "state": state, "go": self.go,
                 "started_utc": datetime.datetime.fromtimestamp(self.start, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "wall_seconds": round(time.time() - self.start, 1), "cap_hours": self.cap_hours, "cap_gb": self.cap_gb, "retries": 0,
-                "lammps": self.facts, "mpi": " ".join(self.mpi), "python": platform.python_version(),
+                "lammps": self.facts, "machine": machine_facts(), "mpi": " ".join(self.mpi), "python": platform.python_version(),
                 "code_sha256": {f: sha256(ROOT / f) for f in CODE_FILES}, "numbers": _plain(self.num), "choices": self.choices, **self.extra}
 
 
@@ -1634,7 +1669,7 @@ def item_f03(ctx: Context) -> dict:
 def item_f04(ctx: Context) -> dict:
     """10 · 100 MPa 침대 (시드 1) 를 나란히 돌리고, 400 MPa 는 F0-3 의 같은 침대를 읽는다 (다시 돌리지 않는다)."""
     top = max(ctx.num["v_S1"])
-    before = json.loads((ctx.folder.parent / "f03" / "readings.json").read_text(encoding="utf-8"))
+    before = readings_of(ctx.folder.parent / "f03")
     if before.get("P_fab_MPa") != top or before.get("item") != "f03":
         raise Refuse("F0-3 의 읽은 값이 아니다")
     got: Dict[int, object] = {}
@@ -1755,11 +1790,14 @@ def load_bed(folder: Path) -> Tuple[Dict[int, Tuple[float, float, float, float]]
 
 
 def bed_folders(ctx: Context) -> Dict[int, Tuple[Path, dict]]:
-    """제작압마다 (S2 끝 상태의 폴더, 그 침대의 읽은 값)."""
-    out = ctx.folder.parent
-    beds = json.loads((out / "f04" / "readings.json").read_text(encoding="utf-8"))["beds"]
-    top = max(ctx.num["v_S1"])
-    return {b["P_fab_MPa"]: (out / "f03" if b["P_fab_MPa"] == top else out / "f04" / f"P{b['P_fab_MPa']}", b) for b in beds}
+    """제작압마다 (S2 끝 상태의 폴더, 그 침대의 읽은 값) — 그 상태의 두 파일이 침대를 만든 항목의 지문과 같을 때만."""
+    out, got = ctx.folder.parent, {}
+    for b in readings_of(out / "f04")["beds"]:
+        P = b["P_fab_MPa"]
+        item, sub = (out / "f03", "") if P == max(ctx.num["v_S1"]) else (out / "f04", f"P{P}/")
+        got[P] = (item / sub, b)
+        ctx.extra.setdefault("S2_end_sha256", {})[str(P)] = verified(item, [sub + "S2_end_atoms.tsv", sub + "S2_end_contacts.tsv"])
+    return got
 
 
 def prepare(ctx: Context, P: int, where: Path, bed: dict, sub: Path) -> Tuple[dict, dict]:
@@ -1918,9 +1956,9 @@ def item_f07(ctx: Context) -> dict:
     if ctx.choices["s4_plate"] != "touching_ride":
         raise Refuse("S4 에서 판이 결합 침대를 미는 법이 정해지지 않았다")
     num, ch, out = ctx.num, ctx.choices, []
-    sign = json.loads((ctx.folder.parent / "f01" / "readings.json").read_text(encoding="utf-8"))["records"]["bond_virial_tension_positive"]
+    sign = readings_of(ctx.folder.parent / "f01")["records"]["bond_virial_tension_positive"]
     divs = {}
-    for b in json.loads((ctx.folder.parent / "f06" / "readings.json").read_text(encoding="utf-8"))["beds"]:
+    for b in readings_of(ctx.folder.parent / "f06")["beds"]:
         good = [t["div"] for t in b["trials"] if t["fluct"] <= num["energy_tol"]]
         if not good:
             raise TechnicalStop(f"{b['P_fab_MPa']} MPa 결합망: 에너지 점검을 넘은 dt 가 없다 — 그 망은 중지 (등록 L586)")
@@ -2118,6 +2156,8 @@ def show_check(a) -> int:
     doc = (ROOT / REG_DOC).read_text(encoding="utf-8").split("\n")
     off = [k for k, r in REG.items() if r.text not in doc[r.line - 1]]
     print(f"등록 숫자 {len(REG)} 칸: " + ("줄과 글자가 모두 맞다" if not off else f"어긋남 {off}"))
+    m = machine_facts()
+    print(f"기계: 코어 {m['cores']} · 메모리 {m['mem_total_gb']:g} GB (남은 {m['mem_available_gb']:g}) · {m['libc']} · 파이썬 {platform.python_version()}")
     if a.lmp:
         f = lammps_facts([need_file(a.lmp, "실행본")], Path.cwd())
         print(f"실행본: {f['version']} · 패키지 {len(f['packages'])} ({'GRANULAR · BPM 있음' if {'GRANULAR', 'BPM'} <= set(f['packages']) else 'GRANULAR 나 BPM 이 없다'}) · sha256 {f['sha256'][:12]}… · "
