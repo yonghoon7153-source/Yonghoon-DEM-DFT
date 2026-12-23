@@ -23,6 +23,9 @@
 # 바꾸는 것: 블록 · 줄의 봉인 해시 · 매니페스트 지문 · 원자료 지문 둘 · 계획 해시 둘 — 가짜 체크포인트로 다시 봉인한 매니페스트 · 장난감 원자료라서.
 #   나머지 지문 열셋은 노트 그대로 작업 폴더 파일과 대조한다 (노트 지문이 낡으면 양성이 빨강).
 #
+# 핀 (12-23): 도구 · 매니페스트 · 카드 · 결정 원장 · MP 껍질은 작업 폴더가 아니라 S0-4 · S0-5 블록 지문이 박은 커밋 (S045_PIN · 기본 d5a95ab73) 에서 git archive 로 꺼낸다 —
+#   S0-6 · S0-7 이 같은 러너 · 감시를 넓혀 지문이 바뀌었다 (S0-4 · S0-5 는 회수 끝 · 블록은 그 판에서만 돈다 · S0-1 · S0-3 시험과 같은 꼴).
+#
 # ⛔ 이 도구가 못 하는 것
 #   · 진짜 QE (relax · neb.x 의 수렴 · 시간 · 메모리 · EXIT 처리 · 문구) · kgy 의 ldd 꼴 · 진짜 nvidia-smi 출력을 확인하지 못한다 (전부 대역).
 #   · 블록의 배관 · 지킴 줄 · 멈춤 자리 · 이어 돌기 · 회수 묶음 · 누출 검사 · 푸시까지만 본다.
@@ -40,9 +43,11 @@ K3REL=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s03
 O4=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04
 O5=db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05
 FHOST=kgy-fake-host
+PIN=${S045_PIN:-d5a95ab73}   # S0-4 · S0-5 블록 지문이 박은 도구 판
+PIN_FULL=$(git -C "$REPO" rev-parse -q --verify "$PIN^{commit}" 2>/dev/null) || { echo "⛔ 핀 판 $PIN 이 저장소 히스토리에 없다 (얕은 복제?) — S045_PIN"; exit 2; }
 
 if [ "${RUNNER_MUTANTS:-0}" = 1 ]; then
-  RUNF="$REPO/tools/doping/run_li2s_stage0_kgy.sh"
+  RUNF=$(mktemp) && git -C "$REPO" show "$PIN_FULL:tools/doping/run_li2s_stage0_kgy.sh" > "$RUNF" || exit 2
   MN=(); MO=(); MW=(); MC=()
   mut() { MN+=("$1"); MO+=("$2"); MW+=("$3"); MC+=("$4"); }   # 이름 · 옛 글 (러너에 꼭 한 번) · 새 글 · 빨개져야 할 시험
   mut "CHECK GPU 문이 먼저 (빈 입력 머리 전)" '  gpu_wait   # GPU 문이 먼저' '  true   # GPU 문이 먼저' grun
@@ -172,11 +177,10 @@ printf 'fake uma-s-1p1 checkpoint bytes (stage0 kgy S0-4/S0-5 block test)\n' > "
 FAKE_CK=$(sha256sum < "$T/fixture/uma.pt" | cut -c1-64)
 SEED=$T/seed_good
 mkdir -p "$SEED"
-( cd "$REPO" && { git ls-files -co --exclude-standard -- tools/doping tools/sei tools/cascade tools/lib "$M"
-                  printf '%s\n' "$CARD" db/governance/decisions.json "$SHELLM"; } | grep -v '/_mut[0-9]*_' | sort -u | tar -cf - -T - ) \
-  | tar -xf - -C "$SEED" || { echo "⛔ 시험 씨앗 만들기 실패"; exit 2; }
-cp "$REPO/.gitignore" "$SEED/.gitignore"
-RUN_REAL=$(sha256sum < "$REPO/tools/doping/run_li2s_stage0_kgy.sh" | cut -c1-64)
+mkdir -p "$T/pin"
+git -C "$REPO" archive "$PIN_FULL" -- tools/doping tools/sei tools/cascade tools/lib "$M" "$CARD" db/governance/decisions.json "$SHELLM" .gitignore | tar -xf - -C "$T/pin" \
+  && cp -a "$T/pin/." "$SEED/" || { echo "⛔ 시험 씨앗 만들기 실패"; exit 2; }
+RUN_REAL=$(sha256sum < "$T/pin/tools/doping/run_li2s_stage0_kgy.sh" | cut -c1-64)
 if [ -n "${MUT_RUNNER_OLD:-}" ]; then   # 러너 깨기 (RUNNER_MUTANTS 하위 실행) — 씨앗의 러너만 바꾼다 · 블록의 러너 지문은 sub() 가 바꾼 러너 것으로
   "$PY_BIN" -c 'import sys,os; p=sys.argv[1]; s=open(p,encoding="utf-8").read(); o=os.environ["MUT_RUNNER_OLD"]; n=os.environ["MUT_RUNNER_NEW"]
 assert s.count(o) == 1, ("깰 글", s.count(o)); open(p,"w",encoding="utf-8").write(s.replace(o, n))' "$SEED/tools/doping/run_li2s_stage0_kgy.sh" \
@@ -331,9 +335,9 @@ case "$(printf '%s\n' "$B4_0" | head -1)$(printf '%s\n' "$B5_0" | head -1)" in
   *) say "s01 첫 줄" 1;; esac
 case "$(printf '%s\n' "$BC4_0" | head -1)$(printf '%s\n' "$BC5_0" | head -1)" in
   'set +H; echo "kgy — 회수: 검사용'*'run 아님'*'set +H; echo "kgy — 회수: 검사용'*'run 아님'*) say "s02 회수 둘 첫 줄이 '검사용 … run 아님' 을 먼저 말한다" 0;; *) say "s02 회수 첫 줄" 1;; esac
-( cd "$REPO" && printf '%s\n' "$B4_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1 \
-  && ( cd "$REPO" && printf '%s\n' "$B5_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1
-say "s03 지문 열넷 (S0-4 · S0-5 같은 도구 열 + 카드 · 매니페스트 · PP · MP 껍질) = 작업 폴더 파일 (노트 지문이 낡지 않았다)" $?
+( cd "$T/pin" && printf '%s\n' "$B4_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1 \
+  && ( cd "$T/pin" && printf '%s\n' "$B5_0" | grep -aoE '"[0-9a-f]{64}  [^"]+"' | tr -d '"' | sed 's|\$M/|'"$M"'/|' | sha256sum -c --quiet - ) >/dev/null 2>&1
+say "s03 지문 열넷 (S0-4 · S0-5 같은 도구 열 + 카드 · 매니페스트 · PP · MP 껍질) = 핀 판 ($PIN) 파일" $?
 { [ "$(printf '%s\n' "$B4_0" | grep -acE '"[0-9a-f]{64}  [^"]+"')" = 14 ] && [ "$(printf '%s\n' "$B4_0" | grep -acF '"$KS  $K/SHA256SUMS"')" = 1 ] \
   && [ "$(printf '%s\n' "$B5_0" | grep -acE '"[0-9a-f]{64}  [^"]+"')" = 14 ] && [ "$(printf '%s\n' "$B5_0" | grep -acF '"$KS3  $K3/SHA256SUMS"')" = 1 ] \
   && ! grep -aq '@@' "$DOC"; }
