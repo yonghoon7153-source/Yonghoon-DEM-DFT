@@ -7896,7 +7896,12 @@ COLLAB_REPORTS = (
     #   캠페인 줄 = /zn (같은 작업에서 새로 단 줄 · nav.py).
     {"slug": "zn-separator", "nav_parent": "/zn", "rel": "docs/collab/zn_separator_binder_calc_design_2026_12_21.html",
      "title": "Zn–I₂ 전지 분리막 바인더 (PVDF · PAA) — 계산 설계 안내", "date": "2026-12-21",
-     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "처음 보는 사람용 계산 설계 안내 — 계산 전 · 숫자는 문헌 값만 · 12-22 고침 (논문 37 편 반영)", "earlier": ()},
+     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "처음 보는 사람용 계산 설계 안내 — 계산 전 · 숫자는 문헌 값만 · 12-22 고침 (논문 37 편 반영) · 12-23 고침 (먼저 구할 넷 · 전해질 · 셀룰로스 확정)", "earlier": ()},
+    # 2026-12-23 (사용자 '매일 진행한 부분 관련해서 html로 1일차, 2일차 이렇게 저장해보자') — Zn 배터리 날짜별 진행 페이지.
+    #   ⚠ 새 날의 페이지는 slug 를 `zn-day<NN>` 으로 넣는다 (/zn 화면이 이 앞머리로 모은다 · nav.py 의 also 에도 같이).
+    {"slug": "zn-day01", "nav_parent": "/zn", "rel": "docs/collab/zn_day01_2026_12_23.html",
+     "title": "Zn 분리막 바인더 계산 1일차 — 무엇을 어떤 순서로 계산하나", "date": "2026-12-23",
+     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "날마다 한 장 — 1일차: 계산할 분자 · 순서 · 결과 전에 정한 확인 기준 (계산 전 · 숫자는 문헌 값과 기준만)", "earlier": ()},
 )
 COLLAB_BY_SLUG = {r["slug"]: r for r in COLLAB_REPORTS}
 

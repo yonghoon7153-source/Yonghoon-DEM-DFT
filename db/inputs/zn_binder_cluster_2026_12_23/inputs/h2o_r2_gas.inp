@@ -1,0 +1,8 @@
+# h2o_r2_gas - Zn binder clusters, stage probe - start h2o.xyz sha256 e122187dc8f8229c
+! r2SCAN-3c TightSCF TightOpt Freq
+%geom MaxIter 200 end
+* xyz 0 1
+  O      0.00000000     0.00000000     0.00000000
+  H      0.77068327     0.00000000     0.58075150
+  H     -0.77068327     0.00000000     0.58075150
+*

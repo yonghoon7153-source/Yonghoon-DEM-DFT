@@ -3,7 +3,7 @@
 {% block content %}
 {# Zn 배터리 캠페인 줄 (2026-12-21 개설 · 공유 보고서 'zn-separator' 와 같은 작업).
    계산 전이라 값이 없다 — 이 화면은 숫자를 싣지 않는다 (값은 원장에서만 온다 · 화면 자체 보관 금지).
-   하는 일: 공유 보고서 (계산 설계 안내) · 트랙 허브 (kb) · 문헌 축 (litdb INDEX_ZN) 으로 가는 길.
+   하는 일: 공유 보고서 (계산 설계 안내 · 날짜별 진행 zn-day<NN>) · 트랙 허브 (kb) · 문헌 축 (litdb INDEX_ZN) 으로 가는 길.
    표 · 카드 상자가 아니라 맨 목록이다 (디자인 점검 상자 몫 75 % → 걷음 · 설명 줄은 --muted 대비 4.47 이라 --dim) — 표로 두니 폰 폭에서 긴 파일 경로가 칸을 밀어 첫 · 셋째 칸이 한 글자씩 세로로 섰다 (2026-12-21 렌더 확인).
    ⛔ 못 하는 것: 진행 판정 · 값 · 상태 문장을 만들지 않는다 (상태의 정본은 허브). 파일이 없으면 그 줄에 '파일 없음' 을 적는다. #}
 <div class="page-header">
@@ -18,6 +18,9 @@
     <li style="margin-bottom:.6rem"><b>계산 설계 안내 (공유 보고서)</b> —
       {% if rep and rep.ok %}<a href="/reports/{{ rep.slug }}" style="text-decoration:underline;text-underline-offset:2px">{{ rep.title }}</a>{% else %}<span class="muted">파일 없음</span>{% endif %}<br>
       <span style="color:var(--dim)">처음 보는 사람용 — 핵심 개념 · 계산 계획 · 문헌에서 배운 것 · 한계</span></li>
+    <li style="margin-bottom:.6rem"><b>날마다 진행 (공유 보고서)</b> —
+      {% for d in days %}{% if not loop.first %}<br>{% endif %}{% if d.ok %}<a href="/reports/{{ d.slug }}" style="text-decoration:underline;text-underline-offset:2px">{{ d.title }}</a>{% else %}<span class="muted">파일 없음</span>{% endif %}{% else %}<span class="muted">아직 없음</span>{% endfor %}<br>
+      <span style="color:var(--dim)">그날 한 일과 다음 할 일을 하루에 한 장씩</span></li>
     <li style="margin-bottom:.6rem"><b>트랙 허브 (계획 원문)</b> —
       {% if hub_ok %}<a href="/kb?path={{ hub }}" style="text-decoration:underline;text-underline-offset:2px">허브 문서 열기</a>{% else %}<span class="muted">파일 없음</span>{% endif %}<br>
       <span style="color:var(--dim)">계산 설계 초안 · 문헌 반영 목록 · 다음 할 일 (정본)</span></li>

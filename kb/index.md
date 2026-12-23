@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-23 · managed-files: 867
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-23 · managed-files: 868
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 658건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 659건)
 - 2026-12-23 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-23 · `kb/reviews/agy_GV_reply_dem03_narrowed_contract_2026_12_22.md` — agy GV 회신 (⚑보조) — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인 (1957613ef) — 전송 조건부 GO · 새 회수 조건부 GO · θ §5 NO-GO (고치면 GO) · P0 0 · P1 2 (2 단계 글자 검사의 IPv6 두 꼴 · θ §5 의 원격 대조) · P2 6 · P3 7 · 수령 2026-12-23 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-23 · `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md` — GV 처분표 — DEM 요청문 03 회수 · push · θ 판정 블록 (좁힌 계약) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 블록 합침 (두 회신의 조건 다 넣음 · 전수 시험…
@@ -14,7 +14,8 @@
 - 2026-12-23 · `kb/projects/dem_req03_gbrlx010r2_submit_2026_12_23.md` — DEM 03 2 단계 gbrlx010r2 — 010 을 멈춘 구조에서 한 번 더 잇는 잡 · 110 뒤에 걸기 · 2026-12-23 · 붙일 수 있는 판 — 가짜 HOME 시험 70/70 · 변이 49/4…
 - 2026-12-23 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · ⏳ GV 회신 고침 판 (12-23 · Codex 12-22 '전송 …
 - 2026-12-23 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · ⏳ GV 회신 고침 판 (12-23 · Codex 12-22 '전송 …
-- 2026-12-23 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 — 교환 · 단계별 탈용매화 · …
+- 2026-12-23 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 초안 (…
+- 2026-12-23 · `kb/projects/zn_step0_gabia_block_2026_12_23.md` — Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계 · watch · 멈췄을 때) · 블록 준비 (결과 전 · 계산 0 건) · 카드 비준 뒤에 붙인다 ·…
 - 2026-12-22 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 - 2026-12-22 · `kb/reviews/agy_GU_reply_dem03_gt_fix_bundle_2026_12_21.md` — agy GU 회신 (⚑보조) — DEM 요청문 03 GT 고친 묶음 재확인 (7c8400ae7) — (i) 2 단계 회수 + push NO-GO · (iv-a) θ §4 · §4-1 NO-GO · (iv-b) §5 조건부 GO · (iv-c) V1 런 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-22 · `kb/reviews/agy_GW_reply_space_htcs_card_2026_12_22.md` — agy GW 회신 (⚑보조) — 우주 HTCS 1호 카드 (녹는 에너지 ⑧ · cd0a03148) — NO-GO · P0 11 (섞임 열이 호스트 Li 를 얼려 둠 · 두 변수 지름길이 시험을 통과 · 두 배 셀과 호스트 항 · 자리별 실패 규칙 · 경쟁상 LP · 되풀이 시험의 빈틈 · W · Al 라벨 · 후보 규칙 · 4 단 시점 · 속도 시험이 대조를 먼저 봄 · '사용자에게 묻는다' 출구) · P1 10 · P2 6 · Q1–Q13 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신서 + 증거…
@@ -26,7 +27,6 @@
 - 2026-12-22 · `kb/reviews/codex_GV_prompt_dem03_narrowed_contract_2026_12_22.md` — GV 프롬프트 — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인: 글자 그대로 검사 · 정한 글자 · 정한 이름 · push 전에 사람이 로그를 다 봄 · 원격 재확인 · 보냄 12-22 · Codex 회신 수령 12-22 (전송 NO-GO…
 - 2026-12-22 · `kb/reviews/codex_GV_reply_dem03_narrowed_contract_2026_12_22.md` — Codex GV 회신 — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인 (1957613ef) — 전송 NO-GO (P0 1 · P1 2) · 로컬 회수 θ GO · 2 단계 조건부 GO · θ §5 조건부 GO · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 …
 - 2026-12-22 · `kb/reviews/codex_GW_prompt_space_htcs_card_2026_12_22.md` — GW 프롬프트 — 우주 HTCS 1호 카드 (무엇이 Li₆PS₅Cl 격자에 들어가나 · 녹는 에너지 ⑧ · 알려진 도펀트 시험 · UMA 지도) 반박 — 반박 두 곳 (Codex · agy 같은 글) · 보냄 12-22 (사용자 '지금 보냈어 반박' · Codex · ag…
-- 2026-12-22 · `kb/reviews/codex_GW_reply_space_htcs_card_2026_12_22.md` — Codex GW 회신 — 우주 HTCS 1호 카드 (녹는 에너지 ⑧ · cd0a03148) — NO-GO (비준 보류 · 0 단 목록은 그대로) · P0 4 (In3 · Al 라벨이 카드 규칙에 안 맞음 · 평균 순서와 S/Cl 자리 바뀜 · 경쟁상 창과 금속 분율 · G5 조성 수) · P1 5 (라벨 호스트 · q×Z 자가 시험을 통과 · 중앙값 · check 빈틈 · Al3 와 차례) · P2 · Q1–Q13 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -704,7 +704,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (109)
+## projects/ (110)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -813,7 +813,8 @@
 - `kb/projects/wad_lpscl_agc_vgcf_plan_2026_09_23.md` — LPSCl | Ag–C | VGCF 점착일(W_ad) — 계획 v4 (Codex BX 뒤 파이프라인 재편 · v3 = Fable · Codex BV 반영) · 보고량 카드 초안  (2026-09-25 · 계획 v4 — SE|SE 4층 대조 끝(경보 v2 유지 · Codex…)
 - `kb/projects/wad_v5_vasp_r1_request_2026_10_08.md` — V5 VASP 외주 — far_i r1 재시도 승인 + 남은 잡 상시 승인 (VASP 5.x NELM 소진 판정 버그) · 전달 프롬프트  (2026-10-08 · 발송 대기 (사용자 2026-10-08 '전달할 프롬프트 부탁' = …)
 - `kb/projects/zn_alzib_dft_md_contribution_2026_09_03.md` — Zn ALZIB 세미나(2026-09-02) — 우리가 DFT/MD 로 기여할 수 있는 지점  (2026-09-27 · 진행)
-- `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설)  (2026-12-23 · ⏩ 12-23 범위 확정 (채정 답 — 교환 · 단계별 탈용매화 · …)
+- `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설)  (2026-12-23 · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 초안 (…)
+- `kb/projects/zn_step0_gabia_block_2026_12_23.md` — Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계 · watch · 멈췄을 때)  (2026-12-23 · 블록 준비 (결과 전 · 계산 0 건) · 카드 비준 뒤에 붙인다 ·…)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)

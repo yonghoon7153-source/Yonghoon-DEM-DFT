@@ -1648,12 +1648,15 @@ ZN_HUB_REL = "kb/projects/zn_battery_mof808_paa_track_2026_12_21.md"
 
 @app.route("/zn")
 def zn_page():
-    """Zn 배터리 캠페인 줄 (2026-12-21 개설) — 공유 보고서 (계산 설계 안내) · 트랙 허브 · 문헌 축으로 가는 길.
+    """Zn 배터리 캠페인 줄 (2026-12-21 개설) — 공유 보고서 (계산 설계 안내 · 날짜별 진행) · 트랙 허브 · 문헌 축으로 가는 길.
     ⛔ 못 하는 것: 계산 전이라 값이 없다 — 이 화면은 숫자 · 진행 판정 · 상태 문장을 만들지 않는다 (상태의 정본은 허브).
     파일이 없으면 그 줄에 '파일 없음' 을 적는다 (빈 칸이 아니다)."""
     r = D.COLLAB_BY_SLUG.get("zn-separator")
     rep = _collab_info(r) if r else None
-    return render_template("zn.html", active="zn", rep=rep, hub=ZN_HUB_REL,
+    # 날짜별 진행 페이지 (2026-12-23 부터 · slug `zn-day<NN>`) — 새 날이 위로
+    days = [_collab_info(x) for x in sorted((x for x in D.COLLAB_REPORTS if x["slug"].startswith("zn-day")),
+                                            key=lambda x: x["slug"], reverse=True)]
+    return render_template("zn.html", active="zn", rep=rep, days=days, hub=ZN_HUB_REL,
                            hub_ok=D.safe_kb_doc(ZN_HUB_REL) is not None,
                            zn_index_ok=(D.ROOT / "litdb" / "INDEX_ZN.md").is_file())
 

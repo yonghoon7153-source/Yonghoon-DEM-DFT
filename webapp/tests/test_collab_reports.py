@@ -45,7 +45,7 @@ def _company_hits(t):
 def test_registry_titles_are_the_documents_own_h1():
     """양성+⛔음성: 표의 제목은 그 문서의 <h1> 그대로다 (화면이 제목을 지어내지 않는다) · 슬러그 유일 · docs/collab 의 있는 HTML."""
     slugs = [r["slug"] for r in D.COLLAB_REPORTS]
-    assert len(slugs) == len(set(slugs)) == 6, slugs
+    assert len(slugs) == len(set(slugs)) == 7, slugs
     for r in D.COLLAB_REPORTS:
         assert r["rel"].endswith(".html") and str(Path(r["rel"]).parent.as_posix()) in D.collab_dirs(), r["rel"]
         p = D.ROOT / r["rel"]
