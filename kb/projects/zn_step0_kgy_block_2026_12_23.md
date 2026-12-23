@@ -29,7 +29,7 @@ hit2 를 잠시 꺼야 해서 (사용자 12-23 19:04) 거기서 돌던 첫 점�
 ## 붙이는 한 줄 — kgy
 
 ```bash
-set +H; W=$HOME/work/zn_day1_repo; B=claude/friendly-meitner-lldvar; mkdir -p $HOME/work && { [ -d $W/.git ] || git clone -q --depth 1 --filter=blob:none --no-checkout --single-branch -b $B https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT $W; } && git -C $W fetch -q --depth 1 origin $B && git -C $W show FETCH_HEAD:tools/zn/start_zn_kgy.sh > $W/.git/start_zn_kgy.sh && echo "bd2abba54933820e8b7e057b0b1d681e0a2725409f83bacc9230c3e844fa4aa5  $W/.git/start_zn_kgy.sh" | sha256sum -c --quiet - && bash $W/.git/start_zn_kgy.sh || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (다른 프로그램은 건드리지 않았다)"
+set +H; W=$HOME/work/zn_day1_repo; B=claude/friendly-meitner-lldvar; mkdir -p $HOME/work && { [ -d $W/.git ] || git clone -q --depth 1 --filter=blob:none --no-checkout --single-branch -b $B https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT $W; } && git -C $W fetch -q --depth 1 origin $B && git -C $W show FETCH_HEAD:tools/zn/start_zn_kgy.sh > $W/.git/start_zn_kgy.sh && echo "8b48716e31cfd1469b87e1fc69ceb5bb70c96c8b297408c6778c6d0495cea094  $W/.git/start_zn_kgy.sh" | sha256sum -c --quiet - && bash $W/.git/start_zn_kgy.sh || echo "⛔ 여기까지 화면을 그대로 붙여 주세요 (다른 프로그램은 건드리지 않았다)"
 ```
 
 다시 붙여도 안전해요. 계산 폴더가 이미 있으면 그대로 이어 가고, 끝난 잡은 다시 안 돌아요.

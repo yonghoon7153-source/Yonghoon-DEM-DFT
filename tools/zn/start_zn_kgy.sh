@@ -15,7 +15,10 @@ stop() { echo "⛔ $1"; exit 1; }          # 붙이는 줄이 이어서 '화면�
 echo "CPU ORCA (분자 계산 · GPU 를 안 쓴다) — kgy 에서 이어 돌린다 · 다른 프로그램은 건드리지 않는다"
 tmux has-session -t "=zn_day1" 2>/dev/null && stop "tmux zn_day1 가 이미 있다 — 새로 시작하지 않는다 (watch 줄로 본다)"
 [ -x "$HOME/apps/orca-6.1.1/orca" ] || stop "ORCA 가 없다 (~/apps/orca-6.1.1)"
-git -C "$W" update-ref --no-deref HEAD FETCH_HEAD && git -C "$W" read-tree HEAD && git -C "$W" checkout -q HEAD -- tools/zn "$SRC" || stop "저장소에서 도구나 hit2 결과를 못 풀었다"
+git -C "$W" config gc.auto 0          # 파일을 하나씩 받을 때마다 'Auto packing …' 이 찍히는 것을 막는다 (이 사본만)
+git -C "$W" update-ref --no-deref HEAD FETCH_HEAD && git -C "$W" read-tree HEAD || stop "저장소 사본이 이상하다"
+git -C "$W" ls-tree -r HEAD -- tools/zn "$SRC" | awk '{print $3}' | git -C "$W" -c fetch.negotiationAlgorithm=noop fetch -q origin --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin 2>/dev/null      # 한 번에 받아 두기 — 안 되면 다음 줄이 하나씩 받는다
+git -C "$W" checkout -q HEAD -- tools/zn "$SRC" || stop "저장소에서 도구나 hit2 결과를 못 풀었다"
 printf '%s\n' "$SEED  $W/tools/zn/zn_seed.py" "$START  $W/tools/zn/start_zn_hit2.sh" | sha256sum -c --quiet - || stop "도구가 이 스크립트가 아는 것과 다르다 — 시작하지 않았다"
 if [ -e "$R" ]; then
   echo "== 계산 폴더가 이미 있다 — 그대로 이어 간다 (~${R#"$HOME"})"
