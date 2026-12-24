@@ -1,0 +1,27 @@
+unequal: faces 176 cuts [0, 0.9896, 2.0104, 2.9896, 4] volume 64.00000000000001
+circle 0 expected 0 actual 0.0
+circle 0.2 expected 0.12566370614359174 actual 0.12566370614359174
+circle 0.56 expected 0.903596183033016 actual 0.9035961830330159
+circle 0.8 expected 1 actual 1.0
+W, energy_aw_p90, strength_aw_p90 0.11 0.033 19.08698314378349
+W, energy_aw_p90, strength_aw_p90 0.28 0.084 30.452290427173423
+W, energy_aw_p90, strength_aw_p90 0.56 0.168 43.06604212743303
+count/area p50 0.1 0 all/bonded 4 3 count energy fields []
+unit grid, expected mass and union 0.5235987755982988 MC 200000 0.52394
+zero_force 22/23 distance 1, radii .53 and .51, all nearest gaps < 0 {'use': 'main', 'n_face': '80', 'open_count_frac': '0.0125', 'open_area_frac': '0.0125', 'open_gap_median_um': '-0.04'}
+zero_area 22/23 distance 1, radii .53 and .51, all nearest gaps < 0 {'use': 'main', 'n_face': '80', 'open_count_frac': '0.0125', 'open_area_frac': '0.0125', 'open_gap_median_um': '-0.04'}
+vertical CSV {'use': 'main', 'n_face': '16', 'n_wide': '4', 'n_covered': '0', 'A_face_um2': '16', 'strength_aw_p10_MPa': '49.2836', 'strength_aw_p90_MPa': '57.9892'}
+wide area fraction 0.275625 MPa 49.28364971359255 unflagged MPa range 52.466448152015936 57.98923216801761
+a95 reference threshold 1/100, 2/100 main reference_only
+aggregate only all {'n_bed': '9', 'n_reference_only': '5', 'share_aw_p50_mid': '0.25'}
+aggregate only unflagged {'n_bed': '4', 'n_reference_only': '0', 'share_aw_p50_mid': '0.35'}
+start,n,JSON max,TSV max,in_band,ending,CSV 100 201 10.1 10.1 True complete True
+CSV {'use': 'main', 'settled': 'yes', 'n_face': '13', 'strength_aw_p10_MPa': '6.32398e-16', 'density_mass': '0.528602', 'density_union': '0.528615'}
+start,n,JSON max,TSV max,in_band,ending,CSV 100 201 10.100000000000001 10.1 False complete True
+CSV {'use': 'main', 'settled': 'yes', 'n_face': '13', 'strength_aw_p10_MPa': '6.32398e-16', 'density_mass': '0.528602', 'density_union': '0.528615'}
+start,n,JSON max,TSV max,in_band,ending,CSV 100 201 10.10000000000002 10.1 False complete True
+CSV {'use': 'main', 'settled': 'yes', 'n_face': '13', 'strength_aw_p10_MPa': '6.32398e-16', 'density_mass': '0.528602', 'density_union': '0.528615'}
+start,n,JSON max,TSV max,in_band,ending,CSV 100 201 10.10001 10.10001 False hold False
+hold count, KE/work, judge_accept 201 0.0001 True
+hold count, KE/work, judge_accept 201 0.000101 False
+hold count, KE/work, judge_accept 200 0.0 False
