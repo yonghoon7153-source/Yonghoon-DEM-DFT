@@ -5,6 +5,7 @@
  "generated": "2026-12-24",
  "sources": [
   "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+  "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
   "3. Data) Molecular Surface Engineering … Supporting Information.xlsx (SI 원자료 · 크롭 없음 · 카드 §4 셈에만 씀)"
  ],
  "figures": [
@@ -99,6 +100,314 @@
    "viewed": true,
    "viewed_how": "2026-12-24 PNG 를 하나씩 열어 패널 · 축 · 캡션 · 첫 줄 · 끝 줄 · 이웃 글 확인",
    "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없어 캡션까지 한 장으로 다시 자름 (PyMuPDF clip, 300 dpi)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. FTIR analysis of pristine and organic-coated LPSClBr. FTIR characterization (a) wide spectra, FTIR characterization zoom in on (b) P-S bond region and (c) C-H region of Pristine LPSClBr, OPA-coated LPSClBr, and Lithiated OPA-coated LPSClBr with varying weight percentages.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    259.2,
+    532.4,
+    744.8
+   ],
+   "w": 1944,
+   "h": 2025,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. LPSClBr surface after a Monte Carlo simulation. (a) Initial configuration of 100 LPSClBr surfaces, with Br atoms initially located at the surface. (b) Final configuration after MC swaps between Cl and Br atoms, showing that the energetically favorable arrangement places Cl atoms at the surface while Br atoms migrate into the bulk.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    107.4,
+    548.8,
+    400.8
+   ],
+   "w": 2012,
+   "h": 1224,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Structural and surface chemical analysis of pristine and organic-coated LPSClBr via XPS and XRD. (a) XPS spectra of pristine LPSClBr, 2 OPA and 2 Li-OPA solid electrolytes (d) XRD characterization of Pristine LPSClBr, OPA-coated LPSClBr, and Lithiated OPA- coated LPSClBr with varying weight percentages, with (e) corresponding magnification of (311) and (222) peaks.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    544.3,
+    693.4
+   ],
+   "w": 1993,
+   "h": 2615,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Coating coverage verified by TEM and XPS depth profile. TEM image of pristine LPSClBr (a) and Li-OPA-coated LPSClBr particles (c), the crystalline domains (Fig.S4c (1,2)) correspond to LPSClBr and the amorphous domains on the surface of LPSClBr correspond to the Li-OPA coating (Fig. S4a (3,4)). XPS elemental depth distribution profiles for pristine (b) and Li-OPA coated LPSClBr (d) samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    558.0,
+    487.8
+   ],
+   "w": 2050,
+   "h": 1758,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Ionic and electronic transport properties of pristine and organic-coated LPSClBr and dry-room stability assessment. Nyquist plot of electrochemical impedance spectroscopy (EIS) measurement (a,b), and the calculated ionic conductivity results of LPSClBr, OPA coated LPSClBr and Li-OPA coated LPSClBr (c). Nyquist plot of EIS measurement (d-f) after exposing the LPSClBr, OPA coated LPSClBr and Li-OPA coated LPSClBr to dry room with dew point -50 °C. for 12 and 24 h The difference in the conductivity of the pristine samples in a and d originates from the batch-to-batch variation of the LPSClBr. (g,h) Direct current polarization and (i) the calculated electronic conductivity results of LPSClBr, OPA coated LPSClBr and Li-OPA coated LPSClBr.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    532.4,
+    708.1
+   ],
+   "w": 1944,
+   "h": 2676,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Characterization of pristine and 2 wt.% Li-OPA–coated LPSClBr after dry room exposure (-50 °C dew point (0.1% RH, 25 °C), 12 h and -10.1 °C dew point (9% RH, 25 °C), 4 h). (a and c) XRD of pristine LPSClBr and Li-OPA-LPSClBr. XRD patterns reveal that the pristine electrolyte undergoes structural decomposition, while as the coated sample largely preserves its original crystalline features with only the formation of minor secondary phases. (b and d) FTIR of pristine LPSClBr and Li-OPA-LPSClBr. FTIR spectra highlight that both the samples have significant reduction of the PS43- vibrational mode and the pristine sample shows new peaks assigned to OH bonds, Li3PO4 and Li2CO3 bonds.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    137.4,
+    532.4,
+    462.6
+   ],
+   "w": 1944,
+   "h": 1356,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Critical current density of Li|Pristine, OPA-coated LPSClBr|Li cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.1,
+    715.3
+   ],
+   "w": 2013,
+   "h": 2706,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Critical current density of Li|Pristine, Li-OPA-coated LPSClBr|Li cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.1,
+    710.7
+   ],
+   "w": 2013,
+   "h": 2687,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 9,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Li plating–stripping behavior of symmetric cells with pristine and organic-coated LPSClBr Electrolytes at 1.0 mA cm⁻², 1.0 mAh cm⁻².",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    569.5,
+    594.0
+   ],
+   "w": 2098,
+   "h": 2201,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. The area-specific resistance (ASR) of symmetric cells with pristine and organic- coated LPSClBr electrolytes at 1.0 mA cm⁻², 1.0 mAh cm⁻².",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    532.8,
+    527.8
+   ],
+   "w": 1945,
+   "h": 1925,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. CTTA analysis of Ni∣LPSClBr-Coated LPSClBr∣Li cells: potential evolution at initial and extended stages. The potential profiles are presented for selected time intervals, highlighting an early stage and a later stage of the experiment.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    532.3,
+    547.8
+   ],
+   "w": 1943,
+   "h": 2008,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 12,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Electrochemical Performance of Li|LPSClBr|uncoated and LNO-coated NCM811 ASSBs with pristine and modified electrolytes. First-cycle charge–discharge curves for ASSBs with uncoated (a) and LNO-coated (b) NCM811 cathodes at 0.05 C. Rate performance of cells with uncoated (c) and LNO-coated (d) NCM811 at 9.1 mg cm-2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    540.3,
+    520.8
+   ],
+   "w": 1977,
+   "h": 1896,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 13,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Stability test of Li–Cu asymmetric cells. (a) Voltage profiles showing short- circuiting of pristine LPSClBr after 3 cycles, while Li-OPA-coated LPSClBr remains stable. (b) First-cycle plating/stripping behavior. (c) Coulombic efficiency evolution over cycling, with Li-OPA-coated samples showing higher and increasing CE. (d,e) Aurbach test results at 0.3 mA cm-2 (0.3 mAh cm-2) and 1 mA cm-2 (1 mAh cm-2), respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    89.8,
+    532.3,
+    768.3
+   ],
+   "w": 1943,
+   "h": 2828,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
+  },
+  {
+   "key": "fSv1",
+   "kind": "figure",
+   "label": "video_S1_stills",
+   "page": 14,
+   "file": "fig_video_S1_stills.png",
+   "caption": "Supporting Video. 1. DFT simulated video of (a) H-OPA and (b) Li-OPA attached to the LPSCl structure — SI p.14 의 정지 그림 둘 (받은 GIF 는 이름이 서로 바뀌어 (a) = 1b · (b) = 1a)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    100.0,
+    532.0,
+    522.3
+   ],
+   "w": 1942,
+   "h": 1761,
+   "dpi": 300,
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "manual_crop": "2026-12-24 듀엣2 재검토: SI PDF 를 받은 뒤 그림과 캡션을 한 장으로 자름 (PyMuPDF clip · 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 크롭을 하나씩 열어 패널 · 축 · 캡션 끝 줄 · 이웃 글 확인"
   },
   {
    "key": "eq1",
@@ -731,7 +1040,7 @@
    "w": 1540,
    "h": 830,
    "src": "3. Media Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries - Supporting Video 1a.gif",
-   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 1저자가 준 GIF 에서 다섯 장을 뽑아 한 장으로 (PIL) · SI PDF 못 받음",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 1저자가 준 GIF 에서 다섯 장을 뽑아 한 장으로 (PIL)",
    "viewed": true,
    "viewed_how": "2026-12-24 정지 화면 열어 봄 (움직임 전체는 못 봄)"
   },
@@ -746,7 +1055,7 @@
    "w": 1540,
    "h": 830,
    "src": "3. Media Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries - Supporting Video 1b.gif",
-   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 1저자가 준 GIF 에서 다섯 장을 뽑아 한 장으로 (PIL) · SI PDF 못 받음",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 1저자가 준 GIF 에서 다섯 장을 뽑아 한 장으로 (PIL)",
    "viewed": true,
    "viewed_how": "2026-12-24 정지 화면 열어 봄 (움직임 전체는 못 봄)"
   }
@@ -759,8 +1068,14 @@
    "above_adjacent": 0,
    "below_adjacent": 0,
    "caption_below": false
+  },
+  {
+   "src": "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
   }
  ],
- "si_note": "SI 못 받음 — 원문 SI (그림 S1–S13 PDF 판) 없음 · 받은 것 = SI 원자료 엑셀 17 시트 + 동영상 GIF 2 · 본문 그림 원자료 엑셀 못 받음",
+ "si_note": "SI PDF 14 쪽 (그림 S1–S13 · 동영상 정지 그림) 은 첫 판 뒤에 받아 2026-12-24 에 크롭 14 장을 더함 · 그 밖에 받은 것 = SI 원자료 엑셀 17 시트 + 동영상 GIF 2 · 본문 그림 원자료 엑셀은 못 받음",
  "equations_note": "번호 붙은 식 (1)–(6) 전부 — eq_1 … eq_6"
 }
