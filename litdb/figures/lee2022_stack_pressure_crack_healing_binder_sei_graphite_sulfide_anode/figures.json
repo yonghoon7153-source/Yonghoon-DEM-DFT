@@ -1,0 +1,1209 @@
+{
+ "slug": "lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-24",
+ "sources": [
+  "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+  "2. Sup Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic of a press system and representative microstructure of the pristine cell. (a) Fabrication pressure of 400 MPa and stack pressure of 40 MPa were applied. (b) Cross-sectional scanning electron microscopy image of a pristine cell prepared by ion milling, showing the composite cathode of NCM711 and SE, SE layer of argyrodite Li6SP5ClBr, and composite anode of graphite and SE.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559.5,
+    227.2
+   ],
+   "w": 2132,
+   "h": 710,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Capacity−cycle curve of all-solid-state battery (ASSB) cells. The red and blue circles represent ASSB cells cycled with and without the stack pressure, respectively, and the open and close circles indicate the charging and discharging stages, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    387,
+    295.5,
+    627.4
+   ],
+   "w": 1037,
+   "h": 1003,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Pressure variation and cross-sectional SEM images of the graphite anode. The red dashed line indicates that a stack pressure of 40 MPa is applied during the cell measurement after the pristine cell is manufactured under a fabrication pressure of 400 MPa, while the blue dashed line implies that stack pressure is not applied during cell tests. The SEM images (a−e) were observed at significant intervals in the pressure variation curve. Note that the stack pressure determines the healing or expanding of microcracks.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559.5,
+    289.8
+   ],
+   "w": 2132,
+   "h": 971,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. TEM−STEM images, TEM−EDS mapping images, and elemental line profiles. (a) Pristine ASSB, (b) 1-cycle ASSB, and (c) 10-cycle ASSB with stack pressure and (d) 10-cycle ASSB without stack pressure. The color in the mapping images represents the overlay of three elemental images (C, O, and S). Shading on the EDS line profile marks the SEI area (see Figure S4).",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559.5,
+    569.2
+   ],
+   "w": 2132,
+   "h": 2135,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5. TEM−EELS mapping images and line profiles. (a) Pristine and (b) 1-cycle ASSB with stack pressure. The color in the mapping images represents the overlay of three elemental images (Li, C, and S). In the EELS K-edge spectra, the black and red curves indicate the pristine ASSB and SEI, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    57,
+    559.5,
+    318.6
+   ],
+   "w": 2132,
+   "h": 1091,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Impedance spectra of nonpressurized pristine, pressurized pristine, and pressurized 5-cycle cells. (b) Magnification of (a) without the low-frequency region of the pristine cells. The high- and middle-frequency arcs can be separated in the 5-cycle cell due to the SEI formation, and the equivalent circuit is given in (c).",
+   "rotated_deg": 0,
+   "bbox": [
+    48,
+    325,
+    559.5,
+    556.7
+   ],
+   "w": 2132,
+   "h": 966,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Schematic of sample preparation for analysis of SEM images. Since all-solid batteries are easily damaged during disassembly, they were broken after making a notch at the end of the cell with a ceramic knife. For reliability and clean cross section of the analysis, it was confirmed that the three layers of the composite cathode/electrolyte/composite anode were perfectly adhered after fracture, and ion milling was performed.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    69,
+    547,
+    326
+   ],
+   "w": 1997,
+   "h": 1072,
+   "dpi": 300,
+   "src": "2. Sup Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 도구가 '그래픽 없음' 으로 넘긴 그림 (그림 1 장 + 글자 상자) 을 쪽 렌더에서 손으로 자름 · 캡션 끝 줄까지",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Cross-sectional SEM images of (a,b) pristine (fracture and ion-milled), (c) w/ stack pressure/10-cycle cell, and (d) w/o stack pressure/10-cycle cell, showing that there are microstructurally no cracks by sample preparation.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    69,
+    547,
+    317.4
+   ],
+   "w": 1997,
+   "h": 1036,
+   "dpi": 300,
+   "src": "2. Sup Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. STEM images of pristine cell a) before and b) after TEM analysis, which show. Comparison of both images shows that the specimen did not change during the EDS and EELS measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    69,
+    551,
+    377
+   ],
+   "w": 2013,
+   "h": 1284,
+   "dpi": 300,
+   "src": "2. Sup Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. STEM image, TEM-EDS mapping image and elemental line profile of the 1-cycle graphite anode without stack pressure. In case of the 1-cycle specimen under w/o stack pressure, SEI was formed at the interface between Graphite and SE particles and there was no significant difference from 1-cycle specimen under w/ stack pressure in the microstructure.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    99,
+    548,
+    350.4
+   ],
+   "w": 2001,
+   "h": 1048,
+   "dpi": 300,
+   "src": "2. Sup Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭은 캡션을 뺐다 → 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 6,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Chemical composition at the graphite, binder, and SE in pristine, 1-cycle, and 10-cycle ASSBs with stack pressure measured by TEM-EDS.",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    69,
+    548,
+    270.5
+   ],
+   "w": 2001,
+   "h": 841,
+   "dpi": 300,
+   "src": "2. Sup Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭 (y 205–763) 은 표가 아니라 그 아래 저자 연락처를 잘랐다 → 표 그림 + 캡션으로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3a",
+   "kind": "figure",
+   "label": "3a",
+   "page": 4,
+   "file": "fig_3a.png",
+   "caption": "Fig. 3a — pristine (400 MPa 를 뺀 뒤 · 사이클 전) 단면 SEM · 노란 화살표 = 틈을 가로지르는 바인더 다리 [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    153.0,
+    168.9,
+    253.8,
+    238.5
+   ],
+   "w": 840,
+   "h": 581,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_3.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3b",
+   "kind": "figure",
+   "label": "3b",
+   "page": 4,
+   "file": "fig_3b.png",
+   "caption": "Fig. 3b — 1 사이클 · 적층압 40 MPa [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    255.7,
+    60.9,
+    354.1,
+    131.0
+   ],
+   "w": 821,
+   "h": 585,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_3.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3c",
+   "kind": "figure",
+   "label": "3c",
+   "page": 4,
+   "file": "fig_3c.png",
+   "caption": "Fig. 3c — 10 사이클 · 적층압 40 MPa [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    355.0,
+    60.9,
+    453.9,
+    131.0
+   ],
+   "w": 825,
+   "h": 585,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_3.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3d",
+   "kind": "figure",
+   "label": "3d",
+   "page": 4,
+   "file": "fig_3d.png",
+   "caption": "Fig. 3d — 1 사이클 · 적층압 없음 [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    255.7,
+    168.4,
+    354.1,
+    238.5
+   ],
+   "w": 821,
+   "h": 585,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_3.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3e",
+   "kind": "figure",
+   "label": "3e",
+   "page": 4,
+   "file": "fig_3e.png",
+   "caption": "Fig. 3e — 10 사이클 · 적층압 없음 [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    355.0,
+    168.4,
+    453.9,
+    238.5
+   ],
+   "w": 825,
+   "h": 585,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_3.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4a",
+   "kind": "figure",
+   "label": "4a",
+   "page": 5,
+   "file": "fig_4a.png",
+   "caption": "Fig. 4a — pristine: STEM · EDS 지도 (축척 0.5 µm) · 선 분석 (머리 행 포함) [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    93.4,
+    60.4,
+    513.4,
+    198.2
+   ],
+   "w": 1751,
+   "h": 575,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_4.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4b",
+   "kind": "figure",
+   "label": "4b",
+   "page": 5,
+   "file": "fig_4b.png",
+   "caption": "Fig. 4b — 적층압 · 1 사이클 (축척 1 µm) [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    93.4,
+    198.2,
+    513.4,
+    307.1
+   ],
+   "w": 1751,
+   "h": 455,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_4.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4c",
+   "kind": "figure",
+   "label": "4c",
+   "page": 5,
+   "file": "fig_4c.png",
+   "caption": "Fig. 4c — 적층압 · 10 사이클 (축척 1 µm) [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    93.4,
+    307.1,
+    513.4,
+    417.0
+   ],
+   "w": 1751,
+   "h": 459,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_4.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4d",
+   "kind": "figure",
+   "label": "4d",
+   "page": 5,
+   "file": "fig_4d.png",
+   "caption": "Fig. 4d — 적층압 없음 · 10 사이클 (축척 0.4 µm) [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    93.4,
+    416.5,
+    513.4,
+    527.9
+   ],
+   "w": 1751,
+   "h": 465,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_4.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5_C",
+   "kind": "figure",
+   "label": "5_C",
+   "page": 6,
+   "file": "fig_5_C.png",
+   "caption": "Fig. 5 의 C 문턱 — SEI (빨강) 가 pristine (검정) 보다 낮은 에너지 쪽 [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    230.5,
+    60.4,
+    356.8,
+    166.0
+   ],
+   "w": 1053,
+   "h": 881,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_5.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6a",
+   "kind": "figure",
+   "label": "6a",
+   "page": 6,
+   "file": "fig_6a.png",
+   "caption": "Fig. 6a — 전체 임피던스 [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    153.0,
+    343.4,
+    304.9,
+    515.4
+   ],
+   "w": 1266,
+   "h": 1434,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_6.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6b",
+   "kind": "figure",
+   "label": "6b",
+   "page": 6,
+   "file": "fig_6b.png",
+   "caption": "Fig. 6b — 0–200 Ω 확대 [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    301.8,
+    328.5,
+    453.9,
+    407.2
+   ],
+   "w": 1269,
+   "h": 657,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_6.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6c",
+   "kind": "figure",
+   "label": "6c",
+   "page": 6,
+   "file": "fig_6c.png",
+   "caption": "Fig. 6c — 0–40 Ω 확대와 등가 회로 [패널 크롭 · 설명은 카드]",
+   "rotated_deg": 0,
+   "bbox": [
+    304.9,
+    406.7,
+    453.9,
+    515.4
+   ],
+   "w": 1243,
+   "h": 906,
+   "dpi": 600,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "panel_of": "fig_6.png",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 패널만 확대해 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5227_abstract",
+   "kind": "text",
+   "label": "p5227-abstract",
+   "page": 1,
+   "file": "txt_p5227_abstract.png",
+   "caption": "인쇄 p.5227 — 초록 전문 — 400 MPa 를 뺄 때 미세균열 · 40 MPa 로 기계적 결합 · 바인더 ≈100 nm · 적층압과 무관하게 SEI",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    251.5,
+    559.5,
+    509.5
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      48.5,
+      251.5,
+      559.5,
+      509.5
+     ]
+    }
+   ],
+   "w": 2158,
+   "h": 1104,
+   "dpi": 300,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5228_composition_press",
+   "kind": "text",
+   "label": "p5228-composition-press",
+   "page": 2,
+   "file": "txt_p5228_composition_press.png",
+   "caption": "인쇄 p.5228 — 음극 조성 68.25:29.25:2.5 wt% · 두께 · 입경 · NBR + 자일렌 · CR2025 · 일축 400 MPa · 양극 + SE 먼저 · 적층압 40 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    405.5,
+    558.5,
+    577.3
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      312.4,
+      405.5,
+      558.5,
+      577.3
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 984,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5228_cycle_eis_conditions",
+   "kind": "text",
+   "label": "p5228-cycle-eis-conditions",
+   "page": 2,
+   "file": "txt_p5228_cycle_eis_conditions.png",
+   "caption": "인쇄 p.5228 — 무압 비교 셀 · 2.5−4.3 V · 0.1C · 70 °C · 최대 30 사이클 · EIS 10 mV · 7 MHz−100 mHz · 세 번 반복 평균",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    574.3,
+    558.5,
+    696.5
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      312.4,
+      574.3,
+      558.5,
+      696.5
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 708,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5228_5229_milling_fib_transfer",
+   "kind": "text",
+   "label": "p5228-5229-milling-fib-transfer",
+   "page": 2,
+   "file": "txt_p5228_5229_milling_fib_transfer.png",
+   "caption": "인쇄 p.5228 — 이온 밀링 6 kV · 40° · 5 rpm · 2 h · SEM 5 kV · FIB < 100 nm · EDS · EELS 조건 · 글러브박스 < 0.2 ppm · 이송 키트",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    693.5,
+    558.5,
+    756.1
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      312.4,
+      693.5,
+      558.5,
+      756.1
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      48.5,
+      57.1,
+      294.5,
+      179.0
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1073,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5229_layers_adhered",
+   "kind": "text",
+   "label": "p5229-layers-adhered",
+   "page": 3,
+   "file": "txt_p5229_layers_adhered.png",
+   "caption": "인쇄 p.5229 — 적층압은 아래 펀치로 · 층 두께 ∼100 / 30 / 100 µm · 해체 때 세 층이 잘 붙어 있다 (Fig. S2)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    200.8,
+    294.5,
+    345.8
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      48.5,
+      200.8,
+      294.5,
+      345.8
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 834,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5229_capacity_loss_7_42",
+   "kind": "text",
+   "label": "p5229-capacity-loss-7-42",
+   "page": 3,
+   "file": "txt_p5229_capacity_loss_7_42.png",
+   "caption": "인쇄 p.5229 — 적층압 ∼7 % · 무압 ∼42 % (첫 사이클) · 일곱 사이클 안에 ∼0 % · Doux 인용",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    343.8,
+    294.5,
+    378.8
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      48.5,
+      343.8,
+      294.5,
+      378.8
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      48.5,
+      644.4,
+      294.5,
+      756.4
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      312.4,
+      58.4,
+      558.5,
+      126.7
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1264,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5229_back_pressure_cracks",
+   "kind": "text",
+   "label": "p5229-back-pressure-cracks",
+   "page": 3,
+   "file": "txt_p5229_back_pressure_cracks.png",
+   "caption": "인쇄 p.5229 — pristine 에 이미 균열 · 대부분 흑연|SE 옆 계면 (가압 방향에 직각) · back pressure 로 추정 · 높은 성형압일수록 큼 (탄소 2.3−15.3 GPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    124.7,
+    558.5,
+    358.6
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      312.4,
+      124.7,
+      558.5,
+      358.6
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1329,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5229_binder_bridge_unloading",
+   "kind": "text",
+   "label": "p5229-binder-bridge-unloading",
+   "page": 3,
+   "file": "txt_p5229_binder_bridge_unloading.png",
+   "caption": "인쇄 p.5229 — 무압에서 균열 심해짐 · 바인더 다리 방향 = 제하 방향 → back pressure 추론 · 이온 길을 막는 옆 균열 · 40 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    356.6,
+    558.5,
+    612.7
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      312.4,
+      356.6,
+      558.5,
+      612.7
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1452,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5229_5230_healing_vs_expansion",
+   "kind": "text",
+   "label": "p5229-5230-healing-vs-expansion",
+   "page": 3,
+   "file": "txt_p5229_5230_healing_vs_expansion.png",
+   "caption": "인쇄 p.5229 — 적층압: 균열 치유 · 작은 기공만 · 무압: 균열 확장 → 일곱 사이클 안에 용량 소실",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    610.8,
+    558.5,
+    756.4
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      312.4,
+      610.8,
+      558.5,
+      756.4
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      48.5,
+      297.5,
+      294.5,
+      332.8
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1053,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5230_binder_100nm_sulfur",
+   "kind": "text",
+   "label": "p5230-binder-100nm-sulfur",
+   "page": 4,
+   "file": "txt_p5230_binder_100nm_sulfur.png",
+   "caption": "인쇄 p.5230 — 바인더 ≈100 nm 층 · S ∼7 → ∼10 atom % · 1 사이클은 pristine 과 비슷 · 해체 응력을 견디므로 강하다는 추론",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    330.9,
+    294.5,
+    700.7
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      48.5,
+      330.9,
+      294.5,
+      700.7
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 2083,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5230_no_pressure_mechanical_role",
+   "kind": "text",
+   "label": "p5230-no-pressure-mechanical-role",
+   "page": 4,
+   "file": "txt_p5230_no_pressure_mechanical_role.png",
+   "caption": "인쇄 p.5230 — 무압: 치유 없음 · 균열 유지 · 확장 · 그래도 조성은 바뀜 → 적층압은 기계적 역할만 · SEI 조성 범위 (Table S1)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    698.8,
+    294.5,
+    756.4
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      48.5,
+      698.8,
+      294.5,
+      756.4
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      312.4,
+      297.5,
+      558.5,
+      455.4
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1246,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5230_eels_5ev_right",
+   "kind": "text",
+   "label": "p5230-eels-5ev-right",
+   "page": 4,
+   "file": "txt_p5230_eels_5ev_right.png",
+   "caption": "인쇄 p.5230 — EELS 대상 (pristine · 10 사이클이라 적음) · 비정질 · C K 문턱이 오른쪽으로 ≈5 eV 라고 적음 · S 는 잡음 · Li ≈58 eV · π*(C=O) 532−535 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    453.5,
+    558.5,
+    756.4
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      312.4,
+      453.5,
+      558.5,
+      756.4
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      48.5,
+      576.9,
+      294.5,
+      601.0
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1864,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5231_li2co3_like_strong",
+   "kind": "text",
+   "label": "p5231-li2co3-like-strong",
+   "page": 5,
+   "file": "txt_p5231_li2co3_like_strong.png",
+   "caption": "인쇄 p.5231 — EELS 변화 해석 · Li2CO3 와 비슷 (참조 [54]) · 해체 뒤에도 붙어 있으므로 기계적으로 강하다",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    588.0,
+    294.5,
+    756.4
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      48.5,
+      588.0,
+      294.5,
+      756.4
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 965,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5231_5232_eis_300_100_20",
+   "kind": "text",
+   "label": "p5231-5232-eis-300-100-20",
+   "page": 5,
+   "file": "txt_p5231_5232_eis_300_100_20.png",
+   "caption": "인쇄 p.5231 — 분극 저항 ≈300 (무압) · 100 (적층압) · ≈20 Ω (5 사이클) · 옴 저항은 거의 일정",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    576.9,
+    558.5,
+    756.4
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      312.4,
+      576.9,
+      558.5,
+      756.4
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      48.5,
+      564.4,
+      294.5,
+      633.3
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1428,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5232_5233_conclusions",
+   "kind": "text",
+   "label": "p5232-5233-conclusions",
+   "page": 6,
+   "file": "txt_p5232_5233_conclusions.png",
+   "caption": "인쇄 p.5232 — 결론 — 400 MPa 로 조밀 · 뺄 때 옆 균열 · 40 MPa 로 치유 · 바인더 100 nm → 비정질 Li2CO3 SEI · 무압이면 첫 사이클에 실패",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    633.4,
+    558.5,
+    756.4
+   ],
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      312.4,
+      633.4,
+      558.5,
+      756.4
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      48.5,
+      58.4,
+      294.5,
+      261.5
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1860,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5228_prior_pressure_work",
+   "kind": "text",
+   "label": "p5228-prior-pressure-work",
+   "page": 2,
+   "file": "txt_p5228_prior_pressure_work.png",
+   "caption": "인쇄 p.5228 — 선행 연구 — 성형압이 낮으면 공극 (Kuratani) · 적층압은 접촉 면적 유지 · 높은 적층압은 SE 분해를 빠르게 한다고 인용",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    234.0,
+    294.5,
+    534.9
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      48.5,
+      234.0,
+      294.5,
+      534.9
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 1701,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x_p5234_refs_39_50",
+   "kind": "text",
+   "label": "p5234-refs-39-50",
+   "page": 8,
+   "file": "txt_p5234_refs_39_50.png",
+   "caption": "인쇄 p.5234 — 참고문헌 [39] [41] [43] [47]–[50] 이 든 오른쪽 칸 (Zhang · Koerver · Sakuda · Doux · Wu · Kuratani · Doux)",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    231.2,
+    558.5,
+    674.2
+   ],
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      312.4,
+      231.2,
+      558.5,
+      674.2
+     ]
+    }
+   ],
+   "w": 1396,
+   "h": 2490,
+   "dpi": 400,
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단을 손으로 자름 (칸 · 쪽을 넘는 문장은 아래로 이어 붙이고, 문장 밖 낱말은 하얗게 지움)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 첫 줄 · 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "missing_labels": [],
+ "missing_labels_resolved": "도구는 SI Figure S1 을 '그래픽 없음 (img0/draw1)' 이라며 건너뛰었다 → 손으로 잘라 fig_S1.png 로 넣었다. 도구의 tab_S1.png 는 표가 아니라 첫 쪽 연락처를 잘라서 표 그림 + 캡션으로 바꿨다 (2026-12-24 듀엣2 litdb-curator).",
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "2. Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "2. Sup Crack healing mechanism by application of stack pressure to the carbon-based composite anode of an all-solid-state battery.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "key_note": "page = PDF 쪽 (본문 인쇄 쪽 = 5226 + PDF 쪽 · SI 는 S-쪽). f<N> 그림 전체 · f<N><패널> 패널 (panel_of) · tS1 표 · x… 근거 문단 (kind text · parts = 단이나 쪽을 넘는 조각).",
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 265,
+  "method": "원 래스터 (그림 2 · 3 · 4 · 5 · 6 · S4) 와 440 · 600 dpi 렌더 (그림 S2) 에서 눈금 · 축척 막대로 맞춰 읽음. 그림 2 · 6 은 표지 중심, 그림 3 은 경계를 따라 손으로 그은 선에서 열린 구간을 밝기 규칙 하나로 판정한 틈 (다섯 그림에 같은 규칙 · err 칸 = 규칙을 엄격 · 느슨하게 바꾼 범위), 그림 4 · S4 는 EDS 선의 색 추적, 그림 5 는 EELS 곡선 추적. 인쇄값과 견줌: 그림 6 = 276 · 85 · 20.6 ohm (본문 약 300 · 100 · 20)."
+ }
+}

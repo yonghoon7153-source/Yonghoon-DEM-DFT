@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 469편 · 생성 2026-12-24
+> digest 470편 · 생성 2026-12-24
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -264,7 +264,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (101편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (102편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -321,6 +321,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `kutsch2026_springback_predensified_sulfide_se_binder_sheets_operation_pressure` | 590 MPa 로 다 누른 Li₆PS₅Cl + 바인더 시트는 압력을 빼고 20–70 MPa 에서 재면 이온 전도도가 17 · 22 · 45 · 67 % 낮다 (HNBR 1.7 · 3.4 · 8.2 · 16.0 vol% · 순수 펠릿 ≈8 %) — 완충 집전체로 전극 접촉을 걷어내도 남는 손실을 저자는 '되돌아옴 (spri | experiment (슬러리 SE/바인더 시트 일축 냉간 densification 590 MPa → 압력 해 | 2026-12-24 | 🖼 44 |
 | `kwon2024_low_resistance_dry_ptfe_lfp_thick_electrode` | PTFE 섬유화 건식 공정 LFP 후막 양극 (LFP : Super P : PTFE = 97 : 1 : 2 · 행성 혼합기 + 막자 · 60 °C 압착 · 라미네이트 · 2.3 g/cc) ↔ 같은 조성 습식 PVDF (2.1 g/cc) — 5.5 mAh/cm² 에서 대칭 셀 R_ion 35.01 → 6.19 Ω · N_M | experiment (dry process 건식 전극 · PTFE binder 섬유화 · LFP 후막 양극  | 2026-11-22 | 🖼 75 |
 | `larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity` | 150 °C 열간 가압 압밀 (hot-press compaction) 한 Li₆PS₅Cl 펠릿의 σ_ion 이 작동압 0.12–8 MPa 에서 거의 불변 (≈1.5–2.4 mS/cm) · 20 °C 냉간 가압은 같은 상대밀도 (≈88 %) 에서 0.02–0.04 mS/cm 로 시작해 8 MPa 까지 ≈16 배 — 입자 융 | experiment (hot vs cold uniaxial die pressing of SE powder · | 2026-10-14 | 🖼 13 |
+| `lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode` | 흑연 + Li₆PS₅(Cl,Br) + NBR 복합 음극을 400 MPa 로 눌렀다 빼면 흑연과 고체전해질의 경계가 가압 방향과 직각으로 벌어져 있고 (폭 0.1–0.7 µm [판독]), 40 MPa 를 걸고 돌린 셀에서는 그 틈이 크게 줄어 있다 — "뺄 때 벌어졌다" 는 뺀 뒤 단면에서 이끌어 낸 추론이며, 되돌아온 양 | 실험 (황화물 전고체 전셀 · 성형압 400 MPa → 0 → 적층압 40 MPa · 이온 밀링 단면 SEM | 2026-12-24 | 🖼 41 |
 | `lee2023_dry_processed_sse_film_ptfe_fibrillation_bilayer` | 건식 Li₆PS₅Cl 분리막은 PTFE를 더 넣지 않고도 반복 압연으로 강해지지만, 음극까지 이어진 섬유망은 환원 뒤 누설 경로가 될 수 있다 — 양극 쪽은 강하게, 음극 쪽은 덜 섬유화한 이중층의 이점은 Si 전지의 200회 용량보다 휴지 후 보존 전하에서 뚜렷하다 — Dong Ju Lee et al. (Advanced | 실험 · 황화물 고체전해질 건식 분리막 · PTFE 섬유화/인장/수송/환원 · Li 및 Si 전지 · 이중층 | 2026-11-29 | 🖼 15 |
 | `lee2024_shear_force_dry_process_cathode_coverage` | 건식 공정의 전단이 양극 활물질의 SE 피복률을 두 배로 — 무바인더 손혼합 펠릿 30.6 % · 습식 (NdBR) 33.3 % · 건식 (PTFE 반죽 · 밀대 압연) 67.2 % (SEM 2D 단면 화상 처리) → 0.1 C · 60 °C 방전 139.4 · 152.4 · 169.0 mAh g⁻¹ · COMSOL 2D | exp + COMSOL 2D 전기화학 모델 (SEM 2D 피복 화상 처리 · EIS/DRT · GITT ·  | 2026-10-13 | 🖼 32 |
 | `lee2025_corolling_dryprocess_lpscl_ptfe` | Co-rolling dry-process로 만든 박막 LPSCl SSE — robust 계면 + 저압(2 MPa) 작동 — Lee (Nat. Commun. 2025) | exp | 2026-06-24 | 🖼 6 |

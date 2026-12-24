@@ -1,0 +1,266 @@
+figure,panel,series,x,x_unit,y,y_unit,err,note
+2,,"w/ pressure, charge",1,cycle,205.9,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",2,cycle,183.9,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",3,cycle,181.6,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",4,cycle,179.1,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",5,cycle,169.3,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",6,cycle,173.6,mAh/g (basis not stated),1.5,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite); charge/discharge markers overlap, +-1.5"
+2,,"w/ pressure, charge",7,cycle,176.6,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",8,cycle,175.7,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",9,cycle,172.6,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, charge",10,cycle,171.2,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",1,cycle,179.1,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",2,cycle,177.6,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",3,cycle,176.1,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",4,cycle,174.8,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",5,cycle,173.9,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",6,cycle,173.4,mAh/g (basis not stated),1.5,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite); charge/discharge markers overlap, +-1.5"
+2,,"w/ pressure, discharge",7,cycle,172.0,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",8,cycle,170.9,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",9,cycle,169.8,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/ pressure, discharge",10,cycle,168.6,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",1,cycle,186.6,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",2,cycle,90.9,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",3,cycle,64.6,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",4,cycle,53.1,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",5,cycle,34.3,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",6,cycle,22.7,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",7,cycle,9.0,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",8,cycle,5.3,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",9,cycle,3.4,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, charge",10,cycle,13.8,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",1,cycle,114.4,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",2,cycle,71.4,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",3,cycle,52.0,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",4,cycle,32.7,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",5,cycle,21.0,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",6,cycle,15.0,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",7,cycle,10.8,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",8,cycle,8.3,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",9,cycle,6.0,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+2,,"w/o pressure, discharge",10,cycle,4.5,mAh/g (basis not stated),1.0,"marker centre from raster (996x775 px; 0.39 mAh/g per px); legend: filled = charge, open = discharge (caption states the opposite)"
+6,a,pristine w/ 40 MPa,63.7,Z_re ohm,49.9,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,75.5,Z_re ohm,57.7,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,86.1,Z_re ohm,66.3,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,95.6,Z_re ohm,79.4,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,104.4,Z_re ohm,98.6,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,112.6,Z_re ohm,128.3,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,122.1,Z_re ohm,173.1,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,133.4,Z_re ohm,238.8,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,150.1,Z_re ohm,332.7,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,172.8,Z_re ohm,467.1,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/ 40 MPa,205.1,Z_re ohm,658.1,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,124.2,Z_re ohm,93.5,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,145.4,Z_re ohm,108.6,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,170.0,Z_re ohm,126.8,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,199.2,Z_re ohm,148.0,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,233.1,Z_re ohm,170.8,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,267.4,Z_re ohm,195.9,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,299.0,Z_re ohm,229.3,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,328.3,Z_re ohm,277.9,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,355.8,Z_re ohm,351.9,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,386.7,Z_re ohm,466.2,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,a,pristine w/o pressure,423.0,Z_re ohm,631.2,-Z_im ohm,8,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,13.5,Z_re ohm,8.7,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,14.0,Z_re ohm,6.8,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,15.5,Z_re ohm,10.4,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,17.9,Z_re ohm,12.7,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,20.6,Z_re ohm,14.9,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,23.8,Z_re ohm,18.1,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,28.0,Z_re ohm,21.7,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,32.8,Z_re ohm,26.0,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,38.6,Z_re ohm,30.8,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,45.7,Z_re ohm,36.7,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,54.1,Z_re ohm,43.4,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,64.1,Z_re ohm,50.4,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,75.4,Z_re ohm,58.2,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,86.0,Z_re ohm,66.9,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,95.3,Z_re ohm,79.3,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/ 40 MPa,104.5,Z_re ohm,96.6,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,9.7,Z_re ohm,8.0,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,11.1,Z_re ohm,10.8,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,13.4,Z_re ohm,14.6,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,16.7,Z_re ohm,19.1,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,21.5,Z_re ohm,24.5,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,27.8,Z_re ohm,29.7,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,35.4,Z_re ohm,35.1,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,44.2,Z_re ohm,40.5,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,54.1,Z_re ohm,46.0,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,64.8,Z_re ohm,52.7,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,75.0,Z_re ohm,58.6,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,90.3,Z_re ohm,69.2,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,106.0,Z_re ohm,80.2,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,b,pristine w/o pressure,123.6,Z_re ohm,93.5,-Z_im ohm,2,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,7.3,Z_re ohm,0.4,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,7.6,Z_re ohm,1.3,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,7.6,Z_re ohm,0.9,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,8.0,Z_re ohm,0.9,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,8.4,Z_re ohm,1.7,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,8.8,Z_re ohm,2.0,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,9.4,Z_re ohm,2.3,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,9.7,Z_re ohm,2.7,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,10.1,Z_re ohm,2.6,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,10.8,Z_re ohm,2.9,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,11.6,Z_re ohm,3.1,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,12.4,Z_re ohm,3.3,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,13.2,Z_re ohm,3.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,14.1,Z_re ohm,3.8,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,15.0,Z_re ohm,4.0,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,16.0,Z_re ohm,4.2,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,17.2,Z_re ohm,4.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,18.4,Z_re ohm,4.7,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,19.7,Z_re ohm,4.8,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,21.1,Z_re ohm,4.7,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,22.5,Z_re ohm,4.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,23.6,Z_re ohm,4.1,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,24.6,Z_re ohm,3.6,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,25.4,Z_re ohm,3.2,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,26.1,Z_re ohm,2.8,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,26.7,Z_re ohm,2.6,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,27.1,Z_re ohm,2.4,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,27.6,Z_re ohm,2.3,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,28.1,Z_re ohm,2.3,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,29.1,Z_re ohm,2.6,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,29.7,Z_re ohm,2.8,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,30.3,Z_re ohm,3.1,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,31.1,Z_re ohm,3.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,32.0,Z_re ohm,3.9,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,32.9,Z_re ohm,4.4,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,34.0,Z_re ohm,5.1,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,35.1,Z_re ohm,5.8,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,36.4,Z_re ohm,6.9,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,5 cycle w/ 40 MPa,38.0,Z_re ohm,8.2,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,8.1,Z_re ohm,1.8,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,8.4,Z_re ohm,2.6,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,9.1,Z_re ohm,3.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,9.8,Z_re ohm,4.6,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,11.3,Z_re ohm,6.0,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,12.3,Z_re ohm,7.2,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,13.9,Z_re ohm,8.7,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,15.9,Z_re ohm,10.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,18.2,Z_re ohm,12.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,20.9,Z_re ohm,15.0,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/ 40 MPa,24.3,Z_re ohm,18.0,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure,8.1,Z_re ohm,0.8,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure,8.7,Z_re ohm,3.6,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure,9.2,Z_re ohm,5.5,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure,10.1,Z_re ohm,7.9,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure,11.5,Z_re ohm,10.9,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure,13.7,Z_re ohm,14.7,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure,17.0,Z_re ohm,19.2,-Z_im ohm,0.4,"open-square centre, template match on raster 1254x779; ohm, electrode area not stated"
+6,c,pristine w/o pressure HF intercept,8.1,Z_re ohm,0,-Z_im ohm,0.3,curve meets the real axis
+6,c,pristine w/ 40 MPa HF intercept,7.6,Z_re ohm,0,-Z_im ohm,0.3,curve meets the real axis
+6,c,5 cycle w/ 40 MPa HF intercept,7.2,Z_re ohm,0,-Z_im ohm,0.3,curve meets the real axis
+6,a,pristine w/o pressure tail extrapolated,284,Z_re ohm,0,-Z_im ohm,20,"line through the last two points (386.7,466.2)-(423.0,631.2); minus 8.1 = 276 ohm (printed: approximately 300)"
+6,a,pristine w/ 40 MPa tail extrapolated,92.6,Z_re ohm,0,-Z_im ohm,10,"line through (133.4,238.8)-(205.1,658.1); minus 7.6 = 85 ohm (printed: approximately 100)"
+6,c,5 cycle w/ 40 MPa arc minimum,27.8,Z_re ohm,2.3,-Z_im ohm,0.4,valley between arc and tail; minus 7.2 = 20.6 ohm (printed: roughly 20)
+1,b,pristine cathode (NCM711+SE),,,69.5,um,2,distance between the printed dashed lines / 100 um bar (231-239 px)
+1,b,pristine SE,,,39.2,um,2,distance between the printed dashed lines / 100 um bar (231-239 px)
+1,b,pristine anode (graphite+SE),,,73.1,um,2,distance between the printed dashed lines / 100 um bar (231-239 px)
+S2,b,pristine anode,,,72.6,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,b,pristine SE,,,41.3,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,b,pristine cathode,,,66.7,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,c,w/ pressure 10 cycle anode,,,64.0,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,c,w/ pressure 10 cycle SE,,,44.0,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,c,w/ pressure 10 cycle cathode,,,57.2,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,d,w/o pressure 10 cycle anode,,,78.0,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,d,w/o pressure 10 cycle SE,,,39.9,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,d,w/o pressure 10 cycle cathode,,,61.7,um,4,brightness steps in the 440 dpi render / 500 um bar (551 px); embedded raster 1.8 um per px
+S2,a,pristine after fracture anode (printed dotted lines),,,67.0,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,a,pristine after fracture SE (printed dotted lines),,,25.3,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,a,pristine after fracture cathode (printed dotted lines),,,104.2,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,b,pristine ion-milled anode (printed dotted lines),,,78.7,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,b,pristine ion-milled SE (printed dotted lines),,,29.9,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,b,pristine ion-milled cathode (printed dotted lines),,,83.2,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,c,w/ pressure 10 cycle anode (printed dotted lines),,,61.9,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,c,w/ pressure 10 cycle SE (printed dotted lines),,,43.1,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,c,w/ pressure 10 cycle cathode (printed dotted lines),,,68.0,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,d,w/o pressure 10 cycle anode (printed dotted lines),,,77.8,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,d,w/o pressure 10 cycle SE (printed dotted lines),,,29.0,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,d,w/o pressure 10 cycle cathode (printed dotted lines),,,79.6,um,2,distance between dotted lines in the embedded raster / 500 um bar
+S2,a,pristine after fracture black gap between cathode layer and the unlabelled plate below,,,29,um,27-31,"median over columns, 600 dpi render / 500 um bar; err = grey threshold 45-75 (b: closed, widest place about 7)"
+S2,b,pristine ion-milled black gap between cathode layer and the unlabelled plate below,,,0,um,0-7,"median over columns, 600 dpi render / 500 um bar; err = grey threshold 45-75 (b: closed, widest place about 7)"
+S2,c,w/ pressure 10 cycle black gap between cathode layer and the unlabelled plate below,,,7,um,5-9,"median over columns, 600 dpi render / 500 um bar; err = grey threshold 45-75 (b: closed, widest place about 7)"
+S2,d,w/o pressure 10 cycle black gap between cathode layer and the unlabelled plate below,,,7,um,5-9,"median over columns, 600 dpi render / 500 um bar; err = grey threshold 45-75 (b: closed, widest place about 7)"
+3,a,pristine open-gap length per area (graphite|SE),,,0.133,1/um,0.093-0.160,"boundaries traced by hand, opening decided by one brightness rule for all five panels: floor darker than graphite interior (<74 of 255; interior 78-81) or >=25 darker than both rims with a bright edge halo (halo >=12 above SE interior or >=20 above graphite interior; floor <=115 unless depth >=50); strands <=0.5 um bridged; runs >=0.5 um counted; slits inside graphite excluded; err = strict-loose rule; image area 381 um2 without labels"
+3,a,pristine open-gap length per area (graphite|graphite),,,0.029,1/um,0.007-0.040,same rule
+3,a,pristine open-gap length per area (SE|SE),,,0.013,1/um,0.005-0.014,same rule
+3,a,pristine open-gap length per area (one side not identified: both ends of the bottom gap and one short gap),,,0.014,1/um,0.009-0.014,"same rule; SE on one side, other body mid-grey or cut by the image edge"
+3,a,pristine open-gap length per area (total),,,0.189,1/um,0.114-0.228,"strict = depth 35, halo 20-30, floor<=100, bridge 0.25 um; loose = depth 15, halo 8-10, floor<=150, bridge 0.75 um, runs >=0.2 um; 0.198 if runs >=0.2 um are counted with the base rule"
+3,a,pristine slits that may be graphite|graphite or inside graphite (not in total),,,0.006,1/um,0.006-0.007,same rule
+3,a,pristine share of gap length within 45 deg of horizontal,,,0.82,-,0.1,horizontal = perpendicular to the pressing axis; graphite|SE gaps only 0.79
+3,a,pristine gap width (median),,,0.25,um,0.1,"full width at half depth, every 1 px along open runs; p10-p90 0.16-0.45; 0.062-0.063 um per px"
+3,a,pristine gap width (widest place),,,0.7,um,0.1,pixel columns across the widest openings
+3,b,w/ 40 MPa 1 cycle open-gap length per area (graphite|SE),,,0.038,1/um,0.027-0.056,"boundaries traced by hand, opening decided by one brightness rule for all five panels: floor darker than graphite interior (<74 of 255; interior 78-81) or >=25 darker than both rims with a bright edge halo (halo >=12 above SE interior or >=20 above graphite interior; floor <=115 unless depth >=50); strands <=0.5 um bridged; runs >=0.5 um counted; slits inside graphite excluded; err = strict-loose rule; image area 400 um2 without labels"
+3,b,w/ 40 MPa 1 cycle open-gap length per area (graphite|graphite),,,0.005,1/um,0.002-0.012,same rule
+3,b,w/ 40 MPa 1 cycle open-gap length per area (SE|SE),,,0.027,1/um,0.017-0.065,same rule
+3,b,w/ 40 MPa 1 cycle open-gap length per area (total),,,0.07,1/um,0.045-0.132,"strict = depth 35, halo 20-30, floor<=100, bridge 0.25 um; loose = depth 15, halo 8-10, floor<=150, bridge 0.75 um, runs >=0.2 um; 0.090 if runs >=0.2 um are counted with the base rule"
+3,b,w/ 40 MPa 1 cycle slits that may be graphite|graphite or inside graphite (not in total),,,0.003,1/um,0.003-0.007,same rule
+3,b,w/ 40 MPa 1 cycle share of gap length within 45 deg of horizontal,,,0.55,-,0.1,horizontal = perpendicular to the pressing axis; graphite|SE gaps only 0.77
+3,b,w/ 40 MPa 1 cycle gap width (median),,,0.25,um,0.1,"full width at half depth, every 1 px along open runs; p10-p90 0.17-0.44; 0.062-0.063 um per px"
+3,b,w/ 40 MPa 1 cycle gap width (widest place),,,0.6,um,0.1,pixel columns across the widest openings
+3,c,w/ 40 MPa 10 cycle open-gap length per area (graphite|SE),,,0.01,1/um,0.000-0.027,"boundaries traced by hand, opening decided by one brightness rule for all five panels: floor darker than graphite interior (<74 of 255; interior 78-81) or >=25 darker than both rims with a bright edge halo (halo >=12 above SE interior or >=20 above graphite interior; floor <=115 unless depth >=50); strands <=0.5 um bridged; runs >=0.5 um counted; slits inside graphite excluded; err = strict-loose rule; image area 396 um2 without labels"
+3,c,w/ 40 MPa 10 cycle open-gap length per area (graphite|graphite),,,0.005,1/um,0.000-0.010,same rule
+3,c,w/ 40 MPa 10 cycle open-gap length per area (SE|SE),,,0.003,1/um,0.002-0.019,same rule
+3,c,w/ 40 MPa 10 cycle open-gap length per area (total),,,0.019,1/um,0.002-0.056,"strict = depth 35, halo 20-30, floor<=100, bridge 0.25 um; loose = depth 15, halo 8-10, floor<=150, bridge 0.75 um, runs >=0.2 um; 0.028 if runs >=0.2 um are counted with the base rule"
+3,c,w/ 40 MPa 10 cycle slits that may be graphite|graphite or inside graphite (not in total),,,0.003,1/um,0.003-0.003,same rule
+3,c,w/ 40 MPa 10 cycle share of gap length within 45 deg of horizontal,,,0.55,-,0.1,horizontal = perpendicular to the pressing axis; graphite|SE gaps only 0.32
+3,c,w/ 40 MPa 10 cycle gap width (median),,,0.17,um,0.1,"full width at half depth, every 1 px along open runs; p10-p90 0.11-0.27; 0.062-0.063 um per px"
+3,c,w/ 40 MPa 10 cycle gap width (widest place),,,0.4,um,0.1,pixel columns across the widest openings
+3,d,w/o pressure 1 cycle open-gap length per area (graphite|SE),,,0.131,1/um,0.086-0.144,"boundaries traced by hand, opening decided by one brightness rule for all five panels: floor darker than graphite interior (<74 of 255; interior 78-81) or >=25 darker than both rims with a bright edge halo (halo >=12 above SE interior or >=20 above graphite interior; floor <=115 unless depth >=50); strands <=0.5 um bridged; runs >=0.5 um counted; slits inside graphite excluded; err = strict-loose rule; image area 404 um2 without labels"
+3,d,w/o pressure 1 cycle open-gap length per area (graphite|graphite),,,0.018,1/um,0.010-0.030,same rule
+3,d,w/o pressure 1 cycle open-gap length per area (SE|SE),,,0.043,1/um,0.028-0.067,same rule
+3,d,w/o pressure 1 cycle open-gap length per area (total),,,0.193,1/um,0.124-0.241,"strict = depth 35, halo 20-30, floor<=100, bridge 0.25 um; loose = depth 15, halo 8-10, floor<=150, bridge 0.75 um, runs >=0.2 um; 0.201 if runs >=0.2 um are counted with the base rule"
+3,d,w/o pressure 1 cycle slits that may be graphite|graphite or inside graphite (not in total),,,0.0,1/um,0.000-0.000,same rule
+3,d,w/o pressure 1 cycle share of gap length within 45 deg of horizontal,,,0.8,-,0.1,horizontal = perpendicular to the pressing axis; graphite|SE gaps only 0.74
+3,d,w/o pressure 1 cycle gap width (median),,,0.28,um,0.1,"full width at half depth, every 1 px along open runs; p10-p90 0.16-0.62; 0.062-0.063 um per px"
+3,d,w/o pressure 1 cycle gap width (widest place),,,0.8,um,0.1,pixel columns across the widest openings
+3,e,w/o pressure 10 cycle open-gap length per area (graphite|SE),,,0.088,1/um,0.041-0.118,"boundaries traced by hand, opening decided by one brightness rule for all five panels: floor darker than graphite interior (<74 of 255; interior 78-81) or >=25 darker than both rims with a bright edge halo (halo >=12 above SE interior or >=20 above graphite interior; floor <=115 unless depth >=50); strands <=0.5 um bridged; runs >=0.5 um counted; slits inside graphite excluded; err = strict-loose rule; image area 403 um2 without labels"
+3,e,w/o pressure 10 cycle open-gap length per area (graphite|graphite),,,0.045,1/um,0.032-0.056,same rule
+3,e,w/o pressure 10 cycle open-gap length per area (SE|SE),,,0.006,1/um,0.002-0.013,same rule
+3,e,w/o pressure 10 cycle open-gap length per area (total),,,0.139,1/um,0.075-0.187,"strict = depth 35, halo 20-30, floor<=100, bridge 0.25 um; loose = depth 15, halo 8-10, floor<=150, bridge 0.75 um, runs >=0.2 um; 0.158 if runs >=0.2 um are counted with the base rule"
+3,e,w/o pressure 10 cycle slits that may be graphite|graphite or inside graphite (not in total),,,0.021,1/um,0.013-0.033,same rule
+3,e,w/o pressure 10 cycle share of gap length within 45 deg of horizontal,,,0.6,-,0.1,horizontal = perpendicular to the pressing axis; graphite|SE gaps only 0.55
+3,e,w/o pressure 10 cycle gap width (median),,,0.24,um,0.1,"full width at half depth, every 1 px along open runs; p10-p90 0.14-0.41; 0.062-0.063 um per px"
+3,e,w/o pressure 10 cycle gap width (widest place),,,0.7,um,0.1,pixel columns across the widest openings
+4,a,pristine: widest graphite|SE gap (inscribed circle),,,0.61,um,0.03,black (no-signal) region of the EDS map / printed scale bar
+4,a,pristine: gap on the other side of the SE fragment (cut by the image edge),,,0.12,um,0.03,black (no-signal) region of the EDS map / printed scale bar
+4,d,w/o pressure 10 cycle: widest gap (inscribed circle),,,0.28,um,0.03,black (no-signal) region of the EDS map / printed scale bar
+3,a,pristine share of graphite|SE boundary length within 45 deg of horizontal (rough),,,0.59,-,0.1,Otsu threshold after smoothing; bright rims of slits inside graphite and arrows partly included
+3,b,w/ 40 MPa 1 cycle share of graphite|SE boundary length within 45 deg of horizontal (rough),,,0.58,-,0.1,Otsu threshold after smoothing; bright rims of slits inside graphite and arrows partly included
+3,c,w/ 40 MPa 10 cycle share of graphite|SE boundary length within 45 deg of horizontal (rough),,,0.56,-,0.1,Otsu threshold after smoothing; bright rims of slits inside graphite and arrows partly included
+3,d,w/o pressure 1 cycle share of graphite|SE boundary length within 45 deg of horizontal (rough),,,0.67,-,0.1,Otsu threshold after smoothing; bright rims of slits inside graphite and arrows partly included
+3,e,w/o pressure 10 cycle share of graphite|SE boundary length within 45 deg of horizontal (rough),,,0.53,-,0.1,Otsu threshold after smoothing; bright rims of slits inside graphite and arrows partly included
+4,a,pristine shaded width,,,0.462,um,0.005,colour trace of the printed EDS line profile
+4,a,pristine O>30 at% band,,,0.416,um,0.005,colour trace of the printed EDS line profile
+4,a,pristine C mean in shade,,,54.1,at%,3,colour trace of the printed EDS line profile
+4,a,pristine O mean in shade,,,33.5,at%,3,colour trace of the printed EDS line profile
+4,a,pristine S mean in shade,,,5.5,at%,3,colour trace of the printed EDS line profile
+4,b,w/ 40 MPa 1 cycle shaded width,,,0.026,um,0.005,colour trace of the printed EDS line profile
+4,b,w/ 40 MPa 1 cycle O>30 at% band,,,0.115,um,0.005,colour trace of the printed EDS line profile
+4,b,w/ 40 MPa 1 cycle C mean in shade,,,22.5,at%,3,colour trace of the printed EDS line profile
+4,b,w/ 40 MPa 1 cycle O mean in shade,,,43.7,at%,3,colour trace of the printed EDS line profile
+4,b,w/ 40 MPa 1 cycle S mean in shade,,,22.8,at%,3,colour trace of the printed EDS line profile
+4,c,w/ 40 MPa 10 cycle shaded width,,,0.023,um,0.005,colour trace of the printed EDS line profile
+4,c,w/ 40 MPa 10 cycle O>30 at% band,,,0.159,um,0.005,colour trace of the printed EDS line profile
+4,c,w/ 40 MPa 10 cycle C mean in shade,,,18.8,at%,3,colour trace of the printed EDS line profile
+4,c,w/ 40 MPa 10 cycle O mean in shade,,,52.2,at%,3,colour trace of the printed EDS line profile
+4,c,w/ 40 MPa 10 cycle S mean in shade,,,19.3,at%,3,colour trace of the printed EDS line profile
+4,d,w/o pressure 10 cycle shaded width,,,0.344,um,0.005,colour trace of the printed EDS line profile
+4,d,w/o pressure 10 cycle O>30 at% band,,,0.383,um,0.005,colour trace of the printed EDS line profile
+4,d,w/o pressure 10 cycle C mean in shade,,,33.5,at%,3,colour trace of the printed EDS line profile
+4,d,w/o pressure 10 cycle O mean in shade,,,45.8,at%,3,colour trace of the printed EDS line profile
+4,d,w/o pressure 10 cycle S mean in shade,,,11.4,at%,3,colour trace of the printed EDS line profile
+S4,,w/o pressure 1 cycle shaded width,,,0.063,um,0.005,colour trace of the printed EDS line profile
+S4,,w/o pressure 1 cycle O>30 at% band,,,0.137,um,0.005,colour trace of the printed EDS line profile
+S4,,w/o pressure 1 cycle C mean in shade,,,17.7,at%,3,colour trace of the printed EDS line profile
+S4,,w/o pressure 1 cycle O mean in shade,,,58.8,at%,3,colour trace of the printed EDS line profile
+S4,,w/o pressure 1 cycle S mean in shade,,,17.1,at%,3,colour trace of the printed EDS line profile
+5,,C edge SEI 10 % rise,281.8,eV,,,0.5,curve trace on raster 1500x904; axis frame calibrated with tick labels
+5,,C edge pristine 10 % rise,284.1,eV,,,0.5,curve trace on raster 1500x904; axis frame calibrated with tick labels
+5,,C edge SEI 50 % rise,283.0,eV,,,0.5,curve trace on raster 1500x904; axis frame calibrated with tick labels
+5,,C edge pristine 50 % rise,287.4,eV,,,0.5,curve trace on raster 1500x904; axis frame calibrated with tick labels
+5,,C edge SEI second step 50 %,288.5,eV,,,0.5,curve trace on raster 1500x904; axis frame calibrated with tick labels
+5,,Li SEI maximum,58.3,eV,,,0.5,curve trace on raster 1500x904; axis frame calibrated with tick labels
+5,,Li pristine maximum,61.8,eV,,,0.5,curve trace on raster 1500x904; axis frame calibrated with tick labels
+5,,S SEI step,181,eV,,,1,curve trace on raster 1500x904; axis frame calibrated with tick labels
