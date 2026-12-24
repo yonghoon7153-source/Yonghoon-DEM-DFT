@@ -6574,5 +6574,13 @@
    "liang2026_main.pdf",
    "liang2026_SI.pdf"
   ]
+ },
+ "sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design": {
+  "figures": 44,
+  "generated": "2026-12-24",
+  "pdfs": [
+   "1. Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf",
+   "1. Sup Machine learning surrogate modeling of materials extrusion for lithium-ion battery electrode dry manufacturing.pdf"
+  ]
  }
 }
