@@ -7,7 +7,7 @@ letter: GZ
 track: dem-request-03
 channel: claude
 kind: reconcile
-status: "대조 끝 · 사용자 답 대기 (5 절 하나 — 권고: 계산하지 않고 접는다) · 카드는 안 고침 · 비준 아님 · 에너지 계산 0 건"
+status: "대조 끝 · ✅ 사용자 답 12-24 = 계산하지 않고 접는다 (D-2026-12-24-dem-req03-gb-inplane-shift-closed) · 에너지 계산 0 건"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -84,7 +84,9 @@ evidenceScope: multi-source-primary
 
 **다시 여는 조건 (이것들만)**: DEM 의 결론이 분리 일의 크기에 기대게 되거나, 심사자가 맞물림의 영향을 물을 때. 그때는 새 카드로 연다 (열 자리 · 이완 분리 일로 나눔 · 7.5 Å 번호 고정 · 남은 어긋남 확인).
 
-## 5. 사용자께 여쭙는 것
+## 5. 사용자께 여쭙는 것 → ✅ 답을 받음
+
+> ✅ **12-24 15:13 (KST) 사용자 *'이게 진짜 권고면 해도돼'*** → 접었다. 결정 `D-2026-12-24-dem-req03-gb-inplane-shift-closed` · 마감 기록 `db/properties/dem_req03_gb_inplane_shift_closed_2026_12_24.json`.
 
 - **입계 010 의 어긋남 계산을 하지 않고 접을까요?** (권고: 접는다)
   - 접으면: 결정 항목을 '하지 않음' 으로 닫고, 위 문장을 DEM 회신에 넣는다. kgy 차례에서 빠진다.

@@ -153,7 +153,7 @@ git fetch origin claude/friendly-meitner-lldvar && git show FETCH_HEAD:kb/projec
 
 - **지운 것** (사용자가 번호를 직접 쳐서 고름): `wt_agy_1209` 8.4 GB · `wt_litdb_gaps` 1.5 GB · `work/Yonghoon-DEM-DFT` 3.0 GB · DEM 폴더 여덟 ≈ 93 GB · 캐시 (conda · npm · pip ≈ 10.6 GB). 저장소에 없는 파일은 D 드라이브 `wsl_backup_20261224` 에 사본을 두고 대조했다 (`wt_litdb_gaps.tar` · `work_clone.tar` · `wsl_only.tar`).
 - **안 지운 것**: `~/dd` 8.5 GB (원격에 없는 커밋 8 · 새 파일 16 — 아래) · DEM 의 `oat_sweep` 42 GB (사본 없음) · §1 의 지킬 것 전부.
-- **`~/dd` 를 본 것 (12-24 · 사용자가 돌린 보기 줄)**: 원격에 없다고 나온 커밋 여덟은 모두 GitHub 의 다른 가지에 들어 있다. 새 파일 열여섯 가운데 열다섯은 잠금 파일이라 버려도 된다. **JSON 하나 (`degradation-degeneracy/docs/22p_gap/_exec_class/` 안 · f3f50901 로 시작) 는 GitHub 에 없다** → 따로 옮긴 뒤에 폴더를 지운다. 다른 로컬 가지와 넣어 둔 변경 (stash) 은 아직 안 봤다. <!-- lint-skip-path -->
+- **`~/dd` 를 본 것 (12-24 · 사용자가 돌린 보기 줄)**: 원격에 없다고 나온 커밋 여덟은 모두 GitHub 의 다른 가지에 들어 있다. 새 파일 열여섯 가운데 열다섯은 잠금 파일이라 버려도 된다. **JSON 하나 (`degradation-degeneracy/docs/22p_gap/_exec_class/` 안 · f3f50901 로 시작) 는 GitHub 에 없다** → 따로 옮긴 뒤에 폴더를 지운다. 다른 로컬 가지와 넣어 둔 변경 (stash) 은 아직 안 봤다. → ✅ 12-24 오후에 봤다: 둘 다 없고, JSON 은 `~/work/dd_keep` 에 똑같이 옮겨졌다 (지문 `f7253699…` 두 개가 같다). <!-- lint-skip-path -->
 - 압축 블록은 진짜 Windows 에서 그대로 돌았다. 처음은 Codex 의 시험이 같은 WSL 에서 돌고 있어 멈췄고, 닫은 뒤 두 번째에 끝났다. 끝난 뒤 작업 폴더 18 개가 모두 읽히고 상태도 깨끗하다.
 
 **DEM 세션이 물은 것 셋의 답**
@@ -171,6 +171,12 @@ git fetch origin claude/friendly-meitner-lldvar && git show FETCH_HEAD:kb/projec
 ( cd ~/dd || exit; echo "== 다른 로컬 가지에만 있는 커밋"; git log --format='%h %cs %D | %s' --branches --not --remotes HEAD | cut -c1-110 | head -20; echo "== 넣어 둔 변경 (stash)"; git stash list | cut -c1-110 | head; echo "== JSON 옮기기"; K=$HOME/work/dd_keep; mkdir -p $K && cp -pv degradation-degeneracy/docs/22p_gap/_exec_class/f3f50901*.json $K/ | sed "s|$HOME|~|g"; cd degradation-degeneracy/docs/22p_gap/_exec_class && sha256sum f3f50901*.json && cd $K && sha256sum f3f50901*.json )
 ```
 
-   '다른 로컬 가지' 와 'stash' 밑이 비어 있고 맨 끝 두 줄의 지문이 같으면 폴더를 지워도 된다.
+   '다른 로컬 가지' 와 'stash' 밑이 비어 있고 맨 끝 두 줄의 지문이 같으면 폴더를 지워도 된다. → ✅ 12-24 오후 화면이 그랬다.
+
+   **지우는 줄** — 12-24 15:21 첫 줄은 지우지 않고 멈췄다: 딸린 작업 폴더는 없었고, git 이 안 보는 실행 로그 (`bms-balancing/out/…/*.log`) 가 남아 있었다. 그래서 git 에 없는 파일을 전부 (잠금 파일 · JSON 까지) `~/work/dd_keep/dd_left.tar.gz` 로 묶고, 묶은 것을 원본과 대조한 뒤에만 지운다. 파이썬 가상환경 (`.venv`) 둘과 파이썬 캐시는 묶지 않고 같이 지운다. 남길 파일이 1,000 MB 를 넘거나 묶기가 안 되면 지우지 않는다 (가짜 홈에서 일곱 경우 시험): <!-- lint-skip-path -->
+
+```bash
+( set -o pipefail; cd ~/dd || exit; K=~/work/dd_keep; L=$K/dd_left.list; Z=$K/dd_left.tar.gz; mkdir -p $K; git ls-files -z --others | grep -zvE '(^|/)(\.venv|__pycache__|\.pytest_cache|\.ruff_cache|\.mypy_cache)/' > $L; N=$(tr -cd '\0' < $L | wc -c); MB=$(du -cm --files0-from=$L | tail -n 1 | cut -f1); echo "git 에 없는 파일 $N 개 · $MB MB"; if [ "$MB" -gt 1000 ]; then du -am --files0-from=$L | sort -rn | head -15; echo "⛔ 안 지웠다 — 남길 파일이 크다 · 화면을 보내 주세요"; elif tar -czf $Z --null -T $L && tar -dzf $Z && [ "$(tar -tzf $Z | wc -l)" -ge "$N" ]; then cd ~ && rm -rf ~/dd && echo "✅ 지웠다 — 남긴 파일은 ~/work/dd_keep/dd_left.tar.gz ($(du -h $Z | cut -f1))"; else echo "⛔ 안 지웠다 — 묶기가 안 됐다 · 화면을 보내 주세요"; fi )
+```
 
 3. **WSL 이 꺼지면서 멈춘 프로그램.** 저장소에 켜는 줄이 있는 것은 둘이다: `dft` (DFT 웹앱 · 5001 번 — `.venv` 로 돌던 이름 모를 프로그램이 이것일 것이다) · `space` (우주 사이트 · 5300 번). bml 웹앱 · bms 서버 (5100) · `reader_site.py` · `follow.py watch` 는 이 저장소에 시작 줄이 없다 → 켰던 세션에서 다시 켠다.

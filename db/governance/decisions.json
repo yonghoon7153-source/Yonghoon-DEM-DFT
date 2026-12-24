@@ -19663,8 +19663,8 @@
       "title": "DEM 요청문 03 — 입계 010_0.25 의 두 알갱이가 조금 틀어져 닿을 때 접촉의 평균 분리 일 ÷ 공개 구조 자리의 분리 일 (UMA 로 훑고 DFT 여덟 점으로 대조 · 초안 개정 1)",
       "statement": "① 보고량은 g(τ) = W(τ) / W(공개 구조 자리) 의 면내 54 자리 평균이다. DEM 의 접촉은 반지름 0.25 µm 원판이라 두 알갱이가 0.1° 만 틀어져도 접촉 하나 안에 모든 어긋남이 다 들어가므로, 접촉의 분리 일을 자리 평균으로 본다 (가정). 자리마다의 아래 10 % 값과 가운데 값은 부로 싣고 갈래를 읽는 데 쓰지 않는다. ② 훑기는 둘이다: 모든 원자를 법선으로만 움직인 것 (불리한 쪽) 과, 경계에서 8 Å 안의 원자 58 개를 세 방향으로 푼 것. 입계 상태와 열린 상태는 늘 같은 규칙으로 이완한다. ③ DFT 대조: 훑기마다 열린 상태 · 공개 구조 자리 · 가운데 자리 · 아래에서 여섯째 자리 = 단일점 여덟 — 붙은 여섯 모두 |ΔW| ≤ 0.05 J/m² · 비의 어긋남 δ ≤ 0.15. 하나라도 못 넘으면 '값 없음' 으로 닫고 살리지 않는다. 열린 상태와 공개 구조 자리의 넷을 먼저 돌려 카드 한 장에 들어가는지 보고, 거기서 어긋나면 훑지 않는다. ④ 읽는 규칙: 두 훑기 다 평균 − δ ≥ 0.5 이면 DEM 의 아래쪽 민감도 (× 0.5) 가 덮는다 · 두 훑기 다 평균 + δ < 0.5 이면 못 덮는다 · 그 밖은 구분하지 못한다. 빠진 자리는 앞의 갈래에서는 0, 뒤의 갈래에서는 1 로 센다 (셋을 넘으면 값 없음). ⑤ 시작 조건: 대조 계산 gbxslab 의 통과 (12-23 밤에 채워짐) 와 사용자 비준. ⑥ 010_0.25 하나의 답이다. 펠릿의 입계 강도 분포로 넓히지 않고, 틀어진 접촉의 실제 원자 배열을 계산했다고 쓰지 않는다.",
       "rationale": "DEM 은 Xie 2024 입계 셋의 분리 일을 넣는데, 셋 다 두 알갱이가 잘 맞물린 자리에서 이완한 상태다. 냉간 압착으로 닿은 알갱이가 그 자리에 놓인다는 보장이 없어서, 어긋남이 W 를 얼마나 깎는지가 DEM 의 아래쪽 민감도 (× 0.5) 가 충분한지를 가른다. V1 이 통과해 UMA 를 훑기에 쓸 수 있고, 156 원자 SCF 는 3090 한 장에서 수렴한 적이 있어 (잡 398789) kgy 한 장으로 하루에서 이틀이면 된다 (어림). 개정 1 의 까닭 (12-24 · 결과 전): 초안은 가장 잘 맞물린 자리의 W 로 나눠서 DEM 이 0.5 를 곱하는 값과 달랐고, 원자를 옆으로 못 움직이게 묶어 두기만 해서 구속이 만든 약한 자리 (음이온끼리 부딪쳐 자리 열에 하나는 1.8 Å 넘게 벌어져야 한다) 를 '절반 아래' 의 근거로 쓸 수 있었다. 둘 다 DFT 대조로는 안 보이는 흠이다.",
-      "decision_state": "proposed",
-      "status": "proposed",
+      "decision_state": "superseded",
+      "status": "superseded",
       "record_kind": "prospective",
       "results_seen": false,
       "results_seen_note": "이 보고량의 계산 · 도구 · 입력은 0 건이다",
@@ -19700,9 +19700,16 @@
           "state": "proposed",
           "by": "claude",
           "note": "초안 개정 1 (결과 전 · 계산 0 건) — 나누는 값 · 보고량 (평균) · 훑기 둘 · DFT 여덟 점 · 격자 54. 반박을 받자고 권고를 바꿈 (요청서 GZ)"
+        },
+        {
+          "at": "2026-12-24",
+          "state": "superseded",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "비준 전에 계산 없이 닫음 → D-2026-12-24-dem-req03-gb-inplane-shift-closed"
         }
       ],
-      "_note": "proposed — 사용자 비준 대기. 고를 거리 둘 (할지 · 반박을 받을지) 은 카드 §9."
+      "_note": "superseded — 비준 전에 닫혔다 (계산 · 도구 · 입력 0 건). 이 카드로는 아무것도 돌리지 않는다. 까닭과 다시 여는 조건 = 마감 기록 db/properties/dem_req03_gb_inplane_shift_closed_2026_12_24.json",
+      "superseded_by": "D-2026-12-24-dem-req03-gb-inplane-shift-closed"
     },
     {
       "id": "D-2026-12-24-zn-binder-cluster-amend1",
@@ -19939,6 +19946,87 @@
         "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
         "근거_발화": "사용자 2026-12-24 (KST 오후) — 본 세션의 질문 'Li₂S에서 부피가 1.5배 넘게 변한 결정을 빼는 규칙 … 을 승인하시겠어요?' (권고: 승인) 에 'li2S 관련해서는 권고대로 해주고'",
         "decision_digest": "sha256:da2f5266f0aeb949742fd11fd07d844438d79c00ffe9305016f006beaaaf5a24"
+      }
+    },
+    {
+      "id": "D-2026-12-24-dem-req03-gb-inplane-shift-closed",
+      "schema_version": 2,
+      "kind": "closure",
+      "record_kind": "closure",
+      "scope": "wad.dem_request03.lpscl_gb_inplane_shift",
+      "slot": "dem_req03_gb_inplane_shift_closure",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 (Xie 2024 공개 구조 · 156 원자) 의 면내 어긋남"
+        ],
+        "tasks": [
+          "work_of_separation_vs_inplane_shift"
+        ],
+        "methods": [
+          "계산 없음 (기하와 반박 회신의 재현만)"
+        ],
+        "use_cases": [
+          "internal",
+          "sensitivity"
+        ]
+      },
+      "title": "DEM 요청문 03 — 입계 010 의 면내 어긋남 분리 일을 계산하지 않고 닫는다. ×0.5 는 가정이라고 적는다",
+      "statement": "마감 기록 db/properties/dem_req03_gb_inplane_shift_closed_2026_12_24.json — 반박 GZ 두 곳 (Codex · agy ⚑보조) 이 다 지금 카드로는 비준하지 말라고 했고, 목적이 DEM 의 ×0.5 확인 하나라면 계산을 생략하라고 했다. 에너지 계산 0 건 · GPU 0 시간으로 닫는다. DEM 에 분리 일을 보낼 때는 이 문장을 붙인다: '계산한 분리 일은 공개 구조의 맞물림 한 자리의 값이다. 알갱이가 옆으로 어긋난 자리의 값은 계산하지 않았다. ×0.5 가 그 영향까지 담는다는 것은 가정이다.'",
+      "rationale": "쓸 곳이 DEM 의 ×0.5 민감도 하나인데, 고쳐서 돌려도 나오는 것은 시작 어긋남 54 개의 평균이라 실제 접촉 하나의 아래쪽 값도 강도도 아니다. DEM 의 주 결론 (무작위 / 균일 강도비) 은 모든 접촉의 분리 일에 같은 배수를 곱해도 그대로다. kgy 한 장의 하루에서 이틀과 새 도구 만드는 일도 아낀다.",
+      "decision_state": "active",
+      "status": "active",
+      "results_seen": false,
+      "card": "db/properties/dem_req03_lpscl_gb_inplane_shift_estimand_2026_12_23.json",
+      "record": "db/properties/dem_req03_gb_inplane_shift_closed_2026_12_24.json",
+      "depends_on": [
+        "D-2026-12-23-dem-req03-gb-inplane-shift"
+      ],
+      "evidence": [
+        "db/properties/dem_req03_gb_inplane_shift_closed_2026_12_24.json",
+        "kb/reviews/claude_GZ_reconcile_dem03_gb_shift_card_2026_12_24.md",
+        "kb/reviews/claude_GZ_repro_2026_12_24/README.md",
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md"
+      ],
+      "reopen_criteria": [
+        "DEM 의 결론이 분리 일의 크기에 기대게 될 때 (새 카드 + 사용자 비준)",
+        "심사자가 맞물림의 영향을 물을 때 (새 카드 + 사용자 비준)"
+      ],
+      "enforcement": "D-2026-12-23-dem-req03-gb-inplane-shift 을 대체됨으로 돌리고 어긋남 계산의 도구 · 입력을 만들지 않는다 · 마감 기록의 허용 · 금지 서술 밖으로 쓰지 않는다",
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-24"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2026-12-24",
+          "state": "proposed",
+          "by": "claude",
+          "note": "반박 두 곳 NO-GO 뒤 마감 제안 · 사용자 답 대기"
+        },
+        {
+          "at": "2026-12-24",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-24 15:13 KST — 본 세션의 권고 '입계 010 어긋남 계산 … 저는 계산하지 않고 접는 것을 권해요' 와 까닭 셋을 그대로 옮겨 적고 '이게 진짜 권고면 해도돼' (본 세션: 진짜 권고라고 답함)"
+        }
+      ],
+      "_note": "active — 사용자 2026-12-24 15:13 KST — 본 세션의 권고 '입계 010 어긋남 계산 … 저는 계산하지 않고 접는 것을 권해요' 와 까닭 셋을 그대로 옮겨 적고 '이게 진짜 권고면 해도돼' (본 세션: 진짜 권고라고 답함). 다시 여는 것은 마감 기록의 재개 조건으로만.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-24T06:13:24Z",
+        "commit": "be5276ed6efe8c04b881533bd045ab3863febae9",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-24 15:13 KST — 본 세션의 권고 '입계 010 어긋남 계산 … 저는 계산하지 않고 접는 것을 권해요' 와 까닭 셋을 그대로 옮겨 적고 '이게 진짜 권고면 해도돼' (본 세션: 진짜 권고라고 답함)",
+        "decision_digest": "sha256:295faa68b3b8d076921e53c748bccfe3c3c5937864d9964a1bc2ea56b4977093"
       }
     }
   ]
