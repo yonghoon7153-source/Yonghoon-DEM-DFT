@@ -298,6 +298,53 @@ class Pool(Base):
             self.assertFalse(self.out.exists())
 
 
+class Collect(Base):
+    """모으다가 끊겨도 다시 모을 수 있고 · 끊긴 자리에서 보낼 파일처럼 보이는 것이 남지 않는다."""
+
+    def setUp(self):
+        super().setUp()
+        rc, text = self.go("all", "--rehearsal", "200:1", "--lmp", self.lmp, "--out", self.out, "--workers", 1)
+        self.assertEqual(rc, 0, text)
+
+    def collected(self):
+        with contextlib.redirect_stdout(io.StringIO()) as o, contextlib.redirect_stderr(io.StringIO()) as e:
+            rc = V.main(["collect", "--out", str(self.out)])
+        return rc, o.getvalue() + e.getvalue()
+
+    def test_again_after_a_cut_anywhere(self):
+        class Cut(BaseException):
+            pass
+
+        def cut(*a, **k):
+            raise Cut()
+        for owner, name in ((J, "write_result"), (V.shutil, "copyfile"), (V.tarfile, "open"), (V.os, "replace")):
+            keep = getattr(owner, name)
+            setattr(owner, name, cut)
+            try:
+                with self.assertRaises(Cut), contextlib.redirect_stdout(io.StringIO()):
+                    V.collect(self.out)
+            finally:
+                setattr(owner, name, keep)
+            self.assertEqual([p.name for p in self.tmp.glob("req04_v8_result_*")], [], name)          # 보낼 파일 이름은 다 된 것에만
+        rc, text = self.collected()
+        self.assertEqual(rc, 0, text)
+        first, = self.tmp.glob("req04_v8_result_*")
+        self.assertEqual(first.name, "req04_v8_result_1.tar.gz")
+        self.assertEqual(sorted(p.name for p in self.tmp.iterdir() if "collecting" in p.name), [])
+        rc, text = self.collected()                                                       # 한 번 더 = 다음 번호 · 같은 바이트
+        self.assertEqual(rc, 0, text)
+        self.assertEqual(R.sha256(first), R.sha256(self.tmp / "req04_v8_result_2.tar.gz"))
+
+    def test_one_collection_at_a_time(self):
+        lock = V.Lock(self.out, ".collect")
+        self.assertTrue(lock.take())
+        rc, text = self.collected()
+        os.close(lock.fd)
+        self.assertEqual(rc, 2, text)
+        self.assertIn("이미 모으는 중", text)
+        self.assertEqual(self.collected()[0], 0)
+
+
 class Plan(unittest.TestCase):
     def test_a_half_written_record_is_skipped(self):
         """status 가 읽는 순간 마지막 줄이 쓰이는 중일 수 있다 → 온전한 마지막 줄을 쓴다."""
@@ -576,18 +623,58 @@ class RequesterTable(MadeBeds):
         self.assertIn("문헌과 같은 잣대", line)
         self.assertIn("질량으로 센 것", (ROOT / P.REG_DOC).read_text(encoding="utf-8"))
 
-    def test_gap_is_that_of_the_open_faces(self):
-        got = P.faces_of(self.good / "beds" / self.first / "try1", self.case.stops[0], save=False)
-        gaps = sorted(r["gap_um"] for r in got["rows"] if r["population"] == "inner" and r["share"] == 0.0)
-        line = next(x for x in T.lines_of(got["rows"]) if (x["population"], x["orient"], x["rows"]) == ("inner", "all", "all"))
-        self.assertEqual(line["open_gap_median_um"], gaps[(len(gaps) - 1) // 2])
-        self.assertGreater(line["open_gap_median_um"], 0.0)
+    @staticmethod
+    def line(rows, which="all"):
+        return next(x for x in T.lines_of(rows, (0.28,)) if (x["population"], x["orient"], x["rows"]) == ("inner", "all", which))
+
+    def test_open_is_not_the_same_as_apart(self):
+        """몫 0 인 면 (open) 에는 닿아 있는 쌍도 있다 — 떨어진 면의 넓이 몫과 틈의 가운데 값은 틈이 양수인 면만으로 센다."""
+        def face(area, share, gap):
+            return {"n": (0.0, 0.0, 1.0), "area": area, "population": "inner", "share": share, "a_um": math.sqrt(area * share / math.pi), "wide": False, "covered": False, "gap_um": gap}
+        rows = [face(4.0, 0.5, -0.2), face(1.0, 0.0, -0.04), face(2.0, 0.0, 0.03), face(1.0, 0.0, 0.05), face(2.0, 0.0, 0.01)]
+        line = self.line(rows)
+        self.assertEqual((line["open_count_frac"], line["open_area_frac"], line["apart_area_frac"], line["open_gap_median_um"]), (0.8, 0.6, 0.5, 0.03))
+        only_touching = self.line(rows[:2])                                                    # 떨어진 면이 없으면 0 과 N/A
+        self.assertEqual((only_touching["open_area_frac"], only_touching["apart_area_frac"], only_touching["open_gap_median_um"]), (0.2, 0.0, None))
+        self.assertEqual((self.line(rows, "bonded")["open_area_frac"], self.line(rows, "bonded")["apart_area_frac"], self.line(rows, "bonded")["open_gap_median_um"]), (0.0, 0.0, None))
+        self.assertEqual((self.line([])["apart_area_frac"], self.line([])["open_gap_median_um"]), (None, None))
+
+    def test_apart_faces_of_a_bed(self):
+        """침대에서: 떨어진 면 = 접촉이 없는 면 · 닿았는데 힘이 0 인 쌍을 만들면 open 만 늘고 apart 는 그대로다."""
+        folder = self.good / "beds" / self.first / "try1"
+        atoms, contacts, st = P.read_state(folder, self.case.stops[0])
+        cells = P.faces_mod.tessellate(atoms, st["L_um"], st["H_um"])
+        before = self.line(T.face_rows(cells, atoms, contacts)[0])
+        rows, _ = T.face_rows(cells, atoms, [(i, j, d, 0.0 if k % 5 == 0 else F, A) for k, (i, j, d, F, A) in enumerate(contacts)])
+        after = self.line(rows)
+        inner = [r for r in rows if r["population"] == "inner"]
+        self.assertAlmostEqual(after["apart_area_frac"], sum(r["area"] for r in inner if r["kind"] == "no_contact") / sum(r["area"] for r in inner), places=12)
+        self.assertEqual((after["apart_area_frac"], after["open_gap_median_um"]), (before["apart_area_frac"], before["open_gap_median_um"]))
+        self.assertGreater(after["open_area_frac"], before["open_area_frac"] + 0.01)
+        self.assertGreater(after["open_gap_median_um"], 0.0)
 
     def test_energy_is_W_times_share(self):
+        """넓이 가중도 수 기준도 — 에너지의 분위 여섯이 모두 있고 저마다 W × 그 몫이다."""
         _, rows, _ = self.rows()
+        self.assertEqual([c for c in T.REQUESTER_COLUMNS if c.startswith("energy_")], [f"energy{w}_p{k}_Jm2" for w in ("", "_aw") for k in wb.QUANTILES])
         for r in rows:
-            if r["share_aw_p50"] != "N/A":
-                self.assertLessEqual(abs(float(r["energy_aw_p50_Jm2"]) - float(r["W_Jm2"]) * float(r["share_aw_p50"])), 2e-6)
+            for w in ("", "_aw"):
+                for k in wb.QUANTILES:
+                    share, energy = r[f"share{w}_p{k}"], r[f"energy{w}_p{k}_Jm2"]
+                    self.assertEqual(share == "N/A", energy == "N/A")
+                    if share != "N/A":
+                        self.assertLessEqual(abs(float(energy) - float(r["W_Jm2"]) * float(share)), 2e-6)
+
+    def test_reasons_are_counted_at_every_pressure(self):
+        """요약표의 n_reference_only = 까닭이 적힌 침대 수 — 등록 압력이든 더 적은 압력이든 · 그 침대도 요약의 값에는 든다."""
+        v, _, _ = self.rows()
+        for stop, kind in ((self.case.stops[0], "registered"), (self.case.extra[0], "extra")):
+            states = [dict(s) for s in v["states"] if s["P_MPa"] == stop]
+            for s, n in zip(states, (0, 30, 30)):
+                s["use"], s["use_reason"] = T.use_of(kind, True, n, 1000)
+            rows = T.summary_rows(states)
+            self.assertEqual({(r["n_bed"], r["n_reference_only"], r["stop"]) for r in rows}, {("3", "2", kind)})
+            self.assertEqual([s["use"] for s in states], ["main", "reference_only", "reference_only"] if kind == "registered" else ["extra"] * 3)
 
     def test_literature_numbers_are_the_registered_ones(self):
         doc = (ROOT / R.REG_DOC).read_text(encoding="utf-8")
@@ -628,6 +715,16 @@ class Text(unittest.TestCase):
             self.assertAlmostEqual(T.disc_strength_MPa(a, 4 * 0.28) / T.disc_strength_MPa(a, 0.28), 2.0, places=9)
         for must in ("share", "table.csv", "summary.csv", "0"):
             self.assertIn(must, text)
+        item = {n: next(ln for ln in text.splitlines() if ln.startswith(f"{n}. ")) for n in range(1, 10)}
+        opened = next(ln for ln in item.values() if "`open_area_frac`" in ln)                    # 몫 0 ≠ 떨어짐
+        for must in ("`apart_area_frac`", "`open_gap_median_um`", "맞닿", "기공률"):
+            self.assertIn(must, opened)
+        self.assertNotIn("접촉 없는 면은 값이 0이고, 두 알갱이가 실제로 떨어져 있습니다", text)
+        flags = next(ln for ln in item.values() if "`n_wide`" in ln)                             # 표지가 어느 쪽에 있는지 단정하지 않는다
+        self.assertIn("약한 쪽에도", flags)
+        for wrong in ("몰려", "영향이 작"):
+            self.assertNotIn(wrong, flags)
+        self.assertIn("`n_reference_only`", next(ln for ln in item.values() if "`use_reason`" in ln))   # 요약표에는 참고 줄도 들어 있다
         for c in re.findall(r"`([a-z_A-Z0-9]+)`", text):
             if c not in ("_min", "_mid", "_max"):
                 self.assertTrue(c in T.REQUESTER_COLUMNS or c in T.SUMMARY_COLUMNS or c in T.WORDS_IN_TABLE, c)
