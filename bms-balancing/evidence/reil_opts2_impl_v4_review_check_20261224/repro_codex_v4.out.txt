@@ -1,0 +1,392 @@
+
+===== 0 절 =====
+불러 쓴 도구 — judge_model_v4.py 49b26a0b444c1560… · facts_v4.py 9a5823a0aacfe1fd… · random_runs_v4.py 342b064fe9eb730e… · cases_v4.py 68d10ef2e52f3277…
+정상 39 — 두 항목 모두 참 39 · 전체 크기 3 — 참 3
+[0 절 7.7 s]
+
+===== 1 절 =====
+· CJ-B2 ① 뒤에 규칙 사건을 추가
+    바탕의 판정: 두 항목 모두 참
+    SUPERVISOR_A.2.structural: [{"kind": "structural", "origin": "ours", "stage": "optimize", "type": "AttributeError", "message": "합성", "traceback": [ → [{"kind": "structural", "origin": "ours", "stage": "optimize", "type": "AttributeError", "message": "합성", "traceback": ["합성"], "task_id": 1029, "t": 1
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (해시 목록에 드는 파일의 변경 없음): 없음 (받아들임)
+    유효성 True · 인계 8
+· CJ-B2 ② 둘째 부분 기록을 규칙 사건으로 치환
+    바탕의 판정: 두 항목 모두 참
+    STORE_A.phase_a.rho|A0|1.6.structural_partial: {"task_id": 1030, "run_id": 6, "unit": "rho|A0|1", "objective": "rho", "region": "A0", "row": 1, "seed": 0, "x0": [0.875 → (없음)
+    STORE_A.row_integrity.units.rho|A0|1.start.partials: 2 → 1
+    STORE_A.row_integrity.units.rho|A0|1.start.not_returned: 1 → 2
+    ROWS_A.rows.1030.structural_partial: {"task_id": 1030, "run_id": 6, "unit": "rho|A0|1", "objective": "rho", "region": "A0", "row": 1, "seed": 0, "x0": [0.875 → (없음)
+    SUPERVISOR_A.2.structural.1.stage: "optimize" → "stop_rule"
+    SUPERVISOR_A.2.structural.1.type: "AttributeError" → "ValueError"
+    SUPERVISOR_A.2.structural.1.traceback: ["합성"] → (없음)
+    SUPERVISOR_A.2.structural.1.task_id: 1030 → null
+    SUPERVISOR_A.2.structural.1.partial: {"task_id": 1030, "run_id": 6, "unit": "rho|A0|1", "objective": "rho", "region": "A0", "row": 1, "seed": 0, "x0": [0.875 → (없음)
+    ROW_INTEGRITY_A.units.rho|A0|1.start.partials: 2 → 1
+    ROW_INTEGRITY_A.units.rho|A0|1.start.not_returned: 1 → 2
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (STORE_A.json · ROWS_A.json · ROW_INTEGRITY_A.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 8
+    작업 1030 의 행: STARTED_INTERRUPTED · 부분 기록 없음 · ≥ 2 · 미확인 — 시작점 · 첫 인자 · 옵션을 견줄 것이 없어진다
+· CM-B1 감시 줄 WITHIN_900 · waves.p5_units UNDETERMINED
+    바탕의 판정: 두 항목 모두 참
+    STORE_A.not_run.rho|A0|2.reason: "선행 미완 — 앞 파 전역 중지 (unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wa → "선행 미완 — 앞 파 전역 중지 (unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)) — ρ 를 시작하지 않는다 (중단 · 선행 미완을 완료로 취급
+    STORE_A.events.11.reason: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    SUPERVISOR_A.2.global_stop: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    SUPERVISOR_A.2.global_stop_returned: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    COUNTS.not_run.rho|A0|2.reason: "선행 미완 — 앞 파 전역 중지 (unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wa → "선행 미완 — 앞 파 전역 중지 (unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)) — ρ 를 시작하지 않는다 (중단 · 선행 미완을 완료로 취급
+    COUNTS.plan_counts.phase_a.global_stops.0: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    RULE_A.rules.2.stop: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    RULE_A.rules.2.unit_reasons.rho|A0|1: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    RULE_A.waves.2.stop_rule.stop: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    RULE_A.waves.2.stop_rule.unit_reasons.rho|A0|1: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    RULE_A.waves.2.p5_units.rho|A0|1.verdict: "WITHIN_900" → "UNDETERMINED"
+    RULE_A.waves.2.p5_units.rho|A0|1.basis.why: (없음) → "루프 안 규칙의 완료 하한 초과를 t_end 가 900 s 안으로 본다 (어긋남)"
+    OPERATION.stage_a.stop: "단계 A 전역 중지 — unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 ( → "단계 A 전역 중지 — unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3) (계획 단위는 모두 기록 · 분류했다)"
+    OPERATION.waves.2.global_stop_returned: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    OPERATION.waves.2.global_stop_supervise: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    OPERATION.runner.persistent_stop: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    END_RECORD.experiment.global_stops.0: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    END_RECORD.experiment.not_run.rho|A0|2.reason: "선행 미완 — 앞 파 전역 중지 (unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wa → "선행 미완 — 앞 파 전역 중지 (unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)) — ρ 를 시작하지 않는다 (중단 · 선행 미완을 완료로 취급
+    END_RECORD.experiment.persistent_stop: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    END_RECORD.experiment.stage_a.stop: "단계 A 전역 중지 — unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 ( → "단계 A 전역 중지 — unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3) (계획 단위는 모두 기록 · 분류했다)"
+    END_RECORD.runner.persistent_stop: "unit rho|A0|1 900 s 미확인 (완료 관측 지연) — 하한 0.374 · now_rel 900.500 − 첫 시작 0.000 = 900.500 s · 하한에서 뺀 wall 0 (wave 3)" → "unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)"
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (STORE_A.json · COUNTS.json · RULE_A.json · OPERATION.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 9
+    같은 unit rho|A0|1: 감시 줄 WITHIN_900 · RULE_A.units WITHIN_900 · unit_verdicts WITHIN_900 · waves.p5_units UNDETERMINED · 사후 검사 [] · 인계에 있음 True
+· CM-B2 a 완료 0 인 tick 에 형식 오류 1
+    바탕의 판정: 두 항목 모두 참
+    RULE_A.rules.1.ticks.0.4: 0 → 1
+    RULE_A.waves.1.stop_rule.ticks.0.4: 0 → 1
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (RULE_A.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B2 b min_samples 8 → 9
+    바탕의 판정: 두 항목 모두 참
+    RULE_A.rules.0.params.min_samples: 8 → 9
+    RULE_A.waves.0.stop_rule.params.min_samples: 8 → 9
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (RULE_A.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B2 c 마지막 tick 의 시각 900.5 → 900.625
+    바탕의 판정: 두 항목 모두 참
+    RULE_A.rules.2.ticks.1.0: 900.5 → 900.625
+    RULE_A.waves.2.stop_rule.ticks.1.0: 900.5 → 900.625
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (RULE_A.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 8
+· CM-B3 중첩된 요청서 sha256 두 곳만 0×64
+    바탕의 판정: 두 항목 모두 참
+    HEADER.approval.approval.execution_request.sha256: "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce" → "0000000000000000000000000000000000000000000000000000000000000000"
+    PRECHECK.approval.approval.execution_request.sha256: "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce" → "0000000000000000000000000000000000000000000000000000000000000000"
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (HEADER.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 10
+    원래 값이 남은 자리: HEADER.approval.request_sha256 · HEADER.argv.21 · HEADER.execution_request.sha256 · IDENTITY.request_sha256 · META.argv.26 · PRECHECK.approval.request_sha256
+· CM-B4 META.argv 끝에 옛 봉인 인자
+    바탕의 판정: 두 항목 모두 참
+    META.argv: ["/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python", → ["/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python", "-I", "-B", "-X", "pycache_pr
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (해시 목록에 드는 파일의 변경 없음): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B5 ① worker_end 의 '0' → '4'
+    바탕의 판정: 두 항목 모두 참
+    SUPERVISOR_A.0.worker_end.0: {"t": 1340.546530944} → (없음)
+    SUPERVISOR_A.0.worker_end.4: (없음) → {"t": 1340.546530944}
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (해시 목록에 드는 파일의 변경 없음): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B5 ② 끝난 작업 0 앞에서 마감을 보았다고 적음
+    바탕의 판정: 두 항목 모두 참
+    SUPERVISOR_A.0.worker_deadline.0: (없음) → {"t": 26400.0, "next_task": 0}
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (해시 목록에 드는 파일의 변경 없음): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B4 HEADER.argv 에도 같이 덧붙임
+    바탕의 판정: 두 항목 모두 참
+    HEADER.argv: ["/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py", "run-a", "--venv", "/tmp/claude-0/-home-user-Yongh → ["/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py", "run-a", "--venv", "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc
+    META.argv: ["/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python", → ["/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python", "-I", "-B", "-X", "pycache_pr
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (HEADER.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B4 등호형 (--seal-manifest-sha256=옛 값)
+    바탕의 판정: 두 항목 모두 참
+    META.argv: ["/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python", → ["/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python", "-I", "-B", "-X", "pycache_pr
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (해시 목록에 드는 파일의 변경 없음): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B3 HEADER.argv 의 요청서 sha256 만
+    바탕의 판정: 두 항목 모두 참
+    HEADER.argv.21: "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce" → "0000000000000000000000000000000000000000000000000000000000000000"
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (HEADER.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B3 META.argv 의 요청서 sha256 만
+    바탕의 판정: 두 항목 모두 참
+    META.argv.26: "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce" → "0000000000000000000000000000000000000000000000000000000000000000"
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (해시 목록에 드는 파일의 변경 없음): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B3 HEADER.execution_request.sha256 만
+    바탕의 판정: 두 항목 모두 참
+    HEADER.execution_request.sha256: "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce" → "0000000000000000000000000000000000000000000000000000000000000000"
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (HEADER.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 10
+· CM-B3 의 이웃 — HEADER.sources.sha256 만
+    바탕의 판정: 두 항목 모두 참
+    HEADER.sources.sha256: "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e" → "0000000000000000000000000000000000000000000000000000000000000000"
+    거짓이 된 확인 — 대체 해시 그대로: 없음 (받아들임)
+    거짓이 된 확인 — 해시를 새로 맞춤 (HEADER.json · END_RECORD.json): 없음 (받아들임)
+    유효성 True · 인계 10
+· CJ-B2 ② 의 해악 — 작업 1030 의 부분 기록이 틀린 것일 때, 그대로 두면 / 규칙 사건으로 바꿔 숨기면
+    시작점만 0.01 옮김: start_match 7 partial_start_value (x_base)  /  없음 (받아들임)
+    옵션만 옛 반경 1.0: options_binding 6 partial_options  /  없음 (받아들임)
+· CM-B1 의 반대 방향 · 한 조각만
+    감시 줄과 그 사본 · 사후 검사만 UNDETERMINED: start_match 8 handoff_list (인계) / start_match 9 post_items (P5 의 값) / start_match 12 valid_pieces (runner_a)
+    p5_units 만 UNDETERMINED (글은 그대로): start_match 9 rule_copy (waves.p5_units)
+    글만 바꿈: start_match 9 rule_copy (waves.p5_units)
+[1 절 9.0 s]
+
+===== 2 절 =====
+2026-12-08 의 기록: wave 12 · tick 19,334 · 닫힌 unit 55 · 어긴 관계 0 / 21
+정상 39 가운데 관계를 하나라도 어기는 것 38 (어기지 않는 것: waves_zero) · 전체 크기 3 가운데 3
+  계획 = 완료 + 잔여 [:871 · :885]: 정상 38 · 전체 크기 3
+  tick 의 완료 ≤ 최종 완료 [reil_c4_monitor.py:200 · :259–260]: 정상 2 · 전체 크기 0 — cost_stop · unit_over_900_s
+  닫힌 시각 = 어느 tick 의 시각 [:805–806]: 정상 37 · 전체 크기 3
+  글의 now · 미완 = 마지막 tick [:812–824]: 정상 1 · 전체 크기 0 — unit_over_900_s
+  중지 없이 끝남 → 마지막 tick 의 잔여 0 [reil_c4_monitor.py:315–342]: 정상 35 · 전체 크기 3
+  중지 없이 끝남 → 모든 unit 이 닫힘 [reil_c4a_run.py:805–830]: 정상 2 · 전체 크기 0 — stopped_after_all_rows_finished · invalid_bad_wall_time
+  next_task = 그 작업자의 첫 미착수 [:166–171]: 정상 1 · 전체 크기 0 — deadline_seen_by_the_workers
+  중지 없이 끝남 → 마지막 완료 ≤ t_stop [:336–343]: 정상 1 · 전체 크기 3 — stopped_after_all_rows_finished
+  작업자의 시각이 wave 안 [:165 · :187]: 정상 34 · 전체 크기 3
+  규칙 호출 수 ≤ RSS 표본 수 ≤ 그 수 + 1 [:304–316]: 정상 3 · 전체 크기 0 — cost_stop · unit_over_900_s · invalid_rule_error
+  하던 작업이 있는 작업자는 worker_end 를 보내지 않음 [:181–187]: 정상 23 · 전체 크기 1
+  같은 작업자의 행이 겹치지 않음 [:166–186]: 정상 37 · 전체 크기 3
+  멈출 때 마지막 유효 RSS 표본이 6.5 s 안 (공백 한도 5 s + 한 바퀴) [:281–314]: 정상 5 · 전체 크기 0 — measurement_deadline · late_structural_after_the_deadline · deadline_seen_by_the_workers · unit_over_900_s · slow_unit_in_a_stopped_wave
+  어긴 것이 없는 관계: 완료 = 적격 + 제외 + 형식 오류 · tick 의 시각 ≤ t_stop · 차례 · 적격 8 부터 투영 · 투영의 산술 · 중지 종류의 차례 · min_samples = 8 · 닫은 unit 에 까닭이 없음 · 중지 없이 끝남 → worker_end 넷 · worker_deadline 빔 · 작업자 번호 0–3
+  complete: wave 1 계획 896 · tick [[0.01959572400005527, 0, 0, 0, 0, None, 128, None, None]] · closed_at(J_V|A0|0) 0.875
+  cost_stop: wave 3 의 행 {'COMPLETED': 5, 'STARTED_INTERRUPTED': 4, 'NOT_STARTED': 119} · 마지막 tick [4.0, 8, 8, 0, 0, 1.0, 120, 60004.0, 'cost'] · 계획 128
+  unit_over_900_s: wave 3 의 행 {'COMPLETED': 5, 'STARTED_INTERRUPTED': 4, 'NOT_STARTED': 119} · 마지막 tick [900.5, 8, 8, 0, 0, 0.001, 120, 960.5, 'unit'] · 계획 128
+  full_complete: wave 1 계획 5,632 · 첫 tick 의 잔여 128 · 마지막 완료 5.75 s · t_stop 5.0 s
+  deadline_seen_by_the_workers: 적힌 next_task {'0': 1151, '1': 1151, '2': 1151, '3': 1151} · 배정과 행에서 나오는 것 {'0': 1032, '1': 1029, '2': 1030, '3': 1031} · 작업 1151 을 맡은 작업자 3
+  stopped_after_all_rows_finished: 감시의 중지 None · J_V|A1|0 EXCEEDED_900 · 규칙이 닫음 False — 규칙이 부를 때마다 now ≤ 첫 시작 + 900 이면 닫고 아니면 멈추므로 (reil_c4a_run.py:805–830), 중지 없이 끝난 wave 에 900 s 를 넘긴 unit 은 있을 수 없다
+  사실 짝 '비용 규칙이 unit 을 닫았는가' 의 B 가 새로 어기는 관계: 중지 없이 끝남 → 모든 unit 이 닫힘
+  사실 짝 '비용 규칙의 tick — 시각' 의 B 가 새로 어기는 관계: 없음
+  사실 짝 '비용 규칙의 tick — 완료 수' 의 B 가 새로 어기는 관계: 계획 = 완료 + 잔여 · 완료 = 적격 + 제외 + 형식 오류
+  사실 짝 '비용 규칙의 tick — 적격 표본 수' 의 B 가 새로 어기는 관계: 완료 = 적격 + 제외 + 형식 오류
+  사실 짝 '비용 규칙의 tick — 뺀 표본 수' 의 B 가 새로 어기는 관계: 완료 = 적격 + 제외 + 형식 오류
+  사실 짝 '비용 규칙의 tick — 형식 오류 수' 의 B 가 새로 어기는 관계: 완료 = 적격 + 제외 + 형식 오류 · 중지 종류의 차례
+  사실 짝 '비용 규칙의 tick — 남은 작업 수' 의 B 가 새로 어기는 관계: 계획 = 완료 + 잔여
+[2 절 8.8 s]
+
+===== 3 절 =====
+· 제때 온 통지 — 글 '첫 시작 0.200'
+    행 (작업 · 작업자 · 상태 · 시작): 1024·0·하던 중·0.200 1025·1·끝·1.000 1026·2·끝·1.001 1027·3·끝·1.002 1029·1·하던 중·1.500 1030·2·하던 중·1.501 1031·3·하던 중·1.502
+    글: unit rho|A0|1 900 s 초과 (진행 중) — 첫 시작 0.200 · now_rel 901.500 · 미완 125 (wave 3)
+    거짓이 된 확인: 없음 (받아들임) · 유효성 True
+· CM-IF1 — 0.200 의 통지가 늦음 · 글 '첫 시작 1.000'
+    행 (작업 · 작업자 · 상태 · 시작): 1024·0·하던 중·0.200 1025·1·끝·1.000 1026·2·끝·1.001 1027·3·끝·1.002 1029·1·하던 중·1.500 1030·2·하던 중·1.501 1031·3·하던 중·1.502
+    글: unit rho|A0|1 900 s 초과 (진행 중) — 첫 시작 1.000 · now_rel 901.500 · 미완 125 (wave 3)
+    거짓이 된 확인: start_match 9 rule_record (까닭의 수) · 유효성 True
+· 없는 시각 — 글 '첫 시작 0.500'
+    행 (작업 · 작업자 · 상태 · 시작): 1024·0·하던 중·0.200 1025·1·끝·1.000 1026·2·끝·1.001 1027·3·끝·1.002 1029·1·하던 중·1.500 1030·2·하던 중·1.501 1031·3·하던 중·1.502
+    글: unit rho|A0|1 900 s 초과 (진행 중) — 첫 시작 0.500 · now_rel 901.500 · 미완 125 (wave 3)
+    거짓이 된 확인: start_match 9 rule_record (까닭의 수) · 유효성 True
+    규칙이 멈추는 식: 901.500 − 1.000 = 900.5 > 900. 통지가 제때면 0.200 + 900 = 900.2 s 를 처음 넘은 tick 에서 이미 멈춘다 → 0.200 의 통지는 901.500 의 tick 까지 901.3 s 넘게 늦어야 한다
+    크기 비교 (2026-12-08 의 산술): 완료 통지가 규칙에 보이기까지 최대 0.914 s · 중앙 0.031 s (7,040 행) · unit 하나의 처음부터 끝까지 최대 136.1 s. 시작 통지가 읽힌 때는 기록에 없다
+[3 절 0.9 s]
+
+===== 4 절 =====
+· CM-B6 — 세 순서에 v4 의 판정 (`_orch` 가 돌아온 뒤 표지가 둘인가) 과 '멈춤 직전의 확인 결과를 남기는' 판정을 대 봄 (글에서 옮긴 순서표 · 시험을 돌리지 않음)
+    순서표의 칸: A 의 표지 · B 의 표지 · 멈춤 (A 의 신호) · 부모가 B 에 보내는 종료 신호 · 돌아옴 [s]
+    둘 다 제때: A 0.0 · B 0.3 · 멈춤 0.3 · 종료 신호 0.4 → 멈춤 직전의 표지 2 · 돌아온 뒤의 표지 2 → v4 통과 · 확인 결과를 남기면 통과
+    시간 초과 뒤 늦은 표지: A 0.0 · B 10.05 · 멈춤 10.0 · 종료 신호 10.1 → 멈춤 직전의 표지 1 · 돌아온 뒤의 표지 2 → v4 통과 · 확인 결과를 남기면 떨어짐
+    끝내 없음: A 0.0 · B None · 멈춤 10.0 · 종료 신호 10.1 → 멈춤 직전의 표지 1 · 돌아온 뒤의 표지 1 → v4 떨어짐 · 확인 결과를 남기면 떨어짐
+    늦은 표지가 들어올 틈: 부모의 한 바퀴 `q.get(timeout=0.05)` 와 `drain(0.05)` 사이 (약 0.1 s) — tests/test_reil_c5_pilot.py:103 · scripts/reil_c5_pilot.py:448–456 · :464–486 · :522–526
+    이때도 표지는 자식의 시작 기록 (tests/c4a_callcount.py:770–773) 보다 늦으므로 계수기의 '시작 기록 하나' (:959) 는 지켜진다 — 지켜지지 않는 것은 '두 자식의 시작을 확인한 뒤에 멈춘다' 는 순서다
+· CM-N1 — 2 × (33 + 240 + 262) + 120.6 = 1190.6 s · 1,800 까지 609.4 s
+    요청서 L656 에 있는 글자: {'33 s': True, '240 s': True, '262 s': True, '120.6 s': True, '1,800 s': True, '판정기 v4 의 시간은 재지 않았다': True}
+    이 셈에 든 새 시험 이름 23 (직접 3 · 전체 크기 3 · 칸 15 · 사실 2) — 새 이름 210 (L655) 가운데 나머지 187 의 시간은 셈에 없다
+[4 절 0.0 s]
+
+===== 5 절 =====
+줄 하나로 적은 인용 66 · 범위로 적은 인용 28 — 어긋남 0
+옛 판정기 초안에 아예 나오지 않는 이름: worker_end · worker_deadline · next_task · closed_at · min_samples · ticks · stop_rule · p5_units
+[5 절 0.0 s]
+
+===== 6 절 =====
+K1 — 번호 없는 규칙 사건은 structural[0] 에 하나만
+K2 — 감시 줄의 P5 = 규칙 기록의 P5
+K2b — unit 까닭의 글을 마지막 tick 과 행에서 다시 지어 견줌
+K4 — 요청서 · SOURCES_A 의 sha256 이 여덟 곳에서 한 값
+K5 — META.argv[5:] = HEADER.argv · 옵션 열넷이 한 번씩
+K7 — K2b 에서 '진행 중' 의 첫 시작만 작업자마다의 첫 시작 가운데 하나로 넓힘
+· 반례
+    CJ-B2 ① 뒤에 규칙 사건을 추가: K1 거부 [start_match 7 entry_task (규칙의 사건은 맨 앞에 하나)]
+    CJ-B2 ② 둘째 부분 기록을 규칙 사건으로 치환: K1 거부 [start_match 7 entry_task (규칙의 사건은 맨 앞에 하나)]
+    CM-B1 감시 줄 WITHIN_900 · waves.p5_units UNDETERMINED: K2 거부 [start_match 9 rule_copy (감시 줄의 P5 = 규칙 기록의 P5)] · K2b 거부 [start_match 9 rule_record (까닭의 수)] · K7 거부 [start_match 9 rule_record (까닭의 수)]
+    CM-B2 a 완료 0 인 tick 에 형식 오류 1: 여기 있는 검사로는 받아들임 (K3 · K6 은 9 절)
+    CM-B2 b min_samples 8 → 9: 여기 있는 검사로는 받아들임 (K3 · K6 은 9 절)
+    CM-B2 c 마지막 tick 의 시각 900.5 → 900.625: K2b 거부 [start_match 9 rule_record (까닭의 수)] · K7 거부 [start_match 9 rule_record (까닭의 수)]
+    CM-B3 중첩된 요청서 sha256 두 곳만 0×64: K4 거부 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)]
+    CM-B4 META.argv 끝에 옛 봉인 인자: K5 거부 [options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B5 ① worker_end 의 '0' → '4': 여기 있는 검사로는 받아들임 (K3 · K6 은 9 절)
+    CM-B5 ② 끝난 작업 0 앞에서 마감을 보았다고 적음: 여기 있는 검사로는 받아들임 (K3 · K6 은 9 절)
+    CM-B4 HEADER.argv 에도 같이 덧붙임: K5 거부 [options_binding 4 argv_form (옵션 열넷이 생성 차례대로 한 번씩)]
+    CM-B4 등호형 (--seal-manifest-sha256=옛 값): K5 거부 [options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B3 HEADER.argv 의 요청서 sha256 만: K4 거부 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)] · K5 거부 [options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B3 META.argv 의 요청서 sha256 만: K4 거부 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)] · K5 거부 [options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B3 HEADER.execution_request.sha256 만: K4 거부 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)]
+    CM-B3 의 이웃 — HEADER.sources.sha256 만: K4 거부 [start_match 12 approval_copy (SOURCES_A 의 sha256 여덟 곳)]
+    제때 온 통지 — 글 '첫 시작 0.200': 지금 모형 [두 항목 모두 참] · K2b [두 항목 모두 참] · K7 [두 항목 모두 참]
+    CM-IF1 — 0.200 의 통지가 늦음 · 글 '첫 시작 1.000': 지금 모형 [start_match 9 rule_record (까닭의 수)] · K2b [start_match 9 rule_record (까닭의 수)] · K7 [두 항목 모두 참]
+    없는 시각 — 글 '첫 시작 0.500': 지금 모형 [start_match 9 rule_record (까닭의 수)] · K2b [start_match 9 rule_record (까닭의 수)] · K7 [start_match 9 rule_record (까닭의 수)]
+· 정상 — 축소 39 · 전체 크기 3
+    K1: 받아들임 42 / 42
+    K2: 받아들임 42 / 42
+    K2b: 받아들임 42 / 42
+    K4: 받아들임 42 / 42
+    K5: 받아들임 42 / 42
+    K7: 받아들임 42 / 42
+· 기존 거부
+    K1: 거부 146 가운데 여전히 거부 146 · 번호와 이름까지 같음 146
+    K2: 거부 146 가운데 여전히 거부 146 · 번호와 이름까지 같음 146
+    K2b: 거부 146 가운데 여전히 거부 146 · 번호와 이름까지 같음 146
+    K4: 거부 146 가운데 여전히 거부 146 · 번호와 이름까지 같음 146
+    K5: 거부 146 가운데 여전히 거부 146 · 번호와 이름까지 같음 146
+    K7: 거부 146 가운데 여전히 거부 146 · 번호와 이름까지 같음 146
+[6 절 65.5 s]
+
+===== 7 절 =====
+· 무작위 60
+    멈춘 꼴: 메모리 상한 8 · 900 s 를 넘긴 unit 6 · 비정상 종료 6 · 멈추지 않음 6 · 측정 마감 4 · 늦은 표본 4 · 디스크 한도 4 · 시작하지 못한 wave 4 · 진행 중 900 s 초과 4 · 마지막 wave 를 시작하지 않음 3 · 규칙의 예외 3 · 작업자가 본 마감 3 · 구조 중지 3 · 비용 투영 2
+    K1: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    K2: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    K2b: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    K4: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    K5: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    K7: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+[7 절 25.4 s]
+
+===== 8 절 =====
+· 사실 짝 102 의 두 기록
+    K1: 받아들임 204 / 204
+    K2: 받아들임 204 / 204
+    K2b: 받아들임 204 / 204
+    K4: 받아들임 201 / 204 · 거부한 것: 승인 블록의 execution_request.sha256 B [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)] / 승인 블록의 sources_a.sha256 B [start_match 12 approval_copy (SOURCES_A 의 sha256 여덟 곳)] / 승인 블록의 request_sha256 B [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)]
+    K5: 받아들임 204 / 204
+    K7: 받아들임 204 / 204
+[8 절 91.3 s]
+
+===== 9 절 =====
+K3 — 비용 규칙의 tick 이 계획 · 최종 행 · 고정값 · 글과 맞음
+K6 — 작업자 번호 0–3 · 다음 작업 = 그 작업자의 첫 미착수 · 끝을 알린 작업자에게 하던 작업 없음
+· 고치지 않은 정상 기록 (축소 39 · 전체 크기 3) 에 넣으면
+    K3: 받아들임 1 / 42 · 거부의 첫 까닭: start_match 9 rule_ticks (계획 = 완료 + 잔여) 41
+    K6: 받아들임 17 / 42 · 거부의 첫 까닭: start_match 9 worker_ids (끝을 알린 작업자에게 하던 작업이 없음) 24 · start_match 9 worker_ids (다음 작업) 1
+· 짓는 쪽을 고친 정상 기록 (축소 39 · 전체 크기 3)
+    지금 모형: 받아들임 42 / 42
+    K3: 받아들임 42 / 42
+    K6: 받아들임 42 / 42
+    일곱 모두: 받아들임 42 / 42
+    고친 뒤에도 남는 어긋남 (손대지 않은 관계): 규칙 호출 수 ≤ RSS 표본 수 ≤ 그 수 + 1 40 · 같은 작업자의 행이 겹치지 않음 40 · 작업자의 시각이 wave 안 37 · 멈출 때 마지막 유효 RSS 표본이 6.5 s 안 (공백 한도 5 s + 한 바퀴) 6
+· 반례 — 고친 정상 기록을 바탕으로
+    CJ-B2 ① 뒤에 규칙 사건을 추가: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 7 entry_task (규칙의 사건은 맨 앞에 하나)]
+    CJ-B2 ② 둘째 부분 기록을 규칙 사건으로 치환: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 7 entry_task (규칙의 사건은 맨 앞에 하나)]
+    CM-B1 감시 줄 WITHIN_900 · waves.p5_units UNDETERMINED: 지금 모형 [두 항목 모두 참] · K3 [start_match 9 rule_ticks (다 끝난 뒤의 tick 은 행에서 다시 나옴)] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 9 rule_copy (감시 줄의 P5 = 규칙 기록의 P5)]
+    CM-B2 a 완료 0 인 tick 에 형식 오류 1: 지금 모형 [두 항목 모두 참] · K3 [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)]
+    CM-B2 b min_samples 8 → 9: 지금 모형 [두 항목 모두 참] · K3 [start_match 9 rule_ticks (min_samples)] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 9 rule_ticks (min_samples)]
+    CM-B2 c 마지막 tick 의 시각 900.5 → 900.625: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 9 rule_record (까닭의 수)]
+    CM-B3 중첩된 요청서 sha256 두 곳만 0×64: K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)]
+    CM-B4 META.argv 끝에 옛 봉인 인자: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B5 ① worker_end 의 '0' → '4': 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [start_match 9 worker_ids (번호)] · 일곱 모두 [start_match 9 worker_ids (번호)]
+    CM-B5 ② 끝난 작업 0 앞에서 마감을 보았다고 적음: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [start_match 9 worker_ids (중지 없이 끝난 wave)] · 일곱 모두 [start_match 9 worker_ids (중지 없이 끝난 wave)]
+    CM-B4 HEADER.argv 에도 같이 덧붙임: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [options_binding 4 argv_form (옵션 열넷이 생성 차례대로 한 번씩)]
+    CM-B4 등호형 (--seal-manifest-sha256=옛 값): 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B3 HEADER.argv 의 요청서 sha256 만: K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳) · options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B3 META.argv 의 요청서 sha256 만: K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳) · options_binding 4 argv_form (launcher 가 띄운 명령 = HEADER.argv)]
+    CM-B3 HEADER.execution_request.sha256 만: K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)]
+    CM-B3 의 이웃 — HEADER.sources.sha256 만: K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [start_match 12 approval_copy (SOURCES_A 의 sha256 여덟 곳)]
+    CM-B5 ③ 남의 작업을 다음 작업으로 적음: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [start_match 9 worker_ids (다음 작업)] · 일곱 모두 [start_match 9 worker_ids (다음 작업)]
+    CM-B5 (대조) 마감과 끝을 둘 다 알린 작업자 넷 — 고치지 않음: 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [두 항목 모두 참]
+· 기존 거부 (바탕을 고친 정상으로 바꿈)
+    지금 모형: 거부 146 가운데 여전히 거부 145 · 번호와 이름까지 같음 145 · 달라진 것: post_check_count_reworded_everywhere → 두 항목 모두 참 (바탕과 같은 기록 — 이 바탕에는 바꿀 글이 없어 변경이 헛돌았다)
+    K3: 거부 146 가운데 여전히 거부 145 · 번호와 이름까지 같음 144 · 달라진 것: post_check_count_reworded_everywhere → 두 항목 모두 참 (바탕과 같은 기록 — 이 바탕에는 바꿀 글이 없어 변경이 헛돌았다) / unit_closed_before_its_last_row → start_match 9 rule_ticks (닫힌 시각이 tick 에 있음)
+    K6: 거부 146 가운데 여전히 거부 145 · 번호와 이름까지 같음 145 · 달라진 것: post_check_count_reworded_everywhere → 두 항목 모두 참 (바탕과 같은 기록 — 이 바탕에는 바꿀 글이 없어 변경이 헛돌았다)
+    일곱 모두: 거부 146 가운데 여전히 거부 145 · 번호와 이름까지 같음 144 · 달라진 것: post_check_count_reworded_everywhere → 두 항목 모두 참 (바탕과 같은 기록 — 이 바탕에는 바꿀 글이 없어 변경이 헛돌았다) / unit_closed_before_its_last_row → start_match 9 rule_ticks (닫힌 시각이 tick 에 있음)
+· 헛돈 경우의 변경 ('실패 n 건' 을 하나 늘림) 을 그 글이 있는 정상 기록에
+    invalid_bad_wall_time: 지금 모형 [start_match 9 stop_text (사후 검사)] · K3 [start_match 9 stop_text (사후 검사)] · K6 [start_match 9 stop_text (사후 검사)] · 일곱 모두 [start_match 9 stop_text (사후 검사)]
+    invalid_process_left_behind: 지금 모형 [start_match 9 stop_text (사후 검사)] · K3 [start_match 9 stop_text (사후 검사)] · K6 [start_match 9 stop_text (사후 검사)] · 일곱 모두 [start_match 9 stop_text (사후 검사)]
+[9 절 85.9 s]
+
+===== 10 절 =====
+· 무작위 60 (짓는 쪽을 고친 것)
+    멈춘 꼴: 메모리 상한 8 · 900 s 를 넘긴 unit 6 · 비정상 종료 6 · 멈추지 않음 6 · 측정 마감 4 · 늦은 표본 4 · 디스크 한도 4 · 시작하지 못한 wave 4 · 진행 중 900 s 초과 4 · 마지막 wave 를 시작하지 않음 3 · 규칙의 예외 3 · 작업자가 본 마감 3 · 구조 중지 3 · 비용 투영 2
+    지금 모형: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    K3: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    K6: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+    일곱 모두: 정상 받아들임 60 / 60 · 변조 거부 60 / 60
+· 늦게 읽힌 시작 통지
+    제때 온 통지 — 글 '첫 시작 0.200': 지금 모형 [두 항목 모두 참] · K3 [두 항목 모두 참] · K6 [두 항목 모두 참] · 일곱 모두 [두 항목 모두 참]
+    CM-IF1 — 0.200 의 통지가 늦음 · 글 '첫 시작 1.000': 지금 모형 [start_match 9 rule_record (까닭의 수)] · K3 [start_match 9 rule_record (까닭의 수)] · K6 [start_match 9 rule_record (까닭의 수)] · 일곱 모두 [두 항목 모두 참]
+    없는 시각 — 글 '첫 시작 0.500': 지금 모형 [start_match 9 rule_record (까닭의 수)] · K3 [start_match 9 rule_record (까닭의 수)] · K6 [start_match 9 rule_record (까닭의 수)] · 일곱 모두 [start_match 9 rule_record (까닭의 수)]
+[10 절 22.2 s]
+
+===== 11 절 =====
+· 사실 짝 102 의 두 기록 (짓는 쪽을 고친 것)
+    지금 모형: 받아들임 204 / 204
+    K3: 받아들임 195 / 204 · 거부한 것: 중지의 까닭 — 다 끝난 unit 의 900 s 초과 (완료 하한)인가, 마감인가 A [start_match 9 rule_ticks (다 끝난 뒤의 tick 은 행에서 다시 나옴)] / 중지의 까닭 — 다 끝난 unit 의 900 s 미확인 (완료 관측 지연)인가, 마감인가 A [start_match 9 rule_ticks (다 끝난 뒤의 tick 은 행에서 다시 나옴)] / 비용 규칙이 unit 을 닫았는가 B [start_match 9 rule_ticks (중지 없이 끝난 wave)] / 비용 규칙의 tick — 시각 B [start_match 9 rule_ticks (투영)] / 비용 규칙의 tick — 완료 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 적격 표본 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 뺀 표본 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 형식 오류 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 남은 작업 수 B [start_match 9 rule_ticks (계획 = 완료 + 잔여)]
+    K6: 받아들임 204 / 204
+    일곱 모두: 받아들임 192 / 204 · 거부한 것: 중지의 까닭 — 다 끝난 unit 의 900 s 초과 (완료 하한)인가, 마감인가 A [start_match 9 rule_ticks (다 끝난 뒤의 tick 은 행에서 다시 나옴)] / 중지의 까닭 — 다 끝난 unit 의 900 s 미확인 (완료 관측 지연)인가, 마감인가 A [start_match 9 rule_ticks (다 끝난 뒤의 tick 은 행에서 다시 나옴)] / 비용 규칙이 unit 을 닫았는가 B [start_match 9 rule_ticks (중지 없이 끝난 wave)] / 비용 규칙의 tick — 시각 B [start_match 9 rule_ticks (투영)] / 비용 규칙의 tick — 완료 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 적격 표본 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 뺀 표본 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 형식 오류 수 B [start_match 9 rule_ticks (완료 = 적격 + 제외 + 형식 오류)] / 비용 규칙의 tick — 남은 작업 수 B [start_match 9 rule_ticks (계획 = 완료 + 잔여)] / 승인 블록의 execution_request.sha256 B [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)] / 승인 블록의 sources_a.sha256 B [start_match 12 approval_copy (SOURCES_A 의 sha256 여덟 곳)] / 승인 블록의 request_sha256 B [start_match 12 approval_copy (실행 요청서의 sha256 여덟 곳)]
+[11 절 81.2 s]
+
+===== 12 절 =====
+칸 수는 '바탕의 칸 · 값이 바뀐 것 / 사라진 것 / 생긴 것' 이다. 고르는 규칙: 시작점 칸이 바뀌거나 사라짐 → ① · 옵션 칸이 그러함 → ② · 인계가 바뀌었거나 행에서 다시 구한 것과 다름 → ③ · 모두 아님 → ④
+ 1 CJ-B2 ① 뒤에 규칙 사건을 추가
+     시작점 6,186 · 0/0/0 · 옵션 2,073 · 0/0/0 · 인계 2 · 0/0/0 | 인계 8 → 8 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 8) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+ 2 CJ-B2 ② 둘째 부분 기록을 규칙 사건으로 치환
+     시작점 6,195 · 0/9/0 · 옵션 2,076 · 0/3/0 · 인계 2 · 0/0/0 | 인계 8 → 8 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 8) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     사라진 자리: ROWS_A.rows.1030.structural_partial · STORE_A.phase_a.rho|A0|1.6.structural_partial · SUPERVISOR_A.2.structural.1.partial
+     → ① 시작점이 달라져도 통과
+ 3 CM-B1 감시 줄 WITHIN_900 · waves.p5_units UNDETERMINED
+     시작점 6,915 · 0/0/0 · 옵션 2,316 · 0/0/0 · 인계 2 · 0/0/0 | 인계 9 → 9 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 0) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+ 4 CM-B2 a 완료 0 인 tick 에 형식 오류 1
+     시작점 7,684 · 0/0/0 · 옵션 2,574 · 0/0/0 · 인계 2 · 0/0/0 | 인계 10 → 10 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 10) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+ 5 CM-B2 b min_samples 8 → 9
+     시작점 7,684 · 0/0/0 · 옵션 2,574 · 0/0/0 · 인계 2 · 0/0/0 | 인계 10 → 10 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 10) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+ 5 CM-B2 c 마지막 tick 의 시각 900.5 → 900.625
+     시작점 6,177 · 0/0/0 · 옵션 2,070 · 0/0/0 · 인계 2 · 0/0/0 | 인계 8 → 8 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 8) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+ 6 정상 complete (고친 것과 견줌)
+     시작점 7,684 · 0/0/0 · 옵션 2,574 · 0/0/0 · 인계 2 · 0/0/0 | 인계 10 → 10 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 10) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+ 6 정상 cost_stop (고친 것과 견줌)
+     시작점 6,195 · 0/18/0 · 옵션 2,076 · 0/6/0 · 인계 2 · 0/0/0 | 인계 8 → 8 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 8) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+ 6 정상 unit_over_900_s (고친 것과 견줌)
+     시작점 6,177 · 0/0/0 · 옵션 2,070 · 0/0/0 · 인계 2 · 0/0/0 | 인계 8 → 8 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 8) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+ 6 정상 full_complete (고친 것과 견줌)
+     시작점 42,252 · 0/0/0 · 옵션 14,110 · 0/0/0 · 인계 2 · 0/0/0 | 인계 55 → 55 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 55) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+ 7 CM-B3 중첩된 요청서 sha256 두 곳만 0×64
+     시작점 7,684 · 0/0/0 · 옵션 2,574 · 0/0/0 · 인계 2 · 0/0/0 | 인계 10 → 10 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 10) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+ 8 CM-B4 META.argv 끝에 옛 봉인 인자
+     시작점 7,684 · 0/0/0 · 옵션 2,574 · 0/0/0 · 인계 2 · 0/0/0 | 인계 10 → 10 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 10) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+ 9 CM-B5 ① worker_end 의 '0' → '4'
+     시작점 7,684 · 0/0/0 · 옵션 2,574 · 0/0/0 · 인계 2 · 0/0/0 | 인계 10 → 10 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 10) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+ 9 CM-B5 ② 끝난 작업 0 앞에서 마감을 보았다고 적음
+     시작점 7,684 · 0/0/0 · 옵션 2,574 · 0/0/0 · 인계 2 · 0/0/0 | 인계 10 → 10 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 10) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+ 9 정상 deadline_seen_by_the_workers (고친 것과 견줌)
+     시작점 6,177 · 0/0/0 · 옵션 2,070 · 0/0/0 · 인계 2 · 0/0/0 | 인계 8 → 8 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 8) | 두 항목: 두 항목 모두 참 | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+10 CM-B6 → ⑤ 시험의 틈 — 기록이 아니라 시험 안의 시간 순서다 (4 절)
+11 CM-IF1 — 0.200 의 통지가 늦음 · 글 '첫 시작 1.000'
+     시작점 6,165 · 0/0/0 · 옵션 2,066 · 0/0/0 · 인계 2 · 0/0/0 | 인계 8 → 8 (사본 같음 True · 행에서 다시 구한 것과 같음 True · p5_units 를 믿으면 8) | 두 항목: start_match 9 rule_record (까닭의 수) | 옛 항목 23 의 거짓: 없음
+     → ④ 셋 다 그대로 — 다른 칸만
+합: ① 시작점이 달라져도 통과 1 · ② 옵션이 달라져도 통과 0 · ③ 인계 목록이 달라져도 통과 0 · ④ 셋 다 그대로 — 다른 칸만 9 · ⑤ 시험의 틈 1
+[12 절 19.0 s]

@@ -1,0 +1,1973 @@
+{
+  "execution": "Independent byte comparisons, static source and supplied log review, arithmetic only. No supplied artifacts executed or imported.",
+  "target": "0a3ba2d8dce744fdc748e269b55e08831062bb6f",
+  "diff": {
+    "exact": true,
+    "deleted": 231,
+    "inserted": 486
+  },
+  "anchors": {
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md": {
+      "bytes": 171431,
+      "sha256": "4815f21e17f08d69ecf95db267bc6f35599c05b4329e61088186d4f4061345b9"
+    },
+    "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md": {
+      "bytes": 115533,
+      "sha256": "498a9e4f6d8ffe8abada24c164dbbbee9a997dce4494069d5b8a73d717ccf699"
+    },
+    "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": {
+      "bytes": 22214,
+      "sha256": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8"
+    },
+    "docs/REIL_PREREQUISITES_STATUS_20261004.md": {
+      "bytes": 977081,
+      "sha256": "1d8f522890eeec486fdd982cd11f67b87c11f5e9866dfed3fc2c4a253c900720"
+    },
+    "scripts/reil_c4_monitor.py": {
+      "bytes": 21546,
+      "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+    },
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": {
+      "bytes": 46813,
+      "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+    },
+    "tests/c4a_callcount.py": {
+      "bytes": 79493,
+      "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+    },
+    "reil_c6_rebuild_20261124/MANIFEST.json": {
+      "bytes": 954,
+      "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+    },
+    "reil_c4_arrays_20261013/MANIFEST.json": {
+      "bytes": 495,
+      "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+    },
+    "reil_c6_rebuild_20261124/COBYQA_OPTIONS.json": {
+      "bytes": 2823,
+      "sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14"
+    },
+    "reil_c6_rebuild_20261124/SOBOL_PHASE_A.json": {
+      "bytes": 2641,
+      "sha256": "887654728fc3d58c4a7c596e3254560a2d48a07dca0e1a50d7d4da007e18cc52"
+    },
+    "evidence/reil_c4a_impl_20261208/c/calls/CALLS_GREEN_A.json": {
+      "bytes": 470503,
+      "sha256": "c7cff8fb08ea1d5f17ad24093e072dab7524a8f82fc0c357f9c966dbe0542bb0"
+    },
+    "scripts/reil_c4a_env_gate.py": {
+      "bytes": 21268,
+      "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+    },
+    "scripts/reil_c4_env_reseal_check.py": {
+      "bytes": 35438,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787"
+    },
+    "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt": {
+      "bytes": 11793,
+      "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd"
+    },
+    "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt": {
+      "bytes": 42583,
+      "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+    },
+    "evidence/reil_opts2_impl_request_20261223/expected_v2_COBYQA_OPTIONS.json": {
+      "bytes": 2924,
+      "sha256": "c678341e71db1818379304dbc0fde9e517643f9e4dddf97ebd48f3188478acff"
+    },
+    "evidence/reil_opts2_impl_request_20261223/expected_v2_MANIFEST.json": {
+      "bytes": 954,
+      "sha256": "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/FACTS_v4.json": {
+      "bytes": 183949,
+      "sha256": "b225ffceb0e388d2e9e7e15bff5168a376e7553236d4d0f21971fe9d66d67d8a"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/FIELD_TABLE_v4.json": {
+      "bytes": 274435,
+      "sha256": "5cf6bad42896f4b26131fb194b9f837299fb3677ca75837e3507c87ec6c19be2"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/README.txt": {
+      "bytes": 5432,
+      "sha256": "a6700105c0a8ac1a157ff94d488affc9fe735832b6a2afee905a4a00a2bde91d"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/REQUEST_v3_to_v4.diff": {
+      "bytes": 142622,
+      "sha256": "f3e5c8b5c5126894f82f914fe13aa883adaf313d6b7635d83a0dcc9c4e77ef0c"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/cases_v4.out.txt": {
+      "bytes": 31911,
+      "sha256": "c90a99b00a9de4515adc9ea964aa3de85a10a0a75c7ce9c05a12ace24087030d"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/cases_v4.py": {
+      "bytes": 9409,
+      "sha256": "68d10ef2e52f3277859c2af37653eeb4e6e0b64d508f1a00d9205d52181a9f7a"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/check_request.out.txt": {
+      "bytes": 491,
+      "sha256": "48cd3201dae41112f3ea31f5270a8cfc658bfdec74043778193b3bac8dee481a"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/check_request.py": {
+      "bytes": 72356,
+      "sha256": "9f836159983c8dbb46a4a051c465e7b14258eecc526991679b980e5bb9331aea"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/cost_v4.out.txt": {
+      "bytes": 353,
+      "sha256": "2513286e71b4adc14c4063036adee9bd04bca2c16a7d880fa26008847461a60f"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/cost_v4.py": {
+      "bytes": 2721,
+      "sha256": "57f49439db24bef43b4a01e315c10a2424b9167e61547dfaa1cb312ab00046ce"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/facts_v4.out.txt": {
+      "bytes": 19541,
+      "sha256": "531f33bf62e7f343c3f63b553d8da00b77eb4577ce1f1ca0d6c589605fed793c"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/facts_v4.py": {
+      "bytes": 43864,
+      "sha256": "9a5823a0aacfe1fd2172a15ed970dc5c9ed185ec2514fc177e89697f1597c040"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/field_table_v4.out.txt": {
+      "bytes": 16247,
+      "sha256": "43142c95a721beacd4d54db577a2b825ae169b011d0d6184c792211dcec4cc16"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/field_table_v4.py": {
+      "bytes": 27472,
+      "sha256": "d91657c9471aae7f381f6d72a3472dc7712fec3d141f4d830f715ee15720ad81"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/field_table_v4_checks.out.txt": {
+      "bytes": 2527,
+      "sha256": "6676f3d0340b98a1200678a2e6a9578b0fed809e605416b085b9150aa410efc1"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/field_table_v4_shape.out.txt": {
+      "bytes": 1990,
+      "sha256": "4eb788fae64fc53afbba9a34dcbcf459556f9a144e2d27c9e0c345a685735ada"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.out.txt": {
+      "bytes": 39038,
+      "sha256": "1e2f6c1ff76854992836da18299a371b186063cf6e7202022bcbcd84cd568155"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py": {
+      "bytes": 155784,
+      "sha256": "49b26a0b444c156092f5683a32f3fba61ce93be13f5b2b1e71b3a3524b39b39e"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/random_runs_v4.out.txt": {
+      "bytes": 5091,
+      "sha256": "2d13d5dd6fe3a00748575323d671bd05fe798809cce3a1c73f8934c216825e46"
+    },
+    "evidence/reil_opts2_impl_request_v4_20261224/random_runs_v4.py": {
+      "bytes": 23190,
+      "sha256": "342b064fe9eb730e73810ddbfb58d03f694c2c5af3c6ae988fe92ec304778e3a"
+    },
+    "../degradation-degeneracy/tools/env_profile.py": {
+      "bytes": 22333,
+      "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+    },
+    "scripts/reil_c6_profile.py": {
+      "bytes": 15915,
+      "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    },
+    "scripts/reil_c5_pilot.py": {
+      "bytes": 47164,
+      "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+    },
+    "scripts/reil_c4_e3a.py": {
+      "bytes": 32311,
+      "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+    },
+    "scripts/reil_c4_h.py": {
+      "bytes": 72864,
+      "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+    },
+    "scripts/reil_c4_hb.py": {
+      "bytes": 85307,
+      "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+    },
+    "scripts/reil_c4a_run.py": {
+      "bytes": 137867,
+      "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+    },
+    "scripts/reil_c4a_launch.py": {
+      "bytes": 74614,
+      "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+    },
+    "tests/test_c4a_callcount.py": {
+      "bytes": 55035,
+      "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433"
+    },
+    "tests/test_reil_c4a.py": {
+      "bytes": 99114,
+      "sha256": "1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d"
+    },
+    "tests/test_reil_c4_0b2.py": {
+      "bytes": 55375,
+      "sha256": "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984"
+    },
+    "tests/test_reil_c5_pilot.py": {
+      "bytes": 24574,
+      "sha256": "2375c41d82e910ed50702f4a03a27c6f9152ff8a2d1b5f2cec0203ac5a734bac"
+    },
+    "tests/test_reil_c6_profile.py": {
+      "bytes": 8776,
+      "sha256": "628dc45581c5f3ca9c970ff4d26969fa73189fa78a8d0eb018987a6bd5549be1"
+    }
+  },
+  "ledger_request": {
+    "ledger_220": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "request_11a": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "AD_rows_exact_in_v3": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "scipy_text": {
+    "version": "scipy-1.18.0.dist-info",
+    "files": [
+      {
+        "file": "framework.py",
+        "sha256": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+        "bytes": 38900,
+        "core_full_hash_match": true,
+        "section2_prefix_match": true
+      },
+      {
+        "file": "models.py",
+        "sha256": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+        "bytes": 50694,
+        "core_full_hash_match": true,
+        "section2_prefix_match": true
+      },
+      {
+        "file": "problem.py",
+        "sha256": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+        "bytes": 40203,
+        "core_full_hash_match": true,
+        "section2_prefix_match": true
+      },
+      {
+        "file": "main.py",
+        "sha256": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+        "bytes": 57527,
+        "core_full_hash_match": true,
+        "section2_prefix_match": true
+      },
+      {
+        "file": "settings.py",
+        "sha256": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+        "bytes": 3826,
+        "core_full_hash_match": true,
+        "section2_prefix_match": true
+      },
+      {
+        "file": "utils\\math.py",
+        "sha256": "6de4fe4e26f8d5325665e7239ca8527eee1fa0e2cb6879568f909cc9185d4a5e",
+        "bytes": 1611,
+        "core_full_hash_match": null,
+        "section2_prefix_match": true
+      },
+      {
+        "file": "optimize\\_minimize.py",
+        "sha256": "6b20ec664e77e2f8f7d725eba541c3765ca9037e9d759b18627da9bdf8933ca6",
+        "bytes": 53050,
+        "core_full_hash_match": null,
+        "section2_prefix_match": false
+      },
+      {
+        "file": "optimize\\_cobyqa_py.py",
+        "sha256": "aa641fb3ad83d0b6259fc6c258aa5392e8f0349ab36db707fba32f76b2cc2448",
+        "bytes": 2931,
+        "core_full_hash_match": null,
+        "section2_prefix_match": false
+      }
+    ],
+    "read": "LF sha256 before line inspection. Matched core text only. No SciPy runtime.",
+    "matched_source_refs": [
+      "main.py 1446 x, fun, maxcv = pb.best_eval(penalty)",
+      "problem.py 1192 def best_eval(self, penalty):",
+      "models.py 46 self._x_base = np.copy(pb.x0)",
+      "models.py 48 self.x_base <= pb.bounds.xl + 0.5 * options[Options.RHOBEG]",
+      "models.py 52 pb.bounds.xl + 0.5 * options[Options.RHOBEG] < self.x_base",
+      "models.py 59 self.x_base >= pb.bounds.xu - 0.5 * options[Options.RHOBEG]",
+      "models.py 63 self.x_base < pb.bounds.xu - 0.5 * options[Options.RHOBEG]"
+    ]
+  },
+  "reported_examples": {
+    "normal_log": 39,
+    "negatives": [
+      146,
+      146,
+      146
+    ],
+    "label_conflicts": [],
+    "base_conflicts": {},
+    "negative_cases_by_item": {
+      "box_file": {
+        "expected": [
+          [
+            "start_match",
+            "1",
+            "box_file"
+          ]
+        ],
+        "source": "complete"
+      },
+      "npy_file": {
+        "expected": [
+          [
+            "start_match",
+            "1",
+            "npy_files"
+          ]
+        ],
+        "source": "complete"
+      },
+      "arrays_manifest": {
+        "expected": [
+          [
+            "start_match",
+            "1",
+            "arrays_manifest"
+          ]
+        ],
+        "source": "complete"
+      },
+      "unit_hidden_wrong_reason": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "not_run_reason"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "unit_hidden_data_gate": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "not_run_reason"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "rho_hidden": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "rho_not_run_without_cause"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "rho_hidden_before_the_stop": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "rho_not_run_without_cause"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "supervisor_x0": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "line_plan"
+          ]
+        ],
+        "source": "complete"
+      },
+      "pair_swap": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "row_identity"
+          ]
+        ],
+        "source": "complete"
+      },
+      "unit_swap": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "task_order"
+          ]
+        ],
+        "source": "complete"
+      },
+      "row_order_in_unit": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "task_order"
+          ]
+        ],
+        "source": "complete"
+      },
+      "duplicate_row": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "task_order"
+          ]
+        ],
+        "source": "complete"
+      },
+      "missing_row": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "task_order"
+          ]
+        ],
+        "source": "complete"
+      },
+      "rows_a_only": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "rows_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "x_base_and_x_first_changed": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "start_value"
+          ]
+        ],
+        "source": "complete"
+      },
+      "x_first_only": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "first_call"
+          ]
+        ],
+        "source": "complete"
+      },
+      "moved_flag_only": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "start_value"
+          ]
+        ],
+        "source": "complete"
+      },
+      "no_call_with_value": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "no_call_value"
+          ]
+        ],
+        "source": "complete"
+      },
+      "no_call_without_note": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "no_call_note"
+          ]
+        ],
+        "source": "complete"
+      },
+      "evaluated_without_value": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "first_call"
+          ]
+        ],
+        "source": "complete"
+      },
+      "partial_x_base_and_x_first_changed": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "partial_start_value"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "partial_missing_in_row": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "pair"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "partial_missing_in_line": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "pair"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "partial_no_call_with_value": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "partial_no_call_value"
+          ]
+        ],
+        "source": "stopped_no_call_partial"
+      },
+      "unit_never_observed": {
+        "expected": [
+          [
+            "start_match",
+            "8",
+            "handoff_unobserved"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "seal_manifest": {
+        "expected": [
+          [
+            "start_match",
+            "1",
+            "seal_manifest"
+          ],
+          [
+            "options_binding",
+            "1",
+            "seal_manifest"
+          ]
+        ],
+        "source": "complete"
+      },
+      "options_file": {
+        "expected": [
+          [
+            "options_binding",
+            "1",
+            "options_file"
+          ]
+        ],
+        "source": "complete"
+      },
+      "planned_value": {
+        "expected": [
+          [
+            "options_binding",
+            "2",
+            "planned"
+          ]
+        ],
+        "source": "complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤"
+      },
+      "documented_false": {
+        "expected": [
+          [
+            "options_binding",
+            "2",
+            "documented"
+          ]
+        ],
+        "source": "complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤"
+      },
+      "accepted_false": {
+        "expected": [
+          [
+            "options_binding",
+            "2",
+            "accepted"
+          ]
+        ],
+        "source": "complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤"
+      },
+      "implementation_names": {
+        "expected": [
+          [
+            "options_binding",
+            "2",
+            "implementation"
+          ]
+        ],
+        "source": "complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤"
+      },
+      "header_options": {
+        "expected": [
+          [
+            "options_binding",
+            "3",
+            "meta"
+          ]
+        ],
+        "source": "complete"
+      },
+      "store_options": {
+        "expected": [
+          [
+            "options_binding",
+            "3",
+            "meta"
+          ]
+        ],
+        "source": "complete"
+      },
+      "end_options": {
+        "expected": [
+          [
+            "options_binding",
+            "3",
+            "meta"
+          ]
+        ],
+        "source": "complete"
+      },
+      "one_value_everywhere": {
+        "expected": [
+          [
+            "options_binding",
+            "3",
+            "meta"
+          ]
+        ],
+        "source": "complete"
+      },
+      "header_generation": {
+        "expected": [
+          [
+            "options_binding",
+            "4",
+            "identity"
+          ]
+        ],
+        "source": "complete"
+      },
+      "store_schema_v1": {
+        "expected": [
+          [
+            "options_binding",
+            "5",
+            "schema"
+          ]
+        ],
+        "source": "complete"
+      },
+      "end_schema_v1": {
+        "expected": [
+          [
+            "options_binding",
+            "5",
+            "schema"
+          ]
+        ],
+        "source": "complete"
+      },
+      "one_row": {
+        "expected": [
+          [
+            "options_binding",
+            "6",
+            "row_options"
+          ]
+        ],
+        "source": "complete"
+      },
+      "one_partial": {
+        "expected": [
+          [
+            "options_binding",
+            "6",
+            "partial_options"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "no_call_but_converged": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "no_call_termination"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "data_unit_hidden_alone": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "not_run_reason"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "rho_run_on_a_zero_denominator": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "rho_run_without_precondition"
+          ]
+        ],
+        "source": "complete"
+      },
+      "denominator_changed": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "rho_denominators"
+          ]
+        ],
+        "source": "complete"
+      },
+      "call_flag_only": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "uncalled_line"
+          ]
+        ],
+        "source": "complete"
+      },
+      "partial_task_id_changed": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "partial_identity"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "partial_count_erased": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "partial_eval_bound"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "rule_maxfev": {
+        "expected": [
+          [
+            "options_binding",
+            "3",
+            "maxfev"
+          ]
+        ],
+        "source": "complete"
+      },
+      "record_file_changed_later": {
+        "expected": [
+          [
+            "start_match",
+            "1",
+            "record_files"
+          ],
+          [
+            "options_binding",
+            "1",
+            "record_files"
+          ]
+        ],
+        "source": "complete"
+      },
+      "waves_zero_without_the_deadline": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "waves_zero"
+          ]
+        ],
+        "source": "waves_zero"
+      },
+      "waves_zero_with_leftovers": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "waves_zero"
+          ]
+        ],
+        "source": "waves_zero"
+      },
+      "deadline_flag_with_waves": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "waves_zero"
+          ]
+        ],
+        "source": "complete"
+      },
+      "stop_only_in_the_last_line": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "stop"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "stop_in_an_earlier_line": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "stop"
+          ]
+        ],
+        "source": "complete"
+      },
+      "stop_without_a_cause": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "stop"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "stop_seen_by_the_monitor_only": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "stop"
+          ]
+        ],
+        "source": "complete"
+      },
+      "unknown_name_among_the_not_run": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "not_run_reason"
+          ]
+        ],
+        "source": "complete"
+      },
+      "rho_hidden_as_a_gate": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "not_run_reason"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "denominator_for_a_rho_that_did_not_run": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "rho_denominators"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "rho_value_does_not_follow_the_denominators": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "rho_value"
+          ]
+        ],
+        "source": "complete"
+      },
+      "next_task_id_is_short": {
+        "expected": [
+          [
+            "start_match",
+            "3",
+            "next_task_id"
+          ]
+        ],
+        "source": "complete"
+      },
+      "one_line_missing": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "line_count"
+          ]
+        ],
+        "source": "complete"
+      },
+      "call_flag_and_count": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "uncalled_line"
+          ],
+          [
+            "options_binding",
+            "3",
+            "rule_wave"
+          ]
+        ],
+        "source": "complete"
+      },
+      "uncalled_wave_marked_as_called": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "called_line"
+          ],
+          [
+            "options_binding",
+            "3",
+            "rule_wave"
+          ]
+        ],
+        "source": "last_wave_not_started"
+      },
+      "uncalled_line_with_a_structural_list": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "uncalled_line"
+          ]
+        ],
+        "source": "last_wave_not_started"
+      },
+      "finished_rows_in_an_uncalled_wave": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "uncalled_line"
+          ]
+        ],
+        "source": "complete"
+      },
+      "unfinished_rows_without_a_stop": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "missing_stop"
+          ]
+        ],
+        "source": "complete"
+      },
+      "finished_unit_marked_incomplete": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "unit_verdict"
+          ]
+        ],
+        "source": "complete"
+      },
+      "call_count_only": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "call_counts"
+          ],
+          [
+            "options_binding",
+            "3",
+            "maxfev"
+          ]
+        ],
+        "source": "complete"
+      },
+      "rows_of_a_unit_that_did_not_run": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "unit_set"
+          ]
+        ],
+        "source": "complete"
+      },
+      "true_in_x_base": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "start_type"
+          ]
+        ],
+        "source": "complete"
+      },
+      "true_in_x_first": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "first_call"
+          ]
+        ],
+        "source": "complete"
+      },
+      "partial_x0_changed": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "partial_identity"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "partial_copies_differ_in_type": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "pair"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "entry_twice": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "pair"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "entry_number_is_true": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "entry_task"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "entry_for_a_task_of_an_earlier_wave": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "entry_task"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "partial_on_a_finished_row": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "row_result"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "entry_moved_to_an_earlier_line": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "missing_stop"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "entry_without_partial": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "entry_partial"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "returned_partial_without_a_number": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "entry_task"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "returned_partial_erased_everywhere": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "structural_missing"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "finished_unit_dropped_from_the_handoff": {
+        "expected": [
+          [
+            "start_match",
+            "8",
+            "handoff_list"
+          ]
+        ],
+        "source": "complete"
+      },
+      "unfinished_unit_in_the_handoff": {
+        "expected": [
+          [
+            "start_match",
+            "8",
+            "handoff_list"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "nothing_checked": {
+        "expected": [
+          [
+            "start_match",
+            "8",
+            "nothing_checked"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "first_wave_not_started": {
+        "expected": [
+          [
+            "start_match",
+            "8",
+            "nothing_checked"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "all_documented_false": {
+        "expected": [
+          [
+            "options_binding",
+            "2",
+            "all_documented"
+          ]
+        ],
+        "source": "complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤"
+      },
+      "options_error_without_a_field": {
+        "expected": [
+          [
+            "options_binding",
+            "3",
+            "options_error"
+          ]
+        ],
+        "source": "complete"
+      },
+      "identity_with_problems": {
+        "expected": [
+          [
+            "options_binding",
+            "4",
+            "identity"
+          ]
+        ],
+        "source": "complete"
+      },
+      "returned_partial_made_an_unnumbered_event": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "entry_task"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "returned_partial_made_a_worker_event": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "structural_reason"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "first_of_two_events_erased": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "structural_reason"
+          ]
+        ],
+        "source": "two_different_errors"
+      },
+      "reason_replaced_except_in_the_rows": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "row_reason"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "over_900_s_called_within": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "unit_verdict"
+          ]
+        ],
+        "source": "stopped_after_all_rows_finished"
+      },
+      "over_900_s_called_within_and_the_check_erased": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "unit_verdict"
+          ]
+        ],
+        "source": "slow_unit_in_a_stopped_wave"
+      },
+      "over_900_s_without_its_post_check": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "post_checks"
+          ]
+        ],
+        "source": "slow_unit_in_a_stopped_wave"
+      },
+      "rules_of_two_waves_swapped": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "rule_copy"
+          ],
+          [
+            "options_binding",
+            "3",
+            "rule_wave"
+          ]
+        ],
+        "source": "last_wave_not_started"
+      },
+      "rule_of_one_wave_written_twice": {
+        "expected": [
+          [
+            "options_binding",
+            "3",
+            "rule_wave"
+          ]
+        ],
+        "source": "complete"
+      },
+      "nan_component_in_a_valid_rho_row": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "valid_value"
+          ]
+        ],
+        "source": "complete"
+      },
+      "nan_value_in_a_denominator_unit": {
+        "expected": [
+          [
+            "start_match",
+            "2",
+            "valid_value"
+          ]
+        ],
+        "source": "complete"
+      },
+      "partial_count_is_text": {
+        "expected": [
+          [
+            "start_match",
+            "7",
+            "partial_eval_bound"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "called_with_59_s_left": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "line_time"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "bad_wall_time_in_a_row": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "unit_verdict"
+          ]
+        ],
+        "source": "complete"
+      },
+      "bad_wall_time_without_its_post_check": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "post_checks"
+          ]
+        ],
+        "source": "invalid_bad_wall_time"
+      },
+      "unknown_row_state": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "row_state"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "started_row_without_a_start_time": {
+        "expected": [
+          [
+            "start_match",
+            "5",
+            "row_form"
+          ]
+        ],
+        "source": "stopped"
+      },
+      "solver_error_with_a_result": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "row_result"
+          ]
+        ],
+        "source": "no_call_row"
+      },
+      "witness_against_the_residuals": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "row_witness"
+          ]
+        ],
+        "source": "complete"
+      },
+      "class_against_the_residuals": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "row_witness"
+          ]
+        ],
+        "source": "complete"
+      },
+      "reason_replaced_everywhere": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "stop_text"
+          ]
+        ],
+        "source": "dead_worker"
+      },
+      "sample_over_the_limit_erased": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "stop_text"
+          ]
+        ],
+        "source": "memory_stop"
+      },
+      "remaining_time_reworded_everywhere": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "stop_text"
+          ]
+        ],
+        "source": "last_wave_not_started"
+      },
+      "post_check_count_reworded_everywhere": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "stop_text"
+          ]
+        ],
+        "source": "stopped_after_all_rows_finished"
+      },
+      "process_left_behind_erased": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "post_items"
+          ]
+        ],
+        "source": "invalid_process_left_behind"
+      },
+      "sample_summary_changed_in_both": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "resources_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "cost_projection_changed_in_both": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "rule_record"
+          ]
+        ],
+        "source": "cost_stop"
+      },
+      "unit_closed_before_its_last_row": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "rule_record"
+          ]
+        ],
+        "source": "complete"
+      },
+      "gate_reason_reworded_everywhere": {
+        "expected": [
+          [
+            "start_match",
+            "10",
+            "not_run_text"
+          ]
+        ],
+        "source": "complete"
+      },
+      "rho_reason_reworded_everywhere": {
+        "expected": [
+          [
+            "start_match",
+            "10",
+            "not_run_text"
+          ]
+        ],
+        "source": "rho_precondition"
+      },
+      "event_erased_and_renumbered": {
+        "expected": [
+          [
+            "start_match",
+            "10",
+            "store_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "start_count_changed_in_both": {
+        "expected": [
+          [
+            "start_match",
+            "11",
+            "integrity_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "run_count_changed_in_both": {
+        "expected": [
+          [
+            "start_match",
+            "11",
+            "counts_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "late_return_called_valid": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "valid_pieces"
+          ]
+        ],
+        "source": "invalid_returned_too_late"
+      },
+      "changed_input_not_listed": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "identity_copy"
+          ]
+        ],
+        "source": "invalid_input_changed_at_the_end"
+      },
+      "arrays_changed_at_the_end": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "arrays_copy"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "seal_changed_at_the_end": {
+        "expected": [
+          [
+            "options_binding",
+            "4",
+            "seal_copy"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "deadline_moved_in_all_three": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "deadline_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "recording_began_late_without_a_wave": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "deadline_copy"
+          ]
+        ],
+        "source": "waves_zero"
+      },
+      "no_wave_although_the_preparation_was_in_time": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "prep_time"
+          ]
+        ],
+        "source": "waves_zero"
+      },
+      "returned_point_moved_out_of_the_box": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "row_witness"
+          ]
+        ],
+        "source": "complete"
+      },
+      "uncalled_line_with_samples": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "uncalled_line"
+          ]
+        ],
+        "source": "last_wave_not_started"
+      },
+      "called_line_without_its_exit_codes": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "called_line"
+          ]
+        ],
+        "source": "complete"
+      },
+      "wave_returned_before_it_began": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "line_time"
+          ]
+        ],
+        "source": "complete"
+      },
+      "wave_returned_before_the_watch_stopped": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "stop_text"
+          ]
+        ],
+        "source": "complete"
+      },
+      "time_limit_changed_in_one_approval_copy": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "approval_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "gate_voltage_changed": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "header_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "input_already_different_at_the_start": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "identity_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "failed_input_check_called_equal": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "identity_copy"
+          ]
+        ],
+        "source": "invalid_input_changed_at_the_end"
+      },
+      "output_over_the_limit_called_complete": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "run_a_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "size_check_failed_but_the_stage_is_complete": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "launcher_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "precheck_failed_but_the_run_was_handed_over": {
+        "expected": [
+          [
+            "start_match",
+            "12",
+            "launcher_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "started_row_in_a_wave_that_was_not_called": {
+        "expected": [
+          [
+            "start_match",
+            "4",
+            "uncalled_line"
+          ]
+        ],
+        "source": "last_wave_not_started"
+      },
+      "evaluation_count_is_not_an_integer": {
+        "expected": [
+          [
+            "start_match",
+            "6",
+            "eval_count"
+          ]
+        ],
+        "source": "다시 지음"
+      },
+      "span_of_the_long_unit_changed_in_both": {
+        "expected": [
+          [
+            "start_match",
+            "9",
+            "post_items"
+          ]
+        ],
+        "source": "stopped_after_all_rows_finished"
+      },
+      "integrity_called_bad_in_all_three": {
+        "expected": [
+          [
+            "start_match",
+            "11",
+            "integrity_copy"
+          ]
+        ],
+        "source": "complete"
+      },
+      "missing_columns_listed_for_a_good_row": {
+        "expected": [
+          [
+            "start_match",
+            "11",
+            "integrity_copy"
+          ]
+        ],
+        "source": "complete"
+      }
+    },
+    "malformed_summary": "  읽지 못하거나 꼴이 다른 파일 15 × 5 = 75 — 그 파일을 읽는 항목만 거짓이고 (없으면 1 unreadable) 예외로 끝나지 않는다 (옵션 항목이 읽지 않는 것 ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RESOURCES · OPERATION · RUN_A)",
+    "full": [
+      "  full_complete: start_match 참 · options_binding 참 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0",
+      "  full_stopped_at_row_9: start_match 참 · options_binding 참 · 대조 6,790 (관측 일치 6,789 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 121",
+      "  full_without_the_rho_of_row_10: start_match 참 · options_binding 참 · 대조 6,912 (관측 일치 6,912 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0"
+    ],
+    "historical_model_entry": "  2026-12-08: start_match 참 · options_binding 참 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0",
+    "random_run_summary": [
+      "A. 무작위 정상 실행 600 — 두 항목 모두 참 600 · 잘못 거부 0",
+      "B. 같은 실행에 변조 하나씩 600 (변조의 종류 35) — 적힌 항목이 거짓 600 · 놓침 0",
+      "C. 사실 하나만 다른 두 실행을 섞은 기록 847 — 거부 847 · 받아들임 0"
+    ]
+  },
+  "field_table": {
+    "all": 1259,
+    "partial": 76,
+    "ignored": 338,
+    "ignored_reasons": {
+      "최적화기의 보고": 14,
+      "부분 기록의 세부": 18,
+      "감시의 관측": 6,
+      "설명 글과 자리": 39,
+      "다른 단계의 셈": 6,
+      "명령줄의 나머지": 2,
+      "승인 절의 식별": 14,
+      "배열 폴더의 자리": 4,
+      "자료와 환경의 식별": 178,
+      "launcher 의 관측": 57
+    },
+    "reason_counts": [
+      15,
+      10,
+      6,
+      19
+    ]
+  },
+  "facts": {
+    "갈리는 사실": {
+      "rows": 102,
+      "single": 3836,
+      "groups": 5482
+    },
+    "고정한 사실": {
+      "rows": 57,
+      "single": 734,
+      "groups": 2084
+    },
+    "uncovered_as_reported": [],
+    "min_samples_in_fact_json": false,
+    "min_samples_in_field_table": {
+      "RULE_A||rules[].params.min_samples": {
+        "바탕": "stopped",
+        "값": "options_binding 3 rule_wave",
+        "형": "options_binding 3 rule_wave",
+        "빠짐": "options_binding 3 rule_wave"
+      },
+      "RULE_A|부른 wave|waves[].stop_rule.params.min_samples": {
+        "바탕": "stopped",
+        "값": "options_binding 3 rule_wave",
+        "형": "options_binding 3 rule_wave",
+        "빠짐": "options_binding 3 rule_wave"
+      }
+    },
+    "split_groups": {
+      "비용 규칙의 tick — 형식 오류 수": {
+        "자리": {
+          "RULE_A.rules[].ticks[][]": [
+            1,
+            "options_binding 3 rule_wave"
+          ],
+          "RULE_A.waves[].stop_rule.ticks[][]": [
+            1,
+            "options_binding 3 rule_wave"
+          ]
+        },
+        "하나씩": 2,
+        "여럿씩": 0
+      },
+      "승인 블록의 execution_request.sha256": {
+        "자리": {
+          "HEADER.approval.approval.execution_request.sha256": [
+            1,
+            "start_match 12 approval_copy"
+          ],
+          "PRECHECK.approval.approval.execution_request.sha256": [
+            1,
+            "start_match 12 approval_copy"
+          ]
+        },
+        "하나씩": 2,
+        "여럿씩": 0
+      },
+      "승인 블록의 request_sha256": {
+        "자리": {
+          "HEADER.approval.request_sha256": [
+            1,
+            "start_match 12 approval_copy"
+          ],
+          "IDENTITY.request_sha256": [
+            1,
+            "start_match 12 approval_copy"
+          ],
+          "PRECHECK.approval.request_sha256": [
+            1,
+            "start_match 12 approval_copy"
+          ]
+        },
+        "하나씩": 6,
+        "여럿씩": 0
+      }
+    }
+  },
+  "counts": {
+    "historical_exit": 0,
+    "historical_triplets": 352,
+    "historical_node_ids_sha": "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378",
+    "historical_by_file": {
+      "tests/test_c4a_callcount.py": 42,
+      "tests/test_reil_c4_0a.py": 26,
+      "tests/test_reil_c4_0a_fix.py": 14,
+      "tests/test_reil_c4_0b1.py": 51,
+      "tests/test_reil_c4_0b1_fix.py": 15,
+      "tests/test_reil_c4_0b1_fix2.py": 5,
+      "tests/test_reil_c4_0b2.py": 43,
+      "tests/test_reil_c4_0b2_fix.py": 5,
+      "tests/test_reil_c4e.py": 21,
+      "tests/test_reil_c4e1_launch.py": 33,
+      "tests/test_reil_c4e_fix.py": 6,
+      "tests/test_reil_c4a.py": 91
+    },
+    "new_functions": 51,
+    "new_names": 210,
+    "new_K1_cap": 371,
+    "c5": 43,
+    "c6": 20,
+    "GREEN": 625,
+    "RED": 449,
+    "two_x_slow_plus_prior_s": 1190.6
+  },
+  "calculation_note": "Negative labels compared separately in request 690-714,720-734,742-803 vs judge_model_v4.out.txt and cases_v4.out.txt. Bases for 40 normalize dash to 다시 지음 and drop note for separately adjusted pins. Counts are evidence comparisons only."
+}

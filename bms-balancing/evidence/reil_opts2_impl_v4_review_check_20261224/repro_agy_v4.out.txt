@@ -1,0 +1,210 @@
+AGY 검토 (REIL-COBYQA-OPTS-IMPL-v4) 의 지적 다섯 — CM-IF1 · CM-IF2 · CM-IF3 · CM-IF4 · CM-N1 — 을 저장소에 커밋된 판정 모형 (evidence/reil_opts2_impl_request_v4_20261224) 으로 재현한다. 
+python 3.13.18 · 재현 수정
+
+==============================================================================================================
+0. 대상
+   judge_model_v4.py 49b26a0b444c1560…
+   facts_v4.py 9a5823a0aacfe1fd…
+   cases_v4.py 68d10ef2e52f3277…
+   FACTS_v4.json b225ffceb0e388d2…
+   FIELD_TABLE_v4.json 5cf6bad42896f4b2…
+   보고에 쓰는 줄 90 곳을 원본에서 확인 — 어긋남 0
+
+==============================================================================================================
+1. CM-IF1 — 서로 다른 wave 의 두 unit (작업 384 = J_V|A0|1 · 896 = rho|A0|0) 의 wall 이 함께 깨진 기록
+   (1) 모형의 짓는 함수 folder(…) 로 짓기: AssertionError judge_model_v4.py:1147 `assert returned is None or last` — 마지막이 아닌 wave 에서 중지가 나오면 안 된다
+   (2) 그 단언만 떼고 books(…) 로 짓기: KeyError 'J_V|A0|0' judge_model_v4.py:1287 `den[u] = [sums[d]["J0"] for d in deps]` — 앞 wave 가 멈췄으면 ρ 의 분모를 구하지 않는다
+   (3) 실행기가 하지 않는 일을 시켜 억지로 만든 기록 — 모형을 바꾼 '거짓 실행기' 셋
+      A 첫 wave 의 사후 검사 실패를 적고도 중지를 돌려주지 않음
+         유효성 글: ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit ['J_V|A0|1', 'rho|A0|0'] (전체 2)
+         원래: start_match 거짓 2 stop (까닭이 있음) — 걸리는 확인 모두: 2 stop (까닭이 있음) → 9 stop_text (사후 검사) → 12 valid_pieces (유효성)
+         고침 1: start_match 거짓 2 stop (까닭이 있음) — 걸리는 확인 모두: 2 stop (까닭이 있음) → 9 stop_text (사후 검사)
+      B 첫 wave 의 사후 검사 실패를 아예 적지 않음
+         유효성 글: ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit ['J_V|A0|1', 'rho|A0|0'] (전체 2)
+         원래: start_match 거짓 4 post_checks (P5) — 걸리는 확인 모두: 4 post_checks (P5) → 4 post_checks (P4) → 12 valid_pieces (유효성)
+         고침 1: start_match 거짓 4 post_checks (P5) — 걸리는 확인 모두: 4 post_checks (P5) → 4 post_checks (P4)
+      C 사후 검사 (P4) 는 보지 않고 무결성 기록만 보는 결함 (reil_c4a_run.py:1330–1332 · :1353–1363 · :1410) 이 두 wave 에 하나씩 — 멈추지 않으므로 두 unit 이 함께 깨질 수는 있다
+         모형이 짓지 못함 (KeyError 'run_id'): 필수 칸 run_id 없음
+         원래 start_match 거짓 5 row_identity (unit) · 고침 1 start_match 거짓 5 row_identity (unit): 필수 칸 unit 없음 · unit 이 계획과 다름
+         원래 start_match 거짓 5 row_identity (x0) · 고침 1 start_match 거짓 5 row_identity (x0): 필수 칸 x0 없음 · x0 가 계획과 다름
+         모형이 짓지 못함 (KeyError 'witness'): 필수 칸 witness 없음
+         원래 start_match 거짓 6 row_result (칸의 이름) · 고침 1 start_match 거짓 6 row_result (칸의 이름): 필수 칸 warnings 없음 · 필수 칸 warnings_n_total 없음 · 필수 칸 warnings_n_distinct 없음 · 필수 칸 warnings_distinct_exact 없음 · 필수 칸 warnings_n_overflow 없음 · 필수 칸 warnings_n_truncated 없음
+         원래 start_match 거짓 5 row_identity (run_id) · 고침 1 start_match 거짓 5 row_identity (run_id): run_id 가 계획과 다름
+   (4) 실행기가 만들 수 있는 여러 unit 의 파손 — 한 wave 안 (그 뒤의 ρ 셋은 미실행)
+      작업 [0, 384]: 원래 start_match 참 · 고침 1 start_match 참 · ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit ['J_V|A0|0', 'J_V|A0|1'] (전체 2)
+      작업 [128, 700]: 원래 start_match 참 · 고침 1 start_match 참 · ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit ['J_V|A1|0', 'J_V|A0|2'] (전체 2)
+
+==============================================================================================================
+2. CM-IF2 — 끝 기록 (END_RECORD.json) 을 쓴 뒤에야 용량이나 시각이 한도를 넘은 실행
+   용량 last_bytes {'last_bytes': 1073741825}: start_match 거짓 12 run_a_copy (validity) · options_binding 참
+      걸리는 확인 모두: 12 run_a_copy (validity) → 12 run_a_copy (handoff) → 12 run_a_copy (ok) → 12 run_a_copy (record) → 12 launcher_copy (child_result) → 12 launcher_copy (rc) → 12 launcher_copy (stage 의 여섯)
+      END_RECORD: valid True · record_state COMPLETE | RUN_A: ok False · state OUTPUT_LIMIT_EXCEEDED · 인계 0 | META: rc 2 · child_ok False · 인계 허용 False
+      complete 와 다른 칸 27 · 자리 18 · 파일 ['META', 'RUN_A'] · 현행 항목 (기록만으로 정해지는 23) 가운데 거짓: meta.stage · meta.child_rc · phase_a.handoff
+      실행기 · launcher 의 글을 따로 옮겨 만든 것 (finish) 과 모형의 books() 가 만든 것: 같음
+   시각 last_time {'last_time': 27901.0}: start_match 거짓 12 run_a_copy (validity) · options_binding 참
+      걸리는 확인 모두: 12 run_a_copy (validity) → 12 run_a_copy (handoff) → 12 run_a_copy (ok) → 12 run_a_copy (record) → 12 launcher_copy (child_result) → 12 launcher_copy (rc) → 12 launcher_copy (stage 의 여섯)
+      END_RECORD: valid True · record_state COMPLETE | RUN_A: ok False · state RECORD_INCOMPLETE · 인계 0 | META: rc 2 · child_ok False · 인계 허용 False
+      complete 와 다른 칸 27 · 자리 18 · 파일 ['META', 'RUN_A'] · 현행 항목 (기록만으로 정해지는 23) 가운데 거짓: meta.stage · meta.child_rc · phase_a.handoff
+      실행기 · launcher 의 글을 따로 옮겨 만든 것 (finish) 과 모형의 books() 가 만든 것: 같음
+   용량 — launcher 의 확인 (check4) 까지 함께 넘긴 것 (같은 폴더를 나중에 다시 재므로 실제로는 이쪽): start_match 거짓 12 run_a_copy (validity) · check4 False · 1073745488 B
+   실행이 끝날 때 어긋난 다른 것들 — 모형이 지을 수 있고 앞뒤가 맞는 기록
+      끝 기록을 쓰기 전에 이미 용량을 넘음: start_match 참 · options_binding 참
+      run/ 의 모르는 파일: start_match 참 · options_binding 참
+      STORE_A 게시 실패: start_match 거짓 1 record_files (STORE_A.json) · options_binding 거짓 1 record_files (STORE_A.json)
+      끝에서 입력을 다시 읽지 못함: start_match 거짓 12 unreadable (KeyError) · options_binding 거짓 4 unreadable (KeyError)
+      끝에서 옵션을 다시 읽지 못함: start_match 참 · options_binding 거짓 3 meta (END_RECORD)
+      감시 호출의 예외: start_match 거짓 12 runner_copy (supervise_errors) · options_binding 참
+      감시 줄 쓰기 실패: start_match 거짓 9 operation_copy (waves.line_ok) · options_binding 참
+      단계의 예외: start_match 거짓 10 stage_copy (END_RECORD) · options_binding 참
+   모형의 books() 는 다른 까닭이 함께 있으면 '기록' 을 맨 뒤에 붙인다: ['D_clean', '기록'] — 실행기의 차례는 ['기록', 'D_clean'] (judge_model_v4.py:1412 · reil_c4a_run.py:1538–1544)
+
+==============================================================================================================
+3. CM-IF3 — 첫 표본의 공백과 반올림 · 0.0 이 거짓으로 읽히는 자리
+   (A) 1.0 − 0.3 = 0.7 · 1.0 − 0.7 = 0.30000000000000004 > 0.3
+      검토문의 글자 그대로 (감시 줄의 그 표본만 바꿈): start_match 거짓 9 resources_copy (표본의 요약)
+      요약까지 맞춘 기록: start_match 거짓 9 stop_text (감시) · 견줄 것 t_before 0.25: start_match 참
+      (0.1, 1.4): gap 1.2999999999999998 · now − gap 0.10000000000000009 → start_match 거짓 9 stop_text (감시)
+      (0.1, 1.4000000000000001): gap 1.3 · now − gap 0.10000000000000009 → start_match 거짓 9 stop_text (감시)
+      (0.3, 0.9): gap 0.6000000000000001 · now − gap 0.29999999999999993 → start_match 참
+      (0.3, 0.8999999999999999): gap 0.5999999999999999 · now − gap 0.30000000000000004 → start_match 거짓 9 stop_text (감시)
+      (0.3, 1.0): gap 0.7 · now − gap 0.30000000000000004 → start_match 거짓 9 stop_text (감시)
+      (0.3, 1.6): gap 1.3 · now − gap 0.30000000000000004 → start_match 거짓 9 stop_text (감시)
+      (0.6, 1.9): gap 1.2999999999999998 · now − gap 0.6000000000000001 → start_match 거짓 9 stop_text (감시)
+      0.1 s 격자 (감시 시작 = t_before 0.0–2.0 · 걸린 시간 0.1–5.0) 1050 쌍 가운데 거짓으로 거부할 것 246
+   실제 감시 줄 (2026-12-08 · 12 줄) 의 첫 표본 — t_before 에서 감시를 시작한 때 (t_after − gap) 를 뺀 여유
+      rss: 최소 13.3 ms · 최대 26.3 ms (반올림 오차의 크기 2.2e-16 s) · t_after 의 최솟값 14.5 ms
+      disk: 최소 14.4 ms · 최대 27.6 ms (반올림 오차의 크기 2.2e-16 s) · t_after 의 최솟값 16.6 ms
+   시험의 가짜 시계 (tests/test_reil_c4_0a_fix.py:219–236 — 0.0 에서 시작 · 메모리 조회 0.01 s): 감시 시작 0.0 이므로 now − gap = 0 · 첫 t_after = 0.01 — 두 경우 모두 나지 않는다
+   (B) 첫 유효 표본의 t_after 가 0.0 인 뒤 6 s 의 지연
+      늦은 성공 표본: 감시의 글 '메모리 늦은 성공 표본 — 마지막 유효 표본 뒤 6.00 s > 5.0 s' → start_match 거짓 9 stop_text (감시)
+      표본 없음: 감시의 글 '메모리 표본 없음 — 마지막 유효 표본 뒤 6.00 s > 5.0 s' → start_match 거짓 9 stop_text (감시)
+      견줄 것 — 첫 t_after 0.25: 감시의 글 '메모리 늦은 성공 표본 — 마지막 유효 표본 뒤 6.00 s > 5.0 s' → start_match 참
+      거꾸로 — 유효 표본이 있었는데 '첫 표본 지연' 이라고 적은 거짓 글: 감시의 글 '메모리 늦은 성공 표본 — 마지막 유효 표본 뒤 6.00 s > 5.0 s' · 적은 글 '메모리 첫 표본 지연 — 마지막 유효 표본 뒤 6.00 s > 5.0 s' → start_match 참
+      견줄 것 — 같은 거짓 글 · 첫 t_after 0.25: 감시의 글 '메모리 늦은 성공 표본 — 마지막 유효 표본 뒤 6.00 s > 5.0 s' · 적은 글 '메모리 첫 표본 지연 — 마지막 유효 표본 뒤 6.00 s > 5.0 s' → start_match 거짓 9 stop_text (감시)
+
+==============================================================================================================
+4. CM-IF4 — 승인에 쓰인 값의 사본
+   한 칸만 바꾼 기록 (complete 바탕 · 파일의 sha256 사본은 모형에서 이미 맞춘 것으로 본다). 세 값은 0×64 로, 승인 절은 §99 로
+   실행 요청서의 sha256 — 기록 열다섯에서 8 곳 (2026-12-08 의 실제 기록에서도 같은 자리)
+      거부 12 approval_copy 5: HEADER.approval.approval.execution_request.sha256 · HEADER.approval.request_sha256 · IDENTITY.request_sha256 · PRECHECK.approval.approval.execution_request.sha256 · PRECHECK.approval.request_sha256
+      받아들임 3: HEADER.argv[21] · HEADER.execution_request.sha256 · META.argv[26]
+   소스 목록의 sha256 — 기록 열다섯에서 8 곳 (2026-12-08 의 실제 기록에서도 같은 자리)
+      거부 12 approval_copy 4: HEADER.approval.binding.sources_a.sha256 · HEADER.consumed_binding.sources_a.sha256 · PRECHECK.approval.binding.sources_a.sha256 · PRECHECK.consumed.sources_a.sha256
+      받아들임 4: HEADER.argv[17] · HEADER.sources.sha256 · META.argv[22] · PRECHECK.sources.sha256_arg
+   틀 목록의 sha256 — 기록 열다섯에서 5 곳 (2026-12-08 의 실제 기록에서도 같은 자리)
+      거부 12 approval_copy 4: HEADER.approval.binding.sources_a_frame.sha256 · HEADER.consumed_binding.sources_a_frame.sha256 · PRECHECK.approval.binding.sources_a_frame.sha256 · PRECHECK.consumed.sources_a_frame.sha256
+      받아들임 1: PRECHECK.frame.sha256_arg
+   승인 절 — 기록 열다섯에서 5 곳 (2026-12-08 의 실제 기록에서도 같은 자리)
+      받아들임 5: HEADER.approval_section · HEADER.argv[23] · IDENTITY.approval_section · META.approval_section · META.argv[28]
+   받아들인 13 곳을 한꺼번에 모두 바꾼 기록: start_match 참 · options_binding 참 · 현행 항목 (기록만으로 정해지는 23) 가운데 거짓: []
+      complete 와 다른 칸은 그 13 곳뿐 — 그대로인가: {'시작점과 결과의 행 (STORE_A · ROWS_A · RULE_A · SUPERVISOR_A)': True, '옵션 (START 의 묶음 · 봉인의 sha256 이 적힌 모든 칸)': True, '인계 (RUN_A.handoff · END_RECORD.handoff · META.handoff_allowed)': True}
+   승인 블록 안의 execution_request.sha256 두 곳만 (request_sha256 세 곳은 그대로): start_match 참 · options_binding 참 — 실행기는 두 값이 다르면 시작하지 않는다 (reil_c4a_run.py:708)
+   request_sha256 세 곳만 (승인 블록 안의 두 곳은 그대로): start_match 참 · options_binding 참 — 실행기는 두 값이 다르면 시작하지 않는다 (reil_c4a_run.py:708)
+   명령줄의 인자를 하나씩 다른 값으로
+      받아들임 26: HEADER --venv · HEADER --seal · HEADER --arrays · HEADER --xlsx · HEADER --util · HEADER --sources · HEADER --sources-sha256 · HEADER --execution-request · HEADER --execution-request-sha256 · HEADER --approval-section · HEADER --work · HEADER --evidence · HEADER --out · META --venv · META --seal · META --arrays · META --xlsx · META --util · META --sources · META --sources-sha256 · META --execution-request · META --execution-request-sha256 · META --approval-section · META --work · META --evidence · META --out
+      거부 start_match 참 · options_binding 거짓 4 seal_copy (HEADER.argv) 1: HEADER --seal-manifest-sha256
+      거부 start_match 참 · options_binding 거짓 4 seal_copy (META.argv) 1: META --seal-manifest-sha256
+   현행 판정기 v3 의 글에서 이 기록들을 읽는 줄
+      run/HEADER.json · run/IDENTITY.json: 1 줄 [(581, 'rec_run = [v for rel in ("run/HEADER.json", "run/IDENTITY.json") for v in deep_values(jload(rel), "section_sha256")]')]
+      precheck 의 approval · sources · frame: 2 줄 [(555, 'and pc.get("ok") is True and pc.get("approval_problems") == [] and dget(pc, "approval", "request_sha256") == req["sha256'), (582, 'rec_l = dget(pc, "approval", "section_sha256")')]
+      meta 의 argv: 0 줄 []
+      meta 의 approval_section: 1 줄 [(432, 'and m.get("approval_section") == section, [m.get("step"), m.get("name"), m.get("request"), m.get("approval_section")])')]
+   outer.start_argv 가 보는 것은 바깥 실행기가 적은 launcher 의 명령줄이다. 자식의 인자 14 가운데 거기 있는 것 ['--sources', '--sources-sha256', '--execution-request', '--execution-request-sha256', '--approval-section', '--evidence'] · 없는 것 ['--venv', '--seal', '--seal-manifest-sha256', '--arrays', '--xlsx', '--util', '--work', '--out']
+   FIELD_TABLE '승인 절의 식별' (14 칸): 원본 (원장의 승인 블록 · 요청서의 결속 블록 · 소스 목록) 을 현행 항목이 직접 본다
+   FIELD_TABLE '명령줄의 나머지' (2 칸): 봉인의 sha256 은 옵션 항목 4 가 본다. 나머지 인자는 현행 항목이 바깥 실행기의 기록에서 본다
+   v3 의 항목은 57 ({'overall': 2, 'phase_a': 15, 'launch': 1, 'outer': 20, 'watch': 4, 'leftover': 2, 'meta': 13}) 이고 23 은 그 가운데 기록만으로 정해지는 것이다. 검토문이 든 다섯 가운데 그 23 에 있는 것: ['phase_a.approval_binding', 'phase_a.section_unchanged']
+
+==============================================================================================================
+5. CM-N1 — 끝난 까닭 5 · 6 의 글의 출처
+   evidence/reil_c4_0b1_20261013/05_dryrun/SYNTHETIC_SAMPLE.json: 상태가 적힌 행 {5: 9, 0: 9} · 5 의 (글이 모형과 같음, 끝난 까닭, nfev) [((True, 'budget', 50), 9)]
+   evidence/reil_c5_impl_20261006/05_dryrun_out/ROWS.json: 상태가 적힌 행 {0: 1, 5: 3} · 5 의 (글이 모형과 같음, 끝난 까닭, nfev) [((True, 'budget', 50), 3)]
+   ENDED[5] 의 글이 있는 파일 (docs · evidence · scripts · tests): ['evidence/reil_c4_0b1_20261013/05_dryrun/SYNTHETIC_SAMPLE.json', 'evidence/reil_c5_impl_20261006/05_dryrun_out/ROWS.json', 'evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py']
+   ENDED[6] 의 글이 있는 파일 (docs · evidence · scripts · tests): ['evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py']
+   (저장소 밖 · 글로 읽기만) 이 컴퓨터에 깔린 cobyqa 의 네 파일이 봉인에 적힌 sha256 과 같은가: {'main.py': True, 'settings.py': True, 'problem.py': True, 'framework.py': True}
+      main.py:1451–1468 · settings.py:13–21 의 글과 번호가 모형의 ENDED 와 같은가: True [(0, 'The lower bound for the trust-region radius has been reached'), (5, 'The maximum number of function evaluations has been exceeded'), (6, 'The maximum number of iterations has been exceeded')]
+      main.py 의 줄로 확인 (원문은 옮기지 않는다): {'1426–1427 평가 수가 상한에 닿으면 5 로 끝나는 예외를 낸다': True, '589–590 반복 수가 상한에 닿으면 6 으로 끝낸다': True, '1474–1475 nfev 와 nit 은 그 두 수다': True, '557–564 처음 보간점을 다 재기 전에 평가 수가 차면 5 가 아니라 6 을 반복 수 0 으로 돌려준다': True}
+      → maxfev 2000 · 보간점 9 에서는 5 이면 nfev = 2000, 6 이면 nit = 4000 이 늘 성립한다 (마지막 줄의 예외는 maxfev 가 보간점 수보다 작을 때만)
+
+==============================================================================================================
+6-1. 고치면 반례의 판정이 바뀌는가
+   CM-IF2 last_bytes: 원래 start_match 거짓 12 run_a_copy (validity)
+      고침 2: start_match 참
+      모두 (1 · 2 · 3′ · 4′): start_match 참
+   CM-IF2 last_time: 원래 start_match 거짓 12 run_a_copy (validity)
+      고침 2: start_match 참
+      모두 (1 · 2 · 3′ · 4′): start_match 참
+   CM-IF3 A (0.3, 1.0): 원래 start_match 거짓 9 stop_text (감시)
+      고침 3 (검토문): start_match 참
+      고침 3′ (허용 오차 없음): start_match 참
+   CM-IF3 B 늦은 성공 표본: 원래 start_match 거짓 9 stop_text (감시)
+      고침 3 (검토문): start_match 참
+      고침 3′ (허용 오차 없음): start_match 참
+   CM-IF3 B 표본 없음: 원래 start_match 거짓 9 stop_text (감시)
+      고침 3 (검토문): start_match 참
+      고침 3′ (허용 오차 없음): start_match 참
+   CM-IF3 거꾸로 (거짓 글): 원래 start_match 참
+      고침 3 (검토문): start_match 거짓 9 stop_text (감시)
+      고침 3′ (허용 오차 없음): start_match 거짓 9 stop_text (감시)
+   CM-IF4 HEADER.execution_request.sha256: 원래 start_match 참
+      고침 4 (안 1): start_match 거짓 12 approval_copy (HEADER.execution_request)
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (HEADER.execution_request)
+   CM-IF4 HEADER.sources.sha256: 원래 start_match 참
+      고침 4 (안 1): start_match 거짓 12 approval_copy (소스 목록)
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (소스 목록)
+   CM-IF4 PRECHECK.sources.sha256_arg: 원래 start_match 참
+      고침 4 (안 1): start_match 거짓 12 approval_copy (소스 목록)
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (소스 목록)
+   CM-IF4 PRECHECK.frame.sha256_arg: 원래 start_match 참
+      고침 4 (안 1): start_match 거짓 12 approval_copy (틀 목록)
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (틀 목록)
+   CM-IF4 HEADER.approval_section: 원래 start_match 참
+      고침 4 (안 1): start_match 거짓 12 approval_copy (승인 절)
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (승인 절)
+   CM-IF4 IDENTITY.approval_section: 원래 start_match 참
+      고침 4 (안 1): start_match 거짓 12 approval_copy (승인 절)
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (승인 절)
+   CM-IF4 HEADER.argv[21]: 원래 start_match 참
+      고침 4 (안 1): start_match 참
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (HEADER.argv)
+   CM-IF4 META.argv[26]: 원래 start_match 참
+      고침 4 (안 1): start_match 참
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (META.argv)
+   승인 블록 안의 두 곳만: 원래 start_match 참
+      고침 4 (안 1): start_match 참
+      고침 4′ (안 1 + 명령줄 + 한 사실): start_match 거짓 12 approval_copy (승인 블록의 요청서)
+
+==============================================================================================================
+6-2. CM-IF3 의 식 — 감시의 계산 (gap = now − 시작, 시작 ≤ t_before) 을 무작위 20 만 쌍에 대 봄 (실행 시각 0–27,300 s)
+   맞는 표본을 거부한 수: {'원래': 3323, '검토문의 허용 오차': 0, 'latency ≤ gap ≤ now': 0}
+
+==============================================================================================================
+6-3. CM-IF2 — 정상 39 와 끝나기 전에 용량을 넘긴 것 · 모르는 파일이 있는 것에 '끝 기록 뒤의 초과' 셋 (시각 · 용량 · 둘 다) 을 실행기의 글대로 덧붙인 기록
+   시각: 41 가운데 원래 거부 41 · 고친 것이 받아들임 41
+   용량: 41 가운데 원래 거부 40 · 고친 것이 받아들임 41
+   둘 다: 41 가운데 원래 거부 41 · 고친 것이 받아들임 41
+   원래도 받아들인 것 · 고친 것이 받아들이지 않은 것:
+      ('bytes', '용량', '원래', (True, None, None, None), '고침', (True, None, None, None))
+   last_bytes 를 '갈리는 사실' 로 옮겨 봄 — 칸 27: 일부만 바꾼 기록 136 (양쪽에서) 가운데 고친 것이 받아들인 것 0 · 양 끝: start_match 참 · start_match 참
+   last_time 를 '갈리는 사실' 로 옮겨 봄 — 칸 27: 일부만 바꾼 기록 136 (양쪽에서) 가운데 고친 것이 받아들인 것 0 · 양 끝: start_match 참 · start_match 참
+
+==============================================================================================================
+6-4. CM-IF4 — 네 값을 각각 한 사실로 보고 적힌 자리의 일부만 / 모두 바꾼 기록
+   실행 요청서의 sha256 — 자리 8 · 일부만 바꾼 묶음 32 가운데 받아들인 것: 원래 6 (모두 함께: 받아들임) · 안 1 4 (모두 함께: 받아들임) · 안 1 + 더한 것 0 (모두 함께: 받아들임)
+   소스 목록의 sha256 — 자리 8 · 일부만 바꾼 묶음 27 가운데 받아들인 것: 원래 8 (모두 함께: 받아들임) · 안 1 4 (모두 함께: 받아들임) · 안 1 + 더한 것 0 (모두 함께: 받아들임)
+   틀 목록의 sha256 — 자리 5 · 일부만 바꾼 묶음 30 가운데 받아들인 것: 원래 2 (모두 함께: 받아들임) · 안 1 0 (모두 함께: 받아들임) · 안 1 + 더한 것 0 (모두 함께: 받아들임)
+   승인 절 — 자리 5 · 일부만 바꾼 묶음 30 가운데 받아들인 것: 원래 30 (모두 함께: 받아들임) · 안 1 6 (모두 함께: 받아들임) · 안 1 + 더한 것 0 (모두 함께: 받아들임)
+   요청서 §4-10 (가) 의 지금 짝 — 그 사실의 자리로 적어 둔 곳만 모두 바꾼 기록 (facts_v4.py 의 approved). 거부로 바뀌면 그 짝은 자리를 늘려 다시 지어야 한다
+      execution_request.sha256 (자리 2): 원래 받아들임 · 안 1 받아들임 · 안 1 + 더한 것 거부
+      request_sha256 (자리 3): 원래 받아들임 · 안 1 거부 · 안 1 + 더한 것 거부
+      sources_a.sha256 (자리 4): 원래 받아들임 · 안 1 거부 · 안 1 + 더한 것 거부
+      sources_a_frame.sha256 (자리 4): 원래 받아들임 · 안 1 거부 · 안 1 + 더한 것 거부
+
+==============================================================================================================
+6-5. 원래의 사례 — 정상 39 · 전체 크기 셋 · 거부 146 · 읽지 못하는 파일 75
+   정상 39 + 전체 크기 3 = 42 — 받아들인 수: {'고침 1': 42, '고침 2': 42, '고침 3 (검토문)': 42, '고침 3′ (허용 오차 없음)': 42, '고침 4 (안 1)': 42, '고침 4′ (안 1 + 명령줄 + 한 사실)': 42, '모두 (1 · 2 · 3′ · 4′)': 42}
+   (CM-IF1) 이 기록들의 감시 줄 148 에서 한 wave 안의 실행 순서는 늘 표 순서와 같다
+   거부 146 — 등록한 기대 (그 항목만 거짓 · 번호 · 이름) 를 지킨 수: {'고침 1': 146, '고침 2': 146, '고침 3 (검토문)': 146, '고침 3′ (허용 오차 없음)': 146, '고침 4 (안 1)': 146, '고침 4′ (안 1 + 명령줄 + 한 사실)': 146, '모두 (1 · 2 · 3′ · 4′)': 146}
+   거부 146 — 걸리는 자리의 이름까지 같은 수: {'고침 1': 146, '고침 2': 145, '고침 3 (검토문)': 146, '고침 3′ (허용 오차 없음)': 146, '고침 4 (안 1)': 146, '고침 4′ (안 1 + 명령줄 + 한 사실)': 146, '모두 (1 · 2 · 3′ · 4′)': 145}
+      output_over_the_limit_called_complete [고침 2]: 원래 start_match 거짓 12 run_a_copy (record 의 상태) → start_match 거짓 12 run_a_copy (validity)
+      output_over_the_limit_called_complete [모두 (1 · 2 · 3′ · 4′)]: 원래 start_match 거짓 12 run_a_copy (record 의 상태) · options_binding 참 → start_match 거짓 12 run_a_copy (validity) · options_binding 참
+   읽지 못하거나 꼴이 다른 파일 75 — 모두 고친 것이 원래처럼 그 파일을 읽는 항목만 거짓으로 하고 예외로 끝나지 않은 수 75

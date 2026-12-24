@@ -1,0 +1,165 @@
+{
+  "request_id": "REIL-COBYQA-OPTS-IMPL-v4",
+  "reviewer": "AGY",
+  "reasoning_strength": "최상(XHigh)",
+  "review_type": "focused_static_re_review",
+  "verdict": "ACCEPT_IF",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "0a3ba2d8dce744fdc748e269b55e08831062bb6f",
+  "root_tree": "32931792c6f636015959a40ae94f16ecb713744c",
+  "generated_utc": "2026-12-24T07:12:56Z",
+  "prior_findings_closure_agy": [
+    {
+      "table_row": 10,
+      "id": "[A] CL-IF1",
+      "status": "닫힘",
+      "where": "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md:832"
+    },
+    {
+      "table_row": 11,
+      "id": "[A] CL-N1",
+      "status": "닫힘",
+      "where": "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md:272"
+    },
+    {
+      "table_row": 12,
+      "id": "[A] CL-N2",
+      "status": "닫힘",
+      "where": "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md:365"
+    }
+  ],
+  "claims": {
+    "L1": {
+      "status": "확인함",
+      "basis": "원장 §220 17줄 · 요청서 v4 §11(가) · REQUEST_v3_to_v4.diff 직접 대조"
+    },
+    "L2": {
+      "status": "확인 못 함",
+      "basis": "모형 실행 금지 · 호스트 SciPy cobyqa 부재 · 정적 대조에서 거짓 거부 3건(CM-IF1~CM-IF3) 확인"
+    },
+    "L3": {
+      "status": "확인 못 함",
+      "basis": "모형 실행 금지 · 정적 대조에서 승인 사본 빠진 자리(CM-IF4) 및 last_bytes/last_time 오분류(CM-IF2) 확인"
+    },
+    "L4": {
+      "status": "확인 못 함",
+      "basis": "모형 실행 금지 · FIELD_TABLE_v4 '승인 절의 식별'/'명령줄의 나머지' 까닭 과대 서술(CM-IF4) 확인"
+    },
+    "L5": {
+      "status": "확인 못 함",
+      "basis": "reil_c4_monitor.py · reil_c4a_run.py 정적 대조에서 3곳 불일치(CM-IF1~CM-IF3) 확인"
+    },
+    "L6": {
+      "status": "확인함",
+      "basis": "요청서 §6·§7-1·§8, 기존 시험 5파일, test_f8 수치, AE3 바이트(55,095 B / 204 B) 직접 대조(실행 미확인)"
+    },
+    "L7": {
+      "status": "확인함",
+      "basis": "요청서 §7-2 '실행의 뜻' · §7-3 · M0 자가 시험 4건 · 원장 §221 AG2 직접 대조"
+    }
+  },
+  "questions": {
+    "Q1": "§11(가) 17줄(표 3·4·6·7·15 및 [A] 3건 포함) 모두 닫힘. 단 v4 확장부에서 새 국소 결함 4건(CM-IF1~CM-IF4) 유입.",
+    "Q2": "빠진 자리(CM-IF4: HEADER.execution_request.sha256 등 6사본+argv) 및 오분류(CM-IF2: last_bytes/last_time 의 (나) 배치) 있음.",
+    "Q3": "유효 실행 거짓 거부 가능(CM-IF3: stop_shown 0.0 초깃값·ULP), 39 정상 기록 누락 무효 꼴 2종 거짓 거부(CM-IF1, CM-IF2), ENDED[5/6] 미확인(CM-N1).",
+    "Q4": "FIELD_TABLE_v4 '승인 절의 식별'·'명령줄의 나머지' 까닭이 판정기 v3 미검사 사본을 현행 항목 커버로 부정확 서술(CM-IF4).",
+    "Q5": "P3 및 규칙 7 정합. 규칙 9 stop_shown 은 valid 0.0 falsy 및 now-gap<=t_before ULP 오차 2곳에서 reil_c4_monitor.py 와 불일치(CM-IF3).",
+    "Q6": "거부 146 구조 및 test_f8 표 5 닫힘 확인(A2/A0 상자 독립 재계산 일치). CM-IF1~CM-IF4 수정 시 accepts·등록 표 동반 갱신 필요.",
+    "Q7": "AG2 반영으로 시스템 파이썬 예외 우회로 제거 확인. §6-2 C5 test_05_global_stops PID 표지 거짓 통과 해소 확인.",
+    "Q8": "v4 확장부에서 새로 생긴 조건 4건(CM-IF1~CM-IF4) 및 비차단 1건(CM-N1) 발견.",
+    "Q9": "AD1·AD2·AD3·AD5 권고와 단서에 v3 대비 달라진 의견 없음(전부 지지)."
+  },
+  "new_findings": [
+    {
+      "id": "CM-IF1",
+      "severity": "conditional",
+      "blocking": false,
+      "existed_in_v3": false,
+      "summary": "규칙 12 valid_pieces 의 broken 목록이 실행 순서가 아닌 표 순서를 사용해 다중 unit 무효 실행을 거짓 거부함",
+      "evidence_locations": [
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:766",
+        "scripts/reil_c4a_run.py:1388",
+        "scripts/reil_c4a_run.py:1531",
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:1370"
+      ]
+    },
+    {
+      "id": "CM-IF2",
+      "severity": "conditional",
+      "blocking": false,
+      "existed_in_v3": false,
+      "summary": "규칙 12 run_a_copy/launcher_copy 내부 모순(:784 vs :787-793) 및 reil_c4a_run.py:1915-1932 fr2 후단 상태 불일치, §4-10(나) last_bytes/last_time 오분류",
+      "evidence_locations": [
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:781-797",
+        "scripts/reil_c4a_run.py:1915-1932",
+        "scripts/reil_c4a_launch.py:463",
+        "evidence/reil_opts2_impl_request_v4_20261224/facts_v4.py:466",
+        "evidence/reil_opts2_impl_request_v4_20261224/facts_v4.py:528"
+      ]
+    },
+    {
+      "id": "CM-IF3",
+      "severity": "conditional",
+      "blocking": false,
+      "existed_in_v3": false,
+      "summary": "규칙 9 stop_text(stop_shown) 의 valid 0.0 falsy 초깃값 및 now-gap<=t_before 부동소수점 ULP 오차 미허용으로 유효 정상 실행 거짓 거부 가능",
+      "evidence_locations": [
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:551",
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:555",
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:560",
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:581",
+        "scripts/reil_c4_monitor.py:54",
+        "scripts/reil_c4_monitor.py:58"
+      ]
+    },
+    {
+      "id": "CM-IF4",
+      "severity": "conditional",
+      "blocking": false,
+      "existed_in_v3": false,
+      "summary": "AG3 §4-10/FACTS_v4 승인 사본 빠진 자리(HEADER.execution_request.sha256 등) 및 FIELD_TABLE_v4 까닭 부정확",
+      "evidence_locations": [
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md:493",
+        "evidence/reil_opts2_impl_request_v4_20261224/facts_v4.py:236",
+        "evidence/reil_opts2_impl_request_v4_20261224/field_table_v4.out.txt:95-96",
+        "scripts/reil_c4a_run.py:1789-1791",
+        "scripts/reil_c4a_launch.py:970-971",
+        "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:581"
+      ]
+    },
+    {
+      "id": "CM-N1",
+      "severity": "non_blocking",
+      "blocking": false,
+      "existed_in_v3": false,
+      "summary": "규칙 6 ENDED[5]/ENDED[6](budget 종료 문구·nfev==2000/nit==4000) 실실행 0행 및 호스트 SciPy cobyqa 부재로 원문 미확인 — 승인/결과 기록에 인용 보강 권고",
+      "evidence_locations": [
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:70-71",
+        "evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py:340",
+        "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md:953"
+      ]
+    }
+  ],
+  "independence": {
+    "repo_code_executed_or_imported": 0,
+    "network_calls": 0,
+    "git_mutations": 0,
+    "real_data_or_util_opened": 0,
+    "comsol_used": 0,
+    "other_reviewer_outputs_read": 0,
+    "scipy_cobyqa_source_on_host": false,
+    "not_an_approval_for": [
+      "implementation",
+      "testing",
+      "emit_or_check",
+      "rebuilt_venv_use",
+      "final_sealing",
+      "data_restoration",
+      "phase_a_v2",
+      "c4_a",
+      "c4_b",
+      "util_LFP_py_reading",
+      "comsol"
+    ]
+  }
+}

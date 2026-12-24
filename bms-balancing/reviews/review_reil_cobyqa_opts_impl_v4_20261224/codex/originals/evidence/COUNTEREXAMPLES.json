@@ -1,0 +1,75 @@
+{
+  "scope": [
+    "모든 예는 원자료를 바꾸지 않고 읽어 추론한 재구성 명세다. 두 항목은 start_match와 options_binding이다. CM-B6은 시간 순서, CM-IF1은 조건부 정상 대조다. 나머지는 명시한 변경 뒤에도 두 항목이 참으로 남는다는 정적 예측이다. 실제 판정 출력으로 사용하지 않는다.",
+    "배열 첨자는 0부터 센다. 각 예는 원래 바탕에서 시작한다. 별도 표시가 없으면 다른 칸은 유지한다. 사본의 문자열 안에 사유가 포함되면 해당 부분도 같이 맞춘다.",
+    "§6-1 L682, M L48–49·213–215·763–765·783–785·943·1369–1376. 실제 파일로 만들 때 추적 대상 JSON의 해시를 END_RECORD.records_before_end.files와 RUN_A.record.files에 반영한다. STORE_A 변경 시 양쪽 store_publish의 sha256·bytes도 맞춘다. 마지막에 END_RECORD.json의 해시를 RUN_A.record.files에 반영한다. 직접 모형은 mat.rec_sha와 store_bytes 등 대체값을 일관되게 유지한다. SUPERVISOR_A.jsonl은 목록에 이름만 있고 META·PRECHECK는 이 열 파일 밖이다."
+  ],
+  "cases": [
+    {
+      "id": "CJ-B2",
+      "base": "stopped, 마지막 wave의 SUPERVISOR_A.jsonl",
+      "change": "structural 끝에 M L1002의 {\"task_id\":null,\"kind\":\"structural\",\"origin\":\"ours\",\"stage\":\"stop_rule\",\"type\":\"ValueError\",\"message\":\"합성\",\"t\":1.0} 한 개를 추가한다. 첫 task 1029의 optimize 사건과 중지 사유는 유지한다.",
+      "expected_analysis": "번호 없는 사건의 두 형태 중 하나이고 첫 사건 검사는 그대로이며 구조 오류 접두사도 맞는다. 규칙 사건이 두 번째에 올 수 없다."
+    },
+    {
+      "id": "CJ-B2",
+      "base": "two_partials, wave 3, u = rho|A0|1",
+      "change": "structural[1] 전체를 위 규칙 사건으로 바꾸고 STORE_A.phase_a[u][6]과 ROWS_A.rows[1030]에서 structural_partial만 제거한다. n_eval_observed는 ‘≥ 2 · 미확인’ 그대로 둔다. STORE_A.row_integrity.units[u].start와 ROW_INTEGRITY_A.units[u].start에서 partials 2→1, not_returned 1→2로 바꾼다. checked는 완료 수이므로 그대로다. 최초 1029와 미반환 1031은 보존한다.",
+      "expected_analysis": "M L365–371·388–389·1300–1304에 따라 1030의 시작점 검사가 사라진다. 유효한 첫 사건 뒤에 회수된 진짜 부분 기록은 허용해야 한다."
+    },
+    {
+      "id": "CM-B1",
+      "base": "F L288의 stop2(unit_late(\"미확인 (완료 관측 지연)\"), (), (), 128, slow_unit=None), wave 3, u = rho|A0|1",
+      "change": "해당 중지 글의 모든 출현을 ‘unit rho|A0|1 900 s 초과 (완료 하한) — max(started + wall) 900.250 − 첫 시작 0.000 = 900.250 s (wave 3)’로 바꾼다. STORE_A의 사건·뒤 ρ 사유, COUNTS, SUPERVISOR_A, RULE_A.rules[2]와 waves[2].stop_rule의 stop·unit_reasons, OPERATION, END_RECORD 등 다른 문장 안에 든 사본도 포함한다. 이어 RULE_A.waves[2].p5_units[u].verdict만 UNDETERMINED로 하고 그 basis.why에 ‘루프 안 규칙의 완료 하한 초과를 t_end 가 900 s 안으로 본다 (어긋남)’을 더한다. SUPERVISOR_A[2].units[u].p5, RULE_A.units[u].p5, END_RECORD.experiment.unit_verdicts[u]는 모두 WITHIN_900 유지, P5 사후검사 없음, 인계 불변.",
+      "expected_analysis": "행의 첫 시작 0, 마지막 끝 0.375, 완료 하한 최대 0.3740234375, 마지막 tick 900.5다. M L297은 WITHIN_900, L511은 UNDETERMINED다. L529는 빈 P5 목록에 참이고 L545·619도 참이다. 기존 생성기의 닫힘 시각 문제는 CM-B2이고 여기서는 해당 칸을 그대로 둔다."
+    },
+    {
+      "id": "CM-B2",
+      "base": "complete, RULE_A.rules[1]과 RULE_A.waves[1].stop_rule",
+      "change": "두 곳의 ticks[0][4]를 각각 0→1로 바꾼다. 완료·적격·제외는 모두 0, 잔여 128, 마지막 종류 null, 중지 없음 그대로다. F L337–338의 형식 오류 수 짝과 같다.",
+      "expected_analysis": "사본은 같지만 완료 0건 중 형식 오류 1건은 불가능하다. 실행기는 형식 오류를 비용·unit 중지보다 먼저 기록한다."
+    },
+    {
+      "id": "CM-B2",
+      "base": "complete 또는 unit_over_900_s, 각 변경은 원상태에서 따로 적용",
+      "change": "complete의 RULE_A.rules[0].params.min_samples와 waves[0].stop_rule.params.min_samples를 8→9로 바꾼다. 별도 대조로 unit_over_900_s의 양쪽 wave 3 마지막 ticks[-1][0]만 900.5→900.625로 바꾼다. 중지 글과 투영 960.5는 유지한다.",
+      "expected_analysis": "M L538의 고정값 비교에 min_samples가 없다. 두 번째는 now_rel 글이 달라지고 산술상 960.625여야 한다. M L617–619는 첫 시작과 머리만 요구한다."
+    },
+    {
+      "id": "CM-B2",
+      "base": "complete, full_complete, cost_stop, unit_over_900_s 자체",
+      "change": "바꿀 칸이 없다. M L957–959의 실제 wave 2 첫 tick [0.01959572400005527,0,0,0,0,null,128,null,null]을 그대로 쓴다. 축소와 전체 wave 1의 계획 수는 896과 5,632다. 첫 unit의 closed_at=0.875는 유일한 tick에 없다. full_complete의 마지막 완료는 5.75초인데 t_stop은 5초다.",
+      "expected_analysis": "두 중지 사례의 wave 3은 완료 5, 중단 4, 미착수 119다. 마지막 tick은 완료·적격 각 8, 잔여 120이다. 사후 회수는 완료 수를 8에서 5로 줄이지 않는다. 수정 전에는 정상 수용 기대 자체가 충돌한다."
+    },
+    {
+      "id": "CM-B3",
+      "base": "complete, HEADER.json과 07_phase_a.precheck.json",
+      "change": "HEADER.approval.approval.execution_request.sha256과 PRECHECK.approval.approval.execution_request.sha256 두 곳만 cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce에서 0을 64개 쓴 문자열로 바꾼다.",
+      "expected_analysis": "HEADER.execution_request.sha256, HEADER.approval.request_sha256, PRECHECK.approval.request_sha256, IDENTITY.request_sha256, HEADER.argv[21], META.argv[26] 여섯 사본은 여전히 원래 값이다. M L721과 L727은 각각 참이다. F L345–348의 말미에 글자를 더한 변이로는 이 사실 묶음을 보이지 못한다."
+    },
+    {
+      "id": "CM-B4",
+      "base": "complete, 07_phase_a.meta.json",
+      "change": "META.argv 맨 끝에 [\"--seal-manifest-sha256\",\"44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e\"]를 두 원소로 덧붙인다. 최초 후보 봉인과 HEADER.argv는 유지한다.",
+      "expected_analysis": "M L838이 찾는 최초 값은 그대로다. 생성 경로는 이 중복을 쓰지 않는다. 실행 인자 해석기의 우선순위를 가정할 필요가 없다."
+    },
+    {
+      "id": "CM-B5",
+      "base": "complete, SUPERVISOR_A.jsonl 첫 줄",
+      "change": "worker_end에서 키 ‘0’을 ‘4’로 바꾸고 값은 유지한다. 다른 수정은 없다. 별도 대조로 원래 첫 줄에서 worker_deadline만 {\"0\":{\"t\":26400.0,\"next_task\":0}}으로 두고 완료된 task 0과 global_stop=null을 유지한다.",
+      "expected_analysis": "어느 경우나 M L572의 합집합 크기는 4다. 등록 정상 deadline_seen_by_the_workers의 마지막 wave에서도 네 next_task가 모두 1151이다. 1151 % 4 = 3이므로 다른 세 명의 다음 작업일 수 없다."
+    },
+    {
+      "id": "CM-B6",
+      "base": "§6-2 worker_exit의 시간 순서",
+      "change": "A가 표지를 쓰고 10초까지 B의 표지를 못 본 채 자기에게 SIGKILL을 보낸다. 부모가 종료를 처리하기 전에 B가 시작 표지까지 남긴다. _orch가 돌아올 때 두 표지가 있고 비정상 종료, 소유 생존 0, 외부 생존 및 자식별 시작 계수도 맞는 경우다.",
+      "expected_analysis": "시험 바깥의 최종 두 표지는 참이지만 신호 직전에는 하나뿐이다. 시간 초과 사실을 따로 보존해야 이 순서를 구분한다. 실제 신호나 시험은 수행하지 않았다."
+    },
+    {
+      "id": "CM-IF1",
+      "base": "진행 중인 unit에서 두 작업자의 시작 통지가 서로 다른 시점에 도착하는 조건",
+      "change": "상대 시작 0.200을 채취한 작업자가 게시 전에 지연된다. 다른 작업자의 1.000이 먼저 도착한다. 미완인 채 now_rel=901.500에 규칙이 ‘첫 시작 1.000’으로 중지한다. t_stop=901.750 전 큐에 들어온 0.200을 끝 회수에서 비로소 읽는다. 그 외 표본은 정상이라고 둔다.",
+      "expected_analysis": "실행기 시점 차는 900.500초이고 최종 최소는 0.200이다. M L618–619는 ‘첫 시작 0.200’을 요구한다. 도착 지연 가능성을 가정한 정적 순서 검토다."
+    }
+  ]
+}

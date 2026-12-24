@@ -1,0 +1,369 @@
+{
+  "historical_only": true,
+  "records_before_end": 10,
+  "run_a_record_hashes": 11,
+  "store_rows": 7040,
+  "returned_nfev_fun_equal": 5141,
+  "terms": {
+    "converged": 5141,
+    "solver_error": 1899
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": 5632,
+      "min_samples": 8,
+      "ticks": 15017,
+      "first": [
+        0.05667881700003363,
+        0,
+        0,
+        0,
+        0,
+        null,
+        5632,
+        null,
+        null
+      ],
+      "closed": 44,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 2,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.01959572400005527,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 3,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.017931201999999757,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 4,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.017552867999938826,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 5,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.017637808000017685,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 6,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.02820281000003888,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 7,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.023371632999896974,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 8,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 395,
+      "first": [
+        0.022719312999925023,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 9,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.014545317000056457,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 10,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 394,
+      "first": [
+        0.01710539800001243,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 11,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.0231424920000336,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    },
+    {
+      "wave": 12,
+      "tasks": 128,
+      "min_samples": 8,
+      "ticks": 392,
+      "first": [
+        0.015420638000023246,
+        0,
+        0,
+        0,
+        0,
+        null,
+        128,
+        null,
+        null
+      ],
+      "closed": 1,
+      "worker_deadlines": 0,
+      "stop": null
+    }
+  ],
+  "ticks": 19334,
+  "closed": 55,
+  "matched_checks": [
+    "end and stdout file hashes",
+    "store rows by task id",
+    "returned: nfev=n_eval and fun=value",
+    "wave IDs, stop_rule copies, task counts, P5 copies",
+    "done=eligible+excluded+format, tasks=done+left, format>0 iff format stop",
+    "projection formula with 8 minimum, tick<=t_stop, closed_at belongs to tick set",
+    "worker_end keys 0-3, worker_deadline empty, global_stop null",
+    "META.argv[5:]=HEADER.argv",
+    "eight request references agree"
+  ],
+  "request_refs": {
+    "HEADER.execution_request.sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+    "IDENTITY.request_sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+    "HEADER.approval.approval.execution_request.sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+    "HEADER.approval.request_sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+    "PRECHECK.approval.approval.execution_request.sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+    "PRECHECK.approval.request_sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+    "HEADER.argv[21]": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+    "META.argv[26]": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce"
+  },
+  "source_file_sha_copies": 7,
+  "seal_argv_positions": [
+    7,
+    12
+  ],
+  "F8": [
+    {
+      "task": 256,
+      "box": "A1_A2_wide_box",
+      "unit": "J_V|A2|0",
+      "x0": [
+        0.7919395063072443,
+        1.4569442622363566,
+        1.215309750288725,
+        0.8275258932262659
+      ],
+      "x_base": [
+        0.7919395063072443,
+        1.44,
+        1.215309750288725,
+        0.8275258932262659
+      ],
+      "projected": [],
+      "listed": true
+    },
+    {
+      "task": 256,
+      "box": "A0_their_box",
+      "unit": "J_V|A2|0",
+      "x0": [
+        0.7919395063072443,
+        1.4569442622363566,
+        1.215309750288725,
+        0.8275258932262659
+      ],
+      "x_base": [
+        0.7919395063072443,
+        1.1,
+        0.5,
+        0.8275258932262659
+      ],
+      "projected": [
+        1,
+        2
+      ],
+      "listed": true
+    },
+    {
+      "task": 5632,
+      "box": "A0_their_box",
+      "unit": "rho|A0|0",
+      "x0": [
+        0.8049747942946852,
+        1.0784721311181784,
+        0.4295391631964594,
+        0.663762946613133
+      ],
+      "x_base": [
+        0.8049747942946852,
+        1.07,
+        0.4295391631964594,
+        0.663762946613133
+      ],
+      "projected": [],
+      "listed": true
+    }
+  ],
+  "preexisting_x_first_count": 0,
+  "model_reference_values": {
+    "first_tick_taken_from_rules_1": [
+      0.01959572400005527,
+      0,
+      0,
+      0,
+      0,
+      null,
+      128,
+      null,
+      null
+    ],
+    "full_wave_1_last_done_rel_s": 5.75,
+    "short_first_unit_closed_at_s": 0.875,
+    "one_unit_last_start_plus_wall_max_s": 0.3740234375,
+    "first_wave_tasks": [
+      896,
+      5632
+    ],
+    "cost_and_unit_stop_last_wave_final_completed": 5,
+    "cost_and_unit_stop_last_wave_not_completed": 123,
+    "last_tick_claimed_done": 8,
+    "last_tick_claimed_left": 120,
+    "projection_after_change": 960.625
+  }
+}
