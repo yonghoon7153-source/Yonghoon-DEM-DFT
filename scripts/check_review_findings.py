@@ -106,6 +106,9 @@ CLAIMS_DEFAULT = os.path.join('docs', 'reviews', 'claims.json')
 #:   막아도 **체크인된 바이너리 자체**는 열면 그대로 보인다 — 그리고 발표에 쓰이는 것은 그쪽이다.
 #:   ⇒ 리더 층(`_ban_read_lines`)을 둬서 Office zip 을 문단당 한 줄로 펼친다.
 BAN_SCAN_GLOBS = ('CLAUDE.md', 'docs/**/*.md', 'wiki/**/*.md',
+                  #  ★ 2026-12-24 — CLAUDE.md 에서 옮긴 지킬 문단이 사는 곳과, 세션 · 조수 · 다른 창이 그대로 읽는 지시.
+                  #    `.claude/**` 로 걸지 않는다 — 조수의 작업 사본 (.claude/worktrees) 이 통째로 끌려온다.
+                  '.claude/rules/*.md', '.claude/skills/**/*.md', '.claude/commands/*.md', '.claude/agents/*.md', 'AGENTS.md',
                   #  ★ 2026-09-13 — 생성된 리뷰 페이지(docs/reviews/*.html)가 스윕 밖이었다.
                   #    "스윕은 자기가 못 읽는 매체에서 조용히 초록이 된다" (규율 ⑤) 의 재발 방지.
                   'docs/**/*.html',
@@ -1067,6 +1070,18 @@ def _selftest():
             _p10, _nf10, _ = ban_sweep(_dr)
             ok('22e) ★ 글롭이 .docx 를 발견한다 — 원고·SI 가 스윕 안에 있다',
                _nf10 >= 1 and any(_pat in x and 'manuscript.docx' in x for x in _p10))
+
+            #  ⓔ-2 (2026-12-24) — 쉬는 트랙의 지킬 문단을 CLAUDE.md 에서 규칙 장 (.claude/rules) 으로 옮겼다.
+            #     그 글과 스킬 · 명령 · 조수 지시는 세션이 그대로 읽는다 → 스윕 밖이면 철회값이 거기서 되살아난다.
+            for _rel in ('.claude/rules/r.md', '.claude/skills/s/SKILL.md', '.claude/commands/c.md', '.claude/agents/a.md', 'AGENTS.md'):
+                os.makedirs(os.path.dirname(os.path.join(_dr, _rel)) or _dr, exist_ok=True)
+                open(os.path.join(_dr, _rel), 'w', encoding='utf-8').write(f'headline {_pat} achieved\n')
+            os.makedirs(os.path.join(_dr, '.claude', 'worktrees', 'w', 'docs'), exist_ok=True)
+            open(os.path.join(_dr, '.claude', 'worktrees', 'w', 'docs', 'w.md'), 'w', encoding='utf-8').write(f'{_pat}\n')
+            _p10b, _, _ = ban_sweep(_dr)
+            ok('22e-2) ★ 규칙 장 · 스킬 · 명령 · 조수 지시 · AGENTS.md 도 스윕 안에 있다 (조수의 작업 사본은 밖)',
+               all(any(_pat in x and _rel in x for x in _p10b) for _rel in ('rules/r.md', 'SKILL.md', 'commands/c.md', 'agents/a.md', 'AGENTS.md'))
+               and not any('worktrees' in x for x in _p10b))
 
             #  ⓕ ★★ **출력만 읽고 생성기를 안 읽으면 고침이 내구적이지 않다** (2026-08-25).
             #     원고 .docx 는 머리 배너(원장 지목)로 **파일 전체가 면제**라, 표 셀을 실제로

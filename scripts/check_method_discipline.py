@@ -2291,6 +2291,80 @@ def check_registration_basis(verbose=True):
     return errs, warns
 
 
+#: ★ 규칙 Q (2026-12-24 · 1저자 "하네스 정리 셋으로 하고") — **지식 층은 일이 지나가는 길목에 있을 때만 산다.**
+#    ① 지금 한 장 (docs/NOW.md) — 있고 · 60 줄 아래 · 절 다섯 · 도장 · CLAUDE.md 가 `@docs/NOW.md` 로 싣는다.  이틀 넘게 묵으면 경고
+#    ② 규칙 장 (.claude/rules/*.md) — 쉬는 트랙의 지킬 문단.  `paths:` 의 파일을 열 때 저절로 뜬다 → 맞는 파일이 없으면 안 열리는 서랍이다
+#    ③ 위키 — 08-11 뒤로 멈춘 쪽은 '그때의 글' 표지.  낡은 '확신 높음' 이 지금 말로 읽힌 사고를 막는다 (docs/reviews/harness_review_20261224.md §2)
+#    ④ CLAUDE.md 크기 — 다시 불어나면 경고 (12-16 에 462 → 205 kB, 12-24 에 다시 줄임)
+#    ⚠ 못 막는 것: 한 장의 내용이 참인가 · 옮긴 문단이 아직 지킬 것인가 (사람 몫 · `context_budget.py --moved` 는 글자만 본다).
+Q_NOW = 'docs/NOW.md'
+Q_NOW_PARTS = ('도는 계산', '방금 확인한 것', '1저자를 기다리는 것', '다음 할 일', '보류')
+Q_NOW_LINES, Q_CLAUDE_KB, Q_WIKI_FROZEN = 60, 125, '2026-12-24'
+Q_DECISION = tuple(f'wiki/{x}.md' for x in ('concepts/ese-softening-18x', 'concepts/quasistatic-platen-gate', 'concepts/dh-collapse',
+                                           'comparisons/network-vs-voxel-sigma', 'concepts/frame4-independent-calibration', 'concepts/frame5-division-of-labor'))
+_Q_WIKI_DIR = re.compile(r'^wiki/(?:concepts|entities|comparisons|guides|questions|syntheses)/[^/]+\.md$')
+_Q_BANNER = re.compile(r'^> ❄ \*\*(\d{4}-\d\d-\d\d) 시점의 글', re.M)
+_Q_PUBLIC = re.compile(r'\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:ssh|scp|rsync)\s')
+
+
+def q_problems(read, files, now):
+    """→ (문제, 경고).  now = 지금 (한국 시각 · tz 없음)."""
+    import fnmatch
+    from datetime import datetime
+    errs, warns = [], []
+    cm, nw = read('CLAUDE.md') or '', read(Q_NOW)
+    if nw is None:
+        errs.append(f'Q_NOW| 지금 한 장 {Q_NOW} 가 없다')
+    else:
+        gone = [x for x in Q_NOW_PARTS if not re.search(rf'^## .*{re.escape(x)}', nw, re.M)]
+        n, at = len(nw.splitlines()), re.search(r'고친 때 (\d{4}-\d\d-\d\d \d\d:\d\d) KST', nw)
+        if gone or not at or n > Q_NOW_LINES:
+            errs.append(f'Q_NOW| {Q_NOW}: ' + ' · '.join(x for x in (gone and f'빠진 절 {gone}', not at and "'고친 때 YYYY-MM-DD HH:MM KST' 도장이 없다",
+                                                                    n > Q_NOW_LINES and f'{n} 줄 ({Q_NOW_LINES} 줄 아래로 — 지난 것은 진행 기록에)') if x))
+        elif (old := (now - datetime.strptime(at[1], '%Y-%m-%d %H:%M')).total_seconds() / 86400) > 2:
+            warns.append(f'규칙 Q: 지금 한 장이 {old:.1f} 일 묵었다 — 도는 계산 · 기다리는 것 · 보류를 지금 것으로 고친다 ({Q_NOW})')
+        if m := _Q_PUBLIC.search(nw):
+            errs.append(f'Q_PUBLIC| {Q_NOW}: 공개 리포인데 주소 · 접속 줄처럼 보이는 글 ({m[0].strip()[:20]!r})')
+    if not re.search(rf'^@{re.escape(Q_NOW)}\s*$', cm, re.M):
+        errs.append(f'Q_IMPORT| CLAUDE.md 에 `@{Q_NOW}` 한 줄이 없다 (백틱 없이 · 줄 하나로) — 세션 시작 때 저절로 실리지 않는다')
+    for f in (x for x in files if re.match(r'^\.claude/rules/.*\.md$', x)):
+        head = re.match(r'---\n(.*?)\n---\n', read(f) or '', re.S)
+        globs = re.findall(r'^\s*-\s*["\']?([^"\'\n]+?)["\']?\s*$', head[1], re.M) if head and 'paths:' in head[1] else []
+        dead = [g for g in globs if not any(fnmatch.fnmatch(x, g) for x in files)]
+        if not globs or dead or f not in cm:
+            errs.append(f'Q_RULE| {f}: ' + (f'맞는 파일이 없는 paths {dead}' if dead else "머리에 `paths:` 가 없다" if not globs else 'CLAUDE.md 가 이 장을 가리키지 않는다'))
+    rows = set(re.findall(r'^\| \**([A-Z]\d+[a-z]?)\**', read('docs/design_basis.md') or '', re.M))
+    for f in (x for x in files if _Q_WIKI_DIR.match(x)):
+        t = read(f) or ''
+        upd, ban = re.search(r'^updated: *(\S+)', t, re.M), _Q_BANNER.search(t)
+        upd = upd[1] if upd else ''
+        if (upd >= Q_WIKI_FROZEN) == bool(ban) or (ban and ban[1] != upd):
+            errs.append(f"Q_WIKI| {f}: " + ("되살린 쪽인데 '그때의 글' 표지가 남았다" if ban and upd >= Q_WIKI_FROZEN else
+                                           f"얼린 쪽 (updated {upd}) 인데 머리에 `> ❄ **{upd} 시점의 글**` 표지가 없거나 날짜가 다르다"))
+            continue
+        ids = [i for x in re.findall(r'지도 ((?:[A-Z]\d+[a-z]?(?: · )?)+)', t) for i in re.findall(r'[A-Z]\d+[a-z]?', x)]
+        bad = [i for i in ids if i not in rows]
+        if bad or (f in Q_DECISION and ban and not ids and '지도에 줄 없음' not in t):
+            errs.append(f'Q_LINK| {f}: ' + (f'근거 지도에 없는 줄 {bad}' if bad else '결정에 쓰이는 쪽인데 근거 지도의 줄을 가리키지 않는다'))
+    if (kb := len(cm.encode()) / 1000) > Q_CLAUDE_KB:
+        warns.append(f'규칙 Q: CLAUDE.md 가 {kb:.0f} kB ({Q_CLAUDE_KB} kB 아래로 둔다) — 지난 이야기는 보관 폴더로 옮긴다 (`scripts/context_budget.py --moved` 로 대조)')
+    return errs, warns
+
+
+def check_now_and_layers(verbose=True):
+    """→ (문제, 경고).  규칙 Q — 지금 한 장 · 규칙 장 · 위키 표지 · CLAUDE.md 크기."""
+    from datetime import datetime, timedelta, timezone
+    ls = _sp.run(['git', '-C', ROOT, '-c', 'core.quotepath=off', 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True)
+    if ls.returncode:
+        return ['Q_GIT| git ls-files 가 안 된다: ' + ls.stderr.strip()[:120]], []
+    files = [f for f in ls.stdout.split('\n') if f and os.path.isfile(os.path.join(ROOT, f))]
+    errs, warns = q_problems(_p_read, files, datetime.now(timezone(timedelta(hours=9))).replace(tzinfo=None))
+    if verbose and not errs:
+        print(f'  ✓ 지금 한 장 · 규칙 장 {sum(f.startswith(".claude/rules/") for f in files)} · 위키 {sum(bool(_Q_WIKI_DIR.match(f)) for f in files)} 쪽의 표지 · CLAUDE.md '
+              f'{len((_p_read("CLAUDE.md") or "").encode()) / 1000:.0f} kB')
+    return errs, warns
+
+
 def run_all(verbose=True):
     errs, warns = [], []
     for title, fn in (('규칙 I — 본체 ↔ 폴백 사본 패리티', check_copy_parity),
@@ -2309,7 +2383,8 @@ def run_all(verbose=True):
                       ('규칙 F — 지역 import 그림자 (조용한 기능 꺼짐)', check_local_import_shadows),
                       ('규칙 N — 킷 러너의 재하율 라벨이 실물인가', check_kit_rate_label),
                       ('규칙 O — 원고 산문은 미국식 철자', check_us_spelling),
-                      ("규칙 P — 등록마다 '근거 논문' (litdb 로 먼저 생각한다)", check_registration_basis)):
+                      ("규칙 P — 등록마다 '근거 논문' (litdb 로 먼저 생각한다)", check_registration_basis),
+                      ('규칙 Q — 지금 한 장 · 규칙 장 · 위키 표지', check_now_and_layers)):
         if verbose:
             print(f'\n{title}')
         e, w = fn(verbose=verbose)
@@ -3208,6 +3283,36 @@ def _selftest():
             {'electronic': {'status': 'complete'}, 'thermal': {'status': 'complete'},
              'ionic': {'status': 'disabled'}, 'pore': {'status': 'disabled'},
              'pnm': {'status': 'disabled'}})))
+
+    #  규칙 Q — 지금 한 장 · 규칙 장 · 위키 표지 (12-24)
+    from datetime import datetime as _dt
+    _nw = '# 지금\n> 고친 때 2026-12-24 21:00 KST\n' + ''.join(f'## {x}\n- 한 줄\n' for x in Q_NOW_PARTS)
+    _wk = '---\ntitle: T\nupdated: 2026-08-11\n---\n\n> ❄ **2026-08-11 시점의 글** — 지금 판단은 근거 지도 D1 이 앞선다.\n\n# T\n'
+    _qf = {'CLAUDE.md': '# 규약\n@docs/NOW.md\n표: `.claude/rules/a.md`\n', 'docs/NOW.md': _nw, 'docs/design_basis.md': '| **D1** | x |\n',
+           '.claude/rules/a.md': '---\npaths:\n  - "scripts/x*.py"\n---\n# a\n', 'scripts/x1.py': '', 'wiki/concepts/a.md': _wk}
+    _q = lambda now='2026-12-25 09:00', **kw: (lambda f: q_problems(f.get, [k for k, v in f.items() if v is not None], _dt.strptime(now, '%Y-%m-%d %H:%M')))(
+        {**_qf, **{next(k for k in _qf if re.sub(r'\W', '_', k) == n): v for n, v in kw.items()}})
+    _qc = lambda *a, **kw: {x.split('|')[0] for x in _q(*a, **kw)[0]}
+    chk('Q-1: 다 갖춘 꼴은 오류도 경고도 없다', _q() == ([], []))
+    chk('Q-2: 지금 한 장이 없거나 · 도장이 없거나 · 절이 빠지거나 · 60 줄을 넘으면 잡는다',
+        all(_qc(docs_NOW_md=v) == {'Q_NOW'} for v in (None, _nw.replace('고친 때', '언제'), _nw.replace('## ' + Q_NOW_PARTS[2], '## 딴것'), _nw + '줄\n' * 60)))
+    chk('Q-3: 이틀 넘게 묵으면 경고 (오류 아님) · 이틀 안이면 조용하다',
+        _q('2026-12-27 09:00')[0] == [] and any('묵' in x for x in _q('2026-12-27 09:00')[1]) and _q('2026-12-26 20:00')[1] == [])
+    chk('Q-4: CLAUDE.md 가 그 장을 싣지 않으면 잡는다 (백틱 안의 이름은 싣는 것이 아니다)',
+        _qc(CLAUDE_md=_qf['CLAUDE.md'].replace('\n@docs/NOW.md', '\n`@docs/NOW.md`')) == {'Q_IMPORT'})
+    chk('Q-5: 공개 리포 — 지금 한 장에 서버 주소 꼴이나 접속 줄이 있으면 잡는다',
+        all(_qc(docs_NOW_md=_nw + x) == {'Q_PUBLIC'} for x in ('- 10.1.2.3 에서\n', '- ssh -p 22 a@b\n', '- `scp x y:z`\n')))
+    chk('Q-6: 규칙 장에 paths 가 없거나 · 맞는 파일이 없거나 · CLAUDE.md 가 모르면 잡는다 (안 열리는 서랍)',
+        all(_qc(**{'_claude_rules_a_md': v}) == {'Q_RULE'} for v in ('# a\n', _qf['.claude/rules/a.md'].replace('x*', 'zz*')))
+        and _qc(CLAUDE_md='# 규약\n@docs/NOW.md\n') == {'Q_RULE'})
+    chk('Q-7: 얼린 위키 쪽에 표지가 없거나 날짜가 다르면 잡는다 · 되살린 쪽 (12-24 뒤에 고침) 은 표지가 없어야 한다',
+        all(_qc(wiki_concepts_a_md=v) == {'Q_WIKI'} for v in (_wk.replace('❄', ''), _wk.replace('updated: 2026-08-11', 'updated: 2026-08-20'), _wk.replace('2026-08-11', '2027-01-02')))
+        and _q(wiki_concepts_a_md='---\nupdated: 2027-01-02\n---\n# T\n') == ([], []))
+    chk('Q-8: 표지가 가리킨 지도 줄이 지도에 없으면 잡는다', _qc(wiki_concepts_a_md=_wk.replace('지도 D1', '지도 D9')) == {'Q_LINK'})
+    chk('Q-9: CLAUDE.md 가 다시 불어나면 경고한다', any('kB' in x for x in _q(CLAUDE_md=_qf['CLAUDE.md'] + '가' * 60000)[1]))
+    chk('Q-10: 결정에 쓰이는 위키 여섯 쪽은 지도 줄이나 "지도에 줄 없음" 을 적는다',
+        {x.split('|')[0] for x in q_problems({**_qf, Q_DECISION[0]: _wk.replace(' 지도 D1', '')}.get, [*_qf, Q_DECISION[0]], _dt(2026, 12, 25))[0]} == {'Q_LINK'})
+    chk('Q-11: 지금 리포가 규칙 Q 를 지킨다', check_now_and_layers(verbose=False)[0] == [])
 
     print(f'\ncheck_method_discipline v3 selftest: {ok}/{ok + len(fail)} PASS'
           + (f'   FAILED: {fail}' if fail else ''))

@@ -286,7 +286,7 @@ def scan_text(text: str, root: str, shas: set, shorts: set,
 
 
 def walk_docs(root: str):
-    for base in ('docs',):
+    for base in ('docs', '.claude/rules'):                    # 규칙 장 = CLAUDE.md 에서 옮긴 지킬 문단 (12-24)
         for r, _d, fs in os.walk(os.path.join(root, base)):
             for f in fs:
                 if f.endswith('.md'):
@@ -507,6 +507,11 @@ def _selftest():
     g = scan_text(txt, root, shas, shorts, exceptions=exc, rel=other_doc)
     chk('Windows 다른 문서의 같은 SHA와 미등재 SHA는 계속 거부',
         sorted(g['bad_sha']) == ['deadbeef', 'feedface'], str(g))
+
+    #  (12-24) 쉬는 트랙의 지킬 문단은 규칙 장에 산다 — CLAUDE.md 처럼 깨진 경로를 봐야 한다
+    os.makedirs(os.path.join(root, '.claude', 'rules'), exist_ok=True)
+    open(os.path.join(root, '.claude', 'rules', 'r.md'), 'w').write('r\n')
+    chk('규칙 장 (.claude/rules) 도 훑는다', '.claude/rules/r.md' in list(walk_docs(root)))
 
     #  ══ 등재 자체의 자기검사 ════════════════════════════════════════════
     exdir = tempfile.mkdtemp(prefix='refs_exc_')

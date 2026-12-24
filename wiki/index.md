@@ -3,6 +3,9 @@
 > 지식 지도.  모든 페이지가 타입별로 한 줄 요약과 함께 등록된다.
 > 규칙: `wiki/SCHEMA.md` · 점검: `python3 wiki/tools/lint.py`
 > Last updated: 2026-08-11 | Total pages: 21
+>
+> ❄ **2026-12-24 부터 얼림** — 쪽마다 '그때의 글' 표지가 있다.  아래 한 줄 요약도 그때의 것이다: 두 σ 의 "독립 이중 측정" (`CL-81`) · 연화의 "환원 불가" (근거 지도 D1) 는 그 뒤에 뒤집혔다.
+> 지금 상태 = `docs/NOW.md` · 값과 방법 = `docs/design_basis.md`.  되살리기 = 쪽을 고치고 `updated` 를 그날로, 표지를 뗀다 (`scripts/check_method_discipline.py` 규칙 Q 가 짝을 본다).
 
 ## Concepts (핵심 개념 — 여러 세션에 걸쳐 반복 참조)
 

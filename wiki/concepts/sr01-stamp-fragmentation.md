@@ -15,6 +15,10 @@ anchored: anchored
 scope: n-a
 ---
 
+> ❄ **2026-08-11 시점의 글** — 그 뒤로 고치지 않았다 (2026-12-24 얼림).  머리의 '확신' 도 그때의 것이다.
+> 지금 상태 = `docs/NOW.md` · 값과 방법 = 근거 지도 `docs/design_basis.md` · 규약 = `CLAUDE.md` 가 앞선다.
+> ↔ 그 뒤의 판정 · 인용 금지 값 = `.claude/rules/step3-voxel-sigma.md` · 원장 `CL-24`–`CL-72`.
+
 # SR-01 — 점-스탬프 섬유 조각남
 
 ## 정의

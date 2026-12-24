@@ -15,6 +15,10 @@ anchored: anchored
 scope: relative-only
 ---
 
+> ❄ **2026-08-11 시점의 글** — 그 뒤로 고치지 않았다 (2026-12-24 얼림).  머리의 '확신' 도 그때의 것이다.
+> 지금 상태 = `docs/NOW.md` · 값과 방법 = 근거 지도 `docs/design_basis.md` · 규약 = `CLAUDE.md` 가 앞선다.
+> ↔ 근거 지도에 줄 없음 (우리 침대 다섯끼리의 접힘 · 문헌 근거를 찾지 않았다).  288 의 여덟 런은 09-27 에 끝났다 → 지금 값 = `docs/se_curve_transfer_verdict_20260806.md` §⑩-b · 지킬 줄 = `.claude/rules/se-curve-dh.md`.
+
 # d_h 접힘
 
 ## 정의

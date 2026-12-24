@@ -13,3 +13,6 @@
 
 커맨드: `/wiki-ingest` `/wiki-query` `/wiki-verify` `/wiki-lint` `/wiki-status` `/wiki-wrap`
 CLI: `wiki/tools/lint.py` · `status.py` · `new_page.py <type> <slug>` (전부 `--selftest` 보유)
+
+❄ **2026-12-24 부터 얼림** (1저자 *"하네스 정리 셋으로 하고"*) — 새 지식은 근거 지도 (`docs/design_basis.md`) · 규칙 장 (`.claude/rules/`) · 지금 한 장 (`docs/NOW.md`) 에 넣는다.
+쪽을 되살릴 때만: 내용을 고치고 `updated` 를 그날로 바꾸고 `❄ … 시점의 글` 표지를 뗀다.  얼린 쪽의 표지 날짜는 `updated` 와 같아야 한다 (규칙 Q).

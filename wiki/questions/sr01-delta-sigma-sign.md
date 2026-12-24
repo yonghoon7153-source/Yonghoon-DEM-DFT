@@ -17,6 +17,10 @@ status: open
 feedsInto: SR-01 — ⚠ 옛 "종결" 은 철회.  현재 정본은 claims.json CL-15/CL-19/CL-21/CL-34/CL-41
 ---
 
+> ❄ **2026-08-20 시점의 글** — 그 뒤로 고치지 않았다 (2026-12-24 얼림).  머리의 '확신' 도 그때의 것이다.
+> 지금 상태 = `docs/NOW.md` · 값과 방법 = 근거 지도 `docs/design_basis.md` · 규약 = `CLAUDE.md` 가 앞선다.
+> ↔ 그 뒤의 판정 · 인용 금지 값 = `.claude/rules/step3-voxel-sigma.md` · 원장 `CL-24`–`CL-72`.
+
 # RQ — Δσ_e 의 부호와 크기 — ⚠ **옛 답("점 스탬프가 ×35.8 과소평가")은 철회됐다**
 
 > [!danger] 철회 배너 (2026-08-20 추가.  정본 = `docs/reviews/claims.json`)

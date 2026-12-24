@@ -24,13 +24,16 @@
     python3 scripts/context_budget.py --closed            # 발췌 후보만
     python3 scripts/context_budget.py --extract "Stage 21" --to docs/sigma_e_stage21_history.md
     python3 scripts/context_budget.py --extract "Stage 21" --to ... --dry-run
+    python3 scripts/context_budget.py --moved <옛 커밋>    # 손으로 옮긴 뒤 대조: 옛 판의 모든 줄이 어딘가 글자 그대로 있나
     python3 scripts/context_budget.py --selftest
 """
 from __future__ import annotations
 
 import argparse
 import os
+import glob
 import re
+import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -156,6 +159,27 @@ def extract(text, needle, doc_rel, summary=None, force=False):
     return new, h + b, stats
 
 
+#: 옮긴 글이 사는 곳 — 이력은 보관 폴더, 쉬는 트랙의 지킬 문단은 파일을 열 때 저절로 뜨는 규칙 장.
+STORES = ('docs/claude_md_archive/*.md', '.claude/rules/*.md')
+#: 금지 · 지시 문장 (사람이 "옮겨도 되나" 를 읽어야 하는 줄).  ★ · ⚠ 는 거의 모든 줄에 붙어 있어 쓰지 않는다.
+BINDING = re.compile(r'(⛔|DO NOT|NEVER|금지|하지 말|말 것|쓰지 않는다|하지 않는다|반드시|FROZEN|LOCKED|동결)')
+
+
+def moved(old, new, stores):
+    """손으로 옮긴 뒤의 대조 → {'kept', 'stored', 'lost'}.  옛 판의 빈 줄 아닌 줄은 새 판이나 보관 글에
+    **글자 그대로** 있어야 한다 (줄 끝 공백만 무시).  --extract 가 못 옮기는 한 문단짜리 블록을 손으로 옮길 때 쓴다."""
+    lines = lambda t: [x.rstrip() for x in t.splitlines() if x.strip()]
+    n, s = set(lines(new)), {x for t in stores for x in lines(t)}
+    o = lines(old)
+    return {'kept': sum(x in n for x in o), 'stored': [x for x in o if x not in n and x in s],
+            'lost': [x for x in o if x not in n and x not in s]}
+
+
+def binding_only_in_store(stored):
+    """새 판에서 빠지고 보관에만 있는 줄 가운데 금지 · 지시 문장 (옮겨도 되는지 사람이 읽을 것)."""
+    return [x for x in stored if BINDING.search(x)]
+
+
 # ───────────────────────────── selftest ─────────────────────────────
 
 _DOC = """# Root
@@ -245,11 +269,23 @@ def _selftest():
     except SystemExit as e:
         chk('13) 모호한 제목 = 중단 (여러 섹션)', '여러 섹션' in str(e))
 
+    #  옮긴 뒤 대조 (12-24) — 옛 판의 줄은 새 판이나 보관 글에 글자 그대로 있어야 한다
+    _o = '# R\n규칙 하나.\n⛔ 이것은 금지.\n이력 줄.\n\n규칙 하나.  \n'
+    _m = lambda new, *st: moved(_o, new, st)
+    chk('16) ★ 새 판과 보관에 나뉘어 다 있으면 잃은 줄 0',
+        _m('# R\n규칙 하나.\n', '⛔ 이것은 금지.\n이력 줄.\n') == {'kept': 3, 'stored': ['⛔ 이것은 금지.', '이력 줄.'], 'lost': []})
+    chk('17) ★ 어디에도 없는 줄을 잡는다', _m('# R\n규칙 하나.\n', '이력 줄.\n')['lost'] == ['⛔ 이것은 금지.'])
+    chk('18) ★ 한 글자라도 고쳐 옮긴 줄은 잃은 것으로 센다 (요약 금지)',
+        _m('# R\n규칙 하나.\n', '⛔ 이것은 금지!\n이력 줄.\n')['lost'] == ['⛔ 이것은 금지.'])
+    chk('19) 보관 글이 하나도 없어도 센다', _m('# R\n규칙 하나.\n')['lost'] == ['⛔ 이것은 금지.', '이력 줄.'])
+    chk('20) ★ 보관에만 있는 줄 가운데 금지 · 지시 문장을 따로 골라 사람이 읽게 한다',
+        binding_only_in_store(['⛔ 이것은 금지.', '이력 줄.', 'DO NOT re-screen']) == ['⛔ 이것은 금지.', 'DO NOT re-screen'])
+
     # 실제 CLAUDE.md 에 대한 위생 검사
     if os.path.exists(DEFAULT_DOC):
         real = open(DEFAULT_DOC, encoding='utf-8').read()
         rr = budget(real)
-        chk(f'14) 실제 CLAUDE.md 파싱 ({len(rr)} 섹션 · ~{est_tokens(real):,} tok)', len(rr) > 20)
+        chk(f'14) 실제 CLAUDE.md 파싱 ({len(rr)} 섹션 · ~{est_tokens(real):,} tok)', len(rr) > 10)      # 12-24 정리 뒤 17 절 (그 전 47)
         chk('15) ★ 활성 트랙이 발췌 후보에 안 들어간다',
             not any('활성 트랙' in r['heading'] and r['kind'] == 'closed' for r in rr))
     print(f'\ncontext_budget selftest: {ok}/{ok + fail} PASS')
@@ -267,10 +303,27 @@ def main():
     ap.add_argument('--summary', help='스텁에 넣을 한 줄 요지')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--force', action='store_true', help='절감 0 이하여도 강행 (권하지 않음)')
+    ap.add_argument('--moved', metavar='REV', help='옛 커밋의 CLAUDE.md 와 대조 — 줄이 하나라도 사라졌으면 1')
+    ap.add_argument('--list', action='store_true', help='--moved 와 함께: 보관에만 있는 금지 · 지시 줄을 모두 찍는다')
     ap.add_argument('--selftest', action='store_true')
     a = ap.parse_args()
     if a.selftest:
         return _selftest()
+    if a.moved:
+        old = subprocess.run(['git', '-C', REPO, 'show', f'{a.moved}:{os.path.relpath(a.doc, REPO)}'], capture_output=True, text=True, encoding='utf-8')
+        if old.returncode:
+            raise SystemExit('ABORT — 옛 판을 못 읽음: ' + old.stderr.strip()[:200])
+        files = sorted(f for g in STORES for f in glob.glob(os.path.join(REPO, g)))
+        new = open(a.doc, encoding='utf-8').read()
+        r = moved(old.stdout, new, [open(f, encoding='utf-8').read() for f in files])
+        bind = binding_only_in_store(r['stored'])
+        print(f'옛 판 {len(old.stdout.encode()) / 1000:.0f} kB → 새 판 {len(new.encode()) / 1000:.0f} kB · 줄: 남음 {r["kept"]} · '
+              f'보관 {len(r["stored"])} (그 가운데 금지 · 지시 {len(bind)}) · 사라짐 {len(r["lost"])} · 보관 글 {len(files)} 개')
+        for x in r['lost']:
+            print('  ✗ ' + x[:200])
+        for x in bind if a.list else []:
+            print('  → ' + x)
+        return 1 if r['lost'] else 0
     text = open(a.doc, encoding='utf-8').read()
 
     if a.extract:

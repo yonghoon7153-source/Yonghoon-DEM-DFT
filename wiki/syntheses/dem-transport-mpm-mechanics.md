@@ -16,6 +16,10 @@ scope: n-a
 targetVenue: 방법론 논문 discussion / 학위 defense
 ---
 
+> ❄ **2026-08-11 시점의 글** — 그 뒤로 고치지 않았다 (2026-12-24 얼림).  머리의 '확신' 도 그때의 것이다.
+> 지금 상태 = `docs/NOW.md` · 값과 방법 = 근거 지도 `docs/design_basis.md` · 규약 = `CLAUDE.md` 가 앞선다.
+> ↔ ⛔ 아래 "porosity·두께·coverage 가 독립 보정으로 ~1 %p 일치" 는 2026-09-09 에 철회했다 (같은 기하를 나눠 쓴 일치 · [[frame4-independent-calibration]]), "두 솔버는 독립 이중 측정" 은 2026-09-08 에 철회했다 (`CL-81`).
+
 # 논지 — DEM/MPM 분업은 경험적 사실이다
 
 ## Thesis

@@ -13,9 +13,14 @@
 ## 결과 넘기기
 
 - 결과 = Claude 인계 ZIP (`patches/` · `PATCH_IDS.txt` · `files/` 바뀐 파일 사본 · `SHA256SUMS.txt` · `NOTE.txt` · `REVIEW.md`) → 1저자가 Claude 세션에 올리면 Claude 가 `git am --3way` · patch-id · 바이트 대조로 반입한다. 꼴은 relay 스킬을 따른다.
-- 공유 기록 (`CLAUDE.md` · 원장 `docs/reviews/findings.json` · 진행 기록) 은 Claude 만 고친다 — 고칠 것은 쪽지에 적는다.
+- 공유 기록 (`CLAUDE.md` · `docs/NOW.md` · `.claude/rules/` · 원장 `docs/reviews/findings.json` · 진행 기록) 은 Claude 만 고친다 — 고칠 것은 쪽지에 적는다.
 - agy 판정 = Antigravity 표지 (Codex verified 아님).
 - 주소 · 포트 · 계정 · 홈 경로는 리포 · 쪽지 · ZIP 에 쓰지 않는다 (리포 공개).
+
+## 먼저 볼 것 (12-24)
+
+- 지금 도는 것 · 방금 확인한 것 · 보류 · 열지 않는 폴더 = `docs/NOW.md`.
+- 쉬는 트랙의 코드를 만지거나 그 트랙을 반박할 때는 그 트랙의 지킬 문단을 먼저 읽는다 = `.claude/rules/*.md` (Claude 세션에는 저절로 뜨지만 다른 앱에는 뜨지 않는다 · 어느 장인지 = `CLAUDE.md` 맨 아래 표).
 
 ## 근거 논문 (1저자 12-24)
 

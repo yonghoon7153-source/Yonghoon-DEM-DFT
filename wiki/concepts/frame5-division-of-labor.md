@@ -15,6 +15,10 @@ anchored: n-a
 scope: n-a
 ---
 
+> ❄ **2026-08-11 시점의 글** — 그 뒤로 고치지 않았다 (2026-12-24 얼림).  머리의 '확신' 도 그때의 것이다.
+> 지금 상태 = `docs/NOW.md` · 값과 방법 = 근거 지도 `docs/design_basis.md` · 규약 = `CLAUDE.md` 가 앞선다.
+> ↔ 근거 지도 T2 · T2b · D1 — 분업의 틀은 `CLAUDE.md` 의 DEM ↔ MPM 절이 앞선다.  "연화의 불가피성" 은 D1 이 뒤집었다.
+
 # frame[5] — DEM/MPM 분업
 
 ## 정의
