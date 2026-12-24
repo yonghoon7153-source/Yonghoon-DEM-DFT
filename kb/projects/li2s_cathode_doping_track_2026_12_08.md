@@ -263,3 +263,7 @@ evidenceScope: single-source
     규칙을 넣은 도구: 구동기 `tools/doping/li2s_stage0_refs.py` 114/114 (진짜 기록 155 개로 네 잡이 나오는 것까지) · 일부러 깨기 12/12 빨강 · kgy 줄 `tools/doping/li2s_refs_kgy.sh` 60/60 (가짜 kgy · git 2.25.1) · 깨기 6/6 빨강. 결정이 비준돼 있지 않으면 시작 줄이 스스로 멈춘다. G0 도 같은 규칙으로 다시 골라 견준다. 못 본 것: 진짜 kgy 에서 멈춘 폴더를 잇는 것 · 진짜 vc-relax 시간.
     ✅ **사용자 비준 12-24** (*'li2S 관련해서는 권고대로 해주고'*): 부피가 1.5 배 밖으로 간 상을 빼는 규칙 (`D-2026-12-24-li2s-stage0-volume-guard` active). ⏭ kgy 시작 줄 → 같은 폴더에서 이어 돈다 (UMA 는 다시 안 돈다 · vc-relax 넷).
     ⏭ **1 단계 할 일**: 껍질 LP 에 같은 규칙을 넣는다 (`li2s_screen.py` 는 S0-7 이 올라오고 G0 를 판정한 뒤에 고친다 — 지금은 지문이 박혀 있다).
+  · ✅ **12-24 S0-7 끝 · 회수 · G0 판정 = 여섯 기준 모두 통과** (커밋 `ad4bf4feb` · `db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07` · 지문 맞음). 기준상 vc-relax 네 잡이 다 ok 고 GPU 0.63 / 10 시간을 썼다.
+    판정 요약 `db/properties/li2s_cathode_doping_stage0_g0_2026_12_24.json` · 숫자는 `db/raw/li2s_cathode_doping_stage0_2026_12_24/g0/g0_verdict.json` 에만 있다. 판정을 두 번 돌려 같은 파일이 나왔다.
+    쓸 수 있는 말은 하나다: 이 결정과 이 도펀트 셋에서, 고정한 분해 반응 (UMA 가 고른 것) 과 고른 홉 둘에 대해 UMA 와 DFT 가 미리 정한 문턱 안에서 맞는다. 도펀트의 순위는 아직 없다.
+    ⏭ ① **E4** (띠틈 · 고정 점유 nscf 4×4×4 · kgy GPU) → **G1 판정**: Zr 와 Cu/I 의 띠틈이 둘 다 0.10 eV 넘게 넓어지면 새 순위 없이 닫고, 하나만 넓어지면 사용자가 정한다 ② 1 단계 UMA 시간 상한 개정 (사용자 결정) ③ 1 단계.

@@ -1,0 +1,50 @@
+{
+ "schema": "li2s_stage0_summary/v1",
+ "kind": "reading",
+ "record_kind": "reading",
+ "date": "2026-12-24",
+ "citable": false,
+ "status": "✅ G0 여섯 기준 모두 통과 — 0 단계의 DFT 대조가 끝났다 · ⏭ E4 (띠틈) nscf → G1 판정",
+ "track": "Li₂S 양극 도핑 — 1저자 = 재민 · 계산 쪽 결정 = 사용자",
+ "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+ "decision": [
+  "D-2026-12-08-li2s-cathode-doping-screen",
+  "D-2026-12-24-li2s-stage0-volume-guard"
+ ],
+ "무엇을_했나": "기준 도펀트 셋 (Se · Cu/I · Zr) 에서 UMA 와 DFT 가 같은 말을 하는지, 결과를 보기 전에 정한 여섯 기준으로 봤다. 숫자는 원자료에만 둔다.",
+ "기준별_판정": {
+  "1 같은 조성 배치 사이의 상대 에너지": "통과",
+  "2 원자에 걸리는 힘 (전체 · 결함 둘레)": "통과",
+  "3 Zr 두 자리의 낮고 높음": "통과",
+  "4 공공을 떼어 내는 에너지": "통과",
+  "5 분해 반응 에너지의 크기와 네 셀의 순서": "통과",
+  "6 Li 이동 장벽 (Zr · Cu/I 홉 하나씩)": "통과"
+ },
+ "S0-7": {
+  "잡": "기준상 DFT vc-relax 넷 (ZrS₂ mp-1186 · Li₂Se mp-2286 · LiI mp-570935 · Li₃CuS₂ mp-1177695) 다 ok",
+  "GPU_시간": 0.63,
+  "상한_GPU_시간": 10,
+  "부피_규칙으로_뺀_상": "I mp-639751 하나"
+ },
+ "허용_서술_이대로만": [
+  "이 결정과 이 도펀트 셋에서, 고정한 분해 반응 (UMA 가 고른 것) 과 고른 홉 둘에 대해 UMA 와 DFT 가 미리 정한 문턱 안에서 맞는다."
+ ],
+ "⛔_금지_서술": [
+  "'UMA 가 Li₂S 도핑을 정확히 맞춘다' — 도펀트 셋 · 홉 둘에서 문턱을 넘지 않은 것뿐이다",
+  "'어느 도펀트가 좋다' — 0 단계는 방법 대조다. 순위는 1 단계 뒤다",
+  "장벽 · 형성 에너지의 절대값"
+ ],
+ "원자료": {
+  "판정": "db/raw/li2s_cathode_doping_stage0_2026_12_24/g0/g0_verdict.json",
+  "판정_sha256": "4c6be99fd3131c99788a0bb51652a60259f4ba1aeaefca08fcab31d5bf13e17f",
+  "올라온_묶음": "db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07",
+  "묶음_SHA256SUMS_sha256": "32dee26b4dfa9b786749ea209ca6da95be05cb3af6dec15c2e8924a35989c4c1",
+  "커밋": "ad4bf4feb"
+ },
+ "다시_내는_법": "python3 tools/doping/li2s_stage0_refs.py g0 --expect-seal 0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe --raw db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07 (두 번 돌려 같은 파일)",
+ "다음": [
+  "E4: 기준 셀들의 고정 점유 nscf (4×4×4 · Γ 중심) — kgy GPU",
+  "G1: 두 기준 도펀트의 띠틈이 둘 다 0.10 eV 넘게 넓어지면 새 순위 없이 닫고, 하나만 넓어지면 사용자가 정한다. 그 밖이면 1 단계로 간다",
+  "1 단계 (UMA 로 도펀트 훑기) 의 시간 상한은 잰 이완 시간으로 개정 — 사용자 결정"
+ ]
+}

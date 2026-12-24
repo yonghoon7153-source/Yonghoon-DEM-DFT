@@ -2,13 +2,15 @@
 """zn_search.py — Zn 바인더 덩어리 계산 2 단계부터의 **시작 구조 훑기** (카드 3 절 '고르는 규칙' 의 첫 단 · ORCA 에 넣기 전 · 결과 아님).
 
   python3 tools/zn/zn_search.py list [--n 1 2 3 4]                         # 종 이름표 (전하 · 원자 수)
-  python3 tools/zn/zn_search.py run --xtb /절대/xtb --out D (--species 이름… | --n 1 2 3 [--tact first|all]) [--k 120] [--top 24] [--jobs 4]
+  python3 tools/zn/zn_search.py run --xtb /절대/xtb --out D (--species 이름… | --n 1 2 3 [--tact first|all]) [--k 120] [--top 24] [--jobs 4] [--two_step]
   python3 tools/zn/zn_search.py --selftest                                  # rdkit · xtb 없이 도는 검사 (음성 포함)
 
 종마다 하는 일: 난수 시작을 두 묶음 (A · B · 묶음마다 K 개 · 난수 씨앗이 따로) 으로 만들어 GFN2-xTB (물 = COSMO) 로 이완한다 →
   결합이 바뀐 것 (양성자 이동) 을 버린다 → 배위 꼴로 가른다 → 묶음 안에서 겹치는 것을 지운다 → 꼴마다 점수가 낮은 것부터 --top 개를 쓴다 (다음 = r2SCAN-3c 단일점).
   시작 하나 = RDKit ETKDGv3 배좌 하나 (입체 배열이 맞는 것만 · –COOH 의 H 는 셋에 하나꼴로 바깥쪽) + 거기에 난수로 놓은 [Zn(H₂O)₅] 또는 막 닿게 놓은 곧은 I₃⁻.
   점수 = g-xTB (기체) + [GFN2-xTB 의 CPCM-X 물 − GFN2-xTB 기체]. 이완에 쓴 에너지로 줄을 세우지 않는다.
+  --two_step (Zn 착물만): 시작을 다 ALPB 물로 먼저 이완하고, 묶음마다 주 꼴에서 점수가 낮은 서로 다른 구조를 열에 하나 (480 개면 48) 만 골라 COSMO 물로 다시 이완한 뒤 같은 점수로 고른다.
+    넘기는 구조는 늘 COSMO 물에서 이완한 것이다. 맨 토막과 I₃⁻ 종은 이 말이 있어도 한 걸음이다 (ALPB 물이 붙여 버린다 · 아래). 근거: db/raw/zn_start_water_model_2026_12_24.
   왜 이 물 모형 · 이 점수인가 (2026-12-24 시험 · db/raw/zn_start_search_trial_2026_12_24): GFN2-xTB 의 ALPB 물은 I₃⁻ 를 수소에 1.96 Å 까지 · –COO⁻ 를 옆 –COOH 의 탄소에 1.8–2.1 Å 까지 붙인다 (COSMO 는 안 그런다).
     그 에너지로 세운 줄은 바깥쪽을 보는 –COOH 를 하나에 0.16–0.20 eV 씩 불리하게 매긴다 (r2SCAN-3c/SMD 는 0.03–0.04).
 
@@ -47,6 +49,8 @@ ANTI = 1 / 3                                                             # –CO
 SQUEEZE = 2.20                                                           # 결합도 1–3 도 아닌 C · O 둘이 이보다 가까우면 버린다 (ALPB 물이면 –COO⁻ 가 옆 –COOH 의 탄소에 1.8–2.0 Å 까지 붙는다 — COSMO 에서는 안 나왔지만 그물은 둔다)
 CONTACT = {"OH": 2.65, "H": 3.05, "C": 3.70, "O": 3.50}                  # I₃⁻ 를 놓는 거리 (Å): O–H 의 H · 다른 H · C · O (반데르발스 합 근처 · O–H···I 는 수소 결합)
 RELAX = ["--gfn", "2", "--opt", "tight", "--cosmo", "water", "--cycles", "600"]      # 기본 상한 (3N 바퀴쯤 · 219) 으로는 Zn 착물의 시작 960 개 가운데 열여덟이 덜 끝난 채 버려졌다
+RELAX1 = ["--gfn", "2", "--opt", "tight", "--alpb", "water", "--cycles", "600"]      # --two_step 의 첫 걸음 — COSMO 보다 아홉 배쯤 빠르다 (사슬 3 의 Zn 착물 하나에 7 초 대 66 초)
+ONE_IN = 10                                                              # --two_step: 첫 걸음에서 이 가운데 하나만 COSMO 로 다시 이완한다
 AGAIN = ("✗ 이완 실패", "✗ 점수를 못 냄")                                # 기계 탓일 수도 있는 까닭 — 이어 돌릴 때 한 번 더 해 본다
 SCORE = [(1, ["--gxtb"]), (1, ["--gfn", "2", "--cpcmx", "water"]), (-1, ["--gfn", "2"])]      # 부호 · 단일점 — 더한 것이 점수
 
@@ -250,9 +254,9 @@ def call(xtb, atoms, chrg, args, timeout=7200):
         shutil.rmtree(d, ignore_errors=True)
 
 
-def relax(xtb, atoms, chrg):
-    """GFN2-xTB 이완 → (구조, 에너지, 판). 끝까지 안 갔으면 None."""
-    r = call(xtb, atoms, chrg, RELAX)
+def relax(xtb, atoms, chrg, how=None):
+    """GFN2-xTB 이완 (how 가 없으면 RELAX) → (구조, 에너지, 판). 끝까지 안 갔으면 None."""
+    r = call(xtb, atoms, chrg, how or RELAX)
     if not r or r[2] is None or "GEOMETRY OPTIMIZATION CONVERGED" not in r[1]:
         return None
     v = re.search(r"xtb version (\S+ \([0-9a-f]+\))", r[1])      # 'compiled by …' (만든 기계 이름) 은 안 적는다
@@ -266,14 +270,15 @@ def score(xtb, atoms, chrg):
 
 
 def _one(job):
-    """시작 하나를 만들어 이완하고 점수를 낸다."""
-    xtb, sp, batch, k = job
+    """시작 하나를 만들어 (a 가 있으면 그 구조에서 — 둘째 걸음) 이완하고 점수를 낸다."""
+    xtb, sp, how, (batch, k, a) = job
     seed = seed_of(sp["name"], batch, k)
     out = {"batch": batch, "k": k, "e": None, "s": None, "atoms": None, "ver": ""}
     try:
-        a, rng = rd_ligand(sp, seed), random.Random(seed + 1)
-        a = put_zn(a, rng) if sp["kind"] == "ZnL" else put_i3(a, rng) if sp["kind"] == "I3L" else a
-        r = relax(xtb, a, sp["q"])
+        if a is None:
+            a, rng = rd_ligand(sp, seed), random.Random(seed + 1)
+            a = put_zn(a, rng) if sp["kind"] == "ZnL" else put_i3(a, rng) if sp["kind"] == "I3L" else a
+        r = relax(xtb, a, sp["q"], how)
         st = state_of(sp["kind"], a, r[0] if r else None)
         if r:
             out.update(e=r[1], atoms=r[0], ver=r[2])
@@ -285,9 +290,9 @@ def _one(job):
     return dict(out, state=st)
 
 
-def relaxed(xtb, d, sp, k, pool):
-    """묶음마다 k 개의 줄. 끝난 시작은 d/ROWS.jsonl 에 쌓아 두고, 끊겼다 다시 부르면 (또는 k 를 늘리면) 남은 것과 AGAIN 만 한다 — 설정이 다르면 거부한다."""
-    f, L, have, cfg = os.path.join(d, "ROWS.jsonl"), [], {}, {"종": sp["name"], "이완": RELAX, "점수": SCORE, "xtb": hashlib.sha256(open(xtb, "rb").read()).hexdigest()}
+def relaxed(xtb, f, sp, todo, pool, how=RELAX):
+    """todo = [(묶음, 번호, 앞 걸음의 구조 | None)] 의 줄. 끝난 시작은 기록 f 에 쌓아 두고, 끊겼다 다시 부르면 (또는 todo 가 늘면) 남은 것과 AGAIN 만 한다 — 설정이 다르면 거부한다."""
+    L, have, cfg = [], {}, {"종": sp["name"], "이완": how, "점수": SCORE, "xtb": hashlib.sha256(open(xtb, "rb").read()).hexdigest()}
     cfg = json.loads(json.dumps(cfg))
     if os.path.exists(f):
         L = open(f, encoding="utf-8").read().split("\n")[:-1]      # 끊긴 마지막 줄 (줄바꿈이 없다) 은 버린다
@@ -301,14 +306,25 @@ def relaxed(xtb, d, sp, k, pool):
             g.seek(0, 2)
         else:
             g.write(json.dumps(cfg, ensure_ascii=False) + "\n")
-        for r in pool.imap_unordered(_one, [(xtb, sp, b, i) for b in "AB" for i in range(k) if (b, i) not in have], chunksize=1):
+        for r in pool.imap_unordered(_one, [(xtb, sp, how, t) for t in todo if t[:2] not in have], chunksize=1):
             g.write(json.dumps(r, ensure_ascii=False) + "\n")
             g.flush()
             have[r["batch"], r["k"]] = r
-    return [have[b, i] for b in "AB" for i in range(k)]
+    return [have[t[:2]] for t in todo]
 
 
-def write(out, sp, rows, picks, k, top, extra):
+def search(xtb, d, sp, k, pool, two):
+    """묶음마다 k 개를 이완한 줄 → (모든 시작의 줄, 고를 줄). 두 걸음이면 고를 줄은 COSMO 로 다시 이완한 것뿐이다."""
+    todo = [(b, i, None) for b in "AB" for i in range(k)]
+    if not two:
+        rows = relaxed(xtb, os.path.join(d, "ROWS.jsonl"), sp, todo, pool)
+        return rows, rows
+    rows = relaxed(xtb, os.path.join(d, "ROWS_1.jsonl"), sp, todo, pool, RELAX1)
+    low = [(p["batch"], p["k"], p["atoms"]) for p in choose(rows, max(1, k // ONE_IN)) if p["state"] == MAIN[sp["kind"]]]
+    return rows, relaxed(xtb, os.path.join(d, "ROWS_2.jsonl"), sp, low, pool)
+
+
+def write(out, sp, rows, picks, k, top, extra, again=None):
     d = os.path.join(out, sp["name"]); os.makedirs(d, exist_ok=True)
     files = {}
     for p in picks:
@@ -318,31 +334,35 @@ def write(out, sp, rows, picks, k, top, extra):
         txt = xyz_text(p["atoms"], f"{sp['name']} start, {p['state']}, batch {p['batch']} rank {p['rank']}, relaxed with GFN2-xTB COSMO water, ranked by g-xTB + CPCM-X (rank only)")
         open(os.path.join(d, fn), "w", encoding="ascii").write(txt)
         files[p["tag"] + "|" + p["state"]] = {"file": fn, "sha256": hashlib.sha256(txt.encode()).hexdigest()}
+    two = {(r["batch"], r["k"]): r for r in again or ()}
     doc = {"종": sp["name"], "전하": sp["q"], "스핀_다중도": 1, "원자수": n_atoms(sp), "K_묶음마다": k, "묶음마다_쓴_수": top, "주_꼴": MAIN[sp["kind"]],
            "순위의_뜻": "xTB 순위 — g-xTB 기체 + GFN2-xTB 의 CPCM-X 물 (GFN2-xTB · COSMO 물로 이완한 구조에서)",
            "시작": [{"묶음": r["batch"], "번호": r["k"], "씨앗": seed_of(sp["name"], r["batch"], r["k"]), "이완_뒤": r["state"],
-                    **({"겹침": True} if r.get("겹침") else {})} for r in sorted(rows, key=lambda r: (r["batch"], r["k"]))],
+                    **({"겹침": True} if r.get("겹침") else {}),
+                    **({"COSMO_뒤": two[r["batch"], r["k"]]["state"], **({"COSMO_겹침": True} if two[r["batch"], r["k"]].get("겹침") else {})} if (r["batch"], r["k"]) in two else {})}
+                   for r in sorted(rows, key=lambda r: (r["batch"], r["k"]))],
            "고른_것": [{"이름표": p["tag"], "꼴": p["state"], "묶음_순위": p["rank"], "번호": p["k"], "같은_구조": p["same_as"], **files.get(p["tag"] + "|" + p["state"], {})} for p in picks],
            "_설명": "시작 구조의 출처 — 결과가 아니다. xTB 는 이완 · 순위에만 썼고 에너지는 적지 않는다. '같은_구조' 는 A 에서 이미 쓴 구조라 DFT 를 다시 안 한다.",
+           **({"두_걸음": f"시작을 다 ALPB 물로 이완 → 묶음마다 주 꼴에서 점수가 낮은 서로 다른 구조를 많아야 {max(1, k // ONE_IN)} 개 골라 COSMO 물로 다시 이완 ('COSMO_뒤' 가 있는 시작) → 그 가운데서 고른다"} if again is not None else {}),
            "_도구": "tools/zn/zn_search.py", **extra}
     open(os.path.join(d, "SEARCH.json"), "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return doc
 
 
-def run(xtb, out, todo, k, top, jobs, extra=None):
+def run(xtb, out, todo, k, top, jobs, extra=None, two_step=False):
     bad = []
     ctx = multiprocessing.get_context("spawn" if sys.platform == "win32" else "fork")
     with ctx.Pool(jobs) as pool:
         for name in todo:
-            sp = parse_name(name)
+            sp = parse_name(name); two = two_step and sp["kind"] == "ZnL"
             os.makedirs(os.path.join(out, name), exist_ok=True)
-            rows = relaxed(xtb, os.path.join(out, name), sp, k, pool)
-            picks = choose(rows, top)
+            rows, last = search(xtb, os.path.join(out, name), sp, k, pool, two)
+            picks = choose(last, top)
             ver = next((r["ver"] for r in rows if r["ver"]), "")
-            write(out, sp, rows, picks, k, top, dict(extra or {}, xtb=ver))
+            write(out, sp, rows, picks, k, top, dict(extra or {}, xtb=ver), last if two else None)
             cnt = {}
-            for r in rows:
-                cnt[r["state"]] = cnt.get(r["state"], 0) + 1
+            for c in [r["state"] for r in rows] + ["COSMO 로 다시 " + r["state"] for r in (last if two else [])]:
+                cnt[c] = cnt.get(c, 0) + 1
             main_b = {b: sum(1 for p in picks if p["batch"] == b and p["state"] == MAIN[sp["kind"]]) for b in "AB"}
             print(f"  {name:16s} {n_atoms(sp):3d} 원자 전하 {sp['q']:+d} · 주 꼴 고른 것 A {main_b['A']} · B {main_b['B']} · "
                   + " · ".join(f"{a} {c}" for a, c in sorted(cnt.items())), flush=True)
@@ -461,7 +481,31 @@ def selftest():
             and [g["번호"] for g in d["시작"] if g.get("겹침")] == [0], "쓰기: A 와 같은 B 의 구조는 파일을 또 쓰지 않고 A2 를 가리킨다 · 겹친 시작을 기록한다")
     mix = [dict(batch="A", k=0, state="cn5_l1", e=-9.0, s=-9.0, atoms=w_out), dict(batch="A", k=1, state="cn6_l1", e=-1.0, s=-1.0, atoms=z)]
     chk([(x["state"], x["rank"]) for x in choose(mix, 4)] == [("cn5_l1", 1), ("cn6_l1", 1)], "배위 꼴이 다르면 따로 순위를 매긴다 (낮은 cn5 가 cn6 을 밀어내지 않는다)")
-    # ⑥ 가짜 xtb 로 끝까지
+    # ⑥ 두 걸음 — 지어낸 줄로 무엇을 다시 이완하는지 본다
+    seen = []
+    class Made:                                         # _one 대신 정한 줄을 내는 가짜 일꾼
+        def imap_unordered(self, f, jobs, chunksize):
+            for _, sp_, how, (b_, k_, a_) in jobs:
+                seen.append((how, b_, k_, a_))
+                first = {0: ("cn6_l1", -5.0, z), 3: ("cn5_l1", -9.0, w_out), 5: ("cn6_l1", -8.0, z), 6: ("cn6_l1", -7.9, z), 9: ("cn6_l1", -7.0, z)}.get(k_, ("cn6_l1", -1.0 - 0.01 * k_, z))
+                st_, s_, at_ = first if a_ is None else ("✗ 양성자 이동", None, a_) if (b_, k_) == ("A", 5) else ("cn6_l1", {0: -5.0, 5: -6.0, 9: -6.5}.get(k_, -1.0), a_)
+                yield {"batch": b_, "k": k_, "state": st_, "e": -100.0 - (5 if k_ == 6 else k_), "s": s_, "atoms": at_, "ver": "v"}
+    with tempfile.TemporaryDirectory() as t:
+        x = os.path.join(t, "xtb"); open(x, "w").write("x")
+        r1, r2 = search(x, t, parse_name("zn_paa1_m"), 30, Made(), True)
+        one, two_ = seen[:60], seen[60:]
+        chk(len(r1) == 60 and all(h == RELAX1 and a_ is None for h, _, _, a_ in one) and [(b_, k_) for _, b_, k_, _ in two_] == [(b_, k_) for b_ in "AB" for k_ in (5, 9, 0)] and all(h == RELAX and a_ is not None for h, _, _, a_ in two_),
+            "두 걸음: 서른 개를 다 ALPB 로 · 묶음마다 점수가 낮은 서로 다른 셋만 (겹친 6 은 건너뛴다) 그 구조에서 COSMO 로 다시 · ⛔음성: 점수가 제일 낮아도 다섯 배위면 안 고른다")
+        pk = choose(r2, 24); d = write(t, parse_name("zn_paa1_m"), r1, pk, 30, 24, {}, r2)
+        chk([(x_["tag"], x_["k"]) for x_ in pk] == [("A1", 9), ("A2", 0), ("B1", 9), ("B2", 5), ("B3", 0)] and "많아야 3 개" in d["두_걸음"]
+            and {(g["묶음"], g["번호"]): g["COSMO_뒤"] for g in d["시작"] if "COSMO_뒤" in g} == {(b_, k_): "✗ 양성자 이동" if (b_, k_) == ("A", 5) else "cn6_l1" for b_ in "AB" for k_ in (0, 5, 9)},
+            "두 걸음: 고르는 것은 COSMO 로 다시 이완한 것 가운데서만 · 두 걸음의 꼴을 다 적는다 · ⛔음성: 다시 이완하다 양성자가 옮겨 가면 안 고른다")
+        n0 = len(seen); search(x, t, parse_name("zn_paa1_m"), 30, Made(), True); n1 = len(seen)
+        os.truncate(os.path.join(t, "ROWS_2.jsonl"), os.path.getsize(os.path.join(t, "ROWS_2.jsonl")) - 5); search(x, t, parse_name("zn_paa1_m"), 30, Made(), True)
+        chk(n1 == n0 and [(b_, k_) for _, b_, k_, _ in seen[n1:]] == [("B", 0)], "두 걸음 이어 돌리기: 끝난 것은 다시 안 한다 · 둘째 걸음에서 끊긴 하나만 다시 한다")
+        n1 = len(seen); search(x, t, parse_name("zn_paa1_m"), 60, Made(), True)
+        chk(len(seen) - n1 == 60 + 6 and all(a_ is None for *_, a_ in seen[n1:n1 + 60]) and len(search(x, t, parse_name("zn_paa1_m"), 60, Made(), True)[1]) == 12, "두 걸음에서 시작 수를 두 배로: 늘어난 것만 새로 이완하고 여섯씩 다시 이완한다")
+    # ⑦ 가짜 xtb 로 끝까지
     global rd_ligand
     keep = rd_ligand
     try:
@@ -506,6 +550,17 @@ def selftest():
             chk(rc == 0 and len(open(x + ".log").read().splitlines()) == 8 and json.load(open(os.path.join(o, "zn_paa1_m", "SEARCH.json"), encoding="utf-8"))["K_묶음마다"] == 4, "시작 수를 늘리면 늘어난 둘만 새로 한다")
             y = x + "b"; open(y, "w").write(open(x).read() + "# 다른 판\n"); os.chmod(y, 0o755)
             chk(refuses(lambda: run(y, o, ["zn_paa1_m"], 4, 2, 1)), "⛔음성: 다른 xtb 로 만든 기록은 잇지 않는다")
+            open(x + ".log", "w").close()
+            rc = run(x, o + "2", ["zn_paa1_m", "paa1_m", "i3_paa1_m"], 10, 2, 2, two_step=True)
+            tail = [(int(c.split()[0]), c.split("--norestart ", 1)[1]) for c in open(x + ".log").read().splitlines()]
+            how = lambda n_, w_: sum(a_ == n_ and w_ in c for a_, c in tail)
+            d = json.load(open(os.path.join(o + "2", "zn_paa1_m", "SEARCH.json"), encoding="utf-8")); g0 = d["고른_것"][0]
+            r1, r2 = ({(r_["batch"], r_["k"]): r_ for r_ in map(json.loads, open(os.path.join(o + "2", "zn_paa1_m", f_), encoding="utf-8").read().splitlines()[1:])} for f_ in ("ROWS_1.jsonl", "ROWS_2.jsonl"))
+            moved_ = [round(q_[1][0] - p_[1][0], 6) for r_ in r2.values() for p_, q_ in zip(r1[r_["batch"], r_["k"]]["atoms"], r_["atoms"])]
+            chk(rc == 0 and [how(29, w_) for w_ in ("--alpb", "--cosmo", "--gxtb")] == [20, 2, 22] and [how(n_, "--alpb") for n_ in (13, 16)] == [0, 0] and [how(n_, "--cosmo") for n_ in (13, 16)] == [20, 20]
+                and set(moved_) == {0.5} and [g["묶음_순위"] for g in d["고른_것"]] == [1, 1] and dist(read_xyz(os.path.join(o + "2", "zn_paa1_m", g0["file"]))[0][1], r2["A", g0["번호"]]["atoms"][0][1]) < 1e-5
+                and "두_걸음" in d and "두_걸음" not in json.load(open(os.path.join(o + "2", "paa1_m", "SEARCH.json"), encoding="utf-8")),
+                "두 걸음 끝까지: Zn 착물 스물은 ALPB · 둘만 COSMO 로 다시 (앞 걸음의 구조에서) · 맨 토막과 I₃⁻ 종은 그대로 COSMO 한 걸음")
             for mode, why in (("fail", "✗ 이완 실패"), ("short", "✗ 이완 실패"), ("noscore", "✗ 점수를 못 냄")):
                 os.environ["FAKE_XTB"] = mode
                 rc = run(x, o + mode, ["paa1_m"], 2, 2, 1)
@@ -520,7 +575,19 @@ def selftest():
     finally:
         rd_ligand = keep
         os.environ.pop("FAKE_XTB", None)
-    # ⑦ RDKit 이 있으면 — 배열을 다른 길 (CIP R/S) 로 확인 · 가운데 단위 · 원자 차례
+    # ⑧ 명령줄 → run
+    real, argv, rdk, got = globals()["run"], sys.argv, sys.modules.get("rdkit"), []
+    try:
+        globals()["run"] = lambda *a_: got.append(a_) or 0
+        sys.modules["rdkit"] = type(sys)("rdkit"); sys.modules["rdkit"].__version__ = "0"
+        for more in ([], ["--two_step"]):
+            sys.argv = ["zn_search.py", "run", "--xtb", "x", "--out", "o", "--species", "zn_paa1_m", "--k", "480"] + more
+            main()
+    finally:
+        globals()["run"] = real; sys.argv = argv
+        sys.modules.pop("rdkit") if rdk is None else sys.modules.update(rdkit=rdk)
+    chk([a_[-1] for a_ in got] == [False, True] and all(a_[2:6] == (["zn_paa1_m"], 480, 24, 2) for a_ in got), "명령줄: --two_step 을 준 때만 두 걸음 · 종 · 시작 수 · 넘길 수가 그대로 간다")
+    # ⑨ RDKit 이 있으면 — 배열을 다른 길 (CIP R/S) 로 확인 · 가운데 단위 · 원자 차례
     try:
         from rdkit import Chem
         from rdkit.Geometry import Point3D
@@ -577,6 +644,7 @@ def main():
     ap.add_argument("--xtb"); ap.add_argument("--out"); ap.add_argument("--species", nargs="*")
     ap.add_argument("--n", nargs="*", type=int, choices=[1, 2, 3, 4]); ap.add_argument("--tact", choices=["first", "all"], default="all")
     ap.add_argument("--k", type=int, default=120); ap.add_argument("--top", type=int, default=24, help="묶음마다 쓸 수 (꼴마다)"); ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--two_step", action="store_true", help="Zn 착물만: ALPB 물로 다 이완하고 낮은 것 열에 하나만 COSMO 물로 다시")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -594,7 +662,7 @@ def main():
     for x in todo:
         parse_name(x)
     from rdkit import __version__ as rdv
-    return run(os.path.abspath(a.xtb), os.path.abspath(a.out), todo, a.k, a.top, a.jobs, {"rdkit": rdv})
+    return run(os.path.abspath(a.xtb), os.path.abspath(a.out), todo, a.k, a.top, a.jobs, {"rdkit": rdv}, a.two_step)
 
 
 if __name__ == "__main__":

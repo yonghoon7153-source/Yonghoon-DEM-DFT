@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · 
 date: 2026-12-23
 updated: 2026-12-24
 tags: [li2s-cathode, li2s-doping, stage0, s0-6, s0-7, paste-blocks, kgy, uma, qe, gpu, vc-relax, e1, g0]
-status: ⏸ S0-6 (UMA) 끝 · 12-24 09:06 고르기에서 멈춤 (벌어진 요오드 상이 이김 · DFT 0 시간 · 기록 올라옴) → ✅ 부피 규칙 사용자 비준 12-24 (D-2026-12-24-li2s-stage0-volume-guard · 원장에 비준돼 있어야 시작해요) · 봉인 0ddb3b2d… · 계획 e41be446… 그대로 · 상한 vc-relax 10 GPU-h · ⏭ 사용자가 kgy 에 시작 줄 한 번 (고르기 → vc-relax 넷)
+status: ✅ 끝 — S0-7 회수 · G0 여섯 기준 모두 통과 (12-24 오후 · ad4bf4feb) · 이 줄들은 더 붙이지 않아요 · 앞의 기록 — ⏸ S0-6 (UMA) 끝 · 12-24 09:06 고르기에서 멈춤 (벌어진 요오드 상이 이김 · DFT 0 시간 · 기록 올라옴) → ✅ 부피 규칙 사용자 비준 12-24 (D-2026-12-24-li2s-stage0-volume-guard · 원장에 비준돼 있어야 시작해요) · 봉인 0ddb3b2d… · 계획 e41be446… 그대로 · 상한 vc-relax 10 GPU-h · ⏭ 사용자가 kgy 에 시작 줄 한 번 (고르기 → vc-relax 넷)
 confidence: medium
 verificationStatus: unverified
 explored: false
