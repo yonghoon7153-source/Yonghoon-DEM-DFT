@@ -15,12 +15,15 @@
   python3 tools/doping/li2s_stage0_refs.py g0          --expect-seal <봉인> --raw <회수 폴더> [--out F]                    (회수 뒤 · 저장소에서 · 판정)
   python3 tools/doping/li2s_stage0_refs.py g0          --expect-seal <봉인> --structure                                    (계산 전 · 묶음 꼴만 · 값 안 봄)
 
-하는 일 (정한 것은 카드 · 봉인 · 블록 노트 '결과 전 기준' — 여기서 새로 정하지 않는다):
+하는 일 (정한 것은 카드 · 봉인 · 결정 원장 · 블록 노트 '결과 전 기준' — 여기서 새로 정하지 않는다):
   · 원자료 넷 (S0 · S0-4 · S0-5 · MP 껍질) 은 SHA256SUMS 의 sha256 을 이 파일에 박아 두고 읽는 파일마다 다시 센다.
   · UMA 기준상 = 봉인 껍질의 상 전부 (원소 계 셋) · MP 구조에서 시작 · FIRE fmax 0.05 · 1500 걸음 · 셀 필터 (li2s_screen.uma_relax).
   · Li₂S 의 UMA 값은 봉인 host.uma 프리미티브 (도핑 셀과 같은 격자 — α ≈ 25 라 1 meV/화학식이 묶음당 25 meV 가 된다).
   · 껍질 LP = tools/cascade/dissolution_energy.py shell_lp (꼭짓점 전수) · 화학식마다 가장 낮은 상만 넣는다 (최솟값은 그대로) · scipy linprog 로 한 번 더.
   · 미수렴 상은 '본 것 중 낮은 에너지 − 20 meV/원자' 로 LP 를 다시 풀어 이긴 상이 그대로면 적고 넘어가고, 바뀌면 멈춘다.
+  · 부피 규칙 (VOL_GUARD · 결정 D-2026-12-24-li2s-stage0-volume-guard): UMA 이완 뒤 부피가 MP 부피의 1/1.5–1.5 배 밖이면 MP 구조를 잃은 상으로 보고 LP 에서 뺀다
+    (미수렴 상도 · 뺀 상은 이름과 부피 비로 남긴다 · 반형석 Li₂S 가 그러면 빼지 않고 멈춘다). ⚠ '결과 전 기준' 이 아니다 — 12-24 첫 고르기에서 이긴 상의 이름을 본 뒤,
+    DFT vc-relax 를 하나도 돌리기 전에 정했다 (사슬끼리 멀어진 요오드 I__mp-639751 이 이겨서 멈췄다). g0 도 같은 규칙으로 다시 고른다.
   · vc-relax 입력 = build_neb_inputs.neutral_cell_inputs 'relax' 글에서 calculation 한 줄을 바꾸고 &CELL 을 붙인 것 (숫자의 두 번째 사본을 안 둔다) ·
     후보 상 전부의 입력을 미리 렌더해 계획 해시에 넣는다 (결과를 보고 입력을 바꾸지 못한다).
 
@@ -28,7 +31,7 @@
   · 에너지 값을 화면에 찍지 않는다 — 값은 기록 파일에만 있다 (이긴 상 이름은 찍는다).
   · 기준상이 진짜 바닥상태인지 모른다 — MP 껍질 (창 0.10 eV/atom + 관측 최저) 안에서만 찾는다 · DFT 는 UMA 가 고른 상만 계산하므로
     G0 ⑤ 는 '고정한 분해 반응에 대한 방법 간 일치' 까지만 말한다 (카드 12-11 문구).
-  · UMA 이완이 MP 구조와 다른 상으로 무너졌는지 판정하지 않는다 (부피 비만 기록).
+  · UMA 이완이 MP 구조를 지켰는지는 부피 비로만 본다 (부피 규칙) — 부피가 비슷한 채 다른 구조로 바뀐 것은 못 잡고, 뺀 상의 에너지가 정말 틀렸는지도 모른다.
   · 끊긴 vc-relax 를 이어 돌리지 않는다 — 처음부터 다시 돈다 (작은 셀이라 짧다).
   · pw.x 를 돌리지 않고 GPU 가 비었는지 보지 않는다 (러너 run_li2s_stage0_kgy.sh MODE=S06 의 몫).
   · selftest 는 장난감 계산기 · 가짜 QE 출력 위에서 돈다 — 실제 UMA · QE 수치 · 시간 · 메모리는 못 본다.
@@ -73,6 +76,7 @@ SRC = {
 LI2S_DFT = ('db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out',
             '0bcb294b19b23c240c1b1a881277cee52d50d843493ac92b0b20388a1ff1f18e')   # DFT Li₂S = 10-09 vc-relax 의 마지막 SCF (카드 §4 G3)
 LI2S_ID, LI2S = 'mp-1153', 'Li2S'
+RAW_STOPPED = 'db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067'      # 12-24 고르기에서 멈춘 회수 폴더 (부피 규칙의 계기 · 시험이 되짚는다)
 
 # ---------------------------------------------------------------- 결과 전 기준 (블록 노트와 같은 수)
 KEYS = ('Se', 'CuI', 'Zr8c', 'Zr4b')                       # E1 을 재는 도핑 셀 넷 (카드 §4 G0 ⑤)
@@ -82,6 +86,8 @@ FAIL_MARGIN_EV_ATOM = 0.020                                # 미수렴 상의 �
 NEAR_TIE_EV = 0.020                                        # 이 안의 다른 분해는 '거의 같은 분해' 로 기록 (eV/묶음)
 LP_TOL_EV = 1e-6                                           # 꼭짓점 전수 ↔ linprog
 MAX_WINNERS, MAX_NAT, MAX_NELEC = 6, 81, 400               # 이긴 상 (Li₂S 빼고) 수 · 원자 · 전자 — 넘으면 멈춤 (사용자 결정)
+# 부피 규칙만 결과 전 기준이 아니다 — UMA 로 이긴 상의 이름을 본 뒤 · DFT 를 돌리기 전에 정했다 (원장에서 비준돼 있어야 kgy 줄이 시작한다 · 계획 해시 밖이라 pick.json 에 적는다)
+VOL_GUARD = {'decision': 'D-2026-12-24-li2s-stage0-volume-guard', 'limits': (1 / 1.5, 1.5)}   # UMA 이완 뒤 부피 ÷ MP 부피의 아래 · 위 끝 (끝은 안쪽)
 P_FINAL_KBAR = 5.0                                         # vc-relax 끝 SCF 의 |P| 상한
 TS_FLAG_EV = 0.010                                         # 번짐 항 −TS 가 묶음당 이만큼 넘으면 표지
 FINAL_MARK = 'Final scf calculation at the relaxed structure.'
@@ -533,9 +539,18 @@ def _names(dec):
     return sorted(w['name'] for w in dec)
 
 
+def volume_dropped(recs):
+    """부피 규칙이 LP 에서 빼는 상 → {id: 부피 비} (미수렴 상도). 반형석 Li₂S 가 벗어나면 빼지 않고 Stop."""
+    lo, hi = VOL_GUARD['limits']
+    out = {r['material_id']: r['volume_ratio'] for r in recs.values() if r['kind'] == 'phase' and not lo <= r['volume_ratio'] <= hi}
+    if LI2S_ID in out:
+        raise Stop(f'반형석 Li₂S ({LI2S_ID}) 의 부피 비 {out[LI2S_ID]:.2f} 가 부피 규칙 {lo:.2f}–{hi:.2f} 밖이다 — 호스트는 빼지 않고 멈춘다 (사용자 결정)')
+    return out
+
+
 def lp_phases(src, plan, recs, lower=False):
-    """원소 계마다 LP 에 넣을 상 (eV/화학식). lower=True 면 미수렴 상을 아래 한계 (본 것 중 낮은 값 − 20 meV/원자) 로 넣는다."""
-    host = recs['host:' + LI2S]['energy']['value']
+    """원소 계마다 LP 에 넣을 상 (eV/화학식) — 부피 규칙이 뺀 상은 안 넣는다. lower=True 면 미수렴 상을 아래 한계 (본 것 중 낮은 값 − 20 meV/원자) 로 넣는다."""
+    host, gone = recs['host:' + LI2S]['energy']['value'], volume_dropped(recs)
     out = {}
     for cs, ids in plan['phases_of'].items():
         ph = []
@@ -543,6 +558,8 @@ def lp_phases(src, plan, recs, lower=False):
             p, r = src.phases[pid], recs['phase:' + pid]
             if pid == LI2S_ID:
                 ph.append({'name': LI2S + '__host_uma', 'formula': LI2S, 'counts': p['counts'], 'energy': host, 'material_id': pid})
+                continue
+            if pid in gone:
                 continue
             if r['state'] == 'ok':
                 e = r['energy']['value'] / p['n_fu']
@@ -604,8 +621,18 @@ def make_pick(ctx, src, meta, plan, recs):
         jobs.append(dict(job_names(pid), kind='vcrelax', bin='pw', input='vcrelax.in', out='vcrelax.out', material_id=pid, name=p['name'],
                          formula=p['formula'], n_fu=p['n_fu'], nat=p['nat'], nelec=inp['nelec'], kpts=inp['kpts'], input_sha256=inp['input_sha256'],
                          alpha_max=win[pid]['alpha_max'], used_by=win[pid]['keys']))
+    gone = volume_dropped(recs)
     return {'schema': SCHEMA['pick'], 'manifest_sha256': ctx['seal'], 'plan_sha256': meta['plan_sha256'], 'tool': TOOL_SHA16,
-            'uma_records_sha256': canon_sha([recs[t] for t in sorted(recs)]), 'failed_phases': failed, 'lp': lps, 'jobs': jobs}
+            'uma_records_sha256': canon_sha([recs[t] for t in sorted(recs)]), 'failed_phases': failed,
+            'volume_guard': {'decision': VOL_GUARD['decision'], 'limits': list(VOL_GUARD['limits']),
+                             'dropped': [{'name': src.phases[i]['name'], 'material_id': i, 'volume_ratio': gone[i]} for i in sorted(gone)]},
+            'lp': lps, 'jobs': jobs}
+
+
+def _pick_names(pk):
+    """기계가 달라도 같아야 하는 것 — UMA 기록 지문 · 이긴 상 · 뺀 상 · 미수렴 상 · 잡 입력 지문 (소수 끝자리는 안 본다)."""
+    return (pk['uma_records_sha256'], {k: _names(v['winner']) for k, v in pk['lp'].items()}, _names(pk['volume_guard']['dropped']),
+            pk['failed_phases'], [(j['job'], j['input_sha256']) for j in pk['jobs']])
 
 
 def write_pick(ctx, src, meta, plan, R, log=print):
@@ -627,9 +654,11 @@ def write_pick(ctx, src, meta, plan, R, log=print):
             fh.write(txt)
     D._write_json(pp + '.tmp', pk)
     os.replace(pp + '.tmp', pp)
+    gone, (lo, hi) = ', '.join(f"{d['name']} ({d['volume_ratio']:.2f})" for d in pk['volume_guard']['dropped']), VOL_GUARD['limits']
     with open(os.path.join(R, 'pick.txt'), 'w', encoding='utf-8') as fh:
-        fh.write(f"JOBS={len(pk['jobs'])}\nJOB_LIST={' '.join(j['job'] for j in pk['jobs'])}\nFAILED={len(pk['failed_phases'])}\n")
+        fh.write(f"JOBS={len(pk['jobs'])}\nJOB_LIST={' '.join(j['job'] for j in pk['jobs'])}\nFAILED={len(pk['failed_phases'])}\nDROPPED={gone}\n")
         fh.writelines(f"LP_{k}={' + '.join(_names(v['winner']))}\n" for k, v in pk['lp'].items())
+    log(f"  부피 규칙 (이완 뒤 부피 ÷ MP 부피가 {lo:.2f}–{hi:.2f} 밖이면 뺀다 · {VOL_GUARD['decision']}) — 뺀 상 {gone or '없음'}")
     for k, v in pk['lp'].items():
         log(f"  {k}: 이긴 분해 {' + '.join(_names(v['winner']))} · 꼭짓점 {v['n_vertices']} · {1000 * NEAR_TIE_EV:g} meV 안의 다른 분해 {len(v['near_ties'])}")
     log(f"  vc-relax {len(pk['jobs'])} 잡 — " + (' · '.join(f"{j['name']} ({j['nat']} 원자 · k {'×'.join(map(str, j['kpts']))})" for j in pk['jobs']) or '없음')
@@ -641,6 +670,8 @@ def load_pick(ctx, meta, plan, R):
     pk = D._read_json(os.path.join(R, 'pick.json'))
     if pk.get('schema') != SCHEMA['pick'] or pk.get('manifest_sha256') != ctx['seal'] or pk.get('plan_sha256') != meta['plan_sha256']:
         raise Stop('pick.json 이 다른 봉인 · 계획의 것이다')
+    if {k: (pk.get('volume_guard') or {}).get(k) for k in VOL_GUARD} != {'decision': VOL_GUARD['decision'], 'limits': list(VOL_GUARD['limits'])}:
+        raise Stop('pick.json 이 다른 부피 규칙으로 (또는 규칙 없이) 고른 것이다 — 섞지 않는다')
     for j in pk['jobs']:
         if j['input_sha256'] != plan['dft_inputs'][j['material_id']].get('input_sha256'):
             raise Stop(f"{j['job']}: 고른 입력 지문이 계획과 다르다")
@@ -764,7 +795,7 @@ def collect(ctx, src, meta, plan, R, log=print):
     rows = {role: r for t, r in recs.items() if r['kind'] == 'reverse' for role in r['roles']}
     D._write_json(os.path.join(tmp, 'reverse_uma.json'), dict(head, rows={role: {k: rows[role][k] for k in ('geometry_hash', 'energy', 'F_uma', 'unit_forces')}
                                                                              for role, _, _ in REVERSE}))
-    D._write_json(os.path.join(tmp, 'refs_uma.json'), dict(head, lp=pk['lp'], failed_phases=pk['failed_phases'], host=recs['host:' + LI2S]['energy'],
+    D._write_json(os.path.join(tmp, 'refs_uma.json'), dict(head, lp=pk['lp'], failed_phases=pk['failed_phases'], volume_guard=pk['volume_guard'], host=recs['host:' + LI2S]['energy'],
                                                            phases={r['material_id']: {k: r[k] for k in ('formula', 'n_fu', 'nat', 'state', 'energy', 'start_eV',
                                                                                                          'n_steps', 'fmax_final', 'volume_ratio')}
                                                                    for r in recs.values() if r['kind'] == 'phase'}))
@@ -800,7 +831,8 @@ def verdict(R):
         st[r['state']] = st.get(r['state'], 0) + 1
     nj = kv.get('JOBS')
     core = f"UMA {n_lines('uma/*.jsonl')}/{kv.get('TASKS', '?')} · 미수렴 상 {kv.get('FAILED', '—')} · vc-relax ok {st.get('ok', 0)}/{nj or '—'}" \
-           + (f" · 실패 {st['failed']}" if st.get('failed') else '') + (f" · 표지 {st['flagged']}" if st.get('flagged') else '')
+           + (f" · 실패 {st['failed']}" if st.get('failed') else '') + (f" · 표지 {st['flagged']}" if st.get('flagged') else '') \
+           + (f" · 부피 규칙으로 뺀 상 {kv['DROPPED']}" if kv.get('DROPPED') else '')
     stop, paused = _last_line(os.path.join(R, 'STOPPED.txt')), _last_line(os.path.join(R, 'PAUSED.txt'), 200)
     done = os.path.isdir(os.path.join(R, 'refs_collect')) and nj is not None and st.get('ok', 0) == int(nj)
     tail = ' — G0 판정은 회수 뒤 저장소에서 (도구 g0 · 문턱은 카드 §4)'
@@ -927,7 +959,7 @@ def g0_structure(ctx, src):
 
 
 def run_g0(ctx, src, raw):
-    """회수 폴더 → gate_g0. SHA256SUMS 를 다시 세고 계획 · 봉인이 같은지 본다."""
+    """회수 폴더 → gate_g0. SHA256SUMS 를 다시 세고 계획 · 봉인이 같은지 본 뒤, 회수한 UMA 기록에서 같은 부피 규칙으로 다시 골라 그 LP 를 쓴다."""
     sums = {}
     for ln in open(os.path.join(raw, 'SHA256SUMS'), encoding='utf-8'):
         h, p = ln.rstrip('\n').split('  ', 1)
@@ -941,7 +973,11 @@ def run_g0(ctx, src, raw):
     for n, d in doc.items():
         if d.get('schema') != SCHEMA['out'] or d.get('manifest_sha256') != ctx['seal'] or d.get('plan_sha256') != canon_sha(plan):
             raise Stop(f'refs_collect/{n}.json 이 다른 봉인 · 계획의 것이다')
-    inp = assemble_g0(ctx, src, doc['reverse_uma']['rows'], doc['refs_uma']['lp'], doc['refs_dft']['jobs'])
+    meta = {'plan_sha256': canon_sha(plan)}
+    pk, again = load_pick(ctx, meta, plan, raw), make_pick(ctx, src, meta, plan, load_uma(ctx, meta, plan, raw))
+    if _pick_names(again) != _pick_names(pk) or _pick_names(again) != _pick_names(dict(pk, lp=doc['refs_uma']['lp'])):
+        raise Stop('회수한 고르기가 같은 기록 · 같은 규칙으로 다시 고른 것과 다르다 — 판정하지 않는다')
+    inp = assemble_g0(ctx, src, doc['reverse_uma']['rows'], again['lp'], doc['refs_dft']['jobs'])
     return S.gate_g0(inp, dict(ctx['dec']), manifest=ctx['m']), inp
 
 
@@ -1345,6 +1381,42 @@ def _selftest():
         chk(got['failed_phases'] == ['phase:' + rich] and len(got['jobs']) == 4, '⑥ 이길 수 없는 상이 미수렴 → 아래 한계로도 그대로 → 적고 넘어간다')
         chk(stops(pick_with(lambda rr: fail(rr, hard, rr['phase:' + hard]['energy']['value'] + 8.0)), '아래 한계로 넣으면 이긴 상이 바뀐다') is False
             and stops(pick_with(lambda rr: fail(rr, hard, rr['phase:' + hard]['energy']['value'])), '아래 한계로 넣으면 이긴 상이 바뀐다'), '⑥ 음성: 미수렴 상이 이길 수 있으면 멈춤 (이길 수 없게 높으면 넘어간다)')
+        # 부피 규칙 — 12-24 진짜 고르기의 흉내: 요오드 상 하나가 벌어지면서 (부피 2.4 배) 에너지가 아주 낮아진다
+        blown, (v_lo, v_hi), keep_vg = 'mp-639751', VOL_GUARD['limits'], dict(VOL_GUARD)
+        nm_b, e_b = src.phases[blown]['name'], -9.0 * src.phases[blown]['nat']
+
+        def swell(rr, ratio):
+            rr['phase:' + blown]['energy'].update(value=e_b)
+            rr['phase:' + blown].update(volume_ratio=ratio)
+
+        def same(g):
+            return [j['job'] for j in g['jobs']] == [j['job'] for j in pk['jobs']] and all(_names(g['lp'][k]['winner']) == _names(pk['lp'][k]['winner']) for k in KEYS)
+        got = pick_with(lambda rr: swell(rr, 2.4))()
+        never = pick_with(lambda rr: None, dict(small, phases_of={cs: [i for i in ids if i != blown] for cs, ids in keep_ids.items()}))()
+        chk(blown in keep_ids['Cu-I-Li-S'] and same(got) and same(never) and pk['volume_guard']['dropped'] == [] and got['volume_guard']
+            == {'decision': 'D-2026-12-24-li2s-stage0-volume-guard', 'limits': [1 / 1.5, 1.5], 'dropped': [{'name': nm_b, 'material_id': blown, 'volume_ratio': 2.4}]},
+            '⑥ 부피 규칙 — 2.4 배로 벌어진 상이 이기지 못하고 그 상이 없을 때와 같은 분해 · 결정 id · 한계 · 이름 · 부피 비를 남긴다')
+        chk(stops(pick_with(lambda rr: swell(rr, v_hi)), '입력을 안 만든다') and stops(pick_with(lambda rr: swell(rr, v_lo)), '입력을 안 만든다'), '⑥ 음성: 부피 비가 딱 1.5 · 1/1.5 면 안 뺀다 → 그 상이 이겨 12-24 와 같은 꼴로 멈춤')
+        chk(all(same(g) and _names(g['volume_guard']['dropped']) == [nm_b] for g in (pick_with(lambda rr, x=float(x): swell(rr, x))() for x in (np.nextafter(v_hi, 9), np.nextafter(v_lo, 0), 0.5))),
+            '⑥ 끝값을 조금이라도 넘은 상 · 찌그러진 상 (0.5 배) 도 뺀다')
+        got = pick_with(lambda rr: (fail(rr, blown, e_b), rr['phase:' + blown].update(volume_ratio=2.4)))()
+        chk(same(got) and got['failed_phases'] == ['phase:' + blown] and _names(got['volume_guard']['dropped']) == [nm_b]
+            and stops(pick_with(lambda rr: fail(rr, blown, e_b)), '아래 한계로 넣으면 이긴 상이 바뀐다'), '⑥ 미수렴인 채 벌어진 상도 뺀다 (미수렴 목록에는 남는다 · 부피가 멀쩡하면 앞의 아래 한계 규칙대로 멈춤)')
+        chk(stops(pick_with(lambda rr: rr['phase:' + LI2S_ID].update(volume_ratio=1.6)), '호스트는 빼지 않고 멈춘다'), '⑥ 음성: 반형석 Li₂S 의 부피가 벗어나면 빼지 않고 멈춤')
+        try:
+            VOL_GUARD['limits'] = (0.0, math.inf)
+            chk(stops(pick_with(lambda rr: swell(rr, 2.4)), '입력을 안 만든다') and stops(lambda: load_pick(ctx, meta, pl, R), '다른 부피 규칙'), '⑥ 음성: 규칙을 풀면 벌어진 상이 이겨 멈춤 · 다른 한계로 고른 pick.json 은 안 읽는다')
+        finally:
+            VOL_GUARD.update(keep_vg)
+        Rv, lines, rr = os.path.join(tmp, 'run_v'), [], copy.deepcopy(recs)
+        swell(rr, 2.4)
+        init_run(ctx, plan, Rv, quiet)
+        os.makedirs(os.path.join(Rv, 'uma'), exist_ok=True)
+        with open(os.path.join(Rv, 'uma', 'a.jsonl'), 'w', encoding='utf-8') as fh:
+            fh.write(''.join(json.dumps(x) + '\n' for x in rr.values()))
+        got, ptxt = write_pick(ctx, toy_src, meta, pl, Rv, lines.append), [open(os.path.join(x, 'pick.txt'), encoding='utf-8').read() for x in (Rv, R)]
+        chk(same(got) and f'\nDROPPED={nm_b} (2.40)\n' in ptxt[0] and f'뺀 상 {nm_b} (2.40)' in lines[0] and f' · 부피 규칙으로 뺀 상 {nm_b} (2.40))' in verdict(Rv)
+            and '\nDROPPED=\n' in ptxt[1] and '부피 규칙' not in verdict(R), '⑥ 고르기 화면 · pick.txt · 판정 줄에 뺀 상의 이름과 부피 비 (없으면 판정 줄은 그대로)')
         polym = next(i for i in pl['phases_of']['Li-S-Se'] if src.phases[i]['formula'] == LI2S and i != LI2S_ID)
         with_p = dict(small, phases_of={cs: ids + [polym] for cs, ids in keep_ids.items()})
         chk(stops(pick_with(lambda rr: rr['phase:' + polym]['energy'].update(value=(host - 0.01) * src.phases[polym]['n_fu']), with_p), '다른 Li₂S 상'), '⑥ 음성: 다른 Li₂S 상이 반형석보다 낮으면 멈춤')
@@ -1428,6 +1500,30 @@ def _selftest():
         dj = D._read_json(os.path.join(X, 'refs_collect', 'refs_dft.json'))['jobs']
         hand = src.e4['E4_CuI']['energy']['value'] - sum(a_ * (src.li2s_dft['energy_eV_fu'] if p_ == LI2S_ID else dj[p_]['energy_eV_fu']) for p_, a_ in de.items())
         chk(all('why' not in g['criteria'][k] for k in '123456') and abs(inp['E1_raw']['CuI']['dft']['value'] - hand) < 1e-8, '⑧ 회수 폴더 → gate_g0 — 여섯 기준 다 판독됨 · E1 (DFT) = 손 계산')
+        chk(D._read_json(os.path.join(X, 'refs_collect', 'refs_uma.json'))['volume_guard'] == pk['volume_guard'], '⑧ 회수표에도 부피 규칙 (결정 id · 한계 · 뺀 상)')
+
+        def g0_after(rel, edit):   # 회수 묶음의 JSON 하나를 고치고 지문까지 맞춘 뒤 g0 — 끝나면 되돌린다
+            f_ = os.path.join(X, rel)
+            was_ = open(f_, encoding='utf-8').read()
+            d_ = json.loads(was_)
+            edit(d_)
+            D._write_json(f_, d_)
+            D.resum(X)
+
+            def back():
+                open(f_, 'w', encoding='utf-8').write(was_)
+                D.resum(X)
+            return back
+        for rel, edit, needle, what in (
+                ('pick.json', lambda d: d.pop('volume_guard'), '다른 부피 규칙', '규칙 없이 고른 묶음'),
+                ('pick.json', lambda d: d['volume_guard'].update(limits=[0.5, 2.0]), '다른 부피 규칙', '다른 한계로 고른 묶음'),
+                ('pick.json', lambda d: d['volume_guard']['dropped'].append({'name': nm_b}), '다시 고른 것과 다르다', '뺀 상 목록이 기록과 다른 묶음'),
+                ('pick.json', lambda d: d['lp']['Se']['winner'].pop(), '다시 고른 것과 다르다', '이긴 상이 기록과 다른 묶음'),
+                ('refs_collect/refs_uma.json', lambda d: d['lp']['Se']['winner'].pop(), '다시 고른 것과 다르다', '회수표의 이긴 상이 다른 묶음')):
+            back = g0_after(rel, edit)
+            chk(stops(lambda: run_g0(ctx, toy_src, X), needle), f'⑧ 음성: {what}이면 판정하지 않는다 (g0 은 기록에서 같은 규칙으로 다시 고른다)')
+            back()
+        chk(run_g0(ctx, toy_src, X)[1]['E1_raw'] == inp['E1_raw'], '⑧ 되돌리면 다시 같은 판정 재료')
         chk(all(v_ == '구조 통과' for v_ in g0_structure(ctx, src).values()), '⑧ 계산 전 구조 검사 — 여섯 기준 통과')
         rv = {role: {'geometry_hash': x['geometry_hash'], 'unit_forces': 'eV/Å', 'F_uma': x['F_dft']} for role, x in src.reverse.items()}
         rv['E4_Se'] = dict(rv['E4_Se'], geometry_hash='0' * 64)
@@ -1467,6 +1563,18 @@ def _selftest():
         rc, o = cli('status', *sl, '--run', R, '--write-verdict')
         chk(rc == 0 and open(os.path.join(R, 'verdict.txt'), encoding='utf-8').read() == o and not re.search(r'eV|-\d+\.\d{3}', o), '⑨ status — 판정 줄에 에너지 값이 없다')
         chk(cli('g0', *sl, '--structure')[0] == 0 and cli('g0', *sl)[0] == 2 and cli('dft-cost', *sl, '--run', R)[1].strip() == 'USED_S=0', '⑨ g0 --structure · 회수 폴더 없이 g0 은 거부 · dft-cost')
+        # ⑩ 진짜 기록 (12-24 kgy 에서 멈춘 회수 폴더) — 이름만 본다 · 규칙이 없으면 그날 멈춘 자리가 그대로 나온다
+        raw = os.path.join(S.ROOT, RAW_STOPPED)
+        m1, p1 = load_run(ctx, raw, canon_sha(plan))
+        r1 = load_uma(ctx, m1, p1, raw)
+        got = make_pick(ctx, src, m1, p1, r1)
+        chk(len(r1) == 155 and [j['name'] for j in got['jobs']] == ['ZrS2__mp-1186', 'Li2Se__mp-2286', 'LiI__mp-570935', 'Li3CuS2__mp-1177695'] and _names(got['volume_guard']['dropped']) == ['I__mp-639751'],
+            '⑩ 진짜 UMA 기록 155 — 벌어진 요오드 하나를 빼고 vc-relax 넷 (ZrS₂ · Li₂Se · LiI · Li₃CuS₂)')
+        try:
+            VOL_GUARD['limits'] = (0.0, math.inf)
+            chk(stops(lambda: make_pick(ctx, src, m1, p1, r1), 'Cu__mp-30 은 vc-relax 입력을 안 만든다'), '⑩ 음성: 규칙을 풀면 12-24 kgy 와 같은 자리에서 멈춘다')
+        finally:
+            VOL_GUARD.update(keep_vg)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"selftest {res[1]}/{res[0]} {'통과' if res[0] == res[1] else '실패'} ({time.monotonic() - t_start:.0f} s)")

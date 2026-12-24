@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # li2s_refs_kgy.sh — Li₂S 양극 도핑 0 단계 S0-6 · S0-7 (UMA 역방향 힘 + 기준상 이완 → 이긴 상만 DFT vc-relax) 을 kgy 에서 시작하고 (start) 끝난 뒤 저장소로 올린다 (upload).
 #   붙이는 줄 = kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md (그 줄이 이 파일의 지문을 확인하고 부른다)
-#   start  = 이미 도나 → 저장소 새 판 · 지문 → 입력 계획 (검사용 CPU ≈ 10 초) → tmux li2s_s06 에 러너 (GPU run · 저절로 끝난다) → 처음 점검이 지날 때까지 보여 준다.
-#            끊겼거나 잠깐 멈춘 런이면 같은 줄로 이어 돈다 (끝난 과제 · 잡은 건너뛴다).
+#   start  = 이미 도나 → 저장소 새 판 · 지문 → 부피 규칙 결정이 원장에 비준돼 있나 → 입력 계획 (검사용 CPU ≈ 10 초) → tmux li2s_s06 에 러너 (GPU run · 저절로 끝난다) → 처음 점검이 지날 때까지 보여 준다.
+#            끊겼거나 잠깐 멈췄거나 고르기에서 멈춘 런이면 같은 줄로 이어 돈다 (끝난 과제 · 잡은 건너뛴다 — 12-24 에 멈춘 폴더는 UMA 155 를 다시 안 돌고 고르기부터).
 #   upload = 끝난 실행 폴더를 묶음 → 누출 검사 → 커밋 → 푸시 (GitHub 아이디 · 토큰을 묻는다). 앞서 커밋까지 됐는데 푸시만 실패했으면 푸시만 다시 한다.
+#            이어 돌리기 전 (12-24 에 멈춘 그대로) 이면 올리지 않는다 — 그 기록은 이미 $OLD 에 있고, 새 자리에 먼저 올리면 이어 돈 결과를 못 올린다.
 # ⛔ 못 하는 것: 판정하지 않는다 (러너 · 구동기 몫 · G0 판정은 저장소에서) · 다른 프로그램을 끄지 않는다 · GPU 가 바쁜지는 러너가 본다 (비면 저절로 시작 · 6 시간 기다림) ·
 #   계산 폴더를 지우지 않는다 · 원격이 그 사이 바뀌면 커밋을 그 위로 옮겨 얹는다 (같은 파일을 건드린 커밋이면 멈춘다).
 set +H; set -o pipefail; export PYTHONUTF8=1
@@ -12,10 +13,12 @@ PY=$HOME/apps/miniforge3/envs/uma/bin/python; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw
 SEAL=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe; PLAN=e41be446f257ca58bb22f6909f8300d8a33b5753b7e31a3d068cb8cba0d7e45a
 CAP_GPUH=10     # vc-relax 몫의 비용 상한 (GPU-h) — 카드의 '기준상 vc-relax ≤ 6 잡' 안에서 더 조인 값 · 넘으면 멈추고 사용자 결정
 UMA_CAP_H=6     # UMA 몫의 시간 상한 (시간) — 넘으면 멈추고 사용자 결정
-OUT=db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067
+OLD=db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067      # 12-24 고르기에서 멈춘 기록 (올라가 있다 · 안 건드린다)
+OUT=db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07       # 이어 돈 결과가 올라갈 자리
+RULE=D-2026-12-24-li2s-stage0-volume-guard      # 부피 규칙 결정 — 원장에서 비준돼 있어야 시작한다 (원장은 날마다 바뀌어 지문으로 안 묶고 그 항목만 읽는다)
 IN=db/inputs/li2s_cathode_doping_stage0_2026_12_08
 PINS=(
-  "dc3ed9d274beb5e7cafd135b79b80a6306294874b7e7b016bd1ae2b3d4a04a1e  tools/doping/li2s_stage0_refs.py"
+  "ffa4357d6e719d72d8863cadded7dbc81e9367b6740937dab6692a0988322613  tools/doping/li2s_stage0_refs.py"
   "ba7c2888509ba01f537c8162156395e44dc41433e87492d0f50170983e2e98bb  tools/doping/li2s_stage0_run.py"
   "717d5701793cbc6ecfad8541ff3c28fd69da714838d4c083c1364771241dacab  tools/doping/run_li2s_stage0_kgy.sh"
   "27512b3465b8ebe4af612d26da1003b8544180e692b17226db4c6018af1e868c  tools/doping/watch_li2s_stage0.sh"
@@ -49,6 +52,13 @@ start() {
   echo "   판: $(git -C "$W" log --oneline -1 | cut -c1-90)"
   ( cd "$W" && printf '%s\n' "${PINS[@]}" | sha256sum -c --quiet - ) || stop "도구나 카드가 이 스크립트가 아는 것과 다르다 — 시작하지 않았다"
   echo "   지문 ${#PINS[@]} 개 맞음"
+  "$PY" - "$W/db/governance/decisions.json" "$RULE" <<'EOF' || stop "부피 규칙 결정 $RULE 이 원장에 비준된 것으로 없다 (승인 전) — 시작하지 않았다 · 승인이 저장소에 올라간 뒤 같은 줄을 다시"
+import json, sys
+d = [x for x in json.load(open(sys.argv[1], encoding='utf-8'))['decisions'] if x.get('id') == sys.argv[2]]
+ok = len(d) == 1 and d[0].get('decision_state') == 'active' and d[0].get('status') in (None, 'active') and (d[0].get('ratification') or {}).get('state') == 'ratified'
+sys.exit(0 if ok else 1)
+EOF
+  echo "   부피 규칙 결정이 비준돼 있다 ($RULE)"
   echo "== ② 입력 계획 — 검사용 (CPU ≈ 10 초 · 원자료 다시 셈 · run 아님)"
   timeout 180 "$PY" "$W/$DRV" dft-plan --expect-seal "$SEAL" --expect-plan "$PLAN" || stop "입력 계획이 이 기계에서 다르게 나온다 — 시작하지 않았다"
   echo "== ③ 러너 — tmux $T · $(tilde "$R") · vc-relax 상한 $CAP_GPUH GPU-h · UMA 상한 $UMA_CAP_H 시간$([ -e "$R/refs_meta.json" ] && echo ' · 앞서 돌던 폴더라 이어 돈다')"
@@ -91,6 +101,7 @@ upload() {
   alive "$R" && stop "러너가 아직 산다"
   [ -e "$R/verdict.txt" ] && sed 's/^/   /' "$R/verdict.txt" | cut -c1-300
   git -C "$W" fetch -q origin "$B" || stop "저장소의 새 판을 못 받았다"
+  git -C "$W" show "FETCH_HEAD:$OLD/STOPPED.txt" 2>/dev/null | cmp -s - "$R/STOPPED.txt" && stop "12-24 에 멈춘 그대로다 — 그 기록은 이미 올라가 있다 ($OLD) · 시작 줄로 이어 돌린 뒤에 올린다"
   if git -C "$W" cat-file -e "FETCH_HEAD:$OUT/SHA256SUMS" 2>/dev/null; then echo "✅ 이미 올라가 있다 — $OUT"; return 0; fi
   if git -C "$W" cat-file -e "HEAD:$OUT/SHA256SUMS" 2>/dev/null; then echo "== 앞서 만든 커밋이 있다 — 푸시만 다시 한다"
   else

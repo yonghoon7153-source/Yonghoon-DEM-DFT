@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """zn_cost.py — 끝난 ORCA 잡의 벽시계로 Zn 2–6 단계에 걸릴 시간을 어림한다 (시간 · 크기 · 바퀴 수만 읽는다 · 에너지는 읽지도 찍지도 않는다).
 
-  python3 tools/zn/zn_cost.py db/raw/zn_binder_cluster_2026_12_23/hit2_*     # 잰 것 → 잡 하나의 시간 → 계획마다 단계 합
+  python3 tools/zn/zn_cost.py db/raw/zn_binder_cluster_2026_12_23/hit2_*     # 잰 것 → 잡 하나의 시간 → 계획마다 단계 합 → 기계를 나눠 쓸 때의 날짜
   python3 tools/zn/zn_cost.py --selftest
 
 셈: 이완 한 바퀴 = t0 (N/N0)^p · 진동 = f0 (N/N0)^q · 단일점 = 이완 두 바퀴. t0 · f0 · N0 는 잰 잡 (r2SCAN-3c · 물속) 가운데 가장 큰 것, N 은 def2-mTZVPP 함수 수.
     p · q · 바퀴 수는 짧음 · 가운데 · 긺 세 벌 (SETS) 로 놓는다.
+    기계를 나눠 쓸 때: 종 하나는 한 자리에서 이어 돈다 (러너가 그렇다) → 긴 종부터 가장 먼저 끝낼 자리에 담는다. 앞 단계가 다 끝나야 다음 단계를 연다 (ORDER).
 
 ⛔ 이 도구가 못 하는 것
-  · 큰 잡의 시간을 안다고 하지 않는다 — 잰 크기는 200–240 함수뿐이고 2 단계부터는 350–900 함수다 (바깥 어림 · 폭이 네 배쯤).
+  · 큰 잡의 시간을 안다고 하지 않는다 — 잰 크기는 200–304 함수뿐이고 2 단계부터는 350–900 함수다 (바깥 어림 · 폭이 네 배쯤).
   · 실패 · 다시 돌리기 · 훑기 폭이 넓어 시작 수를 두 배로 늘리는 경우를 넣지 않는다.
   · 랭크 수가 다른 잡은 랭크에 반비례한다고 보고 맞춘다 (재지 않았다).
+  · 기계의 빠르기 (POOLS) 는 어림이다 — ibb 의 CPU 는 재 본 적이 없어서 hit2 와 같다고 놓았다. 큐에서 기다리는 시간 · 사람이 줄을 붙이는 사이는 넣지 않는다.
 """
 import argparse
 import glob
@@ -132,6 +134,27 @@ PLANS = {
 EXTRA = [("n 4 를 더하면 (둘 · 넷 이완)", step2((4,), 1), c) for c in (CUT2, CUT4)]
 
 
+# ── 기계를 나눠 쓰면 ─────────────────────────────────────────────────────────
+# 빠르기 = hit2 의 8 랭크 한 잡에 견준 것. gabia = 같은 CPU (그래픽 카드 사슬과 코어를 나눈다) · kgy = 4 랭크 남짓 × 랭크마다 1.4–1.8 배 (12-23 시험 운전) ·
+# ibb = CPU 칸 60 가운데 40 (DEM 몫 20 을 남긴다). Slurm 이 한 코어를 둘로 세면 (GPU 노드가 그렇다) 코어 20 → 10 랭크 두 자리. 코어 하나가 hit2 와 같다고 놓았다 (안 재 봄).
+OWN = [1.0, 0.9, 0.8]
+POOLS = [("hit2 만", OWN[:1]), ("hit2 · gabia · kgy", OWN), ("여기에 ibb CPU 40", OWN + [1.25] * 2), ("ibb 의 코어가 1.5 배 빠르면", OWN + [1.9] * 2)]
+ORDER = (("2 확인",), ("2 사슬", "4 "), ("3 ", "6 "))        # 4 단계는 n 1 토막만 써서 사슬 길이를 기다리지 않는다
+
+
+def pack(work, slots):
+    """→ 마지막 자리가 비는 시각 (시간). 긴 종부터, 가장 먼저 끝낼 자리에."""
+    t = [0.0] * len(slots)
+    for h in sorted(work, reverse=True):
+        i = min(range(len(slots)), key=lambda k: t[k] + h / slots[k])
+        t[i] += h / slots[i]
+    return max(t)
+
+
+def pool_days(rows, ref, slots, s):
+    return sum(pack([hours(b, ref, s, **kw) for lab, sp, kw in rows if lab.startswith(heads) for b in sp], slots) for heads in ORDER) / 24
+
+
 def plan_hours(rows, ref):
     return [(lab, len(sp), {s: sum(hours(b, ref, s, **kw) for b in sp) for s in SETS}) for lab, sp, kw in rows]
 
@@ -158,6 +181,9 @@ def report(dirs, ranks):
                 tot[s] += h[s]
             print(f"  {lab:34s} 종 {n:3d}  " + " · ".join(f"{s} {h[s]:6.0f} h" for s in SETS))
         print(f"  {'합 (한 번에 한 잡)':34s}        " + " · ".join(f"{s} {tot[s] / 24:5.1f} 일" for s in SETS))
+        print("  이완 " + str(sum(kw["relax"] * len(sp) for _, sp, kw in rows)) + " 번 · 진동 " + str(sum(kw["freq"] * len(sp) for _, sp, kw in rows)) + " 번 · 단일점 " + str(sum(kw["sp"] * len(sp) for _, sp, kw in rows)) + " 번")
+        for lab, slots in POOLS:
+            print(f"    {lab:32s}        " + " · ".join(f"{s} {pool_days(rows, ref, slots, s):5.1f} 일" for s in SETS))
     for lab, n, h in plan_hours(EXTRA, ref):
         print(f"  {lab:34s} 종 {n:3d}  " + " · ".join(f"{s} {h[s]:6.0f} h" for s in SETS))
     return ref
@@ -205,6 +231,11 @@ def selftest():
     first = plan_hours(cut_plan(CUT2)[:1], ref)[0][2]["가운데"]
     chk(abs(first - sum(12 * hours(b, ref, "가운데", 1, 0) + 10 * hours(b, ref, "가운데", 0, 1) + hours(b, ref, "가운데", 0, 0, 48) for b in (180, 383, 288, 174, 377, 282, 645, 442))) < 1e-9
         and len(cut_plan(CUT2)[1][1]) == 10, "확인 = 사슬 1 의 여섯 종 + n 3 둘 (착물 · 맨 –COO⁻) · 이완 열둘 · 진동 열 · 단일점 마흔여덟 (나머지 열과 겹치지 않는다)")
+    chk((pack([1, 1, 2], [1, 1]), pack([10], [1, 2]), pack([5, 1, 1], [1, 0.5]), pack([], [1, 1])) == (2, 5, 5, 0), "나눠 담기: 긴 것부터 · 먼저 끝낼 자리에 · 빠르기로 나눈다 · 할 것이 없으면 0")
+    chk(all(abs(pool_days(v, ref, [1.0], s) * 24 - sum(x[s] for _, _, x in plan_hours(v, ref))) < 1e-9 for v in PLANS.values() for s in SETS), "자리 하나면 합과 같다 (단계를 빠뜨리거나 두 번 세지 않는다)")
+    day = [[pool_days(v, ref, sl, "가운데") for _, sl in POOLS[:3]] for v in PLANS.values()]
+    low = [sum(max(hours(b, ref, "가운데", **kw) for lab, sp, kw in v if lab.startswith(q) for b in sp) for q in ORDER if any(lab.startswith(q) for lab, _, _ in v)) / 24 for v in PLANS.values()]
+    chk(all(x[0] > x[1] > x[2] >= l for x, l in zip(day, low)), "기계를 더할수록 짧다 · 그래도 단계마다 가장 긴 종보다 짧아지지 않는다")
     print(f"  selftest: ⭕ {ok} · ⛔ {bad}")
     return 1 if bad else 0
 

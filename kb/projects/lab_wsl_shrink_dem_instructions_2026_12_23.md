@@ -1,9 +1,9 @@
 ---
 title: lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트)
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [wsl, disk, handoff, dem, lab]
-status: 넘길 수 있는 판 — 확인 도구는 가짜 홈 시험 통과 · 압축 블록은 가짜 환경에서만 시험 (진짜 Windows 에서는 아직)
+status: ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → 293.0 GB · C 드라이브 남은 곳 146 → 393 GB) · 남은 것 = ~/dd 정리 하나 (§7)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -142,3 +142,26 @@ git fetch origin claude/friendly-meitner-lldvar && git show FETCH_HEAD:kb/projec
 - 확인 도구 `tools/check_clone_before_delete.sh --selftest` — 가짜 홈에서 25/25 (고친 파일 · 새 파일 · 다른 데 없는 커밋 · stash · 숨은 ref · 딸린 작업 폴더 · 빌려 쓰는 사본 · 도는 프로그램 · 링크 · 설정 파일을 잡는다). 검사를 하나씩 망가뜨린 판 19 개도 다 시험에 걸린다.
 - 확인 도구는 GitHub 에 새로 묻지 않는다 — 마지막으로 받은 표시로 본다. reflog 에만 남은 커밋은 안 센다.
 - 압축 블록은 진짜 Windows 에서 안 돌려 봤다. 크기 어림 (130 GB) 은 지금 두 크기의 차이일 뿐이다.
+
+## 7. 끝난 기록 (2026-12-24 · DEM 세션의 되돌림 프롬프트를 받아 적음)
+
+| | 전 | 뒤 |
+|---|---|---|
+| WSL 안 | 388 GB | 282 GB |
+| Windows 파일 | 524.5 GB | 293.0 GB |
+| C 드라이브 남은 곳 | 146.4 GB (압축 직전) | 393 GB |
+
+- **지운 것** (사용자가 번호를 직접 쳐서 고름): `wt_agy_1209` 8.4 GB · `wt_litdb_gaps` 1.5 GB · `work/Yonghoon-DEM-DFT` 3.0 GB · DEM 폴더 여덟 ≈ 93 GB · 캐시 (conda · npm · pip ≈ 10.6 GB). 저장소에 없는 파일은 D 드라이브 `wsl_backup_20261224` 에 사본을 두고 대조했다 (`wt_litdb_gaps.tar` · `work_clone.tar` · `wsl_only.tar`).
+- **안 지운 것**: `~/dd` 8.5 GB (원격에 없는 커밋 8 · 새 파일 16 — 아래) · DEM 의 `oat_sweep` 42 GB (사본 없음) · §1 의 지킬 것 전부.
+- 압축 블록은 진짜 Windows 에서 그대로 돌았다. 처음은 Codex 의 시험이 같은 WSL 에서 돌고 있어 멈췄고, 닫은 뒤 두 번째에 끝났다. 끝난 뒤 작업 폴더 18 개가 모두 읽히고 상태도 깨끗하다.
+
+**DEM 세션이 물은 것 셋의 답**
+
+1. **`~/work/runs` 는 이 컴퓨터 것이 아니다 — kgy 의 폴더다.** 08-18 · 08-25 기록에 kgy 의 `~/work/runs/arrhenius_6pt` 로 적혀 있다 (`kb/results/md_beta_estimator_disagreement_2026_08_25.md`). 08-24 백업 문서 (`kb/methodology/windows_reinstall_backup_2026_08_24.md` §2-1) 가 WSL 에 있는 것으로 잘못 적었고, 이 지시서 §1 이 그것을 옮겼다. 이번에 없어진 것이 아니다.
+2. **`~/dd` 는 아직 지우지 않는다.** 무엇인지 먼저 본다 (읽기만):
+
+```bash
+( cd ~; D=$(cd ~/dd && pwd -P) || exit; echo "== 가지"; git -C "$D" status -sb | head -1; echo "== 원격에 없는 커밋"; git -C "$D" log --format='%cs %h %an | %s' HEAD --not --remotes | cut -c1-110 | head -12; echo "== 새 파일"; git -C "$D" status --porcelain -uall | grep '^??' | cut -c4- | head -20; echo "== 고친 파일"; git -C "$D" status --porcelain | grep -v '^??' | head -10; echo "== 이 폴더에서 도는 것"; for p in /proc/[0-9]*; do case "$(readlink $p/cwd 2>/dev/null)/" in "$D"/*) echo "$(cat $p/comm) $(basename $p)";; esac; done | head -8 )
+```
+
+3. **WSL 이 꺼지면서 멈춘 프로그램.** 저장소에 켜는 줄이 있는 것은 둘이다: `dft` (DFT 웹앱 · 5001 번 — `.venv` 로 돌던 이름 모를 프로그램이 이것일 것이다) · `space` (우주 사이트 · 5300 번). bml 웹앱 · bms 서버 (5100) · `reader_site.py` · `follow.py watch` 는 이 저장소에 시작 줄이 없다 → 켰던 세션에서 다시 켠다.

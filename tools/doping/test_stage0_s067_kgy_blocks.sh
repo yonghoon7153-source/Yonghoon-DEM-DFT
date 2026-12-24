@@ -5,18 +5,21 @@
 #   bash tools/doping/test_stage0_s067_kgy_blocks.sh            # 다 (묶음을 넷까지 같이 돌린다 · 몇 분)
 #   ONLY="p n" (일부만) · KEEP=1 (임시 폴더 남김) · PY_TEST=<numpy·scipy·ase python> · GITBIN=<옛 git 의 bin 폴더> · PAR=<같이 돌릴 수>
 #   MUT_FILE=<저장소 경로> MUT_OLD=<글> MUT_NEW=<글>            # 그 파일의 글 하나를 바꾼 판으로 (지킴 줄 깨기 — 해당 묶음이 빨강이어야 한다)
-#   묶음: s (노트 · 지문) · p (시작 → 끝 → watch → 다시 시작 → 누출 → 푸시 실패 → 다시 → 이미 있음) · n (시작 거부) · g (GPU 바쁨 · 살아 있는 러너) · u (UMA 메모리) · v (UMA 조각 오류 · 고르기 멈춤) ·
+#   묶음: s (노트 · 지문) · p (시작 → 끝 → watch → 다시 시작 → 누출 → 푸시 실패 → 다시 → 이미 있음) · n (시작 거부) · l (부피 규칙 결정이 원장에 비준돼 있지 않음) ·
+#         c (고르기에서 멈춘 폴더를 부피 규칙이 든 도구로 잇기 → 올리기) · g (GPU 바쁨 · 살아 있는 러너) · u (UMA 메모리) · v (UMA 조각 오류 · 고르기 멈춤) ·
 #         r1 (UMA 도중 잠깐 멈춤) · r2 (vc-relax 도중 잠깐 멈춤) · r3 (러너가 죽음) · f (vc-relax 실패 → 누출 문 넷 → 멈춘 런 올리기) · t (UMA 시간 상한 → 다시 시작)
 # 가짜: UMA (구동기의 _ToyRefs) · pw.x (구동기의 _fake_pw_main) · mpirun · ldd · nvidia-smi · hostname · fairchem · torch · huggingface_hub · 원격 저장소.
 # 진짜: 구동기 둘 · 러너 · 감시 · li2s_refs_kgy.sh · tmux · flock · git (실제 커밋 · 푸시 — 가짜 원격으로).
-# 바꾸는 것: 매니페스트 (가짜 체크포인트로 다시 봉인) · 원자료의 봉인 글 · 무도핑 UMA 값 (장난감에 맞춤) → 지문 · 계획 해시 · 스크립트 지문.
+# 바꾸는 것: 매니페스트 (가짜 체크포인트로 다시 봉인) · 원자료의 봉인 글 · 무도핑 UMA 값 (장난감에 맞춤) → 지문 · 계획 해시 · 스크립트 지문 ·
+#            결정 원장의 부피 규칙 항목 (비준된 꼴로 — 진짜 원장에서 그 항목이 지금 어떤 상태인지에 기대지 않는다).
 # ⛔ 못 하는 것: 진짜 UMA · QE 의 시간 · 메모리 · 수렴 · kgy 의 GPU 조회 글 · 자격 증명을 묻는 화면은 못 본다. 진짜 저장소 · 원격에는 안 쓴다.
 # =============================================================================
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 DOC=kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md; BR=claude/friendly-meitner-lldvar; SCR=tools/doping/li2s_refs_kgy.sh; DRV=tools/doping/li2s_stage0_refs.py
 IN=db/inputs/li2s_cathode_doping_stage0_2026_12_08; CARD=db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json
-OUT=db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067; FHOST=kgy-fake-host
+OUT=db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07; FHOST=kgy-fake-host
+OLD=db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067; RULE=D-2026-12-24-li2s-stage0-volume-guard; LEDGER=db/governance/decisions.json
 K=db/raw/li2s_cathode_doping_stage0_2026_12; RAWS="${K}_15/gabia ${K}_16/kgy_s0 ${K}_17/kgy_s04 ${K}_17/kgy_s05"; LI2S=db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153
 export OPENBLAS_NUM_THREADS=1 PYTHONUTF8=1 LC_ALL=C.UTF-8
 PY_BIN=${PY_TEST:-$(command -v python3)}
@@ -26,9 +29,15 @@ fence() { awk -v h="$1" 'index($0, h) == 1 {f = 1; next} f && /^## / {exit} f &&
 START0=$(fence '## 시작'); WATCH0=$(fence '## watch 한 줄'); UP0=$(fence '## 올리기'); PAUSE0=$(fence '## 잠깐 멈춤')
 SCR_REAL=$(sha256sum < "$REPO/$SCR" | cut -c1-64)
 T=$(mktemp -d "${TMPDIR:-/tmp}/s067.XXXXXX")
+endhome() {  # endhome <홈 폴더> — 그 홈의 tmux 서버와 러너만 끝낸다
+  local f p; TMUX_TMPDIR=$1/tm tmux kill-server >/dev/null 2>&1
+  for f in "$1"/home/work/runs/*/*.pid; do [ -e "$f" ] && p=$(cat "$f" 2>/dev/null) && [ -n "$p" ] && grep -qaF "$T" "/proc/$p/cmdline" 2>/dev/null && kill "$p" 2>/dev/null; done
+}
+gone() {  # gone <case …> — 다 본 홈은 바로 지운다 (다 남겨 두면 1 GB 가 넘는다 · KEEP=1 이면 남긴다)
+  [ "${KEEP:-0}" = 1 ] && return 0; local c; for c in "$@"; do [ -d "$T/$c/tm" ] && { endhome "$T/$c"; rm -rf "${T:?}/$c"; }; done; return 0
+}
 cleanup() {
-  local f p; for f in "$T"/*/tm; do [ -d "$f" ] && TMUX_TMPDIR=$f tmux kill-server >/dev/null 2>&1; done
-  for f in "$T"/*/home/work/runs/*/*.pid; do [ -e "$f" ] && p=$(cat "$f" 2>/dev/null) && [ -n "$p" ] && grep -qaF "$T" "/proc/$p/cmdline" 2>/dev/null && kill "$p" 2>/dev/null; done
+  local d; for d in "$T"/*/tm; do [ -d "$d" ] && endhome "${d%/tm}"; done
   if [ "${KEEP:-0}" = 1 ]; then echo "  (임시 폴더 남김: $T)"; else rm -rf "${T:?}"; fi
 }
 trap cleanup EXIT
@@ -100,8 +109,12 @@ chmod +x "$T/bin/"* "$T/mpi/bin/mpirun"
 
 # ---------------------------------------------------------------- 씨앗 (작업 폴더 파일 → 가짜 체크포인트로 다시 봉인 → 원자료 · 지문 · 계획 · 스크립트 지문)
 SEED=$T/seed; mkdir -p "$SEED"
-( cd "$REPO" && { git ls-files -co --exclude-standard -- tools/doping tools/sei tools/cascade tools/lib "$IN" $RAWS "$LI2S"; printf '%s\n' "$CARD" db/governance/decisions.json .gitignore; } \
+( cd "$REPO" && { git ls-files -co --exclude-standard -- tools/doping tools/sei tools/cascade tools/lib "$IN" $RAWS "$LI2S"; printf '%s\n' "$CARD" .gitignore; } \
   | grep -v '/_mut[0-9]*_' | sort -u | tar -cf - -T - ) | tar -xf - -C "$SEED" || { echo "⛔ 씨앗 만들기 실패"; exit 2; }
+led() {  # led <나갈 파일> [부피 규칙 항목 글] — 진짜 원장에서 그 항목만 이 글로 바꾼 (글이 없으면 뺀) 원장
+  "$PY_BIN" -c 'import json, sys; d = json.load(open(sys.argv[1], encoding="utf-8")); d["decisions"] = [x for x in d["decisions"] if x.get("id") != sys.argv[3]] + [dict(json.loads(t), id=sys.argv[3]) for t in sys.argv[4:]]; json.dump(d, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)' "$REPO/$LEDGER" "$1" "$RULE" "${@:2}"
+}
+mkdir -p "$SEED/db/governance" && led "$SEED/$LEDGER" '{"decision_state": "active", "status": "active", "ratification": {"state": "ratified"}}' || { echo "⛔ 시험 원장 실패"; exit 2; }
 printf 'fake uma-s-1p1 checkpoint (S0-6/S0-7 block test)\n' > "$T/fix/uma.pt"
 if [ -n "${MUT_FILE:-}" ]; then
   MUT_OLD=$MUT_OLD MUT_NEW=$MUT_NEW "$PY_BIN" -c 'import os, sys; p = sys.argv[1]; s = open(p, encoding="utf-8").read(); o = os.environ["MUT_OLD"]
@@ -162,7 +175,12 @@ base() {  # base <이름> [씨앗에서 돌릴 글] — 바꾼 씨앗을 커밋�
   local S=$SEED; if [ -n "${2:-}" ]; then S=$T/seed_$1; cp -a "$SEED" "$S"; ( cd "$S" && eval "$2" ); fi
   find "$S" -name __pycache__ -type d -prune -exec rm -rf {} +
   gitq -C "$S" init -q . && gitq -C "$S" checkout -q -b "$BR" && gitq -C "$S" add -A && gitq -C "$S" commit -q -m "base $1" && gitq clone -q --bare "$S" "$T/base_$1.git"; local rc=$?
-  rm -rf "${S:?}/.git"; return $rc
+  if [ "$S" = "$SEED" ]; then rm -rf "${S:?}/.git"; else rm -rf "${S:?}"; fi; return $rc      # 바꾼 씨앗은 bare 로 만든 뒤 지운다 (디스크)
+}
+putf() {  # putf <case> <저장소 경로> < 글 — 그 홈의 원격에 파일 하나만 바꾼 커밋을 얹는다 (작업 폴더 없이)
+  local g=(env GIT_INDEX_FILE="$T/$1/put.idx" git -c user.name=t -c user.email=t@t -c commit.gpgsign=false --git-dir="$T/$1/origin.git") b t c
+  b=$("${g[@]}" hash-object -w --stdin) && "${g[@]}" read-tree "$BR" && "${g[@]}" update-index --add --cacheinfo "100644,$b,$2" && t=$("${g[@]}" write-tree) \
+    && c=$(echo put | "${g[@]}" commit-tree "$t" -p "$BR") && "${g[@]}" update-ref "refs/heads/$BR" "$c"
 }
 export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null; unset GIT_CONFIG_COUNT
 base good || { echo "⛔ 시험 원격 만들기 실패"; exit 2; }
@@ -200,6 +218,7 @@ g_s() {
   local d; d=$(cat "$REPO/$DOC" "$REPO/$SCR"); ! grep -qE '(^|[^V0-9.])([0-9]{1,3}\.){3}[0-9]{1,3}([^0-9.]|$)|kgy@|root@|ssh [a-z]|@(START|UPLOAD|DRV|RUN|WATCH|DE)@' <<<"$d"; say "s3 노트 · 스크립트에 주소 · 계정 · 자리표시가 없다" $?
   [[ $WATCH == *'/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s06_kgy_run1' ]] && [[ $PAUSE0 == 'touch $HOME/work/runs/li2s_s06_kgy_run1/PAUSE_NOW && echo '* ]]; say "s4 watch 는 watch -n 30 꼴 · 잠깐 멈춤은 그 실행 폴더에만" $?
   OPENBLAS_NUM_THREADS=1 "$PY_BIN" -B "$REPO/$DRV" dft-plan --expect-seal "$(sed -n 's/^SEAL=\([0-9a-f]*\);.*/\1/p' "$REPO/$SCR")" --expect-plan "$(sed -n 's/^SEAL=.*PLAN=\([0-9a-f]*\)$/\1/p' "$REPO/$SCR")" > "$T/tmp/realplan" 2>&1; say "s5 진짜 원자료로 낸 계획 해시 = 스크립트가 박은 해시" $?
+  [ "$(sed -n 's/^\(OUT\|OLD\|RULE\)=\([^ ]*\).*/\2/p' "$REPO/$SCR" | tr '\n' ' ')" = "$OLD $OUT $RULE " ] && grep -qF "VOL_GUARD = {'decision': '$RULE', 'limits': (1 / 1.5, 1.5)}" "$REPO/$DRV" && grep -qF "$OUT" "$REPO/$DOC" && grep -qF "$RULE" "$REPO/$DOC"; say "s6 스크립트 · 구동기 · 노트가 같은 결정 id 와 새 올릴 자리를 말한다" $?
 }
 g_p() {
   home p "$T/base_good.git" || { say "p0 홈" 1; return; }; local R W H t b X; R=$(Rof p); W=$(Wof p); H=$T/p/home
@@ -224,11 +243,55 @@ g_p() {
 }
 g_n() {
   base scr "echo '# x' >> $SCR" && home n1 "$T/base_scr.git" && run n1 "$START"; grep -q 'did NOT match' "$LAST" && grep -q '⛔ 여기까지 화면을' "$LAST" && ! grep -q '^kgy — ' "$LAST" && nots n1; say "n1 스크립트 지문이 다르면 부르지 않는다" $?
+  gone n1; rm -rf "$T/base_scr.git"
   base tool "echo '# x' >> tools/doping/run_li2s_stage0_kgy.sh" && home n2 "$T/base_tool.git" && run n2 "$START"; grep -q '⛔ 도구나 카드가 이 스크립트가 아는 것과 다르다' "$LAST" && nots n2; say "n2 러너가 바뀌었으면 시작하지 않는다" $?
+  gone n2; rm -rf "$T/base_tool.git"
   base raw "f=\$(find ${K}_15/gabia -name 'ZrS2__mp-1186.extxyz' | head -1); echo '# x' >> \"\$f\"" && home n3 "$T/base_raw.git" && run n3 "$START"; grep -q '⛔ 입력 계획이 이 기계에서 다르게 나온다' "$LAST" && grep -q 'SHA256SUMS 와 다르다' "$LAST" && nots n3; say "n3 원자료 파일 하나가 바뀌었으면 계획에서 멈춘다" $?
+  gone n3; rm -rf "$T/base_raw.git"
   home n4 "$T/base_good.git" && TMUX_TMPDIR=$T/n4/tm tmux new-session -d -s li2s_s05 'sleep 60' && run n4 "$START"; grep -q '⛔ tmux li2s_s05 가 이미 있다' "$LAST" && nots n4; say "n4 앞 단계의 tmux 가 살아 있으면 시작하지 않는다" $?
   home n5 "$T/base_good.git" && printf 'other weights\n' > "$T/n5/home/.cache/fairchem/models--facebook--UMA/snapshots/be28/checkpoints/uma-s-1p1.pt" && run n5 "$START"; done_ n5 60; grep -q '⛔ 러너가 멈췄다' "$LAST" && grep -q '체크포인트 해시가 봉인과 다르다' "$LAST" && [ ! -e "$T/n5/qe.log" ]; say "n5 UMA 가중치가 봉인과 다르면 CHECK 에서 멈춘다" $?
   run n4 "$UP"; grep -q '⛔ 아직 돌거나 잠깐 멈춤이다' "$LAST"; say "n6 끝나지 않은 런은 올리지 않는다" $?
+}
+g_l() {
+  home l "$T/base_good.git"; local k=0 what js
+  while IFS='|' read -r what js; do
+    k=$((k + 1)); if [ "$js" = 깨짐 ]; then echo '{"decisions": [' > "$T/l/led"; else led "$T/l/led" ${js:+"$js"}; fi; putf l "$LEDGER" < "$T/l/led" || { say "l$k 원장 바꾸기" 1; continue; }
+    run l "$START"; grep -q "⛔ 부피 규칙 결정 $RULE 이 원장에 비준된 것으로 없다" "$LAST" && grep -q '지문 15 개 맞음' "$LAST" && ! grep -q '^== ②' "$LAST" && [ ! -e "$(Rof l)" ] && nots l; say "l$k 원장에 부피 규칙 결정이 $what → 시작하지 않는다" $?
+  done <<'EOF'
+아직 proposed 다|{"decision_state": "proposed", "status": "proposed"}
+없다|
+active 인데 비준 기록이 없다|{"decision_state": "active", "status": "active"}
+비준됐지만 superseded 다|{"decision_state": "superseded", "status": "superseded", "ratification": {"state": "ratified"}}
+읽을 수 없는 글이다|깨짐
+EOF
+}
+g_c() {   # 12-24 kgy 꼴 — 규칙이 없던 도구가 UMA 155 를 다 적고 고르기에서 멈춘 폴더 (요오드 상 하나가 2.4 배로 벌어져 가장 낮다) 를 새 도구로 잇는다
+  home c "$T/base_good.git"; run c "$START"; done_ c 400; local R b h t X; R=$(Rof c); [ -e "$R/END.txt" ] || { say "c0 앞 런" 1; return; }
+  "$PY_BIN" - "$R" <<'PY' || { say "c0 멈춘 폴더 꾸미기" 1; return; }
+import glob, json, sys
+n = 0
+for p in sorted(glob.glob(sys.argv[1] + '/uma/*.jsonl')):
+    L = [json.loads(x) for x in open(p, encoding='utf-8')]
+    for r in L:
+        r['tool'] = 'dc3ed9d274beb5e7'                      # 규칙이 없던 도구가 적은 기록
+        if r['task'] == 'phase:mp-639751':
+            r['energy']['value'], r['volume_ratio'], n = -9.0 * r['nat'], 2.377, n + 1
+    open(p, 'w', encoding='utf-8').write(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in L))
+sys.exit(n != 1)
+PY
+  rm -rf "${R:?}"/jobs/mp_* "${R:?}/refs_collect"; rm -f "${R:?}/jobs.jsonl" "$R/segments.tsv" "$R/pick.json" "$R/pick.txt" "$R/END.txt" "$R/verdict.txt" "${T:?}/c/qe.log"; cp "$REPO/$OLD/STOPPED.txt" "$R/STOPPED.txt"
+  led "$T/c/led" '{"decision_state": "active", "ratification": {"state": "ratified"}}' && putf c "$LEDGER" < "$T/c/led"      # status 칸이 없는 옛 꼴 (비준된 옛 항목들이 이렇다) 도 받는다
+  putf c "$OLD/STOPPED.txt" < "$REPO/$OLD/STOPPED.txt"; h=$(cat "$R"/uma/*.jsonl | sha256sum); b=$(tip c)
+  run c "$UP"; grep -q '⛔ 12-24 에 멈춘 그대로다' "$LAST" && [ "$(tip c)" = "$b" ]; say "c1 이어 돌리기 전에 올리기 줄 → 이미 올라가 있다고 말하고 새 자리를 안 쓴다" $?
+  run c "$START"; grep -q '^✅ 시작했다' "$LAST" && grep -q '앞서 돌던 폴더라 이어 돈다' "$LAST" && grep -qF "부피 규칙 결정이 비준돼 있다 ($RULE)" "$LAST"; say "c2 멈춘 폴더에 시작 줄 — 결정을 확인하고 이어 돈다" $?
+  done_ c 400; [ -e "$R/END.txt" ] && [ "$(recs c)" = 155 ] && [ "$(cat "$R"/uma/*.jsonl | sha256sum)" = "$h" ] && [ "$(for X in "$R"/logs/uma_s?.log; do tail -n 1 "$X"; done | grep -c '끝 — 이번에 0 · 메모리 부족 0')" = 2 ] && ls "$R"/logs/STOPPED_*.txt > /dev/null 2>&1; say "c3 UMA 는 하나도 다시 안 돌고 (기록 155 그대로) 고르기로 간다" $?
+  [ "$(sort -u "$T/c/qe.log" | wc -l)" = 4 ] && grep -qx 'DROPPED=I__mp-639751 (2.38)' "$R/pick.txt" && grep -q '뺀 상 I__mp-639751 (2.38)' "$R/logs/pick.log" \
+    && grep -q '^판정 S0-6 · S0-7 기준 채움 (UMA 155/155 · 미수렴 상 0 · vc-relax ok 4/4 · 부피 규칙으로 뺀 상 I__mp-639751 (2.38))' "$R/verdict.txt"; say "c4 벌어진 상을 빼고 vc-relax 넷 → 끝 · 고르기 화면 · pick.txt · 판정 줄에 뺀 상" $?
+  watch_ c | grep -qF '부피 규칙으로 뺀 상 I__mp-639751 (2.38)'; say "c5 watch 에도 보인다" $?
+  run c "$UP"; t=$(tip c); grep -q '^✅ 올렸다 — ' "$LAST" && grep -qF " · $OUT" "$LAST" && [ "$t" != "$b" ] && [ "$(git --git-dir="$T/c/origin.git" diff --name-only "$b" "$t" | grep -vc "^$OUT/")" = 0 ]; say "c6 새 자리에만 올라간다 — 앞서 멈춘 기록은 그대로다" $?
+  mkdir -p "$T/c/x"; git --git-dir="$T/c/origin.git" archive "$t" "$OUT" | tar -xf - -C "$T/c/x"; X=$T/c/x/$OUT
+  "$PY_BIN" -c 'import json, sys; g = json.load(open(sys.argv[1] + "/pick.json", encoding="utf-8"))["volume_guard"]; sys.exit(g["decision"] != sys.argv[2] or g["limits"] != [1 / 1.5, 1.5] or [(d["name"], d["volume_ratio"]) for d in g["dropped"]] != [("I__mp-639751", 2.377)])' "$X" "$RULE" \
+    && "$PY_BIN" -B "$SEED/$DRV" g0 --expect-seal "$FSEAL" --raw "$X" > "$T/c/g0.txt" 2>&1; [ "$(grep -cE '^  G0 .*: (통과|불통과)$' "$T/c/g0.txt" 2>/dev/null)" = 6 ]; say "c7 올린 묶음 — pick.json 에 결정 id · 한계 · 뺀 상 · g0 이 같은 규칙으로 다시 골라 여섯 항목을 다 계산한다" $?
 }
 g_g() {
   home g "$T/base_good.git"; echo 12000 > "$T/g/used"; GPUW=60 run g "$START" FAKE_GPU_FILE="$T/g/used" START_WAIT=3; grep -q '^✅ 러너는 떠 있고 처음 점검 중이다' "$LAST" && grep -q 'GPU 대기' "$LAST" && [ ! -e "$(Rof g)/refs_meta.json" ]; say "g1 GPU 가 바쁘면 기다린다고 말하고 (12,000 MiB) 아무것도 안 띄운다" $?
@@ -238,10 +301,12 @@ g_g() {
 }
 g_u() {
   home u1 "$T/base_good.git"; run u1 "$START" FAKE_UMA_OOM2=mp-1186,mp-2286; done_ u1 400; [ -e "$(Rof u1)/END.txt" ] && [ "$(recs u1)" = 155 ] && grep -q '메모리 부족' "$(Rof u1)/logs/uma_s0.log" "$(Rof u1)/logs/uma_s1.log"; say "u1 조각 둘에서 메모리가 모자란 과제 → 한 조각으로 다시 해서 끝까지" $?
+  gone u1
   home u2 "$T/base_good.git"; run u2 "$START" FAKE_UMA_OOM=mp-1186; done_ u2 400; grep -q '^PHASE=V' "$(Rof u2)/STOPPED.txt" && grep -q '한 조각으로도 GPU 메모리가 모자란' "$(Rof u2)/STOPPED.txt" && [ "$(recs u2)" = 154 ] && [ ! -e "$T/u2/qe.log" ]; say "u2 한 조각으로도 모자라면 V 에서 멈춤 (나머지 154 기록은 남는다)" $?
 }
 g_v() {
   home v1 "$T/base_good.git"; run v1 "$START" FAKE_UMA_ERR=mp-1186; done_ v1 400; grep -q '^PHASE=V' "$(Rof v1)/STOPPED.txt" && grep -q 'UMA: 조각 [01] rc=[1-9]' "$(Rof v1)/STOPPED.txt" && grep -q '가짜 UMA 오류' "$(Rof v1)/STOPPED.txt" && [ ! -e "$T/v1/qe.log" ]; say "v1 조각이 메모리 아닌 오류로 죽으면 까닭과 함께 V 에서 멈춤" $?
+  gone v1
   home v2 "$T/base_good.git"; run v2 "$START" FAKE_UMA_BAD=mp-1186; done_ v2 400; grep -q '^PHASE=P' "$(Rof v2)/STOPPED.txt" && grep -q '아래 한계로 넣으면 이긴 상이 바뀐다' "$(Rof v2)/STOPPED.txt" && [ "$(recs v2)" = 155 ] && [ ! -e "$T/v2/qe.log" ]; say "v2 이길 수 있는 상이 미수렴이면 고르기 (P) 에서 멈춤 — DFT 는 안 돈다" $?
 }
 g_r1() {
@@ -278,8 +343,8 @@ g_t() {
 }
 
 echo "== 가짜 kgy 시험 — git $(PATH="$T/bin:$PATH" git --version | cut -d' ' -f3) · 스크립트 ${SCR_REAL:0:12}…"
-GROUPS_=${ONLY:-s p n g u v r1 r2 r3 f t}; n=0
-for g in $GROUPS_; do ( "g_$g" > "$T/res/$g" 2>&1 ) & n=$((n + 1)); while [ "$(jobs -rp | wc -l)" -ge "${PAR:-4}" ]; do sleep 1; done; done; wait
+GROUPS_=${ONLY:-s p n l c g u v r1 r2 r3 f t}; n=0
+for g in $GROUPS_; do ( "g_$g" > "$T/res/$g" 2>&1; gone "$g" "$g"{1..5} ) & n=$((n + 1)); while [ "$(jobs -rp | wc -l)" -ge "${PAR:-4}" ]; do sleep 1; done; done; wait
 for g in $GROUPS_; do cat "$T/res/$g"; done
 OK=$(cat "$T"/res/* | grep -c '^  ✓ '); FAIL=$(cat "$T"/res/* | grep -c '^  ✗ ')
 echo "합계: $OK 통과 · $FAIL 실패"; [ "$FAIL" = 0 ] && [ "$OK" -gt 0 ]

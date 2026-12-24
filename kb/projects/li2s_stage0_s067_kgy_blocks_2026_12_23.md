@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · 
 date: 2026-12-23
 updated: 2026-12-24
 tags: [li2s-cathode, li2s-doping, stage0, s0-6, s0-7, paste-blocks, kgy, uma, qe, gpu, vc-relax, e1, g0]
-status: ⏸ S0-6 (UMA) 끝 · 고르기에서 멈춤 (12-24 09:06 · 이긴 상에 전자 홀수인 구리 금속 · DFT 0 시간) · 봉인 0ddb3b2d… · 계획 e41be446… · 상한 = 카드의 vc-relax ≤ 6 잡 안에서 vc-relax 10 GPU-h · UMA 6 시간 · ⏭ 사용자가 올리기 줄을 붙인다 → 이긴 상 목록을 보고 결정
+status: ⏸ S0-6 (UMA) 끝 · 12-24 09:06 고르기에서 멈춤 (벌어진 요오드 상이 이김 · DFT 0 시간 · 기록 올라옴) → 부피 규칙 (D-2026-12-24-li2s-stage0-volume-guard) 을 넣어 이어 도는 줄 준비됨 · 이 결정이 원장에 비준돼 있어야 시작해요 · 봉인 0ddb3b2d… · 계획 e41be446… 그대로 · 상한 vc-relax 10 GPU-h · ⏭ 비준 뒤 사용자가 kgy 에 시작 줄 한 번 (고르기 → vc-relax 넷)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -19,7 +19,7 @@ evidenceScope: single-source
 허브 `kb/projects/li2s_cathode_doping_track_2026_12_08.md` · 앞 블록 `kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md` (S0-4 · S0-5 — 둘 다 회수 끝).
 도구 — 구동기 `tools/doping/li2s_stage0_refs.py` (새 파일 · S0-1–S0-5 구동기 `li2s_stage0_run.py` 는 그대로) · 러너 `tools/doping/run_li2s_stage0_kgy.sh` (`MODE=S06`) · 감시 `tools/doping/watch_li2s_stage0.sh` · 붙이는 줄이 부르는 스크립트 `tools/doping/li2s_refs_kgy.sh`.
 사용자 12-23 *"kgy 끝나서 kgy에서 해도 될듯 이어서"* — 새 카드가 아니라 비준된 0 단계 카드의 남은 두 조각이에요.
-**결과 전** — 이 노트에는 에너지 · 힘 값이 없어요. 아래 기준은 값을 보기 전에 정했고, 구동기 머리와 계획 해시에 같은 수가 들어 있어요.
+**결과 전** — 이 노트에는 에너지 · 힘 값이 없어요. 아래 '결과 전 기준' 은 값을 보기 전에 정했고, 구동기 머리와 계획 해시에 같은 수가 들어 있어요. 예외가 하나 있어요 — 12-24 에 더한 부피 규칙은 결과 전 기준이 아니라서 절을 따로 뒀어요.
 
 ## 무엇을 하나
 
@@ -52,14 +52,31 @@ evidenceScope: single-source
 **DFT Li₂S** = 10-09 프리미티브 vc-relax. S0-2 의 무도핑 81 원자 셀과 화학식당 1 meV 안에서 맞아서 (시작 전에 확인 · 다르면 계획이 안 서요) 대조 잡을 따로 안 돌려요.
 
 **비용** — vc-relax 는 카드 상한이 '6 잡' 이고, 여기서는 **10 GPU-h** 로 더 조였어요 (넘으면 깨끗이 멈춤). UMA 는 **6 시간**. 둘 다 늘리려면 사용자 결정이에요.
-어림 (실측 아님): UMA 조각 둘로 1–2 시간 + vc-relax 1–2 시간 ≈ 하루 저녁. GPU 는 카드 합계 8,000 MiB 이하 (다른 잡이 없을 때) 일 때만 시작하고, 바쁘면 6 시간까지 기다려요.
+UMA 155 과제는 kgy 에서 3 분쯤 걸렸어요 (실측 · 12-24). vc-relax 네 잡은 1–2 시간 안쪽으로 어림해요 (실측 아님 — 견줄 만한 것은 앞서 돌린 3 원자 Li₂S vc-relax 로, GPU 로 1 분 남짓이었어요). GPU 는 카드 합계 8,000 MiB 이하 (다른 잡이 없을 때) 일 때만 시작하고, 바쁘면 6 시간까지 기다려요.
+
+## 12-24 고르기에서 멈춘 까닭과 부피 규칙
+
+**무슨 일이 있었나.** UMA 155 과제는 다 끝났고 미수렴도 없었어요. 그런데 Cu/I 셀의 이긴 분해가 '구리 금속 + 요오드 + Li₂S' 로 나왔고, 구리 금속은 전자 수가 홀수라 DFT 입력을 안 만들게 돼 있어서 거기서 멈췄어요. DFT 는 하나도 안 돌았어요. 그때 기록은 `db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067` 에 있어요.
+
+**왜 그랬나.** 요오드 상 하나 (I__mp-639751) 가 원인이에요. 단위셀에 원자가 하나뿐인 구조인데, UMA 로 셀까지 풀자 요오드 줄끼리 4.2 Å 에서 6.5 Å 로 벌어져 부피가 MP 값의 2.38 배가 됐어요 (줄 안의 I–I 는 2.9 → 3.0 Å 로 거의 그대로예요). UMA 는 이 벌어진 구조의 에너지를 아주 낮게 내서, 요오드가 LiI 대신 이겨 버렸어요.
+
+**규칙** (`D-2026-12-24-li2s-stage0-volume-guard`). UMA 로 이완한 뒤 부피가 MP 부피의 1/1.5–1.5 배를 벗어난 상은 MP 구조를 잃은 것으로 보고 분해 후보에서 빼요.
+- 뺀 상은 이름과 부피 비를 고르기 화면 · `pick.json` · 판정 줄에 남겨요.
+- 기준인 반형석 Li₂S 가 벗어나면 빼지 않고 멈춰요.
+- 미수렴 상도 부피가 벗어났으면 빼요. 부피가 멀쩡하면 위의 미수렴 규칙 (20 meV/원자 낮춰 다시 풀기) 그대로예요.
+- 저장소에서 판정할 때 (`g0`) 도 올라온 UMA 기록에서 같은 규칙으로 다시 고르고, 올라온 고르기와 다르면 판정하지 않아요.
+
+⚠ **이 규칙은 결과 전 기준이 아니에요.** UMA 로 이긴 상의 이름을 본 뒤에 정했어요. 다만 DFT vc-relax 는 하나도 돌리기 전이고, 이긴 상은 한계를 어디에 두느냐에 기대지 않아요 — 위 끝을 1.1 부터 2.3 까지 바꿔도 네 셀의 이긴 분해가 모두 같아요. 148 상 가운데 이 규칙에 걸리는 것은 그 요오드 하나이고, 나머지의 부피 비는 0.86–1.32 예요.
+
+**규칙을 넣으면** vc-relax 는 네 잡이에요 — ZrS₂ (3 원자) · Li₂Se (3 원자) · LiI (4 원자) · Li₃CuS₂ (12 원자). 넷 다 입력이 계획에 이미 들어 있어서 계획 해시는 그대로예요.
 
 ## 시작 — kgy 에 한 번
 
-이 줄은 GPU run 을 시작해요 (CPU 는 지문 · 계획 검사만). 끊긴 런이나 잠깐 멈춘 런이면 같은 줄로 이어 돌아요.
+이 줄은 GPU run 을 시작해요 (CPU 는 지문 · 계획 검사만). 12-24 에 멈춘 폴더를 그대로 이어요 — UMA 는 다시 안 돌고 고르기부터 가서 vc-relax 네 잡을 돌아요.
+부피 규칙 결정이 원장에 비준돼 있지 않으면 그렇게 말하고 시작하지 않아요. 끊긴 런이나 잠깐 멈춘 런도 같은 줄로 이어 돌아요.
 
 ```bash
-set +H; M=$HOME/lldvar; F=$HOME/work/li2s_refs_kgy.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/doping/li2s_refs_kgy.sh > $F && echo "aa45d9ec8222c669cb29f156d639e0f5ce93ff46abc51e7b776b04a2d4eba14c  $F" | sha256sum -c --quiet - && bash $F start || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (시작하지 않았거나 멈췄다)"
+set +H; M=$HOME/lldvar; F=$HOME/work/li2s_refs_kgy.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/doping/li2s_refs_kgy.sh > $F && echo "fe3d494665f59c643fd7c2a5c85dfb488412f0a5aadf8c4ff079034c5c94443f  $F" | sha256sum -c --quiet - && bash $F start || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (시작하지 않았거나 멈췄다)"
 ```
 
 ## watch 한 줄
@@ -76,10 +93,11 @@ watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/
 GitHub 아이디와 토큰을 물어요. 푸시만 실패했으면 같은 줄을 다시 붙이면 돼요 (푸시만 다시 해요).
 
 ```bash
-set +H; M=$HOME/lldvar; F=$HOME/work/li2s_refs_kgy.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/doping/li2s_refs_kgy.sh > $F && echo "aa45d9ec8222c669cb29f156d639e0f5ce93ff46abc51e7b776b04a2d4eba14c  $F" | sha256sum -c --quiet - && bash $F upload || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (계산 결과는 그대로 있다)"
+set +H; M=$HOME/lldvar; F=$HOME/work/li2s_refs_kgy.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/doping/li2s_refs_kgy.sh > $F && echo "fe3d494665f59c643fd7c2a5c85dfb488412f0a5aadf8c4ff079034c5c94443f  $F" | sha256sum -c --quiet - && bash $F upload || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (계산 결과는 그대로 있다)"
 ```
 
-올라가는 곳은 `db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067` 예요. <!-- lint-skip-path -->
+올라가는 곳은 `db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07` 예요. <!-- lint-skip-path -->
+앞서 멈춘 기록 (`kgy_s067`) 은 그대로 둬요. 이어 돌리기 전에 이 줄을 붙이면 이미 올라가 있다고 말하고 멈춰요.
 
 ## 잠깐 멈춤 — 다른 짧은 잡에 kgy 를 내줄 때
 
@@ -93,17 +111,19 @@ UMA 도는 중이면 끝난 과제는 남고 돌던 것만 다시 해요. vc-rel
 
 - **끊김 · 재부팅** (watch 에 `러너가 끝 · 멈춤 표시 없이 사라졌다`) → 시작 줄을 그대로 다시. 기록된 과제 · 잡은 건너뛰고, 잘린 마지막 줄은 구동기가 옆으로 옮겨요.
 - **멈춤 CHECK** (GPU 6 시간 안 빔 · pw.x · 봉인 · UMA 가중치 · 계획) → 화면을 보내 주세요. GPU 만 문제였으면 시작 줄을 다시.
-- **멈춤 V · P** (메모리 · 시간 상한 · 위 기준) → 올리기 줄로 올린 뒤 여기서 같이 봐요. 다시 붙여도 같은 자리에서 멈춰요.
+- **멈춤 V · P** (메모리 · 시간 상한 · 위 기준) → 올리기 줄로 올린 뒤 여기서 같이 봐요. 다시 붙여도 같은 자리에서 멈춰요 (12-24 의 멈춤 P 만 예외예요 — 부피 규칙이 든 새 판이라 시작 줄로 이어요).
 - **멈춤 J** (QE 오류 · GPU 메모리 · 비용 상한) · **멈춤 C** (ok 아닌 잡) → 올리기 줄. 이어 돌릴지는 사용자 결정이에요.
 - **올리기가 누출 검사에서 멈춤** → 올리지 않은 채로 화면만 보내 주세요. 같은 줄을 다시 붙이면 만들다 만 묶음은 옆으로 옮기고 새로 묶어요.
 
 ## 시험
 
-`tools/doping/test_stage0_s067_kgy_blocks.sh` 가 이 노트에서 네 줄을 그대로 꺼내 가짜 kgy (가짜 홈 · tmux · 가짜 원격 · 실제 푸시) 에서 돌려요. 진짜는 구동기 · 러너 · 감시 · git 이고, 가짜는 UMA (장난감 계산기) · `pw.x` · `nvidia-smi` 예요. 옛 git (2.25.1) 과 kgy 와 같은 파이썬 판으로 47 가지가 통과했어요 (12-24).
-구동기 · 러너 · 감시는 `--selftest` 가 따로 있어요. 원자료로 G0 여섯 항목의 구조 검사 (값은 안 봐요) 는 `li2s_stage0_refs.py g0 --structure` 로 여기서 통과했어요.
+`tools/doping/test_stage0_s067_kgy_blocks.sh` 가 이 노트에서 네 줄을 그대로 꺼내 가짜 kgy (가짜 홈 · tmux · 가짜 원격 · 실제 푸시) 에서 돌려요. 진짜는 구동기 · 러너 · 감시 · git 이고, 가짜는 UMA (장난감 계산기) · `pw.x` · `nvidia-smi` 예요. 옛 git (2.25.1) 과 kgy 와 같은 파이썬 판으로 60 가지가 통과했어요 (12-24).
+12-24 에 더한 것은 셋이에요 — 부피 규칙 결정이 원장에 비준돼 있지 않으면 시작하지 않는지 (다섯 꼴), 고르기에서 멈춘 폴더를 새 판이 잇는지 (UMA 155 는 다시 안 돌고, 벌어진 상을 뺀 뒤 vc-relax 넷을 돌아 새 자리에 올라가요 · 일곱), 스크립트 · 구동기 · 노트가 같은 결정을 말하는지예요.
+구동기 · 러너 · 감시는 `--selftest` 가 따로 있어요 (114 · 84 · 94 가지 통과). 구동기 시험에는 kgy 에서 올라온 진짜 UMA 기록 155 개로 다시 고르면 위의 네 잡이 나오는지도 들어 있어요. 새 지킴 줄을 하나씩 깨면 시험이 빨강이 되는 것도 봤어요 (구동기 12 · 스크립트 6). 원자료로 G0 여섯 항목의 구조 검사 (값은 안 봐요) 는 `li2s_stage0_refs.py g0 --structure` 로 여기서 통과했어요.
 
 ## 못 본 것
 
-- 진짜 UMA 의 시간 · GPU 메모리 · 수렴 (148 상 가운데 몇이 미수렴인지) · 진짜 QE vc-relax 의 걸음 수 · 시간은 kgy 에서 처음 봐요.
+- 진짜 QE vc-relax 의 걸음 수 · 시간 · 수렴은 kgy 에서 처음 봐요 (UMA 는 12-24 에 끝났고 148 상 다 수렴했어요). 멈춘 폴더를 새 판으로 잇는 것도 진짜 kgy 에서는 처음이에요.
+- 부피 규칙은 부피만 봐요. 부피가 비슷한 채 다른 구조로 바뀐 상은 못 잡고, DFT 로 이완한 뒤의 부피에는 이 규칙이 없어요 (부피 비를 적기만 해요).
 - 껍질은 0.10 eV/원자 창 안의 MP 상이라, 창 밖의 상이 UMA 에서 이길 가능성은 안 봐요 (카드에 정한 범위예요).
 - MP 구조에서 시작한 이완이라 상전이 · 다른 배치는 안 찾아요.
