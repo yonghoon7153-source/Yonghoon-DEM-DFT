@@ -2610,6 +2610,12 @@ body[data-market="re"] .ticker-inner::-webkit-scrollbar { display: none; }
   min-height: 40px;
   padding-right: 36px;
 }
+.re-dict-search::-webkit-search-cancel-button,
+.re-map-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
 .re-dict-quick-row {
   display: flex;
   flex-wrap: wrap;
