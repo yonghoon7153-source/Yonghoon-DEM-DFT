@@ -1,0 +1,1124 @@
+{
+ "slug": "kutsch2026_springback_predensified_sulfide_se_binder_sheets_operation_pressure",
+ "dpi": 300,
+ "maxpx": 2880,
+ "generated": "2026-12-24",
+ "sources": [
+  "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 6,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Illustration of the inhomogeneous contacting of pre-densified SE-based separator samples by the rigid metal dies that are typically employed in lab cells, of the resulting contact resistances, and of two different approaches to eliminate inhomogeneous contacting. (a) After a compaction step of an SE or SE/binder-sheet (e.g., by pressing tools or calendaring) that reduces its porosity (ε), the sample becomes stiff. (b) Contacting a thus pre-densified sample in a typical lab cell design leads to a contact resistance (Rcont) that prevents an accurate quantification of the ionic conductivity (σLi) of the sample via electrochemical impedance spectroscopy (EIS), especially when the applied operation pressure (poper) is significantly smaller than the fabrication pressure (pfabr). (c) Two possible experimental approaches to minimize the contact resistance, either by introducing a highly conductive and compressible buffer layer between the sample and the rigid current collector dies (top), or by using flexible current collectors and a flexible cell housing, as is the case for a pouch cell design (bottom).",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    554,
+    400.5
+   ],
+   "w": 2222,
+   "h": 1461,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 8,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Left column: Photographs of the MPL side of the TP/MPL sheets (top image) and of the carbon fiber side (bottom images). For actual impedance measurements, the 8 mm diameter TP/MPL sheets are placed between the rigid current collector dies of the lab cell (i.e., the spring-cell) and the sample (SE or SE/binder-sheet separator), whereby the MPL sides are facing the sample. Complementary to the photos, SEM images of a TP/MPL sheet are shown (with the insets providing a zoomed-in view): (a) top-view of the carbon fiber side; (b) top-view of the MPL side; and, (c) cross-sectional view, with the MPL located at the bottom. Right column: (d) Pressure distribution maps for various cell pressures (poper = 20, 40, and 70 MPa), obtained with a pressure-sensing film (FUJIFILM) placed either directly between the rigid stainless steel dies of the spring-cell (left part) or between two TP/MPL sheets (with the MPL facing the pressure-sensing film) which are then sandwiched between the stainless steel dies (right part). The color code for the respective pressure scales is shown below the images (identical for 20 and 40 MPa). (e) Stress–strain curve of the TP/MPL sheet for operation pressures up to 50 MPa (note: strain is defined as the thickness at a given pressure over the thickness of the pristine TP/MPL sheet).",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    554,
+    518
+   ],
+   "w": 2222,
+   "h": 1951,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 9,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Influence of pre-densification and operation pressure (20 – 70 MPa) on the ionic conductivity (σLi) of LPSCl/HNBR-sheets (8.2 vol.%) measured via PEIS at 25 °C, using different approaches (see text). Green bars: σLi of not pre-densified samples that were compressed only at the given operation pressure (referred to as “pfabr = 0 MPa”). The hatched bars show σLi for separator sheets ex situ pre-densified at pfabr = 590 MPa: red bars: the dies used for pre-densification were replaced afterwards by the current collector dies of the spring-cell, and PEIS was measured at different poper values in the spring-cell (referred to as “ex situ w/o fixed dies”); yellow bars: pre-densification was done in the spring-cell with an external press inside the glove box, so that σLi could be determined at the subsequently set poper values without completely breaking the contact between the current collector dies and the sample (referred to as “ex situ w fixed dies”); blue bars: following the “ex situ w/o fixed dies” procedure but sandwiching the pre-densified sample between two TP/MPL sheets serving as buffer layer, followed by placing this sandwich between the current collector dies of the spring-cell (referred to as “ex situ Toray”; illustrated in the top panel of Fig. 1c); turquoise bars: sandwiching the pre-densified sample between two thin aluminum current collector foils, assembling this sandwich into a pouch cell, and applying different poper values via a spring-loaded pouch cell holder (referred to as “ex situ pouch”; illustrated in the lower panel of Fig. 1c). The error bars represent the standard deviation for three independently assembled and measured cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    62,
+    554,
+    496
+   ],
+   "w": 1105,
+   "h": 1859,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 10,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Ionic conductivity (σLi) at 25 °C and at different operation pressures (poper = 20, 40, 70, and 590 MPa) of LPSCl/HNBR-sheets with different HNBR volume fractions (see also Table I): (a) φHNBR = 1.7 vol.%; (b) φHNBR = 3.4 vol.%; (c) φHNBR = 8.2 vol.%; and, (d) φHNBR = 16.0 vol.%. The green bars depict the σLi values obtained for in situ compressed LPSCl/HNBR-sheets (“pfabr = 0 MPa”) and the blue bars those obtained for samples pre-densified ex situ at 590 MPa and determined using TP/MPL-based buffer layers (“ex situ Toray”). Values are given as the average of three independent sets of measurements, with the error bars marking the standard deviation.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    554,
+    428
+   ],
+   "w": 2222,
+   "h": 1576,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 11,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Comparison of the ionic conductivities of LPSCl/HNBR- and LPSCl/PIB-sheets compared at identical binder volume fractions (φbinder; see Table I) at 25 °C. (a) Maximum conductivity (σmax) that is obtained for samples in situ densified at 590 MPa (“pfabr = 0 MPa” approach) for LPSCl/HNBR-sheets (non-filled bars) and for LPSCl/PIB-sheets (filled bars). (b) Ionic conductivities of samples pre-densified ex situ at 590 MPa and determined at different operating pressures using TP/MPL-based buffer layers (“ex situ Toray” approach), σex situ,j (with j = 20, 40, or 70 MPa), normalized to σmax. The open triangles display the values for the LPSCl/HNBR-sheets and the solid circles those for the LPSCl/PIB-sheets. (c) Percentage loss in conductivity due to the springback effect, ∆σsb (as defined by Eq. 5), for both the LPSCl/HNBR-sheets (open triangles) and the LPSCl/PIB-sheets (solid circles). Note that the ∆σsb values were determined by averaging the σex situ,j values obtained for poper = 20 – 70 MPa; the error bars represent the standard deviation of ∆σsb based on the standard deviation of the σex situ,j and the σmax values. The height of the gray box marks the ∆σsb value for a pure LPSCl powder pellet.",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    64,
+    554,
+    743
+   ],
+   "w": 1105,
+   "h": 2880,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 12,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Evaluation of LPSCl/binder-sheets prepared with differently sized LPSCl particles. SEM images of LPSCl powders: (a) with a large particle size (LP) and a low BET area (BETLPSCl-LP = 3.8 m2 g−1); and, (b) with a small particle size (SP) and a high BET area (BETLPSCl-SP = 5.1 m2 g−1). For the same vol.% binder, a lower LPSCl BET area results in locally larger binder domain sizes (based on Eq. 7), which is expected to also result in a relatively larger volume gain upon the pressure relaxation-induced expansion of the binder phase (∆Vexp), as illustrated by the sketches in panels a and b (further discussed in Fig. 7). (c) Percentage loss in conductivity due to the springback effect, ∆σsb (defined by Eq. 5 and determined as described in Fig. 5), for LPSCl/HNBR-sheets (open triangles) and LPSCl/PIB-sheets (solid circles) with a binder content of 8.2 vol.%, based on the LPSCl materials with either a large particle size (LPSCl-LP; left data points) or a smaller particle size (LPSCl-SP; right data points). Note that the LPSCl-LP data are the same as those depicted in Fig. 5c for 8.2 vol.% binder.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    554,
+    353
+   ],
+   "w": 2222,
+   "h": 1263,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 13,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Illustration of the hypothesized morphological changes that would lead to the observed springback-induced conductivity losses (∆σsb) of LPSCl/binder-sheets shown in Figs. 5, 6c, and A2. (a) Sketch of the distribution of the polymer binder (in blue) and the LPSCl particles (in yellow) for samples that were only slightly densified in situ at an operation pressure of 70 MPa, still having a relatively high porosity of ≈23 %. (b) Upon in situ densification at poper = 590 MPa, leading to a near-zero porosity of ≈3 %, a plastic deformation of the SE particles occurs that increases the SE particle-to-particle contact, with the polymer only covering parts of the SE particle surfaces. When measured without pressure relaxation, this leads to the maximum observed conductivity (σmax). (c) When densified ex situ followed by pressure relaxation, the volume increase of the polymer phase (∆Vexp) and the concomitant loss of SE particle-to-particle contact lead to the observed springback-induced conductivity loss. (d) Upon ex situ densification at 590 MPa followed by pressure relaxation and re-compression to 590 MPa, the polymer phase gets re-compressed (i.e., ∆Vexp is reversed), which is hypothesized to result in a spreading of the polymer phase and a concomitant further loss of the SE particle-to-particle contact, resulting in an ionic conductivity that is lower than σmax.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    60,
+    554,
+    425
+   ],
+   "w": 2222,
+   "h": 1571,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 15,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Comparison of the impedance response (normalized to the separator thickness tsep), acquired at an operating pressure of poper = 70 MPa, of LPSCl/HNBR-sheets (separator-only; red lines) as well as of half-cells (cathode|separator|InLi) based on LPSCl/HNBR-sheet separators (half-cell; blue lines), using LPSCl/HNBR-sheets with different HNBR volume fractions: (a) 1.7 vol.%; (b) 8.2 vol.%; and, (c) 16.0 vol.%. In all cases the fabrication pressure of the LPSCl/HNBR-sheets was pfabr = 590 MPa. Separator-only measurements: the PEIS data were acquired using the TP/MPL-based buffer layers (“ex situ Toray”). Half-cell measurements: the PEIS data were acquired at OCV after a rest period of 2 h (under quasiblocking conditions); during cell assembly, the cathode fabrication pressure was pfabr-cath = 590 MPa, the LPSCl/HNBR-sheets separators were laminated to the cathode at pfabr = 590 MPa, and the InLi anode was then laminated to the separator-side of this assembly at 70 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    88,
+    287,
+    719
+   ],
+   "w": 1109,
+   "h": 2680,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 16,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Comparison of the impedance response of half-cells (cathode|separator|InLi), acquired at an operation pressure of poper = 70 MPa, composed of pre-densified cathodes (pfabr-cath = 590 MPa) and LPSCl/HNBR-sheet separators that were laminated onto the cathode either at a high fabrication pressure of pfabr = 590 MPa (blue lines; analogous to the half-cells shown in Fig. 8), yielding a low porosity of εsep ≈3 %, or at a low fabrication pressure of pfabr = 70 MPa (red lines), yielding a high porosity of εsep ≈23 %; the InLi anode was laminated onto the separator-side at 70 MPa. Impedance data for these half-cells based on LPSCl/HNBR-sheets with different HNBR volume fractions: (a) 1.7 vol.%; (b) 8.2 vol.%; and, (c) 16.0 vol.%.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    88,
+    287,
+    719
+   ],
+   "w": 1109,
+   "h": 2680,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 17,
+   "file": "fig_10.png",
+   "caption": "Figure 10. Specific discharge capacities and coulombic efficiencies (CE) of NCM622|LPSCl/HNBR|InLi half-cells cycled between 2.4 – 3.6 V (corresponding to ≈3.0 – 4.2 V vs Li+/Li) with different C-rates (specified in the figure; constant-current charge/discharge without constant-voltage holds) at 25 °C and at an operation pressure of 70 MPa. The nominal areal capacity of the NCM cathodes of ≈3.0 mAh cm−2 and the C-rates are referenced to a nominal specific capacity of ≈180 mAh gCAM−1 at the upper cutoff voltage of 4.2 V vs Li+/Li. Green symbols: data from cells based on LPSCl/HNBR separators with 1.7 vol.% HNBR, densified at either pfabr = 70 MPa to εsep ≈23 % (light green symbols), or at pfabr = 590 MPa to εsep ≈3 % (dark green symbols); representative impedance data prior to cycling are shown in Fig. 9a. Red symbols: data from cells based on LPSCl/HNBR separators with 16.0 vol.% HNBR, densified at either pfabr = 70 MPa to εsep ≈23 % (light red symbols), or at pfabr = 590 MPa to εsep ≈3 % (dark red symbols); representative impedance data prior to cycling are shown in Fig. 9c. Note that the slightly higher capacities of the last of each set of three C/20 cycles is due to additional impedance measurements after charge and discharge. The data represents the average of three independently prepared and measured cells, with the error bars representing the standard deviation.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    287,
+    504
+   ],
+   "w": 1109,
+   "h": 1892,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "fA1",
+   "kind": "figure",
+   "label": "A1",
+   "page": 19,
+   "file": "fig_A1.png",
+   "caption": "Figure A·1. Ionic conductivity (σLi) at 25 °C and at different operation pressures (poper = 20, 40, 70, and 590 MPa) of LPSCl/PIB-sheets with different PIB volume fractions (see also Table I): (a) φHNBR = 1.7 vol.%; (b) φHNBR = 3.4 vol.%; (c) φHNBR = 8.2 vol.%; and, (d) φHNBR = 16.0 vol.%. The green bars depict the σLi values obtained for in situ compressed LPSCl/PIB-sheets (“pfabr = 0 MPa”) and the blue bars those obtained for samples pre-densified ex situ at 590 MPa and determined using TP/MPL-based buffer layers (“ex situ Toray”). Values are given as the average of three independent sets of measurements, with the error bars marking the standard deviation.",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    70,
+    554,
+    448
+   ],
+   "w": 2222,
+   "h": 1626,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "도구가 찾지 못한 부록 그림 (도구 크롭 없음) — 캡션 끝 줄까지 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "fA2",
+   "kind": "figure",
+   "label": "A2",
+   "page": 19,
+   "file": "fig_A2.png",
+   "caption": "Figure A·2. Ionic conductivity (σLi) at 25 °C and at different operation pressures (poper = 20, 40, 70, and 590 MPa) of LPSCl/HNBR-sheets with 16.0 vol.% HNBR. The green bars depict the σLi values obtained for in situ compressed LPSCl/HNBR-sheets (“pfabr = 0 MPa”) and the blue bars those obtained for samples pre-densified ex situ at 590 MPa and determined using TP/MPL-based buffer layers (“ex situ Toray”, see Fig. 5). The right-most blue bar indicates a sample which was pre-densified ex situ at pfabr = 590 MPa and then (after pressure relaxation and application of the TP/MPL-based buffer layers) evaluated at poper = 590 MPa. Values are given as the average of three independent sets of measurements, with the error bars marking the standard deviation (note: the data are the same as those shown in Fig. 5d, except for the additional data represented by the right-most blue bar).",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    466,
+    554,
+    738
+   ],
+   "w": 2222,
+   "h": 1184,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "도구가 찾지 못한 부록 그림 (도구 크롭 없음) — 캡션 끝 줄까지 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "fA3",
+   "kind": "figure",
+   "label": "A3",
+   "page": 20,
+   "file": "fig_A3.png",
+   "caption": "Figure A·3. Representative potential profiles acquired in NCM622|LPSCl/HNBR|InLi half-cells at a rate of C/5 (depicted is the second C/5 cycle from the cycling procedure shown in Fig. 10) and 25 °C cycled between 2.4 – 3.6 V (corresponding to ≈3.0 – 4.2 V vs Li+/Li) and at an operation pressure of 70 MPa as a function of the NCM specific capacity. (a) Respective profile for a cell based on LPSCl/HNBR separators with 1.7 vol.% HNBR, densified at either pfabr = 70 MPa to εsep ≈23 % (light green), or at pfabr = 590 MPa to εsep ≈3 % (dark green); (b) respective profile for a cell based on LPSCl/HNBR separators with 16.0 vol.% HNBR, densified at either pfabr = 70 MPa to εsep ≈23 % (light red), or at pfabr = 590 MPa to εsep ≈3 % (dark red).",
+   "rotated_deg": 0,
+   "bbox": [
+    33,
+    62,
+    554,
+    221.5
+   ],
+   "w": 2222,
+   "h": 715,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "도구가 찾지 못한 부록 그림 (도구 크롭 없음) — 캡션 끝 줄까지 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table I. Composition of the here prepared SE/binder-sheets with LPSCl (Li6PS5Cl) SE and with varying contents of either HNBR or PIB polymer binder. The binder weight content (χbinder, in [wt.%]) was adjusted to obtain equal binder volume percentages (φbinder, in [vol.%]), whereby the latter is the volume of binder referenced to the volume of SE and binder. A binder content of 0 wt.% or 0 vol.% corresponds to the pure SE powder.",
+   "rotated_deg": 0,
+   "bbox": [
+    146,
+    63,
+    442,
+    228
+   ],
+   "w": 1284,
+   "h": 738,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표와 캡션만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 머리 · 다섯 행 · 캡션 끝 줄을 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 4,
+   "file": "eq_01_binder_volume_fraction.png",
+   "caption": "식 1 · 바인더 부피 분율 φ_binder (질량 분율과 제품 규격 밀도에서)",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    296,
+    285.5,
+    324
+   ],
+   "w": 1453,
+   "h": 222,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 5,
+   "file": "eq_02_conductivity_from_rtot.png",
+   "caption": "식 2 · σ_Li = t_sep/(A·R_tot)",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    130,
+    553,
+    156
+   ],
+   "w": 1456,
+   "h": 211,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 6,
+   "file": "eq_03_inplane_resistivity_tp_mpl.png",
+   "caption": "식 3 · TP/MPL 면내 전자 비저항 (네 탐침)",
+   "rotated_deg": 0,
+   "bbox": [
+    115,
+    672.5,
+    285.5,
+    700
+   ],
+   "w": 1015,
+   "h": 219,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 7,
+   "file": "eq_04_effective_diffusion.png",
+   "caption": "식 4 · D_eff = D·(1−ε)/τ ∝ σ_Li",
+   "rotated_deg": 0,
+   "bbox": [
+    100,
+    60,
+    285.5,
+    88
+   ],
+   "w": 1098,
+   "h": 222,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 11,
+   "file": "eq_05_springback_loss_definition.png",
+   "caption": "식 5 · 되돌아옴에 따른 전도도 손실 Δσ_sb 의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    110,
+    379,
+    285.5,
+    408
+   ],
+   "w": 1042,
+   "h": 228,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 13,
+   "file": "eq_06_nominal_binder_thickness.png",
+   "caption": "식 6 · 명목 바인더 층 두께 d_binder",
+   "rotated_deg": 0,
+   "bbox": [
+    100,
+    488.5,
+    285.5,
+    516
+   ],
+   "w": 1098,
+   "h": 220,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 13,
+   "file": "eq_07_binder_thickness_ratio.png",
+   "caption": "식 7 · 입경이 다른 두 분말의 바인더 층 두께 비 r_binder",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    583.5,
+    285.5,
+    611
+   ],
+   "w": 1153,
+   "h": 220,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e8a",
+   "kind": "equation",
+   "label": "eq-8a",
+   "page": 14,
+   "file": "eq_08a_isothermal_compressibility.png",
+   "caption": "식 8a · 등온 압축률 β_T 의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    120,
+    578.5,
+    285.5,
+    613.5
+   ],
+   "w": 987,
+   "h": 262,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e8b",
+   "kind": "equation",
+   "label": "eq-8b",
+   "page": 14,
+   "file": "eq_08b_integrated_compressibility.png",
+   "caption": "식 8b · β_T 를 일정하다고 놓고 적분한 꼴",
+   "rotated_deg": 0,
+   "bbox": [
+    100,
+    646.5,
+    285.5,
+    670
+   ],
+   "w": 1098,
+   "h": 198,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e8c",
+   "kind": "equation",
+   "label": "eq-8c",
+   "page": 14,
+   "file": "eq_08c_relative_volume_change.png",
+   "caption": "식 8c · 압력 변화에 따른 상대 부피 변화 V_rel",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    724.5,
+    285.5,
+    748
+   ],
+   "w": 1181,
+   "h": 197,
+   "dpi": 400,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p02_abstract",
+   "page": 2,
+   "file": "txt_p02_abstract.png",
+   "caption": "초록 — 전도도 손실을 운전압에서 재고 \"volumetric expansion of the polymer phase\" 로 잇는다",
+   "rotated_deg": 0,
+   "bbox": [
+    82,
+    179.5,
+    506,
+    287.9
+   ],
+   "w": 1818,
+   "h": 503,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p03_aims_and_bruggeman_claim",
+   "page": 3,
+   "file": "txt_p03_aims_and_bruggeman_claim.png",
+   "caption": "서론 끝 — 이 논문이 한다고 적은 것 (Bruggeman 예측과의 비교 포함), 순수 분말 펠릿은 운전압에 둔하다는 앞선 보고",
+   "rotated_deg": 0,
+   "bbox": [
+    34.5,
+    345,
+    285.5,
+    694.5
+   ],
+   "w": 1097,
+   "h": 1507,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p03_materials_se_binder",
+   "page": 3,
+   "file": "txt_p03_materials_se_binder.png",
+   "caption": "재료 — SE 두 가지 (d50 · BET), HNBR · PIB 등급, 톨루엔",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      34.5,
+      724.5,
+      285.5,
+      746
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      302.5,
+      65,
+      553.5,
+      287
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 1092,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p03_p04_sheet_process",
+   "page": 3,
+   "file": "txt_p03_p04_sheet_process.png",
+   "caption": "시트 공정 — 고형분 · 닥터블레이드 400 µm · 건조 · 필름 ≈120 µm · 어느 SE 를 썼나 · 바인더 부피 분율을 맞춘 까닭",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      302.5,
+      425.5,
+      553.5,
+      746
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      34.5,
+      235.5,
+      285.5,
+      295.6
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 1663,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p04_density_1p64",
+   "page": 4,
+   "file": "txt_p04_density_1p64.png",
+   "caption": "부피 분율에 쓴 밀도 — HNBR 0.96 · PIB 0.91 · LPSCl 1.64 g/cm³ (제품 규격)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.5,
+    333.5,
+    285.5,
+    385
+   ],
+   "w": 1097,
+   "h": 266,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p04_p05_590MPa_setup_three_methods",
+   "page": 4,
+   "file": "txt_p04_p05_590MPa_setup_three_methods.png",
+   "caption": "σ_max 를 잰 고압 장치와 다 누른 뒤 재는 세 방법 (다이 뺌 · 다이 고정 · TP/MPL)",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      302.5,
+      691,
+      553.5,
+      751
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      34.5,
+      65.2,
+      285.5,
+      326
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 1414,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p05_peis_relaxation_thickness",
+   "page": 5,
+   "file": "txt_p05_peis_relaxation_thickness.png",
+   "caption": "PEIS 조건 · 총 이완 120 ± 1 분 · R_tot = R1 + R2 · 식 2 와 두께 기호가 빠진 문장",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      34.5,
+      535.5,
+      285.5,
+      746
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      302.5,
+      66.5,
+      553.5,
+      211
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 1556,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p07_tp_mpl_buffer",
+   "page": 7,
+   "file": "txt_p07_tp_mpl_buffer.png",
+   "caption": "TP/MPL 의 응력–변형률 — 20 MPa 에서 ≈65 %, 5 MPa 에서 ≈35 %",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    295.5,
+    553.5,
+    604.5
+   ],
+   "w": 1097,
+   "h": 1338,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p09_porosity_and_contact_resistance",
+   "page": 9,
+   "file": "txt_p09_porosity_and_contact_resistance.png",
+   "caption": "8.2 vol% HNBR 의 압력별 전도도와 기공 · 다이를 빼거나 고정한 측정의 접촉 저항 · TP/MPL 과 파우치가 같은 값",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      34.5,
+      270,
+      285.5,
+      733
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      302.5,
+      523.5,
+      553.5,
+      733
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 2879,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p10_p11_loss_44pct_and_binder_series",
+   "page": 10,
+   "file": "txt_p10_p11_loss_44pct_and_binder_series.png",
+   "caption": "같은 기공 ≈3 % 인데 ≈44 % 낮다 · 바인더 함량별 ≈16 · 22 · 44 · 66 %",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      34.5,
+      446.5,
+      285.5,
+      537.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      302.5,
+      546.3,
+      553.5,
+      718
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      34.5,
+      66.5,
+      285.5,
+      86.2
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 1279,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p11_intrinsic_and_eq5",
+   "page": 11,
+   "file": "txt_p11_intrinsic_and_eq5.png",
+   "caption": "접촉 저항을 뺀 뒤에도 남는 손실을 재료 고유로 돌리는 문장과 식 5 · σ_max 의 뜻",
+   "rotated_deg": 0,
+   "bbox": [
+    34.5,
+    146,
+    285.5,
+    452.5
+   ],
+   "w": 1097,
+   "h": 1328,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p12_hnbr_vs_pib",
+   "page": 12,
+   "file": "txt_p12_hnbr_vs_pib.png",
+   "caption": "HNBR 과 PIB 의 Δσ_sb 비교 (≈15 · ≈21 % · 8.2 와 16.0 vol% 의 차)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.5,
+    571.5,
+    285.5,
+    741
+   ],
+   "w": 1097,
+   "h": 757,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p12_pure_pellet_8pct",
+   "page": 12,
+   "file": "txt_p12_pure_pellet_8pct.png",
+   "caption": "순수 LPSCl 펠릿의 Δσ_sb ≈8 % @20 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    371,
+    553.5,
+    452
+   ],
+   "w": 1097,
+   "h": 389,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p13_particle_size_effect",
+   "page": 13,
+   "file": "txt_p13_particle_size_effect.png",
+   "caption": "SE 입경을 줄이면 ≈54 → ≈29 % (HNBR) · ≈41 → ≈19 % (PIB)",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      34.5,
+      715,
+      285.5,
+      745.5
+     ]
+    },
+    {
+     "page": 13,
+     "bbox": [
+      302.5,
+      443,
+      553.5,
+      554
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 667,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p13_p14_mechanism_plastic_deformation",
+   "page": 13,
+   "file": "txt_p13_p14_mechanism_plastic_deformation.png",
+   "caption": "기전 — ≤70 MPa 는 뚜렷한 소성 변형 없음, 590 MPa 에서 SE 소성 변형으로 접촉이 는다",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 13,
+     "bbox": [
+      302.5,
+      565.5,
+      553.5,
+      745.5
+     ]
+    },
+    {
+     "page": 14,
+     "bbox": [
+      34.5,
+      66.5,
+      285.5,
+      136
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 1116,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p14_quasi_constant_porosity_recompression",
+   "page": 14,
+   "file": "txt_p14_quasi_constant_porosity_recompression.png",
+   "caption": "탈압 뒤에도 기공이 거의 그대로 (≈3 %) 라는 문장과 590 MPa 재가압",
+   "rotated_deg": 0,
+   "bbox": [
+    34.5,
+    136,
+    285.5,
+    525
+   ],
+   "w": 1097,
+   "h": 1672,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p14_volume_expansion_estimate",
+   "page": 14,
+   "file": "txt_p14_volume_expansion_estimate.png",
+   "caption": "K 로 셈한 590 → 70 MPa 부피 팽창 — HNBR ≈30 · PIB ≈23 · LPSCl ≈2.4 %",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    61,
+    553.5,
+    226
+   ],
+   "w": 1097,
+   "h": 738,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p15_p16_halfcell_rtot",
+   "page": 15,
+   "file": "txt_p15_p16_halfcell_rtot.png",
+   "caption": "반쪽 전지 분리막의 R_tot 와 전도도 (70 ↔ 590 MPa · 세 함량)",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 15,
+     "bbox": [
+      302.5,
+      707.3,
+      553.5,
+      717.3
+     ]
+    },
+    {
+     "page": 16,
+     "bbox": [
+      302.5,
+      62,
+      553.5,
+      576
+     ]
+    }
+   ],
+   "w": 1097,
+   "h": 2259,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p17_fading_16vol",
+   "page": 17,
+   "file": "txt_p17_fading_16vol.png",
+   "caption": "16.0 vol% 셀의 용량 감쇠와 다공 분리막 셀의 비교 · 양극 쪽 되돌아옴은 모든 셀에서 같다고 놓았다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    302.5,
+    294.6,
+    553.5,
+    636.8
+   ],
+   "w": 1097,
+   "h": 1477,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p18_conclusion_10_to_65pct",
+   "page": 18,
+   "file": "txt_p18_conclusion_10_to_65pct.png",
+   "caption": "결론 — ≈10 → ≈65 %, \"the higher K, the lower the loss\"",
+   "rotated_deg": 0,
+   "bbox": [
+    34.5,
+    310.5,
+    285.5,
+    520
+   ],
+   "w": 1097,
+   "h": 924,
+   "dpi": 300,
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "1. The Springback Effect in Pre-Densified Sulfidic Solid ElectrolyteBinder-Sheets and Its Implication for All-Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
