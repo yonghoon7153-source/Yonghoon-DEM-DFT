@@ -607,5 +607,21 @@
     "GPU_시간": "누계 ≈ 608.3 + 탐침 둘 ≈ 20 = ≈ 628 / 상한 650",
     "다음": "사용자: 블록 3 한 줄 (gabia_블록_3_2026_12_22) — rx_FP_cfg0019 가 끝나기 전 (≈ 12-24 20:50 KST) 에 걸면 사슬보다 먼저 돈다 → 끝나면 블록 4 → verdict",
     "by": "claude (본 세션) · 2026-12-23"
+  },
+  "gabia_블록_4_결과_2026_12_24 (k 탐침 회수 · 사용자가 붙인 출력)": {
+    "끝": "①–⑥ 통과 (수렴 + JOB DONE 2/2 · 파일 7 개 · 가린 줄 0 · 누출 0 · 260 KiB) → push 23c1b8012 · worktree 정리",
+    "지문": "SHA256SUMS 모두 맞음 (여기서 다시 셈)"
+  },
+  "판정_2026_12_24 (카드 4 · 미리 정한 도구 그대로)": {
+    "명령": "python3 tools/doping/b2o3_site_stage2.py verdict --read … --raw … --kplan … --kraw db/raw/b2o3_site_dft_kprobe_2026_12_22 --out db/properties/b2o3_site_dft_stage2_verdict_2026_12_22.json",
+    "산출": "db/properties/b2o3_site_dft_stage2_verdict_2026_12_22.json · sha256 3a8651a08c9341e4…",
+    "k_탐침": "ΔD +0.0015 eV/B ≤ 0.02 → 불발 · [3,3,1] 값 그대로",
+    "판정": "(b) — D -0.0480 eV/B (압력 네 조합 -0.0309 … -0.0079) · |D| < 0.10",
+    "허용_문장": [
+      "DFT 로도 못 가른다 (|D| < 0.10 eV/B).",
+      "두 자리 모두 O 를 B 옆에 둔 후보까지 넣은 비교다."
+    ],
+    "다음": "마감 제안 db/properties/b2o3_site_dft_closed_2026_12_24.json · D-2026-12-24-b2o3-site-dft-closed (사용자 비준 대기)",
+    "by": "claude (본 세션) · 2026-12-24"
   }
 }

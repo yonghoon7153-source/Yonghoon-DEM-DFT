@@ -3,7 +3,7 @@ title: "Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch
 date: 2026-12-24
 updated: 2026-12-24
 tags: [zn-battery, Zn 배터리, orca, hit2, gabia, kgy, cpu, runbook]
-status: 준비됨 (가짜 기계 셋에서 시험) — 사용자가 붙이면 시작한다
+status: gabia (12-24 20:33 · 랭크 다섯이라 다시 잡기 줄) · hit2 (12-24 20:56 · 랭크 여덟) 에서 도는 중 · kgy 는 바빠서 걸어 두기 줄
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -17,7 +17,7 @@ evidenceScope: single-source
 
 # Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄
 
-사용자 12-24 *'위 셋 + ibb CPU 40칸 … 이걸로하자'*. 첫 묶음은 **줄여도 되는지 확인하는 여덟 종** (카드 개정 1 의 ②) 이에요. 이 여덟이 끝나야 나머지를 열어요.
+사용자 12-24 *'위 셋 + ibb CPU 40칸 … 이걸로하자'*. 첫 묶음은 **줄여도 되는지 확인하는 여덟 종** (카드 개정 1 의 ②) 이에요. 이 여덟을 읽어야 나머지의 값을 봐요. 둘째 묶음 열 종은 ibb 에서 먼저 시작해요 (사용자 12-24 *'ibb 먼저 시작'* · 개정 2).
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 계획 `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` · 결정 `D-2026-12-24-zn-binder-cluster-amend1`.
 
 | 기계 | 종 | 어림 (시간) |
@@ -65,6 +65,28 @@ gabia:
 watch -n 30 'bash /data/work/runs/zn2a_2026_12_24/watch.sh'
 ```
 
+## 바쁜 기계 — 걸어 두기 · 랭크 다시 잡기
+
+랭크 수는 시작할 때 한 번 정해지고 끝까지 안 바뀌어요. 바쁠 때 시작하면 적은 랭크로 하루 반을 돌아요.
+
+**kgy — 걸어 두기.** 12-24 20:31 에 시작 줄이 `기계가 바쁘다` 로 멈췄어요 (물리 코어 8 · 부하 4.2 → 남는 코어 2 · 최소 3). 이 줄은 Li₂S 띠틈 잡 (tmux `li2s_s08`) 이 끝나고 5 분 뒤에 저절로 시작해요. 그때도 바쁘면 10 분마다 다시 봐요 (이틀까지).
+
+```bash
+set +H; M=$HOME/lldvar; F=$HOME/work/zn2_start.sh; W=$HOME/work/zn2_wait.sh; mkdir -p $HOME/work && git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn2_start.sh > $F && git -C $M show FETCH_HEAD:tools/zn/zn2_wait.sh > $W && echo "dcf869df1f043f9a58f210af58c0bd7a771e6a1710b43a50c249d88f80b44cd6  $W" | sha256sum -c --quiet - && bash $W kgy || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 프로그램은 건드리지 않았다)"
+```
+
+보는 줄 (기다리는 동안은 까닭을, 시작한 뒤에는 계산 화면을 보여 줘요 · 푸는 줄은 끝의 `watch` 를 `off` 로 바꾼 `bash $HOME/work/zn2_wait.sh kgy off`):
+
+```bash
+watch -n 30 'bash $HOME/work/zn2_wait.sh kgy watch'
+```
+
+**gabia — 랭크 다시 잡기.** 처음 시작할 때 도는 점검 (물 넷 · I₂) 이 부하를 올려 놓은 순간에 랭크 수가 정해져서 다섯으로 시작했어요 (12-24 20:33 화면). 비켜서 쓸 코어는 일곱쯤이에요. 이 줄은 세우고 3 분 기다렸다가 다시 시작해요. 점검은 되풀이하지 않고, 끝난 잡은 남고, 돌던 잡 하나만 처음부터 돌아요.
+
+```bash
+bash /data/work/zn2_start.sh gabia stop && sleep 180 && bash /data/work/zn2_start.sh gabia
+```
+
 ## 올리기 · 세우기
 
 러너 줄이 `끝` 이나 `멈춤` 이 되면 올려요. 세우기는 기계를 꺼야 할 때만 써요 — 돌던 잡 하나는 버려지고 (그 잡만 다음에 처음부터) 끝난 잡은 남아요.
@@ -90,7 +112,7 @@ python3 tools/zn/zn_funnel.py read db/inputs/zn_step2a_2026_12_24 --work <푼 �
 | 화면에 나오는 글 | 뜻과 할 일 |
 |---|---|
 | `tmux zn2 가 이미 있다` | 벌써 돌고 있어요. 보는 줄을 붙여요 |
-| `기계가 바쁘다` | 다른 계산이 코어를 쓰고 있어요. 그것이 끝난 뒤 같은 줄을 붙여요 |
+| `기계가 바쁘다` | 다른 계산이 코어를 쓰고 있어요. 위의 걸어 두기 줄을 붙이거나, 그것이 끝난 뒤 같은 줄을 붙여요 |
 | `지문이나 비준이 안 맞는다` | 저장소의 도구가 이 줄과 달라졌어요. 새 줄을 드릴게요 |
 | `hit2 와 다르다` | gabia 의 ORCA 가 다른 값을 내요. 화면을 보내 주세요 — 그 종은 다른 기계로 옮겨요 |
 | `아직 돌고 있다` | 올리는 줄을 일찍 붙였어요. 끝난 뒤 다시 붙여요 |
@@ -98,6 +120,8 @@ python3 tools/zn/zn_funnel.py read db/inputs/zn_step2a_2026_12_24 --work <푼 �
 
 ## 못 하는 것
 
+- 시작 줄이 `✅ 돌고 있다` 라고 해도 드물게 (러너가 `기계가 바쁘다` 를 남기고 꺼지는 0.1 초 사이에 보면) 틀릴 수 있어요. 보는 줄에서 `러너     도는 중` 인지 한 번 확인해요. 걸어 두기는 5 초 뒤에 다시 확인하고 시작으로 적어요. 시작 스크립트는 지금 지문이 걸려 있어 첫 묶음이 끝난 뒤에 고쳐요.
+- 화면의 `CPU … 합계` 가 잠깐 음수로 나올 수 있어요. 잡이 바뀌는 순간에 재서 그래요. 계산과는 상관없어요.
 - 진짜 ORCA 6.1.1 의 단일점만 · 진동만 한 출력은 이 줄로 처음 봐요. 글자 꼴이 도구가 아는 것과 다르면 첫 잡에서 멈추고 까닭을 말해요.
 - 두 기계에 같은 종을 돌리는 것은 못 막아요. 위 표대로 기계 이름만 맞춰 붙이면 겹치지 않아요.
 - 꺼진 잡을 중간에서 잇지 않아요. 그 잡 하나 (길면 두세 시간) 만 처음부터 다시 돌아요.

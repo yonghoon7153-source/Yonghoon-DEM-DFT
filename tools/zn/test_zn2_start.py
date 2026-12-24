@@ -26,7 +26,7 @@ sys.path.insert(0, HERE)
 import test_zn_day1_block as t0  # noqa: E402
 import zn_funnel as zf  # noqa: E402
 
-DOC, SH = os.path.join(REPO, "kb/projects/zn_step2_start_lines_2026_12_24.md"), "tools/zn/zn2_start.sh"
+DOC, SH, WT = os.path.join(REPO, "kb/projects/zn_step2_start_lines_2026_12_24.md"), "tools/zn/zn2_start.sh", "tools/zn/zn2_wait.sh"
 RAW, SET, NAME = "db/raw/zn_binder_cluster_2026_12_23/hit2_1223_190905", "db/inputs/zn_step2a_2026_12_24", "zn2a_2026_12_24"
 PROBE = ["h2o_r2_gas", "h2o_r2_smd", "h2o_b3g_smd", "h2o_r2_cpcm", "i2_r2_smd18"]
 KIN = {"hit2": ["zn_paa3rr_m"], "gabia": ["i3", "paa1_h", "i3_paa1_h", "zn_paa1_m", "zn_paa1_h"], "kgy": ["paa1_m", "i3_paa1_m", "paa3rr_m"]}
@@ -37,6 +37,7 @@ fp = lambda t: hashlib.sha256(t.encode() if isinstance(t, str) else t).hexdigest
 fences = lambda: [x.strip() for x in re.findall(r"^```bash\n(.*?)^```$", open(DOC, encoding="utf-8").read(), re.S | re.M)]
 short = lambda: {m[0]: m[1:] for m in re.findall(r"^\| (\w+) \| `(bash [^`]+ upload)` \| `(bash [^`]+ stop)` \|$", open(DOC, encoding="utf-8").read(), re.M)}
 FAST = [("sleep 5; new", "sleep 0.3; new"), ("seq 60); do sleep", "seq 200); do sleep")]
+SLOW = [("sleep 60; done", "sleep 0.3; done"), ("sleep 300", "sleep 1"), ("다시 본다\"; sleep 600; continue", "다시 본다\"; sleep 1; continue"), ("다시 본다\"; sleep 600\n", "다시 본다\"; sleep 1\n"), ("sleep 5; [ $rc", "sleep 1; [ $rc")]        # zn2_wait.sh 의 기다림
 DOC_HIT2, DOC_GABIA = t0.DOC, os.path.join(REPO, "kb/projects/zn_step0_gabia_block_2026_12_23.md")
 
 
@@ -75,9 +76,14 @@ class Box(t0.Home):
             assert t.count(a) == 1, a
             t = t.replace(a, b)
         for rel, a, b in patch:
-            if rel != SH:
+            if rel not in (SH, WT):
                 x = open(os.path.join(self.src, rel), encoding="utf-8").read(); self.put(rel, x.replace(a, b, 1)); t = t.replace(fp(x), fp(x.replace(a, b, 1)))
-        self.put(SH, t); self.line = self.line.replace(fp(rd(SH)), fp(t)); self.push("start script"); self.before = self.state()
+        w = rd(WT).replace(fp(rd(SH)), fp(t)); assert fp(t) in w
+        for a, b in [*SLOW, *((a, b) for rel, a, b in patch if rel == WT)]:
+            assert w.count(a) == 1, a
+            w = w.replace(a, b)
+        self.wait, self.wwatch, self.again = fix(fs[5]).replace(fp(rd(WT)), fp(w)), fix(fs[6]), fix(fs[7]).replace("sleep 180", "sleep 1")
+        self.put(SH, t); self.put(WT, w); self.line = self.line.replace(fp(rd(SH)), fp(t)); self.push("start script"); self.before = self.state()
         if who == "kgy" and OLDPY:
             self.exe("oldpy/python3", f'#!/bin/sh\nexec {OLDPY} "$@"\n')
 
@@ -90,7 +96,9 @@ class Box(t0.Home):
         g = lambda *a: t0.sh(["git", *a], self.repo, self.env)
         return "" if self.who == "hit2" else g("rev-parse", "HEAD") + g("status", "--porcelain") + g("for-each-ref", "refs/heads") + g("config", "-l", "--local") + g("rev-parse", "--is-shallow-repository")
 
-    def go(self, line=None, pre=""):
+    def go(self, line=None, pre="", plain=False):
+        if plain:
+            return self.paste(pre + line)                                     # 옛 git · 옛 파이썬은 부르는 쪽이 정해 둔다
         if self.who != "gabia" and OLD:
             pre += f"export PATH={OLD}/bin:$PATH GIT_EXEC_PATH={OLD}/libexec/git-core; unset GIT_CONFIG_COUNT; ulimit -n {256 if self.who == 'kgy' else 1024}; "
         if self.who == "kgy" and OLDPY:
@@ -204,13 +212,58 @@ def t_pins(H):
     os.rename(H.origin, H.origin + ".gone"); o = H.go(); chk("== ①" not in o and "보내 주세요" in o, "⛔음성: 저장소를 못 받으면 멈춘다")
 
 
-CASES = {"hit2": ("hit2", t_hit2), "gabia": ("gabia", t_gabia), "다름": ("gabia", t_differ), "kgy": ("kgy", t_kgy), "바쁨": ("hit2", t_busy), "세우기": ("kgy", t_halt), "지문": ("hit2", t_pins)}
+def t_wait(H):
+    host = os.path.join(H.root, "host.txt"); put = lambda x: open(host, "w").write(f"cores=8,load={x},mem=30000,disk=100"); put(6); log = lambda: open(os.path.join(H.R, "wait.log"), encoding="utf-8").read()
+    H.exe("hostpy/python3", f'#!/bin/sh\nZN_ORCA_TEST_HOST=$(cat {host}) exec {OLDPY or sys.executable} "$@"\n')
+    H.setenv(PATH=f"{H.root}/hostpy:" + (f"{OLD}/bin:" if OLD else "") + H.env["PATH"], **({"GIT_EXEC_PATH": f"{OLD}/libexec/git-core"} if OLD else {}))
+    H.tm("new-session", "-d", "-s", "li2s_s08", "sleep 900"); o = H.go(H.wait, plain=True); w = [x for x in o.split("\n") if x.startswith("watch -n 30 '")]
+    chk("✅ 걸어 뒀다 — Li₂S" in o and "⛔" not in o and H.alive("zn2wait") and w == [H.wwatch.replace("$HOME", H.env["HOME"]).replace(H.root, "")], "걸어 두기: 앞 잡이 도는 동안 걸린다 · 화면이 준 watch 줄이 문서의 줄과 같다"); time.sleep(3)
+    s = H.screen(H.wwatch); chk(not H.alive("zn2") and not H.calls() and "[기다림]" in s and "Li₂S 띠틈 (tmux li2s_s08) 이 도는 중" in s and "끝나기를 기다린다" in s, "걸어 두기: 앞 잡이 끝날 때까지 시작하지 않는다 · 화면이 까닭을 말한다")
+    o = H.go(H.wait, plain=True); chk("이미 걸려 있다" in o and "보내 주세요" in o and "못 띄웠다" not in o and log().count("걸었다") == 1, "⛔음성: 두 번 걸리지 않는다")
+    H.tm("kill-session", "-t", "=li2s_s08"); chk(H.until(lambda: log().count("아직 바쁘다") >= 2, 60) and "비켜서 쓸 코어가 1 개뿐이다 (최소 3)" in log() and not H.calls() and H.alive("zn2wait"), "걸어 두기: 앞 잡이 끝나도 바쁘면 다시 기다린다 (최소는 그대로)")
+    s = H.screen(H.wwatch); chk("앞 잡    없다" in s and "아직 바쁘다" in s, "걸어 두기: 바빠서 기다리는 화면"); put(2.6)
+    chk(H.until(lambda: H.alive("zn2") or H.has("END.txt"), 60) and H.finish() and H.has("END.txt") and H.kinds()[0] == KIN["kgy"] and "랭크 상한 4" in open(os.path.join(H.R, "runner.log"), encoding="utf-8").read(), "걸어 두기: 비면 저절로 시작해 맡은 셋을 끝까지 (랭크 상한 4)" + (" (옛 git)" if OLD else ""))
+    chk(H.until(lambda: not H.alive("zn2wait"), 30) and "✅ 시작했다" in log() and "종       3/3 끝" in H.screen(H.wwatch), "걸어 두기: 시작한 뒤에는 기다림이 닫히고 같은 watch 줄이 계산 화면을 보여 준다")
+    chk(H.calm(), "걸어 두기: 남의 세션과 ~/lldvar 의 판 · 고친 파일 · 설정이 그대로다")
+
+
+def t_wait_bad(H):
+    log = lambda: open(os.path.join(H.R, "wait.log"), encoding="utf-8").read(); H.setenv(FAKE_ORCA_PLAN="paa1_m__A1_opt=hang")
+    H.both("proposed", "none"); H.push("not ratified"); H.go(H.wait, plain=True)
+    chk(H.until(lambda: "⛔ 시작이 멈췄다" in log(), 60) and "비준되지 않았다" in log() and H.until(lambda: not H.alive("zn2wait"), 20) and not H.calls(), "⛔음성: 바쁜 것 말고 다른 까닭이면 되풀이하지 않고 끝낸다")
+    s = H.screen(H.wwatch); chk("[멈춤]" in s and "보내 주세요" in s and "비준되지 않았다" in s, "⛔음성: 그 까닭이 화면에 나온다"); H.both("active", "ratified"); H.push("ratified")
+    H.tm("new-session", "-d", "-s", "li2s_s08", "sleep 900"); H.go(H.wait, plain=True); o = H.go(f"bash {H.K}/zn2_wait.sh kgy off", plain=True); chk("✅ 풀었다" in o and not H.alive("zn2wait") and not H.calls(), "걸어 두기: 풀기"); H.tm("kill-session", "-t", "=li2s_s08")
+    H.go(H.wait, plain=True); chk(H.until(lambda: H.calls()[-1:] == ["paa1_m__A1_opt"], 90) and H.alive("zn2"), "걸어 두기: 앞 잡이 없으면 조금 뒤 바로 시작한다"); H.until(lambda: not H.alive("zn2wait"), 60); o = H.go(H.wait, plain=True); chk("벌써 돌고 있다" in o and "✅" not in o and "이미 걸려" not in o, "⛔음성: 도는 중에는 걸리지 않는다"); H.go(H.halt)
+    t = open(os.path.join(H.src, SH), encoding="utf-8").read(); H.put(SH, t + "# x\n"); H.push("start changed"); o = H.go(H.wait, plain=True); chk("시작 스크립트가 없거나 다르다" in o and not H.alive("zn2wait"), "⛔음성: 시작 스크립트가 다르면 걸지 않는다"); H.put(SH, t)
+    t = open(os.path.join(H.src, WT), encoding="utf-8").read(); H.put(WT, t + "# x\n"); H.push("wait changed"); o = H.go(H.wait, plain=True); chk("FAILED" in o and "걸어 뒀다" not in o and "보내 주세요" in o, "⛔음성: 기다리는 스크립트가 줄의 지문과 다르면 부르지 않는다")
+
+
+def t_wait_race(H):
+    """시작 스크립트가 꺼지는 러너를 '돌고 있다' 로 잘못 읽는 순간 (거짓 ✅) · 저장소를 잠깐 못 받는 것."""
+    host = os.path.join(H.root, "host.txt"); put = lambda x: open(host, "w").write(f"cores=8,load={x},mem=30000,disk=100"); put(6); log = lambda: open(os.path.join(H.R, "wait.log"), encoding="utf-8").read()
+    H.exe("hostpy/python3", f'#!/bin/sh\nZN_ORCA_TEST_HOST=$(cat {host}) exec {OLDPY or sys.executable} "$@"\n'); H.setenv(PATH=f"{H.root}/hostpy:" + H.env["PATH"]); H.go(H.wait, plain=True)
+    chk(H.until(lambda: log().count("아직 바쁘다") >= 2, 60) and "✅ 시작했다" not in log() and H.alive("zn2wait"), "⛔음성: 시작 스크립트가 거짓으로 ✅ 라고 해도 도는 것이 없으면 시작으로 적지 않고 다시 본다")
+    os.rename(H.origin, H.origin + ".gone"); chk(H.until(lambda: "저장소를 못 받았다" in log(), 60) and H.alive("zn2wait"), "⛔음성: 저장소를 잠깐 못 받아도 걸어 둔 것이 풀리지 않는다"); put(2.6); os.rename(H.origin + ".gone", H.origin)
+    chk(H.until(lambda: "✅ 시작했다" in log(), 90) and H.finish() and H.has("END.txt"), "걸어 두기: 다시 받아지면 시작한다")
+
+
+def t_again(H):
+    H.setenv(ZN_ORCA_TEST_HOST="cores=10,load=3.9,mem=40000,disk=100", FAKE_ORCA_PLAN="i2_r2_smd18=nothermo,paa1_h__A1_opt=hang"); log = lambda: open(os.path.join(H.R, "runner.log"), encoding="utf-8").read()
+    H.go(); chk(H.until(lambda: H.calls()[-1:] == ["paa1_h__A1_opt"], 90) and "랭크 상한 5" in log(), "gabia 다시 잡기: 점검 때문에 랭크 다섯으로 시작한 꼴"); n = len(H.calls())
+    H.setenv(ZN_ORCA_TEST_HOST="cores=10,load=1.4,mem=40000,disk=100", FAKE_ORCA_PLAN="i2_r2_smd18=nothermo"); o = H.go(H.again)
+    chk("✅ 멈췄다" in o and "③-1" not in o and "✅" in o.split("✅ 멈췄다")[1] and "⛔" not in o and H.finish() and "랭크 상한 7" in log(), "gabia 다시 잡기: 세우고 → 가라앉기를 기다렸다가 → 랭크 일곱으로 다시 (점검은 되풀이하지 않는다)")
+    c = H.calls(); chk(H.has("END.txt") and c.count("paa1_h__A1_opt") == 2 and all(c.count(x) == 1 for x in set(c) if x not in ("paa1_h__A1_opt",)) and len(c) > n and H.calm(), "gabia 다시 잡기: 돌던 잡 하나만 처음부터 · 나머지는 한 번씩")
+
+
+CASES = {"걸어 두기": ("kgy", t_wait), "걸기 멈춤": ("kgy", t_wait_bad), "거짓 시작": ("kgy", t_wait_race, [(SH, 'else stop "러너가 멈췄다 — 바로 위의 ⛔ 줄이 까닭이다"; fi', 'else echo "✅ 돌고 있다 (거짓)"; fi')]), "다시 잡기": ("gabia", t_again), "hit2": ("hit2", t_hit2), "gabia": ("gabia", t_gabia), "다름": ("gabia", t_differ), "kgy": ("kgy", t_kgy), "바쁨": ("hit2", t_busy), "세우기": ("kgy", t_halt), "지문": ("hit2", t_pins)}
 MUT = {
     "이미 도나": ('2> /dev/null && stop "tmux $T', '2> /dev/null && echo "tmux $T', ["세우기"]), "ORCA 있나": ('[ -x "$O" ] || stop', '[ -x "$O" ] || echo', ["지문"]),
     "지문 목록": ("sha256sum -c --quiet ZN2_PINS && ", "", ["지문"]), "비준": (' check "$SET" --approved', ' check "$SET"', ["지문"]), "gabia 맞대기": ('"$PY" "$D/tools/zn/zn_seed.py" --src', 'true "$PY" "$D/tools/zn/zn_seed.py" --src', ["다름"]),
     "세운 뒤 확인": ('[ -e "$R/.lock" ] && stop "아직', '[ -e "$R/.lock.x" ] && stop "아직', []), "올릴 도구의 지문": ('&& ( cd "$D" && sha256sum -c --quiet ZN2_PINS ) || stop "올릴', '|| stop "올릴', []), "올리기의 기계 이름": ('--label "$1" --pack', '--label hit2 --pack', ["gabia"]),
     "맞대기는 처음만": (' && [ ! -e "$R/RUNNER.json" ]', "", ["gabia"]), "점검 멈춤": ('--min_np 2 ) || stop', "--min_np 2 ) || echo", ["다름"]), "kgy 의 코어 셋": ("MIN=3", "MIN=4", ["kgy"]), "RETRY": ('= 1 ] && echo --retry', "= 2 ] && echo --retry", ["바쁨"]),
     "종 나눔": ('SP="zn_paa3rr_m"', 'SP="zn_paa3rr_m paa3rr_m"', ["hit2"]), "사본 꼴": ('> /dev/null && stop "~/lldvar', '> /dev/null && echo "~/lldvar', ["kgy"]),
+    "앞 잡 기다리기": ("while has $PREV; do", "while false; do", ["걸어 두기"], WT), "바쁘면 다시": ('[ -n "$x" ] || {', '{', ["걸어 두기"], WT), "한 번만 걸기": ('has $T && stop "이미', 'has $T && echo "이미', ["걸어 두기"], WT),
+    "거짓 ✅": ("{ has $RUN || [ -e \"$R/END.txt\" ]; } && ", "", ["거짓 시작"], WT), "못 받으면 다시": ('{ say "저장소를 못 받았다', '{ exit 1; say "저장소를 못 받았다', ["거짓 시작"], WT), "도는 중이면": ('has $RUN && stop', 'has $RUN && echo', ["걸기 멈춤"], WT), "시작 스크립트의 지문": ('sha256sum -c --quiet - > /dev/null 2>&1 || stop', 'sha256sum -c --quiet - > /dev/null 2>&1 || echo', ["걸기 멈춤"], WT), "다른 까닭이면 끝": ("tail -n 1)\n      [ -n", "tail -n 1); x=${x:-모름}\n      [ -n", ["걸기 멈춤"], WT),
     "멈춤을 말하기": ('else stop "러너가 멈췄다', 'else echo "러너가 멈췄다', ["바쁨"]), "gabia 의 다른 이름": ('*) stop "기계 이름이 없다', '*) M=$HOME/work/zn_day1_repo; K=$HOME/work; A=$HOME/apps; echo "기계 이름', ["지문"]),
 }
 
@@ -218,10 +271,10 @@ MUT = {
 def run(names, patch=()):
     T = tempfile.mkdtemp(prefix="zn2go_")
     try:
-        for k, (who, f) in CASES.items():
+        for k, (who, f, *x) in CASES.items():
             if names and k not in names:
                 continue
-            H = Box(T, who, patch)
+            H = Box(T, who, [*patch, *(x[0] if x else [])])
             try:
                 f(H)
             except Exception as x:
@@ -235,7 +288,10 @@ def run(names, patch=()):
 def repin():
     s = rd(SH); s2 = re.sub(r"[0-9a-f]{64}(  (?:tools|db)/[^\s\"]+)", lambda m: fp(open(os.path.join(REPO, m[1].strip()), "rb").read()) + m[1], s)
     d = rd(os.path.relpath(DOC, REPO)); d2 = re.sub(r"[0-9a-f]{64}(?=  \$F)", fp(s2), d)
-    open(os.path.join(REPO, SH), "w", encoding="utf-8").write(s2); open(DOC, "w", encoding="utf-8").write(d2); print("스크립트", fp(s2)[:16], "· 문서의 줄", d2.count(fp(s2)))
+    w = rd(WT); w2 = re.sub(r"(?<=^START=)[0-9a-f]{64}", fp(s2), w, flags=re.M); d2 = re.sub(r"[0-9a-f]{64}(?=  \$W)", fp(w2), d2)
+    for f, x in ((os.path.join(REPO, SH), s2), (os.path.join(REPO, WT), w2), (DOC, d2)):
+        open(f, "w", encoding="utf-8").write(x)
+    print("스크립트", fp(s2)[:16], "· 문서의 줄", d2.count(fp(s2)), "· 기다리는 것", fp(w2)[:16], d2.count(fp(w2)))
 
 
 def main():
@@ -243,8 +299,8 @@ def main():
         return repin()
     t0.SHOW = "--show" in ARGS; names = [x for x in ARGS if not x.startswith("--")]; me = [sys.executable, "-B", os.path.abspath(__file__)]
     if "--mutate" in ARGS:
-        for k, (a, b, cs) in MUT.items():
-            assert rd(SH).count(a) == 1, (k, rd(SH).count(a))
+        for k, (a, b, cs, *f) in MUT.items():
+            t = rd((f or [SH])[0]); assert t.count(a) == 1, (k, t.count(a))
         todo = [k for k in MUT if MUT[k][2]]
         with ThreadPoolExecutor(3) as ex:
             R = list(zip(todo, ex.map(lambda k: subprocess.run([*me, "--one-mutant", k], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=900).returncode, todo)))
@@ -252,15 +308,15 @@ def main():
             print(("  빨강 " if rc else "  ⛔ 초록 ") + k)
         red = sum(rc != 0 for _, rc in R); print(f"  변이 {red}/{len(R)} 빨강"); return 0 if red == len(R) else 1
     if "--one-mutant" in ARGS:
-        a, b, cs = MUT[ARGS[ARGS.index("--one-mutant") + 1]]; run(cs, [(SH, a, b)]); return 1 if t0.BAD else 0
+        a, b, cs, *f = MUT[ARGS[ARGS.index("--one-mutant") + 1]]; run(cs, [((f or [SH])[0], a, b)]); return 1 if t0.BAD else 0
     if "--case" in ARGS:
         i = ARGS.index("--case"); run([ARGS[i + 2]]); json.dump({"ok": t0.OK, "bad": t0.BAD, "screens": t0.SCREENS}, open(ARGS[i + 1], "w", encoding="utf-8")); return 1 if t0.BAD else 0
     fs, doc = fences(), rd(os.path.relpath(DOC, REPO)); pins = re.findall(r"([0-9a-f]{64})  ((?:tools|db)/[^\s\"]+)", rd(SH))
-    chk(len(fs) == 5 and all("\n" not in x for x in fs) and [x.count(fp(rd(SH))) for x in fs] == [1, 1, 1, 0, 0] and [re.findall(r"bash \$F (\w+)", x) for x in fs[:3]] == [[k] for k in KIN] and len(pins) == 8
+    chk(len(fs) == 8 and [x.count(fp(rd(WT))) for x in fs] == [0] * 5 + [1, 0, 0] and fp(rd(SH)) in rd(WT) and re.findall(r"bash \$W (\w+)", fs[5]) == ["kgy"] and all("\n" not in x for x in fs) and [x.count(fp(rd(SH))) for x in fs] == [1, 1, 1, 0, 0, 0, 0, 0] and [re.findall(r"bash \$F (\w+)", x) for x in fs[:3]] == [[k] for k in KIN] and len(pins) == 8
         and list(short()) == list(KIN) and all(re.findall(r"F=(\S+);", fs[i])[0] in x and x.split()[2] == k for i, (k, v) in enumerate(short().items()) for x in v)
         and all(fp(open(os.path.join(REPO, r), "rb").read()) == h for h, r in pins), "문서: 줄마다 한 줄 · 기계 이름 · 지문이 맞다 (안 맞으면 --repin)")
     sp = [s["name"] for s in json.loads(rd(SET + "/FUNNEL.json"))["species"]]; chk(sorted(sp) == sorted(x for v in KIN.values() for x in v) and all(f'SP="{" ".join(v)}"' in rd(SH) for v in KIN.values()) and all(f"| {k} |" in doc for k in KIN), "세트의 아홉 이름을 세 기계가 하나씩 겹치지 않게 맡는다")
-    chk(all(subprocess.run(["bash", "-n", "-c", x]).returncode == 0 for x in (*fs, rd(SH))) and not re.search(r"\d+\.\d+\.\d+\.\d+|git push|pkill", doc + rd(SH)), "문법 · 주소 · push · pkill 없음")
+    chk(all(subprocess.run(["bash", "-n", "-c", x]).returncode == 0 for x in (*fs, rd(SH), rd(WT))) and not re.search(r"\d+\.\d+\.\d+\.\d+|git push|pkill", doc + rd(SH) + rd(WT)), "문법 · 주소 · push · pkill 없음")
     if names:
         run(names)
     else:

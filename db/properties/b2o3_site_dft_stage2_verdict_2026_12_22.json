@@ -1,0 +1,254 @@
+{
+ "kind": "b2o3_site_dft_stage2_verdict/v1",
+ "card": {
+  "path": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+  "sha256": "3ec30f9e2e452ffa375390af5415e93abc4cecbde51486476c7007a54ffa79cd"
+ },
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "tool": {
+  "path": "tools/doping/b2o3_site_stage2.py",
+  "sha256": "0637a8bc6676a3a890d5f08164230ae698334fc852310111ffc69b4100d8f8a3"
+ },
+ "pins": {
+  "tools/doping/b2o3_site_dft.py": "3f2bbb56c420e481503d64b602afc992fba2231489810bea8a20fbe303a2c068",
+  "tools/doping/b2o3_bo_dft.py": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b",
+  "tools/doping/b2o3_bo_readout.py": "872d91f7508ad21c3d67f373bee228bd894994b731a77f69525818db3a8967cf"
+ },
+ "readings": {
+  "①_(a) 조건": "보정 전 + 2² 조합이 k [3,3,1] · [4,4,1] 두 묶음 모두에서 같은 자리를 |D| ≥ 0.10 으로 가리킬 때만 (a) · 싣는 값 = |ΔD| > 0.02 면 [4,4,1] · 아니면 [3,3,1] 의 보정 전 D",
+  "②_EOS": "이완 모델 하나라도 |P| > 2 GPa → 판정 안 함 (그 셀 EOS 먼저) · 조합이 갈리면 (b) (그 셀 EOS 로 풀지는 사용자 결정)",
+  "③_탐침_대상": "보정 전 · 네 조합에서 자리 최저가 된 구조 전부 (보통 둘 · 많아야 셋)",
+  "④_탐침_응력": "tstress 를 켠다 — 탐침의 P 는 기록만 · 압력 어림은 이완의 P",
+  "⑤_G3": "'O–P 꼴만으로 낸 D' 는 단일점 수준으로만 있다 (이완 셋이 모두 O–B 가족) — 기록 · 판정 아님",
+  "⑥_(b) 문장": "(b) 가 |D| < 0.10 때문이 아니면 카드의 (b) 문장을 쓰지 않는다 — 사용자에게 묻는다"
+ },
+ "read_sha256": "10ea0508bcd0200a1b6dfc9badd6c73caeb81fb391fbd5372f18feed82e73a04",
+ "kprobe_plan_sha256": "512d78e2f627bfd9ff95dd7cf645017c32a1e585621a6a4cc7a21770c53afc83",
+ "kprobe_raw_SHA256SUMS_sha256": "fe0376dc68caee14e78ec399ea2ceb66719735e60523872dbfeb5887b0cae765",
+ "verdict": {
+  "code": "b",
+  "lower_site": null,
+  "why": [
+   "k 3 3 1: 보정 전 |D| < 0.10 eV/B",
+   "k 4 4 1: 보정 전 |D| < 0.10 eV/B"
+  ]
+ },
+ "D_eV_per_B": -0.047974966492802196,
+ "k_used": [
+  3,
+  3,
+  1
+ ],
+ "relative_formation_energy_eV_per_B2O3": {
+  "B-Li": 0.0,
+  "B-P": -0.09594993298560439
+ },
+ "reactions": {
+  "B-P": "host + B2O3 + 5 Li2S -> [B-P] + 2 Li3PS4",
+  "B-Li": "host + B2O3 -> [B-Li] + 3 Li2S",
+  "reference": "Li2S / Li3PS4 exchange (B-Li = 0)"
+ },
+ "D_after_pressure_eV_per_B": [
+  -0.030868948321767675,
+  -0.007927323597868963
+ ],
+ "kprobe": {
+  "dD_eV_per_B": 0.0015001637220848352,
+  "threshold": 0.02,
+  "triggered": false,
+  "rows": [
+   {
+    "name": "BMP_00_OB",
+    "site": "B-P",
+    "E_eV": -35808.70037058162,
+    "P_GPa": -0.315,
+    "V_A3": 2436.330003077836,
+    "E441_minus_E331_eV": -0.020767729984072503,
+    "P_at_441_GPa": -0.318,
+    "force_max_comp_RyBohr": 0.00044851,
+    "nk": 10,
+    "wall": "4h17m",
+    "scf_out_sha256": "e93d6e5b24249a9996e988945ed842098d6ea58ac2ca3cfa756af136f31dd3fa"
+   },
+   {
+    "name": "BMLi_01_OB",
+    "site": "B-Li",
+    "E_eV": -34204.397813021606,
+    "P_GPa": -0.5429999999999999,
+    "V_A3": 2436.330003077836,
+    "E441_minus_E331_eV": -0.023768057428242173,
+    "P_at_441_GPa": -0.546,
+    "force_max_comp_RyBohr": 0.00068827,
+    "nk": 10,
+    "wall": "4h21m",
+    "scf_out_sha256": "786ba409ddb1eb269618ff48d70165ff32a75a0f4fb3c03ea477b695389157fc"
+   }
+  ],
+  "rule": "불발 → [3,3,1] 값 그대로"
+ },
+ "D_k331": [
+  {
+   "B_GPa": null,
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.047974966492802196,
+   "table_2D_eV_per_B2O3": -0.09594993298560439,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 21.7,
+    "B-Li": 21.7
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.013703859764973458,
+   "table_2D_eV_per_B2O3": -0.027407719529946917,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 21.7,
+    "B-Li": 32.5
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.030868948321767675,
+   "table_2D_eV_per_B2O3": -0.06173789664353535,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 32.5,
+    "B-Li": 21.7
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.007927323597868963,
+   "table_2D_eV_per_B2O3": -0.015854647195737925,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 32.5,
+    "B-Li": 32.5
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.02509241215466318,
+   "table_2D_eV_per_B2O3": -0.05018482430932636,
+   "lower_site": null
+  }
+ ],
+ "D_k441": [
+  {
+   "B_GPa": null,
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.04647480277071736,
+   "table_2D_eV_per_B2O3": -0.09294960554143472,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 21.7,
+    "B-Li": 21.7
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.012203696042888623,
+   "table_2D_eV_per_B2O3": -0.024407392085777246,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 21.7,
+    "B-Li": 32.5
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.02936878459968284,
+   "table_2D_eV_per_B2O3": -0.05873756919936568,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 32.5,
+    "B-Li": 21.7
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.0064271598757841275,
+   "table_2D_eV_per_B2O3": -0.012854319751568255,
+   "lower_site": null
+  },
+  {
+   "B_GPa": {
+    "B-P": 32.5,
+    "B-Li": 32.5
+   },
+   "site_min": {
+    "B-P": "BMP_00_OB",
+    "B-Li": "BMLi_01_OB"
+   },
+   "D_eV_per_B": -0.023592248432578344,
+   "table_2D_eV_per_B2O3": -0.04718449686515669,
+   "lower_site": null
+  }
+ ],
+ "pressure": {
+  "P_GPa": {
+   "BMP_04_OB": -0.414,
+   "BMLi_01_OB": -0.5429999999999999,
+   "BMP_00_OB": -0.315
+  },
+  "max_abs_GPa": 0.5429999999999999,
+  "limit_GPa": 2.0
+ },
+ "G3_single_point": {
+  "D_O-P_only": 0.1308311205566497,
+  "D_O-B_only": -0.10710857417234365,
+  "D_both": -0.10710857417234365,
+  "lower_site": {
+   "D_O-P_only": "B-Li",
+   "D_O-B_only": "B-P",
+   "D_both": "B-P"
+  },
+  "O_motif_changes_lean": true,
+  "relaxed_families": [
+   "O-B"
+  ],
+  "O-B_minus_O-P_eV": {
+   "B-P": -1.242243456399592,
+   "B-Li": -0.7663640669416054
+  },
+  "spread_12_eV": {
+   "B-P": 1.4125791151163867,
+   "B-Li": 2.6578684780324693
+  },
+  "note": "'O–P 꼴만으로 낸 D' 는 단일점 수준으로만 있다 (이완 셋이 모두 O–B 가족) — 기록 · 판정 아님 · 단일점은 UMA 구조 · UMA 셀 그대로 (이완 값과 섞지 않는다)"
+ },
+ "allowed_sentences": [
+  "DFT 로도 못 가른다 (|D| < 0.10 eV/B).",
+  "두 자리 모두 O 를 B 옆에 둔 후보까지 넣은 비교다."
+ ],
+ "ask_user": []
+}

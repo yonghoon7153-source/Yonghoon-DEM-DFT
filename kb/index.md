@@ -25,7 +25,7 @@
 - 2026-12-24 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-24 · `kb/projects/zn_step2_ibb_check_2026_12_24.md` — Zn 배터리 ORCA 를 ibb 의 CPU 노드에서 — ORCA 옮기기와 점검 잡 한 줄 · ✅ 통과 (12-24 · 잡 437342) — ibb 의 CPU 를 …
 - 2026-12-24 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
-- 2026-12-24 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · 준비됨 (가짜 기계 셋에서 시험) — 사용자가 붙이면 시작한다
+- 2026-12-24 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · gabia (12-24 20:33 · 랭크 다섯이라 다시 잡기 줄) …
 - 2026-12-23 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
@@ -834,7 +834,7 @@
 - `kb/projects/zn_step0_kgy_block_2026_12_23.md` — Zn 배터리 ORCA 를 kgy 의 CPU 에서 — 점검 한 줄 · 이어 돌리는 한 줄  (2026-12-23 · 점검 줄은 언제든 붙여도 된다 (검사용 · ≈ 2 분) · 이어 돌리…)
 - `kb/projects/zn_step2_ibb_check_2026_12_24.md` — Zn 배터리 ORCA 를 ibb 의 CPU 노드에서 — ORCA 옮기기와 점검 잡 한 줄  (2026-12-24 · ✅ 통과 (12-24 · 잡 437342) — ibb 의 CPU 를 …)
 - `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구  (2026-12-24 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …)
-- `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄  (2026-12-24 · 준비됨 (가짜 기계 셋에서 시험) — 사용자가 붙이면 시작한다)
+- `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄  (2026-12-24 · gabia (12-24 20:33 · 랭크 다섯이라 다시 잡기 줄) …)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)
@@ -951,4 +951,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 904개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 908개 (정본 목록: litdb/INDEX.md)
