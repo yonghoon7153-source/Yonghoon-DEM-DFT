@@ -2,10 +2,12 @@
 # Li₂S 양극 도핑 0 단계 — kgy 러너: S0-1 (UMA 이완 → 고르기 · 풀어낸 상태 · 앞방향 11 · QE 입력) → S0-2 (QE scf 11 · GPU) → 회수 ·
 #   MODE=S03 이면 S0-3 (UMA NEB — 회수된 S0 원자료의 C* · 풀어낸 상태에서 탈출 · 첫 껍질 · 먼 경로 → E3 줄 · G0 ⑥ 고르기) ·
 #   MODE=S04 이면 S0-4 (DFT E4 이온 이완 4 · GPU pw.x) · MODE=S05 이면 S0-5 (DFT NEB 두 경로 — 끝점 이완 2 + neb.x no-CI → CI · GPU) ·
-#   MODE=S06 이면 S0-6 · S0-7 (UMA 역방향 힘 + E1 기준상 이완 → 껍질 LP → 이긴 상만 DFT vc-relax · GPU · 구동기 li2s_stage0_refs.py).
+#   MODE=S06 이면 S0-6 · S0-7 (UMA 역방향 힘 + E1 기준상 이완 → 껍질 LP → 이긴 상만 DFT vc-relax · GPU · 구동기 li2s_stage0_refs.py) ·
+#   MODE=S08 이면 S0-8 (띠틈 — 다섯 셀마다 SCF → 고정 점유 nscf · GPU pw.x · 구동기 li2s_stage0_gap.py).
 # (트랙 Li₂S 양극 도핑 · 1저자 = 재민 · 계산 쪽 결정 = 사용자 · 블록 노트 kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md ·
 #  S0-3 블록 노트 kb/projects/li2s_stage0_s03_kgy_blocks_2026_12_17.md · S0-4 · S0-5 블록 노트 kb/projects/li2s_stage0_s045_kgy_blocks_2026_12_17.md ·
-#  S0-6 · S0-7 블록 노트 kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md)
+#  S0-6 · S0-7 블록 노트 kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md ·
+#  S0-8 블록 노트 kb/projects/li2s_stage0_s08_kgy_blocks_2026_12_24.md)
 #
 #   PY=<uma python> PWX=<GPU pw.x> SEAL=<봉인 sha256> [NSHARD=2] [GPU_WAIT_MAX=21600] \
 #     bash tools/doping/run_li2s_stage0_kgy.sh <W 저장소 worktree> <R 실행 폴더>        (tmux 안에서)
@@ -17,6 +19,8 @@
 #     S04_RUN=<S0-4 실행 폴더> bash tools/doping/run_li2s_stage0_kgy.sh <W> <R5>
 #   MODE=S06 PY=<uma python> PWX=<GPU pw.x> SEAL=<봉인> EXPECT_PLAN=<계획 해시> CAP_GPUH=<GPU-h · vc-relax 몫> [NSHARD=2] [UMA_CAP_H=6] \
 #     bash tools/doping/run_li2s_stage0_kgy.sh <W> <R6>                                  (tmux 안에서 · 원자료 경로 · 지문은 구동기에 있다)
+#   MODE=S08 PY=<uma python> PWX=<GPU pw.x> SEAL=<봉인> EXPECT_PLAN=<계획 해시> CAP_GPUH=<GPU-h> \
+#     bash tools/doping/run_li2s_stage0_kgy.sh <W> <R8>                                  (tmux 안에서 · UMA 안 씀)
 #   bash tools/doping/run_li2s_stage0_kgy.sh --selftest
 #
 # S0-4 · S0-5 단계: CHECK (pw.x · neb.x 링크 (CUDA · 같은 libmpi) · 빈 입력 머리 · 봉인 · 판 · 원자료 · 입력 계획 = EXPECT_PLAN · init) →
@@ -26,6 +30,8 @@
 #
 # S0-6 · S0-7 단계: CHECK (위와 같음 + UMA 체크포인트 해시 · 단일점 1) → V (UMA 조각 NSHARD 개 · 과제마다 기록 · 메모리 부족 과제가 남으면 한 조각으로 한 번 더) →
 #   P (껍질 LP · 이긴 상 · vc-relax 입력 — 기준을 어기면 멈춤) → J (이긴 상 vc-relax · 위와 같은 고리) → C → END / STOP / PAUSED.
+#
+# S0-8 단계: S0-4 와 같은 고리 (CHECK → J → C) — 셀마다 SCF 다음에 그 밀도를 읽는 nscf · 기록된 잡의 파동함수만 지운다 (밀도는 둔다).
 #
 # S0-3 단계: CHECK (봉인 · fairchem/ase 판 · UMA 체크포인트 해시 · 단일점 1 · 원자료 지문 · 경로 계획 = EXPECT_PLAN) →
 #   N (NEB 조각 NSHARD 개 · 배경 · 조각마다 로그 · rc — 실패 경로 (끝점 이완 미수렴 · NEB 미수렴 · 판독 실패) 는 failed 로 적고 다음 경로로 간다 ·
@@ -172,7 +178,7 @@ gpuh() { awk -v s="$1" 'BEGIN {printf "%.2f", s / 3600}'; }   # 초 → GPU-h (�
 _hex64() { printf '%s' "${1:-}" | grep -qxE '[0-9a-f]{64}'; }
 _relrepo() { case "${1:-}" in ''|/*|*..*) return 1;; esac; }   # 저장소 안 상대 경로 (절대 · .. 금지)
 
-_plan_cap_ok() {   # MODE=S04 · S05 · S06 이 같이 쓰는 둘 (0 = 맞음)
+_plan_cap_ok() {   # MODE=S04 · S05 · S06 · S08 이 같이 쓰는 둘 (0 = 맞음)
   _hex64 "${EXPECT_PLAN:-}" || { echo "⛔ EXPECT_PLAN 은 64 자리 16진 (블록이 박은 입력 계획 해시)"; return 1; }
   [[ ${CAP_GPUH:-} =~ ^[1-9][0-9]{0,3}$ ]] || { echo "⛔ CAP_GPUH 는 1–9999 정수 (GPU-h · 비용 상한 · 사용자 결정)"; return 1; }
 }
@@ -350,11 +356,12 @@ fi
 W=${1:?worktree}; R=${2:?실행 폴더}
 trap '' PIPE   # tmux 창이 닫혀 tee 가 먼저 죽어도 멈춤 기록 · 정리가 끝까지 가게 (echo 가 SIGPIPE 로 러너를 죽이지 않게)
 MODE=${MODE:-S01}
-case "$MODE" in S01|S03|S04|S05|S06) ;; *) echo "⛔ MODE 는 S01 · S03 · S04 · S05 · S06 ($MODE)"; exit 2;; esac
+case "$MODE" in S01|S03|S04|S05|S06|S08) ;; *) echo "⛔ MODE 는 S01 · S03 · S04 · S05 · S06 · S08 ($MODE)"; exit 2;; esac
 : "${PY:?PY (uma python 절대경로)}" "${SEAL:?SEAL (봉인 sha256)}"
 if [ "$MODE" = S03 ]; then _s03_env_ok || exit 2; else : "${PWX:?PWX (GPU pw.x)}"; fi
 if [ "$MODE" = S04 ] || [ "$MODE" = S05 ]; then _s045_env_ok || exit 2; fi
 if [ "$MODE" = S06 ]; then _s06_env_ok || exit 2; fi
+if [ "$MODE" = S08 ]; then _plan_cap_ok || exit 2; fi
 UMA_CAP_H=${UMA_CAP_H:-6}; UMA_CAP_S=${UMA_CAP_S:-$(( UMA_CAP_H * 3600 ))}; NSHARD=${NSHARD:-2}; GPU_WAIT_MAX=${GPU_WAIT_MAX:-21600}; GPU_POLL=${GPU_POLL:-60}; QE_POLL=${QE_POLL:-20}; EXIT_WAIT=${EXIT_WAIT:-900}
 mkdir -p "$R/logs" || exit 2
 R=$(cd "$R" && pwd)
@@ -372,7 +379,8 @@ if [ "${LI2S_S0_SNAPPED:-0}" != 1 ]; then
   done
   TS=$(date +%Y%m%d_%H%M%S)
   EXTRA=(); case "$MODE" in S03|S04) EXTRA=("$SRC");; S05) EXTRA=("$SRC" "$SRC3");;
-    S06) K=db/raw/li2s_cathode_doping_stage0_2026_12; EXTRA=("${K}_15/gabia" "${K}_16/kgy_s0" "${K}_17/kgy_s04" "${K}_17/kgy_s05" db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153);; esac   # 원자료 폴더도 떠 간다 (worktree 를 바꿔도 도는 런은 안 바뀐다)
+    S06|S08) K=db/raw/li2s_cathode_doping_stage0_2026_12; EXTRA=("${K}_15/gabia" "${K}_16/kgy_s0" "${K}_17/kgy_s04" "${K}_17/kgy_s05" db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153)
+      [ "$MODE" = S08 ] && EXTRA+=("${K}_24/g0");; esac   # 원자료 폴더도 떠 간다 (worktree 를 바꿔도 도는 런은 안 바뀐다)
   rm -rf "$R/snap.new" && mkdir -p "$R/snap.new" || exit 2
   ( cd "$W" && tar --exclude='__pycache__' -cf - tools/doping tools/sei tools/cascade tools/lib \
       db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json db/governance/decisions.json \
@@ -387,6 +395,7 @@ fi
 
 SNAP="$R/snap"; DRV="$SNAP/tools/doping/li2s_stage0_run.py"
 [ "$MODE" = S06 ] && DRV="$SNAP/tools/doping/li2s_stage0_refs.py"
+[ "$MODE" = S08 ] && DRV="$SNAP/tools/doping/li2s_stage0_gap.py"
 echo $$ > "$R/runner.pid"
 for f in END.txt STOPPED.txt PAUSED.txt verdict.txt; do [ -e "$R/$f" ] && mv -f "$R/$f" "$R/logs/${f%.txt}_$(date +%Y%m%d_%H%M%S).txt"; done
 PHASE=CHECK; SAMPLER=; QPID=; SPIDS=()
@@ -483,14 +492,14 @@ uma_refs() {   # S0-6 — V: UMA 조각 (배경 · 과제마다 기록) → 메�
   sed 's/^/[pick] /' "$R/logs/pick.log"
 }
 
-# ══ S0-4 · S0-5 (MODE=S04 · S05) — CHECK → J (잡 차례로 · GPU pw.x · neb.x) → C (회수 · 판정 줄) → END · S0-6 · S0-7 (MODE=S06) 은 J 앞에 V · P (uma_refs)
+# ══ S0-4 · S0-5 · S0-8 (MODE=S04 · S05 · S08) — CHECK → J (잡 차례로 · GPU pw.x · neb.x) → C (회수 · 판정 줄) → END · S0-6 · S0-7 (MODE=S06) 은 J 앞에 V · P (uma_refs)
 #   잡 순서 · 이어 돌기 · 판정은 구동기 (dft-next · dft-check) 가 정한다 — 러너는 띄우고 · 지키고 · 끊고 · 적는다.
-if [ "$MODE" = S04 ] || [ "$MODE" = S05 ] || [ "$MODE" = S06 ]; then
+if [ "$MODE" = S04 ] || [ "$MODE" = S05 ] || [ "$MODE" = S06 ] || [ "$MODE" = S08 ]; then
   echo "$MODE" > "$R/run.mode"
   rm -f "$R/PAUSE_NOW" "$R/PAUSE_AFTER"   # 앞 런의 잠깐 멈춤 요청은 다시 붙일 때 지운다 (블록을 다시 붙인 것 = 이어 돌라는 뜻)
   printf 'CAP_GPUH=%s\n' "$CAP_GPUH" > "$R/cap.txt"
   CAP_S=$(( CAP_GPUH * 3600 ))
-  if [ "$MODE" = S06 ]; then PA=(--expect-plan "$EXPECT_PLAN")
+  if [ "$MODE" = S06 ] || [ "$MODE" = S08 ]; then PA=(--expect-plan "$EXPECT_PLAN")
   else PA=(--stage "$MODE" --src "$SNAP/$SRC" --src-sums "$SRC_SUMS" --expect-plan "$EXPECT_PLAN"); fi
   [ "$MODE" = S05 ] && PA+=(--s03 "$SNAP/$SRC3" --s03-sums "$SRC3_SUMS" --plan4 "$PLAN4" --s04-run "$S04_RUN")
   st CHECK "pw.x$([ "$MODE" = S05 ] && echo ' · neb.x') 링크 · 머리 · 봉인 · 판 · 원자료 · 입력 계획"
@@ -582,7 +591,7 @@ if [ "$MODE" = S04 ] || [ "$MODE" = S05 ] || [ "$MODE" = S06 ]; then
   done
   rm -f "$R/cur.txt"
 
-  PHASE=C; st C "회수 — $(case "$MODE" in S04) echo 'e4.json (역방향 행 넷)';; S05) echo 'e3_dft.json (DFT NEB 두 경로)';; *) echo 'refs_collect (역방향 UMA · 기준상 UMA · DFT)';; esac)"
+  PHASE=C; st C "회수 — $(case "$MODE" in S04) echo 'e4.json (역방향 행 넷)';; S05) echo 'e3_dft.json (DFT NEB 두 경로)';; S08) echo 'e4_gap.json (띠틈 다섯 셀)';; *) echo 'refs_collect (역방향 UMA · 기준상 UMA · DFT)';; esac)"
   drv dft-collect --run "$R" --expect-plan "$EXPECT_PLAN" > "$R/logs/collect.log" 2>&1 || stop "회수 — $(lastbad "$R/logs/collect.log")"
   drv status --run "$R" --write-verdict > /dev/null 2>&1
   date '+%F %T' > "$R/END.txt"

@@ -22,6 +22,15 @@ OUT=db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07; FHOST=kgy-fake-host
 OLD=db/raw/li2s_cathode_doping_stage0_2026_12_23/kgy_s067; RULE=D-2026-12-24-li2s-stage0-volume-guard; LEDGER=db/governance/decisions.json
 K=db/raw/li2s_cathode_doping_stage0_2026_12; RAWS="${K}_15/gabia ${K}_16/kgy_s0 ${K}_17/kgy_s04 ${K}_17/kgy_s05"; LI2S=db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153
 export OPENBLAS_NUM_THREADS=1 PYTHONUTF8=1 LC_ALL=C.UTF-8
+# S0-6 · S0-7 은 2026-12-24 에 끝났다. 그 뒤에 바뀐 도구로 스크립트의 지문을 다시 내지 않으므로, 지금 도구가 지문과 다르면 그 블록의 판을 풀어 거기서 돌린다.
+PIN=${S067_PIN:-ad4bf4feba28605a83bbee57d3a9f7ee891c0676}
+if ! ( cd "$REPO" && sed -n 's/^  "\([0-9a-f]\{64\}  [^"]*\)"$/\1/p' "$SCR" | sed "s|\$IN|$IN|" | sha256sum -c --quiet - ) > /dev/null 2>&1; then
+  X=$(mktemp -d "${TMPDIR:-/tmp}/s067pin.XXXXXX"); trap 'rm -rf "${X:?}"' EXIT
+  git -C "$REPO" archive "$PIN" -- tools/doping tools/sei tools/cascade tools/lib "$IN" $RAWS "$LI2S" "$CARD" "$LEDGER" "$OLD" "$DOC" .gitignore | tar -xf - -C "$X" \
+    && git -C "$X" init -q || { echo "⛔ 그 블록의 판 ${PIN:0:9} 을 못 풀었다 (얕은 복제?) — S067_PIN"; exit 2; }
+  echo "  (도구가 S0-6 · S0-7 뒤에 바뀌었다 — 그 블록의 판 ${PIN:0:9} 에서 돌린다)"
+  bash "$X/tools/doping/test_stage0_s067_kgy_blocks.sh"; exit $?
+fi
 PY_BIN=${PY_TEST:-$(command -v python3)}
 "$PY_BIN" -c "import numpy, scipy, ase" 2>/dev/null || { echo "⛔ numpy · scipy · ase 가 있는 python 을 못 찾았다 (PY_TEST=)"; exit 2; }
 for c in tmux flock git timeout sha256sum gzip setsid; do command -v $c >/dev/null 2>&1 || { echo "⛔ $c 가 없다"; exit 2; }; done

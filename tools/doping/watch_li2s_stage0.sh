@@ -3,6 +3,7 @@
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s0_kgy_run1'
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s03_kgy_run1'   (S0-3 — 폴더를 보고 알아서 S0-3 화면)
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s04_kgy_run1'   (S0-4 · S0-5 · S0-6 도 폴더를 보고 알아서)
+#   (S0-8 띠틈도 같은 줄 — 폴더 이름만 다르다)
 #   bash tools/doping/watch_li2s_stage0.sh --selftest        (가짜 실행 폴더 · 음성 포함)
 #   환경: TMUX_SESSION (기본 S0-1 li2s_s0 · S0-3 li2s_s03) · COLS (줄 자르기 · 기본 150)
 # 보는 것: tmux · 러너 PID (kill -0 — pgrep 로 세지 않는다) · 단계 표 [대기|진행|끝|멈춤] (UMA 묶음 다섯 · 고르기 · 풀어낸 · QE 1–11 · 회수) ·
@@ -17,6 +18,7 @@
 #          지금 잡 (이완: BFGS 걸음/50 · SCF 반복 · 마지막 '!' 에너지 · 힘 합 · 압력 · k · 메모리 어림 · 경과 / NEB: 반복/100 · 마지막 표의 최대 힘 ·
 #          문턱 · 지금 상 · CI 켬/끔) · 비용 (끝난 조각 합 + 지금 잡 경과 / CAP_GPUH) · GPU 표본 실패 셈 · 잠깐 멈춤 (PAUSED.txt) 은 멈춤과 따로.
 #          S0-6 · S0-7 (run.mode = S06 · refs_meta.json): S0-4 화면 + UMA · 고르기 칸 · UMA 과제 셈 (역방향 · 기준상 · 미수렴) · 조각마다 지금 과제 · 이긴 분해 (이름만).
+#          S0-8 (run.mode = S08 · gap_meta.json): S0-4 화면 · 지금 잡 (SCF 반복 · 남은 오차 / nscf 몇 번째 k 점) — 에너지 · 띠틈 · 띠가 겹쳤는지는 안 찍는다.
 # ⛔ 이 도구가 못 하는 것: 판정하지 않는다 (판정 줄은 구동기가 쓴 verdict.txt 를 옮길 뿐) · 아무것도 고치거나 끄지 않는다 ·
 #    남은 시간은 최근 배치 (경로) 중간값 × 남은 수 ÷ 조각 수 어림이다 (QE 는 어림 없음) · 경고 문자열 목록 밖의 고장은 못 잡는다 ·
 #    S0-3 의 걸음 · fmax · CI 표시는 조각 상태 파일 (FIRE 로그 줄을 읽은 것) 이라 판정 값이 아니다 ·
@@ -127,12 +129,13 @@ show_s03() {   # $1 = S0-3 실행 폴더 (run.mode = S03 · neb_meta.json)
   fi
 }
 
-show_s045() {   # $1 = S0-4 · S0-5 · S0-6 실행 폴더 (run.mode = S04 · S05 · S06 · dft_meta.json · refs_meta.json)
+show_s045() {   # $1 = S0-4 · S0-5 · S0-6 · S0-8 실행 폴더 (run.mode = S04 · S05 · S06 · S08 · dft_meta.json · refs_meta.json · gap_meta.json)
   local R="$1" mode now phase since msg stop_phase pause_phase S name
-  mode=$(cat "$R/run.mode" 2>/dev/null); case "$mode" in S04|S05|S06) ;; *) mode=$(sed -n 's/.*"stage": "\(S0[45]\)".*/\1/p' "$R/dft_meta.json" 2>/dev/null | head -1);; esac
+  mode=$(cat "$R/run.mode" 2>/dev/null); case "$mode" in S04|S05|S06|S08) ;; *) mode=$(sed -n 's/.*"stage": "\(S0[45]\)".*/\1/p' "$R/dft_meta.json" 2>/dev/null | head -1);; esac
   S="${TMUX_SESSION:-li2s_$(printf '%s' "${mode:-S04}" | tr 'S' 's')}"; name="S0-${mode#S0}"
   now=$(date '+%F %T')
-  if [ "$mode" = S06 ]; then echo "══ Li₂S 0 단계 S0-6 · S0-7 · UMA 역방향 · 기준상 → DFT vc-relax · kgy · $now ══"
+  if [ "$mode" = S08 ]; then echo "══ Li₂S 0 단계 S0-8 · 띠틈 (SCF → 고정 점유 nscf) · kgy · $now ══"
+  elif [ "$mode" = S06 ]; then echo "══ Li₂S 0 단계 S0-6 · S0-7 · UMA 역방향 · 기준상 → DFT vc-relax · kgy · $now ══"
   elif [ "$mode" = S05 ]; then echo "══ Li₂S 0 단계 S0-5 · DFT NEB 두 경로 · kgy · $now ══"; else echo "══ Li₂S 0 단계 S0-4 · DFT 이온 이완 (E4) · kgy · $now ══"; fi
   phase=$(sed -n 's/^PHASE=//p' "$R/state.txt" 2>/dev/null); since=$(sed -n 's/^SINCE=//p' "$R/state.txt" 2>/dev/null)
   msg=$(sed -n 's/^MSG=//p' "$R/state.txt" 2>/dev/null)
@@ -155,12 +158,13 @@ show_s045() {   # $1 = S0-4 · S0-5 · S0-6 실행 폴더 (run.mode = S04 · S05
       { if (match($0, /"job": "[A-Za-z0-9_]+"/)) jb = substr($0, RSTART + 8, RLENGTH - 9); else next
         if (match($0, /"state": "[a-z]+"/)) print jb, substr($0, RSTART + 10, RLENGTH - 11) }' "$R/jobs.jsonl")
   fi
+  [ "$mode" = S08 ] && for j in "${!JS[@]}"; do [ "${JS[$j]}" = flagged ] && JS[$j]=ok; done   # 띠가 겹친 셀도 읽은 셀이다 — 결과라서 화면에 안 낸다
   for j in "${!JS[@]}"; do nrec=$((nrec + 1)); case "${JS[$j]}" in failed) nfail=$((nfail + 1));; flagged) nflag=$((nflag + 1));; skipped) nskip=$((nskip + 1));; esac; done
   cur=$(sed -n 's/^JOB=//p' "$R/cur.txt" 2>/dev/null)
   local ck=0 cp=0 cs=0 je=0 jp=0 js=0 ce=0 cc=0 cx=0
-  { [ -e "$R/dft_meta.json" ] || [ -e "$R/refs_meta.json" ]; } && ck=1; [ "$phase" = CHECK ] && cp=1; [ "$stop_phase" = CHECK ] && cs=1
+  { [ -e "$R/dft_meta.json" ] || [ -e "$R/refs_meta.json" ] || [ -e "$R/gap_meta.json" ]; } && ck=1; [ "$phase" = CHECK ] && cp=1; [ "$stop_phase" = CHECK ] && cs=1
   [ -n "$total" ] && [ "$nrec" -ge "$total" ] && je=1; [ "$phase" = J ] && jp=1; { [ "$stop_phase" = J ] || [ "$pause_phase" = J ]; } && js=1
-  { [ -d "$R/dft_collect" ] || [ -d "$R/refs_collect" ]; } && [ "$stop_phase" != C ] && ce=1; [ "$phase" = C ] && cc=1; [ "$stop_phase" = C ] && cx=1
+  { [ -d "$R/dft_collect" ] || [ -d "$R/refs_collect" ] || [ -d "$R/gap_collect" ]; } && [ "$stop_phase" != C ] && ce=1; [ "$phase" = C ] && cc=1; [ "$stop_phase" = C ] && cx=1
   local uma=""
   if [ "$mode" = S06 ]; then   # UMA 과제 (uma/*.jsonl — 줄마다 과제 하나) · 고르기 (pick.txt)
     local nt nu=0 nr=0 np=0 nb=0 ue=0 up=0 us=0 pe=0 pp=0 ps=0
@@ -204,6 +208,13 @@ show_s045() {   # $1 = S0-4 · S0-5 · S0-6 실행 폴더 (run.mode = S04 · S05
         END { printf "지금    %s · 경과 %s\n        이완 BFGS %s/50 · SCF 반복 %s · !E %s Ry · 힘 합 %s Ry/bohr · P %s kbar · k %s · RAM %s\n",
                      nm, el, (b == "" ? 0 : b), (it == "" ? "—" : it), (e == "" ? "—" : e), (tf == "" ? "—" : tf), (pr == "" ? "—" : pr),
                      (k == "" ? "—" : k), (ram == "" ? "—" : ram) }' "$f" 2>/dev/null
+    elif [ "$kind" = scf ] || [ "$kind" = nscf ]; then
+      awk -v nm="$cur ($kind · 조각 ${seg:-?})" -v el="$el" -v kd="$kind" '
+        /iteration #/ {split($0, a, "#"); split(a[2], b, " "); it = b[1]} /estimated scf accuracy/ {ac = $(NF - 1)} /Computing kpt #/ {ik = $4} /number of k points=/ {k = $5}
+        /Estimated max dynamical RAM/ {ram = $(NF - 1) " " $NF}
+        END { printf "지금    %s · 경과 %s\n        ", nm, el
+              if (kd == "scf") printf "SCF 반복 %s · 남은 오차 %s Ry", (it == "" ? "—" : it), (ac == "" ? "—" : ac); else printf "nscf k 점 %s", (ik == "" ? "—" : ik)
+              printf " · k %s · RAM %s\n", (k == "" ? "—" : k), (ram == "" ? "—" : ram) }' "$f" 2>/dev/null
     else
       awk -v nm="$cur ($kind · 조각 ${seg:-?} · ${jm:-?})" -v el="$el" -v ci="$([ "$kind" = neb_ci ] && echo 켬 || echo 끔)" '
         /iteration +[0-9]+ +-----/ {for (i = 1; i <= NF; i++) if ($i == "iteration") it = $(i + 1)}
@@ -245,7 +256,7 @@ show_s045() {   # $1 = S0-4 · S0-5 · S0-6 실행 폴더 (run.mode = S04 · S05
   fi
   case "$msg" in *"GPU 대기"*) W+=("$msg");; esac
   if [ -n "$rp" ] && ! kill -0 "$rp" 2>/dev/null && [ ! -e "$R/END.txt" ] && [ ! -e "$R/STOPPED.txt" ] && [ ! -e "$R/PAUSED.txt" ]; then
-    W+=("러너가 끝 · 멈춤 표시 없이 사라졌다 ($([ "$mode" = S06 ] && echo 'S0-6 노트' || echo 'S0-4 · S0-5 노트') '다시 붙는 법')")
+    W+=("러너가 끝 · 멈춤 표시 없이 사라졌다 ($(case "$mode" in S06) echo 'S0-6 노트';; S08) echo 'S0-8 노트';; *) echo 'S0-4 · S0-5 노트';; esac) '다시 붙는 법')")
   fi
   for x in "${!W[@]}"; do if [ "$x" = 0 ]; then echo "⚠ 경고  ${W[0]}"; else echo "        ${W[$x]}"; fi; done
   if [ -e "$R/END.txt" ]; then echo "끝      $(cat "$R/END.txt") — 회수 블록을 붙인다"
@@ -253,14 +264,14 @@ show_s045() {   # $1 = S0-4 · S0-5 · S0-6 실행 폴더 (run.mode = S04 · S05
   elif [ -e "$R/PAUSED.txt" ]; then echo "끝      잠깐 멈춤 ($pause_phase) — $(tail -n +2 "$R/PAUSED.txt" | tr '\n' ' ' | sed 's/ *$//' | cut -c1-200)"
   fi
   if [ -e "$R/verdict.txt" ]; then
-    sed -e 's/^판정 /판정    /' -e 's/ — G0 /\n        G0 /' -e 's/ · 멈춘 자리: /\n        멈춘 자리: /' -e 's/ · 잠깐 멈춘 자리: /\n        잠깐 멈춘 자리: /' \
+    sed -e 's/^판정 /판정    /' -e 's/ — G0 /\n        G0 /' -e 's/ — G1 /\n        G1 /' -e 's/ · 멈춘 자리: /\n        멈춘 자리: /' -e 's/ · 잠깐 멈춘 자리: /\n        잠깐 멈춘 자리: /' \
         -e 's/ · ok 아닌 잡 (/\n        ok 아닌 잡 (/' "$R/verdict.txt"
   fi
 }
 
 show() {   # $1 = 실행 폴더
   local R="$1" S="${TMUX_SESSION:-li2s_s0}" now phase since msg sp stop_phase
-  if [ -d "$R" ] && { [ -e "$R/dft_meta.json" ] || case "$(cat "$R/run.mode" 2>/dev/null)" in S04|S05|S06) true;; *) false;; esac; }; then show_s045 "$R"; return 0; fi
+  if [ -d "$R" ] && { [ -e "$R/dft_meta.json" ] || case "$(cat "$R/run.mode" 2>/dev/null)" in S04|S05|S06|S08) true;; *) false;; esac; }; then show_s045 "$R"; return 0; fi
   if [ -d "$R" ] && { [ -e "$R/neb_meta.json" ] || [ "$(cat "$R/run.mode" 2>/dev/null)" = S03 ]; }; then show_s03 "$R"; return 0; fi
   now=$(date '+%F %T')
   echo "══ Li₂S 0 단계 · kgy · $now ══"
@@ -607,6 +618,32 @@ EOF
   t = "UMA [끝] · 고르기 [멈춤] · 잡 [대기]" "고르기에서 멈춘 런"
   t = "끝      멈춤 (P) — 고르기 — ⛔ 이긴 상 X" "끝 줄 — 멈춘 자리"
   t = "        G0 판정은 회수 뒤 저장소에서" "판정 — G0 는 다음 줄"
+  # S0-8 — SCF 도는 중 → nscf 도는 중 → 끝 (띠가 겹친 셀이 있어도 화면은 같다)
+  R9="$T/run9"; mkdir -p "$R9/logs" "$R9/jobs/zr8c"; echo S08 > "$R9/run.mode"; : > "$R9/gap_meta.json"; echo CAP_GPUH=10 > "$R9/cap.txt"; echo $$ > "$R9/runner.pid"
+  printf 'MODE=S08\nJOBS=4\nJOB_LIST=SCF_undoped NSCF_undoped SCF_Zr8c NSCF_Zr8c\n' > "$R9/plan.txt"
+  printf 'PHASE=J\nSINCE=x\nMSG=SCF_Zr8c (scf · 조각 1 · fresh) — 도는 중\n' > "$R9/state.txt"
+  { jrec SCF_undoped ok; jrec NSCF_undoped flagged; } > "$R9/jobs.jsonl"
+  printf 'JOB=SCF_Zr8c\nKIND=scf\nDIR=jobs/zr8c\nOUT=scf.out\nSEG=1\nMODE=fresh\nSTART=%s\n' "$(( $(date +%s) - 600 ))" > "$R9/cur.txt"
+  printf '     number of k points=    10  gaussian smearing\n     Estimated max dynamical RAM per process >      11.20 GB\n     iteration #  6     ecut=    60.00 Ry\n!    total energy              =   -2500.12345678 Ry\n     estimated scf accuracy    <       0.00031415 Ry\n     iteration # 12     ecut=    60.00 Ry\n' > "$R9/jobs/zr8c/scf.out"
+  OUT=$(HOME="$T" bash "$SELF" "$R9")
+  t = "══ Li₂S 0 단계 S0-8 · 띠틈 (SCF → 고정 점유 nscf) · kgy ·" "S0-8 폴더면 S0-8 화면"
+  t = "단계표  CHECK [끝] · 잡 [진행] · 회수 [대기]" "S0-8 단계표"
+  t = "잡 SCF_undoped [끝] · NSCF_undoped [끝] · SCF_Zr8c [진행] · NSCF_Zr8c [대기]" "S0-8 잡마다 — 띠가 겹친 셀이라고 화면에 안 낸다"
+  t = "지금    SCF_Zr8c (scf · 조각 1) · 경과 0h 10m" "S0-8 지금 잡"
+  t = "        SCF 반복 12 · 남은 오차 0.00031415 Ry · k 10 · RAM 11.20 GB" "S0-8 SCF — 반복 · 남은 오차 · k · 메모리"
+  t ! "2500" "음성: S0-8 화면에 에너지가 없다"
+  t ! "⚠ 경고" "음성: 띠가 겹친 셀은 경고가 아니다"
+  printf 'JOB=NSCF_Zr8c\nKIND=nscf\nDIR=jobs/zr8c\nOUT=nscf.out\nSEG=1\nMODE=fresh\nSTART=%s\n' "$(date +%s)" > "$R9/cur.txt"; jrec SCF_Zr8c ok >> "$R9/jobs.jsonl"
+  printf '     number of k points=    24\n     Computing kpt #:     1  of    24\n     total cpu time spent up to now is       40.0 secs\n     Computing kpt #:     7  of    24\n' > "$R9/jobs/zr8c/nscf.out"
+  OUT=$(HOME="$T" bash "$SELF" "$R9")
+  t = "        nscf k 점 7 · k 24 · RAM —" "S0-8 nscf — 몇 번째 k 점"
+  jrec NSCF_Zr8c failed >> "$R9/jobs.jsonl"; rm -f "$R9/cur.txt" "$R9/runner.pid"; mkdir "$R9/gap_collect"
+  printf 'PHASE=C\n회수 — ⛔ 띠틈을 못 읽은 셀 Zr8c\n' > "$R9/STOPPED.txt"; printf 'PHASE=STOP\nSINCE=x\nMSG=멈춤\n' > "$R9/state.txt"
+  echo "판정 S0-8 멈춤 (사용자 결정) (SCF 2/5 · nscf 1/5 · 실패 1) — G1 판정은 회수 뒤 저장소에서 (도구 g1 · 문턱은 카드 §4) · 멈춘 자리: 회수 — ⛔ 띠틈을 못 읽은 셀 Zr8c" > "$R9/verdict.txt"
+  OUT=$(HOME="$T" bash "$SELF" "$R9")
+  t = "NSCF_Zr8c [끝] failed" "S0-8 실패한 잡은 화면에 남는다"
+  t = "        G1 판정은 회수 뒤 저장소에서" "S0-8 판정 — G1 은 다음 줄"
+  t = "회수 [멈춤]" "S0-8 회수에서 멈춤"
   PG="pg""rep"; n=$((n + 1)); if grep -v '^\s*#' "$SELF" | grep -q "$PG"; then echo "  ✗ 음성: 감시가 프로세스 이름 검색으로 센다 (자기 자신을 센다)"; else ok=$((ok + 1)); echo "  ✓ 프로세스 이름 검색을 안 쓴다 (PID 파일 · kill -0)"; fi
   echo "selftest: $ok/$n"; [ "$ok" = "$n" ]; exit $?
 fi
