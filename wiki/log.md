@@ -4148,3 +4148,15 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - [[spm-grouped-parameter-identifiability]] — 요약본 26편과 대조 약 415건, 고침 9 (`(V/A)/√D` = `√τ_d` · `Q_th` 부호 ∓ · 선형화 단계에 남는 묶음 다섯 · 100호 A ↔ L_p 의 조건). 입력이 있는 재현값은 다시 계산해 맞음 (103호 OCP 진폭 맞춤만 요약본 값과 대조).
 - 같은 옮겨 적기 실수가 있던 이웃 쪽 둘의 한 줄씩 ([[assb-contact-loss-vs-lampe]] 의 `Q_th` 부호 · [[22p-physics-or-degeneracy]] 의 Mohtat `LLI` 횟수) 도 고쳤다 — 그 두 쪽의 판정은 맡은 묶음이 끝난 뒤에 낸다.
 - 같이 고친 것: `wiki/index.md` 의 [[mode-identifiability-unmeasured-lineage]] 줄 (17편 · 15편 → 22편 · 좁혀진 논지). `explored` 는 건드리지 않았다.
+
+## [2026-12-24] verify | 도구 · 의존성 · 데이터셋 7쪽 — raw 와 대조해 `verified` (고침 37 · 이웃 쪽 6)
+- 넷째로 끝난 묶음 (대조 651건). 대조한 것은 raw 의 실측 기록과 결과 JSON · 저장소 코드와 설정 · 외부 검증 문서와 원장이다 — 도구의 원 저장소를 다시 열어 본 것이 아니다 (raw 에 발췌가 없는 여덟 곳에는 '요약본으로는 미확인' 표지를 달았다).
+- [[ampworks]] — 실측 raw · 결과 JSON 과 대조 88건, 고침 4 (Hessian 28 / 32 는 음의 고유값이고 나머지 4 는 0 · raw 에 발췌하지 않은 대목 셋에 미확인 표지).
+- [[ocvfit]] — 결과 JSON 둘을 다시 셈해 대조 119건, 고침 8 (낡은 '아직 재지 않았다' → E1 107 / 108 덮음 · 대조군 반폭 중앙 0.2–1.8 %p · 우리 PE 다리는 + 부호만 · 발췌하지 않은 대목 넷에 미확인 표지).
+- [[pybamm]] — raw 여섯 · 저장소 코드 · `degradation-degeneracy/docs/08_REVIEW_RESPONSE.md` §140 과 대조 95건, 고침 5 (환경 고정 라운드 종결 반영 · 우리 매개변수 집합은 `Chen2020_composite` · 버전 기록 함수 · 낡은 문장 둘).
+- [[pyprobe]] — 실측 raw 둘 · 결과 JSON 과 대조 75건, 고침 11 (범위 자르기 이동 1–2 → 0.4–3.3 %p · dVdQ 전압 RMSE 13–283 mV · LAM_PE 저평가는 LAM_PE 단독 조건만 · 먼 골 3.6–3.7 배).
+- [[pyimpspec]] — 합성 2-RC 출력 · 브리핑 raw 와 대조 52건, 고침 2 ('이름 규칙일 뿐' 은 README 가 아니라 docstring · 인용 말끝).
+- [[isc-balancing-dataset-est-d-24-12331]] — 요약본 · 조사 정본과 대조 40건, 고침 1 (저장소 이름 = 투고 번호는 추정).
+- [[isu-uconn-lfp-gr-emulated-degradation]] — raw · 외부 검증 문서 · REIL 원장과 대조 182건, 고침 6 (NSGA3 는 pop 165 · 재실행 날짜 2026-11-05 · 논문 열람 뒤 풀린 물음 · C4-A 재실행 결정 반영).
+- 같은 값을 옮겨 적은 이웃 쪽도 고쳤다: [[22p-physics-or-degeneracy]] 다섯 줄 · [[fitting-degeneracy]] 한 줄 — 그 두 쪽의 판정은 맡은 묶음이 끝난 뒤에 낸다.
+- `wiki/index.md` 의 낡은 줄 다섯 (pybamm · pyprobe · ampworks · ocvfit · isu-uconn) 을 같은 내용으로 맞췄다. `explored` 는 건드리지 않았다.

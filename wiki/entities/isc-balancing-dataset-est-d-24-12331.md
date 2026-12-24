@@ -2,13 +2,15 @@
 title: ISC × 균등화 공개 데이터셋 (xtangai/EST-D-24-12331)
 description: "Public dataset behind Lai 2025 (J. Energy Storage 123, 116622): 6S2P 18650 module, designed ISC resistor on cell #1, passive/active balancing, 100 ms — one of ten files is broken in the published archive"
 created: 2026-09-22
-updated: 2026-09-22
+updated: 2026-12-24
 type: entity
 tags: [battery, research, pack-fault]
 sources: [raw/papers/lai2025_balanced-capacity-isc-detection-modules.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: empirical
 evidenceScope: multi-source-mixed
 ---
@@ -19,7 +21,7 @@ evidenceScope: multi-source-mixed
 
 Lai, Ke, **Tang(교신)**, Zheng 2025 (`raw/papers/lai2025_balanced-capacity-isc-detection-modules.md`)
 의 공개 데이터셋. 저장소 `https://github.com/xtangai/EST-D-24-12331` (교신저자 Xiaopeng Tang
-의 계정; 이름은 *J. Energy Storage* 투고 번호). **6S2P SONY US18650VTC5 모듈**, 가장 약한
+의 계정; 이름은 *J. Energy Storage* 투고 번호로 보인다). **6S2P SONY US18650VTC5 모듈**, 가장 약한
 단위 **#1 에 설계된 병렬 저항(55/110/165/220/330 Ω)** 을 달아 ISC 를 모사, **수동/능동 균등화**
 각각으로 **100 ms** 샘플링.
 

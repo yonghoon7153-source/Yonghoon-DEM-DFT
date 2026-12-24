@@ -2,13 +2,15 @@
 title: PyBaMM (합성 truth 엔진 · 의존성)
 description: "degradation-degeneracy 의 합성 truth 를 만드는 전기화학 모델 라이브러리 — 우리가 쓰는 경로(full DFN · composite 음극 · 기본 uniform submesh · LLI 자체 계산)와 릴리스별 영향 판정, 그리고 requirements 상한 부재라는 재현성 위험"
 created: 2026-10-01
-updated: 2026-10-14
+updated: 2026-12-24
 type: entity
 tags: [pybamm, tooling, degradation]
 sources: [raw/articles/2026-10-01-github-research-briefing.md, raw/repositories/2026-10-01-pybamm-26.8-vs-26.9-synthetic-truth.md, raw/articles/2026-10-02-github-research-briefing.md, raw/repositories/2026-10-03-pybamm-pr5813-graded-electrode-and-synthetic-truth.md, raw/articles/2026-10-13-github-research-briefing.md, raw/articles/2026-10-14-github-research-briefing.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 model: claude-opus-5-5
 effort: medium
 claimType: empirical
@@ -38,12 +40,12 @@ PyBaMM 의 수치가 바뀌면 "참값" 자체가 움직인다 — 이 페이지
 | 반쪽전지 | PyBaMM half-cell 모델을 쓰지 않는다 — "halfcell" reference 는 우리 OCV 테이블 경로 | `degradation-degeneracy/src/halfcell.py` · `src/fitting.py` |
 | 버전 요구 | `pybamm[all]>=24.5` — **상한 없음** · 파일 머리말에 기록된 검증 환경 26.7.1.0 | `degradation-degeneracy/requirements.txt` |
 | 이 컨테이너 설치본 | 26.8.0.0 (2026-10-01 실측) | `python -c "import pybamm; print(pybamm.__version__)"` |
-| 산출 기록 | 실행 manifest 의 환경 지문에 `pybamm_version` 이 들어간다 | `degradation-degeneracy/src/io.py` (`env_fingerprint`) |
+| 산출 기록 | 실행 manifest 에 `pybamm_version` 이, 환경 지문에 `pybamm` · `pybammsolvers` · `casadi` 버전이 들어간다 | `degradation-degeneracy/src/io.py` (`base_manifest` · `env_fingerprint`) |
 
 ### 26.9.0.0 (2026-09-28 공개) — 우리 영향 판정
 
 1차 대조는 릴리스 페이지와 PR #5755 를 WebFetch 로 읽은 것이다 (raw 파일 하단 — 작은 모델의 인용이라 원문 그대로라고
-보장하지 않는다). **26.9 를 설치하거나 돌려 보지 않았다.**
+보장하지 않는다). **이 1차 대조에서는 26.9 를 설치하거나 돌려 보지 않았다** (설치 · 실측은 아래 '26.9 실측').
 
 | 변경 | 우리 경로에 닿는가 | 이유 |
 |---|---|---|
@@ -121,7 +123,7 @@ PyBaMM 의 수치가 바뀌면 "참값" 자체가 움직인다 — 이 페이지
 | #5805 (issue #5802 · Bug fixes · **브리핑에 없음**) | 다상 전극의 총 표면적비를 상별 비의 합으로 — 예전 식은 같은 두 상에서 18 배 작았다 · "It sets the double-layer charging of a composite electrode under `"surface form": "differential"`" | 우리 DFN 은 composite 음극 (`"particle phases": ("2", "1")`) 이지만 surface form 미지정 = 기본 `"false"` · 총 표면적비 (`total_active_material.py:64`) 를 읽는 것은 surface-form 전도도 submodel 뿐 (`dfn.py:118–127`) | **경로 밖 (정적 판단)** — 같은 composite 를 쓰므로 표시해 둔다 · surface form 을 켜면 닿는다 · 실측 안 함 |
 | #5835 (Features) | `FiniteVolumeUnstructured` 이방성 계수 — 면마다 법선 n·K·n 만 · 접선 성분 없음 · 주축이 면과 맞을 때만 정확 | 우리는 1D DFN (unstructured FV 안 씀) | 경로 밖 · DEM→voxel 방향별 계수의 후보로 [[assb-tortuosity-factor-effective-conductivity-split]] 에 메모 |
 | Breaking | `pybamm` now requires `pybammsolvers>=0.11.0` | 검증 프로필 C 는 `pybammsolvers==0.9.1` (lock) | 26.10 으로 올리면 solver 도 함께 바뀐다 — 비교 대상이 둘로 늘어난다 |
-| #5875 (열화 발열 · 미병합) · #5888 (Ai2020 확산계수 단위 · 미병합) | 26.10 절에 없음 (grep) | 우리는 등온 · `Chen2020` (`configs/base.yaml`) | 경로 밖 · watch 만 (브리핑 주장 · PR 미대조) → #5888 은 2026-10-13 main 병합 (아래 절) |
+| #5875 (열화 발열 · 미병합) · #5888 (Ai2020 확산계수 단위 · 미병합) | 26.10 절에 없음 (grep) | 우리는 등온 · `Chen2020_composite` (`configs/base.yaml`) | 경로 밖 · watch 만 (브리핑 주장 · PR 미대조) → #5888 은 2026-10-13 main 병합 (아래 절) |
 
 - 정리: 26.10 은 우리 truth 의 **값**을 움직일 근거를 새로 주지 않지만 (위 두 수정 모두 경로 밖 · #5813 은 바이트만), 버전 판단 (C · B · D 프로필) 은 그대로다.
   올린다면 26.8 ↔ 26.9 때처럼 버리는 venv 에서 우리 truth 를 다시 재는 것이 먼저다 (사용자 승인 대상 · RUN_SCOPE 변경은 게이트).
@@ -142,7 +144,7 @@ PyBaMM 의 수치가 바뀌면 "참값" 자체가 움직인다 — 이 페이지
 
 ### 위험과 할 일
 
-- **재현성 위험 (실재 · 실측됨):** 새 환경에서 `pip install -r requirements.txt` 를 하면 26.9 + CasADi 3.8.1 이 깔리고,
+- **재현성 위험 (실재 · 실측됨):** 새 환경에서 `pip install -r requirements.txt` 를 하면 (2026-10-01 기준 · 26.10.0.0 공개 전) 26.9 + CasADi 3.8.1 이 깔리고,
   합성 truth 가 **최대 2.7 mV** 다른 숫자로 나온다 (위 표). manifest 가 버전을 기록하므로 사후에 드러나기는 하지만
   막지는 않는다.
 - **고치려면 게이트를 거친다:** 상한 고정 (예: `pybamm[all]>=24.5,<26.9` 또는 `==26.8.0.0`) 은 `requirements*.txt`
@@ -162,7 +164,7 @@ PyBaMM 의 수치가 바뀌면 "참값" 자체가 움직인다 — 이 페이지
 - **환경 고정 라운드 착수 (2026-10-04 · 원장 §135 · 고정 표 `degradation-degeneracy/docs/22p_gap/PYBAMM_PIN_ROUND_SPEC.md`):**
   사용자 결정 = C + B 이번 라운드 · C 는 **기록 대조** (불일치여도 시험을 막지 않는다) · 새 lock 파일 (`requirements.txt` 하한 유지) ·
   B 는 v4 producer manifest 의 기록만 · D 는 새 생산 계획이 생길 때 별도 라운드 · 재생성 · 버전 비교는 범위 밖. **구현 전**
-  (RED 다음) — "고정됐다" 로 인용하지 않는다. 정본은 원장 · 고정 표 · 이후 게이트 요청문이다.
+  (RED 다음) — "고정됐다" 로 인용하지 않는다. 정본은 원장 · 고정 표 · 이후 게이트 요청문이다. → **2026-10-05: 구현 · 91차 `ACCEPTED` 로 C 기록 대조 라운드 종결** (원장 §140 · 기록 대조일 뿐 실행을 막지 않는다 · D guard 는 미승인).
 
 ## 이 위키와의 관계
 

@@ -2,13 +2,15 @@
 title: ISU-UConn LFP/흑연 모사 열화 자료 + REIL 다목적 피팅 코드
 description: "전극 원판 지름 (LAM 모사) 과 리튬화 상태 (LLI 모사) 를 설계해 만든 LFP/흑연 11 셀의 반쪽 · 완전지 곡선 (CC BY 4.0) 과, 반쪽전지 곡선의 질량 배율 · 용량 오프셋을 GA/NSGA 로 맞추는 MIT 코드. 우리에게는 α·β 창 맞춤과 같은 계열의 방법을 실측 '설계 참값' 에 대 보는 외부 검증 후보"
 created: 2026-10-03
-updated: 2026-11-06
+updated: 2026-12-24
 type: entity
 tags: [degradation, tooling, research]
 sources: [raw/articles/2026-10-02-github-research-briefing.md, raw/repositories/2026-10-03-reil-uconn-moo-known-truth-table.md, raw/papers/li2026_half-cell-fitting-multiobjective-benchmark.md, raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: multi-source-mixed
 ---
@@ -44,9 +46,9 @@ SOC-20 등). 이름표 · 시트 · 참값은 같은 순서의 세 목록이고,
 | All mode-1 | 12-LFP 12-Gr SOC-10 | 0.64 · 0.56 · 0.58 |
 | All mode-2 | 12-LFP 12-Gr SOC-20 | 0.64 · 0.56 · 0.51 |
 
-- `[재현]` (우리 계산 · 저자 설명은 논문 미열람이라 확인 안 함): 0.64 = (12/15)² · 0.56 ≈ (12/16)² = 0.5625 → m 은 **원판 면적비**다.
+- `[재현]` (우리 계산 · 2026-10-05 논문 Table 1 과 같음을 확인 — C1-core 기록 §2): 0.64 = (12/15)² · 0.56 ≈ (12/16)² = 0.5625 → m 은 **원판 면적비**다.
   LII 0.58 ≈ 0.64 × 0.9 · 0.51 ≈ 0.64 × 0.8 → 두 효과를 **곱**으로 합쳤다.
-- 열린 물음 (저장소에 설명 없음): 'SOC-10 · SOC-20' 이 어느 전극을 어떻게 전처리했다는 뜻인가 · 'Full cell after FM' 의 FM 이 무엇인가 ·
+- 열린 물음 (2026-10-03 시점 · 저장소에 설명 없음 — SOC 표식 · LII 정의 · FM 셀의 뜻은 2026-10-05 논문 열람으로 풀렸다 · C1-core 기록 §1 · §2): 'SOC-10 · SOC-20' 이 어느 전극을 어떻게 전처리했다는 뜻인가 · 'Full cell after FM' 의 FM 이 무엇인가 ·
   'SOC-100' 인 LAM_PE-1 의 LII 가 1 인 근거 · 셀마다 한 개만 쓰는가 (셀 8 `cell_idx` 가 시트 안의 한 셀을 고른다) · 원판 타발 · 장전량의
   제작 편차. **참값은 명목 설계값**이지 측정값이 아니다.
 
@@ -58,7 +60,7 @@ SOC-20 등). 이름표 · 시트 · 참값은 같은 순서의 세 목록이고,
 - 건강 매개변수 셋: `m_P` · `m_N` · `LII = (m_P · max_q − (d_P − d_N)) / max_q` — 오프셋은 **차이 하나**만 들어간다.
 - 목적 함수 넷 (`objective_fun` 원문): f1 끝점 전압 (최댓값 오차의 제곱 + 최솟값 오차 RMS 의 절반 — 제곱과 RMS 가 섞인 합) · f2 V–Q
   곡선 MSE · f3 dV/dQ 첫 피크 위치 + 피크 주변 16 점 크기 (피크를 못 찾으면 1) · f4 dV/dQ 곡선 MSE (dV/dQ_exp < 0.4 구간만).
-  조합 여섯 (셀 3): {f2} · {f1, f2} · {f3, f4} · {f1, f2, f3} · {f1, f2, f4} · {f1–f4}. 하나면 GA, 둘–셋이면 NSGA2, 넷이면 NSGA3 (pop 50).
+  조합 여섯 (셀 3): {f2} · {f1, f2} · {f3, f4} · {f1, f2, f3} · {f1, f2, f4} · {f1–f4}. 하나면 GA, 둘–셋이면 NSGA2 (둘 다 pop 50), 넷이면 NSGA3 (방향 165 · pop 165).
 - Pareto 에서 하나를 고를 때 `find_balanced_solution` — 목적별 min–max 정규화 뒤 이상점 (0) 까지 거리 최소.
 - **일반 부등식 (2026-10-03 사전 검토가 짚음 · 이 절의 처음 판에 빠져 있었다):** GA · NSGA2 · NSGA3 모두
   `G = d_N − d_P + 1e-4 ≤ 0` (`util_LFP.py` 613 · 634 · 655) → `d_P − d_N ≥ 1e-4` → LII 식과 합치면 **`LII < m_P`**. 상자
@@ -264,18 +266,18 @@ C1-core 기록과 같은 원문을 다시 읽은 것이고 그 기록 · 프로�
 |---|---|---|---|
 | P0 | 기준 곡선 확인 · P0 출력 고정 (C3) | 실행 1 회 · 결과 검토에서 실행 기록 누락 신고 · 정정 | §16–§22 |
 | C5 | 비용 측정 도구 · 비용 파일럿 1 회 | 비용용 (판정 아님) | §23–§31 |
-| C4 결정 · C4-ENV | C4 승인 요청 v2 (예산은 "maxfev 포화 추정 — 시간 보증 아님") · 실행 venv · 봉인 | 결정 · 새 봉인 한정 수용 | §32–§38 |
+| C4 결정 · C4-ENV | C4 승인 요청 v2 (예산은 "maxfev 포화 · C5 동일 평균단가 가정 추정 (시간 보증 아님)") · 실행 venv · 봉인 | 결정 · 새 봉인 한정 수용 | §32–§38 |
 | C4-0a | 감시 · E3a 실행기 · Phase A 배열 봉인 · 합성 시험 | 종결 | §39–§45 |
 | C4-0b1 · C4-0b2 | H 배열 · 규칙 봉인 + H 핵심 (`reil_c4_h.py`) · Phase B (`reil_c4_hb.py`) | 종결 | §46–§60 |
 | C4-E · E0 → E1-0b a2 | 실자료 실행기 · launcher v6 · 대조 · 판정기 | 한정 수용 | §61–§101 |
-| C4-E · E1-1–3 | identity (11-05) → 재개한 fetch · run (11-06) = 공개 코드 경로 재실행 (E3a) · `final.E3a` COMPLETE · `c4a_gate` true | 결과 수용 | §102–§122 |
+| C4-E · E1-1–3 | identity (11-05) → 재개한 fetch · run (실행도 11-05 · 증거 이름표 20261106) = 공개 코드 경로 재실행 (E3a) · `final.E3a` COMPLETE · `c4a_gate` true | 결과 수용 | §102–§122 |
 | C4-A (H Phase A) | 범위안 v2 수용 · 사용자 U1–U3 선택 · 구현 요청서 v1 | **Codex 검토 대기** | §123–§127 |
 
 - **수용의 범위 (§122):** COMPLETE 는 승인된 실행 · 기록 조건을 채웠다는 뜻이다. 무경고 · 수렴 · 과학적 적합성 합격이 아니다. NumPy 수치
   경고가 모든 행에 남아 있다 — 정적으로는 목적값 계산에 쓰이지 않는 기울기 배열 쪽이지만, 호출별 발생 지점은 기존 집계로 확정하지
   않았다 (§123–§125 · C4-A 의 경고 정책은 따로 명세).
 - **다음:** C4-A 구현 요청서 v1 검토 → 사용자 구현 승인 · 전체 예산 (U2) 선택 → 구현 · 무자료 시험 → 별도 실행 요청. 이 페이지의 질문
-  (외부 설계 참값으로 LLI/LAM 분해를 대 보기) 에 답할 H 결과는 **아직 없다.** E3b (출판 결과 재현) 는 미등록 그대로.
+  (외부 설계 참값으로 LLI/LAM 분해를 대 보기) 에 답할 H 결과는 **아직 없다.** E3b (출판 결과 재현) 는 미등록 그대로. (2026-12-24 확인: C4-A 는 2026-12-08 실자료로 1 회 돌아 실행 기록이 수용됐으나, 등록된 COBYQA 옵션이 첫 평가 전에 시작점을 옮기는 것이 드러나 옵션 새 등록 + Phase A 재실행으로 정해졌다 · C4-B 보류 · 판정 결과는 여전히 없다 — 원장 §167–§177 · §224.)
 
 ## 이 위키와의 관계
 

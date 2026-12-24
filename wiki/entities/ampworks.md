@@ -2,13 +2,15 @@
 title: ampworks (dQdV · dVdQ 피팅으로 LAM · LLI — watch)
 description: "저율 반쪽전지 · 전지 곡선의 전압 · ICA · DVA 를 맞춰 전극 창 (xn0 · xn1 · xp0 · xp1) 을 찾고 LAM · LLI 와 그 불확도를 내는 Python 도구 (BSD-3 · Python ≥3.11). 우리에게는 경쟁 · 비교 도구이자 판정 대상. 2026-10-05 실측 (버리는 venv · 우리 합성 truth): 점 추정은 비용 항 · 시작점에 민감하고 (dQdV 만이 가장 안정 · 기본값은 LLI 단독 조건에서 국소 최소), 보고 불확도는 틀린 적합에서 참 오차를 덮지 못하며 Hessian 이 대부분 양정치가 아니다. watch 유지 · 불확도 출력은 채택하지 않는다. upstream 결함 둘 (LLI_std 변수 혼동 · constrained_fit 의 x0 덮어쓰기) 은 초안만 — 발송은 사용자."
 created: 2026-10-05
-updated: 2026-10-06
+updated: 2026-12-24
 type: entity
 tags: [degradation, tooling, research]
 sources: [raw/articles/2026-10-05-github-research-briefing.md, raw/repositories/2026-10-05-ampworks-on-synthetic-truth.md, raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: multi-source-mixed
 ---
@@ -20,10 +22,10 @@ evidenceScope: multi-source-mixed
 - 저장소: `https://github.com/NatLabRockies/ampworks` (BSD-3-Clause · `requires-python >=3.11,<3.16` · main `0.2.0.dev0` · 배포 태그 `v0.1.0`).
   모듈은 dQdV 외에 GITT · ICI · HPPC · OCV 처리도 있다 (`src/ampworks/`). 조직 이름 변경은 `CHANGELOG.md` 원문 "Rebrand NREL to NLR" (#15).
 - dQdV 흐름 (예제 `examples/simple_dQdV_example.py` 원문 기준): 흑연 · NMC **반쪽전지 저율 곡선** + 전지 BOL (cycle 2) · EOL (cycle 3866) 충전
-  곡선을 `SOC` · `Volts` (전지는 `Ah` 도) 열로 넣고, 스플라인 평활 → `DqdvFitter` 가 전압 · dQ/dV · dV/dQ 의 MAPE 로 파라미터 5 개
+  곡선을 `SOC` · `Volts` (전지는 `Ah` 도) 열로 넣고, 스플라인 평활 (평활 방식은 raw 에 발췌하지 않아 요약본으로는 미확인) → `DqdvFitter` 가 전압 · dQ/dV · dV/dQ 의 MAPE 로 파라미터 5 개
   (`xn0 · xn1 · xp0 · xp1 · iR`) 를 맞춘다 (`trust-constr` · 전극마다 x0 < x1 · 초기값 ± 상자 · 격자 탐색 시작점). `calc_lam_lli` 가
   `Q = Ah / (x1 − x0)` · `LAM = 1 − Q/Q[0]` · `Inv = xn0·Qn + (1 − xp0)·Qp` · `LLI = 1 − Inv/Inv[0]` 로 모드를 낸다 (문헌: Weng · Siegel ·
-  Stefanopoulou 2023, Frontiers in Energy Research).
+  Stefanopoulou 2023, Frontiers in Energy Research — ampworks 가 이 편을 적은 자리는 raw 에 발췌하지 않아 요약본으로는 미확인).
 - 브리핑 (2026-10-05 · 단일 출처) 의 사실 주장 — 라이선스 · NMC/흑연 초기 · 열화 예제와 CSV · 시험 · main 9/23 — 은 **원문과 맞다**
   (`raw/articles/2026-10-05-github-research-briefing.md` 1차 대조). 같은 날 사용자 승인 ("ㄱㄱ") 으로 판정 실험 A1–A3 을 버리는 venv 에서 돌렸다 (아래).
 
@@ -73,12 +75,12 @@ pristine + 조건 4 (LLI 단독 10 % · LAM_NE 단독 10 % · 혼합 10/10/10 ·
 | **A1 점 추정** | dQdV 만: 8 적합 모두 ≤ 0.70 %p — 가장 안정 · dVdQ 만: 이어받기 ≤ 0.53 %p, 격자 경로의 LLI 단독만 다른 해 (LAM_NE −36.6 %p · 목적함수 0.181 ↔ 0.046) · **기본값: LLI 단독이 두 경로 모두 틀림** (이어받기 LLI +3.2 / LAM_PE +10.1 / LAM_NE +7.8 %p · 목적함수 0.327 · 격자 LLI −15.7 %p · 0.578), 나머지 세 조건 ≤ 0.68 %p · 전압만: LAM 오차 최대 ≈ 5 %p |
 | A1 보충 (재시작 반복) | 기본값: 참값 근처로 오지만 목적함수가 반복마다 오르내린다 (0.1175–0.1228) · 전압 + dQdV: 13 번째까지 참값 근처 → 14 번째에 다른 해로 (목적함수 0.29) 빠진 뒤 돌아오지 않음. 매 호출이 iR 을 평균 잔차로 다시 잡고 ±0.1 상자를 새 시작점에 다시 두는 코드 구조가 원인 후보 (미확인) |
 | **A2 108행의 크기** | 적합 32 개: 원래 / 고친 `LLI_std` = 0.24–6.7 배 (중앙 1.09) · 전압만에서 최대 6.7 배 과대 · 다른 열은 32 개 모두 같음 |
-| **A3 불확도의 정직성** | 틀린 적합에서 **과소**: 기본값 · LLI 단독 — LAM_NE 오차 7.79 %p ↔ std 0.014 %p (전체 공분산으로도 0.17) · LLI 3.24 ↔ 0.54–0.90 · dVdQ 격자 — 36.6 ↔ ≈ 2.5. 맞은 적합에서는 과대 (dQdV 만: 0.22 ↔ 1.5–3.7). 전압만은 std 14–73 %p 로 정보 없음. **Hessian 이 32 중 28 에서 양정치가 아니다** — 18 은 음의 분산을 `abs()` 가 가렸고 27 은 상관계수 크기가 1 을 넘는다 (공분산이 성립하지 않음). 재구성한 공분산은 ampworks `x_std` 와 정확히 같다 (차 0) |
+| **A3 불확도의 정직성** | 틀린 적합에서 **과소**: 기본값 · LLI 단독 — LAM_NE 오차 7.79 %p ↔ std 0.014 %p (전체 공분산으로도 0.17) · LLI 3.24 ↔ 0.54–0.90 · dVdQ 격자 — 36.6 ↔ ≈ 2.5. 맞은 적합에서는 과대 (dQdV 만: 0.22 ↔ 1.5–3.7). 전압만은 std 14–73 %p 로 정보 없음. **Hessian 이 32 중 28 에서 음의 고유값을 가져 양정치가 아니다** (나머지 4 — dQdV 만의 LLI 단독 · LAM_NE 단독 — 는 최소 고유값 0) — 18 은 음의 분산을 `abs()` 가 가렸고 27 은 상관계수 크기가 1 을 넘는다 (공분산이 성립하지 않음). 재구성한 공분산은 ampworks `x_std` 와 정확히 같다 (차 0) |
 
 **판정 (2026-10-05):** watch 유지 · 우리 파이프라인의 대안 아님. 점 추정은 비용 항과 시작점에 민감하다 (이번 조건에서는 dQdV 만이 가장 좋았다).
 틀린 답은 목적함수가 맞은 답의 2.8–4.9 배인 **국소 최소**라 같은 곡선을 똑같이 잘 맞추는 다른 답 (축퇴) 이 아니다 — 우리 degeneracy 질문의 직접
 증거로 쓰지 않는다. 불확도 출력은 채택하지 않는다 — 108행은 고치면 되지만 Hessian 이 대부분 양정치가 아닌 것은 구조적 한계다. ampworks 예제 주석도
-"국소 최소에 빠진 적합은 믿으면 안 되는 낮은 불확도를 줄 수 있다" 고 적었다 — A3 은 그 경고가 실제로 일어남을 참값으로 보인 것이다.
+"국소 최소에 빠진 적합은 믿으면 안 되는 낮은 불확도를 줄 수 있다" 고 적었다 (raw 에 발췌하지 않은 문구 — 요약본으로는 미확인) — A3 은 그 경고가 실제로 일어남을 참값으로 보인 것이다.
 
 ## upstream 알림 (초안 · 미발송 — 발송은 사용자)
 
