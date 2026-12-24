@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 888
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 889
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 679건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 680건)
 - 2026-12-24 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-24 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-24 · `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…
@@ -26,7 +26,7 @@
 - 2026-12-24 · `kb/projects/zn_step2_ibb_check_2026_12_24.md` — Zn 배터리 ORCA 를 ibb 의 CPU 노드에서 — ORCA 옮기기와 점검 잡 한 줄 · ✅ 통과 (12-24 · 잡 437342) — ibb 의 CPU 를 …
 - 2026-12-24 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
 - 2026-12-24 · `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄 · gabia (12-24 20:33 · 랭크 다섯이라 다시 잡기 줄) …
-- 2026-12-23 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
+- 2026-12-24 · `kb/projects/zn_step2b_ibb_lines_2026_12_24.md` — Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄 · 앞 여섯 종의 제출 줄 준비됨 (사용자가 붙인다) · 요오드 네 종은…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -713,7 +713,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (121)
+## projects/ (122)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -835,6 +835,7 @@
 - `kb/projects/zn_step2_ibb_check_2026_12_24.md` — Zn 배터리 ORCA 를 ibb 의 CPU 노드에서 — ORCA 옮기기와 점검 잡 한 줄  (2026-12-24 · ✅ 통과 (12-24 · 잡 437342) — ibb 의 CPU 를 …)
 - `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구  (2026-12-24 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …)
 - `kb/projects/zn_step2_start_lines_2026_12_24.md` — Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄 · watch · 세우는 줄  (2026-12-24 · gabia (12-24 20:33 · 랭크 다섯이라 다시 잡기 줄) …)
+- `kb/projects/zn_step2b_ibb_lines_2026_12_24.md` — Zn 배터리 2 단계 둘째 묶음 — ibb 제출 줄 · watch · 올리는 줄  (2026-12-24 · 앞 여섯 종의 제출 줄 준비됨 (사용자가 붙인다) · 요오드 네 종은…)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)

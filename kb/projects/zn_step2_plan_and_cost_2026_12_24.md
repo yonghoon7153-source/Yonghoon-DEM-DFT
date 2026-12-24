@@ -3,7 +3,7 @@ title: "Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개
 date: 2026-12-24
 updated: 2026-12-24
 tags: [zn-battery, Zn 배터리, orca, cost, conformer, screening, tool]
-status: ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 · 상한 2 주 · §6) · 점수의 눈가림 확인 통과 (12-24) · 시작 구조 만들기 전 확인 둘 끝 (12-24 · COSMO 그대로 · Zn 종은 두 걸음 · §4) · 첫 묶음 시작 (gabia · 12-24 20:33) · 둘째 묶음을 ibb 에서 먼저 (개정 2 · 사용자 12-24)
+status: ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 · 상한 2 주 · §6) · 점수의 눈가림 확인 통과 (12-24) · 시작 구조 만들기 전 확인 둘 끝 (12-24 · COSMO 그대로 · Zn 종은 두 걸음 · §4) · 첫 묶음 시작 (gabia · 12-24 20:33) · 둘째 묶음을 ibb 에서 먼저 (개정 2 · 사용자 12-24) · 앞 여섯 종 봉인 · ibb 제출 줄 (12-24 밤)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -104,7 +104,9 @@ evidenceScope: multi-source-mixed
   시험 59 (가짜 ORCA 로 끝까지 · 올린 사본 다시 읽기 포함) · 한 줄씩 깨뜨린 89 가지 모두 빨간불. 진짜 ORCA 6.1.1 로 이 차례를 돈 출력은 아직 없다. 대신 hit2 의 진짜 출력 (이완 + 진동) 에서 단일점 부분과 진동 부분을 오려 붙인 글을 읽는 시험은 통과했다 (12-24). 첫 잡에서 다시 확인한다.
 - **`tools/zn/zn_slurm.py`** — ibb 의 Slurm 잡 안에서 러너를 부르는 껍질. 러너는 기계 전체의 부하를 보고 비켜 가는데 ibb 노드에는 남의 잡이 늘 있어서, Slurm 이 준 몫만 보게 한다. 시험 29 · 깨뜨린 18 가지 모두 빨간불.
 - **`tools/zn/zn_ibb_check.sh`** — ORCA 를 옮긴 뒤 ibb 의 CPU 노드에 점검 잡 하나를 내는 줄 (`kb/projects/zn_step2_ibb_check_2026_12_24.md`). 가짜 ibb 에서 시험 37 · 깨뜨린 13 가지 모두 빨간불.
-- 아직 없는 것: 기계마다의 시작 줄과 올리기 (봉인한 세트가 생긴 뒤) · ibb 의 본 계산 제출 (점검 잡을 본 뒤) · ESP 등치면 판독.
+- **`tools/zn/zn2_start.sh`** — hit2 · gabia · kgy 의 시작 · watch · 올리기 (`kb/projects/zn_step2_start_lines_2026_12_24.md`).
+- **`tools/zn/zn2_ibb.sh`** · `zn2_ibb.sbatch` · `zn2_ibb.py` — 둘째 묶음을 ibb 에 내고 · 보고 · 올리는 줄 (`kb/projects/zn_step2b_ibb_lines_2026_12_24.md`). 가짜 클러스터에서만 시험했다.
+- 아직 없는 것: ESP 등치면 판독 (5 단계).
 
 **시험 운전 (12-24 · 클라우드에서 · 입력으로 쓰지 않는다)** — 원자료와 잰 스크립트는 `db/raw/zn_start_search_trial_2026_12_24/`. 줄인 2 단계의 18 종이 모두 두 묶음에서 쓸 구조를 냈고, 좌표에서 분자를 다시 만들어 보는 따로 된 검사에서 분자와 배열이 다 맞았다. 그 사이에 다섯을 고쳤다.
 

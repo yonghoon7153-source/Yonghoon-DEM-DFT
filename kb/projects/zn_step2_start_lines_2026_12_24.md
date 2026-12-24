@@ -17,7 +17,7 @@ evidenceScope: single-source
 
 # Zn 배터리 2 단계 첫 묶음 — 기계마다의 시작 줄
 
-사용자 12-24 *'위 셋 + ibb CPU 40칸 … 이걸로하자'*. 첫 묶음은 **줄여도 되는지 확인하는 여덟 종** (카드 개정 1 의 ②) 이에요. 이 여덟을 읽어야 나머지의 값을 봐요. 둘째 묶음 열 종은 ibb 에서 먼저 시작해요 (사용자 12-24 *'ibb 먼저 시작'* · 개정 2).
+사용자 12-24 *'위 셋 + ibb CPU 40칸 … 이걸로하자'*. 첫 묶음은 **줄여도 되는지 확인하는 여덟 종** (카드 개정 1 의 ②) 이에요. 이 여덟을 읽어야 나머지의 값을 봐요. 둘째 묶음 열 종은 ibb 에서 먼저 시작해요 (사용자 12-24 *'ibb 먼저 시작'* · 개정 2 · `kb/projects/zn_step2b_ibb_lines_2026_12_24.md`).
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 계획 `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` · 결정 `D-2026-12-24-zn-binder-cluster-amend1`.
 
 | 기계 | 종 | 어림 (시간) |
