@@ -335,6 +335,17 @@ class Collect(Base):
         self.assertEqual(rc, 0, text)
         self.assertEqual(R.sha256(first), R.sha256(self.tmp / "req04_v8_result_2.tar.gz"))
 
+    def test_a_copied_file_does_not_stop_it(self):
+        """옆에 사본 (이름이 조금 다른 파일) 이 있어도 모은다 · 번호는 우리 이름의 파일만 보고 정하고 · 사본은 건드리지 않는다."""
+        beside = ("req04_v8_result_7.tar.gz", "req04_v8_result_7 - Copy.tar.gz", "req04_v8_result_.tar.gz", "req04_v8_result_9 (1).tar.gz", "req04_v8_result_40.tar.gz.bak")
+        for name in beside:
+            (self.tmp / name).write_text(name, encoding="utf-8")
+        rc, text = self.collected()
+        self.assertEqual(rc, 0, text)
+        self.assertGreater((self.tmp / "req04_v8_result_8.tar.gz").stat().st_size, 1000)
+        for name in beside:
+            self.assertEqual((self.tmp / name).read_text(encoding="utf-8"), name)
+
     def test_one_collection_at_a_time(self):
         lock = V.Lock(self.out, ".collect")
         self.assertTrue(lock.take())

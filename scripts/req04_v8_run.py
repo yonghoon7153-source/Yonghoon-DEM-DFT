@@ -24,6 +24,7 @@ import json
 import math
 import os
 import platform
+import re
 import shutil
 import signal
 import subprocess
@@ -390,7 +391,8 @@ def _collect(out: Path, case: Case) -> int:
         for p in sorted(home.rglob("*")):
             if p.is_file():
                 t.add(p, arcname=f"req04_v8/{p.relative_to(home).as_posix()}", filter=plain)
-    n = 1 + max([0] + [int(p.name[len("req04_v8_result_"):-len(".tar.gz")]) for p in out.parent.glob("req04_v8_result_*.tar.gz")])
+    made = [re.fullmatch(r"req04_v8_result_([0-9]+)\.tar\.gz", p.name) for p in out.parent.iterdir()]     # 사본처럼 이름이 다른 파일은 세지 않는다
+    n = 1 + max([0] + [int(m.group(1)) for m in made if m])
     tar = out.parent / f"req04_v8_result_{n}.tar.gz"
     os.replace(part, tar)
     shutil.rmtree(home)

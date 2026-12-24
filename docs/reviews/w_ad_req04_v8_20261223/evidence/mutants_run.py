@@ -60,6 +60,8 @@ MUT+=[(F,'or len(poly) < 3 or _beside(poly, r):','or len(poly) < 3:','rounding r
 (T,'sum(bool(st.get("use_reason")) for st, _ in got)','sum(st["use"] == "reference_only" for st, _ in got)','reasons at extra pressures not counted',A),
 (V,'    shutil.rmtree(home, ignore_errors=True)\n    print(','    print(','left-over folder of a cut collection not removed',['Collect']),
 (V,'out.parent / ".req04_v8_collecting", out.parent / ".req04_v8_collecting.tar.gz"','out.parent / ".req04_v8_collecting", out.parent / "req04_v8_result_99.tar.gz"','half-made file already has the name to send',['Collect']),
+(V,'n = 1 + max([0] + [int(m.group(1)) for m in made if m])','n = 1','an earlier result overwritten',['Collect']),
+(V,'made = [re.fullmatch(','made = [re.match(','a copied file counted as a result',['Collect']),
 (V,'''        raise R.Refuse("이미 모으는 중이다")''','''        pass''','two collections at once',['Collect'])]
 names=sys.argv[1:]; MUT=[m for m in MUT if not names or m[3] in names]
 for m in MUT: assert (WT/'scripts'/m[0]).read_text(encoding='utf-8').count(m[1])==1,m[3]

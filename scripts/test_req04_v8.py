@@ -461,6 +461,8 @@ class Pressing(unittest.TestCase):
         for value, want in ((up, True), (math.nextafter(up, 99.0), False), (10.10000000000002, False), (10.10001, False), (down, True), (math.nextafter(down, 0.0), False), (9.89999, False)):
             press, judge, *_ = self.pressed({200: value})
             self.assertEqual((press, judge), (want, want), repr(value))
+        self.assertEqual(self.pressed({200: math.nan})[:2], (False, False))                      # 수가 아닌 기록은 받지 않는다
+        self.assertEqual(self.pressed({}, KE=math.nan)[:2], (False, False))
         work = self.pressed({})[4]["KE_over_W_last"]                                             # 운동에너지 ÷ 일도 같은 식 · 같은 일
         self.assertEqual(work, 0.0)
         W = 1.0 / self.pressed({}, KE=1.0)[4]["KE_over_W_last"]

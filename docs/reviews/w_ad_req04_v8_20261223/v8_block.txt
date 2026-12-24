@@ -21,7 +21,7 @@ bad(){ echo "  ⛔ $*"; BAD=$((BAD + 1)); }
 
 sums(){
   cat <<'V8_SHA_EOF'
-4f19ca1c32618a845a9dac5beda8972a8ab6950c0b54f5e8a970f3953e02c919  scripts/req04_v8_run.py
+90223a4b6bb5fe870cd2a7079f986791229bb7798dae1226746ed89c6b614f17  scripts/req04_v8_run.py
 1239660905bfdbbe387318bbaef58de8670a433af01eae1a8a229f1cca1ffbcd  scripts/req04_v8_press.py
 b3acf62f90cf4c4a67090bf2314fbb20c0702e4fdb018ac6819f4cebfb61fc4a  scripts/req04_v8_faces.py
 994488619dc7c7cf5ad3f7d8cb7797f605882b734c4bf587dfc3b214b8af01df  scripts/req04_v8_table.py
@@ -38,8 +38,8 @@ fab6bbb3fcadb9724b1a1eaa33112c4a7f4b422baf035852514ae37bb76a1d47  docs/reviews/w
 b7d723777902e9e549932dbaa86a337c2a69a1b45e9299562078fa0e2b7de109  docs/reviews/w_ad_req04_v8_20261223/to_requester.md
 73f06bee4d0f312f00af0d828de8cda868bd4cf3ac7ca2813bcf7ffe1dc67391  scripts/req04_v8_pull.py
 7556d1861241a0186a0c40a1a949297e5350cfaf3be1f877987267f01c25a152  scripts/req04_f0_known.py
-22dbc4a5d0a791cc33f315c29ff66f9810236d12e403ee0f7a70bb82639ea4bc  scripts/test_req04_v8.py
-60ccf7032bf0204d2a4bda28bce4695328af2e73023346e1fdb970a87fd8a40b  scripts/test_req04_v8_run.py
+2fce685b9f6307cbd0d32624663cc616134fb6e47ce340c154acbf2308be4b37  scripts/test_req04_v8.py
+bb30e777cd6cf676ce11a53b4d10bdc73cc012b4241a9ec37cc8d56c8828e741  scripts/test_req04_v8_run.py
 06ce4c8c72cbc0fda4a8cabbe425025110e8ee96e2463b69b8a79fa1d410e4d4  scripts/test_req04_f0_runner.py
 2449d2f1f2fa1163e3dc4b2a66620abbecfa30e306cd9d02336f69bf1f33e232  scripts/req03_trackb_twosphere.py
 e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4  scripts/req03_trackb_pellet_runner.py

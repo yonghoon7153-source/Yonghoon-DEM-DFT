@@ -1,0 +1,75 @@
+# 등록 크기 연습 침대 (등록하지 않은 시드) 를 파일에서 고친 도구로 다시 센 것 · 옛 표와 견줌
+# 비율과 면의 수만 적는다 — 몫 · 에너지 · 세기의 값은 적지 않는다
+연습 (등록 침대 아님) · 끝맺음 = 완결 · 표의 상태 6 (본 3 · 참고 0 · 더 적은 압력 3)
+seconds 24
+new columns: ['apart_area_frac', 'energy_p10_Jm2', 'energy_p50_Jm2', 'energy_p90_Jm2'] | gone: []
+== 9 MPa: columns that changed: {'open_gap_median_um': 12}
+     open_gap_median_um     ratio new/old 1.000636 to 1.003130 (all rows of the stop that changed)
+     inner    bonded faces 4865 -> 4865 | ratios: bonded area 1.000000, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9960
+     boundary bonded faces 847 -> 847 | ratios: bonded area 1.000000, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9978
+== 28 MPa: columns that changed: {'open_gap_median_um': 15}
+     open_gap_median_um     ratio new/old 1.000368 to 1.006000 (all rows of the stop that changed)
+     inner    bonded faces 5408 -> 5408 | ratios: bonded area 1.000000, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9917
+     boundary bonded faces 973 -> 973 | ratios: bonded area 1.000000, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9953
+== 90 MPa: columns that changed: {'open_gap_median_um': 18}
+     open_gap_median_um     ratio new/old 1.000356 to 1.012094 (all rows of the stop that changed)
+     inner    bonded faces 6472 -> 6472 | ratios: bonded area 1.000000, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9893
+     boundary bonded faces 1265 -> 1265 | ratios: bonded area 1.000000, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9852
+== 190 MPa: columns that changed: {'open_count_frac': 6, 'open_area_frac': 6, 'open_gap_median_um': 9, 'n_face': 6, 'A_face_um2': 6, 'share_p10': 3, 'share_aw_p90': 3, 'energy_aw_p90_Jm2': 3, 'strength_p10_MPa': 3}
+     open_count_frac        ratio new/old 1.000231 to 1.000383 (all rows of the stop that changed)
+     open_area_frac         ratio new/old 1.000307 to 1.000476 (all rows of the stop that changed)
+     open_gap_median_um     ratio new/old 1.001337 to 1.006226 (all rows of the stop that changed)
+     n_face                 ratio new/old 0.999760 to 0.999873 (all rows of the stop that changed)
+     A_face_um2             ratio new/old 0.999909 to 0.999959 (all rows of the stop that changed)
+     share_p10              ratio new/old 1.001615 to 1.001615 (all rows of the stop that changed)
+     share_aw_p90           ratio new/old 1.000557 to 1.000557 (all rows of the stop that changed)
+     energy_aw_p90_Jm2      ratio new/old 1.000557 to 1.000558 (all rows of the stop that changed)
+     strength_p10_MPa       ratio new/old 1.001504 to 1.001508 (all rows of the stop that changed)
+     inner    bonded faces 7881 -> 7880 | ratios: bonded area 0.999959, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9951
+     boundary bonded faces 1640 -> 1640 | ratios: bonded area 1.000000, share_aw p10 1.000000 p50 1.000000 p90 1.000000, strength_aw p10 1.000000 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9966
+== 290 MPa: columns that changed: {'open_count_frac': 21, 'open_area_frac': 21, 'open_gap_median_um': 12, 'n_face': 21, 'A_face_um2': 21, 'share_p10': 21, 'share_p50': 21, 'share_p90': 9, 'share_aw_p10': 15, 'share_aw_p50': 12, 'energy_aw_p10_Jm2': 15, 'energy_aw_p50_Jm2': 12, 'strength_p10_MPa': 21, 'strength_p50_MPa': 21, 'strength_p90_MPa': 9, 'strength_aw_p10_MPa': 15, 'strength_aw_p50_MPa': 9}
+     open_count_frac        ratio new/old 1.003070 to 1.020132 (all rows of the stop that changed)
+     open_area_frac         ratio new/old 1.003904 to 1.023637 (all rows of the stop that changed)
+     open_gap_median_um     ratio new/old 1.000104 to 1.009143 (all rows of the stop that changed)
+     n_face                 ratio new/old 0.993326 to 0.998943 (all rows of the stop that changed)
+     A_face_um2             ratio new/old 0.998954 to 0.999797 (all rows of the stop that changed)
+     share_p10              ratio new/old 1.000808 to 1.164370 (all rows of the stop that changed)
+     share_p50              ratio new/old 1.000156 to 1.001432 (all rows of the stop that changed)
+     share_p90              ratio new/old 1.000077 to 1.000708 (all rows of the stop that changed)
+     share_aw_p10           ratio new/old 1.001058 to 1.005445 (all rows of the stop that changed)
+     share_aw_p50           ratio new/old 1.000093 to 1.000276 (all rows of the stop that changed)
+     energy_aw_p10_Jm2      ratio new/old 1.001056 to 1.005443 (all rows of the stop that changed)
+     energy_aw_p50_Jm2      ratio new/old 1.000091 to 1.000277 (all rows of the stop that changed)
+     strength_p10_MPa       ratio new/old 1.000291 to 1.013719 (all rows of the stop that changed)
+     strength_p50_MPa       ratio new/old 1.000165 to 1.003795 (all rows of the stop that changed)
+     strength_p90_MPa       ratio new/old 1.000065 to 1.000151 (all rows of the stop that changed)
+     strength_aw_p10_MPa    ratio new/old 1.000651 to 1.002055 (all rows of the stop that changed)
+     strength_aw_p50_MPa    ratio new/old 1.000005 to 1.000120 (all rows of the stop that changed)
+     inner    bonded faces 9140 -> 9112 | ratios: bonded area 0.999464, share_aw p10 1.001058 p50 1.000115 p90 1.000000, strength_aw p10 1.001779 p50 1.000005 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9852
+     boundary bonded faces 1892 -> 1890 | ratios: bonded area 0.999784, share_aw p10 1.001073 p50 1.000106 p90 1.000000, strength_aw p10 1.000651 p50 1.000000 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9952
+== 390 MPa: columns that changed: {'open_count_frac': 24, 'open_area_frac': 24, 'open_gap_median_um': 24, 'n_face': 24, 'A_face_um2': 24, 'share_p10': 24, 'share_p50': 24, 'share_p90': 12, 'share_aw_p10': 18, 'share_aw_p50': 15, 'share_aw_p90': 9, 'energy_aw_p10_Jm2': 18, 'energy_aw_p50_Jm2': 15, 'energy_aw_p90_Jm2': 9, 'strength_p10_MPa': 24, 'strength_p50_MPa': 24, 'strength_p90_MPa': 12, 'strength_aw_p10_MPa': 18, 'strength_aw_p50_MPa': 15, 'strength_aw_p90_MPa': 9}
+     open_count_frac        ratio new/old 1.003402 to 1.078260 (all rows of the stop that changed)
+     open_area_frac         ratio new/old 1.002668 to 1.106506 (all rows of the stop that changed)
+     open_gap_median_um     ratio new/old 1.000877 to 1.059113 (all rows of the stop that changed)
+     n_face                 ratio new/old 0.980993 to 0.998971 (all rows of the stop that changed)
+     A_face_um2             ratio new/old 0.998007 to 0.999850 (all rows of the stop that changed)
+     share_p10              ratio new/old 1.010960 to 1.153350 (all rows of the stop that changed)
+     share_p50              ratio new/old 1.000969 to 1.003711 (all rows of the stop that changed)
+     share_p90              ratio new/old 1.000058 to 1.000945 (all rows of the stop that changed)
+     share_aw_p10           ratio new/old 1.000865 to 1.006736 (all rows of the stop that changed)
+     share_aw_p50           ratio new/old 1.000019 to 1.001581 (all rows of the stop that changed)
+     share_aw_p90           ratio new/old 1.000022 to 1.000157 (all rows of the stop that changed)
+     energy_aw_p10_Jm2      ratio new/old 1.000865 to 1.006737 (all rows of the stop that changed)
+     energy_aw_p50_Jm2      ratio new/old 1.000017 to 1.001581 (all rows of the stop that changed)
+     energy_aw_p90_Jm2      ratio new/old 1.000020 to 1.000159 (all rows of the stop that changed)
+     strength_p10_MPa       ratio new/old 1.000794 to 1.089616 (all rows of the stop that changed)
+     strength_p50_MPa       ratio new/old 1.000218 to 1.001397 (all rows of the stop that changed)
+     strength_p90_MPa       ratio new/old 1.000192 to 1.002675 (all rows of the stop that changed)
+     strength_aw_p10_MPa    ratio new/old 1.000101 to 1.003498 (all rows of the stop that changed)
+     strength_aw_p50_MPa    ratio new/old 1.000031 to 1.000240 (all rows of the stop that changed)
+     strength_aw_p90_MPa    ratio new/old 1.000019 to 1.000301 (all rows of the stop that changed)
+     inner    bonded faces 9703 -> 9614 | ratios: bonded area 0.998577, share_aw p10 1.003706 p50 1.000136 p90 1.000022, strength_aw p10 1.002743 p50 1.000040 p90 1.000088 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9303
+     boundary bonded faces 1998 -> 1991 | ratios: bonded area 0.999296, share_aw p10 1.002190 p50 1.000061 p90 1.000000, strength_aw p10 1.000108 p50 1.000033 p90 1.000000 | all faces: share_aw p10/p50/p90 same: True | apart/open area 0.9726
+9 MPa inner faces with share 0: 7754 {'no_contact': 7740, 'touch_without_force': 3, 'force_without_area': 11, 'contact_beside_face': 0}
+90 MPa inner faces with share 0: 5879 {'no_contact': 5852, 'touch_without_force': 25, 'force_without_area': 2, 'contact_beside_face': 0}
+390 MPa inner faces with share 0: 2572 {'no_contact': 2416, 'touch_without_force': 52, 'force_without_area': 0, 'contact_beside_face': 104}
