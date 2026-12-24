@@ -32,7 +32,16 @@ function assetVersions(): Plugin {
 // or from the root (Cloudflare Pages, local preview).
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [assetVersions()],
+  plugins: [assetVersions(), {
+    // The dev server already serves this path. Keep the same URL in production
+    // so an open tab can discover releases made after its JS bundle was built.
+    name: 'study-video-catalog',
+    apply: 'build',
+    generateBundle() {
+      const fileName = 'data/study-videos.json';
+      this.emitFile({ type: 'asset', fileName, source: readFileSync(new URL(fileName, import.meta.url)) });
+    },
+  }],
   build: {
     target: 'es2022',
     sourcemap: false,
