@@ -282,7 +282,7 @@ LLZO/LCO 계면 AIMD (2000 K) 에서 La–Co 섞임을 보고, 그 국소 배위
 | 근거 문단 6 (2026-12-21 보강 · §3.5 · Q&A 가 씀) | `txt_p2_lacoo3_specific_case` (본문 p.2 · LaCoO₃ 한정 사례 연구) · `txt_p5_negative_dV_few_cases` (p.5 · 음의 ΔV '몇 경우') · `txt_p6_10meV_20ns` (p.6 · 20 ns 뒤 10 meV/atom) · `txt_p6_la_energy_o_volume` (p.6 · O 부피 · La 에너지) · `txt_p7_conclusion_strategies` (p.7 · 처방 셋) · `txt_si_p3_figS3_caption` (SI p.3 · Fig. S3 캡션) (.png) | 300 dpi · PyMuPDF 글줄 좌표 + 빈 픽셀 행으로 온 줄 경계에서 자름 · 한 장씩 원해상도로 열어 위 · 아래 이웃 줄 조각 없음 확인 |
 
 - 도구 캡션 가운데 fig_2 · 4 · 5 · 6 · S4 · S5 는 도구 상한 900 자에서 잘려 있다 (내용은 원문 그대로).
-- 모음 그림 (검토용): `jeong2026_llzo_lco_lacoo3_secondary_phase_mlp_metadynamics_ssneb_sheet.png` (26 장 · 저장소 밖 · `/mnt/project-files/litdb_sheets/`).
+- 모음 그림 (검토용): `jeong2026_llzo_lco_lacoo3_secondary_phase_mlp_metadynamics_ssneb_sheet.png` (26 장 · 저장소 밖).
 
 ---
 

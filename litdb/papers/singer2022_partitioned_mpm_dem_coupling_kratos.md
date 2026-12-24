@@ -33,7 +33,7 @@ MPM 과 DEM 을 각자의 풀이기 (블랙박스) 로 두고 공유 경계 Γ_S
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Veronika Singer** (교신, veronika.singer@tum.de) · **Klaus B. Sautter · Antonia Larese · Roland Wüchner · Kai-Uwe Bletzinger** |
+| 저자 | **Veronika Singer** (교신) · **Klaus B. Sautter · Antonia Larese · Roland Wüchner · Kai-Uwe Bletzinger** |
 | 소속 | Chair of Structural Analysis, Technical University of Munich (Singer · Sautter · Larese · Bletzinger) · Department of Mathematics "Tullio Levi Civita", Università degli Studi di Padova (Larese) · Institute for Advanced Study, TUM, Garching (Larese) · Institute of Structural Analysis, Technische Universität Braunschweig (Wüchner) |
 | 저널 | **Advanced Modeling and Simulation in Engineering Sciences (2022) 9:16** (24 쪽) · Research Article · Open Access |
 | DOI | **10.1186/s40323-022-00229-5** |

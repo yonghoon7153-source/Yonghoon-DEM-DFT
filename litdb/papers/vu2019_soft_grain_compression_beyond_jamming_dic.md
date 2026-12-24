@@ -88,7 +88,7 @@ dilation and shear.  No unloading, no simulation.
 | 항목 | 내용 |
 |---|---|
 | 제목 | Soft-grain compression: Beyond the jamming point |
-| 저자 | **Thi-Lo Vu**, **Jonathan Barés**\* (교신 · jonathan.bares@umontpellier.fr) — 2 명 |
+| 저자 | **Thi-Lo Vu**, **Jonathan Barés**\* (교신) — 2 명 |
 | 소속 | Laboratoire de Mécanique et Génie Civil, Université de Montpellier, CNRS, Montpellier 34000, France (두 저자 같음) |
 | 저널 | **Physical Review E 100, 042907 (2019)** · 15 쪽 (발행 정보 줄 "2470-0045/2019/100(4)/042907(15)" = 4 호) |
 | DOI | 10.1103/PhysRevE.100.042907 |

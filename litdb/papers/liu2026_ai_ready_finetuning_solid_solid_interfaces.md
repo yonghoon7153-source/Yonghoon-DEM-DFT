@@ -6,7 +6,7 @@
 
 > **저자 (표지 그대로 · 공동1저자 3인)**: **Xiaoqing Liu**†‡, **Xinyu Yu**¶§, **Yangshuai Wang**∥ (이상 equal contribution), Zhe-Tao Sun¶§, Zedong Luo‡, Kehan Zeng‡, **Teng Zhao\***⊥‡#, **Shou-Hang Bo\***¶@, **Zhenli Xu\***†
 > † SJTU 수학과 MOE-LSC/CMA-Shanghai · ‡ SJTU–충칭 인공지능연구원 · ¶ SJTU Future Battery Research Center · § SJTU Global College · ∥ **NUS 수학과** · ⊥ SJTU 자연과학연구원 · # SOG AI-Technology Co. Ltd. · @ SJTU 화학화공
-> 교신: `zhaoteng_sjtu@sjtu.edu.cn` · `shouhang.bo@sjtu.edu.cn` · `xuzl@sjtu.edu.cn`
+> 교신: [메일 생략]
 
 ---
 

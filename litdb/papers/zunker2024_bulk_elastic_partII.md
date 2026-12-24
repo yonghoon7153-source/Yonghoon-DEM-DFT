@@ -29,7 +29,7 @@ Part I 의 MDR 접촉모델(탄성·완전소성·점착·다중이웃)에 **세
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **William Zunker, Ken Kamrin\*** (MIT) · `kkamrin@mit.edu` |
+| 저자 | **William Zunker, Ken Kamrin\*** (MIT) |
 | 저널 | **J. Mech. Phys. Solids 183 (2024) 105493** (20 pp incl. Appendix A–C) |
 | DOI | **10.1016/j.jmps.2023.105493** |
 | 이력 | 접수 2023-09-15 · 수정 2023-11-05 · 채택 2023-11-06 · 온라인 2023-11-23 |

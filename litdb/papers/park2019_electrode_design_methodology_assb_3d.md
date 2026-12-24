@@ -48,7 +48,7 @@ ConductoDict (유한체적법) 로 상별 유효전도도와 MacMullin 수 (N_m 
 
 | 저자 | 저널/년 | DOI | 재료계 | 연구유형 |
 |---|---|---|---|---|
-| **Joonam Park** (1저자) · Dohwan Kim · Williams A. Appiah · Jihun Song · Kyung Taek Bae · Kang Taek Lee (DGIST 에너지공학) · Jimin Oh · Ju Young Kim · Young-Gi Lee (ETRI) · **Myung-Hyun Ryou** (한밭대, 교신) · **Yong Min Lee** (DGIST, 교신 · yongmin.lee@dgist.ac.kr) | **Energy Storage Materials 19 (2019) 124–129** | **10.1016/j.ensm.2019.03.012** | 음극 = 천연흑연 NG + LSTP (Li₂O–SiO₂–TiO₂–P₂O₅ 산화물 SE) + SBR/CMC · 반쪽셀 상대극 = Li 금속, 분리막 = LPS (Li₂S–P₂S₅) | **시뮬레이션** (GeoDict 복셀 구조 + COMSOL P2D) — 실험 없음 |
+| **Joonam Park** (1저자) · Dohwan Kim · Williams A. Appiah · Jihun Song · Kyung Taek Bae · Kang Taek Lee (DGIST 에너지공학) · Jimin Oh · Ju Young Kim · Young-Gi Lee (ETRI) · **Myung-Hyun Ryou** (한밭대, 교신) · **Yong Min Lee** (DGIST, 교신) | **Energy Storage Materials 19 (2019) 124–129** | **10.1016/j.ensm.2019.03.012** | 음극 = 천연흑연 NG + LSTP (Li₂O–SiO₂–TiO₂–P₂O₅ 산화물 SE) + SBR/CMC · 반쪽셀 상대극 = Li 금속, 분리막 = LPS (Li₂S–P₂S₅) | **시뮬레이션** (GeoDict 복셀 구조 + COMSOL P2D) — 실험 없음 |
 
 - 접수 2019-01-20 · 수정본 2019-03-02 · 게재 승인 2019-03-14 · 온라인 2019-03-19 (p.124).  © 2019 Elsevier — OA 문구 없음.
 - 연구비: NRF 기후변화대응기술개발 (NRF-2017M1A2A2044493) · DGIST R&D (19-01-HRHR-02) · DGIST 슈퍼컴퓨팅 · 빅데이터센터 (p.128).

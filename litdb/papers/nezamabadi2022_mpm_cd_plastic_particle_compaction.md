@@ -63,7 +63,7 @@ Z − Zc scales as (Φ − Φc)^0.5 independent of the material behaviour.
 |---|---|
 | 저자 | **Saeid Nezamabadi** (1,2,3) · **Mojtaba Ghadiri** (3) · **Jean-Yves Delenne** (2) · **Farhang Radjai** (1) |
 | 소속 | 1 LMGC, Université de Montpellier, CNRS, Montpellier, France · 2 IATE, CIRAD, INRA, Montpellier SupAgro, Université de Montpellier, F-34060 Montpellier, France · 3 School of Chemical and Process Engineering, University of Leeds, Leeds LS2 9JT, UK |
-| 교신 | saeid.nezamabadi@umontpellier.fr (논문 1 쪽 각주) |
+| 교신 | [메일 생략] (논문 1 쪽 각주) |
 | 저널 | **Computational Particle Mechanics 9 (1), pp. 45–52 (2022)**, ISSN 2196-4378 — 저장소 표지에 인쇄된 서지 |
 | DOI | **10.1007/s40571-021-00391-4** |
 | 판본 | Accepted Version (author produced) · White Rose eprint 172185 · © OWZ 2021 |

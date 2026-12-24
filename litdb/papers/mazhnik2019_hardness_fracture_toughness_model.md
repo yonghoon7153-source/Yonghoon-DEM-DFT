@@ -18,7 +18,7 @@
 > - 1 = Skolkovo Institute of Science and Technology, Skolkovo Innovation Center, 3 Nobel Street, Moscow 121205, Russia
 > - 2 = Moscow Institute of Physics and Technology, 9 Institutsky Lane, Dolgoprudny 141700, Russia
 > - 3 = International Center for Materials Discovery, Northwestern Polytechnical University, Xi'an 710072, China
-> - 전자우편: a) efim.mazhnik@skoltech.ru · b) a.oganov@skoltech.ru (원문 p.1). 교신 표지는 따로 없다 (두 저자 모두 전자우편 표기).
+> - 전자우편: a) · b) 둘 (원문 p.1 · 메일 생략). 교신 표지는 따로 없다 (두 저자 모두 전자우편 표기).
 >
 > 접수 2019-06-05 · 수락 2019-08-30 · 온라인 2019-09-25 (p.1). 특집 'Special Topic on Ultra-Hard Materials' (p.1 Note). 자금: Russian Science Foundation Grant No. 19-72-30043 (p.10 Acknowledgments). 'Published under license by AIP Publishing'.
 > Jeff Sakamoto 는 저자가 아니다 (참고문헌에도 없다).

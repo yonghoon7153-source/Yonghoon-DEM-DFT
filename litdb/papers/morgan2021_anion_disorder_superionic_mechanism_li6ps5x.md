@@ -1,7 +1,7 @@
 # Mechanistic Origin of Superionic Lithium Diffusion in Anion-Disordered Li₆PS₅X Argyrodites — Morgan (Chem. Mater. 2021)
 
 > slug `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` · DOI `10.1021/acs.chemmater.0c03738` · type `AIMD (순수 계산 · 실험 0 · 기전 규명 전용)` · PDF `litdb/inbox/9. Mechanistic_origin_superionic_Li_diffusion_anion_disordered_Li6PS5X_MAIN.pdf` (+SI `litdb/inbox/9. Sup) Mechanistic_origin_superionic_Li6PS5X_SI.pdf`) · digested `2026-09-22` · status ✅
-> **저자**: **Benjamin J. Morgan\*** (**단독 저자**) — Department of Chemistry, University of Bath, Bath BA2 7AY, U.K. + **The Faraday Institution**, Didcot OX11 0RA · ORCID 0000-0002-3056-8233 · 교신 `b.j.morgan@bath.ac.uk` · ***Chem. Mater.* 33, 2004−2018 (2021)** · **OPEN (The Author, ACS)** · 접수 2020-09-21 / 개정 2021-02-13 / 게재 2021-03-03 · 본문 15 pp (`Fig. 1`–`Fig. 15` + `Table 1`, refs 119) · SI = **2 pp, `Fig. S1`·`Fig. S2` 뿐** · 지원 Royal Society UF130329 & URF\R\191006 + Faraday Institution FIRG003 · 계산 Bath Balena + ARCHER (EPSRC EP/L000202) · 사사에 **Wolfgang Zeier**
+> **저자**: **Benjamin J. Morgan\*** (**단독 저자**) — Department of Chemistry, University of Bath, Bath BA2 7AY, U.K. + **The Faraday Institution**, Didcot OX11 0RA · ORCID 0000-0002-3056-8233 · 교신 [메일 생략] · ***Chem. Mater.* 33, 2004−2018 (2021)** · **OPEN (The Author, ACS)** · 접수 2020-09-21 / 개정 2021-02-13 / 게재 2021-03-03 · 본문 15 pp (`Fig. 1`–`Fig. 15` + `Table 1`, refs 119) · SI = **2 pp, `Fig. S1`·`Fig. S2` 뿐** · 지원 Royal Society UF130329 & URF\R\191006 + Faraday Institution FIRG003 · 계산 Bath Balena + ARCHER (EPSRC EP/L000202) · 사사에 **Wolfgang Zeier**
 
 > elements: Li, P, S, Cl, I
 > methods: DFT, AIMD

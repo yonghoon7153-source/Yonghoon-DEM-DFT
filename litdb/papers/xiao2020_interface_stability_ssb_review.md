@@ -7,7 +7,7 @@
 > elements: Li, Na, P, S, Se, O, Cl, Br, I, N, H, B, Al, Si, Ge, Sn, Ti, Zr, Nb, Ta, La, Co, Ni, Mn, Fe, Sb, In
 > methods: DFT, AIMD, ESW, XPS, Raman
 >
-> **저자(PDF 표지 실물)**: **Yihan Xiao**¹'², Yan Wang³, Shou-Hang Bo²'⁴, Jae Chul Kim²'⁵, Lincoln J. Miara³, **Gerbrand Ceder**¹'²\* — ¹UC Berkeley MSE · ²**LBNL Materials Sciences Division** · ³**Advanced Materials Lab, Samsung Research America** (Burlington, MA) · ⁴UMich–SJTU Joint Institute, 상하이교통대 · ⁵Stevens Institute of Technology. 교신 `gceder@berkeley.edu`. *Nat. Rev. Mater.* **5**, 105–126 (2020년 2월호) · **온라인 게재 2019-12-09** · © Springer Nature 2019.
+> **저자(PDF 표지 실물)**: **Yihan Xiao**¹'², Yan Wang³, Shou-Hang Bo²'⁴, Jae Chul Kim²'⁵, Lincoln J. Miara³, **Gerbrand Ceder**¹'²\* — ¹UC Berkeley MSE · ²**LBNL Materials Sciences Division** · ³**Advanced Materials Lab, Samsung Research America** (Burlington, MA) · ⁴UMich–SJTU Joint Institute, 상하이교통대 · ⁵Stevens Institute of Technology. 교신 [메일 생략]. *Nat. Rev. Mater.* **5**, 105–126 (2020년 2월호) · **온라인 게재 2019-12-09** · © Springer Nature 2019.
 > **저자 기여(원문 그대로)**: *"G.C. conceived the manuscript. Y.X. researched the data. **S.-H.B. and Y.X. wrote the section on sulfides.** Y.X. wrote the sections on garnets and coatings. J.C.K. wrote the sections on LiPON and antiperovskites. Y.W. and Y.X. wrote the sections on perovskites and NASICONs. G.C., Y.X. and L.J.M. wrote the discussion and conclusions."*
 > **연구비**: 이온전도도 설계 = **Samsung Advanced Institute of Technology**; **계면 반응성 이론 = Materials Project Program (KC23MP, DOE BES DE-AC02-05CH11231)**; 황화물 일부 = DOE VTO Advanced Battery Materials Research. 이해상충 없음 선언.
 > ⚠ 표지 하단에 *"There are amendments to this paper"* 표기 — **이 PDF 에는 정정 내용이 포함돼 있지 않다.** 정정본을 확인하기 전에는 개별 수치를 최종본으로 단정하지 않는다 (§10-1).
@@ -23,7 +23,7 @@
 | 항목 | 계보 카드·파일명 주장 | **PDF 실물 (p105 표지 + 저자기여 + 감사의 글)** | 판정 |
 |---|---|---|---|
 | 1저자 | Banerjee (파일명) / Xiao (메모) | **Yihan Xiao** (UC Berkeley MSE + LBNL) | 메모가 맞다 |
-| 교신 | Meng | **Gerbrand Ceder** (`gceder@berkeley.edu`) | **카드가 틀렸다** |
+| 교신 | Meng | **Gerbrand Ceder** | **카드가 틀렸다** |
 | 공저 "Wang" | (Meng 그룹 Wang 으로 암시) | **Yan Wang** — Samsung Research America. Meng 그룹의 Xuefeng Wang 이 **아니다** | **카드가 틀렸다** |
 | 저널·연도 | Nat. Rev. Mater. 2020 | **Nat. Rev. Mater. 5, 105–126 (Feb 2020)**, 온라인 2019-12-09 | ✅ 일치 |
 | DOI | `10.1038/s41578-019-0157-5` | **동일** | ✅ 일치 |

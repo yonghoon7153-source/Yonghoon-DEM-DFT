@@ -51,7 +51,7 @@
 |---|---|---|---|---|
 | Mohammadreza Alizadeh Behjani · Nejat Rahmanian · Nur Fardina bt Abdul Ghani · Ali Hassanpour | *Advanced Powder Technology* 28 (2017) 2456–2464, Original Research Paper | `10.1016/j.apt.2017.02.011` | 탄산칼슘 분말, aqueous Polyethylene Glycol (PEG) 4000 바인더; 계산은 시드·미분 구 | 3D 드럼 DEM, 접촉 에너지 상사, 기하 추산 + 한 시드 DEM + 개별 접촉 후처리. 신규 드럼 실험 대 계산의 검증 시험 아님 |
 
-- [인쇄 p.1] 접수 2016-09-08, 수정본 2017-01-25, 승인 2017-02-09, 온라인 2017-02-22. 교신 `n.rahmanian@bradford.ac.uk`. 머리글은 `M.A. Behjani et al.` [인쇄 p.2 이후].
+- [인쇄 p.1] 접수 2016-09-08, 수정본 2017-01-25, 승인 2017-02-09, 온라인 2017-02-22. 교신 [메일 생략]. 머리글은 `M.A. Behjani et al.` [인쇄 p.2 이후].
 - [인쇄 p.2 §1.2, Fig. 1·2] SEM은 인용 [15]가 붙은 구조 예시, regime map은 [12]의 **배치 Cyclomix**다. 둘 다 이 논문의 연속 드럼 산출물이나 검증용 동시 실험이 아니다.
 - 제공된 메인 세션 메모: DOI 검색 0건, 후보 확인란에 `behjani*` 및 쪽 번호 인용 검색 기록. 파일 목록·동년 저자·제목 검색은 이 호출에서 하지 못했다. **정본 확인 못 함 (API)**. 메인 세션 확인: 정본 papers/에 중복 카드 없음(파일 목록 · DOI · ‘Behjani’ — 인용 카드만) [메인 세션 대조 2026-11-30].
 

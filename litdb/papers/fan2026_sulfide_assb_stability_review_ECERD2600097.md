@@ -33,7 +33,7 @@
 | 원고번호 / 상태 | **ECER-D-26-00097 · Review article · Electrochemical Energy Reviews 투고 draft (미출판, DOI 없음, Received/Revised/Published 공란)** |
 | 저자 | Yang Li¹, Xianyi Zhao¹, Jiachen Hu¹, Huan Li¹, Dabing Li², Peng Lei¹, Xiaoxue Zhao³, **Hong Liu³,⁴,***, **Ce-Wen Nan³**, **Li-Zhen Fan¹,⁴,*** |
 | 소속 | ¹ Institute for Advanced Materials and Technology, **USTB(北京科技大)** · ² CDLCEM, Zhengzhou Univ. · ³ State Key Lab of New Ceramics and Fine Processing, **Tsinghua** · ⁴ State Key Lab of New Ceramic Materials, Beijing Tsinghua Institute for Frontier Interdisciplinary Innovation |
-| 교신 | fanlizhen@ustb.edu.cn (Fan) · liuhong.2023@tsinghua.org.cn (Liu) |
+| 교신 | Fan · Liu |
 | Keywords | all-solid-state batteries; sulfide solid-state electrolyte; intrinsic stability; interfacial stability |
 | Funding | National Key R&D Program of China 2023YFB2503902 · NSFC 22479009 · Beijing NSF QG26003 |
 | 유형 | **리뷰(자체 데이터 0)** — 본문 56 pp, refs 239, Figures 26 (part 3–4가 figure pages) |

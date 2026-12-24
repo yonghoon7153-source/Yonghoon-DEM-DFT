@@ -10,7 +10,7 @@
 > elements: Li, P, S, Cl, O, Se
 > methods: DFT, AIMD, NEB, PDOS, BVSE, XPS, Raman
 
-> **저자**: **Yaru Shi**# · **Libin Hu**# · **Qiuhong Li**# (# 공동 1저자) · Wenhao Fang · Zheng Zhang · Xiaoyu Liu · Bing Zhao · **Yong Jiang\*** · **Shuixin Xia\*** · Xueliang Sun · **Jiujun Zhang\*** — 上海大学 环境与化学工程学院 (Shi · Hu · Li · Fang · Zhang · Zhao · Jiang) · 上海大学 理学院/可持续能源研究院 (Liu · Sun · J. Zhang) · 上海理工大学 材料与化学学院 (Xia) · 福州大学 新能源材料与工程研究院 (Sun · J. Zhang). 교신 jiangyong@shu.edu.cn · xiashx@usst.edu.cn · jiujun.zhang@i.shu.edu.cn.
+> **저자**: **Yaru Shi**# · **Libin Hu**# · **Qiuhong Li**# (# 공동 1저자) · Wenhao Fang · Zheng Zhang · Xiaoyu Liu · Bing Zhao · **Yong Jiang\*** · **Shuixin Xia\*** · Xueliang Sun · **Jiujun Zhang\*** — 上海大学 环境与化学工程学院 (Shi · Hu · Li · Fang · Zhang · Zhao · Jiang) · 上海大学 理学院/可持续能源研究院 (Liu · Sun · J. Zhang) · 上海理工大学 材料与化学学院 (Xia) · 福州大学 新能源材料与工程研究院 (Sun · J. Zhang). 교신 [메일 생략].
 > 접수 2026-07-24 · 수정 2026-10-28 · 수락 2026-11-11 · *Adv. Energy Mater.* 2026, 0: e71857 (권 · 쪽 미정). 자금: NSFC 22379091 · 22179080 · 52371230 · T2600758 · 中国博士后科学基金 2025M770115 · 上海大学 고성능 계산 센터 (계산 자원). 데이터는 '합당한 요청 시' 교신저자에게. 이해 상충 없음 선언.
 > 기여 진술: Y. Shi 구상 · 조사 · 초고 · 방법 / Q. Li 구상 · 초고 · 형식 분석 · 데이터 / L. Hu · Z. Zhang 조사 / W. Fang 데이터 / X. Liu 구상 / B. Zhao 자금 · 관리 / Y. Jiang · S. Xia · J. Zhang 검토 — **DFT · AIMD 를 누가 했는지는 적혀 있지 않다.**
 > **계보 (본문 인용)**: Kamaya 2011 LGPS (ref 5) · O 치환 argyrodite (Xu 2022 *EEM* ref 15 · Peng 2022 *ACS AMI* ref 16 · Cao 2025 *Small* Mo–O ref 17) → 양이온+O 공도핑 (In³⁺ Wang 2024 ref 18 · Shi 2024 *CEJ* ref 20 = **같은 1저자** · As⁵⁺ ref 21 · Sb⁵⁺ Liu 2025 ref 22 = litdb `liu2024_pband_center_sbo_dual_interface`) → **본 논문** (양이온 대신 **두 음이온** O · Se 를 '전구체로 자리를 고른다' 는 틀로).

@@ -1,7 +1,7 @@
 # Uncertainty estimation by committee models for molecular dynamics and thermodynamic averages — Imbalzano et al. (preprint, 2020-11-10; 저널 표기 PDF 에 없음)
 
 > slug `imbalzano2021_committee_uq_md_thermodynamic_averages` · DOI `n/a (PDF 에 없음)` · type `MLIP · methods (UQ 이론 + 시연)` · PDF `36dc36f5-78._Uncertainty_estimation_by_committee_models…pdf` · digested `2026-09-09` · status ✅
-> **저자**: Giulio Imbalzano¹, Yongbin Zhuang², Venkat Kapil^{1,3}, Kevin Rossi^{1,4}, Edgar A. Engel¹, Federico Grasselli^{1,*}, Michele Ceriotti^{1,*} — ¹ COSMO/Laboratory of Computational Science and Modeling, IMX, **EPFL** Lausanne · ² Xiamen Univ. · ³ Univ. of Cambridge · ⁴ LNE/ISIC EPFL Sion. 교신 `federico.grasselli@epfl.ch` · `michele.ceriotti@epfl.ch`
+> **저자**: Giulio Imbalzano¹, Yongbin Zhuang², Venkat Kapil^{1,3}, Kevin Rossi^{1,4}, Edgar A. Engel¹, Federico Grasselli^{1,*}, Michele Ceriotti^{1,*} — ¹ COSMO/Laboratory of Computational Science and Modeling, IMX, **EPFL** Lausanne · ² Xiamen Univ. · ³ Univ. of Cambridge · ⁴ LNE/ISIC EPFL Sion. 교신 [메일 생략]
 
 > elements: H, C, N, O, S, Ga
 > methods: MD, MLIP, DFT, DOS

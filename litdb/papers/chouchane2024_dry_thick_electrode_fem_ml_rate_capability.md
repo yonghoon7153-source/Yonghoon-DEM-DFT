@@ -54,7 +54,7 @@
 | Mehdi Chouchane, Weiliang Yao, Ashley Cronk, Minghao Zhang*, Ying Shirley Meng* | *ACS Energy Lett.* **9**, 1480–1486 (2024) | `10.1021/acsenergylett.4c00203` | LiNi₀.₈Mn₀.₁Co₀.₁O₂(NMC811) 후막 양극, VGCF, PTFE, 액체 전해액, Li 금속 상대전극 | Letter · 확률 미세구조·전기화학 FEM·설명 가능한 ML·건식 이층 반쪽전지 실험 |
 
 - [인쇄 본문 p.1] 접수 2024-01-19 · 수정 03-05 · 승인 03-07 · 발행 03-12. 제목은 PDF 문서 정보의 `nz4c00203 1..7`이 아니라 첫 쪽의 원제다.
-- [인쇄 본문 p.6] 교신 `miz016@eng.ucsd.edu`, `shirleymeng@uchicago.edu`. NMC811 공급 LG Chem, PTFE 공급 Chemours. 저자 신고 경쟁 이해관계 없음.
+- [인쇄 본문 p.6] 교신 [메일 생략]. NMC811 공급 LG Chem, PTFE 공급 Chemours. 저자 신고 경쟁 이해관계 없음.
 - SI: `a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf` — 제조·측정·계산 방법, Fig. S1–S5, Table S1–S3 및 참고문헌. SI 표지의 *Machine-Learning* 표기와 구분해 서지에는 본문 제목을 썼다.
 
 ## 3. 핵심 수치
@@ -119,7 +119,7 @@ DOD는 **전극 방전의 시점**, SOD는 **입자의 이용 상태**다. 원�
 
 ## 저자 공개 코드 · 자료
 
-**주소는 확인됐고 구현은 아직 대조되지 않았다.** 본문 p.6 Data Availability Statement의 `https://github.com/LESCOpenAccess/Codes-and-Data`는 [F]에서 1저자가 준 주소와 같다. [F] 메인 세션 기록: `/home/user/lescopenaccess/codes-and-data`, 커밋 `13cc4b1`, 2024-02-27, 105파일, 22 MB. 이는 사본에 관한 인계 기록이지 이 호출이 파일을 열어 확인한 결과가 아니다.
+**주소는 확인됐고 구현은 아직 대조되지 않았다.** 본문 p.6 Data Availability Statement의 `https://github.com/LESCOpenAccess/Codes-and-Data`는 [F]에서 1저자가 준 주소와 같다. [F] 메인 세션 기록: 커밋 `13cc4b1`, 2024-02-27, 105파일, 22 MB. 이는 사본에 관한 인계 기록이지 이 호출이 파일을 열어 확인한 결과가 아니다.
 
 | 사본 경로([F]의 인계 목록) | 원문으로 지금 확인되는 내용 | 파일 자체를 봐야 확정되는 내용 |
 |---|---|---|

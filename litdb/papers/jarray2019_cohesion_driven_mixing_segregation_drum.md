@@ -9,7 +9,7 @@
 > slug `jarray2019_cohesion_driven_mixing_segregation_drum` · DOI `10.1038/s41598-019-49451-z` · type `exp (rotating-drum cohesive powder mixing · silanized glass beads · pull-off force · Bond number · entropy mixing index; DEM 없음)` · PDF `ca9ad870-32._Cohesion-driven_mixing_and_segregation_of_dry_granular_media.pdf` (+ SI `761dbec1-32._Sup_…` · 동영상 내보내기 `8a2acbff-32._Sup2_…`) · digested `2026-10-13` · status ✅ · OPEN ACCESS (CC BY 4.0)
 >
 > **원제**: *Cohesion-driven mixing and segregation of dry granular media* (p.1)
-> **저자**: Ahmed Jarray¹ · Hao Shi¹ · Bert J. Scheper¹ · Mehdi Habibi² · Stefan Luding¹ (교신 = A. Jarray, a.jarray@utwente.nl — p.1) · ¹ Multi-Scale Mechanics (MSM), University of Twente, Enschede, NL · ² Laboratory of Physics and Physical Chemistry of Foods, Wageningen University, NL (p.1)
+> **저자**: Ahmed Jarray¹ · Hao Shi¹ · Bert J. Scheper¹ · Mehdi Habibi² · Stefan Luding¹ (교신 = A. Jarray — p.1) · ¹ Multi-Scale Mechanics (MSM), University of Twente, Enschede, NL · ² Laboratory of Physics and Physical Chemistry of Foods, Wageningen University, NL (p.1)
 > *Scientific Reports* **9**, 13480 (2019) · 접수 2019-05-18 · 승인 2019-08-22 · 게재일 칸은 PDF 에 "xx xx xxxx" (자리표시자 그대로 인쇄 — p.1) · 연구비 EU FP7 Marie Curie ITN "T-MAPPP" (ITN607453) (p.12) · 이해상충 없음 (p.12).
 > **판독 원자료**: `litdb/figures/jarray2019_cohesion_driven_mixing_segregation_drum/digitized.csv` (손 판독) · 크롭 21 장 `figures.json`.
 > **이 카드가 서랍에 들어온 이유**: 이종기술 논지 (`docs/hetero_thesis.md`) 의 P1 · D2 · D3 와 믹서 혼합지수 문제를 **실험 쪽에서** 받는 첫 카드 — 1저자 읽기 목록 `docs/mixer_coating_reading_list_20261013.md` B3-3 (★★★).

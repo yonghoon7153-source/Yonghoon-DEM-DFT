@@ -15,7 +15,7 @@
 > slug `sandoval2025_electro_chemo_mechanics_anode_free_ssb` · DOI `10.1038/s41563-024-02055-z` · type `review (Perspective · 자체 계산 0 · 자체 실험 0 · SI = 에너지밀도 산정 1 건)` · PDF `litdb/inbox/afssb2024_electro_chemo_mechanics_main.pdf` (+ SI `litdb/inbox/afssb2024_electro_chemo_mechanics_SI.pdf`, 6 pp) · digested `2026-11-24` · status ✅
 > elements: Li, Cu, Ag, Au, C, Te, O, P, S, Cl, La, Zr
 > methods: —  (해당 없음 — 관점 논문 · 자체 계산·측정 0 · SI 의 에너지밀도는 문헌 계산기 (SI ref 1 = *Joule* 5, 1371 (2021)) 로 낸 값)
-> **저자**: Stephanie Elizabeth Sandoval (공동 1) · Catherine G. Haslam (공동 1) · Bairav S. Vishnugopi · Daniel W. Liao · Jeong Seop Yoon · Se Hwan Park · Yixian Wang · David Mitlin · Kelsey B. Hatzell · Donald J. Siegel · Partha P. Mukherjee · Neil P. Dasgupta · **Jeff Sakamoto** · **Matthew T. McDowell** (교신 · mattmcdowell@gatech.edu)
+> **저자**: Stephanie Elizabeth Sandoval (공동 1) · Catherine G. Haslam (공동 1) · Bairav S. Vishnugopi · Daniel W. Liao · Jeong Seop Yoon · Se Hwan Park · Yixian Wang · David Mitlin · Kelsey B. Hatzell · Donald J. Siegel · Partha P. Mukherjee · Neil P. Dasgupta · **Jeff Sakamoto** · **Matthew T. McDowell** (교신)
 > 🏷 **Jeff Sakamoto 공저** — 소속 번호 3 · 4 · 6 · 12 · 13 (MUSIC EFRC · Michigan MSE · Michigan ME · UCSB Materials · UCSB ME)
 
 > ⚠⚠ **세 줄 경고 — 인용 전에 반드시.**

@@ -97,7 +97,7 @@
 |---|---|
 | 저자 | **Jonghyeok Yun**ᵃ, **Hong Rim Shin**ᵇ (equal), Trung Dinh Hoangᶜ, **Siwon Kim**ᵃ, Jae Hyuk Choiᵃ, **Beomsu Kim**ᵃ, Hyuck Jungᵈ, **Janghyuk Moon**\*ᶜ, **Jong-Won Lee**\*ᵃ |
 | 소속 | ᵃ Materials Sci. & Eng., **Hanyang Univ.** · ᵇ Energy Sci. & Eng., **DGIST** · ᶜ Energy Systems Eng., **Chung-Ang Univ.** · ᵈ **COSMO AM&T** |
-| 교신 | **jhmoon84@cau.ac.kr** (J. Moon, FEM) · **jongwonlee@hanyang.ac.kr** (J.-W. Lee) |
+| 교신 | J. Moon, FEM · J.-W. Lee |
 | 저널/년 | **Energy Storage Materials 59 (2023) 102787** (Received 2023-03-22, accepted 2023-04-21, online 2023-04-23) |
 | DOI | **10.1016/j.ensm.2023.102787** |
 | Keywords | All-solid-state battery · **Halide electrolyte** · **Interfacial impedance** · **Charge transport** · **Degradation** |

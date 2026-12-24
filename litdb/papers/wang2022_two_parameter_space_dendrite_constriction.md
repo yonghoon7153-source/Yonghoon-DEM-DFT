@@ -18,7 +18,7 @@
 > elements: Li, P, S, Cl, F, Br, I, Ge
 > methods: DFT, XPS
 
-> **저자 (표지 그대로)**: **Yichao Wang**† · **Luhan Ye**† (†공동 1 저자) · **Xi Chen** · **Xin Li**\* — John A. Paulson School of Engineering and Applied Sciences, **Harvard University**. 교신 `lixin@seas.harvard.edu`.
+> **저자 (표지 그대로)**: **Yichao Wang**† · **Luhan Ye**† (†공동 1 저자) · **Xi Chen** · **Xin Li**\* — John A. Paulson School of Engineering and Applied Sciences, **Harvard University**. 교신 [메일 생략].
 > 접수 2022-01-05 · 수정 · 수리 2022-03-14 · 게재 2022-03-29 · © 2022 The Authors (ACS · 공개 접근 — 표지에 CC 아이콘 · 문구는 확인 못 함).
 > 기여: X.L. = 물리적 그림 구상 · 총괄 / **Y.W. · X.C. = DFT 고처리량 계산 + ML** / Y.W. · L.Y. = 실험. 이해상충 없음 (신고).
 > 자금: MassCEC Catalyst Award · Harvard Climate Change Solutions Fund · Harvard Data Science Initiative Fund · Harvard Physical Sciences and Engineering Accelerator Award · CNS (NSF) · XSEDE.

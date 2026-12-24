@@ -705,13 +705,13 @@ LFA 로 후보들(LLZO, LLZTO, LAGP, LATP, LGPS, LPSC, LPSC-PTFE, GO, rGO, FG) �
 
 ## 15. 파일 · 그림 경로
 
-- digest: `/home/user/Yonghoon-DEM-DFT/litdb/papers/ling2026_dual_thermal_stabilization_fg_cuox.md`
-- 본문 PDF (inbox 사본): `/home/user/Yonghoon-DEM-DFT/litdb/inbox/59. Ling2026_Dual_Thermal_Stabilization_ASSLMB.pdf`
+- digest: `litdb/papers/ling2026_dual_thermal_stabilization_fg_cuox.md`
+- 본문 PDF (inbox 사본): `litdb/inbox/59. Ling2026_Dual_Thermal_Stabilization_ASSLMB.pdf`
 - SI 원본: `.docx` (업로드) → 텍스트 `tools/litdb/docx_to_text.py` 로 추출
-- 그림: `/home/user/Yonghoon-DEM-DFT/litdb/figures/ling2026_dual_thermal_stabilization_fg_cuox/`
+- 그림: `litdb/figures/ling2026_dual_thermal_stabilization_fg_cuox/`
   - 본문 `fig_1.png` … `fig_6.png` (캡션 앵커 크로핑, PDF p2/4/5/7/8/9)
   - SI `fig_S1.png` … `fig_S31.png` (**docx 임베디드 이미지 31/31 을 문서 등장순으로 S번호 부여** — Fig S1 Raman I_D/I_G=1.27, S6 Arrhenius, S27 ARC 로 대조 확인)
   - 색인 `figures.json` (37 항목, SI 캡션 포함)
 - **실제로 열어 본 그림 (14장)**: `fig_1` `fig_2` `fig_3` `fig_4` `fig_5` `fig_6` `fig_S1` `fig_S4` `fig_S6` `fig_S13` `fig_S14` `fig_S19` `fig_S27` `fig_S31` (본문 6 + SI 8)
 - **안 본 그림**: `fig_S2, S3, S5, S7–S12, S15–S18, S20–S26, S28–S30` (23장) — 잘라는 뒀다
-- 신설 도구: `/home/user/Yonghoon-DEM-DFT/tools/litdb/docx_to_text.py` (`--selftest` 양성 1 + 음성 3 통과)
+- 신설 도구: `tools/litdb/docx_to_text.py` (`--selftest` 양성 1 + 음성 3 통과)

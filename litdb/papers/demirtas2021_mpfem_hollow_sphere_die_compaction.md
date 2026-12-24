@@ -50,7 +50,7 @@ NMC811.  **절대값·조성 전이 금지.**  이 카드에서 우리가 가져
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Ahmet Demirtas** (교신, ahmet.demirtas@merck.com), **Gerard R. Klinzing** |
+| 저자 | **Ahmet Demirtas** (교신), **Gerard R. Klinzing** |
 | 소속 | **Merck & Co. Inc., Kenilworth, NJ 07033, United States** (제약 — 정제(tablet) 압밀 공정) |
 | 저널 | **Powder Technology 391 (2021) 34–45** |
 | DOI | **10.1016/j.powtec.2021.06.004** |

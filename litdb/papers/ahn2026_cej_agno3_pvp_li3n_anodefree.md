@@ -1,7 +1,7 @@
 # Electrochemical precursor conversion for coupled control of Li nucleation and transport in anode-free all-solid-state batteries — Kim, Kang, Lee, Shin, **An**, Lee (Chem. Eng. J., 투고본 2026)
 
 > slug `ahn2026_cej_agno3_pvp_li3n_anodefree` · DOI `n/a (미출판 투고본)` · type `exp + 연속체모델 + DFT` · source `Manuscript_CEJ.docx / Supplementary_Material_CEJ.docx / Highlights_CEJ.docx / Graphical_Abstract_CEJ.docx (2026-09-07 업로드)` · digested `2026-09-07` · status ✅
-> **저자**: Dongseok Kim^a‡, Junhee Kang^a‡, Tae Young Lee^a‡, Hong Rim Shin^a, **Yonghoon An**^b, Jong-Won Lee^a,c\* (^a Hanyang Univ. MSE · ^b SK On Next Generation Battery R&D center · ^c Hanyang Univ. Battery Engineering) · 교신 jongwonlee@hanyang.ac.kr
+> **저자**: Dongseok Kim^a‡, Junhee Kang^a‡, Tae Young Lee^a‡, Hong Rim Shin^a, **Yonghoon An**^b, Jong-Won Lee^a,c\* (^a Hanyang Univ. MSE · ^b SK On Next Generation Battery R&D center · ^c Hanyang Univ. Battery Engineering) · 교신 [메일 생략]
 > elements: Li, C, N, O, P, S, Cl, Ni, Co, Al, Ag
 > methods: DFT, NEB, MLIP, XPS, Raman
 

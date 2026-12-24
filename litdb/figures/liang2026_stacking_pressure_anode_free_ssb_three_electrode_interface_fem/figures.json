@@ -638,21 +638,28 @@
    "label": "txt_p3_0_20mpa_two_electrode_capacity",
    "page": 3,
    "file": "txt_p3_0_20mpa_two_electrode_capacity.png",
-   "caption": "2 전극 셀 압력별 첫 방전 용량 (0 MPa 단락 · 102 · 131 · 139 mAh/g · 20 MPa 과충전)",
+   "caption": "새 셀 저항 ≈2000 → 50 Ω (p.2 끝) · 2 전극 셀 압력별 첫 방전 용량 (0 MPa 단락 · 102 · 131 · 139 mAh/g · 20 MPa 과충전)",
    "rotated_deg": 0,
    "bbox": [
     49.6,
-    370.0,
-    305.1,
+    370.4,
+    305.6,
     568.3
    ],
-   "w": 1066,
-   "h": 827,
+   "w": 1068,
+   "h": 1043,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_p2": [
+    310.4,
+    692.4,
+    566.4,
+    738.7
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p3_anode_nucleation_plating_stripping",
@@ -660,21 +667,28 @@
    "label": "txt_p3_anode_nucleation_plating_stripping",
    "page": 3,
    "file": "txt_p3_anode_nucleation_plating_stripping.png",
-   "caption": "3 전극 셀 음극 핵생성 48 → 22 mV · 석출 / 벗김 −30 / 26 → −8 / 4 mV",
+   "caption": "3 전극 셀 구성 · 방전 용량 '≈102 → 139' 문장 · 음극 핵생성 48 → 22 mV · 석출 / 벗김 −30 / 26 → −8 / 4 mV",
    "rotated_deg": 0,
    "bbox": [
     310.4,
-    368.4,
-    565.9,
+    370.4,
+    566.4,
     453.7
    ],
-   "w": 1065,
-   "h": 356,
+   "w": 1068,
+   "h": 1042,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_2": [
+    49.6,
+    578.0,
+    305.6,
+    738.4
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p3_interface_resistance_31_92",
@@ -687,16 +701,23 @@
    "bbox": [
     310.4,
     461.7,
-    565.9,
-    740.2
+    566.4,
+    738.4
    ],
-   "w": 1065,
-   "h": 1162,
+   "w": 1068,
+   "h": 1276,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_p4": [
+    49.6,
+    337.5,
+    305.6,
+    360.3
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p4_anode_kohm_cathode_opposite",
@@ -704,21 +725,28 @@
    "label": "txt_p4_anode_kohm_cathode_opposite",
    "page": 4,
    "file": "txt_p4_anode_kohm_cathode_opposite.png",
-   "caption": "방전 끝 음극 저항 2 MPa 5 번째부터 수 kΩ · 10 MPa 수백 Ω · 양극 저항은 거꾸로 줄어듦",
+   "caption": "방전 끝 음극 저항 2 MPa 5 번째부터 수 kΩ · 10 MPa 수백 Ω · 양극 저항은 거꾸로 줄어듦 → '압력은 음극에 훨씬 크고 양극에는 작은 영향' 결론 (p.5)",
    "rotated_deg": 0,
    "bbox": [
-    310,
-    485,
-    566,
-    740
+    310.4,
+    485.0,
+    566.4,
+    738.4
    ],
    "w": 1068,
-   "h": 1064,
+   "h": 1183,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_p5": [
+    49.6,
+    314.5,
+    305.6,
+    338.5
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p4_improvement_ratio",
@@ -730,17 +758,24 @@
    "rotated_deg": 0,
    "bbox": [
     49.6,
-    335.7,
-    305.0,
+    337.5,
+    305.6,
     602.7
    ],
-   "w": 1065,
-   "h": 1114,
+   "w": 1068,
+   "h": 1179,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_p3": [
+    357.3,
+    727.0,
+    566.4,
+    738.4
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p5_drt_peak_assignment",
@@ -792,21 +827,28 @@
    "label": "txt_p6_creep_flat_deposit",
    "page": 6,
    "file": "txt_p6_creep_flat_deposit.png",
-   "caption": "석출 Li 가 크리프로 평평해진다는 결론 · 2 MPa 에서 Ni 가 부풀어 오름",
+   "caption": "석출 Li 가 크리프로 평평해진다는 결론 · 2 MPa 는 Ni 가 부풀어 오름 · 10 MPa 는 Ni 대신 Li 섬이 변형돼 고르게 석출",
    "rotated_deg": 0,
    "bbox": [
-    50,
-    622,
-    305,
-    740
+    49.6,
+    622.0,
+    305.6,
+    738.4
    ],
-   "w": 1063,
-   "h": 493,
+   "w": 1068,
+   "h": 707,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_2": [
+    310.4,
+    371.8,
+    566.4,
+    418.7
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p6_encapsulation_sse_particles",
@@ -840,17 +882,24 @@
    "rotated_deg": 0,
    "bbox": [
     49.6,
-    370.0,
-    305.1,
+    371.8,
+    305.6,
     614.1
    ],
-   "w": 1066,
-   "h": 1018,
+   "w": 1068,
+   "h": 1131,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_p5": [
+    310.4,
+    715.5,
+    566.4,
+    738.4
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p6_stripping_residue_inactive_shell",
@@ -858,7 +907,7 @@
    "label": "txt_p6_stripping_residue_inactive_shell",
    "page": 6,
    "file": "txt_p6_stripping_residue_inactive_shell.png",
-   "caption": "방전 끝 Ni 위 Li 잔여 · 2 MPa 틈 ↔ 10 MPa 밀착 · Li 핵생성이 만든 산화물 껍질 (p.6 끝) → 단단해서 압력이 접촉을 지킨다 (p.7 첫 문단)",
+   "caption": "방전 끝 Ni 위 Li 잔여 · 2 MPa 는 Ni 가 SSE 와 떨어짐 ↔ 10 MPa 는 밀착한 것으로 보임 (저자 'appeared') · Li 핵생성이 만든 비활성 껍질 (산화물로 추정 · p.6 끝) → 단단해서 접촉을 지키려면 압력이 필요하다는 설명 (p.7 첫 문단)",
    "rotated_deg": 0,
    "bbox": [
     310,
@@ -930,21 +979,28 @@
    "label": "txt_p8_sigma0_2mpa_hill",
    "page": 8,
    "file": "txt_p8_sigma0_2mpa_hill.png",
-   "caption": "2 MPa σ₀ 압축 ≈ 6 MPa · 둘레 인장 ≈ 1.8 MPa · 10 MPa 평균 ≈ −4.8 MPa · 최대 ≈ 21 MPa",
+   "caption": "0 % 소성 곡선부터 (p.7) · 2 MPa σ₀ 평균 '≈ −1.2' (단위 없음) · 압축 ≈ 6 MPa · 둘레 인장 ≈ 1.8 MPa · 10 MPa 평균 ≈ −4.8 MPa · 최대 ≈ 21 MPa",
    "rotated_deg": 0,
    "bbox": [
-    50,
-    38,
-    305,
-    225
+    49.6,
+    39.7,
+    305.6,
+    225.0
    ],
-   "w": 1063,
-   "h": 780,
+   "w": 1068,
+   "h": 1325,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox_p7": [
+    310.4,
+    612.4,
+    566.4,
+    738.4
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "t_p8_sigma_zz_factor_38_14",
@@ -974,21 +1030,22 @@
    "label": "txt_p9_bc_fenics_gmsh",
    "page": 9,
    "file": "txt_p9_bc_fenics_gmsh.png",
-   "caption": "경계 조건 3 개 · FEniCS · GMSH",
+   "caption": "경계 조건 3 개 · FEniCS · GMSH · 정수압 응력 σ₀ 식",
    "rotated_deg": 0,
    "bbox": [
-    310,
-    284,
-    566,
-    450
+    310.4,
+    253.6,
+    566.4,
+    484.0
    ],
    "w": 1068,
-   "h": 692,
+   "h": 986,
    "dpi": 300,
    "src": "liang2026_main.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 (PyMuPDF clip, 300 dpi)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음과 끝 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "t_p9_electrochemical_testing",

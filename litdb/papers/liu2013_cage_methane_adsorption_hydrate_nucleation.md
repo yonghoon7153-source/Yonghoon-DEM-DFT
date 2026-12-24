@@ -31,7 +31,7 @@ Classical-MD PMF로 물 cage–메탄 흡착을 정량 → **흡착 인력은 ca
 ## 2. 메타 / 동기
 | 항목 | 내용 |
 |---|---|
-| 저자 | Chan-Juan Liu, Zheng-Cai Zhang, Zhi-Gang Zhang, Yi-Gang Zhang, **Guang-Jun Guo**(교신, guogj@mail.igcas.ac.cn) |
+| 저자 | Chan-Juan Liu, Zheng-Cai Zhang, Zhi-Gang Zhang, Yi-Gang Zhang, **Guang-Jun Guo**(교신) |
 | 소속 | Key Laboratory of the Earth's Deep Interior, Institute of Geology and Geophysics, **Chinese Academy of Sciences, Beijing 100029, PR China** |
 | 저널/년 | **Chemical Physics Letters 575 (2013) 54–58** (Received 10 Feb 2013; final 7 May 2013; online 16 May 2013) |
 | DOI | **10.1016/j.cplett.2013.05.012** |

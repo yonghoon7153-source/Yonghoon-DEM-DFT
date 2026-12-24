@@ -44,7 +44,7 @@ backlog **B6(σ-vs-compaction)** 의 물리다 — 단 그들은 σ를 **FEM 연
 | **Yoon Koo Lee, Chaeeun Sung, Jiyeon Kim, Chaemin Hong, Jinnil Choi\*** (Dept. Mechanical Engineering, **Hanbat National University**, Daejeon 34158, Korea) | J. Energy Storage **82** (2024) 110431 | 10.1016/j.est.2024.110431 | **SE: LGPS (Li₁₀GeP₂S₁₂) + LLZO** / **CAM: NMC** (일반) / 음극 graphite / carbon black | **DEM (Ansys Rocky) + FEM (COMSOL) echem-mech 결합**, 시뮬레이션 only (실험 없음) |
 
 - Received 2023-09-24 / Revised 2023-12-16 / Accepted 2024-01-01 / Available online 2024-01-17.
-- **자금:** NRF Korea (No. 2021R1F1A1059188), RIS (2021RIS-004). 교신저자 jlchoi@hanbat.ac.kr.
+- **자금:** NRF Korea (No. 2021R1F1A1059188), RIS (2021RIS-004). 교신저자 [메일 생략].
 - **한국 그룹 (Hanbat, 기계공학)** — 우리(랩)과 같은 한국·역학 배경. **순수 시뮬레이션** 논문 (실험 검증 없음 → frame[4]에서
   "실험 앵커"가 아니라 "방법론 peer"로 위치).
 

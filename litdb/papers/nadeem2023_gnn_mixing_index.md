@@ -49,7 +49,7 @@ to ... DEM"* 은 전망 문장이지 실행이 아니다.
 
 | 저자 | 저널/년 | DOI | 소재/계 | 연구유형 |
 |---|---|---|---|---|
-| **Humair Nadeem** (교신, hnadeem@iastate.edu), **Shankar Subramaniam**, **Theodore J. Heindel** — Center for Multiphase Flow Research and Education (**CoMFRE**) + Dept. of Mechanical Engineering, **Iowa State University**, Ames, IA 50011 · **Nandkishor K. Nere** — Process Research and Development, **AbbVie Inc.**, North Chicago, IL 60064-1802 | **Advanced Powder Technology 34 (2023) 103933** (접수 2022-07-31 · 수정 2022-10-18 · 채택 2022-12-26 · 온라인 2023-01-06) | 10.1016/j.apt.2022.103933 | **wood (670 kg/m³) + Delrin acetal (1400 kg/m³)** 구, ⌀9.5 / 12.7 mm.  ⛔ **배터리 소재 아님** (제약·식품·건설 분체 혼합 맥락, AbbVie 자금) | **지표 정식화 + X-ray CT 실험**.  DEM 없음.  ⚠ 전 해석이 **2D 단면**에서 수행 |
+| **Humair Nadeem** (교신), **Shankar Subramaniam**, **Theodore J. Heindel** — Center for Multiphase Flow Research and Education (**CoMFRE**) + Dept. of Mechanical Engineering, **Iowa State University**, Ames, IA 50011 · **Nandkishor K. Nere** — Process Research and Development, **AbbVie Inc.**, North Chicago, IL 60064-1802 | **Advanced Powder Technology 34 (2023) 103933** (접수 2022-07-31 · 수정 2022-10-18 · 채택 2022-12-26 · 온라인 2023-01-06) | 10.1016/j.apt.2022.103933 | **wood (670 kg/m³) + Delrin acetal (1400 kg/m³)** 구, ⌀9.5 / 12.7 mm.  ⛔ **배터리 소재 아님** (제약·식품·건설 분체 혼합 맥락, AbbVie 자금) | **지표 정식화 + X-ray CT 실험**.  DEM 없음.  ⚠ 전 해석이 **2D 단면**에서 수행 |
 
 > **계보**: 혼합지표 3계열 중 **contact/neighbor 계**.  직접 모체 = **Godlieb, Deen, Kuipers
 > (6th Int. Conf. Multiphase Flow, 2007)** [38] 의 M_G (이성분 50:50 전용).  대조군 =

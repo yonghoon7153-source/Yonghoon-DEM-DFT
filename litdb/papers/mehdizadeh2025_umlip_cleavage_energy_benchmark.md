@@ -25,7 +25,7 @@
 > **저자**
 > - Ardavan Mehdizadeh (ORCID 0009-0007-2312-3790) · Peter Schindler\* (ORCID 0000-0002-1319-6570).
 > - 소속은 둘 다 Northeastern University, Department of Mechanical and Industrial Engineering, Boston, MA 02115, USA 이다.
-> - 교신 = p.schindler@northeastern.edu (p.1).
+> - 교신 = [메일 생략] (p.1).
 >
 > **출판**
 > - 접수 2025-08-29 · 수정 2025-10-10 · 수락 2025-10-15 · 출판 2025-11-07 (p.1).

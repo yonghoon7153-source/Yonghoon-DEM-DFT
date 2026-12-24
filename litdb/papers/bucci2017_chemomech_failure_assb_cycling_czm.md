@@ -45,7 +45,7 @@ ASSB 복합전극에서 **전극입자(AM)의 *Li-삽입 유발 부피팽창*(Ve
 |---|---|
 | 저자 | **Giovanna Bucci**, **Tushar Swamy**, **Yet-Ming Chiang**, **W. Craig Carter\*** |
 | 소속 | **Massachusetts Institute of Technology**, Dept. of Materials Science and Engineering, 77 Massachusetts Ave., Cambridge, MA 02139-4307, USA |
-| 교신 | **W. Craig Carter** (ccarter@mit.edu — 본문 bucci@mit.edu 표기) |
+| 교신 | **W. Craig Carter** (본문 [메일 생략] 표기) |
 | 저널/년 | **J. Mater. Chem. A, 2017, 5, 19422–19430** (Received 12 April 2017, Accepted 18 August 2017) |
 | DOI | **10.1039/c7ta03199h** |
 | 자금 | **DOE Office of Science, grant DE-SC0002633** (감사: Brian W. Sheldon, Frank McGrogan) |

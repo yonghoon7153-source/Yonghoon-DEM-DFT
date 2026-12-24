@@ -11,7 +11,7 @@
 > methods: — (표준 태그 목록 해당 없음. 실제 사용: UV-vis, operando optical microscopy, PEIS/GEIS, 위치 대응 PFIB-SEM, COMSOL, 영상 분할)  
 > 작성: OpenAI API (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-30 · 메인 세션 대조 2026-11-30 (로컬 PDF 글 층 — 0.4 mA cm⁻² · 1 MPa · 130 °C 10 min (1 MPa 유지) · 공극 2–5 µm · 접촉 손실 ∼12 % · 투명도 > 60 % 일치 · 그림 판독은 대조 안 함)
 
-> **저자**: Eric Roman, Magdalena Ravello, Benjamin Poole, Catherine Haslam, Kiwoong Lee, Manoj K. Jangid, **Jeff Sakamoto**, Neil P. Dasgupta. 교신: Jeff Sakamoto (`sakamoto@ucsb.edu`), Neil P. Dasgupta (`ndasgupt@umich.edu`, lead contact). [인쇄] p.1.
+> **저자**: Eric Roman, Magdalena Ravello, Benjamin Poole, Catherine Haslam, Kiwoong Lee, Manoj K. Jangid, **Jeff Sakamoto**, Neil P. Dasgupta. 교신: Jeff Sakamoto, Neil P. Dasgupta (lead contact). [인쇄] p.1.
 
 ## 0. 읽는 목적 — 이 논문에서 가져올 것
 

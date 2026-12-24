@@ -11,7 +11,7 @@
 > 작성: OpenAI API (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
 >
 > **원제**: Role of grain-level chemo-mechanics in composite cathode degradation of solid-state lithium batteries
-> **저자 · 소속**: Chuanlai Liu, Franz Roters & Dierk Raabe — Max Planck Institute for Sustainable Materials, Max-Planck-Str. 1, Düsseldorf 40237, Germany. 교신 c.liu@mpie.de; d.raabe@mpie.de. *Nature Communications* **15**, 7970 (2024), pp. 1–18, DOI 10.1038/s41467-024-52123-w [인쇄 p.1·18].
+> **저자 · 소속**: Chuanlai Liu, Franz Roters & Dierk Raabe — Max Planck Institute for Sustainable Materials, Max-Planck-Str. 1, Düsseldorf 40237, Germany. 교신 [메일 생략]. *Nature Communications* **15**, 7970 (2024), pp. 1–18, DOI 10.1038/s41467-024-52123-w [인쇄 p.1·18].
 > **이웃 카드 (링크만)**: [`zhang2026_polymer_electrolyte_modeling_perspective`](zhang2026_polymer_electrolyte_modeling_perspective.md)
 > **절대값 전이**: 안 된다 — 전해질에 매립된 입자의 **충방전 중 조성 변형**에 대한 결과다. 분말 가압·탈압 중의 접촉압, 파단 강도, 접촉 상실 면적 또는 기공률로 바꿔 쓸 수 없다.
 
@@ -201,9 +201,9 @@
 
 **먼저 재현 가능한 것의 범위:** 다음은 *Code availability*의 문장 그대로다(쪽 넘김·행 나눔만 이음, p.14–15).
 
-> The open-source code for DAMASK v2.0.2 version is available at https://github.com/damask-multiphysics/DAMASK/tree/v2.0.2. The specific code used in this study can be accessed at https://git.damask-multiphysics.org (branch: plasticity_chemo_mechanics, commit: a987e05f8241fb1ef7d8ff913769ea09ac2cd1a3) with the permission of Max-Planck-Institut für Eisenforschung GmbH. Access to the repository requires registration via email at damask-CLA@mpie.de and approval of the Contributor Licence Agreement, available at https://damask-multiphysics.org/_static/DAMASK_CLA.pdf.
+> The open-source code for DAMASK v2.0.2 version is available at https://github.com/damask-multiphysics/DAMASK/tree/v2.0.2. The specific code used in this study can be accessed at https://git.damask-multiphysics.org (branch: plasticity_chemo_mechanics, commit: a987e05f8241fb1ef7d8ff913769ea09ac2cd1a3) with the permission of Max-Planck-Institut für Eisenforschung GmbH. Access to the repository requires registration via email at [메일 생략] and approval of the Contributor Licence Agreement, available at https://damask-multiphysics.org/_static/DAMASK_CLA.pdf.
 
-공개 태그 커밋 `7f0275eb`와 아래 **조사할 파일명**은 [F] 메모 출처다. 이 호출에는 `/home/user/damask-multiphysics/damask`의 소스 글이나 줄 번호가 없다. 따라서 **연구 구현의 지정 위치가 승인 가지라는 사실**과 **개별 식이 공개 태그에 없다는 소스 조사 결과**를 구분한다. 후자는 이번에 확정하지 않았다.
+공개 태그 커밋 `7f0275eb`와 아래 **조사할 파일명**은 [F] 메모 출처다. 이 호출에는 로컬 사본의 소스 글이나 줄 번호가 없다. 따라서 **연구 구현의 지정 위치가 승인 가지라는 사실**과 **개별 식이 공개 태그에 없다는 소스 조사 결과**를 구분한다. 후자는 이번에 확정하지 않았다.
 
 | 원문 식 번호 · 이름 | 공개 태그의 파일 · 줄 | 같음 / 닮음(차이) / 없음의 판정 |
 |---|---|---|

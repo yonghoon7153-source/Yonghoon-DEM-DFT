@@ -54,7 +54,7 @@ k_e(eq 25)** 필요. 감도분석: **탄성/소성 강성비 k_e/k_p↑ → 소�
 
 | 저자 | 저널/년 | DOI | 소재 (SE/CAM) | 연구유형 |
 |---|---|---|---|---|
-| **Massih Pasha, Selasi Dogbe, Colin Hare, Ali Hassanpour, Mojtaba Ghadiri** (Institute of Particle Science and Engineering, **University of Leeds**, LS2 9JT; 교신 M. Ghadiri, M.Ghadiri@leeds.ac.uk) | **Granular Matter 16(1) 151–162 (2014)**; Received 2012-11-06, Published online 2014-01-19; **© The Author(s) 2014 (Open Access, Springerlink)** | **10.1007/s10035-013-0476-y** | **소재 무관 — 일반 미세 점착분말.** 검증 입자 = **암모늄 플루오레세인(ammonium fluorescein, 2.45 µm, E=1.2 GPa, Γ=0.2 J/m², p_y=35.3 MPa, Ning[3] PhD 데이터)**; 감도분석 = 일반 1 mm 구. **LPSCl/NMC811 직접 데이터 없음** | **DEM 접촉 LAW 이론**(선형 EP+점착 제안) + **EDEM 구현**(서브루틴)·**Thornton–Ning 비교 검증** + **bulk compression 감도분석**(N=3400) |
+| **Massih Pasha, Selasi Dogbe, Colin Hare, Ali Hassanpour, Mojtaba Ghadiri** (Institute of Particle Science and Engineering, **University of Leeds**, LS2 9JT; 교신 M. Ghadiri) | **Granular Matter 16(1) 151–162 (2014)**; Received 2012-11-06, Published online 2014-01-19; **© The Author(s) 2014 (Open Access, Springerlink)** | **10.1007/s10035-013-0476-y** | **소재 무관 — 일반 미세 점착분말.** 검증 입자 = **암모늄 플루오레세인(ammonium fluorescein, 2.45 µm, E=1.2 GPa, Γ=0.2 J/m², p_y=35.3 MPa, Ning[3] PhD 데이터)**; 감도분석 = 일반 1 mm 구. **LPSCl/NMC811 직접 데이터 없음** | **DEM 접촉 LAW 이론**(선형 EP+점착 제안) + **EDEM 구현**(서브루틴)·**Thornton–Ning 비교 검증** + **bulk compression 감도분석**(N=3400) |
 
 > ★ **OPEN ACCESS 기록**: 표지 "© The Author(s) 2014. This article is published with open access at Springerlink.com"
 > + 말미 "Open Access This article is distributed under the terms of the Creative Commons Attribution License". →

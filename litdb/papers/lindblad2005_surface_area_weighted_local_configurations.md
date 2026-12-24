@@ -25,7 +25,7 @@ Uppsala 대학 영상분석센터의 Lindblad 는 이진 3D 영상의 표면 넓
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Joakim Lindblad** (단독 · joakim@cb.uu.se) — Centre for Image Analysis, Uppsala University (Lägerhyddsv. 3, SE-75237 Uppsala) |
+| 저자 | **Joakim Lindblad** (단독) — Centre for Image Analysis, Uppsala University (Lägerhyddsv. 3, SE-75237 Uppsala) |
 | 서지 | *Image and Vision Computing* **23** (2005) 111–122 · DOI `10.1016/j.imavis.2004.06.012` |
 | 일자 | 접수 2004-01-16 · 수정 2004-05-07 · 승인 2004-06-29 |
 | 선행 | [1] Lindblad, DGCI 2003 (LNCS 2886, 348–357) — 같은 방법의 첫판 (A₁ = 0.2118) · [8] Mullikin & Verbeek 1993 (6-이웃 9 부류) · [16] Windreich 2003 (`windreich2003_…` 카드) · [13] Marching Cubes |

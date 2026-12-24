@@ -17,7 +17,7 @@
 > elements: Zr, S, Li, O, N, F, C
 > methods: DFT, Bader, ELF, DOS, PDOS, XPS, Raman, ESW
 
-> **저자**: **Hongyu Shang**ᵃ · **Rong Yang**ᵃ\* (yangrong@xaut.edu.cn) · Yurou Wangᵃ · Zhixin Muᵃ · Xin Dongᵃ · Ruixuan Yangᵃ · Ying Zhuᵇ · Min Zhangᵃ · **Jou-Hyeon Ahn**ᶜ · Hyun Woo Kimᶜ — ᵃ西安理工大学 (Xi'an Univ. of Technology) 재료과학공학원 · ᵇ같은 대학 인문외국어학원 · ᶜ**경상국립대 (Gyeongsang National Univ.)** 재료공학·융합기술학과 (진주).
+> **저자**: **Hongyu Shang**ᵃ · **Rong Yang**ᵃ\* · Yurou Wangᵃ · Zhixin Muᵃ · Xin Dongᵃ · Ruixuan Yangᵃ · Ying Zhuᵇ · Min Zhangᵃ · **Jou-Hyeon Ahn**ᶜ · Hyun Woo Kimᶜ — ᵃ西安理工大学 (Xi'an Univ. of Technology) 재료과학공학원 · ᵇ같은 대학 인문외국어학원 · ᶜ**경상국립대 (Gyeongsang National Univ.)** 재료공학·융합기술학과 (진주).
 > 접수 2026-08-29 · 수정 2026-10-23 · 수락 2026-11-22 · **Journal Pre-proof** (최종 편집본 아님 — 인용 시 지위를 밝힌다). 자금: NSFC 52571179 · Energy Shaanxi Lab ESL B/202423 · 陕西 2023GHJD-18 · 咸阳 L2025-ZDYF-XCL-011 · 한국 과기정통부/연구개발특구진흥재단 RS-2023-IN231026. 이해 상충 없음. **데이터: "Data will be made available on request"** — DFT 구조 · 원 스펙트럼 비공개.
 > 기여 (CRediT): 계산 (Software · Methodology) = **Ruixuan Yang · Min Zhang** · 실험·작성 = Shang · R. Yang · Y. Wang · Mu · 감독 = Ahn.
 > **계보**: ref [17] Zhang *et al.* *Small Struct.* 2023 (UiO-66 기능기 Lewis 산–TFSI⁻ 상호작용으로 PEO 해리 촉진) · ref [18] Zhang *et al.* *Chem. Eng. J.* 2025 (MOF-5 / PEO · 폴리설파이드 고정) · ref [20] Li *et al.* *Sci. Adv.* 2024 (ordered-MOF 복합 SE Li–S) · ref [24] Li, …, Zhang *Joule* 2026 ('competitive anion coordination' — 이 논문 제목의 개념 원천) · **같은 그룹 선행** ref [12] Shang *et al.* *Energy Storage Mater.* 89 (2026) 105199 (초분자 host–guest · 고체 Li–S · DRT τ 구간 정의를 여기서 가져온다).

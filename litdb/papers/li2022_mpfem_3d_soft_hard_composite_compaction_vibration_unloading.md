@@ -38,7 +38,7 @@ DEM 으로 만든 자연 · 진동 무작위 충전의 같은 크기 (지름 1 m
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Junnan Li · Peng Han** (교신, hanpeng@ustl.edu.cn) · **Yingshi Xu · Kun Liu · Guoxin Zhang · Peng Xu** |
+| 저자 | **Junnan Li · Peng Han** (교신) · **Yingshi Xu · Kun Liu · Guoxin Zhang · Peng Xu** |
 | 소속 | School of Materials and Metallurgy, University of Science and Technology Liaoning, Anshan 114000, China (Xu Yingshi 제외) · Angang Steel Corporation Limited, Anshan 114000, China (Xu Yingshi) |
 | 저널 | **Mathematical Problems in Engineering, Volume 2022, Article ID 8580849** (11 쪽) · Hindawi · Research Article |
 | DOI | **10.1155/2022/8580849** |

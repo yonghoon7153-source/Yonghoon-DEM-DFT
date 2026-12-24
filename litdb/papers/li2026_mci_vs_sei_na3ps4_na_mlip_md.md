@@ -5,12 +5,12 @@
 
 # Distinguishing the mixed conduction interphase: a machine learning molecular dynamics study on the Na₃PS₄/Na battery interface — Li, Jeon & Persson (*Mach. Learn.: Sci. Technol.* **7**, 055011 (2026))
 
-> slug `li2026_mci_vs_sei_na3ps4_na_mlip_md` · DOI `10.1088/2632-2153/aea2f0` · type `calc 전용 (ACE-MLIP MD + VASP AIMD/r²SCAN 라벨 + Onsager GK 후처리 · 실험 0회)` · PDF inbox #132 `litdb/inbox/132. MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_Na3PS4_Na_MAIN.pdf` (본문 13 pp · sha256 `a88edb5e35357a88…`) + `litdb/inbox/132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf` (SI 15 pp · sha256 `59e995526d416850…`) · 코드 `github.com/BryantLi-BLI/naps-mic` @ **`85557efd5bf6ef62fb23fa584e11e2b79012c625`** (로컬 읽기전용 클론 `/home/user/bryantli-bli/naps-mic`, 우리 repo 로 코드 복사 안 함) · digested `2026-09-23` · status ✅ · 태그 **[외부·Na 계·SEI↔MCI 판별 방법 원전 · ⛔물성 4축 아님(우리 계 값 0)]**
+> slug `li2026_mci_vs_sei_na3ps4_na_mlip_md` · DOI `10.1088/2632-2153/aea2f0` · type `calc 전용 (ACE-MLIP MD + VASP AIMD/r²SCAN 라벨 + Onsager GK 후처리 · 실험 0회)` · PDF inbox #132 `litdb/inbox/132. MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_Na3PS4_Na_MAIN.pdf` (본문 13 pp · sha256 `a88edb5e35357a88…`) + `litdb/inbox/132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf` (SI 15 pp · sha256 `59e995526d416850…`) · 코드 `github.com/BryantLi-BLI/naps-mic` @ **`85557efd5bf6ef62fb23fa584e11e2b79012c625`** (로컬 읽기전용 클론, 우리 repo 로 코드 복사 안 함) · digested `2026-09-23` · status ✅ · 태그 **[외부·Na 계·SEI↔MCI 판별 방법 원전 · ⛔물성 4축 아님(우리 계 값 0)]**
 
 > elements: Na, P, S, Li
 > methods: DFT, AIMD, MD, MLIP, EOS
 
-> **저자**: **Bryant Y Li**¹, **Hwidong Jeon**¹, **Kristin A Persson**¹²\* — ¹UC Berkeley MSE · ²LBNL Materials Science Division · 교신 `kapersson@lbl.gov`
+> **저자**: **Bryant Y Li**¹, **Hwidong Jeon**¹, **Kristin A Persson**¹²\* — ¹UC Berkeley MSE · ²LBNL Materials Science Division · 교신 [메일 생략]
 > 접수 2026-06-11 / 수정 2026-08-18 / 수락 2026-09-04 / **게재 2026-09-14** · OPEN ACCESS CC BY 4.0 · refs **53** (SI refs 5) · 연구비 DOE **ESRA**(Energy Innovation Hub) + Battery Materials Research(CMEI, Contract DE-AC0205CH11231) · NERSC DOE-ERCAP0026371
 > ⛔⛔ **저자 혼동 금지**: 이 논문의 **Hwidong Jeon (Berkeley)** 은 우리 `jeon2026_concerted_li_motion_argyrodite_assi` 의 **Taegon Jeon (부경대)** 과 **다른 사람**이다. 1저자 **Bryant Y. Li** 도 우리 litdb 의 `[Li25]`(CuBr₂ 도핑) · `[Li26NaRev]`(`li2026_na_sulfide_halide_interface_review`) · `[Li26FDI]`(`li2026_functionally_differentiated_interphase`) 의 Li 와 **무관**하다.
 > 🎤 **talk 대기열: 해당 없음** — `talks/lee2026_skku_mlip_materials_design.md` §99-10 에 이 논문이 없다(2026-09-23 확인). 덱과 어긋나는 것도 없다.

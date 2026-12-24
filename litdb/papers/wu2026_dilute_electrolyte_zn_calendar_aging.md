@@ -13,7 +13,7 @@
 >
 > **저자**: Haoyang Wu#, Bo Liu#, Dingyi Zhao#, **Dongfang Cheng**(DFT 담당), Keyue Liang, Xintong Yuan,
 > Kaixi Chen, Min-Ho Kim, Kaiyan Liang, Jung Tae Kim, Jiayi Yu, Tian-Yu Wang, **Philippe Sautet**,
-> **Yuzhang Li\***(교신, yuzhangli@ucla.edu) — UCLA 화학생물공학부 / CNSI / 화학생화학과.
+> **Yuzhang Li\***(교신) — UCLA 화학생물공학부 / CNSI / 화학생화학과.
 > `#` 공동1저자 3인. 접수 **2025-09-17** / 수락 **2026-06-18**. OA CC-BY 4.0.
 > 저자기여 원문: *"D.C. conducted DFT calculation under the guidance of P.S. and performed analysis."*
 > — **계산 담당자는 1명**이고, MD 담당자는 없다.

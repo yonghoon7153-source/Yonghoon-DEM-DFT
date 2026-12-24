@@ -33,7 +33,7 @@
 |---|---|
 | 제목 | *Experimentally validated DEM for large deformation powder compaction: Mechanically-derived contact model and screening of non-physical contacts* |
 | 저자 · 소속 | William Zunker ᵃ · Sachith Dunatunga ᵃ · Subhash Thakur ᶜ · Pingjun Tang ᶜ · Ken Kamrin ᵃ ᵇ \* — ᵃ MIT 기계공학과 (77 Massachusetts Ave, Cambridge, 02319, MA, USA — 우편번호 인쇄 그대로) · ᵇ UC Berkeley 기계공학과 · ᶜ Vertex Pharmaceuticals (50 Northern Avenue, Boston, 02210) |
-| 교신 | Ken Kamrin — *"Corresponding author at: Department of Mechanical Engineering, University of California Berkeley, University Ave, Berkeley, 94720, CA, USA"* · `kkamrin@berkeley.edu` (p.1) |
+| 교신 | Ken Kamrin — *"Corresponding author at: Department of Mechanical Engineering, University of California Berkeley, University Ave, Berkeley, 94720, CA, USA"* (p.1) |
 | 학술지 | **Powder Technology 459 (2025) 120972** · DOI **10.1016/j.powtec.2025.120972** |
 | 날짜 | Received 12 December 2024 · Received in revised form 14 March 2025 · Accepted 25 March 2025 · Available online 4 April 2025 |
 | 쪽 · 구성 | 22 pp · 본문 §1–§8 · 부록 A (MDR 정식) · B (겹침 상한) · C (반경비 검증) · D (페널티 예) · E (Particle 1 재구성) · F (입도) · G (민감도) · H (보충 자료) |
@@ -189,7 +189,7 @@ Part I·II 의 MDR 접촉모델을 **다체(many-interacting)** 로 확장해 **
 |---|---|
 | 저자 | **William Zunker**ᵃ, **Sachith Dunatunga**ᵃ, **Subhash Thakur**ᶜ, **Pingjun Tang**ᶜ, **Ken Kamrin**\*ᵃᵇ |
 | 소속 | ᵃMIT 기계공학 · ᵇ**UC Berkeley 기계공학** · ᶜ**Vertex Pharmaceuticals** (50 Northern Ave, Boston) |
-| 교신 | `kkamrin@berkeley.edu` |
+| 교신 | [메일 생략] |
 | 저널 | **Powder Technology** — 이 PDF 는 **프리프린트 판**("Preprint submitted to Powder Technology January 3, 2025"), 21 pp incl. Appendix A–E · `▶ 출판본:` **459 (2025) 120972** · 22 pp · 부록 A–H (§0-1) |
 | DOI | **n/a** (프리프린트 판에 미기재).  ⚠ 인용 시 출판판 확인 필요 · `▶ 출판본:` **10.1016/j.powtec.2025.120972** (확인함) |
 | 코드 | **github.com/willzunker/lammps**, `mdr` 브랜치, **commit c6159505 (2024-12-03)**, **GPL v2**, `sims/` 에 문서+예제 · `▶ 출판본:` **github.com/lammps/lammps 본 저장소 · develop 가지 · LAMMPS 문서** (§2.3 p.4) — 라이선스 표기 없음 |

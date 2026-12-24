@@ -14,7 +14,7 @@
 > elements: Li, P, S, Cl, C, N
 > methods: DFT, DOS, PDOS, XPS
 
-> **저자**: **Zhuo Yu** · Baltej Singh · Yue Yu · **Linda F. Nazar\*** — Department of Chemistry and the Waterloo Institute for Nanotechnology, University of Waterloo (캐나다). 교신 lfnazar@uwaterloo.ca.
+> **저자**: **Zhuo Yu** · Baltej Singh · Yue Yu · **Linda F. Nazar\*** — Department of Chemistry and the Waterloo Institute for Nanotechnology, University of Waterloo (캐나다). 교신 [메일 생략].
 > 접수 2023-12-20 · 수락 2025-04-08 · 온라인 2025-05-20 · *Nat. Mater.* 24 (2025년 7월) 1082–1090 · 자금: Conamix Inc. · Ontario Research Fund (ORF-RE) · NSERC (Canada Research Chair · Discovery Grant). XPS · TOF-SIMS 측정은 P. Broderson (University of Toronto). 이해 상충 없음.
 > 기여 진술: Z.Y. · L.F.N. 구상 · Z.Y. 합성 · 분석 · 전기화학 · 초고 / **B.S. 가 계산 전부** / Y.Y. 데이터 토론.
 > **계보**: Ji, Lee & Nazar 2009 *Nat. Mater.* (탄소–황 양극 · ref 13) → Pang & Nazar 2016 *ACS Nano* / Pang 2016 *Adv. Energy Mater.* (액체 Li–S 의 g-C₃N₄/N-graphene 숙주 **CNG** · Li₂S₂ 탐침 DFT 로 피리딘 N–Li⁺ 결합 · ref 26–27) → Schwietert 2020 *Nat. Mater.* (argyrodite 는 '간접' 경로로 산화 — 먼저 2Li⁺ 를 빼 Li₄PS₅Cl 이 되고 무너진다 · ref 17) → **본 논문** (그 첫 탈리튬화를 **숙주의 피리딘 N 이 Li⁺ 를 붙잡아** 막는다는 가설 · 액체 Li–S 숙주를 전고체로 옮김).

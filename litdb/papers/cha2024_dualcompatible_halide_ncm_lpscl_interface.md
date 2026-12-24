@@ -1,7 +1,7 @@
 # Stabilizing the interface between high-Ni oxide cathode and Li₆PS₅Cl for all-solid-state batteries via dual-compatible halides — Cha et al. (J. Power Sources 2024) — **[우리 그룹]**
 
 > slug `cha2024_dualcompatible_halide_ncm_lpscl_interface` · DOI `10.1016/j.jpowsour.2024.235157` · type `exp (계산 無)` · PDF `a0db35d2-05._Stabilalides.pdf` · digested `2026-06-26` · status ✅
-> **저자**: Hyohyun Cha†ᵃ, Jonghyeok Yun†ᵇ, Siwon Kimᵇ, Junhee Kangᵇ, Minhyeong Choᵇ, Woosuk Choᶜ (corresponding, cho4153@keti.re.kr), **Jong-Won Lee**ᵇ (corresponding, jongwonlee@hanyang.ac.kr). †H. Cha and J. Yun contributed equally.
+> **저자**: Hyohyun Cha†ᵃ, Jonghyeok Yun†ᵇ, Siwon Kimᵇ, Junhee Kangᵇ, Minhyeong Choᵇ, Woosuk Choᶜ (corresponding), **Jong-Won Lee**ᵇ (corresponding). †H. Cha and J. Yun contributed equally.
 > ᵃ DGIST (Daegu Gyeongbuk Institute of Science and Technology), Dept. of Energy Science & Eng. · ᵇ **Hanyang University, Division of Materials Science & Engineering** · ᶜ KETI (Korea Electronics Technology Institute), Advanced Batteries Research Center.
 > **J. Power Sources 617 (2024) 235157**. Received 21 Feb 2024, revised 24 Jun 2024, accepted 29 Jul 2024, online 31 Jul 2024.
 > **[우리 그룹]** = 안용훈 그룹 계보 (한양대 **Jong-Won Lee** 교신). kang2025(기생반응)·kang2026(intertwined 리뷰)와 **동일 교신저자·동일 그룹**. Junhee Kang은 이 논문 공저 = kang2025/kang2026 제1·공저자와 동일 인물 → **우리 그룹 cathode-interface 라인의 초기(2024) 논문**.

@@ -42,7 +42,7 @@ L 수백 µm) → secondary → "10s nm 이하"** 까지 계단을 따라 내려
   (인용 블록 표기: *Matthews GAB, Wheeler S, Ramírez-González J and Grant PS (2024)*)
 - **소속**: ¹ Department of Materials, University of Oxford, Oxford, United Kingdom ·
   ² The Faraday Institution, Quad One, Harwell Science and Innovation Campus, Didcot, United Kingdom
-- **교신**: G. A. B. Matthews (guillaume.matthews@materials.ox.ac.uk)
+- **교신**: G. A. B. Matthews
 - **제목**: *Solvent-free NMC electrodes for Li-ion batteries: unravelling the microstructure and
   formation of the PTFE nano-fibril network*
 - **저널 / 권 / 논문번호 / 연도**: **Frontiers in Energy Research, 11, 1336344 (2024)**

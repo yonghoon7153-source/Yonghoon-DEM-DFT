@@ -1,7 +1,7 @@
 # Interpretable Enhanced-ECFP-Guided Deep Learning for Rational Electrolyte Design and Coulombic Efficiency Prediction in Lithium Metal Batteries — Lee et al. (Energy Storage Materials 2026)
 
 > slug `lee2026_eecfp_dnn_electrolyte_ce_lmb` · DOI `10.1016/j.ensm.2026.104972` · type `exp(셀·Raman·SEM·XPS) + ML(e-ECFP/DNN/SHAP) — **자체 DFT/MD 0**` · PDF 업로드 `82ea256b/6526d3fe-LMB_________.pdf` (**사용자 직접 업로드 2026-07-17**; 업로드 경로 휘발성 → 이 digest가 self-contained 정본, inbox 복사 안 함) · digested `2026-07-17` · status ✅ · 분류 `cascade-참고/LMB`
-> **저자**: Doo Bong Lee(고려대 Battery-Smart Factory, 공동1저)/**Jinwoo Park**(가천대 화공·바이오·배터리공학, 공동1저)/Eunji Kim(가천대)/**Woong Kim**(교신, 고려대 신소재 woongkim@korea.ac.kr) — Energy Storage Materials 86 (2026) 104972 (접수 2025-12-04 / 수정 2026-01-23 / 게재확정 2026-02-06 / 온라인 2026-02-07)
+> **저자**: Doo Bong Lee(고려대 Battery-Smart Factory, 공동1저)/**Jinwoo Park**(가천대 화공·바이오·배터리공학, 공동1저)/Eunji Kim(가천대)/**Woong Kim**(교신, 고려대 신소재) — Energy Storage Materials 86 (2026) 104972 (접수 2025-12-04 / 수정 2026-01-23 / 게재확정 2026-02-06 / 온라인 2026-02-07)
 > **⚠ 정체 주의**: **액체 전해질 리튬금속전지(LMB) 논문** — 황화물 SE/argyrodite/ASSB 아님. litdb 보관 이유 = ① **해석가능 ML 스크리닝 워크플로**(우리 47-dopant cascade의 방법 참고) ② **LiF/Li₂O-rich 무기 SEI = 우리 wide-gap 절연 interphase 패밀리의 액체-LMB 실험판**. 물성 4축(A–D) 수치 비교 대상 아님.
 
 

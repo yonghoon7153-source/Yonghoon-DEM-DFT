@@ -17,7 +17,7 @@
 Received **2024-07-16** · Revised **2024-09-09** · Accepted **2024-09-17** · Published **2024-10-03**.
 © 2024 American Chemical Society.  Article type = **REVIEW (Focus Review)**.
 소속: ¹DGIST(Daegu Gyeongbuk Institute of Science and Technology) 에너지공학과 · ²연세대 화공생명공학과(= **Digital
-Twin Battery Lab, 이용민 LEAD**) · ³LG에너지솔루션 과천 R&D(박주남).  교신 **yongmin@yonsei.ac.kr** (ORCID
+Twin Battery Lab, 이용민 LEAD**) · ³LG에너지솔루션 과천 R&D(박주남).  교신 (ORCID
 0000-0003-2002-2218).  ★ **저자 기여 각주: "S. Kim, H. Lee, and J. Lim contributed equally to this work."**
 (= **이효빈·임재진 = DTBL 모델러** 공동 1저자 — 우리가 비교/이식하는 #271·#266·#262의 digital-twin 모델러 본인들.)
 

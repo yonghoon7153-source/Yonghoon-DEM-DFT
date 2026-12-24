@@ -20,7 +20,7 @@ J. Lim, S. Choi 동등기여.
 
 **소속:** Yonsei University — (a) Dept. of Battery Engineering + (b) Dept. of Chemical &
 Biomolecular Engineering (= **Digital Twin Battery Lab, 이용민 LEAD**); (c) POSCO Future M; (d)
-LIB Materials Research Center, POSCO N.EX.T Hub, POSCO Holdings. 교신 yongmin@yonsei.ac.kr.
+LIB Materials Research Center, POSCO N.EX.T Hub, POSCO Holdings. 교신 [메일 생략].
 지원: KIAT(MOTIE) + POSCO Holdings. **ChatGPT v5.2는 언어편집에만 사용(저자 명시).** 이해상충 없음.
 
 **★ 이 논문의 위상 (다른 디제스트와의 차이):** 이건 이 연구실(이용민 DTBL)의 **#276 — 우리 정확한

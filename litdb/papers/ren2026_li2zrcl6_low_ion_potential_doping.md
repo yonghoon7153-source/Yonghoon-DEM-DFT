@@ -5,7 +5,7 @@
 >
 > 🔁 **재투입 이력**: 2026-09-09 에 같은 논문이 `101.` 번호로 다시 inbox 에 들어왔다(업로드 `205eaa0a`, 31 pp, DOI·본문·Methods 전부 동일 = **같은 v1**). 새 slug 를 만들지 않고 **이 문서에 §21 을 붙였다.** 재투입 사유는 **우리 `ndo_lpscl16`(Nd·O 공도핑 Li₅.₄PS₄.₄Cl₁.₆) 캠페인** — Nd³⁺ 를 고체전해질에 넣은 *계산* 선례가 드물어서 **수치가 아니라 "Nd 를 어떻게 다뤘는가"(자리·전하보상·4f·해석)** 를 뽑으려는 것이다. ⚠ 이번 재투입에는 **SI 가 없다**(본문 PDF 만) — §21 의 SI 인용은 전부 1차 패스 기록을 재사용한 것이고, 새로 검증한 것이 아니다.
 >
-> **저자** Yuan Ren\*(교신, `yuanren@imust.edu.cn`), Dewang Fu, Wenke Feng, Yixiao Zhai, Anning Song, Pan Zhang, Chengyu Zhang, Yan Li, Chao Zhang
+> **저자** Yuan Ren\*(교신), Dewang Fu, Wenke Feng, Yixiao Zhai, Anning Song, Pan Zhang, Chengyu Zhang, Yan Li, Chao Zhang
 > — **Inner Mongolia University of Science & Technology**(内蒙古科技大学, Baotou 014010), School of Mechanical Engineering (Chao Zhang만 School of Life Science and Technology)
 > 자금: NSFC **52162033** · 내몽고 청년과기인재 NJYT24004 · 내몽고자연과학기금 2024LHMS05050 · JG2025034C · 2024QNJS006
 > Posted **2026-07-07**, Authorea. Wiley 원고 템플릿("Article category: Full Paper / Subcategory: Lithium Ion Batteries", Received/Revised/Published online **공란**).

@@ -12,7 +12,7 @@
 > elements: Li, S, F, N, O
 > methods: XPS
 
-> **저자**: **Sergi Gadea** · **Asier Soria-Fernández** (둘 다 CIC energiGUNE + UPV/EHU 응용화학과) · **Alexander Santiago\*** (CIC energiGUNE) · Daniel Carriazo (CIC energiGUNE + Ikerbasque) · **Julen Castillo\*** (CIC energiGUNE) — 스페인 바스크. 교신 asantiago@cicenergigune.com · jcastillo@cicenergigune.com.
+> **저자**: **Sergi Gadea** · **Asier Soria-Fernández** (둘 다 CIC energiGUNE + UPV/EHU 응용화학과) · **Alexander Santiago\*** (CIC energiGUNE) · Daniel Carriazo (CIC energiGUNE + Ikerbasque) · **Julen Castillo\*** (CIC energiGUNE) — 스페인 바스크. 교신 [메일 생략].
 > 접수 2025-03-28 · 수락 2025-11-21 (심사 ≈8 개월) · *Communications Materials* (Nature Portfolio) 7, 9 (2026) · CC BY-NC-ND 4.0 · 동료심사 파일 공개 (이번 입력엔 없음). 자금: 스페인 MICIU/AEI PID2024-162597OB-I00 · 바스크 정부 Elkartek2025 (KK2025-00054). 이해 상충 없음.
 > 기여 진술: S.G. · A.S-F. 문헌 조사 / S.G. · A.S-F. · J.C. · A.S. 공동 집필 / A.S. 틀 구성 / D.C. 분석 관점 · 조언 / A.S. · J.C. 문헌 자료 분석 · 요약.
 > **계보 (리뷰가 세운 줄)**: Shin 2013 *Chem. Commun.* 5 M LiTFSI 공통이온 효과 (ref 33) → Suo 2013 *Nat. Commun.* 'solvent-in-salt' 7 M (ref 34) → Lee 2017 *ACS Cent. Sci.* SSE 반응 경로 (ref 26) → Pang 2018 *Nat. Energy* G2:LiTFSI 망 구조 · 준고체 전환 (ref 39) → LHCE (TTE · OFE · TFTFE 희석제 · refs 55–58) → PFAS-free LHCE (refs 64–65) → WSE (불소화 에테르 Gao 2023 *PNAS* · THP Liao 2025 · DMM Ma 2022 · FPDMS Lu 2023 · refs 72–76) → WSE 의 LiPS 2 단 용매화 (Li 2025 *JACS* · ref 77) · 산화환원 매개 (Jin 2025 · ref 78). 같은 그룹의 전작 관점문 Soria-Fernández 2025 *Batteries Supercaps* (ref 17 · SSE + 촉매).

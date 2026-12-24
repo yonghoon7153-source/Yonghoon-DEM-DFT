@@ -424,8 +424,8 @@
 I₂ + I⁻ → I₃⁻ → I₅⁻ …  (잘 녹음 · 음이온)
    │ 농도 기울기
    ├─ 양극: 가둔다 (미세 기공) → 묶는다 (N·P) → 끈다 (–NH⁺= · 4급 암모늄) → 빨리 없앤다 (SAC · Fe₂N)
-   ├─ 전해질: 안 생기게 (공융 · 자유 물↓) / 못 움직이게 (겔) / 떠다니다 잡기 (질석 · EG)
-   ├─ 분리막: 민다 (–SO₃⁻ · –COO⁻) / 거른다 (Zn-BTC · 제올라이트) / 없앤다 (Fe–SCNT)
+   ├─ 전해질: 안 생기게 (공융 · 자유 물↓) / 못 움직이게 (겔) / 민다 (–COO⁻ 겔) / 떠다니다 잡기 (질석 · EG)
+   ├─ 분리막: 민다 (–SO₃⁻) / 거른다 (Zn-BTC · 제올라이트) / 없앤다 (Fe–SCNT)
    └─ Zn 앞: 민다 (SC-PPS) / 덮는다 (피트산 SEI · 제올라이트)
 ```
 
@@ -466,7 +466,7 @@ I₂ + I⁻ → I₃⁻ → I₅⁻ …  (잘 녹음 · 음이온)
 ## 14. 볼 참고문헌 (서지 = 원문 목록 그대로)
 
 - **[122]** Shang, W.; Zhu, J.; Liu, Y.; Kang, L.; Liu, S.; Huang, B.; Song, J.; Li, X.; Jiang, F.; Du, W.; et al. Establishing High-Performance Quasi-Solid Zn/I2 Batteries with Alginate-Based Hydrogel Electrolytes. ACS Appl. Mater. Interfaces 2021, 13, 24756–24764. — ★ 카복실기 반발의 원 논문 (정량 근거가 있나).
-- **[24]** Tangthuam, P.; Pimoei, J.; Mohamad, A.A.; Mahlendorf, F.; Somwangthanaroj, A.; Kheawhom, S. Carboxymethyl Cellulose-Based Polyelectrolyte as Cationic Exchange Membrane for Zinc-Iodine Batteries. Heliyon 2020, 6, e05391. — ★ **카복실 셀룰로스 막을 Zn–I₂ 분리막으로**. 리뷰는 엉뚱하게 바닷물 요오드 농도 근거로만 인용한다 (p.1–2).
+- **[24]** Tangthuam, P.; Pimoei, J.; Mohamad, A.A.; Mahlendorf, F.; Somwangthanaroj, A.; Kheawhom, S. Carboxymethyl Cellulose-Based Polyelectrolyte as Cationic Exchange Membrane for Zinc-Iodine Batteries. Heliyon 2020, 6, e05391. — ★ **카복실 셀룰로스 막을 Zn–I₂ 분리막으로**. 리뷰는 바닷물 요오드 농도 자리 (p.2 [24]) 와 '새 전해질 · 기능화 분리막 · 개질 음극' 묶음 인용 (p.2 [24,32,33]) 에서 부르고, 막의 내용은 설명하지 않는다.
 - **[33]** Zhang, L.; Huang, J.; Guo, H.; Ge, L.; Tian, Z.; Zhang, M.; Wang, J.; He, G.; Liu, T.; Hofkens, J.; et al. Tuning Ion Transport at the Anode-Electrolyte Interface Via a Sulfonate-Rich Ion-Exchange Layer for Durable Zinc-Iodine Batteries. Adv. Energy Mater. 2023, 13, 2203790. — 음전하 코팅 · Zn 부식 26 µm.
 - **[72]** Li, Z.; Cao, W.; Hu, T.; Hu, Y.; Zhang, R.; Cui, H.; Mo, F.; Liu, C.; Zhi, C.; Liang, G. Deploying Cationic Cellulose Nanofiber Confinement to Enable High Iodine Loadings Towards High Energy and High-Temperature Zn-I2 Battery. Angew. Chem.-Int. Ed. 2023, 65, e202317652. — 양전하 셀룰로스 (끄는 쪽 · 음전하 셀룰로스의 반대 짝) · 위시리스트에 이미 있다 (거기는 63 권 · 이 리뷰는 65 로 인쇄).
 - **[118]** Hao, J.; Yuan, L.; Zhu, Y.; Bai, X.; Ye, C.; Jiao, Y.; Qiao, S.-Z. Low-Cost and Non-Flammable Eutectic Electrolytes for Advanced Zn-I2 Batteries. Angew. Chem.-Int. Ed. 2023, 62, e202310284. — Fig. 8e,f 의 계산 방법 확인.
@@ -543,7 +543,7 @@ I₂ + I⁻ → I₃⁻ → I₅⁻ …  (잘 녹음 · 음이온)
 
 **Q2. PAA 의 카복실기가 I₃⁻ 를 민다는 주장의 근거가 되나?** — '같은 생각을 겔에서 쓴 논문이 있다' 까지다 [122]. 리뷰는 정량 근거를 옮기지 않았다. 막에서 카복실 유무를 가른 실험은 `yang2024_…` 쪽이다.
 
-**Q3. 끄는 것과 미는 것 가운데 무엇이 맞나?** — 자리에 따라 다르다. 양극 안에서는 끄는 재료 (PANI · GC-PAN) 가, 막 · 음극 앞에서는 미는 재료 (술폰산 · 카복실) 가 쓰였다. 우리 PAA 는 막에 들어가므로 미는 쪽 가설이고, 그 조건이 –COO⁻ 가 상쇄되지 않고 남는 것이다 (§9) [카드 해석].
+**Q3. 끄는 것과 미는 것 가운데 무엇이 맞나?** — 자리에 따라 다르다. 양극 안에서는 끄는 재료 (PANI · GC-PAN) 가, 겔 전해질 (카복실 · p.20) 과 막 · 음극 앞 (술폰산 · p.23–24) 에서는 미는 재료가 쓰였다. 분리막 절 (p.21–23) 에 카복실로 밀어낸 예는 없다. 우리 PAA 는 막에 들어가므로 미는 쪽 가설이고, 그 조건이 –COO⁻ 가 상쇄되지 않고 남는 것이다 (§9) [카드 해석].
 
 **Q4. I₃⁻ 투과 장벽 계산이 있나?** — 없다. Fig. 8e 는 전해질 안 I⁻ 이고 방법이 없다. '막 · MOF 창 장벽 선례 0' 은 그대로다.
 

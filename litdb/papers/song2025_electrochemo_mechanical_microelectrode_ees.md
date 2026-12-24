@@ -17,8 +17,8 @@ electrochemo-mechanical model of high-nickel composite electrodes towards digita
 the particle and electrode-level characterizations", *Energy & Environmental Science* **18** (2025)
 3129-3147, DOI **10.1039/d4ee04856c**.  © 2025 The Authors (RSC, **Open Access CC BY-NC 3.0**).
 접수 2024-10-21, 게재확정 2025-02-04.  **ᵃNortheastern Univ.**(Mechanical & Industrial Eng., Boston —
-**Juner Zhu** 교신, j.zhu@northeastern.edu) + **ᵇYonsei Univ.**(Chemical & Biomolecular Eng., Seoul —
-**Yong Min Lee** 교신, yongmin@yonsei.ac.kr = **DTBL**) + **ᶜUniv. of Connecticut**(Mechanical Eng.,
+**Juner Zhu** 교신) + **ᵇYonsei Univ.**(Chemical & Biomolecular Eng., Seoul —
+**Yong Min Lee** 교신, [메일 생략] = **DTBL**) + **ᶜUniv. of Connecticut**(Mechanical Eng.,
 Storrs).  ★ **Cover-featured**(표지 논문).  지원: Center for Battery Sustainability (Hyundai Motor,
 Shell, SES.AI, Saint-Gobain, Siemens) + NSF CMMI-2142290.
 

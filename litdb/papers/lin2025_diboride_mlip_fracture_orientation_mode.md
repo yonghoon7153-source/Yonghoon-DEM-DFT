@@ -23,7 +23,7 @@
 > - b = Linköping University, Department of Physics, Chemistry, and Biology (IFM)
 > - c = Austrian Academy of Sciences, Erich Schmid Institute of Materials Science (Leoben)
 > - d = Center for Plasma and Thin Film Technologies, Ming Chi University of Technology (New Taipei City)
-> - 교신 = S. Lin (shuyao.lin@tuwien.ac.at) (p.1).
+> - 교신 = S. Lin (p.1).
 >
 > **일정 · 공개**: 접수 2025-06-10 · 수정 2025-09-08 · 채택 2025-09-19 · 온라인 2025-09-30. OA CC BY (p.1). 자료 공개 = "Data will be made available on request." (p.12). 이해충돌 없음 (p.11).
 >

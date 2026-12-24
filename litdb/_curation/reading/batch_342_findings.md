@@ -63,9 +63,9 @@ Na₃PS₄ 일차 입자 하나씩의 Bragg XPCS 실험 — 계산 0 · DEM 0 ·
 
 - [n] Krauskopf, T., Culver, S. P. & Zeier, W. G. Local Tetragonal Structure of the Cubic Superionic Conductor Na3PS4. Inorganic Chemistry 57, 4739–4744 (2018) | c-NPS 국소 정방 · 벌크 Na 이동도가 두 다형에서 같다는 근거 (m · 이 카드 §2 · §3) | 원문 [9] | 카드 없음
 - [n] Famprikis, T. et al. Under Pressure: Mechanochemical Effects on Structure and Ion Conduction in the Sodium-Ion Solid Electrolyte Na3PS4. Journal of the American Chemical Society 142, 18422–18436 (2020) | 기계화학 · 압력과 구조 · 이온전도 — 이 편에 없는 압력 변수 (j · m) | 원문 [13] | 카드 없음
-- [n] Sanborn, C., Ludwig, K. F., Rogers, M. C. & Sutton, M. Direct Measurement of Microstructural Avalanches during the Martensitic Transition of Cobalt Using Coherent X-Ray Scattering. Physical Review Letters 107, 015702 (2011) | 사태 검출법의 원전 — 잡음 바닥 정의 확인 (m · 카드 §10-4 · §13-2) | 원문 [40] | 카드 없음
+- [n] Sanborn, C., Ludwig, K. F., Rogers, M. C. & Sutton, M. Direct Measurement of Microstructural Avalanches during the Martensitic Transition of Cobalt Using Coherent X-Ray Scattering. Physical Review Letters 107, 015702 (2011) | 사태 검출법의 원전 — 식 (5) 의 원래 부호 · 정적 기준 시료의 잡음 바닥 확인 (m · 카드 §10-4 · §10-20) | 원문 [40] | 카드 없음
 
 ## 카드 문제
 
-- 원문 안의 어긋남 (카드 §10): t-NPS τr 창 밖 외삽 · 자유 기저선 c 오차가 값의 7 배 · `Fig. S8` g₂ 가 1 아래 · '대략 두 자릿수 느림' 의 바탕값은 창 밖 외삽 (비 54–70 배는 원문 표현과 맞음) · 사태 거듭제곱 범위 0.52 자릿수 · 정적이라는 350 K 에서도 사태 ≈36 개 · Δℓpx 오차 ± 0.67 ↔ `Table S2` ± 0.26 (49 칸 재셈 0.258) · ⟨ϵ⟩ 1.9 ↔ 재셈 1.81 × 10⁻³ · `Fig. S6` 가운데 분할 ↔ `Table S3` · 365 K 무게중심 이동이 298 K 보다 큼 · `Fig. 4` 캡션 d · ξ 범위 · 350 K 프레임 간격 본문 3 s ↔ 자료 2 s (§10-17) · ξ '굵어짐' p.8 ↔ SM p.5 유보 (§10-19)
+- 원문 안의 어긋남 (카드 §10): t-NPS τr 창 밖 외삽 · 자유 기저선 c 오차가 값의 7 배 · `Fig. S8` g₂ 가 1 아래 · '대략 두 자릿수 느림' 의 바탕값은 창 밖 외삽 (비 54–70 배는 원문 표현과 맞음) · 사태 거듭제곱 범위 0.52 자릿수 · 정적이라는 350 K 에서도 사태 ≈36 개 · 사태 개수 `Fig. 5b` ↔ `Fig. S10` 이 온도마다 최대 5 개 다름 (§10-4) · Δℓpx 오차 ± 0.67 ↔ `Table S2` ± 0.26 (49 칸 재셈 0.258) · `Fig. S6` 가운데 분할 ↔ `Table S3` · 365 K 무게중심 이동이 298 K 보다 큼 · `Fig. 4` 캡션 d · ξ 범위 · 350 K 프레임 간격 본문 3 s ↔ 자료 2 s (§10-17) · ξ '굵어짐' p.8 ↔ SM p.5 유보 (§10-19) · 식 (5) A₋ 부호와 최소 간격 '15 s' ↔ 그림 15 프레임 (§10-20)
 - 기존 카드 문제: 없음 (관련 카드 넷과 숫자를 주고받지 않음)

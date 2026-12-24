@@ -986,16 +986,16 @@
     86.0,
     69.4,
     510.7,
-    283.8
+    298.8
    ],
-   "w": 1771,
-   "h": 894,
+   "w": 1770,
+   "h": 956,
    "dpi": 300,
    "src": "Zhou2025 Sup Surface Li transport carbonaceous NanoLett SI.pdf",
    "blank": 0.933,
-   "recrop": "2026-12-24 듀엣2 litdb-curator: 캡션까지 한 장으로 다시 자름 (도구 크롭 ∪ 캡션 블록 · PyMuPDF clip)",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 패널 · 캡션 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인"
   },
   {
    "key": "tS3",
@@ -1057,12 +1057,33 @@
     757.2
    ],
    "w": 1027,
-   "h": 791,
+   "h": 905,
    "dpi": 300,
    "src": "Zhou2025 Surface Li transport carbonaceous NanoLett.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단만 (PyMuPDF clip)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음 · 끝 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "pieces": [
+    [
+     2,
+     [
+      48.5,
+      567.5,
+      294.5,
+      757.2
+     ]
+    ],
+    [
+     2,
+     [
+      312.4,
+      312.6,
+      558.5,
+      335.0
+     ]
+    ]
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "txt_p2_nmr_shifts",
@@ -1099,12 +1120,33 @@
     757.2
    ],
    "w": 1027,
-   "h": 1324,
+   "h": 1323,
    "dpi": 300,
    "src": "Zhou2025 Surface Li transport carbonaceous NanoLett.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단만 (PyMuPDF clip · 단 · 쪽이 갈린 조각 2 개를 위아래로 이음)",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음 · 끝 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "pieces": [
+    [
+     2,
+     [
+      312.4,
+      490.0,
+      558.5,
+      757.2
+     ]
+    ],
+    [
+     3,
+     [
+      48.5,
+      491.8,
+      294.5,
+      536.9
+     ]
+    ]
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "txt_p3_cineb_barriers",
@@ -1472,17 +1514,18 @@
    "caption": "SI p.6 식 1–5 · R0 = 2Ri + Re + 2Rc → σc = 2 / (S · dR0/dt) (두께를 바꿔 계면 · 전해질 저항을 뺀다)",
    "bbox": [
     60.0,
-    87.5,
+    103.4,
     545.0,
     340.3
    ],
    "w": 2021,
-   "h": 1054,
+   "h": 988,
    "dpi": 300,
    "src": "Zhou2025 Sup Surface Li transport carbonaceous NanoLett SI.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 식 묶음 손 크롭 (식 번호 '-1' … '-5' 포함)",
    "viewed": true,
-   "viewed_how": "식 다섯과 번호 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   }
  ],
  "missing_labels": [],

@@ -16,7 +16,7 @@
      크롭 6 장 = 그림 1–5 + 표 1 (캡션 뺀 영역) · 전부 열어 확인.
      중복 확인: 정본 litdb/papers/ 전수 (454 장) 에 DOI · "9711800" · "IWIS" · "hal-03696977" · 제목 낱말 grep → 카드 없음.
      저자 이름은 PDF 에 "성 이름" 순 ("Yadav Neelam Ghanshyam" · "Davoisne Carine" · "Morcrette Mathieu*") — 전자우편
-     neelam.yadav@ · carine.davoisne@ · mathieu.morcrette@ 로 성 = Yadav · Davoisne · Morcrette 판단. -->
+     [메일 생략] 로 성 = Yadav · Davoisne · Morcrette 판단. -->
 
 ## 0. 이 digest 를 읽는 법 — 우리 질문과 원문 판정
 
@@ -45,7 +45,7 @@ Ampcera Li₆PS₅Cl (0.5–150 µm) 를 체로 **<20 µm · 20–50 µm · 50�
 
 | 저자 | 학회/년 | DOI | 소재 (SE/CAM) | 연구유형 |
 |---|---|---|---|---|
-| **Neelam Ghanshyam Yadav** · Carine Davoisne · **Mathieu Morcrette\*** (Laboratoire de Réactivité et Chimie des Solides (LRCS), CNRS UMR 7314, Université de Picardie Jules Verne, 33 rue Saint Leu, 80039 Amiens Cedex, France) · \* 교신 (mathieu.morcrette@u-picardie.fr) | **2021 International Workshop on Impedance Spectroscopy (IWIS)** · IEEE · pp. 40–43 · 978-1-6654-9472-4/21/$31.00 ©2021 IEEE · 학회 장소 · 날짜 [미확인] | 10.1109/IWIS54661.2021.9711800 | **Li₆PS₅Cl (Ampcera, 0.5–150 µm → 체 분급 3 등급)** · **NMC111** (입도 [미확인]) · 탄소 **C45 2.5 + VGCF 2.5 wt%** · 바인더 없음 [인쇄된 조성에 없음] | 실험만 (체 분급 · EIS · SEM · 정전류 사이클) |
+| **Neelam Ghanshyam Yadav** · Carine Davoisne · **Mathieu Morcrette\*** (Laboratoire de Réactivité et Chimie des Solides (LRCS), CNRS UMR 7314, Université de Picardie Jules Verne, 33 rue Saint Leu, 80039 Amiens Cedex, France) · \* 교신 | **2021 International Workshop on Impedance Spectroscopy (IWIS)** · IEEE · pp. 40–43 · 978-1-6654-9472-4/21/$31.00 ©2021 IEEE · 학회 장소 · 날짜 [미확인] | 10.1109/IWIS54661.2021.9711800 | **Li₆PS₅Cl (Ampcera, 0.5–150 µm → 체 분급 3 등급)** · **NMC111** (입도 [미확인]) · 탄소 **C45 2.5 + VGCF 2.5 wt%** · 바인더 없음 [인쇄된 조성에 없음] | 실험만 (체 분급 · EIS · SEM · 정전류 사이클) |
 
 - **키워드 (p.40)**: Sulfide based SE · All-solid-state batteries · Impedance spectroscopy · particle size · porosity · tortuosity · effective ionic conductive · pressure · charge transfer resistance · interfacial resistance etc.
 - **동기 (p.40)**: 황화물 SE 는 냉간 성형 · 높은 σ 가 장점이지만 *"young's modulus reported up to 20 GPa"* [1 = Sakuda 2013] 인데도 균열이 잘 난다 [2] · 균열 · 전파는 **기공**과 엮이고 기공 (compacity) 은 *"morphology and size of individual particles and their distribution"* 에 좌우된다 [5] · 성능 제한 인자에 합의가 없다 (이온 전도 [12] ↔ CAM–SE 전하이동 [8]) → SE 입도 · 분포가 SE 분리막 σ · 복합양극 유효 σ · 사이클에 미치는 영향을 본다.

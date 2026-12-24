@@ -12,7 +12,7 @@
 > elements: Li, Cu, Au, Ag, Pt, Pd, La, Zr, Ta, O
 > methods: DFT, MD, MLIP, Raman
 
-> **저자**: **Hyunwon Chu** (1저자 · MIT DMSE + TUM 화학) · Christian Lerch (JLU Giessen 물리화학 · ZfM) · **Sanggyu Chong** (EPFL 계산과학·모델링 연구실 + Oxford 무기화학 — DFT · MD 담당) · Lea Schulz (TUM) · **Till Fuchs** (JLU Giessen 실험물리 I · ZfM) · Kun Joong Kim (TUM) · Moran Balaish (TUMint) · Harry L. Tuller (MIT) · **Jürgen Janek** (JLU Giessen) · **Jennifer L. M. Rupp\*** (MIT · TUM · TUMint · Fritz Haber 연구소 · 교신 `jrupp@tum.de`).
+> **저자**: **Hyunwon Chu** (1저자 · MIT DMSE + TUM 화학) · Christian Lerch (JLU Giessen 물리화학 · ZfM) · **Sanggyu Chong** (EPFL 계산과학·모델링 연구실 + Oxford 무기화학 — DFT · MD 담당) · Lea Schulz (TUM) · **Till Fuchs** (JLU Giessen 실험물리 I · ZfM) · Kun Joong Kim (TUM) · Moran Balaish (TUMint) · Harry L. Tuller (MIT) · **Jürgen Janek** (JLU Giessen) · **Jennifer L. M. Rupp\*** (MIT · TUM · TUMint · Fritz Haber 연구소 · 교신).
 >
 > **서지**: 투고 2026-06-12 · 수락 2026-07-27 · 온라인 2026-08-17 · *Energy Environ. Sci.* 2026, **19** (17), 5836–5856 · OA (PDF 표기 CC-BY 4.0 · Crossref 메타 CC BY 3.0 URL) · 참고문헌 본문 103 · SI 158 · 자금 MIT MRSEC (NSF DMR-1419807) · US DOE–BMBF 공동과제 CatSE/CatSE2 · **LiSI2 (03XP0509B)** · 관정재단 · 바이에른 경제부 · US DHS CWMD (22CWDARI00046) · DFG EXC 2089/1 · 데이터는 SI + 요청 시
 >

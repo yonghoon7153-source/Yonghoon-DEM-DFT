@@ -39,7 +39,7 @@
 |---|---|
 | 저자 | **Mohammed Alabdali**ᵃ·ᵇ, **Franco M. Zanotto**ᵃ·ᵇ, **Mehdi Chouchane**ᶜ, **Alain C. Ngandjong**ᵃ·ᵇ, **Virginie Viallet**ᵃ·ᵇ, **Vincent Seznec**ᵃ·ᵇ·ᵈ, **Ying Shirley Meng**ᶜ·ᵉ, **Alejandro A. Franco**ᵃ·ᵇ·ᵈ·ᶠ·\* |
 | 소속 | ᵃ **Laboratoire de Réactivité et Chimie des Solides (LRCS), Université de Picardie Jules Verne**, CNRS UMR 7314, 15 rue Baudelocque, 80039 Amiens, France · ᵇ **RS2E** (Réseau sur le Stockage Électrochimique de l'Énergie), CNRS FR 3459 · ᶜ **Pritzker School of Molecular Engineering, University of Chicago** · ᵈ **ALISTORE-European Research Institute**, CNRS FR 3104 · ᵉ **Dept. of NanoEngineering, University of California San Diego (UCSD)** · ᶠ **Institut Universitaire de France (IUF)**, Paris |
-| 교신 | **Alejandro A. Franco** (alejandro.franco@u-picardie.fr) |
+| 교신 | **Alejandro A. Franco** |
 | 저널/년 | **Energy Storage Materials 70 (2024) 103527** (Received 5 April 2024, revised 27 May 2024, accepted 29 May 2024, available online 30 May 2024) |
 | DOI | **10.1016/j.ensm.2024.103527** · open access (CC BY 4.0), 2405-8297/© 2024 The Authors, Elsevier |
 | 자금 | **Umicore (DESTINY PhD Programme**, EU Horizon2020 MSCA COFUND grant #945357) + **ERC** ("ARTISTIC" grant 772873 + "PULSELiON" 101069686 + ERC PoC "SMARTISTIC" 101069244) + U. Chicago–France ("FACCTS" 2023) + IUF |

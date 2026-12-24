@@ -17,7 +17,7 @@
 > methods: — (목록 기법 해당 없음 · DEM 충전 · 입자 분해 FEM (Nernst–Planck · Fick · Butler–Volmer · 활성화열 · 줄열) · GPR 대리모형 · NSGA-II · cohesive-zone FEM · 실험 = GCD · SEM)
 > 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-06 · 메인 세션 대조 2026-12-06 (반입 조수가 원문 PDF · SI 와 [인쇄] 값 약 90 개를 대조 · 다름 0 · 카드 산술 표본 다시 셈 = 같음 · 고친 곳 = 배치 README)
 
-> **저자**: Yilin Wang (a, 1) · Rui Xu (b, 1) · Jiaqi Wang (a) · Xingsheng Hu (a) · Hao Teng (b) · Peiqi Liu (a, \*) · Qiong Zheng (b, c, \*). 1 = 공동 1저자, \* = 교신 (P. Liu lpq21cn@dlut.edu.cn · Q. Zheng zhengqiong@dicp.ac.cn) [인쇄 · 본문 p.2].
+> **저자**: Yilin Wang (a, 1) · Rui Xu (b, 1) · Jiaqi Wang (a) · Xingsheng Hu (a) · Hao Teng (b) · Peiqi Liu (a, \*) · Qiong Zheng (b, c, \*). 1 = 공동 1저자, \* = 교신 (P. Liu · Q. Zheng) [인쇄 · 본문 p.2].
 > **소속**: a = Frontier Science Center for Smart Materials, Dalian University of Technology · b = Division of Energy Storage, Dalian National Laboratory for Clean Energy, Dalian Institute of Chemical Physics, CAS · c = Shaanxi Key Laboratory of Clean Energy Technology Utilization, Yulin innovation institute of clean energy [인쇄 · 본문 p.2].
 > **서지**: PII S2095-4956(26)00944-7 · Reference JECHEM 6164 · 접수 1 September 2026 · 수정 15 November 2026 · 수락 17 November 2026 [인쇄 · 본문 p.1].
 > ⚠ 이 판은 Journal Pre-proof 다. 원문에 "This version will undergo additional copyediting, typesetting and review before it is published in its final form" 라고 적혀 있다 [본문 p.1]. 권 · 쪽 · 수치가 정본 (VoR) 에서 바뀔 수 있다.

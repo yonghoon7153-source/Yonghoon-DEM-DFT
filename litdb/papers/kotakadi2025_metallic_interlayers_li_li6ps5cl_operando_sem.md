@@ -13,7 +13,7 @@
 > elements: Li, P, S, Cl, Bi, In, Ag, Mg
 > methods: XPS
 
-> **저자**: **Souhardh Kotakadi** (Oxford 재료과) · Jack Aspinall (Oxford) · Matthew Burton (Oxford + Faraday Institution) · Yi Liang (Oxford) · Yuichi Aihara (Nissan Research Centre, Nissan Motor) · **Mauro Pasta\*** (Oxford + Faraday Institution · 교신 · lead contact `mauro.pasta@materials.ox.ac.uk`). Jeff Sakamoto 는 저자가 아니다 (refs 23 · 29 로 인용만).
+> **저자**: **Souhardh Kotakadi** (Oxford 재료과) · Jack Aspinall (Oxford) · Matthew Burton (Oxford + Faraday Institution) · Yi Liang (Oxford) · Yuichi Aihara (Nissan Research Centre, Nissan Motor) · **Mauro Pasta\*** (Oxford + Faraday Institution · 교신 · lead contact). Jeff Sakamoto 는 저자가 아니다 (refs 23 · 29 로 인용만).
 >
 > **서지**: 투고 2025-04-18 · 수정 2025-08-18 · 수락 2025-09-29 · 온라인 2025-10-28 · 권호 2025-11-19 · *Joule* **9**, 102175 · OA (CC BY 4.0) · 자금 Nissan Motor (S.K. · J.A. · M.P.) · Faraday Institution FIRG056 (M.B. · M.P.) · Henry Royce Institute (EPSRC EP/R010145/1) · **이해 상충: S.K. · J.A. · M.B. · M.P. 가 이 내용의 특허 출원을 준비 중** (p.13) · 참고문헌 본문 57 + SI 12 · 미심사 판 ChemRxiv `10.26434/chemrxiv-2025-bfts2` (같은 저자 6 명 · Crossref 확인) · 랩 표준 표기 *Joule*, 9, 102175 (2025).
 >

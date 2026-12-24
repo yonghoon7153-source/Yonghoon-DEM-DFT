@@ -20,7 +20,7 @@
 ## 2. 메타
 | 저자 | 저널/년 | DOI | 소재 (SE/CAM/도전제/바인더) | 연구유형 |
 |---|---|---|---|---|
-| **Junyoung Mun**(SKKU/SIEST + Sungkyunkwan Adv. Mater.), **Taeseup Song**(Hanyang, Energy/Battery Eng.), **Min-Sik Park**(Kyung Hee, Adv. Mater. Eng.), **Jung Ho Kim**\*(교신, ISEM, **University of Wollongong**, jhk@uow.edu.au) | **Adv. Mater. 2025, 37, 2506123** (Received 2025-03-31, Revised 2025-05-21, Published online 2025-06-03) | 10.1002/adma.202506123 | **리뷰** — 대표 SE = **Li₆PS₅Cl (LPSCl)·Li₁₀GeP₂S₁₂ (LGPS)** 황화물; CAM = **NCM(LiNiₓCoᵧMnᵤO₂)·LFP·NCA**; 도전제 = **VGCF / MWNT / Super-P / CF / holey graphene / PANI / hard carbon**; 바인더 = **PTFE(주)·PVDF·pitch·SBR·TPA·CNBR·이오노머·binder-free** | **REVIEW** (재료과학+공정; **시뮬레이션 없음, 신규 실험 없음** — Table 1/2 = 인용 데이터 집계). J.M.·T.S.·M.-S.P. equal contribution. |
+| **Junyoung Mun**(SKKU/SIEST + Sungkyunkwan Adv. Mater.), **Taeseup Song**(Hanyang, Energy/Battery Eng.), **Min-Sik Park**(Kyung Hee, Adv. Mater. Eng.), **Jung Ho Kim**\*(교신, ISEM, **University of Wollongong**) | **Adv. Mater. 2025, 37, 2506123** (Received 2025-03-31, Revised 2025-05-21, Published online 2025-06-03) | 10.1002/adma.202506123 | **리뷰** — 대표 SE = **Li₆PS₅Cl (LPSCl)·Li₁₀GeP₂S₁₂ (LGPS)** 황화물; CAM = **NCM(LiNiₓCoᵧMnᵤO₂)·LFP·NCA**; 도전제 = **VGCF / MWNT / Super-P / CF / holey graphene / PANI / hard carbon**; 바인더 = **PTFE(주)·PVDF·pitch·SBR·TPA·CNBR·이오노머·binder-free** | **REVIEW** (재료과학+공정; **시뮬레이션 없음, 신규 실험 없음** — Table 1/2 = 인용 데이터 집계). J.M.·T.S.·M.-S.P. equal contribution. |
 
 핵심 범위(논문 구성):
 - **§1 Introduction** — LIB→ASSB 동기(안전·에너지밀도), wet 공정의 4대 난제(건조에너지·CO₂, 용매독성, SE-용매 부반응, 바인더 마이그레이션).

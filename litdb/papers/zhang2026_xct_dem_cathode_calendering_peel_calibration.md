@@ -25,7 +25,7 @@
 | 항목 | 내용 | 등급 |
 |---|---|---|
 | 제목 | *Investigation into Microstructural and Mechanical Evolution During Lithium-Ion Battery Cathode Calendering via X-ray Tomography-Based Discrete Element Method* | stated (p.1) |
-| 저자 | **Xiao Zhang**¹, **Tengteng Gao**¹ (공동 1저자, *"contributed to this work equally"*), Zhiqiang Xiao¹, **Yanhuai Ding**¹˒² (교신, yhding@xtu.edu.cn) | stated (p.1) |
+| 저자 | **Xiao Zhang**¹, **Tengteng Gao**¹ (공동 1저자, *"contributed to this work equally"*), Zhiqiang Xiao¹, **Yanhuai Ding**¹˒² (교신) | stated (p.1) |
 | 소속 | ¹ School of Mechanical Engineering and Mechanics, **Xiangtan University**, Xiangtan 411105, China | stated (p.1) |
 | 저널 | ***JOM*** (The Minerals, Metals & Materials Society) — 특집 *"Advances in Energy Materials Research: Fundamentals and Applications"* | stated (p.1 머리띠) |
 | DOI | `10.1007/s11837-026-08748-x` | stated (p.1) |

@@ -180,7 +180,7 @@ atomate 로 스핀 분극 선형 응답 U · J 작업 흐름을 만들어 > 800 
 | 근거 문단 20 (손) | `txt_p2_not_transferable` · `txt_p2_mp_ueff_fitted` · `txt_p4_methods_a` · `txt_p4_methods_b` · `txt_p4_mp_wang_redox` · `txt_p6_mp_vs_lr` · `txt_p6_w_correction` · `txt_p6_not_transferable_qe` · `txt_p6_op_u10` · `txt_p7_hardness` · `txt_p8_u_hardness` · `txt_p9_random_forest` · `txt_p9_conv_vs_constr` · `txt_p10_nio_two_iter` · `txt_p11_canting` · `txt_p11_geometry_op` · `txt_p14_vasp_precision` · `txt_si2_pseudopotential` · `txt_si3_full_inversion` · `txt_si4_mp_default_ni62` (.png) | 원해상도 · 한 장씩 열어 첫 · 끝 글자 잘림 없음 확인 |
 
 - 식 2 · 3 은 한 줄 띠에 붙어 있어 `eq_2_3` 하나로, A1 · A2 도 `eq_A1_A2` 하나로 잘랐다.
-- 모음 그림 (검토용): `moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo_sheet_1.png` · `_sheet_2.png` (56 장 · 저장소 밖 · `/mnt/project-files/litdb_sheets/`).
+- 모음 그림 (검토용): `moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo_sheet_1.png` · `_sheet_2.png` (56 장 · 저장소 밖).
 
 ## 5b. 그림 판독 표 (전부 [판독] · 마무리 전 그림에서 다시 읽음)
 

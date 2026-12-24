@@ -17,8 +17,8 @@ Youngjoon Roh, **Jaejin Lim**, Cyril Bubu Dzakpasu, Dohwan Kim, Jongjun Lee, **H
 "Advanced multilayer model electrode for binder distribution within composite electrodes of lithium
 batteries", *Chemical Engineering Journal* **483** (2024) 148913, DOI 10.1016/j.cej.2024.148913.
 접수 2023-09-08, 수정 2024-01-08, 게재확정 2024-01-18, online 2024-01-29. © 2024 Elsevier B.V.
-**Open Access**. †C. Bak·K-G. Kim·H. Lee 동등기여. 교신 yongmin@dgist.ac.kr (Y.M. Lee) /
-hongkyung.lee@dgist.ac.kr (H. Lee). 지원: NRF (No.NRF-2021M3H4A1A02048529) + **Hyundai NGV**.
+**Open Access**. †C. Bak·K-G. Kim·H. Lee 동등기여. 교신 Y.M. Lee /
+H. Lee. 지원: NRF (No.NRF-2021M3H4A1A02048529) + **Hyundai NGV**.
 이해상충 없음. 데이터 요청 시 제공.
 
 **소속:** **DGIST**(Daegu Gyeongbuk Institute of Science and Technology) — Department of Energy

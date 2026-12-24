@@ -23,7 +23,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 저자 | **Jasmina Tabaković**, **Tomaž Katrašnik**, **Klemen Zelič\*** (교신 klemen.zelic@fs.uni-lj.si) |
+| 저자 | **Jasmina Tabaković**, **Tomaž Katrašnik**, **Klemen Zelič\*** (교신) |
 | 소속 | Univ. Ljubljana, Faculty of Mechanical Engineering — Lab. for Internal Combustion Engines and Electromobility |
 | 서지 | **SSRN 프리프린트** (abstract 6915446) · *Preprint not peer reviewed* · 저널·DOI·게시일 **미기재** |
 | 날짜 근거 | PDF 메타데이터 creationDate **2026-06-10** · 참고문헌 최신 = ref 64 (*J. Mech. Phys. Solids* 163 (2026) 106421) · 웹 인용 "dostopano 17.07.2025" |

@@ -20,7 +20,7 @@
 > - a = Department of Chemistry, Sogang University
 > - b = LG Energy Solution. Ltd., LG Science Park
 > - c = Center for Nano Materials, Sogang University
-> - 교신 = J. Jang (jihyunjang@sogang.ac.kr) (p.1)
+> - 교신 = J. Jang (p.1)
 > - CRediT (p.11): C. Chang = 집필 · 시각화 · 검증 · 조사 · 정식 분석 / Y. J. Kim = Software · 정식 분석 / M. Lee = 검증 / S. Kim = Software / L. Y. Choi · S. Han = 검증 · 조사 / J. Jang = 지도 · 자원 · 개념화 · 자금
 > - 이해충돌 선언 = "no known competing financial interests" (p.11)
 >

@@ -16,7 +16,7 @@
 > elements: Li, P, S, Cl, Co, O, Nb, In
 > methods: XPS
 
-> **저자**: **Chaochao Wei**(华中科技大 전기전자 + 화학화공), **Chuang Yu\***(华中科技大 · cyu2020@hust.edu.cn), Shaoqing Chen(南方科技大 재료), Shuai Chen, Linfeng Peng, Yuanke Wu(华中科技大), Shuping Li(CATARC 武汉 · 국가신에너지차 품질검사센터), Shijie Cheng, **Jia Xie\***(华中科技大)
+> **저자**: **Chaochao Wei**(华中科技大 전기전자 + 화학화공), **Chuang Yu\***(华中科技大), Shaoqing Chen(南方科技大 재료), Shuai Chen, Linfeng Peng, Yuanke Wu(华中科技大), Shuping Li(CATARC 武汉 · 국가신에너지차 품질검사센터), Shijie Cheng, **Jia Xie\***(华中科技大)
 > 접수 2022-08-23 / 개정 2022-10-17 / 수락 2022-11-14 / 온라인 2022-11-16 · 국가중점연구개발계획 2021YFB2400200·2021YFB2500300 + NSFC 52177214
 > **같은 그룹 계보**: 이 팀(Chuang Yu / Jia Xie, HUST)이 **Li₅.₅PS₄.₅Cl₁.₅ 의 원전 그룹**이다 — ref [11] Peng *ACS AMI* 2022 (**O 도핑으로 Li₅.₅PS₄.₅Cl₁.₅ 의 수분·전기화학 안정성 향상** ← ⭐ **우리 `lpsocl`(+O) 계와 같은 발상**), ref [12] Peng *CEJ* 2022 (Cl-rich 아지로다이트 고전압·고율), ref [33] 같은 코팅을 NCM721 에 적용한 선행편. ⇒ **이 digest 를 읽을 때 ref [11] 을 다음 인입 후보로 기억해 둔다.**
 

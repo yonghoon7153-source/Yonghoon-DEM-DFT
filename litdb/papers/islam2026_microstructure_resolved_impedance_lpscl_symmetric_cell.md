@@ -2,7 +2,7 @@
 
 > slug `islam2026_microstructure_resolved_impedance_lpscl_symmetric_cell` · DOI `n/a (manuscript — 저널·DOI 미확인; Word→PDF 2026-09-14 생성본, 16 pp, refs 16)` · type `FEM (COMSOL Multiphysics 2D 옴익 전도 + Butler-Volmer + C_dl, 1 mHz–1 MHz 임피던스) + phase-field 소결/입성장 미세구조 생성 + AI 픽셀 분할(SEM→phase map)` · PDF `79b422f7-5._Microstructure-Resolved_Impedance_Modeling_of_Solid-State_Batteries.pdf` · digested `2026-09-22` · status ✅ · 태그 **[외부 · 우리 SE 그 자체(Li₆PS₅Cl) · Li 대칭셀 = 복합양극 없음 · 시뮬 전용(실험 검증 0)]**
 >
-> 저자 = **Kaniza Islam** (a), **Noriko Katsube** (a), **Yanzhou Ji**\* (b, ji.730@osu.edu) — a) Dept. Mechanical & Aerospace Engineering, b) Dept. Materials Science Engineering, **The Ohio State University**, Columbus OH.
+> 저자 = **Kaniza Islam** (a), **Noriko Katsube** (a), **Yanzhou Ji**\* (b) — a) Dept. Mechanical & Aerospace Engineering, b) Dept. Materials Science Engineering, **The Ohio State University**, Columbus OH.
 > 서지 지위: 표지에 저널·접수일·DOI 가 **없다** (Acrobat PDFMaker from Word, 2026-09-14). 인용은 *"Islam, Katsube, Ji, manuscript (2026)"* 로만. 게재본에서 수치가 바뀔 수 있다.
 > 그림: `litdb/figures/islam2026_microstructure_resolved_impedance_lpscl_symmetric_cell/` (Fig 1–9, pypdf 임베디드 이미지 조립 — PyMuPDF 크로핑 아님). Table 1·2 는 아래 §4 에 전사.
 >

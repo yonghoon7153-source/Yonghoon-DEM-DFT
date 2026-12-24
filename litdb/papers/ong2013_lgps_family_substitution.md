@@ -276,7 +276,7 @@ LGPS를 **등방 스케일 −4~+4% 6점**으로 강제 변형해 AIMD 반복:
 9. **EES 특유의 "Broader context" 박스**(초록 아래)가 별도로 있고, 거기서 논문의 프레이밍이 가장 선명하다: "LGPS의 두 한계(Ge 비용 / 황화물 공기·수분 민감) 중 **첫째는 Si·Sn으로 풀리고 둘째는 산화물 치환으로 안 풀린다**". 인용문 소스로 유용.
 
 ### 18.3 확인만 되고 변경 없음 (주요 항목)
-- 서지: EES 2013, **6**, 148–156 · DOI 10.1039/c2ee23355j · Received **15 June 2012** / Accepted **1 Oct 2012** / Published online **2 Oct 2012** · Samsung SAIT 자금 + TeraGrid(PSC)·NERSC(DE-AC02-05CH11231) ✓ 저자·소속(MIT DMSE / Samsung SAIT Cambridge MA)·교신 gceder@mit.edu ✓
+- 서지: EES 2013, **6**, 148–156 · DOI 10.1039/c2ee23355j · Received **15 June 2012** / Accepted **1 Oct 2012** / Published online **2 Oct 2012** · Samsung SAIT 자금 + TeraGrid(PSC)·NERSC(DE-AC02-05CH11231) ✓ 저자·소속(MIT DMSE / Samsung SAIT Cambridge MA)·교신 [메일 생략] ✓
 - **Table 1 전 11행**(분해 조합 + E_decomp 92/96/97/19/25/25/60/22/16/16/19) ✓ 화학량 균형 자체 검산 통과(Sn–O 행 0.33Li₈SnO₆+0.67Li₂SnO₃+2Li₃PO₄ → Li 9.98·Sn 1·O 11.99 ✓; 셀렌화물 행 Li 10·P 2·Se 12 ✓)
 - **Table 2 전 11행**(a/b/c/α/β/γ/V/채널) ✓ · 채널 파생비 재계산: O는 S 대비 **19.4–22.3 % 작고**, Se는 **5.9–7.1 % 크다**(논문 "~20 %"·"~7 %" ✓) · Shannon r 126/170/184 pm 및 (r_O/r_S)³=0.40·(r_Se/r_S)³=1.26 ✓
 - **Table 3 전 11행**(양극 5 V / 음극 0 V 평형상) — 이미지 판독으로 전량 대조 ✓

@@ -39,7 +39,7 @@
 
 ## i — 복합 양극 (AM + SE) 의 압력별 기공
 
-- [i] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 기공 값 없음 — 양극 복합 = NCM811 : LPSClBr 70 : 30 (도전재 없음) · 13.6 mg · 3 t 성형 · 활물질 15.0 mg/cm² (카드 산술 · 캡션 9.1 과 어긋남) · FIB-SEM 에서 맨 SE 셀은 CAM 깨짐 · 공극 / Li-OPA 셀은 공극 적음 (CAM 깨짐은 남음) | 카드 §3e · §3f · p.10 · p.12 · `Fig. 4e,f` | [본문] · [카드 산술] | 정량 기공률 · 압력 의존 없음
+- [i] `fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal` | 기공 값 없음 — 양극 복합 = NCM811 : LPSClBr 70 : 30 (도전재 없음) · 13.6 mg · 3 t 성형 · 활물질 15.0 mg/cm² (카드 산술 · 셀 틀 9 mm 가정 · 캡션 9.1 과 어긋남) · FIB-SEM 에서 맨 SE 셀은 CAM 깨짐 · 공극 / Li-OPA 셀은 공극 적음 (CAM 깨짐은 남음) | 카드 §3e · §3f · p.10 · p.12 · `Fig. 4e,f` | [본문] · [카드 산술] | 정량 기공률 · 압력 의존 없음
 
 ## j — 가압 · 탈압과 닿는 한계
 

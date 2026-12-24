@@ -264,17 +264,18 @@
    "rotated_deg": 0,
    "bbox": [
     300.1,
-    185.7,
+    173.6,
     547.0,
-    305.1
+    327.2
    ],
    "w": 1030,
-   "h": 499,
+   "h": 641,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "x03",
@@ -286,17 +287,24 @@
    "rotated_deg": 0,
    "bbox": [
     47.8,
-    569.1,
+    568.2,
     294.8,
-    723.0
+    722.0
    ],
    "w": 1030,
-   "h": 642,
+   "h": 733,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox2": [
+    302.9,
+    480.6,
+    549.9,
+    502.3
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x04",
@@ -304,21 +312,22 @@
    "label": "txt_p3_adsorption_energy_5p174_3p856",
    "page": 3,
    "file": "txt_p3_adsorption_energy_5p174_3p856.png",
-   "caption": "흡착 에너지 — Li-OPA 5.174 eV · OPA-H 3.856 eV (부호 약속 미기재)",
+   "caption": "흡착 에너지 — Li-OPA 5.174 eV · OPA-H 3.856 eV (부호 약속 미기재) · \"correlate well\" 의 대상 = 더 큰 분광 이동",
    "rotated_deg": 0,
    "bbox": [
     302.9,
-    478.9,
+    491.4,
     549.9,
-    644.7
+    688.6
    ],
    "w": 1030,
-   "h": 692,
+   "h": 823,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "x05",
@@ -326,21 +335,22 @@
    "label": "txt_p4_tem_beam_xps_qualitative",
    "page": 4,
    "file": "txt_p4_tem_beam_xps_qualitative.png",
-   "caption": "TEM 빔 손상 단서 · XPS 깊이 분석 \"C · O · P · Li 늘 더 높다\" · 식각 속도 보정 없음 → 정성",
+   "caption": "TEM — 맨 표면 비정질 없음 · Li-OPA 표면 비정질 + 안쪽 결정 (FFT) · 전자빔 영향 단서 · XPS 깊이 분석 \"C · O · P · Li 늘 더 높다\" · 식각 속도 보정 없음 → 정성",
    "rotated_deg": 0,
    "bbox": [
     45.0,
-    503.5,
+    371.0,
     291.9,
-    646.4
+    645.2
    ],
    "w": 1030,
-   "h": 597,
+   "h": 1144,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "x06",
@@ -462,17 +472,18 @@
    "rotated_deg": 0,
    "bbox": [
     300.1,
-    427.0,
+    414.7,
     547.1,
-    568.3
+    568.4
    ],
    "w": 1030,
-   "h": 591,
+   "h": 642,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "x12",
@@ -502,21 +513,22 @@
    "label": "txt_p8_anode_free_ice_88p3_90p3",
    "page": 8,
    "file": "txt_p8_anode_free_ice_88p3_90p3.png",
-   "caption": "무음극 — Cu 12 μm · 맨 \"0.05 C 첫 사이클 단락\" · ICE 88.3 ↔ 90.3 %",
+   "caption": "무음극 — Cu 12 μm · 맨 \"0.05 C 첫 사이클 단락\" · ICE 88.3 ↔ 90.3 % · Li–Cu 비대칭 셀 Li-OPA > 50 h ↔ 맨 이른 단락",
    "rotated_deg": 0,
    "bbox": [
     300.1,
-    174.7,
+    151.9,
     547.1,
-    338.0
+    414.7
    ],
    "w": 1030,
-   "h": 682,
+   "h": 1096,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "x14",
@@ -528,18 +540,18 @@
    "rotated_deg": 0,
    "bbox": [
     300.1,
-    480.8,
+    479.9,
     547.1,
-    610.6
+    644.9
    ],
    "w": 1030,
-   "h": 542,
+   "h": 689,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인",
-   "recrop": "2026-12-24 듀엣2: 되돌아보기 지적 — 아래 끝 다음 줄 윗부분이 들어가 아래 경계를 올려 다시 자름"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (한 조각 · PyMuPDF clip)"
   },
   {
    "key": "x15",
@@ -613,21 +625,28 @@
    "label": "txt_p11_ccd_longterm_0p1mah_method",
    "page": 11,
    "file": "txt_p11_ccd_longterm_0p1mah_method.png",
-   "caption": "CCD 20 MPa · 1 mAh/cm2 · 0.1 → 3.5 \"mA cm\" · 장기 도금 \"0.1 mAh · 0.1 mA\" (본문 · 원자료와 다름)",
+   "caption": "대칭 셀 방법 — 80 mg 3 t · Li 50 μm/Cu 0.5 t · CCD 20 MPa · 1 mAh/cm2 · 0.1 → 3.5 \"mA cm\" · 장기 도금 \"0.1 mAh · 0.1 mA\" (본문 · 원자료와 다름)",
    "rotated_deg": 0,
    "bbox": [
-    302.9,
-    74.3,
-    549.9,
-    134.6
+    47.8,
+    674.0,
+    294.8,
+    722.0
    ],
    "w": 1030,
-   "h": 252,
+   "h": 448,
    "dpi": 300,
    "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
    "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF clip, 300 dpi · 이웃 줄 잘라냄)",
    "viewed": true,
-   "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인",
+   "bbox2": [
+    302.9,
+    74.9,
+    549.9,
+    134.0
+   ],
+   "recrop": "2026-12-24 듀엣2 재검토: 문장 처음과 끝이 들어가고 이웃 글이 안 비치게 다시 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)"
   },
   {
    "key": "x19",
@@ -674,12 +693,40 @@
    "viewed_how": "2026-12-24 확인판 (문단 크롭을 모아 붙인 그림) 으로 첫 줄 · 끝 줄 · 이웃 글 확인"
   },
   {
+   "key": "x21",
+   "kind": "text",
+   "label": "txt_p4_p6_postmortem_xrd_ftir",
+   "page": 4,
+   "file": "txt_p4_p6_postmortem_xrd_ftir.png",
+   "caption": "노출 뒤 XRD · FTIR — 이슬점 −50 °C 12 h · −10.1 °C 4 h · 맨은 새 회절선 · 거의 사라짐 ↔ Li-OPA 는 주 봉우리 유지 + 소량 분해물 · 780 · 1051 · 885 cm−1 · \"코팅이 분해를 완전히 막지는 못한다\" (p.4 끝 → p.6 첫머리)",
+   "rotated_deg": 0,
+   "bbox": [
+    300.1,
+    403.8,
+    547.1,
+    722.0
+   ],
+   "w": 1030,
+   "h": 1696,
+   "dpi": 300,
+   "src": "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "bbox_p6": [
+    45.0,
+    74.2,
+    291.9,
+    162.6
+   ],
+   "manual_crop": "2026-12-24 듀엣2 재검토: 새로 자름 (여러 조각을 이어 붙임 · PyMuPDF clip)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 문장 처음 · 끝 · 이웃 글 확인"
+  },
+  {
    "key": "v1",
    "kind": "video_still",
    "label": "vid_S1a_stills",
    "page": null,
    "file": "vid_S1a_stills.png",
-   "caption": "동영상 S1a (파일 이름 기준) 정지 화면 다섯 장 (1 · 13 · 26 · 38 · 50 / 50) — 본문 설명: OPA 양성자 → S · Li → O (현장 리튬화) · 머리의 O 에 붙은 H 가 보이지 않음 [판독]",
+   "caption": "받은 GIF \"1a\" 정지 화면 다섯 장 (1 · 13 · 26 · 38 · 50 / 50) — SI p.14 (b) Li-OPA 와 같은 그림 (파일 이름이 SI 와 서로 바뀜) · 머리의 O 에 붙은 H 없음 [판독]",
    "rotated_deg": 0,
    "w": 1540,
    "h": 830,
@@ -694,7 +741,7 @@
    "label": "vid_S1b_stills",
    "page": null,
    "file": "vid_S1b_stills.png",
-   "caption": "동영상 S1b (파일 이름 기준) 정지 화면 다섯 장 (1 · 11 · 21 · 31 · 40 / 40) — 본문 설명: 미리 리튬화한 Li-OPA 흡착 · H 로 보이는 흰 원자가 머리에서 떨어져 나감 [판독] → 본문 1a/1b 설명과 뒤바뀌어 보임",
+   "caption": "받은 GIF \"1b\" 정지 화면 다섯 장 (1 · 11 · 21 · 31 · 40 / 40) — SI p.14 (a) H-OPA 와 같은 그림 (파일 이름이 SI 와 서로 바뀜) · 머리 O 의 H 하나가 떨어져 맨 위 표면 S 로 옮겨 감 (셀 왼쪽 밖으로 보이는 H 는 주기 경계 너머 S 옆) [판독]",
    "rotated_deg": 0,
    "w": 1540,
    "h": 830,

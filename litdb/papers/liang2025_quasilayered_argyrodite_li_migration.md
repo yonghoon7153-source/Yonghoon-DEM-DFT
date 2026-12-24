@@ -1,7 +1,7 @@
 # Unraveling Lithium-Ion Migration Mechanisms in Novel Quasi-Layered Argyrodite Solid Electrolyte for All-Solid-State Battery — Liang et al. (Small 2025)
 
 > slug `liang2025_quasilayered_argyrodite_li_migration` · DOI `10.1002/smll.202502078` · type `DFT + AIMD (+ NEB transition-state search + Mayer bond order + ELF/IRI wavefunction analysis)` · PDF `0be7bdb0 / d849f0ac …26._Small__2025__Liang…Quasi_Layered_Argyrodite….pdf` · digested `2026-06-26` · status ✅
-> **저자**: Shipeng Liang, Mingzi Sun, Haitao Yu, Xiao Wu, Zhiguo Xing, Jiahao Kou, **Bolong Huang** (교신, b.h@cityu.edu.hk). 소속: CAS Center for Excellence in Nanoscience / Beijing Institute of Nanoenergy and Nanosystems (CAS) + School of Nanoscience and Engineering, Univ. of CAS (Beijing) + **Dept. of Chemistry, City University of Hong Kong (CityU)**. Small **2025, 21, 2502078**. Received 17 Feb 2025, revised 7 Apr 2025, published 22 Apr 2025.
+> **저자**: Shipeng Liang, Mingzi Sun, Haitao Yu, Xiao Wu, Zhiguo Xing, Jiahao Kou, **Bolong Huang** (교신). 소속: CAS Center for Excellence in Nanoscience / Beijing Institute of Nanoenergy and Nanosystems (CAS) + School of Nanoscience and Engineering, Univ. of CAS (Beijing) + **Dept. of Chemistry, City University of Hong Kong (CityU)**. Small **2025, 21, 2502078**. Received 17 Feb 2025, revised 7 Apr 2025, published 22 Apr 2025.
 > **태그**: `[외부]` — Bolong Huang (CityU HK / CAS Beijing) 그룹. **순수 이론(DFT/AIMD/NEB/wavefunction)**, 실험 0. *argyrodite 논문이 맞으나 우리와 다른 구조 분지(quasi-layered P2mm)를 다룸* — §7·§10에서 구조 차이를 반드시 명시. (inter-cage 에이전트가 "진짜 quasi-layered Li-migration 논문"으로 flag.)
 
 

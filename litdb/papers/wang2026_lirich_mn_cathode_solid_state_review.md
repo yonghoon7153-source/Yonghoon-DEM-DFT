@@ -26,7 +26,7 @@
 > 🎤 **관련 발표**: 없음 (`litdb/talks/*.md` 인입 대기열에 이 논문 없음 — `lee2026_skku_mlip_materials_design.md` 대기열 6건 중 미포함)
 
 > **저자**: **Xinru Wang**(석사과정, 1저자) · **Keke Gao**(박사 취득 직후) · **Chunwen Sun\***(교신)
-> — 전원 **중국광업대학(베이징) 中国矿业大学(北京) 化学与环境工程学院**, Beijing 100083 · `csun@cumtb.edu.cn`
+> — 전원 **중국광업대학(베이징) 中国矿业大学(北京) 化学与环境工程学院**, Beijing 100083
 > · Sun 교수: 중국과학원 물리연구소 응집물질물리 박사(2006) → TU München · NRC Canada · **UT Austin 에서 John B. Goodenough 와 포닥(2010–2011)** → 현재 CUMTB 에너지저장재료·소자 그룹장 겸 **中西班牙能源材料联合实验室(China–Spain Joint Lab) 소장**. 논문 210편+ / 피인용 22,000+
 > · 지원: **NSFC 52472271** + **국가중점연구개발계획 2023YFE0115800** · 이해상충 없음
 > · 접수 **2026-06-01** / 수리 **2026-08-27** / 게재 **2026-09-09** · RSC *ChemComm* **Review Article**

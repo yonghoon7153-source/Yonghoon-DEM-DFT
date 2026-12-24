@@ -22,7 +22,7 @@
 | 항목 | 내용 | 등급 |
 |---|---|---|
 | 제목 | *Manufacturing process modeling of bilayer cathode for graded thick electrode design* | stated (p.1–2) |
-| 저자 | **Lei Qin**ᵃ˒ᵇ · Francisco Fernandezᵃ˒ᵇ · Rares-George Scurtuᶜ · Margret Wohlfahrt-Mehrensᶜ · **Alejandro A. Franco**\*ᵃ˒ᵇ˒ᵈ˒ᵉ (교신, alejandro.franco@u-picardie.fr) | stated (p.2) |
+| 저자 | **Lei Qin**ᵃ˒ᵇ · Francisco Fernandezᵃ˒ᵇ · Rares-George Scurtuᶜ · Margret Wohlfahrt-Mehrensᶜ · **Alejandro A. Franco**\*ᵃ˒ᵇ˒ᵈ˒ᵉ (교신) | stated (p.2) |
 | 소속 | ᵃ LRCS UMR CNRS 7314, Univ. Picardie Jules Verne (Amiens) · ᵇ RS2E FR CNRS 3459 · ᶜ **ZSW** (Ulm) · ᵈ ALISTORE-ERI · ᵉ Institut Universitaire de France | stated (p.2) |
 | 게재 형태 | **ChemRxiv 프리프린트 v1**, 게시 **2026-09-22** · *"has not been peer reviewed. Data may be preliminary"* | stated (p.1) |
 | DOI | `10.26434/chemrxiv.15009237/v1` | stated (p.1) |

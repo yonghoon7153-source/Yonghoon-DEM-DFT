@@ -10,7 +10,7 @@
 > slug `sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free` · DOI `10.1039/D5EB00111K` · type `exp (operando 싱크로트론 X 선 μCT + 정전류 전기화학 + 영상 분할 · 원자단위 계산 0)` · PDF `litdb/inbox/sandoval2025b_operando_xct_li_growth_main.pdf` (+ SI `…_sup3.pdf` 14 pp · 원자료 `…_sup1.xlsx` · `…_sup2.xlsx` · 영상 `…_sup4.mp4` · `…_sup5.avi` · `…_sup6.avi` · `…_sup7.mp4` · `…_sup8.mp4`) · digested `2026-11-24` · status ✅
 > elements: Li, P, S, Cl, Cu, Ag, Au
 > methods: —  (해당 없음 — operando X 선 μCT · 정전류 전기화학 · MATLAB 영상 분할 · 원자단위 계산 0)
-> **저자**: Stephanie Elizabeth Sandoval (1저자 · † 현 Münster 무기 · 분석화학) · Douglas Lars Nelson · Hari Sridhara · Talia A. Thomas · John A. Lewis · Kelsey Anne Cavallaro · Pavel Shevchenko · Neil P. Dasgupta · Francois L. E. Usseglio-Viretta · Donal P. Finegan · **Matthew T. McDowell** (교신 · mattmcdowell@gatech.edu)
+> **저자**: Stephanie Elizabeth Sandoval (1저자 · † 현 Münster 무기 · 분석화학) · Douglas Lars Nelson · Hari Sridhara · Talia A. Thomas · John A. Lewis · Kelsey Anne Cavallaro · Pavel Shevchenko · Neil P. Dasgupta · Francois L. E. Usseglio-Viretta · Donal P. Finegan · **Matthew T. McDowell** (교신)
 > 소속: Georgia Tech (G. W. Woodruff 기계공학 · 재료공학) · Argonne National Laboratory APS · Univ. of Michigan (기계 · 재료) · NREL
 > 이어 읽기: 같은 1저자 · 같은 해의 관점 논문 `sandoval2025_electro_chemo_mechanics_anode_free_ssb` (*Nat. Mater.* 24, 673 · 이 논문의 ref 14 · **다른 편**). Case B 셀의 단면 한 장은 앞선 *Joule* 7, 2054 (2023) (ref 12 · litdb 없음) 에 실렸고, 이 논문은 같은 셀의 시간 변화를 다룬다 (p. 1812).
 

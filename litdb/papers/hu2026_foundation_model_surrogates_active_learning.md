@@ -93,7 +93,7 @@ FM=둘 다" 라는 저자의 주장 구조뿐**이고, **수치는 하나도 없
 |---|---|
 | 저자 | **Jeffrey Hu**¹, **Rongzhi Dong**², **Ying Feng**³, **Ming Hu**⁴, **Jianjun Hu**²\* |
 | 소속 | ¹UIUC 재료공학 · ²Univ. of South Carolina 컴퓨터공학 · ³항저우전자대 Zuoyue Honors College · ⁴USC 기계공학 |
-| 교신 | Jianjun Hu (`jianjunh@cse.sc.edu`) — **AI-for-materials 그룹**(TabPFN 물성예측 선행편 [45] 의 같은 그룹) |
+| 교신 | Jianjun Hu — **AI-for-materials 그룹**(TabPFN 물성예측 선행편 [45] 의 같은 그룹) |
 | 발표 | **arXiv 2603.12567v3**, cond-mat.mtrl-sci, **2026-03-24**. **동료심사 전** |
 | 분량 | 본문 16 pp + 참고문헌 3 pp = **19 pp**. **SI 없음** |
 | 그림·표 | **Fig. 1–5** · **Table 1–6** (전부 본문) |

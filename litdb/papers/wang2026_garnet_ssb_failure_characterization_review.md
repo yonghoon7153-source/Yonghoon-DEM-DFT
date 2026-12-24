@@ -20,7 +20,7 @@
 > - 1 = Faculty of Metallurgical and Energy Engineering, Key Laboratory of Complex Nonferrous Metal Resources Clean Utilization, Kunming University of Science and Technology
 > - 2 = School of Engineering, Yunnan University
 > - 3 = School of Photovoltaic and Renewable Energy Engineering, University of New South Wales
-> - 교신 (\*) = Ji‐Jun Lu (jjlu@kust.edu.cn) · Kui‐Xian Wei · Shao‐Yuan Li (p.1)
+> - 교신 (\*) = Ji‐Jun Lu · Kui‐Xian Wei · Shao‐Yuan Li (p.1)
 >
 > **출판**: 접수 2026‐04‐21 · 수정 2026‐09‐01 · 수락 2026‐09‐04 (p.1) · *Rare Metals* 2026; 45:e70746 · 11 호 (쪽 옆 내려받기 표지 '18677185, 2026, 11').
 > - OA CC BY (p.1) · 자료 = "Data sharing is not applicable" (p.19) · 이해충돌 없음 (p.19).

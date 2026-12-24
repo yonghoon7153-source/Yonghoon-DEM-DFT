@@ -11,7 +11,7 @@
 > elements: Li, C, N, O, F, S, Zr, Ni, Co, Mn
 > methods: DFT, MD, XPS, Raman
 
-> **저자**: **Wantao Meng**^{a,1}, **Yaojiang Yu**^{a,1}, Jing Fan^a, Yuchen Wang^a, Henghui Xiao^a, Youtao Sun^a, Lin Li^a, Jiaxin Wei^a, Fangmin Ye^c, **Yucheng Wen\***^{a,b} (wenyc@gxu.edu.cn), **Meinan Liu\***^a (meinanliu@gxu.edu.cn) — ¹ **Meng·Yu 동등기여**
+> **저자**: **Wantao Meng**^{a,1}, **Yaojiang Yu**^{a,1}, Jing Fan^a, Yuchen Wang^a, Henghui Xiao^a, Youtao Sun^a, Lin Li^a, Jiaxin Wei^a, Fangmin Ye^c, **Yucheng Wen\***^{a,b}, **Meinan Liu\***^a — ¹ **Meng·Yu 동등기여**
 > **소속**: ᵃ **광시대학교**(广西大学, 南宁 530004) 자원환경재료학원 — 广西有色金属及特色材料加工重点实验室 / 教育部有色金属材料及新加工技术重点实验室 / 广西电化学能源材料重点实验室 / 特色金属材料与组合结构全寿命安全国家重点实验室 · ᵇ **National Key Laboratory for Remanufacturing**(北京 100072) · ᶜ **Sci-Tech University**(杭州 310018) 물리학과 — 浙江省量子态调控与光场操控重点实验室
 > **일정**: 수신 2026-06-15 / 수정 2026-08-03 / 수락 2026-08-15 · PII `S2095-4956(26)00662-5` · Ref `JECHEM 5924`
 > **지원** (본문 p18 전수): NSFC **22379160** · 광시 Key R&D **Guike AB25069354** · 광시 지역혁신역량제고 협동행동계획 **Guike XT 2503980014** · 광시 과기발전 특별기금 **AD25069078** · 광시 자연과학기금 **2025GXNSFBA069122** · National Key Lab for Remanufacturing **61420052025KJW05** · 광시 대학원교육 혁신과제 **YCBZ2025024**

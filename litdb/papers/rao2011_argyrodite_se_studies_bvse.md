@@ -1,7 +1,7 @@
 # Studies of lithium argyrodite solid electrolytes for all-solid-state batteries — Rao & Adams (Phys. Status Solidi A 2011)
 
 > slug `rao2011_argyrodite_se_studies_bvse` · DOI `10.1002/pssa.201001117` · type `exp (합성·XRD·EIS) + bond-valence(BVSE) 경험적 force-field 수송분석` · PDF `9d3bb39a-23._Studies_of_lithium_argyrodite_solid_electrolytes…pdf` · digested `2026-06-26` · status ✅
-> **저자**: R. P. Rao*, S. Adams** — Department of Materials Science and Engineering, **National University of Singapore (NUS)**. 교신 둘 다 (mserp@nus.edu.sg / mseasn@nus.edu.sg). Phys. Status Solidi A **208, No. 8, 1804–1807 (2011)**. Received 29 Sep 2010, accepted 4 Jan 2011, online 4 Jul 2011.
+> **저자**: R. P. Rao*, S. Adams** — Department of Materials Science and Engineering, **National University of Singapore (NUS)**. 교신 둘 다. Phys. Status Solidi A **208, No. 8, 1804–1807 (2011)**. Received 29 Sep 2010, accepted 4 Jan 2011, online 4 Jul 2011.
 > **태그**: `[외부]` — NUS Singapore (Hanyang/J-W Lee/Y.M.Lee/Cho/Kang/Cha 그룹 **아님**). 연구유형 = **Original Paper(연구논문)**, 리뷰·학위논문 아님. 짧은 4쪽 정통 연구논문.
 
 

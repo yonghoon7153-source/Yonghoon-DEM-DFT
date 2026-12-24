@@ -10,7 +10,7 @@
 "디지털 트윈 모델링과 시뮬레이션: 배터리 연구를 위한 새로운 분석 및 설계 도구" (Digital Twin Modeling and
 Simulation: A New Analysis and Design Tool for Battery Research), **E.Chem 매거진(전기화학 매거진) Vol. 16,
 No. 1** (2024), pp. 20-37.  ¹연세대 배터리공학과 · ²연세대 화공생명공학과(= **Digital Twin Battery Lab, 이용민
-LEAD**) · ³대구경북과학기술원(DGIST) · ⁴LG에너지솔루션.  교신 yongmin@yonsei.ac.kr.
+LEAD**) · ³대구경북과학기술원(DGIST) · ⁴LG에너지솔루션.  교신 [메일 생략].
 
 **★ 문서 성격 — 동료심사 저널 논문이 아님(총설/일반총설 = Korean popular-science review):** 이건 **연구실의
 방법론 리뷰**다 — peer-reviewed가 아니고, #260-286 리스트(literature_yonsei_dtbl_2026.md)에 **번호가 없다**.

@@ -10,7 +10,7 @@
 > 작성: OpenAI API (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
 >
 > **원제**: Numerical and experimental evaluation of the relationship between porous electrode structure and effective conductivity of ions and electrons in lithium-ion batteries
-> **저자 · 소속**: Gen Inoueᵃ˒ᵇ˒*, Motoaki Kawaseᵃ — ᵃ Department of Chemical Engineering, Faculty of Engineering, Kyoto University, Kyoto-daigaku-katsura, Nishikyo-ku, Kyoto 615-8530, Japan; ᵇ JST, PRESTO, 4-1-8 Honcho, Kawaguchi, Saitama 332-0012, Japan. *교신 Gen Inoue, ginoue@cheme.kyoto-u.ac.jp. *Journal of Power Sources* **342** (2017) 476–488. DOI `10.1016/j.jpowsour.2016.12.098` [인쇄 p.1].
+> **저자 · 소속**: Gen Inoueᵃ˒ᵇ˒*, Motoaki Kawaseᵃ — ᵃ Department of Chemical Engineering, Faculty of Engineering, Kyoto University, Kyoto-daigaku-katsura, Nishikyo-ku, Kyoto 615-8530, Japan; ᵇ JST, PRESTO, 4-1-8 Honcho, Kawaguchi, Saitama 332-0012, Japan. *교신 Gen Inoue. *Journal of Power Sources* **342** (2017) 476–488. DOI `10.1016/j.jpowsour.2016.12.098` [인쇄 p.1].
 > **이웃 카드 (링크만)**: [`otani2023_ionic_conductivity_path_resistance_separation_model`](otani2023_ionic_conductivity_path_resistance_separation_model.md)
 > **절대값 전이**: 안 된다 — 이온 전도상은 액체로 찬 공극이고 양극의 주 전자 전도상은 carbon black(CB)–PVdF 복합상이다. 고체전해질 입자·접촉계면으로 전도하는 복합 양극에 이 공극 지수·전도도·공극률을 대입할 수 없다.
 

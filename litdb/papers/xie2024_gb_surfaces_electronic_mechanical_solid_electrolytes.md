@@ -16,7 +16,7 @@
 
 > **저자**: Weihang Xie (1) · Zeyu Deng (1) · Zhengyu Liu (1) · Theodosios Famprikis (2) · Keith T. Butler (3) · Pieremanuele Canepa\* (1, 4).
 > 소속: 1 = Department of Materials Science and Engineering, National University of Singapore · 2 = Faculty of Applied Sciences, Delft University of Technology · 3 = Department of Chemistry, University College London · 4 = Department of Electrical and Computer Engineering, University of Houston.
-> 교신 = P. Canepa. 본문 p.1 은 pcanepa@nus.edu.sg, SI p.1 은 pcanepa@uh.edu 로 적었다. 이해충돌 없음 (p.10).
+> 교신 = P. Canepa. 본문 p.1 은 [메일 생략], SI p.1 은 [메일 생략] 로 적었다. 이해충돌 없음 (p.10).
 > 접수 2023-12-08 · 수정 2024-01-01 · 온라인 2024-01-17 (p.10) · 2024 년 14 권 17 호 (다운로드 줄 '16146840, 2024, 17') · OA CC BY-NC-ND (p.1).
 > 자금: NRF Fellowship NRFF12-2020-0012 · Z.D. Lee Kuan Yew Postdoctoral Fellowship 22-5930-A0001 · Fugaku (HPCI hp230188) · NSCC Singapore · NUS IT (p.10).
 > 자료: 공개 — https://github.com/caneparesearch/project_grainboundary (p.10).

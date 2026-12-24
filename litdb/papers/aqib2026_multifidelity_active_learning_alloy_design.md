@@ -31,7 +31,7 @@ Rao 2022 *Science* 의 **717 조성 Fe-Ni-Co-Cr-V-Cu 합금 데이터셋**에서
 
 | 항목 | 값 |
 |---|---|
-| 저자 | **Mohd Aqib**, Kopparthi Ravikiran, Leijun Li, **Vinay Prasad**(교신, vprasad@ualberta.ca) |
+| 저자 | **Mohd Aqib**, Kopparthi Ravikiran, Leijun Li, **Vinay Prasad**(교신) |
 | 소속 | Department of Chemical and Materials Engineering, **University of Alberta**, Edmonton, Canada |
 | 저널 | **Materials & Design 263 (2026) 115520** · Elsevier · **open access CC BY-NC** |
 | 일정 | Received **2025-07-03** · revised **2026-01-06** · accepted **2026-01-18** · online **2026-01-22** |

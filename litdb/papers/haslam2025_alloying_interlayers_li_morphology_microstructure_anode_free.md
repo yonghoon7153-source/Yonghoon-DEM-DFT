@@ -11,7 +11,7 @@
 > elements: Li, Au, Ag, Cu, La, Zr, Ta, O
 > methods: —
 
-> **저자**: **Catherine G. Haslam**ᐞ (Univ. Michigan 재료공학 + MUSIC EFRC) · **Till Fuchs**ᐞ (JLU Giessen 물리화학연구소 + ZfM) · Daniel W. Liao (Michigan 기계공학) · Juri Becker (JLU Giessen) · Neil P. Dasgupta (Michigan 재료 · 기계 + MUSIC) · Jürgen Janek (JLU Giessen) · **Jeff Sakamoto\*** (UC Santa Barbara 재료과 + MUSIC · 교신 `sakamoto@ucsb.edu`) — ᐞ 공동 1저자 (*"C.G.H. and T.F. contributed equally"*)
+> **저자**: **Catherine G. Haslam**ᐞ (Univ. Michigan 재료공학 + MUSIC EFRC) · **Till Fuchs**ᐞ (JLU Giessen 물리화학연구소 + ZfM) · Daniel W. Liao (Michigan 기계공학) · Juri Becker (JLU Giessen) · Neil P. Dasgupta (Michigan 재료 · 기계 + MUSIC) · Jürgen Janek (JLU Giessen) · **Jeff Sakamoto\*** (UC Santa Barbara 재료과 + MUSIC · 교신) — ᐞ 공동 1저자 (*"C.G.H. and T.F. contributed equally"*)
 >
 > **서지**: 투고 2025-01-14 · 수정 2025-03-05 · 수락 2025-04-08 · 온라인 2025-04-14 · *ACS Energy Lett.* 2025, **10** (5), 2285–2291 · 구독 논문 (PDF 는 한양대 내려받기 판) · 자금 MUSIC (DOE BES EFRC · DE-SC0023438) + BMBF **LiSI-2 (03XP0509B)** (Janek · Fuchs) · 경쟁 이해 없음 · 참고문헌 본문 37 + SI 2 · 랩 표준 표기 *ACS Energy Lett.*, 10, 2285 (2025).
 >

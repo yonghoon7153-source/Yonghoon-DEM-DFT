@@ -4,7 +4,7 @@
 > slug `carrete2023_deep_ensembles_vs_committees` · DOI `10.1063/5.0146905` · type `MLIP 방법론 (NNFF 불확실도 + 능동학습) · 참조 DFT = GPAW` · PDF `66caeb45-79DEEP1.PDF` (inbox #79) · digested `2026-09-09` · status ✅ · 태그 **[외부·methods·⛔물성 4축 아님]**
 > elements: C, H, N, O, Sr, Ti
 > methods: MLIP, MD, DFT
-> **저자**: **Jesús Carrete**¹\* · Hadrián Montes-Campos²³ · Ralf Wanzenböck¹ · Esther Heid¹ · **Georg K. H. Madsen**¹ — ¹Institute of Materials Chemistry, **TU Wien** (A-1060 Vienna) · ²Grupo de Nanomateriais, Fotónica e Materia Branda, Dep. Física de Partículas, **Universidade de Santiago de Compostela** · ³CIQUP/IMS, **Universidade do Porto** · 교신 `jesus.carrete.montana@tuwien.ac.at`
+> **저자**: **Jesús Carrete**¹\* · Hadrián Montes-Campos²³ · Ralf Wanzenböck¹ · Esther Heid¹ · **Georg K. H. Madsen**¹ — ¹Institute of Materials Chemistry, **TU Wien** (A-1060 Vienna) · ²Grupo de Nanomateriais, Fotónica e Materia Branda, Dep. Física de Partículas, **Universidade de Santiago de Compostela** · ³CIQUP/IMS, **Universidade do Porto** · 교신 [메일 생략]
 > *J. Chem. Phys.* **158**, 204801 (2023) · Submitted 2023-02-17 / Accepted 2023-05-01 / Published 2023-05-22 · **JCP Special Topic "Machine Learning Hits Molecular Simulations"** · **Open Access (CC BY)**
 > **데이터·코드**: Zenodo `10.5281/zenodo.7643625` — 본 digest 는 그 배포본 3종(`STO.zip` · `EAN.zip` · `auxiliary_files.zip`)을 실제로 풀어 검산했다 (§12).
 > **왜 우리 litdb 에 있나**: ⛔ **재료계가 우리와 완전히 다르다** (이온성 액체 EAN + 페로브스카이트 SrTiO₃ — Li·P·S·Cl 이 하나도 없다). 이 digest 는 **축 J(MLIP 방법론)의 "불확실도 추정기" 원전**으로만 겨눠져 있다. **물성값은 단 하나도 우리 쪽으로 못 넘어온다.**
@@ -358,7 +358,7 @@ cov[f_i^(α), f_j^(β)] = ( ∂² ⟨δE_pot(X) · δE_pot(Y)⟩ / ∂X_i^(α) �
 
 ## 12. 🔑 배포 데이터 재계산 — **전부 "digest 계산 (원논문 미보고)"**
 
-> 압축 해제 위치: `/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/82ea256b-12bc-5a75-994e-7718d79c71ba/scratchpad/work/data/`
+> 압축 해제 위치: 세션 임시 폴더 (저장소 밖)
 > (repo 밖 세션 전용 스크래치패드. `STO/`, `EAN/`, `auxiliary_files/` 3개.)
 > 배포물 구성: `STO.zip` = JSONL 2개(bulk 학습 17.6 MB / test 3.5 MB) + `.npy` 5개(표면 test) ·
 > `EAN.zip` = JSONL 2개(학습 19.3 MB / 검증 2.2 MB) · `auxiliary_files.zip` = **NeuralIL 소스 전체** +

@@ -31,8 +31,8 @@
 *Advanced Energy Materials* **10** (2020) 2001563.  DOI **10.1002/aenm.202001563**.  Received 2020-05-08 ·
 Revised 2020-06-19 · Published online 2020-07-26.  © 2020 WILEY-VCH.
 
-**소속:** J. Park, D. Jin, D. Kim, Prof. Y. M. Lee — **DGIST** 에너지과학공학(yongmin.lee@dgist.ac.kr, 당시; 이후 연세
-DTBL — ⟦10-03 PDF 대조⟧ 원문 밖 정보).  K. T. Kim, Dr. D. Y. Oh, Prof. Y. S. Jung — **한양대학교** 에너지공학(yoonsjung@hanyang.ac.kr).
+**소속:** J. Park, D. Jin, D. Kim, Prof. Y. M. Lee — **DGIST** 에너지과학공학(당시; 이후 연세
+DTBL — ⟦10-03 PDF 대조⟧ 원문 밖 정보).  K. T. Kim, Dr. D. Y. Oh, Prof. Y. S. Jung — **한양대학교** 에너지공학.
 ⚠ 출판본 1쪽 본문 주소블록은 K.T.Kim/D.Y.Oh/Y.S.Jung을 한 곳에서 **"Yonsei University"**, 다른 곳에서 **"Hanyang
 University"**로 동시에 표기~~(출판사 조판 오류).  SI·저자 정정란은 **Hanyang**이 정본 — 본 디제스트는 **Hanyang**으로 기록.~~
 ⟦10-03 PDF 대조⟧ 사유: "조판 오류"·"저자 정정란"은 원문 어디에도 근거가 없다.  본문 p.1 은 세 사람에게 **두 소속을 나란히**

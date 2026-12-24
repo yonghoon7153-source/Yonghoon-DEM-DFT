@@ -9,7 +9,7 @@
 > elements: Li, P, S, Cl, Ba, Ti, O, La, Zr
 > methods: DFT, AIMD, MD, MLIP, phonon, elastic
 
-> **저자**: **Guoyang Wang**¹, Jing Yi¹, Yuanmao Hu², **Shuai Zhao**¹\* — ¹School of Physics and Renewable Energy, **Chongqing University of Technology** (충칭이공대) · ²Interdisciplinary Graduate School of Engineering Sciences, **Kyushu University** (규슈대). 교신 zhaoshuai@cqut.edu.cn
+> **저자**: **Guoyang Wang**¹, Jing Yi¹, Yuanmao Hu², **Shuai Zhao**¹\* — ¹School of Physics and Renewable Energy, **Chongqing University of Technology** (충칭이공대) · ²Interdisciplinary Graduate School of Engineering Sciences, **Kyushu University** (규슈대). 교신 [메일 생략]
 > ***Phys. Scr.* (IOP) 2026, in press** · 원고번호 PHYSSCR-154972.**R1** (1 차 수정본 수락) · © 2026 IOP · **12 개월 엠바고 뒤 CC BY-NC-ND 4.0** (지금은 재배포 불가 — litdb 크롭은 내부 열람용) · 연구비 Chongqing Municipal Education Commission KJQN202401108 · refs **80** · Fig **9** · Table **5** · Box **2** · 무번호 graphical abstract 1
 > ⚠ **이름 겹침 주의**: litdb 의 `wang2026_domain_oriented_universal_machine_learning_potential` (**Feng** Wang, 샤먼대 · *Nat. Commun.*) 은 **다른 논문**이다. 이 리뷰가 그 편을 ref 54 로 인용해 `Fig. 7a–c` 에 그림을 빌려 왔다 (§5.9).
 >

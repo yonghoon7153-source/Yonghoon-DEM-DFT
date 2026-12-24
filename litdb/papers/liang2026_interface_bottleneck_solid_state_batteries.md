@@ -125,7 +125,7 @@ DFT 대전위 상평형도 → AIMD → GNN/LLM 폐루프를 배치한다. 계�
 |---|---|
 | 저자 | **Shipeng Liang¹, Zhehan Xu¹, Mingzi Sun¹, Qiuyang Lu¹, Tong Wu¹, Baian Chen¹, Zikang Li¹, Ziqi Zhou¹, Lu Lu¹, Olga Minchukova², Gregori Rymski², Aliaksandr Zhaludkevich², Bolong Huang¹\*** |
 | 소속 | ¹ Dept. of Chemistry, **City University of Hong Kong** · ² Scientific-Practical Materials Research Centre, **National Academy of Sciences of Belarus**, Minsk |
-| 교신 | Bolong Huang (b.h@cityu.edu.hk) |
+| 교신 | Bolong Huang |
 | 저널/년 | ***Battery Energy*** **2026; 5:e70137** (2026, vol.5, issue 4) |
 | DOI | `10.1002/bte2.70137` |
 | 접수/수정/수락 | 2026-06-03 / 2026-06-16 / **2026-06-18** (수락까지 **15일**) |

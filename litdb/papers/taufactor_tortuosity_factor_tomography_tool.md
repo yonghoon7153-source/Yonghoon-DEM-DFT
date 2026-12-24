@@ -20,7 +20,7 @@ TauFactor 는 단층촬영으로 얻어 **분할된 voxel 3D(또는 2D) 미세�
 | **S.J. Cooper**(교신, Imperial College London), A. Bertei(ICL), P.R. Shearing(UCL), J.A. Kilner(ICL), N.P. Brandon(ICL) | **SoftwareX 5 (2016) 203–210** | **10.1016/j.softx.2016.09.002** | **소재-무관(material-agnostic) 툴**. 예시 = SOFC LSCF cathode (산화물). 우리 LPSCl/NCM 아님 — 어떤 분할 voxel 미세구조든 입력 가능. | **소프트웨어 publication / 방법 TOOL** (MATLAB app). 실험 아님·물리모델 아님. |
 
 - 접수 2016-07-05, 개정 2016-09-15, 게재 2016-09-19. **CC BY 오픈액세스**.
-- **코드/소프트웨어 버전 v1.10**, **FreeBSD 라이선스**, git 버전관리. 저장소 `github.com/ElsevierSoftwareX/SOFTX-D-16-00054`, 실행파일 `sourceforge.net/projects/taufactor`. **MATLAB 2015+ + Image Processing Toolbox** 필요. 지원 `sjc08@ic.ac.uk`.
+- **코드/소프트웨어 버전 v1.10**, **FreeBSD 라이선스**, git 버전관리. 저장소 `github.com/ElsevierSoftwareX/SOFTX-D-16-00054`, 실행파일 `sourceforge.net/projects/taufactor`. **MATLAB 2015+ + Image Processing Toolbox** 필요. 지원 [메일 생략].
 - 지원: EPSRC Supergen Fuel Cells (EP/J016454/1, EP/M014045/1), Horizon 2020 Marie Skłodowska-Curie (654915). ⚠ 본 digest 는 **2016 SoftwareX 원논문(v1.10)** 기준 — 이후 Python 재구현 `TauFactor 2`(GPU, Cooper 그룹, 2023 JOSS)가 별도 존재하나 본 PDF 와 무관(필요 시 별도 digest).
 - ★ **소재-무관 TOOL** 이므로 "소재 절대값 전이 금지" 같은 경고는 *입력 데이터*에 달리지 *툴 자체*엔 안 달림 — 즉 우리 LPSCl voxel 을 넣으면 *우리 소재의* τ 가 나온다(소재 swap 자동). 이것이 물리-모델 논문(halide·oxide)과의 결정적 차이.
 

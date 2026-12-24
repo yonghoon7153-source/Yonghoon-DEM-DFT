@@ -9,7 +9,7 @@ DOI 10.1021/acsenergylett.6c01260. Letter, 본문 11 pp (A–K). †G.N.·J.L. �
 Received 2026-04-22 · Revised 2026-05-28 · Accepted 2026-06-02.
 
 **소속:** Yonsei University — Dept. of Battery Engineering + Dept. of Chemical & Biomolecular
-Engineering (**이용민 Digital Twin Battery Lab, DTBL**). 교신 yongmin@yonsei.ac.kr.
+Engineering (**이용민 Digital Twin Battery Lab, DTBL**). 교신 [메일 생략].
 지원: MOTIE 기술혁신 (2410009726 / RS-2025-00437259, 2410010799 / RS-2025-00420590) + **POSCO HOLDINGS**.
 
 **소재계:** **NCM622 양극** + **PTFE 바인더 건식전극(DPE)** + **Al 집전체** + **Super P/MWCNT + CMC

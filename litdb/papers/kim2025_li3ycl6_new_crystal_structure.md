@@ -6,7 +6,7 @@
 >   **Fig 4·5d MSD 8패널 픽셀 전수 판독**으로 σ 서열·antisite 하락이 600 K 데이터에 **없음**을 확인)
 >
 > **저자** Ji Hoon Kim¹, Byeongsun Jun², Yong Jun Jang², **Chi Ho Lee**³*, **Sang Uck Lee**¹*
-> ¹성균관대 화학공학(suleechem@skku.edu) · ²현대자동차 (Hwasung/Suwon) · ³Texas A&M Artie McFerrin ChemE (cmsholee@tamu.edu)
+> ¹성균관대 화학공학 · ²현대자동차 (Hwasung/Suwon) · ³Texas A&M Artie McFerrin ChemE
 > 접수 2024-07-11 · 수정 2024-09-10 · 수리 2024-09-21 · 온라인 2025-02-25 · © Youke Publishing
 > 자금: **MOTIE P0022336** + RS-2024-00437260 + **현대자동차**
 >

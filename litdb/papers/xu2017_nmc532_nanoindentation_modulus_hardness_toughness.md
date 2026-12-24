@@ -60,7 +60,7 @@ pristine 이차입자는 **E 142.5 ± 11.3 · H 8.6 ± 1.3 GPa · K_c 0.102 ± 0
 
 | 저자 | 소속 | 저널/년 | DOI | 소재 | 연구유형 |
 |---|---|---|---|---|---|
-| **Rong Xu**, Hong Sun, **Luize Scalco de Vasconcelos**, **Kejie Zhao\*** (kjzhao@purdue.edu) | School of Mechanical Engineering, **Purdue University** (West Lafayette, IN) | *J. Electrochem. Soc.* **164** (13) **A3333–A3341** (2017) | 10.1149/2.1751713jes | **NMC532 (LiNi₀.₅Mn₀.₃Co₀.₂O₂)** 상용 전극 (MTI) + 같은 분말의 소결 펠릿 | **실험** (나노압입 E·H·K_c, AFM, SEM, XRD, 액체 반쪽셀) + **보조 계산** (VASP PBE+U 단축인장 E) |
+| **Rong Xu**, Hong Sun, **Luize Scalco de Vasconcelos**, **Kejie Zhao\*** | School of Mechanical Engineering, **Purdue University** (West Lafayette, IN) | *J. Electrochem. Soc.* **164** (13) **A3333–A3341** (2017) | 10.1149/2.1751713jes | **NMC532 (LiNi₀.₅Mn₀.₃Co₀.₂O₂)** 상용 전극 (MTI) + 같은 분말의 소결 펠릿 | **실험** (나노압입 E·H·K_c, AFM, SEM, XRD, 액체 반쪽셀) + **보조 계산** (VASP PBE+U 단축인장 E) |
 
 - 자금: NSF **CMMI-1726392 · CBET-1603866**.  감사: B. Deng (시료), J. He (AFM), Q. Sun (XRD).
 - **같은 그룹 선행 [15]** (R. Xu, L. S. Vasconcelos, J. Shi, J. Li, K. Zhao, *Exp. Mech.* 2017) = "1차입자 탈접착 (decohesion) 이

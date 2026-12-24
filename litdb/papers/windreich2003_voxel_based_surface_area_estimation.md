@@ -25,7 +25,7 @@ Tel Aviv 대학·Max-Planck 의 Windreich·Kiryati·Lohmann 은 분할된 3D 이
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Guy Windreich**ᵃ, **Nahum Kiryati**ᵃ (교신, nk@eng.tau.ac.il), Gabriele Lohmannᵇ |
+| 저자 | **Guy Windreich**ᵃ, **Nahum Kiryati**ᵃ (교신), Gabriele Lohmannᵇ |
 | 소속 | ᵃ Dept. of Electrical Engineering-Systems, Tel Aviv University · ᵇ Max-Planck-Institute of Cognitive Neuroscience, Leipzig |
 | 서지 | *Pattern Recognition* **36** (2003) 2531–2541 · DOI `10.1016/S0031-3203(03)00173-0` |
 | 일자 | 접수 2002-05-01 · 수정 2003-05-13 · 승인 2003-05-13 |

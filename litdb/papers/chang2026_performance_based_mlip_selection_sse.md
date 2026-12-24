@@ -3,7 +3,7 @@
 > slug `chang2026_performance_based_mlip_selection_sse` · DOI `10.1021/acs.chemmater.5c02352` · type `MLIP 벤치마크 (방법론) + DFT 기준생성 + AIMD + MLIP-MD` · PDF `6a57d51c-105._PerformanceBased_Selection…pdf` (+SI `e4ff4110-105._Sup_…pdf`) · digested `2026-09-09` · status ✅
 > elements: Li, P, S, Cl, Br, O
 > methods: DFT, AIMD, MD, MLIP
-> **서지 (표지 대조 완료 · ✏ 사전 정보 2건 정정)**: **Donghee Chang**, **Amir Taqieddin**, **Forrest Laskowski\*** — **3인 전원이 Solid Power Operating Inc.**, Materials Informatics and Modeling Division (486 S Pierce Ave Suite E, Louisville, CO 80027). 교신 `forrest.laskowski@solidpowerbattery.com`.
+> **서지 (표지 대조 완료 · ✏ 사전 정보 2건 정정)**: **Donghee Chang**, **Amir Taqieddin**, **Forrest Laskowski\*** — **3인 전원이 Solid Power Operating Inc.**, Materials Informatics and Modeling Division (486 S Pierce Ave Suite E, Louisville, CO 80027). 교신 [메일 생략].
 > ***Chem. Mater.* 2026, 38 (7), 3133–3144** · 접수 **2025-09-04** / 개정 2026-03-17 / 수락 2026-03-23 / 게재 **2026-04-02** · 본문 **12 pp** (Fig 1–4 · Table 1–3 · refs 65) · SI **16 pp** (Fig S1–S4 · Table S1–S5 · refs 6).
 > ✏ **화면에서 본 서지의 정정 2건**: ① 저자에 **"K. Tageddin" 은 없다** — `Amir Taqieddin` 1인이고 이름이 두 번 세어진 것으로 보인다. ② **"외" 가 없다 — 저자는 정확히 3인**이다. 저널·연도(`Chem. Mater. 2026`)는 맞다.
 > 자원: **ACCESS / SDSC Expanse** allocation MAT240093 (NSF #2138259 외). 저자 이해충돌 신고 **없음**.

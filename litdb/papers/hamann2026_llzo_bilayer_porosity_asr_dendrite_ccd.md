@@ -21,7 +21,7 @@
 | 항목 | 내용 | 등급 |
 |---|---|---|
 | 제목 | *Effects of LLZO Microstructure Porosity, LLZO/Li-Metal Interfacial Polarization Resistance, and Applied Areal Current Density on Li-Metal Dendrite Formation in LLZO Bilayer Symmetric Cells* | stated (p.1) |
-| 저자 | **Tanner R. Hamann** · Jon O'Neill · **Eric D. Wachsman**\* (교신, ewach@umd.edu) | stated (p.1) |
+| 저자 | **Tanner R. Hamann** · Jon O'Neill · **Eric D. Wachsman**\* (교신) | stated (p.1) |
 | 소속 | Maryland Energy Innovation Institute, Department of Materials Science and Engineering, University of Maryland – College Park (UMD) (단일 기관) | stated (p.1) |
 | 저널 | *Advanced Functional Materials* (Wiley-VCH) · 2026 · 인쇄 표기 **"2026; 0:e78540"** | stated (p.1) |
 | 권 · 호 | 인쇄 권 표기가 **"0"** (조기공개 자리표시) → 권 · 호 **[미확인]** | — |

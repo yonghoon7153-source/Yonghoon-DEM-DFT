@@ -9,7 +9,7 @@
 > elements: Li, Na, P, S, Cl, Br, I, O, F, N, La, Zr, Ti, Ge, In, Y, Al, Sc, Ta, Nb, Sn, Sb, Hf, Mg, Ca, Zn, Er
 > methods: DFT, AIMD, MD, MLIP, NEB, DOS, PDOS, ESW
 
-> **저자**: Ana C. C. Dutra¹, Benedek A. Goldmann², **M. Saiful Islam**\*³⁴, **James A. Dawson**\*¹⁴ — ¹Newcastle Univ. 화학 · ²Univ. of Bath 화학 · ³**Univ. of Oxford** 재료 · ⁴**The Faraday Institution**. 교신 `saiful.islam@materials.ox.ac.uk` / `james.dawson@newcastle.ac.uk`
+> **저자**: Ana C. C. Dutra¹, Benedek A. Goldmann², **M. Saiful Islam**\*³⁴, **James A. Dawson**\*¹⁴ — ¹Newcastle Univ. 화학 · ²Univ. of Bath 화학 · ³**Univ. of Oxford** 재료 · ⁴**The Faraday Institution**. 교신 [메일 생략]
 > 🎤 관련 발표: **없음** — `litdb/talks/*.md` 인입 대기열(`lee2026_skku_mlip_materials_design` §99-10, 6건)에 이 논문은 **없다**(2026-09-22 확인). 역링크 불필요.
 
 ---

@@ -21,7 +21,7 @@ online 2025-04-19, © 2025 Elsevier. †Jin Kyo Koo, Jaejin Lim 동등기여. �
 Technology, Sungkyunkwan Univ.(Suwon) + (c) Dept. of Nano Engineering, SKKU + (d) SKKU Institute of
 Energy Science & Technology (SIEST) + (e) Dept. of Chemical & Biomolecular Engineering, **Yonsei
 University**(Seoul 03722, = 이용민 **Digital Twin Battery Lab, DTBL**) + (f) Dept. of Energy Science
-& Engineering, **DGIST**. 교신 yongmin@yonsei.ac.kr (Y.M. Lee) / yjkim68@skku.edu (Y.-J. Kim).
+& Engineering, **DGIST**. 교신 Y.M. Lee / Y.-J. Kim.
 
 ★★ **이 논문 = #275(Koo, Joule 2026 "continuous SWCNT sheath")의 직계 PRECURSOR/SISTER** — **같은 lead
 저자(Jin Kyo Koo, Jaejin Lim), 같은 핵심 컨셉**(CNT로 Ni-rich 양극을 감싸 별도 도전재 없이 dry-processed

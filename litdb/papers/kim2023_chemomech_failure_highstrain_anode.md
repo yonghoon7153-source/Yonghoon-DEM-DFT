@@ -5,7 +5,7 @@
 > ## ★★★ 우리 랩(Hanyang, **Jong-Won Lee** 그룹) 자체 논문 — **Kang 2025(ACS AMI)의 ref [27]·자매논문의 *원조*** ★★★
 > 저자 = **Junhee Kang, Hong Rim Shin, Jonghyeok Yun, Siwon Kim, Beomsu Kim, Kyeongsu Lee(Next Generation
 > Development Team, Samsung SDI), Youngjun Lim(Samsung SDI), Jong-Won Lee\*(Hanyang Univ., Division of
-> Materials Science and Engineering)**.  교신 = **jongwonlee@hanyang.ac.kr**.
+> Materials Science and Engineering)**.  교신 = [메일 생략].
 >
 > ⚠ **메타 정정 (사용자 시드 vs PDF):** 사용자 시드는 제1저자를 "J. Kim"으로 추정하고 slug 를
 > `kim2023_…`로 지정했으나, **PDF 헤더의 실제 제1저자는 Junhee Kang** (Kang 2025 ACS AMI 와 *같은*
@@ -53,7 +53,7 @@ chemo-mechanical 열화를 *가속*** — 제로-strain LTO 음극(±0.2 MPa)과
 |---|---|
 | 저자 | **Junhee Kang**ᵃ, **Hong Rim Shin**ᵇ, Jonghyeok Yunᵃ, Siwon Kimᵃ, Beomsu Kimᵃ, Kyeongsu Leeᶜ, Youngjun Limᶜ, **Jong-Won Lee**\*ᵃ |
 | 소속 | ᵃ Hanyang Univ. (Div. Materials Science and Engineering, Seoul) · ᵇ DGIST (Dept. Energy Science and Engineering, Daegu) · ᶜ Next Generation Development Team, **Samsung SDI** (Suwon) |
-| 교신 | jongwonlee@hanyang.ac.kr (Jong-Won Lee) |
+| 교신 | Jong-Won Lee |
 | 저널/년 | **Energy Storage Materials 63 (2023) 103049** |
 | DOI | 10.1016/j.ensm.2023.103049 (Received 2023-08-03; revised 2023-10-23; accepted 2023-11-04; online 2023-11-05) |
 | 소재 (CAM/SE/도전제) | **CAM = 다결정 NCA LiNi₀.₈₈Co₀.₀₉Al₀.₀₃O₂** (Samsung SDI) · **SE = LPSCl Li₆PS₅Cl** (Samsung SDI) · 도전제 = Super P carbon |

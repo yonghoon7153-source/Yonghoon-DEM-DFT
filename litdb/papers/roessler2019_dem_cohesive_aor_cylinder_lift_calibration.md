@@ -8,7 +8,7 @@
 > slug `roessler2019_dem_cohesive_aor_cylinder_lift_calibration` · DOI `10.1016/j.partic.2018.08.005` · type `DEM (LIGGGHTS 3.01, Hertz–Mindlin + simplified JKR cohesion = cohesionEnergyDensity × contact area, EPSD rolling friction) + exp (lifted-cylinder angle-of-repose test on wet sand) — cohesive calibration` · PDF `4ac47ba6-42._DEM_parameter_calibration_of_cohesive_bulk_materials_using_a_simple_angle_of_repose_test.pdf` · digested `2026-10-13` · status ✅
 >
 > **원제**: *DEM parameter calibration of cohesive bulk materials using a simple angle of repose test* (p.1)
-> **저자**: Thomas Roessler (교신, throessl@ovgu.de) · André Katterfeld — Chair of Material Handling, Institute of Logistics and Material Handling Systems, University of Magdeburg, Germany (p.1)
+> **저자**: Thomas Roessler (교신) · André Katterfeld — Chair of Material Handling, Institute of Logistics and Material Handling Systems, University of Magdeburg, Germany (p.1)
 > *Particuology* **45** (2019) 105–115 · 접수 2018-01-11 · 수정 2018-06-28 · 승인 2018-08-16 · 온라인 2019-01-25 (p.1).
 > **판독 원자료**: `litdb/figures/roessler2019_dem_cohesive_aor_cylinder_lift_calibration/digitized.csv` · 크롭 20 장 `figures.json`.
 > **이 카드가 서랍에 들어온 이유**: 이종기술 논지 (`docs/hetero_thesis.md`) **D3** (SE 분말 점착 실험 앵커 + 같은 짝의 DEM 보정 런) 에 대해 — **우리 믹서 덱과 같은 코드 · 같은 점착 매개변수 (LIGGGHTS `cohesionEnergyDensity`, SJKR)** 를 실험으로 보정한 절차.  1저자 읽기 목록 `docs/mixer_coating_reading_list_20261013.md` B5-1 (★★★) · 그 목록 §2 "읽는 순서 9" (Roessler 2019 + Geldart 2006 = D3).

@@ -16,7 +16,7 @@
 
 > **저자**: Suyue Yuan\* (a) · Kwangnam Kim (a) · Bo Wang (a, b) · Longsheng Feng (a, c) · Tae Wook Heo (a) · Brandon C. Wood\* (a) · Liwen F. Wan\* (a)
 > 소속: a = Laboratory for Energy Applications for the Future (LEAF), Lawrence Livermore National Laboratory, Livermore, California 94550-9234, USA · b = The Pennsylvania State University, University Park, PA 16802, USA · c = Wayne State University, Detroit, MI 48202, USA.
-> 교신 (\*) = Yuan · Wood · Wan. 전자우편은 yuan15@llnl.gov · wan6@llnl.gov 두 개만 인쇄돼 있다 (p.883).
+> 교신 (\*) = Yuan · Wood · Wan. 전자우편은 [메일 생략] 두 개만 인쇄돼 있다 (p.883).
 > 접수 2026-03-06 · 수락 2026-03-10 · 출판 2026-03-26 · CC-BY 4.0 · 이해충돌 없음 · 자료는 'SI 에 포함' (p.892 · SI 는 받지 않았다).
 > 자금: DOE Transportation Technologies Office · LLNL 계약 DE-AC52-07NA27344 · 계산 지원 = DOE (National Laboratory of the Rockies) · LLNL Computing Grand Challenge (p.892).
 > Jeff Sakamoto 는 저자가 아니다. 참고문헌 [1] · [3] · [12] · [17] · [27] · [28] · [29] · [33] · [54] · [55] · [58] 에만 나오고, [28] 은 'J. S. Sakamoto' 로 적혀 있다.

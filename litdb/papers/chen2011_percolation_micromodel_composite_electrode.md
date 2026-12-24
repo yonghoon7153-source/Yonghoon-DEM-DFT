@@ -28,7 +28,7 @@
 | 저자 | 저널/년 | DOI | 소재 (전극계) | 연구유형 |
 |---|---|---|---|---|
 | **Daifen Chen**ᵃ\*, Liu Luᵇ, Jiayu Liᵃ, Zidong Yuᵇ, Wei Kongᵇ, **Huayang Zhu**ᶜ | J. Power Sources **196** (2011) 3178–3185 | 10.1016/j.jpowsour.2010.11.107 | **SOFC 복합전극** — ed-상(전자전도, LSM 음극 또는 Ni 양극) + el-상(이온전도, YSZ) + 기공. **재료-무관 *해석 모델***(LSM/YSZ·Ni/YSZ 예시) | **해석적 percolation 미시모델** (closed-form; random-packing 재구성의 해석적 확장). **순수 이론**(실험 없음; Kenney et al. ref[20] 수치 random-packing 결과와 검증) |
-| ᵃ School of Naval Architecture and Ocean Engineering, **Jiangsu University of Science and Technology**, Zhenjiang 212003, China (corr. dfchen@mail.ustc.edu.cn) · ᵇ Dept. of Physics, **University of Science and Technology of China (USTC)**, Hefei 230026 · ᶜ Engineering Division, **Colorado School of Mines**, Golden, CO 80401, USA |
+| ᵃ School of Naval Architecture and Ocean Engineering, **Jiangsu University of Science and Technology**, Zhenjiang 212003, China (corr.) · ᵇ Dept. of Physics, **University of Science and Technology of China (USTC)**, Hefei 230026 · ᶜ Engineering Division, **Colorado School of Mines**, Golden, CO 80401, USA |
 
 - 수신/수정/게재: 2010-09-22 / 2010-11-19 / 2010-11-22; online 2010-11-27.
 - 감사: Jiangsu Univ. of Science and Technology grant 35011005; **Prof. Zijing Lin (USTC)** + **Prof. Robert J. Kee (Colorado School of Mines)** 의 percolation 이론 SOFC 응용 토론 감사 → Kee 그룹(SOFC 전산모델링 대가)과 연계.
