@@ -1,0 +1,60 @@
+=== 1. Q6: DECISION BANDS FOR '가' (>=0.5) / '나' (<0.5) / '다' (UNDECIDED) ===
+Note: T6 allows up to k=3 missing out of N=54: 3/54 = 5.56% (> 5.00% stated in card line 92!)
+ delta k_miss   g_obs_for_나 (<)  g_obs_for_가 (>=)  Undecided width
+  0.03      0            0.4700            0.5300           0.0600
+  0.03      3            0.4388            0.5612           0.1224
+  0.05      0            0.4500            0.5500           0.1000
+  0.05      1            0.4396            0.5604           0.1208
+  0.05      2            0.4288            0.5712           0.1423
+  0.05      3            0.4176            0.5824           0.1647
+  0.08      0            0.4200            0.5800           0.1600
+  0.08      3            0.3859            0.6141           0.2282
+  0.10      0            0.4000            0.6000           0.2000
+  0.10      1            0.3887            0.6113           0.2226
+  0.10      2            0.3769            0.6231           0.2462
+  0.10      3            0.3647            0.6353           0.2706
+  0.12      0            0.3800            0.6200           0.2400
+  0.12      3            0.3435            0.6565           0.3129
+  0.15      0            0.3500            0.6500           0.3000
+  0.15      1            0.3377            0.6623           0.3245
+  0.15      2            0.3250            0.6750           0.3500
+  0.15      3            0.3118            0.6882           0.3765
+
+=== 2. Q6: COUNTEREXAMPLES BREAKING T6 (g=0 / g=1) WORST-CASE IMPUTATION ===
+  Case A (unclamped repulsive missing points, g_obs=0.58, delta=0.04, k=3):
+    Imputed g=0 -> mean=0.5478, mean-delta=0.5078 >= 0.5 (TRIGGERS '가'!)
+    True g=-0.5 -> mean=0.5200, mean-delta=0.4800 (< 0.5!)
+    True g=-1.0 -> mean=0.4922 (< 0.5 even at delta=0!)
+  Case B (missing high-g points when g_max>1, g_obs=0.41, delta=0.04, k=3):
+    Imputed g=1 -> mean=0.4428, mean+delta=0.4828 < 0.5 (TRIGGERS '나'!)
+    True g=1.5  -> mean=0.4706, mean+delta=0.5106 (>= 0.5!)
+
+=== 3. Q5: MONTE CARLO AUDIT OF DFT 8-POINT CHECK ({#6, #27} PER SWEEP) ===
+  Scenario 1 (2 OOD overbinding spikes +0.35 causing false g_max>1.1): DFT miss rate = 96.69%
+  Scenario 2 (large +-0.40 errors on 5 worst clashing sites):          DFT miss rate = 79.66%
+  Scenario 3 (N(0.05,0.10) errors across 2 sweeps): D1 pass rate=60.9%,
+    among passes: P(true |mean_err| > delta_hat)=6.8%, P(true max_err > 0.25)=92.7%
+  Scenario 4 (held noisy sd=0.12, freed accurate sd=0.03):
+    P(held kills entire card when freed has delta<=0.08) = 37.4%
+    Median pooled delta = 0.127 vs freed-only median delta = 0.032
+
+=== 4. Q5: DISPERSION (vdW) OMISSION AT WIDENED GAPS (ISRAELACHVILI d0 = 0.165 nm) ===
+  A_H=  100 zJ: W_vdw(e=0)=0.097, (1.0A)=0.038, (1.5A)=0.027, (2.0A)=0.020 J/m^2 [W_vdw(1.5)/W_vdw(0)=0.274]
+    Weak site (e=1.5A, g_PBE=0.10 -> g_D3=0.131, +0.031) | Mid site (e=1.0A, g_PBE=0.55 -> g_D3=0.521, -0.029)
+  A_H=  150 zJ: W_vdw(e=0)=0.146, (1.0A)=0.057, (1.5A)=0.040, (2.0A)=0.030 J/m^2 [W_vdw(1.5)/W_vdw(0)=0.274]
+    Weak site (e=1.5A, g_PBE=0.10 -> g_D3=0.143, +0.043) | Mid site (e=1.0A, g_PBE=0.55 -> g_D3=0.510, -0.040)
+  A_H=  200 zJ: W_vdw(e=0)=0.195, (1.0A)=0.076, (1.5A)=0.053, (2.0A)=0.040 J/m^2 [W_vdw(1.5)/W_vdw(0)=0.274]
+    Weak site (e=1.5A, g_PBE=0.10 -> g_D3=0.153, +0.053) | Mid site (e=1.0A, g_PBE=0.55 -> g_D3=0.501, -0.049)
+
+=== 5. Q6: 010_0.25.json 54-POINT GRID AUDIT (CLASHES, SPACING TRAP, SYMMETRY, QUADRATURE) ===
+  54-point grid rigid clashes (<1.5 A): at e=-0.25 A: 13/54; at e=0.00 A: 10/54
+  Positions with rigid anion gap >= 1.25 A (freed local-min trap risk, window excludes e<=0.50 A): 12/54 (22.2%)
+  Positions where 5-pt window (e_rig-0.50..+0.50) feeds rigid overlap <1.5 A into FIRE: 7/54 (13.0%, min d=1.13 A)
+  Gap percentiles on 54 grid: (0,0)=-0.32, median=0.29, p90=1.75, max=2.12 A
+  Grid symmetry check (-i, -j) inversion: max|diff|=1.9907 A, median=0.6651 A
+  Grid symmetry check (-i,  j) mirror t1: max|diff|=0.5368 A, median=0.0682 A
+  Grid symmetry check ( i, -j) mirror t2: max|diff|=1.9907 A, median=0.7980 A
+  Quadrature 6x9 [contact_gap smooth exp(-q+)                 ]: ref=0.6637, err@(0,0)=0.0050, max_err(12 shifts)=0.0063
+  Quadrature 6x9 [sharp steric wall exp(-3*q+)                ]: ref=0.4869, err@(0,0)=0.0001, max_err(12 shifts)=0.0110
+  Quadrature 6x9 [step/branch jump (q<0.5: 0.9, else 0.2)     ]: ref=0.6371, err@(0,0)=0.0094, max_err(12 shifts)=0.0353
+  Quadrature 6x9 [narrow coherent well (q<0.0: 1.0, else 0.35)]: ref=0.5469, err@(0,0)=0.0318, max_err(12 shifts)=0.0318

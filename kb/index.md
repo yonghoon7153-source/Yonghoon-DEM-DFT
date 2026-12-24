@@ -1,32 +1,32 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 881
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-24 · managed-files: 884
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 672건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 675건)
 - 2026-12-24 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-24 · `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…
+- 2026-12-24 · `kb/reviews/agy_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — agy GZ 회신 (⚑보조) — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류 · 첫 권고 = 접고 가정이라고 적기) · P0 다섯 (취성 파손이라 평균은 아래쪽 어림이 아니다 · 열린 면의 이완과 나누는 값 · 8 Å 마스크 · 저장 파일의 주기 · 간격 창과 빠진 자리) · P1 다섯 · P2 넷 · Q1–Q9 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 18 파…
 - 2026-12-24 · `kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md` — GY 처분표 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 대기 (5 절 둘) · 카드는 아직 안 고침 …
+- 2026-12-24 · `kb/reviews/claude_GZ_reconcile_dem03_gb_shift_card_2026_12_24.md` — GZ 처분표 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 대기 (5 절 하나 — 권고: 계산하지 않고 …
 - 2026-12-24 · `kb/reviews/codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` — GY 프롬프트 — Ag–C 리튬 확산 카드 (리튬이 든 탄소 면 · Li–Ag 합금 면 · 맞닿은 틈 × 리튬화 세 상태) — 재는 양이 맞나 · 이 모형으로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글) · 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 …
 - 2026-12-24 · `kb/reviews/codex_GY_reply_agc_li_diffusion_card_2026_12_24.md` — Codex GY 회신 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 넷 (운반자를 Q 로 골라 E_m 까지 정함 · 호스트와 이어짐의 정의 · 작은 셀 보정 옮기기 · Maxwell 값을 위쪽 한계로 읽음) · P1 다섯 · P2 둘 · Q1–Q10 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 13 파…
-- 2026-12-24 · `kb/reviews/codex_GZ_prompt_dem03_gb_shift_card_2026_12_24.md` — GZ 프롬프트 — DEM 요청문 03 · 입계 010 의 면내 어긋남 카드 (초안 개정 1) — 재는 양이 맞나 · 자리 평균과 두 훑기로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글) · 보낼 준비됨 (12-24) — 기준 커밋 b5fa5d8a6 · 두 곳…
+- 2026-12-24 · `kb/reviews/codex_GZ_prompt_dem03_gb_shift_card_2026_12_24.md` — GZ 프롬프트 — DEM 요청문 03 · 입계 010 의 면내 어긋남 카드 (초안 개정 1) — 재는 양이 맞나 · 자리 평균과 두 훑기로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글) · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 → 사용자…
+- 2026-12-24 · `kb/reviews/codex_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — Codex GZ 회신 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류) · P0 다섯 (한 접촉에 어긋남이 고루 들지 않는다 · 자리마다 고른 간격 · 나누는 기준 · 평균 에너지와 파손 강도 · δ 와 빠진 자리) · P1 다섯 · P2 둘 · Q1–Q9 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 15 파…
 - 2026-12-24 · `kb/projects/agc_li_diffusion_track_2026_12_23.md` — Ag–C 리튬 확산 (태영) — 리튬이 든 탄소와 Li–Ag 합금 곁에서 Li 가 움직이는 길 (2026-12-23 개설) · 계획 · 카드 초안 (proposed) · 반박 GY: 두 회신 다 …
 - 2026-12-24 · `kb/projects/lab_wsl_shrink_dem_instructions_2026_12_23.md` — lab WSL 줄이기 — DEM 세션에 주는 지시서 (남길 것 · 확인 줄 · 차례 · 압축 · 되돌림 프롬프트) · ✅ 끝남 (2026-12-24 · Windows 파일 524.5 → …
 - 2026-12-24 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
 - 2026-12-24 · `kb/projects/li2s_stage0_s067_kgy_blocks_2026_12_23.md` — Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · E1 기준상 이완 → 이긴 상만 DFT vc-relax · 시작 · watch · 올리기) · ⏸ S0-6 (UMA) 끝 · 12-24 09:06 고르기에서 멈춤 …
 - 2026-12-24 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
-- 2026-12-24 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 초안) · 훑기 도구 · 초안 — 1 단계가 끝났다 (12-24) · 기계 넷 · 상한 2 주…
+- 2026-12-24 · `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …
 - 2026-12-23 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 - 2026-12-23 · `kb/reviews/agy_GV_reply_dem03_narrowed_contract_2026_12_22.md` — agy GV 회신 (⚑보조) — DEM 요청문 03 회수 · push 블록 좁힌 계약 재확인 (1957613ef) — 전송 조건부 GO · 새 회수 조건부 GO · θ §5 NO-GO (고치면 GO) · P0 0 · P1 2 (2 단계 글자 검사의 IPv6 두 꼴 · θ §5 의 원격 대조) · P2 6 · P3 7 · 수령 2026-12-23 (사용자 붙여 넣음 · 전체 회신서 + 증거…
 - 2026-12-23 · `kb/reviews/claude_GV_reconcile_dem03_narrowed_contract_2026_12_23.md` — GV 처분표 — DEM 요청문 03 회수 · push · θ 판정 블록 (좁힌 계약) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 블록 합침 (두 회신의 조건 다 넣음 · 전수 시험…
 - 2026-12-23 · `kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md` — GX 처분표 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) · Codex (조건부 GO) · agy (⚑보조 · NO-GO · 지금 닫기) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 사용자 답 12-23 = 다 권고대로 (6 절) · 논문…
 - 2026-12-23 · `kb/projects/dem_req03_gbrlx010r2_submit_2026_12_23.md` — DEM 03 2 단계 gbrlx010r2 — 010 을 멈춘 구조에서 한 번 더 잇는 잡 · 110 뒤에 걸기 · 2026-12-23 · 붙일 수 있는 판 — 가짜 HOME 시험 70/70 · 변이 49/4…
-- 2026-12-23 · `kb/projects/dem_req03_stage2_fetch_block_v2_2026_12_15.md` — DEM 03 2 단계 회수 블록 v2 — 현행 실행기 잡 (gbrlx111 · gbrlx110 · gbrlx010r1 · gbrlx010r2) · 가리기 전 결속 확인 + 가린 회수 증명 · 2026-12-15 · 붙일 수 있는 판 (12-23 저녁 · gbrlx010r2 를 더함 …
-- 2026-12-23 · `kb/projects/dem_req03_stress_jobs_2026_12_23.md` — DEM 03 남은 응력 계산 (카드 R4) 셋 — 110 바로 뒤에 돌리고 010r2 는 그 뒤로 · 2026-12-23 · 냈다 (12-23 21:04 · 436859 · 436860 · 43…
-- 2026-12-23 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · ✅ 끝난 문서 — V1 은 12-23 에 회수 · 판정이 끝났고 (통…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -216,7 +216,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (478)
+## reviews/ (481)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-24 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -250,6 +250,7 @@
 - `kb/reviews/agy_GW_reply_space_htcs_card_2026_12_22.md` — agy GW 회신 (⚑보조) — 우주 HTCS 1호 카드 (녹는 에너지 ⑧ · cd0a03148) — NO-GO · P0 11 (섞임 열이 호스트 Li 를 얼려 둠 · 두 변수 지름길이 시험을 통과 · 두 배 셀과 호스트 항 · 자리별 실패 규칙 · 경쟁상 LP · 되풀이 시험의 빈틈 · W · Al 라벨 · 후보 규칙 · 4 단 시점 · 속도 시험이 대조를 먼저 봄 · '사용자에게 묻는다' 출구) · P1 10 · P2 6 · Q1–Q13  (2026-12-22 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신서 + 증거…)
 - `kb/reviews/agy_GX_reply_space_htcs_card_rev2_2026_12_22.md` — agy GX 회신 (⚑보조) — 우주 HTCS 1호 카드 개정 2 (3b889b39f) — NO-GO · 지금 닫기 권고 · P0 4 (라벨과 실험 조건의 섞임 · 등급 기준의 한쪽만 고침 · 경쟁상 규칙 · 되풀이 시험의 최댓값) · P1 7 · P2 5 · Q1–Q9  (2026-12-22 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신서 + 증거…)
 - `kb/reviews/agy_GY_reply_agc_li_diffusion_card_2026_12_24.md` — agy GY 회신 (⚑보조) — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 여덟 (확장할 도구 · 메모리 기준 셀 · 작은 셀 보정과 (111) 면의 조성 · 셀 종횡비 · E_perc 의 이어짐 · 중간 상태의 전위 창 · 분산 없는 PBE 를 거부권으로 쓴 규칙 · 0 단계 대조의 설정) · P1 여섯 · P2 넷 · Q1–Q10  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 17 파…)
+- `kb/reviews/agy_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — agy GZ 회신 (⚑보조) — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류 · 첫 권고 = 접고 가정이라고 적기) · P0 다섯 (취성 파손이라 평균은 아래쪽 어림이 아니다 · 열린 면의 이완과 나누는 값 · 8 Å 마스크 · 저장 파일의 주기 · 간격 창과 빠진 자리) · P1 다섯 · P2 넷 · Q1–Q9  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 18 파…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)
@@ -307,6 +308,7 @@
 - `kb/reviews/claude_GW_reconcile_space_htcs_card_2026_12_22.md` — GW 처분표 — 우주 HTCS 1호 카드 (녹는 에너지 ⑧ · cd0a03148) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-22 · 닫음 — 대조 끝 · 사용자 답 12-22 (여덟 칸 다 권고대로) …)
 - `kb/reviews/claude_GX_reconcile_space_htcs_card_rev2_2026_12_22.md` — GX 처분표 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) · Codex (조건부 GO) · agy (⚑보조 · NO-GO · 지금 닫기) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-23 · 대조 끝 · 사용자 답 12-23 = 다 권고대로 (6 절) · 논문…)
 - `kb/reviews/claude_GY_reconcile_agc_li_diffusion_card_2026_12_24.md` — GY 처분표 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-24 · 대조 끝 · 사용자 답 대기 (5 절 둘) · 카드는 아직 안 고침 …)
+- `kb/reviews/claude_GZ_reconcile_dem03_gb_shift_card_2026_12_24.md` — GZ 처분표 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-24 · 대조 끝 · 사용자 답 대기 (5 절 하나 — 권고: 계산하지 않고 …)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
@@ -594,7 +596,8 @@
 - `kb/reviews/codex_GX_reply_space_htcs_card_rev2_2026_12_22.md` — Codex GX 회신 — 우주 HTCS 1호 카드 개정 2 (3b889b39f) — 조건부 GO (라벨 · 결측 규칙을 고친 뒤 비준) · P0 1 (라벨을 한 잣대로 안 읽음 — Ca 미정 · Ga 저함량 쪽 · Al 근거) · P1 2 (대조 한 자리 결측이 다른 등급을 바꿈 · 미실행과 실패와 비유한값을 안 가름) · P2 2 · Q1–Q9  (2026-12-22 · 수령 2026-12-22 (사용자 붙여 넣음 · 전체 회신 + 증거 …)
 - `kb/reviews/codex_GY_prompt_agc_li_diffusion_card_2026_12_23.md` — GY 프롬프트 — Ag–C 리튬 확산 카드 (리튬이 든 탄소 면 · Li–Ag 합금 면 · 맞닿은 틈 × 리튬화 세 상태) — 재는 양이 맞나 · 이 모형으로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-24 · 두 곳에 보냄 (사용자 12-24) · 두 회신 다 12-24 (둘 …)
 - `kb/reviews/codex_GY_reply_agc_li_diffusion_card_2026_12_24.md` — Codex GY 회신 — Ag–C 리튬 확산 카드 초안 (bd1c70d1c) — NO-GO (비준 보류) · P0 넷 (운반자를 Q 로 골라 E_m 까지 정함 · 호스트와 이어짐의 정의 · 작은 셀 보정 옮기기 · Maxwell 값을 위쪽 한계로 읽음) · P1 다섯 · P2 둘 · Q1–Q10  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 13 파…)
-- `kb/reviews/codex_GZ_prompt_dem03_gb_shift_card_2026_12_24.md` — GZ 프롬프트 — DEM 요청문 03 · 입계 010 의 면내 어긋남 카드 (초안 개정 1) — 재는 양이 맞나 · 자리 평균과 두 훑기로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-24 · 보낼 준비됨 (12-24) — 기준 커밋 b5fa5d8a6 · 두 곳…)
+- `kb/reviews/codex_GZ_prompt_dem03_gb_shift_card_2026_12_24.md` — GZ 프롬프트 — DEM 요청문 03 · 입계 010 의 면내 어긋남 카드 (초안 개정 1) — 재는 양이 맞나 · 자리 평균과 두 훑기로 그 문장을 쓸 수 있나 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-24 · 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 → 사용자…)
+- `kb/reviews/codex_GZ_reply_dem03_gb_shift_card_2026_12_24.md` — Codex GZ 회신 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) — NO-GO (비준 보류) · P0 다섯 (한 접촉에 어긋남이 고루 들지 않는다 · 자리마다 고른 간격 · 나누는 기준 · 평균 에너지와 파손 강도 · δ 와 빠진 자리) · P1 다섯 · P2 둘 · Q1–Q9  (2026-12-24 · 수령 2026-12-24 (사용자 붙여 넣음 · 증거 ZIP 15 파…)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)
@@ -827,7 +830,7 @@
 - `kb/projects/zn_step0_gabia_block_2026_12_23.md` — Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계 · watch · 멈췄을 때)  (2026-12-23 · ⏸ 예비 — 12-23 에 hit2 로 옮겼다 (kb/projects…)
 - `kb/projects/zn_step0_hit2_block_2026_12_23.md` — Zn 배터리 첫 점검 — hit2 CPU ORCA 한 줄 (ORCA 옮기기 · 0 · 1 단계 · watch · 멈췄을 때)  (2026-12-23 · ⏩ 12-23 19:08 에 세우고 결과를 올림 (9a52db1e0)…)
 - `kb/projects/zn_step0_kgy_block_2026_12_23.md` — Zn 배터리 ORCA 를 kgy 의 CPU 에서 — 점검 한 줄 · 이어 돌리는 한 줄  (2026-12-23 · 점검 줄은 언제든 붙여도 된다 (검사용 · ≈ 2 분) · 이어 돌리…)
-- `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 초안) · 훑기 도구  (2026-12-24 · 초안 — 1 단계가 끝났다 (12-24) · 기계 넷 · 상한 2 주…)
+- `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` — Zn 배터리 2–6 단계 — 시간 견적 · 줄인 차례 (카드 개정 1 · 비준 12-24) · 훑기 도구  (2026-12-24 · ✅ 사용자 비준 12-24 (2 단계 열기 · 개정 1 · 기계 넷 …)
 
 ## questions/ (12)
 - `kb/questions/coating_lineage_sibling_conflicts_2026_09_13.md` — 코팅 계보 #6·#7·#8 digest 가 서로 다른 말을 하는 세 자리 — 우리 값이 문헌의 어느 양인가 [open]  (2026-09-13 · open)

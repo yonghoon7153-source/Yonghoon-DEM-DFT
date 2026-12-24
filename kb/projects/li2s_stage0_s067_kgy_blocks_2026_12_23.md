@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — kgy S0-6 · S0-7 (UMA 역방향 힘 · 
 date: 2026-12-23
 updated: 2026-12-24
 tags: [li2s-cathode, li2s-doping, stage0, s0-6, s0-7, paste-blocks, kgy, uma, qe, gpu, vc-relax, e1, g0]
-status: ⏸ S0-6 (UMA) 끝 · 12-24 09:06 고르기에서 멈춤 (벌어진 요오드 상이 이김 · DFT 0 시간 · 기록 올라옴) → 부피 규칙 (D-2026-12-24-li2s-stage0-volume-guard) 을 넣어 이어 도는 줄 준비됨 · 이 결정이 원장에 비준돼 있어야 시작해요 · 봉인 0ddb3b2d… · 계획 e41be446… 그대로 · 상한 vc-relax 10 GPU-h · ⏭ 비준 뒤 사용자가 kgy 에 시작 줄 한 번 (고르기 → vc-relax 넷)
+status: ⏸ S0-6 (UMA) 끝 · 12-24 09:06 고르기에서 멈춤 (벌어진 요오드 상이 이김 · DFT 0 시간 · 기록 올라옴) → ✅ 부피 규칙 사용자 비준 12-24 (D-2026-12-24-li2s-stage0-volume-guard · 원장에 비준돼 있어야 시작해요) · 봉인 0ddb3b2d… · 계획 e41be446… 그대로 · 상한 vc-relax 10 GPU-h · ⏭ 사용자가 kgy 에 시작 줄 한 번 (고르기 → vc-relax 넷)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -60,7 +60,7 @@ UMA 155 과제는 kgy 에서 3 분쯤 걸렸어요 (실측 · 12-24). vc-relax �
 
 **왜 그랬나.** 요오드 상 하나 (I__mp-639751) 가 원인이에요. 단위셀에 원자가 하나뿐인 구조인데, UMA 로 셀까지 풀자 요오드 줄끼리 4.2 Å 에서 6.5 Å 로 벌어져 부피가 MP 값의 2.38 배가 됐어요 (줄 안의 I–I 는 2.9 → 3.0 Å 로 거의 그대로예요). UMA 는 이 벌어진 구조의 에너지를 아주 낮게 내서, 요오드가 LiI 대신 이겨 버렸어요.
 
-**규칙** (`D-2026-12-24-li2s-stage0-volume-guard`). UMA 로 이완한 뒤 부피가 MP 부피의 1/1.5–1.5 배를 벗어난 상은 MP 구조를 잃은 것으로 보고 분해 후보에서 빼요.
+**규칙** (`D-2026-12-24-li2s-stage0-volume-guard` · 사용자 비준 12-24 *'li2S 관련해서는 권고대로 해주고'*). UMA 로 이완한 뒤 부피가 MP 부피의 1/1.5–1.5 배를 벗어난 상은 MP 구조를 잃은 것으로 보고 분해 후보에서 빼요.
 - 뺀 상은 이름과 부피 비를 고르기 화면 · `pick.json` · 판정 줄에 남겨요.
 - 기준인 반형석 Li₂S 가 벗어나면 빼지 않고 멈춰요.
 - 미수렴 상도 부피가 벗어났으면 빼요. 부피가 멀쩡하면 위의 미수렴 규칙 (20 meV/원자 낮춰 다시 풀기) 그대로예요.

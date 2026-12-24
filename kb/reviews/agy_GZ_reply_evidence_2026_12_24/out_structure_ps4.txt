@@ -1,0 +1,242 @@
+=== 1. LATTICE & REDUCED IN-PLANE BASIS ===
+M (rows = a, b, c, Angstrom):
+  a = [  12.275469000,    0.000000000,    0.000000000]  |.| = 12.275469000
+  b = [  -4.032337000,    5.852240000,    0.000000000]  |.| = 7.106930047
+  c = [   0.000000000,    0.000000000,   44.317029740]  |.| = 44.317029740
+Angles (deg): alpha(b,c)=90.000000, beta(a,c)=90.000000, gamma(a,b)=124.567795
+Off-z / tilt terms: M[0,2]=0.000e+00, M[1,2]=0.000e+00, M[2,0]=0.000e+00, M[2,1]=0.000e+00
+Area |a x b| = 71.838991 A^2, det(M[:2,:2]) = 71.838991, Volume = 3183.690687 A^3
+N_atoms = 156, composition = Li:72, P:12, S:60, Cl:12
+max |xyz - abc@M| = 1.776e-15 A
+abc ranges: a=[0.028269, 0.980188], b=[0.001917, 0.997017], c=[0.006540, 0.993522]
+t1 = b     = [-4.032337000, 5.852240000], |t1| = 7.106930 A
+t2 = a + b = [8.243132000, 5.852240000], |t2| = 10.109300 A
+det(U) = -1 (unimodular=True), angle(t1,t2) = 89.194817 deg, |t1 x t2| = 71.838991 A^2
+Shortest nonzero 2D lattice vectors (|v|, i, j):
+  |v| = 7.106930 A  (+0*a -1*b)
+  |v| = 7.106930 A  (+0*a +1*b)
+  |v| = 10.109300 A  (-1*a -1*b)
+  |v| = 10.109300 A  (+1*a +1*b)
+  |v| = 12.275469 A  (-1*a +0*b)
+  |v| = 12.275469 A  (+1*a +0*b)
+  |v| = 12.438876 A  (-1*a -2*b)
+  |v| = 12.438876 A  (+1*a +2*b)
+
+=== 2. Z-COORDINATE DISTRIBUTION & GRAIN BOUNDARY PLANES ===
+c = 44.317029740 A, c/2 = 22.158514870 A
+z_min = 0.289822 A (atom 5 Li)
+z_max = 44.029955 A (atom 66 Li), c - z_max = 0.287075 A
+Atoms with z < 0: 0, z >= c: 0
+Edge vacuum-free z-gap across z=0/c: z_min + (c - z_max) = 0.576896 A
+Top 12 largest inter-atomic z-gaps (all species):
+  dz=1.3267 A  [16.5728 (S #111) -> 17.8994 (Li# 28)]  mid=17.2361 A
+  dz=1.3211 A  [ 4.2824 (Li#  3) ->  5.6036 (S # 90)]  mid= 4.9430 A
+  dz=1.3101 A  [38.7130 (S #141) -> 40.0231 (Li# 60)]  mid=39.3680 A
+  dz=1.2880 A  [26.4486 (Li# 39) -> 27.7367 (S #120)]  mid=27.0927 A
+  dz=1.2430 A  [28.1753 (Cl#151) -> 29.4183 (Li# 53)]  mid=28.7968 A
+  dz=1.2284 A  [14.9331 (Li# 18) -> 16.1616 (Cl#148)]  mid=15.5474 A
+  dz=1.2257 A  [37.0882 (Li# 54) -> 38.3139 (Cl#154)]  mid=37.7011 A
+  dz=1.2250 A  [ 6.0209 (Cl#145) ->  7.2459 (Li# 17)]  mid= 6.6334 A
+  dz=1.1199 A  [ 1.0952 (Li#  1) ->  2.2151 (Li# 10)]  mid= 1.6552 A
+  dz=1.1154 A  [19.9633 (Li# 35) -> 21.0787 (Li# 26)]  mid=20.5210 A
+  dz=1.1013 A  [42.1046 (Li# 71) -> 43.2058 (Li# 62)]  mid=42.6552 A
+  dz=1.0892 A  [23.2706 (Li# 37) -> 24.3598 (Li# 46)]  mid=23.8152 A
+
+All 12 P atoms sorted by z:
+  P# 73: z=  2.3526 A (frac_z=0.05309), xy=(  9.736,   2.699)
+  P# 72: z=  5.7045 A (frac_z=0.12872), xy=(  3.720,   2.364)
+  P# 75: z=  9.3799 A (frac_z=0.21166), xy=(  9.687,   2.381)
+  P# 74: z= 12.7746 A (frac_z=0.28826), xy=(  3.539,   2.381)
+  P# 77: z= 16.4716 A (frac_z=0.37168), xy=(  9.823,   2.379)
+  P# 76: z= 19.8046 A (frac_z=0.44688), xy=(  3.580,   2.708)
+  P# 79: z= 24.5063 A (frac_z=0.55298), xy=(  0.608,   5.030)
+  P# 78: z= 27.8447 A (frac_z=0.62831), xy=(  6.620,   5.371)
+  P# 81: z= 31.5281 A (frac_z=0.71142), xy=(  0.599,   5.388)
+  P# 80: z= 34.9323 A (frac_z=0.78824), xy=(  6.736,   5.388)
+  P# 83: z= 38.6187 A (frac_z=0.87142), xy=(  0.457,   5.384)
+  P# 82: z= 41.9703 A (frac_z=0.94705), xy=(  6.731,   5.034)
+
+All 12 Cl atoms sorted by z:
+  Cl#144: z=  2.4073 A (frac_z=0.05432)
+  Cl#145: z=  6.0209 A (frac_z=0.13586)
+  Cl#146: z=  9.0789 A (frac_z=0.20486)
+  Cl#147: z= 13.0910 A (frac_z=0.29539)
+  Cl#148: z= 16.1616 A (frac_z=0.36468)
+  Cl#149: z= 19.7767 A (frac_z=0.44625)
+  Cl#150: z= 24.5597 A (frac_z=0.55418)
+  Cl#151: z= 28.1753 A (frac_z=0.63577)
+  Cl#152: z= 31.1942 A (frac_z=0.70389)
+  Cl#153: z= 35.2424 A (frac_z=0.79523)
+  Cl#154: z= 38.3139 A (frac_z=0.86454)
+  Cl#155: z= 41.9112 A (frac_z=0.94571)
+
+Species counts in 2 A z-bins:
+  [ 0,  2): n= 3 | Li: 2 P: 0 S: 1 Cl: 0 | q_formal= +0
+  [ 2,  4): n=10 | Li: 4 P: 1 S: 4 Cl: 1 | q_formal= +0
+  [ 4,  6): n= 9 | Li: 4 P: 1 S: 4 Cl: 0 | q_formal= +1
+  [ 6,  8): n= 7 | Li: 4 P: 0 S: 2 Cl: 1 | q_formal= -1
+  [ 8, 10): n= 7 | Li: 2 P: 1 S: 3 Cl: 1 | q_formal= +0
+  [10, 12): n= 6 | Li: 4 P: 0 S: 2 Cl: 0 | q_formal= +0
+  [12, 14): n= 7 | Li: 2 P: 1 S: 3 Cl: 1 | q_formal= +0
+  [14, 16): n= 6 | Li: 4 P: 0 S: 2 Cl: 0 | q_formal= +0
+  [16, 18): n= 9 | Li: 4 P: 1 S: 3 Cl: 1 | q_formal= +2
+  [18, 20): n=11 | Li: 4 P: 1 S: 5 Cl: 1 | q_formal= -2
+  [20, 22): n= 3 | Li: 2 P: 0 S: 1 Cl: 0 | q_formal= +0
+  [22, 24): n= 3 | Li: 2 P: 0 S: 1 Cl: 0 | q_formal= +0
+  [24, 26): n= 8 | Li: 3 P: 1 S: 3 Cl: 1 | q_formal= +1
+  [26, 28): n= 9 | Li: 4 P: 1 S: 4 Cl: 0 | q_formal= +1
+  [28, 30): n= 8 | Li: 4 P: 0 S: 3 Cl: 1 | q_formal= -3
+  [30, 32): n= 8 | Li: 3 P: 1 S: 3 Cl: 1 | q_formal= +1
+  [32, 34): n= 6 | Li: 4 P: 0 S: 2 Cl: 0 | q_formal= +0
+  [34, 36): n= 7 | Li: 2 P: 1 S: 3 Cl: 1 | q_formal= +0
+  [36, 38): n= 6 | Li: 4 P: 0 S: 2 Cl: 0 | q_formal= +0
+  [38, 40): n= 7 | Li: 2 P: 1 S: 3 Cl: 1 | q_formal= +0
+  [40, 42): n=10 | Li: 5 P: 1 S: 3 Cl: 1 | q_formal= +3
+  [42, 44): n= 5 | Li: 2 P: 0 S: 3 Cl: 0 | q_formal= -4
+  [44, 46): n= 1 | Li: 1 P: 0 S: 0 Cl: 0 | q_formal= +1
+
+=== 3. PS4 TETRAHEDRA INTEGRITY, GB CROSSINGS & 8-A MASK SLICING ===
+Total P atoms: 12, unique S bonded (<2.3 A): 48, free S2-: 12
+All 48 P-S bond lengths: min=1.9989 A, max=2.0956 A; min 5th-nearest S = 4.1773 A
+Any PS4 crossing edge GB (z=0/c)? False
+Any PS4 crossing mid GB (z=c/2)?  False
+Number of PS4 tetrahedra SLICED by 8 A mask: 2 / 12
+
+Detailed table of all 12 PS4 tetrahedra (sorted by z_P):
+  P# 73 z= 2.3526 (FREE) span=[ 0.6409,  3.9725] | ALL_FREED
+      S# 91 z= 2.2518 (FREE) d(P-S)=1.9997 A  shift_z=+0
+      S# 93 z= 2.4852 (FREE) d(P-S)=2.0647 A  shift_z=+0
+      S# 85 z= 0.6409 (FREE) d(P-S)=2.0828 A  shift_z=+0
+      S# 84 z= 3.9725 (FREE) d(P-S)=2.0944 A  shift_z=+0
+  P# 72 z= 5.7045 (FREE) span=[ 4.0939,  7.3973] | ALL_FREED
+      S# 90 z= 5.6036 (FREE) d(P-S)=2.0085 A  shift_z=+0
+      S# 92 z= 5.7020 (FREE) d(P-S)=2.0771 A  shift_z=+0
+      S# 86 z= 7.3973 (FREE) d(P-S)=2.0802 A  shift_z=+0
+      S# 87 z= 4.0939 (FREE) d(P-S)=2.0840 A  shift_z=+0
+  P# 75 z= 9.3799 (LAT ) span=[ 7.6554, 10.9794] | SPLIT_8A(1/5 freed)
+      S#101 z= 9.4460 (LAT ) d(P-S)=2.0318 A  shift_z=+0
+      S# 95 z= 7.6554 (FREE) d(P-S)=2.0629 A  shift_z=+0
+      S# 94 z=10.9794 (LAT ) d(P-S)=2.0686 A  shift_z=+0
+      S#103 z= 9.4584 (LAT ) d(P-S)=2.0749 A  shift_z=+0
+  P# 74 z=12.7746 (LAT ) span=[11.1653, 14.4882] | ALL_LATERAL
+      S#100 z=12.7076 (LAT ) d(P-S)=2.0319 A  shift_z=+0
+      S# 96 z=14.4882 (LAT ) d(P-S)=2.0626 A  shift_z=+0
+      S# 97 z=11.1653 (LAT ) d(P-S)=2.0677 A  shift_z=+0
+      S#102 z=12.6997 (LAT ) d(P-S)=2.0742 A  shift_z=+0
+  P# 77 z=16.4716 (LAT ) span=[14.7841, 18.0861] | ALL_LATERAL
+      S#111 z=16.5728 (LAT ) d(P-S)=2.0105 A  shift_z=+0
+      S#113 z=16.4760 (LAT ) d(P-S)=2.0759 A  shift_z=+0
+      S#105 z=14.7841 (LAT ) d(P-S)=2.0800 A  shift_z=+0
+      S#104 z=18.0861 (LAT ) d(P-S)=2.0833 A  shift_z=+0
+  P# 76 z=19.8046 (LAT ) span=[18.1881, 21.5193] | ALL_LATERAL
+      S#110 z=19.8950 (LAT ) d(P-S)=2.0001 A  shift_z=+0
+      S#112 z=19.6894 (LAT ) d(P-S)=2.0638 A  shift_z=+0
+      S#106 z=21.5193 (LAT ) d(P-S)=2.0833 A  shift_z=+0
+      S#107 z=18.1881 (LAT ) d(P-S)=2.0944 A  shift_z=+0
+  P# 79 z=24.5063 (LAT ) span=[22.7979, 26.1304] | ALL_LATERAL
+      S#121 z=24.4099 (LAT ) d(P-S)=1.9998 A  shift_z=+0
+      S#123 z=24.6352 (LAT ) d(P-S)=2.0641 A  shift_z=+0
+      S#115 z=22.7979 (LAT ) d(P-S)=2.0813 A  shift_z=+0
+      S#114 z=26.1304 (LAT ) d(P-S)=2.0950 A  shift_z=+0
+  P# 78 z=27.8447 (LAT ) span=[26.2259, 29.5287] | ALL_LATERAL
+      S#120 z=27.7367 (LAT ) d(P-S)=2.0087 A  shift_z=+0
+      S#122 z=27.8652 (LAT ) d(P-S)=2.0777 A  shift_z=+0
+      S#116 z=29.5287 (LAT ) d(P-S)=2.0803 A  shift_z=+0
+      S#117 z=26.2259 (LAT ) d(P-S)=2.0828 A  shift_z=+0
+  P# 81 z=31.5281 (LAT ) span=[29.8210, 33.1474] | ALL_LATERAL
+      S#131 z=31.5622 (LAT ) d(P-S)=2.0311 A  shift_z=+0
+      S#125 z=29.8210 (LAT ) d(P-S)=2.0631 A  shift_z=+0
+      S#124 z=33.1474 (LAT ) d(P-S)=2.0694 A  shift_z=+0
+      S#133 z=31.6131 (LAT ) d(P-S)=2.0729 A  shift_z=+0
+  P# 80 z=34.9323 (LAT ) span=[33.3295, 36.6478] | SPLIT_8A(1/5 freed)
+      S#130 z=34.8609 (LAT ) d(P-S)=2.0319 A  shift_z=+0
+      S#126 z=36.6478 (FREE) d(P-S)=2.0623 A  shift_z=+0
+      S#127 z=33.3295 (LAT ) d(P-S)=2.0684 A  shift_z=+0
+      S#132 z=34.8710 (LAT ) d(P-S)=2.0752 A  shift_z=+0
+  P# 83 z=38.6187 (FREE) span=[36.9376, 40.2371] | ALL_FREED
+      S#141 z=38.7130 (FREE) d(P-S)=2.0092 A  shift_z=+0
+      S#143 z=38.6057 (FREE) d(P-S)=2.0772 A  shift_z=+0
+      S#135 z=36.9376 (FREE) d(P-S)=2.0809 A  shift_z=+0
+      S#134 z=40.2371 (FREE) d(P-S)=2.0829 A  shift_z=+0
+  P# 82 z=41.9703 (FREE) span=[40.3451, 43.6773] | ALL_FREED
+      S#140 z=42.0790 (FREE) d(P-S)=1.9989 A  shift_z=+0
+      S#142 z=41.8326 (FREE) d(P-S)=2.0643 A  shift_z=+0
+      S#136 z=43.6773 (FREE) d(P-S)=2.0824 A  shift_z=+0
+      S#137 z=40.3451 (FREE) d(P-S)=2.0956 A  shift_z=+0
+
+PS4 splitting vs cutoff radius R_cut (z < R or z > c - R):
+  R= 4.0 A: n_freed= 26 (bot=13 q= +0, top=13 q= +0), split_PS4=0, buffer_to_c/2=18.16 A
+  R= 4.5 A: n_freed= 32 (bot=16 q= +0, top=16 q= +0), split_PS4=2, buffer_to_c/2=17.66 A
+  R= 5.0 A: n_freed= 32 (bot=16 q= +0, top=16 q= +0), split_PS4=2, buffer_to_c/2=17.16 A
+  R= 5.5 A: n_freed= 32 (bot=16 q= +0, top=16 q= +0), split_PS4=2, buffer_to_c/2=16.66 A
+  R= 6.0 A: n_freed= 44 (bot=22 q= +1, top=22 q= +1), split_PS4=2, buffer_to_c/2=16.16 A
+  R= 6.5 A: n_freed= 46 (bot=23 q= +0, top=23 q= +0), split_PS4=2, buffer_to_c/2=15.66 A
+  R= 7.0 A: n_freed= 46 (bot=23 q= +0, top=23 q= +0), split_PS4=2, buffer_to_c/2=15.16 A
+  R= 7.5 A: n_freed= 52 (bot=26 q= +0, top=26 q= +0), split_PS4=0, buffer_to_c/2=14.66 A
+  R= 8.0 A: n_freed= 58 (bot=29 q= +0, top=29 q= +0), split_PS4=2, buffer_to_c/2=14.16 A
+  R= 8.5 A: n_freed= 58 (bot=29 q= +0, top=29 q= +0), split_PS4=2, buffer_to_c/2=13.66 A
+  R= 9.0 A: n_freed= 60 (bot=30 q= +1, top=30 q= +1), split_PS4=2, buffer_to_c/2=13.16 A
+  R= 9.5 A: n_freed= 71 (bot=35 q= -1, top=36 q= +0), split_PS4=2, buffer_to_c/2=12.66 A
+  R=10.0 A: n_freed= 72 (bot=36 q= +0, top=36 q= +0), split_PS4=2, buffer_to_c/2=12.16 A
+  R=10.5 A: n_freed= 74 (bot=37 q= +1, top=37 q= +1), split_PS4=2, buffer_to_c/2=11.66 A
+  R=11.0 A: n_freed= 78 (bot=39 q= +0, top=39 q= +0), split_PS4=0, buffer_to_c/2=11.16 A
+  R=11.5 A: n_freed= 82 (bot=41 q= -1, top=41 q= -1), split_PS4=2, buffer_to_c/2=10.66 A
+  R=12.0 A: n_freed= 84 (bot=42 q= +0, top=42 q= +0), split_PS4=2, buffer_to_c/2=10.16 A
+
+=== 4. STOICHIOMETRY, FORMAL CHARGE & POLARITY ===
+  Full cell                     : N=156 | Li=72 P=12 S=60 (tet=48, free=12) Cl=12 | Q_formal= +0 | z=[ 0.290, 44.030]
+  Bottom freed (z < 8)          : N= 29 | Li=14 P= 2 S=11 (tet= 9, free= 2) Cl= 2 | Q_formal= +0 | z=[ 0.290,  7.934]
+  Top freed (z > c-8)           : N= 29 | Li=14 P= 2 S=11 (tet= 9, free= 2) Cl= 2 | Q_formal= +0 | z=[36.369, 44.030]
+  Union freed (58 atoms)        : N= 58 | Li=28 P= 4 S=22 (tet=18, free= 4) Cl= 4 | Q_formal= +0 | z=[ 0.290, 44.030]
+  Middle lateral (8 <= z <= c-8): N= 98 | Li=44 P= 8 S=38 (tet=30, free= 8) Cl= 8 | Q_formal= +0 | z=[ 8.705, 35.516]
+  Lower half (z < c/2)          : N= 78 | Li=36 P= 6 S=30 (tet=24, free= 6) Cl= 6 | Q_formal= +0 | z=[ 0.290, 21.888]
+  Upper half (z >= c/2)         : N= 78 | Li=36 P= 6 S=30 (tet=24, free= 6) Cl= 6 | Q_formal= +0 | z=[22.434, 44.030]
+
+Total formal charge Q = 0.0 e
+Open-slab formal dipole p_z = sum q_i (z_i - c/2) = -0.008207 e*A
+  (= -0.000114 e/A; vacuum potential step = -0.0021 V)
+Lower-half (z < c/2) formal charge = +0.0 e, local dipole = +0.0013 e*A
+Upper-half (z >= c/2) formal charge = +0.0 e, local dipole = -0.0095 e*A
+
+Buffer thickness between 8 A boundary and z=c/2 (22.1585 A):
+  z=8.0 to c/2:       14.1585 A
+  c/2 to z=c-8.0:     14.1585 A
+  Lateral z range:    [8.7048, 35.5158] A (span 26.8110 A)
+  Atoms within 3 A of z=c/2 (22.159 A):
+    S #112: z= 19.6894 (dz from c/2 = -2.4691 A)
+    Cl#149: z= 19.7767 (dz from c/2 = -2.3818 A)
+    P # 76: z= 19.8046 (dz from c/2 = -2.3539 A)
+    S #110: z= 19.8950 (dz from c/2 = -2.2635 A)
+    S #109: z= 19.9337 (dz from c/2 = -2.2248 A)
+    Li# 35: z= 19.9633 (dz from c/2 = -2.1952 A)
+    Li# 26: z= 21.0787 (dz from c/2 = -1.0798 A)
+    S #106: z= 21.5193 (dz from c/2 = -0.6392 A)
+    Li# 30: z= 21.8879 (dz from c/2 = -0.2706 A)
+    Li# 41: z= 22.4338 (dz from c/2 = +0.2753 A)
+    S #115: z= 22.7979 (dz from c/2 = +0.6394 A)
+    Li# 37: z= 23.2706 (dz from c/2 = +1.1121 A)
+    Li# 46: z= 24.3598 (dz from c/2 = +2.2013 A)
+    S #118: z= 24.4053 (dz from c/2 = +2.2468 A)
+    S #121: z= 24.4099 (dz from c/2 = +2.2514 A)
+    P # 79: z= 24.5063 (dz from c/2 = +2.3478 A)
+    Cl#150: z= 24.5597 (dz from c/2 = +2.4012 A)
+    S #123: z= 24.6352 (dz from c/2 = +2.4767 A)
+  Atoms within 3 A of edge GB (z=0 or z=c=44.317 A):
+    S #142: z= 41.8326 (z_rel to 0/c = -2.4844 A)
+    Cl#155: z= 41.9112 (z_rel to 0/c = -2.4058 A)
+    P # 82: z= 41.9703 (z_rel to 0/c = -2.3467 A)
+    S #139: z= 42.0668 (z_rel to 0/c = -2.2502 A)
+    S #140: z= 42.0790 (z_rel to 0/c = -2.2381 A)
+    Li# 71: z= 42.1046 (z_rel to 0/c = -2.2124 A)
+    Li# 62: z= 43.2058 (z_rel to 0/c = -1.1112 A)
+    S #136: z= 43.6773 (z_rel to 0/c = -0.6397 A)
+    Li# 66: z= 44.0300 (z_rel to 0/c = -0.2871 A)
+    Li#  5: z=  0.2898 (z_rel to 0/c = +0.2898 A)
+    S # 85: z=  0.6409 (z_rel to 0/c = +0.6409 A)
+    Li#  1: z=  1.0952 (z_rel to 0/c = +1.0952 A)
+    Li# 10: z=  2.2151 (z_rel to 0/c = +2.2151 A)
+    S # 88: z=  2.2458 (z_rel to 0/c = +2.2458 A)
+    S # 91: z=  2.2518 (z_rel to 0/c = +2.2518 A)
+    P # 73: z=  2.3526 (z_rel to 0/c = +2.3526 A)
+    Cl#144: z=  2.4073 (z_rel to 0/c = +2.4073 A)
+    S # 93: z=  2.4852 (z_rel to 0/c = +2.4852 A)

@@ -1,0 +1,39 @@
+{
+  "baseline_short": "b5fa5d8a6",
+  "baseline_full": "b5fa5d8a6e449e9d423d1238f5556e09f0d0f74b",
+  "branch_head": "f57ae27173ea083f218c96f77a6875f01ab23c65",
+  "later_commits_touched_targets": [],
+  "contact_gap_exact_match": true,
+  "files": {
+    "db/properties/dem_req03_lpscl_gb_inplane_shift_estimand_2026_12_23.json": {
+      "size": 18350,
+      "sha256": "65bb65f3f27f99c26de46b2e9b20a180c61c2827878423ee42132996a49b608f",
+      "lines": 151
+    },
+    "db/raw/dem_req03_gb_shift_card_check_2026_12_24/contact_gap.py": {
+      "size": 3702,
+      "sha256": "3ce71e6c86393a85fdb69ac697a0b1bf0a9addbb428547c6c00e1f5653c9f023",
+      "lines": 51
+    },
+    "db/raw/dem_req03_gb_shift_card_check_2026_12_24/out.txt": {
+      "size": 1109,
+      "sha256": "28b3c2413838d638776d2c0f57f860b0bac5216dfa3f45697f823073ef1971df",
+      "lines": 10
+    },
+    "db/inputs/dem_req03_gb_sep_2026_12_07/source/010_0.25.json": {
+      "size": 34926,
+      "sha256": "0b89dcf422fd273eb44330208a372baded24279d7f2886bff1bc61537782068c",
+      "lines": 1
+    },
+    "tools/wad/relax_uma_d3.py": {
+      "size": 326759,
+      "sha256": "93e14c8bd9a4d5c46609ff2395e218b96933cf8ee4f003f7d0ed81a7ddaa00ae",
+      "lines": 5012
+    },
+    "kb/projects/dem_request03_lpscl_gb_2026_12_07.md": {
+      "size": 206669,
+      "sha256": "1f52a3b9efb3f4fc9ac57f3ed11157eef0cb20d4f323b7b34460e7fbf921a0aa",
+      "lines": 982
+    }
+  }
+}

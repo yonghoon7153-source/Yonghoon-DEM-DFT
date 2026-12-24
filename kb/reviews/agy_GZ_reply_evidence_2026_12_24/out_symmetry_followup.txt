@@ -1,0 +1,41 @@
+=== 1. PER-SPECIES BREAKING OF THE 3 PSEUDO-SYMMETRIES ===
+  Inversion I (edge->edge, tau->+tau):
+    t_opt = [0.77466, 0.32453, 0.99995] | max mismatch (A): Li=0.1298, P=0.0376, S=0.0676, Cl=0.0368
+  Glide m_z (edge<->mid, tau->-tau):
+    t_opt = [0.50000, 0.00000, 0.49995] | max mismatch (A): Li=0.1273, P=0.0431, S=0.0576, Cl=0.0697
+  Screw C2_z (edge<->mid, tau->-tau):
+    t_opt = [0.27466, 0.32453, 0.50000] | max mismatch (A): Li=0.1420, P=0.0445, S=0.0768, Cl=0.0730
+
+=== 2. PSEUDO-MIRROR SYMMETRIES ALONG t1 / t2 (angle=89.195 deg) ===
+  m_t1 (t1->-t1, t2->+t2), sz=+1: best max mismatch = 2.3905 A (Li=2.391, P=1.598, S=1.723, Cl=2.101), t_z=0.0000
+  m_t1 (t1->-t1, t2->+t2), sz=-1: best max mismatch = 2.3753 A (Li=2.375, P=1.541, S=1.669, Cl=2.029), t_z=0.5004
+  m_t2 (t1->+t1, t2->-t2), sz=+1: best max mismatch = 2.3837 A (Li=2.384, P=1.547, S=1.666, Cl=2.057), t_z=0.4996
+  m_t2 (t1->+t1, t2->-t2), sz=-1: best max mismatch = 2.4026 A (Li=2.403, P=1.598, S=1.714, Cl=2.119), t_z=0.0001
+
+=== 3. DIRECT TEST OF gap(+tau) vs gap(-tau) AND W(+tau) vs W(-tau) ON 6x9 GRID ===
+  |gap(+tau) - gap(-tau)| across 54 pts: max=1.9907 A, median=0.6651 A, mean=0.8003 A
+  |dmin(+tau,0) - dmin(-tau,0)| across 54 pts: max=2.2622 A, median=1.2491 A, mean=1.1668 A
+  m_t1: (i,j)->(-i,j): max|dgap|=0.5368 A (mean=0.1449), max|ddmin|=0.9648 A (mean=0.2271)
+  m_t2: (i,j)->(i,-j): max|dgap|=1.9907 A (mean=0.7545), max|ddmin|=2.1963 A (mean=1.1409)
+
+=== 4. WHY contact_gap.py GOT 0.005 vs OUR 0.0062 ON 6x9 ===
+  contact_gap.py exact rng loop 12x17: max|q-ref| = 0.00103
+  contact_gap.py exact rng loop  6x 9: max|q-ref| = 0.00486
+  contact_gap.py exact rng loop  4x 6: max|q-ref| = 0.02277
+
+=== 5. OFF-GRID PEAK ATTENUATION BIAS FOR max g <= 1.1 CHECK (CARD LINE 107) ===
+  Worst-case distance from an off-grid peak to nearest grid node: 6x9 = 0.8105 A, 12x17 = 0.0330 A
+  True off-grid peak g=1.25 (bg=0.50), sigma=0.4 A -> sampled max g on 6x9: Gauss=0.596, Cusp=0.599 (vs 12x17 Gauss=1.247)
+  True off-grid peak g=1.25 (bg=0.50), sigma=0.6 A -> sampled max g on 6x9: Gauss=0.801, Cusp=0.694 (vs 12x17 Gauss=1.249)
+  True off-grid peak g=1.25 (bg=0.50), sigma=0.8 A -> sampled max g on 6x9: Gauss=0.949, Cusp=0.772 (vs 12x17 Gauss=1.249)
+  True off-grid peak g=1.25 (bg=0.50), sigma=1.0 A -> sampled max g on 6x9: Gauss=1.040, Cusp=0.833 (vs 12x17 Gauss=1.250)
+
+=== 6. QUADRATURE BIAS OF 6x9 WITH vs WITHOUT (0,0) ON SHARP WELLS ===
+  Gaussian   s=0.3 A: ref=0.3055 | 6x9 w/(0,0)=0.3130 (err=+0.0075) | drop(0,0)=0.3000 (err=-0.0055) | half-shift=0.3013 (err=-0.0042)
+  Gaussian   s=0.4 A: ref=0.3098 | 6x9 w/(0,0)=0.3138 (err=+0.0040) | drop(0,0)=0.3009 (err=-0.0089) | half-shift=0.3065 (err=-0.0033)
+  Gaussian   s=0.6 A: ref=0.3220 | 6x9 w/(0,0)=0.3225 (err=+0.0004) | drop(0,0)=0.3097 (err=-0.0123) | half-shift=0.3216 (err=-0.0004)
+  Gaussian   s=0.8 A: ref=0.3392 | 6x9 w/(0,0)=0.3392 (err=+0.0000) | drop(0,0)=0.3267 (err=-0.0125) | half-shift=0.3392 (err=-0.0000)
+  Sharp cusp s=0.3 A: ref=0.3055 | 6x9 w/(0,0)=0.3143 (err=+0.0088) | drop(0,0)=0.3014 (err=-0.0041) | half-shift=0.3037 (err=-0.0019)
+  Sharp cusp s=0.4 A: ref=0.3098 | 6x9 w/(0,0)=0.3171 (err=+0.0073) | drop(0,0)=0.3042 (err=-0.0056) | half-shift=0.3080 (err=-0.0018)
+  Sharp cusp s=0.6 A: ref=0.3219 | 6x9 w/(0,0)=0.3272 (err=+0.0053) | drop(0,0)=0.3145 (err=-0.0074) | half-shift=0.3205 (err=-0.0014)
+  Sharp cusp s=0.8 A: ref=0.3381 | 6x9 w/(0,0)=0.3421 (err=+0.0040) | drop(0,0)=0.3297 (err=-0.0084) | half-shift=0.3370 (err=-0.0011)

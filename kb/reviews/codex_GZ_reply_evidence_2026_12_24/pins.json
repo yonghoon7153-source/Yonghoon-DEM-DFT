@@ -1,0 +1,30 @@
+{
+  "commit": "b5fa5d8a6e449e9d423d1238f5556e09f0d0f74b",
+  "request_sha256": "1af0225c8c503d8999c81df9afa5eeef13c36db7112470aaeb0a087fb1e1e252",
+  "source_files": {
+    "db/properties/dem_req03_lpscl_gb_inplane_shift_estimand_2026_12_23.json": {
+      "git_blob": "54f0526e2bc2259e87469c340378cc83a6996818",
+      "full_sha256": "65bb65f3f27f99c26de46b2e9b20a180c61c2827878423ee42132996a49b608f"
+    },
+    "db/raw/dem_req03_gb_shift_card_check_2026_12_24/contact_gap.py": {
+      "git_blob": "39b56a4fab8097b52a3091d306395b8cb1165ed8",
+      "full_sha256": "3ce71e6c86393a85fdb69ac697a0b1bf0a9addbb428547c6c00e1f5653c9f023"
+    },
+    "db/raw/dem_req03_gb_shift_card_check_2026_12_24/out.txt": {
+      "git_blob": "be48377288e1082bcaa09c8b3e42c959e9101856",
+      "full_sha256": "28b3c2413838d638776d2c0f57f860b0bac5216dfa3f45697f823073ef1971df"
+    },
+    "db/inputs/dem_req03_gb_sep_2026_12_07/source/010_0.25.json": {
+      "git_blob": "f254fe70e2c8c75d16f52f0e4b23f104e47c3438",
+      "full_sha256": "0b89dcf422fd273eb44330208a372baded24279d7f2886bff1bc61537782068c"
+    },
+    "tools/wad/relax_uma_d3.py": {
+      "git_blob": "5663c2a027ba7f7055f826d453a541639b437951",
+      "inspected_lines": "2827-2902"
+    },
+    "kb/projects/dem_request03_lpscl_gb_2026_12_07.md": {
+      "git_blob": "7e04c1b13342444269f99b59ab71c7bea71529fc",
+      "inspected_lines": "109-122,959-982"
+    }
+  }
+}

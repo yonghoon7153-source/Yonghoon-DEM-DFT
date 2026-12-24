@@ -7,7 +7,7 @@ letter: GZ
 track: dem-request-03
 channel: codex
 kind: prompt
-status: 보낼 준비됨 (12-24) — 기준 커밋 b5fa5d8a6 · 두 곳에 같은 글 · 회신 대기 · 비준 전이라 도구 · 입력 · 계산 0 건
+status: 두 회신 다 12-24 (둘 다 NO-GO) · 대조표 끝 → 사용자 답 대기 · 기준 커밋 b5fa5d8a6 · 도구 · 입력 · 계산 0 건
 confidence: medium
 verificationStatus: unverified
 explored: false

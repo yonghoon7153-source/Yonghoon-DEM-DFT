@@ -1,0 +1,220 @@
+{
+  "structure": {
+    "atoms": 156,
+    "normal_A": 44.31702974,
+    "t1_A": 7.106930047437431,
+    "t2_A": 10.109299589339708,
+    "area_A2": 71.83899070056,
+    "angle_deg": 89.19481678186727,
+    "fixed_id_mask": {
+      "Li": 28,
+      "P": 4,
+      "S": 22,
+      "Cl": 4
+    },
+    "if_recomputed_from_top_and_bottom_raw_z_at_e": {
+      "-0.25": 58,
+      "0": 58,
+      "0.25": 57,
+      "1": 52,
+      "10": 29
+    }
+  },
+  "PS_screen_2.4A_only": {
+    "bonds": 48,
+    "cross_period_in_c": 0,
+    "cut_by_mask_P_S_zero_based_dist_cshift": [
+      [
+        75,
+        95,
+        2.0629,
+        0
+      ],
+      [
+        80,
+        126,
+        2.06226,
+        0
+      ]
+    ]
+  },
+  "grid12x17": {
+    "raw_clearance_A_origin_p50_p90_max": [
+      -0.3204270654825332,
+      0.3029973144729745,
+      1.7823912170438894,
+      2.1185016817488327
+    ],
+    "proxy_mean_zero_origin": 0.6638350435077182,
+    "overlap_counts_at_e_A": {
+      "-0.25": 49,
+      "0": 38,
+      "0.25": 20,
+      "0.5": 11,
+      "0.75": 5,
+      "1.0": 0
+    },
+    "zero_origin_proxy_minus_48x68": 0.00022377638545489908,
+    "half_step_in_both_proxy_minus_48x68": -0.0008247426754052212
+  },
+  "grid6x9": {
+    "raw_clearance_A_origin_p50_p90_max": [
+      -0.3204270654825332,
+      0.2940746378801733,
+      1.7476075197332057,
+      2.117059924116147
+    ],
+    "proxy_mean_zero_origin": 0.6586449009097802,
+    "overlap_counts_at_e_A": {
+      "-0.25": 13,
+      "0": 10,
+      "0.25": 4,
+      "0.5": 3,
+      "0.75": 1,
+      "1.0": 0
+    },
+    "ij_1_3_contact_A": {
+      "0.5": 1.129308992558035,
+      "0.75": 1.3697762760420111,
+      "1.0": 1.6131445354160288
+    },
+    "furthest_grid_torus_ij": [
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "zero_origin_proxy_minus_48x68": -0.004966366212483031,
+    "half_step_in_both_proxy_minus_48x68": 0.0024387182617067182
+  },
+  "grid4x6": {
+    "raw_clearance_A_origin_p50_p90_max": [
+      -0.3204270654825332,
+      0.38525909413937276,
+      1.596489177579348,
+      2.088237884078438
+    ],
+    "proxy_mean_zero_origin": 0.6472861726361278,
+    "overlap_counts_at_e_A": {
+      "-0.25": 6,
+      "0": 4,
+      "0.25": 3,
+      "0.5": 1,
+      "0.75": 0,
+      "1.0": 0
+    },
+    "zero_origin_proxy_minus_48x68": -0.016325094486135505,
+    "half_step_in_both_proxy_minus_48x68": 0.003928341551202363
+  },
+  "grid48x68": {
+    "raw_clearance_A_origin_p50_p90_max": [
+      -0.3204270654825332,
+      0.2939733553167898,
+      1.7603291416016356,
+      2.1185016817488327
+    ],
+    "proxy_mean_zero_origin": 0.6636112671222633,
+    "overlap_counts_at_e_A": {
+      "-0.25": 790,
+      "0": 584,
+      "0.25": 346,
+      "0.5": 186,
+      "0.75": 70,
+      "1.0": 0
+    }
+  },
+  "disk_geometry": {
+    "cover_radius_A": 6.138340619149697,
+    "first_full_support_deg": 0.14068043961461452,
+    "one_diameter_period_deg": [
+      0.08143942625820855,
+      0.1158440597922128
+    ],
+    "0.08": {
+      "radius_A": 3.490658220437896,
+      "area_ratio_no_overlap_correction": 0.5328491858535228,
+      "fraction_of_torus_covered": 0.5328491858535228
+    },
+    "0.1": {
+      "radius_A": 4.363322576175748,
+      "area_ratio_no_overlap_correction": 0.8325767768109061,
+      "fraction_of_torus_covered": 0.7549219397967136
+    },
+    "0.116": {
+      "radius_A": 5.061453966343635,
+      "area_ratio_no_overlap_correction": 1.1203152125916964,
+      "fraction_of_torus_covered": 0.9115944305867204
+    },
+    "0.12": {
+      "radius_A": 5.235986798999193,
+      "area_ratio_no_overlap_correction": 1.198910424697722,
+      "fraction_of_torus_covered": 0.9405479916654488
+    },
+    "0.14": {
+      "radius_A": 6.10865086232536,
+      "area_ratio_no_overlap_correction": 1.6318500848773276,
+      "fraction_of_torus_covered": 0.9998065067976891
+    },
+    "0.15": {
+      "radius_A": 6.544982825869817,
+      "area_ratio_no_overlap_correction": 1.8732971534088265,
+      "fraction_of_torus_covered": 1.0
+    },
+    "0.2": {
+      "radius_A": 8.726641829491545,
+      "area_ratio_no_overlap_correction": 3.330304571070373,
+      "fraction_of_torus_covered": 1.0
+    }
+  },
+  "synthetic_phase_01deg": {
+    "q": 2.71218311670281,
+    "F": 0.3228790073740708,
+    "uniform": 0.6,
+    "grid": 0.5999999999999999,
+    "at_centers_v0_and_vhalf": [
+      0.7291516029496283,
+      0.4708483970503716
+    ]
+  },
+  "synthetic_gap": {
+    "independent_spacing": 0.8,
+    "one_common_spacing": 0.45
+  },
+  "synthetic_brittle": {
+    "mean": 0.625,
+    "peak_normalized": 0.5,
+    "equivalent": 0.7905694150420949,
+    "sensitivity": 0.7071067811865476
+  },
+  "synthetic_rank_blindness": {
+    "normalized_predicted_mean": 0.528888888888889,
+    "normalized_reference_mean": 0.47333333333333333,
+    "known_one_based_ranks": [
+      6,
+      27,
+      28,
+      54
+    ],
+    "max_measured_disagreement": 0.0
+  },
+  "synthetic_missing": {
+    "known_sum_of_51": 23.7,
+    "with_1": 0.4944444444444444,
+    "with_1.2": 0.5055555555555555,
+    "three_percent": 5.555555555555555
+  },
+  "synthetic_reference": {
+    "same_sweep": 0.6,
+    "same_sweep_to_DEM_reference": 0.8,
+    "relative_to_DEM": 0.48
+  },
+  "synthetic_alias": {
+    "6x9": 1.0,
+    "48x68": 0.44999999999999984,
+    "exact_mean": 0.45
+  }
+}

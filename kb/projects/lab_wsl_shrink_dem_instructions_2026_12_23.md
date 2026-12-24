@@ -153,6 +153,7 @@ git fetch origin claude/friendly-meitner-lldvar && git show FETCH_HEAD:kb/projec
 
 - **지운 것** (사용자가 번호를 직접 쳐서 고름): `wt_agy_1209` 8.4 GB · `wt_litdb_gaps` 1.5 GB · `work/Yonghoon-DEM-DFT` 3.0 GB · DEM 폴더 여덟 ≈ 93 GB · 캐시 (conda · npm · pip ≈ 10.6 GB). 저장소에 없는 파일은 D 드라이브 `wsl_backup_20261224` 에 사본을 두고 대조했다 (`wt_litdb_gaps.tar` · `work_clone.tar` · `wsl_only.tar`).
 - **안 지운 것**: `~/dd` 8.5 GB (원격에 없는 커밋 8 · 새 파일 16 — 아래) · DEM 의 `oat_sweep` 42 GB (사본 없음) · §1 의 지킬 것 전부.
+- **`~/dd` 를 본 것 (12-24 · 사용자가 돌린 보기 줄)**: 원격에 없다고 나온 커밋 여덟은 모두 GitHub 의 다른 가지에 들어 있다. 새 파일 열여섯 가운데 열다섯은 잠금 파일이라 버려도 된다. **JSON 하나 (`degradation-degeneracy/docs/22p_gap/_exec_class/` 안 · f3f50901 로 시작) 는 GitHub 에 없다** → 따로 옮긴 뒤에 폴더를 지운다. 다른 로컬 가지와 넣어 둔 변경 (stash) 은 아직 안 봤다. <!-- lint-skip-path -->
 - 압축 블록은 진짜 Windows 에서 그대로 돌았다. 처음은 Codex 의 시험이 같은 WSL 에서 돌고 있어 멈췄고, 닫은 뒤 두 번째에 끝났다. 끝난 뒤 작업 폴더 18 개가 모두 읽히고 상태도 깨끗하다.
 
 **DEM 세션이 물은 것 셋의 답**

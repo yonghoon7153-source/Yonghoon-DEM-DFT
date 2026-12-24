@@ -1,0 +1,144 @@
+=== 1. EXACT 3D & 2D CRYSTALLOGRAPHIC SYMMETRY OF 010_0.25.json ===
+2D lattice point-group operations (exact + pseudo, ortho_err < 0.05):
+  det=+1 (rot   ) tr=-2.0000 ortho_err=0.000e+00 P=[[-1, 0], [0, -1]]
+  det=+1 (rot   ) tr=+2.0000 ortho_err=0.000e+00 P=[[1, 0], [0, 1]]
+
+3D space-group / pseudo-symmetry operations of 010_0.25.json (max atomic mismatch < 0.25 A):
+  mismatch=0.00000 A (lat_ortho=0.00e+00) | det3=+1 sz=+1 P2=[[1, 0], [0, 1]] t_frac=[0.0000,0.0000,0.0000] | preserves edge GB (0->0) | tau_in_(t1,t2) -> u @ [[1.0, 0.0], [0.0, 1.0]]
+  mismatch=0.14165 A (lat_ortho=0.00e+00) | det3=-1 sz=-1 P2=[[-1, 0], [0, -1]] t_frac=[0.7752,0.3240,0.0001] | preserves edge GB (0->0) | tau_in_(t1,t2) -> u @ [[1.0, 0.0], [0.0, 1.0]]
+  mismatch=0.16135 A (lat_ortho=0.00e+00) | det3=-1 sz=-1 P2=[[1, 0], [0, 1]] t_frac=[0.4980,0.0026,0.5004] | SWAPS edge <-> mid GB (0->c/2) | tau_in_(t1,t2) -> u @ [[-1.0, 0.0], [0.0, -1.0]]
+  mismatch=0.18341 A (lat_ortho=0.00e+00) | det3=+1 sz=+1 P2=[[-1, 0], [0, -1]] t_frac=[0.2765,0.3217,0.4996] | SWAPS edge <-> mid GB (0->c/2) | tau_in_(t1,t2) -> u @ [[-1.0, 0.0], [0.0, -1.0]]
+
+Direct symmetry-equivalence test on 6x9 = 54 grid (edge-GB-preserving ops with mismatch < 0.05 A):
+Number of edge-GB-preserving ops (mismatch < 0.05 A): 1
+Number of edge-GB-preserving ops (mismatch < 0.15 A): 2
+  Exact/tight (<0.05 A): 54 irreducible orbits out of 54 grid points (sizes: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ...)
+  Loose (<0.15 A): 54 irreducible orbits out of 54 grid points (sizes: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ...)
+
+Direct geometric check of S(+tau) vs S(-tau) (and mirror images) at tau = (1/6)t1 + (1/9)t2:
+
+=== 1b. EXACT ATOMS IN [7.0, 8.5] A AND [c-8.5, c-7.0] A ===
+  bottom [7.0, 8.8]:
+    Li# 17: z=  7.2459 (d_edge=7.2459 A)
+    Li#  2: z=  7.2695 (d_edge=7.2695 A)
+    S # 86: z=  7.3973 (d_edge=7.3973 A)
+    S # 95: z=  7.6554 (d_edge=7.6554 A)
+    Li#  6: z=  7.7687 (d_edge=7.7687 A)
+    Li# 20: z=  7.9335 (d_edge=7.9335 A)
+    Li# 13: z=  8.7048 (d_edge=8.7048 A)
+  top [c-8.8, c-7.0]:
+    Li# 57: z= 36.3689 (d_edge=7.9482 A)
+    Li# 65: z= 36.5837 (d_edge=7.7334 A)
+    S #126: z= 36.6478 (d_edge=7.6692 A)
+    S #135: z= 36.9376 (d_edge=7.3795 A)
+    Li# 61: z= 37.0362 (d_edge=7.2808 A)
+    Li# 54: z= 37.0882 (d_edge=7.2288 A)
+  R= 7.5 A freed (52 atoms): Li=24, P=4, S=20, Cl=4
+  R= 8.0 A freed (58 atoms): Li=28, P=4, S=22, Cl=4
+  R=11.0 A freed (78 atoms): Li=36, P=6, S=30, Cl=6
+
+=== 2. CONTACT_GAP.PY AUDIT (R SUFFICIENCY, 6x9 GRID, ALL-SPECIES OVERLAPS) ===
+  R=[-3..3] vs [-6..6] on 6x9 grid            : max |dr| = 0.000e+00 A, max |i|,|j| needed = 3
+  R=[-3..3] vs [-6..6] on 12x17 grid          : max |dr| = 0.000e+00 A, max |i|,|j| needed = 3
+  R=[-3..3] vs [-6..6] on T2 (t1, t2, t1+t2)  : max |dr| = 0.000e+00 A, max |i|,|j| needed = 3
+  R=[-3..3] vs [-6..6] on T2 + max 6x9 tau    : max |dr| = 8.237e+00 A, max |i|,|j| needed = 5
+  top/bot 8 A vs full upper/lower half min-dist across edge GB (6x9, e=0): max diff = 0.000e+00 A
+
+Anion-anion (S/Cl >= 3.4 A) required gap on 6x9 (54 pts) vs 12x17 (204 pts):
+  6x9  (54):  origin=-0.3204, median=0.2941, p90=1.7476, max=2.1171 A
+  12x17(204): origin=-0.3204, median=0.3030, p90=1.7824, max=2.1185 A
+
+All-species cross-edge-GB minimum distances across the 54 grid points (6x9) vs normal gap e:
+  e=-0.50 A: <1.5A: 17/54 | <2.0A: 26/54 | worst=0.3486 A (Li#66-Li#5 at idx 12) | pairs<1.5A: Li-Li:9, Li-S:6, S-S:5
+  e=-0.25 A: <1.5A: 13/54 | <2.0A: 24/54 | worst=0.4717 A (Li#66-Li#5 at idx 12) | pairs<1.5A: Li-Li:8, Li-S:6, S-S:2
+  e=+0.00 A: <1.5A: 10/54 | <2.0A: 21/54 | worst=0.6697 A (Li#66-Li#5 at idx 12) | pairs<1.5A: Li-Li:6, Li-S:3, S-S:1
+  e=+0.25 A: <1.5A:  4/54 | <2.0A: 19/54 | worst=0.8941 A (Li#66-Li#5 at idx 12) | pairs<1.5A: Li-Li:3, Li-S:1
+  e=+0.50 A: <1.5A:  3/54 | <2.0A: 13/54 | worst=1.1293 A (Li#66-Li#5 at idx 12) | pairs<1.5A: Li-Li:2, Li-S:1
+  e=+0.75 A: <1.5A:  1/54 | <2.0A:  8/54 | worst=1.3698 A (Li#66-Li#5 at idx 12) | pairs<1.5A: Li-Li:1
+  e=+1.00 A: <1.5A:  0/54 | <2.0A:  4/54 | worst=1.6131 A (Li#66-Li#5 at idx 12) | pairs<1.5A: none
+  e=+1.25 A: <1.5A:  0/54 | <2.0A:  1/54 | worst=1.8583 A (Li#66-Li#5 at idx 12) | pairs<1.5A: none
+  e=+1.50 A: <1.5A:  0/54 | <2.0A:  0/54 | worst=2.1046 A (Li#66-Li#5 at idx 12) | pairs<1.5A: none
+  e=+2.00 A: <1.5A:  0/54 | <2.0A:  0/54 | worst=2.5992 A (Li#66-Li#5 at idx 12) | pairs<1.5A: none
+  e=+2.50 A: <1.5A:  0/54 | <2.0A:  0/54 | worst=3.0956 A (Li#66-Li#5 at idx 12) | pairs<1.5A: none
+  e=+3.00 A: <1.5A:  0/54 | <2.0A:  0/54 | worst=3.5930 A (Li#66-Li#5 at idx 12) | pairs<1.5A: none
+
+Worst (minimum across 54 pts) cross-GB distance by species pair:
+  Pair   | e=+0.0 | e=+0.5 | e=+1.0 | e=+1.5 | e=+2.0 | e=+3.0
+  Li-Li  |  0.67 |  1.13 |  1.61 |  2.10 |  2.60 |  3.59
+  Li-S   |  0.93 |  1.43 |  1.93 |  2.43 |  2.93 |  3.93
+  Li-Cl  |  2.76 |  3.25 |  3.75 |  4.24 |  4.74 |  5.73
+  Li-P   |  2.64 |  3.14 |  3.64 |  4.14 |  4.64 |  5.64
+  S -S   |  1.29 |  1.79 |  2.28 |  2.78 |  3.28 |  4.28
+  S -Cl  |  3.11 |  3.60 |  4.10 |  4.59 |  5.09 |  6.08
+  Cl-Cl  |  4.83 |  5.33 |  5.83 |  6.33 |  6.82 |  7.82
+  P -S   |  2.99 |  3.49 |  3.99 |  4.49 |  4.99 |  5.99
+  P -Cl  |  4.79 |  5.29 |  5.78 |  6.28 |  6.78 |  7.78
+  P -P   |  4.70 |  5.20 |  5.70 |  6.20 |  6.70 |  7.70
+
+e needed to clear 1.5 A (all species) on 54 pts: max=0.8841 A, p90=0.1562 A, median=-1.0000 A
+At origin (0,0): min_dist(e=0) = 2.4207 A ((np.str_('Li'), np.str_('S'), 62, 85)), min_dist(e=-0.25) = 2.2463 A, min_dist(e=-0.50) = 2.0875 A
+Points where e_rigid_gap(3.4A) > 1.0 A: 15/54; > 1.5 A: 9/54; > 2.0 A: 1/54
+Points where rigid e*-0.50 hits <1.5A overlap (if e* ~= max(0, gap(3.4A)) vs e* ~= 0):
+  At e=-0.50 A: 17/54 points have <1.5 A cross-GB overlap!
+
+=== 3. QUADRATURE ERROR TEST: 6x9 (54) vs 48x68 (3264) ===
+3a. contact_gap.py proxy exp(-clip(gap,0,None)): ref(48x68) = 0.663611
+  12x17 (204): err@(0,0)=+0.00022, max|err| over 12 shifts=0.00103
+   6x 9 ( 54): err@(0,0)=-0.00497, max|err| over 12 shifts=0.00620
+   4x 6 ( 24): err@(0,0)=-0.01633, max|err| over 12 shifts=0.02203
+
+3b. Physical pair-potential gamma-surfaces from ACTUAL 010_0.25.json atoms (optimized over e):
+  Model: Screened-Coulomb + Born-Mayer (ionic)
+    W(0)=0.0644 J/m^2, g_ref(24x34): mean=0.39379, min=-0.9886, p10=-0.3305, max=1.9107, e*_range=[0.75,3.12] A
+    12x17 (204): mean_err@(0,0)=+0.00415, max|mean_err|(6 shifts)=0.00361, p10_err@(0,0)=-0.03914
+     6x 9 ( 54): mean_err@(0,0)=+0.00473, max|mean_err|(6 shifts)=0.02391, p10_err@(0,0)=+0.05174
+     4x 6 ( 24): mean_err@(0,0)=+0.04617, max|mean_err|(6 shifts)=0.05954, p10_err@(0,0)=+0.12514
+  Model: Ionic-radii Lennard-Jones
+    W(0)=0.2567 J/m^2, g_ref(24x34): mean=0.67391, min=0.2010, p10=0.2694, max=1.3058, e*_range=[-0.50,2.12] A
+    12x17 (204): mean_err@(0,0)=+0.00002, max|mean_err|(6 shifts)=0.00074, p10_err@(0,0)=+0.01310
+     6x 9 ( 54): mean_err@(0,0)=+0.00123, max|mean_err|(6 shifts)=0.00207, p10_err@(0,0)=+0.01213
+     4x 6 ( 24): mean_err@(0,0)=+0.00405, max|mean_err|(6 shifts)=0.00856, p10_err@(0,0)=+0.07846
+
+3c. Analytic sharp-cusp periodic registry wells centered at (0,0) (g_bg=0.30, peak g(0)=1.00):
+  Shape: Gaussian exp(-r^2/2s^2)
+    sigma=0.4 A (ref=0.30980): | 12x17: err0=+0.0000 (max12=0.0000) | 6x9: err0=+0.0040 (max12=0.0040) | 4x6: err0=+0.0194 (max12=0.0192)
+    sigma=0.6 A (ref=0.32204): | 12x17: err0=+0.0000 (max12=0.0000) | 6x9: err0=+0.0004 (max12=0.0004) | 4x6: err0=+0.0090 (max12=0.0090)
+    sigma=0.8 A (ref=0.33918): | 12x17: err0=-0.0000 (max12=0.0000) | 6x9: err0=+0.0000 (max12=0.0000) | 4x6: err0=+0.0024 (max12=0.0024)
+    sigma=1.0 A (ref=0.36120): | 12x17: err0=-0.0000 (max12=0.0000) | 6x9: err0=-0.0000 (max12=0.0000) | 4x6: err0=+0.0003 (max12=0.0003)
+  Shape: Lorentzian 1/(1+(r/s)^2)
+    sigma=0.4 A (ref=0.32405): | 12x17: err0=+0.0004 (max12=0.0004) | 6x9: err0=+0.0055 (max12=0.0055) | 4x6: err0=+0.0182 (max12=0.0178)
+    sigma=0.6 A (ref=0.34527): | 12x17: err0=+0.0001 (max12=0.0001) | 6x9: err0=+0.0027 (max12=0.0027) | 4x6: err0=+0.0121 (max12=0.0120)
+    sigma=0.8 A (ref=0.36948): | 12x17: err0=-0.0000 (max12=0.0001) | 6x9: err0=+0.0012 (max12=0.0011) | 4x6: err0=+0.0073 (max12=0.0073)
+    sigma=1.0 A (ref=0.39542): | 12x17: err0=-0.0001 (max12=0.0001) | 6x9: err0=+0.0003 (max12=0.0004) | 4x6: err0=+0.0038 (max12=0.0038)
+  Shape: Sharp cusp exp(-r/s)
+    sigma=0.4 A (ref=0.30981): | 12x17: err0=+0.0011 (max12=0.0010) | 6x9: err0=+0.0073 (max12=0.0064) | 4x6: err0=+0.0212 (max12=0.0181)
+    sigma=0.6 A (ref=0.32191): | 12x17: err0=+0.0007 (max12=0.0007) | 6x9: err0=+0.0053 (max12=0.0046) | 4x6: err0=+0.0164 (max12=0.0143)
+    sigma=0.8 A (ref=0.33814): | 12x17: err0=+0.0005 (max12=0.0005) | 6x9: err0=+0.0040 (max12=0.0035) | 4x6: err0=+0.0128 (max12=0.0113)
+    sigma=1.0 A (ref=0.35737): | 12x17: err0=+0.0004 (max12=0.0004) | 6x9: err0=+0.0031 (max12=0.0027) | 4x6: err0=+0.0101 (max12=0.0089)
+
+=== 4. CELL TILT, RECIPROCAL LATTICE, QE K-MESH & DIPFIELD ANALYSIS ===
+In-plane shift magnitude ||tau|| and c'-tilt angle atan(||tau|| / c):
+  6x9 unwrapped max                 : ||tau||=10.831 A, c_z=44.317 A, |c'|=45.621 A, tilt=13.734 deg
+  6x9 unwrapped median              : ||tau||= 6.044 A, c_z=44.317 A, |c'|=44.727 A, tilt= 7.766 deg
+  6x9 Wigner-Seitz wrapped max      : ||tau||= 5.689 A, c_z=44.317 A, |c'|=44.681 A, tilt= 7.315 deg
+  T2: t1                            : ||tau||= 7.107 A, c_z=44.317 A, |c'|=44.883 A, tilt= 9.111 deg
+  T2: t2                            : ||tau||=10.109 A, c_z=44.317 A, |c'|=45.455 A, tilt=12.850 deg
+  T2: t1 + t2                       : ||tau||=12.439 A, c_z=44.317 A, |c'|=46.030 A, tilt=15.678 deg
+  T2: max_6x9 + t1 + t2             : ||tau||=23.268 A, c_z=44.317 A, |c'|=50.054 A, tilt=27.701 deg
+  Open (c+10) at 6x9 unwrapped max  : ||tau||=10.831 A, c_z=54.317 A, |c'|=55.386 A, tilt=11.278 deg
+
+QE k-mesh rule ceil(20 A / |a_i|):
+  On file (a, b):   a=12.2755 A, b=7.1069 A -> k = [2, 3, 1]
+  On reduced (t1,t2): t1=7.1069 A, t2=10.1093 A -> k = [3, 2, 1]
+
+Reciprocal lattice vectors B (1/A) at tau=0 vs unwrapped max tau vs T2 (t1+t2) vs WS max:
+  tau = 0             : |b1|=0.62159 (b1_z=+0.00000, tilt= 0.00 deg), |b2|=1.07364 (b2_z=+0.00000, tilt= 0.00 deg), b3_tilt=0.00 deg, max|k_z|/|b3|=0.000
+  6x9 unwrapped max   : |b1|=0.63423 (b1_z=-0.12602, tilt=11.46 deg), |b2|=1.10105 (b2_z=-0.24417, tilt=12.81 deg), b3_tilt=0.00 deg, max|k_z|/|b3|=0.414
+  6x9 WS wrapped max  : |b1|=0.62477 (b1_z=-0.06301, tilt= 5.79 deg), |b2|=1.07367 (b2_z=+0.00788, tilt= 0.42 deg), b3_tilt=0.00 deg, max|k_z|/|b3|=0.117
+  T2: t1 + t2         : |b1|=0.63755 (b1_z=-0.14178, tilt=12.85 deg), |b2|=1.11045 (b2_z=-0.28356, tilt=14.79 deg), b3_tilt=0.00 deg, max|k_z|/|b3|=0.472
+
+QE dip_region for 010_0.25 open state (c_open = 54.317030 A):
+  {'tefield': True, 'dipfield': True, 'edir': 3, 'eamp': 0.0, 'emaxpos': np.float64(0.89877), 'eopreg': np.float64(0.01841), 'region_A': [np.float64(48.8185), np.float64(49.8185)], 'c_A': np.float64(54.31703), 'clearance_A': {'to_top_atom': np.float64(4.789), 'to_bottom_image': np.float64(4.788)}, 'min_clear_rule_A': 4.0, 'width_A': 1.0, 'rule': '진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)'}
+  Wavefunction / FFT grid scaling ratio c_open / c = 1.2256 (card line 124 claims 1.23)
+  Margin before z_bot < 0 breaks dip_region: z_min = 0.2898 A (Li#5)!
+  Margin before c - z_top <= 0 in bound state: c - z_max = 0.2871 A (Li#66)!

@@ -1,0 +1,1 @@
+PASS: Node v24.24.0, 301 slider positions generated, seven fractions plus two end phases checked against Python. No live browser rendering check.

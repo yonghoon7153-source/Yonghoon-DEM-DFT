@@ -1,0 +1,4 @@
+Windows
+Python 3.12.16
+NumPy 2.3.5
+Node v24.24.0

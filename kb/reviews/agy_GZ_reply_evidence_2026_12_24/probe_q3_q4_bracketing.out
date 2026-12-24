@@ -1,0 +1,55 @@
+=== 1. Q2: ERROR PROPAGATION OF |W_UMA - W_DFT| <= 0.05 J/m^2 INTO g = W(tau)/W(0) ===
+  W(0)=0.200 J/m^2 (true g=0.50): denom-only |dg|=0.167, worst-case range=[0.200, 1.000] (max |dg|=0.500)
+  W(0)=0.300 J/m^2 (true g=0.50): denom-only |dg|=0.100, worst-case range=[0.286, 0.800] (max |dg|=0.300)
+  W(0)=0.370 J/m^2 (true g=0.50): denom-only |dg|=0.078, worst-case range=[0.321, 0.734] (max |dg|=0.234)
+  W(0)=0.475 J/m^2 (true g=0.50): denom-only |dg|=0.059, worst-case range=[0.357, 0.676] (max |dg|=0.176)
+  W(0)=0.580 J/m^2 (true g=0.50): denom-only |dg|=0.047, worst-case range=[0.381, 0.642] (max |dg|=0.142)
+  W(0)=0.800 J/m^2 (true g=0.50): denom-only |dg|=0.033, worst-case range=[0.412, 0.600] (max |dg|=0.100)
+
+=== 2. Q3: DENOMINATOR CANCELLATION FALLACY (WHEN g_freed < g_held!) ===
+Exact identity: g_s(tau) = 1 - dgamma_gb^s(tau) / W_s(0)
+Inversion g_freed < g_held occurs whenever dgamma_freed / dgamma_held > W_freed(0) / W_held(0).
+Case                        W_h(0)  W_f(0)    dg_h    dg_f   g_held  g_freed Ordering          
+Card assumption               0.60    0.55    0.36    0.18    0.400    0.673 g_held <= g_freed 
+Moderate surf relax           0.75    0.45    0.28    0.20    0.627    0.556 g_freed < g_held! 
+Flips across 0.5 (!!)         0.80    0.45    0.30    0.25    0.625    0.444 g_freed < g_held! 
+Strong surf relax             0.90    0.40    0.35    0.22    0.611    0.450 g_freed < g_held! 
+Freed undoes tau (fake)       0.75    0.45    0.45    0.05    0.400    0.889 g_held <= g_freed 
+
+=== 3. Q3: ELASTIC SHEAR ENERGY TO SHEAR TWO 8 A SLABS (2h = 16 A) BY du ===
+U_shear / A = (1/2) G (du / (2h))^2 * (2h) = G * du^2 / (4h)
+  du (A)  strain %   U(G=6 GPa)  U(G=8.13 GPa)  U(G=10 GPa)  [J/m^2]
+    0.50      3.1%       0.0047         0.0064       0.0078
+    1.00      6.2%       0.0187         0.0254       0.0312
+    1.50      9.4%       0.0422         0.0572       0.0703
+    2.00     12.5%       0.0750         0.1017       0.1250
+    2.50     15.6%       0.1172         0.1588       0.1953
+    3.00     18.8%       0.1687         0.2287       0.2812
+    3.50     21.9%       0.2297         0.3113       0.3828
+
+=== 4. 010_0.25 54-POINT GRID: SHORTEST SHIFT |tau|_WS TO NEAREST EQUIVALENT (0,0) ===
+min=0.00 A, median=3.46 A, mean=3.33 A, p90=4.99 A, max=5.69 A
+  Undo half shift (G=8.13 GPa, h=8 A): median du=1.73 A -> 0.076 J/m^2; max du=2.84 A -> 0.206 J/m^2
+  Undo full shift (G=8.13 GPa, h=8 A): median du=3.46 A -> 0.305 J/m^2; max du=5.69 A -> 0.822 J/m^2
+
+=== 5. Q3 GEOMETRY BUG: HARD z-CUTOFF SLICING COVALENT PS4 TETRAHEDRA ===
+  cut= 7.50 A: N=52 ({'Li': 24, 'P': 4, 'S': 20, 'Cl': 4}) stoich=True | split_PS4=0
+  cut= 8.00 A: N=58 ({'Li': 28, 'P': 4, 'S': 22, 'Cl': 4}) stoich=False | split_PS4=2
+    -> SEVERED PS4: P#75 (z=9.38 A, free=False) <-> S#[95] (z=[7.655] A, d_PS=[2.063] A)
+    -> SEVERED PS4: P#80 (z=34.932 A, free=False) <-> S#[126] (z=[36.648] A, d_PS=[2.062] A)
+  cut= 8.50 A: N=58 ({'Li': 28, 'P': 4, 'S': 22, 'Cl': 4}) stoich=False | split_PS4=2
+    -> SEVERED PS4: P#75 (z=9.38 A, free=False) <-> S#[95] (z=[7.655] A, d_PS=[2.063] A)
+    -> SEVERED PS4: P#80 (z=34.932 A, free=False) <-> S#[126] (z=[36.648] A, d_PS=[2.062] A)
+  cut=11.10 A: N=78 ({'Li': 36, 'P': 6, 'S': 30, 'Cl': 6}) stoich=True | split_PS4=0
+
+=== 6. Q4: EXACT IDENTITY g_rel(tau) = 1 - [W_rig(0)/W_rel(0)] * (1 - g_rig(tau)) ===
+For same bound-state shift penalty dgamma_gb(tau), one ratio g CANNOT serve both rigid & relaxed DEM W!
+  g_rig | W_rig/W_rel=1.2 | W_rig/W_rel=1.4 | W_rig/W_rel=1.6 | W_rig/W_rel=1.8 | W_rig/W_rel=2.0
+-------------------------------------------------------------------------------------------------
+   0.55 |          0.460* |          0.370* |          0.280* |          0.190* |          0.100*
+   0.60 |          0.520  |          0.440* |          0.360* |          0.280* |          0.200*
+   0.65 |          0.580  |          0.510  |          0.440* |          0.370* |          0.300*
+   0.70 |          0.640  |          0.580  |          0.520  |          0.460* |          0.400*
+   0.75 |          0.700  |          0.650  |          0.600  |          0.550  |          0.500 
+   0.80 |          0.760  |          0.720  |          0.680  |          0.640  |          0.600 
+(* marks cases where g_rig >= 0.5 passes '가', yet true g_rel < 0.5 FAILS DEM's 0.5x threshold!)
