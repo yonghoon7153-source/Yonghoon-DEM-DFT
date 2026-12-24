@@ -69,7 +69,7 @@ evidenceScope: multi-source-primary
   - 산출물이 문서보다 앞서 나가는 것을 막으려고, 철회된 주장은
     `docs/05_HANDOFF.md` 상단 배너와 절별 `⛔ 철회` + claim ID 표시로 고정하고
     `tests/test_docs_lint.py` 가 그 표시를 강제한다.
-  - 진행 중: 모델 오차(half-cell OCP 왜곡) 민감도 스윕. 남은 항목은
+  - 진행 중(그날 기준 — 뒤에 §10 의 완료 목록으로 옮겨졌다): 모델 오차(half-cell OCP 왜곡) 민감도 스윕. 남은 항목은
     `docs/09_22P_GAP.md` §10 에 7개로 목록화돼 있다.
 - 검증 설계는 [[provenance-fail-closed-verification]] 에 증류. 핵심 연구 질문
   카드는 [[22p-physics-or-degeneracy]].

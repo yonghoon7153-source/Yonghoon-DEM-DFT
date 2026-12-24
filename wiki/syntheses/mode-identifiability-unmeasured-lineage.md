@@ -269,7 +269,7 @@ Cui 2026 (`raw/papers/cui2026_direct-diagnosis-lfp-degradation-modes.md`) 은 �
 parameter results, the variables in Eq. (1) need to be recombined") `X1–X4` 로 줄인다 —
 Birkl(등식)·Lin(재매개화)에 이은 **세 번째 "줄이기"** 다. 그 다음 **사전믿음 등식**
 (입자 파괴 확률 균일, 식 9)으로 li/de 를 다시 가른다: 결과 `LAM_liNE/LAM_NE ≈ 0.36` 은
-`[재현]` 순환 구간 중점 0.39 의 구성이다. 그리고 검증은 XRD·코인셀의 **총량**에 대해서만
+`[재현]` 순환 구간 중점(신품 0.39 → SOH 79.4 % 0.35)의 가중 평균이다. 그리고 검증은 XRD·코인셀의 **총량**에 대해서만
 이루어져 그 분할은 시험되지 않는다.
 
 이 편이 이 논지에 주는 것은 **재지 않은 대가가 실현되지 않은 사례**다 `[해석]`: LFP
