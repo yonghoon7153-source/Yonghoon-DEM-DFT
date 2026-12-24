@@ -970,7 +970,7 @@ S3: Li₂₁Si₅ 분말 100 → 700 MPa 냉간압착에서 면저항 **4.71 · 
 
 ### 2. ★ 운전 압력 — 없다
 
-- `[인쇄]` 제조: SE 전도도 펠릿 370 MPa · 반쪽 · 펠릿 완전지 "all the assembled components were pressed at 370 MPa in a PEEK (polyether ether ketone) mold (diameter of 13 mm)" · 파우치 "sealing … in a pouch, and pressing subsequently at 492 MPa". 운전 구속(지그 · 토크 · 하중) 서술 **0**.
+- `[인쇄]` 제조: SE 전도도 펠릿 370 MPa · 반쪽 · 펠릿 완전지 "all the assembled components were pressed at 370 MPa"(PEEK 몰드 ∅13 mm) · 파우치 봉입 뒤 492 MPa 가압. 운전 구속(지그 · 토크 · 하중) 서술 **0**.
 - `[도표]` Fig. 8c(가위로 자른 파우치가 LED 를 켠다)와 초록 그래픽의 파우치는 **바인더 클립 둘**로 집혀 있다 — 가압 정량 0. Fig. 8d(111 °C 핫플레이트)에는 클립이 안 보인다. `[해석]` 이 파우치를 "무가압 운전" 으로도 "가압 운전" 으로도 인용할 수 없다 — 안전 시연(절단 · 가열)도 압력 조건 없이 인쇄됐다.
 
 ### 3. 이 편이 이 페이지에 **안 준 것**

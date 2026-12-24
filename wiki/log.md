@@ -4254,3 +4254,10 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
   틀림이 0 이면 그런 줄의 틀림 비율은 95 % 신뢰로 약 3.7 % 아래다. 요약본을 근거로 했으므로 요약본 자체의 오류는 가리지 못한다.
 - 반쯤 셋과 같은 꼴 둘을 고쳤다: [[constrained-crb-identifiability]] · [[mode-identifiability-unmeasured-lineage]] — σ_min 의 3–6 % 는 끝점을 **관측으로 더한** 값 (Phase 1h) 이고 제약으로 넣은 결과는 따로 있다 (Phase 1i) ·
   [[spm-grouped-parameter-identifiability]] — 105호의 인쇄 i₀ 둘은 그림 5 가 아니라 보충 자료의 문장이다 · 계보 쪽 두 곳 — "consistent, albeit different in value" 는 두 DVA 의 비교에 붙은 말이다.
+
+## [2026-12-24] verify | 전고체 65–70호 덩어리 — 요약본과 끝까지 대조 (고침 22 · 쪽 판정은 모든 덩어리가 끝난 뒤)
+- 범위: 쪽 아홉에서 65–70호를 다루는 줄 (대조 약 1,450건 · 고침 17) 과 같은 잘못이 남은 다른 줄 다섯.
+- 무거운 셋: [[composite-cathode-percolation-utilization]] — 신품 `θ₀` 세 출처의 값 순서가 뒤바뀌어 있었다 (DEM 0.49 · 해석식 0.99 · 첫 충전 하한 0.64 가 맞다) · 평균장 ≥0.97 의 조건은 80 wt% · λ ≥1.5 다 ·
+  [[nmc-lattice-li-content-calibration]] · [[assb-lampe-contact-product-degeneracy]] — 67호 충전 초반의 +0.07 … +0.17 은 '시편 항' 이 아니라 규약 항을 빼기 전의 격자 맞춤 이동이다 ·
+  [[assb-operando-pressure-signal-attribution]] — '첫 충전 앞머리는 격자를 움직이지 않는다' 는 NCM811 만의 결과다 (NCM111 에는 이 지연이 없다).
+- 원장 §3-b (차) 의 '사용자 승인 대기' 네 곳에 2026-11-24 승인을 붙였다.
