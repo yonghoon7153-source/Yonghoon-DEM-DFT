@@ -2,9 +2,9 @@
   "meta": {
     "market_desk": "us",
     "currency": "USD",
-    "run_id": 28,
-    "release_tag": "run28_20261225073135",
-    "generated_at": "2026-12-25 07:31 KST",
+    "run_id": 29,
+    "release_tag": "run29_20261225074119",
+    "generated_at": "2026-12-25 07:41 KST",
     "as_of_date": "2026-12-24",
     "quotes_updated_at": "2026-12-24 16:00",
     "is_intraday_snapshot": false,
@@ -147,7 +147,7 @@
     "profiles_collected_count": 600
   },
   "macro": {
-    "updated_at": "2026-12-25 07:31 KST",
+    "updated_at": "2026-12-25 07:41 KST",
     "indices": [
       {
         "id": "SPX",
@@ -1209,7 +1209,7 @@
         "change": -0.31,
         "change_pct": -0.29,
         "trade_date": "2026-12-24",
-        "observed_at": "12-25 07:00 KST",
+        "observed_at": "12-25 07:29 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1251,11 +1251,11 @@
         "id": "USDKRW",
         "name": "원/달러",
         "unit": "원",
-        "close": 1333.0,
-        "change": -3.33,
+        "close": 1332.98,
+        "change": -3.35,
         "change_pct": -0.25,
         "trade_date": "2026-12-23",
-        "observed_at": "12-25 07:19 KST",
+        "observed_at": "12-25 07:34 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1268,7 +1268,7 @@
           1342.4,
           1331.51,
           1336.33,
-          1333.0
+          1332.98
         ]
       }
     ],
@@ -1301,7 +1301,7 @@
       "previous_close": 48.7,
       "previous_1_week": 37.4,
       "previous_1_month": 11.0,
-      "timestamp": "2026-12-24T22:14:50",
+      "timestamp": "2026-12-24T22:24:55",
       "source": "CNN Fear & Greed"
     }
   },
