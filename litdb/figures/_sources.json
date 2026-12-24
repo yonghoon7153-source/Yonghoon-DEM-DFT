@@ -6561,10 +6561,11 @@
   ]
  },
  "fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal": {
-  "figures": 33,
+  "figures": 47,
   "generated": "2026-12-24",
   "pdfs": [
-   "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf"
+   "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf",
+   "2. SI Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf"
   ]
  },
  "liang2026_stacking_pressure_anode_free_ssb_three_electrode_interface_fem": {
@@ -6604,6 +6605,14 @@
   "pdfs": [
    "2. Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf",
    "2. Sup Thermodynamic and Kinetic Properties of the Lithium-Silver System.pdf"
+  ]
+ },
+ "jeon2026_xct_lbm_electrolyte_wetting_calendered_electrodes": {
+  "figures": 74,
+  "generated": "2026-12-24",
+  "pdfs": [
+   "1. In-Electrode Electrolyte Wetting Dynamics in Lithium-Ion Batteries Insights from Real-World Electrode Architectures.pdf",
+   "1. Sup2 In-Electrode Electrolyte Wetting Dynamics in Lithium-Ion Batteries Insights from Real-World Electrode Architectures.pdf"
   ]
  }
 }

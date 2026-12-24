@@ -1,0 +1,791 @@
+figure,where,series,x,x_unit,y,y_unit,label,method
+Fig. 2a,main p.6,CH (inlet 0.005 lu),0.25,1e6 lu,0.301,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CH (inlet 0.005 lu),0.5,1e6 lu,0.367,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CH (inlet 0.005 lu),1,1e6 lu,0.482,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CH (inlet 0.005 lu),2,1e6 lu,0.626,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CH (inlet 0.005 lu),3,1e6 lu,0.709,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CH (inlet 0.005 lu),4,1e6 lu,0.75,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CH (inlet 0.005 lu),8,1e6 lu,0.763,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CM (inlet 0.005 lu),0.25,1e6 lu,0.255,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CM (inlet 0.005 lu),0.5,1e6 lu,0.32,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CM (inlet 0.005 lu),1,1e6 lu,0.418,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CM (inlet 0.005 lu),2,1e6 lu,0.566,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CM (inlet 0.005 lu),3,1e6 lu,0.662,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CM (inlet 0.005 lu),4,1e6 lu,0.718,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CM (inlet 0.005 lu),8,1e6 lu,0.794,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CL (inlet 0.005 lu),0.25,1e6 lu,0.262,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CL (inlet 0.005 lu),0.5,1e6 lu,0.323,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CL (inlet 0.005 lu),1,1e6 lu,0.418,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CL (inlet 0.005 lu),2,1e6 lu,0.563,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CL (inlet 0.005 lu),3,1e6 lu,0.662,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CL (inlet 0.005 lu),4,1e6 lu,0.717,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2a,main p.6,CL (inlet 0.005 lu),8,1e6 lu,0.801,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AH (inlet 0.005 lu),0.25,1e6 lu,0.259,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AH (inlet 0.005 lu),0.5,1e6 lu,0.335,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AH (inlet 0.005 lu),1,1e6 lu,0.466,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AH (inlet 0.005 lu),2,1e6 lu,0.659,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AH (inlet 0.005 lu),3,1e6 lu,0.759,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AH (inlet 0.005 lu),4,1e6 lu,0.791,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AH (inlet 0.005 lu),8,1e6 lu,0.81,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AM (inlet 0.005 lu),0.25,1e6 lu,0.281,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AM (inlet 0.005 lu),0.5,1e6 lu,0.37,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AM (inlet 0.005 lu),1,1e6 lu,0.514,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AM (inlet 0.005 lu),2,1e6 lu,0.719,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AM (inlet 0.005 lu),3,1e6 lu,0.823,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AM (inlet 0.005 lu),4,1e6 lu,0.854,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AM (inlet 0.005 lu),8,1e6 lu,0.872,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AL (inlet 0.005 lu),0.25,1e6 lu,0.276,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AL (inlet 0.005 lu),0.5,1e6 lu,0.365,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AL (inlet 0.005 lu),1,1e6 lu,0.529,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AL (inlet 0.005 lu),2,1e6 lu,0.762,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AL (inlet 0.005 lu),3,1e6 lu,0.82,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AL (inlet 0.005 lu),4,1e6 lu,0.851,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 3a,main p.7,AL (inlet 0.005 lu),8,1e6 lu,0.873,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 4d,main p.9,SG (inlet 0.005 lu),0.25,1e6 lu,0.336,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 4d,main p.9,SG (inlet 0.005 lu),0.5,1e6 lu,0.498,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 4d,main p.9,SG (inlet 0.005 lu),1,1e6 lu,0.771,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 4d,main p.9,SG (inlet 0.005 lu),2,1e6 lu,0.974,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),0.25,1e6 lu,0.406,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),0.5,1e6 lu,0.452,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),1,1e6 lu,0.52,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),2,1e6 lu,0.623,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),3,1e6 lu,0.69,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),4,1e6 lu,0.74,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),5,1e6 lu,0.772,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),6,1e6 lu,0.787,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),7,1e6 lu,0.801,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,CH (inlet 0.01 lu),8,1e6 lu,0.806,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,AH (inlet 0.01 lu),0.25,1e6 lu,0.443,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,AH (inlet 0.01 lu),0.5,1e6 lu,0.526,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,AH (inlet 0.01 lu),1,1e6 lu,0.643,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,AH (inlet 0.01 lu),2,1e6 lu,0.751,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,AH (inlet 0.01 lu),3,1e6 lu,0.806,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,AH (inlet 0.01 lu),4,1e6 lu,0.824,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19a,SI p.24,AH (inlet 0.01 lu),8,1e6 lu,0.85,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,CH (inlet 0.001 lu),0.25,1e6 lu,0.209,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,CH (inlet 0.001 lu),0.5,1e6 lu,0.237,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,CH (inlet 0.001 lu),1,1e6 lu,0.256,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,CH (inlet 0.001 lu),2,1e6 lu,0.274,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,CH (inlet 0.001 lu),3,1e6 lu,0.285,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,CH (inlet 0.001 lu),4,1e6 lu,0.293,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,CH (inlet 0.001 lu),8,1e6 lu,0.302,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,AH (inlet 0.001 lu),0.25,1e6 lu,0.135,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,AH (inlet 0.001 lu),0.5,1e6 lu,0.141,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,AH (inlet 0.001 lu),1,1e6 lu,0.144,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. S19c,SI p.24,AH (inlet 0.001 lu),8,1e6 lu,0.144,saturation,digitized,embedded raster; axis-frame pixels calibrated to tick labels; curve centre by colour; ±0.005 (±0.02 before 1e6 lu)
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.05,z/l (0 = separator),0.784,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.05,z/l (0 = separator),0.809,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.05,z/l (0 = separator),0.832,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.05,z/l (0 = separator),0.862,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.1,z/l (0 = separator),0.627,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.1,z/l (0 = separator),0.704,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.1,z/l (0 = separator),0.782,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.1,z/l (0 = separator),0.828,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.2,z/l (0 = separator),0.425,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.2,z/l (0 = separator),0.551,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.2,z/l (0 = separator),0.699,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.2,z/l (0 = separator),0.805,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.3,z/l (0 = separator),0.359,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.3,z/l (0 = separator),0.485,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.3,z/l (0 = separator),0.663,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.3,z/l (0 = separator),0.802,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.4,z/l (0 = separator),0.334,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.4,z/l (0 = separator),0.458,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.4,z/l (0 = separator),0.638,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.4,z/l (0 = separator),0.798,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.5,z/l (0 = separator),0.314,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.5,z/l (0 = separator),0.45,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.5,z/l (0 = separator),0.624,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=4e6 lu,0.5,z/l (0 = separator),0.77,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.5,z/l (0 = separator),0.789,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.6,z/l (0 = separator),0.3,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.6,z/l (0 = separator),0.432,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.6,z/l (0 = separator),0.606,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.6,z/l (0 = separator),0.786,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.7,z/l (0 = separator),0.286,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.7,z/l (0 = separator),0.421,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.7,z/l (0 = separator),0.599,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=4e6 lu,0.7,z/l (0 = separator),0.759,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.7,z/l (0 = separator),0.777,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.8,z/l (0 = separator),0.286,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.8,z/l (0 = separator),0.414,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.8,z/l (0 = separator),0.585,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.8,z/l (0 = separator),0.752,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.9,z/l (0 = separator),0.297,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.9,z/l (0 = separator),0.414,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.9,z/l (0 = separator),0.567,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=4e6 lu,0.9,z/l (0 = separator),0.699,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.9,z/l (0 = separator),0.72,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.95,z/l (0 = separator),0.321,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.95,z/l (0 = separator),0.418,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.95,z/l (0 = separator),0.553,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=4e6 lu,0.95,z/l (0 = separator),0.677,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.95,z/l (0 = separator),0.697,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,0.985,z/l (0 = separator),0.354,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=1e6 lu,0.985,z/l (0 = separator),0.437,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=2e6 lu,0.985,z/l (0 = separator),0.546,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=8e6 lu,0.985,z/l (0 = separator),0.659,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.05,z/l (0 = separator),0.731,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.05,z/l (0 = separator),0.756,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.05,z/l (0 = separator),0.776,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.05,z/l (0 = separator),0.804,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.1,z/l (0 = separator),0.583,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.1,z/l (0 = separator),0.631,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.1,z/l (0 = separator),0.688,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.1,z/l (0 = separator),0.745,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.1,z/l (0 = separator),0.781,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.2,z/l (0 = separator),0.419,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.2,z/l (0 = separator),0.516,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.2,z/l (0 = separator),0.606,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.2,z/l (0 = separator),0.726,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.2,z/l (0 = separator),0.784,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.3,z/l (0 = separator),0.355,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.3,z/l (0 = separator),0.468,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.3,z/l (0 = separator),0.592,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.3,z/l (0 = separator),0.726,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.3,z/l (0 = separator),0.804,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.4,z/l (0 = separator),0.313,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.4,z/l (0 = separator),0.423,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.4,z/l (0 = separator),0.569,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.4,z/l (0 = separator),0.731,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.4,z/l (0 = separator),0.822,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.5,z/l (0 = separator),0.279,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.5,z/l (0 = separator),0.398,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.5,z/l (0 = separator),0.569,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.5,z/l (0 = separator),0.731,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.5,z/l (0 = separator),0.818,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.6,z/l (0 = separator),0.245,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.6,z/l (0 = separator),0.37,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.6,z/l (0 = separator),0.549,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.6,z/l (0 = separator),0.733,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.6,z/l (0 = separator),0.825,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.7,z/l (0 = separator),0.218,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.7,z/l (0 = separator),0.345,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.7,z/l (0 = separator),0.535,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.7,z/l (0 = separator),0.742,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.7,z/l (0 = separator),0.831,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.8,z/l (0 = separator),0.197,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.8,z/l (0 = separator),0.32,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.8,z/l (0 = separator),0.521,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.8,z/l (0 = separator),0.735,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.8,z/l (0 = separator),0.82,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.9,z/l (0 = separator),0.193,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.9,z/l (0 = separator),0.297,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.9,z/l (0 = separator),0.523,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.9,z/l (0 = separator),0.717,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.9,z/l (0 = separator),0.813,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.95,z/l (0 = separator),0.202,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.95,z/l (0 = separator),0.304,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.95,z/l (0 = separator),0.517,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.95,z/l (0 = separator),0.71,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.95,z/l (0 = separator),0.808,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=0.5e6 lu,0.985,z/l (0 = separator),0.245,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=1e6 lu,0.985,z/l (0 = separator),0.33,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=2e6 lu,0.985,z/l (0 = separator),0.525,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=4e6 lu,0.985,z/l (0 = separator),0.694,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2c,main p.6,CM t=8e6 lu,0.985,z/l (0 = separator),0.783,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.05,z/l (0 = separator),0.827,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.05,z/l (0 = separator),0.845,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.05,z/l (0 = separator),0.872,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.1,z/l (0 = separator),0.713,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.1,z/l (0 = separator),0.749,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.1,z/l (0 = separator),0.786,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.1,z/l (0 = separator),0.827,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.1,z/l (0 = separator),0.843,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.2,z/l (0 = separator),0.434,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.2,z/l (0 = separator),0.55,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.2,z/l (0 = separator),0.662,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.2,z/l (0 = separator),0.776,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.2,z/l (0 = separator),0.827,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.3,z/l (0 = separator),0.315,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.3,z/l (0 = separator),0.452,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.3,z/l (0 = separator),0.603,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.3,z/l (0 = separator),0.761,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.4,z/l (0 = separator),0.258,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.4,z/l (0 = separator),0.402,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.4,z/l (0 = separator),0.56,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.4,z/l (0 = separator),0.747,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.4,z/l (0 = separator),0.838,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.5,z/l (0 = separator),0.22,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.5,z/l (0 = separator),0.359,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.5,z/l (0 = separator),0.535,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.5,z/l (0 = separator),0.736,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.5,z/l (0 = separator),0.84,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.6,z/l (0 = separator),0.195,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.6,z/l (0 = separator),0.327,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.6,z/l (0 = separator),0.502,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.6,z/l (0 = separator),0.708,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.6,z/l (0 = separator),0.818,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.7,z/l (0 = separator),0.188,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.7,z/l (0 = separator),0.288,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.7,z/l (0 = separator),0.477,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.7,z/l (0 = separator),0.667,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.8,z/l (0 = separator),0.195,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.8,z/l (0 = separator),0.267,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.8,z/l (0 = separator),0.471,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.8,z/l (0 = separator),0.665,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.9,z/l (0 = separator),0.227,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.9,z/l (0 = separator),0.299,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.9,z/l (0 = separator),0.482,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.9,z/l (0 = separator),0.662,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.9,z/l (0 = separator),0.786,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.95,z/l (0 = separator),0.261,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.95,z/l (0 = separator),0.332,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.95,z/l (0 = separator),0.493,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.95,z/l (0 = separator),0.66,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=0.5e6 lu,0.985,z/l (0 = separator),0.315,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=1e6 lu,0.985,z/l (0 = separator),0.373,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=2e6 lu,0.985,z/l (0 = separator),0.509,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=4e6 lu,0.985,z/l (0 = separator),0.646,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2d,main p.6,CL t=8e6 lu,0.985,z/l (0 = separator),0.729,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.05,z/l (0 = separator),0.85,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.05,z/l (0 = separator),0.879,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.1,z/l (0 = separator),0.774,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.1,z/l (0 = separator),0.791,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.1,z/l (0 = separator),0.82,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.1,z/l (0 = separator),0.845,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.2,z/l (0 = separator),0.569,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.2,z/l (0 = separator),0.66,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.2,z/l (0 = separator),0.754,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.2,z/l (0 = separator),0.827,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.3,z/l (0 = separator),0.452,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.3,z/l (0 = separator),0.594,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.3,z/l (0 = separator),0.751,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.3,z/l (0 = separator),0.838,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.4,z/l (0 = separator),0.345,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.4,z/l (0 = separator),0.518,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.4,z/l (0 = separator),0.685,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.4,z/l (0 = separator),0.811,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.4,z/l (0 = separator),0.832,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.5,z/l (0 = separator),0.269,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.5,z/l (0 = separator),0.468,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.5,z/l (0 = separator),0.69,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.5,z/l (0 = separator),0.811,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.5,z/l (0 = separator),0.829,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.6,z/l (0 = separator),0.178,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.6,z/l (0 = separator),0.39,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.6,z/l (0 = separator),0.633,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.6,z/l (0 = separator),0.8,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.6,z/l (0 = separator),0.822,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.7,z/l (0 = separator),0.171,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.7,z/l (0 = separator),0.333,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.7,z/l (0 = separator),0.601,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.7,z/l (0 = separator),0.804,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.7,z/l (0 = separator),0.825,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.8,z/l (0 = separator),0.148,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.8,z/l (0 = separator),0.303,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.8,z/l (0 = separator),0.607,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.8,z/l (0 = separator),0.777,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.8,z/l (0 = separator),0.811,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.9,z/l (0 = separator),0.137,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.9,z/l (0 = separator),0.274,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.9,z/l (0 = separator),0.55,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.9,z/l (0 = separator),0.761,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.9,z/l (0 = separator),0.816,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.95,z/l (0 = separator),0.16,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.95,z/l (0 = separator),0.279,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.95,z/l (0 = separator),0.53,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.95,z/l (0 = separator),0.758,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.95,z/l (0 = separator),0.804,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=0.5e6 lu,0.985,z/l (0 = separator),0.191,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=1e6 lu,0.985,z/l (0 = separator),0.288,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=2e6 lu,0.985,z/l (0 = separator),0.519,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=4e6 lu,0.985,z/l (0 = separator),0.759,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3b,main p.7,AH t=8e6 lu,0.985,z/l (0 = separator),0.804,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.05,z/l (0 = separator),0.843,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.05,z/l (0 = separator),0.879,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.1,z/l (0 = separator),0.758,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.1,z/l (0 = separator),0.786,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.1,z/l (0 = separator),0.82,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.1,z/l (0 = separator),0.85,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.2,z/l (0 = separator),0.649,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.2,z/l (0 = separator),0.71,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.2,z/l (0 = separator),0.791,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.2,z/l (0 = separator),0.875,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.3,z/l (0 = separator),0.557,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.3,z/l (0 = separator),0.665,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.3,z/l (0 = separator),0.799,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.3,z/l (0 = separator),0.884,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.4,z/l (0 = separator),0.411,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.4,z/l (0 = separator),0.585,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.4,z/l (0 = separator),0.772,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.4,z/l (0 = separator),0.893,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.5,z/l (0 = separator),0.287,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.5,z/l (0 = separator),0.495,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.5,z/l (0 = separator),0.736,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.5,z/l (0 = separator),0.9,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.6,z/l (0 = separator),0.203,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.6,z/l (0 = separator),0.432,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.6,z/l (0 = separator),0.706,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.6,z/l (0 = separator),0.905,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.7,z/l (0 = separator),0.148,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.7,z/l (0 = separator),0.351,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.7,z/l (0 = separator),0.669,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=4e6 lu,0.7,z/l (0 = separator),0.87,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.7,z/l (0 = separator),0.889,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.8,z/l (0 = separator),0.127,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.8,z/l (0 = separator),0.349,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.8,z/l (0 = separator),0.671,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=4e6 lu,0.8,z/l (0 = separator),0.855,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.9,z/l (0 = separator),0.125,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.9,z/l (0 = separator),0.315,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.9,z/l (0 = separator),0.614,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=4e6 lu,0.9,z/l (0 = separator),0.813,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.9,z/l (0 = separator),0.88,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.95,z/l (0 = separator),0.139,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.95,z/l (0 = separator),0.297,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.95,z/l (0 = separator),0.605,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=4e6 lu,0.95,z/l (0 = separator),0.797,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=8e6 lu,0.95,z/l (0 = separator),0.877,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=0.5e6 lu,0.985,z/l (0 = separator),0.189,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=1e6 lu,0.985,z/l (0 = separator),0.326,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=2e6 lu,0.985,z/l (0 = separator),0.589,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3c,main p.7,AM t=4e6 lu,0.985,z/l (0 = separator),0.783,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.05,z/l (0 = separator),0.841,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.05,z/l (0 = separator),0.864,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.05,z/l (0 = separator),0.886,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.1,z/l (0 = separator),0.765,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.1,z/l (0 = separator),0.793,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.1,z/l (0 = separator),0.823,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.1,z/l (0 = separator),0.855,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.1,z/l (0 = separator),0.875,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.2,z/l (0 = separator),0.603,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.2,z/l (0 = separator),0.692,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.2,z/l (0 = separator),0.788,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.2,z/l (0 = separator),0.848,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.3,z/l (0 = separator),0.486,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.3,z/l (0 = separator),0.678,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.3,z/l (0 = separator),0.822,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.3,z/l (0 = separator),0.861,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.3,z/l (0 = separator),0.88,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.4,z/l (0 = separator),0.356,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.4,z/l (0 = separator),0.633,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.4,z/l (0 = separator),0.804,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.4,z/l (0 = separator),0.873,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.4,z/l (0 = separator),0.889,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.5,z/l (0 = separator),0.294,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.5,z/l (0 = separator),0.571,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.5,z/l (0 = separator),0.809,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.5,z/l (0 = separator),0.896,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.6,z/l (0 = separator),0.248,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.6,z/l (0 = separator),0.493,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.6,z/l (0 = separator),0.809,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.6,z/l (0 = separator),0.884,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.7,z/l (0 = separator),0.201,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.7,z/l (0 = separator),0.383,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.7,z/l (0 = separator),0.791,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.7,z/l (0 = separator),0.871,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.7,z/l (0 = separator),0.889,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.8,z/l (0 = separator),0.128,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.8,z/l (0 = separator),0.306,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.8,z/l (0 = separator),0.72,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.8,z/l (0 = separator),0.859,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.8,z/l (0 = separator),0.877,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.9,z/l (0 = separator),0.112,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.9,z/l (0 = separator),0.251,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.9,z/l (0 = separator),0.623,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.9,z/l (0 = separator),0.823,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.95,z/l (0 = separator),0.137,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.95,z/l (0 = separator),0.262,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.95,z/l (0 = separator),0.61,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.95,z/l (0 = separator),0.823,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=0.5e6 lu,0.985,z/l (0 = separator),0.18,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=1e6 lu,0.985,z/l (0 = separator),0.294,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=2e6 lu,0.985,z/l (0 = separator),0.619,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=4e6 lu,0.985,z/l (0 = separator),0.818,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 3d,main p.7,AL t=8e6 lu,0.985,z/l (0 = separator),0.839,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.05,z/l (0 = separator),0.926,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.1,z/l (0 = separator),0.817,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.1,z/l (0 = separator),0.835,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.1,z/l (0 = separator),0.858,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.1,z/l (0 = separator),0.878,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.1,z/l (0 = separator),0.905,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.2,z/l (0 = separator),0.627,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.2,z/l (0 = separator),0.667,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.2,z/l (0 = separator),0.742,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.2,z/l (0 = separator),0.822,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.2,z/l (0 = separator),0.861,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.3,z/l (0 = separator),0.49,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.3,z/l (0 = separator),0.558,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.3,z/l (0 = separator),0.675,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.3,z/l (0 = separator),0.8,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.3,z/l (0 = separator),0.861,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.4,z/l (0 = separator),0.403,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.4,z/l (0 = separator),0.493,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.4,z/l (0 = separator),0.632,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.4,z/l (0 = separator),0.773,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.4,z/l (0 = separator),0.843,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.5,z/l (0 = separator),0.368,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.5,z/l (0 = separator),0.458,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.5,z/l (0 = separator),0.602,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.5,z/l (0 = separator),0.745,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.5,z/l (0 = separator),0.827,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.6,z/l (0 = separator),0.357,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.6,z/l (0 = separator),0.445,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.6,z/l (0 = separator),0.572,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.6,z/l (0 = separator),0.728,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.6,z/l (0 = separator),0.815,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.7,z/l (0 = separator),0.345,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.7,z/l (0 = separator),0.433,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.7,z/l (0 = separator),0.562,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.7,z/l (0 = separator),0.723,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.7,z/l (0 = separator),0.812,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.8,z/l (0 = separator),0.347,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.8,z/l (0 = separator),0.432,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.8,z/l (0 = separator),0.548,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.8,z/l (0 = separator),0.695,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.8,z/l (0 = separator),0.79,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.9,z/l (0 = separator),0.338,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.9,z/l (0 = separator),0.428,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.9,z/l (0 = separator),0.54,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.9,z/l (0 = separator),0.67,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.9,z/l (0 = separator),0.76,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.95,z/l (0 = separator),0.362,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.95,z/l (0 = separator),0.43,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.95,z/l (0 = separator),0.533,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.95,z/l (0 = separator),0.653,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.95,z/l (0 = separator),0.727,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=0.5e6 lu,0.985,z/l (0 = separator),0.398,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=1e6 lu,0.985,z/l (0 = separator),0.455,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=2e6 lu,0.985,z/l (0 = separator),0.548,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=4e6 lu,0.985,z/l (0 = separator),0.653,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5b,main p.11,CH (inlet 0.01 lu) t=8e6 lu,0.985,z/l (0 = separator),0.713,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.05,z/l (0 = separator),0.902,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.1,z/l (0 = separator),0.897,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.2,z/l (0 = separator),0.807,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.2,z/l (0 = separator),0.834,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.2,z/l (0 = separator),0.897,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.3,z/l (0 = separator),0.706,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.3,z/l (0 = separator),0.773,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.3,z/l (0 = separator),0.804,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.3,z/l (0 = separator),0.891,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.4,z/l (0 = separator),0.603,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.4,z/l (0 = separator),0.716,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.4,z/l (0 = separator),0.807,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.4,z/l (0 = separator),0.866,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.4,z/l (0 = separator),0.887,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.5,z/l (0 = separator),0.511,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.5,z/l (0 = separator),0.661,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.5,z/l (0 = separator),0.771,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.5,z/l (0 = separator),0.831,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.5,z/l (0 = separator),0.856,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.6,z/l (0 = separator),0.445,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.6,z/l (0 = separator),0.603,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.6,z/l (0 = separator),0.743,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.6,z/l (0 = separator),0.819,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.6,z/l (0 = separator),0.844,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.7,z/l (0 = separator),0.353,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.7,z/l (0 = separator),0.533,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.7,z/l (0 = separator),0.718,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.7,z/l (0 = separator),0.794,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.7,z/l (0 = separator),0.829,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.8,z/l (0 = separator),0.251,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.8,z/l (0 = separator),0.486,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.8,z/l (0 = separator),0.684,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.8,z/l (0 = separator),0.797,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.8,z/l (0 = separator),0.846,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.9,z/l (0 = separator),0.235,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.9,z/l (0 = separator),0.446,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.9,z/l (0 = separator),0.651,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.9,z/l (0 = separator),0.786,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.9,z/l (0 = separator),0.834,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.95,z/l (0 = separator),0.238,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.95,z/l (0 = separator),0.401,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.95,z/l (0 = separator),0.611,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.95,z/l (0 = separator),0.769,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.95,z/l (0 = separator),0.814,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=0.5e6 lu,0.985,z/l (0 = separator),0.295,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=1e6 lu,0.985,z/l (0 = separator),0.433,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=2e6 lu,0.985,z/l (0 = separator),0.626,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=4e6 lu,0.985,z/l (0 = separator),0.778,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 5e,main p.11,AH (inlet 0.01 lu) t=8e6 lu,0.985,z/l (0 = separator),0.807,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.05,z/l (0 = separator),0.998,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.1,z/l (0 = separator),0.998,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.2,z/l (0 = separator),0.957,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.2,z/l (0 = separator),0.977,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.2,z/l (0 = separator),0.998,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.3,z/l (0 = separator),0.782,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.3,z/l (0 = separator),0.948,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.3,z/l (0 = separator),0.996,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.4,z/l (0 = separator),0.585,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.4,z/l (0 = separator),0.868,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.4,z/l (0 = separator),0.995,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.5,z/l (0 = separator),0.4,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.5,z/l (0 = separator),0.83,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.5,z/l (0 = separator),0.998,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.6,z/l (0 = separator),0.311,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.6,z/l (0 = separator),0.774,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.6,z/l (0 = separator),0.995,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.7,z/l (0 = separator),0.238,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.7,z/l (0 = separator),0.675,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.7,z/l (0 = separator),0.998,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.8,z/l (0 = separator),0.185,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.8,z/l (0 = separator),0.579,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.8,z/l (0 = separator),0.996,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.9,z/l (0 = separator),0.11,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.9,z/l (0 = separator),0.496,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.9,z/l (0 = separator),0.998,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.95,z/l (0 = separator),0.095,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.95,z/l (0 = separator),0.473,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.95,z/l (0 = separator),0.998,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=0.5e6 lu,0.985,z/l (0 = separator),0.15,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=1e6 lu,0.985,z/l (0 = separator),0.491,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 4e,main p.9,SG t=2e6 lu,0.985,z/l (0 = separator),0.995,saturation,digitized,"embedded raster; column scan, nearest legend colour, largest run; ±0.01; overlapped curves left out"
+Fig. 2b,main p.6,CH t=0.5e6 lu,1.0,z/l (0 = separator),0.38,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2b,main p.6,CH t=1e6 lu,1.0,z/l (0 = separator),0.46,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2b,main p.6,CH t=2e6 lu,1.0,z/l (0 = separator),0.55,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2b,main p.6,CH t=4e6 lu,1.0,z/l (0 = separator),0.63,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2b,main p.6,CH t=8e6 lu,1.0,z/l (0 = separator),0.64,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2c,main p.6,CM t=0.5e6 lu,1.0,z/l (0 = separator),0.31,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2c,main p.6,CM t=1e6 lu,1.0,z/l (0 = separator),0.38,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2c,main p.6,CM t=2e6 lu,1.0,z/l (0 = separator),0.54,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2c,main p.6,CM t=4e6 lu,1.0,z/l (0 = separator),0.69,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2c,main p.6,CM t=8e6 lu,1.0,z/l (0 = separator),0.76,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2d,main p.6,CL t=0.5e6 lu,1.0,z/l (0 = separator),0.38,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2d,main p.6,CL t=1e6 lu,1.0,z/l (0 = separator),0.42,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2d,main p.6,CL t=2e6 lu,1.0,z/l (0 = separator),0.52,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2d,main p.6,CL t=4e6 lu,1.0,z/l (0 = separator),0.64,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 2d,main p.6,CL t=8e6 lu,1.0,z/l (0 = separator),0.7,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3b,main p.7,AH t=0.5e6 lu,1.0,z/l (0 = separator),0.21,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3b,main p.7,AH t=1e6 lu,1.0,z/l (0 = separator),0.3,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3b,main p.7,AH t=2e6 lu,1.0,z/l (0 = separator),0.52,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3b,main p.7,AH t=4e6 lu,1.0,z/l (0 = separator),0.76,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3b,main p.7,AH t=8e6 lu,1.0,z/l (0 = separator),0.79,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3c,main p.7,AM t=0.5e6 lu,1.0,z/l (0 = separator),0.26,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3c,main p.7,AM t=1e6 lu,1.0,z/l (0 = separator),0.38,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3c,main p.7,AM t=2e6 lu,1.0,z/l (0 = separator),0.59,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3c,main p.7,AM t=4e6 lu,1.0,z/l (0 = separator),0.76,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3c,main p.7,AM t=8e6 lu,1.0,z/l (0 = separator),0.82,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3d,main p.7,AL t=0.5e6 lu,1.0,z/l (0 = separator),0.24,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3d,main p.7,AL t=1e6 lu,1.0,z/l (0 = separator),0.34,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3d,main p.7,AL t=2e6 lu,1.0,z/l (0 = separator),0.63,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3d,main p.7,AL t=4e6 lu,1.0,z/l (0 = separator),0.79,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 3d,main p.7,AL t=8e6 lu,1.0,z/l (0 = separator),0.83,saturation,digitized,embedded raster; curve end at the frame edge; ±0.02
+Fig. 6c,main p.13,CH R_ion,0,h,4.01,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,0.25,h,4.07,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,0.5,h,4.15,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,1,h,4.19,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,2,h,4.21,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,4,h,4.23,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,6,h,4.24,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,8,h,4.24,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,10,h,4.25,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CH R_ion,12,h,4.25,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,0,h,3.31,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,0.25,h,3.36,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,0.5,h,3.42,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,1,h,3.47,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,2,h,3.5,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,4,h,3.55,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,6,h,3.58,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,8,h,3.59,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,10,h,3.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CM R_ion,12,h,3.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,0,h,2.68,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,0.25,h,2.77,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,0.5,h,2.82,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,1,h,2.89,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,2,h,2.95,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,4,h,3.05,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,6,h,3.08,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,8,h,3.09,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,10,h,3.1,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6c,main p.13,CL R_ion,12,h,3.13,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,0,h,10.15,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,0.25,h,10.0,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,0.5,h,9.96,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,1,h,9.9,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,2,h,9.78,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,4,h,9.66,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,6,h,9.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,8,h,9.6,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,10,h,9.6,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AH R_ion,12,h,9.61,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,0,h,7.11,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,0.25,h,7.01,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,0.5,h,6.97,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,1,h,6.92,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,2,h,6.82,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,4,h,6.72,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,6,h,6.7,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,8,h,6.69,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,10,h,6.68,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AM R_ion,12,h,6.68,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,0,h,3.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,0.25,h,3.55,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,0.5,h,3.53,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,1,h,3.49,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,2,h,3.43,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,4,h,3.4,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,6,h,3.39,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,8,h,3.37,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,10,h,3.37,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6e,main p.13,AL R_ion,12,h,3.37,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,0,h,2.35,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,0.25,h,2.35,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,0.5,h,2.35,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,1,h,2.4,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,2,h,2.4,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,4,h,2.4,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,6,h,2.57,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,8,h,2.68,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,10,h,2.79,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CH R_contact,12,h,2.79,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,0,h,5.81,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,0.25,h,5.92,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,0.5,h,6.09,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,1,h,6.2,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,2,h,6.42,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,4,h,6.54,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,6,h,6.93,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,8,h,7.71,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,10,h,8.04,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CM R_contact,12,h,8.49,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,0,h,39.53,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,0.25,h,40.97,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,0.5,h,42.2,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,1,h,43.65,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,2,h,45.94,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,4,h,50.11,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,6,h,52.23,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,8,h,55.57,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,10,h,58.09,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6d,main p.13,CL R_contact,12,h,61.36,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,0,h,1.0,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,0.25,h,0.91,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,0.5,h,0.68,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,1,h,0.64,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,2,h,0.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,4,h,0.63,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,6,h,0.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,8,h,0.6,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,10,h,0.6,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AH R_contact,12,h,0.6,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,0,h,0.83,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,0.25,h,0.83,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,0.5,h,0.8,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,1,h,0.8,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,2,h,0.73,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,4,h,0.73,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,6,h,0.7,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,8,h,0.7,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,10,h,0.7,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AM R_contact,12,h,0.7,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,0,h,1.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,0.25,h,1.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,0.5,h,1.62,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,1,h,1.63,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,2,h,1.61,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,4,h,1.57,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,6,h,1.55,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,8,h,1.52,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,10,h,1.49,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. 6f,main p.13,AL R_contact,12,h,1.46,R (printed without unit),digitized,"embedded raster; marker centre; ±0.02 (anode axis is broken: equal tick spacing assumed); no unit printed (resolves to ohm, whole cell)"
+Fig. S16k,SI p.21,AH + PE,1,min,15.6,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + PE,5,min,15.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + PE,10,min,16.3,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + PE,30,min,17.2,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + PE,60,min,20.0,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + PE,180,min,20.4,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + PE,360,min,22.0,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + PE,720,min,22.1,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,1,min,15.6,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,5,min,16.6,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,10,min,20.4,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,30,min,20.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,60,min,21.5,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,180,min,21.7,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,360,min,21.8,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16k,SI p.21,AH + CC-PE,720,min,21.8,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,1,min,11.6,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,5,min,14.3,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,10,min,14.4,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,30,min,14.6,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,60,min,14.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,180,min,15.1,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,360,min,15.3,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + PE,720,min,15.3,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,1,min,12.0,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,5,min,14.7,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,10,min,14.8,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,30,min,14.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,60,min,14.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,180,min,14.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,360,min,14.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16j,SI p.21,CH + CC-PE,720,min,14.9,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,1,min,70,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,5,min,76,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,10,min,90,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,30,min,96,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,60,min,96,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,180,min,98,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,360,min,99,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator PE,720,min,99,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,1,min,117,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,5,min,119,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,10,min,124,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,30,min,126,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,60,min,128,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,180,min,132,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,360,min,133,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S16i,SI p.21,separator CC-PE,720,min,132,uptake %,digitized,embedded raster; marker centre; ±0.1 %p (separator ±1)
+Fig. S23,SI p.25,CL,0.5,h,21.4,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CL,1,h,21.8,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CL,3,h,22.3,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CL,6,h,23.1,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CM,0.5,h,15.8,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CM,1,h,17.4,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CM,3,h,17.4,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CM,6,h,17.8,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CH,0.5,h,13.5,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CH,1,h,13.5,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CH,3,h,13.8,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,CH,6,h,14.3,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AL,0.5,h,30.5,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AL,1,h,30.9,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AL,3,h,31.5,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AL,6,h,33.5,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AM,0.5,h,26.9,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AM,1,h,27.4,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AM,3,h,27.7,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AM,6,h,30.5,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AH,0.5,h,19.4,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AH,1,h,21.7,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AH,3,h,21.4,uptake %,digitized,embedded raster; bar top
+Fig. S23,SI p.25,AH,6,h,23.4,uptake %,digitized,embedded raster; bar top
+Fig. S6,SI p.13,CH mean air pressure,0.5,1e6 lu,0.193,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CH mean air pressure,1,1e6 lu,0.156,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CH mean air pressure,2,1e6 lu,0.109,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CH mean air pressure,4,1e6 lu,0.071,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CH mean air pressure,8,1e6 lu,0.067,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CM mean air pressure,0.5,1e6 lu,0.219,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CM mean air pressure,1,1e6 lu,0.185,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CM mean air pressure,2,1e6 lu,0.137,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CM mean air pressure,4,1e6 lu,0.085,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CM mean air pressure,8,1e6 lu,0.061,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CL mean air pressure,0.5,1e6 lu,0.209,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CL mean air pressure,1,1e6 lu,0.177,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CL mean air pressure,2,1e6 lu,0.132,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CL mean air pressure,4,1e6 lu,0.085,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,CL mean air pressure,8,1e6 lu,0.059,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AH mean air pressure,0.5,1e6 lu,0.209,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AH mean air pressure,1,1e6 lu,0.162,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AH mean air pressure,2,1e6 lu,0.099,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AH mean air pressure,4,1e6 lu,0.055,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AH mean air pressure,8,1e6 lu,0.048,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AM mean air pressure,0.5,1e6 lu,0.2,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AM mean air pressure,1,1e6 lu,0.15,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AM mean air pressure,2,1e6 lu,0.083,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AM mean air pressure,4,1e6 lu,0.039,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AM mean air pressure,8,1e6 lu,0.03,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AL mean air pressure,0.5,1e6 lu,0.204,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AL mean air pressure,1,1e6 lu,0.15,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AL mean air pressure,2,1e6 lu,0.07,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AL mean air pressure,4,1e6 lu,0.05,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S6,SI p.13,AL mean air pressure,8,1e6 lu,0.033,lu,digitized,embedded raster; marker centre; ±0.003 lu
+Fig. S2,SI p.11,CH mean pore throat (0.1-0.9 of thickness),0.1-0.9,normalised thickness,1.58,um,digitized,embedded raster; mean of column scan
+Fig. S2,SI p.11,CM mean pore throat (0.1-0.9 of thickness),0.1-0.9,normalised thickness,1.76,um,digitized,embedded raster; mean of column scan
+Fig. S2,SI p.11,CL mean pore throat (0.1-0.9 of thickness),0.1-0.9,normalised thickness,1.88,um,digitized,embedded raster; mean of column scan
+Fig. S2,SI p.11,AH mean pore throat (0.1-0.9 of thickness),0.1-0.9,normalised thickness,2.2,um,digitized,embedded raster; mean of column scan
+Fig. S2,SI p.11,AM mean pore throat (0.1-0.9 of thickness),0.1-0.9,normalised thickness,2.73,um,digitized,embedded raster; mean of column scan
+Fig. S2,SI p.11,AL mean pore throat (0.1-0.9 of thickness),0.1-0.9,normalised thickness,2.82,um,digitized,embedded raster; mean of column scan
