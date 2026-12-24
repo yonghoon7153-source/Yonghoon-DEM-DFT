@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 465편 · 생성 2026-12-24
+> digest 466편 · 생성 2026-12-24
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -368,7 +368,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | X-CT 실구조(Ebner 2013)를 초기형상으로 쓴 DEM 으로 NMC111 양극 캘린더링 — 박리(실은 수직 인장) 시험으로 입자–집전체 bond 강도 보정 · 30/60/200 MPa 가압–제하 · 힘사슬·응력텐서·집전체 매립·체적에너지밀도 — Zhang·Gao·Xiao·Ding (JOM 2026) | DEM (Hertz–Mindlin + linear parallel bond · 코드 미명시 · X-CT 초기 | 2026-09-26 | 🖼 62 |
 | `zhou2019_mpfem_2d_copper_powder_die_compaction_release` | 2D 구리 원판 ≈200 개를 입자마다 FE 메시로 (MPFEM · MSC.Marc) 단동 다이 압축 → 탈압 0 MPa 까지 — 상대밀도 0.740 → 0.984 (723 MPa) · 탈압 뒤 입자 평균 von Mises ≈260 MPa 가 남고 압분체 아래쪽이 갈라진다 ★★ [DEM 우선 (수영)] 2D 49 원판 S | MPFEM 2D (MSC.Marc · 입자마다 요소 132 · 절점 169 · 갱신 라그랑주 · node-t | 2026-11-25 | 🖼 16 |
 
-## 화학-기계 열화 · 계면 (42편)
+## 화학-기계 열화 · 계면 (43편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -396,6 +396,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `lee2026_thioctic_acid_composite_se_porous_carbon_cc_near_ambient_li_metal_assb` | Coupling electrolyte mechanical reinforcement and interfacial stress relaxation for near-ambient sulfide all-solid-state lithium metal batteries — Lee (Hyeongseok), Sung … Lee (You | exp · 복합 고체전해질 (Li₆PS₅Cl + 제자리 중합 poly(thioctic acid)) · 다공  | 2026-12-21 | 🖼 98 |
 | `li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review` | 고체전지의 화학-기계 결합 리뷰 — 응력의 출처 (삽입 변형 · 상변태 · 석출/박리 · 적층압) → 기계 지표 (식 20 개) → 다중 규모 파괴 전파 (접촉 손실 · 수축 저항 · 필라멘트 · 벌크 파괴) → 평가 지표 → 완화 (복합양극 = 입자 접촉망 · 압력 = 시공간 경계조건) · 자체 계산 0 · 새 데이터  | review (화학-기계 결합 · contact 손실 · constriction 저항 · 적층압 = 시공간  | 2026-12-18 | 🖼 50 |
 | `li2026_electrochemomechanical_coupling_asslmb_review` | 전고체 리튬금속전지 (ASSLMB) 의 전기-화학-기계 결합 리뷰 — 응력의 출처 (양극 부피변화 · 복합양극 부조화 · Li 석출/박리 · 적층압 · 열) → 전기화학 영향 → 파괴 양식 → 측정법 → 완화 전략 → AI · ⚠ 표 3 의 Li₆PS₅Cl E = 4.7 GPa 는 13 % 다공 펠릿값 · 표 3 인용 번 | review (전기-화학-기계 결합 · 전고체 Li 금속전지 · 측정 + 연속체/해석/위상장 모델 정리 —  | 2026-10-13 | 🖼 17 |
+| `liang2026_stacking_pressure_anode_free_ssb_three_electrode_interface_fem` | Stacking Pressure-Driven Interfacial Dynamics in Anode-Free Solid-State Lithium Batteries — Liang, Bohnen, Müller et al. (Advanced Science 2026, e76888) | mixed | 2026-12-24 | 🖼 46 |
 | `lin2024_solid_electrolyte_pore_arrangement_filament_failure` | 냉간 일축 성형한 Li₆PS₅Cl에서 미분의 낮은 평균 기공률은 높은 단락 전류를 보장하지 않는다 — 미분·저압 시편의 국소 기공 집중, 고체상 수송 굴곡도 편차와 Li 계면 전류 집중을 XCT·대칭셀·영상 기반 계산으로 연결했지만 파괴 경로나 탈압을 직접 측정한 것은 아니다 — Lin et al. (ACS Energy  | 실험 (순수 LPSCl 냉간 일축 성형·XCT·Li 대칭셀 CCD/EIS) + 3D 영상 기반 유한체적 수송 | 2026-11-29 | 🖼 14 |
 | `liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination` | The effect of volume change and stack pressure on solid-state battery cathodes — Liu, Pu, Doerrer, Spencer Jolly, House, Melvin, Adamson, Grant, Gao, Bruce (SusMat 2023, 3, 721–728 | exp · 복합 양극 스택압 순환 (0.1–50 MPa) · 3 전극 셀 · in-situ XRD · P-F | 2026-12-18 | 🖼 31 |
 | `liu2024_grain_level_chemomechanics_composite_cathode_degradation` | NMC811 결정립의 기저면 Li 확산과 방향별 격자 변형을 결합하면 방전 때도 양극–전해질 계면에 인장이 남고, 입자 외곽의 소성전단은 산소 결핍과 용량 손실의 지표가 된다 — 균열·접촉 분리·스택 가압을 풀지 않은 3D 화학역학 FEM · Chuanlai Liu et al. (Nature Communications,  | FEM · 3D 단일 NMC811 이차입자/연속 고체전해질 RVE · 정전류 반응–확산 + 유한변형 결정소성 | 2026-11-29 | 🖼 8 |

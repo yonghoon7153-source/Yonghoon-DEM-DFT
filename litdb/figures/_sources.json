@@ -6566,5 +6566,13 @@
   "pdfs": [
    "3. Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance for Robust Lithium Metal All-Solid-State Batteries.pdf"
   ]
+ },
+ "liang2026_stacking_pressure_anode_free_ssb_three_electrode_interface_fem": {
+  "figures": 46,
+  "generated": "2026-12-24",
+  "pdfs": [
+   "liang2026_main.pdf",
+   "liang2026_SI.pdf"
+  ]
  }
 }
