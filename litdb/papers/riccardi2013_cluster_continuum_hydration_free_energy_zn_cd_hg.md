@@ -165,7 +165,7 @@ ESP 없음 · NEB 없음 · MD (역장 · 상자 · RDF) 없음 · IR/Raman 비�
 | MP2/CBS · PCM_UFF (표 S6) | −433.3 | −440.2 | −447.6 | −454.2 | −456.6 | −457.1 | −463.4 | −468.7 | — | −30.1 | −24.8 |
 | B3LYP-D/aTZ · SMD (표 S7) | −476.4 | −487.3 | −496.8 | −503.7 | −503.7 | −497.6 | −494.6 | −500.9 | — | +1.1 | +7.4 |
 
-값은 [인쇄] · 굵은 글씨 = 원문이 변분 최소라고 찍은 자리 · 오차 = 실험 − 계산 [카드 산술]. B3LYP-D + SMD + 물 6 개가 Zn 에서 가장 가깝지만, 물 10 개로 늘리면 7.4 kcal/mol 넘친다 → 원문이 말한 '우연한 상쇄' 의 예다.
+값은 [인쇄] · 굵은 글씨 = 원문이 변분 최소라고 찍은 자리 · 오차 = 실험 − 계산 [카드 산술]. 이 표에서 Zn 이 실험에 가장 가까운 칸은 B3PW91-D + SMD 의 물 2 · 5 개 (−0.3 · −0.4) 이고, MP2/CBS + SMD 의 물 10 · 3 개 (+0.7 · +1.1) 와 B3LYP-D + SMD 의 물 6 개 (+1.1) 가 그다음이다 [카드 산술]. 두 DFT 는 물 10 개로 늘리면 3.6 (B3PW91-D) · 7.4 (B3LYP-D) kcal/mol 넘친다 → 원문이 말한 '우연한 상쇄' 의 예다.
 
 ### 5-2. Zn²⁺ 항별 분해 (MP2/CBS · kcal/mol)
 
@@ -349,7 +349,7 @@ p.5 [인쇄] · 차는 [카드 산술]. 교환 · 물 떼기에서 나오는 물
 
 ## 10. 인용 가능 문장 · 주의
 
-- "Cluster–continuum calculations reproduce the hydration free energy of Zn²⁺ (−494.2 vs −493.5 kcal mol⁻¹ experimental) only when a second-shell cluster of 10 waters is combined with MP2/CBS energies and SMD; with six waters the result depends on the continuum model by about 18 kcal mol⁻¹ (Riccardi et al., JCTC 2013)." — 표 2 [인쇄] · 18 은 [카드 산술].
+- "Using MP2/CBS gas-phase energies, the SMD continuum model, and 10 explicit water molecules, cluster–continuum calculations gave a hydration free energy of −494.2 kcal mol⁻¹ for Zn²⁺, close to the experimental reference value of −493.5 kcal mol⁻¹. At the same level, clusters with three, four, and six waters gave −494.6, −495.3, and −489.2 kcal mol⁻¹, respectively. The absolute value depends strongly on the continuum model: replacing SMD with a PCM using Bondi radii scaled by 1.17 made it about 18–19 kcal mol⁻¹ less negative for both six and 10 waters (Riccardi et al., JCTC 2013)." — 표 2 [인쇄] · 18–19 는 [카드 산술: −489.2 ↔ −471.0 · −494.2 ↔ −475.5]. '물 10 개라야 맞는다' 로 줄이지 않는다. 원문이 절대값에 꼭 필요했다고 적은 것은 음이온의 물 8 개다 (p.13).
 - "Relative trends are most robust when the same number of explicit water molecules is used for all species." — p.13 의 권고를 풀어 쓴 것.
 - "The standard state of water is taken as 55.34 M (RT ln 55.34 = 2.38 kcal mol⁻¹ per released water)." — 식 4 · p.3.
 - **인용 금지**: §5-4 의 단계 물 떼기 값을 '원문 값' 으로 (저자 자료로 한 카드 산술이다) · 'Zn²⁺ 의 용액 배위수가 4 (또는 3)' 로 (변분 최소는 모형의 치우침) · STDEV 2.3 을 'Zn 의 오차' 로.
@@ -405,7 +405,7 @@ p.5 [인쇄] · 차는 [카드 산술]. 교환 · 물 떼기에서 나오는 물
 A. 용질 (Zn 덩어리 · 바인더 토막) 은 1 M, 나온 물은 55.34 M 로 두고 물 하나마다 +2.38 kcal/mol (+0.103 eV) 을 더한다. 물 하나씩 내보내는 리간드끼리는 똑같이 더해져 순서는 그대로다. 물 둘을 내보내는 킬레이트와 견줄 때는 반드시 넣는다 (§4-1).
 
 **Q2. 물은 몇 개를 넣어야 하나?**
-A. 이 논문의 답은 '비교하는 종끼리 같은 수' 다. 순서만 볼 거면 Zn²⁺ 는 첫 껍질 여섯이면 되고, 절대값까지 맞추려면 둘째 껍질 (열 개) 이 필요했다. 변분으로 고르면 Zn 은 3–4 개가 나와 실제 껍질과 다르다.
+A. 이 논문의 답은 '비교하는 종끼리 같은 수' 다. 순서만 볼 거면 Zn²⁺ 는 첫 껍질 여섯이면 되고, 절대값은 원문이 이온 여덟을 함께 놓고 MP2/CBS + SMD 에 양이온 물 열 개 (둘째 껍질까지) · 음이온 물 여덟 개를 가장 좋은 조합으로 꼽았다 (p.1). Zn 하나만 보면 같은 수준에서 물 3–4 개는 실험과 1.1–1.8 kcal/mol, 5–6 개는 4.1–4.3 kcal/mol 차이다 [카드 산술 · 표 2]. 변분으로 고르면 Zn 은 3–4 개가 나와 실제 껍질과 다르다.
 
 **Q3. 첫 물 떼기가 SMD 에서 0 eV 라면 우리 ② 는 버려야 하나?**
 A. 버리지 않고 묻는 것을 바꾼다. '몇 eV 가 드나' 는 모형이 정하지만, 'COO⁻ 가 하나 붙으면 다음 물이 얼마나 쉬워지나' 는 같은 틀의 차이라 상쇄를 기대할 수 있다. 다만 COO⁻ 가 붙으면 덩어리 전하가 +2 에서 +1 로 바뀌어 상쇄가 덜하니 용매 모형 둘로 확인한다.

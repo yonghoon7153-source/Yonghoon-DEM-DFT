@@ -1777,6 +1777,19 @@
    "manual_crop": "2026-12-18 litdb-curator (듀엣): 식 번호 · 핵심 문단을 손으로 잘랐다 (글 블록 좌표 기준)",
    "viewed": true,
    "viewed_how": "2026-12-18 litdb-curator (듀엣): Read — 6 장 모음 시트 / 식 · 글 모음 (잘림 · 이웃 글 확인)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "p1-si-xrd-ups-instruments",
+   "page": 1,
+   "file": "txt_p1_si_xrd_ups_instruments.png",
+   "caption": "SI p.1 Material characterization: XRD Cu Ka 1.5406 A, XPS Al Ka 1486.6 eV, UPS He I 21.2 eV",
+   "w": 2000,
+   "h": 1571,
+   "src": "4. Sup Ligand-modified ZIF interstitial engineering Li-S.pdf",
+   "manual_crop": "2026-12-20 보탬 (손 크롭) · 2026-12-24 목록에 등록",
+   "viewed": true
   }
  ],
  "missing_labels": [],

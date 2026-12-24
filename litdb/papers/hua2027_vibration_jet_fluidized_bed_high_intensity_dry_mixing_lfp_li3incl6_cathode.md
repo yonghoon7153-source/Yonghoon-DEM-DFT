@@ -6,7 +6,7 @@
      표지: [인쇄] = 원문 글자로 적힌 값 · [판독] = 그림 눈금에서 읽은 값 (figure-read ≈ · 화소 좌표 · 방법 §3-8 · 원자료 digitized.csv) · [카드 산술] = 식을 밝힌 이 카드의 계산 (원문에 없는 값) · [카드 해석] = 원문에 말이 없어 카드가 읽은 뜻 · [다른 카드] = 정본 다른 카드의 값 · [미확인] = 본문 12 쪽 + SI 4 쪽 전수에 없음.
      우리 내부 계산값은 싣지 않는다.  문헌 수치는 소환값 — 우리 db 절대값과 섞지 않는다. -->
 
-# 진동 제트 보조 유동층 ↔ 고강도 믹서 — LFP : Li₃InCl₆ : 카본블랙 = 58 : 38 : 4 wt% 양극 가루를 용매 없이 섞어 둘 다 0.1C 방전 ≈110 mAh g⁻¹ 에 닿는다 · 용량은 전해질 (LIC) 이 얼마나 잘게 부서졌나를 따라가고 (x₅₀ ≈10–11 → ≈2.4–2.9 µm [판독]) 전자 분말 전도도는 거꾸로 떨어진다 (≈3–4 × 10⁻² → ≈10⁻³–10⁻⁴ S cm⁻¹ [판독]) · '비에너지 4–6 배 적음' 은 압축기를 뺀 제트 에너지 기준 — Hua · Frankenberg · Kissel · Janek · Heinrich · Kwade (TU Hamburg · TU Braunschweig · JLU Gießen, Powder Technol. 485 (2027) 123155)
+# 진동 제트 보조 유동층 ↔ 고강도 믹서 — LFP : Li₃InCl₆ : 카본블랙 = 58 : 38 : 4 wt% 양극 가루를 용매 없이 섞어 유동층 (0.4 mm · 1 cm 노즐만) 과 믹서 (40 m/s) 가 둘 다 0.1C 방전 ≈110 mAh g⁻¹ 에 닿는다 · 용량은 전해질 (LIC) 이 얼마나 잘게 부서졌나를 따라가고 (x₅₀ ≈10–11 → ≈2.4–2.9 µm [판독]) 전자 분말 전도도는 거꾸로 떨어진다 (≈3–4 × 10⁻² → ≈10⁻³–10⁻⁴ S cm⁻¹ [판독]) · '비에너지 4–6 배 적음' 도 그 노즐 조건의 끝 용량 근처 값이고 압축기를 뺀 제트 에너지 기준 — Hua · Frankenberg · Kissel · Janek · Heinrich · Kwade (TU Hamburg · TU Braunschweig · JLU Gießen, Powder Technol. 485 (2027) 123155)
 
 > slug `hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_cathode` · DOI `10.1016/j.powtec.2026.123155` · type `exp` · PDF `litdb/inbox/PT1_dry_processing_main.pdf` (본문 12 쪽) + SI `litdb/inbox/PT1_dry_processing_SI.pdf` (4 쪽) · digested `2026-12-22` · status 🟡 (메인 세션 대조 전) · N-212
 
@@ -157,7 +157,7 @@
 - 저자 해석: 전자가 안 통하는 LIC 가 잘게 퍼져 길을 막고 + CB 덩어리가 풀려 긴 CB 길이 끊긴다 [인쇄 p.6 · p.8].  같은 LIC 입도에서 유동층 쪽이 *"slightly higher"* 인 것은 CB 해응집이 덜 되고 유동층에서 계속 재응집하기 때문이라고 본다 [인쇄 p.8].
 - 노즐 0.8 mm 가 유량이 4 배인데도 덜 부수는 까닭 (저자 해석) = 유선이 넓어져 분산판 앞에서 입자가 느려진다 → **입자–벽 충돌이 주 기전**, 전단 · 입자끼리 충돌은 부차 [인쇄 p.7] — 입자 속도를 재거나 계산한 것은 아니다.
 - 겉보기 밀도: 본문은 V1 이 시간에 따라 *"increase"* 라 했지만 1.40 → 1.36 → 1.55 → 1.47 → 1.52 로 **오르내린다** [판독].  믹서는 1.37 → 1.47 로 대체로 오른다.
-- 띠 폭 [판독 그림 6c · 6d · ±0.02]: V1 1 min ≈1.28–1.53 ↔ 90 min ≈1.48–1.55 로 **겹친다** · V2 1 min 윗끝 ≈1.87 · 90 min ≈1.22–1.48 · V3 60 min ≈1.41–1.75 g cm⁻³ → 유동층의 밀도 '증가' 는 띠 안의 변화다.  믹서 4 ↔ 40 m/s (≈1.37 ↔ ≈1.44–1.49) 는 겹치지 않는다.
+- 띠 폭 [판독 그림 6c · 6d · ±0.02]: V1 1 min ≈1.28–1.53 ↔ 90 min ≈1.48–1.55 로 **겹친다**.  그러나 V1 10 min (≈1.30–1.42) 은 30 min (≈1.54–1.57) · 60 min (≈1.46–1.49) · 90 min 띠와 겹치지 않는다 · V2 1 min 윗끝 ≈1.87 · 90 min ≈1.22–1.48 · V3 60 min ≈1.41–1.75 g cm⁻³ → V1 의 '증가' 는 1 ↔ 90 min 으로 견주면 띠 안이지만, 10 min 에서 30–90 min 으로 가는 오름은 띠 밖이다.  V2 · V3 는 본문도 뚜렷한 추세가 없다고 적는다 [인쇄 p.8].  띠의 뜻은 원문에 없다.  믹서 4 ↔ 40 m/s (≈1.37 ↔ ≈1.44–1.49) 는 겹치지 않는다.
 - [카드 산술 · 다른 카드 밀도] 성분 혼합 진밀도를 앞 논문 카드의 3.047 g cm⁻³ 로 두면 3.45 MPa 에서 공극률은 믹서 0.55 → 0.52 · V1 0.54 → 0.50 (최저 0.49 · 30 min) — 원문은 공극률을 셈하지 않았다.
 
 ### 3-4. ★ 전기화학 — 0.1C 10 회 평균 (p.8–9 · Fig. 8 · Fig. S1 · `txt_p8_electronic_not_limiting.png` · `txt_p9_time_batch.png` · `txt_p9_sigma_proxy.png`)
@@ -352,7 +352,7 @@
 
 ## 11. 인용 가능 문장 (표지 그대로)
 
-- "Dry mixing LiFePO₄/Li₃InCl₆/carbon black (58/38/4 wt%) in a vibration- and jet-assisted fluidized bed (100 g) or a high-intensity mixer (15 g) gave the same terminal 0.1C capacity of about 110 mAh g⁻¹ (Hua et al., Powder Technol. 2027) [printed]."
+- "Dry mixing LiFePO₄/Li₃InCl₆/carbon black (58/38/4 wt%) in a vibration- and jet-assisted fluidized bed (100 g, 0.4 mm nozzle at 1 cm) or a high-intensity mixer (15 g, 40 m s⁻¹ tip speed) gave the same terminal 0.1C capacity of about 110 mAh g⁻¹ (Hua et al., Powder Technol. 2027) [printed]."
 - "In both devices, capacity rose while the electronic powder conductivity at 3.45 MPa fell by one to two orders of magnitude (≈0.034 → 0.0012 and ≈0.040 → 0.0002 S cm⁻¹) [figure-read]."
 - ⚠ '4–6 배 효율' 을 쓰려면 반드시 *"jet energy only, compressor excluded"* 를 붙인다.
 - ⛔ 이온 퍼콜레이션 · 접촉 수를 '측정했다' 고 인용하지 않는다 (§10-1).

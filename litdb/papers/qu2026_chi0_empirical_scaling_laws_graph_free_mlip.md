@@ -25,7 +25,7 @@
 
 1. **무엇을 했나** — 이웃 목록 (그래프) 없이 원자를 낱말처럼 다루는 트랜스포머를, 다섯 억 개가 넘는 DFT 구조로 한꺼번에 학습했다. 크기와 자료 배합을 감이 아니라 **작은 시험 학습에서 뽑은 거듭제곱 법칙**으로 정했다는 것이 제목의 '경험 법칙' 이다. 16 억 파라미터 Teacher 하나를 만들고 L · M · S 세 작은 모델로 증류했다.
 2. **어디서 이기나** — 분자 (OMol25) 와 용매가 있는 촉매 표면 (OC25) 이다. Teacher 의 OMol25 에너지 오차는 UMA-S-1.2.1 의 절반쯤 (23.2 대 44.2 meV · `Table 5`) [본문 · 저자 실행].
-3. **우리 자리 (무기 고체) 에서는 이겼다고 말하기 어렵다** — OMat24 검증 힘은 Teacher 62.6 대 UMA 62.3 meV/Å 로 **UMA 가 조금 낫다** (`Table 5`). 실험 물성 여덟 칸은 Teacher 와 UMA 가 **4 대 4** 로 갈린다 (`Table 4`). r2SCAN 다섯 칸은 Teacher 가 4 대 1 로 앞서지만 열용량은 UMA 의 2.6 배 오차다. 저자도 무기 벌크는 *"models struggle regardless of architecture"* 라고 적는다 (p.13).
+3. **우리 자리 (무기 고체) 에서는 이겼다고 말하기 어렵다** — OMat24 검증에서 에너지는 Teacher 11.81 대 UMA 16.86 meV/atom 으로 **Teacher 가 30 % 낮고** [카드 산술], 힘은 62.6 대 62.3 meV/Å 로 **거의 같다** (UMA 가 0.5 % 낮음 · `Table 5`). 실험 물성 여덟 칸은 Teacher 와 UMA 가 **4 대 4** 로 갈린다 (`Table 4`). r2SCAN 다섯 칸은 Teacher 가 4 대 1 로 앞서지만 열용량은 UMA 의 2.6 배 오차다. 단 `Table 4` 의 열세 칸은 모두 **r2SCAN 판끼리** (χ0 는 r2SCAN (MatPES) 헤드 · UMA 는 r2SCAN 미세조정판 · p.25–26) 의 비교다. 우리가 쓸 PBE 헤드 (§3-②) 를 무기 고체 실험값과 견준 값은 이 논문에 없다. 저자도 무기 벌크는 *"models struggle regardless of architecture"* 라고 적는다 (p.13).
 4. **고체 전해질 증거는 0** — 본문 · 부록 · 표에 lithium · sulfide · argyrodite · solid electrolyte · ionic conductivity · diffusion 이 한 번도 나오지 않는다 (참고문헌을 뺀 전문 검색). `Fig. 3c` 의 'Electrolytes' 는 **액체 전해질의 밀도** 다.
 5. **속도와 정확도를 같은 조건으로 읽으면 안 된다** — '10 배' 는 bf16 모드의 값이고 (`Fig. 1` 의 찬 표식) 크기별 속도는 비주기 물방울에서 쟀는데, 정확도 표는 고정밀 모드다. OMol25 정확도에는 **구조마다 여덟 회전의 예측** 을 썼다 (p.26 · 속도 쪽에는 이 말이 없다 · §10-1).
 6. **판정** — 지금 UMA-s-1p1 `omat` 을 χ0 로 바꿀 근거는 원문에 없다. 해 볼 만한 것은 '두 번째 의견' 모델로 두는 일이고, 그 전에 확인할 것은 §11 에 적었다.
@@ -34,7 +34,7 @@
 
 ## 1. 한 줄 요약
 
-χ0 는 이웃 그래프와 정확한 회전 대칭을 버리는 대신 계산량 · 자료 배합 · 모델 크기를 스케일링 법칙으로 정한 범용 MLIP 로, 1.62 B Teacher 가 OMol25 순위표 평균 순위 1.7 (11 모델 중 1 위 · `Table 1`) 과 OC25 유사 용매화 51 meV (`Table 3`) 를 냈지만, **무기 벌크에서는 UMA-S-1.2.1 과 칸마다 이기고 지며** (OMat24 힘 62.6 대 62.3 meV/Å · 실험 8 칸 4 승 4 패), 증류한 M · S 는 빠른 대신 힘 오차가 14 줄 중 13 줄에서 UMA 보다 크다 (`Table 5` [카드 산술]).
+χ0 는 이웃 그래프와 정확한 회전 대칭을 버리는 대신 계산량 · 자료 배합 · 모델 크기를 스케일링 법칙으로 정한 범용 MLIP 로, 1.62 B Teacher 가 OMol25 순위표 평균 순위 1.7 (11 모델 중 1 위 · `Table 1`) 과 OC25 유사 용매화 51 meV (`Table 3`) 를 냈지만, **무기 벌크에서는 UMA-S-1.2.1 과 칸마다 이기고 지며** (OMat24 에너지 11.81 대 16.86 meV/atom · 힘 62.6 대 62.3 meV/Å · r2SCAN 판끼리 견준 실험 8 칸 4 승 4 패), 증류한 M · S 는 빠른 대신 힘 오차가 14 줄 중 13 줄에서 UMA 보다 크다 (`Table 5` [카드 산술]).
 
 ---
 
@@ -61,7 +61,7 @@
 | ① | 무기 고체 학습 자료 | OMat24 AIMD 54.21 M + rattled 33.22 M · sAlex25 main 14.40 M + extra 1.94 M = **103.77 M 구조** (전체의 19.1 % [카드 산술]) · 본 학습은 PBE · 원자 표본 몫 **7.8 %** (`Fig. 9` · `Table 7`). +U 자료는 뒤에 붙인 PBE+U 헤드에만, r2SCAN (MatPES · MAD) 은 LoRA 헤드에만 쓴다. **Li–P–S–Cl 이 들어 있는지 원문은 말하지 않는다** | **일부** — 자료 묶음은 분명 · 우리 화학은 `원문에 없음 [미확인]` |
 | ② | 우리가 쓸 헤드 | Li₆PS₅Cl 은 U 를 주는 전이금속도 O · F 도 없으므로 저자의 배정 규칙 (p.29) 대로면 **PBE 헤드** (OMat24 자료 임베딩) [카드 해석]. 분산 보정은 안 들어 있다. 더 높은 이론을 원하면 r2SCAN (MatPES) 헤드 | **채움** — 규칙이 인쇄돼 있음. NCM 쪽 산화물은 PBE+U 헤드라, 전해질과 양극이 한 셀에 있으면 어느 헤드를 쓸지 원문에 없음 [미확인] |
 | ③ | 고체 전해질 · 이온 전도 · 확산 · 고체–고체 계면 검증 | 없음. `Fig. 3c` = 액체 전해질 상자 16 개의 밀도. `Fig. 6` · `Fig. 12` = 금속–물 계면 | **없음** |
-| ④ | 무기 고체 정확도 | §4-2 · §4-3 칸별 표. OMat24 에너지는 χ0 네 모델 다 UMA 보다 낮고, 힘은 네 모델 다 UMA 보다 높다. 실험 8 칸은 Teacher 4 승 4 패 | **일부** — '앞선다' 가 아니라 '비슷하다' |
+| ④ | 무기 고체 정확도 | §4-2 · §4-3 칸별 표. OMat24 에너지는 χ0 네 모델 다 UMA 보다 낮고, 힘은 네 모델 다 UMA 보다 높다. 실험 8 칸은 r2SCAN 판끼리 견줘 Teacher 4 승 4 패 (② 의 PBE 헤드 성적이 아님) | **일부** — '앞선다' 가 아니라 '비슷하다' |
 | ⑤ | 미세조정 비용 | r2SCAN (MatPES) = LoRA rank 16 + 새 헤드 · 5k 스텝 (학생 2.5k–4k) · *"only one hour"* (p.6) · MAD-1.6 은 **100k 스텝** (p.29). GPU 종류 · 수 · 배치 · MatPES 학습 구조 수는 **안 적혀 있다** | **일부** — 방법은 분명 · 비용은 재현 불가. 본 학습 속도로 셈하면 5k 스텝 ≈ 40 B300 GPU-시간 [카드 산술 · 배치가 같다는 가정] |
 | ⑥ | 가중치 · 코드 · 라이선스 | 모델 · 코드 공개 주소 한 줄 (p.2). 공개 모델은 헤드 일곱 (사전학습 셋 + 덧붙인 넷 · p.29). 라이선스 문장 없음 | **일부** — 라이선스 [미확인] |
 | ⑦ | 원자 수와 속도 | `Fig. 11b` = **비주기 물방울** · 1 fs · 기울기 힘 · 1 GPU. `Fig. 1` = 1,000 원자 · B300 · ASE · 1 fs (계 이름 없음). 주기 고체의 속도는 없다 | **일부** — 고체로 옮길 수 없음 |
@@ -95,7 +95,7 @@
 
 ### 4-2. MatCalc — 무기 고체 물성 (`Table 4`) ★
 
-r2SCAN 기준 (MAE) 다섯 칸 + 실험 기준 (**MedAE** = 오차의 중앙값) 여덟 칸.
+r2SCAN 기준 (MAE) 다섯 칸 + 실험 기준 (**MedAE** = 오차의 중앙값) 여덟 칸. χ0 네 모델은 모두 r2SCAN (MatPES) 헤드 · 분산 보정 없음으로 쟀다 (p.26).
 
 | 모델 | E_f meV/at. | d_fp | C_p J/mol/K | κ_L log₁₀ | E_ads eV | ΔH_f meV/at. | a Å | α_V ppm/K | K_T GPa | γ | κ log₁₀ | K GPa | G GPa |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -149,7 +149,7 @@ r2SCAN 기준 (MAE) 다섯 칸 + 실험 기준 (**MedAE** = 오차의 중앙값)
 
 - **UMA 와 견준 승패 (MatPES 뺀 14 줄) [카드 산술]** — 에너지/원자: T 11 승 1 무 2 패 · L 10 승 4 패 · M 5 승 2 무 7 패 · S 2 승 12 패. 힘: T 10 승 1 무 3 패 · L 6 승 8 패 · M 1 승 13 패 · S 1 승 13 패 (이긴 한 줄은 둘 다 ODAC25).
 - **고체 줄만 보면**: 에너지는 Teacher 가 UMA 보다 30 % 낮고 (11.81 대 16.86 [카드 산술]), 힘은 같은 수준이다. MD 를 끄는 것은 힘이다.
-- **UMA 논문의 OMat24 값과 견주지 않는다**: `uma2026_family_of_universal_models_for_atoms` 카드 §3.2 의 11.3 meV/atom · 57.1 meV/Å 는 **UMA-S (1.1 과 같은 구조)** 를 그 논문의 분할에서 잰 값이다. 여기 16.86 · 62.3 은 **UMA-S-1.2.1** 을 저자가 잰 값이라 모델도 분할도 다르다. 어느 쪽이 나은지는 이 두 숫자로 말할 수 없다 → 인용할 때 버전을 꼭 적는다.
+- **UMA 논문의 OMat24 값과 견주지 않는다**: `uma2026_family_of_universal_models_for_atoms` 카드 §3.2 의 11.3 meV/atom · 57.1 meV/Å 는 **UMA-S (1.1 과 같은 구조)** 를 그 논문의 OMat24 val 에서 잰 값이다. 여기 16.86 · 62.3 은 **UMA-S-1.2.1** 을 이 논문 저자가 잰 값이라 모델이 다르고, 분할이 같은지는 원문에 없다 (*"the official validation splits"* 뿐 · p.25–26) [미확인]. 같은 분할이라면 UMA 논문 값이 여기 UMA 값뿐 아니라 Teacher (11.81 · 62.6) 보다도 낮은 셈이라, 저자가 잰 UMA 값이 왜 더 큰지 확인해야 한다 [카드 해석]. 어느 쪽이 나은지는 이 두 숫자로 말할 수 없다 → 인용할 때 버전을 꼭 적는다.
 - MatPES 줄에는 UMA 가 비어 있다 (까닭 안 적힘). 그리고 이 줄에서만 크기 순서가 깨진다 (L 24.05 > M 19.54 meV/atom).
 - ODAC25 의 UMA 에너지 1337 meV 는 다른 줄과 견줘 튄다. UMA 가 배운 MOF 라벨과 이 분할의 라벨 규약 (분산 처리) 이 어긋났을 수 있으나 원문 설명은 없다 [미확인].
 
@@ -469,7 +469,7 @@ w = 한 바퀴에 되풀이하는 횟수 · N = 구조 수 (백만) · 몫 = 거
 | 크기 · 스텝의 최적점이 거듭제곱 법칙을 따른다 | `Fig. 10a,b` · 다섯 예산 · 오차 막대 있음 | **지지** (3 × 10¹⁹–3 × 10²¹ 안) · 외삽 구간은 **부분** — Teacher 근처 크기를 표적 예산에서 바꿔 본 확인 실험 없음 |
 | 자료 난이도가 표본 배합을 정한다 | `Fig. 9` · p.30 | **부분** — 난이도는 범함수 사이 몫만 이끌고, 중복 할인과 범함수 안의 가중은 손으로 정함 (식 없음) · 배합을 바꾼 대조 학습 없음 |
 | 규모를 키우면 회전 대칭 · 보존성이 예측대로 좋아진다 | `Fig. 10c,d` | **부분** — 계산량 (스텝) 을 늘리면 맞고, 같은 계산량에서 크기를 키우면 **반대** |
-| 단일 가중치로 분자 · 촉매 · 재료 모두 최고 수준 | `Table 1`–`Table 5` | **부분** — 분자 · OC25 는 지지 · OC20 (힘 · OOD 에너지) · OMat24 힘 · 실험 4 칸은 UMA 가 낫다. r2SCAN 은 LoRA 가 붙으므로 '단일 가중치' 도 아니다 |
+| 단일 가중치로 분자 · 촉매 · 재료 모두 최고 수준 | `Table 1`–`Table 5` | **부분** — 분자 · OC25 는 지지 · OC20 (힘 · OOD 에너지) · OMat24 힘 · 실험 4 칸 (r2SCAN 판끼리) 은 UMA 가 낫다. r2SCAN 은 LoRA 가 붙으므로 '단일 가중치' 도 아니다 |
 | 증류가 정확도를 지킨다 | `Table 5` · `Fig. 3` | **부분** — 밀도에서는 S 가 최고 · 힘 오차는 Teacher 의 1.2–3.1 배 (S · 줄마다 [카드 산술]) |
 | 한 시간 미세조정으로 더 높은 이론에 맞춘다 | r2SCAN 다섯 칸 중 넷에서 UMA 를 이김 (Teacher) | **지지 (정확도)** · **부분 (비용 — GPU 수 없음)** |
 | 고정밀 모드는 에너지를 보존한다 | 문장 하나 (p.12) | **부분** — 조건 · 그림 없음 |
@@ -497,7 +497,7 @@ w = 한 바퀴에 되풀이하는 횟수 · N = 구조 수 (백만) · 몫 = 거
 2. **q·k 곱의 개수** — 본문 p.12 *"the six largest of the nine pairwise products"* ↔ `Fig. 11d` 그림 *"3 of 9 GEMMs"* · 캡션 *"drop 6 of the 9"*. 어느 쪽이 배포판인지 원문으로 못 가린다 [미확인]. 본문이 '버린 여섯' 을 잘못 적었을 수도 있고, 크기가 2⁻¹⁶ 이상인 곱이 마침 여섯 (1 + 2 + 3) 이라 다른 판의 설정일 수도 있다 [카드 해석].
 3. **금속 이름** — 본문 p.6 은 *"platinum and gold interfaces (see Figure 12)"* 인데 그림은 **Ru(0001)** 하나다. 백금 · 금 그래프는 논문에 없다 (`txt_p6_platinum_gold_metadynamics.png`).
 4. **최적 크기의 표적 예산** — `Fig. 10b` 의 표적선은 3 × 10²² FLOPs, 글은 'O(10²²)', 실제 Teacher 는 직접 단계 1.2 × 10²² + 보존적 단계 1.2 × 10²² (`Table 8`) 다. 셋 다 자릿수는 같으니 모순은 아니지만 크기는 달라진다: 같은 직선을 1.2 × 10²² 에서 읽으면 최적은 **≈ 1.2 B**, 2.4 × 10²² 에서는 ≈ 1.5 B 다 [판독 · 카드 산술]. 시험 범위 끝 (3 × 10²¹) 에서 표적까지 10 배 외삽이고, 그 끝점 (0.94 B) 은 직선 (0.74 B) 보다 위에 있다. 1.6 · 1.62 · 1.66 · 1.48 ('below 1.5B') 은 반올림 차이라 문제 아니다.
-5. **작은 모델 문장이 표와 다르다** — `Fig. 1` 캡션 *"the small model is nearly 10× faster and more accurate across a range of benchmarks"* ↔ `Table 5` 에서 S 는 UMA 에 에너지 14 줄 중 12 줄, 힘 14 줄 중 13 줄을 진다. OMol25 평균 순위도 8.1 대 6.3 으로 진다. 맞는 것은 밀도 · r2SCAN 세 칸 (E_f · d_fp · E_ads) · 분자 결정 일부다.
+5. **작은 모델 문장이 표와 다르다** — `Fig. 1` 캡션 *"the small model is nearly 10× faster and more accurate across a range of benchmarks"* ↔ `Table 5` 에서 S 는 UMA 에 에너지 14 줄 중 12 줄, 힘 14 줄 중 13 줄을 진다. OMol25 평균 순위도 8.1 대 6.3 으로 진다. 맞는 칸도 있다 — S 가 UMA-S 를 이긴 칸: 스핀 갭 · 거리 스케일링 (`Table 1` · 상대는 UMA-S-1.2) · 분자 결정 여섯 칸 중 다섯 (`Table 2`) · 유사 용매화 (`Table 3`) · r2SCAN 세 칸 (E_f · d_fp · E_ads) 과 실험 세 칸 (ΔH_f · a · G) (`Table 4` · r2SCAN 판끼리) · OMat24 와 ODAC25 의 에너지, ODAC25 의 힘 (`Table 5`) · 152 줄 중 54 줄 (`Table 9` · 93 줄은 짐) · 밀도 (`Fig. 3`).
 6. **'최고 수준' 의 범위** — 초록 *"state-of-the-art performance on both experimental and computational evaluations"*. 진 칸: OMat24 힘 · OC20 힘 둘 · OC20 OOD 와 OC22 ID 에너지 (`Table 5`) · C_p · α_V · K_T · γ · κ (`Table 4` · UMA 대비) · X23b OMC 부피.
 7. **'전체적으로 UMA 보다 오차가 낮다' (p.4)** — `Table 9` 를 다 세면 열화학 43 줄 중 28 줄, 표 전체 단순 평균 (4.81 대 3.07 kcal/mol) 에서 UMA-S 가 낫다. `Fig. 2` 는 고르는 규칙을 안 밝힌 부분집합이고 거기서도 차이는 약 1–4 % 다. 다만 단순 평균은 네 줄에 끌려간 값이고 줄 수로는 Teacher 가 85 대 54 로 앞서므로 (§4-6), '틀린 말' 이 아니라 '어떤 평균인지 안 밝힌 말' 이다. 큰 오차의 존재 자체는 p.24 에서 인정한다.
 8. **벤치마크 개수** — p.24 *"95"* ↔ `Table 9` 152 줄 (12 + 11 + 10 + 45 + 43 + 9 + 22) [카드 산술].
@@ -516,7 +516,7 @@ w = 한 바퀴에 되풀이하는 횟수 · N = 구조 수 (백만) · 몫 = 거
 
 ## 11. 우리 연구에 쓸 점 — 축 B (황화물 전해질 DFT · MLIP) 만
 
-**바꾸지 않는다. 쓴다면 '두 번째 의견' 으로.** 까닭: ① 우리가 재는 확산 · 골격 안정 · 계면을 이 논문이 하나도 재지 않았다 ② 고체 힘 오차가 UMA 와 같은 수준이다 ③ 우리 기존 자료가 UMA-s-1p1 하나에 맞춰 쌓여 있어 엔진을 바꾸면 비율 비교가 끊긴다 (`uma2026…` 카드 §15-⑥ 과 같은 판단) ④ 라이선스와 주기 고체 속도를 모른다.
+**바꾸지 않는다. 쓴다면 '두 번째 의견' 으로.** 까닭: ① 우리가 재는 확산 · 골격 안정 · 계면을 이 논문이 하나도 재지 않았다 ② 고체 힘 오차가 UMA 와 같은 수준이다 (에너지 오차는 30 % 낮다 · §4-3) ③ 우리 기존 자료가 UMA-s-1p1 하나에 맞춰 쌓여 있어 엔진을 바꾸면 비율 비교가 끊긴다 (`uma2026…` 카드 §15-⑥ 과 같은 판단) ④ 라이선스와 주기 고체 속도를 모른다.
 
 해 볼 수 있는 것 — 싼 것부터:
 
@@ -538,7 +538,7 @@ w = 한 바퀴에 되풀이하는 횟수 · N = 구조 수 (백만) · 몫 = 거
 ## 12. 인용 가능 문장
 
 - "χ0, a graph-free transformer potential trained on 543 million DFT structures, reports validation force errors on OMat24 comparable to UMA-S-1.2.1 (62.6 vs 62.3 meV/Å) with a lower per-atom energy error (11.81 vs 16.86 meV/atom) (Qu et al., arXiv:2612.35451v1, Table V; authors' own evaluation, preprint)."
-- "On the MatCalc benchmark the χ0 Teacher outperforms a UMA-S-1.2.1 model fine-tuned to r2SCAN on four of five r2SCAN targets, whereas the two models split the eight experimental targets evenly (Qu et al. 2026, Table IV)."
+- "On the MatCalc benchmark the χ0 Teacher with its r2SCAN (MatPES) head outperforms a UMA-S-1.2.1 model fine-tuned to r2SCAN on four of five r2SCAN targets, whereas the two models split the eight experimental targets evenly (Qu et al. 2026, Table IV)."
 - "The authors note that for inorganic bulk materials, where data are limited, 'models struggle regardless of architecture' (Qu et al. 2026, Sec. IV)."
 - "Neither ionic diffusion nor solid electrolytes are evaluated in the χ0 report; its electrolyte test concerns liquid densities (Fig. 3c)."
 
@@ -562,7 +562,7 @@ w = 한 바퀴에 되풀이하는 횟수 · N = 구조 수 (백만) · 몫 = 거
 5. 고정밀 모드 드리프트의 조건 (모델 · 계 · 온도 · 길이 · 시간 간격).
 6. 완성된 보존적 모델의 회전 오차 · 한 번만 계산했을 때의 OMol25 오차 · 여덟 회전을 어떻게 합쳤는지.
 7. UMA Nitro 모드의 에너지 보존 여부.
-8. OMat24 검증에서 +U 물질을 어느 헤드로 쟀는지, UMA 쪽 `omat` 과 라벨 규약이 같은지.
+8. OMat24 검증에서 +U 물질을 어느 헤드로 쟀는지, UMA 쪽 `omat` 과 라벨 규약이 같은지, 이 검증 분할이 UMA 논문의 OMat24 val 과 같은지 (§4-3).
 9. PBE+U 와 PBE 물질이 한 셀에 있는 계면 (산화물 양극 | 황화물) 의 헤드 고르기.
 10. `Fig. 2` 결합 클러스터 부분집합의 구성.
 11. 고정밀 모드의 q·k 가 곱 셋인지 여섯인지 (§10-2).
@@ -612,7 +612,7 @@ w = 한 바퀴에 되풀이하는 횟수 · N = 구조 수 (백만) · 몫 = 거
 ## 🗨️ Q&A
 
 **Q1. 우리 LPSCl MD 를 χ0 로 바꾸면 더 정확해지나?**
-A. 원문으로는 알 수 없다. 가장 가까운 줄인 OMat24 힘이 UMA 와 같은 수준이고 (§4-3), 황화물 · 확산 시험은 없으며, 비교된 UMA 는 1.1 이 아니라 1.2.1 이다.
+A. 원문으로는 알 수 없다. 가장 가까운 줄인 OMat24 검증에서 에너지 오차는 UMA 보다 30 % 낮고 (11.81 대 16.86 meV/atom) 힘 오차는 같은 수준이다 (62.6 대 62.3 meV/Å · §4-3). 황화물 · 확산 시험은 없으며, 비교된 UMA 는 1.1 이 아니라 1.2.1 이다.
 
 **Q2. 'Electrolytes' 밀도를 0.009 g/cm³ 로 맞췄다는데 전해질에 강한 것 아닌가?**
 A. 유기 용매에 염을 녹인 **액체** 전해질 상자 16 개의 밀도다. 비주기 분자 자료로 배운 ωB97M 헤드 (D4) 를 썼다. 우리가 쓸 PBE 헤드와 무관하고, 밀도가 맞는 것과 이온이 옳게 뛰는 것은 다른 시험이다.

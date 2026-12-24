@@ -251,7 +251,7 @@
       "Zn-battery"
     ],
     "gloss": "① 실험 주 — 카복실기 달린 Zr-MOF (UiO-66-(COOH)₂) : PVDF 8 : 1 코팅 유리섬유 분리막의 I₃⁻ 차단 · 자가방전 · Zn 전착을 카복실기 없는 UiO-66 과 견줌 · 보조 DFT = Zn²⁺ · H₂O · SO₄²⁻ · I₃⁻ 결합 8 개 ② 정의: E = E_ab − E_a − E_b (PBE · 310 eV · ultrasoft · 진공 · 맨 이온 · E) · '탈용매화 Ea' = 20 회 돌린 대칭 셀 R_ct 의 온도 기울기 ③ 우리 계획 §2 의 ④ 요오드종 (밀어냄 ↔ 붙잡음) · ⑤ 투과 (카복실기 유무 대조) · 모형 (COOH ↔ COO⁻ · 알짜 전하 맞추기) · ① 곁 칸",
-    "caution": "DFT 값은 옮기지 않는다 — '(COOH)₂' 모형이 그림에서는 –COOH 하나 + –COO 하나라 두 MOF 의 알짜 전하가 1 다르고 용매 · 분산 · 코드 · 전하 숫자가 없음 · I₃⁻ 농도는 보정선 절편 때문에 순서만 · t_Zn 재현 안 됨 · 1 C 146.1 mAh g⁻¹ 은 72.3 % 와 충돌 · 1저자 P. Yang ≠ yang2020 (H. Yang)"
+    "caution": "DFT 값은 옮기지 않는다 — '(COOH)₂' 모형이 그림에서는 –COOH 하나 + –COO 하나라 두 MOF 의 알짜 전하가 1 다르고 용매 · 분산 · 코드 · 전하 숫자가 없음 · I₃⁻ 농도는 GF 49.8 · U/GF 10.69 mM 만 조건 (1 M 폴리요오드 ↔ 탈이온수 · 2 h) 과 함께 적고, 10 mM 아래는 보정 구간 밖이라 (흡광도 0 이 ≈7 mM 로 읽힘) UC/GF 는 '신호 없음' 으로만 · t_Zn 재현 안 됨 · 1 C 146.1 mAh g⁻¹ 은 72.3 % 와 충돌 · 1저자 P. Yang ≠ yang2020 (H. Yang)"
   },
   "hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode": {
     "topics": [
@@ -321,7 +321,7 @@
       "Zn-battery"
     ],
     "gloss": "① 물 + 술폴레인 7:3 전해질 (2 m Zn(OTf)₂) 의 Zn²⁺ 첫 껍질을 XANES/EXAFS · 고전 MD · DFT 교환 ΔG 로 가리고, 산화물 양극 · Zn 음극 · 무음극 전지 · Zn–I₂ 셀을 실험으로 ② ωB97X-V/def2-TZVPD/SMD // ωB97X-D/def2-SVPD/PCM · [Zn(H₂O)₄L₂] + 2H₂O → [Zn(H₂O)₆]²⁺ + 2L 의 ΔG · 자유 물은 (H₂O)₁₂ 의 1 개당 값 · MD 는 TIP4P-FB + GAFF · 전하 0.8 배 ③ 우리 계획 §2 ① 교환의 물 기준 · 표준 상태 결정과 MD 길 (가) 의 전하 배율 선례 (단계 탈용매화 · 카복실기 · ESP · 요오드종 계산은 없음)",
-    "caution": "교환 값은 물 기준에 크게 기댄다 — 물 한 분자로 바꾸면 −62.4 가 −6.4 kJ/mol 이 된다 (카드 산술) · −282.6 kJ/mol 은 식 3 과 앞뒤가 안 맞아 인용 금지 · 온도 · 표준 상태 · 표본 수 없음 · MD 는 공용매 전하를 결론에 맞춰 줄인 판이라 완전 수화의 독립 증거가 아니다 · 음이온이 OTf⁻ 라 우리 ZnSO₄ 로 껍질 조성을 옮기지 않는다 · EXAFS 1.60 Å 는 결합 길이가 아니다"
+    "caution": "교환 값은 물 기준에 크게 기댄다 — 표준 상태를 맞추면 (1 atm 가정) 식 3 (OTf⁻ 둘을 물 둘로) 은 물 한 분자 기준 ≈ −26 ↔ 덩어리 기준 ≈ −47 kJ/mol 이고, 안 맞추고 한 분자 기준으로만 바꾸면 −62.4 가 −6.4 kJ/mol 이 된다 (카드 산술) · −282.6 kJ/mol 은 식 3 과 앞뒤가 안 맞아 인용 금지 · 온도 · 표준 상태 · 표본 수 없음 · MD 는 공용매 전하를 결론에 맞춰 줄인 판이라 완전 수화의 독립 증거가 아니다 · 음이온이 OTf⁻ 라 우리 ZnSO₄ 로 껍질 조성을 옮기지 않는다 · EXAFS 1.60 Å 는 결합 길이가 아니다"
   },
   "riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg": {
     "topics": [
@@ -335,7 +335,7 @@
       "Zn-battery"
     ],
     "gloss": "① 아주 진한 전해질 (1 m Zn(TFSI)₂ + 20 m LiTFSI) 에서 Zn²⁺ 껍질의 물이 TFSI⁻ 로 바뀌는지를 분극 고전 MD (363–450 K) · DFT 덩어리로 보고, Zn 전착 효율 · Zn‖LiMn₂O₄ · Zn/O₂ 를 실험으로 ② M05-2X/6-311+G(2d,2p) + SMD · [Zn(H₂O)₆]²⁺ 를 0 으로 둔 착물 ΔG · 물 개수별 수화 ΔG · 환원 전위 (vs Li⁺/Li) · 배위수는 2.8 Å 안 산소 수 ③ 우리 계획 §2 ① 교환의 문헌 칸 · §4 첫 점검 (6 ↔ 5+1) · MD 길의 평형 점검 · 원고 서론의 배경 인용",
-    "caution": "물의 표준 상태가 안 적혀 Table S3 의 크기는 못 옮긴다 (물 항만 +9.5 · +14.3 kcal/mol · 카드 산술) · 껍질 결론은 상온 값이 아니다 (363–450 K · 393 K 는 알짜 교환 0 · 450 K 칸에 설명 없는 'red. charge') · 전해질이 ZnSO₄ 가 아니라 TFSI 22 m · PAA · 카복실기 · 분리막 없음 · 180 Wh/kg 와 4,000 회는 다른 셀"
+    "caution": "물의 표준 상태가 안 적혀 Table S3 의 크기는 못 옮긴다 (물 항만 +9.5 · +14.3 kcal/mol · 카드 산술) · 껍질 결론은 상온 값이 아니다 (363–450 K · 393 K 의 20 m 는 ≈40 ns 뒤로 알짜 교환 0 · 10 m 는 ≈100 ns 까지 바뀜 · 450 K 칸에 설명 없는 'red. charge') · 전해질이 ZnSO₄ 가 아니라 TFSI 22 m · PAA · 카복실기 · 분리막 없음 · 180 Wh/kg 와 4,000 회는 다른 셀"
   },
   "kang2025_dynamic_cathode_interlayer_self_discharge_zn_i2": {
     "topics": [
