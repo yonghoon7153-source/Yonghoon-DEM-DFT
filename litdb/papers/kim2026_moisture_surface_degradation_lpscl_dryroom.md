@@ -28,7 +28,7 @@
        (탄성계수 28.0±1.8 / 28.7 / 22.1 GPa 은 ref 8–10 소환값이지 자체 계산이 아니다 — §5 참조) -->
 
 > **저자**: **Yoon-Seong Kim**¹, **Jeong-Doo Yi**², **Sihyeon Sung**³, **Dong-Hwa Seo**\*¹
-> (¹ **KAIST** 신소재공학과 · ² **KATECH**(자동차연구원) · ³ **삼성SDI**) · 교신 `dseo@kaist.ac.kr`
+> (¹ **KAIST** 신소재공학과 · ² **KATECH**(자동차연구원) · ³ **삼성SDI**) · 교신 [메일 생략]
 > 접수 2025-09-22 · accepted 2026-06-29 · *Nat. Commun.* **17**, 9270 (2026)
 >
 > **시료 출처**: 화학량론 Li₆PS₅Cl 분말을 **삼성SDI 가 제공**, 전처리 없이 그대로 사용. EIS/XRD 분석 데이터도 **전부 삼성SDI 제공**(본문 Methods 명시). ⇒ 실험 축은 산업 dry-room 실물 조건이다.

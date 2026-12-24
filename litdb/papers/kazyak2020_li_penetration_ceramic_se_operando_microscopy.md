@@ -10,7 +10,7 @@
 > elements: Li, La, Zr, Al, O, P, S
 > methods: EIS, galvanostatic cycling, operando optical microscopy, FIB-SEM, XRD, FEM
 
-> **저자**: Eric Kazyak¹ · Regina Garcia-Mendez² · William S. LePage¹ · Asma Sharafi¹ · Andrew L. Davis¹ · Adrian J. Sanchez¹ · Kuan-Hung Chen² · Catherine Haslam² · **Jeff Sakamoto**¹˒² · **Neil P. Dasgupta**¹˒³\* (¹ Univ. of Michigan, Mechanical Engineering · ² Univ. of Michigan, Materials Science and Engineering · ³ lead contact · 교신 ndasgupt@umich.edu) · 투고 2019-10-21 · 수정 2020-01-09 · 수락 2020-02-07 · 온라인 2020-03-04 · 권호 2020-04-01 · **OA CC BY-NC-ND 4.0** · 자금 ARPA-E DE-AR-0000653 (+ NSF GRFP DGE 1256260 · U-M College of Engineering · MC² NSF DMR-0723032) · 이해관계 — E.K. · R.G.-M. · J.S. · N.D. 가 이 작업 관련 미국 가특허 출원 · J.S. 는 Zakuro Inc. CTO
+> **저자**: Eric Kazyak¹ · Regina Garcia-Mendez² · William S. LePage¹ · Asma Sharafi¹ · Andrew L. Davis¹ · Adrian J. Sanchez¹ · Kuan-Hung Chen² · Catherine Haslam² · **Jeff Sakamoto**¹˒² · **Neil P. Dasgupta**¹˒³\* (¹ Univ. of Michigan, Mechanical Engineering · ² Univ. of Michigan, Materials Science and Engineering · ³ lead contact · 교신) · 투고 2019-10-21 · 수정 2020-01-09 · 수락 2020-02-07 · 온라인 2020-03-04 · 권호 2020-04-01 · **OA CC BY-NC-ND 4.0** · 자금 ARPA-E DE-AR-0000653 (+ NSF GRFP DGE 1256260 · U-M College of Engineering · MC² NSF DMR-0723032) · 이해관계 — E.K. · R.G.-M. · J.S. · N.D. 가 이 작업 관련 미국 가특허 출원 · J.S. 는 Zakuro Inc. CTO
 >
 > **논문 CRediT**: 착상 N.P.D. · J.S. · E.K. · A.S. / 자금 · 지도 J.S. · N.P.D. / 실험 E.K. · R.G.-M. · A.L.D. · A.J.S. · A.S. / 소프트웨어 · 초고 · 분석 E.K. · A.J.S. · A.L.D. · W.S.L. / 자료 · 방법 E.K. / 시각화 E.K. · W.S.L. · K.-H.C.
 >

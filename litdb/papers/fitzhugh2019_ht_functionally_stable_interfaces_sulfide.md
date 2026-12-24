@@ -19,7 +19,7 @@
 > elements: Li, Si, P, S, O, N, F, I, Se, Co, Sn, Ti, Mg, Zn
 > methods: DFT, ESW
 
-> **저자 (표지 그대로)**: **William Fitzhugh**†, **Fan Wu**† († 공동 1 저자 — *"W.F. and F.W. contributed equally"*), **Luhan Ye**, **Wenye Deng**, **Pengfei Qi**, **Xin Li**\* — John A. Paulson School of Engineering and Applied Sciences, Harvard University. 교신 `lixin@seas.harvard.edu`. (SI 표지의 저자 순서는 Fitzhugh · Wu · Deng · Qi · Ye · Li 로 본문과 다르다.)
+> **저자 (표지 그대로)**: **William Fitzhugh**†, **Fan Wu**† († 공동 1 저자 — *"W.F. and F.W. contributed equally"*), **Luhan Ye**, **Wenye Deng**, **Pengfei Qi**, **Xin Li**\* — John A. Paulson School of Engineering and Applied Sciences, Harvard University. 교신 [메일 생략]. (SI 표지의 저자 순서는 Fitzhugh · Wu · Deng · Qi · Ye · Li 로 본문과 다르다.)
 > 투고 2019-03-11 · 개정 2019-03-30 · 온라인 2019-04-24. 자금: Dean's Competitive Fund for Promising Scholarship (Harvard) · 계산 자원 XSEDE + Odyssey 클러스터 · 상 에너지 자료 = Materials Project. 이해상충 없음 (신고).
 > 🎤 **관련 발표**: 해당 없음 — `litdb/talks/lee2026_skku_mlip_materials_design.md` 의 인입 대기열을 확인했고 이 논문은 그 표에 없다.
 > 계보: 방법은 `richards2016_interface_stability_pseudobinary` (이 논문 ref [21]) · `zhu2016_first_principles_interface_stability_assb` (ref [22] · 같은 날 목록 124 로 digest) · `zhu2015_esw_grand_potential_origin` (ref [36]) 의 pseudo-binary + grand potential 을 **67,062 물질로 넓힌 것**이다. 같은 그룹의 구속 (constriction) 계열 — ref [31] Wu 2018 *Nat. Commun.* (litdb digest 없음) → 이 편 (2019) → `fitzhugh2021_sei_design_constrained_ensemble` (목록 121) → `wang2022_two_parameter_space_dendrite_constriction` (목록 120) · `gilgonzalez2022_synergistic_cl_constricted_esw` — 에서 **이 편만 부피 항이 없다** (§6-1).

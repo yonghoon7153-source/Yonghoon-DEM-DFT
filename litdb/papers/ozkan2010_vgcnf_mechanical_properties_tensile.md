@@ -9,7 +9,7 @@
 > 작성: OpenAI API (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
 >
 > **원제**: Mechanical properties of vapor grown carbon nanofibers
-> **저자 · 소속**: Tanil Ozkanᵃ, Mohammad Naraghiᵇ, Ioannis Chasiotisᵇ,* · ᵃ Mechanical Science and Engineering, University of Illinois at Urbana, Champaign, Urbana, IL 61801, USA · ᵇ Aerospace Engineering, University of Illinois at Urbana, Champaign, Urbana, IL 61801, USA · *교신 chasioti@illinois.edu · *Carbon* **48** (2010) 239–244 · DOI `10.1016/j.carbon.2009.09.011` [인쇄 p.1]
+> **저자 · 소속**: Tanil Ozkanᵃ, Mohammad Naraghiᵇ, Ioannis Chasiotisᵇ,* · ᵃ Mechanical Science and Engineering, University of Illinois at Urbana, Champaign, Urbana, IL 61801, USA · ᵇ Aerospace Engineering, University of Illinois at Urbana, Champaign, Urbana, IL 61801, USA · *교신 [메일 생략] · *Carbon* **48** (2010) 239–244 · DOI `10.1016/j.carbon.2009.09.011` [인쇄 p.1]
 > **이웃 카드 (링크만)**: [`lawrence2008_single_vgcnf_elastic_modulus_morphology`](lawrence2008_single_vgcnf_elastic_modulus_morphology.md)
 > **절대값 전이**: 안 된다 — 같은 등급·직선화 조건에서 단섬유 **축 인장** 값을 인용할 수는 있지만, 얽힌 섬유망의 초기 강성, 굽힘·입자 접촉 강성, LPSCl·NCM의 물성 또는 압밀 유효계수로 옮길 수 없다.
 

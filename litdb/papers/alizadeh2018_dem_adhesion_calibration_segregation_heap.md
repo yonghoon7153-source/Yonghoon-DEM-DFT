@@ -8,7 +8,7 @@
 > slug `alizadeh2018_dem_adhesion_calibration_segregation_heap` · DOI `10.1016/j.powtec.2018.08.028` · type `DEM (EDEM 2.7.1, Hertz–Mindlin + JKR adhesion, sphere clumps from XRT) + exp (heap-formation segregation of a ternary detergent powder mixture, angle of repose, Jenike ring shear)` · PDF `6d4100ce-43._A_methodology_for_calibration_of_DEM_input_parameters_in_simulation_of_segregation_of_powder_mixtures_a_special_focus_on_adhesion.pdf` · digested `2026-10-13` · status ✅
 >
 > **원제**: *A methodology for calibration of DEM input parameters in simulation of segregation of powder mixtures, a special focus on adhesion* (p.1)
-> **저자**: Mohammadreza Alizadeh · Maryam Asachi · Mojtaba Ghadiri · Andrew Bayly · Ali Hassanpour (교신, A.Hassanpour@leeds.ac.uk) — School of Chemical and Process Engineering, University of Leeds, UK (p.1)
+> **저자**: Mohammadreza Alizadeh · Maryam Asachi · Mojtaba Ghadiri · Andrew Bayly · Ali Hassanpour (교신) — School of Chemical and Process Engineering, University of Leeds, UK (p.1)
 > *Powder Technol.* **339** (2018) 789–800 · 접수 2018-03-19 · 수정 2018-08-02 · 승인 2018-08-08 · 온라인 2018-08-09 (p.1) · 연구비 UK AMSCI "Chariot" (grant 31587, 233189) (p.11).
 > **판독 원자료**: `litdb/figures/alizadeh2018_dem_adhesion_calibration_segregation_heap/digitized.csv` · 크롭 23 장 `figures.json`.
 > **이 카드가 서랍에 들어온 이유**: 이종기술 논지 (`docs/hetero_thesis.md`) 의 **D3** (SE 분말 점착 앵커 + DEM 보정 런) · **D2** (혼합쌍 · 벽 결합 규칙) 의 **보정 레시피** 원형 — 1저자 읽기 목록 `docs/mixer_coating_reading_list_20261013.md` B5-2.  같은 Leeds 그룹 (Ghadiri · Hassanpour) 의 같은 날 카드 후보 #44 (Geldart 2006 안식각 측정기) 와 짝.

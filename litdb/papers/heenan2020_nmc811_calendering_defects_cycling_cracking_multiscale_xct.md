@@ -49,7 +49,7 @@ UCL Electrochemical Innovation Lab · Faraday Institution · Diamond 그룹이 *
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Thomas M. M. Heenan** · Aaron Wade · Chun Tan · Julia E. Parker · Dorota Matras · Andrew S. Leach · James B. Robinson · Alice Llewellyn · Alexander Dimitrijevic · Rhodri Jervis · Paul D. Quinn · Dan J. L. Brett · **Paul R. Shearing\*** (교신 · p.shearing@ucl.ac.uk) — 13 명 (p.1) |
+| 저자 | **Thomas M. M. Heenan** · Aaron Wade · Chun Tan · Julia E. Parker · Dorota Matras · Andrew S. Leach · James B. Robinson · Alice Llewellyn · Alexander Dimitrijevic · Rhodri Jervis · Paul D. Quinn · Dan J. L. Brett · **Paul R. Shearing\*** (교신) — 13 명 (p.1) |
 | 소속 | Electrochemical Innovation Lab, Dept. of Chemical Engineering, **UCL** (London) · **The Faraday Institution** (Harwell) · **Diamond Light Source** (Harwell; Parker · Matras · Quinn) (p.1) |
 | 저널 | ***Adv. Energy Mater.* 2020, 10, 2002655** (Full Paper · 13 쪽 · 꼬리말 "(n of 13)") · 호 **47** 은 쪽 오른쪽 여백의 Wiley 다운로드 도장 *"16146840, 2020, 47, Downloaded from …"* 에서만 읽힌다 |
 | DOI | `10.1002/aenm.202002655` (SI 표지도 같은 DOI · SI p.1) |

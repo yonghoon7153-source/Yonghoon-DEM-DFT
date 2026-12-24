@@ -20,7 +20,7 @@
 > elements: Li, P, O, N, Si, Co
 > methods: ESW, elastic
 
-> **저자 (표지 그대로)**: **Hong-Kang Tian**¹, Aritra Chakraborty¹, **A. Alec Talin**², Philip Eisenlohr¹, **Yue Qi**¹\* — ¹ Michigan State University, Chemical Engineering and Materials Science · ² Sandia National Laboratories (Livermore). 교신 `yueqi@egr.msu.edu`.
+> **저자 (표지 그대로)**: **Hong-Kang Tian**¹, Aritra Chakraborty¹, **A. Alec Talin**², Philip Eisenlohr¹, **Yue Qi**¹\* — ¹ Michigan State University, Chemical Engineering and Materials Science · ² Sandia National Laboratories (Livermore). 교신 [메일 생략].
 > 자금: DOE BES EFRC **NEES** (Nanostructures for Electrical Energy Storage · DESC0001160) · NSF DMR-1832808 (H.K.T. · Y.Q.) · Sandia (DE-NA-0003525).
 > 🎤 **관련 발표**: 해당 없음 — `litdb/talks/lee2026_skku_mlip_materials_design.md` 의 인입 대기열을 확인했고 이 논문은 그 표에 없다.
 > 계보: 분해 반응의 방법 원전은 ref [37] = 우리 `zhu2015_esw_grand_potential_origin` 과 ref [38] = `zhu2016_first_principles_interface_stability_assb` (같은 날 digest · 목록 124 번). 셀과 전기화학 매개변수는 ref [28] (Talin 2016 · 같은 2.5D 셀의 제작 · 시험 · 모사) 에서 왔다. 전극 팽창 · 탄성은 ref [3] (Qi 2014). 같은 그룹의 앞 편은 ref [24] (Tian & Qi 2017 · 접촉 면적 손실 모사).

@@ -15,7 +15,7 @@
 > elements: Li, P, S, Cl
 > methods: DFT, AIMD, MD, MLIP, DOS, PDOS
 
-> **저자** Tianmu Yuan¹ (교신 · tianmu.yuan@newcastle.ac.uk) · Zhimin Chen¹² · **James A. Dawson**¹² (교신) — ¹Newcastle University, Chemistry – School of Natural and Environmental Sciences · ²The Faraday Institution (Didcot).
+> **저자** Tianmu Yuan¹ (교신) · Zhimin Chen¹² · **James A. Dawson**¹² (교신) — ¹Newcastle University, Chemistry – School of Natural and Environmental Sciences · ²The Faraday Institution (Didcot).
 > 게시 **2026-10-08** (ChemRxiv **v1** · CC-BY 4.0 · 매 쪽 *"This is a preprint and has not been peer reviewed. Data may be preliminary."*) · 저널 투고 정보 없음 · refs **62** (SI refs 2).
 > 자금: UKRI Horizon Europe guarantee **EP/Z000254/1** · Faraday Institution **FIRG026** · ARCHER2 (UK HEC Materials Chemistry Consortium, EPSRC **EP/X035859/1**) · Google Cloud Research Credits **GCP19980904**. **데이터 공개 없음** — *"available from the corresponding author upon reasonable request"*.
 > 원본 (git 무시 폴더): `litdb/inbox/Yuan2026 ChemRxiv Reversible Ion Transport Through an Irreversibly Percolating Li2S Interphase at the Li-Li6PS5Cl Interface.pdf` + 같은 이름 앞에 `Sup) `.

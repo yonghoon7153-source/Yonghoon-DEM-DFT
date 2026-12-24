@@ -71,7 +71,7 @@
 | 제목 | **Insight into the physics of foam densification via numerical simulation** |
 | 저자 | **S.G. Bardenhagen** (a · 교신 ∗) · **A.D. Brydon** (a) · **J.E. Guilkey** (b) |
 | 소속 | (a) Theoretical Division, Los Alamos National Laboratory, Group T-14 MS B214, Los Alamos, NM 87545, USA · (b) Department of Mechanical Engineering, University of Utah Salt Lake City, UT 84112, USA |
-| 교신 | *Corresponding author. Tel.: +1 505 665 5323; fax: +1 505 606 0455* · E-mail bard@lanl.gov (S.G. Bardenhagen) |
+| 교신 | *Corresponding author. Tel.: +1 505 665 5323; fax: +1 505 606 0455* · E-mail S.G. Bardenhagen |
 | 저널 | **Journal of the Mechanics and Physics of Solids 53 (2005) 597–617** — 첫 쪽 서지 줄은 *"Journal of the Mechanics and Physics of solids"* (끝 낱말 소문자 인쇄) · 머리글 *S.G. Bardenhagen et al. / J. Mech. Phys. Solids 53 (2005) 597–617* · **호 (issue) 미인쇄** · *0022-5096/$ - see front matter Published by Elsevier Ltd.* |
 | DOI | **10.1016/j.jmps.2004.09.003** (첫 쪽 인쇄 · PDF 메타데이터의 제목 칸도 같은 DOI) — 1저자 메모와 같음 |
 | 접수 · 게재 | Received 29 March 2004; received in revised form 3 September 2004; accepted 18 September 2004 · 온라인 게재일 미인쇄 (PDF 만든 날 2005-01-07 [PDF 메타데이터]) |

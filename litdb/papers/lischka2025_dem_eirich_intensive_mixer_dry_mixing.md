@@ -24,7 +24,7 @@
 
 | 항목 | 값 |
 |---|---|
-| **저자** | **Clemens Lischka\*** (교신, clemens.lischka2@kit.edu), **Hermann Nirschl** |
+| **저자** | **Clemens Lischka\*** (교신), **Hermann Nirschl** |
 | **소속** | **Institute for Mechanical Process Engineering and Mechanics (MVM), Karlsruhe Institute of Technology (KIT)**, Straße am Forum 8, 76131 Karlsruhe, Germany |
 | **저널 / 권 / 쪽 / 연도** | ★ **Particuology 104 (2025) 52–67** — **PDF 에서 직접 확인함** (① PDF 메타데이터 `subject` = *"Particuology, 104 (2025) 52-67. doi:10.1016/j.partic.2025.06.002"*, ② 1쪽 저널 배너 *"Contents lists available at ScienceDirect — Particuology — journal homepage: www.elsevier.com/locate/partic"*, ③ 16쪽 전부의 러닝헤드 *"Particuology 104 (2025) 52–67"*, ④ 1쪽 각주 ISSN `1674-2001`). ⇒ **"Particuology" 는 추정이 아니라 확인된 값**이다. |
 | **DOI** | `10.1016/j.partic.2025.06.002` (1쪽 각주 + 메타데이터, 두 곳 일치) |

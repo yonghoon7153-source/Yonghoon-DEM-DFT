@@ -10,7 +10,7 @@
 > elements: Li, La, Zr, O, Ta, Co, Mn, Fe, P, Al, Ga, Nb, In, Sn, Sb, Y, Ge, Si, Ca, Sr, Ba, Hf, Zn, Mg, W, Mo, Te, Rb, Ce, Sc, Bi, V, Cr, Ni, Nd
 > methods: DFT, ESW
 
-> **저자**: **Lincoln J. Miara\***† (Samsung Advanced Institute of Technology–USA, Cambridge MA) · William Davidson Richards‡ · Yan E. Wang‡ · **Gerbrand Ceder**‡ (‡MIT DMSE) · 교신 Lincoln.m@samsung.com
+> **저자**: **Lincoln J. Miara\***† (Samsung Advanced Institute of Technology–USA, Cambridge MA) · William Davidson Richards‡ · Yan E. Wang‡ · **Gerbrand Ceder**‡ (‡MIT DMSE) · 교신 [메일 생략]
 > Received 2015-03-18 · Revised 2015-04-30 · Published 2015-04-30 · 자금 **SAIT** · 계산자원 XSEDE (NSF ACI-1053575) + NERSC (DOE DE-AC02-05CH11231) · 이해상충 없음 선언
 > **PDF 쪽 ↔ 인쇄 쪽**: PDF p.N = 인쇄 p.(4039+N). 이 digest 의 쪽 번호는 **인쇄 쪽**(p. 4040–4047)이다.
 >

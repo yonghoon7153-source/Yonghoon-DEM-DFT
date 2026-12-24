@@ -14,7 +14,7 @@
 > elements: Li, S, O, N, C, F
 > methods: DFT, MD, Raman, XPS
 
-> **저자**: **Lin Peng**# · **Lishan Lin**# (# 공동 1저자) · Zitao Feng · Xiaoxian Guan · Jingwen Lai · Yang Xiao · **Luyi Chen\*** · **Yuepeng Cai\*** · **Qifeng Zheng\*** — 华南师范大学 化学学院 (Guangzhou Key Laboratory of Materials for Energy Conversion and Storage · 전원) · Peng 은 Xiamen Hithium Energy Storage Technology Co. 의 Xiamen Key Laboratory 겸직. 교신 chenluyi@m.scnu.edu.cn · caiyp@scnu.edu.cn · qifeng.zheng@m.scnu.edu.cn.
+> **저자**: **Lin Peng**# · **Lishan Lin**# (# 공동 1저자) · Zitao Feng · Xiaoxian Guan · Jingwen Lai · Yang Xiao · **Luyi Chen\*** · **Yuepeng Cai\*** · **Qifeng Zheng\*** — 华南师范大学 化学学院 (Guangzhou Key Laboratory of Materials for Energy Conversion and Storage · 전원) · Peng 은 Xiamen Hithium Energy Storage Technology Co. 의 Xiamen Key Laboratory 겸직. 교신 [메일 생략].
 > 접수 2026-03-16 · 수정 2026-04-14 · 수락 2026-04-17 · 게재 2026-04-24 · *ACS Energy Lett.* **Letter** (11 권 5 호, 4125–4135). 자금: NSFC 22208118 · 92372123 · 广东省自然科学基金 2024A1515012236 · 2023B1515130004 · 广东省 CO₂ 자원화 중점실험실 2024B1212010011. 이해 상충 없음 선언.
 > 기여 진술: Q.Z. · L.C. · Y.C. 구상 · 지도 / L.P. · L.L. 실험 설계 · 수행 · 분석 · 초고 / Z.F. · X.G. · Y.X. · J.L. 용매화 구조 분석 · 전기화학 평가 — **계산 (MD · DFT) 을 누가 했는지는 적혀 있지 않다.**
 > **계보**: 같은 SCNU 그룹의 고용매화 (HSE) 계열 — Peng 2025 *ACS Energy Lett.* 10, 4004 (6 원 고리 urea 용매 · ref 35) · Chen 2025 *Angew.* (HSE 의 LiPS 해리–석출 · ref 53) · Xiao 2024 *Renewables* (고 DN 전해질 + 촉매 분리막 · ref 24) → **본 논문** (용매를 DN · εr 두 축으로 75 개 분류하고, 중강 (M-S) + 약 (W) 조합 CSA/MeTHF 를 일곱 지표로 고른다). 비교 쪽 계보: Zhang Q. · Huang J.-Q. 의 '캡슐화 LiPS 전해질 (EPSE)' (ref 11 · 32 · 33) · Pang 그룹의 반용매 · 코어–셸 용매화 (ref 36 · 37).

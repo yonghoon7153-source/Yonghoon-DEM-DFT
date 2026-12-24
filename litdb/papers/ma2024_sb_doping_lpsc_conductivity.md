@@ -1,7 +1,7 @@
 # High performance P-based argyrodite sulfide electrolytes enabled by Sb-based argyrodite doping for all-solid-state lithium metal batteries — Ma et al. (J. Mater. Chem. A 2024)
 
 > slug `ma2024_sb_doping_lpsc_conductivity` · DOI `10.1039/d4ta03873h` · type `exp (+ DFT 보조: Li⁺ 확산장벽 NEB-유사 intra/inter-cage)` · PDF `82ea256b-4902fae7-22._High_peries_.pdf` · digested `2026-06-26` · status ✅
-> **저자**: Zhihui Ma, **Ping Li** (교신, *lstlbing@126.com*), Jie Shi, Feng Sun, Yidi Fu, Zhen Wang, Yixing Fang, Junmei Han, **Xuanhui Qu** · *J. Mater. Chem. A* **2024, 12, 27011–27021**
+> **저자**: Zhihui Ma, **Ping Li** (교신), Jie Shi, Feng Sun, Yidi Fu, Zhen Wang, Yixing Fang, Junmei Han, **Xuanhui Qu** · *J. Mater. Chem. A* **2024, 12, 27011–27021**
 > **소속**: **USTB(北京科技大学)** Beijing Advanced Innovation Center for Materials Genome Engineering, Inst. Adv. Materials & Tech. · **외부 그룹 (≠ 우리 한양/Jong-Won Lee/Y.M.Lee/Cho/Cha/Kang)**
 
 

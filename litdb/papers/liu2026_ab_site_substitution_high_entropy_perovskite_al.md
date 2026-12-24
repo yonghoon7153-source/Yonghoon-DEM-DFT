@@ -1,7 +1,7 @@
 # Substitutional Effects at A- and B-Sites in High-Entropy ABO₃ Perovskites: Insights from Machine Learning-Accelerated Simulations and Active Learning — G. Liu et al. (WPI)
 
 > slug `liu2026_ab_site_substitution_high_entropy_perovskite_al` · DOI `n/a (본문 미확보)` · type `MLIP + ML/active-learning (실험 0회)` · digested `2026-09-09` · status ✅
-> **저자(확인 범위)**: **Guangchen Liu**(docx `dc:creator`·`cp:lastModifiedBy`; 코드 저장소 `aguang5241`, gliu4@wpi.edu), **S. Yang**, **Yan Zhong**(yzhong@wpi.edu) — 소속 **Worcester Polytechnic Institute**(docx `Company` + 앱 About: *"IMPD Group, Worcester Polytechnic Institute, MA USA"*)
+> **저자(확인 범위)**: **Guangchen Liu**(docx `dc:creator`·`cp:lastModifiedBy`; 코드 저장소 `aguang5241`), **S. Yang**, **Yan Zhong** — 소속 **Worcester Polytechnic Institute**(docx `Company` + 앱 About: *"IMPD Group, Worcester Polytechnic Institute, MA USA"*)
 > **서지**: 화면에서 본 *Sustainable Materials and Technologies*, 2026 — ⛔ **확인 못 했다.** 저장소 README 의 BibTeX 는 `journal={}` 이 비어 있고 `year={2025}` 다. SI docx 작성 2025-07-21 / 최종수정 2026-01-27.
 
 > elements: La, Co, O, Ca, Sr, Ba, Ce, Pr, Nd, Sm, Gd, Ti, V, Cr, Mn, Fe, Ni, Cu, Zn

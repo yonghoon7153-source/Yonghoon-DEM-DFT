@@ -34,7 +34,7 @@ DLR·HIU (Latz 그룹) 와 Maryland (Wachsman 그룹) 는 Li 금속 garnet 3층 
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Anton Neumann**\* (교신, anton.neumann@dlr.de) · Tanner R. Hamann · Timo Danner · Simon Hein · Katharina Becker-Steinberger · Eric Wachsman · **Arnulf Latz** |
+| 저자 | **Anton Neumann**\* (교신) · Tanner R. Hamann · Timo Danner · Simon Hein · Katharina Becker-Steinberger · Eric Wachsman · **Arnulf Latz** |
 | 소속 | DLR Institute of Engineering Thermodynamics (Stuttgart) · Helmholtz Institute Ulm (HIU) · Univ. of Maryland (Maryland Energy Innovation Institute · Dept. MSE) · Ulm Univ. Institute of Electrochemistry |
 | 서지 | *ACS Appl. Energy Mater.* **4**, 4786–4804 (2021) · DOI `10.1021/acsaem.1c00362` |
 | 일자 | 접수 2021-02-03 · 승인 2021-04-20 · 게재 2021-05-04 |

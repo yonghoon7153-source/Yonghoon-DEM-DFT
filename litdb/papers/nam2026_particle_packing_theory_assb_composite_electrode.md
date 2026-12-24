@@ -27,7 +27,7 @@
 
 > **저자**: Seung Woo Nam (1,4) · Yejin Shim (1,2,4) · Dongkyu Lee (1) · Geung-Jong Lee (2) · Jeyun Yeom (1) · Eunhyuk Choi (1) · Jeong A. Gu (3) · KyungSu Kim (2) · Junho Song (2) · Seung Ho Choi\* (2) · Woosuk Cho\* (2) · Dong-Joo Yoo\* (1) (본문 p.1).
 > - 소속: 1 = School of Mechanical Engineering, Korea University · 2 = Advanced Batteries Research Center, Korea Electronics Technology Institute (KETI) · 3 = Material Development Division, L&F Co. Ltd. (Daegu) · 4 = 공동 1저자.
-> - 교신: sh.choi@keti.re.kr · cho4153@keti.re.kr · djyoo@korea.ac.kr.
+> - 교신: [메일 생략].
 > - 일정: 접수 2026-02-09 · 수락 2026-10-15 · 온라인 **2026-12-03**. 온라인 날짜는 쪽 그림에서 읽었다 (p.1). 글 층에는 'xx xx xxxx' 로 깨져 있다.
 > - 판권: OA CC BY-NC-ND 4.0 (p.12).
 > - 동료 심사: Dongsheng Ren · Ying Shirley Meng · Eric Kazyak. 심사 보고서는 공개되어 있다고 원문이 적었다 (p.11).

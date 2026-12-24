@@ -25,7 +25,7 @@
 ## 2. 메타
 | 저자 | 저널/년 | DOI | 소재 (다룬 범위) | 연구유형 |
 |---|---|---|---|---|
-| **Yu Liu, Pengbo Fang, Bohua Wen, Xiangkun Wu*(교신, xkwu@ipe.ac.cn), Lan Zhang*(교신, zhangl@ipe.ac.cn)** — **Institute of Process Engineering(IPE), Chinese Academy of Sciences(CAS)**, Beijing; + Univ. of CAS; + Tsinghua Shenzhen Int'l Grad School(Wen); + Longzihu New Energy Lab, Henan Univ.(Zhang) | **Small 2025, 21, e10454** (REVIEW; 접수 2025-08-27, 개정 2025-09-26, 게재 2025-10-19) | **10.1002/smll.202510454** | **건식공정 전반**: LIB 양극(LFP/NCA/NCM/LCO/LTO·graphite·Si 음극) + **ASSB**(LPSCl·LGPS·LPS·Li₃InCl₆·할라이드 SE + NCM·LCO·S/Li₂S·LMO CAM); 도전제 PTFE/PVDF/CNT/그래핀/Super-P/KB; 두꺼운 전극·초박 SE막 | **REVIEW**(문헌 종합 — *원저 실험·시뮬 데이터 아님*; 모든 수치는 인용된 1차 문헌에서 옴) |
+| **Yu Liu, Pengbo Fang, Bohua Wen, Xiangkun Wu*(교신), Lan Zhang*(교신)** — **Institute of Process Engineering(IPE), Chinese Academy of Sciences(CAS)**, Beijing; + Univ. of CAS; + Tsinghua Shenzhen Int'l Grad School(Wen); + Longzihu New Energy Lab, Henan Univ.(Zhang) | **Small 2025, 21, e10454** (REVIEW; 접수 2025-08-27, 개정 2025-09-26, 게재 2025-10-19) | **10.1002/smll.202510454** | **건식공정 전반**: LIB 양극(LFP/NCA/NCM/LCO/LTO·graphite·Si 음극) + **ASSB**(LPSCl·LGPS·LPS·Li₃InCl₆·할라이드 SE + NCM·LCO·S/Li₂S·LMO CAM); 도전제 PTFE/PVDF/CNT/그래핀/Super-P/KB; 두꺼운 전극·초박 SE막 | **REVIEW**(문헌 종합 — *원저 실험·시뮬 데이터 아님*; 모든 수치는 인용된 1차 문헌에서 옴) |
 
 > ★ **저자 그룹 성격**: IPE-CAS(Lan Zhang 그룹 — "advanced electrolytes(liquid+solid), functional binders, high-energy cathode,
 > electrode structure optimization").  1저자 Yu Liu = 석사과정, "dry processing 전극 kinetic 최적화" 전공.  → **건식공정 + 바인더 +

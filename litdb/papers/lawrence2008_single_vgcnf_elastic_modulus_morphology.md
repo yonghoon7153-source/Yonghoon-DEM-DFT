@@ -104,7 +104,7 @@ HRTEM 으로 내 · 외경 · 원추각 · 내/외벽 두께를 재서, **17 가
 
 | 저자 | 저널/년 | DOI | 소재 | 연구유형 |
 |---|---|---|---|---|
-| **Joseph G. Lawrence**† · **Lesley M. Berhan**‡ · **Arunan Nadarajah**†\* (†Dept. Chemical & Environmental Engineering · ‡Dept. Mechanical, Industrial & Manufacturing Engineering, **University of Toledo**, Ohio 43606; \*교신 nadarajah@utoledo.edu) | *ACS Nano* **2**(6), **1230–1236** (2008) · 접수 2007-12-21 · 승인 2008-04-28 · 온라인 2008-05-10 | **10.1021/nn7004427** | **Pyrograf III VGCNF** (Applied Science Inc.) 단섬유 — 황화물 · 전극 · 복합체 **0** | **실험** (단섬유 AFM 3점 굽힘 + FIB + HRTEM).  모델 · 시뮬레이션 **0** |
+| **Joseph G. Lawrence**† · **Lesley M. Berhan**‡ · **Arunan Nadarajah**†\* (†Dept. Chemical & Environmental Engineering · ‡Dept. Mechanical, Industrial & Manufacturing Engineering, **University of Toledo**, Ohio 43606; \*교신) | *ACS Nano* **2**(6), **1230–1236** (2008) · 접수 2007-12-21 · 승인 2008-04-28 · 온라인 2008-05-10 | **10.1021/nn7004427** | **Pyrograf III VGCNF** (Applied Science Inc.) 단섬유 — 황화물 · 전극 · 복합체 **0** | **실험** (단섬유 AFM 3점 굽힘 + FIB + HRTEM).  모델 · 시뮬레이션 **0** |
 
 - 자금: Army Research Office DAAD19-03-1-0012 · W911NF-05-1-0542.  TEM · FIB 분석 협력: Univ. Michigan EMAL (Kai Sun, Haiping Sun).
 - 참고문헌 27.  원추형 섬유 구조 해석의 선행 = 같은 저자들의 HRTEM 구조변환 논문 (Ref. 10: *J. Nanopart. Res.*, 2007-12-18 온라인, DOI 10.1007/s11051-007-9341-4) · Eksioglu & Nadarajah, *Carbon* 44 (2006) 360 (Ref. 9).

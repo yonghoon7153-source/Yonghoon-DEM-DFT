@@ -27,7 +27,7 @@
 > elements: Li, F, Cl, Br, N, O, P, S, Zr
 > methods: DFT, NEB, DOS, XPS
 
-> **저자**: **Xuebao Li**ᵃ, Chao Zhaoᵃ, Yueqing Pengᵃ, Kun Zengᵃ, Shijie Hanᵃ, Zekai Zhangᵃ, **Zhuangzhi Wu\***ᵃ, **Dezhi Wang\*\***^(a,b) — ᵃ School of Materials Science and Engineering, **Central South University** (中南大学), Changsha 410083 · ᵇ **State Key Laboratory of Powder Metallurgy**, 동 대학. 단일기관 7인. 교신 3인(lixuebao@ / zwu2012@ / dzwang@csu.edu.cn).
+> **저자**: **Xuebao Li**ᵃ, Chao Zhaoᵃ, Yueqing Pengᵃ, Kun Zengᵃ, Shijie Hanᵃ, Zekai Zhangᵃ, **Zhuangzhi Wu\***ᵃ, **Dezhi Wang\*\***^(a,b) — ᵃ School of Materials Science and Engineering, **Central South University** (中南大学), Changsha 410083 · ᵇ **State Key Laboratory of Powder Metallurgy**, 동 대학. 단일기관 7인. 교신 3인.
 > **지원**: NSFC **52374407** · 계산자원 **Central South University HPC Center**. 데이터 *"available on request"*(공개 저장소 없음).
 > **키워드(저자 지정)**: Sulfide solid electrolyte · All-solid-state lithium metal battery · **Density functional theory** · Interfacial engineering · Composite interphase · Lithium dendrites.
 

@@ -109,7 +109,7 @@ LSV 로 본 **산화 개시전위는 개질 전후가 거의 같다**(억제된 
 |---|---|
 | **저자** | **Yicheng Deng⁺**, **Guo Tang⁺**, Gengzhong Lin, Kean Chen, **Hui Li\***, Yuliang Cao, Yongjin Fang(SI 표기 *Yongjing* Fang — 본문/SI 불일치), Jiangfeng Qian, Hanxi Yang, **Xinping Ai\*** (⁺ 공동 1저자) |
 | **소속** | Hubei Key Lab of Electrochemical Power Sources, College of Chemistry & Molecular Science, **武汉大学 Wuhan University** (Wuhan 430072) · Hui Li 는 **武汉纺织大学 Wuhan Textile University** State Key Lab of New Textile Materials |
-| **교신** | xpai@whu.edu.cn (Ai) · lih@whu.edu.cn (Li) |
+| **교신** | Ai · Li |
 | **저널/년** | *Angew. Chem. Int. Ed.* 2026, 65, e202520531 (Forschungsartikel / 독일판 *Angew. Chem.* 138) |
 | **투고** | 2025-09-18 |
 | **과제** | National Key R&D Program of China **2021YFB3800300** |

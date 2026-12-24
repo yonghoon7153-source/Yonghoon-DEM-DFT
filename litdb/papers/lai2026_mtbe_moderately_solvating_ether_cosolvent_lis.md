@@ -18,7 +18,7 @@
 > elements: Li, S, O, C, N, F
 > methods: DFT, AIMD, MD, XPS, Raman
 
-> **저자**: **Tianxing Lai** · Kameron Liao · **Arumugam Manthiram\*** — The University of Texas at Austin (Materials Science and Engineering Program · Walker Department of Mechanical Engineering). 교신 rmanth@mail.utexas.edu.
+> **저자**: **Tianxing Lai** · Kameron Liao · **Arumugam Manthiram\*** — The University of Texas at Austin (Materials Science and Engineering Program · Walker Department of Mechanical Engineering). 교신 [메일 생략].
 > 접수 2025-10-19 · 수정 2025-11-30 · 수락 2025-12-28 · 온라인 2026-01-03 · *Angew. Chem. Int. Ed.* 2026, 65 (7), e22940 · 'Very Important Paper' 표지 · 오픈액세스 (CC BY-NC-ND). 자금: U.S. DOE BES DE-SC0005397 · Bard Center 장학 (T. Lai, Welch Foundation H-F-0037). 계산 자원 TACC. 감사: Dr. Biyu Jin (DFT 계산 도움) · Dr. Hugo Celio (XPS). 이해 상충 없음 · 데이터는 '요청 시'.
 > 기여 진술: **없다** (Angew 양식에 CRediT 절이 없다) — DFT 는 감사 문구로 보아 Biyu Jin 이 도왔다. 부속 파일: inbox 에 이 논문 번호 ('7.') 의 xlsx · zip · 영상은 **없다** (확인).
 > **계보**: Manthiram 그룹 Li–S 전해질 계열 — Lai 2023 *Adv. Funct. Mater.* (ref 13) · Lai 2024 *Adv. Funct. Mater.* (ether 전해질 β-S₈ · ref 44) · Jin 2023 *ACS Energy Lett.* (XPS S 2p 귀속 · ref 46) · Liao 2025 *Adv. Energy Mater.* (분무건조 KB 숙주 · ref 43 · SI ref 1) → **본 논문**. 같은 'MSE' 개념의 앞선 판: Kautz 2025 *Adv. Mater.* (ref 32) · Kim 2025 *Adv. Energy Mater.* (불소 공용매 MSE · ref 33) · Gao 2023 *PNAS* (중간 LiPS 용해도 · ref 34). 대조로 인용된 SSE 계: Liu 2025 *Nat. Chem.* (Pang · BDTS–LiTFSI–CPME · ref 24) · Liu 2023 *Joule* (반용매 준고체 · ref 27).

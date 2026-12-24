@@ -19,7 +19,7 @@ Journal Pre-proof. 접수 2026-04-03, 수정 2026-06-08, 게재확정 2026-06-20
 
 **소속:** Yonsei University — (a) Dept. of Battery Engineering, (b) Dept. of Chemical & Biomolecular
 Engineering, (c) Dept. of Battery Convergence Engineering. = 이용민 **Digital Twin Battery Lab (DTBL)**.
-†Rakhwi Hong, Jingyu Choi 동등기여. 교신 yongmin@yonsei.ac.kr. **이해상충 없음.** 지원: NST (GTL24012-000),
+†Rakhwi Hong, Jingyu Choi 동등기여. 교신 [메일 생략]. **이해상충 없음.** 지원: NST (GTL24012-000),
 MOTIE Technology Innovation Program/HRD (2410009726·RS-2025-00437259, 2410010799·RS-2025-00420590).
 언어편집에 ChatGPT 5.2 사용(과학적 해석·결론은 저자 검증).
 

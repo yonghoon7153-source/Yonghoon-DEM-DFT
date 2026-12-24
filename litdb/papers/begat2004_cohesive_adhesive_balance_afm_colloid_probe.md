@@ -8,7 +8,7 @@
 
 > slug `begat2004_cohesive_adhesive_balance_afm_colloid_probe` · DOI `[미확인]` · type `experiment (AFM colloid-probe pull-off forces on engineered smooth single-crystal substrates · cohesive–adhesive balance (CAB) graph · ternary cross-normalisation)` · PDF `93bb0fa4-36._The_cohesive-adhesive_balances_in_dry_powder_inhaler_formulations_I_direct_quantification_by_atomic_force_microscopy.pdf` · digested `2026-10-13` · status ✅
 >
-> **서지 (원문 인쇄)**: Philippe Begat¹ · David A. V. Morton² · John N. Staniforth² · Robert Price¹,³\* — ¹ Pharmaceutical Technology Research Group, Dept. of Pharmacy & Pharmacology, University of Bath · ² Vectura Ltd, Chippenham · ³ 교신 (r.price@bath.ac.uk) · *Pharmaceutical Research* **21** (9), 1591–1597, September 2004 · Research Paper · Received 2004-02-20 · accepted 2004-05-18 · 판권 줄 "0724-8741/04/0900-1591/0 © 2004 Springer Science+Business Media, Inc." [인쇄 p.1591].
+> **서지 (원문 인쇄)**: Philippe Begat¹ · David A. V. Morton² · John N. Staniforth² · Robert Price¹,³\* — ¹ Pharmaceutical Technology Research Group, Dept. of Pharmacy & Pharmacology, University of Bath · ² Vectura Ltd, Chippenham · ³ 교신 · *Pharmaceutical Research* **21** (9), 1591–1597, September 2004 · Research Paper · Received 2004-02-20 · accepted 2004-05-18 · 판권 줄 "0724-8741/04/0900-1591/0 © 2004 Springer Science+Business Media, Inc." [인쇄 p.1591].
 > ⚠ **DOI 는 PDF 에 인쇄돼 있지 않다** (본문 · 판권 줄 · PDF 메타 검색 0 건) → `[미확인]`.  판권 줄의 "0724-8741/04/0900-1591/0" 은 판권 코드이지 DOI 형식이 아니다.
 > ⚠ 제목의 "I" — 연작 1 편이다.  II 편 원문은 받지 않았다 [미확인].
 > ★ **이 카드가 맡는 일** — 이종기술 논지 (`docs/hetero_thesis.md`) §2-8 *"AFM 콜로이드 탐침으로 NCM–NCM · NCM–SE · SE–SE 떼는 힘"* 의 **측정 틀 원형**.  CAB 비는 논지의 판가름 수 (F_SE–AM / F_SE–SE) 를 결합 규칙 없이 **직접** 준다.

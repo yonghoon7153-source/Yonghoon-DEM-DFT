@@ -52,7 +52,7 @@ H **9.37 / 14.29 / 9.92 / 14.17 GPa**, K_c 평균 **0.162 / 0.296 / 0.258 / 0.27
 
 | 저자 | 소속 | 저널/년 | DOI | 소재 | 연구유형 |
 |---|---|---|---|---|---|
-| **Nikhil Sharma**, Dechao Meng, Xianyang Wu, Luize Scalco de Vasconcelos, **Linsen Li\*** (linsenli@sjtu.edu.cn), **Kejie Zhao\*** (kjzhao@purdue.edu) | ᵃ School of Mechanical Engineering, **Purdue University** (West Lafayette, IN) · ᵇ School of Chemistry and Chemical Engineering, **Shanghai Jiaotong University** | *Extreme Mechanics Letters* **58** (2023) **101920** (8 pp) | 10.1016/j.eml.2022.101920 | **단결정 NMC622 (LiNi₀.₆Mn₀.₂Co₀.₂O₂) 분말의 소결 펠릿** (C_ij) + 소결 펠릿 **NMC111 · NMC811** (+ 선행 NMC532 재수록) | **실험** — EBSD 연계 나노압입 + 이방 접촉역학 역산 (Vlassak) + VRH 평균 + Oliver–Pharr M·H + cube-corner pop-in K_c |
+| **Nikhil Sharma**, Dechao Meng, Xianyang Wu, Luize Scalco de Vasconcelos, **Linsen Li\***, **Kejie Zhao\*** | ᵃ School of Mechanical Engineering, **Purdue University** (West Lafayette, IN) · ᵇ School of Chemistry and Chemical Engineering, **Shanghai Jiaotong University** | *Extreme Mechanics Letters* **58** (2023) **101920** (8 pp) | 10.1016/j.eml.2022.101920 | **단결정 NMC622 (LiNi₀.₆Mn₀.₂Co₀.₂O₂) 분말의 소결 펠릿** (C_ij) + 소결 펠릿 **NMC111 · NMC811** (+ 선행 NMC532 재수록) | **실험** — EBSD 연계 나노압입 + 이방 접촉역학 역산 (Vlassak) + VRH 평균 + Oliver–Pharr M·H + cube-corner pop-in K_c |
 
 - 감사: Purdue ME (K.Z. 그룹) · SJTU (D.M., L.L.).  **연구비 번호 없음**.  이해상충 없음.
 - **데이터: "Data will be made available on request."** (p. 7) — 원자료 공개 없음.

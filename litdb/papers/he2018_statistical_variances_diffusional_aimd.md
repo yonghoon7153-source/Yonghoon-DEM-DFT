@@ -1,7 +1,7 @@
 # Statistical variances of diffusional properties from ab initio molecular dynamics simulations — He, Zhu, Epstein & Mo (npj Comput. Mater. 2018)
 
 > slug `he2018_statistical_variances_diffusional_aimd` · DOI `10.1038/s41524-018-0074-y` · type `methods (MD 통계·적합절차 원전) + 코드 실물` · PDF `2. npjCompMater_2018_He_Mo_…_MAIN.pdf` (+SI `2. Sup) …_SI.docx`) · digested `2026-09-22` · status ✅
-> **저자**: **Xingfeng He**¹, **Yizhou Zhu**¹, **Alexander Epstein**¹, **Yifei Mo\***^{1,2} (¹University of Maryland, College Park — Dept. of Materials Science and Engineering · ²Maryland Energy Innovation Institute) · 교신 `yfmo@umd.edu` · ***npj Computational Materials* 4, 18 (2018)** · **OPEN / CC BY 4.0** · 접수 2017-11-05 / 개정 2018-03-09 / 수락 2018-03-16 · 본문 9 pp (`Fig. 1`–`Fig. 6` + `Table 1`, refs 56) · SI = Supplementary Note 1–3 + `Fig. S1`–`Fig. S5` + `Table S1` · 지원 ONR + NSF 1550423 · 계산 UMD / MARCC / XSEDE DMR150038
+> **저자**: **Xingfeng He**¹, **Yizhou Zhu**¹, **Alexander Epstein**¹, **Yifei Mo\***^{1,2} (¹University of Maryland, College Park — Dept. of Materials Science and Engineering · ²Maryland Energy Innovation Institute) · 교신 [메일 생략] · ***npj Computational Materials* 4, 18 (2018)** · **OPEN / CC BY 4.0** · 접수 2017-11-05 / 개정 2018-03-09 / 수락 2018-03-16 · 본문 9 pp (`Fig. 1`–`Fig. 6` + `Table 1`, refs 56) · SI = Supplementary Note 1–3 + `Fig. S1`–`Fig. S5` + `Table S1` · 지원 ONR + NSF 1550423 · 계산 UMD / MARCC / XSEDE DMR150038
 
 > elements: Li, La, Zr, O, Ti, Al, P, Ge, S, Ag, Rb, I
 > methods: DFT, AIMD, MD

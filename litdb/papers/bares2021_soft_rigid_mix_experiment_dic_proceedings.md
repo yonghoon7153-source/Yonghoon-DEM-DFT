@@ -118,7 +118,7 @@ simulation overlay, no unloading.
 | 항목 | 내용 |
 |---|---|
 | 제목 | Highly strained mixtures of bidimensional soft and rigid grains: an experimental approach from the local scale |
-| 저자 | **Jonathan Barés**¹\* (교신 · jb@jonathan-bares.eu) · **Manuel Cárdenas-Barrantes**¹ · **David Cantor**² · **Émilien Azéma**¹˒³ · **Mathieu Renouf**¹ — 5 명 |
+| 저자 | **Jonathan Barés**¹\* (교신) · **Manuel Cárdenas-Barrantes**¹ · **David Cantor**² · **Émilien Azéma**¹˒³ · **Mathieu Renouf**¹ — 5 명 |
 | 소속 | ¹ LMGC, Université de Montpellier, CNRS, Montpellier, France · ² Department of Civil, Geological and Mining Engineering, Polytechnique Montréal, Québec, Canada · ³ Institut Universitaire de France (IUF), Paris, France |
 | 출판 | **EPJ Web of Conferences 249, 05004 (2021)** — *Powders and Grains 2021* (학회 발표문 · 4 쪽) |
 | DOI | 10.1051/epjconf/202124905004 |

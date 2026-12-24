@@ -17,7 +17,7 @@
 > **저자**: Hong-Kang Tian (†, §) · Zhe Liu (‡, §) · Yanzhou Ji (‡) · Long-Qing Chen\* (‡) · Yue Qi\* (†)
 > - † = Department of Chemical Engineering and Materials Science, Michigan State University
 > - ‡ = Department of Materials Science and Engineering and the Materials Research Institute, The Pennsylvania State University
-> - § = 같은 기여 (H.-K.T. · Z.L.) · 교신 = Y. Qi (yueqi@egr.msu.edu) · L.-Q. Chen (lqc3@psu.edu)
+> - § = 같은 기여 (H.-K.T. · Z.L.) · 교신 = Y. Qi · L.-Q. Chen
 > - ORCID (원문 p.7358): Zhe Liu 0000-0001-8531-7311 · Yue Qi 0000-0001-5331-1193 · 이해충돌 없음 (p.7358)
 >
 > 접수 2019-05-19 · 수정 2019-08-21 · 출판 2019-08-22 (p.7351). 자금은 DOE EERE Office of Vehicle Technologies, Advanced Battery Materials Research (BMR), contract DE-EE0007803 (p.7358).

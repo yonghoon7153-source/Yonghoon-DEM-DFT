@@ -19,8 +19,8 @@ Batteries", *ACS Energy Letters* **11** (2026) 2103-2114, DOI 10.1021/acsenergyl
 © 2026 The Authors (ACS, **Open Access CC-BY 4.0**).  접수 2025-11-24, 수정 2026-01-09, 게재확정
 2026-01-13, 게재 2026-01-23.  KIST(Energy Storage Research Center) + Yonsei Univ.(Chemical &
 Biomolecular Eng. / Battery Eng.) + Hanyang Univ.(Materials Sci. & Eng. / Battery Eng.) + SKKU(KIST-SKKU
-Carbon-Neutral / Energy Science).  교신 jongwonlee@hanyang.ac.kr(J.-W.Lee) · syleek@yonsei.ac.kr(S.-Y.Lee)
-· hungi@kist.re.kr(H.-G.Jung).  H.O.·U.J. 공동 1저자.  지원: KIST Institutional 26E0322 / NRF RS-2023-23523434
+Carbon-Neutral / Energy Science).  교신 J.-W.Lee · S.-Y.Lee
+· H.-G.Jung.  H.O.·U.J. 공동 1저자.  지원: KIST Institutional 26E0322 / NRF RS-2023-23523434
 / Core Industrial Tech 20007045 / NST GTL24011-000.  이해상충 없음.
 
 **연세대 DTBL(이용민) 그룹 #266** — `docs/literature_yonsei_dtbl_2026.md` TIER-1 최우선 항목.  이 그룹의

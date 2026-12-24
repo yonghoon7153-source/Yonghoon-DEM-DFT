@@ -13,7 +13,7 @@ Received 2025-10-03 · Published online 2025-11-17. 본문 13 pp (Fig 1–7, ref
 (Guangdong) Institute for Advanced Materials and Technology** (Foshan) · China Automotive Battery
 Research Institute · General Research Institute for Nonferrous Metals · **Eastern Institute of
 Technology (EIT), Ningbo** (Xiaona Li, **Xueliang Sun** — Ningbo Key Lab of All-Solid-State Battery).
-교신 zhaocht@glabat.com / xsun@eitech.edu.cn. ⚠ Sun 그룹은 Western Univ. 가 아니라 **EIT Ningbo** 소속으로
+교신 [메일 생략]. ⚠ Sun 그룹은 Western Univ. 가 아니라 **EIT Ningbo** 소속으로
 표기됨(2025 이적 후). 산업체(GRINM/CABRI) 주도의 **파일럿 스케일** 논문.
 
 **소재계 (★우리와 사실상 동일):** **NCM88 = LiNi₀.₈₈Co₀.₀₈₅Mn₀.₀₃₅O₂** (3–5 µm) + **LPSC = Li₆PS₅Cl**

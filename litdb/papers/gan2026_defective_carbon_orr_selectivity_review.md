@@ -13,7 +13,7 @@
 > elements: C, N, O, S, P, F, Fe, Co, Ni, Cu, Pt, Zn
 > methods: DFT, AIMD, Bader, ICOHP, PDOS, XPS, Raman
 
-> **저자**: **Chao Gan**¹ (원고 초안) · **Qi Yang**¹\* · Haijun Zhang¹ · **Zhichang Xiao**²\* — ¹ Key Laboratory of Civil Aviation Thermal Disaster Control and Emergency, **Civil Aviation University of China** (Tianjin) · ² Department of Chemistry, **Hebei Agricultural University** (Baoding) · 교신 xiaozc@hebau.edu.cn / q-yang@cauc.edu.cn · 자금 NSFC 52302335 (Q.Y.) · Hebei NSF E2026204001 (Z.X.) · 사사에 **AI 언어 교정 도구(Grammarly · Gemini)** 사용 명시 · 이해상충 없음
+> **저자**: **Chao Gan**¹ (원고 초안) · **Qi Yang**¹\* · Haijun Zhang¹ · **Zhichang Xiao**²\* — ¹ Key Laboratory of Civil Aviation Thermal Disaster Control and Emergency, **Civil Aviation University of China** (Tianjin) · ² Department of Chemistry, **Hebei Agricultural University** (Baoding) · 교신 [메일 생략] · 자금 NSFC 52302335 (Q.Y.) · Hebei NSF E2026204001 (Z.X.) · 사사에 **AI 언어 교정 도구(Grammarly · Gemini)** 사용 명시 · 이해상충 없음
 >
 > **구성**: 본문 §1–§5 · **그림 6 · 표 2 · refs 87** · 키워드 "Carbon defect; heteroatom; single-atom site; ORR; selectivity". 인용 87 개 중 **72 개가 2019–2026** 이고, 2025 년 편 10 개 · **2026 년 편 11 개**(refs 3·13·24·38·47·48·50·55·56·59·65) — 합쳐 21 개(≈ 24 %). 자기 그룹 인용 **8/87** (refs 3·4·12·34·45·49·51·67) — 본문 사례로 쓰인 것은 5건(refs 12·34·45·49·51).
 

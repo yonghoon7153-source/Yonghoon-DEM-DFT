@@ -23,7 +23,7 @@
 > elements: Li, P, S, Cl, O, N, F, Ge, Si, Sn, Ti, Zr, La, Al, Nb, Ta, Co, Ni, Mn, Zn, Y
 > methods: DFT, AIMD, NEB, ESW, XPS
 
-> **저자**: **Adelaide M. Nolan**¹, **Yizhou Zhu**¹, **Xingfeng He**¹, **Qiang Bai**¹, **Yifei Mo\***^1,2 (¹ University of Maryland, College Park — MSE · ² Maryland Energy Innovation Institute; 단일기관 5인) · 교신 `yfmo@umd.edu` · 게재 2018-10-17 · 지원 **DOE-EERE DE-EE0006860 + DE-EE0007807** · 계산자원 UMD + **MARCC** · 참고문헌 **156편** · 그림 **11장**(표 0장) · **SI 없음**
+> **저자**: **Adelaide M. Nolan**¹, **Yizhou Zhu**¹, **Xingfeng He**¹, **Qiang Bai**¹, **Yifei Mo\***^1,2 (¹ University of Maryland, College Park — MSE · ² Maryland Energy Innovation Institute; 단일기관 5인) · 교신 [메일 생략] · 게재 2018-10-17 · 지원 **DOE-EERE DE-EE0006860 + DE-EE0007807** · 계산자원 UMD + **MARCC** · 참고문헌 **156편** · 그림 **11장**(표 0장) · **SI 없음**
 >
 > **⚠ 서지 확인 결과 — 파일명과 다르다.** inbox 파일명이 `Nolan2018_…_ASSB_REVIEW` 라 연도만 맞고, 실제 서지는
 > ***Joule* 2, 2016–2046 (2018년 10월 17일), DOI 10.1016/j.joule.2018.08.017** 이다. 저자 순서는 계보 카드의

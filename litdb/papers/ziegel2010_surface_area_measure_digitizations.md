@@ -25,7 +25,7 @@ ETH 취리히의 Ziegel 과 오르후스 대학의 Kiderlen 은 Kiderlen–Rataj
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Johanna Ziegel**ᵃ (Dept. Mathematics, ETH Zurich) · **Markus Kiderlen**ᵇ\* (교신, Dept. Mathematical Sciences, University of Aarhus · kiderlen@imf.au.dk) |
+| 저자 | **Johanna Ziegel**ᵃ (Dept. Mathematics, ETH Zurich) · **Markus Kiderlen**ᵇ\* (교신, Dept. Mathematical Sciences, University of Aarhus) |
 | 서지 | *Image and Vision Computing* **28** (2010) 64–77 · DOI `10.1016/j.imavis.2009.04.013` |
 | 일자 | 접수 2008-01-21 · 수정 2009-02-27 · 승인 2009-04-25 |
 | 자금 | Carlsberg Foundation · Danish Council for Strategic Research (Kiderlen) |

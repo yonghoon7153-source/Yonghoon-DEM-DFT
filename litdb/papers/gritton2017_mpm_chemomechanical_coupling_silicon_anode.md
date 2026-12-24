@@ -75,7 +75,7 @@
 | 제목 | **Using the material point method to model chemical/mechanical coupling in the deformation of a silicon anode** |
 | 저자 | **Chris Gritton** (1, 4 — 교신) · **James Guilkey** (2) · **Justin Hooper** (3) · **Dmitry Bedrov** (3) · **Robert M Kirby** (1) · **Martin Berzins** (1) |
 | 소속 | (1) Scientific Computing and Imaging Institute, University of Utah, United States of America · (2) Department of Mechanical Engineering, University of Utah · (3) Department of Materials Science and Engineering, University of Utah |
-| 교신 | 각주 4 *"Author to whom any correspondence should be addressed."* = Chris Gritton · E-mail cgritton@sci.utah.edu |
+| 교신 | 각주 4 *"Author to whom any correspondence should be addressed."* = Chris Gritton · E-mail [메일 생략] |
 | 저널 | **Modelling and Simulation in Materials Science and Engineering 25 (2017) 045005 (22pp)** · IOP Publishing · © 2017 IOP Publishing Ltd · 0965-0393/17/045005+22 |
 | DOI | **10.1088/1361-651X/aa6830** (PDF 2 쪽 머리에 `https://doi.org/10.1088/1361-651X/aa6830` 인쇄 — 1저자 메모와 같음) |
 | 접수 · 게재 | Received 26 October 2016, revised 6 March 2017 · Accepted for publication 21 March 2017 · Published 12 April 2017 |

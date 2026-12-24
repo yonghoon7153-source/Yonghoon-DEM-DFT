@@ -22,8 +22,8 @@ engineering in architected three-dimensional air electrodes for high-performance
 Yonsei — Dept. of Battery Engineering, (3) Korea University — Dept. of Materials Science & Engineering
 (Seoul 02841), (4) UC San Diego — Aiiso Yufeng Li Family Dept. of Chemical & Nano Engineering(La Jolla).
 = 이용민 **Digital Twin Battery Lab (DTBL)** + 전석우(KU) + 강용묵(KU/UCSD). †Suhwan Kim,
-Seungwon Jung 동등기여. 교신 jeon39@korea.ac.kr(전석우)·dake1234@korea.ac.kr(강용묵)·
-yongmin@yonsei.ac.kr(이용민). **이해상충 없음.** 지원: NRF(NRF-2020M3D1A1110522, NRF-2022M3H4A1A0406892311).
+Seungwon Jung 동등기여. 교신 전석우·강용묵·
+이용민. **이해상충 없음.** 지원: NRF(NRF-2020M3D1A1110522, NRF-2022M3H4A1A0406892311).
 
 **소재계:** ★★ **Li–O₂ 전지(LOB)의 공기극(air electrode)** — Li metal 음극, 주변 공기 중 **O₂ 가스**가
 양극 활물질(cell 안에 저장 안 함), **액체 전해질(1 M LiCF₃SO₃ in TEGDME)** 중 Li⁺, 방전생성물 **Li₂O₂**.

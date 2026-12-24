@@ -13,7 +13,7 @@
 > elements: Li, Ag, Au, Cu, P, S, Cl, Ni
 > methods: —
 
-> **저자 (12)**: **Stephanie Elizabeth Sandoval**¹ · John A. Lewis¹ · Bairav S. Vishnugopi² · Douglas Lars Nelson¹ · Matthew M. Schneider³ · Francisco Javier Quintero Cortes⁴ · Christopher M. Matthews⁵ · John Watt⁶ · Mengkun Tian⁷ · Pavel Shevchenko⁸ · Partha P. Mukherjee² · **Matthew T. McDowell**¹·⁹\* (교신 · lead contact · `mattmcdowell@gatech.edu`) — ¹ Georgia Tech 재료공학 · ² Purdue 기계공학 · ³ LANL 재료과학기술부 · ⁴ Capacitor Foundry LLC · ⁵ Georgia Tech 전기컴퓨터공학 · ⁶ LANL CINT · ⁷ Georgia Tech 전자 · 나노기술연구소 · ⁸ Argonne APS · ⁹ Georgia Tech Woodruff 기계공학. Jeff Sakamoto 는 저자가 아니다 (본문 · SI · Crossref 저자 12 명 대조 · 참고문헌 9 · 25 · 27 · 29 · 32 · 33 · 40 에만 나온다).
+> **저자 (12)**: **Stephanie Elizabeth Sandoval**¹ · John A. Lewis¹ · Bairav S. Vishnugopi² · Douglas Lars Nelson¹ · Matthew M. Schneider³ · Francisco Javier Quintero Cortes⁴ · Christopher M. Matthews⁵ · John Watt⁶ · Mengkun Tian⁷ · Pavel Shevchenko⁸ · Partha P. Mukherjee² · **Matthew T. McDowell**¹·⁹\* (교신 · lead contact) — ¹ Georgia Tech 재료공학 · ² Purdue 기계공학 · ³ LANL 재료과학기술부 · ⁴ Capacitor Foundry LLC · ⁵ Georgia Tech 전기컴퓨터공학 · ⁶ LANL CINT · ⁷ Georgia Tech 전자 · 나노기술연구소 · ⁸ Argonne APS · ⁹ Georgia Tech Woodruff 기계공학. Jeff Sakamoto 는 저자가 아니다 (본문 · SI · Crossref 저자 12 명 대조 · 참고문헌 9 · 25 · 27 · 29 · 32 · 33 · 40 에만 나온다).
 >
 > **서지**: 투고 2023-01-22 · 수정 2023-03-30 · 수락 2023-07-31 · 온라인 2023-08-23 · *Joule* **7** (9), 2054–2073 (2023-09-20 호) · 자금 MUSIC EFRC (DOE BES · DE-SC0023438) + LANL CINT + APS (DE-AC02-06CH11357) + 1저자 NSF GRFP (DGE-1650044) · DOE SCGSR (DE-SC0014664) · Sloan MPHD · 경쟁 이해 없음 · 참고문헌 64 · 기여: 모형 = B. S. Vishnugopi (software · formal analysis) · P. P. Mukherjee (formal analysis) · 랩 표준 표기 *Joule*, 7, 2054 (2023).
 >

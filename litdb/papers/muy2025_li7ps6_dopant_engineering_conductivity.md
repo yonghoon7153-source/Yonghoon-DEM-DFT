@@ -49,7 +49,7 @@ Mg–Cl 4조성을 **실제로 합성해 EIS 로 검증**한 편. 결론은 *"Cl
 
 | 항목 | 값 |
 |---|---|
-| 저자 | **Sokseiha Muy\*** (EPFL THEOS/MARVEL, 교신 `seihamuy@mit.edu`), Thierry Le Mercier, Marion Dufour, Marc-David Braida (**Syensqo R&I**, Aubervilliers FR), Antoine A. Emery (Syensqo R&I, Brussels BE), **Nicola Marzari\*** (EPFL THEOS/MARVEL) |
+| 저자 | **Sokseiha Muy\*** (EPFL THEOS/MARVEL, 교신), Thierry Le Mercier, Marion Dufour, Marc-David Braida (**Syensqo R&I**, Aubervilliers FR), Antoine A. Emery (Syensqo R&I, Brussels BE), **Nicola Marzari\*** (EPFL THEOS/MARVEL) |
 | 저널 | ***Chem. Mater.* 2025, 37(7), 2395–2403** |
 | DOI | `10.1021/acs.chemmater.4c01049` |
 | 라이선스 | **CC-BY 4.0** (표지에 "This article is licensed under CC-BY 4.0") |

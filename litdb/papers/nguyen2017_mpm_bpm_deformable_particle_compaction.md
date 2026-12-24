@@ -58,7 +58,7 @@ coordination number follows Z − Z0 ∝ (Φ − Φ0)^0.5 for both methods, as i
 |---|---|
 | 저자 | **Thanh Hai Nguyen** (1,2) · **Saeid Nezamabadi** (2) · **Jean-Yves Delenne** (3) · **Farhang Radjai** (2,4) |
 | 소속 | 1 The University of Danang – University of Science and Technology, 54 Nguyen Luong Bang, Danang, Vietnam · 2 LMGC, UMR 5508 CNRS, Université de Montpellier, Montpellier, France · 3 IATE, UMR1208, INRA, Université de Montpellier, Cirad, SupAgro, Montpellier, France · 4 ⟨MSE⟩², UMI 3466 CNRS-MIT, CEE, Massachusetts Institute of Technology (MIT), Cambridge, USA |
-| 연락 (인쇄된 그대로) | nthai@dut.udn.vn · saeid.nezamabadi@umontpellier.fr · jean-yves.delenne@supagro.inra.fr · franck.radjai@umontpellier.fr (교신 표시 없음) |
+| 연락 (인쇄된 그대로) | [메일 생략] (교신 표시 없음) |
 | 저널 | **EPJ Web of Conferences 140, 05013 (2017)** — *Powders & Grains 2017* (학회 논문) |
 | DOI | **10.1051/epjconf/201714005013** |
 | 라이선스 | Open access · **CC BY 4.0** (© The Authors, EDP Sciences) |

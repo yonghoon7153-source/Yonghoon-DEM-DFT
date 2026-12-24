@@ -25,7 +25,7 @@
        ⛔ 이 논문은 NEB·Bader·ELF·BVSE·phonon·elastic·ESW·MLIP·실험을 **하나도 하지 않는다.** -->
 
 > **저자**: **Suseong Hyun**¹, **Wei Tao**¹, **Jeonghyun Ko**², **Byungchan Han**\*¹ᐟ³
-> (¹ **연세대학교 화공생명공학과**, 서울 03722 · ² **SK On** 차세대배터리 R&D Office, 대전 · ³ Lead contact) · 교신 `bchan@yonsei.ac.kr`
+> (¹ **연세대학교 화공생명공학과**, 서울 03722 · ² **SK On** 차세대배터리 R&D Office, 대전 · ³ Lead contact) · 교신 [메일 생략]
 > 접수 2024-12-26 · 수정 2025-03-06 · accepted 2025-04-21 · 온라인 2025-05-12 · *Cell Rep. Phys. Sci.* **6**, 102600 (2025-05-21) · **OA CC BY-NC**
 > 지원: NRF **RS-2022-NR068232**(과기정통부) · **SK On** · KETEP **20214000000090**(산업부, 수소에너지 인력양성)
 >

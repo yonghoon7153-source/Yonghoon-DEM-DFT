@@ -12,7 +12,7 @@
 
 > **저자**: Ruijie Zhu, Takashi Yabu, Cheng Yang, Shunyu Yao, Huijun Yang, Akira Nasu, Masaki Matsui,
 > **Hiroaki Kobayashi\*** (홋카이도대 화학과 / 홋카이도대 촉매연구소 / 상하이교통대 화학공학 / 상하이교통대
-> Smart Energy Innovation Institute). 교신 h.kobayashi@sci.hokudai.ac.jp · 과제 JST GteX (JPMJGX23S1).
+> Smart Energy Innovation Institute). 교신 [메일 생략] · 과제 JST GteX (JPMJGX23S1).
 > 접수 2025-09-03 / 수정 2025-10-30 / **온라인 게재 2025-11-24** / 지면 **2026, vol 36, issue 26, e23442**.
 > (⚠ 파일명이 "2025"인 이유 = 온라인 게재가 2025년. **인용 서지는 2026, 36, e23442** 가 맞다.)
 

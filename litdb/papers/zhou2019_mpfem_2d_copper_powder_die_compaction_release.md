@@ -34,7 +34,7 @@ DEM 으로 만든 무작위 충전 (구리 원판 지름 1 mm · 단분산 · �
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Liwen Zhou · Peng Han** (교신, hanpeng@ustl.edu.cn) · **Kun Liu · Lianghua Feng · Guangqiang Liu** |
+| 저자 | **Liwen Zhou · Peng Han** (교신) · **Kun Liu · Lianghua Feng · Guangqiang Liu** |
 | 소속 | School of Materials and Metallurgy, University of Science and Technology Liaoning, Anshan 114000, China |
 | 저널 | **Mathematical Problems in Engineering, Volume 2019, Article ID 5269302** (10 쪽) · Hindawi · Research Article |
 | DOI | **10.1155/2019/5269302** |

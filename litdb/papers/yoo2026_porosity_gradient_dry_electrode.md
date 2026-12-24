@@ -19,7 +19,7 @@ Journal Pre-proof. 접수 2026-05-04, 수정 2026-06-17, 게재확정 2026-06-23
 
 **소속:** Hanyang University (Dept. of Energy Engineering + Dept. of Battery Engineering, 김한수)
 + Yonsei University (Dept. of Chemical & Biomolecular Engineering, 이용민 = **Digital Twin Battery
-Lab**). †H. Yoo와 J. Lim 동등기여. 교신 yongmin@yonsei.ac.kr / khansu@hanyang.ac.kr.
+Lab**). †H. Yoo와 J. Lim 동등기여. 교신 [메일 생략].
 지원: NRF (MSIT, RS-2024-00349600) + 일부 삼성전자. **이해상충: Yoo/Hwang/Kim 특허출원 중(licensing 예정).**
 
 **소재계:** **천연흑연(natural graphite) 음극** + **PTFE 바인더**(건식) / SBR+CMC(습식) +

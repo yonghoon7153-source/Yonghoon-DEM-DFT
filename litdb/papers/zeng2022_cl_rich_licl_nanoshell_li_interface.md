@@ -10,7 +10,7 @@
 > elements: Li, P, S, Cl
 > methods: XPS, Raman
 
-> **저자**: **Dewu Zeng**¹ · Jingming Yao¹ · **Long Zhang**¹\* (교신 · `lzhang@ysu.edu.cn`) · Ruonan Xu¹ · Shaojie Wang² · Xinlin Yan³ · Chuang Yu⁴ · Lin Wang² — ¹ Clean Nano Energy Center, State Key Lab of Metastable Materials Science and Technology, **Yanshan Univ.** (Qinhuangdao) · ² CHiPS, Yanshan Univ. · ³ Institute of Solid State Physics, **TU Wien** · ⁴ **HUST** (Wuhan). 접수 2021-10-30 · 수리 2022-03-24 · Open Access. **[외부]**.
+> **저자**: **Dewu Zeng**¹ · Jingming Yao¹ · **Long Zhang**¹\* (교신) · Ruonan Xu¹ · Shaojie Wang² · Xinlin Yan³ · Chuang Yu⁴ · Lin Wang² — ¹ Clean Nano Energy Center, State Key Lab of Metastable Materials Science and Technology, **Yanshan Univ.** (Qinhuangdao) · ² CHiPS, Yanshan Univ. · ³ Institute of Solid State Physics, **TU Wien** · ⁴ **HUST** (Wuhan). 접수 2021-10-30 · 수리 2022-03-24 · Open Access. **[외부]**.
 > 🔗 **Kang 2026 (site-specific customized SE · `kang2026_site_specific_customized_se_dendrite_tolerant_li_metal`) 의 참고문헌 [39–41] 묶음으로 인용됨 (사용자 지정 2026-11-09 · 이 편의 정확한 번호는 확인 못 함)** — 인용 문장 8: *"Cl⁻ 4d 치환 → 국소 음이온 전하밀도↓ → Li⁺ cage 연결↑ → 전도도↑"*. 세 편 중 **유일하게 x = 1.6 (= Kang 의 LPSC₁.₆ · 우리 modelc 명목 조성) 을 잰 편**인데, 그 네 고리 중 **④ (전도도) 만 직접** 보이고 ① 은 서론 인용 [20–22] 뿐이다 — 오히려 *"Cl-rich 시료의 Cl 다수는 격자가 아니라 입자 표면 LiCl 나노껍질"* 이라는 **①의 전제를 흔드는 관측**을 낸다. 판정 · 근거: **§12**.
 > 🔗 리뷰 재인용으로 먼저 들어와 있던 편: `he2023_halogen_chemistry_solid_electrolytes.md` §11b (본문-ref 185) — 이 digest 가 그 원전이다.
 

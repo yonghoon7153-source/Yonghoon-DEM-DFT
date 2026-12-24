@@ -21,7 +21,7 @@
 > · ^b **浙江大学 硅材料国家重点实验室 + 材料科学与工程学院** (Zhejiang University, State Key Laboratory of Silicon Materials & School of MSE), Hangzhou 310027
 > · ^c **复旦大学 材料科学系** (Fudan University), Shanghai 200433 — XPS·HRTEM 담당
 > · ^d **中国科学技术大学 合肥微尺度物质科学国家研究中心** (USTC, Hefei National Research Center for Physical Sciences at the Microscale) — 구면수차보정 STEM 담당
-> · 교신: `gaomx@zju.edu.cn` (Mingxia Gao) · `honggepan@zju.edu.cn` / `hgpan@zju.edu.cn` (Hongge Pan)
+> · 교신: Mingxia Gao · Hongge Pan
 > · 지원: **NSFC 중점 51831009 · 51571178** + **国家杰出青年科学基金 52125104** + NSFC 52071285 · 51901168 · 이해상충 없음
 > · 접수 **2022-07-18** / 수락 **2022-08-12** / 게재 **2022-08-17** · *ACS Energy Letters* **Letter**
 > · 본문 9 pp (refs **48**) · SI 24 pp (`Fig. S1–S12` · `Table S1` 12행 + SI refs 12) · Fig 1–4

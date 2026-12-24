@@ -31,7 +31,7 @@ Li–LLZO 박리 KMC에서 접촉을 지키는 것은 공공의 **생성 속도�
 | 항목 | 내용 |
 |---|---|
 | 서지 | [인쇄] Sourim Banerjee, Bairav S. Vishnugopi, Partha P. Mukherjee\*. *Adv. Sci.* **13**, e15827 (2026). DOI `10.1002/advs.202515827` (p.1, 각 쪽 꼬리말). |
-| 소속·교신 | School of Mechanical Engineering, Purdue University, West Lafayette, IN, USA. 교신 Partha P. Mukherjee, `pmukherjee@purdue.edu` (p.1, SI S1). |
+| 소속·교신 | School of Mechanical Engineering, Purdue University, West Lafayette, IN, USA. 교신 Partha P. Mukherjee (p.1, SI S1). |
 | 시점·자료 | [인쇄] 접수 2025-08-17, 수정 2025-10-18, 온라인 2025-11-23 (p.11). 온라인 공개 연도와 권호 연도가 다르다. OA, CC BY (p.1); 이해충돌 없음, 데이터는 합리적 요청 시 교신저자 제공. DOE BES EFRC MUSIC, DE-SC0023438 및 NSF 2041499 지원 (p.11). |
 | 실제 연구계 | Li 금속 음극 / \(\mathrm{Li_7La_3Zr_2O_{12}}\) (LLZO). LLZO는 Li와 화학적 반응층을 만들지 않는 모델 전해질로 취급한다(p.2, 7). LGPS 및 argyrodite LPSCl은 **계산한 재료가 아니라** 반응층이 있는 대조 사례다. |
 | 문제 설정 | 매립 계면의 형태는 임피던스만으로 특정하기 어렵다. 박리로 진접촉이 줄면 같은 총전류를 더 좁은 면적이 담당하고, 이후 도금 시 불균일 반응의 출발점이 될 수 있다(p.1–2). 이 논문의 계산 구간은 **박리**다. |

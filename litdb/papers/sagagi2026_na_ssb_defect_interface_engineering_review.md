@@ -15,7 +15,7 @@
 > 작성: Claude API (모델 claude-opus-5-5 · 추론 xhigh) · 2026-12-06 · 메인 세션 대조 2026-12-06 — 로컬 PDF 글 숫자 (인쇄 표지 줄) 15/15 · 뜻 (해석) 대조는 안 했다 (기계 숫자 대조 + 그림 크롭 표본만)
 
 > **저자** (p.325 머리 · 원문 표기 그대로): Mukhtar Bashir Sagagi (1\*) · Hamza Mustapha Umar (2, 3) · Huzaifa Ali Saleh (3) · Abba Nura (1) · Abdul'aziz Muhammad Usman (1) · Kabiru Auwal Saleh (1) · Ibrahim ibrahim Sadiq (1) — 1 = Department of Chemistry, Mewar University, Chittorgarh, India · 2 = Department of Physics Northwest University, Kano, Nigeria (Maitama Sule University, Kano, Nigeria) · 3 = Department of Physics, Mewar University Chittorgarh, India.
-> 교신: 표지 (\*) 는 Sagagi 에 붙었다 · 'Corresponding Author Email: alihuzaifahsaleh@gmail.com' (p.325 상자). 원문은 이 메일이 어느 저자의 것인지 적지 않는다 — §14 ⑥.
+> 교신: 표지 (\*) 는 Sagagi 에 붙었다 · 'Corresponding Author Email: [메일 생략]' (p.325 상자). 원문은 이 메일이 어느 저자의 것인지 적지 않는다 — §14 ⑥.
 > 발행: 'Published: 24 November 2026' · ISSN 3108-1681 · Volume 2, Issue 4, October–December 2026 · CC BY 4.0 (p.325). 접수 · 수정 · 수락 날짜와 심사 (peer review) 표기는 원문에 **없다**. 발행처 이름도 'IJMRS · www.ijmrs.com' (쪽 바닥글) 밖에 적혀 있지 않다.
 > 선언 (p.346–347): 외부 자금 없음 ('This research received no external funding.') · 이해충돌 없음 · 자료 'Not applicable' (새 자료 없음) · 윤리 'Not applicable'.
 > 기여 (p.347 · 원문 그대로): Huzaifa Ali Saleh = Conceptualization, methodology, literature search, data curation and original drafting · Hamza Mustapha Umar = Supervision, validation, reviewing and editing · Abba Nura = Investigation, resources, reviewing and editing · Mukhtar Bashir Sagagi = Supervision, formal analysis, reviewing and editing · Abdulaziz Usman = Resources, validation and reviewing and editing · Kabiru Auwal Saleh = formal analysis, validation · Ibrahim Ibrahim Sadiq = conceptualization, methodology.

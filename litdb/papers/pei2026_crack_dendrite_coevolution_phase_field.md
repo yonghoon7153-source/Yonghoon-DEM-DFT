@@ -21,7 +21,7 @@
 > **저자**: Junhao Pei (1) · Xueshi Bai (1) · Yingjun Lei (1) · Liang Ma (2) · Rui Long\* (1) · Zhichun Liu (1)
 > - 1 = School of energy and power engineering, Huazhong University of Science and Technology, Wuhan 430074, China
 > - 2 = School of Chemistry, Guangzhou Key Laboratory of Materials for Energy Conversion and Storage, South China Normal University, Guangzhou 510006, China
-> - 교신 = Rui Long (r_long@hust.edu.cn) [인쇄 p2]
+> - 교신 = Rui Long [인쇄 p2]
 >
 > **이력 · 상태**: 접수 2026-08-27 · 수정 2026-10-16 · 수락 2026-10-27 [인쇄 p2]. 모든 쪽 머리말이 "This is a Just Accepted version, keep updated with https://doi.org/10.26599/EMD.2026.9370113" 이다. 최종 조판본과 쪽 · 그림 · 숫자가 다를 수 있다.
 >

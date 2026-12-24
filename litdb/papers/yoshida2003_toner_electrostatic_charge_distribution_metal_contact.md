@@ -53,7 +53,7 @@
 |---|---|---|---|---|
 | Mikio Yoshida*, Atsuko Shimosaka, Yoshiyuki Shirakawa, Jusuke Hidaka, Tatsushi Matsuyama, Hideo Yamamoto | *Powder Technology* 135–136 (2003) 23–34 | `10.1016/S0032-5910(03)00155-4` | 단일 충돌: PP·PTFE 입자와 Al 또는 동종 고분자 판. 진동장: PP 또는 Sharp 토너와 Al 용기 | 단일 충돌 계측 → 접촉 FEM → 경험식 → 3D PEM(DEM)과 다입자 진동 실험 [인쇄 p.1–6] |
 
-[인쇄 p.1] 접수 1 November 2002, 수정본 27 January 2003, 승인 14 February 2003. 키워드: Particle element method; Electrification; Space charge effect; Polymer particle; Asymmetrical friction. 교신: M. Yoshida, `etc1505@mail4.doshisha.ac.jp`.
+[인쇄 p.1] 접수 1 November 2002, 수정본 27 January 2003, 승인 14 February 2003. 키워드: Particle element method; Electrification; Space charge effect; Polymer particle; Asymmetrical friction. 교신: M. Yoshida.
 
 ## 3. 핵심 수치
 

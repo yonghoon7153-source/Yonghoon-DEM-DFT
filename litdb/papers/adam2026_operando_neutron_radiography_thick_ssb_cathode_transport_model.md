@@ -10,7 +10,7 @@
 > 작성: OpenAI API (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
 >
 > **원제**: Operando neutron radiography validates a parameter-free transport–kinetics model for thick solid-state battery cathodes
-> **저자 · 소속**: Andre Adam‡ᵃᵇ, Chanho Kim‡ᵃ, Yuanshun Liᵃᶜ, Yuxuan Zhangᵈ, Jean-Christophe Bilheuxᵈ, Xianglin Liᵇᵉ, Lei Chengᵃ, Hassina Bilheuxᵈ, Guang Yang*ᵃᶠ. ᵃ Chemical Sciences Division, Oak Ridge National Laboratory, Oak Ridge, USA; ᵇ Department of Mechanical Engineering, The University of Kansas, Lawrence, USA; ᶜ Department of Chemical and Biomolecular Engineering, University of Tennessee Knoxville, Knoxville, USA; ᵈ Neutron Scattering Division, Oak Ridge National Laboratory, Oak Ridge, USA; ᵉ McKelvey School of Engineering, Washington University in St. Louis, St. Louis, USA; ᶠ Bredesen Center for Interdisciplinary Research and Education, University of Tennessee Knoxville, Knoxville, USA. ‡ 공동 제1저자, * 교신 yangg@ornl.gov. *Materials Horizons* **13** (2026) 6380–6385, DOI 10.1039/d6mh00464d [인쇄 p.2, 7].
+> **저자 · 소속**: Andre Adam‡ᵃᵇ, Chanho Kim‡ᵃ, Yuanshun Liᵃᶜ, Yuxuan Zhangᵈ, Jean-Christophe Bilheuxᵈ, Xianglin Liᵇᵉ, Lei Chengᵃ, Hassina Bilheuxᵈ, Guang Yang*ᵃᶠ. ᵃ Chemical Sciences Division, Oak Ridge National Laboratory, Oak Ridge, USA; ᵇ Department of Mechanical Engineering, The University of Kansas, Lawrence, USA; ᶜ Department of Chemical and Biomolecular Engineering, University of Tennessee Knoxville, Knoxville, USA; ᵈ Neutron Scattering Division, Oak Ridge National Laboratory, Oak Ridge, USA; ᵉ McKelvey School of Engineering, Washington University in St. Louis, St. Louis, USA; ᶠ Bredesen Center for Interdisciplinary Research and Education, University of Tennessee Knoxville, Knoxville, USA. ‡ 공동 제1저자, * 교신 [메일 생략]. *Materials Horizons* **13** (2026) 6380–6385, DOI 10.1039/d6mh00464d [인쇄 p.2, 7].
 > **이웃 카드 (링크만)**: [`kim2026_operando_neutron_thick_nmc811_interior_hotspot`](kim2026_operando_neutron_thick_nmc811_interior_hotspot.md)
 > **절대값 전이**: 안 된다 — 정해진 조성·가압 상태의 투영 영상, 필터링한 단일 2D 단면, 실험 종료 시각을 쓴 결과다. 옮길 것은 굴곡도 정의·계면 분류·깊이별 대조법이지 전도도, 3D 경로 길이, 압밀 물성이 아니다.
 
@@ -153,7 +153,7 @@ FIB-SEM 단면에서 **AM·SE·기공**을 분할한다. 각 픽셀은 한 상�
 
 ## 저자 공개 코드 · 자료
 
-**주소 대조는 가능하고, 구현 동등성 판정은 불가능하다.** 본문 p.7 Data availability와 SI p.7 각주가 모두 <https://github.com/adama-wzr/EffectiveDiffusivityFVM>을 가리킨다. [F]의 보관 기록은 `/home/user/adama-wzr/effectivediffusivityfvm`, 커밋 `e9db599`(2026-08-19), 36파일·3.5 MB이다. 이는 **제공된 사본 표지**이며 출판 시 사용한 커밋을 논문이 명시한 것이 아니다. 아래 왼쪽은 [F]가 지목한 파일명, 오른쪽은 **논문에서** 확인한 대응 기준이다.
+**주소 대조는 가능하고, 구현 동등성 판정은 불가능하다.** 본문 p.7 Data availability와 SI p.7 각주가 모두 <https://github.com/adama-wzr/EffectiveDiffusivityFVM>을 가리킨다. [F]의 보관 기록은 커밋 `e9db599`(2026-08-19), 36파일·3.5 MB이다. 이는 **제공된 사본 표지**이며 출판 시 사용한 커밋을 논문이 명시한 것이 아니다. 아래 왼쪽은 [F]가 지목한 파일명, 오른쪽은 **논문에서** 확인한 대응 기준이다.
 
 | 저장소 쪽 확인 대상 | 출판식 ↔ 대조해야 할 구현 | 이번에 확정할 수 있는 범위 |
 |---|---|---|

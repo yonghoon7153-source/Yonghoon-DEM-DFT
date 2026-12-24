@@ -34,7 +34,7 @@
 > methods: DFT, AIMD, MLIP
 
 > **저자**: **Pushun Lu**^1,2#, **Sheng Gong**³#(공동 제1저자), Chuhong Wang³, Zhiao Yu³, Yuli Huang^1,2, Tenghuan Ma^4,5, Jingchen Lian^1,2, Zhiwen Jiang⁴, **Liquan Chen**^1,2,4,6, **Hong Li**^1,2,4,5,6, **Fan Wu\***^1,2,4,5,6,7
-> (¹ Beijing Advanced Innovation Center for Materials Genome Engineering / **Institute of Physics, CAS** · ² UCAS · **³ ByteDance Inc., Bellevue WA — 계산 3인이 전원 바이트댄스다** · ⁴ Tianmu Lake Institute of Advanced Energy Storage Tech. · ⁵ USTC Suzhou · ⁶ Yangtze River Delta Physics Research Center · ⁷ CASOL Energy Technology) · 교신 `fwu@iphy.ac.cn`
+> (¹ Beijing Advanced Innovation Center for Materials Genome Engineering / **Institute of Physics, CAS** · ² UCAS · **³ ByteDance Inc., Bellevue WA — 계산 3인이 전원 바이트댄스다** · ⁴ Tianmu Lake Institute of Advanced Energy Storage Tech. · ⁵ USTC Suzhou · ⁶ Yangtze River Delta Physics Research Center · ⁷ CASOL Energy Technology) · 교신 [메일 생략]
 > **기여 분담(명시됨)**: P.L. 실험 전량 · **S.G. 이론계산 전량**(C.W.·Z.Y. 일부) · F.W. 총괄.
 > 수신 2023-07-28 / 수정 2024-02-14 / 수락 2024-02-21 / 발행 2024-02-29 · 지원 江苏省 BK20220045·BE2020003 · NSFC U1964205·51972334 · 北京市 2202058 외.
 >

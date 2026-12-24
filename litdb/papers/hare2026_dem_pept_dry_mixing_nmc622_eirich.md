@@ -36,7 +36,7 @@ rotor 주변에 생긴 **granular gas 의 granular temperature 상승 → 외향
 ## 2. 메타
 | 저자 | 저널/년 | DOI | 소재 | 연구유형 |
 |---|---|---|---|---|
-| **S.D. Hare**(교신, s.d.hare@bham.ac.uk), J. Grogan, D. Werner, **C.R.K. Windows-Yule**, **M.J.H. Simmons** (University of Birmingham, School of Chemical Engineering) + **C. Lischka**, **H. Nirschl** (KIT, Institute of Mechanical Engineering and Mechanics) + **E. Kendrick** (Birmingham, Metallurgy & Materials) | **Powder Technology 469 (2026) 121804** — 접수 2025-06-23 · 수정 2025-10-20 · 채택 2025-10-22 · online 2025-10-27 | 10.1016/j.powtec.2025.121804 | **NMC 622 단독** (D10/D50/D90 = 5.5 / 10 / 17 µm, ρ_solid 4650 kg m⁻³).  ⛔ **SE·바인더·도전제 없음** — 본문 §1 이 *"이들은 시간에 따라 bulk 거동을 크게 바꾸는데 가용 기법으로 그 시간변화를 잡을 수 없어 제외"* 라 명시 | **PEPT 실측 + DEM**(EDEM 2023, Altair) + **단방향 CFD drag**.  실험검증형 공정-유동 논문 |
+| **S.D. Hare**(교신), J. Grogan, D. Werner, **C.R.K. Windows-Yule**, **M.J.H. Simmons** (University of Birmingham, School of Chemical Engineering) + **C. Lischka**, **H. Nirschl** (KIT, Institute of Mechanical Engineering and Mechanics) + **E. Kendrick** (Birmingham, Metallurgy & Materials) | **Powder Technology 469 (2026) 121804** — 접수 2025-06-23 · 수정 2025-10-20 · 채택 2025-10-22 · online 2025-10-27 | 10.1016/j.powtec.2025.121804 | **NMC 622 단독** (D10/D50/D90 = 5.5 / 10 / 17 µm, ρ_solid 4650 kg m⁻³).  ⛔ **SE·바인더·도전제 없음** — 본문 §1 이 *"이들은 시간에 따라 bulk 거동을 크게 바꾸는데 가용 기법으로 그 시간변화를 잡을 수 없어 제외"* 라 명시 | **PEPT 실측 + DEM**(EDEM 2023, Altair) + **단방향 CFD drag**.  실험검증형 공정-유동 논문 |
 
 > ★ **계보 / 두 그룹의 합작**: Birmingham(Windows-Yule·Simmons·Parker 계보) = **PEPT 측**,
 > KIT(Lischka·Nirschl) = **DEM·보정 측**.  DEM 파라미터는 **Lischka & Nirschl, "Calibration of Li-ion

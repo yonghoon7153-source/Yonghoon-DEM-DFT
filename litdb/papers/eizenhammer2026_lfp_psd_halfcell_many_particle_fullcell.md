@@ -23,7 +23,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 저자 | **Josef Eizenhammer\*** (교신 josef.eizenhammer@tum.de), Michael Schrattenberger, Marcel Rogge, Yannis Riedel, Christoph Macho, Veronika Vachenauer, **Andreas Jossen** |
+| 저자 | **Josef Eizenhammer\*** (교신), Michael Schrattenberger, Marcel Rogge, Yannis Riedel, Christoph Macho, Veronika Vachenauer, **Andreas Jossen** |
 | 소속 | Technical University of Munich (TUM), School of Engineering and Design, Dept. of Energy and Process Engineering, **Chair of Electrical Energy Storage Technology (EES)**, Arcisstr. 21, 80333 München (전원 동일) |
 | 서지 | *J. Electrochem. Soc.* **2026, in press** · DOI 10.1149/1945-7111/aeac8a · 원고 ID JES-117611 (Research Paper) · 투고 2026-09-10 (ScholarOne 표지 · 원고 머리말 "Preprint submitted … September 10, 2026") · **권 · 호 · 쪽 · 논문번호 = [미확인 — in press]** (PDF 에 없음) |
 | 판 | **Accepted Manuscript** (IOP 표지 · 쪽마다 "Accepted Manuscript" · "For Review Only" 워터마크 · 줄번호). 조판 전 판 — VoR 에서 그림·수치가 바뀔 수 있다 |

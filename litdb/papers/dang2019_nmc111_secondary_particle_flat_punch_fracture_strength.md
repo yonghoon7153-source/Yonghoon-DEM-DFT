@@ -85,7 +85,7 @@ Kentucky 대학 (Y.-T. Cheng 그룹) 이 상용 **NMC111 다결정 2차입자 (U
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Dingying Dang** (z · 교신) · **Yikai Wang** (\* · ECS 학생회원) · **Yang-Tse Cheng** (z · 교신) — dingying.dang@uky.edu · yang.t.cheng@uky.edu (p. A2749 꼬리) |
+| 저자 | **Dingying Dang** (z · 교신) · **Yikai Wang** (\* · ECS 학생회원) · **Yang-Tse Cheng** (z · 교신 · p. A2749 꼬리) |
 | 소속 | Department of Chemical and Materials Engineering, **University of Kentucky**, Lexington, Kentucky 40506, USA |
 | 저널 | ***J. Electrochem. Soc.* 166 (13) A2749–A2751 (2019)** · *Communication* (3 쪽) · 머리글 *"0013-4651/2019/166(13)/A2749/3/$38.00 © The Electrochemical Society"* |
 | DOI | `10.1149/2.0331913jes` (초록 끝) |

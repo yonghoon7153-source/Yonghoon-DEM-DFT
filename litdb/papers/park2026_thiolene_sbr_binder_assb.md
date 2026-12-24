@@ -17,7 +17,7 @@
 Low-Pressure-Operable All-Solid-State Batteries", *Advanced Functional Materials* **36** (2026)
 e16017, DOI 10.1002/adfm.202516017. © 2026 The Authors (Open Access, CC-BY, Wiley-VCH).
 접수 2025-06-23 / 수정 2025-09-13 / online 2026-01-28. Yonsei Univ.(Chemical & Biomolecular Eng. +
-Battery Conflation Eng.) + DGIST(Energy Science) + LG Energy Solution. 교신 yoonsjung@yonsei.ac.kr.
+Battery Conflation Eng.) + DGIST(Energy Science) + LG Energy Solution. 교신 [메일 생략].
 지원: LG Energy Solution + NRF Korea(RS-2024-00343349, RS-2025-25441254). 이해상충 없음.
 **연세대 DTBL/Jung 그룹 #264** — `docs/literature_yonsei_dtbl_2026.md` 항목 갱신본.
 ★ LEAD = **Yoon Seok Jung**(Yonsei); **Yong Min Lee 공저**.

@@ -16,7 +16,7 @@
 >
 > **저자** Junye Tu, Rongyao Chen, Pengchong Xu, Haofeng Qiu, Duo Yang, Wei Xue, **Ningbo Liao\***
 > — 전원 **温州大学 Wenzhou University** 기전공학원 (Wenzhou 325035, China) 단일 기관
-> 과제: **NSFC 51675384 · 51202164** · 교신 `nliaonliaowzu@163.com`
+> 과제: **NSFC 51675384 · 51202164** · 교신 [메일 생략]
 > 데이터 공개: ⛔ **없다** — 저장소·구조파일·학습셋·코드 **전부 미공개**. SI 도 표 7개 + 그림 1개뿐.
 >
 > 🔑 **이 논문은 우리 cascade ML 과 정확히 같은 영역이다** — "싼 기술자로 비싼 DFT 라벨을 예측해

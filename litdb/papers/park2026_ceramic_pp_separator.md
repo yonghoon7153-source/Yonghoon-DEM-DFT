@@ -12,7 +12,7 @@
 > methods: dft
 
 **인용:** Kwang Tae Park^a,†, Seungyeop Choi^b,†, Jun Pyo Seo^b, Rakhwi Hong^a, Minjae Kwon^a,
-Joo Sung Lee^c, **Yong Min Lee\*** (yongmin@yonsei.ac.kr), "Ultra-thin ceramic-coated dry-biaxially
+Joo Sung Lee^c, **Yong Min Lee\***, "Ultra-thin ceramic-coated dry-biaxially
 stretched polypropylene separator achieving balanced ionic transport and short-circuit resistance in
 lithium metal batteries", *Chemical Engineering Journal* **532** (2026) 174523, DOI
 10.1016/j.cej.2026.174523. 접수 2025-12-07 / 수정 2026-01-27 / 게재확정 2026-02-22 / online 2026-02-23.

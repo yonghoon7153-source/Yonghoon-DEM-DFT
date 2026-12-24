@@ -11,7 +11,7 @@
 > elements: Na, Cl, F, O, Zr, Ta, Al, Y, La, S, P, Sb, Sn, B, Si, Ca, Mg, Nb, Ti, Ni, Mn, Co, Fe, V, Li
 > methods: DFT, ESW
 
-> **저자**: **Myeongcho Jang**^(a,b) · **Eunji Kwon**^a · **Chelin Jeon**^a · **Sooyeon Kim**^(c,\*) (skim@mju.ac.kr) · **Seungho Yu**^(a,d,\*) (shyu@kist.re.kr)
+> **저자**: **Myeongcho Jang**^(a,b) · **Eunji Kwon**^a · **Chelin Jeon**^a · **Sooyeon Kim**^(c,\*) · **Seungho Yu**^(a,d,\*)
 > ^a **KIST** Energy Storage Research Center, 5 Hwarang-ro 14-gil, Seongbuk-gu, Seoul 02792 · ^b 고려대 기계공학부 · ^c **명지대 화학과**, Yongin · ^d **UST** KIST School, Division of Energy & Environment Technology
 > 접수 **2025-11-01** · 수정 **2025-12-26** · 수락 **2026-01-04** · ***Small Methods* 10(3), e02179** · **CC BY-NC (오픈액세스)** · © 2026 The Author(s), Wiley-VCH
 > 지원: KIST 기관고유 **2E33941 · 2E33943** · NRF(MSIT) **RS-2024-00404414 · RS-2024-00427700** · **KISTI 슈퍼컴 KSC-2025-CRE-0062**

@@ -1,7 +1,7 @@
 # Accelerated Dopant Screening in Oxide Semiconductors via Multi-Fidelity Contextual Bandits and a Three-Tier DFT Validation Funnel — Basu (arXiv preprint 2026)
 
 > slug `basu2026_multifidelity_bandit_dopant_screening_funnel` · DOI `n/a (arXiv:2604.10157v1)` · type `DFT + ML(스크리닝 알고리즘)` · PDF `838982bf-95._Accelerated_Dopant_Screening….pdf` · digested `2026-09-09` · status ✅
-> **저자**: Abhinaba Basu (단독저자) — NIELIT India + IIIT Allahabad · abhinaba.basu@nielit.gov.in
+> **저자**: Abhinaba Basu (단독저자) — NIELIT India + IIIT Allahabad
 > **서지 확인**: 표지 `arXiv:2604.10157v1 [cond-mat.mtrl-sci] 11 Apr 2026`, 본문 날짜 `April 14, 2026`. ⚠ **peer-review 안 거친 preprint** 이고 **단독저자**다 — 아래 §10 의 자기모순들이 리뷰에서 걸러지지 않은 채로 남아 있다.
 
 > elements: Zn, O, Ti, Sr, Sn, Mg, Al, Ga, In, Sc, Y, Zr, Nb, V, Cr, Mn, Fe, Co, Ni, Cu, Mo, W

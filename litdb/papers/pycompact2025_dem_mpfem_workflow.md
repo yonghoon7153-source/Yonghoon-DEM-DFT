@@ -68,7 +68,7 @@ the **entire loading–unloading compaction is solved in MPFEM (OpenRadioss)**. 
 | 환경(C7) | **Windows** · OpenRadioss r2024 · **LIGGGHTS-PUBLIC 3.8** · ParaView 5.13.2 · FreeCAD 1.0.2 · Python 3.10+ · LS-PrePost 4.9 |
 | 재현 캡슐(C3) | **N/A** | 
 | 개발자 문서(C8) | **N/A** |
-| 연락 | kimjh@pusan.ac.kr |
+| 연락 | [메일 생략] |
 | 자금 | NRF Korea (NRF-2021M3H4A6A01045764 / RS-2021-NR057528), Nano&Material (RS-2024-00450561), NST (CRC23011-203), KBSI (2021R1A6C101A449), Busan RISE (2025-RISE-02-004-12260001) |
 
 ★ **검증 루프가 그룹 내부**다 — 실험 데이터와 ABAQUS 참조모델은 **같은 그룹의 선행 논문

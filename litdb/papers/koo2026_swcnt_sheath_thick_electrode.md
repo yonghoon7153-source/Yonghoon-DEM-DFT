@@ -24,7 +24,7 @@ Jaejin Lim 동등기여. lead contact Young-Jun Kim. ⁷
 Technology, Sungkyunkwan University(Suwon) + (3) Dept. of Chemical & Biomolecular Engineering,
 **Yonsei University**(Seoul 03722, = 이용민 **Digital Twin Battery Lab, DTBL**) + (4) Dept. of
 Energy, Sungkyunkwan University + (5) SKKU Institute of Energy Science & Technology (SIEST).
-교신 hskim0113@skku.edu(H.-s.K.) / yongmin@yonsei.ac.kr(Y.M.L.) / yjkim68@skku.edu(Y.-J.K.).
+교신 H.-s.K. / Y.M.L. / Y.-J.K.
 이 그룹(Yonsei DTBL, 이용민)의 **#275** — `docs/literature_yonsei_dtbl_2026.md` 항목 갱신본.
 
 **소재계:** ★ **NCMA(LiNi₀.₈Co₀.₁₅Mn₀.₀₃Al₀.₀₂O₂) Ni-rich 양극** 입자를 **단일벽 탄소나노튜브

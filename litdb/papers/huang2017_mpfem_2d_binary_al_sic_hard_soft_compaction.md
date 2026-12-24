@@ -36,7 +36,7 @@ DEM 으로 만든 무작위 이원 충전 (판독 ≈96–98 원판 · R_Al/R_Si
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **Fen Huang · Xizhong An** (교신, anxz@mail.neu.edu.cn) · **Yuxi Zhang · A.B. Yu** |
+| 저자 | **Fen Huang · Xizhong An** (교신) · **Yuxi Zhang · A.B. Yu** |
 | 소속 | School of Metallurgy, Northeastern University, Shenyang 110004, China (Huang · An · Zhang) · Department of Chemical Engineering, Monash University, Clayton, Victoria 3800, Australia (Yu) |
 | 저널 | **Powder Technology 314 (2017) 39–48** |
 | DOI | **10.1016/j.powtec.2017.03.017** |

@@ -37,7 +37,7 @@
 ## 2. 메타
 | 저자 | 저널/년 | DOI | 재료계 | 연구유형 |
 |---|---|---|---|---|
-| **L. Holzer** (교신, holz@zhaw.ch — ZHAW Institute of Computational Physics), D. Wiedenmann, B. Münch, L. Keller, M. Prestat, Ph. Gasser, I. Robertson, B. Grobéty (ZHAW · Univ. Fribourg · EMPA · ETH Zürich · Univ. St. Andrews) | **J. Mater. Sci. 48(7), 2934–2952 (2013)** — 분류 'Energy Materials & Thermoelectrics' | **10.1007/s10853-012-6968-z** | ① SOFC 양극 La₀.₆Sr₀.₄CoO₃₋Δ (LSC) 다공층 (방법 시험) ② 알칼리 수전해 격막 olivine · wollastonite 소결체 + 25 wt% KOH (β–δ 관계) | **실험 + 3D 영상 분석** (정의 · 측정법) — 수송 시뮬레이션 없음 |
+| **L. Holzer** (교신 — ZHAW Institute of Computational Physics), D. Wiedenmann, B. Münch, L. Keller, M. Prestat, Ph. Gasser, I. Robertson, B. Grobéty (ZHAW · Univ. Fribourg · EMPA · ETH Zürich · Univ. St. Andrews) | **J. Mater. Sci. 48(7), 2934–2952 (2013)** — 분류 'Energy Materials & Thermoelectrics' | **10.1007/s10853-012-6968-z** | ① SOFC 양극 La₀.₆Sr₀.₄CoO₃₋Δ (LSC) 다공층 (방법 시험) ② 알칼리 수전해 격막 olivine · wollastonite 소결체 + 25 wt% KOH (β–δ 관계) | **실험 + 3D 영상 분석** (정의 · 측정법) — 수송 시뮬레이션 없음 |
 
 - 접수 2012-05-11 · 승인 2012-10-15 · 온라인 2012-10-26.  © Springer Science+Business Media New York 2012 (오픈액세스 표기 없음).
 - 사의: Thomas Hocker (ZHAW, 수송 모델링 토론) · Andre Hell (화염 분무 LSC 분말).  연구비 표기 없음.

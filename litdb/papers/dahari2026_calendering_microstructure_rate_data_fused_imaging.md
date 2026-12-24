@@ -20,7 +20,7 @@
 
 > **저자** (원고 쪽 p.2 번호 기준): Amir Dahari\*† (1) · Nicola E. Courtier\* (2, 5) · Teo Lombardo (4) · Bartłomiej Winiarski (3) · Simon Daubner (1) · Emmanuel Yerumoh (4) · David A. Howey (2, 5) · Alejandro A. Franco (4) · Samuel J. Cooper (1).
 > - 소속: 1 = Dyson School of Design Engineering, Imperial College London · 2 = Department of Engineering Science, University of Oxford · 3 = Thermo Fisher Scientific (Brno, Czech Republic) · 4 = LRCS, UMR CNRS 7314, Université de Picardie Jules Verne (Amiens) · 5 = Faraday Institution (Harwell).
-> - \* = "These authors contributed equally." · † = 연락 메일 세 개 (adamirdahari@gmail.com · alejandro.franco@u-picardie.fr · samuel.cooper@imperial.ac.uk). '교신' 표지는 따로 없다 (p.2 각주).
+> - \* = "These authors contributed equally." · † = 연락 메일 세 개. '교신' 표지는 따로 없다 (p.2 각주).
 > - ChemRxiv 표지 (p.1) 는 소속 번호를 다르게 매긴다 (3 = Faraday Institution · 5 = Thermo Fisher). §14 에 적었다.
 > - 'Authorship' 절은 제목만 있고 비어 있다 (p.24). 이해충돌: "The authors declare no competing interests." (p.24).
 >

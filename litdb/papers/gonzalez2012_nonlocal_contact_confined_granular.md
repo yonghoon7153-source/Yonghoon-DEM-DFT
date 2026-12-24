@@ -48,7 +48,7 @@ Hertz 접촉역학은 "각 접촉은 반무한 탄성체 위의 독립 사건" �
 
 | 항목 | 값 |
 |---|---|
-| 저자 | **Marcial Gonzalez** (교신, marcialg@rci.rutgers.edu), **Alberto M. Cuitiño** |
+| 저자 | **Marcial Gonzalez** (교신), **Alberto M. Cuitiño** |
 | 소속 | Department of Mechanical and Aerospace Engineering, **Rutgers University**, 98 Brett Road, Piscataway, NJ 08854, USA |
 | 저널 | **Journal of the Mechanics and Physics of Solids 60 (2012) 333–350** (18쪽) |
 | DOI | `10.1016/j.jmps.2011.10.004` |

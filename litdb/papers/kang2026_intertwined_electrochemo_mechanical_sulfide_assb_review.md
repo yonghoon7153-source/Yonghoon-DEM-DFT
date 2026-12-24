@@ -1,7 +1,7 @@
 # Intertwined Nature of Electrochemical Reactions and Mechanical Instability in Sulfide-Based All-Solid-State Batteries — Kang, Shin, Lee & **Jong-Won Lee** (Chem. Commun. *Feature Article* 2026)
 
 > slug `kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review` · DOI `10.1039/d5cc06309d` · type `review (Feature Article; exp+DFT+FEM 문헌 종합, 자체 신규 데이터 無)` · PDF `c0c4fd29-…Intertwined_nature…ASSB.pdf` · digested `2026-06-26` · status ✅
-> **저자**: **Junhee Kang**ᵃ, **Hong Rim Shin**ᵃ, **Yeokyung Lee**ᵃ, **Jong-Won Lee**\*ᵃᵇ — ᵃ Division of Materials Science and Engineering, **Hanyang University** (222 Wangsimni-ro, Seongdong-gu, Seoul 04763, Korea); ᵇ Department of Battery Engineering, Hanyang University. 교신 jongwonlee@hanyang.ac.kr.
+> **저자**: **Junhee Kang**ᵃ, **Hong Rim Shin**ᵃ, **Yeokyung Lee**ᵃ, **Jong-Won Lee**\*ᵃᵇ — ᵃ Division of Materials Science and Engineering, **Hanyang University** (222 Wangsimni-ro, Seongdong-gu, Seoul 04763, Korea); ᵇ Department of Battery Engineering, Hanyang University. 교신 [메일 생략].
 > *Chem. Commun.* **2026**, 62, 10277–10294 (18 pp). Received 6 Nov 2025 / Accepted 24 Apr 2026. 지원: NRF Korea RS-2025-25441254, RS-2025-25418010.
 
 

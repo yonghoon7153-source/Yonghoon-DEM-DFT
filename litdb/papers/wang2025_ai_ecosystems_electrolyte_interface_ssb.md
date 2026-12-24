@@ -22,7 +22,7 @@
 > **저자**: **Zhilong Wang**¹²³, **Wolfgang G. Zeier**⁴⁵, **Fengqi You\***¹²³
 > ¹ Cornell University AI for Science Institute · ² Cornell College of Engineering · ³ Cornell AI for Sustainability Initiative (CAISI), Ithaca, NY
 > ⁴ Institute of Inorganic and Analytical Chemistry, University of Münster · ⁵ Institute of Energy Materials and Devices, IMD-4 Helmholtz-Institute Münster, Forschungszentrum Jülich
-> 교신 `fengqi.you@cornell.edu` · 투고 **2025-06-24** / 수락 2025-10-29 / 게재 **2025-11-26** · Sci. Adv. 11(48)
+> 교신 [메일 생략] · 투고 **2025-06-24** / 수락 2025-10-29 / 게재 **2025-11-26** · Sci. Adv. 11(48)
 > 연구비: Eric and Wendy Schmidt AI in Science Postdoctoral Fellowship (Schmidt Sciences, LLC) — **부분 지원 1건뿐**
 > 다운로드 워터마크: **한양대 ERICA 학술정보관, 2026-09-21** (1저자가 받은 경로) · CC BY 4.0
 
@@ -371,7 +371,7 @@ existing computational methods can only simulate **nanosecond-scale** behavior"*
 > 우리 작업지시는 *"Zeier 그룹은 우리 축 B 의 계보다"* 라고 적었다. **그것은 Zeier 그룹의 다른
 > 논문들에 대해 맞는 말이지만 이 논문에는 안 맞는다.** 저자기여 표기:
 > **Conceptualization / Methodology / Investigation / Visualization / Supervision / Writing-original draft 전부 Z.W. + F.Y.** ·
-> **Zeier 는 `Writing—review and editing` 하나뿐**이다. 교신도 Cornell(fengqi.you@cornell.edu).
+> **Zeier 는 `Writing—review and editing` 하나뿐**이다. 교신도 Cornell.
 > 연구비도 Schmidt AI in Science 펠로십 하나 — **Münster/Jülich 쪽 자금 표기가 없다**.
 > ⇒ **이 논문을 "Zeier 그룹의 방법론 선언" 으로 인용하면 틀린다.** 정확한 서술은
 > *"Cornell 의 AI/공정시스템 그룹이 쓰고 Zeier 가 편집으로 참여한 리뷰"* 다.

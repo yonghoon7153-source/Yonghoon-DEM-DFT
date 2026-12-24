@@ -1,7 +1,7 @@
 # Impact of Conductive Agents in Sulfide Electrolyte Coating on Cathode Active Materials for Composite Electrodes in All-Solid-State Batteries — Kim et al. (Battery Energy 2025)
 
 > slug `kim2025_conductive_agent_se_coating_cathode` · DOI `10.1002/bte2.20250027` (Battery Energy 2025; 4:e70044) · type `exp (전극 제작·미세구조·전기화학 — DFT/계산 없음)` · PDF `bed8fa69-08._Impactteries.pdf` (+ SI `00e03394-08._Sup_Imeries.docx`, figure-list S1–S12) · digested `2026-06-25` · status ✅
-> **저자**: Dongyoung Kim ¹, Jongjun Lee ¹ (공동 1저자, "D. Kim and J. Lee contributed equally"), Seungyeop Choi ¹, Myunggeun Song ¹, Hyobin Lee ², **Yong Min Lee** ¹,²,³ *(corr., yongmin@yonsei.ac.kr)*
+> **저자**: Dongyoung Kim ¹, Jongjun Lee ¹ (공동 1저자, "D. Kim and J. Lee contributed equally"), Seungyeop Choi ¹, Myunggeun Song ¹, Hyobin Lee ², **Yong Min Lee** ¹,²,³ *(corr.)*
 > ¹ **Yonsei Univ., Chemical & Biomolecular Engineering (Seoul)** · ² **DGIST, Energy Science & Engineering (Daegu)** · ³ **Yonsei Univ., Battery Engineering (Seoul)**
 > Battery Energy **4** (2025) e70044 · Received 29 Apr 2025 / Revised 1 Aug 2025 / Accepted 9 Aug 2025 · OPEN ACCESS (CC-BY) · Funding: NST (No. GTL24011-000) + MOTIE Technology Innovation Program (No. 2410009726)
 

@@ -45,7 +45,7 @@
 
 | 저자 | 저널/년 | DOI | 재료계 | 연구유형 |
 |---|---|---|---|---|
-| **Johannes Landesfeind**(교신, j.landesfeind@tum.de), Johannes Hattendorff, Andreas Ehrl, Wolfgang A. Wall, **Hubert A. Gasteiger** — TU München (Chair of Technical Electrochemistry · Institute for Computational Mechanics) | **J. Electrochem. Soc. 163 (7) A1373–A1387 (2016)** | **10.1149/2.1141607jes** | 액체 전해질 LIB: 분리막 (Celgard·Separion·Freudenberg·상용 HDPE) / 전극 LFP·LNMO·NMC111·LTO·흑연 (PVDF Kynar HSV 900 + Super C65) | **실험 (EIS 측정법)** — 시뮬레이션 없음 |
+| **Johannes Landesfeind**(교신), Johannes Hattendorff, Andreas Ehrl, Wolfgang A. Wall, **Hubert A. Gasteiger** — TU München (Chair of Technical Electrochemistry · Institute for Computational Mechanics) | **J. Electrochem. Soc. 163 (7) A1373–A1387 (2016)** | **10.1149/2.1141607jes** | 액체 전해질 LIB: 분리막 (Celgard·Separion·Freudenberg·상용 HDPE) / 전극 LFP·LNMO·NMC111·LTO·흑연 (PVDF Kynar HSV 900 + Super C65) | **실험 (EIS 측정법)** — 시뮬레이션 없음 |
 
 - 접수 2016-03-03 · 수정본 2016-04-08 · 게재 2016-04-28.  **Open access CC BY-NC-ND 4.0** (A1373).
 - 연구비: EEBatt (바이에른 경제부) — J.L.·A.E. / BMBF ExZellTUM 03X4633A — J.H. (A1386).

@@ -60,7 +60,7 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 | **Thorben Böger**ᵃ·ᵇ, Tim Bernges ᵃ, Yuheng Li ᶜ, **Pieremanuele Canepa** ᶜ·ᵈ·ᵉ, **Wolfgang G. Zeier\*** ᵃ·ᵇ·ᶠ | *ACS Appl. Energy Mater.* **6**, 10704–10712 (2023) — **Ketter 2025 ref 30 에서 옮김 (본문 미확인)** [정정 2026-11-30 · 본문 p.1: 확인 — 'ACS Appl. Energy Mater. 2023, 6, 10704−10712' · 받음 2023-08-08 · 수락 09-27 · 게재 10-10 · 정정판 10-11] | `10.1021/acsaem.3c01977` [추정 — 파일명 기준, 미확인] [정정 2026-11-30 · 본문 p.1 꼬리말: 확인] | Li₆PS₅Cl · Li₅.₅PS₄.₅Cl₁.₅ · Li₆PS₅Br · Li₆PS₅I · Li₁₀GeP₂S₁₂ | 실험 (LFA · EIS · XRD) + DFT 포논 (c_V · 포논 DOS) + 유효매질 해석 |
 
 소속 (SI p. S1, stated): ᵃ Univ. Münster, Institute of Inorganic and Analytical Chemistry · ᵇ **BACCARA** 대학원 (Münster) · ᶜ NUS Materials Science & Engineering ·
-ᵈ NUS Chemical & Biomolecular Engineering · ᵉ Univ. of Houston, Electrical & Computer Engineering · ᶠ **FZ Jülich IEK-12 (Helmholtz-Institut Münster)**. 교신 wzeier@uni-muenster.de.
+ᵈ NUS Chemical & Biomolecular Engineering · ᵉ Univ. of Houston, Electrical & Computer Engineering · ᶠ **FZ Jülich IEK-12 (Helmholtz-Institut Münster)**. 교신 [메일 생략].
 계보: Bernges·Zeier 는 정본 `ketter2025_…` (RN 모델) · `ohno2020_…` (round robin) · `schlautmann2023_…` 의 공저자 — **같은 그룹의 κ 데이터가 Ketter 2025 `Fig. 5b` 에 재사용**됐다 (§12).
 
 ## 3. 핵심 수치
@@ -389,7 +389,7 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 | 학술지 | *ACS Appl. Energy Mater.* **2023**, *6*, 10704−10712 (Article · www.acsaem.org) | p.1 'Cite This' · 꼬리말 |
 | DOI | `https://doi.org/10.1021/acsaem.3c01977` | p.1 꼬리말 · p.7 SI 안내 · 크롭 `txt_p1_received_accepted_published_doi` |
 | 날짜 | Received August 8, 2023 · Accepted September 27, 2023 · Published October 10, 2023 · *"Due to a production error, this paper was published ASAP on October 10, 2023, with errors in Equation 2. The corrected version was reposted on October 11, 2023."* | p.1 · p.9 · 크롭 `txt_p9_note_eq2_corrected_reposted` — 이 PDF 는 정정판 (주석이 인쇄돼 있다 · PDF 생성 2023-10-13) |
-| 교신 | Wolfgang G. Zeier (Münster IAAC · BACCARA · FZ Jülich IEK-12, Helmholtz-Institut Münster) · wzeier@uni-muenster.de · ORCID 0000-0001-7749-5089 | p.7 |
+| 교신 | Wolfgang G. Zeier (Münster IAAC · BACCARA · FZ Jülich IEK-12, Helmholtz-Institut Münster) · ORCID 0000-0001-7749-5089 | p.7 |
 | 다른 ORCID | Yuheng Li 0000-0002-1865-1122 · Pieremanuele Canepa 0000-0002-5168-9253 | p.7 |
 | 기여 (CRediT) | Th.B. = 개념 · 검증 · 분석 · 실험 · 자료 · 초고 · 시각화 / T.B. = 개념 · 방법 · 검토 / Y.L. · P.C. = 검증 · 자료 정리 / W.G.Z. = 개념 · 자원 · 검토 · 지도 | p.7 |
 | 자료 공개 | *"The data that support the findings of this study are available from the corresponding author, W.Z., upon reasonable request."* — 원자료 공개 저장소 없음 | p.7 |

@@ -17,7 +17,7 @@ Binder Influence in Composite Cathodes for All-Solid-State Batteries", *ACS Appl
 Received 2019-12-17, Accepted 2020-02-25, Published 2020-02-25.
 소속: Physikalisch-Chemisches Institut + Center of Materials Research (LaMA), **Justus-Liebig-Universität
 Gießen** (Janek 그룹) + **Volkswagen AG, Group Innovation, Wolfsburg** (Bielefeld, Weber).
-연락저자 anja.bielefeld@volkswagen.de / juergen.janek@phys.chemie.uni-giessen.de.
+연락저자 [메일 생략].
 
 > ⚠ **연도 정정:** 위시리스트는 이 논문을 "Bielefeld 2022"라 불렀으나 **실제는 2020**(받은 날 2019-12-17,
 > 게재 2020-02-25).  같은 GeoDict 구조-모델링 계보 = Bielefeld **2019**(JPCC 123, 1626 — 이미

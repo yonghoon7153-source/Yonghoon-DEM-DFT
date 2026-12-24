@@ -96,7 +96,7 @@
 | 항목 | 내용 |
 |---|---|
 | 제목 | **A convected particle domain interpolation technique to extend applicability of the material point method for problems involving massive deformations** |
-| 저자 | **A. Sadeghirad** · **R. M. Brannon** (∗ 교신 · † E-mail Rebecca.Brannon@utah.edu) · **J. Burghardt** |
+| 저자 | **A. Sadeghirad** · **R. M. Brannon** (∗ 교신 · † E-mail [메일 생략]) · **J. Burghardt** |
 | 소속 | Department of Mechanical Engineering, University of Utah, Salt Lake City, UT, U.S.A. (세 저자 공통) |
 | 저널 | **International Journal for Numerical Methods in Engineering 2011; 86:1435–1456** · John Wiley & Sons · © 2011 |
 | DOI | **10.1002/nme.3110** (첫 쪽 머리글 인쇄) |

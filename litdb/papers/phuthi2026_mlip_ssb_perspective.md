@@ -19,7 +19,7 @@
 > 트랙: **SE·DFT 축 (방법론 · 우리 MLIP 사용 전반)**. 여러 트랙에 걸친다 — 각 행에 트랙과 1저자를 같이 적었다 (li2s = 외부 1저자 · CEI = 실험 쪽 1저자 · ESW/cascade/우리 DFT 기준선/W_ad = 사용자).
 > 🎤 **관련 발표**: 해당 없음 — `grep -l "논문 에이전트 인입 대기열" litdb/talks/*.md` 의 대기열 어디에도 이 논문이 없다.
 
-> **저자·소속**: Mgcini Keith Phuthi\* (UCSD Nanoengineering) · Grace Wei · Bryant Li · Kristin Persson · Gerbrand Ceder (UC Berkeley / LBNL) · Sauradeep Majumdar · Rafael Gómez-Bombarelli (MIT) · V. S. C. Kolluru (Argonne CNM / Ohio State) · Nitesh Kumar · Samuel Blau (LBNL) · Pieremanuele Canepa (Houston; 약력에는 Purdue) · Maria K. Y. Chan (Argonne CNM) · **Shyue Ping Ong\*** (NUS). 전원 **ESRA (Energy Storage Research Alliance, DOE Energy Innovation Hub, Argonne)** 소속 겸직. 교신 kphuthi@ucsd.edu · shyue@nus.edu.sg.
+> **저자·소속**: Mgcini Keith Phuthi\* (UCSD Nanoengineering) · Grace Wei · Bryant Li · Kristin Persson · Gerbrand Ceder (UC Berkeley / LBNL) · Sauradeep Majumdar · Rafael Gómez-Bombarelli (MIT) · V. S. C. Kolluru (Argonne CNM / Ohio State) · Nitesh Kumar · Samuel Blau (LBNL) · Pieremanuele Canepa (Houston; 약력에는 Purdue) · Maria K. Y. Chan (Argonne CNM) · **Shyue Ping Ong\*** (NUS). 전원 **ESRA (Energy Storage Research Alliance, DOE Energy Innovation Hub, Argonne)** 소속 겸직. 교신 [메일 생략].
 > **서지**: 접수 2026-04-09 · 개정 2026-09-10 · 수락 2026-09-11 · 권·쪽 미부여(ASAP, `XXXX`) · 이해충돌 신고 없음 · 지원 ESRA DE-AC02-06CH11357.
 > ⚠ **개발자 저자진**: Ong(M3GNet·MatPES·pymatgen) · Ceder/Persson(CHGNet·Materials Project·MatPES) · Blau(OMol25·OPoly26) — 본문이 이름을 대는 파운데이션 모델·데이터셋 상당수가 저자들 것이다. 상업 벤더 공저(makino2026 의 PFP)는 아니지만 **"FP 를 먼저 쓰라" 는 권고의 이해관계는 적어 둔다**(§10-A).
 

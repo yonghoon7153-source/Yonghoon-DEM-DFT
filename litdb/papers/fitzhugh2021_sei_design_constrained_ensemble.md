@@ -18,7 +18,7 @@
 > elements: Li, P, S, I, O, F, Cl, Br, Si, Ge, B, Na
 > methods: DFT, ESW
 
-> **저자 (표지 그대로)**: **William Fitzhugh**‡, **Xi Chen**‡ (‡ 공동 1 저자), Yichao Wang, Luhan Ye, **Xin Li**\* — John A. Paulson School of Engineering and Applied Sciences, Harvard University. 교신 `lixin@seas.harvard.edu`.
+> **저자 (표지 그대로)**: **William Fitzhugh**‡, **Xi Chen**‡ (‡ 공동 1 저자), Yichao Wang, Luhan Ye, **Xin Li**\* — John A. Paulson School of Engineering and Applied Sciences, Harvard University. 교신 [메일 생략].
 > 접수 2021-03-12 · 수락 2021-06-23 · 게재 2021-07-20 · CC BY-NC 3.0.
 > 자금: Harvard Climate Change Solutions Fund · Dean's Competitive Fund for Promising Scholarship · Harvard Data Science Initiative Competitive Research Fund · **Nissan USA** · **LG Energy Solution**. 계산 자원: Harvard Odyssey · XSEDE. 이해상충 없음 (신고).
 > 코드 · 자료 공개: **적힌 곳이 없다** (8 만 점 HT 자료 · 학습된 모형 · 합성한 유리의 실제 조성 어느 것도).

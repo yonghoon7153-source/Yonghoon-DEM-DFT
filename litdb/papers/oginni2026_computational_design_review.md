@@ -11,7 +11,7 @@
 > elements: Li, Na, P, S, Cl, Zr
 > methods: DFT, AIMD, MD, MLIP
 
-> **저자**: Adetoun Adunni Oginni¹ / Oluwakunle Moyofoluwa Ogunsakin² / Monsuru Olanrewaju Moshood³ / **Boluwatife John Oluwasegun**\*⁴ / Emmanuel Ediri Umukoro⁵ / Opeyemi Samson Akanbi⁶ — ¹Univ. of Waterloo 기계·메카트로닉스 · ²Missouri S&T 지구과학공학 · ³Ball State Univ. 수학 · ⁴**LAUTECH(Ladoke Akintola Univ. of Technology, Ogbomoso, Nigeria) 기계공학 — 교신(학생 계정 `bjoluwasegun@student.lautech.edu.ng`)** · ⁵Delta State Univ. 물리 · ⁶LAUTECH 물리. **펀딩 없음**(명시). AI 선언: 문법·교정만. CRediT: Oginni = Investigation·Conceptualization / Oluwasegun = 초고·시각화 / Akanbi = Validation·Supervision.
+> **저자**: Adetoun Adunni Oginni¹ / Oluwakunle Moyofoluwa Ogunsakin² / Monsuru Olanrewaju Moshood³ / **Boluwatife John Oluwasegun**\*⁴ / Emmanuel Ediri Umukoro⁵ / Opeyemi Samson Akanbi⁶ — ¹Univ. of Waterloo 기계·메카트로닉스 · ²Missouri S&T 지구과학공학 · ³Ball State Univ. 수학 · ⁴**LAUTECH(Ladoke Akintola Univ. of Technology, Ogbomoso, Nigeria) 기계공학 — 교신(학생 계정 [메일 생략])** · ⁵Delta State Univ. 물리 · ⁶LAUTECH 물리. **펀딩 없음**(명시). AI 선언: 문법·교정만. CRediT: Oginni = Investigation·Conceptualization / Oluwasegun = 초고·시각화 / Akanbi = Validation·Supervision.
 > 🎤 **관련 발표: 없음** — `litdb/talks/*.md` 인입 대기열(`lee2026_skku_mlip_materials_design.md`)에 이 논문은 **없다**(2026-09-26 grep: Oginni / Oluwasegun / "quantum and functional" **0건**). 역링크 불필요.
 > 🖼 **본 digest 에서 실제로 본 그림: `Fig. 1` `Fig. 2` `Fig. 3` `Fig. 4` `Fig. 5` `Fig. 6` `Fig. 7` — 7장 전부.** 표 `Table 1`–`Table 5` 는 이미지가 아니라 PDF 텍스트로 읽었다(관례). 그림에서만 읽은 값은 **`figure-read ≈`**.
 

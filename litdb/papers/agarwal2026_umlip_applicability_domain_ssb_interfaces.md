@@ -19,7 +19,7 @@
 > elements: Li, O, S, Cl, P, N
 > methods: DFT, MLIP, MD
 
-> **저자 (표지 그대로)**: **Umang Agarwal**¹†, **Mengke Li**¹† (†공동 1 저자), **Gopalakrishnan Sai Gautam**², **Zeyu Deng**¹\* — ¹ National University of Singapore, Materials Science and Engineering · ² Indian Institute of Science (Bengaluru), Materials Engineering. 교신 `msedz@nus.edu.sg`.
+> **저자 (표지 그대로)**: **Umang Agarwal**¹†, **Mengke Li**¹† (†공동 1 저자), **Gopalakrishnan Sai Gautam**², **Zeyu Deng**¹\* — ¹ National University of Singapore, Materials Science and Engineering · ² Indian Institute of Science (Bengaluru), Materials Engineering. 교신 [메일 생략].
 > 기여: U.A. = 워크플로 · MLIP 계산 전부 · MLMD · 원고 / M.L. = DFT · MLMD / G.S.G. = 토의 · 검토 / Z.D. = 총괄. 이해상충 없음 (신고).
 > 자금: A\*STAR MTC-YIRG (H24-MRG0889) · NRF-Singapore CRP (NRF-CRP30-2023-0001) · MOE AcRF Tier 1 (FY2026) · NUS IT Research Computing (NUSREC-HPC-00001).
 > **코드 · DFT 자료 공개**: Zenodo `10.5281/zenodo.23984013` — 24 계면의 DFT 자료 + ASE 계산기로 임의 MLIP 을 채점하는 코드 + 미세조정한 MACE 모델.

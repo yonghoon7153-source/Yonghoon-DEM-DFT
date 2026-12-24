@@ -46,7 +46,7 @@ SSB의 성능은 재료가 아니라 **고체–고체 계면**이 결정한다�
 | 저널 | **Adv. Mater. 2023, 35, 2206402** (Wiley-VCH; article number 2206402, 21 pp) · DOI 10.1002/adma.202206402 |
 | 저자 | **Xiang Miao**, Shundong Guan, **Cheng Ma**, **Liangliang Li\***, **Ce-Wen Nan\*** |
 | 소속 | State Key Laboratory of New Ceramics and Fine Processing, School of Materials Science and Engineering, **Tsinghua University**, Beijing 100084 · (C. Ma) Hefei National Research Center for Physical Sciences at the Microscale, CAS Key Lab of Materials for Energy Conversion, **USTC**, Hefei |
-| 교신 | liliangliang@mail.tsinghua.edu.cn · **cwnan@tsinghua.edu.cn** |
+| 교신 | [메일 생략] |
 | 날짜 | Received **2022-07-14** / Revised **2022-08-14** / Published online **2023-02-22** (PDF 푸터상 2023 issue 50) |
 | Keywords | composite cathodes; grain boundaries; interfaces; lithium anodes; solid electrolytes; solid-state batteries |
 | Funding | NSFC **51788104**, **U21A2080** |

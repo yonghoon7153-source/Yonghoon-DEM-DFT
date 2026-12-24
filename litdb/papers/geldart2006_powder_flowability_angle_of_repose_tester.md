@@ -8,7 +8,7 @@
 > slug `geldart2006_powder_flowability_angle_of_repose_tester` · DOI `10.1016/S1672-2515(07)60247-4` (PDF 메타데이터 제목에 적힌 값 · 본문 쪽에는 DOI 인쇄 없음) · type `exp (powder flowability characterization — dynamic angle-of-repose tester, Hausner ratio; cohesive powder; no DEM)` · PDF `5a6475a4-44._Characterization_of_powder_flowability_using_measurement_of_angle_of_repose.pdf` · digested `2026-10-13` · status ✅
 >
 > **원제**: *Characterization of powder flowability using measurement of angle of repose* (p.1)
-> **저자**: D. Geldart¹\* (prfgeldart@aol.com) · E. C. Abdullah² · A. Hassanpour³ · L. C. Nwoke³ · I. Wouters⁴ — ¹ Dept. of Chemical Engineering, Bradford · Leeds · Birmingham · Heriot-Watt Universities & Powder Research Ltd. (원문 표기 'Herriot-Watt') · ² University of Malaya · ³ University of Leeds · ⁴ Total Petroleum (p.1)
+> **저자**: D. Geldart¹\* · E. C. Abdullah² · A. Hassanpour³ · L. C. Nwoke³ · I. Wouters⁴ — ¹ Dept. of Chemical Engineering, Bradford · Leeds · Birmingham · Heriot-Watt Universities & Powder Research Ltd. (원문 표기 'Herriot-Watt') · ² University of Malaya · ³ University of Leeds · ⁴ Total Petroleum (p.1)
 > *China Particuology* **4**(3–4) (2006) 104–107 · 접수 2005-12-14 · 승인 2006-04-02 (p.4).
 > **판독 원자료**: `litdb/figures/geldart2006_powder_flowability_angle_of_repose_tester/digitized.csv` · 크롭 12 장 `figures.json`.
 > **이 카드가 서랍에 들어온 이유**: 이종기술 논지 **D3** — "SE 분말 유동성 (안식각 · Hausner 비) 실험 앵커" 의 **측정 쪽 원전**.  같은 날 카드 [`roessler2019_dem_cohesive_aor_cylinder_lift_calibration`](roessler2019_dem_cohesive_aor_cylinder_lift_calibration.md) (같은 앵커의 DEM 보정 쪽) 와 짝 · 1저자 읽기 목록 `docs/mixer_coating_reading_list_20261013.md` B5-3 · §2 읽는 순서 9.

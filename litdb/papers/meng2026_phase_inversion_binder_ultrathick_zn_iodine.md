@@ -10,7 +10,7 @@
 > elements: Zn, I, C, N, O, S, H
 > methods: DFT, MD, Raman, NMR
 
-> **저자**: Fanxiang Meng⁺ · Peiyao Wang⁺ (공동 1저자) · Zeheng Lv · Huadong Jiang · Qilong Wu · Minghao Zhang · Wenhao Yang · Xue Li · **Cheng Chao Li\*** · **Yang Yang\*** — ¹Xiamen Univ. (State Key Lab. of Physical Chemistry of Solid Surfaces · 화학화공학원) · ²Kunming Univ. of Science and Technology (Yunnan 리튬전지 국가지방공동공정연구센터) · ³Guangdong Univ. of Technology (화공경공업학원) · 교신 licc@gdut.edu.cn · yangyang419@xmu.edu.cn · *Advanced Materials* 2026; 0:e74986 · 접수 2026-06-24 · 수정 2026-08-15 · 수락 2026-09-07 · © Wiley-VCH (OA 아님) · NSFC 22579141 · 22379125 + 중앙고교기본과연업무비 20720250114 · 키워드 aqueous Zn–I₂ · high areal capacity · low-temperature energy storage · povidone–iodine
+> **저자**: Fanxiang Meng⁺ · Peiyao Wang⁺ (공동 1저자) · Zeheng Lv · Huadong Jiang · Qilong Wu · Minghao Zhang · Wenhao Yang · Xue Li · **Cheng Chao Li\*** · **Yang Yang\*** — ¹Xiamen Univ. (State Key Lab. of Physical Chemistry of Solid Surfaces · 화학화공학원) · ²Kunming Univ. of Science and Technology (Yunnan 리튬전지 국가지방공동공정연구센터) · ³Guangdong Univ. of Technology (화공경공업학원) · 교신 [메일 생략] · *Advanced Materials* 2026; 0:e74986 · 접수 2026-06-24 · 수정 2026-08-15 · 수락 2026-09-07 · © Wiley-VCH (OA 아님) · NSFC 22579141 · 22379125 + 중앙고교기본과연업무비 20720250114 · 키워드 aqueous Zn–I₂ · high areal capacity · low-temperature energy storage · povidone–iodine
 >
 > **축**: ⛔ 우리 황화물 SE 물성 4축 (A 이온 · B 산화 · C 기계 · D 전자) 과 **겹치는 물성이 0 건**이다 — 이온 (Zn²⁺ ≠ Li⁺) · 전해질 (수용액 ≠ 고체) · 반응 (전환 I⁻/I₂ ≠ 삽입) 이 전부 다르다. 닿는 곳은 ① **DEM 축** (후막 전극 제조 · 미세구조 · 두께 의존) ② **수계 Zn 축의 방법론** (`kb/projects/zn_alzib_dft_md_contribution_2026_09_03.md` C5 · C7) ③ 우리 **계산 규율** (보고량 정의 · 관측창 · 홉 수 검산) 셋뿐이다.
 >

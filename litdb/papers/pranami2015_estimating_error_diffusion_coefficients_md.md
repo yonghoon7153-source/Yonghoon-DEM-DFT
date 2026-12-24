@@ -47,7 +47,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | Gaurav Pranami, **Monica H. Lamm\*** (교신, mhlamm@iastate.edu) |
+| 저자 | Gaurav Pranami, **Monica H. Lamm\*** (교신) |
 | 소속 | Iowa State University, Chemical & Biological Engineering |
 | 저널/년 | *J. Chem. Theory Comput.* **11**, 4586–4592 (2015) |
 | DOI | `10.1021/acs.jctc.5b00574` |

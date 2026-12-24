@@ -13,7 +13,7 @@
 > "Supplementary data … can be found online at:" **링크가 공란**이다 → §21 N8).
 >
 > **저자** Ji Seon Kim^a, Ji Hoon Kim^a, Byeongsun Jun^b, Yong Jun Jang^b, **Sang Uck Lee^a\*** —
-> ^a 성균관대 화학공학 · ^b **현대자동차 (화성)** · 교신 `suleechem@skku.edu`
+> ^a 성균관대 화학공학 · ^b **현대자동차 (화성)** · 교신 [메일 생략]
 > 과제: MOTIE **P0022336**, **RS-2024-00437260** + **Hyundai Motor Company**
 > 원자료(figshare): `10.6084/m9.figshare.30272386.v1` · PDF 메타 작성 2025-12-03 / 수정 2026-01-05
 >

@@ -55,7 +55,7 @@ P-FIB 단면 (열간 압착 셀 · 2.5 mA cm⁻² × 2 h) 에서 **구조화 = C
 |---|---|
 | 서지 | *ACS Appl. Mater. Interfaces* **17**, 39089–39096 (2025) · Research Article · DOI `10.1021/acsami.5c06550` · OA CC-BY 4.0 |
 | 소속 | Department of Materials, Univ. Oxford · The Faraday Institution · (Doerrer) Univ. Toronto MIE |
-| 교신 | Patrick S. Grant (patrick.grant@materials.ox.ac.uk) |
+| 교신 | Patrick S. Grant |
 | 키워드 | spray printing · anode-free · silver−carbon layer · SIMS · solid-state battery manufacturing · battery structural design · layer-by-layer |
 | 장비 기관 | David Cockayne Centre for Electron Microscopy · Oxford Materials Characterisation Service |
 | 연구 유형 | **실험만** (제작 · 전기화학 · 현미경 · 분광) |

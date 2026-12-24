@@ -26,8 +26,8 @@ Biomolecular Eng., **연세대(Yonsei)** — **Yong Min Lee**; (f) Materials Sci
 **금오공대(Kumoh Nat'l Inst. Tech.)** — W. Hyun; (g) **광주과기원(GIST)** — G. Y. Jeong; (h)
 Advanced Batteries Research Center, **한국전자기술연구원(KETI, Seongnam)** — 교신 M.-J. Kwak; (i)
 Chemical & Biomolecular Eng., **서울과기대(SeoulTech)** — 교신 B. Seo; (j) Organic Materials Eng.
-+ (k) Inst. for Carbon Fusion Tech.(InCFT), **충남대**. 교신 bseo@seoultech.ac.kr ·
-myngjoon@keti.re.kr · wjsong@cnu.ac.kr.
++ (k) Inst. for Carbon Fusion Tech.(InCFT), **충남대**. 교신 [메일 생략] ·
+[메일 생략].
 
 ★★ **LEAD = Woo-Jin Song(충남대) + Bumjoon Seo(서울과기대) + Myung-Jun Kwak(KETI).**
 **Yong Min Lee(연세대 DTBL)는 공저자**(주도 아님) — DTBL 핵심 #266/#285/#286과 달리 협업·주변부.

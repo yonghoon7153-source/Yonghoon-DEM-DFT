@@ -10,7 +10,7 @@
 > elements: Li, Na, Cl, Br, O, P, S, Mg, Al, Sc
 > methods: DFT, NEB
 
-> **저자**: **Ieuan David Seymour\*** (교신 · ids08@imperial.ac.uk) · **Ainara Aguadero** — Department of Materials, Imperial College London
+> **저자**: **Ieuan David Seymour\*** (교신) · **Ainara Aguadero** — Department of Materials, Imperial College London
 > 접수 2021-04-18 · 수락 2021-06-09 · 게재 2021-06-09 · **OA CC-BY 3.0** · 자금 EPSRC Platform Grant EP/R002010/1 · 계산 Imperial RCS (10.14469/hpc/2232) + UK Materials and Molecular Modelling Hub (EPSRC EP/P020194/1 · EP/T022213/1 · EP/P003532/1 · ICSF EP/R024006/1) · 감사 Michael Finnis · Graeme Henkelman · Edouard Quérel · Rowena Brugge
 >
 > **계보**: Finnis (금속–강이온성 세라믹 결합은 주로 정전기적, ref 80) · Kumar et al. 2018 *Nat. Commun.* (이 논문 결합 끊기 모형의 바탕, ref 66) → **본 논문** (그 모형을 알칼리 금속 공공 편석에 적용 → `W_ad ≥ 2σ_m` 판정식) → `wang2022_resistive_decomposing_interfaces_se_alkali_metal` (ref 28 로 *"Seymour `W>2γ_metal`"* 을 판정 문턱으로 소환) · 후속 = Seymour et al. 2023 *ChemSusChem* 16, e202202215 (우리 `kb/papers/adhesion_literature_review.md` #7 기록 · 이 PDF 로는 미확인) · 2026 후속 = `lu2026_li_ag_interface_thermodynamics_kinetics` (Li–Ag 계면 — 이 논문의 LiMg · AlSc W 를 금속 계면 비교 앵커로 인용 · 같은 배치 digest). 같은 해 나란한 두 편: Yang et al. 2021 고전 MD (ref 47, `W > 0.7 J m⁻²` + 적층압) · Tewari & Mukherjee 2021 KMC (ref 46).

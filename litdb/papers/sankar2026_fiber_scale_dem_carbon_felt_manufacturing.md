@@ -26,7 +26,7 @@
 | 항목 | 내용 | 등급 |
 |---|---|---|
 | 제목 | *Fiber-Scale Discrete Element Modeling Approach for Microstructural Evolution in Carbon Felt Electrode Manufacturing* | stated (p.1, p.2) |
-| 저자 | **Arjun Sankar**ᵃ˒ᵇ · **Abhilash Valisammagari**ᵃ˒ᵇ · **Francisco Fernandez**ᵃ˒ᵇ · **Alejandro A. Franco**ᵃ˒ᵇ˒ᶜ˒ᵈ (교신, alejandro.franco@u-picardie.fr) | stated (p.2) |
+| 저자 | **Arjun Sankar**ᵃ˒ᵇ · **Abhilash Valisammagari**ᵃ˒ᵇ · **Francisco Fernandez**ᵃ˒ᵇ · **Alejandro A. Franco**ᵃ˒ᵇ˒ᶜ˒ᵈ (교신) | stated (p.2) |
 | 소속 | ᵃ LRCS, UMR CNRS 7314, Université de Picardie Jules Verne, Hub de l'Energie, Amiens · ᵇ RS2E, FR CNRS 3459 · ᶜ ALISTORE-ERI, FR CNRS 3104 · ᵈ Institut Universitaire de France (Franco) | stated (p.2) |
 | 게시 | ChemRxiv — *"Posted on 21 September 2026 — CC-BY 4.0 — This is a preprint and has not been peer reviewed. Data may be preliminary."* | stated (p.1 꼬리말) |
 | DOI | `10.26434/chemrxiv.15009145/v1` | stated (p.1) |

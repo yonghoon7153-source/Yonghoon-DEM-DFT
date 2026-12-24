@@ -8,7 +8,7 @@
 > elements: Li, O, F, P, N, C
 > methods: DFT, NEB, adhesion, PBE, PAW, k-point
 
-> **저자**: **Chi-Ta Yang** (Michigan State Univ. ChEMS) · **Yue Qi\*** (Michigan State Univ. → **Brown Univ.** School of Engineering · yueqi@brown.edu) · 접수 2020-12-17 · 수정 2021-03-24 · 게재 2021-04-06 · 지원 DOE EERE VTO **BMR** (DE-EE0007787 · DE-EE0008863) · 이해상충 없음 · 구조 그림은 VESTA.
+> **저자**: **Chi-Ta Yang** (Michigan State Univ. ChEMS) · **Yue Qi\*** (Michigan State Univ. → **Brown Univ.** School of Engineering) · 접수 2020-12-17 · 수정 2021-03-24 · 게재 2021-04-06 · 지원 DOE EERE VTO **BMR** (DE-EE0007787 · DE-EE0008863) · 이해상충 없음 · 구조 그림은 VESTA.
 > ⚠ 공저자는 위 두 사람뿐 — Sakamoto 교수는 이 논문 공저 아님 (참고문헌 ref 55 Sharafi et al., *Chem. Mater.* 2017 — Li₂CO₃ on LLZO — 의 공저자로만 나온다).
 >
 > **계보 (Qi 그룹 Li/SEI 계면 라인)**: Qi & Hector 2004 *PRB* (W_sep · coherent interface 근사, ref 58) → Liu…Qi 2016 *JES* (Li/LiF · Li/Li₂O · Li/Li₂CO₃ 계면, ref 32) → Tian…Qi 2019 *Chem. Mater.* (전자구조 서술자, ref 40) → Yang…Qi 2020 *ACS AMI* (PAA 코팅 · 결합 성격과 점착, ref 35 = 이 논문의 계면 모델·W_sep 의 출처) → **본 논문** (계면 공공 지형 + KMC 로 *스트리핑* 까지) → `[Wang22Res]` 가 ref 27 로 인용 (`papers/wang2022_resistive_decomposing_interfaces_se_alkali_metal.md`).

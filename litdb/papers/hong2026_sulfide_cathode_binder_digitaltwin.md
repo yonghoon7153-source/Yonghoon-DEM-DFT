@@ -16,8 +16,8 @@ Dong-Won Kim\*, "Unveiling degradation mechanisms of sulfide-based composite cat
 digital-twin modeling: Dry binder versus wet binder", *Energy Storage Materials* **86** (2026) 104930,
 DOI 10.1016/j.ensm.2026.104930. © 2026 Elsevier. 접수 2025-12-01, 수정 2026-01-15, 게재확정 2026-01-26,
 online 2026-01-27. Hanyang Univ.(Chemical Eng. + Battery Eng.) + DGIST(Energy Science) + Yonsei Univ.
-(Chemical & Biomolecular Eng.). 교신 yongmin@yonsei.ac.kr(Y.M.Lee) · unhyuck.kim@dgist.ac.kr(U-H.Kim)
-· dongwonkim@hanyang.ac.kr(D-W.Kim). 지원: NRF Korea(RS-2024-00454354, RS-2025-18072968). 이해상충 없음.
+(Chemical & Biomolecular Eng.). 교신 Y.M.Lee · U-H.Kim
+· D-W.Kim. 지원: NRF Korea(RS-2024-00454354, RS-2025-18072968). 이해상충 없음.
 **연세대 DTBL(이용민) 그룹 #271** — `docs/literature_yonsei_dtbl_2026.md` TIER-1 항목 갱신본.
 디지털트윈 모델러 = **Hyobin Lee**(공동 1저자, #262/#285도 참여).
 

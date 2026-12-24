@@ -60,7 +60,7 @@ LAMMPS **CGMD**(bead = AM / SE / CBSA)로 만든 전극 **슬러리** 궤적 20 
 | 제목 | **A hybrid modelling approach coupling physics-based simulation and deep learning for battery electrode manufacturing simulations** |
 | 저자 | **Utkarsh Vijay**ᵃ·ᵇ, **Diego E. Galvez-Aranda**ᵃ·ᶜ, **Franco M. Zanotto**ᵃ·ᶜ, **Tan Le-Dinh**ᵃ·ᶜ, **Mohammed Alabdali**ᵃ·ᶜ, **Mark Asch**ᵈ, **Alejandro A. Franco**ᵃ·ᵇ·ᶜ·ᵉ·\* |
 | 소속 | ᵃ **LRCS** UMR CNRS 7314, Université de Picardie Jules Verne, Amiens · ᵇ **ALISTORE-ERI** FR CNRS 3104 · ᶜ **RS2E** FR CNRS 3459 · ᵈ **LAMFA** CNRS UMR 7352 (수학) · ᵉ **Institut Universitaire de France** |
-| 교신 | **Alejandro A. Franco** (alejandro.franco@u-picardie.fr) |
+| 교신 | **Alejandro A. Franco** |
 | 저널/년 | **Energy Storage Materials 75 (2025) 103883** · received 19 Jul 2024 · revised 15 Oct 2024 · accepted 3 Nov 2024 · online 3 Nov 2024 |
 | DOI / PII | **10.1016/j.ensm.2024.103883** / **S2405829724007098** |
 | 라이선스 | **CC BY (open access)** — 2405-8297 © 2024 The Authors, Elsevier |

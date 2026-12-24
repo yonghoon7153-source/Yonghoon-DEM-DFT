@@ -10,7 +10,7 @@
 > elements: Li, La, Zr, Ta, O, Cu
 > methods: XPS
 
-> **저자**: Kiwoong Lee, Eric Kazyak, Michael J. Wang, Neil P. Dasgupta\*, **Jeff Sakamoto**\* (lead contact) — University of Michigan, Ann Arbor (Mechanical Engineering ¹ · Materials Science & Engineering ²; Lee · Kazyak = ¹, Wang = ², Dasgupta = ¹,², Sakamoto = ¹,²) · 교신 ndasgupt@umich.edu · jeffsaka@umich.edu
+> **저자**: Kiwoong Lee, Eric Kazyak, Michael J. Wang, Neil P. Dasgupta\*, **Jeff Sakamoto**\* (lead contact) — University of Michigan, Ann Arbor (Mechanical Engineering ¹ · Materials Science & Engineering ²; Lee · Kazyak = ¹, Wang = ², Dasgupta = ¹,², Sakamoto = ¹,²) · 교신 [메일 생략]
 >
 > **서지**: 받음 2022-03-21 · 고침 2022-04-20 · 승인 2022-09-20 · 온라인 2022-10-14 · 권호 2022-11-16 · 자금 US DOE EERE VTO (contract DE-EE 00008855) · K. Lee = Kwanjeong Educational Foundation · 기여: 착상 K.L.·M.J.W.·J.S. / 실험 K.L. / COMSOL E.K. / 집필 K.L.·E.K. / 지도 N.P.D.·J.S.
 > **이해상충 (원문 그대로)**: J.S. 는 Zakuro, Inc. 창업자 · 이 논문의 얇은 Li 제조법 (in situ 도금) 관련 특허 "Method of Electrodeposition of Electroactive Species at Solid-Solid Interfaces" (2021/150683 A1, 20210226193) 공동 발명자.

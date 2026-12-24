@@ -19,7 +19,7 @@
 
 > **저자**: **Jin Woong Lee**¹²†, **Do Woong Yoon**¹²†, **Jaeik Kim**³† (동등기여), Min Ji Kim¹, Jong Deok Lee¹², Ga Eun Kim¹², Inuk Lee¹², Jin-Sung Park⁴, Kyeong Min Song¹, **Taeseup Song\***³⁵, **Yun Chan Kang\***², **Dae Soo Jung\***¹
 > ¹ 한국세라믹기술원(KICET) 기후·에너지 연구본부, 진주 · ² 고려대 신소재공학 · ³ **한양대 에너지공학과** · ⁴ 아주대 신소재공학 · ⁵ **한양대 배터리공학과**
-> 교신: tssong@hanyang.ac.kr · yckang@korea.ac.kr · dsjung@kicet.re.kr
+> 교신: [메일 생략]
 > 접수 2026-03-04 / 개정 2026-06-01 / 수락 2026-06-22 · **OA CC BY** · 과제 MOTIE RS-2024-00418815 · RS-2025-25463206
 > ⚠ **소속 주의**: 교신저자 Taeseup Song 이 **한양대 에너지공학·배터리공학** 소속이다. 우리 캠페인도 한양대 아지로다이트 계열이므로 **내부 관계(협업/중복/경쟁)를 사람이 한 번 확인**할 것. 현재 litdb 전체에 `Taeseup Song` 등장 0회 — 즉 우리 문헌DB 안에서는 이 편이 첫 접점이다.
 

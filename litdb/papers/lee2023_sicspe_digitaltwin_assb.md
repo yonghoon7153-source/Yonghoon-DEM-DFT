@@ -17,7 +17,7 @@ Analysis of Li⁺ Single-Ion Conducting Polymer Electrolyte for All-Solid-State 
 **2** (2023) 20220061, DOI **10.1002/bte2.20220061**. Received 2022-11-02 · Revised 2022-11-18 · Accepted
 2022-11-20 · Published 2023. © 2023 The Authors. **Open Access (CC BY)**, Xijing University & John Wiley &
 Sons Australia. **Article type = RAPID COMMUNICATION** (7 pages). 소속: ¹DGIST 에너지공학과 · ²DGIST
-에너지공학연구센터. 교신 **yongmin@dgist.ac.kr** (당시 DGIST; 이후 연세대 DTBL). 지원: 과기정통부
+에너지공학연구센터. 교신 [메일 생략] (당시 DGIST; 이후 연세대 DTBL). 지원: 과기정통부
 (NRF-2022M3J1A1054326) + 산업부(20012326).
 
 **★ 계보 위치 — 이 그룹(이용민 DTBL) 디지털트윈의 "초기" 논문(2023):** 모델러 = **Hyobin Lee + Jaejin Lim**

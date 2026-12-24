@@ -1,7 +1,7 @@
 # Unraveling the concerted motion of Li ions in argyrodite Li₆₊ₓAs₁₋ₓSiₓS₅I solid electrolytes — Jeon et al. (J. Mater. Chem. A 2026)
 
 > slug `jeon2026_concerted_li_motion_argyrodite_assi` · DOI `10.1039/d6ta04898f` · type `DFT+AIMD (계산 전용, 실험 0)` · PDF 본문 = 업로드 `82ea256b/8c8360da`(13 pp) + **SI = `82ea256b/70c71e1b`(44 pp: Fig. S1–S14 · Table S1–S10 · POSCAR 4종)** — 본문·SI 전문 정독 2026-09-09 · digested `2026-09-09` · status ✅
-> **저자**: **Taegon Jeon**^a,b, Dong Hun Shin^b, Jueun Park^b, **Sung Chul Jung*^b** — ^a Institute of Sustainable Earth and Environmental Dynamics (SEED), 부경대(Pukyong National University), 부산 48547 · ^b 부경대 물리학과, 부산 48513 · 교신 `scjung@pknu.ac.kr`. *J. Mater. Chem. A* **2026** (advance article). Received 2026-06-10 / Accepted 2026-08-28 / Published 2026-08-29. 지원: NRF Global-LAMP (교육부, RS-2023-00301702). **[외부]** (부경대 Jung 그룹 — 같은 그룹의 argyrodite AIMD 3부작 중 마지막: ref 49 Li₆PS₅Cl(JMCA 2024), ref 50 Li₅.₇₅PS₄.₇₅ClBr₀.₂₅(JMCA 2024), ref 40 Li₆₊ₓSb₁₋ₓSiₓS₅I(JMCA 2025)).
+> **저자**: **Taegon Jeon**^a,b, Dong Hun Shin^b, Jueun Park^b, **Sung Chul Jung*^b** — ^a Institute of Sustainable Earth and Environmental Dynamics (SEED), 부경대(Pukyong National University), 부산 48547 · ^b 부경대 물리학과, 부산 48513 · 교신 [메일 생략]. *J. Mater. Chem. A* **2026** (advance article). Received 2026-06-10 / Accepted 2026-08-28 / Published 2026-08-29. 지원: NRF Global-LAMP (교육부, RS-2023-00301702). **[외부]** (부경대 Jung 그룹 — 같은 그룹의 argyrodite AIMD 3부작 중 마지막: ref 49 Li₆PS₅Cl(JMCA 2024), ref 50 Li₅.₇₅PS₄.₇₅ClBr₀.₂₅(JMCA 2024), ref 40 Li₆₊ₓSb₁₋ₓSiₓS₅I(JMCA 2025)).
 > ⚠ **서지 정정**: 소속은 **한양대가 아니라 부경대**다 (PDF 표지 확인). 저자 4인·순서는 사용자 기억과 일치.
 
 > elements: Li, As, Si, S, I, P, Sb, Cl, Br, O, H

@@ -1,7 +1,7 @@
 # Machine learning prediction of activation energy in cubic Li-argyrodites with hierarchically encoding crystal structure-based (HECS) descriptors — Zhao et al. (Science Bulletin 2021)
 
 > slug `zhao2021_hecs_descriptors_argyrodite_activation_energy` · DOI `10.1016/j.scib.2021.04.029` · type `ML (PLS) + BVSE — ⛔ DFT 0건` · PDF `5cc7c283-106._Machine_learning…HECS_descriptors.pdf` + SI `e0f1efc4-106._Sup_….docx` · digested `2026-09-09` · status ✅
-> **저자**: Qian Zhao¹, Maxim Avdeev²·³, Liquan Chen¹·⁴, **Siqi Shi**¹·⁵\* (¹Materials Genome Institute, Shanghai Univ · ²ANSTO · ³Univ. of Sydney · ⁴IOP-CAS · ⁵SMSE Shanghai Univ) · 교신 `sqshi@shu.edu.cn`
+> **저자**: Qian Zhao¹, Maxim Avdeev²·³, Liquan Chen¹·⁴, **Siqi Shi**¹·⁵\* (¹Materials Genome Institute, Shanghai Univ · ²ANSTO · ³Univ. of Sydney · ⁴IOP-CAS · ⁵SMSE Shanghai Univ) · 교신 [메일 생략]
 > **서지 표지 대조 완료**: *Science Bulletin* **66** (2021) 1401–1408. 접수 2021-02-28 / 수정 2021-03-22 / 수락 2021-04-12 / 온라인 2021-04-23. © Science China Press + Elsevier, **All rights reserved (OA 아님)**. ⚠ 화면에 적혀 있던 "인용 126" 은 **오프라인이라 확인 못 했다** — 인용수는 쓰지 않는다.
 
 > elements: Li, P, As, Si, Ge, Sn, S, Se, Cl, Br, I, B, Al, Ga, Sb

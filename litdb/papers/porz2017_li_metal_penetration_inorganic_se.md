@@ -18,7 +18,7 @@
 
 > **저자**: Lukas Porz (1, 2) · Tushar Swamy (3) · Brian W. Sheldon (4) · Daniel Rettenwander (1) · Till Frömling (5) · Henry L. Thaman (1) · Stefan Berendts (6) · Reinhard Uecker (7) · W. Craig Carter (1) · Yet-Ming Chiang\* (1)
 > 소속 (원문 표기 그대로): 1 = Department of Material Science and Engineering, Massachusetts Institute of Technology · 2 = Institute of Materials Science, Technische Universität Darmstadt · 3 = Department of Mechanical Engineering, MIT · 4 = School of Engineering, Brown University · 5 = Institute of Material Science, Technische Universität Darmstadt · 6 = Department of Chemistry, Technische Universität Berlin · 7 = Leibniz Institute for Crystal Growth (IKZ), Berlin.
-> 교신 = Y.-M. Chiang (ychiang@mit.edu). L. Porz 와 T. Swamy 는 공동 1 저자다 ('contributed equally' · p.11). 이해충돌 없음 (p.11).
+> 교신 = Y.-M. Chiang. L. Porz 와 T. Swamy 는 공동 1 저자다 ('contributed equally' · p.11). 이해충돌 없음 (p.11).
 > 접수 2017-04-11 · 수정 2017-05-10 · 온라인 2017-07-06 (p.11). 7 권 20 호 (쪽 가장자리 내려받기 띠의 '16146840, 2017, 20').
 > 자금: U.S. DOE Office of Basic Energy Science, Award DE-SC0002633 (J. Vetrano) · B.W.S. 추가 지원 DE-FG02-10ER46771 · D.R. Austrian Science Fund (P 30660-N36) · MIT Nanomechanical Technology Laboratory (A. Schwartzman) 시설 사용.
 > 키워드: critical current density, defects, dendrites, Li-ion batteries, solid electrolytes. 본문 머리 분야 띠는 'Lithium-Ion Batteries' (p.1).

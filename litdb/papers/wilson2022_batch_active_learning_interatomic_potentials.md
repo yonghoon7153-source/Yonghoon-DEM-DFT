@@ -5,14 +5,14 @@
 > elements: Ge, Se
 > methods: MLIP, MD, AIMD, DFT, phonon
 
-> **저자**: **Nathan Wilson**ᵃ · **Daniel Willhelm**ᵃ · **Xiaoning Qian**ᵇ˒ᶜ · **Raymundo Arróyave**ᵃ˒ᵈ˒ᵉ\* · **Xiaofeng Qian**ᵃ˒ᵇ\* — 전원 **Texas A&M University** (ᵃ재료공학 · ᵇ전기컴퓨터공학 · ᶜ컴퓨터과학 · ᵈ기계공학 · ᵉ산업시스템공학). 교신 2명: `raymundo.arroyave@tamu.edu` · `feng@tamu.edu`
+> **저자**: **Nathan Wilson**ᵃ · **Daniel Willhelm**ᵃ · **Xiaoning Qian**ᵇ˒ᶜ · **Raymundo Arróyave**ᵃ˒ᵈ˒ᵉ\* · **Xiaofeng Qian**ᵃ˒ᵇ\* — 전원 **Texas A&M University** (ᵃ재료공학 · ᵇ전기컴퓨터공학 · ᶜ컴퓨터과학 · ᵈ기계공학 · ᵉ산업시스템공학). 교신 2명: [메일 생략]
 > **서지**: *Computational Materials Science* **208**, 111330 (2022) · 접수 2021-12-27 / 수정 2022-02-16 / 수락 2022-03-01 / 온라인 2022-03-17 · **© 2022 Elsevier B.V. All rights reserved (⛔ OA 아님)** · 본문 **9 pp** · **SI 7 pp** · Fig **6 + S1–S6** · Table **1** · refs **58**
 > **지원**: US NSF OAC-1835690 · NSF NRT-DESE D3EM (Grant 1545403) · US AFRL Minority Leaders Program 165852-19F5830-19-02-C1
 > **데이터·코드**: 🔴 **없다.** 원문 *Data availability*: *"The raw/processed data required to reproduce these findings **cannot be shared at this time** due to technical or time limitations."* → **코드 0 · 데이터 0 · 라이선스 없음** (§11-★7).
 
 > ✏ **의뢰문 서지 2건 정정** (표지 대조 완료)
 > ① *"X. Qian"* 은 **두 사람**이다 — **Xiaoning Qian**(ECE/CSE, 통계·베이지안 쪽, 3저자)과
->    **Xiaofeng Qian**(MSE/ECE, **마지막·교신**, `feng@tamu.edu`). 한 사람으로 합치면 안 된다.
+>    **Xiaofeng Qian**(MSE/ECE, **마지막·교신**). 한 사람으로 합치면 안 된다.
 > ② *"…, R. Arróyave 외"* → Arróyave 는 **4저자**이고 **마지막 저자는 Xiaofeng Qian**.
 >    교신은 **둘 다**(Arróyave + Xiaofeng Qian). 저자 총 **5명**, 전원 Texas A&M 단일기관.
 > ③ 저널·연도(*Comput. Mater. Sci.* 2022)는 **맞다**. 권·논문번호는 **208, 111330**.

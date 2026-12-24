@@ -14,7 +14,7 @@
 > methods: —  (목록 기법 해당 없음. 평균장 (MFA) 해석식 [ref 8 의 식] · 2D 무작위 선분 망 몬테카를로 ('memory' 모형) · 망 전도도 시뮬레이션 (풀이 방식은 원문에 없음))
 > 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 없음)
 
-> **저자**: Yuri Yu. Tarasevich\* · Andrei V. Eserkepov — Laboratory of Mathematical Modeling, Astrakhan Tatishchev State University, Astrakhan, Russia [인쇄 p.1]. 교신 = Y. Yu. Tarasevich (tarasevich@asu-edu.ru · p.1 각주). 실행 목록의 '저자 [미확인]' 은 원문 p.1 로 확인했다.
+> **저자**: Yuri Yu. Tarasevich\* · Andrei V. Eserkepov — Laboratory of Mathematical Modeling, Astrakhan Tatishchev State University, Astrakhan, Russia [인쇄 p.1]. 교신 = Y. Yu. Tarasevich (p.1 각주). 실행 목록의 '저자 [미확인]' 은 원문 p.1 로 확인했다.
 > 접수 2026-02-03 · 최종 수락 2026-03-04 · 온라인 2026-03-18 · March 2026 호 [인쇄 p.1]. Copyright © 2026 EPLA. 원문 저작권 표기는 "All rights, including for text and data mining, AI training, and similar technologies, are reserved." (p.1) 이다 — 랩 내부 정리용으로만 쓴다.
 > 자금 표기: 원문에 없음. 데이터: "All data that support the findings of this study are included within the article (and any supplementary files)." (p.5). 감사: "YuYuT thanks Avik Chatterjee for pointing out ref. [14] and Irina Vodolazskaya for careful reading of the manuscript and discussions." (p.5).
 > Jeff Sakamoto 는 저자가 아니다 (참고문헌에도 없다).

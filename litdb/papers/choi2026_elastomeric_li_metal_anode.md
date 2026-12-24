@@ -20,13 +20,13 @@ Architecture", *Advanced Energy Materials* (2026), DOI 10.1002/aenm.71104, **202
 §Sungha Choi·Donghyeon Nam·Geon Choi 동등기여.
 
 **소속:** (1) Dept. of Chemical & Biological Engineering, **고려대(Korea Univ)** — 제1저자 S. Choi / 교신
-J. Cho(jinhan71@korea.ac.kr); (2) Woodruff School of Mechanical Eng., **Georgia Tech** — D. Nam;
+J. Cho; (2) Woodruff School of Mechanical Eng., **Georgia Tech** — D. Nam;
 (3) KU-KIST Graduate School of Converging Science & Technology, **고려대** — 교신 S. Back; (4) Dept. of
 Mechanical Eng., **서울대(SNU)** — S. Paik; (5) Materials Science & Engineering, **Northwestern Univ** —
 Y. Song; (6) Dept. of Chemical & Biomolecular Engineering, **연세대(Yonsei)** — S. Choi, J. Lim, **Y. M. Lee**;
 (7) Soft Hybrid Materials Research Center, **KIST**; (8) Gachon Univ; (9) Kwangwoon Univ; (10/11) Ajou Univ;
 (12) Institute for Multiscale Matter and Systems(IMMS), **이화여대(Ewha)** — S. Back; (13) Energy &
-Environmental Tech., Materials Research Institute, **DGIST** — 교신 Y. Ko(yongmin.ko@dgist.ac.kr).
+Environmental Tech., Materials Research Institute, **DGIST** — 교신 Y. Ko.
 
 ★★ **LEAD = Jinhan Cho(고려대) + Yongmin Ko(DGIST) + Seoin Back(고려대/이화여대 — DFT).** **Yong Min
 Lee(연세대 DTBL)는 공저자**(주도 아님) — DTBL 핵심 #266/#285/#286과 달리 협업·주변부. 이 논문은

@@ -24,7 +24,7 @@ Lee; (3) School of Chemical & Biological Engineering, **서울대(SNU)** — 교
 Battery Engineering, **연세대**; (5) Energy Materials Research Center, **POSCO Future M**(Sejong); (6)
 School of Resource & Environmental Sciences, **우한대(Wuhan, China)** — Chaoji Chen; (7) School of
 Mathematics & Computing(Computational Science & Engineering), **연세대**. 교신
-wblee@snu.ac.kr; syleek@yonsei.ac.kr.
+[메일 생략].
 
 ★★ **LEAD = Sang-Young Lee(연세대) + Won Bo Lee(서울대 — 분자모델/DFT) + UNIST(제1저자).** **Yong Min
 Lee는 공저자**(연세대 Battery Eng.), DTBL 주도 논문이 아님 — #266/#285/#286(DTBL 핵심)보다 **협업·주변부**.

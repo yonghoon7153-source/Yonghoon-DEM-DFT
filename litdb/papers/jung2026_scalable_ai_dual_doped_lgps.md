@@ -67,7 +67,7 @@ LGPS(Li₁₀GeP₂S₁₂) 에 **40종 도펀트 × 4개 자리(Li/Ge/P/S) × �
 |---|---|
 | **저자** | **Yerim Jung**ᵃ, **Jiwon Sun**ᵃ·ᵇ, **Juo Kim**ᶜ, **Woojin Shin**ᶜ, **Kyoungmin Min**\*ᶜ |
 | **소속** | ᵃ **숭실대(Soongsil Univ.) 기계공학부** (서울 상도로 369) · ᵇ **Northwestern Univ.** MSE (Evanston, IL) · ᶜ **연세대(Yonsei Univ.) 기계공학부** (서울 연세로 50) |
-| **교신** | Kyoungmin Min — `kmin.min@yonsei.ac.kr` |
+| **교신** | Kyoungmin Min |
 | **저널/권호** | ***eTransportation* 28 (2026) 100570**, Elsevier, ISSN 2590-1168 |
 | **DOI** | `10.1016/j.etran.2026.100570` |
 | **일정** | 접수 2025-09-12 / 개정 2026-02-06 / 수락 2026-02-23 / 온라인 2026-02-24 |

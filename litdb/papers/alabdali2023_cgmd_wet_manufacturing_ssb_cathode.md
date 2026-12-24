@@ -71,7 +71,7 @@ force field 를 맞춤; 밀도 sim 1.89 vs exp 1.90 g/cm³), **② 건조**(용�
 | 제목 | **Three-dimensional physical modeling of the wet manufacturing process of solid-state battery electrodes** |
 | 저자 | **Mohammed Alabdali**ᵃ, **Franco M. Zanotto**ᵃ·ᵇ, **Marc Duquesnoy**ᵃ·ᶜ, **Anna-Katharina Hatz**ᵈ, **Duancheng Ma**ᵈ, **Jérémie Auvergniot**ᵈ, **Virginie Viallet**ᵃ·ᵇ, **Vincent Seznec**ᵃ·ᵇ·ᶜ, **Alejandro A. Franco**ᵃ·ᵇ·ᶜ·ᵉ·\* |
 | 소속 | ᵃ **LRCS**(Laboratoire de Réactivité et Chimie des Solides), Université de Picardie Jules Verne, UMR CNRS 7314, Amiens · ᵇ **RS2E** FR CNRS 3459 · ᶜ **ALISTORE-ERI** FR CNRS 3104 · ᵈ **Umicore**, 31 rue Marais, 1000 Brussels · ᵉ **Institut Universitaire de France**, Paris |
-| 교신 | **Alejandro A. Franco** (alejandro.franco@u-picardie.fr) |
+| 교신 | **Alejandro A. Franco** |
 | 저널/년 | **Journal of Power Sources 580 (2023) 233427** · Received 19 Apr 2023 · revised 13 Jul 2023 · accepted 16 Jul 2023 · online 26 Jul 2023 |
 | DOI | **10.1016/j.jpowsour.2023.233427** · 0378-7753 / **© 2023 Elsevier B.V. All rights reserved** (⚠ **open access 아님**) |
 | Elsevier PII | **S0378775323008030** |

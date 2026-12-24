@@ -16,7 +16,7 @@
 > elements: S, O, C, H, Li, Ni, Mn, F, P, B
 > methods: DFT, MD, XPS
 
-> **저자**: **Jinlong Sun** · Shinuo Kang · Xiaobing Lou · Ming Shen · **Bingwen Hu\*** — 전원 **华东师范大学 East China Normal Univ.** 물리학원 (나노포토닉스·첨단기기 공정연구센터(교육부) · 상하이 자기공명 중점실험실 · 의학 자기공명·분자영상 연구소). 교신 `bwhu@phy.ecnu.edu.cn` · 접수 **2026-07-27** / 수정 2026-09-04 / 수락 **2026-09-09** · 자금: 국가중점R&D 2024YFE0115300 · NSFC 22272055·22202071·22172049 · ECNU 다기능 혁신플랫폼(004 · EPR) · ⚠ **이해상충 선언: 관련 특허 출원 중 (CN 202511332793.1)**.
+> **저자**: **Jinlong Sun** · Shinuo Kang · Xiaobing Lou · Ming Shen · **Bingwen Hu\*** — 전원 **华东师范大学 East China Normal Univ.** 물리학원 (나노포토닉스·첨단기기 공정연구센터(교육부) · 상하이 자기공명 중점실험실 · 의학 자기공명·분자영상 연구소). 교신 [메일 생략] · 접수 **2026-07-27** / 수정 2026-09-04 / 수락 **2026-09-09** · 자금: 국가중점R&D 2024YFE0115300 · NSFC 22272055·22202071·22172049 · ECNU 다기능 혁신플랫폼(004 · EPR) · ⚠ **이해상충 선언: 관련 특허 출원 중 (CN 202511332793.1)**.
 >
 > **계보**: 같은 그룹의 "relative-high concentration electrolyte" 편(Fan · **Sun** · Ma · Chen · Lou · Hu, *JPCL* 2026, 17(5), 1534–1540 — ref 27, Li 금속 · 확산 NMR·EPR 영상) 위에 올린 응용편이다 (이 편 1저자가 그 편 공저자). 자기공명(NMR·EPR) 그룹이라 용매화를 NMR 로 본다. ML 은 이 그룹의 첫 시도로 보인다(본문에 자체 선행 ML 인용 없음).
 >

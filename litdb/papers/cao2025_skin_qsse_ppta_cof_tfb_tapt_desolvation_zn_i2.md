@@ -48,7 +48,7 @@ TFB-TAPT 트리아진 COF 나노층 (≈150 nm) 을 PPTA (아라미드 나노섬
 | 항목 | 내용 |
 |---|---|
 | 저자 | Shaochong Cao · Aiwen Zhang · Huayi Fang · Bingjian Feng · Yongshuai Liu · Pengshu Yi · Shan He · Zhouhong Ren · Longli Ma · Wenyi Lu · Mingxin Ye · Jianfeng Shen\* [인쇄 p.1] |
-| 소속 | Fudan University (Institute of Special Materials and Technology · Department of Materials Science) · Kobe University (Zhang) · Nankai University (Fang · Feng). 교신 jfshen@fudan.edu.cn [인쇄 p.1] |
+| 소속 | Fudan University (Institute of Special Materials and Technology · Department of Materials Science) · Kobe University (Zhang) · Nankai University (Fang · Feng). 교신 [메일 생략] [인쇄 p.1] |
 | 서지 | *Energy Environ. Sci.* **18**, 3395–3406 (2025). DOI `10.1039/d4ee05527f`. 접수 2024-11-23 · 수락 2025-02-26 · 온라인 2025-02-27 · CC BY-NC 4.0 [인쇄 p.1] |
 | 요청 DOI 대조 | 요청 목록 `10.1039/D4EE05527F` 와 같다 (대소문자만 다름) — 올바른 논문 |
 | ESI | 51 쪽: 방법 1.1–1.5 (p.5–9) · 그림 S1–S38 (p.10–47) · 표 S1–S2 (p.48–50) · 참고문헌 1–29 (p.51). 목차 (p.2–4) 의 항목이 모두 실물로 있다 — **누락 없음** |

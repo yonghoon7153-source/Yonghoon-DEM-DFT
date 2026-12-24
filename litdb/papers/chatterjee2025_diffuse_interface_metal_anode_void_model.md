@@ -15,7 +15,7 @@
 >
 > **사전 공개판**: arXiv 2412.17147 (메인 세션이 준 정보 — 이 PDF 에는 표기 없음). 이 digest 는 JES 출판본 기준이다. SI 의 절 참조 (*"Section 4.1.1"* · *"Section 2.3"* 등) 는 번호 없는 JES 판과 안 맞는 옛 번호가 남은 것이다.
 >
-> **코드**: 공개 저장소 `souravmat-git/MOOSE-BatModelling` (README · `src/` · `include/` · 예제 입력 `single_void/` · `multiple_voids/` · `perfect/`). 이 digest 는 커밋 **`3e44674`** (2025-05-14, *"Update Na_stripping_void_lowGB_CC.i"* · 얕은 클론이라 이력은 이 한 커밋뿐) 을 읽었다. 로컬 읽기 전용 사본 `/home/user/souravmat-git/moose-batmodelling` (litdb 밖 · 복사 안 함). 아래 `파일:줄` 은 그 사본 기준이다.
+> **코드**: 공개 저장소 `souravmat-git/MOOSE-BatModelling` (README · `src/` · `include/` · 예제 입력 `single_void/` · `multiple_voids/` · `perfect/`). 이 digest 는 커밋 **`3e44674`** (2025-05-14, *"Update Na_stripping_void_lowGB_CC.i"* · 얕은 클론이라 이력은 이 한 커밋뿐) 을 읽었다. 로컬 읽기 전용 사본 (litdb 밖 · 복사 안 함). 아래 `파일:줄` 은 그 사본 기준이다.
 >
 > ⚠ **slug 의 `li_anode` 는 이름일 뿐이다** — 논문이 실제로 푼 계는 **Na 금속 | Na-β″-alumina (NBA)** 이고 Li 는 한 번도 계산하지 않았다 (결론의 *"equally applicable for simulating electrode and/or void evolution … in Li-metal SSBs"* 는 주장뿐). slug 는 메인 세션이 정한 고정값이라 그대로 둔다.
 >
@@ -316,7 +316,7 @@ Eq. 1 (Ω_ed):
 
 ## 5. 코드 저장소 대조 ★ — 예제 입력의 매개변수 · 논문과 다른 점 · 점착을 넣을 자리
 
-> 저장소 `souravmat-git/MOOSE-BatModelling` @ `3e44674` · 경로는 저장소 루트 기준 (로컬 사본 `/home/user/souravmat-git/moose-batmodelling/`).
+> 저장소 `souravmat-git/MOOSE-BatModelling` @ `3e44674` · 경로는 저장소 루트 기준 (로컬 사본).
 > 입력은 전부 **0.5 mA cm⁻² (5 A m⁻²) 박리** 뿐이다 — 도금 · 순환 · 전류 스윕 · 쌍결정/삼결정 · 공극 2 개 · 계면 폭 스윕 입력은 **없다** (§5c-③).
 
 ### 5a. 저장소 구성 (파일 25 개)

@@ -21,7 +21,7 @@ Challenges"). 접수 2026-04-04, 수정 2026-05-29, 게재확정 2026-06-10, onl
 **소속:** Yonsei University — (a) Dept. of Battery Engineering, (b) Dept. of Chemical & Biomolecular
 Engineering(Seoul 03722) + (c) ActRO Corporation New Business Development Team 1(Yongin-si 16954).
 = 이용민 **Digital Twin Battery Lab (DTBL)**. †Jihwan Oh, Seungyeop Choi 동등기여. 교신
-yongmin@yonsei.ac.kr. **이해상충 없음.** 지원: KIAT/MOTIE(RS-2024-00420590, HRD Program for
+[메일 생략]. **이해상충 없음.** 지원: KIAT/MOTIE(RS-2024-00420590, HRD Program for
 Industrial Innovation).
 
 **소재계:** ★ **SiOx(0<x<2, Daejoo Electronic Materials) 음극 활물질**에 **CVD 아세틸렌(C₂H₂)

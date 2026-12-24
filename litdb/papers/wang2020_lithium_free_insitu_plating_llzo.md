@@ -12,7 +12,7 @@
 > elements: Li, La, Zr, Ta, O, Cu, Ni
 > methods: adhesion
 
-> **저자**: Michael J. Wang¹, Eric Carmona², Arushi Gupta³, Paul Albertus², **Jeff Sakamoto**¹²⁴\* (교신 · jeffsaka@umich.edu) — ¹Univ. of Michigan MSE · ²Univ. of Maryland Chem. & Biomol. Eng. · ³Univ. of Michigan Macromolecular Sci. & Eng. · ⁴Univ. of Michigan ME (소속 번호는 PDF 1 쪽 그대로)
+> **저자**: Michael J. Wang¹, Eric Carmona², Arushi Gupta³, Paul Albertus², **Jeff Sakamoto**¹²⁴\* (교신) — ¹Univ. of Michigan MSE · ²Univ. of Maryland Chem. & Biomol. Eng. · ³Univ. of Michigan Macromolecular Sci. & Eng. · ⁴Univ. of Michigan ME (소속 번호는 PDF 1 쪽 그대로)
 > 투고 2020-03-20 · 수리 2020-09-22 · 온라인 2020-10-15 · **OA CC BY 4.0** · 자금 ARPA-E DE-AR0000653 · 이해상충: J.S. = Zakuro, Inc. 창업자 · 역할: M.J.W. 실험 · A.G. 고분자 복합양극 · **E.C. · P.A. 핵생성 이론·모형** · P.A. · J.S. 지도
 > 계보: Neudecker 2000 (LiPON 박막 'Li-free' 원전, ref 15) → Motoyama 2015 (CC/LiPON 핵생성·성장 모형, ref 20) · Krauskopf 2019 (LLZO 위 Li 성장 동역학, ref 19) · Lee 2020 *Nat. Energy* (Ag–C 층, ref 23) → **본 논문** (LLZO 에서 인터레이어 없이 'Li-free') → 같은 그룹 후속 `lee2022_thin_insitu_li_void_rewetting_llzo` (얇은 in situ Li 의 공극·재젖음 · 같은 배치에서 정리됨).
 

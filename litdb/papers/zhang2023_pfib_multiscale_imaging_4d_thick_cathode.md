@@ -60,7 +60,7 @@
 | **소속** | ¹ Dept. of NanoEngineering, **UC San Diego** · ² **LRCS (Laboratoire de Réactivité et Chimie des Solides), UMR CNRS 7314, Université de Picardie Jules Verne, Amiens** · ³ RS2E (FR CNRS 3459) · ⁴ **Thermo Fisher Scientific**, Hillsboro OR · ⁵ ALISTORE-ERI · ⁶ Institut Universitaire de France · ⁷ Pritzker School of Molecular Engineering, **University of Chicago** |
 | **저널/년** | ***Joule* 7, 201–220 (2023-01-18)**; 접수 2022-10-03 · 개정 2022-10-23 · 채택 2022-11-30 · 온라인 2022-12-22. © 2022 Elsevier Inc. |
 | **DOI / PII** | `10.1016/j.joule.2022.12.001` / **S2542435122005724** ✔ (사용자 제시 PII 와 일치 — *Joule* 확정) |
-| **교신** | alejandro.franco@u-picardie.fr (A.A.F.) · shirleymeng@uchicago.edu (Y.S.M., lead contact) |
+| **교신** | A.A.F. · Y.S.M., lead contact |
 | **소재계** | **AM = NMC811** LiNi₀.₈Mn₀.₁Co₀.₁O₂ (Battery500 Consortium 제공 상용 라미네이트) **95 wt%** + 도전카본 **2.5 wt%** + 바인더 **2.5 wt%** (F-mapping 상 불소계 = PVDF 계열) · **전해액 1 M LiPF₆ EC:EMC + 2 wt% VC** · 대극 Li 금속 · **후반 데모: LNMO** LiNi₀.₅Mn₁.₅O₄ (Haldor Topsoe) **93 : PTFE 2 : VGCF 5 wt%** (건식) vs 동일 조성 슬러리, 대극 흑연(NIMTE) |
 | **연구유형** | **exp(다중스케일 이미징 주도) + 모델(보조)**. 이미징 3종 + 전기화학 2종 + 모델 3종(4D Newman FEM · LBM 침윤 · flow-tortuosity) |
 | **자금** | US DOE EERE + TARDEC **DE-EE0008442** (UCSD: 전극제작·전기화학·(S)TEM) · UCSD↔**Thermo Fisher** 협약(PFIB) · UCSD↔**Chemours** 협약(건식 LNMO) · **ERC ARTISTIC 772873** (A.A.F., M.C., A.S.) · IUF |

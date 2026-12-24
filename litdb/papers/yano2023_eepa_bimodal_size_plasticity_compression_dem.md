@@ -84,7 +84,7 @@ EEPA 접촉 법칙 (n 1.5 · 상수 점착 f₀ = JKR γ 0.1 J/m² 의 0 겹침 
 
 | 저자 | 저널/년 | DOI | 소재 | 연구유형 |
 |---|---|---|---|---|
-| **Takeru Yano** · **Shuji Ohsaki\*** (교신 · shuji.ohsaki@omu.ac.jp) · Hideya Nakamura · Satoru Watano — Department of Chemical Engineering, Osaka Metropolitan University (Sakai, Osaka 599-8531) | **Advanced Powder Technology 34 (2023) 104245** · Original Research Paper · 접수 2023-06-16 · 수정 2023-10-05 · 승인 2023-10-14 · 온라인 2023-10-19 | 10.1016/j.apt.2023.104245 | **NCM111 (LiNi₁/₃Co₁/₃Mn₁/₃O₂) 물성의 가상 구** (*"The powder properties were assumed to be those of … (NCM) used in all-solid-state lithium-ion batteries"*) · λp 값만 NCM (0.38) · Li₃PS₄ (0.7) 문헌에서 | DEM (EDEM 2019 · EEPA · GPU) · 실험 없음 |
+| **Takeru Yano** · **Shuji Ohsaki\*** (교신) · Hideya Nakamura · Satoru Watano — Department of Chemical Engineering, Osaka Metropolitan University (Sakai, Osaka 599-8531) | **Advanced Powder Technology 34 (2023) 104245** · Original Research Paper · 접수 2023-06-16 · 수정 2023-10-05 · 승인 2023-10-14 · 온라인 2023-10-19 | 10.1016/j.apt.2023.104245 | **NCM111 (LiNi₁/₃Co₁/₃Mn₁/₃O₂) 물성의 가상 구** (*"The powder properties were assumed to be those of … (NCM) used in all-solid-state lithium-ion batteries"*) · λp 값만 NCM (0.38) · Li₃PS₄ (0.7) 문헌에서 | DEM (EDEM 2019 · EEPA · GPU) · 실험 없음 |
 
 - **키워드 (p.1)**: Discrete element method · Elastoplastic compression · Two-component mixture · Packing structure · Contact area.
 - **동기 (p.1–2)**: 분말 압축 = 충전 · 압축 · 제하 [6] · 배출 [7] · 이원 혼합의 최적 비가 고밀 충전을 준다 [8] · 점착이 공극을 바꾼다 [9] · 압축 중 재배열 [12] · 탄성 · 소성 변형 [13, 14] · 취성 파쇄 [15] 가 동시에 일어난다 [16] · 벌크 압축 특성 ↔ 성형체 특성 연구는 있으나 *"the analysis of microscopic behavior of plastic deformation is totally insufficient. The effects of cohesiveness and plasticity on powder compression still need to be clarified owing to the interactions among multiple factors."* (p.2) · JKR [27] · 같은 저자의 앞 연구 [28] (점착이 작은 입자 응집으로 접촉 수를 바꾼다) · Thornton–Ning [30] · He et al. [31] (Hertz + Thornton–Ning 로 형상 효과) · EEPA (Thakur [32]) · Zhang [33] (LIB 전극 압연 EEPA DEM ↔ 실험) 를 든 뒤 *"Most previous studies using the elasto-plastic models are case studies for individual actual powders, and the parametric discussion of particle plasticity still needs to be solved."* (p.2).
@@ -566,7 +566,7 @@ EEPA 접촉 법칙 (n 1.5 · 상수 점착 f₀ = JKR γ 0.1 J/m² 의 0 겹침 
 - 접촉 면적 합 (그림 10) 의 영역 — 층 전체로 보인다 (§3d).
 
 ## 원문 대조 기록 (이 카드 작성 중 직접 확인한 것 · 2026-11-12)
-- 서지: PDF 첫 쪽 *"Advanced Powder Technology 34 (2023) 104245"* · DOI *10.1016/j.apt.2023.104245* · 저자 *"Takeru Yano, Shuji Ohsaki ⇑, Hideya Nakamura, Satoru Watano"* · 교신 *shuji.ohsaki@omu.ac.jp* · 접수 · 수정 · 승인 · 온라인 날짜 — 후보 표 · 지시서 서지와 **같다** (후보 표는 제목을 '…' 로 줄임).
+- 서지: PDF 첫 쪽 *"Advanced Powder Technology 34 (2023) 104245"* · DOI *10.1016/j.apt.2023.104245* · 저자 *"Takeru Yano, Shuji Ohsaki ⇑, Hideya Nakamura, Satoru Watano"* · 교신 *[메일 생략]* · 접수 · 수정 · 승인 · 온라인 날짜 — 후보 표 · 지시서 서지와 **같다** (후보 표는 제목을 '…' 로 줄임).
 - 식 24 + SI 4 를 크롭에서 다시 읽고 §4a · §4b 에 옮김 · 식 (S4) 를 (S1) · (S3) 에서 다시 유도해 확인 · 표 2 f₀ 세 값 검산.
 - 표 1 · 2 · S1 · S2 = 텍스트 층 + 크롭 대조 (표 2 의 f₀ 음의 부호는 크롭에서 확인 — 텍스트 층은 기호가 깨짐).
 - 벡터 판독 자기 일관: 그림 9 → 그림 8 수 평균 (±1.9 %) · 그림 11b × 큰 입자 수 = 그림 10 큰–작은 (1–11 %) · 그림 10 세 종류 합 ↔ 총 (0.9–3.8 %) · 그림 S7 Ee ↔ 그림 6a (+1 – +11 %) · 그림 S7 (b) 유지 하강 ↔ 그림 5b 수직 하강 (같은 압력) · 그림 1 Hertz 검산 (0.0697 N) · 그림 S2 Hertz 검산 (5.645 N) · 그림 6a 비 ↔ 그림 6b (±3 %).

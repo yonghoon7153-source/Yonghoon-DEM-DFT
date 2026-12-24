@@ -6,7 +6,7 @@
 
 # Atomistic insights into the chemical stability and ionic transport at Li-metal/Li-argyrodite interfaces — Baer, Shantsila, Figiel & Karasulu (*J. Mater. Chem. A* **2026**, 14, 20245–20260)
 
-> slug `baer2026_li_metal_argyrodite_interface_stability_transport` · DOI `10.1039/D6TA00922K` · type `DFT (VASP-PBE · vdW 없음) + AIMD + MLIP-MD (계면별 미세조정 MACE · LAMMPS NPT 5–10 ns · 2220–2596 원자) · 실험 0` · PDF `litdb/inbox/baer2026_li_argyrodite_interface_main.pdf` (본문 16 pp = 저널 쪽 20245–20260) + `litdb/inbox/baer2026_li_argyrodite_interface_SI.pdf` (SI 18 pp · `Fig. S1`–`S29` · `Table S1`–`S2`) · 저장소 `github.com/bkarasulu/li-argyrodite-interface` @`3f67da9` (로컬 `/home/user/bkarasulu/li-argyrodite-interface` · 읽기만) · digested `2026-11-24` · status ✅ · 태그 **[외부]**
+> slug `baer2026_li_metal_argyrodite_interface_stability_transport` · DOI `10.1039/D6TA00922K` · type `DFT (VASP-PBE · vdW 없음) + AIMD + MLIP-MD (계면별 미세조정 MACE · LAMMPS NPT 5–10 ns · 2220–2596 원자) · 실험 0` · PDF `litdb/inbox/baer2026_li_argyrodite_interface_main.pdf` (본문 16 pp = 저널 쪽 20245–20260) + `litdb/inbox/baer2026_li_argyrodite_interface_SI.pdf` (SI 18 pp · `Fig. S1`–`S29` · `Table S1`–`S2`) · 저장소 `github.com/bkarasulu/li-argyrodite-interface` @`3f67da9` (로컬 사본 · 읽기만) · digested `2026-11-24` · status ✅ · 태그 **[외부]**
 > elements: Li, P, S, Cl
 > methods: DFT, AIMD, MD, MLIP
 

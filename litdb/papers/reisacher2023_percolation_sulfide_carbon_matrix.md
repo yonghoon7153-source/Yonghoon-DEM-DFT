@@ -78,7 +78,7 @@
 | 항목 | 값 |
 |---|---|
 | 저자 | **Elias Reisacher\*, Pinar Kaya, Volker Knoblauch** |
-| 소속 | **Materials Research Institute Aalen (IMFAA), Aalen University of Applied Sciences**, Beethovenstraße 1, 73430 Aalen, Germany (corr. elias.reisacher@hs-aalen.de) |
+| 소속 | **Materials Research Institute Aalen (IMFAA), Aalen University of Applied Sciences**, Beethovenstraße 1, 73430 Aalen, Germany (corr.) |
 | 저널/년 | **Batteries 2023, 9(12), 595** (MDPI) |
 | DOI | **10.3390/batteries9120595** (Received 2023-11-09, revised 2023-12-09, accepted 2023-12-13, published 2023-12-15) |
 | 라이선스 | **OPEN ACCESS (CC BY 4.0)** |

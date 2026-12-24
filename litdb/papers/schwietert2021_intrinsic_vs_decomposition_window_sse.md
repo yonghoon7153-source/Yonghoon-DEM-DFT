@@ -11,7 +11,7 @@
 > elements: Li, P, S, Cl, Br, Ge, B, H, Y, O, N, La, Zr, Ti, Al
 > methods: DFT, AIMD, DOS, ESW
 
-> **저자**: **Tammo K. Schwietert**, **Alexandros Vasileiadis**, **Marnix Wagemaker\*** (m.wagemaker@tudelft.nl, ORCID 0000-0003-3851-1044)
+> **저자**: **Tammo K. Schwietert**, **Alexandros Vasileiadis**, **Marnix Wagemaker\*** (ORCID 0000-0003-3851-1044)
 > 전원 **TU Delft**, Storage of Electrochemical Energy, Department of Radiation Science and Technology, Faculty of Applied Sciences, Mekelweg 15, 2929JB Delft, NL
 > 접수 **2021-05-22** · 게재 **2021-08-16** · ***JACS Au* 1(9), 1488–1496** · © 2021 The Authors, ACS (**오픈액세스**)
 > 지원: NWO **VICI 16122** · eScience Centre + NWO 공동 CSER/eScience Energy **680.91.087** (= `[Schw20]` 과 동일 과제)

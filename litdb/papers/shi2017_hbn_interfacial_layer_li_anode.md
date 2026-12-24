@@ -1,7 +1,7 @@
 # First-Principles Investigations of the Working Mechanism of 2D h-BN as an Interfacial Layer for the Anode of Lithium Metal Batteries — Shi et al. (ACS Appl. Mater. Interfaces 2017)
 
 > slug `shi2017_hbn_interfacial_layer_li_anode` · DOI `10.1021/acsami.6b14560` · type `DFT (순수 first-principles)` · PDF `82ea256b/bd05d979-firstprinciples…2dhbn…anode…lithium.pdf` · digested `2026-07-20` · status ✅
-> **저자**: Le Shi, Ao Xu, **Tianshou Zhao\*** (metzhao@ust.hk) · Dept. of Mechanical & Aerospace Engineering, **HKUST** (홍콩과기대), Clear Water Bay, Kowloon, Hong Kong · *ACS Appl. Mater. Interfaces* **2017, 9, 1987–1994** · Received 2016-11-14 / Published 2016-12-22 · 지원 RGC HK Project 16213414
+> **저자**: Le Shi, Ao Xu, **Tianshou Zhao\*** · Dept. of Mechanical & Aerospace Engineering, **HKUST** (홍콩과기대), Clear Water Bay, Kowloon, Hong Kong · *ACS Appl. Mater. Interfaces* **2017, 9, 1987–1994** · Received 2016-11-14 / Published 2016-12-22 · 지원 RGC HK Project 16213414
 > ⚠ **비-argyrodite·신규 프로젝트(h-BN@VGCF / Li-metal anode / ORCA)의 DFT 방법론 핵심 레퍼런스**. 우리 LPSCl 캠페인 물성(comp1/modelc)과 **직접 수치 비교 대상 아님** — §7 참조.
 
 

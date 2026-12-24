@@ -309,7 +309,7 @@ SI p.11 의 단계 Li₂Sₓ* → ¼S₈ + Li₂Sₓ₋₂* 는 Li 를 더하지
 | SI 식 1 · 2 · 3 · 4 · 5–8 · 9 · 10 · 11 | `eq_1_randles_sevcik.png` · `eq_2_gitt_rinternal.png` · `eq_3_warburg_zre.png` · `eq_4_warburg_diffusion.png` · `eq_5_8_bft_sh_nucleation.png` · `eq_9_formation_energy.png` · `eq_10_binding_energy.png` · `eq_11_gibbs.png` | 원해상도 |
 | 근거 문단 7 (2026-12-20 보탬 1) | `txt_p1_si_xrd_ups_instruments.png` (SI p.1 · XRD Cu Kα 1.5406 Å · XPS Al Kα · UPS He I 21.2 eV · 끝 줄까지 잘림 없음 확인) · `txt_p10_si_dft_methods.png` · `txt_p11_si_steps_neb.png` · `txt_p3_si_pyrolysis_interlayer.png` (p.4 로 이어짐) · `txt_p5_si_pouch.png` · `txt_p5_main_co2n_con_exclusion.png` · `txt_p7_main_rietveld.png` | 원해상도 |
 
-모음 그림 (검토용): `kim2026_ligand_modified_zif_n_interstitial_co_nc_lis_sheet_1.png` · `_sheet_2.png` (81 장 · 저장소 밖 · `/mnt/project-files/litdb_sheets/`).
+모음 그림 (검토용): `kim2026_ligand_modified_zif_n_interstitial_co_nc_lis_sheet_1.png` · `_sheet_2.png` (81 장 · 저장소 밖).
 
 ---
 

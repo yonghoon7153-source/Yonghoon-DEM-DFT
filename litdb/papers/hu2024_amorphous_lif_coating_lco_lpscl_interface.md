@@ -12,7 +12,7 @@
 > elements: Li, F, Co, O, P, S, Cl
 > methods: DFT, AIMD, MD, MLIP
 
-> **저자**: **Taiping Hu**(北京大 재료+AISI), Linhan Xu(遼寧材料실험실), Fuzhi Dai(AISI+DP Technology), Guobing Zhou(江西사범대), Fangjia Fu(北京大 수학+AISI), Xiaoxu Wang(AISI+DP Technology), Linsen Li(상하이교통대), Xinping Ai(武漢大), **Shenzhen Xu\***(北京大 재료·xushenzhen@pku.edu.cn)
+> **저자**: **Taiping Hu**(北京大 재료+AISI), Linhan Xu(遼寧材料실험실), Fuzhi Dai(AISI+DP Technology), Guobing Zhou(江西사범대), Fangjia Fu(北京大 수학+AISI), Xiaoxu Wang(AISI+DP Technology), Linsen Li(상하이교통대), Xinping Ai(武漢大), **Shenzhen Xu\***(北京大 재료)
 > 접수 2024-02-19 / 수정 2024-04-08 / 온라인 2024-04-21 · 중국 과기부 2021YFB3800303 + NSFC 52273223 + **DP Technology 2021110016001141** · 계산자원 = **Bohrium Cloud (DP Technology)**
 > ⚠ **이해관계**: DeePMD·DPGEN·Bohrium 을 만든 회사(DP Technology)가 자금·자원·저자를 모두 댔다. 저자들은 conflict of interest 없음을 선언했다. 방법 선택(DP vs 다른 MLIP)에 대조군이 0인 것을 이 맥락에서 읽는다.
 

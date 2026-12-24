@@ -35,7 +35,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 저자 | **William Zunker, Ken Kamrin\*** (MIT, Dept. of Mechanical Engineering, 77 Massachusetts Ave, Cambridge MA) · 교신 `kkamrin@mit.edu` |
+| 저자 | **William Zunker, Ken Kamrin\*** (MIT, Dept. of Mechanical Engineering, 77 Massachusetts Ave, Cambridge MA) · 교신 [메일 생략] |
 | 저널 | **J. Mech. Phys. Solids 183 (2024) 105492** (42 pp incl. Appendix A–F) |
 | DOI | **10.1016/j.jmps.2023.105492** |
 | 이력 | 접수 2023-09-15 · 수정 2023-11-05 · 채택 2023-11-06 · 온라인 2023-11-17 |

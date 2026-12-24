@@ -21,7 +21,7 @@
 > 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF · SI 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 = 배치 README)
 
 > **저자**: Chensheng Xu (1, 교신) · Wolfgang Verestek (1) · Siegfried Schmauder (1). 소속 1 = Energy-, Process- and Bio-Engineering Faculty, University of Stuttgart, Stuttgart, Germany (p.1).
-> - 교신 = C. Xu (Pfaffenwaldring 9, 5. OG, Raum 5.214, 70569 Stuttgart · st153512@stud.uni-stuttgart.de · p.1).
+> - 교신 = C. Xu (Pfaffenwaldring 9, 5. OG, Raum 5.214, 70569 Stuttgart · p.1).
 > - ORCID: Xu 0000-0001-7330-7853 · Verestek 0000-0002-5155-0630 (p.14).
 > - 기여 (p.14): Xu = 착상 · 방법 · 소프트웨어 · 검증 · 분석 · 조사 · 자료 · 시각화 · 초고 · 수정. Verestek = 착상 · 방법 · 지도 · 수정. Schmauder = 착상 · 지도 · 과제 관리 · 연구비 · 수정. 이해충돌 없음.
 >

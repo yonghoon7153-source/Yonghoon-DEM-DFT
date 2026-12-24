@@ -14,7 +14,7 @@
 > elements: Li, P, S, Ge, O, N, Co, La, Zr, Ti, Al, Nb, Ta, Si
 > methods: DFT, ESW
 
-> **저자 (표지 그대로)**: **Yizhou Zhu**ᵃ, **Xingfeng He**ᵃ, **Yifei Mo**\*ᵃᵇ — ᵃ Univ. of Maryland, Materials Science and Engineering · ᵇ Univ. of Maryland Energy Research Center (College Park, MD). 교신 `yfmo@umd.edu`.
+> **저자 (표지 그대로)**: **Yizhou Zhu**ᵃ, **Xingfeng He**ᵃ, **Yifei Mo**\*ᵃᵇ — ᵃ Univ. of Maryland, Materials Science and Engineering · ᵇ Univ. of Maryland Energy Research Center (College Park, MD). 교신 [메일 생략].
 > 접수 2015-10-25 · 채택 2015-12-11 · 온라인 2015-12-11 · *J. Mater. Chem. A* 4권 9호 (2016-03-07) **표지 논문** (PDF 1 쪽이 표지 그림).
 > 자금: US DOE EERE **DE-EE0006860** · 계산 자원 UMD 슈퍼컴퓨팅 + XSEDE (NSF **TG-DMR130142**). 사사: Chunsheng Wang · Fudong Han (UMD) — 본문이 '실험과 일치' 의 근거로 드는 ref 12 (Han … **Zhu** … Wang, *Adv. Mater.* 2015) 의 저자들이다 (같은 그룹 · §18-10).
 > 🎤 **관련 발표**: 해당 없음 — `litdb/talks/lee2026_skku_mlip_materials_design.md` §99-10 인입 대기열 (대기열이 있는 talk 은 이것 하나) 을 확인했고 이 논문은 그 표에 없다.

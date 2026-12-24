@@ -18,7 +18,7 @@
 |---|---|
 | 저자 | **Giovanna Bucci**¹·², **Brandon Talamini**³·(now Sandia), **Ananya Renuka Balakrishna**¹, **Yet-Ming Chiang**¹, **W. Craig Carter**¹ |
 | 소속 | ¹ **MIT** Dept. Materials Science & Engineering · ² **Robert Bosch LLC**, Research and Technology Center, Sunnyvale CA · ³ **MIT** Dept. Mechanical Engineering (now **Sandia National Laboratories**, Livermore CA) |
-| 교신 | **bucci@mit.edu** (Giovanna Bucci) |
+| 교신 | Giovanna Bucci |
 | 저널/년 | **Physical Review Materials 2, 105407 (2018)** (Received 2018-07-05, revised 2018-09-10, published 2018-10-30) |
 | DOI | **10.1103/PhysRevMaterials.2.105407** |
 | Funding | **DOE Office of Science Grant DE-SC0002633** |
