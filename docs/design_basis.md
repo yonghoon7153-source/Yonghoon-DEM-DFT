@@ -1,7 +1,7 @@
 # 근거 지도 — 우리가 쓰는 값 · 방법 ↔ 우리 논문 서랍
 
 > 1저자 2026-12-24 *"앞으로의 작업물들이 그런 논문들의 레퍼런스 등으로 진행될 수 있게 하자"*.  계산을 설계할 때 여기서 시작한다 (쓰는 법 = 스킬 `litdb-first`).
-> 논문 가지 판 `fd7f11038` (2026-12-24 · 903 편).  숫자의 원문 줄 = `docs/design_basis_quotes.tsv` — 검사기 (규칙 P) 가 글자까지 견준다.  L = digest 줄 번호 (`python3 scripts/litdb_sync.py --line <이름> <줄>`).
+> 논문 가지 판 `fd7f11038` (2026-12-24 · 903 편).  자세한 표 = `docs/design_basis_detail/` (주제 다섯 · 카드 344 편).  숫자의 원문 줄 = `docs/design_basis_quotes.tsv` — 검사기 (규칙 P) 가 글자까지 견준다.  L = digest 줄 번호 (`python3 scripts/litdb_sync.py --line <이름> <줄>`).
 > **읽는 법**: 판정은 다섯 — 맞음 · 범위 안 · 다름 · 문헌끼리 갈림 · 근거 없음.  '근거 없음' 은 틀렸다는 뜻이 아니라 말해 주는 논문이 없다는 뜻이다.  '읽는 중' 은 아직 논문을 다 보지 않은 줄이다.
 > **표지**: [1.64] · [1.86] = 기공을 셀 때 쓴 전해질 밀도 (g/cm³).  누른 채 = 압력이 걸린 동안 · 뺀 뒤 = 압력을 놓은 뒤 다이 안 · 꺼낸 뒤 = 다이 밖.  [판독] = 그림에서 읽음 · [셈] = 우리 또는 카드가 셈함.
 
@@ -15,8 +15,8 @@
 | P4 | 전해질끼리 마찰 0.5 · 곁 팔 0 · 판은 미끄러움 | 황화물 알갱이의 마찰을 잰 논문이 우리 서랍에 없음 · 총설도 마찰과 점착을 '재기 어려워 가장 덜 알려진 변수' 로 꼽음 (`kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review` L188).  고른 값: 0.4, 0.2–0.6 훑음 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L45) · 0.5 (`so2021_dem_mold_pressure_assb_coldpress` L43 · `yano2026_se_psd_width_ionic_tortuosity_dem` L189) · 1.0 (`schneider2023_particle_size_pressure_transport` L103).  변형하는 알갱이에서 마찰 0 → 0.8 은 채움을 0.985 → 0.973 만 낮춤 (`cantor2020_compaction_model_highly_deformable_particles` L43 · 2D) | 항복이 마찰의 몫까지 떠안는다 | 근거 없음 — 마찰 0 팔과의 차이를 항복의 오차로 적는다 |
 | P5 | 전해질 진밀도 1.64 g/cm³ (랩 표준 · 1저자 10-14 "확정 안 함") | 결정 밀도 1.86 · 비중병 1.874 (`ohno2020_interlab_ionic_conductivity_argyrodite` L56, L61) · 1.87 (`schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite` L101) · 1.860 (`doux2020_stack_pressure_assb` L205).  1.64 는 출처 없이 '이론 밀도' 로 적힘 (`wang2024_hot_pressed_lpscl_pressure_invariant_conductivity` L27) · 1.64 보다 무거운 펠릿 1.75 (`larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity` L75) | 모형에는 밀도가 하나라 11.5 % 가 '진짜 빈 곳' 이 된다 — [1.86] 이면 실물의 빈 곳은 22 % 라 침대가 실물보다 촘촘하고 접촉 · 전도도가 크게 나온다 | 다름 — 보고마다 두 밀도를 함께 적고, 복합 전극으로 넘기기 전에 1저자가 어느 쪽으로 갈지 정한다 |
 | P6 | 1 µm 한 크기 1,690 알 · 10 × 10 µm · 세 벌 | 같은 규모의 앞선 계산 1,846 알 · 10 × 10 µm (`so2022_dem_contact_model_assb_compaction_sintering` L45, L47) · 더 큰 것 2–4.5 만 알 (`faka2026_particle_size_consolidation_strain_lpscl` L108 · `so2021_dem_mold_pressure_assb_coldpress` L45).  크기가 고르지 않으면 330 MPa 에서 4.94 ↔ 9.28 % (`cho2026_pore_network_homogeneity_powder_compacted_se_separator` L107) | 크기 분포의 몫 (4 %p) 이 표적 창 (3 %p) 보다 큰데 항복으로 들어간다 | 다름 — 같은 항복으로 크기 분포 침대를 하나 돌려 그 몫을 따로 적는다 (단계 ③ 뒤) |
-| P7 | 판 20–40 m/s · 300 MPa 유지 0.1–0.2 µs | 실험 유지 2 분 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator` L110) – 5 분 (`larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity` L58).  유지하는 동안 압입 깊이 350 → 500 nm (`var2026_sulfide_se_mechanical_properties_local_indentation_pellet` L140), 510 MPa 30 분 뒤에도 치밀해짐 (`korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` L148).  300 MPa 에서 시간에 따라 기공이 몇 %p 주는지 잰 논문은 없음 | 흐름 (크리프) 이 항복 속에 숨는다 → 놓는 단계에서 응력이 안 풀리는 것을 물리로 잘못 읽는다 | 다름 — 실험보다 10⁸–10⁹ 배 짧은 유지임을 결과 옆에 적고, 속도 절반 · 유지 두 배를 넘긴 값만 쓴다 |
-| P8 | 합격선: 격자 · 상자 · 높이 1 %p · 속도 · 유지 0.5 %p | 이런 선을 정한 논문 없음.  실험의 흩어짐: 같은 가루 다섯 개 ±0.17–1.21 %p (`cho2026_pore_network_homogeneity_powder_compacted_se_separator` L105) · 실험실끼리 ±5.3 %p (`ohno2020_interlab_ionic_conductivity_argyrodite` L170) | 합격을 '실험과 맞음' 으로 잘못 읽는다 | 근거 없음 — 그대로 두고, 우리 선이 실험의 흩어짐보다 좁다는 사실만 적는다 |
+| P7 | 판 20–40 m/s (전해질 파속의 0.01 → 0.005 배) · 300 MPa 유지 0.1–0.2 µs | 다른 계산의 판 속도도 파속의 0.0103 배 [셈] (`nezamabadi2022_mpm_cd_plastic_particle_compaction` L120) – 3 % (`bardenhagen2005_mpm_foam_densification_simulation` L129).  느림의 기준 = 관성수 10⁻⁴ 아래 (`cardenasbarrantes2020_rigid_deformable_mixture_compaction_nscd` L112) — 우리 누르는 구간은 그 50–90 배 [셈].  실험 유지는 2 분 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator` L110) – 5 분 (`larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity` L58) 이고 그동안에도 더 눌린다 (`var2026_sulfide_se_mechanical_properties_local_indentation_pellet` L140 · `korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` L148) | 빨리 누른 동안의 재배열과 흐름 (크리프) 이 항복 속에 숨는다 → 놓는 단계에서 응력이 안 풀리는 것을 물리로 잘못 읽는다 | 다름 — 유지 끝의 힘 평형은 믿되, 경로의 몫은 속도 절반 팔이 0.5 %p 안일 때만 작다고 말한다.  실험보다 10⁸–10⁹ 배 짧은 유지임을 결과 옆에 적는다 |
+| P8 | 합격선: 격자 12 ↔ 16 칸 · 상자 · 높이 1 %p · 속도 · 유지 0.5 %p | 이런 선을 정한 논문 없음.  실험의 흩어짐: 같은 가루 다섯 개 ±0.17–1.21 %p (`cho2026_pore_network_homogeneity_powder_compacted_se_separator` L105) · 실험실끼리 ±5.3 %p (`ohno2020_interlab_ionic_conductivity_argyrodite` L170).  상자는 알갱이의 8 배부터 기공이 고르다 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L75 · 우리 10–20 배는 안) | 두 격자가 가깝다는 것과 맞다는 것을 섞는다: 차가 1 %p 면 16 칸에 1.3–3 %p 가 남을 수 있다 [셈] | 근거 없음 — 선은 그대로 두고, 결과표에 남은 오차 (차의 3 배 또는 1.3 배) 를 함께 적고 항복을 "이 격자에서의 유효값" 으로 부른다 |
 
 **미리 본 답 (단계 ③ 의 결과가 하나도 없을 때 적음 · 2026-12-24 17 시)** — 기공 11.5 % [1.64] 가 되는 항복: 압밀 식 (`arzt1982_particle_coordination_densification_spheres` L49–L54 · 등방 · 한 크기 · 마찰 없음) **0.20 GPa**, 오늘 끝난 펠릿 DEM 으로 어림하면 **0.27 GPa**.  첫 침대 (항복 0.33 · 마찰 0.5) 의 안쪽 기공은 압밀 식 **18.6 %**, 펠릿 DEM **15 % 앞뒤**.  0.22 에서도 13 % 가 나오면 답은 찾는 격자 밖이다 (봉인한 등록 §8 '창에 못 닿음').  [1.86] 으로 셀 때의 표적 22 % 는 0.44 GPa.
 
@@ -24,40 +24,43 @@
 
 | 번호 | 우리가 쓰는 것 | 문헌 (값 · 조건 · 논문) | 무시하면 | 판정 · 할 일 |
 |---|---|---|---|---|
-| C1 | 80 : 20 wt% · 활물질 6 µm 16 알 · 전해질 1 µm 2,555 알 · 20 × 20 × 10 µm · 두 벌 | | | 읽는 중 |
-| C2 | 활물질 탄성률 140 GPa · 항복 10 GPa (사실상 안 눌림) · 안 깨짐 | | | 읽는 중 |
-| C3 | 활물질–전해질 마찰 0.25 · 활물질끼리 0.25 | | | 읽는 중 |
-| C4 | 주 읽기 = 가운데 높이에서 활물질이 지는 세로 하중의 몫 · 격자에 달리지 않는 선 0.05 | | | 읽는 중 |
-| C5 | 격자 12 · 14 칸 (전해질 지름당) · 알갱이 색마다 속도장 · 한 격자점에서 모든 알갱이를 한꺼번에 품 · 점착 없음 | | | 읽는 중 |
-| C6 | 놓는 단계: 점착이 없어 접촉이 저절로 떨어짐 · 감쇠는 유지에서만 | | | 읽는 중 |
+| C1 | 80 : 20 wt% · 활물질 6 µm 16 알 · 전해질 1 µm 2,555 알 · 20 × 20 × 10 µm · 두 벌 · 탄소와 바인더 없음 | 옆 10 × 높이 15 평균 입경 · 조성마다 열 벌 (`bazzoun2026_dem_fem_rnm_ionic` L46, L47).  벽에서 2–4 입경은 속이 아니라 빼고 읽음 · 세 벌 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L75, L76).  우리와 같은 꼴 (옆 20 µm · 활물질 5 µm) 은 저자 스스로 "활물질 수의 영향을 배제 못 함" (`so2022_dem_compaction_coated_particles_assb` L123) | 높이가 활물질 지름의 1.6 배라 벽에서 떨어진 속이 없다 → 활물질 16 알의 자리와 두 판의 영향을 재료의 성질로 읽는다 | 다름 — 판정을 "같은 침대에서 격자의 차이" 로만 쓰고, 8 칸 격자에서 옆 20 ↔ 40 µm 한 짝으로 상자의 몫을 잰다 (단계 ④ 뒤) |
+| C2 | 활물질 탄성률 140 GPa · ν 0.25 · 항복 10 GPa (사실상 안 눌림) · 안 깨짐 | 탄성률 138 ± 24 (`sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile` L73) · 140.16, ν 0.253 (`sharma2023_nmc_single_crystal_anisotropic_nanoindentation` L76, L77) = 우리와 같음.  깨지는 힘 ÷ 지름²: 평판 207 ± 49 · 뾰족한 끝 67 ± 21 MPa (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem` L28).  다결정은 250 MPa 로 눌러도 깨지고 50 MPa 에서만 온전 · 단결정은 500 MPa 에서도 온전 (`doerrer2021_single_crystal_nmc_lpscl_cathode_high_energy_density` L127, L128, L129).  80 : 20 을 300 MPa 로 만든 직후 보이는 균열 없음 (`park2025_high_loading_cathode_cam_ratio_coordination_chemomechanics` L169) | 하중 몫 0.95 면 활물질 한 알이 힘 ÷ 지름² ≈ 330 MPa 를 진다 [셈] — 잰 강도 207 을 넘는다.  실제로는 깨져 전해질로 넘어갈 하중을 활물질이 계속 지는 것으로 센다 | 문헌끼리 갈림 — 탄성률은 그대로 두고 "안 깨짐 = 활물질 하중 몫의 위쪽 끝" 표지를 달고, 알갱이마다 힘 ÷ 지름² 을 뽑는다 |
+| C3 | 활물질–전해질 마찰 0.25 · 활물질끼리 0.25 (전해질끼리 0.5) | 황화물 양극 DEM 은 더 크다: 세 쌍 모두 0.4, 0.2–0.6 훑음 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L45) · 활물질 0.5 와 전해질 0.5 (`otani2025_dem_se_dispersion_aggregation_compression` L84, L94 · `yano2026_se_psd_width_ionic_tortuosity_dem` L188, L189).  예외 = 활물질 0.2 · 전해질 0.3 (`lee2024_multiphysics_dem_fem_initial_pressure_assb` L68).  0.25 는 액체 전지의 활물질끼리 값이다 (`ge2022_xct_initial_structure_dem_calendering_nmc333` L95).  알갱이 쌍으로 잰 값은 아무도 없고, 활물질–전해질 마찰이 기공에 가장 센 손잡이다 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L185) | 하중 몫 (C4) 이 근거 없는 마찰 값에 묶인다 · 전해질끼리 0.5 와도 어긋난다 | 다름 — 바탕을 모든 쌍 0.5 로 바꾸고 활물질 쪽 0.25 를 한 팔로 둔다 (단계 ④ 등록 전 1저자 확인).  둘 다 잰 값이 아니라고 적는다 |
+| C4 | 주 읽기 = 가운데 높이에서 활물질이 지는 세로 하중의 몫 (작은 시험 침대 0.92–0.95) · 두 격자의 차 0.05 선 | 잰 논문은 없다.  탄성 계산: 단단한 상 42 · 55 · 67 vol% 에서 0.62 · 0.73 · 0.84 이상 (`ohashi2020_stress_distribution_composite_electrode_sulfide_assb` L110, L111, L112) · 39 · 52 vol% 에서 0.64–0.68 · 0.77–0.78 (`ohashi2021_am_youngs_modulus_ion_transport_voxel_fem_ct` L139, L140).  마찰이 있으면 단단한 쌍의 힘이 무른 쌍의 3.5 배, 없으면 1.0–1.3 배 (`martinbouvard2003_dem_composite_cold_compaction` L27) | 우리 값은 남의 어느 계산보다 높다.  전해질의 항복 때문인지 · 얇은 침대 때문인지 · 읽는 법 때문인지 모른 채 격자의 차만 맞추면 틀린 값에 수렴한 것을 못 본다 | 다름 — 눌린 끝 모양에서 전해질 항복을 끄고 300 MPa 를 다시 걸어 문헌과 같은 계산 (0.75–0.85 가 나와야 함 [셈]) 을 한 번 한다.  가운데 절반의 활물질 부피 몫과 "응력의 합 = 판 압력" 을 늘 함께 적는다 |
+| C5 | 격자 12 · 14 칸 (전해질 지름당) · 칸마다 물질점 8 개 · 알갱이 색마다 속도장 · 한 격자점의 접촉을 한꺼번에 품 | 알갱이 문제는 지름당 8–32 칸이 흔하다 (`cummins2002_implicit_mpm_granular_newton_krylov` L331).  소성 알갱이를 3D 로 눌러 수렴을 보인 논문은 없다.  접촉은 한 격자점에 물체 둘까지만 유도됐고 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves` L182), 셋부터는 파고듦을 엄밀히 막지 못하며 한 칸까지 가짜 틈이 남는다 (`homel2017_mpm_field_gradient_partitioning_fracture_self_contact` L264, L600).  경계 처리만으로 수렴이 1 차로 떨어질 수 있다 (`steffen2008_mpm_implementation_choices_gimp_bspline_boundary` L196) | 12 와 14 는 너무 가깝다: 14 칸에 남은 오차가 두 격자 차의 6 배 (1 차) 또는 2.8 배 (2 차) 다 [셈] → 차 0.05 를 넘겨도 몫이 0.3 까지 틀릴 수 있다 | 근거 없음 — 8 · 12 · 14 칸 세 점으로 남은 오차를 셈해 적고, 힘을 나르는 활물질 쌍의 실제 틈을 격자마다 뽑는다 (작은 침대에서는 8 · 12 · 16 칸이 0.928 · 0.923 · 0.921 로 거의 같았다) |
+| C6 | 놓는 단계: 점착이 없어 접촉이 저절로 떨어짐 · 감쇠는 유지에서만 | 누른 채와 뺀 뒤를 짝지어 잰 황화물 복합 전극은 없다.  한 가지 재료만: 300 MPa 에서 놓으면 두께가 전해질 +1.62 % · 활물질 +7.90 % (`miss2026_insitu_conductivity_porosity_pressure_compaction` L31).  찬 펠릿은 당김을 버틴다: 굽힘 13.3–18.0 MPa (`perera2024_fracture_toughening_solid_electrolytes_thesis` L108).  재료가 다르고 한쪽이 소성이면 떨어지는 때가 서로 달라 힘이 안 맞을 수 있다 (`bardenhagen2001_mpm_improved_contact_granular_stress_waves` L22) | 점착이 없으면 어느 입계도 당김을 못 버텨 "남은 당김" 이 늘 0 이 되고, 열린 틈이 물리인지 계산 방식인지 가를 수 없다 | 다름 — 같은 침대를 "점착 없음" 과 "눌린 면만 붙음 (0.28 J/m²)" 두 가지로 놓아 답을 그 사이로 적고, 두께 회복 1.6 % 와 7.9 % 를 결과 전에 두 끝으로 등록한다 |
 
 ## 3. 지금까지의 전극 DEM (LIGGGHTS · 공)
 
 | 번호 | 우리가 쓰는 것 | 문헌 (값 · 조건 · 논문) | 무시하면 | 판정 · 할 일 |
 |---|---|---|---|---|
-| D1 | 전해질 강성을 1.35 GPa 로 18 배 낮춰 300 MPa 기공을 맞춤 | 낮추지 않고 맞춘 예: 24 GPa + 접촉 압력 상한 1.9 GPa (`so2021_dem_mold_pressure_assb_coldpress` L38, L41 · 상대 밀도가 실험과 맞음 L27) · 10.58 GPa + 여러 접촉이 서로 미는 항, 두께 1 % 안 (`varkey2026_multicontact_elastoplastic_dem` L24, L19) · 21 GPa (`yano2026_se_psd_width_ionic_tortuosity_dem` L189) · 20.5 GPa (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L42) | "강성을 낮추는 것은 피할 수 없다" 는 우리 말은 위 두 논문이 반증한다 · 기공이 맞아도 접촉 면적 · 되돌아옴은 따로 틀릴 수 있다 | 다름 — 실제 강성에 항복 상한이 있는 접촉 법칙 (펠릿 계산에서 쓴 것) 으로 같은 침대를 한 번 눌러 견준다 |
-| D2 | 마찰 0.5 (모든 쌍) · 반발 0.3 · 구름 마찰 0.1–0.2 | | | 읽는 중 |
-| D3 | 기공 = 1 − (처음 공 부피의 합) ÷ 상자 · 누른 채 · 놓는 단계 없음 | 실험은 대부분 뺀 뒤 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator` L110) 이거나 꺼낸 뒤 (`larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity` L62).  같은 시료의 누른 채 ↔ 뺀 뒤: 300 MPa 에서 7.6 ↔ 8.6 %, 400 MPa 에서 4.3 ↔ 6.3 % (`miss2026_insitu_conductivity_porosity_pressure_compaction` L129, L131) | 되돌아옴 1–2 %p 를 모형의 오차로 잘못 읽는다 | 다름 — 뺀 뒤 실험과 견줄 때 300 MPa 는 1 %p, 400 MPa 는 2 %p 의 상태 차이를 따로 적는다 |
-| D4 | 수송용 접촉 면적 = Hertz 또는 부피를 지키는 소성 면적 (Tabor) | | | 읽는 중 |
+| D1 | 전해질 강성을 1.35 GPa 로 18 배 낮춰 300 MPa 기공을 맞춤 · 접촉끼리 독립 | 다른 황화물 DEM 은 낮추지 않는다: 20.5 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L42) – 22.1 GPa (`bazzoun2026_dem_fem_rnm_ionic` L21).  탄성만이면 300 MPa 에서 기공 21.4 % 에 멈추고 (`otani2025_dem_se_dispersion_aggregation_compression` L396), 접촉 압력에 상한을 두면 낮추지 않고도 맞는다 (`so2021_dem_mold_pressure_assb_coldpress` L27, L41 · `varkey2026_multicontact_elastoplastic_dem` L19, L24).  접촉 독립은 상대 밀도 0.82 (`mesarovicfleck2000_dissimilar_elastoplastic_indentation` L129) – 0.85 (`harthong2009_high_density_compaction_dem_voronoi_contact_law` L137) 까지 | "강성을 낮추는 것은 피할 수 없다" 는 우리 말은 반증됐다.  기공이 맞아도 하중 몫 · 접촉 면적 · 되돌아옴은 따로 틀릴 수 있다 | 다름 — "기공 하나에 맞춘 유효값" 표지를 늘 달고, 실제 강성에 항복 상한이 있는 접촉 법칙 (펠릿 계산에서 쓴 것) 으로 같은 침대를 한 번 눌러 견준다 |
+| D2 | 마찰 0.5 (모든 쌍) · 반발 0.3 · 구름 마찰 0.1–0.2 · ν 0.25 / 0.30 | 마찰 0.4–0.5 (C3 줄).  가루 흐름에 맞춘 값 0.44 (`frankenberg2024_dem_high_intensity_mixer_assb` L48) – 0.9 (`hare2026_dem_pept_dry_mixing_nmc622_eirich` L88).  구름 마찰 0.01 (`otani2025_dem_se_dispersion_aggregation_compression` L95) – 0.2 (`frankenberg2024_dem_high_intensity_mixer_assb` L47).  반발이 가장 둔한 손잡이다 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L46) | 구름 마찰이 위쪽 끝이라 멈춘 층의 떨림을 물리로 읽을 수 있다 | 범위 안 |
+| D3 | 기공 = 1 − (처음 공 부피의 합) ÷ 상자 · 누른 채 · 놓는 단계 없음 | 실험은 대부분 뺀 뒤 (`cho2026_pore_network_homogeneity_powder_compacted_se_separator` L110 · `jeong2024_operando_densification_chemomechanics_se_size_composite_cathode` L108).  같은 전해질의 누른 채 ↔ 뺀 뒤: 300 MPa 에서 7.6 ↔ 8.6 %, 400 MPa 에서 4.3 ↔ 6.3 % (`miss2026_insitu_conductivity_porosity_pressure_compaction` L129, L131).  겹침을 한 번만 세면 다른 값이 된다: 채움 1.045 ↔ 0.899 (`clemmer2024_bpm_elastic_grain_compaction_beyond_jamming` L138) | 되돌아옴 1–6 %p 를 모형의 오차로 잘못 읽거나, 두 오차가 상쇄된 것을 맞은 것으로 읽는다 | 다름 — 값마다 "누른 채 · 공 부피의 합 · 밀도 1.64" 를 붙이고 겹침을 한 번만 센 기공을 나란히 적는다 |
+| D4 | 수송용 접촉 면적 = Hertz 또는 부피를 지키는 소성 면적 (접촉 압력을 상수로 봄) | 눌린 소성 공의 접촉 압력은 상수가 아니다: 항복의 2.84 배에서 시작해 접촉이 커질수록 준다 (`jacksongreen2005_fem_elastoplastic_hemispherical_contact` L30, L179).  맞춘 곡선 p/Y = 1.75·exp(−4.4δ/R) + 1 (`zunker2024_mdr_contact_model_partI` L61).  활물질 겉면 가운데 전해질과 닿은 몫은 재는 법에 따라 20–84 % (`minnmann2024_microstructure_porosity_visualization` L45 · `sakka2022_operando_xct_pressure_porosity_tortuosity_anisotropy_ncm111_lgps` L26) | 상수로 두면 조밀한 곳의 접촉 면적을 24–44 % 작게 낸다 [셈 · 카드] · 정의가 다른 피복을 맞다 틀리다로 견준다 | 다름 — 접촉 압력을 곡선으로 바꾼 면적을 후처리에서 나란히 낸다 (다시 돌리지 않는다).  피복에는 "몇 µm 안을 접촉으로 셌나" 를 적는다 |
 
 ## 4. 눌린 펠릿의 입계 (요청 4 · 상대편 연속체 모형의 입력)
 
 | 번호 | 우리가 쓰는 것 | 문헌 (값 · 조건 · 논문) | 무시하면 | 판정 · 할 일 |
 |---|---|---|---|---|
-| W1 | 실제 강성 22.06 GPa · 항복 0.20 GPa · 마찰 0.3 · 점착 없음 · 10 · 100 · 400 MPa 누른 채 | | | 읽는 중 |
-| W2 | 완전히 붙은 입계를 떼는 에너지 0.11 · 0.28 · 0.56 J/m² (DFT 세 입계) | | | 읽는 중 |
-| W3 | 붙은 원판의 세기 = √(4E*W/πa) × 붙은 몫 | | | 읽는 중 |
-| W4 | 목적 = 방전 중 보이드로 지지가 사라진 자리의 당김 · 어느 입계부터 상하나 | | | 읽는 중 |
+| W1 | 실제 강성 22.06 GPa · 항복 0.20 GPa · 마찰 0.3 · 점착 없음 · 10 · 100 · 400 MPa 누른 채 | 항복으로 쓴 값 0.35 (`shi2026_argyrodite_stack_pressure_viscoplastic_deformation` L69) – 0.67 GPa (`kong2027_phase_field_multi_mechanism_chemomech_damage_nmc811_lpscl_cathode_viscoplastic_interface` L118).  접촉 법칙은 여러 알갱이의 유한요소와 정제 실험으로 확인됨 (`zunker2025_dem_large_deformation_compaction` L51, L52) · 다만 상대 밀도 0.8 위에서는 축 압력을 낮게 낸다 (`zunker2025_dem_large_deformation_compaction` L151) | 0.20 은 문헌의 아래 끝이다.  0.35 면 접촉 면적이 약 0.6 배 [셈] → 상대가 받은 붙은 몫과 세기가 강한 쪽으로 치우친다 | 문헌끼리 갈림 — 항복 0.35 GPa 로 같은 침대를 한 번 더 눌러 붙은 몫의 폭을 함께 넘긴다 (요청자가 답하면) |
+| W2 | 완전히 붙은 입계를 떼는 에너지 0.11 · 0.28 · 0.56 J/m² (DFT 세 입계 · 두 면의 합) | 계산한 쌍정 입계 0.11–1.02 (`xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes` L87, L88, L89, L90).  찬 펠릿을 깨서 잰 값 5.3–6.2 (`song2025_porous_argyrodite_modulus_fracture_toughness` L45, L46).  조밀한 소결체 11.8–14.7 (`perera2024_fracture_toughening_solid_electrolytes_thesis` L179 · `ning2023_dendrite_initiation_propagation_li_ssb` L81) | 같은 "입계 에너지" 라는 이름으로 100 배 다른 양을 섞는다.  소결체의 인성을 우리 탄성률과 짝지은 17.7 은 틀린 조합이다 (그 시편의 탄성률이면 10–12 [셈]) | 문헌끼리 갈림 — 0.11–0.56 은 "되돌릴 수 있는 분리 일 (아래 한계)" 로만 부르고, 17.7 은 쓰지 않는다.  펠릿을 고른 물체로 보는 모형에는 5.3–6.2 를 권한다 |
+| W3 | 붙은 원판의 세기 = √(4E*W/πa) × 붙은 몫 | 작은 외팔보로 잰 입계 세기 91.1 ± 14.5 MPa (`ning2023_dendrite_initiation_propagation_li_ssb` L78) · 160 ± 117 MPa (`perera2024_fracture_toughening_solid_electrolytes_thesis` L163).  찬 펠릿 굽힘 13.3–18.0 MPa (`perera2024_fracture_toughening_solid_electrolytes_thesis` L108) | 인성에서 온 에너지 (5–15) 를 이 식에 넣으면 잰 값의 열 배가 되어 입계가 절대 안 깨지는 표가 된다 | 범위 안 |
+| W4 | 목적 = 방전 중 보이드로 지지가 사라진 자리의 당김 · 어느 입계부터 상하나 | 보이드는 방전 때 쌓이지만 단락은 다음 충전 때 난다 (`kasemchainan2019_critical_stripping_current_dendrite_on_plating` L44) · 리튬으로 찬 균열도 충전 때 기공 옆에서 새로 난다 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free` L38).  방전 중 새 균열을 본 하나는 까닭을 "리튬이 균열 벽에 붙어 당김" 으로 들었다 (`sandoval2025_operando_xray_tomography_li_growth_stripping_anode_free` L258).  만들 때 남은 응력을 넣은 모형은 없다 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode` L222) | 지지가 사라진 것만으로 균열이 안 나올 때 엉뚱하게 세기 값을 의심한다 | 다름 — 요청자에게 두 가지를 알린다 (1저자 확인 뒤): 손상은 방전 뒤의 충전에서 관찰된다 · "받침만 사라짐" 과 "리튬이 벽을 당김" 을 나눠 넣자.  우리 몫 = 눌러 만든 뒤 남은 응력과 입계 상태 |
 
 ## 5. 혼합 · 건식 코팅 (믹서 DEM)
 
 | 번호 | 우리가 쓰는 것 | 문헌 (값 · 조건 · 논문) | 무시하면 | 판정 · 할 일 |
 |---|---|---|---|---|
-| M1 | 전해질끼리 점착력 ÷ 무게 = 0.21 · 21 · 212 · 다른 쌍은 기하평균 · 표면 에너지 비 (활물질 ÷ 전해질) 0.10 · 0.35 · 0.50 | | | 읽는 중 |
-| M2 | 프루드 수 0.083 · 두 바퀴 · 한 벌 | | | 읽는 중 |
-| M3 | 강성을 낮추고 점착은 다시 맞추지 않음 | | | 읽는 중 |
-| M4 | 논지: 표면 에너지가 같으면 전해질 덩어리가 활물질보다 훨씬 깨기 어렵다 · 코팅은 붙는 힘의 비를 바꾼다 | | | 읽는 중 |
-| M5 | 우리가 잰 유동성 · 점착 값이 없다 → 문헌 값이 유일한 닻 | | | 읽는 중 |
+| M1 | 전해질끼리 점착력 ÷ 무게 = 0.21 · 21 · 212 (평형 인력 기준) | 떼는 힘으로 바꾸면 0.031 · 3.1 · 31 이다 [셈] (`johnson1971_jkr_surface_energy_contact_elastic_solids` L197).  벌크 시험에 맞춘 양극 믹서 모형은 5.7 과 3.3 (`hare2026_dem_pept_dry_mixing_nmc622_eirich` L241, L242) | 0.21 팔 (거의 안 붙는 가루) 의 결과를 황화물 분말의 결과로 읽는다 | 다름 — 21 을 기준으로 삼고 0.21 은 "점착 없음" 대조로만 쓴다.  정의 (÷ 6.75) 를 늘 적는다 |
+| M1b | 다른 쌍의 점착 = 기하평균 | 원자힘 현미경으로 잰 두 쌍은 기하평균의 0.33 배와 4.49 배 (`begat2004_cohesive_adhesive_balance_afm_colloid_probe` L165).  규칙에 따라 문턱이 0.111 · 0.309 · 0.556 으로 갈린다 (`li2003_cohesive_mixing_segregation_pairwise_bond_hierarchy` L280, L281, L282) | 결론이 재료가 아니라 고른 규칙에서 나온다 | 문헌끼리 갈림 — 규칙을 고르는 대신 "활물질–전해질 ÷ 전해질끼리 떼는 일" 을 바로 입력 축으로 둔다.  이미 돈 런은 이 축으로 표만 다시 만든다 |
+| M1c | 표면 에너지 비 (활물질 ÷ 전해질) 0.10 · 0.35 · 0.50 | 활물질–전해질을 떼는 일을 잰 사람은 없다.  깨끗한 면의 계산으로는 전해질끼리의 0.64–1.11 배 [셈] (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se` L163, L164 · `damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0` L188) | "전해질 덩어리가 남는다" 가 입력에서 이미 정해진다 | 다름 — 축을 0.3 · 0.6 · 1.0 으로 넓히고 0.10 은 "아주 약한 부착 가정" 으로 표지한다 |
+| M2 | 프루드 수 0.083 | 점착 드럼의 계산 0.001–0.05 (`liu2013_wet_cohesive_particles_transverse_mixing_rotating_drum_circulation_period` L108) · 우리는 그 위쪽 | 속도 탓인 분리를 점착 탓으로 읽는다 | 범위 안 |
+| M2b | 두 바퀴 · 칸마다 한 벌 · 섞임 지수 하나 | 고르게 섞이는 데 약 30 바퀴 (`li2003_cohesive_mixing_segregation_pairwise_bond_hierarchy` L168), 5 바퀴도 도중 (`chaudhuri2006_cohesive_mixing_tumbling_blender_bond_number_rotation_speed` L391).  지수의 분모는 P(1−P) 이고 여러 표본 크기로 읽는다 (`lacey1954_particle_mixing_theory_index` L65, L193) | 팔의 순서가 뒤에 뒤집혀도 모른다 · 시작 상태가 다른 팔끼리 지수를 견줄 수 없다 | 다름 — 기준 칸 하나를 30 바퀴까지 늘려 먼저 보고, 나머지는 "두 바퀴 · 도중 상태" 표지를 단다.  기준 칸은 세 벌 |
+| M3 | 강성을 낮추고 떼는 힘을 지킴 (떼는 일은 달라짐) | 떼는 일을 지키려면 표면 에너지를 강성 비의 2/5 제곱으로 낮춘다 (`haervig2017_jkr_adhesion_rolling_reduced_stiffness_dem` L86).  떼는 힘이 같아도 강성이 1000 배 다르면 무른 쪽은 끝내 풀리지 않았다 (`morenoatanasio2007_contact_stiffness_surface_energy_fluidization_cohesive_dem` L20) | 틀린 방향조차 모른다: 연화만 보면 덩어리가 덜 부서진다 | 다름 — 지킨 것이 떼는 힘임을 바로 적고, 떼는 일을 지키는 규칙과 두 알 충돌로 먼저 견준다 |
+| M4 | 논지: 표면 에너지가 같으면 전해질 덩어리가 활물질보다 훨씬 깨기 어렵다 · 코팅은 붙는 힘의 비를 바꾼다 | 같은 식과 같은 문턱 0.3086 이 2009 년에 이미 나온다 (`figueroa2009_vdw_adhesion_mixing_segregation_bond_number_phase_diagram` L278, L279).  맞섬: 겉이 거칠면 문턱이 0.31 → 0.86 (`capece2015_multicomponent_granular_bond_number_cohesive_blend_flow_function` L286).  전해질 덩어리가 남은 실험은 이미 코팅된 활물질이었다 (`hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode` L29, L108) | 이미 나온 식을 새 결과로 내고, "코팅 안 한 활물질에는 전해질이 덜 붙는다" 는 전제가 뒤집힐 위험을 안는다 | 문헌끼리 갈림 — "처음 보였다" 를 쓰지 않고 2009 년 논문을 인용한다.  코팅 안 한 쪽의 전제는 가정으로 표지한다 |
+| M5 | 우리가 잰 유동성 · 점착 값이 없다 → 문헌 값이 닻 | 같은 연구실이 잰 값이 있다: 실리콘 탐침–전해질 떼는 일 194 aJ (`lee2026_mechanical_halogen_argyrodite_drycoating` L94, L129).  활물질 가루의 흐름 계수 3.1 (`horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties` L123) · 안식각 55.58° (`frankenberg2024_dem_high_intensity_mixer_assb` L56).  황화물 전해질 가루의 흐름을 잰 값은 없음 | 점착 값 전체가 떠 있는 채로 남는다 | 다름 — 활물질 쪽은 벌크 값에 대 보고, 전해질 쪽은 "닻 없음" 으로 적는다 |
 
 ## 6. 수송
 
@@ -70,6 +73,28 @@
 | T5 | 0.5 µm 아래에서 전도도를 깎는 식 | | | 읽는 중 |
 | T6 | 25 °C · 누른 채의 침대에서 읽음 | | | 읽는 중 |
 
-## 7. 고치는 법
+## 7. 결과가 나오면 견줄 값 (결과 전에 고정)
+
+| 우리 계산 | 견줄 양 | 값 · 조건 · 논문 | 조심할 것 |
+|---|---|---|---|
+| 단계 ③ | 누른 채 기공이 압력에 따라 주는 모양 | 15.8 → 7.6 → 4.3 % (100 · 300 · 400 MPa · `miss2026_insitu_conductivity_porosity_pressure_compaction` L125, L129, L131) | 조성이 다르다 → 300 MPa 에서 맞추고 나머지 두 점의 모양만 |
+| 단계 ③ | 압밀 식의 기공 | 항복 0.22 · 0.27 · 0.33 · 0.40 GPa 에 13.0 · 15.9 · 18.6 · 20.9 % [셈] (`arzt1982_particle_coordination_densification_spheres` L49–L54) | 맞춘 값이 없는 독립 예측 · 등방 · 한 크기 |
+| 단계 ④ | 활물질끼리 이웃 수 (틈 0.65 µm 안) | 70 · 80 · 85 wt% 에 4.8 · 6.5 · 7.4 (300 MPa 조립 · `park2025_high_loading_cathode_cam_ratio_coordination_chemomechanics` L27) | 우리 활물질 16 알은 판 때문에 적게 나온다 |
+| 단계 ④ 탄성 대조 | 전해질의 평균 응력 ÷ 건 압력 | 단단한 상 42 · 55 · 67 vol% 에 0.66 · 0.61 · 0.49 (`ohashi2020_stress_distribution_composite_electrode_sulfide_assb` L110, L111, L112) | 재료 짝이 다르다 · 강성 비는 비슷 |
+| 단계 ③ ÷ ④ | 같은 상대 밀도에 드는 압력의 비 (복합 ÷ 전해질만) | 실험 1.3 (20 vol%) · 1.7–2.0 (40 vol%) (`martinbouvard2003_dem_composite_cold_compaction` L25) | 하중 지지를 **잰** 하나뿐인 값 · 재료가 다르다 → 1 보다 크고 40 vol% 값 이상인지만 |
+| 단계 ⑤ | 놓을 때 두께 회복 (다이 안 · 300 MPa) | 전해질 +1.62 % · 활물질 +7.90 % (`miss2026_insitu_conductivity_porosity_pressure_compaction` L31) | 복합체가 둘 사이라는 보장은 없다 |
+| 펠릿 입계 | 입계 세기의 가운데 값 | 91.1 ± 14.5 MPa (작은 외팔보 셋 · `ning2023_dendrite_initiation_propagation_li_ssb` L78) | 데운 시편 → 자릿수만 |
+
+## 8. 이 지도에서 나온 할 일 (급한 것부터)
+
+1. **단계 ③ 의 답이 찾는 격자 밖일 때** — 압밀 식은 0.20 GPa (격자의 아래 끝 0.22 보다 낮음) 를 가리킨다.  0.22 에서도 기공이 11.5 % 보다 크면 같은 규칙으로 0.18 · 0.15 두 칸을 잇는 보충 등록을 **결과 전에** 정해 둔다 (1저자).
+2. **단계 ④ 등록 v0.2** — 마찰 (C3) · 세 격자 (C5) · 탄성 대조 (C4) · 알갱이마다 힘 ÷ 지름² (C2) · 응력의 합 = 판 압력.
+3. **전해질 밀도 1.64 ↔ 1.86** (P5) — 복합 전극에 넘길 항복이 두 배 갈린다 (0.20 ↔ 0.44 GPa [셈]).  단계 ④ 전에 1저자가 정한다.
+4. 단계 ③ 뒤: 크기 분포 침대 하나 (P6).  단계 ⑤: 점착 두 가지 · 두께 회복의 두 끝 등록 (C6).
+5. DEM: 접촉 면적 곡선 (D4 · 후처리만) → 항복 상한이 있는 접촉 법칙으로 같은 침대 하나 (D1).
+6. 믹서: 이미 돈 런을 "활물질–전해질 ÷ 전해질끼리" 축으로 다시 표 (M1b) → 기준 칸 30 바퀴 (M2b).
+7. 펠릿 (요청자가 답하면): 항복 0.35 팔 (W1) · 두 가지 알림 (W4).
+
+## 9. 고치는 법
 
 값이나 방법을 바꿀 때 · 결과가 나와 판정이 바뀔 때 · 새 논문이 그 줄을 건드릴 때 고친다.  새 숫자는 원문 줄을 `docs/design_basis_quotes.tsv` 에 함께 적는다.  판을 새로 받으면 머리의 '논문 가지 판' 과 인용문 표의 첫 줄을 같이 바꾸고 검사기를 돌린다 (줄 번호가 밀리면 거기서 걸린다).

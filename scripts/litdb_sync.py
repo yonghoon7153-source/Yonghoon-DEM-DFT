@@ -393,8 +393,11 @@ def basis_problems(text, at, draft=False):
     if not info['rows']:
         bad = [b for b in bad if not b.startswith('P_PIN')]
         bad.append("P_EMPTY| 절이 비어 있다 — '판정' 칸이 있는 표에 우리가 고른 것마다 한 줄 (새로 고른 것이 없으면 '해당 없음 — 이유')")
-    elif not draft and not re.search(r'미리 본 답[*_ ]*[—–:=-]+\s*\S.{9,}', body):
-        bad.append("P_PREDICT| '미리 본 답 — …' 이 없다 (문헌으로 어림한 답을 결과 전에 적는다)")
+    elif not draft:
+        if not re.search(r'어긋나는 논문[*_ ]*[—–:=-]+\s*\S.{9,}', body):
+            bad.append("P_COUNTER| '어긋나는 논문 — …' 이 없다 (우리 선택과 안 맞는 논문 · 없으면 '찾았지만 없음 (찾은 낱말)')")
+        if not re.search(r'미리 본 답[*_ ]*[—–:=-]+\s*\S.{9,}', body):
+            bad.append("P_PREDICT| '미리 본 답 — …' 이 없다 (문헌으로 어림한 답을 결과 전에 적는다)")
     return bad, info
 
 
@@ -480,7 +483,7 @@ def _selftest():
     print(f'  (6) 읽기 판: DEM 장 {len(ch)} · 수치 {n} 줄 · 원문 줄과 맞는 인용 {hit}  {"OK" if o6 else "FAIL"}')
     # (7) '근거 논문' 절 — 실제 서랍으로 (꼴의 반례는 check_method_discipline 의 P-1–P-25)
     sha = _git('rev-parse', _ref(CANON)).strip()
-    doc = (f'## 근거 논문\n논문 가지 판 `{sha}`\n| 고른 것 | 문헌 | 판정 |\n|---|---|---|\n| 압력 | `{slug}` L18 | 맞음 |\n미리 본 답 — 0.1 mS/cm 앞뒤\n')
+    doc = (f'## 근거 논문\n논문 가지 판 `{sha}`\n| 고른 것 | 문헌 | 판정 |\n|---|---|---|\n| 압력 | `{slug}` L18 | 맞음 |\n어긋나는 논문 — 찾았지만 없음 (ionic)\n미리 본 답 — 0.1 mS/cm 앞뒤\n')
     o7 = basis_problems(doc, slugs_at)[0] == [] and any('P_SLUG' in x for x in basis_problems(doc.replace('rnm_ionic', 'rnm_ionik'), slugs_at)[0]) \
         and slugs_at('0' * 40) is None
     ok &= o7
