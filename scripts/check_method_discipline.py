@@ -2383,7 +2383,7 @@ def _selftest():
     _hd = '| 우리가 고른 것 | 값 | 문헌 | 판정 · 할 일 |\n|---|---|---|---|\n'
     _r1 = '| SE–SE 마찰 | 0.5 | 0.4–0.5 (`otani2025_friction` L31 · `bazzoun2025_sweep` L88) | 범위 안 |\n'
     _r2 = '| 유지 시간 | 0.2 µs | 못 찾음 | 근거 없음 — 유지 시간 두 배로 확인 |\n'
-    _pin, _say = '논문 가지 판 `71a7b01cd`\n\n', '\n**어긋나는 논문** — `dem_stress_review` 는 마찰을 0 으로 두고도 맞췄다\n**미리 본 답** — 기공률 12 % 앞뒤 (문헌 범위 10–13 %)\n'
+    _pin, _say = '논문 가지 판 `71a7b01cd`\n\n', '\n**우리가 이미 본 것** — `docs/x.md` 작은 침대 6.9 %\n**어긋나는 논문** — `dem_stress_review` 는 마찰을 0 으로 두고도 맞췄다\n**미리 본 답** — 기공률 12 % 앞뒤 (문헌 범위 10–13 %)\n'
     _doc = lambda body, h='## 3. 근거 논문': '# 등록 — 시험\n\n' + h + '\n' + body + '\n## 4. 다음\n본문\n'
     _good = _doc(_pin + _hd + _r1 + _r2 + _say)
     _c = lambda t, at=_at, **k: {x.split('|', 1)[0] for x in _LS.basis_problems(t, at, **k)[0]}
@@ -2400,9 +2400,11 @@ def _selftest():
         _c(_doc(_pin + _hd + _r1 + '| 온도 | 25 °C | 다들 그렇게 한다 | 맞음 |\n' + _say)) == {'P_NO_PAPER'})
     chk('P-9: 미리 본 답이 없으면 잡는다', _c(_doc(_pin + _hd + _r1 + _say.split('**미리')[0])) == {'P_PREDICT'})
     chk("P-27: 어긋나는 논문을 찾아본 흔적이 없으면 잡는다 (치우침) · '찾았지만 없음 — 찾은 말' 은 된다",
-        _c(_doc(_pin + _hd + _r1 + '\n**미리 본 답' + _say.split('**미리 본 답')[1])) == {'P_COUNTER'}
+        _c(_doc(_pin + _hd + _r1 + _say.split('**어긋나는')[0] + '**미리 본 답' + _say.split('**미리 본 답')[1])) == {'P_COUNTER'}
         and _c(_good.replace('`dem_stress_review` 는 마찰을 0 으로 두고도 맞췄다', '찾았지만 없음 (friction · sulfide · compaction)')) == set()
         and _c(_good.replace(' — `dem_stress_review` 는 마찰을 0 으로 두고도 맞췄다', ' — 없음')) == {'P_COUNTER'})
+    chk('P-28: 우리 기록을 먼저 봤다는 줄이 없으면 잡는다 (SELF-278)',
+        _c(_good.replace('**우리가 이미 본 것** — `docs/x.md` 작은 침대 6.9 %\n', '')) == {'P_OWN'})
     chk('P-10: 어느 판의 서랍을 봤는지 없으면 잡는다', _c(_doc(_hd + _r1 + _say)) == {'P_PIN'})
     chk("P-11: '해당 없음' 은 이유가 있어야 통과한다",
         _c(_doc('해당 없음 — 속도만 재는 시험이라 물리 값을 새로 고르지 않는다\n')) == set()
