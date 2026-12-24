@@ -24,6 +24,7 @@ import json
 import math
 import os
 import platform
+import re
 import shutil
 import signal
 import subprocess
@@ -130,8 +131,8 @@ def need_seal(path: Optional[str]) -> Dict[str, str]:
 class Lock:
     """한 폴더에 한 묶음만.  침대 프로세스가 이 자물쇠를 물려받으므로, 묶음 프로세스만 죽어도 도는 침대가 있는 동안은 잠겨 있다."""
 
-    def __init__(self, out: Path):
-        self.path = Path(out) / ".lock"
+    def __init__(self, out: Path, name: str = ".lock"):
+        self.path = Path(out) / name
         self.fd = None
 
     def take(self) -> bool:
@@ -355,13 +356,24 @@ def collect(out: Path) -> int:
     case, _ = _saved(out)
     if is_running(out):
         raise R.Refuse("아직 도는 중이다 — 끝난 뒤에 모은다")
+    lock = Lock(out, ".collect")
+    if not lock.take():
+        raise R.Refuse("이미 모으는 중이다")
+    try:
+        return _collect(Path(out), case)
+    finally:
+        os.close(lock.fd)
+
+
+def _collect(out: Path, case: Case) -> int:
+    """만드는 동안의 폴더와 파일은 숨은 이름이고, 다 된 것만 보낼 이름을 갖는다 — 끊기면 다음 번이 지우고 처음부터 다시 만든다."""
+    home, part = out.parent / ".req04_v8_collecting", out.parent / ".req04_v8_collecting.tar.gz"
+    shutil.rmtree(home, ignore_errors=True)
     print(f"다시 세는 중 (침대마다 약 {'반 분' if case.N > 1000 else '몇 초'}) …", flush=True)
-    v = judge.judge_set(Path(out) / "beds", case, say=lambda s: print(s, flush=True))
-    n = 1 + max([0] + [int(p.name[len("req04_v8_result_"):-len(".tar.gz")]) for p in Path(out).parent.glob("req04_v8_result_*.tar.gz")])
-    home = R.new_folder(Path(out).parent / f"req04_v8_result_{n}")
-    judge.write_result(v, home)
+    v = judge.judge_set(out / "beds", case, say=lambda s: print(s, flush=True))
+    judge.write_result(v, R.new_folder(home))
     for label, _seed in case.beds:
-        tries = judge.attempts(Path(out) / "beds" / label)
+        tries = judge.attempts(out / "beds" / label)
         if tries:
             for name in judge.needed_files(case) + ["SHA256SUMS"]:
                 if (tries[-1] / name).is_file():
@@ -370,16 +382,19 @@ def collect(out: Path) -> int:
                     shutil.copyfile(tries[-1] / name, dst)
     files = sorted(p for p in home.rglob("*") if p.is_file())
     R.write_text(home / "SHA256SUMS", "".join(f"{R.sha256(p)}  {p.relative_to(home).as_posix()}\n" for p in files))
-    tar = home.with_name(home.name + ".tar.gz")
 
     def plain(t):
         t.uid = t.gid = t.mtime = 0
         t.uname = t.gname = ""
         return t
-    with open(tar, "wb") as fo, gzip.GzipFile(filename="", mode="wb", fileobj=fo, compresslevel=6, mtime=0) as z, tarfile.open(fileobj=z, mode="w") as t:
+    with open(part, "wb") as fo, gzip.GzipFile(filename="", mode="wb", fileobj=fo, compresslevel=6, mtime=0) as z, tarfile.open(fileobj=z, mode="w") as t:
         for p in sorted(home.rglob("*")):
             if p.is_file():
                 t.add(p, arcname=f"req04_v8/{p.relative_to(home).as_posix()}", filter=plain)
+    made = [re.fullmatch(r"req04_v8_result_([0-9]+)\.tar\.gz", p.name) for p in out.parent.iterdir()]     # 사본처럼 이름이 다른 파일은 세지 않는다
+    n = 1 + max([0] + [int(m.group(1)) for m in made if m])
+    tar = out.parent / f"req04_v8_result_{n}.tar.gz"
+    os.replace(part, tar)
     shutil.rmtree(home)
     print(judge.words(v))
     print(f"보낼 파일: {tar} · {tar.stat().st_size / 1e6:.1f} MB\n  sha256 {R.sha256(tar)}")

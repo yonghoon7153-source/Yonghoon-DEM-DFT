@@ -6,8 +6,8 @@
     에너지       = W × 몫  [J/m²]
     세기         = T(a, W) × 몫  [MPa] · T = 요청 3 사상의 원판 세기 (반지름 a · `map_bpm_bond`)
 
-- 접촉 없는 면 · 힘은 있는데 면적이 0 인 쌍 · 닿았지만 힘이 없는 쌍은 몫 0 으로 목록에 남는다.  줄마다 두 구 사이의 틈 (gap_um · 닿으면 음수) 을 적는다 —
-  틈이 양수인 면은 '결합 안 된 입계' 가 아니라 기공을 사이에 둔 이웃이다 (봉인 모듈의 pore_nbr 와 같은 구분).
+- 몫 0 (open) 으로 목록에 남는 면은 둘로 나뉜다.  틈 (gap_um) 이 양수인 면 = 두 구가 실제로 떨어져 있다 (apart · 기공을 사이에 둔 이웃 · 봉인 모듈의 pore_nbr 와 같은 구분).
+  틈이 음수인 면 = 닿아 있는데 힘이 없거나 · 접촉 넓이가 0 이거나 · 접촉 원이 제 면 밖에 놓였다 (셋째 구가 끼어든 자리).
 - 원판 세기는 알갱이보다도 면보다도 훨씬 작은 원판의 식이다 → 표지 둘: wide = a ÷ (작은 구의 반지름) > 0.8 · covered = 몫 > 0.8 (작은 면은 a/R 가 작아도 거의 다 덮인다).
 - 분위는 봉인한 판정 모듈의 함수를 그대로 부른다 (넓이 가중 · 수 기준 · 보간 없음).
 """
@@ -53,6 +53,8 @@ def face_rows(cells: faces_mod.Cells, spheres: Dict[int, Tuple[float, float, flo
         kind = "no_contact" if F is None else "touch_without_force" if F <= 0.0 else "force_without_area" if A == 0.0 else "contact"
         a = math.sqrt(A / math.pi) if kind == "contact" else 0.0
         share = faces_mod.circle_inside(f.poly, a) / f.area
+        if kind == "contact" and share == 0.0:
+            kind = "contact_beside_face"
         if share > 1.0 + TOL:
             raise TableError(f"면 ({f.i}, {f.j}) 의 몫이 1 을 넘는다: {share}")
         ratio = a / min(spheres[f.i][3], spheres[f.j][3])
@@ -91,10 +93,12 @@ def table(rows: Sequence[dict], Ws: Sequence[float] = W_ALL) -> List[dict]:
                     s, s_aw = wb.count_quantiles(S), wb.area_quantiles(S, areas)
                     line = {"population": pop, "orient": orient, "rows": which, "W_Jm2": W, "n_face": len(use), "A_face_um2": A,
                             "open_count_frac": len(shut) / len(use) if use else None, "open_area_frac": math.fsum(r["area"] for r in shut) / A if A else None,
+                            "apart_area_frac": math.fsum(r["area"] for r in shut if r["gap_um"] > 0.0) / A if A else None,
                             "n_wide": sum(r["wide"] for r in use), "n_covered": sum(r["covered"] for r in use)}
                     for k in wb.QUANTILES:
                         line[f"share_p{k}"], line[f"share_aw_p{k}"] = share[k].value, share_aw[k].value
-                        line[f"energy_aw_p{k}_Jm2"] = None if share_aw[k].value is None else W * share_aw[k].value
+                        for name, q in (("energy", share), ("energy_aw", share_aw)):
+                            line[f"{name}_p{k}_Jm2"] = None if q[k].value is None else W * q[k].value
                         line[f"strength_p{k}_MPa"], line[f"strength_aw_p{k}_MPa"] = s[k].value, s_aw[k].value
                     out.append(line)
     return out
@@ -125,11 +129,11 @@ LITERATURE = {
 }
 NA = "N/A"
 WORDS_IN_TABLE = {"main", "reference_only", "extra", "registered", "all", "bonded", NA} | set(wb.POPULATIONS) | set(wb.ORIENT_BINS)
-_Q = tuple(f"{name}_p{k}{unit}" for name, unit in (("share", ""), ("share_aw", ""), ("energy_aw", "_Jm2"), ("strength", "_MPa"), ("strength_aw", "_MPa")) for k in wb.QUANTILES)
+_Q = tuple(f"{name}_p{k}{unit}" for name, unit in (("share", ""), ("share_aw", ""), ("energy", "_Jm2"), ("energy_aw", "_Jm2"), ("strength", "_MPa"), ("strength_aw", "_MPa")) for k in wb.QUANTILES)
 _LIMITS = {"W_basis": wb.W_BASIS, "bonding_fraction_basis": wb.BONDING_FRACTION_BASIS, "limit_statement": wb.LIMIT_STATEMENT}
-REQUESTER_COLUMNS = (("P_MPa", "stop", "use", "use_reason", "bed", "seed", "population", "orient", "rows", "W_Jm2", "n_face", "A_face_um2", "open_count_frac", "open_area_frac", "open_gap_median_um") + _Q
+REQUESTER_COLUMNS = (("P_MPa", "stop", "use", "use_reason", "bed", "seed", "population", "orient", "rows", "W_Jm2", "n_face", "A_face_um2", "open_count_frac", "open_area_frac", "apart_area_frac", "open_gap_median_um") + _Q
                      + ("n_wide", "n_covered", "n_pairs", "n_pairs_a95", "n_pairs_over_cap", "n_contact_without_face", "settled", "density_mass", "density_union", "density_literature", "density_literature_note") + tuple(_LIMITS))
-_SPREAD = ("open_area_frac", "share_aw_p10", "share_aw_p50", "share_aw_p90", "energy_aw_p10_Jm2", "energy_aw_p50_Jm2", "strength_aw_p10_MPa", "strength_aw_p50_MPa", "strength_aw_p90_MPa", "density_mass", "density_union")     # 문헌의 밀도 = 질량 ÷ 부피 → density_mass 와 견준다 (구들이 차지한 자리 density_union 은 390 MPa 에서 0.04 작다)
+_SPREAD = ("open_area_frac", "apart_area_frac", "share_aw_p10", "share_aw_p50", "share_aw_p90", "energy_aw_p10_Jm2", "energy_aw_p50_Jm2", "strength_aw_p10_MPa", "strength_aw_p50_MPa", "strength_aw_p90_MPa", "density_mass", "density_union")     # 문헌의 밀도 = 질량 ÷ 부피 → density_mass 와 견준다 (구들이 차지한 자리 density_union 은 390 MPa 에서 0.04 작다)
 SUMMARY_COLUMNS = (("P_MPa", "stop", "n_bed", "n_reference_only", "population", "rows", "W_Jm2") + tuple(f"{c}_{w}" for c in _SPREAD for w in ("min", "mid", "max")) + ("density_literature", "density_literature_note") + tuple(_LIMITS))
 
 
@@ -140,10 +144,10 @@ def use_of(kind: str, settled: bool, n_a95: int, n_pairs: int) -> Tuple[str, str
 
 
 def lines_of(rows: Sequence[dict], Ws: Sequence[float] = W_ALL) -> List[dict]:
-    """한 상태의 표 줄 + 접촉 없는 면의 틈 (가운데 값)."""
+    """한 상태의 표 줄 + 실제로 떨어진 면 (틈 > 0) 의 틈의 가운데 값."""
     out = table(rows, Ws)
     for line in out:
-        gaps = sorted(r["gap_um"] for r in rows if r["population"] == line["population"] and r["share"] == 0.0 and (line["orient"] == "all" or wb.orient_bin(repr(r["n"][2])) == line["orient"]))
+        gaps = sorted(r["gap_um"] for r in rows if r["population"] == line["population"] and r["share"] == 0.0 and r["gap_um"] > 0.0 and (line["orient"] == "all" or wb.orient_bin(repr(r["n"][2])) == line["orient"]))
         line["open_gap_median_um"] = gaps[(len(gaps) - 1) // 2] if gaps and line["rows"] == "all" else None
     return out
 
@@ -168,7 +172,8 @@ def requester_rows(states: Iterable[dict]) -> List[Dict[str, str]]:
 
 
 def summary_rows(states: Iterable[dict]) -> List[Dict[str, str]]:
-    """압력 × 집단 × (면 전부 · 붙은 면) × W — 침대들의 가장 작은 값 · 가운데 값 · 가장 큰 값 (모든 방위)."""
+    """압력 × 집단 × (면 전부 · 붙은 면) × W — 침대들의 가장 작은 값 · 가운데 값 · 가장 큰 값 (모든 방위).
+    받은 침대를 모두 센다.  n_reference_only = 그 가운데 use_reason 이 적힌 침대 수 (등록 압력도 더 적은 압력도)."""
     groups: Dict[tuple, List[Tuple[dict, dict]]] = {}
     for st in states:
         for line in st["lines"]:
@@ -176,7 +181,7 @@ def summary_rows(states: Iterable[dict]) -> List[Dict[str, str]]:
                 groups.setdefault((st["P_MPa"], line["population"], line["rows"], line["W_Jm2"]), []).append((st, line))
     out = []
     for (P, pop, which, W), got in sorted(groups.items()):
-        row = {"P_MPa": _say(P), "stop": got[0][0]["kind"], "n_bed": str(len(got)), "n_reference_only": str(sum(st["use"] == "reference_only" for st, _ in got)), "population": pop, "rows": which, "W_Jm2": _say(W)}
+        row = {"P_MPa": _say(P), "stop": got[0][0]["kind"], "n_bed": str(len(got)), "n_reference_only": str(sum(bool(st.get("use_reason")) for st, _ in got)), "population": pop, "rows": which, "W_Jm2": _say(W)}
         for c in _SPREAD:
             x = sorted(v for v in (line.get(c, st.get(c)) for st, line in got) if v is not None)
             for w, v in zip(("min", "mid", "max"), (x[0], x[(len(x) - 1) // 2], x[-1]) if x else (None,) * 3):

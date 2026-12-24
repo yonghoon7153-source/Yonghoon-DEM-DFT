@@ -13,6 +13,7 @@ import math
 import random
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -21,6 +22,7 @@ sys.path.insert(0, str(_HERE))
 
 import req04_f0_runner as R  # noqa: E402
 import req04_v8_faces as F  # noqa: E402
+import req04_v8_judge as J  # noqa: E402
 import req04_v8_press as P  # noqa: E402
 import req04_v8_pull as Q  # noqa: E402
 import req04_v8_table as T  # noqa: E402
@@ -160,6 +162,42 @@ class CircleInFace(unittest.TestCase):
         self.assertAlmostEqual(F.circle_inside(half, 1.0), pi / 2, places=13)
         self.assertEqual(F.circle_inside(self.SQ, 0.0), 0.0)
 
+    @staticmethod
+    def distance(poly):
+        """원점에서 다각형의 변까지 가장 짧은 거리 (시험이 따로 센다)."""
+        best = math.inf
+        for (a, b), (c, d) in zip(poly, list(poly[1:]) + [poly[0]]):
+            u, v = c - a, d - b
+            t = min(1.0, max(0.0, -(a * u + b * v) / (u * u + v * v)))
+            best = min(best, math.hypot(a + t * u, b + t * v))
+        return best
+
+    def test_beside_the_face_is_exactly_zero(self):
+        """중심이 면 밖이고 변이 모두 반지름 넘게 떨어져 있으면 꼭 0 (반올림 찌꺼기가 남지 않는다) · 변이나 꼭짓점이 맞닿기만 해도 0."""
+        faces = F.tessellate(random_bed(9), 4.8, 3.4).faces[:200]
+        for k, f in enumerate(faces):
+            size = max(math.hypot(*p) for p in f.poly)
+            for turn in (0.3, 2.1, 4.4):
+                shift = (3.0 * size + 1.0 + 0.01 * k) * math.cos(turn), (3.0 * size + 1.0 + 0.01 * k) * math.sin(turn)
+                poly = tuple((x + shift[0], y + shift[1]) for x, y in f.poly)
+                d = self.distance(poly)
+                for r in (0.05, 0.3, 0.999 * d):
+                    self.assertEqual(F.circle_inside(poly, r), 0.0)
+                    self.assertEqual(F.circle_inside(poly[::-1], r), 0.0)
+        for r in (0.1, 0.4, 0.7):
+            self.assertEqual(F.circle_inside(((r, -1.0), (r + 1.0, -1.0), (r + 1.0, 1.0), (r, 1.0)), r), 0.0)            # 변에 맞닿음
+            self.assertEqual(F.circle_inside(((r, 0.0), (r + 1.0, -1.0), (r + 2.0, 0.0), (r + 1.0, 1.0)), r), 0.0)       # 꼭짓점에 맞닿음
+
+    def test_a_tiny_real_overlap_is_kept(self):
+        """절단값이 없다: 깊이 h 만큼만 들어가도 활꼴의 넓이 (4/3) h √(2 r h) (1 − 3h/20r) 가 나온다."""
+        for r in (0.1, 0.4):
+            for h, tol in ((1e-3, 1e-5), (1e-6, 1e-6), (1e-9, 2e-2)):
+                got = F.circle_inside(((r - h, -1.0), (r + 1.0, -1.0), (r + 1.0, 1.0), (r - h, 1.0)), r)
+                want = 4.0 / 3.0 * h * math.sqrt(2.0 * r * h) * (1.0 - 3.0 * h / (20.0 * r))
+                self.assertLess(rel(got, want), tol, (r, h))
+        inside = ((-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5))                             # 중심이 면 안이면 변이 멀어도 원 전체가 든다
+        self.assertAlmostEqual(F.circle_inside(inside, 0.2), math.pi * 0.04, places=15)
+
     @unittest.skipIf(AR is None, "scipy 가 없다")
     def test_same_as_the_sealed_function(self):
         for f in F.tessellate(random_bed(9), 4.8, 3.4).faces[:150]:
@@ -215,6 +253,30 @@ class Shares(unittest.TestCase):
         self.assertEqual((got[1, 2], got[3, 4]), ((False, True), (False, False)))
         line = next(x for x in T.table(rows, (0.28,)) if (x["population"], x["orient"], x["rows"]) == ("boundary", "all", "all"))
         self.assertEqual((line["n_wide"], line["n_covered"]), (0, 1))
+
+    def test_a_contact_beside_its_face_is_not_bonded(self):
+        """셋째 구가 끼어들어 접촉 원이 제 면 밖에 놓인 쌍 셋 (Codex 의 배열 · 격자 4 × 4 × 4 에 구 하나): 몫 = 꼭 0 → 붙은 면의 수 · 넓이 · 약한 쪽 분위에 들지 않는다."""
+        u = 1.002
+        s = {1 + x + 4 * y + 16 * z: ((x + 0.5) * u, (y + 0.5) * u, (z + 0.5) * u, 0.51 if 1 + x + 4 * y + 16 * z in (22, 23) else 0.50) for x in range(4) for y in range(4) for z in range(4)}
+        s[65] = (2 * u + 0.02, 1.5 * u + 0.47, 1.5 * u + 0.08, 0.60)
+        con = []
+        for i in s:
+            for j in s:
+                if i < j:
+                    d = R._norm(R.minimum_image(tuple(s[j][k] - s[i][k] for k in range(3)), 4 * u, 4 * u))
+                    if d < s[i][3] + s[j][3]:
+                        h = (d * d + s[i][3] ** 2 - s[j][3] ** 2) / (2.0 * d)
+                        con.append((i, j, d, 1.0, math.pi * (s[i][3] ** 2 - h * h)))
+        cells = F.tessellate(s, 4 * u, 4 * u)
+        rows, _ = T.face_rows(cells, s, con)
+        self.assertEqual(T.closed(cells, rows)["failed"], [])
+        beside = {(r["i"], r["j"]) for r in rows if r["kind"] == "contact_beside_face"}
+        self.assertEqual(beside, {(22, 23), (22, 26), (23, 27)})
+        self.assertEqual({r["share"] for r in rows if (r["i"], r["j"]) in beside}, {0.0})
+        line = next(x for x in T.table(rows, (0.28,)) if (x["population"], x["orient"], x["rows"]) == ("inner", "all", "bonded"))
+        self.assertEqual(line["n_face"], 10)
+        self.assertAlmostEqual(line["A_face_um2"], 8.97804, places=5)
+        self.assertAlmostEqual(line["strength_aw_p10_MPa"], 3.35447, places=5)
 
     def test_never_above_one(self):
         wide = [f for f in self.c.faces if f.area > 0]
@@ -356,6 +418,60 @@ class Pressing(unittest.TestCase):
             self.assertIn("at", hit)
             return out["holds"][0]["in_band"]
         self.assertEqual((P.ENTER, in_band(0.005), in_band(0.01)), (0.005, True, False))
+
+    @staticmethod
+    def trace(values, KE=0.0):
+        """정한 판 압력을 그대로 내놓는 가짜 침대: 첫 기록 9.95 (유지의 시작) · 그 뒤 values 에 적힌 것 · 나머지 10."""
+        def state(step, p):
+            return R.BedState(step, 4.0, p, p, (p, p, p), KE, 0.0)
+        bed = types.SimpleNamespace(A=1.0, dt=2.0e-5, state=state(0, 9.8), H=4.0)
+
+        def advance(v, n):
+            step = bed.state.step + n
+            bed.state = state(step, 9.95 if step == 100 else values.get(step, 10.0) if step > 100 else 9.8)
+            return bed.state
+        bed.advance = advance
+        return bed
+
+    def pressed(self, values, KE=0.0):
+        """누르는 쪽의 판정 · 파일에서 다시 센 판정기의 판정 · 준 기록과 파일에서 읽은 기록."""
+        case, given = P.Case("rehearsal", 65, 4.0, (("x", 777),), (10,), ()), []
+        with tempfile.TemporaryDirectory() as t:
+            book = R.RecordFile(Path(t) / "records.tsv", R.RECORD_COLUMNS)
+
+            def note(st, row):
+                given.append((st.step, st.P_top_MPa, st.KE_fJ))
+                book.add(row)
+            out = P.press_through(self.trace(values, KE), [(10, 0.2)], P.small_numbers(65, 4.0), P.Z_PLATE, 10 ** 6, lambda *a: None, note)
+            book.close()
+            text = (Path(t) / "records.tsv").read_text(encoding="utf-8")
+        rows = [dict(zip(R.RECORD_COLUMNS, ln.split("\t"))) for ln in text.splitlines()[1:]]
+        read = [(int(r["step"]), float(r["P_top_MPa"]), float(r["KE_fJ"])) for r in rows]
+        h = out["holds"][0]
+        return h["in_band"] and h["quiet"], not J.holds_from_records(text, case, P.numbers_of(case))[10], given, read, h
+
+    def test_records_come_back_to_the_last_digit(self):
+        values = {200: 10.100000000000001, 300: 9.9 + 1e-15, 400: 10.0 / 3.0 * 3.0000000000000004, 500: math.pi * 3.2}
+        _, _, given, read, _ = self.pressed(values, KE=1.0 / 3.0)
+        self.assertEqual(read, given)
+
+    def test_one_rule_for_the_press_and_the_judge(self):
+        """±1 % 의 양끝은 안 · 한 자리라도 넘으면 밖 — 누르는 쪽과 판정기가 언제나 같은 말을 한다 (Codex 의 네 값 + 아래 끝)."""
+        up, down = 10.0 * (1.0 + 0.01), 10.0 * (1.0 - 0.01)
+        for value, want in ((up, True), (math.nextafter(up, 99.0), False), (10.10000000000002, False), (10.10001, False), (down, True), (math.nextafter(down, 0.0), False), (9.89999, False)):
+            press, judge, *_ = self.pressed({200: value})
+            self.assertEqual((press, judge), (want, want), repr(value))
+        self.assertEqual(self.pressed({200: math.nan})[:2], (False, False))                      # 수가 아닌 기록은 받지 않는다
+        self.assertEqual(self.pressed({}, KE=math.nan)[:2], (False, False))
+        work = self.pressed({})[4]["KE_over_W_last"]                                             # 운동에너지 ÷ 일도 같은 식 · 같은 일
+        self.assertEqual(work, 0.0)
+        W = 1.0 / self.pressed({}, KE=1.0)[4]["KE_over_W_last"]
+        rng = random.Random(8)
+        for _ in range(60):
+            KE = 1.0e-4 * W * (1.0 + rng.choice((-3, -2, -1, 0, 1, 2, 3)) * 1.2e-16)
+            press, judge, *_ = self.pressed({200: 10.0 * (1.01 + rng.choice((-2, -1, 0, 1, 2)) * 1.2e-16)}, KE)
+            self.assertEqual(press, judge)
+        self.assertEqual([self.pressed({}, k * 1.0e-4 * W)[:2] for k in (0.99, 1.01)], [(True, True), (False, False)])
 
     def test_registered_beds_wait_for_a_registration(self):
         """v8 은 아직 등록 글이 없다 → 봉인한 시드로는 시작하지 않는다 · 작은 시험은 봉인한 시드 · 등록 압력을 거부한다."""

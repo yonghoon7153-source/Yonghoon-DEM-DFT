@@ -114,19 +114,32 @@ class PressedBed(R.LammpsBed):
         return contacts
 
 
+def judge_hold(records: Sequence[Tuple[int, float]], KE_last: float, work: float, target: float, num: dict) -> dict:
+    """유지 하나의 판정 — 누르는 쪽과 판정기가 이 함수 하나를 쓴다.
+    records = 그 유지의 (걸음, 판 압력) 전부 · 대역은 양끝을 안으로 친다 · work = 누르기 시작한 때부터 그 유지 끝까지 위 판이 한 일 (멈춤마다의 일을 차례로 더한 것)."""
+    every, want = num["record_every"], num["hold_S1_steps"] // num["record_every"] + 1
+    lo, hi = target * (1.0 - num["band"]), target * (1.0 + num["band"])
+    whole = len(records) == want and all(b[0] - a[0] == every for a, b in zip(records, records[1:]))
+    off = sum(1 for _, p in records if not lo <= p <= hi)
+    quiet = KE_last <= num["ke_ratio"] * work
+    why = "유지 기록이 모자라다" if not whole else f"유지 {len(records)} 기록 가운데 {off} 이 ±1 % 밖이다" if off else "" if quiet else "유지 끝에 아직 움직인다"
+    return {"in_band": whole and not off, "quiet": quiet, "reason": why}
+
+
 def press_through(bed, stages: Sequence[Tuple[float, float]], num: dict, Z: float, cap_steps: float, at_hold_end: Callable[[float, dict], None], on_record=None) -> dict:
-    """멈춤마다: 등록 속도로 누르고 (목표압 앞에서만 느려짐) → 등록 유지 → 적기.  되돌아가지 않는다."""
+    """멈춤마다: 등록 속도로 누르고 (목표압 앞에서만 느려짐) → 등록 유지 → 적기.  되돌아가지 않는다.
+    on_record 가 받는 줄의 수는 되읽으면 끝자리까지 같은 글자다 — 파일에서 다시 센 판정이 누르는 쪽의 판정과 갈리지 않게."""
     rows, holds, W = [], [], 0.0
     for target, v in stages:
-        note = (lambda st, row, t=target: on_record(st, dict(row, phase=f"{row['phase']}_{t:g}"))) if on_record else None
+        note = (lambda st, row, t=target: on_record(st, {**{k: x if isinstance(x, str) else repr(x) for k, x in row.items()}, "phase": f"{row['phase']}_{t:g}"})) if on_record else None
         out = R.drive_press_hold(bed, float(target), v, num["hold_S1_steps"], ENTER, num["record_every"], CTL_EVERY, Z, num["plate_clip"], "from_start", cap_steps, note)
+        held = [(r["step"], r["P_top_MPa"]) for r in out["rows"] if r["phase"] == "hold"]
         for r in out["rows"]:
             r["phase"] = f"{r['phase']}_{target:g}"
         rows += out["rows"]
         W += out["W_comp_fJ"]
         h = dict(out["hold"], P_MPa=target, KE_over_W_last=out["rows"][-1]["KE_fJ"] / W, steps=out["steps"])
-        h["in_band"] = h["n_records"] == h["n_expected"] and h["P_min_MPa"] >= target * (1.0 - num["band"]) and h["P_max_MPa"] <= target * (1.0 + num["band"])
-        h["quiet"] = h["KE_over_W_last"] <= num["ke_ratio"]
+        h.update(judge_hold(held, out["rows"][-1]["KE_fJ"], W, float(target), num))
         holds.append(h)
         at_hold_end(target, h)
     return {"rows": rows, "holds": holds, "W_comp_fJ": W}
