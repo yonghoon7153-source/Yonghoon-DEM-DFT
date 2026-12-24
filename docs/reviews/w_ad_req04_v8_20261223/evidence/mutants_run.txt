@@ -49,3 +49,23 @@ caught  steps of earlier stages counted into this one
 caught  stop signals a foreign process
 caught  dead launcher not reported
 caught  half-written record read
+
+# Codex 리뷰 뒤 고친 줄 (12-24 · 열여덟 · 유지 규칙의 셋은 함수가 옮겨져 다시 겨눔)
+caught  hold band five times wider
+caught  missing hold records accepted
+caught  motion at the end of the hold ignored
+caught  rounding residue counted as bonded
+caught  real overlaps near the rim cut to zero
+caught  a circle deep inside its face called beside it
+caught  distance to the line instead of the edge
+caught  records rounded to 15 digits
+caught  ends of the band left out
+caught  other work in the ratio of the press
+caught  contact beside its face not named
+caught  touching pairs counted as apart
+caught  gap taken over touching pairs too
+caught  energy by count taken from the area quantiles
+caught  reasons at extra pressures not counted
+caught  left-over folder of a cut collection not removed
+caught  half-made file already has the name to send
+caught  two collections at once

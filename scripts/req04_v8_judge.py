@@ -50,18 +50,14 @@ def needed_files(case: press.Case) -> List[str]:
 
 
 def holds_from_records(text: str, case: press.Case, num: dict) -> Dict[int, str]:
-    """멈춤 → '' (가라앉음) 이나 까닭.  기록 (100 걸음마다) 에서 다시 센다."""
+    """멈춤 → '' (가라앉음) 이나 까닭.  기록 (100 걸음마다) 에서 다시 센다 — 재는 법은 누르는 쪽과 같은 함수 (`press.judge_hold`)."""
     lines = [ln.split("\t") for ln in text.splitlines()]
     rows = [dict(zip(lines[0], ln)) for ln in lines[1:]]
-    every, want, out, work = num["record_every"], num["hold_S1_steps"] // num["record_every"] + 1, {}, 0.0
+    out, work = {}, 0.0
     for P in case.all_stops():
         held = [r for r in rows if r["phase"] == f"hold_{P:g}"]
-        steps = [int(r["step"]) for r in held]
         work += float(held[-1]["W_top_fJ"]) if held else 0.0
-        off = [r for r in held if abs(float(r["P_top_MPa"]) - P) > num["band"] * P]
-        out[P] = ("유지 기록이 모자라다" if len(held) != want or any(b - a != every for a, b in zip(steps, steps[1:])) else
-                  f"유지 {len(held)} 기록 가운데 {len(off)} 이 ±1 % 밖이다" if off else
-                  "유지 끝에 아직 움직인다" if not float(held[-1]["KE_fJ"]) <= num["ke_ratio"] * work else "")
+        out[P] = press.judge_hold([(int(r["step"]), float(r["P_top_MPa"])) for r in held], float(held[-1]["KE_fJ"]) if held else math.nan, work, float(P), num)["reason"]
     return out
 
 

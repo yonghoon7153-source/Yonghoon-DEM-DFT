@@ -248,8 +248,24 @@ def _slice(r: float, ax: float, ay: float, bx: float, by: float) -> float:
     return pie(ax, ay, p1[0], p1[1]) + 0.5 * (p1[0] * p2[1] - p1[1] * p2[0]) + pie(p2[0], p2[1], bx, by)
 
 
+def _beside(poly: Sequence[Tuple[float, float]], r: float) -> bool:
+    """원의 중심이 다각형 밖이고 모든 변이 반지름 이상 떨어져 있나 (맞닿기만 한 것도 그렇다)."""
+    sides = set()
+    for (ax, ay), (bx, by) in zip(poly, list(poly[1:]) + [poly[0]]):
+        dx, dy = bx - ax, by - ay
+        q = dx * dx + dy * dy
+        t = min(1.0, max(0.0, -(ax * dx + ay * dy) / q)) if q > 0.0 else 0.0
+        if (ax + t * dx) ** 2 + (ay + t * dy) ** 2 < r * r:
+            return False
+        turn = ax * by - ay * bx
+        if turn != 0.0:
+            sides.add(turn > 0.0)
+    return len(sides) == 2                                     # 중심이 안이면 모든 변을 한쪽으로 돈다
+
+
 def circle_inside(poly: Sequence[Tuple[float, float]], r: float) -> float:
-    """원 (중심 = 원점 · 반지름 r) 가운데 볼록 다각형 안에 든 넓이 (정확식)."""
-    if r <= 0.0 or len(poly) < 3:
+    """원 (중심 = 원점 · 반지름 r) 가운데 볼록 다각형 안에 든 넓이 (정확식).
+    원이 면에 닿지 않으면 꼭 0 이다 — 부호 있는 부채꼴의 합은 0 이어야 할 때 10⁻¹⁸ 쯤의 찌꺼기를 남겨, '붙은 면' 으로 잘못 세게 한다."""
+    if r <= 0.0 or len(poly) < 3 or _beside(poly, r):
         return 0.0
     return abs(math.fsum(_slice(r, a[0], a[1], b[0], b[1]) for a, b in zip(poly, list(poly[1:]) + [poly[0]])))
