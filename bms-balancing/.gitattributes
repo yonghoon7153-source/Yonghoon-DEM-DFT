@@ -404,3 +404,8 @@ evidence/reil_opts2_impl_request_v4_20261224/** -text
 evidence/reil_opts2_impl_send_v4_20261224/** -text
 reviews/review_reil_cobyqa_opts_impl_v4_20261224/** -text
 evidence/reil_opts2_impl_v4_review_check_20261224/** -text
+# 2026-12-24: COBYQA 옵션 v2 구현 요청서 v5 (REIL-COBYQA-OPTS-IMPL-v5 · 원장 §227) — 계산 근거와 인용 확인 · 발송 자료 · 검토 회신 (<창>/ = ZIP 원본 + originals/) · 회신의 확인 기록 — 넷 모두 바이트보다 먼저 — bytes 그대로
+evidence/reil_opts2_impl_request_v5_20261224/** -text
+evidence/reil_opts2_impl_send_v5_20261224/** -text
+reviews/review_reil_cobyqa_opts_impl_v5_20261224/** -text
+evidence/reil_opts2_impl_v5_review_check_20261224/** -text
