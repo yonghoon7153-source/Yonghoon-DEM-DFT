@@ -1,0 +1,50 @@
+A. 무작위 정상 실행 600 — 두 항목 모두 참 600 · 잘못 거부 0
+   멈춘 꼴: 멈추지 않음 61 · 900 s 를 넘긴 unit 36 · 마지막 wave 를 시작하지 않음 32 · 구조 중지 73 · 측정 마감 39 · 작업자가 본 마감 42 · 비용 투영 41 · 진행 중 900 s 초과 35 · 메모리 상한 47 · 늦은 표본 41 · 비정상 종료 30 · 시작하지 못한 wave 37 · 디스크 한도 43 · 규칙의 예외 43
+   섞인 것: 행 637,440 · 첫 wave 에서 멈춘 실행 151 · ρ 를 하나라도 건너뛴 실행 516 · 평가가 없는 행이 든 실행 359 · 돌려받은 부분 기록 248 · 돌려받지 못한 행 1,488 · 인계할 unit 이 없는 실행 173
+B. 같은 실행에 변조 하나씩 600 (변조의 종류 35) — 적힌 항목이 거짓 600 · 놓침 0
+   시작점 · 시작점과 첫 인자를 같이 옮김 22: 6 start_value 22
+   시작점 · 첫 인자만 옮김 28: 6 first_call 28
+   시작점 · 이동 표지 하나를 뒤집음 20: 6 start_value 20
+   시작점 · 옛 반경 1.0 의 시작점으로 적음 23: 6 start_value 23
+   시작점 · 평가한 행을 미관측으로 적음 24: 6 first_call 24
+   시작점 · 평가가 없는 행에 첫 인자를 적음 14: 6 no_call_value 14
+   시작점 · 평가가 없는 행을 정상 종료로 적음 13: 4 unit_verdict 13
+   시작점 · 작업자 번호를 바꿈 30: 5 row_identity 30
+   시작점 · 멈추지 않은 실행에 시작 안 한 행 3: 2 rho_run_without_precondition 3
+   시작점 · ρ 의 값을 바꿈 18: 2 rho_value 18
+   시작점 · 적힌 분모를 바꿈 17: 2 rho_denominators 17
+   시작점 · 두 행의 시작점을 맞바꿈 24: 5 row_identity 24
+   시작점 · 두 unit 의 행을 맞바꿈 24: 2 rho_denominators 6 · 2 rho_not_run_without_cause 2 · 2 rho_run_without_precondition 1 · 4 unit_verdict 1 · 5 task_order 14
+   시작점 · 행 하나를 지움 25: 2 rho_run_without_precondition 12 · 5 task_order 13
+   시작점 · 다른 행의 사본으로 바꿈 20: 5 task_order 20
+   시작점 · 전역 중지를 지움 22: 2 rho_not_run_without_cause 5 · 2 stop 2 · 4 missing_stop 15
+   시작점 · 감시 줄 하나를 지우고 수를 맞춤 13: 2 stop 12 · 4 line_count 1
+   시작점 · 인계할 unit 을 뺌 18: 8 handoff_list 18
+   시작점 · 뺀 unit 을 인계함 17: 8 handoff_list 17
+   시작점 · 준비가 마감을 넘겼다고 적음 24: 2 waves_zero 24
+   시작점 · 작업 번호의 끝을 바꿈 22: 3 next_task_id 22
+   시작점 · ρ 를 까닭 없이 숨김 2: 2 rho_not_run_without_cause 2
+   시작점 · 앞 조건이 없는 ρ 를 돌림 5: 2 rho_run_without_precondition 5
+   시작점 · 부분 기록의 신원을 바꿈 7: 7 partial_identity 7
+   시작점 · 부분 기록의 시작점과 첫 인자를 같이 옮김 5: 7 partial_start_value 5
+   시작점 · 부분 기록의 평가 수를 0 으로 적음 6: 7 partial_eval_bound 4 · 7 partial_no_call_value 2
+   시작점 · 감시 줄의 부분 기록을 지움 6: 7 pair 6
+   시작점 · 행의 부분 기록을 지움 5: 7 pair 5
+   옵션 · 한 행의 옵션을 옛 반경으로 21: 6 row_options 21
+   옵션 · 부분 기록의 옵션을 옛 반경으로 7: 6 partial_options 7
+   옵션 · 한 기록의 옵션을 옛 반경으로 26: 3 meta 26
+   옵션 · 비용 규칙 하나의 maxfev 를 바꿈 22: 3 maxfev 22
+   옵션 · 비용 규칙 하나를 지움 22: 3 maxfev 22
+   옵션 · 식별의 세대를 옛 이름으로 21: 4 identity 21
+   옵션 · STORE_A 의 스키마를 v1 으로 24: 5 schema 24
+C. 사실 하나만 다른 두 실행을 섞은 기록 847 — 거부 847 · 받아들임 0
+   끝에서 달라진 입력 142: 8 handoff_list 63 · 12 identity_copy 51 · 12 valid_pieces 14 · 12 run_a_copy 10 · 12 launcher_copy 4
+   오류로 끝난 행 하나 156: 5 rows_copy 128 · 2 valid_value 28
+   시작한 작업 하나 101: 5 row_form 62 · 5 rows_copy 28 · 11 integrity_copy 7 · 11 experiment_copy 2 · 10 not_run_text 1 · 11 counts_copy 1
+   900 s 를 넘긴 unit 33: options_binding 3 rule_wave + 2 stop 13 · 2 stop 8 · options_binding 3 rule_wave + 4 unit_verdict 4 · 4 unit_verdict 3 · options_binding 3 rule_wave + 9 rule_copy 1 · options_binding 3 rule_wave + 8 handoff_list 1
+   평가가 없는 행 하나 123: 5 rows_copy 76 · 2 valid_value 29 · 4 unit_verdict 14 · 11 integrity_copy 3 · 6 no_call_note 1
+   중지의 까닭 51: options_binding 3 rule_wave + 2 stop 17 · 2 stop 12 · options_binding 3 rule_wave + 5 rows_copy 4 · options_binding 3 rule_wave + 4 row_reason 4 · 5 rows_copy 3 · options_binding 3 rule_wave + 9 operation_copy 2
+   늦은 반환 137: 8 handoff_list 67 · 12 deadline_copy 41 · 12 run_a_copy 14 · 12 valid_pieces 13 · 12 launcher_copy 2
+   끝난 작업 하나 87: 5 row_form 29 · 4 row_reason 13 · 4 unit_verdict 12 · options_binding 6 row_options + 4 unit_verdict 9 · 5 row_identity 6 · 2 unreadable 5
+   부분 기록의 첫 평가 15: 5 rows_copy 11 · 7 pair 4
+   돌려받은 부분 기록 하나 2: 11 integrity_copy 1 · 7 pair 1

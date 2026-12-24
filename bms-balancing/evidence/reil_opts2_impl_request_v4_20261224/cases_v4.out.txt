@@ -1,0 +1,398 @@
+== 폴더의 사본으로도 보는 것 40
+box_file — 시작점 1 box_file — 바탕 complete
+   재료: box_sha
+npy_file — 시작점 1 npy_files — 바탕 complete
+   재료: npy_sha.sobol_A0_their_box_seed0.npy
+arrays_manifest — 시작점 1 arrays_manifest — 바탕 complete
+   재료: arr_sha
+unit_hidden_wrong_reason — 시작점 2 not_run_reason — 바탕 다시 지음
+unit_hidden_data_gate — 시작점 2 not_run_reason — 바탕 다시 지음
+rho_hidden — 시작점 2 rho_not_run_without_cause — 바탕 다시 지음
+rho_hidden_before_the_stop — 시작점 2 rho_not_run_without_cause — 바탕 다시 지음
+supervisor_x0 — 시작점 4 line_plan — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].task_run_x0.<번호>[][]
+pair_swap — 시작점 5 row_identity — 바탕 complete
+   STORE_A · ROWS_A: [작업 130 · 작업 131] 행의 run_id · 행의 x0[] ×8
+unit_swap — 시작점 5 task_order — 바탕 complete
+   STORE_A · ROWS_A: [작업 0 … 작업 255 의 256 곳] 행의 active.bounds · 행의 region · 행의 t_end · 행의 t_start · 행의 t_start_rel · 행의 task_id · 행의 unit · 행의 x0[] ×1024 · 행의 x_base[] ×1024 · 행의 x_first[] ×1024
+row_order_in_unit — 시작점 5 task_order — 바탕 complete
+   STORE_A · ROWS_A: [작업 133 · 작업 134] 행의 fun · 행의 run_id · 행의 t_end · 행의 t_start · 행의 t_start_rel · 행의 task_id · 행의 value · 행의 worker · 행의 x0[] ×8 · 행의 x_base[] ×8 · 행의 start_moved[] · 행의 start_moved_any · 행의 x_first[] ×8
+duplicate_row — 시작점 5 task_order — 바탕 complete
+   STORE_A · ROWS_A: [작업 137] 행의 fun · 행의 run_id · 행의 t_end · 행의 t_start · 행의 t_start_rel · 행의 task_id · 행의 value · 행의 worker · 행의 x0[] ×4 · 행의 x_base[] ×4 · 행의 x_first[] ×4
+missing_row — 시작점 5 task_order — 바탕 complete
+   STORE_A: [J_V|A1|0] phase_a.<unit>
+   ROWS_A: rows
+rows_a_only — 시작점 5 rows_copy — 바탕 complete
+   ROWS_A: [작업 77] 행의 wall
+x_base_and_x_first_changed — 시작점 6 start_value — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 x_base[] · 행의 x_first[]
+x_first_only — 시작점 6 first_call — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 x_first[]
+moved_flag_only — 시작점 6 start_value — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 start_moved[]
+no_call_with_value — 시작점 6 no_call_value — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 active · 행의 error · 행의 feasibility_class · 행의 fun · 행의 message · 행의 n_eval · 행의 n_out_NE · 행의 n_out_PE · 행의 nfev · 행의 nit · 행의 residuals · 행의 status · 행의 termination · 행의 value · 행의 warnings_n_total · 행의 witness · 행의 x · 행의 x_first_note
+no_call_without_note — 시작점 6 no_call_note — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 active · 행의 error · 행의 feasibility_class · 행의 fun · 행의 message · 행의 n_eval · 행의 n_out_NE · 행의 n_out_PE · 행의 nfev · 행의 nit · 행의 residuals · 행의 status · 행의 termination · 행의 value · 행의 warnings_n_total · 행의 witness · 행의 x · 행의 x_first
+evaluated_without_value — 시작점 6 first_call — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 x_first
+partial_x_base_and_x_first_changed — 시작점 7 partial_start_value — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial.x_base[] · 행의 structural_partial.x_first[]
+   SUPERVISOR_A: [wave 3] [].structural[].partial.x_base[] · [].structural[].partial.x_first[]
+partial_missing_in_row — 시작점 7 pair — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial
+partial_missing_in_line — 시작점 7 pair — 바탕 stopped
+   SUPERVISOR_A: [wave 3] [].structural
+partial_no_call_with_value — 시작점 7 partial_no_call_value — 바탕 stopped_no_call_partial
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial.x_first
+   SUPERVISOR_A: [wave 3] [].structural[].partial.x_first
+unit_never_observed — 시작점 8 handoff_unobserved — 바탕 다시 지음
+seal_manifest — 시작점 1 seal_manifest · 옵션 1 seal_manifest — 바탕 complete
+   재료: seal_sha
+options_file — 옵션 1 options_file — 바탕 complete
+   재료: opt_sha
+planned_value — 옵션 2 planned — 바탕 complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤
+   재료: seal_sha · seal.COBYQA_OPTIONS.json · opt_sha · opt.options.final_tr_radius.planned
+   STORE_A · END_RECORD: options.sealed_sha256 · options.seal_manifest_sha256
+   HEADER: approval.binding.inputs.<파일>.sha256 · argv[] · arrays.c6_manifest_sha256 · consumed_binding.inputs.<파일>.sha256 · identity.manifest_sha256_actual · identity.manifest_sha256_expected · identity.record.seal_manifest_sha256 · inputs_start.<파일>.expected.sha256 · inputs_start.<파일>.sha256 · options.sealed_sha256 · options.seal_manifest_sha256
+   IDENTITY: end.<파일>.expected.sha256 · end.<파일>.sha256 · start.<파일>.expected.sha256 · start.<파일>.sha256
+   META: argv[]
+   PRECHECK: approval.binding.inputs.<파일>.sha256 · consumed.inputs.<파일>.sha256 · inputs.<파일>.sha256 · seal_lock.manifest_sha256
+documented_false — 옵션 2 documented — 바탕 complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤
+   재료: seal_sha · seal.COBYQA_OPTIONS.json · opt_sha · opt.options.scale.documented
+   STORE_A · END_RECORD: options.sealed_sha256 · options.seal_manifest_sha256
+   HEADER: approval.binding.inputs.<파일>.sha256 · argv[] · arrays.c6_manifest_sha256 · consumed_binding.inputs.<파일>.sha256 · identity.manifest_sha256_actual · identity.manifest_sha256_expected · identity.record.seal_manifest_sha256 · inputs_start.<파일>.expected.sha256 · inputs_start.<파일>.sha256 · options.sealed_sha256 · options.seal_manifest_sha256
+   IDENTITY: end.<파일>.expected.sha256 · end.<파일>.sha256 · start.<파일>.expected.sha256 · start.<파일>.sha256
+   META: argv[]
+   PRECHECK: approval.binding.inputs.<파일>.sha256 · consumed.inputs.<파일>.sha256 · inputs.<파일>.sha256 · seal_lock.manifest_sha256
+accepted_false — 옵션 2 accepted — 바탕 complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤
+   재료: seal_sha · seal.COBYQA_OPTIONS.json · opt_sha · opt.accepted
+   STORE_A · END_RECORD: options.sealed_sha256 · options.seal_manifest_sha256
+   HEADER: approval.binding.inputs.<파일>.sha256 · argv[] · arrays.c6_manifest_sha256 · consumed_binding.inputs.<파일>.sha256 · identity.manifest_sha256_actual · identity.manifest_sha256_expected · identity.record.seal_manifest_sha256 · inputs_start.<파일>.expected.sha256 · inputs_start.<파일>.sha256 · options.sealed_sha256 · options.seal_manifest_sha256
+   IDENTITY: end.<파일>.expected.sha256 · end.<파일>.sha256 · start.<파일>.expected.sha256 · start.<파일>.sha256
+   META: argv[]
+   PRECHECK: approval.binding.inputs.<파일>.sha256 · consumed.inputs.<파일>.sha256 · inputs.<파일>.sha256 · seal_lock.manifest_sha256
+implementation_names — 옵션 2 implementation — 바탕 complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤
+   재료: seal_sha · seal.COBYQA_OPTIONS.json · opt_sha · opt.implementation_files_sha256.scipy/_lib/cobyqa/models.py
+   STORE_A · END_RECORD: options.sealed_sha256 · options.seal_manifest_sha256
+   HEADER: approval.binding.inputs.<파일>.sha256 · argv[] · arrays.c6_manifest_sha256 · consumed_binding.inputs.<파일>.sha256 · identity.manifest_sha256_actual · identity.manifest_sha256_expected · identity.record.seal_manifest_sha256 · inputs_start.<파일>.expected.sha256 · inputs_start.<파일>.sha256 · options.sealed_sha256 · options.seal_manifest_sha256
+   IDENTITY: end.<파일>.expected.sha256 · end.<파일>.sha256 · start.<파일>.expected.sha256 · start.<파일>.sha256
+   META: argv[]
+   PRECHECK: approval.binding.inputs.<파일>.sha256 · consumed.inputs.<파일>.sha256 · inputs.<파일>.sha256 · seal_lock.manifest_sha256
+header_options — 옵션 3 meta — 바탕 complete
+   HEADER: options.passed.<옵션>
+store_options — 옵션 3 meta — 바탕 complete
+   STORE_A: options.passed.<옵션>
+end_options — 옵션 3 meta — 바탕 complete
+   END_RECORD: options.passed.<옵션>
+one_value_everywhere — 옵션 3 meta — 바탕 complete
+   STORE_A: options.passed.<옵션> / [작업 256 … 작업 1279 의 1280 곳] 행의 options_received.<옵션>
+   ROWS_A: [작업 0 … 작업 1279 의 1280 곳] 행의 options_received.<옵션>
+   HEADER · END_RECORD: options.passed.<옵션>
+header_generation — 옵션 4 identity — 바탕 complete
+   HEADER: identity.options_generation
+store_schema_v1 — 옵션 5 schema — 바탕 complete
+   STORE_A: schema
+end_schema_v1 — 옵션 5 schema — 바탕 complete
+   END_RECORD: schema
+one_row — 옵션 6 row_options — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 options_received.<옵션>
+one_partial — 옵션 6 partial_options — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial.options_received.<옵션>
+   SUPERVISOR_A: [wave 3] [].structural[].partial.options_received.<옵션>
+== 함수를 바로 불러서만 보는 것 49
+no_call_but_converged — 시작점 6 no_call_termination — 바탕 다시 지음
+data_unit_hidden_alone — 시작점 2 not_run_reason — 바탕 다시 지음
+rho_run_on_a_zero_denominator — 시작점 2 rho_run_without_precondition — 바탕 complete
+   STORE_A: [작업 256] 행의 fun · 행의 value / [rho|A0|0] rho_denominators.<unit>[]
+   ROWS_A: [작업 256] 행의 fun · 행의 value
+denominator_changed — 시작점 2 rho_denominators — 바탕 complete
+   STORE_A: [rho|A0|1] rho_denominators.<unit>[]
+call_flag_only — 시작점 4 uncalled_line — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].supervise_called
+partial_task_id_changed — 시작점 7 partial_identity — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial.task_id
+   SUPERVISOR_A: [wave 3] [].structural[].partial.task_id
+partial_count_erased — 시작점 7 partial_eval_bound — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial.x_first · 행의 structural_partial.x_first_note · 행의 structural_partial.n_eval
+   SUPERVISOR_A: [wave 3] [].structural[].partial.x_first · [].structural[].partial.x_first_note · [].structural[].partial.n_eval
+rule_maxfev — 옵션 3 maxfev — 바탕 complete
+   RULE_A: rules[].params.maxfev · waves[].stop_rule.params.maxfev
+record_file_changed_later — 시작점 1 record_files · 옵션 1 record_files — 바탕 complete
+   재료: rec_sha.STORE_A.json
+waves_zero_without_the_deadline — 시작점 2 waves_zero — 바탕 waves_zero
+   END_RECORD: prep_exceeded
+waves_zero_with_leftovers — 시작점 2 waves_zero — 바탕 waves_zero
+   STORE_A: [J_Vs|A0|0] not_run.<unit>
+deadline_flag_with_waves — 시작점 2 waves_zero — 바탕 complete
+   END_RECORD: prep_exceeded
+stop_only_in_the_last_line — 시작점 2 stop — 바탕 다시 지음
+stop_in_an_earlier_line — 시작점 2 stop — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].global_stop · [].global_stop_returned
+stop_without_a_cause — 시작점 2 stop — 바탕 다시 지음
+stop_seen_by_the_monitor_only — 시작점 2 stop — 바탕 complete
+   SUPERVISOR_A: [wave 2] [].global_stop
+unknown_name_among_the_not_run — 시작점 2 not_run_reason — 바탕 complete
+   STORE_A: not_run.<unit>
+rho_hidden_as_a_gate — 시작점 2 not_run_reason — 바탕 stopped
+   STORE_A: [rho|A0|2] not_run.<unit>.category
+denominator_for_a_rho_that_did_not_run — 시작점 2 rho_denominators — 바탕 stopped
+   STORE_A: [rho|A0|2] rho_denominators.<unit>
+rho_value_does_not_follow_the_denominators — 시작점 2 rho_value — 바탕 complete
+   STORE_A · ROWS_A: [작업 900] 행의 value
+next_task_id_is_short — 시작점 3 next_task_id — 바탕 complete
+   STORE_A: next_task_id
+one_line_missing — 시작점 4 line_count — 바탕 complete
+   SUPERVISOR_A: (파일 전체)
+   RULE_A: rules · waves
+   END_RECORD: runner.calls · runner.supervise_calls · runner.supervisor_lines · waves
+call_flag_and_count — 시작점 4 uncalled_line · 옵션 3 rule_wave — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].supervise_called
+   RULE_A: rules · waves[].supervise_called · waves[].stop_rule
+   END_RECORD: runner.supervise_calls
+uncalled_wave_marked_as_called — 시작점 4 called_line · 옵션 3 rule_wave — 바탕 last_wave_not_started
+   SUPERVISOR_A: [wave 4] [].supervise_called · [].reason · [].global_stop
+   RULE_A: rules · waves[].supervise_called · waves[].stop_rule
+   END_RECORD: runner.supervise_calls
+uncalled_line_with_a_structural_list — 시작점 4 uncalled_line — 바탕 last_wave_not_started
+   SUPERVISOR_A: [wave 4] [].structural
+finished_rows_in_an_uncalled_wave — 시작점 4 uncalled_line — 바탕 complete
+   SUPERVISOR_A: [wave 4] [].global_stop · [].global_stop_returned · [].reason · [].structural · [].supervise_called
+   RULE_A: rules · waves[].supervise_called · waves[].stop_rule
+   END_RECORD: runner.supervise_calls · runner.persistent_stop
+unfinished_rows_without_a_stop — 시작점 4 missing_stop — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 active · 행의 components · 행의 cpu · 행의 error · 행의 feasibility_class · 행의 fun · 행의 message · 행의 n_eval · 행의 n_nonfinite · 행의 n_out_NE · 행의 n_out_PE · 행의 nfev · 행의 nit · 행의 objective · 행의 options_received · 행의 reeval_error · 행의 region · 행의 residuals · 행의 row · 행의 run_id · 행의 seed · 행의 state · 행의 status · 행의 t_end · 행의 t_start · 행의 t_start_rel · 행의 termination · 행의 unit · 행의 value · 행의 wall · 행의 warnings · 행의 warnings_distinct_exact · 행의 warnings_n_distinct · 행의 warnings_n_overflow · 행의 warnings_n_total · 행의 warnings_n_truncated · 행의 witness · 행의 x · 행의 x0 · 행의 x_base · 행의 start_moved · 행의 start_moved_any · 행의 start_fixed · 행의 start_projected · 행의 x_first · 행의 x_first_note · 행의 interrupt_reason
+   SUPERVISOR_A: [wave 1] [].units.<unit>.p5
+   END_RECORD: handoff.units / [J_V|A1|0] handoff.excluded.<unit>
+finished_unit_marked_incomplete — 시작점 4 unit_verdict — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].units.<unit>.p5
+call_count_only — 시작점 4 call_counts · 옵션 3 maxfev — 바탕 complete
+   END_RECORD: runner.supervise_calls
+rows_of_a_unit_that_did_not_run — 시작점 5 unit_set — 바탕 complete
+   STORE_A: [J_Vs|A0|0] phase_a.<unit>
+true_in_x_base — 시작점 6 start_type — 바탕 complete
+   STORE_A · ROWS_A: [작업 645] 행의 x_base[]
+true_in_x_first — 시작점 6 first_call — 바탕 complete
+   STORE_A · ROWS_A: [작업 645] 행의 x_first[]
+partial_x0_changed — 시작점 7 partial_identity — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial.x0[]
+   SUPERVISOR_A: [wave 3] [].structural[].partial.x0[]
+partial_copies_differ_in_type — 시작점 7 pair — 바탕 stopped
+   SUPERVISOR_A: [wave 3] [].structural[].partial.worker
+entry_twice — 시작점 7 pair — 바탕 stopped
+   SUPERVISOR_A: [wave 3] [].structural
+entry_number_is_true — 시작점 7 entry_task — 바탕 다시 지음
+entry_for_a_task_of_an_earlier_wave — 시작점 7 entry_task — 바탕 stopped
+   SUPERVISOR_A: [wave 3] [].structural
+partial_on_a_finished_row — 시작점 6 row_result — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1024] 행의 structural_partial
+   SUPERVISOR_A: [wave 3] [].structural
+entry_moved_to_an_earlier_line — 시작점 4 missing_stop — 바탕 stopped
+   SUPERVISOR_A: [wave 1 · wave 3] [].structural
+entry_without_partial — 시작점 7 entry_partial — 바탕 stopped
+   SUPERVISOR_A: [wave 3] [].structural[].partial
+returned_partial_without_a_number — 시작점 7 entry_task — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial
+   SUPERVISOR_A: [wave 3] [].structural[].task_id
+returned_partial_erased_everywhere — 시작점 7 structural_missing — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial
+   SUPERVISOR_A: [wave 3] [].structural
+finished_unit_dropped_from_the_handoff — 시작점 8 handoff_list — 바탕 complete
+   END_RECORD: handoff.units / [J_V|A1|0] handoff.excluded.<unit>
+unfinished_unit_in_the_handoff — 시작점 8 handoff_list — 바탕 stopped
+   END_RECORD: handoff.units
+nothing_checked — 시작점 8 nothing_checked — 바탕 다시 지음
+first_wave_not_started — 시작점 8 nothing_checked — 바탕 다시 지음
+all_documented_false — 옵션 2 all_documented — 바탕 complete — 판정기의 고정값 둘도 바꾼 봉인에 맞춤
+   재료: seal_sha · seal.COBYQA_OPTIONS.json · opt_sha · opt.all_documented
+   STORE_A · END_RECORD: options.sealed_sha256 · options.seal_manifest_sha256
+   HEADER: approval.binding.inputs.<파일>.sha256 · argv[] · arrays.c6_manifest_sha256 · consumed_binding.inputs.<파일>.sha256 · identity.manifest_sha256_actual · identity.manifest_sha256_expected · identity.record.seal_manifest_sha256 · inputs_start.<파일>.expected.sha256 · inputs_start.<파일>.sha256 · options.sealed_sha256 · options.seal_manifest_sha256
+   IDENTITY: end.<파일>.expected.sha256 · end.<파일>.sha256 · start.<파일>.expected.sha256 · start.<파일>.sha256
+   META: argv[]
+   PRECHECK: approval.binding.inputs.<파일>.sha256 · consumed.inputs.<파일>.sha256 · inputs.<파일>.sha256 · seal_lock.manifest_sha256
+options_error_without_a_field — 옵션 3 options_error — 바탕 complete
+   END_RECORD: options_error
+identity_with_problems — 옵션 4 identity — 바탕 complete
+   HEADER: identity.problems
+== 함수를 바로 불러서만 보는 것 · v4 에서 더함 57
+returned_partial_made_an_unnumbered_event — 시작점 7 entry_task — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial
+   SUPERVISOR_A: [wave 3] [].structural[].task_id · [].structural[].partial
+returned_partial_made_a_worker_event — 시작점 7 structural_reason — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial
+   SUPERVISOR_A: [wave 3] [].structural[].origin · [].structural[].stage · [].structural[].task_id · [].structural[].partial
+first_of_two_events_erased — 시작점 7 structural_reason — 바탕 two_different_errors
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial
+   SUPERVISOR_A: [wave 3] [].structural
+reason_replaced_except_in_the_rows — 시작점 4 row_reason — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial
+   SUPERVISOR_A: [wave 3] [].global_stop · [].global_stop_returned · [].structural
+   END_RECORD: runner.persistent_stop
+over_900_s_called_within — 시작점 4 unit_verdict — 바탕 stopped_after_all_rows_finished
+   SUPERVISOR_A: [wave 1] [].units.<unit>.p5
+   END_RECORD: handoff.units / [J_V|A1|0] handoff.excluded.<unit>
+over_900_s_called_within_and_the_check_erased — 시작점 4 unit_verdict — 바탕 slow_unit_in_a_stopped_wave
+   SUPERVISOR_A: [wave 1] [].post_checks · [].units.<unit>.p5
+   END_RECORD: handoff.units / [J_V|A1|0] handoff.excluded.<unit>
+over_900_s_without_its_post_check — 시작점 4 post_checks — 바탕 slow_unit_in_a_stopped_wave
+   SUPERVISOR_A: [wave 1] [].post_checks
+rules_of_two_waves_swapped — 시작점 9 rule_copy · 옵션 3 rule_wave — 바탕 last_wave_not_started
+   RULE_A: waves[].supervise_called ×2 · waves[].stop_rule ×2
+rule_of_one_wave_written_twice — 옵션 3 rule_wave — 바탕 complete
+   RULE_A: [rho|A0|0 … J_D|A0|2 의 8 곳] rules[].closed_at.<unit> / rules[].closed_units · rules[].params.deadline_rel · rules[].params.n_tasks · rules[].params.units · rules[].params.wave_id
+nan_component_in_a_valid_rho_row — 시작점 2 valid_value — 바탕 complete
+   STORE_A · ROWS_A: [작업 896] 행의 components.J_D
+nan_value_in_a_denominator_unit — 시작점 2 valid_value — 바탕 complete
+   STORE_A · ROWS_A: [작업 5] 행의 value
+partial_count_is_text — 시작점 7 partial_eval_bound — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1029] 행의 structural_partial.n_eval
+   SUPERVISOR_A: [wave 3] [].structural[].partial.n_eval
+called_with_59_s_left — 시작점 4 line_time — 바탕 다시 지음
+bad_wall_time_in_a_row — 시작점 4 unit_verdict — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 wall
+bad_wall_time_without_its_post_check — 시작점 4 post_checks — 바탕 invalid_bad_wall_time
+   SUPERVISOR_A: [wave 3] [].post_checks
+unknown_row_state — 시작점 5 row_state — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1030] 행의 state
+started_row_without_a_start_time — 시작점 5 row_form — 바탕 stopped
+   STORE_A · ROWS_A: [작업 1030] 행의 t_start_rel
+solver_error_with_a_result — 시작점 6 row_result — 바탕 no_call_row
+   STORE_A · ROWS_A: [작업 391] 행의 x
+witness_against_the_residuals — 시작점 6 row_witness — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 witness
+class_against_the_residuals — 시작점 6 row_witness — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 residuals.box · 행의 residuals.box_by_coord[]
+reason_replaced_everywhere — 시작점 9 stop_text — 바탕 dead_worker
+   STORE_A: [rho|A0|2] not_run.<unit>.reason / [작업 1029 … 작업 1151 의 123 곳] 행의 interrupt_reason / events[].reason
+   ROWS_A: [작업 1029 … 작업 1151 의 123 곳] 행의 interrupt_reason
+   SUPERVISOR_A: [wave 3] [].global_stop · [].global_stop_returned
+   COUNTS: [rho|A0|2] not_run.<unit>.reason / plan_counts.phase_a.global_stops[]
+   OPERATION: stage_a.stop · waves[].global_stop_returned · waves[].global_stop_supervise · runner.persistent_stop
+   END_RECORD: experiment.global_stops[] · experiment.persistent_stop · experiment.stage_a.stop · runner.persistent_stop / [rho|A0|2] experiment.not_run.<unit>.reason
+sample_over_the_limit_erased — 시작점 9 stop_text — 바탕 memory_stop
+   SUPERVISOR_A: [wave 3] [].samples.rss[].value
+   RESOURCES · OPERATION: waves[].resources.rss_max
+remaining_time_reworded_everywhere — 시작점 9 stop_text — 바탕 last_wave_not_started
+   STORE_A: [작업 1152 … 작업 1279 의 128 곳] 행의 interrupt_reason / events[].reason
+   ROWS_A: [작업 1152 … 작업 1279 의 128 곳] 행의 interrupt_reason
+   SUPERVISOR_A: [wave 4] [].reason · [].global_stop_returned
+   COUNTS: plan_counts.phase_a.global_stops[]
+   RULE_A: waves[].reason
+   OPERATION: stage_a.stop · waves[].reason · waves[].global_stop_returned · runner.persistent_stop
+   END_RECORD: experiment.global_stops[] · experiment.persistent_stop · experiment.stage_a.stop · runner.persistent_stop
+post_check_count_reworded_everywhere — 시작점 9 stop_text — 바탕 stopped_after_all_rows_finished
+   STORE_A: [rho|A0|0 · rho|A0|1 · rho|A0|2] not_run.<unit>.reason / events[].reason
+   SUPERVISOR_A: [wave 1] [].global_stop_returned
+   COUNTS: [rho|A0|0 · rho|A0|1 · rho|A0|2] not_run.<unit>.reason / plan_counts.phase_a.global_stops[]
+   OPERATION: stage_a.stop · waves[].global_stop_returned · runner.persistent_stop
+   END_RECORD: experiment.global_stops[] · experiment.persistent_stop · experiment.stage_a.stop · runner.persistent_stop / [rho|A0|0 · rho|A0|1 · rho|A0|2] experiment.not_run.<unit>.reason
+process_left_behind_erased — 시작점 9 post_items — 바탕 invalid_process_left_behind
+   SUPERVISOR_A: [wave 3] [].owned_alive_after
+sample_summary_changed_in_both — 시작점 9 resources_copy — 바탕 complete
+   RESOURCES · OPERATION: waves[].resources.rss_max
+cost_projection_changed_in_both — 시작점 9 rule_record — 바탕 cost_stop
+   RULE_A: rules[].ticks[][] · waves[].stop_rule.ticks[][]
+unit_closed_before_its_last_row — 시작점 9 rule_record — 바탕 complete
+   RULE_A: [J_V|A1|0] rules[].closed_at.<unit> · waves[].stop_rule.closed_at.<unit>
+gate_reason_reworded_everywhere — 시작점 10 not_run_text — 바탕 complete
+   STORE_A · COUNTS: [J_Vs|A0|0] not_run.<unit>.reason
+   END_RECORD: [J_Vs|A0|0] experiment.not_run.<unit>.reason
+rho_reason_reworded_everywhere — 시작점 10 not_run_text — 바탕 rho_precondition
+   STORE_A · COUNTS: [rho|A0|1] not_run.<unit>.reason
+   OPERATION: stage_a.result.rho[].reason
+   END_RECORD: [rho|A0|1] experiment.not_run.<unit>.reason / experiment.stage_a.result.rho[].reason
+event_erased_and_renumbered — 시작점 10 store_copy — 바탕 complete
+   STORE_A: events · seq
+start_count_changed_in_both — 시작점 11 integrity_copy — 바탕 complete
+   STORE_A: [J_V|A1|0] row_integrity.units.<unit>.start.observed
+   ROW_INTEGRITY_A: [J_V|A1|0] units.<unit>.start.observed
+run_count_changed_in_both — 시작점 11 counts_copy — 바탕 complete
+   COUNTS: plan_counts.phase_a.executed_runs
+   END_RECORD: experiment.executed_runs
+late_return_called_valid — 시작점 12 valid_pieces — 바탕 invalid_returned_too_late
+   END_RECORD: handoff.units · validity.valid · validity.reasons / [J_V|A0|0 … rho|A0|2 의 10 곳] handoff.excluded.<unit>
+   RUN_A: handoff.units · ok · validity.valid · validity.reasons / [J_V|A0|0 … rho|A0|2 의 10 곳] handoff.excluded.<unit>
+   META: child.rc · child_result.ok · child_result.valid · child_result.reasons · handoff_allowed · stage.complete · stage.terms.child_ok · stage.terms.rc_0
+changed_input_not_listed — 시작점 12 identity_copy — 바탕 invalid_input_changed_at_the_end
+   IDENTITY: changed
+arrays_changed_at_the_end — 시작점 12 arrays_copy — 바탕 다시 지음
+seal_changed_at_the_end — 옵션 4 seal_copy — 바탕 다시 지음
+deadline_moved_in_all_three — 시작점 12 deadline_copy — 바탕 complete
+   HEADER · OPERATION · END_RECORD: deadlines.D_clean
+recording_began_late_without_a_wave — 시작점 12 deadline_copy — 바탕 waves_zero
+   HEADER · OPERATION · END_RECORD: deadlines.t_rec0
+no_wave_although_the_preparation_was_in_time — 시작점 12 prep_time — 바탕 waves_zero
+   HEADER · OPERATION · END_RECORD: deadlines.t_run0 · deadlines.D_meas · deadlines.D_clean · deadlines.D_rec · deadlines.t_rec0
+returned_point_moved_out_of_the_box — 시작점 6 row_witness — 바탕 complete
+   STORE_A · ROWS_A: [작업 140] 행의 x[]
+uncalled_line_with_samples — 시작점 4 uncalled_line — 바탕 last_wave_not_started
+   SUPERVISOR_A: [wave 4] [].samples
+called_line_without_its_exit_codes — 시작점 4 called_line — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].exitcodes
+wave_returned_before_it_began — 시작점 4 line_time — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].t_return
+   OPERATION: waves[].t_return
+wave_returned_before_the_watch_stopped — 시작점 9 stop_text — 바탕 complete
+   SUPERVISOR_A: [wave 1] [].t_return
+   OPERATION: waves[].t_return
+time_limit_changed_in_one_approval_copy — 시작점 12 approval_copy — 바탕 complete
+   HEADER: approval.binding.times_s.measure
+gate_voltage_changed — 시작점 12 header_copy — 바탕 complete
+   HEADER: p0_binding.행의 V_first
+input_already_different_at_the_start — 시작점 12 identity_copy — 바탕 complete
+   HEADER: inputs_start.<파일>.ok · inputs_start.<파일>.sha256
+   IDENTITY: end.<파일>.ok · end.<파일>.sha256 · start.<파일>.ok · start.<파일>.sha256
+failed_input_check_called_equal — 시작점 12 identity_copy — 바탕 invalid_input_changed_at_the_end
+   IDENTITY: end.<파일>.ok
+output_over_the_limit_called_complete — 시작점 12 run_a_copy — 바탕 complete
+   RUN_A: record.output_bytes_after
+size_check_failed_but_the_stage_is_complete — 시작점 12 launcher_copy — 바탕 complete
+   META: check4.ok
+precheck_failed_but_the_run_was_handed_over — 시작점 12 launcher_copy — 바탕 complete
+   PRECHECK: ok
+started_row_in_a_wave_that_was_not_called — 시작점 4 uncalled_line — 바탕 last_wave_not_started
+   STORE_A · ROWS_A: [작업 1200] 행의 state · 행의 t_start_rel
+evaluation_count_is_not_an_integer — 시작점 6 eval_count — 바탕 다시 지음
+span_of_the_long_unit_changed_in_both — 시작점 9 post_items — 바탕 stopped_after_all_rows_finished
+   SUPERVISOR_A: [wave 1] [].post_checks[].value.span_s
+   RULE_A: post_checks[].value.span_s
+integrity_called_bad_in_all_three — 시작점 11 integrity_copy — 바탕 complete
+   STORE_A: row_integrity.ok
+   ROW_INTEGRITY_A: ok
+   END_RECORD: row_integrity_ok
+missing_columns_listed_for_a_good_row — 시작점 11 integrity_copy — 바탕 complete
+   STORE_A: [J_V|A1|0] row_integrity.units.<unit>.structural
+   ROW_INTEGRITY_A: [J_V|A1|0] units.<unit>.structural
+모두 146
+== 같은 기록에서 현행 항목
+기록만으로 정해지는 항목 23 — 폴더로 보는 정상 7 과 거부 40 에서 모두 참
+나머지에서 거짓인 항목이 있는 것:
+   정상 waves_zero: meta.stage · meta.child_rc · phase_a.counts · phase_a.handoff
+   정상 invalid_disk_stop: meta.stage · meta.child_rc · phase_a.handoff
+   정상 invalid_rule_error: meta.stage · meta.child_rc · phase_a.handoff
+   정상 invalid_bad_wall_time: meta.stage · meta.child_rc · phase_a.row_integrity · phase_a.handoff
+   정상 invalid_process_left_behind: meta.stage · meta.child_rc · phase_a.cleanup · phase_a.handoff
+   정상 invalid_input_changed_at_the_end: meta.stage · meta.child_rc · phase_a.handoff
+   정상 invalid_returned_too_late: meta.stage · meta.child_rc · phase_a.handoff
+   정상 launcher_size_check_failed: meta.stage · phase_a.check4 · phase_a.handoff
+   정상 launcher_postcheck_failed: meta.stage · meta.postcheck · phase_a.handoff
+   거부 no_call_but_converged: meta.stage · meta.child_rc · phase_a.row_integrity · phase_a.handoff
+   거부 waves_zero_without_the_deadline: meta.stage · meta.child_rc · phase_a.counts · phase_a.handoff
+   거부 waves_zero_with_leftovers: meta.stage · meta.child_rc · phase_a.counts · phase_a.handoff
+   거부 one_line_missing: phase_a.handoff
+   거부 uncalled_wave_marked_as_called: phase_a.cleanup
+   거부 finished_unit_marked_incomplete: phase_a.handoff
+   거부 unfinished_unit_in_the_handoff: phase_a.handoff
+   거부 bad_wall_time_without_its_post_check: meta.stage · meta.child_rc · phase_a.row_integrity · phase_a.handoff
+   거부 process_left_behind_erased: meta.stage · meta.child_rc · phase_a.handoff
+   거부 changed_input_not_listed: meta.stage · meta.child_rc · phase_a.handoff
+   거부 arrays_changed_at_the_end: meta.stage · meta.child_rc · phase_a.handoff
+   거부 seal_changed_at_the_end: meta.stage · meta.child_rc · phase_a.handoff
+   거부 recording_began_late_without_a_wave: meta.stage · meta.child_rc · phase_a.counts · phase_a.handoff
+   거부 no_wave_although_the_preparation_was_in_time: meta.stage · meta.child_rc · phase_a.counts · phase_a.handoff
+   거부 failed_input_check_called_equal: meta.stage · meta.child_rc · phase_a.handoff
+   거부 size_check_failed_but_the_stage_is_complete: phase_a.check4
+   거부 precheck_failed_but_the_run_was_handed_over: phase_a.approval_binding
+   거부 evaluation_count_is_not_an_integer: meta.stage · meta.child_rc · phase_a.row_integrity · phase_a.handoff
+   거부 integrity_called_bad_in_all_three: phase_a.row_integrity
+   거부 missing_columns_listed_for_a_good_row: phase_a.row_integrity

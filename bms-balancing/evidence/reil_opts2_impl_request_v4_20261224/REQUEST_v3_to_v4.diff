@@ -1,0 +1,793 @@
+--- REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md
++++ REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md
+@@ -1 +1 @@
+-# REIL COBYQA 옵션 v2 구현 요청서 v3 (순서의 2b) — `initial_tr_radius` 0.1 · 실제 시작점 기록 · 무자료 시험 · 2026-12-23
++# REIL COBYQA 옵션 v2 구현 요청서 v4 (순서의 2b) — `initial_tr_radius` 0.1 · 실제 시작점 기록 · 무자료 시험 · 2026-12-24
+@@ -4,3 +4,3 @@
+-> **요청 ID:** `REIL-COBYQA-OPTS-IMPL-v3`. 요청서 v2 (`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v2_20261223.md` · `de3c74f3…`) 를 대신한다. v1 (`c0e90317…`) 과 v2 는 고치지 않고 이력으로 둔다. 이 문서만으로 읽히게 썼다.
+-> **왜 새 판인가:** 두 창 회신의 대조 (원장 §215 의 표 18 줄) 와 1저자 결정 AF1–AF4 (§216).
+-> **이번에 볼 곳 (좁은 재검토):** v2 에서 바뀐 자리 (§0 의 표) 와 `CJ-` · `CK-` 지적의 닫힘 (§11). 절 번호는 v2 와 같고 §3-4 하나가 늘었다. 바뀐 줄은 근거 폴더의 `REQUEST_v2_to_v3.diff` 에 그대로 있다.
++> **요청 ID:** `REIL-COBYQA-OPTS-IMPL-v4`. 요청서 v3 (`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v3_20261223.md` · `498a9e4f…`) 를 대신한다. v1 (`c0e90317…`) · v2 (`de3c74f3…`) · v3 는 고치지 않고 이력으로 둔다. 이 문서만으로 읽히게 썼다.
++> **왜 새 판인가:** 두 창 회신의 대조 (원장 §220 의 표 17 줄) 와 1저자 결정 AG1–AG3 (§221).
++> **이번에 볼 곳 (좁은 재검토):** v3 에서 바뀐 자리 (§0 의 표) 와, `CL-` 지적 · 남은 `CJ-B2` · `CK-B5` 의 닫힘 (§11). 절 번호는 v3 와 같고 §4-10 하나가 늘었다. 바뀐 줄은 근거 폴더의 `REQUEST_v3_to_v4.diff` 에 그대로 있다.
+@@ -9,2 +9,2 @@
+-> **줄 번호의 기준:** 커밋 `272b4f7eb2fbdffcf3f265b229af4d629b835c37` 의 바이트 (v1 · v2 와 같다 · 그 뒤로 이 파일들은 바뀌지 않았다). 경로는 `bms-balancing/` 기준이고, `NS` · `R` · `SP₀` 는 원장 §208 의 뜻 그대로다.
+-> 지적은 [A] = agy (대조 중) · [C] = Codex 로 나눠 적는다. v1 에 대한 지적의 ID 는 `CJ-`, v2 에 대한 지적은 `CK-`, 이 판에 대한 새 지적은 `CL-` 다. '표 n' 은 원장 §215 표의 n 번째 줄이다.
++> **줄 번호의 기준:** 커밋 `272b4f7eb2fbdffcf3f265b229af4d629b835c37` 의 바이트 (v1 – v3 와 같다 · 그 뒤로 이 파일들은 바뀌지 않았다). 경로는 `bms-balancing/` 기준이고, `NS` · `R` · `SP₀` 는 원장 §208 의 뜻 그대로다.
++> 지적은 [A] = agy (대조 중) · [C] = Codex 로 나눠 적는다. v1 에 대한 지적의 ID 는 `CJ-`, v2 는 `CK-`, v3 는 `CL-`, 이 판에 대한 새 지적은 `CM-` 다. `CL-IF1` · `CL-N1` · `CL-N2` 는 두 창이 서로 다른 것에 붙인 이름이라 앞에 [C] · [A] 를 붙인다. '표 n' 은 원장 §220 표의 n 번째 줄이고, 그 앞 회차의 것은 '§215 표 n' 으로 적는다.
+@@ -16,2 +16,2 @@
+-- v2 에서 달라진 것은 값이 아니라 **판정 규칙과 시험의 빈틈** 이다. 0.1 의 결정, 시작점의 식, 사전 등록한 봉인 바이트, 환경 재결속, 실제 최적화 호출의 상한 371 은 그대로다.
+-- 이번에는 빈틈을 우리가 먼저 세었다. 판정기가 여는 기록의 칸을 하나씩 바꿔 어느 확인이 보는지 표로 만들고, 확인을 하나씩 빼도 시험이 알아채는지 계산했다. 무작위로 만든 실행 기록 1,000 개로 정상을 거부하지 않는지, 변조를 놓치지 않는지도 보았다 (§3-4).
++- v3 에서 달라진 것은 값이 아니라 **판정 규칙 · 시험 · 절차의 빈틈** 이다. 0.1 의 결정, 시작점의 식, 사전 등록한 봉인 바이트, 환경 재결속, 실제 최적화 호출의 상한 371 은 그대로다.
++- 이번에는 어디까지 보면 끝인지를 먼저 정했다 (AG3). 시작점 · 옵션 · 인계를 정하는 사실마다 기록의 어디에 적혀 있는지를 모두 적고, 그 가운데 일부만 바꾼 기록이 거부되는지를 계산으로 보았다 (§3-4). 이 기록만으로는 알 수 없는 것은 §4-10 에 미리 적었다. 이 일을 하느라 판정기의 새 두 항목이 읽는 기록이 여섯에서 열다섯으로 늘었다.
+@@ -20,3 +20,3 @@
+-**v2 에서 바뀐 곳**
+-
+-| 무엇 | v2 | v3 | 자리 |
++**v3 에서 바뀐 곳**
++
++| 무엇 | v3 | v4 | 자리 |
+@@ -24,16 +24,17 @@
+-| 판정기의 확인 | 규칙을 글로만 적음 | 확인마다 번호와 이름을 붙이고, 어느 칸을 어느 확인이 보는지 표로 등록 (AF4) | §3-4 · §4-7 |
+-| 첫 wave 에서 평가 전에 멈춘 실행 | 거부 | 돌려받은 부분 기록을 견주었으면 유효 · 인계는 0 (AF2) | §4-7 의 8 · §9 의 6 |
+-| 부분 기록의 안쪽 | 시작점과 옵션만 봄 | 신원 아홉 칸과 평가 수의 하한까지, 실행기와 판정기가 모두 | §4-5 · §4-7 의 7 |
+-| 돈 ρ | 안 돈 ρ 의 까닭만 봄 | 돈 ρ 의 앞 조건 · 적힌 분모 · ρ 행의 값까지 | §4-7 의 2 |
+-| 감시 줄 | 계획의 일곱 칸 | 부른 줄과 부르지 않은 줄의 꼴 · 부른 수 · 중지의 까닭까지 | §4-7 의 2 · 4 |
+-| 비용 규칙의 `maxfev` | HEADER 의 칸을 빼고 견줌 | HEADER 의 두 칸과 규칙 기록의 모든 줄이 2000 | §4-7 의 옵션 3 |
+-| 사본을 견주는 법 | '같은 내용' | 정본 글자 (형까지 · NaN 은 NaN 과 같음) | §4-5 · §4-7 |
+-| 판정기가 읽은 기록의 바이트 | 보지 않음 | 끝 기록에 적힌 sha256 과 견줌 | §4-7 의 1 · 옵션 1 |
+-| 변조 시험 | '한 군데' 바꿈 · 번호만 단언 | 함께 바꾸는 파일을 경우마다 적음 · 확인의 이름까지 단언 | §6-1 |
+-| 칸 하나만 바꾼 기록 | 시험 없음 | 확인 함수를 바로 불러 거부 89 경우와 등록한 칸 표 전체를 견줌 | §6-1 |
+-| 계획의 시험 | unit 이름 77 만 | 줄이지 않은 계획 전체 (wave 12 · 작업 7,040) | `test_f8` |
+-| 구현 요청서를 거부하는 시험 | 다른 까닭의 거부에 가려짐 | 다른 문제를 0 으로 만든 뒤 그 까닭 하나만 남는지 봄 | `test_f6` |
+-| C5 급종료 시험 | SIGKILL 한 줄 | 두 자식의 시작을 확인한 뒤에 멈춤을 줌 (AF3) | §6-2 |
+-| RED 의 비교 | 예외형 · 파일 · 함수 | 단계 · 줄 번호 · 없는 칸의 이름까지 | §7-1 |
+-| GREEN 의 완전성 | 돈 이름의 목록 | 이름마다 준비 · 실행 · 정리 셋이 모두 통과 · 중단 없음 · 종료 값 0 | §7-2 · §8 의 6 |
+-| 개발 실행 | 폴더 수로 다시 셈 | 게이트 원문과 번호로 묶음 · 마감 시각 하나 · 글꼴 캐시의 사본 · 격리 자식을 넣는 때 (AF3). 판정기만 시스템 파이썬으로 따로 돌려 볼 수 있음 | §7-3 |
++| 닫는 기준 | 칸을 한 곳씩 바꿔 봄 | 사실마다 적힌 곳을 모두 적고, 그 가운데 일부만 바꾼 기록이 모두 거부되는지 봄 (AG3) | §3-4 · §4-10 |
++| 새 두 항목이 읽는 기록 | 여섯 | 열다섯 — `run/` 의 열둘과 실행기 밖의 셋 (run-a 가 낸 마지막 줄 · launcher 의 사전 대조와 끝 기록) | §4-7 |
++| 번호 없는 구조 사건 | 무엇이든 받음 | 작업자 자신의 예외와 비용 규칙의 예외 둘뿐이고, 둘 다 부분 기록이 없어야 함 (실행기와 판정기 모두) | §4-5 · §4-7 의 7 |
++| 중지의 까닭 | 감시 줄의 칸 둘이 같은지만 봄 | 그 줄의 행 · 사건 · 표본 · 시각 · 비용 규칙의 기록, 다른 파일의 사본까지 서로 맞아야 함 | §4-7 의 4 · 7 · 9 · 10 |
++| unit 의 900 s 판정 | 감시 줄에 적힌 판정을 그대로 씀 | 행의 시각에서 다시 구한 판정 · 같은 줄의 사후 검사 · `RULE_A` 의 사본과 같아야 함 | §4-7 의 4 · 9 |
++| 비용 규칙과 wave | 규칙 기록의 수와 2000 만 봄 | 어느 wave 의 규칙인지까지 | §4-7 의 옵션 3 |
++| 유효한 행의 값 | 유한한지 보지 않음 | 유한해야 함 (ρ 는 두 성분도) · 잔차와 등급을 돌려준 점에서 다시 계산 · 오류로 끝난 행의 꼴 | §4-7 의 2 · 6 |
++| 원본에서 다시 셀 수 있는 사본 | 넷만 봄 | 집계 · 경고 · 자원 · 운영 · 유효성의 조각 · run-a 의 출력 · launcher 의 단계 판정까지 다시 만들어 견줌 | §4-7 의 9 – 12 |
++| 봉인과 배열의 sha256 | 세 파일의 칸 | 기록에 적힌 모든 자리 (봉인 21 · 배열 12) | §4-7 의 12 · 옵션 4 |
++| 전체 크기의 시험 | 계획 되살리기만 | unit 77 · 작업 7,040 의 합성 기록 셋을 판정기의 두 항목에 넣음 · A2 의 시작점은 따로 적은 값과 견줌 | `test_f8` |
++| 칸 하나만 바꾼 기록의 시험 | 여섯 파일 | 열다섯 파일 + 사실의 사본을 일부만 바꾼 기록 | §6-1 |
++| 깨진 JSON | 시험에 없음 | 파일 열다섯을 하나씩 깨뜨려 봄 | §6-1 |
++| 거부 경우의 표 | 바꾸는 파일만 | 바탕 기록 · 작업 번호 · 바꾸는 칸까지 | §6-1 |
++| P3 안에서 나는 예외 | 꼴이 다르면 실행이 멈춤 | P3 의 실패로 적음 | §4-5 |
++| C5 급종료 시험의 표지 | 기다리다 못 보면 가짜 함수가 예외를 냄 | 가짜 함수는 기다리기만 하고, 표지가 있는지는 시험 본문이 맨 먼저 봄 | §6-2 |
++| 판정기만 따로 돌려 보기 | 게이트와 횟수 밖에서 허용 | 지움 · '실행' 의 뜻을 적음 (AG2) | §7-2 · §7-3 |
++| 규칙 8 의 글 | '계획한 unit 가운데 나머지' | '실행 계획에 오른 unit (미실행 제외) 가운데 나머지' | §4-7 의 8 |
+@@ -52 +53 @@
+-| 정한 것 | `initial_tr_radius` 1.0 → 0.1 과 부속 A 의 정정 효력 (원장 §182) · W1–W5 (§177) · Y1–Y3 (§181) · 결과 보고서 정정 기록의 효력 (§207) · 재결속 (§208) · AE1–AE4 (§212) · AF1–AF4 (§216) |
++| 정한 것 | `initial_tr_radius` 1.0 → 0.1 과 부속 A 의 정정 효력 (원장 §182) · W1–W5 (§177) · Y1–Y3 (§181) · 결과 보고서 정정 기록의 효력 (§207) · 재결속 (§208) · AE1–AE4 (§212) · AF1–AF4 (§216) · AG1–AG3 (§221) |
+@@ -59 +60 @@
+-| 판정 규칙의 모형과 칸 표 (이 판의 근거 · 시험이 이 바이트를 맞춘 뒤 쓴다) | `evidence/reil_opts2_impl_request_v3_20261223/` 의 `judge_model_v3.py` 62,319 B `c73841d92f39ce7404e894e1af52d177157bb4771400982b8fb28adf0c2d7657` · `field_table_v3.py` 24,482 B `195b755c5bec59fa4784959ea97f7e580d287424b41e8391187381fda8d0cff8` · `FIELD_TABLE_v3.json` 98,486 B `fa67a98e52cf7689caca0d8ebeb14b55211939975feb07cc7905de05ad7b637a` |
++| 판정 규칙의 모형 · 칸 표 · 사실 표 (이 판의 근거 · 시험이 이 바이트를 맞춘 뒤 쓴다) | `evidence/reil_opts2_impl_request_v4_20261224/` 의 `judge_model_v4.py` 155,673 B `644fdb4bb85c948377e4beff4a2bddfae0bbbdfa0a95af40dc4d513bfb80e63e` · `field_table_v4.py` 26,932 B `94fcef1fc2455f0d0518cb4702ce0464343b06222ac5e8c78727708b4114c9e0` · `FIELD_TABLE_v4.json` 274,435 B `5cf6bad42896f4b26131fb194b9f837299fb3677ca75837e3507c87ec6c19be2` · `facts_v4.py` 42,748 B `54ad5e0e6b35114bbb67871dfb0faa25fb53a9d9154c46e76f492604b9802c8e` · `FACTS_v4.json` 183,949 B `b225ffceb0e388d2e9e7e15bff5168a376e7553236d4d0f21971fe9d66d67d8a` |
+@@ -106,13 +107,39 @@
+-### 3-4. v3 에서 더한 계산 — 빠진 확인을 스스로 센 것 (AF4)
+-
+-근거 폴더 `evidence/reil_opts2_impl_request_v3_20261223/` 의 세 도구다 (표준 라이브러리 · 커밋된 파일만 읽음). §4-7 의 규칙을 그대로 옮긴 **모형** 이고 판정기 v4 가 아니다. 기록의 꼴은 2026-12-08 실행 기록의 것이고, 값은 봉인 시작점으로 만든 가짜다. 출력은 `judge_model_v3.out.txt` · `field_table_v3.out.txt` · `random_runs_v3.out.txt` 다.
+-
+-| 본 것 | 결과 | 쓰는 곳 |
+-|---|---|---|
+-| 정상 기록 17 (드물지만 정상인 중지까지) | 두 항목 모두 참 | §6-1 |
+-| 거부 경우 89 (폴더로도 보는 41 · 함수를 바로 부르는 48) | 모두 적힌 항목 · 번호 · 이름에서 걸림. v2 의 규칙이 받아들이던 반례 (표 3 · 7 · 8 · 10) 가 들어 있다 | §6-1 |
+-| 2026-12-08 실행 기록 전체에 새 칸만 계산해 채운 것 | 행 7,040 을 모두 대조 · 관측 7,040 → 두 항목 모두 참 | §4-7 |
+-| 여섯 기록 파일의 칸 981 가지를 하나씩 바꿈 (값 · 형 · 빠짐 · 처음과 마지막 자리 · 바꾼 기록 4,100) | 거부 1,281. 칸으로 세면 셋 다 거부 297 · 일부만 거부 22 · 보지 않음 662. 보지 않는 칸은 까닭 33 가지로 모두 설명된다 | §4-7 · §6-1 · §9 의 7 |
+-| 확인 141 을 하나씩 뺀 모형 | 거부 89 가 알아채는 것 71 · 칸 표까지 더하면 136. 남은 5 는 고정 바이트에 묶여 다른 확인과 겹친다 | §6-1 · §9 의 13 |
+-| 무작위로 만든 정상 실행 1,000 (멈춘 꼴 다섯 · 작업자마다 다른 진도 · 평가가 없거나 오류로 끝난 행 · 건너뛴 ρ — 행 1,098,880) | 두 항목 모두 참 · 잘못 거부 0 | §4-7 · §9 의 6 |
+-| 그 실행마다 변조 하나 (기록의 사본끼리 맞춰 바꾼 35 종류) | 적힌 항목이 모두 거짓 · 놓침 0 | §4-7 · §9 의 15 |
++### 3-4. v4 의 계산 — 사실마다 적힌 자리를 모두 세고, 일부만 바꾼 기록을 넣어 본 것 (AG3)
++
++근거 폴더 `evidence/reil_opts2_impl_request_v4_20261224/` 의 도구 여섯이다 (표준 라이브러리 · 커밋된 파일만 읽음 · 실행기와 판정기의 코드를 부르지 않음). §4-7 의 규칙을 그대로 옮긴 **모형** 이고 판정기 v4 가 아니다. 기록의 꼴은 2026-12-08 실행 기록의 것이고, 값은 봉인 시작점으로 만든 가짜다. v3 의 모형과 칸 표는 이력으로 두고, 이 판의 수는 거기서 가져오지 않는다. 출력은 같은 폴더의 `*.out.txt` 다.
++
++**기록을 짓는 함수가 실행기와 같은가**
++
++| 본 것 | 결과 | 도구 |
++|---|---|---|
++| 2026-12-08 실행의 행과 감시 줄 (비용 규칙의 기록과 wave 뒤의 용량 재측정 포함) 을 넣고, 거기서 계산되는 것을 모두 다시 지어 원본과 견줌 | 기록 열다섯이 모두 정본 글자까지 같음. 계산과 관계없는 칸 (경로 · 명령줄 · 환경의 식별 등) 은 원본에서 옮겼으므로 이 비교의 근거가 아니다 | `judge_model_v4.py` E |
++| 전체 크기 합성 기록 (오류로 끝난 행도 있는 것) 의 칸 1,579 와 실제 기록의 칸 | 합성에만 있는 것 111 은 모두 2b 가 더하는 칸이고, 실제에만 있는 것 2 는 그 실행에서 난 경고의 글이다 | `field_table_v4.py --shape` |
++
++**정상을 거부하지 않는가**
++
++| 본 것 | 결과 | 도구 |
++|---|---|---|
++| 정상 기록 39 (드물지만 있을 수 있는 중지와, 유효하지 않은 실행의 앞뒤가 맞는 기록까지) | 두 항목 모두 참 | `judge_model_v4.py` A |
++| unit 77 · 작업 7,040 의 전체 크기 합성 기록 셋 (끝까지 돎 · 행 9 의 ρ 에서 멈춤 · 행 10 의 ρ 를 건너뜀) | 두 항목 모두 참 · 대조한 시작점 7,040 · 6,790 · 6,912 | 〃 D |
++| 2026-12-08 실행의 행 7,040 에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 기록 | 두 항목 모두 참 · 관측 일치 7,040 | 〃 F |
++| 무작위로 만든 정상 실행 600 (멈추지 않은 것과 멈춘 꼴 13 · 작업자마다 다른 진도 · 평가가 없거나 오류로 끝난 행 · 건너뛴 ρ — 행 637,440) | 두 항목 모두 참 · 잘못 거부 0 | `random_runs_v4.py` A |
++
++**바꾼 기록을 거부하는가**
++
++| 본 것 | 결과 | 도구 |
++|---|---|---|
++| **갈리는 사실 102** — 그 사실 하나만 다르고 둘 다 앞뒤가 맞는 두 기록을 만든다. 두 기록에서 다른 칸이 곧 그 사실이 적힌 자리다. 자리를 하나씩 다른 쪽 값으로 바꾼 기록 3,836 과, 여럿을 묶어 바꾼 기록 5,482 (같은 기록은 한 번만 셈) | 모두 거부 — 받아들인 것 0 | `facts_v4.py` 가 |
++| **고정한 사실 57** — 맞는 값이 하나뿐인 것. 자리를 하나씩 바꾼 기록 734, 여럿을 묶어 바꾼 기록 2,084, 모두 함께 바꾼 기록 57 | 모두 거부 — 적힌 자리를 모두 함께 바꾼 것까지 | 〃 나 |
++| **그 목록이 빠짐없는가** — 한 칸만 바꿔도 거부되는 칸 1,335 가지 (아래 칸 표) 를 위의 사실들과 맞춰 봄 | 어느 사실에도 들지 않은 칸 0 | 〃 다 |
++| 거부 경우 146 (폴더로도 보는 40 · 함수를 바로 부르는 49 · 이 판에서 더한 57) | 모두 적힌 항목 · 번호 · 이름에서 걸림. v3 의 규칙이 받아들이던 반례 (표 3 – 10) 가 들어 있다 | `judge_model_v4.py` B |
++| 파일 열다섯을 하나씩 다섯 가지 (없음 · `{}` · `[]` · 글자 · 0) 로 바꾼 75 | 그 파일을 읽는 항목만 거짓 · 예외로 끝나는 것 0 | 〃 B 의 끝 |
++| 열다섯 기록의 칸 1,673 가지를 하나씩 바꿈 (값 · 형 · 빠짐 · 처음과 마지막 자리 · 바꾼 기록 6,889) | 거부 5,424. 칸으로 세면 셋 다 거부 1,259 · 일부만 거부 76 · 보지 않음 338. 뒤의 둘은 까닭 19 가지로 모두 설명된다 (보지 않는 칸에 쓰는 것 10 · 일부만 보는 칸에 쓰는 것 15 · 겹침 6) | `field_table_v4.py` |
++| 무작위 정상 실행마다 변조 하나 (사본끼리 맞춰 바꾼 35 종류 · 기록 600) | 적힌 항목이 모두 거짓 · 놓침 0 | `random_runs_v4.py` B |
++| 사실 하나만 다른 무작위 실행 두 개의 칸을 섞은 기록 847 | 모두 거부 | 〃 C |
++
++**확인이 모두 쓰이는가**
++
++| 본 것 | 결과 | 도구 |
++|---|---|---|
++| 확인 334 를 하나씩 뺀 모형 | 거부 경우 146 이 알아채는 것 113 · 칸 표가 더 알아채는 것 196 · 사실 표가 더 알아채는 것 13. 남은 12 는 다른 확인과 겹친다 (§9 의 13) | `field_table_v4.py --checks` |
++| 일부러 틀리게 쓴 모형 넷 (A2 의 예측에 A0 의 상자 · 행 번호를 한 글자로 읽음 · 인계 목록을 수의 차례로 · 중지 뒤인지를 글자 차례로) | 줄인 unit 표의 시험 185 는 넷 모두 통과시키고, 전체 크기의 정상 기록은 넷 모두 거부한다. 그래서 전체 크기의 시험을 더한다 | `judge_model_v4.py` D |
+@@ -239 +266 @@
+-  | `partial_entry` | 항목의 작업 번호가 `bool` 이 아닌 `int` 도 `null` 도 아님 · 그 wave 의 계획에 없는 작업 · 번호가 있는데 `partial` 이 dict 가 아님 · 번호가 `null` 인데 `partial` 이 있음 |
++  | `partial_entry` | `structural` 이 목록이 아님 · 항목이 dict 가 아님 · 항목의 작업 번호가 `bool` 이 아닌 `int` 도 `null` 도 아님 (칸이 없는 것 포함) · 그 wave 의 계획에 없는 작업 · 번호가 있는데 `partial` 이 dict 가 아님 · 번호가 `null` 인데 아래의 두 꼴이 아니거나 `partial` 칸이 있음 |
+@@ -242,3 +269,4 @@
+-  | `partial_eval_bound` | 부분 기록의 `n_eval` (없으면 0) 이 그 행의 `n_eval_observed` ("≥ N · 미확인") 의 N 보다 작음 |
+-
+-  - 번호가 `null` 인 항목은 작업에 매이지 않은 사건 (중지 규칙이나 작업자 자체의 오류 — `reil_c4_monitor.py` :188 · :232) 이다. 그 꼴만으로는 P3 실패로 적지 않는다. 0 은 작업 번호다 — '번호 없음' 과 가른다.
++  | `partial_eval_bound` | 그 행의 `n_eval_observed` 가 "≥ N · 미확인" 꼴이 아님 · 부분 기록의 `n_eval` (없으면 0) 이 `bool` 이 아닌 `int` 가 아님 · 그 값이 N 보다 작음 |
++
++  - 번호가 `null` 인 항목은 작업에 매이지 않은 사건이다. 감시 모듈이 만드는 자리는 둘뿐이고, 그 두 꼴만 받는다: 작업자 자체의 예외 (`origin` "worker" · `stage` 칸 없음 — `reil_c4_monitor.py:189`) 와 비용 규칙의 예외 (`origin` "ours" · `stage` "stop_rule" — :232). 둘 다 `partial` 칸이 없다. 최적화 중에 난 사건은 늘 작업 번호와 부분 기록을 함께 보낸다 (:184). 0 은 작업 번호다 — '번호 없음' 과 가른다.
++  - **이 넷은 예외를 내지 않는다.** 꼴이 달라 읽을 수 없는 값도 위 이름의 P3 실패로 적는다. 지금 P3 의 자리는 예외를 잡지 않으므로, 예외가 나면 실행이 멈추고 그 wave 의 감시 줄이 남지 않는다 (표 11).
+@@ -256 +284,2 @@
+-  - **세는 수:** unit 마다 대조한 완료 행 · 관측 일치 · 미관측 · 부분 기록 (그 가운데 미관측) · 돌려받지 못한 행을 따로 적는다. 정당한 미관측 (평가 수 0) 은 오류가 아니지만 일치로 세지 않는다. 127 행이 일치하고 한 행이 미관측인 unit 은 지금처럼 인계할 수 있다.
++  - **세는 수:** unit 마다 여섯을 적는다 — `checked` (예측과 맞는 완료 행) · `observed` (그 가운데 첫 인자까지 맞는 것) · `unobserved` (그 가운데 평가 수 0 인 것) · `partials` (돌려받은 부분 기록) · `partials_unobserved` (그 가운데 평가 수 0 인 것) · `not_returned` (부분 기록이 없는 중단 행). 자리는 `ROW_INTEGRITY_A.units[<unit>].start` 이고, `STORE_A.row_integrity` 에 같은 사본이 있다. 위 세 종류에 걸린 행은 여섯 수에 넣지 않고 오류로 적는다. 판정기가 행에서 다시 세어 견준다 (§4-7 의 11).
++    정당한 미관측 (평가 수 0) 은 오류가 아니지만 일치로 세지 않는다. 127 행이 일치하고 한 행이 미관측인 unit 은 지금처럼 인계할 수 있다.
+@@ -274,7 +303,15 @@
+-- **판정기에 글자로 적어 두는 것** (실행기나 기록에서 가져오지 않는다): 후보 봉인의 경로 · MANIFEST sha256 · 옵션 표 sha256, 배열 폴더의 경로 · MANIFEST sha256, unit 이름 77 과 그 순서, 옵션 여덟의 `repr` 값 (`initial_tr_radius` "0.1"), 비용 규칙의 `maxfev` 2000, 구현 파일 이름 다섯, 시작점 계산에 쓸 반경 0.1 과 `scale` True.
+-- **읽기와 확인을 나눈다.** 확인은 파일을 열지 않는 함수 둘 — `check_start_match(rec)` · `check_options_binding(rec)` — 이 한다. `rec` 은 읽어 둔 것의 dict 다: 여섯 기록 (`STORE_A` · `ROWS_A` · `SUPERVISOR_A` (줄의 목록) · `HEADER` · `END_RECORD` · `RULE_A`) 과 재료 `mat` (`seal_sha` · `seal` · `opt_sha` · `opt` · `box_sha` · `box` · `arr_sha` · `arr` · `npy_sha` · `npy` · `rec_sha`).
+-  - 돌려주는 것은 `{"ok", "failed_rule", "failed_check", "reason", "counts"}` 다. 확인마다 아래의 번호와 이름이 있다. 번호 순서로 보고, 같은 번호 안에서는 적은 차례로 본다. 처음 어긋난 확인의 번호 · 이름 · 까닭 한 줄을 적고, 모두 맞으면 셋은 `null` 이다.
+-  - 확인 도중의 예외도 그 번호의 거짓이다 (이름 `unreadable`). 파일이 없거나 읽히지 않으면 그 파일을 쓰는 항목이 번호 1 의 `unreadable` 이다. 예외는 하나다 — wave 가 0 인 실행에서는 실행기가 `SUPERVISOR_A.jsonl` 을 만들지 않는다 (`reil_c4a_run.py:1891`). 그래서 `END_RECORD.waves` 가 0 일 때 그 파일이 없으면 빈 목록으로 읽는다 (v3 :477–488 이 이미 그렇게 읽는다). 어떤 기록에서도 판정기가 예외로 끝나지 않는다.
+-  - 이름과 차례의 정본은 근거 폴더의 `judge_model_v3.py` 의 두 함수 `start_match` · `options_binding` 이다 (§2 의 바이트).
+-
+-**`phase_a.start_match`** — 아래 여덟이 모두 맞아야 참이다.
++- **판정기에 글자로 적어 두는 것** (실행기나 기록에서 가져오지 않는다): 후보 봉인의 경로 · MANIFEST sha256 · 옵션 표 sha256, 배열 폴더의 경로 · MANIFEST sha256, unit 이름 77 과 그 순서, 영역마다 쓰는 상자의 이름, 옵션 여덟의 `repr` 값 (`initial_tr_radius` "0.1"), 비용 규칙의 `maxfev` 2000, 구현 파일 이름 다섯, 시작점 계산에 쓸 반경 0.1 과 `scale` True. 이 판에서 더한 것 — 실행기의 한도와 시간 (`TIMES_S` :66 의 일곱 · `LIMITS_A` :71 의 여섯 · unit 900 s · wave 를 부르는 남은 시간 60 s · 작업자 4), 감시 줄 · 완료 행 · 끝나지 않은 행의 칸 이름, 최적화기가 끝났을 때의 `status` 셋과 그 글, `maxiter` 4000, 감시와 실행기가 중지의 까닭을 적을 때 쓰는 글의 틀.
++- **읽기와 확인을 나눈다.** 확인은 파일을 열지 않는 함수 둘 — `check_start_match(rec)` · `check_options_binding(rec)` — 이 한다. `rec` 은 읽어 둔 것의 dict 다: 기록 열다섯과 재료 `mat` (`seal_sha` · `seal` · `opt_sha` · `opt` · `box_sha` · `box` · `arr_sha` · `arr` · `npy_sha` · `npy` · `rec_sha` · `store_bytes` — 끝의 둘은 읽은 기록들의 sha256 과 `STORE_A.json` 의 크기다).
++
++  | 이름 | 파일 (증거 폴더에서) | 쓴 쪽 |
++  |---|---|---|
++  | `STORE_A` · `ROWS_A` · `SUPERVISOR_A` (줄의 목록) · `HEADER` · `IDENTITY` · `COUNTS` · `ROW_INTEGRITY_A` · `WARNINGS` · `RULE_A` · `RESOURCES` · `OPERATION` · `END_RECORD` | `run/` 의 같은 이름 열둘 | 실행기 |
++  | `RUN_A` | `07_phase_a.stdout.log` 의 마지막 줄 (run-a 가 낸 요약) | 실행기 |
++  | `PRECHECK` · `META` | `07_phase_a.precheck.json` · `07_phase_a.meta.json` | launcher |
++
++  - 시작점 항목은 열다섯과 `mat` 을 모두 읽는다. 옵션 항목은 `mat` 과 일곱 (`STORE_A` · `HEADER` · `IDENTITY` · `END_RECORD` · `RULE_A` · `META` · `PRECHECK`) 을 읽는다.
++  - 돌려주는 것은 `{"ok", "failed_rule", "failed_check", "reason", "counts"}` 다. 확인마다 아래의 번호와 이름이 있다. 번호 순서로 보고, 같은 번호 안의 차례는 모형을 따른다. 처음 어긋난 확인의 번호 · 이름 · 까닭 한 줄 (이름 하나가 여러 자리를 보면 그 자리도) 을 적고, 모두 맞으면 셋은 `null` 이다.
++  - 확인 도중의 예외도 그 번호의 거짓이다 (이름 `unreadable`). 파일이 없거나 JSON 으로 읽히지 않으면 `rec` 에 넣지 않고, 그 파일을 쓰는 항목이 번호 1 의 `unreadable` 이다. 예외는 하나다 — wave 가 0 인 실행에서는 실행기가 `SUPERVISOR_A.jsonl` 을 만들지 않는다 (`reil_c4a_run.py:1891`). 그래서 `END_RECORD.waves` 가 0 일 때 그 파일이 없으면 빈 목록으로 읽는다 (v3 :477–488 이 이미 그렇게 읽는다). 어떤 기록에서도 판정기가 예외로 끝나지 않는다.
++  - 이름과 차례의 정본은 근거 폴더의 `judge_model_v4.py` 의 두 함수 `start_match` · `options_binding` 과, 앞의 것이 부르는 `line_copies` (9) · `stage_copies` (10) · `count_copies` (11) · `validity_copies` (12) 다 (§2 의 바이트).
++
++**`phase_a.start_match`** — 아래 열둘이 모두 맞아야 참이다. 1 – 8 은 계획 · 시작점 · 인계를 원본 (재료 · 행 · 감시 줄) 에서 다시 구해 견주고, 9 – 12 는 그 원본에서 계산되는 값이 다른 파일에도 그대로 적혀 있는지 본다.
+@@ -285 +322 @@
+-   - `record_files` — 지금 읽은 `STORE_A.json` · `ROWS_A.json` 의 sha256 이 `END_RECORD.records_before_end.files` 에 적힌 값과 같다 (2026-12-08 실행에서는 거기 적힌 열 파일이 모두 같다).
++   - `record_files` — 지금 읽은 기록 열 (`run/` 의 열둘에서 `SUPERVISOR_A` 와 `END_RECORD` 를 뺀 것) 의 sha256 이 `END_RECORD.records_before_end.files` 에 적힌 값과 같고, `END_RECORD.json` 의 sha256 이 `RUN_A.record.files` 에 적힌 값과 같다. `SUPERVISOR_A.jsonl` 의 sha256 은 어디에도 적히지 않는다 — 그 내용을 4 · 7 · 9 가 행과 다른 기록에 견준다.
+@@ -287 +324 @@
+-   - `waves_zero` — `END_RECORD.waves` 가 0 이면 `prep_exceeded` 가 true 이고 (준비가 마감을 넘김) `planned_units` · `not_run` · 행 · 분모 · `next_task_id` · 감시 줄 · 인계가 모두 비어 있어야 한다. 그러면 뒤를 보지 않고 `counts` 에 '볼 행 없음' 을 적어 이 항목을 참으로 둔다 — 그 실행은 계획 unit 이 빠져 있어 `phase_a.counts` 가 이미 거짓이다. 0 이 아니면 `prep_exceeded` 는 false 다.
++   - `waves_zero` — `END_RECORD.waves` 가 0 이면 `prep_exceeded` 가 true 이고 (준비가 마감을 넘김) `planned_units` · `not_run` · 행 · 분모 · `next_task_id` · 감시 줄 · 인계가 모두 비어 있고, 실행기가 wave 를 부른 수 셋도 0 이고 `runner.persistent_stop` 은 `null` 이어야 한다. 그러면 3 – 8 을 건너뛰고, 9 – 12 를 빈 계획으로 본 뒤 `counts` 에 '볼 행 없음' 을 적는다 — 그 실행은 계획 unit 이 빠져 있어 `phase_a.counts` 가 이미 거짓이다. 0 이 아니면 `prep_exceeded` 는 false 다.
+@@ -289 +326 @@
+-   - `stop` — 전역 중지 (`global_stop_returned`) 는 마지막 감시 줄에만 있다 (중지 뒤에는 wave 를 더 부르지 않는다 — `reil_c4_hb.py` 의 `stage_a` · `rho_wave`). 마지막 줄의 값은 `END_RECORD.runner.persistent_stop` 과 같다. 부른 줄에서는 감시 자신의 중지 (`global_stop`) 가 있으면 그것과 같고, 그것도 없고 사후 검사 (`post_checks`) 도 비었을 때만 `null` 이다.
++   - `stop` — 전역 중지 (`global_stop_returned`) 는 마지막 감시 줄에만 있다 (중지 뒤에는 wave 를 더 부르지 않는다 — `reil_c4_hb.py` 의 `stage_a` · `rho_wave`). 마지막 줄의 값은 `END_RECORD.runner.persistent_stop` 과 같다. 부른 줄에서는 감시 자신의 중지 (`global_stop`) 가 있으면 그것과 같고, 그것도 없고 사후 검사의 실패 (`post_checks`) 도 없을 때만 `null` 이다.
+@@ -291 +328,2 @@
+-   - `rho_not_run_without_cause` · `rho_run_without_precondition` — ρ 마다 앞 조건을 다시 본다. 막는 것은 셋이다: 그 ρ 보다 앞 차례의 wave 가 전역 중지로 끝남 · 같은 행의 J_V A0 나 J_D A0 가 128 행 완료가 아님 · 그 둘의 행에서 다시 구한 `J0` (증인이 `valid` 인 행의 `value` 최소) 가 없거나 유한한 양수가 아님. 안 돈 ρ 에는 이 가운데 하나가 있어야 하고, 돈 ρ 에는 하나도 없어야 한다.
++   - `valid_value` — 증인이 `valid` 인 완료 행은 `value` 가 유한한 수다. ρ 는 두 성분 (`components.J_V` · `components.J_D`) 도 유한하다 (표 8).
++   - `rho_not_run_without_cause` · `rho_run_without_precondition` — ρ 마다 앞 조건을 다시 본다. 막는 것은 셋이다: 그 ρ 보다 앞 차례의 wave 가 전역 중지로 끝남 · 같은 행의 J_V A0 나 J_D A0 가 128 행 완료가 아님 · 그 둘의 행에서 다시 구한 `J0` (증인이 `valid` 인 행의 `value` 최소) 가 없거나 유한한 양수가 아님. 안 돈 ρ 에는 이 가운데 하나가 있어야 하고, 돈 ρ 에는 하나도 없어야 한다. 앞 차례인지는 unit 표의 순서로 가른다 (이름의 글자 차례가 아니다).
+@@ -297,2 +335,3 @@
+-   - `called_line` — **부른 줄** (`supervise_called` true) 에는 `structural` 목록이 있고 `reason` 은 `null` 이다.
+-   - `uncalled_line` — **부르지 않은 줄** (false — 남은 시간이 모자란 wave) 은 `reason` 이 비어 있지 않은 글자이고 `global_stop_returned` 와 같다. `structural` 칸이 없고, 그 wave 의 행이 모두 `NOT_STARTED` 다. 표지가 둘 다 아니면 거짓이다.
++   - `called_line` — **부른 줄** (`supervise_called` true) 의 칸은 정확히 28 이름이고, `structural` 은 목록이고, `reason` 은 `null` 이다.
++   - `uncalled_line` — **부르지 않은 줄** (false — 남은 시간이 모자란 wave) 의 칸은 정확히 15 이름 (부른 줄에만 있는 13 을 뺀 것) 이고, `reason` 은 비어 있지 않은 글자이고 `global_stop_returned` 와 같고, 그 wave 의 행이 모두 `NOT_STARTED` 다. 표지가 둘 다 아니면 거짓이다.
++   - `line_time` — `remaining` = `END_RECORD.deadlines.D_meas` − 그 줄의 `t0` 다. 부른 줄인 것과 남은 시간이 60 s 보다 큰 것이 같다. 시각은 `t_run0` ≤ 줄마다의 `t0` ≤ `t_return` ≤ … ≤ `t_rec0` 의 차례다.
+@@ -300 +339,3 @@
+-   - `unit_verdict` — 줄의 `units` 이름이 그 wave 의 unit 과 같고, `p5` 가 `INCOMPLETE` 인 것은 128 행을 다 끝내지 못한 unit 과 정확히 같다.
++   - `unit_verdict` — 줄의 `units` 이름이 그 wave 의 unit 과 같다. `p5` 가 `INCOMPLETE` 인 것은 128 행을 다 끝내지 못한 unit 과 정확히 같다. 다 끝난 unit 의 `p5` 는 행의 시각에서 다시 구한 판정이다 — 마지막 `t_end` 에서 첫 시작을 뺀 것이 900 s 를 넘으면 `EXCEEDED_900`, 아니면 `WITHIN_900` (표 6). `UNDETERMINED` 의 근거는 9 의 `rule_copy` 가 다시 구한다. 그런 unit 이 있는 실행은 유효하지 않고 인계가 0 이다 (12). `p4_ok` 는 완료 행이 모두 실행기의 재검증 조건 (`_p4_items` :909) 을 지킬 때만 true 다.
++   - `post_checks` — 그 줄의 사후 검사 실패와 unit 판정이 짝이 맞는다. P5 실패의 목록은 `p5` 가 `WITHIN_900` 도 `INCOMPLETE` 도 아닌 unit 과 차례까지 같고, P4 실패의 (unit, 작업) 은 재검증 조건에 걸리는 행과 같다.
++   - `row_reason` — 끝나지 않은 행의 `interrupt_reason` 이 그 줄의 `global_stop` 과 같다 (부르지 않은 줄이면 `reason`).
+@@ -304 +345,2 @@
+-   - `row_state` — 행의 상태는 셋 (`COMPLETED` · `STARTED_INTERRUPTED` · `NOT_STARTED`) 가운데 하나다. `row_identity` — 완료 행의 `run_id` · unit · 목적함수 · 영역 · 행 번호 · seed · `x0` · 작업자가 계획과 같다 (끝나지 않은 행에는 작업자만 있다).
++   - `row_state` — 행의 상태는 셋 (`COMPLETED` · `STARTED_INTERRUPTED` · `NOT_STARTED`) 가운데 하나다. `row_form` — 끝나지 않은 행의 칸은 감시 모듈이 적는 것 (`_states` :193 — 시작한 행 일곱 · 시작 안 한 행 다섯) 과 같고, 더 있을 수 있는 것은 `structural_partial` 하나다. `t_start_rel` 은 시작 안 한 행에서만 `null` 이다.
++   - `row_identity` — 완료 행의 `run_id` · unit · 목적함수 · 영역 · 행 번호 · seed · `x0` · 작업자가 계획과 같다 (끝나지 않은 행에는 작업자만 있다).
+@@ -306,2 +348,2 @@
+-6. **완료 행의 시작점.** 계획의 `x0` 와 상자, 판정기에 적힌 반경과 `scale` 로 §4-3 의 식을 다시 계산한다.
+-   - `start_type` · `start_value` — 예측 다섯 칸의 형과 값. `eval_count` — 평가 수는 `bool` 이 아닌 0 이상의 `int` 다.
++6. **완료 행의 시작점과 결과의 꼴.** 계획의 `x0`, 그 행의 영역의 상자 (A0 는 좁은 상자 · A1 과 A2 는 넓은 상자), 판정기에 적힌 반경과 `scale` 로 §4-3 의 식을 다시 계산한다.
++   - `start_type` · `start_value` — 예측 다섯 칸의 형과 값. `eval_count` — 평가 수는 `bool` 이 아닌 0 – 2000 의 `int` 다.
+@@ -309,0 +352,7 @@
++   - `row_result` — 다섯을 본다.
++     - 칸의 이름이 정확히 48 이다 (지금의 41 에 §4-4 의 일곱을 더한 것). `label_error` 하나만 더 있을 수 있고, 그때 두 라벨은 "미확인" 이다 (`reil_c4_h.py:798–802`).
++     - 오류로 끝난 행 (`termination` 이 `solver_error`) 인 것 · `error` 가 있는 것 · 최적화기가 돌려주는 여덟 칸 (`x` · `fun` · `status` · `message` · `nfev` · `nit` · `n_out_PE` · `n_out_NE`) 이 모두 `null` 인 것이 같다. 그런 행은 재평가의 여섯 칸 (`value` · `components` · `reeval_error` · `residuals` · `feasibility_class` · `active`) 도 `null` 이다.
++     - **끝난 까닭 셋이 함께 맞는다.** `status` · `termination` · `message` 는 `0` · "converged" · 반경이 하한에 닿음 / `5` · "budget" · 평가 수의 한도 / `6` · "budget" · 반복 수의 한도 가운데 하나다 (글은 COBYQA 의 것 그대로 — `cobyqa/main.py:1451–1468`). `5` 면 `nfev` 가 2000 (`maxfev`) 이고, `6` 이면 `nit` 가 4000 (`maxiter`) 이다. 나머지 `status` 는 완료 행이 될 수 없다 — 목표값과 콜백을 주지 않고 목적함수가 있고 폭이 0 인 좌표가 없으며, 그 밖의 끝남은 실행기가 구조 오류로 멈춘다 (`reil_c4_h.py:868–872`).
++     - **두 번 적힌 수.** `nfev` = `n_eval`. `value` 가 유한하면 `fun` = `value` (정확히 같음). `fun` 은 COBYQA 가 돌려준 점에서 이미 잰 값이고 `value` 는 같은 점에서 다시 계산한 값이다.
++     - `components` 는 목적함수가 ρ 이고 재평가 오류가 없을 때만 있다.
++   - `row_witness` — 잔차 · 등급 · 닿은 경계 (`active`) 를 돌려준 점 `x` 에서 유리수로 다시 계산해 견준다 (`reil_c4_h.py:598–622` · `:642` 의 규칙: 상자를 벗어난 만큼 · A0 와 A1 에서는 셋째와 넷째 좌표의 간격 1e-4 · 1e-10 까지는 `numerically_accepted`). 증인의 분류는 거기서 따라온다 (오류로 끝남 · 재평가 오류 · 유한하지 않은 값 · 허용 밖 · `valid`).
+@@ -311,3 +360,4 @@
+-   - `entry_task` · `entry_partial` — 항목의 번호와 `partial` 의 꼴 (P3 의 `partial_entry`). `pair` — 행의 상태 · 두 사본의 정본 글자 · 부분 기록이 있는 행마다 항목 하나 (`partial_pair`). `partial_identity` · `partial_eval_bound` — P3 의 같은 이름과 같다.
+-   - 부분 기록에도 6 의 확인을 쓴다. 이름은 앞에 `partial_` 을 붙인다 (평가 수가 없으면 0 으로 보고, `termination` 은 보지 않는다).
+-   - `structural_missing` — 전역 중지의 까닭이 '구조 오류' 로 시작하면 그 줄의 `structural` 이 비어 있지 않다. 항목도 부분 기록도 없는 중단 행은 '돌려받지 못함' 으로 센다 (까닭은 그 행의 `interrupt_reason` 에 있다).
++   - `entry_task` — 번호가 있으면 `int` 이고 그 wave 의 작업이다. **번호가 없는 항목은 둘뿐이다**: 작업자 자체의 예외 (`origin` "worker" · `stage` 칸 없음) 와 비용 규칙의 예외 (`origin` "ours" · `stage` "stop_rule"). 둘 다 `partial` 칸이 없다 (표 3). `entry_partial` — 번호가 있으면 `partial` 이 dict 다. 이 둘이 P3 의 `partial_entry` 다.
++   - `pair` — 두 사본의 정본 글자가 같다 (부분 기록을 둘 수 있는 행은 `STARTED_INTERRUPTED` 뿐이므로 — 5 `row_form` · 6 `row_result` — 행의 상태도 함께 정해진다) · 부분 기록의 `stop_error` 가 그 항목의 나머지 칸 (`task_id` · `partial` · `t` 를 뺀 것) 과 같다 · 부분 기록이 있는 행마다 항목이 정확히 하나다. `stop_error` 의 비교는 판정기만 한다. `partial_identity` · `partial_eval_bound` — P3 의 같은 이름과 같다.
++   - 부분 기록에도 6 의 시작점 확인을 쓴다. 이름은 앞에 `partial_` 을 붙인다 (평가 수가 없으면 0 으로 보고, `termination` 은 보지 않는다).
++   - `structural_missing` · `structural_reason` — 전역 중지의 까닭이 '구조 오류' 로 시작하면 그 줄의 `structural` 이 비어 있지 않고, 까닭이 그 줄의 **첫 사건**의 종류 · 출처 · 단계 · 글에서 만든 것 (`reil_c4_monitor.py:288` — 400 자까지) 으로 시작한다. 항목도 부분 기록도 없는 중단 행은 '돌려받지 못함' 으로 센다 (까닭은 그 행의 `interrupt_reason` 에 있다).
+@@ -315 +365 @@
+-   - `handoff_list` — 인계할 unit 을 판정기가 다시 구한다 (128 행 완료 · 감시 줄의 `p4_ok` true · `p5` 가 `WITHIN_900`). `END_RECORD.validity.valid` 가 true 면 `handoff.units` 가 그 이름순 목록과 같고, 아니면 비어 있다. `handoff.excluded` 의 이름은 계획한 unit 가운데 나머지다.
++   - `handoff_list` — 인계할 unit 을 판정기가 다시 구한다 (128 행 완료 · 감시 줄의 `p4_ok` true · `p5` 가 `WITHIN_900`). `END_RECORD.validity.valid` 가 true 면 `handoff.units` 가 그 이름순 (글자 차례) 목록과 같고, 아니면 비어 있다. `handoff.excluded` 의 이름은 **실행 계획에 오른 unit (미실행 제외) 가운데 나머지**다 — 2 의 `planned_units` (77) 와 다른 것이다 (표 12).
+@@ -318,2 +368,30 @@
+-
+-   관측 칸 (`counts`) 에는 대조한 완료 행 · 관측 일치 · 미관측 · 부분 기록 (그 가운데 미관측) · 돌려받지 못함 · 시작 안 함의 수를 따로 적는다.
++9. **중지의 까닭 · 규칙 · 운영 · 자원.** 감시 줄의 값이 같은 줄의 다른 칸과 맞고, `RULE_A` · `OPERATION` · `RESOURCES` 에 그대로 있는지 본다.
++   - `line_limits` — 한도와 시간이 적어 둔 값이다 (`HEADER` · `RESOURCES.limits_a` · 줄마다의 `limits`). 줄의 `limits.measure` 는 그 줄의 `remaining` 이고 `deadline_rel` 은 거기서 나온다.
++   - `rule_copy` — `RULE_A` 의 `units` · `post_checks` 가 감시 줄의 것을 모은 것과 같고, `waves` 의 줄마다 번호 · 부른 표지 · P4 실패 · unit 판정이 감시 줄과 같다. 900 s 판정과 그 근거 (첫 시작 · 마지막 끝 · 걸린 시간 · 한도) 는 행의 시각에서 다시 구한 것과 같다. `UNDETERMINED` 의 근거는 셋뿐이다: 완료 행에 시각의 근거가 없음 · 비용 규칙이 닫은 unit 을 행의 시각이 초과로 봄 · 비용 규칙의 초과 (완료 하한) 를 행의 시각이 900 s 안으로 봄 (`reil_c4a_run.py:1128–1145`).
++   - `operation_copy` · `resources_copy` — 운영 기록과 자원 기록의 wave 마다의 칸이 감시 줄과 같다. 표본의 수 · 최대 · 최소는 그 줄의 표본에서 다시 구한다.
++   - `stop_text` — 중지의 까닭이 아래 표와 맞는다. 표본마다 걸린 시간 (`latency`) 과 공백 (`gap_since_valid`) 이 그 표본의 시각에서 나온 수이고, 멈춘 뒤의 표본은 없다. 부른 줄은 멈춘 뒤에 돌아왔고 (`t0` + `t_stop` ≤ `t_return`), 중단 행의 `elapsed_s` 는 `t_stop` − `t_start_rel` 이다 (1e-6 s 안).
++
++     | 까닭 | 같은 줄에서 맞아야 하는 것 |
++     |---|---|
++     | 메모리 · 디스크 표본이 한도를 넘음 · 첫 표본이 늦음 · 값이 없음 · 늦은 성공 · 재다 난 예외 | 그 표본이 `samples` 에 있고 까닭이 그 표본에서 만든 글이다. 그런 표본이 있으면 다른 까닭은 거짓이다 |
++     | 표본의 공백 (`Watch.stale`) | 멈춘 시각에서 마지막 유효 표본까지가 간격보다 길다 |
++     | 측정 마감 ("단계 경계") | 멈춘 시각이 `deadline_rel` 이후이고 글의 시간이 `limits.measure` 다. 작업자가 마감을 보았다는 글이면 `worker_deadline` 이 있고 작업자 넷이 모두 끝을 알렸다 |
++     | 작업자의 비정상 종료 | `exitcodes` 의 그 작업자 값이 글과 같고 그 작업자의 끝 기록이 없다 |
++     | 비용 규칙이 낸 중지 | 아래 `rule_record` |
++     | 구조 오류 | 7 의 `structural_reason`. 비용 규칙의 구조 사건 (`stage` "stop_rule") 이 있으면 까닭은 그것이어야 한다 |
++     | 감시의 중지가 없음 | 작업자 넷의 끝 기록이 모두 있다. 사후 검사의 실패가 있으면 번호순 첫 실패의 글이다 (`reil_c4a_run.py:973` · `:978`) |
++     | 부르지 않은 줄 | 남은 시간 · wave 번호 · `D_meas` 로 만든 글이다 |
++
++   - `post_items` — 정리 (P1) 와 용량 (P6) 의 실패 항목이 같은 줄의 칸과 wave 뒤의 용량 재측정에서 다시 구한 것과 같고, 900 s 실패 (P5) 의 항목은 판정과 근거까지 행에서 다시 구한 것과 같다. 필수 증거 (P2) 나 행 신원 (P3) 의 실패가 적힌 실행은 이 항목을 참으로 하지 않는다.
++   - `rule_record` — 비용 규칙 자신의 기록이 그 줄과 맞는다: 규칙의 인자 (작업 수 · unit · 마감 · 900 s · 작업자 4) · 규칙이 낸 중지일 때만 `stop` 이 그 글 · tick 의 수와 마지막 tick 의 결과 · 까닭의 글에 적힌 수가 마지막 tick 에서 다시 구한 수 · 닫은 unit 이 900 s 안에 끝난 unit.
++10. **단계의 기록.** `not_run_text` — 미실행 unit 의 까닭 글이 앞 조건에서 다시 만든 글과 같다. `store_copy` — `STORE_A` 의 사건 목록 (`events` · 차례와 번호까지) · `seq` · ρ 의 분모를 구할 때의 요약 (`summaries`) 이 행과 감시 줄에서 다시 만든 것과 같다. `stage_copy` — 단계의 결과 (`END_RECORD.experiment.stage_a` · `OPERATION.stage_a`) 도 그렇다.
++11. **다시 세기.** `integrity_copy` — `ROW_INTEGRITY_A` 와 `STORE_A.row_integrity` 가 같고, unit 마다의 행 수 · 세는 수 여섯 (§4-5) · 정당한 미완 · 오류가 있는 작업을 행에서 다시 센 것과 같다. `counts_copy` · `experiment_copy` · `warnings_copy` — `COUNTS` · `END_RECORD.experiment` · `WARNINGS` 의 셈이 행에서 다시 센 것과 같다. `rows_copy` 는 여기서 `ROWS_A.n_rows` 를 본다.
++12. **입력 · 시각 · 유효성 · 실행기 밖의 사본.**
++    - `header_copy` — `HEADER.units` 가 적어 둔 77 이름이고, 끝점 관문의 행 번호가 0 – 10 이고, 판정 열하나가 같은 파일의 전압에서 다시 구한 것과 같고 모두 `accepted` false 다. `approval_copy` — 승인 결속의 사본들이 서로 같고, 그 안의 한도와 시간이 적어 둔 값이고, 입력마다의 sha256 과 크기가 시작 식별과 같고, 원장 · 요청서 · 승인 절의 sha256 이 `IDENTITY` 의 것과 같다. `arrays_copy` — 배열 MANIFEST 의 sha256 이 적힌 12 자리가 모두 적어 둔 값이다.
++    - `deadline_copy` · `prep_time` — 마감 넷이 시작 시각에서 식대로 나오고, 세 파일의 사본과 `HEADER.t_a0` 가 같고, `prep_exceeded` 는 준비가 `D_prep` 를 넘겼을 때만 true 다.
++    - `runner_copy` · `identity_copy` — 실행기의 결과와 입력 식별이 두 파일에서 같다. 입력마다의 `ok` 는 기대값과 견준 결과이고, 시작할 때는 모두 true 다. 달라진 입력의 목록은 다시 구한 것과 같고, 달라지지 않은 입력은 시작과 끝의 칸이 모두 같다. launcher 가 읽은 자료 파일 둘의 크기와 sha256 도 그것과 같다. 감시 호출이나 감시 줄 쓰기가 예외로 끝난 실행은 참으로 하지 않는다.
++    - `valid_pieces` — 유효성의 조각 (사전 대조 · 실행기의 사후 검사 · 파일 이름) 을 다시 구하고, `validity` 의 값과 까닭의 글이 그 조각에서 나온 것과 같다 (표 16). `STORE_A` 게시는 성공이고 적힌 sha256 과 크기가 읽은 파일의 것이다 (읽었으므로 게시가 실패했을 수 없다). `handoff_reason` — 인계에서 뺀 unit 마다의 까닭이 그 unit 의 상태와 같다.
++    - `run_a_copy` — run-a 가 낸 요약의 `ok` · 유효성 · 인계 · 게시 · 파일 이름과 sha256 이 끝 기록과 같다. 마지막 쓰기 뒤의 상태는 다시 구한다: 마지막 시각이 `D_rec` 를 넘거나 산출이 1 GiB (`disk_new`) 를 넘으면 문제 · 한도 · 상태가 그 글과 이름이고, 아니면 `COMPLETE` 다 (`reil_c4_monitor.py:397–410`).
++    - `launcher_copy` — launcher 의 끝 기록 (자식의 결과 · 종료 코드 · 단계 판정의 여섯 조건 · 사전 대조 · 사후 대조 · 용량 확인 · 인계 허용) 이 앞의 것들과 맞고 서로도 맞는다.
++
++   관측 칸 (`counts`) 에는 대조한 시작점의 수 (`checked` — 완료 행과 부분 기록을 합친 것) 와, 관측 일치 · 미관측 · 부분 기록 (그 가운데 미관측) · 돌려받지 못함 · 시작 안 함의 수를 따로 적는다. 관측 일치와 미관측은 완료 행만 센 것이므로 둘의 합은 `checked` 에서 부분 기록을 뺀 수다. 예: 완료 1,029 행과 부분 기록 하나가 있는 중지 기록은 `checked` 1,030 · 관측 일치 1,029 · 부분 기록 1 이다. `ROW_INTEGRITY_A` 의 `checked` 는 완료 행만 센다 (§4-5).
+@@ -325 +403 @@
+-| 1 | `seal_manifest` · `options_file` · `record_files` | 후보 봉인의 `MANIFEST.json` = 적어 둔 sha256 · `COBYQA_OPTIONS.json` = 적어 둔 sha256 이고 MANIFEST 의 항목과도 같음 · 지금 읽은 `HEADER.json` · `STORE_A.json` · `RULE_A.json` 의 sha256 = `END_RECORD.records_before_end.files` 의 값 |
++| 1 | `seal_manifest` · `options_file` · `record_files` | 후보 봉인의 `MANIFEST.json` = 적어 둔 sha256 · `COBYQA_OPTIONS.json` = 적어 둔 sha256 이고 MANIFEST 의 항목과도 같음 · 지금 읽은 `HEADER.json` · `STORE_A.json` · `RULE_A.json` · `IDENTITY.json` 의 sha256 = `END_RECORD.records_before_end.files` 의 값 |
+@@ -327,2 +405,2 @@
+-| 3 | `meta` · `options_error` · `maxfev` | `HEADER.options` (`maxfev` 를 뺀 것) · `STORE_A.options` · `END_RECORD.options` 가 셋 모두 네 칸 정확히: `generation` "cobyqa-opts-v2" · `sealed_sha256` · `seal_manifest_sha256` = 적어 둔 값 · `passed` = 글자로 적은 여덟. `END_RECORD.options_error` 는 **칸이 있고** `null`. `maxfev` 는 정수 2000 (`bool` 이나 2000.0 은 아님): `HEADER.options` · `HEADER` · `RULE_A.rules` 의 모든 줄 · `RULE_A.waves` 의 부른 wave 모두. 규칙 기록의 수 = 부른 wave 의 수 = `runner.supervise_calls` · `RULE_A.waves` 의 수 = `END_RECORD.waves` · 부르지 않은 wave 의 `stop_rule` 은 `null` |
+-| 4 | `identity` | `HEADER.identity` 의 `options_generation` "cobyqa-opts-v2" · `manifest_sha256_actual` 과 `manifest_sha256_expected` = 적어 둔 값 · `ok` true · `problems` 빈 목록 |
++| 3 | `meta` · `options_error` · `maxfev` · `rule_wave` | `HEADER.options` (`maxfev` 를 뺀 것) · `STORE_A.options` · `END_RECORD.options` 가 셋 모두 네 칸 정확히: `generation` "cobyqa-opts-v2" · `sealed_sha256` · `seal_manifest_sha256` = 적어 둔 값 · `passed` = 글자로 적은 여덟. `END_RECORD.options_error` 는 **칸이 있고** `null`. `maxfev` 는 정수 2000 (`bool` 이나 2000.0 은 아님): `HEADER.options` · `HEADER` · `RULE_A.rules` 의 모든 줄 · `RULE_A.waves` 의 부른 wave 모두. 규칙 기록의 수 = 부른 wave 의 수 = `runner.supervise_calls` · `RULE_A.waves` 의 수 = `END_RECORD.waves` · 부르지 않은 wave 의 `stop_rule` 은 `null`. **어느 wave 의 규칙인가** (표 7): `RULE_A.waves` 의 번호는 1 부터 차례로이고 부르지 않은 wave 는 마지막 하나뿐이다. `RULE_A.rules` 는 부른 wave 의 `stop_rule` 을 차례대로 모은 것과 정본 글자가 같고, 그 안의 `wave_id` 가 그 wave 의 번호다 |
++| 4 | `identity` · `seal_copy` | `HEADER.identity` 의 `options_generation` "cobyqa-opts-v2" · `manifest_sha256_actual` 과 `manifest_sha256_expected` = 적어 둔 값 · `ok` true · `problems` 빈 목록. 봉인 MANIFEST 의 sha256 이 적힌 나머지 16 자리 (`HEADER` · `IDENTITY` · launcher 의 두 기록 — 입력 목록 · 기대값 · 명령줄까지) = 적어 둔 값 |
+@@ -332,3 +410,3 @@
+-- **두 항목은 서로의 일을 대신하지 않는다.** 시작점 항목은 반경을 봉인이나 행이 아니라 판정기에 적힌 값에서 얻는다. 그래서 옵션만 바꾼 기록은 `options_binding` 만 거짓이고, `x_base` 와 `x_first` 를 함께 바꾼 기록은 `start_match` 만 거짓이다. 후보 봉인의 MANIFEST 자체가 다르면 둘 다 거짓이다. 어느 쪽이든 `execution_validity` 가 거짓이 되고 인계 목록은 빈다.
+-- **보지 않는 칸도 적어 둔다.** 여섯 기록의 칸 981 가지 가운데 662 는 두 항목이 보지 않는다 (§3-4). 실험 값 · 최적화기의 보고 · 감시의 시각과 표본처럼 다시 계산해야 아는 것과, 현행 항목이 원본을 보는 사본이 대부분이다. 칸과 까닭은 `field_table_v3.out.txt` 의 3 과 `FIELD_TABLE_v3.json` 에 있다.
+-- 계획 · npy 읽기 · 시작점 계산 · 한 행의 시작점 확인도 각각 인자만 받는 함수로 나눈다. unit 표와 두 sha256 은 모듈의 상수로 둔다. 시험이 그 함수를 바로 부르고 그 상수만 바꿀 수 있게 하기 위해서다 (§6-1).
++- **두 항목은 서로의 일을 대신하지 않는다.** 시작점 항목은 반경을 봉인이나 행이 아니라 판정기에 적힌 값에서 얻는다. 그래서 옵션만 바꾼 기록은 `options_binding` 만 거짓이고, `x_base` 와 `x_first` 를 함께 바꾼 기록은 `start_match` 만 거짓이다. 후보 봉인의 MANIFEST 자체가 다르거나, `RULE_A` 의 wave 가 감시 줄과 어긋나면 둘 다 거짓이다. 어느 쪽이든 `execution_validity` 가 거짓이 되고 인계 목록은 빈다.
++- **보지 않는 칸도 적어 둔다.** 열다섯 기록의 칸 1,673 가지 가운데 338 은 두 항목이 보지 않고, 76 은 셋 (값 · 형 · 빠짐) 가운데 일부만 본다 (§3-4). 보지 않는 칸 가운데 178 은 실험 자료 · 패키지 · 파이썬의 식별이고, 나머지는 launcher 와 감시의 관측 · 설명 글과 경로 · 부분 기록과 오류의 세부 · 승인 절의 식별 · Phase B 의 칸이다. 칸과 까닭은 `field_table_v4.out.txt` 의 3 과 `FIELD_TABLE_v4.json` 에 있다. 그 표는 한 칸씩만 바꾼 것이다. 여러 곳에 적힌 사실은 §4-10 이 본다.
++- 계획 · npy 읽기 · 시작점 계산 · 한 행의 시작점 확인 · 감시 줄 하나와 그 규칙 기록을 받는 중지의 확인 (9 의 `stop_text` · `rule_record` · `post_items`) 도 각각 인자만 받는 함수로 나눈다. unit 표와 두 sha256 은 모듈의 상수로 둔다. 시험이 그 함수를 바로 부르고 그 상수만 바꿀 수 있게 하기 위해서다 (§6-1).
+@@ -348 +426,138 @@
+-환경 게이트 · 대조기 · `degradation-degeneracy/` 전부 · `scripts/reil_c4_monitor.py` · `scripts/reil_c4e_run.py` · `scripts/reil_c4e1_launch.py` · `scripts/reil_c4_env_*` · `scripts/reil_c6_mutation_proof.py` (옛 C6 봉인의 변이 증명 도구 — `check` 를 기본값인 옛 세대로 부른다 · 2b 에서 돌리지 않는다) · 호출 계수기 `tests/c4a_callcount.py` · 옛 봉인과 배열 · v3 초안 셋 · 요청서 v1 과 v2 · 부속 A · 시작점 배열 · seed · 상자 · 제약 · 수용 · 문턱 · 인계 조건 · 다른 옵션 7.
++환경 게이트 · 대조기 · `degradation-degeneracy/` 전부 · `scripts/reil_c4_monitor.py` · `scripts/reil_c4e_run.py` · `scripts/reil_c4e1_launch.py` · `scripts/reil_c4_env_*` · `scripts/reil_c6_mutation_proof.py` (옛 C6 봉인의 변이 증명 도구 — `check` 를 기본값인 옛 세대로 부른다 · 2b 에서 돌리지 않는다) · 호출 계수기 `tests/c4a_callcount.py` · 옛 봉인과 배열 · v3 초안 셋 · 요청서 v1 – v3 · 부속 A · 시작점 배열 · seed · 상자 · 제약 · 수용 · 문턱 · 인계 조건 · 다른 옵션 7.
++
++### 4-10. 닫는 기준과, 이 기록만으로는 알 수 없는 것 (AG3)
++
++**기준 (원장 §221):** 시작점 · 옵션 · 인계를 정하는 사실마다 적힌 곳을 모두 적고, 그 가운데 **일부만 바꾼 기록이 모두 거부되는 것을 계산으로 보인다**. 적힌 모든 곳을 함께 바꾼 기록과 한 곳에만 적힌 사실은 이 기록만으로는 알 수 없으므로 아래에 미리 적는다. 목록이 틀렸으면 — 빠진 사실 · 빠진 자리 · 받아들이면 안 되는 것 — 지적으로 받는다.
++
++- **자리를 찾은 방법.** 갈리는 사실은 그 사실 하나만 다르고 둘 다 앞뒤가 맞는 두 기록을 실행기의 규칙대로 지어, 두 기록에서 다른 칸을 **모두** 그 사실의 자리로 적었다. 자리를 사람이 고르지 않았다. 다른 사실이 따라 달라지는 짝 (예: 중지의 까닭이 다르면 멈춘 시각도 다르다) 은 그 칸을 두 기록에서 같게 맞추고, 그 사실은 따로 한 줄을 둔다. 고정한 사실은 그 값이 적힌 칸을 열다섯 기록에서 찾았다. 자리의 이름 전체는 `FACTS_v4.json` 에 있다.
++- **목록이 빠짐없는지 본 방법.** 칸 표 (§3-4) 에서 한 칸만 바꿔도 거부되는 칸 1,335 가지를 모두 이 목록과 맞춰 보았다. 어느 사실에도 들지 않은 칸은 0 이다.
++- **바꾼 방법.** 하나씩: 자리마다 A 의 값을 B 의 것으로, B 의 값을 A 의 것으로 바꾼다. B 에서 한 자리만 바꾼 것은 A 에서 그 자리만 남기고 나머지를 모두 바꾼 것과 같으므로, '한 곳만 고친 기록' 과 '한 곳만 빠뜨린 기록' 을 다 본다. 이름 하나에 칸이 넷을 넘으면 (128 행의 같은 칸 등) 처음과 마지막과 뽑은 둘을 본다. 여럿씩: 자리를 파일마다 · 칸의 이름마다 · 자리의 이름마다 묶고, 묶음이 여섯까지면 부분집합을 전부, 넘으면 한 묶음만 바꾼 것과 한 묶음만 남긴 것을 본다. 거기에 뽑은 것 스물넷을 더한다. 같은 기록은 한 번만 센다. **모든 부분집합을 본 것은 아니다.**
++
++**(가) 갈리는 사실 102** — 일부만 바꾼 기록 (하나씩 3,836 · 여럿씩 5,482) 을 모두 거부했다. 모든 자리를 함께 바꾼 기록은 다른 쪽의 맞는 기록이므로 받아들인다. 자리 = 칸의 이름, 괄호 = 실제 칸의 수 (줄인 표의 기록에서). 같은 갈래의 사실은 한 줄에 모으고 가장 적은 수와 가장 많은 수를 적었다.
++
++| 사실 | 자리 (칸) | 적힌 기록 |
++|---|---|---|
++| 완료한 wave 인가, 마감에 멈춘 wave 인가 (행은 모두 끝남) | 15 (15) | STORE_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD |
++| 멈춘 시각 (중단 행의 지난 시간) | 3 (9) | STORE_A · ROWS_A · SUPERVISOR_A |
++| 중지의 까닭 (이것인가, 마감인가) 25 — 메모리 상한 · 디스크 상한 (실행 무효) · 메모리 감시의 표본 예외 · 메모리 감시의 첫 표본 지연 · 메모리 감시의 표본 없음 · 메모리 감시의 늦은 성공 표본 · 메모리 감시의 공백 · 디스크 감시의 표본 예외 · 디스크 감시의 첫 표본 지연 · 디스크 감시의 표본 없음 · 디스크 감시의 늦은 성공 표본 · 디스크 감시의 공백 · 작업의 구조 오류 · 작업자 자체의 예외 · 작업자의 비정상 종료 · 비용 투영 · 진행 중인 unit 의 900 s 초과 · 비용 규칙 안의 예외 (실행 무효) · 비용 표본의 형식 오류 (실행 무효) · 비용 규칙의 반환이 꼴 밖 (우리 구조 오류) · 다 끝난 unit 의 900 s 초과 (완료 하한) · 다 끝난 unit 의 900 s 미확인 (완료 관측 지연) · 마감을 표본 수집 뒤에 보았는가, 앞에서 보았는가 · 마감을 디스크 표본 뒤에 보았는가, 앞에서 보았는가 · 마감을 감시가 보았는가, 작업자가 보았는가 | 17 – 47 (23 – 308) | 10 — HEADER · IDENTITY · ROW_INTEGRITY_A · WARNINGS · PRECHECK 를 뺀 모두 |
++| 마지막 wave 를 불렀는가 | 43 (303) | STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · RESOURCES · OPERATION · END_RECORD |
++| wave 를 하나라도 불렀는가 | 84 (136) | 13 — IDENTITY · PRECHECK 를 뺀 모두 |
++| 작업이 끝났는가 | 112 (112) | STORE_A · ROWS_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · END_RECORD |
++| unit 이 다 끝났는가 (마지막 작업 하나) | 134 (134) | STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A |
++| unit 이 시작했는가 (첫 작업 하나) | 21 (21) | STORE_A · ROWS_A · COUNTS · ROW_INTEGRITY_A · END_RECORD · RUN_A |
++| 작업이 시작했는가 | 14 (14) | STORE_A · ROWS_A · COUNTS · ROW_INTEGRITY_A · END_RECORD |
++| 부분 기록을 돌려받았는가 | 7 (7) | STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A |
++| 부분 기록이 첫 평가를 했는가 | 11 (11) | STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A |
++| 완료 행이 첫 평가를 했는가 | 10 (10) | STORE_A · ROWS_A · ROW_INTEGRITY_A |
++| 완료 행이 오류로 끝났는가 | 33 (33) | STORE_A · ROWS_A · WARNINGS |
++| 완료 행이 수렴했는가, 평가 수를 다 썼는가 | 12 (12) | STORE_A · ROWS_A |
++| 완료 행의 평가 수 | 4 (4) | STORE_A · ROWS_A |
++| 완료 행의 점이 허용 안인가 (증인인가) | 10 (10) | STORE_A · ROWS_A |
++| 완료 행의 다시 계산한 값 (분모가 아닌 행) | 4 (4) | STORE_A · ROWS_A |
++| ρ 의 분모의 값 | 10 (522) | STORE_A · ROWS_A · OPERATION · END_RECORD |
++| ρ 행의 값 | 6 (6) | STORE_A · ROWS_A |
++| ρ 를 돌렸는가 (J_D 의 증인이 하나라도 있는가) | 78 (78) | 11 — HEADER · IDENTITY · META · PRECHECK 를 뺀 모두 |
++| unit 이 900 s 를 넘겼는가 | 35 (35) | STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD · RUN_A |
++| 행의 시각이 맞는가 (P4) | 64 (82) | 10 — HEADER · IDENTITY · WARNINGS · RESOURCES · PRECHECK 를 뺀 모두 |
++| 작업자가 남았는가 (P1) | 39 (57) | STORE_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD · RUN_A · META |
++| wave 뒤에 다시 잰 용량이 상한 안인가 (P6) | 40 (58) | STORE_A · SUPERVISOR_A · COUNTS · RULE_A · RESOURCES · OPERATION · END_RECORD · RUN_A · META |
++| 비용 규칙이 unit 을 닫았는가 | 4 (4) | RULE_A |
++| 정리 마감 안에 돌아왔는가 (D_clean) | 20 (38) | HEADER · OPERATION · END_RECORD · RUN_A · META |
++| 끝에서 입력이 달라졌는가 | 22 (40) | IDENTITY · END_RECORD · RUN_A · META |
++| run/ 에 모르는 파일이 있는가 | 21 (39) | END_RECORD · RUN_A · META |
++| 끝 기록을 쓰기 전에 잰 산출 용량이 상한 안인가 | 23 (41) | END_RECORD · RUN_A · META |
++| launcher 의 용량 확인이 통과했는가 | 5 (5) | META |
++| launcher 의 사후 대조가 통과했는가 | 5 (5) | META |
++| launcher 자신의 오류가 없는가 | 5 (5) | META |
++| 단계의 시작 시각 | 7 (7) | HEADER · OPERATION · END_RECORD |
++| 측정을 시작한 시각 (마감 시각의 기준) | 18 (36) | SUPERVISOR_A · HEADER · RULE_A · OPERATION · END_RECORD |
++| 마지막 wave 가 돌아온 시각 | 3 (3) | HEADER · OPERATION · END_RECORD |
++| wave 의 시작 시각과 남은 시간 | 12 (520) | STORE_A · ROWS_A · SUPERVISOR_A · RULE_A · OPERATION |
++| wave 의 시작 시각 (UTC 의 글) | 2 (2) | SUPERVISOR_A · OPERATION |
++| wave 가 돌아온 시각 | 2 (2) | SUPERVISOR_A · OPERATION |
++| 완료 행의 끝 시각과 걸린 시간 | 6 (6) | STORE_A · ROWS_A · RULE_A |
++| 완료 행의 경고 | 14 (14) | STORE_A · ROWS_A · WARNINGS |
++| 메모리 표본의 값 (상한 안) | 3 (3) | SUPERVISOR_A · RESOURCES · OPERATION |
++| 디스크 표본의 새 산출 (상한 안) | 3 (3) | SUPERVISOR_A · RESOURCES · OPERATION |
++| 디스크 표본의 여유 (하한 위) | 3 (3) | SUPERVISOR_A · RESOURCES · OPERATION |
++| wave 뒤에 다시 잰 새 산출 (상한 안) | 2 (2) | RESOURCES · OPERATION |
++| wave 뒤에 다시 잰 여유 (하한 위) | 2 (2) | RESOURCES · OPERATION |
++| 비용 규칙의 tick 에 적힌 수 6 — 시각 · 완료 수 · 적격 표본 수 · 뺀 표본 수 · 형식 오류 수 · 남은 작업 수 | 2 (2) | RULE_A |
++| 입력 하나의 sha256 (봉인 · 배열 · 자료가 아닌 것) | 11 (11) | HEADER · IDENTITY · PRECHECK |
++| 입력 하나의 크기 (봉인 · 배열 · 자료가 아닌 것) | 8 (8) | HEADER · IDENTITY · PRECHECK |
++| 입력 하나의 sha256 (자료 파일) | 15 (15) | HEADER · IDENTITY · META · PRECHECK |
++| 입력 하나의 크기 (자료 파일) | 15 (15) | HEADER · IDENTITY · META · PRECHECK |
++| 입력 하나의 자리 | 3 (3) | HEADER · IDENTITY |
++| 게시한 파일의 자리 | 2 (2) | END_RECORD · RUN_A |
++| launcher 의 용량 확인에 오류가 있는가 | 5 (5) | META |
++| 승인 블록의 칸 17 — approval.decision · approval.kind · approval.scope · approval.user_text · execution_request.path · execution_request.sha256 · approval_scope · paths.data · paths.evidence · paths.work · sources_a.path · sources_a.sha256 · sources_a_frame.path · sources_a_frame.sha256 · ledger_sha256 · request_sha256 · section_sha256 | 2 – 4 (2 – 4) | HEADER · IDENTITY · PRECHECK |
++| 첫 셀의 끝점의 첫 전압 | 3 (3) | HEADER |
++| 첫 셀의 끝점의 마지막 전압 | 3 (3) | HEADER |
++| launcher 가 시간 초과로 적었는가 (자식은 스스로 끝남) | 4 (4) | META |
++
++**(나) 고정한 사실 57** — 맞는 값이 하나뿐이다. 하나씩 734 · 여럿씩 2,084 · 모두 함께 57 을 모두 거부했다.
++
++| 사실 | 자리 (칸) | 적힌 기록 | 모두 함께 바꾸면 걸리는 곳 |
++|---|---|---|---|
++| 봉인 MANIFEST 의 sha256 | 21 (21) | STORE_A · HEADER · IDENTITY · END_RECORD · META · PRECHECK | 옵션 3 `meta` |
++| 옵션 표의 sha256 | 3 (3) | STORE_A · HEADER · END_RECORD | 옵션 3 `meta` |
++| 배열 MANIFEST 의 sha256 | 12 (12) | HEADER · IDENTITY · PRECHECK | 시작점 12 `arrays_copy` |
++| 옵션의 세대 | 4 (4) | STORE_A · HEADER · END_RECORD | 옵션 3 `meta` |
++| initial_tr_radius 의 값 | 8 (2,064) | STORE_A · ROWS_A · SUPERVISOR_A · HEADER · END_RECORD | 옵션 3 `meta` |
++| 나머지 옵션 여섯의 값 | 8 (12,384) | STORE_A · ROWS_A · SUPERVISOR_A · HEADER · END_RECORD | 옵션 3 `meta` |
++| maxfev | 28 (2,332) | STORE_A · ROWS_A · SUPERVISOR_A · HEADER · COUNTS · RULE_A · OPERATION · END_RECORD | 옵션 3 `meta` + 시작점 9 `rule_record` |
++| 완료 작업의 x0 | 3 (3) | STORE_A · ROWS_A · SUPERVISOR_A | 시작점 4 `line_plan` |
++| 완료 작업의 run 번호 | 3 (3) | STORE_A · ROWS_A · SUPERVISOR_A | 시작점 4 `line_plan` |
++| 완료 작업의 작업자 | 3 (3) | STORE_A · ROWS_A · SUPERVISOR_A | 시작점 4 `line_plan` |
++| 완료 작업의 예측 시작점과 첫 평가점 | 4 (4) | STORE_A · ROWS_A | 시작점 6 `start_value` |
++| 부분 기록 작업의 x0 | 4 (4) | STORE_A · ROWS_A · SUPERVISOR_A | 시작점 4 `line_plan` |
++| 부분 기록 작업의 예측 시작점과 첫 평가점 | 6 (6) | STORE_A · ROWS_A · SUPERVISOR_A | 시작점 7 `partial_start_value` |
++| J_Vs 의 미실행 분류 | 4 (4) | STORE_A · COUNTS · END_RECORD | 시작점 2 `not_run_reason` |
++| ρ 의 미실행 분류 | 4 (4) | STORE_A · COUNTS · END_RECORD | 시작점 2 `not_run_reason` |
++| 계획한 unit 의 목록 | 3 (3) | STORE_A · HEADER · COUNTS | 시작점 2 `planned_units` |
++| 끝점 관문의 판정 | 4 (4) | HEADER | 시작점 12 `header_copy` |
++| 준비 마감을 넘겼는가 | 2 (2) | OPERATION · END_RECORD | 시작점 2 `waves_zero` |
++| 메모리 상한 | 7 (9) | SUPERVISOR_A · HEADER · RESOURCES · PRECHECK | 시작점 9 `line_limits` |
++| 측정 시간 | 5 (5) | HEADER · PRECHECK | 시작점 9 `line_limits` |
++| 사전 대조가 통과했는가 | 7 (7) | META · PRECHECK | 시작점 12 `launcher_copy` |
++| STORE_A 의 게시가 성공했는가 | 31 (49) | END_RECORD · RUN_A · META | 옵션 1 `record_files` + 시작점 1 `record_files` |
++| 끝에서 입력을 다시 읽었는가 | 22 (59) | IDENTITY · END_RECORD · RUN_A · META | 옵션 4 `unreadable` + 시작점 12 `unreadable` |
++| 끝에서 옵션을 다시 읽었는가 | 21 (39) | END_RECORD · RUN_A · META | 옵션 3 `meta` |
++| 필수 증거 (P2) 의 실패가 적혔는가 | 38 (56) | STORE_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD · RUN_A · META | 시작점 9 `post_items` |
++| 행 신원 (P3) 의 실패가 적혔는가 | 38 (56) | STORE_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD · RUN_A · META | 시작점 9 `post_items` |
++| 감시 호출이 예외로 끝났는가 | 23 (41) | OPERATION · END_RECORD · RUN_A · META | 시작점 12 `runner_copy` |
++| 감시 줄 쓰기가 실패했는가 | 25 (43) | OPERATION · END_RECORD · RUN_A · META | 시작점 9 `operation_copy` |
++| 단계가 예외로 끝났는가 | 25 (43) | OPERATION · END_RECORD · RUN_A · META | 시작점 10 `stage_copy` |
++| 끝 기록을 쓴 뒤에 잰 산출 용량이 상한 안인가 | 18 (27) | RUN_A · META | 시작점 12 `run_a_copy` |
++| 자식이 신호로 끝났는가 (launcher 의 종료 코드) | 2 (2) | META | 시작점 12 `launcher_copy` |
++| wave 의 계획 5 — 번호 · 작업 수 · 첫 unit · 작업 번호의 범위 · 작업마다의 unit | 1 – 6 (1 – 6) | SUPERVISOR_A · RULE_A · RESOURCES · OPERATION | 옵션 3 `rule_wave` + 시작점 4 `line_plan` / 시작점 4 `line_plan` |
++| 부르지 않은 wave 의 계획 5 — 번호 · 작업 수 · 첫 unit · 작업 번호의 범위 · 작업마다의 unit | 1 – 4 (1 – 4) | SUPERVISOR_A · RULE_A · RESOURCES · OPERATION | 옵션 3 `rule_wave` + 시작점 4 `line_plan` / 시작점 4 `line_plan` |
++| 완료 작업의 unit | 3 (3) | STORE_A · ROWS_A · SUPERVISOR_A | 시작점 4 `line_plan` |
++| 완료 작업의 나머지 신원 (목적 · 영역 · 셀 · seed) | 8 (8) | STORE_A · ROWS_A | 시작점 2 `unreadable` |
++| 나머지 한도 · 시간 · 작업자 수 · 감시 간격 | 75 (93) | SUPERVISOR_A · HEADER · RULE_A · RESOURCES · PRECHECK | 시작점 9 `line_limits` |
++| 산출 용량의 상한 | 8 (11) | SUPERVISOR_A · HEADER · RESOURCES · META · PRECHECK | 시작점 9 `line_limits` |
++| 기록 파일의 sha256 | 23 (23) | END_RECORD · RUN_A | 옵션 1 `record_files` + 시작점 1 `record_files` |
++| 게시한 파일의 크기 | 2 (2) | END_RECORD · RUN_A | 시작점 12 `valid_pieces` |
++| 기록의 판 (schema) | 2 (2) | STORE_A · END_RECORD | 옵션 5 `schema` |
++| 봉인의 대조가 통과했는가 | 2 (2) | HEADER | 옵션 4 `identity` |
++| 배열 네 파일이 봉인과 같은가 | 1 (4) | HEADER | 시작점 12 `arrays_copy` |
++| 시작할 때 입력이 기대값과 같은가 | 4 (4) | HEADER · IDENTITY | 시작점 12 `approval_copy` |
++| 자료 파일을 launcher 와 실행기가 모두 확인했는가 | 4 (4) | HEADER · IDENTITY · META · PRECHECK | 시작점 12 `identity_copy` |
++| 끝점 관문의 기준과 행 번호 | 4 (4) | HEADER | 시작점 12 `header_copy` |
++| 셈의 나머지 칸 (빠진 unit · 작업 · 행) | 8 (8) | COUNTS · END_RECORD | 시작점 11 `counts_copy` |
++| 경고 집계의 나머지 칸 | 2 (2) | WARNINGS | 시작점 11 `warnings_copy` |
++| 자식이 멈춤으로 끝났는가 (launcher 의 stop · kind) | 2 (2) | META | 시작점 12 `launcher_copy` |
++| 끝 기록을 기록 한도 안에 다 썼는가 | 18 (27) | RUN_A · META | 시작점 12 `run_a_copy` |
++
++**이 기록만으로는 알 수 없는 것**
++
++1. **(가) 의 사실을 모든 자리에서 함께 바꾼 기록.** 예: 실제로는 없던 전역 중지를 모든 자리에 적고 그 뒤의 ρ 를 미실행으로 옮긴 것 (숨긴 unit 은 인계되지 않는다) · 평가한 행을 평가 전에 오류로 끝난 행으로 꾸민 것 · J_V 의 `value` 하나를 `fun` 과 함께 바꾸고 분모 · 요약 · 사건 · ρ 의 값까지 다시 계산한 것 · 900 s 를 넘긴 unit 의 행 시각을 두 파일에서 고치고 판정과 사본을 모두 다시 적은 것 · 봉인과 배열이 아닌 입력의 sha256 을 11 자리 (자료 파일이면 15) 에서 함께 바꾼 것.
++2. **처음 적을 때부터 틀린 관측.** 행의 값은 `STORE_A` 와 `ROWS_A` 에 사본이 있지만 관측은 하나다. 사본끼리 같아도 관측이 맞는지는 모른다. 구현이 첫 인자 대신 예측을 베껴 `x_first` 에 적은 것이 대표이고, 그것은 T2 와 버퍼 시험이 본다. `value` 는 `fun` 과, `n_eval` 은 `nfev` 와 견주므로 한쪽만 틀리면 안다. 둘이 함께 틀리면 모른다 — 판정기는 목적함수를 다시 계산하지 않는다.
++3. **한 곳에만 적힌 관측.** 부딪히는 것이 없는 한 바뀌어도 모른다.
++   - 감시 줄: 작업자의 번호와 시작 · 끝 시각, 정상으로 끝난 작업자의 종료 코드, 구조 사건을 받은 시각, 첫 표본의 공백, 중단 행이 없는 wave 의 멈춘 시각.
++   - 행 (두 파일에 사본이 있는 관측 하나): 돌려준 점의 좌표 (잔차 · 등급 · 닿은 경계가 그대로인 만큼), 반복 수, 유한하지 않은 값의 수, 오류로 끝난 행의 평가 수, CPU 시간, 오류와 경고의 글.
++   - run-a 의 마지막 쓰기 시각과 산출 용량 (한도 안), launcher 가 본 자식의 시각과 용량.
++4. **새 두 항목이 읽지 않는 파일.** 환경 게이트의 보고서와 외곽 실행기의 기록은 현행 항목이 본다. 판정 뒤에 쓰는 파일 (`07_phase_a.judge.json` · `06_end.json` · `09_postrun.json`) 은 입력이 아니다.
++5. **모형이 틀린 것.** 이 계산은 모형의 규칙이 실행기의 규칙과 같다는 데 기댄다. 그것을 본 것이 §3-4 의 첫 표이고, 구현한 뒤에는 등록 시험이 실행기가 쓴 폴더로 다시 본다 (`test_t05_synthetic_records_match_the_runner` · `test_t05_judge_reads_the_real_stop_texts`).
++
++- 견주지 않는 봉인 값 하나: `HEADER.arrays.arrays_json_c6_manifest_sha256` (`4f120948…`) 은 배열을 봉인한 때의 옛 봉인을 기록만 하는 칸이다 (그 옆의 설명 글이 그렇게 적는다). 지금 봉인과 같기를 요구하면 정상 실행이 거부된다.
+@@ -398,2 +613,2 @@
+-| `test_t05_row_integrity` | 경우 26 | 실행기의 행 무결성. 받아들이는 7 은 세는 수까지, 거부하는 19 는 오류의 종류까지 | 0 | 받아들이는 7 KeyError (세는 수) · 거부하는 19 AssertionError |
+-| `test_t05_structural_partials_are_mapped` | 경우 14 | 감시 반환의 `structural[]` ↔ 행의 부분 기록 (P3). 거부하는 10 은 걸린 항목 이름까지 | 0 | 받아들이는 4 통과 · 거부하는 10 AssertionError |
++| `test_t05_row_integrity` | 경우 26 | 실행기의 행 무결성. 받아들이는 7 은 세는 수까지, 거부하는 19 는 오류의 종류까지. `normal` 에는 A2 의 행이 하나 들어 있다 (넓은 상자로 계산해야 맞는 시작점) | 0 | 받아들이는 7 KeyError (세는 수) · 거부하는 19 AssertionError |
++| `test_t05_structural_partials_are_mapped` | 경우 21 | 감시 반환의 `structural[]` ↔ 행의 부분 기록 (P3). 거부하는 16 은 걸린 항목 이름까지 보고, 예외가 나지 않고 그 wave 의 감시 줄이 남은 것도 본다 (표 11) | 0 | 받아들이는 5 통과 · 거부하는 16 AssertionError |
+@@ -401 +616 @@
+-| `test_t05_judge_start_match_refuses` | 경우 26 | 그 폴더의 사본에서 아래 표의 파일을 함께 바꾸고 해시를 모두 다시 적은 뒤, **`start_match` 만 거짓**이고 걸린 번호와 확인 이름이 표와 같음 · 나머지 항목은 모두 참 · `execution_validity` 거짓 · 인계 0 | 0 | FileNotFoundError |
++| `test_t05_judge_start_match_refuses` | 경우 25 | 그 폴더의 사본에서 아래 표의 칸을 함께 바꾸고 해시를 모두 다시 적은 뒤, **`start_match` 만 거짓**이고 걸린 번호와 확인 이름이 표와 같음 · 나머지 항목은 모두 참 · `execution_validity` 거짓 · 인계 0 | 0 | FileNotFoundError |
+@@ -403,2 +618,6 @@
+-| `test_t05_judge_direct_cases` | 경우 2 | 판정기의 두 확인 함수를 바로 부른다 (폴더를 만들지 않는다). 정상 기록 17 을 모두 받아들이고, 거부 경우 89 에서 두 항목의 참 · 거짓 · 번호 · 이름이 모두 등록한 것과 같음. 먼저 경우의 수를 단언하고, 어긋난 것을 모두 모아 한 번에 견준다 | 0 | FileNotFoundError |
+-| `test_t05_judge_one_field_changes` | 파일 6 | 등록한 칸 표 (`FIELD_TABLE_v3.json`) 의 '본다' 와 '일부만 본다' 를 파일마다 모두 바꿔 넣어 본다 (모두 1,320 — 거부 1,281 · 받아들임 39). 항목 · 번호 · 이름이 표와 같음 ('읽지 못함' 은 거짓이기만 하면 된다) | 0 | FileNotFoundError |
++| `test_t05_judge_reads_broken_files` | 파일 15 | 온전한 폴더의 사본에서 그 파일을 `{` 한 글자로 바꾸고 해시를 다시 적는다 (`RUN_A` 는 출력의 마지막 줄). 판정기가 예외 없이 보고서를 냄 · 그 파일을 읽는 새 항목은 1 `unreadable` 로 거짓이고 읽지 않는 새 항목은 참 · `execution_validity` 거짓 · 인계 0 (표 9) | 0 | FileNotFoundError |
++| `test_t05_judge_direct_cases` | 경우 3 | 판정기의 두 확인 함수를 바로 부른다 (폴더를 만들지 않는다). `accepts` — 정상 기록 39 를 모두 받아들임 / `refuses` — 거부 경우 146 에서 두 항목의 참 · 거짓 · 번호 · 이름이 모두 등록한 것과 같음 / `unreadable` — 파일 열다섯을 하나씩 없거나 꼴이 다른 것 다섯 (없음 · `{}` · `[]` · 글자 · 0) 으로 바꾼 75 에서 그 파일을 읽는 항목만 거짓. 먼저 경우의 수를 단언하고, 어긋난 것을 모두 모아 한 번에 견준다 | 0 | FileNotFoundError |
++| `test_t05_judge_one_field_changes` | 파일 15 | 등록한 칸 표 (`FIELD_TABLE_v4.json`) 의 칸을 파일마다 모두 바꿔 넣어 본다 (모두 6,889 — 거부 5,424 · 받아들임 1,465). 항목 · 번호 · 이름이 표와 같음 ('읽지 못함' 은 거짓이기만 하면 된다). 보지 않는 칸도 넣으므로 표보다 더 거부하는 판정기도 떨어진다 | 0 | FileNotFoundError |
++| `test_t05_judge_partial_changes` | 묶음 2 | 여러 곳에 적힌 사실의 자리를 일부만 바꾼 기록 (§4-10) 을 `facts_v4.py` 로 만들어 판정기의 두 확인 함수에 넣는다. 계산에서 본 기록 가운데 `for_test` 가 고르는 것만 쓴다 — 자리의 이름마다 처음 칸 하나 · 파일마다 그 파일의 자리 전부를, 두 방향으로 (고정한 사실은 모두 함께 바꾼 것까지). `diverging` — 갈리는 사실 102 · 기록 3,910 / `pinned` — 고정한 사실 57 · 기록 726. 모두 거부이고, 한 칸만 바꾼 것은 걸린 항목 · 번호 · 이름이 `FACTS_v4.json` 에 그 자리의 것으로 적힌 것임 | 0 | FileNotFoundError |
++| `test_t05_judge_reads_the_real_stop_texts` | 쓴 쪽 3 | 지금 코드가 내는 중지의 글을 판정기의 확인 (9 의 `stop_text` · `rule_record` · `post_items`) 에 넣어 참. `monitor` — `mon.supervise` 를 가짜 시계와 대본 작업자로 돌림 (메모리와 디스크의 한도 · 첫 표본 지연 · 표본 없음 · 늦은 표본 · 표본의 예외 · 공백 · 측정 마감 셋 · 작업자가 본 마감 · 시작하지 못함 · 비정상 종료 · 구조 오류) / `rule` — `StopRule_A` (비용 투영 · 표본 형식 · unit 셋 · 규칙의 예외) / `runner` — `RunnerA` (사후 검사의 첫 실패 · 남은 시간이 모자란 wave). 새 프로세스 0 (`tests/test_reil_c4_0a_fix.py:150–219` 의 방법) | 0 | FileNotFoundError |
++| `test_t05_synthetic_records_match_the_runner` | 바탕 2 | 구현한 실행기가 만든 폴더 (`complete` · `stopped`) 에서 실행기가 계산해 쓰는 기록 열의 칸 집합이, 근거 폴더의 모형이 지은 같은 이름의 기록의 것과 같음 (이름과 형). `HEADER` 와 `IDENTITY` 는 준비 단계의 값이 들어가는 것이라 뺀다 — 그 둘의 꼴은 2026-12-08 의 기록과 견주어 두었다 (§3-4) | 0 | FileNotFoundError |
+@@ -433,2 +652,5 @@
+-
+-- 함수는 45, 시험 이름 (매개변수마다) 은 모두 168 이다. 실제 COBYQA 호출의 합 상한: 4 × 64 + 2 × 56 + 3 = **371** (v1 · v2 와 같다).
++| `test_f8_the_judge_accepts_full_size_records` | 기록 3 | unit 77 의 표를 그대로 둔 판정기에 전체 크기의 합성 기록을 넣는다. `full_complete` — 두 항목 참 · `checked` 7,040 / `full_stopped_at_row_9` — 참 · 6,790 (완료 6,789 · 부분 기록 1) / `full_without_the_rho_of_row_10` — 참 · 6,912. 인계 목록도 모두 견준다 (표 5) | 0 | FileNotFoundError |
++| `test_f8_the_judge_uses_each_regions_own_box` | — | A2 와 A0 에 저마다의 상자를 쓰는지 **시험에 글자로 적은 값**과 견준다. 전체 계획의 작업 256 (`J_V\|A2\|0` · `run_id` 0): `x_base` = [0.7919395063072443, 1.44, 1.215309750288725, 0.8275258932262659] · `start_projected` = [] 인 행을 받아들이고, A0 의 상자로 만든 행 ([0.7919395063072443, 1.1, 0.5, 0.8275258932262659] · [1, 2]) 은 6 `start_value` 로 거부한다. 대조는 작업 5632 (`rho\|A0\|0` · `run_id` 0): `x_base` = [0.8049747942946852, 1.07, 0.4295391631964594, 0.663762946613133] · [] 를 받아들인다 | 0 | FileNotFoundError |
++
++- 함수는 51, 시험 이름 (매개변수마다) 은 모두 210 이다. 실제 COBYQA 호출의 합 상한: 4 × 64 + 2 × 56 + 3 = **371** (v1 – v3 와 같다).
++- **오래 걸리는 셋.** 모형의 판정 함수로 한 프로세스에서 재니 `test_t05_judge_direct_cases` 와 전체 크기 셋이 32 s, `test_t05_judge_one_field_changes` 가 237 s, `test_t05_judge_partial_changes` 가 292 s 였다 (이 컨테이너 · 파이썬 3.11). 사실의 시험은 한 사실의 기록만 들고 있는다 — 많이 쓴 때가 236 MiB 였고, 모두 들고 있으면 3 GiB 를 넘는다. 판정기 v4 의 시간은 재지 않았다. 2026-12-08 의 GREEN 은 120.6 s 였으므로, 판정기가 모형보다 두 배 느려도 M8 의 상한 1,800 s 안이다. 개발 실행에서는 파일이나 묶음을 골라 돌린다.
+@@ -439 +661 @@
+-- **판정기를 바로 부르는 두 시험만 예외다.** 합성 기록 · 거부 경우 · 칸 표는 시험 파일이 아니라 근거 폴더의 세 파일 (§2) 에서 가져온다. 시험은 먼저 그 sha256 을 맞춘다. 가져오는 것은 기록과, 구현 전에 등록해 둔 기대값이다. 모형의 판정 함수를 판정기 대신 쓰지 않는다.
++- **예외는 근거 폴더의 기록을 쓰는 다섯이다** (`test_t05_judge_direct_cases` · `_one_field_changes` · `_partial_changes` · `test_t05_synthetic_records_match_the_runner` · `test_f8_the_judge_accepts_full_size_records`). 합성 기록 · 거부 경우 · 칸 표 · 사실 표는 시험 파일이 아니라 근거 폴더의 다섯 파일 (§2) 에서 가져온다. 시험은 먼저 그 sha256 을 맞춘다. 가져오는 것은 기록과, 구현 전에 등록해 둔 기대값이다. 모형의 판정 함수를 판정기 대신 쓰지 않는다. 다섯 가운데 넷째가 그 기록의 꼴이 실행기의 것과 같은지를 본다.
+@@ -446 +668 @@
+-- `test_t05_row_integrity` — 받아들임 7: `normal` · `first_call_error` · `no_call` (평가 수 0 · 까닭 있음) · `partial_normal` · `partial_no_call` · `interrupted_not_returned` (부분 기록이 돌아오지 않은 중단 행) · `not_started`.
++- `test_t05_row_integrity` — 받아들임 7: `normal` (A0 와 A2 의 행) · `first_call_error` · `no_call` (평가 수 0 · 까닭 있음) · `partial_normal` · `partial_no_call` · `interrupted_not_returned` (부분 기록이 돌아오지 않은 중단 행) · `not_started`.
+@@ -448,2 +670,2 @@
+-- `test_t05_structural_partials_are_mapped` — 받아들임 4: `normal` · `event_without_a_number` (번호 없는 중지 규칙의 사건) · `first_notice_failed` (감시의 하한 0 · 평가 수 1) · `partial_with_nan` / 거부 10: `entry_without_partial` · `row_without_partial` · `row_differs_from_entry` · `entry_for_an_unplanned_task` · `row_partial_without_entry` · `identity_changed` (아홉 칸을 하나씩 바꿔 모두 모은 뒤 견준다) · `fewer_evaluations_than_observed` · `boolean_task_number` · `entry_twice` · `copies_differ_in_type` (한 사본의 1 을 true 로).
+-  걸리는 항목은 `entry_without_partial` · `entry_for_an_unplanned_task` · `boolean_task_number` 가 `partial_entry`, `identity_changed` 가 `partial_identity`, `fewer_evaluations_than_observed` 가 `partial_eval_bound`, 나머지 다섯이 `partial_pair` 다.
++- `test_t05_structural_partials_are_mapped` — 받아들임 5: `normal` · `event_without_a_number` (비용 규칙의 예외) · `worker_event_without_a_number` (작업자 자체의 예외) · `first_notice_failed` (감시의 하한 0 · 평가 수 1) · `partial_with_nan` / 거부 16: `entry_without_partial` · `row_without_partial` · `row_differs_from_entry` · `entry_for_an_unplanned_task` · `row_partial_without_entry` · `identity_changed` (아홉 칸을 하나씩 바꿔 모두 모은 뒤 견준다) · `fewer_evaluations_than_observed` · `boolean_task_number` · `entry_twice` · `copies_differ_in_type` (한 사본의 1 을 true 로) · `optimizer_event_without_a_number` (`origin` "ours" · `stage` "optimize" 인데 번호가 없음 — 표 3 의 반례) · `worker_event_with_a_stage` · `event_without_a_number_but_with_a_partial` · `entry_is_not_a_dict` · `malformed_lower_bound` (`n_eval_observed` 의 꼴) · `count_is_not_an_integer`.
++  걸리는 항목은 `entry_without_partial` · `entry_for_an_unplanned_task` · `boolean_task_number` · `optimizer_event_without_a_number` · `worker_event_with_a_stage` · `event_without_a_number_but_with_a_partial` · `entry_is_not_a_dict` 일곱이 `partial_entry`, `identity_changed` 가 `partial_identity`, `fewer_evaluations_than_observed` · `malformed_lower_bound` · `count_is_not_an_integer` 셋이 `partial_eval_bound`, 나머지 다섯이 `partial_pair` 다.
+@@ -451 +673 @@
+-- `test_t05_judge_direct_cases` — 받아들임 1: `accepts` (정상 기록 17) / 거부 1: `refuses` (거부 경우 89).
++- `test_t05_judge_direct_cases` — `accepts` (정상 기록 39) · `refuses` (거부 경우 146) · `unreadable` (75).
+@@ -456,25 +678,37 @@
+-**판정기의 거부 경우 — 폴더로도 보는 41.** '함께 바꾸는 것' 을 모두 바꾼 뒤 해시를 다시 적는다: `END_RECORD.records_before_end.files` 의 그 파일 · `STORE_A` 를 바꿨으면 `END_RECORD.store_publish` 의 sha256 과 크기도. 한쪽만 바꾸면 사본 확인이 먼저 걸려 보려던 확인을 보지 못한다. 짝이 빠진 것을 보는 경우만 한쪽을 바꾼다.
+-
+-`test_t05_judge_start_match_refuses` (26)
+-
+-| 걸리는 확인 | 경우 | 함께 바꾸는 것 |
+-|---|---|---|
+-| 1 `box_file` | `box_file` (MANIFEST 는 그대로 두고 상자 파일만) | 재료 |
+-| 1 `npy_files` | `npy_file` | 재료 |
+-| 1 `arrays_manifest` | `arrays_manifest` | 재료 |
+-| 2 `not_run_reason` | `unit_hidden_wrong_reason` (J_V 를 끝점 관문으로) · `unit_hidden_data_gate` (같은 행의 J_D 와 ρ 를 함께 자료 관문으로) | 기록을 다시 만듦 |
+-| 2 `rho_not_run_without_cause` | `rho_hidden` · `rho_hidden_before_the_stop` (둘째 ρ 에서 중지된 실행에서 끝난 첫 ρ 를) | 기록을 다시 만듦 |
+-| 4 `line_plan` | `supervisor_x0` | `SUPERVISOR_A` |
+-| 5 `row_identity` | `pair_swap` (두 작업의 번호와 시작점을 맞바꿈) | `STORE_A` · `ROWS_A` |
+-| 5 `task_order` | `unit_swap` · `row_order_in_unit` · `duplicate_row` · `missing_row` | `STORE_A` · `ROWS_A` |
+-| 5 `rows_copy` | `rows_a_only` | `ROWS_A` |
+-| 6 `start_value` | `x_base_and_x_first_changed` · `moved_flag_only` | `STORE_A` · `ROWS_A` |
+-| 6 `first_call` | `x_first_only` · `evaluated_without_value` | `STORE_A` · `ROWS_A` |
+-| 6 `no_call_value` | `no_call_with_value` | `STORE_A` · `ROWS_A` |
+-| 6 `no_call_note` | `no_call_without_note` | `STORE_A` · `ROWS_A` |
+-| 6 `no_call_termination` | `no_call_but_converged` (평가 수 0 인데 `termination` 은 수렴) | `STORE_A` · `ROWS_A` |
+-| 7 `partial_start_value` | `partial_x_base_and_x_first_changed` | `STORE_A` · `ROWS_A` · `SUPERVISOR_A` |
+-| 7 `partial_no_call_value` | `partial_no_call_with_value` | `STORE_A` · `ROWS_A` · `SUPERVISOR_A` |
+-| 7 `pair` | `partial_missing_in_row` | `STORE_A` · `ROWS_A` |
+-| 7 `pair` | `partial_missing_in_line` | `SUPERVISOR_A` |
+-| 8 `handoff_unobserved` | `unit_never_observed` (`J_V\|A1\|0` 의 128 행이 모두 미관측인데 인계 목록에 있음) | 기록을 다시 만듦 |
++**판정기의 거부 경우 — 폴더로도 보는 40.** 표는 `cases_v4.py` 가 바꾸기 앞뒤의 두 기록을 견주어 적은 것이다 (원문 `cases_v4.out.txt`). 바탕의 이름은 정상 기록의 것이다.
++
++- **칸의 표기:** `[]` 는 목록의 한 자리, ×n 은 바뀐 자리의 수다. 행의 칸은 `STORE_A` 와 `ROWS_A` 의 같은 작업에서 함께 바꾼다.
++- **작업 번호** 는 줄인 unit 표 (아래) 의 것이다. 0 부터 unit 마다 128 씩 — wave 1: `J_V|A0|0` · `J_V|A1|0` · `J_D|A0|0` · `J_V|A0|1` · `J_D|A0|1` · `J_V|A0|2` · `J_D|A0|2` · wave 2: `rho|A0|0` · wave 3: `rho|A0|1` · wave 4: `rho|A0|2`. 예: 작업 140 은 `J_V|A1|0` 의 `run_id` 12 이고, 1029 는 `rho|A0|1` 의 `run_id` 5 다.
++- **해시:** 표의 칸을 모두 바꾼 뒤 다시 적는다 — `END_RECORD.records_before_end.files` 와 `RUN_A.record.files` 의 그 파일 · `STORE_A` 를 바꿨으면 두 기록의 `store_publish` (sha256 과 크기) · 끝으로 `RUN_A.record.files` 의 `END_RECORD.json`. 한쪽만 바꾸면 사본 확인이 먼저 걸려 보려던 확인을 보지 못한다. 짝이 빠진 것을 보는 경우만 한쪽을 바꾼다.
++- **'다시 지음'** 은 실행기를 그 꼴로 다시 돌려 폴더를 새로 만든 것이다 (미실행 목록이나 가짜 감시의 반환을 바꾼다). 감시 줄 · 셈 · 무결성 · 규칙 기록 · 인계까지 앞뒤가 맞으므로 다른 확인이 먼저 걸리지 않는다.
++- **나머지 항목이 모두 참인지도** 미리 보았다: 현행 판정기의 항목 가운데 기록만으로 정해지는 23 이 폴더로 보는 정상 7 과 거부 40 에서 모두 참이다 (`cases_v4.out.txt` 의 끝). v3 에서 폴더로 보던 `no_call_but_converged` 는 거기서 빠졌다 — 그런 행은 실행기의 행 무결성과 재검증에도 걸려 다른 항목까지 거짓이 된다. 함수를 바로 부르는 쪽에서 본다.
++
++`test_t05_judge_start_match_refuses` (25)
++
++| 걸리는 확인 | 경우 | 바탕 | 바꾸는 칸 |
++|---|---|---|---|
++| 1 `box_file` | `box_file` (MANIFEST 는 그대로 두고 상자 파일만) | `complete` | 재료 — `box_sha` |
++| 1 `npy_files` | `npy_file` (파일 하나) | `complete` | 재료 — `npy_sha.sobol_A0_their_box_seed0.npy` |
++| 1 `arrays_manifest` | `arrays_manifest` | `complete` | 재료 — `arr_sha` |
++| 2 `not_run_reason` | `unit_hidden_wrong_reason` (`J_V\|A1\|0` 을 끝점 관문의 까닭으로 숨김) | — | 기록 전체를 그 꼴로 다시 지음 |
++| 2 `not_run_reason` | `unit_hidden_data_gate` (같은 행의 J_D 와 ρ 를 함께 자료 관문으로 숨김) | — | 기록 전체를 그 꼴로 다시 지음 |
++| 2 `rho_not_run_without_cause` | `rho_hidden` (앞 조건이 맞는 ρ 를 미실행으로) | — | 기록 전체를 그 꼴로 다시 지음 |
++| 2 `rho_not_run_without_cause` | `rho_hidden_before_the_stop` (둘째 ρ 에서 중지된 실행에서, 이미 끝난 첫 ρ 를 미실행으로) | — | 기록 전체를 그 꼴로 다시 지음 |
++| 4 `line_plan` | `supervisor_x0` (한 작업의 시작점) | `complete` | `SUPERVISOR_A` — wave 1: `task_run_x0.<번호>[][]` |
++| 5 `row_identity` | `pair_swap` (두 작업의 번호와 시작점을 맞바꿈) | `complete` | `STORE_A` · `ROWS_A` — 작업 130 · 작업 131: `run_id` · `x0[]` ×8 |
++| 5 `task_order` | `unit_swap` (`J_V\|A0\|0` 과 `J_V\|A1\|0` 의 행을 맞바꿈) | `complete` | `STORE_A` · `ROWS_A` — 작업 256 곳: `active.bounds` · `region` · `t_end` 등 10 칸 |
++| 5 `task_order` | `row_order_in_unit` (이웃한 두 행의 자리를 바꿈) | `complete` | `STORE_A` · `ROWS_A` — 작업 133 · 작업 134: `fun` · `run_id` · `t_end` 등 13 칸 |
++| 5 `task_order` | `duplicate_row` (앞 행을 한 번 더 넣음) | `complete` | `STORE_A` · `ROWS_A` — 작업 137: `fun` · `run_id` · `t_end` 등 11 칸 |
++| 5 `task_order` | `missing_row` (`J_V\|A1\|0` 의 행 하나를 뺌) | `complete` | `STORE_A` — J_V\|A1\|0: `phase_a.<unit>` / `ROWS_A` — `rows` |
++| 5 `rows_copy` | `rows_a_only` (한쪽 사본만) | `complete` | `ROWS_A` — 작업 77: `wall` |
++| 6 `start_value` | `x_base_and_x_first_changed` | `complete` | `STORE_A` · `ROWS_A` — 작업 140: `x_base[]` · `x_first[]` |
++| 6 `first_call` | `x_first_only` | `complete` | `STORE_A` · `ROWS_A` — 작업 140: `x_first[]` |
++| 6 `start_value` | `moved_flag_only` | `complete` | `STORE_A` · `ROWS_A` — 작업 140: `start_moved[]` |
++| 6 `no_call_value` | `no_call_with_value` (평가 수 0 의 오류 행으로 바꾼 뒤 `x_first` 에 예측을 적음) | `complete` | `STORE_A` · `ROWS_A` — 작업 140: `active` · `error` · `feasibility_class` 등 18 칸 |
++| 6 `no_call_note` | `no_call_without_note` (평가 수 0 의 오류 행으로 바꾼 뒤 까닭을 지움) | `complete` | `STORE_A` · `ROWS_A` — 작업 140: `active` · `error` · `feasibility_class` 등 18 칸 |
++| 6 `first_call` | `evaluated_without_value` (평가 수는 그대로 두고 `null` 로) | `complete` | `STORE_A` · `ROWS_A` — 작업 140: `x_first` |
++| 7 `partial_start_value` | `partial_x_base_and_x_first_changed` | `stopped` | `STORE_A` · `ROWS_A` — 작업 1029: `structural_partial.x_base[]` · `structural_partial.x_first[]` / `SUPERVISOR_A` — wave 3: `structural[].partial.x_base[]` · `structural[].partial.x_first[]` |
++| 7 `pair` | `partial_missing_in_row` (행의 사본만 지움) | `stopped` | `STORE_A` · `ROWS_A` — 작업 1029: `structural_partial` |
++| 7 `pair` | `partial_missing_in_line` (감시 줄의 항목만 지움) | `stopped` | `SUPERVISOR_A` — wave 3: `structural` |
++| 7 `partial_no_call_value` | `partial_no_call_with_value` (평가 수 0 의 부분 기록에 값) | `stopped_no_call_partial` | `STORE_A` · `ROWS_A` — 작업 1029: `structural_partial.x_first` / `SUPERVISOR_A` — wave 3: `structural[].partial.x_first` |
++| 8 `handoff_unobserved` | `unit_never_observed` (`J_V\|A1\|0` 의 128 행이 모두 미관측인데 인계 목록에 있음) | — | 기록 전체를 그 꼴로 다시 지음 |
+@@ -484,22 +718,21 @@
+-| 걸리는 확인 | 경우 | 함께 바꾸는 것 |
+-|---|---|---|
+-| 1 `seal_manifest` | `seal_manifest` (두 항목 모두) | 재료 |
+-| 1 `options_file` | `options_file` (MANIFEST 는 그대로) | 재료 |
+-| 2 `planned` | `planned_value` | `STORE_A` · `HEADER` · `END_RECORD` · 재료 · 고정값 둘 |
+-| 2 `documented` | `documented_false` | `STORE_A` · `HEADER` · `END_RECORD` · 재료 · 고정값 둘 |
+-| 2 `accepted` | `accepted_false` | `STORE_A` · `HEADER` · `END_RECORD` · 재료 · 고정값 둘 |
+-| 2 `implementation` | `implementation_names` | `STORE_A` · `HEADER` · `END_RECORD` · 재료 · 고정값 둘 |
+-| 3 `meta` | `header_options` | `HEADER` |
+-| 3 `meta` | `store_options` | `STORE_A` |
+-| 3 `meta` | `end_options` | `END_RECORD` |
+-| 3 `meta` | `one_value_everywhere` (`final_tr_radius` 를 세 파일과 모든 행에서) | `STORE_A` · `ROWS_A` · `HEADER` · `END_RECORD` |
+-| 4 `identity` | `header_generation` | `HEADER` |
+-| 5 `schema` | `store_schema_v1` | `STORE_A` |
+-| 5 `schema` | `end_schema_v1` | `END_RECORD` |
+-| 6 `row_options` | `one_row` | `STORE_A` · `ROWS_A` |
+-| 6 `partial_options` | `one_partial` | `STORE_A` · `ROWS_A` · `SUPERVISOR_A` |
+-
+-- '재료' 는 봉인과 배열의 파일이고 '고정값 둘' 은 판정기에 적힌 두 sha256 이다. 2 의 넷은 바꾼 봉인에 그 두 값과 기록에 적힌 sha256 (옵션 칸 셋 · `HEADER.identity` 의 둘) 을 모두 맞춘 뒤 본다 — 그래야 바이트가 아니라 칸의 확인이 걸린다.
+-- '기록을 다시 만듦' 은 나머지 파일 (작업 번호 · 감시 줄 · 셈 · 무결성 · 규칙 기록 · 인계) 까지 앞뒤가 맞게 다시 만든 것이다. 그래야 다른 항목이 먼저 거짓이 되지 않는다.
+-
+-**함수를 바로 불러서만 보는 48** (`test_t05_judge_direct_cases` 의 `refuses` 는 위의 41 과 이 48 을 함께 본다). 바꾸는 파일은 `judge_model_v3.out.txt` 의 B 에 있다.
++| 걸리는 확인 | 경우 | 바탕 | 바꾸는 칸 |
++|---|---|---|---|
++| 1 `seal_manifest` (두 항목 모두) | `seal_manifest` | `complete` | 재료 — `seal_sha` |
++| 1 `options_file` | `options_file` (MANIFEST 는 그대로) | `complete` | 재료 — `opt_sha` |
++| 2 `planned` | `planned_value` | `complete` | 재료의 `options.final_tr_radius.planned` · 봉인 MANIFEST 와 옵션 표의 sha256 이 적힌 자리 전부 (24) · 판정기의 고정값 둘 |
++| 2 `documented` | `documented_false` | `complete` | 재료의 `options.scale.documented` · 봉인 MANIFEST 와 옵션 표의 sha256 이 적힌 자리 전부 (24) · 판정기의 고정값 둘 |
++| 2 `accepted` | `accepted_false` | `complete` | 재료의 `accepted` · 봉인 MANIFEST 와 옵션 표의 sha256 이 적힌 자리 전부 (24) · 판정기의 고정값 둘 |
++| 2 `implementation` | `implementation_names` | `complete` | 재료의 `implementation_files_sha256.scipy/_lib/cobyqa/models.py` · 봉인 MANIFEST 와 옵션 표의 sha256 이 적힌 자리 전부 (24) · 판정기의 고정값 둘 |
++| 3 `meta` | `header_options` | `complete` | `HEADER` — `options.passed.<옵션>` |
++| 3 `meta` | `store_options` | `complete` | `STORE_A` — `options.passed.<옵션>` |
++| 3 `meta` | `end_options` | `complete` | `END_RECORD` — `options.passed.<옵션>` |
++| 3 `meta` | `one_value_everywhere` (`final_tr_radius` 를 세 파일과 모든 행에서) | `complete` | `STORE_A` — `options.passed.<옵션>` / 작업 1280 곳: `options_received.<옵션>` / `ROWS_A` — 작업 1280 곳: `options_received.<옵션>` / `HEADER` · `END_RECORD` — `options.passed.<옵션>` |
++| 4 `identity` | `header_generation` | `complete` | `HEADER` — `identity.options_generation` |
++| 5 `schema` | `store_schema_v1` | `complete` | `STORE_A` — `schema` |
++| 5 `schema` | `end_schema_v1` | `complete` | `END_RECORD` — `schema` |
++| 6 `row_options` | `one_row` | `complete` | `STORE_A` · `ROWS_A` — 작업 140: `options_received.<옵션>` |
++| 6 `partial_options` | `one_partial` | `stopped` | `STORE_A` · `ROWS_A` — 작업 1029: `structural_partial.options_received.<옵션>` / `SUPERVISOR_A` — wave 3: `structural[].partial.options_received.<옵션>` |
++
++- '재료' 는 봉인과 배열의 파일이고 '고정값 둘' 은 판정기에 적힌 두 sha256 이다. 2 의 넷은 바꾼 봉인에 그 두 값과 기록에 적힌 sha256 을 모두 맞춘 뒤 본다 — 그래야 바이트가 아니라 칸의 확인이 걸린다.
++
++**함수를 바로 불러서만 보는 106** (`test_t05_judge_direct_cases` 의 `refuses` 는 위의 40 과 이 106 을 함께 본다). ＋ 는 이 판에서 더한 것이다 (57). 경우마다의 바탕 · 작업 번호 · 바꾸는 칸은 `cases_v4.out.txt` 에 있다.
+@@ -510,2 +742,0 @@
+-| 시작점 2 `waves_zero` | `waves_zero_without_the_deadline` · `waves_zero_with_leftovers` · `deadline_flag_with_waves` |
+-| 시작점 2 `stop` | `stop_only_in_the_last_line` · `stop_in_an_earlier_line` · `stop_without_a_cause` · `stop_seen_by_the_monitor_only` |
+@@ -514,0 +746,2 @@
++| 시작점 2 `waves_zero` | `waves_zero_without_the_deadline` · `waves_zero_with_leftovers` · `deadline_flag_with_waves` |
++| 시작점 2 `stop` | `stop_only_in_the_last_line` · `stop_in_an_earlier_line` · `stop_without_a_cause` · `stop_seen_by_the_monitor_only` |
+@@ -515,0 +749 @@
++| 시작점 2 `valid_value` | `nan_component_in_a_valid_rho_row` ＋ · `nan_value_in_a_denominator_unit` ＋ |
+@@ -516,0 +751 @@
++| 시작점 4 `uncalled_line` | `call_flag_only` · `uncalled_line_with_a_structural_list` · `finished_rows_in_an_uncalled_wave` · `uncalled_line_with_samples` ＋ · `started_row_in_a_wave_that_was_not_called` ＋ |
+@@ -518,2 +753,2 @@
+-| 시작점 4 `called_line` | `uncalled_wave_marked_as_called` |
+-| 시작점 4 `uncalled_line` | `call_flag_only` · `call_flag_and_count` · `uncalled_line_with_a_structural_list` · `finished_rows_in_an_uncalled_wave` |
++| 시작점 4 `uncalled_line` · 옵션 3 `rule_wave` | `call_flag_and_count` |
++| 시작점 4 `called_line` · 옵션 3 `rule_wave` | `uncalled_wave_marked_as_called` |
+@@ -521 +756 @@
+-| 시작점 4 `unit_verdict` | `finished_unit_marked_incomplete` |
++| 시작점 4 `unit_verdict` | `finished_unit_marked_incomplete` · `over_900_s_called_within` ＋ · `over_900_s_called_within_and_the_check_erased` ＋ · `bad_wall_time_in_a_row` ＋ |
+@@ -522,0 +758,4 @@
++| 시작점 4 `row_reason` | `reason_replaced_except_in_the_rows` ＋ |
++| 시작점 4 `post_checks` | `over_900_s_without_its_post_check` ＋ · `bad_wall_time_without_its_post_check` ＋ |
++| 시작점 4 `line_time` | `called_with_59_s_left` ＋ · `wave_returned_before_it_began` ＋ |
++| 시작점 4 `called_line` | `called_line_without_its_exit_codes` ＋ |
+@@ -523,0 +763,3 @@
++| 시작점 5 `row_state` | `unknown_row_state` ＋ |
++| 시작점 5 `row_form` | `started_row_without_a_start_time` ＋ |
++| 시작점 6 `no_call_termination` | `no_call_but_converged` |
+@@ -526 +768,7 @@
+-| 시작점 7 `entry_task` | `entry_number_is_true` · `entry_for_a_task_of_an_earlier_wave` · `returned_partial_without_a_number` |
++| 시작점 6 `row_result` | `partial_on_a_finished_row` · `solver_error_with_a_result` ＋ |
++| 시작점 6 `row_witness` | `witness_against_the_residuals` ＋ · `class_against_the_residuals` ＋ · `returned_point_moved_out_of_the_box` ＋ |
++| 시작점 6 `eval_count` | `evaluation_count_is_not_an_integer` ＋ |
++| 시작점 7 `partial_identity` | `partial_task_id_changed` · `partial_x0_changed` |
++| 시작점 7 `partial_eval_bound` | `partial_count_erased` · `partial_count_is_text` ＋ |
++| 시작점 7 `pair` | `partial_copies_differ_in_type` · `entry_twice` |
++| 시작점 7 `entry_task` | `entry_number_is_true` · `entry_for_a_task_of_an_earlier_wave` · `returned_partial_without_a_number` · `returned_partial_made_an_unnumbered_event` ＋ |
+@@ -528,3 +775,0 @@
+-| 시작점 7 `pair` | `partial_copies_differ_in_type` · `entry_twice` · `partial_on_a_finished_row` |
+-| 시작점 7 `partial_identity` | `partial_task_id_changed` · `partial_x0_changed` |
+-| 시작점 7 `partial_eval_bound` | `partial_count_erased` |
+@@ -531,0 +777 @@
++| 시작점 7 `structural_reason` | `returned_partial_made_a_worker_event` ＋ · `first_of_two_events_erased` ＋ |
+@@ -533,0 +780,18 @@
++| 시작점 9 `rule_copy` · 옵션 3 `rule_wave` | `rules_of_two_waves_swapped` ＋ |
++| 시작점 9 `stop_text` | `reason_replaced_everywhere` ＋ · `sample_over_the_limit_erased` ＋ · `remaining_time_reworded_everywhere` ＋ · `post_check_count_reworded_everywhere` ＋ · `wave_returned_before_the_watch_stopped` ＋ |
++| 시작점 9 `post_items` | `process_left_behind_erased` ＋ · `span_of_the_long_unit_changed_in_both` ＋ |
++| 시작점 9 `resources_copy` | `sample_summary_changed_in_both` ＋ |
++| 시작점 9 `rule_record` | `cost_projection_changed_in_both` ＋ · `unit_closed_before_its_last_row` ＋ |
++| 시작점 10 `not_run_text` | `gate_reason_reworded_everywhere` ＋ · `rho_reason_reworded_everywhere` ＋ |
++| 시작점 10 `store_copy` | `event_erased_and_renumbered` ＋ |
++| 시작점 11 `integrity_copy` | `start_count_changed_in_both` ＋ · `integrity_called_bad_in_all_three` ＋ · `missing_columns_listed_for_a_good_row` ＋ |
++| 시작점 11 `counts_copy` | `run_count_changed_in_both` ＋ |
++| 시작점 12 `valid_pieces` | `late_return_called_valid` ＋ |
++| 시작점 12 `identity_copy` | `changed_input_not_listed` ＋ · `input_already_different_at_the_start` ＋ · `failed_input_check_called_equal` ＋ |
++| 시작점 12 `arrays_copy` | `arrays_changed_at_the_end` ＋ |
++| 시작점 12 `deadline_copy` | `deadline_moved_in_all_three` ＋ · `recording_began_late_without_a_wave` ＋ |
++| 시작점 12 `prep_time` | `no_wave_although_the_preparation_was_in_time` ＋ |
++| 시작점 12 `approval_copy` | `time_limit_changed_in_one_approval_copy` ＋ |
++| 시작점 12 `header_copy` | `gate_voltage_changed` ＋ |
++| 시작점 12 `run_a_copy` | `output_over_the_limit_called_complete` ＋ |
++| 시작점 12 `launcher_copy` | `size_check_failed_but_the_stage_is_complete` ＋ · `precheck_failed_but_the_run_was_handed_over` ＋ |
+@@ -534,0 +799 @@
++| 옵션 3 `maxfev` | `rule_maxfev` |
+@@ -536 +801 @@
+-| 옵션 3 `maxfev` | `rule_maxfev` |
++| 옵션 3 `rule_wave` | `rule_of_one_wave_written_twice` ＋ |
+@@ -538,4 +803,11 @@
+-
+-**정상 기록 17** (`accepts`) = 폴더로도 보는 일곱 · `waves_zero` (폴더로는 `test_t05_judge_reads_a_run_without_waves` 가 본다) · `zero_denominator_rho_not_run` (분모가 0 이라 ρ 를 건너뜀) · `first_wave_stop_midway` · `stopped_after_all_rows_finished` (행은 다 끝났지만 unit 이 900 s 를 넘어 사후 검사로 멈춤) · `measurement_deadline` · `late_structural_after_the_deadline` (마감으로 멈춘 뒤 구조 중지의 부분 기록이 도착) · `partial_with_nan` · `first_notice_failed` · `stop_rule_event` · `two_partials`.
+-
+-**판정기 시험의 바탕 폴더.** 실제 봉인 시작점으로 만든 온전한 실행 폴더 여섯 — 정상 실행 · 둘째 ρ 에서 구조 중지 · 분모가 없어 ρ 하나를 건너뜀 · 마지막 wave 를 시작하지 않음 · 첫 wave 에서 평가 전에 구조 중지 · 준비가 마감을 넘겨 wave 0 — 을 한 번 만들어 경우마다 복사해 쓴다. 바꿔 보는 시험은 앞의 둘에 한다.
++| 옵션 4 `seal_copy` | `seal_changed_at_the_end` ＋ |
++
++**정상 기록 39** (`accepts`)
++
++- 폴더로도 보는 일곱: `complete` · `stopped` · `no_call_row` · `stopped_no_call_partial` · `rho_precondition` · `last_wave_not_started` · `first_wave_stop_no_call`.
++- v3 에 있던 나머지 열: `waves_zero` (폴더로는 `test_t05_judge_reads_a_run_without_waves` 가 본다) · `zero_denominator_rho_not_run` (분모가 0 이라 ρ 를 건너뜀) · `first_wave_stop_midway` · `stopped_after_all_rows_finished` (행은 다 끝났지만 unit 이 900 s 를 넘어 사후 검사로 멈춤) · `measurement_deadline` · `late_structural_after_the_deadline` (마감으로 멈춘 뒤 구조 중지의 부분 기록이 도착) · `partial_with_nan` · `first_notice_failed` · `stop_rule_event` · `two_partials`.
++- 이 판에서 더한 유효한 실행 열넷: `partial_without_a_count` (부분 기록에 평가 수가 없음) · `stopped_in_reevaluation` · `two_different_errors` · `rule_event_before_a_partial` · `worker_event` (작업자 자체의 예외) · `deadline_seen_by_the_workers` · `wave_that_never_began` (부른 뒤 시작 전에 마감) · `cost_stop` · `unit_over_900_s` · `memory_stop` · `late_memory_sample` · `dead_worker` · `slow_unit_in_a_stopped_wave` · `rows_without_a_witness`.
++- 유효하지 않지만 앞뒤가 맞는 여섯 (무효는 다른 항목이 말하고 인계는 0): `invalid_disk_stop` · `invalid_rule_error` · `invalid_bad_wall_time` · `invalid_process_left_behind` · `invalid_input_changed_at_the_end` · `invalid_returned_too_late`.
++- 실행은 유효한데 launcher 의 뒤쪽 확인이 떨어진 둘: `launcher_size_check_failed` · `launcher_postcheck_failed`.
++
++**판정기 시험의 바탕 폴더.** 실제 봉인 시작점으로 만든 온전한 실행 폴더 여덟 — `test_t05_judge_accepts_normal_folders` 의 일곱과, 준비가 마감을 넘겨 wave 가 0 인 것 — 을 한 번 만들어 경우마다 복사해 쓴다.
+@@ -544,3 +816,3 @@
+-- `run/` 의 파일은 `c4a.execute_a` 가 가짜 감시로 만들고, 외곽 · launcher · 감시 조각 · 사전 점검 · 승인 블록의 기록은 시험이 합성한다. 저장소 · 봉인 · 배열 · 원장 · launcher 의 경로를 담은 판정기 상수는 불러온 모듈 위에서 임시 폴더로 돌린다.
+-- 77 unit 을 모두 쓰면 폴더마다 7,040 행이라 느리다. 그래서 불러온 판정기 모듈의 unit 표만 열하나로 줄인다: `J_V|A0|0` · `J_V|A1|0` · `J_D|A0|0` · `rho|A0|0` · `J_Vs|A0|0` · `J_V|A0|1` · `J_D|A0|1` · `rho|A0|1` · `J_V|A0|2` · `J_D|A0|2` · `rho|A0|2` (J_Vs 하나는 미실행). 영역 상자 둘 · 뒤 wave 셋 · 이름순과 다른 실행 순서 · 중지 앞뒤의 ρ 가 들어 있다.
+-- 줄인 표에서는 드러나지 않는 잘못이 있다 — A2 에 A0 의 배열을 쓰거나 행 번호를 마지막 글자로 읽는 판정기가 그렇다 (작은 표에서는 어긋난 작업 0, 전체에서는 1,408 과 640). 줄이지 않은 계획은 `test_f8` 이 견준다. 77 unit · 7,040 행 전체에서 두 항목이 정상 기록을 거부하지 않는다는 것은 §3-4 의 계산이 실제 기록으로 보였다 (새 칸만 계산해 채웠다).
++- `run/` 의 파일은 `c4a.execute_a` 가 가짜 감시로 만든다. 가짜 감시는 실제 감시가 적는 칸을 모두 낸다 — 표본 · 종료 코드 · 작업자의 끝 기록 · 마감 · 중지의 글. 하나라도 빠지면 정상 폴더가 4 나 9 에서 거부된다. 외곽 · launcher · 감시 조각 · 사전 점검 · 승인 블록의 기록과 출력의 마지막 줄은 시험이 합성한다. 저장소 · 봉인 · 배열 · 원장 · launcher 의 경로를 담은 판정기 상수는 불러온 모듈 위에서 임시 폴더로 돌린다.
++- 77 unit 을 모두 쓰면 폴더마다 7,040 행이라 느리다. 그래서 폴더 시험에서는 불러온 판정기 모듈의 unit 표만 열하나로 줄인다: `J_V|A0|0` · `J_V|A1|0` · `J_D|A0|0` · `rho|A0|0` · `J_Vs|A0|0` · `J_V|A0|1` · `J_D|A0|1` · `rho|A0|1` · `J_V|A0|2` · `J_D|A0|2` · `rho|A0|2` (J_Vs 하나는 미실행). 영역 상자 둘 · 뒤 wave 셋 · 이름순과 다른 실행 순서 · 중지 앞뒤의 ρ 가 들어 있다.
++- **줄인 표에서는 드러나지 않는 잘못이 있다** (표 5). 일부러 틀리게 쓴 모형 넷은 줄인 표의 시험 185 를 모두 통과했고, 전체 크기의 정상 기록에서만 드러났다 (§3-4). 그래서 전체 크기의 기록 셋 · 줄이지 않은 계획 · 영역의 상자를 `test_f8` 의 셋이 따로 본다.
+@@ -560 +832 @@
+-| | `FAKE_UTIL` :24– · `test_05_global_stops` :277– | 두 자식의 시작을 확인한 뒤에 멈춘다 (AF3). 자식마다 첫 목적함수 평가에서 표지 파일을 하나씩 쓴다. 일곱 경우 모두, 멈춤을 일으키는 쪽 (가짜 목적함수의 급종료와 구조 오류 · 가짜 메모리와 디스크 표본 함수) 이 두 표지가 다 있을 때까지 많아야 10 s 기다린 뒤에 일으킨다. 모이지 않으면 '두 자식의 시작을 확인하지 못함' 이라는 따로 된 까닭으로 떨어진다. 한도 · 신호 · 기대하는 중지 사유 · 계수기의 상한은 그대로다 | 통과 |
++| | `FAKE_UTIL` :24– · `test_05_global_stops` :277– | 두 자식의 시작을 확인한 뒤에 멈춘다 (AF3 · 표 10). 일곱 경우 모두 자식마다 가짜 목적함수가 처음 불릴 때, 갈래를 타거나 자기 전에 표지 파일을 하나 쓴다. 멈춤을 일으키는 쪽 (가짜 목적함수의 급종료와 구조 오류 · 가짜 메모리와 디스크 표본 함수) 은 두 표지가 다 있을 때까지 많아야 10 s **기다리기만 한다** — 모이지 않아도 예외를 내지 않고 하던 일을 한다. 두 표지가 있는지는 시험 본문이 `_orch` 에서 돌아온 뒤 **다른 단언보다 먼저** 본다. 없으면 '두 자식의 시작을 확인하지 못함' 으로 떨어진다. 한도 · 신호 · 기대하는 중지 사유 · 계수기의 상한은 그대로다 | 통과 |
+@@ -568,0 +841 @@
++- **표지를 가짜 함수 안에서 확인하지 않는 까닭 (표 10):** C5 의 감시는 표본 함수의 예외를 '감시 실패' 로 적고 멈춘다 (`reil_c5_pilot.py:487–491` · `:503–507`). 가짜 표본 함수가 '표지가 없다' 는 예외를 내면 `monitor_fail` 은 기대한 사유와 같아져 통과해 버리고, 나머지에서도 그 예외가 다른 중지 사유로 바뀐다.
+@@ -574,2 +847,2 @@
+-  수집되는 이름은 352 + 168 + 43 + 20 = **583** 이고, 앞의 352 는 2026-12-08 의 목록 (`fe85bd73…`) 과 같아야 한다.
+-- **RED 여섯** = 같은 순서에서 `test_c4a_callcount.py` · `test_reil_c4_0b2.py` · `test_reil_c4a.py` · `test_reil_c4a_opts2.py` · `test_reil_c5_pilot.py` · `test_reil_c6_profile.py` — 이름 239 + 168 = **407**.
++  수집되는 이름은 352 + 210 + 43 + 20 = **625** 이고, 앞의 352 는 2026-12-08 의 목록 (`fe85bd73…`) 과 같아야 한다.
++- **RED 여섯** = 같은 순서에서 `test_c4a_callcount.py` · `test_reil_c4_0b2.py` · `test_reil_c4a.py` · `test_reil_c4a_opts2.py` · `test_reil_c5_pilot.py` · `test_reil_c6_profile.py` — 이름 239 + 210 = **449**.
+@@ -600 +873 @@
+-| M1 시험 고정 | 새 시험 · 고친 시험 · 허용표 · 기대 이름 목록 583 · RED 기대 목록을 커밋한다. **여기서 그 바이트를 고정한다** | — | — |
++| M1 시험 고정 | 새 시험 · 고친 시험 · 허용표 · 기대 이름 목록 625 · RED 기대 목록을 커밋한다. **여기서 그 바이트를 고정한다** | — | — |
+@@ -610 +883 @@
+-- **M1 에서 정하는 것:** ① 기대 이름 목록 — 수집하지 않고 시험 파일의 글자에서 만든다 (2026-12-08 의 352 + 새 168 + C5 43 + C6 20). ② RED 기대 목록 — 이름마다 단계 (준비 · 실행 · 정리) · 결과 · 예외형 · 예외가 난 자리 (계수기가 적는 마지막 프레임의 파일 · 줄 번호 · 함수). 한 줄이 여러 칸을 읽는 자리의 `KeyError` 는 pytest 출력에 적힌 칸의 이름까지. ③ 허용표와 고친 시험 다섯의 sha256. `tests/test_c4a_callcount.py` 는 §6-2 에 미리 적은 바이트여야 한다.
++- **M1 에서 정하는 것:** ① 기대 이름 목록 — 수집하지 않고 시험 파일의 글자에서 만든다 (2026-12-08 의 352 + 새 210 + C5 43 + C6 20). ② RED 기대 목록 — 이름마다 단계 (준비 · 실행 · 정리) · 결과 · 예외형 · 예외가 난 자리 (계수기가 적는 마지막 프레임의 파일 · 줄 번호 · 함수). 한 줄이 여러 칸을 읽는 자리의 `KeyError` 는 pytest 출력에 적힌 칸의 이름까지. ③ 허용표와 고친 시험 다섯의 sha256. `tests/test_c4a_callcount.py` 는 §6-2 에 미리 적은 바이트여야 한다.
+@@ -616,0 +890,3 @@
++- **실행의 뜻 (AG2 로 정함 · 표 4).** 2b 의 코드 (고친 스크립트 · 판정기 v4) 나 시험을 부르는 명령은 어느 파이썬이든 실행이다. 단계 실행기와 기록 확인 도구 자신 · M0 의 자가 시험 (가짜 게이트와 가짜 명령) · git · 해시 계산은 실행이 아니다.
++  - 그래서 시스템 파이썬으로 판정기만 불러 보는 것도 개발 실행이다 — 번호 폴더 · 직전 게이트 · 20 번 · 60 분 (§7-3).
++  - [우리] 재구축한 환경의 파이썬을 부르는 명령은 2b 의 코드를 부르지 않아도 실행으로 친다. M0 의 글꼴 캐시가 그 하나다 (기록 실행 1).
+@@ -632 +908 @@
+-- **단계 실행기와 기록 확인 도구** (`evidence/reil_opts2_impl_20261223/tools/` 의 `run_stage.py` · `check_records.py` · 표준 라이브러리만): 명령 · 환경 · 시간 상한은 파일 안에 고정한다. M0 의 자가 시험은 가짜 게이트와 가짜 명령으로 아래를 하나씩 본다 — 게이트 rc 0 · 1 · 2 · 3 (도구 오류만 · 다른 문제가 섞임) · rc 0 인데 문제 목록이 비어 있지 않음 · 보고서 없음 · 네 식별 가운데 하나가 다름 · 멈춤 표지 · 같은 이름의 기록 · `-B` 를 더하기 전의 계수기 시험 파일이 든 실행 · 시간 상한을 넘긴 명령 · 개발 실행 21 번째 · 누적 60 분 초과 · 끝 기록이 없는 개발 폴더 · 시작 기록조차 없는 폴더 · 지우거나 건너뛴 개발 번호 · `gates/` 에만 남은 20 번째 개발 실행 · 게이트가 남은 시간을 다 쓴 실행 (명령의 시작 0) · 음수나 유한하지 않은 시간 · 이름 하나가 빠진 GREEN · 이름 중복 · 마지막 이름의 실행 단계가 빠진 GREEN · 정리 단계가 빠진 GREEN · 중단 까닭이 적힌 GREEN · 종료 값이 0 이 아닌 GREEN · RED 의 결과를 GREEN 으로 다시 쓴 것 · 개발 기록을 기록 실행으로 바꿔친 것.
++- **단계 실행기와 기록 확인 도구** (`evidence/reil_opts2_impl_20261223/tools/` 의 `run_stage.py` · `check_records.py` · 표준 라이브러리만): 명령 · 환경 · 시간 상한은 파일 안에 고정한다. M0 의 자가 시험은 가짜 게이트와 가짜 명령으로 아래를 하나씩 본다 — 게이트 rc 0 · 1 · 2 · 3 (도구 오류만 · 다른 문제가 섞임) · rc 0 인데 문제 목록이 비어 있지 않음 · 보고서 없음 · 네 식별 가운데 하나가 다름 · 멈춤 표지 · 같은 이름의 기록 · `-B` 를 더하기 전의 계수기 시험 파일이 든 실행 · 시간 상한을 넘긴 명령 · 개발 실행 21 번째 · 누적 60 분 초과 · 끝 기록이 없는 개발 폴더 · 시작 기록조차 없는 폴더 · 지우거나 건너뛴 개발 번호 · `gates/` 에만 남은 20 번째 개발 실행 · 게이트가 남은 시간을 다 쓴 실행 (명령의 시작 0) · 판정기만 부르는 개발 실행 (색인 · 번호 폴더 · 게이트 원문 셋에 모두 남고 명령의 시작은 1) 과, 같은 명령이 20 번을 다 쓴 뒤 · 게이트가 떨어졌을 때 · 남은 시간이 없을 때 (셋 모두 명령의 시작 0) · 음수나 유한하지 않은 시간 · 이름 하나가 빠진 GREEN · 이름 중복 · 마지막 이름의 실행 단계가 빠진 GREEN · 정리 단계가 빠진 GREEN · 중단 까닭이 적힌 GREEN · 종료 값이 0 이 아닌 GREEN · RED 의 결과를 GREEN 으로 다시 쓴 것 · 개발 기록을 기록 실행으로 바꿔친 것.
+@@ -641 +917 @@
+-- 시험과 구현을 쓰는 동안 같은 환경에서 돌려 보는 실행이다. **판정에 쓰지 않는다.** 판정은 기록 실행 한 번씩만으로 한다.
++- 시험과 구현을 쓰는 동안 같은 환경에서 돌려 보는 실행이다. 판정기만 따로 돌려 보는 것도 여기에 든다 (§7-2 의 '실행의 뜻'). **판정에 쓰지 않는다.** 판정은 기록 실행 한 번씩만으로 한다.
+@@ -651 +926,0 @@
+-- **판정기만 따로 돌려 보기 (이 판에서 새로 더한 것):** M4 동안 판정기 v4 의 확인 함수를 시스템 파이썬 (`/usr/bin/python3.11 -I -B`) 으로 근거 폴더의 합성 기록과 칸 표에 돌려 볼 수 있다. 재구축한 환경을 쓰지 않으므로 게이트를 부르지 않고 개발 실행의 수에 넣지 않는다. 판정에 쓰지 않고, 몇 번 했는지를 결과 보고서에 적는다.
+@@ -662 +937 @@
+-2. M2 에서 수집한 이름 583 이 M1 의 기대 목록과 순서까지 같다.
++2. M2 에서 수집한 이름 625 가 M1 의 기대 목록과 순서까지 같다.
+@@ -666 +941 @@
+-6. GREEN 이 **전체를 끝까지** 돌았다. 계수기의 기록에서 칸으로 본다: `items` = M2 의 583 (순서까지 · 중복 0) · `results` 의 이름이 `items` 와 빠짐없이 같음 (차례는 보지 않는다 — 파일에는 이름순으로 적힌다) · **이름마다 준비 · 실행 · 정리 셋이 모두 있고 모두 `passed`** · 단계 이름 `GREEN` · `not_run` 0 · `problems` 0 · `stopped` 가 `null` · 적힌 `exitstatus` 와 실제 종료 값이 모두 0. 건너뜀은 수집 때의 허용된 하나 (`test_reil_c4e1_runner.py` 모듈) 뿐이고, 호출 상한을 넘은 것이 0 이다. M3 이나 개발 실행의 결과를 대신 쓰지 않는다.
++6. GREEN 이 **전체를 끝까지** 돌았다. 계수기의 기록에서 칸으로 본다: `items` = M2 의 625 (순서까지 · 중복 0) · `results` 의 이름이 `items` 와 빠짐없이 같음 (차례는 보지 않는다 — 파일에는 이름순으로 적힌다) · **이름마다 준비 · 실행 · 정리 셋이 모두 있고 모두 `passed`** · 단계 이름 `GREEN` · `not_run` 0 · `problems` 0 · `stopped` 가 `null` · 적힌 `exitstatus` 와 실제 종료 값이 모두 0. 건너뜀은 수집 때의 허용된 하나 (`test_reil_c4e1_runner.py` 모듈) 뿐이고, 호출 상한을 넘은 것이 0 이다. M3 이나 개발 실행의 결과를 대신 쓰지 않는다.
+@@ -678 +953 @@
+-6. **더 엄격해지는 자리 다섯.** ① 시작점을 적기 전에 난 구조 중지 (예: 작업의 설정 오류) 는 부분 기록에 예측 칸이 없어 실행 전체가 유효하지 않게 된다. ② wave 가 있는데 완료 행도 돌려받은 부분 기록도 하나도 없는 실행 (남은 시간이 모자라 첫 wave 를 시작하지 않은 것 포함) 과 ③ 인계할 unit 의 128 행이 모두 평가 전에 끝난 실행을 판정기가 유효하지 않다고 본다. ④ 자료 관문의 결과가 2026-12-08 실행과 다르면 판정기가 거부한다 — 입력이 같으므로 달라졌다면 원인을 먼저 봐야 한다. 이 판정기는 그 고정된 입력에만 쓴다. ⑤ 기록 안의 셈 · 표지 · 분모 · 인계 목록 · 비용 규칙의 `maxfev` 가 서로 맞지 않아도 거부한다. 맞아야 할 꼴은 소스와 2026-12-08 기록에서 가져왔다.
++6. **더 엄격해지는 자리 일곱.** ① 시작점을 적기 전에 난 구조 중지 (예: 작업의 설정 오류) 는 부분 기록에 예측 칸이 없어 실행 전체가 유효하지 않게 된다. ② wave 가 있는데 완료 행도 돌려받은 부분 기록도 하나도 없는 실행 (남은 시간이 모자라 첫 wave 를 시작하지 않은 것 포함) 과 ③ 인계할 unit 의 128 행이 모두 평가 전에 끝난 실행을 판정기가 유효하지 않다고 본다. ④ 자료 관문의 결과가 2026-12-08 실행과 다르면 판정기가 거부한다 — 입력이 같으므로 달라졌다면 원인을 먼저 봐야 한다. 이 판정기는 그 고정된 입력에만 쓴다. ⑤ 기록 안의 셈 · 표지 · 분모 · 인계 목록 · 규칙 기록과, 여러 곳에 적힌 사실의 사본 (§4-10) 이 서로 맞지 않아도 거부한다. 맞아야 할 꼴은 소스와 2026-12-08 기록에서 가져왔다. ⑥ 중지의 까닭은 글까지 맞춰 본다 (§4-7 의 9). 글의 틀은 지금의 감시 모듈과 실행기의 것이다. 이번에 그 글은 고치지 않으며, 실제 코드가 내는 글과 맞는지는 `test_t05_judge_reads_the_real_stop_texts` 가 본다. 뒤에 그 글을 고치면 판정기도 함께 고쳐야 한다. ⑦ 돌려준 행마다 `nfev` = `n_eval` · `fun` = `value` · 끝난 까닭 셋을 요구한다 (§4-7 의 6). 지금 실행기에는 없는 요구다. 근거는 COBYQA 가 이미 잰 점을 돌려주고 우리가 같은 점을 같은 함수로 다시 계산한다는 것과, 2026-12-08 의 돌려준 행 5,141 이 모두 그렇다는 것이다. 한 행이라도 어긋나면 그 실행 전체가 인계되지 않는다.
+@@ -680,2 +955,3 @@
+-7. **판정기가 못 잡는 것 넷.** ① 구현이 `fun` 의 첫 인자 대신 예측을 베껴 적은 것 — 기록만 보면 정상과 같다. T2 와 버퍼 시험의 몫이다. ② 실제로 평가했는데 평가 수 0 · `solver_error` · 까닭까지 앞뒤가 맞게 바꿔 미관측으로 꾸민 행. ③ 기록 전체를 앞뒤가 맞게 다시 만든 것 — 예를 들어 마지막 감시 줄에 없던 전역 중지를 적고 그 뒤의 ρ 를 미실행으로 옮긴 기록 (§3-3). 숨긴 unit 은 인계되지 않는다. ④ 보지 않는 칸 662 의 변경 (§3-4) — 실험 값이 대표다. 판정기는 목적함수를 다시 계산하지 않는다.
+-   판정기는 실수와 부분적인 변조를 잡는 것이지, 모든 파일을 고쳐 쓸 수 있는 사람을 막는 것이 아니다. 끝 기록이 해시를 적는 파일은 열이고 `SUPERVISOR_A.jsonl` 과 `END_RECORD.json` 은 거기 없다. 앞의 것은 내용을 계획 · 행과 견주고 (시각과 표본은 보지 않는다), 둘의 sha256 은 지금처럼 판정기가 자기 보고서에 적는다.
++   잘못 거부하더라도 기록은 그대로 남는다 — 판정기는 읽기만 한다. 그때는 까닭을 알리고 1저자가 정한다.
++7. **판정기가 못 잡는 것은 §4-10 의 끝에 모았다** — 사실의 모든 자리를 함께 바꾼 기록 · 처음 적을 때부터 틀린 관측 · 한 곳에만 적힌 관측 · 읽지 않는 파일 · 모형이 틀린 것. 보지 않는 칸 338 과 그 까닭은 §3-4 의 칸 표에 있다.
++   판정기는 실수와 부분적인 변조를 잡는 것이지, 모든 파일을 고쳐 쓸 수 있는 사람을 막는 것이 아니다. 끝 기록은 자기보다 먼저 쓴 기록 열의 sha256 을 적고, 끝 기록의 sha256 은 run-a 의 출력에 있다. `SUPERVISOR_A.jsonl` 의 sha256 은 어느 기록에도 없다 — 그 내용을 계획 · 행 · 다른 기록과 견주고, 지금처럼 판정기가 읽은 파일의 sha256 을 자기 보고서에 적는다.
+@@ -687 +963 @@
+-13. **확인을 하나씩 빼 보는 계산은 모형에서만 했다** (§3-4). 확인 141 가운데 136 은 빼면 등록한 기대값과 달라진다. 나머지 5 (`options_file` 둘 · `npy_files` 셋) 는 고정 바이트에 묶여 있어, 빼도 다른 확인이 같은 것을 본다. 만든 판정기의 코드를 일부러 망가뜨려 보는 일은 하지 않는다 — 같은 기록과 같은 기대값을 판정기에 그대로 넣는 시험이 그 몫을 한다.
++13. **확인을 하나씩 빼 보는 계산은 모형에서만 했다** (§3-4). 확인 334 가운데 322 는 빼면 등록한 기대값과 달라진다. 나머지 12 는 다른 확인이 같은 것을 본다: `options_file` 둘 · `npy_files` 셋 (같은 sha256 이 여러 곳에 적혀 있고 그 파일들이 모두 등록 값에 묶여 있다) · `partial_eval_count` 하나 (`partial_eval_bound` 가 먼저 막는다) · `arrays_copy` 여섯 (승인 결속의 사본끼리는 `approval_copy` 가 견준다). 만든 판정기의 코드를 일부러 망가뜨려 보는 일은 하지 않는다 — 같은 기록과 같은 기대값을 판정기에 그대로 넣는 시험이 그 몫을 한다.
+@@ -689,2 +965,4 @@
+-15. **칸 표가 다루지 않는 것.** 표는 2026-12-08 기록에 있던 칸과 이번에 더하는 칸만 다룬다. 그 실행에서 나오지 않은 칸 (예: 감시가 예외로 끝난 줄의 오류 글) 은 없다. 칸마다 처음 자리와 마지막 자리만 바꿨고, 여러 칸을 함께 바꾼 기록은 거부 경우 89 와 무작위 변조 35 종류 (§3-4) 에 있는 것만 보았다. 모형은 읽어 둔 기록에서 시작하므로, 파일을 읽는 단계 (없는 파일 · 깨진 JSON) 는 폴더 시험이 본다.
+-16. **모형과 판정기 v4 는 같은 사람이 쓴다.** 규칙을 잘못 읽었으면 둘이 같이 틀릴 수 있다. 그래서 시작점의 값은 T2 와 시험의 참조 계산이, 계획은 `test_f8` 이 따로 만든 계획이, 정상 기록의 꼴은 실행기가 만든 폴더 (`test_t05_judge_accepts_normal_folders`) 가 따로 본다. 규칙 자체가 맞는지는 이 검토의 몫이다.
++15. **칸 표와 사실 표가 다루지 않는 것.** 칸 표는 정상 기록 11 에 나오는 칸을 다룬다. 거기 나오지 않는 칸 (예: 감시 호출이 예외로 끝난 줄의 오류 글) 은 없다 — 그런 실행은 이미 유효하지 않고, 새 항목도 거짓이다. 칸마다 처음 자리와 마지막 자리만 바꿨다. 여러 칸을 함께 바꾼 기록은 거부 경우 146 · 무작위 변조 35 종류 · 사실 표 (§4-10) 에 있는 것만 보았고, 사실 표에서 여럿을 함께 바꾼 기록은 부분집합 전부가 아니다.
++    모형은 읽어 둔 기록에서 시작한다. 파일을 읽는 단계는 시험이 본다 — 없는 파일은 `test_t05_judge_reads_a_run_without_waves` (한 파일을 지움) 와 `test_f4_judge_v4_keeps_the_old_items` (빈 폴더), 깨진 JSON 은 `test_t05_judge_reads_broken_files`.
++16. **모형과 판정기 v4 는 같은 사람이 쓴다.** 규칙을 잘못 읽었으면 둘이 같이 틀릴 수 있다. 그래서 시작점의 값은 T2 와 시험의 참조 계산이, 계획은 `test_f8` 이 따로 만든 계획이, 영역의 상자는 시험에 글자로 적은 값이, 정상 기록의 꼴은 실행기가 만든 폴더 (`test_t05_judge_accepts_normal_folders` · `test_t05_synthetic_records_match_the_runner`) 가, 중지의 글은 실제 감시 모듈과 규칙이 낸 줄이 따로 본다. 규칙 자체가 맞는지는 이 검토의 몫이다.
++17. **판정기가 커졌다.** 모형이 나눈 확인은 v3 의 141 에서 334 로 늘었다 (시작점 286 · 옵션 48). 사실마다 적힌 자리를 모두 맞춰 보기 때문이다. 확인이 많을수록 정상 실행을 잘못 거부할 위험도 는다. 그 위험은 정상 기록 39 · 전체 크기 셋 · 2026-12-08 의 행 7,040 · 무작위 정상 실행 600 으로 보았고 잘못 거부한 것은 없었다 (§3-4). 실행기가 낼 수 있는데 여기에 없는 꼴이 있으면 여전히 잘못 거부할 수 있다.
+@@ -698 +976 @@
+-**(가) v2 회신의 지적** — 원장 §215 의 표 18 줄.
++**(가) v3 회신의 지적** — 원장 §220 의 표 17 줄.
+@@ -702,51 +980,27 @@
+-| 1 | 판정 엇갈림 | AF1 — 이 문서 |
+-| 2 | 설계의 뼈대 (둘 다 맞음) | 그대로 (§4-1 – §4-4 · §4-6 · AE3 의 바이트) |
+-| 3 | [C]`CJ-B2` · [A]`CK-IF2` ③ 부분 기록 속의 신원과 평가 수 | §4-5 의 P3 넷 · §4-7 의 7 · P3 의 경우 14 · 바로 부르는 경우 (시작점 7) |
+-| 4 | [C]`CJ-B3` · [A]`CK-IF1` 함께 바꿔야 할 파일 | §6-1 의 두 표 (41 경우) · 번호와 확인 이름을 함께 단언 |
+-| 5 | [C]`CJ-B8` · [A]`CK-N3` GREEN 의 완전성 · 개발 실행 | §8 의 6 · 9 · §7-2 의 '통과의 뜻' 과 자가 시험 · §7-3 의 다시 세기 |
+-| 6 | [C]`CK-B1` 평가 전에 멈춘 정상 중지 | AF2 — §4-7 의 8 · `first_wave_stop_no_call` · §9 의 6 |
+-| 7 | [C]`CK-B2` 돈 ρ 의 앞 조건과 분모 | §4-7 의 2 (`rho_run_without_precondition` · `rho_denominators` · `rho_value`) |
+-| 8 | [C]`CK-B3` · [A]`CK-IF2` ② 부른 줄의 표지 | §4-7 의 4 (`called_line` · `uncalled_line` · `call_counts`) · 2 의 `stop` |
+-| 9 | [C]`CK-B4` 줄이지 않은 계획 | `test_f8` |
+-| 10 | [C]`CK-B5` · [A]`CK-N1` (b) 비용 규칙의 `maxfev` | §4-7 의 옵션 3 · `rule_maxfev` · 칸 표 |
+-| 11 | [C]`CK-B6` 구현 요청서의 거부 | `test_f6` |
+-| 12 | [C]`CK-IF1` 급종료 시험의 시작 기록 | AF3 — §6-2 |
+-| 13 | [C]`CJ-IF2` · [A]`CK-N2` RED 를 가르기 | §7-1 의 M1 ② 와 M3 의 비교 · §6-1 의 '가짜로 바꾼 함수 안에서는 단언하지 않는다' · 세대를 받는 시험 · `bool_in_x_base` 와 `bool_in_x_first` |
+-| 14 | [C]`CK-IF2` 글꼴 캐시 · `-B` 의 순서 | AF3 — §7-3 |
+-| 15 | [A]`CK-IF2` ① 사본을 견주는 방법 | §4-5 의 '정본 글자' · `partial_with_nan` · `copies_differ_in_type` |
+-| 16 | [A]`CK-N1` (a) · (b) wave 0 의 예외 · 오류 칸의 유무 | §4-7 의 읽기 예외 · 2 `waves_zero` · 옵션 3 `options_error` · `test_t05_judge_reads_a_run_without_waves` |
+-| 17 | v1 지적의 닫힘 (갈림) | [C] 가 일부만 닫혔다고 본 넷 = 이 표의 3 · 4 · 5 · 13 |
+-| 18 | [우리] 확인을 하나씩 빼 보기 | AF4 — §3-4 · `test_t05_judge_direct_cases` · `test_t05_judge_one_field_changes` |
+-
+-**(나) v1 회신의 지적** — 원장 §211 의 표 28 줄. v2 의 표와 같고, 이 판에서 달라진 자리는 (가) 에 있다.
+-
+-| 표 | 지적 | 이 판에서 닫은 자리 |
+-|---|---|---|
+-| 1 | 판정 엇갈림 | AE1 — 이 문서 |
+-| 2 | 설계의 뼈대 (둘 다 맞음) | 그대로 (§4-1 – §4-3) |
+-| 3 | [C]`CJ-IF1` · [A]`CJ-IF1` C5 급종료 | AE2 — §6-2 의 두 줄 · 줄어드는 것과 신호 수를 적음 |
+-| 4 | [C]`CJ-B6` · [A]`CJ-IF2` ① 평가 0 인 행 | §6-2 의 T17 줄 · §4-5 의 '세는 수' |
+-| 5 | [C]`CJ-B3` · [A]`CJ-IF3` 판정기의 이름 목록 | §4-7 첫 항목 · §5 · `test_f2_frame_lists_agree` |
+-| 6 | [C]`CJ-B1` 두 작업의 맞바꿈 | §4-7 의 3–5 · T5 `pair_swap` 등 · §3-3 의 실제 기록 대조 |
+-| 7 | [C]`CJ-B1` · [A]`CJ-IF3` 봉인 안쪽의 바이트 | §4-7 의 1 과 옵션 표 · `box_file` · `npy_file` · `options_file` |
+-| 8 | [C]`CJ-B2` · [A]`CJ-IF3` 부분 기록 | §4-5 의 P3 · §4-7 의 7 · T5 의 부분 기록 경우 |
+-| 9 | [C]`CJ-B6` · [A]`CJ-IF3` 평가 0 의 갈래 · 나눠 세기 | §4-5 의 표와 '세는 수' · §4-7 의 6 · 8 |
+-| 10 | [C]`CJ-B3` 행의 순서 | §4-7 의 5 · `complete` (뒤 wave 가 있는 정상 폴더) · `row_order_in_unit` |
+-| 11 | [C]`CJ-B3` 정상 기준 · 중앙 | §6-1 '바탕 폴더' · 항목 17 을 이름으로 단언 · 거부는 걸린 번호와 이름까지 단언 · 중앙은 따로 |
+-| 12 | [A]`CJ-IF3` 옵션 항목이 견줄 칸 | §4-7 의 옵션 표 · `one_value_everywhere` 등 15 경우 |
+-| 13 | [C]`CJ-B4` · [A]`CJ-IF4` 첫 호출의 기록 | §4-4 의 코드 · T2 의 네 시험 |
+-| 14 | [C]`CJ-B4` 문턱과 고정 폭 | T3 의 두 시험 (기대값은 §3-3) |
+-| 15 | [C]`CJ-B5` 합성 호출의 옵션 | §4-1 · `test_t06_the_synthetic_call_uses_the_generation` |
+-| 16 | [C]`CJ-B5` 건조 진입점 · `DRY_OPTIONS` | §4-6 · T6 의 두 시험 |
+-| 17 | [C]`CJ-IF2` RED 의 예외형과 자리 | §7-1 의 M1 ② 와 M3 의 비교 · T7 의 출처 고정 |
+-| 18 | [A]`CJ-IF4` 끝의 옵션 다시 읽기 | §4-5 '끝의 다시 읽기' · §5 · `test_f7_options_read_again_at_the_end` |
+-| 19 | [A]`CJ-IF4` 옵션 메타 · 식별의 거부 조건 | §4-5 의 네 조건 · §4-6 · T6 의 두 시험 |
+-| 20 | [A]`CJ-IF4` `_run_local` 의 순서 | §4-4 의 코드 · 감싸기는 시험으로 고정 |
+-| 21 | [A]`CJ-IF4` · `CJ-IF2` ② ③ 형 검사 등 | §4-5 '형' · §6-2 의 `_done` · `test_b0_1` · T5 는 `x_first` · `x_base` 를 바꾼다 |
+-| 22 | [C]`CJ-B7` 격리 자식의 `-B` | AE3 — §6-2 · §6-3 의 허용표 |
+-| 23 | [C]`CJ-B7` · [A]`CJ-N1` 게이트의 앞뒤 | §7-2 의 순서와 분류 표 |
+-| 24 | [C]`CJ-B8` GREEN 의 완전성 | §7-1 의 M1 ① · M2 · §8 의 2 · 6 · 7 |
+-| 25 | [C]`CJ-B8` · [A]`CJ-N1` 개발 실행 | AE4 — §7-3 · §8 의 9 |
+-| 26 | [C]`CJ-N1` 1 ULP | §9 의 4 · T8 |
+-| 27 | [A]`CJ-N3` 반경의 전제 · 이웃 값 | §4-3 의 두 항목 |
+-| 28 | [A]`CJ-N2` · `CJ-N4` 계수기 별칭 등 | §9 의 12 · §4-5 의 `opts_path` · §12 의 `AD2` |
++| 1 | 판정 엇갈림 | AG1 — 이 문서 |
++| 2 | 설계의 뼈대 (둘 다 맞음) | 그대로 (§4-1 – §4-4 · §4-6 · AE3 의 바이트 · 실제 최적화 호출의 상한 371) |
++| 3 | [C]`CJ-B2` 번호 없는 구조 사건 · [우리] 같은 종류 셋 | 실행기: §4-5 의 `partial_entry` — 번호 없는 사건은 두 꼴뿐이고 부분 기록이 없음 · P3 의 경우 `optimizer_event_without_a_number` 등. 판정기: §4-7 의 7 `entry_task` · `structural_reason` 과 4 `row_reason`. 반례 넷 = `returned_partial_made_an_unnumbered_event` · `returned_partial_made_a_worker_event` · `first_of_two_events_erased` · `reason_replaced_except_in_the_rows`. 받는 꼴 = `worker_event` · `stop_rule_event` · `first_notice_failed` |
++| 4 | [C]`CL-B1` 판정기만 따로 돌려 보기 | AG2 — 예외를 지움 (§7-3) · '실행의 뜻' (§7-2) · 단계 실행기의 자가 시험에 넷 (세 기록이 남음 · 20 번 소진 · 게이트 실패 · 남은 시간 0) |
++| 5 | [C]`CL-B2` A2 의 예측 상자 · [우리] 줄인 표가 가리는 틀린 판정기 셋 | `test_f8_the_judge_accepts_full_size_records` · `test_f8_the_judge_uses_each_regions_own_box` (A2 의 정상 · A0 의 상자로 만든 A2 · A0 의 대조) · `test_t05_row_integrity` 의 `normal` · §3-4 의 틀린 모형 넷 |
++| 6 | [C]`CL-B3` 900 s 를 넘긴 unit 의 인계 | §4-7 의 4 `unit_verdict` · `post_checks` 와 9 `rule_copy` · `post_items`. 반례 = `over_900_s_called_within` · `over_900_s_called_within_and_the_check_erased` · `over_900_s_without_its_post_check`. 원래의 초과 (`stopped_after_all_rows_finished`) 는 유효이고 그 unit 만 인계에서 빠진다 |
++| 7 | [C]`CK-B5` 비용 규칙이 어느 wave 의 것인가 | §4-7 의 옵션 3 `rule_wave` 와 시작점 9 `rule_copy` · `rule_record`. 반례 = `rules_of_two_waves_swapped` · `rule_of_one_wave_written_twice` · `call_flag_and_count`. 마지막 wave 를 부르지 않은 기록과 wave 0 은 받는다 (`last_wave_not_started` · `waves_zero`) |
++| 8 | [C]`CL-IF1` 유효한 행의 값이 유한하지 않음 · [우리] 오류로 끝난 행의 꼴 | §4-7 의 2 `valid_value` 와 6 `row_result` · `row_witness`. 반례 = `nan_component_in_a_valid_rho_row` · `nan_value_in_a_denominator_unit` · `solver_error_with_a_result`. `partial_with_nan` 은 계속 받는다 |
++| 9 | [C]`CL-IF2` 깨진 JSON | `test_t05_judge_reads_broken_files` (파일 열다섯) · `test_t05_judge_direct_cases` 의 `unreadable` (75) |
++| 10 | [A]`CL-IF1` C5 시험의 표지 | §6-2 의 `FAKE_UTIL` 줄과 그 까닭 |
++| 11 | [A]`CL-N1` P3 안에서 나는 예외 | §4-5 의 '예외를 내지 않는다' · P3 의 경우 `malformed_lower_bound` · `count_is_not_an_integer` · `entry_is_not_a_dict` |
++| 12 | [A]`CL-N2` 규칙 8 의 '계획한 unit' | §4-7 의 8 `handoff_list` |
++| 13 | [C]`CL-N1` 거부 경우의 바탕과 바꾸는 칸 | §6-1 의 두 표 (출력에서 만든 것) · 나머지는 `cases_v4.out.txt`. 짚은 셋은 `pair_swap` 5 `row_identity` · `missing_row` 5 `task_order` · `partial_no_call_with_value` 7 `partial_no_call_value` 다 |
++| 14 | [C]`CL-N2` 셈의 단위 | §3-4 (까닭을 보지 않는 칸 · 일부만 보는 칸 · 둘 다로 나눠 셈) · §4-5 의 '세는 수' · §4-7 의 셈 (`stopped` 1,030 = 완료 1,029 + 부분 기록 1 · `first_wave_stop_no_call` 1 = 0 + 1 · 인계 0) |
++| 15 | v2 지적의 닫힘 (§215 의 3 · 10 · 17) | (나) |
++| 16 | [우리] 유효성의 조각 | §4-7 의 12 `valid_pieces` · 칸 표의 까닭을 고쳐 적음 |
++| 17 | [우리] 한 사실의 사본 가운데 일부만 바꾸기 | AG3 — §4-10 · §3-4 · `test_t05_judge_partial_changes` |
++
++**(나) v2 회신의 지적 가운데 [C] 가 일부만 닫혔다고 본 셋** — 원장 §215 의 표.
++
++| §215 표 | 지적 | 이 판에서 닫은 자리 |
++|---|---|---|
++| 3 | [C]`CJ-B2` 부분 기록 속의 신원과 평가 수 | (가) 의 3 |
++| 10 | [C]`CK-B5` 비용 규칙의 `maxfev` | (가) 의 7 |
++| 17 | v1 지적의 닫힘 (`CJ-B2` 가 남은 것) | (가) 의 3 |
++
++나머지 v2 지적 열다섯 줄과 v1 지적 스물여덟 줄의 닫힘은 요청서 v3 의 §11 (가) · (나) 에 있다. 이 판은 절 번호와 확인의 이름을 바꾸지 않았고 자리도 그대로다. 달라진 것은 거기 적힌 수 (정상 기록 · 거부 경우 · P3 의 경우) 다.
+@@ -767 +1021 @@
+-`AD4` (개발 실행) 는 AE4 로 정했다. 나머지 넷은 두 창이 v1 과 v2 에서 모두 지지했고, 단서를 붙여 권고로 적는다 (v2 와 같은 글). 구현 승인 때 함께 확정한다.
++`AD4` (개발 실행) 는 AE4 로 정했다. 나머지 넷은 두 창이 v1 – v3 에서 모두 지지했고, 단서를 붙여 권고로 적는다 (v2 · v3 와 같은 글). 구현 승인 때 함께 확정한다.
+@@ -778,9 +1032,10 @@
+-좁은 재검토다. v2 에서 바뀐 자리와 `CJ-` · `CK-` 의 닫힘만 본다. 이미 정한 것 (0.1 · 사전 등록 값 · 재결속 · AE1–AE4 · AF1–AF4) 은 다시 묻지 않는다.
+-
+-1. §11 (가) 의 18 줄 가운데 이 판에서 닫히지 않은 것이 있는가 — 특히 답이 갈렸던 다섯 줄 (표 5 · 6 · 7 · 12 · 17).
+-2. §4-7 의 규칙이 **정상 실행을 거부할 자리**가 남았는가. §6-1 의 정상 기록 17 에 없는 꼴을 실행기가 낼 수 있으면 그 꼴을 적어 달라.
+-3. 칸 표 (§3-4) 에서 '보지 않는다' 의 까닭이 틀렸거나, 봐야 하는데 보지 않는 칸이 있는가. §9 의 7 에 적은 것은 뺀다.
+-4. §4-5 의 P3 넷과 §4-7 의 7 이 감시 모듈 (`reil_c4_monitor.py`) 이 실제로 돌려주는 꼴과 맞는가.
+-5. §6-1 의 두 표대로 바꿨을 때 '그 항목만 거짓' 이 되는가. 함께 바꾸는 파일에 빠진 것이 있는가.
+-6. AF3 의 셋 (§6-2 · §7-3) 과 §7-2 · §7-3 · §8 의 6 에 빠져나갈 자리가 남았는가.
+-7. 이 판의 고친 글이 새로 만든 문제가 있는가.
++좁은 재검토다. v3 에서 바뀐 자리와, `CL-` · 남은 `CJ-B2` · `CK-B5` 의 닫힘만 본다. 이미 정한 것 (0.1 · 사전 등록 값 · 재결속 · AE1–AE4 · AF1–AF4 · AG1–AG3) 은 다시 묻지 않는다. 새 지적의 ID 는 `CM-` 다.
++
++1. §11 (가) 의 17 줄 가운데 이 판에서 닫히지 않은 것이 있는가 — 특히 답이 갈렸던 다섯 줄 (표 3 · 4 · 6 · 7 · 15).
++2. §4-10 의 목록에 빠진 사실이나 빠진 자리가 있는가. 일부만 바꾸었는데 새 두 항목이 받아들이는 기록을 만들 수 있으면 그 기록 (바탕 · 파일 · 칸) 을 적어 달라. '이 기록만으로는 알 수 없는 것' 에 잘못 넣었거나 빠뜨린 것이 있는가.
++3. §4-7 의 규칙이 **정상 실행을 거부할 자리**가 남았는가 (이 판에서 새로 요구하는 것은 §9 의 6). §6-1 의 정상 기록 39 에 없는 꼴을 실행기가 낼 수 있으면 그 꼴을 적어 달라.
++4. 칸 표 (§3-4) 에서 '보지 않는다' 의 까닭이 틀렸거나, 봐야 하는데 보지 않는 칸이 있는가.
++5. §4-5 의 P3 와 §4-7 의 7 · 9 가 감시 모듈 (`reil_c4_monitor.py`) 과 실행기가 실제로 내는 꼴 · 글과 맞는가.
++6. §6-1 의 두 표대로 바꿨을 때 '그 항목만 거짓' 이 되는가. 함께 바꾸는 파일에 빠진 것이 있는가. 전체 크기의 시험 셋과 영역의 상자 시험이 표 5 를 닫는가.
++7. §7-2 의 '실행의 뜻' 과 §7-3 에 게이트나 상한을 거치지 않는 길이 남았는가. §6-2 의 C5 시험에 거짓으로 통과하는 경우가 남았는가.
++8. 이 판의 고친 글이 새로 만든 문제가 있는가.

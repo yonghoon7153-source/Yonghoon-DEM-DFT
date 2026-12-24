@@ -1,0 +1,10121 @@
+{
+"갈리는 사실": {
+"완료한 wave 인가, 마감에 멈춘 wave 인가 (행은 모두 끝남)": {
+"자리": {
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.plan_counts.phase_a.global_stops": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 30,
+"여럿씩": 74
+},
+"멈춘 시각 (중단 행의 지난 시간)": {
+"자리": {
+"STORE_A.phase_a.<unit>[].elapsed_s": [
+4,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].elapsed_s": [
+4,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].t_stop": [
+1,
+"start_match 9 stop_text"
+]
+},
+"하나씩": 18,
+"여럿씩": 14
+},
+"중지의 까닭 — 메모리 상한인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.rss[].value": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_max": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_max": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 52,
+"여럿씩": 76
+},
+"중지의 까닭 — 디스크 상한 (실행 무효)인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"SUPERVISOR_A[].samples.disk[].value[]": [
+2,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"RESOURCES.waves[].resources.disk_new_max": [
+1,
+"start_match 9 resources_copy"
+],
+"RESOURCES.waves[].resources.disk_free_min": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].n_post_checks": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.disk_new_max": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.disk_free_min": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.post_checks": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+9,
+"start_match 12 handoff_reason",
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+9,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 120,
+"여럿씩": 120
+},
+"중지의 까닭 — 메모리 감시의 표본 예외인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.rss": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 52,
+"여럿씩": 76
+},
+"중지의 까닭 — 메모리 감시의 첫 표본 지연인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.rss[].gap_since_valid": [
+1,
+"start_match 9 stop_text"
+],
+"SUPERVISOR_A[].samples.rss[].latency": [
+1,
+"start_match 9 stop_text"
+],
+"SUPERVISOR_A[].samples.rss[].t_after": [
+1,
+"start_match 9 stop_text"
+],
+"SUPERVISOR_A[].samples.rss[].t_before": [
+1,
+"start_match 9 stop_text"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 54,
+"여럿씩": 124
+},
+"중지의 까닭 — 메모리 감시의 표본 없음인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.rss": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 52,
+"여럿씩": 74
+},
+"중지의 까닭 — 메모리 감시의 늦은 성공 표본인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.rss": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 52,
+"여럿씩": 76
+},
+"중지의 까닭 — 메모리 감시의 공백인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 120
+},
+"중지의 까닭 — 디스크 감시의 표본 예외인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.disk": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.disk_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.disk_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 52,
+"여럿씩": 74
+},
+"중지의 까닭 — 디스크 감시의 첫 표본 지연인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.disk[].gap_since_valid": [
+1,
+"start_match 9 stop_text"
+],
+"SUPERVISOR_A[].samples.disk[].latency": [
+1,
+"start_match 9 stop_text"
+],
+"SUPERVISOR_A[].samples.disk[].t_after": [
+1,
+"start_match 9 stop_text"
+],
+"SUPERVISOR_A[].samples.disk[].t_before": [
+1,
+"start_match 9 stop_text"
+],
+"SUPERVISOR_A[].samples.rss": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 60,
+"여럿씩": 76
+},
+"중지의 까닭 — 디스크 감시의 표본 없음인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.disk": [
+1,
+"start_match 9 resources_copy"
+],
+"SUPERVISOR_A[].samples.rss": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"RESOURCES.waves[].resources.disk_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.disk_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 58,
+"여럿씩": 80
+},
+"중지의 까닭 — 디스크 감시의 늦은 성공 표본인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.disk": [
+1,
+"start_match 9 resources_copy"
+],
+"SUPERVISOR_A[].samples.rss": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"RESOURCES.waves[].resources.disk_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.disk_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 58,
+"여럿씩": 80
+},
+"중지의 까닭 — 디스크 감시의 공백인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].samples.rss": [
+1,
+"start_match 9 resources_copy"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RESOURCES.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.rss_samples": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 52,
+"여럿씩": 74
+},
+"중지의 까닭 — 작업의 구조 오류인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 124
+},
+"중지의 까닭 — 작업자 자체의 예외인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 124
+},
+"중지의 까닭 — 작업자의 비정상 종료인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 120
+},
+"중지의 까닭 — 비용 투영인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].n_calls": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].stop": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].ticks": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.n_calls": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.stop": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.ticks": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 58,
+"여럿씩": 78
+},
+"중지의 까닭 — 진행 중인 unit 의 900 s 초과인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].n_calls": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].stop": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].ticks": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].unit_reasons.<unit>": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.n_calls": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.stop": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.ticks": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.unit_reasons.<unit>": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 62,
+"여럿씩": 82
+},
+"중지의 까닭 — 비용 규칙 안의 예외 (실행 무효)인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].errors": [
+1,
+"options_binding 3 rule_wave + start_match 12 valid_pieces"
+],
+"RULE_A.rules[].n_calls": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].stop": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].ticks": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.errors": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.n_calls": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.stop": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.ticks": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+9,
+"start_match 12 handoff_reason",
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+9,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 116,
+"여럿씩": 118
+},
+"중지의 까닭 — 비용 표본의 형식 오류 (실행 무효)인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].n_calls": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].stop": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].ticks": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.n_calls": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.stop": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.ticks": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 58,
+"여럿씩": 78
+},
+"중지의 까닭 — 비용 규칙의 반환이 꼴 밖 (우리 구조 오류)인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].structural": [
+1,
+"start_match 7 structural_missing",
+"start_match 9 stop_text"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 48,
+"여럿씩": 122
+},
+"중지의 까닭 — 다 끝난 unit 의 900 s 초과 (완료 하한)인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].n_calls": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].stop": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].ticks": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].unit_reasons.<unit>": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.n_calls": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.stop": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.ticks": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.unit_reasons.<unit>": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 122
+},
+"중지의 까닭 — 다 끝난 unit 의 900 s 미확인 (완료 관측 지연)인가, 마감인가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].n_calls": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].stop": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].ticks": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].unit_reasons.<unit>": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.n_calls": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.stop": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.ticks": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.unit_reasons.<unit>": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 120
+},
+"중지의 까닭 — 마감을 표본 수집 뒤에 보았는가, 앞에서 보았는가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 116
+},
+"중지의 까닭 — 마감을 디스크 표본 뒤에 보았는가, 앞에서 보았는가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 120
+},
+"중지의 까닭 — 마감을 감시가 보았는가, 작업자가 보았는가": {
+"자리": {
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 46,
+"여럿씩": 124
+},
+"마지막 wave 를 불렀는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+128,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+128,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].t_return": [
+4,
+"start_match 4 called_line",
+"start_match 4 uncalled_line",
+"start_match 9 operation_copy"
+],
+"SUPERVISOR_A[].t0": [
+1,
+"start_match 4 line_time"
+],
+"SUPERVISOR_A[].remaining": [
+1,
+"start_match 4 line_time"
+],
+"SUPERVISOR_A[].supervise_called": [
+1,
+"start_match 2 stop",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].reason": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].deadline_rel": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].drain_ok": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].exitcodes": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].limits": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].owned_alive_after": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].samples": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].structural": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].t_stop": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].worker_deadline": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].worker_end": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"SUPERVISOR_A[].workers": [
+1,
+"start_match 4 called_line",
+"start_match 4 uncalled_line"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules": [
+1,
+"options_binding 3 maxfev"
+],
+"RULE_A.waves[].supervise_called": [
+1,
+"options_binding 3 maxfev + start_match 9 rule_copy"
+],
+"RULE_A.waves[].stop_rule": [
+1,
+"options_binding 3 maxfev + start_match 9 rule_copy"
+],
+"RULE_A.waves[].reason": [
+1,
+"start_match 9 rule_copy"
+],
+"RESOURCES.waves[].resources": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].t_return": [
+4,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].supervise_called": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].reason": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].t0": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].remaining": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.supervise_calls": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.supervise_calls": [
+1,
+"options_binding 3 maxfev + start_match 4 call_counts"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 110,
+"여럿씩": 90
+},
+"wave 를 하나라도 불렀는가": {
+"자리": {
+"STORE_A.planned_units": [
+1,
+"start_match 2 planned_units",
+"start_match 2 waves_zero"
+],
+"STORE_A.not_run.<unit>": [
+1,
+"start_match 2 not_run_reason",
+"start_match 2 waves_zero"
+],
+"STORE_A.phase_a.<unit>": [
+10,
+"start_match 2 rho_run_without_precondition",
+"start_match 2 waves_zero",
+"start_match 4 unreadable"
+],
+"STORE_A.next_task_id": [
+1,
+"start_match 2 waves_zero",
+"start_match 3 next_task_id"
+],
+"STORE_A.rho_denominators.<unit>": [
+3,
+"start_match 2 rho_denominators",
+"start_match 2 waves_zero"
+],
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>": [
+6,
+"start_match 10 store_copy"
+],
+"STORE_A.row_integrity.units.<unit>": [
+10,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows": [
+1,
+"start_match 2 waves_zero",
+"start_match 5 rows_copy"
+],
+"ROWS_A.n_rows": [
+1,
+"start_match 11 rows_copy"
+],
+"SUPERVISOR_A": [
+1,
+"start_match 2 waves_zero",
+"start_match 4 line_count"
+],
+"HEADER.deadlines.t_run0": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.D_meas": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.D_clean": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.D_rec": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+],
+"COUNTS.not_run.<unit>": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.executed_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.not_run.NOT_RUN:ENDPOINT_GATE": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.not_run_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.planned_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.planned_units": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_units": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unit_classes.완료": [
+1,
+"start_match 11 counts_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>": [
+10,
+"start_match 11 integrity_copy"
+],
+"WARNINGS.distinct_truncated_keys.value": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.n_total_sum": [
+1,
+"start_match 11 warnings_copy"
+],
+"RULE_A.rules": [
+1,
+"options_binding 3 maxfev"
+],
+"RULE_A.waves": [
+1,
+"options_binding 3 maxfev + start_match 9 rule_copy"
+],
+"RULE_A.units.<unit>": [
+10,
+"start_match 9 rule_copy"
+],
+"RESOURCES.waves": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.stage_a.called": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.prep_exceeded": [
+1,
+"start_match 12 prep_time"
+],
+"OPERATION.deadlines.t_run0": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.D_meas": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.D_clean": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.D_rec": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.waves": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.runner.calls": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.supervise_calls": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.supervisor_lines": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.counts_for_validity.unaccounted_units": [
+1,
+"start_match 11 counts_copy"
+],
+"END_RECORD.counts_for_validity.unaccounted_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"END_RECORD.counts_for_validity.plan_units_missing_from_store": [
+1,
+"start_match 11 counts_copy"
+],
+"END_RECORD.deadlines.t_run0": [
+1,
+"start_match 12 deadline_copy",
+"start_match 4 line_time"
+],
+"END_RECORD.deadlines.D_meas": [
+1,
+"start_match 12 deadline_copy",
+"start_match 4 line_time"
+],
+"END_RECORD.deadlines.D_clean": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.D_rec": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy",
+"start_match 4 line_time"
+],
+"END_RECORD.experiment.executed_runs": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.COMPLETED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.called": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.unit_classes.완료": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_verdicts.<unit>": [
+10,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 2 waves_zero",
+"start_match 8 handoff_list"
+],
+"END_RECORD.prep_exceeded": [
+1,
+"start_match 2 waves_zero"
+],
+"END_RECORD.records_before_end.names": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.records_before_end.expected": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.runner.calls": [
+1,
+"start_match 2 waves_zero",
+"start_match 4 call_counts"
+],
+"END_RECORD.runner.supervise_calls": [
+1,
+"options_binding 3 maxfev + start_match 2 waves_zero",
+"options_binding 3 maxfev + start_match 4 call_counts"
+],
+"END_RECORD.runner.supervisor_lines": [
+1,
+"start_match 2 waves_zero",
+"start_match 4 call_counts"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 12 valid_pieces",
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.waves": [
+1,
+"options_binding 3 maxfev + start_match 2 waves_zero"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.names": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 208,
+"여럿씩": 146
+},
+"작업이 끝났는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].state": [
+1,
+"options_binding 6 row_options + start_match 4 unit_verdict",
+"start_match 4 row_reason"
+],
+"STORE_A.phase_a.<unit>[].n_eval_observed": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].elapsed_s": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+1,
+"start_match 4 row_reason",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].active": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].components": [
+1,
+"start_match 2 unreadable",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].cpu": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].error": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].feasibility_class": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].fun": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].message": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_eval": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].n_nonfinite": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_NE": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_PE": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nfev": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nit": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].objective": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].options_received": [
+1,
+"options_binding 6 row_options + start_match 5 rows_copy",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].reeval_error": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].region": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].residuals": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].row": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].run_id": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].seed": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].status": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].t_end": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].t_start": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].termination": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].unit": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].value": [
+1,
+"start_match 2 valid_value",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].wall": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].warnings": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_distinct_exact": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_distinct": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_overflow": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_total": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_truncated": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].witness": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x0": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].x_base": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_moved": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_moved_any": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_fixed": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_projected": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x_first": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x_first_note": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.row_integrity.units.<unit>.legit_incomplete": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.checked": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.observed": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].state": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval_observed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].elapsed_s": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].active": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].components": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].cpu": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].error": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].feasibility_class": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].message": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_nonfinite": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_out_NE": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_out_PE": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nit": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].objective": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].options_received": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].reeval_error": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].region": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].residuals": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].row": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].run_id": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].seed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].status": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].t_end": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].t_start": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].termination": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].unit": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].value": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].wall": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_distinct_exact": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_distinct": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_overflow": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_total": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_truncated": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].witness": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x0": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_base": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_moved": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_moved_any": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_fixed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_projected": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_first": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_first_note": [
+1,
+"start_match 5 rows_copy"
+],
+"COUNTS.plan_counts.phase_a.executed_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 counts_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.checked": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.observed": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.n_total_sum": [
+1,
+"start_match 11 warnings_copy"
+],
+"END_RECORD.experiment.executed_runs": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.COMPLETED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 experiment_copy"
+]
+},
+"하나씩": 224,
+"여럿씩": 220
+},
+"unit 이 다 끝났는가 (마지막 작업 하나)": {
+"자리": {
+"STORE_A.phase_a.<unit>[].state": [
+1,
+"options_binding 6 row_options + start_match 4 unit_verdict",
+"start_match 4 unit_verdict"
+],
+"STORE_A.phase_a.<unit>[].n_eval_observed": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].elapsed_s": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+1,
+"start_match 4 row_reason",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].active": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].components": [
+1,
+"start_match 2 unreadable",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].cpu": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].error": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].feasibility_class": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].fun": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].message": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_eval": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].n_nonfinite": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_NE": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_PE": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nfev": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nit": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].objective": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].options_received": [
+1,
+"options_binding 6 row_options + start_match 5 rows_copy",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].reeval_error": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].region": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].residuals": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].row": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].run_id": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].seed": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].status": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].t_end": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].t_start": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].termination": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].unit": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].value": [
+1,
+"start_match 2 valid_value",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].wall": [
+1,
+"start_match 4 unit_verdict",
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].warnings": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_distinct_exact": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_distinct": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_overflow": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_total": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_truncated": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].witness": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x0": [
+1,
+"start_match 5 row_form",
+"start_match 5 row_identity"
+],
+"STORE_A.phase_a.<unit>[].x_base": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_moved": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_moved_any": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_fixed": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].start_projected": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x_first": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x_first_note": [
+1,
+"start_match 5 row_form",
+"start_match 5 rows_copy"
+],
+"STORE_A.events[].kind": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.events[].reasons": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.row_integrity.units.<unit>.legit_incomplete": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.checked": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.observed": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].state": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval_observed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].elapsed_s": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].active": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].components": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].cpu": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].error": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].feasibility_class": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].message": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_nonfinite": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_out_NE": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_out_PE": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nit": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].objective": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].options_received": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].reeval_error": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].region": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].residuals": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].row": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].run_id": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].seed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].status": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].t_end": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].t_start": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].termination": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].unit": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].value": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].wall": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_distinct_exact": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_distinct": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_overflow": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_total": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_truncated": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].witness": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x0": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_base": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_moved": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_moved_any": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_fixed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].start_projected": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_first": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_first_note": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].units.<unit>.p5": [
+1,
+"start_match 4 unit_verdict"
+],
+"COUNTS.plan_counts.phase_a.executed_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unit_classes.완료": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unit_classes.착수 뒤 중단": [
+1,
+"start_match 11 counts_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.legit_incomplete": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.checked": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.observed": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.n_total_sum": [
+1,
+"start_match 11 warnings_copy"
+],
+"RULE_A.rules[].closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].closed_units": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.closed_units": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].p5_units.<unit>.verdict": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.first_start_rel": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.last_end_rel": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.span_s": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.limit_s": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.units.<unit>.p5": [
+1,
+"start_match 9 rule_copy"
+],
+"END_RECORD.experiment.executed_runs": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.COMPLETED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_classes.완료": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_classes.착수 뒤 중단": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_verdicts.<unit>": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+1,
+"start_match 8 handoff_list"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+1,
+"start_match 12 run_a_copy"
+]
+},
+"하나씩": 268,
+"여럿씩": 186
+},
+"unit 이 시작했는가 (첫 작업 하나)": {
+"자리": {
+"STORE_A.phase_a.<unit>[].state": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].t_start_rel": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].n_eval_observed": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].elapsed_s": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.events[].reasons[]": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].state": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].t_start_rel": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval_observed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].elapsed_s": [
+1,
+"start_match 5 rows_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.NOT_STARTED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unit_classes.착수 뒤 중단": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unit_classes.미착수": [
+1,
+"start_match 11 counts_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"END_RECORD.experiment.run_states.NOT_STARTED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_classes.착수 뒤 중단": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_classes.미착수": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.handoff.excluded.<unit>[]": [
+1,
+"start_match 12 handoff_reason"
+],
+"RUN_A.handoff.excluded.<unit>[]": [
+1,
+"start_match 12 run_a_copy"
+]
+},
+"하나씩": 42,
+"여럿씩": 118
+},
+"작업이 시작했는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].state": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].t_start_rel": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].n_eval_observed": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.phase_a.<unit>[].elapsed_s": [
+1,
+"start_match 5 row_form"
+],
+"STORE_A.row_integrity.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].state": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].t_start_rel": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval_observed": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].elapsed_s": [
+1,
+"start_match 5 rows_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.NOT_STARTED": [
+1,
+"start_match 11 counts_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"END_RECORD.experiment.run_states.STARTED_INTERRUPTED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.NOT_STARTED": [
+1,
+"start_match 11 experiment_copy"
+]
+},
+"하나씩": 28,
+"여럿씩": 76
+},
+"부분 기록을 돌려받았는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].structural_partial": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.partials": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].structural_partial": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].structural": [
+1,
+"start_match 7 pair"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.partials": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.not_returned": [
+1,
+"start_match 11 integrity_copy"
+]
+},
+"하나씩": 14,
+"여럿씩": 38
+},
+"부분 기록이 첫 평가를 했는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].structural_partial.x_first": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].structural_partial.x_first_note": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].structural_partial.n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.partials_unobserved": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].structural_partial.x_first": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].structural_partial.x_first_note": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].structural_partial.n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].structural[].partial.x_first": [
+1,
+"start_match 7 pair"
+],
+"SUPERVISOR_A[].structural[].partial.x_first_note": [
+1,
+"start_match 7 pair"
+],
+"SUPERVISOR_A[].structural[].partial.n_eval": [
+1,
+"start_match 7 pair"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.partials_unobserved": [
+1,
+"start_match 11 integrity_copy"
+]
+},
+"하나씩": 22,
+"여럿씩": 56
+},
+"완료 행이 첫 평가를 했는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x_first": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x_first_note": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.observed": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.start.unobserved": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_first": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_first_note": [
+1,
+"start_match 5 rows_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.observed": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.start.unobserved": [
+1,
+"start_match 11 integrity_copy"
+]
+},
+"하나씩": 20,
+"여럿씩": 64
+},
+"완료 행이 오류로 끝났는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].active": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].error": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].feasibility_class": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].message": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_NE": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_PE": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nit": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].residuals": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].status": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].termination": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].value": [
+1,
+"start_match 2 valid_value",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_total": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].witness": [
+1,
+"start_match 2 valid_value",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].active": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].error": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].feasibility_class": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].message": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_out_NE": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_out_PE": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nit": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].residuals": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].status": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].termination": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].value": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_total": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].witness": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x": [
+1,
+"start_match 5 rows_copy"
+],
+"WARNINGS.n_total_sum": [
+1,
+"start_match 11 warnings_copy"
+]
+},
+"하나씩": 66,
+"여럿씩": 82
+},
+"완료 행이 수렴했는가, 평가 수를 다 썼는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].message": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].status": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].termination": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.summaries.<unit>.termination_counts.converged": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.termination_counts.budget": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].message": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].status": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].termination": [
+1,
+"start_match 5 rows_copy"
+]
+},
+"하나씩": 24,
+"여럿씩": 44
+},
+"완료 행의 평가 수": {
+"자리": {
+"STORE_A.phase_a.<unit>[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].nfev": [
+1,
+"start_match 5 rows_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"완료 행의 점이 허용 안인가 (증인인가)": {
+"자리": {
+"STORE_A.phase_a.<unit>[].feasibility_class": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].residuals.box": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].residuals.box_by_coord[]": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].witness": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].feasibility_class": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].residuals.box": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].residuals.box_by_coord[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].witness": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x[]": [
+1,
+"start_match 5 rows_copy"
+]
+},
+"하나씩": 20,
+"여럿씩": 58
+},
+"완료 행의 다시 계산한 값 (분모가 아닌 행)": {
+"자리": {
+"STORE_A.phase_a.<unit>[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].value": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].value": [
+1,
+"start_match 5 rows_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"ρ 의 분모의 값": {
+"자리": {
+"STORE_A.phase_a.<unit>[].fun": [
+129,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].value": [
+129,
+"start_match 2 rho_denominators",
+"start_match 2 rho_value"
+],
+"STORE_A.rho_denominators.<unit>[]": [
+1,
+"start_match 2 rho_denominators"
+],
+"STORE_A.events[].denominators[]": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.J0": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.per_seed_min.<번호>": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].fun": [
+129,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].value": [
+129,
+"start_match 5 rows_copy"
+],
+"OPERATION.stage_a.result.rho[].denominators[]": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result.rho[].denominators[]": [
+1,
+"start_match 10 stage_copy"
+]
+},
+"하나씩": 44,
+"여럿씩": 114
+},
+"ρ 행의 값": {
+"자리": {
+"STORE_A.phase_a.<unit>[].components.J_V": [
+1,
+"start_match 2 rho_value"
+],
+"STORE_A.phase_a.<unit>[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].value": [
+1,
+"start_match 2 rho_value"
+],
+"ROWS_A.rows[].components.J_V": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].value": [
+1,
+"start_match 5 rows_copy"
+]
+},
+"하나씩": 12,
+"여럿씩": 50
+},
+"ρ 를 돌렸는가 (J_D 의 증인이 하나라도 있는가)": {
+"자리": {
+"STORE_A.not_run.<unit>": [
+1,
+"start_match 2 rho_not_run_without_cause",
+"start_match 2 rho_run_without_precondition"
+],
+"STORE_A.phase_a.<unit>[].active": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].error": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].feasibility_class": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].fun": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].message": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_eval": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_NE": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].n_out_PE": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nfev": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].nit": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].residuals": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].status": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].termination": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].value": [
+1,
+"start_match 2 valid_value",
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_total": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].witness": [
+1,
+"start_match 2 rho_run_without_precondition",
+"start_match 2 valid_value"
+],
+"STORE_A.phase_a.<unit>[].x": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>": [
+1,
+"start_match 4 unreadable",
+"start_match 5 unit_set"
+],
+"STORE_A.next_task_id": [
+1,
+"start_match 3 next_task_id"
+],
+"STORE_A.rho_denominators.<unit>": [
+1,
+"start_match 2 rho_denominators"
+],
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.n_valid": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.unfit": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.J0": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.x_hat": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.argmin_run_id": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.per_seed_min.<번호>": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.invalid_by_reason.SOLVER_ERROR": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.termination_counts.converged": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.termination_counts.solver_error": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.summaries.<unit>.ranked_run_ids": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.row_integrity.units.<unit>": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.n_rows": [
+1,
+"start_match 11 rows_copy"
+],
+"SUPERVISOR_A": [
+1,
+"start_match 4 line_count"
+],
+"COUNTS.not_run.<unit>": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.executed_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.not_run.NOT_RUN:RHO_PRECONDITION": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.not_run_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_states.COMPLETED": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.run_units": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unfit_units": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unit_classes.완료": [
+1,
+"start_match 11 counts_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>": [
+1,
+"start_match 11 integrity_copy"
+],
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.n_total_sum": [
+1,
+"start_match 11 warnings_copy"
+],
+"RULE_A.rules": [
+1,
+"options_binding 3 maxfev"
+],
+"RULE_A.waves": [
+1,
+"options_binding 3 maxfev + start_match 9 rule_copy"
+],
+"RULE_A.units.<unit>": [
+1,
+"start_match 9 rule_copy"
+],
+"RESOURCES.waves": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.stage_a.result.rho[].status": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result.rho[].denominators": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result.rho[].complete": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result.rho[].category": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result.rho[].reason": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.runner.calls": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.supervise_calls": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.supervisor_lines": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.executed_runs": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.run_states.COMPLETED": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.result.rho[].status": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result.rho[].denominators": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result.rho[].complete": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result.rho[].category": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result.rho[].reason": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.unfit_units": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_classes.완료": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.unit_verdicts.<unit>": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.calls": [
+1,
+"start_match 4 call_counts"
+],
+"END_RECORD.runner.supervise_calls": [
+1,
+"options_binding 3 maxfev + start_match 4 call_counts"
+],
+"END_RECORD.runner.supervisor_lines": [
+1,
+"start_match 4 call_counts"
+],
+"END_RECORD.waves": [
+1,
+"options_binding 3 maxfev + start_match 4 call_counts"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+]
+},
+"하나씩": 156,
+"여럿씩": 92
+},
+"unit 이 900 s 를 넘겼는가": {
+"자리": {
+"STORE_A.phase_a.<unit>[].t_end": [
+1,
+"start_match 4 unit_verdict"
+],
+"STORE_A.phase_a.<unit>[].wall": [
+1,
+"start_match 4 unit_verdict"
+],
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].t_end": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].wall": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].post_checks": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].units.<unit>.p5": [
+1,
+"start_match 4 unit_verdict"
+],
+"COUNTS.plan_counts.phase_a.global_stops": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].closed_units": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.closed_units": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_copy",
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].p5_units.<unit>.verdict": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.last_end_rel": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.span_s": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.units.<unit>.p5": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].n_post_checks": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.post_checks": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.unit_verdicts.<unit>": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+1,
+"start_match 12 run_a_copy"
+]
+},
+"하나씩": 70,
+"여럿씩": 82
+},
+"행의 시각이 맞는가 (P4)": {
+"자리": {
+"STORE_A.phase_a.<unit>[].wall": [
+1,
+"start_match 4 unit_verdict"
+],
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.row_integrity.ok": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.integrity_ok": [
+1,
+"start_match 11 integrity_copy"
+],
+"STORE_A.row_integrity.units.<unit>.structural": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROWS_A.rows[].wall": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].post_checks": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].units.<unit>.p4_ok": [
+1,
+"start_match 4 unit_verdict"
+],
+"SUPERVISOR_A[].units.<unit>.p5": [
+1,
+"start_match 4 post_checks",
+"start_match 4 unit_verdict"
+],
+"COUNTS.plan_counts.phase_a.global_stops": [
+1,
+"start_match 11 counts_copy"
+],
+"ROW_INTEGRITY_A.ok": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.integrity_ok": [
+1,
+"start_match 11 integrity_copy"
+],
+"ROW_INTEGRITY_A.units.<unit>.structural": [
+1,
+"start_match 11 integrity_copy"
+],
+"RULE_A.rules[].closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].closed_units": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.closed_units": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].p4_failures": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.verdict": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.first_start_rel": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.last_end_rel": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.span_s": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.limit_s": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.why": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.tasks": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.units.<unit>.p4_ok": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.units.<unit>.p5": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].n_post_checks": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.post_checks": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.unit_verdicts.<unit>": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.row_integrity_ok": [
+1,
+"start_match 11 integrity_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 140,
+"여럿씩": 122
+},
+"작업자가 남았는가 (P1)": {
+"자리": {
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].owned_alive_after": [
+1,
+"start_match 9 post_items"
+],
+"SUPERVISOR_A[].post_checks": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.plan_counts.phase_a.global_stops": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].n_post_checks": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.post_checks": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 90,
+"여럿씩": 106
+},
+"wave 뒤에 다시 잰 용량이 상한 안인가 (P6)": {
+"자리": {
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].post_checks": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.plan_counts.phase_a.global_stops": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"RESOURCES.waves[].resources.p6.new": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].n_post_checks": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].resources.p6.new": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.post_checks": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 92,
+"여럿씩": 108
+},
+"비용 규칙이 unit 을 닫았는가": {
+"자리": {
+"RULE_A.rules[].closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].closed_units": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.closed_at.<unit>": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.waves[].stop_rule.closed_units": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"정리 마감 안에 돌아왔는가 (D_clean)": {
+"자리": {
+"HEADER.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 52,
+"여럿씩": 102
+},
+"끝에서 입력이 달라졌는가": {
+"자리": {
+"IDENTITY.changed": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.ok": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.pre.ok": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.pre.problems": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 56,
+"여럿씩": 92
+},
+"run/ 에 모르는 파일이 있는가": {
+"자리": {
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.records_before_end.names": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.records_before_end.file_set_ok": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.file_set_ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.names": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 54,
+"여럿씩": 90
+},
+"끝 기록을 쓰기 전에 잰 산출 용량이 상한 안인가": {
+"자리": {
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.records_before_end.record_state": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.limit_violations": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.output_bytes_after": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.problems": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.state": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.record_state": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 58,
+"여럿씩": 84
+},
+"launcher 의 용량 확인이 통과했는가": {
+"자리": {
+"META.check4.bytes": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.check4.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.check4_ok": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 10,
+"여럿씩": 20
+},
+"launcher 의 사후 대조가 통과했는가": {
+"자리": {
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.postcheck.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.postcheck.problems": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.postcheck_ok": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 10,
+"여럿씩": 20
+},
+"launcher 자신의 오류가 없는가": {
+"자리": {
+"META.errors": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.first_error": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.postcheck_ok": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 10,
+"여럿씩": 20
+},
+"단계의 시작 시각": {
+"자리": {
+"HEADER.deadlines.t_a0": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.D_prep": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.t_a0": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.t_a0": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.D_prep": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.t_a0": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.D_prep": [
+1,
+"start_match 12 deadline_copy"
+]
+},
+"하나씩": 14,
+"여럿씩": 22
+},
+"측정을 시작한 시각 (마감 시각의 기준)": {
+"자리": {
+"SUPERVISOR_A[].deadline_rel": [
+4,
+"start_match 9 line_limits"
+],
+"SUPERVISOR_A[].limits.measure": [
+4,
+"start_match 9 line_limits"
+],
+"SUPERVISOR_A[].remaining": [
+4,
+"start_match 4 line_time"
+],
+"HEADER.deadlines.t_run0": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.D_meas": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.D_clean": [
+1,
+"start_match 12 deadline_copy"
+],
+"HEADER.deadlines.D_rec": [
+1,
+"start_match 12 deadline_copy"
+],
+"RULE_A.rules[].params.deadline_rel": [
+4,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.params.deadline_rel": [
+4,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.deadlines.t_run0": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.D_meas": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.D_clean": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.D_rec": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.waves[].remaining": [
+4,
+"start_match 9 operation_copy"
+],
+"END_RECORD.deadlines.t_run0": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.D_meas": [
+1,
+"start_match 4 line_time"
+],
+"END_RECORD.deadlines.D_clean": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.D_rec": [
+1,
+"start_match 12 deadline_copy"
+]
+},
+"하나씩": 72,
+"여럿씩": 100
+},
+"마지막 wave 가 돌아온 시각": {
+"자리": {
+"HEADER.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+],
+"OPERATION.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+],
+"END_RECORD.deadlines.t_rec0": [
+1,
+"start_match 12 deadline_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"wave 의 시작 시각과 남은 시간": {
+"자리": {
+"STORE_A.phase_a.<unit>[].t_end": [
+128,
+"start_match 4 unit_verdict"
+],
+"STORE_A.phase_a.<unit>[].t_start": [
+128,
+"start_match 4 unit_verdict"
+],
+"ROWS_A.rows[].t_end": [
+128,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].t_start": [
+128,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].deadline_rel": [
+1,
+"start_match 9 line_limits"
+],
+"SUPERVISOR_A[].limits.measure": [
+1,
+"start_match 9 line_limits"
+],
+"SUPERVISOR_A[].remaining": [
+1,
+"start_match 4 line_time"
+],
+"SUPERVISOR_A[].t0": [
+1,
+"start_match 4 line_time"
+],
+"RULE_A.rules[].params.deadline_rel": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.params.deadline_rel": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.waves[].t0": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].remaining": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 48,
+"여럿씩": 138
+},
+"wave 의 시작 시각 (UTC 의 글)": {
+"자리": {
+"SUPERVISOR_A[].t0_utc": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].t0_utc": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"wave 가 돌아온 시각": {
+"자리": {
+"SUPERVISOR_A[].t_return": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].t_return": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"완료 행의 끝 시각과 걸린 시간": {
+"자리": {
+"STORE_A.phase_a.<unit>[].t_end": [
+1,
+"start_match 4 unit_verdict"
+],
+"STORE_A.phase_a.<unit>[].wall": [
+1,
+"start_match 4 unit_verdict"
+],
+"ROWS_A.rows[].t_end": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].wall": [
+1,
+"start_match 5 rows_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.last_end_rel": [
+1,
+"start_match 9 rule_copy"
+],
+"RULE_A.waves[].p5_units.<unit>.basis.span_s": [
+1,
+"start_match 9 rule_copy"
+]
+},
+"하나씩": 12,
+"여럿씩": 50
+},
+"완료 행의 경고": {
+"자리": {
+"STORE_A.phase_a.<unit>[].warnings[]": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_distinct_exact": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_total": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].warnings_n_truncated": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_distinct_exact": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_total": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].warnings_n_truncated": [
+1,
+"start_match 5 rows_copy"
+],
+"WARNINGS.distinct_truncated_keys.value": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.keys.RuntimeWarning: divide by zero encountered in divide": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.keys.합성": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.n_total_sum": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.n_truncated_sum": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.rows_inexact": [
+1,
+"start_match 11 warnings_copy"
+]
+},
+"하나씩": 28,
+"여럿씩": 48
+},
+"메모리 표본의 값 (상한 안)": {
+"자리": {
+"SUPERVISOR_A[].samples.rss[].value": [
+1,
+"start_match 9 resources_copy"
+],
+"RESOURCES.waves[].resources.rss_max": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.rss_max": [
+1,
+"start_match 9 resources_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"디스크 표본의 새 산출 (상한 안)": {
+"자리": {
+"SUPERVISOR_A[].samples.disk[].value[]": [
+1,
+"start_match 9 resources_copy"
+],
+"RESOURCES.waves[].resources.disk_new_max": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.disk_new_max": [
+1,
+"start_match 9 resources_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"디스크 표본의 여유 (하한 위)": {
+"자리": {
+"SUPERVISOR_A[].samples.disk[].value[]": [
+1,
+"start_match 9 resources_copy"
+],
+"RESOURCES.waves[].resources.disk_free_min": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.disk_free_min": [
+1,
+"start_match 9 resources_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"wave 뒤에 다시 잰 새 산출 (상한 안)": {
+"자리": {
+"RESOURCES.waves[].resources.p6.new": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.p6.new": [
+1,
+"start_match 9 resources_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"wave 뒤에 다시 잰 여유 (하한 위)": {
+"자리": {
+"RESOURCES.waves[].resources.p6.free": [
+1,
+"start_match 9 resources_copy"
+],
+"OPERATION.waves[].resources.p6.free": [
+1,
+"start_match 9 resources_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"비용 규칙의 tick — 시각": {
+"자리": {
+"RULE_A.rules[].ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"비용 규칙의 tick — 완료 수": {
+"자리": {
+"RULE_A.rules[].ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"비용 규칙의 tick — 적격 표본 수": {
+"자리": {
+"RULE_A.rules[].ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"비용 규칙의 tick — 뺀 표본 수": {
+"자리": {
+"RULE_A.rules[].ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"비용 규칙의 tick — 형식 오류 수": {
+"자리": {
+"RULE_A.rules[].ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"비용 규칙의 tick — 남은 작업 수": {
+"자리": {
+"RULE_A.rules[].ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.ticks[][]": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"입력 하나의 sha256 (봉인 · 배열 · 자료가 아닌 것)": {
+"자리": {
+"HEADER.approval.binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.inputs_start.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"HEADER.inputs_start.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 22,
+"여럿씩": 36
+},
+"입력 하나의 크기 (봉인 · 배열 · 자료가 아닌 것)": {
+"자리": {
+"HEADER.approval.binding.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.inputs_start.<파일>.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 16,
+"여럿씩": 34
+},
+"입력 하나의 sha256 (자료 파일)": {
+"자리": {
+"HEADER.approval.binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.inputs_start.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"HEADER.inputs_start.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"META.postcheck.data.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"META.postcheck.data.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"PRECHECK.approval.binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.data.<파일>.expected.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"PRECHECK.data.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"PRECHECK.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 30,
+"여럿씩": 50
+},
+"입력 하나의 크기 (자료 파일)": {
+"자리": {
+"HEADER.approval.binding.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.inputs_start.<파일>.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"HEADER.inputs_start.<파일>.expected.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.expected.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"IDENTITY.start.<파일>.expected.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"META.postcheck.data.<파일>.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"META.postcheck.data.<파일>.expected.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"PRECHECK.approval.binding.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.data.<파일>.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"PRECHECK.data.<파일>.expected.bytes": [
+1,
+"start_match 12 identity_copy"
+],
+"PRECHECK.inputs.<파일>.bytes": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 30,
+"여럿씩": 52
+},
+"입력 하나의 자리": {
+"자리": {
+"HEADER.inputs_start.<파일>.path": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.path": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.path": [
+1,
+"start_match 12 identity_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"게시한 파일의 자리": {
+"자리": {
+"END_RECORD.store_publish.path": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.store_publish.path": [
+1,
+"start_match 12 run_a_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"launcher 의 용량 확인에 오류가 있는가": {
+"자리": {
+"META.check4.errors": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.check4.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.check4_ok": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 10,
+"여럿씩": 20
+},
+"승인 블록의 approval.decision": {
+"자리": {
+"HEADER.approval.approval.decision": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.approval.decision": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"승인 블록의 approval.kind": {
+"자리": {
+"HEADER.approval.approval.kind": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.approval.kind": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"승인 블록의 approval.scope": {
+"자리": {
+"HEADER.approval.approval.scope": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.approval.scope": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"승인 블록의 approval.user_text": {
+"자리": {
+"HEADER.approval.approval.user_text": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.approval.user_text": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"승인 블록의 execution_request.path": {
+"자리": {
+"HEADER.approval.approval.execution_request.path": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.approval.execution_request.path": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"승인 블록의 execution_request.sha256": {
+"자리": {
+"HEADER.approval.approval.execution_request.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.approval.execution_request.sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0
+},
+"승인 블록의 approval_scope": {
+"자리": {
+"HEADER.approval.binding.approval_scope": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.approval_scope": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.approval_scope": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"승인 블록의 paths.data": {
+"자리": {
+"HEADER.approval.binding.paths.data": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.paths.data": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.paths.data": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.paths.data": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"승인 블록의 paths.evidence": {
+"자리": {
+"HEADER.approval.binding.paths.evidence": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.paths.evidence": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.paths.evidence": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.paths.evidence": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"승인 블록의 paths.work": {
+"자리": {
+"HEADER.approval.binding.paths.work": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.paths.work": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.paths.work": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.paths.work": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"승인 블록의 sources_a.path": {
+"자리": {
+"HEADER.approval.binding.sources_a.path": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.sources_a.path": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.sources_a.path": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.sources_a.path": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"승인 블록의 sources_a.sha256": {
+"자리": {
+"HEADER.approval.binding.sources_a.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.sources_a.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.sources_a.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.sources_a.sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"승인 블록의 sources_a_frame.path": {
+"자리": {
+"HEADER.approval.binding.sources_a_frame.path": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.sources_a_frame.path": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.sources_a_frame.path": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.sources_a_frame.path": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"승인 블록의 sources_a_frame.sha256": {
+"자리": {
+"HEADER.approval.binding.sources_a_frame.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.sources_a_frame.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.sources_a_frame.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.sources_a_frame.sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+},
+"승인 블록의 ledger_sha256": {
+"자리": {
+"HEADER.approval.ledger_sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"IDENTITY.ledger_sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.ledger_sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"승인 블록의 request_sha256": {
+"자리": {
+"HEADER.approval.request_sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"IDENTITY.request_sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.request_sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"승인 블록의 section_sha256": {
+"자리": {
+"HEADER.approval.section_sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"IDENTITY.section_sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.section_sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"첫 셀의 끝점의 첫 전압": {
+"자리": {
+"HEADER.gates.<번호>.V_first": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.gates.<번호>.dev_first": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.p0_binding.rows[].V_first": [
+1,
+"start_match 12 header_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"첫 셀의 끝점의 마지막 전압": {
+"자리": {
+"HEADER.gates.<번호>.V_last": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.gates.<번호>.dev_last": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.p0_binding.rows[].V_last": [
+1,
+"start_match 12 header_copy"
+]
+},
+"하나씩": 6,
+"여럿씩": 0
+},
+"launcher 가 시간 초과로 적었는가 (자식은 스스로 끝남)": {
+"자리": {
+"META.child.timed_out": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.timeout_false": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 6
+}
+},
+"고정한 사실": {
+"봉인 MANIFEST 의 sha256": {
+"자리": {
+"STORE_A.options.seal_manifest_sha256": [
+1,
+"options_binding 3 meta"
+],
+"HEADER.approval.binding.inputs.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 approval_copy"
+],
+"HEADER.argv[]": [
+1,
+"options_binding 4 seal_copy"
+],
+"HEADER.arrays.c6_manifest_sha256": [
+1,
+"options_binding 4 seal_copy"
+],
+"HEADER.consumed_binding.inputs.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 approval_copy"
+],
+"HEADER.identity.manifest_sha256_actual": [
+1,
+"options_binding 4 identity"
+],
+"HEADER.identity.manifest_sha256_expected": [
+1,
+"options_binding 4 identity"
+],
+"HEADER.identity.record.seal_manifest_sha256": [
+1,
+"options_binding 4 seal_copy"
+],
+"HEADER.inputs_start.<파일>.expected.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 identity_copy"
+],
+"HEADER.inputs_start.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 identity_copy"
+],
+"HEADER.options.seal_manifest_sha256": [
+1,
+"options_binding 3 meta"
+],
+"IDENTITY.end.<파일>.expected.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.expected.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 identity_copy"
+],
+"IDENTITY.start.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 approval_copy"
+],
+"END_RECORD.options.seal_manifest_sha256": [
+1,
+"options_binding 3 meta"
+],
+"META.argv[]": [
+1,
+"options_binding 4 seal_copy"
+],
+"PRECHECK.approval.binding.inputs.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 approval_copy"
+],
+"PRECHECK.consumed.inputs.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 approval_copy"
+],
+"PRECHECK.inputs.<파일>.sha256": [
+1,
+"options_binding 4 seal_copy + start_match 12 approval_copy"
+],
+"PRECHECK.seal_lock.manifest_sha256": [
+1,
+"options_binding 4 seal_copy"
+]
+},
+"하나씩": 21,
+"여럿씩": 102,
+"모두 함께": "options_binding 3 meta"
+},
+"옵션 표의 sha256": {
+"자리": {
+"STORE_A.options.sealed_sha256": [
+1,
+"options_binding 3 meta"
+],
+"HEADER.options.sealed_sha256": [
+1,
+"options_binding 3 meta"
+],
+"END_RECORD.options.sealed_sha256": [
+1,
+"options_binding 3 meta"
+]
+},
+"하나씩": 3,
+"여럿씩": 3,
+"모두 함께": "options_binding 3 meta"
+},
+"배열 MANIFEST 의 sha256": {
+"자리": {
+"HEADER.approval.binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.arrays.manifest_sha256": [
+1,
+"start_match 12 arrays_copy"
+],
+"HEADER.consumed_binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.inputs_start.<파일>.expected.sha256": [
+1,
+"start_match 12 arrays_copy"
+],
+"HEADER.inputs_start.<파일>.sha256": [
+1,
+"start_match 12 arrays_copy"
+],
+"IDENTITY.end.<파일>.expected.sha256": [
+1,
+"start_match 12 arrays_copy"
+],
+"IDENTITY.end.<파일>.sha256": [
+1,
+"start_match 12 arrays_copy"
+],
+"IDENTITY.start.<파일>.expected.sha256": [
+1,
+"start_match 12 arrays_copy"
+],
+"IDENTITY.start.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.inputs.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 12,
+"여럿씩": 32,
+"모두 함께": "start_match 12 arrays_copy"
+},
+"옵션의 세대": {
+"자리": {
+"STORE_A.options.generation": [
+1,
+"options_binding 3 meta"
+],
+"HEADER.identity.options_generation": [
+1,
+"options_binding 4 identity"
+],
+"HEADER.options.generation": [
+1,
+"options_binding 3 meta"
+],
+"END_RECORD.options.generation": [
+1,
+"options_binding 3 meta"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "options_binding 3 meta"
+},
+"initial_tr_radius 의 값": {
+"자리": {
+"STORE_A.options.passed.<옵션>": [
+1,
+"options_binding 3 meta"
+],
+"STORE_A.phase_a.<unit>[].options_received.<옵션>": [
+1029,
+"options_binding 6 row_options + start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].structural_partial.options_received.<옵션>": [
+1,
+"options_binding 6 partial_options + start_match 5 rows_copy"
+],
+"ROWS_A.rows[].options_received.<옵션>": [
+1029,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].structural_partial.options_received.<옵션>": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].structural[].partial.options_received.<옵션>": [
+1,
+"start_match 7 pair"
+],
+"HEADER.options.passed.<옵션>": [
+1,
+"options_binding 3 meta"
+],
+"END_RECORD.options.passed.<옵션>": [
+1,
+"options_binding 3 meta"
+]
+},
+"하나씩": 14,
+"여럿씩": 53,
+"모두 함께": "options_binding 3 meta"
+},
+"나머지 옵션 여섯의 값": {
+"자리": {
+"STORE_A.options.passed.<옵션>": [
+6,
+"options_binding 3 meta"
+],
+"STORE_A.phase_a.<unit>[].options_received.<옵션>": [
+6174,
+"options_binding 6 row_options + start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].structural_partial.options_received.<옵션>": [
+6,
+"options_binding 6 partial_options + start_match 5 rows_copy"
+],
+"ROWS_A.rows[].options_received.<옵션>": [
+6174,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].structural_partial.options_received.<옵션>": [
+6,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].structural[].partial.options_received.<옵션>": [
+6,
+"start_match 7 pair"
+],
+"HEADER.options.passed.<옵션>": [
+6,
+"options_binding 3 meta"
+],
+"END_RECORD.options.passed.<옵션>": [
+6,
+"options_binding 3 meta"
+]
+},
+"하나씩": 32,
+"여럿씩": 121,
+"모두 함께": "options_binding 3 meta"
+},
+"maxfev": {
+"자리": {
+"STORE_A.options.passed.<옵션>": [
+1,
+"options_binding 3 meta"
+],
+"STORE_A.phase_a.<unit>[].options_received.<옵션>": [
+1029,
+"options_binding 6 row_options + start_match 5 rows_copy"
+],
+"ROWS_A.rows[].options_received.<옵션>": [
+1029,
+"start_match 5 rows_copy"
+],
+"HEADER.maxfev": [
+1,
+"options_binding 3 maxfev"
+],
+"HEADER.options.passed.<옵션>": [
+1,
+"options_binding 3 meta"
+],
+"HEADER.options.maxfev": [
+1,
+"options_binding 3 maxfev"
+],
+"RULE_A.rules[].params.maxfev": [
+3,
+"options_binding 3 maxfev"
+],
+"RULE_A.waves[].stop_rule.params.maxfev": [
+3,
+"options_binding 3 maxfev",
+"options_binding 3 maxfev + start_match 9 rule_record"
+],
+"END_RECORD.options.passed.<옵션>": [
+1,
+"options_binding 3 meta"
+],
+"STORE_A.not_run.<unit>.reason": [
+1,
+"start_match 10 not_run_text"
+],
+"STORE_A.phase_a.<unit>[].interrupt_reason": [
+123,
+"start_match 4 row_reason"
+],
+"STORE_A.events[].reason": [
+1,
+"start_match 10 store_copy"
+],
+"ROWS_A.rows[].interrupt_reason": [
+123,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].global_stop": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.not_run.<unit>.reason": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.global_stops[]": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.rules[].stop": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.stop": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].global_stop_supervise": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops[]": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.reason": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+]
+},
+"하나씩": 44,
+"여럿씩": 88,
+"모두 함께": "options_binding 3 meta + start_match 9 rule_record"
+},
+"완료 작업의 x0": {
+"자리": {
+"STORE_A.phase_a.<unit>[].x0[]": [
+1,
+"start_match 5 row_identity"
+],
+"ROWS_A.rows[].x0[]": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].task_run_x0.<번호>[][]": [
+1,
+"start_match 4 line_plan"
+]
+},
+"하나씩": 3,
+"여럿씩": 3,
+"모두 함께": "start_match 4 line_plan"
+},
+"완료 작업의 run 번호": {
+"자리": {
+"STORE_A.phase_a.<unit>[].run_id": [
+1,
+"start_match 5 row_identity"
+],
+"ROWS_A.rows[].run_id": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].task_run_x0.<번호>[]": [
+1,
+"start_match 4 line_plan"
+]
+},
+"하나씩": 3,
+"여럿씩": 3,
+"모두 함께": "start_match 4 line_plan"
+},
+"완료 작업의 작업자": {
+"자리": {
+"STORE_A.phase_a.<unit>[].worker": [
+1,
+"start_match 5 row_identity"
+],
+"ROWS_A.rows[].worker": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].worker_assignment.<번호>": [
+1,
+"start_match 4 line_plan"
+]
+},
+"하나씩": 3,
+"여럿씩": 3,
+"모두 함께": "start_match 4 line_plan"
+},
+"완료 작업의 예측 시작점과 첫 평가점": {
+"자리": {
+"STORE_A.phase_a.<unit>[].x_base[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_base[]": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].x_first[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].x_first[]": [
+1,
+"start_match 5 rows_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 6 start_value"
+},
+"부분 기록 작업의 x0": {
+"자리": {
+"STORE_A.phase_a.<unit>[].structural_partial.x0[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].structural_partial.x0[]": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].structural[].partial.x0[]": [
+1,
+"start_match 7 pair"
+],
+"SUPERVISOR_A[].task_run_x0.<번호>[][]": [
+1,
+"start_match 4 line_plan"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 4 line_plan"
+},
+"부분 기록 작업의 예측 시작점과 첫 평가점": {
+"자리": {
+"STORE_A.phase_a.<unit>[].structural_partial.x_base[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].structural_partial.x_base[]": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].structural[].partial.x_base[]": [
+1,
+"start_match 7 pair"
+],
+"STORE_A.phase_a.<unit>[].structural_partial.x_first[]": [
+1,
+"start_match 5 rows_copy"
+],
+"ROWS_A.rows[].structural_partial.x_first[]": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].structural[].partial.x_first[]": [
+1,
+"start_match 7 pair"
+]
+},
+"하나씩": 6,
+"여럿씩": 56,
+"모두 함께": "start_match 7 partial_start_value"
+},
+"J_Vs 의 미실행 분류": {
+"자리": {
+"STORE_A.not_run.<unit>.category": [
+1,
+"start_match 2 not_run_reason"
+],
+"COUNTS.not_run.<unit>.category": [
+1,
+"start_match 11 counts_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.category": [
+1,
+"start_match 11 experiment_copy"
+],
+"STORE_A.events[].category": [
+1,
+"start_match 10 store_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 2 not_run_reason"
+},
+"ρ 의 미실행 분류": {
+"자리": {
+"STORE_A.not_run.<unit>.category": [
+1,
+"start_match 2 not_run_reason"
+],
+"COUNTS.not_run.<unit>.category": [
+1,
+"start_match 11 counts_copy"
+],
+"END_RECORD.experiment.not_run.<unit>.category": [
+1,
+"start_match 11 experiment_copy"
+],
+"STORE_A.events[].category": [
+1,
+"start_match 10 store_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 2 not_run_reason"
+},
+"계획한 unit 의 목록": {
+"자리": {
+"STORE_A.planned_units": [
+1,
+"start_match 2 planned_units"
+],
+"HEADER.units": [
+1,
+"start_match 12 header_copy"
+],
+"COUNTS.plan_counts.phase_a.planned_units": [
+1,
+"start_match 11 counts_copy"
+]
+},
+"하나씩": 3,
+"여럿씩": 3,
+"모두 함께": "start_match 2 planned_units"
+},
+"끝점 관문의 판정": {
+"자리": {
+"HEADER.gates.<번호>.accepted": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.gates.<번호>.V_last": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.gates.<번호>.dev_last": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.p0_binding.rows[].V_last": [
+1,
+"start_match 12 header_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 12 header_copy"
+},
+"준비 마감을 넘겼는가": {
+"자리": {
+"OPERATION.prep_exceeded": [
+1,
+"start_match 12 prep_time"
+],
+"END_RECORD.prep_exceeded": [
+1,
+"start_match 2 waves_zero"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 2 waves_zero"
+},
+"메모리 상한": {
+"자리": {
+"SUPERVISOR_A[].limits.rss": [
+3,
+"start_match 9 line_limits"
+],
+"HEADER.approval.binding.limits_a.rss": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.limits_a.rss": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.limits_a.rss": [
+1,
+"start_match 9 line_limits"
+],
+"RESOURCES.limits_a.rss": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.limits_a.rss": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.limits_a.rss": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 9,
+"여럿씩": 28,
+"모두 함께": "start_match 9 line_limits"
+},
+"측정 시간": {
+"자리": {
+"HEADER.approval.binding.times_s.measure": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.times_s.measure": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.times_s.measure": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.times_s.measure": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.times_s.measure": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 5,
+"여럿씩": 25,
+"모두 함께": "start_match 9 line_limits"
+},
+"사전 대조가 통과했는가": {
+"자리": {
+"PRECHECK.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"PRECHECK.problems": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.precheck_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.precheck_problems": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.precheck_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 7,
+"여럿씩": 66,
+"모두 함께": "start_match 12 launcher_copy"
+},
+"STORE_A 의 게시가 성공했는가": {
+"자리": {
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.records_before_end.files.STORE_A.json": [
+1,
+"options_binding 1 record_files + start_match 1 record_files"
+],
+"END_RECORD.records_before_end.names": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.records_before_end.file_set_ok": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.store_publish.bytes": [
+1,
+"start_match 12 unreadable"
+],
+"END_RECORD.store_publish.error": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.store_publish.ok": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.store_publish.sha256": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.file_set_ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.files.STORE_A.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.names": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.store_publish.bytes": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.store_publish.error": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.store_publish.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.store_publish.sha256": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 38,
+"여럿씩": 102,
+"모두 함께": "options_binding 1 record_files + start_match 1 record_files"
+},
+"끝에서 입력을 다시 읽었는가": {
+"자리": {
+"IDENTITY.changed": [
+1,
+"start_match 12 identity_copy"
+],
+"IDENTITY.end.<파일>": [
+20,
+"options_binding 4 unreadable + start_match 12 identity_copy",
+"start_match 12 identity_copy",
+"start_match 12 unreadable"
+],
+"IDENTITY.rehash_error": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.pre.ok": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.pre.problems": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 47,
+"여럿씩": 110,
+"모두 함께": "options_binding 4 unreadable + start_match 12 unreadable"
+},
+"끝에서 옵션을 다시 읽었는가": {
+"자리": {
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.pre.ok": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.pre.problems": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"END_RECORD.options": [
+1,
+"options_binding 3 meta"
+],
+"END_RECORD.options_error": [
+1,
+"options_binding 3 options_error"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 27,
+"여럿씩": 80,
+"모두 함께": "options_binding 3 meta"
+},
+"필수 증거 (P2) 의 실패가 적혔는가": {
+"자리": {
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].post_checks": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.plan_counts.phase_a.global_stops": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].n_post_checks": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.post_checks": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 44,
+"여럿씩": 118,
+"모두 함께": "start_match 9 post_items"
+},
+"행 신원 (P3) 의 실패가 적혔는가": {
+"자리": {
+"STORE_A.events": [
+1,
+"start_match 10 store_copy"
+],
+"STORE_A.seq": [
+1,
+"start_match 10 store_copy"
+],
+"SUPERVISOR_A[].global_stop_returned": [
+1,
+"start_match 2 stop"
+],
+"SUPERVISOR_A[].post_checks": [
+1,
+"start_match 2 stop"
+],
+"COUNTS.plan_counts.phase_a.global_stops": [
+1,
+"start_match 11 counts_copy"
+],
+"RULE_A.post_checks": [
+1,
+"start_match 9 rule_copy"
+],
+"OPERATION.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.waves[].global_stop_returned": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].n_post_checks": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.persistent_stop": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.global_stops": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.persistent_stop": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.post_checks": [
+1,
+"start_match 11 experiment_copy"
+],
+"END_RECORD.experiment.stage_a.stop": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.persistent_stop": [
+1,
+"start_match 2 stop"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 44,
+"여럿씩": 118,
+"모두 함께": "start_match 9 post_items"
+},
+"감시 호출이 예외로 끝났는가": {
+"자리": {
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.supervise_errors": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.supervise_errors": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 29,
+"여럿씩": 94,
+"모두 함께": "start_match 12 runner_copy"
+},
+"감시 줄 쓰기가 실패했는가": {
+"자리": {
+"OPERATION.waves[].line_ok": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.waves[].line_error": [
+1,
+"start_match 9 operation_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.line_errors": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.line_errors": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 31,
+"여럿씩": 97,
+"모두 함께": "start_match 9 operation_copy"
+},
+"단계가 예외로 끝났는가": {
+"자리": {
+"OPERATION.stage_a.error": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"OPERATION.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"OPERATION.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.experiment.stage_a.error": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.experiment.stage_a.result": [
+1,
+"start_match 10 stage_copy"
+],
+"END_RECORD.handoff.units": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.handoff.excluded.<unit>": [
+10,
+"start_match 8 handoff_list"
+],
+"END_RECORD.runner.ok": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.runner.problems": [
+1,
+"start_match 12 runner_copy"
+],
+"END_RECORD.validity.valid": [
+1,
+"start_match 8 handoff_list"
+],
+"END_RECORD.validity.reasons": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 31,
+"여럿씩": 99,
+"모두 함께": "start_match 10 stage_copy"
+},
+"끝 기록을 쓴 뒤에 잰 산출 용량이 상한 안인가": {
+"자리": {
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.limit_violations": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.output_bytes_after": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.problems": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.state": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.record_state": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 27,
+"여럿씩": 58,
+"모두 함께": "start_match 12 run_a_copy"
+},
+"자식이 신호로 끝났는가 (launcher 의 종료 코드)": {
+"자리": {
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 12 launcher_copy"
+},
+"wave 의 번호": {
+"자리": {
+"SUPERVISOR_A[].wave": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].wave": [
+1,
+"start_match 9 operation_copy"
+],
+"RESOURCES.waves[].wave": [
+1,
+"start_match 9 resources_copy"
+],
+"RULE_A.waves[].wave": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_copy"
+],
+"RULE_A.waves[].stop_rule.params.wave_id": [
+1,
+"options_binding 3 rule_wave"
+],
+"RULE_A.rules[].params.wave_id": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 6,
+"여럿씩": 56,
+"모두 함께": "options_binding 3 rule_wave + start_match 4 line_plan"
+},
+"wave 의 작업 수": {
+"자리": {
+"SUPERVISOR_A[].n_tasks": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].n_tasks": [
+1,
+"start_match 9 operation_copy"
+],
+"RULE_A.waves[].stop_rule.params.n_tasks": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"RULE_A.rules[].params.n_tasks": [
+1,
+"options_binding 3 rule_wave"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 4 line_plan"
+},
+"wave 의 첫 unit": {
+"자리": {
+"SUPERVISOR_A[].first_unit": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].first_unit": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 4 line_plan"
+},
+"wave 의 작업 번호의 범위": {
+"자리": {
+"SUPERVISOR_A[].task_ids": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].task_ids": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 4 line_plan"
+},
+"wave 의 작업마다의 unit": {
+"자리": {
+"SUPERVISOR_A[].task_unit.<번호>": [
+1,
+"start_match 4 line_plan"
+]
+},
+"하나씩": 0,
+"여럿씩": 0,
+"모두 함께": "start_match 4 line_plan"
+},
+"부르지 않은 wave 의 번호": {
+"자리": {
+"SUPERVISOR_A[].wave": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].wave": [
+1,
+"start_match 9 operation_copy"
+],
+"RESOURCES.waves[].wave": [
+1,
+"start_match 9 resources_copy"
+],
+"RULE_A.waves[].wave": [
+1,
+"options_binding 3 rule_wave + start_match 9 rule_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "options_binding 3 rule_wave + start_match 4 line_plan"
+},
+"부르지 않은 wave 의 작업 수": {
+"자리": {
+"SUPERVISOR_A[].n_tasks": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].n_tasks": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 4 line_plan"
+},
+"부르지 않은 wave 의 첫 unit": {
+"자리": {
+"SUPERVISOR_A[].first_unit": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].first_unit": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 4 line_plan"
+},
+"부르지 않은 wave 의 작업 번호의 범위": {
+"자리": {
+"SUPERVISOR_A[].task_ids": [
+1,
+"start_match 4 line_plan"
+],
+"OPERATION.waves[].task_ids": [
+1,
+"start_match 9 operation_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 4 line_plan"
+},
+"부르지 않은 wave 의 작업마다의 unit": {
+"자리": {
+"SUPERVISOR_A[].task_unit.<번호>": [
+1,
+"start_match 4 line_plan"
+]
+},
+"하나씩": 0,
+"여럿씩": 0,
+"모두 함께": "start_match 4 line_plan"
+},
+"완료 작업의 unit": {
+"자리": {
+"STORE_A.phase_a.<unit>[].unit": [
+1,
+"start_match 5 row_identity"
+],
+"ROWS_A.rows[].unit": [
+1,
+"start_match 5 rows_copy"
+],
+"SUPERVISOR_A[].task_unit.<번호>": [
+1,
+"start_match 4 line_plan"
+]
+},
+"하나씩": 3,
+"여럿씩": 3,
+"모두 함께": "start_match 4 line_plan"
+},
+"완료 작업의 나머지 신원 (목적 · 영역 · 셀 · seed)": {
+"자리": {
+"STORE_A.phase_a.<unit>[].objective": [
+1,
+"start_match 2 unreadable"
+],
+"ROWS_A.rows[].objective": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].region": [
+1,
+"start_match 5 row_identity"
+],
+"ROWS_A.rows[].region": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].row": [
+1,
+"start_match 5 row_identity"
+],
+"ROWS_A.rows[].row": [
+1,
+"start_match 5 rows_copy"
+],
+"STORE_A.phase_a.<unit>[].seed": [
+1,
+"start_match 5 row_identity"
+],
+"ROWS_A.rows[].seed": [
+1,
+"start_match 5 rows_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 37,
+"모두 함께": "start_match 2 unreadable"
+},
+"나머지 한도 · 시간 · 작업자 수 · 감시 간격": {
+"자리": {
+"SUPERVISOR_A[].limits.grace": [
+4,
+"start_match 9 line_limits"
+],
+"HEADER.approval.binding.limits_a.grace": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.limits_a.grace": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.limits_a.grace": [
+1,
+"start_match 9 line_limits"
+],
+"RESOURCES.limits_a.grace": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.limits_a.grace": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.limits_a.grace": [
+1,
+"start_match 12 approval_copy"
+],
+"SUPERVISOR_A[].limits.rss_gap": [
+4,
+"start_match 9 line_limits"
+],
+"HEADER.approval.binding.limits_a.rss_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.limits_a.rss_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.limits_a.rss_gap": [
+1,
+"start_match 9 line_limits"
+],
+"RESOURCES.limits_a.rss_gap": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.limits_a.rss_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.limits_a.rss_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"SUPERVISOR_A[].limits.disk_free": [
+4,
+"start_match 9 line_limits"
+],
+"HEADER.approval.binding.limits_a.disk_free": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.limits_a.disk_free": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.limits_a.disk_free": [
+1,
+"start_match 9 line_limits"
+],
+"RESOURCES.limits_a.disk_free": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.limits_a.disk_free": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.limits_a.disk_free": [
+1,
+"start_match 12 approval_copy"
+],
+"SUPERVISOR_A[].limits.disk_gap": [
+4,
+"start_match 9 line_limits"
+],
+"HEADER.approval.binding.limits_a.disk_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.limits_a.disk_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.limits_a.disk_gap": [
+1,
+"start_match 9 line_limits"
+],
+"RESOURCES.limits_a.disk_gap": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.limits_a.disk_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.limits_a.disk_gap": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.times_s.prep": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.times_s.prep": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.times_s.prep": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.times_s.prep": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.times_s.prep": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.times_s.clean": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.times_s.clean": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.times_s.clean": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.times_s.clean": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.times_s.clean": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.times_s.record": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.times_s.record": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.times_s.record": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.times_s.record": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.times_s.record": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.times_s.remaining_min": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.times_s.remaining_min": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.times_s.remaining_min": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.times_s.remaining_min": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.times_s.remaining_min": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.times_s.unit": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.times_s.unit": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.times_s.unit": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.times_s.unit": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.times_s.unit": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.times_s.child_wait": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.times_s.child_wait": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.times_s.child_wait": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.times_s.child_wait": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.times_s.child_wait": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.n_workers": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.n_workers": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.n_workers": [
+1,
+"start_match 9 line_limits"
+],
+"RULE_A.rules[].params.n_workers": [
+4,
+"options_binding 3 rule_wave"
+],
+"RULE_A.waves[].stop_rule.params.n_workers": [
+4,
+"options_binding 3 rule_wave + start_match 9 rule_record"
+],
+"PRECHECK.approval.binding.n_workers": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.n_workers": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.tick_s": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.tick_s": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.tick_s": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.tick_s": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.tick_s": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.approval.binding.disk_every_s": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.disk_every_s": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.disk_every_s": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.approval.binding.disk_every_s": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.disk_every_s": [
+1,
+"start_match 12 approval_copy"
+]
+},
+"하나씩": 93,
+"여럿씩": 161,
+"모두 함께": "start_match 9 line_limits"
+},
+"산출 용량의 상한": {
+"자리": {
+"SUPERVISOR_A[].limits.disk_new": [
+4,
+"start_match 9 line_limits"
+],
+"HEADER.approval.binding.limits_a.disk_new": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.consumed_binding.limits_a.disk_new": [
+1,
+"start_match 12 approval_copy"
+],
+"HEADER.limits_a.disk_new": [
+1,
+"start_match 9 line_limits"
+],
+"RESOURCES.limits_a.disk_new": [
+1,
+"start_match 9 line_limits"
+],
+"PRECHECK.approval.binding.limits_a.disk_new": [
+1,
+"start_match 12 approval_copy"
+],
+"PRECHECK.consumed.limits_a.disk_new": [
+1,
+"start_match 12 approval_copy"
+],
+"META.check4.limit": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 11,
+"여럿씩": 48,
+"모두 함께": "start_match 9 line_limits"
+},
+"기록 파일의 sha256": {
+"자리": {
+"END_RECORD.records_before_end.files.STORE_A.json": [
+1,
+"options_binding 1 record_files + start_match 1 record_files"
+],
+"END_RECORD.store_publish.sha256": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.record.files.STORE_A.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.store_publish.sha256": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.HEADER.json": [
+1,
+"options_binding 1 record_files + start_match 1 record_files"
+],
+"RUN_A.record.files.HEADER.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.IDENTITY.json": [
+1,
+"options_binding 1 record_files + start_match 1 record_files"
+],
+"RUN_A.record.files.IDENTITY.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.ROWS_A.json": [
+1,
+"start_match 1 record_files"
+],
+"RUN_A.record.files.ROWS_A.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.COUNTS.json": [
+1,
+"start_match 1 record_files"
+],
+"RUN_A.record.files.COUNTS.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.ROW_INTEGRITY_A.json": [
+1,
+"start_match 1 record_files"
+],
+"RUN_A.record.files.ROW_INTEGRITY_A.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.WARNINGS.json": [
+1,
+"start_match 1 record_files"
+],
+"RUN_A.record.files.WARNINGS.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.RULE_A.json": [
+1,
+"options_binding 1 record_files + start_match 1 record_files"
+],
+"RUN_A.record.files.RULE_A.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.RESOURCES.json": [
+1,
+"start_match 1 record_files"
+],
+"RUN_A.record.files.RESOURCES.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"END_RECORD.records_before_end.files.OPERATION.json": [
+1,
+"start_match 1 record_files"
+],
+"RUN_A.record.files.OPERATION.json": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.files.END_RECORD.json": [
+1,
+"start_match 1 record_files"
+]
+},
+"하나씩": 23,
+"여럿씩": 69,
+"모두 함께": "options_binding 1 record_files + start_match 1 record_files"
+},
+"게시한 파일의 크기": {
+"자리": {
+"END_RECORD.store_publish.bytes": [
+1,
+"start_match 12 valid_pieces"
+],
+"RUN_A.store_publish.bytes": [
+1,
+"start_match 12 run_a_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 12 valid_pieces"
+},
+"기록의 판 (schema)": {
+"자리": {
+"STORE_A.schema": [
+1,
+"options_binding 5 schema"
+],
+"END_RECORD.schema": [
+1,
+"options_binding 5 schema"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "options_binding 5 schema"
+},
+"봉인의 대조가 통과했는가": {
+"자리": {
+"HEADER.identity.ok": [
+1,
+"options_binding 4 identity"
+],
+"HEADER.identity.problems": [
+1,
+"options_binding 4 identity"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "options_binding 4 identity"
+},
+"배열 네 파일이 봉인과 같은가": {
+"자리": {
+"HEADER.arrays.c6_direct_match.<파일>": [
+4,
+"start_match 12 arrays_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 12 arrays_copy"
+},
+"시작할 때 입력이 기대값과 같은가": {
+"자리": {
+"IDENTITY.start.<파일>.sha256": [
+1,
+"start_match 12 approval_copy"
+],
+"IDENTITY.start.<파일>.ok": [
+1,
+"start_match 12 identity_copy"
+],
+"HEADER.inputs_start.<파일>.sha256": [
+1,
+"start_match 12 identity_copy"
+],
+"HEADER.inputs_start.<파일>.ok": [
+1,
+"start_match 12 identity_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 12 approval_copy"
+},
+"자료 파일을 launcher 와 실행기가 모두 확인했는가": {
+"자리": {
+"IDENTITY.start.<파일>.ok": [
+1,
+"start_match 12 identity_copy"
+],
+"HEADER.inputs_start.<파일>.ok": [
+1,
+"start_match 12 identity_copy"
+],
+"PRECHECK.data.<파일>.ok": [
+1,
+"start_match 12 identity_copy"
+],
+"META.postcheck.data.<파일>.ok": [
+1,
+"start_match 12 identity_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 12 identity_copy"
+},
+"끝점 관문의 기준과 행 번호": {
+"자리": {
+"HEADER.gates.<번호>.c_a": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.gates.<번호>.c_b": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.gates.<번호>.nu": [
+1,
+"start_match 12 header_copy"
+],
+"HEADER.p0_binding.rows[].row": [
+1,
+"start_match 12 header_copy"
+]
+},
+"하나씩": 4,
+"여럿씩": 10,
+"모두 함께": "start_match 12 header_copy"
+},
+"셈의 나머지 칸 (빠진 unit · 작업 · 행)": {
+"자리": {
+"COUNTS.identities.units": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.identities.runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.row_count_mismatch": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unaccounted_runs": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unaccounted_units": [
+1,
+"start_match 11 counts_copy"
+],
+"COUNTS.plan_counts.phase_a.unit_classes.미완 (기타)": [
+1,
+"start_match 11 counts_copy"
+],
+"END_RECORD.counts_for_validity.row_count_mismatch": [
+1,
+"start_match 11 counts_copy"
+],
+"END_RECORD.experiment.unit_classes.미완 (기타)": [
+1,
+"start_match 11 experiment_copy"
+]
+},
+"하나씩": 8,
+"여럿씩": 70,
+"모두 함께": "start_match 11 counts_copy"
+},
+"경고 집계의 나머지 칸": {
+"자리": {
+"WARNINGS.distinct_truncated_keys.label": [
+1,
+"start_match 11 warnings_copy"
+],
+"WARNINGS.keys_overflow": [
+1,
+"start_match 11 warnings_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 11 warnings_copy"
+},
+"자식이 멈춤으로 끝났는가 (launcher 의 stop · kind)": {
+"자리": {
+"META.child_result.stop": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.kind": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 2,
+"여럿씩": 0,
+"모두 함께": "start_match 12 launcher_copy"
+},
+"끝 기록을 기록 한도 안에 다 썼는가": {
+"자리": {
+"RUN_A.handoff.units": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.handoff.excluded.<unit>": [
+10,
+"start_match 12 run_a_copy"
+],
+"RUN_A.ok": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.final_snapshot": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.limit_violations": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.problems": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.record.state": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.valid": [
+1,
+"start_match 12 run_a_copy"
+],
+"RUN_A.validity.reasons": [
+1,
+"start_match 12 run_a_copy"
+],
+"META.child.rc": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.valid": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.reasons": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.child_result.record_state": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.handoff_allowed": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.complete": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.child_ok": [
+1,
+"start_match 12 launcher_copy"
+],
+"META.stage.terms.rc_0": [
+1,
+"start_match 12 launcher_copy"
+]
+},
+"하나씩": 27,
+"여럿씩": 58,
+"모두 함께": "start_match 12 run_a_copy"
+}
+},
+"사실에 들지 않은 칸": []
+}

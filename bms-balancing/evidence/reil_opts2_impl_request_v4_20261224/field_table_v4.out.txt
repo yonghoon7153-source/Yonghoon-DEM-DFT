@@ -1,0 +1,100 @@
+1. 칸 1673 (파일별 STORE_A 486 · ROWS_A 3 · SUPERVISOR_A 154 · HEADER 226 · IDENTITY 25 · COUNTS 42 · ROW_INTEGRITY_A 19 · WARNINGS 12 · RULE_A 113 · RESOURCES 19 · OPERATION 75 · END_RECORD 119 · RUN_A 38 · META 149 · PRECHECK 193) · 바꾼 기록 6889 = 거부 5424 + 받아들임 1465
+   셋 다 거부 1259 · 일부만 거부 76 · 보지 않음 338 — 까닭 19 가지 · 까닭 없는 칸 0
+   표는 FIELD_TABLE_v4.json · sha256 5cf6bad42896f4b26131fb194b9f837299fb3677ca75837e3507c87ec6c19be2 · 저장된 표와 같음 True
+2. 일부만 보는 칸
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].cpu: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 행이 쓴 CPU 시간
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].fun: 값 start_match 6 row_result · 형 받아들임 · 빠짐 start_match 6 row_result — 값이 같은 정수
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_NE: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 실험 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].n_out_PE: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 실험 값
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].nit: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].value: 값 start_match 2 rho_denominators / start_match 6 row_result · 형 start_match 2 rho_denominators / 받아들임 · 빠짐 start_match 2 valid_value — 값이 같은 정수
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_distinct_exact: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_n_distinct: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_n_overflow: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].warnings_n_truncated: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 분모가 된 행|phase_a.<unit>[].x[]: 값 start_match 10 store_copy / start_match 6 row_witness · 형 start_match 읽지 못함 / 받아들임 — 실험 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].cpu: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 행이 쓴 CPU 시간
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_NE: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 실험 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].n_out_PE: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 실험 값
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].nit: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_distinct_exact: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_n_distinct: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_n_overflow: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].warnings_n_truncated: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 그 밖|phase_a.<unit>[].x[]: 값 받아들임 · 형 start_match 읽지 못함 / 받아들임 — 실험 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].components.J_V: 값 start_match 2 rho_value · 형 받아들임 / start_match 2 valid_value · 빠짐 start_match 읽지 못함 — 값이 같은 정수
+   STORE_A|완료 · ρ|phase_a.<unit>[].components.J_D: 값 start_match 2 rho_value · 형 받아들임 / start_match 2 valid_value · 빠짐 start_match 읽지 못함 — 값이 같은 정수
+   STORE_A|완료 · ρ|phase_a.<unit>[].cpu: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 행이 쓴 CPU 시간
+   STORE_A|완료 · ρ|phase_a.<unit>[].fun: 값 start_match 6 row_result · 형 받아들임 / start_match 6 row_result · 빠짐 start_match 6 row_result — 값이 같은 정수
+   STORE_A|완료 · ρ|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · ρ|phase_a.<unit>[].n_out_NE: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 실험 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].n_out_PE: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 실험 값
+   STORE_A|완료 · ρ|phase_a.<unit>[].nit: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · ρ|phase_a.<unit>[].value: 값 start_match 2 rho_value · 형 받아들임 / start_match 2 valid_value · 빠짐 start_match 2 valid_value — 값이 같은 정수
+   STORE_A|완료 · ρ|phase_a.<unit>[].warnings_distinct_exact: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · ρ|phase_a.<unit>[].warnings_n_distinct: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · ρ|phase_a.<unit>[].warnings_n_overflow: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · ρ|phase_a.<unit>[].warnings_n_truncated: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · ρ|phase_a.<unit>[].x[]: 값 받아들임 / start_match 6 row_witness · 형 start_match 읽지 못함 / 받아들임 — 실험 값
+   STORE_A|중단 · 부분 기록|phase_a.<unit>[].structural_partial.n_eval: 값 받아들임 · 형 start_match 7 partial_eval_bound · 빠짐 start_match 7 partial_eval_bound — 부분 기록의 평가 수
+   STORE_A|중단 · 돌려받지 못함|phase_a.<unit>[].n_eval_observed: 값 받아들임 · 형 받아들임 · 빠짐 start_match 5 row_form — 중단 행의 관측
+   SUPERVISOR_A|부른 wave|[].deadline_rel: 값 start_match 9 line_limits · 형 받아들임 · 빠짐 start_match 4 called_line — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].exitcodes: 값 받아들임 · 형 받아들임 · 빠짐 start_match 4 called_line — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].samples.disk[].gap_since_valid: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].samples.rss[].gap_since_valid: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].t_stop: 값 받아들임 / start_match 9 stop_text · 형 받아들임 · 빠짐 start_match 4 called_line — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].worker_deadline: 값 start_match 9 stop_text / 받아들임 · 형 받아들임 · 빠짐 start_match 4 called_line — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].worker_end: 값 start_match 9 stop_text / 받아들임 · 형 start_match 읽지 못함 / 받아들임 · 빠짐 start_match 4 called_line — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].worker_end.<번호>: 값 받아들임 · 형 받아들임 · 빠짐 start_match 9 stop_text / 받아들임 — 감시의 관측
+   SUPERVISOR_A|부른 wave|[].workers: 값 받아들임 · 형 받아들임 · 빠짐 start_match 4 called_line — 감시의 관측
+   HEADER||argv: 값 받아들임 · 형 options_binding 읽지 못함 · 빠짐 options_binding 읽지 못함 — 명령줄의 나머지
+   HEADER||identity.record: 값 받아들임 · 형 options_binding 읽지 못함 · 빠짐 options_binding 읽지 못함 — 자료와 환경의 식별
+   COUNTS||plan_counts: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — 다른 단계의 셈
+   RUN_A||record.final_snapshot: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — 한도 안의 시각과 용량
+   RUN_A||record.output_bytes_after: 값 받아들임 · 형 받아들임 · 빠짐 start_match 읽지 못함 — 한도 안의 시각과 용량
+   META||argv: 값 받아들임 · 형 options_binding 읽지 못함 · 빠짐 options_binding 읽지 못함 — 명령줄의 나머지
+   META||check4: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — launcher 의 관측
+   META||check4.bytes: 값 받아들임 · 형 받아들임 · 빠짐 start_match 읽지 못함 — launcher 의 관측
+   META||check4.limit: 값 start_match 12 launcher_copy · 형 받아들임 · 빠짐 start_match 읽지 못함 — launcher 의 관측
+   META||child: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — launcher 의 관측
+   META||postcheck: 값 받아들임 · 형 start_match 읽지 못함 · 빠짐 start_match 읽지 못함 — 자료와 환경의 식별
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].cpu: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 행이 쓴 CPU 시간
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].error: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_distinct_exact: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_n_distinct: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_n_overflow: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].warnings_n_truncated: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 평가 0|phase_a.<unit>[].x_first_note: 값 받아들임 · 형 start_match 6 no_call_note · 빠짐 start_match 6 no_call_note — 관측하지 못한 까닭의 글자
+   STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.x_first_note: 값 받아들임 · 형 start_match 7 partial_no_call_note · 빠짐 start_match 7 partial_no_call_note — 관측하지 못한 까닭의 글자
+   STORE_A|중단 · 부분 기록 (평가 0)|phase_a.<unit>[].structural_partial.n_eval: 값 start_match 7 partial_first_call · 형 start_match 7 partial_eval_bound · 빠짐 받아들임 — 부분 기록의 평가 수
+   STORE_A|완료 · 오류|phase_a.<unit>[].cpu: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 행이 쓴 CPU 시간
+   STORE_A|완료 · 오류|phase_a.<unit>[].error: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 오류|phase_a.<unit>[].n_eval: 값 받아들임 · 형 start_match 4 unit_verdict · 빠짐 start_match 4 unit_verdict — 오류로 끝난 행의 평가 수
+   STORE_A|완료 · 오류|phase_a.<unit>[].n_nonfinite: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 최적화기의 보고
+   STORE_A|완료 · 오류|phase_a.<unit>[].warnings_distinct_exact: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 오류|phase_a.<unit>[].warnings_n_distinct: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 오류|phase_a.<unit>[].warnings_n_overflow: 값 받아들임 · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+   STORE_A|완료 · 오류|phase_a.<unit>[].warnings_n_truncated: 값 start_match 11 warnings_copy · 형 받아들임 · 빠짐 start_match 6 row_result — 경고의 세부
+3. 받아들이는 칸의 까닭 — (보지 않는 칸 + 일부만 보는 칸)
+   오류로 끝난 행의 평가 수 (0 + 1): 최적화기가 돌려준 수가 없어 한 곳에만 적힌 수다. 0 인지 아닌지만 쓴다 (관측과 미관측을 가른다).
+   부분 기록의 평가 수 (0 + 2): 감시가 본 하한 이상이면 받는다. 첫 통지가 실패하면 하한이 실제보다 작다.
+   관측하지 못한 까닭의 글자 (0 + 2): 비어 있지 않은 글자면 받는다. 관측했는지는 평가 수와 `x_first` 가 정한다.
+   값이 같은 정수 (0 + 6): 값과 점은 수로 견준다 (1.0 과 1 은 같다).
+   실험 값 (0 + 9): 최적화기가 돌려준 점과 외삽의 표시다. 시작점 · 옵션 · 인계를 정하지 않는다. 잔차 · 등급 · 닿은 경계는 점에서 다시 계산해 견준다 (6).
+   최적화기의 보고 (14 + 10): 반복 수 · 유한하지 않은 값의 수 · 오류의 설명이다. 오류로 끝났는지는 `termination` 과 비운 칸이 정한다 (6). [phase_a.row_integrity]
+   행이 쓴 CPU 시간 (0 + 5): 900 s 판정은 벽시계로 한다.
+   경고의 세부 (0 + 20): 집계에 들어가는 칸은 11 이 다시 센다. 여기 남은 것은 집계에 들어가지 않는다. [phase_a.warnings]
+   부분 기록의 세부 (18 + 0): 세 곳의 사본이 서로 같은지만 본다 (7 의 `pair`). 여기서는 세 곳을 함께 바꿨다.
+   중단 행의 관측 (0 + 1): 감시가 멈춘 때에 본 평가 수의 하한이다. 부분 기록이 있으면 그 평가 수와 견준다 (7).
+   감시의 관측 (6 + 9): 작업자의 번호 · 시작과 끝의 시각 · 정상 종료의 코드 · 사건을 받은 시각 · 첫 표본의 공백 · 멈춘 시각이다. 중지의 까닭이거나 중단 행이 있으면 그 칸을 본다 (9). [phase_a.cleanup]
+   설명 글과 자리 (39 + 0): 글 · 경로 · 시각의 글자 · 이름이다.
+   다른 단계의 셈 (6 + 1): Phase B 의 칸이다. 이 단계에서는 비어 있다. [phase_a.counts]
+   명령줄의 나머지 (2 + 2): 봉인의 sha256 은 옵션 항목 4 가 본다. 나머지 인자는 현행 항목이 바깥 실행기의 기록에서 본다. [outer.start_argv]
+   승인 절의 식별 (14 + 0): 원본 (원장의 승인 블록 · 요청서의 결속 블록 · 소스 목록) 을 현행 항목이 직접 본다. [phase_a.approval_binding · phase_a.frame · phase_a.section_unchanged]
+   배열 폴더의 자리 (4 + 0): 배열 파일의 sha256 은 시작 · 끝 · 기대값을 모두 견준다 (12).
+   자료와 환경의 식별 (178 + 2): 실험 자료 · 패키지 · 파이썬의 기록이다. 시작점 · 옵션과 무관하다. launcher 가 실행 전후에 견주고 그 결과를 12 와 현행 항목이 본다. [meta.postcheck · phase_a.frame · meta.launcher]
+   launcher 의 관측 (57 + 4): 자식 프로세스의 시각 · 정리 · 용량 · 저장소의 상태다. 이 가운데 인계를 막는 것은 현행 항목이 하나씩 본다. [meta.child_started · meta.child_group_empty · meta.child_deadline · meta.child_errors · meta.errors · phase_a.check4]
+   한도 안의 시각과 용량 (0 + 2): 마지막 쓰기의 시각과 산출 용량이 한도 안이면 받는다. 넘으면 `state` 와 맞지 않는다 (12).

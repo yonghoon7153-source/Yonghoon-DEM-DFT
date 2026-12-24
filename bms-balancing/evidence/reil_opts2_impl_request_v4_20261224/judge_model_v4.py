@@ -1,0 +1,2293 @@
+"""2b 구현 요청서 v4 의 계산 근거 1 — 판정기 규칙의 모형. 구현이 아니다 (판정기 v4 와 시험은 아직 없다).
+
+요청서 v4 §4-7 의 두 항목 (`start_match` · `options_binding`) 을 글자대로 옮긴 작은 판정기로 여섯을 본다.
+  A. 정상인 기록을 거부하지 않는가 (드물지만 정상인 중지, 유효하지 않지만 앞뒤가 맞는 기록까지)
+  B. 요청서의 거부 경우가 적힌 번호와 이름에서 걸리는가 · 두 창이 v2 · v3 에서 든 반례가 막히는가
+  C. 확인을 하나씩 뺀 판정기를 이 경우들이 알아채는가 (칸 표와 사본 표까지 더한 결과는 field_table_v4.py)
+  D. 77 unit 전체 크기의 합성 기록 셋 · 줄인 unit 표가 가리는 '틀린 판정기' 를 이 셋이 알아채는가
+  E. 짓는 함수가 실제 기록과 같은가 — 2026-12-08 실행의 행과 감시 줄만 넣고 나머지를 지어 열다섯 기록과 견준다
+  F. 그 기록 전체 (unit 77 · 행 7,040) 에 2b 가 더하는 칸만 계산해 채운 것도 거부하지 않는가
+
+기록의 꼴은 2026-12-08 실행 기록에서 가져오고, 값은 가짜로 채운다. 표준 라이브러리만 쓰고 커밋된 파일만 읽는다.
+venv · numpy · COBYQA · 시험 · 게이트 · 판정기 v3 를 부르지 않는다.
+usage (저장소 뿌리에서): python3 -I -B bms-balancing/evidence/reil_opts2_impl_request_v4_20261224/judge_model_v4.py"""
+import ast
+import functools
+import gc
+import hashlib
+import json
+import marshal
+import math
+import multiprocessing
+import pickle
+import re
+import struct
+from collections import Counter
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+BMS = HERE.parents[1]
+NS, ARR, V1 = BMS / "reil_c6_rebuild_20261124", BMS / "reil_c4_arrays_20261013", BMS / "evidence" / "reil_opts2_impl_request_20261223"
+RUN = BMS / "evidence" / "reil_c4a_20261208" / "run"
+
+# ================================================================ 1. 판정기에 글자로 적어 두는 것
+GEN = "cobyqa-opts-v2"
+OPT = {"disp": "False", "f_target": "-inf", "feasibility_tol": "1e-12", "final_tr_radius": "1e-06", "initial_tr_radius": "0.1", "maxfev": "2000",
+       "maxiter": "4000", "scale": "True"}
+IMPL = tuple(f"scipy/_lib/cobyqa/{n}.py" for n in ("framework", "main", "models", "problem", "settings"))
+RADIUS, MAXFEV = 0.1, 2000
+KINDS = (("J_V", "A0"), ("J_V", "A1"), ("J_V", "A2"), ("J_D", "A0"), ("rho", "A0"), ("J_Vs", "A0"), ("J_Vs", "A1"))
+UNITS = tuple(f"{o}|{r}|{row}" for row in range(11) for o, r in KINDS)
+BOX_OF = {"A0": "A0_their_box", "A1": "A1_A2_wide_box", "A2": "A1_A2_wide_box"}
+PIN = {"units": UNITS, "seal": "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473",
+       "options": "c678341e71db1818379304dbc0fde9e517643f9e4dddf97ebd48f3188478acff",
+       "arrays": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"}
+SMALL = ("J_V|A0|0", "J_V|A1|0", "J_D|A0|0", "rho|A0|0", "J_Vs|A0|0", "J_V|A0|1", "J_D|A0|1", "rho|A0|1", "J_V|A0|2", "J_D|A0|2", "rho|A0|2")
+PIN_SMALL = dict(PIN, units=SMALL)                                   # 시험은 unit 표만 열하나로 줄인다
+RECORDED = ("STORE_A.json", "HEADER.json", "IDENTITY.json", "ROWS_A.json", "COUNTS.json", "ROW_INTEGRITY_A.json", "WARNINGS.json", "RULE_A.json", "RESOURCES.json",
+            "OPERATION.json")                                           # 끝 기록이 sha256 을 적는 열 파일 (감시 줄의 파일은 이름만 적힌다)
+LIMIT_S, REMAIN_S = 900, 60.0                                           # unit 의 한도 · 이만큼도 남지 않으면 wave 를 부르지 않는다
+TIMES = {"prep": 900.0, "measure": 25800.0, "clean": 600.0, "record": 900.0, "remaining_min": 60.0, "unit": 900.0, "child_wait": 28500.0}
+LIMITS = {"grace": 20.0, "rss": 4294967296, "rss_gap": 5.0, "disk_new": 1073741824, "disk_free": 5368709120, "disk_gap": 15.0}
+CHECKS = {"P1": "정리", "P2": "필수 증거", "P3": "반환 행 신원", "P4": "최종 반환 재검증", "P5": "unit 900 s", "P6": "용량"}
+CLASSES = ("완료", "착수 뒤 중단", "미착수", "미완 (기타)")
+RULE_HEADS = {"비용 표본 형식 오류 — task ": "format", "비용 중단 — ": "cost", "unit ": "unit", "StopRule_A 내부 예외 — ": "error"}      # 비용 규칙이 낸 중지의 머리 → 그 종류
+WARN = ("warnings", "warnings_n_total", "warnings_n_distinct", "warnings_distinct_exact", "warnings_n_overflow", "warnings_n_truncated")
+UNFINISHED = {"STARTED_INTERRUPTED": ("task_id", "worker", "state", "t_start_rel", "n_eval_observed", "elapsed_s", "interrupt_reason"),
+              "NOT_STARTED": ("task_id", "worker", "state", "t_start_rel", "interrupt_reason")}
+OPERATED = {"wave", "supervise_called", "reason", "first_unit", "task_ids", "n_tasks", "t0", "t0_utc", "remaining", "global_stop_returned"}      # 감시 줄과 운영 기록에 함께 있는 칸
+LINE_KEYS = OPERATED | {"task_unit", "task_run_x0", "worker_assignment", "units", "post_checks"}
+CALLED_KEYS = {"deadline_rel", "drain_ok", "exitcodes", "global_stop", "limits", "owned_alive_after", "samples", "structural", "t_return", "t_stop", "worker_deadline",
+               "worker_end", "workers"}                                 # 부른 wave 의 줄에만 있는 칸
+RETURNED = ("x", "fun", "status", "message", "nfev", "nit", "n_out_PE", "n_out_NE")      # 최적화 오류로 끝난 행에서만 null 인 칸
+ASSESSED = ("value", "components", "reeval_error", "residuals", "feasibility_class", "active")      # 그 행에서 함께 null 인 재평가 칸
+FINISHED = {"task_id", "run_id", "unit", "objective", "region", "row", "seed", "x0", "worker", "state", "termination", "witness", "error", "options_received", "n_eval",
+            "n_nonfinite", "t_start_rel", "t_start", "t_end", "wall", "cpu", *RETURNED, *ASSESSED, *WARN, "x_base", "start_moved", "start_moved_any", "start_fixed",
+            "start_projected", "x_first", "x_first_note"}               # 완료 행의 칸 마흔여덟 (라벨만 실패한 행에는 label_error 가 하나 더 있다)
+VARS = ("m_P", "m_N", "d_P", "d_N")                                    # 점의 네 좌표의 이름 (reil_c4_h.py:55)
+MAXITER = 4000
+ENDED = {0: ("converged", "The lower bound for the trust-region radius has been reached"), 5: ("budget", "The maximum number of function evaluations has been exceeded"),
+         6: ("budget", "The maximum number of iterations has been exceeded")}      # 돌려받은 상태 → 끝난 까닭 (cobyqa/settings.py:13–21 · main.py:1451–1468) — 이 문제에서 날 수 있는 셋
+
+
+# ================================================================ 2. 계획 · 시작점의 식 · 읽기
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def canon(o):
+    """정본 글자 — 형까지 같아야 같다 (1 ≠ true · 1 ≠ 1.0 · NaN = NaN)."""
+    return json.dumps(o, ensure_ascii=False, sort_keys=True)
+
+
+def eq(a, b):
+    """정본 글자가 같은가 — marshal 바이트가 같으면 형 · 값 · 차례가 모두 같으므로 글자를 만들지 않는다 (같은 뜻이고 빠르다)."""
+    return marshal.dumps(a, 2) == marshal.dumps(b, 2) or canon(a) == canon(b)
+
+
+def same(d, k, v):
+    """그 칸이 있고 정본 글자가 같은가."""
+    return isinstance(d, dict) and k in d and eq(d[k], v)
+
+
+def npy(b):
+    n = struct.unpack("<H", b[8:10])[0]
+    assert b[:6] == b"\x93NUMPY" and ast.literal_eval(b[10:10 + n].decode("latin1")) == {"descr": "<f8", "fortran_order": False, "shape": (64, 4)}
+    v = struct.unpack("<256d", b[10 + n:])
+    return [list(v[i * 4:(i + 1) * 4]) for i in range(64)]
+
+
+def shift_one(z, r):
+    h = r / 2
+    if z <= -1 + h:
+        z = -1
+    if -1 + h < z <= -1 + r:
+        z = min(-1 + r, 1)
+    if z >= 1 - h:
+        z = 1
+    if 1 - r <= z < 1 - h:
+        z = max(1 - r, -1)
+    return z
+
+
+CACHE = {}
+
+
+def predict(x0, lo, hi):
+    """요청서 §4-3 의 식 — 예측 다섯 칸."""
+    key = (*x0, *lo, *hi)
+    if key not in CACHE:
+        n = len(x0)
+        tol = 10.0 * 2.0 ** -52 * max(float(n), 1.0) * max([1.0] + [abs(v) for v in lo + hi])
+        base, moved, fixed = [], [], []
+        for j, (v, a, b) in enumerate(zip(x0, lo, hi)):
+            if abs(a - b) < tol:
+                base.append(min(max(0.5 * (a + b), a), b))
+                moved.append(False)
+                fixed.append(j)
+                continue
+            x, f, s = min(max(v, a), b), 0.5 * (b - a), 0.5 * (b + a)
+            z0 = (x - s) / f
+            z = float(shift_one(z0, min(RADIUS, 1.0)))
+            base.append(min(max((z + 0.0) * f + s, a), b))
+            moved.append(z != z0 and not ((x == a and z == -1.0) or (x == b and z == 1.0)))
+        CACHE[key] = {"x_base": base, "start_moved": moved, "start_moved_any": any(moved), "start_fixed": fixed,
+                      "start_projected": [j for j in range(n) if not lo[j] <= x0[j] <= hi[j]]}
+    return CACHE[key]
+
+
+def npy_name(region, seed):
+    return f"sobol_{BOX_OF[region]}_seed{seed}.npy"
+
+
+PLANS = {}
+
+
+def plan(units, not_run, points):
+    """`make_plan` 의 결과를 한 번만 만든다 (모형을 빨리 돌리려는 것이다 — 규칙이 아니다)."""
+    key = (tuple(units), tuple(sorted(u for u in units if u in not_run)), id(points))
+    if key not in PLANS:
+        PLANS[key] = make_plan(units, not_run, points)
+    return PLANS[key]
+
+
+def make_plan(units, not_run, points):
+    """판정기가 스스로 만드는 계획 — 첫 wave = ρ 밖 unit 가운데 미실행이 아닌 것 (표의 순서) · 그 뒤 ρ 마다 wave 하나 · 작업 번호는 0 부터 이어서."""
+    waves = [[u for u in units if not u.startswith("rho|") and u not in not_run]] + [[u] for u in units if u.startswith("rho|") and u not in not_run]
+    out, tid = [], 0
+    for us in filter(None, waves):
+        tasks = []
+        for u in us:
+            o, r, row = u.split("|")
+            for rid in range(128):
+                seed, i = divmod(rid, 64)
+                tasks.append({"task_id": tid, "run_id": rid, "unit": u, "objective": o, "region": r, "row": int(row), "seed": seed,
+                              "x0": points[npy_name(r, seed)][i], "worker": tid % 4})
+                tid += 1
+        out.append(tasks)
+    return out
+
+
+ROW_ID = ("run_id", "unit", "objective", "region", "row", "seed", "x0", "worker")
+
+
+def best(rows):
+    """행에서 다시 구한 J0 — 증인이 valid 인 행의 `value` 가운데 최소 (기록의 summaries 를 믿지 않는다)."""
+    v = [r["value"] for r in rows if r.get("witness") == "valid"]
+    return min(v) if v else None
+
+
+# ================================================================ 3. 두 항목 (요청서 v4 §4-7) — need(이름, 자리, 맞는가). 처음 어긋난 번호와 이름이 결과다
+class Bad(Exception):
+    pass
+
+
+class Need:
+    def __init__(self, item, skip, used):
+        self.item, self.skip, self.used, self.n = item, skip, used, 1
+
+    def at(self, n):
+        self.n = n
+        return self
+
+    def __call__(self, name, where, ok):
+        key = (self.item, self.n, name, where)
+        self.used.add(key)
+        if not ok and key not in self.skip:
+            raise Bad(name, where)
+
+
+def start_match(rec, pin, need):
+    m, s, ls, end = rec["mat"], rec["STORE_A"], rec["SUPERVISOR_A"], rec["END_RECORD"]
+    rows_a, nr, pa, den, run, units = rec["ROWS_A"]["rows"], s["not_run"], s["phase_a"], s["rho_denominators"], end["runner"], list(pin["units"])
+    seen = dict.fromkeys(("checked", "observed", "unobserved", "partials", "partials_unobserved", "not_returned", "not_started"), 0)
+    # 1. 재료의 바이트
+    need.at(1)
+    need("seal_manifest", "", m["seal_sha"] == pin["seal"])
+    need("arrays_manifest", "", m["arr_sha"] == pin["arrays"])
+    need("box_file", "", m["box_sha"] == m["seal"].get("SOBOL_PHASE_A.json"))
+    in_box = {f"sobol_{k}.npy": v["npy_sha256"] for k, v in m["box"]["arrays"].items()}
+    for where, d in (("봉인 MANIFEST", m["seal"]), ("배열 MANIFEST", m["arr"]), ("상자 파일", in_box)):
+        need("npy_files", where, all(m["npy_sha"][n] == d.get(n) for n in m["npy_sha"]))
+    for n in RECORDED:
+        need("record_files", n, m["rec_sha"][n] == end["records_before_end"]["files"].get(n))
+    need("record_files", "END_RECORD.json", m["rec_sha"]["END_RECORD.json"] == rec["RUN_A"]["record"]["files"].get("END_RECORD.json"))
+    # 2. 미실행 규칙 · 중지 · ρ
+    need.at(2)
+    if end["waves"] == 0 and type(end["waves"]) is int:
+        need("waves_zero", "준비가 마감을 넘김", end["prep_exceeded"] is True)
+        need("waves_zero", "모두 비었음", not (s["planned_units"] or nr or pa or den or s["next_task_id"] or rows_a or ls or end["handoff"]["units"]))
+        need("waves_zero", "부른 수 0", eq([run[k] for k in ("calls", "supervise_calls", "supervisor_lines", "persistent_stop")], [0, 0, 0, None]))
+        copies(rec, need, [], units, [], {})
+        return dict(seen, note="볼 행 없음")
+    need("waves_zero", "wave 가 있으면 준비가 마감 안", end["prep_exceeded"] is False)
+    need("planned_units", "", s["planned_units"] == units)
+    stops = [ln["global_stop_returned"] for ln in ls]
+    need("stop", "마지막 줄에만", all(v is None for v in stops[:-1]))
+    need("stop", "끝 기록과 같음", "persistent_stop" in run and run["persistent_stop"] == (stops[-1] if stops else None))
+    for ln in ls:
+        if ln["supervise_called"] is True:
+            g, r = ln.get("global_stop", 0), ln["global_stop_returned"]
+            need("stop", "감시의 중지와 같음", g is None or r == g)
+            need("stop", "까닭이 있음", (r is None) == (g is None and ln.get("post_checks") == []))
+    need("not_run_reason", "표 밖의 이름", set(nr) <= set(units))
+    for r in (r for rs in pa.values() for r in rs):
+        if r.get("state") == "COMPLETED" and r.get("witness") == "valid":
+            c = r.get("components")
+            need("valid_value", "", num(r.get("value")) and (r.get("objective") != "rho" or num(c["J_V"]) and num(c["J_D"])))
+    ran = [u for u in units if u not in nr]
+    for u in units:
+        kind, _, row = u.split("|")
+        why = nr[u].get("category") if u in nr else None
+        if kind == "J_Vs":
+            need("not_run_reason", "J_Vs", why == "NOT_RUN:ENDPOINT_GATE")
+        elif kind != "rho":
+            need("not_run_reason", "J_V · J_D", u not in nr)
+        else:
+            pair = [pa.get(f"{d}|A0|{row}", []) for d in ("J_V", "J_D")]
+            j0 = [best(rs) for rs in pair]
+            blocked = (after_stop(u, units, nr, stops) or any([r.get("state") for r in rs] != ["COMPLETED"] * 128 for rs in pair)
+                       or any(v is None or not math.isfinite(v) or v <= 0 for v in j0))
+            if u in nr:
+                need("not_run_reason", "ρ", why == "NOT_RUN:RHO_PRECONDITION")
+                need("rho_not_run_without_cause", "", blocked)
+                continue
+            need("rho_run_without_precondition", "", not blocked)
+            need("rho_denominators", "값", same(den, u, j0))
+            for r in pa.get(u, []):
+                if r.get("state") == "COMPLETED" and r.get("witness") == "valid":
+                    c = r.get("components")
+                    need("rho_value", "", isinstance(c, dict) and r["value"] == max(c["J_V"] / j0[0], c["J_D"] / j0[1]))
+    need("rho_denominators", "이름", set(den) == {u for u in ran if u.startswith("rho|")})
+    # 3. 계획
+    need.at(3)
+    p = plan(units, nr, m["npy"])
+    need("next_task_id", "", same(s, "next_task_id", sum(map(len, p))))
+    # 4. 감시 기록
+    need.at(4)
+    need("line_count", "", len(ls) == len(p))
+    for k, (ln, tasks) in enumerate(zip(ls, p)):
+        t = {str(x["task_id"]): x for x in tasks}
+        for key, v in (("wave", k + 1), ("n_tasks", len(tasks)), ("first_unit", tasks[0]["unit"]), ("task_ids", [tasks[0]["task_id"], tasks[-1]["task_id"]]),
+                       ("task_unit", {i: x["unit"] for i, x in t.items()}), ("task_run_x0", {i: [x["run_id"], x["x0"]] for i, x in t.items()}),
+                       ("worker_assignment", {i: x["worker"] for i, x in t.items()})):
+            need("line_plan", key, same(ln, key, v))
+        us = list(dict.fromkeys(x["unit"] for x in tasks))
+        state = {u: [r.get("state") for r in pa.get(u, [])] for u in us}
+        flawed = {u: [r["task_id"] for r in pa.get(u, []) if r.get("state") == "COMPLETED" and not row_ok(r, ln["t0"])[0]] for u in us}
+        unfinished = {u for u in us if any(v != "COMPLETED" for v in state[u])}
+        called = ln["supervise_called"] is True
+        if called:
+            need("called_line", "칸의 이름", set(ln) == LINE_KEYS | CALLED_KEYS)
+            need("called_line", "구조 목록이 있음", isinstance(ln.get("structural"), list))
+            need("called_line", "까닭 칸은 null", same(ln, "reason", None))
+        else:
+            need("uncalled_line", "표지", ln["supervise_called"] is False)
+            need("uncalled_line", "까닭 = 중지", isinstance(ln.get("reason"), str) and ln["reason"] != "" and ln["reason"] == ln["global_stop_returned"])
+            need("uncalled_line", "칸의 이름", set(ln) == LINE_KEYS)
+            need("uncalled_line", "행이 모두 시작 안 함", all(v == "NOT_STARTED" for u in us for v in state[u]))
+        need("line_time", "남은 시간", ln["remaining"] == end["deadlines"]["D_meas"] - ln["t0"])
+        need("line_time", "부르는 조건", called == (ln["remaining"] > REMAIN_S))
+        need("missing_stop", "", ln["global_stop_returned"] is not None or not (unfinished or ln.get("structural")))
+        need("unit_verdict", "이름", isinstance(ln.get("units"), dict) and set(ln["units"]) == set(us))
+        for u in us:
+            v = ln["units"][u]
+            need("unit_verdict", "미완 표시", (v.get("p5") == "INCOMPLETE") == (u in unfinished))
+            need("unit_verdict", "행의 시각", u in unfinished or v["p5"] in (p5_told(pa[u], ln["t0"])[0], "UNDETERMINED"))
+            need("unit_verdict", "P4", v.get("p4_ok") is (flawed[u] == []))
+        need("post_checks", "목록", isinstance(ln["post_checks"], list))
+        need("post_checks", "P5", [(f["unit"], f["value"]["item"]) for f in ln["post_checks"] if f["check"] == "P5"]
+             == [(u, ln["units"][u]["p5"]) for u in us if ln["units"][u]["p5"] not in ("WITHIN_900", "INCOMPLETE")])
+        need("post_checks", "P4", {(f["unit"], f["task_id"]) for f in ln["post_checks"] if f["check"] == "P4"} == {(u, tid) for u in us for tid in flawed[u]})
+        why = ln["global_stop"] if called else ln["reason"]
+        need("row_reason", "", all(r.get("interrupt_reason") == why for u in us for r in pa[u] if r["state"] != "COMPLETED"))
+    times = [end["deadlines"]["t_run0"]] + [v for ln in ls for v in (ln["t0"], ln.get("t_return", ln["t0"]))] + [end["deadlines"]["t_rec0"]]
+    need("line_time", "차례", all(a <= b for a, b in zip(times, times[1:])))
+    need("call_counts", "wave 의 수", all(same(d, k, len(ls)) for d, k in ((end, "waves"), (run, "calls"), (run, "supervisor_lines"))))
+    need("call_counts", "부른 수", same(run, "supervise_calls", sum(ln["supervise_called"] is True for ln in ls)))
+    # 5. 행의 신원과 순서
+    need.at(5)
+    order, by, wave_of = [], {}, {}
+    for k, tasks in enumerate(p):
+        for x in tasks:
+            if x["unit"] not in by:
+                order.append(x["unit"])
+            by.setdefault(x["unit"], []).append(x)
+            wave_of[x["task_id"]] = k
+    need("unit_set", "", set(pa) == set(order))
+    for u in order:
+        need("task_order", "", eq([r.get("task_id") for r in pa[u]], [x["task_id"] for x in by[u]]))
+        for r, x in zip(pa[u], by[u]):
+            need("row_state", "", r.get("state") in ("COMPLETED", "STARTED_INTERRUPTED", "NOT_STARTED"))
+            need("row_form", "", r["state"] == "COMPLETED" or set(r) - {"structural_partial"} == set(UNFINISHED[r["state"]]) and (r["t_start_rel"] is None) == (r["state"] == "NOT_STARTED"))
+            for k in ROW_ID if r["state"] == "COMPLETED" else ("worker",):
+                need("row_identity", k, same(r, k, x[k]))
+    need("rows_copy", "", eq(rows_a, [r for u in order for r in pa[u]]))
+    # 6. 완료 행의 시작점 · 결과 칸
+    need.at(6)
+    boxes = {r: m["box"]["boxes"][k] for r, k in BOX_OF.items()}
+    count = {u: dict.fromkeys(tuple(seen)[:6], 0) for u in order}
+    for u in order:
+        for r, x in zip(pa[u], by[u]):
+            if r["state"] == "COMPLETED":
+                o = start_fields(need, r, x, boxes, "", False)
+                count[u]["checked"] += 1
+                count[u]["observed" if o else "unobserved"] += 1
+                e = r["termination"] == "solver_error"
+                need("row_result", "", (r.get("error", 0) is None) != e and all((r.get(k, 0) is None) == e for k in RETURNED) and (not e or all(r.get(k, 0) is None for k in ASSESSED)))
+                need("row_result", "목적함수의 조각", e or (r["components"] is None) == (x["objective"] != "rho" or r["reeval_error"] is not None))
+                need("row_result", "끝난 까닭", e or (r["termination"], r["message"]) == ENDED.get(r["status"]) and type(r["status"]) is int and (r["status"] != 5 or same(r, "nfev", MAXFEV))
+                     and (r["status"] != 6 or same(r, "nit", MAXITER)))
+                need("row_result", "칸의 이름", set(r) - {"label_error"} == FINISHED and ("label_error" not in r or not e and r["n_out_PE"] == r["n_out_NE"] == "미확인"))
+                need("row_result", "두 번 적힌 수", e or same(r, "nfev", r["n_eval"]) and (not num(r["value"]) or r["fun"] == r["value"]))
+                need("row_witness", "잔차 · 등급 · 활성 경계", e or eq([r["residuals"], r["feasibility_class"], r["active"]],
+                                                              residuals_of(tuple(r["x"]), *map(tuple, boxes[x["region"]]), x["region"] != "A2")))
+                need("row_witness", "증인", r.get("witness") == ("invalid:SOLVER_ERROR" if e else witness_of(r)))
+    # 7. 구조 중지의 부분 기록
+    need.at(7)
+    task = {x["task_id"]: x for u in order for x in by[u]}
+    row = {r["task_id"]: r for u in order for r in pa[u]}
+    times = {}
+    for k, ln in enumerate(ls):
+        for e in ln.get("structural") or []:
+            tid = e.get("task_id", 0.5)
+            if tid is None:                                          # 규칙 · 작업자 자체의 사건 — 번호가 없는 것이 정상 (작업 0 과 다르다)
+                need("entry_task", "번호 없는 항목의 꼴", "partial" not in e and ((e.get("origin"), e.get("stage")) == ("ours", "stop_rule")
+                                                                        or e.get("origin") == "worker" and "stage" not in e))
+                continue
+            need("entry_task", "번호의 형", type(tid) is int)
+            need("entry_task", "그 wave 의 작업", wave_of.get(tid) == k)
+            need("entry_partial", "", isinstance(e.get("partial"), dict))
+            need("pair", "두 사본이 같음", eq(e["partial"], row[tid].get("structural_partial")))
+            need("pair", "중지 오류", same(e["partial"], "stop_error", {k: v for k, v in e.items() if k not in ("task_id", "partial", "t")}))
+            times[tid] = times.get(tid, 0) + 1
+    for tid, r in row.items():
+        seen["not_started"] += r["state"] == "NOT_STARTED"
+        n = count[task[tid]["unit"]]
+        if "structural_partial" not in r:
+            n["not_returned"] += r["state"] == "STARTED_INTERRUPTED"
+            continue
+        need("pair", "행마다 항목 하나", times.get(tid) == 1)
+        q, x = r["structural_partial"], task[tid]
+        for k in ("task_id",) + ROW_ID:
+            need("partial_identity", k, same(q, k, x[k]))
+        low = r.get("n_eval_observed")
+        low = re.fullmatch(r"≥ ([0-9]+) · 미확인", low) if isinstance(low, str) else None
+        need("partial_eval_bound", "", low is not None and type(q.get("n_eval", 0)) is int and q.get("n_eval", 0) >= int(low.group(1)))
+        o = start_fields(need, q, x, boxes, "partial_", True)
+        n["partials"] += 1
+        n["partials_unobserved"] += not o
+    for ln in ls:
+        why = str(ln["global_stop_returned"])
+        if why.startswith("구조 오류"):
+            need("structural_missing", "", bool(ln.get("structural")))
+            e = ln["structural"][0]
+            need("structural_reason", "", why.startswith(f"구조 오류: {e.get('type')} ({e.get('origin')} · {e.get('stage')}) {e.get('message')}"[:400]))
+    for n in count.values():
+        for k, v in n.items():
+            seen[k] += v + (n["partials"] if k == "checked" else 0)          # 견준 시작점의 전체 수 = 완료 행 + 부분 기록
+    # 8. 인계와 셈
+    need.at(8)
+    verdict = {u: v for ln in ls for u, v in ln["units"].items()}
+    ready = sorted(u for u in order if all(r["state"] == "COMPLETED" for r in pa[u]) and verdict[u].get("p4_ok") is True and verdict[u]["p5"] == "WITHIN_900")
+    ho = end["handoff"]
+    need("handoff_list", "인계", ho["units"] == (ready if end["validity"]["valid"] is True else []))
+    need("handoff_list", "뺀 것", set(ho["excluded"]) == set(order) - set(ho["units"]))
+    need("handoff_unobserved", "", all(count[u]["observed"] >= 1 for u in ho["units"]))
+    need("nothing_checked", "", seen["checked"] > 0)
+    copies(rec, need, units, units, p, count)
+    return seen
+
+
+def start_fields(need, r, x, boxes, tag, partial):
+    """6 — 한 행의 시작점 (7 은 부분 기록에 같은 규칙을 쓴다: 평가 수가 없으면 0 · termination 은 보지 않는다). → 관측했는가"""
+    want = predict(x["x0"], *boxes[x["region"]])
+    for k, t in (("x_base", float), ("start_moved", bool), ("start_moved_any", None), ("start_fixed", int), ("start_projected", int)):
+        v = r.get(k)
+        need(tag + "start_type", k, type(v) is bool if t is None else isinstance(v, list) and all(type(q) is t for q in v))
+        need(tag + "start_value", k, v == want[k])
+    n = r.get("n_eval", 0 if partial else None)
+    need(tag + "eval_count", "", type(n) is int and 0 <= n <= MAXFEV)
+    if n:
+        v = r.get("x_first")
+        need(tag + "first_call", "형", isinstance(v, list) and all(type(q) is float for q in v))
+        need(tag + "first_call", "값", v == r["x_base"])
+        need(tag + "first_call_note", "", same(r, "x_first_note", None))
+        return True
+    if not partial:
+        need(tag + "no_call_termination", "", r.get("termination") == "solver_error")
+    need(tag + "no_call_value", "", same(r, "x_first", None))
+    need(tag + "no_call_note", "", isinstance(r.get("x_first_note"), str) and r["x_first_note"] != "")
+    return False
+
+
+def after_stop(u, units, nr, stops):
+    """이 ρ 보다 앞에서 전역 중지가 났는가 — 중지는 마지막으로 돈 wave 에만 있다 (첫 wave 면 모든 ρ 가 뒤다)."""
+    last = next((v for v in reversed(units) if v.startswith("rho|") and v not in nr), None)
+    return bool(stops) and stops[-1] is not None and (last is None or units.index(last) < units.index(u))
+
+
+def num(v):
+    return type(v) in (int, float) and math.isfinite(v)
+
+
+def row_ok(r, t0):
+    """완료 행 하나가 (P4 를 통과하는가, 무결성의 필수 칸을 갖췄는가, 시각의 근거가 있는가) — 실행기 :909 · :1327 의 조건."""
+    term, n, w, a, b, rel = (r.get(k) for k in ("termination", "n_eval", "wall", "t_start", "t_end", "t_start_rel"))
+    span = num(a) and num(b) and a <= b and num(w) and w == b - a
+    form, timed = span and term in ("converged", "budget", "solver_error") and type(n) is int and n >= (term != "solver_error"), span and num(rel) and rel <= a - t0
+    return form and timed, form and all(k in r for k in ("run_id", "unit", "x0", "witness") + WARN), timed
+
+
+def p5_told(rows, t0, closed=False, text=""):
+    """다 끝난 unit 의 900 s 판정과 근거를 행의 시각에서 다시 구한다 (:1132). closed · text = 비용 규칙이 루프 안에서 그 unit 을 닫았는가 · 그 unit 에 대해 적은 까닭"""
+    late = [r["task_id"] for r in rows if not row_ok(r, t0)[2]]
+    if late:
+        return "UNDETERMINED", {"why": "COMPLETED 행의 시각 근거 (P4 시각 항목) 없음", "tasks": late[:20]}
+    first, last = min(r["t_start_rel"] for r in rows), max(r["t_end"] - t0 for r in rows)
+    basis, over = {"first_start_rel": first, "last_end_rel": last, "span_s": last - first, "limit_s": LIMIT_S}, last - first > LIMIT_S
+    if over and closed:
+        return "UNDETERMINED", dict(basis, why="루프 안 규칙이 닫은 unit 을 t_end 가 초과로 본다 (어긋남)")
+    if not over and "초과 (완료 하한)" in text:
+        return "UNDETERMINED", dict(basis, why="루프 안 규칙의 완료 하한 초과를 t_end 가 900 s 안으로 본다 (어긋남)")
+    return "EXCEEDED_900" if over else "WITHIN_900", basis
+
+
+@functools.lru_cache(None)
+def residuals_of(x, lo, hi, gap):
+    """돌려준 점 x 의 정확 잔차의 글 · 등급 · 닿은 경계 (reil_c4_h.py:599 · :614 · :642) — 상자는 적힌 십진수 그대로의 유리수다. gap = 두 어긋남의 간격 조건이 있는 영역 (A0 · A1)"""
+    if not all(math.isfinite(v) for v in x):
+        return [None, "nonfinite", None]
+    x, lo, hi, near = [Fraction(v) for v in x], [Fraction(repr(v)) for v in lo], [Fraction(repr(v)) for v in hi], Fraction(1, 10 ** 10)
+    by = [max(a - v, v - b, Fraction(0)) for v, a, b in zip(x, lo, hi)]
+    room = x[2] - x[3] - Fraction(1, 10 ** 4)
+    g = max(-room, Fraction(0)) if gap else None
+    worst = max(by + [g or Fraction(0)])
+    touched = [[name, side] for name, v, a, b in zip(VARS, x, lo, hi) for side, w in (("lo", a), ("hi", b)) if abs(v - w) <= near]
+    return [{"box": str(max(by)), "box_by_coord": [str(v) for v in by], "g": None if g is None else str(g)},
+            "exact_feasible" if not worst else "numerically_accepted" if worst <= near else "infeasible", {"bounds": touched, "g": abs(room) <= near if gap else None}]
+
+
+def witness_of(r):
+    if r["reeval_error"] is not None:
+        return "invalid:REEVAL_ERROR"
+    if not num(r["value"]) or r["residuals"] is None:
+        return "invalid:NONFINITE"
+    return "valid" if r["feasibility_class"] in ("exact_feasible", "numerically_accepted") else "invalid:INFEASIBLE_RETURN"
+
+
+def summary_of(rows):
+    """ρ 의 분모를 구할 때 적는 요약 (reil_c4_h.py:903)."""
+    good = sorted((r for r in rows if r["witness"] == "valid"), key=lambda r: (r["value"], r["run_id"]))
+    top = good[0] if good else {"value": None, "x": None, "run_id": None}
+    seeds = {str(k): min((r["value"] for r in good if r["seed"] == k), default=None) for k in (0, 1)}
+    return {"n_rows": len(rows), "expected": 128, "complete": len(rows) == 128, "n_valid": len(good), "unfit": not good, "J0": top["value"], "x_hat": top["x"],
+            "argmin_run_id": top["run_id"], "per_seed_min": seeds, "ranked_run_ids": [r["run_id"] for r in good],
+            "invalid_by_reason": dict(Counter(r["witness"][8:] for r in rows if r["witness"] != "valid")), "termination_counts": dict(Counter(r["termination"] for r in rows))}
+
+
+def copies(rec, need, units, table, p, count):
+    """9–12 — 원본 (행 · 감시 줄 · 시각) 에서 계산되는 것을 다시 계산해, 적힌 곳마다 견준다. units = 저장된 계획 (wave 가 0 이면 비어 있다) · table = unit 표 전체."""
+    per_wave = [list(dict.fromkeys(x["unit"] for x in tasks)) for tasks in p]
+    line_copies(rec, need.at(9), per_wave)
+    stage_copies(rec, need.at(10), units, per_wave)
+    count_copies(rec, need.at(11), units, table, per_wave, count)
+    validity_copies(rec, need.at(12), units, table)
+
+
+def line_copies(rec, need, per_wave):
+    """9 — 중지의 까닭이 같은 줄의 다른 칸과 맞는가 · 감시 줄의 값이 규칙 (RULE_A) · 운영 (OPERATION) · 자원 (RESOURCES) 기록에 그대로 있는가."""
+    h, rule, op, res, ls, pa = rec["HEADER"], rec["RULE_A"], rec["OPERATION"], rec["RESOURCES"], rec["SUPERVISOR_A"], rec["STORE_A"]["phase_a"]
+    need("line_limits", "HEADER", eq([h["limits_a"], h["times_s"], h["n_workers"]], [LIMITS, TIMES, 4]))
+    need("line_limits", "RESOURCES", same(res, "limits_a", LIMITS))
+    need("rule_copy", "units", same(rule, "units", {u: v for ln in ls for u, v in ln["units"].items()}))
+    need("rule_copy", "post_checks", same(rule, "post_checks", [f for ln in ls for f in ln["post_checks"]]))
+    need("rule_copy", "waves 의 수", len(rule["waves"]) == len(op["waves"]) == len(res["waves"]) == len(ls))
+    for w, o, q, ln, us in zip(rule["waves"], op["waves"], res["waves"], ls, per_wave):
+        k, t0, called, fails, why = ln["wave"], ln["t0"], ln["supervise_called"], ln["post_checks"], ln["global_stop_returned"]
+        need("rule_copy", "waves 의 칸", set(w) == {"wave", "supervise_called", "stop_rule", "p4_failures", "p5_units"} | ({"reason"} if not called else set()) and (w["stop_rule"] is not None) == called)
+        shut, texts = (w["stop_rule"]["closed_units"], w["stop_rule"]["unit_reasons"]) if called else ([], {})
+        p5 = {u: ("INCOMPLETE", {}) if ln["units"][u]["p5"] == "INCOMPLETE" else p5_told(pa[u], t0, u in shut, texts.get(u, "")) for u in us}
+        need("operation_copy", "waves 의 칸", set(o) == OPERATED | {"n_post_checks", "line_ok", "line_error"} | ({"t_return", "global_stop_supervise", "resources"} if called else set()))
+        for key, v in (("wave", k), ("supervise_called", called), ("p4_failures", [f for f in fails if f["check"] == "P4"])) + (() if called else (("reason", ln["reason"]),)):
+            need("rule_copy", "waves." + key, same(w, key, v))
+        need("rule_copy", "waves.p5_units", eq(w["p5_units"], {u: {"verdict": v, "basis": basis} for u, (v, basis) in p5.items()}))
+        for key in sorted(OPERATED) + ["t_return"] * called:
+            need("operation_copy", "waves." + key, same(o, key, ln[key]))
+        need("operation_copy", "waves.n_post_checks", same(o, "n_post_checks", len(fails)))
+        need("operation_copy", "waves.line_ok", same(o, "line_ok", True) and same(o, "line_error", None))
+        need("resources_copy", "", eq(q, {"wave": k, "resources": o.get("resources")}) and (o.get("resources") is not None) == called)
+        if not called:
+            need("stop_text", "남은 시간", why == f"단계 경계 — 남은 측정 시간 {ln['remaining']:.3f} s ≤ 60 s — wave {k} 를 시작하지 않는다 (D_meas {rec['END_RECORD']['deadlines']['D_meas']:.3f})")
+            continue
+        g, lim, p6, one = ln["global_stop"], ln["limits"], o["resources"]["p6"], w["stop_rule"]
+        need("operation_copy", "waves.global_stop_supervise", same(o, "global_stop_supervise", g))
+        need("line_limits", "감시 줄", eq(lim, dict(LIMITS, measure=ln["remaining"])) and ln["deadline_rel"] == (t0 + lim["measure"]) - t0)
+        need("resources_copy", "표본의 요약", eq(o["resources"], resources_of(ln["samples"], p6)))
+        need("post_items", "P1 · P2 · P3 · P6", [(f["check"], f["value"]["item"]) for f in fails if f["check"] not in ("P4", "P5")] == post_items(ln, p6))
+        need("post_items", "P5 의 값", all(eq(f, {"wave": k, "check": "P5", "task_id": None, "unit": f["unit"], "value": {"item": p5[f["unit"]][0], **p5[f["unit"]][1]}})
+                                        for f in fails if f["check"] == "P5"))
+        need("stop_text", "감시", stop_shown(ln))
+        need("stop_text", "멈춘 뒤에 돌아옴", t0 + ln["t_stop"] <= ln["t_return"])
+        need("stop_text", "중단 행의 지난 시간", all(abs(ln["t_stop"] - r["t_start_rel"] - r["elapsed_s"]) <= 1e-6 for u in us for r in pa[u] if r["state"] == "STARTED_INTERRUPTED"))
+        if g is None and fails:
+            need("stop_text", "사후 검사", why == first_fail(fails, k))
+        # 비용 규칙 자신의 기록 — 규칙이 낸 중지는 글의 머리로 안다
+        kind, par, ticks = next((v for head, v in RULE_HEADS.items() if str(g).startswith(head)), None), one["params"], one["ticks"]
+        need("rule_record", "params", eq([par[key] for key in ("n_tasks", "units", "deadline_rel", "unit_limit_s", "n_workers")], [ln["n_tasks"], us, ln["remaining"], LIMIT_S, 4]))
+        need("rule_record", "stop", same(one, "stop", g if kind else None))
+        need("rule_record", "ticks", one["n_calls"] == len(ticks) and [v[-1] for v in ticks if v[-1] is not None] == ([kind] if kind else []))
+        need("rule_record", "unit_reasons", (g in one["unit_reasons"].values()) == (kind == "unit") and (kind is not None or one["unit_reasons"] == {}))
+        need("rule_record", "errors", one["errors"] == ([g] if kind == "error" else []))
+        need("rule_record", "까닭의 수", kind in (None, "error") or rule_text(kind, one, pa) in g)
+        need("rule_record", "closed_units", set(one["closed_units"]) == set(one["closed_at"]) and all(
+            p5[u][0] == "UNDETERMINED" or p5[u][0] == "WITHIN_900" and p5[u][1]["last_end_rel"] <= one["closed_at"][u] <= p5[u][1]["first_start_rel"] + LIMIT_S
+            for u in one["closed_units"]))
+
+
+def stop_shown(ln):
+    """감시가 멈춘 까닭의 글이 같은 줄의 표본 · 시각 · 종료 코드와 맞는가 (reil_c4_monitor.py:49 · :212). 한도를 넘은 표본이 있으면 그 글이어야 한다."""
+    g, lim, told, valid = ln["global_stop"], ln["limits"], [], {"메모리": 0.0, "디스크": 0.0}
+    for name, key in (("메모리", "rss"), ("디스크", "disk")):
+        for x in ln["samples"][key]:
+            v, gap, top, now = x["value"], x["gap_since_valid"], lim[key + "_gap"], x["t_after"]
+            if x["latency"] != now - x["t_before"] or now > ln["t_stop"] or not (gap == now - valid[name] if valid[name] else 0 <= now - gap <= x["t_before"]):
+                return False                                          # 공백은 앞의 유효 표본부터, 그것이 없으면 감시를 시작한 때부터 잰다
+            if x["error"] is not None:
+                told.append(f"{name} 감시 실패 (표본 예외): {x['error']}")
+            elif gap > top:
+                told.append(f"{name} {'첫 표본 지연' if not valid[name] else '표본 없음' if v is None else '늦은 성공 표본'} — 마지막 유효 표본 뒤 {gap:.2f} s > {top} s")
+            elif v is not None:                                       # 값이 있는 제때의 표본만 공백의 기준을 옮긴다
+                valid[name] = x["t_after"]
+                if key == "rss" and v > lim["rss"]:
+                    told.append(f"메모리 표본 {v} B > 상한 {lim['rss']} B")
+                if key == "disk" and (v[0] > lim["disk_new"] or v[1] < lim["disk_free"]):
+                    told.append(f"디스크 표본: 새 산출 {v[0]} B (상한 {lim['disk_new']}) · 여유 {v[1]} B (하한 {lim['disk_free']})")
+    if told:
+        return told == [g]
+    if any(e.get("stage") == "stop_rule" for e in ln["structural"]) and not (g or "").startswith("구조 오류: "):
+        return False                                                  # 비용 규칙의 구조 사건은 바로 그 까닭으로 멈춘다 (reil_c4_monitor.py:212 · :315)
+    if g is None:
+        return len(set(ln["worker_end"]) | set(ln["worker_deadline"])) == 4
+    if g.startswith("단계 경계 — "):
+        saw = "작업자가 마감" not in g or bool(ln["worker_deadline"]) and len(set(ln["worker_end"]) | set(ln["worker_deadline"])) == 4
+        return saw and ln["t_stop"] >= ln["deadline_rel"] and f"{lim['measure']} s" in g
+    dead = re.match(r"작업자 ([0-3]) 비정상 종료 \(exitcode (-?[0-9]+)\) — ", g)
+    if dead:
+        return ln["exitcodes"][dead[1]] == int(dead[2]) and dead[1] not in {**ln["worker_end"], **ln["worker_deadline"]}
+    late = re.match("(메모리|디스크) 공백 ", g)
+    if late:
+        return ln["t_stop"] - valid[late[1]] > lim["rss_gap" if late[1] == "메모리" else "disk_gap"]
+    return g.startswith(("구조 오류: ",) + tuple(RULE_HEADS))
+
+
+def post_items(ln, p6):
+    """사후 검사 가운데 같은 줄의 칸과 뒤의 용량 재측정에서 다시 구해지는 항목. 필수 증거 (P2) 와 행 신원 (P3) 의 실패가 적힌 실행은 이 항목을 참으로 하지 않는다."""
+    lim, alive = ln["limits"], ln["owned_alive_after"]
+    over = any(v["value"] is not None and (v["value"][0] > lim["disk_new"] or v["value"][1] < lim["disk_free"]) for v in ln["samples"]["disk"])
+    out = [("P1", "owned_alive_after")] * (type(alive) is not int or alive != 0) + [("P1", "drain_ok")] * (ln["drain_ok"] is not True)
+    out += [("P6", "check_1_in_wave_sample")] * (over or str(ln["global_stop"]).startswith("디스크 표본:"))
+    if p6 is None:
+        return out + [("P6", "sample_error")]
+    if not (num(p6["new"]) and num(p6["free"])):
+        return out + [("P6", "sample_form")]
+    return out + [("P6", "disk_new")] * (p6["new"] > lim["disk_new"]) + [("P6", "disk_free")] * (p6["free"] < lim["disk_free"])
+
+
+def first_fail(fails, k):
+    """감시의 중지가 없을 때 사후 검사가 만드는 까닭의 글 — 번호순 첫 실패 (reil_c4a_run.py:973 · :978)."""
+    f = min(fails, key=lambda f: f["check"])
+    where = " · ".join([f"{name} {f[key]}" for name, key in (("unit", "unit"), ("task", "task_id")) if f[key] is not None])
+    value = json.dumps({key: v for key, v in f["value"].items() if key != "item"}, ensure_ascii=False, sort_keys=True)
+    return (f"runner_a 사후 검사 — {f['check']} {CHECKS[f['check']]} — {f['value']['item']}" + (f" ({where})" if where else "") + f" {value} · wave {k} 실패 {len(fails)} 건")[:400]
+
+
+def rule_text(kind, one, pa):
+    """비용 규칙의 마지막 tick 에서 나오는 글의 조각 (reil_c4a_run.py:794 · :847). 수가 맞지 않으면 어디에도 없는 글을 돌려준다."""
+    now, _, eligible, _, wrong, c, left, projected, _ = one["ticks"][-1]
+    par = one["params"]
+    if kind == "cost":
+        if projected != now + (left * par["maxfev"] * c) / par["n_workers"] or not projected > par["deadline_rel"]:
+            return "\0"
+        return (f"고정 비용 투영 now_rel {now:.3f} + ({left} × maxfev {par['maxfev']} × c {c:.6g} s/평가) / 작업자 {par['n_workers']} = {projected:.3f} s > 잔여 "
+                f"{par['deadline_rel']:.3f} s (적격 표본 {eligible} · wave {par['wave_id']})")
+    if kind == "format":
+        return f" · 형식 오류 {wrong} 행 (wave {par['wave_id']})" if wrong > 0 else "\0"
+    u = next(u for u, v in one["unit_reasons"].items() if v == one["stop"])
+    first = min(r["t_start_rel"] for r in pa[u] if r["t_start_rel"] is not None)
+    return f"첫 시작 {first:.3f}" if now - first > LIMIT_S and one["stop"].startswith(f"unit {u} {LIMIT_S} s ") else "\0"
+
+
+def resources_of(samples, p6):
+    rss, disk = ([x["value"] for x in samples[key]] for key in ("rss", "disk"))
+    good, pairs = [v for v in rss if v is not None], [v for v in disk if v is not None]
+    return {"rss_samples": len(rss), "rss_max": max(good, default=None), "disk_samples": len(disk), "disk_new_max": max((v[0] for v in pairs), default=None),
+            "disk_free_min": min((v[1] for v in pairs), default=None), "p6": p6}
+
+
+def unfinished_of(pa, order):
+    """unit → 끝나지 않은 상태의 이름 (없으면 빈 목록) 과 그 까닭의 글."""
+    left = {u: sorted({r["state"] for r in pa[u]} - {"COMPLETED"}) for u in order}
+    return left, {u: [f"완료가 아닌 상태 {v}", "run 번호 누락 · 중복"] if v else [] for u, v in left.items()}
+
+
+def stage_copies(rec, need, units, per_wave):
+    """10 — 미실행의 까닭 글 · 사건의 목록 · ρ 의 분모를 구한 요약 · 단계의 결과를 행에서 다시 만든다 (reil_c4_hb.py 의 `stage_a` · `rho_wave`)."""
+    s, op, end, ls = rec["STORE_A"], rec["OPERATION"], rec["END_RECORD"], rec["SUPERVISOR_A"]
+    pa, nr, den, stop = s["phase_a"], s["not_run"], s["rho_denominators"], ls[-1]["global_stop_returned"] if ls else None
+    left, why = unfinished_of(pa, [u for us in per_wave for u in us])
+    events, sums, rho = [], {}, []
+
+    def event(kind, key, **kw):
+        events.append({"seq": len(events) + 1, "kind": kind, "key": key, **kw})
+
+    def finished(us, key):
+        if stop is not None and us is per_wave[-1]:
+            event("global_stop", key, reason=stop)
+        for u in us:
+            event("phase_a_incomplete" if left[u] else "phase_a_complete", u, reasons=why[u])
+    for u in units:
+        if u in nr and not u.startswith("rho|"):
+            need("not_run_text", "J_Vs", same(nr[u], "reason", "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"))
+            event("not_run", u, category=nr[u]["category"])
+    if per_wave:
+        finished(per_wave[0], "phase_a wave 1")
+    for u in (u for u in units if u.startswith("rho|")):
+        deps, after = [f"{d}|A0|{u.split('|')[2]}" for d in ("J_V", "J_D")], after_stop(u, units, nr, [stop])
+        if not after and not any(left[d] for d in deps):
+            sums.update({d: summary_of(pa[d]) for d in deps})
+        if u in nr:
+            held = [f"앞 파 전역 중지 ({stop}) — ρ 를 시작하지 않는다"] * after + [f"{d}: {'; '.join(why[d])}" for d in deps if left[d]]
+            need("not_run_text", "ρ", same(nr[u], "reason", f"선행 미완 — {' · '.join(held)} (중단 · 선행 미완을 완료로 취급하지 않는다)" if held else
+                                           f"분모 Ĵ⁽⁰⁾ 가 유한한 양수가 아님 (J_V {best(pa[deps[0]])} · J_D {best(pa[deps[1]])}) → 결합 UNFIT (A §1-2)"))
+            event("not_run", u, category=nr[u]["category"])
+            rho.append({"status": "NOT_RUN", **nr[u]})
+        else:
+            event("rho_start", u, denominators=den[u])
+            finished(next(us for us in per_wave if us == [u]), u)
+            rho.append({"status": "DONE", "denominators": den[u], "complete": not left[u]})
+    need("store_copy", "events", same(s, "events", events))
+    need("store_copy", "seq", same(s, "seq", len(events)))
+    need("store_copy", "summaries", same(s, "summaries", sums))
+    stage = {"called": bool(ls), "error": None, "stop": None if stop is None else f"단계 A 전역 중지 — {stop} (계획 단위는 모두 기록 · 분류했다)"[:2000],
+             "result": None if stop is not None or not ls else {"planned": units, "wave1": per_wave[0], "rho": rho}}
+    need("stage_copy", "END_RECORD", same(end["experiment"], "stage_a", stage))
+    need("stage_copy", "OPERATION", same(op, "stage_a", stage))
+
+
+def count_copies(rec, need, units, table, per_wave, count):
+    """11 — 행 무결성 · 셈 · 경고 집계 · 끝 기록의 실험 요약을 행에서 다시 센다."""
+    s, end, cnt, ri, ls, rows = rec["STORE_A"], rec["END_RECORD"], rec["COUNTS"], rec["ROW_INTEGRITY_A"], rec["SUPERVISOR_A"], rec["ROWS_A"]
+    pa, nr, ex, order = s["phase_a"], s["not_run"], end["experiment"], [u for us in per_wave for u in us]
+    state, (left, _), t0 = {u: [r["state"] for r in pa[u]] for u in order}, unfinished_of(pa, order), {u: ln["t0"] for ln in ls for u in ln["units"]}
+    bad = {u: {r["task_id"] for r in pa[u] if r["state"] == "COMPLETED" and not row_ok(r, t0[u])[1]} for u in order}
+    need("integrity_copy", "STORE_A", same(s, "row_integrity", ri))
+    need("integrity_copy", "units", eq({u: {k: v for k, v in d.items() if k != "structural"} for u, d in ri["units"].items()}, {
+        u: {"integrity_ok": not bad[u], "n_rows": 128, "n_planned": 128, "start": count[u],
+            "legit_incomplete": [r["task_id"] for r in pa[u] if r["state"] != "COMPLETED"]} for u in order}))
+    need("integrity_copy", "structural", all({e["task_id"] for e in d["structural"]} == bad[u] for u, d in ri["units"].items()))
+    need("integrity_copy", "ok", same(ri, "ok", not any(bad.values())))
+    need("integrity_copy", "END_RECORD", same(end, "row_integrity_ok", ri["ok"]))
+    n, classes, stop = Counter(v for u in order for v in state[u]), dict.fromkeys(CLASSES, 0), ls[-1]["global_stop_returned"] if ls else None
+    for u in order:
+        classes[CLASSES[0] if not left[u] else CLASSES[2] if set(state[u]) == {"NOT_STARTED"} else CLASSES[1]] += 1
+    both = {"unit_classes": classes, "run_states": dict(n), "executed_runs": n["COMPLETED"], "global_stops": [stop] if stop is not None else [],
+            "unfit_units": sum(not left[u] and best(pa[u]) is None for u in order)}
+    for k, v in dict(both, planned_units=len(units), run_units=len(order), not_run=dict(Counter(d["category"] for d in nr.values())), unaccounted_units=[],
+                     planned_runs=128 * len(units), row_count_mismatch=0, not_run_runs=128 * len(nr), unaccounted_runs=0).items():
+        need("counts_copy", k, same(cnt["plan_counts"]["phase_a"], k, v))
+    need("counts_copy", "not_run 의 까닭", same(cnt, "not_run", nr))
+    need("counts_copy", "identities", same(cnt, "identities", {"units": True, "runs": True}))
+    missing = [u for u in table if u not in units]
+    need("counts_copy", "END_RECORD", same(end, "counts_for_validity", {
+        "unaccounted_units": missing, "unaccounted_runs": 128 * len(missing), "row_count_mismatch": 0, "plan_units_missing_from_store": missing}))
+    for k, v in dict(both, persistent_stop=stop, post_checks=sum(len(ln["post_checks"]) for ln in ls), unit_verdicts={u: v["p5"] for ln in ls for u, v in ln["units"].items()},
+                     not_run=nr).items():
+        need("experiment_copy", k, same(ex, k, v))
+    need("warnings_copy", "", eq({k: v for k, v in rec["WARNINGS"].items() if k not in ("scope", "max_keys", "reeval_warnings")}, warnings_of(rows["rows"])))
+    need("rows_copy", "ROWS_A.n_rows", same(rows, "n_rows", len(rows["rows"])))
+
+
+def validity_copies(rec, need, units, table):
+    """12 — 입력의 sha256 · 마감 시각 · 유효성의 조각 · 뺀 까닭 · 실행기 밖의 두 사본 (run-a 의 출력 요약 · launcher 의 기록)."""
+    s, h, end, rule, ls, pre = rec["STORE_A"], rec["HEADER"], rec["END_RECORD"], rec["RULE_A"], rec["SUPERVISOR_A"], rec["END_RECORD"]["pre"]
+    ident, op, a, meta, run, dl, val, ri = rec["IDENTITY"], rec["OPERATION"], rec["RUN_A"], rec["META"], end["runner"], end["deadlines"], end["validity"], rec["ROW_INTEGRITY_A"]
+    need("header_copy", "units", same(h, "units", table))
+    need("header_copy", "gates", eq(h["gates"], {str(r["row"]): gate_of(r["V_first"], r["V_last"]) for r in h["p0_binding"]["rows"]}) and [v["accepted"] for v in h["gates"].values()] == [False] * 11
+         and eq([r["row"] for r in h["p0_binding"]["rows"]], list(range(11))))
+    # 승인 결속의 사본 — launcher 의 사전 대조와 HEADER 에 같은 내용이 넷 있다
+    bind = h["approval"]["binding"]
+    need("approval_copy", "HEADER.approval", eq(h["approval"], rec["PRECHECK"]["approval"]))
+    need("approval_copy", "HEADER.consumed_binding", eq(h["consumed_binding"], bind))
+    need("approval_copy", "PRECHECK.consumed", eq(rec["PRECHECK"]["consumed"], {k: v for k, v in bind.items() if k != "approval_scope"}))
+    need("approval_copy", "PRECHECK.inputs", eq(rec["PRECHECK"]["inputs"], bind["inputs"]))
+    need("approval_copy", "한도", eq([bind[k] for k in ("limits_a", "times_s", "n_workers", "tick_s", "disk_every_s")], [LIMITS, TIMES, 4, 1.0, 5.0]) and eq([h["tick_s"], h["disk_every_s"]], [1.0, 5.0]))
+    need("approval_copy", "입력의 sha256 · 크기", all(eq({key: (ident["start"].get(k) or {}).get(key) for key in v}, v) for k, v in bind["inputs"].items()))
+    need("approval_copy", "IDENTITY 의 세 해시", all(same(ident, k, h["approval"][k]) for k in ("ledger_sha256", "request_sha256", "section_sha256")))
+    for where, v in input_places(rec, "ARRAYS_MANIFEST.json").items():
+        need("arrays_copy", where, v == PIN["arrays"])
+    need("arrays_copy", "npy 넷", eq(h["arrays"]["c6_direct_match"], dict.fromkeys(rec["mat"]["npy_sha"], True)))
+    # 시각
+    need("deadline_copy", "식", dl["D_prep"] == dl["t_a0"] + TIMES["prep"] and dl["D_meas"] == dl["t_run0"] + TIMES["measure"]
+         and dl["D_clean"] == dl["D_meas"] + TIMES["clean"] and dl["D_rec"] == dl["D_clean"] + TIMES["record"])
+    need("deadline_copy", "wave 0 의 t_rec0", bool(ls) or dl["t_rec0"] == dl["t_run0"])
+    for f in ("HEADER", "OPERATION"):
+        need("deadline_copy", f, same(rec[f], "deadlines", dl))
+    need("deadline_copy", "HEADER 의 시작 시각", same(h, "t_a0", dl["t_a0"]))
+    need("prep_time", "END_RECORD", end["prep_exceeded"] is (dl["t_run0"] > dl["D_prep"]))
+    need("prep_time", "OPERATION", same(op, "prep_exceeded", end["prep_exceeded"]))
+    # 유효성의 조각
+    for k in ("calls", "supervise_calls", "supervisor_lines", "persistent_stop", "ok", "problems"):
+        need("runner_copy", k, same(op["runner"], k, run[k]))
+    for k in ("supervise_errors", "line_errors"):
+        need("runner_copy", k, same(op, k, []) and same(run, k, []))
+    start, stop, names = ident["start"], ident["end"], sorted({"END_RECORD.json", *RECORDED} | ({"SUPERVISOR_A.jsonl"} if ls else set()))
+    changed = sorted(k for k in set(start) | set(stop) if (start.get(k) or {}).get("sha256") != (stop.get(k) or {}).get("sha256") or not (start.get(k) or {}).get("sha256"))
+    need("identity_copy", "HEADER", same(h, "inputs_start", start))
+    need("identity_copy", "changed", same(ident, "changed", changed))
+    need("identity_copy", "기대값과의 비교", all(v["ok"] is all(same(v, key, w) for key, w in v["expected"].items()) for d in (start, stop) for v in d.values()))
+    need("identity_copy", "시작의 입력", all(v["ok"] is True for v in start.values()))
+    need("identity_copy", "끝의 나머지 칸", all(eq(stop[k], start[k]) for k in stop if k not in changed))
+    was, after = ({k: {key: w for key, w in v.items() if key != "path"} for k, v in d.items()} for d in (rec["PRECHECK"]["data"], meta["postcheck"]["data"]))
+    need("identity_copy", "launcher 가 읽은 자료 파일", set(was) == {"LFP_Data.xlsx", "util_LFP.py"} and all(eq(v, {key: w for key, w in start[k].items() if key != "path"}) for k, v in was.items())
+         and (meta["postcheck"]["ok"] is not True or eq(after, was)))
+    told = [f"끝 식별 변화 {changed}"] * bool(changed) + [f"끝 식별 재해시 실패 — {ident['rehash_error']}"] * (ident["rehash_error"] is not None)
+    more = pre["problems"][len(told):]                                  # 남는 까닭은 끝에서 다시 만든 옵션이 다를 때만 있다 (그 비교 자체는 옵션 항목이 한다)
+    need("valid_pieces", "사전 대조", pre["problems"][:len(told)] == told and (more == [] or not eq(end.get("options"), s.get("options"))) and pre["ok"] is (pre["problems"] == []))
+    post, errors = [f for ln in ls for f in ln["post_checks"]], [e for r in rule["rules"] for e in r["errors"]]
+    bad, unsure = Counter(f["check"] for f in post if f["check"] != "P5"), [f["unit"] for f in post if f["check"] == "P5" and f["value"]["item"] == "UNDETERMINED"]
+    told = [f"{c} 실패 {bad[c]} 건" for c in CHECKS if bad[c]] + [f"P5 UNDETERMINED {len(unsure)} unit — {unsure[:5]}"] * bool(unsure)
+    told += [f"StopRule_A 내부 예외 {len(errors)} 회 — {errors[0]}"[:400]] if errors else []
+    need("valid_pieces", "runner_a", run["problems"] == told and run["ok"] is (told == []))
+    before, pub, rows = end["records_before_end"], end["store_publish"], a["record"]
+    need("valid_pieces", "파일 이름", before["expected"] == names and before["file_set_ok"] is (before["names"] == [k for k in names if k != "END_RECORD.json"]))
+    need("valid_pieces", "STORE_A 게시", eq([pub["ok"], pub["error"], pub["sha256"], pub["bytes"]], [True, None, before["files"].get("STORE_A.json"), rec["mat"]["store_bytes"]]))      # 그 파일을 읽었으므로 게시는 성공이어야 한다
+    missing, broken = [u for u in table if u not in units], [u for u in units if u in ri["units"] and ri["units"][u]["integrity_ok"] is not True]
+    fails = [text[:600] for ok, text in (
+        (pre["ok"], f"사전 대조 — {'; '.join(pre['problems'])}"), (end["row_integrity_ok"], f"ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit {broken[:10]} (전체 {len(broken)})"),
+        (missing == [], f"COUNTS — unaccounted_units {missing} · unaccounted_runs {128 * len(missing)} · row_count_mismatch 0"), (pub["ok"], f"STORE_A — 게시 실패 (재시도 없음): {pub['error']}"),
+        (before["file_set_ok"] is True and before["record_state"] == "COMPLETE", f"기록 — file_set_ok {before['file_set_ok']} · record_state {before['record_state']}"),
+        (run["ok"], f"runner_a — {'; '.join(run['problems'])}"),
+        (dl["t_rec0"] <= dl["D_clean"], f"D_clean — 마지막 wave 의 반환 t_rec0 {dl['t_rec0']:.3f} > D_clean {dl['D_clean']:.3f}")) if ok is not True]
+    need("valid_pieces", "유효성", eq(val, {"valid": fails == [], "reasons": fails}))
+    # 인계에서 뺀 까닭
+    left, why = unfinished_of(s["phase_a"], [u for u in units if u not in s["not_run"]])
+    for u, got in end["handoff"]["excluded"].items():
+        v = next(ln["units"][u] for ln in ls if u in ln["units"])
+        need("handoff_reason", "", got == (["실행 유효성 false — 인계 0"] if fails else [f"미완 — phase_a_complete false: {'; '.join(why[u])}"] * bool(left[u])
+                                           + [f"P5 {v['p5']}"] * (v["p5"] != "WITHIN_900")))
+    # 실행기 밖의 두 사본
+    for k in ("validity", "handoff", "store_publish"):
+        need("run_a_copy", k, same(a, k, end[k]))
+    need("run_a_copy", "ok", a["ok"] is val["valid"])
+    need("run_a_copy", "record", eq([rows[k] for k in ("names", "file_set_ok", "state")], [sorted([*before["names"], "END_RECORD.json"]), before["file_set_ok"], before["record_state"]])
+         and eq({k: v for k, v in rows["files"].items() if k != "END_RECORD.json"}, before["files"]))
+    # 끝 기록까지 쓴 뒤의 상태 (reil_c4_monitor.py:397–410) — 앞에서 넘긴 용량의 수는 그 글에만 있다
+    late, over, first = rows["final_snapshot"] > dl["D_rec"], rows["output_bytes_after"] > LIMITS["disk_new"], before["record_state"] == "OUTPUT_LIMIT_EXCEEDED"
+    text = [f"최종 쓰기 뒤 산출 {n} B > 상한 {LIMITS['disk_new']} B — 성공으로 종결하지 않는다" for n in re.findall("산출 ([0-9]+) B", "".join(rows["problems"][:first])) if int(n) > LIMITS["disk_new"]]
+    text += [f"최종 snapshot {rows['final_snapshot']:.3f} s > 기록 한도 {dl['D_rec']} s — 파일 · 해시는 보존하고 미완으로 둔다"] * late
+    text += [f"최종 쓰기 뒤 산출 {rows['output_bytes_after']} B > 상한 {LIMITS['disk_new']} B — 성공으로 종결하지 않는다"] * over
+    need("run_a_copy", "record 의 상태", (first or before["record_state"] == "COMPLETE") and len(text) == first + late + over and eq(
+        [rows[k] for k in ("problems", "limit_violations", "state")],
+        [text, ["size"] * (first or over) + ["time"] * late, "RECORD_INCOMPLETE" if late else "OUTPUT_LIMIT_EXCEEDED" if first or over else "COMPLETE"]))
+    child, terms = meta["child"], meta["stage"]["terms"]
+    need("launcher_copy", "child_result", same(meta, "child_result", {"ok": a["ok"], "stop": None, "kind": None, "valid": val["valid"], "reasons": val["reasons"], "record_state": rows["state"]}))
+    need("launcher_copy", "rc", type(child["rc"]) is int and child["rc"] == (0 if val["valid"] else 2))
+    need("launcher_copy", "stage 의 여섯", eq(terms, {"precheck_ok": rec["PRECHECK"]["ok"] is True, "child_ok": val["valid"], "rc_0": child["rc"] == 0, "timeout_false": child["timed_out"] is False,
+                                                   "postcheck_ok": meta["postcheck"]["ok"] is True and meta["errors"] == [], "check4_ok": meta["check4"]["ok"] is True}))
+    pc, post, c4 = rec["PRECHECK"], meta["postcheck"], meta["check4"]
+    need("launcher_copy", "사전 대조", pc["ok"] is True and pc["problems"] == [] and same(meta, "precheck_ok", True) and same(meta, "precheck_problems", []))
+    need("launcher_copy", "사후 대조", post["ok"] is (post["problems"] == []) and eq(meta["first_error"], (meta["errors"] or [None])[0]))
+    need("launcher_copy", "용량 확인", c4["limit"] == LIMITS["disk_new"] and c4["ok"] is (num(c4["bytes"]) and c4["bytes"] <= c4["limit"] and c4["errors"] == []))
+    need("launcher_copy", "인계 허용", meta["stage"]["complete"] is all(v is True for v in terms.values()) and meta["handoff_allowed"] is meta["stage"]["complete"])
+
+
+def gate_of(first, last):
+    """끝점 관문 (reil_c4_h.py:507) — 두 끝 전압이 상 · 하한 전압에서 0.01 V 안인가."""
+    a, b, nu = Fraction(first), Fraction(last), Fraction(1, 100)
+    c, d = (Fraction(2), Fraction(18, 5)) if abs(a - 2) <= abs(a - Fraction(18, 5)) else (Fraction(18, 5), Fraction(2))
+    return {"accepted": abs(a - c) <= nu and abs(b - d) <= nu, "c_a": float(c), "c_b": float(d), "V_first": first, "V_last": last,
+            "dev_first": float(abs(a - c)), "dev_last": float(abs(b - d)), "nu": 0.01}
+
+
+def warnings_of(rows):
+    """행의 경고 키를 다시 센다 (:1445) — 처음 본 키 50 개까지."""
+    kept, over = {}, set()
+    for r in rows:
+        for k in dict.fromkeys(r.get("warnings") or ()):
+            if k in kept or len(kept) < 50:
+                kept[k] = kept.get(k, 0) + 1
+            else:
+                over.add(k)
+    return {"keys": kept, "keys_overflow": len(over), "distinct_truncated_keys": {"label": "잘린 키 (≤ 240 B) 기준 고유 수", "value": len(kept) + len(over)},
+            "rows_inexact": sum(r.get("warnings_distinct_exact") is False for r in rows), "n_truncated_sum": sum(r.get("warnings_n_truncated") or 0 for r in rows),
+            "n_total_sum": sum(r.get("warnings_n_total") or 0 for r in rows)}
+
+
+def input_places(rec, name):
+    """입력 하나 (봉인 · 배열의 MANIFEST) 의 sha256 이 적힌 곳 — HEADER · IDENTITY · launcher 의 두 기록."""
+    h, ident, pc, seal = rec["HEADER"], rec["IDENTITY"], rec["PRECHECK"], name == "C6_MANIFEST.json"
+    out = {"HEADER.approval": h["approval"]["binding"]["inputs"][name]["sha256"], "HEADER.consumed_binding": h["consumed_binding"]["inputs"][name]["sha256"],
+           "HEADER.arrays": h["arrays"]["c6_manifest_sha256" if seal else "manifest_sha256"], "PRECHECK.approval": pc["approval"]["binding"]["inputs"][name]["sha256"],
+           "PRECHECK.consumed": pc["consumed"]["inputs"][name]["sha256"], "PRECHECK.inputs": pc["inputs"][name]["sha256"]}
+    for where, d in (("HEADER.inputs_start", h["inputs_start"]), ("IDENTITY.start", ident["start"]), ("IDENTITY.end", ident["end"])):
+        out[where], out[where + " 의 기대값"] = d[name]["sha256"], d[name]["expected"]["sha256"]
+    if seal:
+        out.update({"PRECHECK.seal_lock": pc["seal_lock"]["manifest_sha256"], "HEADER.identity.record": h["identity"]["record"]["seal_manifest_sha256"]})
+        out.update({f"{f}.argv": argv[argv.index("--seal-manifest-sha256") + 1] for f, argv in (("HEADER", h["argv"]), ("META", rec["META"]["argv"]))})
+    return out
+
+
+def options_binding(rec, pin, need):
+    m, s, h, end, rule = rec["mat"], rec["STORE_A"], rec["HEADER"], rec["END_RECORD"], rec["RULE_A"]
+    # 1. 바이트
+    need.at(1)
+    need("seal_manifest", "", m["seal_sha"] == pin["seal"])
+    need("options_file", "적어 둔 값", m["opt_sha"] == pin["options"])
+    need("options_file", "MANIFEST 의 항목", m["opt_sha"] == m["seal"].get("COBYQA_OPTIONS.json"))
+    for n in ("HEADER.json", "STORE_A.json", "RULE_A.json", "IDENTITY.json"):
+        need("record_files", n, m["rec_sha"][n] == end["records_before_end"]["files"].get(n))
+    # 2. 봉인의 표
+    need.at(2)
+    t = m["opt"]
+    need("planned", "", eq({k: v.get("planned") for k, v in t["options"].items()}, OPT))
+    need("documented", "", all(v.get("documented") is True for v in t["options"].values()))
+    need("all_documented", "", t.get("all_documented") is True)
+    need("accepted", "", t.get("accepted") is True)
+    need("implementation", "", sorted(t["implementation_files_sha256"]) == sorted(IMPL))
+    # 3. 세 파일의 옵션 · 비용 규칙의 maxfev
+    need.at(3)
+    meta = {"generation": GEN, "sealed_sha256": pin["options"], "seal_manifest_sha256": pin["seal"], "passed": OPT}
+    need("meta", "HEADER", isinstance(h.get("options"), dict) and eq({k: v for k, v in h["options"].items() if k != "maxfev"}, meta))
+    need("meta", "STORE_A", same(s, "options", meta))
+    need("meta", "END_RECORD", same(end, "options", meta))
+    need("options_error", "", same(end, "options_error", None))
+    need("maxfev", "HEADER.options", same(h["options"], "maxfev", MAXFEV))
+    need("maxfev", "HEADER", same(h, "maxfev", MAXFEV))
+    called = [w for w in rule["waves"] if w.get("supervise_called") is True]
+    need("maxfev", "규칙 기록의 수", len(rule["rules"]) == len(called) == end["runner"]["supervise_calls"] and len(rule["waves"]) == end["waves"])
+    need("maxfev", "RULE_A.rules", all(same(r["params"], "maxfev", MAXFEV) for r in rule["rules"]))
+    need("maxfev", "RULE_A.waves", all(same((w.get("stop_rule") or {}).get("params"), "maxfev", MAXFEV) for w in called))
+    need("maxfev", "부르지 않은 wave", all(same(w, "stop_rule", None) for w in rule["waves"] if w.get("supervise_called") is not True))
+    need("rule_wave", "차례", eq([w.get("wave") for w in rule["waves"]], list(range(1, len(rule["waves"]) + 1))) and all(w.get("supervise_called") is True for w in rule["waves"][:-1]))
+    need("rule_wave", "한 wave 에 규칙 하나", eq(rule["rules"], [w["stop_rule"] for w in called]) and all(same(w["stop_rule"]["params"], "wave_id", w["wave"]) for w in called))
+    # 4. 앞단 식별 · 봉인 sha256 의 사본
+    need.at(4)
+    i = h["identity"]
+    need("identity", "세대", same(i, "options_generation", GEN))
+    need("identity", "읽은 MANIFEST", same(i, "manifest_sha256_actual", pin["seal"]))
+    need("identity", "맞아야 할 MANIFEST", same(i, "manifest_sha256_expected", pin["seal"]))
+    need("identity", "문제 없음", same(i, "ok", True) and same(i, "problems", []))
+    for where, v in input_places(rec, "C6_MANIFEST.json").items():
+        need("seal_copy", where, v == pin["seal"])
+    # 5. 스키마
+    need.at(5)
+    need("schema", "STORE_A", same(s, "schema", "reil-c4a-store-a-v2"))
+    need("schema", "END_RECORD", same(end, "schema", "reil-c4a-end-record-v2"))
+    # 6. 행
+    need.at(6)
+    for r in (r for rs in s["phase_a"].values() for r in rs):
+        if r.get("state") == "COMPLETED":
+            need("row_options", "", same(r, "options_received", OPT))
+        if "structural_partial" in r:
+            need("partial_options", "", same(r["structural_partial"], "options_received", OPT))
+    return {}
+
+
+RUN_FILES = ("STORE_A", "ROWS_A", "SUPERVISOR_A", "HEADER", "IDENTITY", "COUNTS", "ROW_INTEGRITY_A", "WARNINGS", "RULE_A", "RESOURCES", "OPERATION", "END_RECORD")
+PARTS = RUN_FILES + ("RUN_A", "META", "PRECHECK")                       # run/ 의 열둘 · run-a 출력의 마지막 줄 · launcher 의 끝 기록 · launcher 의 사전 대조
+READS = {"start_match": (start_match, ("mat",) + PARTS),
+         "options_binding": (options_binding, ("mat", "STORE_A", "HEADER", "IDENTITY", "END_RECORD", "RULE_A", "META", "PRECHECK"))}
+
+
+def judge(rec, pin=PIN_SMALL, skip=frozenset(), used=None, items=tuple(READS)):
+    """→ {항목: (참 / 거짓, 번호, 이름, 자리, 세는 수)}. 항목마다 읽는 파일만 넘긴다. 확인 도중의 예외도 그 번호의 거짓이다."""
+    out, used = {}, set() if used is None else used
+    for item in items:
+        need, (f, files) = Need(item, skip, used), READS[item]
+        try:
+            out[item] = (True, None, None, None, f({k: rec[k] for k in files}, pin, need))
+        except Bad as e:
+            out[item] = (False, need.n, *e.args, None)
+        except Exception as e:  # noqa: BLE001 — 어떤 꼴의 기록에서도 판정기는 예외로 끝나지 않는다
+            out[item] = (False, need.n, "unreadable", type(e).__name__, None)
+    return out
+
+
+# ================================================================ 4. 합성 기록 — 꼴은 2026-12-08 기록 · 값은 가짜. 열다섯 기록의 앞뒤가 맞는다
+def load(name):
+    return json.loads((RUN / name).read_bytes())
+
+
+OUTSIDE = {"RUN_A": json.loads((RUN.parent / "07_phase_a.stdout.log").read_text(encoding="utf-8").splitlines()[-1]), "META": load("../07_phase_a.meta.json"),
+           "PRECHECK": load("../07_phase_a.precheck.json")}
+REAL = {**{n: load(n + ".json") for n in RUN_FILES if n not in ("ROWS_A", "SUPERVISOR_A")}, **OUTSIDE}
+REAL_LINES = [json.loads(x) for x in (RUN / "SUPERVISOR_A.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def materials():
+    """판정기가 읽는 재료 — 후보 봉인은 v1 때 사전 등록한 바이트 둘과 옛 봉인의 상자 파일 (나머지 아홉은 옛 봉인과 같은 바이트로 등록했다)."""
+    seal, opt, box, arr = ((d / n).read_bytes() for d, n in ((V1, "expected_v2_MANIFEST.json"), (V1, "expected_v2_COBYQA_OPTIONS.json"),
+                                                             (NS, "SOBOL_PHASE_A.json"), (ARR, "MANIFEST.json")))
+    names = sorted({npy_name(r, k) for r in BOX_OF for k in (0, 1)})
+    raw = {n: (ARR / n).read_bytes() for n in names}
+    return {"seal_sha": sha(seal), "seal": json.loads(seal), "opt_sha": sha(opt), "opt": json.loads(opt), "box_sha": sha(box), "box": json.loads(box),
+            "arr_sha": sha(arr), "arr": json.loads(arr), "npy_sha": {n: sha(b) for n, b in raw.items()}, "npy": {n: npy(b) for n, b in raw.items()}}
+
+
+MAT = materials()
+META = {"generation": GEN, "sealed_sha256": PIN["options"], "seal_manifest_sha256": PIN["seal"], "passed": OPT}
+NO_CALL = "fun 이 한 번도 불리지 않았다"
+PRE, GATE = "NOT_RUN:RHO_PRECONDITION", "NOT_RUN:ENDPOINT_GATE"
+HASHES = {n: "sha256 — " + n for n in RECORDED + ("END_RECORD.json",)}   # 파일의 해시는 모두 맞춰 두었다고 본다 (맞지 않는 경우는 1 의 거부 경우로 따로 본다)
+
+
+def clone(o):
+    return pickle.loads(pickle.dumps(o, -1))
+
+
+def _shape(pick):
+    r = next(r for rs in REAL["STORE_A"]["phase_a"].values() for r in rs if pick(r))
+    return dict(r, warnings=r["warnings"][:1])
+
+
+SHAPE = {"one": _shape(lambda r: r["objective"] == "J_V" and r["witness"] == "valid"), "rho": _shape(lambda r: r["objective"] == "rho"),
+         "error": _shape(lambda r: r["termination"] == "solver_error")}
+LINE = {k: v for k, v in REAL_LINES[1].items() if k not in ("task_unit", "task_run_x0", "worker_assignment")}
+LINE.update(samples={k: v[:1] for k, v in LINE["samples"].items()}, t_stop=5.0)
+RULE = dict(REAL["RULE_A"]["rules"][1], ticks=REAL["RULE_A"]["rules"][1]["ticks"][:1], n_calls=1)
+P6 = REAL["OPERATION"]["waves"][1]["resources"]["p6"]
+
+
+def box_of(region):
+    return MAT["box"]["boxes"][BOX_OF[region]]
+
+
+def at(r, t0, n, wall=0.25):
+    """행의 시각 — 모두 2 의 거듭제곱 분수라서 합과 차가 정확하다."""
+    r.update(t_start_rel=n / 1024, t_start=t0 + (n + 1) / 1024, t_end=t0 + (n + 1) / 1024 + wall, wall=wall)
+
+
+def done(x, pa):
+    """완료 행 하나 — 가짜 값은 run_id 만으로 정한다 (unit 을 맞바꿔도 분모가 같다) · J_V 의 최소 1.0 · J_D 의 최소 2.0 · ρ 는 두 비 가운데 큰 쪽이 행마다 다르다."""
+    r = clone(SHAPE["rho" if x["objective"] == "rho" else "one"])
+    r.update({k: clone(x[k]) for k in ("task_id",) + ROW_ID}, options_received=dict(OPT), **clone(predict(x["x0"], *box_of(x["region"]))))
+    r.update(x_first=list(r["x_base"]), x_first_note=None)
+    r["residuals"], r["feasibility_class"], r["active"] = clone(residuals_of(tuple(r["x"]), *map(tuple, box_of(x["region"])), x["region"] != "A2"))
+    i = x["run_id"]
+    v = (2.0 if x["objective"] == "J_D" else 1.0) + i / 1000
+    if x["objective"] == "rho":
+        j0 = [best(pa[f"{d}|A0|{x['row']}"]) for d in ("J_V", "J_D")]
+        r["components"] = {"J_V": 1.0 + i % 7 / 100, "J_D": 2.0 + i % 5 / 50}
+        v = max(r["components"]["J_V"] / j0[0], r["components"]["J_D"] / j0[1]) if all(j0) else 1.0
+    r.update(value=v, fun=v)
+    return r
+
+
+STARTED = ("x_base", "start_moved", "start_moved_any", "start_fixed", "start_projected", "x_first", "x_first_note")
+
+
+def solver_error(r, n_eval):
+    """최적화 오류로 끝난 완료 행 — 평가 수 0 이면 첫 인자를 보지 못했다."""
+    keep = {k: r[k] for k in ("task_id",) + ROW_ID + STARTED + ("options_received", "t_start_rel", "t_start", "t_end", "wall", "cpu")}
+    r.clear()
+    r.update(clone(SHAPE["error"]), **keep)
+    r["n_eval"] = n_eval
+    if n_eval == 0:
+        r.update(x_first=None, x_first_note=NO_CALL)
+
+
+STOP_ERROR = {"kind": "structural", "origin": "ours", "stage": "optimize", "type": "AttributeError", "message": "합성", "traceback": ["합성"]}
+RULE_EVENT = {"task_id": None, "kind": "structural", "origin": "ours", "stage": "stop_rule", "type": "ValueError", "message": "합성", "t": 1.0}
+WORKER_EVENT = {"task_id": None, "kind": "structural", "origin": "worker", "type": "RuntimeError", "message": "합성", "t": 1.0}
+
+
+def partial(x, pa, n_eval, t0, n):
+    r = done(x, pa)
+    at(r, t0, n)
+    q = {k: r[k] for k in ("task_id",) + ROW_ID + STARTED + ("t_start", "options_received", "n_nonfinite") + WARN}
+    q.update(n_eval=n_eval, stop_error=clone(STOP_ERROR))
+    if n_eval == 0:
+        q.update(x_first=None, x_first_note=NO_CALL)
+    return q
+
+
+# 감시가 멈추는 까닭 — (감시 줄, 규칙 기록) 의 근거 칸까지 함께 적고 글을 돌려준다 (reil_c4_monitor.py:49 · :227 · :276–:341 · reil_c4a_run.py:794 · :847)
+def structural(ln, one):
+    e = ln["structural"][0]
+    return f"구조 오류: {e.get('type')} ({e.get('origin')} · {e.get('stage')}) {e.get('message')}"[:400]
+
+
+def deadline(ln, one):
+    ln["t_stop"] = ln["deadline_rel"]
+    return f"단계 경계 — 측정 마감 {ln['limits']['measure']} s · 신규 시작 중지 · 진행 중 작업 중단"
+
+
+def seen_by_workers(ln, one):
+    ln.update(t_stop=ln["deadline_rel"], worker_deadline={str(w): {"t": ln["t0"] + ln["deadline_rel"], "next_task": ln["task_ids"][1]} for w in range(4)})
+    return f"단계 경계 — 작업자가 마감 ({ln['limits']['measure']} s) 을 보고 신규 시작을 멈췄다"
+
+
+def never_began(ln, one):
+    ln.update(t_stop=ln["deadline_rel"], worker_end={}, workers={}, samples={"rss": [], "disk": []}, exitcodes=dict.fromkeys("0123"))
+    one.update(ticks=[], n_calls=0)
+    return f"단계 경계 — 측정 마감 ({ln['limits']['measure']} s) 전에 시작하지 못했다"
+
+
+def worker_died(ln, one):
+    ln["exitcodes"]["1"] = -9
+    ln["worker_end"].pop("1")
+    return "작업자 1 비정상 종료 (exitcode -9) — 종료 메시지 없음"
+
+
+def memory(ln, one):
+    v = ln["samples"]["rss"][-1]["value"] = LIMITS["rss"] + 4096
+    return f"메모리 표본 {v} B > 상한 {LIMITS['rss']} B"
+
+
+def late_sample(ln, one):
+    x = ln["samples"]["rss"][0]
+    gap, ln["t_stop"] = 6.5 - x["t_after"], 7.0
+    ln["samples"]["rss"].append(dict(x, t_after=6.5, t_before=6.25, latency=0.25, gap_since_valid=gap))
+    return f"메모리 늦은 성공 표본 — 마지막 유효 표본 뒤 {gap:.2f} s > 5.0 s"
+
+
+def disk(ln, one):
+    v = ln["samples"]["disk"][-1]["value"] = [LIMITS["disk_new"] + 1, 2 * LIMITS["disk_free"]]
+    return f"디스크 표본: 새 산출 {v[0]} B (상한 {LIMITS['disk_new']}) · 여유 {v[1]} B (하한 {LIMITS['disk_free']})"
+
+
+def said_by_the_rule(one, kind, text, tick):
+    one.update(stop=text, ticks=one["ticks"] + [tick + [kind]], n_calls=len(one["ticks"]) + 1)
+    return text
+
+
+def cost(ln, one):
+    left, c = ln["n_tasks"] - 8, 1.0
+    total = 4.0 + left * MAXFEV * c / 4
+    return said_by_the_rule(one, "cost", f"비용 중단 — 고정 비용 투영 now_rel 4.000 + ({left} × maxfev {MAXFEV} × c 1 s/평가) / 작업자 4 = {total:.3f} s > 잔여 {ln['remaining']:.3f} s "
+                            f"(적격 표본 8 · wave {ln['wave']})", [4.0, 8, 8, 0, 0, c, left, total])
+
+
+def unit_over(ln, one):
+    u = ln["first_unit"]
+    text = f"unit {u} 900 s 초과 (진행 중) — 첫 시작 0.000 · now_rel 900.500 · 미완 120 (wave {ln['wave']})"
+    one["unit_reasons"] = {u: text}
+    ln["t_stop"] = 900.75
+    return said_by_the_rule(one, "unit", text, [900.5, 8, 8, 0, 0, 0.001, 120, 960.5])
+
+
+def rule_broke(ln, one):
+    text = f"StopRule_A 내부 예외 — ValueError: 합성 (wave {ln['wave']})"
+    one["errors"] = [text]
+    return said_by_the_rule(one, "error", text, [None] * 8)
+
+
+def deadlines(late=False):
+    t = 1100.0 if late else 600.0                                       # 준비가 마감 (t_a0 + 900) 을 넘겼는가
+    return {"t_a0": 100.0, "t_run0": t, "D_prep": 1000.0, "D_meas": t + 25800.0, "D_clean": t + 26400.0, "D_rec": t + 27300.0, "t_rec0": t + (0.0 if late else 26000.0)}
+
+
+def folder(hide=None, stop_wave=None, stop=structural, partials=(), lost=(), done_first=0, uncalled=False, slow_unit=None, tweak=None, units=SMALL, extra=(), rest=None,
+           changed=(), dl=None, edit=None, error=STOP_ERROR, p6=None, told=None, odd=None):
+    """실행 기록 하나 — 행과 감시 줄을 만들고 나머지는 `books` 가 거기서 짓는다.
+    hide = {unit: 미실행의 까닭} (J_Vs 는 늘 미실행) · stop_wave = 감시가 전역 중지한 wave 의 번호 (뒤 wave 는 계획에 없다 — hide 로 따로 준다) · stop = 그 까닭 ·
+    partials = {작업 번호: 부분 기록의 평가 수} · error = 그 작업의 구조 오류 · lost = 돌려받지 못한 작업 · extra = 번호 없는 사건 (맨 앞에 온다) ·
+    done_first = 멈춘 wave 에서 완료한 작업의 수 · uncalled = 마지막 wave 를 남은 시간이 모자라 부르지 않음 · rest = 마지막 wave 의 남은 시간 ·
+    slow_unit = 다 끝났지만 900 s 를 넘긴 unit · tweak(행) = 완료 행을 고침 · edit(감시 줄, wave) = 돌려받은 감시 줄을 고침 · changed = 끝에서 달라진 입력 · dl = 마감 시각 · p6 = {wave: 뒤에 다시 잰 용량} ·
+    told = {wave: 필수 증거 (P2) · 행 신원 (P3) 의 실패 항목들} · odd = `books` 의 것."""
+    hide, dl = {**{u: GATE for u in units if u.startswith("J_Vs|")}, **(hide or {})}, dl or deadlines()
+    p, partials, pa, lines, rules, p6s = plan(units, hide, MAT["npy"]), dict(partials), {}, [], [], []
+    for k, tasks in enumerate(p):
+        last = k == len(p) - 1
+        halted, skipped = stop_wave == k, uncalled and last
+        t0 = dl["D_meas"] - (rest or 12.0) if last and (rest or uncalled) else 1024.0 + 2048.0 * k
+        left, ends = dl["D_meas"] - t0, {x["unit"]: x["task_id"] for x in tasks}
+        us = list(ends)
+        ident = {"wave": k + 1, "n_tasks": len(tasks), "first_unit": us[0], "task_ids": [tasks[0]["task_id"], tasks[-1]["task_id"]], "t0": t0, "t0_utc": f"합성 {k + 1}",
+                 "remaining": left, "task_unit": {str(x["task_id"]): x["unit"] for x in tasks}, "task_run_x0": {str(x["task_id"]): [x["run_id"], list(x["x0"])] for x in tasks},
+                 "worker_assignment": {str(x["task_id"]): x["worker"] for x in tasks}}
+        ln, one, parts, why = {**clone(LINE), **ident, "limits": dict(LIMITS, measure=left), "deadline_rel": left, "t_return": t0 + (128.0 if rest else 1024.0)}, clone(RULE), {}, None
+        one["params"].update(maxfev=MAXFEV, units=us, wave_id=k + 1, n_tasks=len(tasks), deadline_rel=left)
+        if skipped:
+            why = f"단계 경계 — 남은 측정 시간 {left:.3f} s ≤ 60 s — wave {k + 1} 를 시작하지 않는다 (D_meas {dl['D_meas']:.3f})"
+        elif halted:
+            parts = {x["task_id"]: partial(x, pa, partials[x["task_id"]], t0, n) for n, x in enumerate(tasks) if x["task_id"] in partials}
+            for q in parts.values():
+                q["stop_error"] = clone(error)
+            ln["structural"] = [clone(e) for e in extra] + [dict(clone(error), task_id=tid, t=1.0, partial=clone(q)) for tid, q in parts.items()]
+            why = stop(ln, one)
+        ln["t_return"] = max(ln["t_return"], t0 + ln["t_stop"] + 0.5)
+        for n, x in enumerate(tasks):
+            tid = x["task_id"]
+            if skipped or (halted and n >= done_first and tid not in parts and tid not in lost):
+                r = {"task_id": tid, "worker": x["worker"], "state": "NOT_STARTED", "t_start_rel": None, "interrupt_reason": why}
+            elif halted and (tid in parts or tid in lost):
+                r = {"task_id": tid, "worker": x["worker"], "state": "STARTED_INTERRUPTED", "t_start_rel": n / 1024, "n_eval_observed": f"≥ {partials.get(tid, 1)} · 미확인",
+                     "elapsed_s": ln["t_stop"] - n / 1024, "interrupt_reason": why}
+                if tid in parts:
+                    r["structural_partial"] = parts[tid]
+            else:
+                r = done(x, pa)
+                at(r, t0, n, 901.0 if x["unit"] == slow_unit and tid == ends[slow_unit] else 0.25)
+                if tweak:
+                    tweak(r)
+            pa.setdefault(x["unit"], []).append(r)
+        if skipped:
+            verdicts, _, post = after_wave(k + 1, us, pa, t0)
+            lines.append({**ident, "supervise_called": False, "reason": why, "units": verdicts, "post_checks": post, "global_stop_returned": why})
+            continue
+        ln.update(supervise_called=True, reason=None, global_stop=why)
+        if edit:
+            edit(ln, k + 1)
+        again = (p6 or {}).get(k + 1, P6)
+        verdicts, basis, post = after_wave(k + 1, us, pa, t0, ln, again, (told or {}).get(k + 1, ()))
+        returned = why if why is not None or not post else post_text(post, k + 1)
+        assert returned is None or last
+        lines.append({**ln, "units": verdicts, "post_checks": post, "global_stop_returned": returned})
+        closed = [u for u in us if verdicts[u]["p5"] == "WITHIN_900"] if one["ticks"] else []
+        one.update(closed_units=closed, closed_at={u: basis[u]["basis"]["last_end_rel"] + 0.5 for u in closed})
+        rules.append(one)
+        p6s.append(again)
+    made = books(units, hide, pa, lines, rules, p6s, BLANK, dl, HASHES, changed, odd=odd)
+    return on_disk(made)
+
+
+def on_disk(made):
+    """파일로 쓰고 읽은 것처럼 칸마다 따로 있는 기록 — 같은 객체를 두 파일이 나누어 가지면 한 곳만 바꾼 기록을 만들 수 없다."""
+    return {"mat": dict(MAT, rec_sha=dict(HASHES), store_bytes=REAL["END_RECORD"]["store_publish"]["bytes"]), **{k: marshal.loads(marshal.dumps(v, 2)) for k, v in made.items()}}
+
+
+def defects(r):
+    """완료 행의 결함 → [(P4 의 항목, 그 값, 무결성 기록의 글)] — 실행기가 보는 여러 결함 가운데 평가 수와 걸린 시간의 둘만 옮겼다."""
+    out = []
+    if r["state"] == "COMPLETED" and r["termination"] != "solver_error" and not (type(r["n_eval"]) is int and r["n_eval"] >= 1 and r["wall"] >= 0):
+        out.append(("format", {"judgment": "합성"}, f"{r['termination']} 의 n_eval {r['n_eval']!r} · wall {r['wall']!r} — 비용 표본의 형식이 아니다"))
+    if r["state"] == "COMPLETED" and r["wall"] != r["t_end"] - r["t_start"]:
+        span = r["t_end"] - r["t_start"]
+        out.append(("wall", {"wall": r["wall"], "t_end_minus_t_start": span}, f"wall {r['wall']!r} ≠ t_end − t_start {span!r}"))
+    return out
+
+
+def after_wave(k, us, pa, t0, ln=None, p6=None, told=()):
+    """감시가 돌아온 뒤의 사후 검사 (reil_c4a_run.py:909 · :1132 · :1178–)."""
+    fails, broken, no_time = [], set(), {}
+
+    def fail(check, item, task_id=None, unit=None, **value):
+        fails.append({"wave": k, "check": check, "task_id": task_id, "unit": unit, "value": {"item": item, **value}})
+    if ln and ln["owned_alive_after"] != 0:
+        fail("P1", "owned_alive_after", owned_alive_after=ln["owned_alive_after"])
+    if ln and ln["drain_ok"] is not True:
+        fail("P1", "drain_ok", drain_ok=ln["drain_ok"])
+    for check, item, task_id, unit, value in told:
+        fail(check, item, task_id, unit, **value)
+    for u in us:
+        for r in pa[u]:
+            for item, value, _ in defects(r):
+                broken.add(u)
+                fail("P4", item, r["task_id"], u, **value)
+                if item == "wall":
+                    no_time.setdefault(u, []).append(r["task_id"])
+    verdicts, basis = {}, {}
+    for u in us:
+        v, info = "INCOMPLETE", {}
+        whole = all(r["state"] == "COMPLETED" for r in pa[u])
+        if whole and u in no_time:
+            v, info = "UNDETERMINED", {"why": "COMPLETED 행의 시각 근거 (P4 시각 항목) 없음", "tasks": no_time[u][:20]}
+        elif whole:
+            first = min(r["t_start_rel"] for r in pa[u])
+            end = max(r["t_end"] - t0 for r in pa[u])
+            v, info = "EXCEEDED_900" if end - first > 900 else "WITHIN_900", {"first_start_rel": first, "last_end_rel": end, "span_s": end - first, "limit_s": 900}
+        if v in ("EXCEEDED_900", "UNDETERMINED"):
+            fail("P5", v, None, u, **info)
+        verdicts[u], basis[u] = {"p4_ok": u not in broken, "p5": v}, {"verdict": v, "basis": info}
+    if ln:
+        over = [x for x in ln["samples"]["disk"] if x["value"] is not None and (x["value"][0] > ln["limits"]["disk_new"] or x["value"][1] < ln["limits"]["disk_free"])]
+        told = isinstance(ln["global_stop"], str) and ln["global_stop"].startswith("디스크 표본:")
+        if told or over:
+            fail("P6", "check_1_in_wave_sample", check_point="①", reason=ln["global_stop"], by_reason=told, samples_over=len(over),
+                 first_over={"t_after": over[0]["t_after"], "new": over[0]["value"][0], "free": over[0]["value"][1]} if over else None)
+        if p6["new"] > ln["limits"]["disk_new"]:
+            fail("P6", "disk_new", new=p6["new"], limit=ln["limits"]["disk_new"])
+        if p6["free"] < ln["limits"]["disk_free"]:
+            fail("P6", "disk_free", free=p6["free"], limit=ln["limits"]["disk_free"])
+    return verdicts, basis, fails
+
+
+def post_text(fails, k):
+    """감시의 중지가 없을 때의 까닭 — 순서상 첫 실패 (:973–:990)."""
+    f = sorted(fails, key=lambda f: "P1 P2 P3 P4 P5 P6".split().index(f["check"]))[0]
+    v, name = dict(f["value"]), {"P1": "정리", "P2": "필수 증거", "P3": "반환 행 신원", "P4": "최종 반환 재검증", "P5": "unit 900 s", "P6": "용량"}[f["check"]]
+    item = v.pop("item")
+    where = [f"unit {f['unit']}"] * (f["unit"] is not None) + [f"task {f['task_id']}"] * (f["task_id"] is not None)
+    text = f"{f['check']} {name} — {item}" + (f" ({' · '.join(where)})" if where else "") + " " + json.dumps(v, ensure_ascii=False, sort_keys=True)
+    return ("runner_a 사후 검사 — " + text + f" · wave {k} 실패 {len(fails)} 건")[:400]
+
+
+def books(units, hide, pa, lines, rules, p6s, base, dl, shas, changed=(), new=True, odd=None):
+    """기록기가 행과 감시 줄에서 계산해 적는 것 — `stage_a` · `rho_wave` · `plan_counts` (reil_c4_hb.py) · `RunnerA` · `_finish_a` (reil_c4a_run.py) · `_child_result` ·
+    `stage_verdict` (reil_c4a_launch.py) 의 글을 옮긴 것. hide = {unit: 미실행의 까닭} · p6s = wave 뒤에 다시 잰 용량 · base = 계산과 관계없는 칸을 가져올 기록 ·
+    shas = 파일의 sha256 · changed = 끝에서 달라진 입력 · new = 2b 가 더하는 칸 ·
+    odd = 실행이 끝날 때 어긋난 것 {이름: 글이나 수} — stage 단계의 예외 · supervise 감시 호출의 예외 · line 감시 줄 쓰기의 오류 · reread 입력을 다시 읽지 못함 ·
+    options 옵션을 다시 읽지 못함 · publish 게시의 오류 · stray run/ 의 모르는 파일 · bytes 끝 기록을 쓰기 전에 잰 산출 용량 · last_bytes 쓴 뒤에 잰 용량 · last_time 끝 기록을 다 쓴 시각."""
+    s, h, ident, cnt, warn, rule, res, op, end, run_a, meta, precheck = (clone(base[n]) for n in (
+        "STORE_A", "HEADER", "IDENTITY", "COUNTS", "WARNINGS", "RULE_A", "RESOURCES", "OPERATION", "END_RECORD", "RUN_A", "META", "PRECHECK"))
+    stop, events, sums, den, nr, rho, wave1, todo, odd = None, [], {}, {}, {}, [], [], iter(lines), odd or {}
+    planned = list(units) if lines else []
+
+    def event(kind, key, **kw):
+        events.append({"seq": len(events) + 1, "kind": kind, "key": key, **kw})
+
+    def lacking(u):
+        bad = sorted({r["state"] for r in pa[u] if r["state"] != "COMPLETED"})
+        return [f"완료가 아닌 상태 {bad}", "run 번호 누락 · 중복"] if bad else []
+
+    def not_run(u, category, reason):
+        nr[u] = {"category": category, "reason": reason}
+        event("not_run", u, category=category)
+        return {"status": "NOT_RUN", "category": category, "reason": reason}
+
+    def close(us, key):
+        halt = next(todo)["global_stop_returned"]
+        if halt:
+            event("global_stop", key, reason=halt)
+        for u in us:
+            event("phase_a_incomplete" if lacking(u) else "phase_a_complete", u, reasons=lacking(u))
+        return halt
+
+    for u in planned:
+        if u.startswith("rho|"):
+            continue
+        if u in hide:
+            not_run(u, hide[u], "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다" if hide[u] == GATE else "합성")
+        else:
+            wave1.append(u)
+    if lines:
+        stop = close(wave1, "phase_a wave 1")
+    for u in planned:
+        if not u.startswith("rho|"):
+            continue
+        if hide.get(u, PRE) != PRE:
+            rho.append(not_run(u, hide[u], "합성"))
+            continue
+        deps = [f"{d}|A0|{u.split('|')[2]}" for d in ("J_V", "J_D")]
+        held = [f"앞 파 전역 중지 ({stop}) — ρ 를 시작하지 않는다"] if stop else []
+        for d in deps:
+            if d in nr:
+                held.append(f"{d} 미실행 ({nr[d]['category']})")
+            elif lacking(d):
+                held.append(f"{d}: {'; '.join(lacking(d)[:3])}")
+        if not held:
+            sums.update({d: phase_a_summary(pa[d]) for d in deps})
+        if u in hide:
+            rho.append(not_run(u, PRE, "선행 미완 — " + " · ".join(held) + " (중단 · 선행 미완을 완료로 취급하지 않는다)" if held else
+                               f"분모 Ĵ⁽⁰⁾ 가 유한한 양수가 아님 (J_V {sums[deps[0]]['J0']} · J_D {sums[deps[1]]['J0']}) → 결합 UNFIT (A §1-2)"))
+            continue
+        den[u] = [sums[d]["J0"] for d in deps]
+        event("rho_start", u, denominators=list(den[u]))
+        stop = close([u], u)
+        rho.append({"status": "DONE", "denominators": list(den[u]), "complete": not lacking(u)})
+    rows = [r for rs in pa.values() for r in rs]                       # 실행 순서 (STORE_A 의 이름순과 다르다)
+    states = Counter(r["state"] for r in rows)
+    # 행 무결성
+    ri = {"ok": True, "units": {}}
+    for u, rs in pa.items():
+        errs = [{"kind": "field", "task_id": r["task_id"], "detail": text} for r in rs for _, _, text in defects(r)]
+        ri["units"][u] = {"integrity_ok": not errs, "n_rows": len(rs), "n_planned": 128, "structural": errs, "legit_incomplete": [r["task_id"] for r in rs if r["state"] != "COMPLETED"]}
+        ri["ok"] = ri["ok"] and not errs
+        if new:
+            whole, back = [r for r in rs if r["state"] == "COMPLETED"], [r["structural_partial"] for r in rs if "structural_partial" in r]
+            looked = sum(r["x_first"] is not None for r in whole)
+            ri["units"][u]["start"] = {"checked": len(whole), "observed": looked, "unobserved": len(whole) - looked, "partials": len(back),
+                                       "partials_unobserved": sum(q["x_first"] is None for q in back),
+                                       "not_returned": sum(r["state"] == "STARTED_INTERRUPTED" for r in rs) - len(back)}
+    s.update(planned_units=planned, not_run=nr, phase_a={u: pa[u] for u in sorted(pa)}, next_task_id=len(rows), rho_denominators=den, events=events, seq=len(events),
+             summaries=sums, row_integrity=clone(ri))
+    # 셈
+    classes = dict.fromkeys(CLASSES, 0)
+    for u, rs in pa.items():
+        classes["완료" if not lacking(u) else "미착수" if all(r["state"] == "NOT_STARTED" for r in rs) else "착수 뒤 중단"] += 1
+    skipped, stops = Counter(d["category"] for d in nr.values()), [e["reason"] for e in events if e["kind"] == "global_stop"]
+    unfit = sum(not lacking(u) and not any(r["witness"] == "valid" for r in rs) for u, rs in pa.items())
+    cnt["plan_counts"]["phase_a"].update(
+        planned_units=len(planned), run_units=len(pa), unit_classes=classes, not_run=dict(skipped), unaccounted_units=[], unfit_units=unfit, planned_runs=128 * len(planned),
+        executed_runs=states["COMPLETED"], run_states=dict(states), row_count_mismatch=0, not_run_runs=128 * len(nr), unaccounted_runs=0, global_stops=stops)
+    cnt.update(not_run=clone(nr), identities={"units": True, "runs": True})
+    keys = [k for r in rows for k in dict.fromkeys(r.get("warnings", ()))]
+    warn.update(keys=dict(Counter(keys)), keys_overflow=0, rows_inexact=sum(r.get("warnings_distinct_exact") is False for r in rows), n_truncated_sum=sum(r.get("warnings_n_truncated", 0) for r in rows),
+                n_total_sum=sum(r.get("warnings_n_total", 0) for r in rows))
+    warn["distinct_truncated_keys"]["value"] = len(set(keys))
+    # 규칙 · 운영 · 자원 기록
+    post = [f for ln in lines for f in ln["post_checks"]]
+    verdicts = {u: v for ln in lines for u, v in ln["units"].items()}
+    persistent = lines[-1]["global_stop_returned"] if lines else None
+    waves, op_waves, given, measured = [], [], iter(rules), iter(p6s)
+    for ln in lines:
+        called = ln["supervise_called"]
+        us = list(dict.fromkeys(ln["task_unit"][k] for k in sorted(ln["task_unit"], key=int)))
+        w = {"wave": ln["wave"], "supervise_called": called, "stop_rule": clone(next(given)) if called else None,
+             "p4_failures": [f for f in ln["post_checks"] if f["check"] == "P4"], "p5_units": after_wave(ln["wave"], us, pa, ln["t0"])[1]}
+        waves.append(w if called else dict(w, reason=ln["reason"]))
+        o = {k: ln[k] for k in ("wave", "supervise_called", "reason", "first_unit", "task_ids", "n_tasks", "t0", "t0_utc", "remaining", "global_stop_returned")}
+        o.update(n_post_checks=len(ln["post_checks"]), line_ok=True, line_error=None)
+        if called:
+            rss, pairs = ([x["value"] for x in ln["samples"][key] if x["value"] is not None] for key in ("rss", "disk"))
+            o.update(t_return=ln["t_return"], global_stop_supervise=ln["global_stop"], resources={
+                "rss_samples": len(ln["samples"]["rss"]), "rss_max": max(rss) if rss else None, "disk_samples": len(ln["samples"]["disk"]), "disk_new_max": max(v[0] for v in pairs) if pairs else None,
+                "disk_free_min": min(v[1] for v in pairs) if pairs else None, "p6": next(measured)})
+        op_waves.append(o)
+    rule.update(rules=rules, waves=waves, units=clone(verdicts), post_checks=clone(post))
+    res["waves"] = [{"wave": w["wave"], "resources": w.get("resources")} for w in op_waves]
+    count, unsure = Counter(f["check"] for f in post), [f["unit"] for f in post if f["value"]["item"] == "UNDETERMINED"]
+    problems = [f"{c} 실패 {count[c]} 건" for c in ("P1", "P2", "P3", "P4", "P6") if count[c]] + [f"P5 UNDETERMINED {len(unsure)} unit — {unsure[:5]}"] * bool(unsure)
+    broken_line, broken_call = ([{"wave": len(lines), "error": odd[k]}] if k in odd else [] for k in ("line", "supervise"))
+    problems += [f"SUPERVISOR_A 줄 쓰기 실패 1 회 — {e['error']}" for e in broken_line] + [f"supervise 예외 1 회 — {e['error']}" for e in broken_call]
+    if broken_line:
+        op_waves[-1].update(line_ok=False, line_error=odd["line"])
+    broke = [e for r in rules for e in r["errors"]]
+    problems += [f"StopRule_A 내부 예외 {len(broke)} 회 — {broke[0]}"[:400]] if broke else []
+    problems += [f"실행 예외 — {odd['stage']}"] if "stage" in odd else []
+    run = {"calls": len(lines), "supervise_calls": len(rules), "supervisor_lines": len(lines), "persistent_stop": persistent, "ok": not problems, "problems": problems}
+    stage = {"called": bool(lines), "stop": f"단계 A 전역 중지 — {stop} (계획 단위는 모두 기록 · 분류했다)"[:2000] if stop else None, "error": None,
+             "result": {"planned": planned, "wave1": wave1, "rho": rho} if lines and not stop else None}
+    if "stage" in odd:
+        stage.update(error=odd["stage"], result=None)
+    late = dl["t_run0"] > dl["D_prep"]
+    op.update(stage_a=stage, prep_exceeded=late, deadlines=dl, waves=op_waves, runner=run, supervise_errors=broken_call, line_errors=broken_line)
+    # 시작 · 끝 식별과 끝 기록
+    for name in changed:
+        ident["end"][name].update(sha256="끝에서 달라짐", ok=False)
+    if "reread" in odd:
+        changed = tuple(ident["end"])
+        ident.update(end={}, rehash_error=odd["reread"])
+    ident["changed"] = sorted(changed)
+    h.update(t_a0=dl["t_a0"], deadlines=dl, units=list(units), inputs_start=clone(ident["start"]))
+    told = [f"끝 식별 변화 {sorted(changed)}"] * bool(changed) + [f"끝 식별 재해시 실패 — {odd[k]}" for k in ("reread",) if k in odd] + [f"끝의 옵션 — {odd[k]}" for k in ("options",) if k in odd]
+    pre = {"ok": not told, "problems": told}
+    lost = [u for u in units if u not in planned]
+    expected = sorted({"END_RECORD.json", *RECORDED} | ({"SUPERVISOR_A.jsonl"} if lines else set()))
+    broken = [u for u, d in ri["units"].items() if not d["integrity_ok"]]
+    pub = {k: v for k, v in end["store_publish"].items() if k != "bytes"} if "publish" in odd else end["store_publish"]
+    pub.update(sha256=None if "publish" in odd else shas["STORE_A.json"], ok="publish" not in odd, error=odd.get("publish"))
+    kept = [n for n in RECORDED if "publish" not in odd or n != "STORE_A.json"]
+    there = sorted([n for n in expected if n != "END_RECORD.json" and (n in kept or n == "SUPERVISOR_A.jsonl")] + [odd[k] for k in ("stray",) if k in odd])
+    set_ok, over = there == [n for n in expected if n != "END_RECORD.json"], "OUTPUT_LIMIT_EXCEEDED"
+    before = {"files": {n: shas[n] for n in kept}, "names": there, "expected": expected, "file_set_ok": set_ok, "record_state": over if "bytes" in odd else "COMPLETE"}
+    reasons = [f"사전 대조 — {'; '.join(pre['problems'])}"[:600]] if told else []
+    reasons += [f"ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit {broken[:10]} (전체 {len(broken)})"[:600]] if broken else []
+    reasons += [f"COUNTS — unaccounted_units {lost} · unaccounted_runs {128 * len(lost)} · row_count_mismatch 0"[:600]] if lost else []
+    reasons += [f"STORE_A — 게시 실패 (재시도 없음): {odd['publish']}"] if "publish" in odd else []
+    reasons += [f"기록 — file_set_ok {set_ok} · record_state {before['record_state']}"] if not set_ok or "bytes" in odd else []
+    reasons += [f"runner_a — {'; '.join(problems)}"[:600]] if problems else []
+    reasons += [f"D_clean — 마지막 wave 의 반환 t_rec0 {dl['t_rec0']:.3f} > D_clean {dl['D_clean']:.3f}"] if dl["t_rec0"] > dl["D_clean"] else []
+    ready, out = [], {}
+    for u in pa:
+        d, v = ri["units"][u], verdicts[u]
+        why = (["무결성 — ROW_INTEGRITY_A 구조적 행 오류"] * (not d["integrity_ok"]) + [f"미완 — phase_a_complete false: {'; '.join(lacking(u)[:3])}"] * bool(lacking(u))
+               + ["P4 — 최종 반환 재검증 실패"] * (not v["p4_ok"]) + [f"P5 {v['p5']}"] * (v["p5"] != "WITHIN_900"))
+        if reasons or why:
+            out[u] = ["실행 유효성 false — 인계 0"] if reasons else why
+        else:
+            ready.append(u)
+    end["experiment"].update(stage_a=clone(stage), persistent_stop=persistent, post_checks=len(post), unit_verdicts={u: v["p5"] for u, v in verdicts.items()}, not_run=clone(nr),
+                             unit_classes=dict(classes), run_states=dict(states), executed_runs=states["COMPLETED"], global_stops=list(stops), unfit_units=unfit)
+    end.update(store_publish=pub, records_before_end=before)
+    if "options" in odd:
+        end.update(options=None, options_error=odd["options"])
+    end.update(validity={"valid": not reasons, "reasons": reasons}, deadlines=dl, prep_exceeded=late, waves=len(lines), handoff={"units": sorted(ready), "excluded": out},
+               counts_for_validity={"unaccounted_units": lost, "unaccounted_runs": 128 * len(lost), "row_count_mismatch": 0, "plan_units_missing_from_store": lost},
+               runner=dict(run, line_errors=clone(broken_line), supervise_errors=clone(broken_call)), row_integrity_ok=ri["ok"], pre=pre)
+    # 실행기 밖 — run-a 의 출력 요약과 launcher 의 끝 기록
+    run_a.update(ok=not reasons, validity=clone(end["validity"]), handoff=clone(end["handoff"]), store_publish=clone(end["store_publish"]))
+    run_a["record"].update(files={n: shas[n] for n in (*kept, "END_RECORD.json")}, names=sorted([*there, "END_RECORD.json"]), file_set_ok=set_ok, state=before["record_state"])
+    sizes = [odd["bytes"], odd["bytes"] + 4096] if "bytes" in odd else [odd["last_bytes"]] if "last_bytes" in odd else []
+    if sizes:                                                         # 쓰고 나서 잰 산출 용량이 상한을 넘었다 (reil_c4_monitor.py:404)
+        run_a["record"].update(state=over, output_bytes_after=sizes[-1], limit_violations=["size"],
+                               problems=[f"최종 쓰기 뒤 산출 {n} B > 상한 {LIMITS['disk_new']} B — 성공으로 종결하지 않는다" for n in sizes])
+    if "last_time" in odd:                                            # 기록 한도 뒤에 끝났다 (reil_c4_monitor.py:398)
+        run_a["record"].update(state="RECORD_INCOMPLETE", final_snapshot=odd["last_time"], limit_violations=["time"],
+                               problems=[f"최종 snapshot {odd['last_time']:.3f} s > 기록 한도 {dl['D_rec']} s — 파일 · 해시는 보존하고 미완으로 둔다"])
+    if "last_bytes" in odd or "last_time" in odd:                     # 끝 기록까지 쓴 뒤에야 넘었다 — run-a 의 출력에만 적힌다 (reil_c4a_run.py:1916 · :1922)
+        reasons = reasons + [f"기록 — file_set_ok {set_ok} · record_state {run_a['record']['state']}"]
+        run_a.update(ok=False, validity={"valid": False, "reasons": reasons}, handoff={"units": [], "excluded": {u: ["실행 유효성 false — 인계 0"] for u in pa}})
+    meta["child_result"] = {"ok": not reasons, "stop": None, "kind": None, "valid": not reasons, "reasons": list(reasons), "record_state": run_a["record"]["state"]}
+    meta["child"]["rc"] = 2 if reasons else 0
+    meta["stage"]["terms"].update(child_ok=not reasons, rc_0=not reasons)
+    meta["stage"]["complete"] = meta["handoff_allowed"] = not reasons
+    return {"STORE_A": s, "ROWS_A": {"rows": clone(rows), "n_rows": len(rows), "order": "STORE_A.phase_a 의 unit 순 · 행 순 (원행 그대로 — 고치지 않는다)"}, "SUPERVISOR_A": lines, "HEADER": h,
+            "IDENTITY": ident, "COUNTS": cnt, "ROW_INTEGRITY_A": ri, "WARNINGS": warn, "RULE_A": rule, "RESOURCES": res, "OPERATION": op, "END_RECORD": end,
+            "RUN_A": run_a, "META": meta, "PRECHECK": precheck}
+
+
+def phase_a_summary(rows):
+    """reil_c4_h.py:903 의 글."""
+    valid = sorted((r for r in rows if r["witness"] == "valid"), key=lambda r: (r["value"], r["run_id"]))
+    per_seed = {}
+    for k in (0, 1):
+        vs = [r["value"] for r in valid if r["seed"] == k]
+        per_seed[str(k)] = min(vs) if vs else None
+    top = valid[0] if valid else None
+    return {"n_rows": len(rows), "expected": 128, "complete": len(rows) == 128, "n_valid": len(valid), "unfit": not valid, "J0": top["value"] if top else None,
+            "x_hat": top["x"] if top else None, "argmin_run_id": top["run_id"] if top else None, "per_seed_min": per_seed,
+            "invalid_by_reason": dict(Counter(r["witness"].split(":", 1)[1] for r in rows if r["witness"].startswith("invalid:"))),
+            "termination_counts": dict(Counter(r["termination"] for r in rows)), "ranked_run_ids": [r["run_id"] for r in valid]}
+
+
+def resealed(doc):
+    """옛 봉인의 sha256 과 폴더 이름을 후보 봉인의 것으로 — 새 봉인으로 도는 실행의 HEADER · IDENTITY · launcher 기록은 이 자리들이 바뀐다."""
+    text = json.dumps(doc, ensure_ascii=False)
+    old = "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+    assert old in text
+    return json.loads(text.replace(old, PIN["seal"]).replace("reil_c6_rebuild_20261124", "reil_c6_opts2_20261223"))
+
+
+BLANK = {k: v for k, v in REAL.items() if k not in ("STORE_A", "RULE_A", "OPERATION")}
+BLANK.update({n: resealed(REAL[n]) for n in ("HEADER", "IDENTITY", "META", "PRECHECK")})
+BLANK.update(STORE_A={"schema": "reil-c4a-store-a-v2", "options": META}, RULE_A={"note": REAL["RULE_A"]["note"]}, OPERATION={},
+             END_RECORD=dict(REAL["END_RECORD"], schema="reil-c4a-end-record-v2", options=META, options_error=None))
+BLANK["HEADER"].update(maxfev=MAXFEV, options=dict(META, maxfev=MAXFEV))
+BLANK["HEADER"]["identity"].update(options_generation=GEN, full_c6_check="NOT_RUN")
+BLANK["HEADER"]["implementation_basis"]["opts_path"] = "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v4_20261224.md"
+
+
+def waves_zero():
+    """준비가 마감을 넘겨 한 wave 도 부르지 않은 실행 (유효하지 않다 — 계획한 unit 이 저장된 기록에 없다)."""
+    return on_disk(books(SMALL, {}, {}, [], [], [], BLANK, deadlines(late=True), HASHES))
+
+
+# ================================================================ 5. 정상 기록 — 앞의 일곱은 요청서 §6-1 의 폴더 시험에도 쓴다
+AFTER1 = {"rho|A0|2": PRE}
+ALL_RHO = {f"rho|A0|{i}": PRE for i in range(3)}
+PT = 1029                                                             # `stopped` 에서 부분 기록을 돌려받은 작업 — 둘째 ρ wave 의 run 5 (예측의 넷째 좌표가 정확히 1.0)
+CUT = {1029, 1030, 1031, 1032}                                        # 그 wave 에서 네 작업자가 하던 작업
+
+
+def halt(stop=structural, partials=(), lost=(), **kw):
+    """둘째 ρ wave 에서 다섯 작업을 끝낸 뒤 멈춘 실행."""
+    return folder(AFTER1, 2, stop, partials, lost, 5, **kw)
+
+
+def rows_of(rec):
+    return [r for rs in rec["STORE_A"]["phase_a"].values() for r in rs], rec["ROWS_A"]["rows"]
+
+
+def on_row(rec, tid, fn, files=2):
+    for rs in rows_of(rec)[:files]:
+        fn(next(r for r in rs if r["task_id"] == tid))
+
+
+def entry(rec, tid):
+    return next(e for ln in rec["SUPERVISOR_A"] for e in ln.get("structural") or [] if e["task_id"] == tid)
+
+
+def on_part(rec, tid, fn, places=3):
+    """부분 기록의 세 사본 — STORE_A 의 행 · ROWS_A 의 행 · 감시 줄의 항목."""
+    for rs in rows_of(rec)[:places]:
+        fn(next(r for r in rs if r["task_id"] == tid)["structural_partial"])
+    if places == 3:
+        fn(entry(rec, tid)["partial"])
+
+
+def no_witness(row):
+    return lambda r: solver_error(r, 6) if r["unit"] == f"J_D|A0|{row}" else None
+
+
+def zero_value(r):
+    if r["unit"] == "J_D|A0|0" and r["run_id"] == 0:
+        r.update(value=0.0, fun=0.0)
+
+
+def never_called(unit, ids):
+    return lambda r: solver_error(r, 0) if r["unit"] == unit and r["run_id"] in ids else None
+
+
+def other_witnesses(r):
+    """돌아온 점이 증인이 되지 못한 완료 행 넷 — 재평가 오류 · 비유한 값 · 비유한 점 · 허용을 넘은 잔차."""
+    if r["unit"] == "J_V|A1|0" and r["run_id"] in (1, 2, 3, 4):
+        lo, hi = box_of("A1")
+        r["x"] = {3: [float("nan"), *r["x"][1:]], 4: [r["x"][0], hi[1] + 1.0, *r["x"][2:]]}.get(r["run_id"], r["x"])
+        r["residuals"], r["feasibility_class"], r["active"] = residuals_of(tuple(r["x"]), tuple(lo), tuple(hi), True)
+        r.update({1: {"value": None, "components": None, "reeval_error": {"kind": "local", "type": "ValueError"}, "witness": "invalid:REEVAL_ERROR"},
+                  2: {"value": float("nan"), "witness": "invalid:NONFINITE"},
+                  3: {"value": float("nan"), "witness": "invalid:NONFINITE"},
+                  4: {"witness": "invalid:INFEASIBLE_RETURN"}}[r["run_id"]])
+
+
+def bad_wall(r):
+    if r["task_id"] == 1040:
+        r["wall"] = 0.5
+
+
+def launcher_says_no(term):
+    """run-a 가 끝난 뒤 launcher 의 확인 하나가 떨어진 끝 기록 (reil_c4a_launch.py:976 · :1028 · :1133)."""
+    def f(rec):
+        m = rec["META"]
+        if term == "check4_ok":
+            m["check4"].update(ok=False, bytes=2 * LIMITS["disk_new"])
+        else:
+            m["postcheck"].update(ok=False, problems=["합성"])
+        m["stage"]["terms"][term] = m["stage"]["complete"] = m["handoff_allowed"] = False
+    return f
+
+
+def launcher_error(rec):
+    """자식이 끝난 뒤 launcher 자신이 낸 오류 — 사후 대조와 따로 적히고 단계 판정을 거짓으로 만든다 (reil_c4a_launch.py:1127 · :1135)."""
+    m = rec["META"]
+    m["errors"] = [{"phase": "end", "type": "OSError", "message": "합성"}]
+    m["first_error"] = clone(m["errors"][0])
+    m["stage"]["terms"]["postcheck_ok"] = m["stage"]["complete"] = m["handoff_allowed"] = False
+
+
+def child_timed_out(rec):
+    """기록을 다 쓰고도 끝나지 않은 자식을 대기 마감에 끝냈다 (reil_c4a_launch.py:766 · :774)."""
+    m = rec["META"]
+    m["child"].update(rc=-15, timed_out=True)
+    m["stage"]["terms"].update(rc_0=False, timeout_false=False)
+    m["stage"]["complete"] = m["handoff_allowed"] = False
+
+
+def read_back(rec):
+    """판정기처럼 파일마다 따로 읽은 기록 (NaN 의 같음은 객체가 아니라 글로 본다)."""
+    return {k: v if k == "mat" else json.loads(json.dumps(v)) for k, v in rec.items()}
+
+
+def changed_after(rec, fn):
+    fn(rec)
+    return rec
+
+
+def second_error(rec):
+    """두 부분 기록이 서로 다른 오류로 멈춤 — 중지의 까닭은 첫 사건의 것이다."""
+    entry(rec, 1030)["type"] = "KeyError"
+    on_part(rec, 1030, lambda q: q["stop_error"].__setitem__("type", "KeyError"))
+
+
+def leftover_process(ln, k):
+    if k == 3:
+        ln["owned_alive_after"] = 1
+
+
+NORMAL = {
+    "complete": folder,
+    "stopped": lambda: halt(partials={PT: 3}, lost={1030}),
+    "no_call_row": lambda: folder(tweak=never_called("J_V|A0|1", {7})),
+    "stopped_no_call_partial": lambda: halt(partials={PT: 0}, lost={1030}),
+    "rho_precondition": lambda: folder({"rho|A0|1": PRE}, tweak=no_witness(1)),
+    "last_wave_not_started": lambda: folder(uncalled=True),
+    "first_wave_stop_no_call": lambda: folder(ALL_RHO, 0, partials={1: 0}, lost={0, 2, 3}),
+    "waves_zero": waves_zero,
+    "zero_denominator_rho_not_run": lambda: folder({"rho|A0|0": PRE}, tweak=zero_value),
+    "first_wave_stop_midway": lambda: folder(ALL_RHO, 0, partials={300: 2}, lost={301, 302, 303}, done_first=300),
+    "stopped_after_all_rows_finished": lambda: folder(ALL_RHO, slow_unit="J_V|A1|0"),
+    "measurement_deadline": lambda: halt(deadline, lost=CUT),
+    "late_structural_after_the_deadline": lambda: halt(deadline, {PT: 3}, {1030}),
+    "partial_with_nan": lambda: read_back(changed_after(halt(partials={PT: 3}, lost={1030}), lambda r: on_part(r, PT, lambda q: q.__setitem__("fun", float("nan"))))),
+    "first_notice_failed": lambda: changed_after(halt(partials={PT: 1}, lost={1030}), lambda r: on_row(r, PT, lambda q: q.__setitem__("n_eval_observed", "≥ 0 · 미확인"))),
+    "stop_rule_event": lambda: halt(extra=[RULE_EVENT], lost={1029, 1030}),
+    "two_partials": lambda: halt(partials={1029: 3, 1030: 2}, lost={1031}),
+    # v4 에서 더한 것 — 감시 · 규칙이 멈추는 나머지 까닭과 부분 기록의 다른 꼴
+    "partial_without_a_count": lambda: changed_after(halt(partials={PT: 0}, lost={1030}), lambda r: on_part(r, PT, lambda q: q.pop("n_eval") and None)),
+    "stopped_in_reevaluation": lambda: halt(partials={PT: 3}, lost={1030}, error=dict(STOP_ERROR, stage="reeval")),
+    "two_different_errors": lambda: changed_after(halt(partials={1029: 3, 1030: 2}, lost={1031}), second_error),
+    "rule_event_before_a_partial": lambda: halt(extra=[RULE_EVENT], partials={PT: 3}, lost={1030}),
+    "worker_event": lambda: halt(extra=[WORKER_EVENT], lost=CUT),
+    "deadline_seen_by_the_workers": lambda: halt(seen_by_workers),
+    "wave_that_never_began": lambda: folder(AFTER1, 2, never_began, rest=61.0),
+    "cost_stop": lambda: halt(cost, lost=CUT),
+    "unit_over_900_s": lambda: halt(unit_over, lost=CUT),
+    "memory_stop": lambda: halt(memory, lost=CUT),
+    "late_memory_sample": lambda: halt(late_sample, lost=CUT),
+    "dead_worker": lambda: halt(worker_died, lost=CUT),
+    "slow_unit_in_a_stopped_wave": lambda: folder(ALL_RHO, 0, deadline, lost={893, 894, 895}, done_first=893, slow_unit="J_V|A1|0"),
+    "rows_without_a_witness": lambda: read_back(folder(tweak=other_witnesses)),
+    # 유효하지 않지만 (인계 0) 앞뒤가 맞는 기록 — 무효는 판정기의 다른 항목이 말한다
+    "invalid_disk_stop": lambda: halt(disk, lost=CUT),
+    "invalid_rule_error": lambda: halt(rule_broke, lost=CUT),
+    "invalid_bad_wall_time": lambda: folder(AFTER1, tweak=bad_wall),
+    "invalid_process_left_behind": lambda: folder(AFTER1, edit=leftover_process),
+    "invalid_input_changed_at_the_end": lambda: folder(changed=("scripts/reil_p0.py",)),
+    "invalid_returned_too_late": lambda: folder(dl=dict(deadlines(), t_rec0=27600.0)),
+    # 실행은 유효한데 launcher 의 뒤쪽 확인이 떨어진 기록 — 인계를 막는 것은 launcher 의 기록을 보는 다른 항목이다
+    "launcher_size_check_failed": lambda: changed_after(folder(), launcher_says_no("check4_ok")),
+    "launcher_postcheck_failed": lambda: changed_after(folder(), launcher_says_no("postcheck_ok")),
+}
+FOLDER_ACCEPT = tuple(NORMAL)[:7]
+FIRST9 = 128 * 44 + 128 * 9                                           # 77 unit 에서 행 9 의 ρ wave 가 시작하는 작업 번호
+FULL = {"full_complete": lambda: folder(units=UNITS),
+        "full_stopped_at_row_9": lambda: folder({"rho|A0|10": PRE}, 10, partials={FIRST9 + 5: 3}, lost={FIRST9 + 6}, done_first=5, units=UNITS),
+        "full_without_the_rho_of_row_10": lambda: folder({"rho|A0|10": PRE}, tweak=no_witness(10), units=UNITS)}
+
+
+# ================================================================ 6. 거부 경우 — (이름, {항목: (번호, 이름)}, 바탕, 바꾸는 함수). 행은 두 파일 · 부분 기록은 세 곳을 함께 바꾼다
+FAKE = "구조 오류: AttributeError (ours · optimize) 합성"
+LATE = "단계 경계 — 남은 측정 시간 12.000 s ≤ 60 s — wave 4 를 시작하지 않는다 (D_meas 26400.000)"
+
+
+def S(n, name):
+    return {"start_match": (n, name)}
+
+
+def O(n, name):
+    return {"options_binding": (n, name)}
+
+
+def put(*path, value):
+    def f(rec):
+        d = rec
+        for k in path[:-1]:
+            d = d[k]
+        d[path[-1]] = value
+    return f
+
+
+def both(*fns):
+    """여러 변경을 차례로."""
+    def f(rec):
+        for fn in fns:
+            fn(rec)
+    return f
+
+
+def made(make, *fns):
+    """바탕의 이름 없이 바로 지은 기록을 고친다."""
+    return lambda: changed_after(make(), both(*fns))
+
+
+def nudge(key):
+    return lambda r: r.__setitem__(key, [r[key][0] + 0.001] + r[key][1:])
+
+
+def both_points(r):
+    nudge("x_base")(r)
+    r["x_first"] = list(r["x_base"])
+
+
+def in_unit(rec, unit, fn):
+    """한 unit 의 행 목록을 두 파일에서 함께 바꾼다."""
+    rs = rec["STORE_A"]["phase_a"][unit]
+    ids = {r["task_id"] for r in rs}
+    at = next(i for i, r in enumerate(rec["ROWS_A"]["rows"]) if r["task_id"] in ids)
+    fn(rs)
+    rec["ROWS_A"]["rows"][at:at + 128] = clone(rs)
+
+
+def swap_pair(rs):
+    for k in ("run_id", "x0"):
+        rs[2][k], rs[3][k] = rs[3][k], rs[2][k]
+
+
+def swap_units(rec):
+    pa, rows = rec["STORE_A"]["phase_a"], rec["ROWS_A"]["rows"]
+    pa["J_V|A0|0"], pa["J_V|A1|0"] = pa["J_V|A1|0"], pa["J_V|A0|0"]
+    rows[0:128], rows[128:256] = rows[128:256], rows[0:128]
+
+
+def unseen(**kw):
+    def f(r):
+        solver_error(r, 0)
+        r.update(kw)
+    return f
+
+
+def everywhere(rec):
+    w = dict(OPT, final_tr_radius="1e-05")
+    for f in ("HEADER", "STORE_A", "END_RECORD"):
+        rec[f]["options"]["passed"] = dict(w)
+    for rs in rows_of(rec):
+        for r in rs:
+            r["options_received"] = dict(w)
+
+
+def reword(old, new, files=PARTS):
+    """기록 전체에서 글 하나를 바꾼다 — 사본은 모두 같고 근거가 되는 칸은 그대로다."""
+    def f(rec):
+        for n in files:
+            text = json.dumps(rec[n], ensure_ascii=False)
+            if old in text:
+                rec[n] = json.loads(text.replace(old, new))
+    return f
+
+
+def table(rec, fn):
+    """봉인의 표를 바꾸고 두 sha256 과 기록에 적힌 값을 모두 맞춘다 — 바이트가 아니라 칸의 확인이 걸리게."""
+    rec["mat"]["opt"] = clone(rec["mat"]["opt"])
+    fn(rec["mat"]["opt"])
+    rec["pin"] = dict(PIN_SMALL, seal="새 MANIFEST", options="새 표")
+    rec["mat"].update(seal_sha="새 MANIFEST", opt_sha="새 표", seal=dict(rec["mat"]["seal"], **{"COBYQA_OPTIONS.json": "새 표"}))
+    reword(PIN["seal"], "새 MANIFEST")(rec)
+    for f in ("HEADER", "STORE_A", "END_RECORD"):
+        rec[f]["options"]["sealed_sha256"] = "새 표"
+
+
+def add_rho(rec, uid, den):
+    rec["STORE_A"]["rho_denominators"][uid] = den
+
+
+def ran_on_zero(rec):
+    """분모가 0 인데 ρ 가 돈 기록 — 적힌 분모도 0 으로 맞춘다."""
+    on_row(rec, 256, lambda q: q.update(value=0.0, fun=0.0))
+    add_rho(rec, "rho|A0|0", [1.0, 0.0])
+
+
+FOLDER_REFUSE = [                                                      # 요청서 §6-1 — 폴더의 사본으로도 보는 거부 40 (v2 의 이름 그대로 · 판정 전체 거짓 · 인계 0 까지)
+    ("box_file", S(1, "box_file"), "complete", put("mat", "box_sha", value="다름")),
+    ("npy_file", S(1, "npy_files"), "complete", lambda r: r["mat"].update(npy_sha=dict(r["mat"]["npy_sha"], **{"sobol_A0_their_box_seed0.npy": "다름"}))),
+    ("arrays_manifest", S(1, "arrays_manifest"), "complete", put("mat", "arr_sha", value="다름")),
+    ("unit_hidden_wrong_reason", S(2, "not_run_reason"), None, lambda: folder({"J_V|A1|0": GATE})),
+    ("unit_hidden_data_gate", S(2, "not_run_reason"), None, lambda: folder({"J_D|A0|1": "NOT_RUN:JD_EMPTY_MASK", "rho|A0|1": "NOT_RUN:JD_EMPTY_MASK"})),
+    ("rho_hidden", S(2, "rho_not_run_without_cause"), None, lambda: folder({"rho|A0|1": PRE})),
+    ("rho_hidden_before_the_stop", S(2, "rho_not_run_without_cause"), None,
+     lambda: folder({"rho|A0|0": PRE, "rho|A0|2": PRE}, 1, partials={897: 3}, lost={898}, done_first=1)),
+    ("supervisor_x0", S(4, "line_plan"), "complete", lambda r: nudge(1)(r["SUPERVISOR_A"][0]["task_run_x0"]["3"])),
+    ("pair_swap", S(5, "row_identity"), "complete", lambda r: in_unit(r, "J_V|A1|0", swap_pair)),
+    ("unit_swap", S(5, "task_order"), "complete", swap_units),
+    ("row_order_in_unit", S(5, "task_order"), "complete", lambda r: in_unit(r, "J_V|A1|0", lambda rs: rs.insert(5, rs.pop(6)))),
+    ("duplicate_row", S(5, "task_order"), "complete", lambda r: in_unit(r, "J_V|A1|0", lambda rs: rs.__setitem__(9, clone(rs[8])))),
+    ("missing_row", S(5, "task_order"), "complete", lambda r: in_unit(r, "J_V|A1|0", lambda rs: rs.pop() and None)),
+    ("rows_a_only", S(5, "rows_copy"), "complete", lambda r: r["ROWS_A"]["rows"][77].__setitem__("wall", 0.5)),
+    ("x_base_and_x_first_changed", S(6, "start_value"), "complete", lambda r: on_row(r, 140, both_points)),
+    ("x_first_only", S(6, "first_call"), "complete", lambda r: on_row(r, 140, nudge("x_first"))),
+    ("moved_flag_only", S(6, "start_value"), "complete", lambda r: on_row(r, 140, lambda q: q.__setitem__("start_moved", [not q["start_moved"][0]] + q["start_moved"][1:]))),
+    ("no_call_with_value", S(6, "no_call_value"), "complete", lambda r: on_row(r, 140, lambda q: unseen(x_first=list(q["x_base"]))(q))),
+    ("no_call_without_note", S(6, "no_call_note"), "complete", lambda r: on_row(r, 140, unseen(x_first_note=None))),
+    ("evaluated_without_value", S(6, "first_call"), "complete", lambda r: on_row(r, 140, lambda q: q.__setitem__("x_first", None))),
+    ("partial_x_base_and_x_first_changed", S(7, "partial_start_value"), "stopped", lambda r: on_part(r, PT, both_points)),
+    ("partial_missing_in_row", S(7, "pair"), "stopped", lambda r: on_row(r, PT, lambda q: q.pop("structural_partial") and None)),
+    ("partial_missing_in_line", S(7, "pair"), "stopped", lambda r: r["SUPERVISOR_A"][-1]["structural"].clear()),
+    ("partial_no_call_with_value", S(7, "partial_no_call_value"), "stopped_no_call_partial", lambda r: on_part(r, PT, lambda q: q.__setitem__("x_first", list(q["x_base"])))),
+    ("unit_never_observed", S(8, "handoff_unobserved"), None, lambda: folder(tweak=never_called("J_V|A1|0", range(128)))),
+    ("seal_manifest", {**S(1, "seal_manifest"), **O(1, "seal_manifest")}, "complete", put("mat", "seal_sha", value="다름")),
+    ("options_file", O(1, "options_file"), "complete", put("mat", "opt_sha", value="다름")),
+    ("planned_value", O(2, "planned"), "complete", lambda r: table(r, lambda t: t["options"]["final_tr_radius"].__setitem__("planned", "1e-05"))),
+    ("documented_false", O(2, "documented"), "complete", lambda r: table(r, lambda t: t["options"]["scale"].__setitem__("documented", False))),
+    ("accepted_false", O(2, "accepted"), "complete", lambda r: table(r, lambda t: t.__setitem__("accepted", False))),
+    ("implementation_names", O(2, "implementation"), "complete", lambda r: table(r, lambda t: t["implementation_files_sha256"].pop(IMPL[2]) and None)),
+    ("header_options", O(3, "meta"), "complete", put("HEADER", "options", "passed", value=dict(OPT, initial_tr_radius="1.0"))),
+    ("store_options", O(3, "meta"), "complete", put("STORE_A", "options", "passed", value=dict(OPT, initial_tr_radius="1.0"))),
+    ("end_options", O(3, "meta"), "complete", put("END_RECORD", "options", "passed", value=dict(OPT, initial_tr_radius="1.0"))),
+    ("one_value_everywhere", O(3, "meta"), "complete", everywhere),
+    ("header_generation", O(4, "identity"), "complete", put("HEADER", "identity", "options_generation", value="cobyqa-opts-v1")),
+    ("store_schema_v1", O(5, "schema"), "complete", put("STORE_A", "schema", value="reil-c4a-store-a-v1")),
+    ("end_schema_v1", O(5, "schema"), "complete", put("END_RECORD", "schema", value="reil-c4a-end-record-v1")),
+    ("one_row", O(6, "row_options"), "complete", lambda r: on_row(r, 140, lambda q: q.__setitem__("options_received", dict(OPT, initial_tr_radius="1.0")))),
+    ("one_partial", O(6, "partial_options"), "stopped", lambda r: on_part(r, PT, lambda q: q.__setitem__("options_received", dict(OPT, initial_tr_radius="1.0")))),
+]
+
+
+def entry_twice(rec):
+    s = rec["SUPERVISOR_A"][-1]["structural"]
+    s.append(clone(s[0]))
+
+
+def hide_partial(rec, tid=PT):
+    on_row(rec, tid, lambda q: q.pop("structural_partial") and None)
+
+
+def unnumbered(rec):
+    """번호를 지운 항목에 부분 기록을 남기고 행의 것은 지움 — 돌려받은 부분 기록이 '돌려받지 못함' 으로 숨는다."""
+    entry(rec, PT)["task_id"] = None
+    hide_partial(rec)
+
+
+def erased(rec):
+    rec["SUPERVISOR_A"][-1]["structural"].clear()
+    hide_partial(rec)
+
+
+def true_id(rec):
+    rec["SUPERVISOR_A"][0]["structural"][0]["task_id"] = True
+
+
+def quietly_unfinished(rec):
+    """중지가 없는 wave 의 행 하나를 시작 안 함으로 — p5 와 인계까지 맞춘다."""
+    on_row(rec, 140, lambda q: (q.clear(), q.update(task_id=140, worker=0, state="NOT_STARTED", t_start_rel=None, interrupt_reason="합성"))[0:0])
+    rec["SUPERVISOR_A"][0]["units"]["J_V|A1|0"]["p5"] = "INCOMPLETE"
+    rec["END_RECORD"]["handoff"]["units"].remove("J_V|A1|0")
+    rec["END_RECORD"]["handoff"]["excluded"]["J_V|A1|0"] = ["합성"]
+
+
+def dropped_and_noted(rec):
+    rec["END_RECORD"]["handoff"]["units"].remove("J_V|A1|0")
+    rec["END_RECORD"]["handoff"]["excluded"]["J_V|A1|0"] = ["합성"]
+
+
+def fake_stop(rec):
+    """마지막 감시 줄에만 중지를 적고 뒤의 ρ 를 숨김."""
+    rec["SUPERVISOR_A"][-1]["global_stop_returned"] = FAKE
+
+
+def other_wave(rec):
+    ls = rec["SUPERVISOR_A"]
+    ls[0]["structural"].append(ls[-1]["structural"].pop())
+
+
+def fewer_lines(rec):
+    for d in (rec["SUPERVISOR_A"], rec["RULE_A"]["rules"], rec["RULE_A"]["waves"]):
+        d.pop()
+    rec["END_RECORD"]["waves"] = 3
+    rec["END_RECORD"]["runner"].update(calls=3, supervise_calls=3, supervisor_lines=3)
+
+
+def flag_and_count(rec):
+    rec["SUPERVISOR_A"][0]["supervise_called"] = False
+    rec["RULE_A"]["waves"][0].update(supervise_called=False, stop_rule=None)
+    rec["RULE_A"]["rules"].pop(0)
+    rec["END_RECORD"]["runner"]["supervise_calls"] -= 1
+
+
+def look_started(rec):
+    """부르지 않은 wave 의 표지만 참으로 (부른 횟수도 맞춤)."""
+    rec["SUPERVISOR_A"][-1].update(supervise_called=True, reason=None, global_stop=LATE)
+    rec["RULE_A"]["rules"].append(clone(rec["RULE_A"]["rules"][-1]))
+    rec["RULE_A"]["waves"][-1].update(supervise_called=True, stop_rule=clone(rec["RULE_A"]["rules"][-1]))
+    rec["END_RECORD"]["runner"]["supervise_calls"] += 1
+
+
+def uncalled(rec):
+    """마지막 wave 를 '부르지 않음' 으로 앞뒤가 맞게 적는다 — 행은 완료한 그대로 둔다."""
+    ln = rec["SUPERVISOR_A"][-1]
+    ln.update(supervise_called=False, reason=LATE, global_stop_returned=LATE)
+    del ln["structural"], ln["global_stop"]
+    rec["RULE_A"]["rules"].pop()
+    rec["RULE_A"]["waves"][-1].update(supervise_called=False, stop_rule=None)
+    rec["END_RECORD"]["runner"].update(supervise_calls=3, persistent_stop=LATE)
+
+
+def stop_without_a_cause(rec):
+    """돌려준 중지와 끝 기록의 지속 중지는 서로 같지만 감시의 중지도 사후 검사도 없다."""
+    fake_stop(rec)
+    rec["END_RECORD"]["runner"]["persistent_stop"] = FAKE
+
+
+def early_stop(rec):
+    rec["SUPERVISOR_A"][0].update(global_stop=FAKE, global_stop_returned=FAKE)
+
+
+def extra_unit(rec):
+    rec["STORE_A"]["phase_a"]["J_Vs|A0|0"] = clone(rec["STORE_A"]["phase_a"]["J_V|A0|0"])
+
+
+def entry_of(tid, on_the_row=False):
+    """마지막 감시 줄에 그 작업의 항목을 하나 더 (행에도 같은 부분 기록을 둘 수 있다)."""
+    def f(rec):
+        e = clone(entry(rec, PT))
+        e.update(task_id=tid)
+        rec["SUPERVISOR_A"][-1]["structural"].append(e)
+        if on_the_row:
+            on_row(rec, tid, lambda q: q.__setitem__("structural_partial", clone(e["partial"])))
+    return f
+
+
+def one_sided_type(rec):
+    entry(rec, PT)["partial"]["worker"] = True
+
+
+def true_at_one(key):
+    """예측이 정확히 1.0 인 좌표에 true — 값으로는 같다."""
+    def f(rec):
+        r = next(r for r in rows_of(rec)[0] if r["unit"] == "J_V|A0|2" and 1.0 in r["x_base"])
+        j = r["x_base"].index(1.0)
+        on_row(rec, r["task_id"], lambda q: q[key].__setitem__(j, True))
+    return f
+
+
+def rules_at(k, fn):
+    """RULE_A 의 두 사본 (규칙 목록 · wave 목록) 에서 k 째 규칙을 함께 바꾼다."""
+    return lambda rec: [fn(d) for d in (rec["RULE_A"]["rules"][k], rec["RULE_A"]["waves"][k]["stop_rule"])][0:0]
+
+
+ONLY_2 = {"rho|A0|2": PRE}
+DIRECT_REFUSE = [                                                      # 요청서 §6-1 — 확인 함수를 바로 불러서만 보는 거부 49 (v3 의 이름 그대로 · 맨 앞은 폴더에서 옮긴 것)
+    # 이런 행은 실행기의 재검증 (P4) 에도 걸려 실행이 무효가 된다 — 폴더에서는 다른 항목까지 거짓이라 여기서 본다
+    ("no_call_but_converged", S(6, "no_call_termination"), None,
+     lambda: folder(AFTER1, tweak=lambda q: q.update(n_eval=0, x_first=None, x_first_note=NO_CALL) if q["task_id"] == 1040 else None)),
+    ("data_unit_hidden_alone", S(2, "not_run_reason"), None, lambda: folder({"J_D|A0|1": "NOT_RUN:JD_EMPTY_MASK", "rho|A0|1": PRE})),
+    ("rho_run_on_a_zero_denominator", S(2, "rho_run_without_precondition"), "complete", ran_on_zero),
+    ("denominator_changed", S(2, "rho_denominators"), "complete", lambda r: add_rho(r, "rho|A0|1", [1.5, 2.0])),
+    ("call_flag_only", S(4, "uncalled_line"), "complete", put("SUPERVISOR_A", 0, "supervise_called", value=False)),
+    ("partial_task_id_changed", S(7, "partial_identity"), "stopped", lambda r: on_part(r, PT, lambda q: q.__setitem__("task_id", 896))),
+    ("partial_count_erased", S(7, "partial_eval_bound"), "stopped", lambda r: on_part(r, PT, lambda q: (q.pop("n_eval"), q.update(x_first=None, x_first_note=NO_CALL))[0:0])),
+    ("rule_maxfev", O(3, "maxfev"), "complete", rules_at(1, lambda d: d["params"].__setitem__("maxfev", 1024))),
+    ("record_file_changed_later", {**S(1, "record_files"), **O(1, "record_files")}, "complete", lambda r: r["mat"]["rec_sha"].__setitem__("STORE_A.json", "다름")),
+    ("waves_zero_without_the_deadline", S(2, "waves_zero"), "waves_zero", put("END_RECORD", "prep_exceeded", value=False)),
+    ("waves_zero_with_leftovers", S(2, "waves_zero"), "waves_zero", put("STORE_A", "not_run", "J_Vs|A0|0", value={"category": GATE, "reason": "합성"})),
+    ("deadline_flag_with_waves", S(2, "waves_zero"), "complete", put("END_RECORD", "prep_exceeded", value=True)),
+    ("stop_only_in_the_last_line", S(2, "stop"), None, made(lambda: folder(ONLY_2), fake_stop)),
+    ("stop_in_an_earlier_line", S(2, "stop"), "complete", early_stop),
+    ("stop_without_a_cause", S(2, "stop"), None, made(lambda: folder(ONLY_2), stop_without_a_cause)),
+    ("stop_seen_by_the_monitor_only", S(2, "stop"), "complete", put("SUPERVISOR_A", 1, "global_stop", value=FAKE)),
+    ("unknown_name_among_the_not_run", S(2, "not_run_reason"), "complete", put("STORE_A", "not_run", "J_X|A0|0", value={"category": GATE, "reason": "합성"})),
+    ("rho_hidden_as_a_gate", S(2, "not_run_reason"), "stopped", put("STORE_A", "not_run", "rho|A0|2", "category", value=GATE)),
+    ("denominator_for_a_rho_that_did_not_run", S(2, "rho_denominators"), "stopped", lambda r: add_rho(r, "rho|A0|2", [1.0, 2.0])),
+    ("rho_value_does_not_follow_the_denominators", S(2, "rho_value"), "complete", lambda r: on_row(r, 900, lambda q: q.__setitem__("value", q["value"] + 0.001))),
+    ("next_task_id_is_short", S(3, "next_task_id"), "complete", put("STORE_A", "next_task_id", value=1279)),
+    ("one_line_missing", S(4, "line_count"), "complete", fewer_lines),
+    ("call_flag_and_count", {**S(4, "uncalled_line"), **O(3, "rule_wave")}, "complete", flag_and_count),
+    ("uncalled_wave_marked_as_called", {**S(4, "called_line"), **O(3, "rule_wave")}, "last_wave_not_started", look_started),
+    ("uncalled_line_with_a_structural_list", S(4, "uncalled_line"), "last_wave_not_started", put("SUPERVISOR_A", -1, "structural", value=[])),
+    ("finished_rows_in_an_uncalled_wave", S(4, "uncalled_line"), "complete", uncalled),
+    ("unfinished_rows_without_a_stop", S(4, "missing_stop"), "complete", quietly_unfinished),
+    ("finished_unit_marked_incomplete", S(4, "unit_verdict"), "complete", put("SUPERVISOR_A", 0, "units", "J_V|A1|0", "p5", value="INCOMPLETE")),
+    ("call_count_only", {**S(4, "call_counts"), **O(3, "maxfev")}, "complete", put("END_RECORD", "runner", "supervise_calls", value=3)),
+    ("rows_of_a_unit_that_did_not_run", S(5, "unit_set"), "complete", extra_unit),
+    ("true_in_x_base", S(6, "start_type"), "complete", true_at_one("x_base")),
+    ("true_in_x_first", S(6, "first_call"), "complete", true_at_one("x_first")),
+    ("partial_x0_changed", S(7, "partial_identity"), "stopped", lambda r: on_part(r, PT, nudge("x0"))),
+    ("partial_copies_differ_in_type", S(7, "pair"), "stopped", one_sided_type),
+    ("entry_twice", S(7, "pair"), "stopped", entry_twice),
+    ("entry_number_is_true", S(7, "entry_task"), None, made(lambda: folder(ALL_RHO, 0, partials={1: 3}, lost={0, 2, 3}), true_id)),
+    ("entry_for_a_task_of_an_earlier_wave", S(7, "entry_task"), "stopped", entry_of(5)),
+    ("partial_on_a_finished_row", S(6, "row_result"), "stopped", entry_of(1024, True)),
+    ("entry_moved_to_an_earlier_line", S(4, "missing_stop"), "stopped", other_wave),
+    ("entry_without_partial", S(7, "entry_partial"), "stopped", lambda r: entry(r, PT).pop("partial") and None),
+    ("returned_partial_without_a_number", S(7, "entry_task"), "stopped", unnumbered),
+    ("returned_partial_erased_everywhere", S(7, "structural_missing"), "stopped", erased),
+    ("finished_unit_dropped_from_the_handoff", S(8, "handoff_list"), "complete", dropped_and_noted),
+    ("unfinished_unit_in_the_handoff", S(8, "handoff_list"), "stopped", lambda r: r["END_RECORD"]["handoff"]["units"].append("rho|A0|1")),
+    ("nothing_checked", S(8, "nothing_checked"), None, lambda: folder(ALL_RHO, 0, deadline, lost={0, 1, 2, 3})),
+    ("first_wave_not_started", S(8, "nothing_checked"), None, lambda: folder(ALL_RHO, uncalled=True)),
+    ("all_documented_false", O(2, "all_documented"), "complete", lambda r: table(r, lambda t: t.__setitem__("all_documented", False))),
+    ("options_error_without_a_field", O(3, "options_error"), "complete", lambda r: r["END_RECORD"].pop("options_error")),
+    ("identity_with_problems", O(4, "identity"), "complete", put("HEADER", "identity", "problems", value=["합성"])),
+]
+
+
+# ---------------------------------------------------------------- v4 에서 더한 거부 — 두 창이 v3 에서 든 반례와 우리가 찾은 것 · 여러 곳을 함께 바꾼 것
+def lone_event(rec):
+    """돌려받은 부분 기록을 세 곳에서 지우고, 그 사건은 번호 없는 (ours · optimize) 사건으로 남긴다."""
+    e = entry(rec, PT)
+    e["task_id"] = None
+    del e["partial"]
+    hide_partial(rec)
+
+
+def as_a_worker(rec):
+    lone_event(rec)
+    e = rec["SUPERVISOR_A"][-1]["structural"][0]
+    e["origin"] = "worker"
+    del e["stage"]
+
+
+def first_erased(rec):
+    rec["SUPERVISOR_A"][-1]["structural"].pop(0)
+    hide_partial(rec, 1029)
+
+
+def retold_as_a_deadline(rec):
+    """사건과 부분 기록을 지우고, 감시 줄과 끝 기록의 까닭만 '측정 마감' 으로 — 행에 적힌 까닭은 그대로다."""
+    erased(rec)
+    ln = rec["SUPERVISOR_A"][-1]
+    ln["global_stop"] = ln["global_stop_returned"] = rec["END_RECORD"]["runner"]["persistent_stop"] = deadline(dict(ln), None)
+
+
+def handed_over(rec, u="J_V|A1|0"):
+    ho = rec["END_RECORD"]["handoff"]
+    ho["units"] = sorted(ho["units"] + [u])
+    del ho["excluded"][u]
+
+
+def within(rec):
+    rec["SUPERVISOR_A"][0]["units"]["J_V|A1|0"]["p5"] = "WITHIN_900"
+    handed_over(rec)
+
+
+def rules_swapped(rec):
+    a, b = rec["RULE_A"]["waves"][-2:]
+    for k in ("supervise_called", "stop_rule"):
+        a[k], b[k] = b[k], a[k]
+
+
+def rule_copied(rec):
+    rec["RULE_A"]["rules"][1] = clone(rec["RULE_A"]["rules"][0])
+
+
+def nan_component(rec):
+    on_row(rec, 896, lambda q: q["components"].__setitem__("J_D", float("nan")))
+
+
+def nan_value(rec):
+    on_row(rec, 5, lambda q: q.__setitem__("value", float("nan")))
+
+
+def no_sample_over(rec):
+    """메모리 한도를 넘긴 표본만 낮춘다 — 요약 둘 (운영 · 자원 기록) 까지 맞춘다."""
+    v = rec["SUPERVISOR_A"][-1]["samples"]["rss"][-1]["value"] = 4096
+    for f in ("OPERATION", "RESOURCES"):
+        rec[f]["waves"][-1]["resources"]["rss_max"] = v
+
+
+def in_both(a, b, *path, value):
+    """같은 사실의 두 사본을 함께."""
+    return both(put(*a, *path, value=value), put(*b, *path, value=value))
+
+
+def made_valid(rec):
+    """늦게 돌아온 (무효인) 실행을 유효로 — 끝 기록의 유효성과 인계, run-a 의 출력 요약, launcher 의 기록을 모두 맞춘다."""
+    end, ready = rec["END_RECORD"], sorted(rec["STORE_A"]["phase_a"])
+    end.update(validity={"valid": True, "reasons": []}, handoff={"units": ready, "excluded": {}})
+    rec["RUN_A"].update(ok=True, validity=clone(end["validity"]), handoff=clone(end["handoff"]))
+    rec["META"]["child_result"].update(ok=True, valid=True, reasons=[])
+    rec["META"]["child"]["rc"] = 0
+    rec["META"]["stage"]["terms"].update(child_ok=True, rc_0=True)
+    rec["META"]["stage"]["complete"] = rec["META"]["handoff_allowed"] = True
+
+
+def event_gone(rec):
+    s = rec["STORE_A"]
+    s["events"].pop(3)
+    for i, e in enumerate(s["events"]):
+        e["seq"] = i + 1
+    s["seq"] = len(s["events"])
+
+
+def later_clean(rec):
+    for f in ("HEADER", "OPERATION", "END_RECORD"):
+        rec[f]["deadlines"]["D_clean"] += 1.0
+
+
+def later_record(rec):
+    for f in ("HEADER", "OPERATION", "END_RECORD"):
+        rec[f]["deadlines"]["t_rec0"] += 1.0
+
+
+def wrong_from_the_start(rec):
+    """시작할 때 이미 기대값과 다른 입력을 그대로 적은 기록 — 실행기라면 시작하지 않는다."""
+    for d in (rec["IDENTITY"]["start"], rec["IDENTITY"]["end"], rec["HEADER"]["inputs_start"]):
+        d["scripts/reil_p0.py"].update(sha256="0" * 64, ok=False)
+
+
+def zero_waves_in_time(rec):
+    """준비가 마감 안에 끝났는데 '넘겼다' 고 적고 한 wave 도 부르지 않은 기록 — 시각은 세 곳 모두 그대로 적는다."""
+    for f in ("HEADER", "OPERATION", "END_RECORD"):
+        rec[f]["deadlines"] = dict(deadlines(), t_rec0=600.0)
+
+
+def result_of_an_error(r):
+    r["x"] = [0.5, 0.5, 0.5, 0.5]
+
+
+JVS = "P0 끝점 수용 아님"
+MORE_REFUSE = [
+    ("returned_partial_made_an_unnumbered_event", S(7, "entry_task"), "stopped", lone_event),
+    ("returned_partial_made_a_worker_event", S(7, "structural_reason"), "stopped", as_a_worker),
+    ("first_of_two_events_erased", S(7, "structural_reason"), "two_different_errors", first_erased),
+    ("reason_replaced_except_in_the_rows", S(4, "row_reason"), "stopped", retold_as_a_deadline),
+    ("over_900_s_called_within", S(4, "unit_verdict"), "stopped_after_all_rows_finished", within),
+    ("over_900_s_called_within_and_the_check_erased", S(4, "unit_verdict"), "slow_unit_in_a_stopped_wave", both(within, put("SUPERVISOR_A", 0, "post_checks", value=[]))),
+    ("over_900_s_without_its_post_check", S(4, "post_checks"), "slow_unit_in_a_stopped_wave", put("SUPERVISOR_A", 0, "post_checks", value=[])),
+    ("rules_of_two_waves_swapped", {**S(9, "rule_copy"), **O(3, "rule_wave")}, "last_wave_not_started", rules_swapped),
+    ("rule_of_one_wave_written_twice", O(3, "rule_wave"), "complete", rule_copied),
+    ("nan_component_in_a_valid_rho_row", S(2, "valid_value"), "complete", nan_component),
+    ("nan_value_in_a_denominator_unit", S(2, "valid_value"), "complete", nan_value),
+    ("partial_count_is_text", S(7, "partial_eval_bound"), "stopped", lambda r: on_part(r, PT, lambda q: q.__setitem__("n_eval", "3"))),
+    ("called_with_59_s_left", S(4, "line_time"), None, lambda: folder(rest=59.0)),
+    ("bad_wall_time_in_a_row", S(4, "unit_verdict"), "complete", lambda r: on_row(r, 140, lambda q: q.__setitem__("wall", 0.5))),
+    ("bad_wall_time_without_its_post_check", S(4, "post_checks"), "invalid_bad_wall_time", lambda r: r["SUPERVISOR_A"][-1]["post_checks"].pop(0) and None),
+    ("unknown_row_state", S(5, "row_state"), "stopped", lambda r: on_row(r, 1030, lambda q: q.__setitem__("state", "INTERRUPTED"))),
+    ("started_row_without_a_start_time", S(5, "row_form"), "stopped", lambda r: on_row(r, 1030, lambda q: q.__setitem__("t_start_rel", None))),
+    ("solver_error_with_a_result", S(6, "row_result"), "no_call_row", lambda r: on_row(r, 391, result_of_an_error)),
+    ("witness_against_the_residuals", S(6, "row_witness"), "complete", lambda r: on_row(r, 140, lambda q: q.update(witness="invalid:INFEASIBLE_RETURN"))),
+    ("class_against_the_residuals", S(6, "row_witness"), "complete",
+     lambda r: on_row(r, 140, lambda q: q.__setitem__("residuals", {"box": "1/1000", "box_by_coord": ["1/1000", "0", "0", "0"], "g": "0"}))),
+    ("reason_replaced_everywhere", S(9, "stop_text"), "dead_worker", reword("작업자 1 비정상 종료 (exitcode -9) — 종료 메시지 없음", "단계 경계 — 측정 마감 21280.0 s · 신규 시작 중지 · 진행 중 작업 중단")),
+    ("sample_over_the_limit_erased", S(9, "stop_text"), "memory_stop", no_sample_over),
+    ("remaining_time_reworded_everywhere", S(9, "stop_text"), "last_wave_not_started", reword("남은 측정 시간 12.000 s", "남은 측정 시간 13.000 s")),
+    ("post_check_count_reworded_everywhere", S(9, "stop_text"), "stopped_after_all_rows_finished", reword("wave 1 실패 1 건", "wave 1 실패 2 건")),
+    ("process_left_behind_erased", S(9, "post_items"), "invalid_process_left_behind", put("SUPERVISOR_A", -1, "owned_alive_after", value=0)),
+    ("sample_summary_changed_in_both", S(9, "resources_copy"), "complete",
+     in_both(("OPERATION", "waves", 1), ("RESOURCES", "waves", 1), "resources", "rss_max", value=1)),
+    ("cost_projection_changed_in_both", S(9, "rule_record"), "cost_stop", rules_at(2, lambda d: d["ticks"][-1].__setitem__(7, 60005.0))),
+    ("unit_closed_before_its_last_row", S(9, "rule_record"), "complete", rules_at(0, lambda d: d["closed_at"].__setitem__("J_V|A1|0", 0.125))),
+    ("gate_reason_reworded_everywhere", S(10, "not_run_text"), "complete", reword(JVS, "합성")),
+    ("rho_reason_reworded_everywhere", S(10, "not_run_text"), "rho_precondition", reword("J_D None)", "J_D 2.0)")),
+    ("event_erased_and_renumbered", S(10, "store_copy"), "complete", event_gone),
+    ("start_count_changed_in_both", S(11, "integrity_copy"), "complete",
+     in_both(("STORE_A", "row_integrity"), ("ROW_INTEGRITY_A",), "units", "J_V|A1|0", "start", "observed", value=127)),
+    ("run_count_changed_in_both", S(11, "counts_copy"), "complete",
+     in_both(("COUNTS", "plan_counts", "phase_a"), ("END_RECORD", "experiment"), "executed_runs", value=1279)),
+    ("late_return_called_valid", S(12, "valid_pieces"), "invalid_returned_too_late", made_valid),
+    ("changed_input_not_listed", S(12, "identity_copy"), "invalid_input_changed_at_the_end", put("IDENTITY", "changed", value=[])),
+    ("arrays_changed_at_the_end", S(12, "arrays_copy"), None, lambda: folder(changed=("ARRAYS_MANIFEST.json",))),
+    ("seal_changed_at_the_end", O(4, "seal_copy"), None, lambda: folder(changed=("C6_MANIFEST.json",))),
+    ("deadline_moved_in_all_three", S(12, "deadline_copy"), "complete", later_clean),
+    ("recording_began_late_without_a_wave", S(12, "deadline_copy"), "waves_zero", later_record),
+    ("no_wave_although_the_preparation_was_in_time", S(12, "prep_time"), "waves_zero", zero_waves_in_time),
+    ("returned_point_moved_out_of_the_box", S(6, "row_witness"), "complete", lambda r: on_row(r, 140, lambda q: q["x"].__setitem__(0, 9.0))),
+    ("uncalled_line_with_samples", S(4, "uncalled_line"), "last_wave_not_started", put("SUPERVISOR_A", -1, "samples", value={"rss": [], "disk": []})),
+    ("called_line_without_its_exit_codes", S(4, "called_line"), "complete", lambda r: r["SUPERVISOR_A"][0].pop("exitcodes") and None),
+    ("wave_returned_before_it_began", S(4, "line_time"), "complete", in_both(("SUPERVISOR_A", 0), ("OPERATION", "waves", 0), "t_return", value=1000.0)),
+    ("wave_returned_before_the_watch_stopped", S(9, "stop_text"), "complete", in_both(("SUPERVISOR_A", 0), ("OPERATION", "waves", 0), "t_return", value=1028.0)),
+    ("time_limit_changed_in_one_approval_copy", S(12, "approval_copy"), "complete", put("HEADER", "approval", "binding", "times_s", "measure", value=51600.0)),
+    ("gate_voltage_changed", S(12, "header_copy"), "complete", put("HEADER", "p0_binding", "rows", 0, "V_first", value=2.0)),
+    ("input_already_different_at_the_start", S(12, "identity_copy"), "complete", wrong_from_the_start),
+    ("failed_input_check_called_equal", S(12, "identity_copy"), "invalid_input_changed_at_the_end", put("IDENTITY", "end", "scripts/reil_p0.py", "ok", value=True)),
+    ("output_over_the_limit_called_complete", S(12, "run_a_copy"), "complete", put("RUN_A", "record", "output_bytes_after", value=2 * LIMITS["disk_new"])),
+    ("size_check_failed_but_the_stage_is_complete", S(12, "launcher_copy"), "complete", put("META", "check4", "ok", value=False)),
+    ("precheck_failed_but_the_run_was_handed_over", S(12, "launcher_copy"), "complete", put("PRECHECK", "ok", value=False)),
+    ("started_row_in_a_wave_that_was_not_called", S(4, "uncalled_line"), "last_wave_not_started",
+     lambda r: on_row(r, 1200, lambda q: q.update(state="STARTED_INTERRUPTED", t_start_rel=0.5))),
+    ("evaluation_count_is_not_an_integer", S(6, "eval_count"), None, lambda: folder(AFTER1, tweak=lambda r: r["task_id"] == 1030 and r.__setitem__("n_eval", 5.0))),
+    ("span_of_the_long_unit_changed_in_both", S(9, "post_items"), "stopped_after_all_rows_finished",
+     in_both(("SUPERVISOR_A", 0), ("RULE_A",), "post_checks", 0, "value", "span_s", value=950.0)),
+    ("integrity_called_bad_in_all_three", S(11, "integrity_copy"), "complete",
+     both(in_both(("STORE_A", "row_integrity"), ("ROW_INTEGRITY_A",), "ok", value=False), put("END_RECORD", "row_integrity_ok", value=False))),
+    ("missing_columns_listed_for_a_good_row", S(11, "integrity_copy"), "complete",
+     in_both(("STORE_A", "row_integrity"), ("ROW_INTEGRITY_A",), "units", "J_V|A1|0", "structural", value=[{"task_id": 130, "problem": "합성"}])),
+]
+BASE = {}
+
+
+def build(case):
+    """경우 하나의 기록 → (기록, 고정값)."""
+    name, want, base, fn = case
+    if base is None:
+        rec = fn()
+    else:
+        if base not in BASE:
+            BASE[base] = pickle.dumps(NORMAL[base](), -1)
+        rec = pickle.loads(BASE[base])
+        fn(rec)
+    return rec, rec.pop("pin", PIN_SMALL)
+
+
+def touched(case, rec, pin):
+    """바탕에서 바뀐 기록의 이름 (재료의 바이트는 '재료' · 판정기의 두 고정값까지 맞춘 것은 그렇게 적는다)."""
+    if case[2] is None:
+        return "기록을 다시 만듦"
+    old = pickle.loads(BASE[case[2]])
+    return " · ".join(["재료" if n == "mat" else n for n in PARTS + ("mat",) if not eq(rec[n], old[n])] + (["고정값 둘"] if pin is not PIN_SMALL else []))
+
+
+def holds(want, got):
+    """시험의 단언 — 적힌 항목만 거짓이고 번호와 이름이 맞고, 나머지 항목은 참."""
+    return all((v[0] is False and (v[1], v[2]) == want[k]) if k in want else v[0] is True for k, v in got.items())
+
+
+def show(got):
+    return " · ".join(f"{k} " + ("참" if v[0] else f"거짓 {v[1]} {v[2]}" + (f" ({v[3]})" if v[3] else "")) for k, v in got.items())
+
+
+# ================================================================ 7. 출력
+def rebuilt(new):
+    """2026-12-08 실행의 행과 감시 줄 (규칙 기록 · 뒤의 용량 재측정 포함) 만 넣고 나머지를 지은 기록. new = 2b 가 더하는 칸까지 채움."""
+    s, hashes = REAL["STORE_A"], REAL["RUN_A"]["record"]["files"]
+    pa = {u: clone(s["phase_a"][u]) for ln in REAL_LINES for u in dict.fromkeys(ln["task_unit"][k] for k in sorted(ln["task_unit"], key=int))}
+    if new:
+        for r in (r for rs in pa.values() for r in rs):
+            r.update(clone(predict(r["x0"], *box_of(r["region"]))), options_received=dict(OPT))
+            r.update(x_first=list(r["x_base"]), x_first_note=None)
+    docs = books(REAL["HEADER"]["units"], {u: d["category"] for u, d in s["not_run"].items()}, pa, clone(REAL_LINES), clone(REAL["RULE_A"]["rules"]),
+                 [w["resources"]["p6"] for w in REAL["OPERATION"]["waves"]], BLANK if new else REAL, REAL["END_RECORD"]["deadlines"], hashes, new=new)
+    return {"mat": dict(MAT, rec_sha={n: hashes[n] for n in HASHES}, store_bytes=REAL["END_RECORD"]["store_publish"]["bytes"]), **docs}
+
+
+JOB = {}
+
+
+def survives(key):
+    """이 확인 하나를 뺀 판정기에서 시험의 단언이 하나도 깨지지 않는가 — 그 확인에 처음 걸린 경우만 다시 판정한다 (다른 경우의 결과는 바뀔 수 없다)."""
+    skip = frozenset([key])
+    return all(holds(want, judge(rec, pin, skip)) for want, rec, pin, got in JOB["tests"]
+               if any(v[0] is False and (k, v[1], v[2], v[3]) == key for k, v in got.items()))
+
+
+def leave_one_out(tests, keys):
+    """tests = [(기대, 기록, 고정값, 결과)] → 하나 빼도 모두 통과하는 확인. 정상 기록은 확인을 빼도 늘 받아들여지므로 따로 보지 않는다."""
+    JOB["tests"] = tests
+    with multiprocessing.get_context("fork").Pool(4) as pool:
+        return [k for k, ok in zip(keys, pool.map(survives, keys, chunksize=2)) if ok]
+
+
+# 줄인 unit 표 (행 0–2 · 영역 A0 · A1) 가 가리는 틀린 판정기 — (까닭, 바꿀 글, 바꾼 글)
+WRONG = [
+    ("A2 행의 예측에 A0 의 상자를 씀", 'boxes = {r: m["box"]["boxes"][k] for r, k in BOX_OF.items()}', 'boxes = {r: m["box"]["boxes"][BOX_OF["A0"] if r == "A2" else k] for r, k in BOX_OF.items()}'),
+    ("ρ 의 앞 조건을 볼 때 행 번호를 마지막 글자로 읽음", 'kind, _, row = u.split("|")', 'kind, row = u.split("|")[0], u[-1]'),
+    ("인계 목록을 행 번호의 크기로 늘어놓음 (실행기는 글자 차례)", '    ho = end["handoff"]\n', '    ho = end["handoff"]\n    ready.sort(key=lambda u: (u.split("|")[:2], int(u.split("|")[2])))\n'),
+    ("중지 뒤의 ρ 인지를 이름의 글자 차례로 가름", "units.index(last) < units.index(u)", "last < u"),
+]
+
+
+def wrong_judge(k):
+    """틀린 판정기 하나로 줄인 표의 시험과 전체 크기의 셋을 모두 돌린다 → (줄인 표에서 깨진 단언의 수, 전체 크기에서 거부한 기록)."""
+    _, old, new = WRONG[k]
+    text = Path(__file__).read_text(encoding="utf-8").split(MARK_TESTS)[0]
+    assert text.count(old) == 1, old
+    space = {"__name__": "wrong", "__file__": __file__}
+    exec(compile(text.replace(old, new), "wrong", "exec"), space)
+    small = sum(not holds(want, space["judge"](rec, pin)) for want, rec, pin, _ in JOB["tests"])
+    return small, [f"{name} ({got[1]} {got[2]})" for name, rec in JOB["full"].items() for got in [space["judge"](rec, PIN)["start_match"]] if got[0] is not True]
+
+
+MARK_TESTS = "# ================================================================ 4. "
+
+
+def label(k):
+    return f"{'시작점' if k[0] == 'start_match' else '옵션'} {k[1]} {k[2]}" + (f" ({k[3]})" if k[3] else "")
+
+
+def wrap(names, width=5):
+    return "\n".join("     " + " · ".join(names[i:i + width]) for i in range(0, len(names), width))
+
+
+def tell(name, got):
+    n = got["start_match"][4] or {}
+    return f"  {name}: {show(got)} · " + (n.get("note") or f"대조 {n['checked']:,} (관측 일치 {n['observed']:,} · 미관측 {n['unobserved']} · 부분 기록 {n['partials']}, 그 가운데 미관측 "
+                                        f"{n['partials_unobserved']}) · 돌려받지 못함 {n['not_returned']} · 시작 안 함 {n['not_started']}" if n else "세지 못함")
+
+
+def main():
+    gc.disable()                                                        # 순환 참조를 만들지 않는다 — 큰 기록 수십 개를 들고 있을 때 빠르다
+    used, tests = set(), []
+    print(f"A. 정상 기록 {len(NORMAL)} — 모두 받아들여야 한다 (앞의 {len(FOLDER_ACCEPT)} 은 폴더 시험에도 쓴다 · invalid_ 와 waves_zero 는 무효인 실행의 앞뒤가 맞는 기록이다)")
+    for name, make in NORMAL.items():
+        rec = make()
+        got = judge(rec, used=used)
+        print(tell(name, got))
+        assert all(v[0] for v in got.values()) and rec["END_RECORD"]["validity"]["valid"] is (name != "waves_zero" and not name.startswith("invalid_")), name
+        tests.append(({}, rec, PIN_SMALL, got))
+    print("B. 거부 경우 — 적힌 항목만 거짓이고 번호와 이름이 맞아야 한다 ([ ] 안은 바꾼 기록 · 파일의 sha256 은 그 뒤에 맞춘다)")
+    for tag, cases in (("폴더의 사본으로도 보는 것", FOLDER_REFUSE), ("확인 함수를 바로 불러서만 보는 것", DIRECT_REFUSE), ("v4 에서 더한 것", MORE_REFUSE)):
+        print(f"  {tag} {len(cases)}")
+        for case in cases:
+            rec, pin = build(case)
+            got = judge(rec, pin, used=used)
+            tests.append((case[1], rec, pin, got))
+            print(f"    {case[0]}: {show(got)} [{touched(case, rec, pin)}]")
+            assert holds(case[1], got), (case[0], case[1], got)
+    whole, n = NORMAL["complete"](), 0
+    for name in PARTS:                                                  # 파일이 없거나 (읽지 못하거나) 꼴이 다르다 → 그 파일을 읽는 항목만 거짓 · 예외 없음
+        for value in (None, {}, [], "글", 0):
+            rec = {k: v for k, v in whole.items() if k != name} if value is None else dict(whole, **{name: value})
+            got, n = judge(rec), n + 1
+            assert all(got[item][0] is (name not in READS[item][1]) for item in READS) and (value is not None or all(v[0] or v[1:3] == (1, "unreadable") for v in got.values())), (name, value, got)
+    print(f"  읽지 못하거나 꼴이 다른 파일 {len(PARTS)} × 5 = {n} — 그 파일을 읽는 항목만 거짓이고 (없으면 1 unreadable) 예외로 끝나지 않는다 "
+          f"(옵션 항목이 읽지 않는 것 {' · '.join(p for p in PARTS if p not in READS['options_binding'][1])})")
+    keys = sorted(used)
+    left = leave_one_out(tests, keys)
+    print(f"C. 확인을 하나씩 뺀 판정기 — 모형이 나눈 확인 {len(keys)} (시작점 {sum(k[0] == 'start_match' for k in keys)} · 옵션 {sum(k[0] != 'start_match' for k in keys)}) 가운데 "
+          f"위의 거부 {sum(bool(want) for want, *_ in tests)} 만으로는 {len(left)} 을 알아채지 못한다. 칸 표와 사본 표를 더하면 어떻게 되는지는 field_table_v4.py 가 본다")
+    print(wrap([label(k) for k in left]))
+    print("D. 77 unit 전체 크기의 합성 기록과 틀린 판정기")
+    JOB["full"] = {name: make() for name, make in FULL.items()}
+    for name, rec in JOB["full"].items():
+        got = judge(rec, PIN)
+        print(tell(name, got))
+        assert all(v[0] for v in got.values()), name
+    with multiprocessing.get_context("fork").Pool(4) as pool:
+        for (why, *_), (small, full) in zip(WRONG, pool.map(wrong_judge, range(len(WRONG)))):
+            print(f"  {why}: 줄인 표의 시험 {len(tests)} 가운데 깨진 것 {small} · 전체 크기에서 거부한 정상 기록 {' · '.join(full)}")
+            assert small == 0 and full
+    print("E. 짓는 함수와 실제 기록 — 2026-12-08 실행의 행과 감시 줄만 넣고 지은 것을 원본과 견줌")
+    got, real = rebuilt(False), dict(REAL, ROWS_A=load("ROWS_A.json"), SUPERVISOR_A=REAL_LINES)
+    same_files = [n for n in PARTS if canon(got[n]) == canon(real[n])]
+    print(f"  같은 기록 {len(same_files)} / {len(PARTS)}: {' · '.join(same_files)}")
+    assert len(same_files) == len(PARTS)
+    print("F. 같은 실행의 행에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 기록")
+    got = judge(rebuilt(True), PIN)
+    print(tell("2026-12-08", got))
+    assert all(v[0] for v in got.values())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,13 @@
+확인을 하나씩 뺀 판정기 334 — 거부 경우 146 가 알아챔 113 · 칸 표가 더 알아챔 196 · 사본 표가 더 알아챔 13 · 알아채지 못함 12
+   옵션 1 options_file (MANIFEST 의 항목) — 봉인 MANIFEST 의 바이트가 등록 값이면 그 안의 항목도 등록 값이다 — 둘 가운데 하나만 있어도 같은 파일을 막는다
+   옵션 1 options_file (적어 둔 값) — 봉인 MANIFEST 의 바이트가 등록 값이면 그 안의 항목도 등록 값이다 — 둘 가운데 하나만 있어도 같은 파일을 막는다
+   시작점 1 npy_files (배열 MANIFEST) — 세 곳에 적힌 같은 sha256 이다 — 세 파일의 바이트가 모두 등록 값이므로 하나만 견주어도 같다
+   시작점 1 npy_files (봉인 MANIFEST) — 세 곳에 적힌 같은 sha256 이다 — 세 파일의 바이트가 모두 등록 값이므로 하나만 견주어도 같다
+   시작점 1 npy_files (상자 파일) — 세 곳에 적힌 같은 sha256 이다 — 세 파일의 바이트가 모두 등록 값이므로 하나만 견주어도 같다
+   시작점 7 partial_eval_count — 앞의 partial_eval_bound 가 정수가 아니거나 음수인 평가 수를 먼저 막는다 — 완료 행과 같은 함수를 쓰므로 남는다
+   시작점 12 arrays_copy (HEADER.approval) — 승인 절의 사본끼리는 앞의 approval_copy 가 견준다 — 여섯 사본 가운데 하나만 등록 값과 견주어도 나머지가 따라온다
+   시작점 12 arrays_copy (HEADER.consumed_binding) — 승인 절의 사본끼리는 앞의 approval_copy 가 견준다 — 여섯 사본 가운데 하나만 등록 값과 견주어도 나머지가 따라온다
+   시작점 12 arrays_copy (IDENTITY.start) — 승인 절의 사본끼리는 앞의 approval_copy 가 견준다 — 여섯 사본 가운데 하나만 등록 값과 견주어도 나머지가 따라온다
+   시작점 12 arrays_copy (PRECHECK.approval) — 승인 절의 사본끼리는 앞의 approval_copy 가 견준다 — 여섯 사본 가운데 하나만 등록 값과 견주어도 나머지가 따라온다
+   시작점 12 arrays_copy (PRECHECK.consumed) — 승인 절의 사본끼리는 앞의 approval_copy 가 견준다 — 여섯 사본 가운데 하나만 등록 값과 견주어도 나머지가 따라온다
+   시작점 12 arrays_copy (PRECHECK.inputs) — 승인 절의 사본끼리는 앞의 approval_copy 가 견준다 — 여섯 사본 가운데 하나만 등록 값과 견주어도 나머지가 따라온다
