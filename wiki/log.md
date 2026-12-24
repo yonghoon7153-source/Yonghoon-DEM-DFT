@@ -4408,3 +4408,24 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
   - 질문 카드: 76호 '확산 시간 창' 근거를 둘지 (권고: 둔다) · 처방 16 을 카드 지침으로 올릴지 · 뒤에 읽은 논문의 표지를 날짜 붙은 옛 문단에도 달지 (권고: 지금 상태로 읽히는 줄에만).
   - [[lean-review-backlog]]: 멈춰 둔 중복 정리를 다시 열지.
   - 원 PDF 가 있어야 확인되는 인용: 38 · 52 · 53 · 87 · 103 · 106 · 107 · 113호의 영어 문장 일부 · 62호 압력 셀 ≈3.35 V · 17호 그림 끝값의 차 (≈0.74 ↔ 인쇄값으로는 ≈0.71 V).
+
+## [2026-12-24] fix | 위키 정리 셋 — 요약본 정오표 쪽 · 위키 밖 문서 둘의 정정 절 · 4호 문장 낮춤 (1저자 결정 "세 작업 권고대로")
+- **① 정오표**: [[raw-digest-errata]] 를 만들었다 — 62행 · 130줄 · 요약본 35편. 초안 (59행 · 83줄) 을 그대로 옮기지 않고, 다른 검사자 둘이 59행을 줄마다 다시 봤다: 맞음 48 · 반쯤 11 · 틀림 0.
+  반쯤 열하나는 고쳤다. 둘 (21호 399 · 71호 410 · 582) 은 글자대로는 틀리지 않아 '잘못 읽기 쉬운 줄' 로 따로 뺐고, 새로 나온 다섯 행 (3호 벌크 응력 · 9호 제작 압력 · 17호 1 C 용량 · 18호 층수 · 20호 '첫 편') 과 같은 잘못이 되풀이된 줄 마흔 남짓을 더했다.
+  초안의 52호 233행은 잘못이 없는 줄이라 뺐다. 모든 줄에서 '적힌 말' 이 실제로 있는지 기계로 맞췄다. 그림값 넷 (3호 4f · 17호 1d, f · 74호 S16 · 86호 5) 은 잘라 둔 그림을 다시 열어 쟀다.
+- **② 정정 절**: `bms-balancing/docs/ASSB_TRANSFER_NOTE.md` §7 (15행) · `bms-balancing/docs/ASSB_WANTED_PAPERS.md` §5 (12행). 옛 줄은 지우지 않았다.
+- **③ 4호 문장**: "율 극한 논증이 실험에서 간접 검증됐다" · "대부분이 기하 쪽 · 첫 사례" 를 '실험 쪽 후보' 로 낮췄다 (분극 몫을 따로 재지 않았다) — [[assb-contact-loss-vs-lampe]] · [[assb-pressure-reapplication-separation-test]], 그리고 같은 문장이 있던 [[assb-apparent-capacity-decomposition]].
+- **검사하다 드러난, 다른 쪽에 남은 같은 잘못 열 곳**도 고쳤다: 3호 계면 · 벌크 응력 ([[composite-cathode-percolation-utilization]]) · 72호 충전 끝 0.755 → 0.752 (세 곳) · 74호 그림 S16 의 폭에 낮은 Li 끝 (0.52–0.57 에서 ≈0.09–0.12) 더함 ([[nmc-lattice-li-content-calibration]] 세 곳) ·
+  74호 "×100" 이 `j₀` 의 배수임을 밝힘 ([[assb-lampe-contact-product-degeneracy]]) · 20호 행의 '16 · 17 · 18호도' (카드 두 자리).
+- 초안 둘은 inbox 에서 지웠다. 그 안에 있던 "그 밖에 눈에 띈 것" 열 줄은 아직 고치지 않았으므로 여기 옮겨 둔다:
+  - `mode-observability/docs/PHASE1_NOTES.md` 33 — "`LAM_PE` ≥ 0.08 에서 NaN" 이라 적는데, 저장된 결과 `results/phase1/pvs.csv` 는 3,069행에 NaN 이 없고 그 조건 1,617행에 모두 값이 있다.
+  - `mode-observability/docs/PHASE1B_NOTES.md` 커버리지 표 — 합성 격자에 없는 조건 308개를 '추적 실패' 와 섞어 센다.
+  - `mode-observability/docs/PHASE1C_NOTES.md` 105 — `u_min` 이 "`LAM_NE` 쪽으로" 기울었다고 적는데, 그 성분은 0.395 로 0.577 보다 작다. `LAM_NE` 에서 **멀어지는** 쪽이다.
+  - `mode-observability/docs/PHASE1M_NOTES.md` 96 — "그 축퇴를 진술한 세 편 중 프레임을 명시한 편은 없다" 는 축퇴를 적는 자리에서만 맞다 (Birkl 은 §2.1 에 모사 셀을 만든 충전 상태를 적는다). 위키 쪽은 그렇게 좁혔다.
+  - `degradation-degeneracy/docs/02_CODE_AUDIT.md` 252 — "Birkl 2017 기준" 은 정정 전 표현이다.
+  - `degradation-degeneracy/docs/09_22P_GAP.md` §7.10 — '정본' 줄이, 원점 오염으로 표에서 뺀 dense 파일을 가리킨다.
+  - `followups/phantom-pocv/STATUS.md` 21 — "성분별 부호 미확인" 은 22p 정확좌표 한 점에는 맞지 않는다 (다리별 기록에 복원값이 있다).
+  - `degradation-degeneracy/src/scoring.py` 주석 — 철회한 표현이 남아 있다 (게이트 대상 코드라 손대지 않는다).
+  - `.claude/commands/gate-request.md` 44 — 없는 파일 이름 `docs/1x_CODEX_*.md` 를 가리킨다.
+  - `.claude/commands/wiki-ingest.md` 12 · `wiki/SCHEMA.md` 64 · `wiki/inbox/README.md` 10 — 옛 커맨드 이름 `/ingest` 또는 옛 파일 이름 꼴이다.
+- 결정 대기 셋은 이것으로 닫혔다. '급하지 않은 것' 목록은 위 (2026-12-24 `verified` 항목) 그대로 남는다.

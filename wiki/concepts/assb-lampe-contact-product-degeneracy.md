@@ -2345,7 +2345,7 @@ EIS(코인 · C/20 충전 → 10 h 휴지 · 10 mV · 1 mHz · 셀 수 · 온도
 
 `[인쇄]` 식 S60 `j0,PITT = i0 S/C` · 식 S61 `j0 = RT/(F R_interface)` → 용량 규격화 · 식 S22 "the exchange current above j0(c) is normalized by total capacity … should be converted to a quantity normalized by area according to
 Eq. S10". 원전은 `x` 의존을 전이상태 `(1 − c)ˢ`(고유 `i₀`)에 배정하고 면적 `S(x)` 가 SOC 로 변하는지는 묻지 않는다(액체 — 젖은 면적 일정의 암묵 가정). 형상 차(판 ↔ 응집체 ×2–3)는 면적으로 배정했다(BET 0).
-⇒ 63호 SOC 축 1단계의 "저항형" 은 신품 액체 NMC111 에서 **열화 · 접촉 변화 없이** ×100 으로 생긴다 — 기구 판정 전에 신품 기준선을 뺀다(후보 줄). ASSB 에서는 64호가 `S(x)` 의 가역 몫(4.6 V 면적형)을 보였으니
+⇒ 63호 SOC 축 1단계의 "저항형" 은 신품 액체 NMC111 에서 **열화 · 접촉 변화 없이** 생긴다(`j₀` 가 ×100, `R` 은 ≈1/100) — 기구 판정 전에 신품 기준선을 뺀다(후보 줄). ASSB 에서는 64호가 `S(x)` 의 가역 몫(4.6 V 면적형)을 보였으니
 SOC 축 `R(x)` 는 두 인자(`i₀(x)` · `S(x)`)의 곱이고 `C(x)` 없이는 못 가른다. 그리고 조성 의존 **옴 접촉 저항**(Fig. 4d "surface layers or electrical contacts")도 같은 모집단 서명(입자 간 이봉)을 낸다 — 모집단 관측은
 `j₀(x)` 와 `R_c(x)` 를 한 칸에 두고, 가르는 것은 53호 줄의 전류–과전압 모양이다.
 

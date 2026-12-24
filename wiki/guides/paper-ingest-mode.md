@@ -38,7 +38,7 @@ evidenceScope: single-source
    - `writing-value` — 재사용할 표현·프레이밍
 3. **Raw 저장**: `raw/papers/<firstauthor><year>_<topic>.md` (발표 덱은 `YYYY-MM-DD-<speaker>-<topic>.md`) 로 원문 저장 (sha256 규칙 동일).
 4. **Hub + atom 컴파일**: hub 는 concept 1페이지 (논문 개요 + atom 목록), atom 은 좌표당 섹션 또는 독립 페이지 — 소수면 hub 안의 섹션으로 충분 (페이지 남발 금지, Page Thresholds 준수).
-5. **인용 검증**: 모든 verbatim 인용·수치를 raw 원문과 대조한다. 원문에 없는 문자열은 atom 에 넣지 않는다.
+5. **인용 검증**: 모든 verbatim 인용·수치를 raw 원문과 대조한다. 원문에 없는 문자열은 atom 에 넣지 않는다. 이미 저장된 요약본에서 값을 옮길 때는 [[raw-digest-errata]] 에 그 파일이 있는지 먼저 본다.
 6. **RQ 라우팅**: 열린 research-question 카드에 이 논문이 근거를 주면 Evidence For/Against 에 추가한다.
 
 ## 한계·불확실성
