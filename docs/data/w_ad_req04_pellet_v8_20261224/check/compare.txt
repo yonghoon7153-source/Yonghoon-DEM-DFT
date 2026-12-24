@@ -1,0 +1,30 @@
+rows: table 2592 mine 2592 same keys True
+column                    cells largest diff where
+n_face                     2592            0 
+A_face_um2                 2592      4.6e-06 (('bed9', 10, 'inner', 'nz_0.5_0.866', 'bonded', 0.11), 1024.18, 1024.1847074251455)
+open_count_frac            2592        5e-07 (('bed9', 300, 'boundary', 'nz_lt_0.5', 'all', 0.11), 0.232813, 0.2328125)
+open_area_frac             2592     4.98e-07 (('bed4', 100, 'boundary', 'nz_ge_0.866', 'all', 0.11), 0.201976, 0.20197550225187824)
+apart_area_frac            2592        5e-07 (('bed9', 10, 'inner', 'nz_lt_0.5', 'all', 0.11), 0.468361, 0.468361499641056)
+n_wide                     2592            0 
+n_covered                  2592            0 
+open_gap_median_um         1296     4.74e-06 (('bed7', 400, 'boundary', 'all', 'all', 0.11), 0.103246, 0.1032464894183065)
+share_p10                  2592     4.46e-06 (('bed6', 100, 'boundary', 'nz_0.5_0.866', 'bonded', 0.11), 0.109305, 0.10930451269191797)
+share_aw_p10               2592     4.69e-06 (('bed8', 100, 'inner', 'nz_0.5_0.866', 'bonded', 0.11), 0.103493, 0.1034925149541412)
+share_p50                  2592     4.55e-06 (('bed6', 10, 'boundary', 'nz_lt_0.5', 'bonded', 0.11), 0.0103859, 0.010385852692333573)
+share_aw_p50               2592     4.47e-06 (('bed1', 10, 'boundary', 'nz_lt_0.5', 'bonded', 0.11), 0.0106244, 0.010624352513210695)
+share_p90                  2592     4.64e-06 (('bed4', 30, 'inner', 'nz_0.5_0.866', 'all', 0.11), 0.102446, 0.10244552469924295)
+share_aw_p90               2592     4.58e-06 (('bed6', 30, 'inner', 'all', 'all', 0.11), 0.10457, 0.10457047878240384)
+energy_p10_Jm2             2592     4.88e-06 (('bed3', 30, 'boundary', 'nz_lt_0.5', 'bonded', 0.11), 0.0010019, 0.0010019048871143267)
+energy_aw_p10_Jm2          2592     4.88e-06 (('bed3', 30, 'boundary', 'nz_lt_0.5', 'bonded', 0.11), 0.0010019, 0.0010019048871143267)
+strength_p10_MPa           2592     4.75e-06 (('bed6', 400, 'boundary', 'nz_lt_0.5', 'bonded', 0.56), 102.627, 102.62651280208406)
+strength_aw_p10_MPa        2592      4.8e-06 (('bed7', 400, 'boundary', 'nz_ge_0.866', 'all', 0.56), 101.252, 101.25151392957929)
+energy_p50_Jm2             2592     4.68e-06 (('bed4', 100, 'boundary', 'nz_lt_0.5', 'all', 0.56), 0.0100277, 0.010027653036349587)
+energy_aw_p50_Jm2          2592     4.77e-06 (('bed3', 100, 'inner', 'nz_lt_0.5', 'all', 0.11), 0.0100306, 0.010030552142127452)
+strength_p50_MPa           2592     4.96e-06 (('bed3', 100, 'boundary', 'nz_ge_0.866', 'all', 0.56), 10.0554, 10.055449881540431)
+strength_aw_p50_MPa        2592     4.83e-06 (('bed4', 10, 'inner', 'nz_lt_0.5', 'all', 0.56), 1.01902, 1.0190249236905737)
+energy_p90_Jm2             2592     4.63e-06 (('bed4', 400, 'inner', 'nz_ge_0.866', 'bonded', 0.11), 0.102946, 0.10294647688935801)
+energy_aw_p90_Jm2          2592     4.89e-06 (('bed8', 100, 'inner', 'all', 'bonded', 0.28), 0.101823, 0.10182250173401021)
+strength_p90_MPa           2592     4.85e-06 (('bed9', 400, 'inner', 'nz_0.5_0.866', 'all', 0.28), 102.308, 102.30849589439688)
+strength_aw_p90_MPa        2592     4.82e-06 (('bed3', 400, 'inner', 'all', 'bonded', 0.28), 102.891, 102.89050456459151)
+cell volumes / box: 1.000000000000 .. 1.000000000000
+power centres off their plane, largest 1.3744214100164243e-13  contact distance vs positions 1.4432899320127035e-15  contacts without a face 265

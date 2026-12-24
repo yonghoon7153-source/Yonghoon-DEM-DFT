@@ -1,7 +1,7 @@
 # 펠릿 v8 — 입계가 제작압마다 얼마나 세게 붙어 있나 (2026-12-24)
 
 - **맡는 몫** — 보이드를 넣은 연속체 모델 (요청자) 의 입력: 두 알갱이 사이의 입계가 제작압마다 얼마나 세게 붙어 있나.  전해질이 무엇을 버틴다고 증명하지 않고, 손상이 나오게도 안 나오게도 강도를 고르지 않는다.
-- **지금 상태** — 도구 · 판정기 · 등록 글 · 붙여 넣는 블록이 준비됐다.  **1저자 비준 전 · 봉인 전 · 등록한 시드의 침대 0 건.**  표지 = DEVELOPMENT_DATA_ONLY · physics_result = false.
+- **지금 상태** — ✅ 12-24 봉인 (`docs/reviews/w_ad_req04_v8_seal/SEAL.md`) → 같은 날 등록 침대 아홉 **완결** → 결과 = `docs/data/w_ad_req04_pellet_v8_20261224/README.md`.  표지 = DEVELOPMENT_DATA_ONLY · physics_result = false.  (아래는 봉인 전에 쓴 글이다.)
 - 1저자가 읽을 글 = `docs/reviews/w_ad_req04_pellet_prereg_v8_20261224.md` (두 쪽).  요청자가 읽을 글 = `to_requester.md`.
 - v7.2 (봉인) 의 실행기는 고치지 않았다.  v8 은 그 위의 새 파일들이고, 접촉 법칙과 LAMMPS 를 모는 부분은 그대로 불러 쓴다.
 
