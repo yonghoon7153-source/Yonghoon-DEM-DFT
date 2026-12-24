@@ -1,0 +1,7 @@
+# 큰 산출 — 저장소 밖 (이 컨테이너의 임시 폴더) · sha256 · 크기만. 컨테이너가 사라지면 다시 만들어야 한다 (run/ 의 명령 · 얼린 코드)
+4c5f193390166b4e5713e39711a1a641de8a25d955267eeefd239b556b89a003  out/oeq/oeq.jsonl (922980 B)
+bc6935dd4f31baa4223bcafad766d56f593e5082011a9cb7595dd933091d8753  out/pocv/pocv_m0.00.npz (955577 B)
+a648a5f2262edfd8639ad0a4d8864f8359b478ee78d58cf92b1901c0b6c39a20  out/pocv/pocv_m0.05.npz (908703 B)
+d12409404643db1d015348f00bf5155df2e9fed252c9df3ff8c9497fbffd6463  out/pocv/pocv_m0.10.npz (861974 B)
+ab90bb577ba70c62603c9845cfcb378adfbbc4bdc553fb8983cb94040cebeaa8  out/pocv/pocv_m0.20.npz (768923 B)
+b0c7d04f7551705eaf38de82fcbb31d482dce5ae3d9ec00575e403b206d946cf  out/pocv/pocv_fit.json (5810 B)

@@ -1,0 +1,9 @@
+......................                                                   [100%]
+============================= slowest 6 durations ==============================
+23.17s call     test_c2.py::test_tb5_profile_covers_the_null_direction[F|l_li|0.05]
+4.50s call     test_c2.py::test_tb5_profile_covers_the_null_direction[H|u_x0|0.10]
+3.00s setup    test_c2.py::test_ta7_same_key_same_noise_other_key_other_noise
+1.60s call     test_c2.py::test_ta8_ridge_with_and_without_volume[1e-08-0.375]
+0.48s call     test_c2.py::test_ta7_same_key_same_noise_other_key_other_noise
+0.36s call     test_c2.py::test_ta8_union_of_branches_and_refusals
+22 passed in 34.37s

@@ -1,0 +1,17 @@
+
+==================================== ERRORS ====================================
+_________________________ ERROR collecting test_c2.py __________________________
+ImportError while importing test module '/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:15: in <module>
+    import c2_width as W  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'c2_width'
+=========================== short test summary info ============================
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.24s

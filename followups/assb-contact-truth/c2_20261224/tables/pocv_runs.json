@@ -1,0 +1,50 @@
+{
+ "runs": [
+  {
+   "m": 0.0,
+   "status": "ok",
+   "Q_Ah": 6.405550089228192,
+   "termination": "event: Minimum voltage [V]",
+   "li_rel": 3.430572769442026e-11,
+   "Qdl_end_C": 0.38535468593181577,
+   "mean_overpotential_V": 0.03200938878958964,
+   "n_out": 71530,
+   "elapsed_s": 5.770900249481201
+  },
+  {
+   "m": 0.05,
+   "status": "ok",
+   "Q_Ah": 6.083221320330979,
+   "termination": "event: Minimum voltage [V]",
+   "li_rel": 3.430693796558035e-11,
+   "Qdl_end_C": 0.36608695740869734,
+   "mean_overpotential_V": 0.033515878892287417,
+   "n_out": 67931,
+   "elapsed_s": 5.709582567214966
+  },
+  {
+   "m": 0.1,
+   "status": "ok",
+   "Q_Ah": 5.760893240238069,
+   "termination": "event: Minimum voltage [V]",
+   "li_rel": 3.430968289044888e-11,
+   "Qdl_end_C": 0.3468192281470692,
+   "mean_overpotential_V": 0.03510311287148342,
+   "n_out": 64332,
+   "elapsed_s": 4.44086766242981
+  },
+  {
+   "m": 0.2,
+   "status": "ok",
+   "Q_Ah": 5.116239334642261,
+   "termination": "event: Minimum voltage [V]",
+   "li_rel": 3.430473916861943e-11,
+   "Qdl_end_C": 0.3082837702022516,
+   "mean_overpotential_V": 0.0387943252360888,
+   "n_out": 57133,
+   "elapsed_s": 3.716339588165283
+  }
+ ],
+ "Q_win_C": 23211.905025621865,
+ "I_1C_A": 6.4477513960060735
+}

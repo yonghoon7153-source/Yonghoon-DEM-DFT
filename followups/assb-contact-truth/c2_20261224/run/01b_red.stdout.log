@@ -1,0 +1,227 @@
+FFFFEFFFFFFFFEEFEEEEFF                                                   [100%]
+==================================== ERRORS ====================================
+_____ ERROR at setup of test_ta7_same_key_same_noise_other_key_other_noise _____
+
+    @pytest.fixture(scope="session")
+    def tab():
+>       return B.ocv_table()
+               ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'ocv_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:21: AttributeError
+______________ ERROR at setup of test_tb2_identity_pair_same_data ______________
+
+    @pytest.fixture(scope="session")
+    def tab():
+>       return B.ocv_table()
+               ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'ocv_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:21: AttributeError
+____________ ERROR at setup of test_tb3_table_matches_ocp_function _____________
+
+    @pytest.fixture(scope="session")
+    def tab():
+>       return B.ocv_table()
+               ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'ocv_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:21: AttributeError
+____________ ERROR at setup of test_tb4_sampling_and_early_end_fill ____________
+
+    @pytest.fixture(scope="session")
+    def tab():
+>       return B.ocv_table()
+               ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'ocv_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:21: AttributeError
+_____________ ERROR at setup of test_chi2_gradient_matches_numeric _____________
+
+    @pytest.fixture(scope="session")
+    def tab():
+>       return B.ocv_table()
+               ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'ocv_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:21: AttributeError
+__ ERROR at setup of test_tb5_profile_covers_the_null_direction[H|u_x0|0.10] ___
+
+    @pytest.fixture(scope="session")
+    def tab():
+>       return B.ocv_table()
+               ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'ocv_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:21: AttributeError
+__ ERROR at setup of test_tb5_profile_covers_the_null_direction[F|l_li|0.05] ___
+
+    @pytest.fixture(scope="session")
+    def tab():
+>       return B.ocv_table()
+               ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'ocv_table'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:21: AttributeError
+=================================== FAILURES ===================================
+_________________ test_ta6_multistart_three_classes_and_other __________________
+
+    def test_ta6_multistart_three_classes_and_other():
+>       c = W.classify_multistart
+            ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'c2_width' has no attribute 'classify_multistart'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:30: AttributeError
+_________ test_ta6_near_window_is_one_chi2_unit_and_tol_scales_with_m __________
+
+    def test_ta6_near_window_is_one_chi2_unit_and_tol_scales_with_m():
+>       c = W.classify_multistart
+            ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'c2_width' has no attribute 'classify_multistart'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:39: AttributeError
+________________________ test_ta6_warm_start_is_refused ________________________
+
+    def test_ta6_warm_start_is_refused():
+        rows = _rows([5.0] * 8, [0.1] * 8)
+        rows[0]["warm"] = True
+        with pytest.raises(ValueError):
+>           W.classify_multistart(rows, spread_tol=0.05)
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'c2_width' has no attribute 'classify_multistart'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:50: AttributeError
+________________ test_ta7_seed_rule_matches_c1_and_keys_differ _________________
+
+    def test_ta7_seed_rule_matches_c1_and_keys_differ():
+        import hashlib
+>       k = B.noise_key("H|u_x0|0.10", 1e-4, 3)
+            ^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'noise_key'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:56: AttributeError
+_______________ test_ta8_ridge_with_and_without_volume[0.01-0.9] _______________
+
+eps = 0.01, frac = 0.9
+
+    @pytest.mark.parametrize("eps,frac", [(1e-2, 0.9), (1e-8, 0.375)])
+    def test_ta8_ridge_with_and_without_volume(eps, frac):
+        obj = _ridge(eps)
+>       w = W.two_way_width(obj, lambda p: float(p[0]), BEST5, 1.0, 0.01, LB5, UB5, seeds=[], seed=0)
+            ^^^^^^^^^^^^^^^
+E       AttributeError: module 'c2_width' has no attribute 'two_way_width'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:89: AttributeError
+_____________ test_ta8_ridge_with_and_without_volume[1e-08-0.375] ______________
+
+eps = 1e-08, frac = 0.375
+
+    @pytest.mark.parametrize("eps,frac", [(1e-2, 0.9), (1e-8, 0.375)])
+    def test_ta8_ridge_with_and_without_volume(eps, frac):
+        obj = _ridge(eps)
+>       w = W.two_way_width(obj, lambda p: float(p[0]), BEST5, 1.0, 0.01, LB5, UB5, seeds=[], seed=0)
+            ^^^^^^^^^^^^^^^
+E       AttributeError: module 'c2_width' has no attribute 'two_way_width'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:89: AttributeError
+___________________ test_ta8_union_of_branches_and_refusals ____________________
+
+    def test_ta8_union_of_branches_and_refusals():
+        obj = _ridge(1e-2)
+>       w = W.two_way_width(obj, lambda p: float(p[0]), BEST5, 1.0, 0.01, LB5, UB5, seeds=[], seed=0)
+            ^^^^^^^^^^^^^^^
+E       AttributeError: module 'c2_width' has no attribute 'two_way_width'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:98: AttributeError
+______________ test_grid_interval_analytic_single_piece_and_point ______________
+
+    def test_grid_interval_analytic_single_piece_and_point():
+        g = np.round(np.arange(0, 0.5005, 0.001), 6)
+        s0, sig = 0.2, 0.01
+>       r = W.grid_interval(g, ((g - s0) / sig) ** 2 + 7.0, 3.84)
+            ^^^^^^^^^^^^^^^
+E       AttributeError: module 'c2_width' has no attribute 'grid_interval'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:110: AttributeError
+___________________ test_grid_interval_two_pieces_and_walls ____________________
+
+    def test_grid_interval_two_pieces_and_walls():
+        g = np.round(np.arange(0, 0.5005, 0.001), 6)
+        v = np.minimum(((g - 0.1) / 0.01) ** 2, ((g - 0.4) / 0.01) ** 2 + 1.0)
+>       r = W.grid_interval(g, v, 3.84)
+            ^^^^^^^^^^^^^^^
+E       AttributeError: module 'c2_width' has no attribute 'grid_interval'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:120: AttributeError
+___________________ test_tb1_li_is_conserved_for_every_case ____________________
+
+    def test_tb1_li_is_conserved_for_every_case():
+>       cases = B.truth_cases()
+                ^^^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'truth_cases'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:130: AttributeError
+___________________________ test_tb1_buckets_by_hand ___________________________
+
+    def test_tb1_buckets_by_hand():
+>       dx = B.X0 - B.XT
+             ^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'X0'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:139: AttributeError
+______________________________ test_tb2_model_map ______________________________
+
+    def test_tb2_model_map():
+>       dx = B.X0 - B.XT
+             ^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'X0'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:153: AttributeError
+_________________ test_tb4_li_limited_and_cathode_limited_ends _________________
+
+    def test_tb4_li_limited_and_cathode_limited_ends():
+>       c = {x["key"]: x for x in B.truth_cases()}
+                                  ^^^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'truth_cases'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:184: AttributeError
+___________________________ test_tb6_rule_boundaries ___________________________
+
+    def test_tb6_rule_boundaries():
+>       c = {x["key"]: x for x in B.truth_cases()}
+                                  ^^^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'truth_cases'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:241: AttributeError
+____________________________ test_tb6_harness_rule _____________________________
+
+    def test_tb6_harness_rule():
+>       assert B.harness_ok(0.10, 0.09) and not B.harness_ok(0.10, 0.0899)
+               ^^^^^^^^^^^^
+E       AttributeError: module 'c2b_ocv' has no attribute 'harness_ok'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:258: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta6_multistart_three_classes_and_other
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta6_near_window_is_one_chi2_unit_and_tol_scales_with_m
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta6_warm_start_is_refused
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta7_seed_rule_matches_c1_and_keys_differ
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta8_ridge_with_and_without_volume[0.01-0.9]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta8_ridge_with_and_without_volume[1e-08-0.375]
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta8_union_of_branches_and_refusals
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_grid_interval_analytic_single_piece_and_point
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_grid_interval_two_pieces_and_walls
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb1_li_is_conserved_for_every_case
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb1_buckets_by_hand
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb2_model_map
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb4_li_limited_and_cathode_limited_ends
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb6_rule_boundaries
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb6_harness_rule
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_ta7_same_key_same_noise_other_key_other_noise
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb2_identity_pair_same_data
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb3_table_matches_ocp_function
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb4_sampling_and_early_end_fill
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_chi2_gradient_matches_numeric
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb5_profile_covers_the_null_direction[H|u_x0|0.10]
+ERROR ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb5_profile_covers_the_null_direction[F|l_li|0.05]
+15 failed, 7 errors in 0.39s

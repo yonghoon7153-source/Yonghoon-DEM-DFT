@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -B -m pytest -q -p no:cacheprovider /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T08:35:41Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: a5f3fc44978c9edce2b3446023b1966efc892083
+copy_dirty: 0
+disk_free_start: 56838230016
+end_utc: 2026-12-24T08:36:27Z
+rc: 0
+elapsed_s: 45.53
+disk_free_end: 56835833856
+mem_peak_B: 258965504

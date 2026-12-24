@@ -1,0 +1,12 @@
+argv: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -I -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/c2b_pocv.py run --out /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/out/pocv
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T08:35:09Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: a5f3fc44978c9edce2b3446023b1966efc892083
+copy_dirty: 0
+disk_free_start: 56842956800
+end_utc: 2026-12-24T08:35:31Z
+rc: 0
+elapsed_s: 21.88
+disk_free_end: 56838922240
+mem_peak_B: 266698752

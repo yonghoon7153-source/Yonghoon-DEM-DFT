@@ -1,0 +1,20 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_tb8_fit_point_recovers_truth_and_is_the_global_minimum __________
+
+tab = <c2b_ocv.OcvTable object at 0x7f96126969d0>
+
+    def test_tb8_fit_point_recovers_truth_and_is_the_global_minimum(tab):
+        import c2b_pocv as P
+        qhat = np.linspace(0, 1.0, 72001)
+        for p, lam, board in ((0.9, 0.0, "H"), (0.9, 0.0, "F"), (1.0, 0.1, "F")):
+            qh = qhat * (p - lam)
+            V = tab(np.minimum(B.XT + qh * B.DX / p, B.X0))[0]
+>           r = P.fit_point(P.data_from_curve(qh, V, 1e-4, board), tab)
+                ^^^^^^^^^^^
+E           AttributeError: module 'c2b_pocv' has no attribute 'fit_point'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:368: AttributeError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb8_fit_point_recovers_truth_and_is_the_global_minimum
+1 failed, 30 deselected in 1.27s

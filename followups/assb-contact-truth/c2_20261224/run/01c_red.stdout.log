@@ -1,0 +1,55 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+________________________ test_tb7_complete_and_passing _________________________
+
+    def test_tb7_complete_and_passing():
+>       import c2b_judge as J
+E       ModuleNotFoundError: No module named 'c2b_judge'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:306: ModuleNotFoundError
+______________ test_tb7_missing_or_duplicate_rows_give_no_verdict ______________
+
+    def test_tb7_missing_or_duplicate_rows_give_no_verdict():
+>       import c2b_judge as J
+E       ModuleNotFoundError: No module named 'c2b_judge'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:313: ModuleNotFoundError
+___ test_tb7_one_failing_realization_fails_the_rule_and_blocks_the_sentence ____
+
+    def test_tb7_one_failing_realization_fails_the_rule_and_blocks_the_sentence():
+>       import c2b_judge as J
+E       ModuleNotFoundError: No module named 'c2b_judge'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:321: ModuleNotFoundError
+____________________ test_tb7_noise_free_row_does_not_count ____________________
+
+    def test_tb7_noise_free_row_does_not_count():
+        """잡음 0 줄은 판정에 쓰지 않는다."""
+>       import c2b_judge as J
+E       ModuleNotFoundError: No module named 'c2b_judge'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:333: ModuleNotFoundError
+_______ test_tb7_harness_and_multistart_findings_are_counted_not_judged ________
+
+    def test_tb7_harness_and_multistart_findings_are_counted_not_judged():
+>       import c2b_judge as J
+E       ModuleNotFoundError: No module named 'c2b_judge'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:341: ModuleNotFoundError
+__________________ test_tb8_pocv_data_from_run_and_truncation __________________
+
+tab = <c2b_ocv.OcvTable object at 0x7f51fa9af690>
+
+    def test_tb8_pocv_data_from_run_and_truncation(tab):
+>       import c2b_pocv as P
+E       ModuleNotFoundError: No module named 'c2b_pocv'
+
+/home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py:351: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb7_complete_and_passing
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb7_missing_or_duplicate_rows_give_no_verdict
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb7_one_failing_realization_fails_the_rule_and_blocks_the_sentence
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb7_noise_free_row_does_not_count
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb7_harness_and_multistart_findings_are_counted_not_judged
+FAILED ../../../../../../../../home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/test_c2.py::test_tb8_pocv_data_from_run_and_truncation
+6 failed, 24 deselected in 1.18s

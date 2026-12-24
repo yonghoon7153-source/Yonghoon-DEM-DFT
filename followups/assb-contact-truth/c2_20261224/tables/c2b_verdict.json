@@ -1,0 +1,72 @@
+{
+ "complete": true,
+ "n_rows": 384,
+ "n_expected": 384,
+ "rule_1": {
+  "n": 54,
+  "n_realizations": 270,
+  "failed": [],
+  "pass": true
+ },
+ "rule_2": {
+  "n": 60,
+  "n_realizations": 300,
+  "failed": [],
+  "pass": true
+ },
+ "rule_3": {
+  "n": 26,
+  "n_realizations": 130,
+  "failed": [],
+  "pass": true
+ },
+ "identity": {
+  "max_gap": 0.0,
+  "limit": 1e-12,
+  "pass": true
+ },
+ "ledger": {
+  "max_rel": 1.1104507785869303e-16,
+  "limit": 1e-12,
+  "pass": true
+ },
+ "sentence_allowed": true,
+ "harness": {
+  "n": 1280,
+  "n_bad": 0,
+  "by_mode": {},
+  "by_sigma": {
+   "0.0001": 0,
+   "0.001": 0
+  },
+  "n_error": 0,
+  "n_under": 0,
+  "n_over": 0
+ },
+ "multistart": {
+  "n": 270,
+  "n_not_flat": 8,
+  "classes": {
+   "0.0001": {
+    "flat_valley": 131,
+    "other": 2,
+    "multimodal": 2
+   },
+   "0.001": {
+    "flat_valley": 131,
+    "multimodal": 1,
+    "other": 3
+   }
+  }
+ },
+ "refined_coverage": {
+  "a": {
+   "n": 300,
+   "covered": 282
+  },
+  "lam": {
+   "n": 30,
+   "covered": 29
+  }
+ }
+}

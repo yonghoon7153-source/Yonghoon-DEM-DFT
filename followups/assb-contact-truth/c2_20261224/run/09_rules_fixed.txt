@@ -1,0 +1,31 @@
+2026-12-24T07:23:04Z
+# 규칙 고정 1 — O-eq 를 시작하기 전 (판정 함수 judge · harness_ok 포함)
+db08407df541d23e8c5def4c345003b939c36bd1c1b06887905cede3846e1585  followups/assb-contact-truth/DESIGN_C2_v1.md
+b9b9b7d21721ce4bb8e5879a789a31c204aa84ea97e198901ecde00eb3898f88  followups/assb-contact-truth/c2_20261224/c2_width.py
+fd103d6de580254ca90b26e36ba513408c4f48dbf9c82768262536483369cfbc  followups/assb-contact-truth/c2_20261224/c2b_ocv.py
+23ab8159787bffcb2aa425a03fe27bc3441b0d61b9d4380d9f1908c28c146a17  followups/assb-contact-truth/c2_20261224/test_c2.py
+df71e49c72c2434725ee0cb01350ddb16e9ce937567b83f98a10719702379b5e  followups/assb-contact-truth/c2_20261224/mutate_c2b.py
+8b081311d8db4e083001d8f6fe6e50b66bb23b67ab3bce7c453395ab7a8671e4  followups/assb-contact-truth/c1_20261124/c1_truth.py
+4020ae899976181b031de66889170bf9fdc7d8da59cd9755d3578a05fdd61bf9  followups/assb-contact-truth/c1_20261124/c1_observe.py
+a21d15677bad3e403208d1d246385596e03275a474a03619c783b6da025ea821  followups/assb-contact-truth/c1_20261124/c1_memguard.py
+533bc84aa9ed97de16061814143fccb8ac076ee1b2f555206b80a7245e98ca00  followups/assb-contact-truth/c1_20261124/run_step.sh
+17f70b60524e882742bafd3a1f49d47aae2b813a321bbb0a1d4a02564397d4b4  followups/assb-contact-truth/c1_20261124/spikes6/s6_registered.json
+2c88936a7ac494d60f8a3abc758f9db448814d5da60e308d0996299796e21a68  pip_freeze.txt
+
+2026-12-24T07:25:53Z
+# 규칙 고정 2 — 묶음 판정 · 표 · O-pOCV 코드 (O-eq 가 도는 동안 · 결과 파일을 열기 전 · 판정 함수 judge 는 고정 1 그대로)
+b9b9b7d21721ce4bb8e5879a789a31c204aa84ea97e198901ecde00eb3898f88  followups/assb-contact-truth/c2_20261224/c2_width.py
+fd103d6de580254ca90b26e36ba513408c4f48dbf9c82768262536483369cfbc  followups/assb-contact-truth/c2_20261224/c2b_ocv.py
+1c521ca3c29fd2a0e3ff9f6e8d56f211bc72e8e210e07c841d8ce8e49e316af3  followups/assb-contact-truth/c2_20261224/c2b_judge.py
+6ad3f982533729c1cb21d56773522328c137c5f6d7958a7c30548b5c5f9ce752  followups/assb-contact-truth/c2_20261224/c2b_pocv.py
+732fa72044f2f6d4750d33af36496cac8f4caa3d1c82a001469df0d888606772  followups/assb-contact-truth/c2_20261224/test_c2.py
+ffd7d1477889ff20a6e47c31edd67bacbbcfe83613180e3bbb569aea44f31794  followups/assb-contact-truth/c2_20261224/mutate_c2b.py
+
+2026-12-24T07:28:02Z
+# 규칙 고정 3 — O-pOCV 적합만 고침 (배관 점검에서 진단용 구간 계산이 멈춤 → 설계대로 점 추정 · 치우침만 · 시험 Tb8 하나 추가). O-eq · 판정 코드는 고정 1 · 2 그대로 · 결과 파일을 열기 전
+b9b9b7d21721ce4bb8e5879a789a31c204aa84ea97e198901ecde00eb3898f88  followups/assb-contact-truth/c2_20261224/c2_width.py
+fd103d6de580254ca90b26e36ba513408c4f48dbf9c82768262536483369cfbc  followups/assb-contact-truth/c2_20261224/c2b_ocv.py
+1c521ca3c29fd2a0e3ff9f6e8d56f211bc72e8e210e07c841d8ce8e49e316af3  followups/assb-contact-truth/c2_20261224/c2b_judge.py
+d68ef0c41e2c1e3a22367d2d2efaf4e50838fd2dc7dea8dca9b2a58faf449056  followups/assb-contact-truth/c2_20261224/c2b_pocv.py
+c076705da48811d386a0ff7763dca145e6fb16623fdf89abfbbe2f237288133c  followups/assb-contact-truth/c2_20261224/test_c2.py
+ffd7d1477889ff20a6e47c31edd67bacbbcfe83613180e3bbb569aea44f31794  followups/assb-contact-truth/c2_20261224/mutate_c2b.py

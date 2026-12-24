@@ -1,0 +1,162 @@
+[
+ {
+  "i": 0,
+  "name": "고립 Li 를 장부에서 빠뜨림",
+  "file": "c2b_ocv.py",
+  "test": "test_tb1_li_is_conserved_for_every_case",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.95s"
+ },
+ {
+  "i": 1,
+  "name": "de 관습의 재고 증가를 빠뜨림",
+  "file": "c2b_ocv.py",
+  "test": "test_tb1_buckets_by_hand",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.98s"
+ },
+ {
+  "i": 2,
+  "name": "유한 Li 판을 양극 한정으로만 자름",
+  "file": "c2b_ocv.py",
+  "test": "test_tb4_li_limited_and_cathode_limited_ends",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.95s"
+ },
+ {
+  "i": 3,
+  "name": "모형이 일찍 끝나도 3.0 V 로 채우지 않음",
+  "file": "c2b_ocv.py",
+  "test": "test_tb4_sampling_and_early_end_fill",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 4.35s"
+ },
+ {
+  "i": 4,
+  "name": "seed 열쇠에서 실현 번호를 빠뜨림",
+  "file": "c2b_ocv.py",
+  "test": "test_ta7_seed_rule_matches_c1_and_keys_differ",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.97s"
+ },
+ {
+  "i": 5,
+  "name": "θ 노브를 두 번 곱함",
+  "file": "c2b_ocv.py",
+  "test": "test_tb2_model_map",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.77s"
+ },
+ {
+  "i": 6,
+  "name": "기울기의 p 미분 부호",
+  "file": "c2b_ocv.py",
+  "test": "test_chi2_gradient_matches_numeric",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 4.73s"
+ },
+ {
+  "i": 7,
+  "name": "OCP 표의 끝 구간을 성기게",
+  "file": "c2b_ocv.py",
+  "test": "test_tb3_table_matches_ocp_function",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 4.37s"
+ },
+ {
+  "i": 8,
+  "name": "구간 끝을 한 칸 안쪽으로",
+  "file": "c2_width.py",
+  "test": "test_grid_interval_analytic_single_piece_and_point",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.97s"
+ },
+ {
+  "i": 9,
+  "name": "구간이 조각을 잇지 않고 겉끝만 봄",
+  "file": "c2_width.py",
+  "test": "test_grid_interval_two_pieces_and_walls",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.79s"
+ },
+ {
+  "i": 10,
+  "name": "규칙 ① 을 구간의 아래 끝 0 으로만 봄",
+  "file": "c2b_ocv.py",
+  "test": "test_tb6_rule_boundaries",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.95s"
+ },
+ {
+  "i": 11,
+  "name": "규칙 ② 에서 폭 조건을 빠뜨림",
+  "file": "c2b_ocv.py",
+  "test": "test_tb6_rule_boundaries",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.79s"
+ },
+ {
+  "i": 12,
+  "name": "폭 측정기: 해 찾기를 빼고 시작점 (표집) 의 범위만",
+  "file": "c2_width.py",
+  "test": "test_ta8_union_of_branches_and_refusals or test_ta8_branch_a",
+  "status": "잡힘",
+  "tail": "1 failed, 22 deselected in 0.96s"
+ },
+ {
+  "i": 13,
+  "name": "폭 측정기: 격자 프로파일 갈래를 뺌",
+  "file": "c2_width.py",
+  "test": "test_ta8_union_takes_the_wider_end",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.80s"
+ },
+ {
+  "i": 14,
+  "name": "다중 시작: warm 표지를 무시",
+  "file": "c2_width.py",
+  "test": "test_ta6_warm_start_is_refused",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.96s"
+ },
+ {
+  "i": 15,
+  "name": "다중 시작: 퍼짐 문턱을 0.05 로 고정",
+  "file": "c2_width.py",
+  "test": "test_ta6_near_window_is_one_chi2_unit_and_tol_scales_with_m",
+  "status": "잡힘",
+  "tail": "1 failed, 23 deselected in 0.98s"
+ },
+ {
+  "i": 16,
+  "name": "판정: 묶음이 미완이어도 규칙을 통과로 적음",
+  "file": "c2b_judge.py",
+  "test": "test_tb7_missing_or_duplicate_rows_give_no_verdict",
+  "status": "잡힘",
+  "tail": "1 failed, 29 deselected in 1.04s"
+ },
+ {
+  "i": 17,
+  "name": "판정: 잡음 0 줄을 실현으로 셈",
+  "file": "c2b_judge.py",
+  "test": "test_tb7_noise_free_row_does_not_count",
+  "status": "잡힘",
+  "tail": "1 failed, 29 deselected in 1.01s"
+ },
+ {
+  "i": 18,
+  "name": "판정: 규칙 ③ 을 문장 조건에서 뺌",
+  "file": "c2b_judge.py",
+  "test": "test_tb7_one_failing_realization",
+  "status": "잡힘",
+  "tail": "1 failed, 29 deselected in 1.08s"
+ },
+ {
+  "i": 19,
+  "name": "O-pOCV: Li 소진점에서 자르지 않음",
+  "file": "c2b_pocv.py",
+  "test": "test_tb8_pocv_data_from_run_and_truncation",
+  "status": "잡힘",
+  "tail": "1 failed, 29 deselected in 1.04s"
+ }
+]

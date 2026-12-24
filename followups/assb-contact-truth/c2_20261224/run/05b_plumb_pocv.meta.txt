@@ -1,0 +1,12 @@
+argv: bash -c /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -I -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/c2b_pocv.py run --out /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/out/plumb_pocv && /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/venv/bin/python -I -B /home/user/Yonghoon-DEM-DFT/followups/assb-contact-truth/c2_20261224/c2b_pocv.py fit --out /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/out/plumb_pocv
+cwd: /tmp/claude-0/s/949229781174/scratchpad/assb-truth/c2/copy
+start_utc: 2026-12-24T07:27:40Z
+copy_head: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+repo_head: 745a7418e165f51531d57f79189c14ec8a3ece91
+copy_dirty: 0
+disk_free_start: 57031766016
+end_utc: 2026-12-24T07:28:02Z
+rc: 0
+elapsed_s: 22.66
+disk_free_end: 57028145152
+mem_peak_B: 269090816

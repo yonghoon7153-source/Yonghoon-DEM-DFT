@@ -4238,3 +4238,11 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
   LGPS | LPSI 상대극 가지 ≈221 Ω 은 같은 행의 값으로는 ≈265 Ω 이다 — 요약본 표도 같은 어긋남을 가져 날짜 붙은 주의만 달았다 (원 논문 그림으로 확인할지는 1저자) ·
   43호 인용 'CPE 감소 = 접촉 면적 손실' 은 그 논문의 표에서 `CPE_X-T` 가 거꾸로 5.2 배 늘어 표지를 달았다.
 - 18호 요약본에 없는 영어 문장 하나 ('R3 drastically increased …') 가 세 자리에서 `[인쇄]` 로 적혀 있어 우리말로 풀었다. 원 논문 PDF 와는 대조하지 않았다.
+
+## [2026-12-24] update | ASSB 합성 truth C2b 결과 (OCV 3 매개 적합) — 미리 적은 규칙대로 판정 · 수치는 옮기지 않음
+- 사용자 승인 "C2와 위키 대조 시작" (2026-12-24) 의 첫 팔. 기록 `followups/assb-contact-truth/DESIGN_C2_v1.md` §12-4 · `followups/assb-contact-truth/c2_20261224/README.md` · 상태판 `followups/assb-contact-truth/STATUS.md`.
+- 결과의 꼴 (숫자 없이): OCV 만 맞춘 적합에서 접촉이 끊겨 고립된 활물질과 죽은 활물질은 어느 쪽으로도 나눌 수 있고, 잃은 용량의 합만 좁게 정해진다. `LLI` 는 반쪽전지 판에서는 보이지 않고 유한 Li 판에서는 Li 가 먼저 떨어질 때만 보인다. 대수로 미리 적은 예상과 모두 같다.
+  여러 번 시작하는 진단만으로는 이 골짜기를 드물게 놓친다. 분극이 있는 저율 곡선을 평형 모형으로 맞추면 `LLI` 몫이 용량 손실 쪽으로 옮겨 간다 (진단 — 문장으로 쓰지 않는다)
+- 범위: 1D 균질 합성 truth · 이상 평탄 상대극 · 평형 전압 · 모형이 맞는 적합 — 진단 전용 · 인용 금지. 위키 페이지의 주장 · 검증 상태는 이것으로 바꾸지 않았다.
+- 하지 않은 것: C2a 시작 0 (규칙 정정 승인 대기) · RUN_SCOPE 변경 0 · C1 기록 수정 0.
+- 근거 [[assb-synthetic-truth-contact-loss-requirements]] · [[assb-lampe-contact-product-degeneracy]] · [[near-optimal-set-width-measurement]].

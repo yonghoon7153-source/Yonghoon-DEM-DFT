@@ -1,0 +1,4 @@
+python: Python 3.11.18
+pybamm 26.8.0.0 · pybammsolvers 0.9.1 · casadi 3.7.2 · numpy 2.4.6 · scipy 1.17.1 · pandas 3.0.5
+pip_freeze sha256: 2c88936a7ac494d60f8a3abc758f9db448814d5da60e308d0996299796e21a68  (C1 과 같은 값: 2c88936a7ac494d60f8a3abc758f9db448814d5da60e308d0996299796e21a68)
+threads: OMP · OPENBLAS · MKL = 1

@@ -1,0 +1,11 @@
+T0 (C2b): 2026-12-24T07:14:39Z  (작업 폴더 · 사본 만들기 시작 — 작성 · 설치 시간 포함 · 상한 T0 + 2 h)
+repo_head: 745a7418e165f51531d57f79189c14ec8a3ece91
+repo_dirty: 0
+disk_free: 58492420096
+mem_total_kB: 16473148
+nproc: 4
+copy_base: 7920fb684cf6102e298ebfad7d4eddfb241ee724
+copy_tree: ee05f1a0d7bd34c3a57b410c369afc13ce2a5e94
+repo_tree degradation-degeneracy: 6ba8dba9e6daca289ec9bdd7e9b38a0401acaad3
+copy_dirty: 0
+diff e9b1d29..HEAD degradation-degeneracy lines: 0
