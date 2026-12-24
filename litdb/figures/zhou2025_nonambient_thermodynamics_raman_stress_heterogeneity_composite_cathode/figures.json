@@ -1,0 +1,1730 @@
+{
+ "slug": "zhou2025_nonambient_thermodynamics_raman_stress_heterogeneity_composite_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-24",
+ "sources": [
+  "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+  "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Quasi in situ measurement of the microscopic stress evolution in solid-state batteries. (a) Schematic of a solid-state battery mold. (b) Schematic of the sample for quasi in situ stress mapping. (c) Schematic of the solid-state battery structure. The composite cathode consists of LPSC (orange particles), active materials (dark gray particles), and carbon nanofibers (CNF) (black particles).",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    53.0,
+    562.0,
+    267.5
+   ],
+   "w": 2149,
+   "h": 902,
+   "dpi": 300,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.601,
+   "printed_page": 4305,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Stress evolution of a Li|LPSC|NCM solid-state battery during the first cycle. Stress distribution map (a) before cycle, (b) after charging to 100 mAh/g, (c) after charging to 4.2 V, (d) after discharging to 100 mAh/g, and (e) after discharging to 2.5 V. (f) Voltage profile during the quasi in situ experiment.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    53.0,
+    562.0,
+    305.5
+   ],
+   "w": 2148,
+   "h": 1061,
+   "dpi": 300,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.753,
+   "printed_page": 4306,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Figure 3. SOC difference induced by electromechanical effect. (a) Raman spectra of NCM811 under different SOCs for reference. (b) Stress map of a composite cathode based on NCM. (c) Raman spectrum of NCM in high-tensile-stress region (dark blue box in b). (d) Raman spectrum of NCM in low-tensile-stress region (orange box in b).",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    309.0,
+    562.0,
+    594.0
+   ],
+   "w": 2147,
+   "h": 1200,
+   "dpi": 300,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.64,
+   "printed_page": 4306,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Quantitative analysis of electromechanical coupling effect in composite cathode. (a) The result from galvanostatic intermittent titration technique for a conventional NCM-based battery. The Eeq⊖ is the open-circuit voltage after a 4 h stand process. (b) Profiles of equilibrium potential under different tensile stresses at high SOC. (c) Quantitative effect of tensile stress on charge capacity at given equilibrium potentials.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    53.0,
+    562.0,
+    263.0
+   ],
+   "w": 2151,
+   "h": 884,
+   "dpi": 300,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.829,
+   "printed_page": 4308,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Electromechanical compatibility in composite cathode. (a) Partial molar volumes of multiple active materials. (b) Electromechanical compatibility heatmap between active materials and solid electrolytes. NCM851005 is LiNi0.85Co0.1Mn0.05O2, NCM811 is LiNi0.8Co0.1Mn0.1O2, NCM622 is LiNi0.6Co0.2Mn0.2O2, NCM532 is LiNi0.5Co0.3Mn0.2O2, NCM111 is LiNi0.33Co0.33Mn0.33O2, LCO is LiCoO2, and LFP is LiFePO4.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    267.0,
+    562.0,
+    520.5
+   ],
+   "w": 2148,
+   "h": 1065,
+   "dpi": 300,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.752,
+   "printed_page": 4308,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 7,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Calibration of LPSC. (a) LPSC Raman spectra under different applied pressures. In the experiments, the sample was subjected to a known stress condition using a diamond anvil cell, and the resulting Raman spectra were measured.7,8 The characteristic peak of LPSC at ~429 cm−1 as a reference to determine the microscopic stress. An increase in the compressive stress resulted in a shift of the LPSC Raman peak positions to higher frequencies. A previous study on fiber material revealed that tensile stress causes the Raman peak position to shift in the opposite direction, with a quantitative relationship also observed.9 (b) Linear relationship between the peak position and applied pressure. The specific peak positions are indicated by the points. The fitting result demonstrates a linear correlation between the Raman peak position and applied pressure, as depicted by the red line.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    461.0
+   ],
+   "w": 1946,
+   "h": 1459,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.892,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 8,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Raman characterization results confirming the effectiveness of the sealing method. The characteristic Raman peak of original LPSC appears at approximately 428 cm−1 (orange line). In a poorly-sealed sample, a distinct peak shift was observed, as indicated by the blue line. In contrast, the characteristic peak of the well-sealed sample (green line) closely aligns with that of original LPSC (orange line), showing no significant changes in peak shape or position. These findings indicate that the sealing method effectively protects LPSC from air exposure.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    420.0
+   ],
+   "w": 1945,
+   "h": 1291,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.942,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 9,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Voltage profile during the first cycle of a Li|LPSC|B@Ni83 solid-state battery. No Raman characterization was performed during cycling. The C-rate is approximately 0.05C. During the first cycle, the charge capacity was 200.1 mAh/g, and the columbic efficiency was 74%. For the cycling performance during the quasi in situ experiment depicted in Figure 2f of the main text, the charge capacity was 191.9 mAh/g, and the columbic efficiency was 71%. The results suggest that the quasi in situ Raman-base stress mapping has little impact on the electrochemical performance.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    420.0
+   ],
+   "w": 1945,
+   "h": 1304,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.947,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 10,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Raman scanning region under different SOC. The entire images were captured under white light during focusing, with the Raman scanning region indicated by the red box. An irregularly shaped aluminum current collector was introduced as a marker for precise positioning. Using this marker, a region of interest in the composite cathode was selected from the top view for Raman scanning. After completing the Raman testing, the PEEK cylinder was reassembled into the solid-state battery mold, which allows for the controlled application of external pressure. Electrochemical cycling was then conducted under a stacking pressure of approximately 15 MPa. Once a specific state was reached during the charging or discharging process, the stacking pressure was released, while the battery remained securely housed within the PEEK cylinder. After further Raman testing, the PEEK cylinder was reassembled into the mold, and the stacking pressure is reapplied to continue electrochemical cycling. During this process, the same region of interest is accurately located for Raman scanning each time. The regions tested by confocal Raman spectroscopy at different states remain consistent. While differences in image brightness are observed, all feature points align, confirming that the same region was analyzed. This design ensures that the stress state of the battery can be effectively evaluated and analyzed quasi in situ across various states.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    556.5
+   ],
+   "w": 1945,
+   "h": 1841,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.678,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 15,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Electromechanical simulation of composite cathode in solid-state batteries. (a) X-ray computed tomography imaging result of a composite cathode based on NCM. The green regions denote the active material particles (NCM), while the black regions represent the solid electrolyte (LPSC) or conductive additives (carbon nanofibers). (b) SOC distribution map without considering electromechanical coupling effect after the first charge. (c) Stress distribution maps of the composite cathode after the first charge, with a 15-MPa stacking applied continuously. (d) SOC distribution map considering electromechanical coupling effect after the first charge.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    550.0
+   ],
+   "w": 1946,
+   "h": 1828,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.781,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 16,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Stress distribution maps of the composite cathode after the first charge. A stacking pressure of 15 MPa is applied during charging and removed after the charging process.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    246.0,
+    540.0,
+    463.0
+   ],
+   "w": 1942,
+   "h": 909,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.841,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 17,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: Comparison of stress distribution after different relaxation times.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    100.0,
+    540.0,
+    381.0
+   ],
+   "w": 1545,
+   "h": 1134,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.897,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 19,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Stress evolution of a Li|LPSC|NCM solid-state battery during the first cycle. Stress distribution map of LiNi0.83Co0.12Mn0.05O2-based composite cathode (a) before cycle and (b) after charging. (c) Voltage profile during the quasi in situ experiment.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    442.5
+   ],
+   "w": 1943,
+   "h": 1398,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.735,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 20,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Stress evolution of a Li|LPSC|LiCoO2 solid-state battery during the first cycle. Stress distribution map of LiCoO2-based composite cathode (a) before cycle and (b) after charging to 80 mAh/g. (c) Voltage profile during the quasi in situ experiment. LCO represents LiCoO2.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    334.0,
+    540.0,
+    688.5
+   ],
+   "w": 1945,
+   "h": 1448,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.748,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 22,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Stress evolution of a Li|LPSC|Li4Ti5O12 solid-state battery during the first cycle. Stress distribution map of Li4Ti5O12-based composite cathode (a) before cycle and (b) after discharging to 1.0 V. (c) Voltage profile during the quasi in situ experiment. LTO represents Li4Ti5O12.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    458.5
+   ],
+   "w": 1945,
+   "h": 1440,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.75,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 23,
+   "file": "fig_S11.png",
+   "caption": "Figure S11: The morphology and elemental characterization results from the scanning electron microscopy (SEM). (a) Cross section SEM of NCM-based composite cathode. (b) EDS elemental mapping images of sulfur. (c) EDS elemental mapping images of nickel.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    316.0
+   ],
+   "w": 1907,
+   "h": 856,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.489,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 24,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Electrochemical performance of the sample presented in Figure 3 of the main text. The current was applied according to the mass of active materials, at a rate of 10 mA/g.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    392.0
+   ],
+   "w": 1943,
+   "h": 1169,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.966,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 25,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. The whole region characterized when studying the relationship between SOC and SOS. The area in the red box is enlarged to Figure 3b of the main text.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    392.0
+   ],
+   "w": 1903,
+   "h": 1171,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.723,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 29,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Energy versus volume data for LPSC calculated using the SCAN functional, fitted to the Birch-Murnaghan equation of state.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    312.0,
+    540.0,
+    550.5
+   ],
+   "w": 1943,
+   "h": 990,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.959,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 32,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. MSD of Li ions as a function of time for DeepMD simulations of LPSC at 300 K under different average hydrostatic stresses. The calculated ionic conductivity (σ) and average stress are indicated in each subplot.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    100.0,
+    540.0,
+    712.5
+   ],
+   "w": 1945,
+   "h": 2544,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.935,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 33,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. The relationship between σ and stress. Negative values denote tensile stress, while positive values represent compressive stress.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    338.0,
+    540.0,
+    558.5
+   ],
+   "w": 1920,
+   "h": 912,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.705,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 34,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Raman spectra of NCM811 in high tensile region (left) and in less tensile region (right). The two peaks of NCM materials are assigned to the A1g and Eg vibrational modes. The A1g mode corresponds to the symmetric stretching vibration of the TM–O bonds (TM represents transition-metal atoms), in which the two adjacent oxygen atoms move symmetrically along the c-axis. The Eg mode is associated with the asymmetrical bending vibration of the O–TM–O bonds, which occurs perpendicular to the c-axis. The presence of these two peaks becomes more pronounced with higher levels of SOC due to lithium extraction and TM oxidation, particularly the emergence of Ni4+, which can enhance the covalence of the Ni–O bond and intensify the peak intensity. These findings align with previous literature.20,21",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    529.5
+   ],
+   "w": 1945,
+   "h": 1762,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.917,
+   "recrop": "2026-12-24: 도구 크롭은 캡션이 빠져 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 27,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Experimentally reported lattice parameters for cubic argyrodite-type from the ICSD.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    188.0,
+    540.0,
+    417.0
+   ],
+   "w": 1818,
+   "h": 958,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.925,
+   "recrop": "2026-12-24: 도구 크롭은 쪽 전체를 담아 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 28,
+   "file": "tab_S2.png",
+   "caption": "Table S2: Calculated lattice parameters and unit cell volumes of LPSC using different density functionals, and their percentage deviation from experimental values.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    157.0,
+    540.0,
+    374.0
+   ],
+   "w": 1945,
+   "h": 910,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.936,
+   "recrop": "2026-12-24: 도구 크롭은 쪽 전체를 담아 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 35,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Resolution (Rs) between two NCM811 Raman peaks.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    113.0,
+    540.0,
+    349.0
+   ],
+   "w": 1829,
+   "h": 981,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.953,
+   "recrop": "2026-12-24: 도구 크롭은 쪽 전체를 담아 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 39,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Lithium partial molar volume of NCM811 under different SOCs.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    113.0,
+    540.0,
+    639.0
+   ],
+   "w": 1834,
+   "h": 2188,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.96,
+   "recrop": "2026-12-24: 도구 크롭은 쪽 전체를 담아 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 40,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Partial molar volume of lithium ion in solid electrolyte (V̄_Li+^SE).",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    113.0,
+    540.0,
+    552.0
+   ],
+   "w": 1743,
+   "h": 1661,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.962,
+   "recrop": "2026-12-24: 도구 크롭은 쪽 전체를 담아 다시 자름 — 캡션 끝 줄까지 (PyMuPDF 300 dpi · 잉크에 맞춰 다듬고 흰 테두리 24 px)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 2,
+   "file": "eq_01_peak_position_vs_stress.png",
+   "caption": "식 (1), p.4305: ω = κσ + ω0 = 5.393σ + 428.985 cm⁻¹ (LPSC 띠 위치 ↔ 응력 · σ 는 GPa · 압축 +)",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    275.5,
+    560.0,
+    404.0
+   ],
+   "w": 1388,
+   "h": 744,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.878,
+   "printed_page": 4305,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 4,
+   "file": "eq_02_rs_peak_resolution.png",
+   "caption": "식 (2), p.4307: Rs = 2(ω2 − ω1)/(w1 + w2) — NCM 두 봉우리의 분리도 (SOC 대리값) · 기호 뜻",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    444.9,
+    295.0,
+    602.0
+   ],
+   "w": 1383,
+   "h": 909,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.891,
+   "printed_page": 4307,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 4,
+   "file": "eq_03_mechanical_potential_partial_molar_volumes.png",
+   "caption": "식 (3), p.4307: ΔEσ = σ(V̄_SE − V̄_LMX)/F · V̄_SE 2.66 cm³/mol (LPSC, DFT-Bader) · V̄_NCM 0.5–6 cm³/mol",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    493.0,
+    560.0,
+    756.5
+   ],
+   "w": 1388,
+   "h": 1496,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.87,
+   "printed_page": 4307,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq4",
+   "page": 5,
+   "file": "eq_04_shifted_equilibrium_potential.png",
+   "caption": "식 (4), p.4308: Eeqσ = Eeq⊖ + σ(V̄_SE − V̄_LMX)/F · 높은 SOC 에서 인장이 평형 전위를 올린다는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    607.0,
+    295.0,
+    756.5
+   ],
+   "w": 1382,
+   "h": 1267,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.873,
+   "printed_page": 4308,
+   "parts_bbox": [
+    [
+     5,
+     48.0,
+     607.0,
+     295.0,
+     756.5
+    ],
+    [
+     5,
+     312.0,
+     528.2,
+     560.0,
+     597.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 400 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq5",
+   "page": 6,
+   "file": "eq_05_xi_emc_sensitivity.png",
+   "caption": "식 (5), p.4309: ξemc = ∂ΔEσ/∂σ = (V̄_SE − V̄_LMX)/F · 단위 mV/GPa",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    202.0,
+    295.0,
+    370.0
+   ],
+   "w": 1382,
+   "h": 968,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.882,
+   "printed_page": 4309,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS1",
+   "kind": "equation",
+   "label": "eqS1-S3",
+   "page": 11,
+   "file": "eq_S01_S03_butler_volmer_overpotentials.png",
+   "caption": "SI 식 (1)–(3), SI p.11–12: 버틀러–폴머 · 음극 과전압 · 응력항이 든 양극 과전압 (α 0.5 · V̄_SE 2.63 cm³/mol · i0 값은 안 적힘)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    308.0,
+    540.0,
+    726.0
+   ],
+   "w": 1946,
+   "h": 2290,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.949,
+   "parts_bbox": [
+    [
+     11,
+     60.0,
+     308.0,
+     540.0,
+     726.0
+    ],
+    [
+     12,
+     60.0,
+     112.0,
+     540.0,
+     247.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS4",
+   "kind": "equation",
+   "label": "eqS4-S7",
+   "page": 12,
+   "file": "eq_S04_S07_ohm_fick.png",
+   "caption": "SI 식 (4)–(7), SI p.12: 전해질 옴 법칙 (σ_SE 5 mS/cm) · 전류 보존 · NCM 속 픽 확산 (Ds 5×10⁻¹³ m²/s)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    268.0,
+    540.0,
+    674.0
+   ],
+   "w": 1945,
+   "h": 1711,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.959,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS8",
+   "kind": "equation",
+   "label": "eqS8-S10",
+   "page": 12,
+   "file": "eq_S08_S10_linear_elasticity_intercalation_strain_bc.png",
+   "caption": "SI 식 (8)–(10), SI p.12–13: 선형 탄성 평형 · σ = C:ε · 삽입 변형 ε = V̄_CAM Δc · E/ν (NMC811 177.5 GPa/0.253, LPSC 20 GPa/0.33) · 1.5 mA/cm² · 3.3–4.3 V · 15 MPa 를 음극에, 양극 고정",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    696.0,
+    540.0,
+    713.0
+   ],
+   "w": 1950,
+   "h": 1911,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.95,
+   "parts_bbox": [
+    [
+     12,
+     60.0,
+     696.0,
+     540.0,
+     713.0
+    ],
+    [
+     13,
+     60.0,
+     112.0,
+     540.0,
+     554.5
+    ]
+   ],
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS11",
+   "kind": "equation",
+   "label": "eqS11",
+   "page": 28,
+   "file": "eq_S11_birch_murnaghan.png",
+   "caption": "SI 식 (11), SI p.28–29: 버치–머너핸 E(V)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    585.0,
+    540.0,
+    701.0
+   ],
+   "w": 1945,
+   "h": 709,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.948,
+   "parts_bbox": [
+    [
+     28,
+     60.0,
+     585.0,
+     540.0,
+     701.0
+    ],
+    [
+     29,
+     60.0,
+     112.0,
+     540.0,
+     167.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS12",
+   "kind": "equation",
+   "label": "eqS12-S13",
+   "page": 29,
+   "file": "eq_S12_S13_volume_from_bulk_modulus.png",
+   "caption": "SI 식 (12)·(13), SI p.29–30: 부피를 정하는 식 · B0 30.64 GPa · 6×6×6 (11232 원자) · S/Cl 무작위 · 목표 −2 ~ +2 GPa 21 점",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    576.0,
+    540.0,
+    688.0
+   ],
+   "w": 1946,
+   "h": 2894,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.939,
+   "parts_bbox": [
+    [
+     29,
+     60.0,
+     576.0,
+     540.0,
+     688.0
+    ],
+    [
+     30,
+     60.0,
+     112.0,
+     540.0,
+     277.0
+    ],
+    [
+     30,
+     60.0,
+     299.0,
+     540.0,
+     717.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS14",
+   "kind": "equation",
+   "label": "eqS14",
+   "page": 31,
+   "file": "eq_S14_einstein_conductivity.png",
+   "caption": "SI 식 (14), SI p.31: 아인슈타인 식으로 셈한 이온 전도도",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    412.0,
+    540.0,
+    642.0
+   ],
+   "w": 1951,
+   "h": 960,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.948,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS15",
+   "kind": "equation",
+   "label": "eqS15-S18",
+   "page": 36,
+   "file": "eq_S15_S18_electrochemical_potential_derivation.png",
+   "caption": "SI 식 (15)–(18), SI p.36 (Text S4): 셀 전위와 전자의 전기화학 퍼텐셜 · 응력에 따른 변화",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    716.0
+   ],
+   "w": 1946,
+   "h": 2538,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.95,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS19",
+   "kind": "equation",
+   "label": "eqS19-S21",
+   "page": 37,
+   "file": "eq_S19_S21_stress_term.png",
+   "caption": "SI 식 (19)–(21), SI p.37: V̄ = (∂V/∂n)_{T,p} 의 정의 · V̄ 가 압력에 따라 안 변한다는 가정 · ΔEσ",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    112.0,
+    540.0,
+    304.0
+   ],
+   "w": 1920,
+   "h": 795,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.956,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "eS22",
+   "kind": "equation",
+   "label": "eqS22",
+   "page": 38,
+   "file": "eq_S22_partial_molar_volume_from_lattice.png",
+   "caption": "SI 식 (22), SI p.38 (Text S5): 격자 부피 차이로 셈한 V̄_NCM811 (예: x 0.9 → 0.85, 0.58 cm³/mol)",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    105.0,
+    540.0,
+    555.0
+   ],
+   "w": 1945,
+   "h": 1865,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.94,
+   "manual_crop": "2026-12-24: 번호 붙은 식 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "p4304-abstract",
+   "page": 1,
+   "file": "txt_p4304_abstract.png",
+   "caption": "초록 (p.4304): \"can exceed several hundreds of MPa\" · \"substantial mechanical potential (up to tens of mV) as a primary cause of capacity loss\"",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    266.0,
+    315.0,
+    399.6
+   ],
+   "w": 2892,
+   "h": 1002,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.438,
+   "printed_page": 4304,
+   "parts_bbox": [
+    [
+     1,
+     48.0,
+     266.0,
+     315.0,
+     399.6
+    ],
+    [
+     1,
+     48.0,
+     399.6,
+     560.0,
+     433.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "p4305-quasi-in-situ-no-stack-pressure",
+   "page": 2,
+   "file": "txt_p4305_quasi_in_situ_without_stack_pressure.png",
+   "caption": "p.4305: PEEK 통 안에서 적층압을 뺀 채 잰다 · \"do not affect the magnitude or relative distribution of microscopic stresses\"",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    403.5,
+    560.0,
+    591.0
+   ],
+   "w": 1385,
+   "h": 1079,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.843,
+   "printed_page": 4305,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "p4305-p4306-three-active-materials",
+   "page": 2,
+   "file": "txt_p4305_p4306_three_active_materials_partial_molar_volume.png",
+   "caption": "p.4305–4306: 활물질 셋 (NCM · LCO · LTO) 의 부분 몰부피 부호와 응력 변화 추세",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    580.0,
+    560.0,
+    756.5
+   ],
+   "w": 1388,
+   "h": 1158,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.848,
+   "printed_page": 4305,
+   "parts_bbox": [
+    [
+     2,
+     312.0,
+     580.0,
+     560.0,
+     756.5
+    ],
+    [
+     3,
+     48.0,
+     603.0,
+     295.0,
+     627.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "p4306-hundreds-mpa-simulation-tensile",
+   "page": 3,
+   "file": "txt_p4306_hundreds_of_mpa_simulation_lpsc_tensile.png",
+   "caption": "p.4306: 응력 변동 \"several hundreds of MPa\" · 계산도 \"hundreds of MPa (Figure S5)\" · LPSC 가 충전 때 인장 쪽으로 간다는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    661.6,
+    295.0,
+    756.5
+   ],
+   "w": 1385,
+   "h": 1503,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.854,
+   "printed_page": 4306,
+   "parts_bbox": [
+    [
+     3,
+     48.0,
+     661.6,
+     295.0,
+     756.5
+    ],
+    [
+     3,
+     312.0,
+     603.0,
+     560.0,
+     756.5
+    ],
+    [
+     4,
+     48.0,
+     59.0,
+     295.0,
+     71.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "p4307-not-fully-reverted-history",
+   "page": 4,
+   "file": "txt_p4307_not_fully_reverted_history_dependent.png",
+   "caption": "p.4307: 첫 사이클 뒤 처음으로 안 돌아온다 · 이력 의존 · 처음 응력 집중은 제조 때 잔류 응력이나 미세구조 불균일 탓으로 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    59.0,
+    295.0,
+    368.5
+   ],
+   "w": 1384,
+   "h": 1752,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.84,
+   "printed_page": 4307,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "p4307-soc-vs-sos-sixth-charge-lpsc-peak",
+   "page": 4,
+   "file": "txt_p4307_soc_vs_sos_sixth_charge_lpsc_peak.png",
+   "caption": "p.4307: SOC 와 응력 비교에 쓴 지도 (\"after the sixth charge\") · LPSC 봉우리가 있으니 이온 길이 있다는 논거",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    601.5,
+    295.0,
+    756.5
+   ],
+   "w": 1384,
+   "h": 1164,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.846,
+   "printed_page": 4307,
+   "parts_bbox": [
+    [
+     4,
+     48.0,
+     601.5,
+     295.0,
+     756.5
+    ],
+    [
+     4,
+     312.0,
+     58.5,
+     560.0,
+     104.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "p4307-rs-averages-claim",
+   "page": 4,
+   "file": "txt_p4307_rs_averages_high_vs_low_tensile.png",
+   "caption": "p.4307: Rs 평균 0.93 (저인장) ↔ 0.66 (고인장) · \"clear evidence that high tensile stress can adversely impact the practical charge capacity\"",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    93.0,
+    560.0,
+    282.5
+   ],
+   "w": 1388,
+   "h": 1089,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.851,
+   "printed_page": 4307,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "p4308-200mahg-417v-10mahg",
+   "page": 5,
+   "file": "txt_p4308_200mahg_at_4p17v_10mahg_at_1gpa.png",
+   "caption": "p.4308: 200 mAh/g 에 4.17 V · 4.2 V 의 용량은 외삽 · 1000 MPa 인장에서 약 10 mAh/g 차이",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    597.0,
+    560.0,
+    756.5
+   ],
+   "w": 1383,
+   "h": 920,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.847,
+   "printed_page": 4308,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "p4309-xi-50mv-per-gpa",
+   "page": 6,
+   "file": "txt_p4309_xi_50mv_per_gpa_10mahg.png",
+   "caption": "p.4309: ξemc 최대 50 mV/GPa · \"a 50-mV shift leads to a 10-mAh/g difference\" · 평균 V̄_SE 2.4 cm³/mol",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    556.0,
+    295.0,
+    756.5
+   ],
+   "w": 1388,
+   "h": 1142,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.849,
+   "printed_page": 4309,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p4309-vse-nine-electrolytes",
+   "page": 6,
+   "file": "txt_p4309_vse_bader_nine_electrolytes.png",
+   "caption": "p.4309: 전해질 9 종의 V̄_SE 를 DFT · Bader 로 셈 (1.88–2.66 cm³/mol) · 사이클 중 안 변한다는 가정",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    369.5,
+    295.0,
+    557.5
+   ],
+   "w": 1382,
+   "h": 1068,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.847,
+   "printed_page": 4309,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p4309-p4310-summary",
+   "page": 6,
+   "file": "txt_p4309_p4310_summary.png",
+   "caption": "p.4309–4310: 맺음말 — 응력 불균일 수백 MPa · 고인장 자리의 낮은 SOC · 부분 몰부피 맞추기 제안",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    612.5,
+    560.0,
+    756.5
+   ],
+   "w": 1388,
+   "h": 2183,
+   "dpi": 400,
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.846,
+   "printed_page": 4309,
+   "parts_bbox": [
+    [
+     6,
+     312.0,
+     612.5,
+     560.0,
+     756.5
+    ],
+    [
+     7,
+     48.0,
+     59.0,
+     295.0,
+     302.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 400 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "S2-S3-cell-assembly",
+   "page": 2,
+   "file": "txt_pS2_S3_cell_assembly_pressures_ratios_particle_size.png",
+   "caption": "SI p.2–3: 셀 조립 — 50 MPa 1 min · 375 MPa 10 min · 15 MPa · 배합비 · 입경 · 36 h 쉼",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    438.0,
+    540.0,
+    709.0
+   ],
+   "w": 1951,
+   "h": 1881,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.927,
+   "parts_bbox": [
+    [
+     2,
+     60.0,
+     438.0,
+     540.0,
+     709.0
+    ],
+    [
+     3,
+     60.0,
+     112.0,
+     540.0,
+     293.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "S4-S5-raman-conditions",
+   "page": 4,
+   "file": "txt_pS4_S5_raman_conditions_step_fit_cutoff.png",
+   "caption": "SI p.4–5: 라만 조건 — 532 nm · 1800 mm⁻¹ · 5 µm 간격 · 441 점 · 로렌츠 맞춤 · R² < 0.9 버림 · SOC 는 \"qualitative\"",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    192.0,
+    540.0,
+    686.0
+   ],
+   "w": 1946,
+   "h": 2268,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.925,
+   "parts_bbox": [
+    [
+     4,
+     60.0,
+     192.0,
+     540.0,
+     686.0
+    ],
+    [
+     5,
+     60.0,
+     112.0,
+     540.0,
+     166.5
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "S5-xct-comsol",
+   "page": 5,
+   "file": "txt_pS5_xct_comsol_model_size.png",
+   "caption": "SI p.5: XCT (Zeiss Xradia 620 Versa · 300 nm) 와 COMSOL 6.1 모델 크기 352 × 80 µm²",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    192.0,
+    540.0,
+    337.0
+   ],
+   "w": 1944,
+   "h": 1352,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.925,
+   "parts_bbox": [
+    [
+     5,
+     60.0,
+     192.0,
+     540.0,
+     337.0
+    ],
+    [
+     5,
+     60.0,
+     500.0,
+     540.0,
+     677.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "S6-bader-volume",
+   "page": 6,
+   "file": "txt_pS6_bader_volume_as_partial_molar_volume.png",
+   "caption": "SI p.6: V̄_SE 를 DFT-Bader 로 셈 — \"the volume of static Li+ in the LPSC electrolyte\"",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    112.0,
+    540.0,
+    484.0
+   ],
+   "w": 1946,
+   "h": 1548,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.93,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "S13-S14-simulation-reading",
+   "page": 13,
+   "file": "txt_pS13_S14_simulation_gpa_stress_capacity.png",
+   "caption": "SI p.13–14: 계산 결과 풀이 — 결합 없이 210 mAh/g 넘음 · 응력 집중 \"GPa levels\" · 결합하면 용량이 준다",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    577.0,
+    540.0,
+    721.0
+   ],
+   "w": 1945,
+   "h": 2532,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.926,
+   "parts_bbox": [
+    [
+     13,
+     60.0,
+     577.0,
+     540.0,
+     721.0
+    ],
+    [
+     14,
+     60.0,
+     112.0,
+     540.0,
+     579.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "S15-S16-sign-pressure-removal",
+   "page": 15,
+   "file": "txt_pS15_S16_sign_convention_pressure_removal_relaxation.png",
+   "caption": "SI p.15–16: 부호 약속 (음수 = 인장) · 15 MPa 를 빼도 계산 응력이 비슷 · 5 h 와 10 h 방치 뒤 라만 비교",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    575.0,
+    540.0,
+    720.0
+   ],
+   "w": 1945,
+   "h": 2083,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.923,
+   "parts_bbox": [
+    [
+     15,
+     60.0,
+     575.0,
+     540.0,
+     720.0
+    ],
+    [
+     16,
+     60.0,
+     112.0,
+     540.0,
+     230.0
+    ],
+    [
+     16,
+     60.0,
+     488.0,
+     540.0,
+     728.0
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "S21-lto-laser-damage",
+   "page": 21,
+   "file": "txt_pS21_lto_laser_power_fewer_points.png",
+   "caption": "SI p.21: LTO 시료는 레이저에 약해 출력을 낮춰 유효 점이 크게 줄고 오차가 들어갔다고 스스로 적음",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    112.0,
+    540.0,
+    643.0
+   ],
+   "w": 1946,
+   "h": 2207,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.926,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "S31-nvt-actual-stress",
+   "page": 30,
+   "file": "txt_pS30_S31_target_volumes_nvt_actual_stress.png",
+   "caption": "SI p.30–31: 목표 압력으로 부피만 정하고 실제 응력은 NVT 평균으로 셈 · 300 K · 2 fs · 1 ns",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    554.0,
+    540.0,
+    717.0
+   ],
+   "w": 1946,
+   "h": 1860,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.938,
+   "parts_bbox": [
+    [
+     30,
+     60.0,
+     554.0,
+     540.0,
+     717.0
+    ],
+    [
+     31,
+     60.0,
+     112.0,
+     540.0,
+     396.5
+    ]
+   ],
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi · 단이나 쪽에 걸쳐 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "S33-conductivity-above-10",
+   "page": 33,
+   "file": "txt_pS33_conductivity_above_10_not_primary_factor.png",
+   "caption": "SI p.33: 전도도가 10 mS/cm 넘게 유지되어 SOC 불균일의 주된 원인이 아닐 것이라는 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    60.0,
+    112.0,
+    540.0,
+    325.0
+   ],
+   "w": 1950,
+   "h": 876,
+   "dpi": 300,
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "blank": 0.932,
+   "manual_crop": "2026-12-24: 카드가 근거로 인용한 문단 — 손 크롭 (PyMuPDF 300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 litdb 카드 작성 에이전트: 다시 자른 PNG 를 Read 로 한 장씩 열어 축 · 패널 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "missing_labels_resolved": "본문 Fig. 1–5 와 SI Fig. S1–S17 · Table S1–S5 전부 있음. 도구 크롭 27 장을 모두 다시 자르고 식 14 장 · 근거 문단 20 장을 더해 61 장. 목차 그림 (번호 없음) 은 자르지 않았다."
+}
