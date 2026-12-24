@@ -5,7 +5,7 @@ created: 2026-09-16
 updated: 2026-11-17
 type: concept
 tags: [assb, battery, degradation, research]
-sources: [raw/papers/shao2022_coupled-electrochemical-mechanical-contact-loss-pressure-assb.md, raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md, raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md, raw/papers/tian2017_contact-area-loss-assb-simulation.md, raw/papers/barai2021_cathode-llzo-delamination-lattice-spring-capacity-fade.md, raw/papers/schmidt2024_nitsche-contact-delamination-resolved-ssb-cathode.md, raw/papers/zhang2024_all-electrochem-active-si-li21si5-anode-assb.md, raw/papers/li2025_si-anode-fracture-size-threshold-stack-pressure-assb.md, raw/papers/kim2023_argyrodite-coated-ncm-normal-pressure-assb.md, raw/papers/xu2024_pressure-effects-countermeasures-ssb-review.md, raw/papers/zhang2017_in-situ-pressure-electrochemical-expansion-assb.md, raw/papers/masias2019_elastic-plastic-creep-mechanical-properties-lithium-metal.md, raw/papers/zhang2025_pressure-free-si-li21si5-double-layer-anode-assb.md, raw/papers/li2025_stack-pressure-critical-importance-perspective.md, raw/papers/sakka2022_pressure-3d-structure-composite-cathode-xct.md, raw/papers/shi2020_mechanical-degradation-assb-cathode.md, raw/papers/doux2020_stack-pressure-room-temperature-assb-li-metal.md, raw/papers/clausnitzer2023_optimizing-composite-cathode-structure-resolved.md, raw/papers/liu2024_grain-level-chemo-mechanics-composite-cathode-degradation.md, raw/papers/lee2020_ag-c-anode-free-assb.md, raw/papers/yu2024_drt-time-resolved-aging-sulfide-assb-fullcell.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md]
+sources: [raw/papers/shao2022_coupled-electrochemical-mechanical-contact-loss-pressure-assb.md, raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md, raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md, raw/papers/tian2017_contact-area-loss-assb-simulation.md, raw/papers/barai2021_cathode-llzo-delamination-lattice-spring-capacity-fade.md, raw/papers/schmidt2024_nitsche-contact-delamination-resolved-ssb-cathode.md, raw/papers/zhang2024_all-electrochem-active-si-li21si5-anode-assb.md, raw/papers/li2025_si-anode-fracture-size-threshold-stack-pressure-assb.md, raw/papers/kim2023_argyrodite-coated-ncm-normal-pressure-assb.md, raw/papers/xu2024_pressure-effects-countermeasures-ssb-review.md, raw/papers/zhang2017_in-situ-pressure-electrochemical-expansion-assb.md, raw/papers/masias2019_elastic-plastic-creep-mechanical-properties-lithium-metal.md, raw/papers/zhang2025_pressure-free-si-li21si5-double-layer-anode-assb.md, raw/papers/li2025_stack-pressure-critical-importance-perspective.md, raw/papers/sakka2022_pressure-3d-structure-composite-cathode-xct.md, raw/papers/shi2020_mechanical-degradation-assb-cathode.md, raw/papers/doux2020_stack-pressure-room-temperature-assb-li-metal.md, raw/papers/clausnitzer2023_optimizing-composite-cathode-structure-resolved.md, raw/papers/liu2024_grain-level-chemo-mechanics-composite-cathode-degradation.md, raw/papers/lee2020_ag-c-anode-free-assb.md, raw/papers/yu2024_drt-time-resolved-aging-sulfide-assb-fullcell.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md, raw/papers/koerver2018_chemo-mechanical-expansion-molar-volume-ocv-pressure-stress.md, raw/papers/zhang2025_low-pressure-assb-challenges-strategies-review.md]
 confidence: low
 explored: false
 verificationStatus: unverified
@@ -43,9 +43,9 @@ Q_apparent(i, P)  =  θ_AM(P, N) · η(i) · Q_material(N)
 ΔQ_mech(N)  ≡  Q(i, P_high ; N)  −  Q(i, P_low ; N)
 ```
 
-`[해석]` `ΔQ_mech` 는 **기하 접촉 손실의 용량 등가에 대한 하한**이다 (2026-12-24 방향 고침 — 전에는 '상한' 으로 적었다).
+`[해석]` `ΔQ_mech` 는 (돌아온 몫에 `η` 회복이 섞이지 않았다면) **기하 접촉 손실의 용량 등가에 대한 하한**이다 (2026-12-24 방향 고침 — 전에는 '상한' 으로 적었다).
 이유: 재가압이 접촉을 **완전히** 되돌리지 못하기 때문(아래 경고 1). 음극 회복이 섞이므로(경고 2) 양극 몫만의 하한은 아니다.
-따라서 **진짜 재료 손실의 상한**이 따라 나온다:
+따라서 **진짜 재료 손실의 상한**이 따라 나온다(이쪽은 `η` 가 섞여도 선다 — 재가압한 셀의 접촉 · 분극이 처음보다 나아지지 않은 한):
 
 ```
 LAM_PE(진짜)  ≤  Q(초기)  −  Q(i, P_high ; N)
@@ -96,7 +96,7 @@ NMC532(LZO 코팅) / 비정질 LPS / CNF 60:35:5 wt%, **In 금속 음극**, 8 mm
 1. **완전 회복이 아니다.** `[인쇄]` 재가압 후에도 `R_MF` 가 3283 → **2755 Ω**
    (`[재현]` **22.7 %** 만 회복). `[인쇄]` "not all contact can be restored" ·
    "chemical degradation … also play a role".
-   → **`ΔQ_mech` 는 접촉 손실 용량 등가의 하한이고, 등호가 아니다.**
+   → **`ΔQ_mech` 는 접촉 손실 용량 등가의 하한이고, 등호가 아니다**(아래 2 의 음극 · `η` 몫이 섞이지 않았다면).
 2. ★★ **양극 전용 조작이 아니다.** `[도표]` Fig. 1(c) 에서 회복률은
    **`R_LF`(음극 쪽) ≈65 %** · `R_HF` ≈46 % · **`R_MF`(양극 쪽) ≈23 %** 다.
    그리고 사이클 50 에서 `R_LF ≈110 kΩ` 가 전체 저항의 **≈93 %** 다.
@@ -350,7 +350,7 @@ Li₂₁Si₅/Si–Li₂₁Si₅ 이중층 음극 ‖ Li₆PS₅Cl ‖ Li₃InCl
   같지 않다. 계측(D1)에 "압력을 건 뒤 잰 시각" 을 적는다.
 - `[해석]` **회복의 시간 곡선이 전극을 가를 수 있다** — 재가압 뒤 초–분 안에 돌아오는 임피던스 · 용량 몫은 이 편의 눈금으로 Li\|SE creep(≥1 MPa 에서 초 단위)이고, 양극 복합체(취성 SE · CAM,
   creep 0)의 복원은 탄성 접촉(즉각) 아니면 안 돌아온다. 4호(300 MPa 재가압) · 11호(Yu 2024)의 회복이 어느 시간 척도였는지 두 digest 에 기록이 없다 — 3전극(16호 형)에서 시간 곡선을 찍으면
-  직접 확인된다. **이것은 제안이고 실측 0** — 설계 조건 D1–D5 에 올리지 않는다(결정은 사용자 몫).
+  직접 확인된다. **이것은 제안이고 실측 0** — 설계 조건 D1–D5 에 올리지 않는다(결정은 사용자 몫 → 2026-11-17 에 D6 으로 들어왔다).
 - ⚠ 옮길 때 빠지는 것(61호 (c)): 벌크 AR 1–4.6 ↔ 셀 ≈10⁻⁴ · 마찰 · 접착 계수 미지 · 온도 1 점 · 반복 하중 0 · 도금 Li 미세구조 0 · 계면 void 의 경계값 문제 ≠ 단축 시험.
 
 ## ★ 62호(Zhang W. 2017)가 붙인 것 — **"사이클 해상 압력 계측(D1)" 을 실제로 한 계보 첫 편 — 그리고 그 신호의 원시값 · 기저선 · 전극 몫이 D1 에 같이 붙어야 한다는 것** (2026-09-28)

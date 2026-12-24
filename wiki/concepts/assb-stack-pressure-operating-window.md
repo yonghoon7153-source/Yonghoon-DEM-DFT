@@ -5,7 +5,7 @@ created: 2026-09-16
 updated: 2026-11-17
 type: concept
 tags: [assb, battery, degradation, research]
-sources: [raw/papers/wang2018_li-metal-se-interface-resistance-adhesion.md, raw/papers/shao2022_coupled-electrochemical-mechanical-contact-loss-pressure-assb.md, raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md, raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md, raw/papers/kim2017_infiltration-solution-processable-se-conventional-electrodes.md, raw/papers/kasemchainan2019_critical-stripping-current-void-dendrite-li-anode.md, raw/papers/zhang2017_carbon-additives-lgps-ssb-decomposition.md, raw/papers/tian2017_contact-area-loss-assb-simulation.md, raw/papers/shao2022_thin-film-assb-mechano-electrochemical-stress-partial-molar-volume.md, raw/papers/koerver2018_chemo-mechanical-expansion-molar-volume-ocv-pressure-stress.md, raw/papers/schmidt2024_nitsche-contact-delamination-resolved-ssb-cathode.md, raw/papers/truong2025_calendar-vs-cycle-aging-protocols-drt-assb.md, raw/papers/zhang2024_all-electrochem-active-si-li21si5-anode-assb.md, raw/papers/li2025_si-anode-fracture-size-threshold-stack-pressure-assb.md, raw/papers/minnmann2022_designing-cathodes-cam-ssb-perspective.md, raw/papers/kim2023_argyrodite-coated-ncm-normal-pressure-assb.md, raw/papers/wang2024_fast-kinetics-hierarchical-catholyte-anode-design-ssb.md, raw/papers/xu2024_pressure-effects-countermeasures-ssb-review.md, raw/papers/okasinski2020_edxrd-profiling-coin-cell-uneven-compression-lateral-gradients.md, raw/papers/minnmann2021_charge-transport-bottlenecks-tlm-ncm622-lpscl.md, raw/papers/nam2018_dry-vs-slurry-mixed-electrodes-binder-gitt-coverage.md, raw/papers/zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb.md, raw/papers/zhang2017_in-situ-pressure-electrochemical-expansion-assb.md, raw/papers/masias2019_elastic-plastic-creep-mechanical-properties-lithium-metal.md, raw/papers/zhang2025_pressure-free-si-li21si5-double-layer-anode-assb.md, raw/papers/li2025_stack-pressure-critical-importance-perspective.md, raw/papers/oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb.md, raw/papers/sakka2022_pressure-3d-structure-composite-cathode-xct.md, raw/papers/doux2020_stack-pressure-room-temperature-assb-li-metal.md, raw/papers/zhang2025_low-pressure-assb-challenges-strategies-review.md, raw/papers/shi2020_mechanical-degradation-assb-cathode.md, raw/papers/lee2020_ag-c-anode-free-assb.md, raw/papers/spencerjolly2023_ag-graphite-interlayer-structural-changes.md, raw/papers/li2026_safety-aware-bms-active-intelligence.md, raw/papers/vadhva2021_eis-for-assb-theory-methods.md, raw/papers/zheng2026_assb-grid-realistic-appraisal.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md, raw/papers/ramanayagam2026_stack-pressure-three-electrode-assb-impedance.md, raw/papers/yanev2024_li-in-alloy-anode-kinetic-limitations.md, raw/papers/fukunishi2023_ncm523-three-electrode-impedance-degradation.md, raw/papers/zhou2025_tailored-cathode-microstructure-low-pressure-assb.md]
+sources: [raw/papers/wang2018_li-metal-se-interface-resistance-adhesion.md, raw/papers/shao2022_coupled-electrochemical-mechanical-contact-loss-pressure-assb.md, raw/papers/jung2020_ni-rich-compliant-microstructure-ncm-assb.md, raw/papers/han2021_single-vs-polycrystalline-nca-sulfide-halide-se.md, raw/papers/kim2017_infiltration-solution-processable-se-conventional-electrodes.md, raw/papers/kasemchainan2019_critical-stripping-current-void-dendrite-li-anode.md, raw/papers/zhang2017_carbon-additives-lgps-ssb-decomposition.md, raw/papers/tian2017_contact-area-loss-assb-simulation.md, raw/papers/shao2022_thin-film-assb-mechano-electrochemical-stress-partial-molar-volume.md, raw/papers/koerver2018_chemo-mechanical-expansion-molar-volume-ocv-pressure-stress.md, raw/papers/schmidt2024_nitsche-contact-delamination-resolved-ssb-cathode.md, raw/papers/truong2025_calendar-vs-cycle-aging-protocols-drt-assb.md, raw/papers/zhang2024_all-electrochem-active-si-li21si5-anode-assb.md, raw/papers/li2025_si-anode-fracture-size-threshold-stack-pressure-assb.md, raw/papers/minnmann2022_designing-cathodes-cam-ssb-perspective.md, raw/papers/kim2023_argyrodite-coated-ncm-normal-pressure-assb.md, raw/papers/wang2024_fast-kinetics-hierarchical-catholyte-anode-design-ssb.md, raw/papers/xu2024_pressure-effects-countermeasures-ssb-review.md, raw/papers/okasinski2020_edxrd-profiling-coin-cell-uneven-compression-lateral-gradients.md, raw/papers/minnmann2021_charge-transport-bottlenecks-tlm-ncm622-lpscl.md, raw/papers/nam2018_dry-vs-slurry-mixed-electrodes-binder-gitt-coverage.md, raw/papers/zhang2017_interfacial-eis-cathode-composition-lco-lgps-assb.md, raw/papers/zhang2017_in-situ-pressure-electrochemical-expansion-assb.md, raw/papers/masias2019_elastic-plastic-creep-mechanical-properties-lithium-metal.md, raw/papers/zhang2025_pressure-free-si-li21si5-double-layer-anode-assb.md, raw/papers/li2025_stack-pressure-critical-importance-perspective.md, raw/papers/oh2025_mgsigr-overcharge-low-np-ratio-low-pressure-assb.md, raw/papers/sakka2022_pressure-3d-structure-composite-cathode-xct.md, raw/papers/doux2020_stack-pressure-room-temperature-assb-li-metal.md, raw/papers/zhang2025_low-pressure-assb-challenges-strategies-review.md, raw/papers/shi2020_mechanical-degradation-assb-cathode.md, raw/papers/lee2020_ag-c-anode-free-assb.md, raw/papers/spencerjolly2023_ag-graphite-interlayer-structural-changes.md, raw/papers/li2026_safety-aware-bms-active-intelligence.md, raw/papers/vadhva2021_eis-for-assb-theory-methods.md, raw/papers/zheng2026_assb-grid-realistic-appraisal.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md, raw/papers/ramanayagam2026_stack-pressure-three-electrode-assb-impedance.md, raw/papers/yanev2024_li-in-alloy-anode-kinetic-limitations.md, raw/papers/fukunishi2023_ncm523-three-electrode-impedance-degradation.md, raw/papers/zhou2025_tailored-cathode-microstructure-low-pressure-assb.md, raw/papers/kouhestani2022_phm-solid-state-batteries-perspective.md, raw/papers/strauss2018_cathode-particle-size-inactive-fraction-assb.md, raw/papers/koerver2017_capacity-fade-interphase-chemomechanical-ncm811-lps.md]
 confidence: low
 explored: false
 verificationStatus: unverified
@@ -266,7 +266,7 @@ short-circuiting increased upon application of high pressures exceeding 4 MPa" �
 — 6호 digest 의 **G12(정압인가 정변위인가)** 가 그대로 남는다. 7호는 `[인쇄]`
 **원뿔 스프링**이라고 적어 **정하중 쪽**임을 시사하지만 계측값이 없다.
 
-`[해석]` **운전 압력 → 용량은 `assb` 일곱 편 가운데 6호의 세 점(2 · 3 · 4 MPa · 폭 1.5 %p)뿐이다** (4호의 300 MPa 재가압 한 점은 운전 축이 아니라 개입이다).
+`[해석]` **운전 압력 → 용량은 `assb` 일곱 편 가운데 6호뿐이다 — 세 점(2 · 3 · 4 MPa · 율특성 폭 1.5 %p)과 무압 셀 둘(0.1 C — 2 MPa 셀과 구별 안 됨, 단 방전 율이 0.1 ↔ 0.2 C · 5 Ah 적층셀 0.05 C — 견줄 가압 셀 없음)** (4호의 300 MPa 재가압 한 점은 운전 축이 아니라 개입이다).
 
 ## ★★ 2026-09-22 (`assb` 10호 Vadhva 2021, **방법론 리뷰**) — 이력의 **독립 재현**과 **새 역할**
 
@@ -316,7 +316,7 @@ short-circuiting increased upon application of high pressures exceeding 4 MPa" �
 `[해석]` 8호(Li 2026)가 BMS 쪽에서 `[인쇄]` "pressure-dependent impedance models" 을
 요구한 것과 **같은 요구가 측정 방법론 쪽에서도 나온다.**
 
-⚠ **운전 압력 → 용량은 `assb` 10 편 가운데 6호의 세 점(2 · 3 · 4 MPa · 폭 1.5 %p)뿐이다.**
+⚠ **운전 압력 → 용량은 `assb` 10 편 가운데 6호뿐이다 — 세 점(2 · 3 · 4 MPa · 율특성 폭 1.5 %p)과 무압 셀 둘(0.1 C · 5 Ah 적층셀 0.05 C).**
 
 ## ★★ 2026-09-22 (`assb` 13호 Zheng 2026, **그리드 appraisal · Perspective, 1차 측정 0**) — 위 벽이 **둘**이 되고, 압력이 **제어변수**가 된다
 
@@ -439,7 +439,7 @@ NMC83|6|11(단결정, LiNbO₃ 1 wt%) ‖ Li₅.₃PS₄.₃ClBr₀.₇ ‖ **In
 
 6호(Lee)가 쪼갠 두 축 — 제작 490 MPa / 운전 2 MPa — 은 **서로 다른 장비**의 압력이었다.
 16호는 **CompreDrive 전기화학 프레스 (active force control)** 안에서 제작하고
-**그대로 그 압력에서 측정**한다.
+**그대로 그 압력에서 측정**한다(389 MPa 셀 — 97 MPa 셀은 389 MPa 로 만든 뒤 내려서 쟀다, 아래 표).
 
 | | 제작 | 운전(측정) |
 |---|---|---|
@@ -647,7 +647,7 @@ NCM811–Li₆PS₅Cl 복합양극을 **SE 입도만** 바꿔(coarse ↔ fine) *
 
 ### 1. 이 페이지의 두 축(제작 ↔ 운전)을 종설이 명시적으로 가른다 — 계보 종설 첫
 
-`[인쇄]` §2.1 "fabrication pressure and operation pressure" 두 범주 + Table 1 이 **두 열을 따로** 인쇄(10 행). `[재현]` 제조가 인쇄된 8 행 중 7 행 **360–500 MPa**, 운전 10 행 중 9 행 **≤5 MPa**(예외 [58] Koerver 2018: 445 / 70). ⇒ 종설이 모은 **"저압 ASSB" 는 [17](제조 5 · 운전 <0.1 MPa) 하나를 빼고 "고압 제조 · 저압 운전"** 이다 — 6호(490 / 2) · 25호(375 / 2–30)와 같은 모양, 16호(제작 = 운전)가 예외로 남는다. ⚠ 각 행은 **압력 한 점 · 용량 한 점**이고 같은 전극의 압력 스윕은 **0 행**이다.
+`[인쇄]` §2.1 "fabrication pressure and operation pressure" 두 범주 + Table 1 이 **두 열을 따로** 인쇄(10 행). `[재현]` 제조가 인쇄된 8 행 중 7 행 **360–500 MPa**, 운전 10 행 중 9 행 **≤5 MPa**(예외 [58] Koerver 2018: 445 / 70). ⇒ 종설이 모은 **"저압 ASSB" 는 [17](제조 5 · 운전 <0.1 MPa) 하나를 빼고 "고압 제조 · 저압 운전"** 이다 — 6호(490 / 2) · 25호(375 / 2–30)와 같은 모양, 16호(제작 = 운전, 389 MPa 셀)가 예외로 남는다. ⚠ 각 행은 **압력 한 점 · 용량 한 점**이고 같은 전극의 압력 스윕은 **0 행**이다.
 
 ### 2. 요구치 — 다섯 번째 인쇄값, 원전 0
 
@@ -691,7 +691,7 @@ NCM811–Li₆PS₅Cl 복합양극을 **SE 입도만** 바꿔(coarse ↔ fine) *
 
 `[인쇄]` 서론이 두 양을 정의로 가르고("The former is the fabrication pressure and the latter is the stack pressure"), 결과에서 **자기 실험은 제조 가압이 없으므로 "the pressure shown in this study corresponds to the previously reported fabrication pressure"** 라고 적는다.
 `[인쇄]` SI Fig. S14: 50 MPa → 0 MPa 로 풀어도 "No clear changes … with respect to the void"(정성 1 장).
-⇒ 이 편의 표는 **최대 압력(= 제조 압력)의 함수**다. 16호(제작 = 운전)와 같은 부류이고, 25 · 33호가 모은 "고압 제조 · 저압 운전" 의 **운전 압력 문턱으로 옮기면 안 된다.** 제조 뒤 되돌림의 전기화학(`R_ct` · 용량)은 0 점이다.
+⇒ 이 편의 표는 **최대 압력(= 제조 압력)의 함수**다. 16호(제작 = 운전, 389 MPa 셀)와 같은 부류이고, 25 · 33호가 모은 "고압 제조 · 저압 운전" 의 **운전 압력 문턱으로 옮기면 안 된다.** 제조 뒤 되돌림의 전기화학(`R_ct` · 용량)은 0 점이다.
 
 ### 3. 요구치 — 여섯 번째 인쇄, **처음으로 원전이 지목된다**
 
@@ -894,7 +894,7 @@ S3: Li₂₁Si₅ 분말 100 → 700 MPa 냉간압착에서 면저항 **4.71 · 
 ### 3. ⚠ 정정 — "항복강도를 넘어 크리프" 는 이 편이 주지 않는다
 
 - §정의 · 5호 digest :205 "항복강도 ≈0.8 MPa, 그 위에서 크리프 시작" ↔ 이 편 `[인쇄]` "Tension creep performance was studied at loads **below** the 0.8 MPa yield point between 0.2 and 0.6 MPa" — creep 은
-  항복 아래에서 쟀고 `n` = 6.56 도 거기서 나왔다. 정정: **"creep 속도가 σ^6.56 로 커진다 — 항복(0.8) 근처에서 1 % 변형이 초 단위가 된다"**(§정의 아래 주석).
+  항복 아래에서 쟀고 `n` = 6.56 도 거기서 나왔다. 정정: **"creep 속도가 σ^6.56 로 커진다 — 항복(0.8) 근처에서 1 % 변형이 초 단위가 된다"**(§정의 아래 주석 · '초 단위' 는 위 표의 외삽값이다).
 - 항복 위(0.8–2.4 MPa)의 시간 의존 변형은 이 편에서 **마찰 · 배럴링이 지배**(응력 ↑ 에 속도 ↓ — 0.8 → 2.4 MPa 에서 12 분 속도 ×0.21, Fig. 9)해 재료 법칙이 아니다(저자 인정) — 위 벽의 "creep 관통" 을
   이 편의 압축 값으로 정량화할 수 없다.
 
