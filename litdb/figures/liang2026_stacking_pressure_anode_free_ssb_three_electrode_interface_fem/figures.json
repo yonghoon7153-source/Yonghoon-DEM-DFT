@@ -539,10 +539,10 @@
    "h": 630,
    "dpi": 300,
    "src": "liang2026_SI.pdf",
-   "blank": 0.955,
+   "blank": 0.959,
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 패널·캡션·이웃 글 확인",
-   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭이 오른쪽 열 (Li₆PS₅Cl) 을 잘랐다 → 표 전체 폭으로 다시 자름 (PyMuPDF clip) · 검토 뒤 아래 가로줄까지"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 처음 · 끝 · 빠진 줄 확인",
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭이 오른쪽 열 (Li₆PS₅Cl) 을 잘랐다 → 표 전체 폭으로 다시 자름 (PyMuPDF clip) · 검토 뒤 아래 가로줄까지 · 2026-12-24 재검토: 본문 PDF p.11 (참고문헌) 을 잘못 잡았던 것을 SI PDF p.11 의 표로 고침"
   },
   {
    "key": "e1",

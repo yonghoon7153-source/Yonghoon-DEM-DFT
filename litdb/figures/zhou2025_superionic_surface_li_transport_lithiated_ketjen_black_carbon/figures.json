@@ -1175,20 +1175,41 @@
    "label": "본문 p.4",
    "page": 4,
    "file": "txt_p4_cycling_sem.png",
-   "caption": "본문 p.4 · 60 °C 1.0 mA/cm² 1000 h · Gr 0.4 mA/cm² 16 h 단락 · 단면 SEM Li 두께 차 ≈ 50 μm",
+   "caption": "본문 p.4 · 60 °C 1.0 mA/cm² 1000 h · Gr 0.4 mA/cm² 16 h 단락 · 단면 SEM Li 두께 차 ≈ 50 μm · C | Li 쪽 석출 근거 문장 (p.5 첫머리까지)",
    "bbox": [
     48.5,
-    666.7,
+    666.2,
     294.5,
     757.2
    ],
    "w": 1027,
-   "h": 1701,
+   "h": 1899,
    "dpi": 300,
    "src": "Zhou2025 Surface Li transport carbonaceous NanoLett.pdf",
-   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단만 (PyMuPDF clip · 단 · 쪽이 갈린 조각 2 개를 위아래로 이음)",
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 인용한 문단만 (PyMuPDF clip · 단 · 쪽이 갈린 조각 3 개를 위아래로 이음) · 2026-12-24 재검토: 끊겼던 문장을 p.5 첫머리까지 이음",
    "viewed": true,
-   "viewed_how": "최종 크롭을 열어 문단 처음 · 끝 · 이웃 글 확인"
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 처음 · 끝 · 빠진 줄 확인"
+  },
+  {
+   "key": "txt_p5_p6_beyond_ccd_rule",
+   "kind": "text",
+   "label": "본문 p.5–6",
+   "page": 5,
+   "file": "txt_p5_p6_beyond_ccd_rule.png",
+   "caption": "본문 p.5–6 · CCD 위에서 Li 가 SE | 중간층에 쌓이는 조건 (수송 저항 > 핵생성 에너지 차) · 벗김 쪽 접촉",
+   "bbox": [
+    312.4,
+    706.0,
+    558.5,
+    757.0
+   ],
+   "w": 1027,
+   "h": 631,
+   "dpi": 300,
+   "src": "Zhou2025 Surface Li transport carbonaceous NanoLett.pdf",
+   "manual_crop": "2026-12-24 재검토: 카드가 저자 규칙으로 인용하는 문단 (PyMuPDF clip · 쪽이 갈린 조각 2 개를 위아래로 이음)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 재검토에서 새 크롭을 열어 처음 · 끝 · 빠진 줄 확인"
   },
   {
    "key": "txt_p6_kb_mwcnt_fullcell",
