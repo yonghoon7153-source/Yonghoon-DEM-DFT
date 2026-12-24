@@ -7,7 +7,7 @@ letter: GZ
 track: dem-request-03
 channel: codex
 kind: prompt
-status: 보낼 준비됨 (12-24) — 기준 커밋 (다음 커밋에서 채움) · 두 곳에 같은 글 · 회신 대기 · 비준 전이라 도구 · 입력 · 계산 0 건
+status: 보낼 준비됨 (12-24) — 기준 커밋 b5fa5d8a6 · 두 곳에 같은 글 · 회신 대기 · 비준 전이라 도구 · 입력 · 계산 0 건
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -34,7 +34,7 @@ A DEM (discrete element) model of a cold-pressed Li₆PS₅Cl pellet needs one w
 
 The card is a draft. No tool, input or energy exists yet. We ask whether it should be ratified, changed or dropped.
 
-- **Repository** `yonghoon7153-source/Yonghoon-DEM-DFT` · branch `claude/friendly-meitner-lldvar` · **baseline commit `(다음 커밋에서 채움)`** (later commits only add this letter and index records).
+- **Repository** `yonghoon7153-source/Yonghoon-DEM-DFT` · branch `claude/friendly-meitner-lldvar` · **baseline commit `b5fa5d8a6`** (later commits do not change the files listed below).
 - **Read:** the card `db/properties/dem_req03_lpscl_gb_inplane_shift_estimand_2026_12_23.json` (Korean) · the geometry check `db/raw/dem_req03_gb_shift_card_check_2026_12_24/` (`contact_gap.py`, `out.txt`) · the structure `db/inputs/dem_req03_gb_sep_2026_12_07/source/010_0.25.json` · the relaxation routine we plan to call, `relax_masked` in `tools/wad/relax_uma_d3.py`.
 - **Optional:** hub `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §6 (how DEM uses W) and §32 (draft 1, and why it changed).
 - Works of separation we have already computed for these boundaries are kept in result files only. Please do not quote them in your reply; the card does not need them.
