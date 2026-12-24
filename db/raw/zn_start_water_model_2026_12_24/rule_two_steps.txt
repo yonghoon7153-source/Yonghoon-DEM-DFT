@@ -1,0 +1,11 @@
+Can the Zn species be searched faster? Rule written 2026-12-24 04:15 UTC (last line added 04:21), before any of these relaxations.
+Why: with COSMO water one relaxation of the main species takes about 110 s on one core, with ALPB water about 10 s. 960 starts per species, six Zn species.
+Species: zn_paa3rr_m (the main number, the most rugged one). Starts: 96 never used before (batches A and B, numbers 1000-1047), built by tools/zn/zn_search.py.
+ Path S (what the amendment draft says): every start relaxed with GFN2-xTB in COSMO water -> state check -> score (g-xTB gas + GFN2 CPCM-X water - GFN2 gas).
+ Path T (two steps): every start relaxed in ALPB water -> state check -> score -> the 10 lowest different shapes of the 96 relaxed again in COSMO water -> state check -> score.
+Both end in COSMO geometry and are judged by the same score.
+T is taken for the Zn species if BOTH hold:
+ (1) mean score of its five lowest shapes <= that of S + 0.03 eV
+ (2) its lowest score <= that of S + 0.05 eV
+Otherwise the draft stays as it is (S). Free anions and I3- species keep S in any case: ALPB glues them (1.96 A I...H, 1.8-2.1 A C...O).
+In production T would mean: every batch of 480 relaxed in ALPB, its 48 lowest different shapes (one in ten, as here) relaxed again in COSMO, the 24 lowest of those passed on.

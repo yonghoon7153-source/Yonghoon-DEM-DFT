@@ -1,0 +1,7 @@
+Which water model relaxes the start structures of the Zn species — rule written 2026-12-24 04:10 UTC.
+Seen before writing: DFT of pair 0 of the main species (COSMO-relaxed 0.273 eV higher; heavy-atom RMSD 1.34 A = another shape), DFT of four pairs of the chain-1 species (COSMO lower by 0.009 - 0.025 eV), single values c1 and a2, scores of all pairs.
+Not seen: DFT of a1, c2, a3, c3, a4, c4, a5, c5.
+COSMO stays as the amendment says unless, on the six pairs of the main species in r2SCAN-3c/SMD single points,
+ (a) the pairs that stayed in the same shape (heavy-atom RMSD <= 0.5 A: pairs 3, 4, 5) are higher in COSMO by more than 0.03 eV on average, or
+ (b) the lowest of the six COSMO structures is more than 0.05 eV above the lowest of the six ALPB structures.
+If (a) or (b): do not decide from six pairs; compare 48 new starts per model with the validated score (and DFT on the three lowest of each), and tell the user before any start structure is made.

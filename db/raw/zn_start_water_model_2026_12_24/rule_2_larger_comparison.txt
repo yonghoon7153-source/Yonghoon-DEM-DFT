@@ -1,0 +1,11 @@
+Larger comparison of the two water models for the start structures — rule written 2026-12-24 05:07 UTC.
+Why it runs: RULE.txt (a) triggered. Six pairs of the main species, r2SCAN-3c/SMD single points, COSMO - ALPB: +0.273 (another shape), -0.085, +0.035, +0.260, -0.108, -0.016 eV. Same-shape pairs 3, 4, 5: mean +0.045 eV (> 0.03). (b) not triggered: lowest COSMO - lowest ALPB = +0.035 eV (<= 0.05).
+Known limit of the score: on these six pairs it favours the COSMO geometry by 0.075 eV on average against DFT (0.031 eV on four chain-1 pairs). So the score picks within one model; DFT compares the models.
+Not seen when this was written: anything in twostep.jsonl except its number of lines (6).
+Data: the sets of the two-step test (TWOSTEP_RULE.txt) - the same 96 new starts of zn_paa3rr_m relaxed in COSMO (S) and in ALPB (T1), and the ten lowest T1 shapes relaxed again in COSMO (T2).
+DFT single points (same program and settings as the six pairs) on the three lowest different shapes by score of S, of T1 and of T2.
+Decision for the Zn species, E = lowest of the three DFT energies:
+ 1. E(S) <= E(T1) + 0.05 eV  -> COSMO geometry stays, as amendment 1 says.
+    Otherwise -> COSMO alone is not good enough: do not make start structures; ask the user to pass on both (half from each model).
+ 2. Two steps (T) instead of S only if the score rule of TWOSTEP_RULE.txt says T AND E(T2) <= E(S) + 0.05 eV. Otherwise S.
+Free anions and I3- species keep S in any case.
