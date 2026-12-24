@@ -1196,7 +1196,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 1. 요구치 — 인쇄 0
 
-- 요구치 · 문턱 · 실용 압력 언급 0 · 압력 범위 50–70 MPa(실험실 범위 — 59 · 81호 요구치 ≤10 MPa 쪽 0) · 향후 과제 "cell concepts can be analyzed and optimized w.r.t. the required external mechanical pressure during operation" 한 문장.
+- 요구치 · 문턱 · 실용 압력 언급 0 · 압력 범위 50–70 MPa(실험실 범위 — 59 · 81호 요구치 ≤10 MPa 쪽 0) · 향후 과제로 외부 압력 요구치에 대한 셀 개념 최적화 한 문장.
 
 ### 2. ★★ 압력 축 — 예압 · 스프링 · 표류
 
@@ -1247,7 +1247,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 3. ★★ OCV 의 압력 결합 — 94호가 옮긴 "1 mV/100 MPa" 의 자릿수
 
-- `[인쇄]` 초록 "in the order of 1 mV/100 MPa" ↔ 같은 지면 측정 0.122(In/InLi) · 0.023–0.102(LCO) mV MPa⁻¹ = **2.3–12.2 mV/100 MPa** · 본문 §4 "1 MPa → around 0.1 mV"(10 mV/100 MPa).
+- `[인쇄]` 초록 "in the order of 1 mV/100 MPa" ↔ 같은 지면 측정 0.122(In/InLi) · 0.023–0.102(LCO) mV MPa⁻¹ = **2.3–12.2 mV/100 MPa** · 본문 §4 "on the order of 1 MPa cause only relatively small OCV changes of around 0.1 mV"(10 mV/100 MPa).
 - ⇒ 94호 절 §4 의 "무시한 압력 결합: OCV(1 mV/100 MPa [26] …) — 20 MPa 로 셈 · ±50 MPa 급을 넣어도 OCV ≤1.8 mV" 는 이 편 측정 기울기로 **In/InLi 2.4 mV(20 MPa) · 6.1 mV(50 MPa)** · LCO 0.45–2.0 · 1.1–5.1 mV — 무시 논거의 자릿수가 ×2.3–12 커진다(무시 여부는 94호 모형 축에서 판정하지 않는다).
 
 ### 4. ★ 운전 중 압력 진동 — 상대극 지배의 고압판

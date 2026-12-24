@@ -607,9 +607,9 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 
 `raw/papers/bielefeld2023_useful-models-ssb-simplicity-perspective.md` (Bielefeld 2023 *Batteries & Supercaps* 6, e202300180 — 1 · 57 · 56호 저자의 단독 Perspective · 4차 묶음 파일 53). 1차 측정 · 새 계산 0 — 이 절의 값은 전부 1 · 73호 digest 전사 위의 `[재현]` 이다.
 
-- `[인쇄]` 본문 "the work predicts: 'Conductive carbon is not required above a CAM fraction of 68 vol%.'[16]" ↔ 그림 1 같은 문장 + "**(at 20% void space and a uniform CAM particle size of 5µm)**" — 조건은 그림에만 있다.
+- `[인쇄]` 본문 "Conductive carbon is not required above a CAM fraction of 68 vol%."[16] ↔ 그림 1 같은 문장 + "**(at 20% void space and a uniform CAM particle size of 5µm)**" — 조건은 그림에만 있다.
 - `[재현]` 55 / (1 − 0.20) = **68.75** → 1호 인쇄 "below 69 vol% AM and 31 vol% SE (69/31 vol%)"(1호 digest 전사)와 **같은 점**(이 편 내림 · 1호 반올림) — 이 페이지 "인터페이스 사양" 의 위첨자(V 전체 ↔ S 고상) 구분이 회고 인용에서 다시 떨어진 자리. 문장 자체는 1호 digest 전사에 없다(1호 PDF 미대조).
-- 검증: 이 편 "Minnmann et al.[19] who tested cathode compositions between 25 to 61 vol% NCM622" — 73호 Φ 는 공극 14 % 가정 포함 **전체 기준** → `[재현]` 고상 28.6 · 37.4 · 48.4 · 61.5 · 71.0 % · **문턱 위 1/5**. 73호 그림 4(digest 전사) VGCF 효과 33 vol% **+14 … +19 %** ↔ 61 vol% **−2 … −53 %** — 문턱 양쪽 한 점씩 → 방향 ✅ · 위치 미시험. τ²_el 4.73(고상 61.5 %) → 전자망은 예측 문턱 아래에서 이미 섰다(위 73호 절 "무릎 25–33 vol%" 와 같은 방향).
+- 검증: 이 편 Minnmann[19] "tested cathode compositions between 25 to 61 vol% NCM622" — 73호 Φ 는 공극 14 % 가정 포함 **전체 기준** → `[재현]` 고상 28.6 · 37.4 · 48.4 · 61.5 · 71.0 % · **문턱 위 1/5**. 73호 그림 4(digest 전사) VGCF 효과 33 vol% **+13 … +19 %** ↔ 61 vol% **−2 … −53 %** — 문턱 양쪽 한 점씩 → 방향 ✅ · 위치 미시험. τ²_el 4.73(고상 61.5 %) → 전자망은 예측 문턱 아래에서 이미 섰다(위 73호 절 "무릎 25–33 vol%" 와 같은 방향).
 - 이 편은 22 · 56 · 73호의 반례(식 (8) 과대 · `p_c` 반례 · 무릎)를 언급하지 않고 "This is not the exact same conclusion, but considerably close" 로 닫으며, 전도망 모형을 "broadly applicable" 이라 쓴다 — 적용 조건(무탄소 · 균일 입도 · SE 3 µm · 겹침 없음 · 40 % 문턱)은 붙지 않는다.
 - 4단계 예 "Reconstruct electrodes properties from SEM-images"([16]) ↔ 1호 digest 전사: GeoDict 무작위 합성(측정 0) — 이 편 p. 7 은 [16] 을 SEM 재구성 목록과 완전 합성 목록에 동시에 넣는다.
 

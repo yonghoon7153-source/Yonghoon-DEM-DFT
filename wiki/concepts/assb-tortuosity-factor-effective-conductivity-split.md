@@ -243,7 +243,7 @@ OCV 적합은 셋 중 첫째만 용량 축 스케일로 보고, 둘째·셋째�
 
 `raw/papers/bielefeld2023_useful-models-ssb-simplicity-perspective.md` (Bielefeld 2023 *Batteries & Supercaps* 6, e202300180 — 57호 저자의 Perspective · 4차 묶음 파일 53 · 1차 측정 0).
 
-- **정의** `[인쇄]`(쪽 렌더): 식 (1) τ = l_eff/l · 식 (2) D_eff = (ε/τ²)·D_bulk · 3D 에서는 "the tortuosity factor κ" 로 D_eff = (ε/κ)·D_bulk — κ ≙ τ²(24 · 57 · 73호 규약과 같은 자리 · 위 27호 이름 충돌 절) · "Both, τ and κ as well as their common assessment by the Bruggeman relation(s)[47] are controversially discussed.[48–51] Commercial LIB cathodes possess tortuosity factors around 4.[52]"
+- **정의** `[인쇄]`(쪽 렌더): 식 (1) τ = l_eff/l · 식 (2) D_eff = (ε/τ²)·D_bulk · 3D 에서는 굴곡도 인자 κ 로 D_eff = (ε/κ)·D_bulk — κ ≙ τ²(24 · 57 · 73호 규약과 같은 자리 · 위 27호 이름 충돌 절) · "Both, τ and κ as well as their common assessment by the Bruggeman relation(s)[47] are controversially discussed.[48–51] Commercial LIB cathodes possess tortuosity factors around 4.[52]"
 - **값은 전부 남의 것**: Minnmann "electronic tortuosity factor goes down to 4.3 … compared to 120" = 73호 τ²_el 4.34 · 121.5(Φ 전체 부피 기준 ✓ — 위 여덟 번째 표본) · `[재현·가정]` Bruggeman(κ = ε^−0.5 — 지수 인쇄 0)과의 비: LIB ε 0.30 → ×2.2 · 73호 전자 Φ 0.61 → ×3.4 · Φ 0.25 → ×60.
 - **결론의 제안** "study the evolution of the porosity, tortuosity and specific surface area upon cycling in order to implement these in a modified Newman model" → 위 표의 **둘째 줄(경로 좁아짐 → τ↑)** 과 **셋째 줄(면적 → A_s↓)** — **첫째 줄(통째 고립 · `θ`)은 없다**. 그리고 이 페이지 요지("`ε` 를 재지 않으면 `τ²` 와 `ε` 는 곱으로만 식별된다")가 "진화" 에도 걸린다 — ε(N) · τ(N) 를 따로 쓰려면 ε(N) 측정이 필요하다(위키 안 표본 하나: 4호 FIB-SEM void 2.87 → 9.50 vol% · 0 → 50 사이클).
 
