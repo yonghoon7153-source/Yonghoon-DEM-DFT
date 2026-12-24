@@ -5516,7 +5516,7 @@ def _selftest():
     g1_q6_far = gate_g1(g0_far8c, ok(-0.15, 'eV', site='8c', source_sha256=_s8), ok(-0.2, 'eV'),
                         dgap_zr_alt=ok(0.18, 'eV', site='4b', source_sha256=_s4))
     chk(g1_q6_amb['state'] == 'user_decision' and raises(lambda: stage1_allowed(g1_q6_amb), GateRefused)
-        and g1_q6_miss['state'] == 'incomplete' and g1_q6_far['state'] == 'pass',
+        and g1_q6_miss['state'] == 'incomplete' and "자리 ['4b'] E4 누락" in g1_q6_miss['why'] and g1_q6_far['state'] == 'pass',
         '⑨ Q6: Zr 8c/4b 에너지 근접 (<0.10) + E4 상반 → user_decision · 반대 자리 누락 → incomplete · ≥0.10 → 주 자리 판정')
     # FH P1-5 음성 시험: G0 직접 소비 (중복 delta 생략 우회 불가 · 불일치 delta · 동자리 별칭 · 단위 오류 · 4b 최저 오선택 · G0 delta 누락)
     chk(gate_g1(g0_near, ok(0.2, 'eV', site='8c', source_sha256=_s8), ok(0.2, 'eV'),
@@ -5608,7 +5608,8 @@ def _selftest():
     chk(raises(lambda: require_readout(m, {'manifest_sha256': None}), ReadoutRefused), '⑨ 음성: 봉인 안 된 매니페스트는 판독 거부')
     half = copy.deepcopy(mm)
     half['software']['qe'] = ''
-    chk(raises(lambda: seal_manifest(half), ReadoutRefused), "⑨ 음성: 빈 문자열 칸도 빈 칸 (ok 로 안 본다)")
+    chk(raises(lambda: seal_manifest(half), ReadoutRefused) and '빈 칸 software.qe' in manifest_missing(half),
+        "⑨ 음성: 빈 문자열 칸도 빈 칸 (ok 로 안 본다 · 어느 칸인지 이름이 나온다)")
     und = copy.deepcopy(mm)
     und['open_decisions'][4]['chosen'] = None
     chk(raises(lambda: seal_manifest(und), ReadoutRefused) and raises(lambda: need({}, 'D05'), OpenDecision),
@@ -5797,6 +5798,7 @@ def _selftest():
     chk(not gate_g0(p1_comb, DEC)['pass'] and gate_g0(p1_comb, DEC)['criteria']['1']['passed'] is None
         and gate_g0(p1_comb, DEC)['criteria']['2']['passed'] is None
         and not gate_g0(p1_no_zr, DEC)['pass'] and not gate_g0(p1_no_cui, DEC)['pass']
+        and all(gate_g0(g_, DEC)['criteria']['1']['passed'] is None for g_ in (p1_no_zr, p1_no_cui))
         and not gate_g0(p1_bad_dft_u, DEC)['pass']
         and not gate_g0(p1_no_fwd, DEC)['pass'] and not gate_g0(p1_no_rev, DEC)['pass']
         and not gate_g0(p1_one_rev, DEC)['pass'] and not gate_g0(p1_gh_mis, DEC)['pass'],
