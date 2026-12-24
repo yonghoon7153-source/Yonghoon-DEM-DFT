@@ -79,7 +79,7 @@ may not directly affect the early-cycle performance". `[해석]` [[assb-apparent
 
 4호의 `P↑`([[assb-pressure-reapplication-separation-test]])는 300 MPa · 비가역 · 1 회
 (**대신호**). volumetry 의 ΔP = −5 MPa 는 가역 · 반복 가능 · 0.4 mV (**소신호**) — 같은
-물리 `θ_AM(P)` 의 **미분**이다. 그리고 계보 최초의 `E(P)` 두 구간이 들어왔다:
+물리 `θ_AM(P)` 의 **미분**이다. 그리고 계보 최초의 `E(P)` 두 구간이 들어왔다(흡수 순서 기준 — 발행 순으로는 97호 Koerver 2018 이 앞선다, 아래 §4):
 `[인쇄]` **2.2 mV / 5 MPa (10→5)** ↔ **2.3 mV / 10 MPa (20→10)**, 둘 다 신품 →
 `[재현]` **0.44 ↔ 0.23 mV/MPa, 2 배** — `E(P)` 는 **오목 비선형**이고 논문은 이것을 적지
 않는다(Fig. 5e/f 의 y 축 눈금이 달라 가려진다). ⇒ "ΔV" 는 재료 상수가 아니라 **압력

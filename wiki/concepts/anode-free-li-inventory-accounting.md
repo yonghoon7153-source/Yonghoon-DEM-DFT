@@ -155,13 +155,13 @@ observed" → 층 **안에** 저장된 Li(LiC_x + Li_xAg)는 **전부 돌아왔�
 | 화학종 | 관측 수단 | 누가 | 정량 |
 |---|---|---|:--:|
 | **SEI Li** | XRD 상 검출 (Li₂S · LiCl · P₄ · Li₃P₇) | 5호 | ✗ |
-| **합금 Li** | XRD 상 검출 (Li₉Ag₄) | **6호** | ✗ |
-| **LiC_x** | (EELS 가 C 입자 위 Li 를 보지만 화학 이동 미사용) | 6호 | ✗ |
+| **합금 Li** | XRD 상 검출 (Li₉Ag₄ · 7호는 Li–Ag 5 종) | **6호** · 7호 | ✗ |
+| **LiC_x** | (EELS 가 C 입자 위 Li 를 보지만 화학 이동 미사용) · XRD 상 검출 5 종(위 ⑤) | 6호 · 7호 | ✗ |
 | **dead Li** (전기적 고립 Li 금속) | **없다** — XRD 로 Li 금속이 안 보이고(5호), 토모는 밀도 대비뿐(5호), SEM 은 3 % 이하를 못 본다(6호) | — | ✗ |
 
 `[해석]` **Q7 은 5호에서 절반 깨졌고 6호에서도 절반이다.** 채널이 둘 늘었지만
 **정량이 0 이고**, **dead Li 만 여전히 수단이 없다.**
-⚠ 그리고 6호는 `[인쇄]` "the discharge capacity decays due to the generation of
+⚠ 그리고 6호는 (Ag–C 층이 없는 맨 SUS 셀에 대해) `[인쇄]` "the discharge capacity decays due to the generation of
 **isolated lithium**" 이라고 **기구로 지목하면서 한 번도 재지 않는다.**
 
 ## 음극이 인벤토리의 **양쪽**에 있다 — Ag 의 자리

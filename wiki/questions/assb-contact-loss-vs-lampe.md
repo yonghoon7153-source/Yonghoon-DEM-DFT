@@ -126,8 +126,8 @@ ASSB 에서 **개념 자체가 없어진다.** 대신 싸움이 **`LAM_PE ↔ �
    변화가 기준 축에서 사라진다**. ⚠ **대신 가정이 옮겨간다**: `[인쇄]` "**Assuming** that
    the potential of the R-LTO reference electrode is **1.55 V**", 자기 셀 검증 0,
    안정성 근거가 `[인쇄]` **K–K 잔차**라는 **범주 오류**.
-   → ★ **4호가 답이 아니라 경고를 준다**: 실험 논문이 `[인쇄]` "1.4–3.7 V vs In
-   (2–4.3 V vs Li/Li⁺)" 로 **오프셋 0.6 V 를 고정 가정하고 검토하지 않는다**
+   → ★ **4호가 답이 아니라 경고를 준다**: 실험 논문이 `[인쇄]` "cycled between 1.4 and 3.7 V vs. In
+   (between 2 and 4.3 V vs. Li/Li⁺)" 로 **오프셋 0.6 V 를 고정 가정하고 검토하지 않는다**
    (`indium` 0 회). ⚠ **그런데 같은 논문의 EIS 에서 음극 쪽 `R_LF` 가
    `[도표]` ≈0.7 → ≈110 kΩ (≈157 배)로 자라고, 50 사이클에 전체 저항의 ≈93 % 다.**
    → **기준극이 가장 크게 변하는 계면인데 기준 전위를 불변으로 놓는다.**
@@ -258,18 +258,20 @@ ASSB 에서 **개념 자체가 없어진다.** 대신 싸움이 **`LAM_PE ↔ �
 
 ### 수집 현황 — Q1~Q8 채움표
 
+(행의 "첫 …" · "계보 최초" 는 **읽은 순서** 기준이다 — 발표 순서가 아니다. 예: 4호(2020)가 "첫 실험 논문" 이지만 발표는 23호(2017)가 먼저다.)
+
 | 논문 | Q1 정량 | Q2 독립관측 | Q3 라벨층위 | Q4 유일성 | Q5 Li-In | Q6 압력 | Q7 dead Li | Q8 화학·OCP |
 |---|---|---|---|---|---|---|---|---|
 | Bielefeld 2019 (`assb` 1호) | **부분** (`θ`) | **없다** (실험 0) | computed-geometric | **없다** | 없다 | **없다** | 없다 | 부분 (밀도·입도만) |
 | Clausnitzer 2023 (`assb` 2호) | **부분** (`Connectivity` ≡ `θ` + `ρ_S` 소결밀도 + `R_GB`) | **부분** (Minnmann 2021 EIS 부분 전도도 — **타 재료계** NMC622/Li₆PS₅Cl, 자기 실험 0) | computed-geometric + computed-electrochemical, **오차막대 0 · 점당 구조 1 개** | **없다** (순수 forward) | **없다** (`indium` 0회; Li 금속·이상 접촉) | **없다** (`pressure` 0회) | **없다** (Li 금속 무열화 가정) | **★ 있다** — LCO + NMC811, `U₀ = 4.2 V` 함수형, `U_cut = 3.4 V`, `x ∈ [0.525, 1]` / `[0.231, 1]` |
-| **Liu 2024 (`assb` 3호)** | **없다** — 접촉 손실의 **양을 계산하지 않는다**. 대리로 계면 **최대주응력**(평균 378 MPa 방전 → 580 MPa 충전; SE Young 률 1→150 GPa 에서 0.05→0.55 GPa). **차원이 달라 `θ` 로 변환 불가** | **없다** (자기 실험 0 — 3/3 편 공통). ★ 단 **부정적 정보**: `[인쇄]` 실험의 활물질 손실은 rock-salt + **입계 파괴로 고립된 활물질**을 **둘 다 포함**한다 | **fitted 문턱** — 활물질 손실 라벨 = `소성전단 > 12 %`, 그 12 %는 **타 화학(Li-rich, ref 5) 실험 분포에 적합**. 오차막대 0 · 문턱 민감도 0 · **구조 실현 1 개** | **없다** (순수 forward, `identifiab*` 0회) | **없다** (`indium` 0회; **음극 자체를 모델링 안 한다**) | **없다** (`pressure` 0회 — 접촉 역학 논문인데) | **없다** (음극 없음) | **★★ 있다 — 이 계보 최초의 OCV 곡선.** NMC811 + Ta-LLZO, GITT OCV `1−θ` 0→1 에서 **≈3.0 → 4.4 V vs Li/Li⁺**, 전 구간 기울기 있음, 컷오프 3.0 V |
-| **★ Shi 2020 (`assb` 4호 — 첫 실험 논문)** | **★ 있다, 무차원 분율로** — void 부피분율 **2.87 / 3.23 / 9.50 vol%** (사이클 **0/10/50**) + 접촉 손실 **면적 10.4 %** (50 사이클). ⚠ `θ` 와 **같은 양이 아니다**: **면적** vs 부피, **퍼콜레이션 판정 없음**(`percolat*` 0회), 분모에 **NMC–NMC 접촉 포함**, 면적→용량 **사상 없음** | **★★ 있다 — 3/3 편 연속 0 을 깬다.** ① FIB-SEM 토모그래피(3 셀) ② EIS(사이클 1/5/10/20/50/51) ③ ★ **300 MPa 재가압 개입** — 이 계보 최초의 "접촉 손실만 되돌리는 조작". ⚠ ①이 ②③과 **다른 셀** | **measured-but-ML-thresholded** (새 층위: 실측 영상 + Weka ML 분할, **정확도 수치 0**) + fitted(EIS 등가회로, 파라미터 표 0). **오차막대 0 · 조건당 셀 1 · 반복 0** | **없다 (4/4 편 0).** ★ 단 형태가 다르다 — `[인쇄]` EIS 시간상수가 겹쳐 "**not possible to precisely assign** a single frequency region" 이라 적고도 `R_MF` 를 **점추정으로** 서사의 기둥에 쓴다 | **★ 부분 — 계보 최초 In 금속 음극 실물.** `[인쇄]` "1.4–3.7 V vs In (2–4.3 V vs Li/Li⁺)" = **오프셋 0.6 V 고정 가정**. 안정성 논의 **0**. ⚠ 그런데 `[도표]` **음극 쪽 `R_LF` 가 ≈0.7 → ≈110 kΩ (≈157 배)** | **★★ 있다 — 3/3 편 0 을 깬다.** 제작 **100/300/100 MPa** · 사이클 **~2 MPa 스프링** · **재가압 300 MPa**. ⚠ **스윕 없음**(각 1 점), 전부 **ESI 에만** | **없다 (4/4 편 0)** — In 음극이라 dead Li 축 해당 없음. 그런데 **음극 형태학 미관찰** (`[인쇄]` "requires further study of the anode morphology") | **★★ 있다 — 계보 최초의 실측 사이클별 V–Q.** NMC532(LZO 6–8 nm) / 비정질 LPS / CNF 60:35:5, 전 구간 **기울기 있음**. `[도표]` 방전 시작 전압 사이클 5→34 에 **≈−300 mV**, 사이클 39→40 에 **≈−500 mV 계단**, ★ **충전 전압 비단조 진동** |
+| **Liu 2024 (`assb` 3호)** | **없다** — 접촉 손실의 **양을 계산하지 않는다**. 대리로 계면 **최대주응력**(평균 378 MPa 방전 → 580 MPa 충전; SE Young 률 1→150 GPa 에서 0.05→0.55 GPa). **차원이 달라 `θ` 로 변환 불가** | **없다** (자기 실험 0 — 3/3 편 공통). ★ 단 **부정적 정보**: `[인쇄]` 실험의 활물질 손실은 rock-salt + **입계 파괴로 고립된 활물질**을 **둘 다 포함**한다 | **fitted 문턱** — 활물질 손실 라벨 = `소성전단 > 12 %`, 그 12 %는 **타 화학(Li-rich, ref 5) 실험 분포에 적합**. 오차막대 0 · 문턱 민감도 0 · **구조 실현 1 개** | **없다** (순수 forward, `identifiab*` 0회) | **없다** (`indium` 0회; **음극 자체를 모델링 안 한다**) | **없다** (작동 중 스택 압력 **0회** — 접촉 역학 논문인데; `pressure` 는 argyrodite 전도도 논의와 참고문헌 제목에만) | **없다** (음극 없음) | **★★ 있다 — 이 계보 최초의 OCV 곡선.** NMC811 + Ta-LLZO, GITT OCV `1−θ` 0→1 에서 **≈3.0 → 4.4 V vs Li/Li⁺**, 전 구간 기울기 있음, 컷오프 3.0 V |
+| **★ Shi 2020 (`assb` 4호 — 첫 실험 논문)** | **★ 있다, 무차원 분율로** — void 부피분율 **2.87 / 3.23 / 9.50 vol%** (사이클 **0/10/50**) + 접촉 손실 **면적 10.4 %** (50 사이클). ⚠ `θ` 와 **같은 양이 아니다**: **면적** vs 부피, **퍼콜레이션 판정 없음**(`percolat*` 0회), 분모에 **NMC–NMC 접촉 포함**, 면적→용량 **사상 없음** | **★★ 있다 — 3/3 편 연속 0 을 깬다.** ① FIB-SEM 토모그래피(3 셀) ② EIS(사이클 1/5/10/20/50/51) ③ ★ **300 MPa 재가압 개입** — 이 계보 최초의 "접촉 손실만 되돌리는 조작". ⚠ ①이 ②③과 **다른 셀** | **measured-but-ML-thresholded** (새 층위: 실측 영상 + Weka ML 분할, **정확도 수치 0**) + fitted(EIS 등가회로, 파라미터 표 0). **오차막대 0 · 조건당 셀 1 · 반복 0** | **없다 (4/4 편 0).** ★ 단 형태가 다르다 — `[인쇄]` EIS 시간상수가 겹쳐 "**not possible to precisely assign** a single frequency region" 이라 적고도 `R_MF` 를 **점추정으로** 서사의 기둥에 쓴다 | **★ 부분 — 계보 최초 In 금속 음극 실물.** `[인쇄]` "cycled between 1.4 and 3.7 V vs. In (between 2 and 4.3 V vs. Li/Li⁺)" = **오프셋 0.6 V 고정 가정**. 안정성 논의 **0**. ⚠ 그런데 `[도표]` **음극 쪽 `R_LF` 가 ≈0.7 → ≈110 kΩ (≈157 배)** | **★★ 있다 — 3/3 편 0 을 깬다.** 제작 **100/300/100 MPa** · 사이클 **~2 MPa 스프링** · **재가압 300 MPa**. ⚠ **스윕 없음**(각 1 점), 재가압 300 MPa(본문 · Fig. 1 캡션) 말고는 **ESI 에만** | **없다 (4/4 편 0)** — In 음극이라 dead Li 축 해당 없음. 그런데 **음극 형태학 미관찰** (`[인쇄]` "requires further study of the anode morphology") | **★★ 있다 — 계보 최초의 실측 사이클별 V–Q.** NMC532(LZO 6–8 nm) / 비정질 LPS / CNF 60:35:5, 전 구간 **기울기 있음**. `[도표]` 방전 시작 전압 사이클 5→34 에 **≈−300 mV**, 사이클 39→40 에 **≈−500 mV 계단**, ★ **충전 전압 비단조 진동** |
 
-| **★ Doux 2020 (`assb` 5호 — 압력 스윕의 첫 편)** | **부분 — 단, 축이 음극이다.** 양극 `θ`·접촉면적·퍼콜레이션 **0**. 대신 **Li\|SE 계면 접촉의 전기적 대리량을 곡선으로**: 셀 임피던스 `[인쇄]` P=1→25 MPa 에서 **>500 → 32 Ω**, DC 과전압 `[도표]` **7.0 → 4.5 mV**, `[재현]` 계면 ASR **≈25 → ≈8 Ω cm²** | **★ 있다, 네 채널** — ① in situ **X-선 토모그래피**(≈1.18 µm) ② **같은 셀 XRD**(Mo Kα 투과, FullProf) ③ EIS ④ **로드셀 압력 실계측**(0–220 MPa, Instron 교정). ⚠ 갈라 주는 것은 **덴드라이트/SEI** 이지 LAM_PE/접촉 손실이 아니다 | **measured-electrical**(임피던스·과전압·수명) + **measured-morphological 정성**(토모 수치 0) + **measured-phase 비정량**(profile matching — 상 분율 0). **적합 라벨 0**, 오차막대 0, 조건당 셀 1. ★ **예외: Table S2 가 펠릿 4 개의 상대밀도 산포**(80.2/84.9/80.3/83.0 %) — **계보 최초의 반복** | **없다 (5/5 편 0).** `identifiab*` 0 회. ★ 형태가 또 다르다 — **등가회로 적합조차 없어** 이 논문에는 역문제 자체가 없다 (Nyquist 를 날것으로만 보여준다) | **부분 — 그리고 문제로 남는다.** Li–In 셀이 **대조군의 본체**인데 전압축을 `[인쇄]` "2.5–4.3 V vs Li/Li⁺" 로 적고 **vs In → vs Li/Li⁺ 오프셋을 명시·인용·검토하지 않는다**. `[인쇄]` Li vs Li–In 의 **역학 차이는 "아직 연구되지 않았다"** 고 스스로 적는다 | **★★★ 이 논문의 본체 — 계보 최초의 압력 스윕.** P→임피던스 **6 점**(+이력 1) · P→단락시간 **6 점** · P→과전압 **5 점**(+미보고 2 MPa). 제작압 370(펠릿)/25(Li)/120(Li–In) MPa. ★ **상한이 숫자로**: **75 MPa 도금 전 기계적 단락**, 25 MPa 48 h, 5 MPa >1000 h. ⚠ **압력→용량 곡선은 여전히 없다** | **★ 부분 — 4/4 편 0 이 깨지되 절반만.** **SEI 는 상으로 검출**(Li₂S·LiCl·P₄·Li₃P₇) 이지만 **정량 0**; **dead Li 는 검출 수단 자체가 없다** — `[인쇄]` "Li metal dendrites are **not directly detected by XRD**" 이고 토모는 **밀도 대비**뿐(Li 0.534 vs 균열 0 이 안 갈린다). `dead li`·`isolated` 0 회 | **있다(CC)** — **LNO 2 wt% 코팅 NCA**(LiNi₀.₈Co₀.₁₅Al₀.₀₅O₂) : LPSCl : carbon = 11:16:1 wt, **3.55 mg cm⁻²**, 2.5–4.3 V vs Li/Li⁺, C/10, 전 구간 기울기. **OCV·GITT 없다**(`OCV` 0 회) |
+| **★ Doux 2020 (`assb` 5호 — 압력 스윕의 첫 편)** | **부분 — 단, 축이 음극이다.** 양극 `θ`·접촉면적·퍼콜레이션 **0**. 대신 **Li\|SE 계면 접촉의 전기적 대리량을 곡선으로**: 셀 임피던스 `[인쇄]` P=1→25 MPa 에서 **>500 → 32 Ω**, DC 과전압 `[도표]` 5→25 MPa **7.0 → 4.5 mV**, `[재현]` 계면 ASR(5→25 MPa) **≈25 → ≈8 Ω cm²** | **★ 있다, 네 채널** — ① in situ **X-선 토모그래피**(≈1.18 µm) ② **같은 셀 XRD**(Mo Kα 투과, FullProf) ③ EIS ④ **로드셀 압력 실계측**(0–220 MPa, Instron 교정). ⚠ 갈라 주는 것은 **덴드라이트/SEI** 이지 LAM_PE/접촉 손실이 아니다 | **measured-electrical**(임피던스·과전압·수명) + **measured-morphological 정성**(토모 수치 0) + **measured-phase 비정량**(profile matching — 상 분율 0). **적합 라벨 0**, 오차막대 0, 조건당 셀 1. ★ **예외: Table S2 가 펠릿 4 개의 상대밀도 산포**(80.2/84.9/80.3/83.0 %) — **계보 최초의 반복** | **없다 (5/5 편 0).** `identifiab*` 0 회. ★ 형태가 또 다르다 — **등가회로 적합조차 없어** 이 논문에는 역문제 자체가 없다 (Nyquist 를 날것으로만 보여준다) | **부분 — 그리고 문제로 남는다.** Li–In 셀이 **대조군의 본체**인데 전압축을 `[인쇄]` "2.5–4.3 V vs Li/Li⁺" 로 적고 **vs In → vs Li/Li⁺ 오프셋을 명시·인용·검토하지 않는다**. `[인쇄]` Li vs Li–In 의 **역학 차이는 "아직 연구되지 않았다"** 고 스스로 적는다 | **★★★ 이 논문의 본체 — 계보 최초의 압력 스윕.** P→임피던스 **6 점**(+이력 1) · P→단락시간 **6 점** · P→과전압 **5 점**(+미보고 2 MPa). 제작압 370(펠릿)/25(Li)/120(Li–In) MPa. ★ **상한이 숫자로**: **75 MPa 도금 전 기계적 단락**, 25 MPa 48 h, 5 MPa >1000 h. ⚠ **압력→용량 곡선은 여전히 없다** | **★ 부분 — 4/4 편 0 이 깨지되 절반만.** **SEI 는 상으로 검출**(Li₂S·LiCl·P₄·Li₃P₇) 이지만 **정량 0**; **dead Li 는 검출 수단 자체가 없다** — `[인쇄]` "lithium metal dendrites are **not directly detected by XRD**" 이고 토모는 **밀도 대비**뿐(Li 0.534 vs 균열 0 이 안 갈린다). `dead li`·`isolated` 0 회 | **있다(CC)** — **LNO 2 wt% 코팅 NCA**(LiNi₀.₈Co₀.₁₅Al₀.₀₅O₂) : LPSCl : carbon = 11:16:1 wt, **3.55 mg cm⁻²**, 2.5–4.3 V vs Li/Li⁺, C/10, 전 구간 기울기. **OCV·GITT 없다**(`OCV` 0 회) |
 
-| **★ Lee 2020 (`assb` 6호 — 첫 **무음극** · 첫 **산업체**(SAIT/Samsung) · 첫 **Ah 급 파우치**)** | **없다.** `contact loss` **1 회**뿐이고 그마저 **남의 논문 인용**(refs 5,37–39). `percolat*`·`tortuos*`·`inactive` **0 회**. 유일한 대리량 = Table S2 의 **셀 두께 −5.51 %**(644.5 → 609.0 µm, WIP 490 MPa). **`θ` 를 공정으로 처리하고 재지 않는다** | **많다 — 그러나 전부 음극이다.** SEM/EDS · TEM/HAADF · **EELS(Li 맵)** · SADP · **XRD(Li₉Ag₄)** · X-선 CT(820 nm) · CV(Cu↔SUS) · EIS(온도만). ⚠ **양극 사후 분석 0** (`degradation` 본문 0 회) → `LAM_PE` ↔ 접촉 손실을 가르는 관측은 **하나도 없다** | **measured-electrochemical**(용량·CE·율·온도) + **measured-morphological 정성**(수치 0, 전부 형용사) + **measured-phase 비정량**(Li₉Ag₄, Rietveld 없음). **적합 라벨 0**(`fit*`·`equivalent circuit` 0 회). ⚠ **셀 수가 어디에도 없다**(`n =`·`N =`·`error bar`·`standard deviation`·`replicate` 전부 0 회) — ★ 유일한 산포 = **Table S2 ±2.2–2.9 µm**(정의·n 없음) | **없다 (6/6 편).** `identifiab*` 0 회. **역문제를 아예 풀지 않는다**(등가회로도 곡선 적합도 없다) — 5호와 같은 형태 | **해당 없음** (`indium` 0 회, 무음극). ★ **그러나 같은 문제가 다른 옷을 입는다**: `[도표]` Fig. 4a + SI Fig. 4c 에서 **음극 전위가 앞 9.5–16.6 % 용량 동안 ≈1 → 0 V 를 훑는다** → **"무음극은 OCP 평탄" 이 그 구간에서 거짓** | **★★★ 있다 — 그리고 축을 둘로 쪼갠다.** **제작 490 MPa 등방(WIP, 계보 최고, 대기 중)** + **운전 2/3/4 MPa 스윕** + **무압 대조**. `[재현]` WIP 치밀화 −5.51 % 가 **7 일 무압에 +0.8 µm 만 복원**(비가역). `[도표]` 무압 0.1 C 곡선이 2 MPa 와 **구별 안 된다**. ⚠ `[인쇄]` **">4 MPa 단락 확률 증가" 는 데이터 0** | **★★ 부분 — 채널은 늘고 정량은 0.** ① 방전 단면 SEM(음성; `[재현]` 한계 1 µm = 용량의 **3.0 %**, 사이클당 손실의 **270 배**) ② ★ **EELS Li 맵** — `[도표]` **방전 후·100 사이클 후에도 Li 망 잔존**(pristine 엔 없음) ③ ★★ **XRD 로 Li₉Ag₄** — **Li 저장 상을 동정한 첫 사례**(가역) ④ CE. **dead Li 를 SEI·합금·LiC_x 와 가르는 수단은 없다**. `[인쇄]` "isolated lithium" 을 기구로 지목하고 **한 번도 안 잰다** | **★★ 있다 — 계보 최초로 음극 쪽 전압축.** LZO(5 nm)-**LiNi₀.₉Co₀.₀₅Mn₀.₀₅O₂** : Li₆PS₅Cl : CNF : PTFE = 85:15:3:1.5, **6.8 mAh cm⁻²**, **215 mAh g⁻¹@0.2C**, 2.5–4.25 V, 전 구간 기울기. **OCV·GITT 0 회**. ★ **Fig. 4a** = 컷오프 전압 ↔ 면적용량 **5 점 사상**(3.5/3.55/3.6/4.0/4.25 V ↔ 0.5/0.64/1.12/5.0/6.75 mAh cm⁻²), ★★ **SI Fig. 16** = 사이클 1/200/400/600/800/1000 의 **V–Q 6 곡선** |
+| **★ Lee 2020 (`assb` 6호 — 첫 **무음극** · 첫 **산업체**(SAIT/Samsung) · 첫 **Ah 급 파우치**)** | **없다.** `contact loss` **1 회**뿐이고 그마저 **남의 논문 인용**(refs 5,37–39). `percolat*`·`tortuos*`·`inactive` **0 회**. 유일한 대리량 = Table S2 의 **셀 두께 −5.51 %**(644.5 → 609.0 µm, WIP 490 MPa). **`θ` 를 공정으로 처리하고 재지 않는다** | **많다 — 그러나 전부 음극이다.** SEM/EDS · TEM/HAADF · **EELS(Li 맵)** · SADP · **XRD(Li₉Ag₄)** · X-선 CT(820 nm) · CV(Cu↔SUS) · EIS(온도만). ⚠ **양극 사후 분석 0** (`degradation` 본문 0 회) → `LAM_PE` ↔ 접촉 손실을 가르는 관측은 **하나도 없다** | **measured-electrochemical**(용량·CE·율·온도) + **measured-morphological 정성**(수치 0, 전부 형용사) + **measured-phase 비정량**(Li₉Ag₄, Rietveld 없음). **적합 라벨 0**(`fit*`·`equivalent circuit` 0 회). ⚠ **셀 수가 어디에도 없다**(`n =`·`N =`·`error bar`·`standard deviation`·`replicate` 전부 0 회) — ★ 유일한 산포 = **Table S2 ±2.2–2.9 µm**(정의·n 없음) | **없다 (6/6 편).** `identifiab*` 0 회. **역문제를 아예 풀지 않는다**(등가회로도 곡선 적합도 없다) — 5호와 같은 형태 | **해당 없음** (`indium` 0 회, 무음극). ★ **그러나 같은 문제가 다른 옷을 입는다**: `[해석]` Fig. 4a + SI Fig. 4c 에서 **음극 전위가 앞 9.5–16.6 % 용량 동안 ≈1 → 0 V 를 훑는다** → **"무음극은 OCP 평탄" 이 그 구간에서 거짓** | **★★★ 있다 — 그리고 축을 둘로 쪼갠다.** **제작 490 MPa 등방(WIP, 6호까지 최고, 대기 중)** + **운전 2/3/4 MPa 스윕** + **무압 대조**. `[재현]` WIP 치밀화 −5.51 % 가 **7 일 무압에 +0.8 µm 만 복원**(비가역). `[도표]` 무압 0.1 C 곡선이 2 MPa 와 **구별 안 된다**. ⚠ `[인쇄]` **">4 MPa 단락 확률 증가" 는 데이터 0** | **★★ 부분 — 채널은 늘고 정량은 0.** ① 방전 단면 SEM(음성; `[재현]` 한계 1 µm = 용량의 **3.0 %**, 사이클당 손실의 **270 배**) ② ★ **EELS Li 맵** — `[도표]` **방전 후·100 사이클 후에도 Li 망 잔존**(pristine 엔 없음) ③ ★★ **XRD 로 Li₉Ag₄** — **Li 저장 상을 동정한 첫 사례**(가역) ④ CE. **dead Li 를 SEI·합금·LiC_x 와 가르는 수단은 없다**. `[인쇄]` "isolated lithium" 을 기구로 지목하고 **한 번도 안 잰다** | **★★ 있다 — 계보 최초로 음극 쪽 전압축.** LZO(5 nm)-**LiNi₀.₉Co₀.₀₅Mn₀.₀₅O₂** : Li₆PS₅Cl : CNF : PTFE = 85:15:3:1.5, **6.8 mAh cm⁻²**, **215 mAh g⁻¹@0.2C**, 2.5–4.25 V, 전 구간 기울기. **OCV·GITT 0 회**. ★ **Fig. 4a** = 컷오프 전압 ↔ 면적용량 **5 점 사상**(3.5/3.55/3.6/4.0/4.25 V ↔ 0.5/0.64/1.12/5.0/6.75 mAh cm⁻²), ★★ **SI Fig. 16** = 사이클 1/200/400/600/800/1000 의 **V–Q 6 곡선** |
 
-| **★ Spencer-Jolly 2023 (`assb` 7호 — 첫 **operando 회절** · 6호의 **외부 검증** · Bruce/Oxford)** | **없다.** `contact loss`·`percolat*`·`tortuos*` **0 회**. **양극이 아예 없다** — `[인쇄]` "these performances relate **only to the anode** and do not encompass … a composite cathode". 음극 계면 분리를 서론에서 언급만 하고 재지 않는다 | **★★ 있다, 다섯 채널 — 전부 음극.** ① **operando PXRD**(반사, Cu Kα, 시간 분해) ② **operando 싱크로트론 PXRD**(Diamond I12, 56 keV 투과, 스팟 50 µm) ③ ★ **전기화학을 뺀 ex situ 화학반응 PXRD**(LiC_x + Ag 혼합 — 계보 최초의 "화학만" 대조) ④ 평면 SEM/EDX(집전체 제거) ⑤ 단면 SEM/EDX. ⚠ `LAM_PE` ↔ 접촉 손실을 가르는 관측은 **0** | **measured-structural, 정성.** 상의 **존재/부재·순서**만. **Rietveld 0 · 상 분율 0 · 격자상수 0 · Δ2θ 수치 0**. 적합 라벨 0(등가회로·곡선적합 0). **오차막대 0 · 셀 수 어디에도 없음**(`n =`·`N =`·`error bar`·`standard deviation`·`replicate`·`uncertain*` 본문 13 쪽 + SI 6 쪽 **전수 0 회**) | **없다 (7/7 편).** `identifiab*` 0 회. **역문제를 아예 풀지 않는다** — 5·6호와 같은 형태 | **해당 없음** (`indium` 0 회, 상대극이 **Li 금속 박 50 µm**). ★ **대신 이 계보 최초로 음극 전위를 Li 기준으로 직접 읽는다**(반쪽전지). 그리고 6호의 "앞 구간이 평탄하지 않다" 를 **독립 재현**: `[도표]` SI Fig. 1 흑연 단독이 0.9 → 0 V 를 훑는 데 **용량의 ≈11.5 %**, Fig. 5 의 2 mA cm⁻² 는 **≈15 %** (6호 9.5–16.6 %) | **부분 — 6호 대비 후퇴.** 제작 **일축 400 MPa** + 운전 **2 MPa(원뿔 스프링)** 두 축 구조는 6호와 같지만 **스윕 0 · 로드셀 0 · 무압 대조 0 · 압력→용량 0**. `pressure` 5 회 · `MPa` **2 회**. 도금으로 스택이 두꺼워질 때의 압력 변화 보고 없음 | **★★★ 이 계보에서 가장 가까이 갔다 — 그런데 논문은 안 잰다.** `dead`·`isolated`·`Coulombic`·`efficiency` **전수 0 회**. 그러나 ① operando XRD 가 **Li 를 담은 상 11 종**을 시간축 위에서 동정 ② **자기 Fig. 1·3 의 시간축이 전하 수지를 닫을 재료를 준다** → `[재현]` **충전 2.03 · 방전 1.05 · SEI 0.19 mAh cm⁻² ⇒ 첫 사이클 효율 ≈52 %, 설명되지 않는 비가역분 ≈0.79 mAh cm⁻² = 통과 전하의 39 %** ③ 방전 후 **잔류 Li 의 형태학 증거**(Fig. 6C·6F 탄소 음성 영역). ⚠ **dead Li ↔ SEI 는 여전히 안 갈린다** | **없다 — 양극이 없다.** `OCV`·`open circuit`·`GITT` **0 회**. 전압축은 전부 **음극 쪽 정전류 곡선**이다 |
+| **★ Spencer-Jolly 2023 (`assb` 7호 — 첫 **operando 회절** · 6호의 **외부 검증** · Bruce/Oxford)** | **없다.** `contact loss`·`percolat*`·`tortuos*` **0 회**. **양극이 아예 없다** — `[인쇄]` "these performances relate **only to the anode** and do not encompass … a composite cathode". 음극 계면 분리를 서론에서 언급만 하고 재지 않는다 | **★★ 있다, 다섯 채널 — 전부 음극.** ① **operando PXRD**(반사, Cu Kα, 시간 분해) ② **operando 싱크로트론 PXRD**(Diamond I12, 56 keV 투과, 스팟 50 µm) ③ ★ **전기화학을 뺀 ex situ 화학반응 PXRD**(LiC_x + Ag 혼합 — 계보 최초의 "화학만" 대조) ④ 평면 SEM/EDX(집전체 제거) ⑤ 단면 SEM/EDX. ⚠ `LAM_PE` ↔ 접촉 손실을 가르는 관측은 **0** | **measured-structural, 정성.** 상의 **존재/부재·순서**만. **Rietveld 0 · 상 분율 0 · 격자상수 0 · Δ2θ 수치 0**. 적합 라벨 0(등가회로·곡선적합 0). **오차막대 0 · 셀 수 어디에도 없음**(`n =`·`N =`·`error bar`·`standard deviation`·`replicate`·`uncertain*` 본문 13 쪽 + SI 6 쪽 **전수 0 회**) | **없다 (7/7 편).** `identifiab*` 0 회. **역문제를 아예 풀지 않는다** — 5·6호와 같은 형태 | **해당 없음** (`indium` 0 회, 상대극이 **Li 금속 박 50 µm**). ★ **대신 음극 전위를 Li 기준으로 직접 읽는다**(반쪽전지 — 6호 SI Fig. 4c 의 Ag–C\|Li 반쪽전지가 먼저다). 그리고 6호의 "앞 구간이 평탄하지 않다" 를 **독립 재현**: `[도표]` SI Fig. 1 흑연 단독이 0.9 → 0 V 를 훑는 데 **용량의 ≈11.5 %**, Fig. 5 의 2 mA cm⁻² 는 **≈15 %** (6호 9.5–16.6 %) | **부분 — 6호 대비 후퇴.** 제작 **일축 400 MPa** + 운전 **2 MPa(원뿔 스프링)** 두 축 구조는 6호와 같지만 **스윕 0 · 로드셀 0 · 무압 대조 0 · 압력→용량 0**. `pressure` 5 회 · `MPa` **2 회**(이 낱말 수는 요약본에 없다 — 미확인). 도금으로 스택이 두꺼워질 때의 압력 변화 보고 없음 | **★★★ 이 계보에서 가장 가까이 갔다 — 그런데 논문은 안 잰다.** `dead`·`isolated`·`Coulombic`·`efficiency` **전수 0 회**. 그러나 ① operando XRD 가 **Li 를 담은 상 11 종**을 시간축 위에서 동정 ② **자기 Fig. 1·3 의 시간축이 전하 수지를 닫을 재료를 준다** → `[재현]` **충전 2.03 · 방전 1.05 · SEI 0.19 mAh cm⁻² ⇒ 첫 사이클 효율 ≈52 %, 설명되지 않는 비가역분 ≈0.79 mAh cm⁻² = 통과 전하의 39 %** ③ 방전 후 **잔류 Li 의 형태학 증거**(Fig. 6C·6F 탄소 음성 영역). ⚠ **dead Li ↔ SEI 는 여전히 안 갈린다** | **없다 — 양극이 없다.** `OCV`·`open circuit`·`GITT` **0 회**. 전압축은 전부 **음극 쪽 정전류 곡선**이다 |
 
 | **★ Li et al. 2026 (`assb` 8호 — 첫 **BMS·진단 종설** · ⚠ **Mini Review, 1차 측정 0**)** | **없다 — 정량 0.** `contact loss` **2 회** · `percolat*`·`tortuos*`·`θ` **0 회**. ★ **그러나 이 계보 최초로 "가르는 진단이 필요하다" 를 요구로 인쇄한다**: `[인쇄]` §6.1 "diagnostics capable of **distinguishing contact loss from ordinary electrochemical aging**"(Biçer 2025 — ⚠ 그것도 종설) | **없다 — 리뷰다** (자기 실험 0, 1차 데이터 0). ★ 대신 **처방**: EIS/DRT/GITT/**active bounded pulse** 네 채널의 역할 분담표(Table 3) + ASSB 용 `[인쇄]` "**pressure or force sensing**" · "**pressure-dependent impedance models**" | **★★★ 이 계보 최초로 라벨·불확실성 층위를 표의 열로 만든다 — 단 층위가 다르다.** Table 2 에 `Training/chemistry boundary`·`Validation level`·**`Uncertainty output`** 열. `[재현]` **보정된 불확실성 0 / 8**(→ 35호 원전 대조 뒤 **1 / 8**) (CI 1 · "가능하나 미시연" 1 · "주산출 아님" 2 · "없음" 4), **`Cell` 검증 7 / 8**. `[인쇄]` "Field labels are limited"·"**no direct capacity labels**"·생산 추정기 3 요소(estimate + **calibrated uncertainty** + **validity flag**). ⚠⚠ **열화 모드 라벨은 0** — `LLI`·`LAM`·`degradation mode`·`incremental capacity`·`differential voltage`·`half-cell` **전수 0 회**. **이 리뷰의 SOH 는 끝까지 스칼라다** | **★★ 여전히 0 (8/8 편) — 그러나 성질이 바뀐다.** 이 계보 최초로 **식별 가능성을 실패 모드로 명명**한다 (`identifiab*` **5 회**; 1–7 호는 전부 0 회): `[인쇄]` Table 1 "ECMs … can **lose physical uniqueness**" · §2 "**Parameter identifiability** … can make a detailed model **appear more precise than the available measurements justify**" · Table 3 "**Ill-posed inversion needs regularization**" · ★ **Table 4 중기 실패 모드 "Unidentifiable pulse response"** · §3.1 "what **minimum excitation can resolve** the safety-relevant process". ⚠ **측정 0** — 조건수·프로파일 가능도·근최적 폭·Fisher/CRB 전부 없다. ⚠⚠ `poorly identifiable` 문장이 매단 인용이 **Si–C 음극 소재 종설**이다(D2) | **해당 없음** — `indium`·`Li–In` **0 회** | **★ 부분 — 재인용 수치 1 점 + 처방 3 개.** `[인쇄]` "stack pressure becomes a **coupled state/control variable**" · "Xu et al. (2024) note industrial requirements **below approximately 1 MPa**" · Table 4 장기 "**include pressure for solid state**" / 실패 모드 "**pressure/contact failure**". `[재현]` `MPa` **전체 1 회**, 값이 **1**. ★ **우리가 읽어 온 실험실 압력 창(2–490 MPa) 전체가 이 요구치 위에 있다.** ⚠ **재인용** — Xu 2024 는 81호로 받았다(초록 한 줄 · 출처 없음 — 닫음 · 2026-11-17 §3-b (디)) | **없다.** `plating` 9 회는 전부 **액체셀 저온 급속충전의 제약(gate)** 이고 dead Li ↔ SEI Li 분해는 0. 무음극 **0 회** | **없다** (ASSB 양극 화학 0, OCV 곡선 0). ★ **인접 관측 하나**: `[인쇄]` Li–S "voltage behavior contains **regions in which conventional OCV and Coulomb-counting assumptions are less informative**" · Na-ion "**OCV–SOC relations … require recalibration**" → **평탄/비정보 OCV 가 상태 추정을 깨는 문제가 다른 화학에서 반복된다** |
 
@@ -283,7 +285,7 @@ ASSB 에서 **개념 자체가 없어진다.** 대신 싸움이 **`LAM_PE ↔ �
 
 | **Zheng, Xie, Zhang, Yang, Zhou, Zhu 2026 (`assb` 13호 — 첫 **그리드 용도 appraisal** · Nanjing Tech + **Huadian 전력연구원 + Shuangdeng(전지 제조사)** · *Energy* 345, 140229 · ⚠ **Perspective, 1차 측정 0, `[인쇄]` "No data was used", 그림 5 장 전부 모식도/레이더**)** | **없다 (정량 0).** `contact loss` **1 회**(M³ 시뮬 대상 열거) · `interfacial contact` 6 · `θ`·`percolat*`·`tortuos*` 0 · 단위·모델 형태 0. ★ 대신 **대리량을 지목한다**: `[인쇄]` "decay of **interfacial contact pressure** — a primary driver of impedance growth" → 압력 센서 시계열 = 접촉 손실의 관측 (9호가 힘을 **재고도 모델에 안 넣은** 자리를 처방으로 채운다). 인과 방향 `압력 감쇠 → 임피던스 ↑` 명시 | **없다 — perspective.** 처방 셋: ① 압전/박막 **압력 센서**(셀 스택 내장) ② `[인쇄]` "**EIS** could be used as a **proxy for contact integrity**"(주파수·특징 0, `DRT` 0) ③ **음향/초음파**(void·crack; 인용 [41] 은 음향 논문이 아님 D9). `LAM_PE` ↔ 접촉 손실을 가르는 관측으로 제시된 것 **0** | **해당 없음 + 정의 하나.** Table 1 ASSB 열 = 투영(재인용 2 + **무인용 5**, 10000–15000 cycles 무인용 G2), LCOS 식 (1) 입력(`d`·`P_charge`·`C_deg`) **미공개**(G1) → `$0.08–0.12/kWh` 재현 불가. ★ **라벨 정의는 인쇄됐다**: `[인쇄]` SOH 는 "**true active material loss**" ↔ "**reduction in usable capacity caused by rising impedance or increasing overpotentials**" 를 갈라야 한다 — **2 항 이분법**이고 **같은 절이 지배 실패 모드 1 번으로 꼽은 접촉 손실의 소속을 말하지 않는다** (`θ_AM` 이 문장에서 사라짐). 12호 `LAM ⊃ 접촉 손실` ↔ 13호 `LAM ∣ kinetic + 접촉 손실 미배정` — **두 종설의 분류가 다르고 둘 다 우리 3 항과 다르다** | **0 (13/13 편).** `identifiab*`·`ill-posed`·`regulariz*`·`uncertaint*`·`confidence`·`error bar` 전수 0, `uniqu*` 3 무관. ★ 성질: **역추정을 워크플로로 처방한다** — `[인쇄]` "These models **inversely estimate** the current state of interfacial contact **and** material properties" — 유일성 경고 **0**. 9호의 `A_eff·ε_p/R_s` 곱 축퇴가 정확히 "접촉 상태 ↔ 재료 물성" 사이에 있는데 이 논문은 그것을 모른다. ⇒ 8호(2026, `identifiab*` 5)와 **같은 해**에 이름 없이 역문제를 처방 — "2026 년 문헌은 식별 가능성을 안다" 는 8호 한 편의 일 | **해당 없음.** `indium`·`In-Li` 0. Li 금속 음극 자체를 `[인쇄]` "may be misguided" 로 배제 | **★★ 있다 — 이 편의 본체(값은 적다).** `pressure` **24** · `stack pressure` 7 · `pressure-less` 5 · `MPa` 본문 **2**(둘 다 `<5`). ① 1 차 주장 `[인쇄]` **`<5 MPa`** ×2(Si 음극 / 저압 아키텍처 문턱; 근거 [35]·[45], "5" 의 출처 미명시 G3 → 다리 셋(59 · 60 · 88호) 모두 빔 — 1차 주장 · 원전 없음 · 닫음 · 2026-11-17 §3-b (채)) ② `[도표]` **Fig. 2 클래스별 창 — 본문에 없는 다섯 값**: Oxides **≥30** · Sulfides **5–20** · Halides **2–10** · Polymers **0/compliant** · Composites **1–10 MPa** (⚠ 권장 두 클래스 상단 10 = 문턱의 2 배, D4) ③ ★★ **상한의 두 번째 형태**: `[인쇄]` 고정 고압 → "creep and stress relaxation … **fatigue-driven micro-crack initiation** … gradually degrading interfacial contact" — 5호의 단락 상한(시간 ~h)과 **다른 축**(피로, ~년) ④ ★★ **압력 = 제어변수 + 정책**: `[인쇄]` "apply higher pressure during high-rate cycling … reduce pressure during extended rest periods or as the cell ages"(8호 "coupled state/control variable" + 정책) ⑤ 요구치 계보 세 번째: 8호 `<≈1`(Xu 2024 → 81호 초록 · 출처 없음 — 닫음 · 2026-11-17 §3-b (디)) · 12호 `0.4–1`(Tian/Shao → 116호 = 모형 출력 · 고분자 SE · 2026-11-17) · **13호 `<5`** — 인쇄값의 자릿수는 같지만 **요구치로 확인된 원전은 0**("독립 수렴" 은 2026-09-28 59호에서 반박); 실험실 창 2–490 MPa 은 앞 둘의 위(13호 `<5` 안에는 4 · 6호의 운전 2–4 MPa 가 든다). ⚠ **압력→용량 · 스윕 · 이력 · 계측 전부 0** | **해당 없음.** Si 계 음극 권장. `dead li`·`isolated` 0 · `plating` 2(그리드 주파수조정 "resistance to lithium plating" · Table 2) | **★ 부분 — 처방과 경고, 곡선 0 장.** ① 양극 권장 **LFP / LFMP**(저전압 → 계면 열화 최소) ② `[인쇄]` "**flat voltage profiles** … (e.g., LFP cathodes) exhibit minimal voltage change over large SOC ranges" ③ ★ **운전 창 절단**: `[인쇄]` "**20–80 % SOC** … **impossible to obtain a full open-circuit voltage (OCV) curve** for calibration" ④ `[인쇄]` "distorted by **voltage hysteresis arising from mechanical stresses**"(인용·크기·전극 0, G6) ⑤ 음극 권장 **Si 계**(비평탄·이력 OCP — 논의 0, G10). `OCV` 1 회 · `GITT`·`dV/dQ`·`half-cell` 0 · **V–Q·OCP 0 장**. ★ 닻 "모르는 것 5"(LFP 평탄 → `(X1, X3)` 축퇴)가 그리드에서 **설계 권장 + 운전 창 절단 + 응력 이력** 세 겹으로 강화되고, "전고체 음극 = 평탄" 전제는 **세 번째로**(9호 Li-Si · 11호 graphite 에 이어 **설계 처방으로서**) 깨진다 |
 
-| **★★ Oh, Kim, Kim, An, Kwon, Choi 2025 (`assb` 14호 — 첫 **열역학 도함수 진단** · 서울대 + **HMG-SNU JBRC(현대차)** · *Angew. Chem. Int. Ed.* 64, e202514910, **Hot Paper** · 실험 논문 + **SI .docx(진짜 SI, 표 0)** · ⚠ 자기 인용 21/74)** | **★ 있다 — 두 층위.** ① XRM 공극률 `[인쇄]` **4.5 → 9.8 vol%**(10 MPa, 50 cy) · **4.4 → 5.3**(20 MPa) — 4호 Shi 의 void vol%(2.87 → 9.50 @50 cy)와 **같은 종류·같은 자릿수** ② ★ **계보 최초의 비파괴 in situ 대리량** `F(dE/dP)_T` = `[인쇄]` **42.7 → 34.7 µJ mol⁻¹ Pa⁻¹(−18 %)**, 3 셀 `[도표]` 18.1–20.3 %. ⚠ 무차원 `θ` 아님 · 공극률→`dE/dP` 사상 **2 점** · `[재현]` **`dE/dP` 가 압력 구간에 2 배 의존**(0.44 mV/MPa @5–10 ↔ 0.23 @10–20, 신품끼리; 논문 무언급) · `LAM` **0 회** → **접촉 손실 = LAM 안/밖: 미언급** | **★★ 있다, 셋 — 그러나 가르는 쌍이 다르다.** 엔트로피메트리 `ΔS = −F(dE/dT)_P` · volumetry `ΔV = F(dE/dP)_T` · XRM/SEM. 주장은 `[인쇄]` "distinguish between **mechanical and chemical** degradation" — **`LAM_PE` ↔ 접촉 손실은 물음 자체가 없다.** ★★ 그리고 `[인쇄]` ΔS 는 "local physical **contact loss** … **as well as** an increase in the **interfacial resistance**" 를 **한 신호로** 받는다고 스스로 정의 ⇒ **ΔS 채널은 우리 쌍을 합친다.** 교차 실험 0(화학 단독 대조군 0 · 20 MPa 셀 엔트로피메트리 0). ★★★ 실익 = `[인쇄]` **void +5.3 %p 인 셀(86.0 %)과 +0.9 %p 인 셀(84.0 %)의 용량이 같다(역상관)** — `[해석]` 접촉 손실이 이 창에서는 **겉보기 `LAM_PE` 로 나타나지 않는다** | **measured-morphological**(XRM "window leveling" 문턱, 복셀·정확도 0) + **measured-thermodynamic**(ΔS drop `[도표]` 13–15 → 5.8–8 J mol⁻¹ K⁻¹ · volumetry drop 18–20 %; n = 3, **오차 막대 0**). ★ **"health" 등급(reuse/recondition/recycle)의 문턱값 0** — `[인쇄]` "quantitative metrics … requires analyzing many cells … currently difficult". 적합 라벨 0(`fit*` 0). ⚠ `[도표]` Fig. 3c "after" 곡선이 S2 세 셀 어느 것과도 끝점이 다르다(D2) | **0 (14/14 편) — 성질이 또 다르다: 역문제가 없다.** 관측이 **직접 열역학 도함수**이고 적합이 없으므로 조건수·프로파일이 **정의될 자리가 없다**; 대신 **귀속이 가정**이다(ΔS 변화 → "비균질", `dE/dP` 감소 → "void"), 대안 원인(재료 변화 · 음극 상수항 · 이완 · 압력 비선형) 배제 시험 0. `identifiab*`·`uncertaint*`·`error bar` **0**. ★ `[재현]` **sum rule 위반 후보**: 비균질은 OCV 축을 뭉갤 뿐 SOC 축 적분을 못 바꾸는데 `[도표]` 전 곡선 평균 ≈ −3.5 ↔ 후 ≈ +1.5 — 논문은 이 뺄셈을 안 한다 | **해당 없음(Li 금속) → 그러나 남는다.** `[인쇄]` "Li metal anode, whose potential can reasonably be assumed to remain constant" → 전부 양극 귀속. `[해석]` 식 (6)·(10) 의 음극항은 **상수 ≠ 0**(S°(Li) 29 J mol⁻¹ K⁻¹ · **V_m 13.0 cm³ mol⁻¹** — `[재현]` 이 항만으로 5 MPa 에 **0.67 mV**, 실측 2.2 mV 의 30 %); "10 MPa → Li creep → pore 무시" 는 pore 항 논거이지 상수항 논거가 아니다. 100 사이클 뒤 음극 계면 기여 미검토 | **★★★ 있다 — 이 계보에서 가장 새로운 형태: 압력이 관측 변수다.** 제작 100/350 MPa · 운전 **10 / 20 MPa** · 진단 **ΔP = −5 / −10 MPa (≤0.01 MPa)** · 처방 **>300 MPa**(**미수행**, 4호 미인용, Li 금속 셀에 5호 상한의 4 배). ① ★ **압력 → OCV 기울기 = 흡수 순서로 계보 첫 `E(P)`**(발표는 97호 Koerver 2018 이 7 년 앞선다): `[인쇄]` 2.2 mV/5 MPa · 2.3 mV/10 MPa(**비선형, 오목**) ② 압력 → 공극률 2 점(9.8 / 5.3 %) ③ **압력 → 용량 2 점**(86.0 / 84.0 % — 역상관) ④ `[도표]` S16 재가압 뒤 **+0.4 mV 비가역 오프셋 + 감압 중 +0.5 mV 표류** = 노화 신호와 같은 자릿수(5호 이력의 그림자) ⑤ 20 MPa Li 금속 셀 `[재현]` ≈225 h 사이클에 단락 보고 0(5호 190 h 와 대조 — 설계·전류 다름). ⚠ 로드셀 명시 0 · 스윕 0(2 구간) | **해당 없음**(Li 금속). `dead li`·`isolated`·`plating` 0. CE `[도표]` S1 첫 사이클 ≈85 %, 이후 ≈98–99 %(눈금 20 %p) | **★★★ 있다 — 계보 최초로 ASSB 실셀의 OCV 축 위에 열역학 도함수를 준다.** LiNbO₃-**NCM811** / LPSCl / Li, **2.5–4.3 V**, 기울기 있음. `[도표]` ΔS(OCV) 3.53–4.25 V ≈28 점(5 % SOC 간격) + dQ/dV(OCV) 봉우리 **3.60 / 3.73(H1→M) / 4.00 / 4.18 V** 신품 → 후 3.75 + 둔덕 4.05. ⚠ **SOC 축 없음** — `E(x)` 곡선은 여전히 0 장. 접촉 손실 = LAM 안/밖: **미언급** |
+| **★★ Oh, Kim, Kim, An, Kwon, Choi 2025 (`assb` 14호 — 첫 **열역학 도함수 진단** · 서울대 + **HMG-SNU JBRC(현대차)** · *Angew. Chem. Int. Ed.* 64, e202514910, **Hot Paper** · 실험 논문 + **SI .docx(진짜 SI, 표 0)** · ⚠ 자기 인용 21/74)** | **★ 있다 — 두 층위.** ① XRM 공극률 `[인쇄]` **4.5 → 9.8 vol%**(10 MPa, 50 cy) · **4.4 → 5.3**(20 MPa) — 4호 Shi 의 void vol%(2.87 → 9.50 @50 cy)와 **같은 종류·같은 자릿수** ② ★ **계보 최초의 비파괴 in situ 대리량** `F(dE/dP)_T` = `[인쇄]` **42.7 → 34.7 µJ mol⁻¹ Pa⁻¹(−18 %)**, 3 셀 `[도표]` 18.1–20.3 %. ⚠ 무차원 `θ` 아님 · 공극률→`dE/dP` 사상 **2 점** · `[재현]` **`dE/dP` 가 압력 구간에 2 배 의존**(0.44 mV/MPa @5–10 ↔ 0.23 @10–20, 신품끼리; 논문 무언급) · `LAM` **0 회** → **접촉 손실 = LAM 안/밖: 미언급** | **★★ 있다, 셋 — 그러나 가르는 쌍이 다르다.** 엔트로피메트리 `ΔS = −F(dE/dT)_P` · volumetry `ΔV = F(dE/dP)_T` · XRM/SEM. 주장은 `[인쇄]` "distinguish between **mechanical and chemical** degradation" — **`LAM_PE` ↔ 접촉 손실은 물음 자체가 없다.** ★★ 그리고 `[인쇄]` ΔS 는 "local physical **contact loss** … **as well as** an increase in the **interfacial resistance**" 를 **한 신호로** 받는다고 스스로 정의 ⇒ **ΔS 채널은 우리 쌍을 합친다.** 교차 실험 0(화학 단독 대조군 0 · 20 MPa 셀 엔트로피메트리 0). ★★★ 실익 = `[인쇄]` **void +5.3 %p 인 셀(86.0 %)과 +0.9 %p 인 셀(84.0 %)의 용량 유지율이 "similar"(역상관)** — `[해석]` 접촉 손실이 이 창에서는 **겉보기 `LAM_PE` 로 나타나지 않는다** | **measured-morphological**(XRM "window leveling" 문턱, 복셀·정확도 0) + **measured-thermodynamic**(ΔS drop `[도표]` 13–15 → 5.8–8 J mol⁻¹ K⁻¹ · volumetry drop 18–20 %; n = 3, **오차 막대 0**). ★ **"health" 등급(reuse/recondition/recycle)의 문턱값 0** — `[인쇄]` "quantitative metrics … requires analyzing many cells … currently difficult". 적합 라벨 0(`fit*` 0). ⚠ `[도표]` Fig. 3c "after" 곡선이 S2 세 셀 어느 것과도 끝점이 다르다(D2) | **0 (14/14 편) — 성질이 또 다르다: 역문제가 없다.** 관측이 **직접 열역학 도함수**이고 적합이 없으므로 조건수·프로파일이 **정의될 자리가 없다**; 대신 **귀속이 가정**이다(ΔS 변화 → "비균질", `dE/dP` 감소 → "void"), 대안 원인(재료 변화 · 음극 상수항 · 이완 · 압력 비선형) 배제 시험 0. `identifiab*`·`uncertaint*`·`error bar` **0**. ★ `[재현]` **sum rule 위반 후보**: 비균질은 OCV 축을 뭉갤 뿐 SOC 축 적분을 못 바꾸는데 `[도표]` 전 곡선 평균 ≈ −3.5 ↔ 후 ≈ +1.5 — 논문은 이 뺄셈을 안 한다 | **해당 없음(Li 금속) → 그러나 남는다.** `[인쇄]` "Li metal anode, whose potential can reasonably be assumed to remain constant" → 전부 양극 귀속. `[해석]` 식 (6)·(10) 의 음극항은 **상수 ≠ 0**(S°(Li) 29 J mol⁻¹ K⁻¹ · **V_m 13.0 cm³ mol⁻¹** — `[재현]` 이 항만으로 5 MPa 에 **0.67 mV**, 실측 2.2 mV 의 30 %); "10 MPa → Li creep → pore 무시" 는 pore 항 논거이지 상수항 논거가 아니다. 100 사이클 뒤 음극 계면 기여 미검토 | **★★★ 있다 — 이 계보에서 가장 새로운 형태: 압력이 관측 변수다.** 제작 100/350 MPa · 운전 **10 / 20 MPa** · 진단 **ΔP = −5 / −10 MPa (≤0.01 MPa)** · 처방 **>300 MPa**(**미수행**, 4호 미인용, Li 금속 셀에 5호 상한의 4 배). ① ★ **압력 → OCV 기울기 = 흡수 순서로 계보 첫 `E(P)`**(발표는 97호 Koerver 2018 이 7 년 앞선다): `[인쇄]` 2.2 mV/5 MPa · 2.3 mV/10 MPa(**비선형, 오목**) ② 압력 → 공극률 2 점(9.8 / 5.3 %) ③ **압력 → 용량 2 점**(86.0 / 84.0 % — 역상관) ④ `[도표]` S16 재가압 뒤 **+0.4 mV 비가역 오프셋 + 감압 중 +0.5 mV 표류** = 노화 신호와 같은 자릿수(5호 이력의 그림자) ⑤ 20 MPa Li 금속 셀 `[재현]` ≈225 h 사이클에 단락 보고 0(5호 190 h 와 대조 — 설계·전류 다름). ⚠ 로드셀 명시 0 · 스윕 0(2 구간) | **해당 없음**(Li 금속). `dead li`·`isolated`·`plating` 0. CE `[도표]` S1 첫 사이클 ≈85 %, 이후 ≈98–99 %(눈금 20 %p) | **★★★ 있다 — 계보 최초로 ASSB 실셀의 OCV 축 위에 열역학 도함수를 준다.** LiNbO₃-**NCM811** / LPSCl / Li, **2.5–4.3 V**, 기울기 있음. `[도표]` ΔS(OCV) 3.53–4.25 V ≈28 점(5 % SOC 간격) + dQ/dV(OCV) 봉우리 **3.60 / 3.73(H1→M) / 4.00 / 4.18 V** 신품 → 후 3.75 + 둔덕 4.05. ⚠ **SOC 축 없음** — `E(x)` 곡선은 여전히 0 장. 접촉 손실 = LAM 안/밖: **미언급** |
 
 | **Rahman, Lu 2024 (`assb` 15호 — 첫 **학회 회의록** · South Dakota State Univ. (Construction and Operations Management) · *Proc. IISE Annual Conf. & Expo 2024*, Abstract ID 8085 · ⚠⚠ **6 쪽 · 1차 측정 0 · 재인용 수치도 0 · 본문 그림 1 장(타 논문 재수록) · 표 0 · 식 0**)** | **없다 — 계보에서 가장 없다.** `contact` **0 회**(낱말 자체가 논문에 없다) · `percolat*`·`θ` 0 · `capacity` **0 회** · `LAM`·`LLI` 0. ASSB 기하 어휘는 `tortuos*` **1 회**가 전부이고 그것도 ref [28](Bielefeld 2020 바인더 편) 요약 안이다 | **없다.** 1차 측정 0, 인용된 관측 수단도 0 (`EIS`·`impedance`·토모·XRD 전부 **0 회**). ⚠ **Figure 1 에는 "Impedance models" 가 있는데 본문에 0 회** — 그림이 **액체셀 종설(ref [16] Zou 2023)의 재수록**이라 본문보다 넓다 | ★ **`simulated` — 그리고 그것이 확인 가능한 유일한 라벨이다.** 이 편 전체에서 SSB + ML 인용은 ref **[22]**(Asheri 2023) 한 편이고 `[인쇄]` "data-driven multiscale **simulation** framework … focusing on **interface damage**". 자기 라벨 0 · 데이터셋 0 · `experiment*`·`measur*` **0 회** · 오차막대 0 | **없다 (0/15) — 성질이 여덟 번째다: 추정기 자체가 없다.** `identifiab*`·`uniqueness`·`condition number` **0 회**. 14호가 "역문제가 없어 조건수 자리가 없음" 이었다면 **15호는 RUL 추정기가 없어 역문제를 말할 대상이 없다.** ⚠ 그런데 `accuracy` **7 회** — **정확도 수치 0 · 불확실성 표기(`RMSE`·`MAE`·`error bar`·`uncertainty`) 0** | **없다.** `indium`·`Li-In` 0. 음극은 §4.1(나)의 "lithium-anode" 2 회뿐 | **없다 — `pressure` 0 회.** ⚠ 초록이 `[인쇄]` "sensitivity to various **operational** and environmental conditions" 를 약속하고 ASSB 운전 조건의 첫째(스택 압력)를 **낱말로도 쓰지 않는다** | **없다.** `dead`·`isolated`(본문)·`dendrit*` 0 | **없다.** `NMC`·`LFP`·`LCO` 0 · OCP 곡선 0. `OCV` **1 회**는 ref [17](Dang 2016, 액체셀)의 **SOC 대리 변수**로서 — **열화 모드와 연결되지 않는다** |
 
@@ -1059,7 +1061,7 @@ n = 1 · 최대 5 사이클**. ⚠ **열화가 없는 편이다**(`LAM`·`LLI`·
 | 2전극이 보는 것 | 3전극이 말하는 것 |
 |---|---|
 | **0.1 C 방전 용량이 6.6 % 작다** (`[도표]` 198 → 185 mAh g⁻¹), **곡선의 끝이 잘렸다** | `[재현]` **양극 임피던스가 동일**(≈31 ↔ ≈32.5 Ω, 5 % 차). `[도표]` `E_CE` 가 방전 끝에 0.62 → **≈1.0 V** 로 올라 `E_cell` 하한 2.38 V 에 조기 도달 ⇒ **양극이 3.0 V 대신 `[재현]` ≈3.4 V 에서 멈춘다** |
-| **충전 용량이 40 mAh g⁻¹ 작다** (foil 50 at%) | `[인쇄]` 과리튬화(Li₅In₄·Li₃In₂)로 기준이 **−0.2 V** ⇒ `[인쇄]` **컷오프가 4.3 대신 4.1 V** |
+| **용량이 40 mAh g⁻¹ 작다** (foil 50 at% — 이 행은 2전극 셀) | `[인쇄]` 과리튬화(Li₅In₄·Li₃In₂, "likely")로 기준이 **−0.2 V** ⇒ `[인쇄]` **컷오프가 4.3 대신 4.1 V** — 3전극 없이 전압 곡선 모양으로 읽었다 |
 
 ★★★★ `[해석]` **"끝이 잘린 곡선" 은 `LAM_PE` 의 서명이고 "통째로 밀린 곡선" 은 `LLI` 의
 서명인데, 둘 다 상대극 하나로 만들어진다.** 그리고 **저율일수록 작아 보일 뿐 사라지지
@@ -1425,7 +1427,7 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
   [[assb-pressure-reapplication-separation-test]].
 - ✅ **Q6 이 깨졌다 (3/3 → 4호).** 제작·사이클·개입 **세 역할**로 압력을 쓴다.
   ⚠ 단 **스윕이 없다**(사이클 2 MPa 1 점, 재가압 300 MPa 1 점)이고 압력값이
-  **전부 ESI 에만** 있다 — 본문은 초록의 "large external pressure" 가 얼마인지도
+  재가압 300 MPa 말고는 **ESI 에만** 있다 — 본문은 초록의 "large external pressure" 가 얼마인지도
   Fig. 1 캡션에서야 밝힌다.
 - ✅ **Q8 이 실측으로 닫혔다.** 3호의 OCV 는 **액체 반쪽전지 GITT**(타 논문 입력)였다.
   4호는 **ASSB 실셀의 사이클별 V–Q** 를 준다. ⚠ 단 CC 곡선(≈C/15)이지 OCV 가 아니다
@@ -1469,7 +1471,7 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
   analysis of active cathode material loss generally involves the formation of **rock-salt
   phase AND isolated cathode materials induced by intergranular fracture**. Since this
   study does not explicitly consider crack formation, **only qualitative comparisons** are
-  made between predictions and experimental characterisations."
+  made."
   → **실험이 보고하는 "활물질 손실" 은 (진짜 재료 손실) + (기하적 고립 = 접촉 손실)의
   합이고, 그 측정으로는 안 갈라진다.** 우리가 물어 온 것이 그대로 적혀 있다.
   ⚠ 그런데 같은 논문이 **앞 항만 모델링하면서** 뒤 항까지 포함한 실험값과 Fig. 5e 에서
@@ -1499,7 +1501,7 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
   `R_MF` 는 인쇄값 3283→2755 Ω). 그리고 50 사이클에 `R_LF ≈110 kΩ` 가 전체의 **≈93 %**.
   → **용량 회복률(≈61 %p)과 가장 잘 맞는 것은 양극이 아니라 음극이다.**
   ⚠ 4호의 초록·결론은 **양극 접촉 손실**로 돌린다 — **자기 그림이 다르게 말한다**
-  (4호 digest D8). 본문 한 문단만 `[인쇄]` "some **anode delamination** could also exist"
+  (4호 digest D8). 본문 한 문단만 `[인쇄]` "Contact loss during cycling is **also likely to occur at the anode side**"
   로 인정하고 만다.
 - `[해석]` **우리에게 이것은 나쁜 소식이 아니라 좌표다**: `θ` 를 스칼라 곱셈 인자로
   쓰는 모형은 **실측과 6 배 틀린다.** DEM 이 싸게 주는 것도 **접촉 수·면적**이므로
@@ -1512,7 +1514,7 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
   그런데 압력을 1 → 25 MPa 로 올리면 임피던스가 `[인쇄]` **>500 Ω → 32 Ω (>15 배)**
   움직이고, 25 MPa 를 찍고 5 MPa 로 내리면 `[인쇄]` **110 → ≈50 Ω** 로 **되돌아오지
   않는다**(영구 정합).
-  → **압력이 되돌리는 접촉의 큰 몫이 음극/전해질 계면에 있다는 것이 독립 논문에서
+  → `[해석]` **압력이 되돌리는 접촉의 큰 몫이 음극/전해질 계면에 있다는 것이 독립 논문에서
   확인된다.** 4호의 `R_LF`(음극) 65 % vs `R_MF`(양극) 23 % 회복률과 **같은 방향**이다.
   `[해석]` **`ΔQ_mech` 를 통째로 양극 `θ_AM` 회복으로 읽으면 과대평가다** —
   분리 시험에 **전극 분해 관측**(3전극 또는 대칭셀 짝)이 필요하다.
@@ -1542,8 +1544,8 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
 - ★★ **그리고 `η` 가 `LLI` 도 가린다.** `[재현]` 이 셀의 0.5 C 방전 용량은
   146 mAh g⁻¹, 0.2 C 는 215 → **`η(0.5C) ≈ 0.68`**. **양극 재고의 32 % 가 운전 창
   밖에 있다** → Li 를 잃어도 양극이 쓰는 SOC 창이 이동할 뿐이다.
-  `[해석]` **겉보기 용량유지율은 `LLI` 의 하한이다.** 완충 여력 `[재현]` 69 mAh g⁻¹
-  으로는 위 간극(161)을 **부분적으로만** 설명한다.
+  `[해석]` **겉보기 용량유지율은 `LLI` 의 하한만 준다.** 완충 여력 `[재현]` 69 mAh g⁻¹
+  으로는 위 누적 결손(161)을 **부분적으로만** 설명한다.
   → [[assb-apparent-capacity-decomposition]] 의 `η` 가 `LAM_PE` 뿐 아니라 **`LLI` 도**
   가린다는 것이 실측으로 들어왔다.
 - ★ **열화의 "계단" 이 음극에서도 나온다.** `[도표]` Lee Fig. 2d (맨 SUS 대조군,
@@ -1564,19 +1566,19 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
 - ★★★ **충전 경로에 존재하지 않는 상이 방전 경로에 있다.** `[인쇄]` "The structural
   changes on discharge are **not simply the reverse** of those on charge" 이고, 구체적
   으로 `[인쇄]` "LiAg undergoes a phase transition from the **CsCl to the UPb
-  structure** … more stable … when it is Li deficient … this explains why this
+  structure** … more stable … when it is Li deficient, and it is likely that this explains why this
   structural form **only appears on discharge**."
-  → **열역학적 이력이다** (동역학이 아니다). 그리고 율이 `[인쇄]` **30 µA cm⁻² ≈ C/68**,
+  → `[해석]` **열역학적 이력이다** (동역학이 아니다). 그리고 율이 `[인쇄]` **30 µA cm⁻² ≈ C/68**,
   **상온**이다. `[해석]` **`i → 0` 으로 지울 수 없다.**
   → **[[halfcell-ocp-shape-invariance]] 의 "모양 불변" 이 ASSB 무음극 중간층에서
   깨지는 두 번째 방식**이고, 6호가 준 첫 번째(사이클에 따라 Ag 가 이동)보다
   **더 아프다** — **한 사이클 안에서** 깨지기 때문이다.
   자세히는 [[ag-c-interlayer-lithium-phase-path]].
-- ★★ **`η(i)` 가 음극에서 급격히 비선형이다.** `[재현]` **2 mA cm⁻² 에서 과전압이
+- ★★ **`η(i)` 가 음극에서 급격히 비선형이다.** `[도표]` **2 mA cm⁻² 에서 과전압이
   ≈−0.09 V 로 3 h 내내 평평** ↔ **4 mA cm⁻² 에서 −0.16 → −1.15 V 로 자라다 ≈0.72 h
-  (≈2.9 mAh cm⁻²)에 단락**. **전류 2 배에 과전압 ≈12 배.**
-  그리고 **율이 상 조성 자체를 바꾼다** (`[인쇄]` 고율에서 "clear evidence of **Ag
-  persisting** throughout charging") → **음극 쪽 `Q_material` 도 율 의존**이다.
+  (≈2.9 mAh cm⁻²)에 단락**. `[재현]` **전류 2 배에 과전압 ≈12 배**(4 mA cm⁻² 쪽은 단락 직전 값).
+  그리고 **율이 상 조성 자체를 바꾼다** (`[인쇄]` 4 mA cm⁻² 에서 "clear evidence of **Ag
+  persisting** throughout charging") → `[해석]` **음극 쪽 `Q_material` 도 율 의존**이다.
   `[해석]` → [[assb-apparent-capacity-decomposition]] 의 율 스윕 분리 시험에서
   **두 율을 어디에 놓느냐가 결과를 지배한다** — 문턱 근처에서 `η` 가 사실상 발산한다.
 - ★ **부분 단락 서명이 이 계보에서 세 번째로 나왔다.** `[인쇄]` 캡션은 "a sudden drop
@@ -1592,7 +1594,7 @@ Q3 에 새 층위(**measured-but-ML-thresholded**)를 추가했다.
   (SI Fig. S4). `[해석]` **6호를 반박하지는 못하고, "아티팩트로 돌리기 전에 대조를
   해야 한다" 까지가 주장 가능하다.**
 - ⚠ **그리고 이 논문은 이 카드의 본체에 입력이 0 이다** — 양극이 없다.
-  Q1(접촉 손실 정량)은 **7/7 편에서 비어 있다.**
+  Q1(접촉 손실 정량)은 **이 편에서도 비어 있다** (7 편 가운데 양극 접촉 손실의 실측은 4호의 면적 10.4 % · void vol% 뿐이다 — 위 채움표).
 
 ### ★ 다섯 번째 — 반례가 아니라 **문헌 쪽의 요구** (2026-09-22, Li et al. 2026 · ⚠ Mini Review)
 
@@ -1906,8 +1908,7 @@ e202514910; 서울대 + HMG-SNU JBRC). 컴파일: [[assb-maxwell-ocv-derivative-
 `[인쇄]` "These technologies [ANN, Adaptive Fuzzy Logic] … mainly address key challenges
 such as **load balancing, state-of-charge estimation, and overall battery health
 monitoring [5, 6]**."
-우리 1호 digest 가 전수 계수로 기록한 원전의 상태: `[인쇄]` **"셀 실험 0 개이고,
-사이클링·전압·용량이 없다"** · Q5 행 `voltage` **1 회 — 그마저 참고문헌 제목** ·
+우리 1호 digest 가 전수 계수로 기록한 원전의 상태: **"셀 실험이 0 개이고, 사이클링·전압·용량이 없다"**(우리 digest 의 문장) · Q5 행 `voltage` **1 회 — 그마저 참고문헌 제목** ·
 **"모델에 음극이 없다 — 복합양극만"** · Q8 행 **"OCP 곡선이 없다. 전압축 자체가 없다."**
 그 논문이 실제로 계산하는 것은 **이용률 `θ = V_c/V_ν`(식 6)** 와 **활성 계면적**이다.
 → **판정: 어긋난다.** 그리고 서지도 틀렸다 — **연도 2018(원전 2019)**, 저자 "W. Dominik A".
@@ -1945,7 +1946,7 @@ performance." `[재현]` 이 편 참고문헌 **33 편 중 SSB 15 · 액체 LIB/
 `[인쇄]` §5 "Significant progress has been made in integrating ANN and adaptive fuzzy
 logic **in SBMS**, **as evidenced by** studies by Y. J. Wongt et al. **[27]**."
 ref [27] = Wong et al., *Environ. Monit. Assess.* 192 (2020) — "**Cu(II) adsorption from
-aqueous solution using biochar derived from rambutan peel**". **배터리 논문이 아니다.**
+aqueous solution using biochar derived from rambutan (*Nephelium lappaceum*) peel**". **배터리 논문이 아니다.**
 (§4.2 의 [31] COVID 논문은 적어도 `[인쇄]` "**could be insightful**" 로 유추임을 밝힌다 —
 이 편에서 인용 위생이 지켜진 유일한 자리다.)
 
@@ -1993,7 +1994,7 @@ aqueous solution using biochar derived from rambutan peel**". **배터리 논문
   `[재현]` **양극이 3.0 V 대신 ≈3.4 V 에서 멈춘다.** **활물질은 그대로다.**
 
 그리고 **반대 방향의 짝**도 같은 논문 안에 있다 — `[인쇄]` 과리튬화(50 at% foil)로
-기준이 **−0.2 V** 내려가 `[인쇄]` **컷오프가 4.3 대신 4.1 V** 가 되고 **충전 용량이
+기준이 **−0.2 V** 내려가 `[인쇄]` **컷오프가 4.3 대신 4.1 V** 가 되고 **용량이
 40 mAh g⁻¹ 준다.** ⇒ **한 논문 안에서 `LAM_PE` 흉내와 `LLI` 흉내가 둘 다 나온다.**
 
 ★★★ `[해석]` **이것이 For 에 주는 것**: OCV/용량 채널만으로는 **"양극이 줄었다" 와
@@ -2572,7 +2573,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 `raw/papers/chen2013_sofc-miec-composite-electrode-percolation-theory.md`.
 
 **① 원전이 인쇄한 것.** `[인쇄]` "Percolation theory is generalized to predict the effective properties of specific solid oxide fuel cell composite electrodes, which consist of a pure ion conducting material (e.g., YSZ or GDC) and a mixed electron and ion conducting material (e.g., LSCF, LSCM or CeO2)" · "Z̄ … widely assumed to be 6 for random close packing of rigid spherical particles" · "P^e_LSCF = P_LSCF because the LSCF particles are the only material that contributes to the electron conducting path" · "Percolation theory … is sufficiently accurate in the prediction of electrode properties from the microstructure parameters" · "In our previous paper [17], the validity of Equations (20–23) were carefully checked by comparing the calculated results with computer simulation results" · "The volume fraction loading ψ_LSCF should be chosen to fall within the range of 0.3 to 1 … both percolated electron and ion conducting paths can be formed" · "all of the calculated results are presented in non-dimensional forms to provide generality for practical application".
-**② 카드 물음으로 (`[해석]`).** (a) **정적 `θ₀` 의 닫힌 식은 있다** — `θ₀ = P^e(Z_NN)`, `Z_NN = 6ψρ/(ψρ + 1 − ψ)`(`[재현]`) — 그러나 22호 세 점을 동시에 못 맞춘다(M ≈ L 평탄이 함수족 밖; 상한 읽기로는 M 의 불활성 거의 전부가 전자 밖) ⇒ **measured 라벨(22호)과 해석식 사이의 간극이 01호(3–15 배)에 이어 두 번째 모형 계열에서도 같은 방향**(비연결 과대). 합성 truth 에서 `θ₀` 를 퍼콜레이션 해석식 하나의 출력으로 정하지 않는다. (b) **곱 축퇴의 기하 판** — 반응 자리 밀도 = `a_s · (Z sin²θ/4) · P^e · P^i`(Assumption 1 `[재현]`) — 접촉각 · 좌표수 · 연결 확률에 물리 이름이 있어도 `j₀` 가 붙으면 한 곱. (c) **SOFC 식에는 용량 칸이 없다** — `1 − P^e` 가 반응 자리에만 들어간다; ASSB 로 옮기면 `ε_p`(= `LAM_PE`) 자리로 가야 한다 — 통째 비연결 `u = 1 − P^e` 와 부분 피복 `φ_cov` 가 한 식 안에 따로 있지만 둘 다 정적이다(합성 truth R1 · R7). (d) **인쇄식 ↔ 그림** — 그림은 `√P`(문턱 바로 위 ×≈2) · 식 (24) 오기 · 그림 7 `P` 미적용 — 해석식을 쓸 때 재현이 먼저다.
+**② 카드 물음으로 (`[해석]`).** (a) **정적 `θ₀` 의 닫힌 식은 있다** — `θ₀ = P^e(Z_NN)`, `Z_NN = 6ψρ/(ψρ + 1 − ψ)`(`[재현]`) — 그러나 22호 세 점을 동시에 못 맞춘다(M ≈ L 평탄이 함수족 밖; 상한 읽기로는 M 의 불활성 거의 전부가 전자 밖) ⇒ **measured 라벨(22호)과 해석식 사이의 간극이 01호(3–20 배)에 이어 두 번째 모형 계열에서도 같은 방향**(비연결 과대). 합성 truth 에서 `θ₀` 를 퍼콜레이션 해석식 하나의 출력으로 정하지 않는다. (b) **곱 축퇴의 기하 판** — 반응 자리 밀도 = `a_s · (Z sin²θ/4) · P^e · P^i`(Assumption 1 `[재현]`) — 접촉각 · 좌표수 · 연결 확률에 물리 이름이 있어도 `j₀` 가 붙으면 한 곱. (c) **SOFC 식에는 용량 칸이 없다** — `1 − P^e` 가 반응 자리에만 들어간다; ASSB 로 옮기면 `ε_p`(= `LAM_PE`) 자리로 가야 한다 — 통째 비연결 `u = 1 − P^e` 와 부분 피복 `φ_cov` 가 한 식 안에 따로 있지만 둘 다 정적이다(합성 truth R1 · R7). (d) **인쇄식 ↔ 그림** — 그림은 `√P`(문턱 바로 위 ×≈2) · 식 (24) 오기 · 그림 7 `P` 미적용 — 해석식을 쓸 때 재현이 먼저다.
 **③ ⚠ 이 편이 주지 않는 것.** 측정 · 검증 자료 · 오차 · 문턱의 이름 · 유한 두께 · 전자 전도도 식 · 반응 속도 · 시간축 · 압력 · 전지. 그림 14 항목 전부 봤다. 인용 원전([31] Bertei 2011 · [39] · [17] · [11] · [15] · [30] · [16] · [12] · [9])은 열람하지 않았다.
 
 ### ★★ 예순네 번째 — **For 도 Against 도 아닌 기계 원전(액체): "NCM811 부피 수축" 은 격자(−5.1 %)와 입자(−7.8 %) 두 층위이고, 첫 사이클 격자 지연은 첫 충전 앞머리에만 있어 고 SOC 교정 이동을 설명하지 않는다 — "균열 → 용량" 은 이 편에서 두 조성의 상관이다** (2026-09-28, Kondrakov · Schmidt · Xu · Geßwein · Mönig · Hartmann · Sommer · Brezesinski · Janek 2017 *J. Phys. Chem. C* 121, 3286 · 실험, 액체 반쪽(Li 금속) · NCM111 · NCM811 · in situ XRD(신품 첫 두 사이클) · 중성자 · in situ 광학 + DIC · 단면 SEM · ASSB 아님)
@@ -2689,7 +2690,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 `raw/papers/xu2024_pressure-effects-countermeasures-ssb-review.md`.
 
-**① 원전이 인쇄한 것.** `[인쇄]` "the pressure parameters that are currently employed in laboratory-scale research lack consistency and far exceed the current industrial requirement (< 1 MPa), which undermines the objective evaluation of SSBs' actual performance and hampers the practical utilization"(초록 — 인용 번호 0) · "In general, hundreds of MPa of fabrication and assembly pressures are applied to densify the SSEs and integrate electrodes and SSEs, while dozens of MPa of stack pressures are used to mitigate SSB volume change and maintain conformal electrode/SSE contacts during operation (Figure 2)" · "To decouple the impedance contribution of each interface, the ex situ EIS measurements were conducted. … after re-pressing the SSB at the 50th cycle, the capacity rebounds, and the resistance associated with the mid-frequency region decreases from 3283 to 2755 Ω while the low-frequency and high-frequency regions remain unchanged. This indicates that the primary cause of deterioration is primarily attributed to the loss of contact between the SSE and cathode" · "The regular “cell breathing” phenomenon was triggered by the volume changes of the LiCoO2 cathode and the In-Li anode.[81]" · "Excessive mechanical pressure acts as a direct driving force to facilitate lithium dendrite propagation from interfacial flaws to internal cracks" · "Rather than focusing solely on meticulous pressure control, a more promising avenue lies in developing pressure-insensitive or pressure-independent SSBs".
+**① 원전이 인쇄한 것.** `[인쇄]` "the pressure parameters that are currently employed in laboratory-scale research lack consistency and far exceed the current industrial requirement (< 1 MPa), which undermines the objective evaluation of SSBs' actual performance and hampers the practical utilization"(초록 — 인용 번호 0) · "In general, hundreds of MPa of fabrication and assembly pressures are applied to densify the SSEs and integrate electrodes and SSEs, while dozens of MPa of stack pressures are used to mitigate SSB volume change and maintain conformal electrode/SSE contacts during operation (Figure 2)" · "To decouple the impedance contribution of each interface" — 50 사이클 뒤 다시 누르면 용량이 돌아온다는 서술에 이어 "the resistance associated with the mid-frequency region decreases from 3283 to 2755 Ω while the low-frequency and high-frequency regions remain unchanged. This indicates that the primary cause of deterioration is primarily attributed to the loss of contact between the SSE and cathode" · "The regular “cell breathing” phenomenon was triggered by the volume changes of the LiCoO2 cathode and the In-Li anode.[81]" · "Excessive mechanical pressure acts as a direct driving force to facilitate lithium dendrite propagation"(계면 결함에서 내부 균열로 — 뒤 구절은 요약본에 전사 없음) · "Rather than focusing solely on meticulous pressure control, a more promising avenue lies in developing pressure-insensitive or pressure-independent SSBs".
 
 **② 카드 물음으로 (`[해석]`).** (a) **요구치 계보의 한 가닥이 닫힌다 — 원전 없이.** 8호의 인용은 맞고("approximately" 는 8호 추가) 값의 근거가 이 편에서도 0 이다. 계보는 아홉 편 · 독립 인쇄 여덟 · 여섯 값 · 띠 0.1–5 MPa · 확인된 원전 0 — 인용을 단 다리 중 열어 본 셋(8 → 81 · 13 → 59 · 13 → 60)이 모두 비었고 남은 다리는 12 · 13 [35] · 39 · 61호다(13 [35] Li Menglin 2025 *AFM* 은 그때 이미 받음 — 3차 묶음 49-2 · 뒤에 88호로 열었다: 요구치 인쇄 0). 합성 truth · 이식판의 운전 압력 기준점을 "산업 요구 1 MPa" 로 쓸 근거는 여전히 없다(보류 (거) · 새 판단 거리). (b) **양극 재가압의 종설 층 증폭 — 셋째 표본.** 4호 원전(초록 · 결론 = 양극 ↔ 자기 그림 LF 93 % 음극 · 본문은 음극 몫 인정)의 긴장이 이 편에서 한쪽으로 닫힌다 — LF 가 "불변" 이 되고 셀이 "LLZO-based" 가 된다. 33호(원전 없는 "reactivation") · 59호(인용 0 "Stack pressure minimizes this effect")와 같은 방향이다 ⇒ 카드가 `P↑` 연산자의 근거를 셀 때 종설 문장을 세지 않는다(원전 그림 · 원문만). (c) **압력 신호는 종설을 거치며 전극 몫 · 기저 · 조작 변수를 잃는다** — 62호 두 패널 분리(상대극 몫 ≈90–95 % 소거) · Ham(전류 → "loading") · Lee(개방 회로 이완의 절대값 → 하강 폭 혼동). (d) **창은 음극 창이다** — 두 벽의 값 대부분이 Li\|SE 이고 양극 `θ(P)` · `R(P)` · 용량(P)은 0 — Q6 이 양극 쪽으로 움직일 재료가 이 편에 없다. (e) **접촉 역학 식의 힘 지수**(−1/2 소성 · −1/3 탄성 · −1 피막)는 "압력은 면적만 움직인다" 는 가정의 검사 표지 후보다 — 이 편은 소성 지수를 −1/3 으로 오기했고 데이터 적합 0(보류 (차) 약한 근거).
 
@@ -3206,7 +3207,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 
 ### 우리 계획에 붙은 새 제약 (2026-09-16)
 
-- ★ **DEM 라벨 자체가 폭을 갖는다.** Bielefeld 가 인쇄한 실측: 거시 파라미터를 전부
+- ★ **DEM 라벨 자체가 폭을 갖는다.** Bielefeld 가 인쇄한 계산값: 거시 파라미터를 전부
   고정해도 무작위 충전 배열만 바꾸면 임계 근방에서 `θ_AM` 이 **≈30 % ↔ ≈70 %** 로
   이봉으로 갈린다. → **DEM 산출을 라벨로 쓰려면 반드시 폭을 붙인다**
   (`bms-balancing/docs/NEW_MODEL_REQUIREMENTS.md` §5 의 규율을 우리 자신에게).
@@ -3225,7 +3226,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
   신뢰 근거가 그 논문 안에 없다.** 우리가 N 개 실현으로 **싸게 무효화/검증할 수 있는 자리.**
 - **`θ` 는 스칼라가 아니다** (2호가 추가): `[인쇄]` "The share of unconnected clusters
   **increases with increasing distance from the separator**" — `θ_SE(z)` 가 집전체 쪽에서
-  떨어지고, `[도표]` Fig. 8b 에서 `SVF 69.4 %`·밀도 70 % 는 **전극의 90 % 가 이용률 ≈0** 이다.
+  떨어지고, `[도표]` Fig. 8b 에서 `SVF 69.4 %`·밀도 70 % 는 **전극(50 µm)의 90 % 가 이용률 0.3 아래, 60 % 가 ≈0** 이다.
   → forward model 에 `θ` 를 스칼라로 넣으면 집전체 쪽 손실을 **과소평가**한다.
 
 ### 새 제약 (2026-09-16, Liu 2024)
@@ -3238,7 +3239,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
   돌아와 이력을 재서** 비가역분을 빼는 것. 후자가 안전하다.
 - ★ **`θ` 는 양극만의 성질이 아니라 (양극 × 전해질) 쌍의 성질이다.** `[도표]` Fig. 4f·7c:
   같은 양극·같은 운전조건에서 전해질 Young 률을 1 → 150 GPa 로 바꾸면 계면 응력이
-  **0.05 → 0.55 GPa (≈8 배)**, 벌크 응력은 +0.75 → −1.5 GPa 로 부호가 뒤집힌다.
+  **0.05 → 0.38(리튬화) · 0.55(탈리튬) GPa (≈8 · 11 배)**, 벌크 응력은 +0.75 → −1.5 GPa 로 부호가 뒤집힌다.
   → forward model 에 접촉 손실을 넣을 때 **전해질 탄성률·항복강도가 상태변수**다.
 - ★ **`η` 의 지배 인자가 두 척도에 걸쳐 있다.** 전극 척도의 입계 저항(2호 `R_GB`)과
   **이차입자 내부 입계 확산도**(3호 `D_GB`) 둘 다. `[도표]` `D_GB` 를 0.05 ↔ 20 배로
@@ -3269,7 +3270,8 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 - ★ **검출 한계가 결론을 만들 수 있다.** 4호의 결론 `[인쇄]` "mechanical degradation
   **does not progress gradually**" 는 사이클 10 의 void 증가가 `[도표]` **+0.36 %p**
   뿐이라는 데 기댄다. 그런데 같은 논문이 뒤에서 `[인쇄]` "very small microfractures …
-  **undetectable by the tomography**" 라고 적는다. **두 문장은 같이 설 수 없다.**
+  **undetectable by the tomography**" 라고 적는다. `[해석]` **뒤 문장이 맞으면 앞 결론의
+  근거가 사라진다** — "작았다" 가 아니라 "안 보였다" 이기 때문이다 (4호 digest D12).
   → `[해석]` **우리가 싸게 공급할 수 있는 것**: 검출 한계(50 nm 슬라이스·면내 화소
   미명시)를 넣은 전방 모형으로 **"계단" 이 실재인지 아티팩트인지** 가르기.
 - ★ **`θ(N)` 을 부드러운 함수로 매개화하면 안 된다.** 4호가 준 시간축은 **계단**이다
@@ -3323,7 +3325,7 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 ### 새 제약 (2026-09-16, Lee 2020 — 무음극이 들어오면서 붙은 것)
 
 - ★★★ **"무음극은 OCP 가 평탄하다" 에 조건이 붙는다.** Ag–C 무음극에서
-  `[인쇄]`+`[도표]` **앞 9.5–16.6 % 의 용량 동안 음극 전위가 ≈1 → 0 V 를 훑는다**
+  `[해석]` **앞 9.5–16.6 % 의 용량 동안 음극 전위가 ≈1 → 0 V 를 훑는다**
   (Fig. 4a 의 컷오프 5 점 사상 + SI Fig. 4c 의 Ag–C\|Li 반쪽전지).
   → `bms-balancing/docs/ASSB_TRANSFER_NOTE.md` §1 의 **3 파라미터 창 모형**
   (`a_PE, b_PE` + 평탄 상대극)은 **전압창 전체에 걸면 안 되고 3.6 V 위에서만** 성립한다.
@@ -3361,23 +3363,23 @@ S8 · S9 · S5: EIS 채널의 폭이 결론만 하고(SC low-V N40/N1 `L_diff,50
 ### 새 제약 (2026-09-16, Spencer-Jolly 2023 — operando 회절이 들어오면서 붙은 것)
 
 - ★★★ **음극에 OCP 가 하나가 아니다.** 충전용과 방전용이 따로 있어야 한다
-  (충전에 없는 상이 방전에 있고, 그것이 **열역학적**이다). → ASSB 인수인계 노트 §1
+  (충전에 없는 상이 방전에 있고, `[해석]` 그것이 **열역학적**이다). → ASSB 인수인계 노트 §1
   의 3 파라미터 창 모형은 **방향별로 따로 적합**해야 하고, 그 둘의 차이를 "열화" 로
   읽으면 **없는 열화를 만든다.**
 - ★★ **모집단 경계가 넷이다** — 6호와 7호는 같은 재료계가 **아니다**:
   **탄소**(카본블랙 ↔ **흑연**) · **상대극**(완전지 ↔ **반쪽전지**) ·
   **사이클 수**(1000 ↔ **1**) · **제작 압력 방식**(등방 490 MPa ↔ **일축 400 MPa**).
   → **7호의 "Ag 는 임계전류를 못 올린다"(<2.5 mA cm⁻²)는 흑연 계의 판정**이고,
-  6호의 3.2 mA cm⁻² × 1000 사이클과 **모순이 아니다** — 7호 자신이 `[인쇄]`
+  6호의 3.2 mA cm⁻²(7호가 옮긴 값 — 6호 요약본의 0.5 C 는 3.4) × 1000 사이클과 **모순이 아니다** — 7호 자신이 `[인쇄]`
   "the **type of carbon chosen will have a significant impact**" 라고 적는다.
   **문헌에서 재료계 결론을 옮길 때 탄소 종류를 먼저 확인한다.**
 - ★★ **Ag 의 시간 도함수는 여전히 없다.** 7호가 준 것은 **칸 사이의 화살표(경로)**
   이지 **그 시간 변화율**이 아니다 — `[도표]` Fig. 6 D→E→F 가 **1 사이클**이고,
   복귀율이 `[인쇄]` "a **return to a near-pristine state**" 라는 형용사 한 마디다.
-  6호의 "100 사이클에 돌아오지 않는다" 와 **모순이 아니라 시간척도가 다르다.**
+  `[해석]` 6호의 "100 사이클에 돌아오지 않는다" 와는 **시간척도가 다르다** — 다만 6호는 방전 뒤 단면(Fig. 3d)에서도
+  `[인쇄]` "does not return" 이라 적으므로 한 사이클 안에서는 두 편이 엇갈린다(탄소 · 셀이 다르다).
   → **사이클당 Ag 잔류를 재는 것이 여전히 비어 있는 자리다.**
-- ★ **인쇄된 수치도 검산해야 한다.** `[인쇄]` "maximum capacity stored by alloying
-  with Ag (approx. **0.60 mA h cm⁻²**)" 를 `[재현]` 자기 조성(5 µm · 5.7 vol% Ag)과
+- ★ **인쇄된 수치도 검산해야 한다.** Ag 합금화 최대 용량 `[인쇄]` ≈**0.60 mAh cm⁻²** 를 `[재현]` 자기 조성(5 µm · 5.7 vol% Ag)과
   Li₁₀Ag₃ 화학량론으로 재계산하면 **0.25** 다 (**≈2.4 배**; Ag 당 Li 8.3 개가 필요한데
   상평형 최대가 3.33 이다). **같은 문장의 흑연 0.28 은 `[재현]` 0.33 으로 맞는다.**
   → **이 값을 그대로 인용하면 안 된다** (7호 digest D2).
@@ -3685,7 +3687,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
 ### 새 제약 (2026-09-22, Oh 2025 — 열역학 도함수 진단이 들어오면서 붙은 것)
 
 1. ★★ **접촉 손실 → 용량 사상을 문턱형으로 적는다.** 4호(면적 10.4 % ↔ 60 %p)와 14호
-   (void 2 배 ↔ 용량 불변)가 같은 사상의 **양 끝**이다. 우리 3 항의 `θ_AM` 은 void 분율의
+   (공극률 2 배 셀 ↔ +0.9 %p 셀의 용량 유지율 86.0 ↔ 84.0 % — "similar")가 같은 사상의 **양 끝**이다. 우리 3 항의 `θ_AM` 은 void 분율의
    함수가 아니라 **퍼콜레이션의 함수**이고, 문턱 아래에서 OCV 적합은 `LAM_PE ≈ 0` 을
    보고하면서 void 성장을 **놓친다**(오독이 아니라 무감). 분리 시험을 설계할 때 **문턱
    위·아래 두 표본**이 필요하다.
@@ -4569,7 +4571,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   의존**이라 우리 율 스윕 분리 시험이 좁아졌다.
   어긋남 원장 **18 건**(1호 8 · 2호 14 · 3호 18), 그중 무거운 묶음은
   **D3·D4·D5·D6**(초록의 접촉 손실 인과 주장 ↔ 모델에 파괴 없음 · Fig. 5 의 손실 기준이
-  자기 방전곡선과 화해 안 됨 · "kinetic capacity loss" 가 세 곳에서 다른 뜻 ·
+  자기 방전곡선과 화해 안 됨 · "kinetically induced capacity loss" 가 세 곳에서 다른 뜻 ·
   Fig. 7 의 "≥90 % usable capacity" 라벨이 자기 Fig. 5d 와 모순) —
   **결론을 떠받치는 문장이 자기 그림과 충돌하는** 2호와 같은 형태다.
   Q1~Q8 채움표에 행 추가 (누적 ≈3.0/8).
@@ -4587,7 +4589,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   [[composite-cathode-percolation-utilization]] · [[assb-apparent-capacity-decomposition]]
   양쪽 갱신.
   ★★ **이 계보 첫 실험 논문이고, 한 편에서 세 칸을 깼다**:
-  **Q2(자기 실험 — 3/3 편 연속 0 이던 칸)** · **Q6(압력 — 3/3 편 `pressure` 0 회였던 칸)** ·
+  **Q2(자기 실험 — 3/3 편 연속 0 이던 칸)** · **Q6(압력 — 3/3 편 스택 압력 0 이던 칸)** ·
   **Q8(실측 사이클별 V–Q — 3호의 OCV 는 타 논문 액체 반쪽전지 GITT 였다)**.
   그리고 Q1 을 **무차원 분율 + 시간축**으로, Q5 를 **부분**으로 열었다.
   Q1~Q8 채움표에 행 추가 (**4편 누적 ≈5.5/8**). **남은 0: Q4(유일성) · Q7(dead Li).**
@@ -4609,7 +4611,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   본문 편), 본문이 Fig. 1 (c)/(d) 를 바꿔 쓰고(D2), 급락 후 값을 "<20 mAh g⁻¹" 로
   적지만 `[도표]` 실제는 **≈2**(D3), 재구성 부피가 캡션의 "all 60×40×30 µm³" 와
   **하나도 안 맞고 pristine 이 0.62 배**(D4), 재가압 후 **재감쇠(80→≈64)를 언급하지
-  않는다**(D17), 압력값이 **전부 ESI 에만** 있다(D16).
+  않는다**(D17), 압력값이 재가압 300 MPa 말고는 **ESI 에만** 있다(D16).
   그림: 크로핑 6 장 **전부 열람**. ⚠ ESI **Fig. S3** 은 캡션 줄바꿈(`Fi`/`gure S3.`)
   때문에 크로핑되지 않아 **보지 못했다** (Weka 분할 워크플로, 정확도 수치 없음).
   후속 후보: 1 순위 **Koerver 2017** (`Chem. Mater.` 29, 5574 — `assb` 1·2·3·4 호가
@@ -4685,7 +4687,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   ★★ **이 편이 계보에서 처음인 것 셋**: **무음극(anode-free)** · **산업체 논문**
   (저자 16 명 전원 삼성) · **Ah 급 파우치 셀**.
   Q1~Q8 채움표에 행 추가 (**6편 누적 ≈7.0/8**). **남은 0: Q1(양극 접촉 손실 정량) ·
-  Q4(유일성).**
+  Q4(유일성).** (⚠ Q1 은 4호가 면적 10.4 % · void vol% 로 이미 열었다 — 위 채움표 4호 행)
   최대 수확 넷:
   ① ★★★ **`LLI` 추정자의 분해능이 새 전선이 됐다** — 같은 논문 안에서 **20 mAh 셀은
   CE(99.97 %)와 유지율(92.5 %@300)이 맞고 0.6 Ah 셀은 10 배 어긋난다**
@@ -4703,7 +4705,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   음극 전위가 ≈1 → 0 V) → ASSB 인수인계 노트 §1 의 3 파라미터 창 모형은
   **3.6 V 위에서만** 성립한다.
   어긋남 원장 **14 건**(1호 8 · 2호 14 · 3호 18 · 4호 18 · 5호 20 · **6호 14**).
-  ⚠ **2–5 호보다 적고 가볍다** — *Nature Energy* 의 편집 품질이 보이고, 5호의 변종
+  ⚠ **3–5 호보다 적고(2호와 같은 14 건) 가볍다** — *Nature Energy* 의 편집 품질이 보이고, 5호의 변종
   (**인용조차 안 된 SI 가 본문을 반증**)은 **여기 없다**(모든 SI 그림이 본문에서
   인용된다). 무거운 것은 넷: **D2**(CE ↔ 유지율 10 배, 위 ①) · **D1**(초록·라벨
   ">99.8 % CE" ↔ `[도표]` **900–1000 사이클 구간 중앙값 99.21 % · 최저 97.42 %**,
@@ -4722,7 +4724,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   ★ Fig. 6g 와 SI Fig. 16 은 **PDF 텍스트층의 축 눈금 좌표로 축을 교정한 뒤** 화소를
   읽었고, 교정을 **논문 인쇄값(600 사이클 95 % · 1000 사이클 89 %)으로 검증**했다.
   후속 후보: 1 순위 **Koerver 2017** (`Chem. Mater.` 29, 5574 — `assb` 1–5 호가 모두
-  인용하고 **6호도 ref 38 로 인용**한다; Q1 의 실험 원전이고 **여섯 편이 모두 안 준
+  인용하고 **6호도 ref 38 로 인용**한다(⚠ 2 · 5호의 인용과 6호의 ref 번호(38 · 아래 23 · 46)는 그 편 요약본에 전사가 없어 미확인); Q1 의 실험 원전이고 **여섯 편이 모두 안 준
   것**이 이것 하나다), 2 순위 **inbox 의 15번** (*… Stack Pressure on Anode and
   Cathode Impedance … via Three-Electrode Measurements* — 6호가 남긴 **전극 귀속**
   공백 정조준), 3 순위 **Genovese/Louli/Weber/Hames/Dahn 2018** (`JES` 165, A3321 —
@@ -4748,7 +4750,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   **6호의 외부 검증**(삼성 논문을 학계가 다시 잰 첫 편) · **원자료 공개**
   (Oxford Research Archive).
   Q1~Q8 채움표에 행 추가 (**7편 누적 ≈7.0/8 — 칸은 안 늘었다**).
-  **남은 0: Q1(양극 접촉 손실 정량) · Q4(유일성).** Q6 은 6호 대비 **후퇴**.
+  **남은 0: Q1(양극 접촉 손실 정량) · Q4(유일성).** (⚠ Q1 은 4호가 이미 열었다 — 위 채움표 4호 행) Q6 은 6호 대비 **후퇴**.
   최대 수확 넷:
   ① ★★★ **dead Li 가 처음으로 숫자가 될 수 있게 됐다** — `[도표]` 충전 67.6 h ·
   방전 35.0 h (둘 다 30 µA cm⁻²) ⇒ `[재현]` **2.03 ↔ 1.05 mAh cm⁻², 효율 ≈52 %**,
@@ -4763,14 +4765,14 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   ③ ★★ **6호의 "Ag 는 돌아오지 않는다" 에 대한 답** — `[도표]` Fig. 6 D→E→F 와
   SI Fig. S4: 충전에 **Ag 가 층 밖으로 나가 집전체 계면의 균일막**이 되고 방전에
   **다시 층 안 불연속 군집**으로 돌아온다(`[인쇄]` "near-pristine").
-  **모순이 아니라 시간척도가 다르다** (7호 1 사이클 ↔ 6호 100 사이클).
+  **모순이 아니라 시간척도가 다르다** (7호 1 사이클 ↔ 6호 100 사이클 — ⚠ 6호는 방전 뒤 단면 Fig. 3d 에서도 "does not return" 을 인쇄하므로 한 사이클 안에서는 엇갈린다).
   ⚠ **사이클당 잔류는 여전히 아무도 안 쟀다.**
   ④ ★★ **Ag 는 임계전류를 못 올린다** — `[인쇄]` 흑연 단독과 **같은 failure point**
   (둘 다 2.0 안정 / **2.5 mA cm⁻² 단락**). ⚠ **흑연 계의 판정**이고 6호는 카본블랙
-  으로 3.2 mA cm⁻² × 1000 사이클이다 → **모집단 경계 넷**(탄소·상대극·사이클 수·
+  으로 3.2 mA cm⁻²(7호가 옮긴 값 — 6호 요약본의 0.5 C 는 3.4) × 1000 사이클이다 → **모집단 경계 넷**(탄소·상대극·사이클 수·
   제작 압력 방식)을 digest §15 에 표로 박아 두었다.
   어긋남 원장 **13 건**(1호 8 · 2호 14 · 3호 18 · 4호 18 · 5호 20 · 6호 14 · **7호 13**).
-  ★ **이 계보에서 가장 적다** — `[해석]` 1 사이클·반쪽전지라 주장 표면적이 작고,
+  ★ **이 계보에서 1호(8 건) 다음으로 적다** — `[해석]` 1 사이클·반쪽전지라 주장 표면적이 작고,
   **초록이 자기 결과보다 세게 말하지 않는다**(2–5 호의 지배 패턴이 없다).
   무거운 넷: **D2**(`[인쇄]` Ag 합금 예산 **0.60 mAh cm⁻²** ↔ `[재현]` 자기 조성으로
   **0.25**, ≈2.4 배) · **D3**(**첫 사이클 효율을 한 번도 안 적는다**) ·
@@ -4791,7 +4793,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   떨어뜨려**(`30 µA cm⁻²`→`30 mA cm⁻²`, `5 µm`→`5 mm`) 텍스트 추출값을 쓰면
   **단위를 세 자리 틀린다.**
   후속 후보: 1 순위 **Koerver 2017** (`Chem. Mater.` 29, 5574 — `assb` 1–6 호가 모두
-  인용; Q1 의 실험 원전이고 **일곱 편이 모두 안 준 것**이 이것 하나다),
+  인용(⚠ 2 · 5 · 6호의 인용과 아래 7호의 ref 44 는 그 편 요약본에 전사가 없어 미확인); Q1 의 실험 원전이고 **일곱 편이 모두 안 준 것**이 이것 하나다),
   2 순위 **Gao/…/Bruce 2022** (`Joule` 6, 636 — **7호 ref 44, 같은 그룹의 "저압에서
   작동하는 복합양극"**; 7호가 `[인쇄]` 스스로 "양극은 다루지 않았다" 고 가리킨 곳이고
   **Q1 과 Q6 을 동시에 칠 수 있다**),
@@ -4817,7 +4819,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   한 줄. ⚠ [[composite-cathode-percolation-utilization]] 은 **건드리지 않았다**
   (339 줄, 분할 대기 — 지시이기도 하고 내용상으로도 8호는 `θ` 에 아무것도 안 준다).
   Q1~Q8 채움표에 행 추가 (**8편 누적 ≈7.0/8 — 칸은 안 늘었다**).
-  **남은 0: Q1(양극 접촉 손실 정량) · Q4(유일성).**
+  **남은 0: Q1(양극 접촉 손실 정량) · Q4(유일성).** (⚠ Q1 은 4호가 이미 열었다 — 위 채움표 4호 행)
   최대 수확 넷:
   ① ★★★ **이 카드의 질문이 BMS 요구 사항으로 인쇄됐다** — `[인쇄]` §6.1
   "diagnostics capable of **distinguishing contact loss from ordinary electrochemical
@@ -5140,7 +5142,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   ① **새 칸 0 (14편 누적 ≈8.5/8 유지, Q4 0/14).** 층 셋 — Q1 비파괴 대리량 `F(dE/dP)`
      42.7 → 34.7 µJ mol⁻¹ Pa⁻¹(−18 %) · Q6 계보 최초 `E(P)`(2 구간, **비선형 2 배**) · Q8
      OCV 축 열역학 도함수 ≈28 점 × 3 셀.
-  ② ★★★ **void 2 배에 용량 불변**(86.0 ↔ 84.0 %, 역상관) — `[해석]` 접촉 손실이 문턱 아래에서
+  ② ★★★ **void 2 배에도 용량 유지율 비슷**(86.0 ↔ 84.0 %, 역상관) — `[해석]` 접촉 손실이 문턱 아래에서
      `Q_apparent` 에 안 들어간다 = OCV 적합의 **무감** 형태. 4호의 반대쪽 끝.
   ③ ★★ **Q4 성질 일곱 번째** — 역문제 없음 → 조건수 정의 자리 없음, 귀속 유일성 미검토.
      `[도표]` ΔS 곡선 평균 부호 반전(≈ −3.5 → +1.5)은 비균질만으로 안 나온다(sum rule, G8).
@@ -5266,7 +5268,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   서명)인데, 3전극이 말하는 것은 `[재현]` **양극 임피던스 동일(≈31 ↔ ≈32.5 Ω), 전부
   상대극**이다 — `[도표]` `E_CE` 가 방전 끝에 0.62 → **≈1.0 V** 로 올라 양극이 3.0 V 대신
   `[재현]` **≈3.4 V** 에서 멈춘다. 반대 방향의 짝도 같은 논문에 있다: `[인쇄]` 과리튬화로
-  기준이 **−0.2 V** → **컷오프 4.3 → 4.1 V** → 충전 용량 40 mAh g⁻¹ 감소(= `LLI` 흉내).
+  기준이 **−0.2 V** → **컷오프 4.3 → 4.1 V** → 용량 40 mAh g⁻¹ 감소(= `LLI` 흉내).
   ★★★★ **Q5 의 실제 폭** (→ **새 개념 페이지** [[assb-li-in-reference-potential-window]]):
   **① 열역학 평탄 ±10 mV 안** · **② Li-rich 이탈 `[인쇄]` −0.2 V** ·
   **③ In-rich 국소 고갈 `[인쇄]` +0.68 … +0.78 V** ⇒ **전체 폭 0.42 → 1.40 V ≈ 0.98 V.**
@@ -6744,7 +6746,7 @@ state of interfacial contact **and** material properties." 9호의 곱 축퇴 `A
   ② **원인이 이온 고립이라고 하지 않는다** — 저자의 "전자" 배정이 **자기 데이터로 시험되지 않았다**는 것까지다. 정보 깊이
   논증(`[재현]` ≈3–15 µm)은 NIST 근사 감쇠계수와 가정 공극률 위의 **방향성**이다.
   ③ **1호 모델이 틀렸다고 단정하지 않는다** — 1호의 SE 3 µm 고정·구형 무겹침이 이 복합체와 다르다. 주장은 "1호 식 (8) 은 이
-  재료계의 불활성을 **공극률 없이도** 3–15 배 과대 예측한다" 이다.
+  재료계의 불활성을 **공극률 없이도** 3–20 배 과대 예측한다" 이다.
   ④ **`θ·η` 표의 `η` 를 절대값으로 쓰지 않는다** — 분모(`Q_full` ≈196 mAh g⁻¹)가 **LIB 4.4 V** 기준이고 ASSB 컷오프는 0.6 V 가정 위에 있다.
 - ★ **2026-09-23 (23호 Koerver 2017) — 넷을 주장하지 않는다.**
   ① **23호 셀에 접촉 손실이 없었다고 하지 않는다** — "EIS 창 안의 양극 저항 증가는 `C` 가 따라가지 않아 면적 형이 아니다(전제 `C ∝ 면적` 위)"

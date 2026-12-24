@@ -342,7 +342,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 `percolat*`·`θ` 가 전부 **0 회**인 6 쪽 회의록이고 1차 측정도 재인용 수치도 0 이다.
 여기 적히는 것은 **인용 관계**뿐이다.
 
-## ★★★★ measured 라벨이 왔다 — 그리고 1호 식 (8) 이 3–15 배 과대 예측한다 (2026-09-23 추가, `assb` 22호)
+## ★★★★ measured 라벨이 왔다 — 그리고 1호 식 (8) 이 3–20 배 과대 예측한다 (2026-09-23 추가, `assb` 22호)
 
 `raw/papers/strauss2018_cathode-particle-size-inactive-fraction-assb.md` (Strauss 외 2018, *ACS Energy Lett.* 3, 992−996)
 — **1호가 이 `θ` 의 유일한 실험 대조로 인용한 ref 13** 이다.
@@ -377,7 +377,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 | NCM-L (15.6 µm) | 58.2 | −8.4 ~ −9.4 | ≈95–97 % | **31 %** | ≤44 % (C/50) |
 
 (1호 5 µm 곡선을 `[인쇄]` "steepness … similar for all particle sizes" 에 기대 p_c 차만큼 옮겨 읽음.)
-⇒ **순위는 맞고 크기는 3–15 배 어긋난다 — XRD 없이 용량만으로도 기각된다.** 1호의 "correlate well" 은
+⇒ **순위는 맞고 크기는 3–20 배(L 95–97 ÷ 31 ≈ 3 · S 23–40 ÷ 2 = 11.5–20) 어긋난다 — XRD 없이 용량만으로도 기각된다.** 1호의 "correlate well" 은
 **순위 일치**의 표현이다. ⚠ 1호 쪽 사정(SE 3 µm 고정 · 구형 무겹침 · 밀링 없음)이 이 복합체와 다르므로
 "모델이 틀렸다" 가 아니라 **"식 (8) 은 이 재료계의 불활성을 예측하지 못한다"** 까지다.
 
@@ -461,9 +461,9 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 | 80:20 (D) | 62 | **134.7** | 98 % | "contact area … limited" |
 
 - `[재현]` 1호 식 (8) `p_c(d) = 7.83 ln d + 36.67` 은 LCO 윤곽 ≈2–5 µm(`[도표]` Fig. 1b · 입도 인쇄 0)에서 **42.1–49.3 vol%** — 1호대로면 29 · 38 vol% 는 문턱 아래(`θ` ≈0)인데 이 편은 68 · 72 % 를 낸다. 이용률 40 %(1호의 `p_c` 정의 문턱)를 넘는 자리는 `[재현]` 선형 보간으로 **≈24–25 vol%**.
-- ⇒ 22호(불활성 3–15 배 과대) · 56호(42 vol% 실셀 연결)에 이은 **세 번째 같은 방향 표본** — 이번에는 **1호가 직접 인용한 원전**이다. 1호는 이 자료를 자기 `p_c` 와 대조하지 않았다.
+- ⇒ 22호(불활성 3–20 배 과대) · 56호(42 vol% 실셀 연결)에 이은 **세 번째 같은 방향 표본** — 이번에는 **1호가 직접 인용한 원전**이다. 1호는 이 자료를 자기 `p_c` 와 대조하지 않았다.
 - ⚠ 대조의 한계: (i) 이용률 ≠ `θ`(0.1 C 율 · 이온 경로 · 첫 사이클 손실 포함; 충전 0.05 C) (ii) 탈리튬 LCO 는 금속성(`[인쇄]` "changes from semiconducting to metallic character") — 1호의 전자 퍼콜레이션 가정과 전자 경로가 다를 수 있다 (iii) SE 는 입자가 아니라 기질일 수 있다(55호) (iv) 조성당 1 셀 · LCO 입도 미인쇄.
-- 이 편의 해석은 `[인쇄]` "effective electronic conductive paths between particles need to be created by the overlap of LiCoO2 particles" · 고율에서는 "a sufficient electrolyte fraction must be provided" — 전자 · 이온 두 퍼콜레이션의 **율 의존 균형**이고, 그것을 식 (1) 의 "확산 길이"(63호 D1 — h ↔ s ×60)로 정량하려 했다.
+- 이 편의 해석은 저율에서는 `[인쇄]` "good electronic percolation is necessary and a small fraction of the solid electrolyte is sufficient" · 고율에서는 "a sufficient electrolyte fraction must be provided" — 전자 · 이온 두 퍼콜레이션의 **율 의존 균형**이고, 그것을 식 (1) 의 "확산 길이"(63호 D1 — h ↔ s ×60)로 정량하려 했다.
 
 ## ★★ 1호가 ref 11 로 인용한 "5 성분" 원전 · 57호 Fig. 5d 실험 점의 원전 — 탄소가 있어 `p_c` 대조군이 아니고, 삼각형 넷은 표 1 의 비다 (2026-09-28 추가, `assb` 65호)
 
@@ -491,7 +491,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 | 01호 SE 3 µm 그대로 | 13–30 % | 100 % | 100 % |
 
 - ⇒ **저자 배정 읽기**(`f_inactive` = 전자 비연결)로는 세 점을 동시에 못 맞춘다 — 모형의 27 → 31 % 는 크기비 ×1.04–1.05 안에서 지나가는데 22호 M → L 은 ×1.88(같은 로트) — **"M ≈ L" 평탄은 함수족 밖**(`Z̄` · 폭 · `P` 꼴을 바꿔도). **상한 읽기**(이 페이지 22호 절의 `f_inactive ≥ 1 − θ^elec`)로는 모순 없는 영역이 d_SE ≥8.9–11.6 µm 이고 거기서 M 의 전자 비연결 ≤3 %p — M 의 27 % 는 거의 전부 전자 밖이어야 한다(22호 배정과 반대).
-- **01호 식 (8)(3–15 배 과대)에 이은 두 번째 모형 계열 · 같은 방향**(비연결 과대). SE 3 µm 에서 문턱(θ/P = 0.4)의 d 3 → 15 µm 이동: 01호 45 → 58 vol%(전체 부피) ↔ 68호 35 → 73 %(고상, 인쇄 `P`) — 크기 민감도 ×3. `[해석]` 01호는 AM 을 SE 와 독립으로 배치하므로(01호 digest §4.2) 그 d 의존은 이산화(복셀 접촉 거리 0.2 µm/d · 도메인/d)일 가능성이 있다 — 가설, 검증 안 함.
+- **01호 식 (8)(3–20 배 과대)에 이은 두 번째 모형 계열 · 같은 방향**(비연결 과대). SE 3 µm 에서 문턱(θ/P = 0.4)의 d 3 → 15 µm 이동: 01호 45 → 58 vol%(전체 부피) ↔ 68호 35 → 73 %(고상, 인쇄 `P`) — 크기 민감도 ×3. `[해석]` 01호는 AM 을 SE 와 독립으로 배치하므로(01호 digest §4.2) 그 d 의존은 이산화(복셀 접촉 거리 0.2 µm/d · 도메인/d)일 가능성이 있다 — 가설, 검증 안 함.
 - `[해석]` **이 페이지의 규율에 붙는 것**: (1) 합성 truth 에서 `θ₀` 를 **퍼콜레이션 해석식 하나의 출력으로 정하지 않는다**(56 · 57호 결론에 한 편 더 — 이번엔 해석식 계열) (2) **평균장 `P` 는 폭이 0** — 01호의 이봉(±20 %p)이 지워진다; 해석식을 쓰면 폭을 따로 붙인다 (3) CAM 입도 스윕을 대질하려면 **SE 입도(복합체 안 SE 영역 크기)** 가 입력이다 — 없으면 한 점 예측은 0–100 % 로 퍼진다.
 - ⚠ SOFC 식에는 **용량 칸이 없다** — `1 − P^e` 가 반응 자리(TPB · 표면)에만 들어간다. ASSB 로 옮기면 이 페이지의 곱 `Q_apparent = θ_AM · Q_material` 자리(= `ε_p`)로 가야 한다([[assb-apparent-capacity-decomposition]] 68호 절 · [[assb-lampe-contact-product-degeneracy]] 쉰한 번째 적용).
 
