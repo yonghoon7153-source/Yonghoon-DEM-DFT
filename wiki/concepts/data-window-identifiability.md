@@ -1,13 +1,15 @@
 ---
 title: 관측 창(data window)이 정하는 식별 가능성
 created: 2026-09-04
-updated: 2026-10-13
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/asheruddin2025_phantom-lam-lli-ir-hysteresis-dma.md, raw/papers/xie2008_lco-thin-film-orientation-diffusion-gitt-pitt-eis.md, raw/papers/lee2020_estimation-error-bound-limited-data-window.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/kim2019_assb-ekf-soc-estimation-weak-observability.md, raw/articles/2026-10-13-github-research-briefing.md, raw/repositories/2026-10-13-ocvfit-on-synthetic-truth.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: theoretical
 evidenceScope: multi-source-primary
 ---
@@ -28,7 +30,7 @@ DOD = Q / C              C = V_max·V_min 로 정의된 셀 용량
 **위치** 두 자유도를 가지며, 둘이 하는 일이 다르다.
 
 `[인쇄, Lee 2020 §IV-B]` "It is found that **the half-cell potential slopes
-(α and β) drive the identifiability of the electrode parameters**." — 즉 창이
+(α and β in Fig. 1) drive the identifiability of the electrode parameters**." — 즉 창이
 식별 가능성을 정하는 경로는 **창 안에 어떤 반쪽전지 국소 기울기가
 들어오는가**다. 감도행렬 `χ_ij = ∂V_oc(Q_i)/∂θ_j` 의 행은 창 안의 점들이므로,
 창을 옮기면 **행 집합이 통째로 바뀐다** — 관측을 더하는 것도, 제약을 거는
@@ -47,7 +49,8 @@ DOD = Q / C              C = V_max·V_min 로 정의된 셀 용량
 1. **폭보다 위치가 셀 수 있다.** 같은 폭 40 % 인 두 창의 실측 오차
    `[인쇄, Table IV]`: medium `[0.3,0.7]` → `x₁₀₀` 4.9 % · `C_n` 14.5 %;
    non-full `[0.1,0.5]` → `x₁₀₀` 10.0 % · `C_n` 24.1 %. 반대로 PE 는 높은 SOC
-   쪽(non-full)이 유리하다. **어느 전극이 보이는지를 창 위치가 고른다.**
+   쪽(non-full)이 유리하다 — 단 이것은 해석 막대(무제약, §IV-B)의 판정이고, 같은 Table IV 실측에서는
+   PE 도 medium 이 작다(`y₁₀₀` 0.1 ↔ 0.2 % · `C_p` 0.4 ↔ 0.9 %). **어느 전극이 보이는지를 창 위치가 고른다.**
 2. **상전이 봉우리가 문턱이다.** dV/dQ 의 `P1`(graphite 상전이,
    `[인쇄]` DOD = 0.4)·`P2`(`[인쇄]` NE 전이는 DOD ≈ 0.7 부터) 를 창이 삼키는
    순간 막대가 계단식으로 떨어진다. `[인쇄]` "data taken from regions that
@@ -80,7 +83,7 @@ DOD = Q / C              C = V_max·V_min 로 정의된 셀 용량
 
 - **같은 축, 다른 대상**: 이 페이지의 창은 반쪽전지 OCV 적합의 DOD 창(매개변수 식별)이고, 99호의 '약한 관측성' 은 LCO 평형 곡선의 평탄 창에서 **상태(SOC)** 추정이 흔들리는 것이다. `[재현]` 99호 식 (22): \|dE/dSOC\| 최소 0.072 V/SOC(SOC 0.28) · ≤0.17 V/SOC 인 창 SOC 0.195–0.399 · 고 SOC(0.4–0.99) 중앙 0.658 — Lee 2020 의 "반쪽전지 기울기가 식별 가능성을 몬다" 와 같은 축이 상태 추정에서 그대로 선다.
 - **처방은 창이다 — 미래 과제로**: `[인쇄]` "Future work will investigate approaches to improving the performance of state estimation by using a trajectory of voltage measurement over a time interval instead of a single point measurement to address weak unobservability." — 실행 0.
-- **★ 창은 분산을 줄이고 편향은 못 지운다** (`[재현]` · `[해석]`): 99호 EKF4 의 SOC 오차는 축약 모형의 출력 오차(≈−7 … −11 mV)를 평탄 기울기로 나눈 크기와 같다(800 s −0.084 ↔ −0.087 · 600 s −0.045 ↔ −0.048) — 편향이다. 단일 점 감도(분산 쪽)는 σ_SOC = σ_V/\|dE/dSOC\| = 0.44(SOC 0.28) ↔ 0.035(SOC 0.9)(`[재현·가정]` σ_V 31.6 mV = 필터 R_v 10⁻³ V²). 창(궤적)을 넓히면 분산은 줄지만, 모형 불일치는 창 안 모든 점에서 같은 쪽으로 어긋나 **편향은 남는다** — 창 축의 이득은 모형이 맞을 때만의 것이다.
+- **★ 창은 분산을 줄이고 편향은 못 지운다** (`[재현]` · `[해석]`): 99호 EKF4 의 SOC 오차는 축약 모형의 출력 오차(≈−7 … −11 mV)를 평탄 기울기로 나눈 크기와 ×0.7–1.5 안에서 맞는다(800 s −0.084 ↔ −0.087 · 600 s −0.045 ↔ −0.048 · 750 s −0.123 ↔ −0.084 · 850 s −0.046 ↔ −0.068) — 편향 쪽이다(오차 전부가 편향이라는 단정은 아니다). 단일 점 감도(분산 쪽)는 σ_SOC = σ_V/\|dE/dSOC\| = 0.44(SOC 0.28) ↔ 0.035(SOC 0.9)(`[재현·가정]` σ_V 31.6 mV = 필터 R_v 10⁻³ V²). 창(궤적)을 넓히면 분산은 줄지만, 모형 불일치는 창 안 모든 점에서 같은 쪽으로 어긋나 **편향은 남는다** — 창 축의 이득은 모형이 맞을 때만의 것이다.
 - **우리 작업과의 연결**: 근최적 폭(분산 쪽)과 모형 불일치(편향 쪽)를 따로 재야 한다는 구분의 상태 추정 표본이다(우리 수치는 `degradation-degeneracy/docs/RESULTS*.md` 정본 — 옮기지 않음).
 
 ## ★ 측정 방법별 시간 창 판 — 같은 막 · 같은 전위에서 방법마다 다른 τ 를 본다 (2026-10-03, `assb` 102호)
@@ -109,8 +112,8 @@ DOD = Q / C              C = V_max·V_min 로 정의된 셀 용량
 - **국소·불편 전제**를 그대로 물려받는다. 막대가 `5e3 %` 로 나오는 창에서는
   선형화 자체가 무의미하고, Lee 2020 도 그 창에서는 MC 검증을 하지 않았다.
 - **창은 공짜가 아니다.** 깊은 방전 창은 셀을 실제로 깊이 방전시켜야 얻어지며
-  그 자체가 열화를 만든다 (`[인쇄, Lee 2020]` PHEV 하한이 30 % SOC 로 설계되는
-  이유). 즉 이 축은 **식별 가능성 ↔ 사용 조건**의 교환이다.
+  그 자체가 열화를 만든다 (`[해석]` — `[인쇄, Lee 2020]` 은 PHEV 하한이 30 % SOC 근처로 설계된다는 사실까지이고
+  이유는 적지 않는다). 즉 이 축은 **식별 가능성 ↔ 사용 조건**의 교환이다.
 - **열화된 셀에서 다시 재야 한다.** Lee 2020 의 지도는 fresh 공칭값 한 점에서
   그려졌다. `α`·`β` 가 놓이는 자리가 열화로 이동하면 지도도 이동한다.
 - **102호 절은 액체 셀 측정 편 위의 우리 재현이다** — 시간 상수 대조는 화소 판독 · 반사 경계 유한 Warburg · L = 두께 가정 위이고, 그 편은 창 · 식별성을 다루지 않았다.

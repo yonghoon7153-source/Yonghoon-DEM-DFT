@@ -4128,3 +4128,15 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 같이 고친 것: `wiki/index.md` 의 [[degradation-degeneracy]] 줄 ('13차 게이트 리뷰 대기' → 94차 회신까지 접수 · 원장 `degradation-degeneracy/docs/08_REVIEW_RESPONSE.md` §151).
 - 고치지 않고 적어 둔 것 (쪽이 아닌 파일): `.claude/commands/gate-request.md` 의 없는 경로 `1x_CODEX_*.md` · `.claude/commands/wiki-ingest.md` 의 옛 논문 파일 이름 꼴 · `wiki/SCHEMA.md` 와 `wiki/inbox/README.md` 의 `/ingest` 표기.
 - `explored` 는 건드리지 않았다.
+
+## [2026-12-24] verify | 열화 모드 이론 · pOCV · 식별성 하한 7쪽 — raw 와 대조해 `verified` (고침 33)
+- 둘째로 끝난 묶음 (대조 343건). 대조한 것은 `sources` 의 raw 요약본 · 실측 기록 · 저장소 코드다 — 논문 PDF 와의 대조가 아니다.
+- [[birkl-ocv-degradation-diagnostic]] — 요약본 넷 · Phase 1e–1n 기록과 대조 46건, 고침 5 (컷오프 등식 시험은 이미 했다 · 임의로 움직이는 것은 pure LLI · 4분류 정의문은 Dubarry §3).
+- [[dubarry-mechanistic-mode-synthesis]] — 요약본 둘 · Phase 1e · 1h · 1m 기록과 대조 40건, 고침 8 (둘로만 들어가는 것은 LAM · LLI · LLI 가 안 보이는 것은 HE 설계 2C 용량뿐 · 정의문 §3 ↔ 기호 §3.1 · 이미 한 시험 표기).
+- [[data-window-identifiability]] — 요약본 여덟과 대조 45건, 고침 4 (양극 non-full 우위는 실측이 아니라 해석 하한 · PHEV 하한의 이유는 우리 해석 · Kim 편향 대응은 ×0.7–1.5 안).
+- [[constrained-crb-identifiability]] — 요약본 일곱 · Phase 1e · 1h · 1i · 1l 기록과 대조 42건, 고침 3 (팽창 축 · 비대각 점검은 이미 계산됨 · Kim '편향' 은 `[재현]` 이고 전부라는 단정은 아님).
+- [[pocv-nonequilibrium-mode-bias]] — 요약본 열 · 코드 · 정본 §7.10 · phantom-pocv 기록 · 설치된 PyBaMM 의 매개변수 파일과 대조 58건, 고침 9 (2 · 5 · 10 mV 근거 파일은 seed_101 · P2 결론 없이 닫힘 · 음극 OCP 는 LG M50 것이 아님 · 잔차 상관의 전압 창).
+- [[reference-electrode-halfcell-dma]] — 요약본 셋 · 본문이 부르는 다섯 편 · 원장 규약과 대조 64건, 고침 2 (적합을 없애면 사라지는 것은 목적함수의 골짜기이지 축퇴가 아니다 · 결손 절반 회수는 107호 · 114호 NCA80 만).
+- [[nullspace-coefficient-interpretation]] — 요약본 셋과 대조 48건, 고침 2 (참계수가 가장 나쁜 것은 Fig. 4b 이고 Fig. 4a 는 반대 · 3.18 은 전 구간 최대 계수).
+- 고치지 않고 적어 둔 것 (쪽 밖): `degradation-degeneracy/docs/09_22P_GAP.md` §7.10 의 '정본:' 줄이 원점 오염으로 표에서 뺀 dense 파일을 가리킨다 · `degradation-degeneracy/docs/02_CODE_AUDIT.md` 252행의 'Birkl 2017 기준' 은 정정 전 표현이다.
+- 앞 묶음에서 커밋 목록에 빠졌던 [[lean-review-backlog]] 의 고침 2건을 이 커밋에 같이 올린다. `explored` 는 건드리지 않았다.

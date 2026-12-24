@@ -2,13 +2,15 @@
 title: 기준전극 기반 half-cell 분해 DMA
 description: "In-situ reference electrode DMA: LAM from DVA feature spacing, LLI from lateral offset — no optimizer, and what it costs"
 created: 2026-09-10
-updated: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/natterer2026_re-halfcell-anode-potential-aging.md, raw/papers/buchberger2015_graphite-nmc111-aging-xrd-ca-li-loss-pgaa-impedance.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: definition
 evidenceScope: multi-source-primary
 ---
@@ -52,8 +54,8 @@ LAM_pos 는 (1)–(2) 를 양극 feature 쌍(NMC C1↔C3)에 그대로 적용한
 | **이 방법** | **관측 채널을 늘린다** (full-cell 1 → half-cell 2) | **없음 (산술)** |
 
 마지막 줄이 이 개념의 전부다. **최적화가 없으면 [[fitting-degeneracy]] 가 말하는
-"평평한 골짜기에서 추정기가 미끄러진다" 는 통로 자체가 사라진다.** 축퇴는
-목적함수의 성질인데, 목적함수가 없기 때문이다.
+"평평한 골짜기에서 추정기가 미끄러진다" 는 통로 자체가 사라진다.** 그 골짜기는
+목적함수의 지형인데, 목적함수가 없기 때문이다 (`[해석]` — 곡선이 조합을 못 가르는 것 자체는 모델의 성질이다, [[fitting-degeneracy]]).
 
 그 대신 **다른 종류의 오차로 갈아탄다** — 아래 "대가" 참조. 축퇴가 사라지는 것이
 아니라 **불확실성이 최적화 지형에서 특징점 판독으로 이동**한다.
@@ -128,7 +130,7 @@ x_ref = 0.109 (1 C — 표 I)  또는  0.084 (0.1 C ICL — 표 III, 인쇄 없�
 위 "축퇴가 사라지는 것이 아니라 불확실성이 이동한다" 의 둘째 표본. (ii) 합성 truth 의 LLI(순환 재고)와 이런 실측 LLI 를 대조할 때는 **정의(A · B · C)와 기준을 값 옆에** 적는다 — 경미 열화에서는 정의 차가 신호보다 크다.
 (iii) "LLI ≈ 용량 손실" 은 방전 끝 재고 한계 + 저장소 소진 뒤에만 선다(60 °C 셀 92–94 % · 25 °C 셀 48–49 %). ⚠ 액체 NMC111 · 한 연구실 · 조건당 두 셀 — 우리 수치(정본 artifact + `degradation-degeneracy/docs/RESULTS*.md`)와 대조하지 않았다.
 
-**규약 (2026-11-17 원장 §3-b (브)(츠))** — 실측 LLI 를 옮기거나 합성 truth LLI 와 맞댈 때 ① **정의**(A 용량 유효 · B 양극 결손 · C 재고 손실) ② **영점 · 기준**(0.1 C ICL · 율 보정 · 형성 저장소 · 방전 끝 한계 전극) ③ **CE 결손을 LLI 로 세기 전에** 구조 채널 · 회수 시험(정전위 · 저율 · 온도)으로 `η` 저장 몫을 대조한다(79 · 107 · 114호 — 결손의 절반 안팎이 회수) ④ **음극 Li 저장고 셀은 A ↔ C 가 갈린다**(89 · 90호 — 저장고 셀의 ICE · CE 는 LLI 게이지가 아니다 · (게)). 위 (ii) 를 `[해석]` 적용에서 이 규약으로 올린다.
+**규약 (2026-11-17 원장 §3-b (브)(츠))** — 실측 LLI 를 옮기거나 합성 truth LLI 와 맞댈 때 ① **정의**(A 용량 유효 · B 양극 결손 · C 재고 손실) ② **영점 · 기준**(0.1 C ICL · 율 보정 · 형성 저장소 · 방전 끝 한계 전극) ③ **CE 결손을 LLI 로 세기 전에** 구조 채널 · 회수 시험(정전위 · 저율 · 온도)으로 `η` 저장 몫을 대조한다(107호 · 114호 NCA80 — 첫 사이클 결손의 절반 안팎이 회수 · 79호는 회수 시험 없이 뒤층 SOC 저장으로 읽힌 표본) ④ **음극 Li 저장고 셀은 A ↔ C 가 갈린다**(89 · 90호 — 저장고 셀의 ICE · CE 는 LLI 게이지가 아니다 · (게)). 위 (ii) 를 `[해석]` 적용에서 이 규약으로 올린다.
 
 ## 관련
 - [[fitting-degeneracy]]

@@ -2,13 +2,15 @@
 title: Nullspace 관점의 계수 해석 (Schaeffer 2024)
 description: "The data leaves a whole subspace of the coefficient vector free; only regularization picks a point in it — so coefficient shape and magnitude are not readable as physics"
 created: 2026-09-03
-updated: 2026-09-03
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research, methodology]
 sources: [raw/papers/schaeffer2024_nullspace-regularization-interpretation.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/rhyu2025_systematic-feature-design-formation.md]
 confidence: high
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: theoretical
 evidenceScope: multi-source-primary
 ---
@@ -75,8 +77,8 @@ unit vectors which can be difficult to visualize (and interpret)"). 우리는
    구간 **상수 0.001** 인데 PLS 계수는 `[도표]` **3.2 V 위에서 ≈ 0 으로 붕괴**
    한다. nullspace 보정하면 `[도표]` **≈ 0.0009 로 되돌아온다.** 즉 "계수가
    작다 ⇒ 그 구간은 중요하지 않다" 가 **직접 반증**된다.
-3. **학습 오차가 낮은 계수가 참에 가깝다고 읽지 말라** — 같은 그림의 범례
-   `[도표]`: PLS 0.108 % < PLS+v_γ 0.118 % < **참계수 β\* 0.127 %**.
+3. **학습 오차가 낮은 계수가 참에 가깝다고 읽지 말라** — Fig. 4b (z-scored) 의 범례
+   (원 스케일 Fig. 4a 에서는 반대로 참계수의 오차가 가장 낮다) `[도표]`: PLS 0.108 % < PLS+v_γ 0.118 % < **참계수 β\* 0.127 %**.
    참계수가 **가장 나쁘다.**
 
 그리고 원전이 **금지하지 않는** 것도 적는다: "해석하지 말라" 가 아니다.
@@ -118,7 +120,7 @@ whether 𝐲 was constructed from constant or parabolic coefficients.**"
 원전 공개 데이터로 직접 계산 (정본은 원전 저장소이며 이 값들은 원문에 인쇄돼
 있지 않다): fused lasso 계수 노름의 **36.5 %** 가 `𝒩(X)` 안에 있고, 그 성분을
 지워도 학습 예측 차이는 **1.3e−15**(기계 정밀도)다. 점별로는 계수가 **2.09**
-만큼 움직여도 예측이 변하지 않는다 (그 지점 최대 계수 3.18 — 크기의 2/3).
+만큼 움직여도 예측이 변하지 않는다 (계수 전체의 최대 크기 3.18 의 2/3).
 그 자유도는 **3.0–3.3 V 에 집중**되는데, 원전이 상전이 물리로 가장 조밀하게
 해석한 구간이 바로 거기다. 상세는 raw digest §12.
 

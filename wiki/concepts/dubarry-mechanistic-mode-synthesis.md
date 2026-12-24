@@ -2,13 +2,15 @@
 title: Dubarry 정방향 모드 합성 모델 (2012) — α·β 창 좌표계의 출처
 description: "(LR, OFS) 창 파라미터화와 li/de 4분류 LAM 분류법의 출처는 Birkl 2017 이 아니라 여기다 — 우리 코드 주석의 인용 판정"
 created: 2026-09-03
-updated: 2026-09-03
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: historical
 evidenceScope: multi-source-primary
 ---
@@ -35,7 +37,7 @@ full-cell 곡선·IC·DV·ps-OCV 를 합성한다. 저자들은 이것을 "backw
 
 > SOC_NE = (100% − SOC_NE)·LR_ini + OFS_ini
 
-모드는 이 둘로만 들어간다 (LAM·LLI 는 전극 곡선 자체를 바꾸지 않는다):
+LAM·LLI 는 이 둘로만 들어간다 (전극 곡선 자체를 바꾸지 않는다 — ORI·FRD·FPP 는 예외로 반쪽셀 층에 들어간다):
 
 > LR = LR_ini · (100% − %LAM_deNE − %LAM_liNE)/(100% − %LAM_dePE − %LAM_liPE)  … (5)
 >
@@ -50,7 +52,7 @@ Fig. 6/7 은 모드별 창 변화를 그린다 — **LLI = NE 창의 순수 평�
 
 이 페이지가 존재하는 첫째 이유. `degradation-degeneracy/docs/02_CODE_AUDIT.md:84`
 와 `docs/04_PROMPTS.md:329` 가 `LLI = (1−α_PE) + (β_PE − β_NE)` 에
-**"Birkl 2017 부호 규약"** 주석을 단다.
+**"Birkl 2017 부호 규약"** 주석을 달고 있었다 (2026-09-03 흡수 시점 — 같은 날 두 문서의 주석을 정정했다).
 [[birkl-ocv-degradation-diagnostic]] 흡수에서 **Birkl 본문에 α·β 도 그 식도
 없음**이 확인됐고, 후보로 지목된 것이 Birkl 참고문헌 [19] 인 이 논문이다.
 전문 대조는 raw digest §10.
@@ -67,7 +69,7 @@ Fig. 6/7 은 모드별 창 변화를 그린다 — **LLI = NE 창의 순수 평�
    `LR/LR_ini`. **같은 식이다.**
 3. **LLI 가 offset 에 들어간다는 구조** — 식 (8') 의 `+%LLI_ch`, Fig. 7 의 평행이동.
 4. **`LAM_liPE`/`LAM_dePE`/`LAM_liNE`/`LAM_deNE` 4분류와 명명 규칙** —
-   §3.1 이 정의문의 출처("li" for lithiated, "de" for delithiated, 전극은
+   §3 이 정의문, §3.1 이 기호 규약의 출처("li" for lithiated, "de" for delithiated, 전극은
    아래첨자). **Birkl 의 4종 구분은 여기서 왔다** (Birkl 이 [19] 로 인용).
 
 **여기도 아닌 것** (판정 b 에 해당):
@@ -98,7 +100,8 @@ legacy 문서 쪽이 어긋난 것이다.
 | PE 창 | 축으로 고정 | 컷오프 등식으로 구속 | **자유** |
 
 `[해석]` 우리가 관측하는 degeneracy 의 일부가 **원전들에 없는 자유도**에서
-온다는 가설이 이 표로 선명해진다 (2 → 3 → 4). 미실측.
+온다는 가설이 이 표로 선명해진다 (2 → 3 → 4). 흡수 시점 미실측 — 컷오프 등식으로 자유도를 줄여 보는 시험은
+2026-09-03–04 Phase 1e·1h 가 했고 축퇴는 안 풀렸다 (정본 `mode-observability/docs/PHASE1E_NOTES.md`·`PHASE1H_NOTES.md`).
 
 ## ★ 축퇴가 이미 2012년 식 안에 있다
 
@@ -146,7 +149,7 @@ any ambiguity**" 도 있다. 4종 LAM 끼리로 한정하면 참에 가깝고 LL
 
 `identifiab` **0** · `degenerat` **0** · `non-unique` **0** · `ill-posed` **0** ·
 `collinear` **0** · `confidence` **0** · `inverse` **0** · `fitted`/`best fit` **0**.
-`uniqu` 7회는 **전부 "unique/novel technique"** 의 자화자찬 어휘이며 수학적
+`uniqu` 7회는 **전부 "독창적인/특이한"** 의 뜻(주로 "unique/novel technique" 자화자찬)이며 수학적
 유일성 주장이 아니다. 축퇴는 `ambigu` **3회**에만 살고, 전부 정성적이다.
 `fitting` 2회는 **타 연구 비판 맥락**이다 (자기 방법에 fitting 이 없다).
 
@@ -168,18 +171,19 @@ any ambiguity**" 도 있다. 4종 LAM 끼리로 한정하면 참에 가깝고 LL
 ## 이 위키에서의 적용
 
 - **용어 계보의 정본**: `LAM_*,li`/`LAM_*,de` 4분류의 출처는
-  **Birkl 2017 이 아니라 이 논문 §3.1** 이다. [[birkl-ocv-degradation-diagnostic]]
+  **Birkl 2017 이 아니라 이 논문 §3 · §3.1** 이다. [[birkl-ocv-degradation-diagnostic]]
   의 해당 서술을 이 페이지로 넘긴다.
 - **IC peak 의 물리 귀속 주의** `[해석]`: 이 논문에서 IC 5개 peak 은 **전부
   graphite(NE) staging** 에 귀속되고 LFP 는 전압 좌표만 제공한다. 이는
   [[pvs-sev-degradation-mode-features]] 의 PVS 귀속(peak2 = PE)과 **화학종이
   달라서** 직접 충돌하지는 않지만, **LFP‖graphite 에서는 IC peak 의 PE 귀속이
   성립하지 않는다.** 두 진술을 같은 근거로 나란히 인용하면 안 된다.
-- **가져올 수 있는 실험 3개** (미실행):
+- **가져올 수 있는 실험 3개** (흡수 시점 미실행 — 1 은 곡선 대조까지 2026-09-04 에 했다):
   1. **해석적 축퇴 방향의 직접 시험** — `{LAM_liNE=x}` vs `{LAM_deNE=x, LLI=LR·x}`
-     쌍을 격자에 심고 fitting 이 가르는지 본다.
-  2. **설계(LR) 축.** 같은 %LLI 가 HP 설계에서는 즉시, HE 설계에서는 **13% 까지
-     용량에 전혀 나타나지 않는다** (Fig. 11). 단일 LR 격자는 이 비관측성 축을
+     쌍을 격자에 심고 fitting 이 가르는지 본다. → Phase 1m: 구조는 맞고 계수는 `LR` 이 아니라 재료가
+     제거되는 프레임의 음극 화학량론이 정한다 (정본 `mode-observability/docs/PHASE1M_NOTES.md`).
+  2. **설계(LR) 축.** 2C 방전에서 같은 %LLI 가 HP 설계에서는 즉시, HE 설계에서는 **13% 까지
+     용량에 전혀 나타나지 않는다** (Fig. 11 — C/25 용량은 처음부터 직선으로 준다). 단일 LR 격자는 이 비관측성 축을
      못 잰다.
   3. **LAM ↔ ORI/FRD 오염.** LAM 이 전극 실효 rate 를 올린다 (식 6,7). C-rate 를
      올린 프로토콜을 쓰면 이 오염이 들어온다.

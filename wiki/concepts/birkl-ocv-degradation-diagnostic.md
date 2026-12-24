@@ -2,13 +2,15 @@
 title: Birkl OCV 열화 진단 알고리즘 (2017)
 description: "3-parameter OCV fitting for LLI/LAM_PE/LAM_NE: cut-off constraints, the li/de degeneracy the authors themselves state, its lineage from Dubarry 2012, and how it differs from our window model"
 created: 2026-09-03
-updated: 2026-10-02
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/birkl2017_degradation-diagnostics-ocv.md, raw/papers/dubarry2012_synthesize-degradation-modes.md, raw/papers/marongiu2016_lfp-onboard-capacity-halfcell.md, raw/papers/oney2025_dead-slow-overworked-graphite-operando-microxrd.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: definition
 evidenceScope: multi-source-primary
 ---
@@ -83,7 +85,7 @@ degradation modes". 그러나 그 근거는 **같은 모델로 만든 무노이�
 | α·β **창 파라미터화** (scaling + offset) | **Dubarry 2012** — `LR`(폭)·`OFS`(왼쪽 끝), 식 (2')(3), Fig. 4 의 치수선. **Birkl 본문에는 없다** |
 | LAM ↔ scaling 관계 | **Dubarry 2012** 식 (5) — 우리 `α_NE/α_PE = (1−LAM_NE)/(1−LAM_PE)` 와 **동일** |
 | LLI ↔ offset 관계 | **Dubarry 2012** 식 (8') |
-| `LAM_liPE/dePE/liNE/deNE` **4분류와 명명 규칙** | **Dubarry 2012 §3.1** 이 정의문의 출처. Birkl 은 이것을 물려받아 [19] 로 인용한다 |
+| `LAM_liPE/dePE/liNE/deNE` **4분류와 명명 규칙** | **Dubarry 2012 §3**(정의문)·**§3.1**(기호 규약)이 출처. Birkl 은 이것을 물려받아 [19] 로 인용한다 |
 | `[LLI, LAM_PE, LAM_NE]` **3-파라미터 역문제** + 컷오프 등식 소거 | **Birkl 2017** (이 페이지) — 이쪽이 고유 기여다 |
 
 `[해석]` 즉 **Birkl 의 기여는 좌표계가 아니라 "그 좌표계를 3개로 줄여 역문제로
@@ -122,7 +124,7 @@ full-cell OCV 에 fitting" 이라 적으며 인용한 문헌이 이것이고, �
 
 - **용어의 정본** (2026-09-03 정정): `LAM_*,li` / `LAM_*,de` 구분을 이 논문 §2.1
   이 쓰는 것은 맞으나, **정의문의 출처는 이 논문이 아니라
-  [[dubarry-mechanistic-mode-synthesis]] §3.1** 이다 (Birkl 이 [19] 로 인용).
+  [[dubarry-mechanistic-mode-synthesis]] §3 · §3.1** 이다 (Birkl 이 [19] 로 인용).
   우리 격자의 `lam_pe_type`/`lam_ne_type ∈ {de, li}` 는 **의미가 정확히 일치**
   한다 (`src/modes.py` 는 `de` 일 때만 잔여 전극 초기농도를 `c/(1-lam)` 로
   되올린다 = 죽은 물질은 비어 있었다).
@@ -130,7 +132,8 @@ full-cell OCV 에 fitting" 이라 적으며 인용한 문헌이 이것이고, �
   - "OCV fitting 이 LAM 의 리튬화/탈리튬화를 가른다" → 원문이 불가능하다고 적음
   - "OCV fitting 의 LLI 는 SEI 등 기생반응 손실이다" → total LLI 다
   - "이 방법은 유일해를 준다" → 근거는 무노이즈 3점
-- **가져올 수 있는 실험 두 개** (미실행, [[mode-observability]] 급 비용):
+- **가져올 수 있는 실험 두 개** (흡수 시점 미실행, [[mode-observability]] 급 비용 — 1 은 2026-09-03–04 Phase 1e·1h 가
+  쟀고 축퇴는 안 풀렸다, 정본 `mode-observability/docs/PHASE1E_NOTES.md`·`PHASE1H_NOTES.md` · 2 는 미실행):
   1. **컷오프 등식 (11)(12) 을 제약으로 추가**했을 때 degeneracy 가 줄어드는가.
      목적함수에 항을 더하는 대신 **제약으로 자유도를 줄이는** 접근이며, dQ/dV
      항 추가가 실패한 전례가 있는 우리에게 값싼 대안이다.
@@ -150,7 +153,7 @@ full-cell OCV 에 fitting" 이라 적으며 인용한 문헌이 이것이고, �
   - 현행 `src/fitting.py:23` 의 `κ·(β_NE − β_PE)` 는 **offset 부호가 Dubarry 와
     일치**한다 — 어긋난 것은 legacy 문서 쪽이다.
   - 이번 세션도 해당 문서를 **읽기만 했고 고치지 않았다** (RUN_SCOPE 밖이지만
-    미변경).
+    미변경) → 같은 날 바로 뒤 커밋이 두 문서의 주석을 정정했다.
 
 ## ★ 그 3-파라미터 좌표가 **정확히 무엇의 몫공간인지** 확인됐다 (2026-09-03 추가)
 
@@ -184,8 +187,8 @@ n₂ = ( +1 , −1 , +1 ,  0 ,  0 )     ← "The same holds true for … LAM_PE"
 
 `[해석]` **인용할 때의 함의**: 이 알고리즘의 출력 세 값은 "세 개의 물리량" 이
 아니라 **동치류의 대표원**이다. 하위 귀속(li/de)을 주장하는 후속 인용은 물론,
-"LLI 가 몇 % 였다" 를 절대량으로 읽는 인용도 `n₁`·`n₂` 위에서 임의로 이동
-가능한 값을 인용하는 것이 된다.
+"pure LLI 가 몇 % 였다" 로 읽는 인용도 `n₁`·`n₂` 위에서 임의로 이동
+가능한 값을 인용하는 것이 된다 (출력 LLI = total-LLI 자체는 그 위에서 불변).
 
 ## ★ li/de 몫을 **OCV 밖 관측으로** 잰 실셀 값 (2026-10-02 추가 — Oney 2025)
 

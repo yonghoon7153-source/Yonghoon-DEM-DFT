@@ -1,13 +1,15 @@
 ---
 title: 제약 Cramér–Rao 하한으로 재는 식별 가능성
 created: 2026-09-04
-updated: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/kazemi2019_thin-film-assb-model-accuracy-improvement.md, raw/papers/danilov2011_thin-film-assb-model-weak-electrolyte-parameter-fit.md, raw/papers/mohtat2019_electrode-soh-estimability-expansion.md, raw/papers/lin2024_ocv-degradation-mode-identifiability.md, raw/papers/lee2020_estimation-error-bound-limited-data-window.md, raw/papers/oh2025_maxwell-protocol-nondestructive-assb-health.md, raw/papers/kim2019_assb-ekf-soc-estimation-weak-observability.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: theoretical
 evidenceScope: multi-source-primary
 ---
@@ -86,7 +88,7 @@ DW-deep·σ = 10 mV·95 %): `V_max` 등식 하나를 걸면 `y₁₀₀` 2.5 →
 | 조작 | 무엇을 바꾸나 | 예 | 우리 실측 |
 |---|---|---|---|
 | **제약 추가** | `𝒪` 를 좁힌다. 정보는 안 늘고 **모르는 방향이 준다**. 대신 제약이 참값에서 성립해야 하고, 안 성립하면 **모델 오차**가 된다 | 컷오프 전압 등식 (Birkl 2017, Mohtat 2019 식 (P)) | Phase 1e/1h — 우리 자료에서는 **손해**. 등식이 참값에서 127 mV/54 mV 폭으로 깨지고, σ_min 은 3~6 % 오를 뿐 (정본: `mode-observability/results/phase1e/`, `.../phase1h/`) |
-| **관측 추가** | `S` 에 **행을 더한다**. 새 행이 기존 행과 선형독립이면 정보가 실제로 는다 | 셀 팽창 `Δt_c` (Mohtat 2019); ★ **ASSB 실험 표본 (2026-09-22)**: OCV 의 두 편미분 `−F(∂E/∂T)_P`·`F(∂E/∂P)_T` (Oh 2025 — [[assb-maxwell-ocv-derivative-channels]]) | **미측정** — 우리가 아직 안 해 본 축. `[해석]` Oh 2025 의 두 행에 대해 손으로 적은 부호: 균일 `LAM_PE`·완전 고립 접촉 손실은 **ΔS 행 = 0**(아핀 → intensive 량 불변), void 는 **`dE/dP` 행 ≠ 0** — Mohtat 의 "LFP 팽창 행 = 0" 과 같은 종류의 판정 |
+| **관측 추가** | `S` 에 **행을 더한다**. 새 행이 기존 행과 선형독립이면 정보가 실제로 는다 | 셀 팽창 `Δt_c` (Mohtat 2019); ★ **ASSB 실험 표본 (2026-09-22)**: OCV 의 두 편미분 `−F(∂E/∂T)_P`·`F(∂E/∂P)_T` (Oh 2025 — [[assb-maxwell-ocv-derivative-channels]]) | **팽창 축은 2026-09-04 Phase 1l 이 합성으로 쟀다** (정본 `mode-observability/docs/PHASE1L_NOTES.md`) — ASSB 의 두 행은 **미측정**. `[해석]` Oh 2025 의 두 행에 대해 손으로 적은 부호: 균일 `LAM_PE`·완전 고립 접촉 손실은 **ΔS 행 = 0**(아핀 → intensive 량 불변), void 는 **`dE/dP` 행 ≠ 0** — Mohtat 의 "LFP 팽창 행 = 0" 과 같은 종류의 판정 |
 | **창 이동** | `S` 의 **행을 갈아 끼운다**. 개수가 같아도 다른 정보 | 데이터 창 `DW = [Q_s, Q_e]` (Lee 2020) | **미측정** — 상세는 [[data-window-identifiability]] |
 
 **관측 추가가 이득이 되는 조건은 기계적으로 검사할 수 있다** (Mohtat 식 39):
@@ -122,11 +124,12 @@ DW-deep·σ = 10 mV·95 %): `V_max` 등식 하나를 걸면 `y₁₀₀` 2.5 →
 - **채택**: 제약 gradient 의 nullspace 사영(`𝒪`)은 우리 Phase 1e 의 각도
   대조와 같은 대상을 다른 좌표에서 본 것이다. 두 표기를 대사표로 붙여 두면
   이 계보와 직접 비교가 된다.
-- **점검 (미실행)**: `Σ` 를 LLI/LAM 사상(Mohtat 식 16·20)으로 전파한
+- **점검 (이 전파식 그대로는 미실행 — 2026-09-04 Phase 1i 가 모드를 직접 파라미터로 둔 우리 좌표에서 비대각까지 냈다,
+  정본 `mode-observability/docs/PHASE1I_NOTES.md`)**: `Σ` 를 LLI/LAM 사상(Mohtat 식 16·20)으로 전파한
   `σ(LLI)`·`σ(LAM_pe)`·`σ(LAM_ne)`. **`LLI` 는 비대각 성분을 요구**하므로 이
   계산 하나가 "대각선만 보고하는 관습" 을 정면으로 깬다.
 - **ASSB 원형 모형에 돌린 첫 국소 FIM (2026-10-02, `assb` 91호)**: Danilov 2011 박막 모형(`raw/papers/danilov2011_thin-film-assb-model-weak-electrolyte-parameter-fit.md`)의 적합 일곱을 우리 재풀이 모형 위에서 — 여섯 율 방전 · σ_V 1 mV 가정 · ln 매개변수 — 조건수 **9.5×10⁵** · 전해질 넷 \|ρ\| ≥ 0.98. **제약 없는 국소 CRB**(이 페이지의 제약판 아님 · 한 점 · 우리 모형 꼴)이고 저자 분석이 아니다 — "추정 논문이 대각 · 비대각 어느 쪽도 보고하지 않을 때 원전 수치로 비대각을 세울 수 있다" 의 ASSB 표본.
-- **ASSB 상태 추정 편의 '약한 관측성' 에 붙인 단일 점 감도 (2026-10-03, `assb` 99호)**: Kim 2019(`raw/papers/kim2019_assb-ekf-soc-estimation-weak-observability.md`)는 관측성을 계산하지 않았다(OCV 평탄 논증 + 합성 EKF 한 번). 우리가 붙인 것은 이 기계의 가장 작은 조각 — 측정 점 하나의 Fisher 정보 (∂V/∂SOC)²/σ_V² — 이다: `[재현·가정]` σ_V 31.6 mV(필터 R_v 10⁻³ V²)면 σ_SOC 0.44(SOC 0.28 · \|dE/dSOC\| 0.072 V) ↔ 0.035(SOC 0.9 · 0.895 V). 그리고 그 편의 '9 %' 는 이 하한(분산)이 아니라 **편향**(모형 불일치 ≈−7 … −11 mV ÷ 기울기)이었다 — 한계 2(불편 추정 전제)의 실례: CRB 는 모형이 틀린 추정기의 오차를 설명하지 않는다. 매개변수가 아니라 상태 대상이라 이 페이지의 제약판은 적용하지 않았다.
+- **ASSB 상태 추정 편의 '약한 관측성' 에 붙인 단일 점 감도 (2026-10-03, `assb` 99호)**: Kim 2019(`raw/papers/kim2019_assb-ekf-soc-estimation-weak-observability.md`)는 관측성을 계산하지 않았다(OCV 평탄 논증 + 합성 EKF 한 번). 우리가 붙인 것은 이 기계의 가장 작은 조각 — 측정 점 하나의 Fisher 정보 (∂V/∂SOC)²/σ_V² — 이다: `[재현·가정]` σ_V 31.6 mV(필터 R_v 10⁻³ V²)면 σ_SOC 0.44(SOC 0.28 · \|dE/dSOC\| 0.072 V) ↔ 0.035(SOC 0.9 · 0.895 V). 그리고 그 편의 '9 %' 는 이 하한(분산)이 아니라 **편향** 쪽(모형 불일치 ≈−7 … −11 mV ÷ 기울기 — `[재현]` 준정적 사상이 ×0.7–1.5 안에 맞는 것까지, 전부라는 단정은 아니다)이었다 — 한계 2(불편 추정 전제)의 실례: CRB 는 모형이 틀린 추정기의 오차를 설명하지 않는다. 매개변수가 아니라 상태 대상이라 이 페이지의 제약판은 적용하지 않았다.
 - **같은 자료 두 표 — 91호 국소 CRB 의 경계 실례 (2026-11-17, `assb` 115호)**: 같은 DNN 곡선을 다른 모형 구조(D(x) · 음극 BV 추가)로 맞춘 2019 표(`raw/papers/kazemi2019_thin-film-assb-model-accuracy-improvement.md`)는 91호 표와 전해질이 δ ×0.22 · D_Li⁺ ×6.7 · D_n⁻ ×0.012 · k_r ×1 — ln 좌표 이동 (−1.50 · +1.90 · −4.44 · 0) 이 91호 국소 CRB 의 가장 약한 방향(δ +0.41 · D_Li⁺ −0.74 · D_n⁻ −0.36 · k_r −0.40)과 cos ≈ −0.08 이다(`[재현]`) — **골짜기를 따라 움직인 것이 아니라 모형이 바뀐 것**으로 읽힌다(`[해석]`). 국소 CRB 는 '같은 모형 안' 의 폭만 말한다는 경계의 실례 — 모형 구조 선택이 값에 주는 폭은 이 틀 밖이다.
 - **주의**: 우리 연구 수치의 정본은 artifact + `degradation-degeneracy/docs/`
   이며, 이 페이지의 수치 언급은 참조다.

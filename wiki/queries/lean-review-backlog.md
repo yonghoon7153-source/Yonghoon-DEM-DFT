@@ -2,13 +2,15 @@
 title: Lean Review Backlog (실행 보류 중인 중복 정리)
 description: "Duplication candidates found by the lean ladder, deferred because refactoring changes source_digest during an open gate-review round"
 created: 2026-08-11
-updated: 2026-08-20
+updated: 2026-12-24
 type: query
 tags: [design, tooling, gate-review]
 sources: [raw/repositories/2026-08-11-agent-harness-repos.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 model: claude-opus-5
 effort: medium
 claimType: prescriptive
@@ -18,8 +20,8 @@ evidenceScope: single-source
 # Lean Review Backlog
 
 `/lean-review` ([[agent-harness-patterns]]) 를 처음 돌려 나온 실제 후보와, **왜
-지금 실행하지 않는지**. ponytail 의 `/ponytail-debt`(미룬 것을 원장으로 모아
-영구 부채가 되지 않게)에 해당하는 자리다.
+지금 실행하지 않는지**. ponytail 의 `/ponytail-debt`(미뤄둔 것을
+원장으로 수집)에 해당하는 자리다 — 영구 부채가 되지 않게.
 
 ## 왜 보류인가
 
@@ -36,9 +38,9 @@ fail-closed 로 무효화된다 ([[provenance-fail-closed-verification]] 원칙 
 
 ## 후보 1 — env 결정축 비교가 3곳에 중복 (사다리 2: 이미 있나)
 
-- `src/baseline.py:172-173` (완방 캐시 hit 판정)
-- `src/halfcell.py:282-283` (half-cell 캐시 hit 판정)
-- `src/halfcell.py:386-387` (`validate_halfcell_cache` 의 `runtime_identity`)
+- `src/baseline.py:172-173` (완방 캐시 hit 판정 · 2026-12-24 에는 187-188)
+- `src/halfcell.py:282-283` (half-cell 캐시 hit 판정 · 2026-12-24 에는 372-373)
+- `src/halfcell.py:386-387` (`validate_halfcell_cache` 의 `runtime_identity` · 2026-12-24 에는 476-477)
 
 세 곳 모두 같은 일을 한다: `env_fingerprint()` 를 결정축(`_ENV_KEYS`)으로 좁혀
 저장본과 비교하고, 다른 키 목록을 만든다. 게다가 `_ENV_KEYS` 는 물리 모듈인
