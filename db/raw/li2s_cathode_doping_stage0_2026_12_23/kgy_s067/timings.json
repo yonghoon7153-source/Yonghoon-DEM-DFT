@@ -1,0 +1,56 @@
+{
+ "uma": {
+  "tasks": 155,
+  "wall_s_sum": 308.0,
+  "slowest": [
+   [
+    "phase:mp-583072",
+    22.628
+   ],
+   [
+    "phase:mp-1977409",
+    15.618
+   ],
+   [
+    "phase:mp-558964",
+    13.136
+   ],
+   [
+    "phase:mp-561370",
+    13.052
+   ],
+   [
+    "phase:mp-83",
+    11.744
+   ],
+   [
+    "phase:mp-556269",
+    11.525
+   ],
+   [
+    "phase:mp-555915",
+    10.923
+   ],
+   [
+    "phase:mp-570481",
+    6.972
+   ],
+   [
+    "phase:mp-557869",
+    5.912
+   ],
+   [
+    "phase:mp-684898",
+    5.752
+   ]
+  ]
+ },
+ "jobs": [],
+ "dft_used_s": 0,
+ "gpu": {
+  "mem_used_MiB_max": 7607,
+  "samples": 7,
+  "failed_samples": 0,
+  "failed_states": []
+ }
+}

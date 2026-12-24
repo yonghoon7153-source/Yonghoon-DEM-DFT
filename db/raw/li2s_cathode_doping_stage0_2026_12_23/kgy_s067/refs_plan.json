@@ -1,0 +1,2735 @@
+{
+ "schema": "li2s_s06_plan/v1",
+ "mode": "S06",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "sources": {
+  "S0": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_16/kgy_s0",
+   "c0017f8d23001b7bdf20ab984f72d256a325bae444caacf7c47433382b458dfa"
+  ],
+  "S04": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04",
+   "bf2619c5aefa4bc6cbf4da2da54ae6be59b8bc457a2194d4200d0878d6e0bcaf"
+  ],
+  "S05": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05",
+   "696d351db8179af3f27b91138d08219c856de568107f11ff132cb901c3a35d1c"
+  ],
+  "MP": [
+   "db/raw/li2s_cathode_doping_stage0_2026_12_15/gabia",
+   "16b56cc306abaff58a6ffe347a2f1a112600b3894c57a00f00e358b185a495f9"
+  ]
+ },
+ "li2s_dft": {
+  "source": "db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out",
+  "sha256": "0bcb294b19b23c240c1b1a881277cee52d50d843493ac92b0b20388a1ff1f18e"
+ },
+ "uma": {
+  "fmax_eV_A": "0.05",
+  "steps": 1500,
+  "cell_filter": "FrechetCellFilter (상) · 역방향 · 호스트는 단일점"
+ },
+ "tasks": [
+  {
+   "task": "rev:99ce52575b57",
+   "kind": "reverse",
+   "geometry_hash": "99ce52575b579a5ac969fe52bf1ff2a446080215667865a85a8a3d6f9448169c",
+   "roles": [
+    "E4_Se"
+   ],
+   "nat": 81
+  },
+  {
+   "task": "rev:6f76c6583e8f",
+   "kind": "reverse",
+   "geometry_hash": "6f76c6583e8fcfa9fe922324d4f5ac0d4904ac90919c03c993c21c63cb69d48b",
+   "roles": [
+    "E4_CuI",
+    "NEB_CuI_initial"
+   ],
+   "nat": 80
+  },
+  {
+   "task": "rev:960559d3b58a",
+   "kind": "reverse",
+   "geometry_hash": "960559d3b58a1c075e6dcd8413ec6b64384a505c30db0fbcaed8752614ff2880",
+   "roles": [
+    "E4_Zr8c",
+    "NEB_Zr_initial"
+   ],
+   "nat": 78
+  },
+  {
+   "task": "rev:60b99079740b",
+   "kind": "reverse",
+   "geometry_hash": "60b99079740b40d5e7f5f2ed0a3b1043d9edc645d6d6e836a3fe3f060df3cd06",
+   "roles": [
+    "E4_Zr4b"
+   ],
+   "nat": 78
+  },
+  {
+   "task": "rev:bf04b771cd2e",
+   "kind": "reverse",
+   "geometry_hash": "bf04b771cd2ece59339fa2737499f8e514af1c172872d100d8826b6a66449bbe",
+   "roles": [
+    "NEB_Zr_final"
+   ],
+   "nat": 78
+  },
+  {
+   "task": "rev:6744d70c7530",
+   "kind": "reverse",
+   "geometry_hash": "6744d70c7530d7016ea695848508f7322df0b39298ad1ebccbec93cb5d670a4c",
+   "roles": [
+    "NEB_CuI_final"
+   ],
+   "nat": 80
+  },
+  {
+   "task": "host:Li2S",
+   "kind": "host",
+   "nat": 3
+  },
+  {
+   "task": "phase:mp-1024087",
+   "kind": "phase",
+   "nat": 191,
+   "formula": "Zr63S128",
+   "n_fu": 1,
+   "file_sha256": "93a11dace40214ea0238fc4f33b31d665415b599cad7fe86d594e71db6e3f25c"
+  },
+  {
+   "task": "phase:mp-1096929",
+   "kind": "phase",
+   "nat": 191,
+   "formula": "Zr64S127",
+   "n_fu": 1,
+   "file_sha256": "c9655fffd5a05885590d1b878e4d5df2bdb9c56c063f23d20cbb031011f947cf"
+  },
+  {
+   "task": "phase:mp-581212",
+   "kind": "phase",
+   "nat": 144,
+   "formula": "Cu2S",
+   "n_fu": 48,
+   "file_sha256": "2e4f81478ac6b56ce9e4d8a586674c3558fea43a417ed96874a3ec7ebcef75fe"
+  },
+  {
+   "task": "phase:mp-583072",
+   "kind": "phase",
+   "nat": 104,
+   "formula": "S",
+   "n_fu": 104,
+   "file_sha256": "a1eac32e38f442ea37b23e7db2bcb138610e814f245f1089b2e3e6cd2c2984de"
+  },
+  {
+   "task": "phase:mp-561370",
+   "kind": "phase",
+   "nat": 88,
+   "formula": "S",
+   "n_fu": 88,
+   "file_sha256": "818348348a3eff750f472e72063fdf0b0c0037f087542f12224b51d2ca3cf35d"
+  },
+  {
+   "task": "phase:mp-1196831",
+   "kind": "phase",
+   "nat": 80,
+   "formula": "S",
+   "n_fu": 80,
+   "file_sha256": "648615882191ce236af9f3db8d44d67e8c6b57d034f732635860c42dfa1a4f38"
+  },
+  {
+   "task": "phase:mp-1977409",
+   "kind": "phase",
+   "nat": 80,
+   "formula": "S",
+   "n_fu": 80,
+   "file_sha256": "3a11f298a1061b334c43ce87eb13eb65850e53931946be1ec7a590b0a55d16cf"
+  },
+  {
+   "task": "phase:mp-558964",
+   "kind": "phase",
+   "nat": 80,
+   "formula": "S",
+   "n_fu": 80,
+   "file_sha256": "8434d1e4c69507073c23374974897b53c7da88db5c9de285a212d9c48b36d781"
+  },
+  {
+   "task": "phase:mp-555915",
+   "kind": "phase",
+   "nat": 72,
+   "formula": "S",
+   "n_fu": 72,
+   "file_sha256": "418f56383e19925c83550bb3e96e01c6719e58e9922ad0172b0994cde07f4b4c"
+  },
+  {
+   "task": "phase:mp-556269",
+   "kind": "phase",
+   "nat": 72,
+   "formula": "S",
+   "n_fu": 72,
+   "file_sha256": "472608d0dd93785b9671c6dde0102536c3010ff09071368b62340819a2d6baa7"
+  },
+  {
+   "task": "phase:mp-766467",
+   "kind": "phase",
+   "nat": 72,
+   "formula": "LiCuS",
+   "n_fu": 24,
+   "file_sha256": "2b2a7ab86067cc1f536aef31a433214e4788e9ea07841daa6b0461c3c883e2fa"
+  },
+  {
+   "task": "phase:mp-766480",
+   "kind": "phase",
+   "nat": 72,
+   "formula": "LiCuS",
+   "n_fu": 24,
+   "file_sha256": "b37c7f650adf5956c26854f4ff7c84423bc22030df6eeb8ae4bdf562ad57cdd0"
+  },
+  {
+   "task": "phase:mp-570481",
+   "kind": "phase",
+   "nat": 64,
+   "formula": "Se",
+   "n_fu": 64,
+   "file_sha256": "97e5dd7f98ec06620717800457cf0801da5b4db0f02458528039e8c8f23744ec"
+  },
+  {
+   "task": "phase:mp-766483",
+   "kind": "phase",
+   "nat": 58,
+   "formula": "Li7(Cu6S5)2",
+   "n_fu": 2,
+   "file_sha256": "52f0912437c1fe4c75434f079b5489e6c3ca94324122d2aeed4815ce504cb261"
+  },
+  {
+   "task": "phase:mp-684749",
+   "kind": "phase",
+   "nat": 56,
+   "formula": "Zr3S4",
+   "n_fu": 8,
+   "file_sha256": "f95b3a7f3d48266a924c2648c391e9c235577e7913bc6116d719faf78b6266bc"
+  },
+  {
+   "task": "phase:mp-83",
+   "kind": "phase",
+   "nat": 56,
+   "formula": "S",
+   "n_fu": 56,
+   "file_sha256": "6416adb5498c5a02bcfa1c6e450c05dcb8cdec4c17718a04befd8cbba66ac9e5"
+  },
+  {
+   "task": "phase:mp-673649",
+   "kind": "phase",
+   "nat": 55,
+   "formula": "Zr23S32",
+   "n_fu": 1,
+   "file_sha256": "c78080e1392a2affc973b0c71f9f5efb17bc1f7493029359593e78539ce0b014"
+  },
+  {
+   "task": "phase:mp-557869",
+   "kind": "phase",
+   "nat": 48,
+   "formula": "S",
+   "n_fu": 48,
+   "file_sha256": "35b9460248a99fdcd3fcb32fbd9a00352e653d38a3bc75f65a3387f917e5a0c1"
+  },
+  {
+   "task": "phase:mp-766506",
+   "kind": "phase",
+   "nat": 48,
+   "formula": "Li3CuS2",
+   "n_fu": 8,
+   "file_sha256": "f2065902b883ca936fc29fed57ea1390b0e65185fad52c200b85c7fdac38aa2a"
+  },
+  {
+   "task": "phase:mp-766521",
+   "kind": "phase",
+   "nat": 46,
+   "formula": "Li10Cu4S9",
+   "n_fu": 2,
+   "file_sha256": "eecda11fe3a34a226855ef9663519c1667579eca5927131f155ddd7136e0387e"
+  },
+  {
+   "task": "phase:mp-27191",
+   "kind": "phase",
+   "nat": 44,
+   "formula": "Zr9S2",
+   "n_fu": 4,
+   "file_sha256": "a2baf8b36086c84ee1d154c71ad1c2140e9aefbbac202be6062455a70d8f7212"
+  },
+  {
+   "task": "phase:mp-624299",
+   "kind": "phase",
+   "nat": 44,
+   "formula": "Cu7S4",
+   "n_fu": 4,
+   "file_sha256": "e28c66675892e1a82087e10158d35f4a6b81f5873fedbd0256923ef15d252066"
+  },
+  {
+   "task": "phase:mp-1197374",
+   "kind": "phase",
+   "nat": 36,
+   "formula": "Zr2S",
+   "n_fu": 12,
+   "file_sha256": "a4cd9f74ef21e1e344d120ab3d0ef70685da51c0b05bd0cb5550a3b48bc67c6b"
+  },
+  {
+   "task": "phase:mp-557488",
+   "kind": "phase",
+   "nat": 36,
+   "formula": "S",
+   "n_fu": 36,
+   "file_sha256": "6d9e599bb06825fa78f66c7262bc5a57b5991f4e0ebb4520aed9fad44815b353"
+  },
+  {
+   "task": "phase:mp-766447",
+   "kind": "phase",
+   "nat": 36,
+   "formula": "Li2Cu4S3",
+   "n_fu": 4,
+   "file_sha256": "cfea6134719b29ac04504c8d0d50bcf0ecb4f462c761ece8bbff0c6f057a594e"
+  },
+  {
+   "task": "phase:mp-766453",
+   "kind": "phase",
+   "nat": 36,
+   "formula": "Li2Cu4S3",
+   "n_fu": 4,
+   "file_sha256": "f7bfc9a8d2f1bbf0c88236a42e10623c7cf44fef1fc5527da6cd99963a97c3fb"
+  },
+  {
+   "task": "phase:mp-685158",
+   "kind": "phase",
+   "nat": 35,
+   "formula": "Cu16I19",
+   "n_fu": 1,
+   "file_sha256": "c96f52d6d5ccaa6d29e692f83cfb15fe1a398aaf3f24cb50811fd158436aabc1"
+  },
+  {
+   "task": "phase:mp-32899",
+   "kind": "phase",
+   "nat": 33,
+   "formula": "Li2S",
+   "n_fu": 11,
+   "file_sha256": "19e3a9b525b3a5c7730e31d8646878a125f66fd3a1dd2f3ce32b7e3555886a5a"
+  },
+  {
+   "task": "phase:mp-685100",
+   "kind": "phase",
+   "nat": 33,
+   "formula": "Cu14I19",
+   "n_fu": 1,
+   "file_sha256": "6c1cb7295498faa4942adc5d06c0b50c3b1c4dcc5514e1e102ba7d7473a43f8f"
+  },
+  {
+   "task": "phase:mp-723352",
+   "kind": "phase",
+   "nat": 33,
+   "formula": "Li2S",
+   "n_fu": 11,
+   "file_sha256": "2e8efb420a41280ffeb56a49c90bc800ef8f3c8c39372a455fd188e279861316"
+  },
+  {
+   "task": "phase:mp-542461",
+   "kind": "phase",
+   "nat": 32,
+   "formula": "Se",
+   "n_fu": 32,
+   "file_sha256": "14a0ae8cc0809e47611940dde2e514440f37ea6f07b1f585d182126caf0c04aa"
+  },
+  {
+   "task": "phase:mp-542605",
+   "kind": "phase",
+   "nat": 32,
+   "formula": "Se",
+   "n_fu": 32,
+   "file_sha256": "b33c2d1b6b36cb5e1c18fa92c91f2e2d8d8a05f34ec3c550d68ed4758ed24e6d"
+  },
+  {
+   "task": "phase:mp-557031",
+   "kind": "phase",
+   "nat": 32,
+   "formula": "S",
+   "n_fu": 32,
+   "file_sha256": "90277df7673ebea0f9871cb28d52395e16ae06264f2d9344fa22adc2df111e2b"
+  },
+  {
+   "task": "phase:mp-666931",
+   "kind": "phase",
+   "nat": 32,
+   "formula": "S",
+   "n_fu": 32,
+   "file_sha256": "71cd90d477aa26888b87f9d7939327d4f5c0476f8d728e809f98b7e7dc68cd1d"
+  },
+  {
+   "task": "phase:mp-77",
+   "kind": "phase",
+   "nat": 32,
+   "formula": "S",
+   "n_fu": 32,
+   "file_sha256": "b3ae79b76646a0c87b629c0598adc3602cb8e7e873b4be9600b7bb0c9847ae41"
+  },
+  {
+   "task": "phase:mp-96",
+   "kind": "phase",
+   "nat": 32,
+   "formula": "S",
+   "n_fu": 32,
+   "file_sha256": "5a16a49dda22d1e6e75627808918c41202b7d325ad96ab499035e923da17e90b"
+  },
+  {
+   "task": "phase:mp-1193856",
+   "kind": "phase",
+   "nat": 29,
+   "formula": "Zr21S8",
+   "n_fu": 1,
+   "file_sha256": "e3874f5a9d36474318cd5578c70502e841e0730d4227130944f36501634b05b7"
+  },
+  {
+   "task": "phase:mp-684898",
+   "kind": "phase",
+   "nat": 29,
+   "formula": "Cu18S11",
+   "n_fu": 1,
+   "file_sha256": "78a6dfd38fd338ebcb2cb67e30fd4787ee20e6e975ba3f15f4ef0c71a5f80918"
+  },
+  {
+   "task": "phase:mp-557559",
+   "kind": "phase",
+   "nat": 28,
+   "formula": "S",
+   "n_fu": 28,
+   "file_sha256": "44ec6854f49d23e1ad31fb38299df8f1d9f802a48ae030bd2ee9cdbcf85a6e19"
+  },
+  {
+   "task": "phase:mp-561513",
+   "kind": "phase",
+   "nat": 28,
+   "formula": "S",
+   "n_fu": 28,
+   "file_sha256": "35da6ba7c41f0986c1b3ed13970b1fbca44a0cd25555d30f23de74f6bd1a8e45"
+  },
+  {
+   "task": "phase:mp-684621",
+   "kind": "phase",
+   "nat": 28,
+   "formula": "Cu13I15",
+   "n_fu": 1,
+   "file_sha256": "8cb1f8280934ecc3345b202901a41d8b1de7d44015152f76c52f4b74905ff0c5"
+  },
+  {
+   "task": "phase:mp-684710",
+   "kind": "phase",
+   "nat": 28,
+   "formula": "Cu9S5",
+   "n_fu": 2,
+   "file_sha256": "c3da9e7006fb7dc9e170596f0b0534dd4776cbda1a0e2264183e2cbb8bc12ac0"
+  },
+  {
+   "task": "phase:mp-774745",
+   "kind": "phase",
+   "nat": 28,
+   "formula": "Li3CuS3",
+   "n_fu": 4,
+   "file_sha256": "6b9b4f65c99ffa97df30301e3c5327c9c60c7ffa2711080343ae38b53849fb91"
+  },
+  {
+   "task": "phase:mp-774762",
+   "kind": "phase",
+   "nat": 28,
+   "formula": "Li2Cu2S3",
+   "n_fu": 4,
+   "file_sha256": "ce155c61372a501cb694d2b064cf149f981c11f400558b30234dc565b928bf5d"
+  },
+  {
+   "task": "phase:mp-1219328",
+   "kind": "phase",
+   "nat": 24,
+   "formula": "SeS7",
+   "n_fu": 3,
+   "file_sha256": "fdef483ccb0e4a1eae0362e376c2e272b0e6b8816304e40ec5137dc7d995eaa1"
+  },
+  {
+   "task": "phase:mp-558014",
+   "kind": "phase",
+   "nat": 24,
+   "formula": "S",
+   "n_fu": 24,
+   "file_sha256": "1aa1e68e2803284418c031d11e76752ac147eadda9527df5c9009c77e138d37f"
+  },
+  {
+   "task": "phase:mp-753714",
+   "kind": "phase",
+   "nat": 24,
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "file_sha256": "8f0b31724fa3246dc25922fd031cabb1278c40d9862a6276ee5563ccc9f59bf0"
+  },
+  {
+   "task": "phase:mp-753737",
+   "kind": "phase",
+   "nat": 24,
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "file_sha256": "c7750b31c95a8eaea3c4a0669d3e2f6b4310d7a342ab6e6f49c8ae1d0d5b2be8"
+  },
+  {
+   "task": "phase:mp-753741",
+   "kind": "phase",
+   "nat": 24,
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "file_sha256": "b26e2c8c51be228f15c6a99cce0dc5e87bbad440ea950d2b7a09c5a2db666d7d"
+  },
+  {
+   "task": "phase:mp-753748",
+   "kind": "phase",
+   "nat": 24,
+   "formula": "Li3CuS2",
+   "n_fu": 4,
+   "file_sha256": "3e302d5d6b3e2736f67d9fa474a32e853084839e9b3f9527c07f5218f8a73255"
+  },
+  {
+   "task": "phase:mp-757177",
+   "kind": "phase",
+   "nat": 22,
+   "formula": "Li6CuS4",
+   "n_fu": 2,
+   "file_sha256": "8cb797fcaa089097a68b37ab3dc5fde9db60c61f7917aa5c2b1b213ecf389dad"
+  },
+  {
+   "task": "phase:mp-1178012",
+   "kind": "phase",
+   "nat": 20,
+   "formula": "Li2CuS2",
+   "n_fu": 4,
+   "file_sha256": "7bfd7394889dd713d1e7cc5ecd6fa680d3f5b23312daaf607b76255a393f9f77"
+  },
+  {
+   "task": "phase:mp-557376",
+   "kind": "phase",
+   "nat": 20,
+   "formula": "S",
+   "n_fu": 20,
+   "file_sha256": "25a285d31e1f6eac581eabaa26da668dd3d3d5b60b97a11cfeecdd161bfa2006"
+  },
+  {
+   "task": "phase:mp-1178005",
+   "kind": "phase",
+   "nat": 18,
+   "formula": "Li2Cu4S3",
+   "n_fu": 2,
+   "file_sha256": "dceb66c83e8748935f4286ba42d3a74be0b6077b1f266c0155791bdf594a919a"
+  },
+  {
+   "task": "phase:mp-753623",
+   "kind": "phase",
+   "nat": 18,
+   "formula": "Li2Cu4S3",
+   "n_fu": 2,
+   "file_sha256": "8daa44eaa66189665c71e34876ea054088ae29dca5e6cc76b52fe8845692f985"
+  },
+  {
+   "task": "phase:mp-756163",
+   "kind": "phase",
+   "nat": 18,
+   "formula": "Li2Cu4S3",
+   "n_fu": 2,
+   "file_sha256": "833c5c065c46d2384188525a6ae72f78ac69c0c8b6cd750f33bd6db7c390b1ca"
+  },
+  {
+   "task": "phase:mp-1103820",
+   "kind": "phase",
+   "nat": 14,
+   "formula": "Zr3S4",
+   "n_fu": 2,
+   "file_sha256": "6f797589f917c4ccf6530d0496f2677b9e3cb1d7d5ba814457a6a2b046b22fbc"
+  },
+  {
+   "task": "phase:mp-542333",
+   "kind": "phase",
+   "nat": 14,
+   "formula": "Cu9S5",
+   "n_fu": 1,
+   "file_sha256": "137db8235ef2135ffcfc184f1ae146779c1fa47868c05d4ef08e5a4f1d9b5a5a"
+  },
+  {
+   "task": "phase:mp-1215375",
+   "kind": "phase",
+   "nat": 13,
+   "formula": "Zr5S8",
+   "n_fu": 1,
+   "file_sha256": "5d31432e48048f5a1431a196265a83f01a760a2f79fd7af5128dd608301a43e4"
+  },
+  {
+   "task": "phase:mp-1068",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "CuS2",
+   "n_fu": 4,
+   "file_sha256": "5a8a3ef38236d1151855a4f752a2438ed541b6378b0390c2603011a668431e7b"
+  },
+  {
+   "task": "phase:mp-1103107",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "Li",
+   "n_fu": 12,
+   "file_sha256": "5d4f78e87780104d8e5433ebc6bb42ba4683e9e5007e4ee70510d26ba826965d"
+  },
+  {
+   "task": "phase:mp-1125",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "Li2S",
+   "n_fu": 4,
+   "file_sha256": "2eefc9c71fe5dc9d96f30e9f4d567de2c9200a2942fa716d253f4bf885776d87"
+  },
+  {
+   "task": "phase:mp-1147712",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "CuS2",
+   "n_fu": 4,
+   "file_sha256": "08761c89d536156640892a57a6e96eb567647577ffc24f5ee68711fce669e8c7"
+  },
+  {
+   "task": "phase:mp-1177695",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "Li3CuS2",
+   "n_fu": 2,
+   "file_sha256": "eb446c30c8e8562c2a5ff4b483b8aca85021995b3bbe9256f16aa7cffec440dc"
+  },
+  {
+   "task": "phase:mp-1407369",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "47f43a2eb93d640dbab9c3c52e0cb76bae6abf42bdfcc0031e72e931c53805c9"
+  },
+  {
+   "task": "phase:mp-2468774",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "af42ae53f6b70850227aed3a1d9228c179b71c125f32028ae2787898e47a3313"
+  },
+  {
+   "task": "phase:mp-504",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "CuS",
+   "n_fu": 6,
+   "file_sha256": "507512f6c59b9bc945c8e7528249c2d81dfeb40100ebac7385e7d50501582f16"
+  },
+  {
+   "task": "phase:mp-555599",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "CuS",
+   "n_fu": 6,
+   "file_sha256": "5e5d25473a94e2ce81f15799846781ce1b8d4439e4c4a93cbc27a9a573f0b0b2"
+  },
+  {
+   "task": "phase:mp-570136",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "CuI",
+   "n_fu": 6,
+   "file_sha256": "20eb5b208240a274668b29c91dc965c7b1cd445e6ecaa4ef32a19177ad110171"
+  },
+  {
+   "task": "phase:mp-618991",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "Cu2S",
+   "n_fu": 4,
+   "file_sha256": "561bc28c73d41bf0a485a809374a6466a2d24b82d63a0ea766b248c597955b86"
+  },
+  {
+   "task": "phase:mp-753371",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "0fad6d8efa307734ae21c566fd095a24808696c9933a224e159be3b8b9c81a02"
+  },
+  {
+   "task": "phase:mp-753508",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "fbe8e340cedd2b43fba7a0dd506e6567c14af12d7697141de979e7ad22670f8d"
+  },
+  {
+   "task": "phase:mp-753605",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "a1acc16a8ff7cd06447de824d4045e16dd64cb3e28257548af81c29c8ff8ed3b"
+  },
+  {
+   "task": "phase:mp-753826",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "8b9e84686c8c45c0f913572291875aef47353c551291ee28433691c6c8a67d23"
+  },
+  {
+   "task": "phase:mp-774736",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "152e9e282b52811006d40e1baa2a599d1efbe4f1004265d5189c9b69fb8f441a"
+  },
+  {
+   "task": "phase:mp-853967",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "LiCuS",
+   "n_fu": 4,
+   "file_sha256": "08ddea91212020d7bb33c2d7968bc9cbd35fb70ccad6ee92600fa18acf5ff833"
+  },
+  {
+   "task": "phase:mp-861228",
+   "kind": "phase",
+   "nat": 12,
+   "formula": "Li3CuS2",
+   "n_fu": 2,
+   "file_sha256": "f850db6d07afdc1ee5d31d34526fbf15f4933dfdeb982a2f85f8d4cf6aa44adf"
+  },
+  {
+   "task": "phase:mp-867701",
+   "kind": "phase",
+   "nat": 11,
+   "formula": "Li6CuS4",
+   "n_fu": 1,
+   "file_sha256": "aae100c2c9fd223914b8c8e0531b5007ffbd346c2cdde73c167246219c404a79"
+  },
+  {
+   "task": "phase:mp-754086",
+   "kind": "phase",
+   "nat": 10,
+   "formula": "Li2CuS2",
+   "n_fu": 2,
+   "file_sha256": "256e140f4c81d4e0ff6b6c7faa274819f7656ddf4b7dffde30f691b8d335f549"
+  },
+  {
+   "task": "phase:mp-884085",
+   "kind": "phase",
+   "nat": 10,
+   "formula": "Li2CuS2",
+   "n_fu": 2,
+   "file_sha256": "6cac374bc5420d8f84831a39f6eea69f6b243e6b3c7ccd5e83c9f893ab3e2718"
+  },
+  {
+   "task": "phase:mp-995393",
+   "kind": "phase",
+   "nat": 10,
+   "formula": "LiS4",
+   "n_fu": 2,
+   "file_sha256": "c1d74a94dd26838385170ee8467d7ec8cc27b0bdfb42bd12c975c6b5a15bc52b"
+  },
+  {
+   "task": "phase:mp-555760",
+   "kind": "phase",
+   "nat": 9,
+   "formula": "S",
+   "n_fu": 9,
+   "file_sha256": "81a04042a2a886817438d886edc16d0963352dbe38db32746254b3865745eb0a"
+  },
+  {
+   "task": "phase:mp-1185338",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "LiCu3",
+   "n_fu": 2,
+   "file_sha256": "0327ebcb4f7943c53c0266246f79907fbfc87799c7197ea967a086e10d308b69"
+  },
+  {
+   "task": "phase:mp-22895",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "CuI",
+   "n_fu": 4,
+   "file_sha256": "743e04fd3c82a83dca526f49b1a067b86549e5487d292351dfb9342e6ae2a4e7"
+  },
+  {
+   "task": "phase:mp-32750",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "CuI",
+   "n_fu": 4,
+   "file_sha256": "fcce18b9e5425d67b1d0b1c01b0050c3dae4832a1665bcc8cc373b9c53709287"
+  },
+  {
+   "task": "phase:mp-567337",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "Li",
+   "n_fu": 8,
+   "file_sha256": "580a286ec4a064c6e82761db3ae5f0c549d638c93345e8e1f349dec9948acf80"
+  },
+  {
+   "task": "phase:mp-673245",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "CuI",
+   "n_fu": 4,
+   "file_sha256": "2f932e2bf8bdd84e07d2c7be3776438924f43fc42ddd63bde47a7b7544a4d19e"
+  },
+  {
+   "task": "phase:mp-766486",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "LiCuS2",
+   "n_fu": 2,
+   "file_sha256": "18f0942c8fac4b7dd580806ae34ac2fee89e04ce39b61962f6b2da37d6e9aab9"
+  },
+  {
+   "task": "phase:mp-9921",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "ZrS3",
+   "n_fu": 2,
+   "file_sha256": "a2c7569dc118d678e281c7e062c89850f25a12c3f0253d55f099b600077f53f2"
+  },
+  {
+   "task": "phase:mp-994911",
+   "kind": "phase",
+   "nat": 8,
+   "formula": "S",
+   "n_fu": 8,
+   "file_sha256": "b538d5cdd64bca6649a57239691e3d4f988c55352eac3110c2f486f790821129"
+  },
+  {
+   "task": "phase:mp-1215543",
+   "kind": "phase",
+   "nat": 7,
+   "formula": "Zr3S4",
+   "n_fu": 1,
+   "file_sha256": "ca663bd1ad6d90de3a453e74ed41ba01f1c1f3d3f6180719b5df2497ac1d8966"
+  },
+  {
+   "task": "phase:mp-1222722",
+   "kind": "phase",
+   "nat": 7,
+   "formula": "Li(ZrS2)2",
+   "n_fu": 1,
+   "file_sha256": "d9beb7b07712de5ab7a02aac258f5e28259b4e7b3746eb20ba2574cbe20a8ece"
+  },
+  {
+   "task": "phase:mp-1077723",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "Zr",
+   "n_fu": 6,
+   "file_sha256": "074d4f2593995e082c19afc7d1dccc7a54aaca6aaf89aa1604e2b145f9253736"
+  },
+  {
+   "task": "phase:mp-1225835",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "file_sha256": "eeedfae25233cfc046d87c9448f05b4f0b4dacff774d080259793d8370c62057"
+  },
+  {
+   "task": "phase:mp-1225993",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "file_sha256": "d7132d609b95cda2bbbf3e38febc9c10b3daca0d97175fdc36ef646272d30d5c"
+  },
+  {
+   "task": "phase:mp-147",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "Se",
+   "n_fu": 6,
+   "file_sha256": "dc600004b089d86c66700daf4db887b070e499d69f6858b16c47daba5bde38b4"
+  },
+  {
+   "task": "phase:mp-2014814",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "file_sha256": "c4d1f9ac7204e103f1bc72a3986eda9cd2862ece74f510a3e4026a6c1d59e730"
+  },
+  {
+   "task": "phase:mp-2724538",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "LiCuS",
+   "n_fu": 2,
+   "file_sha256": "50912864c5ccd65c9b33a828bc1abfd0338b370ea463ef3a3fd7e766f25ab992"
+  },
+  {
+   "task": "phase:mp-2831205",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "Cu2S",
+   "n_fu": 2,
+   "file_sha256": "1815700cbad9dc818ad2fbc38e1d6c5d2504540b0e4337ed758d2c03ffb15358"
+  },
+  {
+   "task": "phase:mp-7",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "S",
+   "n_fu": 6,
+   "file_sha256": "af8ca6e9fc880c27ca0c75501a382b933f7d37c8b57adacf37ef296e8333bf4f"
+  },
+  {
+   "task": "phase:mp-774712",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "LiCuS",
+   "n_fu": 2,
+   "file_sha256": "7dec9fb7ecf515683039a71e4da4e101b2e2b7af4e14a508b1fa903d793a7a2f"
+  },
+  {
+   "task": "phase:mp-849086",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "CuS2",
+   "n_fu": 2,
+   "file_sha256": "79e25c769f60a845ae735ff972fe05a0b97c1d0e2702150dec3936549fa2227d"
+  },
+  {
+   "task": "phase:mp-861189",
+   "kind": "phase",
+   "nat": 6,
+   "formula": "LiCuS",
+   "n_fu": 2,
+   "file_sha256": "3ed08356c5d3f61a32d3d4fa4c1ce944a05a28f27033e9e4a883531e61b5e7ce"
+  },
+  {
+   "task": "phase:mp-1225731",
+   "kind": "phase",
+   "nat": 5,
+   "formula": "Cu3S2",
+   "n_fu": 1,
+   "file_sha256": "d2dc3a46f5e213450a601668603ea3b32d4d25a6cb356b115a0b05df50dd6fbf"
+  },
+  {
+   "task": "phase:mp-2766484",
+   "kind": "phase",
+   "nat": 5,
+   "formula": "CuI4",
+   "n_fu": 1,
+   "file_sha256": "2303f7ec4137c811d6fcee7d99f6fb18a4334acf669099e9dbf298a92bfceb04"
+  },
+  {
+   "task": "phase:mp-33218",
+   "kind": "phase",
+   "nat": 5,
+   "formula": "CuI4",
+   "n_fu": 1,
+   "file_sha256": "2dd2cb59b92602a47010778d0742d9653cef2f5cec16d43f5efe220dce7a38ca"
+  },
+  {
+   "task": "phase:mp-752881",
+   "kind": "phase",
+   "nat": 5,
+   "formula": "Li2CuS2",
+   "n_fu": 1,
+   "file_sha256": "90fdcdb8ca0380c6d4ae0c6f4a4f30ef99996b84c1bea5239b972b9e2ed1e105"
+  },
+  {
+   "task": "phase:mp-1007922",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "CuI",
+   "n_fu": 2,
+   "file_sha256": "c067cc83f180e28e72f119a156ac2af8c789d03b930dbb5b81b30292aa0d9340"
+  },
+  {
+   "task": "phase:mp-1185312",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "LiCu3",
+   "n_fu": 1,
+   "file_sha256": "f3442c473502647b2b1163169c63cde54131f2085246a4076472613d90ee37e8"
+  },
+  {
+   "task": "phase:mp-1206759",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "LiZrS2",
+   "n_fu": 1,
+   "file_sha256": "a624927bcde614559e94acd7811b43f287270891512731e0bbb2453ebe7c990e"
+  },
+  {
+   "task": "phase:mp-22863",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "CuI",
+   "n_fu": 2,
+   "file_sha256": "08ba8c1ad9934dce4dadfc8ab39d769dcf7164aaf054ad0d4f5bc1aa3186f00e"
+  },
+  {
+   "task": "phase:mp-23153",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "I",
+   "n_fu": 4,
+   "file_sha256": "3f1e73c673c71a0c4fc401ae37e97362bfdc0042929f1bc572f9d492c4c9dad6"
+  },
+  {
+   "task": "phase:mp-568273",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "LiI",
+   "n_fu": 2,
+   "file_sha256": "0c6bef8f747f78dd8049da612b51dca73a18957c5372a42c8e6c54016bd95522"
+  },
+  {
+   "task": "phase:mp-569346",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "CuI",
+   "n_fu": 2,
+   "file_sha256": "0ffbac1fb3fb2785f8d9a8ef05fcf456d1d002dbe6187269b9b17c8343521357"
+  },
+  {
+   "task": "phase:mp-570081",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "CuI",
+   "n_fu": 2,
+   "file_sha256": "bd8df5923ff3525f192e0e4af08cca0c1de24751346fac275618795d302fd23b"
+  },
+  {
+   "task": "phase:mp-570935",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "LiI",
+   "n_fu": 2,
+   "file_sha256": "fcee952fb887a939eb75fc0e7a353187188d349c876f2d06523d8614b3a5416f"
+  },
+  {
+   "task": "phase:mp-753722",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "LiCuS2",
+   "n_fu": 1,
+   "file_sha256": "524d5dc4a344e1a734c8ffa207e3298a2e6cb2e084b7b97b5d1d740b69b12668"
+  },
+  {
+   "task": "phase:mp-7859",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "ZrS",
+   "n_fu": 2,
+   "file_sha256": "a3f872265c53bb6ea6273712b7ff49cc6abaeb46df210b9db3625a337cad2012"
+  },
+  {
+   "task": "phase:mp-862658",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "LiCu3",
+   "n_fu": 1,
+   "file_sha256": "cfda9d77234e14709f1700d45f1cbceb8dddd39c903398704541f3db6adbde47"
+  },
+  {
+   "task": "phase:mp-974058",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "LiCu3",
+   "n_fu": 1,
+   "file_sha256": "ed1339b9ec64fb503d70db85f5f27305fa4b11e36442de3d0e87fe0a0c1b0d1b"
+  },
+  {
+   "task": "phase:mp-975882",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "Li3Cu",
+   "n_fu": 1,
+   "file_sha256": "e29d02c58ac20483739b21607d3d8d04b918b895464e05712536a6c040d2a534"
+  },
+  {
+   "task": "phase:mp-976411",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "Li",
+   "n_fu": 4,
+   "file_sha256": "275f0180e5a9617fac67a68f407373f43fadf00b2ffb9502192d73388f538ecb"
+  },
+  {
+   "task": "phase:mp-989695",
+   "kind": "phase",
+   "nat": 4,
+   "formula": "Cu",
+   "n_fu": 4,
+   "file_sha256": "82a6b025b9f3f86274066a791540e5ea869bab405452ede8feeac3aee9cee815"
+  },
+  {
+   "task": "phase:mp-1018134",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "Li",
+   "n_fu": 3,
+   "file_sha256": "4b165a2db79a1b91aa7bde7d4cf96a9614fb5290e956f05f5f5a37ed56ec9fcc"
+  },
+  {
+   "task": "phase:mp-1063005",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "Li",
+   "n_fu": 3,
+   "file_sha256": "9e6051f2be4a50c4bf483e23e707d0b6571b7271fbe79fd4185a8bb6e145cf38"
+  },
+  {
+   "task": "phase:mp-1147667",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "CuI2",
+   "n_fu": 1,
+   "file_sha256": "b8d1f182fd1cad9b2d2c51e0d7ea820cb295cf7e88ecdcb8ce2e82c1fb9ca053"
+  },
+  {
+   "task": "phase:mp-1153",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "Li2S",
+   "n_fu": 1,
+   "file_sha256": "ad739826d03ad22bb945620cf6a2ff67a233b9acb1c915ca8a3897000d1321b6"
+  },
+  {
+   "task": "phase:mp-1186",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "ZrS2",
+   "n_fu": 1,
+   "file_sha256": "eaba46da068738c7db919e0a7b6b3c1df1771e3f5bfb82f40ece3fe6dc1c7d84"
+  },
+  {
+   "task": "phase:mp-12087",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "Cu2S",
+   "n_fu": 1,
+   "file_sha256": "90aa06f4e84b003c15b5950cd2104ad58b01c026fadd821699891729867c2802"
+  },
+  {
+   "task": "phase:mp-1213016",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "CuI2",
+   "n_fu": 1,
+   "file_sha256": "06d98a116cbdc10fd112eb4fec2c7ad3426536b5d542d8c8f1c162249421e730"
+  },
+  {
+   "task": "phase:mp-1225811",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "Cu2S",
+   "n_fu": 1,
+   "file_sha256": "93a4449e2985c640c06389f6c9ec92947c857b8a1c8026322dfb64f50d890361"
+  },
+  {
+   "task": "phase:mp-14",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "Se",
+   "n_fu": 3,
+   "file_sha256": "6b1e8706e673bf58f146fea1ce3d2ba87071733b93f058c31d8fbc8186c77001"
+  },
+  {
+   "task": "phase:mp-2286",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "Li2Se",
+   "n_fu": 1,
+   "file_sha256": "6a2ece1dd62618d2b2b4059b165f37027d572e117720fe63188c447556877dec"
+  },
+  {
+   "task": "phase:mp-684604",
+   "kind": "phase",
+   "nat": 3,
+   "formula": "CuS2",
+   "n_fu": 1,
+   "file_sha256": "156830f1198ed3fa68540bac601ed03260299ced56e56b99f5b944c477064b1a"
+  },
+  {
+   "task": "phase:mp-10173",
+   "kind": "phase",
+   "nat": 2,
+   "formula": "Li",
+   "n_fu": 2,
+   "file_sha256": "583c05576979a0037165dc034b7ef830502b7afef39e40cc6d944934d3c649fe"
+  },
+  {
+   "task": "phase:mp-1057216",
+   "kind": "phase",
+   "nat": 2,
+   "formula": "LiS",
+   "n_fu": 1,
+   "file_sha256": "d347b00235db052d1d866ee9b7800bfa703a54cefbab2588d44a9c237b241b71"
+  },
+  {
+   "task": "phase:mp-131",
+   "kind": "phase",
+   "nat": 2,
+   "formula": "Zr",
+   "n_fu": 2,
+   "file_sha256": "7cb9493258dcbb787aae72f15cdc982e653f033fa942a9a3bb72e8733fe6b2aa"
+  },
+  {
+   "task": "phase:mp-1925",
+   "kind": "phase",
+   "nat": 2,
+   "formula": "ZrS",
+   "n_fu": 1,
+   "file_sha256": "7723c00d4f9d3812a4553c8835d027dd5eca181f72e7403b4d4249722f0e15a1"
+  },
+  {
+   "task": "phase:mp-22899",
+   "kind": "phase",
+   "nat": 2,
+   "formula": "LiI",
+   "n_fu": 1,
+   "file_sha256": "a1f3bfedf272d31aebebe58977c632d0319078113a15e0eb234efb3715082567"
+  },
+  {
+   "task": "phase:mp-760381",
+   "kind": "phase",
+   "nat": 2,
+   "formula": "CuS",
+   "n_fu": 1,
+   "file_sha256": "42b2e51565c23762212373c9461019b7ace9a61acba16bc378b7478976310845"
+  },
+  {
+   "task": "phase:mp-989782",
+   "kind": "phase",
+   "nat": 2,
+   "formula": "Cu",
+   "n_fu": 2,
+   "file_sha256": "b98ad568c12d272a22a527b022c9946c21aae280277cf6c67169f2bc4843c94f"
+  },
+  {
+   "task": "phase:mp-1010136",
+   "kind": "phase",
+   "nat": 1,
+   "formula": "Cu",
+   "n_fu": 1,
+   "file_sha256": "9ae702a90e639dc62fa2dcd4ca1d54809ace4ed8da418ef533cfb7e13c1a29bb"
+  },
+  {
+   "task": "phase:mp-135",
+   "kind": "phase",
+   "nat": 1,
+   "formula": "Li",
+   "n_fu": 1,
+   "file_sha256": "da6e66501ee2e31c28daa3486899f44d9ef0590f71072f19c61995cb70fc8610"
+  },
+  {
+   "task": "phase:mp-30",
+   "kind": "phase",
+   "nat": 1,
+   "formula": "Cu",
+   "n_fu": 1,
+   "file_sha256": "0564f2c91601fce91ae37ff122a6fa1b986e176730b114d0feb6441522358f05"
+  },
+  {
+   "task": "phase:mp-51",
+   "kind": "phase",
+   "nat": 1,
+   "formula": "Li",
+   "n_fu": 1,
+   "file_sha256": "c5f35aea8e03f276e9dc282d3dd8827aae798bf96f3131dfcb8018a618da7d86"
+  },
+  {
+   "task": "phase:mp-639751",
+   "kind": "phase",
+   "nat": 1,
+   "formula": "I",
+   "n_fu": 1,
+   "file_sha256": "d6848a6482a73a4e48e8d4bd00b17a972fdeb2cda7c035a4e3a0b4045af31f38"
+  },
+  {
+   "task": "phase:mp-8635",
+   "kind": "phase",
+   "nat": 1,
+   "formula": "Zr",
+   "n_fu": 1,
+   "file_sha256": "61c71da0238aa5218a1579146834fa6352b68be8da925a7b5ea06cf227a0d6a4"
+  },
+  {
+   "task": "phase:mp-998890",
+   "kind": "phase",
+   "nat": 1,
+   "formula": "Cu",
+   "n_fu": 1,
+   "file_sha256": "f6c0cb4977b2db4984f067ead0d332de1bb15378332ba3cb1ccbaba8f94d2b94"
+  }
+ ],
+ "targets": {
+  "Se": {
+   "Li": 54,
+   "S": 26,
+   "Se": 1
+  },
+  "CuI": {
+   "Li": 52,
+   "Cu": 1,
+   "S": 26,
+   "I": 1
+  },
+  "Zr8c": {
+   "Li": 50,
+   "Zr": 1,
+   "S": 27
+  },
+  "Zr4b": {
+   "Li": 50,
+   "Zr": 1,
+   "S": 27
+  }
+ },
+ "chemsys": {
+  "Se": "Li-S-Se",
+  "CuI": "Cu-I-Li-S",
+  "Zr8c": "Li-S-Zr",
+  "Zr4b": "Li-S-Zr"
+ },
+ "phases_of": {
+  "Cu-I-Li-S": [
+   "mp-1007922",
+   "mp-1010136",
+   "mp-10173",
+   "mp-1018134",
+   "mp-1057216",
+   "mp-1063005",
+   "mp-1068",
+   "mp-1103107",
+   "mp-1125",
+   "mp-1147667",
+   "mp-1147712",
+   "mp-1153",
+   "mp-1177695",
+   "mp-1178005",
+   "mp-1178012",
+   "mp-1185312",
+   "mp-1185338",
+   "mp-1196831",
+   "mp-12087",
+   "mp-1213016",
+   "mp-1225731",
+   "mp-1225811",
+   "mp-1225835",
+   "mp-1225993",
+   "mp-135",
+   "mp-1407369",
+   "mp-1977409",
+   "mp-2014814",
+   "mp-22863",
+   "mp-22895",
+   "mp-22899",
+   "mp-23153",
+   "mp-2468774",
+   "mp-2724538",
+   "mp-2766484",
+   "mp-2831205",
+   "mp-30",
+   "mp-32750",
+   "mp-32899",
+   "mp-33218",
+   "mp-504",
+   "mp-51",
+   "mp-542333",
+   "mp-555599",
+   "mp-555760",
+   "mp-555915",
+   "mp-556269",
+   "mp-557031",
+   "mp-557376",
+   "mp-557488",
+   "mp-557559",
+   "mp-557869",
+   "mp-558014",
+   "mp-558964",
+   "mp-561370",
+   "mp-561513",
+   "mp-567337",
+   "mp-568273",
+   "mp-569346",
+   "mp-570081",
+   "mp-570136",
+   "mp-570935",
+   "mp-581212",
+   "mp-583072",
+   "mp-618991",
+   "mp-624299",
+   "mp-639751",
+   "mp-666931",
+   "mp-673245",
+   "mp-684604",
+   "mp-684621",
+   "mp-684710",
+   "mp-684898",
+   "mp-685100",
+   "mp-685158",
+   "mp-7",
+   "mp-723352",
+   "mp-752881",
+   "mp-753371",
+   "mp-753508",
+   "mp-753605",
+   "mp-753623",
+   "mp-753714",
+   "mp-753722",
+   "mp-753737",
+   "mp-753741",
+   "mp-753748",
+   "mp-753826",
+   "mp-754086",
+   "mp-756163",
+   "mp-757177",
+   "mp-760381",
+   "mp-766447",
+   "mp-766453",
+   "mp-766467",
+   "mp-766480",
+   "mp-766483",
+   "mp-766486",
+   "mp-766506",
+   "mp-766521",
+   "mp-77",
+   "mp-774712",
+   "mp-774736",
+   "mp-774745",
+   "mp-774762",
+   "mp-83",
+   "mp-849086",
+   "mp-853967",
+   "mp-861189",
+   "mp-861228",
+   "mp-862658",
+   "mp-867701",
+   "mp-884085",
+   "mp-96",
+   "mp-974058",
+   "mp-975882",
+   "mp-976411",
+   "mp-989695",
+   "mp-989782",
+   "mp-994911",
+   "mp-995393",
+   "mp-998890"
+  ],
+  "Li-S-Se": [
+   "mp-10173",
+   "mp-1018134",
+   "mp-1057216",
+   "mp-1063005",
+   "mp-1103107",
+   "mp-1125",
+   "mp-1153",
+   "mp-1196831",
+   "mp-1219328",
+   "mp-135",
+   "mp-14",
+   "mp-147",
+   "mp-1977409",
+   "mp-2286",
+   "mp-32899",
+   "mp-51",
+   "mp-542461",
+   "mp-542605",
+   "mp-555760",
+   "mp-555915",
+   "mp-556269",
+   "mp-557031",
+   "mp-557376",
+   "mp-557488",
+   "mp-557559",
+   "mp-557869",
+   "mp-558014",
+   "mp-558964",
+   "mp-561370",
+   "mp-561513",
+   "mp-567337",
+   "mp-570481",
+   "mp-583072",
+   "mp-666931",
+   "mp-7",
+   "mp-723352",
+   "mp-77",
+   "mp-83",
+   "mp-96",
+   "mp-976411",
+   "mp-994911",
+   "mp-995393"
+  ],
+  "Li-S-Zr": [
+   "mp-10173",
+   "mp-1018134",
+   "mp-1024087",
+   "mp-1057216",
+   "mp-1063005",
+   "mp-1077723",
+   "mp-1096929",
+   "mp-1103107",
+   "mp-1103820",
+   "mp-1125",
+   "mp-1153",
+   "mp-1186",
+   "mp-1193856",
+   "mp-1196831",
+   "mp-1197374",
+   "mp-1206759",
+   "mp-1215375",
+   "mp-1215543",
+   "mp-1222722",
+   "mp-131",
+   "mp-135",
+   "mp-1925",
+   "mp-1977409",
+   "mp-27191",
+   "mp-32899",
+   "mp-51",
+   "mp-555760",
+   "mp-555915",
+   "mp-556269",
+   "mp-557031",
+   "mp-557376",
+   "mp-557488",
+   "mp-557559",
+   "mp-557869",
+   "mp-558014",
+   "mp-558964",
+   "mp-561370",
+   "mp-561513",
+   "mp-567337",
+   "mp-583072",
+   "mp-666931",
+   "mp-673649",
+   "mp-684749",
+   "mp-7",
+   "mp-723352",
+   "mp-77",
+   "mp-7859",
+   "mp-83",
+   "mp-8635",
+   "mp-96",
+   "mp-976411",
+   "mp-9921",
+   "mp-994911",
+   "mp-995393"
+  ]
+ },
+ "dft_inputs": {
+  "mp-1024087": {
+   "nelec": 1524,
+   "kpts": [
+    2,
+    2,
+    1
+   ],
+   "input_sha256": "c8ab34d5230ed82c1af7f20f40dd57020a1d005b2306d4c78da5b4a49a89309e",
+   "why": "원자 191 > 81 · 전자 1524 > 400"
+  },
+  "mp-1096929": {
+   "nelec": 1530,
+   "kpts": [
+    2,
+    2,
+    1
+   ],
+   "input_sha256": "9ca675656007be9e50072c52be963d9bbed41a3a75f7ae8fa3ff944d7753b9ab",
+   "why": "원자 191 > 81 · 전자 1530 > 400"
+  },
+  "mp-581212": {
+   "nelec": 2112,
+   "kpts": [
+    3,
+    3,
+    2
+   ],
+   "input_sha256": "52147f070cb71a6e607f3e0745edf5346b9b44033b9d307a9b3c77d1c2be63bc",
+   "why": "원자 144 > 81 · 전자 2112 > 400"
+  },
+  "mp-583072": {
+   "nelec": 624,
+   "kpts": [
+    2,
+    2,
+    2
+   ],
+   "input_sha256": "627b1d268d47e1019aa4ba09e864fb2617ff0072b050c125821025188714095e",
+   "why": "원자 104 > 81 · 전자 624 > 400"
+  },
+  "mp-561370": {
+   "nelec": 528,
+   "kpts": [
+    3,
+    2,
+    2
+   ],
+   "input_sha256": "bd8543c626ba9cf0798e938ead015d09b396121b610e9f3d13ccdb48bf5a3d42",
+   "why": "원자 88 > 81 · 전자 528 > 400"
+  },
+  "mp-1196831": {
+   "nelec": 480,
+   "kpts": [
+    3,
+    2,
+    2
+   ],
+   "input_sha256": "96b071d4876c42e8e8534491e4192d2132f80f7f80bf8c517e2bf8408a21e715",
+   "why": "전자 480 > 400"
+  },
+  "mp-1977409": {
+   "nelec": 480,
+   "kpts": [
+    3,
+    2,
+    2
+   ],
+   "input_sha256": "d8b3f12730362a2eb32a69c82713e1aa8188ce7cd7ade92f13d67593a80d7e4a",
+   "why": "전자 480 > 400"
+  },
+  "mp-558964": {
+   "nelec": 480,
+   "kpts": [
+    3,
+    2,
+    2
+   ],
+   "input_sha256": "67f723092ef9d12f55c400a944331df828df9a12340152dd6ad6c89be911157b",
+   "why": "전자 480 > 400"
+  },
+  "mp-555915": {
+   "nelec": 432,
+   "kpts": [
+    4,
+    3,
+    2
+   ],
+   "input_sha256": "ab6086252bad5611535635a3aff2ac0a68bae5d0403a6c554667d9c065f67460",
+   "why": "전자 432 > 400"
+  },
+  "mp-556269": {
+   "nelec": 432,
+   "kpts": [
+    4,
+    2,
+    2
+   ],
+   "input_sha256": "7f10881b6dfb7da9501d49e7cca36894126035f4ffdcd970d56814939a6ee507",
+   "why": "전자 432 > 400"
+  },
+  "mp-766467": {
+   "nelec": 672,
+   "kpts": [
+    5,
+    3,
+    2
+   ],
+   "input_sha256": "d6f8e4cfb39d4f4ad1b6ee78681a7e11b30bd41f610acdef5eab9b01fba248c3",
+   "why": "전자 672 > 400"
+  },
+  "mp-766480": {
+   "nelec": 672,
+   "kpts": [
+    6,
+    2,
+    2
+   ],
+   "input_sha256": "559f7ca1848bdab7a841dbb827460819f72447f30d07866b23816a26340de3e8",
+   "why": "전자 672 > 400"
+  },
+  "mp-570481": {
+   "nelec": 384,
+   "kpts": [
+    3,
+    2,
+    2
+   ],
+   "input_sha256": "8988a6c3956e3a1cbbabf26c089cbfbf8a58ef69667e5807b47ca65580f04fb0"
+  },
+  "mp-766483": {
+   "nelec": 618,
+   "kpts": [
+    7,
+    2,
+    2
+   ],
+   "input_sha256": "89bf64328b778d0273210758f33cc3a8538566a43afe9a315b0a0875dd55ba4d",
+   "why": "전자 618 > 400"
+  },
+  "mp-684749": {
+   "nelec": 480,
+   "kpts": [
+    5,
+    5,
+    2
+   ],
+   "input_sha256": "65f32a8d87ef010b3f540fd6f1395572fdcd4afd39d9fb361f8781b33e65fdff",
+   "why": "전자 480 > 400"
+  },
+  "mp-83": {
+   "nelec": 336,
+   "kpts": [
+    5,
+    2,
+    2
+   ],
+   "input_sha256": "0f97a07bfccc926a04800f8cc72fb3a0779998b390e23625f4a21b3a73614396"
+  },
+  "mp-673649": {
+   "nelec": 468,
+   "kpts": [
+    4,
+    4,
+    2
+   ],
+   "input_sha256": "c59a439ee5a9431e9b12e23587494e5f9f9a1d30a83d7cec9aba097f73f56f7f",
+   "why": "전자 468 > 400"
+  },
+  "mp-557869": {
+   "nelec": 288,
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "input_sha256": "3b5788a4e190794ef68d7b419f1ff07a22764fd2de4a30cfb5ab693cbe3dba19"
+  },
+  "mp-766506": {
+   "nelec": 320,
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "input_sha256": "e35737c07b1cbc7ebdb68157e290cd1f6ff4125a605c5162c998e3c1cdaa5a3f"
+  },
+  "mp-766521": {
+   "nelec": 320,
+   "kpts": [
+    3,
+    3,
+    5
+   ],
+   "input_sha256": "e52a5a362294512c7f56308f0caea408948e9cdac94ae39b2cf933ad09ed6821"
+  },
+  "mp-27191": {
+   "nelec": 480,
+   "kpts": [
+    3,
+    3,
+    4
+   ],
+   "input_sha256": "8f158c01e8664095a14f4062c56498f84761394ee9deb8f04eef74c0e8481fc1",
+   "why": "전자 480 > 400"
+  },
+  "mp-624299": {
+   "nelec": 628,
+   "kpts": [
+    4,
+    4,
+    3
+   ],
+   "input_sha256": "38549e26817af47b888d96856a5ecf1578c28dc2bc9b0cb9b3b1ef36ca1f2595",
+   "why": "전자 628 > 400"
+  },
+  "mp-1197374": {
+   "nelec": 360,
+   "kpts": [
+    8,
+    3,
+    2
+   ],
+   "input_sha256": "b88761e38dcb69b7d78b3399b637720f93dbfe75a8657634e0abbf29e539d425"
+  },
+  "mp-557488": {
+   "nelec": 216,
+   "kpts": [
+    4,
+    3,
+    3
+   ],
+   "input_sha256": "407542bdeb2413bd38030ff528259751dda1341318a957adcb964faf025cc800"
+  },
+  "mp-766447": {
+   "nelec": 400,
+   "kpts": [
+    4,
+    3,
+    3
+   ],
+   "input_sha256": "351a28b06fce618a5e140f55a5ef94ba35f22cd634298c1b4b9f9dfc2ea0c3da"
+  },
+  "mp-766453": {
+   "nelec": 400,
+   "kpts": [
+    7,
+    3,
+    2
+   ],
+   "input_sha256": "41a94bb56e303e48f5290064c83713a6fdc5926ddc0accbae085ea0ffffc3699"
+  },
+  "mp-685158": {
+   "why": "전자 수 437.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-32899": {
+   "why": "DFT Li₂S 는 10-09 것을 쓴다"
+  },
+  "mp-685100": {
+   "why": "전자 수 399.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-723352": {
+   "why": "DFT Li₂S 는 10-09 것을 쓴다"
+  },
+  "mp-542461": {
+   "nelec": 192,
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "input_sha256": "632e35f24940556b7cb45c745a5ce5bc097d8b27b672847b1709db04a62bac29"
+  },
+  "mp-542605": {
+   "nelec": 192,
+   "kpts": [
+    4,
+    3,
+    2
+   ],
+   "input_sha256": "34b2eef0fbdb6c34dae1d0d8c6aaa17bde6ec247282aa02cd5d476535ccc3ba9"
+  },
+  "mp-557031": {
+   "nelec": 192,
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "input_sha256": "1678234240f4367f5b192a3f1f9ba6000f6675d71761caef1f2e63c06615f738"
+  },
+  "mp-666931": {
+   "nelec": 192,
+   "kpts": [
+    3,
+    3,
+    3
+   ],
+   "input_sha256": "c590e657922c576cabfaaee8ae5cc29562f38ddfe9cc30dc965a900a743b61ad"
+  },
+  "mp-77": {
+   "nelec": 192,
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "input_sha256": "ee8c417357b7900a758896f9236b63312f3a7500d76d7525db4e4f30cc601648"
+  },
+  "mp-96": {
+   "nelec": 192,
+   "kpts": [
+    4,
+    4,
+    2
+   ],
+   "input_sha256": "5a95b9f3359397a304eb33929bd64538f77b67972daf440c57771e18ba6041be"
+  },
+  "mp-1193856": {
+   "nelec": 300,
+   "kpts": [
+    8,
+    2,
+    2
+   ],
+   "input_sha256": "fd5ca00f0661a5c7439c569a49dac7885f4e2e5446538b85ecbd86e9a9b48e4d"
+  },
+  "mp-684898": {
+   "nelec": 408,
+   "kpts": [
+    8,
+    8,
+    1
+   ],
+   "input_sha256": "80433cbe5a05cb8a0c87d3616c8032ba375c7effe3bcb63e239e7fa0a4da3cfe",
+   "why": "전자 408 > 400"
+  },
+  "mp-557559": {
+   "nelec": 168,
+   "kpts": [
+    4,
+    3,
+    3
+   ],
+   "input_sha256": "4f9ef91b2a39528602cf8e3a7b7a4d40adde74695c083aa2ec6f81a2c8922a2e"
+  },
+  "mp-561513": {
+   "nelec": 168,
+   "kpts": [
+    5,
+    3,
+    2
+   ],
+   "input_sha256": "35f0dba214e4897f4043ba72b7cbc0ea933e1983e2511bf32ee99f75d7f1f72b"
+  },
+  "mp-684621": {
+   "nelec": 352,
+   "kpts": [
+    7,
+    7,
+    1
+   ],
+   "input_sha256": "d22a2c976bf59926c3a17195859208a146166d293e6c2b86b117725edbaaacd7"
+  },
+  "mp-684710": {
+   "nelec": 402,
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "input_sha256": "57c48570153f7c07820df5d5ebeaeb1a5634b8ecc40fa4956e59012b05ed960e",
+   "why": "전자 402 > 400"
+  },
+  "mp-774745": {
+   "nelec": 184,
+   "kpts": [
+    3,
+    3,
+    6
+   ],
+   "input_sha256": "c703e0aaf8ed7bf6549e6dd8cf8c5e969524b49e3da7bde9b24add6f66e0140f"
+  },
+  "mp-774762": {
+   "nelec": 248,
+   "kpts": [
+    3,
+    3,
+    5
+   ],
+   "input_sha256": "c530a95eb0e1282bcc72751a574c821ba50254f0f0bf2f1b6580e87dcba5af3a"
+  },
+  "mp-1219328": {
+   "nelec": 144,
+   "kpts": [
+    6,
+    3,
+    2
+   ],
+   "input_sha256": "3672d119758e19a9888f43fa098de18159e33243d8f48c46605342fa52ff5b5e"
+  },
+  "mp-558014": {
+   "nelec": 144,
+   "kpts": [
+    6,
+    3,
+    2
+   ],
+   "input_sha256": "6bdfc3fd42435d3d778808d19dce13470f33f47a5846b0e7515ee72bec5d78f8"
+  },
+  "mp-753714": {
+   "nelec": 160,
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "input_sha256": "ad59c349b371cee23bbd6a366d726646e4ff74c14c4404d1428e5efd04be7ce6"
+  },
+  "mp-753737": {
+   "nelec": 160,
+   "kpts": [
+    5,
+    5,
+    3
+   ],
+   "input_sha256": "5ff6721979196256ebc18d0891e8ef54539ad7c2d1ceac9a4b3cd6e55dcc5967"
+  },
+  "mp-753741": {
+   "nelec": 160,
+   "kpts": [
+    4,
+    4,
+    5
+   ],
+   "input_sha256": "35e4afd0a5608e1205165bab3287a23b9ac21b82d4dc05939cd9777e09ef8f55"
+  },
+  "mp-753748": {
+   "nelec": 160,
+   "kpts": [
+    4,
+    5,
+    4
+   ],
+   "input_sha256": "bf7b327174b7b8ac32599fb76f4401e5a49c1b0afcf89e2b227ea0e0e149f359"
+  },
+  "mp-757177": {
+   "nelec": 122,
+   "kpts": [
+    4,
+    4,
+    5
+   ],
+   "input_sha256": "5cae75775613a820aadd5b527376aaf31a22654d2d4818b793493fb5f54af8d6"
+  },
+  "mp-1178012": {
+   "nelec": 148,
+   "kpts": [
+    4,
+    4,
+    5
+   ],
+   "input_sha256": "455b7b8d8e9275fba93a7559f633c3f884a9a71fc55852fc78ecbb3fdedfd603"
+  },
+  "mp-557376": {
+   "nelec": 120,
+   "kpts": [
+    4,
+    4,
+    4
+   ],
+   "input_sha256": "538f2d66b78e00e0efbaa7e54b0a86aafdf02e796c06b138a857328c88eb6da0"
+  },
+  "mp-1178005": {
+   "nelec": 200,
+   "kpts": [
+    7,
+    7,
+    3
+   ],
+   "input_sha256": "262660f1e5e21f1a3b0419a482ba267561aa1d9d54eee00694192ad0cf95ca52"
+  },
+  "mp-753623": {
+   "nelec": 200,
+   "kpts": [
+    4,
+    4,
+    5
+   ],
+   "input_sha256": "447f701af078e5b102f761d705b04ffe1333e829747917bfd16e07b2a0508f3c"
+  },
+  "mp-756163": {
+   "nelec": 200,
+   "kpts": [
+    7,
+    7,
+    3
+   ],
+   "input_sha256": "7019625870e7aa8a459c3396a204843e98521177227ea698a470ce0103744371"
+  },
+  "mp-1103820": {
+   "nelec": 120,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "dbfc8469ed32530aff1805db3bb31a3acb1cec727e8ef1760c099adf27e1cf76"
+  },
+  "mp-542333": {
+   "why": "전자 수 201.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-1215375": {
+   "nelec": 108,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "9958c257383aa897db9dd95a044b5ce129bdff15d0369c3a289d2e006b5c5275"
+  },
+  "mp-1068": {
+   "nelec": 124,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "873413cbe14c899ca3deb73f19be2f6de84486081d53201239e738547441f6d7"
+  },
+  "mp-1103107": {
+   "nelec": 36,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "b964b867f8b3c19111478abe516eac54f170ad43c8479a519e8034a6685a109b"
+  },
+  "mp-1125": {
+   "why": "DFT Li₂S 는 10-09 것을 쓴다"
+  },
+  "mp-1147712": {
+   "nelec": 124,
+   "kpts": [
+    5,
+    5,
+    4
+   ],
+   "input_sha256": "154091175fed88e7ed23f1835f937148c65a9b78239d6090ba66e7ec3638ed2a"
+  },
+  "mp-1177695": {
+   "nelec": 80,
+   "kpts": [
+    5,
+    5,
+    7
+   ],
+   "input_sha256": "c0a4ed70bd54e24af0e8d0292869209187b072c8170ef0a5ab4cd1a3f36b00c7"
+  },
+  "mp-1407369": {
+   "nelec": 112,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "e86b6a584325a32a29d622d12df9bd76386d430669089bc3dbc9462ca6051958"
+  },
+  "mp-2468774": {
+   "nelec": 112,
+   "kpts": [
+    7,
+    7,
+    3
+   ],
+   "input_sha256": "3ec200148d64114d5767aaa648ac4af42e8db6718abbddde3d91248379c09847"
+  },
+  "mp-504": {
+   "nelec": 150,
+   "kpts": [
+    8,
+    8,
+    2
+   ],
+   "input_sha256": "12ece90d6d09be488a97cac1f5d77f5d8be25a1c6cfc3a717e3ac6171d5758d6"
+  },
+  "mp-555599": {
+   "nelec": 150,
+   "kpts": [
+    8,
+    8,
+    2
+   ],
+   "input_sha256": "7e575640beb76fe3a413b08fb645c657c70f32859b9ba093d0231b4eff5d7d8f"
+  },
+  "mp-570136": {
+   "nelec": 156,
+   "kpts": [
+    7,
+    7,
+    2
+   ],
+   "input_sha256": "da4e6abd7506e3be3542c924c6b3cc9bc778bc673d11de94f6ab76daa176e5c7"
+  },
+  "mp-618991": {
+   "nelec": 176,
+   "kpts": [
+    7,
+    7,
+    3
+   ],
+   "input_sha256": "b9ce6bf468dd19c273b1ae82da6ce0b0c2fe51bf68fcecdd9c59a7955678edbe"
+  },
+  "mp-753371": {
+   "nelec": 112,
+   "kpts": [
+    6,
+    6,
+    4
+   ],
+   "input_sha256": "a45117ee1ae17556f84c6ac054ec0dc95d0fa3174b78ed838e0a69fceba9af18"
+  },
+  "mp-753508": {
+   "nelec": 112,
+   "kpts": [
+    7,
+    4,
+    4
+   ],
+   "input_sha256": "4528a889510d8a7f93a9ffcfe138efa0448111fc6b8e1a4f238104827e89b144"
+  },
+  "mp-753605": {
+   "nelec": 112,
+   "kpts": [
+    6,
+    5,
+    4
+   ],
+   "input_sha256": "845afa719f1fa127888b262a286ac86184535ba1b9f8c2fe224c4bd30309bb8e"
+  },
+  "mp-753826": {
+   "nelec": 112,
+   "kpts": [
+    7,
+    7,
+    3
+   ],
+   "input_sha256": "bad2a83dea143b370e50dd60aafefd2cb6857756c93303eca8a6820f0d4a93b7"
+  },
+  "mp-774736": {
+   "nelec": 112,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "16ae0330749457671742152fb1782738257bc8db86f53207de2b76578a1f89ed"
+  },
+  "mp-853967": {
+   "nelec": 112,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "e75301d07b03198e0560c5a9ebd29644307caf8b7a7a686893ce829dcbc1324b"
+  },
+  "mp-861228": {
+   "nelec": 80,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "512407c6cf537fc413898c4d550049069e445f148b45652c50117c7a145a8403"
+  },
+  "mp-867701": {
+   "why": "전자 수 61.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-754086": {
+   "nelec": 74,
+   "kpts": [
+    7,
+    5,
+    5
+   ],
+   "input_sha256": "4936b2bea94e1184e2699121702d3fb028a49c79b5ff8632cab7674d0633f9d7"
+  },
+  "mp-884085": {
+   "nelec": 74,
+   "kpts": [
+    5,
+    5,
+    5
+   ],
+   "input_sha256": "75351aadb2c5b164ab0275451c812545f4c3f305f918eaf68f2c6e9e10a6c276"
+  },
+  "mp-995393": {
+   "nelec": 54,
+   "kpts": [
+    3,
+    2,
+    2
+   ],
+   "input_sha256": "9ed39f021fa121d70ed4e3bf2d4f35fc36318dbb2de13642602026c4809f38e0"
+  },
+  "mp-555760": {
+   "nelec": 54,
+   "kpts": [
+    4,
+    4,
+    6
+   ],
+   "input_sha256": "ce17d3c55ef33a8b86c5360482956e859abca2a78e127096f40242bcd4eab95c"
+  },
+  "mp-1185338": {
+   "nelec": 120,
+   "kpts": [
+    6,
+    6,
+    7
+   ],
+   "input_sha256": "00ea619046de149e39a5dde1843d7799ee4bb4ed730ecb205f12c3ce6f14630e"
+  },
+  "mp-22895": {
+   "nelec": 104,
+   "kpts": [
+    3,
+    8,
+    5
+   ],
+   "input_sha256": "273cadd154655b9daea22fb0a9484c8e2493feb6bf08339056406d0666bd27f4"
+  },
+  "mp-32750": {
+   "nelec": 104,
+   "kpts": [
+    7,
+    7,
+    7
+   ],
+   "input_sha256": "1f7f6977e7dbdf6828c0f244e664fe7786ae40b134a021c71cc4264e1f7f4c27"
+  },
+  "mp-567337": {
+   "nelec": 24,
+   "kpts": [
+    6,
+    6,
+    6
+   ],
+   "input_sha256": "8ff5c69c304cb073cd0f36df1faacd37ea7b9f1a82b6eec428cd5ccc6d526bed"
+  },
+  "mp-673245": {
+   "nelec": 104,
+   "kpts": [
+    3,
+    8,
+    5
+   ],
+   "input_sha256": "8f5081f95d71509a74c551c4191d7ecb2461ce078a15b3f487c6ec58680944d8"
+  },
+  "mp-766486": {
+   "nelec": 68,
+   "kpts": [
+    8,
+    5,
+    4
+   ],
+   "input_sha256": "9bf24278c267adc3a8cc226f853246e24561b475e949653a6d6f5adafbc1160e"
+  },
+  "mp-9921": {
+   "nelec": 60,
+   "kpts": [
+    7,
+    5,
+    3
+   ],
+   "input_sha256": "4a490c3799223395d98aa36b7f290d9b17cea6ccb6d25083f67f45f92e6a3b63"
+  },
+  "mp-994911": {
+   "nelec": 48,
+   "kpts": [
+    2,
+    2,
+    2
+   ],
+   "input_sha256": "8dc1b2786d4098b3c8cdbbdd29fe370083d7c7f41f27d715bf6021be5d41cff6"
+  },
+  "mp-1215543": {
+   "nelec": 60,
+   "kpts": [
+    5,
+    5,
+    7
+   ],
+   "input_sha256": "6f71da040ae5a5cf8b709912bec4401a828baf47218818b8d16c13973d402a44"
+  },
+  "mp-1222722": {
+   "why": "전자 수 51.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-1077723": {
+   "nelec": 72,
+   "kpts": [
+    7,
+    6,
+    6
+   ],
+   "input_sha256": "fbe236cacb0d919d8c3741e7c7f5d819b9e6dcc6cb2eedb76ca19993f6b82e3c"
+  },
+  "mp-1225835": {
+   "nelec": 88,
+   "kpts": [
+    8,
+    8,
+    4
+   ],
+   "input_sha256": "ac7b754eedb6d730fb5dd05c6487ebdac0d958becbc0018989c39400be788454"
+  },
+  "mp-1225993": {
+   "nelec": 88,
+   "kpts": [
+    6,
+    6,
+    5
+   ],
+   "input_sha256": "5f329318e19574e90e54a582d8f759659c883e9d992f922df7c25fb5b2623522"
+  },
+  "mp-147": {
+   "nelec": 36,
+   "kpts": [
+    6,
+    6,
+    6
+   ],
+   "input_sha256": "1087ff3f4ca3656e80059c001236e9b7b4078f2d8769101848a7a89093dc5c2f"
+  },
+  "mp-2014814": {
+   "nelec": 88,
+   "kpts": [
+    6,
+    6,
+    6
+   ],
+   "input_sha256": "e3eb0bf4381dd60829f370d5e9c560e1c1f7ffe8fdd1394ee4e906efb5afebb7"
+  },
+  "mp-2724538": {
+   "nelec": 56,
+   "kpts": [
+    7,
+    6,
+    5
+   ],
+   "input_sha256": "07099eaf0cb404da6bb0eddfdc240696231568e2fbe53ddee2fbf8a15dd9927d"
+  },
+  "mp-2831205": {
+   "nelec": 88,
+   "kpts": [
+    8,
+    8,
+    6
+   ],
+   "input_sha256": "a13cbab35081746c36cd12a1d31eb5f6d018cf2ae50b396ab5cfe768060183e1"
+  },
+  "mp-7": {
+   "nelec": 36,
+   "kpts": [
+    7,
+    7,
+    7
+   ],
+   "input_sha256": "f342396b8a7efb3b5ed08d5d79b94501658b19c8b0b682758a24a55c60d96dae"
+  },
+  "mp-774712": {
+   "nelec": 56,
+   "kpts": [
+    8,
+    8,
+    4
+   ],
+   "input_sha256": "a5dc475b39878d5c4a526d73ec95938655578df5af7910edd729446c564f76db"
+  },
+  "mp-849086": {
+   "nelec": 62,
+   "kpts": [
+    7,
+    6,
+    5
+   ],
+   "input_sha256": "31a02323f0ba3066c8821831adc3dbdb9aa6826b2ff11b3560a2e62ab2cea700"
+  },
+  "mp-861189": {
+   "nelec": 56,
+   "kpts": [
+    7,
+    7,
+    5
+   ],
+   "input_sha256": "eff67c5c59177fd46def8476c1f3f1d740ff31088a85ef2b8ec8a93c2dc76101"
+  },
+  "mp-1225731": {
+   "why": "전자 수 69.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-2766484": {
+   "why": "전자 수 47.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-33218": {
+   "why": "전자 수 47.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-752881": {
+   "why": "전자 수 37.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-1007922": {
+   "nelec": 52,
+   "kpts": [
+    5,
+    5,
+    6
+   ],
+   "input_sha256": "ec1da39d8b8e811afd2f949b7710fbc53f5767bd119485581c49c9a176a81037"
+  },
+  "mp-1185312": {
+   "nelec": 60,
+   "kpts": [
+    7,
+    7,
+    7
+   ],
+   "input_sha256": "1bee34d393e1b7e6963a3e4d9e830f4524cd971a0478f1792f49d771e06eab4e"
+  },
+  "mp-1206759": {
+   "why": "전자 수 27.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-22863": {
+   "nelec": 52,
+   "kpts": [
+    7,
+    7,
+    4
+   ],
+   "input_sha256": "8d338fcb76300d423307a9cb8f9068397b4ed13aa01a7bc4a333c11e0ee0e9aa"
+  },
+  "mp-23153": {
+   "nelec": 28,
+   "kpts": [
+    7,
+    7,
+    3
+   ],
+   "input_sha256": "d54176e6141a89525d7aa6929c4978dd3fa25478ceedf029369c312668b58b0d"
+  },
+  "mp-568273": {
+   "nelec": 20,
+   "kpts": [
+    7,
+    7,
+    4
+   ],
+   "input_sha256": "d5b07ffe49ce04de2092b447eb610c984ed326d71c9d4b967d0234f9919f9172"
+  },
+  "mp-569346": {
+   "nelec": 52,
+   "kpts": [
+    7,
+    7,
+    4
+   ],
+   "input_sha256": "4466ea5dfc30317c3b61f8a1b5af9385e80aa39920936aac3f7c3862227ba2f1"
+  },
+  "mp-570081": {
+   "nelec": 52,
+   "kpts": [
+    7,
+    7,
+    4
+   ],
+   "input_sha256": "9dd61cd40c8077375b79593f38bc8cc2b43a59b9df9ac5c855452038c1cb3907"
+  },
+  "mp-570935": {
+   "nelec": 20,
+   "kpts": [
+    7,
+    7,
+    4
+   ],
+   "input_sha256": "ad02bbf4eafb505fec532a4c4bc5bb87ec66b184e32b1a25d13a5a50c348cc03"
+  },
+  "mp-753722": {
+   "nelec": 34,
+   "kpts": [
+    9,
+    9,
+    5
+   ],
+   "input_sha256": "0b744a645b075b5b524e76d0579fe0f2c87f0256283610ec6f438528f02b09c0"
+  },
+  "mp-7859": {
+   "nelec": 36,
+   "kpts": [
+    7,
+    7,
+    5
+   ],
+   "input_sha256": "d3f4f6fdec78dc3cde42eb9d357123b3d7703280c988d48611c9054978e0fc3c"
+  },
+  "mp-862658": {
+   "nelec": 60,
+   "kpts": [
+    8,
+    8,
+    10
+   ],
+   "input_sha256": "22c9b51312d5a8a9c5106a8d40c8e06031be5ad595bd3da1ede5fa390d1b76f3"
+  },
+  "mp-974058": {
+   "nelec": 60,
+   "kpts": [
+    8,
+    8,
+    8
+   ],
+   "input_sha256": "db08c73518fe5b39577d4b16a2ccf047e62dc58e4aa2d9962215d81608d43ecf"
+  },
+  "mp-975882": {
+   "nelec": 28,
+   "kpts": [
+    8,
+    8,
+    9
+   ],
+   "input_sha256": "d2bcac0df71081677342117fb5db85e9eaf535e571b008e73793cc27b435dd16"
+  },
+  "mp-976411": {
+   "nelec": 12,
+   "kpts": [
+    10,
+    10,
+    3
+   ],
+   "input_sha256": "6c6249ff0cceaa5d68e08cbfb9585c6f3db212101ce45cb1f9960916f9b3e92f"
+  },
+  "mp-989695": {
+   "nelec": 76,
+   "kpts": [
+    12,
+    12,
+    4
+   ],
+   "input_sha256": "06f52beece9490be71e2a899750230854b524a685e58829e4ab9981b4e3d8b09"
+  },
+  "mp-1018134": {
+   "why": "전자 수 9.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-1063005": {
+   "why": "전자 수 9.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-1147667": {
+   "why": "전자 수 33.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-1153": {
+   "why": "DFT Li₂S 는 10-09 것을 쓴다"
+  },
+  "mp-1186": {
+   "nelec": 24,
+   "kpts": [
+    8,
+    8,
+    5
+   ],
+   "input_sha256": "c61907b7c00ec79e77cb259f07307d50bb3156dcf70a757b5d10966b69080be8"
+  },
+  "mp-12087": {
+   "nelec": 44,
+   "kpts": [
+    8,
+    8,
+    8
+   ],
+   "input_sha256": "c666043c0789c3aacf2b335ac4ebc1c3043811befeed56cf866d52d2c0e1873c"
+  },
+  "mp-1213016": {
+   "why": "전자 수 33.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-1225811": {
+   "nelec": 44,
+   "kpts": [
+    10,
+    8,
+    8
+   ],
+   "input_sha256": "8505f0d0598ece254995a2d448724f04991637c63456b942f124ffaa3917528d"
+  },
+  "mp-14": {
+   "nelec": 18,
+   "kpts": [
+    7,
+    7,
+    6
+   ],
+   "input_sha256": "347bd6ef8de8eba5528bc63bed5d9e3d8a74331ec538754db963a845fa1ef507"
+  },
+  "mp-2286": {
+   "nelec": 12,
+   "kpts": [
+    8,
+    8,
+    8
+   ],
+   "input_sha256": "976cac9c3558623dfce98846f4dc069b1374fb6590d815045df878767e3fd523"
+  },
+  "mp-684604": {
+   "why": "전자 수 31.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-10173": {
+   "nelec": 6,
+   "kpts": [
+    10,
+    10,
+    5
+   ],
+   "input_sha256": "db6f73eab3bbfd3f0a5acf498525422cca6007a74022d1cc9df148057f3d00c8"
+  },
+  "mp-1057216": {
+   "why": "전자 수 9.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-131": {
+   "nelec": 24,
+   "kpts": [
+    9,
+    9,
+    5
+   ],
+   "input_sha256": "a8094fcefb8a737d3c2c5972c4dfdab9d7430388481f696de1f6a451a7ca7406"
+  },
+  "mp-1925": {
+   "nelec": 18,
+   "kpts": [
+    9,
+    9,
+    9
+   ],
+   "input_sha256": "e7f550943d9456fa14234583b07af2623b7da072862ce315d9a6db682e9ff5eb"
+  },
+  "mp-22899": {
+   "nelec": 10,
+   "kpts": [
+    8,
+    8,
+    8
+   ],
+   "input_sha256": "10e7badac1bc31df5e92383da026eec329c2afbc3129ed1b55bf045b35ed7299"
+  },
+  "mp-760381": {
+   "why": "전자 수 25.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-989782": {
+   "nelec": 38,
+   "kpts": [
+    12,
+    12,
+    7
+   ],
+   "input_sha256": "77b575e81bb58e7347b92f071c477b16bc179d3a52647d04067dbd1e0293753d"
+  },
+  "mp-1010136": {
+   "why": "전자 수 19.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-135": {
+   "why": "전자 수 3.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-30": {
+   "why": "전자 수 19.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-51": {
+   "why": "전자 수 3.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-639751": {
+   "why": "전자 수 7.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  },
+  "mp-8635": {
+   "nelec": 12,
+   "kpts": [
+    10,
+    10,
+    10
+   ],
+   "input_sha256": "e8ae3e7af9d67b37ec28a15513212fbcb5ceba1b5329f7359ae95ff6e7bd269d"
+  },
+  "mp-998890": {
+   "why": "전자 수 19.0 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)"
+  }
+ },
+ "rules": {
+  "LI2S_TOL_EV": "0.001",
+  "FAIL_MARGIN_EV_ATOM": "0.02",
+  "NEAR_TIE_EV": "0.02",
+  "MAX_WINNERS": "6",
+  "MAX_NAT": "81",
+  "MAX_NELEC": "400",
+  "P_FINAL_KBAR": "5.0",
+  "TS_FLAG_EV": "0.01"
+ }
+}
