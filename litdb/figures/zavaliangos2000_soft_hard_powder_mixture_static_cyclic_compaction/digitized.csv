@@ -1,0 +1,275 @@
+# Zavaliangos & Laptev, Acta Mater. 48 (2000) 2565-2570 - values read from Figs 2-9 (the paper has no tables)
+# source: the 1-bit scans embedded in the PDF (about 1000 dpi). Axes: the four frame lines fitted as straight lines, then the dotted grid lines (ticks in Fig. 8) used as knots.
+# one pixel = 0.00012-0.00020 in relative density, 0.007-0.023 in R, 1.7 N in force.
+# check 1: Fig. 6 readings reproduce the density labels printed in Fig. 7 within 0.0003 for 10 of 11 points; the 11th (40 % Al2O3, 10 Hz) reads 0.950 while the label prints 0.960.
+# check 2: the 300 MPa trace of Fig. 2 and the 0 % trace of Fig. 3 agree within 0.001.
+# Fig. 5 (all values) and eight of the twelve Fig. 7 values (all but the three at 20 % and the one at 40 %, 10 Hz) are reproduced within 1 % by power-law fits P = k*D^m: lead 68.5*D^6.21 from the 30 min end points at 12.5, 25 and 50 MPa only; 40 % static 1102*D^13.05 and 40 % 1 Hz 633*D^12.57 from the four Fig. 4 points each. They look like fitted values and not measured points (the paper does not say).
+# err = reading error only. The paper gives no error bars, no repeat counts, and does not say whether densities are in-die or after ejection.
+figure,panel,series,x,x_unit,y,y_unit,err,note
+2,,"0% Al2O3, 300 MPa static",5,s,0.9845,relative density,0.001,lowest ink just right of the axis line = start of dwell
+2,,"0% Al2O3, 300 MPa static",15,s,0.9851,relative density,0.001,
+2,,"0% Al2O3, 300 MPa static",30,s,0.9855,relative density,0.001,
+2,,"0% Al2O3, 300 MPa static",60,s,0.9859,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",100,s,0.9865,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",200,s,0.9883,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",300,s,0.9891,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",400,s,0.9902,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",600,s,0.9914,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",900,s,0.9923,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",1200,s,0.9926,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",1600,s,0.9927,relative density,0.0007,
+2,,"0% Al2O3, 300 MPa static",1803,s,0.9929,relative density,0.0005,end of trace
+2,,"0% Al2O3, 150 MPa static",5,s,0.9734,relative density,0.001,lowest ink just right of the axis line = start of dwell
+2,,"0% Al2O3, 150 MPa static",15,s,0.9742,relative density,0.001,
+2,,"0% Al2O3, 150 MPa static",30,s,0.9748,relative density,0.001,
+2,,"0% Al2O3, 150 MPa static",60,s,0.9753,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",100,s,0.9760,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",200,s,0.9771,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",300,s,0.9776,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",400,s,0.9782,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",600,s,0.9788,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",900,s,0.9793,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",1200,s,0.9799,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",1600,s,0.9800,relative density,0.0007,
+2,,"0% Al2O3, 150 MPa static",1807,s,0.9801,relative density,0.0005,end of trace
+2,,"0% Al2O3, 100 MPa static",5,s,0.9556,relative density,0.001,lowest ink just right of the axis line = start of dwell
+2,,"0% Al2O3, 100 MPa static",15,s,0.9615,relative density,0.001,
+2,,"0% Al2O3, 100 MPa static",30,s,0.9641,relative density,0.001,
+2,,"0% Al2O3, 100 MPa static",60,s,0.9665,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",100,s,0.9679,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",200,s,0.9702,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",300,s,0.9712,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",400,s,0.9716,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",600,s,0.9726,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",900,s,0.9732,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",1200,s,0.9734,relative density,0.0007,
+2,,"0% Al2O3, 100 MPa static",1600,s,0.9736,relative density,0.0007,upper edge of merged band
+2,,"0% Al2O3, 100 MPa static",1800,s,0.9735,relative density,0.001,"end of trace; 100 and 75 MPa traces merged, +-0.001"
+2,,"0% Al2O3, 75 MPa static",5,s,0.9255,relative density,0.001,lowest ink just right of the axis line = start of dwell
+2,,"0% Al2O3, 75 MPa static",15,s,0.9357,relative density,0.001,
+2,,"0% Al2O3, 75 MPa static",30,s,0.9413,relative density,0.001,
+2,,"0% Al2O3, 75 MPa static",60,s,0.9469,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",100,s,0.9512,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",200,s,0.9573,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",300,s,0.9604,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",400,s,0.9627,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",600,s,0.9658,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",900,s,0.9686,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",1200,s,0.9701,relative density,0.0007,
+2,,"0% Al2O3, 75 MPa static",1600,s,0.9717,relative density,0.0007,lower edge of merged band
+2,,"0% Al2O3, 75 MPa static",1800,s,0.9721,relative density,0.001,"end of trace; 100 and 75 MPa traces merged, +-0.001"
+2,,"0% Al2O3, 50 MPa static",5,s,0.8834,relative density,0.001,lowest ink just right of the axis line = start of dwell
+2,,"0% Al2O3, 50 MPa static",15,s,0.8878,relative density,0.001,
+2,,"0% Al2O3, 50 MPa static",30,s,0.8924,relative density,0.001,
+2,,"0% Al2O3, 50 MPa static",60,s,0.8978,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",100,s,0.9031,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",200,s,0.9108,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",300,s,0.9162,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",400,s,0.9202,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",600,s,0.9259,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",900,s,0.9309,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",1200,s,0.9347,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",1600,s,0.9384,relative density,0.0007,
+2,,"0% Al2O3, 50 MPa static",1786,s,0.9397,relative density,0.0005,end of trace
+2,,"0% Al2O3, 25 MPa static",5,s,0.7973,relative density,0.001,lowest ink just right of the axis line = start of dwell
+2,,"0% Al2O3, 25 MPa static",15,s,0.8035,relative density,0.001,
+2,,"0% Al2O3, 25 MPa static",30,s,0.8085,relative density,0.001,
+2,,"0% Al2O3, 25 MPa static",60,s,0.8148,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",100,s,0.8204,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",200,s,0.8294,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",300,s,0.8354,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",400,s,0.8399,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",600,s,0.8466,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",900,s,0.8537,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",1200,s,0.8590,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",1600,s,0.8642,relative density,0.0007,
+2,,"0% Al2O3, 25 MPa static",1801,s,0.8660,relative density,0.0005,end of trace
+2,,"0% Al2O3, 12.5 MPa static",5,s,0.7106,relative density,0.001,lowest ink just right of the axis line = start of dwell
+2,,"0% Al2O3, 12.5 MPa static",15,s,0.7119,relative density,0.001,
+2,,"0% Al2O3, 12.5 MPa static",30,s,0.7138,relative density,0.001,
+2,,"0% Al2O3, 12.5 MPa static",60,s,0.7167,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",100,s,0.7198,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",200,s,0.7257,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",300,s,0.7298,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",400,s,0.7333,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",600,s,0.7387,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",900,s,0.7445,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",1200,s,0.7491,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",1600,s,0.7541,relative density,0.0007,
+2,,"0% Al2O3, 12.5 MPa static",1714,s,0.7552,relative density,0.0005,end of trace
+3,,"0% Al2O3, 300 MPa static",5,s,0.9845,relative density,0.001,lowest ink just right of the axis line = start of dwell
+3,,"0% Al2O3, 300 MPa static",15,s,0.9851,relative density,0.001,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",30,s,0.9855,relative density,0.001,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",60,s,0.9860,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",100,s,0.9868,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",200,s,0.9883,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",300,s,0.9891,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",400,s,0.9901,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",600,s,0.9911,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",900,s,0.9921,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",1200,s,0.9922,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",1600,s,0.9928,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"0% Al2O3, 300 MPa static",1805,s,0.9929,relative density,0.0005,end of trace
+3,,"5% Al2O3, 300 MPa static",5,s,0.9815,relative density,0.001,lowest ink just right of the axis line = start of dwell
+3,,"5% Al2O3, 300 MPa static",15,s,0.9824,relative density,0.001,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",30,s,0.9832,relative density,0.001,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",60,s,0.9839,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",100,s,0.9850,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",200,s,0.9863,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",300,s,0.9871,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",400,s,0.9883,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",600,s,0.9899,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",900,s,0.9909,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",1200,s,0.9913,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",1600,s,0.9915,relative density,0.0007,edge of merged 0 and 5 % band
+3,,"5% Al2O3, 300 MPa static",1805,s,0.9920,relative density,0.0005,end of trace
+3,,"20% Al2O3, 300 MPa static",5,s,0.9575,relative density,0.001,lowest ink just right of the axis line = start of dwell
+3,,"20% Al2O3, 300 MPa static",15,s,0.9610,relative density,0.001,
+3,,"20% Al2O3, 300 MPa static",30,s,0.9628,relative density,0.001,
+3,,"20% Al2O3, 300 MPa static",60,s,0.9647,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",100,s,0.9665,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",200,s,0.9685,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",300,s,0.9700,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",400,s,0.9710,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",600,s,0.9724,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",900,s,0.9736,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",1200,s,0.9744,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",1600,s,0.9750,relative density,0.0007,
+3,,"20% Al2O3, 300 MPa static",1804,s,0.9758,relative density,0.0005,end of trace
+3,,"40% Al2O3, 300 MPa static",5,s,0.8756,relative density,0.001,lowest ink just right of the axis line = start of dwell
+3,,"40% Al2O3, 300 MPa static",15,s,0.8823,relative density,0.001,
+3,,"40% Al2O3, 300 MPa static",30,s,0.8849,relative density,0.001,
+3,,"40% Al2O3, 300 MPa static",60,s,0.8879,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",100,s,0.8904,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",200,s,0.8941,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",300,s,0.8965,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",400,s,0.8985,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",600,s,0.9010,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",900,s,0.9039,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",1200,s,0.9057,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",1600,s,0.9072,relative density,0.0007,
+3,,"40% Al2O3, 300 MPa static",1747,s,0.9077,relative density,0.0005,end of trace
+3,,"60% Al2O3, 300 MPa static",5,s,0.7744,relative density,0.001,lowest ink just right of the axis line = start of dwell
+3,,"60% Al2O3, 300 MPa static",15,s,0.7756,relative density,0.001,
+3,,"60% Al2O3, 300 MPa static",30,s,0.7766,relative density,0.001,
+3,,"60% Al2O3, 300 MPa static",60,s,0.7779,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",100,s,0.7795,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",200,s,0.7816,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",300,s,0.7829,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",400,s,0.7839,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",600,s,0.7855,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",900,s,0.7870,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",1200,s,0.7880,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",1600,s,0.7888,relative density,0.0007,
+3,,"60% Al2O3, 300 MPa static",1804,s,0.7889,relative density,0.0005,end of trace
+3,,"80% Al2O3, 300 MPa static",5,s,0.7081,relative density,0.001,lowest ink just right of the axis line = start of dwell
+3,,"80% Al2O3, 300 MPa static",15,s,0.7095,relative density,0.001,
+3,,"80% Al2O3, 300 MPa static",30,s,0.7109,relative density,0.001,
+3,,"80% Al2O3, 300 MPa static",60,s,0.7122,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",100,s,0.7132,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",200,s,0.7147,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",300,s,0.7158,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",400,s,0.7167,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",600,s,0.7170,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",900,s,0.7179,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",1200,s,0.7184,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",1600,s,0.7181,relative density,0.0007,
+3,,"80% Al2O3, 300 MPa static",1804,s,0.7181,relative density,0.0005,end of trace
+4,,"40% Al2O3, static, 30 min",75,MPa,0.8111,relative density,0.0005,diamond centre
+4,,"40% Al2O3, static, 30 min",150,MPa,0.8629,relative density,0.0005,diamond centre
+4,,"40% Al2O3, static, 30 min",300,MPa,0.9080,relative density,0.0005,diamond centre
+4,,"40% Al2O3, static, 30 min",450,MPa,0.9289,relative density,0.0005,diamond centre
+4,,"40% Al2O3, cyclic 1 Hz, 30 min",75,MPa (peak),0.8432,relative density,0.0005,triangle: base minus legend offset
+4,,"40% Al2O3, cyclic 1 Hz, 30 min",150,MPa (peak),0.8919,relative density,0.0005,triangle: base minus legend offset
+4,,"40% Al2O3, cyclic 1 Hz, 30 min",300,MPa (peak),0.9460,relative density,0.0005,triangle: base minus legend offset
+4,,"40% Al2O3, cyclic 1 Hz, 30 min",450,MPa (peak),0.9700,relative density,0.0005,triangle: base minus legend offset
+5,,Rs static (left axis),0.8,relative density,3.48,p_mixture/p_lead,0.03,D outside Fig. 4 static range (0.811-0.929)
+5,,Rc cyclic 1 Hz (left axis),0.8,relative density,2.24,p_mixture/p_lead,0.03,D outside Fig. 4 cyclic range (0.843-0.970)
+5,,Rs/Rc (right axis),0.8,relative density,1.560,ratio,0.002,
+5,,Rs static (left axis),0.85,relative density,5.27,p_mixture/p_lead,0.03,
+5,,Rc cyclic 1 Hz (left axis),0.85,relative density,3.29,p_mixture/p_lead,0.03,
+5,,Rs/Rc (right axis),0.85,relative density,1.607,ratio,0.002,
+5,,Rs static (left axis),0.9,relative density,7.81,p_mixture/p_lead,0.03,
+5,,Rc cyclic 1 Hz (left axis),0.9,relative density,4.75,p_mixture/p_lead,0.03,
+5,,Rs/Rc (right axis),0.9,relative density,1.653,ratio,0.002,
+5,,Rs static (left axis),0.95,relative density,11.32,p_mixture/p_lead,0.03,D outside Fig. 4 static range (0.811-0.929)
+5,,Rc cyclic 1 Hz (left axis),0.95,relative density,6.68,p_mixture/p_lead,0.03,
+5,,Rs/Rc (right axis),0.95,relative density,1.696,ratio,0.002,
+6,,static,0,vol% Al2O3,0.9831,relative density,0.001,
+6,,static,5,vol% Al2O3,0.9849,relative density,0.001,partly hidden: lower tip plus half height
+6,,static,10,vol% Al2O3,0.9730,relative density,0.0005,
+6,,static,20,vol% Al2O3,0.9757,relative density,0.001,Fig. 7 prints 0.976; partly hidden: lower tip plus half height
+6,,static,40,vol% Al2O3,0.8930,relative density,0.0005,Fig. 7 prints 0.893
+6,,static,60,vol% Al2O3,0.7893,relative density,0.0005,Fig. 7 prints 0.789
+6,,static,80,vol% Al2O3,0.7180,relative density,0.0005,Fig. 7 prints 0.718
+6,,cyclic 1 Hz,0,vol% Al2O3,0.9941,relative density,0.0005,
+6,,cyclic 1 Hz,5,vol% Al2O3,0.9920,relative density,0.0005,
+6,,cyclic 1 Hz,10,vol% Al2O3,0.9879,relative density,0.0005,
+6,,cyclic 1 Hz,20,vol% Al2O3,0.9810,relative density,0.0005,Fig. 7 prints 0.981
+6,,cyclic 1 Hz,40,vol% Al2O3,0.9362,relative density,0.0005,Fig. 7 prints 0.936
+6,,cyclic 1 Hz,60,vol% Al2O3,0.8550,relative density,0.0005,Fig. 7 prints 0.855
+6,,cyclic 1 Hz,80,vol% Al2O3,0.7929,relative density,0.0005,Fig. 7 prints 0.793
+6,,cyclic 10 Hz,40,vol% Al2O3,0.9499,relative density,0.0005,Fig. 7 prints 0.960
+6,,cyclic 10 Hz,60,vol% Al2O3,0.8780,relative density,0.0005,Fig. 7 prints 0.878
+6,,cyclic 10 Hz,80,vol% Al2O3,0.8131,relative density,0.0005,Fig. 7 prints 0.813
+7,,static,20,vol% Al2O3,2.53,p_mixture/p_lead,0.1,printed density label 0.976; overlapping markers
+7,,static,40,vol% Al2O3,8.84,p_mixture/p_lead,0.1,printed density label 0.893
+7,,static,60,vol% Al2O3,19.05,p_mixture/p_lead,0.05,printed density label 0.789
+7,,static,80,vol% Al2O3,34.20,p_mixture/p_lead,0.05,printed density label 0.718
+7,,cyclic 1 Hz,20,vol% Al2O3,1.49,p_mixture/p_lead,0.1,printed density label 0.981; overlapping markers
+7,,cyclic 1 Hz,40,vol% Al2O3,6.64,p_mixture/p_lead,0.1,printed density label 0.936; overlapping markers
+7,,cyclic 1 Hz,60,vol% Al2O3,11.60,p_mixture/p_lead,0.05,printed density label 0.855
+7,,cyclic 1 Hz,80,vol% Al2O3,18.51,p_mixture/p_lead,0.05,printed density label 0.793
+7,,cyclic 10 Hz,20,vol% Al2O3,1.57,p_mixture/p_lead,0.1,printed density label 0.980; overlapping markers
+7,,cyclic 10 Hz,40,vol% Al2O3,5.95,p_mixture/p_lead,0.1,printed density label 0.960; overlapping markers
+7,,cyclic 10 Hz,60,vol% Al2O3,9.79,p_mixture/p_lead,0.05,printed density label 0.878
+7,,cyclic 10 Hz,80,vol% Al2O3,15.79,p_mixture/p_lead,0.05,printed density label 0.813
+8,,"60% Al2O3, 10 Hz, Pmax 300 MPa",1,cycles,0.7739,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"60% Al2O3, 10 Hz, Pmax 300 MPa",200,cycles,0.8030,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"60% Al2O3, 10 Hz, Pmax 300 MPa",1800,cycles,0.8519,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"60% Al2O3, 10 Hz, Pmax 300 MPa",4500,cycles,0.8625,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"60% Al2O3, 10 Hz, Pmax 300 MPa",9000,cycles,0.8744,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"60% Al2O3, 10 Hz, Pmax 300 MPa",18000,cycles,0.8780,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"60% Al2O3, 1 Hz (open), Pmax 300 MPa",1800,cycles,0.8550,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"80% Al2O3, 10 Hz, Pmax 300 MPa",1,cycles,0.7079,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"80% Al2O3, 10 Hz, Pmax 300 MPa",200,cycles,0.7720,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"80% Al2O3, 10 Hz, Pmax 300 MPa",1800,cycles,0.7893,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"80% Al2O3, 10 Hz, Pmax 300 MPa",4500,cycles,0.7941,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"80% Al2O3, 10 Hz, Pmax 300 MPa",9000,cycles,0.8001,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"80% Al2O3, 10 Hz, Pmax 300 MPa",18000,cycles,0.8130,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"80% Al2O3, 1 Hz (open), Pmax 300 MPa",1800,cycles,0.7919,relative density,0.0005,cycle count rounded from log axis (read within 0.7 %)
+8,,"60% Al2O3, drawn line",,log10(cycles),0.7657 + 0.0259*log10(N),relative density,0.0006,straight line fitted to the drawn line
+8,,"80% Al2O3, drawn line",,log10(cycles),0.7105 + 0.0238*log10(N),relative density,0.0005,straight line fitted to the drawn line
+9,,"0% static 150 MPa, peak",0.1,mm,1160,N,20,upper edge of the line (1169) minus half a line width; merged with the axis line: visible maximum = lower bound
+9,,"40% static 150 MPa, peak",0.1,mm,1285,N,20,upper edge (1296) minus half a line width; merged with the axis line and the cyclic trace: visible maximum = lower bound
+9,,"40% cyclic 150 MPa, peak",0.2,mm,2295,N,20,upper edge (2306) minus half a line width
+9,,"40% cyclic, band median",0.5,mm,1962,N,band,band 1706-2203 N within +-0.12 mm
+9,,"40% static, line centre",0.5,mm,1156,N,25,
+9,,"0% static, line centre",0.5,mm,910,N,20,
+9,,"40% cyclic, band median",1,mm,1714,N,band,band 1378-2019 N within +-0.12 mm
+9,,"40% static, line centre",1,mm,1093,N,25,
+9,,"0% static, line centre",1,mm,880,N,20,
+9,,"40% cyclic, band median",2,mm,1590,N,band,band 1314-1886 N within +-0.12 mm
+9,,"40% static, line centre",2,mm,1006,N,25,
+9,,"0% static, line centre",2,mm,863,N,20,
+9,,"40% cyclic, band median",3,mm,1504,N,band,band 1128-1816 N within +-0.12 mm
+9,,"40% static, line centre",3,mm,995,N,25,
+9,,"0% static, line centre",3,mm,855,N,20,
+9,,"40% cyclic, band median",4,mm,1323,N,band,band 1041-1688 N within +-0.12 mm
+9,,"40% static, line centre",4,mm,959,N,25,
+9,,"0% static, line centre",4,mm,840,N,20,
+9,,"40% cyclic, band median",5,mm,1218,N,band,band 972-1435 N within +-0.12 mm
+9,,"40% static, line centre",5,mm,885,N,25,
+9,,"0% static, line centre",5,mm,810,N,20,
+9,,"40% cyclic, band median",6,mm,1065,N,band,band 954-1238 N within +-0.12 mm
+9,,"40% static, line centre",6,mm,787,N,25,merged with the 0 % trace
+9,,"0% static, line centre",6,mm,787,N,20,merged with the 40 % static trace
+9,,"40% cyclic, band median",8,mm,795,N,band,band 742-878 N within +-0.12 mm
+9,,"40% static, line centre",8,mm,606,N,25,merged with the 0 % trace
+9,,"0% static, line centre",8,mm,606,N,20,merged with the 40 % static trace
+9,,"40% cyclic, band median",10,mm,540,N,band,band 507-573 N within +-0.12 mm
+9,,"40% static, line centre",10,mm,450,N,25,
+9,,"0% static, line centre",10,mm,366,N,20,
+9,,"40% cyclic, band median",11.5,mm,306,N,band,band 252-336 N within +-0.12 mm
+9,,"40% static, line centre",11.5,mm,306,N,25,merged with the cyclic trace
+9,,"0% static, line centre",11.5,mm,172,N,20,

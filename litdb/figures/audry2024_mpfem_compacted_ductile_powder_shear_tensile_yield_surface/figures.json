@@ -1,0 +1,949 @@
+{
+ "slug": "audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-24",
+ "sources": [
+  "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Numerical sample used in the present study. Dark particles correspond to the 50-particle elementary volume.",
+   "rotated_deg": 0,
+   "bbox": [
+    95,
+    47,
+    449,
+    240.5
+   ],
+   "w": 1476,
+   "h": 808,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Method for determining yield surfaces. Loading and unloading refer to compaction and release, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    78,
+    46.5,
+    467,
+    253
+   ],
+   "w": 1621,
+   "h": 862,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Iso-specific contact area and yield surfaces associated to prior isotropic loading of relative density ρ = 0.91, with (a, b) γ = 1 J m⁻², (b, c) γ = 10 J m⁻². The numbers correspond to iso-values of specific contact area for each curve and are expressed in mm⁻¹. The dotted line corresponds to the initial loading path and the star symbol to the loading point.",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    46,
+    510.3,
+    466.5
+   ],
+   "w": 1986,
+   "h": 1753,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Stress–strain curves associated with different reloading paths (numbered from ① to ④), for an initial isotropic loading of relative density ρ = 0.91, with a surface energy γ = 10 J m⁻². (a) corresponds to purely isotropic reloading directions, (b) to purely deviatoric reloading directions in the strain space.",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    46,
+    510.3,
+    262
+   ],
+   "w": 1986,
+   "h": 901,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Former MPFEM results: (a) Yield surface at a relative density ρ = 0.70 for isotropic loading with plastic strain response envelopes (in black) providing the direction of plastic strain increments, from Abdelmoula et al. (2017) (the black dot on the right marks the loading point); (b) rotational and isotropic hardening mechanisms after a change in the loading direction, from Harthong et al. (2012).",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    46,
+    510.3,
+    273.5
+   ],
+   "w": 1986,
+   "h": 949,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Cross-sectional view of the EV after an isotropic compression (a) at the end of the elastic unloading, and (b) at the end of a reloading step close to a simple x-axis tensile reloading.",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    46.5,
+    510.3,
+    219
+   ],
+   "w": 1986,
+   "h": 720,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Yield surfaces and limit surfaces vs. relative density, for (a) isotropic, and (b) closed-die loadings, with a surface energy γ = 10 J m⁻².",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    225.5,
+    487,
+    434
+   ],
+   "w": 1789,
+   "h": 870,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. (a) Illustration of the determination of the simple compressive yield stress σ_y^1ax and of the uniaxial tensile strength σ_lim^1ax, in the case of a closed-die loading of relative density ρ = 0.85 with γ = 10 J m⁻². (b) Evolution of the uniaxial yield strength (in compression) σ_y^1ax and of the uniaxial tensile strength σ_lim^1ax with the relative density ρ, for isotropic and closed-die loadings, with a surface energy γ = 10 J m⁻².",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    46,
+    510.3,
+    271.5
+   ],
+   "w": 1986,
+   "h": 941,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 11,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. (a) Simple tensile failure stress vs. relative density, and (b) simple compressive yield stress vs. relative density, after the closed-die compression of an iron powder (Dorémus and Puente, 2002; Dorémus, 2008).",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    46,
+    510.3,
+    263
+   ],
+   "w": 1986,
+   "h": 905,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 원본을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Values of the material parameters used in the MPFEM numerical simulations. (E 10,000 MPa · ν 0.435 · K 15.5 MPa · n 0.35 · σ0 5.0 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    124,
+    48,
+    418,
+    104.5
+   ],
+   "w": 1635,
+   "h": 315,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표 제목부터 끝줄까지만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "열어서 제목 · 머리 행 · 단위 행 · 값 행을 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 3,
+   "file": "eq_01_averaged_hencky_strain.png",
+   "caption": "식 1 · 평균 Hencky 변형률 h = ½ ln(F·Fᵀ)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    410.0,
+    510.3,
+    433.6
+   ],
+   "w": 2513,
+   "h": 132,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 3,
+   "file": "eq_02_love_weber_averaged_stress.png",
+   "caption": "식 2 · Love–Weber 평균 응력 σ = (1/V) Σ f ⊗ ℓ (접촉마다 한 번)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    484.2,
+    510.3,
+    511.6
+   ],
+   "w": 2513,
+   "h": 153,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 4,
+   "file": "eq_03_power_law_hardening.png",
+   "caption": "식 3 · 납 입자의 항복 σ_y = σ0 + K ε_pⁿ (von Mises · 등방 경화)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    200.0,
+    510.3,
+    217.2
+   ],
+   "w": 2513,
+   "h": 96,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 4,
+   "file": "eq_04_degree_of_contact_max_stress.png",
+   "caption": "식 4 · 참 접촉 비 α = σ_max/(p0 + σ_max) (Pullen–Williamson 1972 · p0 = 3σ0)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    391.2,
+    510.3,
+    416.8
+   ],
+   "w": 2513,
+   "h": 143,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 5,
+   "file": "eq_05_mean_stress.png",
+   "caption": "식 5 · 평균 응력 σ_m = ⅓ Tr σ (압축이 양)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    370.4,
+    510.3,
+    391.8
+   ],
+   "w": 2513,
+   "h": 120,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 5,
+   "file": "eq_06_deviatoric_stress.png",
+   "caption": "식 6 · 편차 응력 σ_d = σ_I − ½(σ_II + σ_III)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    392.0,
+    510.3,
+    416.2
+   ],
+   "w": 2513,
+   "h": 136,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 5,
+   "file": "eq_07_volumetric_strain.png",
+   "caption": "식 7 · 부피 변형률 h_v = Tr h",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    430.4,
+    510.3,
+    446.2
+   ],
+   "w": 2513,
+   "h": 88,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 5,
+   "file": "eq_08_deviatoric_strain.png",
+   "caption": "식 8 · 편차 변형률 h_d = ⅔[h_I − ½(h_II + h_III)]",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    447.2,
+    510.3,
+    473.6
+   ],
+   "w": 2513,
+   "h": 148,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 6,
+   "file": "eq_09_specific_contact_area.png",
+   "caption": "식 9 · 부피당 접촉 면적 Γ = S/V = S/(V0 det F) (지금 부피로 나눔)",
+   "rotated_deg": 0,
+   "bbox": [
+    58,
+    510.4,
+    510.3,
+    535.2
+   ],
+   "w": 2513,
+   "h": 139,
+   "dpi": 400,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 밑줄 (텐서) · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p01_abstract_gamma_as_strength_indicator",
+   "page": 1,
+   "file": "txt_p01_abstract_gamma_as_strength_indicator.png",
+   "caption": "초록 — 부피당 접촉 면적을 기계 강도의 지표로 썼고 항복면과 접촉 분리 문턱면을 그렸다 (숫자 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    193,
+    262.2,
+    510.3,
+    388.2
+   ],
+   "w": 1323,
+   "h": 526,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p02_dem_node_rigid_moderate_density",
+   "page": 2,
+   "file": "txt_p02_dem_node_rigid_moderate_density.png",
+   "caption": "DEM 의 한계 — 노드 하나가 단단한 입자라 중간 밀도까지 · 그 뒤 넓힌 논문들",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    246.8,
+    510.3,
+    371.6
+   ],
+   "w": 1986,
+   "h": 521,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p02_mpfem_shape_change_cost_high",
+   "page": 2,
+   "file": "txt_p02_mpfem_shape_change_cost_high.png",
+   "caption": "MPFEM — 입자마다 메시 · 모양이 바뀌는 연성 입자 · 정보는 많지만 비용이 크다 · MPM 형제 방법",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    370.4,
+    510.3,
+    495.3
+   ],
+   "w": 1986,
+   "h": 521,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p03_ev50_296_particles_boundary_displacement",
+   "page": 3,
+   "file": "txt_p03_ev50_296_particles_boundary_displacement.png",
+   "caption": "시료 — 속 50 + 둘레 296 = 346 입자 · YADE 배치 · 둘레 입자에 변위를 준다 · 메시 근거는 앞 논문",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    261.2,
+    510.3,
+    370.0
+   ],
+   "w": 1986,
+   "h": 454,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p04_details_in_audry2023_lead_chen2007",
+   "page": 4,
+   "file": "txt_p04_details_in_audry2023_lead_chen2007.png",
+   "caption": "입자 수 · 경계 · 검증은 Audry 2023 에 · 물성은 Chen 2007 의 납에서 점성을 뺀 것",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      34.0,
+      126.0,
+      510.3,
+      159.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      34.0,
+      219.6,
+      510.3,
+      263.2
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 334,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p04_adhesion_gamma_1_10_roughness_alpha",
+   "page": 4,
+   "file": "txt_p04_adhesion_gamma_1_10_roughness_alpha.png",
+   "caption": "부착 접촉 — γ = 붙은 두 면을 떼는 단위 면적 일 · 1–10 J/m² (하한 · 상한) · 거칠기 α 로 무게",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    262.8,
+    510.3,
+    391.4
+   ],
+   "w": 1986,
+   "h": 536,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p04_p0_3sigma0_friction_0p1",
+   "page": 4,
+   "file": "txt_p04_p0_3sigma0_friction_0p1.png",
+   "caption": "p0 = 3σ0 · Coulomb 마찰 0.1 · 전단 부착 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    417.0,
+    510.3,
+    471.8
+   ],
+   "w": 1986,
+   "h": 229,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p04_step1_relative_density_definition",
+   "page": 4,
+   "file": "txt_p04_step1_relative_density_definition.png",
+   "caption": "1 단계 누르기 — 목표 상대밀도 ρ (\"defined as ρ = V/V0\") · 등방 또는 일축",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    532.8,
+    510.3,
+    604.0
+   ],
+   "w": 1986,
+   "h": 297,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p04_step2_unloading_close_to_zero",
+   "page": 4,
+   "file": "txt_p04_step2_unloading_close_to_zero.png",
+   "caption": "2 단계 빼기 — 0 에 가까운 응력까지 · 등방 변위 · 순수 탄성으로 가정",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    603.6,
+    510.3,
+    646.6
+   ],
+   "w": 1986,
+   "h": 180,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p05_yield_criterion_0p3pct_dissipation",
+   "page": 5,
+   "file": "txt_p05_yield_criterion_0p3pct_dissipation.png",
+   "caption": "항복 기준 — 소산 에너지가 뺀 뒤 값의 0.3 % 넘게 늘 때 (낮은 밀도는 0.7 % · 각주 1)",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      34.0,
+      274.0,
+      510.3,
+      326.6
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      34.0,
+      667.6,
+      510.3,
+      690.0
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 328,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p05_small_hysteresis_upper_bound",
+   "page": 5,
+   "file": "txt_p05_small_hysteresis_upper_bound.png",
+   "caption": "빼고 다시 누를 때의 작은 이력 · 여기 항복면은 상한",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    494.8,
+    510.3,
+    568.0
+   ],
+   "w": 1986,
+   "h": 306,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p05_p06_contact_loss_dissipation_not_available",
+   "page": 5,
+   "file": "txt_p05_p06_contact_loss_dissipation_not_available.png",
+   "caption": "접촉이 떨어지면 α 를 0 으로 되돌린다 · 그 소산을 꺼내지 못해 무시했고 그래서 Γ 를 본다",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      34.0,
+      598.6,
+      510.3,
+      651.4
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      34.0,
+      487.2,
+      510.3,
+      508.6
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 325,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p06_gamma_total_contact_area_first_order",
+   "page": 6,
+   "file": "txt_p06_gamma_total_contact_area_first_order.png",
+   "caption": "S = 부피 안 접촉 면적의 합 · Γ 가 늘면 굳음, 줄면 무름으로 읽는 1 차 해석 (방향은 무시)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    538.4,
+    510.3,
+    613.2
+   ],
+   "w": 1986,
+   "h": 312,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p07_iso_gamma_overlap_gamma1_gamma10",
+   "page": 7,
+   "file": "txt_p07_iso_gamma_overlap_gamma1_gamma10.png",
+   "caption": "γ 1 과 10 J/m² 에서 등-Γ 곡선이 겹치는 자리 · 인장에서 정점 뒤 연화",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    280.6,
+    510.3,
+    409.2
+   ],
+   "w": 1986,
+   "h": 536,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p07_stress_strain_peak_plateau",
+   "page": 7,
+   "file": "txt_p07_stress_strain_peak_plateau.png",
+   "caption": "그림 4 의 네 길 — 등방 팽창은 정점과 연화 · 편차 변형은 평탄부",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    408.8,
+    510.3,
+    493.0
+   ],
+   "w": 1986,
+   "h": 352,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p08_p09_limit_stress_definition_ranges",
+   "page": 8,
+   "file": "txt_p08_p09_limit_stress_definition_ranges.png",
+   "caption": "한계 응력의 정의 (정점 또는 평탄부) · Γ 문턱 범위 21.0–33.6 · 33.4–33.6 mm⁻¹",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      34.0,
+      668.6,
+      510.3,
+      690.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      34.0,
+      455.0,
+      510.3,
+      518.8
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 371,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p09_gamma_two_drawbacks_cohesive_only",
+   "page": 9,
+   "file": "txt_p09_gamma_two_drawbacks_cohesive_only.png",
+   "caption": "Γ 를 손상 지표로 쓸 때의 두 약점 — 탄성 변형에 흔들림 (부착 접촉에서만 뜻이 섬) · 방향을 무시 — 과 한계면을 그린 법 (등-Γ 곡선에서 알맞은 문턱 범위를 고름 · 누르는 길 둘)",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    518.6,
+    510.3,
+    668.4
+   ],
+   "w": 1986,
+   "h": 625,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p10_two_mechanisms_failure_limit_numerical_noise",
+   "page": 10,
+   "file": "txt_p10_two_mechanisms_failure_limit_numerical_noise.png",
+   "caption": "항복면 = 입자 안 소성 + 마찰 · 한계면 = 접촉 분리 = 파손 한계 · 명시 동역학의 잡음",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    355.0,
+    510.3,
+    522.4
+   ],
+   "w": 1986,
+   "h": 698,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p10_p11_iron_experiment_qualitative_gamma_history",
+   "page": 10,
+   "file": "txt_p10_p11_iron_experiment_qualitative_gamma_history.png",
+   "caption": "철분 실험과 정성 비교 · γ 가 상한이라 인장이 큼 · 실험의 가장 낮은 밀도는 약 0.75, 계산은 0.7 아래에서도 강도가 남음 · 거칠기를 넣은 것으로는 모자람 · 까닭 후보",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      34.0,
+      543.2,
+      510.3,
+      690.0
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      34.0,
+      283.6,
+      510.3,
+      369.2
+     ]
+    }
+   ],
+   "w": 1986,
+   "h": 984,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p11_conclusion_indirect_indicator_failure_limit",
+   "page": 11,
+   "file": "txt_p11_conclusion_indirect_indicator_failure_limit.png",
+   "caption": "결론 — Γ 는 손상의 간접 지표 · 한계 응력 = 파손 한계 · 넘으면 접촉이 돌아오지 않는다",
+   "rotated_deg": 0,
+   "bbox": [
+    34.0,
+    404.8,
+    510.3,
+    554.4
+   ],
+   "w": 1986,
+   "h": 624,
+   "dpi": 300,
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "8._The_mesoscale_mechanics_of_compacted_ductile_powders_under_shear_and_tensile_loads.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

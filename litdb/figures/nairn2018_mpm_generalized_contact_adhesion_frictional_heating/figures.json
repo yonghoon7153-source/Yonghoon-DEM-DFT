@@ -1,0 +1,2082 @@
+{
+ "slug": "nairn2018_mpm_generalized_contact_adhesion_frictional_heating",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-24",
+ "sources": [
+  "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Material points in a 2D MPM model having two different material types on either side of a contact surface. The normal vector n̂ is defined as directed from material a to material b. The black dots indicate nodes (such as node i) that have multimaterial fields",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    52,
+    294,
+    360
+   ],
+   "w": 1034,
+   "h": 1284,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 8,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 The sliding block problem. The dimensions used were l = 40 mm, h = 15 mm, and b = 1 mm. The supporting base was 140 × 25 mm (and supported by fixed displacement boundary conditions), the sliding block was offset 10 mm from base’s edge, and the background grid used 5 mm cells",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    54,
+    294,
+    213
+   ],
+   "w": 1034,
+   "h": 663,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 없고 Fig. 3 이 섞여 있어 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Average velocity of the particles in the sliding block as a function of time for three different friction laws. The solid lines are MPM results and the dotted lines are theoretical results for sliding of a rigid block",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    52,
+    549,
+    259
+   ],
+   "w": 1034,
+   "h": 864,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 없고 Fig. 2 와 그 캡션 조각이 섞여 있어 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 9,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Average velocity of the particles in the sliding block as a function of time for a smooth transition from μs = 0.4 to μd = 0.2 using the law in Eq. (42) as a function of v1/2 (in m/s). The solid lines are MPM results. The three dotted lines are theoretical results for sliding of a rigid block for μs = μd = 0.2, μs = 0.4 and μd = 0.2, and μs = μd = 0.4, respectively (from left to right)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    52,
+    294,
+    279
+   ],
+   "w": 1034,
+   "h": 947,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 Fig. 5 와 쪽 머리글까지 한 장이어서 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Total work of friction in the sliding block problem as a function of time for three different friction laws. The solid lines are MPM results and the dotted lines are theoretical result for sliding of a rigid block",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    52,
+    549,
+    246
+   ],
+   "w": 1034,
+   "h": 809,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 Fig. 4 와 쪽 머리글까지 한 장이어서 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 The oscillating block problem. The dimensions used were l = 40 mm, h = 15 mm, and b = 1 mm. The supporting base was 60 × 25 mm (and supported by fixed displacement boundary conditions), the sliding block was offset 10 mm from base’s edge, and the background grid used 2.5 mm cells",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    52,
+    294,
+    228
+   ],
+   "w": 1034,
+   "h": 734,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 Total work of friction in the oscillating block problem as a function of the CFL time step factor. The two curves are for frictional heat found by first or second order methods",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    52,
+    549,
+    247
+   ],
+   "w": 1034,
+   "h": 814,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 The rapidly loaded PBX problem. The dimensions used were 240 × 240 μm. The gray elliptical blocks are HMX material and the white regions binder material. The rectangles on the edges are rigid materials; three walls were fixed and the fourth wall was moved at a constant displacement rate of v(t) = 3.07 m/s. The background grid used 4 μm cells",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    252,
+    549,
+    511
+   ],
+   "w": 1034,
+   "h": 1080,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭에 캡션이 없어 캡션 끝 줄까지 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 11,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 Total work of friction for a specific PBX specimen loaded at a constant rate for 15.8 mus. The two curves are for frictional heat found by first or second order methods",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    250,
+    294,
+    447
+   ],
+   "w": 1034,
+   "h": 822,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "도구가 놓친 그림 (영역 없음) — 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 11,
+   "file": "tab_1.png",
+   "caption": "Table 1 Material properties used for the PBX simulations of HMX in a plastic binder",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    55,
+    294,
+    243.5
+   ],
+   "w": 1034,
+   "h": 786,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "recrop": "도구 크롭이 쪽 전체여서 표 · 제목 · 각주만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "300 dpi 크롭을 열어 축 · 패널 · 범례 · 캡션 끝 줄을 원문 쪽 그림과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "eq-1",
+   "page": 2,
+   "file": "eq_01_nodal_mass.png",
+   "caption": "식 1 · 물질 j 의 노드 질량 m_i,j",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    588,
+    294,
+    623.5
+   ],
+   "w": 1379,
+   "h": 198,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e2",
+   "kind": "equation",
+   "label": "eq-2",
+   "page": 2,
+   "file": "eq_02_nodal_momentum.png",
+   "caption": "식 2 · 물질 j 의 노드 운동량 p_i,j",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    624,
+    294,
+    652.8
+   ],
+   "w": 1379,
+   "h": 161,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e3",
+   "kind": "equation",
+   "label": "eq-3",
+   "page": 2,
+   "file": "eq_03_nodal_force.png",
+   "caption": "식 3 · 물질 j 의 노드 힘 f_i,j (Kirchhoff 응력 τ_p 의 내부력 + 외력) — 둘째 차수 마찰열에 쓴다",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    652.8,
+    294,
+    691
+   ],
+   "w": 1379,
+   "h": 213,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e4",
+   "kind": "equation",
+   "label": "eq-4",
+   "page": 2,
+   "file": "eq_04_nodal_position.png",
+   "caption": "식 4 · 물질 j 의 외삽 위치 x_i,j",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    691,
+    294,
+    721
+   ],
+   "w": 1379,
+   "h": 168,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e5",
+   "kind": "equation",
+   "label": "eq-5",
+   "page": 2,
+   "file": "eq_05_nodal_domain.png",
+   "caption": "식 5 · 물질 j 의 노드 영역 Ω_i,j (3D 부피 · 2D 넓이)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    52,
+    549,
+    85.6
+   ],
+   "w": 1378,
+   "h": 188,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e6",
+   "kind": "equation",
+   "label": "eq-6",
+   "page": 2,
+   "file": "eq_06_domain_gradient.png",
+   "caption": "식 6 · 물질 j 의 영역 기울기 g_i,j",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    85.6,
+    549,
+    117
+   ],
+   "w": 1378,
+   "h": 175,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e7",
+   "kind": "equation",
+   "label": "eq-7",
+   "page": 3,
+   "file": "eq_07_normal_from_gradient.png",
+   "caption": "식 7 · 물질 a 만으로 구한 법선 = 영역 기울기",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    411,
+    294,
+    434
+   ],
+   "w": 1379,
+   "h": 129,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e8",
+   "kind": "equation",
+   "label": "eq-8",
+   "page": 3,
+   "file": "eq_08_separation_position.png",
+   "caption": "식 8 · 위치로 구한 틈 δ_n (0.8 h⊥ 를 뺌) — 인쇄된 그대로",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    226,
+    549,
+    249
+   ],
+   "w": 1378,
+   "h": 129,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e9",
+   "kind": "equation",
+   "label": "eq-9",
+   "page": 3,
+   "file": "eq_09_displacement_extrapolation.png",
+   "caption": "식 9 · 변위 외삽 (위치 대신)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    457,
+    549,
+    496
+   ],
+   "w": 1378,
+   "h": 218,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e10",
+   "kind": "equation",
+   "label": "eq-10",
+   "page": 3,
+   "file": "eq_10_separation_displacement.png",
+   "caption": "식 10 · 변위로 구한 틈 δ_n (h⊥ 보정 없음) — 인쇄된 그대로",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    538,
+    549,
+    561
+   ],
+   "w": 1378,
+   "h": 129,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e11",
+   "kind": "equation",
+   "label": "eq-11",
+   "page": 4,
+   "file": "eq_11_contact_area.png",
+   "caption": "식 11 · 노드의 접촉 넓이 A_c",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    134,
+    294,
+    174
+   ],
+   "w": 1379,
+   "h": 223,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e12",
+   "kind": "equation",
+   "label": "eq-12",
+   "page": 4,
+   "file": "eq_12_stick_momentum_change.png",
+   "caption": "식 12 · 질량중심 속도로 붙이는 데 드는 운동량 변화 Δp_i,a",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    364,
+    294,
+    400
+   ],
+   "w": 1379,
+   "h": 201,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e13",
+   "kind": "equation",
+   "label": "eq-13",
+   "page": 4,
+   "file": "eq_13_com_velocity.png",
+   "caption": "식 13 · 질량중심 속도 v_i^(c)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    424,
+    294,
+    466
+   ],
+   "w": 1379,
+   "h": 234,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e14",
+   "kind": "equation",
+   "label": "eq-14",
+   "page": 4,
+   "file": "eq_14_relative_velocity_reduced_mass.png",
+   "caption": "식 14 · 물질 b 와 a 의 속도 차 Δv_i = Δp_i,a / m_i,red",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    595,
+    294,
+    630
+   ],
+   "w": 1379,
+   "h": 195,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e15",
+   "kind": "equation",
+   "label": "eq-15",
+   "page": 4,
+   "file": "eq_15_normal_tangential_split.png",
+   "caption": "식 15 · Δp 를 접촉 압력 N 과 붙임 견인 S_stick 으로 나눔",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    684,
+    294,
+    721
+   ],
+   "w": 1379,
+   "h": 206,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e16",
+   "kind": "equation",
+   "label": "eq-16",
+   "page": 4,
+   "file": "eq_16_general_friction_law.png",
+   "caption": "식 16 · 임의의 마찰 법칙 S_slide = f(N, A_c, Δv′, …)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    176,
+    549,
+    202
+   ],
+   "w": 1378,
+   "h": 146,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e17",
+   "kind": "equation",
+   "label": "eq-17",
+   "page": 4,
+   "file": "eq_17_sliding_momentum_change.png",
+   "caption": "식 17 · 미끄러질 때의 운동량 변화",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    418,
+    549,
+    444
+   ],
+   "w": 1378,
+   "h": 145,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e18",
+   "kind": "equation",
+   "label": "eq-18",
+   "page": 4,
+   "file": "eq_18_update_momenta.png",
+   "caption": "식 18 · 두 물질의 운동량 고침",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    471,
+    549,
+    496.5
+   ],
+   "w": 1378,
+   "h": 143,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e19",
+   "kind": "equation",
+   "label": "eq-19",
+   "page": 4,
+   "file": "eq_19_update_forces.png",
+   "caption": "식 19 · 두 물질의 노드 힘 고침",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    547,
+    549,
+    585
+   ],
+   "w": 1378,
+   "h": 212,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e20",
+   "kind": "equation",
+   "label": "eq-20",
+   "page": 5,
+   "file": "eq_20_coulomb.png",
+   "caption": "식 20 · Coulomb 마찰의 운동량 변화",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    137,
+    294,
+    161
+   ],
+   "w": 1379,
+   "h": 134,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e21",
+   "kind": "equation",
+   "label": "eq-21",
+   "page": 5,
+   "file": "eq_21_final_sliding_velocity.png",
+   "caption": "식 21 · 마찰을 넣은 뒤의 미끄럼 속도 Δv′",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    271,
+    294,
+    336
+   ],
+   "w": 1379,
+   "h": 362,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e22",
+   "kind": "equation",
+   "label": "eq-22",
+   "page": 5,
+   "file": "eq_22_velocity_dependent_implicit.png",
+   "caption": "식 22 · 속도에 비례해 커지는 마찰계수 (음함수 꼴)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    394,
+    294,
+    433
+   ],
+   "w": 1379,
+   "h": 218,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e23",
+   "kind": "equation",
+   "label": "eq-23",
+   "page": 5,
+   "file": "eq_23_velocity_dependent_solved.png",
+   "caption": "식 23 · 식 22 를 푼 꼴 — 인쇄된 그대로 (분모 부호는 카드 §14)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    453,
+    294,
+    489
+   ],
+   "w": 1379,
+   "h": 201,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e24",
+   "kind": "equation",
+   "label": "eq-24",
+   "page": 5,
+   "file": "eq_24_shear_adhesion.png",
+   "caption": "식 24 · 전단 부착 세기 S_a 를 더한 미끄럼 힘",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    177,
+    549,
+    199.5
+   ],
+   "w": 1378,
+   "h": 126,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e25",
+   "kind": "equation",
+   "label": "eq-25",
+   "page": 5,
+   "file": "eq_25_elliptical_adhesion_failure.png",
+   "caption": "식 25 · 떨어진 면이 계속 붙는지 정하는 타원 기준 (S_a · N_a)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    346.5,
+    549,
+    388
+   ],
+   "w": 1378,
+   "h": 231,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e26",
+   "kind": "equation",
+   "label": "eq-26",
+   "page": 6,
+   "file": "eq_26_friction_work_integral.png",
+   "caption": "식 26 · 한 걸음의 마찰 일 적분",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    48,
+    294,
+    85
+   ],
+   "w": 1379,
+   "h": 207,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e27",
+   "kind": "equation",
+   "label": "eq-27",
+   "page": 6,
+   "file": "eq_27_first_order_work.png",
+   "caption": "식 27 · 1차 마찰 일 W_1 (속도 일정)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    164,
+    294,
+    200
+   ],
+   "w": 1379,
+   "h": 201,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e28",
+   "kind": "equation",
+   "label": "eq-28",
+   "page": 6,
+   "file": "eq_28_velocity_within_step.png",
+   "caption": "식 28 · 걸음 안의 미끄럼 속도 — 인쇄된 그대로 (부호는 카드 §14)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    338,
+    294,
+    365
+   ],
+   "w": 1379,
+   "h": 151,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e29",
+   "kind": "equation",
+   "label": "eq-29",
+   "page": 6,
+   "file": "eq_29_relative_acceleration.png",
+   "caption": "식 29 · 미끄럼 면의 상대 가속도 Δa′",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    403,
+    294,
+    445
+   ],
+   "w": 1379,
+   "h": 235,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e30",
+   "kind": "equation",
+   "label": "eq-30",
+   "page": 6,
+   "file": "eq_30_stick_force_change.png",
+   "caption": "식 30 · Δf_i,a",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    470,
+    294,
+    505
+   ],
+   "w": 1379,
+   "h": 195,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e31",
+   "kind": "equation",
+   "label": "eq-31",
+   "page": 6,
+   "file": "eq_31_work_with_acceleration.png",
+   "caption": "식 31 · 가속도 항을 넣은 마찰 일",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    590,
+    294,
+    660
+   ],
+   "w": 1379,
+   "h": 390,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e32",
+   "kind": "equation",
+   "label": "eq-32",
+   "page": 6,
+   "file": "eq_32_velocity_at_step_start.png",
+   "caption": "식 32 · 걸음 시작 때의 미끄럼 속도 — 인쇄된 그대로 (단위는 카드 §14)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    85,
+    549,
+    120
+   ],
+   "w": 1378,
+   "h": 195,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e33",
+   "kind": "equation",
+   "label": "eq-33",
+   "page": 6,
+   "file": "eq_33_w2_definition.png",
+   "caption": "식 33 · W_2",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    142,
+    549,
+    177
+   ],
+   "w": 1378,
+   "h": 196,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e34",
+   "kind": "equation",
+   "label": "eq-34",
+   "page": 6,
+   "file": "eq_34_second_order_work.png",
+   "caption": "식 34 · 2차 마찰 일 (W_2 < W_1)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    224,
+    549,
+    257
+   ],
+   "w": 1378,
+   "h": 184,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e35",
+   "kind": "equation",
+   "label": "eq-35",
+   "page": 6,
+   "file": "eq_35_slip_start_time.png",
+   "caption": "식 35 · 걸음 안에서 미끄럼이 시작한 때 t_s",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    327,
+    549,
+    365
+   ],
+   "w": 1378,
+   "h": 212,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e36",
+   "kind": "equation",
+   "label": "eq-36",
+   "page": 6,
+   "file": "eq_36_second_order_work_started_in_step.png",
+   "caption": "식 36 · 2차 마찰 일 (W_2 > W_1)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    389,
+    549,
+    426
+   ],
+   "w": 1378,
+   "h": 206,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e37",
+   "kind": "equation",
+   "label": "eq-37",
+   "page": 7,
+   "file": "eq_37_nodal_heat_equation.png",
+   "caption": "식 37 · 노드 열 방정식",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    88,
+    294,
+    125
+   ],
+   "w": 1379,
+   "h": 207,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e38",
+   "kind": "equation",
+   "label": "eq-38",
+   "page": 7,
+   "file": "eq_38_thermal_mass_temperature.png",
+   "caption": "식 38 · 노드 열 질량 · 노드 온도",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    162,
+    294,
+    200
+   ],
+   "w": 1379,
+   "h": 212,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e39",
+   "kind": "equation",
+   "label": "eq-39",
+   "page": 7,
+   "file": "eq_39_reduced_mass_many.png",
+   "caption": "식 39 · 물질이 여럿일 때의 환산 질량",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    656,
+    294,
+    696
+   ],
+   "w": 1379,
+   "h": 223,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e40",
+   "kind": "equation",
+   "label": "eq-40",
+   "page": 7,
+   "file": "eq_40_friction_work_many_materials.png",
+   "caption": "식 40 · 물질이 여럿인 노드의 총 마찰 일",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    50,
+    549,
+    94
+   ],
+   "w": 1378,
+   "h": 246,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e41",
+   "kind": "equation",
+   "label": "eq-41",
+   "page": 8,
+   "file": "eq_41_sliding_block_law.png",
+   "caption": "식 41 · 미끄럼 블록 시험의 마찰 법칙",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    226,
+    294,
+    249
+   ],
+   "w": 1379,
+   "h": 129,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e42",
+   "kind": "equation",
+   "label": "eq-42",
+   "page": 8,
+   "file": "eq_42_smooth_static_dynamic.png",
+   "caption": "식 42 · 정지 → 운동 마찰을 매끈하게 잇는 법칙 (v_1/2)",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    531,
+    549,
+    570
+   ],
+   "w": 1378,
+   "h": 217,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e43",
+   "kind": "equation",
+   "label": "eq-43",
+   "page": 8,
+   "file": "eq_43_smooth_static_dynamic_solved.png",
+   "caption": "식 43 · 식 42 를 S_slide 로 푼 꼴",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    657,
+    549,
+    721
+   ],
+   "w": 1378,
+   "h": 356,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e44",
+   "kind": "equation",
+   "label": "eq-44",
+   "page": 9,
+   "file": "eq_44_oscillating_velocity.png",
+   "caption": "식 44 · 진동 블록의 벽 속도",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    573,
+    549,
+    596
+   ],
+   "w": 1378,
+   "h": 129,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e45",
+   "kind": "equation",
+   "label": "eq-45",
+   "page": 10,
+   "file": "eq_45_cfl_time_step.png",
+   "caption": "식 45 · CFL 시간 간격",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    341,
+    294,
+    375
+   ],
+   "w": 1379,
+   "h": 190,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e46",
+   "kind": "equation",
+   "label": "eq-46",
+   "page": 11,
+   "file": "eq_46_appendix_sliding_traction.png",
+   "caption": "식 46 · 부록 — 접선 견인의 시간 이력",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    627,
+    549,
+    662
+   ],
+   "w": 1378,
+   "h": 195,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e47",
+   "kind": "equation",
+   "label": "eq-47",
+   "page": 12,
+   "file": "eq_47_appendix_onset_time.png",
+   "caption": "식 47 · 부록 — 미끄럼이 시작하는 때 t_i",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    50,
+    294,
+    84.5
+   ],
+   "w": 1379,
+   "h": 193,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e48",
+   "kind": "equation",
+   "label": "eq-48",
+   "page": 12,
+   "file": "eq_48_appendix_acceleration.png",
+   "caption": "식 48 · 부록 — 블록 가속도",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    120,
+    294,
+    154
+   ],
+   "w": 1379,
+   "h": 190,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e49",
+   "kind": "equation",
+   "label": "eq-49",
+   "page": 12,
+   "file": "eq_49_appendix_alpha_beta_gamma.png",
+   "caption": "식 49 · 부록 — α · β · γ",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    172,
+    294,
+    206.5
+   ],
+   "w": 1379,
+   "h": 193,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e50",
+   "kind": "equation",
+   "label": "eq-50",
+   "page": 12,
+   "file": "eq_50_appendix_velocity.png",
+   "caption": "식 50 · 부록 — 강체 블록 속도의 해석해",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    238,
+    294,
+    275
+   ],
+   "w": 1379,
+   "h": 206,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e51",
+   "kind": "equation",
+   "label": "eq-51",
+   "page": 12,
+   "file": "eq_51_appendix_t_psi_phi.png",
+   "caption": "식 51 · 부록 — T · ψ · φ",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    296,
+    294,
+    329
+   ],
+   "w": 1379,
+   "h": 184,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e52",
+   "kind": "equation",
+   "label": "eq-52",
+   "page": 12,
+   "file": "eq_52_appendix_work_integral.png",
+   "caption": "식 52 · 부록 — 총 마찰 일 적분",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    350,
+    294,
+    386
+   ],
+   "w": 1379,
+   "h": 201,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e53",
+   "kind": "equation",
+   "label": "eq-53",
+   "page": 12,
+   "file": "eq_53_appendix_work_k0.png",
+   "caption": "식 53 · 부록 — 마찰 일 (k = 0)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    405,
+    294,
+    440
+   ],
+   "w": 1379,
+   "h": 195,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "e54",
+   "kind": "equation",
+   "label": "eq-54",
+   "page": 12,
+   "file": "eq_54_appendix_work_k.png",
+   "caption": "식 54 · 부록 — 마찰 일 (k ≠ 0)",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    461,
+    294,
+    556
+   ],
+   "w": 1379,
+   "h": 528,
+   "dpi": 400,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "핵심 식 — 도구는 식을 자르지 않는다",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 첨자 · 부호 · 식 번호를 원문과 맞춰 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p1_single_field_stick_only",
+   "page": 1,
+   "file": "txt_p1_single_field_stick_only.png",
+   "caption": "서론 — 한 속도장 MPM 의 접촉은 붙음뿐이고, 물질마다 속도장을 두는 판으로 넘어간다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    303,
+    549,
+    579
+   ],
+   "w": 1034,
+   "h": 1167,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p2_multimaterial_no_self_contact",
+   "page": 2,
+   "file": "txt_p2_multimaterial_no_self_contact.png",
+   "caption": "§2.2 — 접촉 노드의 처리 순서 · 자기 접촉은 다루지 않는다는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    315,
+    549,
+    517
+   ],
+   "w": 1034,
+   "h": 859,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p2_normal_inaccurate_most_common_failure",
+   "page": 2,
+   "file": "txt_p2_normal_inaccurate_most_common_failure.png",
+   "caption": "§2.3 — 접촉이 실패하는 가장 흔한 까닭은 부정확한 법선이라는 문장",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      301,
+      554,
+      549,
+      718.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      46,
+      376,
+      294,
+      403.5
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 832,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p3_single_normal_mvg_avg_sn",
+   "page": 3,
+   "file": "txt_p3_single_normal_mvg_avg_sn.png",
+   "caption": "§2.3 — 두 물질에 법선 하나 · MVG · AVG · SN 세 방법",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      46,
+      529.5,
+      294,
+      718.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      301,
+      56,
+      549,
+      83
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 931,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p3_premature_contact_gap_offset",
+   "page": 3,
+   "file": "txt_p3_premature_contact_gap_offset.png",
+   "caption": "§2.4 — 속도 판정만 쓰면 너무 이르다 · 위치로 구한 틈과 0.8 h⊥",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    118,
+    549,
+    381.5
+   ],
+   "w": 1034,
+   "h": 1115,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p3_displacement_option_two_criteria",
+   "page": 3,
+   "file": "txt_p3_displacement_option_two_criteria.png",
+   "caption": "§2.4 — 변위로 구한 틈 · 접촉 = 두 조건을 모두 만족할 때",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    379,
+    549,
+    631
+   ],
+   "w": 1034,
+   "h": 1067,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p3_p4_contact_area_why_and_terms",
+   "page": 3,
+   "file": "txt_p3_p4_contact_area_why_and_terms.png",
+   "caption": "§2.5 — 세기 항이 있으면 접촉 넓이가 필요하다 · 식 11 의 t · h⊥ · 3D · 축대칭",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      301,
+      666,
+      549,
+      718.5
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      46,
+      56,
+      294,
+      133
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      46,
+      180,
+      294,
+      244.5
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 854,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p4_momentum_vs_force_selfconsistent",
+   "page": 4,
+   "file": "txt_p4_momentum_vs_force_selfconsistent.png",
+   "caption": "§2.6 — 운동량으로 하든 힘으로 하든 한 걸음 안에서 일관되면 같다는 주장",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    591.5,
+    549,
+    718.5
+   ],
+   "w": 1034,
+   "h": 546,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p5_shear_adhesion_strength_sa",
+   "page": 5,
+   "file": "txt_p5_shear_adhesion_strength_sa.png",
+   "caption": "§2.9 — S_a = 계면의 전단 부착 세기 · 이 항 때문에 A_c 가 필요하다",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      301,
+      81,
+      549,
+      170
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      301,
+      205.5,
+      549,
+      246
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 571,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p5_tensile_adhesion_strength_na",
+   "page": 5,
+   "file": "txt_p5_tensile_adhesion_strength_na.png",
+   "caption": "§2.9 — 인장 부착 세기 N_a 와 타원 기준 (식 25) 의 쓰임",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    243,
+    549,
+    455.9
+   ],
+   "w": 1034,
+   "h": 904,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p5_adhesion_reversible_no_history",
+   "page": 5,
+   "file": "txt_p5_adhesion_reversible_no_history.png",
+   "caption": "§2.9 — 이력이 없는 부착 · 떨어졌다가 다시 붙는다",
+   "rotated_deg": 0,
+   "bbox": [
+    301,
+    456.1,
+    549,
+    643.5
+   ],
+   "w": 1034,
+   "h": 798,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p6_sliding_at_step_end_not_second_order",
+   "page": 6,
+   "file": "txt_p6_sliding_at_step_end_not_second_order.png",
+   "caption": "§2.10 — 마찰 일은 걸음 끝에 미끄러지는 노드에서만 센다 · '2차' 는 수렴 차수가 아니다",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      46,
+      666.5,
+      294,
+      718.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      301,
+      56,
+      549,
+      83
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      301,
+      479.5,
+      549,
+      593.5
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 850,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p7_three_materials_lumped_and_rigid",
+   "page": 7,
+   "file": "txt_p7_three_materials_lumped_and_rigid.png",
+   "caption": "§2.12 — 셋 이상이 만나는 노드의 어림 · 단단한 물질과의 접촉",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      46,
+      339.5,
+      294,
+      596
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      301,
+      199.5,
+      549,
+      264.5
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 1372,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p7_p8_sliding_block_conditions",
+   "page": 7,
+   "file": "txt_p7_p8_sliding_block_conditions.png",
+   "caption": "§3 — 미끄럼 블록의 하중 · 재료 · 속도 조건 · Fig. 3 의 세 법칙과 \"agree nearly exactly\"",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      301,
+      604,
+      549,
+      718.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      46,
+      255,
+      294,
+      605.3
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 1969,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p8_angled_surfaces_static_dynamic_fail",
+   "page": 8,
+   "file": "txt_p8_angled_surfaces_static_dynamic_fail.png",
+   "caption": "§3 — 기운 면 재계산 · 정지 / 운동 마찰이 이론보다 일찍 미끄러짐",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      46,
+      604,
+      294,
+      718.5
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      301,
+      274.5,
+      549,
+      528
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 1565,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p9_vhalf_too_abrupt",
+   "page": 9,
+   "file": "txt_p9_vhalf_too_abrupt.png",
+   "caption": "§3 — Fig. 4 의 점선 셋이 무엇인가 · v_1/2 가 너무 작으면 일찍 미끄러진다 · 저자의 추측과 해법",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      46,
+      343.6,
+      294,
+      718.5
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      301,
+      264,
+      549,
+      315
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 1806,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p9_p10_oscillating_block_conditions",
+   "page": 9,
+   "file": "txt_p9_p10_oscillating_block_conditions.png",
+   "caption": "§3 — Fig. 5 의 마찰 일 \"agree well\" · 1차 = 2차인 까닭 · 진동 블록의 하중 · 속도 · 한 번의 붙음–미끄럼–붙음",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      301,
+      314.9,
+      549,
+      571
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      301,
+      602.5,
+      549,
+      718.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      46,
+      245.5,
+      294,
+      335
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 1970,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p10_cfl_second_order_converges_faster",
+   "page": 10,
+   "file": "txt_p10_cfl_second_order_converges_faster.png",
+   "caption": "§3 — CFL 계수 C 에 따른 마찰열 · C < 0.5 와 '10 배' ",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    379.5,
+    294,
+    569
+   ],
+   "w": 1034,
+   "h": 806,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p10_p11_pbx_conditions",
+   "page": 10,
+   "file": "txt_p10_p11_pbx_conditions.png",
+   "caption": "§3 — PBX 의 하중 속도 · 격자 · 물질점 · 법선과 틈을 정한 법",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      46,
+      566.5,
+      294,
+      718.5
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      301,
+      529.5,
+      549,
+      718.5
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      46,
+      467,
+      294,
+      581.5
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 1944,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p11_pbx_result_and_recommendation",
+   "page": 11,
+   "file": "txt_p11_pbx_result_and_recommendation.png",
+   "caption": "§3 끝 · §4 전문 — PBX 의 시간 간격 수렴 · \"All laws tested agreed very well\" · 2차 마찰열의 권고",
+   "rotated_deg": 0,
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      46,
+      579,
+      294,
+      718.5
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      301,
+      56,
+      549,
+      133
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      301,
+      156,
+      549,
+      445.5
+     ]
+    }
+   ],
+   "w": 1034,
+   "h": 2155,
+   "dpi": 300,
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "manual_crop": "카드가 숫자 · 정의 · 단정의 근거로 쓴 문단",
+   "viewed": true,
+   "viewed_how": "열어서 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것을 봤다 (2026-12-24)"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "6._Generalized_contact_and_improved_frictional_heating_in_the_material_point_method.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

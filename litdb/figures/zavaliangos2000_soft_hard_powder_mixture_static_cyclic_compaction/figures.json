@@ -1,0 +1,1063 @@
+{
+ "slug": "zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-24",
+ "sources": [
+  "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf"
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-24 듀엣2: 도구 크롭 9 장을 모두 캡션 끝 줄까지 다시 자르고 식 1 · 근거 문단 20 장을 더함. page = PDF 쪽 (인쇄 쪽 = 2564 + PDF 쪽). txt · eq 파일 이름의 p 는 인쇄 쪽. 표는 원문에 없다.",
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. SEM images of (a) lead, (b) Al2O3 powders, and (c) their mixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    58.5,
+    495.5,
+    432.0
+   ],
+   "w": 1740,
+   "h": 1607,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.447,
+   "prev_bbox_tool": [
+    77.7,
+    54.7,
+    508.1,
+    418.6
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Static densification curves of lead powder at constant pressures of 300, 150, 100, 75, 50, 25 and 12.5 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    533.5,
+    503.9,
+    717.8
+   ],
+   "w": 1214,
+   "h": 1091,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.917,
+   "prev_bbox_tool": [
+    292.9,
+    529.4,
+    508.1,
+    696.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Densification curves of Pb–Al2O3 mixtures with Al2O3 content of 0, 5, 20, 40, 60 and 80% under a pressure of 300 MPa (lower curve corresponds to a larger Al2O3 amount).",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    517.5,
+    288.4,
+    719.2
+   ],
+   "w": 1214,
+   "h": 1187,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.924,
+   "prev_bbox_tool": [
+    77.7,
+    513.9,
+    292.9,
+    678.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 3,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Influence of static and 1 Hz cyclic pressure on densification of Pb–40%Al2O3 mixture, at a dwell time of 30 min.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.4,
+    58.0,
+    509.0,
+    246.4
+   ],
+   "w": 1248,
+   "h": 1113,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.943,
+   "prev_bbox_tool": [
+    292.9,
+    54.7,
+    513.7,
+    216.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 3,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Influence of loading type on pressure by compaction to predetermined density of a Pb–40%Al2O3 powder composition after 30 min dwell time.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.4,
+    530.8,
+    510.4,
+    717.8
+   ],
+   "w": 1256,
+   "h": 1106,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.922,
+   "prev_bbox_tool": [
+    292.9,
+    527.1,
+    514.9,
+    687.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 4,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Relative density vs Al2O3 contents at static and cyclic pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    81.6,
+    58.4,
+    298.75,
+    229.8
+   ],
+   "w": 1273,
+   "h": 1019,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.931,
+   "prev_bbox_tool": [
+    77.7,
+    54.7,
+    307.9,
+    208.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 4,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Influence of Al2O3 amount and type of loading on the relative pressure for the compaction of Pb–Al2O3 powder mixtures (the achieved relative density is noted next to each data point).",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    516.0,
+    296.6,
+    717.8
+   ],
+   "w": 1307,
+   "h": 1188,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.923,
+   "prev_bbox_tool": [
+    68.7,
+    512.4,
+    301.3,
+    678.9
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 4,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Influence of the number of cycles on the final relative density by cyclic compaction of Pb–60%Al2O3 and Pb–80%Al2O3 mixtures at 10 Hz and Pmax = 300 MPa. The open symbols correspond to data points obtained at 1Hz and Pmax = 300 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    298.75,
+    58.4,
+    511.0,
+    257.6
+   ],
+   "w": 1246,
+   "h": 1174,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.936,
+   "prev_bbox_tool": [
+    292.9,
+    54.7,
+    515.1,
+    208.6
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 4,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Influence of Al2O3 amount and type of pressing at 150 MPa on ejection force (from low to high force at small displacements: 0% Al2O3 static, 40% Al2O3 static, 40% Al2O3 cyclic).",
+   "rotated_deg": 0,
+   "bbox": [
+    297.0,
+    533.6,
+    504.2,
+    719.2
+   ],
+   "w": 1218,
+   "h": 1098,
+   "dpi": 400,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.883,
+   "prev_bbox_tool": [
+    292.9,
+    530.1,
+    508.2,
+    678.9
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e1",
+   "kind": "equation",
+   "label": "R",
+   "page": 3,
+   "file": "eq_unnumbered_p2567_relative_pressure_ratio.png",
+   "caption": "번호 없는 식 (인쇄 p.2567) — 상대 압력 R = p_mixture(D) / p_lead(D) · 같은 상대밀도 D 에 이르는 데 드는 혼합 가루와 납의 압력 비",
+   "rotated_deg": 0,
+   "bbox": [
+    364,
+    319.5,
+    436,
+    348.5
+   ],
+   "w": 585,
+   "h": 287,
+   "dpi": 500,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.956,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 식 영역 손 크롭 (PyMuPDF clip · 500 dpi · 사방 6 pt 흰 여백 · 원문에 식 번호 없음)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p2565_abstract",
+   "page": 1,
+   "file": "txt_p2565_abstract.png",
+   "caption": "초록 전문 (p.2565) — 납에는 반복 효과 없음 · 정적 압력이 약 50–80 % 더 든다 · 강도 · 꺼내는 힘",
+   "rotated_deg": 0,
+   "bbox": [
+    105.5,
+    250.6,
+    480.4,
+    368.2
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      105.5,
+      250.6,
+      480.4,
+      368.2
+     ]
+    }
+   ],
+   "w": 1613,
+   "h": 541,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.848,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p2565_huang_daehn_up_to_40pct",
+   "page": 1,
+   "file": "txt_p2565_huang_daehn_up_to_40pct.png",
+   "caption": "서론 (p.2565) — Huang · Daehn 의 앞선 실험: 0 근처 ↔ 414 MPa · 1–100 Hz · 세라믹 40 % 이하",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    610.6,
+    288.4,
+    654.2
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      82.0,
+      610.6,
+      288.4,
+      654.2
+     ]
+    },
+    {
+     "page": 1,
+     "bbox": [
+      297.4,
+      420.3,
+      503.6,
+      529.6
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 700,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.862,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p2565_powder_sizes",
+   "page": 1,
+   "file": "txt_p2565_powder_sizes.png",
+   "caption": "§2 (p.2565–2566) — Pb d_m 63 µm (로그정규 0.18) · Al2O3 d_m 17 µm (0.41)",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    633.6,
+    503.6,
+    688.2
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      297.4,
+      633.6,
+      503.6,
+      688.2
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      82.0,
+      444.3,
+      288.4,
+      466.0
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 381,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.89,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p2566_mixing_pressing_protocol",
+   "page": 2,
+   "file": "txt_p2566_mixing_pressing_protocol.png",
+   "caption": "§2 (p.2566) — 볼 밀 3 h · 폐쇄 다이 · 상온 · 0–450 MPa · 가압 0.46 · 제거 7 MPa/s · 지름 9.53 mm · 높이 약 12 mm · 유지 30 min",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    466.2,
+    288.4,
+    718.2
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      82.0,
+      466.2,
+      288.4,
+      718.2
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 1101,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.861,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p2566_2567_lead_dwell_creep",
+   "page": 2,
+   "file": "txt_p2566_2567_lead_dwell_creep.png",
+   "caption": "§3.1 (p.2566–2567) — 납 밀도가 유지 시간과 함께 는다 · 동족 온도 약 0.5 · 100 MPa 에서 곧바로 0.95",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    477.1,
+    503.6,
+    509.6
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      297.4,
+      477.1,
+      503.6,
+      509.6
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      82.0,
+      60.7,
+      288.4,
+      148.0
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 564,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.867,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p2567_alumina_percolation",
+   "page": 3,
+   "file": "txt_p2567_alumina_percolation.png",
+   "caption": "§3.1 (p.2567) — 5 % 효과 없음 · 20 % 작음 · 40 % 위에서 큼 = 단단한 상의 퍼컬레이션이라는 저자 해석",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    148.4,
+    288.4,
+    301.4
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      82.0,
+      148.4,
+      288.4,
+      301.4
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 688,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.869,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p2567_cyclic_range_and_40pct_gain",
+   "page": 3,
+   "file": "txt_p2567_cyclic_range_and_40pct_gain.png",
+   "caption": "§3.2 (p.2567) — 반복 하한 0 · 상한 12.5–300 MPa · 1 Hz · 납은 늘지 않음 · 40 % 혼합은 +0.03–0.05",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    336.7,
+    288.4,
+    478.8
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      82.0,
+      336.7,
+      288.4,
+      478.8
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 643,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.86,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p2567_relative_pressure_definition",
+   "page": 3,
+   "file": "txt_p2567_relative_pressure_definition.png",
+   "caption": "§3.2 (p.2567) — 상대 압력 R 의 정의와 식",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    479.1,
+    288.4,
+    500.6
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      82.0,
+      479.1,
+      288.4,
+      500.6
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      297.4,
+      260.0,
+      503.6,
+      347.6
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 518,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.907,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p2567_static_50_70pct_higher",
+   "page": 3,
+   "file": "txt_p2567_static_50_70pct_higher.png",
+   "caption": "§3.2 (p.2567) — 40 % 혼합: 정적 가압이 50–70 % 더 높은 압력을 쓴다 · 밀도가 높을수록 커진다",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    354.0,
+    503.6,
+    475.0
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      297.4,
+      354.0,
+      503.6,
+      475.0
+     ]
+    }
+   ],
+   "w": 910,
+   "h": 555,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.867,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p2567_2568_80pct_alumina_values",
+   "page": 3,
+   "file": "txt_p2567_2568_80pct_alumina_values.png",
+   "caption": "§3.2 (p.2567–2568) — 80 %: 1 Hz 0.795 · 정적 0.72 · 10 Hz 0.82 (300 MPa · 30 min)",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    474.6,
+    503.6,
+    508.0
+   ],
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      297.4,
+      474.6,
+      503.6,
+      508.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      82.0,
+      247.3,
+      288.4,
+      367.4
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 703,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.871,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p2568_almost_half_pressure",
+   "page": 4,
+   "file": "txt_p2568_almost_half_pressure.png",
+   "caption": "§3.2 (p.2568) — 60–80 %: 압력이 거의 절반 · 같은 압력이면 알루미나를 20 % 더 넣을 수 있다",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    367.8,
+    288.4,
+    466.1
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      82.0,
+      367.8,
+      288.4,
+      466.1
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 461,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.867,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p2568_green_strength_qualitative",
+   "page": 4,
+   "file": "txt_p2568_green_strength_qualitative.png",
+   "caption": "§3.2 (p.2568) — 성형체 강도 (정성): 정적 시료는 모서리가 떨어질 만큼 약함",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    466.4,
+    288.4,
+    500.2
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      82.0,
+      466.4,
+      288.4,
+      500.2
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      297.4,
+      287.0,
+      503.6,
+      330.5
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 387,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.887,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p2568_log_number_of_cycles",
+   "page": 4,
+   "file": "txt_p2568_log_number_of_cycles.png",
+   "caption": "§3.2 (p.2568) — 상대밀도와 반복 수의 로그가 거의 직선",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    330.9,
+    503.6,
+    408.2
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      297.4,
+      330.9,
+      503.6,
+      408.2
+     ]
+    }
+   ],
+   "w": 910,
+   "h": 373,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.88,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p2568_ejection_force_explanation",
+   "page": 4,
+   "file": "txt_p2568_ejection_force_explanation.png",
+   "caption": "§3.2 (p.2568) — 꺼내는 힘이 커지는 까닭 (저자 설명): 밀도 → 삼축성 → 벽 압력 → 마찰",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    407.6,
+    503.6,
+    505.8
+   ],
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      297.4,
+      407.6,
+      503.6,
+      505.8
+     ]
+    }
+   ],
+   "w": 910,
+   "h": 460,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.868,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p2569_heating_argument",
+   "page": 5,
+   "file": "txt_p2569_heating_argument.png",
+   "caption": "§4 (p.2569) — 다이 벽 온도 약 60 °C 상승 · 가열이 주된 까닭이 아니라는 논증 둘",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    75.8,
+    288.4,
+    307.9
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      82.0,
+      75.8,
+      288.4,
+      307.9
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 1018,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.859,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p2569_volumetric_mismatch_rejected",
+   "page": 5,
+   "file": "txt_p2569_volumetric_mismatch_rejected.png",
+   "caption": "§4 (p.2569) — 부피 어긋남 설명을 물리침 · 알루미나의 거동에 달렸다는 추론",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    308.5,
+    288.4,
+    475.0
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      82.0,
+      308.5,
+      288.4,
+      475.0
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 745,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.869,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p2569_contacts_and_rearrangement",
+   "page": 5,
+   "file": "txt_p2569_contacts_and_rearrangement.png",
+   "caption": "§4 (p.2569) — 알루미나끼리는 변형하지 않는다 · 납끼리는 붙어서 재배열을 막는다",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    474.8,
+    288.4,
+    618.3
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      82.0,
+      474.8,
+      288.4,
+      618.3
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 649,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.865,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p2569_shielding_and_unloading_motion",
+   "page": 5,
+   "file": "txt_p2569_shielding_and_unloading_motion.png",
+   "caption": "§4 (p.2569) — 단단한 입자망이 납을 압력에서 가린다 · 뺄 때의 움직임이 비례하지 않는다 · 모서리가 깨져 풀린다",
+   "rotated_deg": 0,
+   "bbox": [
+    82.0,
+    618.9,
+    288.4,
+    718.1
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      82.0,
+      618.9,
+      288.4,
+      718.1
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      297.4,
+      60.7,
+      503.6,
+      224.7
+     ]
+    }
+   ],
+   "w": 911,
+   "h": 1162,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.858,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_p2569_conclusions",
+   "page": 5,
+   "file": "txt_p2569_conclusions.png",
+   "caption": "§5 결론 네 줄 전문 (p.2569)",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    241.4,
+    503.6,
+    577.9
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      297.4,
+      241.4,
+      503.6,
+      577.9
+     ]
+    }
+   ],
+   "w": 910,
+   "h": 1453,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.869,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_p2569_2570_references",
+   "page": 5,
+   "file": "txt_p2569_2570_references.png",
+   "caption": "참고문헌 7 편 전부 (p.2569–2570)",
+   "rotated_deg": 0,
+   "bbox": [
+    297.4,
+    683.4,
+    503.6,
+    717.8
+   ],
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      297.4,
+      683.4,
+      503.6,
+      717.8
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      82.0,
+      58.6,
+      503.6,
+      122.0
+     ]
+    }
+   ],
+   "w": 1808,
+   "h": 471,
+   "dpi": 300,
+   "src": "7._The_densification_of_powder_mixtures_containing_soft_and_hard_components_under_static_and_cyclic_pressure.pdf",
+   "blank": 0.925,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 근거 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 단이나 쪽을 넘는 문단은 아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  }
+ ],
+ "digitized": {
+  "file": "digitized.csv",
+  "rows": 267,
+  "method": "PDF 안의 1 비트 스캔 (약 1000 dpi) 에서 틀 네 변을 직선으로 맞추고 점선 격자 (Fig. 8 은 눈금) 를 매듭으로 한 번 더 바로잡아 읽음. 곡선은 선 두께의 가운데, 표식은 중심 (삼각형은 밑변에서 범례로 맞춘 만큼 위). 겹친 선은 가장자리로 나눔 (note 칸). 인쇄값과 견줌: Fig. 6 판독 ↔ Fig. 7 인쇄 표지 11 개 가운데 10 개 ±0.0003 · 하나 (40 vol% · 10 Hz) 는 0.950 ↔ 0.960 (원문 안의 어긋남). err 칸 = 읽는 오차뿐 (시료 산포 아님)."
+ }
+}

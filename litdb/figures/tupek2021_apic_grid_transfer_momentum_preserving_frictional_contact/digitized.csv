@@ -1,0 +1,821 @@
+figure,series,x,x_unit,y,y_unit,how,reading_step
+Fig. 6a,tau v0/L = 1.0,1,t v0/L,-0.5058,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,1.5,t v0/L,-0.1457,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,2,t v0/L,0.0877,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,2.5,t v0/L,0.2232,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,3,t v0/L,0.2968,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,4,t v0/L,0.3430,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,5,t v0/L,0.3258,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,6,t v0/L,0.2884,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,7,t v0/L,0.2484,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,8,t v0/L,0.2103,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,9,t v0/L,0.1796,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,10,t v0/L,0.1499,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,11,t v0/L,0.1280,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 1.0,11.9,t v0/L,0.1108,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,0.75,t v0/L,-0.7404,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,1,t v0/L,-0.5387,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,1.5,t v0/L,-0.2619,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,2,t v0/L,-0.1227,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,2.5,t v0/L,-0.0563,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,3,t v0/L,-0.0253,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,4,t v0/L,-0.0054,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,5,t v0/L,0.0011,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,6,t v0/L,0.0032,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,7,t v0/L,0.0032,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.5,8,t v0/L,0.0054,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,0.75,t v0/L,-0.7638,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,1,t v0/L,-0.6172,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,1.5,t v0/L,-0.4255,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,2,t v0/L,-0.3033,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,2.5,t v0/L,-0.2206,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,3,t v0/L,-0.1602,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,4,t v0/L,-0.0825,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.1,5,t v0/L,-0.0419,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,0.25,t v0/L,-1.2477,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,0.5,t v0/L,-0.9975,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,0.75,t v0/L,-0.7939,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,1,t v0/L,-0.6513,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,1.5,t v0/L,-0.4561,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,2,t v0/L,-0.3287,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,2.5,t v0/L,-0.2383,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,3,t v0/L,-0.1742,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,4,t v0/L,-0.0928,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,5,t v0/L,-0.0489,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,6,t v0/L,-0.0260,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,7,t v0/L,-0.0130,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,8,t v0/L,-0.0054,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,9,t v0/L,-0.0011,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,10,t v0/L,-0.0011,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,11,t v0/L,0.0011,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6a,tau v0/L = 0.001,11.9,t v0/L,0.0047,x/L,raster 800x600 px colour trace,0.0043
+Fig. 6b,tau v0/L = 1.0,0.75,t v0/L,0.9611,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,1,t v0/L,0.8434,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,1.5,t v0/L,0.5582,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,2,t v0/L,0.3340,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,2.5,t v0/L,0.1870,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,3,t v0/L,0.0937,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,4,t v0/L,0.0015,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,5,t v0/L,-0.0310,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,6,t v0/L,-0.0387,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,7,t v0/L,-0.0387,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,8,t v0/L,-0.0335,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,9,t v0/L,-0.0284,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,10,t v0/L,-0.0234,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,11,t v0/L,-0.0206,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 1.0,11.9,t v0/L,-0.0181,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,0.75,t v0/L,0.9092,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,1,t v0/L,0.7173,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,1.5,t v0/L,0.3724,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,2,t v0/L,0.1788,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,2.5,t v0/L,0.0857,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,3,t v0/L,0.0407,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,4,t v0/L,0.0103,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,5,t v0/L,0.0026,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,6,t v0/L,0.0026,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,7,t v0/L,0.0013,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,8,t v0/L,-0.0009,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.5,9,t v0/L,-0.0013,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,0.5,t v0/L,0.9948,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,0.75,t v0/L,0.7280,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,1,t v0/L,0.5073,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,1.5,t v0/L,0.2928,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,2,t v0/L,0.1978,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,2.5,t v0/L,0.1397,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,3,t v0/L,0.1010,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,4,t v0/L,0.0529,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.1,5,t v0/L,0.0271,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,0.5,t v0/L,0.9670,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,0.75,t v0/L,0.6558,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,1,t v0/L,0.4874,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,1.5,t v0/L,0.3076,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,2,t v0/L,0.2108,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,2.5,t v0/L,0.1510,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,3,t v0/L,0.1098,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,4,t v0/L,0.0590,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,5,t v0/L,0.0329,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,6,t v0/L,0.0181,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,7,t v0/L,0.0103,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,8,t v0/L,0.0062,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,9,t v0/L,0.0039,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,10,t v0/L,0.0026,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,11,t v0/L,0.0026,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6b,tau v0/L = 0.001,11.9,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0026
+Fig. 6c,tau v0/L = 1.0,0.75,t v0/L,-0.2779,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 1.0,1,t v0/L,-0.5202,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 1.0,2,t v0/L,-0.3796,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 1.0,2.5,t v0/L,-0.2401,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 1.0,3,t v0/L,-0.1485,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 1.0,4,t v0/L,-0.0534,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,0.5,t v0/L,-0.0027,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,0.75,t v0/L,-0.6143,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,1,t v0/L,-0.8078,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,1.5,t v0/L,-0.5450,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,2,t v0/L,-0.2730,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,2.5,t v0/L,-0.1285,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,4,t v0/L,-0.0089,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,5,t v0/L,0.0027,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.5,6,t v0/L,0.0054,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.1,0.5,t v0/L,-0.5108,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.1,0.75,t v0/L,-1.2112,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.1,1,t v0/L,-0.6722,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.1,1.5,t v0/L,-0.2641,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,0.25,t v0/L,0.0027,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,0.5,t v0/L,-1.3087,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,0.75,t v0/L,-0.8849,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,1,t v0/L,-0.5174,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,1.5,t v0/L,-0.2480,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,2,t v0/L,-0.1459,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,2.5,t v0/L,-0.0948,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,3,t v0/L,-0.0656,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,4,t v0/L,-0.0317,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,5,t v0/L,-0.0156,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,6,t v0/L,-0.0081,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,7,t v0/L,-0.0027,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,8,t v0/L,0.0000,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,9,t v0/L,0.0027,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,10,t v0/L,0.0027,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,11,t v0/L,0.0027,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6c,tau v0/L = 0.001,11.9,t v0/L,0.0046,aL/v0^2,raster 800x600 px colour trace,0.0054
+Fig. 6d,tau v0/L = 1.0,0.75,t v0/L,-0.0315,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,1,t v0/L,-0.1082,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,1.5,t v0/L,-0.2101,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,2,t v0/L,-0.2215,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,2.5,t v0/L,-0.2005,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,3,t v0/L,-0.1772,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,4,t v0/L,-0.1477,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,5,t v0/L,-0.1366,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,6,t v0/L,-0.1344,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,7,t v0/L,-0.1348,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,8,t v0/L,-0.1348,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,9,t v0/L,-0.1366,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,10,t v0/L,-0.1366,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,11,t v0/L,-0.1383,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 1.0,11.9,t v0/L,-0.1383,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,0.5,t v0/L,0.0019,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,0.75,t v0/L,-0.0739,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,1,t v0/L,-0.1991,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,1.5,t v0/L,-0.3414,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,2,t v0/L,-0.3802,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,2.5,t v0/L,-0.3895,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,3,t v0/L,-0.3912,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,4,t v0/L,-0.3912,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,5,t v0/L,-0.3920,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,6,t v0/L,-0.3920,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,7,t v0/L,-0.3920,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,8,t v0/L,-0.3920,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.5,11.9,t v0/L,-0.3920,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,0.5,t v0/L,-0.0032,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,0.75,t v0/L,-0.2279,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,1,t v0/L,-0.3919,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,1.5,t v0/L,-0.5023,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,2,t v0/L,-0.5378,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,2.5,t v0/L,-0.5532,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,3,t v0/L,-0.5610,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,4,t v0/L,-0.5667,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,5,t v0/L,-0.5684,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,6,t v0/L,-0.5684,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,7,t v0/L,-0.5684,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,8,t v0/L,-0.5684,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.1,11.9,t v0/L,-0.5684,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,1.5,t v0/L,-0.5288,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,2,t v0/L,-0.5658,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,2.5,t v0/L,-0.5833,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,3,t v0/L,-0.5916,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,4,t v0/L,-0.5985,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,5,t v0/L,-0.6002,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,6,t v0/L,-0.6019,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,7,t v0/L,-0.6019,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,8,t v0/L,-0.6019,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.01,11.9,t v0/L,-0.6019,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,0.25,t v0/L,0.0011,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,0.5,t v0/L,-0.0276,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,0.75,t v0/L,-0.3057,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,1,t v0/L,-0.4304,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,1.5,t v0/L,-0.5316,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,2,t v0/L,-0.5697,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,2.5,t v0/L,-0.5871,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,3,t v0/L,-0.5959,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,4,t v0/L,-0.6028,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,5,t v0/L,-0.6045,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,6,t v0/L,-0.6045,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,7,t v0/L,-0.6054,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,8,t v0/L,-0.6054,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 6d,tau v0/L = 0.001,11.9,t v0/L,-0.6054,B/(v0 L),raster 800x600 px colour trace,0.0017
+Fig. 7a,tau v0/L = 1.0,1,t v0/L,-0.5040,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,1.5,t v0/L,-0.1516,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,2,t v0/L,0.0672,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,2.5,t v0/L,0.1969,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,3,t v0/L,0.2748,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,4,t v0/L,0.3520,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,5,t v0/L,0.3833,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,6,t v0/L,0.3965,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,7,t v0/L,0.4009,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,8,t v0/L,0.4009,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,9,t v0/L,0.4031,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,10,t v0/L,0.4053,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,11,t v0/L,0.4053,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 1.0,11.9,t v0/L,0.4053,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,0.75,t v0/L,-0.7418,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,1,t v0/L,-0.5393,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,1.5,t v0/L,-0.2969,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,2,t v0/L,-0.2004,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,2.5,t v0/L,-0.1645,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,3,t v0/L,-0.1529,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,4,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,5,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,6,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,7,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,8,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,9,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,10,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,11,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.5,11.9,t v0/L,-0.1454,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,0.75,t v0/L,-0.7794,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,1,t v0/L,-0.6902,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,1.5,t v0/L,-0.6608,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,2,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,2.5,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,3,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,4,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,5,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,6,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,7,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,8,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.1,11.9,t v0/L,-0.6564,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,0.5,t v0/L,-0.9559,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,0.75,t v0/L,-0.8962,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,1,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,1.5,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,2,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,2.5,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,3,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,4,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,5,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,6,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,7,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,8,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.01,11.9,t v0/L,-0.8943,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,0.25,t v0/L,-1.2412,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,0.5,t v0/L,-0.9961,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,0.75,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,1,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,1.5,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,2,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,2.5,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,3,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,4,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,5,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,6,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,7,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,8,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7a,tau v0/L = 0.001,11.9,t v0/L,-0.9648,x/L,raster 800x600 px colour trace,0.0044
+Fig. 7b,tau v0/L = 1.0,0.75,t v0/L,0.9599,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,1,t v0/L,0.8341,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,1.5,t v0/L,0.5317,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,2,t v0/L,0.3161,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,2.5,t v0/L,0.1888,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,3,t v0/L,0.1148,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,4,t v0/L,0.0456,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,5,t v0/L,0.0189,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,6,t v0/L,0.0083,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 1.0,7,t v0/L,0.0066,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.5,0.75,t v0/L,0.9007,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.5,1,t v0/L,0.6749,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.5,1.5,t v0/L,0.2872,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.5,2,t v0/L,0.1079,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.5,2.5,t v0/L,0.0401,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.5,3,t v0/L,0.0152,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.1,0.5,t v0/L,0.9824,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.1,0.75,t v0/L,0.5665,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.1,1,t v0/L,0.1727,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.1,1.5,t v0/L,0.0112,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.01,0.5,t v0/L,0.8084,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.01,0.75,t v0/L,0.0280,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,0.5,t v0/L,0.7002,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,0.75,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,1,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,1.5,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,2,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,2.5,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,3,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,4,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,5,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,6,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,7,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,8,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,9,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,10,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,11,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 7b,tau v0/L = 0.001,11.9,t v0/L,0.0022,v/v0,raster 800x600 px colour trace,0.0022
+Fig. 6a,tau v0/L = 1.0 (max),3.88,t v0/L,0.3430,x/L,maximum of the trace,0.0043
+Fig. 6c,tau v0/L = 1.0 (min),1.20,t v0/L,-0.5833,aL/v0^2,minimum of the trace,0.0054
+Fig. 6c,tau v0/L = 0.5 (min),0.99,t v0/L,-0.8091,aL/v0^2,minimum of the trace,0.0054
+Fig. 6c,tau v0/L = 0.1 (min),0.65,t v0/L,-1.3172,aL/v0^2,minimum of the trace,0.0054
+Fig. 8a,PIC N=0 h = 1.0,0.0005,time (no unit printed),3.793e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.005,time (no unit printed),3.707e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.01,time (no unit printed),3.471e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.015,time (no unit printed),3.151e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.02,time (no unit printed),2.752e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.025,time (no unit printed),2.36e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.03,time (no unit printed),2.033e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.04,time (no unit printed),1.327e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.05,time (no unit printed),9.007e+05,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.06,time (no unit printed),5.072e+05,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 1.0,0.0797,time (no unit printed),6.307e+05,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.0005,time (no unit printed),3.825e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.005,time (no unit printed),3.726e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.01,time (no unit printed),3.503e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.015,time (no unit printed),3.217e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.02,time (no unit printed),2.899e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.025,time (no unit printed),2.578e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.03,time (no unit printed),2.303e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.04,time (no unit printed),1.711e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.05,time (no unit printed),1.322e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.06,time (no unit printed),9.409e+05,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.07,time (no unit printed),8.261e+05,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.5,0.0797,time (no unit printed),8.078e+05,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.0005,time (no unit printed),3.835e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.005,time (no unit printed),3.75e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.01,time (no unit printed),3.59e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.015,time (no unit printed),3.4e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.02,time (no unit printed),3.189e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.025,time (no unit printed),2.977e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.03,time (no unit printed),2.783e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.04,time (no unit printed),2.415e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.05,time (no unit printed),2.195e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.06,time (no unit printed),1.996e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.07,time (no unit printed),1.863e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.25,0.0797,time (no unit printed),1.736e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.005,time (no unit printed),3.809e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.01,time (no unit printed),3.734e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.015,time (no unit printed),3.646e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.02,time (no unit printed),3.552e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.025,time (no unit printed),3.46e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.03,time (no unit printed),3.372e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.04,time (no unit printed),3.222e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.05,time (no unit printed),3.161e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.06,time (no unit printed),3.098e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.07,time (no unit printed),3.011e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.125,0.0797,time (no unit printed),2.906e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.0005,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.005,time (no unit printed),3.843e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.01,time (no unit printed),3.821e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.015,time (no unit printed),3.789e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.02,time (no unit printed),3.757e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.025,time (no unit printed),3.722e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.03,time (no unit printed),3.692e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.04,time (no unit printed),3.642e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.05,time (no unit printed),3.635e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.06,time (no unit printed),3.635e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.07,time (no unit printed),3.599e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8a,PIC N=0 h = 0.0625,0.0797,time (no unit printed),3.549e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.0005,time (no unit printed),3.817e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.01,time (no unit printed),3.563e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.015,time (no unit printed),3.3e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.02,time (no unit printed),2.937e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.025,time (no unit printed),2.621e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.03,time (no unit printed),2.395e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.04,time (no unit printed),1.979e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.05,time (no unit printed),1.826e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.06,time (no unit printed),1.723e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.07,time (no unit printed),1.567e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 1.0,0.0797,time (no unit printed),1.475e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.0005,time (no unit printed),3.828e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.005,time (no unit printed),3.735e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.01,time (no unit printed),3.539e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.015,time (no unit printed),3.271e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.02,time (no unit printed),2.967e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.025,time (no unit printed),2.664e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.03,time (no unit printed),2.424e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.04,time (no unit printed),1.947e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.05,time (no unit printed),1.644e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.06,time (no unit printed),1.378e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.07,time (no unit printed),1.222e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.5,0.0797,time (no unit printed),1.087e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.0005,time (no unit printed),3.835e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.005,time (no unit printed),3.755e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.01,time (no unit printed),3.602e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.015,time (no unit printed),3.416e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.02,time (no unit printed),3.21e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.025,time (no unit printed),3.003e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.03,time (no unit printed),2.82e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.04,time (no unit printed),2.488e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.05,time (no unit printed),2.297e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.06,time (no unit printed),2.125e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.07,time (no unit printed),1.978e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.25,0.0797,time (no unit printed),1.833e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.005,time (no unit printed),3.81e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.01,time (no unit printed),3.738e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.015,time (no unit printed),3.651e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.02,time (no unit printed),3.559e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.025,time (no unit printed),3.467e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.03,time (no unit printed),3.381e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.04,time (no unit printed),3.241e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.05,time (no unit printed),3.184e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.06,time (no unit printed),3.133e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.07,time (no unit printed),3.043e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.125,0.0797,time (no unit printed),2.943e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.0005,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.005,time (no unit printed),3.843e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.01,time (no unit printed),3.821e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.015,time (no unit printed),3.792e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.02,time (no unit printed),3.757e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.025,time (no unit printed),3.728e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.03,time (no unit printed),3.697e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.04,time (no unit printed),3.649e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.05,time (no unit printed),3.642e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.06,time (no unit printed),3.644e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.07,time (no unit printed),3.6e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8b,PIC N=1 h = 0.0625,0.0797,time (no unit printed),3.575e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.0005,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.005,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.01,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.015,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.02,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.025,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.03,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.04,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.05,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.06,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.07,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8c,APIC N=0 h = 0.0625,0.0797,time (no unit printed),3.856e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.0005,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.005,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.01,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.015,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.02,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.025,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.03,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.04,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.05,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.06,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.07,time (no unit printed),3.857e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 8d,APIC N=1 h = 0.0625,0.0797,time (no unit printed),3.856e+06,angular momentum z,raster 800x600 px colour trace,7.16e+03
+Fig. 9a,PIC N=0 h = 1.0,0.0005,time (no unit printed),9.229e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.005,time (no unit printed),9.222e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.01,time (no unit printed),9.144e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.015,time (no unit printed),9.059e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.02,time (no unit printed),8.994e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.025,time (no unit printed),8.986e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.03,time (no unit printed),9.008e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.04,time (no unit printed),8.958e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.05,time (no unit printed),8.811e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.06,time (no unit printed),8.789e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.07,time (no unit printed),8.724e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 1.0,0.0797,time (no unit printed),8.559e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.0005,time (no unit printed),9.962e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.005,time (no unit printed),9.778e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.01,time (no unit printed),9.567e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.015,time (no unit printed),9.368e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.02,time (no unit printed),9.211e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.025,time (no unit printed),9.126e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.03,time (no unit printed),9.109e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.04,time (no unit printed),8.898e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.05,time (no unit printed),8.534e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.06,time (no unit printed),8.322e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.07,time (no unit printed),8.066e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.5,0.0797,time (no unit printed),7.619e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.0005,time (no unit printed),1.028e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.005,time (no unit printed),9.579e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.01,time (no unit printed),8.943e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.015,time (no unit printed),8.448e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.02,time (no unit printed),8.056e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.025,time (no unit printed),7.803e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.03,time (no unit printed),7.686e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.04,time (no unit printed),7.181e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.05,time (no unit printed),6.264e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.06,time (no unit printed),5.586e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.07,time (no unit printed),4.947e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.25,0.0797,time (no unit printed),4.234e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.0005,time (no unit printed),1.043e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.005,time (no unit printed),9.292e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.01,time (no unit printed),8.123e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.015,time (no unit printed),7.241e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.02,time (no unit printed),6.598e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.025,time (no unit printed),6.131e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.03,time (no unit printed),5.962e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.04,time (no unit printed),5.628e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.05,time (no unit printed),4.937e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.06,time (no unit printed),3.946e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.07,time (no unit printed),3.499e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.125,0.0797,time (no unit printed),3.062e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.0005,time (no unit printed),1.055e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.005,time (no unit printed),9.973e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.01,time (no unit printed),9.023e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.015,time (no unit printed),8.116e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.02,time (no unit printed),7.542e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.025,time (no unit printed),7.15e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.03,time (no unit printed),6.945e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.04,time (no unit printed),6.699e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.05,time (no unit printed),6.316e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.06,time (no unit printed),5.657e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.07,time (no unit printed),5.004e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9a,PIC N=0 h = 0.0625,0.0797,time (no unit printed),4.64e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.0005,time (no unit printed),9.265e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.005,time (no unit printed),9.162e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.01,time (no unit printed),8.979e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.015,time (no unit printed),8.792e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.02,time (no unit printed),8.642e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.025,time (no unit printed),8.597e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.03,time (no unit printed),8.503e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.04,time (no unit printed),7.755e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.05,time (no unit printed),5.662e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.06,time (no unit printed),4.464e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.07,time (no unit printed),4.231e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 1.0,0.0797,time (no unit printed),4.121e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.0005,time (no unit printed),9.962e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.005,time (no unit printed),9.724e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.01,time (no unit printed),9.463e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.015,time (no unit printed),9.207e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.02,time (no unit printed),9.017e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.025,time (no unit printed),8.908e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.03,time (no unit printed),8.805e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.04,time (no unit printed),8.135e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.05,time (no unit printed),6.723e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.06,time (no unit printed),5.649e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.07,time (no unit printed),5.343e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.5,0.0797,time (no unit printed),5.026e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.0005,time (no unit printed),1.028e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.005,time (no unit printed),9.563e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.01,time (no unit printed),8.899e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.015,time (no unit printed),8.376e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.02,time (no unit printed),7.973e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.025,time (no unit printed),7.703e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.03,time (no unit printed),7.549e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.04,time (no unit printed),6.916e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.05,time (no unit printed),5.571e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.06,time (no unit printed),4.301e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.07,time (no unit printed),3.7e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.25,0.0797,time (no unit printed),3.163e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.0005,time (no unit printed),1.043e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.005,time (no unit printed),9.289e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.01,time (no unit printed),8.111e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.015,time (no unit printed),7.224e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.02,time (no unit printed),6.573e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.025,time (no unit printed),6.104e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.03,time (no unit printed),5.929e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.04,time (no unit printed),5.577e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.05,time (no unit printed),4.681e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125,0.06,time (no unit printed),3.126e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.0005,time (no unit printed),1.055e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.005,time (no unit printed),9.971e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.01,time (no unit printed),9.017e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.015,time (no unit printed),8.107e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.02,time (no unit printed),7.525e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.025,time (no unit printed),7.118e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.03,time (no unit printed),6.902e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.04,time (no unit printed),6.65e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.05,time (no unit printed),6.091e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.06,time (no unit printed),4.439e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.07,time (no unit printed),3.318e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.0625,0.0797,time (no unit printed),3.113e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.0005,time (no unit printed),9.259e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.005,time (no unit printed),8.79e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.01,time (no unit printed),7.833e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.015,time (no unit printed),7.177e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.02,time (no unit printed),6.464e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.025,time (no unit printed),5.937e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.03,time (no unit printed),5.628e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.04,time (no unit printed),6.177e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.05,time (no unit printed),6.859e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.06,time (no unit printed),6.904e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.07,time (no unit printed),6.768e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0,0.0797,time (no unit printed),6.531e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.0005,time (no unit printed),1.002e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.005,time (no unit printed),9.07e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.01,time (no unit printed),8.132e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.015,time (no unit printed),7.082e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.02,time (no unit printed),6.002e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.025,time (no unit printed),5.244e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.03,time (no unit printed),5.02e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.04,time (no unit printed),4.925e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.05,time (no unit printed),4.891e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.06,time (no unit printed),4.805e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.07,time (no unit printed),4.774e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.5,0.0797,time (no unit printed),4.707e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.0005,time (no unit printed),1.036e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.005,time (no unit printed),9.901e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.01,time (no unit printed),9.187e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.015,time (no unit printed),8.12e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.02,time (no unit printed),7.423e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.025,time (no unit printed),7.201e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.03,time (no unit printed),7.167e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.04,time (no unit printed),7.159e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.05,time (no unit printed),7.057e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.06,time (no unit printed),6.95e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.07,time (no unit printed),6.933e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.25,0.0797,time (no unit printed),6.906e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.0005,time (no unit printed),1.052e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.005,time (no unit printed),1.03e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.01,time (no unit printed),9.827e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.015,time (no unit printed),9.104e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.02,time (no unit printed),8.824e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.025,time (no unit printed),8.774e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.03,time (no unit printed),8.774e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.04,time (no unit printed),8.774e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.05,time (no unit printed),8.707e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.06,time (no unit printed),8.646e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.07,time (no unit printed),8.603e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.125,0.0797,time (no unit printed),8.556e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.0005,time (no unit printed),1.058e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.005,time (no unit printed),1.049e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.01,time (no unit printed),1.018e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.015,time (no unit printed),9.853e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.02,time (no unit printed),9.711e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.025,time (no unit printed),9.678e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.03,time (no unit printed),9.661e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.04,time (no unit printed),9.644e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.05,time (no unit printed),9.611e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.06,time (no unit printed),9.594e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.07,time (no unit printed),9.561e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 0.0625,0.0797,time (no unit printed),9.527e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.0005,time (no unit printed),9.32e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.005,time (no unit printed),8.881e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.01,time (no unit printed),8.013e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.015,time (no unit printed),7.196e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.02,time (no unit printed),6.326e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.025,time (no unit printed),5.816e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.03,time (no unit printed),5.63e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.04,time (no unit printed),5.527e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.05,time (no unit printed),5.393e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.06,time (no unit printed),5.209e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.07,time (no unit printed),5.075e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 1.0,0.0797,time (no unit printed),4.992e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.0005,time (no unit printed),1.004e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.005,time (no unit printed),9.097e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.01,time (no unit printed),8.099e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.015,time (no unit printed),7.06e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.02,time (no unit printed),6.029e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.025,time (no unit printed),5.287e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.03,time (no unit printed),5.061e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.04,time (no unit printed),4.967e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.05,time (no unit printed),4.891e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.06,time (no unit printed),4.347e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.07,time (no unit printed),3.953e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.5,0.0797,time (no unit printed),3.753e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.0005,time (no unit printed),1.037e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.005,time (no unit printed),9.876e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.01,time (no unit printed),9.116e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.015,time (no unit printed),8.102e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.02,time (no unit printed),7.439e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.025,time (no unit printed),7.218e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.03,time (no unit printed),7.176e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.04,time (no unit printed),7.167e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.05,time (no unit printed),7.028e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.06,time (no unit printed),5.492e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.07,time (no unit printed),5.36e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.25,0.0797,time (no unit printed),5.293e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.0005,time (no unit printed),1.052e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.005,time (no unit printed),1.03e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.01,time (no unit printed),9.808e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.015,time (no unit printed),9.087e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.02,time (no unit printed),8.814e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.025,time (no unit printed),8.757e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.03,time (no unit printed),8.724e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.04,time (no unit printed),8.724e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.05,time (no unit printed),8.607e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.06,time (no unit printed),8.222e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.07,time (no unit printed),8.188e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.125,0.0797,time (no unit printed),8.155e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.0005,time (no unit printed),1.058e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.005,time (no unit printed),1.049e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.01,time (no unit printed),1.018e+08,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.015,time (no unit printed),9.851e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.02,time (no unit printed),9.688e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.025,time (no unit printed),9.626e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.03,time (no unit printed),9.544e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.04,time (no unit printed),9.41e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.05,time (no unit printed),9.283e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.06,time (no unit printed),9.226e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.07,time (no unit printed),9.209e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9d,APIC N=1 h = 0.0625,0.0797,time (no unit printed),9.178e+07,energy,raster 800x600 px colour trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0 (min),0.0317,time (no unit printed),5.594e+07,energy,minimum of the trace,1.67e+05
+Fig. 9c,APIC N=0 h = 1.0 (later local max),0.0540,time (no unit printed),7.05e+07,energy,local maximum of the trace,1.67e+05
+Fig. 9b,PIC N=1 h = 0.125 (leaves the axis),0.0613,time (no unit printed),3.033e+07,energy,last point above the lower axis (0.3e8),1.67e+05
+Fig. 11,analytic mu = 0.1,0.16,time (no unit printed),-0.4583,x displacement,computed: -g(sin30-mu cos30)cos30 t^2/2 (matches the black lines within 0.0003),-
+Fig. 11,analytic mu = 0.15,0.16,time (no unit printed),-0.4103,x displacement,computed: -g(sin30-mu cos30)cos30 t^2/2 (matches the black lines within 0.0003),-
+Fig. 11,analytic mu = 0.2,0.16,time (no unit printed),-0.3623,x displacement,computed: -g(sin30-mu cos30)cos30 t^2/2 (matches the black lines within 0.0003),-
+Fig. 11a,PIC h = 1.0 mu = 0.1,0.145-0.16,time (no unit printed),-0.8,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 85 columns; sd 0.24,0.3
+Fig. 11a,PIC h = 0.5 mu = 0.1,0.145-0.16,time (no unit printed),-3.1,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 84 columns; sd 0.34,0.3
+Fig. 11a,PIC h = 0.33 mu = 0.1,0.145-0.16,time (no unit printed),-2.9,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 27 columns; sd 0.40,0.3
+Fig. 11a,PIC h = 0.25 mu = 0.1,0.145-0.16,time (no unit printed),-1.9,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 96 columns; sd 0.33,0.3
+Fig. 11a,PIC h = 1.0 mu = 0.15,0.145-0.16,time (no unit printed),1.9,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 67 columns; sd 0.18,0.3
+Fig. 11a,PIC h = 0.5 mu = 0.15,0.145-0.16,time (no unit printed),-0.3,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 64 columns; sd 0.30,0.3
+Fig. 11a,PIC h = 0.33 mu = 0.15,0.145-0.16,time (no unit printed),0.3,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 8 columns; sd 0.39,0.3
+Fig. 11a,PIC h = 0.25 mu = 0.15,0.145-0.16,time (no unit printed),1.1,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 72 columns; sd 0.26,0.3
+Fig. 11a,PIC h = 1.0 mu = 0.2,0.145-0.16,time (no unit printed),5.1,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 39 columns; sd 0.20,0.3
+Fig. 11a,PIC h = 0.5 mu = 0.2,0.145-0.16,time (no unit printed),2.7,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 35 columns; sd 0.24,0.3
+Fig. 11a,PIC h = 0.33 mu = 0.2,0.145-0.16,time (no unit printed),3.3,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 2 columns; sd 0.22,0.3
+Fig. 11a,PIC h = 0.25 mu = 0.2,0.145-0.16,time (no unit printed),3.7,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 44 columns; sd 0.20,0.3
+Fig. 11b,APIC h = 1.0 mu = 0.1,0.145-0.16,time (no unit printed),1.3,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 4 columns; sd 0.08,0.3
+Fig. 11b,APIC h = 0.33 mu = 0.1,0.145-0.16,time (no unit printed),0.5,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 5 columns; sd 0.30,0.3
+Fig. 11b,APIC h = 0.25 mu = 0.1,0.145-0.16,time (no unit printed),0.5,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 96 columns; sd 0.17,0.3
+Fig. 11b,APIC h = 1.0 mu = 0.15,0.145-0.16,time (no unit printed),1.7,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 4 columns; sd 0.02,0.3
+Fig. 11b,APIC h = 0.33 mu = 0.15,0.145-0.16,time (no unit printed),1.0,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 7 columns; sd 0.28,0.3
+Fig. 11b,APIC h = 0.25 mu = 0.15,0.145-0.16,time (no unit printed),1.0,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 73 columns; sd 0.16,0.3
+Fig. 11b,APIC h = 1.0 mu = 0.2,0.145-0.16,time (no unit printed),2.7,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 16 columns; sd 0.06,0.3
+Fig. 11b,APIC h = 0.33 mu = 0.2,0.145-0.16,time (no unit printed),1.9,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 6 columns; sd 0.28,0.3
+Fig. 11b,APIC h = 0.25 mu = 0.2,0.145-0.16,time (no unit printed),1.9,displacement error (%) vs analytic; + = slides farther,raster 1200x800 px; occlusion-corrected; n = 45 columns; sd 0.17,0.3
+Fig. 2a,coarse mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 2a,coarse mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),15/176/6,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 2a,coarse mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),3/25/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.60,1
+Fig. 2a,coarse mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),3/12/2,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 2a,coarse mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),0/5/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.11,1
+Fig. 2a,coarse mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2b,medium mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 2b,medium mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2b,medium mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2b,medium mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2b,medium mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),0/0/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2b,medium mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),0/0/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2c,fine mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 2c,fine mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2c,fine mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2c,fine mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2c,fine mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 2c,fine mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),0/0/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 3a,coarse mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3a,coarse mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),33/290/17,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3a,coarse mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),31/340/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3a,coarse mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),30/120/19,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3a,coarse mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),38/328/19,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3a,coarse mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),40/300/19,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3b,medium mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3b,medium mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),28/214/11,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3b,medium mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),27/110/16,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3b,medium mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),29/108/20,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3b,medium mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),29/98/20,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3b,medium mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),30/108/21,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3c,fine mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 3c,fine mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),1/23/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.49,1
+Fig. 3c,fine mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),2/23/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.50,1
+Fig. 3c,fine mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),7/43/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.61,1
+Fig. 3c,fine mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),2/17/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.50,1
+Fig. 3c,fine mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),0/17/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.25,1
+Fig. 4a,coarse mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4a,coarse mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),14/233/3,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4a,coarse mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),35/121/19,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4a,coarse mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),113/150/93,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4a,coarse mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),184/233/155,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4a,coarse mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),223/299/197,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4b,medium mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4b,medium mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),0/1/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.00,1
+Fig. 4b,medium mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),1/25/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.41,1
+Fig. 4b,medium mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),87/209/63,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4b,medium mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),142/332/128,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4b,medium mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),214/458/211,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4c,fine mesh frame 1: vertical white band red-blue (median/max/min px),1,frame no. (time not printed),32/311/18,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4c,fine mesh frame 2: vertical white band red-blue (median/max/min px),2,frame no. (time not printed),0/133/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.02,1
+Fig. 4c,fine mesh frame 3: vertical white band red-blue (median/max/min px),3,frame no. (time not printed),1/17/0,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 0.46,1
+Fig. 4c,fine mesh frame 4: vertical white band red-blue (median/max/min px),4,frame no. (time not printed),166/195/113,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4c,fine mesh frame 5: vertical white band red-blue (median/max/min px),5,frame no. (time not printed),282/389/238,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 4c,fine mesh frame 6: vertical white band red-blue (median/max/min px),6,frame no. (time not printed),459/605/382,px (about 100 px = 1 length unit along y near the interface),raster 4668x1116 px; columns that contain both colours; open fraction 1.00,1
+Fig. 2,elements per block edge (coarse / medium / fine),a/b/c,panel,3/12/48,count,facet boundaries of the flat shading counted along block edges; read as h = 1 / 0.25 / 0.0625,1
+Fig. 3,elements per block edge (coarse / medium / fine),a/b/c,panel,3/12/48,count,facet boundaries of the flat shading counted along block edges; read as h = 1 / 0.25 / 0.0625,1
+Fig. 4,elements per block edge (coarse / medium / fine),a/b/c,panel,3/12/48,count,facet boundaries of the flat shading counted along block edges; read as h = 1 / 0.25 / 0.0625,1
+Fig. 2a,coarse mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2a,coarse mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),58/42/74,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2a,coarse mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),22/16/28,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2a,coarse mesh frame 4: vertical offset red front lower edge - blue front upper edge (median/min/max px),4,frame no. (time not printed),10/7/13,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2a,coarse mesh frame 5: vertical offset red front lower edge - blue front upper edge (median/min/max px),5,frame no. (time not printed),5/3/6,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2a,coarse mesh frame 6: vertical offset red front lower edge - blue front upper edge (median/min/max px),6,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2b,medium mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2b,medium mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2b,medium mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2b,medium mesh frame 4: vertical offset red front lower edge - blue front upper edge (median/min/max px),4,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2b,medium mesh frame 5: vertical offset red front lower edge - blue front upper edge (median/min/max px),5,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2b,medium mesh frame 6: vertical offset red front lower edge - blue front upper edge (median/min/max px),6,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2c,fine mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2c,fine mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2c,fine mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),3/0/4,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2c,fine mesh frame 4: vertical offset red front lower edge - blue front upper edge (median/min/max px),4,frame no. (time not printed),0/0/4,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2c,fine mesh frame 5: vertical offset red front lower edge - blue front upper edge (median/min/max px),5,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 2c,fine mesh frame 6: vertical offset red front lower edge - blue front upper edge (median/min/max px),6,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3a,coarse mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3a,coarse mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),104/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3a,coarse mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),106/77/135,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3a,coarse mesh frame 4: vertical offset red front lower edge - blue front upper edge (median/min/max px),4,frame no. (time not printed),108/79/136,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3a,coarse mesh frame 5: vertical offset red front lower edge - blue front upper edge (median/min/max px),5,frame no. (time not printed),108/79/137,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3a,coarse mesh frame 6: vertical offset red front lower edge - blue front upper edge (median/min/max px),6,frame no. (time not printed),110/81/140,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3b,medium mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3b,medium mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),90/68/109,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3b,medium mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),99/75/125,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width; blue edge interpolated between corners,1
+Fig. 3b,medium mesh frame 4: vertical offset red front lower edge - blue front upper edge (median/min/max px),4,frame no. (time not printed),99/74/125,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3b,medium mesh frame 5: vertical offset red front lower edge - blue front upper edge (median/min/max px),5,frame no. (time not printed),92/72/110,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3b,medium mesh frame 6: vertical offset red front lower edge - blue front upper edge (median/min/max px),6,frame no. (time not printed),99/74/123,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3c,fine mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3c,fine mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),21/18/26,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3c,fine mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),22/19/26,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3c,fine mesh frame 4: vertical offset red front lower edge - blue front upper edge (median/min/max px),4,frame no. (time not printed),41/26/52,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3c,fine mesh frame 5: vertical offset red front lower edge - blue front upper edge (median/min/max px),5,frame no. (time not printed),19/17/20,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 3c,fine mesh frame 6: vertical offset red front lower edge - blue front upper edge (median/min/max px),6,frame no. (time not printed),21/18/22,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4a,coarse mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4a,coarse mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),60/41/76,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4a,coarse mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),118/90/143,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4b,medium mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4b,medium mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),3/0/4,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4b,medium mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),11/5/17,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4c,fine mesh frame 1: vertical offset red front lower edge - blue front upper edge (median/min/max px),1,frame no. (time not printed),106/77/133,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4c,fine mesh frame 2: vertical offset red front lower edge - blue front upper edge (median/min/max px),2,frame no. (time not printed),0/0/1,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1
+Fig. 4c,fine mesh frame 3: vertical offset red front lower edge - blue front upper edge (median/min/max px),3,frame no. (time not printed),17/11/23,px (about 104 px = 1 length unit),raster 4668x1116 px; traced edges; columns 50-80 % of the interface width,1

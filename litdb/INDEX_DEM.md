@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 471편 · 생성 2026-12-24
+> digest 475편 · 생성 2026-12-24
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -41,7 +41,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `yadav2021_lpscl_sieved_psd_impedance_tortuosity` | 체 분급한 Li₆PS₅Cl (Ampcera 0.5–150 µm → <20 · 20–50 · 50–150 µm) 의 입도 등급이 순수 SE 이온 전도 · 복합양극 유효 이온 전도 · 전도도 기반 tortuosity · Li 금속 반쪽셀에 미치는 영향 — 임피던스 연구 — Yadav · Davoisne · Morcrette  | experiment (체 분급 LPSCl · SS 차단전극 EIS · Li\|SE\|복합양극\|SE\|Li 대칭셀  | 2026-10-30 | 🖼 6 |
 | `yano2026_se_psd_width_ionic_tortuosity_dem` | Li₆PS₅Cl 입도 분포 폭이 복합양극 이온 경로 tortuosity 에 미치는 영향 — 원 분말 (넓은 PSD) ↔ 습식 볼밀 분말 (좁은 PSD) 혼합 4 조성 · 차단전극 EIS + EDEM-EEPA DEM + A∗ 최단 경로 (입자 수 보정 τ∗) — Yano · Hofer · Ohsaki (교신) · … · K | experiment + DEM (EDEM 2024.1 EEPA · A* shortest-path τ_geo  | 2026-10-30 | 🖼 17 |
 
-## MPM · 연속체 (28편)
+## MPM · 연속체 (30편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -59,6 +59,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `klar2016_dp_sand_animation` | 모래(sand) 애니메이션을 위한 Drucker-Prager 탄소성 — Klár (ACM TOG 2016, SIGGRAPH) | MPM | 2026-06-26 | 🖼 18 |
 | `lim2025_virtual_calendering_framework` | Lim 2025 (Small 21, 2410485) — Virtual Calendering Framework: 3D-재구성 양극으로 가상 캘린더링 검증 + 전극설계 최적화 ★★★ 우리 DEM+MPM 압축의 가장 직접적인 방법론적 형제 (reconstruct-then-compress vs 우리 predict-from-pow | FEM·calendering | 2026-07-28 | 🖼 6 |
 | `nairn2015_mpm_axisymmetric_gimp_cpdi_shape_functions` | 축대칭 GIMP — MPM 을 r–z 평면의 회전체 계산으로 다시 유도 (r 가중 형상 함수 S_ip · 기울기 G_ip + 새 함수 T_ip 로 후프 응력 · 후프 변형률 · 라디안당 질량 · 축 r = 0 에서 입자 영역 자르기) · uGIMP 와 CPDI 의 닫힌 꼴 · 확장 넷 (견인력 경계 · 명시 균열 · 다물 | MPM (축대칭 GIMP 정식화 — 원통 부피 적분으로 형상 함수 S_ip · 기울기 G_ip (r 가중 · | 2026-11-12 | 🖼 100 |
+| `nairn2018_mpm_generalized_contact_adhesion_frictional_heating` | MPM 다물질 접촉에 아무 마찰 법칙이나 넣는 틀 — 부착은 응력 둘이다: 전단 S_a (평평한 블록 하나로 시험 · 그림에서 되짚으면 끝 무렵 마찰력이 넣은 값보다 약 14 % 낮다) 와 법선 N_a (식만 · 시험 없음) · 부착에는 노드마다 접촉 넓이가 있어야 하고, 이력이 없어 떼어도 다시 붙는다 — ⚠ 가루 압밀 | MPM method (multimaterial MPM contact · any friction law: Co | 2026-12-24 | 🖼 84 |
 | `nam2026_dpe_microstructure_review` | Nam 2026 (Materials Horizons REVIEW, 13, 3149-3177) — 건식전극(DPE) 미세구조 엔지니어링 리뷰 ★ 우리 DEM+MPM 프로젝트의 FRAMEWORK/POSITIONING 논문 | DEM | 2026-07-28 | — |
 | `nezamabadi2022_mpm_cd_plastic_particle_compaction` | 입자마다 자기 배경격자를 둔 암시적 MPM + Contact Dynamics 로 소성 원판 300 개 압축 — 재밍 뒤 다공 연속체 압밀식 · Z−Zc ∝ √(Φ−Φc) ★★ 단일 속도장 MPM 에 없는 입자 간 접촉의 선례 (후보 A′) — Nezamabadi (Comput. Part. Mech. 2022) | MPM+CD (2D implicit MPM · multi-mesh contact dynamics · elas | 2026-11-09 | 🖼 11 |
 | `nguyen2017_mpm_bpm_deformable_particle_compaction` | 변형 입자 압밀을 두 방식으로 — 암시적 MPM+CD (탄성 연속체 입자) vs BPM (강체 1차입자 응집체 · 소성) · 2D 300 입자 · 마찰 0/0.5 · Z−Z0 ∝ (Φ−Φ0)^0.5 ★ Nezamabadi 2022 의 전신 — Nguyen (EPJ Web Conf. 2017) | MPM+CD vs BPM (2D; implicit MPM + contact dynamics vs bonded | 2026-11-09 | 🖼 6 |
@@ -73,8 +74,9 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `steffen2010_mpm_space_time_error_balance_moving_mesh` | MPM 의 공간 · 시간 오차를 떼어 내 균형 맞추기 — moving-mesh MPM (참조 배치 고정 · 격자 넘김 없음) 으로 시간 오차를 드러내고, 격자 넘김의 시간 도약 오차 O(Δt²) · 노드 적분 (quadrature) 오차의 누적 (전역 ∝ α^k · α = 1/셀당 물질점 · 선형 기저 k = 1 · 2차 | MPM numerical error analysis (1D · explicit Forward-Euler /  | 2026-11-12 | 🖼 179 |
 | `stomakhin2013_mpm_snow_elastoplastic` | 눈(snow) 시뮬레이션을 위한 Material Point Method — Stomakhin (ACM TOG 2013, SIGGRAPH) | MPM | 2026-06-26 | 🖼 12 |
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
+| `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (109편)
+## 접촉역학 · 소성 (DEM 이론) (110편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -82,6 +84,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `alabdali2023_cgmd_wet_manufacturing_ssb_cathode` | ASSB 양극 습식 제조 사슬 전체(슬러리→건조→압연)를 CGMD(LAMMPS, LJ + Granular-Hertz) 로 — 유변학(점도·밀도)으로 force field 를 보정하고 GeoDict 로 δ_e·τ_g 산출 — Franco 그룹 ASSB 제조모델 1호(구형 AM) — Alabdali / Zanotto / Du | CGMD/DEM (LAMMPS, Lennard-Jones + Granular-Hertzian; 슬러리 NPT | 2026-08-19 | 🖼 11 |
 | `alizadeh2018_dem_adhesion_calibration_segregation_heap` | 코팅으로 끈적해진 소량 성분의 점착을 안식각으로 보정 하는 DEM 절차 — PEG 400 코팅 효소 위약 과립 (2 wt%) + 세제 분말 3 성분 더미 형성 · JKR 계면 에너지 Γ 를 응집수 (Cohesion number) 불변 으로 강성 · 크기 환산 · 코팅–비코팅 접촉 = Γ 의 절반 · 코팅이 분리 지수를 낮 | DEM (EDEM 2.7.1, Hertz–Mindlin + JKR adhesion, sphere clumps | 2026-10-13 | 🖼 23 |
 | `arzt1982_particle_coordination_densification_spheres` | 구형 분말 치밀화에서 배위수 증가의 영향 — 무작위 조밀 충전 RDF + Voronoi 셀 해석 모델 (The influence of an increasing particle coordination on the densification of spherical powders) — Arzt (Acta Metall. 1982) | theory (analytic powder-densification geometry: random-dense | 2026-10-02 | 🖼 6 |
+| `audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface` | 납 입자 50 개를 하나씩 유한요소로 눌렀다 빼고 다시 당기면 (MPFEM · adhesive contact) 압분체의 인장 강도는 밀도와 부착 에너지 γ 를 따라 오른다 — γ 10 J/m² 에서 일축 인장 다이 0.73 → 5.05 MPa (상대밀도 0.67 → 0.89) · 등방 0.76 → 6.54 MPa (0.7 | MPFEM 3D (입자마다 유한요소 · ABAQUS 명시 동역학 · mpm 은 형제 방법으로 언급) · po | 2026-12-24 | 🖼 39 |
 | `banerjee2019_tunneling_tlm_parallel_nanoscale_contacts` | A Two Dimensional Tunneling Resistance Transmission Line Model for Nanoscale Parallel Electrical Contacts — Banerjee (Sci. Rep. 2019) · 부분 겹친 나란한 접촉의 전송선 모형 (TLM) — 전달 길이 λ₀ = √(ρc | theory (2D transmission-line model + Simmons tunneling, self | 2026-11-03 | 🖼 10 |
 | `bares2021_soft_rigid_mix_experiment_dic_proceedings` | 무른 (초탄성 실리콘) + 단단한 (PVC) 2D 원기둥 혼합의 일축 단계 압축 실험 — 학회 발표문 (Powders & Grains 2021) · 2022 혼합 실험 (Letter) 과 같은 장치 · 같은 재료의 앞 판 · κ 0.5 한 실험의 응력 · 배위수 · 특정 접촉 길이 (specific contact leng | experiment 2D (초탄성 실리콘 + PVC 강체 이분산 원기둥 96 개 혼합 · 일축 단계 압축 ( | 2026-11-10 | 🖼 9 |
 | `begat2004_cohesive_adhesive_balance_afm_colloid_probe` | The Cohesive-Adhesive Balances in Dry Powder Inhaler Formulations I: Direct Quantification by Atomic Force Microscopy — AFM 콜로이드 탐침 한 개를 "자기 물질" 결정면과 "상대 물질" 결정면에 번갈아 대어 떼는 힘의 비 (C | experiment (AFM colloid-probe pull-off forces on engineered  | 2026-10-13 | 🖼 13 |
@@ -265,7 +268,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (102편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (103편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -367,6 +370,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `wolf2026_extruder_vs_batch_mixing_core_shell_dry_sulfide_cathode` | 건식 황화물 양극의 혼합 공정 비교 — 연속 트윈스크류 압출 (≈300 kJ/kg · 100 °C 혼련 · 수 분) vs 고전단 배치 메카노퓨전 (Picoline Nobilta 3000 rpm 45 min · 총 7,140 kJ/kg): 소립 NCM85 (D50 3.8 µm) 82 wt% · LPSCl 15.5 · C65 | exp (트윈스크류 압출 혼합 vs 고전단 배치 mixer 메카노퓨전 · SEM/EDX · XRD/Rietv | 2026-10-27 | 🖼 17 |
 | `xu2023_dem_bonded_particle_fracture_calendering` | NMC111 2 차 입자를 1.59 µm 1 차 구의 결합 입자 모델 (BPM · Potyondy–Cundall 결합 파단) 로 묶은 LIGGGHTS 캘린더링 DEM — 결합 강도 법선 0.1 · 접선 0.038 GPa · 전극 전체 끊긴 결합 1.8 · 4.5 · 11.1 % (50 · 100 · 150 MPa) · 고 | DEM (LIGGGHTS 수정판 · 결합 입자 모델 BPM · 헤르츠 + SJKR 점착) + 실험 (나노 X | 2026-11-16 | 🖼 61 |
 | `xu2023_realistic_am_shape_cgmd_calendering` | XCT 로 뜬 실제 3D 형상의 NMC 2차입자로 LIB 전극 제조(슬러리→건조→압연)를 다시 돌리다 — Franco 그룹 ARTISTIC 의 "구(球) 근사 탈출" 1호 — Xu (J. Power Sources 2023) | CGMD/DEM (LAMMPS, Lennard-Jones + JKR; 슬러리·건조·압연) + µ-XCT 실험 | 2026-09-11 | 🖼 7 |
+| `zavaliangos2000_soft_hard_powder_mixture_static_cyclic_compaction` | 납 가루에 알루미나를 섞어 다이 안에서 눌렀다 뺐다 하면 (0 ↔ 300 MPa · 1 Hz · 30 분) 누른 채 두는 것보다 촘촘해진다 — 상대밀도 40 · 60 · 80 vol% 에서 0.893 → 0.936 · 0.789 → 0.855 · 0.718 → 0.793 — 납만 누르면 이득이 없다고 적었다 — ⚠ 하중  | 실험 (powder compaction · 폐쇄 die 정적 ↔ 반복 가압 · 무른 Pb + 단단한 Al₂O | 2026-12-24 | 🖼 30 |
 | `zhang2021_dry_ptfe_calendered_30um_sulfide_se_membrane` | 건식 PTFE 0.2 wt% · 80 °C 열 캘린더링 (hot calendering) 황화물 SE 막 30 µm — Li₅.₄PS₄.₄Cl₁.₆ (= 우리 DFT modelc 조성) 분말 펠릿 10.8 → 막 8.4 mS cm⁻¹ (25 °C · 시험 중 360 MPa 로 누른 채 · 막만 도선 · 접촉 1.04 Ω 를 | experiment (dry process · PTFE binder 0.2 wt% fibrillation b | 2026-11-22 | 🖼 52 |
 | `zhang2026_mixing_sequence_shear_speed_ptfe_fibrillation_dry_graphite_anode` | 건식 PTFE 흑연 음극 (인조 흑연 : Super P : PTFE = 95 : 3 : 2 · 15.4 mg/cm² · 90 µm) 에서 PTFE 를 넣는 순서 (TSM = 흑연 + Super P 먼저 → PTFE · OSM = 셋 한꺼번에) 와 고속 전단 rpm (2000 rpm 10 min 예비 혼합 뒤 5000 /  | experiment (dry process 건식 전극 · PTFE binder 섬유화 · 고속 mixer 투 | 2026-11-23 | 🖼 50 |
 | `zhang2026_xct_dem_cathode_calendering_peel_calibration` | X-CT 실구조(Ebner 2013)를 초기형상으로 쓴 DEM 으로 NMC111 양극 캘린더링 — 박리(실은 수직 인장) 시험으로 입자–집전체 bond 강도 보정 · 30/60/200 MPa 가압–제하 · 힘사슬·응력텐서·집전체 매립·체적에너지밀도 — Zhang·Gao·Xiao·Ding (JOM 2026) | DEM (Hertz–Mindlin + linear parallel bond · 코드 미명시 · X-CT 초기 | 2026-09-26 | 🖼 62 |
