@@ -1,0 +1,1335 @@
+{
+ "slug": "tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-24",
+ "sources": [
+  "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1: Foreground particles and structured background grid. The background grid nodes (solid black circles) are indexed by i, while the foreground (open blue circles) particles are indexed by p.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    62.0,
+    544.0,
+    271.6
+   ],
+   "w": 2712,
+   "h": 1231,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.971,
+   "prev_bbox_tool": [
+    188.0,
+    64.1,
+    425.5,
+    247.1
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "Figure 2: Contacting blocks using APIC grid transfers. The background grid size is set to approximately twice the element edge length.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    243.5,
+    544.0,
+    646.0
+   ],
+   "w": 2712,
+   "h": 2303,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.759,
+   "prev_bbox_tool": [
+    66.0,
+    241.7,
+    522.5,
+    621.4
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인 · 오른쪽 끝 컷의 모서리 잘림은 원 그림에 있는 것"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3: Contacting blocks using standard MPM grid transfers.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    68.0,
+    544.0,
+    460.5
+   ],
+   "w": 2712,
+   "h": 2248,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.746,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    522.5,
+    445.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인 · 오른쪽 끝 컷의 모서리 잘림은 원 그림에 있는 것"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 10,
+   "file": "fig_4.png",
+   "caption": "Figure 4: Contacting blocks using APIC grid transfers and 1 iteration to enforce zero friction and material separation.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    68.0,
+    544.0,
+    460.5
+   ],
+   "w": 2712,
+   "h": 2248,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.751,
+   "prev_bbox_tool": [
+    66.0,
+    66.0,
+    522.5,
+    445.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인 · 5–6째 컷에서 블록이 곧게 잘린 변은 원 그림에 있는 것"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 11,
+   "file": "fig_5.png",
+   "caption": "Figure 5: Two approaching particles interacting in a background grid of length 2L.",
+   "rotated_deg": 0,
+   "bbox": [
+    136.0,
+    66.0,
+    476.0,
+    117.0
+   ],
+   "w": 1956,
+   "h": 350,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.961,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 도구가 못 자른 벡터 그림 (p.11 맨 위) → 손 크롭 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 13,
+   "file": "fig_6.png",
+   "caption": "Figure 6: Particle dynamics of APIC augury equations with varying τ.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    68.0,
+    544.0,
+    468.5
+   ],
+   "w": 2712,
+   "h": 2292,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.946,
+   "prev_bbox_tool": [
+    68.3,
+    66.0,
+    545.6,
+    453.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 13,
+   "file": "fig_7.png",
+   "caption": "Figure 7: Particle velocity of PIC augury equations with varying τ.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    476.5,
+    544.0,
+    689.0
+   ],
+   "w": 2712,
+   "h": 1247,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.95,
+   "prev_bbox_tool": [
+    68.3,
+    475.5,
+    545.6,
+    674.2
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 14,
+   "file": "fig_8.png",
+   "caption": "Figure 8: Angular momentum conservation with different grid-transfer strategies.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    238.5,
+    544.0,
+    640.0
+   ],
+   "w": 2712,
+   "h": 2297,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.929,
+   "prev_bbox_tool": [
+    68.3,
+    237.4,
+    545.6,
+    625.3
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인 · (a) h = 1.0 곡선이 아래 축을 벗어났다 돌아오는 것은 원 그림대로"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 15,
+   "file": "fig_9.png",
+   "caption": "Figure 9: Total energy conservation with different grid-transfer strategies.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    194.0,
+    544.0,
+    595.5
+   ],
+   "w": 2712,
+   "h": 2298,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.925,
+   "prev_bbox_tool": [
+    68.3,
+    192.6,
+    545.6,
+    580.5
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인 · (b) h = 0.125 곡선이 아래 축을 벗어나는 것은 원 그림대로"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 16,
+   "file": "fig_10.png",
+   "caption": "Figure 10: Snapshots of block sliding down a ramp using APIC and µ = 0.2.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    210.0,
+    544.0,
+    298.0
+   ],
+   "w": 2984,
+   "h": 613,
+   "dpi": 440,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.921,
+   "prev_bbox_tool": [
+    70.7,
+    210.7,
+    541.3,
+    282.7
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 440 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인 · 여섯째 컷에서 블록이 판의 아래 끝을 벗어나 기울어진 것은 원 그림대로"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 17,
+   "file": "fig_11.png",
+   "caption": "Figure 11: Displacement in x for a block sliding down a ramp with varying friction coefficient.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.0,
+    68.0,
+    502.0,
+    491.5
+   ],
+   "w": 2244,
+   "h": 2420,
+   "dpi": 400,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.952,
+   "prev_bbox_tool": [
+    162.4,
+    66.0,
+    449.6,
+    476.8
+   ],
+   "recrop": "2026-12-24 듀엣2 litdb-curator: 도구 크롭에 캡션이 없음 → 캡션 끝 줄까지 다시 자름 (PyMuPDF clip · 400 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 축 · 패널 · 범례 · 캡션 끝 줄 · 이웃 글 섞임 확인"
+  },
+  {
+   "key": "e01_02",
+   "kind": "equation",
+   "label": "eq 1-2",
+   "page": 2,
+   "file": "eq_01_02_foreground_equations_of_motion.png",
+   "caption": "식 (1)–(2), p.2 — 전경 (유한요소 절점) 의 운동 방정식. ẋ_n = v_n · v̇_n = a_n = f_n/m_n. 물체 내부는 이 절점 값으로 풀린다",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    628.0,
+    544.0,
+    697.0
+   ],
+   "w": 2034,
+   "h": 339,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.962,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e03_05",
+   "kind": "equation",
+   "label": "eq 3-5",
+   "page": 3,
+   "file": "eq_03_05_predicted_and_preferred_velocity.png",
+   "caption": "식 (3)–(5), p.3 (§2.1) — 예측 속도 v̄ = v + aτ 와 선호 속도 v̂(v̄, x)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    376.0,
+    544.0,
+    517.3
+   ],
+   "w": 2034,
+   "h": 640,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.903,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e06_09",
+   "kind": "equation",
+   "label": "eq 6-9",
+   "page": 3,
+   "file": "eq_06_09_augury_correction.png",
+   "caption": "식 (6)–(9), p.3 — 보정 가속도 â = (1/τ)(v̂ − v̄), 선형이면 â = (1/τ)(H − I)v̄",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    517.3,
+    544.0,
+    724.0
+   ],
+   "w": 2034,
+   "h": 912,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.938,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e10_13",
+   "kind": "equation",
+   "label": "eq 10-13",
+   "page": 4,
+   "file": "eq_10_13_pic_transfer.png",
+   "caption": "식 (10)–(13), p.4 (§2.1.1) — PIC 전달: 격자 질량 · 격자 운동량 · 되돌린 속도 · 선형 사상 H^PIC",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    277.5,
+    544.0,
+    516.0
+   ],
+   "w": 2034,
+   "h": 1044,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.949,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e14_16",
+   "kind": "equation",
+   "label": "eq 14-16",
+   "page": 4,
+   "file": "eq_14_16_pic_augury_zero_momentum.png",
+   "caption": "식 (14)–(16), p.4 — PIC 선호 속도와 보정, G^PIC = H^PIC − I (순 선운동량 0)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    518.5,
+    544.0,
+    695.5
+   ],
+   "w": 2034,
+   "h": 788,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.935,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e17_20",
+   "kind": "equation",
+   "label": "eq 17-20",
+   "page": 5,
+   "file": "eq_17_20_apic_transfer_B_D.png",
+   "caption": "식 (17)–(20), p.5 (§2.1.2) — APIC 전달: m_i v_i = Σ N_i m_p [v_p + B_p D_p⁻¹(x_i − x_p)], D_p, 되돌린 속도, B_p",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    72.0,
+    544.0,
+    352.0
+   ],
+   "w": 2034,
+   "h": 1217,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.928,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e21_26",
+   "kind": "equation",
+   "label": "eq 21-26",
+   "page": 5,
+   "file": "eq_21_26_generalized_velocity_operator.png",
+   "caption": "식 (21)–(26), p.5 — 일반화 속도 V = {v, B}, H^APIC 의 성질 (아핀 속도장 그대로 · 선운동량과 각운동량 보존), G^APIC = H^APIC − I",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    357.5,
+    544.0,
+    724.0
+   ],
+   "w": 2034,
+   "h": 1578,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.936,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e27_31",
+   "kind": "equation",
+   "label": "eq 27-31",
+   "page": 6,
+   "file": "eq_27_31_apic_augury_dynamics.png",
+   "caption": "식 (27)–(31), p.6 (§2.2) — 일반화 속도의 예측 · 보정 Â = (1/τ)(H^APIC − I)V̄ · 접촉이 든 운동 방정식 (물체 내부에서 온 Ḃ_p 는 늘 0)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    155.0,
+    544.0,
+    469.0
+   ],
+   "w": 2034,
+   "h": 1360,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.926,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e32",
+   "kind": "equation",
+   "label": "eq 32",
+   "page": 6,
+   "file": "eq_32_newmark_explicit.png",
+   "caption": "식 (32), p.6 — Newmark 명시적 2차 시간 적분과 보정 가속도를 넣는 자리",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    468.8,
+    544.0,
+    631.0
+   ],
+   "w": 2034,
+   "h": 727,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.938,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e33_36",
+   "kind": "equation",
+   "label": "eq 33-36",
+   "page": 8,
+   "file": "eq_33_36_augury_iteration_series.png",
+   "caption": "식 (33)–(36), p.7–8 (§2.3 머리 포함) — 운동량을 지키는 격자 전달의 급수 V̂ = V + G₀V + Σ_{n=1}^{N} GₙWₙ (N = augury iteration 수 · 실제로는 Gᵢ = G)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    478.0,
+    544.0,
+    725.0
+   ],
+   "pieces": [
+    [
+     7,
+     [
+      68.0,
+      667.5,
+      544.0,
+      724.0
+     ]
+    ],
+    [
+     8,
+     [
+      68.0,
+      478.0,
+      544.0,
+      725.0
+     ]
+    ]
+   ],
+   "w": 2034,
+   "h": 1316,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.914,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 쪽에 걸친 두 조각을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e37_38",
+   "kind": "equation",
+   "label": "eq 37-38",
+   "page": 9,
+   "file": "eq_37_38_frictionless_iteration.png",
+   "caption": "식 (37)–(38), p.9 — 떨어짐 반복: Δv·n > 0 인 몫을 W 로 잡아 되돌린다",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    132.0,
+    544.0,
+    337.0
+   ],
+   "w": 2034,
+   "h": 905,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.936,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e39",
+   "kind": "equation",
+   "label": "eq 39",
+   "page": 9,
+   "file": "eq_39_quasi_null_space.png",
+   "caption": "식 (39), p.9 — H 의 quasi-null-space 에서는 G 가 속도의 부호를 뒤집는다 (w' = −w)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    336.0,
+    544.0,
+    524.3
+   ],
+   "w": 2034,
+   "h": 835,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.868,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e40_41",
+   "kind": "equation",
+   "label": "eq 40-41",
+   "page": 9,
+   "file": "eq_40_41_friction_constraints.png",
+   "caption": "식 (40)–(41), p.9 (§2.4) — 마찰 접촉 조건. (41) 의 우변은 (40) 과 함께 읽으면 음의 부호가 있어야 한다 (카드 '원문 문제')",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    640.0,
+    544.0,
+    722.5
+   ],
+   "w": 2034,
+   "h": 395,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.963,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e42_46",
+   "kind": "equation",
+   "label": "eq 42-46",
+   "page": 10,
+   "file": "eq_42_46_friction_undesirable_part.png",
+   "caption": "식 (42)–(46), p.10 — 마찰에서 '바라지 않는 몫' Δv^u · ΔB^u 와 W. (42) 의 투영은 인쇄대로면 법선 성분이다 (카드 '원문 문제')",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    476.0,
+    544.0,
+    724.5
+   ],
+   "w": 2034,
+   "h": 1086,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.938,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e47_49",
+   "kind": "equation",
+   "label": "eq 47-49",
+   "page": 11,
+   "file": "eq_47_49_two_particle_apic_ode.png",
+   "caption": "식 (47)–(49), p.11 (§3.1) — 1D 두 점의 APIC 운동식 (선형 꼴 함수) 과 무차원화",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    431.0,
+    544.0,
+    724.5
+   ],
+   "w": 2034,
+   "h": 1274,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.949,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e50",
+   "kind": "equation",
+   "label": "eq 50",
+   "page": 12,
+   "file": "eq_50_two_particle_pic_ode.png",
+   "caption": "식 (50), p.11–12 — 1D 두 점의 PIC 운동식 (B_p = 0 으로 둔 것)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    72.0,
+    544.0,
+    120.5
+   ],
+   "pieces": [
+    [
+     11,
+     [
+      68.0,
+      681.8,
+      544.0,
+      696.0
+     ]
+    ],
+    [
+     12,
+     [
+      68.0,
+      72.0,
+      544.0,
+      120.5
+     ]
+    ]
+   ],
+   "w": 2034,
+   "h": 313,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.963,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 쪽에 걸친 두 조각을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e51",
+   "kind": "equation",
+   "label": "eq 51",
+   "page": 12,
+   "file": "eq_51_general_grid_ode.png",
+   "caption": "식 (51), p.12 — 임의의 배경 격자 꼴 함수로 넓힌 형태와 조건 (경로 어딘가에서 G₂₁ ≠ 0 · G₁₂ = 0 은 x = 0 에서만 · G₂₂(0) = 0)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    304.5,
+    544.0,
+    426.0
+   ],
+   "w": 2034,
+   "h": 557,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.903,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e52",
+   "kind": "equation",
+   "label": "eq 52",
+   "page": 16,
+   "file": "eq_52_partition_of_unity.png",
+   "caption": "식 (52), p.16 (부록 A) — 단위 분할 Σ N_i = 1",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    626.0,
+    544.0,
+    723.5
+   ],
+   "w": 2034,
+   "h": 457,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.95,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e53_55",
+   "kind": "equation",
+   "label": "eq 53-55",
+   "page": 17,
+   "file": "eq_53_55_linear_completeness.png",
+   "caption": "식 (53)–(55), p.17 (부록 A) — 1차 완전성과 아핀 속도장의 B_p = L D_p",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    522.0,
+    544.0,
+    722.5
+   ],
+   "w": 2034,
+   "h": 886,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.974,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e56_59",
+   "kind": "equation",
+   "label": "eq 56-59",
+   "page": 18,
+   "file": "eq_56_59_affine_reproduction_proof.png",
+   "caption": "식 (56)–(59), p.18 (부록 A) — 아핀 속도장이 H^APIC 에서 그대로 남는다는 증명",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    72.0,
+    544.0,
+    601.0
+   ],
+   "w": 2034,
+   "h": 2255,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.974,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e60",
+   "kind": "equation",
+   "label": "eq 60",
+   "page": 18,
+   "file": "eq_60_grid_cell_index.png",
+   "caption": "식 (60), p.18 (부록 B) — B-spline 을 두 가지로 고쳐 쓴 설명과 칸 왼쪽 절점",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    614.5,
+    544.0,
+    723.5
+   ],
+   "w": 2034,
+   "h": 505,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.919,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "e61_63",
+   "kind": "equation",
+   "label": "eq 61-63",
+   "page": 19,
+   "file": "eq_61_63_quadratic_bspline_basis.png",
+   "caption": "식 (61)–(63), p.19 (부록 B) — 4 절점 2차 B-spline 과 D_p = ½h²I. N_i · N_{i+1} 의 1/8 은 단위 분할과 안 맞는다 (카드 '원문 문제')",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    72.5,
+    544.0,
+    319.5
+   ],
+   "w": 2034,
+   "h": 1080,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.973,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 번호 붙은 식 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 기호 · 첨자 · 부호 · 식 번호 확인"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "txt_p01_abstract",
+   "page": 1,
+   "file": "txt_p01_abstract.png",
+   "caption": "초록 (p.1) — 두 문제 (격자 간격만큼 떨어져 붙음 · 같은 칸에서 안 떨어짐) 와 \"essentially zero gap\"",
+   "rotated_deg": 0,
+   "bbox": [
+    104.0,
+    272.0,
+    508.0,
+    455.0
+   ],
+   "w": 1734,
+   "h": 813,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.854,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "txt_p01_grid_only_for_contact",
+   "page": 1,
+   "file": "txt_p01_grid_only_for_contact.png",
+   "caption": "p.1 — \"MPM grid transfers are solely used to enforce contact\" · 내부는 라그랑주 유한요소 (선형 사면체)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    574.5,
+    544.0,
+    686.0
+   ],
+   "w": 2034,
+   "h": 516,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.845,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "txt_p02_efficiency_anecdotal",
+   "page": 2,
+   "file": "txt_p02_efficiency_anecdotal.png",
+   "caption": "p.2 — 접촉 짝 찾기를 두 번의 격자 전달로 바꿈 · 빠르기 이득은 일화 (\"Anecdotally\")",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    269.3,
+    544.0,
+    380.5
+   ],
+   "w": 2034,
+   "h": 514,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.841,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "txt_p02_boundary_nodes_are_particles",
+   "page": 2,
+   "file": "txt_p02_boundary_nodes_are_particles.png",
+   "caption": "p.2 — 물체 경계 절점 P 개만 '입자' 로 부른다 · 풀이는 전경 절점에 있다",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    538.3,
+    544.0,
+    628.0
+   ],
+   "w": 2034,
+   "h": 425,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.859,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "txt_p04_tau_and_sticking",
+   "page": 4,
+   "file": "txt_p04_tau_and_sticking.png",
+   "caption": "p.4 — τ 를 유한하게 두는 까닭 (τ ∝ 안정 시간 간격) · PIC 전달이 접촉과 달라붙음을 함께 만든다",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    100.0,
+    544.0,
+    274.8
+   ],
+   "w": 2034,
+   "h": 779,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.868,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "txt_p06_07_zero_visible_gap",
+   "page": 6,
+   "file": "txt_p06_07_zero_visible_gap.png",
+   "caption": "p.6–7 — 'APIC augury algorithm' 이라는 이름 · \"sticking at essentially zero visible gap/overlap\" · 메시와 격자 크기에 \"appears to be insensitive\" · PIC 은 격자 크기에 비례하는 틈",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    634.3,
+    544.0,
+    724.0
+   ],
+   "pieces": [
+    [
+     6,
+     [
+      68.0,
+      634.3,
+      544.0,
+      724.0
+     ]
+    ],
+    [
+     7,
+     [
+      68.0,
+      72.8,
+      544.0,
+      118.5
+     ]
+    ]
+   ],
+   "w": 2034,
+   "h": 616,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.845,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 쪽에 걸친 두 조각을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "txt_p07_dissipation_grid_twice_h",
+   "page": 7,
+   "file": "txt_p07_dissipation_grid_twice_h.png",
+   "caption": "p.7 — 각운동량 · 소산 · 배경 격자는 요소 변의 약 두 배 · 너무 작으면 접촉을 놓친다",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    122.0,
+    544.0,
+    238.6
+   ],
+   "w": 2034,
+   "h": 537,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.864,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "txt_p09_normal_definition",
+   "page": 9,
+   "file": "txt_p09_normal_definition.png",
+   "caption": "p.9 — 다가올 때만 상호작용 · 법선 n_p = 절점에 붙은 경계 면들의 면적 가중 바깥 법선",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    72.8,
+    544.0,
+    129.5
+   ],
+   "w": 2034,
+   "h": 287,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.859,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "txt_p09_one_iteration_not_analyzed",
+   "page": 9,
+   "file": "txt_p09_one_iteration_not_analyzed.png",
+   "caption": "p.9 — 반복은 한 번만 · 수렴은 분석하지 않았다 · 되튐과 에너지 손실",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    526.0,
+    544.0,
+    628.8
+   ],
+   "w": 2034,
+   "h": 479,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.848,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p11_gap_error_total_volume",
+   "page": 11,
+   "file": "txt_p11_gap_error_total_volume.png",
+   "caption": "p.11 — 격자 간격만큼의 틈 → 단단해진 응답과 \"larger total volumes than physically expected\"",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    236.0,
+    544.0,
+    314.5
+   ],
+   "w": 2034,
+   "h": 378,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.855,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p11_not_fully_understood",
+   "page": 11,
+   "file": "txt_p11_not_fully_understood.png",
+   "caption": "p.11 — 틈이 0 에 가까운 것은 \"not yet fully understood\" · 두 점 1D 문제의 놓임",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    317.8,
+    544.0,
+    429.0
+   ],
+   "w": 2034,
+   "h": 514,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.848,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p12_fixed_points",
+   "page": 12,
+   "file": "txt_p12_fixed_points.png",
+   "caption": "p.12 — PIC 은 v = 0 이면 아무 데서나 멈추고 APIC 은 x = 0 에서만 멈춘다 (정상 상태만의 성질)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    124.0,
+    544.0,
+    302.0
+   ],
+   "w": 2034,
+   "h": 793,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.839,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p12_analysis_caveats",
+   "page": 12,
+   "file": "txt_p12_analysis_caveats.png",
+   "caption": "p.12 — 1D 분석의 유보: 지나쳐 넘어감 · B-spline 으로는 재현이 쉽지 않음 · 결론이 제한될 수 있음",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    429.3,
+    544.0,
+    551.2
+   ],
+   "w": 2034,
+   "h": 559,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.838,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p12_two_block_setup",
+   "page": 12,
+   "file": "txt_p12_two_block_setup.png",
+   "caption": "p.12 — 두 블록 충돌의 조건 (모양 · 물성 · 속도 · h · 배경 격자 2h · Δt = 1×10⁻⁴h · τ = Δt)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    584.5,
+    544.0,
+    686.0
+   ],
+   "w": 2034,
+   "h": 474,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.858,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p12_14_dissipation_unstable_regimes",
+   "page": 12,
+   "file": "txt_p12_14_dissipation_unstable_regimes.png",
+   "caption": "p.12 · 14 — 각운동량과 에너지 결과 · 소산의 까닭 · 아직 불안정한 영역이 있다 (\"interpenetrating and falling into one another\")",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    689.2,
+    544.0,
+    724.0
+   ],
+   "pieces": [
+    [
+     12,
+     [
+      68.0,
+      689.2,
+      544.0,
+      724.0
+     ]
+    ],
+    [
+     14,
+     [
+      68.0,
+      69.5,
+      544.0,
+      233.0
+     ]
+    ]
+   ],
+   "w": 2034,
+   "h": 878,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.849,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백 · 쪽에 걸친 두 조각을 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p14_footnote3_kinetic_energy",
+   "page": 14,
+   "file": "txt_p14_footnote3_kinetic_energy.png",
+   "caption": "p.14 각주 3 — 운동 에너지에 B 모드의 몫을 뺐다",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    680.5,
+    544.0,
+    724.0
+   ],
+   "w": 2034,
+   "h": 232,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.888,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p16_ramp_setup",
+   "page": 16,
+   "file": "txt_p16_ramp_setup.png",
+   "caption": "p.16 — 경사면 미끄러짐에 인쇄된 조건 (배경 격자 0.5h · Δt = 2.5×10⁻⁵h · τ = Δt · 재료 모델 이름은 없음) 과 결과 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    93.5,
+    544.0,
+    204.8
+   ],
+   "w": 2034,
+   "h": 515,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.853,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p16_conclusions",
+   "page": 16,
+   "file": "txt_p16_conclusions.png",
+   "caption": "p.16 — 결론 · 앞으로 할 일 (이론 성질의 분석 · 격자가 요소보다 작을 때의 소산)",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    347.3,
+    544.0,
+    458.5
+   ],
+   "w": 2034,
+   "h": 514,
+   "dpi": 300,
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "blank": 0.837,
+   "manual_crop": "2026-12-24 듀엣2 litdb-curator: 카드가 숫자 · 정의 · 단정의 근거로 쓴 문단 손 크롭 (PyMuPDF clip · 300 dpi · 사방 6 pt 흰 여백)",
+   "viewed": true,
+   "viewed_how": "2026-12-24 듀엣2 — 크롭을 Read 로 열어 문단의 첫 줄과 끝 줄, 이웃 글이 섞이지 않은 것 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note_manual": "2026-12-24 듀엣2: 본문 그림 Fig. 1–11 전부 (표는 원문에 없음 · 20쪽 전부 눈으로 확인). 도구 크롭 10 장은 모두 캡션이 빠져 다시 자르고, 도구가 못 자른 Fig. 5 는 손으로 잘랐다. 식 (1)–(63) 22 장과 근거 문단 18 장을 더해 51 장. 원문이 부르는 SI · 영상은 없다. page = PDF 쪽 = 인쇄 쪽."
+}

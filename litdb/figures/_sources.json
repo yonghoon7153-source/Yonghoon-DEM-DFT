@@ -6645,5 +6645,12 @@
    "4. Nonambient Thermodynamics in Solid-State Batteries.pdf",
    "4. Sup Nonambient Thermodynamics in Solid-State Batteries.pdf"
   ]
+ },
+ "tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact": {
+  "figures": 51,
+  "generated": "2026-12-24",
+  "pdfs": [
+   "5._A_momentum_preserving_frictional_contact_algorithm_based_on_affine_particle-in-cell_grid_transfers.pdf"
+  ]
  }
 }
