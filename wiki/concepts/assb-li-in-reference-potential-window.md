@@ -219,7 +219,7 @@ Li-In electrodes are **ca. 3.7 and 0.6 V** vs. Li/Li⁺".
 
 | 배선 | 측정량에 들어오는 것 |
 |---|---|
-| **4전극** | **계면 구간만** — `[인쇄]` "**without the polarization of the two counter electrodes**" |
+| **4전극** | **두 기준극 사이만**(계면 + 그 사이 벌크) — `[인쇄]` "**without the polarization of the two counter electrodes**" |
 | **3전극** | 계면 + **작업전극 분극** |
 | **2전극** | 계면 + **상대극 분극 + 작업전극 분극** |
 

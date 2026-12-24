@@ -2,21 +2,23 @@
 title: DRT 봉우리 개수는 데이터가 정하지 않는다 — 상태·조작·장비·정규화의 함수
 description: "The number of resolvable DRT peaks (and hence the order of any equivalent circuit fitted downstream) is not determined by the impedance data alone: it moves with cycle number, with interventions, with the measurement wiring, and with the unreported regularization strength"
 created: 2026-09-22
-updated: 2026-11-17
+updated: 2026-12-24
 type: concept
 tags: [assb, battery, degradation, research, eis]
 sources: [raw/papers/lu2022_nondestructive-eis-lumped-dfne-parameter-estimation.md, raw/papers/truong2025_calendar-vs-cycle-aging-protocols-drt-assb.md, raw/papers/oruemendizabal2023_multiconfiguration-geis-drt-nmc622-lpscl-li-interfaces.md, raw/papers/yu2024_drt-time-resolved-aging-sulfide-assb-fullcell.md, raw/papers/vadhva2021_eis-for-assb-theory-methods.md, raw/papers/huo2025_assb-cathode-lampe-coupled-aging-model.md, raw/papers/su2024_drt-soh-health-features.md, raw/papers/kouhestani2022_phm-solid-state-batteries-perspective.md, raw/papers/ramanayagam2026_stack-pressure-three-electrode-assb-impedance.md, raw/papers/fukunishi2023_ncm523-three-electrode-impedance-degradation.md, raw/papers/yoshida2024_four-electrode-assb-cell-li-transport.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: interpretive
 evidenceScope: multi-source-primary
 ---
 
 # DRT 봉우리 개수는 데이터가 정하지 않는다
 
-> `assb` 축의 **네 번째** 개념 페이지이고, 닻은 [[assb-contact-loss-vs-lampe]] 다.
-> 앞의 셋은 [[composite-cathode-percolation-utilization]] ·
+> `assb` 축의 **여덟 번째** 개념 페이지이고, 닻은 [[assb-contact-loss-vs-lampe]] 다.
+> 앞의 일곱 가운데 셋은 [[composite-cathode-percolation-utilization]] ·
 > [[assb-apparent-capacity-decomposition]] ·
 > [[assb-pressure-reapplication-separation-test]].
 > 수치의 정본은 원문 PDF 이고 이 페이지의 값은 **사본**이다 — 인용 근거로 쓰지 않는다.
@@ -70,11 +72,11 @@ impedance arc**, which significantly impacts the accuracy of the battery model."
 ### 층 2 — 실측: 개수가 상태·조작·장비로 움직인다 (Yu 2024, `assb` 11호)
 
 10호가 처방한 DRT 를 실제로 돌린 첫 `assb` 논문이다. **우리가 그림을 열어 센 것**
-(전부 `[도표]`, 세로 판독 오차 ±1–3, 가로 ≈1/4 자릿수):
+(전부 `[도표]`, 세로 판독 오차 ±0.5–3, 가로 ≈1/4 자릿수):
 
 | 무엇이 바뀌면 | 개수가 어떻게 | 좌표 |
 |---|---|---|
-| **사이클 4 → 48** (완전지) | 국소 극대 **2–3 → 5**. P3 가 **어깨 → 봉우리** | Fig. 2(a) |
+| **사이클 4 → 48** (완전지) | 국소 극대 **2–3 → 5**. P3 가 **어깨 → 봉우리** | Fig. 2(a) — 캡션상 DRT 를 실측이 아니라 적합(simulated) 곡선 위에서 계산 |
 | **사이클 3 → 29** (micro-SE 반쪽) | 중주파 극대 **1 → 2**. 그리고 cy 3 의 극대(≈9 kHz)가 이후 P2(≈18 kHz)로 **자리를 옮긴다** | Fig. 3(c) |
 | **사이클 3 → 133** (graphite 반쪽) | **P4 가 없던 평탄(≈1.5)에서 생긴다**(≈10 Hz, 5.5) | Fig. 6(c) |
 | **재가압 >500 MPa** (완전지) | **4 → 3**. P3 의 독립 극대가 **사라진다** | Fig. 7(d) |
@@ -86,8 +88,9 @@ impedance arc**, which significantly impacts the accuracy of the battery model."
 주파수가 **1 MHz ↔ 2 MHz** 로 다르며, SI 가 "같은 셀" 이라고 **명시하지 않는다.**
 **그러므로 69 % 는 상한이지 확정값이 아니다.**
 
-★★★ **그런데 같은 논문의 본문이 물리로 해석한 변화가 그 폭 안에 있다** —
-재가압이 P3 **−16 %** · P1 **−11 %** · P2 **−10 %** · P4 **−25 %**.
+★★★ **그런데 같은 논문의 재가압 효과가 그 폭 안에 있다** —
+재가압이 P3 **−16 %** · P1 **−11 %** · P2 **−10 %**(Fig. 4(d) NMC 반쪽) · P4 **−25 %**(Fig. 7(d) 완전지).
+본문이 짚어 물리로 해석한 것은 이 가운데 P3 감소다.
 **논문은 두 숫자를 나란히 놓지 않는다.**
 
 ### 층 3 — 하류: 그 개수가 열화 지분으로 흘러간다 (Huo 2025, `assb` 9호)
@@ -118,11 +121,11 @@ impedance arc**, which significantly impacts the accuracy of the battery model."
 | `[도표]` Fig. 4(d) | **1.3 kHz** |
 | `[도표]` Fig. 3(c) | ≈2.8 kHz |
 
-`[재현]` **범위 = 500 Hz – 10 kHz = 1.3 자릿수.**
+`[재현]` **범위 = 500 Hz – 10 kHz = 1.3 자릿수**(NMC 반쪽 인쇄 구간의 아래 끝 10² Hz 는 빼고 센 값 — 넣으면 2.0 자릿수).
 `[재현]` **P2 ↔ P3 실제 간격 = 0.8 자릿수** (`log₁₀(6000/900) = 0.82`,
 Fig. 7d; `log₁₀(8000/1300) = 0.79`, Fig. 4d).
 
-★★★★ **1.3 > 0.8** — 즉 **"이것이 P2 인가 P3 인가" 를 논문 자신의 기준으로
+★★★★ `[해석]` **1.3 > 0.8** — 즉 **"이것이 P2 인가 P3 인가" 를 논문 자신의 기준으로
 결정할 수 없다.** 그리고 `[인쇄]` Table 1 은 **P2 = 화학적 접촉(SEI/CEI)**,
 **P3 = 기계적 접촉**이다 ⇒ **화학 열화와 기계 열화의 분리가 바로 이 자리에서
 무너진다.**
@@ -139,9 +142,10 @@ Fig. 7d; `log₁₀(8000/1300) = 0.79`, Fig. 4d).
 **(2) 봉우리가 측정 대역 밖에 선다.** 11호의 EIS 하한은 `[인쇄]` **0.1 Hz** 인데,
 `[도표]` Fig. 1(b) 는 ≈**2 × 10⁻² Hz** 에 **두 번째로 큰 봉우리(77 Ω)** 를 놓고,
 Fig. 4(d)·Fig. S3 도 ≈3 × 10⁻² Hz 에 봉우리를 놓는다. x 축은 **10⁻³ Hz 까지**
-그려져 있다. `[해석]` **대역 끝 정규화 인공물의 전형**이고, 라벨이 없어서
+그려져 있다. `[해석]` **대역 끝 정규화 인공물의 전형**이다. Fig. 1(b) 의
+봉우리에는 "Li-ion diffusion" 이라는 이름이 붙어 있고, Fig. 4(d) 의 것은 라벨이 없어서
 본문·Table 1·Fig. 8 어디에도 나타나지 않는다.
-⚠ 반대쪽도 같다 — `[도표]` Fig. 8 의 **(P1′) 은 회색 점선**이다: 측정 대역
+⚠ 반대쪽도 같다 — `[도표]` Fig. 8 의 **(P1′) 은 회색 점선**이다: `[해석]` 측정 대역
 (2 MHz) 위에 있어 **못 본 봉우리를 지도에 그려 넣은 것**이다.
 
 ## ★★★ 세 번째 경보 — **부분의 합이 전체가 아니다** (2026-09-22, `assb` 16호)
@@ -203,7 +207,7 @@ Fig. 4(d)·Fig. S3 도 ≈3 × 10⁻² Hz 에 봉우리를 놓는다. x 축은 *
 | **16호** Ramanayagam 2026 | **단결정** NMC 83\|6\|11 | **없다** → `[인쇄]` 결론 "저주파 = 주로 **음극**" |
 | **18호** Fukunishi 2023 | **다결정** NCM523 (2차 입자) | **있다** — `R4` ≈1 Hz, `[인쇄]` **2차 입자 내 1차 입자 간 전하이동** = **양극** |
 
-★ **두 편이 서로를 인용하며 동의한다.** 16호는 `[인쇄]` "Fukunishi 는 **저주파 반원을
+★ **16호가 18호를 인용하고, 두 편의 서술이 맞물린다.** 16호는 `[인쇄]` "Fukunishi 는 **저주파 반원을
 하나 더** 봤고 그것을 **2차 입자의 전하이동**으로 돌렸다. 이 논문은 **단결정**을 써서
 그 반원이 없다" 고 적고, 18호는 `[인쇄]` "The existence of **R4 is apparent when the
 three-electrode cell is applied to separate the Li-In component**, which significantly
@@ -218,7 +222,7 @@ affects the low-frequency behavior" 라고 적는다.
 자라고 논문이 **용량 손실의 원인**으로 지목하는 성분이다. 만약 3전극이 없었다면
 그 성분은 **음극 기여와 같은 대역에 묻혔을 것**이고 — 논문 자신이 그렇게 말한다 —
 **"음극이 열화했다" 로 읽혔을 것이다.**
-⇒ **DRT 봉우리에 전극 이름표를 붙이는 유일하게 안전한 길은 전극을 물리적으로
+⇒ `[해석]` **DRT 봉우리에 전극 이름표를 붙이는 유일하게 안전한 길은 전극을 물리적으로
 분리하는 것**이고, 그것조차 16호에서 **DRT 단계에서 다시 깨진다**(세 번째 경보).
 
 ⚠ **두 편 다 이 함의를 "규칙이 없다" 로 일반화하지 않는다** — 16호는 자기 셀에 그
@@ -242,7 +246,7 @@ RE = 왼쪽 R-LTO, CE = 오른쪽 Li-In). 결과:
 > measured with the two-electrode system with InLi counter electrodes**."
 
 `[도표]` **같은 공칭 Li-In 박(Li : In = 25 : 75 at%)의 전극 저항이 39 / 172 / 54 Ω —
-4.4 배 (n = 3).**
+4.4 배 (n = 3 · 셀마다 전해질 쌍이 다르다).**
 
 ★★★★ **이것이 계보의 다섯 번째이자 가장 아래 층이다.**
 
@@ -256,21 +260,21 @@ RE = 왼쪽 R-LTO, CE = 오른쪽 Li-In). 결과:
 
 ⇒ ★★★ `[해석]` **4 층과 충돌이 아니라 보강이고 한 층 아래다** — 18호는 "양극을 바꾸면
 저주파가 바뀐다" 고 했고, 19호는 "**양극을 바꿔도 음극은 그대로 거기 있다**" 고 말한다.
-⇒ **주파수만으로 성분을 전극에 배정하는 모든 절차는, 같은 셀 안에서 배선으로
+⇒ `[해석]` **주파수만으로 성분을 전극에 배정하는 모든 절차는, 같은 셀 안에서 배선으로
 검증되기 전까지 가설이다.**
 
 ★★★★ **그리고 19호는 해법이 알고리즘이 아니라 배선임을 보인다.**
-`[인쇄]` Fig. S1 이 셋을 나란히 놓는다: **4전극 = 계면 구간만** · **3전극 = + 작업전극
+`[인쇄]` Fig. S1 이 셋을 나란히 놓는다: **4전극 = 두 기준극 사이만**(계면 + 그 사이 벌크) · **3전극 = + 작업전극
 분극** · **2전극 = + 상대극 분극**. `[재현]` 그 대가의 크기: **상대극 가지의
-`ΔE/ΔI` 가 44 / 221 / 83 Ω 로 같은 셀 계면 저항(21.5 / 12 / 29.3 Ω)의 2–18 배**다.
-⇒ **분해가 어려운 것이 아니라, 2전극에서는 분해할 정보가 애초에 섞여 들어온다.**
+`ΔE/ΔI` 가 44 / 221 / 83 Ω 로 같은 셀 계면 저항(21.5 / 12 / 29.3 Ω)의 2–18 배**다(상대극 쪽 벌크 포함).
+⇒ `[해석]` **분해가 어려운 것이 아니라, 2전극에서는 분해할 정보가 애초에 섞여 들어온다.**
 
 ⚠⚠ **다만 19호 자신의 성분 귀속도 같은 병을 앓는다.**
 - **`P3`** 는 `[인쇄]` "we **deduce** … the ion transport at the **crack**" 으로만
   정체가 붙는다 — 근거는 **시상수 위치**와 **셀마다 크기가 다르다**는 것뿐이고,
   균열의 직접 관찰은 **0**(`crack` 본문 1 회). `[도표]` 그 크기가 **4.8 Ω ↔ ≈35 Ω (7 배)**
-  로 흔들리고 **`P2` 바로 옆 주파수**에 있는데, **`P2` 적합의 `P3` 민감도 검사가 0** 이다.
-- **`P1`** 의 꼭짓점이 `[재현]` **측정 상한(7 MHz) 밖**이다(Table 2 의 특성 주파수
+  로 흔들리고 시상수가 **`P1` 과 `P2` 사이**(`[재현]` 3.2×10⁴ Hz — `P2` 는 3.4 Hz)인데, **`P2` 적합의 `P3` 민감도 검사가 0** 이다.
+- **`P1`** 의 꼭짓점이 `[재현]` **세 셀 중 둘에서 측정 상한(7 MHz) 밖**이다(Table 2 의 특성 주파수
   2.4×10⁷ · 9.4×10⁶ Hz — 인쇄값은 지수 부호가 틀렸다) ⇒ **`R₁` 은 외삽값**이고,
   `[도표]` 한 셀은 원호 208 Ω 중 **26 %** 만 측정됐다.
 - 그리고 **"RE artifact 가 아니다" 의 근거가 진폭 비의존성**이다 —
@@ -283,7 +287,7 @@ RE = 왼쪽 R-LTO, CE = 오른쪽 Li-In). 결과:
 (Orue Mendizabal, Cheddadi, Tron, Beutl, López-Aranguren, *ACS Appl. Energy Mater.* **6** (2023) 11030, CC BY-NC-ND 4.0;
 NMC622 \| Li₆PS₅Cl \| Li 금속 · 네 구성(Li\|Li · Li\|In · NMC\|Li · NMC\|In) · 2전극 · 전류 인가 중 EIS 1 MHz–0.1 Hz · DRTtools · 25호 ref 23).
 
-11호의 추가 경보 (2) 는 측정 하한(0.1 Hz) 밖 봉우리가 **이름 없이** 서 있었고, 19호 P1 은 **고주파 끝 밖**(측정 상한 위 꼭짓점 → `R₁` 외삽)이었다. 84호는 저주파 끝 밖 봉우리에 **이름과 기구를 붙이고, 표에서는 창 안 주파수로 인쇄한다.**
+11호의 추가 경보 (2) 는 측정 하한(0.1 Hz) 밖 봉우리였고(Fig. 1(b) 의 것은 "Li-ion diffusion" 이름을 달았고 Fig. 4(d) 의 것은 이름이 없다), 19호 P1 은 **고주파 끝 밖**(측정 상한 위 꼭짓점 → `R₁` 외삽)이었다. 84호는 저주파 끝 밖 봉우리에 **이름과 기구를 붙이고, 표에서는 창 안 주파수로 인쇄한다.**
 
 - **창 밖 봉우리.** 저자 자신의 규약(`[인쇄]` "R3 (10−3−10−1 s) and R3\* (1−10 s) … correspond to 2−200 Hz and 20−200 mHz" — f = 1/(2πτ))으로 최저 0.1 Hz 는 **τ_max ≈1.6 s** 다. `[도표·화소]` 완전지 R3\* ≈3.8 s · R4\* ≈9.5 s 는 창 밖이고, DRT τ 축은 10²–10³ s 까지 그려진다. 표 S3 는 R3\* · R4 · R4\* 를 모두 "0.1 – 0.2 Hz"(τ 0.8–1.6 s)로 인쇄 — R4\* 의 그림 자리(≈0.017 Hz)와 ×6–12 어긋난다. `[재현]` 3.41 V 곡선 면적의 ≈18 % 가 창 밖이다.
 - **이름이 창 밖 봉우리에 붙는다.** R4 · R4\* = 공간전하층(`[인쇄]` "we could tentatively ascribe these peaks to a SCL process" — DFT [61] · STEM [62] 인용) · R3\* = 본문 "additional diffusive processes" ↔ 표 S3 "Grain boundary effect". 그리고 SOC 배정이 걸린 방전 끝(<3.5 V)은 드리프트 조건(`[인쇄]` "5−10 times lower than the AC amplitude (at voltages above 3.5 V)") 밖이다.
@@ -310,7 +314,7 @@ In/InLi \| Li₆PS₅Cl \| NCM83 : Li₆PS₅Cl 반쪽 · 48 h 정전위 유지(
 - **상태 · 기준선.** 시간분해 EIS 는 calendar = 유지 전위(고 SOC — 1 h 스펙트럼부터 R_tot 0.81 · 3.5 · 9.3 kΩ) · cycle = 1C 방전 끝(사이클마다 표류) · RPT = 0.1C 방전 끝이고, 그림 6 "before aging" 은 한 셀 스펙트럼을 여섯 셀 공통 기준으로 쓴다(신품 저주파 Re 산포 694–1019 Ω `[도표·화소]` S4) — 자기 셀 기준이면 cycle 셀 저주파 Re 는 −40 · −30 · −4 Ω.
 
 ⇒ ★★ `[해석]` 다섯 번째 경보의 층 표에 한 줄을 더하면: **7 · 90호 Truong — 역변환 설정(λ)을 자동화해도 이름표 층(τ 창 · 연속성)은 그대로이고, 같은 τ 창에 C 가 세 자릿수 다른 요소가 공존한다.** 체크리스트에 "τ 창을 넘는 봉우리의 C_eff 연속성" 을 칸으로 올릴지는 **결정하지 않았다**([[assb-lampe-contact-product-degeneracy]] 일흔세 번째 적용의 후보 줄과 같은 내용).
-⚠ 이 편의 강점도 적는다 — K–K 검사 인쇄 · λ 수동 조율 0 · **원자료 예치**(그래서 우리가 C_eff 를 낼 수 있었다). 11 · 84호에는 없던 것이다. 다만 예치 자료 자체에 그림 사이 불폐합 · 복사 구간이 있어(90호 D1 · D15) 시간분해 DRT 파일도 재현 입력으로 쓰기 전에 교차 검사가 필요하다.
+⚠ 이 편의 강점도 적는다 — K–K 검사 인쇄 · λ 수동 조율 0 · **원자료 예치**(그래서 우리가 C_eff 를 낼 수 있었다). λ 자동화와 원자료 예치는 11 · 84호에 없던 것이다(K–K 는 84호도 Lin-KK 로 인쇄). 다만 예치 자료 자체에 그림 사이 불폐합 · 복사 구간이 있어(90호 D1 · D15) 시간분해 DRT 파일도 재현 입력으로 쓰기 전에 교차 검사가 필요하다.
 
 ## ★★★ 여덟 번째 경보 — **봉우리 → 전극 배정이 τ 순서 '가정' 이고, 그 가정으로 정한 초기값의 전극별 C 크기 순서를 최종 적합이 뒤집는다 · 저자 자신의 그림에서 CPE 하나가 극대 셋, 과정 다섯이 극대 열다섯** (2026-10-02, `assb` 96호)
 
@@ -323,8 +327,8 @@ Panasonic 25 Ah 각형 흑연//NMC 하나 · 25 °C · 19 SOC · 100 kHz–0.1 m
 - **배정 = τ 순서 가정.** `[인쇄]` "In practice, we are unable to distinguish the ordering of time constants from the two electrodes. Presently, we simply assume that the smaller time constant (at higher frequency) is associated to the negative electrode" — 같은 그림 계보의 51호(이 편 그림 2 "inspired by the work reported by Illig et al.")는 대칭셀(LFP\|LFP · Li\|Li) 대조라는 **측정**으로 봉우리를 붙였는데, 이 편은 그 연산자를 빌리지 않았다.
 - ★ **초기 ↔ 최종 순서 뒤집힘.** 실셀 DRT 초기 C̄dl 음극 ≈4.0 · 양극 77.7 F(그림 15(e) 평균선 `[도표·화소]`) → 최종(표 VI) 10 · 5.38 F — 크기 순서가 바뀌었다(×2.5 · ×0.069). 최종이 옳고 초기 배정이 틀렸을 수도, 그 반대일 수도 있다 — 가를 측정(대칭셀 · 3전극)이 지면에 없다. 다만 **가정 배정으로 정한 초기값의 순서를 최종 적합이 유지하지 않았다**는 것은 인쇄 표 대 그림 판독의 비교로 보인다(본문 언급 0).
 - **CPE 하나 → 극대 셋 · 과정 다섯 → 극대 15**(본문 언급 0). `[도표·화소]` 그림 5(b): CPE 하나(n_DL 0.9)의 DRT 에 γ(τ) 극대 셋 · 그림 6(a): 참 모형 가상 셀(계면 둘 · 전해질 · 고체 확산 둘 — 과정 다섯)의 DRT 극대 **15**(계면 둘 + τ 0.15 s–9.4×10³ s 열셋). 저자 문장 "a single Nyquist bump can arise from the combination of two (or more) time constants" 의 반대 방향 — **한 과정이 여러 봉우리를 낸다** — 이 같은 지면 그림에 있다(층 2 · 셋째 경보와 같은 축).
-- **창 밖.** 그림 6(a) 극대 2.6×10³ · 9.4×10³ s · 그림 15(d) 실셀 ≈10⁴ s — 표 III 격자(최저 0.1 mHz)면 τ_max = 1/(2π f_min) ≈1.6×10³ s 밖(DRT τ 격자 미인쇄 — 조건부) · 이름은 "electrolyte and solid-diffusion" 묶음(여섯 · 일곱 번째 경보에 이은 셋째 표본 — 다만 이 편은 그 봉우리에 전극 이름을 주지 않는다).
-- **λ.** `[인쇄]` "where λ is a user-selected regularization parameter" — 값 · 선택 규칙 0 · 51호(λ 미인쇄 · 51호 G2)와 같은 공백.
+- **창 밖.** 그림 6(a) 극대 2.6×10³ · 9.4×10³ s · 그림 15(d) 실셀 ≈10⁴ s — 표 III 격자(최저 0.1 mHz)면 τ_max = 1/(2π f_min) ≈1.6×10³ s 밖(그 그림들의 주파수 격자 미인쇄 — 조건부) · 이름은 "electrolyte and solid-diffusion" 묶음(여섯 · 일곱 번째 경보에 이은 셋째 표본 — 다만 이 편은 그 봉우리에 전극 이름을 주지 않는다).
+- **λ.** `[인쇄]` "λ is a user-selected regularization parameter" — 값 · 선택 규칙 0 · 51호(λ 미인쇄 · 51호 G2)와 같은 공백.
 
 ⇒ ★★ `[해석]` 다섯 번째 경보의 층 표에 한 줄을 더하면: **8 · 96호 Lu — 배정을 '측정' 아닌 '가정' 으로 두고 DRT 를 초기값에만 쓰면, 최종 적합이 그 배정을 뒤집어도 지면에 드러나지 않는다(초기 ↔ 최종 비교를 독자가 해야 보인다).** 체크리스트에 "배정 연산자 · 최종 적합의 배정 유지" 를 칸으로 올린다 — ✅ 2026-11-17 §3-b (캬) · 아래 체크리스트 C8.
 
@@ -349,7 +353,7 @@ EIS/DRT 를 쓴 논문을 받을 때 **이 여덟 개를 먼저 찾는다**(C6�
 
 | # | 16호 |
 |---|---|
-| **C1** | ★ **✅ 계보 최초** — `[인쇄]` "**regularization parameter of λ = 0.05**", Gaussian RBF 이산화, 페널티 = **2 차 도함수**, **shape factor 0.5**, RelaxIS |
+| **C1** | ★ **✅ 계보 최초** — `[인쇄]` **정규화 파라미터 λ = 0.05**, Gaussian RBF 이산화, 페널티 = **2 차 도함수**, **shape factor 0.5**, RelaxIS |
 | C2 | ❌ K–K / Lin-KK **0 회** |
 | C3 | ❌ DRT 불확실성 **0 회** |
 | C4 | ❌ 봉우리 개수 선택 규칙 **0 회** (개수는 Nyquist 반원 개수와 맞춰 사후 확인) |
@@ -361,16 +365,15 @@ EIS/DRT 를 쓴 논문을 받을 때 **이 여덟 개를 먼저 찾는다**(C6�
 | # | 18호 |
 |---|---|
 | **C1** | ✅ **λ 값 둘 다 인쇄** — `[인쇄]` LPSI **λ = 6.0 × 10⁻²**, LPSCl **λ = 8.5 × 10⁻⁴**. ⚠⚠ **70 배 다르다** |
-| **C2** | ★ **✅ 계보 최초** — `[인쇄]` "proven to satisfy the **Kramers-Kronig** … using **Lin-KK tools** (KIT [30]), and **residuals were less than 0.40**" (SI Fig. S1·S2 에 잔차 6 패널) |
+| **C2** | ★ **✅ 계보 최초** — `[인쇄]` **Lin-KK tools**(KIT [30])로 K–K 만족을 확인 · **잔차 < 0.40** (SI Fig. S1·S2 에 잔차 6 패널) |
 | C3 | ❌ DRT 불확실성 0 |
 | C4 | ❌ 개수 선택 규칙 0 — ⚠ 그 반대다(아래) |
 | C5 | ❌ 반복 0 (`n =` 0 회) |
 
 ★★★★ **C4 가 단순한 ❌ 가 아니라 반대 방향이다 — 개수가 λ 의 목표다.**
-`[인쇄]` "the independent components of R2 to R4 are **confirmed by using λ = 8.5 × 10⁻⁴**
-as the regularization parameter" · `[인쇄]` "We were able to **confirm the independent
-components of R2, R3 and R4, by applying adequate regularization parameters**".
-⇒ **λ 를 골라서 원하는 개수가 나오는지 확인한다.** 그리고 그 개수가 하류로 흐르는
+`[인쇄]` "the independent components of R2 to R4 are **confirmed by using λ = 8.5 × 10⁻⁴**"
+· `[인쇄]` "by applying **adequate** regularization parameters".
+⇒ `[해석]` **λ 를 골라서 원하는 개수가 나오는지 확인한다.** 그리고 그 개수가 하류로 흐르는
 사슬이 같은 지면에 인쇄돼 있다:
 
 > `[인쇄]` "First, the **time constants obtained from the DRT analysis were fixed** and the
@@ -386,8 +389,8 @@ components of R2, R3 and R4, by applying adequate regularization parameters**".
 
 ★★ **그리고 λ 의 차이가 재료의 차이와 구별되지 않는다.** `[도표]` SI Fig. S1(LPSI,
 λ = 6.0×10⁻²)은 **완만한 혹 3 개**(신품에서는 골/마루 비가 **1.3–1.7** 에 불과하다),
-SI Fig. S2(LPSCl, λ = 8.5×10⁻⁴)는 **날카로운 봉우리 4 개**(≈10⁶ Hz 에 높이 190 의 첨봉
-`P_R1′` 포함)를 보인다. 논문은 그 추가 봉우리를 **재료 탓**으로 돌린다 —
+SI Fig. S2(LPSCl, λ = 8.5×10⁻⁴)는 **라벨 붙은 봉우리 4 개**(≈10⁶ Hz 에 높이 190 의 첨봉
+`P_R1′` 포함 · `P_R3` 는 넓다)를 보인다. 논문은 그 추가 봉우리를 **재료 탓**으로 돌린다 —
 `[인쇄]` LPSCl 의 낮은 Young 계수(22.1 ↔ 30, **단위 없음**, 제일원리 계산값) → 입자 간
 접착 부족 → **void** → 용량성 성분.
 ⚠ **λ 를 같게 두고 비교한 그림이 없다** ⇒ **"봉우리가 하나 더 있다" 와 "정규화가 70 배
@@ -465,7 +468,7 @@ SI Fig. S2(LPSCl, λ = 8.5×10⁻⁴)는 **날카로운 봉우리 4 개**(≈10�
   **인공물의 상한이 본문 효과보다 크다** 까지다 (위 단서 셋).
 - **"올바른 개수" 를 제시하지 않는다.** 이 페이지의 요지는 정반대다 —
   **개수를 고르는 규칙이 문헌에 없다**는 것이고, 후보(AIC)는 10호가 `[인쇄]`
-  "only recently applied to **simulated** data" 로 열어 두었으며 **11호도
+  "only recently been applied to **simulated** immittance data" 로 열어 두었으며 **11호도
   쓰지 않았다**.
 - **Q4 가 측정됐다고 하지 않는다.** `assb` **0 / 16 편**이다 (2026-09-22 갱신).
 - ★ **16호가 λ 를 인쇄했다고 해서 그 DRT 가 유일하다고 하지 않는다.** C1 하나만 통과했고

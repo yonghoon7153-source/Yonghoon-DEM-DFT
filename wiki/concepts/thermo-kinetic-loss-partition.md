@@ -1,13 +1,15 @@
 ---
 title: 열역학·동역학 손실 분해 (ΔE / η) — 전류를 관측 축으로 쓰는 분해
 created: 2026-09-03
-updated: 2026-10-02
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/tao2025_nondestructive-degradation-decoupling.md, raw/papers/zhang2026_si-anode-interphase-calendar-ageing.md, raw/papers/oney2025_dead-slow-overworked-graphite-operando-microxrd.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: multi-source-primary
 ---
@@ -36,7 +38,7 @@ Tao 2025 의 구현은 9단 충전에서 **0.33C 인 두 단(Q1, Q9)을 열역�
 
 ## 우리 축(LLI / LAM_PE / LAM_NE)과의 관계 ★
 
-**같은 것이 아니다. 직교하지도, 포함하지도 않는다 — 한쪽이 다른 쪽을 삼킨다.**
+`[해석]` **같은 것이 아니다. 직교하지도, 포함하지도 않는다 — 한쪽이 다른 쪽을 삼킨다.**
 
 | | ΔE / η 분해 | [[fitting-degeneracy]] 가 다루는 모드 분해 |
 |---|---|---|
@@ -86,14 +88,14 @@ LLI–LAM_PE 방향에 새 정보를 주는지는 **합성 truth 에서 값싸�
    두 요약**이므로 서로에 대한 독립 검증이 아니다.
 4. **중요도가 음수인 feature 를 절댓값으로 집계한다.** Tao 2025 Fig. 4h 에서
    RL 계열 SAGE 가 여러 단에서 음수인데 (손실을 키운다는 뜻), 배분식은 절댓값을
-   쓴다.
+   쓴다 (단 79 % 배분식에 들어가는 것은 Q1–Q9 뿐이고 RL 은 거기 없다).
 5. **(2026-10-02 · 다른 편의 같은 함정 — 함정 1 의 반쪽전지판)** Zhang 2026 *Nat. Energy* 11, 558
    (`raw/papers/zhang2026_si-anode-interphase-calendar-ageing.md` · 액체 Si 반쪽전지)은 **C/15 한 전류의 CC
    리튬화 용량(0.06 V 컷오프) 손실**을 "active materials loss" — 즉 ΔE 칸의 LAM_Si — 로 **정의**하고, η 몫은
    `[인쇄]` "largely minimized at this low rate" 한 문장으로 닫는다(정량 0). 그런데 같은 편 SI 가 유지 뒤
    평균 리튬화 전압 하강 **3.4 · 7.9 · 12.9 mV** 를 인쇄한다 — `[재현·가정]` 컷오프 근처에도 균일하게 내려갔다면
    끝 기울기 ≈0.2 V per SOC(그림 판독)에서 컷오프 용량이 ≈1.7–6.5 % 줄어, 인쇄된 active loss 0.87–3.40 % 와
-   **같은 자릿수**다. 정규화 곡선이 끝점을 겹쳐 그려 이 몫은 그림으로 보이지 않는다. ⇒ **"저율 한 전류" 는
+   **같은 자릿수**다. 정규화 곡선이 끝점을 겹쳐 그려 이 몫은 그림으로 보이지 않는다. ⇒ `[해석]` **"저율 한 전류" 는
    ΔE 대표가 아니라 ΔE + η 의 합**이다 — 이 개념의 처방(두 전류에서 같은 양을 재 η 를 가른다)이 그대로 필요한
    자리이고, 새 모델 요구서(`bms-balancing/docs/NEW_MODEL_REQUIREMENTS.md` §3)의 C6(저항 / 창 절단 교란)의
    출판된 실례다. 정전위 유지 쪽의 섞임은
@@ -105,7 +107,7 @@ LLI–LAM_PE 방향에 새 정보를 주는지는 **합성 truth 에서 값싸�
    `[인쇄]` **37 → 44 → 47 %(셀 1) · 47 → 54 → 57 %(셀 2)** 로 는다고 적는다 — 늘어난 몫은 전부
    리튬화 상이고 순수 흑연 비활성은 율속에 무관하다. 반쪽전지에서도 리튬화 용량이 C/5 → C/20 에서
    ×1.11 (`[재현]`). 저자는 율속을 낮추면 돌아오는 몫을 "slow", 남는 몫을 "dead" 라 부른다.
-   ⇒ 위 표의 "LAM_PE / LAM_NE 는 ΔE 안" 은 **dead 몫에만** 맞고, **겉보기 LAM_NE 에는 η 가 만든 몫
+   ⇒ `[해석]` 위 표의 "LAM_PE / LAM_NE 는 ΔE 안" 은 **dead 몫에만** 맞고, **겉보기 LAM_NE 에는 η 가 만든 몫
    (slow)이 들어 있으며 그 크기는 점검 전류의 함수**다. 함정 5 의 **공간 분해 실측판**이다. 처방도
    같다 — 같은 양을 **두 전류(또는 전류 + 유지/휴지)** 에서 재 dead 와 slow 를 가른다. 그런데 그 편은
    율속을 한 방향(C/5 → 빠름)으로만 바꿔 **순서 효과와 섞였고**(되돌아오는 저율 사이클 0), 보충 영상

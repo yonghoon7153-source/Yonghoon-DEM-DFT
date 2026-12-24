@@ -2,7 +2,7 @@
 title: PVS·SEV — 열화 모드 진단용 physics-inspired feature 2종
 description: "ICA 할선 기울기(PVS)와 스케일링된 충전종료 전압강하(SEV)의 정의, 물리 귀속, 그리고 모드별 부호 구조"
 created: 2026-09-03
-updated: 2026-11-06
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/2026-09-02-siwon-kim-degradation-mode-ml-seminar.md, raw/papers/2026-09-21-siwon-kim-si-gr-ica-lam-si-gitt-ocp.md, raw/transcripts/2026-09-03-voice-memo-007-degradation-mode-ml.md, raw/papers/wang2025_interpretable-ml-battery-prognosis.md, raw/papers/kim2023_graphite-heterogeneity-lifetime.md, raw/papers/rhyu2025_systematic-feature-design-formation.md]
@@ -81,23 +81,26 @@ P2D 시뮬레이션(PVS, 원문 p.8)과 stoichiometric-window 모식도(SEV, 원
      구조가 사실상 흑연의 것이다. 음극 단일 귀속은 그 화학에서 **강제**된
      것이지 NCM811 로 일반화되는 주장이 아니다. 그 논문은 양극을 배제한 것이
      아니라 **논의하지 않는다**.
-  3. **좌표를 맞추면 오히려 일치한다** — `dQ/dV = 1/(dV/dQ)` 이므로 dV/dQ 의
+  3. `[해석]` **좌표를 맞추면 오히려 일치한다** — `dQ/dV = 1/(dV/dQ)` 이므로 dV/dQ 의
      **ridge** ↔ dQ/dV 의 **valley**. 그 논문의 `Peak_S2` 는 이 페이지의
      `Valley2`(graphite stage-2 단일상)와 **같은 종류의 특징**이고 둘 다 음극
      귀속이다. 이 페이지가 양극에 붙이는 `Peak2` 는 그 논문이 쓰지 않는 쪽이다.
 
   **대신 그 원전이 남긴 진짜 위협**은 귀속이 아니라 **교란**이다: 같은 SOH
   80 % 에서 사이클 조건에 따라 DV 진폭이 약 **3배** 갈린다 (원전 Fig. S2a).
-  DV/IC 극값의 크기가 **열화 모드 분율 이외의 상태변수**(공간 불균일성·국소
-  plating)를 싣는다는 실측이며, PVS 의 부호표(아래)가 1D P2D 위에서 계산된
-  것임을 감안하면 실측 PVS 에는 이 성분이 섞인다.
+  DV/IC 극값의 크기가 SOH 만의 함수가 아니라는 실측이고, **열화 모드 분율 이외의
+  상태변수**(공간 불균일성·국소 plating)가 실렸을 수 있다는 뜻이다 (모드 조합 차이와는
+  이 데이터로 못 가른다). `[해석]` PVS 의 부호표(위)가 1D P2D 위에서 계산된
+  것임을 감안하면 실측 PVS 에는 이 성분이 섞일 수 있다.
   [[pvs-sev-lli-lampe-separability]] Gap 에 등재했다.
 - **SEV** — 리뷰에 **current interruption 범주가 없다.** 측정 방식은 §4.3
   (relaxation), 물리 귀속은 §4.4 (EIS/DRT 의 R_ct) 쪽이며 그 어느 절의 사례도
   완화 feature 를 **특정 전극의 저항**에 귀속시키지 않는다. 이 점에서 SEV 는
-  분류상 새 자리다. 반면 리뷰가 인용하는 DRT 관찰(Su et al. 2024)은
-  "**LLI 와 LAM 이 함께** R_ct 를 올린다" 고 적는다 — SEV 로 두 모드를
-  가르려는 설계에 불리한 문헌 근거.
+  분류상 새 자리다. 리뷰는 DRT 관찰(Su et al. 2024)이
+  "**LLI 와 LAM 이 함께** R_ct 를 올린다" 고 옮기지만, 원전에서 그것은 Su 의 측정이
+  아니라 다른 논문에서 빌린 해석 한 문장이고 Su 자신의 전하전달 봉우리 추세와도
+  어긋난다 — SEV 로 두 모드를 가르려는 설계에 불리한 문헌 근거로 쓰지 않는다
+  ([[interpretable-ml-battery-prognosis-taxonomy]] 정정 1).
 - **[2026-09-03 추가] 세미나 p.4 의 둘째 인용 = 정반대 철학의 프레임.**
   같은 줄에 적힌 `Joule, 2025, 9, 101884` 는 Rhyu et al. 2025 이고
   ([[fused-lasso-feature-design-framework]], raw:
@@ -125,7 +128,7 @@ P2D 시뮬레이션(PVS, 원문 p.8)과 stoichiometric-window 모식도(SEV, 원
 
 ## 왜 중요한가
 
-부호 패턴이 같다는 것은, 두 feature 를 **함께 써도 LLI 와 LAM_PE 를 가르는 새
+`[해석]` 부호 패턴이 같다는 것은, 두 feature 를 **함께 써도 LLI 와 LAM_PE 를 가르는 새
 방향이 생기지 않는다**는 뜻이다 — 3차원 모드 공간 `(LLI, LAM_PE, LAM_NE)` 에
 대해 두 관측이 사실상 같은 1개 대비(양극·재고 그룹 vs 음극)를 재고 있다.
 이것은 [[fitting-degeneracy]] 가 full-cell OCV fitting 에서 말하는 것과 **같은

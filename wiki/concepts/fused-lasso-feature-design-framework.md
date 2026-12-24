@@ -2,13 +2,15 @@
 title: Fused-lasso 체계적 feature 설계 프레임워크 (Rhyu 2025)
 description: "형성 데이터에서 cycle life 를 예측하는 두 개의 Q(V) feature 를 자동 설계하는 7단계 절차 — 물리가 들어오는 지점과 들어오지 않는 지점"
 created: 2026-09-03
-updated: 2026-09-03
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/rhyu2025_systematic-feature-design-formation.md, raw/papers/wang2025_interpretable-ml-battery-prognosis.md, raw/papers/2026-09-02-siwon-kim-degradation-mode-ml-seminar.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: single-source
 ---
@@ -40,7 +42,7 @@ p.4 가 [[interpretable-ml-battery-prognosis-taxonomy]] 와 나란히 인용한 
 | 6 | feature 하향선별 (Algorithm S2, 공선성 회피) | `th_PC,X = 0.2`, `th_PC,y = 0.4` |
 
 산출물은 5개 outer fold 에서 일관되게 **`Q^B(3.57 V) − Q^B(3.60 V)` 와
-`Q^B(3.60 V) − Q^B(3.66 V)` 꼴의 두 용량 차분** (전압값은 fold 마다 ±0.01–0.03 V).
+`Q^B(3.60 V) − Q^B(3.66 V)` 꼴의 두 용량 차분** (세 전압값의 fold 간 폭은 0.01–0.03 V).
 
 ## 물리가 들어오는 곳은 두 군데뿐이고, feature 의 형태를 만들지 않는다
 
@@ -49,7 +51,7 @@ p.4 가 [[interpretable-ml-battery-prognosis-taxonomy]] 와 나란히 인용한 
 - **앞쪽 (단계 0) — 지우기만 한다.** `[인쇄]` "the current I can be discarded
   because I is constant for most of the process" 처럼 도메인 지식은 후보를
   **줄이는 데만** 쓰이고 새 물리량을 만들지 않는다.
-- **뒤쪽 (본문 §"Physical meaning") — 사후 설명이다.** feature 가 정해진 뒤에
+- **뒤쪽 (digest §9 — 설계 feature 의 물리적 의미) — 사후 설명이다.** feature 가 정해진 뒤에
   반응입자 앙상블 모형으로 왜 예측력이 있는지를 설명한다. `[인쇄]` "a
   physics-based investigation, **which is guided by the designed features**".
 - **형태를 만드는 것은 선형대수다.** β 가 구간 안에서 평평 → Q̃(V) 를 직선
@@ -75,7 +77,7 @@ p.4 가 [[interpretable-ml-battery-prognosis-taxonomy]] 와 나란히 인용한 
 → [[pvs-sev-lli-lampe-separability]] 의 Evidence For 2번을 **판정 가능한
 실험 설계**로 바꾸는 방법이 여기 있다.
 
-### ② 검증 설계가 이 계보에서 가장 엄격하다
+### ② `[해석]` 검증 설계가 이 계보에서 가장 엄격하다
 
 - group 단위 = **형성 프로토콜** (형제 셀 3개가 절대 갈라지지 않는다)
 - **feature 설계가 outer training set 안에서** 일어난다 (SI Fig. S3 의 주황 루프)
@@ -85,7 +87,7 @@ p.4 가 [[interpretable-ml-battery-prognosis-taxonomy]] 와 나란히 인용한 
   는 "having the cells from the same formation protocol in both their
   'validation' set and 'train/test' sets" 에서 나온 값이다.
 
-### ③ 그러나 "minimal domain knowledge and user input" 은 과장이다
+### ③ `[해석]` 그러나 "minimal domain knowledge"(초록) 와 최소한의 사용자 입력이라는 말은 과장이다
 
 사람이 넣는 문턱이 최소 6개다 (위 표) — 그중 둘은 `[인쇄, Table S2 각주]`
 "chosen **based on trial and error**". 도메인 지식은 줄었지만 **하이퍼파라미터
@@ -98,14 +100,15 @@ p.4 가 [[interpretable-ml-battery-prognosis-taxonomy]] 와 나란히 인용한 
   분율에 연결하는 문장이 없다.**
 - **오히려 반대 증거가 원문 안에 있다.** 느린 형성 32셀에서 형성 후 C/20 RPT 의
   dQ/dV·d²Q/dV² 가 `[인쇄]` "nearly indistinguishable" 인데 cycle life 는 다르다
-  → 그 데이터에서 수명을 예측하는 정보는 **열역학적 모드 좌표 밖**(저자들의
+  → `[해석]` 그 데이터에서 수명을 예측하는 정보는 **열역학적 모드 좌표 밖**(저자들의
   귀속: 미시 입자 저항 불균일성 = 동역학)에 있다.
-- **fold 간 강건성은 `Q^B(V)` 한 입력형에서만 성립한다.** `Q^C(V)` 는 fold 마다
+- `[해석]` **fold 간 강건성은 `Q^B(V)` 한 입력형에서만 뚜렷하다.** `Q^C(V)` 는 fold 마다
   전혀 다른 전압대를 고르고, `V^B(t̃)` 는 fold 1 에서 제약을 통과하는 λ 가
-  아예 없다 (SI Table S4–S6). 원문은 이 대조를 하지 않는다.
+  아예 없다 (SI Table S4–S6; `V^C(t̃)` 는 다섯 fold 모두 끝쪽 0.93–1 을 고르지만 평균과 차분이
+  섞인다). 원문은 이 대조를 하지 않는다.
 - **β 의 국소 부호가 fold 간에 안정하지 않다** (SI Fig. S5e, 직접 봄):
-  설계 feature 가 사는 3.45–3.60 V 에서 다섯 inner fold 의 β 가 −0.70 ~ +0.37
-  로 갈리고 부호가 뒤집힌다. 논문은 이 그림을 **강건성의 증거**로 제시한다
+  설계 feature(3.57–3.67 V)의 아래쪽 끝이 걸치는 3.45–3.60 V 에서 다섯 inner fold 의 β 가 크게
+  갈리고 부호가 뒤집힌다 (`[도표]` 3.48 V 부근 ≈ −0.70 ~ +0.37 — 설계 전압 밖에서 읽은 값이다). 논문은 이 그림을 **강건성의 증거**로 제시한다
   (강건성이 DTW 형상 비율로 정의되기 때문이다).
   이 위키의 언어로는 [[fitting-degeneracy]] 의 flat-valley 문제와 같은 계열이며,
   이 논문 자신의 계보가 그 진단 도구를 갖고 있는데도(참고문헌 [13] =

@@ -2,13 +2,15 @@
 title: IC 봉우리 면적으로 읽는 직접 모드 진단 (LFP/graphite) — Peak C 면적 = LLI, Peak B 면적 = LAM_NE
 description: "적합 없이 C/25 IC 곡선의 봉우리 면적으로 LLI(Ah)·LAM_NE(%)를 읽는 Cui 2026 의 직접 진단: 왜 LFP 에서만 항등식이 성립하는가, 부호 구조, 검증의 층위(재료 라벨 vs 적합 라벨), 평탄 양극이 만드는 (X1, X3) 축퇴와 사전믿음으로 닫은 li/de 분할, 그리고 NMC·Si/Gr 로의 이식 조건"
 created: 2026-09-11
-updated: 2026-09-11
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/cui2026_direct-diagnosis-lfp-degradation-modes.md, raw/papers/birkl2017_degradation-diagnostics-ocv.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: mixed
 evidenceScope: single-source
 ---
@@ -28,8 +30,8 @@ LLI′   = (Area_C,fresh − Area_C,aging) / Q_fresh               (원문 식 2
 ```
 
 로 읽는다. 원문 결과: OCV 적합값 대비 최대 편차 **LLI 1.79 %, LAM_NE 1.62 %** (`[인쇄]`);
-율 보정(계수 1 / 1.19 / 1.26 / 1.47 for C/25 / C/10 / C/5 / C/3) 후 LLI 최대 편차 1.68 %;
-온도 0–55 °C 에서 LAM_NE 1.59 %, LLI 0.60 %; 18650 1.3 Ah 에서 1.61 % / 1.10 %.
+율 보정(계수 1 / 1.19 / 1.26 / 1.47 for C/25 / C/10 / C/5 / C/3) 후 LLI 최대 편차 1.68 % (C/25 대비);
+온도 간 최대 편차는 0–55 °C 에서 LAM_NE 1.59 %, LLI 0.60 %, 18650 1.3 Ah 에서 1.61 % / 1.10 %.
 
 ## 왜 되는가 — LFP 에서만 성립하는 항등식 `[해석]`
 
@@ -53,7 +55,7 @@ LLI′   = (Area_C,fresh − Area_C,aging) / Q_fresh               (원문 식 2
 원문: "the effects of LAM_deNE and LAM_liNE on the high-voltage characteristic peak can
 offset each other" — **단, 이 상쇄는 de:li = 1:1 구성의 산물**이다. 같은 논문의 진단
 결과(Fig. 3b)는 de:li ≈ 1.75:1 이고, 그 비로는 Peak C 에 순 +효과가 남아 LLI 를 ≈0.6 Ah
-(≈3 %p) 과소 읽을 수 있다 (digest §8.4, 편차 1.79 % 안에 묻히는 크기).
+(≈3 %p) 과소 읽을 수 있다 (digest §8.4; 인쇄된 최대 편차 1.79 % 보다 큰 크기다).
 
 ## 검증의 층위 — 무엇이 measured 이고 무엇이 fitted 인가
 
@@ -65,7 +67,7 @@ offset each other" — **단, 이 상쇄는 de:li = 1:1 구성의 산물**이다
 | 18650 | 각형 셀 OCV 적합값의 SOH 보간 | 4 | 1.51 % / 1.53 % |
 
 이 계보에서 **LLI 에 재료 라벨을 붙인 첫 편**이다 — 그러나 오차 막대 0, SOH 당 1 셀,
-기준 셀 둘(99.1 / 102.3 %), 노화 프로토콜 미인쇄. "1.79 %" 를 인용할 때는 반드시
+기준 셀 둘(99.1 / 102.3 %), 노화 전류·전압 미인쇄. "1.79 %" 를 인용할 때는 반드시
 "OCV 적합값 대비" 를 붙인다.
 
 ## 평탄 양극이 만드는 (X1, X3) 축퇴 — 재료 측정이 대신 풀었다 `[해석]`
@@ -103,7 +105,7 @@ OCV 적합도 Peak C 면적법도 **같은 방향으로**(LAM_PE → LLI) 틀린
 - **무릎 이후**: 음극 창이 리튬 창을 밑돌면 새 봉우리(도금)가 생긴다 —
   [[rate-independent-li-plating-signature]] (Wang (Xiong) 2025) 가 같은 화학의 무릎
   **뒤**를 다룬다. 원문 스스로 한계 (1) 로 인정.
-- **율·온도**: C/3 이상에서 봉우리 병합; LLI 는 율에 단조 감소(−6 % at C/3); LAM_NE 는
+- **율·온도**: C/3 보다 높은 율에서 봉우리 병합·소실; LLI 는 율에 단조 감소(−6 % at C/3); LAM_NE 는
   `[도표]` 최대 ≈6 pp 흔들리는데 원문은 "insensitive" 라 적었다 (본문–그림 어긋남).
 
 ## 이 위키에서의 적용 — `bms-balancing/` 새 모델 요구서 항목 후보 `[해석]`
@@ -123,8 +125,8 @@ OCV 적합도 Peak C 면적법도 **같은 방향으로**(LAM_PE → LLI) 틀린
 
 - 위 "(X1, X3) 축퇴" 는 원문의 식과 그림에서 이 위키가 유도한 것이며 원문은 언급하지
   않는다. 평탄역 기울기가 주는 정보량(감도)은 재지 않았다 — 0 이 아니라 "작다" 다.
-- "면적 = stage 용량" 항등식은 SG 평활(1차, 창 21)과 봉우리 경계 정의에 걸린다; 원문은
-  경계 정의를 인쇄하지 않았다.
+- "면적 = stage 용량" 항등식은 SG 평활(1차, 창 21)과 봉우리 경계 정의에 걸린다; 경계
+  정의는 요약본에 없다 (원문 미확인).
 - 원문의 강점도 적는다: 단독 + 복합 스윕을 같이 그려 상쇄를 드러냈고, 비유일성을
   인쇄한 뒤 4개로 줄였으며, 한계(무릎·가혹 조건·표본 수)를 명시했다.
 

@@ -4160,3 +4160,18 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - [[isu-uconn-lfp-gr-emulated-degradation]] — raw · 외부 검증 문서 · REIL 원장과 대조 182건, 고침 6 (NSGA3 는 pop 165 · 재실행 날짜 2026-11-05 · 논문 열람 뒤 풀린 물음 · C4-A 재실행 결정 반영).
 - 같은 값을 옮겨 적은 이웃 쪽도 고쳤다: [[22p-physics-or-degeneracy]] 다섯 줄 · [[fitting-degeneracy]] 한 줄 — 그 두 쪽의 판정은 맡은 묶음이 끝난 뒤에 낸다.
 - `wiki/index.md` 의 낡은 줄 다섯 (pybamm · pyprobe · ampworks · ocvfit · isu-uconn) 을 같은 내용으로 맞췄다. `explored` 는 건드리지 않았다.
+
+## [2026-12-24] verify | 특징 · 봉우리 · 해석 가능한 ML 10쪽 — raw 와 대조해 9쪽 `verified` (고침 88 · 이웃 쪽 6)
+- 다섯째로 끝난 묶음 (대조 약 683건 — 표의 칸은 묶어 센 어림수). 대조한 것은 raw 요약본 · 세미나 요약과 전사 · 정본 RESULTS · `bms-balancing/docs/` 의 MSC 문서다 — 논문 PDF 와의 대조가 아니다.
+- [[drt-peak-count-nonidentifiability]] — 요약본 열하나와 대조 약 200건, 고침 25 (인용은 16호 → 18호 한쪽뿐 · 19호 P3 는 P2 와 네 자릿수 차 · 재가압 −25 % 만 완전지 · `assb` 여덟 번째 개념 · 요약본에 없는 인용문 넷은 따옴표를 뗌).
+- [[interpretable-ml-battery-prognosis-taxonomy]] — 요약본 다섯과 대조 66건, 고침 13 (Kim 2023 의 대표 descriptor 는 ridge 절대 높이 · 학습 데이터는 PIML 안에 있고 자리가 없는 것은 라벨뿐 · 상대개선 52–70 % vs 11–27 %).
+- [[piml-physics-injection-points]] — 요약본 다섯과 대조 50건, 고침 12 (자리 이름은 우리가 옮긴 것 · Tao 2025 는 주로 ② · 오차 없는 적합값은 다섯이 아니라 네 편 · ⑤ 의 크기 11–27 %).
+- [[fused-lasso-feature-design-framework]] — 요약본 셋과 대조 52건, 고침 7 (β 부호 뒤집힘은 3.48 V 값이고 설계 전압은 3.57–3.67 V · 0.01–0.03 V 는 fold 간 폭 · V^C 는 다섯 fold 가 같은 끝 구간).
+- [[rate-independent-li-plating-signature]] — 요약본 둘과 대조 48건, 고침 7 (10/17 은 검출 셀 수이고 진화는 6 셀 · 0.014–0.022 Ah 는 충전측 0 구간의 값 · 충전측 > 방전측은 'typically').
+- [[dv-peak-heterogeneity-descriptor]] — kim2023 · wang2025 요약본과 대조 45건, 고침 6 ('significantly smaller' 의 상대는 dummy · 3배 변동은 SOH 만의 함수가 아니라는 실측까지 · Lewerenz 인용문은 Kim 2023 의 요약 문장).
+- [[ic-peak-area-direct-mode-readout-lfp]] — cui2026 · birkl2017 요약본과 대조 62건, 고침 5 (LLI 과소분 약 3 %p 는 편차 1.79 % 안에 묻히지 않는다 · 편차마다 비교 기준이 다르다 · 봉우리 경계 정의는 원문 미확인).
+- [[potentiostatic-hold-current-attribution]] — 요약본 둘 · MSC 문서 둘과 대조 42건, 고침 5 (옴 누설은 2 h 뒤에야 99 % · 처음 27 % · 저자 이름은 'repair/growth rate' · F1 은 §1).
+- [[thermo-kinetic-loss-partition]] — 요약본 셋 · 정본 RESULTS 와 대조 58건, 고침 4 (79 % 배분식에 RL 은 들어가지 않는다 · 우리 해석 셋에 표지).
+- [[pvs-sev-degradation-mode-features]] — 세미나 · 전사 · 논문 요약본과 대조 60건, 고침 4 (Su 2024 는 SEV 에 불리한 근거로 못 쓴다 · 3배 변동은 SOH 만의 함수가 아니라는 실측까지). 2026-11-06 절은 원자료를 저장소에 두지 않기로 해 대조할 raw 가 없다 → `unverified` 유지.
+- 같은 실수가 있던 이웃 쪽 넷의 여섯 줄 ([[pvs-sev-lli-lampe-separability]] 셋 · [[mode-identifiability-unmeasured-lineage]] · [[assb-li-in-reference-potential-window]] · [[assb-contact-loss-vs-lampe]]) 도 고쳤다 — 아직 대조가 끝나지 않은 쪽의 판정은 맡은 묶음이 끝난 뒤에 낸다.
+- 같이 고친 것: `wiki/index.md` 두 줄 (표준 4분류의 서술 · DRT 체크리스트 C1–C8 과 Q4 의 편수). `explored` 는 건드리지 않았다.

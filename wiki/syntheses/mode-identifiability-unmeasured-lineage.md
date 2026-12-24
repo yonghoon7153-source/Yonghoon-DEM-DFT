@@ -762,7 +762,7 @@ Li 외 2026 (*eTransportation* 29, 100593 · `raw/papers/li2026_half-cell-fittin
 - [[ic-peak-area-direct-mode-readout-lfp]] — (2026-09-11) §9 의 원전 (Cui 2026):
   다섯 번째 인쇄, 사전믿음 등식, 재료 측정이 대신 푼 LFP 축퇴. 계보 16 → 17편.
 - [[piml-physics-injection-points]] — 우리 파이프라인이 쓰는 두 자리(학습 데이터·
-  라벨)가 표준 4분류에 없다는 것. 이 논지의 방법론 쪽 짝.
+  라벨)가 표준 4분류에 따로 서지 않는다는 것(학습 데이터는 PIML 에 묶여 있고 라벨은 자리가 없다). 이 논지의 방법론 쪽 짝.
   (2026-10-02) §10 의 원전 Sun (Xiong) 2025 가 ⑤ + ⑥ 을 한 편에 가진 실셀 EIS 사례로 그 페이지에 붙었다. 계보 17 → 18편.
 - [[thermo-kinetic-loss-partition]] — (2026-10-02) §11 의 원전 Oney 2025 가 함정 6(율속 의존 겉보기 LAM — LAM 칸 안의 η)으로
   그 페이지에 붙었다. 계보 18 → 19편.

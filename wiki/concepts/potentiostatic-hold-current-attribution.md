@@ -2,13 +2,15 @@
 title: 정전위 유지(float · voltage hold) 전류의 귀속 — 가역 이완 · 부반응 · 단락이 한 숫자에 섞인다
 description: "A potentiostatic (float / voltage-hold) current is one number carrying at least three things — reversible relaxation, side-reaction (SEI repair) current and, if present, a short — and their mix depends on electrode, potential, time window and cell configuration. Records what each hold-based ageing or fault study in this wiki actually measured, the measured size of the mix, and the sign a short takes in each configuration"
 created: 2026-10-02
-updated: 2026-10-05
+updated: 2026-12-24
 type: concept
 tags: [battery, degradation, research]
 sources: [raw/papers/zhang2026_si-anode-interphase-calendar-ageing.md, raw/papers/truong2025_calendar-vs-cycle-aging-protocols-drt-assb.md]
 confidence: medium
 explored: false
-verificationStatus: unverified
+verificationStatus: verified
+verifiedAt: 2026-12-24
+verifiedBy: agent
 claimType: interpretive
 evidenceScope: multi-source-primary
 ---
@@ -27,7 +29,7 @@ I_hold(t) = I_rev(t) + I_side(t) + I_short (+ 잡음 · 표류)
 2. **부반응 `I_side`** — 음극 저전위의 SEI 형성 · 보수, 양극 고전위의 전해질 산화 · 계면 분해. **돌아오지 않는다**(재고 손실 · 계면층).
 3. **단락 · 누설 `I_short`** — 전위차 ÷ R_s. **부호가 셀 구성에 따라 다르다**(아래 절).
 
-이 위키의 표본 중 이 분해를 **측정으로** 한 편은 없다. 이름("leakage = SEI growth rate" · "float current = 단락")을 붙이는 순간 귀속이 결정된다 — [[fitting-degeneracy]] 의 "다른 원인이 같은 관측을 만든다" 와 같은 모양이다.
+이 위키의 표본 중 이 분해를 **측정으로** 한 편은 없다. 이름("leakage = SEI repair/growth rate" · "float current = 단락")을 붙이는 순간 귀속이 결정된다 — [[fitting-degeneracy]] 의 "다른 원인이 같은 관측을 만든다" 와 같은 모양이다.
 
 ## 이 위키의 표본 — 무엇을 쟀고 무엇을 지표로 썼나
 
@@ -42,15 +44,15 @@ I_hold(t) = I_rev(t) + I_side(t) + I_short (+ 잡음 · 표류)
 - **가역분이 크다.** 180 h 누적 QL = **9.8–20.1 % of QD**(µ-Si) · 5.3 %(흑연) 중 **59–82 %** 가 다음 탈리튬에서 돌아온다(QL − SEI growth × (1 + QL/QD) — 지표는 여러 셀 평균 · QL 은 시계열 셀 하나 · 크기 검사). 유지 전류의 처음 수십 h 는 부반응보다 이완을 본다.
 - **늦은 꼬리는 느리고 바닥이 있다.** 2 h 평균의 `I ∝ t⁻ⁿ`: n = 0.24–0.73(20–180 h) · 0.14–0.62(60–180 h) · 흑연은 60 h 뒤 ≈0.09–0.10 mA/Ah 에서 사실상 평탄 — "부반응 = 감쇠" 가 180 h 창에서는 "거의 일정" 으로 보인다. 저자의 해석 틀(SEI 균열 · 용해 → 보수의 순환)도 바닥을 예측한다.
 - **크기가 화학 · 형상으로 흔들린다.** µ-Si 0.088–0.250 mA/Ah(= 8.8×10⁻⁵ – 2.5×10⁻⁴ C · SEI 화학 ×2.8) · 표면적(n-Si) 늦은 기울기 ×1.65–2.5 · 전해액 150 → 500 µl ×1.27(셀 하나씩).
-- **잡음이 신호와 같은 자릿수.** 170–181 h 표준편차 = 평균의 0.4–0.7 · ≤0 점 셀당 0.5–23 % · 단일 점 값은 0.045–0.418 mA/Ah 로 흔들린다 → "@t 전류" 는 **창 평균으로만** 의미가 있고 창 정의를 값 옆에 적어야 한다. 로그 축 그림은 ≤0 점을 지우고 잡음의 양(+)쪽만 남긴다.
+- **잡음이 신호와 같은 자릿수.** 170–181 h 표준편차 = 평균의 0.4–0.7(µ-Si · 흑연; n-Si THF 는 1.9 배) · ≤0 점 셀당 0.5–23 % · 단일 점 값은 0.045–0.418 mA/Ah 로 흔들린다 → "@t 전류" 는 **창 평균으로만** 의미가 있고 창 정의를 값 옆에 적어야 한다. 로그 축 그림은 ≤0 점을 지우고 잡음의 양(+)쪽만 남긴다.
 - **정규화가 비교를 바꾼다.** 유지 직전 용량(QD)으로 나눈 A Ah⁻¹ 는 이미 용량을 잃은 전극의 누설을 질량 기준보다 부풀린다(4M DME ↔ THF: QD 기준 ×2.8 ↔ 질량 기준 ≈×1.8 `[재현·가정]`).
 
 ## 단락이 섞일 때의 부호 `[해석]`
 
-- **풀셀 float(예: 4.1 V CV)**: 내부 단락은 셀을 방전시키고 정전위기는 같은 방향(충전)으로 보상한다 → `I_short` 가 `I_side` 와 **같은 부호로 더해진다**. 한 숫자에서 두 원인이 안 갈리는 자리(MSC 문서 §0 F1).
+- **풀셀 float(예: 4.1 V CV)**: 내부 단락은 셀을 방전시키고 정전위기는 같은 방향(충전)으로 보상한다 → `I_short` 가 `I_side` 와 **같은 부호로 더해진다**. 한 숫자에서 두 원인이 안 갈리는 자리(MSC 문서 §1 F1).
 - **Li ‖ 음극 반쪽전지 저전위 유지(예: 0.06 V vs Li)**: 내부 연결은 Li → 음극으로 리튬화 전류(≈0.06 V ÷ R_s)를 만들고 정전위기는 **산화(반대 부호)** 로 보상한다 → 측정 누설을 **줄이거나 음수로** 만든다. 그래서 반쪽전지 유지 전류는 풀셀 단락 검출의 기준선이 될 수 없다.
-- **양극 상한 반쪽전지 유지(90호 형식)**: 셀 전압이 수 V 라 단락 전류가 크고 같은 부호(충전 보상)로 더해진다. 90호는 단락을 다루지 않는다.
-- **`[모델]` 풀셀 정전위 계단 · 흑연 평탄부 SOC (2026-10-05 · SPMe 합성)**: SOC 0.5 의 ±10 mV 정전위 짝에서 음극 SEI 로 잃은 리튬은 1.4 % 만 전류로 보였고 옴 누설은 제 크기로 보였다 — 정전위기는 셀 전압이 움직일 때만 전류를 내는데, 음극만의 리튬 손실은 흑연 평탄부가 가린다. 그래서 위 첫 줄의 "같은 부호로 더해진다" 는 양극 쪽 · 고전압 부반응에는 맞고 평탄부의 음극 SEI 에는 약하다. 모델 명제 (양극 쪽 부반응 없음 · 실셀 0) — `bms-balancing/docs/MSC_PROTOCOL_DESIGNS_REVIEW_2026-10-05.md` §3-1 · §6 ①.
+- **양극 상한 반쪽전지 유지(90호 형식)**: 셀 전압이 수 V 라 단락 전류가 크고 같은 부호(충전 보상)로 더해진다. 90호 요약본에는 단락 언급이 없다.
+- **`[모델]` 풀셀 정전위 계단 · 흑연 평탄부 SOC (2026-10-05 · SPMe 합성)**: SOC 0.5 의 ±10 mV 정전위 짝에서 음극 SEI 로 잃은 리튬은 1.4 % 만 전류로 보였고 옴 누설은 2 h 뒤에야 제 크기(참값의 99 %)로 보였다(처음 짝들은 27 %) — 정전위기는 셀 전압이 움직일 때만 전류를 내는데, 음극만의 리튬 손실은 흑연 평탄부가 가린다. 그래서 위 첫 줄의 "같은 부호로 더해진다" 는 양극 쪽 · 고전압 부반응에는 맞고 평탄부의 음극 SEI 에는 약하다. 모델 명제 (양극 쪽 부반응 없음 · 실셀 0) — `bms-balancing/docs/MSC_PROTOCOL_DESIGNS_REVIEW_2026-10-05.md` §3-1 · §6 ①.
 
 ## 이 개념을 쓸 때의 규칙 (제안)
 
