@@ -615,7 +615,7 @@ physical contact". **면적이 유일한 차이라면 `C_dl` 도 2.0–2.4 배�
 ### ★★★★ 대신 얻은 것 — **면적-불변 채널 `Ea`**
 
 > `[인쇄]` "the Ea values of both R1 and R2 **do not show pressure dependence** …
-> These results strongly suggest that **the physical state of the interface does not
+> **the physical state of the interface does not
 > affect the Ea but the resistance values**. It is thus proposed **Ea as the essential
 > parameter** to describe the nature of the ion transport in this measurement system."
 
@@ -655,7 +655,7 @@ physical contact". **면적이 유일한 차이라면 `C_dl` 도 2.0–2.4 배�
 ⇒ **5.0 kJ mol⁻¹ = 인쇄된 ± 의 12–50 배. 논문 무언급.**
 ★ 저자 스스로 `[인쇄]` **성형법(냉간↔열간)이 `Ea` 를 11 kJ mol⁻¹ 움직인다**고 적는다.
 다른 둘: **Li-In 전극 임피던스 39 ↔ 172 Ω (4.4 배, n = 3)** ·
-`[인쇄]` **`P3` 가 셀마다** — `[도표]` **4.8 Ω ↔ ≈35 Ω (7 배)**.
+`[인쇄]` **`P3` 가 셀마다** — **Table 2 4.8 Ω ↔ `[도표]` ≈35 Ω (7 배)**.
 ⇒ `[해석]` **등가회로 파라미터를 점추정으로 보고하는 관행의 야생 눈금**이고,
 **18호 검사 B 의 단서 (ㄹ)(셀 간 산포 ±20 % 추정)에 붙는 실측 상한**이다.
 
@@ -686,7 +686,7 @@ physical contact". **면적이 유일한 차이라면 `C_dl` 도 2.0–2.4 배�
 | `R_ct`(Cell, 방전) | **670 Ω** | `[인쇄]` Table 1 |
 | 비선형 구간 지속 | **≈0.8–1.2 h** (합류 ≈3–5 τ 로 보면 τ ≳ 300 s) | `[도표]` Fig. 4a |
 | ⇒ `C = τ / R_ct` | **≈1.5 F = ≈1 F cm⁻²** (A = 1.539 cm²) | `[재현]` |
-| 이중층 상한 | **≈10⁻² F cm⁻²** | 19호 절 기준 |
+| 이중층 상한 | **≈10⁻² F cm⁻²** | 20호 digest 기준 (19호 절은 10 µF cm⁻²) |
 | **초과 배수** | **10² – 10³ 배** | `[재현]` |
 
 ⇒ **`R_ct` 라 이름 붙은 성분은 전하이동이 아니다.** 19호가 `P2` 에서 찾은
@@ -724,7 +724,7 @@ DOD 는 **11.2 %** 인데, 그 11 % 에서 음극 전위가 **0.29 V** 움직여
 ### ⚠ 부수 — 뺄셈으로 만든 "접촉 저항" 의 이름표
 
 `[인쇄]` σ = 1.8×10⁻⁴ S cm⁻¹ ⇒ SE **448 Ω**, 측정 `R₀`(Cell) **810 Ω**, 차
-**362 Ω** 을 *"layer-to-layer contact resistance"* 로 배정한다.
+**362 Ω** 을 *"layer-to-layer … contact resistance"* 로 배정한다.
 `[재현]` 448 Ω 은 **정확히 재현된다**(L = 1240 µm, A = 1.539 cm²). 그러나 뺀 것은
 **분리막 SE 슬래브뿐**이고, 남은 값에 `[도표]` **388 µm 양극 · 438 µm 음극
 복합체 내부의 이온 경로**가 통째로 들어 있다 — ε_SE = 0.4 · 굴곡도 2 · 평균 경로
@@ -800,7 +800,7 @@ DOD 는 **11.2 %** 인데, 그 11 % 에서 음극 전위가 **0.29 V** 움직여
 ### 음극 판 곱 축퇴(20호)와의 연결
 
 20호는 진단(동역학) ↔ 처방(면적)이 어긋났다. 21호는 **높은 절대 저항**을 `[인쇄]` *"the low fabrication (∼70 MPa)
-and the low applied stack pressure (∼20 MPa)"* — **접촉 면적 쪽** — 으로 돌리고, **CE ↔ WE 의 차이**는 SEI · 고갈
+and the low applied stack pressure (∼20 MPa)"* — **접촉 면적 쪽** — 으로 돌리고, **CE ↔ WE 의 차이**는 (정렬 어긋남과 나란히) SEI · 고갈
 (**화학·농도 쪽**)으로 돌린다. **τ 처방은 뒤쪽(차이)에서 면적을 기각했고, 앞쪽(절대 크기)은 대조군이 없어 시험되지
 않는다.** ⇒ 같은 논문 안에서 **"면적" 과 "동역학" 이 다른 비교에 각각 배정**된다 — 처방이 걸 수 있는 곳은 **비교가
 있는 곳뿐**이다.
@@ -825,7 +825,7 @@ and the low applied stack pressure (∼20 MPa)"* — **접촉 면적 쪽** — �
 ex situ XRD 2상 Rietveld 가 **`ε_p` 쪽(쓰이는 부피)을 구조로 직접** 잰다(`[인쇄]` 불활성 2 / 27 / 31 %).
 곱 `A_eff · ε_p / R_s` 에서 `ε_p·θ` 가 떨어져 나가고, `R_s` 는 d₅₀ 로 알려져 있으므로 **남는 것은 `A_eff · j₀`** 다.
 그 나머지는 갈리지 않는다: `[도표]` 분극(dQ/dU 봉우리, LIB 대비) **+80 / +130 / +190 mV** ↔ `[재현]` 활성 CAM
-면적당 전류 비(∝ d/θ) **1 / 2.2 / 5.5** — 선형 동역학이면 면적 설명이 과잉, Tafel 영역이면 부족하지 않다.
+면적당 전류 비(∝ d/θ) **1 / 2.8 / 5.5** — 선형 동역학이면 면적 설명이 과잉, Tafel 영역이면 부족하지 않다.
 저자는 `[인쇄]` "deterioration of kinetics" + "insulating layer increases the kinetic barrier" 로 **`j₀` 쪽 끝**을 고른다
 (16·20호와 같은 한쪽 끝 선택, 식 없이).
 

@@ -4186,3 +4186,10 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - **바로잡음 — 2026-09-10 Schmitt 2022 항목의 '우리가 재는 축퇴는 이상적 조건의 하한':** 우리 원장이 17차에 철회한 주장 (`SYNTHETIC_IS_LOWER_BOUND`) 을 다시 적은 것이다 — '값' 으로 읽는다. 같은 말이 남아 있던 이웃 쪽 ([[pocv-nonequilibrium-mode-bias]] · [[degradation-degeneracy]] · [[22p-physics-or-degeneracy]]) 도 고쳤다.
 - 같이 고친 이웃 쪽: [[mode-identifiability-unmeasured-lineage]] 두 줄 (`n₁` 의 계수 · 프레임을 명시한 편) · [[assb-contact-loss-vs-lampe]] 두 줄 (ΔS 는 SOC 축 적분이 아니라 곡선 평균을 눈으로 읽은 값).
 - 고치지 않고 적어 둔 것 (쪽 밖): `degradation-degeneracy/src/scoring.py` 의 주석과 해석 문자열에 철회된 표현이 남아 있다 (코드라 손대지 않음 — RUN_SCOPE). `explored` 는 건드리지 않았다.
+
+## [2026-12-24] verify | 전고체 19–23호 덩어리 — 중간까지의 고침 36만 반영 (쪽 판정은 내지 않음)
+- 이 묶음은 사용 한도 때문에 중간에 멈췄다. 끝까지 대조한 덩어리에서 정한 고침만 넣었고, 맡은 줄을 다 보지 못했다 — 그래서 어느 쪽도 `verified` 로 올리지 않는다 (이 쪽들은 다른 묶음도 함께 맡고 있다).
+- 숫자: `d/θ` 비의 가운데 값 2.2 → 2.8 (다시 계산 — 요약본도 같은 실수) · 23호를 인용하는 digest 여덟 → 일곱 편 · 23호 `R·C` 궤적의 다섯째 구간 (첫 충전 전체 R ×3.0 ↔ C ×1.7) 이 빠져 있던 세 곳 · 20호 셀 원전의 설계 수 (반쪽 2 + 완전지 5).
+- 뜻: 19호 `P1` 꼭짓점이 측정 상한 밖인 것은 세 셀 가운데 (b)(c) 둘 · 21호가 남긴 경쟁 설명 셋 가운데 빠졌던 '정렬 어긋남' · 4호가 잰 것은 `θ_AM` 이 아니라 재가압 뒤의 용량.
+- 인용과 표지: 인용 열하나 (요약본에 없는 앞머리 · 문장을 빼거나 생략 표시를 넣음) · 인쇄값과 그림에서 읽은 값의 표지 셋 · 번호와 셀 순서의 표시 넷 · 귀속 둘 · '가장 이르다' 다섯 곳에 '흡수 당시' 를 붙임 (뒤에 더 이른 편이 들어왔다).
+- 건드린 쪽: [[assb-contact-loss-vs-lampe]] · [[assb-lampe-contact-product-degeneracy]] · [[assb-li-in-reference-potential-window]] · [[assb-interphase-vs-contact-loss-attribution]] · [[composite-cathode-percolation-utilization]] · [[assb-tortuosity-factor-effective-conductivity-split]]. `explored` 는 건드리지 않았다.

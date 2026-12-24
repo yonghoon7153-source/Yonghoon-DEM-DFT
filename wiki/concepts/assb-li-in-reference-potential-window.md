@@ -310,10 +310,10 @@ suggesting that the semicircles are **not derived from artifacts related to the 
 "**P1 and P2 are difficult to extract from the impedance measured with the two-electrode
 system**" ⇒ [[drt-peak-count-nonidentifiability]] 계보의 네 번째 층.
 
-### ★★★★ `assb` 20호 (Chang et al. 2020) — **다섯 번째 형태: 가정하되, 가정이 깨지는 모습을 남겼다** (그리고 계보에서 가장 이르다)
+### ★★★★ `assb` 20호 (Chang et al. 2020) — **다섯 번째 형태: 가정하되, 가정이 깨지는 모습을 남겼다** (그리고 흡수 당시 계보에서 가장 이르다)
 
 `raw/papers/chang2020_embedded-in-reference-electrode-assb-limiting-factors.md`.
-**2019-08 접수 · 2019-12 게재** — 이 페이지의 다섯 편 중 **가장 이르다.**
+**2019-08 접수 · 2019-12 게재** — 흡수 당시 이 페이지의 다섯 편 중 **가장 이르다.**
 SE **중앙에 매립한 In 박**(0.13 × 1.33 cm², 두께 0.127 mm)을 **in situ 리튬화**해
 기준극으로 쓴 TiS₂ | Li₂S–P₂S₅ | Li₄.₄Si 완전지다.
 
