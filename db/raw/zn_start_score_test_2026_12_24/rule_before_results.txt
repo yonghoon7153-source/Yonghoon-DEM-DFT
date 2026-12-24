@@ -1,0 +1,5 @@
+Blind test written before any of these 21 energies was seen (2026-12-23 UTC).
+Score A = g-xTB (gas) + [GFN2-xTB with CPCM-X water - GFN2-xTB gas]. Chosen from 9 candidates on 14 + 21 + 4 shapes that already had DFT.
+A replaces GFN2/ALPB as the order for passing structures to DFT only if, on these 21 new shapes:
+ (1) SD(DFT - A) <= 0.07 eV and smaller than SD(DFT - GFN2/ALPB);
+ (2) among all 35 shapes the four lowest in A contain one within 0.03 eV of the DFT lowest.

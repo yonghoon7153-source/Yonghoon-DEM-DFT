@@ -1,0 +1,12 @@
+h2o_r2_smd               rZn 2.10 nao 34 conv True PySCF-ORCA +0.615 mEh · 4 s
+acetate_r2_smd           rZn 2.10 nao 101 conv True PySCF-ORCA +3.689 mEh · 53 s
+zn_w6_r2_smd             rZn 2.10 nao 237 conv True PySCF-ORCA +5.363 mEh · 628 s
+zn_w5_ac_mono_r2_smd     rZn 2.10 nao 304 conv True PySCF-ORCA +7.712 mEh · 1133 s
+zn_w5_ac_chel_r2_smd     rZn 2.10 nao 304 conv True PySCF-ORCA +7.646 mEh · 1040 s
+exchange dE zn_w5_ac_mono_r2_smd, rZn 2.10: PySCF -0.674 eV · ORCA (2.10) -0.654 eV
+exchange dE zn_w5_ac_chel_r2_smd, rZn 2.10: PySCF -0.616 eV · ORCA (2.10) -0.595 eV
+zn_w6_r2_smd             rZn 1.39 nao 237 conv True PySCF-ORCA -15.247 mEh · 449 s
+zn_w5_ac_mono_r2_smd     rZn 1.39 nao 304 conv True PySCF-ORCA -9.844 mEh · 1485 s
+zn_w5_ac_chel_r2_smd     rZn 1.39 nao 304 conv True PySCF-ORCA -10.934 mEh · 856 s
+exchange dE zn_w5_ac_mono_r2_smd, rZn 1.39: PySCF -0.591 eV · ORCA (2.10) -0.654 eV
+exchange dE zn_w5_ac_chel_r2_smd, rZn 1.39: PySCF -0.561 eV · ORCA (2.10) -0.595 eV
