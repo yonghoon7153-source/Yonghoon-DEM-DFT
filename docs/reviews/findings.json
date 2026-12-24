@@ -31988,72 +31988,107 @@
   {
    "id": "R48C-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P101)",
    "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
    "title": "펠릿 v8: 접촉 원이 그 면 밖에 있는데 몫이 0 이 아니라 1e-18 쯤으로 나와 '붙은 면' 에 섞인다 → 붙은 면의 넓이 가중 p10 이 거의 0 으로 바뀔 수 있다",
-   "note": "부호 있는 부채꼴의 합에서 상쇄 잔차가 남음 (req04_v8_faces.circle_inside) · Codex 의 작은 배열: 강도 p10 3.354 MPa → 6e-16 · 본 세션이 같은 스크립트로 재현 · 등록 크기 연습 침대에서 센 것: 9 · 90 MPa 0 면 · 390 MPa 89 면 = 붙은 넓이의 0.142 % (p10 을 바꿀 크기는 아니다)"
+   "note": "부호 있는 부채꼴의 합에서 상쇄 잔차가 남음 (req04_v8_faces.circle_inside) · Codex 의 작은 배열: 강도 p10 3.354 MPa → 6e-16 · 본 세션이 같은 스크립트로 재현 · 등록 크기 연습 침대에서 센 것: 9 · 90 MPa 0 면 · 390 MPa 89 면 = 붙은 넓이의 0.142 % (p10 을 바꿀 크기는 아니다) · 12-24 고침 뒤 본 세션이 Codex 의 같은 스크립트와 연습 침대로 다시 확인 (Codex 재확인은 하지 않음 — 1저자 \"확인 뒤 봉인\")",
+   "claimed_fixed_sha": "756cce8f3",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "R48C-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P102)",
    "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
    "title": "펠릿 v8: 유지의 압력을 유효숫자 15 자리로 적어, 한계 ±1 % 를 1e-15 쯤 넘은 침대가 판정기에서 받음이 된다",
-   "note": "생산자는 원값으로 거짓, 판정기는 TSV 로 참 · 아주 좁은 경계의 일 (연습 침대의 유지는 한계의 절반 안) · 고침 = 왕복되는 자릿수로 적고 두 쪽이 같은 식을 쓴다"
+   "note": "생산자는 원값으로 거짓, 판정기는 TSV 로 참 · 아주 좁은 경계의 일 (연습 침대의 유지는 한계의 절반 안) · 고침 = 왕복되는 자릿수로 적고 두 쪽이 같은 식을 쓴다 · 12-24 고침 뒤 본 세션이 Codex 의 같은 스크립트와 연습 침대로 다시 확인 (Codex 재확인은 하지 않음 — 1저자 \"확인 뒤 봉인\")",
+   "claimed_fixed_sha": "756cce8f3",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "R48C-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P103)",
    "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
    "title": "펠릿 v8 넘김 글: 몫 0 인 면을 모두 '실제로 떨어져 있다 · 기공' 으로 읽게 적었다 — 힘이나 넓이가 0 인 맞닿은 쌍도 섞인다",
-   "note": "연습 침대에서 센 것: 안쪽의 몫 0 인 면 가운데 맞닿은 것 = 9 MPa 14 / 7,754 · 90 MPa 27 / 5,879 · 390 MPa 67 / 2,483"
+   "note": "연습 침대에서 센 것: 안쪽의 몫 0 인 면 가운데 맞닿은 것 = 9 MPa 14 / 7,754 · 90 MPa 27 / 5,879 · 390 MPa 67 / 2,483 · 12-24 고침 뒤 본 세션이 Codex 의 같은 스크립트와 연습 침대로 다시 확인 (Codex 재확인은 하지 않음 — 1저자 \"확인 뒤 봉인\")",
+   "claimed_fixed_sha": "756cce8f3",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "R48C-P104",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P104)",
    "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
    "title": "펠릿 v8 넘김 글: 원판 식이 맞지 않는 면이 강한 쪽 (p90) 에 몰려 약한 쪽에는 영향이 작다고 적었다 — 약한 쪽에 들 수 있다",
-   "note": "Codex 의 배열에서 넓은 네 면이 p10 을 정함 · 넓은 접촉은 세기 T(a) 가 작다"
+   "note": "Codex 의 배열에서 넓은 네 면이 p10 을 정함 · 넓은 접촉은 세기 T(a) 가 작다 · 12-24 고침 뒤 본 세션이 Codex 의 같은 스크립트와 연습 침대로 다시 확인 (Codex 재확인은 하지 않음 — 1저자 \"확인 뒤 봉인\")",
+   "claimed_fixed_sha": "756cce8f3",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "R48C-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P201)",
    "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
    "title": "펠릿 v8: 추가 압력 (30 · 200 · 300) 의 줄은 넓은 쌍이 많아도 n_reference_only 가 0 이고, 요약에 참고 줄이 섞인다는 말이 없다",
-   "note": "사유는 줄마다 붙는다 · 등록 압력의 판정에는 영향 없음"
+   "note": "사유는 줄마다 붙는다 · 등록 압력의 판정에는 영향 없음 · 12-24 고침 뒤 본 세션이 Codex 의 같은 스크립트와 연습 침대로 다시 확인 (Codex 재확인은 하지 않음 — 1저자 \"확인 뒤 봉인\")",
+   "claimed_fixed_sha": "756cce8f3",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "R48C-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P202)",
    "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
    "title": "펠릿 v8: 수 기준의 에너지 분위 세 열이 표에 없다 (등록은 몫 · 에너지 · 세기 모두 두 기준이라 읽힌다)",
-   "note": "W × 수 기준 몫으로 되찾을 수 있다"
+   "note": "W × 수 기준 몫으로 되찾을 수 있다 · 12-24 고침 뒤 본 세션이 Codex 의 같은 스크립트와 연습 침대로 다시 확인 (Codex 재확인은 하지 않음 — 1저자 \"확인 뒤 봉인\")",
+   "claimed_fixed_sha": "756cce8f3",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "R48C-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Codex REQ04P-V8-1224 (판정문 표기 R4V8C-P203)",
    "opened_in": "docs/reviews/codex_review_req04p_v8_20261224.md",
    "title": "펠릿 v8 수집: 묶는 도중에 끊기면 남은 임시 폴더 때문에 다시 묶기가 거부된다",
-   "note": "침대 손실이나 잘못된 표는 없음"
+   "note": "침대 손실이나 잘못된 표는 없음 · 12-24 고침 뒤 본 세션이 Codex 의 같은 스크립트와 연습 침대로 다시 확인 (Codex 재확인은 하지 않음 — 1저자 \"확인 뒤 봉인\")",
+   "claimed_fixed_sha": "756cce8f3",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "CA29-01",
@@ -33119,12 +33154,17 @@
   {
    "id": "SELF-274",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "본 세션 12-23 19:0x (F0 실행기 확인 중 · 조수의 '미리 본 것' 한 줄에서)",
    "opened_in": "docs/reviews/w_ad_req04_pellet_unload_check_20261223/README.md",
    "title": "펠릿 등록 v7.2: 누르는 동안 점착 0 이라 놓을 때 침대가 풀린다 — 본 세션이 이것을 보지 않은 채 봉인을 권했다",
-   "note": "작은 침대 (구 200 개 · 등록 밖 압력) 에서 되돌아옴 250 MPa 10.7 % · 450 MPa 14.5 % ↔ 실측 1.8 · 2.8 % · 접촉의 절반이 힘을 잃어 '결합 없는 입계' 가 모형 탓으로 늘어남 = 넘길 숫자 그 자체 · 등록은 근거 논문의 접촉 법칙을 쓰면서 점착만 0 으로 뺐고 (L157), 네 회차의 두 창 반박과 본 세션의 대조가 모두 글과 규칙만 보고 침대를 하나도 눌러 보지 않음 · 고침 = 개정 1 (1저자 12-23 비준 · 점착 8.9 J/m² · 되돌아옴 5 % 점검) · 처방 = 새 물리 단계가 든 등록은 봉인을 권하기 전에 등록 밖 숫자의 작은 계산으로 그 단계를 한 번 끝까지 돌려 실측과 견준다 · 12-24: 개정 1 은 봉인하지 않음 (이 LAMMPS 에서 점착이 적힌 대로 듣지 않음) → 놓는 단계를 없앤 새 등록 v8 (docs/reviews/w_ad_req04_pellet_prereg_v8_20261224.md) · 처방대로 등록 크기 침대 하나를 등록하지 않은 시드로 끝까지 돌려 본 뒤에 권함 · 닫는 조건 = v8 비준 · 봉인 · ✅ 1저자 12-24 \"둘 다 권고대로\" = v7.2 를 v8 로 바꾸고 Codex 한 창 확인 → 봉인"
+   "note": "작은 침대 (구 200 개 · 등록 밖 압력) 에서 되돌아옴 250 MPa 10.7 % · 450 MPa 14.5 % ↔ 실측 1.8 · 2.8 % · 접촉의 절반이 힘을 잃어 '결합 없는 입계' 가 모형 탓으로 늘어남 = 넘길 숫자 그 자체 · 등록은 근거 논문의 접촉 법칙을 쓰면서 점착만 0 으로 뺐고 (L157), 네 회차의 두 창 반박과 본 세션의 대조가 모두 글과 규칙만 보고 침대를 하나도 눌러 보지 않음 · 고침 = 개정 1 (1저자 12-23 비준 · 점착 8.9 J/m² · 되돌아옴 5 % 점검) · 처방 = 새 물리 단계가 든 등록은 봉인을 권하기 전에 등록 밖 숫자의 작은 계산으로 그 단계를 한 번 끝까지 돌려 실측과 견준다 · 12-24: 개정 1 은 봉인하지 않음 (이 LAMMPS 에서 점착이 적힌 대로 듣지 않음) → 놓는 단계를 없앤 새 등록 v8 (docs/reviews/w_ad_req04_pellet_prereg_v8_20261224.md) · 처방대로 등록 크기 침대 하나를 등록하지 않은 시드로 끝까지 돌려 본 뒤에 권함 · 닫는 조건 = v8 비준 · 봉인 · ✅ 1저자 12-24 \"둘 다 권고대로\" = v7.2 를 v8 로 바꾸고 Codex 한 창 확인 → 봉인 · 12-24 v8 봉인 (놓는 단계를 없앰 · 등록 크기 연습 침대로 끝까지 본 뒤)",
+   "claimed_fixed_sha": "e8ee0e48c",
+   "evidence_tests": [
+    "scripts/test_req04_v8.py",
+    "scripts/test_req04_v8_run.py"
+   ]
   },
   {
    "id": "CK293-01",
@@ -33225,7 +33265,7 @@
    "found_by": "1저자 화면 (12-24 · 압축 블록의 도는 것 목록과 오류)",
    "opened_in": "docs/session_20260923_progress.md",
    "title": "연구실 PC 의 WSL 을 끄는 압축과 같은 때에 Codex 확인을 걸어 두라고 권했다 — Codex 의 시험이 그 WSL 안에서 돌고 있어, 시험은 끊기고 압축은 '다른 프로그램이 쓰는 중' 으로 멈췄다",
-   "note": "본 세션이 Codex 프롬프트에 'test_req04_v8_run.py 는 리눅스 (WSL) 에서만 돈다' 고 직접 적어 놓고도, 압축이 도는 동안 Codex 를 걸어 두면 시간이 절약된다고 말했다.  결과 = WSL 이 한 번 꺼짐 (그 안의 웹 서버들도 멈춤) · 디스크는 바뀌지 않음 (524.5 → 524.5 GB) · 자료 손상 없음 (다시 열림 · 281 GB 씀).  처방 = 이 PC 의 WSL 을 끄기 전에는 Codex · Antigravity 창이 끝났는지 먼저 묻고, 끄는 일과 그 창의 일을 겹치지 않는다 · 끊긴 시험은 코드 탓이 아니라고 그 창에 알린다.  닫는 조건 = Codex 회차가 끝난 뒤 압축이 한 번에 끝나고, 판정문에 끊긴 시험이 결함으로 남지 않은 것을 확인할 때"
+   "note": "본 세션이 Codex 프롬프트에 'test_req04_v8_run.py 는 리눅스 (WSL) 에서만 돈다' 고 직접 적어 놓고도, 압축이 도는 동안 Codex 를 걸어 두면 시간이 절약된다고 말했다.  결과 = WSL 이 한 번 꺼짐 (그 안의 웹 서버들도 멈춤) · 디스크는 바뀌지 않음 (524.5 → 524.5 GB) · 자료 손상 없음 (다시 열림 · 281 GB 씀).  처방 = 이 PC 의 WSL 을 끄기 전에는 Codex · Antigravity 창이 끝났는지 먼저 묻고, 끄는 일과 그 창의 일을 겹치지 않는다 · 끊긴 시험은 코드 탓이 아니라고 그 창에 알린다.  닫는 조건 = Codex 회차가 끝난 뒤 압축이 한 번에 끝나고, 판정문에 끊긴 시험이 결함으로 남지 않은 것을 확인할 때 · 12-24 닫는 조건 둘 다 채움: Codex 를 멈춘 뒤 압축이 한 번에 끝남 (524.5 → 293.0 GB) · 판정문이 끊긴 시험을 결함으로 세지 않음"
   }
  ]
 }
