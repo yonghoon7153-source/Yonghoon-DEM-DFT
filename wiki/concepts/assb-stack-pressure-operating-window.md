@@ -66,7 +66,7 @@ commercialization problem** (Zhang et al., 2025)."
    생긴다. 우리 분리 시험의 **운전 압력 기준점**은 실험실 값(2–5 MPa)이 아니라
    이쪽이어야 한다.
 
-★★ 그리고 8호는 **압력을 BMS 상태변수로 올리자고 처음 제안한다**:
+★★ 그리고 8호는 **압력을 BMS 상태변수로 올리자고 읽은 순서로 처음 제안한다**:
 `[인쇄]` "stack pressure becomes a **coupled state/control variable**" ·
 "A solid-state BMS may therefore need **pressure or force sensing**,
 **pressure-dependent impedance models**, and diagnostics capable of **distinguishing
