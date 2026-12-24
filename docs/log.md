@@ -411,3 +411,7 @@ append-only. 형식: `## [YYYY-MM-DD] action | subject` — 커밋 제목 `actio
 학습 사본 변경분을 암호화된 카드 피드에 반영했다. 개인 원문과 연결 키는 저장소에 넣지 않았다.
 
 검증: 암호문 envelope 구조, 지정 경로, nihon check. Revision: `2d2306b904cbe8b1540b5d106eb4be4e155ceeab4febdec5fe8cb02efbe22d73`.
+
+## [2026-12-25] update | 오늘의 영상에 썰매 뒷자리 추가
+
+한 대뿐인 썰매에 두 친구가 함께 탈 방법을 찾는 이야기다. 「楽しい」와 「楽しそう」를 듣고 비교한 뒤, 이브이가 혼자 타지 않으려는 이유를 생각하며 다음 대사를 말해 본다.
