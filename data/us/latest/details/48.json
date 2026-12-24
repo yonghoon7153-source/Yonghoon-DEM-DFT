@@ -1002,7 +1002,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "EBAY": {
     "code": "EBAY",
@@ -2017,7 +2017,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "FOXA": {
     "code": "FOXA",
@@ -2870,7 +2870,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "VRNS": {
     "code": "VRNS",
@@ -3723,7 +3723,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "LIF": {
     "code": "LIF",
@@ -4733,7 +4733,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "KYIV": {
     "code": "KYIV",
@@ -5586,7 +5586,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "PPTA": {
     "code": "PPTA",
@@ -6439,7 +6439,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "NEXT": {
     "code": "NEXT",
@@ -7433,7 +7433,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "BJRI": {
     "code": "BJRI",
@@ -8286,7 +8286,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "TJX": {
     "code": "TJX",
@@ -9301,7 +9301,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "SPOT": {
     "code": "SPOT",
@@ -10301,7 +10301,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "UBER": {
     "code": "UBER",
@@ -11311,7 +11311,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "BSX": {
     "code": "BSX",
@@ -12321,7 +12321,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "ADM": {
     "code": "ADM",
@@ -13174,7 +13174,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "FTV": {
     "code": "FTV",
@@ -14027,7 +14027,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "GPC": {
     "code": "GPC",
@@ -14880,7 +14880,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "NVR": {
     "code": "NVR",
@@ -15733,7 +15733,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "GME": {
     "code": "GME",
@@ -16586,7 +16586,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "AMG": {
     "code": "AMG",
@@ -17439,7 +17439,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "ISOU": {
     "code": "ISOU",
@@ -18292,7 +18292,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "PLX": {
     "code": "PLX",
@@ -19145,7 +19145,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   },
   "ASST": {
     "code": "ASST",
@@ -20145,6 +20145,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run25_20261224091923"
+    "release_tag": "run26_20261224093628"
   }
 }
