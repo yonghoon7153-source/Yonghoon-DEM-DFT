@@ -1,241 +1,204 @@
 {
   "ink_rgba": [28, 25, 23, 255],
-  "footer": "투자 권유가 아닙니다. · 2026-12-24 수도권 부동산 데스크",
+  "footer": "2026-12-24 수도권 부동산 데스크 · 투자 권유가 아닙니다.",
   "footer_size": 14,
   "footer_rgba": [76, 82, 92, 255],
   "bubbles": [
     {
-      "seed": [139, 117],
-      "text": "서울 평균 월세\n135만 원 돌파?!\n수도권도 115만?!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [135, 104],
+      "text": "5억 이하 전세\n-35.3% 증발?!",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [319, 134],
-      "text": "내년 서울 집값도\n+0.5% 전망에\n전세난까지…",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [313, 113],
+      "text": "전세는 글렀네\n오피스텔 보자",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [518, 115],
-      "text": "기준금리 3.25%,\nCOFIX 3.74%에\nDSR 3.00%p야.",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [527, 103],
+      "text": "오피스텔 30㎡ 이하\n전세가율 89.8%?!",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [688, 144],
-      "text": "서울 16.42억·규제 유지\n15억↓ 6억 한도 안쪽\n실수요가 핵심!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [707, 107],
+      "text": "9할이 전세면\n거의 공동명의네",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [137, 499],
-      "text": "84㎡만 고집하면\n예산 초과겠어요!\n59㎡가 대세라죠?",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [136, 501],
+      "text": "전세가 매매보다\n3천만 원 비싸대!",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [309, 515],
-      "text": "59㎡ 15.80대 1!\n84㎡(3.82대 1)의\n4배로 국평 교체 중!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [315, 504],
+      "text": "그냥 사는 게\n3천만 원 싸네?!",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [512, 499],
-      "text": "서울은 신림 첫 삽\n관악구(+0.21%) 등\n25구 중 19곳↑",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [528, 502],
+      "text": "오! 집주인한테\n역제안 해볼까?",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [685, 529],
-      "text": "경기는 처인(+0.26%)\n기흥(+0.21%)·화성 등\n남부 핵심축 강세!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [707, 514],
+      "text": "3천만 원 빼고\n그냥 파시라고?",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [135, 888],
-      "text": "변동형 +3.00%p 대신\n5년 주기형 +1.20%p!\n한도가 확 사네!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [134, 903],
+      "text": "매수우위 42.3…\n대출·세금 막막",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [316, 899],
-      "text": "국고 5년 3.56% 연동\n주기형으로 1.8%p↓\n실속 단지 찾자!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [313, 907],
+      "text": "전세는 깡통,\n매매는 대출 걱정",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [526, 890],
-      "text": "월세 135만 시대에\n무리한 84㎡ 대신\n역세권 59㎡로 딱!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [527, 898],
+      "text": "에라, 이사 포기!\n그냥 연장하자",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     },
     {
-      "seed": [699, 902],
-      "text": "서울 16.42·경기 6.46억\n내 예산 맞춤 입지\n찬찬히 골라보자!",
-      "font_size": 21,
-      "width_ratio": 0.90,
-      "height_ratio": 0.85,
+      "seed": [706, 901],
+      "text": "집주인께 먼저\n안부 문자 보내",
+      "font_size": 22,
+      "min_size": 18,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
       "spacing": 4
     }
   ],
   "screens": [
     {
-      "quad": [[140.5, 263.0], [169.5, 263.0], [170.0, 322.0], [140.5, 322.0]],
-      "bg_rgba": [250, 247, 240, 255],
+      "seed": [217, 253],
+      "white_thresh": 225,
+      "rectangular_walls": true,
       "pad_x": 3,
-      "pad_y": 4,
-      "gap": 4,
+      "pad_y": 2,
+      "gap": 3,
       "badge": {
-        "text": "서울월세",
-        "size": 8,
-        "px": 4,
-        "py": 2,
-        "radius": 3,
-        "bg": [26, 77, 122, 255],
-        "fill": [255, 255, 255, 255]
+        "text": "12/24 뉴스",
+        "size": 7.0,
+        "px": 4.5,
+        "py": 1.6,
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
       },
       "title": {
-        "text": "평균 월세",
-        "size": 8,
+        "text": "서울 5억↓ 전세",
+        "size": 8.8,
         "weight": "bold",
-        "fill": [30, 41, 59, 255]
-      },
-      "value": {
-        "text": "135만원",
-        "size": 10,
-        "weight": "bold",
-        "fill": [194, 48, 48, 255]
+        "fill": [30, 36, 43, 255]
       },
       "subtitle": {
-        "text": "수도권 115만",
-        "size": 6,
+        "text": "-35.3% 급감",
+        "size": 8.4,
         "weight": "bold",
-        "fill": [71, 85, 105, 255]
+        "fill": [44, 90, 138, 255]
       }
     },
     {
-      "quad": [[662.0, 304.0], [757.0, 309.0], [737.0, 389.0], [641.0, 375.0]],
-      "bg_rgba": [250, 247, 240, 255],
-      "pad_x": 6,
-      "pad_y": 6,
-      "gap": 4,
+      "seed": [616, 286],
+      "white_thresh": 225,
+      "rectangular_walls": true,
+      "pad_x": 2,
+      "pad_y": 2,
+      "gap": 3,
       "badge": {
-        "text": "금리·규제",
-        "size": 10,
-        "px": 7,
-        "py": 3,
-        "radius": 4,
-        "bg": [30, 58, 95, 255],
-        "fill": [255, 255, 255, 255]
+        "text": "KB 11월",
+        "size": 7.0,
+        "px": 4.5,
+        "py": 1.6,
+        "bg": [200, 75, 49, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
       },
       "title": {
-        "text": "국고5년 3.56%",
-        "size": 11,
+        "text": "오피스텔 전세가율",
+        "size": 8.0,
         "weight": "bold",
-        "fill": [51, 65, 85, 255]
-      },
-      "value": {
-        "text": "DSR 3.00%p",
-        "size": 15,
-        "weight": "bold",
-        "fill": [194, 48, 48, 255]
+        "fill": [30, 36, 43, 255]
       },
       "subtitle": {
-        "text": "15억↓ 6억 · LTV 40%",
-        "size": 9,
+        "text": "30㎡↓ 89.8%",
+        "size": 8.4,
         "weight": "bold",
-        "fill": [71, 85, 105, 255]
+        "fill": [200, 75, 49, 255]
       }
     },
     {
-      "quad": [[203.0, 606.0], [279.0, 606.0], [279.0, 738.0], [203.0, 738.0]],
-      "bg_rgba": [249, 246, 238, 255],
-      "pad_x": 5,
-      "pad_y": 8,
-      "gap": 6,
+      "seed": [224, 651],
+      "white_thresh": 225,
+      "rectangular_walls": true,
+      "pad_x": 3,
+      "pad_y": 2,
+      "gap": 3,
       "badge": {
-        "text": "청약 1순위",
-        "size": 10,
-        "px": 7,
-        "py": 3,
-        "radius": 4,
-        "bg": [15, 107, 87, 255],
-        "fill": [255, 255, 255, 255]
+        "text": "서울 중구 사례",
+        "size": 6.8,
+        "px": 4.2,
+        "py": 1.5,
+        "bg": [200, 75, 49, 255],
+        "fill": [255, 255, 255, 255],
+        "radius": 3
       },
       "title": {
-        "text": "전용 59㎡ 경쟁률",
-        "size": 11,
+        "text": "전세 > 매매",
+        "size": 9.0,
         "weight": "bold",
-        "fill": [51, 65, 85, 255]
-      },
-      "value": {
-        "text": "15.80 : 1",
-        "size": 17,
-        "weight": "bold",
-        "fill": [24, 52, 92, 255]
+        "fill": [30, 36, 43, 255]
       },
       "subtitle": {
-        "text": "84㎡ 3.82 : 1\n(경쟁률 4배)",
-        "size": 10,
+        "text": "+3,000만 원",
+        "size": 8.6,
         "weight": "bold",
-        "fill": [100, 116, 139, 255]
-      }
-    },
-    {
-      "quad": [[642.0, 680.0], [753.0, 687.0], [732.0, 775.0], [620.0, 760.0]],
-      "bg_rgba": [250, 247, 240, 255],
-      "pad_x": 6,
-      "pad_y": 6,
-      "gap": 4,
-      "badge": {
-        "text": "KB 주간 12/14",
-        "size": 10,
-        "px": 7,
-        "py": 3,
-        "radius": 4,
-        "bg": [26, 77, 122, 255],
-        "fill": [255, 255, 255, 255]
-      },
-      "title": {
-        "text": "서울19 · 경기24↑",
-        "size": 11,
-        "weight": "bold",
-        "fill": [51, 65, 85, 255]
-      },
-      "value": {
-        "text": "관악 +0.21%",
-        "size": 15,
-        "weight": "bold",
-        "fill": [194, 48, 48, 255]
-      },
-      "subtitle": {
-        "text": "처인+0.26 · 기흥+0.21",
-        "size": 9,
-        "weight": "bold",
-        "fill": [71, 85, 105, 255]
+        "fill": [200, 75, 49, 255]
       }
     }
   ]

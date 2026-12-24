@@ -1,11 +1,11 @@
 {
   "meta": {
-    "run_id": 26,
+    "run_id": 27,
     "as_of_date": "2026-12-24",
     "kb_week_date": "2026-12-14",
     "kb_month_date": "2026-11",
-    "release_tag": "re_run_0026_20261224",
-    "generated_at": "2026-12-24 10:21:05",
+    "release_tag": "re_run_0027_20261224",
+    "generated_at": "2026-12-24 10:30:06",
     "region_count": 67,
     "seoul_count": 25,
     "gg_count": 42,
@@ -69,11 +69,11 @@
       "id": "KR5Y",
       "name": "국고채 5년",
       "close": 3.56,
-      "change_pct": -0.003,
+      "change_pct": 0.0,
       "chg_unit": "%p",
       "unit": "%",
       "source": "네이버금융 채권",
-      "observed_at": "2026-12-24 10:20",
+      "observed_at": "2026-12-24 10:25",
       "session": "실시간"
     },
     {
@@ -118,7 +118,7 @@
     "ok": true,
     "valid_count": 4,
     "is_fallback": false,
-    "as_of": "2026-12-24 10:21",
+    "as_of": "2026-12-24 10:30",
     "bok_base_rate": 3.25,
     "bok_rate_date": "2026-11-26",
     "cofix_new": 3.74,
@@ -168,7 +168,7 @@
     "kr1y": 3.64,
     "kr3y": 3.47,
     "kr5y": 3.56,
-    "kr10y": 3.65,
+    "kr10y": 3.66,
     "bonds": {
       "kr1y": {
         "id": "KR1Y",
@@ -185,8 +185,8 @@
         "name": "국고채 3년",
         "reuters": "KR3YT=RR",
         "value": 3.47,
-        "change": 0.004,
-        "observed_at": "2026-12-24 10:20",
+        "change": 0.001,
+        "observed_at": "2026-12-24 10:26",
         "source": "네이버금융 채권",
         "is_fallback": false
       },
@@ -195,8 +195,8 @@
         "name": "국고채 5년",
         "reuters": "KR5YT=RR",
         "value": 3.56,
-        "change": -0.003,
-        "observed_at": "2026-12-24 10:20",
+        "change": 0.0,
+        "observed_at": "2026-12-24 10:25",
         "source": "네이버금융 채권",
         "is_fallback": false
       },
@@ -204,9 +204,9 @@
         "id": "KR10Y",
         "name": "국고채 10년",
         "reuters": "KR10YT=RR",
-        "value": 3.65,
-        "change": 0.014,
-        "observed_at": "2026-12-24 10:20",
+        "value": 3.66,
+        "change": 0.02,
+        "observed_at": "2026-12-24 10:27",
         "source": "네이버금융 채권",
         "is_fallback": false
       }
