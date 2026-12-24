@@ -165,4 +165,12 @@ git fetch origin claude/friendly-meitner-lldvar && git show FETCH_HEAD:kb/projec
 ( cd ~; D=$(cd ~/dd && pwd -P) || exit; echo "== 가지"; git -C "$D" status -sb | head -1; echo "== 원격에 없는 커밋"; git -C "$D" log --format='%cs %h %an | %s' HEAD --not --remotes | cut -c1-110 | head -12; echo "== 새 파일"; git -C "$D" status --porcelain -uall | grep '^??' | cut -c4- | head -20; echo "== 고친 파일"; git -C "$D" status --porcelain | grep -v '^??' | head -10; echo "== 이 폴더에서 도는 것"; for p in /proc/[0-9]*; do case "$(readlink $p/cwd 2>/dev/null)/" in "$D"/*) echo "$(cat $p/comm) $(basename $p)";; esac; done | head -8 )
 ```
 
+   ✅ 12-24 에 봤다 (위 '본 것'). **지우기 전 마지막 줄** — JSON 하나를 `~/work/dd_keep` 으로 옮겨 두고, 아직 안 본 로컬 가지와 stash 를 보여 준다 (지우는 것은 없다 · 가짜 홈에서 네 경우 시험):
+
+```bash
+( cd ~/dd || exit; echo "== 다른 로컬 가지에만 있는 커밋"; git log --format='%h %cs %D | %s' --branches --not --remotes HEAD | cut -c1-110 | head -20; echo "== 넣어 둔 변경 (stash)"; git stash list | cut -c1-110 | head; echo "== JSON 옮기기"; K=$HOME/work/dd_keep; mkdir -p $K && cp -pv degradation-degeneracy/docs/22p_gap/_exec_class/f3f50901*.json $K/ | sed "s|$HOME|~|g"; cd degradation-degeneracy/docs/22p_gap/_exec_class && sha256sum f3f50901*.json && cd $K && sha256sum f3f50901*.json )
+```
+
+   '다른 로컬 가지' 와 'stash' 밑이 비어 있고 맨 끝 두 줄의 지문이 같으면 폴더를 지워도 된다.
+
 3. **WSL 이 꺼지면서 멈춘 프로그램.** 저장소에 켜는 줄이 있는 것은 둘이다: `dft` (DFT 웹앱 · 5001 번 — `.venv` 로 돌던 이름 모를 프로그램이 이것일 것이다) · `space` (우주 사이트 · 5300 번). bml 웹앱 · bms 서버 (5100) · `reader_site.py` · `follow.py watch` 는 이 저장소에 시작 줄이 없다 → 켰던 세션에서 다시 켠다.
