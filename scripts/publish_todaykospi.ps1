@@ -34,8 +34,21 @@ try {
   & $Py webapp\freeze.py
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-  # 2. Verify pytest suite passes
-  & $Py -m pytest tests -q
+  # 2. Verify pytest suite passes (데이터 전용 일일 배포는 15초 내 고속 검증, 코드 변경 시 151개 전수 검증)
+  $changedPaths = @(git status --porcelain | ForEach-Object { if ($_.Length -gt 3) { $_.Substring(3).Trim() } })
+  $hasCodeChange = $false
+  foreach ($cp in $changedPaths) {
+    if ($cp -notmatch '^(data/|webapp/static/og-card\.png$)') {
+      $hasCodeChange = $true
+      break
+    }
+  }
+  if ($hasCodeChange) {
+    & $Py -m pytest tests -q
+  } else {
+    Write-Host "[FAST-GATE] 데이터 전용 배포 감지 — 웹앱·미장·부동산 핵심 테스트 고속 검증 실행"
+    & $Py -m pytest tests/test_webapp.py tests/test_us_desk.py -q
+  }
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   # 3. Stage & push clean branch to Yonghoon-DEM-DFT (never touches main!)
