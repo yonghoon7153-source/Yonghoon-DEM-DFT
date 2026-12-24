@@ -1076,12 +1076,12 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 요구치의 출처 · 같은 전극의 압력 스윕 · 양극 쪽 `θ(P)` · `R(P)` · 용량(P) · 감쇠(P) · 압력 계측 · 구속 형식(로드셀 · 스프링 · 정변위 구분 0) · "low pressure" 의 정의(표 2 0.1–4.9 MPa ↔ 초록 < 1).
 창의 값은 움직이지 않았다 — 움직인 것은 계보 한 줄(8호 가닥의 끝)과 재수록 표본의 목록이다.
 
-## ★ 2026-09-29 (`assb` 85호 Wang Y. · Li X. 2024 *Adv. Mater.* 36, 2309306, **실험 · 황화물 완전지 · Li 박 + Si(–SE) 음극 · 성형 400 MPa → 운전 50 MPa 한 점 · 스윕 0**) — **창의 값은 움직이지 않는다: 50 MPa 에서 3–5 C 4000 사이클 단락 0(RT) · 15 C 40.5 mA cm⁻² 1100 사이클 단락 0(55 °C) — 단락 벽을 넘지 않은 표본이고, 캡션에만 있는 "pouch cell 10 MPa · 75 µm" 는 패널 · 실험 절 · 데이터가 없다**
+## ★ 2026-09-29 (`assb` 85호 Wang Y. · Li X. 2024 *Adv. Mater.* 36, 2309306, **실험 · 황화물 완전지 · Li 박 + Si(–SE) 음극 · 성형 400 MPa → 운전 50 MPa 한 점 · 스윕 0**) — **창의 값은 움직이지 않는다: 50 MPa 에서 3–5 C 4000 사이클 단락 0(RT) · 15 C 40.5 mA cm⁻² 1100 사이클 단락 0(55 °C) — 단락 벽을 넘지 않은 표본이고, 캡션에만 있는 "pouch cell at 10 MPa" · 분리막 "75 um" 는 패널 · 실험 절 · 데이터가 없다**
 
 `raw/papers/wang2024_fast-kinetics-hierarchical-catholyte-anode-design-ssb.md` (25호 ref 16 지목 · **3차 묶음 파일 47**).
 
 - **압력 서술 셋**: `[인쇄]` "pressed together in a homemade pressurized cell at 400 MPa and kept at 50 MPa during testing" · 그림 3 캡션 "b) Cycling performance in pouch cell at 10 MPa external pressure … separator thickness of 75 um"(패널 없음 — 85호 D5) · 서론 "comparable separator layer thickness and stack pressure of pressurized coin cells"(값 0). 구속 형식(정하중 / 정변위) · 압력 계측 · 온도 통제(RT 22–30 °C 무통제) 미인쇄.
-- **단락 벽 쪽 표본**: 임계 C-rate(단락의 첫 율) 4–11 C(18 mg cm⁻² · 2.7 mAh cm⁻² → 10.8–29.7 mA cm⁻²) — 음극 구성의 함수로 인쇄(표 S3 26 행) · 압력은 한 점이라 `j_crit(P)` 는 없다 · 중앙층 LGPS ↔ LPSCl-I 가 수명을 ×2–4 움직임(그림 4g · 셀 하나씩) — 단락은 압력 밖의 손잡이(분리막 · 음극 구조)에도 걸린다는 표본.
+- **단락 벽 쪽 표본**: 임계 C-rate(단락의 첫 율) 4–11 C(18 mg cm⁻² · 2.7 mAh cm⁻² → 10.8–29.7 mA cm⁻²) — 음극 구성의 함수로 인쇄(표 S3 26 행) · 압력은 한 점이라 `j_crit(P)` 는 없다 · 중앙층 LGPS ↔ LPSCl-I 가 수명을 ×≈1.8 움직임(그림 4g · 같은 양극 · 음극에서 ≈600 ↔ ≈1100 사이클 · 셀 하나씩) — 단락은 압력 밖의 손잡이(분리막 · 음극 구조)에도 걸린다는 표본.
 - **아래 벽(접촉) 쪽**: 50 MPa 한 점 · 접촉 관측 0 — 이 페이지에 값 0.
 - **분리막 두께**: 120 mg SE · 면적 미인쇄 → `[재현]` 363–817 µm(A 1.77–0.785 cm² 가정 · ρ 1.87) — "comparable … thickness" 의 실체는 두꺼운 펠릿 급(`[해석]`) · 파우치 75 µm 는 캡션뿐.
 - 이 편이 이 페이지에 **안 준 것**: 압력 스윕 · `θ(P)` · `R(P)` · 용량(P) · 구속 형식 · 계측 · 파우치 자료.
@@ -1090,7 +1090,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 `raw/papers/kim2023_argyrodite-coated-ncm-normal-pressure-assb.md` (25호 ref 17 지목 · **3차 묶음 파일 48**).
 
-- **압력 서술**: `[인쇄]` 초록 "without additional external operating pressure during the charge–discharge process" · 결론 "even without the application of additional external pressure" · 실험 절 성형 370(SE 150 mg) · 410(복합 양극 30 mg) · 190 MPa(Li₀.₅In 100 mg) — ∅15 mm → `[재현]` 65.4 / 72.5 / 33.6 kN · S13 성형 300 / 400 / 500 MPa(LP2 첫 방전 `[도표]` ≤5 % 차 · bare 300 MPa −6 % · 500 MPa 미세균열 — 본문 "410 MPa appropriate" ↔ 라벨 400, 86호 D4). `pressure` 8 회 중 운전 쪽 두 문장(값 0) · "0.1 MPa" · "ambient" 0.
+- **압력 서술**: `[인쇄]` 초록 "without additional external operating pressure during the charge–discharge process" · 결론 "even without the application of additional external pressure" · 실험 절 성형 370(SE 150 mg) · 410(복합 양극 30 mg) · 190 MPa(Li₀.₅In 100 mg) — ∅15 mm → `[재현]` 65.4 / 72.5 / 33.6 kN · S13 성형 300 / 400 / 500 MPa(LP2 첫 방전 `[도표]` ≤5 % 차 · bare 300 MPa −6 % · 500 MPa 미세균열 — 본문 "the pressure of 410 MPa … seems to be appropriate" ↔ 라벨 400, 86호 D4). `pressure` 8 회 중 운전 쪽 두 문장(값 0) · "0.1 MPa" · "ambient" 0.
 - **셀 형식 하중**: 2032 코인셀 · `[재현·외부 밀도]` 펠릿 ≈0.65 mm(SE ≈500 · 양극 ≈60 · Li₀.₅In ≈110 µm) ↔ 80호 `[인쇄]` CR2032 내부 높이 2.57 mm → 스페이서 · 스프링 없이는 접촉이 안 선다 → 하중은 80호 층위(액체 코인셀 · 물결 스프링 0.14–0.185 MPa)의 **유추**(값으로 올리지 않는다).
 - **(미) 표에서의 칸**: 인가 ✗ · 대기압 표기 ✗ · **셀 형식 하중(코인셀 · 값 미인쇄)** ✓ — 81호 표 2 가 "no external pressure" 캡션을 "0.1" 로 옮긴 형태의 원전 쪽 표본 · 59호 요구치 "<0.1 MPa"(인용 0)는 80호 코인셀 스프링 하중보다 **낮다** — "무외압 코인셀" ≠ "<0.1 MPa"(`[해석]`).
 - **25호와**: 0.1C · 30 °C · 100 사이클 같음 · 2 MPa fine 85.6 % ↔ 코인 LP2 93.7 % — 층위 비교까지(NCM811 ↔ 523 · Li 금속 ↔ Li₀.₅In · 5.3 ↔ 11.4–11.9 mg cm⁻²).
@@ -1101,7 +1101,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 `raw/papers/minnmann2022_designing-cathodes-cam-ssb-perspective.md` (25호 ref 4 · 11호 [18] · 29호 ref 15 지목 · **3차 묶음 파일 49**).
 
 - **압력 서술**: `[인쇄]` "On a laboratory cell scale, these effects have usually been compensated for by applying external pressures of a few to tens of MPa to the SSB. Clearly, such high pressures are not suitable for large-scale commercial applications.[14,60]" — 범위 한 줄 · 요구치 0 · `stack pressure` 0 · `MPa` 1 · [60] = Doux 2020 *J. Mater. Chem. A* 8, 5049(우리 5호 *AEM* 과 다른 편).
-- **압력 전개**: "pressure evolution/changes" 5 — 영변형 NCM "almost no pressure evolution on a cell level during cycling"[79] · FCG "pressure changes and secondary particle fracture … can be mitigated"[81] · "overall cell pressure evolution and loss of active material are strongly reduced" · 바인더 · 고분자 SE 로 "buffer pressure changes" — 부피 변화의 기계 결과로만 · 값 0(재수록 그림 7c 모식에도 값 0).
+- **압력 전개**: "pressure evolution/changes" 5 — 영변형 NCM "almost no pressure evolution on a cell level"(사이클 중 — 이 말은 요약본에 없어 미확인)[79] · FCG 압력 변화 · 2차 입자 파괴 완화[81] · "overall cell pressure evolution and loss of active material are strongly reduced" · 바인더 · 고분자 SE 로 압력 변화 완충 — 부피 변화의 기계 결과로만 · 값 0(재수록 그림 7c 모식에도 값 0).
 - **모형 요청**: §5.4 "sophisticated mechanical models … are required to gain more insight into pressure and temperature effects"(의견 · 값 0).
 - 이 편이 이 페이지에 **안 준 것**: 요구치 · 압력 스윕 · `θ(P)` · `R(P)` · 용량(P) · 구속 형식 · 계측 · 저압 값(요구치 계보에 새 값 0 · "0.1 MPa" 표기 표본 0).
 
@@ -1246,7 +1246,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 
 ### 3. ★★ OCV 의 압력 결합 — 94호가 옮긴 "1 mV/100 MPa" 의 자릿수
 
-- `[인쇄]` 초록 "in the order of 1 mV/100 MPa" ↔ 같은 지면 측정 0.122(In/InLi) · 0.023–0.102(LCO) mV MPa⁻¹ = **2.3–12.2 mV/100 MPa** · 본문 §4 "on the order of 1 MPa cause only relatively small OCV changes of around 0.1 mV"(10 mV/100 MPa).
+- `[인쇄]` 초록 "in the order of 1 mV/100 MPa" ↔ 같은 지면 측정 0.122(In/InLi) · 0.023–0.102(LCO ‖ In 셀 전체) mV MPa⁻¹ = **2.3–12.2 mV/100 MPa** · 본문 §4 "on the order of 1 MPa cause only relatively small OCV changes of around 0.1 mV"(10 mV/100 MPa).
 - ⇒ 94호 절 §4 의 "무시한 압력 결합: OCV(1 mV/100 MPa [26] …) — 20 MPa 로 셈 · ±50 MPa 급을 넣어도 OCV ≤1.8 mV" 는 이 편 측정 기울기로 **In/InLi 2.4 mV(20 MPa) · 6.1 mV(50 MPa)** · LCO 0.45–2.0 · 1.1–5.1 mV — 무시 논거의 자릿수가 ×2.3–12 커진다(무시 여부는 94호 모형 축에서 판정하지 않는다).
 
 ### 4. ★ 운전 중 압력 진동 — 상대극 지배의 고압판
@@ -1535,7 +1535,7 @@ Lee [45] **개방 회로 이완 30 → 27.6(LPSC) · 24.8 MPa(LSPS) / 20 h**(`[�
 - **73호의 ≈40 MPa 를 운전 압력 요구치나 창의 표본으로 옮기지 않는다** (2026-09-28) — 측정 · 사이클 조건의 한 값이고 스윕이 없다. 사이클 셀의 구속 형식(정하중 / 정변위)은 인쇄 0 이다.
 - **80호의 코인셀 하중(≈0.1–0.2 MPa)을 창의 표본이나 요구치로 옮기지 않는다** (2026-09-29) — 액체 코인셀의 두 추정(판 식 · 스프링 — 스프링 식은 인쇄 값으로 재현 안 됨)이고, 판 휨 · 간극 수치는 오목 캔 · 단순 지지 스페이서라는 설계의 값이다. 가장자리 분리막 기공 폐쇄가 측면 구배의 원인이라는 것도 저자 배정이다(절대 간극은 셀 절반에서 공칭 이상).
 - **81호의 "< 1 MPa" 를 산업 요구치의 원전으로 인용하지 않는다** (2026-09-29) — 초록 한 줄 · 인용 0 · 본문 재진술 0 이다. 8호의 "<≈1 MPa" 는 그 재인용이라 독립 인쇄로 세지 않는다. 그리고 **81호 표 2 의 "0.1 MPa" 행을 저압 운전 표본으로 쓰지 않는다** — 여섯 중 둘은 같은 지면이 대기압 / 무가압이고 하나는 본문 126 kPa 이며, 압력 계측 · 구속 형식은 전부 미인쇄다.
-- **85호의 "pouch cell 10 MPa" 를 운전 압력 값으로 세지 않는다** (2026-09-29) — 캡션 한 줄 · 패널 · 실험 절 0 이다. 50 MPa 4000 사이클 단락 0 을 창의 위 벽 값으로도 쓰지 않는다 — 한 점 · 벽을 넘지 않은 표본이다.
+- **85호의 "pouch cell at 10 MPa" 를 운전 압력 값으로 세지 않는다** (2026-09-29) — 캡션 한 줄 · 패널 · 실험 절 0 이다. 50 MPa 4000 사이클 단락 0 을 창의 위 벽 값으로도 쓰지 않는다 — 한 점 · 벽을 넘지 않은 표본이다.
 - **86호의 "무외압 코인셀" 을 0.1 MPa 로도 80호 값(0.14–0.185 MPa)으로도 옮기지 않는다** (2026-09-29) — 값이 없는 셀 형식 하중이고, 스프링 · 스페이서 자체가 미인쇄다; 성형 3 점(300–500 MPa)은 운전 축이 아니다. 그리고 **코팅의 93.7 % 를 저압 운전의 근거로 쓰지 않는다** — 대조군은 압력이 아니라 코팅 유무다.
 - **87호의 "a few to tens of MPa" 를 창의 값으로 옮기지 않는다** (2026-09-29) — 실험실 관행의 범위 서술([14,60] 인용)이고 요구치 · 측정이 아니다; 압력 전개 억제([79,81])도 값 0 인 인용이다.
 - **88호의 "stack pressure 460 MPa" 를 운전 압력 창의 표본으로 옮기지 않는다** (2026-09-29) — 조립 마지막 압착의 명목값(힘 ÷ 면적)이고 펀치 간 거리를 고정한 뒤 계측 0 이다. 그리고 **그림 5 의 `p ≈ 0.35(D−D₀)^0.4` 를 셀 스택 압력의 요구치나 문턱으로 옮기지 않는다** — 입자 경계 균일 압력의 모형 값이고 셀 압력과의 사상은 인쇄되지 않았다; 5 MPa 대입 0.150 µm 도 우리 `[재현]` 산술이지 이 편의 주장이 아니다.

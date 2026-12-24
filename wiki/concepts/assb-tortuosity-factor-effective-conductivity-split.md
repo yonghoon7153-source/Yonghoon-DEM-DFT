@@ -216,7 +216,7 @@ OCV 적합은 셋 중 첫째만 용량 축 스케일로 보고, 둘째·셋째�
 
 ## ★ 25호가 SI ref 3 으로 가리킨 "굴곡도 후처리 원전" — 굴곡도 0, `σ_eff` 0 (2026-09-29, `assb` 83호)
 
-`raw/papers/jiao2023_electro-chemo-mechanical-se-modulus-conductivity-intergranular-czm.md` (Jiao · … · Liu Y. 2023, *Energy Storage Mater.* 61, 102864 — 순수 모형: 3D 복합 양극(COMSOL) + 2D 입계 CZM). 25호 digest 후속 표가 이 편을 "DEM 입자 데이터 → 연결성 · 굴곡도 후처리 방법 원전" 으로 매달았는데, 지면에 **굴곡도가 없다** — `tortuos` 0 · `path` 0 · Bruggeman 0 · `σ_eff` 계산 0. SE 는 3D 형상 안에서 이원 농축 용액 수송(`[도표]` 초기 ≈1 mol L⁻¹ · t_Li+ · D_SE 미인쇄)으로 풀렸고, 수송 결론은 σ 스윕의 농도 CoV · 정규화 용량 · 중간 전압으로만 나온다(굴곡도 인자로 요약되지 않음). ⇒ 이 페이지 25호 절의 "기하 τ(경로 길이비)" 는 **원전이 아직 없다** — 25호 SI 의 ref 3 문장을 원문으로 다시 봐야 한다(83호 G1). 수치 표본이 아니므로 표본 번호를 매기지 않는다.
+`raw/papers/jiao2023_electro-chemo-mechanical-se-modulus-conductivity-intergranular-czm.md` (Jiao · … · Liu Y. 2023, *Energy Storage Mater.* 61, 102864 — 순수 모형: 3D 복합 양극(COMSOL) + 2D 입계 CZM). 25호 digest 후속 표가 이 편을 "DEM 입자 데이터 → 연결성 · 굴곡도 후처리 방법 원전" 으로 매달았는데, 지면에 **굴곡도가 없다** — `tortuos` 0 · `path` 0 · Bruggeman 0 · `σ_eff` 계산 0. SE 는 3D 형상 안에서 이원 농축 용액 수송(`[도표]` 초기 ≈1 mol L⁻¹ · t_Li+ · D_SE 미인쇄)으로 풀렸고, 수송 결론은 σ 스윕의 농도 CoV · 정규화 용량 · 중간 전압 · 1D 모의 EIS("Rct" · "Rs")로만 나온다(굴곡도 인자로 요약되지 않음). ⇒ 이 페이지 25호 절의 "기하 τ(경로 길이비)" 는 **원전이 아직 없다** — 25호 SI 의 ref 3 문장을 원문으로 다시 봐야 한다(83호 G1). 수치 표본이 아니므로 표본 번호를 매기지 않는다.
 
 ## ★★ 열세 번째 표본 — 굴곡도 낱말 9 · 값 0: "계층형 SE → 낮은 굴곡도" 의 원전(25호 ref 16)은 EIS 두 호의 순서에 붙인 이름표이고, 저자 정의의 "연결 전해질 망" 저항(R1)은 논의되지 않았다 (2026-09-29, `assb` 85호)
 
@@ -233,8 +233,8 @@ OCV 적합은 셋 중 첫째만 용량 축 스케일로 보고, 둘째·셋째�
 
 `raw/papers/minnmann2022_designing-cathodes-cam-ssb-perspective.md` (Minnmann · … · Janek 2022, *Adv. Energy Mater.* 12, 2201425 — Perspective · 1차 측정 0).
 
-- **정의 · 규약**: `tortuos` 8 · `[인쇄]` "Poorly conducting grain boundaries may further increase the “apparent tortuosity” of the ionic transport (as obtained from chargetransport measurements) beyond the “geometric tortuosity,” which only considers the respective distribution of phases."(인용 0) — `[해석]` 이 페이지의 곱 `κ_eff = κ·ε/τ²` 에서 **κ(입계) 몫이 측정 τ² 에 흡수된다**는 것을 종설이 말로 인쇄한 표본 · 정의식 · 값 · Bruggeman 0 · 그림 2 "low ↔ high tortuosity"(LE ↔ SE · 공극 · 입계) 모식.
-- **배정**: `[인쇄]` §2.2 "interparticle cracking (for PC CAM) and pore formation between the SE and CAM particles, causing contact loss and increased tortuosity.[13,14,48]" — 접촉 손실과 굴곡도 증가를 한 문장의 결과 둘로(측정 0) · SE 입도 ↓ → 굴곡도 ↑[29–33] · 균열 → "increase the electronic tortuosity throughout the composite cathode"(인용 0 — 전자 쪽) · "partial conductivities are suitable descriptors"[29,31,41,49,50](측정 쪽 = 73호 방법).
+- **정의 · 규약**: `tortuos` 8 · `[인쇄]` SE 입계가 이온 수송의 "apparent tortuosity"(수송 측정)를 "geometric tortuosity"(상 분포) 위로 올릴 수 있다(전도가 나쁜 입계라는 한정은 요약본에 없어 미확인 · 인용 0) — `[해석]` 이 페이지의 곱 `κ_eff = κ·ε/τ²` 에서 **κ(입계) 몫이 측정 τ² 에 흡수된다**는 것을 종설이 말로 인쇄한 표본 · 정의식 · 값 · Bruggeman 0 · 그림 2 "low ↔ high tortuosity"(LE ↔ SE · 공극 · 입계) 모식.
+- **배정**: `[인쇄]` §2.2 "interparticle cracking (for PC CAM) and pore formation between the SE and CAM particles, causing contact loss and increased tortuosity.[13,14,48]" — 접촉 손실과 굴곡도 증가를 한 문장의 결과 둘로(측정 0) · SE 함량 ↓(CAM ↑) → 이온 굴곡도 ↑[29–33] · 균열 → "increase the electronic tortuosity"(복합 양극 전반 — 이 말은 요약본에 없어 미확인 · 인용 0 — 전자 쪽) · "partial conductivities are suitable descriptors"[29,31,41,49,50](측정 쪽 = 73호 방법).
 - **곱의 자리**: 공극(ε) · 입계(κ) · 경로(τ)가 그림 2 에 한 모식으로 · apparent ↔ geometric 을 가르면서도 [13,14,48] 의 "increased tortuosity" 가 어느 쪽인지 적지 않았다.
 - ⇒ 처방에 붙는 것(`[해석]`): 종설 · 서론의 "increased tortuosity" 는 (1) apparent(수송 측정 — `σ_eff` 역산 · 입계 포함) ↔ geometric(상 분포 — 경로 길이) 어느 쪽인지 (2) 인용 원전이 그 양을 인쇄했는지를 먼저 본다 — 87호는 두 이름을 스스로 가르고도 배정 문장에는 이름을 달지 않았다.
 
