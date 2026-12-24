@@ -733,7 +733,7 @@ LiNbO₃-NCM811 \| LPSCl \| MgSiGr(Mg 200 nm 위 SiGr, 과충전 Li 도금) · 2
 
 ### 4. 요구치 · 이력
 
-- 3 MPa 는 33호 띠(0.4–5 MPa) 안 · 33호 산업 "< 2 MPa" 위 · 25호 2 MPa 보다 위 — **띠의 아래 끝을 새로 내리지 않는다.** 요구치 인쇄는 없다("impractically high stack pressure" · "practically viable conditions" — 값 0).
+- 3 MPa 는 33호 띠(0.4–5 MPa) 안 · 33호 산업 "< 2 MPa" 위 · 25호 2 MPa 보다 위 — **띠의 아래 끝을 새로 내리지 않는다.** 요구치 인쇄는 없다("impractically high stack pressure" — 값 0 · "practically viable conditions" 는 요약본에 발췌하지 않은 문구라 미확인).
 - 380 MPa 제조 → 운전으로 내린 절차 미기재 — 25호와 같은 **하강 분기**.
 
 ### 5. 이 편이 이 페이지에 **안 준 것**

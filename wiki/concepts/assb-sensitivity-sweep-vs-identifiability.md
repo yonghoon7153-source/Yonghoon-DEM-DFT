@@ -206,7 +206,7 @@ evidenceScope: multi-source-primary
 ## ★★ 53호 — 스파이더 그림: 묶음 OAT · **순서 의존을 인쇄** · 한 손잡이가 두 물리를 움직인다
 
 `raw/papers/ren2023_oxide-ssb-composite-cathode-architecture-perspective.md` (Ren · Danner 2023, ⚠ Perspective — P2D 사례 계산 Fig. 9).
-`[인쇄]` "we perform a **sensitivity analysis** of the virtual cells to determine the limiting processes" — 모든 파라미터를 improved 로 두고 **묶음 하나씩**(σ⁰·β_tort · σ⁰·β_SP·β_tort · `R_IP`·`R_CT` · `R_CT` · `D_Li`·`d50` · κ⁰) state-of-the-art 로 되돌린 비에너지 스파이더(1 · 10 mA × 50 · 100 µm), 그다음 누적 막대(Fig. 9D).
+`[인쇄]` "we perform a **sensitivity analysis** of the virtual cells to determine the limiting processes"(이 문장은 요약본에 발췌하지 않아 미확인 — 요약본에는 "sensitivity analysis" 라는 이름만 있다) — 모든 파라미터를 improved 로 두고 **묶음 하나씩**(σ⁰·β_tort · σ⁰·β_SP·β_tort · `R_IP`·`R_CT` · `R_CT` · `D_Li`·`d50` · κ⁰) state-of-the-art 로 되돌린 비에너지 스파이더(1 · 10 mA × 50 · 100 µm), 그다음 누적 막대(Fig. 9D).
 `[해석]` 세 가지:
 1. **묶음이 겹친다** — "Resistive Interphases (`R_IP`, `R_CT`)" 와 "Charge Transfer (`R_CT`)" 가 `R_CT` 를 공유한다. `[도표]` `R_CT` 단독 가지는 두 두께 · 두 전류에서 손실 ≈0 이라, 앞 묶음의 손실은 사실상 `R_IP`(= 표의 `R_SP`) 몫이다 — 본문 "charge transfer kinetics … prominent effect" 와 어긋난다(53호 D10).
 2. **비가법성을 인쇄하고 재지 않는다** — `[인쇄]` "the order of the improvements is also crucial and has a significant influence" — OAT 가 교호작용을 못 본다는 것을 저자가 알고, 누적 막대의 순서를 **전략**으로 제시한다. 순서를 바꾼 막대는 없다.
@@ -215,9 +215,9 @@ evidenceScope: multi-source-primary
 
 ## ★★ 54호 — 두 한-파라미터 스윕이 **같은 저주파 끝**에 닿는다: 저자가 "unfeasible" 을 인쇄한 그림 판
 
-`raw/papers/neumann2021_garnet-3d-structure-grain-boundary-transport.md` (Neumann 2021). 다공 시편(42 · 56 %) 불일치를 두 OAT 스윕으로 본다 — Fig. 6 `σ_bulk` 7.69 → 2.0 × 10⁻⁴(최적 42 % 3.0 · 56 % 2.0) · SI Fig. S5 `i₀₀^GB` × 0.75 · × 0.50(최적 42 % × 0.50 · 56 % × 0.75). `[도표]` 두 스윕 모두 첫 호 끝을 실험 골(≈1270 · ≈5.4 kΩ cm²)에 맞출 수 있고, 다른 것은 **고주파 절편**(벌크만 옮김, `[인쇄]` "We do not observe a shift in the bulk polarization contribution along the x-axis") — 그 절편은 **측정 대역 밖**이다. 저자 판정 `[인쇄]` "an exact deconvolution of both contributions via EIS is unfeasible without additional information on the GB composition" · 결론 "bulk **and/or** GB".
+`raw/papers/neumann2021_garnet-3d-structure-grain-boundary-transport.md` (Neumann 2021). 다공 시편(42 · 56 %) 불일치를 두 OAT 스윕으로 본다 — Fig. 6 `σ_bulk` 7.69 → 2.0 × 10⁻⁴(최적 42 % 3.0 · 56 % 2.0) · SI Fig. S5 `i₀₀^GB` × 0.75 · × 0.50(최적 42 % × 0.50 · 56 % × 0.75). `[도표]` 두 스윕 모두 첫 호 끝을 실험 골(≈1270 Ω cm² · ≈5.4 kΩ cm²)에 맞출 수 있고, 다른 것은 **고주파 절편**(벌크만 옮김, `[인쇄]` "We do not observe a shift in the bulk polarization contribution along the x-axis") — 그 절편은 **측정 대역 밖**이다. 저자 판정 `[인쇄]` "an exact deconvolution of both contributions via EIS is unfeasible without additional information on the GB composition" · 결론 "bulk **and/or** GB".
 
-- 이 페이지 처방 2("스윕 그림끼리 겹친다")를 **저자 자신이 문장으로 한** 표본 — 26호 · 53호와 달리 결론에서 지우지 않았다.
+- 이 페이지 처방 2("스윕 그림끼리 겹친다")를 **저자 자신이 문장으로 한** 표본 — 49호와 달리 결론에서 지우지 않았다.
 - ⚠ 그러나 두 스윕은 **공동 적합 · 상관 · 폭 0** 이고, 최적 보정량이 시편마다 비단조(`i₀₀` × 0.50 ↔ × 0.75) — 저자는 편석 경로로 설명하지만 검증 0. 본문은 SI 스윕을 "by 25%" 로 옮긴다(× 0.75 = 저항 +33 %).
 - 교정 단계에서는 같은 벌크 ↔ 입계 분할을 **입력 `σ⁰`** 로 정했다 — 비식별 인쇄가 적용 단계에만 걸린다(카드 Q4 마흔여섯 번째 성질).
 

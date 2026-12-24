@@ -420,11 +420,11 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 
 ## ★★ 1호가 ref 16 으로 가리킨 "실측 미시구조" — `θ` 는 없고, 1호가 뺀 굴곡도가 있다 (2026-09-23 추가, `assb` 55호)
 
-`raw/papers/hlushkou2018_void-space-ion-transport-composite-cathode.md` (Hlushkou … Roling · Tallarek 2018 — 1호 ref 16, 원장 "FIB-SEM 실측 미시구조 — 합성 기하와 대조"). 1호와 같은 **탄소 없는 LCO/황화물(LPSI)** 복합양극이다.
+`raw/papers/hlushkou2018_void-space-ion-transport-composite-cathode.md` (Hlushkou … Roling · Tallarek 2018 — 1호 ref 16, 원장 "FIB-SEM 실측 미시구조 — 합성 기하와 대조"). 1호처럼 **탄소 없는** 복합양극이고 화학은 **LCO/황화물(LPSI)** 이다(1호는 기하 모델 — 화학은 NCM · LPS 를 예시로만 든다).
 
 - **잰 것**: FIB-SEM(화소 35.6 nm · 절편 100 nm · 55.9 × 38.9 × 58.1 µm) 부피분율 LCO 33.1 · SE 53.7 · void 13.2 %(void = 안정화 수지 + 잔류 void) · CLD 형태(μ/k). 분할이 조성비를 보존(0.616 ↔ 0.613).
 - **안 잰 것 — 이 페이지의 양 전부**: `θ_AM` · `θ_SE`(연결 분율) · `A_Spec`(계면 면적) · `p_c` · 고립 분율 **0**(`percolat*` · `connect*` · `surface area` 0). ⇒ 1호와 **같은 양의 대조는 불가능**하다.
-- **대조되는 것**: (a) **입자 형태** — `[인쇄]` `k_LCO` 3.64 ↔ 15 % RSD 구형이면 ≈12 → 1호의 단분산 구 가정과 어긋난다(평균 현은 `[재현]` 5 µm 구의 2d/3 = 3.33 ↔ 3.3 µm 로 크기는 맞는다) (b) **SE 는 입자가 아니라 연속 기질** — `[도표]` Fig. 4D · 6B, μ_SE 5.2 µm · k 1.54 (1호 SE 는 3 µm 구) (c) **굴곡도** — 1호가 `[인쇄]` "not explicitly treated" 로 뺀 항을 이 편이 준다(`τ` 1.74 실제 · 1.27 무공극, 굴곡도 인자).
+- **대조되는 것**: (a) **입자 형태** — `[인쇄]` `k_LCO` 3.64 ↔ 15 % RSD 구형이면 ≈12 → 1호의 단분산 구 가정과 어긋난다(평균 현은 `[재현]` 5 µm 구의 2d/3 = 3.33 ↔ 3.3 µm 로 크기는 맞는다) (b) **SE 는 입자가 아니라 연속 기질** — `[도표]` Fig. 4D · 6B, μ_SE 5.2 µm · k 1.54 (1호 SE 는 외접구 지름 3 µm 볼록다면체) (c) **굴곡도** — 1호가 `[인쇄]` "not explicitly treated" 로 뺀 항을 이 편이 준다(`τ` 1.74 실제 · 1.27 무공극, 굴곡도 인자).
 - ⇒ `[해석]` 1호와 55호는 대조 관계가 아니라 **서로의 빈 칸을 채우는 관계**다 — 1호는 연결(`θ`)만, 55호는 경로 폭(`τ`)만. 둘을 한 구조에서 같이 계산한 편은 아직 없다(큐 57 Bielefeld 2022 흡수 때 확인). → **확인(56호): 없다** — 56호는 접촉(`φ`)만 계산했고 경로와 `θ` 는 0 · 1 로 고정했다(아래 절).
 
 ## ★★★★ 1호 `p_c` 가 같은 저자의 후속에서 반례를 만났다 — 그리고 `θ` 는 손으로 1 이 됐다 (2026-09-23 추가, `assb` 56호)
@@ -446,7 +446,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 - **모순 하나**: `[인쇄]` "we suppose that electronic conduction is not the limiting factor because conductive carbon will be introduced" ↔ `A_spec,a`(Fig. 5c)는 **탄소 없는 AM 클러스터**로 계산돼 `p_c` 아래에서 ≈0 이다. 그 자리(ε_AM ≈41)에 C65 가 든 Nam 2018 전극의 GITT 면적 비를 대조하고 "match quite well" 이라 썼다 — ≈0 ÷ ≈0 의 비다(57호 D7 · D8).
 - **이온 쪽 새 무릎**: 바인더 0.10 에서 **`θ_SE`** 가 ε_AM > ≈61 vol% 부터 떨어져 68 vol% 에서 ≈55 %(무바인더 ≈98 %) — 1호가 공극으로 본 "ionic limitation" 의 바인더 판. `θ_AM` 은 구성상 불변(바인더를 기존 AM 배열 위에 얹었다).
 - **"pore 문턱 → 저항 급증"(14호가 56호에 붙인 문장) 귀속 판정: 출처 불명.** 세 요소(void 축 · 문턱 · 저항 급증)가 한 편에 같이 있는 곳이 없다 — **1호** Fig. 9: 공극률 43 → 3 % 에서 `[인쇄]` "above 34 %" 고립 · "Down to 21 %" 전자 제한(이용률 판정 · 전도도 0) · **57호** Fig. 4: void 5 · 10 · 20 % 에서 `σ_eff` ×≈2 단조(문턱 0) · **56호**: 둘 다 0. 14호는 1호 · 57호를 인용하지 않는다(PDF 검색 — `Bielefeld` 는 [69] = 56호 한 번).
-- ⇒ 계보 요약: **1호 `p_c(d)` 출력(무작위 단분산 구) → 57호 무언 상속 + 이온 쪽 바인더 무릎 → 56호 반례(42 vol% 실셀 연결) · 고립 입자 수작업 이동으로 `θ = 1`**. `p_c` 는 이 연구실 안에서 한 번도 실측과 맞춰진 적이 없고, 맞지 않았을 때 모델이 아니라 구조를 고쳤다. 합성 truth 에서 `θ` · `p_c` 를 이 계보 한 모델의 출력으로 정하지 않는다(56호 절과 같은 결론, 한 편 더).
+- ⇒ 계보 요약: **1호 `p_c(d)` 출력(무작위 단분산 구) → 57호 무언 상속 + 이온 쪽 바인더 무릎 → 56호 반례(42 vol% 실셀 연결) · 고립 입자 수작업 이동으로 `θ = 1`**. `p_c` 는 이 계보 세 편(1 · 57 · 56호) 안에서 한 번도 실측과 맞춰진 적이 없고, 맞지 않았을 때 모델이 아니라 구조를 고쳤다. 합성 truth 에서 `θ` · `p_c` 를 이 계보 한 모델의 출력으로 정하지 않는다(56호 절과 같은 결론, 한 편 더).
 
 ## ★★★ 1호가 ref 12 로 인용한 조성 스윕 — 29 vol% 에서 0.1 C 68 %, `p_c` 보다 한참 아래에서 쓰인다 (2026-09-28 추가, `assb` 63호)
 
@@ -524,7 +524,7 @@ state-of-charge estimation, and overall battery health monitoring [5, 6]**" 다.
 
 `raw/papers/davis2021_operando-microscopy-graphite-lpscl-composite-current-focusing.md` (Davis · … · Thornton · Dasgupta 2021, *ACS Energy Lett.* 6, 2993 — 흑연 \| Li₆PS₅Cl · 흑연 40 · 60 · 80 · 100 wt% · 무탄소 · 양극 아님).
 
-- `[인쇄]` "The operando video results indicate that this transition occurs between the 60% and 80% Gr samples, which is generally consistent with models of spherical particles that suggest that the percolation threshold should be around 25−30%"(ref 51 Shante · Kirkpatrick 1971) · "This trend is further corroborated with the ionic conductivity measurements". ⚠ `[도표]` S1 이온 σ 급락은 **40 → 60 %**(60 °C ×1/6.2 · RT ×1/8.4) · 60 → 80 % 는 ×1/1.4(76호 D8 — 긴장이지 모순은 아니다: "decreases significantly as the graphite fraction is increased" 는 참).
+- `[인쇄]` "The operando video results indicate that this transition occurs between the 60% and 80% Gr samples, which is generally consistent with models of spherical particles that suggest that the percolation threshold should be around 25−30%"(ref 51 Shante · Kirkpatrick 1971) · "further corroborated with the ionic conductivity measurements". ⚠ `[도표]` S1 이온 σ 급락은 **40 → 60 %**(60 °C ×1/6.2 · RT ×1/8.4) · 60 → 80 % 는 ×1/1.4(76호 D8 — 긴장이지 모순은 아니다: "decreases significantly as the graphite fraction is increased" 는 참).
 - `[재현]` 밀도 가정(흑연 2.26 · LPSCl 1.64–1.87 g cm⁻³ — 이 위키 다른 편의 외부 값)으로 SE 부피 분율 ≈0.45–0.48(60 %) → 0.23–0.26(80 %) — 25–30 % 문턱을 60 ↔ 80 % 사이에서 지난다. 조성은 wt% 만 인쇄(76호 G14) · 공극률 0.
 - 흑연 쪽은 반대다 — 흑연은 σ_e/σ_ion ≈4×10³–7×10⁴ 의 연속 전자 망으로 다뤄졌고(모형 S18 은 흑연을 연속상으로 둠), 80–100 % 에서는 `[인쇄]` "nearly the entire electrode acts as one large graphite region" — 이온 대신 **흑연 고체 확산**이 두께 방향 구배를 만든다고 배정됐다. `[인쇄]` SI "the diffusion front is curved due to the presence of inactive electrolyte domains within the electrode"(S18) — SE 섬(고립 SE)에 이름은 붙었지만 분율 · 연결 판정은 계산하지 않았다.
 - ⇒ 이 페이지 요지와의 관계(`[해석]`): 1호 `θ_AM`(AM 연결 · 정적 상한)의 **SE 쪽 짝**(`θ_SE` — 고립 SE 섬)이 흑연 음극에서 이름으로만 나온다. 이 편의 미이용(80 · 100 % Gr 의 16–24 %)은 모형이 고립이 아니라 **확산 시간**(연결된 `η`)에 배정했다 — 고립 분율의 측정이 아니다.
