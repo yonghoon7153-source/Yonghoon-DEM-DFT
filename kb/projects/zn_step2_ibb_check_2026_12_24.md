@@ -3,7 +3,7 @@ title: "Zn 배터리 ORCA 를 ibb 의 CPU 노드에서 — ORCA 옮기기와 점
 date: 2026-12-24
 updated: 2026-12-24
 tags: [zn-battery, Zn 배터리, orca, ibb, slurm, cpu, runbook]
-status: 준비됨 (가짜 ibb 에서 시험) — 사용자가 붙이면 점검 잡 하나가 나간다 · 본 계산은 아직 아니다
+status: ✅ 통과 (12-24 · 잡 437342) — ibb 의 CPU 를 2 단계에 쓴다 · 본 계산의 제출 줄은 따로
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -19,6 +19,20 @@ evidenceScope: single-source
 
 사용자 12-24 *'위 셋 + ibb CPU 40칸 … 이걸로하자'* → Zn 2 단계는 hit2 · gabia · kgy 와 ibb CPU 노드에서 나눠 돌려요. ibb 에는 ORCA 와 OpenMPI 가 없어서, 옮기는 것부터 짧은 점검까지 한 줄로 만들었어요.
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 계획 `kb/projects/zn_step2_plan_and_cost_2026_12_24.md` · 결정 `D-2026-12-24-zn-binder-cluster-amend1`.
+
+## 결과 — 통과 (12-24 · 잡 437342)
+
+사용자가 붙인 화면에서 옮겼어요. 결과 폴더는 ibb 의 `~/work/runs/zn_ibb_check_1224_175800` 에 있어요. <!-- lint-skip-path -->
+
+| 본 것 | 나온 값 | 기준 (돌리기 전) |
+|---|---|---|
+| hit2 와의 에너지 차 (여섯 잡 가운데 가장 큰 것) | 1.3 × 10⁻⁷ Eh | 물 · I₂ 1 × 10⁻⁶ · Zn(H₂O)₆ 1 × 10⁻⁵ Eh |
+| Zn(H₂O)₆ 이완 바퀴 | 45 (hit2 42) | — |
+| Zn(H₂O)₆ 시간 | 10 랭크로 10.0 분 (hit2 7 랭크 11.0 분) | — |
+
+- **칸 스물 (10 랭크) 짜리 잡 하나가 hit2 한 대와 비슷해요.** 미리 놓은 어림보다 느려요 — 40 칸을 hit2 두 대 반으로 봤는데 두 대예요. 그래서 2 단계 전체의 어림도 5–8 일에서 5–9 일로 고쳤어요 (계획 문서 §1).
+- 옮긴 OpenMPI 는 ibb 에 없는 라이브러리 셋을 찾아서 못 썼고, conda-forge 의 같은 판 (4.1.6) 을 홈 안에 받아 썼어요. 본 계산도 이것을 써요.
+- 작은 분자로 잰 빠르기예요. 큰 종의 시간은 본 계산의 첫 잡에서 다시 봐요.
 
 ## 점검이 하는 일
 
