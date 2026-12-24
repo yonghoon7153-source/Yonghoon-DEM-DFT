@@ -4282,3 +4282,8 @@ to the C-rate" 인데 Fig. 15(a) `[도표]` SOH 79.4 % 에서 C/3 ≈18 % vs C/2
 - 무거운 셋: 요약본에 없는 영어 문장이 따옴표 안에 있던 네 곳을 우리말로 풀었다 ([[assb-operando-pressure-signal-attribution]] · [[assb-stack-pressure-operating-window]] · [[nmc-lattice-li-content-calibration]] · 질문 카드의 80호 근거 절) ·
   [[assb-pressure-reapplication-separation-test]] 의 '유일한 양극 재가압 실측 (4호 한 편)' 은 같은 쪽 11호 절과 어긋나 '4호 · 11호 두 편' 으로 고쳤다 ·
   [[assb-apparent-capacity-decomposition]] 의 79호 C/3 방전 21–27 % 는 인쇄값이 아니라 우리 계산값이라 표지를 바꿨다.
+
+## [2026-12-24] verify | 전고체 42–49호 덩어리 (고침 33 · 쪽 판정은 모든 덩어리가 끝난 뒤)
+- 범위: 쪽 다섯 · 대조 약 1,260건 · 고침 31 + 기준 전위 쪽의 같은 잘못 두 줄.
+- 무거운 셋: '전고체 셀 안에서 Li 대비로 인쇄된 측정이 0' 이라던 줄들은 45호가 인쇄한 −618 mV vs In/InLi (셀 안 도금 Li 대비) 를 빠뜨렸다 — [[assb-li-in-reference-potential-window]] · 질문 카드 ·
+  44호 분리막 두께 세 곳에 단위 mm 가 빠져 0.36 ↔ 1240 µm 로 읽혔다 · 42 · 45호 근거 절의 영어 문장 여럿이 요약본에 문장째로 없어 요약본이 옮긴 구절만 따옴표에 남겼다.
