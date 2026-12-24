@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 467편 · 생성 2026-12-24
+> digest 468편 · 생성 2026-12-24
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -264,7 +264,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zhang2026_dryprocess_electrode_architecture_cell_level` | 건식(dry-process) 후막 NMC811 전극 — VGCF–PTFE 전단 커플링이 CBD 도전망 percolation 연결성을 17.1 → 61.2 % 로 올려 99 wt% 활물질 · >5 mAh cm⁻² · 4.70 V 를 연다 — CGMD(LAMMPS) + PFIB-SEM 3D + COMSOL 전자전류 + Tau | exp 주도 + CGMD (LAMMPS, Martini-3 유래 LJ 12-6; VGCF+PTFE 2성분 전 | 2026-08-19 | 🖼 42 |
 | `zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff` | 자이로이드 (gyroid) 구조 전해질의 미세구조 해상 (microstructure-resolved) FEM 주기 단위셀 균질화 — 공극률 0.2 → 0.9 에서 정규화 강성 0.599 → 0.0328 (×1/18) · 이온전도 0.0872 → 0.574 (×6.6) · 공극률 60 % 고정에서 축 늘림 (a:b:c) 만 | FEM (COMSOL periodic unit-cell homogenization · linear elast | 2026-10-27 | 🖼 17 |
 
-## 공정 — 캘린더링 · 압축 · 건식전극 (99편)
+## 공정 — 캘린더링 · 압축 · 건식전극 (100편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -303,6 +303,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `hua2027_vibration_jet_fluidized_bed_high_intensity_dry_mixing_lfp_li3incl6_cathode` | 진동 제트 보조 유동층 ↔ 고강도 믹서 — LFP : Li₃InCl₆ : 카본블랙 = 58 : 38 : 4 wt% 양극 가루를 용매 없이 섞어 유동층 (0.4 mm · 1 cm 노즐만) 과 믹서 (40 m/s) 가 둘 다 0.1C 방전 ≈110 mAh g⁻¹ 에 닿는다 · 용량은 전해질 (LIC) 이 얼마나 잘게 부서졌나 | exp | 2026-12-22 | 🖼 41 |
 | `huang2017_mpfem_2d_binary_al_sic_hard_soft_compaction` | 무른 Al + 단단한 SiC 원판 이원 혼합을 입자마다 FE 메시로 (2D MPFEM · MSC.Marc) 단동 다이 압축 — 정렬 (SC · HCP) ↔ 무작위 충전 · SiC 10–50 % · 크기비 1.5 · 2 · 3 · 입자 간 µ 0 ↔ 0.2 ★★ 힘 사슬은 맞닿은 단단한 입자 (SiC) 가 정하고 큰 응력이 | MPFEM 2D (MSC.Marc · 입자마다 요소 1200 · 절점 1241 · 갱신 라그랑주 · 완전 N | 2026-11-25 | 🖼 16 |
 | `jadidi2023_dem_batch_solid_mixers_review` | 배치(batch) 고체 믹서의 DEM 적용 종합 리뷰 — 믹서 분류 · 혼합/분리 기전 · 혼합지수(mixing index) 8종 전수 · 접촉·점착모델 표준 · 보정 · coarse-graining · 미해결 목록 — Jadidi, Ebrahimi, Ein-Mozaffari, Lohi (Reviews in Chemica | DEM (REVIEW — 배치 고체 믹싱; 7개 믹서족 문헌표 + 혼합지수 카탈로그) | 2026-09-19 | 🖼 4 |
+| `jeon2026_xct_lbm_electrolyte_wetting_calendered_electrodes` | X 선 CT 로 찍은 NMC622 · 흑연 전극 여섯 개 (압연 3 단계) 안으로 전해액이 스며드는 과정을 2 상 Shan–Chen 격자 볼츠만으로 푼 연구 + 대칭셀 임피던스 12 시간 — 촘촘한 양극은 먼저 멈추고 덜 찬다 (CH 0.76 ↔ CL 0.80) · 촘촘한 음극은 덜 찰 뿐 멈추는 시각은 비슷하다 (AH  | 영상 기반 계산 (XCT → 2 상 LBM 전해액 침투 · TauFactor) + 실험 (대칭셀 EIS-TL | 2026-12-24 | 🖼 74 |
 | `jeong2025_tough_adhesive_binder_shield_ncm811` | A Tough, Adhesive, and Protective Binder Shield for Stabilizing High-Nickel Cathodes in Lithium-Ion Batteries — Jeong et al. (Adv. Energy Mater. 2025, 15, e02765) | exp 주도 + 보조 DFT 9점(Gaussian 16 분자계산 — 고체 DFT 아님) | 2026-09-22 | 🖼 19 |
 | `jun2026_ppma_econductive_binder_si_lowpressure_assb` | Electron-conductive binder for silicon negative electrode enabling low-pressure all-solid-state batteries — Jun & Jeong et al. (Nat. Commun. 2026) | exp (계산 0) | 2026-07-15 | 🖼 5 |
 | `kang2025_bollard_anchored_binder_dry_electrode` | Bollard-Anchored Binder System for High-Loading Cathodes Fabricated via Dry Electrode Process — Kang, Jihyeon (Adv. Mater. 2025) | exp + NNP(PFP) 흡착/MD + Gaussian16 DFT(IR) | 2026-09-03 | 🖼 42 |
