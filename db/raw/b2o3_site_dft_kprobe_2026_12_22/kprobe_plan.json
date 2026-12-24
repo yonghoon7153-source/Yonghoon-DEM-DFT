@@ -1,0 +1,94 @@
+{
+ "schema": "b2o3_site_dft_kprobe_plan/v1",
+ "purpose": "b2o3_site_dft/dft_kprobe_441",
+ "card": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+ "decision": "D-2026-11-23-b2o3-site-dft",
+ "tool": {
+  "path": "tools/doping/b2o3_site_stage2.py",
+  "sha256": "0637a8bc6676a3a890d5f08164230ae698334fc852310111ffc69b4100d8f8a3"
+ },
+ "pins": {
+  "tools/doping/b2o3_site_dft.py": "3f2bbb56c420e481503d64b602afc992fba2231489810bea8a20fbe303a2c068",
+  "tools/doping/b2o3_bo_dft.py": "0c3b7f51dbebff7ab9b818e165f0a4cf36a627a93efc878d2db04ff69b08cd0b",
+  "tools/doping/b2o3_bo_readout.py": "872d91f7508ad21c3d67f373bee228bd894994b731a77f69525818db3a8967cf"
+ },
+ "relax_plan_sha256": "cc30a22c0dd128df13838e3cdf3da7f936c2a6e70db5e047586cc6a6f8c02851",
+ "settings": {
+  "calc": "scf",
+  "k": [
+   4,
+   4,
+   1
+  ],
+  "disk_io": "medium",
+  "tstress": true,
+  "mixing": {
+   "mode": "local-TF",
+   "beta": 0.2,
+   "decision": "D-2026-11-25-b2o3-site-dft-amend1"
+  },
+  "same_as_relax": "ecut · 번짐 · 문턱 · PP · 기준 셀 · 좌표는 이완의 마지막 구조 그대로"
+ },
+ "pseudo": {
+  "files": {
+   "Li": {
+    "file": "li_pbe_v1.4.uspp.F.UPF",
+    "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+    "md5": "e912e257baa3777c20ea3d68f190483c",
+    "z_valence": 3.0
+   },
+   "B": {
+    "file": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+    "md5": "8c825a5969375aca5c2c6ad5945b3059",
+    "z_valence": 3.0
+   },
+   "O": {
+    "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "sha256": "7c4b6ed541f83d0afdf5c1d3a8c611340f073f3e2b11e95b7963bb2ee26929aa",
+    "md5": "0234752ac141de4415c5fc33072bef88",
+    "z_valence": 6.0
+   },
+   "P": {
+    "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+    "md5": "8b930f418f0a4573dca56cd030ffe088",
+    "z_valence": 5.0
+   },
+   "S": {
+    "file": "s_pbe_v1.4.uspp.F.UPF",
+    "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+    "md5": "88d86576ff6df21479756cfb9bdac1df",
+    "z_valence": 6.0
+   },
+   "Cl": {
+    "file": "cl_pbe_v1.4.uspp.F.UPF",
+    "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+    "md5": "fc6f6913ecf08c9257cb748ef0700058",
+    "z_valence": 7.0
+   }
+  }
+ },
+ "jobs": {
+  "BMP_00_OB": {
+   "priority": 1,
+   "dir": "k1_BMP_00_OB",
+   "site": "B-P",
+   "nat": 128,
+   "relax_dir": "r3_BMP_00_OB",
+   "relax_out_sha256": "6f99550a5154993418ea497d8d7a29fe6dc04703fa7597b6078fb27f577e0f89",
+   "scf_in_sha256": "4048272d6fb2415ba3413748c9e3a2481940f27939387c656f86593d519ad733"
+  },
+  "BMLi_01_OB": {
+   "priority": 2,
+   "dir": "k2_BMLi_01_OB",
+   "site": "B-Li",
+   "nat": 120,
+   "relax_dir": "r2_BMLi_01_OB",
+   "relax_out_sha256": "5139b78c3c119b2aded1722382ee7e676eaaa21d30242070a2c6b9d9d475d86f",
+   "scf_in_sha256": "865b4506567f68edada5a243c6c9ba573ffbd10744d799476a521842965101bd"
+  }
+ },
+ "which": "보정 전 · 네 조합에서 자리 최저가 된 구조 전부 (보통 둘 · 많아야 셋)",
+ "next": "gabia GPU 혼자 (run_force_check_scf.sh) → 출력 회수 → b2o3_site_stage2.py verdict"
+}

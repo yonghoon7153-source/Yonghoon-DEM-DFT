@@ -1,0 +1,17 @@
+[12-24 02:58:43] GPU 빌드 → 랭크 1 (GPU 하나당 랭크 하나)
+[12-24 02:58:43] MPI 를 바이너리에서 읽었다: /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/lib/libmpi.so.40
+[12-24 02:58:43]   prefix=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi · mpirun=/data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun
+[12-24 02:58:43]   ⚠ libnvomp + libgomp 동시 링크 — OMP_NUM_THREADS=1 로 고정(libgomp: TODO 회피)
+[12-24 02:58:43] 코어: 물리 10 · 논리 20 → 랭크 1
+[12-24 02:58:43] 설정 균일성 ✓ (2점 동일 · key 37f48702)
+               occupations = 'smearing'
+               mixing_mode = 'local-TF'
+               electron_maxstep = 200
+[12-24 02:58:43] 점 2개 · /data/apps/nvhpc/Linux_x86_64/24.11/comm_libs/12.6/hpcx/hpcx-2.20/ompi/bin/mpirun --oversubscribe -np 1 · pw.x=/data/apps/qe-7.4.1-gpu/bin/pw.x · pseudo=/data/work/pseudo
+[12-24 02:58:43]   VRAM 여유 48539 MiB (문턱 40000)
+[12-24 02:58:43]   GPU 독점 확인 (다른 compute 프로세스 0)
+[12-24 07:16:43] ✓ k1_BMP_00_OB  258분
+[12-24 07:16:43]   VRAM 여유 48539 MiB (문턱 40000)
+[12-24 07:16:43]   GPU 독점 확인 (다른 compute 프로세스 0)
+[12-24 11:38:11] ✓ k2_BMLi_01_OB  261분
+[12-24 11:38:11] 끝 — 완료 2 · 건너뜀 0 · 실패 0 · 총 519분
