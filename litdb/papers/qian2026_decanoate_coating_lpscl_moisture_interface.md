@@ -89,7 +89,7 @@
 | LPSBI-Bromo | 2 h | 0.5 % | 2.8 | 89 % | Yu, ACS AMI 2022 |
 | **UDSH@LPSCl** (undecanethiol) | 5 h | 33 % | 2.1 | 86 % | **Liu, Nat. Commun. 2025** |
 | **UDSH@LPSCl** | 3 days | 33 % | 2.1 | 38 % | 동상 |
-| OPA-LPSClBr (phosphonic acid) | 24 h | <1 % | 2.5 | 92 % | Fadillah, Adv. Mater. 2025 |
+| OPA-LPSClBr (phosphonic acid) | 24 h | <1 % | 2.5 | 92 % | Fadillah, Adv. Mater. 2025 (⚠ 이름은 Qian 표 인쇄 그대로 — 원 논문에서 2.5 mS/cm · > 92 % 는 산 형태 OPA 가 아니라 Li 염 **Li-OPA** 의 값이고, 2 wt% OPA 는 84 % 다) |
 | g-C₃N₄-LPSCl | 3 h | 20 % | 0.6 | 72 % | Luo, EEM 2024 |
 | PBS@LPSCl (polyborosiloxane) | 1 h | 50 % | N/A | ~90 % | Hong, CEJ 2025 |
 | F-PDMS@LPSCl | 72 h | <1 % | 2.0 | 49 % | Kim, AEM 2023 |
