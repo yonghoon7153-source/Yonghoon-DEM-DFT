@@ -69,7 +69,7 @@ evidenceScope: multi-source-primary
 | **23호 Koerver 2017** (원전) | 채널 분담 + 시간 분할; 초록 ↔ 결론 모순 | ✅ `R`·`C` 연속 궤적(SI) — 원전은 조합 안 함 |
 | **22호 Strauss 2018** | 두 기구를 한 문단에 병치, 둘 다 "kinetic" 으로 묶음 → `j₀` 끝 선택 | ❌ `impedan*` 0 |
 | **18호 Fukunishi 2023** | `[인쇄]` "chemical composition **or** the contact area" — 갈림을 인쇄하고 남김; 원전을 **공간전하층**으로 인용(기구 치환) | ✅ `R`·`C` 두 상태 — 우리가 갈라 LPSI = 면적 + 화학, LPSCl = 화학 |
-| **9호 Huo 2025** | 원전 **초록**의 "contact loss … increased resistance" 를 인용하고 `A_eff` 하나로 적합 | ❌ 적합 파라미터 하나 |
+| **9호 Huo 2025** | 원전 **초록**의 "contact loss … increased resistance" 를 인용하고 `ε_p` 하나로 적합(`A_eff` 는 노화 중 고정) | ❌ 적합 파라미터 하나 |
 | **1호 Bielefeld 2019** | 원전을 "contact loss **throughout** the composite cathode" 로 강화 인용 | — (모델) |
 | **24호 Stavola 2023** | 이봉은 **계면층**(`[인쇄]` "decomposition products … a higher i₀ … less bifurcation"), 수송 저하는 **접촉**(`[인쇄]` "rearrangement of particle contacts")을 기구로 대고 **이름은 `τ`** 로 — 세 번째 이름 **"굴곡도 진화"** | ⚠ **코팅 쌍**(화학 대조, 계보 첫) — 이봉의 코팅 의존분은 화학 형; 첫 사이클 비가역은 코팅으로 ≈14 % 만 줄어듦(`[도표]`, n = 1) |
 | **53호 Ren · Danner 2023** (⚠ Perspective, **산화물** LLZO) | **시간 배정을 뒤집어 인용**: `[인쇄]` 첫 사이클 = "electrochemical oxidation of the interface"(인용 [56a,103]) · 이후 = "fatigue failure of the CAM/SE interface and loss of electrochemically active surface area"(**인용 0**) — 두 영역 문장의 [103] 이 23호. 같은 편 §5.2(황화물)는 23호를 원문대로("irreversible resistance increase in the first cycle"). 33호(2025)에 앞선 **첫 역전 표본**(발행 2022) | ⚠ 공정 대조만 재인용 — FAST/SPS 치밀 셀 "cracking … ruled out" → 전기화학([105]); 근거 채널 · n 0 |

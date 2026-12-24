@@ -260,7 +260,7 @@ Q_apparent = θ_AM(N) · η(i, P, T) · Q_material
 
 `[인쇄]` "The BMS must instead **distinguish between true active material loss and a reduction in
 'useable capacity' caused by rising impedance or increasing overpotentials** that effectively
-shrink the operational voltage window at practical power rates. This requires the development of
+shrink the operational voltage window at practical power rates. This requires …
 new, **multi-parameter SOH models** … to provide a nuanced assessment of **degradation root causes**."
 
 이 페이지 어휘로 옮기면 **`Q_material` ↔ `η(i)`** 두 항이다. **`θ_AM` 이 없다.** 그런데
@@ -271,7 +271,8 @@ evolution of electrode-electrolyte interfaces" 로 꼽는다 — **1 번이 접�
 `[해석]` 세 가지:
 1. **수요 측 요구서가 3 항 중 두 항만 적었다.** 접촉 손실이 "true active material loss" 인지
    "rising impedance" 인지 논문은 말하지 않는다 — 우리 분해에서는 **어느 쪽도 아닌 세 번째
-   항**이고, 4호(Shi 2020)의 재가압 회복(≈60 %p)이 그것이 `η` 로 환원되지 않음을 보였다.
+   항**이고, 4호(Shi 2020)의 재가압 회복(≈60 %p)이 그 후보다 (⚠ 같은 재가압이 음극 LF 저항도
+   ≈65 % 되돌려 `η` 와 갈라 보이지는 않았다).
 2. 12호(Kouhestani 2022)는 `LAM ⊃ 접촉 손실` 로 **정의에 흡수**, 13호는 **정의에서 누락** —
    **두 종설이 다른 방식으로 같은 결과**(분리 물음이 없는 분류)에 이른다. 분류 체계가
    셋(12호·13호·이 페이지)이라는 것 자체가 실측이다.
@@ -298,9 +299,9 @@ evolution of electrode-electrolyte interfaces" 로 꼽는다 — **1 번이 접�
 창은 문턱 **아래**다. 4호 Shi(면적 10.4 % ↔ 60 %p 회복)는 문턱 **위**다. ⇒ **접촉 손실 →
 용량 사상은 문턱형**이고 두 실험이 그 양 끝을 찍는다.
 
-이것이 이 페이지의 3 항에 주는 것:
+이것이 이 페이지의 3 항에 주는 것 (`[해석]`):
 - **`θ_AM` 을 형태학(void %)에서 직접 읽을 수 없다** — 사상에 문턱이 있다. 1호의 `p_c` 가
-  실험에서 처음 **간접** 확인된 자리 (14호 ref [69] Bielefeld 2022 가 그 실험 원전 후보).
+  실험에서 처음 **간접** 확인된 자리 (14호 ref [69] Bielefeld 2022 가 그 실험 원전 후보 → 56호로 읽음: 실험이 아니라 FEM 모델이고 문턱 문장도 없다).
 - **문턱 아래에서 OCV 적합은 `LAM_PE ≈ 0` 을 정확히 보고하고 void 성장을 놓친다** — 닻
   물음(오독)의 반대편, **무감**. 그것을 보는 관측이 `F(∂E/∂P)_T`(−18 %)다.
 - ⚠ 모집단: 50 사이클 · 조건당 셀 1 · 2 점 · 0.5C · 10–20 MPa. 그리고 두 셀의 **초기 용량이
