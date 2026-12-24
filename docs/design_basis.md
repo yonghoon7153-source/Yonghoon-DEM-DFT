@@ -1,8 +1,8 @@
 # 근거 지도 — 우리가 쓰는 값 · 방법 ↔ 우리 논문 서랍
 
 > 1저자 2026-12-24 *"앞으로의 작업물들이 그런 논문들의 레퍼런스 등으로 진행될 수 있게 하자"*.  계산을 설계할 때 여기서 시작한다 (쓰는 법 = 스킬 `litdb-first`).
-> 논문 가지 판 `fd7f11038` (2026-12-24 · 903 편).  자세한 표 = `docs/design_basis_detail/` (주제 다섯 · 카드 344 편).  숫자의 원문 줄 = `docs/design_basis_quotes.tsv` — 검사기 (규칙 P) 가 글자까지 견준다.  L = digest 줄 번호 (`python3 scripts/litdb_sync.py --line <이름> <줄>`).
-> **읽는 법**: 판정은 다섯 — 맞음 · 범위 안 · 다름 · 문헌끼리 갈림 · 근거 없음.  '근거 없음' 은 틀렸다는 뜻이 아니라 말해 주는 논문이 없다는 뜻이다.  '읽는 중' 은 아직 논문을 다 보지 않은 줄이다.
+> 논문 가지 판 `fd7f11038` (2026-12-24 · 903 편).  자세한 표 = `docs/design_basis_detail/` (주제 여섯 · 카드 464 편).  숫자의 원문 줄 = `docs/design_basis_quotes.tsv` — 검사기 (규칙 P) 가 글자까지 견준다.  L = digest 줄 번호 (`python3 scripts/litdb_sync.py --line <이름> <줄>`).
+> **읽는 법**: 판정은 다섯 — 맞음 · 범위 안 · 다름 · 문헌끼리 갈림 · 근거 없음.  '근거 없음' 은 틀렸다는 뜻이 아니라 말해 주는 논문이 없다는 뜻이다.  '읽는 중' 은 아직 논문을 다 보지 않은 줄이다 (지금은 없음).
 > **표지**: [1.64] · [1.86] = 기공을 셀 때 쓴 전해질 밀도 (g/cm³).  누른 채 = 압력이 걸린 동안 · 뺀 뒤 = 압력을 놓은 뒤 다이 안 · 꺼낸 뒤 = 다이 밖.  [판독] = 그림에서 읽음 · [셈] = 우리 또는 카드가 셈함.
 
 ## 1. 순수 전해질만 누르기 (단계 ③ · 2026-12-24 부터 도는 중 · 봉인 = 바꾸지 않는다)
@@ -66,12 +66,18 @@
 
 | 번호 | 우리가 쓰는 것 | 문헌 (값 · 조건 · 논문) | 무시하면 | 판정 · 할 일 |
 |---|---|---|---|---|
-| T1 | 전해질 전도도 3.0 mS/cm (풀이) · 1.5 (보고 기준) | | | 읽는 중 |
-| T2 | 접촉망 = 접촉마다 좁아짐 저항 · 격자 풀이 = 접촉 저항 없음 (위쪽 한계) | | | 읽는 중 |
-| T3 | 수송 굴곡도 = 전해질 몫 × 전도도 비 (제곱근 아님) | | | 읽는 중 |
-| T4 | 활물질 전자 전도도 10 · 5 mS/cm · VGCF 100 S/cm (망의 유효값) · PTFE 절연 0.25 × 40 µm | | | 읽는 중 |
-| T5 | 0.5 µm 아래에서 전도도를 깎는 식 | | | 읽는 중 |
-| T6 | 25 °C · 누른 채의 침대에서 읽음 | | | 읽는 중 |
+| T1 | 전해질 전도도 3.0 mS/cm (풀이) · 1.5 (보고 기준) | 누른 채 1.3–3.5 (`cronau2021_stack_pressure_ionic_conductivity` L606 · `korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` L104) · 50–60 MPa 로 낮춰 재면 1.0–2.4 (`cronau2021_stack_pressure_ionic_conductivity` L448 · `puls2024_interlab_benchmark_assb_cell_reproducibility_21_groups` L327).  여덟 기관 1.8 ± 0.9 (`ohno2020_interlab_ionic_conductivity_argyrodite` L104, L105) | 3.0 은 누른 채 띠의 위쪽 · 1.5 는 낮춰 잰 띠의 가운데다.  상태를 안 적으면 두 배 차를 물성 차로 읽는다 | 범위 안 |
+| T1b | 펠릿에서 잰 3.0 을 기공이 따로 그려진 침대의 알갱이 속에 넣음 | 기공이 없다고 외삽한 값 2.0 [판독] (`otani2023_ionic_conductivity_path_resistance_separation_model` L79) – 4.1, Cl 이 많은 조성 (`miss2026_insitu_conductivity_porosity_pressure_compaction` L153) | 펠릿의 기공과 침대의 기공을 두 번 센다 → 절대값이 0.7–1.3 배 움직인다 (굴곡도 비에서는 지워진다) | 다름 — 절대값을 말할 때 2.0 과 4.0 두 팔을 함께 푼다.  입계 저항을 켜는 날에는 알갱이 속 값으로 바꾼다 |
+| T2 | 격자 풀이 = 접촉 저항 없음 ("위쪽 한계" 라 부름) | 계산 ÷ 실측이 0.63–0.76 (`schlautmann2023_se_particle_size_composite_transport` L239) 에서 활물질 60 vol% 의 10.7–12.6 · 80 vol% 의 47–58 (`ketter2025_resistor_network_models_predict_transport_properties` L89, L90) 까지 갈린다 | 실측 옆에서 "위쪽 한계" 는 거짓이 될 수 있다 (실측보다 낮은 예가 있다) · 우리 80 : 20 은 가장 크게 어긋난 자리 근처다 | 문헌끼리 갈림 — "위쪽 한계" 는 같은 침대 · 같은 전도도 안에서만 쓰고, 실측 옆에서는 "접촉 저항 0 인 모형" 이라 적는다 |
+| T2b | 접촉망 = 접촉마다 좁아짐 저항 1/(2σa) | 같은 식으로 활물질 70 · 75 · 80 wt% 에서 실측의 0.99 · 0.78 · 0.48 배 [셈] (`bazzoun2026_dem_fem_rnm_ionic` L18, L20) — 한 침대를 두 방식으로 풀어 실측과 견준 것은 이미 나와 있다 | 80 wt% 부터 실측의 절반까지 낮게 나올 수 있는 것을 "나쁜 구조" 로 읽는다 | 맞음 |
+| T2c | 입계 저항 없음 | 같은 펠릿에서 알갱이 속 178 + 입계 631 Ω·cm = 입계가 78 % (`interfacial_impedance_formulation_assb_cathode` L83, L84) ↔ 무시할 만함 (`otani2023_ionic_conductivity_path_resistance_separation_model` L81).  모형 입력 0.045 Ω·cm² (`oh2026_bimodal_composite_cathode` L376).  활물질–전해질의 순수 접촉 저항을 잰 값은 없음 | 작은 전해질의 이득이 격자 풀이에서 부풀려진다 (1 µm 알갱이면 이온 길이 약 2.4 배 [셈]) | 문헌끼리 갈림 — 0 과 0.05 Ω·cm² 두 팔로 띠를 만든다 |
+| T3 | 수송 굴곡도 = 전해질 몫 × 전도도 비 (제곱근 아님) | 같은 식 (`minnmann2021_jes_charge_transport_bottlenecks` L279 · `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact` L102) · 제곱근을 씌운 논문도 있다 (`yano2026_se_psd_width_ionic_tortuosity_dem` L113) | 전해질 몫을 고체 중으로 세느냐 전체 중으로 세느냐로 10–20 % 가 생긴다 | 맞음 |
+| T4 | 활물질 전자 전도도: 격자 풀이 10 · 5 mS/cm (작은 · 큰 입자) ↔ 접촉망 50 × 크기 인자 | 만든 그대로 0.02–43 으로 갈린다: 4.1 (`wang2018_lco_nmc_electronic_ionic_conductivity_vs_ni` L21) · 5.22 (`ketter2025_resistor_network_models_predict_transport_properties` L69) · 42.6 (`qi2025_high_voltage_limits_halide_sulfide_assb` L169).  큰 입자가 더 높은 예도 있다 (`oh2026_bimodal_composite_cathode` L373, L374) | 우리 두 풀이의 입력이 5–10 배 다르다: 50 은 알갱이 속 값 (접촉 저항을 따로 넣음), 10 · 5 는 접촉망 결과에 맞춘 유효값 (코드 주석 · 12-24 확인).  나란히 놓으면 입력의 차를 구조의 차로 읽는다 | 범위 안 |
+| T4b | VGCF 100 S/cm (망의 유효값) | 누른 가루 80–84 [판독] ↔ 한 가닥 10⁴ (`endo2001_vgcf_basic_properties_battery_applications` L30, L83) | 섬유끼리의 접촉 저항이 이 수 안에 들어 있다 — 접촉 항을 따로 넣으면 두 번 센다 | 범위 안 |
+| T4c | PTFE = 절연 · 0.25 × 40 µm | 잰 길이: 가는 것 평균 1.29 µm (87 가닥) · 굵은 것 0.248 × 6.689 µm, 가장 긴 것 14.3 (13 가닥) (`lee2025_dual_fibrous_ptfe_dry_electrode` L78, L79) ↔ "50 µm 넘음" 은 개수가 없다 (`matthews2024_ptfe_nanofibril_network` L175) | 길이를 6 배로 두면 가닥 수가 1/6 이라 PTFE 가 끊는 접점을 적게 본다 | 다름 — 같은 질량으로 길이 6.7 µm 팔을 하나 더 푼다 |
+| T5 | 0.5 µm 아래에서 전도도를 깎는 식 | 밀링 없이 0.5 µm 아래를 잰 논문이 없다.  떨어진 예는 밀링 손상이다: 2.5 → 1.73 → 0.36 (입도는 1 µm 그대로 · `cronau2022_wet_milling_particle_size_ionic_conductivity` L110, L111, L112, L132).  0.7 µm 가루가 2.02 (`hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode` L86) | 작은 전해질의 이득에 근거 없는 벌점이 섞인다 | 근거 없음 — 새 계산에서는 인자를 1.0 으로 끄고, 작은 알갱이의 벌점은 입계 저항 (T2c) 으로 준다 |
+| T6 | 25 °C · 300 MPa 로 누른 채의 침대에서 읽음 | 순수 전해질은 50 MPa 로 빼면 0.44–0.84 배 (`faka2026_particle_size_consolidation_strain_lpscl` L70, L73 · `cronau2021_stack_pressure_ionic_conductivity` L609 · `var2026_sulfide_se_mechanical_properties_local_indentation_pellet` L184, L187), 10 MPa 면 약 1/3 (`var2026_sulfide_se_mechanical_properties_local_indentation_pellet` L189) ↔ 거의 그대로라는 논문도 있다 (`korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens` L29).  셀의 압력은 대부분 10–70 MPa (`puls2024_interlab_benchmark_assb_cell_reproducibility_21_groups` L103).  복합 전극을 눌렀다 빼며 잰 것은 없음 | 우리 값은 전지가 실제로 있는 상태가 아니다 | 다름 — 값마다 "누른 채 300 MPa" 를 적고, 놓은 뒤의 값은 단계 ⑤ 에서 낸다 |
+| T7 | 수송을 20 × 20 × 10 µm 침대에서 읽음 (활물질 1.6 층) | 벽에서 2–4 입경은 빼고 읽고 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L75) 상자는 열 배 이상 (`bazzoun2025_dem_parameter_sensitivity_assb_cathode` L91) · 얇은 전극은 전자 쪽이 좋아 보이는 크기 인공물 (`bielefeld2019_microstructural_modeling_composite_cathode` L124) | 활물질 한둘이 위아래를 바로 이으면 전자 전도도가 부푼다 | 다름 — 이 침대의 전도도에는 "방법 시험용" 표지를 달고, 수송은 활물질 열 층 이상의 침대에서 읽는다 |
 
 ## 7. 결과가 나오면 견줄 값 (결과 전에 고정)
 
@@ -83,6 +89,7 @@
 | 단계 ④ 탄성 대조 | 전해질의 평균 응력 ÷ 건 압력 | 단단한 상 42 · 55 · 67 vol% 에 0.66 · 0.61 · 0.49 (`ohashi2020_stress_distribution_composite_electrode_sulfide_assb` L110, L111, L112) | 재료 짝이 다르다 · 강성 비는 비슷 |
 | 단계 ③ ÷ ④ | 같은 상대 밀도에 드는 압력의 비 (복합 ÷ 전해질만) | 실험 1.3 (20 vol%) · 1.7–2.0 (40 vol%) (`martinbouvard2003_dem_composite_cold_compaction` L25) | 하중 지지를 **잰** 하나뿐인 값 · 재료가 다르다 → 1 보다 크고 40 vol% 값 이상인지만 |
 | 단계 ⑤ | 놓을 때 두께 회복 (다이 안 · 300 MPa) | 전해질 +1.62 % · 활물질 +7.90 % (`miss2026_insitu_conductivity_porosity_pressure_compaction` L31) | 복합체가 둘 사이라는 보장은 없다 |
+| 수송 | 우리 80 : 20 침대의 수송 굴곡도 | 전해질 몫 0.28–0.36 에서 4.6–7.6 (크기비가 가까운 두 편) · 문헌 전체 4.6–21 · 한 편만 86–101 | 잰 점 73 개 = `docs/design_basis_detail/T6_points.csv` · 전해질 몫의 정의와 측정 압력이 섞여 있다 |
 | 펠릿 입계 | 입계 세기의 가운데 값 | 91.1 ± 14.5 MPa (작은 외팔보 셋 · `ning2023_dendrite_initiation_propagation_li_ssb` L78) | 데운 시편 → 자릿수만 |
 
 ## 8. 이 지도에서 나온 할 일 (급한 것부터)

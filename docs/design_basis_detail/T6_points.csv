@@ -1,0 +1,74 @@
+slug,digest_line,cam,se,state,phi_SE,phi_basis,sigma_ion_mS_cm,sigma0_mS_cm,f,tau2,mark
+minnmann2021_jes_charge_transport_bottlenecks,340,NCM622,Li6PS5Cl,EIS 25C,0.6133,total (pores 14 % assumed),0.408,1.6,0.255,2.4,printed
+minnmann2021_jes_charge_transport_bottlenecks,341,NCM622,Li6PS5Cl,EIS 25C,0.5364,total (pores 14 % assumed),0.266,1.6,0.166,3.23,printed
+minnmann2021_jes_charge_transport_bottlenecks,342,NCM622,Li6PS5Cl,EIS 25C,0.4437,total (pores 14 % assumed),0.166,1.6,0.104,4.27,printed
+minnmann2021_jes_charge_transport_bottlenecks,343,NCM622,Li6PS5Cl,EIS 25C,0.3297,total (pores 14 % assumed),0.0345,1.6,0.0216,15.3,printed
+minnmann2021_jes_charge_transport_bottlenecks,344,NCM622,Li6PS5Cl,EIS 25C,0.2478,total (pores 14 % assumed),0.00306,1.6,0.00191,130,printed
+koenig2023_wet_milling_se_ion_tortuosity_composite_cathode,170,NCM85,Li5.3PS4.3ClBr0.7,made at 392 MPa,0.45,total,0.3164,4.43,0.0714,6.3,printed; sigma back-calculated here
+koenig2023_wet_milling_se_ion_tortuosity_composite_cathode,171,NCM85,Li5.3PS4.3ClBr0.7,made at 392 MPa,0.289,total,0.06011,4.43,0.0136,21.3,read off figure; sigma back-calculated here
+koenig2023_wet_milling_se_ion_tortuosity_composite_cathode,172,NCM85,Li5.3PS4.3ClBr0.7,made at 392 MPa,0.234,total,0.02928,4.43,0.00661,35.4,printed; sigma back-calculated here
+koenig2023_wet_milling_se_ion_tortuosity_composite_cathode,173,NCM85,Li5.3PS4.3ClBr0.7,made at 392 MPa,0.459,total,0.1614,1.09,0.148,3.1,printed (wet-milled SE); sigma back-calculated here
+koenig2023_wet_milling_se_ion_tortuosity_composite_cathode,174,NCM85,Li5.3PS4.3ClBr0.7,made at 392 MPa,0.324,total,0.07482,1.09,0.0686,4.72,read off figure (wet-milled SE); sigma back-calculated here
+koenig2023_wet_milling_se_ion_tortuosity_composite_cathode,175,NCM85,Li5.3PS4.3ClBr0.7,made at 392 MPa,0.237,total,0.03229,1.09,0.0296,8,printed (wet-milled SE); sigma back-calculated here
+bazzoun2026_dem_fem_rnm_ionic,18,NCM811 + CNF 2 + PTFE 0.3 wt%,Li6PS5Cl,400 MPa,0.53,solids,0.137,1.02,0.134,3.95,sigma printed; tau2 calculated here
+bazzoun2026_dem_fem_rnm_ionic,18,NCM811 + CNF 2 + PTFE 0.3 wt%,Li6PS5Cl,400 MPa,0.46,solids,0.101,1.02,0.099,4.65,sigma printed; tau2 calculated here
+bazzoun2026_dem_fem_rnm_ionic,18,NCM811 + CNF 2 + PTFE 0.3 wt%,Li6PS5Cl,400 MPa,0.38,solids,0.065,1.02,0.0637,5.96,sigma printed; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 8.1 %",0.4963,total,0.3,2.0,0.15,3.31,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 8.9 %",0.4919,total,0.35,2.0,0.175,2.81,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 10.8 %",0.4817,total,0.23,2.0,0.115,4.19,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 10.8 %",0.4817,total,0.39,2.0,0.195,2.47,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 13.2 %",0.4687,total,0.28,2.0,0.14,3.35,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 13.4 %",0.4676,total,0.32,2.0,0.16,2.92,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 15.5 %",0.4563,total,0.32,2.0,0.16,2.85,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 18.4 %",0.4406,total,0.18,2.0,0.09,4.9,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 19.7 %",0.4336,total,0.22,2.0,0.11,3.94,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 24.6 %",0.4072,total,0.17,2.0,0.085,4.79,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 28.0 %",0.3888,total,0.13,2.0,0.065,5.98,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 33.0 %",0.3618,total,0.081,2.0,0.0405,8.93,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,92,NCM523 5 um,LPSCl 0.7 um,"under load, pores 33.5 %",0.3591,total,0.073,2.0,0.0365,9.84,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 7.2 %",0.3248,total,0.17,2.0,0.085,3.82,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 8.6 %",0.3199,total,0.094,2.0,0.047,6.81,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 9.3 %",0.3175,total,0.13,2.0,0.065,4.88,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 10.1 %",0.3146,total,0.11,2.0,0.055,5.72,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 11.7 %",0.309,total,0.12,2.0,0.06,5.15,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 12.4 %",0.3066,total,0.11,2.0,0.055,5.57,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 14.6 %",0.2989,total,0.13,2.0,0.065,4.6,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 14.9 %",0.2978,total,0.1,2.0,0.05,5.96,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 18.2 %",0.2863,total,0.089,2.0,0.0445,6.43,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 18.7 %",0.2845,total,0.075,2.0,0.0375,7.59,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 26.6 %",0.2569,total,0.03,2.0,0.015,17.1,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 27.4 %",0.2541,total,0.041,2.0,0.0205,12.4,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 30.6 %",0.2429,total,0.019,2.0,0.0095,25.6,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,93,NCM523 5 um,LPSCl 0.7 um,"under load, pores 31.0 %",0.2415,total,0.014,2.0,0.007,34.5,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 8.9 %",0.1913,total,0.02,2.0,0.01,19.1,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 9.4 %",0.1903,total,0.024,2.0,0.012,15.9,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 10.0 %",0.189,total,0.023,2.0,0.0115,16.4,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 10.3 %",0.1884,total,0.018,2.0,0.009,20.9,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 14.6 %",0.1793,total,0.015,2.0,0.0075,23.9,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 16.6 %",0.1751,total,0.015,2.0,0.0075,23.3,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 19.7 %",0.1686,total,0.012,2.0,0.006,28.1,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 20.6 %",0.1667,total,0.0092,2.0,0.0046,36.2,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 28.4 %",0.1504,total,0.0047,2.0,0.00235,64,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 30.0 %",0.147,total,0.005,2.0,0.0025,58.8,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 34.5 %",0.1376,total,0.0036,2.0,0.0018,76.4,read off figure; tau2 calculated here
+otani2023_ionic_conductivity_path_resistance_separation_model,94,NCM523 5 um,LPSCl 0.7 um,"under load, pores 36.3 %",0.1338,total,0.0017,2.0,0.00085,157,read off figure; tau2 calculated here
+stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity,101,NMC111,LPSCl,50 MPa,0.66,total (pores 14 % assumed),0.1495,1.9,0.0787,8.39,sigma printed; tau2 recomputed by the digest with the SE fraction
+stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity,98,NMC111,LPSCl,50 MPa,0.42,total (pores 14 % assumed),0.08682,1.9,0.0457,9.19,sigma printed; tau2 recomputed by the digest with the SE fraction
+stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity,96,NMC111,LPSCl,50 MPa,0.3,total (pores 14 % assumed),0.06758,1.9,0.0356,8.43,sigma printed; tau2 recomputed by the digest with the SE fraction
+stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity,95,NMC111,LPSCl,50 MPa,0.08,total (pores 14 % assumed),0.003785,1.9,0.00199,40.2,sigma printed; tau2 recomputed by the digest with the SE fraction
+ketter2025_resistor_network_models_predict_transport_properties,87,NCM83 2 um,LPSCl 20 um,"DC, 50 MPa",0.8,solids,1.024,2.33,0.439,1.82,sigma printed; tau2 calculated here
+ketter2025_resistor_network_models_predict_transport_properties,87,NCM83 2 um,LPSCl 20 um,"EIS, 50 MPa",0.8,solids,1.791,2.33,0.769,1.04,sigma printed; tau2 calculated here
+ketter2025_resistor_network_models_predict_transport_properties,88,NCM83 2 um,LPSCl 20 um,"DC, 50 MPa",0.6,solids,0.33,2.33,0.142,4.24,sigma printed; tau2 calculated here
+ketter2025_resistor_network_models_predict_transport_properties,88,NCM83 2 um,LPSCl 20 um,"EIS, 50 MPa",0.6,solids,0.3579,2.33,0.154,3.91,sigma printed; tau2 calculated here
+ketter2025_resistor_network_models_predict_transport_properties,89,NCM83 2 um,LPSCl 20 um,"DC, 50 MPa",0.4,solids,0.01083,2.33,0.00465,86.1,sigma printed; tau2 calculated here
+ketter2025_resistor_network_models_predict_transport_properties,89,NCM83 2 um,LPSCl 20 um,"EIS, 50 MPa",0.4,solids,0.00926,2.33,0.00397,101,sigma printed; tau2 calculated here
+ketter2025_resistor_network_models_predict_transport_properties,90,NCM83 2 um,LPSCl 20 um,"DC, 50 MPa",0.2,solids,7.18e-05,2.33,3.08e-05,6.49e+03,sigma printed; tau2 calculated here
+ketter2025_resistor_network_models_predict_transport_properties,90,NCM83 2 um,LPSCl 20 um,"EIS, 50 MPa",0.2,solids,5.83e-05,2.33,2.5e-05,7.99e+03,sigma printed; tau2 calculated here
+schlautmann2023_se_particle_size_composite_transport,108,NCM83 70 wt%,LPSCl D50 4 um,"50 MPa, pores 14.1 %",0.4123,total,0.254,2.2,0.115,3.57,sigma printed; phi from printed 48 vol% and pores; tau2 from the digest
+schlautmann2023_se_particle_size_composite_transport,109,NCM83 70 wt%,LPSCl D50 11 um,"50 MPa, pores 18.1 %",0.3931,total,0.199,2.2,0.0905,4.35,sigma printed; phi from printed 48 vol% and pores; tau2 calculated here
+schlautmann2023_se_particle_size_composite_transport,110,NCM83 70 wt%,LPSCl D50 20 um,"50 MPa, pores 21.4 %",0.3773,total,0.153,2.2,0.0695,5.42,sigma printed; phi from printed 48 vol% and pores; tau2 from the digest
+schlautmann2023_se_particle_size_composite_transport,111,NCM83 70 wt%,LPSCl D50 40 um,"50 MPa, pores 24.3 %",0.3634,total,0.165,2.2,0.075,4.85,sigma printed; phi from printed 48 vol% and pores; tau2 calculated here
+yano2026_se_psd_width_ionic_tortuosity_dem,101,NCM622 70 wt%,LPSCl D50 1.76 um,37 MPa,0.487,total,0.51,4.03,0.127,3.85,read off figure; tau2 by the digest
+interfacial_impedance_formulation_assb_cathode,88,NCM90,Li5.75PS4.75Cl1.25,made at about 300 MPa,0.54,as printed (eps_i),0.05435,1.2360939431396787,0.044,12.3,resistivity printed; tau2 calculated here
+kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact,115,NCM811 + CNF 3 wt%,LPSCl,pores 42 / 37 %,0.2132,total,0.126,1.4,0.09,2.38,printed; keep out of fits
+kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact,117,NCM811 + CNF 3 wt%,LPSCl,pores 42 / 37 %,0.1172,total,0.0386,1.4,0.0276,4.28,printed; keep out of fits
