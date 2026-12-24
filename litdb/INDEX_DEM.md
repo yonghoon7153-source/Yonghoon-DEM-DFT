@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 474편 · 생성 2026-12-24
+> digest 475편 · 생성 2026-12-24
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -76,7 +76,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (109편)
+## 접촉역학 · 소성 (DEM 이론) (110편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -84,6 +84,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `alabdali2023_cgmd_wet_manufacturing_ssb_cathode` | ASSB 양극 습식 제조 사슬 전체(슬러리→건조→압연)를 CGMD(LAMMPS, LJ + Granular-Hertz) 로 — 유변학(점도·밀도)으로 force field 를 보정하고 GeoDict 로 δ_e·τ_g 산출 — Franco 그룹 ASSB 제조모델 1호(구형 AM) — Alabdali / Zanotto / Du | CGMD/DEM (LAMMPS, Lennard-Jones + Granular-Hertzian; 슬러리 NPT | 2026-08-19 | 🖼 11 |
 | `alizadeh2018_dem_adhesion_calibration_segregation_heap` | 코팅으로 끈적해진 소량 성분의 점착을 안식각으로 보정 하는 DEM 절차 — PEG 400 코팅 효소 위약 과립 (2 wt%) + 세제 분말 3 성분 더미 형성 · JKR 계면 에너지 Γ 를 응집수 (Cohesion number) 불변 으로 강성 · 크기 환산 · 코팅–비코팅 접촉 = Γ 의 절반 · 코팅이 분리 지수를 낮 | DEM (EDEM 2.7.1, Hertz–Mindlin + JKR adhesion, sphere clumps | 2026-10-13 | 🖼 23 |
 | `arzt1982_particle_coordination_densification_spheres` | 구형 분말 치밀화에서 배위수 증가의 영향 — 무작위 조밀 충전 RDF + Voronoi 셀 해석 모델 (The influence of an increasing particle coordination on the densification of spherical powders) — Arzt (Acta Metall. 1982) | theory (analytic powder-densification geometry: random-dense | 2026-10-02 | 🖼 6 |
+| `audry2024_mpfem_compacted_ductile_powder_shear_tensile_yield_surface` | 납 입자 50 개를 하나씩 유한요소로 눌렀다 빼고 다시 당기면 (MPFEM · adhesive contact) 압분체의 인장 강도는 밀도와 부착 에너지 γ 를 따라 오른다 — γ 10 J/m² 에서 일축 인장 다이 0.73 → 5.05 MPa (상대밀도 0.67 → 0.89) · 등방 0.76 → 6.54 MPa (0.7 | MPFEM 3D (입자마다 유한요소 · ABAQUS 명시 동역학 · mpm 은 형제 방법으로 언급) · po | 2026-12-24 | 🖼 39 |
 | `banerjee2019_tunneling_tlm_parallel_nanoscale_contacts` | A Two Dimensional Tunneling Resistance Transmission Line Model for Nanoscale Parallel Electrical Contacts — Banerjee (Sci. Rep. 2019) · 부분 겹친 나란한 접촉의 전송선 모형 (TLM) — 전달 길이 λ₀ = √(ρc | theory (2D transmission-line model + Simmons tunneling, self | 2026-11-03 | 🖼 10 |
 | `bares2021_soft_rigid_mix_experiment_dic_proceedings` | 무른 (초탄성 실리콘) + 단단한 (PVC) 2D 원기둥 혼합의 일축 단계 압축 실험 — 학회 발표문 (Powders & Grains 2021) · 2022 혼합 실험 (Letter) 과 같은 장치 · 같은 재료의 앞 판 · κ 0.5 한 실험의 응력 · 배위수 · 특정 접촉 길이 (specific contact leng | experiment 2D (초탄성 실리콘 + PVC 강체 이분산 원기둥 96 개 혼합 · 일축 단계 압축 ( | 2026-11-10 | 🖼 9 |
 | `begat2004_cohesive_adhesive_balance_afm_colloid_probe` | The Cohesive-Adhesive Balances in Dry Powder Inhaler Formulations I: Direct Quantification by Atomic Force Microscopy — AFM 콜로이드 탐침 한 개를 "자기 물질" 결정면과 "상대 물질" 결정면에 번갈아 대어 떼는 힘의 비 (C | experiment (AFM colloid-probe pull-off forces on engineered  | 2026-10-13 | 🖼 13 |
